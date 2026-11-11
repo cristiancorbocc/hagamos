@@ -1,0 +1,16 @@
+node_modules/
+.next/
+out/
+dist/
+coverage/
+.env*
+!.env.example
+.DS_Store
+*.log
+.vercel/
+playwright-report/
+test-results/
+# --- añadido por el MVP ---
+*.tsbuildinfo
+.wrangler/
+.vite/

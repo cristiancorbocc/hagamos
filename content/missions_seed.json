@@ -1,0 +1,290 @@
+[
+  {
+    "id": "carta-001",
+    "version": 1,
+    "locale": "es-AR",
+    "audience": "couple",
+    "title": "La cita con presupuesto sorpresa",
+    "hook": "Armen un plan con un tope que ambos elijan.",
+    "steps": [
+      "Cada uno propone en secreto una idea que se pueda hacer dentro del presupuesto acordado.",
+      "Revelen las dos ideas al mismo tiempo.",
+      "Elijan una con una moneda o combinen una parte de cada propuesta.",
+      "Antes de empezar, confirmen que el costo y el plan les resultan cómodos a ambos."
+    ],
+    "estimatedMinutes": 60,
+    "durationBand": [
+      "short",
+      "medium"
+    ],
+    "requiredCost": false,
+    "budgetBand": "free_required",
+    "optionalCosts": [],
+    "setting": "either",
+    "environment": "both",
+    "energy": "calm",
+    "styles": [
+      "play",
+      "surprise",
+      "teamwork"
+    ],
+    "prepMinutes": 5,
+    "materialsOptional": [
+      "Papel o notas del teléfono",
+      "Moneda (opcional)"
+    ],
+    "variants": {
+      "rain": "Hagan la elección en casa con ideas que no requieran salir.",
+      "lowEnergy": "Elijan una actividad tranquila y corta que ya tengan disponible.",
+      "home": "Cada uno elige una canción, receta simple o juego que ya tengan.",
+      "outdoors": "Elijan una caminata o espacio público sin asumir costo ni horario; verifiquen condiciones antes de salir."
+    },
+    "safetyNotes": [
+      "No se exige gastar: el límite es elegido por ambos y puede ser cero."
+    ],
+    "accessibilityNotes": [
+      "Pueden escribir en el teléfono en vez de usar materiales."
+    ],
+    "published": false,
+    "editorialStatus": "draft",
+    "createdAt": "2026-11-03T00:00:00Z",
+    "updatedAt": "2026-11-03T00:00:00Z"
+  },
+  {
+    "id": "carta-002",
+    "version": 1,
+    "locale": "es-AR",
+    "audience": "couple",
+    "title": "Playlist de tres momentos",
+    "hook": "Cada uno elige canciones para escenas compartidas, sin tener que explicar de más.",
+    "steps": [
+      "Cada uno elige una canción para un momento cotidiano que disfruta compartir.",
+      "Pongan las canciones una por vez y cuenten, si quieren, por qué la eligieron.",
+      "Entre los dos armen una tercera canción o sonido que represente un plan que quieren hacer.",
+      "Guarden la lista con un nombre que les cause gracia."
+    ],
+    "estimatedMinutes": 30,
+    "durationBand": [
+      "short"
+    ],
+    "requiredCost": false,
+    "budgetBand": "free_required",
+    "optionalCosts": [],
+    "setting": "home",
+    "environment": "indoors",
+    "energy": "calm",
+    "styles": [
+      "creative",
+      "conversation",
+      "calm"
+    ],
+    "prepMinutes": 2,
+    "materialsOptional": [
+      "Un servicio o reproductor de música que ya tengan",
+      "También pueden tararear o elegir canciones de memoria"
+    ],
+    "variants": {
+      "lowEnergy": "Escuchen solo una canción elegida por cada uno.",
+      "home": "Usen cualquier fuente de música que ya tengan o conversen sobre canciones sin reproducirlas."
+    },
+    "safetyNotes": [
+      "Compartir recuerdos es opcional; se puede pasar una pregunta o canción."
+    ],
+    "accessibilityNotes": [
+      "La actividad también puede hacerse describiendo canciones o sonidos favoritos sin reproducir audio."
+    ],
+    "published": false,
+    "editorialStatus": "draft",
+    "createdAt": "2026-11-03T00:00:00Z",
+    "updatedAt": "2026-11-03T00:00:00Z"
+  },
+  {
+    "id": "carta-003",
+    "version": 1,
+    "locale": "es-AR",
+    "audience": "couple",
+    "title": "Una vuelta con ojos nuevos",
+    "hook": "Elijan un trayecto conocido y busquen algo que nunca habían notado.",
+    "steps": [
+      "Acuerden un recorrido corto y conocido, adecuado para ambos.",
+      "Durante el recorrido, cada uno elige una cosa que nunca había observado: un color, una forma, un árbol o un detalle de una fachada.",
+      "Al final, compartan qué eligió cada uno y por qué les llamó la atención.",
+      "Si el clima, el entorno o la energía no acompañan, cambien por la variante de interior."
+    ],
+    "estimatedMinutes": 40,
+    "durationBand": [
+      "short"
+    ],
+    "requiredCost": false,
+    "budgetBand": "free_required",
+    "optionalCosts": [],
+    "setting": "out",
+    "environment": "outdoors",
+    "energy": "active",
+    "styles": [
+      "exploration",
+      "conversation",
+      "teamwork"
+    ],
+    "prepMinutes": 2,
+    "materialsOptional": [],
+    "variants": {
+      "rain": "Desde una ventana o en un espacio interior accesible, cada uno busca tres detalles que no suele mirar.",
+      "lowEnergy": "Hagan el recorrido más corto o elijan un lugar donde puedan sentarse.",
+      "outdoors": "Elijan un trayecto conocido por ustedes; la app no valida seguridad, horarios ni accesibilidad del lugar."
+    },
+    "safetyNotes": [
+      "No usar el teléfono mientras cruzan calles o se desplazan."
+    ],
+    "accessibilityNotes": [
+      "El recorrido y la duración deben adaptarse a la movilidad y comodidad de ambos; también existe una variante desde una ventana."
+    ],
+    "published": false,
+    "editorialStatus": "draft",
+    "createdAt": "2026-11-03T00:00:00Z",
+    "updatedAt": "2026-11-03T00:00:00Z"
+  },
+  {
+    "id": "carta-004",
+    "version": 1,
+    "locale": "es-AR",
+    "audience": "couple",
+    "title": "Diseñen su próxima miniaventura",
+    "hook": "Imaginen una salida posible con una sola regla divertida.",
+    "steps": [
+      "Elijan una franja de tiempo realista para una próxima salida.",
+      "Cada uno propone una regla amable, por ejemplo: que dure menos de una hora o que incluya un color.",
+      "Combinen las reglas que ambos acepten y escriban una idea posible.",
+      "Decidan si quieren guardarla para después; no hace falta fijar fecha ahora."
+    ],
+    "estimatedMinutes": 20,
+    "durationBand": [
+      "short"
+    ],
+    "requiredCost": false,
+    "budgetBand": "free_required",
+    "optionalCosts": [],
+    "setting": "home",
+    "environment": "indoors",
+    "energy": "calm",
+    "styles": [
+      "creative",
+      "surprise",
+      "teamwork"
+    ],
+    "prepMinutes": 2,
+    "materialsOptional": [
+      "Notas del teléfono o papel opcional"
+    ],
+    "variants": {
+      "lowEnergy": "Pongan solo una regla y una idea; no la conviertan en tarea pendiente.",
+      "home": "Diseñen una actividad de casa para cualquier día, sin fecha obligatoria."
+    },
+    "safetyNotes": [
+      "La idea no se agenda ni se compra sin acuerdo de ambos."
+    ],
+    "accessibilityNotes": [
+      "Pueden dictar la idea en voz alta o escribirla."
+    ],
+    "published": false,
+    "editorialStatus": "draft",
+    "createdAt": "2026-11-03T00:00:00Z",
+    "updatedAt": "2026-11-03T00:00:00Z"
+  },
+  {
+    "id": "carta-005",
+    "version": 1,
+    "locale": "es-AR",
+    "audience": "couple",
+    "title": "Tomen turnos para elegir",
+    "hook": "Una persona arma la primera mitad del plan; la otra, la segunda.",
+    "steps": [
+      "Acuerden presupuesto, duración y límites cómodos antes de empezar.",
+      "Una persona elige entre dos opciones sencillas para el primer tramo; la otra elige entre opciones compatibles para el segundo.",
+      "Revisen juntos el plan completo y cambien cualquier parte que no les cope.",
+      "Háganlo solo si ambos están de acuerdo; si no, elijan otra idea."
+    ],
+    "estimatedMinutes": 45,
+    "durationBand": [
+      "short",
+      "medium"
+    ],
+    "requiredCost": false,
+    "budgetBand": "free_required",
+    "optionalCosts": [],
+    "setting": "either",
+    "environment": "both",
+    "energy": "mixed",
+    "styles": [
+      "play",
+      "surprise",
+      "teamwork"
+    ],
+    "prepMinutes": 5,
+    "materialsOptional": [],
+    "variants": {
+      "rain": "Ambos tramos se eligen entre opciones de interior.",
+      "lowEnergy": "Hagan dos tramos tranquilos de diez minutos cada uno.",
+      "home": "Armen dos opciones tranquilas que puedan hacer en casa.",
+      "outdoors": "Elijan dos opciones en un lugar/recorrido que conozcan y verifiquen que sea viable para ambos."
+    },
+    "safetyNotes": [
+      "Nadie debe ocultar costos, ubicación o actividad. El acuerdo de ambos prevalece."
+    ],
+    "accessibilityNotes": [
+      "Pueden adaptar duración, desplazamiento y esfuerzo antes de comenzar."
+    ],
+    "published": false,
+    "editorialStatus": "draft",
+    "createdAt": "2026-11-03T00:00:00Z",
+    "updatedAt": "2026-11-03T00:00:00Z"
+  },
+  {
+    "id": "carta-006",
+    "version": 1,
+    "locale": "es-AR",
+    "audience": "couple",
+    "title": "Museo de objetos cotidianos",
+    "hook": "Elijan algo de casa y cuenten qué historia le inventarían si fuera una pieza de museo.",
+    "steps": [
+      "Cada uno elige un objeto cotidiano que esté a mano y no sea privado o delicado.",
+      "Por turnos, inventen una descripción de museo de dos frases para uno de los objetos.",
+      "La otra persona puede agregar un título o una pregunta divertida.",
+      "Si les gusta, guarden la mejor descripción en una nota compartida que ambos decidan crear."
+    ],
+    "estimatedMinutes": 20,
+    "durationBand": [
+      "short"
+    ],
+    "requiredCost": false,
+    "budgetBand": "free_required",
+    "optionalCosts": [],
+    "setting": "home",
+    "environment": "indoors",
+    "energy": "calm",
+    "styles": [
+      "creative",
+      "play",
+      "conversation"
+    ],
+    "prepMinutes": 1,
+    "materialsOptional": [
+      "Objetos disponibles",
+      "Nota opcional"
+    ],
+    "variants": {
+      "lowEnergy": "Cada uno elige un objeto y crea solo un título.",
+      "home": "Usen objetos comunes y eviten documentos, dispositivos o pertenencias privadas."
+    },
+    "safetyNotes": [
+      "No revisar pertenencias privadas ni dispositivos de la otra persona."
+    ],
+    "accessibilityNotes": [
+      "Pueden elegir un objeto por descripción si no quieren desplazarse."
+    ],
+    "published": false,
+    "editorialStatus": "draft",
+    "createdAt": "2026-11-03T00:00:00Z",
+    "updatedAt": "2026-11-03T00:00:00Z"
+  }
+]

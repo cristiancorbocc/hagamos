@@ -1,0 +1,61 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1440" height="1000" viewBox="0 0 1440 1000" role="img" aria-labelledby="title desc">
+<title id="title">HAGAMOS — tablero visual de marca provisional</title>
+<desc id="desc">Tablero visual conceptual para una app cálida y adulta de planes para parejas: papel crema, tinta oscura, verde bosque y coral, tarjetas de juego editorial. Logo tipográfico provisional no final.</desc>
+<defs>
+  <filter id="shadow" x="-20%" y="-20%" width="140%" height="150%"><feDropShadow dx="0" dy="8" stdDeviation="12" flood-color="#242521" flood-opacity=".10"/></filter>
+  <pattern id="dots" width="20" height="20" patternUnits="userSpaceOnUse"><circle cx="2" cy="2" r="1.2" fill="#355C4A" opacity=".16"/></pattern>
+</defs>
+<rect width="1440" height="1000" fill="#F7F3EA"/>
+<rect x="0" y="0" width="1440" height="10" fill="#355C4A"/>
+<!-- header -->
+<text x="76" y="85" font-family="Inter, Arial, sans-serif" font-size="18" font-weight="600" letter-spacing="3" fill="#355C4A">DIRECCIÓN DE MARCA · BORRADOR 01</text>
+<text x="76" y="205" font-family="Inter, Arial, sans-serif" font-size="112" font-weight="750" letter-spacing="-8" fill="#242521">HAGAMOS</text>
+<text x="82" y="258" font-family="Georgia, serif" font-size="32" font-style="italic" fill="#5D5B53">Un plan distinto, de a dos.</text>
+<text x="82" y="315" font-family="Inter, Arial, sans-serif" font-size="19" fill="#5D5B53">Papel de cuaderno · tinta de imprenta · chispa de color</text>
+<!-- decorative mark -->
+<rect x="1110" y="90" width="220" height="220" rx="36" fill="#FFFDF8" stroke="#DED8CB" stroke-width="2" transform="rotate(4 1220 200)"/>
+<rect x="1140" y="116" width="162" height="174" rx="25" fill="#355C4A" transform="rotate(-5 1220 200)"/>
+<path d="M1182 201 C1194 174 1227 171 1240 194 C1251 214 1230 234 1210 225 C1191 217 1184 199 1192 183" fill="none" stroke="#F7F3EA" stroke-width="10" stroke-linecap="round"/>
+<path d="M1224 178 L1229 190 L1242 191 L1232 199 L1236 212 L1225 204 L1215 212 L1218 199 L1208 191 L1221 190 Z" fill="#EBCB74"/>
+<!-- card mockup -->
+<g filter="url(#shadow)">
+<rect x="76" y="390" width="440" height="470" rx="28" fill="#FFFDF8" stroke="#DED8CB" stroke-width="2"/>
+<rect x="102" y="418" width="388" height="218" rx="20" fill="#EBCB74"/>
+<rect x="122" y="438" width="348" height="178" rx="16" fill="url(#dots)"/>
+<circle cx="296" cy="526" r="53" fill="#FFFDF8" opacity=".95"/>
+<path d="M268 528 C278 505 300 502 313 521 C322 536 310 550 296 548 C282 546 274 533 280 518" fill="none" stroke="#355C4A" stroke-width="7" stroke-linecap="round"/>
+<path d="M322 500 L326 510 L337 511 L328 518 L331 529 L322 522 L313 529 L316 518 L307 511 L318 510 Z" fill="#E47A55"/>
+<text x="106" y="682" font-family="Inter, Arial, sans-serif" font-size="15" font-weight="700" letter-spacing="1.5" fill="#355C4A">IDEA PARA DOS · 30 MIN · EN CASA</text>
+<text x="104" y="735" font-family="Georgia, serif" font-size="34" font-weight="700" fill="#242521">Playlist de tres</text>
+<text x="104" y="776" font-family="Georgia, serif" font-size="34" font-weight="700" fill="#242521">momentos</text>
+<text x="104" y="819" font-family="Inter, Arial, sans-serif" font-size="17" fill="#5D5B53">Elijan canciones que les recuerden</text>
+<text x="104" y="844" font-family="Inter, Arial, sans-serif" font-size="17" fill="#5D5B53">un momento simple compartido.</text>
+</g>
+<!-- UI sample -->
+<g filter="url(#shadow)">
+<rect x="555" y="390" width="390" height="470" rx="28" fill="#FFFDF8" stroke="#DED8CB" stroke-width="2"/>
+<text x="591" y="444" font-family="Inter, Arial, sans-serif" font-size="16" font-weight="600" fill="#5D5B53">¿QUÉ HACEMOS HOY?</text>
+<text x="591" y="497" font-family="Georgia, serif" font-size="30" font-weight="700" fill="#242521">Un rato para</text>
+<text x="591" y="534" font-family="Georgia, serif" font-size="30" font-weight="700" fill="#242521">hacer algo distinto.</text>
+<text x="591" y="579" font-family="Inter, Arial, sans-serif" font-size="16" fill="#5D5B53">Elijan el contexto. Después vemos.</text>
+<rect x="591" y="614" width="318" height="54" rx="15" fill="#FFFDF8" stroke="#DED8CB" stroke-width="2"/>
+<text x="611" y="648" font-family="Inter, Arial, sans-serif" font-size="16" font-weight="500" fill="#242521">⏱  30–60 minutos</text>
+<rect x="591" y="682" width="318" height="54" rx="15" fill="#FFFDF8" stroke="#DED8CB" stroke-width="2"/>
+<text x="611" y="716" font-family="Inter, Arial, sans-serif" font-size="16" font-weight="500" fill="#242521">⌂  En casa o afuera</text>
+<rect x="591" y="761" width="318" height="64" rx="18" fill="#355C4A"/>
+<text x="750" y="802" text-anchor="middle" font-family="Inter, Arial, sans-serif" font-size="18" font-weight="700" fill="#FFFDF8">Danos una idea</text>
+</g>
+<!-- palette -->
+<text x="1000" y="420" font-family="Inter, Arial, sans-serif" font-size="18" font-weight="700" letter-spacing="1.5" fill="#242521">PALETA</text>
+<g font-family="Inter, Arial, sans-serif" font-size="14" fill="#242521">
+<rect x="1000" y="450" width="70" height="68" rx="12" fill="#F7F3EA" stroke="#DED8CB"/><text x="1085" y="478" font-size="16" font-weight="600">Papel</text><text x="1085" y="501" fill="#5D5B53">#F7F3EA</text>
+<rect x="1000" y="533" width="70" height="68" rx="12" fill="#242521"/><text x="1085" y="561" font-size="16" font-weight="600">Tinta</text><text x="1085" y="584" fill="#5D5B53">#242521</text>
+<rect x="1000" y="616" width="70" height="68" rx="12" fill="#355C4A"/><text x="1085" y="644" font-size="16" font-weight="600">Bosque</text><text x="1085" y="667" fill="#5D5B53">#355C4A</text>
+<rect x="1000" y="699" width="70" height="68" rx="12" fill="#E47A55"/><text x="1085" y="727" font-size="16" font-weight="600">Coral</text><text x="1085" y="750" fill="#5D5B53">#E47A55</text>
+<rect x="1000" y="782" width="70" height="68" rx="12" fill="#EBCB74"/><text x="1085" y="810" font-size="16" font-weight="600">Chispa</text><text x="1085" y="833" fill="#5D5B53">#EBCB74</text>
+</g>
+<!-- footer -->
+<line x1="76" y1="910" x2="1360" y2="910" stroke="#DED8CB" stroke-width="2"/>
+<text x="76" y="952" font-family="Inter, Arial, sans-serif" font-size="16" fill="#5D5B53">Dirección visual provisional · El wordmark y el isotipo mostrados son boceto conceptual, no logo final.</text>
+<text x="1360" y="952" text-anchor="end" font-family="Inter, Arial, sans-serif" font-size="15" font-weight="700" letter-spacing="1" fill="#355C4A">HAGAMOS · BRAND BOARD 01</text>
+</svg>
