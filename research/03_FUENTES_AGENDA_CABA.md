@@ -49,3 +49,15 @@ Las ticketeras privadas (Ticketek, Passline, Alternativa Teatral...) **no** se r
 7. Agregar fuentes del punto 4 una por una, después de revisar sus términos.
 
 **Expectativa realista:** con esta fuente sola, la agenda va a tener **pocas decenas de actividades confiables por semana**, no 90 días completos. Los 90 días requieren sumar las fuentes del punto 4.
+
+## Actualización 2026-11-11: búsqueda de nuevas fuentes oficiales
+
+| Fuente | Resultado | ¿Se puede automatizar? |
+| --- | --- | --- |
+| **Complejo Teatral** | Agenda con fechas a varias semanas (HTML estable). | **Sí, activa** desde la iteración 4. |
+| **Usina del Arte** | Las agendas mensuales con fechas (`/usinadelarte/agenda-Noviembre-0`) son de **2018**; la programación actual (`/cultura/programacion-usina-del-arte`) no tiene fechas. | No por ahora. |
+| **Planetario** | La página de agenda redirige (302) y la portada no trae fechas. | No por ahora. |
+| **Centro Cultural Recoleta** | Error de conexión segura (TLS) al consultar. | No por ahora. |
+| **Turismo BA** | Sigue mostrando la semana del 26/10 al 1/11. | Activa; el importador la marca “desactualizada” y no publica nada vencido. |
+
+**Conclusión:** la agenda completa no va a salir solo de fuentes oficiales. El camino más corto a un volumen real son las **alianzas** (Alternativa Teatral, Microteatro, Teatro Ciego, Passline: kit en `05_ALIANZAS_FUENTES_PRIVADAS.md`) y **“Sumá tu evento”**. Ambas esperan decisiones del CEO: mandar los emails y definir el email de contacto del proyecto.

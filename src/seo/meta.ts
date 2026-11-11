@@ -313,5 +313,9 @@ export function headersFile(indexing = INDEXING_ENABLED): string {
     '/assets/*',
     '  Cache-Control: public, max-age=31536000, immutable',
     '',
+    '# El service worker nunca se cachea: así cada publicación nueva llega a quien tiene la app instalada.',
+    '/sw.js',
+    '  Cache-Control: no-cache',
+    '',
   ].join('\n');
 }

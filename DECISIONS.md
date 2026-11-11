@@ -163,3 +163,10 @@ Verificación: lint, typecheck, 310/310 tests, build con 20 páginas pre-renderi
 - La franja “Beta” y las etiquetas “Borrador” solo aparecen si queda algún borrador visible (hoy, ninguno).
 - Cobertura: pareja 17, amigos 17, grupo 13. Las pruebas exigen al menos 15/15/10 y tres resultados para cada público en producción.
 - **Sigue pendiente para el lanzamiento público:** búsqueda INPI del nombre, dominio, textos legales y encender la indexación (`INDEXING_ENABLED`).
+
+## Iteración 8: tanda “Siguiente” del roadmap, parte 1 (2026-11-11)
+
+- **App instalable (PWA):** `manifest.webmanifest` (nombre, colores, atajos a Planes, Agenda y Guardadas), íconos 192/512, maskable y Apple 180 (`npm run app:icons`), metas para iPhone. **Service worker** (`public/sw.js`): páginas con red primero y respaldo sin conexión, assets con hash desde caché, resto con actualización en segundo plano, no toca otros sitios, limpia versiones viejas. Se registra solo en producción. `/sw.js` se sirve con `Cache-Control: no-cache` para que cada publicación llegue a quien la tiene instalada.
+- **“Tenela a mano”:** botón “Instalar la app” en Android y Chrome (aviso nativo) e instrucciones en iPhone (Compartir → Agregar a inicio), en la portada y en Guardadas.
+- **Verificación:** el navegador integrado de la app de escritorio no permite service workers, así que el comportamiento se prueba ejecutando el `sw.js` real con caché y red simuladas (8 pruebas, incluido el uso sin conexión). **Pendiente:** probar la instalación en un iPhone y un Android reales.
+- **Nuevas fuentes oficiales:** relevadas Usina del Arte, Planetario y Centro Cultural Recoleta; ninguna publica hoy fechas futuras legibles por máquina (detalle en `research/03_FUENTES_AGENDA_CABA.md`). Para crecer la agenda hacen falta las alianzas y “Sumá tu evento”.

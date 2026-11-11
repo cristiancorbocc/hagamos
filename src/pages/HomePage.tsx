@@ -1,3 +1,4 @@
+import { InstallApp } from '../components/InstallApp';
 import { MissionCard } from '../components/MissionCard';
 import { PageHeading } from '../components/PageHeading';
 import { AUDIENCE_HINT, AUDIENCE_LABEL } from '../domain/labels';
@@ -114,6 +115,8 @@ export function HomePage() {
           <Link to="/como-funciona">Más sobre cómo elegimos y qué se guarda</Link>
         </p>
       </section>
+
+      <InstallApp />
     </div>
   );
 }

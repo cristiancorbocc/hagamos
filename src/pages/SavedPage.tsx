@@ -1,5 +1,6 @@
 import { useRef, useState, type KeyboardEvent } from 'react';
 import { ClearData } from '../components/ClearData';
+import { InstallApp } from '../components/InstallApp';
 import { DraftBadge, MissionMeta } from '../components/MissionMeta';
 import { PageHeading } from '../components/PageHeading';
 import { ideaPath } from '../domain/share';
@@ -147,6 +148,8 @@ export function SavedPage() {
           </ul>
         )}
       </div>
+
+      <InstallApp />
 
       <ClearData />
     </div>
