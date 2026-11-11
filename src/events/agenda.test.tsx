@@ -81,7 +81,7 @@ describe('página Agenda', () => {
 
   it('sin actividades: explica por qué y ofrece una salida', () => {
     renderAgenda([]);
-    expect(screen.getByText(/todavía no publicó la agenda de esta semana/)).toBeInTheDocument();
+    expect(screen.getByText(/todavía no publicaron actividades vigentes/)).toBeInTheDocument();
     expect(screen.getByRole('link', { name: 'Buscar una idea' })).toBeInTheDocument();
     expect(screen.getByText(/CC BY 2.5 AR/)).toBeInTheDocument();
   });
@@ -101,5 +101,25 @@ describe('página Agenda', () => {
     await user.click(screen.getByRole('button', { name: 'Hoy' }));
     await user.click(screen.getByRole('button', { name: 'Solo gratis' }));
     expect(screen.getByText(/No hay actividades para ese momento que sean gratis/)).toBeInTheDocument();
+  });
+});
+
+describe('agenda con varias fuentes', () => {
+  it('muestra entradas, fuente por actividad y filtro por tipo', async () => {
+    const user = userEvent.setup();
+    const events = [
+      ev('obra', '2026-11-12', '2026-11-12', { category: 'Teatro', ticketUrl: 'https://www.ticketek.com.ar/obra', sourceName: 'Complejo Teatral de Buenos Aires' }),
+      ev('recital', '2026-11-13', '2026-11-13', { category: 'Música', sourceName: 'Turismo BA' }),
+    ];
+    render(
+      <RouterProvider initialPath="/agenda">
+        <AgendaPage events={events} now={new Date('2026-11-10T15:00:00Z')} />
+      </RouterProvider>,
+    );
+    expect(screen.getByRole('link', { name: /^Entradas/ })).toHaveAttribute('href', 'https://www.ticketek.com.ar/obra');
+    expect(screen.getByText('Fuente: Complejo Teatral de Buenos Aires')).toBeInTheDocument();
+    await user.click(screen.getByRole('button', { name: 'Música' }));
+    expect(screen.getAllByRole('article')).toHaveLength(1);
+    expect(screen.getByRole('heading', { name: 'recital' })).toBeInTheDocument();
   });
 });

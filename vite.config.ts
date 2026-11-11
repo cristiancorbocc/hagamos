@@ -3,7 +3,7 @@ import { fileURLToPath } from 'node:url';
 import react from '@vitejs/plugin-react';
 import type { Plugin } from 'vite';
 import { defineConfig } from 'vitest/config';
-import { selectBuildCatalog, shouldIncludeDrafts } from './src/content/selectCatalog';
+import { selectBuildCatalog, shouldIncludeDrafts } from './src/content/selectCatalog.ts';
 
 const CATALOG_SOURCES = [
   fileURLToPath(new URL('./content/missions_seed.json', import.meta.url)),

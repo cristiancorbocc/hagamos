@@ -104,3 +104,15 @@ Decisiones reversibles tomadas por Claude bajo el mandato de `00_CLAUDE_AUTONOMO
 - **Workflow `.github/workflows/agenda-semanal.yml`:** lunes 10:00 UTC (07:00 en Buenos Aires) y manual. Importa → `npm test` → `npm run build` → commit + push a `main` solo si todo pasa (publicación automática, decisión del CEO). Si la fuente está desactualizada, el workflow termina en rojo y GitHub avisa por email. Permiso: `contents: write` con el `GITHUB_TOKEN` del repo, sin secretos.
 - **Página `/agenda`:** filtros Hoy / Este finde / Próximos 7 días / Todo y “Solo gratis”, “Cómo llegar” (Google Maps) y “Ver en la fuente”. Atribución y fecha de actualización visibles. Pre-renderizada con `Event` de schema.org.
 - **Primera ejecución real (2026-11-10):** la fuente seguía mostrando la semana del 26/10 → 0 actividades publicadas (correcto). La agenda se llena sola cuando la Ciudad actualice su página.
+
+## Iteración 4: más fuentes para la agenda (2026-11-11)
+
+- **Registro de fuentes** (`src/events/sources.ts`): solo se importan fuentes con licencia abierta o permiso escrito, con la evidencia anotada. Habilitadas: Turismo BA y **Complejo Teatral** (organismo del GCBA, CC BY 2.5 AR; a confirmar por abogado para ese dominio).
+- **Fuentes privadas** (Alternativa Teatral, Microteatro, Teatro Ciego, Passline, Resident Advisor, Ticketek, Plateanet, Eventbrite): registradas con `permission: 'none'`, **no se recopilan sin permiso escrito**. Motivo: términos de uso y derechos sobre textos y fotos, y son los futuros clientes B2B. Kit de alianzas y email modelo en `research/05_ALIANZAS_FUENTES_PRIVADAS.md`.
+- **Lector genérico schema.org** (`src/events/jsonld.ts`) listo para socios que publiquen `Event`: solo CABA, fecha local, “gratis” solo si lo dicen, link a la fuente y a las entradas.
+- **Complejo Teatral:** 19 de 19 funciones leídas, hasta 4 semanas vista, con link a entradas (Ticketek). Títulos tal cual los publica la fuente (pasar de mayúsculas a minúsculas rompía nombres propios).
+- **Fechas:** nuevos casos “del 12 al 25 de noviembre” (el mes vale para ambos días) y “a partir del 5 de noviembre” (vigente esta semana).
+- **Tipos de actividad** normalizados a un conjunto fijo (Teatro, Música, Cine, Danza, Fiesta, Infantil, Exposición, Feria, Gastronomía, Deporte, Paseo, Otros); la validación rechaza cualquier otro.
+- **Identificadores estables** (título + lugar + horario publicado): evita duplicados de funciones recurrentes entre ejecuciones (bug encontrado al reimportar).
+- **Agenda:** filtro por tipo, botón “Entradas” cuando la fuente lo publica y fuente indicada en cada actividad.
+- **Workflow:** recorre todas las fuentes habilitadas (10 s entre una y otra); si una falla, las demás se publican igual y el workflow avisa.

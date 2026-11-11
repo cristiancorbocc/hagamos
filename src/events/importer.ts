@@ -31,6 +31,8 @@ export interface AgendaEvent {
   sourceLicense: string;
   /** Fecha (YYYY-MM-DD) en que se leyó de la fuente. */
   fetchedAt: string;
+  /** Link de compra publicado por la fuente (opcional). */
+  ticketUrl?: string;
 }
 
 export interface RawTurismoItem {
@@ -142,6 +144,12 @@ export function parseSchedule(text: string, week: { start: string; end: string }
   if (!t) return { ok: false, reason: 'sin días ni horarios' };
 
   const dates = new Set<string>();
+  // “del 12 al 25 de noviembre”, “7 y 8 de noviembre”: el mes del segundo día vale para el primero.
+  for (const m of t.matchAll(new RegExp(`\\b(\\d{1,2}) (?:al|y) (?:el )?(?:(?:${WEEKDAY_RE}) )?\\d{1,2} de (${MONTH_RE})`, 'g'))) {
+    const iso = resolveDayMonth(Number(m[1]), MONTHS.indexOf(m[2]!), week.start);
+    if (!iso) return { ok: false, reason: `fecha inexistente: ${m[0]}` };
+    dates.add(iso);
+  }
   for (const m of t.matchAll(new RegExp(`(\\d{1,2}) de (${MONTH_RE})`, 'g'))) {
     const iso = resolveDayMonth(Number(m[1]), MONTHS.indexOf(m[2]!), week.start);
     if (!iso) return { ok: false, reason: `fecha inexistente: ${m[0]}` };
@@ -169,12 +177,56 @@ export function parseSchedule(text: string, week: { start: string; end: string }
 
   const sorted = [...dates].sort();
   let start = sorted[0]!;
-  const end = sorted[sorted.length - 1]!;
+  let end = sorted[sorted.length - 1]!;
   if (/\bhasta\b/.test(t) && sorted.length === 1) start = week.start < end ? week.start : end;
+  // “A partir del 5 de noviembre” / “Desde el 5”: sin fin conocido → vigente hasta el final de la semana de referencia.
+  if (sorted.length === 1 && /\b(a partir del?|desde el?)\b/.test(t) && !/\bhasta\b/.test(t)) {
+    end = start > week.end ? start : week.end;
+    return { ok: true, start, end };
+  }
   if (daysBetween(start, end) > 366) return { ok: false, reason: 'rango mayor a un año' };
 
   const isRange = /\b(del|desde|hasta)\b/.test(t) || /\bal\b/.test(t);
   return isRange || sorted.length === 1 ? { ok: true, start, end } : { ok: true, start, end, days: sorted };
+}
+
+// ---------- Tipos de actividad (conjunto fijo para filtros claros) ----------
+
+export const CATEGORIES = [
+  'Teatro',
+  'Música',
+  'Cine',
+  'Danza',
+  'Fiesta',
+  'Infantil',
+  'Exposición',
+  'Feria',
+  'Gastronomía',
+  'Deporte',
+  'Paseo',
+  'Otros',
+] as const;
+export type Category = (typeof CATEGORIES)[number];
+
+const CATEGORY_MAP: Array<[RegExp, Category]> = [
+  [/teatr|theat|fiba|microteatr|stand ?up|comedia|comedy|impro/, 'Teatro'],
+  [/music|opera|concierto|recital|jazz|tango|rock/, 'Música'],
+  [/cine|pelicul|film/, 'Cine'],
+  [/danza|ballet/, 'Danza'],
+  [/fiesta|boliche|club|electronic|dj|noche/, 'Fiesta'],
+  [/infantil|titere|nin/, 'Infantil'],
+  [/exposici|muestra|artes visuales|fotogaler|museo/, 'Exposición'],
+  [/feria|mercado/, 'Feria'],
+  [/gastronom|cena|vino|cerveza/, 'Gastronomía'],
+  [/deport|carrera|maraton/, 'Deporte'],
+  [/visita|recorrido|paseo|tour|aire libre/, 'Paseo'],
+];
+
+/** Lleva cualquier categoría de una fuente al conjunto fijo. Lo desconocido va a “Otros”. */
+export function normalizeCategory(raw: string): Category {
+  const t = normalize(raw);
+  for (const [re, cat] of CATEGORY_MAP) if (re.test(t)) return cat;
+  return 'Otros';
 }
 
 // ---------- Extracción y normalización ----------
@@ -239,10 +291,11 @@ export function normalizeItem(
   if (!parsed.ok) return { rejected: parsed.reason };
   const free = raw.precio_filtro?.trim() === '0' || /\bgratis\b/i.test(raw.tags ?? '') ? true : null;
   const event: AgendaEvent = {
-    id: `tba-${hashId(`${title}|${parsed.start}|${raw.proveedor ?? ''}`)}`,
+    // Estable entre semanas: título + lugar + horario publicado.
+    id: `tba-${hashId(`${title}|${raw.proveedor ?? ''}|${schedule}`)}`,
     title,
     description: clean(raw.descripcion, 400),
-    category: clean(raw.categoria_actividad_filtro, 40) || 'Evento',
+    category: normalizeCategory(clean(raw.categoria_actividad_filtro, 40)),
     venue: clean(raw.proveedor, 120),
     address: clean(raw.calle_altura, 160),
     barrio: clean(raw.barrio, 60),
@@ -325,9 +378,12 @@ export function validateEvent(e: unknown): string[] {
   for (const k of ['start', 'end', 'fetchedAt'] as const)
     if (typeof r[k] !== 'string' || !ISO_DATE.test(r[k] as string)) errors.push(`${k} debe ser YYYY-MM-DD`);
   if (typeof r.start === 'string' && typeof r.end === 'string' && r.end < r.start) errors.push('end anterior a start');
+  if (typeof r.category === 'string' && !(CATEGORIES as readonly string[]).includes(r.category)) errors.push('category fuera del conjunto fijo');
   if (!(r.free === true || r.free === null)) errors.push('free debe ser true o null');
   for (const k of ['lat', 'lng'] as const) if (!(r[k] === null || typeof r[k] === 'number')) errors.push(`${k} inválido`);
   if (typeof r.sourceUrl === 'string' && !/^https?:\/\//.test(r.sourceUrl)) errors.push('sourceUrl debe ser http(s)');
+  if (r.ticketUrl !== undefined && !(typeof r.ticketUrl === 'string' && /^https?:\/\//.test(r.ticketUrl)))
+    errors.push('ticketUrl debe ser http(s)');
   if (r.days !== undefined && !(Array.isArray(r.days) && r.days.every((d) => typeof d === 'string' && ISO_DATE.test(d))))
     errors.push('days inválido');
   return errors;
