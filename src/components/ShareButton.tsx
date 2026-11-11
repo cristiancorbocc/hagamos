@@ -24,10 +24,10 @@ export function ShareButton({ mission, className = 'btn btn--secondary' }: Share
     const data = buildShareData(mission, SITE_URL);
     const outcome = await shareIdea(data);
     setBusy(false);
-    if (outcome === 'copied') announce('Copiamos la idea y el enlace. Ya pueden pegarlo donde quieran.');
+    if (outcome === 'copied') announce('Copiado. Pegalo donde quieras.');
     if (outcome === 'manual') {
       setManualText(shareText(data));
-      announce('No pudimos copiar automáticamente: el texto quedó seleccionado para copiarlo a mano.');
+      announce('No pudimos copiarlo solo: te dejamos el texto seleccionado para que lo copies.');
       requestAnimationFrame(() => {
         fieldRef.current?.focus();
         fieldRef.current?.select();

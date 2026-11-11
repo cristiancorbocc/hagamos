@@ -6,14 +6,14 @@ import { ShareButton } from '../components/ShareButton';
 import { WhatsAppButton } from '../components/WhatsAppButton';
 import { STYLE_LABEL, VARIANT_LABEL, prepLabel } from '../domain/labels';
 import type { MissionVariants } from '../domain/types';
-import { Link } from '../router';
+import { Link, useRouter } from '../router';
 import { useAppState } from '../state/AppState';
 import type { Feedback } from '../storage/guestStorage';
 
 const FEEDBACK_OPTIONS: Array<{ value: Feedback; label: string }> = [
-  { value: 'liked', label: 'Nos gustó' },
-  { value: 'meh', label: 'Más o menos' },
-  { value: 'not-for-us', label: 'No era para nosotros' },
+  { value: 'liked', label: '¡Un golazo!' },
+  { value: 'meh', label: 'Zafó' },
+  { value: 'not-for-us', label: 'Ni ahí' },
 ];
 
 const VARIANT_ORDER: Array<keyof MissionVariants> = ['home', 'outdoors', 'rain', 'lowEnergy'];
@@ -22,18 +22,20 @@ export function IdeaDetailPage({ id }: { id: string }) {
   const { catalog, guest, markDone, backToLater, setFeedback } = useAppState();
   const stepsRef = useRef<HTMLHeadingElement>(null);
   const mission = catalog.find((m) => m.id === id);
+  const { previous } = useRouter();
+  // Volver a donde estabas (resultados, guardadas, inicio); si entraste directo, a buscar planes.
+  const backTo = previous && !previous.startsWith('/idea/') ? previous : '/ideas';
 
   if (!mission) {
     return (
       <div className="detail">
-        <PageHeading title="Esta idea no está disponible" />
+        <PageHeading title="Este plan no está disponible" />
         <p>
-          Puede que el enlace esté incompleto o que la idea ya no esté en esta versión del
-          catálogo.
+          Puede que el link esté incompleto o que el plan ya no esté en el catálogo.
         </p>
         <div className="button-row">
           <Link to="/ideas" className="btn btn--primary">
-            Buscar otras ideas
+            Buscar otros planes
           </Link>
           <Link to="/guardadas" className="btn btn--secondary">
             Ver guardadas
@@ -50,7 +52,7 @@ export function IdeaDetailPage({ id }: { id: string }) {
   return (
     <article className="detail">
       <p className="detail-back">
-        <Link to="/ideas">← Volver a las ideas</Link>
+        <Link to={backTo}>← Volver</Link>
       </p>
       <div className="card-top">
         <DraftBadge mission={mission} />
@@ -71,7 +73,7 @@ export function IdeaDetailPage({ id }: { id: string }) {
               stepsRef.current?.focus();
             }}
           >
-            Hagamos esta
+            ¡Hagamos esta!
           </button>
           <SaveToggle mission={mission} />
           <WhatsAppButton mission={mission} />
@@ -88,7 +90,7 @@ export function IdeaDetailPage({ id }: { id: string }) {
             <li key={i}>{s}</li>
           ))}
         </ol>
-        <p className="adapt-note">Pueden adaptarla o pasarla: nada de esto es obligatorio.</p>
+        <p className="adapt-note">Adaptala como quieran: nada de esto es obligatorio.</p>
       </section>
 
       {(mission.materialsOptional.length > 0 || mission.optionalCosts.length > 0 || mission.requiredCost) && (
@@ -150,20 +152,20 @@ export function IdeaDetailPage({ id }: { id: string }) {
       <section className="detail-section detail-done" aria-labelledby="done-h">
         {!done ? (
           <>
-            <h2 id="done-h">¿La hicieron?</h2>
-            <p>Si la marcan como hecha, queda en “Hechas” en este dispositivo.</p>
+            <h2 id="done-h">¿Ya la hicieron?</h2>
+            <p>Si la marcás como hecha, queda en “Hechas”.</p>
             <div className="button-row">
               <button type="button" className="btn btn--primary" onClick={() => markDone(mission.id)}>
                 ¡La hicimos!
               </button>
               <Link to="/ideas" className="btn btn--secondary">
-                Otra idea
+                Otro plan
               </Link>
             </div>
           </>
         ) : (
           <>
-            <h2 id="done-h">Plan hecho. ¿Cómo les fue?</h2>
+            <h2 id="done-h">¿Qué tal estuvo?</h2>
             <p className="choice-description">Opcional. La respuesta queda solo en este dispositivo.</p>
             <div className="button-row" role="group" aria-labelledby="done-h">
               {FEEDBACK_OPTIONS.map((o) => (
@@ -185,7 +187,7 @@ export function IdeaDetailPage({ id }: { id: string }) {
                 Volver a “Para después”
               </button>
               <Link to="/ideas" className="btn btn--secondary">
-                Buscar otra idea
+                Buscar otro plan
               </Link>
             </div>
           </>

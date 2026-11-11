@@ -32,8 +32,7 @@ export function ClearData() {
     <section className="clear-data" aria-labelledby={`${titleId}-h`}>
       <h2 id={`${titleId}-h`}>Datos en este dispositivo</h2>
       <p>
-        Guardadas, hechas, sus últimas respuestas y comentarios quedan solo en este navegador. Si
-        usan un dispositivo compartido, conviene borrarlos al terminar.
+        Tus guardadas, hechas, búsquedas y comentarios quedan solo en este navegador. Si usás un dispositivo compartido, conviene borrarlos al terminar.
       </p>
       {!confirming ? (
         <button
@@ -47,8 +46,7 @@ export function ClearData() {
       ) : (
         <div className="confirm-panel" role="group" aria-labelledby={titleId}>
           <p id={titleId} ref={confirmRef} tabIndex={-1} className="confirm-title">
-            ¿Borrar todo? Se eliminan guardadas, hechas, respuestas y preferencias de HAGAMOS en este
-            navegador. No se puede deshacer.
+            ¿Borramos todo? Se van tus guardadas, hechas, búsquedas y preferencias de este navegador. No se puede deshacer.
           </p>
           <div className="button-row">
             <button

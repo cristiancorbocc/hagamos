@@ -22,6 +22,8 @@ export interface PageMeta {
   jsonLd: JsonLd[];
   /** Incluir en sitemap y llms.txt. */
   listed: boolean;
+  /** Página privada o de error: siempre noindex y sin canonical. */
+  noindex?: boolean;
 }
 
 export const absoluteUrl = (path: string) => `${SITE_URL}${path === '/' ? '/' : path}`;
@@ -122,7 +124,7 @@ export function seoPages(missions: readonly Mission[], events: readonly AgendaEv
     {
       path: '/',
       file: 'index.html',
-      title: `${SITE_NAME} · ¿Qué hacemos hoy? Planes para parejas y amigos`,
+      title: `${SITE_NAME} · ¿Qué hacemos hoy en Buenos Aires?`,
       description: SITE_DESCRIPTION,
       type: 'website',
       jsonLd: [websiteLd()],
@@ -133,7 +135,7 @@ export function seoPages(missions: readonly Mission[], events: readonly AgendaEv
       file: 'ideas.html',
       title: `Buscar un plan · ${SITE_NAME}`,
       description:
-        'Elegí con quién salís, cuánto tiempo y qué presupuesto tenés, y recibí hasta tres ideas de planes al toque.',
+        'Decí con quién salís, cuánto tiempo y qué presupuesto tenés, y recibí hasta tres planes al toque.',
       type: 'website',
       jsonLd: [],
       listed: true,
@@ -166,6 +168,26 @@ export function seoPages(missions: readonly Mission[], events: readonly AgendaEv
       jsonLd: [howToLd(m), breadcrumbLd(m)],
       listed: true,
     })),
+    {
+      path: '/guardadas',
+      file: 'guardadas.html',
+      title: `Guardadas · ${SITE_NAME}`,
+      description: 'Tus planes guardados y hechos, solo en este dispositivo.',
+      type: 'website',
+      jsonLd: [],
+      listed: false,
+      noindex: true,
+    },
+    {
+      path: '/404',
+      file: '404.html',
+      title: `Esta página no existe · ${SITE_NAME}`,
+      description: 'La página que buscás no existe.',
+      type: 'website',
+      jsonLd: [],
+      listed: false,
+      noindex: true,
+    },
   ];
 }
 
@@ -185,8 +207,8 @@ export function headTags(page: PageMeta, indexing = INDEXING_ENABLED): string {
   return [
     `<title>${escapeText(page.title)}</title>`,
     `<meta name="description" content="${escapeAttr(page.description)}" />`,
-    `<meta name="robots" content="${robotsContent(indexing)}" />`,
-    `<link rel="canonical" href="${url}" />`,
+    `<meta name="robots" content="${robotsContent(indexing && !page.noindex)}" />`,
+    ...(page.noindex ? [] : [`<link rel="canonical" href="${url}" />`]),
     `<meta property="og:site_name" content="${SITE_NAME}" />`,
     `<meta property="og:locale" content="es_AR" />`,
     `<meta property="og:type" content="${page.type}" />`,

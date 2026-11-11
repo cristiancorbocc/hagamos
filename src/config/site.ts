@@ -1,6 +1,6 @@
 // Configuración pública del sitio (SEO / GEO / AEO).
 
-export const SITE_NAME = 'HAGAMOS';
+export const SITE_NAME = 'Che, hagamos';
 
 /** URL canónica. Cambiar cuando haya dominio propio aprobado. */
 export const SITE_URL = 'https://hagamos.pages.dev';
@@ -13,4 +13,4 @@ export const SITE_URL = 'https://hagamos.pages.dev';
 export const INDEXING_ENABLED = false;
 
 export const SITE_DESCRIPTION =
-  'Planes para parejas, amigos y grupos: elegí con quién salís, tu tiempo y presupuesto, y recibí tres ideas al toque. Sin registrarse.';
+  'Planes en Buenos Aires en pareja, con amigos o en grupo: decí con quién salís y recibí tres ideas al toque, más la agenda de la ciudad. Sin registrarte.';

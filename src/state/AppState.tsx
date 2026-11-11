@@ -197,7 +197,7 @@ export function AppStateProvider({
   const save = useCallback(
     (id: string) => {
       commitGuest((prev) => withSaved(prev, id, now()));
-      announce(`Guardada ${persistNote}, en “Para después”.`);
+      announce(`Listo, quedó en “Para después” (${persistNote}).`);
     },
     [commitGuest, now, announce, persistNote],
   );
@@ -205,7 +205,7 @@ export function AppStateProvider({
   const restoreItem = useCallback(
     (item: SavedItem) => {
       commitGuest((prev) => withRestored(prev, item));
-      announce('Listo, la recuperamos.');
+      announce('Listo, volvió.');
     },
     [commitGuest, announce],
   );
@@ -222,14 +222,14 @@ export function AppStateProvider({
     [commitGuest, announce, restoreItem],
   );
 
-  const unsave = useCallback((id: string) => removeWithUndo(id, 'Quitada de guardadas.'), [removeWithUndo]);
-  const remove = useCallback((id: string) => removeWithUndo(id, 'Quitada de la lista.'), [removeWithUndo]);
+  const unsave = useCallback((id: string) => removeWithUndo(id, 'Sacada de guardadas.'), [removeWithUndo]);
+  const remove = useCallback((id: string) => removeWithUndo(id, 'Sacada de la lista.'), [removeWithUndo]);
 
   const markDone = useCallback(
     (id: string) => {
       const prevItem = guestRef.current.items[id];
       commitGuest((prev) => withDone(prev, id, now()));
-      announce('Plan hecho. Quedó en “Hechas”.', {
+      announce('¡Bien ahí! Quedó en “Hechas”.', {
         label: 'Deshacer',
         run: () =>
           prevItem ? restoreItem(prevItem) : commitGuest((prev) => withoutItem(prev, id)),
@@ -249,7 +249,7 @@ export function AppStateProvider({
   const setFeedback = useCallback(
     (id: string, feedback: Feedback) => {
       commitGuest((prev) => withFeedback(prev, id, feedback));
-      announce('Gracias. La respuesta queda solo en este dispositivo.');
+      announce('Gracias por contarnos. Queda solo en tu dispositivo.');
     },
     [commitGuest, announce],
   );
@@ -266,8 +266,8 @@ export function AppStateProvider({
     setRecoveredNotice(false);
     announce(
       ok
-        ? 'Borramos todos los datos de HAGAMOS en este dispositivo.'
-        : 'No pudimos borrar todo el almacenamiento del navegador. Prueben borrar los datos del sitio desde la configuración del navegador.',
+        ? 'Listo, borramos todo lo de la app en este dispositivo.'
+        : 'No pudimos borrar todo el almacenamiento del navegador. Probá borrar los datos del sitio desde la configuración del navegador.',
     );
   }, [local, sessionKV, announce]);
 

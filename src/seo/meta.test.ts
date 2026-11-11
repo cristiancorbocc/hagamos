@@ -67,6 +67,8 @@ describe('páginas y metadatos', () => {
       ['/agenda', 'agenda.html'],
       ['/como-funciona', 'como-funciona.html'],
       ['/idea/idea-x', 'idea/idea-x.html'],
+      ['/guardadas', 'guardadas.html'],
+      ['/404', '404.html'],
     ]);
   });
 
@@ -123,7 +125,7 @@ describe('archivos para buscadores', () => {
 
   it('llms.txt enumera las ideas con enlace', () => {
     const txt = llmsTxt([mission]);
-    expect(txt.startsWith('# HAGAMOS')).toBe(true);
+    expect(txt.startsWith('# Che, hagamos')).toBe(true);
     expect(txt).toContain(`(${SITE_URL}/idea/idea-x): Un gancho.`);
   });
 });
@@ -195,5 +197,19 @@ describe('agenda en SEO', () => {
   it('la página /agenda lleva los eventos como datos estructurados', () => {
     const agenda = seoPages([], [event]).find((p) => p.path === '/agenda')!;
     expect(agenda.jsonLd).toHaveLength(1);
+  });
+});
+
+describe('páginas privadas y de error', () => {
+  it('/guardadas y 404 son noindex, sin canonical y fuera del sitemap', () => {
+    const pages = seoPages([]);
+    for (const path of ['/guardadas', '/404']) {
+      const p = pages.find((x) => x.path === path)!;
+      expect(p.listed).toBe(false);
+      const head = headTags(p, true); // aun con la indexación encendida
+      expect(head).toContain('content="noindex, nofollow"');
+      expect(head).not.toContain('rel="canonical"');
+    }
+    expect(sitemapXml(pages, '2026-11-11')).not.toMatch(/guardadas|404/);
   });
 });

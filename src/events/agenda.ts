@@ -35,7 +35,14 @@ export function filterRange(filter: AgendaFilter, today: string): [string, strin
 
 export function occursBetween(e: AgendaEvent, from: string, to: string): boolean {
   if (e.days) return e.days.some((d) => d >= from && d <= to);
-  return e.end >= from && e.start <= to;
+  if (e.end < from || e.start > to) return false;
+  if (!e.weekdays) return true;
+  // Recurrente con días conocidos: ¿hay función algún día del rango pedido?
+  const last = e.end < to ? e.end : to;
+  for (let d = e.start > from ? e.start : from; d <= last; d = addDays(d, 1)) {
+    if (e.weekdays.includes(fromIso(d).getUTCDay())) return true;
+  }
+  return false;
 }
 
 export function filterEvents(
@@ -52,11 +59,67 @@ const DAY_FMT = new Intl.DateTimeFormat('es-AR', { weekday: 'short', day: 'numer
 
 export const formatDay = (iso: string) => DAY_FMT.format(fromIso(iso)).replace(/\./g, '');
 
-/** “sáb 31 oct”, “mié 28 oct y jue 29 oct” o “Del vie 30 oct al dom 1 nov”. */
-export function formatDates(e: Pick<AgendaEvent, 'start' | 'end' | 'days'>): string {
+const WEEKDAY_SHORT = ['dom', 'lun', 'mar', 'mié', 'jue', 'vie', 'sáb'];
+
+/** Días de función en orden lunes→domingo: “jue, vie, sáb y dom”. */
+export function formatWeekdays(weekdays: number[]): string {
+  if (weekdays.length === 7) return 'todos los días';
+  const names = [...weekdays].sort((a, b) => ((a + 6) % 7) - ((b + 6) % 7)).map((d) => WEEKDAY_SHORT[d]!);
+  return names.length === 1 ? names[0]! : `${names.slice(0, -1).join(', ')} y ${names[names.length - 1]}`;
+}
+
+/**
+ * “sáb 31 oct”, “mié 28 oct y jue 29 oct”, “Del vie 30 oct al dom 1 nov”, “Hasta el sáb 28 nov”
+ * (si ya empezó) o “En cartelera · jue, vie, sáb y dom”.
+ */
+export function formatDates(
+  e: Pick<AgendaEvent, 'start' | 'end' | 'days' | 'recurring' | 'weekdays'>,
+  today?: string,
+): string {
+  if (e.recurring) return e.weekdays ? `En cartelera · ${formatWeekdays(e.weekdays)}` : 'En cartelera';
   if (e.days && e.days.length > 1) return e.days.map(formatDay).join(' y ');
   if (e.start === e.end) return formatDay(e.start);
+  if (today && e.start < today && e.end > today) return `Hasta el ${formatDay(e.end)}`;
   return `Del ${formatDay(e.start)} al ${formatDay(e.end)}`;
+}
+
+const SMALL_WORDS = new Set(['a', 'al', 'con', 'de', 'del', 'el', 'en', 'la', 'las', 'lo', 'los', 'o', 'para', 'por', 'un', 'una', 'y']);
+
+/**
+ * Títulos que la fuente publica en MAYÚSCULAS → “Título Así”, conservando números romanos.
+ * Solo para mostrar: el dato original no se toca. Títulos con mayúsculas y minúsculas quedan igual.
+ */
+export function displayTitle(title: string): string {
+  const letters = title.replace(/[^A-Za-zÁÉÍÓÚÜÑáéíóúüñ]/g, '');
+  // Siglas sueltas (“FIBA”, “BAFICI”) quedan como están.
+  if (letters !== letters.toUpperCase() || (!/\s/.test(title.trim()) && letters.length <= 6)) return title;
+  return title
+    .toLocaleLowerCase('es-AR')
+    .split(/(\s+)/)
+    .map((word, i) => {
+      if (/^\s+$/.test(word)) return word;
+      if (i > 0 && /^[ivxlcdm]{1,4}$/.test(word)) return word.toUpperCase();
+      if (i > 0 && SMALL_WORDS.has(word)) return word;
+      return word.replace(/^([^a-záéíóúüñ]*)([a-záéíóúüñ])/, (_m, pre: string, ch: string) => pre + ch.toLocaleUpperCase('es-AR'));
+    })
+    .join('');
+}
+
+/** Mensaje de WhatsApp para proponer una actividad al grupo. */
+export function eventWhatsappUrl(e: AgendaEvent): string {
+  const where = e.venue ? ` · ${e.venue}` : '';
+  const message = `Che, ¿hagamos esto? ${displayTitle(e.title)} · ${formatDates(e)}${where}\n${e.sourceUrl}`;
+  return `https://wa.me/?text=${encodeURIComponent(message)}`;
+}
+
+/** Destacados para la portada: próximos 7 días; primero funciones con fecha por venir, luego en curso, al final recurrentes. */
+export function highlights(events: readonly AgendaEvent[], today: string, max = 3): AgendaEvent[] {
+  const rank = (e: AgendaEvent) => (e.recurring ? 2 : e.start < today ? 1 : 0);
+  const next = (e: AgendaEvent) => (e.start < today ? today : e.start);
+  return filterEvents(events, 'week', today)
+    .slice()
+    .sort((a, b) => rank(a) - rank(b) || next(a).localeCompare(next(b)))
+    .slice(0, max);
 }
 
 /** Enlace a mapas con coordenadas si las hay; si no, con la dirección en CABA. */

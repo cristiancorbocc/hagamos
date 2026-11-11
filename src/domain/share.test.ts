@@ -8,7 +8,7 @@ const data = buildShareData(mission, 'https://ejemplo.test/');
 describe('buildShareData', () => {
   it('incluye solo la idea pública y su enlace', () => {
     expect(data).toEqual({
-      title: 'HAGAMOS: Un plan',
+      title: 'Che, hagamos: Un plan',
       text: 'Un plan. Algo lindo.',
       url: 'https://ejemplo.test/idea/carta-001',
     });
@@ -65,6 +65,6 @@ describe('whatsappUrl', () => {
     const url = whatsappUrl(data);
     expect(url.startsWith('https://wa.me/?text=')).toBe(true);
     const text = decodeURIComponent(url.split('text=')[1]!);
-    expect(text).toBe('¿Hacemos esto? Un plan. Algo lindo.\nhttps://ejemplo.test/idea/carta-001');
+    expect(text).toBe('Che, ¿hagamos esto? Un plan. Algo lindo.\nhttps://ejemplo.test/idea/carta-001');
   });
 });

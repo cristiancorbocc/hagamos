@@ -36,7 +36,7 @@ describe('fechas: casos nuevos del Complejo Teatral', () => {
   });
 
   it('“A partir del 5 de noviembre”: sigue vigente esta semana', () => {
-    expect(parseSchedule('A partir del 5 de noviembre', WEEK)).toEqual({ ok: true, start: '2026-11-05', end: '2026-11-16' });
+    expect(parseSchedule('A partir del 5 de noviembre', WEEK)).toEqual({ ok: true, start: '2026-11-05', end: '2026-11-16', recurring: true });
   });
 
   it('“El viernes 20 y el domingo 22 de noviembre”: días puntuales', () => {
@@ -47,7 +47,7 @@ describe('fechas: casos nuevos del Complejo Teatral', () => {
   });
 
   it('“Martes a viernes, 14 a 21 horas”: recurrente de esta semana, horarios ignorados', () => {
-    expect(parseSchedule('Martes a viernes, 14 a 21 horas', WEEK)).toEqual({ ok: true, ...WEEK });
+    expect(parseSchedule('Martes a viernes, 14 a 21 horas', WEEK)).toEqual({ ok: true, ...WEEK, recurring: true, weekdays: [2, 3, 4, 5] });
   });
 });
 

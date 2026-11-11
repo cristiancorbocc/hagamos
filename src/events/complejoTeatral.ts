@@ -123,6 +123,8 @@ export function importComplejoTeatral(
       fetchedAt: today,
     };
     if (parsed.days) event.days = parsed.days;
+    if (parsed.recurring) event.recurring = true;
+    if (parsed.weekdays) event.weekdays = parsed.weekdays;
     if (c.ticketUrl) event.ticketUrl = c.ticketUrl;
     if (validateEvent(event).length > 0) {
       report.rejected.push({ title: c.title, schedule: c.date, reason: 'evento inválido' });

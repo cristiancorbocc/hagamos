@@ -26,7 +26,7 @@ export function MissionCard({ mission, headingLevel = 2, actions = true }: Missi
       {actions && (
         <div className="card-actions">
           <Link to={ideaPath(mission.id)} className="btn btn--primary">
-            Ver esta idea<span className="visually-hidden">: {mission.title}</span>
+            Ver el plan<span className="visually-hidden">: {mission.title}</span>
           </Link>
           <SaveToggle mission={mission} />
           <WhatsAppButton mission={mission} />

@@ -81,8 +81,8 @@ describe('fechas de cada actividad (casos reales de la fuente)', () => {
   });
 
   it('recurrentes sin fecha → válidas solo para la semana publicada', () => {
-    expect(ok('Jueves a domingos, 20 h.')).toEqual({ ok: true, ...WEEK });
-    expect(ok('Todos los días, de 10 a 18 h.')).toEqual({ ok: true, ...WEEK });
+    expect(ok('Jueves a domingos, 20 h.')).toEqual({ ok: true, ...WEEK, recurring: true, weekdays: [0, 4, 5, 6] });
+    expect(ok('Todos los días, de 10 a 18 h.')).toEqual({ ok: true, ...WEEK, recurring: true, weekdays: [0, 1, 2, 3, 4, 5, 6] });
   });
 
   it('“hasta” arranca en la semana publicada', () => {
