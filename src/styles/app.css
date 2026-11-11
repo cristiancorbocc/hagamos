@@ -1289,3 +1289,20 @@ html:has(.toast--visible) {
     outline: 2px solid CanvasText;
   }
 }
+
+/* ---------- Preguntas frecuentes ---------- */
+
+.faq {
+  display: grid;
+  gap: var(--s4);
+  margin: 0;
+}
+
+.faq-item dt {
+  font-weight: 600;
+  margin-bottom: var(--s1);
+}
+
+.faq-item dd {
+  margin: 0;
+}

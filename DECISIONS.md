@@ -79,3 +79,13 @@ Decisiones reversibles tomadas por Claude bajo el mandato de `00_CLAUDE_AUTONOMO
 - Verificación: lint OK, typecheck OK, 206/206 tests, build OK (0 borradores en el bundle), revisión visual a 360 px en claro y oscuro.
 - **Links de prueba con borradores (aprobado por el CEO, 2026-11-10, opción "con el link"):** en Cloudflare, las ramas distintas de `main` se construyen con borradores etiquetados; `main` (hagamos.pages.dev) nunca. Quien tenga el link de una rama ve contenido no aprobado. Para restringirlo más adelante: Cloudflare Access.
 - **Link único para feedback (decisión del CEO, 2026-11-10):** hagamos.pages.dev siempre tiene la última versión y muestra los borradores etiquetados mientras `BETA_SHOWS_DRAFTS = true` (`src/content/selectCatalog.ts`). Reemplaza la regla anterior de “ramas con borradores, main sin borradores”. Antes del lanzamiento comercial se pasa a `false`. El sitio sigue con `noindex`.
+
+## Iteración 2: SEO / GEO / AEO (2026-11-10)
+
+- **Pre-render en el build** (`src/entry-server.tsx` + `scripts/prerender.mjs`): cada página pública se entrega como HTML completo (inicio, buscador, cómo funciona y una página por idea), legible para Google y para asistentes de IA que no ejecutan JavaScript. El navegador después toma el control como antes.
+- **Datos estructurados:** `WebSite` (inicio), `FAQPage` (cómo funciona; idéntico a las preguntas visibles), `HowTo` con pasos y tiempos + `BreadcrumbList` (cada idea).
+- **Metadatos por página:** título único, descripción ≤ 160 caracteres, canonical, Open Graph y Twitter.
+- **Archivos generados:** `sitemap.xml`, `robots.txt`, `llms.txt` (resumen para modelos de lenguaje) y `_headers`.
+- **Interruptor `INDEXING_ENABLED = false`** (`src/config/site.ts`, decisión del CEO): noindex en todo y robots bloqueado hasta aprobar el nombre. Al pasarlo a `true`: index, sitemap en robots, crawlers de IA permitidos y `/guardadas` excluida.
+- **Compartir y WhatsApp usan siempre `SITE_URL`** (hagamos.pages.dev), también desde localhost o previews.
+- Pendiente: imagen para redes (`og:image`), que requiere diseño aprobado.
