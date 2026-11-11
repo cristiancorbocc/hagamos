@@ -185,7 +185,7 @@ describe('agenda en SEO', () => {
       name: 'Terror sinfónico',
       startDate: '2026-11-14',
       isAccessibleForFree: true,
-      url: 'https://turismo.buenosaires.gob.ar/es/article/terror',
+      url: 'https://hagamos.pages.dev/agenda/tba-x',
     });
     expect(JSON.stringify(ld)).toContain('Ciudad Autónoma de Buenos Aires');
   });

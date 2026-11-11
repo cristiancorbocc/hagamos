@@ -3,7 +3,11 @@
     "id": "carta-007",
     "version": 1,
     "locale": "es-AR",
-    "audience": ["couple", "friends", "group"],
+    "audience": [
+      "couple",
+      "friends",
+      "group"
+    ],
     "title": "Picnic con lo que haya",
     "hook": "Armen una merienda con lo que ya tienen y llévenla a un lugar distinto de siempre.",
     "steps": [
@@ -13,24 +17,38 @@
       "Al terminar, elijan entre todos qué repetirían la próxima vez."
     ],
     "estimatedMinutes": 90,
-    "durationBand": ["medium"],
+    "durationBand": [
+      "medium"
+    ],
     "requiredCost": false,
     "budgetBand": "low_optional_cost",
-    "optionalCosts": ["Algo para comer o tomar, si deciden comprarlo"],
+    "optionalCosts": [
+      "Algo para comer o tomar, si deciden comprarlo"
+    ],
     "setting": "either",
     "environment": "both",
     "energy": "calm",
-    "styles": ["calm", "teamwork"],
+    "styles": [
+      "calm",
+      "teamwork"
+    ],
     "prepMinutes": 15,
-    "materialsOptional": ["Mantel, toalla o manta", "Comida que ya tengan"],
+    "materialsOptional": [
+      "Mantel, toalla o manta",
+      "Comida que ya tengan"
+    ],
     "variants": {
       "rain": "Hagan el picnic en el piso de casa, lejos de la mesa de siempre.",
       "lowEnergy": "Reduzcan el plan a una merienda corta sin moverse de casa.",
       "home": "Elijan un rincón de casa distinto y armen ahí la merienda.",
       "outdoors": "Elijan una plaza o parque que ya conozcan; la app no verifica horarios, seguridad ni accesibilidad del lugar."
     },
-    "safetyNotes": ["Tengan en cuenta alergias o restricciones alimentarias de cada persona."],
-    "accessibilityNotes": ["Pueden sentarse en sillas en lugar del piso; el plan no depende de la postura."],
+    "safetyNotes": [
+      "Tengan en cuenta alergias o restricciones alimentarias de cada persona."
+    ],
+    "accessibilityNotes": [
+      "Pueden sentarse en sillas en lugar del piso; el plan no depende de la postura."
+    ],
     "editorialStatus": "draft",
     "published": false,
     "createdAt": "2026-11-10T00:00:00Z",
@@ -50,16 +68,28 @@
       "Coman sin pantallas y voten qué cambiarían la próxima vez."
     ],
     "estimatedMinutes": 75,
-    "durationBand": ["short", "medium"],
+    "durationBand": [
+      "short",
+      "medium"
+    ],
     "requiredCost": false,
     "budgetBand": "low_optional_cost",
-    "optionalCosts": ["Un ingrediente extra, si quieren sumarlo"],
+    "optionalCosts": [
+      "Un ingrediente extra, si quieren sumarlo"
+    ],
     "setting": "home",
     "environment": "indoors",
     "energy": "mixed",
-    "styles": ["teamwork", "creative", "play"],
+    "styles": [
+      "teamwork",
+      "creative",
+      "play"
+    ],
     "prepMinutes": 5,
-    "materialsOptional": ["Ingredientes que ya tengan", "Utensilios básicos"],
+    "materialsOptional": [
+      "Ingredientes que ya tengan",
+      "Utensilios básicos"
+    ],
     "variants": {
       "lowEnergy": "Armen algo sin fuego: una tabla, una ensalada o un sándwich creativo.",
       "home": "Usen solo lo que ya hay en casa; no hace falta comprar nada."
@@ -67,7 +97,9 @@
     "safetyNotes": [
       "Cuidado con cuchillos, calor y alergias; quien no se sienta cómodo con una tarea puede elegir otra."
     ],
-    "accessibilityNotes": ["Repartan tareas según comodidad: una persona puede dirigir y la otra ejecutar."],
+    "accessibilityNotes": [
+      "Repartan tareas según comodidad: una persona puede dirigir y la otra ejecutar."
+    ],
     "editorialStatus": "draft",
     "published": false,
     "createdAt": "2026-11-10T00:00:00Z",
@@ -77,7 +109,11 @@
     "id": "carta-009",
     "version": 1,
     "locale": "es-AR",
-    "audience": ["couple", "friends", "group"],
+    "audience": [
+      "couple",
+      "friends",
+      "group"
+    ],
     "title": "Torneo de juegos inventados",
     "hook": "Cada uno inventa un minijuego con objetos de casa y se juegan al mejor de tres.",
     "steps": [
@@ -87,22 +123,33 @@
       "El premio lo deciden en equipo y no puede costar plata: elegir la próxima película, por ejemplo."
     ],
     "estimatedMinutes": 50,
-    "durationBand": ["short"],
+    "durationBand": [
+      "short"
+    ],
     "requiredCost": false,
     "budgetBand": "free_required",
     "optionalCosts": [],
     "setting": "home",
     "environment": "indoors",
     "energy": "active",
-    "styles": ["play", "creative"],
+    "styles": [
+      "play",
+      "creative"
+    ],
     "prepMinutes": 10,
-    "materialsOptional": ["Medias, papeles, vasos de plástico o lo que tengan a mano"],
+    "materialsOptional": [
+      "Medias, papeles, vasos de plástico o lo que tengan a mano"
+    ],
     "variants": {
       "lowEnergy": "Inventen juegos que se jueguen sentados, con papel o con palabras.",
       "home": "Despejen un espacio y eviten objetos frágiles."
     },
-    "safetyNotes": ["Nada de juegos con riesgo de golpes, alturas o apuestas."],
-    "accessibilityNotes": ["Cada juego debe poder jugarse por todos; ajusten reglas a la movilidad de cada uno."],
+    "safetyNotes": [
+      "Nada de juegos con riesgo de golpes, alturas o apuestas."
+    ],
+    "accessibilityNotes": [
+      "Cada juego debe poder jugarse por todos; ajusten reglas a la movilidad de cada uno."
+    ],
     "editorialStatus": "draft",
     "published": false,
     "createdAt": "2026-11-10T00:00:00Z",
@@ -122,16 +169,25 @@
       "Vuelvan antes del tiempo acordado o cuando cualquiera de las dos personas quiera."
     ],
     "estimatedMinutes": 150,
-    "durationBand": ["medium", "long"],
+    "durationBand": [
+      "medium",
+      "long"
+    ],
     "requiredCost": false,
     "budgetBand": "free_required",
     "optionalCosts": [],
     "setting": "out",
     "environment": "outdoors",
     "energy": "active",
-    "styles": ["exploration", "play"],
+    "styles": [
+      "exploration",
+      "play"
+    ],
     "prepMinutes": 5,
-    "materialsOptional": ["Calzado cómodo", "Agua"],
+    "materialsOptional": [
+      "Calzado cómodo",
+      "Agua"
+    ],
     "variants": {
       "rain": "Hagan la búsqueda de tres cosas recorriendo la casa o mirando por la ventana.",
       "lowEnergy": "Achiquen el recorrido a unas pocas cuadras o elijan un lugar donde sentarse a mirar.",
@@ -141,7 +197,9 @@
       "No usen el teléfono mientras cruzan calles.",
       "Cualquiera de las dos personas puede cortar el paseo en cualquier momento."
     ],
-    "accessibilityNotes": ["Adapten distancia y ritmo; la búsqueda de tres cosas funciona también en recorridos cortos."],
+    "accessibilityNotes": [
+      "Adapten distancia y ritmo; la búsqueda de tres cosas funciona también en recorridos cortos."
+    ],
     "editorialStatus": "draft",
     "published": false,
     "createdAt": "2026-11-10T00:00:00Z",
@@ -161,23 +219,34 @@
       "Cierren eligiendo la respuesta que más les sorprendió."
     ],
     "estimatedMinutes": 90,
-    "durationBand": ["medium"],
+    "durationBand": [
+      "medium"
+    ],
     "requiredCost": true,
     "budgetBand": "flexible",
     "optionalCosts": [],
     "setting": "out",
     "environment": "indoors",
     "energy": "calm",
-    "styles": ["conversation", "calm"],
+    "styles": [
+      "conversation",
+      "calm"
+    ],
     "prepMinutes": 10,
-    "materialsOptional": ["Notas del teléfono o papel"],
+    "materialsOptional": [
+      "Notas del teléfono o papel"
+    ],
     "variants": {
       "rain": "Es un plan bajo techo; si prefieren no salir, hagan las preguntas en casa con un mate o un té.",
       "lowEnergy": "Elijan un lugar cerca y reduzcan la lista a tres preguntas en total.",
       "home": "Hagan las mismas preguntas en casa, sin gasto."
     },
-    "safetyNotes": ["Las preguntas son livianas y se pueden pasar; nada de temas que alguno no quiera tocar."],
-    "accessibilityNotes": ["Elijan un lugar accesible y con poco ruido si alguno lo necesita."],
+    "safetyNotes": [
+      "Las preguntas son livianas y se pueden pasar; nada de temas que alguno no quiera tocar."
+    ],
+    "accessibilityNotes": [
+      "Elijan un lugar accesible y con poco ruido si alguno lo necesita."
+    ],
     "editorialStatus": "draft",
     "published": false,
     "createdAt": "2026-11-10T00:00:00Z",
@@ -197,22 +266,33 @@
       "Pónganles título a los retratos y elijan de a dos cuál va a la “muestra”."
     ],
     "estimatedMinutes": 30,
-    "durationBand": ["short"],
+    "durationBand": [
+      "short"
+    ],
     "requiredCost": false,
     "budgetBand": "free_required",
     "optionalCosts": [],
     "setting": "home",
     "environment": "indoors",
     "energy": "calm",
-    "styles": ["creative", "play"],
+    "styles": [
+      "creative",
+      "play"
+    ],
     "prepMinutes": 2,
-    "materialsOptional": ["Papel y lápiz o una app de dibujo que ya tengan"],
+    "materialsOptional": [
+      "Papel y lápiz o una app de dibujo que ya tengan"
+    ],
     "variants": {
       "lowEnergy": "Hagan un solo retrato cada uno.",
       "home": "Cualquier papel sirve, incluso el dorso de un ticket."
     },
-    "safetyNotes": ["Es para reírse con, no de la otra persona: los retratos se guardan solo si ambos quieren."],
-    "accessibilityNotes": ["Pueden describir el retrato en palabras en lugar de dibujarlo."],
+    "safetyNotes": [
+      "Es para reírse con, no de la otra persona: los retratos se guardan solo si ambos quieren."
+    ],
+    "accessibilityNotes": [
+      "Pueden describir el retrato en palabras en lugar de dibujarlo."
+    ],
     "editorialStatus": "draft",
     "published": false,
     "createdAt": "2026-11-10T00:00:00Z",
@@ -222,7 +302,11 @@
     "id": "carta-013",
     "version": 1,
     "locale": "es-AR",
-    "audience": ["couple", "friends", "group"],
+    "audience": [
+      "couple",
+      "friends",
+      "group"
+    ],
     "title": "La torre de lo que encuentren",
     "hook": "Tienen quince minutos para construir en equipo la torre más alta con objetos de casa.",
     "steps": [
@@ -232,22 +316,33 @@
       "Saquen una foto si quieren y desarmen en equipo."
     ],
     "estimatedMinutes": 30,
-    "durationBand": ["short"],
+    "durationBand": [
+      "short"
+    ],
     "requiredCost": false,
     "budgetBand": "free_required",
     "optionalCosts": [],
     "setting": "home",
     "environment": "indoors",
     "energy": "mixed",
-    "styles": ["teamwork", "play"],
+    "styles": [
+      "teamwork",
+      "play"
+    ],
     "prepMinutes": 0,
-    "materialsOptional": ["Objetos irrompibles que tengan a mano"],
+    "materialsOptional": [
+      "Objetos irrompibles que tengan a mano"
+    ],
     "variants": {
       "lowEnergy": "Construyan sentados, sobre una mesa, con objetos chicos.",
       "home": "Despejen un espacio sin cosas frágiles alrededor."
     },
-    "safetyNotes": ["Nada de subirse a sillas ni usar objetos pesados o de vidrio."],
-    "accessibilityNotes": ["Algunas personas pueden elegir objetos y otras apilar, y después cambiar."],
+    "safetyNotes": [
+      "Nada de subirse a sillas ni usar objetos pesados o de vidrio."
+    ],
+    "accessibilityNotes": [
+      "Algunas personas pueden elegir objetos y otras apilar, y después cambiar."
+    ],
     "editorialStatus": "draft",
     "published": false,
     "createdAt": "2026-11-10T00:00:00Z",
@@ -257,7 +352,10 @@
     "id": "carta-014",
     "version": 1,
     "locale": "es-AR",
-    "audience": ["couple", "friends"],
+    "audience": [
+      "couple",
+      "friends"
+    ],
     "title": "Salida con regla de color",
     "hook": "Elijan un color y dejen que guíe la tarde: dónde ir, qué mirar, qué probar.",
     "steps": [
@@ -267,27 +365,562 @@
       "Al volver, cuenten cuál fue el hallazgo favorito de cada uno."
     ],
     "estimatedMinutes": 120,
-    "durationBand": ["medium", "long"],
+    "durationBand": [
+      "medium",
+      "long"
+    ],
     "requiredCost": false,
     "budgetBand": "low_optional_cost",
-    "optionalCosts": ["Transporte, si deciden ir más lejos", "Algo chico, si deciden comprarlo"],
+    "optionalCosts": [
+      "Transporte, si deciden ir más lejos",
+      "Algo chico, si deciden comprarlo"
+    ],
     "setting": "either",
     "environment": "both",
     "energy": "mixed",
-    "styles": ["surprise", "exploration"],
+    "styles": [
+      "surprise",
+      "exploration"
+    ],
     "prepMinutes": 5,
-    "materialsOptional": ["Teléfono para sacar fotos, si quieren"],
+    "materialsOptional": [
+      "Teléfono para sacar fotos, si quieren"
+    ],
     "variants": {
       "rain": "Busquen el color dentro de casa, en libros, ropa u objetos olvidados.",
       "lowEnergy": "Hagan una vuelta corta y cierren con un snack de ese color, si tienen.",
       "home": "Recorran la casa buscando objetos de ese color y armen una mini muestra.",
       "outdoors": "Caminen por una zona que conozcan; la app no verifica seguridad, horarios ni accesibilidad."
     },
-    "safetyNotes": ["Nada de gastos que no hayan acordado entre todos antes."],
-    "accessibilityNotes": ["Si el color es difícil de distinguir para alguno, elijan una forma o una textura en su lugar."],
+    "safetyNotes": [
+      "Nada de gastos que no hayan acordado entre todos antes."
+    ],
+    "accessibilityNotes": [
+      "Si el color es difícil de distinguir para alguno, elijan una forma o una textura en su lugar."
+    ],
     "editorialStatus": "draft",
     "published": false,
     "createdAt": "2026-11-10T00:00:00Z",
     "updatedAt": "2026-11-10T00:00:00Z"
+  },
+  {
+    "id": "carta-015",
+    "version": 1,
+    "locale": "es-AR",
+    "audience": [
+      "friends",
+      "group"
+    ],
+    "title": "Karaoke con lo que haya",
+    "hook": "Un parlante, los celulares y ganas de pasarla bien: no hace falta cantar lindo.",
+    "steps": [
+      "Armen una lista entre todos: cada persona suma dos canciones.",
+      "Usen las letras en el celular y un parlante o la tele que ya tengan.",
+      "Hagan rondas: solos, de a dos o todo el grupo en el estribillo.",
+      "Cierren votando la mejor interpretación (y la más valiente)."
+    ],
+    "estimatedMinutes": 90,
+    "durationBand": [
+      "medium"
+    ],
+    "requiredCost": false,
+    "budgetBand": "free_required",
+    "optionalCosts": [],
+    "setting": "home",
+    "environment": "indoors",
+    "energy": "active",
+    "styles": [
+      "play",
+      "creative"
+    ],
+    "prepMinutes": 10,
+    "materialsOptional": [
+      "Parlante o tele",
+      "Letras en el celular"
+    ],
+    "variants": {
+      "lowEnergy": "Hagan una ronda de canciones tranquilas y voten la que más les gusta escuchar.",
+      "home": "Bajen el volumen después de cierta hora para no molestar a los vecinos."
+    },
+    "safetyNotes": [
+      "Nadie está obligado a cantar: también se puede ser jurado o DJ."
+    ],
+    "accessibilityNotes": [
+      "Se puede participar eligiendo canciones, haciendo coros o votando."
+    ],
+    "editorialStatus": "draft",
+    "published": false,
+    "createdAt": "2026-11-11T00:00:00Z",
+    "updatedAt": "2026-11-11T00:00:00Z"
+  },
+  {
+    "id": "carta-016",
+    "version": 1,
+    "locale": "es-AR",
+    "audience": [
+      "couple",
+      "friends",
+      "group"
+    ],
+    "title": "Trivia armada por ustedes",
+    "hook": "Cada uno trae cinco preguntas sobre lo que más sabe y se arma la competencia.",
+    "steps": [
+      "Cada persona escribe cinco preguntas de un tema que domine, con la respuesta.",
+      "Formen equipos o jueguen de a uno, según cuántos sean.",
+      "Por turnos, cada uno hace sus preguntas y lleva el puntaje.",
+      "El equipo ganador elige el próximo plan."
+    ],
+    "estimatedMinutes": 60,
+    "durationBand": [
+      "short",
+      "medium"
+    ],
+    "requiredCost": false,
+    "budgetBand": "free_required",
+    "optionalCosts": [],
+    "setting": "home",
+    "environment": "indoors",
+    "energy": "mixed",
+    "styles": [
+      "play",
+      "teamwork"
+    ],
+    "prepMinutes": 15,
+    "materialsOptional": [
+      "Papel o notas del celular"
+    ],
+    "variants": {
+      "lowEnergy": "Hagan tres preguntas por persona y una sola ronda.",
+      "home": "Si son muchos, armen equipos de dos o tres."
+    },
+    "safetyNotes": [
+      "Nada de preguntas sobre la vida privada de alguien del grupo."
+    ],
+    "accessibilityNotes": [
+      "Las preguntas se pueden leer en voz alta o mostrar escritas."
+    ],
+    "editorialStatus": "draft",
+    "published": false,
+    "createdAt": "2026-11-11T00:00:00Z",
+    "updatedAt": "2026-11-11T00:00:00Z"
+  },
+  {
+    "id": "carta-017",
+    "version": 1,
+    "locale": "es-AR",
+    "audience": [
+      "friends",
+      "group"
+    ],
+    "title": "Búsqueda del tesoro en el barrio",
+    "hook": "Equipos, una lista de cosas para encontrar y una hora para volver.",
+    "steps": [
+      "Armen equipos de al menos dos personas y una lista de diez cosas para encontrar o fotografiar: un perro con saco, una puerta verde, un mural.",
+      "Definan una zona conocida, un punto de encuentro y una hora límite.",
+      "Cada equipo sale a buscar y saca fotos de lo que encuentra.",
+      "Vuelvan al punto de encuentro y comparen fotos: gana el que encontró más."
+    ],
+    "estimatedMinutes": 120,
+    "durationBand": [
+      "medium",
+      "long"
+    ],
+    "requiredCost": false,
+    "budgetBand": "free_required",
+    "optionalCosts": [],
+    "setting": "out",
+    "environment": "outdoors",
+    "energy": "active",
+    "styles": [
+      "exploration",
+      "teamwork",
+      "play"
+    ],
+    "prepMinutes": 15,
+    "materialsOptional": [
+      "Celulares para sacar fotos"
+    ],
+    "variants": {
+      "rain": "Hagan la búsqueda dentro de casa o de un lugar techado con una lista de objetos.",
+      "lowEnergy": "Achiquen la zona a unas pocas cuadras y la lista a cinco cosas.",
+      "outdoors": "Elijan una zona conocida y de día; la app no verifica seguridad ni accesibilidad del lugar."
+    },
+    "safetyNotes": [
+      "Siempre en equipos de dos o más y sin usar el celular al cruzar la calle.",
+      "No sacar fotos de personas sin su permiso."
+    ],
+    "accessibilityNotes": [
+      "Adapten la zona y la distancia a la movilidad de cada equipo."
+    ],
+    "editorialStatus": "draft",
+    "published": false,
+    "createdAt": "2026-11-11T00:00:00Z",
+    "updatedAt": "2026-11-11T00:00:00Z"
+  },
+  {
+    "id": "carta-018",
+    "version": 1,
+    "locale": "es-AR",
+    "audience": [
+      "couple",
+      "friends",
+      "group"
+    ],
+    "title": "Picada colaborativa",
+    "hook": "Cada uno suma algo a la tabla y la sobremesa hace el resto.",
+    "steps": [
+      "Por el grupo, cada persona avisa qué va a traer o preparar con lo que tiene en casa.",
+      "Armen la tabla entre todos con lo que llegó.",
+      "Pongan una regla para la sobremesa: una anécdota por persona o un tema sorpresa.",
+      "Al final, voten la mejor combinación de la picada."
+    ],
+    "estimatedMinutes": 90,
+    "durationBand": [
+      "medium"
+    ],
+    "requiredCost": false,
+    "budgetBand": "low_optional_cost",
+    "optionalCosts": [
+      "Algo para sumar a la picada, si deciden comprarlo"
+    ],
+    "setting": "home",
+    "environment": "indoors",
+    "energy": "calm",
+    "styles": [
+      "teamwork",
+      "calm",
+      "conversation"
+    ],
+    "prepMinutes": 20,
+    "materialsOptional": [
+      "Tabla o fuente",
+      "Lo que haya en la heladera"
+    ],
+    "variants": {
+      "lowEnergy": "Que cada uno traiga algo ya listo, sin cocinar.",
+      "home": "Si alguien no puede aportar comida, puede encargarse de la música o de ordenar."
+    },
+    "safetyNotes": [
+      "Pregunten antes por alergias, celiaquía o restricciones de cada persona."
+    ],
+    "accessibilityNotes": [
+      "Se puede participar aportando música, juegos o la sobremesa."
+    ],
+    "editorialStatus": "draft",
+    "published": false,
+    "createdAt": "2026-11-11T00:00:00Z",
+    "updatedAt": "2026-11-11T00:00:00Z"
+  },
+  {
+    "id": "carta-019",
+    "version": 1,
+    "locale": "es-AR",
+    "audience": [
+      "couple",
+      "friends",
+      "group"
+    ],
+    "title": "Caminata de murales",
+    "hook": "Elijan un barrio con arte callejero y salgan a descubrirlo sin apuro.",
+    "steps": [
+      "Elijan un barrio que conozcan y tenga murales o grafitis.",
+      "Caminen sin mapa fijo y paren en cada obra que les llame la atención.",
+      "Cada persona elige su mural favorito y cuenta por qué.",
+      "Si quieren, saquen una foto grupal frente al ganador."
+    ],
+    "estimatedMinutes": 90,
+    "durationBand": [
+      "medium"
+    ],
+    "requiredCost": false,
+    "budgetBand": "free_required",
+    "optionalCosts": [],
+    "setting": "out",
+    "environment": "outdoors",
+    "energy": "mixed",
+    "styles": [
+      "exploration",
+      "creative"
+    ],
+    "prepMinutes": 5,
+    "materialsOptional": [
+      "Calzado cómodo",
+      "Agua"
+    ],
+    "variants": {
+      "rain": "Busquen fotos de murales de la ciudad y armen su recorrido para otro día.",
+      "lowEnergy": "Recorran solo dos o tres cuadras y paren a descansar en una plaza.",
+      "outdoors": "Elijan una zona conocida y de día; la app no verifica seguridad ni accesibilidad."
+    },
+    "safetyNotes": [
+      "Respeten las fachadas: se mira, no se toca ni se pinta."
+    ],
+    "accessibilityNotes": [
+      "Elijan veredas en buen estado y un recorrido corto si alguien lo necesita."
+    ],
+    "editorialStatus": "draft",
+    "published": false,
+    "createdAt": "2026-11-11T00:00:00Z",
+    "updatedAt": "2026-11-11T00:00:00Z"
+  },
+  {
+    "id": "carta-020",
+    "version": 1,
+    "locale": "es-AR",
+    "audience": [
+      "couple",
+      "friends",
+      "group"
+    ],
+    "title": "Noche de cortos",
+    "hook": "Tres cortometrajes, una votación y debate corto entre función y función.",
+    "steps": [
+      "Cada persona propone un cortometraje de menos de 20 minutos que pueda verse con lo que ya tienen.",
+      "Elijan tres por sorteo o votación.",
+      "Después de cada uno, una ronda rápida: una palabra para describirlo.",
+      "Al final, voten el favorito de la noche."
+    ],
+    "estimatedMinutes": 75,
+    "durationBand": [
+      "short",
+      "medium"
+    ],
+    "requiredCost": false,
+    "budgetBand": "free_required",
+    "optionalCosts": [],
+    "setting": "home",
+    "environment": "indoors",
+    "energy": "calm",
+    "styles": [
+      "calm",
+      "conversation"
+    ],
+    "prepMinutes": 10,
+    "materialsOptional": [
+      "Tele, compu o proyector que ya tengan"
+    ],
+    "variants": {
+      "lowEnergy": "Vean uno solo y elijan el próximo para otra noche.",
+      "home": "Usen plataformas o canales que ya tengan disponibles, sin pagar nada extra."
+    },
+    "safetyNotes": [
+      "Acuerden antes el tipo de contenido para que todos se sientan cómodos."
+    ],
+    "accessibilityNotes": [
+      "Activen subtítulos si alguien los necesita."
+    ],
+    "editorialStatus": "draft",
+    "published": false,
+    "createdAt": "2026-11-11T00:00:00Z",
+    "updatedAt": "2026-11-11T00:00:00Z"
+  },
+  {
+    "id": "carta-021",
+    "version": 1,
+    "locale": "es-AR",
+    "audience": [
+      "friends",
+      "group"
+    ],
+    "title": "Mímica por equipos",
+    "hook": "Películas, canciones y frases de la vida porteña, sin decir una palabra.",
+    "steps": [
+      "Armen dos equipos y que cada uno escriba diez títulos o frases en papelitos.",
+      "Por turnos, alguien saca un papelito del otro equipo y lo representa sin hablar.",
+      "Su equipo tiene un minuto para adivinar.",
+      "Gana el equipo con más aciertos después de tres rondas."
+    ],
+    "estimatedMinutes": 45,
+    "durationBand": [
+      "short"
+    ],
+    "requiredCost": false,
+    "budgetBand": "free_required",
+    "optionalCosts": [],
+    "setting": "home",
+    "environment": "indoors",
+    "energy": "active",
+    "styles": [
+      "play",
+      "teamwork"
+    ],
+    "prepMinutes": 10,
+    "materialsOptional": [
+      "Papelitos",
+      "Un cronómetro en el celular"
+    ],
+    "variants": {
+      "lowEnergy": "Jueguen sentados y con dibujos en lugar de mímica.",
+      "home": "Despejen un espacio y aparten objetos frágiles."
+    },
+    "safetyNotes": [
+      "Nada de frases que se burlen de alguien."
+    ],
+    "accessibilityNotes": [
+      "Se puede jugar dibujando o describiendo con palabras prohibidas en lugar de mímica."
+    ],
+    "editorialStatus": "draft",
+    "published": false,
+    "createdAt": "2026-11-11T00:00:00Z",
+    "updatedAt": "2026-11-11T00:00:00Z"
+  },
+  {
+    "id": "carta-022",
+    "version": 1,
+    "locale": "es-AR",
+    "audience": [
+      "couple",
+      "friends",
+      "group"
+    ],
+    "title": "Ronda de recomendaciones",
+    "hook": "Cada uno trae su mejor descubrimiento del mes: una serie, un lugar, un libro o una canción.",
+    "steps": [
+      "Cada persona elige una sola recomendación y piensa cómo venderla en un minuto.",
+      "Por turnos, presenten su recomendación como si fuera una publicidad.",
+      "El resto puede hacer una pregunta.",
+      "Armen una lista compartida con todo lo recomendado."
+    ],
+    "estimatedMinutes": 45,
+    "durationBand": [
+      "short"
+    ],
+    "requiredCost": false,
+    "budgetBand": "free_required",
+    "optionalCosts": [],
+    "setting": "either",
+    "environment": "both",
+    "energy": "calm",
+    "styles": [
+      "conversation",
+      "calm"
+    ],
+    "prepMinutes": 5,
+    "materialsOptional": [
+      "Notas del celular para la lista"
+    ],
+    "variants": {
+      "lowEnergy": "Recomendación en una sola frase y listo.",
+      "home": "Hagan la ronda en el living, con algo para tomar.",
+      "outdoors": "Llévenla a una plaza o parque que conozcan; la app no verifica horarios ni seguridad."
+    },
+    "safetyNotes": [
+      "Se puede pasar el turno."
+    ],
+    "accessibilityNotes": [
+      "Las recomendaciones pueden compartirse escritas en el grupo."
+    ],
+    "editorialStatus": "draft",
+    "published": false,
+    "createdAt": "2026-11-11T00:00:00Z",
+    "updatedAt": "2026-11-11T00:00:00Z"
+  },
+  {
+    "id": "carta-023",
+    "version": 1,
+    "locale": "es-AR",
+    "audience": [
+      "friends",
+      "group"
+    ],
+    "title": "Desafío de cocina por equipos",
+    "hook": "Dos equipos, los mismos ingredientes y una hora para sorprender al jurado.",
+    "steps": [
+      "Junten entre todos los ingredientes disponibles y repártanlos en partes iguales.",
+      "Formen dos equipos y pongan un temporizador de una hora.",
+      "Cada equipo prepara un plato y le pone un nombre.",
+      "Prueben todo y voten: presentación, sabor y creatividad."
+    ],
+    "estimatedMinutes": 120,
+    "durationBand": [
+      "medium",
+      "long"
+    ],
+    "requiredCost": false,
+    "budgetBand": "low_optional_cost",
+    "optionalCosts": [
+      "Algún ingrediente extra, si deciden comprarlo"
+    ],
+    "setting": "home",
+    "environment": "indoors",
+    "energy": "active",
+    "styles": [
+      "teamwork",
+      "creative",
+      "play"
+    ],
+    "prepMinutes": 15,
+    "materialsOptional": [
+      "Ingredientes que ya tengan",
+      "Utensilios básicos"
+    ],
+    "variants": {
+      "lowEnergy": "Desafío sin fuego: tablas, ensaladas o postres fríos.",
+      "home": "Si la cocina es chica, un equipo cocina y el otro prepara el postre en la mesa."
+    },
+    "safetyNotes": [
+      "Cuidado con cuchillos y calor; quien no se sienta cómodo puede ser jurado.",
+      "Pregunten antes por alergias o restricciones alimentarias."
+    ],
+    "accessibilityNotes": [
+      "Repartan tareas según comodidad: alguien dirige y otros ejecutan."
+    ],
+    "editorialStatus": "draft",
+    "published": false,
+    "createdAt": "2026-11-11T00:00:00Z",
+    "updatedAt": "2026-11-11T00:00:00Z"
+  },
+  {
+    "id": "carta-024",
+    "version": 1,
+    "locale": "es-AR",
+    "audience": [
+      "couple",
+      "friends",
+      "group"
+    ],
+    "title": "Mate y juego en la plaza",
+    "hook": "Un mate, un juego de cartas o una pelota y una plaza para pasar la tarde.",
+    "steps": [
+      "Elijan una plaza o parque que les quede cómodo a todos.",
+      "Cada uno lleva algo: el mate, un juego de cartas, una pelota o algo para picar.",
+      "Alternen juego y charla, sin apuro.",
+      "Antes de irse, elijan la plaza de la próxima."
+    ],
+    "estimatedMinutes": 90,
+    "durationBand": [
+      "medium"
+    ],
+    "requiredCost": false,
+    "budgetBand": "free_required",
+    "optionalCosts": [],
+    "setting": "out",
+    "environment": "outdoors",
+    "energy": "calm",
+    "styles": [
+      "calm",
+      "play"
+    ],
+    "prepMinutes": 10,
+    "materialsOptional": [
+      "Mate o lo que tomen",
+      "Cartas o una pelota",
+      "Una manta"
+    ],
+    "variants": {
+      "rain": "Hagan lo mismo en casa: mate y juegos de cartas en el living.",
+      "lowEnergy": "Solo mate y charla, a la sombra.",
+      "outdoors": "Elijan una plaza conocida y de día; la app no verifica horarios ni seguridad."
+    },
+    "safetyNotes": [
+      "Dejen la plaza como la encontraron."
+    ],
+    "accessibilityNotes": [
+      "Elijan un lugar con bancos y acceso cómodo si alguien lo necesita."
+    ],
+    "editorialStatus": "draft",
+    "published": false,
+    "createdAt": "2026-11-11T00:00:00Z",
+    "updatedAt": "2026-11-11T00:00:00Z"
   }
 ]

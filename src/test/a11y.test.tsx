@@ -90,3 +90,38 @@ describe('control del auditor', () => {
     expect(found.some((v) => v.startsWith('image-alt'))).toBe(true);
   });
 });
+
+describe('accesibilidad: página de actividad', () => {
+  it('sin violaciones', async () => {
+    const { EventDetailPage } = await import('../pages/EventDetailPage');
+    const event: AgendaEvent = {
+      id: 'ct-x',
+      title: 'OBRA DE PRUEBA',
+      description: 'Descripción.',
+      category: 'Teatro',
+      venue: 'Teatro Regio',
+      address: 'Av. Córdoba 6056',
+      barrio: 'Chacarita',
+      lat: null,
+      lng: null,
+      free: null,
+      start: '2026-11-14',
+      end: '2026-11-15',
+      days: ['2026-11-14', '2026-11-15'],
+      schedule: 'Sábado 14 y domingo 15, 20 h.',
+      sourceUrl: 'https://complejoteatral.gob.ar/x',
+      sourceName: 'Complejo Teatral de Buenos Aires',
+      sourceLicense: 'CC BY 2.5 AR',
+      fetchedAt: '2026-11-11',
+      ticketUrl: 'https://www.ticketek.com.ar/x',
+    };
+    const { container } = render(
+      <RouterProvider initialPath="/agenda/ct-x">
+        <main>
+          <EventDetailPage id="ct-x" events={[event]} now={new Date('2026-11-11T15:00:00Z')} />
+        </main>
+      </RouterProvider>,
+    );
+    expect(await violations(container)).toEqual([]);
+  });
+});

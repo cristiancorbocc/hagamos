@@ -1591,3 +1591,70 @@ html:has(.toast--visible) {
     min-height: 54px;
   }
 }
+
+/* ---------- Página de actividad ---------- */
+
+.event-when-lead {
+  font-weight: 700;
+  color: var(--accent);
+}
+
+.event-facts {
+  display: grid;
+  gap: var(--s3);
+  margin: var(--s5) 0;
+  padding: var(--s4);
+  border-radius: var(--r-card);
+  background: var(--surface);
+  border: 1px solid var(--border);
+}
+
+.event-facts dt {
+  font-size: 0.8125rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  color: var(--ink-muted);
+}
+
+.event-facts dd {
+  margin: 2px 0 0;
+}
+
+.event-card .card-title a {
+  color: var(--ink);
+  text-decoration: none;
+}
+
+.event-card .card-title a:hover {
+  text-decoration: underline;
+}
+
+/* Filtros de la agenda: una fila por filtro con scroll horizontal (patrón iOS), sin desbordar la página. */
+.chip-row {
+  flex-wrap: nowrap;
+  overflow-x: auto;
+  margin: var(--s2) calc(-1 * var(--s4));
+  padding: 4px var(--s4);
+  scrollbar-width: none;
+  -webkit-overflow-scrolling: touch;
+  scroll-padding-inline: var(--s4);
+}
+
+.chip-row::-webkit-scrollbar {
+  display: none;
+}
+
+.chip-row .btn {
+  flex: 0 0 auto;
+  white-space: nowrap;
+}
+
+@media (min-width: 768px) {
+  .chip-row {
+    flex-wrap: wrap;
+    overflow: visible;
+    margin-inline: 0;
+    padding-inline: 0;
+  }
+}

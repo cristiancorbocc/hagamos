@@ -11,6 +11,7 @@ import {
   type ReactNode,
 } from 'react';
 import { AVAILABLE_MISSIONS, INCLUDE_DRAFTS } from '../content/catalog';
+import { personalizationFrom } from '../domain/personalization';
 import { DEFAULT_PREFERENCES, recommend } from '../domain/recommender';
 import type { Mission, SelectorPreferences } from '../domain/types';
 import {
@@ -161,7 +162,10 @@ export function AppStateProvider({
       const result = recommend(
         catalog,
         { ...prefs, seed: base.seed, excludedIds: base.seen },
-        { allowUnpublished: includesDrafts },
+        {
+          allowUnpublished: includesDrafts,
+          personalization: personalizationFrom(Object.values(guestRef.current.items), catalog),
+        },
       );
       const ids = result.missions.map((m) => m.id);
       const seen = Array.from(new Set([...base.seen, ...ids]));

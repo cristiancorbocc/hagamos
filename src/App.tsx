@@ -2,6 +2,7 @@ import { useEffect, useRef } from 'react';
 import { ErrorBoundary } from './components/ErrorBoundary';
 import { Layout } from './components/Layout';
 import { AgendaPage } from './pages/AgendaPage';
+import { EventDetailPage } from './pages/EventDetailPage';
 import { HomePage } from './pages/HomePage';
 import { HowItWorksPage } from './pages/HowItWorksPage';
 import { IdeaDetailPage } from './pages/IdeaDetailPage';
@@ -42,6 +43,8 @@ function Routes() {
       return <HowItWorksPage />;
     case 'agenda':
       return <AgendaPage />;
+    case 'event':
+      return <EventDetailPage key={route.id} id={route.id} />;
     case 'not-found':
       return <NotFoundPage />;
   }

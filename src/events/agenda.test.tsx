@@ -89,6 +89,9 @@ describe('página Agenda', () => {
   it('lista, filtra y cita la fuente', async () => {
     const user = userEvent.setup();
     renderAgenda(EVENTS);
+    // Arranca en “Hoy” porque hay una función hoy.
+    expect(screen.getByRole('button', { name: 'Hoy' })).toHaveAttribute('aria-pressed', 'true');
+    await user.click(screen.getByRole('button', { name: 'Todo' }));
     expect(screen.getAllByRole('article')).toHaveLength(5);
     await user.click(screen.getByRole('button', { name: 'Este finde' }));
     const cards = screen.getAllByRole('article');
@@ -100,7 +103,7 @@ describe('página Agenda', () => {
     );
     await user.click(screen.getByRole('button', { name: 'Hoy' }));
     await user.click(screen.getByRole('button', { name: 'Solo gratis' }));
-    expect(screen.getByText(/No hay actividades para ese momento que sean gratis/)).toBeInTheDocument();
+    expect(screen.getByText(/No hay actividades para hoy con esos filtros/)).toBeInTheDocument();
   });
 });
 
@@ -117,7 +120,8 @@ describe('agenda con varias fuentes', () => {
       </RouterProvider>,
     );
     expect(screen.getByRole('link', { name: /^Entradas/ })).toHaveAttribute('href', 'https://www.ticketek.com.ar/obra');
-    expect(screen.getByText('Fuente: Complejo Teatral de Buenos Aires')).toBeInTheDocument();
+    expect(screen.getByText(/Fuentes: .*Complejo Teatral de Buenos Aires/)).toBeInTheDocument();
+    await user.click(screen.getByRole('button', { name: 'Todo' }));
     await user.click(screen.getByRole('button', { name: 'Música' }));
     expect(screen.getAllByRole('article')).toHaveLength(1);
     expect(screen.getByRole('heading', { name: 'recital' })).toBeInTheDocument();

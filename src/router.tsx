@@ -90,6 +90,7 @@ export type Route =
   | { name: 'saved' }
   | { name: 'how' }
   | { name: 'agenda' }
+  | { name: 'event'; id: string }
   | { name: 'not-found' };
 
 export function matchRoute(path: string): Route {
@@ -99,6 +100,14 @@ export function matchRoute(path: string): Route {
   if (clean === '/guardadas') return { name: 'saved' };
   if (clean === '/como-funciona') return { name: 'how' };
   if (clean === '/agenda') return { name: 'agenda' };
+  const event = /^\/agenda\/([^/]+)$/.exec(clean);
+  if (event?.[1]) {
+    try {
+      return { name: 'event', id: decodeURIComponent(event[1]) };
+    } catch {
+      return { name: 'not-found' };
+    }
+  }
   const idea = /^\/idea\/([^/]+)$/.exec(clean);
   if (idea?.[1]) {
     try {

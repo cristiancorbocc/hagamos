@@ -144,3 +144,12 @@ Verificación: lint, typecheck, 310/310 tests, build con 20 páginas pre-renderi
 - **Bug latente de SEO:** el HTML de /agenda podía declarar a Google eventos ya terminados entre builds → el pre-render solo incluye actividades vigentes el día del build.
 - **Robustez de “Agendar”:** descarga con Blob (algunos navegadores bloquean navegar a links `data:`); el link `data:` queda como respaldo.
 - Texto de la portada: “Tu lista: N planes” (contaba también los planes hechos como “guardados”).
+
+## Iteración 7: tanda “Ahora” del roadmap (2026-11-11)
+
+- **Agenda:** arranca en “Hoy” si hay funciones hoy (si no, “Este finde”; si no, “Todo”); orden por próxima función (las recurrentes saltan al próximo día con función); **filtro por zona** (Centro, Palermo y Chacarita, Norte, Sur, Oeste) con barrios oficiales y salas conocidas mapeadas a barrio (`src/events/zones.ts`); filtros en filas deslizables (patrón iOS); salida de un filtro vacío con “Ver toda la agenda”.
+- **Página propia por actividad** (`/agenda/:id`): datos, acciones completas (Entradas, WhatsApp, Agendar, Cómo llegar, fuente) y estado “ya no está en la agenda”. Pre-renderizada con `Event`. **WhatsApp ahora comparte el link de la app**, no el de la fuente (crecimiento). La lista muestra solo lo esencial.
+- **Vista previa para WhatsApp y redes:** `public/og.png` (1200×630, 43 KB, generada con `npm run og:image`) y metadatos `og:image` + `summary_large_image` en todas las páginas.
+- **Personalización en el dispositivo** (`src/domain/personalization.ts`): “¡Un golazo!” suma afinidad a los estilos del plan (±2 como máximo), “Ni ahí” se evita mientras haya alternativas. Nunca salta reglas duras ni envía datos.
+- **10 borradores nuevos** (carta-015 a 024) pensados para amigos y grupos: planes para amigos de 4 a 14 y para grupos de 3 a 13. Todos en draft, pendientes de revisión del CEO.
+- Dependencias de desarrollo nuevas: `axe-core` (auditoría) y `@resvg/resvg-js` (imagen de vista previa). Producción: 0 vulnerabilidades.

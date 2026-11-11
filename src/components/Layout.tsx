@@ -54,7 +54,11 @@ export function Layout({ children }: { children: ReactNode }) {
             <ul className="nav-list">
               {NAV.map((item) => {
                 const current =
-                  item.to === '/' ? path === '/' : path === item.to || (item.to === '/ideas' && path.startsWith('/idea/'));
+                  item.to === '/'
+                    ? path === '/'
+                    : path === item.to ||
+                      (item.to === '/ideas' && path.startsWith('/idea/')) ||
+                      (item.to === '/agenda' && path.startsWith('/agenda/'));
                 return (
                   <li key={item.to}>
                     <Link

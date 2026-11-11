@@ -1,20 +1,21 @@
 import { useState } from 'react';
+import { EventActions } from '../components/EventActions';
 import { PageHeading } from '../components/PageHeading';
 import {
   AGENDA_EVENTS,
+  agendaPath,
+  defaultFilter,
   displayTitle,
-  eventWhatsappUrl,
   filterEvents,
   formatDates,
   formatDay,
   lastUpdated,
-  mapsUrl,
+  sortByNext,
   type AgendaFilter,
 } from '../events/agenda';
-import { canAddToCalendar, downloadIcs, icsDataUrl, icsFileName } from '../events/calendar';
 import { SOURCE_LICENSE, SOURCE_NAME, SOURCE_URL, todayInBuenosAires, type AgendaEvent } from '../events/importer';
+import { ZONES, zoneOf, type Zone } from '../events/zones';
 import { Link } from '../router';
-import { useAnnounce } from '../state/AppState';
 
 const FILTERS: Array<{ value: AgendaFilter; label: string }> = [
   { value: 'today', label: 'Hoy' },
@@ -23,30 +24,46 @@ const FILTERS: Array<{ value: AgendaFilter; label: string }> = [
   { value: 'all', label: 'Todo' },
 ];
 
+const EMPTY_LABEL: Record<AgendaFilter, string> = {
+  today: 'para hoy',
+  weekend: 'para este finde',
+  week: 'para los próximos 7 días',
+  all: 'por ahora',
+};
+
 export function AgendaPage({ events = AGENDA_EVENTS, now }: { events?: readonly AgendaEvent[]; now?: Date }) {
-  const announce = useAnnounce();
-  const [filter, setFilter] = useState<AgendaFilter>('all');
+  const today = todayInBuenosAires(now ?? new Date());
+  // Arranca en “Hoy” si hay algo hoy (responde “¿qué hacemos hoy?” sin tocar nada).
+  const [filter, setFilter] = useState<AgendaFilter>(() => defaultFilter(events, today));
   const [onlyFree, setOnlyFree] = useState(false);
   const [category, setCategory] = useState<string>('all');
-  const today = todayInBuenosAires(now ?? new Date());
+  const [zone, setZone] = useState<Zone | 'all'>('all');
+
   const categories = [...new Set(events.map((e) => e.category))].sort((a, b) => a.localeCompare(b, 'es'));
-  const visible = filterEvents(events, filter, today, onlyFree).filter((e) => category === 'all' || e.category === category);
+  const zones = ZONES.filter((z) => events.some((e) => zoneOf(e) === z));
+  const visible = sortByNext(
+    filterEvents(events, filter, today, onlyFree).filter(
+      (e) => (category === 'all' || e.category === category) && (zone === 'all' || zoneOf(e) === zone),
+    ),
+    today,
+  );
   const sourceNames = [...new Set(events.map((e) => `${e.sourceName} (${e.sourceLicense})`))];
   const updated = lastUpdated(events);
+  const narrowed = onlyFree || category !== 'all' || zone !== 'all';
 
   return (
     <div className="agenda">
       <PageHeading title="Agenda en Buenos Aires" />
       <p className="lead lead--small">
-        Teatro, música, cine, ferias y más en la Ciudad, para los próximos 90 días. Se actualiza sola cada lunes.
+        Teatro, música, cine, ferias y más en la ciudad, para los próximos 90 días. Se actualiza sola cada lunes.
       </p>
 
       {events.length === 0 ? (
         <div className="empty-state">
           <p className="empty-title">Todavía no hay actividades vigentes para mostrar.</p>
           <p>
-            Las fuentes todavía no publicaron actividades vigentes. Las revisamos
-            automáticamente cada lunes; mientras tanto, buscá un plan.
+            Las fuentes todavía no publicaron actividades vigentes. Las revisamos automáticamente cada lunes;
+            mientras tanto, buscá un plan.
           </p>
           <Link to="/ideas" className="btn btn--primary">
             Buscar un plan
@@ -54,7 +71,7 @@ export function AgendaPage({ events = AGENDA_EVENTS, now }: { events?: readonly 
         </div>
       ) : (
         <>
-          <div className="quick-audience" role="group" aria-label="¿Cuándo?">
+          <div className="quick-audience chip-row" role="group" aria-label="¿Cuándo?">
             {FILTERS.map((f) => (
               <button
                 key={f.value}
@@ -66,18 +83,29 @@ export function AgendaPage({ events = AGENDA_EVENTS, now }: { events?: readonly 
                 {f.label}
               </button>
             ))}
-            <button
-              type="button"
-              className="btn btn--chip"
-              aria-pressed={onlyFree}
-              onClick={() => setOnlyFree(!onlyFree)}
-            >
+            <button type="button" className="btn btn--chip" aria-pressed={onlyFree} onClick={() => setOnlyFree(!onlyFree)}>
               Solo gratis
             </button>
           </div>
 
+          {zones.length > 1 && (
+            <div className="quick-audience chip-row" role="group" aria-label="Zona">
+              {(['all', ...zones] as const).map((z) => (
+                <button
+                  key={z}
+                  type="button"
+                  className="btn btn--chip"
+                  aria-pressed={zone === z}
+                  onClick={() => setZone(z)}
+                >
+                  {z === 'all' ? 'Toda la ciudad' : z}
+                </button>
+              ))}
+            </div>
+          )}
+
           {categories.length > 1 && (
-            <div className="quick-audience" role="group" aria-label="Tipo de actividad">
+            <div className="quick-audience chip-row" role="group" aria-label="Tipo de actividad">
               {['all', ...categories].map((c) => (
                 <button
                   key={c}
@@ -97,9 +125,24 @@ export function AgendaPage({ events = AGENDA_EVENTS, now }: { events?: readonly 
           </p>
 
           {visible.length === 0 ? (
-            <p className="notice notice--info">
-              No hay actividades para ese momento{onlyFree ? ' que sean gratis' : ''}. Probá con “Todo”.
-            </p>
+            <div className="notice notice--info">
+              <p>
+                No hay actividades {EMPTY_LABEL[filter]}
+                {narrowed ? ' con esos filtros' : ''}.
+              </p>
+              <button
+                type="button"
+                className="btn btn--secondary btn--small"
+                onClick={() => {
+                  setFilter('all');
+                  setOnlyFree(false);
+                  setCategory('all');
+                  setZone('all');
+                }}
+              >
+                Ver toda la agenda
+              </button>
+            </div>
           ) : (
             <ul className="card-list">
               {visible.map((e) => (
@@ -110,54 +153,15 @@ export function AgendaPage({ events = AGENDA_EVENTS, now }: { events?: readonly 
                       {e.free === true && <span className="badge badge--free">Gratis</span>}
                     </div>
                     <h2 id={`ev-${e.id}`} className="card-title">
-                      {displayTitle(e.title)}
+                      <Link to={agendaPath(e.id)}>{displayTitle(e.title)}</Link>
                     </h2>
                     <p className="event-when">
                       <strong>{formatDates(e, today)}</strong>
                     </p>
-                    <p className="event-schedule">Días y horarios según la fuente: {e.schedule}</p>
                     {(e.venue || e.barrio) && (
-                      <p className="event-where">{[e.venue, e.address, e.barrio].filter(Boolean).join(' · ')}</p>
+                      <p className="event-where">{[e.venue, e.barrio].filter(Boolean).join(' · ')}</p>
                     )}
-                    {e.description && <p className="card-hook">{e.description}</p>}
-                    <p className="event-source">Fuente: {e.sourceName}</p>
-                    <div className="card-actions">
-                      <a
-                        className="btn btn--primary"
-                        href={e.ticketUrl ?? e.sourceUrl}
-                        target="_blank"
-                        rel="noopener noreferrer"
-                      >
-                        {e.ticketUrl ? 'Entradas' : 'Ver en la fuente'}
-                        <span className="visually-hidden">: {e.title} (se abre en otra pestaña)</span>
-                      </a>
-                      <a className="btn btn--secondary" href={eventWhatsappUrl(e)} target="_blank" rel="noopener noreferrer">
-                        WhatsApp<span className="visually-hidden">: mandar “{e.title}” (se abre en otra pestaña)</span>
-                      </a>
-                      {canAddToCalendar(e) && (
-                        <a
-                          className="btn btn--secondary"
-                          href={icsDataUrl(e)}
-                          download={icsFileName(e)}
-                          onClick={(ev) => {
-                            if (downloadIcs(e)) {
-                              ev.preventDefault();
-                              announce('Listo: abrí el archivo para sumarlo a tu calendario.');
-                            }
-                          }}
-                        >
-                          Agendar<span className="visually-hidden">: sumar “{e.title}” a tu calendario</span>
-                        </a>
-                      )}
-                      <a className="btn btn--quiet" href={mapsUrl(e)} target="_blank" rel="noopener noreferrer">
-                        Cómo llegar<span className="visually-hidden">: {e.title} (se abre en otra pestaña)</span>
-                      </a>
-                      {e.ticketUrl && (
-                        <a className="btn btn--quiet" href={e.sourceUrl} target="_blank" rel="noopener noreferrer">
-                          Más info<span className="visually-hidden">: {e.title} (se abre en otra pestaña)</span>
-                        </a>
-                      )}
-                    </div>
+                    <EventActions event={e} compact />
                   </article>
                 </li>
               ))}
@@ -175,7 +179,8 @@ export function AgendaPage({ events = AGENDA_EVENTS, now }: { events?: readonly 
             <a href={SOURCE_URL}>{SOURCE_NAME}</a> ({SOURCE_LICENSE})
           </>
         )}
-        .{updated ? ` Actualizado el ${formatDay(updated)}.` : ''} Antes de ir, confirmá días, horarios y precios en la fuente.
+        .{updated ? ` Actualizado el ${formatDay(updated)}.` : ''} Antes de ir, confirmá días, horarios y precios en la
+        fuente.
       </p>
     </div>
   );
