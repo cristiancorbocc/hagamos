@@ -13,9 +13,9 @@ const TABS: Array<{ status: ItemStatus; label: string }> = [
 ];
 
 const FEEDBACK_LABEL: Record<Feedback, string> = {
-  liked: 'Les gustó',
-  meh: 'Más o menos',
-  'not-for-us': 'No era para ustedes',
+  liked: 'Un golazo',
+  meh: 'Zafó',
+  'not-for-us': 'Ni ahí',
 };
 
 export function SavedPage() {
@@ -80,10 +80,10 @@ export function SavedPage() {
           <div className="empty-state">
             <p className="empty-title">
               {active === 'saved'
-                ? 'Todavía no guardaron ideas para después.'
-                : 'Todavía no marcaron ninguna idea como hecha.'}
+                ? 'Todavía no guardaste nada.'
+                : 'Todavía no marcaste ningún plan como hecho.'}
             </p>
-            <p>Cuando encuentren una que les cope, la pueden guardar desde su tarjeta.</p>
+            <p>Cuando un plan te cope, tocá “Guardar” y aparece acá.</p>
             <Link
               to="/ideas"
               className="btn btn--primary"
@@ -102,8 +102,8 @@ export function SavedPage() {
                 return (
                   <li key={item.id}>
                     <div className="card saved-card">
-                      <h2 className="card-title">Idea no disponible</h2>
-                      <p>Esta idea ya no está en esta versión del catálogo.</p>
+                      <h2 className="card-title">Plan no disponible</h2>
+                      <p>Este plan ya no está en el catálogo.</p>
                       <div className="card-actions">
                         <button type="button" className="btn btn--quiet" onClick={() => remove(item.id)}>
                           Quitar de la lista

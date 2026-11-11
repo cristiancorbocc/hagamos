@@ -99,8 +99,8 @@ function SelectorView() {
 
   return (
     <div className="selector">
-      <PageHeading title="¿Qué hacemos hoy?" />
-      <p className="lead lead--small">Todo es opcional: si no tocan nada, igual les mostramos ideas.</p>
+      <PageHeading title="Afinemos" />
+      <p className="lead lead--small">Todo es opcional: si no tocás nada, igual te tiramos planes.</p>
 
       <form onSubmit={onSubmit} className="selector-form" noValidate>
         <ChoiceGroup
@@ -121,7 +121,7 @@ function SelectorView() {
         />
         <ChoiceGroup
           variant="chips"
-          legend="¿Qué presupuesto les queda cómodo?"
+          legend="¿Cuánto quieren gastar?"
           name="budget"
           value={draftPrefs.budget}
           choices={BUDGET_CHOICES}
@@ -159,7 +159,7 @@ function SelectorView() {
 
         <div className="selector-nav">
           <button type="submit" className="btn btn--primary btn--large">
-            Ver ideas
+            Dale, mostrame
           </button>
         </div>
       </form>
@@ -195,10 +195,10 @@ function ResultsView() {
 
   let title: string;
   if (catalog.length === 0) title = 'Todavía no hay ideas publicadas';
-  else if (n === 0 && result.allSeen) title = 'Ya vieron todas las ideas para estas respuestas';
-  else if (n === 0) title = 'No encontramos ideas con estos filtros';
-  else if (n === 3) title = 'Tres ideas para ustedes.';
-  else title = `Encontramos ${n} ${n === 1 ? 'idea' : 'ideas'} con estos filtros`;
+  else if (n === 0 && result.allSeen) title = 'Ya viste todo lo que hay para esto';
+  else if (n === 0) title = 'Con estos filtros no encontramos nada';
+  else if (n === 3) title = 'Tres planes que pintan';
+  else title = `Encontramos ${n} ${n === 1 ? 'plan' : 'planes'} con estos filtros`;
 
   return (
     <div className="results">
@@ -221,7 +221,7 @@ function ResultsView() {
       </div>
 
       <p className="results-summary">
-        <span className="visually-hidden">Sus respuestas: </span>
+        <span className="visually-hidden">Tu búsqueda: </span>
         {prefsSummary(result.prefs)} ·{' '}
         <button type="button" className="link-button" onClick={() => setPhase('selector')}>
           Ajustar filtros
@@ -236,7 +236,7 @@ function ResultsView() {
 
       {result.relaxed.length > 0 && n > 0 && (
         <p className="notice notice--info">
-          No había ideas con todas sus preferencias, así que no tuvimos en cuenta{' '}
+          No había planes con todo lo que pediste, así que no tuvimos en cuenta{' '}
           {listToText(result.relaxed.map((d) => RELAXED_LABEL[d]))}. Tiempo, presupuesto y lugar
           se respetaron.
         </p>
@@ -244,14 +244,13 @@ function ResultsView() {
 
       {n === 0 && catalog.length > 0 && !result.allSeen && (
         <p className="notice notice--info">
-          Ninguna idea respeta a la vez todo lo que eligieron. Prueben cambiar quiénes van, el
-          tiempo o el presupuesto.
+          Ningún plan cumple todo lo que elegiste. Probá cambiar quiénes van, el tiempo o el presupuesto.
         </p>
       )}
 
       {n > 0 && (
         <>
-          <p className="results-intro">Elijan una que les cope. Pueden adaptarla o pasar a otra.</p>
+          <p className="results-intro">Elegí el que más te cope. Lo podés adaptar o pasar a otro.</p>
           <ul className="card-list">
             {missions.map((m) => (
               <li key={m.id}>
@@ -265,7 +264,7 @@ function ResultsView() {
       <div className="button-row results-actions">
         {result.allSeen ? (
           <button type="button" className="btn btn--primary" onClick={seeAgain}>
-            Verlas de nuevo
+            Mostrámelos de nuevo
           </button>
         ) : (
           n > 0 && (
@@ -274,7 +273,7 @@ function ResultsView() {
               className="btn btn--primary"
               onClick={() => runRecommendation(result.prefs)}
             >
-              Otra tanda
+              Mostrame otros
             </button>
           )
         )}

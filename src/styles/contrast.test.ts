@@ -40,34 +40,36 @@ type Pair = [string, (t: Record<string, string>) => string, (t: Record<string, s
 
 // [descripción, primer plano, fondo, mínimo]
 const PAIRS: Pair[] = [
-  ['texto sobre papel', (t) => t.ink!, (t) => t.paper!, 4.5],
-  ['texto sobre superficie', (t) => t.ink!, (t) => t.surface!, 4.5],
-  ['texto secundario sobre papel', (t) => t['ink-muted']!, (t) => t.paper!, 4.5],
-  ['texto secundario sobre superficie', (t) => t['ink-muted']!, (t) => t.surface!, 4.5],
-  ['blanco sobre botón primario', () => WHITE, (t) => t.forest!, 4.5],
-  ['blanco sobre primario presionado', () => WHITE, (t) => t['forest-pressed']!, 4.5],
-  ['acento (links) sobre papel', (t) => t.accent!, (t) => t.paper!, 4.5],
-  ['acento sobre superficie (botón secundario)', (t) => t.accent!, (t) => t.surface!, 4.5],
-  ['acento sobre tinte seleccionado', (t) => t.accent!, (t) => t['forest-tint']!, 4.5],
-  ['acento fuerte sobre tinte (números de pasos)', (t) => t['accent-strong']!, (t) => t['forest-tint']!, 4.5],
-  ['texto sobre tinte seleccionado', (t) => t.ink!, (t) => t['forest-tint']!, 4.5],
-  ['blanco sobre botón destructivo', () => WHITE, (t) => t.error!, 4.5],
-  ['error sobre superficie', (t) => t['error-text']!, (t) => t.surface!, 4.5],
-  ['error sobre tinte de peligro', (t) => t['error-text']!, (t) => t['danger-tint']!, 4.5],
-  ['éxito sobre superficie', (t) => t.success!, (t) => t.surface!, 4.5],
-  ['texto sobre mostaza (badge/banner)', (t) => t['on-mustard']!, (t) => t.mustard!, 4.5],
-  ['blanco sobre aviso (toast)', () => WHITE, (t) => t['toast-bg']!, 4.5],
-  // No-texto (WCAG 1.4.11): bordes de controles y foco ≥ 3:1.
-  ['borde de opción sobre superficie', (t) => t['border-strong']!, (t) => t.surface!, 3],
-  ['anillo de foco sobre papel', (t) => t.accent!, (t) => t.paper!, 3],
-  ['indicador sobre superficie', (t) => t['ink-muted']!, (t) => t.surface!, 3],
+  ["texto sobre papel", (t) => t.ink!, (t) => t.paper!, 4.5],
+  ["texto sobre superficie", (t) => t.ink!, (t) => t.surface!, 4.5],
+  ["texto secundario sobre papel", (t) => t["ink-muted"]!, (t) => t.paper!, 4.5],
+  ["texto secundario sobre superficie", (t) => t["ink-muted"]!, (t) => t.surface!, 4.5],
+  ["texto sobre botón de marca", (t) => t["on-brand"]!, (t) => t.brand!, 4.5],
+  ["texto sobre marca presionada", (t) => t["on-brand"]!, (t) => t["brand-pressed"]!, 4.5],
+  ["acento (links) sobre papel", (t) => t.accent!, (t) => t.paper!, 4.5],
+  ["acento sobre superficie (botón secundario)", (t) => t.accent!, (t) => t.surface!, 4.5],
+  ["acento sobre tinte de marca", (t) => t.accent!, (t) => t["brand-tint"]!, 4.5],
+  ["acento fuerte sobre tinte (números de pasos)", (t) => t["accent-strong"]!, (t) => t["brand-tint"]!, 4.5],
+  ["texto sobre tinte de marca", (t) => t.ink!, (t) => t["brand-tint"]!, 4.5],
+  ["blanco sobre botón destructivo", () => WHITE, (t) => t.error!, 4.5],
+  ["error sobre superficie", (t) => t["error-text"]!, (t) => t.surface!, 4.5],
+  ["error sobre tinte de peligro", (t) => t["error-text"]!, (t) => t["danger-tint"]!, 4.5],
+  ["éxito sobre superficie", (t) => t.success!, (t) => t.surface!, 4.5],
+  ["texto sobre amarillo (badges/banner)", (t) => t["on-sun"]!, (t) => t.sun!, 4.5],
+  ["blanco sobre aviso (toast)", () => WHITE, (t) => t["toast-bg"]!, 4.5],
+  // No-texto (WCAG 1.4.11): bordes de controles, foco y botón de marca sobre el fondo >= 3:1.
+  ["borde de opción sobre superficie", (t) => t["border-strong"]!, (t) => t.surface!, 3],
+  ["anillo de foco sobre papel", (t) => t.accent!, (t) => t.paper!, 3],
+  ["indicador sobre superficie", (t) => t["ink-muted"]!, (t) => t.surface!, 3],
 ];
 
 describe('tokens leídos de app.css', () => {
   it('modo claro coincide con brand/tokens.json', () => {
     expect(LIGHT.paper?.toLowerCase()).toBe(tokens.color.paper.toLowerCase());
     expect(LIGHT.ink?.toLowerCase()).toBe(tokens.color.ink.toLowerCase());
-    expect(LIGHT.forest?.toLowerCase()).toBe(tokens.color.forest.toLowerCase());
+    expect(LIGHT.brand?.toLowerCase()).toBe(tokens.color.brand.toLowerCase());
+    expect(LIGHT.accent?.toLowerCase()).toBe(tokens.color.accentText.toLowerCase());
+    expect(DARK.accent?.toLowerCase()).toBe(tokens.color.dark.accentText.toLowerCase());
   });
 
   it('modo oscuro redefine los colores base', () => {
@@ -85,6 +87,12 @@ describe.each([
   });
 });
 
-it('coral NO se usa para texto pequeño sobre papel (documentado en 02_MARCA)', () => {
-  expect(contrast(tokens.color.coral, tokens.color.paper)).toBeLessThan(4.5);
+it("el naranja de marca NO se usa como texto sobre fondos claros (por eso existe --accent)", () => {
+  expect(contrast(tokens.color.brand, tokens.color.paper)).toBeLessThan(4.5);
+  expect(contrast(tokens.color.accentText, tokens.color.paper)).toBeGreaterThanOrEqual(4.5);
+});
+
+it("el blanco no alcanza AA sobre el naranja de marca (por eso el texto encima es negro)", () => {
+  expect(contrast(WHITE, tokens.color.brand)).toBeLessThan(4.5);
+  expect(contrast(tokens.color.onBrand, tokens.color.brand)).toBeGreaterThanOrEqual(4.5);
 });

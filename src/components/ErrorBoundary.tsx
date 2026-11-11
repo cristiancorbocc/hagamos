@@ -18,8 +18,8 @@ export class ErrorBoundary extends Component<{ children: ReactNode }, State> {
     if (!this.state.hasError) return this.props.children;
     return (
       <main className="container main error-page">
-        <h1>Algo salió mal</h1>
-        <p>No es culpa de ustedes. Pueden volver a cargar la página; lo guardado sigue en este dispositivo.</p>
+        <h1>Uy, algo se rompió</h1>
+        <p>No es culpa tuya. Recargá la página: lo que guardaste sigue ahí.</p>
         <p>
           <button type="button" className="btn btn--primary" onClick={() => window.location.assign('/')}>
             Volver al inicio

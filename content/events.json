@@ -36,6 +36,7 @@
     "sourceName": "Complejo Teatral de Buenos Aires",
     "sourceLicense": "CC BY 2.5 AR (contenido del GCBA)",
     "fetchedAt": "2026-11-11",
+    "recurring": true,
     "ticketUrl": "https://entradasba.buenosaires.gob.ar/evento/be6db56b-f728-4acb-b4e2-0f6374a0fe11"
   },
   {
@@ -76,6 +77,13 @@
     "sourceName": "Complejo Teatral de Buenos Aires",
     "sourceLicense": "CC BY 2.5 AR (contenido del GCBA)",
     "fetchedAt": "2026-11-11",
+    "recurring": true,
+    "weekdays": [
+      0,
+      4,
+      5,
+      6
+    ],
     "ticketUrl": "https://www.ticketek.com.ar/cielo-abierto/teatro-regio"
   },
   {
@@ -95,7 +103,16 @@
     "sourceUrl": "https://complejoteatral.gob.ar/produccion/el-san-martin-en-los-80-refugio-resistencia-y-libertad/",
     "sourceName": "Complejo Teatral de Buenos Aires",
     "sourceLicense": "CC BY 2.5 AR (contenido del GCBA)",
-    "fetchedAt": "2026-11-11"
+    "fetchedAt": "2026-11-11",
+    "recurring": true,
+    "weekdays": [
+      0,
+      2,
+      3,
+      4,
+      5,
+      6
+    ]
   },
   {
     "id": "ct-14xhjc8",
@@ -115,6 +132,14 @@
     "sourceName": "Complejo Teatral de Buenos Aires",
     "sourceLicense": "CC BY 2.5 AR (contenido del GCBA)",
     "fetchedAt": "2026-11-11",
+    "recurring": true,
+    "weekdays": [
+      0,
+      3,
+      4,
+      5,
+      6
+    ],
     "ticketUrl": "https://www.ticketek.com.ar/esperando-godot/teatro-presidente-alvear"
   },
   {
@@ -135,6 +160,14 @@
     "sourceName": "Complejo Teatral de Buenos Aires",
     "sourceLicense": "CC BY 2.5 AR (contenido del GCBA)",
     "fetchedAt": "2026-11-11",
+    "recurring": true,
+    "weekdays": [
+      0,
+      3,
+      4,
+      5,
+      6
+    ],
     "ticketUrl": "https://www.ticketek.com.ar/invasiones-i/teatro-san-martin"
   },
   {
@@ -155,6 +188,7 @@
     "sourceName": "Complejo Teatral de Buenos Aires",
     "sourceLicense": "CC BY 2.5 AR (contenido del GCBA)",
     "fetchedAt": "2026-11-11",
+    "recurring": true,
     "ticketUrl": "https://tuentrada.com/jazz-bsas-ctba"
   },
   {
@@ -174,7 +208,16 @@
     "sourceUrl": "https://complejoteatral.gob.ar/produccion/la-poesia-de-lo-cotidiano/",
     "sourceName": "Complejo Teatral de Buenos Aires",
     "sourceLicense": "CC BY 2.5 AR (contenido del GCBA)",
-    "fetchedAt": "2026-11-11"
+    "fetchedAt": "2026-11-11",
+    "recurring": true,
+    "weekdays": [
+      0,
+      2,
+      3,
+      4,
+      5,
+      6
+    ]
   },
   {
     "id": "ct-q9j208",
@@ -194,6 +237,14 @@
     "sourceName": "Complejo Teatral de Buenos Aires",
     "sourceLicense": "CC BY 2.5 AR (contenido del GCBA)",
     "fetchedAt": "2026-11-11",
+    "recurring": true,
+    "weekdays": [
+      0,
+      3,
+      4,
+      5,
+      6
+    ],
     "ticketUrl": "https://www.ticketek.com.ar/la-verdadera-historia-de-ricardo-iii/teatro-san-martin"
   },
   {
@@ -214,6 +265,14 @@
     "sourceName": "Complejo Teatral de Buenos Aires",
     "sourceLicense": "CC BY 2.5 AR (contenido del GCBA)",
     "fetchedAt": "2026-11-11",
+    "recurring": true,
+    "weekdays": [
+      0,
+      3,
+      4,
+      5,
+      6
+    ],
     "ticketUrl": "https://share.google/RXUqCzB0OgQDcRJsN"
   },
   {

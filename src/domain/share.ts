@@ -18,7 +18,7 @@ export function ideaPath(id: string): string {
 export function buildShareData(m: Pick<Mission, 'id' | 'title' | 'hook'>, origin: string): ShareData {
   const url = `${origin.replace(/\/$/, '')}${ideaPath(m.id)}`;
   return {
-    title: `HAGAMOS: ${m.title}`,
+    title: `Che, hagamos: ${m.title}`,
     text: `${m.title}. ${m.hook}`,
     url,
   };
@@ -30,7 +30,7 @@ export function shareText(data: ShareData): string {
 
 /** Enlace a WhatsApp con el mensaje armado. Solo la idea pública; WhatsApp elige el destinatario. */
 export function whatsappUrl(data: ShareData): string {
-  const message = `¿Hacemos esto? ${data.text}\n${data.url}`;
+  const message = `Che, ¿hagamos esto? ${data.text}\n${data.url}`;
   return `https://wa.me/?text=${encodeURIComponent(message)}`;
 }
 

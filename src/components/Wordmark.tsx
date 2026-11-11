@@ -1,20 +1,22 @@
-/** Wordmark provisional (no es logo final; ver 02_MARCA.md). Dos tarjetas que convergen en una chispa. */
+/**
+ * Logotipo provisional “Che, hagamos” (nombre sujeto a búsqueda de marca en el INPI).
+ * Globo de diálogo: el “che” es un llamado entre amigos; el acento naranja es el único color de marca.
+ */
 export function Wordmark() {
   return (
     <span className="wordmark">
-      <svg
-        className="wordmark-mark"
-        viewBox="0 0 32 32"
-        width="28"
-        height="28"
-        aria-hidden="true"
-        focusable="false"
-      >
-        <rect x="4" y="8" width="13" height="18" rx="3" transform="rotate(-12 10 17)" className="mark-card mark-card--a" />
-        <rect x="15" y="8" width="13" height="18" rx="3" transform="rotate(12 22 17)" className="mark-card mark-card--b" />
-        <path d="M16 3.5l1.4 3.1 3.1 1.4-3.1 1.4L16 12.5l-1.4-3.1-3.1-1.4 3.1-1.4z" className="mark-spark" />
+      <svg className="wordmark-mark" viewBox="0 0 32 32" width="30" height="30" aria-hidden="true" focusable="false">
+        <path
+          className="mark-bubble"
+          d="M16 3C8.8 3 3 8.2 3 14.6c0 3.6 1.8 6.8 4.7 8.9L6.5 29l6.1-3.3c1.1.3 2.2.4 3.4.4 7.2 0 13-5.2 13-11.5S23.2 3 16 3z"
+        />
+        <circle className="mark-dot" cx="10.5" cy="14.8" r="2.1" />
+        <circle className="mark-dot" cx="16" cy="14.8" r="2.1" />
+        <circle className="mark-dot" cx="21.5" cy="14.8" r="2.1" />
       </svg>
-      <span className="wordmark-text">HAGAMOS</span>
+      <span className="wordmark-text">
+        <span className="wordmark-che">che,</span> hagamos
+      </span>
     </span>
   );
 }

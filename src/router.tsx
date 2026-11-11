@@ -15,6 +15,8 @@ import {
 
 interface RouterValue {
   path: string;
+  /** Ruta anterior dentro de la app (para “Volver”); null si se entró directo. */
+  previous: string | null;
   navigate: (to: string) => void;
 }
 
@@ -27,20 +29,26 @@ function currentPath(): string {
 /** `initialPath` permite pre-renderizar una ruta en el build (sin `window`). */
 export function RouterProvider({ children, initialPath }: { children: ReactNode; initialPath?: string }) {
   const [path, setPath] = useState(() => initialPath ?? currentPath());
+  const [previous, setPrevious] = useState<string | null>(null);
 
   useEffect(() => {
-    const onPop = () => setPath(currentPath());
+    const onPop = () => {
+      setPrevious(null);
+      setPath(currentPath());
+    };
     window.addEventListener('popstate', onPop);
     return () => window.removeEventListener('popstate', onPop);
   }, []);
 
   const navigate = useCallback((to: string) => {
-    if (to === currentPath()) return;
+    const from = currentPath();
+    if (to === from) return;
     window.history.pushState({}, '', to);
+    setPrevious(from);
     setPath(currentPath());
   }, []);
 
-  const value = useMemo(() => ({ path, navigate }), [path, navigate]);
+  const value = useMemo(() => ({ path, previous, navigate }), [path, previous, navigate]);
   return <RouterContext.Provider value={value}>{children}</RouterContext.Provider>;
 }
 

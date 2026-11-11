@@ -2,6 +2,8 @@ import { useState } from 'react';
 import { PageHeading } from '../components/PageHeading';
 import {
   AGENDA_EVENTS,
+  displayTitle,
+  eventWhatsappUrl,
   filterEvents,
   formatDates,
   formatDay,
@@ -9,6 +11,7 @@ import {
   mapsUrl,
   type AgendaFilter,
 } from '../events/agenda';
+import { canAddToCalendar, icsDataUrl, icsFileName } from '../events/calendar';
 import { SOURCE_LICENSE, SOURCE_NAME, SOURCE_URL, todayInBuenosAires, type AgendaEvent } from '../events/importer';
 import { Link } from '../router';
 
@@ -41,10 +44,10 @@ export function AgendaPage({ events = AGENDA_EVENTS, now }: { events?: readonly 
           <p className="empty-title">Todavía no hay actividades vigentes para mostrar.</p>
           <p>
             Las fuentes todavía no publicaron actividades vigentes. Las revisamos
-            automáticamente cada lunes; mientras tanto, pueden buscar una idea.
+            automáticamente cada lunes; mientras tanto, buscá un plan.
           </p>
           <Link to="/ideas" className="btn btn--primary">
-            Buscar una idea
+            Buscar un plan
           </Link>
         </div>
       ) : (
@@ -93,7 +96,7 @@ export function AgendaPage({ events = AGENDA_EVENTS, now }: { events?: readonly 
 
           {visible.length === 0 ? (
             <p className="notice notice--info">
-              No hay actividades para ese momento{onlyFree ? ' que sean gratis' : ''}. Prueben con “Todo”.
+              No hay actividades para ese momento{onlyFree ? ' que sean gratis' : ''}. Probá con “Todo”.
             </p>
           ) : (
             <ul className="card-list">
@@ -105,10 +108,10 @@ export function AgendaPage({ events = AGENDA_EVENTS, now }: { events?: readonly 
                       {e.free === true && <span className="badge badge--free">Gratis</span>}
                     </div>
                     <h2 id={`ev-${e.id}`} className="card-title">
-                      {e.title}
+                      {displayTitle(e.title)}
                     </h2>
                     <p className="event-when">
-                      <strong>{formatDates(e)}</strong>
+                      <strong>{formatDates(e, today)}</strong>
                     </p>
                     <p className="event-schedule">Días y horarios según la fuente: {e.schedule}</p>
                     {(e.venue || e.barrio) && (
@@ -117,17 +120,31 @@ export function AgendaPage({ events = AGENDA_EVENTS, now }: { events?: readonly 
                     {e.description && <p className="card-hook">{e.description}</p>}
                     <p className="event-source">Fuente: {e.sourceName}</p>
                     <div className="card-actions">
-                      {e.ticketUrl && (
-                        <a className="btn btn--primary" href={e.ticketUrl} target="_blank" rel="noopener noreferrer">
-                          Entradas<span className="visually-hidden">: {e.title} (se abre en otra pestaña)</span>
+                      <a
+                        className="btn btn--primary"
+                        href={e.ticketUrl ?? e.sourceUrl}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                      >
+                        {e.ticketUrl ? 'Entradas' : 'Ver en la fuente'}
+                        <span className="visually-hidden">: {e.title} (se abre en otra pestaña)</span>
+                      </a>
+                      <a className="btn btn--secondary" href={eventWhatsappUrl(e)} target="_blank" rel="noopener noreferrer">
+                        WhatsApp<span className="visually-hidden">: mandar “{e.title}” (se abre en otra pestaña)</span>
+                      </a>
+                      {canAddToCalendar(e) && (
+                        <a className="btn btn--secondary" href={icsDataUrl(e)} download={icsFileName(e)}>
+                          Agendar<span className="visually-hidden">: sumar “{e.title}” a tu calendario</span>
                         </a>
                       )}
-                      <a className="btn btn--secondary" href={mapsUrl(e)} target="_blank" rel="noopener noreferrer">
+                      <a className="btn btn--quiet" href={mapsUrl(e)} target="_blank" rel="noopener noreferrer">
                         Cómo llegar<span className="visually-hidden">: {e.title} (se abre en otra pestaña)</span>
                       </a>
-                      <a className="btn btn--quiet" href={e.sourceUrl} target="_blank" rel="noopener noreferrer">
-                        Ver en la fuente<span className="visually-hidden">: {e.title} (se abre en otra pestaña)</span>
-                      </a>
+                      {e.ticketUrl && (
+                        <a className="btn btn--quiet" href={e.sourceUrl} target="_blank" rel="noopener noreferrer">
+                          Más info<span className="visually-hidden">: {e.title} (se abre en otra pestaña)</span>
+                        </a>
+                      )}
                     </div>
                   </article>
                 </li>
@@ -146,8 +163,7 @@ export function AgendaPage({ events = AGENDA_EVENTS, now }: { events?: readonly 
             <a href={SOURCE_URL}>{SOURCE_NAME}</a> ({SOURCE_LICENSE})
           </>
         )}
-        .{updated ? ` Actualizado el ${formatDay(updated)}.` : ''} Confirmen días, horarios y precios en la
-        fuente antes de ir.
+        .{updated ? ` Actualizado el ${formatDay(updated)}.` : ''} Antes de ir, confirmá días, horarios y precios en la fuente.
       </p>
     </div>
   );

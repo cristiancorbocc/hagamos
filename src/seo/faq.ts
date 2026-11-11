@@ -8,33 +8,37 @@ export interface FaqEntry {
 
 export const FAQ: FaqEntry[] = [
   {
-    question: '¿Qué es HAGAMOS?',
+    question: '¿Qué es Che, hagamos?',
     answer:
-      'Es una app web que propone hasta tres ideas de planes para hacer en pareja, con amigos o en grupo, según el tiempo, el presupuesto, la energía y si quieren quedarse en casa o salir.',
+      'Una app web para decidir qué hacer en Buenos Aires: te propone hasta tres planes para salir en pareja, con amigos o en grupo, y te muestra la agenda de la ciudad para hoy, el finde y los próximos meses.',
   },
   {
-    question: '¿Hay que registrarse o pagar?',
-    answer:
-      'No. La versión de prueba es gratuita y no pide cuenta, email ni datos personales.',
+    question: '¿Tengo que registrarme o pagar?',
+    answer: 'No. La versión beta es gratis y no te pide cuenta, email ni datos personales.',
   },
   {
-    question: '¿Cómo elige las ideas?',
+    question: '¿Cómo elige los planes?',
     answer:
-      'Con reglas fijas, sin inteligencia artificial: respeta siempre el tiempo, el presupuesto y el lugar elegidos, busca variedad entre las tres ideas y no repite las que ya vieron en esa visita.',
+      'Con reglas fijas, sin inteligencia artificial: respeta siempre el tiempo, el presupuesto y el lugar que elegiste, busca variedad entre los tres planes y no repite los que ya viste en esa visita.',
   },
   {
-    question: '¿Sirve para grupos de amigos?',
+    question: '¿Sirve para salir con amigos?',
     answer:
-      'Sí. Al elegir “Con amigos” (de 2 a 4) o “En grupo” (5 o más) solo aparecen ideas pensadas para más de dos personas.',
+      'Sí. Si elegís “Con amigos” (de 2 a 4) o “En grupo” (5 o más), solo aparecen planes pensados para más de dos personas.',
   },
   {
-    question: '¿Las ideas tienen costo?',
+    question: '¿Los planes cuestan plata?',
     answer:
-      'Cada idea indica si requiere gasto. Si eligen “Sin gastar” o “Algo chico, opcional”, nunca aparece algo que obligue a pagar.',
+      'Cada plan dice si hay que gastar. Si elegís “Sin gastar” o “Algo chico, opcional”, nunca aparece algo que obligue a pagar.',
+  },
+  {
+    question: '¿De dónde sale la agenda?',
+    answer:
+      'De fuentes oficiales de la Ciudad que permiten reutilizar sus datos, citadas en cada actividad. Se actualiza sola todos los lunes. Antes de ir, conviene confirmar horarios y precios en la fuente.',
   },
   {
     question: '¿Qué datos guarda?',
     answer:
-      'Solo lo que eligen guardar, en el propio navegador. No hay cuentas, cookies de seguimiento ni analítica, y se puede borrar todo desde la app.',
+      'Solo lo que vos guardás, en tu propio navegador. No hay cuentas, cookies de rastreo ni analítica, y podés borrar todo desde la app.',
   },
 ];

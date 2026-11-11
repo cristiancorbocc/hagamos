@@ -33,6 +33,10 @@ export interface AgendaEvent {
   fetchedAt: string;
   /** Link de compra publicado por la fuente (opcional). */
   ticketUrl?: string;
+  /** Función recurrente sin fechas concretas (“Jueves a domingos”): en cartelera esta semana. */
+  recurring?: boolean;
+  /** Días de la semana con función (0 = domingo), si la fuente los indica. */
+  weekdays?: number[];
 }
 
 export interface RawTurismoItem {
@@ -115,6 +119,27 @@ function resolveWeekdayDay(weekday: number, day: number, week: { start: string; 
 const MONTH_RE = MONTHS.join('|');
 const WEEKDAY_RE = 'lunes|martes|miercoles|jueves|viernes|sabados?|domingos?';
 
+/**
+ * Días con función en textos recurrentes: “Jueves a domingos”, “Miércoles a sábados… Domingos”,
+ * “Jueves y viernes”, “Todos los días”. Devuelve 0 = domingo … 6 = sábado, o undefined si no se puede saber.
+ */
+export function parseWeekdays(text: string): number[] | undefined {
+  const t = normalize(text);
+  if (/todos los dias/.test(t)) return [0, 1, 2, 3, 4, 5, 6];
+  const idx = (name: string) => WEEKDAYS.indexOf(name.replace(/^(sabado|domingo)s$/, '$1'));
+  const found = new Set<number>();
+  for (const m of t.matchAll(new RegExp(`\\b(${WEEKDAY_RE}) a (${WEEKDAY_RE})\\b`, 'g'))) {
+    const from = idx(m[1]!);
+    const to = idx(m[2]!);
+    for (let d = from; ; d = (d + 1) % 7) {
+      found.add(d);
+      if (d === to) break;
+    }
+  }
+  for (const m of t.matchAll(new RegExp(`\\b(${WEEKDAY_RE})\\b`, 'g'))) found.add(idx(m[1]!));
+  return found.size > 0 ? [...found].sort((a, b) => a - b) : undefined;
+}
+
 /** Semana que declara la página: “Desde el lunes 26 de octubre al domingo 1 de noviembre”. */
 export function parseSourceWeek(pageText: string, reference: string): { start: string; end: string } | null {
   const t = normalize(pageText);
@@ -129,7 +154,7 @@ export function parseSourceWeek(pageText: string, reference: string): { start: s
 }
 
 export type ScheduleResult =
-  | { ok: true; start: string; end: string; days?: string[] }
+  | { ok: true; start: string; end: string; days?: string[]; recurring?: true; weekdays?: number[] }
   | { ok: false; reason: string };
 
 /**
@@ -172,7 +197,10 @@ export function parseSchedule(text: string, week: { start: string; end: string }
     // Recurrente sin días concretos: la fuente lo propone para su semana publicada.
     if (/\d{1,2}\s+(?:al|y)\s+\d{1,2}\b(?!\s*(?:h|hs|:))/.test(t) && !/\bde \d{1,2} a \d{1,2}\b/.test(t))
       return { ok: false, reason: 'números de día sin mes ni día de la semana' };
-    return { ok: true, start: week.start, end: week.end };
+    const weekdays = parseWeekdays(t);
+    return weekdays
+      ? { ok: true, start: week.start, end: week.end, recurring: true, weekdays }
+      : { ok: true, start: week.start, end: week.end, recurring: true };
   }
 
   const sorted = [...dates].sort();
@@ -182,7 +210,7 @@ export function parseSchedule(text: string, week: { start: string; end: string }
   // “A partir del 5 de noviembre” / “Desde el 5”: sin fin conocido → vigente hasta el final de la semana de referencia.
   if (sorted.length === 1 && /\b(a partir del?|desde el?)\b/.test(t) && !/\bhasta\b/.test(t)) {
     end = start > week.end ? start : week.end;
-    return { ok: true, start, end };
+    return { ok: true, start, end, recurring: true };
   }
   if (daysBetween(start, end) > 366) return { ok: false, reason: 'rango mayor a un año' };
 
@@ -311,6 +339,8 @@ export function normalizeItem(
     fetchedAt,
   };
   if (parsed.days) event.days = parsed.days;
+  if (parsed.recurring) event.recurring = true;
+  if (parsed.weekdays) event.weekdays = parsed.weekdays;
   return { event };
 }
 
@@ -382,6 +412,9 @@ export function validateEvent(e: unknown): string[] {
   if (!(r.free === true || r.free === null)) errors.push('free debe ser true o null');
   for (const k of ['lat', 'lng'] as const) if (!(r[k] === null || typeof r[k] === 'number')) errors.push(`${k} inválido`);
   if (typeof r.sourceUrl === 'string' && !/^https?:\/\//.test(r.sourceUrl)) errors.push('sourceUrl debe ser http(s)');
+  if (r.recurring !== undefined && r.recurring !== true) errors.push('recurring debe ser true');
+  if (r.weekdays !== undefined && !(Array.isArray(r.weekdays) && r.weekdays.length > 0 && r.weekdays.every((d) => Number.isInteger(d) && d >= 0 && d <= 6)))
+    errors.push('weekdays inválido');
   if (r.ticketUrl !== undefined && !(typeof r.ticketUrl === 'string' && /^https?:\/\//.test(r.ticketUrl)))
     errors.push('ticketUrl debe ser http(s)');
   if (r.days !== undefined && !(Array.isArray(r.days) && r.days.every((d) => typeof d === 'string' && ISO_DATE.test(d))))

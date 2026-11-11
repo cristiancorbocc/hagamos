@@ -63,10 +63,10 @@ afterEach(() => {
 describe('inicio de un toque', () => {
   it('“En pareja” muestra ideas al instante, sin pasos', async () => {
     const { user } = setup();
-    expect(heading()).toHaveTextContent('¿Qué hacemos hoy?');
-    const who = screen.getByRole('group', { name: '¿Con quién salen?' });
+    expect(heading()).toHaveTextContent('Che, ¿qué hacemos hoy?');
+    const who = screen.getByRole('group', { name: '¿Con quién salís?' });
     await user.click(within(who).getByRole('button', { name: /En pareja/ }));
-    expect(heading()).toHaveTextContent('Tres ideas para ustedes.');
+    expect(heading()).toHaveTextContent('Tres planes que pintan');
     // Defaults neutros: nunca gasto obligatorio, nunca ideas solo para grupos.
     expect(screen.queryByText('Café con charla')).not.toBeInTheDocument();
     expect(screen.queryByText('Torneo con amigos')).not.toBeInTheDocument();
@@ -93,16 +93,16 @@ describe('flujo invitado completo', () => {
   it('selector de una pantalla → resultados → detalle → guardar → guardadas → hecha', async () => {
     const { user, local } = setup();
 
-    await user.click(screen.getByRole('link', { name: 'Prefiero elegir tiempo y presupuesto' }));
-    expect(heading()).toHaveTextContent('¿Qué hacemos hoy?');
+    await user.click(screen.getByRole('link', { name: 'Quiero elegir tiempo y presupuesto' }));
+    expect(heading()).toHaveTextContent('Afinemos');
     await user.click(screen.getByRole('radio', { name: /En pareja/ }));
     await user.click(screen.getByRole('radio', { name: '30 a 60 min' }));
     await user.click(screen.getByRole('radio', { name: 'Sin gastar' }));
     await user.click(screen.getByText('Más opciones: energía y lugar'));
     await user.click(screen.getByRole('radio', { name: 'En casa' }));
-    await user.click(screen.getByRole('button', { name: 'Ver ideas' }));
+    await user.click(screen.getByRole('button', { name: 'Dale, mostrame' }));
 
-    expect(heading()).toHaveTextContent('Tres ideas para ustedes.');
+    expect(heading()).toHaveTextContent('Tres planes que pintan');
     const cards = screen.getAllByRole('article');
     expect(cards).toHaveLength(3);
     expect(screen.queryByText('Paseo largo')).not.toBeInTheDocument();
@@ -114,12 +114,12 @@ describe('flujo invitado completo', () => {
       'href',
       expect.stringContaining('https://wa.me/?text='),
     );
-    await user.click(within(first).getByRole('link', { name: /Ver esta idea/ }));
+    await user.click(within(first).getByRole('link', { name: /Ver el plan/ }));
 
     expect(heading()).toHaveTextContent(title);
     expect(screen.getByRole('heading', { name: 'Paso a paso' })).toBeInTheDocument();
     await user.click(screen.getByRole('button', { name: /^Guardar/ }));
-    expect(screen.getByRole('status')).toHaveTextContent('Guardada en este dispositivo');
+    expect(screen.getByRole('status')).toHaveTextContent('Listo, quedó en “Para después” (en este dispositivo)');
     expect(screen.getByRole('button', { name: /^Guardada/ })).toHaveAttribute('aria-pressed', 'true');
     expect(local!.getItem(GUEST_STORAGE_KEY)).toContain('"status":"saved"');
 
@@ -138,7 +138,7 @@ describe('flujo invitado completo', () => {
     const { user } = setup({ path: '/ideas' });
     await user.click(screen.getByRole('radio', { name: 'Más de 2 h' }));
     await user.click(screen.getByRole('radio', { name: 'Flexible' }));
-    await user.click(screen.getByRole('button', { name: 'Ver ideas' }));
+    await user.click(screen.getByRole('button', { name: 'Dale, mostrame' }));
     await user.click(screen.getByRole('button', { name: 'Ajustar filtros' }));
     expect(screen.getByRole('radio', { name: 'Más de 2 h' })).toBeChecked();
     expect(screen.getByRole('radio', { name: 'Flexible' })).toBeChecked();
@@ -146,7 +146,7 @@ describe('flujo invitado completo', () => {
 
   it('sin tocar nada igual muestra ideas', async () => {
     const { user } = setup({ path: '/ideas' });
-    await user.click(screen.getByRole('button', { name: 'Ver ideas' }));
+    await user.click(screen.getByRole('button', { name: 'Dale, mostrame' }));
     expect(screen.getAllByRole('article').length).toBeGreaterThan(0);
   });
 
@@ -154,20 +154,20 @@ describe('flujo invitado completo', () => {
     const { user } = setup({ path: '/ideas' });
     await user.click(screen.getByText('Más opciones: energía y lugar'));
     await user.click(screen.getByRole('radio', { name: 'En casa' }));
-    await user.click(screen.getByRole('button', { name: 'Ver ideas' }));
+    await user.click(screen.getByRole('button', { name: 'Dale, mostrame' }));
 
     const firstBatch = cardTitles();
     expect(firstBatch).toHaveLength(3);
 
-    await user.click(screen.getByRole('button', { name: 'Otra tanda' }));
+    await user.click(screen.getByRole('button', { name: 'Mostrame otros' }));
     const second = cardTitles();
     expect(second).toHaveLength(1); // 4 ideas de casa para pareja en total
     expect(firstBatch).not.toContain(second[0]);
-    expect(heading()).toHaveTextContent('Encontramos 1 idea con estos filtros');
+    expect(heading()).toHaveTextContent('Encontramos 1 plan con estos filtros');
 
-    await user.click(screen.getByRole('button', { name: 'Otra tanda' }));
-    expect(heading()).toHaveTextContent('Ya vieron todas las ideas para estas respuestas');
-    await user.click(screen.getByRole('button', { name: 'Verlas de nuevo' }));
+    await user.click(screen.getByRole('button', { name: 'Mostrame otros' }));
+    expect(heading()).toHaveTextContent('Ya viste todo lo que hay para esto');
+    await user.click(screen.getByRole('button', { name: 'Mostrámelos de nuevo' }));
     expect(screen.getAllByRole('article')).toHaveLength(3);
   });
 
@@ -176,7 +176,7 @@ describe('flujo invitado completo', () => {
     await user.click(screen.getByText('Más opciones: energía y lugar'));
     await user.click(screen.getByRole('radio', { name: 'Con movimiento' }));
     await user.click(screen.getByRole('radio', { name: 'En casa' }));
-    await user.click(screen.getByRole('button', { name: 'Ver ideas' }));
+    await user.click(screen.getByRole('button', { name: 'Dale, mostrame' }));
     expect(screen.getByText(/no tuvimos en cuenta energía/)).toBeInTheDocument();
   });
 });
@@ -191,7 +191,7 @@ describe('estados y degradación', () => {
 
   it('storage bloqueado: avisa y permite guardar en memoria', async () => {
     const { user } = setup({ local: null, path: '/idea/casa-juego' });
-    expect(screen.getByText(/no nos deja guardar datos/)).toBeInTheDocument();
+    expect(screen.getByText(/no nos deja guardar nada/)).toBeInTheDocument();
     await user.click(screen.getByRole('button', { name: /^Guardar/ }));
     expect(screen.getByRole('status')).toHaveTextContent('solo mientras esté abierta esta pestaña');
     expect(screen.getByRole('button', { name: /^Guardada/ })).toBeInTheDocument();
@@ -204,23 +204,23 @@ describe('estados y degradación', () => {
       throw new DOMException('lleno', 'QuotaExceededError');
     };
     await user.click(screen.getByRole('button', { name: /^Guardar/ }));
-    expect(screen.getByRole('alert')).toHaveTextContent('No pudimos guardar el último cambio');
+    expect(screen.getByRole('alert')).toHaveTextContent(/no pudimos guardar el último cambio/);
   });
 
   it('idea inexistente muestra estado no disponible con salida', () => {
     setup({ path: '/idea/no-existe' });
-    expect(heading()).toHaveTextContent('Esta idea no está disponible');
-    expect(screen.getByRole('link', { name: 'Buscar otras ideas' })).toBeInTheDocument();
+    expect(heading()).toHaveTextContent('Este plan no está disponible');
+    expect(screen.getByRole('link', { name: 'Buscar otros planes' })).toBeInTheDocument();
   });
 
   it('ruta desconocida', () => {
     setup({ path: '/cualquier-cosa' });
-    expect(heading()).toHaveTextContent('No encontramos esta página');
+    expect(heading()).toHaveTextContent('Esta página no existe');
   });
 
   it('guardadas vacías tiene acción', async () => {
     setup({ path: '/guardadas' });
-    expect(screen.getByText('Todavía no guardaron ideas para después.')).toBeInTheDocument();
+    expect(screen.getByText('Todavía no guardaste nada.')).toBeInTheDocument();
     expect(screen.getByRole('link', { name: '¿Qué hacemos hoy?' })).toBeInTheDocument();
   });
 });
@@ -251,7 +251,7 @@ describe('guardadas: quitar, deshacer y borrar datos', () => {
     await user.click(screen.getByRole('button', { name: 'Sí, borrar todo' }));
     expect(screen.queryByRole('link', { name: 'Arte en casa' })).not.toBeInTheDocument();
     expect(local!.getItem(GUEST_STORAGE_KEY)).toBeNull();
-    expect(screen.getByRole('status')).toHaveTextContent('Borramos todos los datos');
+    expect(screen.getByRole('status')).toHaveTextContent('borramos todo lo de la app');
   });
 
   it('persiste entre recargas', async () => {
@@ -269,9 +269,9 @@ describe('detalle: hecha y feedback', () => {
   it('marcar hecha muestra feedback opcional y se guarda', async () => {
     const { user, local } = setup({ path: '/idea/casa-equipo' });
     await user.click(screen.getByRole('button', { name: '¡La hicimos!' }));
-    expect(screen.getByRole('heading', { name: 'Plan hecho. ¿Cómo les fue?' })).toBeInTheDocument();
-    await user.click(screen.getByRole('button', { name: 'Nos gustó' }));
-    expect(screen.getByRole('button', { name: 'Nos gustó' })).toHaveAttribute('aria-pressed', 'true');
+    expect(screen.getByRole('heading', { name: '¿Qué tal estuvo?' })).toBeInTheDocument();
+    await user.click(screen.getByRole('button', { name: '¡Un golazo!' }));
+    expect(screen.getByRole('button', { name: '¡Un golazo!' })).toHaveAttribute('aria-pressed', 'true');
     expect(local!.getItem(GUEST_STORAGE_KEY)).toContain('"feedback":"liked"');
   });
 });
@@ -292,7 +292,7 @@ describe('compartir', () => {
     const { user } = setup({ path: '/idea/casa-juego' });
     Object.defineProperty(window.navigator, 'clipboard', { value: { writeText }, configurable: true });
     await user.click(screen.getAllByRole('button', { name: /^Compartir/ })[0]!);
-    expect(await screen.findByText(/Copiamos la idea y el enlace/)).toBeInTheDocument();
+    expect(await screen.findByText(/Copiado/)).toBeInTheDocument();
     expect(writeText).toHaveBeenCalledWith(expect.stringContaining('/idea/casa-juego'));
   });
 });
@@ -316,5 +316,28 @@ describe('accesibilidad básica', () => {
     const { user } = setup();
     await user.click(screen.getByRole('link', { name: 'Cómo funciona' }));
     expect(heading()).toHaveFocus();
+  });
+});
+
+describe('bugs corregidos (iteración 5)', () => {
+  it('“← Volver” en el detalle vuelve a la pantalla de origen', async () => {
+    const { user } = setup({ path: '/idea/casa-arte' });
+    await user.click(screen.getByRole('button', { name: /^Guardar/ }));
+    await user.click(screen.getByRole('link', { name: /Guardadas/ }));
+    await user.click(screen.getByRole('link', { name: 'Arte en casa' }));
+    expect(screen.getByRole('link', { name: '← Volver' })).toHaveAttribute('href', '/guardadas');
+  });
+
+  it('entrando directo al detalle, “← Volver” lleva a buscar planes', () => {
+    setup({ path: '/idea/casa-arte' });
+    expect(screen.getByRole('link', { name: '← Volver' })).toHaveAttribute('href', '/ideas');
+  });
+
+  it('el aviso de una pantalla se cierra al navegar a otra', async () => {
+    const { user } = setup({ path: '/idea/casa-arte' });
+    await user.click(screen.getByRole('button', { name: /^Guardar/ }));
+    expect(screen.getByRole('status')).toHaveTextContent('Para después');
+    await user.click(screen.getByRole('link', { name: 'Cómo funciona' }));
+    expect(screen.getByRole('status')).toHaveTextContent('');
   });
 });

@@ -116,3 +116,22 @@ Decisiones reversibles tomadas por Claude bajo el mandato de `00_CLAUDE_AUTONOMO
 - **Identificadores estables** (título + lugar + horario publicado): evita duplicados de funciones recurrentes entre ejecuciones (bug encontrado al reimportar).
 - **Agenda:** filtro por tipo, botón “Entradas” cuando la fuente lo publica y fuente indicada en cada actividad.
 - **Workflow:** recorre todas las fuentes habilitadas (10 s entre una y otra); si una falla, las demás se publican igual y el workflow avisa.
+
+## Iteración 5: marca “Che, hagamos”, bugs y funcionalidades (2026-11-11)
+
+**Marca (decisión del CEO; nombre provisional sujeto a INPI):** “Che, hagamos”, voz porteña (vos al usuario, ustedes al grupo). Sistema visual con evidencia en `brand/MARCA_CHE_HAGAMOS.md`: un único acento naranja fileteado `#FF4A1C` con texto negro encima (5.6:1; el blanco no alcanza AA), `--accent #C42B0E` para links y foco, base neutra clara y modo oscuro “noche porteña”. Tipografía del sistema (SF Pro en Apple), títulos 800 con interletra negativa, radios 14/22 px, respuesta táctil al tocar. Logo: globo de diálogo con tres puntos. Contraste de 20 pares verificado en claro y oscuro.
+
+**Bugs corregidos:**
+1. Rutas inexistentes devolvían la portada con 200 (soft 404) → `404.html` pre-renderizado y noindex.
+2. `/guardadas` mostraba la portada un instante → página pre-renderizada (noindex).
+3. El aviso flotante quedaba visible al cambiar de pantalla → se cierra al navegar.
+4. “Volver a las ideas” siempre iba a /ideas → “← Volver” regresa a la pantalla de origen.
+5. Funciones recurrentes mostraban rangos engañosos y aparecían en “Hoy” aunque no hubiera función → “En cartelera · jue, vie, sáb y dom”, con los días de la semana leídos de la fuente.
+6. Títulos en MAYÚSCULAS de la fuente → se muestran como “Título Así” (conservando siglas y números romanos); el dato original no se modifica.
+7. Rangos que ya empezaron → “Hasta el sáb 28 nov”.
+
+**Funcionalidades nuevas:** “Esta semana en la ciudad” en la portada (destacados: primero lo que tiene fecha por venir); “Agendar” (.ics, días completos, sin inventar horarios); WhatsApp para actividades de la agenda (“Che, ¿hagamos esto?”); una acción principal por tarjeta (Entradas o Ver en la fuente).
+
+**Monetización:** propuesta en `research/06_MONETIZACION.md` (Destacados → afiliados → Che Plus con beneficios). Nada activado.
+
+Verificación: lint, typecheck, 310/310 tests, build con 20 páginas pre-renderizadas; revisión visual a 390 px en claro y oscuro.

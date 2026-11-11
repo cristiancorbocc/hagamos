@@ -82,7 +82,7 @@ describe('página Agenda', () => {
   it('sin actividades: explica por qué y ofrece una salida', () => {
     renderAgenda([]);
     expect(screen.getByText(/todavía no publicaron actividades vigentes/)).toBeInTheDocument();
-    expect(screen.getByRole('link', { name: 'Buscar una idea' })).toBeInTheDocument();
+    expect(screen.getByRole('link', { name: 'Buscar un plan' })).toBeInTheDocument();
     expect(screen.getByText(/CC BY 2.5 AR/)).toBeInTheDocument();
   });
 

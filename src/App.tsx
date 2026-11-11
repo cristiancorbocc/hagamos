@@ -9,10 +9,11 @@ import { IdeasPage } from './pages/IdeasPage';
 import { NotFoundPage } from './pages/NotFoundPage';
 import { SavedPage } from './pages/SavedPage';
 import { RouterProvider, matchRoute, useRouter } from './router';
-import { AppStateProvider, type AppStateProviderProps } from './state/AppState';
+import { AppStateProvider, useAppState, type AppStateProviderProps } from './state/AppState';
 
 function Routes() {
   const { path } = useRouter();
+  const { dismissToast } = useAppState();
   const route = matchRoute(path);
   const first = useRef(true);
 
@@ -22,9 +23,11 @@ function Routes() {
       first.current = false;
       return;
     }
+    // Un aviso de otra pantalla (“Guardada”, “Deshacer”) ya no aplica: se cierra al navegar.
+    dismissToast();
     window.scrollTo?.(0, 0);
     document.querySelector<HTMLElement>('[data-page-heading]')?.focus();
-  }, [path]);
+  }, [path, dismissToast]);
 
   switch (route.name) {
     case 'home':
