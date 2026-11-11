@@ -23,8 +23,8 @@ export function Layout({ children }: { children: ReactNode }) {
       </a>
       {includesDrafts && (
         <p className="draft-banner">
-          Vista de revisión: se muestran ideas en <strong>borrador</strong>, no aprobadas para
-          publicar.
+          Versión de prueba: las ideas marcadas como <strong>Borrador</strong> todavía están en
+          revisión.
         </p>
       )}
       <header className="site-header">

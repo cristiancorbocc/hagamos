@@ -34,7 +34,7 @@ function catalogPlugin(includeDrafts: boolean): Plugin {
 // `npm run dev` y `npm run build:drafts` (--mode drafts) muestran borradores con etiqueta.
 // `npm run build` (producción) NUNCA incluye borradores en el bundle.
 export default defineConfig(({ command, mode }) => {
-  const includeDrafts = shouldIncludeDrafts(command, mode, process.env.CF_PAGES_BRANCH);
+  const includeDrafts = shouldIncludeDrafts(command, mode);
   return {
     plugins: [react(), catalogPlugin(includeDrafts)],
     define: {
