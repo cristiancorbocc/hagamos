@@ -1658,3 +1658,21 @@ html:has(.toast--visible) {
     padding-inline: 0;
   }
 }
+
+/* ---------- App instalable ---------- */
+
+.install-app {
+  margin-top: var(--s6);
+  padding: var(--s5) var(--s4);
+  border-radius: var(--r-card);
+  background: var(--brand-tint);
+  border: 1px solid var(--border);
+}
+
+.install-title {
+  font-family: var(--font-display);
+  font-weight: 800;
+  font-size: 1.25rem;
+  letter-spacing: -0.02em;
+  margin-bottom: var(--s2);
+}
