@@ -10,6 +10,9 @@ No tratar un default como aprobación. Si implica costo, privacidad, legal, publ
 - Claude queda delegado para tomar decisiones técnicas y de producto reversibles dentro del MVP local según defaults documentados, crear la app, correr pruebas, corregir y dejar documentación.
 - Esto no autoriza operaciones externas o irreversibles: crear/cambiar cuentas/repos, conectar proveedores, incurrir gastos, publicar/push/merge/deploy, comprar dominio, aceptar contratos/terms, registrar marca, recoger datos reales o lanzar agente autónomo.
 - Interés previo en explorar agente programado; no está autorizado a ejecutarse.
+- **2026-11-10: cambio de rumbo aprobado** (ver `ROADMAP_CABA.md`). Producto: planes en Ciudad de Buenos Aires para parejas **y grupos de amigos**, para hoy, el finde o el mes, con lugares y eventos reales. Objetivo explícito: producto rentable (SaaS). Reemplaza las exclusiones de venues, eventos y grupos de `01_PRODUCTO.md`. Siguen vigentes: privacidad, consentimiento, accesibilidad, honestidad de datos y etiqueta visible en contenido patrocinado.
+- 2026-11-10: GitHub privado (`cristiancorbocc/hagamos`) y Cloudflare Pages (`hagamos.pages.dev`) creados y conectados por el creador.
+- Pendientes de la sección 8 de `ROADMAP_CABA.md`: modelo de ingresos, regla de publicación, entrevistas y búsqueda INPI.
 
 ## Propuestas del asistente aún no confirmadas
 

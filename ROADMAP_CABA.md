@@ -1,6 +1,6 @@
 # Roadmap HAGAMOS: planes en CABA (propuesta para el CEO)
 
-**Fecha:** 2026-11-10 · **Estado:** propuesta. Nada de esto está aprobado ni activado.
+**Fecha:** 2026-11-10 · **Estado:** cambio de rumbo **aprobado por el CEO** (2026-11-10). Las demás decisiones de la sección 8 siguen pendientes; nada pago está activado.
 **Nombre:** HAGAMOS sigue siendo provisional (sin despeje INPI).
 
 ## 1. El cambio de rumbo, en una frase
