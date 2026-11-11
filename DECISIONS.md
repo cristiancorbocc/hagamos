@@ -1,0 +1,68 @@
+# DECISIONS — MVP local HAGAMOS (2026-11-10)
+
+Decisiones reversibles tomadas por Claude bajo el mandato de `00_CLAUDE_AUTONOMOUS_BUILD.md`. Ninguna es aprobación de lanzamiento, marca ni contenido.
+
+## Estado inicial encontrado
+
+- `C:\HAGAMOS_Paquete_Claude_v1.4` contenía solo la especificación v1.4. **No era un repositorio git** y no había código. No se modificó ningún archivo del paquete salvo `.gitignore` (se agregaron 3 líneas al final).
+- Node.js no estaba instalado. Con autorización del usuario se descargó el ZIP oficial de Node **v24.22.2** (LTS) desde nodejs.org, se verificó su SHA-256 contra `SHASUMS256.txt` oficial y se descomprimió en `%USERPROFILE%\.local\node` (portable, sin admin, no está en el PATH del sistema). Para eliminarlo: borrar esa carpeta y `%USERPROFILE%\.local\node-dl`.
+
+## Stack y dependencias
+
+| Decisión | Por qué |
+| --- | --- |
+| React 19.3 + Vite 8.3 + TypeScript 6.0 strict, CSS plano | Default del paquete; sin UI kit pesado. |
+| Router propio (~80 líneas, History API) | Evita una dependencia para 5 rutas. |
+| Validador de schema propio | Mensajes en español y sin dependencias. |
+| Fuentes del sistema (Georgia para títulos) | Sin pedidos a Google Fonts: privacidad y rendimiento. DM Serif/Inter quedan como opción futura autoalojada. |
+| Versiones exactas + `package-lock.json` | Build reproducible. |
+| **ESLint 9.39.5** (figura “sin soporte”) | `eslint-plugin-jsx-a11y` 6.10.2 aún no declara soporte para ESLint 10. Deuda: migrar cuando lo declare. |
+| **TypeScript 6.0.3** (no 7.0) | `typescript-eslint` 8.72 soporta TS < 6.1. |
+| `npm audit`: 7 moderadas | Todas en `minimatch` dentro de `typescript-eslint` (solo herramienta de lint, dev). `npm audit --omit=dev`: **0**. No se aplicó `--force` (degradaría typescript-eslint). |
+
+## Resoluciones de la especificación
+
+1. **Borradores vs. regla dura de publicación.** 13 §3 excluye todo lo no aprobado y los 14 contenidos son drafts → la app quedaría vacía. Solución: un módulo virtual de Vite filtra el catálogo **en tiempo de build**. `npm run dev`/`build:drafts` incluyen borradores con banner y etiqueta “Borrador”; `npm run build` los excluye del bundle (verificado: 0 apariciones de `carta-0` en `dist/assets/*.js`). El motor recibe `allowUnpublished` solo en vista de revisión; no relaja ninguna otra regla.
+2. **Variante “out”.** El schema tiene `variants.outdoors`, no `variants.out`. Se interpreta `outdoors` como la variante ejecutable para “Salimos”. Schema exige `home` y `outdoors` si `setting='either'`.
+3. **Relajación.** Se relaja (environment → energy) solo cuando no queda ninguna candidata, y solo dimensiones que la persona eligió: “Da igual” no se informa como relajada.
+4. **Vistas en la sesión.** La exclusión se aplica antes de la relajación (13 §3). Si todo lo válido ya se vio → `allSeen` y botón “Verlas de nuevo” (13 §5.5), sin reset silencioso.
+5. **Puntuación de presupuesto.** 4 si coincide la banda; 2 si la idea es más barata que el límite; 0 si el límite es “Flexible”.
+6. **Duraciones.** `durationBand` debe ser compatible con `estimatedMinutes` según las tolerancias fijas (short ≤75, medium 45–150, long ≥90). Los seeds de 20 min en `short` son válidos con esa regla.
+7. **`free_required` no lista costos**, ni siquiera optativos (si hay costo optativo → `low_optional_cost`).
+8. **“Sorpréndannos”** = cualquier duración, presupuesto “Algo chico, opcional” (nunca gasto obligatorio), cualquier lugar/energía/ambiente.
+9. **Timestamps** `createdAt/updatedAt`: opcionales (13 §1 prevalece sobre 04 §4), validados como ISO UTC si existen.
+10. **Selector** con valores preseleccionados neutros (permite avanzar rápido); ambiente “bajo techo / al aire libre” como pregunta opcional en el paso 4.
+11. **“Hagamos esta”** lleva el foco al paso a paso; “¡La hicimos!” marca hecha y habilita el feedback opcional (3 opciones, sin texto libre).
+12. **Avisos** sin autocierre (WCAG 2.2.1), con “Deshacer” en quitar/marcar hecha; región `role=status` siempre montada. Con aviso visible se agrega espacio inferior para que no tape contenido ni foco (WCAG 2.4.11, verificado en navegador).
+13. **Borrar datos**: confirmación en línea (sin `<dialog>`), Escape cancela y el foco vuelve al botón. Borra solo las claves de HAGAMOS (`hagamos:guest`, `hagamos:session`).
+14. **Storage**: `hagamos:guest` (localStorage, versión 1): IDs, estado, fechas, feedback y últimas respuestas. `hagamos:session` (sessionStorage): semilla y vistas. Datos corruptos o desconocidos se sanean; si el storage está bloqueado, todo funciona en memoria con aviso.
+15. **Compartir**: solo título, gancho y `/idea/:id`. Nunca preferencias, historial ni query strings.
+16. **Indexación**: `noindex` en `<meta>`, `robots.txt` y `X-Robots-Tag` (nombre provisional).
+17. **Lenguaje inclusivo**: en mis borradores reemplacé “juntos/los dos” por “de a dos/en equipo/las dos personas”. **Pendiente editorial:** los seeds originales usan “ambos” (11 apariciones); no los modifiqué.
+
+## Contenido nuevo (draft)
+
+`src/content/missions_drafts_claude.json`: carta-007 a carta-014. Se crearon para cubrir lo que los seeds no cubren (duración media/larga, gasto opcional bajo, gasto obligatorio, “salir” bajo techo). Todos `editorialStatus: "draft"`, `published: false`. Requieren revisión humana (08 §Proceso).
+
+## QA ejecutado (resultados reales)
+
+- `npm run check` → lint OK, typecheck OK, **168/168 tests** en 9 archivos, build OK (JS 266.6 kB / 82.7 kB gzip; CSS 14.0 kB / 3.7 kB gzip).
+- Contraste WCAG calculado en tests para 18 combinaciones de tokens: todas ≥4.5:1 (texto) o ≥3:1 (no texto). Coral no se usa para texto.
+- Navegador (panel integrado, Chromium): flujo completo en 360×800 (con teclado: Tab, flechas, Enter), 768×1024, 1440×900 y 320×720. Sin scroll horizontal, sin errores de consola, el foco va al título en cada cambio de vista, persistencia tras recarga verificada. Build de producción: estado vacío honesto y fallback SPA en `/idea/:id`.
+- Hallazgos corregidos durante QA: borradores incluidos en el JS de producción; aviso que tapaba el botón “Borrar datos”; nombres accesibles sin espacio (“Quitar“Arte…”); texto del aviso fuera de contexto; resumen “Da igual” ambiguo.
+- **No ejecutado:** lector de pantalla real (NVDA/VoiceOver), axe, Safari/Firefox/iOS reales, zoom 200 %, Web Share nativo en móvil (cubierto solo con mocks), cabeceras en Cloudflare, prueba con parejas.
+
+## Permisos externos que faltan (ninguno se pidió ni se usó)
+
+**Preview privado (mínimo):**
+1. Crear repo **privado** en GitHub bajo la cuenta del creador y hacer push de este código (no hay remoto).
+2. Habilitar GitHub Actions en ese repo (usa la cuota gratuita de minutos; revisar límite de gasto en 0).
+3. Crear/usar cuenta Cloudflare y autorizar la app de Cloudflare Pages **solo para ese repo** (OAuth).
+4. Aprobar que exista una URL `*.pages.dev` (técnicamente pública aunque no indexada; para cerrarla hace falta Cloudflare Access).
+
+**Producción, además:**
+5. Aprobar nombre (despeje INPI/dominios/redes), logo y sistema visual.
+6. Revisión editorial humana: 60 ideas aprobadas (meta de beta).
+7. Política de privacidad, términos y contacto revisados por profesional (los borradores de `policies/` no son publicables).
+8. Confirmar términos comerciales, límites y spend caps de Cloudflare/GitHub; dominio propio y su costo, si aplica.
+9. Aprobación explícita del deploy a producción, separada del preview.

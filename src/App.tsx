@@ -1,0 +1,56 @@
+import { useEffect, useRef } from 'react';
+import { ErrorBoundary } from './components/ErrorBoundary';
+import { Layout } from './components/Layout';
+import { HomePage } from './pages/HomePage';
+import { HowItWorksPage } from './pages/HowItWorksPage';
+import { IdeaDetailPage } from './pages/IdeaDetailPage';
+import { IdeasPage } from './pages/IdeasPage';
+import { NotFoundPage } from './pages/NotFoundPage';
+import { SavedPage } from './pages/SavedPage';
+import { RouterProvider, matchRoute, useRouter } from './router';
+import { AppStateProvider, type AppStateProviderProps } from './state/AppState';
+
+function Routes() {
+  const { path } = useRouter();
+  const route = matchRoute(path);
+  const first = useRef(true);
+
+  // Al cambiar de ruta: arriba de todo y foco en el h1 (anuncia la página nueva).
+  useEffect(() => {
+    if (first.current) {
+      first.current = false;
+      return;
+    }
+    window.scrollTo?.(0, 0);
+    document.querySelector<HTMLElement>('[data-page-heading]')?.focus();
+  }, [path]);
+
+  switch (route.name) {
+    case 'home':
+      return <HomePage />;
+    case 'ideas':
+      return <IdeasPage />;
+    case 'idea':
+      return <IdeaDetailPage key={route.id} id={route.id} />;
+    case 'saved':
+      return <SavedPage />;
+    case 'how':
+      return <HowItWorksPage />;
+    case 'not-found':
+      return <NotFoundPage />;
+  }
+}
+
+export function App(props: Omit<AppStateProviderProps, 'children'>) {
+  return (
+    <ErrorBoundary>
+      <RouterProvider>
+        <AppStateProvider {...props}>
+          <Layout>
+            <Routes />
+          </Layout>
+        </AppStateProvider>
+      </RouterProvider>
+    </ErrorBoundary>
+  );
+}

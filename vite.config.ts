@@ -1,0 +1,54 @@
+import { readFileSync } from 'node:fs';
+import { fileURLToPath } from 'node:url';
+import react from '@vitejs/plugin-react';
+import type { Plugin } from 'vite';
+import { defineConfig } from 'vitest/config';
+import { selectBuildCatalog, shouldIncludeDrafts } from './src/content/selectCatalog';
+
+const CATALOG_SOURCES = [
+  fileURLToPath(new URL('./content/missions_seed.json', import.meta.url)),
+  fileURLToPath(new URL('./src/content/missions_drafts_claude.json', import.meta.url)),
+];
+
+const VIRTUAL_ID = 'virtual:hagamos-catalog';
+const RESOLVED_ID = `\0${VIRTUAL_ID}`;
+
+/** Módulo virtual con el catálogo ya filtrado para este build. */
+function catalogPlugin(includeDrafts: boolean): Plugin {
+  return {
+    name: 'hagamos-catalog',
+    resolveId(source) {
+      return source === VIRTUAL_ID ? RESOLVED_ID : undefined;
+    },
+    load(id) {
+      if (id !== RESOLVED_ID) return undefined;
+      const all = CATALOG_SOURCES.flatMap((file) => {
+        this.addWatchFile(file);
+        return JSON.parse(readFileSync(file, 'utf8')) as unknown[];
+      });
+      return `export default ${JSON.stringify(selectBuildCatalog(all, includeDrafts))};`;
+    },
+  };
+}
+
+// `npm run dev` y `npm run build:drafts` (--mode drafts) muestran borradores con etiqueta.
+// `npm run build` (producción) NUNCA incluye borradores en el bundle.
+export default defineConfig(({ command, mode }) => {
+  const includeDrafts = shouldIncludeDrafts(command, mode);
+  return {
+    plugins: [react(), catalogPlugin(includeDrafts)],
+    define: {
+      __INCLUDE_DRAFTS__: JSON.stringify(includeDrafts),
+    },
+    build: {
+      target: 'es2022',
+      sourcemap: false,
+    },
+    test: {
+      environment: 'jsdom',
+      setupFiles: ['./src/test/setup.ts'],
+      include: ['src/**/*.test.{ts,tsx}'],
+      restoreMocks: true,
+    },
+  };
+});

@@ -1,0 +1,100 @@
+// Router mínimo con History API (sin dependencias). Cloudflare Pages sirve index.html
+// para rutas desconocidas cuando no hay 404.html (SPA fallback).
+
+import {
+  createContext,
+  useCallback,
+  useContext,
+  useEffect,
+  useMemo,
+  useState,
+  type AnchorHTMLAttributes,
+  type MouseEvent,
+  type ReactNode,
+} from 'react';
+
+interface RouterValue {
+  path: string;
+  navigate: (to: string) => void;
+}
+
+const RouterContext = createContext<RouterValue | null>(null);
+
+function currentPath(): string {
+  return typeof window === 'undefined' ? '/' : window.location.pathname || '/';
+}
+
+export function RouterProvider({ children }: { children: ReactNode }) {
+  const [path, setPath] = useState(currentPath);
+
+  useEffect(() => {
+    const onPop = () => setPath(currentPath());
+    window.addEventListener('popstate', onPop);
+    return () => window.removeEventListener('popstate', onPop);
+  }, []);
+
+  const navigate = useCallback((to: string) => {
+    if (to === currentPath()) return;
+    window.history.pushState({}, '', to);
+    setPath(currentPath());
+  }, []);
+
+  const value = useMemo(() => ({ path, navigate }), [path, navigate]);
+  return <RouterContext.Provider value={value}>{children}</RouterContext.Provider>;
+}
+
+export function useRouter(): RouterValue {
+  const ctx = useContext(RouterContext);
+  if (!ctx) throw new Error('useRouter fuera de RouterProvider');
+  return ctx;
+}
+
+type LinkProps = Omit<AnchorHTMLAttributes<HTMLAnchorElement>, 'href'> & { to: string };
+
+export function Link({ to, onClick, children, ...rest }: LinkProps) {
+  const { navigate } = useRouter();
+  const handle = (event: MouseEvent<HTMLAnchorElement>) => {
+    onClick?.(event);
+    if (
+      event.defaultPrevented ||
+      event.button !== 0 ||
+      event.metaKey ||
+      event.ctrlKey ||
+      event.shiftKey ||
+      event.altKey
+    )
+      return;
+    event.preventDefault();
+    navigate(to);
+  };
+  return (
+    <a href={to} onClick={handle} {...rest}>
+      {children}
+    </a>
+  );
+}
+
+export type Route =
+  | { name: 'home' }
+  | { name: 'ideas' }
+  | { name: 'idea'; id: string }
+  | { name: 'saved' }
+  | { name: 'how' }
+  | { name: 'not-found' };
+
+export function matchRoute(path: string): Route {
+  const clean = path.replace(/\/+$/, '') || '/';
+  if (clean === '/') return { name: 'home' };
+  if (clean === '/ideas') return { name: 'ideas' };
+  if (clean === '/guardadas') return { name: 'saved' };
+  if (clean === '/como-funciona') return { name: 'how' };
+  const idea = /^\/idea\/([^/]+)$/.exec(clean);
+  if (idea?.[1]) {
+    try {
+      return { name: 'idea', id: decodeURIComponent(idea[1]) };
+    } catch {
+      return { name: 'not-found' };
+    }
+  }
+  return { name: 'not-found' };
+}

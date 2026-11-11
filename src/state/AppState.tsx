@@ -1,0 +1,338 @@
+// Estado global: catálogo de esta build, datos de invitado (localStorage), sesión
+// (sessionStorage), selector y avisos accesibles. Todo local: no hay red.
+
+import {
+  createContext,
+  useCallback,
+  useContext,
+  useMemo,
+  useRef,
+  useState,
+  type ReactNode,
+} from 'react';
+import { AVAILABLE_MISSIONS, INCLUDE_DRAFTS } from '../content/catalog';
+import { DEFAULT_PREFERENCES, recommend } from '../domain/recommender';
+import type { Mission, SelectorPreferences } from '../domain/types';
+import {
+  GUEST_STORAGE_KEY,
+  clearGuestData,
+  emptyGuestData,
+  loadGuestData,
+  probeStorage,
+  saveGuestData,
+  withBackToLater,
+  withDone,
+  withFeedback,
+  withRestored,
+  withSaved,
+  withoutItem,
+  type Feedback,
+  type GuestData,
+  type KeyValueStore,
+  type SavedItem,
+} from '../storage/guestStorage';
+import {
+  SESSION_STORAGE_KEY,
+  loadSession,
+  newSession,
+  saveSession,
+  type SessionData,
+} from '../storage/sessionStorage';
+
+export type StorageHealth = 'ok' | 'unavailable' | 'failed';
+
+export interface Toast {
+  id: number;
+  message: string;
+  action?: { label: string; run: () => void };
+}
+
+export type SelectorPhase = 'selector' | 'results';
+
+export interface AppStateValue {
+  catalog: readonly Mission[];
+  includesDrafts: boolean;
+  guest: GuestData;
+  storageHealth: StorageHealth;
+  recoveredNotice: boolean;
+  dismissRecoveredNotice: () => void;
+  session: SessionData;
+  phase: SelectorPhase;
+  setPhase: (phase: SelectorPhase) => void;
+  step: number;
+  setStep: (step: number) => void;
+  draftPrefs: SelectorPreferences;
+  setDraftPrefs: (prefs: SelectorPreferences) => void;
+  runRecommendation: (prefs: SelectorPreferences) => void;
+  seeAgain: () => void;
+  save: (id: string) => void;
+  unsave: (id: string) => void;
+  markDone: (id: string) => void;
+  backToLater: (id: string) => void;
+  setFeedback: (id: string, feedback: Feedback) => void;
+  remove: (id: string) => void;
+  clearAll: () => void;
+  toast: Toast | null;
+  announce: (message: string, action?: Toast['action']) => void;
+  dismissToast: () => void;
+}
+
+const AppStateContext = createContext<AppStateValue | null>(null);
+
+export interface AppStateProviderProps {
+  children: ReactNode;
+  /** Inyectables para tests. */
+  catalog?: readonly Mission[];
+  includesDrafts?: boolean;
+  localStore?: KeyValueStore | null;
+  sessionStore?: KeyValueStore | null;
+  now?: () => Date;
+}
+
+const defaultNow = () => new Date();
+
+function defaultLocal(): KeyValueStore | null {
+  return probeStorage(() => (typeof window === 'undefined' ? undefined : window.localStorage));
+}
+function defaultSession(): KeyValueStore | null {
+  return probeStorage(() => (typeof window === 'undefined' ? undefined : window.sessionStorage));
+}
+
+export function AppStateProvider({
+  children,
+  catalog = AVAILABLE_MISSIONS,
+  includesDrafts = INCLUDE_DRAFTS,
+  localStore,
+  sessionStore,
+  now = defaultNow,
+}: AppStateProviderProps) {
+  // Se resuelven una sola vez por montaje (lazy state, no refs durante el render).
+  const [initial] = useState(() => {
+    const local = localStore === undefined ? defaultLocal() : localStore;
+    const sessionKV = sessionStore === undefined ? defaultSession() : sessionStore;
+    return { local, sessionKV, loaded: loadGuestData(local), sess: loadSession(sessionKV) };
+  });
+  const { local, sessionKV } = initial;
+
+  const [guest, setGuest] = useState<GuestData>(initial.loaded.data);
+  const [storageHealth, setStorageHealth] = useState<StorageHealth>(
+    initial.loaded.status === 'unavailable' ? 'unavailable' : 'ok',
+  );
+  const [recoveredNotice, setRecoveredNotice] = useState(initial.loaded.status === 'recovered');
+  const [session, setSession] = useState<SessionData>(initial.sess);
+  const [phase, setPhase] = useState<SelectorPhase>(initial.sess.result ? 'results' : 'selector');
+  const [step, setStep] = useState(0);
+  const [draftPrefs, setDraftPrefs] = useState<SelectorPreferences>(
+    initial.sess.result?.prefs ?? initial.loaded.data.lastPreferences ?? DEFAULT_PREFERENCES,
+  );
+  const [toast, setToast] = useState<Toast | null>(null);
+  const toastId = useRef(0);
+
+  const announce = useCallback((message: string, action?: Toast['action']) => {
+    toastId.current += 1;
+    setToast(action ? { id: toastId.current, message, action } : { id: toastId.current, message });
+  }, []);
+  const dismissToast = useCallback(() => setToast(null), []);
+
+  // Persistencia: cada cambio de datos de invitado se escribe y se informa si falla.
+  const guestRef = useRef<GuestData>(initial.loaded.data);
+  const commitGuest = useCallback(
+    (updater: (prev: GuestData) => GuestData) => {
+      const prev = guestRef.current;
+      const next = updater(prev);
+      if (next === prev) return;
+      guestRef.current = next;
+      setGuest(next);
+      const status = saveGuestData(local, next);
+      if (status === 'quota' || status === 'error') setStorageHealth('failed');
+    },
+    [local],
+  );
+
+  const commitSession = useCallback(
+    (next: SessionData) => {
+      setSession(next);
+      saveSession(sessionKV, next);
+    },
+    [sessionKV],
+  );
+
+  const persistNote = storageHealth === 'ok' ? 'en este dispositivo' : 'solo mientras esté abierta esta pestaña';
+
+  const runWith = useCallback(
+    (prefs: SelectorPreferences, base: SessionData) => {
+      const result = recommend(
+        catalog,
+        { ...prefs, seed: base.seed, excludedIds: base.seen },
+        { allowUnpublished: includesDrafts },
+      );
+      const ids = result.missions.map((m) => m.id);
+      const seen = Array.from(new Set([...base.seen, ...ids]));
+      const next: SessionData = {
+        ...base,
+        seen,
+        result: {
+          prefs,
+          ids,
+          relaxed: result.relaxed,
+          allSeen: result.allSeen,
+          ...(result.messageKey ? { messageKey: result.messageKey } : {}),
+        },
+      };
+      commitSession(next);
+      setDraftPrefs(prefs);
+      setPhase('results');
+      commitGuest((prev) => ({ ...prev, lastPreferences: prefs }));
+    },
+    [catalog, includesDrafts, commitSession, commitGuest],
+  );
+
+  const runRecommendation = useCallback(
+    (prefs: SelectorPreferences) => runWith(prefs, session),
+    [runWith, session],
+  );
+
+  const seeAgain = useCallback(() => {
+    const prefs = session.result?.prefs ?? draftPrefs;
+    runWith(prefs, { ...session, seen: [] });
+  }, [runWith, session, draftPrefs]);
+
+  const save = useCallback(
+    (id: string) => {
+      commitGuest((prev) => withSaved(prev, id, now()));
+      announce(`Guardada ${persistNote}, en “Para después”.`);
+    },
+    [commitGuest, now, announce, persistNote],
+  );
+
+  const restoreItem = useCallback(
+    (item: SavedItem) => {
+      commitGuest((prev) => withRestored(prev, item));
+      announce('Listo, la recuperamos.');
+    },
+    [commitGuest, announce],
+  );
+
+  const removeWithUndo = useCallback(
+    (id: string, message: string) => {
+      const prevItem = guestRef.current.items[id];
+      commitGuest((prev) => withoutItem(prev, id));
+      announce(
+        message,
+        prevItem ? { label: 'Deshacer', run: () => restoreItem(prevItem) } : undefined,
+      );
+    },
+    [commitGuest, announce, restoreItem],
+  );
+
+  const unsave = useCallback((id: string) => removeWithUndo(id, 'Quitada de guardadas.'), [removeWithUndo]);
+  const remove = useCallback((id: string) => removeWithUndo(id, 'Quitada de la lista.'), [removeWithUndo]);
+
+  const markDone = useCallback(
+    (id: string) => {
+      const prevItem = guestRef.current.items[id];
+      commitGuest((prev) => withDone(prev, id, now()));
+      announce('Plan hecho. Quedó en “Hechas”.', {
+        label: 'Deshacer',
+        run: () =>
+          prevItem ? restoreItem(prevItem) : commitGuest((prev) => withoutItem(prev, id)),
+      });
+    },
+    [commitGuest, now, announce, restoreItem],
+  );
+
+  const backToLater = useCallback(
+    (id: string) => {
+      commitGuest((prev) => withBackToLater(prev, id));
+      announce('La volvimos a “Para después”.');
+    },
+    [commitGuest, announce],
+  );
+
+  const setFeedback = useCallback(
+    (id: string, feedback: Feedback) => {
+      commitGuest((prev) => withFeedback(prev, id, feedback));
+      announce('Gracias. La respuesta queda solo en este dispositivo.');
+    },
+    [commitGuest, announce],
+  );
+
+  const clearAll = useCallback(() => {
+    const ok = clearGuestData([local, sessionKV], [GUEST_STORAGE_KEY, SESSION_STORAGE_KEY]);
+    const empty = emptyGuestData();
+    guestRef.current = empty;
+    setGuest(empty);
+    const fresh = newSession();
+    setSession(fresh);
+    setPhase('selector');
+    setStep(0);
+    setDraftPrefs(DEFAULT_PREFERENCES);
+    setRecoveredNotice(false);
+    announce(
+      ok
+        ? 'Borramos todos los datos de HAGAMOS en este dispositivo.'
+        : 'No pudimos borrar todo el almacenamiento del navegador. Prueben borrar los datos del sitio desde la configuración del navegador.',
+    );
+  }, [local, sessionKV, announce]);
+
+  const value = useMemo<AppStateValue>(
+    () => ({
+      catalog,
+      includesDrafts,
+      guest,
+      storageHealth,
+      recoveredNotice,
+      dismissRecoveredNotice: () => setRecoveredNotice(false),
+      session,
+      phase,
+      setPhase,
+      step,
+      setStep,
+      draftPrefs,
+      setDraftPrefs,
+      runRecommendation,
+      seeAgain,
+      save,
+      unsave,
+      markDone,
+      backToLater,
+      setFeedback,
+      remove,
+      clearAll,
+      toast,
+      announce,
+      dismissToast,
+    }),
+    [
+      catalog,
+      includesDrafts,
+      guest,
+      storageHealth,
+      recoveredNotice,
+      session,
+      phase,
+      step,
+      draftPrefs,
+      runRecommendation,
+      seeAgain,
+      save,
+      unsave,
+      markDone,
+      backToLater,
+      setFeedback,
+      remove,
+      clearAll,
+      toast,
+      announce,
+      dismissToast,
+    ],
+  );
+
+  return <AppStateContext.Provider value={value}>{children}</AppStateContext.Provider>;
+}
+
+export function useAppState(): AppStateValue {
+  const ctx = useContext(AppStateContext);
+  if (!ctx) throw new Error('useAppState fuera de AppStateProvider');
+  return ctx;
+}

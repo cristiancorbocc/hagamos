@@ -1,0 +1,193 @@
+import { useRef } from 'react';
+import { DraftBadge, MissionMeta } from '../components/MissionMeta';
+import { PageHeading } from '../components/PageHeading';
+import { SaveToggle } from '../components/SaveToggle';
+import { ShareButton } from '../components/ShareButton';
+import { STYLE_LABEL, VARIANT_LABEL, prepLabel } from '../domain/labels';
+import type { MissionVariants } from '../domain/types';
+import { Link } from '../router';
+import { useAppState } from '../state/AppState';
+import type { Feedback } from '../storage/guestStorage';
+
+const FEEDBACK_OPTIONS: Array<{ value: Feedback; label: string }> = [
+  { value: 'liked', label: 'Nos gustó' },
+  { value: 'meh', label: 'Más o menos' },
+  { value: 'not-for-us', label: 'No era para nosotros' },
+];
+
+const VARIANT_ORDER: Array<keyof MissionVariants> = ['home', 'outdoors', 'rain', 'lowEnergy'];
+
+export function IdeaDetailPage({ id }: { id: string }) {
+  const { catalog, guest, markDone, backToLater, setFeedback } = useAppState();
+  const stepsRef = useRef<HTMLHeadingElement>(null);
+  const mission = catalog.find((m) => m.id === id);
+
+  if (!mission) {
+    return (
+      <div className="detail">
+        <PageHeading title="Esta idea no está disponible" />
+        <p>
+          Puede que el enlace esté incompleto o que la idea ya no esté en esta versión del
+          catálogo.
+        </p>
+        <div className="button-row">
+          <Link to="/ideas" className="btn btn--primary">
+            Buscar otras ideas
+          </Link>
+          <Link to="/guardadas" className="btn btn--secondary">
+            Ver guardadas
+          </Link>
+        </div>
+      </div>
+    );
+  }
+
+  const item = guest.items[mission.id];
+  const done = item?.status === 'done';
+  const variants = VARIANT_ORDER.filter((k) => mission.variants[k]);
+
+  return (
+    <article className="detail">
+      <p className="detail-back">
+        <Link to="/ideas">← Volver a las ideas</Link>
+      </p>
+      <div className="card-top">
+        <DraftBadge mission={mission} />
+        <span className="styles-line">{mission.styles.map((s) => STYLE_LABEL[s]).join(' · ')}</span>
+      </div>
+      <PageHeading title={mission.title} className="detail-title" />
+      <p className="lead">{mission.hook}</p>
+      <MissionMeta mission={mission} />
+      <p className="detail-prep">{prepLabel(mission.prepMinutes)}</p>
+
+      {!done && (
+        <div className="button-row">
+          <button
+            type="button"
+            className="btn btn--primary"
+            onClick={() => {
+              stepsRef.current?.scrollIntoView?.({ block: 'start' });
+              stepsRef.current?.focus();
+            }}
+          >
+            Hagamos esta
+          </button>
+          <SaveToggle mission={mission} />
+          <ShareButton mission={mission} />
+        </div>
+      )}
+
+      <section className="detail-section" aria-labelledby="steps-h">
+        <h2 id="steps-h" ref={stepsRef} tabIndex={-1}>
+          Paso a paso
+        </h2>
+        <ol className="steps">
+          {mission.steps.map((s, i) => (
+            <li key={i}>{s}</li>
+          ))}
+        </ol>
+        <p className="adapt-note">Pueden adaptarla o pasarla: nada de esto es obligatorio.</p>
+      </section>
+
+      {(mission.materialsOptional.length > 0 || mission.optionalCosts.length > 0 || mission.requiredCost) && (
+        <section className="detail-section" aria-labelledby="needs-h">
+          <h2 id="needs-h">Qué hace falta</h2>
+          {mission.requiredCost && (
+            <p>
+              <strong>Este plan implica un gasto.</strong> Acuerden antes cuánto les queda cómodo.
+            </p>
+          )}
+          {mission.materialsOptional.length > 0 && (
+            <>
+              <h3>Materiales opcionales</h3>
+              <ul>
+                {mission.materialsOptional.map((m) => (
+                  <li key={m}>{m}</li>
+                ))}
+              </ul>
+            </>
+          )}
+          {mission.optionalCosts.length > 0 && (
+            <>
+              <h3>Gastos opcionales</h3>
+              <ul>
+                {mission.optionalCosts.map((c) => (
+                  <li key={c}>{c}</li>
+                ))}
+              </ul>
+            </>
+          )}
+        </section>
+      )}
+
+      {variants.length > 0 && (
+        <section className="detail-section" aria-labelledby="variants-h">
+          <h2 id="variants-h">Variantes</h2>
+          <dl className="variants">
+            {variants.map((k) => (
+              <div key={k} className="variant">
+                <dt>{VARIANT_LABEL[k]}</dt>
+                <dd>{mission.variants[k]}</dd>
+              </div>
+            ))}
+          </dl>
+        </section>
+      )}
+
+      {(mission.safetyNotes.length > 0 || mission.accessibilityNotes.length > 0) && (
+        <section className="detail-section" aria-labelledby="care-h">
+          <h2 id="care-h">Para tener en cuenta</h2>
+          <ul>
+            {[...mission.safetyNotes, ...mission.accessibilityNotes].map((n) => (
+              <li key={n}>{n}</li>
+            ))}
+          </ul>
+        </section>
+      )}
+
+      <section className="detail-section detail-done" aria-labelledby="done-h">
+        {!done ? (
+          <>
+            <h2 id="done-h">¿La hicieron?</h2>
+            <p>Si la marcan como hecha, queda en “Hechas” en este dispositivo.</p>
+            <div className="button-row">
+              <button type="button" className="btn btn--primary" onClick={() => markDone(mission.id)}>
+                ¡La hicimos!
+              </button>
+              <Link to="/ideas" className="btn btn--secondary">
+                Otra idea
+              </Link>
+            </div>
+          </>
+        ) : (
+          <>
+            <h2 id="done-h">Plan hecho. ¿Cómo les fue?</h2>
+            <p className="choice-description">Opcional. La respuesta queda solo en este dispositivo.</p>
+            <div className="button-row" role="group" aria-labelledby="done-h">
+              {FEEDBACK_OPTIONS.map((o) => (
+                <button
+                  key={o.value}
+                  type="button"
+                  className="btn btn--chip"
+                  aria-pressed={item?.feedback === o.value}
+                  onClick={() => setFeedback(mission.id, o.value)}
+                >
+                  {o.label}
+                </button>
+              ))}
+            </div>
+            <div className="button-row">
+              <ShareButton mission={mission} />
+              <button type="button" className="btn btn--quiet" onClick={() => backToLater(mission.id)}>
+                Volver a “Para después”
+              </button>
+              <Link to="/ideas" className="btn btn--secondary">
+                Buscar otra idea
+              </Link>
+            </div>
+          </>
+        )}
+      </section>
+    </article>
+  );
+}
