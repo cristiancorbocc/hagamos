@@ -4,11 +4,29 @@ import { useAppState } from '../state/AppState';
 import { Wordmark } from './Wordmark';
 import { ToastRegion } from './ToastRegion';
 
-const NAV = [
-  { to: '/ideas', label: 'Ideas' },
-  { to: '/agenda', label: 'Agenda' },
-  { to: '/guardadas', label: 'Guardadas' },
-  { to: '/como-funciona', label: 'Cómo funciona' },
+// En el celular, la navegación es una barra de pestañas fija abajo (al alcance del pulgar).
+// “Cómo funciona” vive en el pie de página para no partir la barra en dos líneas.
+const NAV: Array<{ to: string; label: string; icon: ReactNode }> = [
+  {
+    to: '/',
+    label: 'Inicio',
+    icon: <path d="M4 11.5 12 5l8 6.5V20a1 1 0 0 1-1 1h-4.5v-6h-5v6H5a1 1 0 0 1-1-1z" />,
+  },
+  {
+    to: '/ideas',
+    label: 'Planes',
+    icon: <path d="M12 3.5 14.3 9l5.7.5-4.3 3.8 1.3 5.7L12 16l-5 3 1.3-5.7L4 9.5 9.7 9z" />,
+  },
+  {
+    to: '/agenda',
+    label: 'Agenda',
+    icon: <path d="M5 6h14a1 1 0 0 1 1 1v12a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V7a1 1 0 0 1 1-1zm-1 5h16M8 3.5V8m8-4.5V8" />,
+  },
+  {
+    to: '/guardadas',
+    label: 'Guardadas',
+    icon: <path d="M7 4h10a1 1 0 0 1 1 1v15l-6-4-6 4V5a1 1 0 0 1 1-1z" />,
+  },
 ];
 
 export function Layout({ children }: { children: ReactNode }) {
@@ -24,8 +42,7 @@ export function Layout({ children }: { children: ReactNode }) {
       </a>
       {includesDrafts && (
         <p className="draft-banner">
-          Versión beta: los planes marcados como <strong>Borrador</strong> todavía están en
-          revisión.
+          Beta · los planes <strong>Borrador</strong> están en revisión
         </p>
       )}
       <header className="site-header">
@@ -36,7 +53,8 @@ export function Layout({ children }: { children: ReactNode }) {
           <nav aria-label="Principal">
             <ul className="nav-list">
               {NAV.map((item) => {
-                const current = path === item.to || (item.to === '/ideas' && path.startsWith('/idea/'));
+                const current =
+                  item.to === '/' ? path === '/' : path === item.to || (item.to === '/ideas' && path.startsWith('/idea/'));
                 return (
                   <li key={item.to}>
                     <Link
@@ -44,7 +62,10 @@ export function Layout({ children }: { children: ReactNode }) {
                       className="nav-link"
                       aria-current={current ? 'page' : undefined}
                     >
-                      {item.label}
+                      <svg className="nav-icon" viewBox="0 0 24 24" width="24" height="24" aria-hidden="true" focusable="false">
+                        {item.icon}
+                      </svg>
+                      <span className="nav-label">{item.label}</span>
                       {item.to === '/guardadas' && count > 0 && (
                         <span className="nav-count">
                           <span aria-hidden="true">{count}</span>

@@ -324,6 +324,13 @@ export function AppStateProvider({
   return <AppStateContext.Provider value={value}>{children}</AppStateContext.Provider>;
 }
 
+/** Avisos accesibles; fuera del proveedor (pruebas aisladas) no hace nada. */
+export function useAnnounce(): AppStateValue['announce'] {
+  return useContext(AppStateContext)?.announce ?? noopAnnounce;
+}
+
+const noopAnnounce: AppStateValue['announce'] = () => undefined;
+
 export function useAppState(): AppStateValue {
   const ctx = useContext(AppStateContext);
   if (!ctx) throw new Error('useAppState fuera de AppStateProvider');

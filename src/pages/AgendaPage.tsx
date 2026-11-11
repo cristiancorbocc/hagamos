@@ -11,9 +11,10 @@ import {
   mapsUrl,
   type AgendaFilter,
 } from '../events/agenda';
-import { canAddToCalendar, icsDataUrl, icsFileName } from '../events/calendar';
+import { canAddToCalendar, downloadIcs, icsDataUrl, icsFileName } from '../events/calendar';
 import { SOURCE_LICENSE, SOURCE_NAME, SOURCE_URL, todayInBuenosAires, type AgendaEvent } from '../events/importer';
 import { Link } from '../router';
+import { useAnnounce } from '../state/AppState';
 
 const FILTERS: Array<{ value: AgendaFilter; label: string }> = [
   { value: 'today', label: 'Hoy' },
@@ -23,6 +24,7 @@ const FILTERS: Array<{ value: AgendaFilter; label: string }> = [
 ];
 
 export function AgendaPage({ events = AGENDA_EVENTS, now }: { events?: readonly AgendaEvent[]; now?: Date }) {
+  const announce = useAnnounce();
   const [filter, setFilter] = useState<AgendaFilter>('all');
   const [onlyFree, setOnlyFree] = useState(false);
   const [category, setCategory] = useState<string>('all');
@@ -133,7 +135,17 @@ export function AgendaPage({ events = AGENDA_EVENTS, now }: { events?: readonly 
                         WhatsApp<span className="visually-hidden">: mandar “{e.title}” (se abre en otra pestaña)</span>
                       </a>
                       {canAddToCalendar(e) && (
-                        <a className="btn btn--secondary" href={icsDataUrl(e)} download={icsFileName(e)}>
+                        <a
+                          className="btn btn--secondary"
+                          href={icsDataUrl(e)}
+                          download={icsFileName(e)}
+                          onClick={(ev) => {
+                            if (downloadIcs(e)) {
+                              ev.preventDefault();
+                              announce('Listo: abrí el archivo para sumarlo a tu calendario.');
+                            }
+                          }}
+                        >
                           Agendar<span className="visually-hidden">: sumar “{e.title}” a tu calendario</span>
                         </a>
                       )}

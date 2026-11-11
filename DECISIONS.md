@@ -135,3 +135,12 @@ Decisiones reversibles tomadas por Claude bajo el mandato de `00_CLAUDE_AUTONOMO
 **Monetización:** propuesta en `research/06_MONETIZACION.md` (Destacados → afiliados → Che Plus con beneficios). Nada activado.
 
 Verificación: lint, typecheck, 310/310 tests, build con 20 páginas pre-renderizadas; revisión visual a 390 px en claro y oscuro.
+
+## Iteración 6: caza de bugs (2026-11-11)
+
+- **Auditoría de accesibilidad automática** con axe-core (solo en pruebas): 10 pantallas y estados sin violaciones WCAG A/AA. Incluye una prueba de control que confirma que el auditor detecta errores reales. El contraste sigue cubierto por `contrast.test.ts`.
+- **Bug: encabezado de 169 px en celulares chicos** (la navegación se partía en dos líneas; en 320×640 solo se veía uno de los tres botones principales) → barra de pestañas fija abajo con íconos (Inicio, Planes, Agenda, Guardadas), estilo app nativa, con área segura del iPhone. “Cómo funciona” queda en el pie. Encabezado: 61 px; los tres botones entran sin scroll en 320×640.
+- **Bug: degradado de la barra “Dale, mostrame” con el color crema viejo** (franja clara en modo oscuro) → usa `var(--paper)`.
+- **Bug latente de SEO:** el HTML de /agenda podía declarar a Google eventos ya terminados entre builds → el pre-render solo incluye actividades vigentes el día del build.
+- **Robustez de “Agendar”:** descarga con Blob (algunos navegadores bloquean navegar a links `data:`); el link `data:` queda como respaldo.
+- Texto de la portada: “Tu lista: N planes” (contaba también los planes hechos como “guardados”).

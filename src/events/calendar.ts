@@ -46,6 +46,23 @@ export function icsDataUrl(e: AgendaEvent, now?: Date): string {
   return `data:text/calendar;charset=utf-8,${encodeURIComponent(buildIcs(e, now))}`;
 }
 
+/**
+ * Descarga el .ics con un Blob (más compatible que navegar a un link data:, que algunos navegadores bloquean).
+ * Devuelve false si el navegador no lo permite, para dejar actuar al link de respaldo.
+ */
+export function downloadIcs(e: AgendaEvent): boolean {
+  if (typeof URL === 'undefined' || typeof URL.createObjectURL !== 'function') return false;
+  const url = URL.createObjectURL(new Blob([buildIcs(e)], { type: 'text/calendar;charset=utf-8' }));
+  const a = document.createElement('a');
+  a.href = url;
+  a.download = icsFileName(e);
+  document.body.appendChild(a);
+  a.click();
+  a.remove();
+  setTimeout(() => URL.revokeObjectURL(url), 1000);
+  return true;
+}
+
 export function icsFileName(e: AgendaEvent): string {
   const slug = e.title
     .toLowerCase()

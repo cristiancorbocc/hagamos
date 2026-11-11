@@ -53,7 +53,7 @@ export function HomePage() {
         {savedCount > 0 && (
           <p className="hero-saved">
             <Link to="/guardadas">
-              Tenés {savedCount} {savedCount === 1 ? 'plan guardado' : 'planes guardados'}
+              Tu lista: {savedCount} {savedCount === 1 ? 'plan' : 'planes'}
             </Link>
           </p>
         )}
