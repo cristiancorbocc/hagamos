@@ -153,3 +153,13 @@ Verificación: lint, typecheck, 310/310 tests, build con 20 páginas pre-renderi
 - **Personalización en el dispositivo** (`src/domain/personalization.ts`): “¡Un golazo!” suma afinidad a los estilos del plan (±2 como máximo), “Ni ahí” se evita mientras haya alternativas. Nunca salta reglas duras ni envía datos.
 - **10 borradores nuevos** (carta-015 a 024) pensados para amigos y grupos: planes para amigos de 4 a 14 y para grupos de 3 a 13. Todos en draft, pendientes de revisión del CEO.
 - Dependencias de desarrollo nuevas: `axe-core` (auditoría) y `@resvg/resvg-js` (imagen de vista previa). Producción: 0 vulnerabilidades.
+
+## Revisión editorial del CEO (2026-11-11)
+
+- **Aprobados y publicados: 21 planes** (`editorialStatus: "approved"`, `published: true`). Detalle y criterios en `research/07_REVISION_EDITORIAL.md`.
+- **Descartados: carta-001 “La cita con presupuesto sorpresa”, carta-004 “Diseñen su próxima miniaventura”, carta-005 “Tomen turnos para elegir”**, por ser planes para elegir un plan (lo que ya hace la app). Quedan en el historial de git.
+- **Abiertos también a amigos** (versión 2, textos para más de dos personas): carta-002 “Playlist de tres momentos”, carta-006 “Museo de objetos cotidianos”, carta-012 “Retratos a ciegas”.
+- `content/missions_seed.json` deja de ser una copia intocable del paquete: ahora es contenido curado del producto.
+- La franja “Beta” y las etiquetas “Borrador” solo aparecen si queda algún borrador visible (hoy, ninguno).
+- Cobertura: pareja 17, amigos 17, grupo 13. Las pruebas exigen al menos 15/15/10 y tres resultados para cada público en producción.
+- **Sigue pendiente para el lanzamiento público:** búsqueda INPI del nombre, dominio, textos legales y encender la indexación (`INDEXING_ENABLED`).

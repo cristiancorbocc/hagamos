@@ -7,8 +7,10 @@ import { BETA_SHOWS_DRAFTS, selectBuildCatalog, shouldIncludeDrafts } from './se
 describe('filtro de catálogo en build', () => {
   const all = [...seed, ...claudeDrafts] as unknown[];
 
-  it('producción no incluye ningún borrador (hoy queda vacío)', () => {
-    expect(selectBuildCatalog(all, false)).toEqual([]);
+  it("producción incluye los 21 aprobados y ningún borrador", () => {
+    const selected = selectBuildCatalog(all, false) as Array<{ editorialStatus: string }>;
+    expect(selected).toHaveLength(21);
+    expect(selected.every((m) => m.editorialStatus === "approved")).toBe(true);
   });
 
   it('producción incluye solo aprobadas y publicadas', () => {

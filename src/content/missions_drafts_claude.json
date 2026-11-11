@@ -49,10 +49,10 @@
     "accessibilityNotes": [
       "Pueden sentarse en sillas en lugar del piso; el plan no depende de la postura."
     ],
-    "editorialStatus": "draft",
-    "published": false,
+    "editorialStatus": "approved",
+    "published": true,
     "createdAt": "2026-11-10T00:00:00Z",
-    "updatedAt": "2026-11-10T00:00:00Z"
+    "updatedAt": "2026-11-11T00:00:00Z"
   },
   {
     "id": "carta-008",
@@ -100,10 +100,10 @@
     "accessibilityNotes": [
       "Repartan tareas según comodidad: una persona puede dirigir y la otra ejecutar."
     ],
-    "editorialStatus": "draft",
-    "published": false,
+    "editorialStatus": "approved",
+    "published": true,
     "createdAt": "2026-11-10T00:00:00Z",
-    "updatedAt": "2026-11-10T00:00:00Z"
+    "updatedAt": "2026-11-11T00:00:00Z"
   },
   {
     "id": "carta-009",
@@ -150,10 +150,10 @@
     "accessibilityNotes": [
       "Cada juego debe poder jugarse por todos; ajusten reglas a la movilidad de cada uno."
     ],
-    "editorialStatus": "draft",
-    "published": false,
+    "editorialStatus": "approved",
+    "published": true,
     "createdAt": "2026-11-10T00:00:00Z",
-    "updatedAt": "2026-11-10T00:00:00Z"
+    "updatedAt": "2026-11-11T00:00:00Z"
   },
   {
     "id": "carta-010",
@@ -200,10 +200,10 @@
     "accessibilityNotes": [
       "Adapten distancia y ritmo; la búsqueda de tres cosas funciona también en recorridos cortos."
     ],
-    "editorialStatus": "draft",
-    "published": false,
+    "editorialStatus": "approved",
+    "published": true,
     "createdAt": "2026-11-10T00:00:00Z",
-    "updatedAt": "2026-11-10T00:00:00Z"
+    "updatedAt": "2026-11-11T00:00:00Z"
   },
   {
     "id": "carta-011",
@@ -247,23 +247,26 @@
     "accessibilityNotes": [
       "Elijan un lugar accesible y con poco ruido si alguno lo necesita."
     ],
-    "editorialStatus": "draft",
-    "published": false,
+    "editorialStatus": "approved",
+    "published": true,
     "createdAt": "2026-11-10T00:00:00Z",
-    "updatedAt": "2026-11-10T00:00:00Z"
+    "updatedAt": "2026-11-11T00:00:00Z"
   },
   {
     "id": "carta-012",
-    "version": 1,
+    "version": 2,
     "locale": "es-AR",
-    "audience": "couple",
+    "audience": [
+      "couple",
+      "friends"
+    ],
     "title": "Retratos a ciegas",
     "hook": "Dibújense sin mirar el papel y armen una muestra con los resultados.",
     "steps": [
-      "Siéntense frente a frente con papel y algo para dibujar.",
-      "Durante dos minutos, cada uno dibuja a la otra persona sin mirar el papel.",
+      "Siéntense en ronda o frente a frente, con papel y algo para dibujar.",
+      "Durante dos minutos, cada uno dibuja a la persona que tiene enfrente sin mirar el papel.",
       "Repitan con la mano no hábil y después con los ojos cerrados.",
-      "Pónganles título a los retratos y elijan de a dos cuál va a la “muestra”."
+      "Pónganles título a los retratos y elijan entre todos cuál va a la “muestra”."
     ],
     "estimatedMinutes": 30,
     "durationBand": [
@@ -288,15 +291,15 @@
       "home": "Cualquier papel sirve, incluso el dorso de un ticket."
     },
     "safetyNotes": [
-      "Es para reírse con, no de la otra persona: los retratos se guardan solo si ambos quieren."
+      "Es para reírse con, no de nadie: los retratos se guardan solo si todos quieren."
     ],
     "accessibilityNotes": [
       "Pueden describir el retrato en palabras en lugar de dibujarlo."
     ],
-    "editorialStatus": "draft",
-    "published": false,
+    "editorialStatus": "approved",
+    "published": true,
     "createdAt": "2026-11-10T00:00:00Z",
-    "updatedAt": "2026-11-10T00:00:00Z"
+    "updatedAt": "2026-11-11T00:00:00Z"
   },
   {
     "id": "carta-013",
@@ -343,10 +346,10 @@
     "accessibilityNotes": [
       "Algunas personas pueden elegir objetos y otras apilar, y después cambiar."
     ],
-    "editorialStatus": "draft",
-    "published": false,
+    "editorialStatus": "approved",
+    "published": true,
     "createdAt": "2026-11-10T00:00:00Z",
-    "updatedAt": "2026-11-10T00:00:00Z"
+    "updatedAt": "2026-11-11T00:00:00Z"
   },
   {
     "id": "carta-014",
@@ -398,10 +401,10 @@
     "accessibilityNotes": [
       "Si el color es difícil de distinguir para alguno, elijan una forma o una textura en su lugar."
     ],
-    "editorialStatus": "draft",
-    "published": false,
+    "editorialStatus": "approved",
+    "published": true,
     "createdAt": "2026-11-10T00:00:00Z",
-    "updatedAt": "2026-11-10T00:00:00Z"
+    "updatedAt": "2026-11-11T00:00:00Z"
   },
   {
     "id": "carta-015",
@@ -448,8 +451,8 @@
     "accessibilityNotes": [
       "Se puede participar eligiendo canciones, haciendo coros o votando."
     ],
-    "editorialStatus": "draft",
-    "published": false,
+    "editorialStatus": "approved",
+    "published": true,
     "createdAt": "2026-11-11T00:00:00Z",
     "updatedAt": "2026-11-11T00:00:00Z"
   },
@@ -499,8 +502,8 @@
     "accessibilityNotes": [
       "Las preguntas se pueden leer en voz alta o mostrar escritas."
     ],
-    "editorialStatus": "draft",
-    "published": false,
+    "editorialStatus": "approved",
+    "published": true,
     "createdAt": "2026-11-11T00:00:00Z",
     "updatedAt": "2026-11-11T00:00:00Z"
   },
@@ -552,8 +555,8 @@
     "accessibilityNotes": [
       "Adapten la zona y la distancia a la movilidad de cada equipo."
     ],
-    "editorialStatus": "draft",
-    "published": false,
+    "editorialStatus": "approved",
+    "published": true,
     "createdAt": "2026-11-11T00:00:00Z",
     "updatedAt": "2026-11-11T00:00:00Z"
   },
@@ -606,8 +609,8 @@
     "accessibilityNotes": [
       "Se puede participar aportando música, juegos o la sobremesa."
     ],
-    "editorialStatus": "draft",
-    "published": false,
+    "editorialStatus": "approved",
+    "published": true,
     "createdAt": "2026-11-11T00:00:00Z",
     "updatedAt": "2026-11-11T00:00:00Z"
   },
@@ -658,8 +661,8 @@
     "accessibilityNotes": [
       "Elijan veredas en buen estado y un recorrido corto si alguien lo necesita."
     ],
-    "editorialStatus": "draft",
-    "published": false,
+    "editorialStatus": "approved",
+    "published": true,
     "createdAt": "2026-11-11T00:00:00Z",
     "updatedAt": "2026-11-11T00:00:00Z"
   },
@@ -709,8 +712,8 @@
     "accessibilityNotes": [
       "Activen subtítulos si alguien los necesita."
     ],
-    "editorialStatus": "draft",
-    "published": false,
+    "editorialStatus": "approved",
+    "published": true,
     "createdAt": "2026-11-11T00:00:00Z",
     "updatedAt": "2026-11-11T00:00:00Z"
   },
@@ -759,8 +762,8 @@
     "accessibilityNotes": [
       "Se puede jugar dibujando o describiendo con palabras prohibidas en lugar de mímica."
     ],
-    "editorialStatus": "draft",
-    "published": false,
+    "editorialStatus": "approved",
+    "published": true,
     "createdAt": "2026-11-11T00:00:00Z",
     "updatedAt": "2026-11-11T00:00:00Z"
   },
@@ -810,8 +813,8 @@
     "accessibilityNotes": [
       "Las recomendaciones pueden compartirse escritas en el grupo."
     ],
-    "editorialStatus": "draft",
-    "published": false,
+    "editorialStatus": "approved",
+    "published": true,
     "createdAt": "2026-11-11T00:00:00Z",
     "updatedAt": "2026-11-11T00:00:00Z"
   },
@@ -865,8 +868,8 @@
     "accessibilityNotes": [
       "Repartan tareas según comodidad: alguien dirige y otros ejecutan."
     ],
-    "editorialStatus": "draft",
-    "published": false,
+    "editorialStatus": "approved",
+    "published": true,
     "createdAt": "2026-11-11T00:00:00Z",
     "updatedAt": "2026-11-11T00:00:00Z"
   },
@@ -918,8 +921,8 @@
     "accessibilityNotes": [
       "Elijan un lugar con bancos y acceso cómodo si alguien lo necesita."
     ],
-    "editorialStatus": "draft",
-    "published": false,
+    "editorialStatus": "approved",
+    "published": true,
     "createdAt": "2026-11-11T00:00:00Z",
     "updatedAt": "2026-11-11T00:00:00Z"
   }

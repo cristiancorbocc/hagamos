@@ -14,19 +14,30 @@ describe('catálogo', () => {
     expect(ALL_MISSIONS).toHaveLength(RAW_CATALOG.length);
   });
 
-  it('incluye los 6 seeds del paquete sin modificarlos', () => {
+  it("revisión editorial del CEO (2026-11-11): seeds curados, sin los descartados", () => {
     const seeds = seedRaw as unknown as Mission[];
-    expect(seeds).toHaveLength(6);
-    for (const s of seeds) {
-      expect(ALL_MISSIONS.find((m) => m.id === s.id)).toEqual(s);
+    expect(seeds.map((m) => m.id)).toEqual(["carta-002", "carta-003", "carta-006"]);
+    for (const s of seeds) expect(ALL_MISSIONS.find((m) => m.id === s.id)).toEqual(s);
+  });
+
+  it("los planes descartados no vuelven a aparecer", () => {
+    for (const id of ["carta-001", "carta-004", "carta-005"]) expect(ALL_MISSIONS.find((m) => m.id === id)).toBeUndefined();
+  });
+
+  it("los 21 planes están aprobados y publicados (published solo con approved)", () => {
+    expect(ALL_MISSIONS).toHaveLength(21);
+    for (const m of ALL_MISSIONS) {
+      expect(m.editorialStatus).toBe("approved");
+      expect(m.published).toBe(true);
     }
   });
 
-  it('nada está publicado ni aprobado: seeds y borradores siguen en draft', () => {
-    for (const m of ALL_MISSIONS) {
-      expect(m.published).toBe(false);
-      expect(m.editorialStatus).toBe('draft');
-    }
+  it("hay planes para cada público", () => {
+    const count = (a: string) =>
+      ALL_MISSIONS.filter((m) => (m.audience === "couple" ? ["couple"] : m.audience).includes(a as never)).length;
+    expect(count("couple")).toBeGreaterThanOrEqual(15);
+    expect(count("friends")).toBeGreaterThanOrEqual(15);
+    expect(count("group")).toBeGreaterThanOrEqual(10);
   });
 
   it('el archivo de borradores nuevos valida por sí solo', () => {
@@ -39,12 +50,13 @@ describe('catálogo', () => {
     expect(text).not.toMatch(/\$\s?\d|ars\s?\d|usd/);
   });
 
-  it('en modo producción (solo publicadas) el motor no devuelve nada hoy', () => {
-    const res = recommend(ALL_MISSIONS, makePrefs());
-    expect(res.missions).toEqual([]);
+  it("en modo producción (solo publicadas) hay tres planes para pareja, amigos y grupo", () => {
+    for (const audience of ["couple", "friends", "group"] as const) {
+      expect(recommend(ALL_MISSIONS, makePrefs({ audience })).missions).toHaveLength(3);
+    }
   });
 
-  it('en vista de borradores hay ideas para combinaciones básicas', () => {
+  it('hay ideas para combinaciones básicas', () => {
     const combos = [
       makePrefs({ setting: 'home', budget: 'free_required', duration: 'short' }),
       makePrefs({ setting: 'out', budget: 'free_required' }),
@@ -52,7 +64,7 @@ describe('catálogo', () => {
       makePrefs({ duration: 'long' }),
     ];
     for (const prefs of combos) {
-      const res = recommend(ALL_MISSIONS, prefs, { allowUnpublished: true });
+      const res = recommend(ALL_MISSIONS, prefs);
       expect(res.missions.length).toBeGreaterThan(0);
     }
   });

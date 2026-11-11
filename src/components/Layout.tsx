@@ -31,7 +31,7 @@ const NAV: Array<{ to: string; label: string; icon: ReactNode }> = [
 
 export function Layout({ children }: { children: ReactNode }) {
   const { path } = useRouter();
-  const { includesDrafts, guest, storageHealth, recoveredNotice, dismissRecoveredNotice, toast } =
+  const { includesDrafts, catalog, guest, storageHealth, recoveredNotice, dismissRecoveredNotice, toast } =
     useAppState();
   const count = Object.keys(guest.items).length;
 
@@ -40,7 +40,8 @@ export function Layout({ children }: { children: ReactNode }) {
       <a className="skip-link" href="#contenido">
         Saltar al contenido
       </a>
-      {includesDrafts && (
+      {/* La franja beta solo tiene sentido si queda algún borrador visible. */}
+      {includesDrafts && catalog.some((m) => !m.published) && (
         <p className="draft-banner">
           Beta · los planes <strong>Borrador</strong> están en revisión
         </p>
