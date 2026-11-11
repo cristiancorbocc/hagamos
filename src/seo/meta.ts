@@ -6,6 +6,7 @@ import { AUDIENCE_LABEL, costLabel, minutesLabel } from '../domain/labels';
 import { audiencesOf } from '../domain/recommender';
 import { ideaPath } from '../domain/share';
 import type { Mission } from '../domain/types';
+import { displayTitle } from '../events/agenda';
 import type { AgendaEvent } from '../events/importer';
 import { FAQ } from './faq';
 
@@ -77,11 +78,12 @@ export function eventLd(e: AgendaEvent): JsonLd {
   const ld: JsonLd = {
     '@context': 'https://schema.org',
     '@type': 'Event',
-    name: e.title,
+    name: displayTitle(e.title),
     startDate: e.start,
     endDate: e.end,
     eventAttendanceMode: 'https://schema.org/OfflineEventAttendanceMode',
-    url: e.sourceUrl,
+    url: absoluteUrl(`/agenda/${e.id}`),
+    ...(e.ticketUrl ? { offers: { '@type': 'Offer', url: e.ticketUrl } } : {}),
     location: {
       '@type': 'Place',
       name: e.venue || e.address,
@@ -159,6 +161,17 @@ export function seoPages(missions: readonly Mission[], events: readonly AgendaEv
       jsonLd: [faqLd()],
       listed: true,
     },
+    ...events.map<PageMeta>((e) => ({
+      path: `/agenda/${e.id}`,
+      file: `agenda/${e.id}.html`,
+      title: `${displayTitle(e.title)} · Agenda · ${SITE_NAME}`,
+      description: clip(
+        `${displayTitle(e.title)}: ${e.category.toLowerCase()} en ${e.venue || 'Buenos Aires'}. ${e.schedule}${e.free === true ? ' Gratis.' : ''}`,
+      ),
+      type: 'article',
+      jsonLd: [eventLd(e)],
+      listed: true,
+    })),
     ...missions.map<PageMeta>((m) => ({
       path: ideaPath(m.id),
       file: `idea/${m.id}.html`,
@@ -215,7 +228,12 @@ export function headTags(page: PageMeta, indexing = INDEXING_ENABLED): string {
     `<meta property="og:title" content="${escapeAttr(page.title)}" />`,
     `<meta property="og:description" content="${escapeAttr(page.description)}" />`,
     `<meta property="og:url" content="${url}" />`,
-    `<meta name="twitter:card" content="summary" />`,
+    // Vista previa con imagen en WhatsApp, iMessage y redes (public/og.png, generada con `npm run og:image`).
+    `<meta property="og:image" content="${absoluteUrl('/og.png')}" />`,
+    `<meta property="og:image:width" content="1200" />`,
+    `<meta property="og:image:height" content="630" />`,
+    `<meta property="og:image:alt" content="Che, hagamos: ¿qué hacemos hoy? Planes y agenda en Buenos Aires" />`,
+    `<meta name="twitter:card" content="summary_large_image" />`,
     ...page.jsonLd.map((ld) => `<script type="application/ld+json">${safeJson(ld)}</script>`),
   ].join('\n    ');
 }

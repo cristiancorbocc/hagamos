@@ -10,6 +10,7 @@ import {
   type AgendaEvent,
   type ImportReport,
 } from './importer.ts';
+import { barrioForVenue } from './zones.ts';
 
 export const CT_URL = 'https://complejoteatral.gob.ar/agenda/';
 export const CT_NAME = 'Complejo Teatral de Buenos Aires';
@@ -110,7 +111,7 @@ export function importComplejoTeatral(
       category: normalizeCategory(c.category),
       venue: c.place,
       address: '',
-      barrio: '',
+      barrio: barrioForVenue(c.place),
       lat: null,
       lng: null,
       free: null,

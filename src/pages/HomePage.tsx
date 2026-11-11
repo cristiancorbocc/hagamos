@@ -2,7 +2,7 @@ import { MissionCard } from '../components/MissionCard';
 import { PageHeading } from '../components/PageHeading';
 import { AUDIENCE_HINT, AUDIENCE_LABEL } from '../domain/labels';
 import { SURPRISE_PREFERENCES } from '../domain/recommender';
-import { AGENDA_EVENTS, displayTitle, formatDates, highlights } from '../events/agenda';
+import { AGENDA_EVENTS, agendaPath, displayTitle, formatDates, highlights } from '../events/agenda';
 import { todayInBuenosAires } from '../events/importer';
 import type { Audience } from '../domain/types';
 import { Link, useRouter } from '../router';
@@ -72,7 +72,7 @@ export function HomePage() {
           <ul className="city-list">
             {cityPicks.map((e) => (
               <li key={e.id}>
-                <Link to="/agenda" className="city-item">
+                <Link to={agendaPath(e.id)} className="city-item">
                   <span className="city-when">{formatDates(e, today)}</span>
                   <span className="city-title">{displayTitle(e.title)}</span>
                   <span className="city-where">

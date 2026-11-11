@@ -1,5 +1,6 @@
 // Lógica de la página Agenda: carga validada de content/events.json y filtros por momento.
 
+import { SITE_URL } from '../config/site';
 import rawEvents from '../../content/events.json';
 import { addDays, fromIso, validateEvent, type AgendaEvent } from './importer';
 
@@ -13,6 +14,36 @@ export const AGENDA_EVENTS: readonly AgendaEvent[] = (rawEvents as unknown[]).fi
 /** Último día en que se actualizó la agenda (para mostrar “actualizado el…”). */
 export function lastUpdated(events: readonly AgendaEvent[]): string | null {
   return events.reduce<string | null>((max, e) => (max === null || e.fetchedAt > max ? e.fetchedAt : max), null);
+}
+
+/** Próxima fecha con función desde hoy (para ordenar por “lo que viene primero”). */
+export function nextDate(e: AgendaEvent, today: string): string {
+  if (e.days) return e.days.find((d) => d >= today) ?? e.days[e.days.length - 1]!;
+  let d = e.start > today ? e.start : today;
+  if (e.weekdays) {
+    for (let i = 0; i < 7 && d <= e.end; i += 1, d = addDays(d, 1)) {
+      if (e.weekdays.includes(fromIso(d).getUTCDay())) return d;
+    }
+    return e.start > today ? e.start : today;
+  }
+  return d;
+}
+
+/** Orden de la agenda: próxima función primero; a igual fecha, lo puntual antes que lo que está en cartelera. */
+export function sortByNext(events: readonly AgendaEvent[], today: string): AgendaEvent[] {
+  return [...events].sort(
+    (a, b) =>
+      nextDate(a, today).localeCompare(nextDate(b, today)) ||
+      Number(Boolean(a.recurring)) - Number(Boolean(b.recurring)) ||
+      a.title.localeCompare(b.title, 'es'),
+  );
+}
+
+/** Filtro inicial: “Hoy” si hay algo hoy; si no, “Este finde”; si no, “Todo”. */
+export function defaultFilter(events: readonly AgendaEvent[], today: string): AgendaFilter {
+  if (filterEvents(events, 'today', today).length > 0) return 'today';
+  if (filterEvents(events, 'weekend', today).length > 0) return 'weekend';
+  return 'all';
 }
 
 /** Rango [desde, hasta] del filtro. Finde: sábado y domingo próximos (o el actual si ya empezó). */
@@ -105,10 +136,13 @@ export function displayTitle(title: string): string {
     .join('');
 }
 
-/** Mensaje de WhatsApp para proponer una actividad al grupo. */
+/** Ruta de la página propia de una actividad. */
+export const agendaPath = (id: string) => `/agenda/${encodeURIComponent(id)}`;
+
+/** Mensaje de WhatsApp: lleva a la página de la actividad en Che, hagamos (no a la fuente). */
 export function eventWhatsappUrl(e: AgendaEvent): string {
   const where = e.venue ? ` · ${e.venue}` : '';
-  const message = `Che, ¿hagamos esto? ${displayTitle(e.title)} · ${formatDates(e)}${where}\n${e.sourceUrl}`;
+  const message = `Che, ¿hagamos esto? ${displayTitle(e.title)} · ${formatDates(e)}${where}\n${SITE_URL}${agendaPath(e.id)}`;
   return `https://wa.me/?text=${encodeURIComponent(message)}`;
 }
 

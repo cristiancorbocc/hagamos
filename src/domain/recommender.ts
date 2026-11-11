@@ -2,6 +2,7 @@
 // Sin fetch, sin IA, sin geolocalización, sin analytics, sin precios en runtime.
 
 import { fnv1a } from './hash';
+import { affinityBonus, type Personalization } from './personalization';
 import type {
   Audience,
   BudgetBand,
@@ -41,6 +42,8 @@ export interface RecommendOptions {
    * No relaja ninguna otra regla dura. El build de producción usa false.
    */
   allowUnpublished?: boolean;
+  /** Personalización en el dispositivo (ver personalization.ts): solo reordena y evita lo que no gustó. */
+  personalization?: Personalization;
 }
 
 const BUDGET_RANK: Record<BudgetBand, number> = {
@@ -163,7 +166,11 @@ export function recommend(
   }
 
   const excluded = new Set(prefs.excludedIds);
-  const pool = hard.filter((m) => !excluded.has(m.id));
+  const fresh = hard.filter((m) => !excluded.has(m.id));
+  // Lo marcado “Ni ahí” se evita mientras quede alguna alternativa (nunca deja la tanda vacía por eso).
+  const disliked = new Set(options.personalization?.disliked ?? []);
+  const liked = fresh.filter((m) => !disliked.has(m.id));
+  const pool = liked.length > 0 ? liked : fresh;
   if (pool.length === 0) {
     return { missions: [], relaxed: [], messageKey: 'no-results', allSeen: true };
   }
@@ -191,7 +198,7 @@ export function recommend(
   const ranked = candidates
     .map((m) => ({
       m,
-      score: scoreMission(m, prefs, excluded),
+      score: scoreMission(m, prefs, excluded) + affinityBonus(m, options.personalization?.affinity),
       tie: fnv1a(`${prefs.seed}:${m.id}`),
     }))
     .sort((a, b) => b.score - a.score || a.tie - b.tie || a.m.id.localeCompare(b.m.id))
