@@ -5,6 +5,7 @@ import { renderToString } from 'react-dom/server';
 import { App } from './App';
 import { AVAILABLE_MISSIONS } from './content/catalog';
 import { AGENDA_EVENTS } from './events/agenda';
+import { inWindow, todayInBuenosAires } from './events/importer';
 import { headersFile, llmsTxt, renderDocument, robotsTxt, seoPages, sitemapXml } from './seo/meta';
 
 /** Almacenamiento vacío que no guarda nada: el HTML pre-renderizado nunca tiene datos ni avisos de un visitante. */
@@ -17,5 +18,8 @@ const emptyStore = () => ({
 export function renderPage(path: string): string {
   return renderToString(<App initialPath={path} localStore={emptyStore()} sessionStore={emptyStore()} />);
 }
+
+/** Solo actividades vigentes el día del build: Google no debe recibir eventos terminados. */
+export const CURRENT_EVENTS = AGENDA_EVENTS.filter((e) => inWindow(e, todayInBuenosAires()));
 
 export { AGENDA_EVENTS, AVAILABLE_MISSIONS, headersFile, llmsTxt, renderDocument, robotsTxt, seoPages, sitemapXml };
