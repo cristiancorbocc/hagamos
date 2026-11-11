@@ -1306,3 +1306,32 @@ html:has(.toast--visible) {
 .faq-item dd {
   margin: 0;
 }
+
+/* ---------- Agenda ---------- */
+
+.badge--category {
+  background: var(--forest-tint);
+  color: var(--accent-strong);
+}
+
+.badge--free {
+  background: var(--mustard);
+  color: var(--on-mustard);
+}
+
+.event-when {
+  margin-bottom: var(--s1);
+}
+
+.event-schedule,
+.event-where {
+  font-size: 0.9375rem;
+  color: var(--ink-muted);
+  margin-bottom: var(--s2);
+}
+
+.agenda-source {
+  margin-top: var(--s6);
+  font-size: 0.875rem;
+  color: var(--ink-muted);
+}

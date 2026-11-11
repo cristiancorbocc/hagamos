@@ -89,3 +89,18 @@ Decisiones reversibles tomadas por Claude bajo el mandato de `00_CLAUDE_AUTONOMO
 - **Interruptor `INDEXING_ENABLED = false`** (`src/config/site.ts`, decisión del CEO): noindex en todo y robots bloqueado hasta aprobar el nombre. Al pasarlo a `true`: index, sitemap en robots, crawlers de IA permitidos y `/guardadas` excluida.
 - **Compartir y WhatsApp usan siempre `SITE_URL`** (hagamos.pages.dev), también desde localhost o previews.
 - Pendiente: imagen para redes (`og:image`), que requiere diseño aprobado.
+
+## Iteración 3: agenda semanal automática (2026-11-10)
+
+- **Fuente:** Turismo BA, “Qué hacer esta semana” (CC BY 2.5 AR, uso comercial con atribución). Detalle y riesgos en `research/03_FUENTES_AGENDA_CABA.md`.
+- **Importador** (`src/events/importer.ts`, ejecutado por `npm run import:agenda`): 1 pedido por semana, identificado (`HAGAMOS-bot`). Reglas de fechas:
+  - “DD de mes” → año más cercano a la semana publicada.
+  - “díaDeSemana DD” → única fecha a ±45 días de la semana publicada **y el día de la semana debe coincidir**; si no, se descarta.
+  - Recurrentes sin fecha (“Jueves a domingos, 20 h.”) → válidas solo para la semana publicada.
+  - Números de horario nunca se toman como fechas; lo ambiguo se descarta y queda en el reporte.
+  - Ventana: hoy a hoy + 90 días; lo vencido se borra. Si la semana publicada ya pasó, la fuente se marca **desactualizada** y no se suma nada.
+  - Gratis solo si la fuente lo marca; si no, “sin informar” (nunca se asume pago). Sin fotos (posibles derechos de terceros).
+  - Prueba sobre la página real (semana 26/10 al 1/11): **109 de 110** actividades con fecha correcta, 1 descartada por prudencia.
+- **Workflow `.github/workflows/agenda-semanal.yml`:** lunes 10:00 UTC (07:00 en Buenos Aires) y manual. Importa → `npm test` → `npm run build` → commit + push a `main` solo si todo pasa (publicación automática, decisión del CEO). Si la fuente está desactualizada, el workflow termina en rojo y GitHub avisa por email. Permiso: `contents: write` con el `GITHUB_TOKEN` del repo, sin secretos.
+- **Página `/agenda`:** filtros Hoy / Este finde / Próximos 7 días / Todo y “Solo gratis”, “Cómo llegar” (Google Maps) y “Ver en la fuente”. Atribución y fecha de actualización visibles. Pre-renderizada con `Event` de schema.org.
+- **Primera ejecución real (2026-11-10):** la fuente seguía mostrando la semana del 26/10 → 0 actividades publicadas (correcto). La agenda se llena sola cuando la Ciudad actualice su página.

@@ -4,6 +4,7 @@
 import { renderToString } from 'react-dom/server';
 import { App } from './App';
 import { AVAILABLE_MISSIONS } from './content/catalog';
+import { AGENDA_EVENTS } from './events/agenda';
 import { headersFile, llmsTxt, renderDocument, robotsTxt, seoPages, sitemapXml } from './seo/meta';
 
 /** Almacenamiento vacío que no guarda nada: el HTML pre-renderizado nunca tiene datos ni avisos de un visitante. */
@@ -17,4 +18,4 @@ export function renderPage(path: string): string {
   return renderToString(<App initialPath={path} localStore={emptyStore()} sessionStore={emptyStore()} />);
 }
 
-export { AVAILABLE_MISSIONS, headersFile, llmsTxt, renderDocument, robotsTxt, seoPages, sitemapXml };
+export { AGENDA_EVENTS, AVAILABLE_MISSIONS, headersFile, llmsTxt, renderDocument, robotsTxt, seoPages, sitemapXml };

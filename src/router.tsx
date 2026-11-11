@@ -81,6 +81,7 @@ export type Route =
   | { name: 'idea'; id: string }
   | { name: 'saved' }
   | { name: 'how' }
+  | { name: 'agenda' }
   | { name: 'not-found' };
 
 export function matchRoute(path: string): Route {
@@ -89,6 +90,7 @@ export function matchRoute(path: string): Route {
   if (clean === '/ideas') return { name: 'ideas' };
   if (clean === '/guardadas') return { name: 'saved' };
   if (clean === '/como-funciona') return { name: 'how' };
+  if (clean === '/agenda') return { name: 'agenda' };
   const idea = /^\/idea\/([^/]+)$/.exec(clean);
   if (idea?.[1]) {
     try {

@@ -1,6 +1,7 @@
 import { useEffect, useRef } from 'react';
 import { ErrorBoundary } from './components/ErrorBoundary';
 import { Layout } from './components/Layout';
+import { AgendaPage } from './pages/AgendaPage';
 import { HomePage } from './pages/HomePage';
 import { HowItWorksPage } from './pages/HowItWorksPage';
 import { IdeaDetailPage } from './pages/IdeaDetailPage';
@@ -36,6 +37,8 @@ function Routes() {
       return <SavedPage />;
     case 'how':
       return <HowItWorksPage />;
+    case 'agenda':
+      return <AgendaPage />;
     case 'not-found':
       return <NotFoundPage />;
   }

@@ -6,6 +6,7 @@ import { ToastRegion } from './ToastRegion';
 
 const NAV = [
   { to: '/ideas', label: 'Ideas' },
+  { to: '/agenda', label: 'Agenda' },
   { to: '/guardadas', label: 'Guardadas' },
   { to: '/como-funciona', label: 'Cómo funciona' },
 ];
