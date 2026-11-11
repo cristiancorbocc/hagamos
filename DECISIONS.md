@@ -77,3 +77,4 @@ Decisiones reversibles tomadas por Claude bajo el mandato de `00_CLAUDE_AUTONOMO
 - **Modo oscuro automático** con tokens semánticos; el test de contraste ahora lee los colores reales de `app.css` en ambos modos.
 - **Pendiente de marca (CEO):** el lema “Un plan distinto, de a dos” ya no encaja con amigos y grupos; la portada usa “¿Qué hacemos hoy?” hasta que se decida un lema nuevo.
 - Verificación: lint OK, typecheck OK, 206/206 tests, build OK (0 borradores en el bundle), revisión visual a 360 px en claro y oscuro.
+- **Links de prueba con borradores (aprobado por el CEO, 2026-11-10, opción "con el link"):** en Cloudflare, las ramas distintas de `main` se construyen con borradores etiquetados; `main` (hagamos.pages.dev) nunca. Quien tenga el link de una rama ve contenido no aprobado. Para restringirlo más adelante: Cloudflare Access.

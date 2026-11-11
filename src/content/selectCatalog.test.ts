@@ -27,4 +27,11 @@ describe('filtro de catálogo en build', () => {
     expect(shouldIncludeDrafts('serve', 'development')).toBe(true);
     expect(shouldIncludeDrafts('build', 'test')).toBe(true);
   });
+
+  it('Cloudflare: links de prueba (ramas) con borradores; main sin borradores', () => {
+    expect(shouldIncludeDrafts('build', 'production', 'feat/mejoras-rapidas')).toBe(true);
+    expect(shouldIncludeDrafts('build', 'production', 'main')).toBe(false);
+    expect(shouldIncludeDrafts('build', 'production', '')).toBe(false);
+    expect(shouldIncludeDrafts('build', 'production', undefined)).toBe(false);
+  });
 });

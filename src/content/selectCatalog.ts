@@ -12,7 +12,13 @@ export function selectBuildCatalog(all: unknown[], includeDrafts: boolean): unkn
   return includeDrafts ? all : all.filter(isPublishedRaw);
 }
 
-/** Dev server, `--mode drafts` y tests incluyen borradores; `npm run build` no. */
-export function shouldIncludeDrafts(command: 'serve' | 'build', mode: string): boolean {
-  return command === 'serve' || mode === 'drafts' || mode === 'test';
+/**
+ * Dev server, `--mode drafts`, tests y links de prueba de Cloudflare (ramas ≠ main) incluyen
+ * borradores, siempre etiquetados. La rama `main` (hagamos.pages.dev) y cualquier build local
+ * con `npm run build` NO los incluyen.
+ * `pagesBranch` es CF_PAGES_BRANCH, la variable que Cloudflare Pages define al construir.
+ */
+export function shouldIncludeDrafts(command: 'serve' | 'build', mode: string, pagesBranch?: string): boolean {
+  if (command === 'serve' || mode === 'drafts' || mode === 'test') return true;
+  return typeof pagesBranch === 'string' && pagesBranch.length > 0 && pagesBranch !== 'main';
 }
