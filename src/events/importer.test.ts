@@ -1,0 +1,201 @@
+import { describe, expect, it } from 'vitest';
+import {
+  importFromHtml,
+  inWindow,
+  mergeEvents,
+  normalizeItem,
+  parseSchedule,
+  parseSourceWeek,
+  todayInBuenosAires,
+  validateEvent,
+  type AgendaEvent,
+  type RawTurismoItem,
+} from './importer';
+
+// Semana real publicada por la fuente al relevar: lunes 26/10/2026 a domingo 1/11/2026.
+const WEEK = { start: '2026-10-26', end: '2026-11-01' };
+
+const ok = (text: string) => {
+  const r = parseSchedule(text, WEEK);
+  if (!r.ok) throw new Error(`esperaba ok: ${text} → ${r.reason}`);
+  return r;
+};
+
+describe('semana publicada', () => {
+  it('lee “Desde el lunes 26 de octubre al domingo 1 de noviembre”', () => {
+    expect(parseSourceWeek('… Desde el lunes 26 de octubre al domingo 1 de noviembre …', '2026-11-10')).toEqual(WEEK);
+  });
+
+  it('cruce de año: diciembre → enero', () => {
+    expect(parseSourceWeek('Desde el lunes 28 de diciembre al domingo 3 de enero', '2026-12-29')).toEqual({
+      start: '2026-12-28',
+      end: '2027-01-03',
+    });
+  });
+
+  it('sin semana legible → null', () => {
+    expect(parseSourceWeek('Qué hacer esta semana', '2026-11-10')).toBeNull();
+  });
+});
+
+describe('fechas de cada actividad (casos reales de la fuente)', () => {
+  it('rango con meses explícitos', () => {
+    expect(ok('Del viernes 30 de octubre al domingo 1 de noviembre')).toEqual({
+      ok: true,
+      start: '2026-10-30',
+      end: '2026-11-01',
+    });
+    expect(ok('Todos los días. Del 1 de octubre al 1 de noviembre, de 12 a 20 h.')).toMatchObject({
+      start: '2026-10-01',
+      end: '2026-11-01',
+    });
+  });
+
+  it('día de la semana + número, resuelto contra la semana publicada', () => {
+    expect(ok('Sábado 31, 20 h.')).toMatchObject({ start: '2026-10-31', end: '2026-10-31' });
+    expect(ok('Domingo 1, 20:30 h.')).toMatchObject({ start: '2026-11-01', end: '2026-11-01' });
+    expect(ok('Del martes 20 al sábado 31. Todos los días.')).toMatchObject({ start: '2026-10-20', end: '2026-10-31' });
+  });
+
+  it('días puntuales enumerados', () => {
+    expect(ok('Miércoles 28 y jueves 29, 21 h.')).toEqual({
+      ok: true,
+      start: '2026-10-28',
+      end: '2026-10-29',
+      days: ['2026-10-28', '2026-10-29'],
+    });
+    expect(ok('Sábados 31 y domingo 1, 15 h.').days).toEqual(['2026-10-31', '2026-11-01']);
+  });
+
+  it('“viernes”, “lunes”, “martes” y “miércoles” no se confunden con plurales', () => {
+    expect(ok('Viernes 30, 21 h.').start).toBe('2026-10-30');
+    expect(ok('Miércoles 28, 20 h.').start).toBe('2026-10-28');
+    expect(ok('Lunes 26, 19 h.').start).toBe('2026-10-26');
+    expect(ok('Martes 27, 19 h.').start).toBe('2026-10-27');
+  });
+
+  it('los horarios nunca se leen como fechas', () => {
+    expect(ok('Sábado 31, 21 y 23:15 h.')).toMatchObject({ start: '2026-10-31', end: '2026-10-31' });
+    expect(ok('Sábado 31 y domingo 1, de 16 a 20 h.').days).toEqual(['2026-10-31', '2026-11-01']);
+    expect(ok('Jueves 29 de octubre, 14.30 h.')).toMatchObject({ start: '2026-10-29', end: '2026-10-29' });
+  });
+
+  it('recurrentes sin fecha → válidas solo para la semana publicada', () => {
+    expect(ok('Jueves a domingos, 20 h.')).toEqual({ ok: true, ...WEEK });
+    expect(ok('Todos los días, de 10 a 18 h.')).toEqual({ ok: true, ...WEEK });
+  });
+
+  it('“hasta” arranca en la semana publicada', () => {
+    expect(ok('Hasta el 15 de noviembre, de 10 a 19 h.')).toMatchObject({ start: '2026-10-26', end: '2026-11-15' });
+  });
+
+  it('rechaza lo ambiguo o inconsistente', () => {
+    expect(parseSchedule('Viernes 31, 20 h.', WEEK).ok).toBe(false); // el 31/10/2026 es sábado
+    expect(parseSchedule('Jueves 30 de octubre', WEEK).ok).toBe(false); // el 30/10 es viernes
+    expect(parseSchedule('31 de noviembre', WEEK).ok).toBe(false); // no existe
+    expect(parseSchedule('Sábados, 20 y 22. Domingos, 20 h.', WEEK).ok).toBe(false); // números sin contexto
+    expect(parseSchedule('', WEEK).ok).toBe(false);
+  });
+});
+
+describe('normalización', () => {
+  const raw: RawTurismoItem = {
+    nombre_actividad: 'Terror sinfónico',
+    descripcion: '<p>Cine de terror y música en vivo.</p>',
+    categoria_actividad_filtro: 'Música',
+    proveedor: 'Usina del Arte',
+    calle_altura: 'Av. Caffarena 1',
+    barrio: 'La Boca',
+    latitud: '-34.6285618',
+    longitud: '-58.3569582',
+    precio_filtro: '0',
+    tags: 'Gratis',
+    dias_horarios: 'Sábado 31, 20 h. ',
+    url_boton: 'https://turismo.buenosaires.gob.ar/es/article/terror',
+  };
+
+  it('arma un evento válido, con fuente y licencia', () => {
+    const r = normalizeItem(raw, WEEK, '2026-10-28');
+    expect('event' in r).toBe(true);
+    if (!('event' in r)) return;
+    expect(r.event).toMatchObject({
+      title: 'Terror sinfónico',
+      description: 'Cine de terror y música en vivo.',
+      start: '2026-10-31',
+      free: true,
+      lat: -34.6285618,
+      sourceLicense: 'CC BY 2.5 AR',
+    });
+    expect(validateEvent(r.event)).toEqual([]);
+  });
+
+  it('precio no informado → free null (nunca se asume)', () => {
+    const r = normalizeItem({ ...raw, precio_filtro: ' ', tags: '' }, WEEK, '2026-10-28');
+    expect('event' in r && r.event.free).toBeNull();
+  });
+
+  it('links no http(s) se reemplazan por la página de la fuente', () => {
+    const r = normalizeItem({ ...raw, url_boton: 'javascript:alert(1)' }, WEEK, '2026-10-28');
+    expect('event' in r && r.event.sourceUrl).toMatch(/^https:\/\/turismo\.buenosaires\.gob\.ar/);
+  });
+
+  it('el id es estable para la misma actividad y fecha', () => {
+    const a = normalizeItem(raw, WEEK, '2026-10-28');
+    const b = normalizeItem(raw, WEEK, '2026-11-02');
+    expect('event' in a && 'event' in b && a.event.id === b.event.id).toBe(true);
+  });
+});
+
+const page = (items: RawTurismoItem[], week = 'Desde el lunes 26 de octubre al domingo 1 de noviembre') =>
+  `<html><body><h2>Qué hacer esta semana</h2><p>${week}</p><script>const json = \`${JSON.stringify(items)}\`;</script></body></html>`;
+
+describe('ventana de 90 días y combinación semanal', () => {
+  const ev = (id: string, start: string, end = start) =>
+    ({ id, start, end, title: id }) as unknown as AgendaEvent;
+
+  it('inWindow: hoy a hoy+90, incluye lo que sigue en curso', () => {
+    expect(inWindow(ev('a', '2026-10-01', '2026-11-15'), '2026-11-10')).toBe(true);
+    expect(inWindow(ev('b', '2026-11-09'), '2026-11-10')).toBe(false);
+    expect(inWindow(ev('c', '2027-02-08'), '2026-11-10')).toBe(true); // día 90
+    expect(inWindow(ev('d', '2027-02-09'), '2026-11-10')).toBe(false); // día 91
+  });
+
+  it('merge: descarta vencidas, actualiza por id y ordena', () => {
+    const merged = mergeEvents(
+      [ev('viejo', '2026-11-01'), ev('sigue', '2026-11-20'), ev('cambia', '2026-11-12')],
+      [ev('cambia', '2026-11-13'), ev('nuevo', '2026-11-11')],
+      '2026-11-10',
+    );
+    expect(merged.map((e) => `${e.id}:${e.start}`)).toEqual(['nuevo:2026-11-11', 'cambia:2026-11-13', 'sigue:2026-11-20']);
+  });
+});
+
+describe('proceso completo', () => {
+  const items: RawTurismoItem[] = [
+    { nombre_actividad: 'Concierto', dias_horarios: 'Sábado 31, 20 h.', precio_filtro: '0' },
+    { nombre_actividad: 'Obra', dias_horarios: 'Jueves a domingos, 20 h.' },
+    { nombre_actividad: 'Raro', dias_horarios: 'Viernes 31, 20 h.' },
+  ];
+
+  it('fuente al día: publica lo fechado y reporta descartes', () => {
+    const { events, report } = importFromHtml(page(items), [], new Date('2026-10-28T15:00:00Z'));
+    expect(report).toMatchObject({ stale: false, totalInSource: 3, accepted: 2, inWindow: 2 });
+    expect(report.rejected).toHaveLength(1);
+    expect(events.map((e) => e.title)).toEqual(['Obra', 'Concierto']);
+    for (const e of events) expect(validateEvent(e)).toEqual([]);
+  });
+
+  it('fuente desactualizada: no suma nada vencido y lo informa', () => {
+    const { events, report } = importFromHtml(page(items), [], new Date('2026-11-10T15:00:00Z'));
+    expect(report.stale).toBe(true);
+    expect(events).toEqual([]);
+  });
+
+  it('si la fuente cambia de formato, falla explícitamente (no publica basura)', () => {
+    expect(() => importFromHtml('<html>sin datos</html>', [], new Date())).toThrow(/Formato de la fuente cambió/);
+  });
+
+  it('hora de Buenos Aires: 01:00 UTC del 11 todavía es el 10', () => {
+    expect(todayInBuenosAires(new Date('2026-11-11T01:00:00Z'))).toBe('2026-11-10');
+  });
+});

@@ -3,8 +3,10 @@ import { INDEXING_ENABLED, SITE_URL } from '../config/site';
 import { ALL_MISSIONS } from '../content/catalog';
 import { renderPage } from '../entry-server';
 import { makeMission } from '../test/fixtures';
+import type { AgendaEvent } from '../events/importer';
 import { FAQ } from './faq';
 import {
+  eventLd,
   faqLd,
   headersFile,
   headTags,
@@ -62,6 +64,7 @@ describe('páginas y metadatos', () => {
     expect(pages.map((p) => [p.path, p.file])).toEqual([
       ['/', 'index.html'],
       ['/ideas', 'ideas.html'],
+      ['/agenda', 'agenda.html'],
       ['/como-funciona', 'como-funciona.html'],
       ['/idea/idea-x', 'idea/idea-x.html'],
     ]);
@@ -77,7 +80,7 @@ describe('páginas y metadatos', () => {
   });
 
   it('head con canonical, Open Graph y escape de comillas', () => {
-    const head = headTags(pages[3]!, false);
+    const head = headTags(pages[4]!, false);
     expect(head).toContain(`<link rel="canonical" href="${SITE_URL}/idea/idea-x" />`);
     expect(head).toContain('og:type" content="article"');
     expect(head).toContain('Idea &quot;con&quot; &lt;comillas&gt;');
@@ -86,7 +89,7 @@ describe('páginas y metadatos', () => {
 
   it('JSON-LD no puede cerrar el <script>', () => {
     const evil = seoPages([makeMission({ id: 'malo', title: '</script><script>alert(1)</script>' })]);
-    expect(headTags(evil[3]!, false)).not.toMatch(/<\/script><script>alert/);
+    expect(headTags(evil[4]!, false)).not.toMatch(/<\/script><script>alert/);
   });
 });
 
@@ -115,7 +118,7 @@ describe('archivos para buscadores', () => {
   it('sitemap con todas las páginas listadas', () => {
     const xml = sitemapXml(seoPages([mission]), '2026-11-10');
     expect(xml).toContain(`<loc>${SITE_URL}/idea/idea-x</loc>`);
-    expect(xml.match(/<url>/g)).toHaveLength(4);
+    expect(xml.match(/<url>/g)).toHaveLength(5);
   });
 
   it('llms.txt enumera las ideas con enlace', () => {
@@ -149,5 +152,48 @@ describe('pre-render (HTML visible sin JavaScript)', () => {
     expect(html).not.toContain('<title>Viejo</title>');
     expect(html.match(/<meta name="robots"/g)).toHaveLength(1);
     expect(html.match(/<meta name="description"/g)).toHaveLength(1);
+  });
+});
+
+describe('agenda en SEO', () => {
+  const event: AgendaEvent = {
+    id: 'tba-x',
+    title: 'Terror sinfónico',
+    description: 'Cine y música.',
+    category: 'Música',
+    venue: 'Usina del Arte',
+    address: 'Av. Caffarena 1',
+    barrio: 'La Boca',
+    lat: -34.62,
+    lng: -58.35,
+    free: true,
+    start: '2026-11-14',
+    end: '2026-11-14',
+    schedule: 'Sábado 14, 20 h.',
+    sourceUrl: 'https://turismo.buenosaires.gob.ar/es/article/terror',
+    sourceName: 'Turismo BA',
+    sourceLicense: 'CC BY 2.5 AR',
+    fetchedAt: '2026-11-09',
+  };
+
+  it('Event con lugar, fechas, gratuidad y URL de la fuente', () => {
+    const ld = eventLd(event);
+    expect(ld).toMatchObject({
+      '@type': 'Event',
+      name: 'Terror sinfónico',
+      startDate: '2026-11-14',
+      isAccessibleForFree: true,
+      url: 'https://turismo.buenosaires.gob.ar/es/article/terror',
+    });
+    expect(JSON.stringify(ld)).toContain('Ciudad Autónoma de Buenos Aires');
+  });
+
+  it('precio desconocido no se declara gratis', () => {
+    expect(eventLd({ ...event, free: null }).isAccessibleForFree).toBeUndefined();
+  });
+
+  it('la página /agenda lleva los eventos como datos estructurados', () => {
+    const agenda = seoPages([], [event]).find((p) => p.path === '/agenda')!;
+    expect(agenda.jsonLd).toHaveLength(1);
   });
 });

@@ -1,0 +1,54 @@
+# Agenda semanal: cada lunes 07:00 (Buenos Aires) importa actividades oficiales de los próximos 90 días,
+# corre las pruebas y el build, y si todo pasa publica (push a main → Cloudflare despliega hagamos.pages.dev).
+# Sin secretos: usa el GITHUB_TOKEN del propio repo. Si algo falla, no publica y GitHub avisa por email.
+# Para apagarlo: GitHub → Actions → "Agenda semanal" → "Disable workflow".
+name: Agenda semanal
+
+on:
+  schedule:
+    - cron: '0 10 * * 1'
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: agenda-semanal
+  cancel-in-progress: false
+
+jobs:
+  importar:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version-file: .nvmrc
+          cache: npm
+      - run: npm ci
+      - name: Importar agenda oficial
+        run: npm run import:agenda
+      - name: Verificar (pruebas y build)
+        run: |
+          npm test
+          npm run build
+      - name: Publicar si hubo cambios
+        run: |
+          if git diff --quiet -- content/events.json; then
+            echo "Sin cambios en la agenda."
+            exit 0
+          fi
+          git config user.name "hagamos-agenda-bot"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add content/events.json
+          git commit -m "Agenda semanal: $(node -p "require('./content/events.json').length") actividades vigentes"
+          git push
+      - name: Avisar si la fuente está desactualizada
+        run: |
+          if node -e "process.exit(require('./importer-report.json').stale ? 1 : 0)"; then
+            echo "Fuente al día."
+          else
+            echo "::warning::La fuente oficial no publicó la semana actual; no se sumaron actividades nuevas."
+            exit 1
+          fi

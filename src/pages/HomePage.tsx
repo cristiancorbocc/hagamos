@@ -46,6 +46,9 @@ export function HomePage() {
             Prefiero elegir tiempo y presupuesto
           </Link>
         </p>
+        <p className="hero-more">
+          <Link to="/agenda">Ver la agenda de actividades en Buenos Aires</Link>
+        </p>
         {savedCount > 0 && (
           <p className="hero-saved">
             <Link to="/guardadas">

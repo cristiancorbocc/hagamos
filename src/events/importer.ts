@@ -1,0 +1,334 @@
+// Importador de la agenda oficial de Turismo BA (Ente de Turismo, GCBA; licencia CC BY 2.5 AR).
+// Autocontenido a propósito: lo ejecuta Node directamente (scripts/import-events.ts) y también la app/tests.
+// Regla de oro: si una fecha no se puede determinar sin ambigüedad, la actividad NO se publica.
+
+export const SOURCE_URL = 'https://turismo.buenosaires.gob.ar/es/article/que-hacer-esta-semana';
+export const SOURCE_NAME = 'Turismo BA (Ente de Turismo de la Ciudad de Buenos Aires)';
+export const SOURCE_LICENSE = 'CC BY 2.5 AR';
+export const WINDOW_DAYS = 90;
+
+export interface AgendaEvent {
+  id: string;
+  title: string;
+  description: string;
+  category: string;
+  venue: string;
+  address: string;
+  barrio: string;
+  lat: number | null;
+  lng: number | null;
+  /** true solo si la fuente lo marca gratis; null = no informado (nunca se asume pago). */
+  free: boolean | null;
+  /** Primer y último día (YYYY-MM-DD, hora de Buenos Aires). */
+  start: string;
+  end: string;
+  /** Días puntuales si la fuente los enumera (p. ej. miércoles 28 y jueves 29). */
+  days?: string[];
+  /** Días y horarios tal como los publica la fuente. */
+  schedule: string;
+  sourceUrl: string;
+  sourceName: string;
+  sourceLicense: string;
+  /** Fecha (YYYY-MM-DD) en que se leyó de la fuente. */
+  fetchedAt: string;
+}
+
+export interface RawTurismoItem {
+  nombre_actividad?: string;
+  descripcion?: string;
+  categoria_actividad_filtro?: string;
+  proveedor?: string;
+  calle_altura?: string;
+  barrio?: string;
+  latitud?: string | number;
+  longitud?: string | number;
+  precio_filtro?: string;
+  tags?: string;
+  dias_horarios?: string;
+  url_boton?: string;
+}
+
+export interface ImportReport {
+  fetchedAt: string;
+  sourceWeek: { start: string; end: string } | null;
+  stale: boolean;
+  totalInSource: number;
+  accepted: number;
+  inWindow: number;
+  rejected: Array<{ title: string; schedule: string; reason: string }>;
+}
+
+// ---------- Fechas (cadenas YYYY-MM-DD, aritmética en UTC para evitar husos) ----------
+
+const MONTHS = ['enero', 'febrero', 'marzo', 'abril', 'mayo', 'junio', 'julio', 'agosto', 'septiembre', 'octubre', 'noviembre', 'diciembre'];
+const WEEKDAYS = ['domingo', 'lunes', 'martes', 'miercoles', 'jueves', 'viernes', 'sabado'];
+
+const pad = (n: number) => String(n).padStart(2, '0');
+export const toIso = (d: Date) => `${d.getUTCFullYear()}-${pad(d.getUTCMonth() + 1)}-${pad(d.getUTCDate())}`;
+export const fromIso = (s: string) => new Date(`${s}T00:00:00Z`);
+export const addDays = (s: string, n: number) => {
+  const d = fromIso(s);
+  d.setUTCDate(d.getUTCDate() + n);
+  return toIso(d);
+};
+const daysBetween = (a: string, b: string) => Math.round((fromIso(b).getTime() - fromIso(a).getTime()) / 86400000);
+
+/** Fecha de hoy en Buenos Aires (UTC-3, sin horario de verano). */
+export function todayInBuenosAires(now: Date = new Date()): string {
+  return toIso(new Date(now.getTime() - 3 * 3600000));
+}
+
+export const normalize = (s: string) =>
+  s
+    .toLowerCase()
+    .normalize('NFD')
+    .replace(/[̀-ͯ]/g, '')
+    .replace(/\s+/g, ' ')
+    .trim();
+
+/** Día y mes explícitos: elige el año que deja la fecha más cerca de la referencia. */
+function resolveDayMonth(day: number, monthIndex: number, reference: string): string | null {
+  const refYear = fromIso(reference).getUTCFullYear();
+  let best: string | null = null;
+  for (const y of [refYear - 1, refYear, refYear + 1]) {
+    const d = new Date(Date.UTC(y, monthIndex, day));
+    if (d.getUTCMonth() !== monthIndex) return null; // día inexistente (31 de noviembre)
+    const iso = toIso(d);
+    if (best === null || Math.abs(daysBetween(reference, iso)) < Math.abs(daysBetween(reference, best))) best = iso;
+  }
+  return best;
+}
+
+/** Día de la semana + número (“sábado 31”): única fecha a ±45 días de la semana publicada. */
+function resolveWeekdayDay(weekday: number, day: number, week: { start: string; end: string }): string | null {
+  const matches: string[] = [];
+  for (let i = -45; i <= 45 + daysBetween(week.start, week.end); i += 1) {
+    const iso = addDays(week.start, i);
+    const d = fromIso(iso);
+    if (d.getUTCDate() === day && d.getUTCDay() === weekday) matches.push(iso);
+  }
+  return matches.length === 1 ? matches[0]! : null;
+}
+
+const MONTH_RE = MONTHS.join('|');
+const WEEKDAY_RE = 'lunes|martes|miercoles|jueves|viernes|sabados?|domingos?';
+
+/** Semana que declara la página: “Desde el lunes 26 de octubre al domingo 1 de noviembre”. */
+export function parseSourceWeek(pageText: string, reference: string): { start: string; end: string } | null {
+  const t = normalize(pageText);
+  const m = new RegExp(
+    `desde el (?:${WEEKDAY_RE}) (\\d{1,2}) de (${MONTH_RE}) al (?:${WEEKDAY_RE}) (\\d{1,2}) de (${MONTH_RE})`,
+  ).exec(t);
+  if (!m) return null;
+  const start = resolveDayMonth(Number(m[1]), MONTHS.indexOf(m[2]!), reference);
+  const end = start ? resolveDayMonth(Number(m[3]), MONTHS.indexOf(m[4]!), start) : null;
+  if (!start || !end || end < start || daysBetween(start, end) > 13) return null;
+  return { start, end };
+}
+
+export type ScheduleResult =
+  | { ok: true; start: string; end: string; days?: string[] }
+  | { ok: false; reason: string };
+
+/**
+ * Interpreta “dias_horarios”. Acepta solo:
+ * - “DD de mes” (año inferido),
+ * - “díaDeSemana DD” resuelto contra la semana publicada con el día de la semana verificado,
+ * - textos recurrentes sin números de día (“Jueves a domingos, 20 h.”) → válidos solo esa semana.
+ * Los números de horario (“20 h”, “de 16 a 20 h”) nunca se toman como fechas.
+ */
+export function parseSchedule(text: string, week: { start: string; end: string }): ScheduleResult {
+  const t = normalize(text);
+  if (!t) return { ok: false, reason: 'sin días ni horarios' };
+
+  const dates = new Set<string>();
+  for (const m of t.matchAll(new RegExp(`(\\d{1,2}) de (${MONTH_RE})`, 'g'))) {
+    const iso = resolveDayMonth(Number(m[1]), MONTHS.indexOf(m[2]!), week.start);
+    if (!iso) return { ok: false, reason: `fecha inexistente: ${m[0]}` };
+    dates.add(iso);
+  }
+  for (const m of t.matchAll(new RegExp(`\\b(${WEEKDAY_RE}) (\\d{1,2})\\b(?!\\s*(?:h|hs|:|\\.\\d))`, 'g'))) {
+    // Solo “sábados” y “domingos” tienen plural con -s; “viernes”, “lunes”, etc. ya terminan en s.
+    const weekday = WEEKDAYS.indexOf(m[1]!.replace(/^(sabado|domingo)s$/, '$1'));
+    const after = t.slice((m.index ?? 0) + m[0].length);
+    const explicitMonth = new RegExp(`^ de (${MONTH_RE})`).exec(after);
+    const iso = explicitMonth
+      ? resolveDayMonth(Number(m[2]), MONTHS.indexOf(explicitMonth[1]!), week.start)
+      : resolveWeekdayDay(weekday, Number(m[2]), week);
+    if (!iso) return { ok: false, reason: `fecha ambigua: ${m[0]}` };
+    if (fromIso(iso).getUTCDay() !== weekday) return { ok: false, reason: `el día no coincide: ${m[0]}` };
+    dates.add(iso);
+  }
+
+  if (dates.size === 0) {
+    // Recurrente sin días concretos: la fuente lo propone para su semana publicada.
+    if (/\d{1,2}\s+(?:al|y)\s+\d{1,2}\b(?!\s*(?:h|hs|:))/.test(t) && !/\bde \d{1,2} a \d{1,2}\b/.test(t))
+      return { ok: false, reason: 'números de día sin mes ni día de la semana' };
+    return { ok: true, start: week.start, end: week.end };
+  }
+
+  const sorted = [...dates].sort();
+  let start = sorted[0]!;
+  const end = sorted[sorted.length - 1]!;
+  if (/\bhasta\b/.test(t) && sorted.length === 1) start = week.start < end ? week.start : end;
+  if (daysBetween(start, end) > 366) return { ok: false, reason: 'rango mayor a un año' };
+
+  const isRange = /\b(del|desde|hasta)\b/.test(t) || /\bal\b/.test(t);
+  return isRange || sorted.length === 1 ? { ok: true, start, end } : { ok: true, start, end, days: sorted };
+}
+
+// ---------- Extracción y normalización ----------
+
+/** La página incluye `const json = \`[...]\`` con las actividades. Si cambia el formato, falla explícitamente. */
+export function extractRawItems(html: string): RawTurismoItem[] {
+  const marker = 'const json = `';
+  const startIndex = html.indexOf(marker);
+  if (startIndex === -1) throw new Error('Formato de la fuente cambió: no se encontró el listado de actividades');
+  const from = startIndex + marker.length;
+  const to = html.indexOf('`', from);
+  const data: unknown = JSON.parse(html.slice(from, to));
+  if (!Array.isArray(data)) throw new Error('Formato de la fuente cambió: el listado no es una lista');
+  return data as RawTurismoItem[];
+}
+
+export function htmlToText(html: string): string {
+  return html
+    .replace(/<script[\s\S]*?<\/script>|<style[\s\S]*?<\/style>/g, ' ')
+    .replace(/<[^>]+>/g, ' ')
+    .replace(/&nbsp;/g, ' ')
+    .replace(/\s+/g, ' ');
+}
+
+const clean = (s: unknown, max = 400) => {
+  const text = String(s ?? '')
+    .replace(/<[^>]+>/g, ' ')
+    .replace(/\s+/g, ' ')
+    .trim();
+  return text.length > max ? `${text.slice(0, max - 1).trimEnd()}…` : text;
+};
+
+function hashId(input: string): string {
+  let h = 0x811c9dc5;
+  for (let i = 0; i < input.length; i += 1) {
+    h ^= input.charCodeAt(i);
+    h = Math.imul(h, 0x01000193);
+  }
+  return (h >>> 0).toString(36);
+}
+
+const coordinate = (v: unknown): number | null => {
+  const n = Number(String(v ?? '').trim());
+  return Number.isFinite(n) && n !== 0 ? n : null;
+};
+
+/** Solo enlaces http(s); si falta, se usa la página de la fuente. */
+const safeUrl = (u: unknown) => {
+  const s = String(u ?? '').trim();
+  return /^https?:\/\//i.test(s) ? s : SOURCE_URL;
+};
+
+export function normalizeItem(
+  raw: RawTurismoItem,
+  week: { start: string; end: string },
+  fetchedAt: string,
+): { event: AgendaEvent } | { rejected: string } {
+  const title = clean(raw.nombre_actividad, 120);
+  if (!title) return { rejected: 'sin nombre' };
+  const schedule = clean(raw.dias_horarios, 240);
+  const parsed = parseSchedule(schedule, week);
+  if (!parsed.ok) return { rejected: parsed.reason };
+  const free = raw.precio_filtro?.trim() === '0' || /\bgratis\b/i.test(raw.tags ?? '') ? true : null;
+  const event: AgendaEvent = {
+    id: `tba-${hashId(`${title}|${parsed.start}|${raw.proveedor ?? ''}`)}`,
+    title,
+    description: clean(raw.descripcion, 400),
+    category: clean(raw.categoria_actividad_filtro, 40) || 'Evento',
+    venue: clean(raw.proveedor, 120),
+    address: clean(raw.calle_altura, 160),
+    barrio: clean(raw.barrio, 60),
+    lat: coordinate(raw.latitud),
+    lng: coordinate(raw.longitud),
+    free,
+    start: parsed.start,
+    end: parsed.end,
+    schedule,
+    sourceUrl: safeUrl(raw.url_boton),
+    sourceName: SOURCE_NAME,
+    sourceLicense: SOURCE_LICENSE,
+    fetchedAt,
+  };
+  if (parsed.days) event.days = parsed.days;
+  return { event };
+}
+
+/** Superpone con [hoy, hoy + 90]. */
+export const inWindow = (e: Pick<AgendaEvent, 'start' | 'end'>, today: string, windowDays = WINDOW_DAYS) =>
+  e.end >= today && e.start <= addDays(today, windowDays);
+
+/** Combina lo nuevo con lo existente: actualiza por id, descarta lo vencido y ordena. */
+export function mergeEvents(existing: AgendaEvent[], incoming: AgendaEvent[], today: string): AgendaEvent[] {
+  const byId = new Map<string, AgendaEvent>();
+  for (const e of existing) if (inWindow(e, today)) byId.set(e.id, e);
+  for (const e of incoming) if (inWindow(e, today)) byId.set(e.id, e);
+  return [...byId.values()].sort((a, b) => a.start.localeCompare(b.start) || a.title.localeCompare(b.title, 'es'));
+}
+
+/** Proceso completo sobre el HTML ya descargado. */
+export function importFromHtml(
+  html: string,
+  existing: AgendaEvent[],
+  now: Date = new Date(),
+): { events: AgendaEvent[]; report: ImportReport } {
+  const today = todayInBuenosAires(now);
+  const items = extractRawItems(html);
+  const sourceWeek = parseSourceWeek(htmlToText(html), today);
+  const report: ImportReport = {
+    fetchedAt: today,
+    sourceWeek,
+    stale: !sourceWeek || sourceWeek.end < today,
+    totalInSource: items.length,
+    accepted: 0,
+    inWindow: 0,
+    rejected: [],
+  };
+  if (!sourceWeek) {
+    report.rejected.push({ title: '(página)', schedule: '', reason: 'no se pudo leer la semana publicada' });
+    return { events: mergeEvents(existing, [], today), report };
+  }
+
+  const incoming: AgendaEvent[] = [];
+  for (const raw of items) {
+    const r = normalizeItem(raw, sourceWeek, today);
+    if ('rejected' in r) {
+      report.rejected.push({ title: clean(raw.nombre_actividad, 80), schedule: clean(raw.dias_horarios, 120), reason: r.rejected });
+    } else {
+      report.accepted += 1;
+      if (inWindow(r.event, today)) incoming.push(r.event);
+    }
+  }
+  report.inWindow = incoming.length;
+  return { events: mergeEvents(existing, incoming, today), report };
+}
+
+// ---------- Validación (CI y app) ----------
+
+const ISO_DATE = /^\d{4}-\d{2}-\d{2}$/;
+
+export function validateEvent(e: unknown): string[] {
+  const errors: string[] = [];
+  if (typeof e !== 'object' || e === null) return ['no es un objeto'];
+  const r = e as Record<string, unknown>;
+  for (const k of ['id', 'title', 'category', 'schedule', 'sourceUrl', 'sourceName', 'sourceLicense'] as const)
+    if (typeof r[k] !== 'string' || !(r[k] as string).trim()) errors.push(`${k} requerido`);
+  for (const k of ['description', 'venue', 'address', 'barrio'] as const)
+    if (typeof r[k] !== 'string') errors.push(`${k} debe ser texto`);
+  for (const k of ['start', 'end', 'fetchedAt'] as const)
+    if (typeof r[k] !== 'string' || !ISO_DATE.test(r[k] as string)) errors.push(`${k} debe ser YYYY-MM-DD`);
+  if (typeof r.start === 'string' && typeof r.end === 'string' && r.end < r.start) errors.push('end anterior a start');
+  if (!(r.free === true || r.free === null)) errors.push('free debe ser true o null');
+  for (const k of ['lat', 'lng'] as const) if (!(r[k] === null || typeof r[k] === 'number')) errors.push(`${k} inválido`);
+  if (typeof r.sourceUrl === 'string' && !/^https?:\/\//.test(r.sourceUrl)) errors.push('sourceUrl debe ser http(s)');
+  if (r.days !== undefined && !(Array.isArray(r.days) && r.days.every((d) => typeof d === 'string' && ISO_DATE.test(d))))
+    errors.push('days inválido');
+  return errors;
+}

@@ -6,6 +6,7 @@ import { AUDIENCE_LABEL, costLabel, minutesLabel } from '../domain/labels';
 import { audiencesOf } from '../domain/recommender';
 import { ideaPath } from '../domain/share';
 import type { Mission } from '../domain/types';
+import type { AgendaEvent } from '../events/importer';
 import { FAQ } from './faq';
 
 export type JsonLd = Record<string, unknown>;
@@ -69,6 +70,33 @@ export function howToLd(m: Mission): JsonLd {
   return ld;
 }
 
+/** Actividad de la agenda oficial como schema.org Event, con la fuente original como URL. */
+export function eventLd(e: AgendaEvent): JsonLd {
+  const ld: JsonLd = {
+    '@context': 'https://schema.org',
+    '@type': 'Event',
+    name: e.title,
+    startDate: e.start,
+    endDate: e.end,
+    eventAttendanceMode: 'https://schema.org/OfflineEventAttendanceMode',
+    url: e.sourceUrl,
+    location: {
+      '@type': 'Place',
+      name: e.venue || e.address,
+      address: {
+        '@type': 'PostalAddress',
+        streetAddress: e.address,
+        addressLocality: 'Ciudad Autónoma de Buenos Aires',
+        addressCountry: 'AR',
+      },
+      ...(e.lat !== null && e.lng !== null ? { geo: { '@type': 'GeoCoordinates', latitude: e.lat, longitude: e.lng } } : {}),
+    },
+  };
+  if (e.description) ld.description = e.description;
+  if (e.free === true) ld.isAccessibleForFree = true;
+  return ld;
+}
+
 export function breadcrumbLd(m: Mission): JsonLd {
   return {
     '@context': 'https://schema.org',
@@ -89,7 +117,7 @@ export function ideaDescription(m: Mission): string {
 }
 
 /** Páginas a pre-generar. Las rutas privadas (/guardadas) no se listan. */
-export function seoPages(missions: readonly Mission[]): PageMeta[] {
+export function seoPages(missions: readonly Mission[], events: readonly AgendaEvent[] = []): PageMeta[] {
   return [
     {
       path: '/',
@@ -108,6 +136,16 @@ export function seoPages(missions: readonly Mission[]): PageMeta[] {
         'Elegí con quién salís, cuánto tiempo y qué presupuesto tenés, y recibí hasta tres ideas de planes al toque.',
       type: 'website',
       jsonLd: [],
+      listed: true,
+    },
+    {
+      path: '/agenda',
+      file: 'agenda.html',
+      title: `Agenda de actividades en Buenos Aires · ${SITE_NAME}`,
+      description:
+        'Actividades oficiales en la Ciudad de Buenos Aires para hoy, el finde y los próximos 90 días: música, teatro, ferias y más, con días, horarios y cómo llegar.',
+      type: 'website',
+      jsonLd: events.slice(0, 60).map(eventLd),
       listed: true,
     },
     {
@@ -210,6 +248,7 @@ export function llmsTxt(missions: readonly Mission[]): string {
     '',
     `- [Inicio](${absoluteUrl('/')}): elegir con quién salen y ver tres ideas.`,
     `- [Buscar un plan](${absoluteUrl('/ideas')}): filtros de tiempo, presupuesto, energía y lugar.`,
+    `- [Agenda en Buenos Aires](${absoluteUrl('/agenda')}): actividades oficiales de la Ciudad para los próximos 90 días (fuente: Turismo BA, CC BY 2.5 AR).`,
     `- [Cómo funciona y preguntas frecuentes](${absoluteUrl('/como-funciona')})`,
     '',
     '## Ideas',

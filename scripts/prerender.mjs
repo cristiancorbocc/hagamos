@@ -12,7 +12,7 @@ const ssrDir = join(root, 'dist-ssr');
 const server = await import(pathToFileURL(join(ssrDir, 'entry-server.js')).href);
 const template = readFileSync(join(dist, 'index.html'), 'utf8');
 
-const pages = server.seoPages(server.AVAILABLE_MISSIONS);
+const pages = server.seoPages(server.AVAILABLE_MISSIONS, server.AGENDA_EVENTS);
 for (const page of pages) {
   const html = server.renderDocument(template, page, server.renderPage(page.path));
   const target = join(dist, page.file);
