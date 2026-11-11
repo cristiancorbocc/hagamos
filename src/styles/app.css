@@ -1335,3 +1335,9 @@ html:has(.toast--visible) {
   font-size: 0.875rem;
   color: var(--ink-muted);
 }
+
+.event-source {
+  font-size: 0.8125rem;
+  color: var(--ink-muted);
+  margin: var(--s2) 0 0;
+}

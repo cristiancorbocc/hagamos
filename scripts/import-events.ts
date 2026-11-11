@@ -1,41 +1,131 @@
-// Importación semanal de la agenda oficial (Turismo BA) → content/events.json.
+// Importación semanal de la agenda → content/events.json.
+// Recorre SOLO las fuentes habilitadas en src/events/sources.ts (licencia abierta o permiso escrito).
 // Uso: `npm run import:agenda` (Node ejecuta TypeScript directamente). Lo corre GitHub Actions cada lunes.
-// Un solo pedido por ejecución, identificado, respetando el Crawl-delay de la fuente.
+// Un pedido por fuente, identificado, con 10 s entre fuentes. Si una fuente falla, las demás siguen.
 
 import { appendFileSync, existsSync, readFileSync, writeFileSync } from 'node:fs';
 import { dirname, join } from 'node:path';
+import { setTimeout as sleep } from 'node:timers/promises';
 import { fileURLToPath } from 'node:url';
-import { SOURCE_URL, importFromHtml, validateEvent, type AgendaEvent } from '../src/events/importer.ts';
+import { importComplejoTeatral } from '../src/events/complejoTeatral.ts';
+import {
+  importFromHtml,
+  inWindow,
+  mergeEvents,
+  todayInBuenosAires,
+  validateEvent,
+  type AgendaEvent,
+} from '../src/events/importer.ts';
+import { findJsonLdEvents, normalizeJsonLdEvent } from '../src/events/jsonld.ts';
+import { ENABLED_SOURCES, type SourceEntry } from '../src/events/sources.ts';
 
 const root = join(dirname(fileURLToPath(import.meta.url)), '..');
 const eventsFile = join(root, 'content', 'events.json');
 const reportFile = join(root, 'importer-report.json');
-const USER_AGENT = 'HAGAMOS-bot/1.0 (+https://hagamos.pages.dev; agenda semanal, 1 pedido por semana)';
+const USER_AGENT = 'HAGAMOS-bot/1.0 (+https://hagamos.pages.dev; agenda semanal, 1 pedido por fuente por semana)';
 
-async function main(): Promise<void> {
-  const response = await fetch(SOURCE_URL, {
+interface SourceReport {
+  id: string;
+  name: string;
+  ok: boolean;
+  stale: boolean;
+  total: number;
+  accepted: number;
+  inWindow: number;
+  rejected: number;
+  error?: string;
+}
+
+async function fetchHtml(url: string): Promise<string> {
+  const response = await fetch(url, {
     headers: { 'User-Agent': USER_AGENT, Accept: 'text/html' },
     signal: AbortSignal.timeout(30_000),
   });
-  if (!response.ok) throw new Error(`La fuente respondió ${response.status}`);
-  const html = await response.text();
+  if (!response.ok) throw new Error(`respondió ${response.status}`);
+  return response.text();
+}
 
+async function readSource(source: SourceEntry, now: Date): Promise<{ events: AgendaEvent[]; report: SourceReport }> {
+  const today = todayInBuenosAires(now);
+  const html = await fetchHtml(source.url);
+  const base = { id: source.id, name: source.name, ok: true };
+  if (source.reader === 'turismo-ba') {
+    const { events, report } = importFromHtml(html, [], now);
+    return {
+      events,
+      report: { ...base, stale: report.stale, total: report.totalInSource, accepted: report.accepted, inWindow: events.length, rejected: report.rejected.length },
+    };
+  }
+  if (source.reader === 'complejo-teatral') {
+    const { events, report } = importComplejoTeatral(html, now);
+    const current = events.filter((e) => inWindow(e, today));
+    return {
+      events: current,
+      report: { ...base, stale: false, total: report.totalInSource, accepted: report.accepted, inWindow: current.length, rejected: report.rejected.length },
+    };
+  }
+  const nodes = findJsonLdEvents(html);
+  const events: AgendaEvent[] = [];
+  let rejected = 0;
+  for (const node of nodes) {
+    const r = normalizeJsonLdEvent(
+      node,
+      { id: source.id, name: source.name, license: source.license, pageUrl: source.url, defaultCategory: source.defaultCategory },
+      today,
+    );
+    if ('event' in r && inWindow(r.event, today)) events.push(r.event);
+    else if ('rejected' in r) rejected += 1;
+  }
+  return {
+    events,
+    report: { ...base, stale: false, total: nodes.length, accepted: nodes.length - rejected, inWindow: events.length, rejected },
+  };
+}
+
+async function main(): Promise<void> {
+  const now = new Date();
+  const today = todayInBuenosAires(now);
   const existing: AgendaEvent[] = existsSync(eventsFile) ? JSON.parse(readFileSync(eventsFile, 'utf8')) : [];
-  const { events, report } = importFromHtml(html, existing);
+  const incoming: AgendaEvent[] = [];
+  const reports: SourceReport[] = [];
 
+  for (const [i, source] of ENABLED_SOURCES.entries()) {
+    if (i > 0) await sleep(10_000);
+    try {
+      const { events, report } = await readSource(source, now);
+      incoming.push(...events);
+      reports.push(report);
+    } catch (error) {
+      reports.push({
+        id: source.id,
+        name: source.name,
+        ok: false,
+        stale: false,
+        total: 0,
+        accepted: 0,
+        inWindow: 0,
+        rejected: 0,
+        error: error instanceof Error ? error.message : String(error),
+      });
+    }
+  }
+
+  const events = mergeEvents(existing, incoming, today);
   const invalid = events.flatMap((e) => validateEvent(e).map((err) => `${e.id}: ${err}`));
   if (invalid.length > 0) throw new Error(`Eventos inválidos, no se publica nada:\n${invalid.join('\n')}`);
 
   writeFileSync(eventsFile, `${JSON.stringify(events, null, 2)}\n`);
-  writeFileSync(reportFile, `${JSON.stringify(report, null, 2)}\n`);
+  writeFileSync(reportFile, `${JSON.stringify({ fetchedAt: today, total: events.length, sources: reports }, null, 2)}\n`);
 
   const lines = [
-    `## Agenda semanal (${report.fetchedAt})`,
-    `- Semana publicada por la fuente: ${report.sourceWeek ? `${report.sourceWeek.start} a ${report.sourceWeek.end}` : 'no se pudo leer'}`,
-    `- Fuente desactualizada: ${report.stale ? '**sí**' : 'no'}`,
-    `- Actividades en la fuente: ${report.totalInSource} · con fecha confiable: ${report.accepted} · dentro de 90 días: ${report.inWindow}`,
-    `- Publicadas en total (incluye semanas anteriores aún vigentes): ${events.length}`,
-    `- Descartadas por fecha ambigua u otros motivos: ${report.rejected.length}`,
+    `## Agenda semanal (${today}): ${events.length} actividades vigentes`,
+    '',
+    '| Fuente | Estado | En la fuente | Con fecha confiable | En los próximos 90 días | Descartadas |',
+    '| --- | --- | --- | --- | --- | --- |',
+    ...reports.map(
+      (r) =>
+        `| ${r.name} | ${r.ok ? (r.stale ? 'desactualizada' : 'ok') : `error: ${r.error}`} | ${r.total} | ${r.accepted} | ${r.inWindow} | ${r.rejected} |`,
+    ),
   ];
   console.log(lines.join('\n'));
   if (process.env.GITHUB_STEP_SUMMARY) appendFileSync(process.env.GITHUB_STEP_SUMMARY, `${lines.join('\n')}\n`);

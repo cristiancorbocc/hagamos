@@ -22,22 +22,25 @@ const FILTERS: Array<{ value: AgendaFilter; label: string }> = [
 export function AgendaPage({ events = AGENDA_EVENTS, now }: { events?: readonly AgendaEvent[]; now?: Date }) {
   const [filter, setFilter] = useState<AgendaFilter>('all');
   const [onlyFree, setOnlyFree] = useState(false);
+  const [category, setCategory] = useState<string>('all');
   const today = todayInBuenosAires(now ?? new Date());
-  const visible = filterEvents(events, filter, today, onlyFree);
+  const categories = [...new Set(events.map((e) => e.category))].sort((a, b) => a.localeCompare(b, 'es'));
+  const visible = filterEvents(events, filter, today, onlyFree).filter((e) => category === 'all' || e.category === category);
+  const sourceNames = [...new Set(events.map((e) => `${e.sourceName} (${e.sourceLicense})`))];
   const updated = lastUpdated(events);
 
   return (
     <div className="agenda">
       <PageHeading title="Agenda en Buenos Aires" />
       <p className="lead lead--small">
-        Actividades oficiales de la Ciudad para los próximos 90 días. Se actualiza sola cada lunes.
+        Teatro, música, cine, ferias y más en la Ciudad, para los próximos 90 días. Se actualiza sola cada lunes.
       </p>
 
       {events.length === 0 ? (
         <div className="empty-state">
           <p className="empty-title">Todavía no hay actividades vigentes para mostrar.</p>
           <p>
-            La fuente oficial todavía no publicó la agenda de esta semana. La revisamos
+            Las fuentes todavía no publicaron actividades vigentes. Las revisamos
             automáticamente cada lunes; mientras tanto, pueden buscar una idea.
           </p>
           <Link to="/ideas" className="btn btn--primary">
@@ -68,6 +71,22 @@ export function AgendaPage({ events = AGENDA_EVENTS, now }: { events?: readonly 
             </button>
           </div>
 
+          {categories.length > 1 && (
+            <div className="quick-audience" role="group" aria-label="Tipo de actividad">
+              {['all', ...categories].map((c) => (
+                <button
+                  key={c}
+                  type="button"
+                  className="btn btn--chip"
+                  aria-pressed={category === c}
+                  onClick={() => setCategory(c)}
+                >
+                  {c === 'all' ? 'Todo tipo' : c}
+                </button>
+              ))}
+            </div>
+          )}
+
           <p className="results-summary" role="status">
             {visible.length === 1 ? '1 actividad' : `${visible.length} actividades`}
           </p>
@@ -96,7 +115,13 @@ export function AgendaPage({ events = AGENDA_EVENTS, now }: { events?: readonly 
                       <p className="event-where">{[e.venue, e.address, e.barrio].filter(Boolean).join(' · ')}</p>
                     )}
                     {e.description && <p className="card-hook">{e.description}</p>}
+                    <p className="event-source">Fuente: {e.sourceName}</p>
                     <div className="card-actions">
+                      {e.ticketUrl && (
+                        <a className="btn btn--primary" href={e.ticketUrl} target="_blank" rel="noopener noreferrer">
+                          Entradas<span className="visually-hidden">: {e.title} (se abre en otra pestaña)</span>
+                        </a>
+                      )}
                       <a className="btn btn--secondary" href={mapsUrl(e)} target="_blank" rel="noopener noreferrer">
                         Cómo llegar<span className="visually-hidden">: {e.title} (se abre en otra pestaña)</span>
                       </a>
@@ -113,9 +138,16 @@ export function AgendaPage({ events = AGENDA_EVENTS, now }: { events?: readonly 
       )}
 
       <p className="agenda-source">
-        Fuente: <a href={SOURCE_URL}>{SOURCE_NAME}</a>, licencia {SOURCE_LICENSE}.
-        {updated ? ` Actualizado el ${formatDay(updated)}.` : ''} Confirmen días, horarios y precios en
-        la fuente antes de ir.
+        Fuentes:{' '}
+        {sourceNames.length > 0 ? (
+          sourceNames.join('; ')
+        ) : (
+          <>
+            <a href={SOURCE_URL}>{SOURCE_NAME}</a> ({SOURCE_LICENSE})
+          </>
+        )}
+        .{updated ? ` Actualizado el ${formatDay(updated)}.` : ''} Confirmen días, horarios y precios en la
+        fuente antes de ir.
       </p>
     </div>
   );
