@@ -20,6 +20,7 @@ const STYLES = [
 ] as const;
 const STATUSES = ['draft', 'reviewed', 'approved'] as const;
 const VARIANT_KEYS = ['rain', 'lowEnergy', 'home', 'outdoors'] as const;
+const AUDIENCES = ['couple', 'friends', 'group'] as const;
 
 const ALLOWED_KEYS = new Set([
   'id',
@@ -73,7 +74,14 @@ export function validateMission(input: unknown): string[] {
   if (!isNonEmptyString(m.id) || !ID_PATTERN.test(m.id)) errors.push('id debe ser kebab-case');
   if (!isInt(m.version) || m.version < 1) errors.push('version debe ser entero >= 1');
   if (m.locale !== 'es-AR') errors.push('locale debe ser es-AR');
-  if (m.audience !== 'couple') errors.push('audience debe ser couple');
+  if (m.audience !== 'couple') {
+    if (!Array.isArray(m.audience) || m.audience.length === 0)
+      errors.push('audience debe ser "couple" o una lista de públicos');
+    else {
+      if (!m.audience.every((a) => oneOf(AUDIENCES, a))) errors.push('audience contiene valor inválido');
+      if (new Set(m.audience).size !== m.audience.length) errors.push('audience tiene repetidos');
+    }
+  }
   if (!isNonEmptyString(m.title)) errors.push('title requerido');
   else if (m.title.length > 80) errors.push('title demasiado largo (>80)');
   if (!isNonEmptyString(m.hook)) errors.push('hook requerido');

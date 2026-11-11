@@ -14,6 +14,8 @@ export type Style =
   | 'exploration'
   | 'calm';
 export type EditorialStatus = 'draft' | 'reviewed' | 'approved';
+/** Quiénes van. 'couple' = pareja; 'friends' = amigos (2 a 4); 'group' = grupo (5 o más). */
+export type Audience = 'couple' | 'friends' | 'group';
 
 export interface MissionVariants {
   rain?: string;
@@ -26,7 +28,8 @@ export interface Mission {
   id: string;
   version: number;
   locale: 'es-AR';
-  audience: 'couple';
+  /** Legado v1.4: 'couple'. Desde el rumbo CABA: lista de públicos para los que funciona. */
+  audience: 'couple' | Audience[];
   title: string;
   hook: string;
   steps: [string, string, string, ...string[]];
@@ -52,6 +55,7 @@ export interface Mission {
 }
 
 export interface Preferences {
+  audience: Audience;
   duration: DurationBand | 'any';
   /** Límite elegido: free_required | low_optional_cost | flexible. */
   budget: BudgetBand;

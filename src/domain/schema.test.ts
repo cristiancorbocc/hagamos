@@ -84,3 +84,19 @@ describe('validateCatalog', () => {
     expect(r.errors.length).toBeGreaterThan(0);
   });
 });
+
+describe('audience', () => {
+  it('acepta "couple" (legado) y listas válidas', () => {
+    expect(validateMission(makeMission({ audience: 'couple' }))).toEqual([]);
+    expect(validateMission(makeMission({ audience: ['couple', 'friends', 'group'] }))).toEqual([]);
+  });
+
+  it.each([
+    ['lista vacía', []],
+    ['valor inválido', ['familia']],
+    ['repetidos', ['friends', 'friends']],
+    ['texto distinto de couple', 'friends'],
+  ])('rechaza: %s', (_l, audience) => {
+    expect(validateMission({ ...makeMission(), audience }).length).toBeGreaterThan(0);
+  });
+});

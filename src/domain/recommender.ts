@@ -3,6 +3,7 @@
 
 import { fnv1a } from './hash';
 import type {
+  Audience,
   BudgetBand,
   DurationBand,
   Mission,
@@ -24,6 +25,7 @@ export const DURATION_TOLERANCE: Record<DurationBand, { min: number; max: number
 
 /** Defaults neutros para “Sorpréndannos”. Nunca incluye gasto obligatorio. */
 export const SURPRISE_PREFERENCES: SelectorPreferences = {
+  audience: 'couple',
   duration: 'any',
   budget: 'low_optional_cost',
   setting: 'either',
@@ -46,6 +48,12 @@ const BUDGET_RANK: Record<BudgetBand, number> = {
   low_optional_cost: 1,
   flexible: 2,
 };
+
+/** Públicos de una idea: 'couple' (legado) → ['couple']; lista → lista; otro valor → ninguno. */
+export function audiencesOf(m: Pick<Mission, 'audience'>): Audience[] {
+  if (m.audience === 'couple') return ['couple'];
+  return Array.isArray(m.audience) ? m.audience : [];
+}
 
 export function isPublished(m: Mission): boolean {
   return m.published && m.editorialStatus === 'approved';
@@ -107,12 +115,12 @@ function environmentScore(m: Mission, environment: Preferences['environment']): 
 /** Reglas duras salvo la exclusión de IDs vistos (que se aplica después). */
 export function passesHardRules(
   m: Mission,
-  prefs: Pick<Preferences, 'duration' | 'budget' | 'setting'>,
+  prefs: Pick<Preferences, 'audience' | 'duration' | 'budget' | 'setting'>,
   options: RecommendOptions = {},
 ): boolean {
   if (!options.allowUnpublished && !isPublished(m)) return false;
   if (m.locale !== 'es-AR') return false;
-  if (m.audience !== 'couple') return false;
+  if (!audiencesOf(m).includes(prefs.audience)) return false;
   if (!budgetAllowed(m, prefs.budget)) return false;
   if (settingMatch(m, prefs.setting) === null) return false;
   if (durationMatch(m, prefs.duration) === null) return false;

@@ -3,7 +3,7 @@ import type { Mission } from '../domain/types';
 import { Link } from '../router';
 import { DraftBadge, MissionMeta } from './MissionMeta';
 import { SaveToggle } from './SaveToggle';
-import { ShareButton } from './ShareButton';
+import { WhatsAppButton } from './WhatsAppButton';
 
 interface MissionCardProps {
   mission: Mission;
@@ -29,7 +29,7 @@ export function MissionCard({ mission, headingLevel = 2, actions = true }: Missi
             Ver esta idea<span className="visually-hidden">: {mission.title}</span>
           </Link>
           <SaveToggle mission={mission} />
-          <ShareButton mission={mission} />
+          <WhatsAppButton mission={mission} />
         </div>
       )}
     </article>

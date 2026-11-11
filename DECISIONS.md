@@ -66,3 +66,14 @@ Decisiones reversibles tomadas por Claude bajo el mandato de `00_CLAUDE_AUTONOMO
 7. Política de privacidad, términos y contacto revisados por profesional (los borradores de `policies/` no son publicables).
 8. Confirmar términos comerciales, límites y spend caps de Cloudflare/GitHub; dominio propio y su costo, si aplica.
 9. Aprobación explícita del deploy a producción, separada del preview.
+
+## Iteración 1: mejoras rápidas (2026-11-10, rama `feat/mejoras-rapidas`)
+
+- **Inicio de un toque** (pedido del CEO: onboarding más simple): la portada pregunta “¿Con quién salen?” con 3 botones (En pareja / Con amigos / En grupo) que muestran ideas al instante con los defaults neutros de “Sorpréndannos”. El botón “Sorpréndannos” desaparece porque esos botones hacen lo mismo.
+- **Selector en una sola pantalla** con chips: quiénes, tiempo y presupuesto visibles; energía, lugar y ambiente en “Más opciones” (plegado). Todo opcional. Se eliminó el flujo de 4 pasos.
+- **“¿Quiénes van?”** como regla dura del motor. Schema: `audience` acepta `"couple"` (legado) o una lista (`couple`, `friends`, `group`). Preferencias guardadas sin este campo se migran a pareja sin aviso.
+- **Contenido:** carta-007, 009 y 013 marcadas para pareja, amigos y grupo; carta-014 para pareja y amigos (texto neutralizado para más de dos personas). Siguen en draft. Los seeds del paquete quedan solo para pareja.
+- **WhatsApp:** botón `wa.me` con el mensaje “¿Hacemos esto? …” (solo título, gancho y enlace). En las tarjetas reemplaza a “Compartir”; en el detalle conviven.
+- **Modo oscuro automático** con tokens semánticos; el test de contraste ahora lee los colores reales de `app.css` en ambos modos.
+- **Pendiente de marca (CEO):** el lema “Un plan distinto, de a dos” ya no encaja con amigos y grupos; la portada usa “¿Qué hacemos hoy?” hasta que se decida un lema nuevo.
+- Verificación: lint OK, typecheck OK, 206/206 tests, build OK (0 borradores en el bundle), revisión visual a 360 px en claro y oscuro.

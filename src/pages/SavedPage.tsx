@@ -19,7 +19,7 @@ const FEEDBACK_LABEL: Record<Feedback, string> = {
 };
 
 export function SavedPage() {
-  const { guest, catalog, markDone, backToLater, remove, setPhase, setStep } = useAppState();
+  const { guest, catalog, markDone, backToLater, remove, setPhase } = useAppState();
   const [active, setActive] = useState<ItemStatus>('saved');
   const tabRefs = useRef<Array<HTMLButtonElement | null>>([]);
 
@@ -89,7 +89,6 @@ export function SavedPage() {
               className="btn btn--primary"
               onClick={() => {
                 setPhase('selector');
-                setStep(0);
               }}
             >
               ¿Qué hacemos hoy?

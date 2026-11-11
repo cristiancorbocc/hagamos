@@ -1,6 +1,10 @@
-// Contraste WCAG 2.x calculado para las combinaciones de tokens que usa la UI (05 §5).
+// Contraste WCAG 2.x calculado sobre los colores REALES de app.css, en modo claro y oscuro (05 §5).
 import { describe, expect, it } from 'vitest';
 import tokens from '../../brand/tokens.json';
+import { readFileSync } from 'node:fs';
+
+// Ruta relativa a la raíz del proyecto (Vitest corre desde ahí).
+const css = readFileSync('src/styles/app.css', 'utf8');
 
 function luminance(hex: string): number {
   const n = hex.replace('#', '');
@@ -18,41 +22,69 @@ export function contrast(a: string, b: string): number {
   return (hi + 0.05) / (lo + 0.05);
 }
 
-const c = tokens.color;
-const WHITE = '#FFFFFF';
-// Tokens agregados en app.css (no están en tokens.json).
-const FOREST_TINT = '#E4ECE6';
-const BORDER_STRONG = '#8A8578';
+/** Lee `--nombre: #hex;` de un bloque de CSS. */
+function readVars(block: string): Record<string, string> {
+  const vars: Record<string, string> = {};
+  for (const m of block.matchAll(/--([a-z-]+):\s*(#[0-9a-fA-F]{6})\s*;/g)) vars[m[1]!] = m[2]!;
+  return vars;
+}
 
-// [descripción, texto/primer plano, fondo, mínimo]
-const PAIRS: Array<[string, string, string, number]> = [
-  ['texto sobre papel', c.ink, c.paper, 4.5],
-  ['texto sobre superficie', c.ink, c.surface, 4.5],
-  ['texto secundario sobre papel', c.inkMuted, c.paper, 4.5],
-  ['texto secundario sobre superficie', c.inkMuted, c.surface, 4.5],
-  ['blanco sobre botón primario', WHITE, c.forest, 4.5],
-  ['blanco sobre primario presionado', WHITE, c.forestPressed, 4.5],
-  ['link/forest sobre papel', c.forest, c.paper, 4.5],
-  ['forest sobre superficie (botón secundario)', c.forest, c.surface, 4.5],
-  ['forest sobre tinte seleccionado', c.forest, FOREST_TINT, 4.5],
-  ['texto sobre tinte seleccionado', c.ink, FOREST_TINT, 4.5],
-  ['blanco sobre error (botón destructivo)', WHITE, c.error, 4.5],
-  ['error sobre superficie', c.error, c.surface, 4.5],
-  ['success sobre superficie', c.success, c.surface, 4.5],
-  ['texto sobre mostaza (badge/banner)', c.ink, c.mustard, 4.5],
-  ['blanco sobre tinta (toast)', WHITE, c.ink, 4.5],
+const darkStart = css.indexOf('@media (prefers-color-scheme: dark)');
+const lightBlock = css.slice(css.indexOf(':root {'), css.indexOf('}', css.indexOf(':root {')));
+const darkBlock = css.slice(darkStart, css.indexOf('}', css.indexOf(':root {', darkStart)));
+const LIGHT = readVars(lightBlock);
+const DARK = { ...LIGHT, ...readVars(darkBlock) };
+const WHITE = '#ffffff';
+
+type Pair = [string, (t: Record<string, string>) => string, (t: Record<string, string>) => string, number];
+
+// [descripción, primer plano, fondo, mínimo]
+const PAIRS: Pair[] = [
+  ['texto sobre papel', (t) => t.ink!, (t) => t.paper!, 4.5],
+  ['texto sobre superficie', (t) => t.ink!, (t) => t.surface!, 4.5],
+  ['texto secundario sobre papel', (t) => t['ink-muted']!, (t) => t.paper!, 4.5],
+  ['texto secundario sobre superficie', (t) => t['ink-muted']!, (t) => t.surface!, 4.5],
+  ['blanco sobre botón primario', () => WHITE, (t) => t.forest!, 4.5],
+  ['blanco sobre primario presionado', () => WHITE, (t) => t['forest-pressed']!, 4.5],
+  ['acento (links) sobre papel', (t) => t.accent!, (t) => t.paper!, 4.5],
+  ['acento sobre superficie (botón secundario)', (t) => t.accent!, (t) => t.surface!, 4.5],
+  ['acento sobre tinte seleccionado', (t) => t.accent!, (t) => t['forest-tint']!, 4.5],
+  ['acento fuerte sobre tinte (números de pasos)', (t) => t['accent-strong']!, (t) => t['forest-tint']!, 4.5],
+  ['texto sobre tinte seleccionado', (t) => t.ink!, (t) => t['forest-tint']!, 4.5],
+  ['blanco sobre botón destructivo', () => WHITE, (t) => t.error!, 4.5],
+  ['error sobre superficie', (t) => t['error-text']!, (t) => t.surface!, 4.5],
+  ['error sobre tinte de peligro', (t) => t['error-text']!, (t) => t['danger-tint']!, 4.5],
+  ['éxito sobre superficie', (t) => t.success!, (t) => t.surface!, 4.5],
+  ['texto sobre mostaza (badge/banner)', (t) => t['on-mustard']!, (t) => t.mustard!, 4.5],
+  ['blanco sobre aviso (toast)', () => WHITE, (t) => t['toast-bg']!, 4.5],
   // No-texto (WCAG 1.4.11): bordes de controles y foco ≥ 3:1.
-  ['borde de opción sobre superficie', BORDER_STRONG, c.surface, 3],
-  ['anillo de foco sobre papel', c.forest, c.paper, 3],
-  ['indicador radio sobre superficie', c.inkMuted, c.surface, 3],
+  ['borde de opción sobre superficie', (t) => t['border-strong']!, (t) => t.surface!, 3],
+  ['anillo de foco sobre papel', (t) => t.accent!, (t) => t.paper!, 3],
+  ['indicador sobre superficie', (t) => t['ink-muted']!, (t) => t.surface!, 3],
 ];
 
-describe('contraste de tokens', () => {
-  it.each(PAIRS)('%s ≥ requerido', (_label, fg, bg, min) => {
-    expect(contrast(fg, bg)).toBeGreaterThanOrEqual(min);
+describe('tokens leídos de app.css', () => {
+  it('modo claro coincide con brand/tokens.json', () => {
+    expect(LIGHT.paper?.toLowerCase()).toBe(tokens.color.paper.toLowerCase());
+    expect(LIGHT.ink?.toLowerCase()).toBe(tokens.color.ink.toLowerCase());
+    expect(LIGHT.forest?.toLowerCase()).toBe(tokens.color.forest.toLowerCase());
   });
 
-  it('coral NO se usa para texto pequeño sobre papel (documentado en 02_MARCA)', () => {
-    expect(contrast(c.coral, c.paper)).toBeLessThan(4.5);
+  it('modo oscuro redefine los colores base', () => {
+    expect(DARK.paper).not.toBe(LIGHT.paper);
+    expect(DARK.ink).not.toBe(LIGHT.ink);
   });
+});
+
+describe.each([
+  ['claro', LIGHT],
+  ['oscuro', DARK],
+])('contraste en modo %s', (_mode, theme) => {
+  it.each(PAIRS)('%s', (_label, fg, bg, min) => {
+    expect(contrast(fg(theme), bg(theme))).toBeGreaterThanOrEqual(min);
+  });
+});
+
+it('coral NO se usa para texto pequeño sobre papel (documentado en 02_MARCA)', () => {
+  expect(contrast(tokens.color.coral, tokens.color.paper)).toBeLessThan(4.5);
 });

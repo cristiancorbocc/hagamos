@@ -7,6 +7,7 @@ import type { Mission } from '../domain/types';
 import { GUEST_STORAGE_KEY } from '../storage/guestStorage';
 import { makeMission, memoryStore } from './fixtures';
 
+
 const CATALOG: Mission[] = [
   makeMission({ id: 'casa-juego', title: 'Juego en casa', styles: ['play'], estimatedMinutes: 40 }),
   makeMission({ id: 'casa-arte', title: 'Arte en casa', styles: ['creative'], estimatedMinutes: 30 }),
@@ -32,6 +33,13 @@ const CATALOG: Mission[] = [
     estimatedMinutes: 90,
     durationBand: ['medium'],
   }),
+  makeMission({
+    id: 'torneo',
+    title: 'Torneo con amigos',
+    audience: ['friends', 'group'],
+    styles: ['play'],
+    estimatedMinutes: 60,
+  }),
 ];
 
 function setup(options: { local?: ReturnType<typeof memoryStore> | null; catalog?: Mission[]; path?: string } = {}) {
@@ -46,40 +54,66 @@ function setup(options: { local?: ReturnType<typeof memoryStore> | null; catalog
 }
 
 const heading = () => screen.getByRole('heading', { level: 1 });
+const cardTitles = () => screen.getAllByRole('article').map((a) => within(a).getByRole('heading').textContent);
 
 afterEach(() => {
   vi.unstubAllGlobals();
 });
 
+describe('inicio de un toque', () => {
+  it('“En pareja” muestra ideas al instante, sin pasos', async () => {
+    const { user } = setup();
+    expect(heading()).toHaveTextContent('¿Qué hacemos hoy?');
+    const who = screen.getByRole('group', { name: '¿Con quién salen?' });
+    await user.click(within(who).getByRole('button', { name: /En pareja/ }));
+    expect(heading()).toHaveTextContent('Tres ideas para ustedes.');
+    // Defaults neutros: nunca gasto obligatorio, nunca ideas solo para grupos.
+    expect(screen.queryByText('Café con charla')).not.toBeInTheDocument();
+    expect(screen.queryByText('Torneo con amigos')).not.toBeInTheDocument();
+  });
+
+  it('“Con amigos” muestra solo ideas que funcionan para amigos', async () => {
+    const { user } = setup();
+    await user.click(screen.getByRole('button', { name: /Con amigos/ }));
+    expect(cardTitles()).toEqual(['Torneo con amigos']);
+  });
+
+  it('en resultados se cambia quiénes van con un toque', async () => {
+    const { user } = setup();
+    await user.click(screen.getByRole('button', { name: /En pareja/ }));
+    const quick = screen.getByRole('group', { name: 'Cambiar quiénes van' });
+    expect(within(quick).getByRole('button', { name: 'En pareja' })).toHaveAttribute('aria-pressed', 'true');
+    await user.click(within(quick).getByRole('button', { name: 'En grupo' }));
+    expect(cardTitles()).toEqual(['Torneo con amigos']);
+    expect(within(quick).getByRole('button', { name: 'En grupo' })).toHaveAttribute('aria-pressed', 'true');
+  });
+});
+
 describe('flujo invitado completo', () => {
-  it('home → selector → resultados → detalle → guardar → guardadas → hecha', async () => {
+  it('selector de una pantalla → resultados → detalle → guardar → guardadas → hecha', async () => {
     const { user, local } = setup();
 
-    expect(heading()).toHaveTextContent('Un plan distinto, de a dos.');
-    await user.click(screen.getByRole('link', { name: '¿Qué hacemos hoy?' }));
-
+    await user.click(screen.getByRole('link', { name: 'Prefiero elegir tiempo y presupuesto' }));
     expect(heading()).toHaveTextContent('¿Qué hacemos hoy?');
-    expect(screen.getByText('Paso 1 de 4')).toBeInTheDocument();
-    await user.click(screen.getByRole('radio', { name: /Un rato/ }));
-    await user.click(screen.getByRole('button', { name: 'Siguiente' }));
-
-    await user.click(screen.getByRole('radio', { name: /Sin gastar/ }));
-    await user.click(screen.getByRole('button', { name: 'Siguiente' }));
-    await user.click(screen.getByRole('button', { name: 'Siguiente' }));
-
-    expect(screen.getByText('Paso 4 de 4')).toBeInTheDocument();
-    await user.click(screen.getByRole('radio', { name: 'Nos quedamos en casa' }));
+    await user.click(screen.getByRole('radio', { name: /En pareja/ }));
+    await user.click(screen.getByRole('radio', { name: '30 a 60 min' }));
+    await user.click(screen.getByRole('radio', { name: 'Sin gastar' }));
+    await user.click(screen.getByText('Más opciones: energía y lugar'));
+    await user.click(screen.getByRole('radio', { name: 'En casa' }));
     await user.click(screen.getByRole('button', { name: 'Ver ideas' }));
 
     expect(heading()).toHaveTextContent('Tres ideas para ustedes.');
     const cards = screen.getAllByRole('article');
     expect(cards).toHaveLength(3);
-    // Respeta filtros duros: nada de salir ni de gasto obligatorio.
     expect(screen.queryByText('Paseo largo')).not.toBeInTheDocument();
     expect(screen.queryByText('Café con charla')).not.toBeInTheDocument();
 
     const first = cards[0]!;
     const title = within(first).getByRole('heading').textContent ?? '';
+    expect(within(first).getByRole('link', { name: /WhatsApp/ })).toHaveAttribute(
+      'href',
+      expect.stringContaining('https://wa.me/?text='),
+    );
     await user.click(within(first).getByRole('link', { name: /Ver esta idea/ }));
 
     expect(heading()).toHaveTextContent(title);
@@ -100,36 +134,34 @@ describe('flujo invitado completo', () => {
     expect(local!.getItem(GUEST_STORAGE_KEY)).toContain('"status":"done"');
   });
 
-  it('volver atrás conserva las respuestas', async () => {
+  it('“Ajustar filtros” conserva las respuestas', async () => {
     const { user } = setup({ path: '/ideas' });
-    await user.click(screen.getByRole('radio', { name: /Sin apuro/ }));
-    await user.click(screen.getByRole('button', { name: 'Siguiente' }));
-    await user.click(screen.getByRole('radio', { name: /Flexible/ }));
-    await user.click(screen.getByRole('button', { name: 'Atrás' }));
-    expect(screen.getByRole('radio', { name: /Sin apuro/ })).toBeChecked();
-    await user.click(screen.getByRole('button', { name: 'Siguiente' }));
-    expect(screen.getByRole('radio', { name: /Flexible/ })).toBeChecked();
+    await user.click(screen.getByRole('radio', { name: 'Más de 2 h' }));
+    await user.click(screen.getByRole('radio', { name: 'Flexible' }));
+    await user.click(screen.getByRole('button', { name: 'Ver ideas' }));
+    await user.click(screen.getByRole('button', { name: 'Ajustar filtros' }));
+    expect(screen.getByRole('radio', { name: 'Más de 2 h' })).toBeChecked();
+    expect(screen.getByRole('radio', { name: 'Flexible' })).toBeChecked();
   });
 
-  it('Sorpréndannos muestra ideas sin gasto obligatorio', async () => {
-    const { user } = setup();
-    await user.click(screen.getByRole('button', { name: 'Sorpréndannos' }));
-    expect(heading()).toHaveTextContent('Tres ideas para ustedes.');
-    expect(screen.queryByText('Café con charla')).not.toBeInTheDocument();
+  it('sin tocar nada igual muestra ideas', async () => {
+    const { user } = setup({ path: '/ideas' });
+    await user.click(screen.getByRole('button', { name: 'Ver ideas' }));
+    expect(screen.getAllByRole('article').length).toBeGreaterThan(0);
   });
 
   it('Otra tanda no repite y al agotarse ofrece verlas de nuevo', async () => {
     const { user } = setup({ path: '/ideas' });
-    for (let i = 0; i < 3; i += 1) await user.click(screen.getByRole('button', { name: 'Siguiente' }));
-    await user.click(screen.getByRole('radio', { name: 'Nos quedamos en casa' }));
+    await user.click(screen.getByText('Más opciones: energía y lugar'));
+    await user.click(screen.getByRole('radio', { name: 'En casa' }));
     await user.click(screen.getByRole('button', { name: 'Ver ideas' }));
 
-    const firstBatch = screen.getAllByRole('article').map((a) => within(a).getByRole('heading').textContent);
+    const firstBatch = cardTitles();
     expect(firstBatch).toHaveLength(3);
 
     await user.click(screen.getByRole('button', { name: 'Otra tanda' }));
-    const second = screen.getAllByRole('article').map((a) => within(a).getByRole('heading').textContent);
-    expect(second).toHaveLength(1); // 4 ideas de casa en total
+    const second = cardTitles();
+    expect(second).toHaveLength(1); // 4 ideas de casa para pareja en total
     expect(firstBatch).not.toContain(second[0]);
     expect(heading()).toHaveTextContent('Encontramos 1 idea con estos filtros');
 
@@ -141,11 +173,9 @@ describe('flujo invitado completo', () => {
 
   it('informa cuando relaja filtros secundarios', async () => {
     const { user } = setup({ path: '/ideas' });
-    await user.click(screen.getByRole('button', { name: 'Siguiente' }));
-    await user.click(screen.getByRole('button', { name: 'Siguiente' }));
+    await user.click(screen.getByText('Más opciones: energía y lugar'));
     await user.click(screen.getByRole('radio', { name: 'Con movimiento' }));
-    await user.click(screen.getByRole('button', { name: 'Siguiente' }));
-    await user.click(screen.getByRole('radio', { name: 'Nos quedamos en casa' }));
+    await user.click(screen.getByRole('radio', { name: 'En casa' }));
     await user.click(screen.getByRole('button', { name: 'Ver ideas' }));
     expect(screen.getByText(/no tuvimos en cuenta energía/)).toBeInTheDocument();
   });
@@ -154,7 +184,7 @@ describe('flujo invitado completo', () => {
 describe('estados y degradación', () => {
   it('sin catálogo publicado lo dice con honestidad', async () => {
     const { user } = setup({ catalog: [] });
-    await user.click(screen.getByRole('button', { name: 'Sorpréndannos' }));
+    await user.click(screen.getByRole('button', { name: /En pareja/ }));
     expect(heading()).toHaveTextContent('Todavía no hay ideas publicadas');
     expect(screen.getByText(/revisión editorial/)).toBeInTheDocument();
   });

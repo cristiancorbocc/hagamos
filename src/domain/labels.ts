@@ -1,6 +1,18 @@
 // Textos es-AR separados de la lógica (11 §6). Nunca la palabra “gratis”.
 
-import type { Energy, Environment, Mission, RelaxedDimension, Setting, Style } from './types';
+import type { Audience, Energy, Environment, Mission, RelaxedDimension, Setting, Style } from './types';
+
+export const AUDIENCE_LABEL: Record<Audience, string> = {
+  couple: 'En pareja',
+  friends: 'Con amigos',
+  group: 'En grupo',
+};
+
+export const AUDIENCE_HINT: Record<Audience, string> = {
+  couple: 'Dos personas',
+  friends: 'De 2 a 4',
+  group: '5 o más',
+};
 
 export const SETTING_LABEL: Record<Setting, string> = {
   home: 'En casa',

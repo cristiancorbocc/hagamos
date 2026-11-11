@@ -28,6 +28,12 @@ export function shareText(data: ShareData): string {
   return `${data.text}\n${data.url}`;
 }
 
+/** Enlace a WhatsApp con el mensaje armado. Solo la idea pública; WhatsApp elige el destinatario. */
+export function whatsappUrl(data: ShareData): string {
+  const message = `¿Hacemos esto? ${data.text}\n${data.url}`;
+  return `https://wa.me/?text=${encodeURIComponent(message)}`;
+}
+
 interface ShareCapableNavigator {
   share?: (data: ShareData) => Promise<void>;
   canShare?: (data: ShareData) => boolean;

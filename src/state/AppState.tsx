@@ -59,8 +59,6 @@ export interface AppStateValue {
   session: SessionData;
   phase: SelectorPhase;
   setPhase: (phase: SelectorPhase) => void;
-  step: number;
-  setStep: (step: number) => void;
   draftPrefs: SelectorPreferences;
   setDraftPrefs: (prefs: SelectorPreferences) => void;
   runRecommendation: (prefs: SelectorPreferences) => void;
@@ -121,7 +119,6 @@ export function AppStateProvider({
   const [recoveredNotice, setRecoveredNotice] = useState(initial.loaded.status === 'recovered');
   const [session, setSession] = useState<SessionData>(initial.sess);
   const [phase, setPhase] = useState<SelectorPhase>(initial.sess.result ? 'results' : 'selector');
-  const [step, setStep] = useState(0);
   const [draftPrefs, setDraftPrefs] = useState<SelectorPreferences>(
     initial.sess.result?.prefs ?? initial.loaded.data.lastPreferences ?? DEFAULT_PREFERENCES,
   );
@@ -265,7 +262,6 @@ export function AppStateProvider({
     const fresh = newSession();
     setSession(fresh);
     setPhase('selector');
-    setStep(0);
     setDraftPrefs(DEFAULT_PREFERENCES);
     setRecoveredNotice(false);
     announce(
@@ -286,8 +282,6 @@ export function AppStateProvider({
       session,
       phase,
       setPhase,
-      step,
-      setStep,
       draftPrefs,
       setDraftPrefs,
       runRecommendation,
@@ -311,7 +305,6 @@ export function AppStateProvider({
       recoveredNotice,
       session,
       phase,
-      step,
       draftPrefs,
       runRecommendation,
       seeAgain,
