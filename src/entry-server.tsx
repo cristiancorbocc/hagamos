@@ -1,0 +1,20 @@
+// Entrada de pre-render (build): genera el HTML de cada página pública para buscadores
+// y asistentes de IA que no ejecutan JavaScript. La usa scripts/prerender.mjs.
+
+import { renderToString } from 'react-dom/server';
+import { App } from './App';
+import { AVAILABLE_MISSIONS } from './content/catalog';
+import { headersFile, llmsTxt, renderDocument, robotsTxt, seoPages, sitemapXml } from './seo/meta';
+
+/** Almacenamiento vacío que no guarda nada: el HTML pre-renderizado nunca tiene datos ni avisos de un visitante. */
+const emptyStore = () => ({
+  getItem: () => null,
+  setItem: () => undefined,
+  removeItem: () => undefined,
+});
+
+export function renderPage(path: string): string {
+  return renderToString(<App initialPath={path} localStore={emptyStore()} sessionStore={emptyStore()} />);
+}
+
+export { AVAILABLE_MISSIONS, headersFile, llmsTxt, renderDocument, robotsTxt, seoPages, sitemapXml };

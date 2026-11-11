@@ -1,0 +1,153 @@
+import { describe, expect, it } from 'vitest';
+import { INDEXING_ENABLED, SITE_URL } from '../config/site';
+import { ALL_MISSIONS } from '../content/catalog';
+import { renderPage } from '../entry-server';
+import { makeMission } from '../test/fixtures';
+import { FAQ } from './faq';
+import {
+  faqLd,
+  headersFile,
+  headTags,
+  howToLd,
+  llmsTxt,
+  renderDocument,
+  robotsTxt,
+  seoPages,
+  sitemapXml,
+} from './meta';
+
+const mission = makeMission({
+  id: 'idea-x',
+  title: 'Idea "con" <comillas>',
+  hook: 'Un gancho.',
+  steps: ['Uno.', 'Dos.', 'Tres.'],
+  estimatedMinutes: 45,
+  prepMinutes: 5,
+  materialsOptional: ['Papel'],
+});
+const TEMPLATE =
+  '<!doctype html><html lang="es-AR"><head><meta name="robots" content="noindex" /><meta name="description" content="x" /><title>Viejo</title></head><body><div id="root"></div></body></html>';
+
+describe('interruptor de indexación', () => {
+  it('está apagado hasta aprobar el nombre (decisión del CEO)', () => {
+    expect(INDEXING_ENABLED).toBe(false);
+  });
+
+  it('apagado: noindex, robots bloquea todo, X-Robots-Tag presente', () => {
+    expect(headTags(seoPages([])[0]!, false)).toContain('content="noindex, nofollow"');
+    expect(robotsTxt(false)).toContain('Disallow: /');
+    expect(robotsTxt(false)).not.toContain('Sitemap');
+    expect(headersFile(false)).toContain('X-Robots-Tag: noindex, nofollow');
+  });
+
+  it('encendido: index, sitemap en robots, sin X-Robots-Tag, /guardadas excluida', () => {
+    expect(headTags(seoPages([])[0]!, true)).toContain('content="index, follow');
+    expect(robotsTxt(true)).toContain('Allow: /');
+    expect(robotsTxt(true)).toContain('Disallow: /guardadas');
+    expect(robotsTxt(true)).toContain(`Sitemap: ${SITE_URL}/sitemap.xml`);
+    expect(headersFile(true)).not.toContain('X-Robots-Tag');
+  });
+
+  it('las cabeceras de seguridad están siempre', () => {
+    for (const indexing of [true, false]) {
+      expect(headersFile(indexing)).toContain("Content-Security-Policy: default-src 'self'");
+    }
+  });
+});
+
+describe('páginas y metadatos', () => {
+  const pages = seoPages([mission]);
+
+  it('genera inicio, buscador, cómo funciona y una página por idea', () => {
+    expect(pages.map((p) => [p.path, p.file])).toEqual([
+      ['/', 'index.html'],
+      ['/ideas', 'ideas.html'],
+      ['/como-funciona', 'como-funciona.html'],
+      ['/idea/idea-x', 'idea/idea-x.html'],
+    ]);
+  });
+
+  it('descripciones de 160 caracteres o menos', () => {
+    for (const p of seoPages(ALL_MISSIONS)) expect(p.description.length).toBeLessThanOrEqual(160);
+  });
+
+  it('títulos únicos', () => {
+    const titles = seoPages(ALL_MISSIONS).map((p) => p.title);
+    expect(new Set(titles).size).toBe(titles.length);
+  });
+
+  it('head con canonical, Open Graph y escape de comillas', () => {
+    const head = headTags(pages[3]!, false);
+    expect(head).toContain(`<link rel="canonical" href="${SITE_URL}/idea/idea-x" />`);
+    expect(head).toContain('og:type" content="article"');
+    expect(head).toContain('Idea &quot;con&quot; &lt;comillas&gt;');
+    expect(head).not.toContain('<comillas>');
+  });
+
+  it('JSON-LD no puede cerrar el <script>', () => {
+    const evil = seoPages([makeMission({ id: 'malo', title: '</script><script>alert(1)</script>' })]);
+    expect(headTags(evil[3]!, false)).not.toMatch(/<\/script><script>alert/);
+  });
+});
+
+describe('datos estructurados', () => {
+  it('HowTo con pasos, tiempo total y preparación', () => {
+    const ld = howToLd(mission);
+    expect(ld['@type']).toBe('HowTo');
+    expect(ld.totalTime).toBe('PT45M');
+    expect(ld.prepTime).toBe('PT5M');
+    expect(ld.step).toEqual([
+      { '@type': 'HowToStep', position: 1, text: 'Uno.' },
+      { '@type': 'HowToStep', position: 2, text: 'Dos.' },
+      { '@type': 'HowToStep', position: 3, text: 'Tres.' },
+    ]);
+  });
+
+  it('FAQPage idéntico a las preguntas visibles', () => {
+    const ld = faqLd() as { mainEntity: Array<{ name: string; acceptedAnswer: { text: string } }> };
+    expect(ld.mainEntity.map((q) => [q.name, q.acceptedAnswer.text])).toEqual(
+      FAQ.map((f) => [f.question, f.answer]),
+    );
+  });
+});
+
+describe('archivos para buscadores', () => {
+  it('sitemap con todas las páginas listadas', () => {
+    const xml = sitemapXml(seoPages([mission]), '2026-11-10');
+    expect(xml).toContain(`<loc>${SITE_URL}/idea/idea-x</loc>`);
+    expect(xml.match(/<url>/g)).toHaveLength(4);
+  });
+
+  it('llms.txt enumera las ideas con enlace', () => {
+    const txt = llmsTxt([mission]);
+    expect(txt.startsWith('# HAGAMOS')).toBe(true);
+    expect(txt).toContain(`(${SITE_URL}/idea/idea-x): Un gancho.`);
+  });
+});
+
+describe('pre-render (HTML visible sin JavaScript)', () => {
+  it('la página de una idea incluye título, pasos y cero datos de visitantes', () => {
+    const m = ALL_MISSIONS[0]!;
+    const body = renderPage(`/idea/${m.id}`);
+    expect(body).toContain(m.title.replace(/"/g, '&quot;'));
+    expect(body).toContain('Paso a paso');
+    expect(body).not.toContain('no nos deja guardar');
+    expect(body).not.toContain('aria-pressed="true"');
+    expect(body).toContain('https://wa.me/?text=');
+    expect(decodeURIComponent(body)).toContain(`${SITE_URL}/idea/${m.id}`);
+  });
+
+  it('cómo funciona incluye las preguntas frecuentes', () => {
+    const body = renderPage('/como-funciona');
+    for (const f of FAQ) expect(body).toContain(f.question);
+  });
+
+  it('el documento final reemplaza head y llena #root', () => {
+    const page = seoPages([mission])[0]!;
+    const html = renderDocument(TEMPLATE, page, '<main>hola</main>', false);
+    expect(html).toContain('<div id="root"><main>hola</main></div>');
+    expect(html).not.toContain('<title>Viejo</title>');
+    expect(html.match(/<meta name="robots"/g)).toHaveLength(1);
+    expect(html.match(/<meta name="description"/g)).toHaveLength(1);
+  });
+});

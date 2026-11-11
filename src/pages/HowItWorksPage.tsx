@@ -1,6 +1,7 @@
 import { ClearData } from '../components/ClearData';
 import { PageHeading } from '../components/PageHeading';
 import { Link } from '../router';
+import { FAQ } from '../seo/faq';
 import { useAppState } from '../state/AppState';
 
 export function HowItWorksPage() {
@@ -9,8 +10,8 @@ export function HowItWorksPage() {
     <div className="prose">
       <PageHeading title="Cómo funciona" />
       <p className="lead">
-        HAGAMOS les propone hasta tres ideas para hacer de a dos, según el tiempo, el presupuesto,
-        la energía y si se quedan o salen. No hace falta registrarse.
+        HAGAMOS les propone hasta tres ideas para hacer en pareja, con amigos o en grupo, según el
+        tiempo, el presupuesto, la energía y si se quedan o salen. No hace falta registrarse.
       </p>
 
       <h2>Cómo elegimos las ideas</h2>
@@ -38,7 +39,7 @@ export function HowItWorksPage() {
         <li>
           En este navegador (almacenamiento local): las ideas que guardan o marcan como hechas, la
           fecha en que lo hicieron, su respuesta opcional sobre cómo les fue y sus últimas
-          respuestas a las cuatro preguntas.
+          respuestas a los filtros.
         </li>
         <li>
           Mientras la pestaña esté abierta: qué ideas ya vieron, para no repetirlas.
@@ -52,6 +53,16 @@ export function HowItWorksPage() {
           lista.
         </li>
       </ul>
+
+      <h2>Preguntas frecuentes</h2>
+      <dl className="faq">
+        {FAQ.map((f) => (
+          <div key={f.question} className="faq-item">
+            <dt>{f.question}</dt>
+            <dd>{f.answer}</dd>
+          </div>
+        ))}
+      </dl>
 
       <h2>Nombre y estado del proyecto</h2>
       <p>

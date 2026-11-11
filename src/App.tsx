@@ -41,10 +41,10 @@ function Routes() {
   }
 }
 
-export function App(props: Omit<AppStateProviderProps, 'children'>) {
+export function App({ initialPath, ...props }: Omit<AppStateProviderProps, 'children'> & { initialPath?: string }) {
   return (
     <ErrorBoundary>
-      <RouterProvider>
+      <RouterProvider initialPath={initialPath}>
         <AppStateProvider {...props}>
           <Layout>
             <Routes />

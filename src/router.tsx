@@ -24,8 +24,9 @@ function currentPath(): string {
   return typeof window === 'undefined' ? '/' : window.location.pathname || '/';
 }
 
-export function RouterProvider({ children }: { children: ReactNode }) {
-  const [path, setPath] = useState(currentPath);
+/** `initialPath` permite pre-renderizar una ruta en el build (sin `window`). */
+export function RouterProvider({ children, initialPath }: { children: ReactNode; initialPath?: string }) {
+  const [path, setPath] = useState(() => initialPath ?? currentPath());
 
   useEffect(() => {
     const onPop = () => setPath(currentPath());

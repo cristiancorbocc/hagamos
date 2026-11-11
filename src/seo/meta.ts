@@ -1,0 +1,238 @@
+// Metadatos por página, datos estructurados (schema.org) y archivos para buscadores.
+// Funciones puras: las usa el prerender del build y los tests.
+
+import { INDEXING_ENABLED, SITE_DESCRIPTION, SITE_NAME, SITE_URL } from '../config/site';
+import { AUDIENCE_LABEL, costLabel, minutesLabel } from '../domain/labels';
+import { audiencesOf } from '../domain/recommender';
+import { ideaPath } from '../domain/share';
+import type { Mission } from '../domain/types';
+import { FAQ } from './faq';
+
+export type JsonLd = Record<string, unknown>;
+
+export interface PageMeta {
+  /** Ruta pública, p. ej. "/idea/carta-001". */
+  path: string;
+  /** Archivo a generar dentro de dist/, p. ej. "idea/carta-001.html". */
+  file: string;
+  title: string;
+  description: string;
+  type: 'website' | 'article';
+  jsonLd: JsonLd[];
+  /** Incluir en sitemap y llms.txt. */
+  listed: boolean;
+}
+
+export const absoluteUrl = (path: string) => `${SITE_URL}${path === '/' ? '/' : path}`;
+
+const clip = (text: string, max = 160) => (text.length <= max ? text : `${text.slice(0, max - 1).trimEnd()}…`);
+
+export function websiteLd(): JsonLd {
+  return {
+    '@context': 'https://schema.org',
+    '@type': 'WebSite',
+    name: SITE_NAME,
+    url: absoluteUrl('/'),
+    inLanguage: 'es-AR',
+    description: SITE_DESCRIPTION,
+  };
+}
+
+export function faqLd(): JsonLd {
+  return {
+    '@context': 'https://schema.org',
+    '@type': 'FAQPage',
+    inLanguage: 'es-AR',
+    mainEntity: FAQ.map((f) => ({
+      '@type': 'Question',
+      name: f.question,
+      acceptedAnswer: { '@type': 'Answer', text: f.answer },
+    })),
+  };
+}
+
+/** Cada idea es un “cómo hacerlo”: ideal para respuestas paso a paso de buscadores con IA. */
+export function howToLd(m: Mission): JsonLd {
+  const ld: JsonLd = {
+    '@context': 'https://schema.org',
+    '@type': 'HowTo',
+    name: m.title,
+    description: m.hook,
+    inLanguage: 'es-AR',
+    url: absoluteUrl(ideaPath(m.id)),
+    totalTime: `PT${m.estimatedMinutes}M`,
+    step: m.steps.map((text, i) => ({ '@type': 'HowToStep', position: i + 1, text })),
+  };
+  if (m.prepMinutes > 0) ld.prepTime = `PT${m.prepMinutes}M`;
+  if (m.materialsOptional.length > 0)
+    ld.supply = m.materialsOptional.map((name) => ({ '@type': 'HowToSupply', name }));
+  return ld;
+}
+
+export function breadcrumbLd(m: Mission): JsonLd {
+  return {
+    '@context': 'https://schema.org',
+    '@type': 'BreadcrumbList',
+    itemListElement: [
+      { '@type': 'ListItem', position: 1, name: 'Inicio', item: absoluteUrl('/') },
+      { '@type': 'ListItem', position: 2, name: 'Ideas', item: absoluteUrl('/ideas') },
+      { '@type': 'ListItem', position: 3, name: m.title, item: absoluteUrl(ideaPath(m.id)) },
+    ],
+  };
+}
+
+export function ideaDescription(m: Mission): string {
+  const who = audiencesOf(m)
+    .map((a) => AUDIENCE_LABEL[a].toLowerCase())
+    .join(', ');
+  return clip(`${m.hook} Plan ${who}, ${minutesLabel(m.estimatedMinutes)}, ${costLabel(m).toLowerCase()}.`);
+}
+
+/** Páginas a pre-generar. Las rutas privadas (/guardadas) no se listan. */
+export function seoPages(missions: readonly Mission[]): PageMeta[] {
+  return [
+    {
+      path: '/',
+      file: 'index.html',
+      title: `${SITE_NAME} · ¿Qué hacemos hoy? Planes para parejas y amigos`,
+      description: SITE_DESCRIPTION,
+      type: 'website',
+      jsonLd: [websiteLd()],
+      listed: true,
+    },
+    {
+      path: '/ideas',
+      file: 'ideas.html',
+      title: `Buscar un plan · ${SITE_NAME}`,
+      description:
+        'Elegí con quién salís, cuánto tiempo y qué presupuesto tenés, y recibí hasta tres ideas de planes al toque.',
+      type: 'website',
+      jsonLd: [],
+      listed: true,
+    },
+    {
+      path: '/como-funciona',
+      file: 'como-funciona.html',
+      title: `Cómo funciona y preguntas frecuentes · ${SITE_NAME}`,
+      description: clip(FAQ.map((f) => f.answer).join(' ')),
+      type: 'website',
+      jsonLd: [faqLd()],
+      listed: true,
+    },
+    ...missions.map<PageMeta>((m) => ({
+      path: ideaPath(m.id),
+      file: `idea/${m.id}.html`,
+      title: `${m.title} · ${SITE_NAME}`,
+      description: ideaDescription(m),
+      type: 'article',
+      jsonLd: [howToLd(m), breadcrumbLd(m)],
+      listed: true,
+    })),
+  ];
+}
+
+const escapeAttr = (s: string) =>
+  s.replace(/&/g, '&amp;').replace(/"/g, '&quot;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
+const escapeText = (s: string) => s.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
+/** JSON dentro de <script>: evita cerrar la etiqueta desde el contenido. */
+const safeJson = (data: unknown) => JSON.stringify(data).replace(/</g, '\\u003c');
+
+export function robotsContent(indexing = INDEXING_ENABLED): string {
+  return indexing ? 'index, follow, max-snippet:-1, max-image-preview:large' : 'noindex, nofollow';
+}
+
+/** Etiquetas <head> específicas de la página. */
+export function headTags(page: PageMeta, indexing = INDEXING_ENABLED): string {
+  const url = absoluteUrl(page.path);
+  return [
+    `<title>${escapeText(page.title)}</title>`,
+    `<meta name="description" content="${escapeAttr(page.description)}" />`,
+    `<meta name="robots" content="${robotsContent(indexing)}" />`,
+    `<link rel="canonical" href="${url}" />`,
+    `<meta property="og:site_name" content="${SITE_NAME}" />`,
+    `<meta property="og:locale" content="es_AR" />`,
+    `<meta property="og:type" content="${page.type}" />`,
+    `<meta property="og:title" content="${escapeAttr(page.title)}" />`,
+    `<meta property="og:description" content="${escapeAttr(page.description)}" />`,
+    `<meta property="og:url" content="${url}" />`,
+    `<meta name="twitter:card" content="summary" />`,
+    ...page.jsonLd.map((ld) => `<script type="application/ld+json">${safeJson(ld)}</script>`),
+  ].join('\n    ');
+}
+
+/** Inserta head y cuerpo pre-renderizado en la plantilla de index.html. */
+export function renderDocument(template: string, page: PageMeta, bodyHtml: string, indexing = INDEXING_ENABLED): string {
+  return template
+    .replace(/<title>[\s\S]*?<\/title>\s*/, '')
+    .replace(/<meta name="description"[^>]*>\s*/, '')
+    .replace(/<meta name="robots"[^>]*>\s*/, '')
+    .replace('</head>', `    ${headTags(page, indexing)}\n  </head>`)
+    .replace('<div id="root"></div>', `<div id="root">${bodyHtml}</div>`);
+}
+
+export function sitemapXml(pages: PageMeta[], lastmod: string): string {
+  const urls = pages
+    .filter((p) => p.listed)
+    .map((p) => `  <url><loc>${absoluteUrl(p.path)}</loc><lastmod>${lastmod}</lastmod></url>`)
+    .join('\n');
+  return `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${urls}\n</urlset>\n`;
+}
+
+/** Con indexación: abierto a buscadores y a crawlers de IA (GEO). Sin ella: todo bloqueado. */
+export function robotsTxt(indexing = INDEXING_ENABLED): string {
+  if (!indexing) {
+    return '# Indexación desactivada hasta aprobar el nombre (src/config/site.ts).\nUser-agent: *\nDisallow: /\n';
+  }
+  return [
+    '# Buscadores tradicionales y buscadores con IA son bienvenidos.',
+    'User-agent: *',
+    'Allow: /',
+    'Disallow: /guardadas',
+    '',
+    `Sitemap: ${absoluteUrl('/sitemap.xml')}`,
+    '',
+  ].join('\n');
+}
+
+/** llms.txt: resumen legible para modelos de lenguaje (propuesta llmstxt.org). */
+export function llmsTxt(missions: readonly Mission[]): string {
+  const ideas = missions
+    .map((m) => `- [${m.title}](${absoluteUrl(ideaPath(m.id))}): ${m.hook}`)
+    .join('\n');
+  return [
+    `# ${SITE_NAME}`,
+    '',
+    `> ${SITE_DESCRIPTION}`,
+    '',
+    'Funciona en español rioplatense (es-AR). No requiere registro. Las recomendaciones se eligen con reglas fijas según público (pareja, amigos, grupo), tiempo, presupuesto, energía y lugar.',
+    '',
+    '## Páginas',
+    '',
+    `- [Inicio](${absoluteUrl('/')}): elegir con quién salen y ver tres ideas.`,
+    `- [Buscar un plan](${absoluteUrl('/ideas')}): filtros de tiempo, presupuesto, energía y lugar.`,
+    `- [Cómo funciona y preguntas frecuentes](${absoluteUrl('/como-funciona')})`,
+    '',
+    '## Ideas',
+    '',
+    ideas,
+    '',
+  ].join('\n');
+}
+
+/** Cabeceras de Cloudflare Pages; X-Robots-Tag sigue al interruptor. */
+export function headersFile(indexing = INDEXING_ENABLED): string {
+  return [
+    '# Generado por scripts/prerender.mjs (no editar a mano).',
+    '/*',
+    "  Content-Security-Policy: default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' data:; font-src 'self'; connect-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self'; frame-ancestors 'none'",
+    '  X-Content-Type-Options: nosniff',
+    '  Referrer-Policy: strict-origin-when-cross-origin',
+    '  Permissions-Policy: geolocation=(), camera=(), microphone=(), payment=(), usb=(), interest-cohort=()',
+    '  X-Frame-Options: DENY',
+    ...(indexing ? [] : ['  X-Robots-Tag: noindex, nofollow']),
+    '',
+    '/assets/*',
+    '  Cache-Control: public, max-age=31536000, immutable',
+    '',
+  ].join('\n');
+}

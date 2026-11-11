@@ -1,0 +1,16 @@
+// Configuración pública del sitio (SEO / GEO / AEO).
+
+export const SITE_NAME = 'HAGAMOS';
+
+/** URL canónica. Cambiar cuando haya dominio propio aprobado. */
+export const SITE_URL = 'https://hagamos.pages.dev';
+
+/**
+ * INTERRUPTOR DE INDEXACIÓN (decisión del CEO, 2026-11-10): `false` hasta aprobar el nombre
+ * (búsqueda INPI). Con `false`: noindex en todas las páginas y robots.txt bloquea todo.
+ * Con `true`: Google, Bing y los buscadores con IA pueden indexar y citar el sitio.
+ */
+export const INDEXING_ENABLED = false;
+
+export const SITE_DESCRIPTION =
+  'Planes para parejas, amigos y grupos: elegí con quién salís, tu tiempo y presupuesto, y recibí tres ideas al toque. Sin registrarse.';

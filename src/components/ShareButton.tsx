@@ -1,4 +1,5 @@
 import { useId, useRef, useState } from 'react';
+import { SITE_URL } from '../config/site';
 import { buildShareData, shareIdea, shareText } from '../domain/share';
 import type { Mission } from '../domain/types';
 import { useAppState } from '../state/AppState';
@@ -19,7 +20,8 @@ export function ShareButton({ mission, className = 'btn btn--secondary' }: Share
   const onShare = async () => {
     if (busy) return;
     setBusy(true);
-    const data = buildShareData(mission, window.location.origin);
+    // Siempre el link público único (también desde previews o localhost).
+    const data = buildShareData(mission, SITE_URL);
     const outcome = await shareIdea(data);
     setBusy(false);
     if (outcome === 'copied') announce('Copiamos la idea y el enlace. Ya pueden pegarlo donde quieran.');
