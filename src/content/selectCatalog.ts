@@ -12,7 +12,22 @@ export function selectBuildCatalog(all: unknown[], includeDrafts: boolean): unkn
   return includeDrafts ? all : all.filter(isPublishedRaw);
 }
 
-/** Dev server, `--mode drafts` y tests incluyen borradores; `npm run build` no. */
-export function shouldIncludeDrafts(command: 'serve' | 'build', mode: string): boolean {
-  return command === 'serve' || mode === 'drafts' || mode === 'test';
+/**
+ * INTERRUPTOR DE BETA (decisión del CEO, 2026-11-10): mientras sea `true`, hagamos.pages.dev
+ * muestra los borradores con la etiqueta “Borrador” para juntar feedback con un único link.
+ * Antes del lanzamiento comercial: pasarlo a `false` (solo se verán ideas aprobadas).
+ */
+export const BETA_SHOWS_DRAFTS = true;
+
+/**
+ * Dev server, `--mode drafts` y tests incluyen borradores siempre. Los builds de producción
+ * (Cloudflare, `npm run build`) los incluyen solo mientras BETA_SHOWS_DRAFTS sea true.
+ */
+export function shouldIncludeDrafts(
+  command: 'serve' | 'build',
+  mode: string,
+  betaShowsDrafts: boolean = BETA_SHOWS_DRAFTS,
+): boolean {
+  if (command === 'serve' || mode === 'drafts' || mode === 'test') return true;
+  return betaShowsDrafts;
 }

@@ -14,6 +14,8 @@ interface ChoiceGroupProps<T extends string> {
   onChange: (value: T) => void;
   description?: string;
   legendClassName?: string;
+  /** 'chips': opciones compactas en línea (selector de una pantalla). */
+  variant?: 'cards' | 'chips';
 }
 
 /** Radio buttons nativos con forma de tarjeta: teclado y lector de pantalla gratis. */
@@ -25,6 +27,7 @@ export function ChoiceGroup<T extends string>({
   onChange,
   description,
   legendClassName = 'choice-legend',
+  variant = 'cards',
 }: ChoiceGroupProps<T>) {
   const descId = useId();
   return (
@@ -35,7 +38,7 @@ export function ChoiceGroup<T extends string>({
           {description}
         </p>
       )}
-      <div className="choice-options">
+      <div className={variant === 'chips' ? 'choice-options choice-options--chips' : 'choice-options'}>
         {choices.map((choice) => {
           const id = `${name}-${choice.value}`;
           return (

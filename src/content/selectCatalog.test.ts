@@ -2,7 +2,7 @@ import { describe, expect, it } from 'vitest';
 import seed from '../../content/missions_seed.json';
 import { makeMission } from '../test/fixtures';
 import claudeDrafts from './missions_drafts_claude.json';
-import { selectBuildCatalog, shouldIncludeDrafts } from './selectCatalog';
+import { BETA_SHOWS_DRAFTS, selectBuildCatalog, shouldIncludeDrafts } from './selectCatalog';
 
 describe('filtro de catálogo en build', () => {
   const all = [...seed, ...claudeDrafts] as unknown[];
@@ -21,10 +21,24 @@ describe('filtro de catálogo en build', () => {
     expect(selectBuildCatalog(all, true)).toHaveLength(all.length);
   });
 
-  it('solo `vite build` sin --mode drafts excluye borradores', () => {
-    expect(shouldIncludeDrafts('build', 'production')).toBe(false);
-    expect(shouldIncludeDrafts('build', 'drafts')).toBe(true);
-    expect(shouldIncludeDrafts('serve', 'development')).toBe(true);
-    expect(shouldIncludeDrafts('build', 'test')).toBe(true);
+});
+
+describe('interruptor de beta', () => {
+  it('con la beta activa, producción muestra borradores (etiquetados en la UI)', () => {
+    expect(shouldIncludeDrafts('build', 'production', true)).toBe(true);
+  });
+
+  it('al apagar la beta, producción no muestra borradores', () => {
+    expect(shouldIncludeDrafts('build', 'production', false)).toBe(false);
+  });
+
+  it('dev, drafts y tests siempre los muestran', () => {
+    expect(shouldIncludeDrafts('serve', 'development', false)).toBe(true);
+    expect(shouldIncludeDrafts('build', 'drafts', false)).toBe(true);
+    expect(shouldIncludeDrafts('build', 'test', false)).toBe(true);
+  });
+
+  it('estado actual: beta activa (decisión del CEO 2026-11-10)', () => {
+    expect(BETA_SHOWS_DRAFTS).toBe(true);
   });
 });

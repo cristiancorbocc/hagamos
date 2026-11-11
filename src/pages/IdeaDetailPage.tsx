@@ -3,6 +3,7 @@ import { DraftBadge, MissionMeta } from '../components/MissionMeta';
 import { PageHeading } from '../components/PageHeading';
 import { SaveToggle } from '../components/SaveToggle';
 import { ShareButton } from '../components/ShareButton';
+import { WhatsAppButton } from '../components/WhatsAppButton';
 import { STYLE_LABEL, VARIANT_LABEL, prepLabel } from '../domain/labels';
 import type { MissionVariants } from '../domain/types';
 import { Link } from '../router';
@@ -73,6 +74,7 @@ export function IdeaDetailPage({ id }: { id: string }) {
             Hagamos esta
           </button>
           <SaveToggle mission={mission} />
+          <WhatsAppButton mission={mission} />
           <ShareButton mission={mission} />
         </div>
       )}
@@ -177,6 +179,7 @@ export function IdeaDetailPage({ id }: { id: string }) {
               ))}
             </div>
             <div className="button-row">
+              <WhatsAppButton mission={mission} />
               <ShareButton mission={mission} />
               <button type="button" className="btn btn--quiet" onClick={() => backToLater(mission.id)}>
                 Volver a “Para después”

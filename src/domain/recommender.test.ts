@@ -3,6 +3,7 @@ import { makeMission, makePrefs } from '../test/fixtures';
 import {
   DURATION_TOLERANCE,
   SURPRISE_PREFERENCES,
+  audiencesOf,
   budgetAllowed,
   durationMatch,
   passesHardRules,
@@ -320,5 +321,30 @@ describe('Sorpréndannos', () => {
     expect(SURPRISE_PREFERENCES.budget).toBe('low_optional_cost');
     const paid = makeMission({ id: 'paid', requiredCost: true, budgetBand: 'flexible' });
     expect(passesHardRules(paid, { ...SURPRISE_PREFERENCES })).toBe(false);
+  });
+});
+
+describe('¿Quiénes van? (público)', () => {
+  const pareja = makeMission({ id: 'pareja', audience: 'couple' });
+  const amigos = makeMission({ id: 'amigos', audience: ['couple', 'friends'], styles: ['creative'] });
+  const grupo = makeMission({ id: 'grupo', audience: ['friends', 'group'], styles: ['calm'] });
+  const catalog = [pareja, amigos, grupo];
+
+  it('el formato legado "couple" equivale a pareja', () => {
+    expect(audiencesOf(pareja)).toEqual(['couple']);
+    expect(audiencesOf(makeMission({ audience: 'otro' as never }))).toEqual([]);
+  });
+
+  it('filtra estrictamente por público (regla dura, nunca se relaja)', () => {
+    expect(ids(recommend(catalog, makePrefs({ audience: 'couple' })).missions).sort()).toEqual(['amigos', 'pareja']);
+    expect(ids(recommend(catalog, makePrefs({ audience: 'friends' })).missions).sort()).toEqual(['amigos', 'grupo']);
+    expect(ids(recommend(catalog, makePrefs({ audience: 'group' })).missions)).toEqual(['grupo']);
+  });
+
+  it('sin ideas para ese público → [] y no-results', () => {
+    const res = recommend([pareja], makePrefs({ audience: 'group' }));
+    expect(res.missions).toEqual([]);
+    expect(res.messageKey).toBe('no-results');
+    expect(res.relaxed).toEqual([]);
   });
 });

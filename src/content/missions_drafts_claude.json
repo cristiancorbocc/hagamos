@@ -3,14 +3,14 @@
     "id": "carta-007",
     "version": 1,
     "locale": "es-AR",
-    "audience": "couple",
+    "audience": ["couple", "friends", "group"],
     "title": "Picnic con lo que haya",
     "hook": "Armen una merienda con lo que ya tienen y llévenla a un lugar distinto de siempre.",
     "steps": [
-      "Revisen de a dos qué hay para comer o tomar y elijan algo simple.",
+      "Revisen qué hay para comer o tomar y elijan algo simple.",
       "Decidan dónde hacerlo: un rincón de casa que no usen para comer o un espacio público que conozcan.",
       "Cada uno suma un detalle: una manta, una canción, una pregunta liviana o un juego de cartas.",
-      "Al terminar, elijan de a dos qué repetirían la próxima vez."
+      "Al terminar, elijan entre todos qué repetirían la próxima vez."
     ],
     "estimatedMinutes": 90,
     "durationBand": ["medium"],
@@ -29,7 +29,7 @@
       "home": "Elijan un rincón de casa distinto y armen ahí la merienda.",
       "outdoors": "Elijan una plaza o parque que ya conozcan; la app no verifica horarios, seguridad ni accesibilidad del lugar."
     },
-    "safetyNotes": ["Tengan en cuenta alergias o restricciones alimentarias de ambos."],
+    "safetyNotes": ["Tengan en cuenta alergias o restricciones alimentarias de cada persona."],
     "accessibilityNotes": ["Pueden sentarse en sillas en lugar del piso; el plan no depende de la postura."],
     "editorialStatus": "draft",
     "published": false,
@@ -77,12 +77,12 @@
     "id": "carta-009",
     "version": 1,
     "locale": "es-AR",
-    "audience": "couple",
+    "audience": ["couple", "friends", "group"],
     "title": "Torneo de juegos inventados",
     "hook": "Cada uno inventa un minijuego con objetos de casa y se juegan al mejor de tres.",
     "steps": [
       "Cada uno tiene diez minutos para inventar un juego simple con objetos comunes.",
-      "Expliquen las reglas en menos de un minuto; la otra persona puede proponer un ajuste.",
+      "Expliquen las reglas en menos de un minuto; el resto puede proponer un ajuste.",
       "Jueguen cada juego al mejor de tres.",
       "El premio lo deciden en equipo y no puede costar plata: elegir la próxima película, por ejemplo."
     ],
@@ -102,7 +102,7 @@
       "home": "Despejen un espacio y eviten objetos frágiles."
     },
     "safetyNotes": ["Nada de juegos con riesgo de golpes, alturas o apuestas."],
-    "accessibilityNotes": ["Cada juego debe poder jugarse por ambos; ajusten reglas a la movilidad de cada uno."],
+    "accessibilityNotes": ["Cada juego debe poder jugarse por todos; ajusten reglas a la movilidad de cada uno."],
     "editorialStatus": "draft",
     "published": false,
     "createdAt": "2026-11-10T00:00:00Z",
@@ -222,7 +222,7 @@
     "id": "carta-013",
     "version": 1,
     "locale": "es-AR",
-    "audience": "couple",
+    "audience": ["couple", "friends", "group"],
     "title": "La torre de lo que encuentren",
     "hook": "Tienen quince minutos para construir en equipo la torre más alta con objetos de casa.",
     "steps": [
@@ -247,7 +247,7 @@
       "home": "Despejen un espacio sin cosas frágiles alrededor."
     },
     "safetyNotes": ["Nada de subirse a sillas ni usar objetos pesados o de vidrio."],
-    "accessibilityNotes": ["Una persona puede elegir objetos y la otra apilar, o al revés."],
+    "accessibilityNotes": ["Algunas personas pueden elegir objetos y otras apilar, y después cambiar."],
     "editorialStatus": "draft",
     "published": false,
     "createdAt": "2026-11-10T00:00:00Z",
@@ -257,11 +257,11 @@
     "id": "carta-014",
     "version": 1,
     "locale": "es-AR",
-    "audience": "couple",
+    "audience": ["couple", "friends"],
     "title": "Salida con regla de color",
     "hook": "Elijan un color y dejen que guíe la tarde: dónde ir, qué mirar, qué probar.",
     "steps": [
-      "Elijan un color de a dos, sin pensarlo mucho.",
+      "Elijan un color entre todos, sin pensarlo mucho.",
       "Armen la salida siguiéndolo: una calle con algo de ese color, una vidriera, un árbol o una puerta.",
       "Si deciden comprar algo, que sea chico, opcional y de ese color.",
       "Al volver, cuenten cuál fue el hallazgo favorito de cada uno."
@@ -283,7 +283,7 @@
       "home": "Recorran la casa buscando objetos de ese color y armen una mini muestra.",
       "outdoors": "Caminen por una zona que conozcan; la app no verifica seguridad, horarios ni accesibilidad."
     },
-    "safetyNotes": ["Nada de gastos que ambos no hayan acordado antes."],
+    "safetyNotes": ["Nada de gastos que no hayan acordado entre todos antes."],
     "accessibilityNotes": ["Si el color es difícil de distinguir para alguno, elijan una forma o una textura en su lugar."],
     "editorialStatus": "draft",
     "published": false,

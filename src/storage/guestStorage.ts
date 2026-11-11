@@ -54,6 +54,7 @@ export function probeStorage(getter: () => Storage | undefined): KeyValueStore |
 }
 
 const PREF_VALUES: Record<keyof SelectorPreferences, readonly string[]> = {
+  audience: ['couple', 'friends', 'group'],
   duration: ['short', 'medium', 'long', 'any'],
   budget: ['free_required', 'low_optional_cost', 'flexible'],
   setting: ['home', 'out', 'either'],
@@ -63,11 +64,13 @@ const PREF_VALUES: Record<keyof SelectorPreferences, readonly string[]> = {
 
 export function sanitizePreferences(raw: unknown): SelectorPreferences | undefined {
   if (typeof raw !== 'object' || raw === null) return undefined;
-  const r = raw as Record<string, unknown>;
+  // Preferencias guardadas antes de existir “¿Quiénes van?” equivalen a pareja (migración sin pérdida).
+  const r = { audience: 'couple', ...(raw as Record<string, unknown>) } as Record<string, unknown>;
   for (const [key, allowed] of Object.entries(PREF_VALUES)) {
     if (typeof r[key] !== 'string' || !allowed.includes(r[key])) return undefined;
   }
   return {
+    audience: r.audience,
     duration: r.duration,
     budget: r.budget,
     setting: r.setting,

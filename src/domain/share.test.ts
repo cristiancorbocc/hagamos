@@ -1,6 +1,6 @@
 import { describe, expect, it, vi } from 'vitest';
 import { makeMission } from '../test/fixtures';
-import { buildShareData, shareIdea, shareText } from './share';
+import { buildShareData, shareIdea, shareText, whatsappUrl } from './share';
 
 const mission = makeMission({ id: 'carta-001', title: 'Un plan', hook: 'Algo lindo.' });
 const data = buildShareData(mission, 'https://ejemplo.test/');
@@ -57,5 +57,14 @@ describe('shareIdea', () => {
   it('portapapeles denegado → manual', async () => {
     const writeText = vi.fn().mockRejectedValue(new Error('denied'));
     expect(await shareIdea(data, { clipboard: { writeText } })).toBe('manual');
+  });
+});
+
+describe('whatsappUrl', () => {
+  it('arma un wa.me con el plan y el enlace, sin destinatario ni datos personales', () => {
+    const url = whatsappUrl(data);
+    expect(url.startsWith('https://wa.me/?text=')).toBe(true);
+    const text = decodeURIComponent(url.split('text=')[1]!);
+    expect(text).toBe('¿Hacemos esto? Un plan. Algo lindo.\nhttps://ejemplo.test/idea/carta-001');
   });
 });

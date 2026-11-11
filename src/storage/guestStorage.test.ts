@@ -186,3 +186,21 @@ describe('borrar datos', () => {
     expect(clearGuestData([a], ['k1'])).toBe(false);
   });
 });
+
+describe('migración de preferencias sin “¿Quiénes van?”', () => {
+  it('preferencias guardadas antes del cambio se leen como pareja, sin aviso de datos dañados', () => {
+    const raw = {
+      version: 1,
+      items: {},
+      lastPreferences: { duration: 'short', budget: 'free_required', setting: 'home', energy: 'calm', environment: 'both' },
+    };
+    const { data, recovered } = migrate(raw);
+    expect(data.lastPreferences?.audience).toBe('couple');
+    expect(recovered).toBe(false);
+  });
+
+  it('acepta amigos y grupo', () => {
+    const prefs = { audience: 'group', duration: 'any', budget: 'flexible', setting: 'either', energy: 'any', environment: 'both' };
+    expect(migrate({ version: 1, items: {}, lastPreferences: prefs }).data.lastPreferences?.audience).toBe('group');
+  });
+});
