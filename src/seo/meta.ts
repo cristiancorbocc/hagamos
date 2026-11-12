@@ -7,6 +7,7 @@ import { audiencesOf } from '../domain/recommender';
 import { ideaPath } from '../domain/share';
 import type { Mission } from '../domain/types';
 import { displayTitle } from '../events/agenda';
+import { CATEGORY_INFO, categoryPath, presentCategories } from '../events/categories';
 import type { AgendaEvent } from '../events/importer';
 import { FAQ } from './faq';
 
@@ -161,6 +162,20 @@ export function seoPages(missions: readonly Mission[], events: readonly AgendaEv
       jsonLd: [faqLd()],
       listed: true,
     },
+    ...presentCategories(events).map<PageMeta>((c) => {
+      const list = events.filter((e) => e.category === c);
+      return {
+        path: categoryPath(c),
+        file: `agenda/categoria/${CATEGORY_INFO[c].slug}.html`,
+        title: `${CATEGORY_INFO[c].label} en Buenos Aires · Agenda · ${SITE_NAME}`,
+        description: clip(
+          `${CATEGORY_INFO[c].label} en la Ciudad de Buenos Aires: ${list.length} ${list.length === 1 ? 'actividad' : 'actividades'} para los próximos 90 días, con días, horarios, entradas y cómo llegar.`,
+        ),
+        type: 'website' as const,
+        jsonLd: list.slice(0, 30).map(eventLd),
+        listed: true,
+      };
+    }),
     ...events.map<PageMeta>((e) => ({
       path: `/agenda/${e.id}`,
       file: `agenda/${e.id}.html`,

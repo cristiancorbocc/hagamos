@@ -1676,3 +1676,42 @@ html:has(.toast--visible) {
   letter-spacing: -0.02em;
   margin-bottom: var(--s2);
 }
+
+/* ---------- Agenda por categorías ---------- */
+
+.btn--chip[aria-current='page'] {
+  background: var(--brand);
+  border-color: var(--brand);
+  color: var(--on-brand);
+}
+
+.btn--chip[aria-current='page']::before {
+  content: '✓';
+}
+
+a.btn--chip {
+  text-decoration: none;
+}
+
+.agenda-section {
+  margin-top: var(--s6);
+}
+
+.agenda-section .card-list {
+  margin-top: var(--s2);
+}
+
+.section-count {
+  display: inline-grid;
+  place-items: center;
+  min-width: 1.75em;
+  height: 1.75em;
+  padding: 0 0.4em;
+  margin-left: var(--s1);
+  border-radius: 999px;
+  background: var(--brand-tint);
+  color: var(--accent-strong);
+  font-size: 0.8125rem;
+  font-weight: 700;
+  vertical-align: middle;
+}

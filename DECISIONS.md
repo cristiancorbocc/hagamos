@@ -170,3 +170,11 @@ Verificación: lint, typecheck, 310/310 tests, build con 20 páginas pre-renderi
 - **“Tenela a mano”:** botón “Instalar la app” en Android y Chrome (aviso nativo) e instrucciones en iPhone (Compartir → Agregar a inicio), en la portada y en Guardadas.
 - **Verificación:** el navegador integrado de la app de escritorio no permite service workers, así que el comportamiento se prueba ejecutando el `sw.js` real con caché y red simuladas (8 pruebas, incluido el uso sin conexión). **Pendiente:** probar la instalación en un iPhone y un Android reales.
 - **Nuevas fuentes oficiales:** relevadas Usina del Arte, Planetario y Centro Cultural Recoleta; ninguna publica hoy fechas futuras legibles por máquina (detalle en `research/03_FUENTES_AGENDA_CABA.md`). Para crecer la agenda hacen falta las alianzas y “Sumá tu evento”.
+
+## Iteración 9: agenda 3 veces por semana y por categorías (2026-11-12)
+
+- **Frecuencia:** el workflow `agenda-semanal.yml` corre lunes, miércoles y viernes a las 12:00 UTC (09:00 en Buenos Aires) y manual. GitHub puede demorar unos minutos los cron. Una fuente desactualizada ya no pone el workflow en rojo (aviso `notice`); una fuente caída sí (`error`). Antes del push hace `git pull --rebase` para no chocar con otros commits.
+- **Alcance:** lo automático es la **agenda** (actividades de fuentes). Los **planes** (ideas curadas) siguen siendo editoriales, no se regeneran solos.
+- **Categorías:** la agenda general se agrupa en secciones por categoría (12 categorías fijas, hasta 4 por sección y “Ver las N”). Cada categoría tiene su página `/agenda/categoria/:slug`, pre-renderizada con JSON-LD de sus eventos. Reversible: es solo presentación sobre el mismo `events.json`.
+- **Sin duplicados:** `dedupeEvents` une actividades con el mismo título normalizado y fechas superpuestas. Misma fuente → gana la lectura más reciente (la fuente reescribió el horario y cambió el id). Distintas fuentes → gana la ficha más completa (entradas, dirección, descripción).
+- **Parser Turismo BA:** acepta el nuevo encabezado “Desde el jueves 12 al domingo 15 de noviembre”, con verificación de día de semana y cruce de mes.

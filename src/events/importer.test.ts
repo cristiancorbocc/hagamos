@@ -2,6 +2,7 @@ import { describe, expect, it } from 'vitest';
 import {
   importFromHtml,
   inWindow,
+  dedupeEvents,
   mergeEvents,
   normalizeItem,
   parseSchedule,
@@ -197,5 +198,50 @@ describe('proceso completo', () => {
 
   it('hora de Buenos Aires: 01:00 UTC del 11 todavía es el 10', () => {
     expect(todayInBuenosAires(new Date('2026-11-11T01:00:00Z'))).toBe('2026-11-10');
+  });
+});
+
+describe('semana publicada: formato nuevo de Turismo BA (2026-11-12)', () => {
+  it('“Desde el jueves 12 al domingo 15 de noviembre” (sin mes en el primer día)', () => {
+    expect(parseSourceWeek('Desde el jueves 12 al domingo 15 de noviembre ¿Venís a Buenos Aires?', '2026-11-12')).toEqual({
+      start: '2026-11-12',
+      end: '2026-11-15',
+    });
+  });
+
+  it('sin mes en el primer día y cruce de mes: “Desde el lunes 30 al domingo 6 de diciembre”', () => {
+    expect(parseSourceWeek('Desde el lunes 30 al domingo 6 de diciembre', '2026-11-30')).toEqual({
+      start: '2026-11-30',
+      end: '2026-12-06',
+    });
+  });
+
+  it('rechaza una semana cuyos días no coinciden con el calendario', () => {
+    expect(parseSourceWeek('Desde el lunes 12 al domingo 15 de noviembre', '2026-11-12')).toBeNull();
+  });
+});
+
+describe('sin duplicados', () => {
+  const base = {
+    description: '', category: 'Teatro' as const, venue: 'Teatro San Martín', address: '', barrio: '', lat: null, lng: null,
+    free: null, schedule: 'x', sourceUrl: 'https://x', sourceLicense: 'CC BY 2.5 AR',
+  };
+  const mk = (id: string, title: string, sourceName: string, fetchedAt: string, extra: Partial<AgendaEvent> = {}): AgendaEvent => ({
+    ...base, id, title, sourceName, fetchedAt, start: '2026-11-12', end: '2026-11-18', ...extra,
+  });
+
+  it('misma fuente con horario reescrito: queda la lectura más reciente', () => {
+    const out = dedupeEvents([mk('a', 'La poesía de lo cotidiano', 'CT', '2026-11-11'), mk('b', 'LA POESIA DE LO COTIDIANO', 'CT', '2026-11-12')]);
+    expect(out.map((e) => e.id)).toEqual(['b']);
+  });
+
+  it('dos fuentes: queda la ficha con entradas', () => {
+    const out = dedupeEvents([mk('t', 'Esperando a Godot', 'Turismo', '2026-11-12'), mk('c', 'Esperando a Godot', 'CT', '2026-11-12', { ticketUrl: 'https://e' })]);
+    expect(out.map((e) => e.id)).toEqual(['c']);
+  });
+
+  it('mismo título en fechas que no se tocan son dos actividades', () => {
+    const out = dedupeEvents([mk('a', 'Feria', 'CT', '2026-11-12'), mk('b', 'Feria', 'CT', '2026-11-12', { start: '2026-12-20', end: '2026-12-20' })]);
+    expect(out).toHaveLength(2);
   });
 });

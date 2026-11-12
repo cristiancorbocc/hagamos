@@ -92,7 +92,10 @@ describe('página Agenda', () => {
     // Arranca en “Hoy” porque hay una función hoy.
     expect(screen.getByRole('button', { name: 'Hoy' })).toHaveAttribute('aria-pressed', 'true');
     await user.click(screen.getByRole('button', { name: 'Todo' }));
-    expect(screen.getAllByRole('article')).toHaveLength(5);
+    // Separada por categorías: hasta 4 por sección y “Ver las N” lleva a la página de la categoría.
+    expect(screen.getByRole('heading', { level: 2, name: /Música en vivo/ })).toBeInTheDocument();
+    expect(screen.getAllByRole('article')).toHaveLength(4);
+    expect(screen.getByRole('link', { name: /Ver las 5/ })).toHaveAttribute('href', '/agenda/categoria/musica');
     await user.click(screen.getByRole('button', { name: 'Este finde' }));
     const cards = screen.getAllByRole('article');
     expect(cards).toHaveLength(1);
@@ -122,8 +125,10 @@ describe('agenda con varias fuentes', () => {
     expect(screen.getByRole('link', { name: /^Entradas/ })).toHaveAttribute('href', 'https://www.ticketek.com.ar/obra');
     expect(screen.getByText(/Fuentes: .*Complejo Teatral de Buenos Aires/)).toBeInTheDocument();
     await user.click(screen.getByRole('button', { name: 'Todo' }));
-    await user.click(screen.getByRole('button', { name: 'Música' }));
-    expect(screen.getAllByRole('article')).toHaveLength(1);
+    const cats = screen.getByRole('navigation', { name: 'Categorías' });
+    expect(within(cats).getByRole('link', { name: 'Música en vivo' })).toHaveAttribute('href', '/agenda/categoria/musica');
+    expect(screen.getByRole('heading', { level: 2, name: /Teatro/ })).toBeInTheDocument();
+    expect(screen.getByRole('heading', { level: 2, name: /Música en vivo/ })).toBeInTheDocument();
     expect(screen.getByRole('heading', { name: 'recital' })).toBeInTheDocument();
   });
 });

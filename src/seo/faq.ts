@@ -34,7 +34,7 @@ export const FAQ: FaqEntry[] = [
   {
     question: '¿De dónde sale la agenda?',
     answer:
-      'De fuentes oficiales de la Ciudad que permiten reutilizar sus datos, citadas en cada actividad. Se actualiza sola todos los lunes. Antes de ir, conviene confirmar horarios y precios en la fuente.',
+      'De fuentes oficiales de la Ciudad que permiten reutilizar sus datos, citadas en cada actividad. Se actualiza sola los lunes, miércoles y viernes. Antes de ir, conviene confirmar horarios y precios en la fuente.',
   },
   {
     question: '¿Qué datos guarda?',

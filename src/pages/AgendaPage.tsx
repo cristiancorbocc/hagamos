@@ -13,7 +13,8 @@ import {
   sortByNext,
   type AgendaFilter,
 } from '../events/agenda';
-import { SOURCE_LICENSE, SOURCE_NAME, SOURCE_URL, todayInBuenosAires, type AgendaEvent } from '../events/importer';
+import { CATEGORY_INFO, categoryPath, groupByCategory, presentCategories } from '../events/categories';
+import { SOURCE_LICENSE, SOURCE_NAME, SOURCE_URL, todayInBuenosAires, type AgendaEvent, type Category } from '../events/importer';
 import { ZONES, zoneOf, type Zone } from '../events/zones';
 import { Link } from '../router';
 
@@ -31,38 +32,88 @@ const EMPTY_LABEL: Record<AgendaFilter, string> = {
   all: 'por ahora',
 };
 
-export function AgendaPage({ events = AGENDA_EVENTS, now }: { events?: readonly AgendaEvent[]; now?: Date }) {
+/** Cuántas actividades se muestran por sección antes de “Ver las N”. */
+export const SECTION_PREVIEW = 4;
+
+function EventCard({ event: e, today, headingLevel }: { event: AgendaEvent; today: string; headingLevel: 2 | 3 }) {
+  const Heading = headingLevel === 2 ? 'h2' : 'h3';
+  return (
+    <article className="card event-card" aria-labelledby={`ev-${e.id}`}>
+      <div className="card-top">
+        <span className="badge badge--category">{e.category}</span>
+        {e.free === true && <span className="badge badge--free">Gratis</span>}
+      </div>
+      <Heading id={`ev-${e.id}`} className="card-title">
+        <Link to={agendaPath(e.id)}>{displayTitle(e.title)}</Link>
+      </Heading>
+      <p className="event-when">
+        <strong>{formatDates(e, today)}</strong>
+      </p>
+      {(e.venue || e.barrio) && <p className="event-where">{[e.venue, e.barrio].filter(Boolean).join(' · ')}</p>}
+      <EventActions event={e} compact />
+    </article>
+  );
+}
+
+interface AgendaPageProps {
+  events?: readonly AgendaEvent[];
+  now?: Date;
+  /** Página de una sola categoría (/agenda/categoria/:slug). */
+  fixedCategory?: Category;
+}
+
+export function AgendaPage({ events = AGENDA_EVENTS, now, fixedCategory }: AgendaPageProps) {
   const today = todayInBuenosAires(now ?? new Date());
+  const scoped = fixedCategory ? events.filter((e) => e.category === fixedCategory) : events;
   // Arranca en “Hoy” si hay algo hoy (responde “¿qué hacemos hoy?” sin tocar nada).
-  const [filter, setFilter] = useState<AgendaFilter>(() => defaultFilter(events, today));
+  const [filter, setFilter] = useState<AgendaFilter>(() => defaultFilter(scoped, today));
   const [onlyFree, setOnlyFree] = useState(false);
-  const [category, setCategory] = useState<string>('all');
   const [zone, setZone] = useState<Zone | 'all'>('all');
 
-  const categories = [...new Set(events.map((e) => e.category))].sort((a, b) => a.localeCompare(b, 'es'));
-  const zones = ZONES.filter((z) => events.some((e) => zoneOf(e) === z));
+  const categories = presentCategories(events);
+  const zones = ZONES.filter((z) => scoped.some((e) => zoneOf(e) === z));
   const visible = sortByNext(
-    filterEvents(events, filter, today, onlyFree).filter(
-      (e) => (category === 'all' || e.category === category) && (zone === 'all' || zoneOf(e) === zone),
-    ),
+    filterEvents(scoped, filter, today, onlyFree).filter((e) => zone === 'all' || zoneOf(e) === zone),
     today,
   );
   const sourceNames = [...new Set(events.map((e) => `${e.sourceName} (${e.sourceLicense})`))];
   const updated = lastUpdated(events);
-  const narrowed = onlyFree || category !== 'all' || zone !== 'all';
+  const narrowed = onlyFree || zone !== 'all';
+  const title = fixedCategory ? `${CATEGORY_INFO[fixedCategory].label} en Buenos Aires` : 'Agenda en Buenos Aires';
 
   return (
     <div className="agenda">
-      <PageHeading title="Agenda en Buenos Aires" />
+      {fixedCategory && (
+        <p className="detail-back">
+          <Link to="/agenda">← Toda la agenda</Link>
+        </p>
+      )}
+      <PageHeading title={title} />
       <p className="lead lead--small">
-        Teatro, música, cine, ferias y más en la ciudad, para los próximos 90 días. Se actualiza sola cada lunes.
+        {fixedCategory
+          ? `Todo lo que hay de ${CATEGORY_INFO[fixedCategory].label.toLowerCase()} en la ciudad para los próximos 90 días.`
+          : 'Teatro, música, cine, ferias y más en la ciudad, para los próximos 90 días.'}{' '}
+        Se actualiza sola los lunes, miércoles y viernes.
       </p>
 
-      {events.length === 0 ? (
+      {categories.length > 1 && (
+        <nav aria-label="Categorías" className="quick-audience chip-row">
+          <Link to="/agenda" className="btn btn--chip" aria-current={fixedCategory ? undefined : 'page'}>
+            Todas
+          </Link>
+          {categories.map((c) => (
+            <Link key={c} to={categoryPath(c)} className="btn btn--chip" aria-current={fixedCategory === c ? 'page' : undefined}>
+              {CATEGORY_INFO[c].label}
+            </Link>
+          ))}
+        </nav>
+      )}
+
+      {scoped.length === 0 ? (
         <div className="empty-state">
           <p className="empty-title">Todavía no hay actividades vigentes para mostrar.</p>
           <p>
-            Las fuentes todavía no publicaron actividades vigentes. Las revisamos automáticamente cada lunes;
+            Las fuentes todavía no publicaron actividades vigentes. Las revisamos automáticamente tres veces por semana;
             mientras tanto, buscá un plan.
           </p>
           <Link to="/ideas" className="btn btn--primary">
@@ -91,30 +142,8 @@ export function AgendaPage({ events = AGENDA_EVENTS, now }: { events?: readonly 
           {zones.length > 1 && (
             <div className="quick-audience chip-row" role="group" aria-label="Zona">
               {(['all', ...zones] as const).map((z) => (
-                <button
-                  key={z}
-                  type="button"
-                  className="btn btn--chip"
-                  aria-pressed={zone === z}
-                  onClick={() => setZone(z)}
-                >
+                <button key={z} type="button" className="btn btn--chip" aria-pressed={zone === z} onClick={() => setZone(z)}>
                   {z === 'all' ? 'Toda la ciudad' : z}
-                </button>
-              ))}
-            </div>
-          )}
-
-          {categories.length > 1 && (
-            <div className="quick-audience chip-row" role="group" aria-label="Tipo de actividad">
-              {['all', ...categories].map((c) => (
-                <button
-                  key={c}
-                  type="button"
-                  className="btn btn--chip"
-                  aria-pressed={category === c}
-                  onClick={() => setCategory(c)}
-                >
-                  {c === 'all' ? 'Todo tipo' : c}
                 </button>
               ))}
             </div>
@@ -136,36 +165,47 @@ export function AgendaPage({ events = AGENDA_EVENTS, now }: { events?: readonly 
                 onClick={() => {
                   setFilter('all');
                   setOnlyFree(false);
-                  setCategory('all');
                   setZone('all');
                 }}
               >
-                Ver toda la agenda
+                Ver todo
               </button>
             </div>
-          ) : (
+          ) : fixedCategory ? (
             <ul className="card-list">
               {visible.map((e) => (
                 <li key={e.id}>
-                  <article className="card event-card" aria-labelledby={`ev-${e.id}`}>
-                    <div className="card-top">
-                      <span className="badge badge--category">{e.category}</span>
-                      {e.free === true && <span className="badge badge--free">Gratis</span>}
-                    </div>
-                    <h2 id={`ev-${e.id}`} className="card-title">
-                      <Link to={agendaPath(e.id)}>{displayTitle(e.title)}</Link>
-                    </h2>
-                    <p className="event-when">
-                      <strong>{formatDates(e, today)}</strong>
-                    </p>
-                    {(e.venue || e.barrio) && (
-                      <p className="event-where">{[e.venue, e.barrio].filter(Boolean).join(' · ')}</p>
-                    )}
-                    <EventActions event={e} compact />
-                  </article>
+                  <EventCard event={e} today={today} headingLevel={2} />
                 </li>
               ))}
             </ul>
+          ) : (
+            // Agenda general: separada en secciones por categoría.
+            groupByCategory(visible).map(({ category, events: list }) => {
+              const headingId = `cat-${CATEGORY_INFO[category].slug}`;
+              return (
+                <section key={category} className="agenda-section" aria-labelledby={headingId}>
+                  <div className="section-head">
+                    <h2 id={headingId} className="section-title">
+                      {CATEGORY_INFO[category].label} <span className="section-count">{list.length}</span>
+                    </h2>
+                    {list.length > SECTION_PREVIEW && (
+                      <Link to={categoryPath(category)} className="section-link">
+                        Ver las {list.length}
+                        <span className="visually-hidden"> de {CATEGORY_INFO[category].label}</span>
+                      </Link>
+                    )}
+                  </div>
+                  <ul className="card-list">
+                    {list.slice(0, SECTION_PREVIEW).map((e) => (
+                      <li key={e.id}>
+                        <EventCard event={e} today={today} headingLevel={3} />
+                      </li>
+                    ))}
+                  </ul>
+                </section>
+              );
+            })
           )}
         </>
       )}

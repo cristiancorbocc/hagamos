@@ -143,14 +143,24 @@ export function parseWeekdays(text: string): number[] | undefined {
 /** Semana que declara la página: “Desde el lunes 26 de octubre al domingo 1 de noviembre”. */
 export function parseSourceWeek(pageText: string, reference: string): { start: string; end: string } | null {
   const t = normalize(pageText);
+  // Acepta “Desde el lunes 26 de octubre al domingo 1 de noviembre” y también
+  // “Desde el jueves 12 al domingo 15 de noviembre” (sin mes en el primer día).
   const m = new RegExp(
-    `desde el (?:${WEEKDAY_RE}) (\\d{1,2}) de (${MONTH_RE}) al (?:${WEEKDAY_RE}) (\\d{1,2}) de (${MONTH_RE})`,
+    `desde el (${WEEKDAY_RE}) (\\d{1,2})(?: de (${MONTH_RE}))? al (${WEEKDAY_RE}) (\\d{1,2}) de (${MONTH_RE})`,
   ).exec(t);
   if (!m) return null;
-  const start = resolveDayMonth(Number(m[1]), MONTHS.indexOf(m[2]!), reference);
-  const end = start ? resolveDayMonth(Number(m[3]), MONTHS.indexOf(m[4]!), start) : null;
-  if (!start || !end || end < start || daysBetween(start, end) > 13) return null;
-  return { start, end };
+  const day1 = Number(m[2]);
+  const day2 = Number(m[5]);
+  const month2 = MONTHS.indexOf(m[6]!);
+  // Sin mes en el primer día: el del segundo; si el primer día es mayor, la semana cruza de mes.
+  const month1 = m[3] ? MONTHS.indexOf(m[3]) : day1 > day2 ? (month2 + 11) % 12 : month2;
+  const end = resolveDayMonth(day2, month2, reference);
+  const startGuess = end ? resolveDayMonth(day1, month1, end) : null;
+  if (!startGuess || !end || startGuess > end || daysBetween(startGuess, end) > 13) return null;
+  // Verificación: los días de la semana publicados tienen que coincidir con el calendario.
+  const weekdayOf = (name: string) => WEEKDAYS.indexOf(name.replace(/^(sabado|domingo)s$/, '$1'));
+  if (fromIso(startGuess).getUTCDay() !== weekdayOf(m[1]!) || fromIso(end).getUTCDay() !== weekdayOf(m[4]!)) return null;
+  return { start: startGuess, end };
 }
 
 export type ScheduleResult =
@@ -348,12 +358,50 @@ export function normalizeItem(
 export const inWindow = (e: Pick<AgendaEvent, 'start' | 'end'>, today: string, windowDays = WINDOW_DAYS) =>
   e.end >= today && e.start <= addDays(today, windowDays);
 
+/** Título comparable: sin tildes, mayúsculas ni signos. */
+export const titleKey = (t: string) =>
+  t
+    .normalize('NFD')
+    .replace(/[̀-ͯ]/g, '')
+    .toLowerCase()
+    .replace(/[^a-z0-9]+/g, ' ')
+    .trim();
+
+const overlaps = (a: AgendaEvent, b: AgendaEvent) => a.start <= b.end && b.start <= a.end;
+
+/** Cuánto aporta una ficha: entradas, descripción, dirección y la lectura más reciente. */
+const richness = (e: AgendaEvent) =>
+  (e.ticketUrl ? 4 : 0) + (e.address ? 2 : 0) + (e.lat !== null ? 1 : 0) + Math.min(e.description.length, 400) / 400;
+
+/**
+ * Una actividad aparece una sola vez aunque la fuente cambie un detalle del horario (id nuevo)
+ * o la publiquen dos fuentes. Mismo título con fechas que se superponen = misma actividad:
+ * de la misma fuente gana la lectura más reciente; entre fuentes, la ficha más completa.
+ */
+export function dedupeEvents(events: AgendaEvent[]): AgendaEvent[] {
+  const kept: AgendaEvent[] = [];
+  for (const e of events) {
+    const i = kept.findIndex((k) => titleKey(k.title) === titleKey(e.title) && overlaps(k, e));
+    if (i === -1) {
+      kept.push(e);
+      continue;
+    }
+    const k = kept[i]!;
+    const better =
+      k.sourceName === e.sourceName
+        ? e.fetchedAt > k.fetchedAt || (e.fetchedAt === k.fetchedAt && richness(e) > richness(k))
+        : richness(e) > richness(k) || (richness(e) === richness(k) && e.fetchedAt > k.fetchedAt);
+    if (better) kept[i] = e;
+  }
+  return kept;
+}
+
 /** Combina lo nuevo con lo existente: actualiza por id, descarta lo vencido y ordena. */
 export function mergeEvents(existing: AgendaEvent[], incoming: AgendaEvent[], today: string): AgendaEvent[] {
   const byId = new Map<string, AgendaEvent>();
   for (const e of existing) if (inWindow(e, today)) byId.set(e.id, e);
   for (const e of incoming) if (inWindow(e, today)) byId.set(e.id, e);
-  return [...byId.values()].sort((a, b) => a.start.localeCompare(b.start) || a.title.localeCompare(b.title, 'es'));
+  return dedupeEvents([...byId.values()]).sort((a, b) => a.start.localeCompare(b.start) || a.title.localeCompare(b.title, 'es'));
 }
 
 /** Proceso completo sobre el HTML ya descargado. */

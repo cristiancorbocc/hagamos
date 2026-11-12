@@ -91,6 +91,7 @@ export type Route =
   | { name: 'how' }
   | { name: 'agenda' }
   | { name: 'event'; id: string }
+  | { name: 'category'; slug: string }
   | { name: 'not-found' };
 
 export function matchRoute(path: string): Route {
@@ -100,6 +101,8 @@ export function matchRoute(path: string): Route {
   if (clean === '/guardadas') return { name: 'saved' };
   if (clean === '/como-funciona') return { name: 'how' };
   if (clean === '/agenda') return { name: 'agenda' };
+  const category = /^\/agenda\/categoria\/([a-z-]+)$/.exec(clean);
+  if (category?.[1]) return { name: 'category', slug: category[1] };
   const event = /^\/agenda\/([^/]+)$/.exec(clean);
   if (event?.[1]) {
     try {

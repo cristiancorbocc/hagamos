@@ -86,9 +86,9 @@ describe('orden y filtro inicial de la agenda', () => {
     await user.click(screen.getByRole('button', { name: 'Oeste' }));
     expect(screen.getAllByRole('article')).toHaveLength(1);
     expect(screen.getByRole('link', { name: 'plata' })).toHaveAttribute('href', '/agenda/plata');
-    await user.click(screen.getByRole('button', { name: 'Teatro' }));
+    await user.click(screen.getByRole('button', { name: 'Solo gratis' }));
     expect(screen.getByText(/No hay actividades para este finde con esos filtros/)).toBeInTheDocument();
-    await user.click(screen.getByRole('button', { name: 'Ver toda la agenda' }));
+    await user.click(screen.getByRole('button', { name: 'Ver todo' }));
     expect(screen.getAllByRole('article')).toHaveLength(2);
   });
 });

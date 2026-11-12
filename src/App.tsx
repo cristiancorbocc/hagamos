@@ -2,6 +2,7 @@ import { useEffect, useRef } from 'react';
 import { ErrorBoundary } from './components/ErrorBoundary';
 import { Layout } from './components/Layout';
 import { AgendaPage } from './pages/AgendaPage';
+import { categoryFromSlug } from './events/categories';
 import { EventDetailPage } from './pages/EventDetailPage';
 import { HomePage } from './pages/HomePage';
 import { HowItWorksPage } from './pages/HowItWorksPage';
@@ -45,6 +46,10 @@ function Routes() {
       return <AgendaPage />;
     case 'event':
       return <EventDetailPage key={route.id} id={route.id} />;
+    case 'category': {
+      const category = categoryFromSlug(route.slug);
+      return category ? <AgendaPage key={route.slug} fixedCategory={category} /> : <NotFoundPage />;
+    }
     case 'not-found':
       return <NotFoundPage />;
   }

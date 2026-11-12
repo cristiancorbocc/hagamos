@@ -25,7 +25,7 @@ npm run build             # build de producción en dist/ (SIN borradores)
 npm run build:drafts      # build de revisión editorial (CON borradores etiquetados) — no publicar
 npm run preview           # sirve dist/ en http://localhost:4173
 npm run check             # lint + typecheck + test + build
-npm run import:agenda      # importa la agenda oficial (lo corre GitHub Actions cada lunes)
+npm run import:agenda      # importa la agenda oficial (lo corre GitHub Actions lunes, miércoles y viernes 9:00 de Buenos Aires)
 ```
 
 ### Borradores vs. producción
