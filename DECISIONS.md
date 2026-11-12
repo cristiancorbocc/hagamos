@@ -178,3 +178,10 @@ Verificación: lint, typecheck, 310/310 tests, build con 20 páginas pre-renderi
 - **Categorías:** la agenda general se agrupa en secciones por categoría (12 categorías fijas, hasta 4 por sección y “Ver las N”). Cada categoría tiene su página `/agenda/categoria/:slug`, pre-renderizada con JSON-LD de sus eventos. Reversible: es solo presentación sobre el mismo `events.json`.
 - **Sin duplicados:** `dedupeEvents` une actividades con el mismo título normalizado y fechas superpuestas. Misma fuente → gana la lectura más reciente (la fuente reescribió el horario y cambió el id). Distintas fuentes → gana la ficha más completa (entradas, dirección, descripción).
 - **Parser Turismo BA:** acepta el nuevo encabezado “Desde el jueves 12 al domingo 15 de noviembre”, con verificación de día de semana y cruce de mes.
+
+## Iteración 10: nunca una pantalla vacía y autoría de la IA (2026-11-12)
+
+- **Bug:** después de varias tandas con “Mostrame otros”, la sesión marcaba todo como visto y cualquier búsqueda (pareja, amigos, grupo) quedaba vacía con “Mostrámelos de nuevo”. Ahora primero van los planes no vistos, se completa hasta 3 con los que mejor encajan y, si ya se vieron todos, se reinicia con un aviso. Hay un test de regresión que falla con el código anterior.
+- **Copia honesta:** “Cómo funciona” decía que no usamos IA para generar planes, y era falso: los escribe Claude y los revisa una persona. Ahora el sitio dice que el proyecto es de Claude (sección “Quién está detrás”, FAQ y pie), que decide a partir de lo que hacen y cuentan quienes lo usan, y que el recomendador usa reglas fijas.
+- **Gobierno:** el usuario delegó el desarrollo completo en Claude (commit, merge y deploy sin validar cada cambio). Siguen necesitando a una persona el dinero, las cuentas, los mensajes a terceros y los datos personales reales.
+- **Cobertura de contenido (pendiente):** con los 21 planes aprobados quedan combinaciones flacas: salidas cortas afuera (1–2 planes) y planes largos gratis en casa (0–1). Próximo paso: escribir planes para esos huecos.

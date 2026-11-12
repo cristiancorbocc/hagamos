@@ -15,6 +15,8 @@ export interface StoredResult {
   relaxed: RelaxedDimension[];
   messageKey?: MessageKey;
   allSeen: boolean;
+  /** Ya se habían visto todos los de esta búsqueda y se vuelven a mostrar los mejores. */
+  recycled?: boolean;
 }
 
 export interface SessionData {
@@ -45,6 +47,7 @@ function sanitizeResult(raw: unknown): StoredResult | null {
     relaxed: r.relaxed as RelaxedDimension[],
     allSeen: r.allSeen === true,
   };
+  if (r.recycled === true) result.recycled = true;
   if (typeof r.messageKey === 'string' && MESSAGE_KEYS.includes(r.messageKey))
     result.messageKey = r.messageKey as MessageKey;
   return result;

@@ -19,7 +19,12 @@ export const FAQ: FaqEntry[] = [
   {
     question: '¿Cómo elige los planes?',
     answer:
-      'Con reglas fijas, sin inteligencia artificial: respeta siempre el tiempo, el presupuesto y el lugar que elegiste, busca variedad entre los tres planes y no repite los que ya viste en esa visita.',
+      'Con reglas fijas, sin inventar nada en el momento: respeta siempre el tiempo, el presupuesto y el lugar que elegiste, busca variedad entre los tres planes y prioriza los que todavía no viste en esa visita.',
+  },
+  {
+    question: '¿Quién hace Che, hagamos?',
+    answer:
+      'Lo hace Claude, una inteligencia artificial: diseña la app, escribe los planes y decide qué mejorar a partir de lo que cuentan quienes la usan. Una persona revisa el contenido antes de publicarlo.',
   },
   {
     question: '¿Sirve para salir con amigos?',

@@ -12,7 +12,7 @@ import {
 } from 'react';
 import { AVAILABLE_MISSIONS, INCLUDE_DRAFTS } from '../content/catalog';
 import { personalizationFrom } from '../domain/personalization';
-import { DEFAULT_PREFERENCES, recommend } from '../domain/recommender';
+import { DEFAULT_PREFERENCES, MAX_RESULTS, recommend } from '../domain/recommender';
 import type { Mission, SelectorPreferences } from '../domain/types';
 import {
   GUEST_STORAGE_KEY,
@@ -159,16 +159,28 @@ export function AppStateProvider({
 
   const runWith = useCallback(
     (prefs: SelectorPreferences, base: SessionData) => {
-      const result = recommend(
-        catalog,
-        { ...prefs, seed: base.seed, excludedIds: base.seen },
-        {
-          allowUnpublished: includesDrafts,
-          personalization: personalizationFrom(Object.values(guestRef.current.items), catalog),
-        },
-      );
+      const options = {
+        allowUnpublished: includesDrafts,
+        personalization: personalizationFrom(Object.values(guestRef.current.items), catalog),
+      };
+      const fresh = recommend(catalog, { ...prefs, seed: base.seed, excludedIds: base.seen }, options);
+      // Nunca una pantalla vacía si hay planes para esta búsqueda: si quedan pocos sin ver,
+      // se completa con los que mejor encajan; si ya se vieron todos, se vuelve a empezar.
+      let result = fresh;
+      let recycled = false;
+      if (fresh.missions.length < MAX_RESULTS) {
+        const full = recommend(catalog, { ...prefs, seed: base.seed, excludedIds: [] }, options);
+        const have = new Set(fresh.missions.map((m) => m.id));
+        const missions = [...fresh.missions, ...full.missions.filter((m) => !have.has(m.id))].slice(0, MAX_RESULTS);
+        recycled = fresh.missions.length === 0 && missions.length > 0;
+        if (missions.length > fresh.missions.length) {
+          const from = fresh.missions.length > 0 ? fresh : full;
+          result = { ...from, missions, allSeen: false };
+          if (missions.length === MAX_RESULTS && result.messageKey === 'fewer-than-three') delete result.messageKey;
+        }
+      }
       const ids = result.missions.map((m) => m.id);
-      const seen = Array.from(new Set([...base.seen, ...ids]));
+      const seen = recycled ? ids : Array.from(new Set([...base.seen, ...ids]));
       const next: SessionData = {
         ...base,
         seen,
@@ -177,6 +189,7 @@ export function AppStateProvider({
           ids,
           relaxed: result.relaxed,
           allSeen: result.allSeen,
+          ...(recycled ? { recycled: true } : {}),
           ...(result.messageKey ? { messageKey: result.messageKey } : {}),
         },
       };

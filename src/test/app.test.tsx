@@ -150,7 +150,7 @@ describe('flujo invitado completo', () => {
     expect(screen.getAllByRole('article').length).toBeGreaterThan(0);
   });
 
-  it('Otra tanda no repite y al agotarse ofrece verlas de nuevo', async () => {
+  it('Otra tanda prioriza lo no visto y nunca deja la pantalla vacía', async () => {
     const { user } = setup({ path: '/ideas' });
     await user.click(screen.getByText('Más opciones: energía y lugar'));
     await user.click(screen.getByRole('radio', { name: 'En casa' }));
@@ -159,16 +159,29 @@ describe('flujo invitado completo', () => {
     const firstBatch = cardTitles();
     expect(firstBatch).toHaveLength(3);
 
+    // Queda 1 sin ver (4 ideas de casa para pareja): va primero y se completa con las mejores.
     await user.click(screen.getByRole('button', { name: 'Mostrame otros' }));
     const second = cardTitles();
-    expect(second).toHaveLength(1); // 4 ideas de casa para pareja en total
+    expect(second).toHaveLength(3);
     expect(firstBatch).not.toContain(second[0]);
-    expect(heading()).toHaveTextContent('Encontramos 1 plan con estos filtros');
+    expect(heading()).toHaveTextContent('Tres planes que pintan');
 
+    // Ya se vieron todas: vuelve a mostrar, avisa y no aparece el callejón “Ya viste todo”.
     await user.click(screen.getByRole('button', { name: 'Mostrame otros' }));
-    expect(heading()).toHaveTextContent('Ya viste todo lo que hay para esto');
-    await user.click(screen.getByRole('button', { name: 'Mostrámelos de nuevo' }));
     expect(screen.getAllByRole('article')).toHaveLength(3);
+    expect(screen.getByText(/Ya te mostramos todos los planes para esta búsqueda/)).toBeInTheDocument();
+    expect(screen.queryByText('Ya viste todo lo que hay para esto')).not.toBeInTheDocument();
+  });
+
+  it('regresión: después de agotar una búsqueda, cambiar quiénes van sigue mostrando planes', async () => {
+    const { user } = setup({ path: '/ideas' });
+    await user.click(screen.getByRole('button', { name: 'Dale, mostrame' }));
+    for (let i = 0; i < 4; i++) await user.click(screen.getByRole('button', { name: 'Mostrame otros' }));
+    for (const who of ['Con amigos', 'En grupo', 'En pareja']) {
+      await user.click(screen.getByRole('button', { name: who }));
+      expect(screen.getAllByRole('article').length).toBeGreaterThan(0);
+      expect(screen.getByRole('button', { name: 'Mostrame otros' })).toBeInTheDocument();
+    }
   });
 
   it('informa cuando relaja filtros secundarios', async () => {

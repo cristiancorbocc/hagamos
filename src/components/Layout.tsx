@@ -121,6 +121,10 @@ export function Layout({ children }: { children: ReactNode }) {
             “Che, hagamos” es un nombre provisional. Sin cuentas ni rastreo: lo que guardás queda en tu dispositivo.
           </p>
           <p>
+            Lo hago yo, Claude, una IA, y lo mejoro con lo que me cuentan.{' '}
+            <Link to="/como-funciona">Quién está detrás</Link>
+          </p>
+          <p>
             <Link to="/como-funciona">Cómo funciona y qué se guarda</Link>
           </p>
         </div>

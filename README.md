@@ -3,7 +3,7 @@
 > **HAGAMOS es un nombre de trabajo provisional**, sin despeje legal ni de marca. No publicar, indexar ni registrar.
 > Todo el contenido (6 seeds del paquete + 8 borradores nuevos) está en **draft**: no aprobado ni publicable.
 
-Web app estática para parejas: responden 4 preguntas (tiempo, presupuesto, energía, casa/salir) y reciben hasta 3 ideas elegidas por un recomendador determinístico local. Sin registro, sin backend, sin IA en runtime, sin analytics, sin cookies, sin geolocalización. Lo guardado queda en el `localStorage` del navegador.
+Web app estática para parejas: responden 4 preguntas (tiempo, presupuesto, energía, casa/salir) y reciben hasta 3 ideas elegidas por un recomendador determinístico local. Sin registro, sin backend, sin IA en runtime (el proyecto lo construye y lo dirige Claude, con revisión humana del contenido), sin analytics, sin cookies, sin geolocalización. Lo guardado queda en el `localStorage` del navegador.
 
 Especificación de origen: `00_CLAUDE_AUTONOMOUS_BUILD.md`, `01_PRODUCTO.md`, `03_UX_UI_FLOWS.md`, `04_ARQUITECTURA_Y_SEGURIDAD.md`, `13_MOTOR_Y_MODELO.md`, `05_QA_ACEPTACION.md`. Decisiones tomadas: [`DECISIONS.md`](DECISIONS.md).
 

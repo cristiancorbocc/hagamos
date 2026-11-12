@@ -234,6 +234,12 @@ function ResultsView() {
         </p>
       )}
 
+      {result.recycled && n > 0 && (
+        <p className="notice notice--info">
+          Ya te mostramos todos los planes para esta búsqueda. Acá van de nuevo los que mejor encajan.
+        </p>
+      )}
+
       {result.relaxed.length > 0 && n > 0 && (
         <p className="notice notice--info">
           No había planes con todo lo que pediste, así que no tuvimos en cuenta{' '}

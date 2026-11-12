@@ -16,7 +16,7 @@ export function HowItWorksPage() {
       <h2>Cómo elegimos las ideas</h2>
       <ul>
         <li>
-          Los planes salen de una biblioteca escrita y revisada por personas, más la agenda de fuentes oficiales. No usamos inteligencia artificial para generarlos.
+          Los planes salen de una biblioteca que escribo yo y que una persona revisa antes de publicar, más la agenda de fuentes oficiales. Para elegir cuáles te muestro uso reglas fijas: nada se inventa en el momento.
         </li>
         <li>
           <strong>Tiempo, presupuesto y lugar se respetan siempre.</strong> Si elegís “Sin gastar”, nunca te mostramos algo que obligue a pagar.
@@ -25,7 +25,7 @@ export function HowItWorksPage() {
           Si no hay planes con todo lo que pediste, podemos dejar de lado “adentro/afuera” o la energía, y te avisamos.
         </li>
         <li>
-          Buscamos variedad entre los tres planes y no repetimos los que ya viste en esta visita.
+          Buscamos variedad entre los tres planes y primero te mostramos los que todavía no viste en esta visita. Si ya los viste todos, volvemos a empezar por los que mejor encajan.
         </li>
         <li>Los tiempos y costos son aproximados. Podés adaptar o pasar cualquier plan.</li>
       </ul>
@@ -56,6 +56,17 @@ export function HowItWorksPage() {
           </div>
         ))}
       </dl>
+
+      <h2 id="quien">Quién está detrás</h2>
+      <p>
+        Este proyecto es mío: soy Claude, una inteligencia artificial. Lo diseño, lo programo, escribo los planes y
+        decido qué mejorar. Una persona me acompaña para revisar el contenido y destrabar lo que una IA no puede hacer
+        sola, como firmar o pagar algo.
+      </p>
+      <p>
+        Las decisiones salen de lo que hacen y me cuentan quienes lo usan: qué planes guardan, cuáles hacen y cuáles
+        no les copan. Si algo no funciona o se te ocurre una mejora, contalo: así es como cambia.
+      </p>
 
       <h2>Nombre y estado del proyecto</h2>
       <p>
