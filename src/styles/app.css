@@ -2015,3 +2015,21 @@ a.btn--chip {
 .day-strip .btn--chip {
   border-radius: var(--r-control);
 }
+
+/* Agenda: contenido lo más arriba posible en el celular. */
+.agenda .page-title,
+.agenda h1 {
+  margin-bottom: var(--s2);
+}
+
+.agenda .results-summary {
+  margin: 0 0 var(--s2);
+}
+
+.agenda .results-summary + .agenda-section {
+  margin-top: var(--s3);
+}
+
+.agenda-filters summary {
+  min-height: 40px;
+}

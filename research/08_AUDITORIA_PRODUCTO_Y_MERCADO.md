@@ -21,7 +21,7 @@ Medido sobre producción antes de los cambios.
 
 | Hallazgo | Impacto | Estado |
 | --- | --- | --- |
-| En la agenda, la primera actividad aparecía a 540 px de 812: tres filas de filtros ocupaban la pantalla | Alto: había que scrollear para ver contenido | **Hecho.** Calendario en una fila, categorías en otra, y gratis/zona plegados en "Filtros". La primera actividad sube ~100 px |
+| En la agenda, la primera actividad aparecía a 540 px de 812: tres filas de filtros ocupaban la pantalla | Alto: había que scrollear para ver contenido | **Hecho.** Calendario en una fila, categorías en otra, y gratis/zona plegados en "Filtros". Además se quitó el párrafo de relleno. Medido: la primera actividad pasó de 540 px a 451 px (con la franja beta de 32 px incluida) y ahora entra entera en la primera pantalla |
 | No se podía elegir un día concreto: solo hoy, finde, 7 días o todo | Alto: "¿qué hay el sábado 21?" no tenía respuesta | **Hecho.** Tira de 14 días con cuántas actividades hay, más "Otra fecha" hasta 90 días |
 | Al volver de una actividad se perdía el filtro elegido | Medio | **Hecho.** El día queda en la dirección (`?fecha=`), sobrevive a "Atrás" y se puede compartir |
 | El título de la tarjeta era un blanco de 30 px de alto (mínimo recomendado: 44) | Medio: errores al tocar | **Hecho.** Toda la tarjeta lleva al detalle |

@@ -88,7 +88,12 @@ export function AgendaPage({ events = AGENDA_EVENTS, now, fixedCategory }: Agend
   const stripRef = useRef<HTMLDivElement>(null);
   useEffect(() => {
     const pressed = stripRef.current?.querySelector<HTMLElement>('[aria-pressed="true"]');
-    if (pressed && typeof pressed.scrollIntoView === 'function') pressed.scrollIntoView({ inline: 'center', block: 'nearest' });
+    const strip = stripRef.current;
+    if (!strip || !pressed || typeof pressed.scrollIntoView !== 'function') return;
+    // Solo se desplaza si el día elegido quedó fuera de la vista (no al abrir en “Hoy”).
+    const box = strip.getBoundingClientRect();
+    const day = pressed.getBoundingClientRect();
+    if (day.left < box.left || day.right > box.right) pressed.scrollIntoView({ inline: 'center', block: 'nearest' });
   }, [when]);
 
   // Al cambiar de categoría se conserva el día elegido; el href queda limpio para buscadores.
@@ -124,11 +129,7 @@ export function AgendaPage({ events = AGENDA_EVENTS, now, fixedCategory }: Agend
         </p>
       )}
       <PageHeading title={title} />
-      <p className="lead lead--small">
-        {fixedCategory
-          ? `Todo lo que hay de ${CATEGORY_INFO[fixedCategory].label.toLowerCase()} en la ciudad para los próximos 90 días.`
-          : 'Teatro, música, cine, ferias y más. Elegí el día y mirá qué hay.'}
-      </p>
+      {/* Sin párrafo de relleno arriba: lo primero que se ve son los días y las actividades. */}
 
       {scoped.length === 0 ? (
         <div className="empty-state">
@@ -280,6 +281,9 @@ export function AgendaPage({ events = AGENDA_EVENTS, now, fixedCategory }: Agend
       )}
 
       <p className="agenda-source">
+        {fixedCategory
+          ? `Todo lo que hay de ${CATEGORY_INFO[fixedCategory].label.toLowerCase()} en la ciudad para los próximos 90 días. `
+          : 'Teatro, música, cine, ferias y más en la ciudad, para los próximos 90 días. '}
         Fuentes:{' '}
         {sourceNames.length > 0 ? (
           sourceNames.join('; ')
