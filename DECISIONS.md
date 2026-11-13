@@ -196,7 +196,7 @@ Verificación: lint, typecheck, 310/310 tests, build con 20 páginas pre-renderi
 ## Iteración 12: En familia por edad, calendario y auditoría (2026-11-13)
 
 - **En familia:** nueva audiencia `family` con edad de los chicos (`baby` 0 a 1, `toddler` 1 a 3, `preschool` 3 a 6, `kid` 6 o más). La edad es regla dura del recomendador. El schema exige `ages` y al menos una nota de seguridad en todo plan de familia, y rechaza `ages` en el resto. Las preferencias guardadas antes migran solas (`ages: 'any'`).
-- **Contenido:** 20 planes en `src/content/missions_family_claude.json`, generados con `scripts/build-family-plans.mjs`. Quedan como **borrador** (no los apruebo yo): se ven etiquetados mientras dure la beta. Ninguno obliga a gastar.
+- **Contenido:** 20 planes en `src/content/missions_family_claude.json`, generados con `scripts/build-family-plans.mjs`. Nacieron como borrador; el dueño los revisó y aprobó el 2026-11-13 (los 20), con un ajuste: `familia-020` quedó solo para 6 o más. Ninguno obliga a gastar.
 - **Páginas:** `/familia` y `/familia/{bebes,1-a-3,3-a-6,6-o-mas}`, pre-renderizadas con ItemList, FAQPage y migas.
 - **Calendario:** la agenda tiene una tira de 14 días con la cantidad de actividades por día y "Otra fecha" (hasta 90 días). El día elegido vive en la URL (`?fecha=AAAA-MM-DD` o `?cuando=hoy|finde|semana|todo`): se comparte, sobrevive a "Atrás" y se conserva al cambiar de categoría. Los `href` quedan limpios para buscadores.
 - **UX (auditoría en 375 px):** gratis y zona pasan a un bloque plegable; toda la tarjeta lleva al detalle; botones de plan en una fila; links del pie de 44 px; fechas de tres días legibles. Se quitó el atajo "Próximos 7 días" de la interfaz (lo reemplaza la tira).

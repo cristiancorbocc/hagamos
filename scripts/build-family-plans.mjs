@@ -1,5 +1,6 @@
 // Genera src/content/missions_family_claude.json a partir de una lista compacta.
-// Los planes para familia nacen como borradores: los aprueba una persona, nunca este script.
+// Revisión editorial del dueño (2026-11-13): los 20 aprobados; “Exploradores de un barrio nuevo” solo para 6 o más.
+// Un plan nuevo se agrega con status "draft" y lo aprueba una persona.
 // Uso: node scripts/build-family-plans.mjs
 import { writeFileSync } from 'node:fs';
 import { dirname, join } from 'node:path';
@@ -7,6 +8,7 @@ import { fileURLToPath } from 'node:url';
 
 const root = join(dirname(fileURLToPath(import.meta.url)), '..');
 const CREATED = '2026-11-13T00:00:00Z';
+const REVIEWED = '2026-11-13T12:00:00Z';
 
 const SUPERVISION = 'Un adulto acompaña y mira todo el tiempo: el plan no reemplaza el cuidado.';
 const ADAPT = 'Cada chico tiene su ritmo: si no se engancha o se cansa, cortan y prueban otro día.';
@@ -588,7 +590,7 @@ const PLANS = [
   },
   {
     id: 'familia-020',
-    ages: ['preschool', 'kid'],
+    ages: ['kid'],
     title: 'Exploradores de un barrio nuevo',
     hook: 'Una tarde para conocer un barrio de la ciudad al que nunca fueron, con un mapa dibujado a mano.',
     steps: [
@@ -643,10 +645,10 @@ const out = PLANS.map((p) => ({
   variants: p.variants,
   safetyNotes: p.safety,
   accessibilityNotes: p.accessibility,
-  editorialStatus: 'draft',
-  published: false,
+  editorialStatus: p.status ?? 'approved',
+  published: (p.status ?? 'approved') === 'approved',
   createdAt: CREATED,
-  updatedAt: CREATED,
+  updatedAt: REVIEWED,
 }));
 
 writeFileSync(join(root, 'src', 'content', 'missions_family_claude.json'), `${JSON.stringify(out, null, 2)}\n`);

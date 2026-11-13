@@ -42,14 +42,14 @@ describe('catálogo', () => {
     expect(count("group")).toBeGreaterThanOrEqual(10);
   });
 
-  it("familia: 20 borradores (los aprueba una persona), todos con edades y nota de seguridad", () => {
+  it("familia: 20 planes aprobados por el dueño (2026-11-13), todos con edades y nota de seguridad", () => {
     const family = ALL_MISSIONS.filter((m) => m.id.startsWith("familia-"));
     expect(validateCatalog(familyDrafts).errors).toEqual([]);
     expect(family).toHaveLength(20);
     for (const m of family) {
       expect(m.audience).toEqual(["family"]);
-      expect(m.editorialStatus).toBe("draft");
-      expect(m.published).toBe(false);
+      expect(m.editorialStatus).toBe("approved");
+      expect(m.published).toBe(true);
       expect(m.ages?.length).toBeGreaterThan(0);
       expect(m.safetyNotes.length).toBeGreaterThan(0);
       expect(m.requiredCost).toBe(false);
@@ -67,6 +67,10 @@ describe('catálogo', () => {
         for (const m of res.missions) expect(m.ages).toContain(ages);
       }
     }
+  });
+
+  it("familia: “Exploradores de un barrio nuevo” quedó solo para 6 o más", () => {
+    expect(ALL_MISSIONS.find((m) => m.id === "familia-020")?.ages).toEqual(["kid"]);
   });
 
   it("familia: un plan para otra edad nunca aparece (regla dura)", () => {

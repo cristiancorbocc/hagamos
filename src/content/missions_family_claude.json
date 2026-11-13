@@ -47,10 +47,10 @@
     "accessibilityNotes": [
       "Se puede hacer en la cama o en un sillón amplio si el piso no es cómodo para el adulto."
     ],
-    "editorialStatus": "draft",
-    "published": false,
+    "editorialStatus": "approved",
+    "published": true,
     "createdAt": "2026-11-13T00:00:00Z",
-    "updatedAt": "2026-11-13T00:00:00Z"
+    "updatedAt": "2026-11-13T12:00:00Z"
   },
   {
     "id": "familia-002",
@@ -100,10 +100,10 @@
     "accessibilityNotes": [
       "El adulto puede estar sentado en una silla baja con el bebé sobre una colchoneta elevada y firme."
     ],
-    "editorialStatus": "draft",
-    "published": false,
+    "editorialStatus": "approved",
+    "published": true,
     "createdAt": "2026-11-13T00:00:00Z",
-    "updatedAt": "2026-11-13T00:00:00Z"
+    "updatedAt": "2026-11-13T12:00:00Z"
   },
   {
     "id": "familia-003",
@@ -154,10 +154,10 @@
     "accessibilityNotes": [
       "Se puede marcar el ritmo con palmas o sobre la mesa, sin sentarse en el piso."
     ],
-    "editorialStatus": "draft",
-    "published": false,
+    "editorialStatus": "approved",
+    "published": true,
     "createdAt": "2026-11-13T00:00:00Z",
-    "updatedAt": "2026-11-13T00:00:00Z"
+    "updatedAt": "2026-11-13T12:00:00Z"
   },
   {
     "id": "familia-004",
@@ -209,10 +209,10 @@
     "accessibilityNotes": [
       "Elijan veredas anchas y rampas que ya conozcan; la app no verifica el estado de las veredas."
     ],
-    "editorialStatus": "draft",
-    "published": false,
+    "editorialStatus": "approved",
+    "published": true,
     "createdAt": "2026-11-13T00:00:00Z",
-    "updatedAt": "2026-11-13T00:00:00Z"
+    "updatedAt": "2026-11-13T12:00:00Z"
   },
   {
     "id": "familia-005",
@@ -268,10 +268,10 @@
     "accessibilityNotes": [
       "Pueden usar un banco o una mesa de la plaza en lugar del pasto."
     ],
-    "editorialStatus": "draft",
-    "published": false,
+    "editorialStatus": "approved",
+    "published": true,
     "createdAt": "2026-11-13T00:00:00Z",
-    "updatedAt": "2026-11-13T00:00:00Z"
+    "updatedAt": "2026-11-13T12:00:00Z"
   },
   {
     "id": "familia-006",
@@ -324,10 +324,10 @@
     "accessibilityNotes": [
       "Cada tramo se puede adaptar: rodar, gatear o pasar por al lado también vale."
     ],
-    "editorialStatus": "draft",
-    "published": false,
+    "editorialStatus": "approved",
+    "published": true,
     "createdAt": "2026-11-13T00:00:00Z",
-    "updatedAt": "2026-11-13T00:00:00Z"
+    "updatedAt": "2026-11-13T12:00:00Z"
   },
   {
     "id": "familia-007",
@@ -378,10 +378,10 @@
     "accessibilityNotes": [
       "Se puede hacer desde el cochecito o sentados en un banco, mirando alrededor."
     ],
-    "editorialStatus": "draft",
-    "published": false,
+    "editorialStatus": "approved",
+    "published": true,
     "createdAt": "2026-11-13T00:00:00Z",
-    "updatedAt": "2026-11-13T00:00:00Z"
+    "updatedAt": "2026-11-13T12:00:00Z"
   },
   {
     "id": "familia-008",
@@ -433,10 +433,10 @@
     "accessibilityNotes": [
       "Para chicos con baja visión, usen un cuento con texturas o cuéntenlo con voces y sonidos."
     ],
-    "editorialStatus": "draft",
-    "published": false,
+    "editorialStatus": "approved",
+    "published": true,
     "createdAt": "2026-11-13T00:00:00Z",
-    "updatedAt": "2026-11-13T00:00:00Z"
+    "updatedAt": "2026-11-13T12:00:00Z"
   },
   {
     "id": "familia-009",
@@ -486,10 +486,10 @@
     "accessibilityNotes": [
       "Se puede jugar sentado o en silla de ruedas: la estatua es de la cintura para arriba."
     ],
-    "editorialStatus": "draft",
-    "published": false,
+    "editorialStatus": "approved",
+    "published": true,
     "createdAt": "2026-11-13T00:00:00Z",
-    "updatedAt": "2026-11-13T00:00:00Z"
+    "updatedAt": "2026-11-13T12:00:00Z"
   },
   {
     "id": "familia-010",
@@ -545,10 +545,10 @@
     "accessibilityNotes": [
       "Armen la carpa con una entrada amplia y a la altura que le sirva a cada integrante."
     ],
-    "editorialStatus": "draft",
-    "published": false,
+    "editorialStatus": "approved",
+    "published": true,
     "createdAt": "2026-11-13T00:00:00Z",
-    "updatedAt": "2026-11-13T00:00:00Z"
+    "updatedAt": "2026-11-13T12:00:00Z"
   },
   {
     "id": "familia-011",
@@ -603,10 +603,10 @@
     "accessibilityNotes": [
       "Armen la mesa de trabajo a una altura cómoda para todos; se puede cocinar sentado."
     ],
-    "editorialStatus": "draft",
-    "published": false,
+    "editorialStatus": "approved",
+    "published": true,
     "createdAt": "2026-11-13T00:00:00Z",
-    "updatedAt": "2026-11-13T00:00:00Z"
+    "updatedAt": "2026-11-13T12:00:00Z"
   },
   {
     "id": "familia-012",
@@ -662,10 +662,10 @@
     "accessibilityNotes": [
       "Las pistas pueden ser sonoras o al tacto, y los escondites a una altura alcanzable para todos."
     ],
-    "editorialStatus": "draft",
-    "published": false,
+    "editorialStatus": "approved",
+    "published": true,
     "createdAt": "2026-11-13T00:00:00Z",
-    "updatedAt": "2026-11-13T00:00:00Z"
+    "updatedAt": "2026-11-13T12:00:00Z"
   },
   {
     "id": "familia-013",
@@ -718,10 +718,10 @@
     "accessibilityNotes": [
       "Se puede hacer desde un banco o por los senderos firmes de la plaza."
     ],
-    "editorialStatus": "draft",
-    "published": false,
+    "editorialStatus": "approved",
+    "published": true,
     "createdAt": "2026-11-13T00:00:00Z",
-    "updatedAt": "2026-11-13T00:00:00Z"
+    "updatedAt": "2026-11-13T12:00:00Z"
   },
   {
     "id": "familia-014",
@@ -774,10 +774,10 @@
     "accessibilityNotes": [
       "La obra se puede hacer sentados a la mesa, con el borde como escenario."
     ],
-    "editorialStatus": "draft",
-    "published": false,
+    "editorialStatus": "approved",
+    "published": true,
     "createdAt": "2026-11-13T00:00:00Z",
-    "updatedAt": "2026-11-13T00:00:00Z"
+    "updatedAt": "2026-11-13T12:00:00Z"
   },
   {
     "id": "familia-015",
@@ -832,10 +832,10 @@
     "accessibilityNotes": [
       "Activen subtítulos o audiodescripción si alguien de la familia los usa."
     ],
-    "editorialStatus": "draft",
-    "published": false,
+    "editorialStatus": "approved",
+    "published": true,
     "createdAt": "2026-11-13T00:00:00Z",
-    "updatedAt": "2026-11-13T00:00:00Z"
+    "updatedAt": "2026-11-13T12:00:00Z"
   },
   {
     "id": "familia-016",
@@ -890,10 +890,10 @@
     "accessibilityNotes": [
       "Amasar se puede hacer sentado; la masa blanda sirve para manos con poca fuerza."
     ],
-    "editorialStatus": "draft",
-    "published": false,
+    "editorialStatus": "approved",
+    "published": true,
     "createdAt": "2026-11-13T00:00:00Z",
-    "updatedAt": "2026-11-13T00:00:00Z"
+    "updatedAt": "2026-11-13T12:00:00Z"
   },
   {
     "id": "familia-017",
@@ -948,10 +948,10 @@
     "accessibilityNotes": [
       "Consulten antes si el museo tiene rampas, ascensor y lugares para sentarse."
     ],
-    "editorialStatus": "draft",
-    "published": false,
+    "editorialStatus": "approved",
+    "published": true,
     "createdAt": "2026-11-13T00:00:00Z",
-    "updatedAt": "2026-11-13T00:00:00Z"
+    "updatedAt": "2026-11-13T12:00:00Z"
   },
   {
     "id": "familia-018",
@@ -1001,10 +1001,10 @@
     "accessibilityNotes": [
       "Elijan juegos que no dependan de leer rápido ni de motricidad fina si a alguien le cuesta."
     ],
-    "editorialStatus": "draft",
-    "published": false,
+    "editorialStatus": "approved",
+    "published": true,
     "createdAt": "2026-11-13T00:00:00Z",
-    "updatedAt": "2026-11-13T00:00:00Z"
+    "updatedAt": "2026-11-13T12:00:00Z"
   },
   {
     "id": "familia-019",
@@ -1059,10 +1059,10 @@
     "accessibilityNotes": [
       "Se puede hacer caminando, en triciclo o con silla de ruedas por senderos firmes."
     ],
-    "editorialStatus": "draft",
-    "published": false,
+    "editorialStatus": "approved",
+    "published": true,
     "createdAt": "2026-11-13T00:00:00Z",
-    "updatedAt": "2026-11-13T00:00:00Z"
+    "updatedAt": "2026-11-13T12:00:00Z"
   },
   {
     "id": "familia-020",
@@ -1072,7 +1072,6 @@
       "family"
     ],
     "ages": [
-      "preschool",
       "kid"
     ],
     "title": "Exploradores de un barrio nuevo",
@@ -1119,9 +1118,9 @@
     "accessibilityNotes": [
       "Planifiquen un recorrido corto, con lugares para sentarse y transporte accesible si lo necesitan."
     ],
-    "editorialStatus": "draft",
-    "published": false,
+    "editorialStatus": "approved",
+    "published": true,
     "createdAt": "2026-11-13T00:00:00Z",
-    "updatedAt": "2026-11-13T00:00:00Z"
+    "updatedAt": "2026-11-13T12:00:00Z"
   }
 ]

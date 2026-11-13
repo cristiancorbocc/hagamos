@@ -37,7 +37,7 @@ Medido sobre producción antes de los cambios.
 
 - **Audiencia nueva "En familia"** con edad de los chicos: 0 a 1 año, 1 a 3, 3 a 6 y 6 o más. La edad es regla dura: si elegís 0 a 1, nunca aparece un plan para otra edad.
 - **20 planes nuevos** escritos para familia, todos sin gasto obligatorio, con nota de seguridad obligatoria (el schema rechaza un plan de familia sin edades o sin nota de seguridad) y variante para lluvia.
-- **Estado editorial:** quedan como **Borrador** hasta que una persona los revise. Tratándose de chicos, esa revisión importa más que en cualquier otro contenido.
+- **Estado editorial:** el dueño los revisó y aprobó el 2026-11-13; "Exploradores de un barrio nuevo" quedó solo para 6 o más.
 - **Páginas nuevas:** `/familia` y una por edad (`/familia/bebes`, `/familia/1-a-3`, `/familia/3-a-6`, `/familia/6-o-mas`), con la agenda "Para chicos" y preguntas frecuentes.
 - **Límite conocido:** la agenda no trae edad recomendada por actividad; la página lo avisa.
 
