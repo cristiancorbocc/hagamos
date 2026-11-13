@@ -68,6 +68,7 @@ describe('páginas y metadatos', () => {
       ['/como-funciona', 'como-funciona.html'],
       ['/idea/idea-x', 'idea/idea-x.html'],
       ['/guardadas', 'guardadas.html'],
+      ['/redes', 'redes.html'],
       ['/404', '404.html'],
     ]);
   });

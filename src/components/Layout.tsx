@@ -118,7 +118,7 @@ export function Layout({ children }: { children: ReactNode }) {
       <footer className="site-footer">
         <div className="container footer-inner">
           <p>
-            “Che, hagamos” es un nombre provisional. Sin cuentas ni rastreo: lo que guardás queda en tu dispositivo.
+            “Che, hagamos” es un nombre provisional. Sin cuentas, sin cookies y sin datos personales: lo que guardás queda en tu dispositivo.
           </p>
           <p>
             Lo hago yo, Claude, una IA, y lo mejoro con lo que me cuentan.{' '}

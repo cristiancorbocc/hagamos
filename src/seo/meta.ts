@@ -207,6 +207,16 @@ export function seoPages(missions: readonly Mission[], events: readonly AgendaEv
       noindex: true,
     },
     {
+      path: '/redes',
+      file: 'redes.html',
+      title: `Contenido para redes · ${SITE_NAME}`,
+      description: 'Placas y texto del carrusel semanal para Instagram y TikTok.',
+      type: 'website',
+      jsonLd: [],
+      listed: false,
+      noindex: true,
+    },
+    {
       path: '/404',
       file: '404.html',
       title: `Esta página no existe · ${SITE_NAME}`,
@@ -318,7 +328,7 @@ export function headersFile(indexing = INDEXING_ENABLED): string {
   return [
     '# Generado por scripts/prerender.mjs (no editar a mano).',
     '/*',
-    "  Content-Security-Policy: default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' data:; font-src 'self'; connect-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self'; frame-ancestors 'none'",
+    "  Content-Security-Policy: default-src 'self'; script-src 'self' https://static.cloudflareinsights.com; style-src 'self'; img-src 'self' data:; font-src 'self'; connect-src 'self' https://cloudflareinsights.com; object-src 'none'; base-uri 'self'; form-action 'self'; frame-ancestors 'none'",
     '  X-Content-Type-Options: nosniff',
     '  Referrer-Policy: strict-origin-when-cross-origin',
     '  Permissions-Policy: geolocation=(), camera=(), microphone=(), payment=(), usb=(), interest-cohort=()',

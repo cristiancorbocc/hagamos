@@ -39,8 +39,13 @@ export function HowItWorksPage() {
           Mientras la pestaña esté abierta: qué planes ya viste, para no repetirlos.
         </li>
         <li>
-          No pedimos nombre, email, ubicación ni datos de la relación. No hay cuentas, cookies de
-          seguimiento ni analítica. Nada se envía a un servidor.
+          No pedimos nombre, email, ubicación ni datos de la relación. No hay cuentas ni cookies, y lo que
+          guardás nunca sale de tu navegador.
+        </li>
+        <li>
+          Para saber qué páginas sirven contamos visitas de forma anónima con Cloudflare Web Analytics: sin cookies,
+          sin huella del navegador y sin seguirte entre sitios. Solo vemos totales, como cuántas personas abrieron la
+          agenda.
         </li>
         <li>
           Al compartir un plan se comparte solo ese plan y su link, nunca tu búsqueda ni tu lista.

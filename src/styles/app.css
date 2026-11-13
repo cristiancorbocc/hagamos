@@ -1715,3 +1715,32 @@ a.btn--chip {
   font-weight: 700;
   vertical-align: middle;
 }
+
+/* /redes: placas del carrusel semanal */
+.social-caption {
+  width: 100%;
+  font: inherit;
+  font-size: 0.95rem;
+  padding: 12px;
+  border-radius: 12px;
+  border: 1px solid var(--border, #ccc);
+  background: var(--surface, #fff);
+  color: inherit;
+}
+.social-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(160px, 1fr));
+  gap: 16px;
+}
+.social-slide {
+  margin: 0;
+  display: grid;
+  gap: 8px;
+}
+.social-slide canvas {
+  width: 100%;
+  height: auto;
+  aspect-ratio: 4 / 5;
+  border-radius: 12px;
+  box-shadow: 0 1px 4px rgb(0 0 0 / 0.15);
+}

@@ -44,6 +44,6 @@ export const FAQ: FaqEntry[] = [
   {
     question: '¿Qué datos guarda?',
     answer:
-      'Solo lo que vos guardás, en tu propio navegador. No hay cuentas, cookies de rastreo ni analítica, y podés borrar todo desde la app.',
+      'Lo que vos guardás queda solo en tu navegador y podés borrarlo desde la app. No hay cuentas ni cookies. Contamos visitas de forma anónima, sin cookies ni datos personales, para saber qué páginas sirven.',
   },
 ];

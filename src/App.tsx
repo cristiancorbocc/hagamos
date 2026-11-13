@@ -4,6 +4,7 @@ import { Layout } from './components/Layout';
 import { AgendaPage } from './pages/AgendaPage';
 import { categoryFromSlug } from './events/categories';
 import { EventDetailPage } from './pages/EventDetailPage';
+import { SocialPage } from './pages/SocialPage';
 import { HomePage } from './pages/HomePage';
 import { HowItWorksPage } from './pages/HowItWorksPage';
 import { IdeaDetailPage } from './pages/IdeaDetailPage';
@@ -46,6 +47,8 @@ function Routes() {
       return <AgendaPage />;
     case 'event':
       return <EventDetailPage key={route.id} id={route.id} />;
+    case 'social':
+      return <SocialPage />;
     case 'category': {
       const category = categoryFromSlug(route.slug);
       return category ? <AgendaPage key={route.slug} fixedCategory={category} /> : <NotFoundPage />;
