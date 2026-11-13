@@ -4,6 +4,8 @@ import { Layout } from './components/Layout';
 import { AgendaPage } from './pages/AgendaPage';
 import { categoryFromSlug } from './events/categories';
 import { EventDetailPage } from './pages/EventDetailPage';
+import { ageFromSlug } from './family/family';
+import { FamilyPage } from './pages/FamilyPage';
 import { SocialPage } from './pages/SocialPage';
 import { HomePage } from './pages/HomePage';
 import { HowItWorksPage } from './pages/HowItWorksPage';
@@ -47,6 +49,11 @@ function Routes() {
       return <AgendaPage />;
     case 'event':
       return <EventDetailPage key={route.id} id={route.id} />;
+    case 'family': {
+      if (!route.slug) return <FamilyPage />;
+      const age = ageFromSlug(route.slug);
+      return age ? <FamilyPage key={age} age={age} /> : <NotFoundPage />;
+    }
     case 'social':
       return <SocialPage />;
     case 'category': {

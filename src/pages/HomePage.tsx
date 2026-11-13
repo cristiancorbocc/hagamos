@@ -4,12 +4,12 @@ import { PageHeading } from '../components/PageHeading';
 import { AUDIENCE_HINT, AUDIENCE_LABEL } from '../domain/labels';
 import { SURPRISE_PREFERENCES } from '../domain/recommender';
 import { AGENDA_EVENTS, agendaPath, displayTitle, formatDates, highlights } from '../events/agenda';
-import { todayInBuenosAires } from '../events/importer';
+import { addDays, todayInBuenosAires } from '../events/importer';
 import type { Audience } from '../domain/types';
 import { Link, useRouter } from '../router';
 import { useAppState } from '../state/AppState';
 
-const AUDIENCES: Audience[] = ['couple', 'friends', 'group'];
+const AUDIENCES: Audience[] = ['couple', 'friends', 'group', 'family'];
 
 export function HomePage() {
   const { catalog, guest, runRecommendation, setPhase } = useAppState();
@@ -70,6 +70,20 @@ export function HomePage() {
               Ver todo<span className="visually-hidden"> en la agenda</span>
             </Link>
           </div>
+          <nav className="when-links" aria-label="¿Cuándo querés salir?">
+            <Link to="/agenda?cuando=hoy" className="btn btn--chip">
+              Hoy
+            </Link>
+            <Link to={`/agenda?fecha=${addDays(today, 1)}`} className="btn btn--chip">
+              Mañana
+            </Link>
+            <Link to="/agenda?cuando=finde" className="btn btn--chip">
+              Este finde
+            </Link>
+            <Link to="/agenda?cuando=todo" className="btn btn--chip">
+              Elegir fecha
+            </Link>
+          </nav>
           <ul className="city-list">
             {cityPicks.map((e) => (
               <li key={e.id}>
@@ -86,6 +100,11 @@ export function HomePage() {
           </ul>
         </section>
       )}
+
+      <Link to="/familia" className="family-banner">
+        <strong>¿Salís con chicos?</strong>
+        <span>Planes en familia separados por edad, desde bebés hasta 6 años o más.</span>
+      </Link>
 
       {example && (
         <section className="home-example" aria-labelledby="example-title">

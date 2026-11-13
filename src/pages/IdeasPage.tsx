@@ -3,6 +3,8 @@ import { ChoiceGroup, type Choice } from '../components/ChoiceGroup';
 import { MissionCard } from '../components/MissionCard';
 import { PageHeading } from '../components/PageHeading';
 import {
+  AGE_BANDS,
+  AGE_LABEL,
   AUDIENCE_HINT,
   AUDIENCE_LABEL,
   ENVIRONMENT_LABEL,
@@ -11,15 +13,21 @@ import {
   listToText,
 } from '../domain/labels';
 import type { Audience, Mission, SelectorPreferences } from '../domain/types';
+import { Link } from '../router';
 import { useAppState } from '../state/AppState';
 
-const AUDIENCES: Audience[] = ['couple', 'friends', 'group'];
+const AUDIENCES: Audience[] = ['couple', 'friends', 'group', 'family'];
 
 const AUDIENCE_CHOICES: Choice<Audience>[] = AUDIENCES.map((a) => ({
   value: a,
   label: AUDIENCE_LABEL[a],
   hint: AUDIENCE_HINT[a],
 }));
+
+const AGE_CHOICES: Choice<SelectorPreferences['ages']>[] = [
+  ...AGE_BANDS.map((a) => ({ value: a, label: AGE_LABEL[a] })),
+  { value: 'any' as const, label: 'Todas las edades' },
+];
 
 const DURATION_CHOICES: Choice<SelectorPreferences['duration']>[] = [
   { value: 'short', label: '30 a 60 min' },
@@ -59,6 +67,7 @@ function focusPageHeading() {
 function prefsSummary(p: SelectorPreferences): string {
   const parts = [
     AUDIENCE_LABEL[p.audience],
+    p.audience === 'family' && p.ages !== 'any' ? AGE_LABEL[p.ages] : '',
     p.duration === 'any' ? 'Cualquier duración' : (DURATION_CHOICES.find((c) => c.value === p.duration)?.label ?? ''),
     BUDGET_CHOICES.find((c) => c.value === p.budget)?.label ?? '',
   ];
@@ -111,6 +120,17 @@ function SelectorView() {
           choices={AUDIENCE_CHOICES}
           onChange={(v) => update('audience', v)}
         />
+        {draftPrefs.audience === 'family' && (
+          <ChoiceGroup
+            variant="chips"
+            legend="¿Qué edad tienen los chicos?"
+            name="ages"
+            value={draftPrefs.ages}
+            choices={AGE_CHOICES}
+            onChange={(v) => update('ages', v)}
+            description="Solo te mostramos planes pensados para esa edad."
+          />
+        )}
         <ChoiceGroup
           variant="chips"
           legend="¿Cuánto tiempo tienen?"
@@ -204,7 +224,7 @@ function ResultsView() {
     <div className="results">
       <PageHeading title={title} />
 
-      <div className="quick-audience" role="group" aria-label="Cambiar quiénes van">
+      <div className="quick-audience chip-row" role="group" aria-label="Cambiar quiénes van">
         {AUDIENCES.map((a) => (
           <button
             key={a}
@@ -219,6 +239,24 @@ function ResultsView() {
           </button>
         ))}
       </div>
+
+      {result.prefs.audience === 'family' && (
+        <div className="quick-audience chip-row" role="group" aria-label="Edad de los chicos">
+          {AGE_CHOICES.map((c) => (
+            <button
+              key={c.value}
+              type="button"
+              className="btn btn--chip"
+              aria-pressed={result.prefs.ages === c.value}
+              onClick={() => {
+                if (result.prefs.ages !== c.value) runRecommendation({ ...result.prefs, ages: c.value });
+              }}
+            >
+              {c.label}
+            </button>
+          ))}
+        </div>
+      )}
 
       <p className="results-summary">
         <span className="visually-hidden">Tu búsqueda: </span>
@@ -265,6 +303,12 @@ function ResultsView() {
             ))}
           </ul>
         </>
+      )}
+
+      {result.prefs.audience === 'family' && (
+        <p className="hero-more">
+          <Link to="/familia">Ver todos los planes en familia, por edad</Link>
+        </p>
       )}
 
       <div className="button-row results-actions">

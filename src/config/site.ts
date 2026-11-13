@@ -13,4 +13,4 @@ export const SITE_URL = 'https://hagamos.pages.dev';
 export const INDEXING_ENABLED = false;
 
 export const SITE_DESCRIPTION =
-  'Planes en Buenos Aires en pareja, con amigos o en grupo: decí con quién salís y recibí tres ideas al toque, más la agenda de la ciudad. Sin registrarte.';
+  'Planes en Buenos Aires en pareja, con amigos, en grupo o en familia: decí con quién salís y recibí tres ideas al toque, más la agenda de la ciudad. Sin cuenta.';

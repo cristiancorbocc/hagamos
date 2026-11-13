@@ -5,6 +5,11 @@ import rawEvents from '../../content/events.json';
 import { addDays, fromIso, validateEvent, type AgendaEvent } from './importer';
 
 export type AgendaFilter = 'today' | 'weekend' | 'week' | 'all';
+/** Cuándo: un atajo (hoy, finde, 7 días, todo) o un día puntual elegido en el calendario (AAAA-MM-DD). */
+export type When = AgendaFilter | string;
+
+const PRESETS: readonly string[] = ['today', 'weekend', 'week', 'all'];
+export const isPreset = (when: When): when is AgendaFilter => PRESETS.includes(when);
 
 /** Solo eventos válidos llegan a la UI (doble control además del importador). */
 export const AGENDA_EVENTS: readonly AgendaEvent[] = (rawEvents as unknown[]).filter(
@@ -76,13 +81,18 @@ export function occursBetween(e: AgendaEvent, from: string, to: string): boolean
   return false;
 }
 
+/** Rango de un “cuándo”: el del atajo o el día elegido. */
+export function whenRange(when: When, today: string): [string, string] {
+  return isPreset(when) ? filterRange(when, today) : [when, when];
+}
+
 export function filterEvents(
   events: readonly AgendaEvent[],
-  filter: AgendaFilter,
+  filter: When,
   today: string,
   onlyFree = false,
 ): AgendaEvent[] {
-  const [from, to] = filterRange(filter, today);
+  const [from, to] = whenRange(filter, today);
   return events.filter((e) => occursBetween(e, from, to) && (!onlyFree || e.free === true));
 }
 
@@ -91,6 +101,54 @@ const DAY_FMT = new Intl.DateTimeFormat('es-AR', { weekday: 'short', day: 'numer
 export const formatDay = (iso: string) => DAY_FMT.format(fromIso(iso)).replace(/\./g, '');
 
 const WEEKDAY_SHORT = ['dom', 'lun', 'mar', 'mié', 'jue', 'vie', 'sáb'];
+
+const LONG_DAY_FMT = new Intl.DateTimeFormat('es-AR', { weekday: 'long', day: 'numeric', month: 'long', timeZone: 'UTC' });
+/** “sábado 14 de noviembre”. */
+export const formatLongDay = (iso: string) => LONG_DAY_FMT.format(fromIso(iso)).replace(',', '');
+
+export interface CalendarDay {
+  iso: string;
+  /** “vie”. */
+  weekday: string;
+  /** “13”. */
+  day: string;
+  /** Actividades con función ese día. */
+  count: number;
+}
+
+/** Tira de días del calendario: desde hoy, `length` días, con cuántas actividades hay cada día. */
+export function calendarDays(events: readonly AgendaEvent[], today: string, length = 14): CalendarDay[] {
+  return Array.from({ length }, (_, i) => {
+    const iso = addDays(today, i);
+    return {
+      iso,
+      weekday: WEEKDAY_SHORT[fromIso(iso).getUTCDay()]!,
+      day: String(fromIso(iso).getUTCDate()),
+      count: events.filter((e) => occursBetween(e, iso, iso)).length,
+    };
+  });
+}
+
+const QUERY_PRESET: Record<string, AgendaFilter> = { hoy: 'today', finde: 'weekend', semana: 'week', todo: 'all' };
+
+/** Último día que se puede elegir: la agenda cubre 90 días. */
+export const lastSelectableDay = (today: string) => addDays(today, 90);
+
+/** Lee “?fecha=2026-11-20” o “?cuando=finde” (links compartidos y botón Atrás). Fuera de rango → null. */
+export function parseWhen(search: string, today: string): When | null {
+  const params = new URLSearchParams(search);
+  const date = params.get('fecha');
+  if (date && /^\d{4}-\d{2}-\d{2}$/.test(date) && !Number.isNaN(Date.parse(date))) {
+    return date >= today && date <= lastSelectableDay(today) ? date : null;
+  }
+  return QUERY_PRESET[params.get('cuando') ?? ''] ?? null;
+}
+
+/** Inverso de parseWhen: “fecha=2026-11-20” o “cuando=finde”. */
+export function whenQuery(when: When): string {
+  if (!isPreset(when)) return `fecha=${when}`;
+  return `cuando=${Object.keys(QUERY_PRESET).find((k) => QUERY_PRESET[k] === when)}`;
+}
 
 /** Días de función en orden lunes→domingo: “jue, vie, sáb y dom”. */
 export function formatWeekdays(weekdays: number[]): string {
@@ -108,7 +166,11 @@ export function formatDates(
   today?: string,
 ): string {
   if (e.recurring) return e.weekdays ? `En cartelera · ${formatWeekdays(e.weekdays)}` : 'En cartelera';
-  if (e.days && e.days.length > 1) return e.days.map(formatDay).join(' y ');
+  if (e.days && e.days.length > 1) {
+    // “vie, 13 nov, sáb, 14 nov y dom, 15 nov” se lee mal: con tres o más días, coma entre días y “y” al final.
+    const days = e.days.map(formatDay);
+    return `${days.slice(0, -1).join(' · ')} y ${days[days.length - 1]}`;
+  }
   if (e.start === e.end) return formatDay(e.start);
   if (today && e.start < today && e.end > today) return `Hasta el ${formatDay(e.end)}`;
   return `Del ${formatDay(e.start)} al ${formatDay(e.end)}`;

@@ -33,6 +33,7 @@ export function makeMission(overrides: Partial<Mission> = {}): Mission {
 export function makePrefs(overrides: Partial<Preferences> = {}): Preferences {
   return {
     audience: 'couple',
+    ages: 'any',
     duration: 'any',
     budget: 'flexible',
     setting: 'either',

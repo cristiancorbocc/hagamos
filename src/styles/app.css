@@ -326,6 +326,12 @@ a:hover {
   margin-bottom: var(--s2);
 }
 
+.footer-inner a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+}
+
 /* ---------- Tipografía de página ---------- */
 
 .eyebrow {
@@ -1743,4 +1749,269 @@ a.btn--chip {
   aspect-ratio: 4 / 5;
   border-radius: 12px;
   box-shadow: 0 1px 4px rgb(0 0 0 / 0.15);
+}
+
+/* ---------- Calendario de la agenda: tira de días ---------- */
+
+.day-strip {
+  display: flex;
+  align-items: stretch;
+  gap: var(--s2);
+}
+
+.day-strip > * {
+  flex: 0 0 auto;
+}
+
+.day {
+  display: grid;
+  place-items: center;
+  gap: 0;
+  min-width: 52px;
+  min-height: 56px;
+  padding: 4px var(--s2);
+  border-radius: var(--r-control);
+  border: 1px solid var(--border-strong);
+  background: var(--surface);
+  color: var(--ink);
+  font: inherit;
+  cursor: pointer;
+  transition: transform var(--motion) var(--ease), background var(--motion) var(--ease);
+}
+
+.day:active {
+  transform: scale(0.96);
+}
+
+.day:focus-visible,
+.day-other:focus-within {
+  outline: none;
+  box-shadow: var(--focus);
+}
+
+.day-name {
+  font-size: 0.75rem;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  color: var(--ink-muted);
+}
+
+.day-number {
+  font-family: var(--font-display);
+  font-size: 1.25rem;
+  font-weight: 750;
+  line-height: 1.1;
+}
+
+.day--empty {
+  border-style: dashed;
+}
+
+.day--empty .day-number {
+  color: var(--ink-muted);
+  font-weight: 500;
+}
+
+.day[aria-pressed='true'] {
+  background: var(--brand);
+  border-color: var(--accent);
+  border-style: solid;
+  color: var(--on-brand);
+}
+
+.day[aria-pressed='true'] .day-name,
+.day[aria-pressed='true'] .day-number {
+  color: var(--on-brand);
+  font-weight: 750;
+}
+
+.day-strip .btn--chip {
+  min-height: 56px;
+}
+
+.day-other {
+  display: grid;
+  align-content: center;
+  gap: 2px;
+  min-height: 56px;
+  padding: 4px var(--s3);
+  border-radius: var(--r-control);
+  border: 1px solid var(--border-strong);
+  background: var(--surface);
+  font-size: 0.75rem;
+  font-weight: 600;
+  color: var(--ink-muted);
+}
+
+.day-other input {
+  font: inherit;
+  font-size: 0.9375rem;
+  color: var(--ink);
+  border: 0;
+  background: transparent;
+  padding: 0;
+  min-height: 24px;
+  color-scheme: light dark;
+}
+
+.day-other input:focus {
+  outline: none;
+}
+
+.day-other--on {
+  border-color: var(--accent);
+  box-shadow: inset 0 0 0 1px var(--accent);
+}
+
+.agenda-filters {
+  border-top: 0;
+  padding-top: 0;
+  margin-bottom: 0;
+}
+
+.agenda-filters[open] summary {
+  margin-bottom: 0;
+}
+
+@media (forced-colors: active) {
+  .day[aria-pressed='true'] {
+    outline: 2px solid CanvasText;
+  }
+}
+
+/* ---------- Tarjetas: toda la tarjeta lleva al detalle ---------- */
+
+.card {
+  position: relative;
+}
+
+.card-link {
+  color: var(--ink);
+  text-decoration: none;
+}
+
+.card-link::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  border-radius: var(--r-card);
+}
+
+.card-link:focus-visible {
+  outline: none;
+}
+
+.card-link:focus-visible::after {
+  box-shadow: var(--focus);
+}
+
+.card:has(.card-link) {
+  transition: transform var(--motion) var(--ease), border-color var(--motion) var(--ease);
+}
+
+.card:has(.card-link:hover) {
+  border-color: var(--border-strong);
+}
+
+.card .card-actions,
+.card .badge {
+  position: relative;
+  z-index: 1;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .day,
+  .card:has(.card-link) {
+    transition: none;
+  }
+}
+
+/* ---------- En familia ---------- */
+
+.meta-item--ages {
+  background: var(--sun);
+  border-color: var(--sun);
+  color: var(--on-sun);
+  font-weight: 600;
+}
+
+.who-options {
+  grid-template-columns: 1fr 1fr;
+}
+
+.who-option {
+  flex-direction: column;
+  align-items: flex-start;
+  justify-content: center;
+  gap: 2px;
+}
+
+@media (min-width: 768px) {
+  .who-options {
+    grid-template-columns: repeat(4, 1fr);
+  }
+}
+
+.when-links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--s2);
+  margin: var(--s2) 0 var(--s3);
+}
+
+.family-banner {
+  display: grid;
+  gap: var(--s1);
+  margin-top: var(--s6);
+  padding: var(--s4) var(--s5);
+  border-radius: var(--r-card);
+  background: var(--sun);
+  color: var(--on-sun);
+  text-decoration: none;
+}
+
+.family-banner:hover {
+  color: var(--on-sun);
+}
+
+.family-banner:focus-visible {
+  outline: none;
+  box-shadow: var(--focus);
+}
+
+.family-banner strong {
+  font-family: var(--font-display);
+  font-size: 1.25rem;
+  letter-spacing: -0.02em;
+}
+
+.family .faq {
+  margin-top: var(--s3);
+}
+
+/* Ajustes de la auditoría (2026-11-13) */
+
+/* Los tres botones de una tarjeta entran en una fila en pantallas de 360 a 420 px. */
+@media (max-width: 480px) {
+  .mission-card .card-actions {
+    flex-wrap: nowrap;
+  }
+
+  .mission-card .card-actions .btn {
+    flex: 1 1 auto;
+    padding-inline: var(--s2);
+    white-space: nowrap;
+  }
+}
+
+/* La edad no se confunde con la etiqueta “Borrador” (amarilla). */
+.meta-item--ages {
+  background: var(--brand-tint);
+  border-color: var(--brand-tint);
+  color: var(--accent-strong);
+}
+
+.day-strip .btn--chip {
+  border-radius: var(--r-control);
 }

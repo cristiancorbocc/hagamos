@@ -7,6 +7,7 @@ import type { Mission } from '../domain/types';
 import { makePrefs } from '../test/fixtures';
 import { ALL_MISSIONS, CATALOG_ERRORS, RAW_CATALOG } from './catalog';
 import claudeDrafts from './missions_drafts_claude.json';
+import familyDrafts from './missions_family_claude.json';
 
 describe('catálogo', () => {
   it('todas las ideas cumplen el schema', () => {
@@ -25,8 +26,9 @@ describe('catálogo', () => {
   });
 
   it("los 21 planes están aprobados y publicados (published solo con approved)", () => {
-    expect(ALL_MISSIONS).toHaveLength(21);
-    for (const m of ALL_MISSIONS) {
+    const curated = ALL_MISSIONS.filter((m) => !m.id.startsWith("familia-"));
+    expect(curated).toHaveLength(21);
+    for (const m of curated) {
       expect(m.editorialStatus).toBe("approved");
       expect(m.published).toBe(true);
     }
@@ -38,6 +40,40 @@ describe('catálogo', () => {
     expect(count("couple")).toBeGreaterThanOrEqual(15);
     expect(count("friends")).toBeGreaterThanOrEqual(15);
     expect(count("group")).toBeGreaterThanOrEqual(10);
+  });
+
+  it("familia: 20 borradores (los aprueba una persona), todos con edades y nota de seguridad", () => {
+    const family = ALL_MISSIONS.filter((m) => m.id.startsWith("familia-"));
+    expect(validateCatalog(familyDrafts).errors).toEqual([]);
+    expect(family).toHaveLength(20);
+    for (const m of family) {
+      expect(m.audience).toEqual(["family"]);
+      expect(m.editorialStatus).toBe("draft");
+      expect(m.published).toBe(false);
+      expect(m.ages?.length).toBeGreaterThan(0);
+      expect(m.safetyNotes.length).toBeGreaterThan(0);
+      expect(m.requiredCost).toBe(false);
+    }
+  });
+
+  it("familia: cada edad tiene tres planes, también sin gastar, en casa y afuera", () => {
+    for (const ages of ["baby", "toddler", "preschool", "kid"] as const) {
+      const base = { audience: "family", ages } as const;
+      expect(recommend(ALL_MISSIONS, makePrefs(base), { allowUnpublished: true }).missions).toHaveLength(3);
+      expect(recommend(ALL_MISSIONS, makePrefs({ ...base, budget: "free_required" }), { allowUnpublished: true }).missions.length).toBeGreaterThanOrEqual(2);
+      for (const setting of ["home", "out"] as const) {
+        const res = recommend(ALL_MISSIONS, makePrefs({ ...base, setting }), { allowUnpublished: true });
+        expect(res.missions.length).toBeGreaterThan(0);
+        for (const m of res.missions) expect(m.ages).toContain(ages);
+      }
+    }
+  });
+
+  it("familia: un plan para otra edad nunca aparece (regla dura)", () => {
+    const res = recommend(ALL_MISSIONS, makePrefs({ audience: "family", ages: "baby" }), { allowUnpublished: true });
+    for (const m of res.missions) expect(m.ages).toContain("baby");
+    const couple = recommend(ALL_MISSIONS, makePrefs({ audience: "couple" }), { allowUnpublished: true });
+    for (const m of couple.missions) expect(m.id.startsWith("familia-")).toBe(false);
   });
 
   it('el archivo de borradores nuevos valida por sí solo', () => {

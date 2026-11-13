@@ -192,3 +192,14 @@ Verificación: lint, typecheck, 310/310 tests, build con 20 páginas pre-renderi
 - **Cloudflare Web Analytics (aprobado por el dueño):** la CSP ya permite `static.cloudflareinsights.com` (script) y `cloudflareinsights.com` (envío). Los textos de privacidad ahora dicen que contamos visitas de forma anónima, sin cookies. La activación en el panel de Cloudflare espera que el dueño inicie sesión.
 - **Mejora continua:** tarea programada semanal (martes 10:00, en la app de escritorio): QA de producción, un arreglo o una mejora con tests, check, push y verificación. Corre solo con la app abierta; si estaba cerrada, corre al abrirla.
 - **Dominio:** al 2026-11-12 el RDAP público muestra libres chehagamos.com.ar, chehagamos.ar, chehagamos.com y chehagamos.app; hagamos.com.ar está tomado.
+
+## Iteración 12: En familia por edad, calendario y auditoría (2026-11-13)
+
+- **En familia:** nueva audiencia `family` con edad de los chicos (`baby` 0 a 1, `toddler` 1 a 3, `preschool` 3 a 6, `kid` 6 o más). La edad es regla dura del recomendador. El schema exige `ages` y al menos una nota de seguridad en todo plan de familia, y rechaza `ages` en el resto. Las preferencias guardadas antes migran solas (`ages: 'any'`).
+- **Contenido:** 20 planes en `src/content/missions_family_claude.json`, generados con `scripts/build-family-plans.mjs`. Quedan como **borrador** (no los apruebo yo): se ven etiquetados mientras dure la beta. Ninguno obliga a gastar.
+- **Páginas:** `/familia` y `/familia/{bebes,1-a-3,3-a-6,6-o-mas}`, pre-renderizadas con ItemList, FAQPage y migas.
+- **Calendario:** la agenda tiene una tira de 14 días con la cantidad de actividades por día y "Otra fecha" (hasta 90 días). El día elegido vive en la URL (`?fecha=AAAA-MM-DD` o `?cuando=hoy|finde|semana|todo`): se comparte, sobrevive a "Atrás" y se conserva al cambiar de categoría. Los `href` quedan limpios para buscadores.
+- **UX (auditoría en 375 px):** gratis y zona pasan a un bloque plegable; toda la tarjeta lleva al detalle; botones de plan en una fila; links del pie de 44 px; fechas de tres días legibles. Se quitó el atajo "Próximos 7 días" de la interfaz (lo reemplaza la tira).
+- **SEO:** migas en actividades, categorías y familia; `eventStatus` e imagen en Event; `llms.txt` con familia, categorías y fuentes; descripción del sitio incluye familia.
+- **Auditoría y mercado:** `research/08_AUDITORIA_PRODUCTO_Y_MERCADO.md`.
+- **Reversible:** todo es presentación y contenido sobre los mismos datos. Para ocultar familia alcanza con sacar el archivo de `CATALOG_SOURCES`.

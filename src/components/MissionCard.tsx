@@ -9,17 +9,22 @@ interface MissionCardProps {
   mission: Mission;
   headingLevel?: 2 | 3;
   actions?: boolean;
+  /** Evita ids repetidos cuando el mismo plan aparece dos veces en una página. */
+  idPrefix?: string;
 }
 
-export function MissionCard({ mission, headingLevel = 2, actions = true }: MissionCardProps) {
+export function MissionCard({ mission, headingLevel = 2, actions = true, idPrefix = '' }: MissionCardProps) {
+  const headingId = `t-${idPrefix}${mission.id}`;
   const Heading = headingLevel === 2 ? 'h2' : 'h3';
   return (
-    <article className="card mission-card" aria-labelledby={`t-${mission.id}`}>
+    <article className="card mission-card" aria-labelledby={headingId}>
       <div className="card-top">
         <DraftBadge mission={mission} />
       </div>
-      <Heading id={`t-${mission.id}`} className="card-title">
-        {mission.title}
+      <Heading id={headingId} className="card-title">
+        <Link to={ideaPath(mission.id)} className="card-link">
+          {mission.title}
+        </Link>
       </Heading>
       <p className="card-hook">{mission.hook}</p>
       <MissionMeta mission={mission} />

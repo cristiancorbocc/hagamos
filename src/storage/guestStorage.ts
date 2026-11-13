@@ -54,7 +54,8 @@ export function probeStorage(getter: () => Storage | undefined): KeyValueStore |
 }
 
 const PREF_VALUES: Record<keyof SelectorPreferences, readonly string[]> = {
-  audience: ['couple', 'friends', 'group'],
+  audience: ['couple', 'friends', 'group', 'family'],
+  ages: ['baby', 'toddler', 'preschool', 'kid', 'any'],
   duration: ['short', 'medium', 'long', 'any'],
   budget: ['free_required', 'low_optional_cost', 'flexible'],
   setting: ['home', 'out', 'either'],
@@ -65,12 +66,14 @@ const PREF_VALUES: Record<keyof SelectorPreferences, readonly string[]> = {
 export function sanitizePreferences(raw: unknown): SelectorPreferences | undefined {
   if (typeof raw !== 'object' || raw === null) return undefined;
   // Preferencias guardadas antes de existir “¿Quiénes van?” equivalen a pareja (migración sin pérdida).
-  const r = { audience: 'couple', ...(raw as Record<string, unknown>) } as Record<string, unknown>;
+  // Ídem con la edad de los chicos: lo guardado antes de “En familia” no tenía edad.
+  const r = { audience: 'couple', ages: 'any', ...(raw as Record<string, unknown>) } as Record<string, unknown>;
   for (const [key, allowed] of Object.entries(PREF_VALUES)) {
     if (typeof r[key] !== 'string' || !allowed.includes(r[key])) return undefined;
   }
   return {
     audience: r.audience,
+    ages: r.ages,
     duration: r.duration,
     budget: r.budget,
     setting: r.setting,

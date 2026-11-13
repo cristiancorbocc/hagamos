@@ -20,13 +20,15 @@ const STYLES = [
 ] as const;
 const STATUSES = ['draft', 'reviewed', 'approved'] as const;
 const VARIANT_KEYS = ['rain', 'lowEnergy', 'home', 'outdoors'] as const;
-const AUDIENCES = ['couple', 'friends', 'group'] as const;
+const AUDIENCES = ['couple', 'friends', 'group', 'family'] as const;
+const AGE_BANDS = ['baby', 'toddler', 'preschool', 'kid'] as const;
 
 const ALLOWED_KEYS = new Set([
   'id',
   'version',
   'locale',
   'audience',
+  'ages',
   'title',
   'hook',
   'steps',
@@ -82,6 +84,17 @@ export function validateMission(input: unknown): string[] {
       if (new Set(m.audience).size !== m.audience.length) errors.push('audience tiene repetidos');
     }
   }
+  // Edades: obligatorias si el plan es para familia; no se aceptan en otro caso.
+  const forFamily = Array.isArray(m.audience) && m.audience.includes('family');
+  if (forFamily) {
+    if (!Array.isArray(m.ages) || m.ages.length === 0) errors.push('un plan para familia requiere ages');
+    else {
+      if (!m.ages.every((a) => oneOf(AGE_BANDS, a))) errors.push('ages contiene valor inválido');
+      if (new Set(m.ages).size !== m.ages.length) errors.push('ages tiene repetidos');
+    }
+    if (!isStringArray(m.safetyNotes) || m.safetyNotes.length === 0)
+      errors.push('un plan para familia requiere al menos una nota de seguridad');
+  } else if (m.ages !== undefined) errors.push('ages solo aplica a planes para familia');
   if (!isNonEmptyString(m.title)) errors.push('title requerido');
   else if (m.title.length > 80) errors.push('title demasiado largo (>80)');
   if (!isNonEmptyString(m.hook)) errors.push('hook requerido');

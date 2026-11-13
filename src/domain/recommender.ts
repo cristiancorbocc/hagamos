@@ -27,6 +27,7 @@ export const DURATION_TOLERANCE: Record<DurationBand, { min: number; max: number
 /** Defaults neutros para “Sorpréndannos”. Nunca incluye gasto obligatorio. */
 export const SURPRISE_PREFERENCES: SelectorPreferences = {
   audience: 'couple',
+  ages: 'any',
   duration: 'any',
   budget: 'low_optional_cost',
   setting: 'either',
@@ -118,12 +119,15 @@ function environmentScore(m: Mission, environment: Preferences['environment']): 
 /** Reglas duras salvo la exclusión de IDs vistos (que se aplica después). */
 export function passesHardRules(
   m: Mission,
-  prefs: Pick<Preferences, 'audience' | 'duration' | 'budget' | 'setting'>,
+  prefs: Pick<Preferences, 'audience' | 'duration' | 'budget' | 'setting'> & Partial<Pick<Preferences, 'ages'>>,
   options: RecommendOptions = {},
 ): boolean {
   if (!options.allowUnpublished && !isPublished(m)) return false;
   if (m.locale !== 'es-AR') return false;
   if (!audiencesOf(m).includes(prefs.audience)) return false;
+  // Con chicos, la edad es regla dura: nunca un plan pensado para otra edad.
+  if (prefs.audience === 'family' && prefs.ages && prefs.ages !== 'any' && !(m.ages ?? []).includes(prefs.ages))
+    return false;
   if (!budgetAllowed(m, prefs.budget)) return false;
   if (settingMatch(m, prefs.setting) === null) return false;
   if (durationMatch(m, prefs.duration) === null) return false;

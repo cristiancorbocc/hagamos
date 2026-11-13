@@ -8,7 +8,9 @@ import { ideaPath } from '../domain/share';
 import type { Mission } from '../domain/types';
 import { displayTitle } from '../events/agenda';
 import { CATEGORY_INFO, categoryPath, presentCategories } from '../events/categories';
-import type { AgendaEvent } from '../events/importer';
+import type { AgendaEvent, Category } from '../events/importer';
+import { AGE_BANDS, agesLabel } from '../domain/labels';
+import { AGE_INFO, FAMILY_FAQ, FAMILY_PATH, agePath, familyPlans } from '../family/family';
 import { FAQ } from './faq';
 
 export type JsonLd = Record<string, unknown>;
@@ -43,15 +45,31 @@ export function websiteLd(): JsonLd {
   };
 }
 
-export function faqLd(): JsonLd {
+export function faqLd(entries: ReadonlyArray<{ question: string; answer: string }> = FAQ): JsonLd {
   return {
     '@context': 'https://schema.org',
     '@type': 'FAQPage',
     inLanguage: 'es-AR',
-    mainEntity: FAQ.map((f) => ({
+    mainEntity: entries.map((f) => ({
       '@type': 'Question',
       name: f.question,
       acceptedAnswer: { '@type': 'Answer', text: f.answer },
+    })),
+  };
+}
+
+/** Lista de planes de una página (colección): ayuda a buscadores y asistentes a citar cada plan. */
+export function planListLd(name: string, missions: readonly Mission[]): JsonLd {
+  return {
+    '@context': 'https://schema.org',
+    '@type': 'ItemList',
+    name,
+    numberOfItems: missions.length,
+    itemListElement: missions.map((m, i) => ({
+      '@type': 'ListItem',
+      position: i + 1,
+      name: m.title,
+      url: absoluteUrl(ideaPath(m.id)),
     })),
   };
 }
@@ -83,6 +101,8 @@ export function eventLd(e: AgendaEvent): JsonLd {
     startDate: e.start,
     endDate: e.end,
     eventAttendanceMode: 'https://schema.org/OfflineEventAttendanceMode',
+    eventStatus: 'https://schema.org/EventScheduled',
+    image: absoluteUrl('/og.png'),
     url: absoluteUrl(`/agenda/${e.id}`),
     ...(e.ticketUrl ? { offers: { '@type': 'Offer', url: e.ticketUrl } } : {}),
     location: {
@@ -102,6 +122,20 @@ export function eventLd(e: AgendaEvent): JsonLd {
   return ld;
 }
 
+/** Migas de pan: [nombre, ruta] desde el inicio hasta la página actual. */
+export function crumbsLd(trail: ReadonlyArray<readonly [string, string]>): JsonLd {
+  return {
+    '@context': 'https://schema.org',
+    '@type': 'BreadcrumbList',
+    itemListElement: [['Inicio', '/'] as const, ...trail].map(([name, path], i) => ({
+      '@type': 'ListItem',
+      position: i + 1,
+      name,
+      item: absoluteUrl(path),
+    })),
+  };
+}
+
 export function breadcrumbLd(m: Mission): JsonLd {
   return {
     '@context': 'https://schema.org',
@@ -119,6 +153,37 @@ export function ideaDescription(m: Mission): string {
     .map((a) => AUDIENCE_LABEL[a].toLowerCase())
     .join(', ');
   return clip(`${m.hook} Plan ${who}, ${minutesLabel(m.estimatedMinutes)}, ${costLabel(m).toLowerCase()}.`);
+}
+
+/** /familia y una página por edad; solo si hay planes para familia en este build. */
+function familyPages(missions: readonly Mission[]): PageMeta[] {
+  const all = familyPlans(missions);
+  if (all.length === 0) return [];
+  return [
+    {
+      path: FAMILY_PATH,
+      file: 'familia.html',
+      title: `Qué hacer con chicos en Buenos Aires · ${SITE_NAME}`,
+      description: clip(
+        `${all.length} planes para hacer en familia en Buenos Aires, separados por edad: bebés, 1 a 3, 3 a 6 y 6 años o más. Sin gasto obligatorio y con variante para días de lluvia.`,
+      ),
+      type: 'website',
+      jsonLd: [planListLd('Planes para hacer en familia en Buenos Aires', all), faqLd(FAMILY_FAQ), crumbsLd([['En familia', FAMILY_PATH]])],
+      listed: true,
+    },
+    ...AGE_BANDS.filter((a) => familyPlans(missions, a).length > 0).map<PageMeta>((a) => {
+      const plans = familyPlans(missions, a);
+      return {
+        path: agePath(a),
+        file: `familia/${AGE_INFO[a].slug}.html`,
+        title: `${AGE_INFO[a].title} en Buenos Aires · ${SITE_NAME}`,
+        description: clip(`${plans.length} planes para ${AGE_INFO[a].label}. ${AGE_INFO[a].lead}`),
+        type: 'website' as const,
+        jsonLd: [planListLd(AGE_INFO[a].title, plans), crumbsLd([['En familia', FAMILY_PATH], [AGE_INFO[a].label, agePath(a)]])],
+        listed: true,
+      };
+    }),
+  ];
 }
 
 /** Páginas a pre-generar. Las rutas privadas (/guardadas) no se listan. */
@@ -162,6 +227,7 @@ export function seoPages(missions: readonly Mission[], events: readonly AgendaEv
       jsonLd: [faqLd()],
       listed: true,
     },
+    ...familyPages(missions),
     ...presentCategories(events).map<PageMeta>((c) => {
       const list = events.filter((e) => e.category === c);
       return {
@@ -172,7 +238,7 @@ export function seoPages(missions: readonly Mission[], events: readonly AgendaEv
           `${CATEGORY_INFO[c].label} en la Ciudad de Buenos Aires: ${list.length} ${list.length === 1 ? 'actividad' : 'actividades'} para los próximos 90 días, con días, horarios, entradas y cómo llegar.`,
         ),
         type: 'website' as const,
-        jsonLd: list.slice(0, 30).map(eventLd),
+        jsonLd: [...list.slice(0, 30).map(eventLd), crumbsLd([['Agenda', '/agenda'], [CATEGORY_INFO[c].label, categoryPath(c)]])],
         listed: true,
       };
     }),
@@ -184,7 +250,14 @@ export function seoPages(missions: readonly Mission[], events: readonly AgendaEv
         `${displayTitle(e.title)}: ${e.category.toLowerCase()} en ${e.venue || 'Buenos Aires'}. ${e.schedule}${e.free === true ? ' Gratis.' : ''}`,
       ),
       type: 'article',
-      jsonLd: [eventLd(e)],
+      jsonLd: [
+        eventLd(e),
+        crumbsLd([
+          ['Agenda', '/agenda'],
+          [(CATEGORY_INFO[e.category as Category] ?? CATEGORY_INFO.Otros).label, categoryPath((e.category as Category) in CATEGORY_INFO ? (e.category as Category) : 'Otros')],
+          [displayTitle(e.title), `/agenda/${e.id}`],
+        ]),
+      ],
       listed: true,
     })),
     ...missions.map<PageMeta>((m) => ({
@@ -298,28 +371,39 @@ export function robotsTxt(indexing = INDEXING_ENABLED): string {
 }
 
 /** llms.txt: resumen legible para modelos de lenguaje (propuesta llmstxt.org). */
-export function llmsTxt(missions: readonly Mission[]): string {
-  const ideas = missions
-    .map((m) => `- [${m.title}](${absoluteUrl(ideaPath(m.id))}): ${m.hook}`)
+export function llmsTxt(missions: readonly Mission[], events: readonly AgendaEvent[] = []): string {
+  const line = (m: Mission) => `- [${m.title}](${absoluteUrl(ideaPath(m.id))}): ${m.hook}`;
+  const family = familyPlans(missions);
+  const ideas = missions.filter((m) => !family.includes(m)).map(line).join('\n');
+  const sources = [...new Set(events.map((e) => `${e.sourceName} (${e.sourceLicense})`))].join('; ');
+  const categories = presentCategories(events)
+    .map((c) => `- [${CATEGORY_INFO[c].label}](${absoluteUrl(categoryPath(c))}): ${events.filter((e) => e.category === c).length} actividades vigentes.`)
     .join('\n');
   return [
     `# ${SITE_NAME}`,
     '',
     `> ${SITE_DESCRIPTION}`,
     '',
-    'Funciona en español rioplatense (es-AR). No requiere registro. Las recomendaciones se eligen con reglas fijas según público (pareja, amigos, grupo), tiempo, presupuesto, energía y lugar.',
+    'Funciona en español rioplatense (es-AR). No requiere registro. Las recomendaciones se eligen con reglas fijas según público (pareja, amigos, grupo o familia con chicos por edad), tiempo, presupuesto, energía y lugar. Ningún plan obliga a gastar salvo que se elija presupuesto flexible.',
     '',
     '## Páginas',
     '',
     `- [Inicio](${absoluteUrl('/')}): elegir con quién salen y ver tres ideas.`,
     `- [Buscar un plan](${absoluteUrl('/ideas')}): filtros de tiempo, presupuesto, energía y lugar.`,
-    `- [Agenda en Buenos Aires](${absoluteUrl('/agenda')}): actividades oficiales de la Ciudad para los próximos 90 días (fuente: Turismo BA, CC BY 2.5 AR).`,
+    `- [Agenda en Buenos Aires](${absoluteUrl('/agenda')}): actividades en la Ciudad para los próximos 90 días, actualizada lunes, miércoles y viernes${sources ? ` (fuentes: ${sources})` : ''}. Un día puntual: ${absoluteUrl('/agenda')}?fecha=AAAA-MM-DD. Este finde: ${absoluteUrl('/agenda')}?cuando=finde.`,
+    ...(family.length > 0
+      ? [`- [Qué hacer con chicos en Buenos Aires](${absoluteUrl(FAMILY_PATH)}): planes en familia por edad (${AGE_BANDS.map((a) => `[${AGE_INFO[a].label}](${absoluteUrl(agePath(a))})`).join(', ')}).`]
+      : []),
     `- [Cómo funciona y preguntas frecuentes](${absoluteUrl('/como-funciona')})`,
     '',
-    '## Ideas',
+    ...(categories ? ['## Agenda por categoría', '', categories, ''] : []),
+    '## Planes',
     '',
     ideas,
     '',
+    ...(family.length > 0
+      ? ['## Planes en familia', '', family.map((m) => `${line(m)} (${agesLabel(m.ages ?? [])})`).join('\n'), '']
+      : []),
   ].join('\n');
 }
 

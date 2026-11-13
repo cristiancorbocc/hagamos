@@ -1,9 +1,9 @@
 import { render, screen, within } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
-import { describe, expect, it } from 'vitest';
+import { afterEach, describe, expect, it } from 'vitest';
 import { AgendaPage } from '../pages/AgendaPage';
 import { RouterProvider } from '../router';
-import { filterEvents, filterRange, formatDates, mapsUrl } from './agenda';
+import { calendarDays, filterEvents, filterRange, formatDates, mapsUrl, parseWhen, whenQuery, whenRange } from './agenda';
 import type { AgendaEvent } from './importer';
 
 const base: Omit<AgendaEvent, 'id' | 'title' | 'start' | 'end'> = {
@@ -90,7 +90,7 @@ describe('página Agenda', () => {
     const user = userEvent.setup();
     renderAgenda(EVENTS);
     // Arranca en “Hoy” porque hay una función hoy.
-    expect(screen.getByRole('button', { name: 'Hoy' })).toHaveAttribute('aria-pressed', 'true');
+    expect(screen.getByRole('button', { name: /^Hoy, / })).toHaveAttribute('aria-pressed', 'true');
     await user.click(screen.getByRole('button', { name: 'Todo' }));
     // Separada por categorías: hasta 4 por sección y “Ver las N” lleva a la página de la categoría.
     expect(screen.getByRole('heading', { level: 2, name: /Música en vivo/ })).toBeInTheDocument();
@@ -104,7 +104,7 @@ describe('página Agenda', () => {
       'href',
       'https://turismo.buenosaires.gob.ar/es/article/x',
     );
-    await user.click(screen.getByRole('button', { name: 'Hoy' }));
+    await user.click(screen.getByRole('button', { name: /^Hoy, / }));
     await user.click(screen.getByRole('button', { name: 'Solo gratis' }));
     expect(screen.getByText(/No hay actividades para hoy con esos filtros/)).toBeInTheDocument();
   });
@@ -130,5 +130,75 @@ describe('agenda con varias fuentes', () => {
     expect(screen.getByRole('heading', { level: 2, name: /Teatro/ })).toBeInTheDocument();
     expect(screen.getByRole('heading', { level: 2, name: /Música en vivo/ })).toBeInTheDocument();
     expect(screen.getByRole('heading', { name: 'recital' })).toBeInTheDocument();
+  });
+});
+
+describe('calendario: elegir el día', () => {
+  afterEach(() => window.history.replaceState({}, '', '/'));
+
+  it('un día puntual es un rango de un solo día', () => {
+    expect(whenRange('2026-11-14', TODAY)).toEqual(['2026-11-14', '2026-11-14']);
+    expect(filterEvents(EVENTS, '2026-11-13', TODAY).map((e) => e.id)).toEqual(['puntual']);
+  });
+
+  it('la tira muestra 14 días desde hoy con cuántas actividades hay', () => {
+    const days = calendarDays(EVENTS, TODAY);
+    expect(days).toHaveLength(14);
+    expect(days[0]).toEqual({ iso: TODAY, weekday: 'mar', day: '10', count: 1 });
+    expect(days.find((d) => d.iso === '2026-11-12')?.count).toBe(1); // “puntual” no tiene función el 12
+    expect(days.find((d) => d.iso === '2026-11-15')?.count).toBe(0);
+  });
+
+  it('links compartibles: ?fecha= y ?cuando=, ida y vuelta, sin fechas fuera de rango', () => {
+    expect(parseWhen('?fecha=2026-11-20', TODAY)).toBe('2026-11-20');
+    expect(parseWhen('?cuando=finde', TODAY)).toBe('weekend');
+    expect(parseWhen('?fecha=2026-11-01', TODAY)).toBeNull(); // pasado
+    expect(parseWhen('?fecha=2027-06-01', TODAY)).toBeNull(); // más de 90 días
+    expect(parseWhen('?fecha=cualquiera', TODAY)).toBeNull();
+    expect(parseWhen('', TODAY)).toBeNull();
+    for (const w of ['today', 'weekend', 'week', 'all', '2026-11-20']) expect(parseWhen(`?${whenQuery(w)}`, TODAY)).toBe(w);
+  });
+
+  const renderAt = (url: string) => {
+    window.history.replaceState({}, '', url);
+    return render(
+      <RouterProvider>
+        <AgendaPage events={EVENTS} now={new Date('2026-11-10T15:00:00Z')} />
+      </RouterProvider>,
+    );
+  };
+
+  it('tocar un día filtra, lo anuncia y lo deja en la dirección', async () => {
+    const user = userEvent.setup();
+    renderAt('/agenda');
+    expect(window.location.search).toBe(''); // sin tocar nada, la dirección queda limpia
+    await user.click(screen.getByRole('button', { name: /sábado 14 de noviembre: 1 actividad/ }));
+    expect(screen.getAllByRole('article')).toHaveLength(1);
+    expect(screen.getByRole('status')).toHaveTextContent('1 actividad · sábado 14 de noviembre');
+    expect(window.location.search).toBe('?fecha=2026-11-14');
+    await user.click(screen.getByRole('button', { name: /domingo 15 de noviembre: 0 actividades/ }));
+    expect(screen.getByText(/No hay actividades para el domingo 15 de noviembre./)).toBeInTheDocument();
+  });
+
+  it('abre en el día del link y “Otra fecha” permite ir más lejos', async () => {
+    const user = userEvent.setup();
+    renderAt('/agenda?fecha=2026-11-12');
+    expect(screen.getByRole('button', { name: /jueves 12 de noviembre/ })).toHaveAttribute('aria-pressed', 'true');
+    expect(screen.getAllByRole('article')).toHaveLength(1);
+    const input = screen.getByLabelText('Otra fecha');
+    expect(input).toHaveAttribute('min', TODAY);
+    expect(input).toHaveAttribute('max', '2027-02-08');
+    await user.type(input, '2026-12-05');
+    expect(screen.getByRole('status')).toHaveTextContent('1 actividad · sábado 5 de diciembre');
+    expect(window.location.search).toBe('?fecha=2026-12-05');
+  });
+
+  it('al cambiar de categoría se conserva el día elegido', async () => {
+    const user = userEvent.setup();
+    renderAt('/agenda?cuando=todo');
+    const more = screen.getByRole('link', { name: /Ver las 5/ });
+    expect(more).toHaveAttribute('href', '/agenda/categoria/musica');
+    await user.click(more);
+    expect(window.location.pathname + window.location.search).toBe('/agenda/categoria/musica?cuando=todo');
   });
 });

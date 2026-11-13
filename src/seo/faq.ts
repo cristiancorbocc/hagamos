@@ -10,7 +10,7 @@ export const FAQ: FaqEntry[] = [
   {
     question: '¿Qué es Che, hagamos?',
     answer:
-      'Una app web para decidir qué hacer en Buenos Aires: te propone hasta tres planes para salir en pareja, con amigos o en grupo, y te muestra la agenda de la ciudad para hoy, el finde y los próximos meses.',
+      'Una app web para decidir qué hacer en Buenos Aires: te propone hasta tres planes para salir en pareja, con amigos, en grupo o en familia, y te muestra la agenda de la ciudad para hoy, el finde y los próximos meses.',
   },
   {
     question: '¿Tengo que registrarme o pagar?',
@@ -30,6 +30,16 @@ export const FAQ: FaqEntry[] = [
     question: '¿Sirve para salir con amigos?',
     answer:
       'Sí. Si elegís “Con amigos” (de 2 a 4) o “En grupo” (5 o más), solo aparecen planes pensados para más de dos personas.',
+  },
+  {
+    question: '¿Hay planes para hacer con chicos?',
+    answer:
+      'Sí. En “En familia” los planes están separados por la edad de los chicos: 0 a 1 año, 1 a 3, 3 a 6 y 6 o más. Si elegís una edad, solo ves planes pensados para esa edad, cada uno con sus notas de seguridad.',
+  },
+  {
+    question: '¿Puedo ver qué hay un día en particular?',
+    answer:
+      'Sí. En la agenda elegís el día en el calendario (hoy, el finde o cualquier fecha de los próximos 90 días) y ves solo lo que hay ese día. El link queda con la fecha para compartirlo.',
   },
   {
     question: '¿Los planes cuestan plata?',

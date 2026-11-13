@@ -8,6 +8,7 @@ import { selectBuildCatalog, shouldIncludeDrafts } from './src/content/selectCat
 const CATALOG_SOURCES = [
   fileURLToPath(new URL('./content/missions_seed.json', import.meta.url)),
   fileURLToPath(new URL('./src/content/missions_drafts_claude.json', import.meta.url)),
+  fileURLToPath(new URL('./src/content/missions_family_claude.json', import.meta.url)),
 ];
 
 const VIRTUAL_ID = 'virtual:hagamos-catalog';

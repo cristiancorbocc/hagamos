@@ -23,7 +23,7 @@ for (const page of pages) {
 const today = new Date().toISOString().slice(0, 10);
 writeFileSync(join(dist, 'sitemap.xml'), server.sitemapXml(pages, today));
 writeFileSync(join(dist, 'robots.txt'), server.robotsTxt());
-writeFileSync(join(dist, 'llms.txt'), server.llmsTxt(server.AVAILABLE_MISSIONS));
+writeFileSync(join(dist, 'llms.txt'), server.llmsTxt(server.AVAILABLE_MISSIONS, server.CURRENT_EVENTS));
 writeFileSync(join(dist, '_headers'), server.headersFile());
 
 rmSync(ssrDir, { recursive: true, force: true });

@@ -1,0 +1,1127 @@
+[
+  {
+    "id": "familia-001",
+    "version": 1,
+    "locale": "es-AR",
+    "audience": [
+      "family"
+    ],
+    "ages": [
+      "baby"
+    ],
+    "title": "Canasta de tesoros",
+    "hook": "Una canasta con objetos de la casa para que el bebé explore con las manos, a su tiempo.",
+    "steps": [
+      "Junten en una canasta o caja baja cinco o seis objetos grandes y limpios de la casa: una cuchara de madera, un repasador, una esponja nueva, un colador.",
+      "Siéntense en el piso con el bebé y dejen que elija qué agarrar, sin apurarlo ni mostrarle cómo se usa.",
+      "Nombren lo que toca y cómo es: suave, frío, áspero, pesado.",
+      "Cuando pierda interés, guarden la canasta: otro día cambian dos objetos y vuelve a ser novedad."
+    ],
+    "estimatedMinutes": 20,
+    "durationBand": [
+      "short"
+    ],
+    "requiredCost": false,
+    "budgetBand": "free_required",
+    "optionalCosts": [],
+    "setting": "home",
+    "environment": "indoors",
+    "energy": "calm",
+    "styles": [
+      "exploration",
+      "calm"
+    ],
+    "prepMinutes": 5,
+    "materialsOptional": [
+      "Canasta o caja baja",
+      "Objetos grandes de la casa"
+    ],
+    "variants": {
+      "lowEnergy": "Con dos objetos alcanza: lo importante es el rato en el piso juntos.",
+      "rain": "Es un plan de interior: funciona igual con lluvia."
+    },
+    "safetyNotes": [
+      "Solo objetos más grandes que el puño del bebé, sin partes sueltas, puntas, pilas ni bolsas.",
+      "Un adulto acompaña y mira todo el tiempo: el plan no reemplaza el cuidado."
+    ],
+    "accessibilityNotes": [
+      "Se puede hacer en la cama o en un sillón amplio si el piso no es cómodo para el adulto."
+    ],
+    "editorialStatus": "draft",
+    "published": false,
+    "createdAt": "2026-11-13T00:00:00Z",
+    "updatedAt": "2026-11-13T00:00:00Z"
+  },
+  {
+    "id": "familia-002",
+    "version": 1,
+    "locale": "es-AR",
+    "audience": [
+      "family"
+    ],
+    "ages": [
+      "baby"
+    ],
+    "title": "Rato de piso con espejo",
+    "hook": "Una manta, un espejo y diez minutos para mirarse, hacer caras y moverse libre.",
+    "steps": [
+      "Pongan una manta en el piso, en un lugar despejado y sin corrientes de aire.",
+      "Apoyen un espejo irrompible o sosténganlo ustedes a la altura de la mirada del bebé.",
+      "Hagan caras, saquen la lengua, saluden: esperen a ver qué copia y celebren cada intento.",
+      "Terminen con una canción tranquila y upa."
+    ],
+    "estimatedMinutes": 15,
+    "durationBand": [
+      "short"
+    ],
+    "requiredCost": false,
+    "budgetBand": "free_required",
+    "optionalCosts": [],
+    "setting": "home",
+    "environment": "indoors",
+    "energy": "calm",
+    "styles": [
+      "play",
+      "calm"
+    ],
+    "prepMinutes": 2,
+    "materialsOptional": [
+      "Manta",
+      "Espejo irrompible o espejo sostenido por un adulto"
+    ],
+    "variants": {
+      "lowEnergy": "Acuéstense al lado y hagan las caras sin espejo.",
+      "rain": "Es un plan de interior: funciona igual con lluvia."
+    },
+    "safetyNotes": [
+      "Si el espejo es de vidrio, lo sostiene siempre un adulto y nunca queda al alcance del bebé.",
+      "Un adulto acompaña y mira todo el tiempo: el plan no reemplaza el cuidado."
+    ],
+    "accessibilityNotes": [
+      "El adulto puede estar sentado en una silla baja con el bebé sobre una colchoneta elevada y firme."
+    ],
+    "editorialStatus": "draft",
+    "published": false,
+    "createdAt": "2026-11-13T00:00:00Z",
+    "updatedAt": "2026-11-13T00:00:00Z"
+  },
+  {
+    "id": "familia-003",
+    "version": 1,
+    "locale": "es-AR",
+    "audience": [
+      "family"
+    ],
+    "ages": [
+      "baby",
+      "toddler"
+    ],
+    "title": "Concierto en el living",
+    "hook": "Ollas, cucharas y canciones: una banda familiar que dura lo que dure la risa.",
+    "steps": [
+      "Elijan tres “instrumentos” de la cocina: una olla, un táper con tapa, dos cucharas de madera.",
+      "Pongan una canción que les guste y marquen el ritmo; después prueben despacito y rapidísimo.",
+      "Túrnense para ser el director: cuando levanta las manos, todos paran.",
+      "Cierren con una canción suave para bajar la energía."
+    ],
+    "estimatedMinutes": 20,
+    "durationBand": [
+      "short"
+    ],
+    "requiredCost": false,
+    "budgetBand": "free_required",
+    "optionalCosts": [],
+    "setting": "home",
+    "environment": "indoors",
+    "energy": "active",
+    "styles": [
+      "play",
+      "creative"
+    ],
+    "prepMinutes": 3,
+    "materialsOptional": [
+      "Ollas o tápers",
+      "Cucharas de madera"
+    ],
+    "variants": {
+      "lowEnergy": "Canten bajito con el bebé a upa, sin instrumentos.",
+      "rain": "Es un plan de interior: ideal para un día de lluvia."
+    },
+    "safetyNotes": [
+      "Cuiden el volumen: si el bebé se asusta o se tapa los oídos, bajen o paren.",
+      "Un adulto acompaña y mira todo el tiempo: el plan no reemplaza el cuidado."
+    ],
+    "accessibilityNotes": [
+      "Se puede marcar el ritmo con palmas o sobre la mesa, sin sentarse en el piso."
+    ],
+    "editorialStatus": "draft",
+    "published": false,
+    "createdAt": "2026-11-13T00:00:00Z",
+    "updatedAt": "2026-11-13T00:00:00Z"
+  },
+  {
+    "id": "familia-004",
+    "version": 1,
+    "locale": "es-AR",
+    "audience": [
+      "family"
+    ],
+    "ages": [
+      "baby",
+      "toddler"
+    ],
+    "title": "Paseo de primeras veces",
+    "hook": "Una vuelta corta por el barrio para mirar, tocar y nombrar lo que aparece.",
+    "steps": [
+      "Salgan sin destino fijo, en cochecito, mochila o caminando de la mano.",
+      "Frenen cada vez que algo le llame la atención: un perro, un árbol, un colectivo.",
+      "Nombren lo que ven y, si se puede, déjenlo tocar: una hoja, la corteza de un árbol, el pasto.",
+      "A la vuelta, cuenten en voz alta “lo que vimos hoy”."
+    ],
+    "estimatedMinutes": 40,
+    "durationBand": [
+      "short"
+    ],
+    "requiredCost": false,
+    "budgetBand": "free_required",
+    "optionalCosts": [],
+    "setting": "out",
+    "environment": "outdoors",
+    "energy": "calm",
+    "styles": [
+      "exploration",
+      "calm"
+    ],
+    "prepMinutes": 10,
+    "materialsOptional": [
+      "Agua",
+      "Gorro o abrigo según el día"
+    ],
+    "variants": {
+      "rain": "Hagan el paseo adentro: de ventana en ventana, nombrando lo que se ve en la calle.",
+      "lowEnergy": "Una sola vuelta a la manzana también cuenta."
+    },
+    "safetyNotes": [
+      "Eviten el sol fuerte del mediodía y lleven agua; con bebés, siempre a la sombra.",
+      "Lávenle las manos al volver si tocó plantas o tierra.",
+      "Un adulto acompaña y mira todo el tiempo: el plan no reemplaza el cuidado."
+    ],
+    "accessibilityNotes": [
+      "Elijan veredas anchas y rampas que ya conozcan; la app no verifica el estado de las veredas."
+    ],
+    "editorialStatus": "draft",
+    "published": false,
+    "createdAt": "2026-11-13T00:00:00Z",
+    "updatedAt": "2026-11-13T00:00:00Z"
+  },
+  {
+    "id": "familia-005",
+    "version": 1,
+    "locale": "es-AR",
+    "audience": [
+      "family"
+    ],
+    "ages": [
+      "baby",
+      "toddler",
+      "preschool"
+    ],
+    "title": "Picnic de manta en la plaza",
+    "hook": "Una manta, algo rico y la plaza de siempre vista desde el pasto.",
+    "steps": [
+      "Armen un bolso simple: manta, agua, algo para comer que ya tengan y un juguete.",
+      "Elijan un lugar con sombra, lejos de la calle y de las hamacas en movimiento.",
+      "Coman tranquilos y después propongan un juego corto: buscar tres hojas distintas o mirar formas en las nubes.",
+      "Antes de irse, cada uno dice qué fue lo que más le gustó."
+    ],
+    "estimatedMinutes": 90,
+    "durationBand": [
+      "medium"
+    ],
+    "requiredCost": false,
+    "budgetBand": "low_optional_cost",
+    "optionalCosts": [
+      "Algo para comer o tomar, si deciden comprarlo"
+    ],
+    "setting": "out",
+    "environment": "outdoors",
+    "energy": "calm",
+    "styles": [
+      "calm",
+      "exploration"
+    ],
+    "prepMinutes": 15,
+    "materialsOptional": [
+      "Manta",
+      "Agua",
+      "Comida que ya tengan"
+    ],
+    "variants": {
+      "rain": "Armen el picnic en el piso del living, con la misma manta.",
+      "lowEnergy": "Lleven solo la manta y el agua: sentarse un rato al aire libre ya es el plan."
+    },
+    "safetyNotes": [
+      "Con chicos chiquitos, corten la comida en trozos pequeños y eviten alimentos duros o redondos enteros.",
+      "Tengan en cuenta alergias, sol y repelente según la época.",
+      "Un adulto acompaña y mira todo el tiempo: el plan no reemplaza el cuidado."
+    ],
+    "accessibilityNotes": [
+      "Pueden usar un banco o una mesa de la plaza en lugar del pasto."
+    ],
+    "editorialStatus": "draft",
+    "published": false,
+    "createdAt": "2026-11-13T00:00:00Z",
+    "updatedAt": "2026-11-13T00:00:00Z"
+  },
+  {
+    "id": "familia-006",
+    "version": 1,
+    "locale": "es-AR",
+    "audience": [
+      "family"
+    ],
+    "ages": [
+      "toddler",
+      "preschool"
+    ],
+    "title": "Circuito de almohadones",
+    "hook": "El living convertido en pista de obstáculos blanda para trepar, gatear y saltar.",
+    "steps": [
+      "Corran la mesa ratona y armen un recorrido con almohadones, una silla para pasar por abajo y una manta como túnel.",
+      "Muestren el circuito una vez y dejen que lo haga a su manera.",
+      "Sumen consignas: como un gato, como un elefante, en cámara lenta.",
+      "El último tramo termina siempre en un abrazo o en una pila de almohadones."
+    ],
+    "estimatedMinutes": 30,
+    "durationBand": [
+      "short"
+    ],
+    "requiredCost": false,
+    "budgetBand": "free_required",
+    "optionalCosts": [],
+    "setting": "home",
+    "environment": "indoors",
+    "energy": "active",
+    "styles": [
+      "play",
+      "teamwork"
+    ],
+    "prepMinutes": 10,
+    "materialsOptional": [
+      "Almohadones",
+      "Mantas",
+      "Una silla firme"
+    ],
+    "variants": {
+      "lowEnergy": "Dejen solo el túnel de manta y jueguen a esconderse adentro.",
+      "rain": "Es un plan de interior: perfecto para gastar energía un día de lluvia."
+    },
+    "safetyNotes": [
+      "Despejen puntas de muebles y objetos frágiles; el circuito va sobre alfombra o piso que no resbale.",
+      "Nada de saltos desde altura: todo a ras del piso.",
+      "Un adulto acompaña y mira todo el tiempo: el plan no reemplaza el cuidado."
+    ],
+    "accessibilityNotes": [
+      "Cada tramo se puede adaptar: rodar, gatear o pasar por al lado también vale."
+    ],
+    "editorialStatus": "draft",
+    "published": false,
+    "createdAt": "2026-11-13T00:00:00Z",
+    "updatedAt": "2026-11-13T00:00:00Z"
+  },
+  {
+    "id": "familia-007",
+    "version": 1,
+    "locale": "es-AR",
+    "audience": [
+      "family"
+    ],
+    "ages": [
+      "toddler",
+      "preschool"
+    ],
+    "title": "Búsqueda de colores en el barrio",
+    "hook": "Una caminata con misión: encontrar algo rojo, algo amarillo y algo azul antes de volver.",
+    "steps": [
+      "Elijan tres colores antes de salir; si quieren, píntenlos en un papel para llevar.",
+      "Caminen despacio y festejen cada hallazgo: una puerta, una flor, un auto.",
+      "Si saben contar, anoten cuántos encontraron de cada color.",
+      "A la vuelta, dibujen el hallazgo favorito."
+    ],
+    "estimatedMinutes": 45,
+    "durationBand": [
+      "short",
+      "medium"
+    ],
+    "requiredCost": false,
+    "budgetBand": "free_required",
+    "optionalCosts": [],
+    "setting": "out",
+    "environment": "outdoors",
+    "energy": "active",
+    "styles": [
+      "exploration",
+      "play"
+    ],
+    "prepMinutes": 5,
+    "materialsOptional": [
+      "Papel y crayones (opcional)"
+    ],
+    "variants": {
+      "rain": "Hagan la búsqueda adentro: un objeto de cada color por ambiente.",
+      "lowEnergy": "Busquen un solo color desde el balcón o la ventana."
+    },
+    "safetyNotes": [
+      "En la calle, siempre de la mano y lejos del cordón.",
+      "Un adulto acompaña y mira todo el tiempo: el plan no reemplaza el cuidado."
+    ],
+    "accessibilityNotes": [
+      "Se puede hacer desde el cochecito o sentados en un banco, mirando alrededor."
+    ],
+    "editorialStatus": "draft",
+    "published": false,
+    "createdAt": "2026-11-13T00:00:00Z",
+    "updatedAt": "2026-11-13T00:00:00Z"
+  },
+  {
+    "id": "familia-008",
+    "version": 1,
+    "locale": "es-AR",
+    "audience": [
+      "family"
+    ],
+    "ages": [
+      "toddler",
+      "preschool"
+    ],
+    "title": "Cuento con linternas",
+    "hook": "Luces apagadas, una linterna y un cuento que se vuelve aventura.",
+    "steps": [
+      "Elijan un cuento corto que ya conozcan o inventen uno con sus juguetes como personajes.",
+      "Apaguen la luz y alumbren solo la página o el personaje que habla.",
+      "Jueguen con sombras en la pared: una mano que es un pájaro, un perro, un cocodrilo.",
+      "Terminen bajando la voz y la luz de a poco."
+    ],
+    "estimatedMinutes": 25,
+    "durationBand": [
+      "short"
+    ],
+    "requiredCost": false,
+    "budgetBand": "free_required",
+    "optionalCosts": [],
+    "setting": "home",
+    "environment": "indoors",
+    "energy": "calm",
+    "styles": [
+      "calm",
+      "creative"
+    ],
+    "prepMinutes": 3,
+    "materialsOptional": [
+      "Linterna o la luz del celular",
+      "Un cuento"
+    ],
+    "variants": {
+      "lowEnergy": "Acostados, solo sombras en el techo y una canción.",
+      "rain": "Es un plan de interior: con lluvia de fondo queda mejor."
+    },
+    "safetyNotes": [
+      "Si la oscuridad le da miedo, dejen una luz tenue prendida.",
+      "No apunten la linterna a los ojos; si usan una con pilas, que la tapa quede bien cerrada.",
+      "Un adulto acompaña y mira todo el tiempo: el plan no reemplaza el cuidado."
+    ],
+    "accessibilityNotes": [
+      "Para chicos con baja visión, usen un cuento con texturas o cuéntenlo con voces y sonidos."
+    ],
+    "editorialStatus": "draft",
+    "published": false,
+    "createdAt": "2026-11-13T00:00:00Z",
+    "updatedAt": "2026-11-13T00:00:00Z"
+  },
+  {
+    "id": "familia-009",
+    "version": 1,
+    "locale": "es-AR",
+    "audience": [
+      "family"
+    ],
+    "ages": [
+      "toddler",
+      "preschool",
+      "kid"
+    ],
+    "title": "Baile congelado",
+    "hook": "Suena la música y se baila; se corta y todos quedan como estatuas.",
+    "steps": [
+      "Armen una lista corta con canciones que le gusten a cada uno.",
+      "Alguien maneja la música: cuando la corta, todos se congelan en la pose en la que quedaron.",
+      "Sumen variantes: estatuas de animales, de superhéroes, en un solo pie.",
+      "Roten quién maneja la música para que todos bailen."
+    ],
+    "estimatedMinutes": 20,
+    "durationBand": [
+      "short"
+    ],
+    "requiredCost": false,
+    "budgetBand": "free_required",
+    "optionalCosts": [],
+    "setting": "home",
+    "environment": "indoors",
+    "energy": "active",
+    "styles": [
+      "play"
+    ],
+    "prepMinutes": 2,
+    "materialsOptional": [
+      "Música"
+    ],
+    "variants": {
+      "lowEnergy": "Versión sentada: se baila solo con los brazos y la cara.",
+      "rain": "Es un plan de interior: ideal para descargar energía sin salir."
+    },
+    "safetyNotes": [
+      "Despejen el espacio de muebles con puntas y de alfombras que resbalen.",
+      "Un adulto acompaña y mira todo el tiempo: el plan no reemplaza el cuidado."
+    ],
+    "accessibilityNotes": [
+      "Se puede jugar sentado o en silla de ruedas: la estatua es de la cintura para arriba."
+    ],
+    "editorialStatus": "draft",
+    "published": false,
+    "createdAt": "2026-11-13T00:00:00Z",
+    "updatedAt": "2026-11-13T00:00:00Z"
+  },
+  {
+    "id": "familia-010",
+    "version": 1,
+    "locale": "es-AR",
+    "audience": [
+      "family"
+    ],
+    "ages": [
+      "toddler",
+      "preschool",
+      "kid"
+    ],
+    "title": "Carpa en el living",
+    "hook": "Dos sillas, una sábana y un refugio para leer, merendar o contar secretos.",
+    "steps": [
+      "Armen la carpa entre todos: sillas o la mesa como estructura, sábanas arriba y broches para sostener.",
+      "Cada uno lleva adentro tres cosas: un libro, un peluche, una linterna.",
+      "Merienden o lean adentro; inventen el nombre del campamento.",
+      "Si quieren, dejen la carpa armada hasta la noche."
+    ],
+    "estimatedMinutes": 60,
+    "durationBand": [
+      "short",
+      "medium"
+    ],
+    "requiredCost": false,
+    "budgetBand": "free_required",
+    "optionalCosts": [],
+    "setting": "home",
+    "environment": "indoors",
+    "energy": "calm",
+    "styles": [
+      "creative",
+      "teamwork"
+    ],
+    "prepMinutes": 10,
+    "materialsOptional": [
+      "Sábanas o mantas",
+      "Sillas",
+      "Broches",
+      "Linterna (opcional)"
+    ],
+    "variants": {
+      "lowEnergy": "Una manta sobre la mesa ya es carpa: lo que importa es meterse abajo juntos.",
+      "rain": "Es un plan de interior: la lluvia suma al campamento."
+    },
+    "safetyNotes": [
+      "Nada de velas ni estufas cerca de las telas, y que la carpa tenga siempre una salida abierta.",
+      "Revisen que las sillas no se puedan caer sobre los chicos.",
+      "Un adulto acompaña y mira todo el tiempo: el plan no reemplaza el cuidado."
+    ],
+    "accessibilityNotes": [
+      "Armen la carpa con una entrada amplia y a la altura que le sirva a cada integrante."
+    ],
+    "editorialStatus": "draft",
+    "published": false,
+    "createdAt": "2026-11-13T00:00:00Z",
+    "updatedAt": "2026-11-13T00:00:00Z"
+  },
+  {
+    "id": "familia-011",
+    "version": 1,
+    "locale": "es-AR",
+    "audience": [
+      "family"
+    ],
+    "ages": [
+      "preschool",
+      "kid"
+    ],
+    "title": "Pizza casera: cada uno la suya",
+    "hook": "Una masa, salsa y lo que haya: cada integrante arma su porción y le pone nombre.",
+    "steps": [
+      "Preparen la base: masa casera, prepizza o pan que tengan en casa.",
+      "Pongan en la mesa los ingredientes en platitos y que cada uno arme su parte.",
+      "Mientras se cocina, inventen el nombre de cada pizza y un cartelito para presentarla.",
+      "Prueben todas y voten la más original."
+    ],
+    "estimatedMinutes": 90,
+    "durationBand": [
+      "medium"
+    ],
+    "requiredCost": false,
+    "budgetBand": "low_optional_cost",
+    "optionalCosts": [
+      "Ingredientes, si falta alguno en casa"
+    ],
+    "setting": "home",
+    "environment": "indoors",
+    "energy": "mixed",
+    "styles": [
+      "creative",
+      "teamwork"
+    ],
+    "prepMinutes": 15,
+    "materialsOptional": [
+      "Masa, prepizza o pan",
+      "Salsa y queso",
+      "Ingredientes que tengan"
+    ],
+    "variants": {
+      "lowEnergy": "Háganlo con pan lactal o tostadas: mismo juego, menos trabajo.",
+      "rain": "Es un plan de interior: buen programa para una tarde de lluvia."
+    },
+    "safetyNotes": [
+      "El horno, el cuchillo y todo lo caliente los maneja solo un adulto.",
+      "Tengan en cuenta alergias y restricciones alimentarias de cada uno.",
+      "Un adulto acompaña y mira todo el tiempo: el plan no reemplaza el cuidado."
+    ],
+    "accessibilityNotes": [
+      "Armen la mesa de trabajo a una altura cómoda para todos; se puede cocinar sentado."
+    ],
+    "editorialStatus": "draft",
+    "published": false,
+    "createdAt": "2026-11-13T00:00:00Z",
+    "updatedAt": "2026-11-13T00:00:00Z"
+  },
+  {
+    "id": "familia-012",
+    "version": 1,
+    "locale": "es-AR",
+    "audience": [
+      "family"
+    ],
+    "ages": [
+      "preschool",
+      "kid"
+    ],
+    "title": "Búsqueda del tesoro con pistas",
+    "hook": "Cinco pistas escondidas llevan de una a otra hasta el tesoro final.",
+    "steps": [
+      "Un adulto esconde cinco pistas: dibujos para los más chicos, adivinanzas para los más grandes.",
+      "Cada pista lleva al lugar de la siguiente: “donde duermen los zapatos”, “donde hace frío”.",
+      "Los chicos buscan en equipo; los grandes dan ayuda solo si la piden.",
+      "El tesoro puede ser una merienda, un vale por elegir la película o un abrazo gigante."
+    ],
+    "estimatedMinutes": 60,
+    "durationBand": [
+      "short",
+      "medium"
+    ],
+    "requiredCost": false,
+    "budgetBand": "free_required",
+    "optionalCosts": [],
+    "setting": "either",
+    "environment": "both",
+    "energy": "active",
+    "styles": [
+      "play",
+      "teamwork",
+      "surprise"
+    ],
+    "prepMinutes": 15,
+    "materialsOptional": [
+      "Papel y lápiz",
+      "Un tesoro simbólico"
+    ],
+    "variants": {
+      "home": "Escondan las pistas por los ambientes de la casa.",
+      "outdoors": "Háganlo en una plaza que conozcan, con pistas en lugares a la vista de un adulto.",
+      "rain": "Versión de interior, con pistas adentro de libros, cajones y zapatos.",
+      "lowEnergy": "Tres pistas en un solo ambiente."
+    },
+    "safetyNotes": [
+      "Nada de pistas en altura, en la cocina cerca del fuego ni donde haya que trepar.",
+      "Afuera, marquen un límite claro de hasta dónde se puede buscar.",
+      "Un adulto acompaña y mira todo el tiempo: el plan no reemplaza el cuidado."
+    ],
+    "accessibilityNotes": [
+      "Las pistas pueden ser sonoras o al tacto, y los escondites a una altura alcanzable para todos."
+    ],
+    "editorialStatus": "draft",
+    "published": false,
+    "createdAt": "2026-11-13T00:00:00Z",
+    "updatedAt": "2026-11-13T00:00:00Z"
+  },
+  {
+    "id": "familia-013",
+    "version": 1,
+    "locale": "es-AR",
+    "audience": [
+      "family"
+    ],
+    "ages": [
+      "preschool",
+      "kid"
+    ],
+    "title": "Safari de plaza",
+    "hook": "Exploradores por una hora: a buscar bichos, hojas y pájaros sin molestarlos.",
+    "steps": [
+      "Antes de salir, armen una lista de cosas para encontrar: una hormiga, un pájaro, una hoja con forma rara, algo que haga ruido.",
+      "En la plaza, busquen despacio y en silencio: los exploradores miran pero no arrancan ni atrapan.",
+      "Dibujen o saquen una foto de cada hallazgo.",
+      "En casa, armen el “diario del safari” con lo que vieron."
+    ],
+    "estimatedMinutes": 60,
+    "durationBand": [
+      "short",
+      "medium"
+    ],
+    "requiredCost": false,
+    "budgetBand": "free_required",
+    "optionalCosts": [],
+    "setting": "out",
+    "environment": "outdoors",
+    "energy": "active",
+    "styles": [
+      "exploration",
+      "teamwork"
+    ],
+    "prepMinutes": 10,
+    "materialsOptional": [
+      "Papel y lápiz o un celular para fotos",
+      "Agua"
+    ],
+    "variants": {
+      "rain": "Safari de ventana: qué pájaros, autos y personas pasan en diez minutos.",
+      "lowEnergy": "Sentados en un banco, cuenten cuántos animales distintos ven."
+    },
+    "safetyNotes": [
+      "No se tocan bichos, hongos ni plantas que no conozcan; manos lavadas al volver.",
+      "Sol, agua y repelente según la época.",
+      "Un adulto acompaña y mira todo el tiempo: el plan no reemplaza el cuidado."
+    ],
+    "accessibilityNotes": [
+      "Se puede hacer desde un banco o por los senderos firmes de la plaza."
+    ],
+    "editorialStatus": "draft",
+    "published": false,
+    "createdAt": "2026-11-13T00:00:00Z",
+    "updatedAt": "2026-11-13T00:00:00Z"
+  },
+  {
+    "id": "familia-014",
+    "version": 1,
+    "locale": "es-AR",
+    "audience": [
+      "family"
+    ],
+    "ages": [
+      "preschool",
+      "kid"
+    ],
+    "title": "Títeres hechos en casa",
+    "hook": "Medias viejas, marcadores y una obra inventada detrás del sillón.",
+    "steps": [
+      "Cada uno arma su títere con una media, una bolsa de papel o un dibujo pegado a un palito.",
+      "Pónganle nombre, voz y una característica: es miedoso, es mandón, ama las empanadas.",
+      "Inventen una historia corta con un problema y una solución.",
+      "Monten el teatro detrás del sillón y actúen la obra; el público aplaude al final."
+    ],
+    "estimatedMinutes": 60,
+    "durationBand": [
+      "short",
+      "medium"
+    ],
+    "requiredCost": false,
+    "budgetBand": "free_required",
+    "optionalCosts": [],
+    "setting": "home",
+    "environment": "indoors",
+    "energy": "calm",
+    "styles": [
+      "creative",
+      "play"
+    ],
+    "prepMinutes": 10,
+    "materialsOptional": [
+      "Medias, bolsas de papel o cartulina",
+      "Marcadores",
+      "Cinta"
+    ],
+    "variants": {
+      "lowEnergy": "Usen peluches que ya tengan como personajes y salteen el armado.",
+      "rain": "Es un plan de interior: ideal para una tarde de lluvia."
+    },
+    "safetyNotes": [
+      "La tijera, mejor de punta redonda y con un adulto al lado; nada de botones sueltos con hermanitos menores cerca.",
+      "Un adulto acompaña y mira todo el tiempo: el plan no reemplaza el cuidado."
+    ],
+    "accessibilityNotes": [
+      "La obra se puede hacer sentados a la mesa, con el borde como escenario."
+    ],
+    "editorialStatus": "draft",
+    "published": false,
+    "createdAt": "2026-11-13T00:00:00Z",
+    "updatedAt": "2026-11-13T00:00:00Z"
+  },
+  {
+    "id": "familia-015",
+    "version": 1,
+    "locale": "es-AR",
+    "audience": [
+      "family"
+    ],
+    "ages": [
+      "preschool",
+      "kid"
+    ],
+    "title": "Cine en casa con entradas dibujadas",
+    "hook": "Una peli elegida entre todos, entradas hechas a mano y el living convertido en sala.",
+    "steps": [
+      "Voten la película entre dos o tres opciones aptas para la edad de todos.",
+      "Dibujen las entradas y armen la boletería: alguien las corta, alguien acomoda al público.",
+      "Preparen algo para comer y apaguen las luces como en el cine.",
+      "Al final, cada uno cuenta su parte favorita."
+    ],
+    "estimatedMinutes": 120,
+    "durationBand": [
+      "medium",
+      "long"
+    ],
+    "requiredCost": false,
+    "budgetBand": "low_optional_cost",
+    "optionalCosts": [
+      "Pochoclos o algo para comer, si deciden comprarlo"
+    ],
+    "setting": "home",
+    "environment": "indoors",
+    "energy": "calm",
+    "styles": [
+      "calm",
+      "creative"
+    ],
+    "prepMinutes": 15,
+    "materialsOptional": [
+      "Papel y marcadores",
+      "Una película que ya tengan disponible"
+    ],
+    "variants": {
+      "lowEnergy": "Salteen las entradas: manta, peli y listo.",
+      "rain": "Es un plan de interior: el clásico de los días de lluvia."
+    },
+    "safetyNotes": [
+      "Revisen la calificación por edad de la película antes de proponerla.",
+      "Los pochoclos no son para menores de 4 años por riesgo de atragantamiento.",
+      "Un adulto acompaña y mira todo el tiempo: el plan no reemplaza el cuidado."
+    ],
+    "accessibilityNotes": [
+      "Activen subtítulos o audiodescripción si alguien de la familia los usa."
+    ],
+    "editorialStatus": "draft",
+    "published": false,
+    "createdAt": "2026-11-13T00:00:00Z",
+    "updatedAt": "2026-11-13T00:00:00Z"
+  },
+  {
+    "id": "familia-016",
+    "version": 1,
+    "locale": "es-AR",
+    "audience": [
+      "family"
+    ],
+    "ages": [
+      "preschool",
+      "kid"
+    ],
+    "title": "Masa de sal para modelar",
+    "hook": "Harina, sal y agua: una masa casera para amasar, modelar y dejar secar.",
+    "steps": [
+      "Mezclen dos tazas de harina, una de sal fina y agua de a poco hasta que no se pegue en las manos.",
+      "Amasen entre todos y repartan una porción a cada uno.",
+      "Modelen lo que quieran: animales, comida de mentira, letras del nombre.",
+      "Dejen secar las piezas uno o dos días y después píntenlas."
+    ],
+    "estimatedMinutes": 60,
+    "durationBand": [
+      "short",
+      "medium"
+    ],
+    "requiredCost": false,
+    "budgetBand": "free_required",
+    "optionalCosts": [],
+    "setting": "home",
+    "environment": "indoors",
+    "energy": "calm",
+    "styles": [
+      "creative",
+      "calm"
+    ],
+    "prepMinutes": 10,
+    "materialsOptional": [
+      "Harina",
+      "Sal fina",
+      "Agua",
+      "Témperas (opcional)"
+    ],
+    "variants": {
+      "lowEnergy": "Usen plastilina o masa que ya tengan y salteen la preparación.",
+      "rain": "Es un plan de interior: funciona igual con lluvia."
+    },
+    "safetyNotes": [
+      "La masa no se come: tiene muchísima sal. No es un plan para chicos que todavía se llevan todo a la boca.",
+      "Si hay celiaquía en casa, usen una harina apta y utensilios limpios.",
+      "Un adulto acompaña y mira todo el tiempo: el plan no reemplaza el cuidado."
+    ],
+    "accessibilityNotes": [
+      "Amasar se puede hacer sentado; la masa blanda sirve para manos con poca fuerza."
+    ],
+    "editorialStatus": "draft",
+    "published": false,
+    "createdAt": "2026-11-13T00:00:00Z",
+    "updatedAt": "2026-11-13T00:00:00Z"
+  },
+  {
+    "id": "familia-017",
+    "version": 1,
+    "locale": "es-AR",
+    "audience": [
+      "family"
+    ],
+    "ages": [
+      "kid"
+    ],
+    "title": "Museo con misión secreta",
+    "hook": "Una visita a un museo con tres misiones: encontrar, elegir y contar.",
+    "steps": [
+      "Elijan un museo de la ciudad que les interese y confirmen días, horarios y entradas en su sitio oficial.",
+      "Antes de entrar, repartan las misiones: encontrar algo más viejo que la abuela, elegir la obra más rara, descubrir un animal escondido.",
+      "Recorran sin apuro y sin querer verlo todo: una hora bien usada alcanza.",
+      "A la salida, cada uno cuenta su misión cumplida y elige cuál sería la próxima."
+    ],
+    "estimatedMinutes": 120,
+    "durationBand": [
+      "medium",
+      "long"
+    ],
+    "requiredCost": false,
+    "budgetBand": "low_optional_cost",
+    "optionalCosts": [
+      "Entrada, si el museo cobra",
+      "Transporte"
+    ],
+    "setting": "out",
+    "environment": "indoors",
+    "energy": "mixed",
+    "styles": [
+      "exploration",
+      "conversation"
+    ],
+    "prepMinutes": 15,
+    "materialsOptional": [
+      "Agua",
+      "Libreta para anotar las misiones (opcional)"
+    ],
+    "variants": {
+      "rain": "Es bajo techo: buen plan para un día de lluvia.",
+      "lowEnergy": "Elijan una sola sala y una sola misión."
+    },
+    "safetyNotes": [
+      "La app no verifica horarios, precios ni accesibilidad de los museos: confirmen antes de salir.",
+      "Acuerden un punto de encuentro por si alguien se separa.",
+      "Un adulto acompaña y mira todo el tiempo: el plan no reemplaza el cuidado."
+    ],
+    "accessibilityNotes": [
+      "Consulten antes si el museo tiene rampas, ascensor y lugares para sentarse."
+    ],
+    "editorialStatus": "draft",
+    "published": false,
+    "createdAt": "2026-11-13T00:00:00Z",
+    "updatedAt": "2026-11-13T00:00:00Z"
+  },
+  {
+    "id": "familia-018",
+    "version": 1,
+    "locale": "es-AR",
+    "audience": [
+      "family"
+    ],
+    "ages": [
+      "kid"
+    ],
+    "title": "Torneo de juegos de mesa",
+    "hook": "Tres juegos, un fixture y una copa hecha con papel de aluminio.",
+    "steps": [
+      "Elijan tres juegos que ya tengan: cartas, dados, un juego de tablero o uno inventado.",
+      "Armen el fixture y un sistema de puntos simple, con un punto extra al que mejor pierde.",
+      "Jueguen las rondas con una pausa para merendar en el medio.",
+      "Entreguen la copa casera y decidan la fecha de la revancha."
+    ],
+    "estimatedMinutes": 90,
+    "durationBand": [
+      "medium"
+    ],
+    "requiredCost": false,
+    "budgetBand": "free_required",
+    "optionalCosts": [],
+    "setting": "home",
+    "environment": "indoors",
+    "energy": "calm",
+    "styles": [
+      "play",
+      "teamwork"
+    ],
+    "prepMinutes": 10,
+    "materialsOptional": [
+      "Juegos que ya tengan",
+      "Papel para el fixture"
+    ],
+    "variants": {
+      "lowEnergy": "Un solo juego al mejor de tres.",
+      "rain": "Es un plan de interior: funciona igual con lluvia."
+    },
+    "safetyNotes": [
+      "Si juegan hermanos menores, guarden fichas y dados chicos fuera de su alcance.",
+      "Cada chico tiene su ritmo: si no se engancha o se cansa, cortan y prueban otro día."
+    ],
+    "accessibilityNotes": [
+      "Elijan juegos que no dependan de leer rápido ni de motricidad fina si a alguien le cuesta."
+    ],
+    "editorialStatus": "draft",
+    "published": false,
+    "createdAt": "2026-11-13T00:00:00Z",
+    "updatedAt": "2026-11-13T00:00:00Z"
+  },
+  {
+    "id": "familia-019",
+    "version": 1,
+    "locale": "es-AR",
+    "audience": [
+      "family"
+    ],
+    "ages": [
+      "kid"
+    ],
+    "title": "Bicicleteada con parada",
+    "hook": "Una vuelta en bici por un parque o una ciclovía, con una parada para merendar.",
+    "steps": [
+      "Elijan un recorrido corto y sin tránsito: un parque o una ciclovía que conozcan.",
+      "Revisen frenos, ruedas y cascos antes de salir.",
+      "Pedaleen al ritmo del más chico y frenen a mitad de camino para tomar agua y comer algo.",
+      "A la vuelta, cada uno elige el próximo destino."
+    ],
+    "estimatedMinutes": 120,
+    "durationBand": [
+      "medium",
+      "long"
+    ],
+    "requiredCost": false,
+    "budgetBand": "low_optional_cost",
+    "optionalCosts": [
+      "Algo para merendar en la parada, si deciden comprarlo"
+    ],
+    "setting": "out",
+    "environment": "outdoors",
+    "energy": "active",
+    "styles": [
+      "exploration",
+      "teamwork"
+    ],
+    "prepMinutes": 15,
+    "materialsOptional": [
+      "Bicicletas, monopatines o rollers",
+      "Casco para cada uno",
+      "Agua"
+    ],
+    "variants": {
+      "rain": "Con lluvia se suspende: pásenlo a otro día y armen el recorrido en un mapa.",
+      "lowEnergy": "Cambien las bicis por una caminata corta con la misma parada."
+    },
+    "safetyNotes": [
+      "Casco siempre y nada de calles con tránsito con chicos: solo parques, plazas o ciclovías.",
+      "Eviten las horas de más sol y lleven agua para todos.",
+      "Un adulto acompaña y mira todo el tiempo: el plan no reemplaza el cuidado."
+    ],
+    "accessibilityNotes": [
+      "Se puede hacer caminando, en triciclo o con silla de ruedas por senderos firmes."
+    ],
+    "editorialStatus": "draft",
+    "published": false,
+    "createdAt": "2026-11-13T00:00:00Z",
+    "updatedAt": "2026-11-13T00:00:00Z"
+  },
+  {
+    "id": "familia-020",
+    "version": 1,
+    "locale": "es-AR",
+    "audience": [
+      "family"
+    ],
+    "ages": [
+      "preschool",
+      "kid"
+    ],
+    "title": "Exploradores de un barrio nuevo",
+    "hook": "Una tarde para conocer un barrio de la ciudad al que nunca fueron, con un mapa dibujado a mano.",
+    "steps": [
+      "Elijan entre todos un barrio de la ciudad que no conozcan y cómo van a llegar.",
+      "Al llegar, busquen tres cosas: una plaza, un edificio que les llame la atención y un lugar para merendar.",
+      "Dibujen un mapa con lo que van encontrando y pónganle nombres propios.",
+      "A la vuelta, guarden el mapa: es el primero de la colección."
+    ],
+    "estimatedMinutes": 150,
+    "durationBand": [
+      "medium",
+      "long"
+    ],
+    "requiredCost": false,
+    "budgetBand": "low_optional_cost",
+    "optionalCosts": [
+      "Transporte",
+      "Merienda, si deciden comprarla"
+    ],
+    "setting": "out",
+    "environment": "outdoors",
+    "energy": "active",
+    "styles": [
+      "exploration",
+      "surprise"
+    ],
+    "prepMinutes": 15,
+    "materialsOptional": [
+      "Papel y lápiz",
+      "Agua",
+      "Tarjeta de transporte"
+    ],
+    "variants": {
+      "rain": "Exploren una biblioteca, un centro cultural o una galería del mismo barrio.",
+      "lowEnergy": "Exploren tres cuadras nuevas de su propio barrio."
+    },
+    "safetyNotes": [
+      "Acuerden un punto de encuentro y que los chicos lleven anotado un teléfono de contacto.",
+      "La app no verifica seguridad ni horarios de los lugares: elijan zonas que les resulten cómodas.",
+      "Un adulto acompaña y mira todo el tiempo: el plan no reemplaza el cuidado."
+    ],
+    "accessibilityNotes": [
+      "Planifiquen un recorrido corto, con lugares para sentarse y transporte accesible si lo necesitan."
+    ],
+    "editorialStatus": "draft",
+    "published": false,
+    "createdAt": "2026-11-13T00:00:00Z",
+    "updatedAt": "2026-11-13T00:00:00Z"
+  }
+]

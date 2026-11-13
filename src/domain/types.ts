@@ -14,8 +14,10 @@ export type Style =
   | 'exploration'
   | 'calm';
 export type EditorialStatus = 'draft' | 'reviewed' | 'approved';
-/** Quiénes van. 'couple' = pareja; 'friends' = amigos (2 a 4); 'group' = grupo (5 o más). */
-export type Audience = 'couple' | 'friends' | 'group';
+/** Quiénes van. 'couple' = pareja; 'friends' = amigos (2 a 4); 'group' = grupo (5 o más); 'family' = con chicos. */
+export type Audience = 'couple' | 'friends' | 'group' | 'family';
+/** Edad de los chicos: 0 a 1 año, 1 a 3, 3 a 6 y 6 o más. */
+export type AgeBand = 'baby' | 'toddler' | 'preschool' | 'kid';
 
 export interface MissionVariants {
   rain?: string;
@@ -30,6 +32,8 @@ export interface Mission {
   locale: 'es-AR';
   /** Legado v1.4: 'couple'. Desde el rumbo CABA: lista de públicos para los que funciona. */
   audience: 'couple' | Audience[];
+  /** Solo planes para familia: edades de los chicos para las que funciona. */
+  ages?: AgeBand[];
   title: string;
   hook: string;
   steps: [string, string, string, ...string[]];
@@ -56,6 +60,8 @@ export interface Mission {
 
 export interface Preferences {
   audience: Audience;
+  /** Solo aplica con audience 'family'. 'any' = cualquier edad. */
+  ages: AgeBand | 'any';
   duration: DurationBand | 'any';
   /** Límite elegido: free_required | low_optional_cost | flexible. */
   budget: BudgetBand;

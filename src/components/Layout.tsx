@@ -125,7 +125,7 @@ export function Layout({ children }: { children: ReactNode }) {
             <Link to="/como-funciona">Quién está detrás</Link>
           </p>
           <p>
-            <Link to="/como-funciona">Cómo funciona y qué se guarda</Link>
+            <Link to="/como-funciona">Cómo funciona y qué se guarda</Link> · <Link to="/familia">En familia</Link>
           </p>
         </div>
       </footer>
