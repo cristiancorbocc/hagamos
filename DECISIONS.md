@@ -234,3 +234,11 @@ Verificación: lint, typecheck, 310/310 tests, build con 20 páginas pre-renderi
 - **Bug encontrado al revisar en pantalla:** la librería que convierte letras a trazos devolvía `NaN` en un número y el logo se leía "che, l". Los trazos ahora se escriben con código propio y hay un test que lo impide.
 - **Costo medido:** fuente 14,1 kB; cada página pesa unos 4 kB más (comprimida) por llevar el dibujo del logo. Sigue dentro del presupuesto (`npm run size`, que ahora también limita la fuente a 20 kB).
 - **Dependencias de desarrollo nuevas:** `@fontsource/archivo` (origen del archivo de fuente) y `opentype.js` (letras a trazos). No viajan al navegador.
+
+## Iteración 16: rediseño de los filtros de la agenda (2026-11-14)
+
+- **Motivo (feedback del dueño):** en escritorio los filtros eran siete renglones de pastillas iguales, sin jerarquía.
+- **Ahora son tres renglones que nunca se parten, cada uno con su forma:** días en una tira que se desliza (`ScrollRail`, con flechas para mouse y bordes que se desvanecen); categorías como pestañas con ícono y subrayado; zona en un selector nativo y "Gratis" en un interruptor, con el contador y "Limpiar filtros" debajo.
+- **Se quitaron** las píldoras de "filtros puestos": ya no hacen falta porque todo filtro está siempre a la vista en la barra.
+- **Accesibilidad:** el selector es un `<select>` nativo (en el celular abre el selector del sistema), el interruptor usa `role="switch"`, las flechas no entran en el recorrido de Tab y todo mide 44 px o más.
+- **Horarios:** las funciones se muestran en el orden de la fuente (la de medianoche ya no aparece primera).

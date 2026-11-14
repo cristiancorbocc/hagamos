@@ -66,3 +66,11 @@ describe('hora de inicio desde el texto de la fuente', () => {
     expect(withTime / Math.max(AGENDA_EVENTS.length, 1)).toBeGreaterThan(0.5);
   });
 });
+
+describe('orden de las funciones', () => {
+  it('respeta el orden de la fuente: la medianoche queda al final', () => {
+    const info = timeOn({ schedule: 'Sábado 14, a las 19, 20, 21, 22, 23 y 00 h. Domingo 15, a las 17:30 h.' }, '2026-11-14');
+    expect(timeLabel(info!)).toBe('19, 20, 21, 22, 23 y 0 h');
+    expect(timeLabel(timeOn({ schedule: 'Sábado 14, a las 19, 20, 21, 22, 23 y 00 h. Domingo 15, a las 17:30 h.' }, '2026-11-15')!)).toBe('17:30 h');
+  });
+});

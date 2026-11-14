@@ -1,7 +1,8 @@
 import type { Category } from '../events/importer';
 
 /** Un trazo por categoría (24×24, línea de 1.75): se reconoce de un vistazo sin depender de fotos ajenas. */
-const PATHS: Record<Category, string> = {
+const PATHS: Record<Category | 'Todas', string> = {
+  Todas: 'M4 4h7v7H4zM13 4h7v7h-7zM4 13h7v7H4zM13 13h7v7h-7z',
   Teatro: 'M4 5h16v6a8 8 0 0 1-16 0zM9 9h.01M15 9h.01M9 13c1 1.5 5 1.5 6 0',
   Música: 'M9 18V5l10-2v13M9 18a3 3 0 1 1-6 0 3 3 0 0 1 6 0zM19 16a3 3 0 1 1-6 0 3 3 0 0 1 6 0z',
   Cine: 'M4 8h16v11H4zM4 8l2-4M9 8l2-4M14 8l2-4M10.5 11.5l4 2-4 2z',
@@ -17,10 +18,10 @@ const PATHS: Record<Category, string> = {
 };
 
 /** Decorativo: la categoría ya está escrita al lado. */
-export function CategoryIcon({ category }: { category: string }) {
+export function CategoryIcon({ category, bare = false }: { category: string; /** Solo el trazo, sin el cuadrado de fondo. */ bare?: boolean }) {
   const d = PATHS[category as Category] ?? PATHS.Otros;
   return (
-    <span className="category-tile" aria-hidden="true">
+    <span className={bare ? 'category-glyph' : 'category-tile'} aria-hidden="true">
       <svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" strokeWidth="1.75" strokeLinecap="round" strokeLinejoin="round" focusable="false">
         <path d={d} />
       </svg>

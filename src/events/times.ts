@@ -39,7 +39,8 @@ function parseTimeInfo(text: string): TimeInfo | null {
   if (times.length === 0) {
     for (const m of t.matchAll(/(?<!\d)(2[0-3]|[01]?\d):([0-5]\d)(?!\d)/g)) times.push(hhmm(m[1]!, m[2]));
   }
-  const unique = [...new Set(times)].sort();
+  // En el orden de la fuente: “19, 20, 21, 22, 23 y 0 h” (la medianoche va al final, no primera).
+  const unique = [...new Set(times)];
   return unique.length > 0 ? { kind: 'times', times: unique } : null;
 }
 

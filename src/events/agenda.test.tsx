@@ -106,7 +106,7 @@ describe('página Agenda', () => {
     );
     await user.click(screen.getByRole('button', { name: /^Hoy, / }));
     // Hoy no hay nada gratis: el filtro avisa (0) y no deja llegar a una lista vacía.
-    expect(screen.getByRole('button', { name: 'Solo gratis' })).toBeDisabled();
+    expect(screen.getByRole('switch', { name: 'Solo gratis' })).toBeDisabled();
   });
 });
 

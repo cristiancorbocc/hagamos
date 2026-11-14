@@ -1667,7 +1667,6 @@ html:has(.toast--visible) {
 
 /* Filtros de la agenda: una fila por filtro con scroll horizontal (patrón iOS), sin desbordar la página. */
 .chip-row {
-  flex-wrap: nowrap;
   overflow-x: auto;
   margin: var(--s2) calc(-1 * var(--s4));
   padding: 4px var(--s4);
@@ -2284,4 +2283,374 @@ h3,
   .who-title {
     white-space: nowrap;
   }
+}
+
+/* ============================================================
+   Barra de filtros de la agenda (rediseño 2026-11-14)
+   Tres renglones que nunca se parten, cada uno con su forma:
+   días (celdas) · categorías (pestañas con ícono) · zona y precio (selector e interruptor).
+   ============================================================ */
+
+.rail {
+  position: relative;
+}
+
+.rail-scroller {
+  display: flex;
+  align-items: stretch;
+  gap: var(--s2);
+  overflow-x: auto;
+  overscroll-behavior-x: contain;
+  scrollbar-width: none;
+  -webkit-overflow-scrolling: touch;
+  /* En el celular la tira llega hasta el borde de la pantalla. */
+  margin-inline: calc(-1 * var(--s4));
+  padding: 4px var(--s4);
+  scroll-padding-inline: var(--s4);
+}
+
+.rail-scroller::-webkit-scrollbar {
+  display: none;
+}
+
+.rail-scroller > * {
+  flex: 0 0 auto;
+}
+
+/* El borde se desvanece del lado donde queda contenido por ver. */
+.rail--end .rail-scroller {
+  mask-image: linear-gradient(to right, #000 calc(100% - 56px), transparent);
+}
+
+.rail--start .rail-scroller {
+  mask-image: linear-gradient(to left, #000 calc(100% - 56px), transparent);
+}
+
+.rail--start.rail--end .rail-scroller {
+  mask-image: linear-gradient(to right, transparent, #000 56px, #000 calc(100% - 56px), transparent);
+}
+
+.rail-arrow {
+  position: absolute;
+  top: 50%;
+  z-index: 2;
+  display: grid;
+  place-items: center;
+  width: 36px;
+  height: 36px;
+  margin-top: -18px;
+  border-radius: 50%;
+  border: 1px solid var(--border);
+  background: var(--surface);
+  color: var(--ink);
+  box-shadow: var(--shadow-card);
+  cursor: pointer;
+  transition: transform var(--motion) var(--ease);
+}
+
+.rail-arrow[hidden] {
+  display: none;
+}
+
+.rail-arrow--prev {
+  left: -10px;
+}
+
+.rail-arrow--next {
+  right: -10px;
+}
+
+.rail-arrow:hover {
+  transform: scale(1.08);
+}
+
+/* Con el dedo se arrastra: las flechas son solo para mouse. */
+@media (hover: none) {
+  .rail-arrow {
+    display: none;
+  }
+}
+
+@media (min-width: 768px) {
+  .rail-scroller {
+    margin-inline: 0;
+    padding-inline: 2px;
+    scroll-padding-inline: 2px;
+  }
+}
+
+/* --- 1 · Días --- */
+
+.day-rail {
+  margin-top: var(--s2);
+}
+
+.day--preset {
+  min-width: 0;
+  padding-inline: var(--s4);
+  font-weight: 600;
+  font-size: 0.9375rem;
+  white-space: nowrap;
+}
+
+.day--preset[aria-pressed='true'] {
+  font-weight: 700;
+}
+
+/* --- 2 · Categorías: pestañas con ícono --- */
+
+.category-nav {
+  margin-top: var(--s2);
+  border-bottom: 1px solid var(--border);
+}
+
+.cat-rail .rail-scroller {
+  gap: var(--s1);
+  padding-block: 0;
+}
+
+.cat-tab {
+  display: grid;
+  justify-items: center;
+  align-content: center;
+  gap: 4px;
+  min-width: 64px;
+  min-height: 64px;
+  padding: var(--s2) var(--s3);
+  border-bottom: 3px solid transparent;
+  color: var(--ink-muted);
+  font-size: 0.8125rem;
+  font-weight: 600;
+  line-height: 1.2;
+  text-decoration: none;
+  white-space: nowrap;
+  transition: color var(--motion) var(--ease), border-color var(--motion) var(--ease);
+}
+
+.cat-tab:hover {
+  color: var(--ink);
+  border-bottom-color: var(--border-strong);
+}
+
+.cat-tab[aria-current='page'] {
+  color: var(--ink);
+  border-bottom-color: var(--brand);
+}
+
+.cat-tab[aria-current='page'] .category-glyph {
+  color: var(--accent);
+}
+
+.cat-tab:focus-visible {
+  outline: none;
+  box-shadow: inset 0 0 0 3px var(--accent);
+  border-radius: var(--r-control);
+}
+
+.cat-tab:active .category-glyph {
+  transform: scale(0.9);
+}
+
+.category-glyph {
+  display: grid;
+  place-items: center;
+  transition: transform var(--motion) var(--ease);
+}
+
+/* --- 3 · Zona y precio --- */
+
+.filter-bar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--s2) var(--s3);
+  margin: var(--s3) 0 var(--s2);
+}
+
+.agenda .filter-bar .results-summary {
+  margin: 0;
+}
+
+@media (min-width: 768px) {
+  .agenda .filter-bar .results-summary {
+    margin-left: auto;
+  }
+}
+
+.filter-bar .link-button {
+  min-height: 44px;
+  font-size: 0.9375rem;
+  color: var(--accent);
+}
+
+.select-pill {
+  position: relative;
+  display: inline-flex;
+}
+
+.select-pill select {
+  appearance: none;
+  min-height: 44px;
+  max-width: 100%;
+  padding: 0 40px 0 var(--s4);
+  border-radius: 999px;
+  border: 1px solid var(--border-strong);
+  background: var(--surface);
+  color: var(--ink);
+  font: inherit;
+  font-weight: 500;
+  cursor: pointer;
+}
+
+/* Flecha del selector, dibujada: no depende de imágenes. */
+.select-pill::after {
+  content: '';
+  position: absolute;
+  right: 18px;
+  top: 50%;
+  width: 8px;
+  height: 8px;
+  margin-top: -7px;
+  border-right: 2px solid var(--ink);
+  border-bottom: 2px solid var(--ink);
+  transform: rotate(45deg);
+  pointer-events: none;
+}
+
+.select-pill--on select {
+  border-color: var(--accent);
+  background: var(--brand-tint);
+  font-weight: 600;
+}
+
+.select-pill select:focus-visible,
+.switch-pill:focus-visible {
+  outline: none;
+  box-shadow: var(--focus);
+}
+
+.switch-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--s2);
+  min-height: 44px;
+  padding: 0 var(--s4) 0 var(--s2);
+  border-radius: 999px;
+  border: 1px solid var(--border-strong);
+  background: var(--surface);
+  color: var(--ink);
+  font: inherit;
+  font-weight: 500;
+  cursor: pointer;
+}
+
+.switch-track {
+  display: inline-flex;
+  align-items: center;
+  width: 40px;
+  height: 24px;
+  padding: 2px;
+  border-radius: 12px;
+  background: var(--border-strong);
+  transition: background var(--motion) var(--ease);
+}
+
+.switch-thumb {
+  width: 20px;
+  height: 20px;
+  border-radius: 50%;
+  background: #fff;
+  box-shadow: 0 1px 2px rgb(0 0 0 / 25%);
+  transition: transform var(--motion) var(--ease);
+}
+
+.switch-pill[aria-checked='true'] {
+  border-color: var(--accent);
+  background: var(--brand-tint);
+  font-weight: 600;
+}
+
+.switch-pill[aria-checked='true'] .switch-track {
+  background: var(--brand);
+}
+
+.switch-pill[aria-checked='true'] .switch-thumb {
+  transform: translateX(16px);
+}
+
+.switch-pill:disabled {
+  opacity: 0.45;
+  cursor: default;
+}
+
+@media (forced-colors: active) {
+  .cat-tab[aria-current='page'] {
+    border-bottom-color: CanvasText;
+  }
+
+  .switch-pill[aria-checked='true'] .switch-track {
+    background: Highlight;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .rail-arrow,
+  .cat-tab,
+  .category-glyph,
+  .switch-track,
+  .switch-thumb {
+    transition: none;
+  }
+}
+
+/* Selector e interruptor entran en un renglón también en el celular; el contador va debajo, como epígrafe. */
+.select-pill {
+  flex: 0 1 auto;
+  min-width: 0;
+}
+
+.select-pill select {
+  width: 100%;
+  max-width: 11.5rem;
+  text-overflow: ellipsis;
+}
+
+.filter-bar {
+  flex-wrap: wrap;
+}
+
+.agenda .filter-bar .results-summary {
+  flex: 1 0 100%;
+  margin-left: 0;
+}
+
+.filter-bar .link-button {
+  order: 3;
+  margin-left: auto;
+  min-height: 44px;
+}
+
+.agenda .filter-bar .results-summary {
+  order: 4;
+}
+
+/* Resultado y “Limpiar filtros” comparten renglón, debajo de los controles. */
+.filter-result {
+  flex: 1 0 100%;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--s3);
+  min-height: 32px;
+}
+
+.agenda .filter-bar .filter-result .results-summary {
+  flex: 0 1 auto;
+  order: 0;
+}
+
+.filter-bar .filter-result .link-button {
+  order: 0;
+  margin-left: 0;
+  white-space: nowrap;
 }

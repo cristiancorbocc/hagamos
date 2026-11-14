@@ -1,6 +1,7 @@
 import { useEffect, useRef, useState, type MouseEvent } from 'react';
 import { CategoryIcon } from '../components/CategoryIcon';
 import { EventActions } from '../components/EventActions';
+import { ScrollRail } from '../components/ScrollRail';
 import { PageHeading } from '../components/PageHeading';
 import {
   AGENDA_EVENTS,
@@ -169,12 +170,13 @@ export function AgendaPage({ events = AGENDA_EVENTS, now, fixedCategory, landing
     setSearchOpen(false);
   };
 
-  // Filtros puestos, a la vista y quitables de a uno (el día se cambia en el calendario).
-  const applied: Array<{ label: string; remove: () => void }> = [
-    ...(searching ? [{ label: `“${query.trim()}”`, remove: () => setQuery('') }] : []),
-    ...(onlyFree ? [{ label: 'Gratis', remove: () => setOnlyFree(false) }] : []),
-    ...(zone !== 'all' ? [{ label: zone, remove: () => setZone('all') }] : []),
-  ];
+  // Saca zona, gratis y búsqueda; el día elegido se conserva.
+  const clearFilters = () => {
+    setOnlyFree(false);
+    setZone('all');
+    setQuery('');
+    setSearchOpen(false);
+  };
 
   return (
     <div className="agenda">
@@ -238,10 +240,11 @@ export function AgendaPage({ events = AGENDA_EVENTS, now, fixedCategory, landing
             />
           </div>
 
-          <div ref={stripRef} className="day-strip chip-row" role="group" aria-label="¿Cuándo?">
+          {/* 1 · Cuándo: una sola tira de días que se desliza. */}
+          <ScrollRail scrollerRef={stripRef} railClassName="day-rail" moreLabel="días" role="group" aria-label="¿Cuándo?">
             <button
               type="button"
-              className="btn btn--chip"
+              className="day day--preset"
               aria-pressed={!searching && when === 'all'}
               onClick={() => setWhen('all')}
             >
@@ -249,7 +252,7 @@ export function AgendaPage({ events = AGENDA_EVENTS, now, fixedCategory, landing
             </button>
             <button
               type="button"
-              className="btn btn--chip"
+              className="day day--preset"
               aria-pressed={!searching && when === 'weekend'}
               onClick={() => setWhen('weekend')}
             >
@@ -281,86 +284,81 @@ export function AgendaPage({ events = AGENDA_EVENTS, now, fixedCategory, landing
                 }}
               />
             </label>
-          </div>
+          </ScrollRail>
 
+          {/* 2 · Qué: categorías como pestañas con ícono, en una fila. */}
           {categories.length > 1 && !landing && (
-            <nav aria-label="Categorías" className="quick-audience chip-row">
-              <Link to="/agenda" onClick={carry('/agenda')} className="btn btn--chip" aria-current={fixedCategory ? undefined : 'page'}>
-                Todas
-              </Link>
-              {categories.map((c) => (
-                <Link
-                  key={c}
-                  to={categoryPath(c)}
-                  onClick={carry(categoryPath(c))}
-                  className="btn btn--chip"
-                  aria-current={fixedCategory === c ? 'page' : undefined}
-                >
-                  {CATEGORY_INFO[c].label}
+            <nav aria-label="Categorías" className="category-nav">
+              <ScrollRail railClassName="cat-rail" moreLabel="categorías">
+                <Link to="/agenda" onClick={carry('/agenda')} className="cat-tab" aria-current={fixedCategory ? undefined : 'page'}>
+                  <CategoryIcon category="Todas" bare />
+                  <span>Todas</span>
                 </Link>
-              ))}
+                {categories.map((c) => (
+                  <Link
+                    key={c}
+                    to={categoryPath(c)}
+                    onClick={carry(categoryPath(c))}
+                    className="cat-tab"
+                    aria-current={fixedCategory === c ? 'page' : undefined}
+                  >
+                    <CategoryIcon category={c} bare />
+                    <span>{CATEGORY_INFO[c].label}</span>
+                  </Link>
+                ))}
+              </ScrollRail>
             </nav>
           )}
 
-          {/* Filtros a la vista, con cuántas actividades deja cada uno. */}
-          <div className="quick-audience chip-row" role="group" aria-label="Precio y zona">
+          {/* 3 · Dónde y cuánto: un selector y un interruptor, junto al resultado. */}
+          <div className="filter-bar">
+            {zones.length > 1 && (
+              <label className={zone === 'all' ? 'select-pill' : 'select-pill select-pill--on'}>
+                <span className="visually-hidden">Zona</span>
+                <select value={zone} onChange={(ev) => setZone(ev.target.value as Zone | 'all')}>
+                  <option value="all">Toda la ciudad</option>
+                  {zones.map((z) => (
+                    <option key={z} value={z} disabled={zone !== z && zoneCount(z) === 0}>
+                      {z} · {zoneCount(z)}
+                    </option>
+                  ))}
+                </select>
+              </label>
+            )}
             <button
               type="button"
-              className="btn btn--chip"
-              aria-pressed={onlyFree}
+              role="switch"
+              aria-checked={onlyFree}
+              aria-label="Solo gratis"
+              className="switch-pill"
               disabled={!onlyFree && freeCount === 0}
               onClick={() => setOnlyFree(!onlyFree)}
             >
-              Solo gratis
+              <span className="switch-track" aria-hidden="true">
+                <span className="switch-thumb" />
+              </span>
+              Gratis
               <span className="chip-count" aria-hidden="true">
                 {freeCount}
               </span>
             </button>
-            {zones.length > 1 &&
-              (['all', ...zones] as const).map((z) => (
-                <button
-                  key={z}
-                  type="button"
-                  className="btn btn--chip"
-                  aria-pressed={zone === z}
-                  disabled={z !== 'all' && zone !== z && zoneCount(z) === 0}
-                  onClick={() => setZone(z)}
-                >
-                  {z === 'all' ? 'Toda la ciudad' : z}
-                  {z !== 'all' && (
-                    <span className="chip-count" aria-hidden="true">
-                      {zoneCount(z)}
-                    </span>
-                  )}
+            <div className="filter-result">
+              <p className="results-summary" role="status">
+                {visible.length === 1 ? '1 actividad' : `${visible.length} actividades`}
+                {searching
+                  ? ' · próximos 90 días'
+                  : selectedDay
+                    ? ` · ${formatLongDay(selectedDay)}`
+                    : when === 'weekend'
+                      ? ' · este finde'
+                      : ''}
+              </p>
+              {narrowed && (
+                <button type="button" className="link-button" onClick={clearFilters}>
+                  Limpiar filtros
                 </button>
-              ))}
-          </div>
-
-          <div className="results-bar">
-            <p className="results-summary" role="status">
-              {visible.length === 1 ? '1 actividad' : `${visible.length} actividades`}
-              {searching
-                ? ' · próximos 90 días'
-                : selectedDay
-                  ? ` · ${formatLongDay(selectedDay)}`
-                  : when === 'weekend'
-                    ? ' · este finde'
-                    : ''}
-            </p>
-            {applied.length > 0 && (
-              <ul className="applied-filters" aria-label="Filtros puestos">
-                {applied.map((f) => (
-                  <li key={f.label}>
-                    <button type="button" className="applied-filter" aria-label={`Quitar filtro: ${f.label}`} onClick={f.remove}>
-                      {f.label}
-                      <span className="applied-x" aria-hidden="true">
-                        ×
-                      </span>
-                    </button>
-                  </li>
-                ))}
-              </ul>
-            )}
+              )}
+            </div>
           </div>
 
           {visible.length === 0 ? (

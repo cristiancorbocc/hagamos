@@ -65,8 +65,8 @@ describe('páginas temáticas de la agenda', () => {
     renderAt('/agenda/gratis', { landing: landingFromPath('/agenda/gratis')! });
     expect(screen.getByRole('heading', { level: 1 })).toHaveTextContent('Qué hacer gratis en Buenos Aires');
     expect(screen.getAllByRole('article')).toHaveLength(1);
-    expect(screen.getByRole('button', { name: 'Solo gratis' })).toHaveAttribute('aria-pressed', 'true');
-    await user.click(screen.getByRole('button', { name: /Quitar filtro: Gratis/ }));
+    expect(screen.getByRole('switch', { name: 'Solo gratis' })).toBeChecked();
+    await user.click(screen.getByRole('switch', { name: 'Solo gratis' }));
     expect(screen.getAllByRole('article')).toHaveLength(4);
   });
 
@@ -131,8 +131,10 @@ describe('búsqueda y tarjetas', () => {
   it('abre con la búsqueda y los filtros del link', () => {
     renderAt('/agenda?cuando=todo&gratis=1&zona=sur');
     expect(screen.getAllByRole('article')).toHaveLength(1);
-    const applied = screen.getByRole('list', { name: 'Filtros puestos' });
-    expect(within(applied).getAllByRole('button').map((b) => b.textContent)).toEqual(['Gratis×', 'Sur×']);
+    // Los filtros del link quedan puestos y a la vista en la barra.
+    expect(screen.getByRole('switch', { name: 'Solo gratis' })).toBeChecked();
+    expect(screen.getByRole('combobox', { name: 'Zona' })).toHaveValue('Sur');
+    expect(screen.getByRole('button', { name: 'Limpiar filtros' })).toBeInTheDocument();
   });
 
   it('la tarjeta muestra hora, “Con entrada” y los filtros dicen cuántas quedan', async () => {
@@ -143,10 +145,11 @@ describe('búsqueda y tarjetas', () => {
     expect(within(recital).getByText('Gratis')).toBeInTheDocument();
     expect(within(screen.getByRole('article', { name: 'Obra con entrada' })).getByText('Con entrada')).toBeInTheDocument();
     expect(within(screen.getByRole('article', { name: 'Muestra de diciembre' })).getByText(/de 10 a 18 h/)).toBeInTheDocument();
-    expect(screen.getByRole('button', { name: 'Solo gratis' })).toHaveTextContent('Solo gratis1');
-    expect(screen.getByRole('button', { name: 'Norte' })).toHaveTextContent('Norte1');
-    await user.click(screen.getByRole('button', { name: 'Norte' }));
+    expect(screen.getByRole('switch', { name: 'Solo gratis' })).toHaveTextContent('Gratis1');
+    const zona = screen.getByRole('combobox', { name: 'Zona' });
+    expect(within(zona).getByRole('option', { name: 'Norte · 1' })).toBeEnabled();
+    await user.selectOptions(zona, 'Norte');
     // En zona Norte no hay nada gratis: no se puede llegar a una lista vacía.
-    expect(screen.getByRole('button', { name: 'Solo gratis' })).toBeDisabled();
+    expect(screen.getByRole('switch', { name: 'Solo gratis' })).toBeDisabled();
   });
 });

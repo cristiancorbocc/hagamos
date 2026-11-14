@@ -83,12 +83,13 @@ describe('orden y filtro inicial de la agenda', () => {
       </RouterProvider>,
     );
     expect(screen.getByRole('button', { name: 'Este finde' })).toHaveAttribute('aria-pressed', 'true');
-    await user.click(screen.getByRole('button', { name: 'Oeste' }));
+    await user.selectOptions(screen.getByRole('combobox', { name: 'Zona' }), 'Oeste');
     expect(screen.getAllByRole('article')).toHaveLength(1);
     expect(screen.getByRole('link', { name: 'plata' })).toHaveAttribute('href', '/agenda/plata');
     // El filtro puesto queda a la vista y se quita de un toque; lo que dejaría la lista vacía se deshabilita.
-    expect(screen.getByRole('button', { name: 'Solo gratis' })).toBeDisabled();
-    await user.click(screen.getByRole('button', { name: /Quitar filtro: Oeste/ }));
+    expect(screen.getByRole('switch', { name: 'Solo gratis' })).toBeDisabled();
+    await user.click(screen.getByRole('button', { name: 'Limpiar filtros' }));
+    expect(screen.getByRole('combobox', { name: 'Zona' })).toHaveValue('all');
     expect(screen.getAllByRole('article')).toHaveLength(2);
   });
 });
