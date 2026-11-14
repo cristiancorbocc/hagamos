@@ -2203,3 +2203,27 @@ a.btn--chip {
   font-size: 1rem;
   line-height: 1;
 }
+
+/* ---------- De visita ---------- */
+
+.visit-banner {
+  margin-top: var(--s3);
+  background: var(--surface);
+  border: 1px solid var(--border-strong);
+  color: var(--ink);
+}
+
+.visit-banner:hover {
+  color: var(--ink);
+  border-color: var(--accent);
+}
+
+.visit-list {
+  display: grid;
+  gap: var(--s3);
+  padding-left: var(--s5);
+}
+
+.visit .when-links .btn {
+  min-height: 44px;
+}

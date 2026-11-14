@@ -28,7 +28,7 @@ export const ZONE_SLUG: Record<Zone, string> = {
 };
 
 /** Barrios que la gente busca, por zona (para el texto de cada página). */
-const ZONE_BARRIOS: Record<Zone, string> = {
+export const ZONE_BARRIOS: Record<Zone, string> = {
   Centro: 'San Nicolás, Monserrat, Retiro, Puerto Madero y Balvanera',
   'Palermo y Chacarita': 'Palermo, Chacarita, Colegiales y Villa Crespo',
   Norte: 'Recoleta, Belgrano, Núñez, Saavedra y Villa Urquiza',

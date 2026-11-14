@@ -7,6 +7,7 @@ import { EventDetailPage } from './pages/EventDetailPage';
 import { landingFromPath } from './events/landings';
 import { ageFromSlug } from './family/family';
 import { FamilyPage } from './pages/FamilyPage';
+import { VisitPage } from './pages/VisitPage';
 import { HomePage } from './pages/HomePage';
 import { HowItWorksPage } from './pages/HowItWorksPage';
 import { IdeaDetailPage } from './pages/IdeaDetailPage';
@@ -61,6 +62,8 @@ function Routes() {
       const landing = landingFromPath(route.path);
       return landing ? <AgendaPage key={landing.path} landing={landing} /> : <NotFoundPage />;
     }
+    case 'visit':
+      return <VisitPage />;
     case 'social':
       return (
         <Suspense fallback={<p role="status">Cargando…</p>}>

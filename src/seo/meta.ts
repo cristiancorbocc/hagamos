@@ -15,6 +15,7 @@ import { LANDINGS } from '../events/landings';
 import { startDateTime } from '../events/times';
 import { filterEvents } from '../events/agenda';
 import { zoneOf } from '../events/zones';
+import { VISIT_FAQ, VISIT_PATH } from '../visit/visit';
 import { FAQ } from './faq';
 
 export type JsonLd = Record<string, unknown>;
@@ -252,6 +253,20 @@ export function seoPages(
       jsonLd: [faqLd()],
       listed: true,
     },
+    ...(events.length > 0
+      ? [
+          {
+            path: VISIT_PATH,
+            file: 'de-visita.html',
+            title: `De visita en Buenos Aires: qué hacer, por zona y cómo llegar · ${SITE_NAME}`,
+            description:
+              'Guía rápida para turistas: qué hay hoy en Buenos Aires, qué hacer gratis, actividades por zona y cómo llegar. Sin registrarte.',
+            type: 'website' as const,
+            jsonLd: [faqLd(VISIT_FAQ), crumbsLd([['De visita', VISIT_PATH]])],
+            listed: true,
+          },
+        ]
+      : []),
     ...familyPages(missions),
     ...landingPages(events, today),
     ...presentCategories(events).map<PageMeta>((c) => {
@@ -419,6 +434,9 @@ export function llmsTxt(missions: readonly Mission[], events: readonly AgendaEve
     `- [Agenda en Buenos Aires](${absoluteUrl('/agenda')}): actividades en la Ciudad para los próximos 90 días, actualizada lunes, miércoles y viernes${sources ? ` (fuentes: ${sources})` : ''}. Un día puntual: ${absoluteUrl('/agenda')}?fecha=AAAA-MM-DD. Este finde: ${absoluteUrl('/agenda')}?cuando=finde.`,
     ...(family.length > 0
       ? [`- [Qué hacer con chicos en Buenos Aires](${absoluteUrl(FAMILY_PATH)}): planes en familia por edad (${AGE_BANDS.map((a) => `[${AGE_INFO[a].label}](${absoluteUrl(agePath(a))})`).join(', ')}).`]
+      : []),
+    ...(events.length > 0
+      ? [`- [De visita en Buenos Aires](${absoluteUrl(VISIT_PATH)}): guía rápida para turistas, con qué hay hoy, actividades por zona, cómo moverse y un glosario porteño.`]
       : []),
     `- [Cómo funciona y preguntas frecuentes](${absoluteUrl('/como-funciona')})`,
     '',

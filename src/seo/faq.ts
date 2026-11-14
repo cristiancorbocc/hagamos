@@ -52,6 +52,11 @@ export const FAQ: FaqEntry[] = [
       'De fuentes oficiales de la Ciudad y del Estado nacional (Turismo BA, Complejo Teatral y Palacio Libertad), citadas en cada actividad con link al original. Se actualiza sola los lunes, miércoles y viernes. Antes de ir, conviene confirmar horarios y precios en la fuente.',
   },
   {
+    question: '¿Sirve si estoy de visita en Buenos Aires?',
+    answer:
+      'Sí. La página “De visita” reúne qué hay hoy, las actividades por zona, cómo moverse y un glosario con las palabras porteñas que usa la app.',
+  },
+  {
     question: '¿Cómo sumo mi evento o les escribo?',
     answer:
       'Escribinos a chehagamos@gmail.com. Si organizás una actividad en la Ciudad de Buenos Aires, contanos qué es, cuándo, dónde y el link para más información.',

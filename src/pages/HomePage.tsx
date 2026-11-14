@@ -109,6 +109,11 @@ export function HomePage() {
         <span>Planes en familia separados por edad, desde bebés hasta 6 años o más.</span>
       </Link>
 
+      <Link to="/de-visita" className="family-banner visit-banner">
+        <strong>¿Estás de visita?</strong>
+        <span>Qué hay hoy, por zona y cómo llegar, para quien no conoce la ciudad.</span>
+      </Link>
+
       {example && (
         <section className="home-example" aria-labelledby="example-title">
           <h2 id="example-title" className="section-title">

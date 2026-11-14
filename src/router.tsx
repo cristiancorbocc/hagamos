@@ -98,6 +98,7 @@ export type Route =
   | { name: 'social' }
   | { name: 'family'; slug?: string }
   | { name: 'landing'; path: string }
+  | { name: 'visit' }
   | { name: 'not-found' };
 
 export function matchRoute(path: string): Route {
@@ -109,6 +110,7 @@ export function matchRoute(path: string): Route {
   if (clean === '/agenda') return { name: 'agenda' };
   if (clean === '/redes') return { name: 'social' };
   if (clean === '/familia') return { name: 'family' };
+  if (clean === '/de-visita') return { name: 'visit' };
   const family = /^\/familia\/([a-z0-9-]+)$/.exec(clean);
   if (family?.[1]) return { name: 'family', slug: family[1] };
   // Páginas temáticas de la agenda (hoy, finde, gratis, zonas): antes que la página de una actividad.
