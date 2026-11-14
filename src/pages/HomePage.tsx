@@ -110,7 +110,7 @@ export function HomePage() {
       </Link>
 
       <Link to="/de-visita" className="family-banner visit-banner">
-        <strong>¿Estás de visita?</strong>
+        <strong>¿Estás de visita en Baires?</strong>
         <span>Qué hay hoy, por zona y cómo llegar, para quien no conoce la ciudad.</span>
       </Link>
 
