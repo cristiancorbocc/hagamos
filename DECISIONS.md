@@ -216,3 +216,10 @@ Verificación: lint, typecheck, 310/310 tests, build con 20 páginas pre-renderi
 - **Tercera fuente: Palacio Libertad (ex CCK).** Lector propio (`src/events/palacioLibertad.ts`): una actividad por URL con sus días, sala, categoría y horario. Solo hechos: no se copian descripciones ni imágenes y nunca se afirma que algo es gratis. Permiso `public-info`: organismo del Estado nacional, Ley 27.275 art. 1 (principio de apertura), robots.txt permisivo. **A confirmar por abogado antes del lanzamiento comercial**, igual que el Complejo Teatral. Reversible: quitar la entrada `pl` de `sources.ts`.
 - **Relevadas y descartadas hoy** (sin datos legibles por máquina en su agenda): Teatro Cervantes, Teatro Colón, Biblioteca Nacional, Bellas Artes, Centro Cultural Borges, Cultural San Martín, Museo Moderno. Centro Cultural Recoleta sigue sin responder.
 - **Resultado:** la agenda pasó de 99 a 162 actividades.
+
+## Iteración 14: manual de marca y contacto (2026-11-14)
+
+- **Manual de marca v1.0:** fuente en `brand/MANUAL_DE_MARCA.html`; archivos de marca en `brand/assets/` (se regeneran con `node scripts/brand-assets.mjs`). Copia en Google Drive: carpeta "Che, hagamos / Marketing / Branding" de la cuenta personal del dueño (la cuenta del proyecto no está conectada).
+- **Propuestas de marca sin aplicar** (sección 10 del manual): logo como vector fijo, tipografía Archivo para títulos, mantener el naranja y sumar más amarillo en redes, ilustraciones propias. Esperan decisión del dueño y la confirmación del nombre.
+- **Contacto:** chehagamos@gmail.com publicado en "Cómo funciona", el pie, la agenda ("Sumá tu evento") y las preguntas frecuentes. Son links `mailto:`; el sitio no envía ni guarda nada.
+- **Seguridad:** el dueño compartió la contraseña de esa cuenta por chat. No se usó ni se guardó; se le recomendó cambiarla y activar la verificación en dos pasos. El agente no inicia sesión en cuentas.

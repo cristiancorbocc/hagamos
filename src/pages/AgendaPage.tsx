@@ -26,6 +26,7 @@ import { SOURCE_LICENSE, SOURCE_NAME, SOURCE_URL, todayInBuenosAires, type Agend
 import { ZONE_SLUG, matchesSearch, zoneFromSlug, type Landing } from '../events/landings';
 import { eventTimeLine } from '../events/times';
 import { ZONES, zoneOf, type Zone } from '../events/zones';
+import { contactLink } from '../config/site';
 import { Link, useRouter } from '../router';
 
 /** Cuántas actividades se muestran por sección antes de “Ver las N”. */
@@ -428,6 +429,9 @@ export function AgendaPage({ events = AGENDA_EVENTS, now, fixedCategory, landing
         )}
         .{updated ? ` Actualizado el ${formatDay(updated)}.` : ''} Se actualiza sola los lunes, miércoles y viernes. Antes
         de ir, confirmá días, horarios y precios en la fuente.
+      </p>
+      <p className="agenda-source">
+        ¿Organizás algo en la ciudad? <a href={contactLink('Quiero sumar mi evento')}>Sumá tu evento</a>.
       </p>
     </div>
   );

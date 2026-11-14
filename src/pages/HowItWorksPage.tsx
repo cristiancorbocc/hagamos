@@ -1,6 +1,7 @@
 import { ClearData } from '../components/ClearData';
 import { PageHeading } from '../components/PageHeading';
 import { Link } from '../router';
+import { CONTACT_EMAIL, contactLink } from '../config/site';
 import { FAQ } from '../seo/faq';
 import { useAppState } from '../state/AppState';
 
@@ -71,6 +72,11 @@ export function HowItWorksPage() {
       <p>
         Las decisiones salen de lo que hacen y me cuentan quienes lo usan: qué planes guardan, cuáles hacen y cuáles
         no les copan. Si algo no funciona o se te ocurre una mejora, contalo: así es como cambia.
+      </p>
+      <p>
+        Escribinos a <a href={contactLink('Comentario sobre Che, hagamos')}>{CONTACT_EMAIL}</a>. También si organizás algo
+        en la ciudad y querés que aparezca en la agenda:{' '}
+        <a href={contactLink('Quiero sumar mi evento')}>sumá tu evento</a>.
       </p>
 
       <h2>Nombre y estado del proyecto</h2>

@@ -1,4 +1,5 @@
 import type { ReactNode } from 'react';
+import { contactLink } from '../config/site';
 import { Link, useRouter } from '../router';
 import { useAppState } from '../state/AppState';
 import { Wordmark } from './Wordmark';
@@ -125,7 +126,8 @@ export function Layout({ children }: { children: ReactNode }) {
             <Link to="/como-funciona">Quién está detrás</Link>
           </p>
           <p>
-            <Link to="/como-funciona">Cómo funciona y qué se guarda</Link> · <Link to="/familia">En familia</Link>
+            <Link to="/como-funciona">Cómo funciona y qué se guarda</Link> · <Link to="/familia">En familia</Link> ·{' '}
+            <a href={contactLink('Comentario sobre Che, hagamos')}>Escribinos</a>
           </p>
         </div>
       </footer>

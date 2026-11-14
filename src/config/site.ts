@@ -2,6 +2,10 @@
 
 export const SITE_NAME = 'Che, hagamos';
 
+/** Contacto público del proyecto (comentarios, “Sumá tu evento”, prensa). */
+export const CONTACT_EMAIL = 'chehagamos@gmail.com';
+export const contactLink = (subject: string) => `mailto:${CONTACT_EMAIL}?subject=${encodeURIComponent(subject)}`;
+
 /** URL canónica. Cambiar cuando haya dominio propio aprobado. */
 export const SITE_URL = 'https://hagamos.pages.dev';
 

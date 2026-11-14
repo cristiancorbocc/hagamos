@@ -52,6 +52,11 @@ export const FAQ: FaqEntry[] = [
       'De fuentes oficiales de la Ciudad y del Estado nacional (Turismo BA, Complejo Teatral y Palacio Libertad), citadas en cada actividad con link al original. Se actualiza sola los lunes, miércoles y viernes. Antes de ir, conviene confirmar horarios y precios en la fuente.',
   },
   {
+    question: '¿Cómo sumo mi evento o les escribo?',
+    answer:
+      'Escribinos a chehagamos@gmail.com. Si organizás una actividad en la Ciudad de Buenos Aires, contanos qué es, cuándo, dónde y el link para más información.',
+  },
+  {
     question: '¿Qué datos guarda?',
     answer:
       'Lo que vos guardás queda solo en tu navegador y podés borrarlo desde la app. No hay cuentas ni cookies. Contamos visitas de forma anónima, sin cookies ni datos personales, para saber qué páginas sirven.',
