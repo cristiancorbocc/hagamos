@@ -17,6 +17,7 @@ import {
   type AgendaEvent,
 } from '../src/events/importer.ts';
 import { findJsonLdEvents, normalizeJsonLdEvent } from '../src/events/jsonld.ts';
+import { importPalacioLibertad } from '../src/events/palacioLibertad.ts';
 import { ENABLED_SOURCES, type SourceEntry } from '../src/events/sources.ts';
 
 const root = join(dirname(fileURLToPath(import.meta.url)), '..');
@@ -58,6 +59,14 @@ async function readSource(source: SourceEntry, now: Date): Promise<{ events: Age
   }
   if (source.reader === 'complejo-teatral') {
     const { events, report } = importComplejoTeatral(html, now);
+    const current = events.filter((e) => inWindow(e, today));
+    return {
+      events: current,
+      report: { ...base, stale: false, total: report.totalInSource, accepted: report.accepted, inWindow: current.length, rejected: report.rejected.length },
+    };
+  }
+  if (source.reader === 'palacio-libertad') {
+    const { events, report } = importPalacioLibertad(html, now);
     const current = events.filter((e) => inWindow(e, today));
     return {
       events: current,

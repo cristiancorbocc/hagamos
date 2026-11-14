@@ -105,8 +105,8 @@ describe('página Agenda', () => {
       'https://turismo.buenosaires.gob.ar/es/article/x',
     );
     await user.click(screen.getByRole('button', { name: /^Hoy, / }));
-    await user.click(screen.getByRole('button', { name: 'Solo gratis' }));
-    expect(screen.getByText(/No hay actividades para hoy con esos filtros/)).toBeInTheDocument();
+    // Hoy no hay nada gratis: el filtro avisa (0) y no deja llegar a una lista vacía.
+    expect(screen.getByRole('button', { name: 'Solo gratis' })).toBeDisabled();
   });
 });
 

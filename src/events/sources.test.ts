@@ -19,8 +19,9 @@ describe('registro de fuentes', () => {
     }
   });
 
-  it('hoy: Turismo BA y Complejo Teatral habilitadas', () => {
-    expect(ENABLED_SOURCES.map((s) => s.id)).toEqual(['tba', 'ct']);
+  it('hoy: Turismo BA, Complejo Teatral y Palacio Libertad habilitadas; ninguna privada sin permiso', () => {
+    expect(ENABLED_SOURCES.map((s) => s.id)).toEqual(['tba', 'ct', 'pl']);
+    expect(ENABLED_SOURCES.every((s) => s.kind === 'oficial')).toBe(true);
   });
 
   it('ids únicos', () => {

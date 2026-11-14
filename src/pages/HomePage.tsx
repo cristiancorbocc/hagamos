@@ -71,14 +71,17 @@ export function HomePage() {
             </Link>
           </div>
           <nav className="when-links" aria-label="¿Cuándo querés salir?">
-            <Link to="/agenda?cuando=hoy" className="btn btn--chip">
+            <Link to="/agenda/hoy" className="btn btn--chip">
               Hoy
             </Link>
             <Link to={`/agenda?fecha=${addDays(today, 1)}`} className="btn btn--chip">
               Mañana
             </Link>
-            <Link to="/agenda?cuando=finde" className="btn btn--chip">
+            <Link to="/agenda/este-finde" className="btn btn--chip">
               Este finde
+            </Link>
+            <Link to="/agenda/gratis" className="btn btn--chip">
+              Gratis
             </Link>
             <Link to="/agenda?cuando=todo" className="btn btn--chip">
               Elegir fecha

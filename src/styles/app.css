@@ -2033,3 +2033,173 @@ a.btn--chip {
 .agenda-filters summary {
   min-height: 40px;
 }
+
+/* ---------- Agenda: búsqueda, filtros a la vista e ilustración por categoría (2026-11-13) ---------- */
+
+.agenda-head {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: var(--s3);
+}
+
+.icon-button {
+  flex: 0 0 auto;
+  display: inline-grid;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  border-radius: 50%;
+  border: 1px solid var(--border-strong);
+  background: var(--surface);
+  color: var(--ink);
+  cursor: pointer;
+  transition: transform var(--motion) var(--ease), background var(--motion) var(--ease);
+}
+
+.icon-button:active {
+  transform: scale(0.94);
+}
+
+.icon-button:focus-visible {
+  outline: none;
+  box-shadow: var(--focus);
+}
+
+.icon-button[aria-expanded='true'] {
+  background: var(--brand);
+  border-color: var(--accent);
+  color: var(--on-brand);
+}
+
+.agenda-search {
+  margin: var(--s2) 0;
+}
+
+.agenda-search input {
+  width: 100%;
+  min-height: 48px;
+  padding: 0 var(--s4);
+  border-radius: 999px;
+  border: 1px solid var(--border-strong);
+  background: var(--surface);
+  color: var(--ink);
+  font: inherit;
+  font-size: 1rem; /* 16 px: iOS no hace zoom al enfocar */
+}
+
+.agenda-search input:focus-visible {
+  outline: none;
+  box-shadow: var(--focus);
+}
+
+.chip-count {
+  margin-left: 6px;
+  font-size: 0.8125rem;
+  font-weight: 600;
+  color: var(--ink-muted);
+  font-variant-numeric: tabular-nums;
+}
+
+.btn--chip[aria-pressed='true'] .chip-count {
+  color: var(--on-brand);
+}
+
+.btn--chip:disabled {
+  opacity: 0.45;
+  cursor: default;
+}
+
+.results-bar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--s2);
+  margin: var(--s2) 0;
+}
+
+.agenda .results-bar .results-summary {
+  margin: 0;
+}
+
+.applied-filters {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--s2);
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+.applied-filter {
+  display: inline-flex;
+  align-items: center;
+  min-height: 32px;
+  padding: 0 var(--s3);
+  border-radius: 999px;
+  border: 0;
+  background: var(--ink);
+  color: var(--paper);
+  font: inherit;
+  font-size: 0.875rem;
+  font-weight: 600;
+  cursor: pointer;
+  position: relative;
+}
+
+/* Blanco táctil de 44 px sin agrandar la píldora. */
+.applied-filter::after {
+  content: '';
+  position: absolute;
+  inset: -6px 0;
+}
+
+.applied-filter:focus-visible {
+  outline: none;
+  box-shadow: var(--focus);
+}
+
+.agenda .results-bar + .agenda-section {
+  margin-top: var(--s3);
+}
+
+.category-tile {
+  display: inline-grid;
+  place-items: center;
+  width: 36px;
+  height: 36px;
+  border-radius: 10px;
+  background: var(--brand-tint);
+  color: var(--accent-strong);
+}
+
+.event-card .card-top {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: var(--s2);
+}
+
+.badge--ticket {
+  background: transparent;
+  color: var(--ink-muted);
+  box-shadow: inset 0 0 0 1px var(--border-strong);
+}
+
+.event-time {
+  font-weight: 600;
+  color: var(--accent);
+  white-space: nowrap;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .icon-button {
+    transition: none;
+  }
+}
+
+.applied-x {
+  margin-left: 6px;
+  font-size: 1rem;
+  line-height: 1;
+}

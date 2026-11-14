@@ -3,8 +3,9 @@
 // Para sumar un socio: conseguir su OK por escrito, completar `permission: 'written'` y `evidence`,
 // y elegir `reader: 'jsonld'` si publica schema.org Event, o pedir un lector a medida.
 
-export type Permission = 'open-license' | 'written' | 'none';
-export type Reader = 'turismo-ba' | 'complejo-teatral' | 'jsonld';
+/** 'public-info': organismo público que publica su agenda para difusión; se toman solo hechos (qué, cuándo, dónde) con cita y link. */
+export type Permission = 'open-license' | 'public-info' | 'written' | 'none';
+export type Reader = 'turismo-ba' | 'complejo-teatral' | 'palacio-libertad' | 'jsonld';
 
 export interface SourceEntry {
   id: string;
@@ -44,6 +45,19 @@ export const SOURCES: SourceEntry[] = [
     reader: 'complejo-teatral',
     license: 'CC BY 2.5 AR (contenido del GCBA)',
     defaultCategory: 'Teatro',
+  },
+  {
+    id: 'pl',
+    name: 'Palacio Libertad',
+    url: 'https://palaciolibertad.gob.ar/agenda/',
+    kind: 'oficial',
+    covers: 'Centro cultural del Estado nacional (ex CCK): música, danza, teatro, cine, artes visuales y actividades para chicos',
+    permission: 'public-info',
+    evidence:
+      'Organismo del Estado nacional (Secretaría de Cultura). Ley 27.275, art. 1, principio de apertura: la información pública debe poder reutilizarse y redistribuirse. robots.txt permite la lectura. Solo se toman título, fecha, hora, sala y categoría, con cita y link a la fuente; no se copian descripciones ni imágenes. Relevado el 2026-11-14; a confirmar por abogado antes del lanzamiento comercial.',
+    reader: 'palacio-libertad',
+    license: 'información pública, Ley 27.275',
+    defaultCategory: 'Otros',
   },
   // ---- Privadas: listas para importar apenas den permiso por escrito ----
   {

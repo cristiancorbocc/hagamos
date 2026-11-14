@@ -12,6 +12,7 @@ import {
   type MouseEvent,
   type ReactNode,
 } from 'react';
+import { LANDINGS } from './events/landings';
 
 interface RouterValue {
   path: string;
@@ -83,6 +84,8 @@ export function Link({ to, onClick, children, ...rest }: LinkProps) {
   );
 }
 
+const LANDING_PATHS = new Set(LANDINGS.map((l) => l.path));
+
 export type Route =
   | { name: 'home' }
   | { name: 'ideas' }
@@ -94,6 +97,7 @@ export type Route =
   | { name: 'category'; slug: string }
   | { name: 'social' }
   | { name: 'family'; slug?: string }
+  | { name: 'landing'; path: string }
   | { name: 'not-found' };
 
 export function matchRoute(path: string): Route {
@@ -107,6 +111,8 @@ export function matchRoute(path: string): Route {
   if (clean === '/familia') return { name: 'family' };
   const family = /^\/familia\/([a-z0-9-]+)$/.exec(clean);
   if (family?.[1]) return { name: 'family', slug: family[1] };
+  // Páginas temáticas de la agenda (hoy, finde, gratis, zonas): antes que la página de una actividad.
+  if (LANDING_PATHS.has(clean)) return { name: 'landing', path: clean };
   const category = /^\/agenda\/categoria\/([a-z-]+)$/.exec(clean);
   if (category?.[1]) return { name: 'category', slug: category[1] };
   const event = /^\/agenda\/([^/]+)$/.exec(clean);

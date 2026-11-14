@@ -1,12 +1,12 @@
-import { useEffect, useRef } from 'react';
+import { Suspense, lazy, useEffect, useRef } from 'react';
 import { ErrorBoundary } from './components/ErrorBoundary';
 import { Layout } from './components/Layout';
 import { AgendaPage } from './pages/AgendaPage';
 import { categoryFromSlug } from './events/categories';
 import { EventDetailPage } from './pages/EventDetailPage';
+import { landingFromPath } from './events/landings';
 import { ageFromSlug } from './family/family';
 import { FamilyPage } from './pages/FamilyPage';
-import { SocialPage } from './pages/SocialPage';
 import { HomePage } from './pages/HomePage';
 import { HowItWorksPage } from './pages/HowItWorksPage';
 import { IdeaDetailPage } from './pages/IdeaDetailPage';
@@ -15,6 +15,9 @@ import { NotFoundPage } from './pages/NotFoundPage';
 import { SavedPage } from './pages/SavedPage';
 import { RouterProvider, matchRoute, useRouter } from './router';
 import { AppStateProvider, useAppState, type AppStateProviderProps } from './state/AppState';
+
+// Herramienta interna (placas para redes): no viaja en el paquete que baja todo el mundo.
+const SocialPage = lazy(() => import('./pages/SocialPage').then((m) => ({ default: m.SocialPage })));
 
 function Routes() {
   const { path } = useRouter();
@@ -54,8 +57,16 @@ function Routes() {
       const age = ageFromSlug(route.slug);
       return age ? <FamilyPage key={age} age={age} /> : <NotFoundPage />;
     }
+    case 'landing': {
+      const landing = landingFromPath(route.path);
+      return landing ? <AgendaPage key={landing.path} landing={landing} /> : <NotFoundPage />;
+    }
     case 'social':
-      return <SocialPage />;
+      return (
+        <Suspense fallback={<p role="status">Cargando…</p>}>
+          <SocialPage />
+        </Suspense>
+      );
     case 'category': {
       const category = categoryFromSlug(route.slug);
       return category ? <AgendaPage key={route.slug} fixedCategory={category} /> : <NotFoundPage />;

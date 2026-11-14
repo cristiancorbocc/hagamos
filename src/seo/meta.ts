@@ -8,9 +8,13 @@ import { ideaPath } from '../domain/share';
 import type { Mission } from '../domain/types';
 import { displayTitle } from '../events/agenda';
 import { CATEGORY_INFO, categoryPath, presentCategories } from '../events/categories';
-import type { AgendaEvent, Category } from '../events/importer';
+import { todayInBuenosAires, type AgendaEvent, type Category } from '../events/importer';
 import { AGE_BANDS, agesLabel } from '../domain/labels';
 import { AGE_INFO, FAMILY_FAQ, FAMILY_PATH, agePath, familyPlans } from '../family/family';
+import { LANDINGS } from '../events/landings';
+import { startDateTime } from '../events/times';
+import { filterEvents } from '../events/agenda';
+import { zoneOf } from '../events/zones';
 import { FAQ } from './faq';
 
 export type JsonLd = Record<string, unknown>;
@@ -98,7 +102,7 @@ export function eventLd(e: AgendaEvent): JsonLd {
     '@context': 'https://schema.org',
     '@type': 'Event',
     name: displayTitle(e.title),
-    startDate: e.start,
+    startDate: startDateTime(e),
     endDate: e.end,
     eventAttendanceMode: 'https://schema.org/OfflineEventAttendanceMode',
     eventStatus: 'https://schema.org/EventScheduled',
@@ -155,6 +159,23 @@ export function ideaDescription(m: Mission): string {
   return clip(`${m.hook} Plan ${who}, ${minutesLabel(m.estimatedMinutes)}, ${costLabel(m).toLowerCase()}.`);
 }
 
+/** Páginas temáticas de la agenda con las actividades que hoy cumplen cada filtro. */
+function landingPages(events: readonly AgendaEvent[], today: string): PageMeta[] {
+  if (events.length === 0) return [];
+  return LANDINGS.map<PageMeta>((l) => {
+    const list = filterEvents(events, l.when, today, l.free === true).filter((e) => !l.zone || zoneOf(e) === l.zone);
+    return {
+      path: l.path,
+      file: l.file,
+      title: `${l.seoTitle} · ${SITE_NAME}`,
+      description: clip(l.description),
+      type: 'website' as const,
+      jsonLd: [...list.slice(0, 30).map(eventLd), crumbsLd([['Agenda', '/agenda'], [l.title, l.path]])],
+      listed: true,
+    };
+  });
+}
+
 /** /familia y una página por edad; solo si hay planes para familia en este build. */
 function familyPages(missions: readonly Mission[]): PageMeta[] {
   const all = familyPlans(missions);
@@ -187,7 +208,11 @@ function familyPages(missions: readonly Mission[]): PageMeta[] {
 }
 
 /** Páginas a pre-generar. Las rutas privadas (/guardadas) no se listan. */
-export function seoPages(missions: readonly Mission[], events: readonly AgendaEvent[] = []): PageMeta[] {
+export function seoPages(
+  missions: readonly Mission[],
+  events: readonly AgendaEvent[] = [],
+  today: string = todayInBuenosAires(),
+): PageMeta[] {
   return [
     {
       path: '/',
@@ -228,6 +253,7 @@ export function seoPages(missions: readonly Mission[], events: readonly AgendaEv
       listed: true,
     },
     ...familyPages(missions),
+    ...landingPages(events, today),
     ...presentCategories(events).map<PageMeta>((c) => {
       const list = events.filter((e) => e.category === c);
       return {
@@ -396,6 +422,9 @@ export function llmsTxt(missions: readonly Mission[], events: readonly AgendaEve
       : []),
     `- [Cómo funciona y preguntas frecuentes](${absoluteUrl('/como-funciona')})`,
     '',
+    ...(events.length > 0
+      ? ['## Agenda por momento, precio y zona', '', LANDINGS.map((l) => `- [${l.title}](${absoluteUrl(l.path)}): ${l.description}`).join('\n'), '']
+      : []),
     ...(categories ? ['## Agenda por categoría', '', categories, ''] : []),
     '## Planes',
     '',

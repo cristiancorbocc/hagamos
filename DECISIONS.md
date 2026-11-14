@@ -203,3 +203,16 @@ Verificación: lint, typecheck, 310/310 tests, build con 20 páginas pre-renderi
 - **SEO:** migas en actividades, categorías y familia; `eventStatus` e imagen en Event; `llms.txt` con familia, categorías y fuentes; descripción del sitio incluye familia.
 - **Auditoría y mercado:** `research/08_AUDITORIA_PRODUCTO_Y_MERCADO.md`.
 - **Reversible:** todo es presentación y contenido sobre los mismos datos. Para ocultar familia alcanza con sacar el archivo de `CATALOG_SOURCES`.
+
+## Iteración 13: paquete de experiencia y tercera fuente (2026-11-14)
+
+- **Hora de inicio:** `src/events/times.ts` lee la hora del texto de cada fuente, por día de la semana ("Jueves, 21:30 h. Sábados, 22 h."). Regla: ante la duda, no se muestra hora. Se ve en la tarjeta y en la página de la actividad, y va en `startDate` del Event (con `-03:00`) solo si ese día hay una única función.
+- **Precio:** ninguna fuente publica el precio como dato. Se muestra "Gratis" si la fuente lo dice, "Con entrada" si hay link de venta, y si no, que la fuente no lo informa. No se inventan montos.
+- **Búsqueda:** lupa en la agenda; busca sin tildes por obra, sala, artista, barrio o categoría, siempre en los 90 días. Queda en la URL (`?q=`).
+- **Filtros a la vista:** "Solo gratis" y zonas dejan de estar plegados y muestran cuántas actividades deja cada uno; el que dejaría la lista vacía se deshabilita. Los filtros puestos aparecen como píldoras que se quitan de un toque. Base: Baymard sobre filtros aplicados y filtros promovidos (estudios de tiendas online, aplicados por analogía).
+- **Páginas temáticas:** `/agenda/hoy`, `/agenda/este-finde`, `/agenda/gratis` y `/agenda/zona/{centro,palermo-y-chacarita,norte,sur,oeste}`, pre-renderizadas con sus eventos y migas. Son la misma agenda con un filtro puesto (definidas en `src/events/landings.ts`).
+- **Ilustración por categoría:** un ícono de trazo propio por categoría en cada tarjeta. No se usan fotos de las fuentes (licencia de imágenes sin resolver).
+- **Velocidad:** la página de placas para redes se carga aparte; `npm run size` (parte de `check`) frena el build si lo que baja en la primera visita supera 150 kB de JS, 10 kB de CSS o 40 kB de HTML comprimidos. Hoy: 135,9 / 6,1 / 17,7. Falta medición con usuarios reales (llega con Cloudflare Web Analytics).
+- **Tercera fuente: Palacio Libertad (ex CCK).** Lector propio (`src/events/palacioLibertad.ts`): una actividad por URL con sus días, sala, categoría y horario. Solo hechos: no se copian descripciones ni imágenes y nunca se afirma que algo es gratis. Permiso `public-info`: organismo del Estado nacional, Ley 27.275 art. 1 (principio de apertura), robots.txt permisivo. **A confirmar por abogado antes del lanzamiento comercial**, igual que el Complejo Teatral. Reversible: quitar la entrada `pl` de `sources.ts`.
+- **Relevadas y descartadas hoy** (sin datos legibles por máquina en su agenda): Teatro Cervantes, Teatro Colón, Biblioteca Nacional, Bellas Artes, Centro Cultural Borges, Cultural San Martín, Museo Moderno. Centro Cultural Recoleta sigue sin responder.
+- **Resultado:** la agenda pasó de 99 a 162 actividades.

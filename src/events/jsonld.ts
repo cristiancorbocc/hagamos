@@ -78,7 +78,7 @@ export function normalizeJsonLdEvent(
 
   const offers = asArray(node.offers) as Json[];
   const free =
-    node.isAccessibleForFree === true || (offers.length > 0 && offers.every((o) => Number(o.price) === 0)) ? true : null;
+    node.isAccessibleForFree === true || (offers.length > 0 && offers.every((o) => o.price !== '' && o.price !== null && o.price !== undefined && Number(o.price) === 0)) ? true : null;
   const url = str(node.url) || source.pageUrl;
   const ticket = str(offers.find((o) => str(o.url))?.url);
 

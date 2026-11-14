@@ -1,6 +1,7 @@
 import { EventActions } from '../components/EventActions';
 import { PageHeading } from '../components/PageHeading';
-import { AGENDA_EVENTS, displayTitle, formatDates } from '../events/agenda';
+import { AGENDA_EVENTS, displayTitle, formatDates, nextDate } from '../events/agenda';
+import { eventTimeLine } from '../events/times';
 import { todayInBuenosAires, type AgendaEvent } from '../events/importer';
 import { zoneOf } from '../events/zones';
 import { Link, useRouter } from '../router';
@@ -25,6 +26,7 @@ export function EventDetailPage({ id, events = AGENDA_EVENTS, now }: { id: strin
   }
 
   const zone = zoneOf(e);
+  const nextTime = eventTimeLine(e, nextDate(e, today), today);
   return (
     <article className="detail">
       <p className="detail-back">
@@ -35,7 +37,10 @@ export function EventDetailPage({ id, events = AGENDA_EVENTS, now }: { id: strin
         {e.free === true && <span className="badge badge--free">Gratis</span>}
       </div>
       <PageHeading title={displayTitle(e.title)} className="detail-title" />
-      <p className="lead event-when-lead">{formatDates(e, today)}</p>
+      <p className="lead event-when-lead">
+        {formatDates(e, today)}
+        {nextTime && ` · ${nextTime}`}
+      </p>
 
       <dl className="event-facts">
         <div>
@@ -54,7 +59,13 @@ export function EventDetailPage({ id, events = AGENDA_EVENTS, now }: { id: strin
         )}
         <div>
           <dt>Precio</dt>
-          <dd>{e.free === true ? 'Gratis según la fuente' : 'Consultá en la fuente'}</dd>
+          <dd>
+            {e.free === true
+              ? 'Gratis según la fuente'
+              : e.ticketUrl
+                ? 'Con entrada: el precio está en la página de entradas'
+                : 'La fuente no informa el precio: consultalo antes de ir'}
+          </dd>
         </div>
       </dl>
 

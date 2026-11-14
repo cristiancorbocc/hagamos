@@ -1,4 +1,5 @@
 import { useEffect, useRef, useState, type MouseEvent } from 'react';
+import { CategoryIcon } from '../components/CategoryIcon';
 import { EventActions } from '../components/EventActions';
 import { PageHeading } from '../components/PageHeading';
 import {
@@ -14,6 +15,7 @@ import {
   isPreset,
   lastSelectableDay,
   lastUpdated,
+  nextDate,
   parseWhen,
   sortByNext,
   whenQuery,
@@ -21,6 +23,8 @@ import {
 } from '../events/agenda';
 import { CATEGORY_INFO, categoryPath, groupByCategory, presentCategories } from '../events/categories';
 import { SOURCE_LICENSE, SOURCE_NAME, SOURCE_URL, todayInBuenosAires, type AgendaEvent, type Category } from '../events/importer';
+import { ZONE_SLUG, matchesSearch, zoneFromSlug, type Landing } from '../events/landings';
+import { eventTimeLine } from '../events/times';
 import { ZONES, zoneOf, type Zone } from '../events/zones';
 import { Link, useRouter } from '../router';
 
@@ -34,14 +38,29 @@ function emptyLabel(when: When): string {
 
 /** La URL solo se lee y se escribe estando en la agenda (no en tests ni en el pre-render de otra ruta). */
 const onAgendaUrl = () => typeof window !== 'undefined' && window.location.pathname.startsWith('/agenda');
+const urlParams = () => new URLSearchParams(onAgendaUrl() ? window.location.search : '');
 
-function EventCard({ event: e, today, headingLevel }: { event: AgendaEvent; today: string; headingLevel: 2 | 3 }) {
+function EventCard({
+  event: e,
+  today,
+  day,
+  headingLevel,
+}: {
+  event: AgendaEvent;
+  today: string;
+  /** Día que se está mirando (el elegido en el calendario o la próxima función). */
+  day: string;
+  headingLevel: 2 | 3;
+}) {
   const Heading = headingLevel === 2 ? 'h2' : 'h3';
+  const time = eventTimeLine(e, day, today);
   return (
     <article className="card event-card" aria-labelledby={`ev-${e.id}`}>
       <div className="card-top">
+        <CategoryIcon category={e.category} />
         <span className="badge badge--category">{e.category}</span>
         {e.free === true && <span className="badge badge--free">Gratis</span>}
+        {e.free !== true && e.ticketUrl && <span className="badge badge--ticket">Con entrada</span>}
       </div>
       <Heading id={`ev-${e.id}`} className="card-title">
         <Link to={agendaPath(e.id)} className="card-link">
@@ -50,6 +69,7 @@ function EventCard({ event: e, today, headingLevel }: { event: AgendaEvent; toda
       </Heading>
       <p className="event-when">
         <strong>{formatDates(e, today)}</strong>
+        {time && <span className="event-time"> · {time}</span>}
       </p>
       {(e.venue || e.barrio) && <p className="event-where">{[e.venue, e.barrio].filter(Boolean).join(' · ')}</p>}
       <EventActions event={e} compact />
@@ -62,27 +82,40 @@ interface AgendaPageProps {
   now?: Date;
   /** Página de una sola categoría (/agenda/categoria/:slug). */
   fixedCategory?: Category;
+  /** Página temática (/agenda/hoy, /agenda/gratis, /agenda/zona/…): la agenda abierta con un filtro puesto. */
+  landing?: Landing;
 }
 
-export function AgendaPage({ events = AGENDA_EVENTS, now, fixedCategory }: AgendaPageProps) {
+export function AgendaPage({ events = AGENDA_EVENTS, now, fixedCategory, landing }: AgendaPageProps) {
   const today = todayInBuenosAires(now ?? new Date());
   const scoped = fixedCategory ? events.filter((e) => e.category === fixedCategory) : events;
-  // Arranca en lo que diga el link (?fecha= / ?cuando=); si no, en “Hoy” si hay algo hoy.
+  // Arranca en lo que diga el link (?fecha= / ?cuando=); si no, en el filtro de la página temática;
+  // si no, en “Hoy” si hay algo hoy.
   const [when, setWhen] = useState<When>(
-    () => (onAgendaUrl() ? parseWhen(window.location.search, today) : null) ?? defaultFilter(scoped, today),
+    () => parseWhen(`?${urlParams()}`, today) ?? landing?.when ?? defaultFilter(scoped, today),
   );
-  const [onlyFree, setOnlyFree] = useState(false);
-  const [zone, setZone] = useState<Zone | 'all'>('all');
+  const [onlyFree, setOnlyFree] = useState(() => (urlParams().has('gratis') ? urlParams().get('gratis') === '1' : landing?.free === true));
+  const [zone, setZone] = useState<Zone | 'all'>(() =>
+    urlParams().get('zona') === 'todas' ? 'all' : (zoneFromSlug(urlParams().get('zona') ?? '') ?? landing?.zone ?? 'all'),
+  );
+  const [query, setQuery] = useState(() => urlParams().get('q') ?? '');
+  const [searchOpen, setSearchOpen] = useState(() => (urlParams().get('q') ?? '') !== '');
+  const searchRef = useRef<HTMLInputElement>(null);
+  const searching = query.trim() !== '';
 
-  // El “cuándo” queda en la URL: se puede compartir y sobrevive al botón Atrás.
+  // Los filtros quedan en la URL: se pueden compartir y sobreviven al botón Atrás.
   const firstRun = useRef(true);
   useEffect(() => {
     const first = firstRun.current;
     firstRun.current = false;
     // Sin tocar nada, la dirección queda limpia (/agenda).
     if (!onAgendaUrl() || (first && !window.location.search)) return;
-    window.history.replaceState(window.history.state, '', `${window.location.pathname}?${whenQuery(when)}`);
-  }, [when]);
+    const params = new URLSearchParams(whenQuery(when));
+    if (onlyFree !== (landing?.free === true)) params.set('gratis', onlyFree ? '1' : '0');
+    if (zone !== (landing?.zone ?? 'all')) params.set('zona', zone === 'all' ? 'todas' : ZONE_SLUG[zone]);
+    if (searching) params.set('q', query.trim());
+    window.history.replaceState(window.history.state, '', `${window.location.pathname}?${params}`);
+  }, [when, onlyFree, zone, query, searching, landing]);
 
   // El día elegido siempre queda a la vista en la tira (que se desplaza de costado en el celular).
   const stripRef = useRef<HTMLDivElement>(null);
@@ -107,29 +140,72 @@ export function AgendaPage({ events = AGENDA_EVENTS, now, fixedCategory }: Agend
   const categories = presentCategories(events);
   const zones = ZONES.filter((z) => scoped.some((e) => zoneOf(e) === z));
   const days = calendarDays(scoped, today);
+  // Buscar un nombre mira los 90 días: quien busca “Godot” quiere saber cuándo hay, no si hay hoy.
+  const range: When = searching ? 'all' : when;
+  const inRange = filterEvents(scoped, range, today).filter((e) => matchesSearch(e, query));
   const visible = sortByNext(
-    filterEvents(scoped, when, today, onlyFree).filter((e) => zone === 'all' || zoneOf(e) === zone),
+    inRange.filter((e) => (!onlyFree || e.free === true) && (zone === 'all' || zoneOf(e) === zone)),
     today,
   );
+  // Cuántas quedarían al tocar cada filtro (para no mandar a nadie a una lista vacía).
+  const freeCount = inRange.filter((e) => e.free === true && (zone === 'all' || zoneOf(e) === zone)).length;
+  const zoneCount = (z: Zone) => inRange.filter((e) => zoneOf(e) === z && (!onlyFree || e.free === true)).length;
+
   const sourceNames = [...new Set(events.map((e) => `${e.sourceName} (${e.sourceLicense})`))];
   const updated = lastUpdated(events);
-  const narrowed = onlyFree || zone !== 'all';
-  const title = fixedCategory ? `${CATEGORY_INFO[fixedCategory].label} en Buenos Aires` : 'Agenda en Buenos Aires';
+  const narrowed = onlyFree || zone !== 'all' || searching;
+  const title = landing?.title ?? (fixedCategory ? `${CATEGORY_INFO[fixedCategory].label} en Buenos Aires` : 'Agenda en Buenos Aires');
   // “Hoy” y el primer día de la tira son lo mismo: se marcan juntos.
-  const selectedDay = when === 'today' ? today : isPreset(when) ? null : when;
+  const selectedDay = searching ? null : when === 'today' ? today : isPreset(when) ? null : when;
   const inStrip = selectedDay !== null && days.some((d) => d.iso === selectedDay);
+  const cardDay = (e: AgendaEvent) => selectedDay ?? nextDate(e, today);
+
+  const clearAll = () => {
+    setWhen('all');
+    setOnlyFree(false);
+    setZone('all');
+    setQuery('');
+    setSearchOpen(false);
+  };
+
+  // Filtros puestos, a la vista y quitables de a uno (el día se cambia en el calendario).
+  const applied: Array<{ label: string; remove: () => void }> = [
+    ...(searching ? [{ label: `“${query.trim()}”`, remove: () => setQuery('') }] : []),
+    ...(onlyFree ? [{ label: 'Gratis', remove: () => setOnlyFree(false) }] : []),
+    ...(zone !== 'all' ? [{ label: zone, remove: () => setZone('all') }] : []),
+  ];
 
   return (
     <div className="agenda">
-      {fixedCategory && (
+      {(fixedCategory || landing) && (
         <p className="detail-back">
-          <Link to="/agenda" onClick={carry('/agenda')}>
+          <Link to="/agenda" onClick={landing ? undefined : carry('/agenda')}>
             ← Toda la agenda
           </Link>
         </p>
       )}
-      <PageHeading title={title} />
-      {/* Sin párrafo de relleno arriba: lo primero que se ve son los días y las actividades. */}
+      <div className="agenda-head">
+        <PageHeading title={title} />
+        {scoped.length > 0 && (
+          <button
+            type="button"
+            className="icon-button"
+            aria-expanded={searchOpen}
+            aria-controls="agenda-search"
+            onClick={() => {
+              const next = !searchOpen;
+              setSearchOpen(next);
+              if (!next) setQuery('');
+              else setTimeout(() => searchRef.current?.focus(), 0);
+            }}
+          >
+            <svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" aria-hidden="true" focusable="false">
+              <path d="M11 18a7 7 0 1 0 0-14 7 7 0 0 0 0 14zM20 20l-4-4" />
+            </svg>
+            <span className="visually-hidden">{searchOpen ? 'Cerrar la búsqueda' : 'Buscar en la agenda'}</span>
+          </button>
+        )}
+      </div>
 
       {scoped.length === 0 ? (
         <div className="empty-state">
@@ -144,14 +220,36 @@ export function AgendaPage({ events = AGENDA_EVENTS, now, fixedCategory }: Agend
         </div>
       ) : (
         <>
+          <div id="agenda-search" className="agenda-search" hidden={!searchOpen}>
+            <label className="visually-hidden" htmlFor="agenda-q">
+              Buscar por obra, sala, artista o barrio
+            </label>
+            <input
+              ref={searchRef}
+              id="agenda-q"
+              type="search"
+              inputMode="search"
+              enterKeyHint="search"
+              autoComplete="off"
+              placeholder="Obra, sala, artista o barrio"
+              value={query}
+              onChange={(ev) => setQuery(ev.target.value)}
+            />
+          </div>
+
           <div ref={stripRef} className="day-strip chip-row" role="group" aria-label="¿Cuándo?">
-            <button type="button" className="btn btn--chip" aria-pressed={when === 'all'} onClick={() => setWhen('all')}>
+            <button
+              type="button"
+              className="btn btn--chip"
+              aria-pressed={!searching && when === 'all'}
+              onClick={() => setWhen('all')}
+            >
               Todo
             </button>
             <button
               type="button"
               className="btn btn--chip"
-              aria-pressed={when === 'weekend'}
+              aria-pressed={!searching && when === 'weekend'}
               onClick={() => setWhen('weekend')}
             >
               Este finde
@@ -184,7 +282,7 @@ export function AgendaPage({ events = AGENDA_EVENTS, now, fixedCategory }: Agend
             </label>
           </div>
 
-          {categories.length > 1 && (
+          {categories.length > 1 && !landing && (
             <nav aria-label="Categorías" className="quick-audience chip-row">
               <Link to="/agenda" onClick={carry('/agenda')} className="btn btn--chip" aria-current={fixedCategory ? undefined : 'page'}>
                 Todas
@@ -203,49 +301,83 @@ export function AgendaPage({ events = AGENDA_EVENTS, now, fixedCategory }: Agend
             </nav>
           )}
 
-          <details className="more-filters agenda-filters" open={narrowed || undefined}>
-            <summary>Filtros: gratis y zona{narrowed ? ' (activos)' : ''}</summary>
-            <div className="quick-audience chip-row" role="group" aria-label="Precio y zona">
-              <button type="button" className="btn btn--chip" aria-pressed={onlyFree} onClick={() => setOnlyFree(!onlyFree)}>
-                Solo gratis
-              </button>
-              {zones.length > 1 &&
-                (['all', ...zones] as const).map((z) => (
-                  <button key={z} type="button" className="btn btn--chip" aria-pressed={zone === z} onClick={() => setZone(z)}>
-                    {z === 'all' ? 'Toda la ciudad' : z}
-                  </button>
-                ))}
-            </div>
-          </details>
+          {/* Filtros a la vista, con cuántas actividades deja cada uno. */}
+          <div className="quick-audience chip-row" role="group" aria-label="Precio y zona">
+            <button
+              type="button"
+              className="btn btn--chip"
+              aria-pressed={onlyFree}
+              disabled={!onlyFree && freeCount === 0}
+              onClick={() => setOnlyFree(!onlyFree)}
+            >
+              Solo gratis
+              <span className="chip-count" aria-hidden="true">
+                {freeCount}
+              </span>
+            </button>
+            {zones.length > 1 &&
+              (['all', ...zones] as const).map((z) => (
+                <button
+                  key={z}
+                  type="button"
+                  className="btn btn--chip"
+                  aria-pressed={zone === z}
+                  disabled={z !== 'all' && zone !== z && zoneCount(z) === 0}
+                  onClick={() => setZone(z)}
+                >
+                  {z === 'all' ? 'Toda la ciudad' : z}
+                  {z !== 'all' && (
+                    <span className="chip-count" aria-hidden="true">
+                      {zoneCount(z)}
+                    </span>
+                  )}
+                </button>
+              ))}
+          </div>
 
-          <p className="results-summary" role="status">
-            {visible.length === 1 ? '1 actividad' : `${visible.length} actividades`}
-            {selectedDay ? ` · ${formatLongDay(selectedDay)}` : when === 'weekend' ? ' · este finde' : ''}
-          </p>
+          <div className="results-bar">
+            <p className="results-summary" role="status">
+              {visible.length === 1 ? '1 actividad' : `${visible.length} actividades`}
+              {searching
+                ? ' · próximos 90 días'
+                : selectedDay
+                  ? ` · ${formatLongDay(selectedDay)}`
+                  : when === 'weekend'
+                    ? ' · este finde'
+                    : ''}
+            </p>
+            {applied.length > 0 && (
+              <ul className="applied-filters" aria-label="Filtros puestos">
+                {applied.map((f) => (
+                  <li key={f.label}>
+                    <button type="button" className="applied-filter" aria-label={`Quitar filtro: ${f.label}`} onClick={f.remove}>
+                      {f.label}
+                      <span className="applied-x" aria-hidden="true">
+                        ×
+                      </span>
+                    </button>
+                  </li>
+                ))}
+              </ul>
+            )}
+          </div>
 
           {visible.length === 0 ? (
             <div className="notice notice--info">
               <p>
-                No hay actividades {emptyLabel(when)}
-                {narrowed ? ' con esos filtros' : ''}.
+                {searching
+                  ? `No encontramos “${query.trim()}” en la agenda${onlyFree || zone !== 'all' ? ' con esos filtros' : ''}.`
+                  : `No hay actividades ${emptyLabel(when)}${narrowed ? ' con esos filtros' : ''}.`}
               </p>
-              <button
-                type="button"
-                className="btn btn--secondary btn--small"
-                onClick={() => {
-                  setWhen('all');
-                  setOnlyFree(false);
-                  setZone('all');
-                }}
-              >
+              <button type="button" className="btn btn--secondary btn--small" onClick={clearAll}>
                 Ver todo
               </button>
             </div>
-          ) : fixedCategory ? (
+          ) : fixedCategory || searching ? (
             <ul className="card-list">
               {visible.map((e) => (
                 <li key={e.id}>
-                  <EventCard event={e} today={today} headingLevel={2} />
+                  <EventCard event={e} today={today} day={cardDay(e)} headingLevel={2} />
                 </li>
               ))}
             </ul>
@@ -269,7 +401,7 @@ export function AgendaPage({ events = AGENDA_EVENTS, now, fixedCategory }: Agend
                   <ul className="card-list">
                     {list.slice(0, SECTION_PREVIEW).map((e) => (
                       <li key={e.id}>
-                        <EventCard event={e} today={today} headingLevel={3} />
+                        <EventCard event={e} today={today} day={cardDay(e)} headingLevel={3} />
                       </li>
                     ))}
                   </ul>
@@ -281,9 +413,11 @@ export function AgendaPage({ events = AGENDA_EVENTS, now, fixedCategory }: Agend
       )}
 
       <p className="agenda-source">
-        {fixedCategory
-          ? `Todo lo que hay de ${CATEGORY_INFO[fixedCategory].label.toLowerCase()} en la ciudad para los próximos 90 días. `
-          : 'Teatro, música, cine, ferias y más en la ciudad, para los próximos 90 días. '}
+        {landing
+          ? `${landing.description} `
+          : fixedCategory
+            ? `Todo lo que hay de ${CATEGORY_INFO[fixedCategory].label.toLowerCase()} en la ciudad para los próximos 90 días. `
+            : 'Teatro, música, cine, ferias y más en la ciudad, para los próximos 90 días. '}
         Fuentes:{' '}
         {sourceNames.length > 0 ? (
           sourceNames.join('; ')
