@@ -2,6 +2,25 @@
    Un solo acento vibrante (naranja fileteado) sobre base neutra; contrastes verificados en contrast.test.ts.
    Fuentes del sistema (SF Pro en Apple, Segoe/Roboto en el resto): cero cargas externas. */
 
+/* Tipografía de títulos: Archivo ExtraBold (Héctor Gatti / Omnibus-Type, Buenos Aires; SIL OFL 1.1).
+   Un solo archivo de 14 kB servido desde este sitio. El texto común sigue con la fuente del sistema.
+   swap: el título se ve al instante con la fuente del sistema y cambia cuando Archivo termina de bajar. */
+@font-face {
+  font-family: 'Archivo';
+  src: url('../assets/fonts/archivo-latin-800.woff2') format('woff2');
+  font-weight: 700 900;
+  font-style: normal;
+  font-display: swap;
+}
+
+/* Respaldo con las medidas ajustadas a Archivo, para que el título no salte de renglón al cambiar. */
+@font-face {
+  font-family: 'Archivo respaldo';
+  src: local('Arial Black'), local('Arial-Black'), local('Arial Bold'), local('Arial');
+  font-weight: 700 900;
+  size-adjust: 92%;
+}
+
 :root {
   /* Base neutra */
   --paper: #f6f5f2;
@@ -33,7 +52,7 @@
   color-scheme: light dark;
 
   --font-ui: -apple-system, BlinkMacSystemFont, 'SF Pro Text', 'Inter', system-ui, 'Segoe UI', Roboto, sans-serif;
-  --font-display: -apple-system, BlinkMacSystemFont, 'SF Pro Display', 'Inter', system-ui, 'Segoe UI', Roboto, sans-serif;
+  --font-display: 'Archivo', -apple-system, BlinkMacSystemFont, 'SF Pro Display', 'Inter', system-ui, 'Segoe UI', Roboto, sans-serif;
 
   --s1: 4px;
   --s2: 8px;
@@ -254,8 +273,18 @@ a:hover {
   color: var(--ink);
 }
 
+.wordmark-word {
+  display: block;
+  height: 22px;
+  width: auto;
+}
+
 .wordmark-che {
-  color: var(--accent);
+  fill: var(--accent);
+}
+
+.wordmark-rest {
+  fill: var(--ink);
 }
 
 .mark-bubble {
@@ -2226,4 +2255,22 @@ a.btn--chip {
 
 .visit .when-links .btn {
   min-height: 44px;
+}
+
+/* Archivo trae un espacio entre palabras angosto; con la interletra apretada de los títulos
+   las palabras se pegaban. Se abre un poco el espacio solo donde se usa la tipografía de títulos. */
+h1,
+h2,
+h3,
+.who-title,
+.card-title,
+.section-title,
+.install-title,
+.family-banner strong {
+  word-spacing: 0.09em;
+}
+
+/* Sin etiquetas arriba, la tarjeta no deja un hueco. */
+.card-top:empty {
+  display: none;
 }

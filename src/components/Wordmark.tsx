@@ -1,6 +1,10 @@
+import { WORDMARK_CHE, WORDMARK_HEIGHT, WORDMARK_REST, WORDMARK_WIDTH } from '../brand/wordmark';
+
 /**
- * Logotipo provisional “Che, hagamos” (nombre sujeto a búsqueda de marca en el INPI).
+ * Logotipo “Che, hagamos” (nombre sujeto a búsqueda de marca en el INPI).
  * Globo de diálogo: el “che” es un llamado entre amigos; el acento naranja es el único color de marca.
+ * La palabra es un dibujo fijo (Archivo ExtraBold convertida a trazos): se ve igual en cualquier dispositivo.
+ * Decorativo: el link que lo contiene ya dice “Che, hagamos: ir al inicio”.
  */
 export function Wordmark() {
   return (
@@ -14,9 +18,17 @@ export function Wordmark() {
         <circle className="mark-dot" cx="16" cy="14.8" r="2.1" />
         <circle className="mark-dot" cx="21.5" cy="14.8" r="2.1" />
       </svg>
-      <span className="wordmark-text">
-        <span className="wordmark-che">che,</span> hagamos
-      </span>
+      <svg
+        className="wordmark-word"
+        viewBox={`0 0 ${WORDMARK_WIDTH} ${WORDMARK_HEIGHT}`}
+        width={Math.round((WORDMARK_WIDTH / WORDMARK_HEIGHT) * 24)}
+        height="24"
+        aria-hidden="true"
+        focusable="false"
+      >
+        <path className="wordmark-che" d={WORDMARK_CHE} />
+        <path className="wordmark-rest" d={WORDMARK_REST} />
+      </svg>
     </span>
   );
 }

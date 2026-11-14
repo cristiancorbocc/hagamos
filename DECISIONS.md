@@ -225,3 +225,12 @@ Verificación: lint, typecheck, 310/310 tests, build con 20 páginas pre-renderi
 - **Seguridad:** el dueño compartió la contraseña de esa cuenta por chat. No se usó ni se guardó; se le recomendó cambiarla y activar la verificación en dos pasos. El agente no inicia sesión en cuentas.
 - **Público (definido por el dueño, 2026-11-14):** de 18 a 65 años, residentes y turistas. Manual de marca actualizado a v1.1 con reglas de voz para ese rango y una propuesta 6 (página "De visita en Buenos Aires" y, después, inglés y portugués). La carpeta de Drive quedó compartida con chehagamos@gmail.com como editor.
 - **Página “De visita en Buenos Aires” (`/de-visita`):** para turistas, en español. Accesos a hoy, finde, gratis y fecha; cuatro destacados; zonas con barrios, cantidad de actividades y lo que más hay (calculado de la agenda); cómo moverse; planes sin gastar; glosario porteño y preguntas frecuentes con FAQPage. Lo que cambia seguido (tarifas, medios de pago) se deriva al sitio oficial en lugar de afirmarlo. Inglés y portugués quedan como propuesta.
+
+## Iteración 15: logo fijo y tipografía Archivo (2026-11-14)
+
+- **Aprobado por el dueño.** Propuestas 1 y 2 del manual de marca, ahora v1.2.
+- **Archivo ExtraBold** (Héctor Gatti / Omnibus-Type, Buenos Aires; SIL OFL 1.1, licencia en `src/assets/fonts/OFL.txt`) para títulos. Un archivo woff2 de 14 kB servido desde el sitio, con `font-display: swap` y precarga. El texto sigue con la fuente del sistema. Sin Google Fonts.
+- **Logo como vector fijo:** `src/brand/wordmark.ts` se genera con `node scripts/build-wordmark.mjs` (si cambia el nombre, se regenera). Lo usan el sitio, `og.png`, las placas de redes y `brand/assets`.
+- **Bug encontrado al revisar en pantalla:** la librería que convierte letras a trazos devolvía `NaN` en un número y el logo se leía "che, l". Los trazos ahora se escriben con código propio y hay un test que lo impide.
+- **Costo medido:** fuente 14,1 kB; cada página pesa unos 4 kB más (comprimida) por llevar el dibujo del logo. Sigue dentro del presupuesto (`npm run size`, que ahora también limita la fuente a 20 kB).
+- **Dependencias de desarrollo nuevas:** `@fontsource/archivo` (origen del archivo de fuente) y `opentype.js` (letras a trazos). No viajan al navegador.

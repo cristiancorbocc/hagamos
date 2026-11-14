@@ -14,8 +14,19 @@ function SlideCanvas({ slide, name, label }: { slide: Slide; name: string; label
     const canvas = ref.current;
     const ctx = canvas?.getContext('2d');
     if (!canvas || !ctx) return; // sin canvas (tests, navegadores muy viejos): solo queda el texto
-    drawSlide(ctx, slide);
-    setUrl(canvas.toDataURL('image/png'));
+    let cancelled = false;
+    const paint = () => {
+      if (cancelled) return;
+      drawSlide(ctx, slide);
+      setUrl(canvas.toDataURL('image/png'));
+    };
+    // Se dibuja cuando la tipografía de marca ya cargó; si no se puede saber, se dibuja igual.
+    const fonts = typeof document !== 'undefined' ? document.fonts : undefined;
+    if (fonts?.load) void fonts.load('800 100px Archivo').then(paint, paint);
+    else paint();
+    return () => {
+      cancelled = true;
+    };
   }, [slide]);
   return (
     <figure className="social-slide">

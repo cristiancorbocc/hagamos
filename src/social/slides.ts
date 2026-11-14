@@ -3,6 +3,7 @@
 import { displayTitle, formatDates } from '../events/agenda';
 import { CATEGORY_INFO } from '../events/categories';
 import type { AgendaEvent, Category } from '../events/importer';
+import { WORDMARK_CHE, WORDMARK_HEIGHT, WORDMARK_REST } from '../brand/wordmark';
 import { SITE_HOST } from './weekendPicks';
 
 export const SLIDE_W = 1080;
@@ -49,8 +50,11 @@ export function wrapLines(measure: (s: string) => number, text: string, maxWidth
   return kept;
 }
 
+/** Títulos (peso 800 o más) en la tipografía de marca; el resto, con la del sistema. */
+const fontFor = (weight: number, size: number) => `${weight} ${size}px ${weight >= 800 ? `Archivo, ${FONT}` : FONT}`;
+
 function text(ctx: CanvasRenderingContext2D, s: string, x: number, y: number, size: number, weight: number, color: string) {
-  ctx.font = `${weight} ${size}px ${FONT}`;
+  ctx.font = fontFor(weight, size);
   ctx.fillStyle = color;
   ctx.fillText(s, x, y);
 }
@@ -67,7 +71,7 @@ function block(
   maxLines: number,
   lineHeight = 1.08,
 ): number {
-  ctx.font = `${weight} ${size}px ${FONT}`;
+  ctx.font = fontFor(weight, size);
   const lines = wrapLines((t) => ctx.measureText(t).width, s, maxWidth, maxLines);
   lines.forEach((line, i) => text(ctx, line, x, y + i * size * lineHeight, size, weight, color));
   return y + lines.length * size * lineHeight;
@@ -90,7 +94,15 @@ function bubble(ctx: CanvasRenderingContext2D, x: number, y: number, scale: numb
 
 function brandRow(ctx: CanvasRenderingContext2D, y: number, ink: string, fill: string) {
   bubble(ctx, 80, y - 52, 2.2, ink, fill);
-  text(ctx, 'che, hagamos', 166, y, 44, 800, ink);
+  // La palabra del logo es el mismo dibujo fijo que usa el sitio.
+  const scale = 52 / WORDMARK_HEIGHT;
+  ctx.save();
+  ctx.translate(166, y - 40);
+  ctx.scale(scale, scale);
+  ctx.fillStyle = ink;
+  ctx.fill(new Path2D(WORDMARK_CHE));
+  ctx.fill(new Path2D(WORDMARK_REST));
+  ctx.restore();
 }
 
 export function drawSlide(ctx: CanvasRenderingContext2D, slide: Slide) {
@@ -133,7 +145,7 @@ export function drawSlide(ctx: CanvasRenderingContext2D, slide: Slide) {
 
   // Categoría en una píldora.
   const category = (CATEGORY_INFO[e.category as Category] ?? CATEGORY_INFO.Otros).label.toUpperCase();
-  ctx.font = `800 36px ${FONT}`;
+  ctx.font = fontFor(800, 36);
   const pillW = ctx.measureText(category).width + 56;
   ctx.fillStyle = BRAND;
   ctx.beginPath();

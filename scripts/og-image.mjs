@@ -5,6 +5,7 @@ import { writeFileSync } from 'node:fs';
 import { dirname, join } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { Resvg } from '@resvg/resvg-js';
+import { textPath } from './lib/archivo.mjs';
 
 const root = join(dirname(fileURLToPath(import.meta.url)), '..');
 const FONT = "'SF Pro Display', 'Segoe UI', 'Helvetica Neue', Arial, sans-serif";
@@ -17,9 +18,9 @@ const svg = `<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="630" v
     <path fill="#121212" d="M16 3C8.8 3 3 8.2 3 14.6c0 3.6 1.8 6.8 4.7 8.9L6.5 29l6.1-3.3c1.1.3 2.2.4 3.4.4 7.2 0 13-5.2 13-11.5S23.2 3 16 3z"/>
     <circle fill="#FF4A1C" cx="10.5" cy="14.8" r="2.1"/><circle fill="#FF4A1C" cx="16" cy="14.8" r="2.1"/><circle fill="#FF4A1C" cx="21.5" cy="14.8" r="2.1"/>
   </g>
-  <text x="180" y="152" font-family="${FONT}" font-size="54" font-weight="800" fill="#121212" letter-spacing="-1">che, hagamos</text>
-  <text x="80" y="330" font-family="${FONT}" font-size="104" font-weight="900" fill="#121212" letter-spacing="-4">Che, ¿qué</text>
-  <text x="80" y="440" font-family="${FONT}" font-size="104" font-weight="900" fill="#121212" letter-spacing="-4">hacemos hoy?</text>
+  <path fill="#121212" d="${textPath('che, hagamos', 180, 152, 58, -0.02).d}"/>
+  <path fill="#121212" d="${textPath('Che, ¿qué', 80, 330, 112, -0.03).d}"/>
+  <path fill="#121212" d="${textPath('hacemos hoy?', 80, 446, 112, -0.03).d}"/>
   <text x="84" y="536" font-family="${FONT}" font-size="38" font-weight="600" fill="#121212">Planes y agenda en Buenos Aires · sin registrarte</text>
 </svg>`;
 
