@@ -2274,3 +2274,14 @@ h3,
 .card-top:empty {
   display: none;
 }
+
+/* En escritorio, con cuatro opciones en fila, “Con amigos” entra en un renglón. */
+@media (min-width: 768px) {
+  .who-option {
+    padding-inline: var(--s4);
+  }
+
+  .who-title {
+    white-space: nowrap;
+  }
+}
