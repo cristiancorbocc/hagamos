@@ -974,10 +974,10 @@
     "accessibilityNotes": [
       "El recorrido puede ser tan corto como quieran; también sirve hacerlo desde un mismo lugar con buena vista a la calle."
     ],
-    "editorialStatus": "draft",
-    "published": false,
+    "editorialStatus": "approved",
+    "published": true,
     "createdAt": "2026-11-23T00:00:00Z",
-    "updatedAt": "2026-11-23T00:00:00Z"
+    "updatedAt": "2026-11-30T23:00:00Z"
   },
   {
     "id": "carta-026",
@@ -1025,10 +1025,10 @@
     "accessibilityNotes": [
       "Pueden elegir solo entre opciones con veredas cómodas o rampas; el juego funciona igual."
     ],
-    "editorialStatus": "draft",
-    "published": false,
+    "editorialStatus": "approved",
+    "published": true,
     "createdAt": "2026-11-23T00:00:00Z",
-    "updatedAt": "2026-11-23T00:00:00Z"
+    "updatedAt": "2026-11-30T23:00:00Z"
   },
   {
     "id": "carta-027",
@@ -1078,10 +1078,10 @@
     "accessibilityNotes": [
       "Busquen un lugar con bancos o lleven sillas plegables; no hace falta caminar."
     ],
-    "editorialStatus": "draft",
-    "published": false,
+    "editorialStatus": "approved",
+    "published": true,
     "createdAt": "2026-11-23T00:00:00Z",
-    "updatedAt": "2026-11-23T00:00:00Z"
+    "updatedAt": "2026-11-30T23:00:00Z"
   },
   {
     "id": "carta-028",
@@ -1133,10 +1133,10 @@
     "accessibilityNotes": [
       "Se puede hacer sentado; quien prefiera no usar las manos puede diseñar, nombrar calles o narrar la visita."
     ],
-    "editorialStatus": "draft",
-    "published": false,
+    "editorialStatus": "approved",
+    "published": true,
     "createdAt": "2026-11-23T00:00:00Z",
-    "updatedAt": "2026-11-23T00:00:00Z"
+    "updatedAt": "2026-11-30T23:00:00Z"
   },
   {
     "id": "carta-029",
@@ -1187,10 +1187,10 @@
     "accessibilityNotes": [
       "Hay roles para quien prefiera no hablar: música, efectos de sonido o producción."
     ],
-    "editorialStatus": "draft",
-    "published": false,
+    "editorialStatus": "approved",
+    "published": true,
     "createdAt": "2026-11-23T00:00:00Z",
-    "updatedAt": "2026-11-23T00:00:00Z"
+    "updatedAt": "2026-11-30T23:00:00Z"
   },
   {
     "id": "carta-030",
@@ -1240,9 +1240,9 @@
     "accessibilityNotes": [
       "Cada taller se puede adaptar: quien enseña ofrece una versión más simple o sentada."
     ],
-    "editorialStatus": "draft",
-    "published": false,
+    "editorialStatus": "approved",
+    "published": true,
     "createdAt": "2026-11-23T00:00:00Z",
-    "updatedAt": "2026-11-23T00:00:00Z"
+    "updatedAt": "2026-11-30T23:00:00Z"
   }
 ]

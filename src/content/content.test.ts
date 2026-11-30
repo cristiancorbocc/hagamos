@@ -25,10 +25,11 @@ describe('catálogo', () => {
     for (const id of ["carta-001", "carta-004", "carta-005"]) expect(ALL_MISSIONS.find((m) => m.id === id)).toBeUndefined();
   });
 
-  it("los 21 planes revisados siguen aprobados; los nuevos esperan revisión (published solo con approved)", () => {
+  it("los 27 planes revisados están aprobados; los nuevos esperan revisión (published solo con approved)", () => {
     const curated = ALL_MISSIONS.filter((m) => !m.id.startsWith("familia-"));
     const approved = curated.filter((m) => m.editorialStatus === "approved");
-    expect(approved).toHaveLength(21);
+    // 21 revisados el 2026-11-11 + 6 de la mejora semanal, aprobados por el dueño el 2026-11-30.
+    expect(approved).toHaveLength(27);
     for (const m of approved) expect(m.published).toBe(true);
     for (const m of curated.filter((x) => x.editorialStatus !== "approved")) {
       expect(m.editorialStatus).toBe("draft");
