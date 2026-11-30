@@ -50,6 +50,9 @@ export default defineConfig(({ command, mode }) => {
       setupFiles: ['./src/test/setup.ts'],
       include: ['src/**/*.test.{ts,tsx}'],
       restoreMocks: true,
+      // En una PC lenta algunos recorridos completos pasan los 5 s por defecto: se cortaban sin estar rotos.
+      testTimeout: 30_000,
+      hookTimeout: 30_000,
     },
   };
 });

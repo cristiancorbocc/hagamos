@@ -252,3 +252,9 @@ Verificación: lint, typecheck, 310/310 tests, build con 20 páginas pre-renderi
 - **De visita:** tres destacados en una fila y zonas de a dos, sin tarjetas huérfanas.
 - **Agenda de los lunes:** el 16 y el 30 de noviembre la corrida de las 9:00 dejó la agenda con 70 y 26 actividades. Causa: a esa hora Turismo BA todavía muestra la semana que terminó el domingo, así que no entra nada nuevo y lo anterior vence. Se suma una segunda corrida los lunes a las 18:00. Se reimportó a mano el 30/11: 125 actividades.
 - **Herramienta de revisión:** las capturas se sacan con Chrome sin ventana (el panel del navegador de la app no dibuja cuando la ventana está oculta).
+
+## Iteración 18: la mejora semanal quedó trabada (2026-11-30)
+
+- **Qué pasó:** la tarea programada de los martes arrancó una sola vez (el 23/11, al abrir la app) y nunca terminó. Encontró el mismo problema de la agenda de los lunes, lo arregló en una copia aparte y se quedó una semana repitiendo `npm run check`, porque algunos tests se cortaban a los 5 s en esta PC. Mientras una corrida figura "en curso", la siguiente no arranca: por eso no hubo mejora el 1/12.
+- **Arreglo:** límite de los tests subido a 30 s (`vite.config.ts`). Instrucciones de la tarea reescritas: tiene que terminar en el día, corre el control como máximo dos veces y, si falla, descarta y avisa; trabaja en main sin copias aparte; antes de publicar vuelve a bajar los cambios y descarta lo que ya esté hecho; controla que la agenda tenga al menos 60 actividades.
+- **Pendiente del dueño:** detener la corrida trabada (el agente no tiene permiso para frenar una sesión que no inició).
