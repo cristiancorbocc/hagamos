@@ -8,6 +8,7 @@ import { landingFromPath } from './events/landings';
 import { ageFromSlug } from './family/family';
 import { FamilyPage } from './pages/FamilyPage';
 import { VisitPage } from './pages/VisitPage';
+import { PlacesPage } from './pages/PlacesPage';
 import { HomePage } from './pages/HomePage';
 import { HowItWorksPage } from './pages/HowItWorksPage';
 import { IdeaDetailPage } from './pages/IdeaDetailPage';
@@ -62,6 +63,8 @@ function Routes() {
       const landing = landingFromPath(route.path);
       return landing ? <AgendaPage key={landing.path} landing={landing} /> : <NotFoundPage />;
     }
+    case 'places':
+      return <PlacesPage />;
     case 'visit':
       return <VisitPage />;
     case 'social':

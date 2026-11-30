@@ -62,7 +62,10 @@ export function VisitPage({ events = AGENDA_EVENTS, now }: { events?: readonly A
           <h2 id="visit-zones" className="section-title">
             La ciudad por zonas
           </h2>
-          <p>Buenos Aires se ordena por barrios. Los agrupamos en zonas para que elijas cerca de donde parás.</p>
+          <p>
+            Buenos Aires se ordena por barrios. Los agrupamos en zonas para que elijas cerca de donde parás. ¿Buscás qué conocer?{' '}
+            <Link to="/lugares">Lugares para ir, barrio por barrio</Link>.
+          </p>
           <ul className="city-list city-list--pairs">
             {zones.map((z) => (
               <li key={z.zone}>

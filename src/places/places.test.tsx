@@ -1,0 +1,131 @@
+import { render, screen, within } from '@testing-library/react';
+import userEvent from '@testing-library/user-event';
+import { afterEach, describe, expect, it } from 'vitest';
+import type { AgendaEvent } from '../events/importer';
+import { barrioOf, barrioSlug, zoneOfBarrio } from '../events/zones';
+import { AgendaPage } from '../pages/AgendaPage';
+import { PlacesPage } from '../pages/PlacesPage';
+import { RouterProvider, matchRoute } from '../router';
+import { seoPages } from '../seo/meta';
+import { PLACES, PLACE_ZONES, placeMapUrl, placesIn } from './places';
+
+const ev = (id: string, barrio: string, venue = 'Sala'): AgendaEvent => ({
+  id,
+  title: id,
+  description: '',
+  category: 'Teatro',
+  venue,
+  address: '',
+  barrio,
+  lat: null,
+  lng: null,
+  free: null,
+  start: '2026-11-12',
+  end: '2026-11-12',
+  schedule: 'Jueves 12, 20 h.',
+  sourceUrl: 'https://x',
+  sourceName: 'X',
+  sourceLicense: 'L',
+  fetchedAt: '2026-11-12',
+});
+
+afterEach(() => window.history.replaceState({}, '', '/'));
+
+describe('lugares recomendados: datos', () => {
+  it('hay lugares en todas las zonas, incluidas las que casi no tienen agenda', () => {
+    for (const z of PLACE_ZONES) expect(placesIn({ zone: z }).length).toBeGreaterThanOrEqual(4);
+    expect(PLACES.length).toBeGreaterThanOrEqual(40);
+  });
+
+  it('ids únicos, barrios de la ciudad bien ubicados y sin horarios ni precios en el texto', () => {
+    expect(new Set(PLACES.map((p) => p.id)).size).toBe(PLACES.length);
+    for (const p of PLACES) {
+      if (p.zone !== 'Escapadas') expect(zoneOfBarrio(p.barrio)).toBe(p.zone);
+      expect(p.why).not.toMatch(/\$|\d{1,2}(:\d{2})?\s*(h|hs|horas)\b|pesos/i);
+      expect(placeMapUrl(p)).toMatch(/^https:\/\/www\.google\.com\/maps\/search\/\?api=1&query=/);
+    }
+  });
+
+  it('“gratis” solo en espacios públicos abiertos', () => {
+    for (const p of PLACES.filter((x) => x.free)) expect(['Parque', 'Paseo', 'Feria y mercado']).toContain(p.kind);
+  });
+
+  it('busca por barrio sin importar tildes', () => {
+    expect(placesIn({ barrio: 'san telmo' }).map((p) => p.id)).toEqual(expect.arrayContaining(['feria-san-telmo', 'mercado-san-telmo']));
+    expect(placesIn({ barrio: 'Barracas' })[0]?.id).toBe('pasaje-lanin');
+  });
+});
+
+describe('barrios en la agenda', () => {
+  it('barrio legible de cada actividad; “CABA” no cuenta como barrio', () => {
+    expect(barrioOf({ barrio: 'San Telmo', venue: '' })).toBe('San Telmo');
+    expect(barrioOf({ barrio: '', venue: 'Usina del Arte' })).toBe('La Boca');
+    expect(barrioOf({ barrio: 'CABA', venue: 'Sala' })).toBe('');
+    expect(barrioSlug('San Nicolás')).toBe('san-nicolas');
+  });
+
+  const EVENTS = [ev('a', 'San Nicolás'), ev('b', 'San Nicolás'), ev('c', 'Balvanera'), ev('d', 'San Telmo')];
+  const renderAgenda = (url = '/agenda') => {
+    window.history.replaceState({}, '', url);
+    return render(
+      <RouterProvider>
+        <AgendaPage events={EVENTS} now={new Date('2026-11-12T15:00:00Z')} />
+      </RouterProvider>,
+    );
+  };
+
+  it('el selector agrupa por zona y deja elegir un barrio', async () => {
+    const user = userEvent.setup();
+    renderAgenda();
+    const where = screen.getByRole('combobox', { name: 'Zona' });
+    const centro = within(where).getByRole('group', { name: 'Zona Centro' });
+    expect(within(centro).getAllByRole('option').map((o) => o.textContent)).toEqual(['Centro · 3', 'San Nicolás · 2', 'Balvanera · 1']);
+    // Una zona con un solo barrio no repite el barrio.
+    expect(within(within(where).getByRole('group', { name: 'Zona Sur' })).getAllByRole('option').map((o) => o.textContent)).toEqual(['Sur · 1']);
+    await user.selectOptions(where, 'b:Balvanera');
+    expect(screen.getAllByRole('article', { name: /^[abcd]$/ })).toHaveLength(1);
+    expect(window.location.search).toContain('barrio=balvanera');
+  });
+
+  it('abre en el barrio del link y recomienda lugares de ahí', () => {
+    renderAgenda('/agenda?cuando=todo&barrio=san-nicolas');
+    expect(screen.getByRole('combobox', { name: 'Zona' })).toHaveValue('b:San Nicolás');
+    expect(screen.getAllByRole('article', { name: /^[abcd]$/ })).toHaveLength(2);
+    const nearby = screen.getByRole('region', { name: 'Lugares para ir en San Nicolás' });
+    expect(within(nearby).getAllByRole('article')).toHaveLength(3);
+    expect(within(nearby).getByRole('heading', { name: 'Teatro Colón' })).toBeInTheDocument();
+  });
+
+  it('sin zona elegida no muestra lugares en la agenda', () => {
+    renderAgenda('/agenda?cuando=todo');
+    expect(screen.queryByRole('region', { name: /Lugares para ir/ })).not.toBeInTheDocument();
+  });
+});
+
+describe('página de lugares', () => {
+  it('ruta, filtro por zona en la dirección y cómo llegar', async () => {
+    expect(matchRoute('/lugares')).toEqual({ name: 'places' });
+    const user = userEvent.setup();
+    window.history.replaceState({}, '', '/lugares');
+    render(
+      <RouterProvider>
+        <PlacesPage />
+      </RouterProvider>,
+    );
+    expect(screen.getByRole('heading', { level: 1 })).toHaveTextContent('Lugares para ir en Buenos Aires');
+    expect(screen.getAllByRole('article')).toHaveLength(PLACES.length);
+    await user.click(screen.getByRole('button', { name: 'Zona Oeste' }));
+    expect(screen.getAllByRole('article')).toHaveLength(placesIn({ zone: 'Oeste' }).length);
+    expect(window.location.search).toBe('?zona=oeste');
+    const card = screen.getByRole('article', { name: 'Feria de Mataderos' });
+    expect(within(card).getByRole('link', { name: /Cómo llegar/ })).toHaveAttribute('target', '_blank');
+  });
+
+  it('SEO: página propia con lista de atracciones y migas', () => {
+    const page = seoPages([], [])!.find((p) => p.path === '/lugares')!;
+    expect(page.file).toBe('lugares.html');
+    expect(page.description.length).toBeLessThanOrEqual(160);
+    expect(page.jsonLd.map((ld) => ld['@type'])).toEqual(['ItemList', 'BreadcrumbList']);
+    expect(page.jsonLd[0]!.numberOfItems).toBe(PLACES.length);
+  });
+});

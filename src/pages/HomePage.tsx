@@ -126,6 +126,10 @@ export function HomePage() {
           <strong>¿Estás de visita en Baires?</strong>
           <span>Qué hay hoy, por zona y cómo llegar, para quien no conoce la ciudad.</span>
         </Link>
+        <Link to="/lugares" className="family-banner visit-banner">
+          <strong>Lugares para ir</strong>
+          <span>Museos, parques, ferias y paseos barrio por barrio, y escapadas cerca.</span>
+        </Link>
       </div>
 
       <section className="home-how" aria-labelledby="how-title">

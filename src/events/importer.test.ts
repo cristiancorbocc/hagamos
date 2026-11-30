@@ -245,3 +245,14 @@ describe('sin duplicados', () => {
     expect(out).toHaveLength(2);
   });
 });
+
+describe('entidades HTML de las fuentes', () => {
+  it('se convierten en texto común', async () => {
+    const { decodeEntities } = await import('./importer');
+    const { displayTitle } = await import('./agenda');
+    expect(decodeEntities('Exposición &#34;Bosques Umbral&#34;')).toBe('Exposición "Bosques Umbral"');
+    expect(decodeEntities('Rock &amp; tango &#x2013; en vivo')).toBe('Rock & tango – en vivo');
+    expect(decodeEntities('&nada;')).toBe('&nada;');
+    expect(displayTitle('Exposición &#34;Luis Camnitzer&#34;')).toBe('Exposición "Luis Camnitzer"');
+  });
+});

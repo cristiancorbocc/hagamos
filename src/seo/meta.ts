@@ -16,6 +16,7 @@ import { startDateTime } from '../events/times';
 import { filterEvents } from '../events/agenda';
 import { zoneOf } from '../events/zones';
 import { VISIT_FAQ, VISIT_PATH } from '../visit/visit';
+import { PLACES, PLACES_PATH, placeMapUrl } from '../places/places';
 import { FAQ } from './faq';
 
 export type JsonLd = Record<string, unknown>;
@@ -59,6 +60,28 @@ export function faqLd(entries: ReadonlyArray<{ question: string; answer: string 
       '@type': 'Question',
       name: f.question,
       acceptedAnswer: { '@type': 'Answer', text: f.answer },
+    })),
+  };
+}
+
+/** Lugares recomendados como lista de atracciones turísticas (sin horarios ni precios). */
+export function placesLd(): JsonLd {
+  return {
+    '@context': 'https://schema.org',
+    '@type': 'ItemList',
+    name: 'Lugares para ir en Buenos Aires',
+    numberOfItems: PLACES.length,
+    itemListElement: PLACES.map((p, i) => ({
+      '@type': 'ListItem',
+      position: i + 1,
+      item: {
+        '@type': 'TouristAttraction',
+        name: p.name,
+        description: p.why,
+        hasMap: placeMapUrl(p),
+        address: { '@type': 'PostalAddress', addressLocality: p.zone === 'Escapadas' ? p.barrio : `${p.barrio}, Ciudad Autónoma de Buenos Aires`, addressCountry: p.barrio === 'Colonia' ? 'UY' : 'AR' },
+        ...(p.free ? { isAccessibleForFree: true } : {}),
+      },
     })),
   };
 }
@@ -267,6 +290,17 @@ export function seoPages(
           },
         ]
       : []),
+    {
+      path: PLACES_PATH,
+      file: 'lugares.html',
+      title: `Lugares para ir en Buenos Aires, barrio por barrio · ${SITE_NAME}`,
+      description: clip(
+        `${PLACES.length} lugares para conocer en Buenos Aires: museos, parques, ferias y paseos por zona, y escapadas cerca de la ciudad. Con cómo llegar.`,
+      ),
+      type: 'website' as const,
+      jsonLd: [placesLd(), crumbsLd([['Lugares', PLACES_PATH]])],
+      listed: true,
+    },
     ...familyPages(missions),
     ...landingPages(events, today),
     ...presentCategories(events).map<PageMeta>((c) => {
@@ -438,6 +472,7 @@ export function llmsTxt(missions: readonly Mission[], events: readonly AgendaEve
     ...(events.length > 0
       ? [`- [De visita en Buenos Aires](${absoluteUrl(VISIT_PATH)}): guía rápida para turistas, con qué hay hoy, actividades por zona, cómo moverse y un glosario porteño.`]
       : []),
+    `- [Lugares para ir en Buenos Aires](${absoluteUrl(PLACES_PATH)}): ${PLACES.length} museos, parques, ferias y paseos por zona, más escapadas cerca, con cómo llegar.`,
     `- [Cómo funciona y preguntas frecuentes](${absoluteUrl('/como-funciona')})`,
     '',
     ...(events.length > 0

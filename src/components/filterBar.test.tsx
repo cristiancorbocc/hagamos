@@ -58,13 +58,13 @@ describe('barra de filtros de la agenda', () => {
     expect(screen.queryByRole('button', { name: 'Limpiar filtros' })).not.toBeInTheDocument();
     await user.click(screen.getByRole('switch', { name: 'Solo gratis' }));
     expect(screen.getByRole('switch', { name: 'Solo gratis' })).toBeChecked();
-    expect(screen.getAllByRole('article')).toHaveLength(1);
+    expect(screen.getAllByRole('article').filter((a) => a.classList.contains('event-card'))).toHaveLength(1);
     // Con “gratis” puesto, las zonas sin nada gratis no se pueden elegir.
     expect(within(screen.getByRole('combobox', { name: 'Zona' })).getByRole('option', { name: 'Centro · 0' })).toBeDisabled();
     await user.click(screen.getByRole('button', { name: 'Limpiar filtros' }));
-    expect(screen.getAllByRole('article')).toHaveLength(3);
+    expect(screen.getAllByRole('article').filter((a) => a.classList.contains('event-card'))).toHaveLength(3);
     await user.selectOptions(screen.getByRole('combobox', { name: 'Zona' }), 'Sur');
-    expect(screen.getAllByRole('article')).toHaveLength(1);
+    expect(screen.getAllByRole('article').filter((a) => a.classList.contains('event-card'))).toHaveLength(1);
     expect(screen.getByRole('status')).toHaveTextContent('1 actividad');
   });
 

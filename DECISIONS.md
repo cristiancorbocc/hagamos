@@ -267,3 +267,13 @@ Verificación: lint, typecheck, 310/310 tests, build con 20 páginas pre-renderi
 - **Tests:** uno exige tres planes en esas combinaciones; el de "21 planes aprobados" acepta borradores, siempre sin publicar; y `src/events/schedule.test.ts` protege la corrida extra de los lunes (iteración 17).
 - **Agenda de los lunes:** esta corrida había llegado al mismo arreglo, pero la sesión de la iteración 17 lo publicó antes; se descartó el duplicado.
 - **Revisión del dueño (2026-11-30):** aprobó los seis planes (carta-025 a carta-030) sin cambios. Con eso no queda ningún borrador y desaparece la franja de beta.
+
+## Iteración 19: barrios y lugares recomendados (2026-11-30)
+
+- **Pedido del dueño:** "hay pocas opciones de ciudades; recomendá más lugares". El selector de la agenda tenía 5 zonas y Norte y Oeste solían quedar en 0.
+- **Barrios:** el selector agrupa por zona (`<optgroup>`) y lista cada barrio con actividades y su cantidad (hoy 17 barrios). Se elige una zona entera o un barrio; queda en la dirección (`?barrio=san-telmo`). "CABA" ya no cuenta como barrio.
+- **Lugares (`/lugares`):** guía de 48 lugares sin fecha (museos, parques, ferias, paseos, cafés notables, miradores) en las cinco zonas, más "Escapadas cerca" (Tigre, San Isidro, La Plata, Colonia). Cada uno con qué es, barrio, "Cómo llegar" (Google Maps) y etiquetas "Gratis" (solo espacios públicos abiertos) y "Con chicos". **Sin horarios ni precios**, porque cambian. Escrita por Claude con conocimiento general: conviene que alguien de la ciudad la mire; si un lugar cierra, se saca de `src/places/places.ts`.
+- **En la agenda:** al elegir zona o barrio aparecen hasta tres lugares de ahí ("Lugares para ir en San Telmo"), también cuando no hay actividades.
+- **SEO:** `/lugares` pre-renderizada con ItemList de TouristAttraction y migas; en `llms.txt`. Accesos desde la portada (tercer cartel), De visita y el pie.
+- **Bug:** títulos de Turismo BA con entidades HTML (`&#34;`). El importador las decodifica y los datos guardados se corrigieron.
+- **Peso:** el JS inicial quedó en 146,3 kB de 150. La próxima función grande tiene que venir con carga diferida o con algo que se saque.

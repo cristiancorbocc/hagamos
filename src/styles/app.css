@@ -2893,3 +2893,22 @@ h3,
     grid-template-columns: repeat(4, minmax(0, 1fr));
   }
 }
+
+/* ---------- Lugares ---------- */
+
+.place-why {
+  margin: 0;
+}
+
+.section-hint {
+  margin: 0 0 var(--s2);
+  color: var(--ink-muted);
+  font-size: 0.9375rem;
+}
+
+/* Portada: tres accesos en escritorio. */
+@media (min-width: 1024px) {
+  .home-tiles {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+}

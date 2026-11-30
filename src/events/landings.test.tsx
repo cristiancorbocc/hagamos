@@ -64,20 +64,20 @@ describe('páginas temáticas de la agenda', () => {
     const user = userEvent.setup();
     renderAt('/agenda/gratis', { landing: landingFromPath('/agenda/gratis')! });
     expect(screen.getByRole('heading', { level: 1 })).toHaveTextContent('Qué hacer gratis en Buenos Aires');
-    expect(screen.getAllByRole('article')).toHaveLength(1);
+    expect(screen.getAllByRole('article').filter((a) => a.classList.contains('event-card'))).toHaveLength(1);
     expect(screen.getByRole('switch', { name: 'Solo gratis' })).toBeChecked();
     await user.click(screen.getByRole('switch', { name: 'Solo gratis' }));
-    expect(screen.getAllByRole('article')).toHaveLength(4);
+    expect(screen.getAllByRole('article').filter((a) => a.classList.contains('event-card'))).toHaveLength(4);
   });
 
   it('/agenda/zona/sur muestra solo esa zona y /agenda/hoy solo lo de hoy', () => {
     const { unmount } = renderAt('/agenda/zona/sur', { landing: landingFromPath('/agenda/zona/sur')! });
-    expect(screen.getAllByRole('article')).toHaveLength(1);
+    expect(screen.getAllByRole('article').filter((a) => a.classList.contains('event-card'))).toHaveLength(1);
     expect(screen.getByRole('heading', { name: 'Recital gratis' })).toBeInTheDocument();
     unmount();
     renderAt('/agenda/hoy', { landing: landingFromPath('/agenda/hoy')! });
     expect(screen.getByRole('heading', { level: 1 })).toHaveTextContent('Qué hacer hoy en Buenos Aires');
-    expect(screen.getAllByRole('article')).toHaveLength(2);
+    expect(screen.getAllByRole('article').filter((a) => a.classList.contains('event-card'))).toHaveLength(2);
   });
 
   it('SEO: cada página temática se pre-renderiza con sus eventos, migas y descripción corta', () => {
@@ -115,22 +115,22 @@ describe('búsqueda y tarjetas', () => {
   it('buscar mira los 90 días, lo anuncia y queda en la dirección', async () => {
     const user = userEvent.setup();
     renderAt('/agenda');
-    expect(screen.getAllByRole('article')).toHaveLength(2); // arranca en Hoy
+    expect(screen.getAllByRole('article').filter((a) => a.classList.contains('event-card'))).toHaveLength(2); // arranca en Hoy
     await user.click(screen.getByRole('button', { name: 'Buscar en la agenda' }));
     await user.type(screen.getByRole('searchbox'), 'recoleta');
-    expect(screen.getAllByRole('article')).toHaveLength(1);
+    expect(screen.getAllByRole('article').filter((a) => a.classList.contains('event-card'))).toHaveLength(1);
     expect(screen.getByRole('status')).toHaveTextContent('1 actividad · próximos 90 días');
     expect(window.location.search).toContain('q=recoleta');
     await user.clear(screen.getByRole('searchbox'));
     await user.type(screen.getByRole('searchbox'), 'zzzz');
     expect(screen.getByText(/No encontramos “zzzz” en la agenda/)).toBeInTheDocument();
     await user.click(screen.getByRole('button', { name: 'Ver todo' }));
-    expect(screen.getAllByRole('article')).toHaveLength(4);
+    expect(screen.getAllByRole('article').filter((a) => a.classList.contains('event-card'))).toHaveLength(4);
   });
 
   it('abre con la búsqueda y los filtros del link', () => {
     renderAt('/agenda?cuando=todo&gratis=1&zona=sur');
-    expect(screen.getAllByRole('article')).toHaveLength(1);
+    expect(screen.getAllByRole('article').filter((a) => a.classList.contains('event-card'))).toHaveLength(1);
     // Los filtros del link quedan puestos y a la vista en la barra.
     expect(screen.getByRole('switch', { name: 'Solo gratis' })).toBeChecked();
     expect(screen.getByRole('combobox', { name: 'Zona' })).toHaveValue('Sur');

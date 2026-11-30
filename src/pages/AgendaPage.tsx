@@ -26,8 +26,10 @@ import { CATEGORY_INFO, categoryPath, groupByCategory, presentCategories } from 
 import { SOURCE_LICENSE, SOURCE_NAME, SOURCE_URL, todayInBuenosAires, type AgendaEvent, type Category } from '../events/importer';
 import { ZONE_SLUG, matchesSearch, zoneFromSlug, type Landing } from '../events/landings';
 import { eventTimeLine } from '../events/times';
-import { ZONES, zoneOf, type Zone } from '../events/zones';
+import { ZONES, barrioOf, barrioSlug, zoneOf, zoneOfBarrio, type Zone } from '../events/zones';
 import { contactLink } from '../config/site';
+import { PlaceCard } from '../components/PlaceCard';
+import { PLACES_PATH, placesIn } from '../places/places';
 import { Link, useRouter } from '../router';
 
 /** Cuántas actividades se muestran por sección antes de “Ver las N”. */
@@ -97,9 +99,19 @@ export function AgendaPage({ events = AGENDA_EVENTS, now, fixedCategory, landing
     () => parseWhen(`?${urlParams()}`, today) ?? landing?.when ?? defaultFilter(scoped, today),
   );
   const [onlyFree, setOnlyFree] = useState(() => (urlParams().has('gratis') ? urlParams().get('gratis') === '1' : landing?.free === true));
-  const [zone, setZone] = useState<Zone | 'all'>(() =>
-    urlParams().get('zona') === 'todas' ? 'all' : (zoneFromSlug(urlParams().get('zona') ?? '') ?? landing?.zone ?? 'all'),
-  );
+  // Dónde: 'all' (toda la ciudad), una zona ('Centro') o un barrio ('b:San Nicolás').
+  const [zone, setZone] = useState<string>(() => {
+    const p = urlParams();
+    const barrioParam = p.get('barrio');
+    if (barrioParam) {
+      const found = events.map(barrioOf).find((b) => b && barrioSlug(b) === barrioParam);
+      if (found) return `b:${found}`;
+    }
+    return p.get('zona') === 'todas' ? 'all' : (zoneFromSlug(p.get('zona') ?? '') ?? landing?.zone ?? 'all');
+  });
+  const pickedBarrio = zone.startsWith('b:') ? zone.slice(2) : null;
+  const inWhere = (e: AgendaEvent, where: string = zone) =>
+    where === 'all' || (where.startsWith('b:') ? barrioOf(e) === where.slice(2) : zoneOf(e) === where);
   const [query, setQuery] = useState(() => urlParams().get('q') ?? '');
   const [searchOpen, setSearchOpen] = useState(() => (urlParams().get('q') ?? '') !== '');
   const searchRef = useRef<HTMLInputElement>(null);
@@ -114,10 +126,11 @@ export function AgendaPage({ events = AGENDA_EVENTS, now, fixedCategory, landing
     if (!onAgendaUrl() || (first && !window.location.search)) return;
     const params = new URLSearchParams(whenQuery(when));
     if (onlyFree !== (landing?.free === true)) params.set('gratis', onlyFree ? '1' : '0');
-    if (zone !== (landing?.zone ?? 'all')) params.set('zona', zone === 'all' ? 'todas' : ZONE_SLUG[zone]);
+    if (pickedBarrio) params.set('barrio', barrioSlug(pickedBarrio));
+    else if (zone !== (landing?.zone ?? 'all')) params.set('zona', zone === 'all' ? 'todas' : ZONE_SLUG[zone as Zone]);
     if (searching) params.set('q', query.trim());
     window.history.replaceState(window.history.state, '', `${window.location.pathname}?${params}`);
-  }, [when, onlyFree, zone, query, searching, landing]);
+  }, [when, onlyFree, zone, pickedBarrio, query, searching, landing]);
 
   // El día elegido siempre queda a la vista en la tira (que se desplaza de costado en el celular).
   const stripRef = useRef<HTMLDivElement>(null);
@@ -146,12 +159,21 @@ export function AgendaPage({ events = AGENDA_EVENTS, now, fixedCategory, landing
   const range: When = searching ? 'all' : when;
   const inRange = filterEvents(scoped, range, today).filter((e) => matchesSearch(e, query));
   const visible = sortByNext(
-    inRange.filter((e) => (!onlyFree || e.free === true) && (zone === 'all' || zoneOf(e) === zone)),
+    inRange.filter((e) => (!onlyFree || e.free === true) && inWhere(e)),
     today,
   );
   // Cuántas quedarían al tocar cada filtro (para no mandar a nadie a una lista vacía).
-  const freeCount = inRange.filter((e) => e.free === true && (zone === 'all' || zoneOf(e) === zone)).length;
-  const zoneCount = (z: Zone) => inRange.filter((e) => zoneOf(e) === z && (!onlyFree || e.free === true)).length;
+  const freeCount = inRange.filter((e) => e.free === true && inWhere(e)).length;
+  const whereCount = (where: string) => inRange.filter((e) => inWhere(e, where) && (!onlyFree || e.free === true)).length;
+  // Barrios de cada zona que tienen actividades en los próximos 90 días, de más a menos.
+  const barriosOf = (z: Zone) => {
+    const counts = new Map<string, number>();
+    for (const e of scoped) {
+      const b = barrioOf(e);
+      if (b && zoneOf(e) === z) counts.set(b, (counts.get(b) ?? 0) + 1);
+    }
+    return [...counts.entries()].sort((a, b) => b[1] - a[1] || a[0].localeCompare(b[0], 'es')).map(([b]) => b);
+  };
 
   const sourceNames = [...new Set(events.map((e) => `${e.sourceName} (${e.sourceLicense})`))];
   const updated = lastUpdated(events);
@@ -171,6 +193,17 @@ export function AgendaPage({ events = AGENDA_EVENTS, now, fixedCategory, landing
   };
 
   // Saca zona, gratis y búsqueda; el día elegido se conserva.
+  // Lugares para ir cuando quieras en la zona o el barrio elegidos (si el barrio no tiene, los de su zona).
+  const pickedZone = (pickedBarrio ? zoneOfBarrio(pickedBarrio) : zone === 'all' ? null : (zone as Zone)) ?? null;
+  const nearbyPlaces = pickedZone
+    ? (() => {
+        const inBarrio = pickedBarrio ? placesIn({ barrio: pickedBarrio }) : [];
+        const inZone = placesIn({ zone: pickedZone }).filter((p) => !inBarrio.includes(p));
+        return [...inBarrio, ...inZone].slice(0, 3);
+      })()
+    : [];
+  const whereLabel = pickedBarrio ?? (pickedZone ? pickedZone : '');
+
   const clearFilters = () => {
     setOnlyFree(false);
     setZone('all');
@@ -315,13 +348,24 @@ export function AgendaPage({ events = AGENDA_EVENTS, now, fixedCategory, landing
             {zones.length > 1 && (
               <label className={zone === 'all' ? 'select-pill' : 'select-pill select-pill--on'}>
                 <span className="visually-hidden">Zona</span>
-                <select value={zone} onChange={(ev) => setZone(ev.target.value as Zone | 'all')}>
+                <select value={zone} onChange={(ev) => setZone(ev.target.value)}>
                   <option value="all">Toda la ciudad</option>
-                  {zones.map((z) => (
-                    <option key={z} value={z} disabled={zone !== z && zoneCount(z) === 0}>
-                      {z} · {zoneCount(z)}
-                    </option>
-                  ))}
+                  {zones.map((z) => {
+                    const barrios = barriosOf(z);
+                    return (
+                      <optgroup key={z} label={`Zona ${z}`}>
+                        <option value={z} disabled={zone !== z && whereCount(z) === 0}>
+                          {z} · {whereCount(z)}
+                        </option>
+                        {barrios.length > 1 &&
+                          barrios.map((b) => (
+                            <option key={b} value={`b:${b}`} disabled={zone !== `b:${b}` && whereCount(`b:${b}`) === 0}>
+                              {b} · {whereCount(`b:${b}`)}
+                            </option>
+                          ))}
+                      </optgroup>
+                    );
+                  })}
                 </select>
               </label>
             )}
@@ -409,6 +453,26 @@ export function AgendaPage({ events = AGENDA_EVENTS, now, fixedCategory, landing
             })
           )}
         </>
+      )}
+
+      {nearbyPlaces.length > 0 && (
+        <section className="agenda-section places-nearby" aria-labelledby="places-nearby">
+          <div className="section-head">
+            <h2 id="places-nearby" className="section-title">
+              Lugares para ir en {whereLabel}
+            </h2>
+            <Link to={PLACES_PATH} className="section-link">
+              Ver todos los lugares
+            </Link>
+          </div>
+          <ul className="card-list">
+            {nearbyPlaces.map((p) => (
+              <li key={p.id}>
+                <PlaceCard place={p} />
+              </li>
+            ))}
+          </ul>
+        </section>
       )}
 
       <p className="agenda-source">

@@ -66,6 +66,7 @@ describe('páginas y metadatos', () => {
       ['/ideas', 'ideas.html'],
       ['/agenda', 'agenda.html'],
       ['/como-funciona', 'como-funciona.html'],
+      ['/lugares', 'lugares.html'],
       ['/idea/idea-x', 'idea/idea-x.html'],
       ['/guardadas', 'guardadas.html'],
       ['/redes', 'redes.html'],
@@ -83,7 +84,7 @@ describe('páginas y metadatos', () => {
   });
 
   it('head con canonical, Open Graph y escape de comillas', () => {
-    const head = headTags(pages[4]!, false);
+    const head = headTags(pages.find((p) => p.path === '/idea/idea-x')!, false);
     expect(head).toContain(`<link rel="canonical" href="${SITE_URL}/idea/idea-x" />`);
     expect(head).toContain('og:type" content="article"');
     expect(head).toContain('Idea &quot;con&quot; &lt;comillas&gt;');
@@ -121,7 +122,7 @@ describe('archivos para buscadores', () => {
   it('sitemap con todas las páginas listadas', () => {
     const xml = sitemapXml(seoPages([mission]), '2026-11-10');
     expect(xml).toContain(`<loc>${SITE_URL}/idea/idea-x</loc>`);
-    expect(xml.match(/<url>/g)).toHaveLength(5);
+    expect(xml.match(/<url>/g)).toHaveLength(6);
   });
 
   it('llms.txt enumera las ideas con enlace', () => {

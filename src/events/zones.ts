@@ -75,6 +75,19 @@ export function barrioForVenue(venue: string): string {
   return VENUE_BARRIO.find(([re]) => re.test(v))?.[1] ?? '';
 }
 
+/** Barrio de una actividad, tal como se muestra (informado por la fuente o deducido de la sala). '' si no se sabe. */
+export function barrioOf(e: { barrio: string; venue: string }): string {
+  const b = (e.barrio || barrioForVenue(e.venue)).trim();
+  // Algunas fuentes ponen “CABA” en lugar del barrio: no es un barrio.
+  return BARRIO_ZONE[normalize(b)] ? b : '';
+}
+
+/** Zona a la que pertenece un barrio (por nombre, sin importar tildes). */
+export const zoneOfBarrio = (barrio: string): Zone | null => BARRIO_ZONE[normalize(barrio)] ?? null;
+
+/** Slug de un barrio para la dirección: “San Nicolás” → “san-nicolas”. */
+export const barrioSlug = (barrio: string) => normalize(barrio).replace(/\s+/g, '-');
+
 /** Zona de una actividad: por barrio informado o, si falta, por la sala. */
 export function zoneOf(e: { barrio: string; venue: string }): Zone | null {
   const barrio = normalize(e.barrio || barrioForVenue(e.venue));

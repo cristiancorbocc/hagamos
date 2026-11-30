@@ -289,8 +289,17 @@ export function htmlToText(html: string): string {
     .replace(/\s+/g, ' ');
 }
 
+const NAMED_ENTITIES: Record<string, string> = { amp: '&', quot: '"', apos: "'", lt: '<', gt: '>', nbsp: ' ' };
+
+/** “&#34;Bosques&#34;” → “"Bosques"”: algunas fuentes mandan el texto con entidades HTML. */
+export const decodeEntities = (s: string) =>
+  s
+    .replace(/&#(\d+);/g, (_m, n: string) => String.fromCodePoint(Number(n)))
+    .replace(/&#x([0-9a-f]+);/gi, (_m, n: string) => String.fromCodePoint(parseInt(n, 16)))
+    .replace(/&([a-z]+);/gi, (m, name: string) => NAMED_ENTITIES[name.toLowerCase()] ?? m);
+
 const clean = (s: unknown, max = 400) => {
-  const text = String(s ?? '')
+  const text = decodeEntities(String(s ?? ''))
     .replace(/<[^>]+>/g, ' ')
     .replace(/\s+/g, ' ')
     .trim();

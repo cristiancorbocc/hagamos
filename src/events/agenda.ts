@@ -2,7 +2,7 @@
 
 import { SITE_URL } from '../config/site';
 import rawEvents from '../../content/events.json';
-import { addDays, fromIso, validateEvent, type AgendaEvent } from './importer';
+import { addDays, decodeEntities, fromIso, validateEvent, type AgendaEvent } from './importer';
 
 export type AgendaFilter = 'today' | 'weekend' | 'week' | 'all';
 /** Cuándo: un atajo (hoy, finde, 7 días, todo) o un día puntual elegido en el calendario (AAAA-MM-DD). */
@@ -182,7 +182,8 @@ const SMALL_WORDS = new Set(['a', 'al', 'con', 'de', 'del', 'el', 'en', 'la', 'l
  * Títulos que la fuente publica en MAYÚSCULAS → “Título Así”, conservando números romanos.
  * Solo para mostrar: el dato original no se toca. Títulos con mayúsculas y minúsculas quedan igual.
  */
-export function displayTitle(title: string): string {
+export function displayTitle(raw: string): string {
+  const title = decodeEntities(raw);
   const letters = title.replace(/[^A-Za-zÁÉÍÓÚÜÑáéíóúüñ]/g, '');
   // Siglas sueltas (“FIBA”, “BAFICI”) quedan como están.
   if (letters !== letters.toUpperCase() || (!/\s/.test(title.trim()) && letters.length <= 6)) return title;
