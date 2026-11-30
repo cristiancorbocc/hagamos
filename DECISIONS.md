@@ -258,3 +258,11 @@ Verificación: lint, typecheck, 310/310 tests, build con 20 páginas pre-renderi
 - **Qué pasó:** la tarea programada de los martes arrancó una sola vez (el 23/11, al abrir la app) y nunca terminó. Encontró el mismo problema de la agenda de los lunes, lo arregló en una copia aparte y se quedó una semana repitiendo `npm run check`, porque algunos tests se cortaban a los 5 s en esta PC. Mientras una corrida figura "en curso", la siguiente no arranca: por eso no hubo mejora el 1/12.
 - **Arreglo:** límite de los tests subido a 30 s (`vite.config.ts`). Instrucciones de la tarea reescritas: tiene que terminar en el día, corre el control como máximo dos veces y, si falla, descarta y avisa; trabaja en main sin copias aparte; antes de publicar vuelve a bajar los cambios y descarta lo que ya esté hecho; controla que la agenda tenga al menos 60 actividades.
 - **Pendiente del dueño:** detener la corrida trabada (el agente no tiene permiso para frenar una sesión que no inició).
+
+## Mejora semanal (2026-11-23, publicada el 2026-11-30)
+
+- **QA de producción (23/11):** home, /ideas, /agenda, /agenda/categoria/teatro, /como-funciona, /redes, sitemap y 12 URLs al azar del sitemap en 200 (una inexistente da 404); agenda actualizada ese día; "Dale, mostrame" y los cuatro públicos devuelven tres planes; sin errores de consola.
+- **Hallazgo:** combinaciones con menos de tres planes: salidas cortas afuera (pareja 2, amigos 1, grupo 1, en cualquier presupuesto) y planes largos sin gastar en casa (pareja 0, amigos 1, grupo 1).
+- **Mejora:** seis planes nuevos en `missions_drafts_claude.json` (carta-025 a carta-030), para pareja, amigos y grupo y sin gasto: Foto-safari de cuadra, Paseo a la suerte y Atardecer con ranking (cortos, afuera); Ciudad de cartón, Radio de living y Minitalleres de lo que sabemos (largos, en casa). Van como **borrador**: en la beta se ven con la etiqueta "Borrador" y esperan revisión del dueño. Ahora todas esas combinaciones tienen tres planes o más.
+- **Tests:** uno exige tres planes en esas combinaciones; el de "21 planes aprobados" acepta borradores, siempre sin publicar; y `src/events/schedule.test.ts` protege la corrida extra de los lunes (iteración 17).
+- **Agenda de los lunes:** esta corrida había llegado al mismo arreglo, pero la sesión de la iteración 17 lo publicó antes; se descartó el duplicado.

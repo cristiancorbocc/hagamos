@@ -25,12 +25,14 @@ describe('catálogo', () => {
     for (const id of ["carta-001", "carta-004", "carta-005"]) expect(ALL_MISSIONS.find((m) => m.id === id)).toBeUndefined();
   });
 
-  it("los 21 planes están aprobados y publicados (published solo con approved)", () => {
+  it("los 21 planes revisados siguen aprobados; los nuevos esperan revisión (published solo con approved)", () => {
     const curated = ALL_MISSIONS.filter((m) => !m.id.startsWith("familia-"));
-    expect(curated).toHaveLength(21);
-    for (const m of curated) {
-      expect(m.editorialStatus).toBe("approved");
-      expect(m.published).toBe(true);
+    const approved = curated.filter((m) => m.editorialStatus === "approved");
+    expect(approved).toHaveLength(21);
+    for (const m of approved) expect(m.published).toBe(true);
+    for (const m of curated.filter((x) => x.editorialStatus !== "approved")) {
+      expect(m.editorialStatus).toBe("draft");
+      expect(m.published).toBe(false);
     }
   });
 
@@ -93,6 +95,18 @@ describe('catálogo', () => {
   it("en modo producción (solo publicadas) hay tres planes para pareja, amigos y grupo", () => {
     for (const audience of ["couple", "friends", "group"] as const) {
       expect(recommend(ALL_MISSIONS, makePrefs({ audience })).missions).toHaveLength(3);
+    }
+  });
+
+  it('al menos tres planes para salidas cortas afuera y planes largos sin gastar en casa', () => {
+    // Huecos detectados en la mejora semanal del 2026-11-23 (había 0 a 2 planes).
+    for (const audience of ['couple', 'friends', 'group'] as const) {
+      for (const budget of ['free_required', 'low_optional_cost', 'flexible'] as const) {
+        const shortOut = makePrefs({ audience, budget, duration: 'short', setting: 'out' });
+        expect(recommend(ALL_MISSIONS, shortOut, { allowUnpublished: true }).missions).toHaveLength(3);
+      }
+      const longFreeHome = makePrefs({ audience, budget: 'free_required', duration: 'long', setting: 'home' });
+      expect(recommend(ALL_MISSIONS, longFreeHome, { allowUnpublished: true }).missions).toHaveLength(3);
     }
   });
 

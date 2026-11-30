@@ -925,5 +925,324 @@
     "published": true,
     "createdAt": "2026-11-11T00:00:00Z",
     "updatedAt": "2026-11-11T00:00:00Z"
+  },
+  {
+    "id": "carta-025",
+    "version": 1,
+    "locale": "es-AR",
+    "audience": [
+      "couple",
+      "friends",
+      "group"
+    ],
+    "title": "Foto-safari de cuadra",
+    "hook": "Salgan con el celular y una lista de seis cosas para encontrar y fotografiar cerca de casa.",
+    "steps": [
+      "Entre todos armen una lista de seis consignas: algo rojo, una sombra rara, un número escondido, una planta en un lugar inesperado, una puerta linda y un cartel con un nombre gracioso.",
+      "Pongan un tiempo de 30 minutos y salgan a caminar por calles que conozcan.",
+      "Fotografíen cada consigna; si son varios, pueden ir en parejas o equipos.",
+      "Al volver, muestren las fotos y elijan entre todos la mejor de cada consigna."
+    ],
+    "estimatedMinutes": 45,
+    "durationBand": [
+      "short"
+    ],
+    "requiredCost": false,
+    "budgetBand": "free_required",
+    "optionalCosts": [],
+    "setting": "out",
+    "environment": "outdoors",
+    "energy": "mixed",
+    "styles": [
+      "exploration",
+      "play",
+      "creative"
+    ],
+    "prepMinutes": 5,
+    "materialsOptional": [
+      "Un celular con cámara por persona o por equipo"
+    ],
+    "variants": {
+      "rain": "Hagan el safari dentro de casa o en un espacio cubierto, con consignas de objetos.",
+      "lowEnergy": "Achiquen la lista a tres consignas y quédense en la misma cuadra.",
+      "outdoors": "Elijan calles que conozcan; la app no verifica seguridad ni accesibilidad del recorrido."
+    },
+    "safetyNotes": [
+      "No fotografíen a personas sin su permiso ni el interior de casas ajenas.",
+      "Miren el tránsito al cruzar, aunque estén concentrados en la foto."
+    ],
+    "accessibilityNotes": [
+      "El recorrido puede ser tan corto como quieran; también sirve hacerlo desde un mismo lugar con buena vista a la calle."
+    ],
+    "editorialStatus": "draft",
+    "published": false,
+    "createdAt": "2026-11-23T00:00:00Z",
+    "updatedAt": "2026-11-23T00:00:00Z"
+  },
+  {
+    "id": "carta-026",
+    "version": 1,
+    "locale": "es-AR",
+    "audience": [
+      "couple",
+      "friends",
+      "group"
+    ],
+    "title": "Paseo a la suerte",
+    "hook": "Caminen 40 minutos dejando que cada esquina la decida el azar.",
+    "steps": [
+      "Acuerden un tiempo máximo de caminata, por ejemplo 20 minutos de ida y 20 de vuelta.",
+      "En cada esquina, una persona distinta decide al azar: derecha, izquierda o seguir derecho (pueden usar piedra, papel o tijera).",
+      "Anoten mentalmente o en el celular algo que no conocían de cada cuadra.",
+      "Cuando se cumpla el tiempo, vuelvan por el camino más corto y cuenten qué descubrieron."
+    ],
+    "estimatedMinutes": 40,
+    "durationBand": [
+      "short"
+    ],
+    "requiredCost": false,
+    "budgetBand": "free_required",
+    "optionalCosts": [],
+    "setting": "out",
+    "environment": "outdoors",
+    "energy": "active",
+    "styles": [
+      "exploration",
+      "surprise"
+    ],
+    "prepMinutes": 0,
+    "materialsOptional": [
+      "Un celular con mapa para volver"
+    ],
+    "variants": {
+      "rain": "Hagan la versión bajo techo: recorran una galería o un pasaje cubierto que conozcan.",
+      "lowEnergy": "Reduzcan a 15 minutos y caminen despacio.",
+      "outdoors": "Quédense en zonas que conozcan y salteen cualquier esquina que no les dé confianza; el azar nunca obliga."
+    },
+    "safetyNotes": [
+      "Si el azar los manda a una calle que no les da confianza, cambien el rumbo sin dudar."
+    ],
+    "accessibilityNotes": [
+      "Pueden elegir solo entre opciones con veredas cómodas o rampas; el juego funciona igual."
+    ],
+    "editorialStatus": "draft",
+    "published": false,
+    "createdAt": "2026-11-23T00:00:00Z",
+    "updatedAt": "2026-11-23T00:00:00Z"
+  },
+  {
+    "id": "carta-027",
+    "version": 1,
+    "locale": "es-AR",
+    "audience": [
+      "couple",
+      "friends",
+      "group"
+    ],
+    "title": "Atardecer con ranking",
+    "hook": "Busquen un lugar con cielo abierto, miren cómo baja el sol y pónganle puntaje entre todos.",
+    "steps": [
+      "Elijan un lugar cercano con vista al cielo: una plaza, una terraza común o la costanera.",
+      "Lleguen unos 20 minutos antes de que se ponga el sol.",
+      "Mientras baja, cada uno elige un detalle para destacar: un color, una nube, un sonido.",
+      "Al final, pónganle un puntaje del 1 al 10 y decidan dónde verían el próximo."
+    ],
+    "estimatedMinutes": 45,
+    "durationBand": [
+      "short"
+    ],
+    "requiredCost": false,
+    "budgetBand": "free_required",
+    "optionalCosts": [],
+    "setting": "out",
+    "environment": "outdoors",
+    "energy": "calm",
+    "styles": [
+      "calm",
+      "conversation"
+    ],
+    "prepMinutes": 5,
+    "materialsOptional": [
+      "Algo para sentarse",
+      "Abrigo liviano"
+    ],
+    "variants": {
+      "rain": "Miren el cielo desde la ventana más alta que tengan y puntúen la tormenta.",
+      "lowEnergy": "Háganlo desde un balcón o una ventana, sin salir.",
+      "outdoors": "Elijan un lugar que conozcan; la app no verifica horarios, seguridad ni accesibilidad del lugar."
+    },
+    "safetyNotes": [
+      "No miren el sol de frente.",
+      "Si oscurece en un lugar poco transitado, vuelvan juntos."
+    ],
+    "accessibilityNotes": [
+      "Busquen un lugar con bancos o lleven sillas plegables; no hace falta caminar."
+    ],
+    "editorialStatus": "draft",
+    "published": false,
+    "createdAt": "2026-11-23T00:00:00Z",
+    "updatedAt": "2026-11-23T00:00:00Z"
+  },
+  {
+    "id": "carta-028",
+    "version": 1,
+    "locale": "es-AR",
+    "audience": [
+      "couple",
+      "friends",
+      "group"
+    ],
+    "title": "Ciudad de cartón",
+    "hook": "Con cajas, papel y cinta que ya tengan, construyan entre todos una ciudad sobre la mesa o el piso.",
+    "steps": [
+      "Junten material que iban a tirar: cajas, rollos de cartón, tapas, diarios.",
+      "Decidan juntos cómo se llama la ciudad y qué tiene que tener (una plaza, un puente, algo raro).",
+      "Repártanse los edificios: cada persona o equipo construye una parte.",
+      "Armen la ciudad, pónganle nombre a cada calle y hagan una visita guiada inventada.",
+      "Saquen una foto antes de desarmar, si quieren, y reciclen lo que sobre."
+    ],
+    "estimatedMinutes": 120,
+    "durationBand": [
+      "long"
+    ],
+    "requiredCost": false,
+    "budgetBand": "free_required",
+    "optionalCosts": [],
+    "setting": "home",
+    "environment": "indoors",
+    "energy": "mixed",
+    "styles": [
+      "creative",
+      "teamwork",
+      "play"
+    ],
+    "prepMinutes": 15,
+    "materialsOptional": [
+      "Cajas y cartón reciclado",
+      "Cinta, plasticola o abrochadora",
+      "Lápices o marcadores"
+    ],
+    "variants": {
+      "rain": "Es un plan bajo techo; funciona igual.",
+      "lowEnergy": "Armen un solo edificio entre todos, sentados a la mesa.",
+      "home": "Usen la mesa o un rincón del piso y protejan la superficie con diarios."
+    },
+    "safetyNotes": [
+      "Si usan trincheta o tijera, que la maneje una persona por vez y con cuidado."
+    ],
+    "accessibilityNotes": [
+      "Se puede hacer sentado; quien prefiera no usar las manos puede diseñar, nombrar calles o narrar la visita."
+    ],
+    "editorialStatus": "draft",
+    "published": false,
+    "createdAt": "2026-11-23T00:00:00Z",
+    "updatedAt": "2026-11-23T00:00:00Z"
+  },
+  {
+    "id": "carta-029",
+    "version": 1,
+    "locale": "es-AR",
+    "audience": [
+      "couple",
+      "friends",
+      "group"
+    ],
+    "title": "Radio de living",
+    "hook": "Armen un programa de radio en casa, con secciones, música y entrevistas livianas.",
+    "steps": [
+      "Pónganle nombre al programa y elijan tres o cuatro secciones: noticias inventadas, recomendaciones, el tema de la semana, un concurso.",
+      "Repártanse los roles: conducción, música, móvil desde la cocina, publicidad inventada.",
+      "Prepárense 20 minutos por separado o en equipos.",
+      "Hagan el programa en vivo durante una hora; si quieren, lo graban con el celular solo para ustedes.",
+      "Al terminar, elijan el mejor momento al aire."
+    ],
+    "estimatedMinutes": 120,
+    "durationBand": [
+      "long"
+    ],
+    "requiredCost": false,
+    "budgetBand": "free_required",
+    "optionalCosts": [],
+    "setting": "home",
+    "environment": "indoors",
+    "energy": "mixed",
+    "styles": [
+      "creative",
+      "play",
+      "teamwork"
+    ],
+    "prepMinutes": 10,
+    "materialsOptional": [
+      "Un celular para pasar música o grabar",
+      "Papel para guiones"
+    ],
+    "variants": {
+      "rain": "Es un plan bajo techo; la lluvia puede ser la noticia del día.",
+      "lowEnergy": "Hagan un programa de 20 minutos con una sola sección.",
+      "home": "Usen el living como estudio y una cuchara de micrófono."
+    },
+    "safetyNotes": [
+      "Las entrevistas son livianas: cualquiera puede pasar una pregunta. Si graban, no lo publiquen sin el acuerdo de todos."
+    ],
+    "accessibilityNotes": [
+      "Hay roles para quien prefiera no hablar: música, efectos de sonido o producción."
+    ],
+    "editorialStatus": "draft",
+    "published": false,
+    "createdAt": "2026-11-23T00:00:00Z",
+    "updatedAt": "2026-11-23T00:00:00Z"
+  },
+  {
+    "id": "carta-030",
+    "version": 1,
+    "locale": "es-AR",
+    "audience": [
+      "couple",
+      "friends",
+      "group"
+    ],
+    "title": "Minitalleres de lo que sabemos",
+    "hook": "Cada uno enseña algo que sabe hacer en 15 minutos y el resto lo prueba.",
+    "steps": [
+      "Cada persona elige algo simple que sepa hacer: un nudo, un truco de cartas, doblar una grulla de papel, un paso de baile, un dibujo rápido.",
+      "Armen el orden de la tarde y pongan un tiempo de 15 minutos por taller.",
+      "Quien enseña explica y el resto prueba; equivocarse es parte del plan.",
+      "Hagan una pausa a mitad de la ronda.",
+      "Al final, cada uno cuenta qué se lleva y qué taller repetiría."
+    ],
+    "estimatedMinutes": 120,
+    "durationBand": [
+      "long"
+    ],
+    "requiredCost": false,
+    "budgetBand": "free_required",
+    "optionalCosts": [],
+    "setting": "home",
+    "environment": "indoors",
+    "energy": "mixed",
+    "styles": [
+      "teamwork",
+      "conversation",
+      "creative"
+    ],
+    "prepMinutes": 10,
+    "materialsOptional": [
+      "Lo que pida cada taller y ya tengan en casa: papel, cartas, una soga"
+    ],
+    "variants": {
+      "rain": "Es un plan bajo techo; funciona igual.",
+      "lowEnergy": "Hagan solo dos talleres y elijan los que se hacen sentados.",
+      "home": "Usen la mesa del living como aula."
+    },
+    "safetyNotes": [
+      "Elijan talleres sin fuego, herramientas filosas ni saltos."
+    ],
+    "accessibilityNotes": [
+      "Cada taller se puede adaptar: quien enseña ofrece una versión más simple o sentada."
+    ],
+    "editorialStatus": "draft",
+    "published": false,
+    "createdAt": "2026-11-23T00:00:00Z",
+    "updatedAt": "2026-11-23T00:00:00Z"
   }
 ]
