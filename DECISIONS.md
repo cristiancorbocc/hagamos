@@ -242,3 +242,13 @@ Verificación: lint, typecheck, 310/310 tests, build con 20 páginas pre-renderi
 - **Se quitaron** las píldoras de "filtros puestos": ya no hacen falta porque todo filtro está siempre a la vista en la barra.
 - **Accesibilidad:** el selector es un `<select>` nativo (en el celular abre el selector del sistema), el interruptor usa `role="switch"`, las flechas no entran en el recorrido de Tab y todo mide 44 px o más.
 - **Horarios:** las funciones se muestran en el orden de la fuente (la de medianoche ya no aparece primera).
+
+## Iteración 17: revisión de todas las pantallas y agenda de los lunes (2026-11-30)
+
+- **Escritorio:** el sitio entero vivía en una columna de 704 px. Ahora las páginas de listas usan 1120 px con grillas de tarjetas (2 columnas en tablet, 3 en escritorio; la agenda en 2×2 por sección). Lectura y formularios (detalle de un plan, buscador, cómo funciona, guardadas) siguen en una columna de 704 px centrada, y los párrafos largos no pasan de ese ancho.
+- **Una sola acción naranja por pantalla (regla del manual):** las tarjetas de planes y actividades ya no tienen botón naranja propio. Toda la tarjeta lleva al detalle y "Guardar", "WhatsApp" y "Ver en la fuente" pasan a botones secundarios. El naranja queda para la acción principal de cada página.
+- **Portada:** los cuatro públicos pasan de bloques naranjas a filas blancas con ícono y flecha naranja. "En familia" y "De visita" van lado a lado. Se quitó "Así se ve un plan", que no aportaba.
+- **En familia:** cada sección de edad muestra primero planes que no aparecieron más arriba (antes "Concierto en el living" y "Picnic" se repetían). Las cantidades siguen contando todos.
+- **De visita:** tres destacados en una fila y zonas de a dos, sin tarjetas huérfanas.
+- **Agenda de los lunes:** el 16 y el 30 de noviembre la corrida de las 9:00 dejó la agenda con 70 y 26 actividades. Causa: a esa hora Turismo BA todavía muestra la semana que terminó el domingo, así que no entra nada nuevo y lo anterior vence. Se suma una segunda corrida los lunes a las 18:00. Se reimportó a mano el 30/11: 125 actividades.
+- **Herramienta de revisión:** las capturas se sacan con Chrome sin ventana (el panel del navegador de la app no dibuja cuando la ventana está oculta).

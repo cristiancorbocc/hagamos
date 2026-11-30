@@ -13,14 +13,14 @@ export function EventActions({ event: e, compact = false }: { event: AgendaEvent
   const external = ' (se abre en otra pestaña)';
   return (
     <div className="card-actions">
-      <a className="btn btn--primary" href={e.ticketUrl ?? e.sourceUrl} target="_blank" rel="noopener noreferrer">
+      <a className={compact ? 'btn btn--secondary btn--small' : 'btn btn--primary'} href={e.ticketUrl ?? e.sourceUrl} target="_blank" rel="noopener noreferrer">
         {e.ticketUrl ? 'Entradas' : 'Ver en la fuente'}
         <span className="visually-hidden">
           : {title}
           {external}
         </span>
       </a>
-      <a className="btn btn--secondary" href={eventWhatsappUrl(e)} target="_blank" rel="noopener noreferrer">
+      <a className={compact ? 'btn btn--secondary btn--small' : 'btn btn--secondary'} href={eventWhatsappUrl(e)} target="_blank" rel="noopener noreferrer">
         WhatsApp
         <span className="visually-hidden">
           : mandar “{title}”{external}

@@ -2654,3 +2654,242 @@ h3,
   margin-left: 0;
   white-space: nowrap;
 }
+
+/* ============================================================
+   Escritorio (revisión 2026-11-23)
+   La columna de 704 px queda para leer (detalle de un plan, formularios, textos).
+   Las páginas de listas usan un ancho de 1120 px con grillas de tarjetas.
+   ============================================================ */
+
+:root {
+  --max-width-wide: 70rem;
+  --max-width-text: 44rem;
+}
+
+@media (min-width: 1024px) {
+  .container {
+    max-width: var(--max-width-wide);
+  }
+
+  /* Lectura y formularios: columna angosta y centrada. */
+  .main > .prose,
+  .main > .detail,
+  .main > .selector,
+  .main > .saved {
+    max-width: var(--max-width-text);
+    margin-inline: auto;
+  }
+
+  /* En páginas anchas, los párrafos no pasan de un largo cómodo de leer. */
+  .lead,
+  .agenda-source,
+  .faq,
+  .visit-list {
+    max-width: var(--max-width-text);
+  }
+}
+
+/* Grillas de tarjetas: una columna en el celular, dos en tablet, tres en escritorio. */
+@media (min-width: 768px) {
+  .card-list {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    align-items: stretch;
+  }
+
+  .card-list > li {
+    display: flex;
+  }
+
+  .card-list > li > .card {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+  }
+
+  .card-list > li > .card .card-actions {
+    margin-top: auto;
+    padding-top: var(--s4);
+  }
+
+  .city-list {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (min-width: 1100px) {
+  .card-list,
+  .city-list {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+
+  /* La agenda muestra 4 por sección: dos filas de dos se leen mejor que 3 + 1. */
+  .agenda .agenda-section .card-list {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  /* En la página de una categoría hay muchas: tres por fila. */
+  .agenda > .card-list {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+}
+
+/* --- Portada: públicos como tarjetas blancas con ícono (el naranja ya no se repite cuatro veces) --- */
+
+.who-option {
+  display: flex;
+  align-items: center;
+  gap: var(--s3);
+  min-height: 72px;
+  padding: var(--s3) var(--s4);
+  background: var(--surface);
+  color: var(--ink);
+  border: 1px solid var(--border);
+  box-shadow: var(--shadow-card);
+  transition: transform var(--motion) var(--ease), border-color var(--motion) var(--ease), box-shadow var(--motion) var(--ease);
+}
+
+.who-option:hover {
+  background: var(--surface);
+  border-color: var(--accent);
+  transform: translateY(-2px);
+}
+
+.who-option:active {
+  transform: scale(0.98);
+}
+
+.who-option::after {
+  content: '→';
+  margin-left: auto;
+  display: grid;
+  place-items: center;
+  flex: 0 0 auto;
+  width: 32px;
+  height: 32px;
+  border-radius: 50%;
+  background: var(--brand);
+  color: var(--on-brand);
+  font-size: 1rem;
+  font-weight: 700;
+}
+
+.who-icon {
+  display: grid;
+  place-items: center;
+  flex: 0 0 auto;
+  width: 44px;
+  height: 44px;
+  border-radius: 12px;
+  background: var(--brand-tint);
+  color: var(--accent-strong);
+}
+
+.who-text {
+  display: grid;
+  gap: 2px;
+  min-width: 0;
+}
+
+.who-title {
+  font-size: 1.125rem;
+  white-space: nowrap;
+}
+
+.who-hint {
+  opacity: 1;
+  color: var(--ink-muted);
+  font-size: 0.875rem;
+}
+
+@media (min-width: 768px) {
+  .who-option {
+    flex-direction: row;
+    align-items: center;
+    min-height: 88px;
+  }
+}
+
+@media (min-width: 1024px) {
+  .who-options {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+  }
+}
+
+/* --- Portada: los dos accesos (familia y visita) lado a lado --- */
+
+.home-tiles {
+  display: grid;
+  gap: var(--s3);
+  margin-top: var(--s6);
+}
+
+.home-tiles .family-banner {
+  margin-top: 0;
+}
+
+@media (min-width: 768px) {
+  .home-tiles {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+/* --- De visita: palabras en dos columnas --- */
+
+@media (min-width: 768px) {
+  .visit .faq {
+    max-width: none;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .who-option {
+    transition: none;
+  }
+
+  .who-option:hover {
+    transform: none;
+  }
+}
+
+/* Zonas: de a dos, así cuatro zonas no dejan una sola en la última fila. */
+@media (min-width: 1100px) {
+  .city-list--pairs {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+/* Públicos: filas compactas (ícono · texto · flecha) en cualquier ancho. */
+.who-options {
+  grid-template-columns: 1fr;
+}
+
+.who-option {
+  flex-direction: row;
+  align-items: center;
+  justify-content: flex-start;
+  text-align: left;
+  min-height: 68px;
+}
+
+.who-option .who-text {
+  justify-items: start;
+}
+
+@media (min-width: 600px) {
+  .who-options {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (min-width: 768px) {
+  .who-option {
+    min-height: 80px;
+  }
+}
+
+@media (min-width: 1024px) {
+  .who-options {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+  }
+}

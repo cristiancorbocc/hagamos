@@ -1,5 +1,4 @@
 import { InstallApp } from '../components/InstallApp';
-import { MissionCard } from '../components/MissionCard';
 import { PageHeading } from '../components/PageHeading';
 import { AUDIENCE_HINT, AUDIENCE_LABEL } from '../domain/labels';
 import { SURPRISE_PREFERENCES } from '../domain/recommender';
@@ -11,10 +10,17 @@ import { useAppState } from '../state/AppState';
 
 const AUDIENCES: Audience[] = ['couple', 'friends', 'group', 'family'];
 
+/** Un trazo por público (24×24), con la misma línea que los íconos de categoría. */
+const AUDIENCE_ICON: Record<Audience, string> = {
+  couple: 'M12 20s-7-4.4-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 10c0 5.6-7 10-7 10z',
+  friends: 'M8 11a3 3 0 1 0 0-6 3 3 0 0 0 0 6zM16 11a3 3 0 1 0 0-6 3 3 0 0 0 0 6zM2.5 20a5.5 5.5 0 0 1 11 0M10.5 20a5.5 5.5 0 0 1 11 0',
+  group: 'M12 10a3 3 0 1 0 0-6 3 3 0 0 0 0 6zM5 12a2.5 2.5 0 1 0 0-5 2.5 2.5 0 0 0 0 5zM19 12a2.5 2.5 0 1 0 0-5 2.5 2.5 0 0 0 0 5zM6.5 20a5.5 5.5 0 0 1 11 0M1 20a4 4 0 0 1 5-3.9M23 20a4 4 0 0 0-5-3.9',
+  family: 'M9 9a3 3 0 1 0 0-6 3 3 0 0 0 0 6zM17 12a2 2 0 1 0 0-4 2 2 0 0 0 0 4zM3.5 21a5.5 5.5 0 0 1 11 0M13.5 21a3.5 3.5 0 0 1 7 0',
+};
+
 export function HomePage() {
-  const { catalog, guest, runRecommendation, setPhase } = useAppState();
+  const { guest, runRecommendation, setPhase } = useAppState();
   const { navigate } = useRouter();
-  const example = catalog[0];
   const savedCount = Object.keys(guest.items).length;
   const today = todayInBuenosAires(new Date());
   const cityPicks = highlights(AGENDA_EVENTS, today);
@@ -39,8 +45,15 @@ export function HomePage() {
           <div className="who-options">
             {AUDIENCES.map((a) => (
               <button key={a} type="button" className="who-option" onClick={() => go(a)}>
-                <span className="who-title">{AUDIENCE_LABEL[a]}</span>
-                <span className="who-hint">{AUDIENCE_HINT[a]}</span>
+                <span className="who-icon" aria-hidden="true">
+                  <svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" strokeWidth="1.75" strokeLinecap="round" strokeLinejoin="round" focusable="false">
+                    <path d={AUDIENCE_ICON[a]} />
+                  </svg>
+                </span>
+                <span className="who-text">
+                  <span className="who-title">{AUDIENCE_LABEL[a]}</span>
+                  <span className="who-hint">{AUDIENCE_HINT[a]}</span>
+                </span>
               </button>
             ))}
           </div>
@@ -104,24 +117,16 @@ export function HomePage() {
         </section>
       )}
 
-      <Link to="/familia" className="family-banner">
-        <strong>¿Salís con chicos?</strong>
-        <span>Planes en familia separados por edad, desde bebés hasta 6 años o más.</span>
-      </Link>
-
-      <Link to="/de-visita" className="family-banner visit-banner">
-        <strong>¿Estás de visita en Baires?</strong>
-        <span>Qué hay hoy, por zona y cómo llegar, para quien no conoce la ciudad.</span>
-      </Link>
-
-      {example && (
-        <section className="home-example" aria-labelledby="example-title">
-          <h2 id="example-title" className="section-title">
-            Así se ve un plan
-          </h2>
-          <MissionCard mission={example} headingLevel={3} actions={false} />
-        </section>
-      )}
+      <div className="home-tiles">
+        <Link to="/familia" className="family-banner">
+          <strong>¿Salís con chicos?</strong>
+          <span>Planes en familia separados por edad, desde bebés hasta 6 años o más.</span>
+        </Link>
+        <Link to="/de-visita" className="family-banner visit-banner">
+          <strong>¿Estás de visita en Baires?</strong>
+          <span>Qué hay hoy, por zona y cómo llegar, para quien no conoce la ciudad.</span>
+        </Link>
+      </div>
 
       <section className="home-how" aria-labelledby="how-title">
         <h2 id="how-title" className="section-title">

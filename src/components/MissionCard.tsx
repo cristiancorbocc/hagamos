@@ -30,11 +30,8 @@ export function MissionCard({ mission, headingLevel = 2, actions = true, idPrefi
       <MissionMeta mission={mission} />
       {actions && (
         <div className="card-actions">
-          <Link to={ideaPath(mission.id)} className="btn btn--primary">
-            Ver el plan<span className="visually-hidden">: {mission.title}</span>
-          </Link>
-          <SaveToggle mission={mission} />
-          <WhatsAppButton mission={mission} />
+          <SaveToggle mission={mission} className="btn btn--secondary btn--small" />
+          <WhatsAppButton mission={mission} className="btn btn--secondary btn--small" />
         </div>
       )}
     </article>

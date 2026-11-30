@@ -30,6 +30,8 @@ export function FamilyPage({ age, events = AGENDA_EVENTS, now }: FamilyPageProps
     today,
   );
 
+  const shown = new Set<string>();
+
   const surprise = () => {
     runRecommendation({ ...SURPRISE_PREFERENCES, audience: 'family', ages: age ?? 'any' });
     navigate('/ideas');
@@ -61,13 +63,13 @@ export function FamilyPage({ age, events = AGENDA_EVENTS, now }: FamilyPageProps
       </nav>
 
       <p>
-        <button type="button" className="btn btn--primary btn--large" onClick={surprise}>
+        <button type="button" className="btn btn--secondary" onClick={surprise}>
           Tirame tres planes
         </button>
       </p>
 
       {age ? (
-        <section aria-labelledby="family-plans">
+        <section className="agenda-section" aria-labelledby="family-plans">
           <h2 id="family-plans" className="section-title">
             Planes para {AGE_INFO[age].label}
           </h2>
@@ -83,6 +85,11 @@ export function FamilyPage({ age, events = AGENDA_EVENTS, now }: FamilyPageProps
         AGE_BANDS.map((a) => {
           const plans = familyPlans(catalog, a);
           if (plans.length === 0) return null;
+          // Cada sección muestra primero planes que no aparecieron más arriba (un plan para 0 a 6 años
+          // no se repite en tres secciones). La cantidad y “Ver los N” siguen contando todos.
+          const fresh = plans.filter((m) => !shown.has(m.id));
+          const preview = [...fresh, ...plans.filter((m) => shown.has(m.id))].slice(0, AGE_PREVIEW);
+          for (const m of preview) shown.add(m.id);
           return (
             <section key={a} className="agenda-section" aria-labelledby={`age-${AGE_INFO[a].slug}`}>
               <div className="section-head">
@@ -97,7 +104,7 @@ export function FamilyPage({ age, events = AGENDA_EVENTS, now }: FamilyPageProps
                 )}
               </div>
               <ul className="card-list">
-                {plans.slice(0, AGE_PREVIEW).map((m) => (
+                {preview.map((m) => (
                   <li key={m.id}>
                     <MissionCard mission={m} headingLevel={3} idPrefix={`${a}-`} />
                   </li>

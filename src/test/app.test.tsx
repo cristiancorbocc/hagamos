@@ -114,7 +114,8 @@ describe('flujo invitado completo', () => {
       'href',
       expect.stringContaining('https://wa.me/?text='),
     );
-    await user.click(within(first).getByRole('link', { name: /Ver el plan/ }));
+    // Toda la tarjeta lleva al plan: el link es el título.
+    await user.click(within(first).getByRole('link', { name: title }));
 
     expect(heading()).toHaveTextContent(title);
     expect(screen.getByRole('heading', { name: 'Paso a paso' })).toBeInTheDocument();

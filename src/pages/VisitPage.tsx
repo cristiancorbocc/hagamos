@@ -8,7 +8,7 @@ import { GLOSSARY, VISIT_FAQ, zoneSummaries } from '../visit/visit';
 export function VisitPage({ events = AGENDA_EVENTS, now }: { events?: readonly AgendaEvent[]; now?: Date }) {
   const today = todayInBuenosAires(now ?? new Date());
   const zones = zoneSummaries(events, today);
-  const picks = highlights(events, today, 4);
+  const picks = highlights(events, today, 3);
 
   return (
     <div className="visit">
@@ -63,7 +63,7 @@ export function VisitPage({ events = AGENDA_EVENTS, now }: { events?: readonly A
             La ciudad por zonas
           </h2>
           <p>Buenos Aires se ordena por barrios. Los agrupamos en zonas para que elijas cerca de donde parás.</p>
-          <ul className="city-list">
+          <ul className="city-list city-list--pairs">
             {zones.map((z) => (
               <li key={z.zone}>
                 <Link to={z.path} className="city-item">
