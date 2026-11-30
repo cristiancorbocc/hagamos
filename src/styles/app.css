@@ -2912,3 +2912,78 @@ h3,
     grid-template-columns: repeat(3, minmax(0, 1fr));
   }
 }
+
+/* ---------- Aviso de medición ---------- */
+
+.consent-bar {
+  position: fixed;
+  left: 50%;
+  bottom: calc(var(--s3) + env(safe-area-inset-bottom));
+  z-index: 40;
+  width: min(36rem, calc(100% - 2 * var(--s3)));
+  transform: translateX(-50%);
+  display: grid;
+  gap: var(--s3);
+  padding: var(--s4);
+  border-radius: var(--r-card);
+  background: var(--surface);
+  border: 1px solid var(--border);
+  box-shadow: 0 8px 32px rgb(18 18 18 / 18%);
+  font-size: 0.9375rem;
+}
+
+.consent-bar p {
+  margin: 0;
+}
+
+.consent-actions {
+  display: flex;
+  justify-content: flex-end;
+  gap: var(--s2);
+}
+
+/* En el celular queda arriba de la barra de pestañas. */
+@media (max-width: 767px) {
+  .consent-bar {
+    bottom: calc(76px + env(safe-area-inset-bottom));
+  }
+}
+
+/* ---------- Blog ---------- */
+
+.blog-post {
+  max-width: var(--max-width-text, 44rem);
+  margin-inline: auto;
+}
+
+.blog-post > p,
+.blog-post > h2,
+.blog-post > ul:not(.card-list) {
+  max-width: var(--max-width-text, 44rem);
+}
+
+.blog-post > h2 {
+  margin-top: var(--s6);
+}
+
+.blog-meta {
+  color: var(--ink-muted);
+  font-size: 0.875rem;
+}
+
+.blog-cta {
+  margin: var(--s4) 0 var(--s5);
+}
+
+/* Dentro de un artículo las tarjetas van de a dos, aunque la columna sea angosta. */
+@media (min-width: 768px) {
+  .blog-post .card-list {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (min-width: 1024px) {
+  .main > .blog-post {
+    max-width: 52rem;
+  }
+}

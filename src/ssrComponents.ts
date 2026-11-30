@@ -1,0 +1,7 @@
+import type { ComponentType } from 'react';
+
+/**
+ * Páginas que en el navegador se cargan aparte (React.lazy) para no sumar peso a la primera visita.
+ * El pre-render (entry-server) las registra acá ya cargadas, porque renderToString no espera cargas diferidas.
+ */
+export const ssrComponents: { Blog?: ComponentType<{ slug?: string }> } = {};

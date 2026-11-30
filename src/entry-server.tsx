@@ -3,6 +3,10 @@
 
 import { renderToString } from 'react-dom/server';
 import { App } from './App';
+import { BlogRoute } from './pages/BlogPage';
+import { ssrComponents } from './ssrComponents';
+
+ssrComponents.Blog = BlogRoute;
 import { AVAILABLE_MISSIONS } from './content/catalog';
 import { AGENDA_EVENTS } from './events/agenda';
 import { inWindow, todayInBuenosAires } from './events/importer';

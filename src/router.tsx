@@ -100,6 +100,7 @@ export type Route =
   | { name: 'landing'; path: string }
   | { name: 'visit' }
   | { name: 'places' }
+  | { name: 'blog'; slug?: string }
   | { name: 'not-found' };
 
 export function matchRoute(path: string): Route {
@@ -113,6 +114,9 @@ export function matchRoute(path: string): Route {
   if (clean === '/familia') return { name: 'family' };
   if (clean === '/de-visita') return { name: 'visit' };
   if (clean === '/lugares') return { name: 'places' };
+  if (clean === '/blog') return { name: 'blog' };
+  const post = /^\/blog\/([a-z0-9-]+)$/.exec(clean);
+  if (post?.[1]) return { name: 'blog', slug: post[1] };
   const family = /^\/familia\/([a-z0-9-]+)$/.exec(clean);
   if (family?.[1]) return { name: 'family', slug: family[1] };
   // Páginas temáticas de la agenda (hoy, finde, gratis, zonas): antes que la página de una actividad.

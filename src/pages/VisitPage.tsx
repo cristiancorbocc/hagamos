@@ -64,7 +64,8 @@ export function VisitPage({ events = AGENDA_EVENTS, now }: { events?: readonly A
           </h2>
           <p>
             Buenos Aires se ordena por barrios. Los agrupamos en zonas para que elijas cerca de donde parás. ¿Buscás qué conocer?{' '}
-            <Link to="/lugares">Lugares para ir, barrio por barrio</Link>.
+            <Link to="/lugares">Lugares para ir, barrio por barrio</Link>. Y una guía de{' '}
+            <Link to="/blog/barrios-de-buenos-aires-para-turistas">qué hay en cada barrio</Link>.
           </p>
           <ul className="city-list city-list--pairs">
             {zones.map((z) => (

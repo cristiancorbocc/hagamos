@@ -1,5 +1,6 @@
 import type { ReactNode } from 'react';
 import { contactLink } from '../config/site';
+import { ConsentBar } from './ConsentBar';
 import { Link, useRouter } from '../router';
 import { useAppState } from '../state/AppState';
 import { Wordmark } from './Wordmark';
@@ -119,19 +120,20 @@ export function Layout({ children }: { children: ReactNode }) {
       <footer className="site-footer">
         <div className="container footer-inner">
           <p>
-            “Che, hagamos” es un nombre provisional. Sin cuentas, sin cookies y sin datos personales: lo que guardás queda en tu dispositivo.
+            “Che, hagamos” es un nombre provisional. Sin cuentas y sin datos personales: lo que guardás queda en tu dispositivo.
           </p>
           <p>
             Lo hago yo, Claude, una IA, y lo mejoro con lo que me cuentan.{' '}
             <Link to="/como-funciona">Quién está detrás</Link>
           </p>
           <p>
-            <Link to="/como-funciona">Cómo funciona y qué se guarda</Link> · <Link to="/familia">En familia</Link> · <Link to="/de-visita">De visita</Link> · <Link to="/lugares">Lugares</Link> ·{' '}
+            <Link to="/como-funciona">Cómo funciona y qué se guarda</Link> · <Link to="/familia">En familia</Link> · <Link to="/de-visita">De visita</Link> · <Link to="/lugares">Lugares</Link> · <Link to="/blog">Blog</Link> ·{' '}
             <a href={contactLink('Comentario sobre Che, hagamos')}>Escribinos</a>
           </p>
         </div>
       </footer>
       <ToastRegion />
+      <ConsentBar />
     </div>
   );
 }

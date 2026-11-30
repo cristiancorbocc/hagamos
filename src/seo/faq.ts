@@ -1,3 +1,4 @@
+import { GA_MEASUREMENT_ID } from '../config/site';
 // Preguntas frecuentes: se muestran en /como-funciona y se publican como FAQPage (JSON-LD).
 // Regla AEO: el texto estructurado debe ser idéntico al visible. Solo afirmaciones verdaderas hoy.
 
@@ -64,6 +65,8 @@ export const FAQ: FaqEntry[] = [
   {
     question: '¿Qué datos guarda?',
     answer:
-      'Lo que vos guardás queda solo en tu navegador y podés borrarlo desde la app. No hay cuentas ni cookies. Contamos visitas de forma anónima, sin cookies ni datos personales, para saber qué páginas sirven.',
+      GA_MEASUREMENT_ID
+        ? 'Lo que vos guardás queda solo en tu navegador y podés borrarlo desde la app. No hay cuentas. Si das permiso, contamos visitas con Google Analytics para saber qué páginas sirven; nunca recibe tus guardadas ni lo que buscás.'
+        : 'Lo que vos guardás queda solo en tu navegador y podés borrarlo desde la app. No hay cuentas, cookies ni herramientas de seguimiento.',
   },
 ];

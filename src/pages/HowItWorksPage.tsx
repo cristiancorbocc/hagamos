@@ -2,6 +2,8 @@ import { ClearData } from '../components/ClearData';
 import { PageHeading } from '../components/PageHeading';
 import { Link } from '../router';
 import { CONTACT_EMAIL, contactLink } from '../config/site';
+import { analyticsEnabled } from '../analytics/analytics';
+import { ConsentSetting } from '../components/ConsentBar';
 import { FAQ } from '../seo/faq';
 import { useAppState } from '../state/AppState';
 
@@ -40,14 +42,19 @@ export function HowItWorksPage() {
           Mientras la pestaña esté abierta: qué planes ya viste, para no repetirlos.
         </li>
         <li>
-          No pedimos nombre, email, ubicación ni datos de la relación. No hay cuentas ni cookies, y lo que
-          guardás nunca sale de tu navegador.
+          No pedimos nombre, email, ubicación ni datos de la relación. No hay cuentas, y lo que guardás nunca sale de
+          tu navegador.
         </li>
-        <li>
-          Para saber qué páginas sirven contamos visitas de forma anónima con Cloudflare Web Analytics: sin cookies,
-          sin huella del navegador y sin seguirte entre sitios. Solo vemos totales, como cuántas personas abrieron la
-          agenda.
-        </li>
+        {analyticsEnabled() ? (
+          <li>
+            Si nos das permiso en el aviso de abajo, contamos visitas con Google Analytics para saber qué páginas sirven.
+            Usa cookies propias de Google y solo recibe qué páginas mirás, nunca tus guardadas ni lo que buscás. Si no
+            aceptás, no se carga.
+            <ConsentSetting />
+          </li>
+        ) : (
+          <li>Por ahora no medimos visitas: no hay cookies ni herramientas de seguimiento.</li>
+        )}
         <li>
           Al compartir un plan se comparte solo ese plan y su link, nunca tu búsqueda ni tu lista.
         </li>

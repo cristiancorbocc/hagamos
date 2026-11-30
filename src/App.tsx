@@ -16,10 +16,13 @@ import { IdeasPage } from './pages/IdeasPage';
 import { NotFoundPage } from './pages/NotFoundPage';
 import { SavedPage } from './pages/SavedPage';
 import { RouterProvider, matchRoute, useRouter } from './router';
+import { ssrComponents } from './ssrComponents';
 import { AppStateProvider, useAppState, type AppStateProviderProps } from './state/AppState';
 
 // Herramienta interna (placas para redes): no viaja en el paquete que baja todo el mundo.
 const SocialPage = lazy(() => import('./pages/SocialPage').then((m) => ({ default: m.SocialPage })));
+// Blog: se baja solo al abrirlo.
+const LazyBlog = lazy(() => import('./pages/BlogPage').then((m) => ({ default: m.BlogRoute })));
 
 function Routes() {
   const { path } = useRouter();
@@ -62,6 +65,14 @@ function Routes() {
     case 'landing': {
       const landing = landingFromPath(route.path);
       return landing ? <AgendaPage key={landing.path} landing={landing} /> : <NotFoundPage />;
+    }
+    case 'blog': {
+      const Blog = ssrComponents.Blog ?? LazyBlog;
+      return (
+        <Suspense fallback={<p role="status">Cargando…</p>}>
+          <Blog key={route.slug ?? 'index'} slug={route.slug} />
+        </Suspense>
+      );
     }
     case 'places':
       return <PlacesPage />;

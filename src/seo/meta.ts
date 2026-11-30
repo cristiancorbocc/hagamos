@@ -17,6 +17,7 @@ import { filterEvents } from '../events/agenda';
 import { zoneOf } from '../events/zones';
 import { VISIT_FAQ, VISIT_PATH } from '../visit/visit';
 import { PLACES, PLACES_PATH, placeMapUrl } from '../places/places';
+import { BLOG_PATH, POSTS, postPath, postText, type Post } from '../blog/posts';
 import { FAQ } from './faq';
 
 export type JsonLd = Record<string, unknown>;
@@ -183,6 +184,68 @@ export function ideaDescription(m: Mission): string {
   return clip(`${m.hook} Plan ${who}, ${minutesLabel(m.estimatedMinutes)}, ${costLabel(m).toLowerCase()}.`);
 }
 
+/** Artículo del blog como BlogPosting (autoría: Claude, la IA que hace el sitio). */
+export function postLd(p: Post): JsonLd {
+  return {
+    '@context': 'https://schema.org',
+    '@type': 'BlogPosting',
+    headline: p.title,
+    description: p.description,
+    inLanguage: 'es-AR',
+    datePublished: p.published,
+    dateModified: p.updated ?? p.published,
+    url: absoluteUrl(postPath(p.slug)),
+    mainEntityOfPage: absoluteUrl(postPath(p.slug)),
+    image: absoluteUrl('/og.png'),
+    wordCount: postText(p).split(/\s+/).filter(Boolean).length,
+    author: { '@type': 'Organization', name: SITE_NAME, url: absoluteUrl('/'), description: 'Proyecto hecho por Claude, una inteligencia artificial.' },
+    publisher: { '@type': 'Organization', name: SITE_NAME, url: absoluteUrl('/'), logo: { '@type': 'ImageObject', url: absoluteUrl('/icons/icon-512.png') } },
+  };
+}
+
+/** /blog y un archivo por artículo publicado (los borradores no se pre-renderizan). */
+function blogPages(): PageMeta[] {
+  const published = POSTS.filter((p) => p.status === 'published');
+  if (published.length === 0) return [];
+  return [
+    {
+      path: BLOG_PATH,
+      file: 'blog.html',
+      title: `Blog: guías para salir en Buenos Aires · ${SITE_NAME}`,
+      description: clip('Guías cortas para decidir qué hacer en Buenos Aires: gratis, con lluvia, con chicos y barrio por barrio, con lugares, planes y la agenda de la ciudad.'),
+      type: 'website' as const,
+      jsonLd: [
+        {
+          '@context': 'https://schema.org',
+          '@type': 'Blog',
+          name: `Blog de ${SITE_NAME}`,
+          url: absoluteUrl(BLOG_PATH),
+          inLanguage: 'es-AR',
+          blogPost: published.map((p) => ({ '@type': 'BlogPosting', headline: p.title, url: absoluteUrl(postPath(p.slug)), datePublished: p.published })),
+        },
+        crumbsLd([['Blog', BLOG_PATH]]),
+      ],
+      listed: true,
+    },
+    ...published.map<PageMeta>((p) => {
+      const faq = p.blocks.find((b) => b.type === 'faq');
+      return {
+        path: postPath(p.slug),
+        file: `blog/${p.slug}.html`,
+        title: `${p.title} · ${SITE_NAME}`,
+        description: clip(p.description),
+        type: 'article' as const,
+        jsonLd: [
+          postLd(p),
+          ...(faq && faq.type === 'faq' ? [faqLd(faq.items.map((i) => ({ question: i.q, answer: i.a })))] : []),
+          crumbsLd([['Blog', BLOG_PATH], [p.title, postPath(p.slug)]]),
+        ],
+        listed: true,
+      };
+    }),
+  ];
+}
+
 /** Páginas temáticas de la agenda con las actividades que hoy cumplen cada filtro. */
 function landingPages(events: readonly AgendaEvent[], today: string): PageMeta[] {
   if (events.length === 0) return [];
@@ -301,6 +364,7 @@ export function seoPages(
       jsonLd: [placesLd(), crumbsLd([['Lugares', PLACES_PATH]])],
       listed: true,
     },
+    ...blogPages(),
     ...familyPages(missions),
     ...landingPages(events, today),
     ...presentCategories(events).map<PageMeta>((c) => {
@@ -473,6 +537,7 @@ export function llmsTxt(missions: readonly Mission[], events: readonly AgendaEve
       ? [`- [De visita en Buenos Aires](${absoluteUrl(VISIT_PATH)}): guía rápida para turistas, con qué hay hoy, actividades por zona, cómo moverse y un glosario porteño.`]
       : []),
     `- [Lugares para ir en Buenos Aires](${absoluteUrl(PLACES_PATH)}): ${PLACES.length} museos, parques, ferias y paseos por zona, más escapadas cerca, con cómo llegar.`,
+    ...POSTS.filter((p) => p.status === 'published').map((p) => `- [${p.title}](${absoluteUrl(postPath(p.slug))}): ${p.description}`),
     `- [Cómo funciona y preguntas frecuentes](${absoluteUrl('/como-funciona')})`,
     '',
     ...(events.length > 0
@@ -494,7 +559,7 @@ export function headersFile(indexing = INDEXING_ENABLED): string {
   return [
     '# Generado por scripts/prerender.mjs (no editar a mano).',
     '/*',
-    "  Content-Security-Policy: default-src 'self'; script-src 'self' https://static.cloudflareinsights.com; style-src 'self'; img-src 'self' data:; font-src 'self'; connect-src 'self' https://cloudflareinsights.com; object-src 'none'; base-uri 'self'; form-action 'self'; frame-ancestors 'none'",
+    "  Content-Security-Policy: default-src 'self'; script-src 'self' https://static.cloudflareinsights.com https://www.googletagmanager.com; style-src 'self'; img-src 'self' data: https://*.google-analytics.com https://*.googletagmanager.com; font-src 'self'; connect-src 'self' https://cloudflareinsights.com https://*.google-analytics.com https://*.analytics.google.com https://www.googletagmanager.com; object-src 'none'; base-uri 'self'; form-action 'self'; frame-ancestors 'none'",
     '  X-Content-Type-Options: nosniff',
     '  Referrer-Policy: strict-origin-when-cross-origin',
     '  Permissions-Policy: geolocation=(), camera=(), microphone=(), payment=(), usb=(), interest-cohort=()',
