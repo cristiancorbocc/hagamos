@@ -2918,12 +2918,6 @@ h3,
   }
 }
 
-
-/* Con el aviso a la vista, el foco no queda tapado por él (WCAG 2.4.11). */
-html:has(.consent-bar) {
-  scroll-padding-bottom: 14rem;
-}
-
 /* ---------- Blog ---------- */
 
 .blog-post {
