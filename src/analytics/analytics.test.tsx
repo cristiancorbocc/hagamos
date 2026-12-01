@@ -39,6 +39,7 @@ describe('medición con permiso', () => {
   });
 
   it('sin ID configurado no hay aviso ni carga', async () => {
+    vi.doMock('../config/site', async (orig) => ({ ...(await orig<object>()), GA_MEASUREMENT_ID: '' }));
     const { ConsentBar } = await import('../components/ConsentBar');
     const { RouterProvider } = await import('../router');
     render(
@@ -73,5 +74,12 @@ describe('medición con permiso', () => {
     fireEvent.click(screen.getByRole('button', { name: 'Dale' }));
     expect(localStorage.getItem(CONSENT_KEY)).toBe('granted');
     expect(document.head.querySelector('script[src*="googletagmanager"]')).not.toBeNull();
+  });
+});
+
+describe('ID de Google Analytics del sitio', () => {
+  it('tiene el formato de un ID de medición de GA4', async () => {
+    const { GA_MEASUREMENT_ID } = await import('../config/site');
+    expect(GA_MEASUREMENT_ID).toMatch(/^G-[A-Z0-9]{6,12}$/);
   });
 });

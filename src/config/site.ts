@@ -6,7 +6,7 @@ export const SITE_NAME = 'Che, hagamos';
  * ID de medición de Google Analytics 4 (“G-XXXXXXXXXX”). Vacío = no se carga GA ni se muestra el aviso.
  * No es un secreto: va en el HTML público de cualquier sitio que usa GA.
  */
-export const GA_MEASUREMENT_ID = '';
+export const GA_MEASUREMENT_ID = 'G-Q683RLYTVP';
 
 /** Contacto público del proyecto (comentarios, “Sumá tu evento”, prensa). */
 export const CONTACT_EMAIL = 'chehagamos@gmail.com';
