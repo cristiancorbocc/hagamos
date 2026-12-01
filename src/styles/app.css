@@ -3088,3 +3088,25 @@ h3,
 .event-card .card-photo {
   aspect-ratio: 21 / 9;
 }
+
+/* ---------- Imagen de marca del inicio ---------- */
+
+.hero-top {
+  display: grid;
+  gap: var(--s4);
+}
+
+.hero-art img {
+  display: block;
+  width: 100%;
+  height: auto;
+  border-radius: var(--r-card);
+}
+
+@media (min-width: 768px) {
+  .hero-top {
+    grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr);
+    align-items: center;
+    gap: var(--s6);
+  }
+}

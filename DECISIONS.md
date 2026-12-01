@@ -356,3 +356,13 @@ Verificación: lint, typecheck, 310/310 tests, build con 20 páginas pre-renderi
 - 9 fotos nuevas de Wikimedia Commons (scripts/extra-photos.json → public/fotos, créditos al pie de /lugares).
   Se descartaron 2 tras revisarlas: Picadero (salían árboles) y una de tango con caras de chicos.
 - JS inicial 149,2/150 kB: queda casi sin margen. Lo próximo que sume peso al inicio tiene que sacar otro tanto.
+
+## Iteración 26 (01/12/2026): imagen de marca en el inicio
+
+- Pedido del dueño: una imagen arriba del inicio que sea “de marca”, no una foto suelta.
+- Concepto: **un chat de grupo**. Es el corazón de la marca (el globo con tres puntos del logo = alguien escribiendo; el
+  producto termina en “mandalo al grupo”). Globos en Noche, Blanco y Sol sobre el naranja fileteado, la tipografía del logo
+  (Archivo ExtraBold, trazada a vector) y fotos reales de Buenos Aires. Voz rioplatense: “Che, ¿salimos?”,
+  “¿Picnic en el Rosedal?”, “¡Dale! Voy”.
+- Escritorio: a la derecha del título (1120×700). Celular: franja 2:1 debajo del texto, sin bajar demasiado los botones de
+  “¿Con quién salís?”. Carga con prioridad (es lo primero que se ve), ~60–80 kB. Se regenera con `node scripts/hero-image.mjs`.

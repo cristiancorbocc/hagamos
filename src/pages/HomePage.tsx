@@ -36,9 +36,25 @@ export function HomePage() {
   return (
     <div className="home">
       <section className="hero">
-        <p className="eyebrow">Planes en Buenos Aires</p>
-        <PageHeading title="Che, ¿qué hacemos hoy?" className="display" />
-        <p className="lead">Decime con quién salís y te tiro tres planes al toque. Sin registrarte, sin vueltas.</p>
+        <div className="hero-top">
+          <div>
+            <p className="eyebrow">Planes en Buenos Aires</p>
+            <PageHeading title="Che, ¿qué hacemos hoy?" className="display" />
+            <p className="lead">Decime con quién salís y te tiro tres planes al toque. Sin registrarte, sin vueltas.</p>
+          </div>
+          {/* Imagen de marca: un chat de grupo (scripts/hero-image.mjs). En el celular, una franja más baja. */}
+          <picture className="hero-art">
+            <source media="(min-width: 768px)" srcSet="/marca/hero-ancho.webp" width={1120} height={700} />
+            <img
+              src="/marca/hero-franja.webp"
+              width={1000}
+              height={500}
+              alt="Chat de amigos: «Che, ¿salimos?», dos propuestas con fotos de Buenos Aires y la respuesta «¡Dale! Voy»."
+              fetchPriority="high"
+              decoding="async"
+            />
+          </picture>
+        </div>
 
         <div className="who" role="group" aria-labelledby="who-label">
           <p id="who-label" className="who-label">
