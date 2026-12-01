@@ -1,0 +1,35 @@
+import type { Post } from '../posts';
+
+const post: Post = {
+  slug: 'que-hacer-con-chicos-en-buenos-aires',
+  title: 'Qué hacer con chicos en Buenos Aires, según la edad',
+  description:
+    'Planes y lugares para salir con chicos en Buenos Aires: de bebés a más de 6 años, en casa y afuera, sin gasto obligatorio.',
+  published: '2026-11-30',
+  status: 'published',
+  query: 'qué hacer con chicos en buenos aires',
+  blocks: [
+    { type: 'p', text: 'Lo que funciona con un bebé no sirve para uno de 7, y al revés. Por eso esta guía separa los planes por edad y suma lugares de la ciudad pensados para ir con chicos.' },
+    { type: 'h2', text: 'Con bebés (0 a 1 año)' },
+    { type: 'p', text: 'Planes cortos y tranquilos: explorar con las manos, mirar y escuchar, siempre a su ritmo.' },
+    { type: 'plans', audience: 'family', ages: 'baby', limit: 4 },
+    { type: 'h2', text: 'De 1 a 3 años' },
+    { type: 'plans', audience: 'family', ages: 'toddler', limit: 4 },
+    { type: 'h2', text: 'De 3 a 6 años' },
+    { type: 'plans', audience: 'family', ages: 'preschool', limit: 4 },
+    { type: 'h2', text: 'De 6 años en adelante' },
+    { type: 'plans', audience: 'family', ages: 'kid', limit: 4 },
+    { type: 'cta', to: '/familia', label: 'Ver todos los planes en familia' },
+    { type: 'h2', text: 'Lugares para ir con chicos' },
+    { type: 'placesWhere', kids: true, limit: 8 },
+    {
+      type: 'faq',
+      items: [
+        { q: '¿Qué hacer con chicos en Buenos Aires?', a: 'Parques como los Bosques de Palermo, el Jardín Botánico o la Reserva Ecológica, museos como el Planetario o el de Ciencias Naturales, y planes en casa separados por edad, todos sin gasto obligatorio.' },
+        { q: '¿Hay planes para bebés?', a: 'Sí. En “En familia” hay planes pensados para 0 a 1 año, como la canasta de tesoros o el rato de piso con espejo, cada uno con sus notas de seguridad.' },
+      ],
+    },
+  ],
+};
+
+export default post;

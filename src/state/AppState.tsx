@@ -1,5 +1,5 @@
 // Estado global: catálogo de esta build, datos de invitado (localStorage), sesión
-// (sessionStorage), selector y avisos accesibles. Todo local: no hay red.
+// (sessionStorage), selector y avisos accesibles. Todo local: la única salida es la medición con permiso.
 
 import {
   createContext,
@@ -10,6 +10,7 @@ import {
   useState,
   type ReactNode,
 } from 'react';
+import { trackEvent } from '../analytics/analytics';
 import { AVAILABLE_MISSIONS, INCLUDE_DRAFTS } from '../content/catalog';
 import { personalizationFrom } from '../domain/personalization';
 import { DEFAULT_PREFERENCES, MAX_RESULTS, recommend } from '../domain/recommender';
@@ -193,6 +194,16 @@ export function AppStateProvider({
           ...(result.messageKey ? { messageKey: result.messageKey } : {}),
         },
       };
+      trackEvent(result.missions.length > 0 ? 'generate_plans' : 'no_results', {
+        content_type: 'plan',
+        audience: prefs.audience,
+        ages: prefs.ages,
+        duration: prefs.duration,
+        budget: prefs.budget,
+        setting: prefs.setting,
+        results: result.missions.length,
+        recycled,
+      });
       commitSession(next);
       setDraftPrefs(prefs);
       setPhase('results');
@@ -214,6 +225,7 @@ export function AppStateProvider({
   const save = useCallback(
     (id: string) => {
       commitGuest((prev) => withSaved(prev, id, now()));
+      trackEvent('save_plan', { content_type: 'plan', item_id: id });
       announce(`Listo, quedó en “Para después” (${persistNote}).`);
     },
     [commitGuest, now, announce, persistNote],

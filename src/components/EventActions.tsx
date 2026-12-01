@@ -13,14 +13,14 @@ export function EventActions({ event: e, compact = false }: { event: AgendaEvent
   const external = ' (se abre en otra pestaña)';
   return (
     <div className="card-actions">
-      <a className={compact ? 'btn btn--secondary btn--small' : 'btn btn--primary'} href={e.ticketUrl ?? e.sourceUrl} target="_blank" rel="noopener noreferrer">
+      <a className={compact ? 'btn btn--secondary btn--small' : 'btn btn--primary'} href={e.ticketUrl ?? e.sourceUrl} target="_blank" rel="noopener noreferrer" data-ev="ticket_click" data-ev-type="event" data-ev-id={e.id} data-ev-label={e.category}>
         {e.ticketUrl ? 'Entradas' : 'Ver en la fuente'}
         <span className="visually-hidden">
           : {title}
           {external}
         </span>
       </a>
-      <a className={compact ? 'btn btn--secondary btn--small' : 'btn btn--secondary'} href={eventWhatsappUrl(e)} target="_blank" rel="noopener noreferrer">
+      <a className={compact ? 'btn btn--secondary btn--small' : 'btn btn--secondary'} href={eventWhatsappUrl(e)} target="_blank" rel="noopener noreferrer" data-ev="share" data-ev-type="event" data-ev-id={e.id} data-ev-label="whatsapp">
         WhatsApp
         <span className="visually-hidden">
           : mandar “{title}”{external}
@@ -31,6 +31,9 @@ export function EventActions({ event: e, compact = false }: { event: AgendaEvent
           className="btn btn--secondary"
           href={icsDataUrl(e)}
           download={icsFileName(e)}
+          data-ev="add_to_calendar"
+          data-ev-type="event"
+          data-ev-id={e.id}
           onClick={(ev) => {
             if (downloadIcs(e)) {
               ev.preventDefault();
@@ -42,7 +45,7 @@ export function EventActions({ event: e, compact = false }: { event: AgendaEvent
         </a>
       )}
       {!compact && (
-        <a className="btn btn--quiet" href={mapsUrl(e)} target="_blank" rel="noopener noreferrer">
+        <a className="btn btn--quiet" href={mapsUrl(e)} target="_blank" rel="noopener noreferrer" data-ev="directions_click" data-ev-type="event" data-ev-id={e.id}>
           Cómo llegar
           <span className="visually-hidden">
             : {title}
@@ -51,7 +54,7 @@ export function EventActions({ event: e, compact = false }: { event: AgendaEvent
         </a>
       )}
       {!compact && e.ticketUrl && (
-        <a className="btn btn--quiet" href={e.sourceUrl} target="_blank" rel="noopener noreferrer">
+        <a className="btn btn--quiet" href={e.sourceUrl} target="_blank" rel="noopener noreferrer" data-ev="ticket_click" data-ev-type="event" data-ev-id={e.id} data-ev-label="fuente">
           Más info en la fuente
           <span className="visually-hidden">
             : {title}

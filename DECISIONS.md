@@ -284,3 +284,16 @@ Verificación: lint, typecheck, 310/310 tests, build con 20 páginas pre-renderi
 - **Google Analytics 4, con permiso:** el código está listo (`src/analytics`), pero no se activa hasta cargar el ID en `GA_MEASUREMENT_ID` (`src/config/site.ts`). Con ID, aparece un aviso ("¿Nos dejás contar tus visitas?") y GA se carga solo si la persona acepta; la elección se cambia en Cómo funciona. Se manda solo la ruta (nunca la búsqueda) y van apagadas las señales de publicidad. CSP preparada. Los textos de privacidad cambian solos según haya o no medición; se corrigió la frase sobre Cloudflare Web Analytics, que nunca llegó a activarse.
 - **Blog (`/blog`):** cuatro guías (gratis, con lluvia, con chicos por edad y barrios para turistas) armadas con bloques que muestran lugares y planes reales del sitio, con FAQ. Cada artículo se pre-renderiza con BlogPosting, FAQPage y migas, y figura en `llms.txt`. El código del blog se baja solo al abrirlo (no suma peso inicial). Los borradores no se pre-renderizan.
 - **Google Analytics activado (2026-11-30):** ID `G-Q683RLYTVP` en `GA_MEASUREMENT_ID`. El dueño había mandado primero un contenedor de Tag Manager (`GTM-5D7ZVNKB`); se eligió GA4 directo porque es más simple, no permite inyectar código fuera del repo y funciona con el aviso de permiso. El contenedor queda sin usar.
+
+## Iteración 21 (30/11/2026): eventos de GA, blog a escala y datos para la rutina diaria
+
+- **Eventos de Google Analytics** (docs/ANALYTICS_EVENTOS.md): generate_plans, no_results, save_plan, share, ticket_click,
+  add_to_calendar, directions_click, agenda_filter, blog_cta, install_app, contact_click. Solo con permiso y solo valores
+  cerrados (nunca lo que la persona escribe). Los links se miden con atributos `data-ev` y un solo listener (+0,8 kB).
+- **Blog a escala**: un archivo por artículo (src/blog/articulos/), campo `query` (la búsqueda que responde, única) y
+  controles de calidad para los artículos desde el 1/12 (src/blog/quality.test.ts): 350+ palabras propias, 3 subtítulos,
+  datos del sitio, un botón, 2–5 preguntas, sin títulos casi iguales. Plan: docs/PLAN_BLOG.md (3 por día).
+- **Reporte diario de GA** (.github/workflows/analytics-diario.yml + scripts/ga-report.mjs → content/analytics/latest.json).
+  Necesita dos secretos que carga el dueño (docs/ANALYTICS_CONECTOR.md); sin ellos no hace nada.
+- **Pendiente del dueño**: secretos de GA, eventos clave y dimensiones en GA, decidir aprobación del blog y la indexación.
+- JS inicial 148,2/150 kB: lo próximo que sume peso tiene que sacar otro tanto.

@@ -10,6 +10,10 @@ export function WhatsAppButton({ mission, className = 'btn btn--secondary' }: { 
       href={whatsappUrl(buildShareData(mission, SITE_URL))}
       target="_blank"
       rel="noopener noreferrer"
+      data-ev="share"
+      data-ev-type="plan"
+      data-ev-id={mission.id}
+      data-ev-label="whatsapp"
     >
       WhatsApp<span className="visually-hidden">: mandar “{mission.title}” (se abre en otra pestaña)</span>
     </a>

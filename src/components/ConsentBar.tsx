@@ -1,5 +1,5 @@
 import { useEffect, useState } from 'react';
-import { analyticsEnabled, loadAnalytics, readConsent, saveConsent, trackPageview, type Consent } from '../analytics/analytics';
+import { analyticsEnabled, installClickTracking, loadAnalytics, readConsent, saveConsent, trackPageview, type Consent } from '../analytics/analytics';
 import { Link, useRouter } from '../router';
 
 const storage = () => {
@@ -19,7 +19,10 @@ export function ConsentBar() {
   const [consent, setConsent] = useState<Consent | null>(() => (analyticsEnabled() ? readConsent(storage()) : 'denied'));
 
   useEffect(() => {
-    if (consent === 'granted') loadAnalytics();
+    if (consent === 'granted') {
+      loadAnalytics();
+      installClickTracking();
+    }
   }, [consent]);
 
   useEffect(() => {
@@ -61,7 +64,10 @@ export function ConsentSetting() {
     setConsent(next);
     // Apagar la medición ya cargada exige recargar la página.
     if (next === 'denied' && typeof window !== 'undefined') window.location.reload();
-    else loadAnalytics();
+    else {
+      loadAnalytics();
+      installClickTracking();
+    }
   };
   return (
     <p>

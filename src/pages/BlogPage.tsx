@@ -71,7 +71,7 @@ function BlockView({ block: b, index }: { block: Block; index: number }) {
     case 'cta':
       return (
         <p className="blog-cta">
-          <Link to={b.to} className="btn btn--primary">
+          <Link to={b.to} className="btn btn--primary" data-ev="blog_cta" data-ev-type="post" data-ev-label={b.to}>
             {b.label}
           </Link>
         </p>

@@ -2,6 +2,7 @@ import { useId, useRef, useState } from 'react';
 import { SITE_URL } from '../config/site';
 import { buildShareData, shareIdea, shareText } from '../domain/share';
 import type { Mission } from '../domain/types';
+import { trackEvent } from '../analytics/analytics';
 import { useAppState } from '../state/AppState';
 
 interface ShareButtonProps {
@@ -23,6 +24,7 @@ export function ShareButton({ mission, className = 'btn btn--secondary' }: Share
     // Siempre el link público único (también desde previews o localhost).
     const data = buildShareData(mission, SITE_URL);
     const outcome = await shareIdea(data);
+    trackEvent('share', { content_type: 'plan', item_id: mission.id, label: outcome });
     setBusy(false);
     if (outcome === 'copied') announce('Copiado. Pegalo donde quieras.');
     if (outcome === 'manual') {

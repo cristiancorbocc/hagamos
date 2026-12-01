@@ -1,6 +1,7 @@
 import { useState, useSyncExternalStore } from 'react';
 import { canInstall, isIosSafariNotInstalled, onInstallAvailabilityChange, promptInstall } from '../pwa';
 import { useAnnounce } from '../state/AppState';
+import { trackEvent } from '../analytics/analytics';
 
 /**
  * “Sumala a tu inicio”: en Android/Chrome usa el aviso nativo; en iPhone explica cómo hacerlo.
@@ -21,7 +22,10 @@ export function InstallApp() {
           type="button"
           className="btn btn--primary"
           onClick={async () => {
-            if (await promptInstall()) announce('¡Listo! Ya la tenés en tu pantalla de inicio.');
+            if (await promptInstall()) {
+              trackEvent('install_app');
+              announce('¡Listo! Ya la tenés en tu pantalla de inicio.');
+            }
           }}
         >
           Instalar la app

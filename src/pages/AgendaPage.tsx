@@ -1,4 +1,5 @@
 import { useEffect, useRef, useState, type MouseEvent } from 'react';
+import { trackEvent } from '../analytics/analytics';
 import { CategoryIcon } from '../components/CategoryIcon';
 import { EventActions } from '../components/EventActions';
 import { ScrollRail } from '../components/ScrollRail';
@@ -183,6 +184,28 @@ export function AgendaPage({ events = AGENDA_EVENTS, now, fixedCategory, landing
   const selectedDay = searching ? null : when === 'today' ? today : isPreset(when) ? null : when;
   const inStrip = selectedDay !== null && days.some((d) => d.iso === selectedDay);
   const cardDay = (e: AgendaEvent) => selectedDay ?? nextDate(e, today);
+
+  // Medición (solo con permiso): qué filtros se usan y cuándo una búsqueda queda vacía. Nunca el texto buscado.
+  // Espera un segundo para contar una sola vez a quien toca varios filtros seguidos o escribe.
+  const filterKey = `${String(when)}|${onlyFree}|${zone}|${searching}`;
+  const lastTracked = useRef(filterKey);
+  useEffect(() => {
+    if (filterKey === lastTracked.current) return;
+    const t = setTimeout(() => {
+      lastTracked.current = filterKey;
+      const params = {
+        content_type: 'agenda',
+        when: isPreset(when) ? when : 'dia',
+        free: onlyFree,
+        where: zone.startsWith('b:') ? 'barrio' : zone,
+        category: fixedCategory ?? 'todas',
+        search: searching,
+        results: visible.length,
+      };
+      trackEvent(visible.length > 0 ? 'agenda_filter' : 'no_results', params);
+    }, 1000);
+    return () => clearTimeout(t);
+  }, [filterKey, when, onlyFree, zone, fixedCategory, searching, visible.length]);
 
   const clearAll = () => {
     setWhen('all');
@@ -493,7 +516,7 @@ export function AgendaPage({ events = AGENDA_EVENTS, now, fixedCategory, landing
         de ir, confirmá días, horarios y precios en la fuente.
       </p>
       <p className="agenda-source">
-        ¿Organizás algo en la ciudad? <a href={contactLink('Quiero sumar mi evento')}>Sumá tu evento</a>.
+        ¿Organizás algo en la ciudad? <a href={contactLink('Quiero sumar mi evento')} data-ev="contact_click" data-ev-label="sumar_evento">Sumá tu evento</a>.
       </p>
     </div>
   );

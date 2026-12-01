@@ -1,0 +1,44 @@
+# Reporte diario de Google Analytics: todos los días a las 7:30 de Buenos Aires (10:30 UTC) baja los números
+# agregados de GA4 a content/analytics/latest.json para que la rutina diaria de Claude decida mejoras con datos.
+# Secretos: GA_PROPERTY_ID y GA_SA_KEY (ver docs/ANALYTICS_CONECTOR.md). Sin secretos no hace nada.
+# Para apagarlo: GitHub → Actions → "Analytics diario" → "Disable workflow".
+name: Analytics diario
+
+on:
+  schedule:
+    - cron: '30 10 * * *'
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: analytics
+  cancel-in-progress: false
+
+jobs:
+  reporte:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version-file: .nvmrc
+      - name: Bajar reporte de GA4
+        env:
+          GA_PROPERTY_ID: ${{ secrets.GA_PROPERTY_ID }}
+          GA_SA_KEY: ${{ secrets.GA_SA_KEY }}
+        run: node scripts/ga-report.mjs
+      - name: Guardar si hay reporte nuevo
+        run: |
+          if [ -z "$(git status --porcelain -- content/analytics)" ]; then
+            echo "Sin reporte nuevo."
+            exit 0
+          fi
+          git config user.name "hagamos-analytics-bot"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add content/analytics
+          git commit -m "Analytics: reporte $(date -u +%F)"
+          git pull --rebase origin main
+          git push

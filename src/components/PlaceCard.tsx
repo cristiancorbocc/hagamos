@@ -17,7 +17,7 @@ export function PlaceCard({ place: p, headingLevel = 3 }: { place: Place; headin
       <p className="event-where">{p.barrio}</p>
       <p className="place-why">{p.why}</p>
       <div className="card-actions">
-        <a className="btn btn--secondary btn--small" href={placeMapUrl(p)} target="_blank" rel="noopener noreferrer">
+        <a className="btn btn--secondary btn--small" href={placeMapUrl(p)} target="_blank" rel="noopener noreferrer" data-ev="directions_click" data-ev-type="place" data-ev-id={p.id}>
           Cómo llegar<span className="visually-hidden">: {p.name} (se abre en otra pestaña)</span>
         </a>
       </div>

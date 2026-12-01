@@ -1,7 +1,7 @@
 // Medición con Google Analytics 4, solo con permiso.
 // - Sin ID configurado (GA_MEASUREMENT_ID vacío) no se carga nada y el sitio no muestra el aviso.
 // - Con ID: el aviso pregunta una vez; GA se carga solo si la persona dice que sí.
-// - Nunca se mandan datos de lo que alguien guarda o busca: solo qué páginas se ven.
+// - Nunca se manda lo que alguien escribe ni datos personales: páginas vistas y eventos con valores cerrados.
 import { GA_MEASUREMENT_ID } from '../config/site';
 
 export type Consent = 'granted' | 'denied';
@@ -58,6 +58,58 @@ export function loadAnalytics(id = GA_MEASUREMENT_ID, w: Window & AnalyticsWindo
 export function trackPageview(path: string, title: string, w: AnalyticsWindow = window as AnalyticsWindow): void {
   if (!loaded || !w.gtag) return;
   w.gtag('event', 'page_view', { page_path: path, page_title: title, page_location: `${window.location.origin}${path}` });
+}
+
+/**
+ * Eventos que medimos. Solo valores cerrados (ids del catálogo, categorías, opciones de filtros): nunca texto que
+ * alguien escribió, ubicación ni datos personales. La lista vive en docs/ANALYTICS_EVENTOS.md.
+ */
+export type EventName =
+  | 'generate_plans' // pidió planes en Ideas
+  | 'no_results' // una búsqueda de planes o de agenda quedó vacía (señal de UX)
+  | 'save_plan' // guardó un plan para después
+  | 'share' // compartió (WhatsApp o el botón Compartir)
+  | 'ticket_click' // fue a entradas o a la fuente de una actividad (clave)
+  | 'add_to_calendar' // agendó una actividad (clave)
+  | 'directions_click' // tocó Cómo llegar (clave)
+  | 'agenda_filter' // usó un filtro de la agenda
+  | 'blog_cta' // desde un artículo, fue a otra parte del sitio
+  | 'install_app' // instaló la app
+  | 'contact_click'; // tocó un link de contacto
+
+export type EventParams = Record<string, string | number | boolean | undefined>;
+
+/** Manda un evento si la persona dio permiso y GA está cargado. Si no, no hace nada. */
+export function trackEvent(name: EventName, params: EventParams = {}, w: AnalyticsWindow = (typeof window === 'undefined' ? {} : window) as AnalyticsWindow): void {
+  if (!loaded || !w.gtag) return;
+  const clean: Record<string, string | number | boolean> = {};
+  for (const [k, v] of Object.entries(params)) if (v !== undefined) clean[k] = typeof v === 'string' ? v.slice(0, 100) : v;
+  w.gtag('event', name, clean);
+}
+
+/**
+ * Clicks medidos por atributo, para no llenar los componentes de código: un link con data-ev="ticket_click"
+ * (y opcionales data-ev-type, data-ev-id, data-ev-label) manda ese evento al tocarlo.
+ */
+export function eventFromElement(target: EventTarget | null): { name: EventName; params: EventParams } | null {
+  const el = target instanceof Element ? target.closest<HTMLElement>('[data-ev]') : null;
+  if (!el) return null;
+  const { ev, evType, evId, evLabel } = el.dataset;
+  return { name: ev as EventName, params: { content_type: evType, item_id: evId, label: evLabel } };
+}
+
+let clicksInstalled = false;
+export function installClickTracking(doc: Document = document): void {
+  if (clicksInstalled) return;
+  clicksInstalled = true;
+  doc.addEventListener(
+    'click',
+    (e) => {
+      const found = eventFromElement(e.target);
+      if (found) trackEvent(found.name, found.params);
+    },
+    { capture: true },
+  );
 }
 
 /** Para tests. */
