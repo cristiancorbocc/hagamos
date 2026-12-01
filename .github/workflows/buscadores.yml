@@ -1,0 +1,29 @@
+# Avisar a buscadores: después de cada publicación y una vez por día (10:30 de Buenos Aires, después de la rutina
+# diaria), manda las URLs del sitemap a IndexNow (Bing, Yandex y otros). Google lee el sitemap por su cuenta.
+# Espera 4 minutos para que Cloudflare termine de publicar. Sin secretos.
+name: Avisar a buscadores
+
+on:
+  push:
+    branches: [main]
+  schedule:
+    - cron: '30 13 * * *'
+  workflow_dispatch:
+
+concurrency:
+  group: buscadores
+  cancel-in-progress: true
+
+jobs:
+  indexnow:
+    runs-on: ubuntu-latest
+    timeout-minutes: 8
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version-file: .nvmrc
+      - name: Esperar a que Cloudflare publique
+        if: github.event_name == 'push'
+        run: sleep 240
+      - run: node scripts/indexnow.mjs

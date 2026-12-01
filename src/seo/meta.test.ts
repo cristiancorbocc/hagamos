@@ -32,8 +32,8 @@ const TEMPLATE =
   '<!doctype html><html lang="es-AR"><head><meta name="robots" content="noindex" /><meta name="description" content="x" /><title>Viejo</title></head><body><div id="root"></div></body></html>';
 
 describe('interruptor de indexación', () => {
-  it('está apagado hasta aprobar el nombre (decisión del CEO)', () => {
-    expect(INDEXING_ENABLED).toBe(false);
+  it('está prendido (decisión del dueño, 30/11/2026)', () => {
+    expect(INDEXING_ENABLED).toBe(true);
   });
 
   it('apagado: noindex, robots bloquea todo, X-Robots-Tag presente', () => {

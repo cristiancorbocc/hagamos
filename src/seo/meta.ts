@@ -1,7 +1,7 @@
 // Metadatos por página, datos estructurados (schema.org) y archivos para buscadores.
 // Funciones puras: las usa el prerender del build y los tests.
 
-import { INDEXING_ENABLED, SITE_DESCRIPTION, SITE_NAME, SITE_URL } from '../config/site';
+import { GOOGLE_SITE_VERIFICATION, INDEXING_ENABLED, SITE_DESCRIPTION, SITE_NAME, SITE_URL } from '../config/site';
 import { AUDIENCE_LABEL, costLabel, minutesLabel } from '../domain/labels';
 import { audiencesOf } from '../domain/recommender';
 import { ideaPath } from '../domain/share';
@@ -458,6 +458,7 @@ export function headTags(page: PageMeta, indexing = INDEXING_ENABLED): string {
     `<title>${escapeText(page.title)}</title>`,
     `<meta name="description" content="${escapeAttr(page.description)}" />`,
     `<meta name="robots" content="${robotsContent(indexing && !page.noindex)}" />`,
+    ...(GOOGLE_SITE_VERIFICATION ? [`<meta name="google-site-verification" content="${escapeAttr(GOOGLE_SITE_VERIFICATION)}" />`] : []),
     ...(page.noindex ? [] : [`<link rel="canonical" href="${url}" />`]),
     `<meta property="og:site_name" content="${SITE_NAME}" />`,
     `<meta property="og:locale" content="es_AR" />`,

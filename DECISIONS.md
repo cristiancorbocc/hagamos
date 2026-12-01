@@ -310,3 +310,13 @@ Verificación: lint, typecheck, 310/310 tests, build con 20 páginas pre-renderi
   Los controles de calidad ahora aplican a todo artículo que no sea de los cuatro originales.
 - **Blog con publicación automática** (decisión del dueño, mismo día): los artículos que pasan los controles se publican
   solos; el dueño revisa después. Los tres de hoy quedaron publicados. Planes y lugares siguen requiriendo aprobación.
+
+## Iteración 23 (30/11/2026): el sitio se abre a buscadores
+
+- **Indexación prendida** (decisión del dueño: “no todos están registrados en el INPI, publicalo en Google”).
+  INDEXING_ENABLED = true: robots.txt abierto (salvo /guardadas), meta robots index/follow, sitemap con 213 páginas.
+  Riesgo aceptado por el dueño: el nombre no tiene búsqueda de marca hecha; si hubiera que cambiarlo, se redirige.
+- **IndexNow** (Bing, Yandex y otros): clave pública en public/<clave>.txt y .github/workflows/buscadores.yml, que manda
+  el sitemap después de cada publicación y una vez por día. Google no usa IndexNow: lee el sitemap y Search Console.
+- **Search Console**: listo para la etiqueta de verificación (GOOGLE_SITE_VERIFICATION en src/config/site.ts); falta
+  que el dueño cree la propiedad y pase el código.

@@ -16,11 +16,17 @@ export const contactLink = (subject: string) => `mailto:${CONTACT_EMAIL}?subject
 export const SITE_URL = 'https://hagamos.pages.dev';
 
 /**
- * INTERRUPTOR DE INDEXACIÓN (decisión del CEO, 2026-11-10): `false` hasta aprobar el nombre
- * (búsqueda INPI). Con `false`: noindex en todas las páginas y robots.txt bloquea todo.
+ * INTERRUPTOR DE INDEXACIÓN. Prendido por decisión del dueño el 30/11/2026 (antes esperaba la búsqueda INPI del nombre).
  * Con `true`: Google, Bing y los buscadores con IA pueden indexar y citar el sitio.
+ * Con `false`: noindex en todas las páginas y robots.txt bloquea todo.
  */
-export const INDEXING_ENABLED = false;
+export const INDEXING_ENABLED = true;
+
+/** Código de Google Search Console (método “etiqueta HTML”). Vacío = no se agrega la etiqueta. */
+export const GOOGLE_SITE_VERIFICATION = '';
+
+/** Clave de IndexNow (Bing, Yandex, Seznam…): avisa al instante cuando hay páginas nuevas. Es pública por diseño. */
+export const INDEXNOW_KEY = '4d3730fa0c98384c24f9d7cd83683be8';
 
 export const SITE_DESCRIPTION =
   'Planes en Buenos Aires en pareja, con amigos, en grupo o en familia: decí con quién salís y recibí tres ideas al toque, más la agenda de la ciudad. Sin cuenta.';
