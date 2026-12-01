@@ -6,7 +6,7 @@ const post: Post = {
   description:
     'Ideas para una cita o una tarde en pareja en Buenos Aires: paseos lindos, cultura, planes en casa y la agenda de la semana, sin gasto obligatorio.',
   published: '2026-11-30',
-  status: 'draft',
+  status: 'published',
   query: 'qué hacer en pareja en buenos aires',
   blocks: [
     { type: 'p', text: 'En pareja, Buenos Aires rinde mucho: hay paseos junto al agua, museos para recorrer sin apuro, cafés con historia y una agenda cultural que cambia todas las semanas. La clave es elegir algo distinto a lo de siempre y dejar el celular un rato. Acá van ideas para todos los presupuestos, de día y de noche, afuera o en casa.' },

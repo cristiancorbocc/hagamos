@@ -27,7 +27,7 @@ Reglas de cada artículo (las controla quality.test.ts):
 - Arranca con un párrafo que responde la pregunta en 2 o 3 frases. Eso es lo que citan los asistentes de IA (AEO/GEO).
 - Nada de horarios ni precios; nada que no se pueda sostener. Solo lugares que existen en src/places/places.ts.
 - Título de hasta 80 caracteres y descripción de hasta 160, sin repetir los de otro artículo.
-- Nace como borrador (`status: 'draft'`) hasta que se decida otra cosa (ver "Aprobación").
+- Se publica directo (`status: 'published'`) si pasa los controles (ver "Aprobación").
 
 ## Banco de temas (para ir tachando)
 
@@ -49,12 +49,9 @@ La rutina suma temas nuevos al banco cuando los datos de Analytics muestren bús
 
 ## Aprobación
 
-Hoy los artículos nacen como borrador y los publica una persona (regla del paquete: el contenido nuevo no se aprueba solo).
-A 3 por día son 21 por semana para revisar. Dos caminos, a decidir por el dueño:
-
-- **A. Aprobación en lote** (actual): el dueño dice "aprobá los borradores del blog" y Claude los pasa a publicados.
-- **B. Publicación automática con controles**: si pasan quality.test.ts y el check completo, la rutina los publica sola y
-  el dueño revisa después (puede despublicar cualquiera). Más rápido; requiere cambiar la regla por escrito en CLAUDE.md.
+**Publicación automática con controles** (decisión del dueño, 30/11/2026; queda escrita en CLAUDE.md): si un artículo pasa
+quality.test.ts y el check completo, la rutina lo publica sola. El dueño revisa después: para despublicar uno, alcanza con
+pedirlo (pasa a `status: 'draft'`). Si un artículo no llega a la vara, la rutina no lo publica: lo arregla o no lo escribe.
 
 ## Cómo se mide
 

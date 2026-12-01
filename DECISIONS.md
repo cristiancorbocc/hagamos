@@ -308,3 +308,5 @@ Verificación: lint, typecheck, 310/310 tests, build con 20 páginas pre-renderi
 - /lugares pasó a cargarse aparte (como el blog): con los créditos el JS inicial superaba el límite (151,3 kB); quedó en 148,3.
 - **Blog**: tres borradores del día, según docs/PLAN_BLOG.md: en pareja (evergreen), San Telmo (barrio) y verano (momento).
   Los controles de calidad ahora aplican a todo artículo que no sea de los cuatro originales.
+- **Blog con publicación automática** (decisión del dueño, mismo día): los artículos que pasan los controles se publican
+  solos; el dueño revisa después. Los tres de hoy quedaron publicados. Planes y lugares siguen requiriendo aprobación.

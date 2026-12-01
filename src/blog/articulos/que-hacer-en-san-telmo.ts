@@ -6,7 +6,7 @@ const post: Post = {
   description:
     'Guía de San Telmo para residentes y turistas: la feria, el mercado, el Parque Lezama y qué hay cerca en La Boca y Barracas.',
   published: '2026-11-30',
-  status: 'draft',
+  status: 'published',
   query: 'qué hacer en san telmo',
   blocks: [
     { type: 'p', text: 'San Telmo es el barrio con más historia de Buenos Aires: calles de adoquines, casonas antiguas, anticuarios y tango. Lo mejor es recorrerlo a pie, empezando por la Plaza Dorrego, siguiendo por el Mercado de San Telmo y terminando en el Parque Lezama. Los domingos la feria transforma la calle Defensa en un paseo enorme.' },
