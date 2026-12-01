@@ -3,6 +3,7 @@ import { PageHeading } from '../components/PageHeading';
 import { PlaceCard } from '../components/PlaceCard';
 import { PHOTO_CREDITS_ID, PLACES, PLACE_ZONES, placesIn, type PlaceZone } from '../places/places';
 import { PLACE_PHOTOS } from '../places/photos';
+import { EXTRA_PHOTOS } from '../photos/credits';
 
 const ZONE_TITLE: Record<PlaceZone, string> = {
   Centro: 'Centro',
@@ -99,6 +100,15 @@ export function PlacesPage() {
               </li>
             );
           })}
+        </ul>
+        <h3>Otras fotos del sitio (sedes y fotos ilustrativas de la agenda)</h3>
+        <ul>
+          {Object.values(EXTRA_PHOTOS).map((ph) => (
+            <li key={ph.file}>
+              {ph.file.replace(/.[a-z]+$/i, '')}: <a href={ph.page}>{ph.author}</a>,{' '}
+              {ph.licenseUrl ? <a href={ph.licenseUrl}>{ph.license}</a> : ph.license}
+            </li>
+          ))}
         </ul>
       </section>
     </div>

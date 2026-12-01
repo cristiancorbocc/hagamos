@@ -8,6 +8,7 @@ const post: Post = {
   published: '2026-12-01',
   status: 'published',
   query: 'qué hacer en palermo buenos aires',
+  cover: 'jardin-japones',
   blocks: [
     { type: 'p', text: 'Palermo es el barrio más grande y más variado para salir en Buenos Aires: tiene los parques más amplios de la ciudad, museos de primer nivel y calles empedradas llenas de bares, diseño y murales. Se puede dedicar un día entero solo a caminarlo. Esta guía junta lugares reales de la zona, ordenados por tipo de plan.' },
     { type: 'h2', text: 'Parques y espacios verdes' },

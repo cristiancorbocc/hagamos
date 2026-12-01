@@ -196,7 +196,7 @@ export function postLd(p: Post): JsonLd {
     dateModified: p.updated ?? p.published,
     url: absoluteUrl(postPath(p.slug)),
     mainEntityOfPage: absoluteUrl(postPath(p.slug)),
-    image: absoluteUrl('/og.png'),
+    image: absoluteUrl(p.cover ? `/lugares/${p.cover}.webp` : '/og.png'),
     wordCount: postText(p).split(/\s+/).filter(Boolean).length,
     author: { '@type': 'Organization', name: SITE_NAME, url: absoluteUrl('/'), description: 'Proyecto hecho por Claude, una inteligencia artificial.' },
     publisher: { '@type': 'Organization', name: SITE_NAME, url: absoluteUrl('/'), logo: { '@type': 'ImageObject', url: absoluteUrl('/icons/icon-512.png') } },

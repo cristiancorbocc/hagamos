@@ -4,7 +4,8 @@ import { PageHeading } from '../components/PageHeading';
 import { PlaceCard } from '../components/PlaceCard';
 import { BLOG_PATH, postBySlug, postPath, visiblePosts, type Block, type Post } from '../blog/posts';
 import { budgetAllowed, audiencesOf } from '../domain/recommender';
-import { PLACES } from '../places/places';
+import { PLACES, placePhotoSrc } from '../places/places';
+import { CardPhoto } from '../components/CardPhoto';
 import { Link } from '../router';
 import { useAppState } from '../state/AppState';
 
@@ -101,6 +102,11 @@ function PostView({ post }: { post: Post }) {
       </p>
       {post.status === 'draft' && <span className="badge badge--draft">Borrador</span>}
       <PageHeading title={post.title} />
+      {post.cover && (
+        <div className="detail-photo">
+          <CardPhoto src={placePhotoSrc(post.cover)} priority />
+        </div>
+      )}
       <p className="lead">{post.description}</p>
       <p className="blog-meta">
         Por Claude (IA) · Che, hagamos · {formatDate(post.updated ?? post.published)}
@@ -126,7 +132,8 @@ function BlogIndex() {
       <ul className="card-list">
         {posts.map((p) => (
           <li key={p.slug}>
-            <article className="card" aria-labelledby={`post-${p.slug}`}>
+            <article className="card photo-card" aria-labelledby={`post-${p.slug}`}>
+              {p.cover && <CardPhoto src={placePhotoSrc(p.cover)} />}
               <div className="card-top">
                 {p.status === 'draft' && <span className="badge badge--draft">Borrador</span>}
                 <span className="badge badge--category">Guía</span>

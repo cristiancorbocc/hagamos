@@ -1,11 +1,16 @@
 // Fotos de los lugares desde Wikimedia Commons (licencias libres, con crédito).
-// Uso: node scripts/place-photos.mjs <candidatos.json>  → public/lugares/<id>.webp + src/places/photos.ts
+// Uso: node scripts/place-photos.mjs <candidatos.json> [carpeta] [archivo.ts] [NOMBRE]
+//   Lugares: node scripts/place-photos.mjs scripts/place-photos.json
+//   Agenda:  node scripts/place-photos.mjs scripts/extra-photos.json public/fotos src/photos/credits.ts EXTRA_PHOTOS
 // "position" (opcional) fija el encuadre del recorte (por ejemplo "bottom"). Cada foto se recorta a 16:10 y se achica a 640×400 en WebP (~30 kB). El crédito (autor, licencia, link) es obligatorio.
 import fs from 'node:fs';
 import sharp from 'sharp';
 
 const UA = { 'user-agent': 'CheHagamosBot/1.0 (https://hagamos.pages.dev)' };
 const list = JSON.parse(fs.readFileSync(process.argv[2], 'utf8'));
+const OUT = process.argv[3] ?? 'public/lugares';
+const TS = process.argv[4] ?? 'src/places/photos.ts';
+const NAME = process.argv[5] ?? 'PLACE_PHOTOS';
 const out = [];
 for (const c of list) {
   if (!c.file) continue;
@@ -16,7 +21,7 @@ for (const c of list) {
   const license = md.LicenseShortName?.value ?? '';
   if (!/^(CC0|CC BY|Public domain)/i.test(license) || /NC|ND/.test(license)) { console.log('licencia no apta', c.id, license); continue; }
   const buf = Buffer.from(await (await fetch(info.thumburl ?? info.url, { headers: UA })).arrayBuffer());
-  await sharp(buf).rotate().resize(640, 400, { fit: 'cover', position: c.position ?? 'attention' }).webp({ quality: 62 }).toFile(`public/lugares/${c.id}.webp`);
+  await sharp(buf).rotate().resize(640, 400, { fit: 'cover', position: c.position ?? 'attention' }).webp({ quality: 62 }).toFile(`${OUT}/${c.id}.webp`);
   const artist =
     (md.Artist?.value ?? '')
       .replace(/<[^>]+>/g, '')
@@ -29,7 +34,7 @@ for (const c of list) {
       .replace(/ \(my daughter\)$/, '')
       .replace(/…$/, '') || 'Autor desconocido';
   out.push({ id: c.id, file: c.file, author: artist.slice(0, 80), license, licenseUrl: md.LicenseUrl?.value ?? '', page: info.descriptionurl });
-  console.log('ok', c.id, license, fs.statSync(`public/lugares/${c.id}.webp`).size);
+  console.log('ok', c.id, license, fs.statSync(`${OUT}/${c.id}.webp`).size);
 }
 const ts = `// Generado por scripts/place-photos.mjs: fotos de Wikimedia Commons con su crédito. No editar a mano.
 export interface PlacePhoto {
@@ -42,9 +47,9 @@ export interface PlacePhoto {
   page: string;
 }
 
-export const PLACE_PHOTOS: Readonly<Record<string, PlacePhoto>> = {
+export const ${NAME}: Readonly<Record<string, PlacePhoto>> = {
 ${out.map((p) => `  ${JSON.stringify(p.id)}: ${JSON.stringify({ file: p.file, author: p.author, license: p.license, licenseUrl: p.licenseUrl, page: p.page })},`).join('\n')}
 };
 `;
-fs.writeFileSync('src/places/photos.ts', ts);
+fs.writeFileSync(TS, ts);
 console.log(out.length, 'fotos');

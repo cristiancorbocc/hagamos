@@ -8,6 +8,7 @@ const post: Post = {
   published: '2026-12-01',
   status: 'published',
   query: 'planes con amigos sin gastar en buenos aires',
+  cover: 'palermo-soho',
   blocks: [
     { type: 'p', text: 'Para juntarte con amigos en Buenos Aires sin gastar de más, lo más fácil es elegir un espacio abierto y llevar algo para compartir: un parque grande, una feria o una caminata por un barrio con historia. Si prefieren algo cubierto, la agenda de la ciudad suele tener muestras y actividades gratuitas. Acá van ideas para armar la salida en pocos minutos.' },
     { type: 'h2', text: 'Parques y paseos para quedarse horas' },

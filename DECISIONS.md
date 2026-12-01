@@ -342,3 +342,17 @@ Verificación: lint, typecheck, 310/310 tests, build con 20 páginas pre-renderi
   Nunca publicidad ni señales de Google; en UE, Reino Unido y Suiza va sin cookies (modo de consentimiento de Google).
   Base: en Argentina la Ley 25.326 pide informar y permitir oponerse; no hay ley de cookies tipo europea.
   No es asesoramiento legal: conviene que un abogado lo confirme junto con el resto de los textos legales.
+
+## Iteración 25 (01/12/2026): más fotos en el sitio
+
+- Pedido del dueño: “no veo muchas fotos; le falta algo más”.
+- **Agenda**: cada actividad tiene foto. Si la sede es conocida (Palacio Libertad, Teatro Colón, San Martín, Usina del
+  Arte, CC Recoleta, Planetario, Museo Moderno, Movistar Arena y otras), la foto real de la sede: ~45% de la agenda.
+  Si no, una foto ilustrativa del tipo (teatro, música, danza…), marcada “Foto ilustrativa”. En la lista solo van las
+  reales (las ilustrativas repetidas cansaban: se probó y se veían tres fotos iguales seguidas); en el detalle, siempre.
+  Nunca fotos de las fuentes de la agenda (derechos no claros) ni generadas por IA. src/photos/eventPhoto.ts.
+- **Inicio**: los tres accesos (familia, de visita, lugares) con foto, y miniaturas en “Esta semana en la ciudad”.
+- **Blog**: portada con foto en cada artículo (`cover`, obligatoria para los nuevos; la usa también el BlogPosting).
+- 9 fotos nuevas de Wikimedia Commons (scripts/extra-photos.json → public/fotos, créditos al pie de /lugares).
+  Se descartaron 2 tras revisarlas: Picadero (salían árboles) y una de tango con caras de chicos.
+- JS inicial 149,2/150 kB: queda casi sin margen. Lo próximo que sume peso al inicio tiene que sacar otro tanto.

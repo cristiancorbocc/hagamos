@@ -22,7 +22,9 @@ cuando alguien pregunta "qué hacer en Buenos Aires…". Ritmo: **3 artículos n
 
 Reglas de cada artículo (las controla quality.test.ts):
 
-- Un archivo por artículo en `src/blog/articulos/<slug>.ts`, con `query` (la búsqueda que responde, única en todo el blog).
+- Un archivo por artículo en `src/blog/articulos/<slug>.ts`, con `query` (la búsqueda que responde, única en todo el blog)
+  y `cover` (id de un lugar de src/places/places.ts: su foto es la portada; elegir la que mejor represente el tema y no
+  repetir la del artículo anterior).
 - Al menos 350 palabras de texto propio, 3 subtítulos, un bloque con lugares o planes reales del sitio, un botón a otra parte del sitio y 2 a 5 preguntas frecuentes.
 - Arranca con un párrafo que responde la pregunta en 2 o 3 frases. Eso es lo que citan los asistentes de IA (AEO/GEO).
 - Nada de horarios ni precios; nada que no se pueda sostener. Solo lugares que existen en src/places/places.ts.

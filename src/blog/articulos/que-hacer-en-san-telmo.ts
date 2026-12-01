@@ -8,6 +8,7 @@ const post: Post = {
   published: '2026-11-30',
   status: 'published',
   query: 'qué hacer en san telmo',
+  cover: 'feria-san-telmo',
   blocks: [
     { type: 'p', text: 'San Telmo es el barrio con más historia de Buenos Aires: calles de adoquines, casonas antiguas, anticuarios y tango. Lo mejor es recorrerlo a pie, empezando por la Plaza Dorrego, siguiendo por el Mercado de San Telmo y terminando en el Parque Lezama. Los domingos la feria transforma la calle Defensa en un paseo enorme.' },
     { type: 'h2', text: 'Lo imperdible del barrio' },

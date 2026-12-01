@@ -1,4 +1,5 @@
 import { describe, expect, it } from 'vitest';
+import { PLACES } from '../places/places';
 import { POSTS, postText, type Post } from './posts';
 
 // Controles de calidad para escribir muchos artículos sin bajar el nivel (la rutina diaria los tiene que pasar).
@@ -34,6 +35,8 @@ describe('blog: calidad a escala', () => {
     for (const p of POSTS.filter(isNew)) {
       const msg = p.slug;
       expect(p.query, msg).toBeTruthy();
+      // Portada con foto real de un lugar de la guía.
+      expect(PLACES.some((x) => x.id === p.cover), msg).toBe(true);
       expect(words(postText(p)).length, msg).toBeGreaterThanOrEqual(350);
       expect(p.blocks.filter((b) => b.type === 'h2').length, msg).toBeGreaterThanOrEqual(3);
       expect(p.blocks.some((b) => b.type === 'places' || b.type === 'placesWhere' || b.type === 'plans'), msg).toBe(true);

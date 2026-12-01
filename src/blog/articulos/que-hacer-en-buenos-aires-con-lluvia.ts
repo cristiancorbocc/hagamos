@@ -8,6 +8,7 @@ const post: Post = {
   published: '2026-11-30',
   status: 'published',
   query: 'qué hacer en buenos aires con lluvia',
+  cover: 'malba',
   blocks: [
     { type: 'p', text: 'Que llueva no es excusa para quedarse sin plan. Buenos Aires tiene museos, centros culturales y mercados bajo techo en casi todos los barrios, y muchos planes que funcionan igual de bien en el living.' },
     { type: 'h2', text: 'Bajo techo, afuera de casa' },

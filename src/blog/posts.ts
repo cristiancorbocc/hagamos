@@ -29,6 +29,8 @@ export interface Post {
   status: 'draft' | 'published';
   /** La búsqueda principal que responde (“qué hacer en pareja en buenos aires”). Una por artículo: dos artículos no compiten por la misma. */
   query?: string;
+  /** Foto de portada: id de un lugar de src/places/places.ts (se usa su foto). */
+  cover?: string;
   blocks: Block[];
 }
 

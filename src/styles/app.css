@@ -2960,13 +2960,15 @@ h3,
 /* ---------- Fotos de lugares ---------- */
 
 /* La foto va de borde a borde: se come el relleno de la tarjeta (que es más ancho en pantallas grandes). */
-.place-card {
+.place-card,
+.event-card,
+.photo-card {
   --card-px: var(--s4);
 
   overflow: hidden;
 }
 
-.place-photo {
+.card-photo {
   position: relative;
   margin: calc(-1 * var(--s5)) calc(-1 * var(--card-px)) var(--s3);
   aspect-ratio: 16 / 10;
@@ -2975,7 +2977,7 @@ h3,
   background: var(--surface-muted, #eee);
 }
 
-.place-photo img {
+.card-photo img {
   display: block;
   width: 100%;
   height: 100%;
@@ -3015,7 +3017,74 @@ h3,
 }
 
 @media (min-width: 768px) {
-  .place-card {
+  .place-card,
+  .event-card,
+  .photo-card {
     --card-px: var(--s6);
   }
+}
+
+/* Foto principal de una actividad: ancho completo, esquinas redondeadas. */
+.detail-photo {
+  margin: var(--s3) 0 var(--s4);
+  border-radius: var(--r-card);
+}
+
+/* ---------- Fotos en el inicio ---------- */
+
+.photo-tile {
+  padding: 0;
+  overflow: hidden;
+  gap: 0;
+  align-content: start;
+}
+
+.photo-tile img {
+  display: block;
+  width: 100%;
+  height: auto;
+  aspect-ratio: 16 / 9;
+  object-fit: cover;
+}
+
+.photo-tile-text {
+  display: grid;
+  gap: var(--s1);
+  padding: var(--s4) var(--s5);
+}
+
+.photo-note {
+  margin: var(--s2) 0 0;
+  font-size: 0.75rem;
+  color: var(--ink-muted);
+}
+
+.photo-note a {
+  color: inherit;
+}
+
+/* En “Esta semana”: miniatura a la izquierda, texto a la derecha. */
+.city-item {
+  grid-template-columns: 5.5rem minmax(0, 1fr);
+  column-gap: var(--s3);
+  align-items: center;
+}
+
+.city-item > :not(.city-thumb) {
+  grid-column: 2;
+}
+
+.city-thumb {
+  grid-column: 1;
+  grid-row: 1 / span 3;
+  width: 5.5rem;
+  height: auto;
+  aspect-ratio: 1;
+  object-fit: cover;
+  border-radius: calc(var(--r-card) - 6px);
+}
+
+/* En la agenda la foto es más baja: la lista se recorre rápido. */
+.event-card .card-photo {
+  aspect-ratio: 21 / 9;
 }

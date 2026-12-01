@@ -1,5 +1,7 @@
 import { useEffect, useRef, useState, type MouseEvent } from 'react';
 import { trackEvent } from '../analytics/analytics';
+import { CardPhoto } from '../components/CardPhoto';
+import { eventPhoto } from '../photos/eventPhoto';
 import { CategoryIcon } from '../components/CategoryIcon';
 import { EventActions } from '../components/EventActions';
 import { ScrollRail } from '../components/ScrollRail';
@@ -59,8 +61,11 @@ function EventCard({
 }) {
   const Heading = headingLevel === 2 ? 'h2' : 'h3';
   const time = eventTimeLine(e, day, today);
+  const photo = eventPhoto(e);
   return (
     <article className="card event-card" aria-labelledby={`ev-${e.id}`}>
+      {/* En la lista, solo la foto real de la sede: las ilustrativas repetidas cansan (van en el detalle). */}
+      {!photo.illustrative && <CardPhoto src={photo.src} />}
       <div className="card-top">
         <CategoryIcon category={e.category} />
         <span className="badge badge--category">{e.category}</span>

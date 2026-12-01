@@ -1,4 +1,6 @@
 import { EventActions } from '../components/EventActions';
+import { CardPhoto } from '../components/CardPhoto';
+import { eventPhoto } from '../photos/eventPhoto';
 import { PageHeading } from '../components/PageHeading';
 import { AGENDA_EVENTS, displayTitle, formatDates, nextDate } from '../events/agenda';
 import { eventTimeLine } from '../events/times';
@@ -37,6 +39,9 @@ export function EventDetailPage({ id, events = AGENDA_EVENTS, now }: { id: strin
         {e.free === true && <span className="badge badge--free">Gratis</span>}
       </div>
       <PageHeading title={displayTitle(e.title)} className="detail-title" />
+      <div className="detail-photo">
+        <CardPhoto {...eventPhoto(e)} priority />
+      </div>
       <p className="lead event-when-lead">
         {formatDates(e, today)}
         {nextTime && ` · ${nextTime}`}
