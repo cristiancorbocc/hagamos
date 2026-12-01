@@ -46,10 +46,12 @@ Qué hace falta:
    `C:\Users\ACER\.config\google\analytics-lector.json` (fuera del proyecto, así nunca se sube a GitHub).
    Si usás el conector, no borres ese archivo (el paso 7 de arriba dice borrarlo solo si usás únicamente GitHub).
 3. Pasarle a Claude: la ruta del archivo (no el contenido), el ID del proyecto de Google Cloud y el número de la propiedad.
-4. Con tu OK, Claude instala Python 3.12 y pipx en esta PC (hoy no están) y agrega el conector con:
+4. Ya instalado en esta PC (30/11/2026): Python 3.12.10, pipx 1.19.2 y analytics-mcp 1.1.0 en
+   `C:\Users\ACER\.local\bin\analytics-mcp.exe` (arranca y responde; falta la clave). Con los datos del paso 3,
+   Claude agrega el conector con:
 
    ```
-   claude mcp add analytics-mcp --scope user -e GOOGLE_APPLICATION_CREDENTIALS="<ruta del JSON>" -e GOOGLE_CLOUD_PROJECT="<id del proyecto>" -- pipx run analytics-mcp
+   claude mcp add analytics-mcp --scope user -e GOOGLE_APPLICATION_CREDENTIALS="<ruta del JSON>" -e GOOGLE_CLOUD_PROJECT="<id del proyecto>" -- C:\Users\ACER\.local\bin\analytics-mcp.exe
    ```
 
 El conector corre en esta PC: la rutina en la nube no lo usa (para ella está el reporte diario de GitHub).
