@@ -1,11 +1,17 @@
 import type { Place } from '../places/places';
-import { placeMapUrl } from '../places/places';
+import { PHOTO_CREDITS_ID, placeMapUrl, placePhotoSrc } from '../places/places';
 
 /** Un lugar recomendado: qué es, dónde queda y cómo llegar. Sin horarios ni precios (cambian). */
 export function PlaceCard({ place: p, headingLevel = 3 }: { place: Place; headingLevel?: 2 | 3 }) {
   const Heading = headingLevel === 2 ? 'h2' : 'h3';
   return (
     <article className="card place-card" aria-labelledby={`pl-${p.id}`}>
+      <div className="place-photo">
+        <img src={placePhotoSrc(p.id)} alt="" width={640} height={400} loading="lazy" decoding="async" />
+        <a className="photo-credit" href={`/lugares#${PHOTO_CREDITS_ID}`}>
+          Foto: Wikimedia Commons<span className="visually-hidden"> (ver autor y licencia)</span>
+        </a>
+      </div>
       <div className="card-top">
         <span className="badge badge--category">{p.kind}</span>
         {p.free && <span className="badge badge--free">Gratis</span>}

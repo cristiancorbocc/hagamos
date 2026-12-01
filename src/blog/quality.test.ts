@@ -2,9 +2,9 @@ import { describe, expect, it } from 'vitest';
 import { POSTS, postText, type Post } from './posts';
 
 // Controles de calidad para escribir muchos artículos sin bajar el nivel (la rutina diaria los tiene que pasar).
-// Los cuatro primeros (30/11/2026) son anteriores a estas reglas y se miden con la vara vieja.
-const RULES_FROM = '2026-12-01';
-const isNew = (p: Post) => p.published >= RULES_FROM;
+// Los cuatro primeros son anteriores a estas reglas y se miden con la vara vieja.
+const LEGACY = new Set(['que-hacer-gratis-en-buenos-aires', 'que-hacer-en-buenos-aires-con-lluvia', 'que-hacer-con-chicos-en-buenos-aires', 'barrios-de-buenos-aires-para-turistas']);
+const isNew = (p: Post) => !LEGACY.has(p.slug);
 const words = (s: string) => s.toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g, '').match(/[a-z0-9ñ]+/g) ?? [];
 const STOP = new Set(['de', 'en', 'la', 'el', 'y', 'que', 'a', 'los', 'las', 'con', 'para', 'por', 'un', 'una', 'hacer', 'buenos', 'aires', 'qué']);
 const keyWords = (s: string) => new Set(words(s).filter((w) => !STOP.has(w)));

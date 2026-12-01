@@ -27,6 +27,10 @@ export interface Place {
   mapQuery?: string;
 }
 
+/** Foto del lugar (public/lugares/<id>.webp, de Wikimedia Commons; créditos en /lugares). */
+export const placePhotoSrc = (id: string) => `/lugares/${id}.webp`;
+export const PHOTO_CREDITS_ID = 'creditos-fotos';
+
 export const PLACES: readonly Place[] = [
   // ---------- Centro ----------
   { id: 'plaza-de-mayo', name: 'Plaza de Mayo y Casa Rosada', barrio: 'Monserrat', zone: 'Centro', kind: 'Paseo', why: 'El corazón histórico del país: el Cabildo, la Catedral y la Casa Rosada alrededor de una misma plaza.', free: true },

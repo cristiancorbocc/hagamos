@@ -11,3 +11,8 @@ afterEach(() => {
   window.sessionStorage.clear();
   window.history.replaceState({}, '', '/');
 });
+
+// Páginas que en el navegador se cargan aparte: en los tests se renderizan al toque, como en el pre-render.
+import { PlacesPage } from '../pages/PlacesPage';
+import { ssrComponents } from '../ssrComponents';
+ssrComponents.Places = PlacesPage;

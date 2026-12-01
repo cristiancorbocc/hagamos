@@ -4,9 +4,11 @@
 import { renderToString } from 'react-dom/server';
 import { App } from './App';
 import { BlogRoute } from './pages/BlogPage';
+import { PlacesPage } from './pages/PlacesPage';
 import { ssrComponents } from './ssrComponents';
 
 ssrComponents.Blog = BlogRoute;
+ssrComponents.Places = PlacesPage;
 import { AVAILABLE_MISSIONS } from './content/catalog';
 import { AGENDA_EVENTS } from './events/agenda';
 import { inWindow, todayInBuenosAires } from './events/importer';

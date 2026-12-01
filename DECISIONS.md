@@ -297,3 +297,14 @@ Verificación: lint, typecheck, 310/310 tests, build con 20 páginas pre-renderi
   Necesita dos secretos que carga el dueño (docs/ANALYTICS_CONECTOR.md); sin ellos no hace nada.
 - **Pendiente del dueño**: secretos de GA, eventos clave y dimensiones en GA, decidir aprobación del blog y la indexación.
 - JS inicial 148,2/150 kB: lo próximo que sume peso tiene que sacar otro tanto.
+
+## Iteración 22 (30/11/2026): fotos de lugares y primeros artículos del plan del blog
+
+- **Fotos**: los 48 lugares tienen foto de Wikimedia Commons (licencias CC0, CC BY, CC BY-SA o dominio público; nada NC/ND).
+  Elegidas por Wikidata (imagen oficial del lugar) y revisadas una por una: se cambiaron 9 que no servían (otro lugar,
+  una partitura, retratos de personas). 640×400 WebP (~40 kB), carga diferida, tamaño fijo (no mueve la página).
+  Crédito: “Foto: Wikimedia Commons” en cada tarjeta, con link a la lista completa de autores y licencias al pie de /lugares.
+  Se regeneran con `node scripts/place-photos.mjs scripts/place-photos.json`. Nunca fotos generadas por IA de lugares reales.
+- /lugares pasó a cargarse aparte (como el blog): con los créditos el JS inicial superaba el límite (151,3 kB); quedó en 148,3.
+- **Blog**: tres borradores del día, según docs/PLAN_BLOG.md: en pareja (evergreen), San Telmo (barrio) y verano (momento).
+  Los controles de calidad ahora aplican a todo artículo que no sea de los cuatro originales.

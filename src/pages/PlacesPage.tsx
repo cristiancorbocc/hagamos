@@ -1,7 +1,8 @@
 import { useEffect, useState } from 'react';
 import { PageHeading } from '../components/PageHeading';
 import { PlaceCard } from '../components/PlaceCard';
-import { PLACE_ZONES, placesIn, type PlaceZone } from '../places/places';
+import { PHOTO_CREDITS_ID, PLACES, PLACE_ZONES, placesIn, type PlaceZone } from '../places/places';
+import { PLACE_PHOTOS } from '../places/photos';
 
 const ZONE_TITLE: Record<PlaceZone, string> = {
   Centro: 'Centro',
@@ -84,6 +85,22 @@ export function PlacesPage() {
         Lugares elegidos por Che, hagamos. No publicamos horarios ni precios porque cambian seguido: antes de ir, confirmá en
         el sitio oficial de cada lugar.
       </p>
+      <section className="photo-credits" id={PHOTO_CREDITS_ID} aria-labelledby="creditos-titulo">
+        <h2 id="creditos-titulo">Créditos de las fotos</h2>
+        <p>Todas las fotos son de Wikimedia Commons, con licencias libres. Gracias a sus autores.</p>
+        <ul>
+          {PLACES.map((p) => {
+            const ph = PLACE_PHOTOS[p.id];
+            if (!ph) return null;
+            return (
+              <li key={p.id}>
+                {p.name}: <a href={ph.page}>{ph.author}</a>,{' '}
+                {ph.licenseUrl ? <a href={ph.licenseUrl}>{ph.license}</a> : ph.license}
+              </li>
+            );
+          })}
+        </ul>
+      </section>
     </div>
   );
 }

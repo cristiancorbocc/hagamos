@@ -8,7 +8,6 @@ import { landingFromPath } from './events/landings';
 import { ageFromSlug } from './family/family';
 import { FamilyPage } from './pages/FamilyPage';
 import { VisitPage } from './pages/VisitPage';
-import { PlacesPage } from './pages/PlacesPage';
 import { HomePage } from './pages/HomePage';
 import { HowItWorksPage } from './pages/HowItWorksPage';
 import { IdeaDetailPage } from './pages/IdeaDetailPage';
@@ -22,6 +21,8 @@ import { AppStateProvider, useAppState, type AppStateProviderProps } from './sta
 // Herramienta interna (placas para redes): no viaja en el paquete que baja todo el mundo.
 const SocialPage = lazy(() => import('./pages/SocialPage').then((m) => ({ default: m.SocialPage })));
 // Blog: se baja solo al abrirlo.
+// Lugares (con los créditos de las fotos): se baja solo al abrirlo.
+const LazyPlaces = lazy(() => import('./pages/PlacesPage').then((m) => ({ default: m.PlacesPage })));
 const LazyBlog = lazy(() => import('./pages/BlogPage').then((m) => ({ default: m.BlogRoute })));
 
 function Routes() {
@@ -74,8 +75,14 @@ function Routes() {
         </Suspense>
       );
     }
-    case 'places':
-      return <PlacesPage />;
+    case 'places': {
+      const Places = ssrComponents.Places ?? LazyPlaces;
+      return (
+        <Suspense fallback={<p role="status">Cargando…</p>}>
+          <Places />
+        </Suspense>
+      );
+    }
     case 'visit':
       return <VisitPage />;
     case 'social':

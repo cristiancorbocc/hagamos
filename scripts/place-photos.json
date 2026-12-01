@@ -1,0 +1,243 @@
+[
+ {
+  "id": "plaza-de-mayo",
+  "name": "Plaza de Mayo y Casa Rosada",
+  "file": "Casa Rosada (Pink House).jpg"
+ },
+ {
+  "id": "teatro-colon",
+  "name": "Teatro Colón",
+  "file": "Fachada del Teatro Colón en Buenos Aires, Argentina.jpg"
+ },
+ {
+  "id": "palacio-barolo",
+  "name": "Palacio Barolo",
+  "file": "Palacio Barolo 10.jpg"
+ },
+ {
+  "id": "reserva-costanera-sur",
+  "name": "Reserva Ecológica Costanera Sur",
+  "file": "Reserva ecológica de Buenos Aires.jpg"
+ },
+ {
+  "id": "puerto-madero",
+  "name": "Diques de Puerto Madero y Puente de la Mujer",
+  "file": "Puente de la mujer, Buenos Aires (32008).jpg"
+ },
+ {
+  "id": "manzana-de-las-luces",
+  "name": "Manzana de las Luces",
+  "file": "Manzana de las luces fachada.jpg"
+ },
+ {
+  "id": "cafe-tortoni",
+  "name": "Café Tortoni",
+  "file": "Café Tortoni.JPG"
+ },
+ {
+  "id": "plaza-san-martin",
+  "name": "Plaza San Martín",
+  "file": "Plaza San Martín - Buenos Aires.jpg"
+ },
+ {
+  "id": "museo-casa-gardel",
+  "name": "Museo Casa Carlos Gardel",
+  "file": "Museo Carlos Gardel, Buenos Aires.jpg"
+ },
+ {
+  "id": "konex",
+  "name": "Ciudad Cultural Konex",
+  "file": "Ciudad Cultural Konex.jpg"
+ },
+ {
+  "id": "jardin-japones",
+  "name": "Jardín Japonés",
+  "file": "Jardín Japonés de Buenos Aires 01.jpg"
+ },
+ {
+  "id": "rosedal",
+  "name": "Rosedal y Bosques de Palermo",
+  "file": "Rosedal de palermo en 2026 01.jpg"
+ },
+ {
+  "id": "planetario",
+  "name": "Planetario Galileo Galilei",
+  "file": "Planetario de Buenos Aires 3.jpg"
+ },
+ {
+  "id": "malba",
+  "name": "MALBA",
+  "file": "Buenos Aires - Palermo - Malba.jpg"
+ },
+ {
+  "id": "jardin-botanico",
+  "name": "Jardín Botánico Carlos Thays",
+  "file": "2019 Buenos Aires - Invernadero del Jardín Botánico.jpg"
+ },
+ {
+  "id": "palermo-soho",
+  "name": "Plaza Serrano y Palermo Soho",
+  "file": "Buenos Aires - Plazoleta Julio Cortazar.jpg"
+ },
+ {
+  "id": "cementerio-chacarita",
+  "name": "Cementerio de la Chacarita",
+  "file": "Cementerio de La Chacarita 01.JPG"
+ },
+ {
+  "id": "mercado-de-pulgas",
+  "name": "Mercado de Pulgas",
+  "file": "Mercado de las Pulgas Colegiales.jpg"
+ },
+ {
+  "id": "cementerio-recoleta",
+  "name": "Cementerio de la Recoleta",
+  "file": "Cementerio de la Recoleta.jpg"
+ },
+ {
+  "id": "bellas-artes",
+  "name": "Museo Nacional de Bellas Artes",
+  "file": "MNBA fachada.jpg"
+ },
+ {
+  "id": "floralis",
+  "name": "Floralis Genérica",
+  "file": "Floralis Genérica (27547134408).jpg",
+  "position": "bottom"
+ },
+ {
+  "id": "centro-cultural-recoleta",
+  "name": "Centro Cultural Recoleta",
+  "file": "Centro cultural recoleta 01.jpg"
+ },
+ {
+  "id": "barrio-chino",
+  "name": "Barrio Chino",
+  "file": "Barrio Chino Belgrano Buenos Aires entrada.jpg"
+ },
+ {
+  "id": "barrancas-belgrano",
+  "name": "Barrancas de Belgrano",
+  "file": "Barrancas de Belgrano faroles.jpg"
+ },
+ {
+  "id": "museo-larreta",
+  "name": "Museo de Arte Español Enrique Larreta",
+  "file": "Museo de Arte Español Enrique Larreta esquina.jpg"
+ },
+ {
+  "id": "parque-memoria",
+  "name": "Parque de la Memoria",
+  "file": "Parque de la Memoria, Buenos Aires - 1.JPG"
+ },
+ {
+  "id": "parque-saavedra",
+  "name": "Parque Saavedra",
+  "file": "DefPuebloCABA - Barrio Parque Saavedra (1).jpg"
+ },
+ {
+  "id": "caminito",
+  "name": "Caminito",
+  "file": "El caminito2 - Buenos Aires - Argentina.jpg"
+ },
+ {
+  "id": "feria-san-telmo",
+  "name": "Feria de San Telmo",
+  "file": "Buenos Aires - Plaza Dorrego - 20061204b.jpg"
+ },
+ {
+  "id": "mercado-san-telmo",
+  "name": "Mercado de San Telmo",
+  "file": "Mercado San Telmo.JPG"
+ },
+ {
+  "id": "usina-del-arte",
+  "name": "Usina del Arte",
+  "file": "Usina del arte buenosaires.jpg"
+ },
+ {
+  "id": "proa",
+  "name": "Fundación Proa",
+  "file": "Fachada del edificio de Fundación Proa, La Boca.jpg"
+ },
+ {
+  "id": "quinquela",
+  "name": "Museo Benito Quinquela Martín",
+  "file": "WLM2013 EscuelaPdeMendoza19 (1).JPG"
+ },
+ {
+  "id": "pasaje-lanin",
+  "name": "Pasaje Lanín",
+  "file": "Pasaje Lanín, Barracas 07.jpg"
+ },
+ {
+  "id": "parque-lezama",
+  "name": "Parque Lezama",
+  "file": "Parque Lezama 2019.jpg"
+ },
+ {
+  "id": "museo-pasion-boquense",
+  "name": "La Bombonera y su museo",
+  "file": "La Bombonera 2.jpg"
+ },
+ {
+  "id": "feria-mataderos",
+  "name": "Feria de Mataderos",
+  "file": "Feria de Mataderos, Buenos Aires, Argentina (4188164021).jpg"
+ },
+ {
+  "id": "parque-centenario",
+  "name": "Parque Centenario",
+  "file": "Buenos Aires - Caballito - Parque Centenario.jpg"
+ },
+ {
+  "id": "museo-ciencias-naturales",
+  "name": "Museo Argentino de Ciencias Naturales",
+  "file": "MACN24021402.JPG"
+ },
+ {
+  "id": "mercado-progreso",
+  "name": "Mercado del Progreso",
+  "file": "Mercado del Progreso..JPG"
+ },
+ {
+  "id": "homero-manzi",
+  "name": "Esquina Homero Manzi",
+  "file": "DefPuebloCABA - Esquina Homero Manzi Boedo.jpg"
+ },
+ {
+  "id": "plaza-flores",
+  "name": "Plaza Flores y Basílica de San José de Flores",
+  "file": "Basílica de San José de Flores vista desde la plaza 2.JPG"
+ },
+ {
+  "id": "parque-avellaneda",
+  "name": "Parque Avellaneda",
+  "file": "Casona Olivera.jpg"
+ },
+ {
+  "id": "plaza-arenales",
+  "name": "Plaza Arenales",
+  "file": "Plaza Arenales.JPG"
+ },
+ {
+  "id": "tigre",
+  "name": "Delta de Tigre",
+  "file": "Lanchas colectivo y catamaranes en río Tigre.JPG"
+ },
+ {
+  "id": "san-isidro",
+  "name": "Casco histórico de San Isidro",
+  "file": "Catedral san isidro vista frente.jpg"
+ },
+ {
+  "id": "la-plata",
+  "name": "Catedral y Museo de La Plata",
+  "file": "Catedral de La Plata 1 - panoramio.jpg"
+ },
+ {
+  "id": "colonia",
+  "name": "Colonia del Sacramento (Uruguay)",
+  "file": "Calle De Los Suspiros, Colonia del Sacramento.jpg"
+ }
+]
