@@ -324,3 +324,11 @@ Verificación: lint, typecheck, 310/310 tests, build con 20 páginas pre-renderi
   la rutina diaria toma de ahí la mejora del día cuando los datos no marcan otra cosa.
 - **Conector MCP de Google Analytics**: se usará el servidor oficial de Google (analytics-mcp, solo lectura) en esta PC,
   con la misma cuenta de servicio del reporte diario. Requisitos para el dueño en docs/ANALYTICS_CONECTOR.md.
+
+## Mejora diaria (2026-12-01)
+
+- **Datos mirados:** `content/analytics/latest.json` todavía no existe (faltan los secretos del reporte), así que no hay datos de uso. Agenda sana: 122 actividades vigentes, última actualización 30/11. Check en verde antes de tocar nada.
+- **Mejora de UX/UI (backlog #1 de research/09, "foco nunca tapado", WCAG 2.4.11):** en celular la barra de pestañas fija podía tapar el elemento enfocado con teclado y el aviso de medición también. Ahora `html` reserva `scroll-padding-bottom` por la barra de pestañas y, mientras el aviso está a la vista, más. Test en `src/styles/contrast.test.ts`. Métrica esperada: accesibilidad y rebote en celular (no se mide directo en GA). Sin peso extra de JS.
+- **Control SEO del día:** títulos y descripciones únicos y de largo correcto en los artículos nuevos (los verifica quality.test.ts); los nuevos artículos se enlazan a /ideas, /agenda, /lugares y /de-visita, y entran solos a sitemap y llms.txt.
+- **Artículos publicados (3):** planes con amigos sin gastar (evergreen), qué hacer en Palermo (barrio), Navidad y Año Nuevo (momento; sin afirmar horarios, remite a confirmar en fuentes oficiales). Tachados en docs/PLAN_BLOG.md.
+- Títulos de los tres artículos acortados (con el sufijo del sitio no pasan de ~65 caracteres, para que Google no los corte). Pendiente: acortar los de los artículos anteriores (76–85 con sufijo).

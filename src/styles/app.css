@@ -1570,6 +1570,11 @@ html:has(.toast--visible) {
     padding-bottom: calc(11rem + var(--tabbar-h));
   }
 
+  /* El foco con teclado nunca queda debajo de la barra de pestañas (WCAG 2.4.11). */
+  html {
+    scroll-padding-bottom: calc(var(--tabbar-h) + env(safe-area-inset-bottom) + var(--s4));
+  }
+
   .toast {
     bottom: calc(var(--tabbar-h) + max(var(--s3), env(safe-area-inset-bottom)));
   }
@@ -2947,6 +2952,11 @@ h3,
   .consent-bar {
     bottom: calc(76px + env(safe-area-inset-bottom));
   }
+}
+
+/* Con el aviso a la vista, el foco no queda tapado por él (WCAG 2.4.11). */
+html:has(.consent-bar) {
+  scroll-padding-bottom: 14rem;
 }
 
 /* ---------- Blog ---------- */

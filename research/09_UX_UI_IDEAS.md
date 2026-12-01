@@ -31,7 +31,7 @@ Cada idea dice de dónde sale, qué métrica debería mover (eventos de docs/ANA
 
 | # | Idea | Por qué (fuente) | Métrica | Costo |
 |---|---|---|---|---|
-| 1 | **Foco nunca tapado**: revisar con teclado que la barra de pestañas y el aviso no tapen el elemento enfocado (scroll-padding, `scroll-margin`) y que todo toque mida 44 px | WCAG 2.2 (2.4.11, 2.5.8) | accesibilidad, rebote en celular | Bajo |
+| 1 ✅ 2026-12-01 | **Foco nunca tapado**: revisar con teclado que la barra de pestañas y el aviso no tapen el elemento enfocado (scroll-padding, `scroll-margin`) y que todo toque mida 44 px | WCAG 2.2 (2.4.11, 2.5.8) | accesibilidad, rebote en celular | Bajo |
 | 2 | **Vacíos que ofrecen salida**: si la agenda o los planes quedan vacíos, mostrar el día/zona más cercano con resultados ("Hoy no hay nada gratis en el Sur; mañana hay 4") y los lugares de la zona | NN/g empty states | `no_results` ↓, `agenda_filter` → `ticket_click` | Bajo |
 | 3 | **"Ahora" en el inicio**: tarjeta que cambia según la hora y el día (mañana / tarde / noche / finde) con lo que hay hoy cerca de esa franja | Recomendación contextual (Booking, STS) | clics desde inicio, `ticket_click` | Medio |
 | 4 | **Modo lluvia automático**: con el pronóstico de Buenos Aires (Open-Meteo, sin clave ni datos personales, consulta por la ciudad, no por la persona) priorizar planes bajo techo y avisar "Hoy llueve: estos son bajo techo" | Contexto/clima (STS) | `generate_plans`, `save_plan` | Medio |

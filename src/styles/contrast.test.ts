@@ -96,3 +96,11 @@ it("el blanco no alcanza AA sobre el naranja de marca (por eso el texto encima e
   expect(contrast(WHITE, tokens.color.brand)).toBeLessThan(4.5);
   expect(contrast(tokens.color.onBrand, tokens.color.brand)).toBeGreaterThanOrEqual(4.5);
 });
+
+describe('foco no tapado por barras fijas (WCAG 2.4.11)', () => {
+  it('el celular reserva espacio de scroll para la barra de pestañas y para el aviso de medición', () => {
+    expect(css).toMatch(/html \{\s*scroll-padding-bottom: calc\(var\(--tabbar-h\)/);
+    expect(css).toMatch(/html:has\(\.consent-bar\) \{\s*scroll-padding-bottom: 14rem/);
+    expect(css).toMatch(/html:has\(\.toast--visible\) \{\s*scroll-padding-bottom/);
+  });
+});

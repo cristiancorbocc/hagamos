@@ -31,18 +31,18 @@ Reglas de cada artículo (las controla quality.test.ts):
 
 ## Banco de temas (para ir tachando)
 
-Evergreen: ~~qué hacer en pareja~~ · planes con amigos sin gastar · qué hacer un domingo · qué hacer de noche · ferias y mercados ·
+Evergreen: ~~qué hacer en pareja~~ · ~~planes con amigos sin gastar~~ · qué hacer un domingo · qué hacer de noche · ferias y mercados ·
 museos que valen la pena · miradores y vistas · paseos al aire libre · qué hacer un día de calor · qué hacer solo/a ·
 planes en casa con amigos · primera cita · aniversario barato · cumpleaños distinto · qué hacer un lunes feriado ·
 qué hacer con adolescentes · planes para jubilados y mayores · qué hacer con perros · planes accesibles en silla de ruedas.
 
-Barrios: Palermo · ~~San Telmo~~ · La Boca · Recoleta · Belgrano · Puerto Madero · Centro y Microcentro · Caballito ·
+Barrios: ~~Palermo~~ · ~~San Telmo~~ · La Boca · Recoleta · Belgrano · Puerto Madero · Centro y Microcentro · Caballito ·
 Villa Crespo · Chacarita · Colegiales · Barracas · Almagro y Boedo · Núñez y Saavedra · Costanera Sur · Tigre · San Isidro · La Plata.
 
 Turistas: qué hacer en Buenos Aires en 1 día · en 3 días · en un fin de semana · primera vez en Buenos Aires · qué ver gratis si estás de visita ·
 cómo moverse entre barrios (sin datos que cambian) · Buenos Aires con chicos si estás de visita.
 
-Momento: este finde (se reescribe cada semana con la agenda) · ~~verano en la ciudad~~ · Navidad y Año Nuevo · vacaciones de invierno ·
+Momento: este finde (se reescribe cada semana con la agenda) · ~~verano en la ciudad~~ · ~~Navidad y Año Nuevo~~ · vacaciones de invierno ·
 Día de los Enamorados · Noche de los Museos (solo si la fuente oficial la anuncia) · feriados largos · primavera.
 
 La rutina suma temas nuevos al banco cuando los datos de Analytics muestren búsquedas o páginas que funcionan.
