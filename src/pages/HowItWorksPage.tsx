@@ -47,9 +47,9 @@ export function HowItWorksPage() {
         </li>
         {analyticsEnabled() ? (
           <li>
-            Si nos das permiso en el aviso de abajo, contamos visitas con Google Analytics para saber qué páginas sirven.
-            Usa cookies propias de Google y solo recibe qué páginas mirás, nunca tus guardadas ni lo que buscás. Si no
-            aceptás, no se carga.
+            Contamos visitas con Google Analytics para saber qué páginas sirven. Usa cookies propias de Google y solo
+            recibe qué páginas mirás y qué botones tocás, nunca tus guardadas ni lo que escribís. Sin publicidad ni
+            perfiles. Si entrás desde la Unión Europea se cuenta sin cookies. Podés desactivarlo acá:
             <ConsentSetting />
           </li>
         ) : (

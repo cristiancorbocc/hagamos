@@ -1,6 +1,7 @@
-// Medición con Google Analytics 4, solo con permiso.
-// - Sin ID configurado (GA_MEASUREMENT_ID vacío) no se carga nada y el sitio no muestra el aviso.
-// - Con ID: el aviso pregunta una vez; GA se carga solo si la persona dice que sí.
+// Medición con Google Analytics 4 (decisión del dueño, 01/12/2026: sin aviso que interrumpa).
+// - Sin ID configurado (GA_MEASUREMENT_ID vacío) no se carga nada.
+// - Con ID: se carga sola, salvo que la persona la desactive en Cómo funciona. Nunca publicidad ni señales de Google;
+//   en la UE, Reino Unido y Suiza, sin cookies (modo de consentimiento).
 // - Nunca se manda lo que alguien escribe ni datos personales: páginas vistas y eventos con valores cerrados.
 import { GA_MEASUREMENT_ID } from '../config/site';
 
@@ -32,6 +33,9 @@ export function saveConsent(store: Pick<Storage, 'setItem'> | null, consent: Con
   }
 }
 
+/** Espacio Económico Europeo, Reino Unido y Suiza: ahí la medición va sin cookies. */
+export const STRICT_REGIONS = ['AT', 'BE', 'BG', 'HR', 'CY', 'CZ', 'DK', 'EE', 'FI', 'FR', 'DE', 'GR', 'HU', 'IE', 'IT', 'LV', 'LT', 'LU', 'MT', 'NL', 'PL', 'PT', 'RO', 'SK', 'SI', 'ES', 'SE', 'IS', 'LI', 'NO', 'GB', 'CH'];
+
 let loaded = false;
 
 /** Carga gtag.js una sola vez. Las páginas se mandan a mano (es una app de una sola página). */
@@ -45,6 +49,10 @@ export function loadAnalytics(id = GA_MEASUREMENT_ID, w: Window & AnalyticsWindo
     w.dataLayer!.push(arguments);
   };
   w.gtag = gtag;
+  // Modo de consentimiento: nunca publicidad; en la UE, Reino Unido y Suiza, medición sin cookies.
+  const noAds = { ad_storage: 'denied', ad_user_data: 'denied', ad_personalization: 'denied' };
+  gtag('consent', 'default', { ...noAds, analytics_storage: 'denied', region: STRICT_REGIONS });
+  gtag('consent', 'default', { ...noAds, analytics_storage: 'granted' });
   gtag('js', new Date());
   gtag('config', id, { send_page_view: false, allow_google_signals: false, allow_ad_personalization_signals: false });
   const script = document.createElement('script');

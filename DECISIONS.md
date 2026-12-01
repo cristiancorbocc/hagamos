@@ -332,3 +332,13 @@ Verificación: lint, typecheck, 310/310 tests, build con 20 páginas pre-renderi
 - **Control SEO del día:** títulos y descripciones únicos y de largo correcto en los artículos nuevos (los verifica quality.test.ts); los nuevos artículos se enlazan a /ideas, /agenda, /lugares y /de-visita, y entran solos a sitemap y llms.txt.
 - **Artículos publicados (3):** planes con amigos sin gastar (evergreen), qué hacer en Palermo (barrio), Navidad y Año Nuevo (momento; sin afirmar horarios, remite a confirmar en fuentes oficiales). Tachados en docs/PLAN_BLOG.md.
 - Títulos de los tres artículos acortados (con el sufijo del sitio no pasan de ~65 caracteres, para que Google no los corte). Pendiente: acortar los de los artículos anteriores (76–85 con sufijo).
+
+## Iteración 24 (01/12/2026): conector de Analytics y medición sin aviso
+
+- **Conector MCP de Google Analytics conectado** en esta PC (servidor oficial `analytics-mcp` 1.1.0, solo lectura),
+  con la cuenta de servicio del proyecto `che-hagamos` y la propiedad 566379327. Probado: devuelve datos reales.
+  Registrado en la configuración de usuario de Claude (`~/.claude.json`, copia previa en `.claude.json.bak-antes-analytics`).
+- **Medición sin aviso** (decisión del dueño: el aviso entorpecía). GA se carga sola; se puede desactivar en Cómo funciona.
+  Nunca publicidad ni señales de Google; en UE, Reino Unido y Suiza va sin cookies (modo de consentimiento de Google).
+  Base: en Argentina la Ley 25.326 pide informar y permitir oponerse; no hay ley de cookies tipo europea.
+  No es asesoramiento legal: conviene que un abogado lo confirme junto con el resto de los textos legales.

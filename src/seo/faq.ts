@@ -66,7 +66,7 @@ export const FAQ: FaqEntry[] = [
     question: '¿Qué datos guarda?',
     answer:
       GA_MEASUREMENT_ID
-        ? 'Lo que vos guardás queda solo en tu navegador y podés borrarlo desde la app. No hay cuentas. Si das permiso, contamos visitas con Google Analytics para saber qué páginas sirven; nunca recibe tus guardadas ni lo que buscás.'
+        ? 'Lo que vos guardás queda solo en tu navegador y podés borrarlo desde la app. No hay cuentas. Contamos visitas con Google Analytics para saber qué páginas sirven (se puede desactivar en Cómo funciona); nunca recibe tus guardadas ni lo que escribís.'
         : 'Lo que vos guardás queda solo en tu navegador y podés borrarlo desde la app. No hay cuentas, cookies ni herramientas de seguimiento.',
   },
 ];

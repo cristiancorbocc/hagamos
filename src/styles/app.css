@@ -2918,41 +2918,6 @@ h3,
   }
 }
 
-/* ---------- Aviso de medición ---------- */
-
-.consent-bar {
-  position: fixed;
-  left: 50%;
-  bottom: calc(var(--s3) + env(safe-area-inset-bottom));
-  z-index: 40;
-  width: min(36rem, calc(100% - 2 * var(--s3)));
-  transform: translateX(-50%);
-  display: grid;
-  gap: var(--s3);
-  padding: var(--s4);
-  border-radius: var(--r-card);
-  background: var(--surface);
-  border: 1px solid var(--border);
-  box-shadow: 0 8px 32px rgb(18 18 18 / 18%);
-  font-size: 0.9375rem;
-}
-
-.consent-bar p {
-  margin: 0;
-}
-
-.consent-actions {
-  display: flex;
-  justify-content: flex-end;
-  gap: var(--s2);
-}
-
-/* En el celular queda arriba de la barra de pestañas. */
-@media (max-width: 767px) {
-  .consent-bar {
-    bottom: calc(76px + env(safe-area-inset-bottom));
-  }
-}
 
 /* Con el aviso a la vista, el foco no queda tapado por él (WCAG 2.4.11). */
 html:has(.consent-bar) {

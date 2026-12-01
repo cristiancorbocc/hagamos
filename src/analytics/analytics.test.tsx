@@ -51,29 +51,48 @@ describe('medición con permiso', () => {
     expect(document.head.querySelector('script[src*="googletagmanager"]')).toBeNull();
   });
 
-  it('con ID: pregunta una vez; “No, gracias” no carga nada y “Dale” carga GA', async () => {
+  it('con ID: carga GA sola, sin aviso en pantalla', async () => {
     vi.doMock('../config/site', async (orig) => ({ ...(await orig<object>()), GA_MEASUREMENT_ID: 'G-TEST123' }));
     const { ConsentBar } = await import('../components/ConsentBar');
     const { RouterProvider } = await import('../router');
-    const { unmount } = render(
+    const { container } = render(
       <RouterProvider initialPath="/">
         <ConsentBar />
       </RouterProvider>,
     );
-    fireEvent.click(screen.getByRole('button', { name: 'No, gracias' }));
-    expect(screen.queryByRole('region', { name: 'Medición de visitas' })).not.toBeInTheDocument();
-    expect(document.head.querySelector('script[src*="googletagmanager"]')).toBeNull();
-    expect(localStorage.getItem(CONSENT_KEY)).toBe('denied');
-    unmount();
-    localStorage.clear();
+    expect(container).toBeEmptyDOMElement();
+    expect(screen.queryByRole('button', { name: 'Dale' })).not.toBeInTheDocument();
+    expect(document.head.querySelector('script[src*="googletagmanager"]')).not.toBeNull();
+  });
+
+  it('con ID: quien la desactivó no carga GA; puede volver a activarla en Cómo funciona', async () => {
+    vi.doMock('../config/site', async (orig) => ({ ...(await orig<object>()), GA_MEASUREMENT_ID: 'G-TEST123' }));
+    localStorage.setItem(CONSENT_KEY, 'denied');
+    const { ConsentBar, ConsentSetting } = await import('../components/ConsentBar');
+    const { RouterProvider } = await import('../router');
     render(
       <RouterProvider initialPath="/">
         <ConsentBar />
+        <ConsentSetting />
       </RouterProvider>,
     );
-    fireEvent.click(screen.getByRole('button', { name: 'Dale' }));
+    expect(document.head.querySelector('script[src*="googletagmanager"]')).toBeNull();
+    expect(screen.getByText('desactivada')).toBeInTheDocument();
+    fireEvent.click(screen.getByRole('button', { name: 'Activar' }));
     expect(localStorage.getItem(CONSENT_KEY)).toBe('granted');
     expect(document.head.querySelector('script[src*="googletagmanager"]')).not.toBeNull();
+  });
+
+  it('nunca publicidad y en la UE sin cookies (modo de consentimiento)', () => {
+    const w = { dataLayer: [] as unknown[] } as unknown as Window & { dataLayer: unknown[] };
+    loadAnalytics('G-TEST123', w);
+    const consents = w.dataLayer.map((a) => Array.from(a as ArrayLike<unknown>)).filter((a) => a[0] === 'consent');
+    expect(consents).toHaveLength(2);
+    const [eu, rest] = consents.map((c) => c[2] as Record<string, unknown>);
+    expect(eu).toMatchObject({ analytics_storage: 'denied', ad_storage: 'denied' });
+    expect(eu!.region).toEqual(expect.arrayContaining(['ES', 'DE', 'FR', 'GB', 'CH']));
+    expect(rest).toMatchObject({ analytics_storage: 'granted', ad_storage: 'denied', ad_personalization: 'denied' });
+    expect(rest!.region).toBeUndefined();
   });
 });
 
