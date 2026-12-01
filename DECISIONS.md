@@ -320,3 +320,7 @@ Verificación: lint, typecheck, 310/310 tests, build con 20 páginas pre-renderi
   el sitemap después de cada publicación y una vez por día. Google no usa IndexNow: lee el sitemap y Search Console.
 - **Search Console**: listo para la etiqueta de verificación (GOOGLE_SITE_VERIFICATION en src/config/site.ts); falta
   que el dueño cree la propiedad y pase el código.
+- **Investigación de UX/UI** (research/09_UX_UI_IDEAS.md): 10 hallazgos con fuentes y un backlog de 14 ideas priorizadas;
+  la rutina diaria toma de ahí la mejora del día cuando los datos no marcan otra cosa.
+- **Conector MCP de Google Analytics**: se usará el servidor oficial de Google (analytics-mcp, solo lectura) en esta PC,
+  con la misma cuenta de servicio del reporte diario. Requisitos para el dueño en docs/ANALYTICS_CONECTOR.md.
