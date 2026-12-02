@@ -1,12 +1,28 @@
 {
-  "fetchedAt": "2026-12-02T22:38:28.253Z",
+  "fetchedAt": "2026-12-02T23:02:54.123Z",
   "account": {
     "id": "17841440453287173",
     "followers_count": 1,
     "follows_count": 1,
-    "media_count": 1
+    "media_count": 2
   },
   "media": [
+    {
+      "id": "18179169361456051",
+      "caption": "Decime cuánto calor hace y te digo qué hacer en Buenos Aires 🌡️\n\n28° → “está lindo”: mate y sombra en los Bosques de Palermo.\n32° → “necesito agua YA”: Parque ",
+      "comments_count": 0,
+      "like_count": 0,
+      "media_type": "VIDEO",
+      "permalink": "https://www.instagram.com/reel/DgdpdOkNo_e/",
+      "timestamp": "2026-12-02T22:40:04+0000",
+      "insights": {
+        "reach": 0,
+        "views": 0,
+        "saved": 0,
+        "shares": 0,
+        "total_interactions": 0
+      }
+    },
     {
       "id": "17902847694393871",
       "caption": "5 planes en Buenos Aires que no son un museo 👇\n\n🏎️ Karting en Villa Riachuelo\n🔐 Escape room en Palermo\n🤸 Trampolines en Belgrano\n🎷 Jazz en vivo en Palermo\n",
