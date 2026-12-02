@@ -2,7 +2,7 @@
 // Eventos de día completo: la fuente no siempre da la hora exacta y no la inventamos.
 
 import { SITE_NAME } from '../config/site';
-import { displayTitle } from './agenda';
+import { displayTitle, occursBetween } from './agenda';
 import { addDays, type AgendaEvent } from './importer';
 
 const compact = (iso: string) => iso.replace(/-/g, '');
@@ -72,4 +72,51 @@ export function icsFileName(e: AgendaEvent): string {
     .replace(/^-|-$/g, '')
     .slice(0, 40);
   return `${slug || 'plan'}.ics`;
+}
+
+/** Ruta pública del calendario para suscribirse (Google Calendar, iPhone, Outlook): planes gratis del finde. */
+export const WEEKEND_FEED_PATH = '/agenda/gratis-este-finde.ics';
+
+/**
+ * Calendario de suscripción: las actividades gratis del próximo fin de semana, un evento de día completo por día en que
+ * hay función. Cada uno lleva a su página en el sitio (y la fuente en la descripción). Se regenera con cada publicación
+ * (la agenda se actualiza lunes, miércoles y viernes), así que quien se suscribe ve el finde nuevo sin hacer nada.
+ */
+export function weekendFeed(events: readonly AgendaEvent[], days: readonly string[], siteUrl: string, now: Date = new Date()): string {
+  const stamp = now.toISOString().replace(/[-:]/g, '').replace(/\.\d{3}/, '');
+  const lines = events
+    .filter((e) => e.free === true)
+    .flatMap((e) =>
+      days.flatMap((d) => {
+        if (!occursBetween(e, d, d)) return [];
+        const location = [e.venue, e.address, 'Ciudad de Buenos Aires'].filter(Boolean).join(', ');
+        const page = `${siteUrl}/agenda/${e.id}`;
+        return [
+          'BEGIN:VEVENT',
+          `UID:${e.id}-${d}@chehagamos.com`,
+          `DTSTAMP:${stamp}`,
+          `DTSTART;VALUE=DATE:${compact(d)}`,
+          `DTEND;VALUE=DATE:${compact(addDays(d, 1))}`,
+          fold(`SUMMARY:${icsEscape(`${displayTitle(e.title)} (gratis)`)}`),
+          fold(`LOCATION:${icsEscape(location)}`),
+          fold(`DESCRIPTION:${icsEscape(`${e.schedule}\nMás info: ${page}\nFuente: ${e.sourceUrl}`)}`),
+          fold(`URL:${page}`),
+          'END:VEVENT',
+        ];
+      }),
+    );
+  return [
+    'BEGIN:VCALENDAR',
+    'VERSION:2.0',
+    `PRODID:-//${SITE_NAME}//Gratis este finde//ES`,
+    'CALSCALE:GREGORIAN',
+    'METHOD:PUBLISH',
+    fold(`X-WR-CALNAME:${icsEscape(`Gratis este finde en Buenos Aires · ${SITE_NAME}`)}`),
+    'X-WR-TIMEZONE:America/Argentina/Buenos_Aires',
+    'REFRESH-INTERVAL;VALUE=DURATION:PT12H',
+    'X-PUBLISHED-TTL:PT12H',
+    ...lines,
+    'END:VCALENDAR',
+    '',
+  ].join('\r\n');
 }

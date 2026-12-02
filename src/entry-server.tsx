@@ -26,8 +26,10 @@ ssrComponents.Legal = LegalPage;
 ssrComponents.English = EnglishPage;
 ssrComponents.Nearby = AgendaNearby;
 import { AVAILABLE_MISSIONS } from './content/catalog';
-import { AGENDA_EVENTS } from './events/agenda';
-import { inWindow, todayInBuenosAires } from './events/importer';
+import { AGENDA_EVENTS, whenRange } from './events/agenda';
+import { addDays, inWindow, todayInBuenosAires } from './events/importer';
+import { WEEKEND_FEED_PATH, weekendFeed } from './events/calendar';
+import { SITE_URL } from './config/site';
 import { headersFile, llmsTxt, renderDocument, robotsTxt, seoPages, sitemapXml } from './seo/meta';
 
 /** Almacenamiento vacío que no guarda nada: el HTML pre-renderizado nunca tiene datos ni avisos de un visitante. */
@@ -43,5 +45,13 @@ export function renderPage(path: string): string {
 
 /** Solo actividades vigentes el día del build: Google no debe recibir eventos terminados. */
 export const CURRENT_EVENTS = AGENDA_EVENTS.filter((e) => inWindow(e, todayInBuenosAires()));
+
+/** Calendario para suscribirse: planes gratis del próximo finde (ruta → contenido .ics). */
+export function weekendFeedFile(): [string, string] {
+  const [from, to] = whenRange('weekend', todayInBuenosAires());
+  const days: string[] = [];
+  for (let d = from; d <= to; d = addDays(d, 1)) days.push(d);
+  return [WEEKEND_FEED_PATH, weekendFeed(CURRENT_EVENTS, days, SITE_URL)];
+}
 
 export { AGENDA_EVENTS, AVAILABLE_MISSIONS, headersFile, llmsTxt, markdownFiles, openDataFiles, renderDocument, robotsTxt, seoPages, sitemapXml };

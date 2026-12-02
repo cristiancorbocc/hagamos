@@ -3455,3 +3455,7 @@ h3,
 .event-summary {
   margin: var(--s4) 0;
 }
+.calendar-subscribe {
+  font-size: 0.875rem;
+  color: var(--ink-muted);
+}

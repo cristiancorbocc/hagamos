@@ -8,7 +8,7 @@ describe('respuesta primero en la página de cada actividad', () => {
     const s = eventSummary(base, '2026-12-02');
     expect(s.text).toContain('Feria de Mataderos es una propuesta de');
     expect(s.text).toContain('en Feria de Mataderos, Mataderos');
-    expect(s.text).toContain('hasta el martes 8 de diciembre de 2026');
+    expect(s.text).toContain('con fechas publicadas hasta el martes 8 de diciembre de 2026');
     expect(s.text).toContain('Días y horarios: Domingos, de 11 a 19 h.');
     expect(s.text).toContain('gratis según la fuente');
     expect(s.faq.map((f) => f.q)).toEqual(['¿Cuándo es Feria de Mataderos?', '¿Dónde es Feria de Mataderos?', '¿Cuánto cuesta Feria de Mataderos?']);
@@ -16,6 +16,9 @@ describe('respuesta primero en la página de cada actividad', () => {
   it('fechas: un día, un rango futuro y en curso', () => {
     expect(eventWhen({ ...base, start: '2026-12-05', end: '2026-12-05' }, '2026-12-02')).toBe('el sábado 5 de diciembre de 2026');
     expect(eventWhen({ ...base, start: '2026-12-05', end: '2026-12-06' }, '2026-12-02')).toBe('del sábado 5 de diciembre al domingo 6 de diciembre de 2026');
+  });
+  it('lo que está en cartelera no inventa una fecha de cierre', () => {
+    expect(eventSummary({ ...base, recurring: true }, '2026-12-02').text).toContain('en la Ciudad de Buenos Aires, en cartelera.');
   });
   it('sin precio en la fuente no inventa', () => {
     expect(eventSummary({ ...base, free: null }, '2026-12-02').text).toContain('La fuente no informa el precio');

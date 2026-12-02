@@ -4,15 +4,18 @@ import { displayTitle, formatLongDay } from './agenda';
 import { CATEGORY_INFO } from './categories';
 import type { AgendaEvent, Category } from './importer';
 
-type Ev = Pick<AgendaEvent, 'title' | 'category' | 'venue' | 'address' | 'barrio' | 'start' | 'end' | 'schedule' | 'free' | 'ticketUrl' | 'sourceName'>;
+type Ev = Pick<AgendaEvent, 'title' | 'category' | 'venue' | 'address' | 'barrio' | 'start' | 'end' | 'schedule' | 'free' | 'ticketUrl' | 'sourceName' | 'recurring'>;
 
 const year = (iso: string) => iso.slice(0, 4);
 const longDate = (iso: string) => `${formatLongDay(iso)} de ${year(iso)}`;
 
 /** "del sábado 5 de diciembre al domingo 6 de diciembre de 2026" / "el sábado 5 de diciembre de 2026" / "hasta el …". */
 export function eventWhen(e: Ev, today: string): string {
+  // En cartelera: la fecha de fin es la del listado de la fuente, no el final real.
+  if (e.recurring) return 'en cartelera';
   if (e.start === e.end) return `el ${longDate(e.start)}`;
-  if (e.start <= today) return `hasta el ${longDate(e.end)}`;
+  // Ya empezó: la fuente publica fechas hasta tal día (Turismo BA, por ejemplo, publica semana a semana).
+  if (e.start <= today) return `con fechas publicadas hasta el ${longDate(e.end)}`;
   return `del ${formatLongDay(e.start)} al ${longDate(e.end)}`;
 }
 
