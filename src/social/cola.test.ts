@@ -8,7 +8,7 @@ import { matchRoute } from '../router';
 // @ts-expect-error módulo JS de scripts sin tipos
 import { validatePost, validateReply } from '../../scripts/social/validate.mjs';
 // @ts-expect-error módulo JS de scripts sin tipos
-import { isDue } from '../../scripts/social/publish.mjs';
+import { igBase, isDue } from '../../scripts/social/publish.mjs';
 
 const DIR = 'content/social/cola';
 const files = existsSync(DIR) ? readdirSync(DIR).filter((f) => f.endsWith('.json')) : [];
@@ -77,5 +77,13 @@ describe('video del día (reels y TikTok)', () => {
     expect(graph.match(/xfade/g)).toHaveLength(2);
     expect(args).toContain('libx264');
     expect(args.at(-1)).toBe('out.mp4');
+  });
+});
+
+describe('Instagram: tipo de token', () => {
+  it('usa Facebook Graph con tokens EAA (usuario del sistema) e Instagram Graph con IGAA', () => {
+    expect(igBase('EAARCxyz')).toMatch(/^https:\/\/graph\.facebook\.com\/v\d/);
+    expect(igBase('IGAAxyz')).toBe('https://graph.instagram.com');
+    expect(igBase()).toBe('https://graph.instagram.com');
   });
 });

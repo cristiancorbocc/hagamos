@@ -28,13 +28,16 @@ Usá el mismo perfil en las dos redes, porque la consistencia ayuda a que buscad
 ## Instagram (unos 15 minutos)
 1. En Instagram, entrá a Configuración → Tipo de cuenta y pasala a **cuenta profesional** (Empresa). Es gratis.
 2. En **developers.facebook.com** entrá con tu Facebook. La primera vez te pide registrarte como desarrollador, que también es gratis.
-3. Andá a **Mis apps → Crear app**. Como caso de uso elegí *"Administrar mensajes y contenido en Instagram"* (Instagram API) y como nombre poné "Che, hagamos – redes".
-4. Dentro de la app, entrá a **Instagram → Configuración de la API con inicio de sesión de Instagram**.
-5. En "Generar tokens de acceso", tocá **Agregar cuenta**, iniciá sesión con la cuenta de Instagram de Che, hagamos y aceptá los permisos: contenido, comentarios, estadísticas y datos básicos.
-6. Copiá dos cosas: el **token** (un texto largo) y el **ID de la cuenta de Instagram** (un número).
-7. Cargalas en GitHub: entrá a **github.com/cristiancorbocc/hagamos → Settings → Secrets and variables → Actions → New repository secret**:
+3. Andá a **Mis apps → Crear app**. Como caso de uso elegí *"Administrar mensajes y contenido en Instagram"* (Instagram API) y como nombre poné "Che hagamos". Va a ser la misma app para los anuncios.
+4. Dentro de la app, entrá a **Casos de uso → Personalizar → API setup with Unified login**. Te pide un **portfolio comercial**: se usó el de la agencia del dueño.
+5. En **Roles de la app**, agregá `chehagamos` como **Evaluador de Instagram** y aceptá la invitación en instagram.com/accounts/manage_access/ (pestaña *Invitaciones de prueba*).
+6. En el paso 1, creá la configuración desde la plantilla *API de Instagram (inicio de sesión unificado)*: token de **usuario del sistema**, que **no vence**. En los permisos tiene que figurar `instagram_basic`, `instagram_content_publish`, `instagram_manage_comments` e `instagram_manage_insights`. Como URL de redireccionamiento poné `https://www.chehagamos.com/redes`.
+7. En **Generar tokens de acceso**, tocá **Agregar cuenta**, entrá con @chehagamos y después **Generar token**. El token empieza con `EAA…` y se muestra una sola vez.
+8. Cargalos en GitHub: entrá a **github.com/cristiancorbocc/hagamos → Settings → Secrets and variables → Actions → New repository secret**:
    - `IG_TOKEN`: el token
-   - `IG_USER_ID`: el número
+   - `IG_USER_ID`: el número que aparece al lado de la cuenta (17841440453287173)
+
+El robot reconoce solo el tipo de token: con `EAA…` usa graph.facebook.com y no lo renueva, porque no vence; con `IGAA…` usa graph.instagram.com y lo renueva cada 7 días.
 
 La app puede quedar en *modo desarrollo*: alcanza para publicar en tu propia cuenta.
 

@@ -3,7 +3,9 @@
 //   node scripts/social/publish.mjs run      → sincroniza datos, manda respuestas pendientes y publica si toca
 //   node scripts/social/publish.mjs dry-run  → lo mismo pero sin llamar a ninguna API (muestra qué haría)
 // Credenciales SOLO por variables de entorno (GitHub Secrets). Nunca se imprimen.
-//   IG_TOKEN, IG_USER_ID                                  → Instagram (API de Instagram con inicio de sesión de Instagram)
+//   IG_TOKEN, IG_USER_ID                                  → Instagram. Acepta los dos tipos de token de Meta:
+//     IGAA… (inicio de sesión de Instagram, graph.instagram.com, vence a los 60 días y se renueva solo) o
+//     EAA…  (inicio de sesión unificado / usuario del sistema, graph.facebook.com, no vence).
 //   TIKTOK_CLIENT_KEY, TIKTOK_CLIENT_SECRET, TIKTOK_REFRESH_TOKEN → TikTok (Content Posting API)
 //   TIKTOK_MODE: 'bandeja' (por defecto, hasta la auditoría: llega a la bandeja de TikTok y el dueño toca Publicar) o 'directo'
 //   TIKTOK_PRIVACY (solo en modo directo; por defecto PUBLIC_TO_EVERYONE)
@@ -12,7 +14,9 @@ import { existsSync, mkdirSync, readFileSync, writeFileSync } from 'node:fs';
 import { validatePost, validateReply } from './validate.mjs';
 
 const SITE = 'https://www.chehagamos.com';
-const IG = 'https://graph.instagram.com';
+/** Base de la API de Instagram según el tipo de token (EAA… = Facebook Graph; IGAA… = Instagram Graph). */
+export const igBase = (token = '') => (token.startsWith('EAA') ? 'https://graph.facebook.com/v23.0' : 'https://graph.instagram.com');
+const IG = igBase(process.env.IG_TOKEN);
 const TT = 'https://open.tiktokapis.com';
 const mode = process.argv[2] ?? 'dry-run';
 const DRY = mode !== 'run';
@@ -121,6 +125,8 @@ async function igSync() {
 
 async function igRefreshIfOld(state) {
   // El token largo dura 60 días; se renueva cada 7. El nuevo se guarda en GitHub Secrets si hay GH_SECRETS_TOKEN.
+  // El token de usuario del sistema (EAA…) no vence: no hay nada que renovar.
+  if (env.IG_TOKEN?.startsWith('EAA')) return null;
   const last = state.igTokenRefreshedAt ? Date.parse(state.igTokenRefreshedAt) : 0;
   if (Date.now() - last < 7 * 864e5) return null;
   const res = await fetch(`${IG}/refresh_access_token?grant_type=ig_refresh_token&access_token=${encodeURIComponent(env.IG_TOKEN)}`);
