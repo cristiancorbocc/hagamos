@@ -1,0 +1,96 @@
+{
+  "date": "2026-12-02",
+  "publishAt": "12:30",
+  "pillar": "Experiencia distinta",
+  "link": "https://www.chehagamos.com/lugares",
+  "sources": [
+    "src/places/places.ts#kartodromo-villa-riachuelo",
+    "src/places/places.ts#club-del-escape",
+    "src/places/places.ts#altitude-trampoline",
+    "src/places/places.ts#thelonious",
+    "src/places/places.ts#kayak-delta"
+  ],
+  "slides": [
+    {
+      "kind": "cover",
+      "title": "5 planes en Buenos Aires que no son un museo",
+      "subtitle": "Para salir de la rutina esta semana."
+    },
+    {
+      "kind": "item",
+      "title": "Karting en Villa Riachuelo",
+      "lines": [
+        "Circuito de unos 900 metros",
+        "Alquiler de karts y escuela de manejo",
+        "Kartódromo de Villa Riachuelo"
+      ],
+      "photo": "/lugares/kartodromo-villa-riachuelo.webp",
+      "credit": "Foto ilustrativa: Goh Rhy Yan / Wikimedia Commons (CC0)"
+    },
+    {
+      "kind": "item",
+      "title": "Escape room en Palermo",
+      "lines": [
+        "Diez salas entre Palermo y Colegiales",
+        "Temáticas para todos los gustos",
+        "Club del Escape"
+      ],
+      "photo": "/lugares/club-del-escape.webp",
+      "credit": "Foto ilustrativa: Hudson Bloom / Wikimedia Commons (CC BY-SA 4.0)"
+    },
+    {
+      "kind": "item",
+      "title": "Trampolines en Belgrano",
+      "lines": [
+        "Pared de escalada y pileta de goma espuma",
+        "Para chicos y grandes",
+        "Altitude Trampoline Park"
+      ],
+      "photo": "/lugares/altitude-trampoline.webp",
+      "credit": "Foto ilustrativa: Jarek Tuszyński / Wikimedia Commons (CC BY 4.0)"
+    },
+    {
+      "kind": "item",
+      "title": "Jazz en vivo en Palermo",
+      "lines": [
+        "Funciones casi todas las noches",
+        "Muy buena acústica",
+        "Thelonious Club"
+      ],
+      "photo": "/lugares/thelonious.webp",
+      "credit": "Foto ilustrativa: Jens Thekkeveettil / Wikimedia Commons (CC0)"
+    },
+    {
+      "kind": "item",
+      "title": "Kayak en el Delta de Tigre",
+      "lines": [
+        "Paseos guiados por ríos y canales",
+        "A menos de una hora de la ciudad",
+        "Si nunca remaste, elegí salida guiada"
+      ],
+      "photo": "/lugares/kayak-delta.webp",
+      "credit": "Foto ilustrativa: MarkBuckawicki / Wikimedia Commons (CC0)"
+    },
+    {
+      "kind": "closing",
+      "title": "Más experiencias distintas, en chehagamos.com",
+      "subtitle": "Guardalo y mandáselo a quien siempre dice “hagamos algo”."
+    }
+  ],
+  "instagram": {
+    "caption": "5 planes en Buenos Aires que no son un museo 👇\n\n🏎️ Karting en Villa Riachuelo\n🔐 Escape room en Palermo\n🤸 Trampolines en Belgrano\n🎷 Jazz en vivo en Palermo\n🛶 Kayak en el Delta de Tigre\n\nHorarios y precios, siempre en la web oficial de cada lugar. Todos con su página en chehagamos.com (link en la bio).\n\nGuardalo y mandáselo a quien siempre dice \"hagamos algo\".\n\n#quehacerenbuenosaires #planesbuenosaires #buenosaires #experiencias #findeenbuenosaires",
+    "alt": [
+      "Placa naranja con el título 5 planes en Buenos Aires que no son un museo.",
+      "Karts en una pista, foto ilustrativa, y placa del karting en Villa Riachuelo.",
+      "Persona resolviendo un acertijo frente a un mapa antiguo, foto ilustrativa, y placa del escape room en Palermo.",
+      "Persona saltando en una cama elástica, foto ilustrativa, y placa del parque de trampolines en Belgrano.",
+      "Concierto de jazz con luces de colores, foto ilustrativa, y placa del Thelonious Club en Palermo.",
+      "Kayak en un río, foto ilustrativa, y placa de kayak en el Delta de Tigre.",
+      "Placa de cierre: más experiencias distintas en chehagamos.com."
+    ]
+  },
+  "tiktok": {
+    "title": "5 planes en Buenos Aires que no son un museo",
+    "caption": "5 planes en Buenos Aires que no son un museo: karting, escape room, trampolines, jazz en vivo y kayak en el Delta. Todos en chehagamos.com (link en la bio). #quehacerenbuenosaires #planesbuenosaires #buenosaires #experiencias #findeenbuenosaires"
+  }
+}
