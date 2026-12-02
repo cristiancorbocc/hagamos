@@ -24,6 +24,7 @@ const LazyPlaces = lazy(() => import('./pages/PlacesPage').then((m) => ({ defaul
 // Páginas que casi nunca son la primera que se abre: se bajan aparte.
 const LazyVisit = lazy(() => import('./pages/VisitPage').then((m) => ({ default: m.VisitPage })));
 const LazyHow = lazy(() => import('./pages/HowItWorksPage').then((m) => ({ default: m.HowItWorksPage })));
+const LazySearch = lazy(() => import('./pages/SearchPage').then((m) => ({ default: m.SearchPage })));
 const LazyBlog = lazy(() => import('./pages/BlogPage').then((m) => ({ default: m.BlogRoute })));
 
 function Routes() {
@@ -79,6 +80,14 @@ function Routes() {
       return (
         <Suspense fallback={<p role="status">Cargando…</p>}>
           <Blog key={route.slug ?? route.tag ?? 'index'} slug={route.slug} tag={route.tag} />
+        </Suspense>
+      );
+    }
+    case 'search': {
+      const P = ssrComponents.Search ?? LazySearch;
+      return (
+        <Suspense fallback={<p role="status">Cargando…</p>}>
+          <P />
         </Suspense>
       );
     }

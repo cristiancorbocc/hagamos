@@ -101,6 +101,7 @@ export type Route =
   | { name: 'visit' }
   | { name: 'places'; id?: string; barrio?: string }
   | { name: 'blog'; slug?: string; tag?: string }
+  | { name: 'search' }
   | { name: 'not-found' };
 
 export function matchRoute(path: string): Route {
@@ -113,6 +114,7 @@ export function matchRoute(path: string): Route {
   if (clean === '/redes') return { name: 'social' };
   if (clean === '/familia') return { name: 'family' };
   if (clean === '/de-visita') return { name: 'visit' };
+  if (clean === '/buscar') return { name: 'search' };
   if (clean === '/lugares') return { name: 'places' };
   const place = /^\/lugares\/([a-z0-9-]+)$/.exec(clean);
   if (place?.[1]) return { name: 'places', id: place[1] };

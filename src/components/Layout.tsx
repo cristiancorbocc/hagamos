@@ -58,6 +58,12 @@ export function Layout({ children }: { children: ReactNode }) {
           <Link to="/" className="brand-link" aria-label="Che, hagamos: ir al inicio">
             <Wordmark />
           </Link>
+          <Link to="/buscar" className="header-search" aria-label="Buscar en el sitio">
+            <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" aria-hidden="true" focusable="false">
+              <circle cx="11" cy="11" r="6.5" />
+              <path d="m16 16 4.5 4.5" />
+            </svg>
+          </Link>
           <nav aria-label="Principal">
             <ul className="nav-list">
               {NAV.map((item) => {

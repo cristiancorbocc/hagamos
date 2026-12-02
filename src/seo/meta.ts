@@ -510,6 +510,17 @@ export function seoPages(
       noindex: true,
     },
     {
+      // El buscador no se indexa (los resultados ya tienen sus propias páginas), pero se puede abrir directo.
+      path: '/buscar',
+      file: 'buscar.html',
+      title: `Buscar · ${SITE_NAME}`,
+      description: 'Buscá lugares, guías, planes y actividades en Buenos Aires.',
+      type: 'website',
+      jsonLd: [],
+      listed: false,
+      noindex: true,
+    },
+    {
       path: '/redes',
       file: 'redes.html',
       title: `Contenido para redes · ${SITE_NAME}`,

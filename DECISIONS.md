@@ -442,3 +442,6 @@ Verificación: lint, typecheck, 310/310 tests, build con 20 páginas pre-renderi
 - Las tarjetas de lugar enlazan a su página. Fotos con descripción (alt) en lugares, sedes y portadas: Google Imágenes
   y lectores de pantalla. Migas de pan visibles en lugares, barrios, guías y temas del blog.
 - Sitio: 278 páginas pre-renderizadas (antes 221). JS inicial 146,6/150 kB (todo esto se carga aparte).
+- **Buscador general** (/buscar, lupa en el encabezado): lugares, guías, planes y agenda de 90 días; sin acentos ni
+  mayúsculas; la búsqueda queda en la dirección para compartirla. Se mide `site_search` / `no_results` (nunca el texto).
+  No se indexa (noindex): los resultados ya tienen sus páginas.

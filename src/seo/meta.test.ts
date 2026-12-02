@@ -83,6 +83,7 @@ describe('páginas y metadatos', () => {
       ...TAGS_USED.map((t) => [`/blog/tema/${t}`, `blog/tema/${t}.html`]),
       ['/idea/idea-x', 'idea/idea-x.html'],
       ['/guardadas', 'guardadas.html'],
+      ['/buscar', 'buscar.html'],
       ['/redes', 'redes.html'],
       ['/404', '404.html'],
     ]);

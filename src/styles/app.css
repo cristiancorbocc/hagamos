@@ -3290,3 +3290,53 @@ h3,
   padding: 0;
   list-style: none;
 }
+
+/* ---------- Buscador general ---------- */
+
+.header-search {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 44px;
+  height: 44px;
+  margin-left: auto;
+  border-radius: 999px;
+  color: var(--ink);
+}
+
+.header-search:hover {
+  background: var(--brand-tint);
+}
+
+@media (min-width: 768px) {
+  .header-search {
+    order: 3;
+    margin-left: var(--s2);
+  }
+}
+
+.search-form input {
+  width: 100%;
+  min-height: 52px;
+  padding: 0 var(--s4);
+  border: 1.5px solid var(--border-strong);
+  border-radius: 999px;
+  background: var(--surface);
+  color: var(--ink);
+  font-size: 1.0625rem;
+}
+
+.search-form input:focus-visible {
+  outline: none;
+  box-shadow: var(--focus);
+}
+
+@media (min-width: 768px) {
+  .header-inner {
+    justify-content: flex-start;
+  }
+
+  .header-inner > nav {
+    margin-left: auto;
+  }
+}
