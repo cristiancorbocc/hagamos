@@ -68,7 +68,12 @@ describe('cola de redes', () => {
 describe('video del día (reels y TikTok)', () => {
   it('se arma solo si la publicación lo pide y todavía no existe', async () => {
     // @ts-expect-error módulo JS de scripts sin tipos
-    const { needsVideo, videoArgs } = await import('../../scripts/social/video.mjs');
+    const { needsVideo, slideSeconds, videoArgs } = await import('../../scripts/social/video.mjs');
+    expect(slideSeconds({ kind: 'cover', title: 'Qué hacer hoy' })).toBe(2.5);
+    expect(slideSeconds({ kind: 'item', title: 'Festival de Cocina Italiana', lines: ['Sáb 5 y dom 6 · 12 a 23 h', 'Hipódromo de Palermo', 'Gratis'] })).toBeGreaterThan(4);
+    expect(slideSeconds({ kind: 'item', title: 'x '.repeat(60) })).toBe(6);
+    const slow: string[] = videoArgs(['a.jpg', 'b.jpg'], 'o.mp4', [5, 3]);
+    expect(slow[slow.indexOf('-filter_complex') + 1]).toContain('offset=4.60');
     expect(needsVideo({ date: '2099-01-01', instagram: { format: 'carousel' } })).toBe(false);
     expect(needsVideo({ date: '2099-01-01', instagram: { format: 'reel' } })).toBe(true);
     expect(needsVideo({ date: '2099-01-01', tiktok: { format: 'video' } })).toBe(true);

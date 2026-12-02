@@ -178,7 +178,8 @@ async function ttToken() {
  *   cuenta (fotos + título + texto + música automática) y el dueño solo toca "Publicar". Sale pública.
  * - 'directo' (variable TIKTOK_MODE=directo, después de la auditoría): se publica sola, con TIKTOK_PRIVACY.
  * En bandeja, las fotos llegan con título, texto y hashtags cargados. El video llega SIN texto (TikTok no deja
- * precargarlo por API): el dueño lo copia de www.chehagamos.com/redes/p/textos (scripts/social/captions.mjs).
+ * precargarlo por API). Por eso el video se arma para entenderse solo: el dueño lo publica tal cual (si quiere sumar
+ * texto, lo tiene en www.chehagamos.com/redes/p/textos).
  */
 async function ttPublish(post, images, token, videoFile, videoUrl) {
   const mode = env.TIKTOK_MODE === 'directo' ? 'directo' : 'bandeja';
@@ -362,7 +363,7 @@ export async function main() {
       }
     }
     if (post.tiktok && isDue(post, published.tiktok, now) && ttReady()) {
-      // Fotos: llegan con el texto cargado. Video: el mismo del reel (en bandeja, el texto se copia de /redes/p/textos).
+      // Fotos: llegan con el texto cargado. Video: el mismo del reel (en bandeja llega sin texto: se entiende solo).
       const video = post.tiktok.format === 'video';
       if (DRY) log(`[prueba] publicaría en TikTok ${video ? 'un video' : `${images.length} fotos`} (${env.TIKTOK_MODE === 'directo' ? 'directo' : 'a la bandeja'})`);
       else {

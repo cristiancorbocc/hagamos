@@ -1,5 +1,5 @@
 // Video vertical (1080×1920, 9:16) a partir de las placas del día, para Reels y TikTok.
-// Cada placa ~3 s con un zoom suave, sobre su propia versión desenfocada, y fundidos entre placas.
+// Cada placa dura lo que lleva leerla (2,5 a 6 s), con un zoom suave, sobre su propia versión desenfocada, y fundidos entre placas.
 // Necesita ffmpeg (en GitHub Actions se instala desde Ubuntu). Uso:
 //   node scripts/social/video.mjs AAAA-MM-DD   → public/redes/v/AAAA-MM-DD.mp4
 // Los videos de más de 10 días se borran (ya se publicaron; no tiene sentido servirlos).
@@ -11,24 +11,37 @@ const SECONDS = 3.2;
 const FADE = 0.4;
 const FPS = 30;
 
-export function videoArgs(images, out) {
-  const frames = Math.round(SECONDS * FPS);
+/**
+ * Cuánto dura cada placa en pantalla. El video se entiende SIN texto en la publicación ni sonido: todo lo dice la
+ * placa, así que cada una dura lo que lleva leerla (≈3,5 palabras por segundo + 1,2 s para ubicarse), entre 2,5 y 6 s.
+ */
+export function slideSeconds(slide) {
+  if (!slide) return SECONDS;
+  const words = [slide.title, slide.subtitle, ...(slide.lines ?? [])].filter(Boolean).join(' ').split(/\s+/).filter(Boolean).length;
+  const s = 1.2 + words / 3.5;
+  return Math.round(Math.min(6, Math.max(2.5, s)) * 10) / 10;
+}
+
+export function videoArgs(images, out, seconds = images.map(() => SECONDS)) {
   const inputs = images.flatMap((f) => ['-i', f]);
-  const parts = images.map(
-    (_, i) =>
+  const parts = images.map((_, i) => {
+    const frames = Math.round(seconds[i] * FPS);
+    return (
       `[${i}:v]split=2[a${i}][b${i}];` +
       `[a${i}]scale=1080:1920:force_original_aspect_ratio=increase,crop=1080:1920,boxblur=40:2,eq=brightness=-0.18,loop=${frames - 1}:1:0,setpts=N/${FPS}/TB[bg${i}];` +
       `[b${i}]scale=2160:2700,zoompan=z='min(1+0.0009*on,1.08)':x='iw/2-(iw/zoom/2)':y='ih/2-(ih/zoom/2)':d=${frames}:s=1080x1350:fps=${FPS}[fg${i}];` +
-      `[bg${i}][fg${i}]overlay=0:285,format=yuv420p,setsar=1[c${i}]`,
-  );
+      `[bg${i}][fg${i}]overlay=0:285,format=yuv420p,setsar=1[c${i}]`
+    );
+  });
   let chain = '';
   let last = 'c0';
+  let t = 0;
   for (let i = 1; i < images.length; i++) {
-    const offset = (i * (SECONDS - FADE)).toFixed(2);
-    chain += `;[${last}][c${i}]xfade=transition=fade:duration=${FADE}:offset=${offset}[x${i}]`;
+    t += seconds[i - 1] - FADE;
+    chain += `;[${last}][c${i}]xfade=transition=fade:duration=${FADE}:offset=${t.toFixed(2)}[x${i}]`;
     last = `x${i}`;
   }
-  const total = (images.length * (SECONDS - FADE) + FADE).toFixed(2);
+  const total = (t + seconds.at(-1)).toFixed(2);
   return [
     '-y',
     ...inputs,
@@ -47,7 +60,11 @@ export function makeVideo(date, root = 'public') {
   if (images.length < 2) throw new Error(`Faltan placas en ${dir}`);
   mkdirSync(`${root}/redes/v`, { recursive: true });
   const out = `${root}/redes/v/${date}.mp4`;
-  execFileSync('ffmpeg', videoArgs(images, out), { stdio: ['ignore', 'ignore', 'inherit'] });
+  // Duración de cada placa según su texto (si la publicación está en la cola; si no, 3,2 s cada una).
+  const queue = `content/social/cola/${date}.json`;
+  const slides = existsSync(queue) ? JSON.parse(readFileSync(queue, 'utf8')).slides : [];
+  const seconds = images.map((_, i) => slideSeconds(slides[i]));
+  execFileSync('ffmpeg', videoArgs(images, out, seconds), { stdio: ['ignore', 'ignore', 'inherit'] });
   const mb = statSync(out).size / 1e6;
   if (mb > 20) throw new Error(`El video pesa ${mb.toFixed(1)} MB (máximo 20)`);
   return out;

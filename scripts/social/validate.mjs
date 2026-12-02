@@ -29,6 +29,9 @@ export function validatePost(p) {
     if (s.photo && !s.credit) e.push(`placa ${i + 1}: foto sin crédito`);
     for (const t of [s.title, s.subtitle, ...(s.lines ?? [])]) if (t && APP.test(t)) e.push(`placa ${i + 1}: dice “app”`);
   }
+  // El video se publica en TikTok sin texto y se mira sin sonido: arranca con el gancho y termina con el cierre.
+  const isVideo = p.instagram?.format === 'reel' || p.tiktok?.format === 'video';
+  if (isVideo && (slides[0]?.kind !== 'cover' || slides.at(-1)?.kind !== 'closing')) e.push('el video empieza con una placa cover (gancho) y termina con closing');
   const ig = p.instagram;
   if (!ig && !p.tiktok) e.push('la publicación tiene que ir al menos a Instagram o a TikTok');
   if (ig && !ig.caption) e.push('falta instagram.caption');

@@ -28,8 +28,12 @@ Decidido el 02/12/2026 con datos de Buffer (2 M de publicaciones en Instagram y 
 - **Calidad primero:** si no hay material bueno para la segunda de TikTok, ese día va una sola.
 - **Historias de Instagram:** salen solas después de cada publicación del feed, con el mismo material. En los días de carrusel van 2 a 4 historias: el gancho, hasta 2 planes y el cierre, en vertical. En los días de reel va el mismo video. Por API no llevan stickers, link, encuestas ni música.
 - **Un video para todo:** en los días de video, el mismo archivo sale como reel, como historia y en TikTok.
-  - En TikTok llega a la bandeja **sin texto**, porque TikTok no deja precargarlo.
-  - El dueño lo copia de **www.chehagamos.com/redes/p/textos**, una página sin indexar con botón Copiar.
+  - En TikTok llega a la bandeja **sin texto**, porque TikTok no deja precargarlo. **El video tiene que entenderse solo**, sin texto en la publicación y sin sonido; el dueño lo publica tal cual. Reglas:
+    - La placa 1 es el gancho y lleva la frase que la gente busca ("qué hacer en Buenos Aires", "planes gratis en CABA"). TikTok lee el texto en pantalla para su buscador.
+    - Cada placa se entiende sola: qué, cuándo, dónde y cuánto, en pocas palabras.
+    - La última placa es el cierre hacia chehagamos.com.
+    - Cada placa dura lo que lleva leerla (2,5 a 6 s, calculado solo). Menos palabras = video más ágil.
+    - Si el dueño quiere sumar texto, lo tiene listo en www.chehagamos.com/redes/p/textos (opcional).
   - Las publicaciones de fotos llegan con el texto ya cargado.
 
 Formatos de cada publicación, con las mismas placas:

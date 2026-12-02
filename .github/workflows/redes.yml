@@ -40,7 +40,7 @@ jobs:
         if: github.event_name == 'push'
         run: |
           sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg > /dev/null
-          last=$(ls public/redes/p | sort | tail -1)
+          last=$(ls public/redes/p | grep -E "^[0-9]{4}-[0-9]{2}-[0-9]{2}$" | sort | tail -1)
           node scripts/social/video.mjs "$last"
           mv "public/redes/v/$last.mp4" public/redes/v/prueba.mp4
           git config user.name "hagamos-redes-bot"

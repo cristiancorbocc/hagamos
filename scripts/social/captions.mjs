@@ -1,6 +1,6 @@
 // Página privada (sin indexar) con los textos de TikTok de hoy y los próximos días, con botón Copiar.
 // Sirve para los videos que llegan a la bandeja de TikTok: TikTok no deja precargar su texto por API, así que el
-// dueño abre www.chehagamos.com/redes/p/textos en el celular, toca Copiar y lo pega en TikTok antes de Publicar.
+// video se arma para entenderse solo y esta página es opcional: si el dueño quiere sumar texto, toca Copiar y lo pega.
 // La escribe render.mjs cada vez que dibuja placas: public/redes/p/textos.html (sale con el sitio).
 import { existsSync, readFileSync, readdirSync, writeFileSync } from 'node:fs';
 import { QUEUE_FILE } from './validate.mjs';
