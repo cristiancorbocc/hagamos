@@ -15,7 +15,8 @@ const u = new URL('https://www.tiktok.com/v2/auth/authorize/');
 u.search = new URLSearchParams({ client_key: key, scope: SCOPES, response_type: 'code', redirect_uri: REDIRECT, state: 'chehagamos' }).toString();
 console.log('\nSe abre TikTok en el navegador: entrá con la cuenta de Che, hagamos y tocá "Autorizar".');
 console.log(`(Si no se abre, copiá este link: ${u})\n`);
-if (process.platform === 'win32') spawn('cmd', ['/c', 'start', '', u.toString()], { detached: true, stdio: 'ignore' });
+// En Windows, `cmd /c start` corta el link en cada “&” (y TikTok lo recibe sin redirect_uri): se abre con rundll32.
+if (process.platform === 'win32') spawn('rundll32', ['url.dll,FileProtocolHandler', u.toString()], { detached: true, stdio: 'ignore' });
 
 const back = (await rl.question('Cuando te lleve a chehagamos.com, copiá la dirección completa del navegador, pegala acá y Enter: ')).trim();
 rl.close();
