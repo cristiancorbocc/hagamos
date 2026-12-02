@@ -1,5 +1,6 @@
 import { Fragment, Suspense, lazy, useEffect, useRef, useState, type MouseEvent } from 'react';
 import { landingSummary } from '../events/landingSummary';
+import { ShareGuide } from '../components/ShareGuide';
 import { trackEvent } from '../analytics/analytics';
 import { CardPhoto } from '../components/CardPhoto';
 import { eventPhoto } from '../photos/eventPhoto';
@@ -269,6 +270,7 @@ export function AgendaPage({ events = AGENDA_EVENTS, now, fixedCategory, landing
         )}
       </div>
       {summary && <p className="lead agenda-summary">{summary.text}</p>}
+      {summary && landing && <ShareGuide path={landing.path} title={landing.seoTitle} />}
 
       {scoped.length === 0 ? (
         <div className="empty-state">

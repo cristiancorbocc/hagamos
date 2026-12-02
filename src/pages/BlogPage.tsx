@@ -26,6 +26,7 @@ import { budgetAllowed, audiencesOf } from '../domain/recommender';
 import { PLACES } from '../places/places';
 import { postCover } from '../photos/covers';
 import { CardPhoto } from '../components/CardPhoto';
+import { ShareGuide } from '../components/ShareGuide';
 import { Link } from '../router';
 import { useAppState } from '../state/AppState';
 
@@ -275,6 +276,7 @@ function PostView({ post }: { post: Post }) {
         {post.verified && <> · {t.verified} {formatDate(post.verified, en)}</>}
       </p>
       <TagChips tags={post.tags ?? []} />
+      <ShareGuide path={postPath(post.slug)} title={post.title} en={en} />
       {answerFirst && <BlockView block={post.blocks[0]!} index={0} en={en} />}
       <Toc post={post} />
       {post.blocks.map((b, i) =>
@@ -286,6 +288,7 @@ function PostView({ post }: { post: Post }) {
         ),
       )}
       <div ref={end} data-read="100" aria-hidden="true" />
+      <ShareGuide path={postPath(post.slug)} title={post.title} en={en} />
       {post.sources && post.sources.length > 0 && (
         <section className="blog-sources" aria-labelledby="sources-title">
           <h2 id="sources-title">{t.sources}</h2>
