@@ -66,7 +66,7 @@ El token de Instagram vence a los 60 días. El robot lo renueva, pero para guard
    ```
    Abrí el link que aparece y aceptá. Después corré el mismo comando agregando, entre comillas, la dirección a la que te llevó TikTok (`https://www.chehagamos.com/redes?code=...`). Lo que imprime va como secreto `TIKTOK_REFRESH_TOKEN`.
 8. **Mientras TikTok no apruebe la revisión** (sus reglas no dejan publicar en público sin ella), cada publicación llega **lista a la bandeja de TikTok** de la cuenta, con fotos, título, texto y hashtags, y música automática. Te llega una notificación: abrís, tocás **Publicar** y sale pública (unos 10 segundos por día).
-9. Pedí la **revisión** (Production → *Submit for review*) con el video de demostración. Cuando la aprueben, cargá las llaves de Production en lugar de las del Sandbox, repetí la conexión y creá la variable `TIKTOK_MODE` = `directo`: desde ahí se publica sola, en público.
+9. **Revisión de TikTok: no se pide.** Las reglas de TikTok (Content Sharing Guidelines, revisadas el 02/12/2026) no aprueban herramientas para subir contenido a cuentas propias ("A utility tool to help upload contents to the account(s) you or your team manages") y exigen que el usuario revise y consienta cada publicación en la interfaz. El robot de Che, hagamos es justamente eso, así que la revisión sería rechazada o exigiría mostrar algo que no es. Decisión: TikTok queda en modo bandeja (un toque por día).
 
 ## Qué no se puede automatizar (reglas de las redes)
 - **Comentarios de TikTok:** TikTok no tiene una API oficial para responderlos. El agente los lee en las métricas, pero no puede contestarlos solo.
