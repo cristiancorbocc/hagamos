@@ -5,3 +5,7 @@ Qué funcionó, qué no y qué cambiamos (con números). Lo actualiza el Social 
 ## 2026-12-02
 - Arranque: sin datos todavía. Hipótesis iniciales en docs/REDES_PLAYBOOK.md (carrusel del finde los jueves, gratis primero, 19:30).
 - 1.er carrusel de Instagram ("5 planes que no son un museo", 02/12 19:33 UTC): alcance 2, 0 interacciones. TikTok rinde más según el dueño. **Cambio:** desde el 03/12, video vertical por defecto (reel en Instagram + video en TikTok, el mismo archivo). La del 03/12 (planes del finde) pasó de carrusel a video. Medir en 3 días: alcance del reel contra el carrusel y visitas con utm_campaign=historia.
+
+## 02/12/2026 — reel de piletas borrado por el dueño
+- El reel "¿Dónde hay pileta en Buenos Aires?" (precios de Parque Norte y de la Ciudad) no le gustó al dueño: demasiado informativo y con precios. Se reemplazó por "Qué hacer según cuánto calor hace" (termómetro de 28° a 38°, con pregunta para comentar).
+- Regla nueva: sin precios en redes; informar entreteniendo.
