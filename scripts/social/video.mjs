@@ -61,8 +61,8 @@ export function pruneVideos(today, days = 10, root = 'public/redes/v') {
 
 /** ¿La publicación de esta fecha pide video y todavía no está hecho? */
 export function needsVideo(post, root = 'public', stem = post.date) {
-  // stem = nombre en la cola (fecha o fecha-2). En TikTok modo bandeja siempre van fotos: el video es para el reel.
-  const wants = post.instagram?.format === 'reel' || (post.tiktok?.format === 'video' && process.env.TIKTOK_MODE === 'directo');
+  // stem = nombre en la cola (fecha o fecha-2). El mismo video sirve para el reel, la historia y TikTok.
+  const wants = post.instagram?.format === 'reel' || post.tiktok?.format === 'video';
   return wants && !existsSync(`${root}/redes/v/${stem}.mp4`);
 }
 

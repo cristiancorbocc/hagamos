@@ -71,7 +71,7 @@ describe('video del día (reels y TikTok)', () => {
     const { needsVideo, videoArgs } = await import('../../scripts/social/video.mjs');
     expect(needsVideo({ date: '2099-01-01', instagram: { format: 'carousel' } })).toBe(false);
     expect(needsVideo({ date: '2099-01-01', instagram: { format: 'reel' } })).toBe(true);
-    expect(needsVideo({ date: '2099-01-01', tiktok: { format: 'video' } })).toBe(false); // en bandeja TikTok va en fotos
+    expect(needsVideo({ date: '2099-01-01', tiktok: { format: 'video' } })).toBe(true);
     const args: string[] = videoArgs(['a.jpg', 'b.jpg', 'c.jpg'], 'out.mp4');
     const graph = args[args.indexOf('-filter_complex') + 1]!;
     expect(graph.match(/xfade/g)).toHaveLength(2);
@@ -97,5 +97,23 @@ describe('dos publicaciones por día', () => {
     const base = { date: '2026-12-03', publishAt: '12:30', pillar: 'x', link: 'https://www.chehagamos.com/agenda', sources: ['a'], slides: [{ kind: 'cover', title: 'a' }, { kind: 'closing' }] };
     expect(validatePost({ ...base, tiktok: { format: 'photo', title: 'Planes', caption: 'Planes en BA' } })).toEqual([]);
     expect(validatePost(base).join(' ')).toMatch(/al menos a Instagram o a TikTok/);
+  });
+});
+
+describe('historias y textos de TikTok', () => {
+  it('elige para historias el gancho, hasta 2 planes y el cierre', async () => {
+    // @ts-expect-error módulo JS de scripts sin tipos
+    const { storyPicks } = await import('../../scripts/social/render.mjs');
+    const s = (kind: string) => ({ kind });
+    expect(storyPicks([s('cover'), s('item'), s('item'), s('item'), s('item'), s('closing')])).toEqual([0, 1, 2, 5]);
+    expect(storyPicks([s('cover'), s('closing')])).toEqual([0, 1]);
+  });
+  it('la página de textos no se indexa y escapa el texto', async () => {
+    // @ts-expect-error módulo JS de scripts sin tipos
+    const { captionsHtml } = await import('../../scripts/social/captions.mjs');
+    const html = captionsHtml([{ stem: '2026-12-03', post: { date: '2026-12-03', publishAt: '19:30', slides: [{ title: 'El finde' }], tiktok: { format: 'video', title: 'T', caption: 'a <b> & c' } } }]);
+    expect(html).toContain('noindex');
+    expect(html).toContain('a &lt;b&gt; &amp; c');
+    expect(html).toContain('jueves 3/12');
   });
 });

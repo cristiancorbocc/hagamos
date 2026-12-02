@@ -26,6 +26,11 @@ Decidido el 02/12/2026 con datos de Buffer (2 M de publicaciones en Instagram y 
 - **Instagram: 1 por día** (7 por semana; sale sola). Si los datos muestran que el alcance por publicación cae, bajamos a 5.
 - **TikTok: 2 por día**: la misma de Instagram más una propia (`cola/<fecha>-2.json`) en el otro turno. Llegan a la bandeja y el dueño toca Publicar dos veces.
 - **Calidad primero:** si no hay material bueno para la segunda de TikTok, ese día va una sola.
+- **Historias de Instagram:** salen solas después de cada publicación del feed, con el mismo material. En los días de carrusel van 2 a 4 historias: el gancho, hasta 2 planes y el cierre, en vertical. En los días de reel va el mismo video. Por API no llevan stickers, link, encuestas ni música.
+- **Un video para todo:** en los días de video, el mismo archivo sale como reel, como historia y en TikTok.
+  - En TikTok llega a la bandeja **sin texto**, porque TikTok no deja precargarlo.
+  - El dueño lo copia de **www.chehagamos.com/redes/p/textos**, una página sin indexar con botón Copiar.
+  - Las publicaciones de fotos llegan con el texto ya cargado.
 
 Formatos de cada publicación, con las mismas placas:
   - **Carrusel** (`instagram.format: "carousel"`, `tiktok.format: "photo"`): junta guardados; ideal para listas ("5 planes del finde").

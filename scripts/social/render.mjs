@@ -132,6 +132,34 @@ export async function renderSlides(date, slides, outRoot = 'public/redes/p') {
   return out;
 }
 
+/** Qué placas van a historias: el gancho, hasta 2 planes y el cierre (máximo 4). */
+export function storyPicks(slides) {
+  const idx = slides.map((s, i) => [s.kind, i]);
+  const items = idx.filter(([k]) => k === 'item').slice(0, 2).map(([, i]) => i);
+  const ends = idx.filter(([k]) => k !== 'item').map(([, i]) => i);
+  return [...new Set([ends[0], ...items, ends.at(-1)])].filter((i) => i !== undefined).sort((a, b) => a - b).slice(0, 4);
+}
+
+/**
+ * Historias de Instagram (1080×1920): cada placa elegida, entera, sobre su propia versión desenfocada.
+ * Salen en public/redes/p/<nombre>/historia/NN.jpg (subcarpeta: el video y la hoja solo leen las placas).
+ */
+export async function renderStories(stem, slides, outRoot = 'public/redes/p') {
+  const dir = `${outRoot}/${stem}/historia`;
+  rmSync(dir, { recursive: true, force: true });
+  mkdirSync(dir, { recursive: true });
+  const out = [];
+  for (const [n, i] of storyPicks(slides).entries()) {
+    const src = `${outRoot}/${stem}/${String(i + 1).padStart(2, '0')}.jpg`;
+    const bg = await sharp(src).resize(W, 1920, { fit: 'cover' }).blur(40).modulate({ brightness: 0.55 }).toBuffer();
+    const fg = await sharp(src).resize(W, H).toBuffer();
+    const name = `${String(n + 1).padStart(2, '0')}.jpg`;
+    await sharp(bg).composite([{ input: fg, top: Math.round((1920 - H) / 2), left: 0 }]).jpeg({ quality: 86, mozjpeg: true }).toFile(`${dir}/${name}`);
+    out.push(`/redes/p/${stem}/historia/${name}`);
+  }
+  return out;
+}
+
 export function pruneOld(today, days = 21, root = 'public/redes/p') {
   if (!existsSync(root)) return;
   const limit = new Date(Date.parse(today) - days * 864e5).toISOString().slice(0, 10);
@@ -144,6 +172,10 @@ if (process.argv[1]?.endsWith('render.mjs')) {
   if (!/^\d{4}-\d{2}-\d{2}(-[2-9])?$/.test(stem ?? '')) throw new Error('Uso: node scripts/social/render.mjs AAAA-MM-DD[-2]');
   const post = JSON.parse(readFileSync(`content/social/cola/${stem}.json`, 'utf8'));
   const files = await renderSlides(stem, post.slides);
+  // Historias de Instagram solo para las que van a Instagram en carrusel (si es reel, la historia es el mismo video).
+  if (post.instagram && post.instagram.format !== 'reel') files.push(...(await renderStories(stem, post.slides)));
   pruneOld(stem.slice(0, 10));
+  const { writeCaptionsPage } = await import('./captions.mjs');
+  writeCaptionsPage();
   console.log(files.join('\n'));
 }

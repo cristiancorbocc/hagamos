@@ -84,17 +84,33 @@ async function igPublish(post, images, videoUrl) {
     if (post.instagram.alt?.[0]) form.alt_text = post.instagram.alt[0];
     container = await ig(`/${env.IG_USER_ID}/media`, { method: 'POST', form });
   }
-  // Los videos tardan en procesarse: hasta ~6 minutos.
+  const id = await igFinish(container.id);
+  const { permalink } = await ig(`/${id}?fields=permalink`);
+  return { id, permalink, at: new Date().toISOString() };
+}
+
+/** Espera a que Instagram procese el contenedor (los videos tardan hasta ~6 minutos) y lo publica. */
+async function igFinish(containerId) {
   for (let i = 0; ; i++) {
-    const { status_code } = await ig(`/${container.id}?fields=status_code`);
+    const { status_code } = await ig(`/${containerId}?fields=status_code`);
     if (status_code === 'FINISHED') break;
     if (status_code === 'ERROR' || status_code === 'EXPIRED') throw new Error(`Instagram rechazó el contenedor (${status_code})`);
     if (i >= 36) throw new Error('Instagram no terminó de procesar el contenido a tiempo');
     await sleep(10000);
   }
-  const { id } = await ig(`/${env.IG_USER_ID}/media_publish`, { method: 'POST', form: { creation_id: container.id } });
-  const { permalink } = await ig(`/${id}?fields=permalink`);
-  return { id, permalink, at: new Date().toISOString() };
+  const { id } = await ig(`/${env.IG_USER_ID}/media_publish`, { method: 'POST', form: { creation_id: containerId } });
+  return id;
+}
+
+/** Historias: las placas en vertical (historia/NN.jpg) o, si el día es reel, el mismo video. Una por una, en orden. */
+async function igStories(urls, isVideo) {
+  const ids = [];
+  for (const url of urls) {
+    const form = isVideo ? { media_type: 'STORIES', video_url: url } : { media_type: 'STORIES', image_url: url };
+    const container = await ig(`/${env.IG_USER_ID}/media`, { method: 'POST', form });
+    ids.push(await igFinish(container.id));
+  }
+  return { ids, at: new Date().toISOString() };
 }
 
 /** Datos para que el agente aprenda: cuenta, últimas publicaciones con métricas y comentarios (sin nombres de usuario). */
@@ -161,10 +177,20 @@ async function ttToken() {
  * - 'bandeja' (por defecto hasta que TikTok apruebe la auditoría): la publicación llega lista a la bandeja de TikTok de la
  *   cuenta (fotos + título + texto + música automática) y el dueño solo toca "Publicar". Sale pública.
  * - 'directo' (variable TIKTOK_MODE=directo, después de la auditoría): se publica sola, con TIKTOK_PRIVACY.
- * En bandeja va siempre como carrusel de fotos: así el texto y los hashtags llegan ya cargados.
+ * En bandeja, las fotos llegan con título, texto y hashtags cargados. El video llega SIN texto (TikTok no deja
+ * precargarlo por API): el dueño lo copia de www.chehagamos.com/redes/p/textos (scripts/social/captions.mjs).
  */
-async function ttPublish(post, images, token, videoFile) {
+async function ttPublish(post, images, token, videoFile, videoUrl) {
   const mode = env.TIKTOK_MODE === 'directo' ? 'directo' : 'bandeja';
+  if (mode === 'bandeja' && post.tiktok.format === 'video') {
+    // El mismo video del reel: TikTok lo baja del sitio (dominio verificado).
+    const { data } = await api(`${TT}/v2/post/publish/inbox/video/init/`, {
+      method: 'POST',
+      token,
+      json: { source_info: { source: 'PULL_FROM_URL', video_url: videoUrl } },
+    });
+    return { publish_id: data.publish_id, mode, format: 'video', at: new Date().toISOString() };
+  }
   if (mode === 'bandeja') {
     const { data } = await api(`${TT}/v2/post/publish/content/init/`, {
       method: 'POST',
@@ -317,9 +343,27 @@ export async function main() {
         }
       }
     }
+    // Historias: después de la publicación del feed, con el mismo material (placas verticales o el video del reel).
+    if (post.instagram && published.instagram && !published.stories && igReady()) {
+      const reel = post.instagram.format === 'reel';
+      const dir = `public/redes/p/${stem}/historia`;
+      const urls = reel ? [videoUrl] : existsSync(dir) ? readdirSync(dir).filter((f) => f.endsWith('.jpg')).sort().map((f) => `${SITE}/redes/p/${stem}/historia/${f}`) : [];
+      if (!urls.length) report.push(`Instagram: ${stem} sin historias (no hay placas verticales)`);
+      else if (DRY) log(`[prueba] subiría ${urls.length} historia(s) a Instagram`);
+      else {
+        try {
+          await waitForUrls(urls);
+          published.stories = await igStories(urls, reel);
+          report.push(`Instagram: ${urls.length} historia(s) publicadas`);
+        } catch (e) {
+          published.stories = { error: String(e.message).slice(0, 160), at: new Date().toISOString() };
+          failures.push(`Historias de Instagram: ${e.message}`);
+        }
+      }
+    }
     if (post.tiktok && isDue(post, published.tiktok, now) && ttReady()) {
-      // En modo bandeja va siempre en fotos (el texto llega cargado); el video es para el modo directo.
-      const video = post.tiktok.format === 'video' && env.TIKTOK_MODE === 'directo';
+      // Fotos: llegan con el texto cargado. Video: el mismo del reel (en bandeja, el texto se copia de /redes/p/textos).
+      const video = post.tiktok.format === 'video';
       if (DRY) log(`[prueba] publicaría en TikTok ${video ? 'un video' : `${images.length} fotos`} (${env.TIKTOK_MODE === 'directo' ? 'directo' : 'a la bandeja'})`);
       else {
         try {
@@ -327,8 +371,8 @@ export async function main() {
           if (tok.refresh_token && tok.refresh_token !== env.TIKTOK_REFRESH_TOKEN)
             writeFileSync(process.env.RUNNER_TEMP ? `${process.env.RUNNER_TEMP}/tt_refresh` : '.tt_refresh.tmp', tok.refresh_token, { mode: 0o600 });
           if (video && !existsSync(videoFile)) throw new Error('falta el video del día');
-          if (!video) await waitForUrls(images);
-          published.tiktok = await ttPublish(post, images, tok.access_token, videoFile);
+          await waitForUrls(video ? [videoUrl] : images);
+          published.tiktok = await ttPublish(post, images, tok.access_token, videoFile, videoUrl);
           writeJson('content/social/datos/tiktok.json', await ttSync(tok.access_token));
           report.push(`TikTok enviado (${published.tiktok.mode === 'bandeja' ? 'a la bandeja: falta tocar Publicar en TikTok' : published.tiktok.privacy})`);
         } catch (e) {
