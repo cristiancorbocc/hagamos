@@ -22,9 +22,14 @@ Rioplatense, cálida, directa, con humor sin forzar. Hablamos de vos. Frases cor
 | **De visita (EN)** | 1 por semana en inglés para turistas | `/en` |
 
 ## 4. Cadencia (punto de partida; se ajusta con métricas)
-- **Fase 1 (automática, hoy)**: 1 publicación por día en Instagram (carrusel de placas) y la misma en TikTok como carrusel de fotos. Turnos: 12:30 o 19:30 (hora de Buenos Aires); se prueba cuál rinde más.
+- **Automático, hoy**: 1 publicación por día en Instagram y en TikTok, con las mismas placas en dos formatos:
+  - **Carrusel** (`instagram.format: "carousel"`, `tiktok.format: "photo"`): junta guardados; ideal para listas ("5 planes del finde").
+  - **Video vertical** (`instagram.format: "reel"`, `tiktok.format: "video"`): las placas con zoom suave y fundidos, ~3 s cada una. Llega a más gente nueva; ideal para un lugar o una experiencia.
+  - Punto de partida: video 4 días por semana y carrusel 3 (jueves, finde, siempre carrusel). Se ajusta con datos.
+  - Turnos: 12:30 o 19:30 (hora de Buenos Aires); se prueba cuál rinde más.
+- El video sale sin música (por API no se pueden usar los audios de moda): el gancho tiene que funcionar en silencio, con texto grande en la primera placa.
 - Jueves: siempre "el finde". Lunes: "experiencia distinta" o "gratis en la semana". Martes: una en inglés para turistas (/en).
-- **Fase 2**: reels/videos (placas animadas) e historias por API, cuando la fase 1 esté estable.
+- **Fase 2**: historias por API y videos con material propio (si el dueño graba).
 
 ## 5. Formatos
 - **Carrusel (1080×1350)**: placa 1 = gancho; 2 a 6 = un plan por placa con qué/cuándo/dónde/cuánto (con foto del sitio y crédito); última = cierre hacia chehagamos.com. Las dibuja scripts/social/render.mjs con la tipografía y colores de la marca.

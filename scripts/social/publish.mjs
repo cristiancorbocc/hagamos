@@ -60,21 +60,32 @@ async function api(url, { method = 'GET', token, form, json } = {}) {
 const igReady = () => Boolean(env.IG_TOKEN && env.IG_USER_ID);
 const ig = (path, opts = {}) => api(`${IG}${path}`, { token: env.IG_TOKEN, ...opts });
 
-async function igPublish(post, images) {
-  const children = [];
-  for (const [i, url] of images.entries()) {
-    const form = { image_url: url, is_carousel_item: 'true' };
-    if (post.instagram.alt?.[i]) form.alt_text = post.instagram.alt[i];
-    children.push((await ig(`/${env.IG_USER_ID}/media`, { method: 'POST', form })).id);
+async function igPublish(post, images, videoUrl) {
+  const caption = post.instagram.caption;
+  let container;
+  if (post.instagram.format === 'reel') {
+    // Reel: Instagram baja el video desde el sitio (la API con inicio de sesión de Instagram solo acepta URL pública).
+    container = await ig(`/${env.IG_USER_ID}/media`, { method: 'POST', form: { media_type: 'REELS', video_url: videoUrl, caption, share_to_feed: 'true' } });
+  } else if (images.length > 1) {
+    const children = [];
+    for (const [i, url] of images.entries()) {
+      const form = { image_url: url, is_carousel_item: 'true' };
+      if (post.instagram.alt?.[i]) form.alt_text = post.instagram.alt[i];
+      children.push((await ig(`/${env.IG_USER_ID}/media`, { method: 'POST', form })).id);
+    }
+    container = await ig(`/${env.IG_USER_ID}/media`, { method: 'POST', form: { media_type: 'CAROUSEL', children: children.join(','), caption } });
+  } else {
+    const form = { image_url: images[0], caption };
+    if (post.instagram.alt?.[0]) form.alt_text = post.instagram.alt[0];
+    container = await ig(`/${env.IG_USER_ID}/media`, { method: 'POST', form });
   }
-  const container = images.length > 1
-    ? await ig(`/${env.IG_USER_ID}/media`, { method: 'POST', form: { media_type: 'CAROUSEL', children: children.join(','), caption: post.instagram.caption } })
-    : await ig(`/${env.IG_USER_ID}/media`, { method: 'POST', form: { image_url: images[0], caption: post.instagram.caption, ...(post.instagram.alt?.[0] ? { alt_text: post.instagram.alt[0] } : {}) } });
-  for (let i = 0; i < 20; i++) {
+  // Los videos tardan en procesarse: hasta ~6 minutos.
+  for (let i = 0; ; i++) {
     const { status_code } = await ig(`/${container.id}?fields=status_code`);
     if (status_code === 'FINISHED') break;
     if (status_code === 'ERROR' || status_code === 'EXPIRED') throw new Error(`Instagram rechazó el contenedor (${status_code})`);
-    await sleep(5000);
+    if (i >= 36) throw new Error('Instagram no terminó de procesar el contenido a tiempo');
+    await sleep(10000);
   }
   const { id } = await ig(`/${env.IG_USER_ID}/media_publish`, { method: 'POST', form: { creation_id: container.id } });
   const { permalink } = await ig(`/${id}?fields=permalink`);
@@ -138,11 +149,31 @@ async function ttToken() {
   return data;
 }
 
-async function ttPublish(post, images, token) {
+async function ttPublish(post, images, token, videoFile) {
   const info = await api(`${TT}/v2/post/publish/creator_info/query/`, { method: 'POST', token, json: {} });
   const allowed = info.data?.privacy_level_options ?? [];
   const privacy = env.TIKTOK_PRIVACY || 'SELF_ONLY';
   if (allowed.length && !allowed.includes(privacy)) throw new Error(`TikTok no permite la privacidad ${privacy} (permite: ${allowed.join(', ')})`);
+  if (post.tiktok.format === 'video') {
+    // Video: se sube el archivo directo (FILE_UPLOAD). Hasta 64 MB va en una sola parte.
+    const bytes = readFileSync(videoFile);
+    if (bytes.length > 64e6) throw new Error('El video supera 64 MB');
+    const { data } = await api(`${TT}/v2/post/publish/video/init/`, {
+      method: 'POST',
+      token,
+      json: {
+        post_info: { title: post.tiktok.caption, privacy_level: privacy, disable_comment: false, disable_duet: false, disable_stitch: false, video_cover_timestamp_ms: 500 },
+        source_info: { source: 'FILE_UPLOAD', video_size: bytes.length, chunk_size: bytes.length, total_chunk_count: 1 },
+      },
+    });
+    const put = await fetch(data.upload_url, {
+      method: 'PUT',
+      headers: { 'Content-Type': 'video/mp4', 'Content-Length': String(bytes.length), 'Content-Range': `bytes 0-${bytes.length - 1}/${bytes.length}` },
+      body: bytes,
+    });
+    if (put.status !== 201 && put.status !== 200) throw new Error(`TikTok no aceptó el video (${put.status})`);
+    return { publish_id: data.publish_id, privacy, format: 'video', at: new Date().toISOString() };
+  }
   const { data } = await api(`${TT}/v2/post/publish/content/init/`, {
     method: 'POST',
     token,
@@ -185,6 +216,7 @@ export async function main() {
   const statePath = 'content/social/estado.json';
   const state = readJson(statePath, {});
   const report = [];
+  const failures = [];
   if (paused) {
     log('Redes en pausa: no se publica ni se responde.');
     return;
@@ -233,24 +265,37 @@ export async function main() {
     const problems = validatePost(post);
     if (problems.length) throw new Error(`La publicación de hoy no pasa el control:\n- ${problems.join('\n- ')}`);
     const images = post.slides.map((_, i) => `${SITE}/redes/p/${post.date}/${String(i + 1).padStart(2, '0')}.jpg`);
+    const videoUrl = `${SITE}/redes/v/${post.date}.mp4`;
+    const videoFile = `public/redes/v/${post.date}.mp4`;
     if (isDue(post, published.instagram, now) && igReady()) {
-      if (DRY) log(`[prueba] publicaría en Instagram ${images.length} placas`);
+      const reel = post.instagram.format === 'reel';
+      if (DRY) log(`[prueba] publicaría en Instagram ${reel ? 'un reel' : `${images.length} placas`}`);
       else {
-        await waitForUrls(images);
-        published.instagram = await igPublish(post, images);
-        report.push(`Instagram publicado: ${published.instagram.permalink}`);
+        try {
+          await waitForUrls(reel ? [videoUrl] : images);
+          published.instagram = await igPublish(post, images, videoUrl);
+          report.push(`Instagram publicado: ${published.instagram.permalink}`);
+        } catch (e) {
+          failures.push(`Instagram: ${e.message}`);
+        }
       }
     }
     if (post.tiktok && isDue(post, published.tiktok, now) && ttReady()) {
-      if (DRY) log(`[prueba] publicaría en TikTok ${images.length} fotos (${env.TIKTOK_PRIVACY || 'SELF_ONLY'})`);
+      const video = post.tiktok.format === 'video';
+      if (DRY) log(`[prueba] publicaría en TikTok ${video ? 'un video' : `${images.length} fotos`} (${env.TIKTOK_PRIVACY || 'SELF_ONLY'})`);
       else {
-        const tok = await ttToken();
-        if (tok.refresh_token && tok.refresh_token !== env.TIKTOK_REFRESH_TOKEN)
-          writeFileSync(process.env.RUNNER_TEMP ? `${process.env.RUNNER_TEMP}/tt_refresh` : '.tt_refresh.tmp', tok.refresh_token, { mode: 0o600 });
-        await waitForUrls(images);
-        published.tiktok = await ttPublish(post, images, tok.access_token);
-        writeJson('content/social/datos/tiktok.json', await ttSync(tok.access_token));
-        report.push(`TikTok enviado (${published.tiktok.privacy})`);
+        try {
+          const tok = await ttToken();
+          if (tok.refresh_token && tok.refresh_token !== env.TIKTOK_REFRESH_TOKEN)
+            writeFileSync(process.env.RUNNER_TEMP ? `${process.env.RUNNER_TEMP}/tt_refresh` : '.tt_refresh.tmp', tok.refresh_token, { mode: 0o600 });
+          if (video && !existsSync(videoFile)) throw new Error('falta el video del día');
+          if (!video) await waitForUrls(images);
+          published.tiktok = await ttPublish(post, images, tok.access_token, videoFile);
+          writeJson('content/social/datos/tiktok.json', await ttSync(tok.access_token));
+          report.push(`TikTok enviado (${published.tiktok.privacy})`);
+        } catch (e) {
+          failures.push(`TikTok: ${e.message}`);
+        }
       }
     }
     if (!DRY && Object.keys(published).length) writeJson(pubPath, published);
@@ -258,6 +303,7 @@ export async function main() {
 
   if (!DRY) writeJson(statePath, state);
   log(report.join('\n'));
+  if (failures.length) throw new Error(`No se pudo publicar:\n- ${failures.join('\n- ')}`);
 }
 
 if (process.argv[1]?.endsWith('publish.mjs')) {

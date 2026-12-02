@@ -25,8 +25,8 @@ Agente: `.claude/agents/social-media-manager.md` · Manual: `docs/REDES_PLAYBOOK
     { "kind": "item", "title": "Qué", "lines": ["Cuándo", "Dónde", "Cuánto"], "photo": "/lugares/<id>.webp", "credit": "Foto: <autor> / Wikimedia Commons (<licencia>)" },
     { "kind": "closing" }
   ],
-  "instagram": { "caption": "… chehagamos.com … (máx. 5 hashtags)", "alt": ["un texto alternativo por placa"] },
-  "tiktok": { "title": "máx. 90", "caption": "… (máx. 5 hashtags)" }
+  "instagram": { "format": "carousel | reel", "caption": "… chehagamos.com … (máx. 5 hashtags)", "alt": ["un texto alternativo por placa"] },
+  "tiktok": { "format": "photo | video", "title": "máx. 90", "caption": "… (máx. 5 hashtags)" }
 }
 ```
-Placas: `node scripts/social/render.mjs <fecha>` → `public/redes/p/<fecha>/NN.jpg`. Revisión: `node scripts/social/sheet.mjs <fecha>`.
+Placas: `node scripts/social/render.mjs <fecha>` → `public/redes/p/<fecha>/NN.jpg`. Si el formato es reel o video, GitHub Actions arma el video vertical (`scripts/social/video.mjs`, con ffmpeg) en el turno de las 10:00 y lo sube a `public/redes/v/<fecha>.mp4`. Revisión: `node scripts/social/sheet.mjs <fecha>`.

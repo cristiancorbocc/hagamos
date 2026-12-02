@@ -15,6 +15,10 @@ on:
     - cron: '35 22 * * *'
     - cron: '0 1 * * *'
   workflow_dispatch:
+  # Prueba del video cuando cambia su código: arma public/redes/v/prueba.mp4 con las últimas placas y lo publica en el sitio.
+  push:
+    branches: [main]
+    paths: ['scripts/social/video.mjs']
 
 permissions:
   contents: write
@@ -32,7 +36,37 @@ jobs:
       - uses: actions/setup-node@v4
         with:
           node-version-file: .nvmrc
+      - name: Prueba de video
+        if: github.event_name == 'push'
+        run: |
+          sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg > /dev/null
+          last=$(ls public/redes/p | sort | tail -1)
+          node scripts/social/video.mjs "$last"
+          mv "public/redes/v/$last.mp4" public/redes/v/prueba.mp4
+          git config user.name "hagamos-redes-bot"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add public/redes/v/prueba.mp4
+          git commit -m "Redes: video de prueba"
+          git pull --rebase origin main
+          git push
+      # Si la publicación de hoy pide video (reel / TikTok en video), se arma y se sube al sitio antes del turno.
+      - name: Preparar video del día
+        if: github.event_name != 'push'
+        id: video
+        run: echo "falta=$(node scripts/social/video.mjs hoy --check)" >> "$GITHUB_OUTPUT"
+      - name: Armar y publicar el video en el sitio
+        if: github.event_name != 'push' && steps.video.outputs.falta == 'si'
+        run: |
+          sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg > /dev/null
+          node scripts/social/video.mjs hoy
+          git config user.name "hagamos-redes-bot"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add public/redes/v
+          git commit -m "Redes: video del día"
+          git pull --rebase origin main
+          git push
       - name: Publicar, responder y bajar datos
+        if: github.event_name != 'push'
         env:
           IG_TOKEN: ${{ secrets.IG_TOKEN }}
           IG_USER_ID: ${{ secrets.IG_USER_ID }}

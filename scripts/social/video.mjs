@@ -1,0 +1,81 @@
+// Video vertical (1080×1920, 9:16) a partir de las placas del día, para Reels y TikTok.
+// Cada placa ~3 s con un zoom suave, sobre su propia versión desenfocada, y fundidos entre placas.
+// Necesita ffmpeg (en GitHub Actions se instala desde Ubuntu). Uso:
+//   node scripts/social/video.mjs AAAA-MM-DD   → public/redes/v/AAAA-MM-DD.mp4
+// Los videos de más de 10 días se borran (ya se publicaron; no tiene sentido servirlos).
+import { execFileSync } from 'node:child_process';
+import { existsSync, mkdirSync, readFileSync, readdirSync, rmSync, statSync } from 'node:fs';
+
+const SECONDS = 3.2;
+const FADE = 0.4;
+const FPS = 30;
+
+export function videoArgs(images, out) {
+  const frames = Math.round(SECONDS * FPS);
+  const inputs = images.flatMap((f) => ['-i', f]);
+  const parts = images.map(
+    (_, i) =>
+      `[${i}:v]split=2[a${i}][b${i}];` +
+      `[a${i}]scale=1080:1920:force_original_aspect_ratio=increase,crop=1080:1920,boxblur=40:2,eq=brightness=-0.18,loop=${frames - 1}:1:0,setpts=N/${FPS}/TB[bg${i}];` +
+      `[b${i}]scale=2160:2700,zoompan=z='min(1+0.0009*on,1.08)':x='iw/2-(iw/zoom/2)':y='ih/2-(ih/zoom/2)':d=${frames}:s=1080x1350:fps=${FPS}[fg${i}];` +
+      `[bg${i}][fg${i}]overlay=0:285,format=yuv420p,setsar=1[c${i}]`,
+  );
+  let chain = '';
+  let last = 'c0';
+  for (let i = 1; i < images.length; i++) {
+    const offset = (i * (SECONDS - FADE)).toFixed(2);
+    chain += `;[${last}][c${i}]xfade=transition=fade:duration=${FADE}:offset=${offset}[x${i}]`;
+    last = `x${i}`;
+  }
+  const total = (images.length * (SECONDS - FADE) + FADE).toFixed(2);
+  return [
+    '-y',
+    ...inputs,
+    '-f', 'lavfi', '-t', total, '-i', 'anullsrc=channel_layout=stereo:sample_rate=44100',
+    '-filter_complex', parts.join(';') + chain,
+    '-map', `[${last}]`, '-map', `${images.length}:a`,
+    '-c:v', 'libx264', '-preset', 'medium', '-crf', '27', '-r', String(FPS), '-pix_fmt', 'yuv420p', '-profile:v', 'high',
+    '-c:a', 'aac', '-b:a', '64k', '-shortest', '-movflags', '+faststart',
+    out,
+  ];
+}
+
+export function makeVideo(date, root = 'public') {
+  const dir = `${root}/redes/p/${date}`;
+  const images = readdirSync(dir).filter((f) => f.endsWith('.jpg')).sort().map((f) => `${dir}/${f}`);
+  if (images.length < 2) throw new Error(`Faltan placas en ${dir}`);
+  mkdirSync(`${root}/redes/v`, { recursive: true });
+  const out = `${root}/redes/v/${date}.mp4`;
+  execFileSync('ffmpeg', videoArgs(images, out), { stdio: ['ignore', 'ignore', 'inherit'] });
+  const mb = statSync(out).size / 1e6;
+  if (mb > 20) throw new Error(`El video pesa ${mb.toFixed(1)} MB (máximo 20)`);
+  return out;
+}
+
+export function pruneVideos(today, days = 10, root = 'public/redes/v') {
+  if (!existsSync(root)) return;
+  const limit = new Date(Date.parse(today) - days * 864e5).toISOString().slice(0, 10);
+  for (const f of readdirSync(root)) if (f.slice(0, 10) < limit) rmSync(`${root}/${f}`);
+}
+
+/** ¿La publicación de esta fecha pide video y todavía no está hecho? */
+export function needsVideo(post, root = 'public') {
+  const wants = post.instagram?.format === 'reel' || post.tiktok?.format === 'video';
+  return wants && !existsSync(`${root}/redes/v/${post.date}.mp4`);
+}
+
+if (process.argv[1]?.endsWith('video.mjs')) {
+  // 'hoy' = fecha de Buenos Aires (UTC−3).
+  const arg = process.argv[2];
+  const date = arg === 'hoy' ? new Date(Date.now() - 3 * 3600e3).toISOString().slice(0, 10) : arg;
+  if (!/^\d{4}-\d{2}-\d{2}$/.test(date ?? '')) throw new Error('Uso: node scripts/social/video.mjs AAAA-MM-DD|hoy [--check]');
+  const queue = `content/social/cola/${date}.json`;
+  if (process.argv.includes('--check')) {
+    const need = existsSync(queue) && needsVideo(JSON.parse(readFileSync(queue, 'utf8')));
+    console.log(need ? 'si' : 'no');
+  } else {
+    const out = makeVideo(date);
+    pruneVideos(date);
+    console.log(`${out} (${(statSync(out).size / 1e6).toFixed(1)} MB)`);
+  }
+}

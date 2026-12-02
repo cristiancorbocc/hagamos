@@ -64,3 +64,18 @@ describe('cola de redes', () => {
     expect(isDue(post, undefined, { date: '2026-12-04', time: '19:35' })).toBe(false);
   });
 });
+
+describe('video del día (reels y TikTok)', () => {
+  it('se arma solo si la publicación lo pide y todavía no existe', async () => {
+    // @ts-expect-error módulo JS de scripts sin tipos
+    const { needsVideo, videoArgs } = await import('../../scripts/social/video.mjs');
+    expect(needsVideo({ date: '2099-01-01', instagram: { format: 'carousel' } })).toBe(false);
+    expect(needsVideo({ date: '2099-01-01', instagram: { format: 'reel' } })).toBe(true);
+    expect(needsVideo({ date: '2099-01-01', tiktok: { format: 'video' } })).toBe(true);
+    const args: string[] = videoArgs(['a.jpg', 'b.jpg', 'c.jpg'], 'out.mp4');
+    const graph = args[args.indexOf('-filter_complex') + 1]!;
+    expect(graph.match(/xfade/g)).toHaveLength(2);
+    expect(args).toContain('libx264');
+    expect(args.at(-1)).toBe('out.mp4');
+  });
+});

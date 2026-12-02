@@ -3,14 +3,27 @@
 Decisión del dueño (02/12/2026): el agente trabaja con autonomía, o sea que publica, responde comentarios y aprende de los datos. La conexión se hace por las **API oficiales** de Meta y TikTok, gratis, sin compartir contraseñas: cada red da un *token* (una llave revocable) que se guarda en GitHub Secrets. Claude nunca ve contraseñas ni tokens.
 
 ## Cómo funciona
-1. **Todos los días a las 7:00** (rutina en la nube) el agente mira datos y tendencias, arma la publicación del día (`content/social/cola/<fecha>.json`), dibuja las placas, las revisa, redacta respuestas a comentarios y sube todo al repo. Los tests bloquean links rotos, datos sin fuente y la palabra "app".
+1. **Todos los días a las 7:00** (rutina en la nube) el agente mira datos y tendencias, arma la publicación del día (`content/social/cola/<fecha>.json`): carrusel de imágenes o video vertical. Dibuja las placas, las revisa, redacta respuestas a comentarios y sube todo al repo. Los tests bloquean links rotos, datos sin fuente y la palabra "app".
 2. **5 turnos por día**, a cargo de GitHub Actions (`.github/workflows/redes.yml`):
-   - publica a las 12:30 o a las 19:30;
+   - si toca video, lo arma a las 10:00 y lo sube al sitio;
+   - publica a las 12:30 o a las 19:30 (Instagram: carrusel o reel; TikTok: fotos o video);
    - manda las respuestas a comentarios;
    - baja métricas y comentarios nuevos a `content/social/datos/`, sin nombres de usuario.
 3. Al otro día el agente lee esos datos y ajusta temas, formatos y horarios.
 
 **Freno de mano:** en GitHub → Settings → Secrets and variables → Actions → Variables, creá `SOCIAL_PAUSED` = `true`. Así no se publica ni se responde nada hasta que lo borres. Para cortar todo de raíz, revocá el acceso desde Instagram o TikTok.
+
+## Antes: crear las cuentas (las creás vos)
+Usá el mismo perfil en las dos redes, porque la consistencia ayuda a que buscadores e IAs reconozcan la marca:
+- **Usuario:** `@chehagamos`. Si no está libre, usá `@chehagamos.ba` o `@chehagamosba` y avisame cuál quedó.
+- **Nombre:** `Che, hagamos · Qué hacer en Buenos Aires`. Instagram busca también por el nombre.
+- **Foto de perfil:** `brand/assets/perfil-redes.png` (la burbuja de la marca sobre naranja).
+- **Bio (Instagram, hasta 150 caracteres):** `Qué hacer en Buenos Aires, todos los días: planes, agenda, lugares y experiencias. Gratis primero. 👇`
+- **Bio (TikTok, hasta 80 caracteres):** `Qué hacer en Buenos Aires, todos los días 👇`
+- **Link:** `https://www.chehagamos.com`
+- **Categoría de Instagram:** "Sitio web de entretenimiento" o, si no aparece, "Sitio web".
+- **Email de contacto:** el de la marca, no uno personal.
+- Activá la verificación en dos pasos en las dos cuentas.
 
 ## Instagram (unos 15 minutos)
 1. En Instagram, entrá a Configuración → Tipo de cuenta y pasala a **cuenta profesional** (Empresa). Es gratis.
@@ -54,5 +67,5 @@ El token de Instagram vence a los 60 días. El robot lo renueva, pero para guard
 ## Qué no se puede automatizar (reglas de las redes)
 - **Comentarios de TikTok:** TikTok no tiene una API oficial para responderlos. El agente los lee en las métricas, pero no puede contestarlos solo.
 - **Mensajes privados de Instagram:** piden una revisión de Meta con la empresa verificada. Va como fase 2.
-- **Tendencias y audios de moda:** el agente investiga tendencias en la web. Los audios no se pueden elegir por API: TikTok pone música automática en las publicaciones de fotos.
+- **Audios de moda:** no se pueden elegir por API. Los videos salen sin música (con texto grande, pensado para verse en silencio); en las publicaciones de fotos TikTok pone música automática.
 - **Pago de publicidad:** no lo hace el agente.

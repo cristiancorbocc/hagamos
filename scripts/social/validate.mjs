@@ -31,6 +31,9 @@ export function validatePost(p) {
     if (!/chehagamos\.com/.test(ig.caption)) e.push('la caption de Instagram no nombra chehagamos.com');
   }
   if (ig?.alt && ig.alt.length !== slides.length) e.push('un texto alternativo por placa');
+  if (ig?.format && !['carousel', 'reel'].includes(ig.format)) e.push('instagram.format: carousel o reel');
+  if (p.tiktok?.format && !['photo', 'video'].includes(p.tiktok.format)) e.push('tiktok.format: photo o video');
+  if (p.tiktok?.format === 'video' && p.tiktok.caption?.length > 2200) e.push('en video, la caption de TikTok va hasta 2200 caracteres');
   if (p.tiktok) {
     if (!p.tiktok.title || p.tiktok.title.length > 90) e.push('tiktok.title entre 1 y 90 caracteres');
     if (!p.tiktok.caption || p.tiktok.caption.length > 4000) e.push('tiktok.caption entre 1 y 4000 caracteres');
