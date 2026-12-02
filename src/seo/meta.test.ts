@@ -86,6 +86,7 @@ describe('páginas y metadatos', () => {
       ['/quienes-somos', 'quienes-somos.html'],
       ['/privacidad', 'privacidad.html'],
       ['/terminos', 'terminos.html'],
+      ['/en', 'en.html'],
       ['/buscar', 'buscar.html'],
       ['/redes', 'redes.html'],
       ['/404', '404.html'],
@@ -140,7 +141,7 @@ describe('archivos para buscadores', () => {
   it('sitemap con todas las páginas listadas', () => {
     const xml = sitemapXml(seoPages([mission]), '2026-11-10');
     expect(xml).toContain(`<loc>${SITE_URL}/idea/idea-x</loc>`);
-    expect(xml.match(/<url>/g)).toHaveLength(7 + POSTS.filter((p) => p.status === 'published').length + TAGS_USED.length + PLACE_PAGES.length + 3);
+    expect(xml.match(/<url>/g)).toHaveLength(7 + POSTS.filter((p) => p.status === 'published').length + TAGS_USED.length + PLACE_PAGES.length + 4);
   });
 
   it('llms.txt enumera las ideas con enlace', () => {

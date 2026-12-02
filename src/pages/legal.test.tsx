@@ -31,3 +31,17 @@ describe('páginas de confianza', () => {
     for (const name of ['Quiénes somos', 'Privacidad', 'Términos']) expect(screen.getAllByRole('link', { name }).length).toBeGreaterThan(0);
   });
 });
+
+describe('página en inglés', () => {
+  it('responde primero, tiene tabla, imprescindibles con link a cada lugar y se enlaza con De visita', async () => {
+    const { headTags, seoPages, renderDocument } = await import('../seo/meta');
+    renderAt('/en');
+    expect(screen.getByRole('heading', { level: 1 })).toHaveTextContent('Things to do in Buenos Aires');
+    expect(screen.getByRole('table')).toBeInTheDocument();
+    expect(screen.getByRole('link', { name: 'Teatro Colón' })).toHaveAttribute('href', '/lugares/teatro-colon');
+    expect(document.documentElement.lang).toBe('en');
+    const page = seoPages([], []).find((p) => p.path === '/en')!;
+    expect(headTags(page)).toContain('hreflang="es-AR" href="https://www.chehagamos.com/de-visita"');
+    expect(renderDocument('<html lang="es-AR"><head></head><body><div id="root"></div></body></html>', page, '')).toContain('<html lang="en">');
+  });
+});

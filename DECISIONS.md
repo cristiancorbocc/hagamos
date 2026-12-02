@@ -450,3 +450,8 @@ Verificación: lint, typecheck, 310/310 tests, build con 20 páginas pre-renderi
   exactamente lo que hace el sitio (GA4 sin señales ni publicidad, sin cookies en UE, almacenamiento local, Cloudflare,
   Ley 25.326 y AAIP). **Pendiente: revisión de un abogado antes de pedir AdSense**; al activar publicidad hay que
   actualizar la política (lo dice el propio texto).
+- **Primer paso en inglés**: /en (“Things to do in Buenos Aires”), con respuesta directa, tabla de barrios, 12
+  imprescindibles con foto y link a su página, agenda, consejos locales y preguntas (Article + FAQPage, `<html lang="en">`).
+  hreflang con /de-visita (es-AR, en, x-default); link “In English” en el pie y en De visita; en llms.txt. El resto del
+  sitio sigue en español (se dice en la página, sin prometer más). Próximo paso posible: guías clave en inglés.
+- Backlog de UX (research/09): sigue la rutina diaria, una mejora por día.

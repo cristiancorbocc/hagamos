@@ -11,6 +11,7 @@ import { VisitPage } from './pages/VisitPage';
 import { HowItWorksPage } from './pages/HowItWorksPage';
 import { SearchPage } from './pages/SearchPage';
 import { LegalPage } from './pages/LegalPages';
+import { EnglishPage } from './pages/EnglishPage';
 import { ssrComponents } from './ssrComponents';
 
 ssrComponents.Blog = BlogRoute;
@@ -20,6 +21,7 @@ ssrComponents.Visit = VisitPage;
 ssrComponents.How = HowItWorksPage;
 ssrComponents.Search = SearchPage;
 ssrComponents.Legal = LegalPage;
+ssrComponents.English = EnglishPage;
 import { AVAILABLE_MISSIONS } from './content/catalog';
 import { AGENDA_EVENTS } from './events/agenda';
 import { inWindow, todayInBuenosAires } from './events/importer';

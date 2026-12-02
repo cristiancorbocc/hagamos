@@ -140,7 +140,7 @@ export function Layout({ children }: { children: ReactNode }) {
           </p>
           <p>
             <Link to="/como-funciona">Cómo funciona y qué se guarda</Link> · <Link to="/familia">En familia</Link> · <Link to="/de-visita">De visita</Link> · <Link to="/lugares">Lugares</Link> · <Link to="/blog">Blog</Link> · <Link to="/quienes-somos">Quiénes somos</Link> ·{' '}
-            <Link to="/privacidad">Privacidad</Link> · <Link to="/terminos">Términos</Link> ·{' '}
+            <Link to="/privacidad">Privacidad</Link> · <Link to="/terminos">Términos</Link> · <Link to="/en" lang="en">In English</Link> ·{' '}
             <a href={contactLink('Comentario sobre Che, hagamos')}>Escribinos</a>
           </p>
         </div>

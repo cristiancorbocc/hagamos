@@ -1,0 +1,169 @@
+import { useEffect } from 'react';
+import { CardPhoto } from '../components/CardPhoto';
+import { PageHeading } from '../components/PageHeading';
+import { CONTACT_EMAIL } from '../config/site';
+import { PLACES, placeMapUrl, placePath, placePhotoSrc } from '../places/places';
+import { Link } from '../router';
+
+// First English page (for visitors): the best answer to “things to do in Buenos Aires”, linking to the Spanish guide.
+// Same rules as the Spanish site: no opening hours or prices (they change), real places, honest about what is in Spanish.
+export const EN_PATH = '/en';
+export const EN_TITLE = 'Things to do in Buenos Aires: neighborhoods, places and what’s on';
+export const EN_DESCRIPTION =
+  'A local guide to Buenos Aires for visitors: which neighborhoods to visit, the must-see places, free things to do and what’s on this week.';
+
+export const EN_FAQ = [
+  {
+    q: 'What are the best neighborhoods to visit in Buenos Aires?',
+    a: 'For a first visit: the Centro (Plaza de Mayo and Avenida de Mayo), San Telmo and La Boca for the old city and tango, Recoleta for art and architecture, and Palermo for parks, design and nightlife. Three days are enough to see them without rushing.',
+  },
+  {
+    q: 'What can I do for free in Buenos Aires?',
+    a: 'Walk the Bosques de Palermo and the Rosedal, the Reserva Ecológica Costanera Sur, Caminito in La Boca, the San Telmo Sunday fair and Puerto Madero at sunset. The city agenda also lists many free events every week.',
+  },
+  {
+    q: 'Is Che, hagamos in English?',
+    a: 'This page is. The rest of the site (agenda, places and guides) is in Spanish, but place names, dates and maps are easy to follow, and your browser can translate any page.',
+  },
+  {
+    q: 'What day is best for San Telmo?',
+    a: 'Sunday, for the street fair on Defensa street. Arrive early: by mid-afternoon it gets crowded.',
+  },
+];
+
+const NEIGHBORHOODS: Array<[string, string, string, string]> = [
+  ['Centro', 'First day, history', 'Plaza de Mayo, Teatro Colón, Palacio Barolo', 'Walk Avenida de Mayo'],
+  ['San Telmo', 'Sundays, antiques', 'San Telmo Fair, Market, Parque Lezama', 'The Defensa street fair'],
+  ['La Boca', 'Photos, art, football', 'Caminito, Fundación Proa, La Bombonera', 'Caminito and Vuelta de Rocha'],
+  ['Recoleta', 'Art and architecture', 'Recoleta Cemetery, Bellas Artes, Floralis Genérica', 'Plaza de las Naciones Unidas'],
+  ['Palermo', 'Parks, bars, design', 'Rosedal, Japanese Garden, MALBA', 'Bosques de Palermo'],
+  ['Puerto Madero', 'Sunset, walks', 'Puente de la Mujer, Ecological Reserve', 'Costanera Sur Reserve'],
+];
+
+const MUST_SEE: Array<[id: string, text: string]> = [
+  ['plaza-de-mayo', 'The historic heart of the country, with the Casa Rosada, the Cabildo and the Cathedral around one square.'],
+  ['teatro-colon', 'One of the world’s great opera houses. Guided tours are the best way to see it inside.'],
+  ['caminito', 'The colorful tin houses of La Boca, with tango on the street. Visit during the day.'],
+  ['feria-san-telmo', 'Antiques, crafts and street tango every Sunday in the oldest part of the city.'],
+  ['cementerio-recoleta', 'A city of mausoleums and sculptures, where Eva Perón is buried.'],
+  ['rosedal', 'Lakes, thousands of roses and the city’s biggest park, perfect for a picnic.'],
+  ['jardin-japones', 'One of the largest Japanese gardens outside Japan, in the middle of Palermo’s parks.'],
+  ['malba', 'Latin American modern art: Frida Kahlo, Diego Rivera, Xul Solar and more.'],
+  ['puerto-madero', 'Old docks turned into a waterfront promenade; go at sunset.'],
+  ['reserva-costanera-sur', 'A nature reserve by the river, a few blocks from the skyscrapers. Free.'],
+  ['tigre', 'Day trip to the Paraná Delta: islands and canals by boat, under an hour away.'],
+  ['colonia', 'Cross the river by ferry to Uruguay’s UNESCO-listed old town. Bring your passport.'],
+];
+
+export function EnglishPage() {
+  // The page is in English: tell the browser and screen readers.
+  useEffect(() => {
+    const prev = document.documentElement.lang;
+    document.documentElement.lang = 'en';
+    return () => {
+      document.documentElement.lang = prev;
+    };
+  }, []);
+  return (
+    <article className="blog-post en-page" lang="en">
+      <PageHeading title={EN_TITLE} />
+      <p className="lead">
+        For a first visit to Buenos Aires, focus on five areas: the Centro, San Telmo and La Boca for history and tango,
+        Recoleta for art and architecture, and Palermo for parks, design and nightlife. Three days are enough to see them
+        without rushing, and many of the best things are free.
+      </p>
+      <p className="blog-meta">
+        By Che, hagamos, a Buenos Aires guide written by Claude (an AI) · <Link to="/de-visita">Leer en español</Link>
+      </p>
+
+      <h2 id="which-neighborhood">Which neighborhood should you choose?</h2>
+      <div className="blog-table-wrap">
+        <table className="blog-table">
+          <caption>Buenos Aires neighborhoods at a glance</caption>
+          <thead>
+            <tr>
+              <th scope="col">Area</th>
+              <th scope="col">Best for</th>
+              <th scope="col">Must-see</th>
+              <th scope="col">Free plan</th>
+            </tr>
+          </thead>
+          <tbody>
+            {NEIGHBORHOODS.map((r) => (
+              <tr key={r[0]}>
+                <th scope="row">{r[0]}</th>
+                <td>{r[1]}</td>
+                <td>{r[2]}</td>
+                <td>{r[3]}</td>
+              </tr>
+            ))}
+          </tbody>
+        </table>
+      </div>
+
+      <h2 id="must-see">12 must-see places</h2>
+      <p>
+        Each place links to its page (in Spanish) with tips, what’s nearby and directions. We never list opening hours or
+        prices because they change: check the official website before you go.
+      </p>
+      <ul className="card-list">
+        {MUST_SEE.map(([id, text]) => {
+          const p = PLACES.find((x) => x.id === id);
+          if (!p) return null;
+          return (
+            <li key={id}>
+              <article className="card place-card" aria-labelledby={`en-${id}`}>
+                <CardPhoto src={placePhotoSrc(id)} alt={`${p.name}, ${p.barrio}`} />
+                <h3 id={`en-${id}`} className="card-title">
+                  <Link to={placePath(id)} className="card-link">
+                    {p.name}
+                  </Link>
+                </h3>
+                <p className="event-where">{p.barrio}</p>
+                <p className="place-why">{text}</p>
+                <div className="card-actions">
+                  <a className="btn btn--secondary btn--small" href={placeMapUrl(p)} target="_blank" rel="noopener noreferrer" data-ev="directions_click" data-ev-type="place" data-ev-id={id}>
+                    Directions<span className="visually-hidden">: {p.name} (opens in a new tab)</span>
+                  </a>
+                </div>
+              </article>
+            </li>
+          );
+        })}
+      </ul>
+
+      <h2 id="whats-on">What’s on this week?</h2>
+      <p>
+        Our agenda collects concerts, theater, exhibitions and free events from official city sources, updated several times
+        a week. It’s in Spanish, but dates, venues and the “Gratis” (free) filter are easy to use.
+      </p>
+      <p className="blog-cta">
+        <Link to="/agenda/este-finde" className="btn btn--primary">
+          See what’s on this weekend
+        </Link>
+      </p>
+
+      <h2 id="tips">Local tips for visitors</h2>
+      <ul>
+        <li>Walk: the best way to understand Buenos Aires is neighborhood by neighborhood, on foot.</li>
+        <li>Sundays: San Telmo fair in the morning, La Boca or the Costanera Sur reserve in the afternoon.</li>
+        <li>Porteños eat late: dinner usually starts well after 9 pm, and nightlife even later.</li>
+        <li>In La Boca, stay within Caminito, Vuelta de Rocha and Fundación Proa, and go during the day.</li>
+      </ul>
+
+      <h2 id="faq">Frequently asked questions</h2>
+      <dl className="faq">
+        {EN_FAQ.map((i) => (
+          <div key={i.q} className="faq-item">
+            <dt>{i.q}</dt>
+            <dd>{i.a}</dd>
+          </div>
+        ))}
+      </dl>
+      <p className="agenda-source">
+        Photos from Wikimedia Commons (credits on the <Link to="/lugares">Places</Link> page). Questions or corrections:{' '}
+        <a href={`mailto:${CONTACT_EMAIL}`}>{CONTACT_EMAIL}</a>.
+      </p>
+    </article>
+  );
+}

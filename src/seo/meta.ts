@@ -21,6 +21,7 @@ import { BARRIO_INTROS, PLACE_DETAILS } from '../places/details';
 import { barrioFaq, placeFaq } from '../pages/PlaceDetailPages';
 import { BLOG_PATH, BLOG_TAGS, BLOG_TAG_IDS, POSTS, postPath, postText, tagPath, type Post } from '../blog/posts';
 import { LEGAL_PAGES, type LegalSlug } from '../pages/LegalPages';
+import { EN_DESCRIPTION, EN_FAQ, EN_PATH, EN_TITLE } from '../pages/EnglishPage';
 import { FAQ } from './faq';
 
 export type JsonLd = Record<string, unknown>;
@@ -38,6 +39,10 @@ export interface PageMeta {
   listed: boolean;
   /** Página privada o de error: siempre noindex y sin canonical. */
   noindex?: boolean;
+  /** Idioma si no es español (p. ej. "en"). */
+  lang?: string;
+  /** Versiones en otros idiomas: idioma → ruta (hreflang). */
+  alternates?: Record<string, string>;
 }
 
 export const absoluteUrl = (path: string) => `${SITE_URL}${path === '/' ? '/' : path}`;
@@ -434,6 +439,7 @@ export function seoPages(
       ? [
           {
             path: VISIT_PATH,
+            alternates: { 'es-AR': VISIT_PATH, en: EN_PATH, 'x-default': VISIT_PATH },
             file: 'de-visita.html',
             title: `De visita en Buenos Aires: qué hacer, por zona y cómo llegar · ${SITE_NAME}`,
             description:
@@ -531,6 +537,20 @@ export function seoPages(
       listed: true,
     })),
     {
+      path: EN_PATH,
+      file: 'en.html',
+      title: `${EN_TITLE} · ${SITE_NAME}`,
+      description: clip(EN_DESCRIPTION),
+      type: 'article' as const,
+      lang: 'en',
+      alternates: { 'es-AR': VISIT_PATH, en: EN_PATH, 'x-default': VISIT_PATH },
+      jsonLd: [
+        { '@context': 'https://schema.org', '@type': 'Article', headline: EN_TITLE, description: EN_DESCRIPTION, inLanguage: 'en', url: absoluteUrl(EN_PATH), image: absoluteUrl('/lugares/caminito.webp'), author: { '@type': 'Organization', name: SITE_NAME, url: absoluteUrl('/') } },
+        faqLd(EN_FAQ.map((i) => ({ question: i.q, answer: i.a }))),
+      ],
+      listed: true,
+    },
+    {
       // El buscador no se indexa (los resultados ya tienen sus propias páginas), pero se puede abrir directo.
       path: '/buscar',
       file: 'buscar.html',
@@ -583,6 +603,7 @@ export function headTags(page: PageMeta, indexing = INDEXING_ENABLED): string {
     `<meta name="robots" content="${robotsContent(indexing && !page.noindex)}" />`,
     ...(GOOGLE_SITE_VERIFICATION ? [`<meta name="google-site-verification" content="${escapeAttr(GOOGLE_SITE_VERIFICATION)}" />`] : []),
     ...(page.noindex ? [] : [`<link rel="canonical" href="${url}" />`]),
+    ...Object.entries(page.alternates ?? {}).map(([lang, path]) => `<link rel="alternate" hreflang="${lang}" href="${absoluteUrl(path)}" />`),
     `<meta property="og:site_name" content="${SITE_NAME}" />`,
     `<meta property="og:locale" content="es_AR" />`,
     `<meta property="og:type" content="${page.type}" />`,
@@ -606,7 +627,8 @@ export function renderDocument(template: string, page: PageMeta, bodyHtml: strin
     .replace(/<meta name="description"[^>]*>\s*/, '')
     .replace(/<meta name="robots"[^>]*>\s*/, '')
     .replace('</head>', `    ${headTags(page, indexing)}\n  </head>`)
-    .replace('<div id="root"></div>', `<div id="root">${bodyHtml}</div>`);
+    .replace('<div id="root"></div>', `<div id="root">${bodyHtml}</div>`)
+    .replace('<html lang="es-AR">', `<html lang="${page.lang ?? 'es-AR'}">`);
 }
 
 export function sitemapXml(pages: PageMeta[], lastmod: string): string {
@@ -660,6 +682,7 @@ export function llmsTxt(missions: readonly Mission[], events: readonly AgendaEve
     ...(events.length > 0
       ? [`- [De visita en Buenos Aires](${absoluteUrl(VISIT_PATH)}): guía rápida para turistas, con qué hay hoy, actividades por zona, cómo moverse y un glosario porteño.`]
       : []),
+    `- [Things to do in Buenos Aires (in English)](${absoluteUrl(EN_PATH)}): guide for visitors in English: neighborhoods, must-see places and what is on.`,
     `- [Lugares para ir en Buenos Aires](${absoluteUrl(PLACES_PATH)}): ${PLACES.length} museos, parques, ferias y paseos por zona, más escapadas cerca, con cómo llegar.`,
     ...POSTS.filter((p) => p.status === 'published').map((p) => `- [${p.title}](${absoluteUrl(postPath(p.slug))}): ${p.description}`),
     `- [Cómo funciona y preguntas frecuentes](${absoluteUrl('/como-funciona')})`,

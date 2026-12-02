@@ -13,6 +13,11 @@ export function VisitPage({ events = AGENDA_EVENTS, now }: { events?: readonly A
   return (
     <div className="visit">
       <PageHeading title="De visita en Buenos Aires" />
+      <p className="blog-meta">
+        <Link to="/en" lang="en">
+          Read this guide in English
+        </Link>
+      </p>
       <p className="lead lead--small">
         Tenés pocos días y no conocés los barrios: acá está lo que hay para hacer, cuándo, dónde queda y cómo llegar. Sin
         registrarte.
