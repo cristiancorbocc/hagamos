@@ -1,7 +1,7 @@
 // Metadatos por página, datos estructurados (schema.org) y archivos para buscadores.
 // Funciones puras: las usa el prerender del build y los tests.
 
-import { CONTACT_EMAIL, GOOGLE_SITE_VERIFICATION, INDEXING_ENABLED, SITE_DESCRIPTION, SITE_NAME, SITE_URL } from '../config/site';
+import { CONTACT_EMAIL, GOOGLE_SITE_VERIFICATION, INDEXING_ENABLED, SITE_DESCRIPTION, SITE_NAME, SITE_URL, SOCIAL_PROFILES } from '../config/site';
 import { AUDIENCE_LABEL, costLabel, minutesLabel } from '../domain/labels';
 import { audiencesOf } from '../domain/recommender';
 import { ideaPath } from '../domain/share';
@@ -57,6 +57,19 @@ export function websiteLd(): JsonLd {
     url: absoluteUrl('/'),
     inLanguage: 'es-AR',
     description: SITE_DESCRIPTION,
+    publisher: organizationLd(),
+  };
+}
+
+/** La organización detrás del sitio, con sus redes oficiales (sameAs): así buscadores e IAs unen la marca y sus cuentas. */
+export function organizationLd(): JsonLd {
+  return {
+    '@type': 'Organization',
+    name: SITE_NAME,
+    url: absoluteUrl('/'),
+    email: CONTACT_EMAIL,
+    logo: absoluteUrl('/icons/icon-512.png'),
+    sameAs: SOCIAL_PROFILES.map((s) => s.url),
   };
 }
 
@@ -529,7 +542,7 @@ export function seoPages(
               '@type': 'AboutPage',
               name: LEGAL_PAGES[slug].title,
               url: absoluteUrl(`/${slug}`),
-              mainEntity: { '@type': 'Organization', name: SITE_NAME, url: absoluteUrl('/'), email: CONTACT_EMAIL, logo: absoluteUrl('/icons/icon-512.png') },
+              mainEntity: organizationLd(),
             }
           : { '@context': 'https://schema.org', '@type': 'WebPage', name: LEGAL_PAGES[slug].title, url: absoluteUrl(`/${slug}`) },
         crumbsLd([[LEGAL_PAGES[slug].title, `/${slug}`]]),

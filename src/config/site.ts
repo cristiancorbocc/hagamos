@@ -12,6 +12,12 @@ export const GA_MEASUREMENT_ID = 'G-Q683RLYTVP';
 export const CONTACT_EMAIL = 'chehagamos@gmail.com';
 export const contactLink = (subject: string) => `mailto:${CONTACT_EMAIL}?subject=${encodeURIComponent(subject)}`;
 
+/** Redes oficiales (las maneja el Social Media Manager). Van en el pie y en los datos estructurados (sameAs). */
+export const SOCIAL_PROFILES = [
+  { name: 'Instagram', handle: '@chehagamos', url: 'https://www.instagram.com/chehagamos/' },
+  { name: 'TikTok', handle: '@chehagamos', url: 'https://www.tiktok.com/@chehagamos' },
+] as const;
+
 /** URL canónica: dominio propio desde el 01/12/2026 (antes hagamos.pages.dev, que ahora redirige acá). */
 export const SITE_URL = 'https://www.chehagamos.com';
 

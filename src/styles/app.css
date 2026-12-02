@@ -361,6 +361,37 @@ a:hover {
   min-height: 44px;
 }
 
+.footer-social {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--s2) var(--s4);
+  margin-bottom: var(--s3);
+  padding-bottom: var(--s3);
+  border-bottom: 1px solid var(--border);
+}
+
+.footer-social__label {
+  font-weight: 700;
+  color: var(--ink);
+}
+
+.footer-social__links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--s2) var(--s4);
+}
+
+.footer-inner .footer-social__link {
+  gap: var(--s2);
+  font-weight: 600;
+}
+
+.footer-social__handle {
+  color: var(--ink-muted);
+  font-weight: 400;
+}
+
 /* ---------- Tipografía de página ---------- */
 
 .eyebrow {

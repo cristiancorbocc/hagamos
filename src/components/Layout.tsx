@@ -1,5 +1,5 @@
 import type { ReactNode } from 'react';
-import { contactLink } from '../config/site';
+import { contactLink, SOCIAL_PROFILES } from '../config/site';
 import { ConsentBar } from './ConsentBar';
 import { Link, useRouter } from '../router';
 import { useAppState } from '../state/AppState';
@@ -141,6 +141,19 @@ export function Layout({ children }: { children: ReactNode }) {
 
       <footer className="site-footer">
         <div className="container footer-inner">
+          <nav className="footer-social" aria-label="Nuestras redes">
+            <span className="footer-social__label">Seguinos: un plan nuevo todos los días</span>
+            <span className="footer-social__links">
+              {SOCIAL_PROFILES.map((s) => (
+                <a key={s.name} className="footer-social__link" href={s.url} target="_blank" rel="me noopener noreferrer">
+                  <SocialIcon name={s.name} />
+                  <span>
+                    {s.name} <span className="footer-social__handle">{s.handle}</span>
+                  </span>
+                </a>
+              ))}
+            </span>
+          </nav>
           <p>
             “Che, hagamos” es un nombre provisional. Sin cuentas y sin datos personales: lo que guardás queda en tu dispositivo.
           </p>
@@ -158,5 +171,23 @@ export function Layout({ children }: { children: ReactNode }) {
       <ToastRegion />
       <ConsentBar />
     </div>
+  );
+}
+
+/** Íconos simples de cada red (un solo color, heredan el del texto). */
+function SocialIcon({ name }: { name: string }) {
+  const common = { width: 20, height: 20, viewBox: '0 0 24 24', 'aria-hidden': true, focusable: false } as const;
+  if (name === 'Instagram')
+    return (
+      <svg {...common} fill="none" stroke="currentColor" strokeWidth="2">
+        <rect x="3" y="3" width="18" height="18" rx="5" />
+        <circle cx="12" cy="12" r="4" />
+        <circle cx="17.5" cy="6.5" r="1" fill="currentColor" stroke="none" />
+      </svg>
+    );
+  return (
+    <svg {...common} fill="currentColor">
+      <path d="M16.6 3c.3 2.2 1.6 3.6 3.9 3.8v3a7.3 7.3 0 0 1-3.9-1.2v6.3c0 3.3-2.4 6.1-5.9 6.1A5.9 5.9 0 0 1 4.8 15c0-3.6 3.2-6.4 6.9-5.8v3.2a2.7 2.7 0 0 0-3.6 2.6 2.7 2.7 0 0 0 2.7 2.7c1.6 0 2.7-1.2 2.7-3V3h3.1z" />
+    </svg>
   );
 }
