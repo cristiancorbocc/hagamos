@@ -5,6 +5,13 @@ const APP = /\bapps?\b/i; // somos un sitio web, nunca “app”
 const SLOTS = ['12:30', '19:30'];
 const HASHTAG = /#[\p{L}\p{N}_]+/gu;
 
+/** Archivos de la cola: <fecha>.json (la publicación principal) y <fecha>-2.json (la segunda del día, por ejemplo solo TikTok). */
+export const QUEUE_FILE = /^(\d{4}-\d{2}-\d{2})(-[2-9])?\.json$/;
+/** Publicaciones en cola para una fecha → nombres sin .json, en orden. */
+export function queueStems(files, date) {
+  return files.map((f) => f.match(QUEUE_FILE)).filter((m) => m && m[1] === date).map((m) => m[0].slice(0, -5)).sort();
+}
+
 export function validatePost(p) {
   const e = [];
   if (!/^\d{4}-\d{2}-\d{2}$/.test(p.date ?? '')) e.push('date con formato AAAA-MM-DD');
@@ -23,8 +30,9 @@ export function validatePost(p) {
     for (const t of [s.title, s.subtitle, ...(s.lines ?? [])]) if (t && APP.test(t)) e.push(`placa ${i + 1}: dice “app”`);
   }
   const ig = p.instagram;
-  if (!ig?.caption) e.push('falta instagram.caption');
-  else {
+  if (!ig && !p.tiktok) e.push('la publicación tiene que ir al menos a Instagram o a TikTok');
+  if (ig && !ig.caption) e.push('falta instagram.caption');
+  if (ig?.caption) {
     if (ig.caption.length > 2200) e.push('caption de Instagram de más de 2200 caracteres');
     if ((ig.caption.match(HASHTAG) ?? []).length > 5) e.push('más de 5 hashtags en Instagram');
     if (APP.test(ig.caption)) e.push('la caption de Instagram dice “app”');

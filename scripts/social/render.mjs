@@ -135,14 +135,15 @@ export async function renderSlides(date, slides, outRoot = 'public/redes/p') {
 export function pruneOld(today, days = 21, root = 'public/redes/p') {
   if (!existsSync(root)) return;
   const limit = new Date(Date.parse(today) - days * 864e5).toISOString().slice(0, 10);
-  for (const d of readdirSync(root)) if (/^\d{4}-\d{2}-\d{2}$/.test(d) && d < limit) rmSync(`${root}/${d}`, { recursive: true });
+  for (const d of readdirSync(root)) if (/^\d{4}-\d{2}-\d{2}(-\d)?$/.test(d) && d.slice(0, 10) < limit) rmSync(`${root}/${d}`, { recursive: true });
 }
 
 if (process.argv[1]?.endsWith('render.mjs')) {
-  const date = process.argv[2];
-  if (!/^\d{4}-\d{2}-\d{2}$/.test(date ?? '')) throw new Error('Uso: node scripts/social/render.mjs AAAA-MM-DD');
-  const post = JSON.parse(readFileSync(`content/social/cola/${date}.json`, 'utf8'));
-  const files = await renderSlides(date, post.slides);
-  pruneOld(date);
+  // AAAA-MM-DD (publicación principal) o AAAA-MM-DD-2 (segunda del día).
+  const stem = process.argv[2];
+  if (!/^\d{4}-\d{2}-\d{2}(-[2-9])?$/.test(stem ?? '')) throw new Error('Uso: node scripts/social/render.mjs AAAA-MM-DD[-2]');
+  const post = JSON.parse(readFileSync(`content/social/cola/${stem}.json`, 'utf8'));
+  const files = await renderSlides(stem, post.slides);
+  pruneOld(stem.slice(0, 10));
   console.log(files.join('\n'));
 }

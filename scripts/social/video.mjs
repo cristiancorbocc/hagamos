@@ -5,6 +5,7 @@
 // Los videos de más de 10 días se borran (ya se publicaron; no tiene sentido servirlos).
 import { execFileSync } from 'node:child_process';
 import { existsSync, mkdirSync, readFileSync, readdirSync, rmSync, statSync } from 'node:fs';
+import { queueStems } from './validate.mjs';
 
 const SECONDS = 3.2;
 const FADE = 0.4;
@@ -59,9 +60,10 @@ export function pruneVideos(today, days = 10, root = 'public/redes/v') {
 }
 
 /** ¿La publicación de esta fecha pide video y todavía no está hecho? */
-export function needsVideo(post, root = 'public') {
-  const wants = post.instagram?.format === 'reel' || post.tiktok?.format === 'video';
-  return wants && !existsSync(`${root}/redes/v/${post.date}.mp4`);
+export function needsVideo(post, root = 'public', stem = post.date) {
+  // stem = nombre en la cola (fecha o fecha-2). En TikTok modo bandeja siempre van fotos: el video es para el reel.
+  const wants = post.instagram?.format === 'reel' || (post.tiktok?.format === 'video' && process.env.TIKTOK_MODE === 'directo');
+  return wants && !existsSync(`${root}/redes/v/${stem}.mp4`);
 }
 
 if (process.argv[1]?.endsWith('video.mjs')) {
@@ -69,13 +71,16 @@ if (process.argv[1]?.endsWith('video.mjs')) {
   const arg = process.argv[2];
   const date = arg === 'hoy' ? new Date(Date.now() - 3 * 3600e3).toISOString().slice(0, 10) : arg;
   if (!/^\d{4}-\d{2}-\d{2}$/.test(date ?? '')) throw new Error('Uso: node scripts/social/video.mjs AAAA-MM-DD|hoy [--check]');
-  const queue = `content/social/cola/${date}.json`;
-  if (process.argv.includes('--check')) {
-    const need = existsSync(queue) && needsVideo(JSON.parse(readFileSync(queue, 'utf8')));
-    console.log(need ? 'si' : 'no');
-  } else {
-    const out = makeVideo(date);
+  const dir = 'content/social/cola';
+  const pending = queueStems(existsSync(dir) ? readdirSync(dir) : [], date).filter((s) =>
+    needsVideo(JSON.parse(readFileSync(`${dir}/${s}.json`, 'utf8')), 'public', s),
+  );
+  if (process.argv.includes('--check')) console.log(pending.length ? 'si' : 'no');
+  else {
+    for (const stem of pending.length ? pending : [date]) {
+      const out = makeVideo(stem);
+      console.log(`${out} (${(statSync(out).size / 1e6).toFixed(1)} MB)`);
+    }
     pruneVideos(date);
-    console.log(`${out} (${(statSync(out).size / 1e6).toFixed(1)} MB)`);
   }
 }

@@ -6,7 +6,7 @@ import { AGENDA_EVENTS } from '../events/agenda';
 import { PLACES } from '../places/places';
 import { matchRoute } from '../router';
 // @ts-expect-error módulo JS de scripts sin tipos
-import { validatePost, validateReply } from '../../scripts/social/validate.mjs';
+import { queueStems, validatePost, validateReply } from '../../scripts/social/validate.mjs';
 // @ts-expect-error módulo JS de scripts sin tipos
 import { igBase, isDue } from '../../scripts/social/publish.mjs';
 
@@ -31,7 +31,7 @@ function linkExists(url: string): boolean {
 describe('cola de redes', () => {
   it.each(files)('%s pasa el control', (f) => {
     const post = JSON.parse(readFileSync(`${DIR}/${f}`, 'utf8'));
-    expect(post.date).toBe(f.replace('.json', ''));
+    expect(post.date).toBe(f.slice(0, 10));
     expect(validatePost(post)).toEqual([]);
     expect(linkExists(post.link), post.link).toBe(true);
     for (const s of post.slides) if (s.photo) expect(existsSync(`public${s.photo}`), s.photo).toBe(true);
@@ -41,7 +41,7 @@ describe('cola de redes', () => {
       if (file === 'content/events.json' || file === 'content/curated-events.json') expect(eventIds.has(id!), src).toBe(true);
       if (file === 'src/places/places.ts') expect(placeIds.has(id!), src).toBe(true);
     }
-    const links = `${post.instagram.caption} ${post.tiktok?.caption ?? ''}`.match(/https:\/\/www\.chehagamos\.com\/\S*/g) ?? [];
+    const links = `${post.instagram?.caption ?? ''} ${post.tiktok?.caption ?? ''}`.match(/https:\/\/www\.chehagamos\.com\/\S*/g) ?? [];
     for (const l of links) expect(linkExists(l), l).toBe(true);
   });
 
@@ -71,7 +71,7 @@ describe('video del día (reels y TikTok)', () => {
     const { needsVideo, videoArgs } = await import('../../scripts/social/video.mjs');
     expect(needsVideo({ date: '2099-01-01', instagram: { format: 'carousel' } })).toBe(false);
     expect(needsVideo({ date: '2099-01-01', instagram: { format: 'reel' } })).toBe(true);
-    expect(needsVideo({ date: '2099-01-01', tiktok: { format: 'video' } })).toBe(true);
+    expect(needsVideo({ date: '2099-01-01', tiktok: { format: 'video' } })).toBe(false); // en bandeja TikTok va en fotos
     const args: string[] = videoArgs(['a.jpg', 'b.jpg', 'c.jpg'], 'out.mp4');
     const graph = args[args.indexOf('-filter_complex') + 1]!;
     expect(graph.match(/xfade/g)).toHaveLength(2);
@@ -85,5 +85,17 @@ describe('Instagram: tipo de token', () => {
     expect(igBase('EAARCxyz')).toMatch(/^https:\/\/graph\.facebook\.com\/v\d/);
     expect(igBase('IGAAxyz')).toBe('https://graph.instagram.com');
     expect(igBase()).toBe('https://graph.instagram.com');
+  });
+});
+
+describe('dos publicaciones por día', () => {
+  it('lee <fecha>.json y <fecha>-2.json en orden, y nada más', () => {
+    const files = ['2026-12-03-2.json', '2026-12-03.json', '2026-12-04.json', 'README.md', '2026-12-03-x.json'];
+    expect(queueStems(files, '2026-12-03')).toEqual(['2026-12-03', '2026-12-03-2']);
+  });
+  it('acepta una publicación solo para TikTok y frena una que no va a ninguna red', () => {
+    const base = { date: '2026-12-03', publishAt: '12:30', pillar: 'x', link: 'https://www.chehagamos.com/agenda', sources: ['a'], slides: [{ kind: 'cover', title: 'a' }, { kind: 'closing' }] };
+    expect(validatePost({ ...base, tiktok: { format: 'photo', title: 'Planes', caption: 'Planes en BA' } })).toEqual([]);
+    expect(validatePost(base).join(' ')).toMatch(/al menos a Instagram o a TikTok/);
   });
 });

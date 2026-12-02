@@ -22,7 +22,12 @@ Rioplatense, cálida, directa, con humor sin forzar. Hablamos de vos. Frases cor
 | **De visita (EN)** | 1 por semana en inglés para turistas | `/en` |
 
 ## 4. Cadencia (punto de partida; se ajusta con métricas)
-- **Automático, hoy**: 1 publicación por día en Instagram y en TikTok, con las mismas placas en dos formatos:
+Decidido el 02/12/2026 con datos de Buffer (2 M de publicaciones en Instagram y 11 M en TikTok). En Instagram, 3 a 5 por semana es el punto dulce y más suma, pero cada vez menos. En TikTok, más publicaciones = más chances de pegar una que explote.
+- **Instagram: 1 por día** (7 por semana; sale sola). Si los datos muestran que el alcance por publicación cae, bajamos a 5.
+- **TikTok: 2 por día**: la misma de Instagram más una propia (`cola/<fecha>-2.json`) en el otro turno. Llegan a la bandeja y el dueño toca Publicar dos veces.
+- **Calidad primero:** si no hay material bueno para la segunda de TikTok, ese día va una sola.
+
+Formatos de cada publicación, con las mismas placas:
   - **Carrusel** (`instagram.format: "carousel"`, `tiktok.format: "photo"`): junta guardados; ideal para listas ("5 planes del finde").
   - **Video vertical** (`instagram.format: "reel"`, `tiktok.format: "video"`): las placas con zoom suave y fundidos, ~3 s cada una. Llega a más gente nueva; ideal para un lugar o una experiencia.
   - Punto de partida: video 4 días por semana y carrusel 3 (jueves, finde, siempre carrusel). Se ajusta con datos.

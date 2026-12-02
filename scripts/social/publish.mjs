@@ -10,8 +10,8 @@
 //   TIKTOK_MODE: 'bandeja' (por defecto, hasta la auditoría: llega a la bandeja de TikTok y el dueño toca Publicar) o 'directo'
 //   TIKTOK_PRIVACY (solo en modo directo; por defecto PUBLIC_TO_EVERYONE)
 //   SOCIAL_PAUSED=true o el archivo content/social/PAUSA → no publica ni responde (freno de mano).
-import { existsSync, mkdirSync, readFileSync, writeFileSync } from 'node:fs';
-import { validatePost, validateReply } from './validate.mjs';
+import { existsSync, mkdirSync, readdirSync, readFileSync, writeFileSync } from 'node:fs';
+import { queueStems, validatePost, validateReply } from './validate.mjs';
 
 const SITE = 'https://www.chehagamos.com';
 /** Base de la API de Instagram según el tipo de token (EAA… = Facebook Graph; IGAA… = Instagram Graph). */
@@ -288,17 +288,23 @@ export async function main() {
   } else report.push('Instagram: sin credenciales (no se publica)');
 
   // 2) ¿Toca publicar hoy?
-  const queuePath = `content/social/cola/${now.date}.json`;
-  const pubPath = `content/social/publicado/${now.date}.json`;
-  const published = readJson(pubPath, {});
-  if (existsSync(queuePath)) {
-    const post = JSON.parse(readFileSync(queuePath, 'utf8'));
+  // Puede haber más de una publicación por día: <fecha>.json y <fecha>-2.json (por ejemplo, la segunda de TikTok).
+  const stems = queueStems(existsSync('content/social/cola') ? readdirSync('content/social/cola') : [], now.date);
+  if (!stems.length) report.push(`Sin publicación en cola para ${now.date}`);
+  let ttTok = null;
+  for (const stem of stems) {
+    const pubPath = `content/social/publicado/${stem}.json`;
+    const published = readJson(pubPath, {});
+    const post = JSON.parse(readFileSync(`content/social/cola/${stem}.json`, 'utf8'));
     const problems = validatePost(post);
-    if (problems.length) throw new Error(`La publicación de hoy no pasa el control:\n- ${problems.join('\n- ')}`);
-    const images = post.slides.map((_, i) => `${SITE}/redes/p/${post.date}/${String(i + 1).padStart(2, '0')}.jpg`);
-    const videoUrl = `${SITE}/redes/v/${post.date}.mp4`;
-    const videoFile = `public/redes/v/${post.date}.mp4`;
-    if (isDue(post, published.instagram, now) && igReady()) {
+    if (problems.length) {
+      failures.push(`${stem} no pasa el control: ${problems.join('; ')}`);
+      continue;
+    }
+    const images = post.slides.map((_, i) => `${SITE}/redes/p/${stem}/${String(i + 1).padStart(2, '0')}.jpg`);
+    const videoUrl = `${SITE}/redes/v/${stem}.mp4`;
+    const videoFile = `public/redes/v/${stem}.mp4`;
+    if (post.instagram && isDue(post, published.instagram, now) && igReady()) {
       const reel = post.instagram.format === 'reel';
       if (DRY) log(`[prueba] publicaría en Instagram ${reel ? 'un reel' : `${images.length} placas`}`);
       else {
@@ -317,7 +323,7 @@ export async function main() {
       if (DRY) log(`[prueba] publicaría en TikTok ${video ? 'un video' : `${images.length} fotos`} (${env.TIKTOK_MODE === 'directo' ? 'directo' : 'a la bandeja'})`);
       else {
         try {
-          const tok = await ttToken();
+          const tok = (ttTok ??= await ttToken());
           if (tok.refresh_token && tok.refresh_token !== env.TIKTOK_REFRESH_TOKEN)
             writeFileSync(process.env.RUNNER_TEMP ? `${process.env.RUNNER_TEMP}/tt_refresh` : '.tt_refresh.tmp', tok.refresh_token, { mode: 0o600 });
           if (video && !existsSync(videoFile)) throw new Error('falta el video del día');
@@ -331,7 +337,7 @@ export async function main() {
       }
     }
     if (!DRY && Object.keys(published).length) writeJson(pubPath, published);
-  } else report.push(`Sin publicación en cola para ${now.date}`);
+  }
 
   if (!DRY) writeJson(statePath, state);
   log(report.join('\n'));

@@ -3,7 +3,8 @@
 Agente: `.claude/agents/social-media-manager.md` · Manual: `docs/REDES_PLAYBOOK.md` · Conexión: `docs/REDES_CONEXION.md`.
 
 ## Carpetas y archivos
-- `cola/AAAA-MM-DD.json` — la publicación del día (la publica `.github/workflows/redes.yml`).
+- `cola/AAAA-MM-DD.json` — la publicación principal del día, para Instagram y TikTok (la publica `.github/workflows/redes.yml`).
+- `cola/AAAA-MM-DD-2.json` — la segunda del día, solo TikTok: mismo esquema, sin el bloque `instagram`, en el otro turno. Sus placas van en `public/redes/p/AAAA-MM-DD-2/`.
 - `publicado/AAAA-MM-DD.json` — qué salió y dónde (lo escribe el robot).
 - `datos/instagram.json`, `datos/tiktok.json` — métricas y comentarios (los baja el robot, sin nombres de usuario).
 - `respuestas.json` — respuestas a comentarios: el agente las deja `pendiente`, el robot las manda (`enviada`).
