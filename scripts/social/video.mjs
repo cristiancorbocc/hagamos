@@ -10,6 +10,11 @@ import { queueStems } from './validate.mjs';
 const SECONDS = 3.2;
 const FADE = 0.4;
 const FPS = 30;
+/**
+ * Zona segura de TikTok y Reels: abajo van el texto y la música (~420 px) y a la derecha los botones (~140 px).
+ * La placa se achica a 880×1100 y va arriba a la izquierda, para que nada importante quede tapado.
+ */
+export const FG = { w: 880, h: 1100, x: 60, y: 200 };
 
 /**
  * Cuánto dura cada placa en pantalla. El video se entiende SIN texto en la publicación ni sonido: todo lo dice la
@@ -29,8 +34,8 @@ export function videoArgs(images, out, seconds = images.map(() => SECONDS)) {
     return (
       `[${i}:v]split=2[a${i}][b${i}];` +
       `[a${i}]scale=1080:1920:force_original_aspect_ratio=increase,crop=1080:1920,boxblur=40:2,eq=brightness=-0.18,loop=${frames - 1}:1:0,setpts=N/${FPS}/TB[bg${i}];` +
-      `[b${i}]scale=2160:2700,zoompan=z='min(1+0.0009*on,1.08)':x='iw/2-(iw/zoom/2)':y='ih/2-(ih/zoom/2)':d=${frames}:s=1080x1350:fps=${FPS}[fg${i}];` +
-      `[bg${i}][fg${i}]overlay=0:285,format=yuv420p,setsar=1[c${i}]`
+      `[b${i}]scale=${FG.w * 2}:${FG.h * 2},zoompan=z='min(1+0.0009*on,1.06)':x='iw/2-(iw/zoom/2)':y='ih/2-(ih/zoom/2)':d=${frames}:s=${FG.w}x${FG.h}:fps=${FPS}[fg${i}];` +
+      `[bg${i}][fg${i}]overlay=${FG.x}:${FG.y},format=yuv420p,setsar=1[c${i}]`
     );
   });
   let chain = '';
@@ -55,7 +60,9 @@ export function videoArgs(images, out, seconds = images.map(() => SECONDS)) {
 }
 
 export function makeVideo(date, root = 'public') {
-  const dir = `${root}/redes/p/${date}`;
+  // Cuadros sin logo (p/<nombre>/video/) si existen; si no, las placas comunes.
+  const base = `${root}/redes/p/${date}`;
+  const dir = existsSync(`${base}/video`) ? `${base}/video` : base;
   const images = readdirSync(dir).filter((f) => f.endsWith('.jpg')).sort().map((f) => `${dir}/${f}`);
   if (images.length < 2) throw new Error(`Faltan placas en ${dir}`);
   mkdirSync(`${root}/redes/v`, { recursive: true });

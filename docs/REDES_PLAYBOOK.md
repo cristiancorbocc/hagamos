@@ -34,6 +34,16 @@ Decidido el 02/12/2026 con datos de Buffer (2 M de publicaciones en Instagram y 
     - La última placa es el cierre hacia chehagamos.com.
     - Cada placa dura lo que lleva leerla (2,5 a 6 s, calculado solo). Menos palabras = video más ágil.
     - Si el dueño quiere sumar texto, lo tiene listo en www.chehagamos.com/redes/p/textos (opcional).
+- **Buenas prácticas de video (TikTok y Reels), aplicadas en scripts/social/video.mjs y render.mjs:**
+  1. **Vertical 9:16, 1080×1920.**
+  2. **Zona segura:** la placa va arriba a la izquierda (880×1100), fuera de la franja de abajo (texto y música, unos 420 px) y de la columna de botones de la derecha (unos 140 px).
+  3. **Gancho en el primer segundo:** el video arranca directo en la placa 1, sin intro ni fundido de entrada. El gancho promete algo concreto ("5 planes gratis para este finde"), nunca "mirá esto".
+  4. **Sin logo ni marca de agua en el video**, porque TikTok lo pide para el contenido por API. La marca está en el cierre ("chehagamos.com") y en el perfil.
+  5. **Duración:** entre 15 y 35 s (5 a 7 placas). Cada placa dura lo que lleva leerla, y más corto rinde mejor porque se mira entero y se repite.
+  6. **Texto grande y poco:** título de 8 palabras como máximo y 3 líneas de dato. Si no se lee en el celular a un brazo de distancia, sobra texto.
+  7. **Contenido nativo, no publicidad:** tono de recomendación de amigo, primero el dato. Nada de "compre", "oferta" ni precios destacados como en un aviso.
+  8. **Sonido:** por API va sin música. Cuando le llega a la bandeja, el dueño puede sumar un sonido de moda de la biblioteca de TikTok, y conviene hacerlo porque suele dar más alcance.
+  9. **Un tema por video** y una sola acción al final (guardar, mandar o seguir).
   - Las publicaciones de fotos llegan con el texto ya cargado.
 
 Formatos de cada publicación, con las mismas placas:

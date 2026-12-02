@@ -51,6 +51,10 @@ function wordmarkSvg(width, { ink, accent }) {
   );
 }
 
+// Logo de la marca en las placas. En los cuadros de video va apagado: TikTok pide contenido sin logos ni marcas de agua.
+let MARK = true;
+const mark = (layer) => (MARK ? [layer] : []);
+
 const rect = (w, h, fill) => sharp({ create: { width: w, height: h, channels: 4, background: fill } });
 
 async function cover(slide) {
@@ -66,7 +70,7 @@ async function cover(slide) {
   }
   // Pastilla amarilla (el “sol” de la marca) arriba a la izquierda.
   layers.push({ input: await rect(120, 18, SUN).png().toBuffer(), left: PAD, top: 220 });
-  layers.push({ input: wordmarkSvg(460, { ink: PAPER, accent: SUN }), left: PAD, top: H - 170 });
+  layers.push(...mark({ input: wordmarkSvg(460, { ink: PAPER, accent: SUN }), left: PAD, top: H - 170 }));
   return rect(W, H, BRAND).composite(layers);
 }
 
@@ -96,7 +100,7 @@ async function item(slide, n, total) {
     const body = await text(slide.lines.join('\n'), { size: 46, weight: 600, color: INK, maxH: room, lineGap: 10 });
     layers.push({ input: body.input, left: PAD, top: y });
   }
-  layers.push({ input: wordmarkSvg(300, { ink: INK, accent: BRAND }), left: W - PAD - 300, top: H - 110 });
+  layers.push(...mark({ input: wordmarkSvg(300, { ink: INK, accent: BRAND }), left: W - PAD - 300, top: H - 110 }));
   return rect(W, H, PAPER).composite(layers);
 }
 
@@ -111,13 +115,14 @@ async function closing(slide) {
     maxH: 260,
   });
   layers.push({ input: s.input, left: PAD, top: 360 + t.height + 48 });
-  layers.push({ input: wordmarkSvg(520, { ink: PAPER, accent: BRAND }), left: PAD, top: H - 190 });
+  layers.push(...mark({ input: wordmarkSvg(520, { ink: PAPER, accent: BRAND }), left: PAD, top: H - 190 }));
   return rect(W, H, INK).composite(layers);
 }
 
 /** Placas de una publicación → lista de rutas públicas (/redes/p/<fecha>/NN.jpg). */
-export async function renderSlides(date, slides, outRoot = 'public/redes/p') {
-  const dir = `${outRoot}/${date}`;
+export async function renderSlides(date, slides, outRoot = 'public/redes/p', { sub = '', withMark = true } = {}) {
+  const dir = `${outRoot}/${date}${sub ? `/${sub}` : ''}`;
+  MARK = withMark;
   rmSync(dir, { recursive: true, force: true });
   mkdirSync(dir, { recursive: true });
   const items = slides.filter((s) => s.kind === 'item').length;
@@ -127,8 +132,9 @@ export async function renderSlides(date, slides, outRoot = 'public/redes/p') {
     const img = slide.kind === 'cover' ? await cover(slide) : slide.kind === 'closing' ? await closing(slide) : await item(slide, ++k, items);
     const name = `${String(i + 1).padStart(2, '0')}.jpg`;
     await sharp(await img.png().toBuffer()).jpeg({ quality: 86, mozjpeg: true }).toFile(`${dir}/${name}`);
-    out.push(`/redes/p/${date}/${name}`);
+    out.push(`/redes/p/${date}/${sub ? `${sub}/` : ''}${name}`);
   }
+  MARK = true;
   return out;
 }
 
@@ -174,6 +180,8 @@ if (process.argv[1]?.endsWith('render.mjs')) {
   const files = await renderSlides(stem, post.slides);
   // Historias de Instagram solo para las que van a Instagram en carrusel (si es reel, la historia es el mismo video).
   if (post.instagram && post.instagram.format !== 'reel') files.push(...(await renderStories(stem, post.slides)));
+  // Cuadros del video (reel, historia y TikTok): las mismas placas sin logo; video.mjs las ubica en la zona segura.
+  if (post.instagram?.format === 'reel' || post.tiktok?.format === 'video') files.push(...(await renderSlides(stem, post.slides, 'public/redes/p', { sub: 'video', withMark: false })));
   pruneOld(stem.slice(0, 10));
   const { writeCaptionsPage } = await import('./captions.mjs');
   writeCaptionsPage();
