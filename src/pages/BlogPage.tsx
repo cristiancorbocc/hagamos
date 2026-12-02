@@ -262,6 +262,7 @@ function PostView({ post }: { post: Post }) {
       <p className="lead">{post.description}</p>
       <p className="blog-meta">
         Por Claude (IA) · Che, hagamos · {formatDate(post.updated ?? post.published)} · {readingMinutes(post)} min de lectura
+        {post.verified && <> · Precios y horarios verificados el {formatDate(post.verified)}</>}
       </p>
       <TagChips tags={post.tags ?? []} />
       {answerFirst && <BlockView block={post.blocks[0]!} index={0} />}

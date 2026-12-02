@@ -1553,5 +1553,12 @@ export const POOL_CREDITS: Readonly<Record<string, { file: string; author: strin
   "license": "CC BY-SA 4.0",
   "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
   "page": "https://commons.wikimedia.org/wiki/File:Atardecer_en_el_Lago_de_Las_Regatas.JPG"
+ },
+ "blog-piletas-en-buenos-aires-para-pasar-el-dia-01": {
+  "file": "Pileta Piscina Parque Chacabuco Buenos Aires.jpg",
+  "author": "Roberto Fiadone",
+  "license": "CC BY-SA 4.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+  "page": "https://commons.wikimedia.org/wiki/File:Pileta_Piscina_Parque_Chacabuco_Buenos_Aires.jpg"
  }
 };

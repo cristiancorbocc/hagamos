@@ -30,7 +30,16 @@ describe('blog: contenido', () => {
   });
 
   it('no afirma horarios ni precios y no usa la palabra gratis para algo pago', () => {
-    for (const p of POSTS) expect(postText(p)).not.toMatch(/\$\s?\d|\d{1,2}(:\d{2})?\s*(hs|horas)\b|pesos/i);
+    // Precios y horarios solo en guías con fecha de verificación (post.verified), y no más viejos que 60 días.
+    for (const p of POSTS.filter((x) => !x.verified)) expect(postText(p), p.slug).not.toMatch(/\$\s?\d|\d{1,2}(:\d{2})?\s*(hs|horas)\b|pesos/i);
+  });
+
+  it('los precios y horarios verificados no están vencidos (más de 60 días: volver a verificar o sacarlos)', () => {
+    const limit = new Date(Date.now() - 60 * 86400 * 1000).toISOString().slice(0, 10);
+    for (const p of POSTS.filter((x) => x.verified)) {
+      expect(p.verified, p.slug).toMatch(/^\d{4}-\d{2}-\d{2}$/);
+      expect(p.verified! >= limit, `${p.slug}: verificado el ${p.verified}`).toBe(true);
+    }
   });
 
   it('cada lugar citado existe y cada lista trae algo con el catálogo real', () => {

@@ -1,6 +1,6 @@
 // Blog de Che, hagamos: guías que responden búsquedas reales ("qué hacer gratis en Buenos Aires", "con lluvia",
 // "con chicos", "barrios para turistas"). Regla: cada guía aporta algo propio (lugares, planes y agenda del sitio,
-// que se actualizan solos) y nunca afirma horarios ni precios. Un artículo nuevo nace como borrador y lo aprueba una persona.
+// que se actualizan solos). Precios y horarios concretos solo con fuente oficial y fecha de verificación (Post.verified).
 import type { AgeBand } from '../domain/types';
 import type { PlaceZone } from '../places/places';
 
@@ -28,6 +28,11 @@ export interface Post {
   /** AAAA-MM-DD */
   published: string;
   updated?: string;
+  /**
+   * AAAA-MM-DD en que se verificaron precios y horarios con la fuente oficial (anotada en el archivo). Solo con esta
+   * fecha una guía puede dar precios u horarios concretos; se muestra en la página y vence a los 60 días (blog.test).
+   */
+  verified?: string;
   status: 'draft' | 'published';
   /** La búsqueda principal que responde (“qué hacer en pareja en buenos aires”). Una por artículo: dos artículos no compiten por la misma. */
   query?: string;

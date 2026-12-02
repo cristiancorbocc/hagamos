@@ -431,6 +431,15 @@
    "exclude": [
     "Parque 3 de Febrero (Buenos Aires).jpg"
    ]
+  },
+  "blog-piletas-en-buenos-aires-para-pasar-el-dia": {
+   "queries": [
+    "Parque Norte Buenos Aires pileta",
+    "piscina Buenos Aires parque",
+    "swimming pool Buenos Aires",
+    "Parque Sarmiento Buenos Aires"
+   ],
+   "count": 1
   }
  }
 }

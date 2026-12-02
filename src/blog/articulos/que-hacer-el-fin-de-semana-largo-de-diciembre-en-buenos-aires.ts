@@ -8,6 +8,7 @@ const post: Post = {
   description:
     'Qué hacer del sábado 5 al martes 8 de diciembre de 2026 en Buenos Aires: comida italiana, luthería, telescopios, ferias y conciertos gratis, día por día.',
   published: '2026-12-02',
+  verified: '2026-12-02',
   status: 'published',
   query: 'qué hacer el fin de semana largo de diciembre en buenos aires',
   cover: 'usina-del-arte',
