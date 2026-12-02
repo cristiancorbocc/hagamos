@@ -1,9 +1,9 @@
 {
-  "fetchedAt": "2026-12-02T20:55:36.483Z",
+  "fetchedAt": "2026-12-02T22:21:38.925Z",
   "account": {
     "id": "17841440453287173",
     "followers_count": 1,
-    "follows_count": 0,
+    "follows_count": 1,
     "media_count": 1
   },
   "media": [
