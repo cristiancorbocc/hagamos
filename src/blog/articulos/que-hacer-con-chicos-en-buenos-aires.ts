@@ -9,6 +9,7 @@ const post: Post = {
   status: 'published',
   query: 'qué hacer con chicos en buenos aires',
   cover: 'planetario',
+  tags: ['familia'],
   blocks: [
     { type: 'p', text: 'Lo que funciona con un bebé no sirve para uno de 7, y al revés. Por eso esta guía separa los planes por edad y suma lugares de la ciudad pensados para ir con chicos.' },
     { type: 'h2', text: 'Con bebés (0 a 1 año)' },

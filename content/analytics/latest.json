@@ -1,0 +1,104 @@
+{
+  "generatedAt": "2026-12-02T01:03:18.293Z",
+  "note": "Datos agregados de GA4. Rangos: hasta ayer. Sin cookies en la UE (modo de consentimiento).",
+  "last7": {
+    "activeUsers": 1,
+    "sessions": 1,
+    "screenPageViews": 10,
+    "engagementRate": 1,
+    "averageSessionDuration": 2699.872384
+  },
+  "last28": {
+    "activeUsers": 1,
+    "sessions": 1,
+    "screenPageViews": 10,
+    "engagementRate": 1,
+    "averageSessionDuration": 2699.872384
+  },
+  "daily": [
+    {
+      "date": "20261130",
+      "activeUsers": 1,
+      "screenPageViews": 10
+    }
+  ],
+  "pages": [
+    {
+      "pagePath": "/agenda",
+      "screenPageViews": 8,
+      "activeUsers": 1,
+      "userEngagementDuration": 0,
+      "engagementRate": 1
+    },
+    {
+      "pagePath": "/lugares",
+      "screenPageViews": 2,
+      "activeUsers": 1,
+      "userEngagementDuration": 0,
+      "engagementRate": 1
+    }
+  ],
+  "landings": [
+    {
+      "landingPage": "/agenda",
+      "sessions": 1,
+      "engagementRate": 1,
+      "bounceRate": 0
+    }
+  ],
+  "events": [
+    {
+      "eventName": "page_view",
+      "eventCount": 10,
+      "totalUsers": 1
+    },
+    {
+      "eventName": "agenda_filter",
+      "eventCount": 1,
+      "totalUsers": 1
+    },
+    {
+      "eventName": "first_visit",
+      "eventCount": 1,
+      "totalUsers": 1
+    },
+    {
+      "eventName": "scroll",
+      "eventCount": 1,
+      "totalUsers": 1
+    },
+    {
+      "eventName": "session_start",
+      "eventCount": 1,
+      "totalUsers": 1
+    },
+    {
+      "eventName": "share",
+      "eventCount": 1,
+      "totalUsers": 1
+    }
+  ],
+  "devices": [
+    {
+      "deviceCategory": "desktop",
+      "activeUsers": 1,
+      "engagementRate": 1
+    },
+    {
+      "deviceCategory": "mobile",
+      "activeUsers": 1,
+      "engagementRate": 1
+    }
+  ],
+  "channels": [
+    {
+      "sessionDefaultChannelGroup": "Direct",
+      "sessions": 1,
+      "engagementRate": 1
+    }
+  ],
+  "noResults": [],
+  "blogPosts": [],
+  "blogTags": [],
+  "topicPages": []
+}

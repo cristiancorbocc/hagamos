@@ -25,6 +25,8 @@ Reglas de cada artículo (las controla quality.test.ts):
 - Un archivo por artículo en `src/blog/articulos/<slug>.ts`, con `query` (la búsqueda que responde, única en todo el blog)
   y `cover` (id de un lugar de src/places/places.ts: su foto es la portada; elegir la que mejor represente el tema y no
   repetir la del artículo anterior).
+- `tags`: de 1 a 3 temas del conjunto cerrado de src/blog/posts.ts (BLOG_TAGS: gratis, pareja, amigos, familia, visita,
+  barrios, temporada, bajo-techo). Ordenan el blog, arman /blog/tema/<tema> y permiten medir qué contenido gusta.
 - Al menos 350 palabras de texto propio, 3 subtítulos, un bloque con lugares o planes reales del sitio, un botón a otra parte del sitio y 2 a 5 preguntas frecuentes.
 - Arranca con un párrafo que responde la pregunta en 2 o 3 frases. Eso es lo que citan los asistentes de IA (AEO/GEO).
 - Nada de horarios ni precios; nada que no se pueda sostener. Solo lugares que existen en src/places/places.ts.
@@ -66,3 +68,13 @@ Cada lunes la rutina mira qué artículos funcionan y mejora los que no (título
 
 El blog se baja aparte: no afecta la primera visita. Con muchos artículos su archivo crece; al pasar los 150 artículos,
 partirlo en un archivo por artículo cargado a demanda (queda anotado como deuda técnica).
+
+## Qué escribir, según los datos (desde el 01/12/2026)
+
+Con el reporte diario ( y  en content/analytics/latest.json), cuando haya 50+ vistas al blog en 28 días:
+- **Más de lo que gusta**: el tema con más vistas por guía y mayor % de lectura completa recibe al menos uno de los tres
+  artículos del día.
+- **Arreglar lo que no se lee**: una guía con muchas vistas y  bajo (menos de 40 %) necesita mejor primer
+  párrafo, subtítulos más claros o menos texto antes de las tarjetas.
+- **No insistir con lo que no interesa**: un tema con pocas vistas por guía durante 4 semanas baja de prioridad.
+- Con menos datos que eso, seguir el banco de temas y la rotación evergreen / barrio / momento.

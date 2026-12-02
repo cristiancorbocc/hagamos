@@ -31,11 +31,48 @@ export interface Post {
   query?: string;
   /** Foto de portada: id de un lugar de src/places/places.ts (se usa su foto). */
   cover?: string;
+  /** Temas (1 a 3): ordenan el blog, arman las páginas /blog/tema/<tema> y permiten medir qué contenido gusta más. */
+  tags?: BlogTag[];
   blocks: Block[];
 }
 
 export const BLOG_PATH = '/blog';
 export const postPath = (slug: string) => `${BLOG_PATH}/${slug}`;
+
+/** Temas del blog: un conjunto cerrado (filtros claros y datos comparables). El orden es el de los filtros. */
+export const BLOG_TAGS = {
+  gratis: { label: 'Gratis', description: 'Planes y lugares para disfrutar Buenos Aires sin gastar.' },
+  pareja: { label: 'En pareja', description: 'Ideas para una cita o una salida de a dos.' },
+  amigos: { label: 'Con amigos', description: 'Planes para juntarse con amigos o con un grupo.' },
+  familia: { label: 'Con chicos', description: 'Qué hacer con chicos en Buenos Aires, según la edad.' },
+  visita: { label: 'Si estás de visita', description: 'Guías para quien viene a conocer Buenos Aires.' },
+  barrios: { label: 'Barrio por barrio', description: 'Qué hay en cada barrio de Buenos Aires.' },
+  temporada: { label: 'Fechas y temporada', description: 'Qué hacer según la época del año y las fechas especiales.' },
+  'bajo-techo': { label: 'Bajo techo', description: 'Planes para días de lluvia, de calor o de frío.' },
+} as const;
+export type BlogTag = keyof typeof BLOG_TAGS;
+export const BLOG_TAG_IDS = Object.keys(BLOG_TAGS) as BlogTag[];
+export const isBlogTag = (s: string): s is BlogTag => s in BLOG_TAGS;
+export const tagPath = (tag: BlogTag) => `${BLOG_PATH}/tema/${tag}`;
+
+/** Publicados de un tema (más nuevos primero). */
+export const postsWithTag = (tag: BlogTag, includeDrafts = false) =>
+  visiblePosts(includeDrafts).filter((p) => p.tags?.includes(tag));
+
+/** Para seguir leyendo: los que comparten más temas, y entre esos los más nuevos. */
+export function relatedPosts(post: Post, limit = 3): Post[] {
+  const mine = new Set(post.tags ?? []);
+  return visiblePosts(false)
+    .filter((p) => p.slug !== post.slug)
+    .map((p) => ({ p, score: (p.tags ?? []).filter((t) => mine.has(t)).length }))
+    .sort((a, b) => b.score - a.score || b.p.published.localeCompare(a.p.published))
+    .slice(0, limit)
+    .map((x) => x.p);
+}
+
+/** Id estable de un subtítulo (para el índice “En esta guía”). */
+export const headingId = (text: string) =>
+  text.toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g, '').replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '');
 
 /**
  * Un archivo por artículo en ./articulos/<slug>.ts (export default un Post). Así la rutina diaria suma artículos

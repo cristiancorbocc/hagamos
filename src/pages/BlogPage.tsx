@@ -2,7 +2,25 @@ import { MissionCard } from '../components/MissionCard';
 import { NotFoundPage } from './NotFoundPage';
 import { PageHeading } from '../components/PageHeading';
 import { PlaceCard } from '../components/PlaceCard';
-import { BLOG_PATH, postBySlug, postPath, visiblePosts, type Block, type Post } from '../blog/posts';
+import { Fragment, useEffect, useRef } from 'react';
+import { trackEvent } from '../analytics/analytics';
+import { ScrollRail } from '../components/ScrollRail';
+import {
+  BLOG_PATH,
+  BLOG_TAGS,
+  BLOG_TAG_IDS,
+  headingId,
+  isBlogTag,
+  postBySlug,
+  postPath,
+  postText,
+  relatedPosts,
+  tagPath,
+  visiblePosts,
+  type Block,
+  type BlogTag,
+  type Post,
+} from '../blog/posts';
 import { budgetAllowed, audiencesOf } from '../domain/recommender';
 import { PLACES, placePhotoSrc } from '../places/places';
 import { CardPhoto } from '../components/CardPhoto';
@@ -11,6 +29,8 @@ import { useAppState } from '../state/AppState';
 
 const DATE_FMT = new Intl.DateTimeFormat('es-AR', { day: 'numeric', month: 'long', year: 'numeric', timeZone: 'UTC' });
 const formatDate = (iso: string) => DATE_FMT.format(new Date(`${iso}T00:00:00Z`));
+/** Minutos de lectura (unas 200 palabras por minuto, más las tarjetas). */
+const readingMinutes = (p: Post) => Math.max(2, Math.round(postText(p).split(/\s+/).length / 200) + 1);
 
 function BlockView({ block: b, index }: { block: Block; index: number }) {
   const { catalog } = useAppState();
@@ -18,7 +38,7 @@ function BlockView({ block: b, index }: { block: Block; index: number }) {
     case 'p':
       return <p>{b.text}</p>;
     case 'h2':
-      return <h2>{b.text}</h2>;
+      return <h2 id={headingId(b.text)}>{b.text}</h2>;
     case 'list':
       return (
         <ul>
@@ -80,7 +100,7 @@ function BlockView({ block: b, index }: { block: Block; index: number }) {
     case 'faq':
       return (
         <>
-          <h2>Preguntas frecuentes</h2>
+          <h2 id="preguntas-frecuentes">Preguntas frecuentes</h2>
           <dl className="faq">
             {b.items.map((i) => (
               <div key={i.q} className="faq-item">
@@ -94,7 +114,105 @@ function BlockView({ block: b, index }: { block: Block; index: number }) {
   }
 }
 
+function TagChips({ tags }: { tags: readonly BlogTag[] }) {
+  if (tags.length === 0) return null;
+  return (
+    <ul className="tag-list" aria-label="Temas de esta guía">
+      {tags.map((t) => (
+        <li key={t}>
+          <Link to={tagPath(t)} className="tag-chip" data-ev="blog_filter" data-ev-type="post" data-ev-label={t}>
+            {BLOG_TAGS[t].label}
+          </Link>
+        </li>
+      ))}
+    </ul>
+  );
+}
+
+/** Índice de la guía: los subtítulos como saltos. Con menos de tres no hace falta. */
+function Toc({ post }: { post: Post }) {
+  const heads = post.blocks.flatMap((b) => (b.type === 'h2' ? [b.text] : []));
+  if (heads.length < 3) return null;
+  const hasFaq = post.blocks.some((b) => b.type === 'faq');
+  return (
+    <nav className="blog-toc" aria-labelledby="toc-title">
+      <h2 id="toc-title" className="blog-toc-title">
+        En esta guía
+      </h2>
+      <ol>
+        {heads.map((h, i) => (
+          <li key={h}>
+            <a href={`#${headingId(h)}`} data-ev="toc_click" data-ev-type="post" data-ev-id={post.slug} data-ev-label={String(i + 1)}>
+              {h}
+            </a>
+          </li>
+        ))}
+        {hasFaq && (
+          <li>
+            <a href="#preguntas-frecuentes" data-ev="toc_click" data-ev-type="post" data-ev-id={post.slug} data-ev-label="faq">
+              Preguntas frecuentes
+            </a>
+          </li>
+        )}
+      </ol>
+    </nav>
+  );
+}
+
+/**
+ * Lectura real: cuando la persona llega a la mitad y al final del artículo se manda `blog_read_50` / `blog_read_100`, una vez
+ * cada uno. Así se compara qué guías y qué temas se leen de verdad, no solo cuáles se abren.
+ */
+function useReadTracking(post: Post) {
+  const half = useRef<HTMLDivElement>(null);
+  const end = useRef<HTMLDivElement>(null);
+  useEffect(() => {
+    if (typeof IntersectionObserver === 'undefined') return;
+    const tags = (post.tags ?? []).join(',');
+    const seen = new Set<string>();
+    const io = new IntersectionObserver((entries) => {
+      for (const e of entries) {
+        const percent = (e.target as HTMLElement).dataset.read;
+        if (!e.isIntersecting || !percent || seen.has(percent)) continue;
+        seen.add(percent);
+        // Un nombre por profundidad: así se ve por página en GA sin configurar dimensiones extra (costo cero).
+        trackEvent(percent === '50' ? 'blog_read_50' : 'blog_read_100', { content_type: 'post', item_id: post.slug, label: tags });
+      }
+    });
+    for (const el of [half.current, end.current]) if (el) io.observe(el);
+    return () => io.disconnect();
+  }, [post]);
+  return { half, end };
+}
+
+function PostCard({ post: p, headingLevel = 2, ev }: { post: Post; headingLevel?: 2 | 3; ev?: 'blog_related' }) {
+  const Heading = headingLevel === 2 ? 'h2' : 'h3';
+  const track = ev ? { 'data-ev': ev, 'data-ev-type': 'post', 'data-ev-id': p.slug } : {};
+  return (
+    <article className="card photo-card" aria-labelledby={`post-${p.slug}`}>
+      {p.cover && <CardPhoto src={placePhotoSrc(p.cover)} />}
+      <div className="card-top">
+        {p.status === 'draft' && <span className="badge badge--draft">Borrador</span>}
+        {(p.tags ?? []).slice(0, 2).map((t) => (
+          <span key={t} className="badge badge--category">
+            {BLOG_TAGS[t].label}
+          </span>
+        ))}
+      </div>
+      <Heading id={`post-${p.slug}`} className="card-title">
+        <Link to={postPath(p.slug)} className="card-link" {...track}>
+          {p.title}
+        </Link>
+      </Heading>
+      <p className="card-hook">{p.description}</p>
+    </article>
+  );
+}
+
 function PostView({ post }: { post: Post }) {
+  const { half, end } = useReadTracking(post);
+  const middle = Math.floor(post.blocks.length / 2);
+  const related = relatedPosts(post);
   return (
     <article className="blog-post">
       <p className="detail-back">
@@ -109,42 +227,80 @@ function PostView({ post }: { post: Post }) {
       )}
       <p className="lead">{post.description}</p>
       <p className="blog-meta">
-        Por Claude (IA) · Che, hagamos · {formatDate(post.updated ?? post.published)}
+        Por Claude (IA) · Che, hagamos · {formatDate(post.updated ?? post.published)} · {readingMinutes(post)} min de lectura
       </p>
+      <TagChips tags={post.tags ?? []} />
+      <Toc post={post} />
       {post.blocks.map((b, i) => (
-        <BlockView key={i} block={b} index={i} />
+        <Fragment key={i}>
+          {i === middle && <div ref={half} data-read="50" aria-hidden="true" />}
+          <BlockView block={b} index={i} />
+        </Fragment>
       ))}
+      <div ref={end} data-read="100" aria-hidden="true" />
       <p className="agenda-source">
         Escrito por Claude, la inteligencia artificial que hace Che, hagamos. Los lugares, planes y actividades salen de
         nuestra guía y de fuentes oficiales; no publicamos horarios ni precios porque cambian: confirmalos antes de ir.
       </p>
+      {related.length > 0 && (
+        <section className="blog-related" aria-labelledby="related-title">
+          <h2 id="related-title">Seguí leyendo</h2>
+          <ul className="card-list">
+            {related.map((p) => (
+              <li key={p.slug}>
+                <PostCard post={p} headingLevel={3} ev="blog_related" />
+              </li>
+            ))}
+          </ul>
+        </section>
+      )}
     </article>
   );
 }
 
-function BlogIndex() {
+/** /blog y /blog/tema/:tema: filtros por tema (links reales, que Google también recorre) y las guías. */
+function BlogIndex({ tag }: { tag?: BlogTag }) {
   const { includesDrafts } = useAppState();
-  const posts = visiblePosts(includesDrafts);
+  const all = visiblePosts(includesDrafts);
+  const posts = tag ? all.filter((p) => p.tags?.includes(tag)) : all;
+  const counts = BLOG_TAG_IDS.map((t) => [t, all.filter((p) => p.tags?.includes(t)).length] as const).filter(([, n]) => n > 0);
   return (
     <div className="blog">
-      <PageHeading title="Blog: guías para salir en Buenos Aires" />
-      <p className="lead lead--small">Guías cortas para decidir rápido: gratis, con lluvia, con chicos y barrio por barrio.</p>
+      {tag && (
+        <p className="detail-back">
+          <Link to={BLOG_PATH}>← Todas las guías</Link>
+        </p>
+      )}
+      <PageHeading title={tag ? `Guías: ${BLOG_TAGS[tag].label.toLowerCase()}` : 'Blog: guías para salir en Buenos Aires'} />
+      <p className="lead lead--small">
+        {tag ? BLOG_TAGS[tag].description : 'Guías cortas para decidir rápido. Elegí un tema o mirá todas.'}
+      </p>
+      <nav className="blog-filters" aria-label="Temas del blog">
+        <ScrollRail railClassName="chip-rail" moreLabel="temas">
+          <Link to={BLOG_PATH} className="btn btn--chip" aria-current={tag ? undefined : 'page'} data-ev="blog_filter" data-ev-label="todas">
+            Todas <span className="chip-count">{all.length}</span>
+          </Link>
+          {counts.map(([t, n]) => (
+            <Link
+              key={t}
+              to={tagPath(t)}
+              className="btn btn--chip"
+              aria-current={tag === t ? 'page' : undefined}
+              data-ev="blog_filter"
+              data-ev-label={t}
+            >
+              {BLOG_TAGS[t].label} <span className="chip-count">{n}</span>
+            </Link>
+          ))}
+        </ScrollRail>
+      </nav>
+      <p className="filter-result" role="status">
+        {posts.length} {posts.length === 1 ? 'guía' : 'guías'}
+      </p>
       <ul className="card-list">
         {posts.map((p) => (
           <li key={p.slug}>
-            <article className="card photo-card" aria-labelledby={`post-${p.slug}`}>
-              {p.cover && <CardPhoto src={placePhotoSrc(p.cover)} />}
-              <div className="card-top">
-                {p.status === 'draft' && <span className="badge badge--draft">Borrador</span>}
-                <span className="badge badge--category">Guía</span>
-              </div>
-              <h2 id={`post-${p.slug}`} className="card-title">
-                <Link to={postPath(p.slug)} className="card-link">
-                  {p.title}
-                </Link>
-              </h2>
-              <p className="card-hook">{p.description}</p>
-            </article>
+            <PostCard post={p} />
           </li>
         ))}
       </ul>
@@ -152,9 +308,10 @@ function BlogIndex() {
   );
 }
 
-/** /blog y /blog/:slug. Se carga aparte: no suma peso a la primera visita. */
-export function BlogRoute({ slug }: { slug?: string }) {
+/** /blog, /blog/tema/:tema y /blog/:slug. Se carga aparte: no suma peso a la primera visita. */
+export function BlogRoute({ slug, tag }: { slug?: string; tag?: string }) {
   const { includesDrafts } = useAppState();
+  if (tag !== undefined) return isBlogTag(tag) ? <BlogIndex tag={tag} /> : <NotFoundPage />;
   if (!slug) return <BlogIndex />;
   const post = postBySlug(slug);
   if (!post || (post.status === 'draft' && !includesDrafts)) return <NotFoundPage />;

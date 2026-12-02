@@ -82,6 +82,11 @@ export type EventName =
   | 'directions_click' // tocó Cómo llegar (clave)
   | 'agenda_filter' // usó un filtro de la agenda
   | 'blog_cta' // desde un artículo, fue a otra parte del sitio
+  | 'blog_read_50' // leyó la mitad de una guía (item_id = guía, label = temas)
+  | 'blog_read_100' // llegó al final de una guía
+  | 'blog_filter' // eligió un tema del blog (label = tema)
+  | 'toc_click' // usó el índice de una guía
+  | 'blog_related' // fue a otra guía desde “Seguí leyendo”
   | 'install_app' // instaló la app
   | 'contact_click'; // tocó un link de contacto
 

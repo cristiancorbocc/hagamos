@@ -9,6 +9,7 @@ const post: Post = {
   status: 'published',
   query: 'qué hacer en verano en buenos aires',
   cover: 'rosedal',
+  tags: ['temporada', 'gratis'],
   blocks: [
     { type: 'p', text: 'Quedarse en Buenos Aires en verano tiene lo suyo: la ciudad se vacía un poco, hay más actividades al aire libre y las noches son largas. La regla es simple: a la mañana temprano y al atardecer, afuera; al mediodía, bajo techo. Con eso en mente, acá van planes para el calor, solos, en pareja, con amigos o con chicos.' },
     { type: 'h2', text: 'Verde y sombra para las primeras horas' },

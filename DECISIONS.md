@@ -388,3 +388,16 @@ Verificación: lint, typecheck, 310/310 tests, build con 20 páginas pre-renderi
   (no suma el blog a la primera visita).
 - Para hacer lugar, “De visita” y “Cómo funciona” se cargan aparte (casi nunca son la primera página). JS inicial:
   146,3/150 kB (antes 149,4).
+
+## Iteración 29 (01/12/2026): blog por temas y medición por contenido
+
+- **Datos reales mirados** (Analytics, conector propio): hasta ayer, 1 usuario (QA). Hoy, en tiempo real, 6 personas nuevas
+  y 4 de 6 pidieron planes: la función principal se usa. Todavía no alcanza para decidir con datos; se prioriza medir bien.
+- **Temas del blog**: 8 temas cerrados (Gratis, En pareja, Con amigos, Con chicos, Si estás de visita, Barrio por barrio,
+  Fechas y temporada, Bajo techo), de 1 a 3 por guía (obligatorio, con test).
+- **UX del blog**: filtros por tema con cantidad (links reales a /blog/tema/<tema>, una página por tema pre-renderizada con
+  CollectionPage para buscadores), índice “En esta guía” con saltos a cada subtítulo, temas en cada guía, minutos de
+  lectura y “Seguí leyendo” con las guías que comparten más temas (más links internos = mejor SEO y más páginas por visita).
+- **Eventos por contenido** (costo cero, sin dimensiones personalizadas): blog_read_50, blog_read_100, toc_click,
+  blog_related, blog_filter. El reporte diario los cruza con los temas del repo (blogPosts, blogTags, topicPages).
+- **Falta para que la rutina vea los datos**: los secretos GA_PROPERTY_ID y GA_SA_KEY en GitHub (docs/ANALYTICS_CONECTOR.md).

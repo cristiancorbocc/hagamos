@@ -8,7 +8,7 @@
 // Sin secretos, avisa y sale sin error (el workflow no publica nada).
 // Sin dependencias: firma el token con node:crypto.
 import { createSign } from 'node:crypto';
-import { mkdirSync, writeFileSync } from 'node:fs';
+import { mkdirSync, readFileSync, readdirSync, writeFileSync } from 'node:fs';
 
 const PROPERTY = process.env.GA_PROPERTY_ID?.trim();
 const KEY_JSON = process.env.GA_SA_KEY?.trim();
@@ -70,7 +70,8 @@ const range = (days) => [{ startDate: `${days}daysAgo`, endDate: 'yesterday' }];
 const top = (n, metric) => ({ limit: n, orderBys: [{ metric: { metricName: metric }, desc: true }] });
 
 const token = await accessToken();
-const [totals7, totals28, daily, pages, landings, events, devices, channels, noResults] = await Promise.all([
+const BLOG_EVENTS = ['page_view', 'blog_read_50', 'blog_read_100', 'toc_click', 'blog_related', 'blog_cta', 'directions_click', 'share'];
+const [totals7, totals28, daily, pages, landings, events, devices, channels, noResults, blogEvents] = await Promise.all([
   report(token, { dateRanges: range(7), metrics: ['activeUsers', 'sessions', 'screenPageViews', 'engagementRate', 'averageSessionDuration'].map((name) => ({ name })) }),
   report(token, { dateRanges: range(28), metrics: ['activeUsers', 'sessions', 'screenPageViews', 'engagementRate', 'averageSessionDuration'].map((name) => ({ name })) }),
   report(token, { dateRanges: range(28), dimensions: [{ name: 'date' }], metrics: [{ name: 'activeUsers' }, { name: 'screenPageViews' }], orderBys: [{ dimension: { dimensionName: 'date' } }] }),
@@ -87,11 +88,64 @@ const [totals7, totals28, daily, pages, landings, events, devices, channels, noR
     dimensionFilter: { filter: { fieldName: 'eventName', stringFilter: { value: 'no_results' } } },
     ...top(20, 'eventCount'),
   }),
+  // Blog: eventos por página (sin dimensiones personalizadas: la página dice qué guía es).
+  report(token, {
+    dateRanges: range(28),
+    dimensions: [{ name: 'pagePath' }, { name: 'eventName' }],
+    metrics: [{ name: 'eventCount' }, { name: 'totalUsers' }],
+    dimensionFilter: {
+      andGroup: {
+        expressions: [
+          { filter: { fieldName: 'pagePath', stringFilter: { matchType: 'BEGINS_WITH', value: '/blog' } } },
+          { filter: { fieldName: 'eventName', inListFilter: { values: BLOG_EVENTS } } },
+        ],
+      },
+    },
+    limit: 1000,
+  }),
 ]);
+
+// Qué contenido gusta: por guía y por tema. Los temas salen del propio repo (src/blog/articulos), no de GA.
+const postTags = Object.fromEntries(
+  readdirSync('src/blog/articulos')
+    .filter((n) => n.endsWith('.ts'))
+    .map((n) => {
+      const src = readFileSync(`src/blog/articulos/${n}`, 'utf8');
+      const slug = /slug: '([^']+)'/.exec(src)?.[1];
+      const tags = [...(/tags: \[([^\]]*)\]/.exec(src)?.[1] ?? '').matchAll(/'([a-z-]+)'/g)].map((m) => m[1]);
+      return [slug, tags];
+    }),
+);
+const byPost = {};
+for (const r of blogEvents) {
+  const slug = /^\/blog\/([a-z0-9-]+)\/?$/.exec(r.pagePath)?.[1];
+  if (!slug || slug === 'tema' || !postTags[slug]) continue;
+  const row = (byPost[slug] ??= { slug, tags: postTags[slug], views: 0, users: 0 });
+  if (r.eventName === 'page_view') {
+    row.views += r.eventCount;
+    row.users += r.totalUsers;
+  } else row[r.eventName] = (row[r.eventName] ?? 0) + r.eventCount;
+}
+const rate = (n, d) => (d > 0 ? Math.round((n / d) * 100) : null);
+const blogPosts = Object.values(byPost)
+  .map((r) => ({ ...r, readHalfPct: rate(r.blog_read_50 ?? 0, r.views), readEndPct: rate(r.blog_read_100 ?? 0, r.views) }))
+  .sort((a, b) => b.views - a.views);
+const byTag = {};
+for (const r of blogPosts)
+  for (const t of r.tags) {
+    const row = (byTag[t] ??= { tag: t, posts: 0, views: 0, readEnd: 0 });
+    row.posts += 1;
+    row.views += r.views;
+    row.readEnd += r.blog_read_100 ?? 0;
+  }
+const blogTags = Object.values(byTag)
+  .map((r) => ({ ...r, viewsPerPost: Math.round((r.views / r.posts) * 10) / 10, readEndPct: rate(r.readEnd, r.views) }))
+  .sort((a, b) => b.viewsPerPost - a.viewsPerPost);
+const topicPages = blogEvents.filter((r) => r.eventName === 'page_view' && r.pagePath.startsWith('/blog/tema/')).map((r) => ({ path: r.pagePath, views: r.eventCount }));
 
 const out = {
   generatedAt: new Date().toISOString(),
-  note: 'Datos agregados de GA4 (solo visitas que aceptaron la medición). Rangos: hasta ayer.',
+  note: 'Datos agregados de GA4. Rangos: hasta ayer. Sin cookies en la UE (modo de consentimiento).',
   last7: totals7[0] ?? null,
   last28: totals28[0] ?? null,
   daily,
@@ -101,6 +155,10 @@ const out = {
   devices,
   channels,
   noResults,
+  // Contenido: guías (vistas, % que llega a la mitad y al final, clics) y temas (vistas por guía, % que termina).
+  blogPosts,
+  blogTags,
+  topicPages,
 };
 mkdirSync('content/analytics/history', { recursive: true });
 const json = `${JSON.stringify(out, null, 2)}\n`;

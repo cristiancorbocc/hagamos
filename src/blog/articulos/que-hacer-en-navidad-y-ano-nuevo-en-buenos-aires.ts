@@ -9,6 +9,7 @@ const post: Post = {
   status: 'published',
   query: 'qué hacer en navidad y año nuevo en buenos aires',
   cover: 'plaza-de-mayo',
+  tags: ['temporada'],
   blocks: [
     { type: 'p', text: 'En Navidad y Año Nuevo, lo que mejor funciona en Buenos Aires son los planes al aire libre y sin reserva: caminar junto al agua, pasar la tarde en un parque o recorrer un barrio con la ciudad más tranquila. Como en estas fechas cambian horarios y muchos lugares cierran o abren distinto, la regla de oro es confirmar en el sitio oficial antes de salir.' },
     { type: 'h2', text: 'Paseos al aire libre para las fiestas' },

@@ -9,6 +9,7 @@ const post: Post = {
   status: 'published',
   query: 'barrios de buenos aires para turistas',
   cover: 'caminito',
+  tags: ['visita', 'barrios'],
   blocks: [
     { type: 'p', text: 'Buenos Aires se entiende por barrios. Cada uno tiene su personalidad, y elegir bien dónde pasar la tarde cambia el viaje. Esta guía resume cada zona con los lugares que no te podés perder.' },
     { type: 'h2', text: 'Centro: la historia y los grandes edificios' },

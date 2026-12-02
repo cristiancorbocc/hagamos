@@ -4,7 +4,9 @@ import { ALL_MISSIONS } from '../content/catalog';
 import { renderPage } from '../entry-server';
 import { makeMission } from '../test/fixtures';
 import type { AgendaEvent } from '../events/importer';
-import { POSTS, postPath } from '../blog/posts';
+import { BLOG_TAG_IDS, POSTS, postPath } from '../blog/posts';
+
+const TAGS_USED = BLOG_TAG_IDS.filter((t) => POSTS.some((p) => p.status === 'published' && p.tags?.includes(t)));
 import { FAQ } from './faq';
 import {
   eventLd,
@@ -70,6 +72,7 @@ describe('páginas y metadatos', () => {
       ['/lugares', 'lugares.html'],
       ['/blog', 'blog.html'],
       ...POSTS.filter((p) => p.status === 'published').map((p) => [postPath(p.slug), `blog/${p.slug}.html`]),
+      ...TAGS_USED.map((t) => [`/blog/tema/${t}`, `blog/tema/${t}.html`]),
       ['/idea/idea-x', 'idea/idea-x.html'],
       ['/guardadas', 'guardadas.html'],
       ['/redes', 'redes.html'],
@@ -125,7 +128,7 @@ describe('archivos para buscadores', () => {
   it('sitemap con todas las páginas listadas', () => {
     const xml = sitemapXml(seoPages([mission]), '2026-11-10');
     expect(xml).toContain(`<loc>${SITE_URL}/idea/idea-x</loc>`);
-    expect(xml.match(/<url>/g)).toHaveLength(7 + POSTS.filter((p) => p.status === 'published').length);
+    expect(xml.match(/<url>/g)).toHaveLength(7 + POSTS.filter((p) => p.status === 'published').length + TAGS_USED.length);
   });
 
   it('llms.txt enumera las ideas con enlace', () => {

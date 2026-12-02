@@ -9,6 +9,7 @@ const post: Post = {
   status: 'published',
   query: 'qué hacer gratis en buenos aires',
   cover: 'reserva-costanera-sur',
+  tags: ['gratis'],
   blocks: [
     { type: 'p', text: 'Buenos Aires tiene muchísimo para hacer sin pagar entrada: parques enormes, paseos con historia, ferias a cielo abierto y una agenda cultural pública que cambia todas las semanas. Esta guía junta lo mejor, ordenado para que elijas rápido.' },
     { type: 'h2', text: 'Espacios públicos que valen la pena' },

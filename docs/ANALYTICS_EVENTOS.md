@@ -26,3 +26,19 @@ Código: src/analytics/analytics.ts (`trackEvent` y los atributos `data-ev` en l
    (Los eventos aparecen en GA unas horas después de que alguien los dispara por primera vez.)
 2. **Dimensiones personalizadas** (para ver qué plan o qué lugar funciona): Admin → Definiciones personalizadas →
    Crear dimensión personalizada, alcance "Evento", con estos parámetros: `item_id`, `content_type`, `label`, `audience`, `when`, `where`.
+
+## Contenido del blog (desde el 01/12/2026)
+
+| Evento | Cuándo | Para qué |
+|---|---|---|
+| `blog_read_50` | llegó a la mitad de una guía | qué guías se leen de verdad (no solo se abren) |
+| `blog_read_100` | llegó al final de una guía | ídem, lectura completa |
+| `toc_click` | usó el índice “En esta guía” | si el índice sirve |
+| `blog_related` | fue a otra guía desde “Seguí leyendo” | si el blog retiene |
+| `blog_filter` | eligió un tema del blog | qué temas interesan (también se ve por las visitas a /blog/tema/<tema>) |
+
+Costo cero: no hacen falta dimensiones personalizadas. La página (pagePath) dice qué guía es y los temas de cada guía
+están en el repo. El reporte diario (`content/analytics/latest.json`) trae ya cruzado:
+- `blogPosts`: por guía, vistas, usuarios, `readHalfPct` y `readEndPct` (% de vistas que llegan a la mitad y al final) y clics.
+- `blogTags`: por tema, guías, vistas por guía y % que termina.
+- `topicPages`: visitas a cada página de tema.

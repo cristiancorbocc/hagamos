@@ -3116,3 +3116,79 @@ h3,
 .home-guides {
   margin-top: var(--s6);
 }
+
+/* ---------- Blog: temas, índice y relacionadas ---------- */
+
+.blog-filters {
+  margin: var(--s4) 0 var(--s2);
+}
+
+.chip-count {
+  margin-left: var(--s1);
+  font-size: 0.8125rem;
+  color: var(--ink-muted);
+}
+
+[aria-current='page'] > .chip-count {
+  color: inherit;
+}
+
+.tag-list {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--s2);
+  margin: var(--s3) 0;
+  padding: 0;
+  list-style: none;
+}
+
+.tag-chip {
+  display: inline-flex;
+  align-items: center;
+  min-height: 32px;
+  padding: 0 var(--s3);
+  border-radius: 999px;
+  background: var(--brand-tint);
+  color: var(--accent);
+  font-size: 0.875rem;
+  font-weight: 600;
+  text-decoration: none;
+}
+
+.tag-chip:hover {
+  text-decoration: underline;
+}
+
+.blog-toc {
+  margin: var(--s4) 0 var(--s5);
+  padding: var(--s4) var(--s5);
+  border-radius: var(--r-card);
+  background: var(--surface);
+  border: 1px solid var(--border);
+}
+
+.blog-post > .blog-toc .blog-toc-title {
+  margin: 0 0 var(--s2);
+  font-size: 1rem;
+}
+
+.blog-toc ol {
+  margin: 0;
+  padding-left: 1.25rem;
+  display: grid;
+  gap: var(--s1);
+}
+
+.blog-toc a {
+  display: inline-block;
+  min-height: 28px;
+}
+
+/* Al saltar desde el índice, el subtítulo no queda tapado por el encabezado. */
+.blog-post h2 {
+  scroll-margin-top: 5rem;
+}
+
+.blog-related {
+  margin-top: var(--s7, 3rem);
+}

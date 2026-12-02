@@ -9,6 +9,7 @@ const post: Post = {
   status: 'published',
   query: 'qué hacer en pareja en buenos aires',
   cover: 'puerto-madero',
+  tags: ['pareja'],
   blocks: [
     { type: 'p', text: 'En pareja, Buenos Aires rinde mucho: hay paseos junto al agua, museos para recorrer sin apuro, cafés con historia y una agenda cultural que cambia todas las semanas. La clave es elegir algo distinto a lo de siempre y dejar el celular un rato. Acá van ideas para todos los presupuestos, de día y de noche, afuera o en casa.' },
     { type: 'h2', text: 'Paseos lindos para caminar de la mano' },

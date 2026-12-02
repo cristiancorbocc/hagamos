@@ -17,7 +17,7 @@ import { filterEvents } from '../events/agenda';
 import { zoneOf } from '../events/zones';
 import { VISIT_FAQ, VISIT_PATH } from '../visit/visit';
 import { PLACES, PLACES_PATH, placeMapUrl } from '../places/places';
-import { BLOG_PATH, POSTS, postPath, postText, type Post } from '../blog/posts';
+import { BLOG_PATH, BLOG_TAGS, BLOG_TAG_IDS, POSTS, postPath, postText, tagPath, type Post } from '../blog/posts';
 import { FAQ } from './faq';
 
 export type JsonLd = Record<string, unknown>;
@@ -242,6 +242,36 @@ function blogPages(): PageMeta[] {
         ],
         listed: true,
       };
+    }),
+    // Una página por tema con guías: /blog/tema/<tema> (índice temático para buscadores y para la gente).
+    ...BLOG_TAG_IDS.flatMap<PageMeta>((t) => {
+      const list = published.filter((p) => p.tags?.includes(t));
+      if (list.length === 0) return [];
+      const label = BLOG_TAGS[t].label;
+      return [
+        {
+          path: tagPath(t),
+          file: `blog/tema/${t}.html`,
+          title: `Guías: ${label.toLowerCase()} en Buenos Aires · ${SITE_NAME}`,
+          description: clip(`${BLOG_TAGS[t].description} ${list.length} ${list.length === 1 ? 'guía' : 'guías'} con lugares, planes y la agenda de la ciudad.`),
+          type: 'website' as const,
+          jsonLd: [
+            {
+              '@context': 'https://schema.org',
+              '@type': 'CollectionPage',
+              name: `Guías: ${label}`,
+              url: absoluteUrl(tagPath(t)),
+              inLanguage: 'es-AR',
+              mainEntity: {
+                '@type': 'ItemList',
+                itemListElement: list.map((p, i) => ({ '@type': 'ListItem', position: i + 1, url: absoluteUrl(postPath(p.slug)), name: p.title })),
+              },
+            },
+            crumbsLd([['Blog', BLOG_PATH], [label, tagPath(t)]]),
+          ],
+          listed: true,
+        },
+      ];
     }),
   ];
 }

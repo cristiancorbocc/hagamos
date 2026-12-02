@@ -41,7 +41,7 @@ describe('blog: contenido', () => {
     }
     renderAt('/blog/que-hacer-con-chicos-en-buenos-aires');
     // Cuatro listas de planes por edad + una de lugares: ninguna vacía.
-    const lists = document.querySelectorAll('.blog-post .card-list');
+    const lists = document.querySelectorAll('.blog-post > .card-list');
     expect(lists.length).toBe(5);
     for (const l of lists) expect(l.children.length).toBeGreaterThan(0);
   });
@@ -87,5 +87,42 @@ describe('blog: páginas', () => {
       expect(page.description.length).toBeLessThanOrEqual(160);
     }
     expect(llmsTxt([])).toContain('/blog/que-hacer-en-buenos-aires-con-lluvia');
+  });
+});
+
+describe('blog: temas, índice y relacionadas', () => {
+  it('cada guía tiene de 1 a 3 temas válidos y cada tema usado tiene su página', async () => {
+    const { BLOG_TAGS, tagPath } = await import('./posts');
+    for (const p of POSTS) {
+      expect(p.tags?.length, p.slug).toBeGreaterThanOrEqual(1);
+      expect(p.tags!.length, p.slug).toBeLessThanOrEqual(3);
+      for (const t of p.tags!) expect(BLOG_TAGS[t], `${p.slug}: ${t}`).toBeDefined();
+    }
+    expect(matchRoute(tagPath('gratis'))).toEqual({ name: 'blog', tag: 'gratis' });
+  });
+
+  it('el índice filtra por tema con links reales y cuenta las guías', () => {
+    renderAt('/blog/tema/gratis');
+    expect(screen.getByRole('heading', { level: 1 })).toHaveTextContent('Guías: gratis');
+    const nav = screen.getByRole('navigation', { name: 'Temas del blog' });
+    expect(within(nav).getByRole('link', { name: /Gratis/ })).toHaveAttribute('aria-current', 'page');
+    const n = POSTS.filter((p) => p.status === 'published' && p.tags?.includes('gratis')).length;
+    expect(document.querySelector(".blog .filter-result")).toHaveTextContent(`${n} guías`);
+  });
+
+  it('un tema que no existe es una página no encontrada', () => {
+    renderAt('/blog/tema/no-existe');
+    expect(screen.getByRole('heading', { level: 1 })).toHaveTextContent(/no existe/i);
+  });
+
+  it('una guía muestra sus temas, el índice con saltos que existen y “Seguí leyendo”', () => {
+    renderAt('/blog/que-hacer-gratis-en-buenos-aires');
+    const toc = screen.getByRole('navigation', { name: 'En esta guía' });
+    for (const a of within(toc).getAllByRole('link')) {
+      const id = a.getAttribute('href')!.slice(1);
+      expect(document.getElementById(id), id).not.toBeNull();
+    }
+    expect(screen.getByRole('list', { name: 'Temas de esta guía' })).toBeInTheDocument();
+    expect(screen.getByRole('heading', { name: 'Seguí leyendo' })).toBeInTheDocument();
   });
 });
