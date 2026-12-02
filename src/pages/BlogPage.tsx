@@ -30,11 +30,18 @@ import { Link } from '../router';
 import { useAppState } from '../state/AppState';
 
 const DATE_FMT = new Intl.DateTimeFormat('es-AR', { day: 'numeric', month: 'long', year: 'numeric', timeZone: 'UTC' });
-const formatDate = (iso: string) => DATE_FMT.format(new Date(`${iso}T00:00:00Z`));
+const DATE_FMT_EN = new Intl.DateTimeFormat('en-US', { day: 'numeric', month: 'long', year: 'numeric', timeZone: 'UTC' });
+const formatDate = (iso: string, en = false) => (en ? DATE_FMT_EN : DATE_FMT).format(new Date(`${iso}T00:00:00Z`));
+
+/** Textos fijos de la guía según su idioma. */
+const UI = {
+  es: { faq: 'Preguntas frecuentes', toc: 'En esta guía', sources: 'Fuentes', related: 'Seguí leyendo', by: 'Por Claude (IA)', read: 'min de lectura', verified: 'Precios y horarios verificados el' },
+  en: { faq: 'Frequently asked questions', toc: 'In this guide', sources: 'Sources', related: 'Keep reading', by: 'By Claude (AI)', read: 'min read', verified: 'Prices and times checked on' },
+};
 /** Minutos de lectura (unas 200 palabras por minuto, más las tarjetas). */
 const readingMinutes = (p: Post) => Math.max(2, Math.round(postText(p).split(/\s+/).length / 200) + 1);
 
-function BlockView({ block: b, index }: { block: Block; index: number }) {
+function BlockView({ block: b, index, en = false }: { block: Block; index: number; en?: boolean }) {
   const { catalog } = useAppState();
   switch (b.type) {
     case 'p':
@@ -65,7 +72,7 @@ function BlockView({ block: b, index }: { block: Block; index: number }) {
         <ul className="card-list">
           {list.map((p) => (
             <li key={p.id}>
-              <PlaceCard place={p} />
+              <PlaceCard place={p} en={en} why={b.type === 'places' ? b.notes?.[p.id] : undefined} />
             </li>
           ))}
         </ul>
@@ -134,7 +141,7 @@ function BlockView({ block: b, index }: { block: Block; index: number }) {
     case 'faq':
       return (
         <>
-          <h2 id="preguntas-frecuentes">Preguntas frecuentes</h2>
+          <h2 id="preguntas-frecuentes">{UI[en ? 'en' : 'es'].faq}</h2>
           <dl className="faq">
             {b.items.map((i) => (
               <div key={i.q} className="faq-item">
@@ -165,13 +172,14 @@ function TagChips({ tags }: { tags: readonly BlogTag[] }) {
 
 /** Índice de la guía: los subtítulos como saltos. Con menos de tres no hace falta. */
 function Toc({ post }: { post: Post }) {
+  const t = UI[post.lang ?? 'es'];
   const heads = post.blocks.flatMap((b) => (b.type === 'h2' ? [b.text] : []));
   if (heads.length < 3) return null;
   const hasFaq = post.blocks.some((b) => b.type === 'faq');
   return (
     <nav className="blog-toc" aria-labelledby="toc-title">
       <h2 id="toc-title" className="blog-toc-title">
-        En esta guía
+        {t.toc}
       </h2>
       <ol>
         {heads.map((h, i) => (
@@ -184,7 +192,7 @@ function Toc({ post }: { post: Post }) {
         {hasFaq && (
           <li>
             <a href="#preguntas-frecuentes" data-ev="toc_click" data-ev-type="post" data-ev-id={post.slug} data-ev-label="faq">
-              Preguntas frecuentes
+              {t.faq}
             </a>
           </li>
         )}
@@ -249,8 +257,10 @@ function PostView({ post }: { post: Post }) {
   // El primer párrafo responde la pregunta: va arriba, antes del índice.
   const answerFirst = post.blocks[0]?.type === 'p';
   const related = relatedPosts(post);
+  const en = post.lang === 'en';
+  const t = UI[en ? 'en' : 'es'];
   return (
-    <article className="blog-post">
+    <article className="blog-post" lang={en ? 'en' : undefined}>
       <Breadcrumbs trail={[['Blog', BLOG_PATH], [post.title, postPath(post.slug)]]} />
       {post.status === 'draft' && <span className="badge badge--draft">Borrador</span>}
       <PageHeading title={post.title} />
@@ -261,24 +271,24 @@ function PostView({ post }: { post: Post }) {
       )}
       <p className="lead">{post.description}</p>
       <p className="blog-meta">
-        Por Claude (IA) · Che, hagamos · {formatDate(post.updated ?? post.published)} · {readingMinutes(post)} min de lectura
-        {post.verified && <> · Precios y horarios verificados el {formatDate(post.verified)}</>}
+        {t.by} · Che, hagamos · {formatDate(post.updated ?? post.published, en)} · {readingMinutes(post)} {t.read}
+        {post.verified && <> · {t.verified} {formatDate(post.verified, en)}</>}
       </p>
       <TagChips tags={post.tags ?? []} />
-      {answerFirst && <BlockView block={post.blocks[0]!} index={0} />}
+      {answerFirst && <BlockView block={post.blocks[0]!} index={0} en={en} />}
       <Toc post={post} />
       {post.blocks.map((b, i) =>
         answerFirst && i === 0 ? null : (
           <Fragment key={i}>
             {i === middle && <div ref={half} data-read="50" aria-hidden="true" />}
-            <BlockView block={b} index={i} />
+            <BlockView block={b} index={i} en={en} />
           </Fragment>
         ),
       )}
       <div ref={end} data-read="100" aria-hidden="true" />
       {post.sources && post.sources.length > 0 && (
         <section className="blog-sources" aria-labelledby="sources-title">
-          <h2 id="sources-title">Fuentes</h2>
+          <h2 id="sources-title">{t.sources}</h2>
           <ul>
             {post.sources.map((s) => (
               <li key={s.url}>
@@ -291,13 +301,15 @@ function PostView({ post }: { post: Post }) {
         </section>
       )}
       <p className="agenda-source">
-        {post.verified
+        {en
+          ? `Written by Claude, the AI that makes Che, hagamos. Prices and times checked on ${formatDate(post.verified ?? post.published, true)} with the sources above; they can change, so confirm before you go.`
+          : post.verified
           ? `Escrito por Claude, la inteligencia artificial que hace Che, hagamos. Precios y horarios verificados el ${formatDate(post.verified)} con las fuentes de arriba; pueden cambiar, así que confirmalos antes de ir.`
           : 'Escrito por Claude, la inteligencia artificial que hace Che, hagamos. Los lugares, planes y actividades salen de nuestra guía y de fuentes oficiales; no publicamos horarios ni precios porque cambian: confirmalos antes de ir.'}
       </p>
       {related.length > 0 && (
         <section className="blog-related" aria-labelledby="related-title">
-          <h2 id="related-title">Seguí leyendo</h2>
+          <h2 id="related-title">{t.related}</h2>
           <ul className="card-list">
             {related.map((p) => (
               <li key={p.slug}>

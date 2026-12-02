@@ -121,4 +121,17 @@ describe('historias y textos de TikTok', () => {
     expect(html).toContain('a &lt;b&gt; &amp; c');
     expect(html).toContain('jueves 3/12');
   });
+  it('la página trae el link del sticker de la historia de Instagram, con UTM para medir', async () => {
+    // @ts-expect-error módulo JS de scripts sin tipos
+    const { captionsHtml, storyLink } = await import('../../scripts/social/captions.mjs');
+    expect(storyLink('https://www.chehagamos.com/agenda/este-finde')).toBe(
+      'https://www.chehagamos.com/agenda/este-finde?utm_source=instagram&utm_medium=social&utm_campaign=historia',
+    );
+    const html = captionsHtml([
+      { stem: '2026-12-03', post: { date: '2026-12-03', publishAt: '12:30', link: 'https://www.chehagamos.com/blog/x', slides: [{ title: 'X' }], instagram: { format: 'carousel' } } },
+    ]);
+    expect(html).toContain('sticker de la historia');
+    expect(html).toContain('utm_campaign=historia');
+    expect(html).not.toContain('Copiar texto de TikTok');
+  });
 });

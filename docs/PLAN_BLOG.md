@@ -65,7 +65,13 @@ Reglas de cada artículo (las controla quality.test.ts):
   barrios, temporada, bajo-techo). Ordenan el blog, arman /blog/tema/<tema> y permiten medir qué contenido gusta.
 - Al menos 350 palabras de texto propio, 3 subtítulos, un bloque con lugares o planes reales del sitio, un botón a otra parte del sitio y 2 a 5 preguntas frecuentes.
 - Arranca con un párrafo que responde la pregunta en 2 o 3 frases. Eso es lo que citan los asistentes de IA (AEO/GEO).
-- Nada de horarios ni precios; nada que no se pueda sostener. Solo lugares que existen en src/places/places.ts.
+- Precios y horarios concretos solo con `verified` (fecha AAAA-MM-DD) y `sources` (nombre + URL de cada fuente, que se
+  muestran al final): vencen a los 60 días (blog.test). Sin eso, nada de horarios ni precios. Nada que no se pueda
+  sostener. Solo lugares que existen en src/places/places.ts.
+- Portada: un banco `blog-<slug>` en `scripts/photo-pool.json` → `node scripts/photo-pool.mjs` (mirar la foto: que
+  corresponda al tema, sin repetir). Después `node scripts/og-posts.mjs`: arma la imagen para compartir de 1200×630
+  (WhatsApp, redes, Google Discover); el test falla si falta.
+- Cada guía sale sola también en Markdown (`/blog/<slug>.md`) y en `/llms-full.txt` para los asistentes de IA.
 - Título de hasta 80 caracteres y descripción de hasta 160, sin repetir los de otro artículo.
 - Se publica directo (`status: 'published'`) si pasa los controles (ver "Aprobación").
 

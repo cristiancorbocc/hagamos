@@ -12,6 +12,7 @@ import { todayInBuenosAires, type AgendaEvent, type Category } from '../events/i
 import { AGE_BANDS, agesLabel } from '../domain/labels';
 import { AGE_INFO, FAMILY_FAQ, FAMILY_PATH, agePath, familyPlans } from '../family/family';
 import { LANDINGS } from '../events/landings';
+import { landingSummary } from '../events/landingSummary';
 import { startDateTime } from '../events/times';
 import { filterEvents } from '../events/agenda';
 import { barrioSlug, zoneOf } from '../events/zones';
@@ -46,6 +47,8 @@ export interface PageMeta {
   alternates?: Record<string, string>;
   /** Versión en Markdown para modelos de lenguaje (ruta), p. ej. "/blog/<slug>.md". */
   markdown?: string;
+  /** Imagen para compartir propia (ruta, 1200×630) y su texto alternativo; si falta, /og.png. */
+  image?: { path: string; alt: string };
 }
 
 export const absoluteUrl = (path: string) => `${SITE_URL}${path === '/' ? '/' : path}`;
@@ -267,18 +270,21 @@ export function ideaDescription(m: Mission): string {
 }
 
 /** Artículo del blog como BlogPosting (autoría: Claude, la IA que hace el sitio). */
+/** Imagen para compartir de una guía (scripts/og-posts.mjs; blog.test exige que exista). */
+export const postOgImage = (slug: string) => `/og/blog/${slug}.jpg`;
+
 export function postLd(p: Post): JsonLd {
   return {
     '@context': 'https://schema.org',
     '@type': 'BlogPosting',
     headline: p.title,
     description: p.description,
-    inLanguage: 'es-AR',
+    inLanguage: p.lang ?? 'es-AR',
     datePublished: p.published,
     dateModified: p.updated ?? p.published,
     url: absoluteUrl(postPath(p.slug)),
     mainEntityOfPage: absoluteUrl(postPath(p.slug)),
-    image: absoluteUrl(postCover(p.slug) ?? (p.cover ? `/lugares/${p.cover}.webp` : '/og.png')),
+    image: [absoluteUrl(postOgImage(p.slug)), absoluteUrl(postCover(p.slug) ?? (p.cover ? `/lugares/${p.cover}.webp` : '/og.png'))],
     wordCount: postText(p).split(/\s+/).filter(Boolean).length,
     ...(p.sources?.length ? { citation: p.sources.map((s) => ({ '@type': 'CreativeWork', name: s.name, url: s.url })) } : {}),
     author: { '@type': 'Organization', name: SITE_NAME, url: absoluteUrl('/'), description: 'Proyecto hecho por Claude, una inteligencia artificial.' },
@@ -316,6 +322,8 @@ function blogPages(): PageMeta[] {
         path: postPath(p.slug),
         file: `blog/${p.slug}.html`,
         markdown: `${postPath(p.slug)}.md`,
+        image: { path: postOgImage(p.slug), alt: p.title },
+        ...(p.lang ? { lang: p.lang } : {}),
         title: `${p.title} · ${SITE_NAME}`,
         description: clip(p.description),
         type: 'article' as const,
@@ -365,13 +373,18 @@ function landingPages(events: readonly AgendaEvent[], today: string): PageMeta[]
   if (events.length === 0) return [];
   return LANDINGS.map<PageMeta>((l) => {
     const list = filterEvents(events, l.when, today, l.free === true).filter((e) => !l.zone || zoneOf(e) === l.zone);
+    const summary = landingSummary(l, events, today);
     return {
       path: l.path,
       file: l.file,
       title: `${l.seoTitle} · ${SITE_NAME}`,
-      description: clip(l.description),
+      description: clip(summary?.text ?? l.description),
       type: 'website' as const,
-      jsonLd: [...list.slice(0, 30).map(eventLd), crumbsLd([['Agenda', '/agenda'], [l.title, l.path]])],
+      jsonLd: [
+        ...list.slice(0, 30).map(eventLd),
+        ...(summary ? [faqLd(summary.faq.map((f) => ({ question: f.q, answer: f.a })))] : []),
+        crumbsLd([['Agenda', '/agenda'], [l.title, l.path]]),
+      ],
       listed: true,
     };
   });
@@ -630,10 +643,10 @@ export function headTags(page: PageMeta, indexing = INDEXING_ENABLED): string {
     `<meta property="og:description" content="${escapeAttr(page.description)}" />`,
     `<meta property="og:url" content="${url}" />`,
     // Vista previa con imagen en WhatsApp, iMessage y redes (public/og.png, generada con `npm run og:image`).
-    `<meta property="og:image" content="${absoluteUrl('/og.png')}" />`,
+    `<meta property="og:image" content="${absoluteUrl(page.image?.path ?? '/og.png')}" />`,
     `<meta property="og:image:width" content="1200" />`,
     `<meta property="og:image:height" content="630" />`,
-    `<meta property="og:image:alt" content="Che, hagamos: ¿qué hacemos hoy? Planes y agenda en Buenos Aires" />`,
+    `<meta property="og:image:alt" content="${escapeAttr(page.image?.alt ?? 'Che, hagamos: ¿qué hacemos hoy? Planes y agenda en Buenos Aires')}" />`,
     `<meta name="twitter:card" content="summary_large_image" />`,
     ...page.jsonLd.map((ld) => `<script type="application/ld+json">${safeJson(ld)}</script>`),
   ].join('\n    ');

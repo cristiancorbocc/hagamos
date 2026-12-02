@@ -1,4 +1,5 @@
-import { Suspense, lazy, useEffect, useRef, useState, type MouseEvent } from 'react';
+import { Fragment, Suspense, lazy, useEffect, useRef, useState, type MouseEvent } from 'react';
+import { landingSummary } from '../events/landingSummary';
 import { trackEvent } from '../analytics/analytics';
 import { CardPhoto } from '../components/CardPhoto';
 import { eventPhoto } from '../photos/eventPhoto';
@@ -186,7 +187,8 @@ export function AgendaPage({ events = AGENDA_EVENTS, now, fixedCategory, landing
   const sourceNames = [...new Set(events.map((e) => `${e.sourceName} (${e.sourceLicense})`))];
   const updated = lastUpdated(events);
   const narrowed = onlyFree || zone !== 'all' || searching;
-  const title = landing?.title ?? (fixedCategory ? `${CATEGORY_INFO[fixedCategory].label} en Buenos Aires` : 'Agenda en Buenos Aires');
+  const summary = landing ? landingSummary(landing, events, today) : null;
+  const title = landing?.title ??(fixedCategory ? `${CATEGORY_INFO[fixedCategory].label} en Buenos Aires` : 'Agenda en Buenos Aires');
   // “Hoy” y el primer día de la tira son lo mismo: se marcan juntos.
   const selectedDay = searching ? null : when === 'today' ? today : isPreset(when) ? null : when;
   const inStrip = selectedDay !== null && days.some((d) => d.iso === selectedDay);
@@ -266,6 +268,7 @@ export function AgendaPage({ events = AGENDA_EVENTS, now, fixedCategory, landing
           </button>
         )}
       </div>
+      {summary && <p className="lead agenda-summary">{summary.text}</p>}
 
       {scoped.length === 0 ? (
         <div className="empty-state">
@@ -483,6 +486,20 @@ export function AgendaPage({ events = AGENDA_EVENTS, now, fixedCategory, landing
         <Suspense fallback={null}>
           <Nearby zone={pickedZone} barrio={pickedBarrio} label={whereLabel} />
         </Suspense>
+      )}
+
+      {summary && (
+        <section className="agenda-faq" aria-labelledby="agenda-faq-title">
+          <h2 id="agenda-faq-title">Preguntas frecuentes</h2>
+          <dl>
+            {summary.faq.map((f) => (
+              <Fragment key={f.q}>
+                <dt>{f.q}</dt>
+                <dd>{f.a}</dd>
+              </Fragment>
+            ))}
+          </dl>
+        </section>
       )}
 
       <p className="agenda-source">

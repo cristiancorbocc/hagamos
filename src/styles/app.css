@@ -3434,3 +3434,18 @@ h3,
 .blog-sources ul {
   padding-left: 1.2em;
 }
+
+/* Agenda de hoy / del finde: respuesta primero y preguntas frecuentes. */
+.agenda-summary {
+  margin-bottom: var(--s4);
+}
+.agenda-faq {
+  margin-top: var(--s5);
+}
+.agenda-faq dt {
+  font-weight: 600;
+  margin-top: var(--s3);
+}
+.agenda-faq dd {
+  margin: var(--s1) 0 0;
+}

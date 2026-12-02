@@ -9,7 +9,7 @@ export type Block =
   | { type: 'h2'; text: string }
   | { type: 'list'; items: string[] }
   /** Tarjetas de lugares de la guía (por id, en ese orden). */
-  | { type: 'places'; ids: string[] }
+  | { type: 'places'; ids: string[]; notes?: Record<string, string> }
   /** Lugares de una zona, o los marcados gratis / para chicos. */
   | { type: 'placesWhere'; zone?: PlaceZone; free?: boolean; kids?: boolean; kinds?: string[]; limit?: number }
   /** Planes del catálogo que cumplen el filtro. */
@@ -35,6 +35,8 @@ export interface Post {
   verified?: string;
   /** Fuentes de los datos (se muestran al final, van en el Markdown y en el JSON-LD como citation). Obligatorias con `verified`. */
   sources?: Array<{ name: string; url: string }>;
+  /** Idioma si no es español ("en"): la página, el Markdown y el JSON-LD salen en ese idioma. */
+  lang?: 'en';
   status: 'draft' | 'published';
   /** La búsqueda principal que responde (“qué hacer en pareja en buenos aires”). Una por artículo: dos artículos no compiten por la misma. */
   query?: string;

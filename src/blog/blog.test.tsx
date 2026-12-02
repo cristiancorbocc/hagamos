@@ -1,3 +1,4 @@
+import { existsSync } from 'node:fs';
 import { render, screen, within } from '@testing-library/react';
 import { describe, expect, it } from 'vitest';
 import { App } from '../App';
@@ -32,6 +33,11 @@ describe('blog: contenido', () => {
   it('no afirma horarios ni precios y no usa la palabra gratis para algo pago', () => {
     // Precios y horarios solo en guías con fecha de verificación (post.verified), y no más viejos que 60 días.
     for (const p of POSTS.filter((x) => !x.verified)) expect(postText(p), p.slug).not.toMatch(/\$\s?\d|\d{1,2}(:\d{2})?\s*(hs|horas)\b|pesos/i);
+  });
+
+  it('cada guía publicada tiene su imagen para compartir (si falta: node scripts/og-posts.mjs)', () => {
+    for (const p of POSTS.filter((x) => x.status === 'published'))
+      expect(existsSync(`public/og/blog/${p.slug}.jpg`), `${p.slug}: correr node scripts/og-posts.mjs`).toBe(true);
   });
 
   it('los precios y horarios verificados no están vencidos (más de 60 días: volver a verificar o sacarlos)', () => {

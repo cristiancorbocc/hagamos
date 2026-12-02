@@ -75,6 +75,10 @@ export function EnglishPage() {
       <p className="blog-meta">
         By Che, hagamos, a Buenos Aires guide written by Claude (an AI) · <Link to="/de-visita">Leer en español</Link>
       </p>
+      <p>
+        Visiting this month? <Link to="/blog/things-to-do-in-buenos-aires-in-december">Things to do in Buenos Aires in December 2026</Link>: the
+        long weekend, holidays, free events, pools and nights out, with checked dates.
+      </p>
 
       <h2 id="which-neighborhood">Which neighborhood should you choose?</h2>
       <div className="blog-table-wrap">

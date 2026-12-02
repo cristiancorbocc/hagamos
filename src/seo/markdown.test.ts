@@ -20,8 +20,9 @@ describe('guías en Markdown para modelos de lenguaje', () => {
       const md = postMarkdown(p, ALL_MISSIONS);
       expect(md.startsWith(`# ${p.title}\n`), p.slug).toBe(true);
       expect(md).toContain(`URL: https://www.chehagamos.com/blog/${p.slug}`);
-      expect(md).toContain(`Publicado: ${longDate(p.published)}`);
-      if (p.verified) expect(md).toContain(`verificados el ${longDate(p.verified)}`);
+      if (p.lang === 'en') expect(md).toContain(`Published: ${p.published}`);
+      else expect(md).toContain(`Publicado: ${longDate(p.published)}`);
+      if (p.verified && p.lang !== 'en') expect(md).toContain(`verificados el ${longDate(p.verified)}`);
       for (const s of p.sources ?? []) expect(md, p.slug).toContain(`[${s.name}](${s.url})`);
       for (const b of p.blocks) {
         if (b.type === 'p') expect(md, p.slug).toContain(b.text);
