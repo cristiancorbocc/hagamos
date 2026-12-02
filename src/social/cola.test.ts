@@ -99,6 +99,26 @@ describe('video del día (reels y TikTok)', () => {
   });
 });
 
+describe('tablero de resultados', () => {
+  it('cruza cada publicación con sus números en Instagram (por id) y TikTok (por texto)', async () => {
+    // @ts-expect-error módulo JS de scripts sin tipos
+    const { boardRows, boardMarkdown } = await import('../../scripts/social/tablero.mjs');
+    const post = { date: '2026-12-02', publishAt: '22:00', slides: [{ title: 'Miércoles, 22 h. ¿Qué plan te pinta?' }], experimento: { cambio: 'Serie nueva' }, tiktok: { title: 'Miércoles, 22 h. ¿Qué plan te pinta?', caption: 'x' } };
+    const ig = [{ id: '1', like_count: 3, comments_count: 1, insights: { reach: 100, saved: 4, shares: 2 } }];
+    const tt = [{ title: 'Miércoles, 22 h. ¿Qué plan te pinta? Más en chehagamos.com', view_count: 200, like_count: 10, share_count: 2, comment_count: 0 }];
+    const [row] = boardRows([{ stem: '2026-12-02-4', post, published: { instagram: { id: '1' } } }], ig, tt);
+    expect(row.ig.rate).toBe('10.0 %');
+    expect(row.tt.rate).toBe('6.0 %');
+    const md = boardMarkdown([row]);
+    expect(md).toContain('| 2026-12-02 22:00 | Miércoles, 22 h. ¿Qué plan te pinta? | Serie nueva | 100 | 4 / 2 / 1 | 10.0 % | 200 | 10 / 2 / 0 | 6.0 % |');
+  });
+  it('desde el 03/12 cada publicación declara su experimento', () => {
+    const base = { date: '2026-12-03', publishAt: '12:30', pillar: 'x', link: 'https://www.chehagamos.com/agenda', sources: ['a'], slides: [{ kind: 'cover', title: 'a' }, { kind: 'closing' }] };
+    expect(validatePost(base).join(' ')).toMatch(/experimento/);
+    expect(validatePost({ ...base, experimento: { hipotesis: 'h', cambio: 'c' } }).join(' ')).not.toMatch(/experimento/);
+  });
+});
+
 describe('Instagram: tipo de token', () => {
   it('usa Facebook Graph con tokens EAA (usuario del sistema) e Instagram Graph con IGAA', () => {
     expect(igBase('EAARCxyz')).toMatch(/^https:\/\/graph\.facebook\.com\/v\d/);
@@ -113,7 +133,7 @@ describe('dos publicaciones por día', () => {
     expect(queueStems(files, '2026-12-03')).toEqual(['2026-12-03', '2026-12-03-2']);
   });
   it('acepta una publicación solo para TikTok y frena una que no va a ninguna red', () => {
-    const base = { date: '2026-12-03', publishAt: '12:30', pillar: 'x', link: 'https://www.chehagamos.com/agenda', sources: ['a'], slides: [{ kind: 'cover', title: 'a' }, { kind: 'closing' }] };
+    const base = { date: '2026-12-03', publishAt: '12:30', pillar: 'x', link: 'https://www.chehagamos.com/agenda', sources: ['a'], experimento: { hipotesis: 'h', cambio: 'c' }, slides: [{ kind: 'cover', title: 'a' }, { kind: 'closing' }] };
     expect(validatePost({ ...base, tiktok: { format: 'photo', title: 'Planes', caption: 'Planes en BA' } })).toEqual([]);
     expect(validatePost(base).join(' ')).toMatch(/al menos a Instagram o a TikTok/);
   });

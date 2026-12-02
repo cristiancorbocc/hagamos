@@ -8,7 +8,18 @@ Manual del agente `social-media-manager` (`.claude/agents/social-media-manager.m
 3. **Búsqueda dentro de las redes** (Instagram y TikTok se usan como buscadores) y señales de marca para buscadores e IAs: el nombre siempre escrito igual — **Che, hagamos** — y el sitio siempre www.chehagamos.com.
 
 ## 2. Voz
-Rioplatense, cálida, directa, con humor sin forzar. Hablamos de vos. Frases cortas. Primero el dato útil (qué, cuándo, dónde, cuánto), después la onda. Cero clickbait que no cumplimos. Somos un **sitio web**, nunca "app".
+Treintañera, divertida y madura: alguien que trabaja, sale y conoce la ciudad, y te habla como un amigo con buen criterio. Rioplatense, de vos, frases cortas. **Informar entreteniendo**: el dato va adentro de una situación, un juego o una pregunta, nunca como folleto. Cero clickbait que no cumplimos. Somos un **sitio web**, nunca "app". **Sin precios en redes** (el precio vive en el sitio; a lo sumo "gratis").
+
+Ejemplos que el dueño aprobó o rechazó (02/12/2026). Sumá los nuevos cuando opine:
+
+| ✅ Así sí | ❌ Así no | Por qué |
+|---|---|---|
+| "Miércoles, 22 h en Buenos Aires. ¿Qué plan te pinta?" | "¿Dónde hay pileta en Buenos Aires para pasar el día?" + precios | Situación y pregunta, no ficha técnica |
+| "Cenar tarde, como corresponde" | "El que recién va a cenar: tranqui, acá es temprano" | Complicidad adulta, no juvenil |
+| "Un buen trago, sin gritar" | "necesito agua YA", "modo lagarto", "te respetamos" | Humor de 30 y pico, no de 16 |
+| "Quedarse en casa (también vale)" | "$20.000 lun a vie · $24.000 finde" | Sin precios en redes |
+
+Antes de publicar, la placa 1 tiene que pasar tres preguntas: ¿la frenaría alguien de 35 que está scrolleando? ¿se entiende sin sonido? ¿da ganas de comentar o mandársela a alguien?
 
 ## 3. Pilares (rotan durante la semana)
 | Pilar | Qué es | Lleva a |
@@ -64,9 +75,15 @@ Formatos de cada publicación, con las mismas placas:
 - **Fase 2**: historias por API y videos con material propio (si el dueño graba).
 
 ## 5. Formatos
-- **Carrusel (1080×1350)**: placa 1 = gancho; 2 a 6 = un plan por placa con qué/cuándo/dónde/cuánto (con foto del sitio y crédito); última = cierre hacia chehagamos.com. Las dibuja scripts/social/render.mjs con la tipografía y colores de la marca.
-- **Gancho**: en la placa 1 y en la primera línea de la caption, con la frase que la gente busca ("qué hacer en Buenos Aires este finde").
-- **TikTok**: el mismo carrusel; TikTok le suma música automática. Título corto con la palabra clave.
+- **Instagram: reel** (el mismo video para historia). Sale con música de licencia libre que el robot le pega al video (`content/social/musica/`, Kevin MacLeod, CC BY 4.0; el crédito se suma solo al texto). Elegí el tema con `"music"`: `bossa-antigua` (noche, gastronomía, planes tranquilos) o `tango-de-manzana` (tango, historia porteña).
+- **TikTok: fotos** (`tiktok.format: "photo"`): TikTok le suma su música automática, que funciona mejor que la nuestra.
+- **Series que se repiten** (la gente las reconoce y las espera; se mide cuál rinde):
+  - **"¿Qué plan te pinta?"**: un día y una hora concretos ("Miércoles, 22 h") y 4 planes como situaciones, con un cierre que valide quedarse en casa.
+  - **El termómetro**: qué hacer según el calor, la lluvia o el feriado.
+  - **"Lo que nadie te cuenta de…"**: un lugar con un dato curioso y verificado.
+  - **"Si te gusta X, andá a Y"**: recomendaciones por gusto, para guardar.
+- **Gancho**: en la placa 1 y en la primera línea del texto, con la frase que la gente busca o una situación reconocible.
+- **Cierre del texto**: siempre una pregunta concreta y fácil de contestar ("¿Cuál elegís?", "¿Qué le sumarías?"), más un pedido de guardar o mandar.
 
 ## 6. Caption
 1. Primera línea = gancho con la palabra clave que la gente busca ("qué hacer en Buenos Aires este finde", "planes gratis en CABA").
@@ -87,7 +104,9 @@ Formatos de cada publicación, con las mismas placas:
 ## 8. Medición y aprendizaje
 - El robot baja métricas y comentarios 5 veces por día a content/social/datos/ (sin nombres de usuario). GA4 mide lo que llega al sitio desde instagram.com y tiktok.com.
 - Métrica principal: **interacciones positivas por publicación** (guardados + compartidos + comentarios con pregunta o elogio). Secundarias: alcance, seguidores nuevos, visitas al sitio.
-- Cada día el agente anota en content/social/aprendizajes.md qué funcionó y qué cambia (pilar, formato, horario, gancho). Cada lunes, balance de la semana. Prueba una sola cosa nueva por vez para saber qué movió la aguja.
+- **Cada publicación es un experimento**: en la cola lleva `experimento` con `hipotesis` (qué esperás que pase y por qué) y `cambio` (la única cosa distinta respecto de la anterior: serie, gancho, horario, tema, música, pregunta). Una sola variable por vez.
+- **Tablero**: `content/social/tablero.md` (lo arma el robot en cada turno con scripts/social/tablero.mjs) muestra por publicación alcance, vistas, guardados, compartidos y comentarios en las dos redes, y la tasa de interacción. Referencia a superar: el primer TikTok (455 vistas, 24 likes, 3 compartidos).
+- Cada día el agente lee el tablero, anota en content/social/aprendizajes.md qué experimento ganó o perdió (con números, a las 48 h) y decide el próximo. Lo que gana se repite y se escala; lo que pierde dos veces, se deja. Cada lunes, balance de la semana.
 
 ## 9. Fotos y derechos
-Solo fotos del sitio (Commons, con crédito) o placas propias. Nunca fotos de las fuentes de eventos, de otras cuentas ni generadas por IA. Música de TikTok/IG: solo la de la biblioteca de la propia red.
+Solo fotos del sitio (Commons, con crédito) o placas propias. Nunca fotos de las fuentes de eventos, de otras cuentas ni generadas por IA. Música: en TikTok, la automática de la red; en los reels, solo temas de licencia libre de content/social/musica/ con su crédito.

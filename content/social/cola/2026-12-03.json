@@ -91,5 +91,9 @@
     "title": "¿Qué hacemos este finde? 5 planes en Buenos Aires",
     "caption": "¿Qué hacemos este finde? 5 planes en Buenos Aires, los gratis primero. ¿Cuál elegís? Etiquetá a con quién vas 👇 Todo en chehagamos.com (link en la bio) #quehacerenbuenosaires #findeenbuenosaires #planesbuenosaires #cabagratis #buenosaires",
     "format": "photo"
+  },
+  "experimento": {
+    "hipotesis": "El jueves a la noche la gente arma el finde: una lista de 5 planes con los gratis primero se guarda y se comparte más que un plan suelto.",
+    "cambio": "Horario 21 h (pedido del dueño) y pregunta \"¿Cuál elegís?\" al cierre"
   }
 }

@@ -78,6 +78,9 @@ jobs:
           TIKTOK_PRIVACY: ${{ vars.TIKTOK_PRIVACY }}
           SOCIAL_PAUSED: ${{ vars.SOCIAL_PAUSED }}
         run: node scripts/social/publish.mjs run
+      - name: Tablero de resultados
+        if: always() && github.event_name != 'push'
+        run: node scripts/social/tablero.mjs
       - name: Guardar tokens renovados
         if: always()
         env:

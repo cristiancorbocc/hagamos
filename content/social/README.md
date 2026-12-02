@@ -9,6 +9,8 @@ Agente: `.claude/agents/social-media-manager.md` · Manual: `docs/REDES_PLAYBOOK
 - `datos/instagram.json`, `datos/tiktok.json` — métricas y comentarios (los baja el robot, sin nombres de usuario).
 - `respuestas.json` — respuestas a comentarios: el agente las deja `pendiente`, el robot las manda (`enviada`).
 - `aprendizajes.md` — qué funciona y qué se cambia, con números.
+- `tablero.md` — números por publicación en Instagram y TikTok (lo arma el robot en cada turno).
+- `musica/` — temas de licencia libre para los reels (Kevin MacLeod, CC BY 4.0; el crédito se suma solo).
 - `para-el-dueno.md` — lo que el agente no responde solo (quejas serias, prensa, propuestas comerciales…).
 - `PAUSA` — si existe este archivo, no se publica ni se responde nada.
 - `2026-12-03.md` — primer paquete en formato manual (antes de conectar las cuentas).
@@ -19,6 +21,8 @@ Agente: `.claude/agents/social-media-manager.md` · Manual: `docs/REDES_PLAYBOOK
   "date": "2026-12-03",
   "publishAt": "19:30",
   "pillar": "El finde",
+  "experimento": { "hipotesis": "qué esperás y por qué", "cambio": "la única variable distinta" },
+  "music": "bossa-antigua | tango-de-manzana | ninguna (reels; por defecto bossa-antigua)",
   "link": "https://www.chehagamos.com/agenda/este-finde",
   "sources": ["content/events.json#<id>", "src/places/places.ts#<id>"],
   "slides": [

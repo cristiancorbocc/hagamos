@@ -11,3 +11,7 @@ Qué funcionó, qué no y qué cambiamos (con números). Lo actualiza el Social 
 - Regla nueva: sin precios en redes; informar entreteniendo.
 - TikTok con formato fotos: la música automática del primer posteo le gustó al dueño; los videos nuestros van sin sonido. En TikTok, fotos por defecto.
 - Tono: treintañero, divertido y maduro; nada juvenil (pedido del dueño tras el reel del calor).
+
+## Cómo iteramos (desde el 03/12/2026)
+- Cada publicación declara un experimento (hipótesis + una sola variable). El robot arma content/social/tablero.md en cada turno. A las 48 h se anota acá si ganó o perdió, con números.
+- Referencia a superar: el primer TikTok (02/12, "5 planes que no son un museo"): 455 vistas, 24 likes, 3 compartidos, 5,9 % de interacción. Instagram: el carrusel llegó a 2 cuentas.

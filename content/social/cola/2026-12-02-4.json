@@ -73,5 +73,9 @@
     "caption": "Miércoles, 22 h en Buenos Aires: cenar tarde en un bodegón, aprender tango de una vez, un buen trago sin gritar o quedarse en casa (también vale). ¿Cuál elegís? Más planes de noche en chehagamos.com (link en la bio) #buenosairesdenoche #quehacerenbuenosaires #tangobuenosaires #planesbuenosaires #buenosaires",
     "format": "photo"
   },
-  "music": "bossa-antigua"
+  "music": "bossa-antigua",
+  "experimento": {
+    "hipotesis": "Una situación concreta (día y hora) con planes contados como opciones, en tono treintañero y con música, consigue más comentarios que una lista de lugares.",
+    "cambio": "Serie \"¿Qué plan te pinta?\" + reel con música (bossa) a las 22 h"
+  }
 }
