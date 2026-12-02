@@ -13,43 +13,43 @@
   "slides": [
     {
       "kind": "cover",
-      "title": "Son las 22 h en Buenos Aires. ¿Cuál de estos sos?",
+      "title": "Miércoles, 22 h en Buenos Aires. ¿Qué plan te pinta?",
       "subtitle": "Acá la noche recién empieza."
     },
     {
       "kind": "item",
-      "title": "El que recién va a cenar",
+      "title": "Cenar tarde, como corresponde",
       "lines": [
-        "Tranqui: acá a las 22 h es temprano",
         "Bodegón en un edificio del siglo XIX",
+        "Mostrador de madera y comida de bodegón",
         "Bar El Federal, San Telmo"
       ]
     },
     {
       "kind": "item",
-      "title": "El que no sabe bailar tango (todavía)",
+      "title": "Aprender tango de una vez",
       "lines": [
-        "Hay milongas con clase antes de arrancar",
-        "No hace falta saber nada",
+        "Milongas con clase para principiantes",
+        "antes de que empiece el baile",
         "La Catedral Club, Almagro"
       ]
     },
     {
       "kind": "item",
-      "title": "El que busca el bar escondido",
+      "title": "Un buen trago, sin gritar",
       "lines": [
-        "Se entra por una florería",
-        "y abajo hay una coctelería",
+        "Coctelería escondida bajo una florería",
+        "Entre los mejores bares de América Latina",
         "Florería Atlántico, Retiro"
       ]
     },
     {
       "kind": "item",
-      "title": "El que ya está en pijama",
+      "title": "Quedarse en casa (también vale)",
       "lines": [
-        "Te respetamos",
-        "Guardalo para el finde",
-        "y etiquetá al que te saca de casa"
+        "Mañana se trabaja, lo sabemos",
+        "Guardalo para el viernes",
+        "y mandáselo a quien te acompaña"
       ]
     },
     {
@@ -57,21 +57,21 @@
     }
   ],
   "instagram": {
-    "caption": "Son las 22 h en Buenos Aires. ¿Cuál de estos sos? 🌙\n\n🍷 El que recién va a cenar: tranqui, acá es temprano. Bodegón en un edificio del siglo XIX: Bar El Federal, San Telmo.\n💃 El que no sabe bailar tango (todavía): hay milongas con clase antes de arrancar. La Catedral Club, Almagro.\n🌸 El que busca el bar escondido: se entra por una florería y abajo hay una coctelería. Florería Atlántico, Retiro.\n🛋️ El que ya está en pijama: te respetamos. Guardalo para el finde.\n\nComentá cuál sos 👇 y etiquetá al que siempre te saca de casa.\n\nMás planes de noche en chehagamos.com (link en la bio).\n\n#buenosairesdenoche #quehacerenbuenosaires #tangobuenosaires #planesbuenosaires #buenosaires",
+    "caption": "Miércoles, 22 h en Buenos Aires. ¿Qué plan te pinta?\n\n🍷 Cenar tarde, como corresponde: Bar El Federal, un bodegón en un edificio del siglo XIX en San Telmo.\n💃 Aprender tango de una vez: en La Catedral Club, en Almagro, hay clase para principiantes antes de la milonga.\n🍸 Un buen trago, sin gritar: Florería Atlántico, la coctelería escondida bajo una florería en Retiro.\n🛋️ Quedarse en casa: también vale. Mañana se trabaja.\n\n¿Cuál elegís? Guardalo para el viernes y mandáselo a quien te acompaña.\n\nMás planes de noche en chehagamos.com (link en la bio).\n\n#buenosairesdenoche #quehacerenbuenosaires #tangobuenosaires #planesbuenosaires #buenosaires",
     "alt": [
-      "Placa naranja: son las 22 h en Buenos Aires, ¿cuál de estos sos? Acá la noche recién empieza.",
-      "Placa: el que recién va a cenar. A las 22 h es temprano; bodegón en un edificio del siglo XIX, Bar El Federal en San Telmo.",
-      "Placa: el que no sabe bailar tango todavía. Milongas con clase antes de arrancar, La Catedral Club en Almagro.",
-      "Placa: el que busca el bar escondido. Se entra por una florería y abajo hay una coctelería, Florería Atlántico en Retiro.",
-      "Placa: el que ya está en pijama. Te respetamos; guardalo para el finde y etiquetá al que te saca de casa.",
+      "Placa naranja: miércoles, 22 h en Buenos Aires, ¿qué plan te pinta? Acá la noche recién empieza.",
+      "Placa: cenar tarde, como corresponde. Bodegón en un edificio del siglo XIX, Bar El Federal en San Telmo.",
+      "Placa: aprender tango de una vez. Milongas con clase para principiantes, La Catedral Club en Almagro.",
+      "Placa: un buen trago, sin gritar. Coctelería escondida bajo una florería, Florería Atlántico en Retiro.",
+      "Placa: quedarse en casa, también vale. Guardalo para el viernes y mandáselo a quien te acompaña.",
       "Placa de cierre: todo esto y mucho más en chehagamos.com."
     ],
     "format": "reel",
     "manual": true
   },
   "tiktok": {
-    "title": "Son las 22 h en Buenos Aires. ¿Cuál de estos sos?",
-    "caption": "Son las 22 h en Buenos Aires y la noche recién empieza 🌙 ¿Cuál sos: el que recién cena, el que quiere aprender tango, el del bar escondido o el que ya está en pijama? Comentá 👇 Más planes de noche en chehagamos.com (link en la bio) #buenosairesdenoche #quehacerenbuenosaires #tangobuenosaires #planesbuenosaires #buenosaires",
+    "title": "Miércoles, 22 h en Buenos Aires. ¿Qué plan te pinta?",
+    "caption": "Miércoles, 22 h en Buenos Aires: cenar tarde en un bodegón, aprender tango de una vez, un buen trago sin gritar o quedarse en casa (también vale). ¿Cuál elegís? Más planes de noche en chehagamos.com (link en la bio) #buenosairesdenoche #quehacerenbuenosaires #tangobuenosaires #planesbuenosaires #buenosaires",
     "format": "photo"
   }
 }

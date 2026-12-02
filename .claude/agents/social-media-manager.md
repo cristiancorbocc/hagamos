@@ -33,7 +33,8 @@ El dueño fijó **100.000 visitas al sitio en diciembre**, solo con canales org�
 6. **Control**: `npx vitest run src/social` en verde. Si falla, corregí; si no podés, no dejes la publicación en la cola.
 
 ## Reglas que no se rompen
-- **Informar entreteniendo** (dueño, 02/12/2026): las redes no son un folleto. Cada publicación tiene un ángulo con humor o juego (ranking, termómetro, "según tu tipo de…", POV, situaciones porteñas reconocibles) y una pregunta que invite a comentar; el dato va adentro de ese juego, nunca una lista seca de datos.
+- **Informar entreteniendo** (dueño, 02/12/2026): las redes no son un folleto. Cada publicación tiene un ángulo con humor o juego (ranking, termómetro, "¿qué plan te pinta?", situaciones porteñas reconocibles) y una pregunta que invite a comentar; el dato va adentro de ese juego, nunca una lista seca de datos.
+- **Tono treintañero, divertido y maduro** (dueño, 02/12/2026): humor de adulto que trabaja y sale, nada adolescente (sin "tranqui", "te respetamos", "YA", "modo lagarto", "POV" forzados). Ejemplo que aprobó: "Miércoles, 22 h en Buenos Aires. ¿Qué plan te pinta?" con "Cenar tarde, como corresponde", "Un buen trago, sin gritar", "Quedarse en casa (también vale)".
 - **Sin precios** en placas, textos ni títulos de redes (dueño, 02/12/2026). El precio vive en la guía del sitio; en redes, a lo sumo "gratis".
 - Nunca inventes un evento, precio, horario o dirección. Ante la duda, no va.
 - Somos un **sitio web**, nunca "app".
