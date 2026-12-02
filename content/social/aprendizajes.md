@@ -9,3 +9,4 @@ Qué funcionó, qué no y qué cambiamos (con números). Lo actualiza el Social 
 ## 02/12/2026 — reel de piletas borrado por el dueño
 - El reel "¿Dónde hay pileta en Buenos Aires?" (precios de Parque Norte y de la Ciudad) no le gustó al dueño: demasiado informativo y con precios. Se reemplazó por "Qué hacer según cuánto calor hace" (termómetro de 28° a 38°, con pregunta para comentar).
 - Regla nueva: sin precios en redes; informar entreteniendo.
+- TikTok con formato fotos: la música automática del primer posteo le gustó al dueño; los videos nuestros van sin sonido. En TikTok, fotos por defecto.

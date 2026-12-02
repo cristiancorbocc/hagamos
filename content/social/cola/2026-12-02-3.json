@@ -12,15 +12,15 @@
   "slides": [
     {
       "kind": "cover",
-      "title": "Qué hacer en Buenos Aires según cuánto calor hace",
-      "subtitle": "Elegí tu nivel: del “se banca” al “me derrito”."
+      "title": "Decime cuánto calor hace y te digo qué hacer en Buenos Aires",
+      "subtitle": "Contanos en qué nivel estás hoy."
     },
     {
       "kind": "item",
-      "title": "28°: se banca",
+      "title": "28°: “está lindo”",
       "lines": [
-        "Sombra, lagos y pasto en Palermo",
-        "Lona, mate y siesta bajo un árbol",
+        "Mate, lona y sombra en Palermo",
+        "Ideal para hacerte el que lee un libro",
         "Rosedal y Bosques de Palermo"
       ],
       "photo": "/lugares/rosedal.webp",
@@ -28,19 +28,19 @@
     },
     {
       "kind": "item",
-      "title": "32°: el cuerpo pide agua",
+      "title": "32°: “necesito agua YA”",
       "lines": [
         "Parque Norte ya abrió las piletas",
-        "Tres grandes, una para chicos",
-        "y La Mansa, solo para +18"
+        "Hay sector para chicos",
+        "y otro solo para +18 (paz total)"
       ]
     },
     {
       "kind": "item",
       "title": "35°: modo lagarto",
       "lines": [
-        "De día, ni lo intentes",
-        "Al atardecer, a caminar junto al agua",
+        "De día, ni salís",
+        "Al atardecer, caminata junto al agua",
         "Diques de Puerto Madero"
       ],
       "photo": "/lugares/puerto-madero.webp",
@@ -51,8 +51,8 @@
       "title": "38°: ya no hay plan",
       "lines": [
         "Persiana baja y ventilador al 3",
-        "Guardá este video para cuando afloje",
-        "Piletas de la Ciudad: aún sin fecha"
+        "Mandáselo al que dice",
+        "“no hace tanto calor”"
       ]
     },
     {
@@ -60,20 +60,20 @@
     }
   ],
   "instagram": {
-    "caption": "El termómetro porteño: qué hacer en Buenos Aires según cuánto calor hace 🌡️\n\n28° → se banca: sombra y pasto en los Bosques de Palermo.\n32° → el cuerpo pide agua: Parque Norte ya abrió sus piletas (hasta el 28/02).\n35° → modo lagarto: al atardecer, a caminar junto al agua en Puerto Madero.\n38° → ya no hay plan: persiana baja y guardá este video para mañana.\n\n¿En qué nivel estás hoy? Comentá tu número 👇\n\nTodas las piletas para pasar el día, en chehagamos.com (link en la bio).\n\n#calorenbuenosaires #quehacerenbuenosaires #veranoenbuenosaires #parquenorte #buenosaires",
+    "caption": "Decime cuánto calor hace y te digo qué hacer en Buenos Aires 🌡️\n\n28° → “está lindo”: mate y sombra en los Bosques de Palermo.\n32° → “necesito agua YA”: Parque Norte ya abrió las piletas.\n35° → modo lagarto: de día ni salís; al atardecer, a caminar junto al agua en Puerto Madero.\n38° → ya no hay plan. Persiana baja y ventilador al 3.\n\n¿En qué nivel estás hoy? Comentá tu número 👇 Y mandáselo al que dice “no hace tanto calor”.\n\nTodas las piletas para pasar el día, en chehagamos.com (link en la bio).\n\n#calorenbuenosaires #quehacerenbuenosaires #veranoenbuenosaires #parquenorte #buenosaires",
     "alt": [
-      "Placa naranja: qué hacer en Buenos Aires según cuánto calor hace. Elegí tu nivel, del se banca al me derrito.",
-      "Rosedal de Palermo y placa de 28 grados: se banca, sombra, lagos y pasto en los Bosques de Palermo.",
-      "Placa de 32 grados: el cuerpo pide agua. Parque Norte ya abrió las piletas, tres grandes, una para chicos y La Mansa solo para mayores de 18.",
-      "Puente de la Mujer en Puerto Madero y placa de 35 grados: modo lagarto, caminar junto al agua al atardecer.",
-      "Placa de 38 grados: ya no hay plan. Persiana baja y ventilador; las piletas de la Ciudad todavía sin fecha.",
+      "Placa naranja: decime cuánto calor hace y te digo qué hacer en Buenos Aires.",
+      "Rosedal de Palermo y placa de 28 grados, está lindo: mate, lona y sombra en los Bosques de Palermo.",
+      "Placa de 32 grados, necesito agua ya: Parque Norte ya abrió las piletas, con sector para chicos y otro solo para mayores de 18.",
+      "Puente de la Mujer en Puerto Madero y placa de 35 grados, modo lagarto: caminata junto al agua al atardecer.",
+      "Placa de 38 grados, ya no hay plan: persiana baja y ventilador; mandáselo al que dice que no hace tanto calor.",
       "Placa de cierre: todo esto y mucho más en chehagamos.com."
     ],
     "format": "reel"
   },
   "tiktok": {
-    "title": "Qué hacer en Buenos Aires según cuánto calor hace",
-    "caption": "El termómetro porteño: de 28° a 38°, qué hacer en Buenos Aires según el calor. ¿En qué nivel estás hoy? Todas las piletas en chehagamos.com (link en la bio) #calorenbuenosaires #quehacerenbuenosaires #veranoenbuenosaires #buenosaires #parquenorte",
-    "format": "video"
+    "title": "Decime cuánto calor hace y te digo qué hacer en Buenos Aires",
+    "caption": "¿En qué nivel estás hoy? 28°, 32°, 35° o 38° 🌡️ Comentá tu número y mandáselo al que dice “no hace tanto calor”. Todas las piletas en chehagamos.com (link en la bio) #calorenbuenosaires #quehacerenbuenosaires #veranoenbuenosaires #buenosaires #parquenorte",
+    "format": "photo"
   }
 }
