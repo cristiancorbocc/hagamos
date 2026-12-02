@@ -3,6 +3,7 @@
 
 import { renderToString } from 'react-dom/server';
 import { openDataFiles } from './seo/openData';
+import { markdownFiles } from './seo/markdown';
 import { App } from './App';
 import { BlogRoute } from './pages/BlogPage';
 import { PlacesRoute } from './pages/PlacesPage';
@@ -43,4 +44,4 @@ export function renderPage(path: string): string {
 /** Solo actividades vigentes el día del build: Google no debe recibir eventos terminados. */
 export const CURRENT_EVENTS = AGENDA_EVENTS.filter((e) => inWindow(e, todayInBuenosAires()));
 
-export { AGENDA_EVENTS, AVAILABLE_MISSIONS, headersFile, llmsTxt, openDataFiles, renderDocument, robotsTxt, seoPages, sitemapXml };
+export { AGENDA_EVENTS, AVAILABLE_MISSIONS, headersFile, llmsTxt, markdownFiles, openDataFiles, renderDocument, robotsTxt, seoPages, sitemapXml };

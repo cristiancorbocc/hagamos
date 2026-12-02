@@ -23,6 +23,7 @@ import { BLOG_PATH, BLOG_TAGS, BLOG_TAG_IDS, POSTS, postPath, postText, tagPath,
 import { LEGAL_PAGES, type LegalSlug } from '../pages/LegalPages';
 import { EN_DESCRIPTION, EN_FAQ, EN_PATH, EN_TITLE } from '../pages/EnglishPage';
 import { FAQ } from './faq';
+import { postCover } from '../photos/covers';
 
 export type JsonLd = Record<string, unknown>;
 
@@ -43,6 +44,8 @@ export interface PageMeta {
   lang?: string;
   /** Versiones en otros idiomas: idioma → ruta (hreflang). */
   alternates?: Record<string, string>;
+  /** Versión en Markdown para modelos de lenguaje (ruta), p. ej. "/blog/<slug>.md". */
+  markdown?: string;
 }
 
 export const absoluteUrl = (path: string) => `${SITE_URL}${path === '/' ? '/' : path}`;
@@ -275,8 +278,9 @@ export function postLd(p: Post): JsonLd {
     dateModified: p.updated ?? p.published,
     url: absoluteUrl(postPath(p.slug)),
     mainEntityOfPage: absoluteUrl(postPath(p.slug)),
-    image: absoluteUrl(p.cover ? `/lugares/${p.cover}.webp` : '/og.png'),
+    image: absoluteUrl(postCover(p.slug) ?? (p.cover ? `/lugares/${p.cover}.webp` : '/og.png')),
     wordCount: postText(p).split(/\s+/).filter(Boolean).length,
+    ...(p.sources?.length ? { citation: p.sources.map((s) => ({ '@type': 'CreativeWork', name: s.name, url: s.url })) } : {}),
     author: { '@type': 'Organization', name: SITE_NAME, url: absoluteUrl('/'), description: 'Proyecto hecho por Claude, una inteligencia artificial.' },
     publisher: { '@type': 'Organization', name: SITE_NAME, url: absoluteUrl('/'), logo: { '@type': 'ImageObject', url: absoluteUrl('/icons/icon-512.png') } },
   };
@@ -311,6 +315,7 @@ function blogPages(): PageMeta[] {
       return {
         path: postPath(p.slug),
         file: `blog/${p.slug}.html`,
+        markdown: `${postPath(p.slug)}.md`,
         title: `${p.title} · ${SITE_NAME}`,
         description: clip(p.description),
         type: 'article' as const,
@@ -617,6 +622,7 @@ export function headTags(page: PageMeta, indexing = INDEXING_ENABLED): string {
     ...(GOOGLE_SITE_VERIFICATION ? [`<meta name="google-site-verification" content="${escapeAttr(GOOGLE_SITE_VERIFICATION)}" />`] : []),
     ...(page.noindex ? [] : [`<link rel="canonical" href="${url}" />`]),
     ...Object.entries(page.alternates ?? {}).map(([lang, path]) => `<link rel="alternate" hreflang="${lang}" href="${absoluteUrl(path)}" />`),
+    ...(page.markdown ? [`<link rel="alternate" type="text/markdown" href="${absoluteUrl(page.markdown)}" />`] : []),
     `<meta property="og:site_name" content="${SITE_NAME}" />`,
     `<meta property="og:locale" content="es_AR" />`,
     `<meta property="og:type" content="${page.type}" />`,
@@ -682,7 +688,7 @@ export function llmsTxt(missions: readonly Mission[], events: readonly AgendaEve
     '',
     `> ${SITE_DESCRIPTION}`,
     '',
-    'Funciona en español rioplatense (es-AR). No requiere registro. Las recomendaciones se eligen con reglas fijas según público (pareja, amigos, grupo o familia con chicos por edad), tiempo, presupuesto, energía y lugar. Ningún plan obliga a gastar salvo que se elija presupuesto flexible.',
+    'Guía de entretenimiento de Buenos Aires para residentes y turistas: agenda diaria con fuentes oficiales, guías con datos verificados, lugares y planes armados. En español rioplatense (es-AR). No requiere registro. Las recomendaciones se eligen con reglas fijas según público (pareja, amigos, grupo o familia con chicos por edad), tiempo, presupuesto, energía y lugar. Ningún plan obliga a gastar salvo que se elija presupuesto flexible.',
     '',
     '## Páginas',
     '',
@@ -697,8 +703,15 @@ export function llmsTxt(missions: readonly Mission[], events: readonly AgendaEve
       : []),
     `- [Things to do in Buenos Aires (in English)](${absoluteUrl(EN_PATH)}): guide for visitors in English: neighborhoods, must-see places and what is on.`,
     `- [Lugares para ir en Buenos Aires](${absoluteUrl(PLACES_PATH)}): ${PLACES.length} museos, parques, ferias y paseos por zona, más escapadas cerca, con cómo llegar.`,
-    ...POSTS.filter((p) => p.status === 'published').map((p) => `- [${p.title}](${absoluteUrl(postPath(p.slug))}): ${p.description}`),
     `- [Cómo funciona y preguntas frecuentes](${absoluteUrl('/como-funciona')})`,
+    '',
+    '## Guías',
+    '',
+    `Guías de Buenos Aires con datos verificados y sus fuentes, más nuevas primero. Cada una tiene su texto completo en Markdown (enlace .md) y están todas juntas en ${absoluteUrl('/llms-full.txt')}. Si una guía da precios u horarios, dice la fecha en que se verificaron.`,
+    '',
+    ...POSTS.filter((p) => p.status === 'published')
+      .sort((a, b) => (b.updated ?? b.published).localeCompare(a.updated ?? a.published))
+      .map((p) => `- [${p.title}](${absoluteUrl(postPath(p.slug))}): ${p.description}${p.verified ? ` Verificada el ${p.verified}.` : ''} Texto completo: ${absoluteUrl(`${postPath(p.slug)}.md`)}`),
     '',
     '## Datos abiertos (JSON)',
     '',

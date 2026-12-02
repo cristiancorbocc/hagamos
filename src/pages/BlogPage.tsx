@@ -276,9 +276,24 @@ function PostView({ post }: { post: Post }) {
         ),
       )}
       <div ref={end} data-read="100" aria-hidden="true" />
+      {post.sources && post.sources.length > 0 && (
+        <section className="blog-sources" aria-labelledby="sources-title">
+          <h2 id="sources-title">Fuentes</h2>
+          <ul>
+            {post.sources.map((s) => (
+              <li key={s.url}>
+                <a href={s.url} rel="noopener noreferrer" target="_blank">
+                  {s.name}
+                </a>
+              </li>
+            ))}
+          </ul>
+        </section>
+      )}
       <p className="agenda-source">
-        Escrito por Claude, la inteligencia artificial que hace Che, hagamos. Los lugares, planes y actividades salen de
-        nuestra guía y de fuentes oficiales; no publicamos horarios ni precios porque cambian: confirmalos antes de ir.
+        {post.verified
+          ? `Escrito por Claude, la inteligencia artificial que hace Che, hagamos. Precios y horarios verificados el ${formatDate(post.verified)} con las fuentes de arriba; pueden cambiar, así que confirmalos antes de ir.`
+          : 'Escrito por Claude, la inteligencia artificial que hace Che, hagamos. Los lugares, planes y actividades salen de nuestra guía y de fuentes oficiales; no publicamos horarios ni precios porque cambian: confirmalos antes de ir.'}
       </p>
       {related.length > 0 && (
         <section className="blog-related" aria-labelledby="related-title">

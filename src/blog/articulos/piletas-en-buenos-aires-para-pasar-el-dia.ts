@@ -12,6 +12,12 @@ const post: Post = {
     'Dónde hay pileta para pasar el día en la Ciudad de Buenos Aires: Parque Norte ya abrió y los 12 natatorios públicos, con direcciones, precios y turnos.',
   published: '2026-12-02',
   verified: '2026-12-02',
+  sources: [
+    { name: 'Parque Norte: temporada de verano 2026-2027', url: 'https://www.parquenorte.com/' },
+    { name: 'Parque Norte: tarifas', url: 'https://parquenorte.com/tarifas/' },
+    { name: 'Buenos Aires Ciudad: piletas de parques y polideportivos (verano 2026)', url: 'https://buenosaires.gob.ar/gcaba_historico/noticias/desde-este-lunes-las-piletas-de-la-ciudad-pueden-disfrutarse-todo-el-dia' },
+    { name: 'La Nación: parques con piletas públicas en CABA (enero de 2026)', url: 'https://www.lanacion.com.ar/sociedad/parques-con-piletas-publicas-en-caba-el-listado-completo-para-el-verano-2026-nid07012026/' },
+  ],
   status: 'published',
   query: 'piletas en buenos aires para pasar el día',
   cover: 'parque-avellaneda',

@@ -39,6 +39,9 @@ describe('blog: contenido', () => {
     for (const p of POSTS.filter((x) => x.verified)) {
       expect(p.verified, p.slug).toMatch(/^\d{4}-\d{2}-\d{2}$/);
       expect(p.verified! >= limit, `${p.slug}: verificado el ${p.verified}`).toBe(true);
+      // Sin fuentes a la vista no hay dato verificado.
+      expect(p.sources?.length ?? 0, `${p.slug}: fuentes`).toBeGreaterThan(0);
+      for (const s of p.sources ?? []) expect(s.url, p.slug).toMatch(/^https:\/\//);
     }
   });
 

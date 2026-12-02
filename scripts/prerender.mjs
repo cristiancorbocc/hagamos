@@ -26,6 +26,10 @@ writeFileSync(join(dist, 'robots.txt'), server.robotsTxt());
 writeFileSync(join(dist, 'llms.txt'), server.llmsTxt(server.AVAILABLE_MISSIONS, server.CURRENT_EVENTS));
 writeFileSync(join(dist, '_headers'), server.headersFile());
 
+// Guías en Markdown para modelos de lenguaje: /blog/<slug>.md y /llms-full.txt.
+const markdown = server.markdownFiles(server.AVAILABLE_MISSIONS);
+for (const [path, text] of Object.entries(markdown)) writeFileSync(join(dist, path), text);
+
 // Datos abiertos para agentes e IA (/api/*.json).
 const openData = server.openDataFiles(server.AVAILABLE_MISSIONS, server.CURRENT_EVENTS, today);
 for (const [path, data] of Object.entries(openData)) {
@@ -36,4 +40,4 @@ for (const [path, data] of Object.entries(openData)) {
 }
 
 rmSync(ssrDir, { recursive: true, force: true });
-console.log(`prerender: ${pages.length} páginas + sitemap.xml, robots.txt, llms.txt, _headers y ${Object.keys(openData).length} archivos de datos`);
+console.log(`prerender: ${pages.length} páginas + sitemap.xml, robots.txt, llms.txt, _headers, ${Object.keys(markdown).length} archivos Markdown y ${Object.keys(openData).length} archivos de datos`);

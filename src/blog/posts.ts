@@ -29,10 +29,12 @@ export interface Post {
   published: string;
   updated?: string;
   /**
-   * AAAA-MM-DD en que se verificaron precios y horarios con la fuente oficial (anotada en el archivo). Solo con esta
+   * AAAA-MM-DD en que se verificaron precios y horarios con sus fuentes (`sources`). Solo con esta
    * fecha una guía puede dar precios u horarios concretos; se muestra en la página y vence a los 60 días (blog.test).
    */
   verified?: string;
+  /** Fuentes de los datos (se muestran al final, van en el Markdown y en el JSON-LD como citation). Obligatorias con `verified`. */
+  sources?: Array<{ name: string; url: string }>;
   status: 'draft' | 'published';
   /** La búsqueda principal que responde (“qué hacer en pareja en buenos aires”). Una por artículo: dos artículos no compiten por la misma. */
   query?: string;

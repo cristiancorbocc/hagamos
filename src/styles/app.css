@@ -3421,3 +3421,16 @@ h3,
     order: 3;
   }
 }
+
+/* Fuentes de una guía verificada: a la vista, para personas y para IA. */
+.blog-sources {
+  margin-top: var(--s5);
+  font-size: 0.875rem;
+  color: var(--ink-muted);
+}
+.blog-sources h2 {
+  font-size: 1rem;
+}
+.blog-sources ul {
+  padding-left: 1.2em;
+}
