@@ -216,7 +216,10 @@ async function ttSync(token) {
       token,
       json: { max_count: 20 },
     });
-    return { fetchedAt: new Date().toISOString(), videos: data.videos ?? [] };
+    const account = await api(`${TT}/v2/user/info/?fields=follower_count,following_count,likes_count,video_count`, { token })
+      .then((r) => r.data?.user ?? null)
+      .catch(() => null);
+    return { fetchedAt: new Date().toISOString(), account, videos: data.videos ?? [] };
   } catch (e) {
     return { fetchedAt: new Date().toISOString(), error: String(e.message).slice(0, 160) };
   }

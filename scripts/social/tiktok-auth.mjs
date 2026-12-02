@@ -5,7 +5,7 @@ import { execFileSync, spawn } from 'node:child_process';
 import { createInterface } from 'node:readline/promises';
 
 const REDIRECT = 'https://www.chehagamos.com/redes';
-const SCOPES = 'user.info.basic,video.publish,video.upload,video.list';
+const SCOPES = 'user.info.basic,user.info.stats,video.publish,video.upload,video.list';
 const rl = createInterface({ input: process.stdin, output: process.stdout });
 
 const key = (process.env.TIKTOK_CLIENT_KEY || (await rl.question('Pegá el Client key de TikTok y Enter: '))).trim();

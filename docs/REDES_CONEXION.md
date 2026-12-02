@@ -53,7 +53,7 @@ El token de Instagram vence a los 60 días. El robot lo renueva, pero para guard
    - Terms of Service: `https://www.chehagamos.com/terminos`;
    - Privacy Policy: `https://www.chehagamos.com/privacidad`;
    - plataforma **Web** y URL `https://www.chehagamos.com`.
-3. Agregá los productos **Login Kit** y **Content Posting API**, y activá *Direct Post*. Activá también *Upload* (subir a la bandeja). Pedí los permisos `user.info.basic`, `video.publish`, `video.upload` y `video.list`. Mientras no haya revisión aprobada, todo esto se hace en el **Sandbox** (y la cuenta va en *Target users*).
+3. Agregá los productos **Login Kit** y **Content Posting API**, y activá *Direct Post*. Activá también *Upload* (subir a la bandeja). Pedí los permisos `user.info.basic`, `user.info.stats`, `video.publish`, `video.upload` y `video.list` (ninguno más: TikTok pide justificar cada uno). Mientras no haya revisión aprobada, todo esto se hace en el **Sandbox** (y la cuenta va en *Target users*).
 4. En Login Kit, poné como Redirect URI `https://www.chehagamos.com/redes`.
 5. En **URL properties**, verificá el dominio `www.chehagamos.com`. TikTok te da un registro TXT: cargalo en Cloudflare → DNS, igual que hicimos con Google.
 6. Copiá el **Client key** y el **Client secret** y cargalos como secretos `TIKTOK_CLIENT_KEY` y `TIKTOK_CLIENT_SECRET`.
