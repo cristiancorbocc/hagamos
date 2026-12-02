@@ -9,6 +9,7 @@
 // Sin dependencias: firma el token con node:crypto.
 import { createSign } from 'node:crypto';
 import { mkdirSync, readFileSync, readdirSync, writeFileSync } from 'node:fs';
+import { GOAL, pacing } from './lib/goal.mjs';
 
 const PROPERTY = process.env.GA_PROPERTY_ID?.trim();
 const KEY_JSON = process.env.GA_SA_KEY?.trim();
@@ -179,8 +180,21 @@ const blogTags = Object.values(byTag)
   .sort((a, b) => b.viewsPerPost - a.viewsPerPost);
 const topicPages = blogEvents.filter((r) => r.eventName === 'page_view' && r.pagePath.startsWith('/blog/tema/')).map((r) => ({ path: r.pagePath, views: r.eventCount }));
 
+// Meta del mes: sesiones por día y canal desde el día 1, ritmo necesario y proyección.
+const today = new Date(Date.now() - 3 * 3600e3).toISOString().slice(0, 10);
+const goalRows = today.slice(8, 10) === '01'
+  ? []
+  : await report(token, {
+      dateRanges: [{ startDate: `${GOAL.month}-01`, endDate: 'yesterday' }],
+      dimensions: [{ name: 'date' }, { name: 'sessionDefaultChannelGroup' }],
+      metrics: [{ name: 'sessions' }],
+      limit: 1000,
+    });
+
 const out = {
   generatedAt: new Date().toISOString(),
+  // Meta: 100.000 visitas (sesiones) en el mes. neededPerDay = ritmo que falta; pace7 = promedio de los últimos 7 días.
+  goal: pacing(goalRows, today),
   note: 'Datos agregados de GA4. Rangos: hasta ayer. Sin cookies en la UE (modo de consentimiento).',
   last7: totals7[0] ?? null,
   last28: totals28[0] ?? null,
