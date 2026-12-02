@@ -94,6 +94,9 @@ export const PLACES: readonly Place[] = [
 ];
 
 export const PLACES_PATH = '/lugares';
+/** Página propia de un lugar y de un barrio. */
+export const placePath = (id: string) => `${PLACES_PATH}/${id}`;
+export const barrioPath = (slug: string) => `/barrios/${slug}`;
 
 /** Link a mapas: por nombre y barrio (o la búsqueda propia del lugar). */
 export function placeMapUrl(p: Pick<Place, 'name' | 'barrio' | 'zone' | 'mapQuery'>): string {

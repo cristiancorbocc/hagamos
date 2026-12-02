@@ -65,7 +65,7 @@ function EventCard({
   return (
     <article className="card event-card" aria-labelledby={`ev-${e.id}`}>
       {/* En la lista, solo la foto real de la sede: las ilustrativas repetidas cansan (van en el detalle). */}
-      {!photo.illustrative && <CardPhoto src={photo.src} />}
+      {!photo.illustrative && <CardPhoto src={photo.src} alt={e.venue ?? ''} />}
       <div className="card-top">
         <CategoryIcon category={e.category} />
         <span className="badge badge--category">{e.category}</span>

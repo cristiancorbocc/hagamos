@@ -13,12 +13,12 @@ afterEach(() => {
 });
 
 // Páginas que en el navegador se cargan aparte: en los tests se renderizan al toque, como en el pre-render.
-import { PlacesPage } from '../pages/PlacesPage';
+import { PlacesRoute } from '../pages/PlacesPage';
 import { HomeGuides } from '../pages/HomeGuides';
 import { VisitPage } from '../pages/VisitPage';
 import { HowItWorksPage } from '../pages/HowItWorksPage';
 import { ssrComponents } from '../ssrComponents';
-ssrComponents.Places = PlacesPage;
+ssrComponents.Places = PlacesRoute;
 ssrComponents.Guides = HomeGuides;
 ssrComponents.Visit = VisitPage;
 ssrComponents.How = HowItWorksPage;

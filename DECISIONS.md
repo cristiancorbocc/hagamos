@@ -431,3 +431,14 @@ Verificación: lint, typecheck, 310/310 tests, build con 20 páginas pre-renderi
 - Guía modelo: “Barrios de Buenos Aires” reescrita al estándar (tabla de zonas, subtítulos en forma de pregunta,
   consejos locales, 4 preguntas frecuentes, dos botones).
 - Textos: “Instalar la app” → “Agregar a la pantalla de inicio”, y todo “la app” visible → “el sitio”.
+
+## Iteración 33 (02/12/2026): una página por lugar y por barrio
+
+- 48 páginas de lugar (/lugares/<id>): qué es y qué hacer (contenido propio en src/places/details.ts, sin horarios ni
+  precios), consejo local, foto con descripción, cómo llegar, qué hay en la agenda del barrio en los próximos 30 días,
+  lugares cerca, guías que lo mencionan y preguntas frecuentes armadas con los datos (TouristAttraction + FAQPage).
+- 9 páginas de barrio (/barrios/<slug>) para los barrios con 2+ lugares: introducción propia, lugares, agenda, guías y
+  preguntas (CollectionPage + FAQPage). Enlazadas desde /lugares (“Barrio por barrio”) y desde cada lugar.
+- Las tarjetas de lugar enlazan a su página. Fotos con descripción (alt) en lugares, sedes y portadas: Google Imágenes
+  y lectores de pantalla. Migas de pan visibles en lugares, barrios, guías y temas del blog.
+- Sitio: 278 páginas pre-renderizadas (antes 221). JS inicial 146,6/150 kB (todo esto se carga aparte).

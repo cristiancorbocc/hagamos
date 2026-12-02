@@ -3232,3 +3232,61 @@ h3,
 .blog-table tbody tr:last-child > * {
   border-bottom: 0;
 }
+
+/* ---------- Páginas de lugar y de barrio ---------- */
+
+.breadcrumbs ol {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--s1);
+  margin: 0 0 var(--s3);
+  padding: 0;
+  list-style: none;
+  font-size: 0.875rem;
+  color: var(--ink-muted);
+}
+
+.breadcrumbs li + li::before {
+  content: '›';
+  margin-right: var(--s1);
+}
+
+.breadcrumbs a {
+  color: inherit;
+}
+
+.place-detail {
+  max-width: 52rem;
+}
+
+.tip {
+  padding: var(--s3) var(--s4);
+  border-left: 4px solid var(--sun);
+  border-radius: 0 var(--r-card) var(--r-card) 0;
+  background: var(--surface);
+}
+
+.detail-section {
+  margin-top: var(--s6);
+}
+
+.link-list {
+  display: grid;
+  gap: var(--s2);
+  padding-left: 1.25rem;
+}
+
+.link-list-meta {
+  color: var(--ink-muted);
+  font-size: 0.9375rem;
+}
+
+.barrio-links {
+  margin-top: var(--s6);
+}
+
+.barrio-links ul {
+  margin: var(--s3) 0 0;
+  padding: 0;
+  list-style: none;
+}

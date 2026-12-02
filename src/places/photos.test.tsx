@@ -2,6 +2,7 @@ import { existsSync, statSync } from 'node:fs';
 import { render, screen } from '@testing-library/react';
 import { describe, expect, it } from 'vitest';
 import { PlaceCard } from '../components/PlaceCard';
+import { RouterProvider } from '../router';
 import { PLACE_PHOTOS } from './photos';
 import { PHOTO_CREDITS_ID, PLACES, placePhotoSrc } from './places';
 
@@ -22,7 +23,11 @@ describe('fotos de lugares', () => {
 
   it('la tarjeta muestra la foto sin frenar la carga y con link al crédito', () => {
     const place = PLACES[0]!;
-    const { container } = render(<PlaceCard place={place} />);
+    const { container } = render(
+      <RouterProvider initialPath="/lugares">
+        <PlaceCard place={place} />
+      </RouterProvider>,
+    );
     const img = container.querySelector('img')!;
     expect(img).toHaveAttribute('src', placePhotoSrc(place.id));
     expect(img).toHaveAttribute('loading', 'lazy');

@@ -1,0 +1,228 @@
+import { BLOG_TAGS, POSTS, postPath, postText, type Post } from '../blog/posts';
+import { Breadcrumbs } from '../components/Breadcrumbs';
+import { CardPhoto } from '../components/CardPhoto';
+import { PageHeading } from '../components/PageHeading';
+import { PlaceCard } from '../components/PlaceCard';
+import { AGENDA_EVENTS, agendaPath, displayTitle, filterEvents, formatDates, sortByNext } from '../events/agenda';
+import { todayInBuenosAires } from '../events/importer';
+import { barrioOf, barrioSlug } from '../events/zones';
+import { BARRIO_INTROS, PLACE_DETAILS } from '../places/details';
+import { PLACES, PLACES_PATH, barrioPath, placeMapUrl, placePath, placePhotoSrc, type Place } from '../places/places';
+import { Link } from '../router';
+import { NotFoundPage } from './NotFoundPage';
+
+const zoneSlug = (z: string) => z.toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g, '').replace(/\s+/g, '-');
+
+/** Barrios con página propia (dos o más lugares en la guía y una introducción escrita). */
+export const BARRIOS_WITH_PAGE = Object.keys(BARRIO_INTROS);
+export const barrioFromSlug = (slug: string) => BARRIOS_WITH_PAGE.find((b) => barrioSlug(b) === slug) ?? null;
+
+/** Lo que hay en la agenda en un barrio en los próximos 30 días (lo más cercano primero). */
+function agendaIn(barrio: string, limit = 5) {
+  const today = todayInBuenosAires();
+  const end = new Date(Date.UTC(+today.slice(0, 4), +today.slice(5, 7) - 1, +today.slice(8, 10) + 30)).toISOString().slice(0, 10);
+  const soon = filterEvents(AGENDA_EVENTS, 'all', today).filter((e) => barrioOf(e) === barrio && e.start <= end);
+  return { today, list: sortByNext(soon, today).slice(0, limit) };
+}
+
+/** Guías del blog que citan el lugar (por id) o hablan del barrio. */
+function guidesAbout(test: (p: Post) => boolean, limit = 3) {
+  return POSTS.filter((p) => p.status === 'published' && test(p)).slice(0, limit);
+}
+
+function AgendaList({ barrio }: { barrio: string }) {
+  const { today, list } = agendaIn(barrio);
+  if (list.length === 0) return null;
+  return (
+    <section className="detail-section" aria-labelledby="agenda-cerca">
+      <h2 id="agenda-cerca">Qué hay en {barrio} los próximos días</h2>
+      <ul className="link-list">
+        {list.map((e) => (
+          <li key={e.id}>
+            <Link to={agendaPath(e.id)}>{displayTitle(e.title)}</Link>
+            <span className="link-list-meta">
+              {' '}
+              · {formatDates(e, today)}
+              {e.venue ? ` · ${e.venue}` : ''}
+            </span>
+          </li>
+        ))}
+      </ul>
+      <p>
+        <Link to={`/agenda?barrio=${barrioSlug(barrio)}&cuando=todo`} className="section-link">
+          Ver toda la agenda de {barrio}
+        </Link>
+      </p>
+    </section>
+  );
+}
+
+function GuidesList({ posts }: { posts: Post[] }) {
+  if (posts.length === 0) return null;
+  return (
+    <section className="detail-section" aria-labelledby="guias-rel">
+      <h2 id="guias-rel">Guías para leer antes de ir</h2>
+      <ul className="link-list">
+        {posts.map((p) => (
+          <li key={p.slug}>
+            <Link to={postPath(p.slug)}>{p.title}</Link>
+            {p.tags?.[0] && <span className="link-list-meta"> · {BLOG_TAGS[p.tags[0]].label}</span>}
+          </li>
+        ))}
+      </ul>
+    </section>
+  );
+}
+
+function Faq({ items }: { items: Array<{ q: string; a: string }> }) {
+  return (
+    <section className="detail-section" aria-labelledby="faq-lugar">
+      <h2 id="faq-lugar">Preguntas frecuentes</h2>
+      <dl className="faq">
+        {items.map((i) => (
+          <div key={i.q} className="faq-item">
+            <dt>{i.q}</dt>
+            <dd>{i.a}</dd>
+          </div>
+        ))}
+      </dl>
+    </section>
+  );
+}
+
+/** Preguntas de un lugar armadas con sus datos (nada inventado). También van al JSON-LD. */
+export function placeFaq(p: Place): Array<{ q: string; a: string }> {
+  return [
+    { q: `¿Dónde queda ${p.name}?`, a: `En ${p.barrio}, en la zona ${p.zone === 'Escapadas' ? 'de escapadas cerca de Buenos Aires' : `${p.zone} de Buenos Aires`}. En “Cómo llegar” tenés el recorrido desde donde estés.` },
+    {
+      q: `¿Hay que pagar entrada en ${p.name}?`,
+      a: p.free
+        ? 'No: es un espacio público abierto, sin entrada.'
+        : 'Depende de la actividad o del día. No publicamos precios porque cambian: confirmalo en el sitio oficial antes de ir.',
+    },
+    ...(p.kids ? [{ q: `¿Se puede ir con chicos a ${p.name}?`, a: 'Sí: es uno de los lugares de nuestra guía pensados también para ir con chicos.' }] : []),
+  ];
+}
+
+function PlaceDetail({ place: p }: { place: Place }) {
+  const d = PLACE_DETAILS[p.id];
+  const hasBarrioPage = BARRIOS_WITH_PAGE.includes(p.barrio);
+  const near = (() => {
+    const same = PLACES.filter((x) => x.id !== p.id && x.barrio === p.barrio);
+    const zone = PLACES.filter((x) => x.id !== p.id && x.zone === p.zone && x.barrio !== p.barrio);
+    return [...same, ...zone].slice(0, 3);
+  })();
+  const guides = guidesAbout((post) => post.blocks.some((b) => b.type === 'places' && b.ids.includes(p.id)) || postText(post).includes(p.name));
+  return (
+    <article className="place-detail">
+      <Breadcrumbs trail={[['Lugares', PLACES_PATH], [p.zone, `${PLACES_PATH}?zona=${zoneSlug(p.zone)}`], [p.name, placePath(p.id)]]} />
+      <div className="card-top">
+        <span className="badge badge--category">{p.kind}</span>
+        {p.free && <span className="badge badge--free">Gratis</span>}
+        {p.kids && <span className="badge badge--ticket">Con chicos</span>}
+      </div>
+      <PageHeading title={p.name} />
+      <p className="event-where">
+        {hasBarrioPage ? <Link to={barrioPath(barrioSlug(p.barrio))}>{p.barrio}</Link> : p.barrio} · {p.zone}
+      </p>
+      <div className="detail-photo">
+        <CardPhoto src={placePhotoSrc(p.id)} alt={`${p.name}, ${p.barrio}`} priority />
+      </div>
+      <p className="lead">{p.why}</p>
+      {d && <p>{d.about}</p>}
+      {d && (
+        <p className="tip">
+          <strong>Consejo:</strong> {d.tip}
+        </p>
+      )}
+      <p className="card-actions">
+        <a className="btn btn--primary" href={placeMapUrl(p)} target="_blank" rel="noopener noreferrer" data-ev="directions_click" data-ev-type="place" data-ev-id={p.id}>
+          Cómo llegar<span className="visually-hidden"> (se abre en otra pestaña)</span>
+        </a>
+      </p>
+      <p className="agenda-source">Antes de ir, confirmá días, horarios y precios en el sitio oficial del lugar: cambian seguido.</p>
+      <AgendaList barrio={p.barrio} />
+      {near.length > 0 && (
+        <section className="detail-section" aria-labelledby="cerca">
+          <h2 id="cerca">Cerca de {p.name}</h2>
+          <ul className="card-list">
+            {near.map((x) => (
+              <li key={x.id}>
+                <PlaceCard place={x} />
+              </li>
+            ))}
+          </ul>
+        </section>
+      )}
+      <GuidesList posts={guides} />
+      <Faq items={placeFaq(p)} />
+    </article>
+  );
+}
+
+/** Preguntas de un barrio armadas con la guía. */
+export function barrioFaq(barrio: string): Array<{ q: string; a: string }> {
+  const places = PLACES.filter((p) => p.barrio === barrio);
+  const free = places.filter((p) => p.free);
+  const kids = places.filter((p) => p.kids);
+  return [
+    { q: `¿Qué hacer en ${barrio}?`, a: `${BARRIO_INTROS[barrio]} En nuestra guía: ${places.map((p) => p.name).join(', ')}.` },
+    ...(free.length > 0 ? [{ q: `¿Qué hay gratis en ${barrio}?`, a: `${free.map((p) => p.name).join(', ')}: espacios públicos sin entrada. Además, la agenda marca las actividades gratis de cada semana.` }] : []),
+    ...(kids.length > 0 ? [{ q: `¿Qué hacer con chicos en ${barrio}?`, a: `${kids.map((p) => p.name).join(', ')}.` }] : []),
+  ];
+}
+
+function BarrioPage({ barrio }: { barrio: string }) {
+  const places = PLACES.filter((p) => p.barrio === barrio);
+  const guides = guidesAbout((post) => postText(post).includes(barrio) || post.title.includes(barrio));
+  return (
+    <article className="place-detail">
+      <Breadcrumbs trail={[['Lugares', PLACES_PATH], [barrio, barrioPath(barrioSlug(barrio))]]} />
+      <PageHeading title={`Qué hacer en ${barrio}`} />
+      <p className="lead">{BARRIO_INTROS[barrio]}</p>
+      <section className="detail-section" aria-labelledby="lugares-barrio">
+        <h2 id="lugares-barrio">Lugares para ir en {barrio}</h2>
+        <ul className="card-list">
+          {places.map((p) => (
+            <li key={p.id}>
+              <PlaceCard place={p} />
+            </li>
+          ))}
+        </ul>
+      </section>
+      <AgendaList barrio={barrio} />
+      <GuidesList posts={guides} />
+      <Faq items={barrioFaq(barrio)} />
+    </article>
+  );
+}
+
+/** Barrios con página, para enlazarlos desde /lugares. */
+export function BarrioLinks() {
+  return (
+    <nav className="barrio-links" aria-labelledby="barrios-titulo">
+      <h2 id="barrios-titulo" className="section-title">
+        Barrio por barrio
+      </h2>
+      <ul className="chip-row">
+        {BARRIOS_WITH_PAGE.map((b) => (
+          <li key={b}>
+            <Link to={barrioPath(barrioSlug(b))} className="btn btn--chip">
+              {b}
+            </Link>
+          </li>
+        ))}
+      </ul>
+    </nav>
+  );
+}
+
+/** /lugares/:id y /barrios/:slug. */
+export function PlaceOrBarrio({ id, barrio }: { id?: string; barrio?: string }) {
+  if (id) {
+    const place = PLACES.find((p) => p.id === id);
+    return place ? <PlaceDetail place={place} /> : <NotFoundPage />;
+  }
+  const name = barrio ? barrioFromSlug(barrio) : null;
+  return name ? <BarrioPage barrio={name} /> : <NotFoundPage />;
+}

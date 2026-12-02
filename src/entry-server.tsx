@@ -5,14 +5,14 @@ import { renderToString } from 'react-dom/server';
 import { openDataFiles } from './seo/openData';
 import { App } from './App';
 import { BlogRoute } from './pages/BlogPage';
-import { PlacesPage } from './pages/PlacesPage';
+import { PlacesRoute } from './pages/PlacesPage';
 import { HomeGuides } from './pages/HomeGuides';
 import { VisitPage } from './pages/VisitPage';
 import { HowItWorksPage } from './pages/HowItWorksPage';
 import { ssrComponents } from './ssrComponents';
 
 ssrComponents.Blog = BlogRoute;
-ssrComponents.Places = PlacesPage;
+ssrComponents.Places = PlacesRoute;
 ssrComponents.Guides = HomeGuides;
 ssrComponents.Visit = VisitPage;
 ssrComponents.How = HowItWorksPage;

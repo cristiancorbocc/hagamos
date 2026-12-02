@@ -40,7 +40,7 @@ export function EventDetailPage({ id, events = AGENDA_EVENTS, now }: { id: strin
       </div>
       <PageHeading title={displayTitle(e.title)} className="detail-title" />
       <div className="detail-photo">
-        <CardPhoto {...eventPhoto(e)} priority />
+        <CardPhoto {...eventPhoto(e)} alt={eventPhoto(e).illustrative ? '' : (e.venue ?? '')} priority />
       </div>
       <p className="lead event-when-lead">
         {formatDates(e, today)}

@@ -4,6 +4,7 @@ import { PlaceCard } from '../components/PlaceCard';
 import { PHOTO_CREDITS_ID, PLACES, PLACE_ZONES, placesIn, type PlaceZone } from '../places/places';
 import { PLACE_PHOTOS } from '../places/photos';
 import { EXTRA_PHOTOS } from '../photos/credits';
+import { BarrioLinks, PlaceOrBarrio } from './PlaceDetailPages';
 
 const ZONE_TITLE: Record<PlaceZone, string> = {
   Centro: 'Centro',
@@ -86,6 +87,8 @@ export function PlacesPage() {
         Lugares elegidos por Che, hagamos. No publicamos horarios ni precios porque cambian seguido: antes de ir, confirmá en
         el sitio oficial de cada lugar.
       </p>
+      <BarrioLinks />
+
       <section className="photo-credits" id={PHOTO_CREDITS_ID} aria-labelledby="creditos-titulo">
         <h2 id="creditos-titulo">Créditos de las fotos</h2>
         <p>Todas las fotos son de Wikimedia Commons, con licencias libres. Gracias a sus autores.</p>
@@ -113,4 +116,9 @@ export function PlacesPage() {
       </section>
     </div>
   );
+}
+
+/** /lugares, /lugares/:id y /barrios/:slug (todo en el mismo archivo que se baja aparte). */
+export function PlacesRoute({ id, barrio }: { id?: string; barrio?: string }) {
+  return id || barrio ? <PlaceOrBarrio id={id} barrio={barrio} /> : <PlacesPage />;
 }

@@ -20,7 +20,7 @@ import { AppStateProvider, useAppState, type AppStateProviderProps } from './sta
 const SocialPage = lazy(() => import('./pages/SocialPage').then((m) => ({ default: m.SocialPage })));
 // Blog: se baja solo al abrirlo.
 // Lugares (con los créditos de las fotos): se baja solo al abrirlo.
-const LazyPlaces = lazy(() => import('./pages/PlacesPage').then((m) => ({ default: m.PlacesPage })));
+const LazyPlaces = lazy(() => import('./pages/PlacesPage').then((m) => ({ default: m.PlacesRoute })));
 // Páginas que casi nunca son la primera que se abre: se bajan aparte.
 const LazyVisit = lazy(() => import('./pages/VisitPage').then((m) => ({ default: m.VisitPage })));
 const LazyHow = lazy(() => import('./pages/HowItWorksPage').then((m) => ({ default: m.HowItWorksPage })));
@@ -86,7 +86,7 @@ function Routes() {
       const Places = ssrComponents.Places ?? LazyPlaces;
       return (
         <Suspense fallback={<p role="status">Cargando…</p>}>
-          <Places />
+          <Places key={route.id ?? route.barrio ?? 'all'} id={route.id} barrio={route.barrio} />
         </Suspense>
       );
     }

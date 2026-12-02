@@ -5,7 +5,14 @@ import { renderPage } from '../entry-server';
 import { makeMission } from '../test/fixtures';
 import type { AgendaEvent } from '../events/importer';
 import { BLOG_TAG_IDS, POSTS, postPath } from '../blog/posts';
+import { barrioSlug } from '../events/zones';
+import { BARRIO_INTROS } from '../places/details';
+import { PLACES } from '../places/places';
 
+const PLACE_PAGES = [
+  ...PLACES.map((p) => [`/lugares/${p.id}`, `lugares/${p.id}.html`]),
+  ...Object.keys(BARRIO_INTROS).map((b) => [`/barrios/${barrioSlug(b)}`, `barrios/${barrioSlug(b)}.html`]),
+];
 const TAGS_USED = BLOG_TAG_IDS.filter((t) => POSTS.some((p) => p.status === 'published' && p.tags?.includes(t)));
 import { FAQ } from './faq';
 import {
@@ -70,6 +77,7 @@ describe('páginas y metadatos', () => {
       ['/agenda', 'agenda.html'],
       ['/como-funciona', 'como-funciona.html'],
       ['/lugares', 'lugares.html'],
+      ...PLACE_PAGES,
       ['/blog', 'blog.html'],
       ...POSTS.filter((p) => p.status === 'published').map((p) => [postPath(p.slug), `blog/${p.slug}.html`]),
       ...TAGS_USED.map((t) => [`/blog/tema/${t}`, `blog/tema/${t}.html`]),
@@ -128,7 +136,7 @@ describe('archivos para buscadores', () => {
   it('sitemap con todas las páginas listadas', () => {
     const xml = sitemapXml(seoPages([mission]), '2026-11-10');
     expect(xml).toContain(`<loc>${SITE_URL}/idea/idea-x</loc>`);
-    expect(xml.match(/<url>/g)).toHaveLength(7 + POSTS.filter((p) => p.status === 'published').length + TAGS_USED.length);
+    expect(xml.match(/<url>/g)).toHaveLength(7 + POSTS.filter((p) => p.status === 'published').length + TAGS_USED.length + PLACE_PAGES.length);
   });
 
   it('llms.txt enumera las ideas con enlace', () => {

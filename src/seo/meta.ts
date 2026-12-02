@@ -14,9 +14,11 @@ import { AGE_INFO, FAMILY_FAQ, FAMILY_PATH, agePath, familyPlans } from '../fami
 import { LANDINGS } from '../events/landings';
 import { startDateTime } from '../events/times';
 import { filterEvents } from '../events/agenda';
-import { zoneOf } from '../events/zones';
+import { barrioSlug, zoneOf } from '../events/zones';
 import { VISIT_FAQ, VISIT_PATH } from '../visit/visit';
-import { PLACES, PLACES_PATH, placeMapUrl } from '../places/places';
+import { PLACES, PLACES_PATH, barrioPath, placeMapUrl, placePath, placePhotoSrc } from '../places/places';
+import { BARRIO_INTROS, PLACE_DETAILS } from '../places/details';
+import { barrioFaq, placeFaq } from '../pages/PlaceDetailPages';
 import { BLOG_PATH, BLOG_TAGS, BLOG_TAG_IDS, POSTS, postPath, postText, tagPath, type Post } from '../blog/posts';
 import { FAQ } from './faq';
 
@@ -66,6 +68,64 @@ export function faqLd(entries: ReadonlyArray<{ question: string; answer: string 
 }
 
 /** Lugares recomendados como lista de atracciones turísticas (sin horarios ni precios). */
+/** Una página por lugar (TouristAttraction) y una por barrio con dos o más lugares (CollectionPage). */
+function placeDetailPages(): PageMeta[] {
+  const places = PLACES.map<PageMeta>((p) => {
+    const d = PLACE_DETAILS[p.id];
+    return {
+      path: placePath(p.id),
+      file: `lugares/${p.id}.html`,
+      title: `${p.name}: qué es, qué hacer y cómo llegar · ${SITE_NAME}`,
+      description: clip(`${p.why} ${p.free ? 'Gratis.' : ''} En ${p.barrio}, Buenos Aires: consejos, qué hay cerca y cómo llegar.`.replace(/\s+/g, ' ')),
+      type: 'website' as const,
+      jsonLd: [
+        {
+          '@context': 'https://schema.org',
+          '@type': 'TouristAttraction',
+          name: p.name,
+          description: d ? `${p.why} ${d.about}` : p.why,
+          url: absoluteUrl(placePath(p.id)),
+          image: absoluteUrl(placePhotoSrc(p.id)),
+          isAccessibleForFree: p.free === true,
+          address: { '@type': 'PostalAddress', addressLocality: p.zone === 'Escapadas' ? p.barrio : `${p.barrio}, Buenos Aires`, addressCountry: p.barrio === 'Colonia' ? 'UY' : 'AR' },
+          ...(p.kids ? { touristType: 'Familias con chicos' } : {}),
+        },
+        faqLd(placeFaq(p).map((i) => ({ question: i.q, answer: i.a }))),
+        crumbsLd([['Lugares', PLACES_PATH], [p.name, placePath(p.id)]]),
+      ],
+      listed: true,
+    };
+  });
+  const barrios = Object.keys(BARRIO_INTROS).map<PageMeta>((b) => {
+    const list = PLACES.filter((p) => p.barrio === b);
+    const path = barrioPath(barrioSlug(b));
+    return {
+      path,
+      file: `barrios/${barrioSlug(b)}.html`,
+      title: `Qué hacer en ${b}, Buenos Aires: lugares, agenda y guías · ${SITE_NAME}`,
+      description: clip(BARRIO_INTROS[b]!),
+      type: 'website' as const,
+      jsonLd: [
+        {
+          '@context': 'https://schema.org',
+          '@type': 'CollectionPage',
+          name: `Qué hacer en ${b}`,
+          url: absoluteUrl(path),
+          inLanguage: 'es-AR',
+          mainEntity: {
+            '@type': 'ItemList',
+            itemListElement: list.map((p, i) => ({ '@type': 'ListItem', position: i + 1, url: absoluteUrl(placePath(p.id)), name: p.name })),
+          },
+        },
+        faqLd(barrioFaq(b).map((i) => ({ question: i.q, answer: i.a }))),
+        crumbsLd([['Lugares', PLACES_PATH], [b, path]]),
+      ],
+      listed: true,
+    };
+  });
+  return [...places, ...barrios];
+}
+
 export function placesLd(): JsonLd {
   return {
     '@context': 'https://schema.org',
@@ -394,6 +454,7 @@ export function seoPages(
       jsonLd: [placesLd(), crumbsLd([['Lugares', PLACES_PATH]])],
       listed: true,
     },
+    ...placeDetailPages(),
     ...blogPages(),
     ...familyPages(missions),
     ...landingPages(events, today),

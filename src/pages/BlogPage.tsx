@@ -5,6 +5,7 @@ import { PlaceCard } from '../components/PlaceCard';
 import { Fragment, useEffect, useRef } from 'react';
 import { trackEvent } from '../analytics/analytics';
 import { ScrollRail } from '../components/ScrollRail';
+import { Breadcrumbs } from '../components/Breadcrumbs';
 import {
   BLOG_PATH,
   BLOG_TAGS,
@@ -27,6 +28,8 @@ import { CardPhoto } from '../components/CardPhoto';
 import { Link } from '../router';
 import { useAppState } from '../state/AppState';
 
+/** Descripción de la foto de portada: el lugar que muestra. */
+const coverAlt = (id: string) => { const pl = PLACES.find((x) => x.id === id); return pl ? `${pl.name}, ${pl.barrio}` : ''; };
 const DATE_FMT = new Intl.DateTimeFormat('es-AR', { day: 'numeric', month: 'long', year: 'numeric', timeZone: 'UTC' });
 const formatDate = (iso: string) => DATE_FMT.format(new Date(`${iso}T00:00:00Z`));
 /** Minutos de lectura (unas 200 palabras por minuto, más las tarjetas). */
@@ -222,7 +225,7 @@ function PostCard({ post: p, headingLevel = 2, ev }: { post: Post; headingLevel?
   const track = ev ? { 'data-ev': ev, 'data-ev-type': 'post', 'data-ev-id': p.slug } : {};
   return (
     <article className="card photo-card" aria-labelledby={`post-${p.slug}`}>
-      {p.cover && <CardPhoto src={placePhotoSrc(p.cover)} />}
+      {p.cover && <CardPhoto src={placePhotoSrc(p.cover)} alt={coverAlt(p.cover)} />}
       <div className="card-top">
         {p.status === 'draft' && <span className="badge badge--draft">Borrador</span>}
         {(p.tags ?? []).slice(0, 2).map((t) => (
@@ -249,14 +252,12 @@ function PostView({ post }: { post: Post }) {
   const related = relatedPosts(post);
   return (
     <article className="blog-post">
-      <p className="detail-back">
-        <Link to={BLOG_PATH}>← Blog</Link>
-      </p>
+      <Breadcrumbs trail={[['Blog', BLOG_PATH], [post.title, postPath(post.slug)]]} />
       {post.status === 'draft' && <span className="badge badge--draft">Borrador</span>}
       <PageHeading title={post.title} />
       {post.cover && (
         <div className="detail-photo">
-          <CardPhoto src={placePhotoSrc(post.cover)} priority />
+          <CardPhoto src={placePhotoSrc(post.cover)} alt={coverAlt(post.cover)} priority />
         </div>
       )}
       <p className="lead">{post.description}</p>
@@ -303,11 +304,7 @@ function BlogIndex({ tag }: { tag?: BlogTag }) {
   const counts = BLOG_TAG_IDS.map((t) => [t, all.filter((p) => p.tags?.includes(t)).length] as const).filter(([, n]) => n > 0);
   return (
     <div className="blog">
-      {tag && (
-        <p className="detail-back">
-          <Link to={BLOG_PATH}>← Todas las guías</Link>
-        </p>
-      )}
+      {tag && <Breadcrumbs trail={[['Blog', BLOG_PATH], [BLOG_TAGS[tag].label, tagPath(tag)]]} />}
       <PageHeading title={tag ? `Guías: ${BLOG_TAGS[tag].label.toLowerCase()}` : 'Blog: guías para salir en Buenos Aires'} />
       <p className="lead lead--small">
         {tag ? BLOG_TAGS[tag].description : 'Guías cortas para decidir rápido. Elegí un tema o mirá todas.'}
