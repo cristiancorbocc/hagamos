@@ -5,7 +5,8 @@
 // Credenciales SOLO por variables de entorno (GitHub Secrets). Nunca se imprimen.
 //   IG_TOKEN, IG_USER_ID                                  → Instagram (API de Instagram con inicio de sesión de Instagram)
 //   TIKTOK_CLIENT_KEY, TIKTOK_CLIENT_SECRET, TIKTOK_REFRESH_TOKEN → TikTok (Content Posting API)
-//   TIKTOK_PRIVACY (por defecto SELF_ONLY hasta que TikTok apruebe la auditoría; después PUBLIC_TO_EVERYONE)
+//   TIKTOK_MODE: 'bandeja' (por defecto, hasta la auditoría: llega a la bandeja de TikTok y el dueño toca Publicar) o 'directo'
+//   TIKTOK_PRIVACY (solo en modo directo; por defecto PUBLIC_TO_EVERYONE)
 //   SOCIAL_PAUSED=true o el archivo content/social/PAUSA → no publica ni responde (freno de mano).
 import { existsSync, mkdirSync, readFileSync, writeFileSync } from 'node:fs';
 import { validatePost, validateReply } from './validate.mjs';
@@ -149,10 +150,31 @@ async function ttToken() {
   return data;
 }
 
+/**
+ * TikTok tiene dos modos:
+ * - 'bandeja' (por defecto hasta que TikTok apruebe la auditoría): la publicación llega lista a la bandeja de TikTok de la
+ *   cuenta (fotos + título + texto + música automática) y el dueño solo toca "Publicar". Sale pública.
+ * - 'directo' (variable TIKTOK_MODE=directo, después de la auditoría): se publica sola, con TIKTOK_PRIVACY.
+ * En bandeja va siempre como carrusel de fotos: así el texto y los hashtags llegan ya cargados.
+ */
 async function ttPublish(post, images, token, videoFile) {
+  const mode = env.TIKTOK_MODE === 'directo' ? 'directo' : 'bandeja';
+  if (mode === 'bandeja') {
+    const { data } = await api(`${TT}/v2/post/publish/content/init/`, {
+      method: 'POST',
+      token,
+      json: {
+        post_info: { title: post.tiktok.title, description: post.tiktok.caption },
+        source_info: { source: 'PULL_FROM_URL', photo_cover_index: 0, photo_images: images },
+        post_mode: 'MEDIA_UPLOAD',
+        media_type: 'PHOTO',
+      },
+    });
+    return { publish_id: data.publish_id, mode, format: 'photo', at: new Date().toISOString() };
+  }
   const info = await api(`${TT}/v2/post/publish/creator_info/query/`, { method: 'POST', token, json: {} });
   const allowed = info.data?.privacy_level_options ?? [];
-  const privacy = env.TIKTOK_PRIVACY || 'SELF_ONLY';
+  const privacy = env.TIKTOK_PRIVACY || 'PUBLIC_TO_EVERYONE';
   if (allowed.length && !allowed.includes(privacy)) throw new Error(`TikTok no permite la privacidad ${privacy} (permite: ${allowed.join(', ')})`);
   if (post.tiktok.format === 'video') {
     // Video: se sube el archivo directo (FILE_UPLOAD). Hasta 64 MB va en una sola parte.
@@ -172,7 +194,7 @@ async function ttPublish(post, images, token, videoFile) {
       body: bytes,
     });
     if (put.status !== 201 && put.status !== 200) throw new Error(`TikTok no aceptó el video (${put.status})`);
-    return { publish_id: data.publish_id, privacy, format: 'video', at: new Date().toISOString() };
+    return { publish_id: data.publish_id, mode, privacy, format: 'video', at: new Date().toISOString() };
   }
   const { data } = await api(`${TT}/v2/post/publish/content/init/`, {
     method: 'POST',
@@ -184,7 +206,7 @@ async function ttPublish(post, images, token, videoFile) {
       media_type: 'PHOTO',
     },
   });
-  return { publish_id: data.publish_id, privacy, at: new Date().toISOString() };
+  return { publish_id: data.publish_id, mode, privacy, format: 'photo', at: new Date().toISOString() };
 }
 
 async function ttSync(token) {
@@ -281,8 +303,9 @@ export async function main() {
       }
     }
     if (post.tiktok && isDue(post, published.tiktok, now) && ttReady()) {
-      const video = post.tiktok.format === 'video';
-      if (DRY) log(`[prueba] publicaría en TikTok ${video ? 'un video' : `${images.length} fotos`} (${env.TIKTOK_PRIVACY || 'SELF_ONLY'})`);
+      // En modo bandeja va siempre en fotos (el texto llega cargado); el video es para el modo directo.
+      const video = post.tiktok.format === 'video' && env.TIKTOK_MODE === 'directo';
+      if (DRY) log(`[prueba] publicaría en TikTok ${video ? 'un video' : `${images.length} fotos`} (${env.TIKTOK_MODE === 'directo' ? 'directo' : 'a la bandeja'})`);
       else {
         try {
           const tok = await ttToken();
@@ -292,7 +315,7 @@ export async function main() {
           if (!video) await waitForUrls(images);
           published.tiktok = await ttPublish(post, images, tok.access_token, videoFile);
           writeJson('content/social/datos/tiktok.json', await ttSync(tok.access_token));
-          report.push(`TikTok enviado (${published.tiktok.privacy})`);
+          report.push(`TikTok enviado (${published.tiktok.mode === 'bandeja' ? 'a la bandeja: falta tocar Publicar en TikTok' : published.tiktok.privacy})`);
         } catch (e) {
           failures.push(`TikTok: ${e.message}`);
         }

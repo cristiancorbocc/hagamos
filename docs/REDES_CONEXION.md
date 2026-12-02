@@ -53,7 +53,7 @@ El token de Instagram vence a los 60 días. El robot lo renueva, pero para guard
    - Terms of Service: `https://www.chehagamos.com/terminos`;
    - Privacy Policy: `https://www.chehagamos.com/privacidad`;
    - plataforma **Web** y URL `https://www.chehagamos.com`.
-3. Agregá los productos **Login Kit** y **Content Posting API**, y activá *Direct Post*. Pedí los permisos `user.info.basic`, `video.publish` y `video.list`.
+3. Agregá los productos **Login Kit** y **Content Posting API**, y activá *Direct Post*. Activá también *Upload* (subir a la bandeja). Pedí los permisos `user.info.basic`, `video.publish`, `video.upload` y `video.list`. Mientras no haya revisión aprobada, todo esto se hace en el **Sandbox** (y la cuenta va en *Target users*).
 4. En Login Kit, poné como Redirect URI `https://www.chehagamos.com/redes`.
 5. En **URL properties**, verificá el dominio `www.chehagamos.com`. TikTok te da un registro TXT: cargalo en Cloudflare → DNS, igual que hicimos con Google.
 6. Copiá el **Client key** y el **Client secret** y cargalos como secretos `TIKTOK_CLIENT_KEY` y `TIKTOK_CLIENT_SECRET`.
@@ -62,7 +62,8 @@ El token de Instagram vence a los 60 días. El robot lo renueva, pero para guard
    $env:TIKTOK_CLIENT_KEY="(client key)"; $env:TIKTOK_CLIENT_SECRET="(client secret)"; node scripts/social/tiktok-auth.mjs
    ```
    Abrí el link que aparece y aceptá. Después corré el mismo comando agregando, entre comillas, la dirección a la que te llevó TikTok (`https://www.chehagamos.com/redes?code=...`). Lo que imprime va como secreto `TIKTOK_REFRESH_TOKEN`.
-8. Pedí la **auditoría** desde Content Posting API → *Apply for audit*. **Hasta que TikTok la apruebe, sus reglas solo dejan publicar en modo privado.** Cuando la aprueben, creá la variable `TIKTOK_PRIVACY` = `PUBLIC_TO_EVERYONE` y desde ahí sale público.
+8. **Mientras TikTok no apruebe la revisión** (sus reglas no dejan publicar en público sin ella), cada publicación llega **lista a la bandeja de TikTok** de la cuenta, con fotos, título, texto y hashtags, y música automática. Te llega una notificación: abrís, tocás **Publicar** y sale pública (unos 10 segundos por día).
+9. Pedí la **revisión** (Production → *Submit for review*) con el video de demostración. Cuando la aprueben, cargá las llaves de Production en lugar de las del Sandbox, repetí la conexión y creá la variable `TIKTOK_MODE` = `directo`: desde ahí se publica sola, en público.
 
 ## Qué no se puede automatizar (reglas de las redes)
 - **Comentarios de TikTok:** TikTok no tiene una API oficial para responderlos. El agente los lee en las métricas, pero no puede contestarlos solo.
