@@ -265,7 +265,7 @@ describe('guardadas: quitar, deshacer y borrar datos', () => {
     await user.click(screen.getByRole('button', { name: 'Sí, borrar todo' }));
     expect(screen.queryByRole('link', { name: 'Arte en casa' })).not.toBeInTheDocument();
     expect(local!.getItem(GUEST_STORAGE_KEY)).toBeNull();
-    expect(screen.getByRole('status')).toHaveTextContent('borramos todo lo de la app');
+    expect(screen.getByRole('status')).toHaveTextContent('borramos todo lo del sitio');
   });
 
   it('persiste entre recargas', async () => {

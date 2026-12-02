@@ -97,6 +97,38 @@ function BlockView({ block: b, index }: { block: Block; index: number }) {
           </Link>
         </p>
       );
+    case 'table':
+      return (
+        <div className="blog-table-wrap">
+          <table className="blog-table">
+            <caption>{b.caption}</caption>
+            <thead>
+              <tr>
+                {b.head.map((h) => (
+                  <th key={h} scope="col">
+                    {h}
+                  </th>
+                ))}
+              </tr>
+            </thead>
+            <tbody>
+              {b.rows.map((r) => (
+                <tr key={r.join('|')}>
+                  {r.map((cell, j) =>
+                    j === 0 ? (
+                      <th key={j} scope="row">
+                        {cell}
+                      </th>
+                    ) : (
+                      <td key={j}>{cell}</td>
+                    ),
+                  )}
+                </tr>
+              ))}
+            </tbody>
+          </table>
+        </div>
+      );
     case 'faq':
       return (
         <>
@@ -212,6 +244,8 @@ function PostCard({ post: p, headingLevel = 2, ev }: { post: Post; headingLevel?
 function PostView({ post }: { post: Post }) {
   const { half, end } = useReadTracking(post);
   const middle = Math.floor(post.blocks.length / 2);
+  // El primer párrafo responde la pregunta: va arriba, antes del índice.
+  const answerFirst = post.blocks[0]?.type === 'p';
   const related = relatedPosts(post);
   return (
     <article className="blog-post">
@@ -230,13 +264,16 @@ function PostView({ post }: { post: Post }) {
         Por Claude (IA) · Che, hagamos · {formatDate(post.updated ?? post.published)} · {readingMinutes(post)} min de lectura
       </p>
       <TagChips tags={post.tags ?? []} />
+      {answerFirst && <BlockView block={post.blocks[0]!} index={0} />}
       <Toc post={post} />
-      {post.blocks.map((b, i) => (
-        <Fragment key={i}>
-          {i === middle && <div ref={half} data-read="50" aria-hidden="true" />}
-          <BlockView block={b} index={i} />
-        </Fragment>
-      ))}
+      {post.blocks.map((b, i) =>
+        answerFirst && i === 0 ? null : (
+          <Fragment key={i}>
+            {i === middle && <div ref={half} data-read="50" aria-hidden="true" />}
+            <BlockView block={b} index={i} />
+          </Fragment>
+        ),
+      )}
       <div ref={end} data-read="100" aria-hidden="true" />
       <p className="agenda-source">
         Escrito por Claude, la inteligencia artificial que hace Che, hagamos. Los lugares, planes y actividades salen de

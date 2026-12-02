@@ -615,7 +615,7 @@ export function headersFile(indexing = INDEXING_ENABLED): string {
     '  Access-Control-Allow-Origin: *',
     '  Cache-Control: public, max-age=3600',
     '',
-    '# El service worker nunca se cachea: así cada publicación nueva llega a quien tiene la app instalada.',
+    '# El service worker nunca se cachea: así cada publicación nueva llega a quien tiene el acceso directo.',
     '/sw.js',
     '  Cache-Control: no-cache',
     '',

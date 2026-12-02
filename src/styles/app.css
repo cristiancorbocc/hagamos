@@ -3192,3 +3192,43 @@ h3,
 .blog-related {
   margin-top: var(--s7, 3rem);
 }
+
+/* Tabla comparativa del blog: se desliza de costado en el celular, sin romper la página. */
+.blog-table-wrap {
+  overflow-x: auto;
+  margin: var(--s4) 0;
+  border: 1px solid var(--border);
+  border-radius: var(--r-card);
+  background: var(--surface);
+}
+
+.blog-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 0.9375rem;
+}
+
+.blog-table caption {
+  padding: var(--s3) var(--s4) 0;
+  text-align: left;
+  font-weight: 700;
+}
+
+.blog-table th,
+.blog-table td {
+  padding: var(--s2) var(--s4);
+  border-bottom: 1px solid var(--border);
+  text-align: left;
+  vertical-align: top;
+}
+
+.blog-table thead th {
+  font-size: 0.8125rem;
+  color: var(--ink-muted);
+  text-transform: uppercase;
+  letter-spacing: 0.03em;
+}
+
+.blog-table tbody tr:last-child > * {
+  border-bottom: 0;
+}

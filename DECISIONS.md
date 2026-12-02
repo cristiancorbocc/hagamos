@@ -416,3 +416,18 @@ Verificación: lint, typecheck, 310/310 tests, build con 20 páginas pre-renderi
   agenda y una nota de uso (confirmar horarios y precios, citar el link). Anunciados en llms.txt; CORS abierto.
 - Costo cero (archivos estáticos). Primer paso del “endpoint para LLM”: el segundo, si el dueño lo pide, es un servidor
   MCP de solo lectura en /mcp sobre estos mismos datos (Cloudflare Functions, plan gratis).
+
+## Iteración 32 (02/12/2026): estándar best-in-class y sitio, no app
+
+- Directivas del dueño: (1) todo contenido se piensa primero para SEO, GEO y AEO; (2) somos la guía de entretenimiento
+  número 1 del mundo para Buenos Aires: contenido best-in-class = calidad, bien organizado, fácil de leer para personas y
+  para IA, con UX/UI centrada en quien visita; (3) somos un sitio web, no una app: no mentir.
+- Escrito en CLAUDE.md, docs/PLAN_BLOG.md (“Estándar best-in-class”), la memoria y la rutina diaria.
+- Controles automáticos nuevos para lo publicado o actualizado desde el 02/12: respuesta directa de 25–70 palabras
+  primero, 600+ palabras propias, 4+ subtítulos, 2+ bloques con datos del sitio, 3–5 preguntas, título ≤ 65 caracteres,
+  descripción ≥ 120, sin muletillas de IA.
+- Bloque nuevo `table` (tablas comparativas: lo que más citan las IA; se desliza en el celular).
+- La respuesta directa ahora va antes del índice “En esta guía”.
+- Guía modelo: “Barrios de Buenos Aires” reescrita al estándar (tabla de zonas, subtítulos en forma de pregunta,
+  consejos locales, 4 preguntas frecuentes, dos botones).
+- Textos: “Instalar la app” → “Agregar a la pantalla de inicio”, y todo “la app” visible → “el sitio”.

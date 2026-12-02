@@ -52,4 +52,42 @@ describe('blog: calidad a escala', () => {
     const tomorrow = new Date(Date.now() + 36 * 3600 * 1000).toISOString().slice(0, 10);
     for (const p of POSTS) expect(p.published <= tomorrow, p.slug).toBe(true);
   });
+
+  it('las tablas están bien armadas (cada fila con tantas celdas como encabezados)', () => {
+    for (const p of POSTS)
+      for (const b of p.blocks)
+        if (b.type === 'table') {
+          expect(b.caption.trim(), p.slug).not.toBe('');
+          expect(b.head.length, p.slug).toBeGreaterThanOrEqual(2);
+          expect(b.rows.length, p.slug).toBeGreaterThanOrEqual(2);
+          for (const r of b.rows) expect(r.length, `${p.slug}: ${r[0]}`).toBe(b.head.length);
+        }
+  });
+});
+
+// Estándar best-in-class (directiva del dueño, 02/12/2026; docs/PLAN_BLOG.md): para lo publicado o actualizado desde el 02/12/2026.
+// Es el piso, no la meta.
+const BEST_FROM = '2026-12-02';
+describe('blog: estándar best-in-class', () => {
+  // Aplica a lo publicado o actualizado desde esa fecha (las guías viejas entran cuando se las mejora).
+  const posts = POSTS.filter((p) => (p.updated ?? p.published) >= BEST_FROM);
+  it.skipIf(posts.length === 0)('responde primero, es completo, usa datos del sitio y tiene título que entra en Google', () => {
+    for (const p of posts) {
+      const msg = p.slug;
+      const first = p.blocks[0];
+      expect(first?.type, msg).toBe('p');
+      const firstWords = first?.type === 'p' ? words(first.text).length : 0;
+      expect(firstWords, `${msg}: primer párrafo`).toBeGreaterThanOrEqual(25);
+      expect(firstWords, `${msg}: primer párrafo`).toBeLessThanOrEqual(70);
+      expect(words(postText(p)).length, msg).toBeGreaterThanOrEqual(600);
+      expect(p.blocks.filter((b) => b.type === 'h2').length, msg).toBeGreaterThanOrEqual(4);
+      expect(p.blocks.filter((b) => b.type === 'places' || b.type === 'placesWhere' || b.type === 'plans').length, msg).toBeGreaterThanOrEqual(2);
+      const faq = p.blocks.find((b) => b.type === 'faq');
+      expect(faq?.type === 'faq' ? faq.items.length : 0, msg).toBeGreaterThanOrEqual(3);
+      expect(p.title.length, `${msg}: título`).toBeLessThanOrEqual(65);
+      expect(p.description.length, `${msg}: descripción`).toBeGreaterThanOrEqual(120);
+      // Nada de muletillas genéricas de IA.
+      expect(postText(p), msg).not.toMatch(/en conclusión|sin duda alguna|ciudad vibrante|no te lo podés perder|sumergite/i);
+    }
+  });
 });

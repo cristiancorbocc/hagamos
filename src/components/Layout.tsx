@@ -98,7 +98,7 @@ export function Layout({ children }: { children: ReactNode }) {
         <div className="container">
           {storageHealth === 'unavailable' && (
             <p className="notice notice--warn" role="note">
-              Tu navegador no nos deja guardar nada (¿modo incógnito?). Podés usar la app igual, pero lo que guardes se pierde al cerrar la pestaña.
+              Tu navegador no nos deja guardar nada (¿modo incógnito?). Podés usar el sitio igual, pero lo que guardes se pierde al cerrar la pestaña.
             </p>
           )}
           {storageHealth === 'failed' && (

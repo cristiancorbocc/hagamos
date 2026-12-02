@@ -16,7 +16,9 @@ export type Block =
   | { type: 'plans'; audience?: 'couple' | 'friends' | 'group' | 'family'; ages?: AgeBand; freeOnly?: boolean; setting?: 'home' | 'out'; limit?: number }
   /** Botón a otra parte del sitio. */
   | { type: 'cta'; to: string; label: string }
-  | { type: 'faq'; items: Array<{ q: string; a: string }> };
+  | { type: 'faq'; items: Array<{ q: string; a: string }> }
+  /** Tabla comparativa (lo que más citan las IA): título, encabezados y filas, todas del mismo largo. */
+  | { type: 'table'; caption: string; head: string[]; rows: string[][] };
 
 export interface Post {
   slug: string;
@@ -92,6 +94,6 @@ export const postBySlug = (slug: string) => POSTS.find((p) => p.slug === slug) ?
 /** Texto plano del artículo (para el tiempo de lectura y para el resumen de buscadores). */
 export function postText(p: Post): string {
   return p.blocks
-    .map((b) => (b.type === 'p' || b.type === 'h2' ? b.text : b.type === 'list' ? b.items.join(' ') : b.type === 'faq' ? b.items.map((i) => `${i.q} ${i.a}`).join(' ') : ''))
+    .map((b) => (b.type === 'p' || b.type === 'h2' ? b.text : b.type === 'list' ? b.items.join(' ') : b.type === 'faq' ? b.items.map((i) => `${i.q} ${i.a}`).join(' ') : b.type === 'table' ? [b.caption, ...b.head, ...b.rows.flat()].join(' ') : ''))
     .join(' ');
 }

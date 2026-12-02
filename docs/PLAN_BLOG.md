@@ -5,12 +5,48 @@ cuando alguien pregunta "qué hacer en Buenos Aires…". Ritmo: **3 artículos n
 
 ## Antes que nada: dos condiciones para que sirva
 
-1. **El sitio todavía no se indexa.** `INDEXING_ENABLED = false` (src/config/site.ts) le dice a Google que no lo muestre,
-   a la espera de que el nombre esté aprobado (INPI). Mientras siga así, el blog no trae visitas desde Google: los artículos
-   se acumulan y empiezan a rendir el día que se active. Activarla es una decisión del dueño.
+1. **El sitio se indexa desde el 30/11/2026** en www.chehagamos.com, verificado en Google Search Console y en Bing
+   (el índice que usa ChatGPT). Todo lo que se publica lo ven Google y las IA.
 2. **Cantidad sin calidad castiga.** Google penaliza el "contenido a escala" que no aporta (política *scaled content abuse*).
    Por eso cada artículo tiene que pasar controles automáticos (src/blog/quality.test.ts) y responder algo concreto con
    datos propios del sitio: lugares, planes y la agenda viva. Si un día no hay 3 temas buenos, se escriben menos.
+
+## Estándar best-in-class (directiva del dueño, 02/12/2026)
+
+Che, hagamos es **la guía de entretenimiento número 1 del mundo para Buenos Aires**. Cada artículo tiene que ser la mejor
+respuesta que existe en internet para su búsqueda, y está pensado **primero para SEO, GEO y AEO**: que Google lo ponga
+arriba y que ChatGPT, Gemini, Perplexity y Claude lo citen. Si un artículo no llega a esta vara, no se publica.
+
+**Best-in-class = calidad, bien organizado y fácil de leer, para personas y para IA a la vez.** La persona que visita el
+sitio está en el centro: frases cortas, subtítulos que se escanean, la respuesta arriba, tablas en vez de párrafos largos
+cuando hay que comparar, fotos que ayudan a decidir y nada que haga trabajar de más. Lo que es claro para una persona
+también es lo que mejor entiende una IA. Somos un sitio web, no una app: nunca decir "app".
+
+**Responder primero (AEO/GEO)**
+- El primer párrafo responde la pregunta en 25 a 70 palabras, sin vueltas: es lo que copian los asistentes de IA.
+- Cada subtítulo es una pregunta o una respuesta concreta ("¿Qué hacer en San Telmo un domingo?", "Los 5 imperdibles").
+  Debajo de cada uno, la primera frase ya responde.
+- Al menos una tabla comparativa cuando ayuda a decidir (barrios, planes, lugares: para quién, qué hay, si es gratis,
+  con chicos sí/no). Las tablas y las listas son lo que más citan las IA.
+- Preguntas frecuentes reales (3 a 5): las que la gente busca. Cuando haya datos de Search Console, usar esas búsquedas.
+
+**Mejor que cualquier otra guía**
+- Específico y local: nombres reales, barrio, cómo combinar lugares en un recorrido, el mejor momento del día o de la
+  semana, qué llevar, qué evitar. Consejos de alguien que conoce la ciudad, en rioplatense, sin lugares comunes.
+- Datos propios del sitio, que nadie más tiene juntos: lugares de la guía, planes y la agenda viva (botón a /agenda con
+  el filtro que corresponde).
+- Nada de relleno ni frases genéricas de IA ("en conclusión", "sin duda", "una ciudad vibrante"). Cada párrafo aporta.
+- Nunca horarios ni precios (cambian): se dice "confirmalo en el sitio oficial".
+
+**SEO técnico de cada pieza**
+- Título de hasta 65 caracteres con la búsqueda al principio; descripción de 140 a 160 con un beneficio concreto.
+- `query` única (no competir con otro artículo), 1 a 3 `tags`, `cover` que represente el tema.
+- 3 o más links internos: lugares, planes, agenda, otra guía del mismo tema.
+- Frescura: un artículo de temporada se actualiza (`updated`) cada año; cualquier guía se revisa al menos cada 3 meses.
+
+**Controles automáticos** (src/blog/quality.test.ts, para lo publicado o actualizado desde el 02/12/2026): 600+ palabras de texto propio,
+4+ subtítulos, primer bloque = párrafo de 25 a 70 palabras, 3 a 5 preguntas frecuentes, 2+ bloques con datos del sitio,
+1+ botón a otra parte del sitio. Los controles son el piso, no la meta.
 
 ## Cómo se arma cada día
 

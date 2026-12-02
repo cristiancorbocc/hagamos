@@ -87,7 +87,7 @@ export type EventName =
   | 'blog_filter' // eligió un tema del blog (label = tema)
   | 'toc_click' // usó el índice de una guía
   | 'blog_related' // fue a otra guía desde “Seguí leyendo”
-  | 'install_app' // instaló la app
+  | 'install_app' // agregó el acceso directo a la pantalla de inicio
   | 'contact_click'; // tocó un link de contacto
 
 export type EventParams = Record<string, string | number | boolean | undefined>;

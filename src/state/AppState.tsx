@@ -295,7 +295,7 @@ export function AppStateProvider({
     setRecoveredNotice(false);
     announce(
       ok
-        ? 'Listo, borramos todo lo de la app en este dispositivo.'
+        ? 'Listo, borramos todo lo del sitio en este dispositivo.'
         : 'No pudimos borrar todo el almacenamiento del navegador. Probá borrar los datos del sitio desde la configuración del navegador.',
     );
   }, [local, sessionKV, announce]);

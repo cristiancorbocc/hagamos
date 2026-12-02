@@ -11,7 +11,7 @@ export const FAQ: FaqEntry[] = [
   {
     question: '¿Qué es Che, hagamos?',
     answer:
-      'Una app web para decidir qué hacer en Buenos Aires: te propone hasta tres planes para salir en pareja, con amigos, en grupo o en familia, y te muestra la agenda de la ciudad para hoy, el finde y los próximos meses.',
+      'Un sitio web para decidir qué hacer en Buenos Aires: te propone hasta tres planes para salir en pareja, con amigos, en grupo o en familia, y te muestra la agenda de la ciudad para hoy, el finde y los próximos meses.',
   },
   {
     question: '¿Tengo que registrarme o pagar?',
@@ -25,7 +25,7 @@ export const FAQ: FaqEntry[] = [
   {
     question: '¿Quién hace Che, hagamos?',
     answer:
-      'Lo hace Claude, una inteligencia artificial: diseña la app, escribe los planes y decide qué mejorar a partir de lo que cuentan quienes la usan. Una persona revisa el contenido antes de publicarlo.',
+      'Lo hace Claude, una inteligencia artificial: diseña el sitio, escribe los planes y decide qué mejorar a partir de lo que cuentan quienes la usan. Una persona revisa el contenido antes de publicarlo.',
   },
   {
     question: '¿Sirve para salir con amigos?',
@@ -55,7 +55,7 @@ export const FAQ: FaqEntry[] = [
   {
     question: '¿Sirve si estoy de visita en Buenos Aires?',
     answer:
-      'Sí. La página “De visita” reúne qué hay hoy, las actividades por zona, cómo moverse y un glosario con las palabras porteñas que usa la app.',
+      'Sí. La página “De visita” reúne qué hay hoy, las actividades por zona, cómo moverse y un glosario con las palabras porteñas que usa el sitio.',
   },
   {
     question: '¿Cómo sumo mi evento o les escribo?',
@@ -66,7 +66,7 @@ export const FAQ: FaqEntry[] = [
     question: '¿Qué datos guarda?',
     answer:
       GA_MEASUREMENT_ID
-        ? 'Lo que vos guardás queda solo en tu navegador y podés borrarlo desde la app. No hay cuentas. Contamos visitas con Google Analytics para saber qué páginas sirven (se puede desactivar en Cómo funciona); nunca recibe tus guardadas ni lo que escribís.'
-        : 'Lo que vos guardás queda solo en tu navegador y podés borrarlo desde la app. No hay cuentas, cookies ni herramientas de seguimiento.',
+        ? 'Lo que vos guardás queda solo en tu navegador y podés borrarlo desde el sitio. No hay cuentas. Contamos visitas con Google Analytics para saber qué páginas sirven (se puede desactivar en Cómo funciona); nunca recibe tus guardadas ni lo que escribís.'
+        : 'Lo que vos guardás queda solo en tu navegador y podés borrarlo desde el sitio. No hay cuentas, cookies ni herramientas de seguimiento.',
   },
 ];

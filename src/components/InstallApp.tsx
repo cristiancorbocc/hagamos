@@ -16,19 +16,19 @@ export function InstallApp() {
   if (available) {
     return (
       <div className="install-app">
-        <p className="install-title">Tenela a mano</p>
-        <p>Sumá Che, hagamos a tu pantalla de inicio: abre como una app y lo guardado anda sin conexión.</p>
+        <p className="install-title">Tené el sitio a mano</p>
+        <p>Sumá un acceso directo a Che, hagamos en tu pantalla de inicio: entrás con un toque y lo que guardaste se ve aunque no tengas conexión.</p>
         <button
           type="button"
           className="btn btn--primary"
           onClick={async () => {
             if (await promptInstall()) {
               trackEvent('install_app');
-              announce('¡Listo! Ya la tenés en tu pantalla de inicio.');
+              announce('¡Listo! Ya tenés el acceso directo en tu pantalla de inicio.');
             }
           }}
         >
-          Instalar la app
+          Agregar a la pantalla de inicio
         </button>
       </div>
     );
@@ -37,10 +37,10 @@ export function InstallApp() {
   if (ios) {
     return (
       <div className="install-app">
-        <p className="install-title">Tenela a mano</p>
+        <p className="install-title">Tené el sitio a mano</p>
         <p>
-          En el iPhone: tocá <strong>Compartir</strong> y después <strong>Agregar a inicio</strong>. Abre como una app y
-          lo guardado anda sin conexión.
+          En el iPhone: tocá <strong>Compartir</strong> y después <strong>Agregar a inicio</strong>. Entrás con un toque y lo
+          que guardaste se ve aunque no tengas conexión.
         </p>
       </div>
     );
