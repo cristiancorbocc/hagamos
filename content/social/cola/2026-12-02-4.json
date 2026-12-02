@@ -1,0 +1,77 @@
+{
+  "date": "2026-12-02",
+  "publishAt": "22:00",
+  "horarioDelDueno": true,
+  "pillar": "La noche porteña",
+  "link": "https://www.chehagamos.com/blog/que-hacer-en-buenos-aires-de-noche",
+  "sources": [
+    "src/blog/articulos/que-hacer-en-buenos-aires-de-noche.ts",
+    "src/places/places.ts#bar-el-federal",
+    "src/places/places.ts#la-catedral-club",
+    "src/places/places.ts#floreria-atlantico"
+  ],
+  "slides": [
+    {
+      "kind": "cover",
+      "title": "Son las 22 h en Buenos Aires. ¿Cuál de estos sos?",
+      "subtitle": "Acá la noche recién empieza."
+    },
+    {
+      "kind": "item",
+      "title": "El que recién va a cenar",
+      "lines": [
+        "Tranqui: acá a las 22 h es temprano",
+        "Bodegón en un edificio del siglo XIX",
+        "Bar El Federal, San Telmo"
+      ]
+    },
+    {
+      "kind": "item",
+      "title": "El que no sabe bailar tango (todavía)",
+      "lines": [
+        "Hay milongas con clase antes de arrancar",
+        "No hace falta saber nada",
+        "La Catedral Club, Almagro"
+      ]
+    },
+    {
+      "kind": "item",
+      "title": "El que busca el bar escondido",
+      "lines": [
+        "Se entra por una florería",
+        "y abajo hay una coctelería",
+        "Florería Atlántico, Retiro"
+      ]
+    },
+    {
+      "kind": "item",
+      "title": "El que ya está en pijama",
+      "lines": [
+        "Te respetamos",
+        "Guardalo para el finde",
+        "y etiquetá al que te saca de casa"
+      ]
+    },
+    {
+      "kind": "closing"
+    }
+  ],
+  "instagram": {
+    "caption": "Son las 22 h en Buenos Aires. ¿Cuál de estos sos? 🌙\n\n🍷 El que recién va a cenar: tranqui, acá es temprano. Bodegón en un edificio del siglo XIX: Bar El Federal, San Telmo.\n💃 El que no sabe bailar tango (todavía): hay milongas con clase antes de arrancar. La Catedral Club, Almagro.\n🌸 El que busca el bar escondido: se entra por una florería y abajo hay una coctelería. Florería Atlántico, Retiro.\n🛋️ El que ya está en pijama: te respetamos. Guardalo para el finde.\n\nComentá cuál sos 👇 y etiquetá al que siempre te saca de casa.\n\nMás planes de noche en chehagamos.com (link en la bio).\n\n#buenosairesdenoche #quehacerenbuenosaires #tangobuenosaires #planesbuenosaires #buenosaires",
+    "alt": [
+      "Placa naranja: son las 22 h en Buenos Aires, ¿cuál de estos sos? Acá la noche recién empieza.",
+      "Placa: el que recién va a cenar. A las 22 h es temprano; bodegón en un edificio del siglo XIX, Bar El Federal en San Telmo.",
+      "Placa: el que no sabe bailar tango todavía. Milongas con clase antes de arrancar, La Catedral Club en Almagro.",
+      "Placa: el que busca el bar escondido. Se entra por una florería y abajo hay una coctelería, Florería Atlántico en Retiro.",
+      "Placa: el que ya está en pijama. Te respetamos; guardalo para el finde y etiquetá al que te saca de casa.",
+      "Placa de cierre: todo esto y mucho más en chehagamos.com."
+    ],
+    "format": "reel",
+    "manual": true
+  },
+  "tiktok": {
+    "title": "Son las 22 h en Buenos Aires. ¿Cuál de estos sos?",
+    "caption": "Son las 22 h en Buenos Aires y la noche recién empieza 🌙 ¿Cuál sos: el que recién cena, el que quiere aprender tango, el del bar escondido o el que ya está en pijama? Comentá 👇 Más planes de noche en chehagamos.com (link en la bio) #buenosairesdenoche #quehacerenbuenosaires #tangobuenosaires #planesbuenosaires #buenosaires",
+    "format": "photo"
+  }
+}

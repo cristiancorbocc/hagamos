@@ -134,4 +134,13 @@ describe('historias y textos de TikTok', () => {
     expect(html).toContain('utm_campaign=historia');
     expect(html).not.toContain('Copiar texto de TikTok');
   });
+  it('un reel manual se ofrece para descargar con su texto (lo sube el dueño con música)', async () => {
+    // @ts-expect-error módulo JS de scripts sin tipos
+    const { captionsHtml } = await import('../../scripts/social/captions.mjs');
+    const html = captionsHtml([
+      { stem: '2026-12-02-4', post: { date: '2026-12-02', publishAt: '22:00', link: 'https://www.chehagamos.com/blog/x', slides: [{ title: 'X' }], instagram: { format: 'reel', manual: true, caption: 'Hola' } } },
+    ]);
+    expect(html).toContain('href="/redes/v/2026-12-02-4.mp4" download');
+    expect(html).toContain('Copiar texto de Instagram');
+  });
 });

@@ -331,7 +331,7 @@ export async function main() {
     const images = post.slides.map((_, i) => `${SITE}/redes/p/${stem}/${String(i + 1).padStart(2, '0')}.jpg`);
     const videoUrl = `${SITE}/redes/v/${stem}.mp4`;
     const videoFile = `public/redes/v/${stem}.mp4`;
-    if (post.instagram && isDue(post, published.instagram, now) && igReady()) {
+    if (post.instagram && !post.instagram.manual && isDue(post, published.instagram, now) && igReady()) {
       const reel = post.instagram.format === 'reel';
       if (DRY) log(`[prueba] publicaría en Instagram ${reel ? 'un reel' : `${images.length} placas`}`);
       else {

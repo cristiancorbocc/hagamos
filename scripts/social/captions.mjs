@@ -48,9 +48,17 @@ export function captionsHtml(entries) {
   <input id="l${i}" readonly value="${esc(storyLink(post.link))}">
   <button type="button" data-copy="l${i}">Copiar link</button>`
           : '';
+      // Reel manual: el dueño lo sube desde el celular con un audio de Instagram (la API no permite música).
+      const manual = post.instagram?.manual
+        ? `
+  <p class="label">Instagram: reel para subir vos, con música</p>
+  <a class="download" href="/redes/v/${esc(stem)}.mp4" download>Descargar video</a>
+  <textarea id="i${i}" readonly rows="6">${esc(post.instagram.caption)}</textarea>
+  <button type="button" data-copy="i${i}">Copiar texto de Instagram</button>`
+        : "";
       return `<article>
   <p class="when">${esc(when)}</p>
-  <h2>${esc(post.slides[0]?.title ?? stem)}</h2>${tiktok}${story}
+  <h2>${esc(post.slides[0]?.title ?? stem)}</h2>${tiktok}${manual}${story}
 </article>`;
     })
     .join('\n');
@@ -67,6 +75,7 @@ export function captionsHtml(entries) {
   main { max-width: 560px; margin: 0 auto; padding: 20px 16px 48px; }
   h1 { font-size: 22px; margin: 0 0 4px; }
   .intro { margin: 0 0 20px; color: #555; }
+  .download { display: inline-block; margin: 4px 0 10px; padding: 10px 16px; border-radius: 10px; background: #FF4F1F; color: #fff; font-weight: 700; text-decoration: none; }
   article { background: #fff; border-radius: 14px; padding: 16px; margin: 0 0 16px; box-shadow: 0 1px 3px rgba(0,0,0,.08); }
   .when { margin: 0; font-size: 13px; color: #FF4A1C; font-weight: 700; text-transform: capitalize; }
   h2 { font-size: 18px; margin: 4px 0 10px; }
