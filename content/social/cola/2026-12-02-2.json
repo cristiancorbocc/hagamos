@@ -1,0 +1,74 @@
+{
+  "date": "2026-12-02",
+  "publishAt": "19:30",
+  "pillar": "Calor en la ciudad",
+  "link": "https://www.chehagamos.com/blog/piletas-en-buenos-aires-para-pasar-el-dia",
+  "sources": [
+    "src/blog/articulos/piletas-en-buenos-aires-para-pasar-el-dia.ts"
+  ],
+  "slides": [
+    {
+      "kind": "cover",
+      "title": "¿Dónde hay pileta en Buenos Aires para pasar el día?",
+      "subtitle": "Lo que ya abrió y cuánto sale, diciembre 2026."
+    },
+    {
+      "kind": "item",
+      "title": "Parque Norte ya abrió",
+      "lines": [
+        "Del 28/11 al 28/02 · Av. Cantilo y Güiraldes",
+        "$20.000 lun a vie · $24.000 finde y feriados",
+        "3 piletas grandes, sector chicos y +18"
+      ]
+    },
+    {
+      "kind": "item",
+      "title": "Cómo llegar a Parque Norte",
+      "lines": [
+        "Colectivos 28, 33, 37, 42, 45, 107 y 160",
+        "Tren Belgrano Norte: Ciudad Universitaria",
+        "No vende entradas por internet"
+      ]
+    },
+    {
+      "kind": "item",
+      "title": "Las 12 piletas de la Ciudad",
+      "lines": [
+        "Temporada 2026-27: todavía sin fecha",
+        "Verano 2026: $5.500 + $2.500 el parque",
+        "Direcciones y horarios en la guía"
+      ],
+      "photo": "/fotos/pool/blog-piletas-en-buenos-aires-para-pasar-el-dia-01.webp",
+      "credit": "Foto: Roberto Fiadone / Wikimedia Commons (CC BY-SA 4.0)"
+    },
+    {
+      "kind": "item",
+      "title": "Para el día de pileta",
+      "lines": [
+        "Protector, gorra, agua y ojotas",
+        "El finde, andá temprano",
+        "Evitá el sol del mediodía"
+      ]
+    },
+    {
+      "kind": "closing"
+    }
+  ],
+  "instagram": {
+    "caption": "¿Dónde hay pileta en Buenos Aires para pasar el día? Esto es lo que ya abrió, con precios verificados en las fuentes oficiales.\n\n🏊 Parque Norte abrió el 28/11 y sigue hasta el 28/02. Entrada con pileta: $20.000 de lunes a viernes, $24.000 fines de semana y feriados. Tres piletas grandes, sector para chicos y La Mansa, solo para mayores de 18. Av. Cantilo y Güiraldes; colectivos 28, 33, 37, 42, 45, 107 y 160 o tren Belgrano Norte hasta Ciudad Universitaria. No vende entradas por internet.\n\n🏙️ Las 12 piletas de la Ciudad todavía no anunciaron la temporada 2026-27. En el verano 2026 la pileta salía $5.500 más $2.500 la entrada al parque.\n\nLa guía completa, con las 12 direcciones y horarios, en chehagamos.com (link en la bio).\n\nGuardalo para el primer día de calor y mandáselo a quien siempre dice \"hagamos algo\".\n\n#piletasbuenosaires #parquenorte #quehacerenbuenosaires #veranoenbuenosaires #buenosaires",
+    "alt": [
+      "Placa naranja con la pregunta dónde hay pileta en Buenos Aires para pasar el día, diciembre 2026.",
+      "Placa de Parque Norte: abierto del 28 de noviembre al 28 de febrero, 20.000 pesos de lunes a viernes y 24.000 el finde.",
+      "Placa de cómo llegar a Parque Norte: colectivos 28, 33, 37, 42, 45, 107 y 160 o tren Belgrano Norte.",
+      "Pileta al aire libre del Parque Chacabuco y placa de las 12 piletas de la Ciudad: temporada 2026-27 sin fecha, en el verano 2026 costaban 5.500 pesos más la entrada al parque.",
+      "Placa con consejos para un día de pileta: protector, gorra, agua, ojotas, ir temprano y evitar el sol del mediodía.",
+      "Placa de cierre: todo esto y mucho más en chehagamos.com."
+    ],
+    "format": "reel"
+  },
+  "tiktok": {
+    "title": "¿Dónde hay pileta en Buenos Aires para pasar el día?",
+    "caption": "Piletas en Buenos Aires para pasar el día: Parque Norte ya abrió ($20.000 lun a vie, $24.000 finde) y las 12 de la Ciudad todavía sin fecha. Guía completa en chehagamos.com (link en la bio). #piletasbuenosaires #parquenorte #quehacerenbuenosaires #veranoenbuenosaires #buenosaires",
+    "format": "video"
+  }
+}
