@@ -108,7 +108,8 @@ describe('página propia por actividad', () => {
     );
     expect(screen.getByRole('heading', { level: 1 })).toHaveTextContent('Esperando a Godot');
     expect(screen.getByText('Días y horarios')).toBeInTheDocument();
-    expect(screen.getByText(/Teatro Regio/)).toBeInTheDocument();
+    expect(screen.getAllByText(/Teatro Regio/).length).toBeGreaterThan(0);
+    expect(screen.getByText(/es una propuesta de teatro en Teatro Regio/)).toBeInTheDocument();
     for (const name of [/^Entradas/, /^WhatsApp/, /^Agendar/, /^Cómo llegar/, /^Más info en la fuente/]) {
       expect(screen.getByRole('link', { name })).toBeInTheDocument();
     }

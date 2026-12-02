@@ -1,7 +1,9 @@
+import { Fragment } from 'react';
 import { EventActions } from '../components/EventActions';
 import { CardPhoto } from '../components/CardPhoto';
 import { eventPhoto } from '../photos/eventPhoto';
 import { PageHeading } from '../components/PageHeading';
+import { eventSummary } from '../events/eventSummary';
 import { AGENDA_EVENTS, displayTitle, formatDates, nextDate } from '../events/agenda';
 import { eventTimeLine } from '../events/times';
 import { todayInBuenosAires, type AgendaEvent } from '../events/importer';
@@ -30,6 +32,7 @@ export function EventDetailPage({ id, events = AGENDA_EVENTS, now }: { id: strin
   const zone = zoneOf(e);
   const photo = eventPhoto(e, AGENDA_EVENTS);
   const nextTime = eventTimeLine(e, nextDate(e, today), today);
+  const summary = eventSummary(e, today);
   return (
     <article className="detail">
       <p className="detail-back">
@@ -77,9 +80,22 @@ export function EventDetailPage({ id, events = AGENDA_EVENTS, now }: { id: strin
         </div>
       </dl>
 
+      <p className="event-summary">{summary.text}</p>
       {e.description && <p>{e.description}</p>}
 
       <EventActions event={e} />
+
+      <section className="agenda-faq" aria-labelledby="event-faq-title">
+        <h2 id="event-faq-title">Preguntas frecuentes</h2>
+        <dl>
+          {summary.faq.map((f) => (
+            <Fragment key={f.q}>
+              <dt>{f.q}</dt>
+              <dd>{f.a}</dd>
+            </Fragment>
+          ))}
+        </dl>
+      </section>
 
       <p className="agenda-source">
         Fuente: <a href={e.sourceUrl}>{e.sourceName}</a> ({e.sourceLicense}). Antes de ir, confirmá días, horarios y

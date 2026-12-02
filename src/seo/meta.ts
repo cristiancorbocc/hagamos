@@ -6,13 +6,15 @@ import { AUDIENCE_LABEL, costLabel, minutesLabel } from '../domain/labels';
 import { audiencesOf } from '../domain/recommender';
 import { ideaPath } from '../domain/share';
 import type { Mission } from '../domain/types';
-import { displayTitle } from '../events/agenda';
+import { AGENDA_EVENTS, displayTitle } from '../events/agenda';
 import { CATEGORY_INFO, categoryPath, presentCategories } from '../events/categories';
 import { todayInBuenosAires, type AgendaEvent, type Category } from '../events/importer';
 import { AGE_BANDS, agesLabel } from '../domain/labels';
 import { AGE_INFO, FAMILY_FAQ, FAMILY_PATH, agePath, familyPlans } from '../family/family';
 import { LANDINGS } from '../events/landings';
 import { landingSummary } from '../events/landingSummary';
+import { eventSummary } from '../events/eventSummary';
+import { eventPhoto } from '../photos/eventPhoto';
 import { startDateTime } from '../events/times';
 import { filterEvents } from '../events/agenda';
 import { barrioSlug, zoneOf } from '../events/zones';
@@ -216,9 +218,13 @@ export function eventLd(e: AgendaEvent): JsonLd {
     endDate: e.end,
     eventAttendanceMode: 'https://schema.org/OfflineEventAttendanceMode',
     eventStatus: 'https://schema.org/EventScheduled',
-    image: absoluteUrl('/og.png'),
+    image: absoluteUrl(eventPhoto(e, AGENDA_EVENTS)?.src ?? '/og.png'),
     url: absoluteUrl(`/agenda/${e.id}`),
-    ...(e.ticketUrl ? { offers: { '@type': 'Offer', url: e.ticketUrl } } : {}),
+    ...(e.free === true
+      ? { offers: { '@type': 'Offer', price: 0, priceCurrency: 'ARS', availability: 'https://schema.org/InStock', url: e.sourceUrl } }
+      : e.ticketUrl
+        ? { offers: { '@type': 'Offer', url: e.ticketUrl } }
+        : {}),
     location: {
       '@type': 'Place',
       name: e.venue || e.address,
@@ -514,12 +520,11 @@ export function seoPages(
       path: `/agenda/${e.id}`,
       file: `agenda/${e.id}.html`,
       title: `${displayTitle(e.title)} · Agenda · ${SITE_NAME}`,
-      description: clip(
-        `${displayTitle(e.title)}: ${e.category.toLowerCase()} en ${e.venue || 'Buenos Aires'}. ${e.schedule}${e.free === true ? ' Gratis.' : ''}`,
-      ),
+      description: clip(eventSummary(e, today).text),
       type: 'article',
       jsonLd: [
         eventLd(e),
+        faqLd(eventSummary(e, today).faq.map((f) => ({ question: f.q, answer: f.a }))),
         crumbsLd([
           ['Agenda', '/agenda'],
           [(CATEGORY_INFO[e.category as Category] ?? CATEGORY_INFO.Otros).label, categoryPath((e.category as Category) in CATEGORY_INFO ? (e.category as Category) : 'Otros')],
