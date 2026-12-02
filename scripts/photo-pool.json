@@ -419,6 +419,18 @@
     "Caminito Buenos Aires casas"
    ],
    "count": 1
+  },
+  "blog-que-hacer-el-fin-de-semana-largo-de-diciembre-en-buenos-aires": {
+   "queries": [
+    "Lago de Regatas Palermo",
+    "Paseo del Rosedal",
+    "Parque Tres de Febrero lago 2019",
+    "Bosques de Palermo"
+   ],
+   "count": 1,
+   "exclude": [
+    "Parque 3 de Febrero (Buenos Aires).jpg"
+   ]
   }
  }
 }
