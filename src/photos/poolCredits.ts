@@ -1560,5 +1560,12 @@ export const POOL_CREDITS: Readonly<Record<string, { file: string; author: strin
   "license": "CC BY-SA 4.0",
   "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
   "page": "https://commons.wikimedia.org/wiki/File:Pileta_Piscina_Parque_Chacabuco_Buenos_Aires.jpg"
+ },
+ "blog-que-hacer-en-buenos-aires-de-noche-01": {
+  "file": "Puente de la Mujer y Corbeta Uruguay de noche.jpg",
+  "author": "Dario Alpern",
+  "license": "CC BY-SA 4.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+  "page": "https://commons.wikimedia.org/wiki/File:Puente_de_la_Mujer_y_Corbeta_Uruguay_de_noche.jpg"
  }
 };

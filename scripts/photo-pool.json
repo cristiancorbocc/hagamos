@@ -440,6 +440,19 @@
     "Parque Sarmiento Buenos Aires"
    ],
    "count": 1
+  },
+  "blog-que-hacer-en-buenos-aires-de-noche": {
+   "queries": [
+    "Obelisco iluminado noche",
+    "Buenos Aires skyline night",
+    "Puerto Madero noche",
+    "Avenida 9 de Julio noche"
+   ],
+   "count": 1,
+   "exclude": [
+    "Noche de los Museos 2026 Buenos Aires 02.jpg",
+    "Puente de la mujer, un día de niebla.jpg"
+   ]
   }
  }
 }
