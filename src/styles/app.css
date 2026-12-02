@@ -3340,3 +3340,18 @@ h3,
     margin-left: auto;
   }
 }
+
+/* ---------- Páginas de confianza ---------- */
+
+.legal {
+  max-width: var(--max-width-text, 44rem);
+}
+
+.legal h2 {
+  margin-top: var(--s6);
+  font-size: 1.25rem;
+}
+
+.legal li + li {
+  margin-top: var(--s2);
+}

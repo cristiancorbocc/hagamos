@@ -25,6 +25,7 @@ const LazyPlaces = lazy(() => import('./pages/PlacesPage').then((m) => ({ defaul
 const LazyVisit = lazy(() => import('./pages/VisitPage').then((m) => ({ default: m.VisitPage })));
 const LazyHow = lazy(() => import('./pages/HowItWorksPage').then((m) => ({ default: m.HowItWorksPage })));
 const LazySearch = lazy(() => import('./pages/SearchPage').then((m) => ({ default: m.SearchPage })));
+const LazyLegal = lazy(() => import('./pages/LegalPages').then((m) => ({ default: m.LegalPage })));
 const LazyBlog = lazy(() => import('./pages/BlogPage').then((m) => ({ default: m.BlogRoute })));
 
 function Routes() {
@@ -80,6 +81,14 @@ function Routes() {
       return (
         <Suspense fallback={<p role="status">Cargando…</p>}>
           <Blog key={route.slug ?? route.tag ?? 'index'} slug={route.slug} tag={route.tag} />
+        </Suspense>
+      );
+    }
+    case 'legal': {
+      const P = ssrComponents.Legal ?? LazyLegal;
+      return (
+        <Suspense fallback={<p role="status">Cargando…</p>}>
+          <P key={route.page} page={route.page} />
         </Suspense>
       );
     }

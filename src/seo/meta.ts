@@ -1,7 +1,7 @@
 // Metadatos por página, datos estructurados (schema.org) y archivos para buscadores.
 // Funciones puras: las usa el prerender del build y los tests.
 
-import { GOOGLE_SITE_VERIFICATION, INDEXING_ENABLED, SITE_DESCRIPTION, SITE_NAME, SITE_URL } from '../config/site';
+import { CONTACT_EMAIL, GOOGLE_SITE_VERIFICATION, INDEXING_ENABLED, SITE_DESCRIPTION, SITE_NAME, SITE_URL } from '../config/site';
 import { AUDIENCE_LABEL, costLabel, minutesLabel } from '../domain/labels';
 import { audiencesOf } from '../domain/recommender';
 import { ideaPath } from '../domain/share';
@@ -20,6 +20,7 @@ import { PLACES, PLACES_PATH, barrioPath, placeMapUrl, placePath, placePhotoSrc 
 import { BARRIO_INTROS, PLACE_DETAILS } from '../places/details';
 import { barrioFaq, placeFaq } from '../pages/PlaceDetailPages';
 import { BLOG_PATH, BLOG_TAGS, BLOG_TAG_IDS, POSTS, postPath, postText, tagPath, type Post } from '../blog/posts';
+import { LEGAL_PAGES, type LegalSlug } from '../pages/LegalPages';
 import { FAQ } from './faq';
 
 export type JsonLd = Record<string, unknown>;
@@ -509,6 +510,26 @@ export function seoPages(
       listed: false,
       noindex: true,
     },
+    ...(Object.keys(LEGAL_PAGES) as LegalSlug[]).map<PageMeta>((slug) => ({
+      path: `/${slug}`,
+      file: `${slug}.html`,
+      title: `${LEGAL_PAGES[slug].title} · ${SITE_NAME}`,
+      description: clip(LEGAL_PAGES[slug].description),
+      type: 'website' as const,
+      jsonLd: [
+        slug === 'quienes-somos'
+          ? {
+              '@context': 'https://schema.org',
+              '@type': 'AboutPage',
+              name: LEGAL_PAGES[slug].title,
+              url: absoluteUrl(`/${slug}`),
+              mainEntity: { '@type': 'Organization', name: SITE_NAME, url: absoluteUrl('/'), email: CONTACT_EMAIL, logo: absoluteUrl('/icons/icon-512.png') },
+            }
+          : { '@context': 'https://schema.org', '@type': 'WebPage', name: LEGAL_PAGES[slug].title, url: absoluteUrl(`/${slug}`) },
+        crumbsLd([[LEGAL_PAGES[slug].title, `/${slug}`]]),
+      ],
+      listed: true,
+    })),
     {
       // El buscador no se indexa (los resultados ya tienen sus propias páginas), pero se puede abrir directo.
       path: '/buscar',

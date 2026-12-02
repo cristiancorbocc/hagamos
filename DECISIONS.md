@@ -445,3 +445,8 @@ Verificación: lint, typecheck, 310/310 tests, build con 20 páginas pre-renderi
 - **Buscador general** (/buscar, lupa en el encabezado): lugares, guías, planes y agenda de 90 días; sin acentos ni
   mayúsculas; la búsqueda queda en la dirección para compartirla. Se mide `site_search` / `no_results` (nunca el texto).
   No se indexa (noindex): los resultados ya tienen sus páginas.
+- **Páginas de confianza** (/quienes-somos, /privacidad, /terminos), enlazadas en el pie. Requisito de AdSense y señal
+  de confianza para Google (quién está detrás, de dónde salen los datos, independencia editorial). Privacidad describe
+  exactamente lo que hace el sitio (GA4 sin señales ni publicidad, sin cookies en UE, almacenamiento local, Cloudflare,
+  Ley 25.326 y AAIP). **Pendiente: revisión de un abogado antes de pedir AdSense**; al activar publicidad hay que
+  actualizar la política (lo dice el propio texto).

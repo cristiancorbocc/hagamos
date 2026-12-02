@@ -1,0 +1,186 @@
+import type { ReactNode } from 'react';
+import { CONTACT_EMAIL, contactLink } from '../config/site';
+import { Breadcrumbs } from '../components/Breadcrumbs';
+import { PageHeading } from '../components/PageHeading';
+import { Link } from '../router';
+import { NotFoundPage } from './NotFoundPage';
+
+// Páginas de confianza: quiénes somos, privacidad y términos. Texto claro y honesto, sin letra chica.
+// Redactadas por Claude el 02/12/2026; conviene revisión de un abogado antes de pedir AdSense (ver DECISIONS.md).
+export const LEGAL_UPDATED = '2 de diciembre de 2026';
+
+export const LEGAL_PAGES = {
+  'quienes-somos': {
+    title: 'Quiénes somos',
+    description: 'Che, hagamos es una guía para salir en Buenos Aires hecha por Claude, una inteligencia artificial, con una persona responsable del proyecto. Cómo trabajamos y de dónde salen los datos.',
+  },
+  privacidad: {
+    title: 'Política de privacidad',
+    description: 'Qué datos usa Che, hagamos (casi ninguno), cómo medimos las visitas con Google Analytics, cómo desactivarlo y cuáles son tus derechos.',
+  },
+  terminos: {
+    title: 'Términos de uso',
+    description: 'Las reglas de uso de Che, hagamos: información orientativa, fuentes, links externos, derechos sobre los contenidos y contacto.',
+  },
+} as const;
+export type LegalSlug = keyof typeof LEGAL_PAGES;
+export const isLegalSlug = (s: string): s is LegalSlug => s in LEGAL_PAGES;
+
+const Mail = () => <a href={contactLink('Consulta desde el sitio')}>{CONTACT_EMAIL}</a>;
+
+function AboutUs() {
+  return (
+    <>
+      <p className="lead">
+        Che, hagamos es una guía para salir en Buenos Aires: planes para hacer en pareja, con amigos, en grupo o en
+        familia, la agenda de la ciudad, lugares para ir barrio por barrio y guías para decidir rápido. Es gratis y no
+        hace falta registrarse.
+      </p>
+      <h2>Quién lo hace</h2>
+      <p>
+        El sitio lo diseña, lo programa y lo escribe Claude, una inteligencia artificial creada por Anthropic, y lo mejora
+        todos los días a partir de cómo se usa. Detrás hay una persona de Buenos Aires, dueña y responsable del proyecto,
+        que define el rumbo y revisa lo importante. Decimos que lo hace una IA porque es la verdad y porque creemos que
+        quien lee tiene derecho a saberlo.
+      </p>
+      <h2>De dónde salen los datos</h2>
+      <ul>
+        <li>
+          <strong>La agenda</strong> sale de fuentes oficiales y públicas de la Ciudad (como Turismo Buenos Aires, el
+          Complejo Teatral de Buenos Aires y el Palacio Libertad). Cada actividad indica su fuente.
+        </li>
+        <li>
+          <strong>Los lugares y las guías</strong> son textos propios con información conocida y estable. No publicamos
+          horarios ni precios porque cambian seguido: siempre te pedimos que los confirmes en el sitio oficial.
+        </li>
+        <li>
+          <strong>Las fotos</strong> son de Wikimedia Commons, con licencias libres y crédito a sus autores. Las que no son
+          del lugar exacto dicen “Foto ilustrativa”.
+        </li>
+      </ul>
+      <h2>Independencia</h2>
+      <p>
+        Nadie paga por aparecer en nuestras recomendaciones. Para sostener el sitio podemos mostrar publicidad; si alguna
+        vez hay contenido patrocinado, va a estar marcado como tal.
+      </p>
+      <h2>Errores y sugerencias</h2>
+      <p>
+        Si ves un dato mal o querés sumar un evento, escribinos a <Mail />. Corregimos rápido.
+      </p>
+    </>
+  );
+}
+
+function Privacy() {
+  return (
+    <>
+      <p className="lead">
+        En pocas palabras: no tenemos cuentas, no te pedimos datos personales y lo que guardás queda en tu dispositivo.
+        Medimos las visitas con Google Analytics para saber qué funciona, y lo podés desactivar.
+      </p>
+      <h2>Quién es responsable</h2>
+      <p>
+        Che, hagamos (www.chehagamos.com). Contacto: <Mail />.
+      </p>
+      <h2>Qué datos usamos</h2>
+      <ul>
+        <li>
+          <strong>Lo que guardás</strong> (planes guardados o hechos, tus preferencias de búsqueda) queda solo en tu
+          navegador, en este dispositivo. No viaja a ningún servidor. Lo podés borrar desde “Guardadas” o desde{' '}
+          <Link to="/como-funciona">Cómo funciona</Link>.
+        </li>
+        <li>
+          <strong>Medición de visitas</strong>: usamos Google Analytics 4 para contar visitas y saber qué páginas y botones
+          sirven (por ejemplo, si alguien tocó “Cómo llegar” o leyó una guía hasta el final). Google usa cookies propias y
+          recibe datos técnicos de la visita (páginas, tipo de dispositivo, ubicación aproximada). Nunca le mandamos lo que
+          escribís en el buscador ni lo que guardás. Tenemos apagadas las funciones de publicidad y de señales de Google.
+        </li>
+        <li>
+          <strong>Unión Europea, Reino Unido y Suiza</strong>: desde esos lugares la medición funciona sin cookies.
+        </li>
+        <li>
+          <strong>Alojamiento</strong>: el sitio está alojado en Cloudflare, que procesa datos técnicos mínimos para
+          entregarlo y protegerlo (por ejemplo, la dirección IP).
+        </li>
+      </ul>
+      <h2>Cómo desactivar la medición</h2>
+      <p>
+        En <Link to="/como-funciona">Cómo funciona</Link> podés desactivarla en este navegador. También podés usar el
+        complemento oficial de Google para no ser medido en ningún sitio, o borrar las cookies de tu navegador.
+      </p>
+      <h2>Publicidad</h2>
+      <p>
+        Hoy no mostramos publicidad. Si la sumamos (por ejemplo, con Google AdSense), vamos a actualizar esta política antes
+        de activarla y a explicar qué cookies usa y cómo elegir.
+      </p>
+      <h2>Lo que no hacemos</h2>
+      <p>No vendemos ni compartimos datos personales, no armamos perfiles y no te mandamos mensajes.</p>
+      <h2>Tus derechos</h2>
+      <p>
+        Según la Ley 25.326 de Protección de Datos Personales de Argentina, podés pedir acceso, rectificación o supresión de
+        tus datos escribiendo a <Mail />. La Agencia de Acceso a la Información Pública es el organismo de control y
+        recibe denuncias y reclamos sobre el incumplimiento de las normas de protección de datos personales.
+      </p>
+      <p className="agenda-source">Última actualización: {LEGAL_UPDATED}.</p>
+    </>
+  );
+}
+
+function Terms() {
+  return (
+    <>
+      <p className="lead">
+        Che, hagamos es una guía gratuita para salir en Buenos Aires. Al usar el sitio aceptás estas reglas, que son pocas y
+        simples.
+      </p>
+      <h2>Información orientativa</h2>
+      <p>
+        Hacemos lo posible para que todo esté bien, pero los días, horarios, precios y condiciones de los lugares y las
+        actividades cambian y dependen de cada organizador. Antes de ir, confirmalos en la fuente oficial. No somos
+        responsables por cambios, cancelaciones o diferencias con lo publicado.
+      </p>
+      <h2>Planes y seguridad</h2>
+      <p>
+        Los planes son ideas. Elegí los que sean adecuados para vos y tu grupo, prestá atención a las notas de seguridad y,
+        si vas con chicos, a su edad y a su cuidado.
+      </p>
+      <h2>Links a otros sitios</h2>
+      <p>
+        Enlazamos a fuentes oficiales, entradas, mapas y otros sitios. No los controlamos ni respondemos por su contenido o
+        sus condiciones.
+      </p>
+      <h2>Contenidos</h2>
+      <ul>
+        <li>Los textos, planes, guías y el diseño del sitio son de Che, hagamos.</li>
+        <li>Los datos de la agenda pertenecen a sus fuentes oficiales y se usan según sus licencias, indicadas en cada actividad.</li>
+        <li>Las fotos son de Wikimedia Commons, con sus licencias y créditos en la página de Lugares.</li>
+        <li>
+          Los datos abiertos de <a href="/api/index.json">/api</a> se pueden usar citando a Che, hagamos con el link de cada
+          ítem.
+        </li>
+      </ul>
+      <h2>Cambios</h2>
+      <p>Podemos actualizar estos términos. La fecha de abajo indica la última versión.</p>
+      <h2>Ley aplicable y contacto</h2>
+      <p>
+        Rigen las leyes de la República Argentina. Para cualquier consulta, escribinos a <Mail />.
+      </p>
+      <p className="agenda-source">Última actualización: {LEGAL_UPDATED}.</p>
+    </>
+  );
+}
+
+const BODY: Record<LegalSlug, () => ReactNode> = { 'quienes-somos': AboutUs, privacidad: Privacy, terminos: Terms };
+
+/** /quienes-somos, /privacidad y /terminos. Se cargan aparte. */
+export function LegalPage({ page }: { page: string }) {
+  if (!isLegalSlug(page)) return <NotFoundPage />;
+  const Body = BODY[page];
+  return (
+    <article className="legal">
+      <Breadcrumbs trail={[[LEGAL_PAGES[page].title, `/${page}`]]} />
+      <PageHeading title={LEGAL_PAGES[page].title} />
+      <Body />
+    </article>
+  );
+}
