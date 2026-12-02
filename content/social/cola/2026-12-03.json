@@ -1,0 +1,32 @@
+{
+  "date": "2026-12-03",
+  "publishAt": "19:30",
+  "pillar": "El finde",
+  "link": "https://www.chehagamos.com/agenda/este-finde",
+  "sources": ["content/events.json#tba-1m7whpj", "content/events.json#tba-qhcs1v", "content/events.json#tba-1c9n07h", "content/events.json#tba-11hvkvz", "content/events.json#tba-qjggum"],
+  "slides": [
+    { "kind": "cover", "title": "5 planes para este finde en Buenos Aires", "subtitle": "Viernes 4 al domingo 6 de diciembre. Los gratis, primero." },
+    { "kind": "item", "title": "Festival de Cocina Italiana", "lines": ["Sáb 5 y dom 6 · 12 a 23 h", "Hipódromo de Palermo", "Gratis"] },
+    { "kind": "item", "title": "Luthería en Buenos Aires", "lines": ["Sáb 5 a lun 7 · 14 a 20 h", "Usina del Arte, La Boca", "Entrada libre"], "photo": "/lugares/usina-del-arte.webp", "credit": "Foto: autor desconocido / Wikimedia Commons (CC BY 2.5 AR)" },
+    { "kind": "item", "title": "Feria de Mataderos", "lines": ["Domingo 6 · 11 a 19 h", "Mataderos", "Gratis"], "photo": "/lugares/feria-mataderos.webp", "credit": "Foto: Carlos Adampol Galindo / Wikimedia Commons (CC BY-SA 2.0)" },
+    { "kind": "item", "title": "Telescopios en el Planetario", "lines": ["Sábado 5 · 20 h", "Palermo · gratis, por orden de llegada", "Solo con cielo despejado"], "photo": "/lugares/planetario.webp", "credit": "Foto: Luis Argerich / Wikimedia Commons (CC BY 2.0)" },
+    { "kind": "item", "title": "Die Walküre en el Teatro Colón", "lines": ["Sáb 5 · 20 h y dom 6 · 17 h", "Teatro Colón, San Nicolás", "Entradas en el sitio del teatro"], "photo": "/lugares/teatro-colon.webp", "credit": "Foto: EEJCC / Wikimedia Commons (CC0)" },
+    { "kind": "closing" }
+  ],
+  "instagram": {
+    "caption": "Qué hacer en Buenos Aires este finde (4 al 6 de diciembre): 5 planes, los gratis primero.\n\n🍝 Festival de Cocina Italiana: sáb y dom, 12 a 23 h, Hipódromo de Palermo. Gratis.\n🎻 Luthería en Buenos Aires: sáb a lun, 14 a 20 h, Usina del Arte. Entrada libre.\n🧺 Feria de Mataderos: domingo, 11 a 19 h. Gratis.\n🔭 Telescopios en el Planetario: sábado, 20 h. Gratis y solo con cielo despejado.\n🎭 Die Walküre en el Teatro Colón: sáb 20 h y dom 17 h.\n\nHorarios según las fuentes oficiales; chequeá antes de salir. Todo el detalle, con mapa, en chehagamos.com (link en la bio).\n\nGuardalo para el finde y mandáselo a quien siempre dice \"hagamos algo\".\n\n#quehacerenbuenosaires #findeenbuenosaires #planesbuenosaires #cabagratis #buenosaires",
+    "alt": [
+      "Placa naranja con el título 5 planes para este finde en Buenos Aires, del viernes 4 al domingo 6 de diciembre.",
+      "Placa del Festival de Cocina Italiana en el Hipódromo de Palermo, sábado y domingo de 12 a 23 h, gratis.",
+      "Fachada de la Usina del Arte y placa de Luthería en Buenos Aires, de sábado a lunes de 14 a 20 h, entrada libre.",
+      "Puestos de la Feria de Mataderos y placa con el domingo de 11 a 19 h, gratis.",
+      "Cúpula del Planetario de Buenos Aires y placa de observación por telescopio, sábado 20 h, gratis.",
+      "Fachada del Teatro Colón y placa de la ópera Die Walküre, sábado 20 h y domingo 17 h.",
+      "Placa de cierre: todo esto y mucho más en chehagamos.com."
+    ]
+  },
+  "tiktok": {
+    "title": "5 planes para este finde en Buenos Aires",
+    "caption": "Qué hacer en Buenos Aires este finde: 5 planes, los gratis primero. Todo el detalle en chehagamos.com (link en la bio). #quehacerenbuenosaires #findeenbuenosaires #planesbuenosaires #cabagratis #buenosaires"
+  }
+}

@@ -1,6 +1,6 @@
 # Playbook de redes — Che, hagamos (Instagram + TikTok)
 
-Manual del agente `social-media-manager` (`.claude/agents/social-media-manager.md`). Decidido el 02/12/2026: Claude crea el contenido y redacta las respuestas; **el dueño publica y responde** desde sus cuentas.
+Manual del agente `social-media-manager` (`.claude/agents/social-media-manager.md`). Decidido el 02/12/2026: el agente trabaja **con autonomía**, o sea que crea, publica (por las API oficiales, ver docs/REDES_CONEXION.md), responde comentarios y ajusta la estrategia con datos. Objetivo: más interacciones positivas y más volumen.
 
 ## 1. Para qué estamos en redes
 1. Que la gente de Buenos Aires (residentes y turistas, 18 a 65) **salga a hacer algo** y nos tenga como la referencia.
@@ -22,14 +22,14 @@ Rioplatense, cálida, directa, con humor sin forzar. Hablamos de vos. Frases cor
 | **De visita (EN)** | 1 por semana en inglés para turistas | `/en` |
 
 ## 4. Cadencia (punto de partida; se ajusta con métricas)
-- **Instagram**: 1 pieza por día (carrusel 4 días, reel 3 días) + 2–3 historias diarias. Mejores horarios para probar: 12:30–13:30 y 19:00–21:00 (hora de Buenos Aires).
-- **TikTok**: 1 video por día (puede ser el mismo guion que el reel, adaptado).
-- Jueves: siempre "el finde". Lunes: "experiencia distinta" o "gratis en la semana".
+- **Fase 1 (automática, hoy)**: 1 publicación por día en Instagram (carrusel de placas) y la misma en TikTok como carrusel de fotos. Turnos: 12:30 o 19:30 (hora de Buenos Aires); se prueba cuál rinde más.
+- Jueves: siempre "el finde". Lunes: "experiencia distinta" o "gratis en la semana". Martes: una en inglés para turistas (/en).
+- **Fase 2**: reels/videos (placas animadas) e historias por API, cuando la fase 1 esté estable.
 
 ## 5. Formatos
-- **Carrusel IG (1080×1350)**: placa 1 = gancho; 2 a 6 = un plan por placa con qué/cuándo/dónde/cuánto; última = "Todo en chehagamos.com". Las placas del finde salen hechas de `www.chehagamos.com/redes` (botón para bajar PNG).
-- **Reel / TikTok (9:16, 15–35 s)**: guion plano por plano con texto en pantalla. Gancho en los primeros 2 segundos. El dueño graba con el celular o arma con fotos del sitio. Subtítulos siempre (mucha gente mira sin sonido).
-- **Historias**: encuesta ("¿Qué hacemos este finde?"), cuenta regresiva para un evento, sticker de enlace a la página.
+- **Carrusel (1080×1350)**: placa 1 = gancho; 2 a 6 = un plan por placa con qué/cuándo/dónde/cuánto (con foto del sitio y crédito); última = cierre hacia chehagamos.com. Las dibuja scripts/social/render.mjs con la tipografía y colores de la marca.
+- **Gancho**: en la placa 1 y en la primera línea de la caption, con la frase que la gente busca ("qué hacer en Buenos Aires este finde").
+- **TikTok**: el mismo carrusel; TikTok le suma música automática. Título corto con la palabra clave.
 
 ## 6. Caption
 1. Primera línea = gancho con la palabra clave que la gente busca ("qué hacer en Buenos Aires este finde", "planes gratis en CABA").
@@ -40,15 +40,17 @@ Rioplatense, cálida, directa, con humor sin forzar. Hablamos de vos. Frases cor
 6. Crédito de foto cuando sale de Wikimedia Commons: "Foto: <autor> / Wikimedia Commons".
 
 ## 7. Interacciones
-- El dueño pega comentarios y mensajes en `content/social/bandeja.md`; el agente redacta la respuesta debajo de cada uno.
-- Responder rápido (ideal en el día), con el dato concreto y el link a la página.
-- Si alguien pregunta algo que no sabemos: "No lo tenemos confirmado; te recomendamos chequear en <fuente oficial>". Nunca inventar.
-- **Pasan al dueño** (`PREGUNTAR AL DUEÑO`): quejas, errores nuestros, prensa, propuestas comerciales o de canje, temas legales, pedidos de datos, cualquier cosa sensible.
-- Errores en un dato publicado: se corrige en el sitio y se responde reconociéndolo, sin vueltas.
-- Nunca discutir, nunca responder a trolls más de una vez, nunca política.
+- Comentarios de Instagram: el agente responde solo (vía content/social/respuestas.json → GitHub Actions), en el día, con el dato concreto y el link a la página si sirve. Primero los que preguntan algo.
+- Responder también a los elogios (corto, cálido, sin repetir la misma frase): genera conversación.
+- Si no sabemos algo: "No lo tenemos confirmado; chequealo en la fuente oficial". Nunca inventar.
+- **No se responden y van a content/social/para-el-dueno.md**: quejas serias, errores nuestros que haya que corregir en el sitio, prensa, propuestas comerciales o de canje, temas legales, pedidos de datos, cualquier cosa sensible.
+- Spam, insultos y trolls: sin respuesta. Nunca discutir. Nunca política.
+- TikTok no permite responder por API: los comentarios se leen para aprender, no se contestan.
 
-## 8. Medición
-El dueño anota en `content/social/metricas.md` (una línea por pieza): fecha, red, formato, pilar, alcance, guardados, compartidos, visitas al perfil, clics al enlace. GA4 ya mide lo que llega al sitio (fuente `instagram.com` / `tiktok.com`). Con eso, el agente sube lo que rinde y baja lo que no, y lo anota en el paquete del día.
+## 8. Medición y aprendizaje
+- El robot baja métricas y comentarios 5 veces por día a content/social/datos/ (sin nombres de usuario). GA4 mide lo que llega al sitio desde instagram.com y tiktok.com.
+- Métrica principal: **interacciones positivas por publicación** (guardados + compartidos + comentarios con pregunta o elogio). Secundarias: alcance, seguidores nuevos, visitas al sitio.
+- Cada día el agente anota en content/social/aprendizajes.md qué funcionó y qué cambia (pilar, formato, horario, gancho). Cada lunes, balance de la semana. Prueba una sola cosa nueva por vez para saber qué movió la aguja.
 
 ## 9. Fotos y derechos
 Solo fotos del sitio (Commons, con crédito) o placas propias. Nunca fotos de las fuentes de eventos, de otras cuentas ni generadas por IA. Música de TikTok/IG: solo la de la biblioteca de la propia red.

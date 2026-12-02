@@ -1,0 +1,71 @@
+# Redes (Instagram + TikTok): publica lo que dejó el Social Media Manager en content/social/cola/, manda las
+# respuestas a comentarios de content/social/respuestas.json y baja métricas y comentarios a content/social/datos/.
+# Corre 5 veces por día; publica en los turnos de 12:30 y 19:30 de Buenos Aires (15:30 y 22:30 UTC).
+# Secretos (los carga el dueño en GitHub → Settings → Secrets → Actions; ver docs/REDES_CONEXION.md):
+#   IG_TOKEN, IG_USER_ID, TIKTOK_CLIENT_KEY, TIKTOK_CLIENT_SECRET, TIKTOK_REFRESH_TOKEN,
+#   GH_SECRETS_TOKEN (opcional: para guardar solo los tokens renovados). Variable opcional: TIKTOK_PRIVACY.
+# Sin secretos no publica nada. FRENO DE MANO: crear content/social/PAUSA o la variable SOCIAL_PAUSED=true.
+name: Redes
+
+on:
+  schedule:
+    - cron: '0 13 * * *'
+    - cron: '35 15 * * *'
+    - cron: '0 19 * * *'
+    - cron: '35 22 * * *'
+    - cron: '0 1 * * *'
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: redes
+  cancel-in-progress: false
+
+jobs:
+  turno:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version-file: .nvmrc
+      - name: Publicar, responder y bajar datos
+        env:
+          IG_TOKEN: ${{ secrets.IG_TOKEN }}
+          IG_USER_ID: ${{ secrets.IG_USER_ID }}
+          TIKTOK_CLIENT_KEY: ${{ secrets.TIKTOK_CLIENT_KEY }}
+          TIKTOK_CLIENT_SECRET: ${{ secrets.TIKTOK_CLIENT_SECRET }}
+          TIKTOK_REFRESH_TOKEN: ${{ secrets.TIKTOK_REFRESH_TOKEN }}
+          TIKTOK_PRIVACY: ${{ vars.TIKTOK_PRIVACY }}
+          SOCIAL_PAUSED: ${{ vars.SOCIAL_PAUSED }}
+        run: node scripts/social/publish.mjs run
+      - name: Guardar tokens renovados
+        if: always()
+        env:
+          GH_TOKEN: ${{ secrets.GH_SECRETS_TOKEN }}
+        run: |
+          if [ -s "$RUNNER_TEMP/ig_token" ]; then
+            if [ -n "$GH_TOKEN" ]; then gh secret set IG_TOKEN < "$RUNNER_TEMP/ig_token" && echo "Token de Instagram renovado y guardado.";
+            else echo "::warning::Token de Instagram renovado pero sin GH_SECRETS_TOKEN para guardarlo: vence en 60 días."; fi
+          fi
+          if [ -s "$RUNNER_TEMP/tt_refresh" ]; then
+            if [ -n "$GH_TOKEN" ]; then gh secret set TIKTOK_REFRESH_TOKEN < "$RUNNER_TEMP/tt_refresh" && echo "Token de TikTok guardado.";
+            else echo "::warning::TikTok entregó un token nuevo y no se pudo guardar (falta GH_SECRETS_TOKEN)."; fi
+          fi
+          rm -f "$RUNNER_TEMP/ig_token" "$RUNNER_TEMP/tt_refresh"
+      - name: Guardar lo publicado y los datos
+        if: always()
+        run: |
+          if [ -z "$(git status --porcelain -- content/social)" ]; then
+            echo "Sin cambios."
+            exit 0
+          fi
+          git config user.name "hagamos-redes-bot"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add content/social
+          git commit -m "Redes: turno $(date -u +%FT%H:%MZ) [skip ci]"
+          git pull --rebase origin main
+          git push

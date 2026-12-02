@@ -1,36 +1,32 @@
-# Redes sociales — paquetes diarios
+# Redes sociales — cómo trabaja el Social Media Manager
 
-Lo arma el agente `social-media-manager` (ver `docs/REDES_PLAYBOOK.md`). El dueño copia, pega y publica.
+Agente: `.claude/agents/social-media-manager.md` · Manual: `docs/REDES_PLAYBOOK.md` · Conexión: `docs/REDES_CONEXION.md`.
 
-## Archivos
-- `AAAA-MM-DD.md` — el paquete del día (formato abajo).
-- `bandeja.md` — el dueño pega acá comentarios y mensajes; el agente deja la respuesta redactada debajo.
-- `metricas.md` — el dueño anota cómo rindió cada pieza; el agente aprende de eso.
+## Carpetas y archivos
+- `cola/AAAA-MM-DD.json` — la publicación del día (la publica `.github/workflows/redes.yml`).
+- `publicado/AAAA-MM-DD.json` — qué salió y dónde (lo escribe el robot).
+- `datos/instagram.json`, `datos/tiktok.json` — métricas y comentarios (los baja el robot, sin nombres de usuario).
+- `respuestas.json` — respuestas a comentarios: el agente las deja `pendiente`, el robot las manda (`enviada`).
+- `aprendizajes.md` — qué funciona y qué se cambia, con números.
+- `para-el-dueno.md` — lo que el agente no responde solo (quejas serias, prensa, propuestas comerciales…).
+- `PAUSA` — si existe este archivo, no se publica ni se responde nada.
+- `2026-12-03.md` — primer paquete en formato manual (antes de conectar las cuentas).
 
-## Formato del paquete del día
+## Esquema de `cola/AAAA-MM-DD.json`
+```json
+{
+  "date": "2026-12-03",
+  "publishAt": "19:30",
+  "pillar": "El finde",
+  "link": "https://www.chehagamos.com/agenda/este-finde",
+  "sources": ["content/events.json#<id>", "src/places/places.ts#<id>"],
+  "slides": [
+    { "kind": "cover", "title": "Gancho (máx. 70)", "subtitle": "Bajada" },
+    { "kind": "item", "title": "Qué", "lines": ["Cuándo", "Dónde", "Cuánto"], "photo": "/lugares/<id>.webp", "credit": "Foto: <autor> / Wikimedia Commons (<licencia>)" },
+    { "kind": "closing" }
+  ],
+  "instagram": { "caption": "… chehagamos.com … (máx. 5 hashtags)", "alt": ["un texto alternativo por placa"] },
+  "tiktok": { "title": "máx. 90", "caption": "… (máx. 5 hashtags)" }
+}
 ```
-# Redes — AAAA-MM-DD (día de la semana)
-
-## Instagram — <formato> — pilar: <pilar>
-**Horario sugerido:** HH:MM
-**Placas / imágenes:** qué va en cada una + archivo de foto del sitio (con crédito) o “bajar de chehagamos.com/redes”
-**Texto alternativo:** ...
-**Caption:** (lista para copiar)
-**Hashtags:** ...
-**Enlace:** https://www.chehagamos.com/...
-
-## Historias (2–3)
-...
-
-## TikTok — pilar: <pilar>
-**Gancho (0–2 s):** ...
-**Plano por plano:** tiempo · qué se ve · texto en pantalla
-**Caption + hashtags:** ...
-**Enlace (bio):** ...
-
-## Fuentes verificadas
-Qué archivo del sitio respalda cada dato.
-
-## Para decidir (dueño)
-Lo que necesita su OK, si hay algo.
-```
+Placas: `node scripts/social/render.mjs <fecha>` → `public/redes/p/<fecha>/NN.jpg`. Revisión: `node scripts/social/sheet.mjs <fecha>`.

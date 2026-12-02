@@ -1,0 +1,66 @@
+// Control profundo de lo que el Social Media Manager deja en la cola: formato, links que existen y datos con fuente real.
+import { existsSync, readFileSync, readdirSync } from 'node:fs';
+import { describe, expect, it } from 'vitest';
+import { POSTS } from '../blog/posts';
+import { AGENDA_EVENTS } from '../events/agenda';
+import { PLACES } from '../places/places';
+import { matchRoute } from '../router';
+// @ts-expect-error módulo JS de scripts sin tipos
+import { validatePost, validateReply } from '../../scripts/social/validate.mjs';
+// @ts-expect-error módulo JS de scripts sin tipos
+import { isDue } from '../../scripts/social/publish.mjs';
+
+const DIR = 'content/social/cola';
+const files = existsSync(DIR) ? readdirSync(DIR).filter((f) => f.endsWith('.json')) : [];
+const events = JSON.parse(readFileSync('content/events.json', 'utf8')) as { events?: { id: string }[] } | { id: string }[];
+const curated = JSON.parse(readFileSync('content/curated-events.json', 'utf8')) as { id: string }[];
+const eventIds = new Set([...(Array.isArray(events) ? events : (events.events ?? [])).map((e) => e.id), ...curated.map((e) => e.id), ...AGENDA_EVENTS.map((e) => e.id)]);
+const placeIds = new Set(PLACES.map((p) => p.id));
+const postSlugs = new Set(POSTS.filter((p) => p.status === 'published').map((p) => p.slug));
+
+function linkExists(url: string): boolean {
+  const path = new URL(url).pathname;
+  const r = matchRoute(path);
+  if (r.name === 'not-found') return false;
+  if (r.name === 'event') return eventIds.has(r.id);
+  if (r.name === 'places' && r.id) return placeIds.has(r.id);
+  if (r.name === 'blog' && r.slug) return postSlugs.has(r.slug);
+  return true;
+}
+
+describe('cola de redes', () => {
+  it.each(files)('%s pasa el control', (f) => {
+    const post = JSON.parse(readFileSync(`${DIR}/${f}`, 'utf8'));
+    expect(post.date).toBe(f.replace('.json', ''));
+    expect(validatePost(post)).toEqual([]);
+    expect(linkExists(post.link), post.link).toBe(true);
+    for (const s of post.slides) if (s.photo) expect(existsSync(`public${s.photo}`), s.photo).toBe(true);
+    for (const src of post.sources as string[]) {
+      const [file, id] = src.split('#');
+      expect(existsSync(file!), src).toBe(true);
+      if (file === 'content/events.json' || file === 'content/curated-events.json') expect(eventIds.has(id!), src).toBe(true);
+      if (file === 'src/places/places.ts') expect(placeIds.has(id!), src).toBe(true);
+    }
+    const links = `${post.instagram.caption} ${post.tiktok?.caption ?? ''}`.match(/https:\/\/www\.chehagamos\.com\/\S*/g) ?? [];
+    for (const l of links) expect(linkExists(l), l).toBe(true);
+  });
+
+  it('el control frena errores típicos', () => {
+    const bad = { date: '2026-12-03', publishAt: '03:00', slides: [{ kind: 'cover', title: 'Bajate la app' }], instagram: { caption: '#a #b #c #d #e #f' } };
+    const problems = validatePost(bad);
+    expect(problems.join(' ')).toMatch(/publishAt/);
+    expect(problems.join(' ')).toMatch(/app/);
+    expect(problems.join(' ')).toMatch(/hashtags/);
+    expect(problems.join(' ')).toMatch(/sources/);
+    expect(validateReply({ platform: 'instagram', commentId: '1', text: 'Mirá https://otro.com @alguien' }).length).toBe(2);
+    expect(validateReply({ platform: 'instagram', commentId: '1', text: '¡Gracias! Está todo en https://www.chehagamos.com/agenda' })).toEqual([]);
+  });
+
+  it('publica una sola vez, a partir de la hora pedida y con margen de 6 horas', () => {
+    const post = { date: '2026-12-03', publishAt: '19:30' };
+    expect(isDue(post, undefined, { date: '2026-12-03', time: '19:00' })).toBe(false);
+    expect(isDue(post, undefined, { date: '2026-12-03', time: '19:35' })).toBe(true);
+    expect(isDue(post, { id: 'x' }, { date: '2026-12-03', time: '19:35' })).toBe(false);
+    expect(isDue(post, undefined, { date: '2026-12-04', time: '19:35' })).toBe(false);
+  });
+});

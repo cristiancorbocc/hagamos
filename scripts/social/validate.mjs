@@ -1,0 +1,53 @@
+// Control de calidad antes de publicar o responder en redes. Si algo falla, no sale.
+// El control profundo (que cada link y cada dato exista en el sitio) está en src/social/cola.test.ts.
+
+const APP = /\bapps?\b/i; // somos un sitio web, nunca “app”
+const SLOTS = ['12:30', '19:30'];
+const HASHTAG = /#[\p{L}\p{N}_]+/gu;
+
+export function validatePost(p) {
+  const e = [];
+  if (!/^\d{4}-\d{2}-\d{2}$/.test(p.date ?? '')) e.push('date con formato AAAA-MM-DD');
+  if (!SLOTS.includes(p.publishAt)) e.push(`publishAt debe ser ${SLOTS.join(' o ')} (hora de Buenos Aires)`);
+  if (!p.pillar) e.push('falta pillar');
+  if (!/^https:\/\/www\.chehagamos\.com\//.test(p.link ?? '')) e.push('link debe ir a https://www.chehagamos.com/…');
+  if (!Array.isArray(p.sources) || p.sources.length === 0) e.push('faltan sources (de dónde sale cada dato)');
+  const slides = p.slides ?? [];
+  if (slides.length < 2 || slides.length > 10) e.push('entre 2 y 10 placas');
+  for (const [i, s] of slides.entries()) {
+    if (!['cover', 'item', 'closing'].includes(s.kind)) e.push(`placa ${i + 1}: kind inválido`);
+    if (s.kind !== 'closing' && !s.title) e.push(`placa ${i + 1}: falta title`);
+    if (s.title && s.title.length > 70) e.push(`placa ${i + 1}: title de más de 70 caracteres`);
+    if (s.photo && !/^\/(lugares|fotos\/pool)\/[a-z0-9-]+\.webp$/.test(s.photo)) e.push(`placa ${i + 1}: la foto tiene que ser del sitio`);
+    if (s.photo && !s.credit) e.push(`placa ${i + 1}: foto sin crédito`);
+    for (const t of [s.title, s.subtitle, ...(s.lines ?? [])]) if (t && APP.test(t)) e.push(`placa ${i + 1}: dice “app”`);
+  }
+  const ig = p.instagram;
+  if (!ig?.caption) e.push('falta instagram.caption');
+  else {
+    if (ig.caption.length > 2200) e.push('caption de Instagram de más de 2200 caracteres');
+    if ((ig.caption.match(HASHTAG) ?? []).length > 5) e.push('más de 5 hashtags en Instagram');
+    if (APP.test(ig.caption)) e.push('la caption de Instagram dice “app”');
+    if (!/chehagamos\.com/.test(ig.caption)) e.push('la caption de Instagram no nombra chehagamos.com');
+  }
+  if (ig?.alt && ig.alt.length !== slides.length) e.push('un texto alternativo por placa');
+  if (p.tiktok) {
+    if (!p.tiktok.title || p.tiktok.title.length > 90) e.push('tiktok.title entre 1 y 90 caracteres');
+    if (!p.tiktok.caption || p.tiktok.caption.length > 4000) e.push('tiktok.caption entre 1 y 4000 caracteres');
+    if (APP.test(`${p.tiktok.title} ${p.tiktok.caption}`)) e.push('TikTok dice “app”');
+    if ((p.tiktok.caption?.match(HASHTAG) ?? []).length > 5) e.push('más de 5 hashtags en TikTok');
+  }
+  return e;
+}
+
+export function validateReply(r) {
+  const e = [];
+  if (!['instagram'].includes(r.platform)) e.push('solo se responde por API en Instagram');
+  if (!r.commentId) e.push('falta commentId');
+  if (!r.text || r.text.length > 300) e.push('respuesta entre 1 y 300 caracteres');
+  if (APP.test(r.text ?? '')) e.push('dice “app”');
+  const links = (r.text ?? '').match(/https?:\/\/\S+/g) ?? [];
+  if (links.some((l) => !l.startsWith('https://www.chehagamos.com'))) e.push('solo links a chehagamos.com');
+  if (/@\w/.test(r.text ?? '')) e.push('sin menciones a usuarios');
+  return e;
+}
