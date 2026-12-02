@@ -408,3 +408,11 @@ Verificación: lint, typecheck, 310/310 tests, build con 20 páginas pre-renderi
   (vacío todavía: la propiedad se verificó el 01/12 y los datos llegan con 2–3 días de demora).
 - El reporte diario suma `searchConsole` (búsquedas, páginas, `nearTop`, `lowCtr`). Si falla, avisa y el resto sigue.
   La rutina diaria lo usa para títulos y descripciones (CTR bajo) y para reforzar búsquedas cerca de la primera página.
+
+## Iteración 31 (02/12/2026): datos abiertos para agentes e IA
+
+- `/api/index.json`, `/api/agenda.json`, `/api/lugares.json`, `/api/planes.json` y `/api/guias.json`: los datos del sitio
+  en JSON, generados en cada publicación (src/seo/openData.ts), con link absoluto en cada ítem, fuente y licencia en la
+  agenda y una nota de uso (confirmar horarios y precios, citar el link). Anunciados en llms.txt; CORS abierto.
+- Costo cero (archivos estáticos). Primer paso del “endpoint para LLM”: el segundo, si el dueño lo pide, es un servidor
+  MCP de solo lectura en /mcp sobre estos mismos datos (Cloudflare Functions, plan gratis).

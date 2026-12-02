@@ -26,5 +26,14 @@ writeFileSync(join(dist, 'robots.txt'), server.robotsTxt());
 writeFileSync(join(dist, 'llms.txt'), server.llmsTxt(server.AVAILABLE_MISSIONS, server.CURRENT_EVENTS));
 writeFileSync(join(dist, '_headers'), server.headersFile());
 
+// Datos abiertos para agentes e IA (/api/*.json).
+const openData = server.openDataFiles(server.AVAILABLE_MISSIONS, server.CURRENT_EVENTS, today);
+for (const [path, data] of Object.entries(openData)) {
+  const target = join(dist, path);
+  mkdirSync(dirname(target), { recursive: true });
+  writeFileSync(target, `${JSON.stringify(data, null, 1)}
+`);
+}
+
 rmSync(ssrDir, { recursive: true, force: true });
-console.log(`prerender: ${pages.length} páginas + sitemap.xml, robots.txt, llms.txt, _headers`);
+console.log(`prerender: ${pages.length} páginas + sitemap.xml, robots.txt, llms.txt, _headers y ${Object.keys(openData).length} archivos de datos`);
