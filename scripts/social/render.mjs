@@ -138,6 +138,9 @@ export async function renderSlides(date, slides, outRoot = 'public/redes/p', { s
   return out;
 }
 
+/** Placa dentro de la historia (1080×1920): 1000×1250, entre y=300 y y=1550. */
+export const STORY = { w: 1000, h: 1250, x: 40, y: 300 };
+
 /** Qué placas van a historias: el gancho, hasta 2 planes y el cierre (máximo 4). */
 export function storyPicks(slides) {
   const idx = slides.map((s, i) => [s.kind, i]);
@@ -158,9 +161,10 @@ export async function renderStories(stem, slides, outRoot = 'public/redes/p') {
   for (const [n, i] of storyPicks(slides).entries()) {
     const src = `${outRoot}/${stem}/${String(i + 1).padStart(2, '0')}.jpg`;
     const bg = await sharp(src).resize(W, 1920, { fit: 'cover' }).blur(40).modulate({ brightness: 0.55 }).toBuffer();
-    const fg = await sharp(src).resize(W, H).toBuffer();
+    // Zona segura de historias: arriba la barra de progreso y el perfil (~250 px), abajo la caja de respuesta (~340 px).
+    const fg = await sharp(src).resize(STORY.w, STORY.h).toBuffer();
     const name = `${String(n + 1).padStart(2, '0')}.jpg`;
-    await sharp(bg).composite([{ input: fg, top: Math.round((1920 - H) / 2), left: 0 }]).jpeg({ quality: 86, mozjpeg: true }).toFile(`${dir}/${name}`);
+    await sharp(bg).composite([{ input: fg, top: STORY.y, left: STORY.x }]).jpeg({ quality: 86, mozjpeg: true }).toFile(`${dir}/${name}`);
     out.push(`/redes/p/${stem}/historia/${name}`);
   }
   return out;

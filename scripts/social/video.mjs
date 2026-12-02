@@ -11,10 +11,13 @@ const SECONDS = 3.2;
 const FADE = 0.4;
 const FPS = 30;
 /**
- * Zona segura de TikTok y Reels: abajo van el texto y la música (~420 px) y a la derecha los botones (~140 px).
- * La placa se achica a 880×1100 y va arriba a la izquierda, para que nada importante quede tapado.
+ * Zona segura común a TikTok, Reels e historias:
+ * - arriba, unos 240 px (encabezado y, en la grilla del perfil de Instagram, el recorte 3:4 del reel);
+ * - abajo, unos 420 px (texto, música y caja de respuesta);
+ * - a la derecha, unos 140 px (botones).
+ * La placa se achica a 880×1100 y va en y=250, así nada importante queda tapado ni recortado.
  */
-export const FG = { w: 880, h: 1100, x: 60, y: 200 };
+export const FG = { w: 880, h: 1100, x: 60, y: 250 };
 
 /**
  * Cuánto dura cada placa en pantalla. El video se entiende SIN texto en la publicación ni sonido: todo lo dice la

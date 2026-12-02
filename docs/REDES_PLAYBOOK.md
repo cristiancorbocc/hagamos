@@ -44,6 +44,14 @@ Decidido el 02/12/2026 con datos de Buffer (2 M de publicaciones en Instagram y 
   7. **Contenido nativo, no publicidad:** tono de recomendación de amigo, primero el dato. Nada de "compre", "oferta" ni precios destacados como en un aviso.
   8. **Sonido:** por API va sin música. Cuando le llega a la bandeja, el dueño puede sumar un sonido de moda de la biblioteca de TikTok, y conviene hacerlo porque suele dar más alcance.
   9. **Un tema por video** y una sola acción al final (guardar, mandar o seguir).
+- **Buenas prácticas por ubicación de Instagram** (aplicadas en render.mjs, video.mjs y publish.mjs):
+  | Ubicación | Formato | Qué cuidamos |
+  |---|---|---|
+  | **Feed (carrusel)** | 1080×1350 (4:5), el más alto que muestra el feed | La grilla del perfil lo recorta a 3:4 (unos 34 px por lado): todo el texto queda a 80 px del borde. La placa 1 es el gancho y la caption arranca con la frase que se busca. Lleva texto alternativo por placa. |
+  | **Reels** | 1080×1920 (9:16), el mismo video que TikTok | Zona segura: arriba unos 240 px (encabezado y recorte 3:4 de la grilla), abajo unos 420 px (caption y audio), a la derecha unos 140 px (botones). La portada es el gancho (`thumb_offset`). Sin marcas de agua de otras redes, porque Instagram baja el alcance de los reels reciclados con logo de TikTok: usamos el archivo original. Se comparte también en el feed. |
+  | **Historias** | 1080×1920 | Zona segura: arriba unos 250 px (barra de progreso y perfil), abajo unos 340 px (caja de respuesta). La placa va en 1000×1250, entre y=300 y y=1550. Van 2 a 4 por día: gancho, planes y cierre. |
+  | **Grilla del perfil** | Recorte 3:4 | Placa 1 y portada del reel legibles en miniatura: título grande, pocas palabras. |
+  - Por API no se pueden poner música, stickers (link, encuesta, pregunta) ni colaboraciones. Si un día conviene una historia con sticker de link a una guía, el agente lo anota en `para-el-dueno.md` para que la suba a mano.
   - Las publicaciones de fotos llegan con el texto ya cargado.
 
 Formatos de cada publicación, con las mismas placas:

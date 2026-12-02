@@ -70,7 +70,7 @@ async function igPublish(post, images, videoUrl) {
   let container;
   if (post.instagram.format === 'reel') {
     // Reel: Instagram baja el video desde el sitio (la API con inicio de sesión de Instagram solo acepta URL pública).
-    container = await ig(`/${env.IG_USER_ID}/media`, { method: 'POST', form: { media_type: 'REELS', video_url: videoUrl, caption, share_to_feed: 'true' } });
+    container = await ig(`/${env.IG_USER_ID}/media`, { method: 'POST', form: { media_type: 'REELS', video_url: videoUrl, caption, share_to_feed: 'true', thumb_offset: '800' } });
   } else if (images.length > 1) {
     const children = [];
     for (const [i, url] of images.entries()) {
