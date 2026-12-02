@@ -15,7 +15,9 @@ export function queueStems(files, date) {
 export function validatePost(p) {
   const e = [];
   if (!/^\d{4}-\d{2}-\d{2}$/.test(p.date ?? '')) e.push('date con formato AAAA-MM-DD');
-  if (!SLOTS.includes(p.publishAt)) e.push(`publishAt debe ser ${SLOTS.join(' o ')} (hora de Buenos Aires)`);
+  // Excepción puntual pedida por el dueño: horario fuera de turno, marcado en la publicación con horarioDelDueno.
+  const ownerSlot = p.horarioDelDueno === true && /^([01]d|2[0-3]):[0-5]d$/.test(p.publishAt ?? "");
+  if (!SLOTS.includes(p.publishAt) && !ownerSlot) e.push(`publishAt debe ser ${SLOTS.join(' o ')} (hora de Buenos Aires)`);
   if (!p.pillar) e.push('falta pillar');
   if (!/^https:\/\/www\.chehagamos\.com\//.test(p.link ?? '')) e.push('link debe ir a https://www.chehagamos.com/…');
   if (!Array.isArray(p.sources) || p.sources.length === 0) e.push('faltan sources (de dónde sale cada dato)');

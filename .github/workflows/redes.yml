@@ -13,6 +13,7 @@ on:
     - cron: '35 15 * * *'
     - cron: '0 19 * * *'
     - cron: '35 22 * * *'
+    - cron: '0 0 * * *'
     - cron: '0 1 * * *'
   workflow_dispatch:
   # Prueba del video cuando cambia su código: arma public/redes/v/prueba.mp4 con las últimas placas y lo publica en el sitio.
