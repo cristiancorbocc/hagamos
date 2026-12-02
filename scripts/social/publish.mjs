@@ -12,6 +12,7 @@
 //   SOCIAL_PAUSED=true o el archivo content/social/PAUSA → no publica ni responde (freno de mano).
 import { existsSync, mkdirSync, readdirSync, readFileSync, writeFileSync } from 'node:fs';
 import { queueStems, validatePost, validateReply } from './validate.mjs';
+import { musicFor } from './video.mjs';
 
 const SITE = 'https://www.chehagamos.com';
 /** Base de la API de Instagram según el tipo de token (EAA… = Facebook Graph; IGAA… = Instagram Graph). */
@@ -66,7 +67,9 @@ const igReady = () => Boolean(env.IG_TOKEN && env.IG_USER_ID);
 const ig = (path, opts = {}) => api(`${IG}${path}`, { token: env.IG_TOKEN, ...opts });
 
 async function igPublish(post, images, videoUrl) {
-  const caption = post.instagram.caption;
+  // Los reels llevan música de licencia libre: la licencia pide el crédito en el texto.
+  const music = post.instagram.format === 'reel' ? musicFor(post) : null;
+  const caption = music ? `${post.instagram.caption}\n\n${music.credit}` : post.instagram.caption;
   let container;
   if (post.instagram.format === 'reel') {
     // Reel: Instagram baja el video desde el sitio (la API con inicio de sesión de Instagram solo acepta URL pública).

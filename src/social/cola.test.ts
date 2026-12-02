@@ -82,6 +82,20 @@ describe('video del día (reels y TikTok)', () => {
     expect(graph.match(/xfade/g)).toHaveLength(2);
     expect(args).toContain('libx264');
     expect(args.at(-1)).toBe('out.mp4');
+    expect(args.join(' ')).toContain('anullsrc');
+  });
+  it('los reels llevan música de licencia libre, con fundido al final y crédito', async () => {
+    // @ts-expect-error módulo JS de scripts sin tipos
+    const { videoArgs, musicFor, MUSIC } = await import('../../scripts/social/video.mjs');
+    const args: string[] = videoArgs(['a.jpg', 'b.jpg'], 'o.mp4', [3, 3], 'm.mp3');
+    expect(args).toContain('m.mp3');
+    expect(args).not.toContain('anullsrc=channel_layout=stereo:sample_rate=44100');
+    expect(args[args.indexOf('-filter_complex') + 1]).toMatch(/atrim=0:5\.60.*afade=t=out:st=4\.10/);
+    expect(args).toContain('[aud]');
+    expect(musicFor({}).credit).toMatch(/Kevin MacLeod.*CC BY 4\.0/);
+    expect(musicFor({ music: 'tango-de-manzana' })).toBe(MUSIC['tango-de-manzana']);
+    expect(musicFor({ music: 'ninguna' })).toBeNull();
+    for (const m of Object.values(MUSIC) as Array<{ file: string }>) expect(existsSync(m.file), m.file).toBe(true);
   });
 });
 
