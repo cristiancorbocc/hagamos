@@ -58,6 +58,16 @@ export function Layout({ children }: { children: ReactNode }) {
           <Link to="/" className="brand-link" aria-label="Che, hagamos: ir al inicio">
             <Wordmark />
           </Link>
+          {/* Idioma: texto y no banderas (una bandera es un país, no un idioma). Hoy en inglés hay una guía para visitantes. */}
+          {path === '/en' ? (
+            <Link to="/" className="header-lang" lang="es" aria-label="Ver el sitio en español">
+              ES
+            </Link>
+          ) : (
+            <Link to="/en" className="header-lang" lang="en" aria-label="Guide in English">
+              EN
+            </Link>
+          )}
           <Link to="/buscar" className="header-search" aria-label="Buscar en el sitio">
             <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" aria-hidden="true" focusable="false">
               <circle cx="11" cy="11" r="6.5" />

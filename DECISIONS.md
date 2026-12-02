@@ -455,3 +455,11 @@ Verificación: lint, typecheck, 310/310 tests, build con 20 páginas pre-renderi
   hreflang con /de-visita (es-AR, en, x-default); link “In English” en el pie y en De visita; en llms.txt. El resto del
   sitio sigue en español (se dice en la página, sin prometer más). Próximo paso posible: guías clave en inglés.
 - Backlog de UX (research/09): sigue la rutina diaria, una mejora por día.
+
+## Iteración 34 (02/12/2026): selector de idioma y diagnóstico de cobertura
+
+- Selector ES / EN arriba a la derecha (texto, no banderas: una bandera es un país, no un idioma; es lo que hace Apple).
+  Desde cualquier página lleva a /en; en /en vuelve a ES.
+- Diagnóstico de cobertura de la agenda (02/12): 125 actividades de 3 fuentes (Turismo BA 77, Palacio Libertad 39,
+  Complejo Teatral 9), en 18 de los 48 barrios; 54 % en San Nicolás; 4 de gastronomía, 2 de cine, 0 de noche.
+  No alcanza para “que nadie se pierda nada”: plan de fuentes y de noche/gastronomía propuesto al dueño.

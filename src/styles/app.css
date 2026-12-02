@@ -3355,3 +3355,38 @@ h3,
 .legal li + li {
   margin-top: var(--s2);
 }
+
+/* Selector de idioma (ES / EN), al lado de la lupa. */
+.header-lang {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 44px;
+  height: 44px;
+  margin-left: auto;
+  border-radius: 999px;
+  color: var(--ink);
+  font-size: 0.875rem;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  text-decoration: none;
+}
+
+.header-lang:hover {
+  background: var(--brand-tint);
+}
+
+.header-lang + .header-search {
+  margin-left: 0;
+}
+
+@media (min-width: 768px) {
+  .header-lang {
+    order: 4;
+    margin-left: 0;
+  }
+
+  .header-search {
+    order: 3;
+  }
+}
