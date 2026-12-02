@@ -1,29 +1,44 @@
-import { Suspense, lazy, useEffect, useRef } from 'react';
-import { ErrorBoundary } from './components/ErrorBoundary';
-import { Layout } from './components/Layout';
-import { AgendaPage } from './pages/AgendaPage';
-import { categoryFromSlug } from './events/categories';
-import { EventDetailPage } from './pages/EventDetailPage';
-import { landingFromPath } from './events/landings';
-import { ageFromSlug } from './family/family';
-import { FamilyPage } from './pages/FamilyPage';
-import { VisitPage } from './pages/VisitPage';
-import { HomePage } from './pages/HomePage';
-import { HowItWorksPage } from './pages/HowItWorksPage';
-import { IdeaDetailPage } from './pages/IdeaDetailPage';
-import { IdeasPage } from './pages/IdeasPage';
-import { NotFoundPage } from './pages/NotFoundPage';
-import { SavedPage } from './pages/SavedPage';
-import { RouterProvider, matchRoute, useRouter } from './router';
-import { ssrComponents } from './ssrComponents';
-import { AppStateProvider, useAppState, type AppStateProviderProps } from './state/AppState';
+import { Suspense, lazy, useEffect, useRef } from "react";
+import { ErrorBoundary } from "./components/ErrorBoundary";
+import { Layout } from "./components/Layout";
+import { AgendaPage } from "./pages/AgendaPage";
+import { categoryFromSlug } from "./events/categories";
+import { EventDetailPage } from "./pages/EventDetailPage";
+import { landingFromPath } from "./events/landings";
+import { ageFromSlug } from "./family/family";
+import { FamilyPage } from "./pages/FamilyPage";
+import { HomePage } from "./pages/HomePage";
+import { IdeaDetailPage } from "./pages/IdeaDetailPage";
+import { IdeasPage } from "./pages/IdeasPage";
+import { NotFoundPage } from "./pages/NotFoundPage";
+import { SavedPage } from "./pages/SavedPage";
+import { RouterProvider, matchRoute, useRouter } from "./router";
+import { ssrComponents } from "./ssrComponents";
+import {
+  AppStateProvider,
+  useAppState,
+  type AppStateProviderProps,
+} from "./state/AppState";
 
 // Herramienta interna (placas para redes): no viaja en el paquete que baja todo el mundo.
-const SocialPage = lazy(() => import('./pages/SocialPage').then((m) => ({ default: m.SocialPage })));
+const SocialPage = lazy(() =>
+  import("./pages/SocialPage").then((m) => ({ default: m.SocialPage })),
+);
 // Blog: se baja solo al abrirlo.
 // Lugares (con los créditos de las fotos): se baja solo al abrirlo.
-const LazyPlaces = lazy(() => import('./pages/PlacesPage').then((m) => ({ default: m.PlacesPage })));
-const LazyBlog = lazy(() => import('./pages/BlogPage').then((m) => ({ default: m.BlogRoute })));
+const LazyPlaces = lazy(() =>
+  import("./pages/PlacesPage").then((m) => ({ default: m.PlacesPage })),
+);
+// Páginas que casi nunca son la primera que se abre: se bajan aparte.
+const LazyVisit = lazy(() =>
+  import("./pages/VisitPage").then((m) => ({ default: m.VisitPage })),
+);
+const LazyHow = lazy(() =>
+  import("./pages/HowItWorksPage").then((m) => ({ default: m.HowItWorksPage })),
+);
+const LazyBlog = lazy(() =>
+  import("./pages/BlogPage").then((m) => ({ default: m.BlogRoute })),
+);
 
 function Routes() {
   const { path } = useRouter();
@@ -40,42 +55,52 @@ function Routes() {
     // Un aviso de otra pantalla (“Guardada”, “Deshacer”) ya no aplica: se cierra al navegar.
     dismissToast();
     window.scrollTo?.(0, 0);
-    document.querySelector<HTMLElement>('[data-page-heading]')?.focus();
+    document.querySelector<HTMLElement>("[data-page-heading]")?.focus();
   }, [path, dismissToast]);
 
   switch (route.name) {
-    case 'home':
+    case "home":
       return <HomePage />;
-    case 'ideas':
+    case "ideas":
       return <IdeasPage />;
-    case 'idea':
+    case "idea":
       return <IdeaDetailPage key={route.id} id={route.id} />;
-    case 'saved':
+    case "saved":
       return <SavedPage />;
-    case 'how':
-      return <HowItWorksPage />;
-    case 'agenda':
+    case "how": {
+      const P = ssrComponents.How ?? LazyHow;
+      return (
+        <Suspense fallback={<p role="status">Cargando…</p>}>
+          <P />
+        </Suspense>
+      );
+    }
+    case "agenda":
       return <AgendaPage />;
-    case 'event':
+    case "event":
       return <EventDetailPage key={route.id} id={route.id} />;
-    case 'family': {
+    case "family": {
       if (!route.slug) return <FamilyPage />;
       const age = ageFromSlug(route.slug);
       return age ? <FamilyPage key={age} age={age} /> : <NotFoundPage />;
     }
-    case 'landing': {
+    case "landing": {
       const landing = landingFromPath(route.path);
-      return landing ? <AgendaPage key={landing.path} landing={landing} /> : <NotFoundPage />;
+      return landing ? (
+        <AgendaPage key={landing.path} landing={landing} />
+      ) : (
+        <NotFoundPage />
+      );
     }
-    case 'blog': {
+    case "blog": {
       const Blog = ssrComponents.Blog ?? LazyBlog;
       return (
         <Suspense fallback={<p role="status">Cargando…</p>}>
-          <Blog key={route.slug ?? 'index'} slug={route.slug} />
+          <Blog key={route.slug ?? "index"} slug={route.slug} />
         </Suspense>
       );
     }
-    case 'places': {
+    case "places": {
       const Places = ssrComponents.Places ?? LazyPlaces;
       return (
         <Suspense fallback={<p role="status">Cargando…</p>}>
@@ -83,24 +108,37 @@ function Routes() {
         </Suspense>
       );
     }
-    case 'visit':
-      return <VisitPage />;
-    case 'social':
+    case "visit": {
+      const P = ssrComponents.Visit ?? LazyVisit;
+      return (
+        <Suspense fallback={<p role="status">Cargando…</p>}>
+          <P />
+        </Suspense>
+      );
+    }
+    case "social":
       return (
         <Suspense fallback={<p role="status">Cargando…</p>}>
           <SocialPage />
         </Suspense>
       );
-    case 'category': {
+    case "category": {
       const category = categoryFromSlug(route.slug);
-      return category ? <AgendaPage key={route.slug} fixedCategory={category} /> : <NotFoundPage />;
+      return category ? (
+        <AgendaPage key={route.slug} fixedCategory={category} />
+      ) : (
+        <NotFoundPage />
+      );
     }
-    case 'not-found':
+    case "not-found":
       return <NotFoundPage />;
   }
 }
 
-export function App({ initialPath, ...props }: Omit<AppStateProviderProps, 'children'> & { initialPath?: string }) {
+export function App({
+  initialPath,
+  ...props
+}: Omit<AppStateProviderProps, "children"> & { initialPath?: string }) {
   return (
     <ErrorBoundary>
       <RouterProvider initialPath={initialPath}>

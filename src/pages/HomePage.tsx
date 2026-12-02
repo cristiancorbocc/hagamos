@@ -1,4 +1,6 @@
 import { InstallApp } from '../components/InstallApp';
+import { lazy, Suspense } from 'react';
+import { ssrComponents } from '../ssrComponents';
 import { PHOTO_CREDITS_HREF, eventPhoto } from '../photos/eventPhoto';
 import { placePhotoSrc } from '../places/places';
 import { PageHeading } from '../components/PageHeading';
@@ -20,6 +22,9 @@ const AUDIENCE_ICON: Record<Audience, string> = {
   family: 'M9 9a3 3 0 1 0 0-6 3 3 0 0 0 0 6zM17 12a2 2 0 1 0 0-4 2 2 0 0 0 0 4zM3.5 21a5.5 5.5 0 0 1 11 0M13.5 21a3.5 3.5 0 0 1 7 0',
 };
 
+// Últimas guías del blog: se bajan aparte, sin sumar peso a la primera visita.
+const LazyGuides = lazy(() => import('./HomeGuides').then((m) => ({ default: m.HomeGuides })));
+
 export function HomePage() {
   const { guest, runRecommendation, setPhase } = useAppState();
   const { navigate } = useRouter();
@@ -33,6 +38,7 @@ export function HomePage() {
     navigate('/ideas');
   };
 
+  const Guides = ssrComponents.Guides ?? LazyGuides;
   return (
     <div className="home">
       <section className="hero">
@@ -162,6 +168,10 @@ export function HomePage() {
       <p className="photo-note">
         <a href={PHOTO_CREDITS_HREF}>Fotos: Wikimedia Commons</a>
       </p>
+
+      <Suspense fallback={null}>
+        <Guides />
+      </Suspense>
 
       <section className="home-how" aria-labelledby="how-title">
         <h2 id="how-title" className="section-title">

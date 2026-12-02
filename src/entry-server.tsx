@@ -5,10 +5,16 @@ import { renderToString } from 'react-dom/server';
 import { App } from './App';
 import { BlogRoute } from './pages/BlogPage';
 import { PlacesPage } from './pages/PlacesPage';
+import { HomeGuides } from './pages/HomeGuides';
+import { VisitPage } from './pages/VisitPage';
+import { HowItWorksPage } from './pages/HowItWorksPage';
 import { ssrComponents } from './ssrComponents';
 
 ssrComponents.Blog = BlogRoute;
 ssrComponents.Places = PlacesPage;
+ssrComponents.Guides = HomeGuides;
+ssrComponents.Visit = VisitPage;
+ssrComponents.How = HowItWorksPage;
 import { AVAILABLE_MISSIONS } from './content/catalog';
 import { AGENDA_EVENTS } from './events/agenda';
 import { inWindow, todayInBuenosAires } from './events/importer';

@@ -378,3 +378,13 @@ Verificación: lint, typecheck, 310/310 tests, build con 20 páginas pre-renderi
   www.chehagamos.com, con ruta y filtros. Las vistas previas (<hash>.hagamos.pages.dev) no se tocan. Plan gratis: 100.000
   pedidos por día de Functions; sobra para el tráfico actual (revisar si crece mucho).
 - Pendiente del dueño: Google Search Console (propiedad “Dominio”) y Bing Webmaster Tools (importar desde Search Console).
+
+## Iteración 28 (01/12/2026): el blog se ve
+
+- El dueño no encontraba el blog: solo estaba linkeado en el pie de página.
+- **Blog en el menú principal** (arriba en escritorio; quinta pestaña en el celular, con ícono de libro). La barra del
+  celular pasó a 5 columnas (se probó: entra en una línea).
+- **“Guías para salir” en el inicio**: las últimas 3 guías con su foto de portada y “Ver todas”. Se carga aparte
+  (no suma el blog a la primera visita).
+- Para hacer lugar, “De visita” y “Cómo funciona” se cargan aparte (casi nunca son la primera página). JS inicial:
+  146,3/150 kB (antes 149,4).

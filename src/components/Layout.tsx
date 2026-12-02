@@ -6,7 +6,7 @@ import { useAppState } from '../state/AppState';
 import { Wordmark } from './Wordmark';
 import { ToastRegion } from './ToastRegion';
 
-// En el celular, la navegación es una barra de pestañas fija abajo (al alcance del pulgar).
+// En el celular, la navegación es una barra de pestañas fija abajo (al alcance del pulgar). Cinco pestañas como máximo.
 // “Cómo funciona” vive en el pie de página para no partir la barra en dos líneas.
 const NAV: Array<{ to: string; label: string; icon: ReactNode }> = [
   {
@@ -23,6 +23,11 @@ const NAV: Array<{ to: string; label: string; icon: ReactNode }> = [
     to: '/agenda',
     label: 'Agenda',
     icon: <path d="M5 6h14a1 1 0 0 1 1 1v12a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V7a1 1 0 0 1 1-1zm-1 5h16M8 3.5V8m8-4.5V8" />,
+  },
+  {
+    to: '/blog',
+    label: 'Blog',
+    icon: <path d="M4 5.5c2.6-1 5.4-.8 8 .7 2.6-1.5 5.4-1.7 8-.7V19c-2.6-1-5.4-.8-8 .7-2.6-1.5-5.4-1.7-8-.7zM12 6.2v13.5" />,
   },
   {
     to: '/guardadas',
@@ -61,7 +66,8 @@ export function Layout({ children }: { children: ReactNode }) {
                     ? path === '/'
                     : path === item.to ||
                       (item.to === '/ideas' && path.startsWith('/idea/')) ||
-                      (item.to === '/agenda' && path.startsWith('/agenda/'));
+                      (item.to === '/agenda' && path.startsWith('/agenda/')) ||
+                      (item.to === '/blog' && path.startsWith('/blog/'));
                 return (
                   <li key={item.to}>
                     <Link
