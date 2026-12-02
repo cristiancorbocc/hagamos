@@ -401,3 +401,10 @@ Verificación: lint, typecheck, 310/310 tests, build con 20 páginas pre-renderi
 - **Eventos por contenido** (costo cero, sin dimensiones personalizadas): blog_read_50, blog_read_100, toc_click,
   blog_related, blog_filter. El reporte diario los cruza con los temas del repo (blogPosts, blogTags, topicPages).
 - **Falta para que la rutina vea los datos**: los secretos GA_PROPERTY_ID y GA_SA_KEY en GitHub (docs/ANALYTICS_CONECTOR.md).
+
+## Iteración 30 (02/12/2026): Search Console en el reporte diario
+
+- El dueño habilitó la API de Search Console y le dio permiso Restringido a la cuenta de lectura. Probado: responde
+  (vacío todavía: la propiedad se verificó el 01/12 y los datos llegan con 2–3 días de demora).
+- El reporte diario suma `searchConsole` (búsquedas, páginas, `nearTop`, `lowCtr`). Si falla, avisa y el resto sigue.
+  La rutina diaria lo usa para títulos y descripciones (CTR bajo) y para reforzar búsquedas cerca de la primera página.

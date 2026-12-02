@@ -56,3 +56,10 @@ Qué hace falta:
 
 El conector corre en esta PC: la rutina en la nube no lo usa (para ella está el reporte diario de GitHub).
 En el directorio de conectores de claude.ai no hay uno oficial de Google Analytics; los que hay son de terceros y pagos.
+
+## Search Console (conectado el 02/12/2026)
+
+La misma cuenta de servicio (`lector-analytics@che-hagamos.iam.gserviceaccount.com`) tiene permiso Restringido en la
+propiedad `sc-domain:chehagamos.com` y la API "Google Search Console API" está habilitada en el proyecto. El reporte diario
+suma `searchConsole`: búsquedas y páginas de los últimos ~28 días (con 2 días de demora), `nearTop` (búsquedas en
+posición 5–20, a un empujón de la primera página) y `lowCtr` (páginas que se ven mucho y se clican poco).

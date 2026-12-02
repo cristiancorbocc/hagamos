@@ -30,7 +30,7 @@ async function accessToken() {
   const claims = b64url(
     JSON.stringify({
       iss: key.client_email,
-      scope: 'https://www.googleapis.com/auth/analytics.readonly',
+      scope: 'https://www.googleapis.com/auth/analytics.readonly https://www.googleapis.com/auth/webmasters.readonly',
       aud: 'https://oauth2.googleapis.com/token',
       iat: now,
       exp: now + 3600,
@@ -105,6 +105,42 @@ const [totals7, totals28, daily, pages, landings, events, devices, channels, noR
   }),
 ]);
 
+// Search Console: con qué búsquedas aparecemos en Google, en qué posición y cuántos clics. Si la cuenta de servicio
+// todavía no tiene permiso en Search Console, se avisa y el resto del reporte sigue igual.
+const GSC_SITE = 'sc-domain:chehagamos.com';
+const day = (n) => new Date(Date.now() - n * 86400000).toISOString().slice(0, 10);
+async function gsc(dimensions, rowLimit) {
+  const res = await fetch(`https://searchconsole.googleapis.com/webmasters/v3/sites/${encodeURIComponent(GSC_SITE)}/searchAnalytics/query`, {
+    method: 'POST',
+    headers: { authorization: `Bearer ${token}`, 'content-type': 'application/json' },
+    // Search Console tarda ~2-3 días en tener los datos completos.
+    body: JSON.stringify({ startDate: day(30), endDate: day(2), dimensions, rowLimit }),
+  });
+  if (!res.ok) throw new Error(`searchAnalytics: ${res.status} ${(await res.text()).slice(0, 200)}`);
+  return ((await res.json()).rows ?? []).map((r) => ({
+    ...Object.fromEntries(dimensions.map((d, i) => [d, r.keys[i]])),
+    clicks: r.clicks,
+    impressions: r.impressions,
+    ctr: Math.round(r.ctr * 1000) / 10,
+    position: Math.round(r.position * 10) / 10,
+  }));
+}
+let searchConsole = null;
+try {
+  const [queries, gscPages, queryPage] = await Promise.all([gsc(['query'], 200), gsc(['page'], 200), gsc(['query', 'page'], 500)]);
+  searchConsole = {
+    range: `${day(30)} a ${day(2)}`,
+    queries,
+    pages: gscPages,
+    // Oportunidades: búsquedas con impresiones en posiciones 5-20 (un empujón y entran arriba) y páginas que se ven
+    // mucho pero se clican poco (mejorar título y descripción).
+    nearTop: queryPage.filter((r) => r.position >= 5 && r.position <= 20 && r.impressions >= 10).sort((a, b) => b.impressions - a.impressions).slice(0, 30),
+    lowCtr: gscPages.filter((r) => r.impressions >= 50 && r.ctr < 2).sort((a, b) => b.impressions - a.impressions).slice(0, 20),
+  };
+} catch (e) {
+  console.log(`::warning::Search Console no disponible: ${e.message}`);
+}
+
 // Qué contenido gusta: por guía y por tema. Los temas salen del propio repo (src/blog/articulos), no de GA.
 const postTags = Object.fromEntries(
   readdirSync('src/blog/articulos')
@@ -159,6 +195,8 @@ const out = {
   blogPosts,
   blogTags,
   topicPages,
+  // Búsquedas en Google (null si todavía no hay permiso o datos).
+  searchConsole,
 };
 mkdirSync('content/analytics/history', { recursive: true });
 const json = `${JSON.stringify(out, null, 2)}\n`;

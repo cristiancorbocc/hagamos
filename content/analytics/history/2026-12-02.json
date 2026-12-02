@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-02T01:13:43.019Z",
+  "generatedAt": "2026-12-02T01:23:05.181Z",
   "note": "Datos agregados de GA4. Rangos: hasta ayer. Sin cookies en la UE (modo de consentimiento).",
   "last7": {
     "activeUsers": 1,
@@ -100,5 +100,12 @@
   "noResults": [],
   "blogPosts": [],
   "blogTags": [],
-  "topicPages": []
+  "topicPages": [],
+  "searchConsole": {
+    "range": "2026-11-02 a 2026-11-30",
+    "queries": [],
+    "pages": [],
+    "nearTop": [],
+    "lowCtr": []
+  }
 }
