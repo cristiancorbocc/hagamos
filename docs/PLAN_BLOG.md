@@ -71,10 +71,10 @@ partirlo en un archivo por artículo cargado a demanda (queda anotado como deuda
 
 ## Qué escribir, según los datos (desde el 01/12/2026)
 
-Con el reporte diario ( y  en content/analytics/latest.json), cuando haya 50+ vistas al blog en 28 días:
+Con el reporte diario (`blogTags` y `blogPosts` en content/analytics/latest.json), cuando haya 50+ vistas al blog en 28 días:
 - **Más de lo que gusta**: el tema con más vistas por guía y mayor % de lectura completa recibe al menos uno de los tres
   artículos del día.
-- **Arreglar lo que no se lee**: una guía con muchas vistas y  bajo (menos de 40 %) necesita mejor primer
+- **Arreglar lo que no se lee**: una guía con muchas vistas y `readHalfPct` bajo (menos de 40 %) necesita mejor primer
   párrafo, subtítulos más claros o menos texto antes de las tarjetas.
 - **No insistir con lo que no interesa**: un tema con pocas vistas por guía durante 4 semanas baja de prioridad.
 - Con menos datos que eso, seguir el banco de temas y la rotación evergreen / barrio / momento.
