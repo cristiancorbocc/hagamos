@@ -5,7 +5,7 @@ import manifest from '../../public/manifest.webmanifest?raw';
 
 type Handler = (event: { request?: Request; respondWith?: (r: Promise<Response>) => void; waitUntil: (p: Promise<unknown>) => void }) => void;
 
-const ORIGIN = 'https://hagamos.pages.dev';
+const ORIGIN = 'https://www.chehagamos.com';
 
 function harness(online: { value: boolean }) {
   const store = new Map<string, Map<string, Response>>();

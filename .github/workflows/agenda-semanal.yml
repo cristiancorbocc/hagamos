@@ -1,7 +1,7 @@
 # Agenda automática: lunes, miércoles y viernes a las 9:00 (Buenos Aires, UTC-3 = 12:00 UTC), y otra vez
 # los lunes a las 18:00, importa las
 # actividades de los próximos 90 días de las fuentes habilitadas (src/events/sources.ts), corre pruebas y build,
-# y si todo pasa publica (push a main → Cloudflare despliega hagamos.pages.dev).
+# y si todo pasa publica (push a main → Cloudflare despliega www.chehagamos.com).
 # Sin secretos: usa el GITHUB_TOKEN del propio repo.
 # - Error real (fuente caída, formato cambiado, pruebas o build fallidos): no publica y GitHub avisa por email.
 # - Fuente desactualizada (no publicó su semana): se informa en el resumen, sin marcar error.

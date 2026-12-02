@@ -366,3 +366,15 @@ Verificación: lint, typecheck, 310/310 tests, build con 20 páginas pre-renderi
   “¿Picnic en el Rosedal?”, “¡Dale! Voy”.
 - Escritorio: a la derecha del título (1120×700). Celular: franja 2:1 debajo del texto, sin bajar demasiado los botones de
   “¿Con quién salís?”. Carga con prioridad (es lo primero que se ve), ~60–80 kB. Se regenera con `node scripts/hero-image.mjs`.
+
+## Iteración 27 (01/12/2026): dominio propio www.chehagamos.com
+
+- El dueño compró `chehagamos.com` en Hostinger (pago en pesos) y lo delegó a Cloudflare (nameservers agustin/eleanor).
+  `hagamos.com.ar` no estaba disponible: lo tiene otra empresa (“Hagamos – Creemos, por eso creamos”) desde 2024, lo que
+  refuerza presentarnos siempre como “Che, hagamos”.
+- Dirección canónica: **https://www.chehagamos.com** (SITE_URL). Todo lo generado (canonical, sitemap, JSON-LD, llms.txt,
+  links para compartir, IndexNow) la usa.
+- Redirecciones 301 con Cloudflare Pages Functions (functions/_middleware.ts): hagamos.pages.dev y chehagamos.com →
+  www.chehagamos.com, con ruta y filtros. Las vistas previas (<hash>.hagamos.pages.dev) no se tocan. Plan gratis: 100.000
+  pedidos por día de Functions; sobra para el tráfico actual (revisar si crece mucho).
+- Pendiente del dueño: Google Search Console (propiedad “Dominio”) y Bing Webmaster Tools (importar desde Search Console).

@@ -4,7 +4,7 @@
 // Uso: node scripts/indexnow.mjs   (lo corre .github/workflows/buscadores.yml)
 import { readFileSync } from 'node:fs';
 
-const site = 'https://hagamos.pages.dev';
+const site = 'https://www.chehagamos.com';
 const key = /INDEXNOW_KEY = '([0-9a-f]{32})'/.exec(readFileSync('src/config/site.ts', 'utf8'))?.[1];
 if (!key) throw new Error('No encontré INDEXNOW_KEY en src/config/site.ts');
 

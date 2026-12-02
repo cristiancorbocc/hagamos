@@ -6,7 +6,7 @@
 import fs from 'node:fs';
 import sharp from 'sharp';
 
-const UA = { 'user-agent': 'CheHagamosBot/1.0 (https://hagamos.pages.dev)' };
+const UA = { 'user-agent': 'CheHagamosBot/1.0 (https://www.chehagamos.com)' };
 const list = JSON.parse(fs.readFileSync(process.argv[2], 'utf8'));
 const OUT = process.argv[3] ?? 'public/lugares';
 const TS = process.argv[4] ?? 'src/places/photos.ts';

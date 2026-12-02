@@ -127,7 +127,7 @@ describe('página propia por actividad', () => {
 
   it('WhatsApp comparte el link de la app (trae gente), no el de la fuente', () => {
     const text = decodeURIComponent(eventWhatsappUrl(ev('ct-abc')).split('text=')[1]!);
-    expect(text).toContain('https://hagamos.pages.dev/agenda/ct-abc');
+    expect(text).toContain('https://www.chehagamos.com/agenda/ct-abc');
     expect(text).not.toContain('complejoteatral');
   });
 
@@ -135,14 +135,14 @@ describe('página propia por actividad', () => {
     const page = seoPages([], [ev('ct-abc', { title: 'LA OBRA' })]).find((p) => p.path === '/agenda/ct-abc')!;
     expect(page.file).toBe('agenda/ct-abc.html');
     expect(page.title).toMatch(/^La Obra · Agenda/);
-    expect(JSON.stringify(page.jsonLd)).toContain('"url":"https://hagamos.pages.dev/agenda/ct-abc"');
+    expect(JSON.stringify(page.jsonLd)).toContain('"url":"https://www.chehagamos.com/agenda/ct-abc"');
   });
 });
 
 describe('vista previa para WhatsApp y redes', () => {
   it('todas las páginas declaran la imagen og.png de 1200×630 y tarjeta grande', () => {
     const head = headTags(seoPages([])[0]!, false);
-    expect(head).toContain('<meta property="og:image" content="https://hagamos.pages.dev/og.png" />');
+    expect(head).toContain('<meta property="og:image" content="https://www.chehagamos.com/og.png" />');
     expect(head).toContain('og:image:width" content="1200"');
     expect(head).toContain('twitter:card" content="summary_large_image"');
   });

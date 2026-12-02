@@ -23,7 +23,7 @@ import { ENABLED_SOURCES, type SourceEntry } from '../src/events/sources.ts';
 const root = join(dirname(fileURLToPath(import.meta.url)), '..');
 const eventsFile = join(root, 'content', 'events.json');
 const reportFile = join(root, 'importer-report.json');
-const USER_AGENT = 'HAGAMOS-bot/1.0 (+https://hagamos.pages.dev; agenda semanal, 1 pedido por fuente por semana)';
+const USER_AGENT = 'HAGAMOS-bot/1.0 (+https://www.chehagamos.com; agenda semanal, 1 pedido por fuente por semana)';
 
 interface SourceReport {
   id: string;

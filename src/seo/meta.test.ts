@@ -190,7 +190,7 @@ describe('agenda en SEO', () => {
       name: 'Terror sinfónico',
       startDate: '2026-11-14T20:00:00-03:00', // con hora: la fuente dice “Sábado 14, 20 h.”
       isAccessibleForFree: true,
-      url: 'https://hagamos.pages.dev/agenda/tba-x',
+      url: 'https://www.chehagamos.com/agenda/tba-x',
     });
     expect(JSON.stringify(ld)).toContain('Ciudad Autónoma de Buenos Aires');
   });

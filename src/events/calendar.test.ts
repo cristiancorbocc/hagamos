@@ -87,7 +87,7 @@ describe('WhatsApp para eventos', () => {
   it('mensaje con título, fecha, sala y fuente', () => {
     const text = decodeURIComponent(eventWhatsappUrl(base).split('text=')[1]!);
     expect(text).toMatch(/^Che, ¿hagamos esto\? Obra, con coma; y punto · Del sáb.*21.*al dom.*22.* · Teatro Regio\n/);
-    expect(text).toContain('https://hagamos.pages.dev/agenda/ct-abc');
+    expect(text).toContain('https://www.chehagamos.com/agenda/ct-abc');
   });
 });
 

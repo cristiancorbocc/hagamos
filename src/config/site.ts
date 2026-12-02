@@ -12,8 +12,8 @@ export const GA_MEASUREMENT_ID = 'G-Q683RLYTVP';
 export const CONTACT_EMAIL = 'chehagamos@gmail.com';
 export const contactLink = (subject: string) => `mailto:${CONTACT_EMAIL}?subject=${encodeURIComponent(subject)}`;
 
-/** URL canónica. Cambiar cuando haya dominio propio aprobado. */
-export const SITE_URL = 'https://hagamos.pages.dev';
+/** URL canónica: dominio propio desde el 01/12/2026 (antes hagamos.pages.dev, que ahora redirige acá). */
+export const SITE_URL = 'https://www.chehagamos.com';
 
 /**
  * INTERRUPTOR DE INDEXACIÓN. Prendido por decisión del dueño el 30/11/2026 (antes esperaba la búsqueda INPI del nombre).

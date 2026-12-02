@@ -55,7 +55,7 @@ describe('carrusel del finde', () => {
     const caption = weekendCaption([ev('Obra linda', 'Teatro', '2026-11-14', { free: true })], '2026-11-12');
     expect(caption).toContain('Che, ¿qué hacemos este finde?');
     expect(caption).toContain('👉 Obra linda (teatro) · Sala · gratis');
-    expect(caption).toContain('hagamos.pages.dev/agenda');
+    expect(caption).toContain('www.chehagamos.com/agenda');
     expect(caption).toMatch(/#BuenosAires/);
   });
 
