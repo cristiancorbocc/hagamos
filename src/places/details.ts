@@ -266,6 +266,83 @@ export const PLACE_DETAILS: Readonly<Record<string, PlaceDetail>> = {
     tip: 'Las entradas se venden por evento: mirá la agenda de la sala y comprá con tiempo los shows más buscados.',
     source: 'https://www.setlist.fm/venue/niceto-club-buenos-aires-argentina-73d61265.html',
   },
+
+  // ---------- Experiencias (verificadas el 02/12/2026) ----------
+  'kartodromo-villa-riachuelo': {
+    about: 'Un circuito de karting al aire libre en el sur de la ciudad, con alquiler de karts para correr con amigos y escuela de manejo para quien quiere aprender. Es uno de los pocos lugares para manejar un kart sin salir de la Capital.',
+    tip: 'Andá con zapatillas cerradas y ropa cómoda; si van en grupo, consultá por tandas privadas en su sitio oficial.',
+    source: 'https://bairessecreta.com/kartodromo-buenos-aires/',
+  },
+  'laser-games': {
+    about: 'Partidas de laser tag por equipos en arenas a oscuras, con luces, humo y obstáculos: correr, esconderse y apuntar con chalecos que marcan los puntos. Funciona igual de bien para un cumpleaños, un grupo de amigos o una salida con chicos grandes.',
+    tip: 'Es ideal para grupos: reservá turno antes y llegá unos minutos antes para la explicación.',
+    source: 'https://www.timeout.com/buenos-aires/kids-activities-fun-original-ideas',
+  },
+  'paintball-la-colina': {
+    about: 'Un campo de paintball al aire libre en General Rodríguez, con escenarios para jugar por equipos y equipo de protección incluido. Es una salida de día completo para despedidas, cumpleaños o grupos de amigos con ganas de adrenalina.',
+    tip: 'Llevá ropa que se pueda manchar y calzado firme; organizá el viaje en grupo porque queda fuera de la ciudad.',
+    source: 'https://bairessecreta.com/en/paintball-buenos-aires/',
+  },
+  'eureka-escape': {
+    about: 'Salas de escape en Palermo Hollywood: el equipo entra a una habitación temática y tiene una hora para resolver acertijos, encontrar pistas y abrir la puerta. Es un plan distinto para amigos, parejas o familias con chicos grandes.',
+    tip: 'Los grupos de 3 a 5 personas suelen disfrutarlo más; reservá horario en su sitio oficial.',
+    source: 'https://morty.app/location/eureka-desafio-de-escape/eureka-palermo-hollywood',
+  },
+  'escape-games': {
+    about: 'Escape rooms con salas de distintas temáticas y niveles de dificultad, entre las mejor valoradas por los usuarios en Buenos Aires. Se juega en equipo, con un tiempo límite y la ayuda de un guía que da pistas si hace falta.',
+    tip: 'Si es tu primera vez, elegí una sala de dificultad media y pedí pistas sin vergüenza.',
+    source: 'https://www.cronista.com/clase/trendy/escapes-room-las-mejores-salas-de-escape-para-disfrutar-con-amigos-este-fin-de-semana',
+  },
+  'club-del-escape': {
+    about: 'Una de las propuestas de escape rooms más grandes de la ciudad, con varias salas temáticas repartidas entre Palermo y Colegiales. Hay desafíos de misterio, aventura y suspenso para jugar en equipo durante una hora.',
+    tip: 'Con muchas salas para elegir, sirve para volver: anotá cuáles hicieron para la próxima.',
+    source: 'https://www.cronista.com/clase/trendy/escapes-room-las-mejores-salas-de-escape-para-disfrutar-con-amigos-este-fin-de-semana',
+  },
+  'altitude-trampoline': {
+    about: 'Un parque de trampolines junto a la Costanera, con camas elásticas conectadas, pared de escalada, pileta de goma espuma y zona de parkour. Está pensado para chicos y también para adultos que quieran moverse de una forma distinta.',
+    tip: 'Se usan medias antideslizantes; confirmá en el sitio oficial los turnos y la edad mínima.',
+    source: 'https://bairessecreta.com/en/trampoline-parks-for-kids-buenos-aires/',
+  },
+  're-saltar': {
+    about: 'Un parque de camas elásticas y trampolines en Boedo, una opción cerca para descargar energía bajo techo. Funciona muy bien para cumpleaños y para días de lluvia con chicos.',
+    tip: 'Es un buen plan bajo techo para un día de lluvia; reservá turno los fines de semana.',
+    source: 'https://bairessecreta.com/parques-camas-elasticas-ninos-buenos-aires/',
+  },
+  'paloko-bowling': {
+    about: 'El bowling clásico de la ciudad, con muchas pistas en su sede de Belgrano, juegos y equipo liviano pensado para los más chicos. Es una salida que funciona para todas las edades y para cualquier día.',
+    tip: 'Los fines de semana a la tarde se llena: conviene ir temprano o reservar pista.',
+    source: 'https://bairessecreta.com/en/what-to-do-with-kids-buenos-aires/',
+  },
+  'thelonious': {
+    about: 'Un club de jazz en Palermo con aire de bodegón elegante, conocido por su acústica y por tener funciones casi todas las noches. Es el lugar para escuchar jazz de cerca, con buena música y la mesa a metros de los músicos.',
+    tip: 'Mirá la programación de la semana y reservá mesa: las funciones de fin de semana se llenan.',
+    source: 'https://indiehoy.com/?p=66732',
+  },
+  'borges-1975': {
+    about: 'Una casona de Palermo Soho que combina librería, bar y club de jazz, con shows en vivo en un ambiente íntimo. Es una buena opción para una salida tranquila de música, libros y tragos.',
+    tip: 'Llegá con tiempo para mirar los libros antes del show.',
+    source: 'https://bairessecreta.com/mejores-clubes-jazz-buenos-aires/',
+  },
+  'kayak-delta': {
+    about: 'Remar por los ríos y canales del Delta del Paraná con guías locales: islas, casas sobre el agua y vegetación a menos de una hora de Buenos Aires. Hay salidas cortas de un par de horas y jornadas completas que suman caminatas por las islas.',
+    tip: 'Elegí una salida guiada si nunca remaste; llevá protector solar, agua y ropa que se pueda mojar.',
+    source: 'https://www.airbnb.com/experiences/502285',
+  },
+  'temaiken': {
+    about: 'Un bioparque en Escobar dedicado a la conservación, con animales de todo el mundo en ambientes naturales, un acuario y recorridos para hacer a pie. Es una de las salidas en familia más elegidas desde Buenos Aires.',
+    tip: 'Calculá el día entero y llegá temprano; confirmá horarios de la temporada en el sitio oficial.',
+    source: 'https://bairessecreta.com/parques-tematicos-buenos-aires/',
+  },
+  'tecnopolis': {
+    about: 'Un parque enorme de ciencia, tecnología y arte en Villa Martelli, pegado a la ciudad, con muestras interactivas, juegos y espectáculos. Abre por temporadas, sobre todo en vacaciones, con muchas actividades gratuitas.',
+    tip: 'Abre solo en ciertas temporadas: confirmá fechas y si hay que reservar en el sitio oficial antes de ir.',
+    source: 'https://www.argentina.gob.ar/noticias/fin-de-semana-en-tecnopolis',
+  },
+  'ecoparque': {
+    about: 'El antiguo zoológico de Palermo, transformado en un parque dedicado a la conservación y la educación ambiental, con edificios históricos, recorridos y actividades para chicos. Está pegado al Jardín Japonés y al Rosedal.',
+    tip: 'Combinalo con el Jardín Japonés y los Bosques de Palermo; confirmá días de apertura en el sitio oficial.',
+    source: 'https://buenosaires.gob.ar/gcaba_historico/noticias/programacion-de-verano-del-ecoparque',
+  },
 };
 
 /** Introducción de cada barrio con página propia (/barrios/<slug>): los que tienen dos o más lugares en la guía. */

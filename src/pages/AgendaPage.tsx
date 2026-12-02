@@ -60,11 +60,11 @@ function EventCard({
 }) {
   const Heading = headingLevel === 2 ? 'h2' : 'h3';
   const time = eventTimeLine(e, day, today);
-  const photo = eventPhoto(e);
+  const photo = eventPhoto(e, AGENDA_EVENTS);
   return (
     <article className="card event-card" aria-labelledby={`ev-${e.id}`}>
-      {/* En la lista, solo la foto real de la sede: las ilustrativas repetidas cansan (van en el detalle). */}
-      {!photo.illustrative && <CardPhoto src={photo.src} alt={e.venue ?? ''} />}
+      {/* Cada actividad con su foto, nunca repetida (si no hay, sin foto). */}
+      {photo && <CardPhoto src={photo.src} illustrative={photo.illustrative} alt={photo.illustrative ? '' : (e.venue ?? '')} />}
       <div className="card-top">
         <CategoryIcon category={e.category} />
         <span className="badge badge--category">{e.category}</span>

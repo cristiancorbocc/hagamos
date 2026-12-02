@@ -28,6 +28,7 @@ export function EventDetailPage({ id, events = AGENDA_EVENTS, now }: { id: strin
   }
 
   const zone = zoneOf(e);
+  const photo = eventPhoto(e, AGENDA_EVENTS);
   const nextTime = eventTimeLine(e, nextDate(e, today), today);
   return (
     <article className="detail">
@@ -39,9 +40,11 @@ export function EventDetailPage({ id, events = AGENDA_EVENTS, now }: { id: strin
         {e.free === true && <span className="badge badge--free">Gratis</span>}
       </div>
       <PageHeading title={displayTitle(e.title)} className="detail-title" />
+      {photo && (
       <div className="detail-photo">
-        <CardPhoto {...eventPhoto(e)} alt={eventPhoto(e).illustrative ? '' : (e.venue ?? '')} priority />
+         <CardPhoto src={photo.src} illustrative={photo.illustrative} alt={photo.illustrative ? '' : (e.venue ?? '')} priority />
       </div>
+      )}
       <p className="lead event-when-lead">
         {formatDates(e, today)}
         {nextTime && ` · ${nextTime}`}

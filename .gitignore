@@ -16,3 +16,4 @@ test-results/
 .vite/
 dist-ssr/
 importer-report.json
+tmp-pool-sheets/

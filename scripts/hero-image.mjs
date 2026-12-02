@@ -1,5 +1,5 @@
 // Imagen principal del inicio: un chat de grupo con la voz de la marca. Globos de diálogo (el del logo), fotos reales
-// de Buenos Aires (Wikimedia Commons, con crédito en /lugares) y la tipografía del logo convertida a vector.
+// de Buenos Aires propias del banco (scripts/photo-pool.mjs; nunca las mismas que los lugares) y la tipografía del logo convertida a vector.
 // Genera public/marca/hero-ancho.webp (escritorio, 16:10) y public/marca/hero-franja.webp (celular, 2:1).
 // Uso: node scripts/hero-image.mjs   (se corre a mano cuando cambia; las imágenes quedan versionadas)
 import { mkdirSync } from 'node:fs';
@@ -10,7 +10,7 @@ import { textPath, textWidth } from './lib/archivo.mjs';
 const C = { brand: '#FF4A1C', brand2: '#FF6A42', sun: '#FFC21A', ink: '#121212', paper: '#F6F5F2', white: '#FFFFFF' };
 
 const photo = async (id, w, h) =>
-  `data:image/jpeg;base64,${(await sharp(`public/lugares/${id}.webp`).resize(w, h, { fit: 'cover' }).jpeg({ quality: 88 }).toBuffer()).toString('base64')}`;
+  `data:image/jpeg;base64,${(await sharp(`public/fotos/pool/${id}.webp`).resize(w, h, { fit: 'cover' }).jpeg({ quality: 88 }).toBuffer()).toString('base64')}`;
 
 /** Globo: rectángulo redondeado con la colita abajo, a la izquierda o a la derecha (como en el chat). */
 function bubble(x, y, w, h, fill, side = 'left', r = 34) {
@@ -61,8 +61,8 @@ await render(
   [
     bubble(64, 56, 520, 112, C.ink, 'left'),
     text('Che, ¿salimos?', 104, 132, 58, C.white),
-    await photoBubble('rosedal', 64, 222, 470, 260, '¿Picnic en el Rosedal?', 36, 'left'),
-    await photoBubble('teatro-colon', 592, 96, 464, 250, '¿O algo en el Colón?', 36, 'right'),
+    await photoBubble('hero-rosedal-01', 64, 222, 470, 260, '¿Picnic en el Rosedal?', 36, 'left'),
+    await photoBubble('hero-colon-01', 592, 96, 464, 250, '¿O algo en el Colón?', 36, 'right'),
     bubble(712, 486, 344, 104, C.sun, 'right'),
     centered('¡Dale! Voy', 712, 344, 556, 50, C.ink),
     typing(64, 600),
@@ -77,8 +77,8 @@ await render(
   [
     bubble(48, 40, 450, 96, C.ink, 'left'),
     text('Che, ¿salimos?', 82, 106, 50, C.white),
-    await photoBubble('caminito', 48, 178, 420, 196, '¿Vamos a Caminito?', 32, 'left'),
-    await photoBubble('rosedal', 532, 40, 420, 196, '¿O al Rosedal?', 32, 'right'),
+    await photoBubble('hero-caminito-01', 48, 178, 420, 196, '¿Vamos a Caminito?', 32, 'left'),
+    await photoBubble('hero-rosedal-02', 532, 40, 420, 196, '¿O al Rosedal?', 32, 'right'),
     bubble(652, 352, 300, 92, C.sun, 'right'),
     centered('¡Dale! Voy', 652, 300, 414, 44, C.ink),
   ].join('\n'),

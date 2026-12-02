@@ -1,7 +1,7 @@
 // Fotos de los lugares desde Wikimedia Commons (licencias libres, con crédito).
 // Uso: node scripts/place-photos.mjs <candidatos.json> [carpeta] [archivo.ts] [NOMBRE]
 //   Lugares: node scripts/place-photos.mjs scripts/place-photos.json
-//   Agenda:  node scripts/place-photos.mjs scripts/extra-photos.json public/fotos src/photos/credits.ts EXTRA_PHOTOS
+//   (La agenda, el blog y el inicio usan el banco de scripts/photo-pool.mjs.)
 // "position" (opcional) fija el encuadre del recorte (por ejemplo "bottom"). Cada foto se recorta a 16:10 y se achica a 640×400 en WebP (~30 kB). El crédito (autor, licencia, link) es obligatorio.
 import fs from 'node:fs';
 import sharp from 'sharp';

@@ -1,6 +1,6 @@
 import { CardPhoto } from '../components/CardPhoto';
 import { BLOG_PATH, postPath, visiblePosts } from '../blog/posts';
-import { placePhotoSrc } from '../places/places';
+import { postCover } from '../photos/covers';
 import { Link } from '../router';
 
 /** Inicio: las últimas guías del blog. Se carga aparte (el blog no suma peso a la primera visita). */
@@ -21,7 +21,7 @@ export function HomeGuides() {
         {posts.map((p) => (
           <li key={p.slug}>
             <article className="card photo-card" aria-labelledby={`g-${p.slug}`}>
-              {p.cover && <CardPhoto src={placePhotoSrc(p.cover)} />}
+              {postCover(p.slug) && <CardPhoto src={postCover(p.slug)!} />}
               <h3 id={`g-${p.slug}`} className="card-title">
                 <Link to={postPath(p.slug)} className="card-link">
                   {p.title}

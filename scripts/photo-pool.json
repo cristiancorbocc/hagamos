@@ -1,0 +1,424 @@
+{
+ "pools": {
+  "sala-palacio-libertad": {
+   "queries": [
+    "Centro Cultural Kirchner",
+    "Palacio de Correos Buenos Aires"
+   ],
+   "count": 14,
+   "exclude": [
+    "Inauguración Centro Cultural Kirchner 05.jpg",
+    "Adriana Varela en el Centro Cultural Kirchner 2023.jpg"
+   ]
+  },
+  "sala-teatro-colon": {
+   "queries": [
+    "Teatro Colón Buenos Aires interior",
+    "Teatro Colón sala"
+   ],
+   "count": 6,
+   "exclude": [
+    "Argentina - Buenos Aires - Teatro Colón (Editatón).JPG"
+   ]
+  },
+  "sala-san-martin": {
+   "queries": [
+    "Teatro General San Martín"
+   ],
+   "count": 4
+  },
+  "sala-usina": {
+   "queries": [
+    "Usina del Arte"
+   ],
+   "count": 3
+  },
+  "sala-recoleta": {
+   "queries": [
+    "Centro Cultural Recoleta"
+   ],
+   "count": 3
+  },
+  "sala-planetario": {
+   "queries": [
+    "Planetario Galileo Galilei"
+   ],
+   "count": 3
+  },
+  "sala-moderno": {
+   "queries": [
+    "Museo de Arte Moderno de Buenos Aires"
+   ],
+   "count": 3
+  },
+  "sala-movistar": {
+   "queries": [
+    "Movistar Arena Buenos Aires"
+   ],
+   "count": 3,
+   "exclude": [
+    "Esports at movistar arena buenosaires.jpg"
+   ]
+  },
+  "teatro": {
+   "illustrative": true,
+   "queries": [
+    "theatre performance stage lights actors",
+    "teatro función escena actores",
+    "stage play performance theatre",
+    "Teatro Nacional Cervantes"
+   ],
+   "count": 20,
+   "exclude": [
+    "Actors wait to get on stage. Traditional Goan Konkani play, from the zomnivoilo fell (stageless play), staged in Panjim, Goa in Feb 2023 10.jpg",
+    "Actors wait to get on stage. Traditional Goan Konkani play, from the zomnivoilo fell (stageless play), staged in Panjim, Goa in Feb 2023 09.jpg",
+    "Tiatr (Konkani theatre) actors play a housie (tombola) game during the interval break.The Konkani tiatr (traditional theatre) stage. Prince Jacob's troupe. May 2023. 40.jpg",
+    "Actor from The Konkani tiatr (traditional theatre) stage. Prince Jacob's troupe. May 2023. 56.jpg",
+    "Actor from The Konkani tiatr (traditional theatre) stage. Prince Jacob's troupe. May 2023. 53.jpg",
+    "Actor preparing for a performaince on The Konkani tiatr (traditional theatre) stage. Prince Jacob's troupe. May 2023. 44.jpg",
+    "Actor preparing for a performaince on The Konkani tiatr (traditional theatre) stage. Prince Jacob's troupe. May 2023. 41.jpg",
+    "Actor preparing for a performaince on The Konkani tiatr (traditional theatre) stage. Prince Jacob's troupe. May 2023. 42.jpg",
+    "Actor preparing for a performaince on The Konkani tiatr (traditional theatre) stage. Prince Jacob's troupe. May 2023. 43.jpg",
+    "(Stage performance with actors on stage in Osaka, Japan) - DPLA - 73c8547c58146ea77a99068cc629d52c.jpg",
+    "(Stage performance with actors on stage in Osaka, Japan) - DPLA - 8a55bbc21cf2f934315d2c896e8b0939.jpg",
+    "(Stage performance with actors on stage in Osaka, Japan) - DPLA - 07ce883f0b655a7d08a8191349ac0e41.jpg",
+    "Tiatr (Konkani theatre) actors play a housie (tombola) game during the interval break. Prince Jacob's troupe. May 2023. 39.jpg",
+    "(Stage performance with actors in cultural dress on stage in Osaka, Japan) - DPLA - 45b3db5180eae66a1f47a97644c03568.jpg",
+    "Actor Salman Salem in the stage play \"Mazyoun and Thabya\" (2024).jpg",
+    "The Haifa Municipal Theatre gave a performance in Jerusalem (FL45838165).jpg",
+    "The Haifa Municipal Theatre gave a performance in Jerusalem (FL45838243).jpg",
+    "The Joy of Playing Together by Rasheedhrasheed.jpg",
+    "Play with a wheel.jpg",
+    "Madan moksham artists after drama performance.jpg",
+    "Play fight IMG 3018.JPG",
+    "(Stage performance with a single actor on stage in Osaka, Japan) - DPLA - 9dff0b1fd8ee838f6db485fe592470ad.jpg",
+    "Passion of Christ Play in Buea.jpg",
+    "(Stage performance with a single actor on stage in Osaka, Japan) - DPLA - c416754e509d5906128ebb296dd14fd2.jpg",
+    "(Stage performance with a single actor on stage in Osaka, Japan) - DPLA - d4d18715f97cfc0feaeb0c2b56630d76.jpg",
+    "Painecur by LaFamilia at Escenarios del Mundo (19th Ed) - Two actors on blue.jpg",
+    "Sarria 0024.jpg",
+    "Kids play 1.jpg",
+    "Painecur by LaFamilia at Escenarios del Mundo (19th Ed) - Two actors on blue (2).jpg",
+    "Men play mraha in Iconi.jpg",
+    "LEFTOVER- a display of willful scrupulosity of personal tastes Laboratory Theater Performance from Garage Theater Company 36.jpg",
+    "LEFTOVER- a display of willful scrupulosity of personal tastes Laboratory Theater Performance from Garage Theater Company 02.jpg",
+    "LEFTOVER- a display of willful scrupulosity of personal tastes Laboratory Theater Performance from Garage Theater Company 09.jpg",
+    "LEFTOVER- a display of willful scrupulosity of personal tastes Laboratory Theater Performance from Garage Theater Company 39.jpg",
+    "LEFTOVER- a display of willful scrupulosity of personal tastes Laboratory Theater Performance from Garage Theater Company 32.jpg",
+    "Traditional Goan Konkani play, from the zomnivoilo fell (stageless play), staged in Panjim, Goa in Feb 2023 04.jpg",
+    "Traditional Goan Konkani play, from the zomnivoilo fell (stageless play), staged in Panjim, Goa in Feb 2023 13.jpg",
+    "Traditional Goan Konkani play, from the zomnivoilo fell (stageless play), staged in Panjim, Goa in Feb 2023 07.jpg",
+    "Traditional Goan Konkani play, from the zomnivoilo fell (stageless play), staged in Panjim, Goa in Feb 2023 11.jpg",
+    "Traditional Goan Konkani play, from the zomnivoilo fell (stageless play), staged in Panjim, Goa in Feb 2023 12.jpg"
+   ]
+  },
+  "musica": {
+   "illustrative": true,
+   "queries": [
+    "live concert stage band",
+    "orquesta sinfónica concierto",
+    "concert audience lights"
+   ],
+   "count": 28,
+   "exclude": [
+    "230128-N-DK722-1004 - NAVEUR-NAVAF Band play live on Channels News.jpg"
+   ]
+  },
+  "cine": {
+   "illustrative": true,
+   "queries": [
+    "cinema auditorium screen",
+    "movie theater interior"
+   ],
+   "count": 6,
+   "exclude": [
+    "The Old Cinema, Teignmouth, 28 February 2012.jpg"
+   ]
+  },
+  "danza": {
+   "illustrative": true,
+   "queries": [
+    "tango dancers",
+    "ballet dancers stage",
+    "contemporary dance performance"
+   ],
+   "count": 12,
+   "exclude": [
+    "Buenos Aires - Tango dancers in Sunderland Club - 7078.jpg"
+   ]
+  },
+  "fiesta": {
+   "illustrative": true,
+   "queries": [
+    "dance party lights crowd",
+    "music festival night crowd"
+   ],
+   "count": 5,
+   "exclude": [
+    "Taio Cruz (7906538340).jpg",
+    "Pitbull (7906566112).jpg",
+    "Pitbull (7906567880).jpg",
+    "Pitbull (7906567282).jpg"
+   ]
+  },
+  "infantil": {
+   "illustrative": true,
+   "queries": [
+    "puppet show children audience",
+    "children playing playground park",
+    "kids interactive science museum exhibit",
+    "children theatre show"
+   ],
+   "count": 4,
+   "exclude": [
+    "Giant Puppet Shows by Ishara Puppet Theatre Trust during Youth Festival 2011 at CP, Delhi IMG 8308 16.jpg",
+    "Giant Puppet Shows by Ishara Puppet Theatre Trust during Youth Festival 2011 at CP, Delhi IMG 8308 18.jpg",
+    "Giant Puppet Shows by Ishara Puppet Theatre Trust during Youth Festival 2011 at CP, Delhi IMG 8308 21.jpg",
+    "Giant Puppet Shows by Ishara Puppet Theatre Trust during Youth Festival 2011 at CP, Delhi IMG 8308 15.jpg",
+    "Giant Puppet Shows by Ishara Puppet Theatre Trust during Youth Festival 2011 at CP, Delhi IMG 8308 10.jpg",
+    "Giant Puppet Shows by Ishara Puppet Theatre Trust during Youth Festival 2011 at CP, Delhi IMG 8308 09.jpg",
+    "Giant Puppet Shows by Ishara Puppet Theatre Trust during Youth Festival 2011 at CP, Delhi IMG 8308 07.jpg",
+    "Giant Puppet Shows by Ishara Puppet Theatre Trust during Youth Festival 2011 at CP, Delhi IMG 8308 20.jpg",
+    "Giant Puppet Shows by Ishara Puppet Theatre Trust during Youth Festival 2011 at CP, Delhi IMG 8308 19.jpg",
+    "Giant Puppet Shows by Ishara Puppet Theatre Trust during Youth Festival 2011 at CP, Delhi IMG 8308 14.jpg",
+    "URN NBN no-nb digifoto 20241030 00009 blds 11263 Nasjonal Samling NS 10 år jubileum feiring festforestilling Nationaltheatret Oslo 1943-05-17 WW2 German-occupied Norway Nazi Party leaders members Quisling Maria ministre etc (J Stage).jpg",
+    "URN NBN no-nb digifoto 20241030 00004 blds 11258 Nasjonal Samling NS 10 år jubileum feiring festforestilling Nationaltheatret Oslo 1943-05-17 WW2 German-occupied Norway Nazi Party leaders members Quisling Maria ministre etc (J Stage).jpg",
+    "War Horse (8570054413).jpg",
+    "War Horse (8570054457).jpg",
+    "War Horse (8570050249).jpg",
+    "War Horse (8570062967).jpg"
+   ]
+  },
+  "exposicion": {
+   "illustrative": true,
+   "queries": [
+    "art gallery exhibition visitors",
+    "museum exhibition hall",
+    "contemporary art exhibition"
+   ],
+   "count": 36,
+   "exclude": [
+    "Exhibition views with visitors – ART FUSION BASEL 2022 09.jpg",
+    "Exhibition views with visitors – ART FUSION BASEL 2022 06.jpg",
+    "Exhibition views with visitors – ART FUSION BASEL 2022 03.jpg",
+    "Changsha Museum and Changsha Planning Exhibition Hall 2023040208.jpg",
+    "SZ Shenzhen Futian Shennan Middle Road Shenzhen Museum Ancient Art Museum exhibition hall 06 March 2025 R12S 01.jpg",
+    "Seoul Olympic Exhibition Hall 17.jpg",
+    "Hall of Minerals – National Museum in Prague 02.jpg",
+    "SZ 福田 Futian 深圳博物館 Shenzhen Museum 近代深圳展廳 Modern Exhibition Hall January 2018 SSG 28.jpg",
+    "Exhibition hall at National Bonsai & Penjing Museum - Sarah Stierch.jpg",
+    "Kōrokan Historical Museum the exhibition hall 1 Jōnai Chūō-ku Fukuoka City 20221018.jpg",
+    "Vihorlat Museum in Humenné - History and art history permanent exhibition - Kitchen and dining hall furniture exhibit room - Electric chandelier of the dining hall exhibit (September 2026).jpg",
+    "The Great Exhibition Hall - National Tramway Museum - Crich (15373395812).jpg",
+    "SZ 深圳博物館 Shenzhen Museum 3 Ancient Shenzhen Exhibition Hall Modern n Folk Culture room signs Sept 2017 IX1.jpg",
+    "SZ 深圳博物館 Shenzhen Museum name signs Thematic Exhibition Hall n World Wild Animals Specimen Hall September 2017 IX1.jpg",
+    "The Great Exhibition Hall - National Tramway Museum - Crich (15187112898).jpg"
+   ]
+  },
+  "feria": {
+   "illustrative": true,
+   "queries": [
+    "street market stalls",
+    "craft fair market"
+   ],
+   "count": 5
+  },
+  "gastronomia": {
+   "illustrative": true,
+   "queries": [
+    "asado parrilla argentina",
+    "food market stalls",
+    "empanadas argentinas"
+   ],
+   "count": 7,
+   "exclude": [
+    "Asado parrilla parrillada mano mujer argentina 04.jpg",
+    "Asado parrilla parrillada mano mujer argentina 02.jpg",
+    "Carbón vegetal para chorizos a la parrilla en asado argentino.jpg"
+   ]
+  },
+  "deporte": {
+   "illustrative": true,
+   "queries": [
+    "football stadium crowd",
+    "marathon runners city"
+   ],
+   "count": 4,
+   "exclude": [
+    "Partial view of the crowd at the 1915 Auburn vs. Georgia Tech football game at Grant Field.jpg"
+   ]
+  },
+  "paseo": {
+   "illustrative": true,
+   "queries": [
+    "Buenos Aires street",
+    "Buenos Aires architecture building",
+    "Buenos Aires avenue"
+   ],
+   "count": 22,
+   "exclude": [
+    "Anas flavirostris - Pineyro, Buenos Aires, Argentina-8.jpg",
+    "At Parque Buenos Aires 2023 027.jpg",
+    "Calle Gana, Versalles, Ciudad de Buenos Aires - (2).jpg",
+    "Teatro Colón, Buenos Aires 01.jpg",
+    "Florida Oeste, Buenos Aires Province, Argentina.jpg",
+    "Calle Bruselas, Villa Real, Buenos Aires (Septiembre 2026) - (2).jpg",
+    "Calle Bruselas, Villa Real, Buenos Aires (Septiembre 2026) - (1).jpg",
+    "Calle Arturo Toscanini, Buenos Aires.jpg"
+   ]
+  },
+  "otros": {
+   "illustrative": true,
+   "queries": [
+    "Buenos Aires city view",
+    "Buenos Aires night",
+    "Buenos Aires plaza"
+   ],
+   "count": 16,
+   "exclude": [
+    "Planetario Galileo Galilei (Buenos Aires) año 2016.jpg",
+    "Noche de los Museos 2026 Buenos Aires 02.jpg",
+    "Axion Energy Villa Luro, Ciudad de Buenos Aires (1).jpg",
+    "Buenos Aires 2009 (3595478002).jpg",
+    "Obelisk of Buenos Aires (2).jpg",
+    "Obelisk of Buenos Aires (1).jpg"
+   ]
+  },
+  "blog-barrios-de-buenos-aires-para-turistas": {
+   "queries": [
+    "Buenos Aires aerial view neighborhoods",
+    "Buenos Aires skyline"
+   ],
+   "count": 1
+  },
+  "blog-planes-con-amigos-sin-gastar-en-buenos-aires": {
+   "queries": [
+    "mate argentino",
+    "yerba mate gourd"
+   ],
+   "count": 1,
+   "exclude": [
+    "Friends & Family Picnic YCC 2012 (7748643502).jpg"
+   ]
+  },
+  "blog-que-hacer-con-chicos-en-buenos-aires": {
+   "queries": [
+    "calesita Buenos Aires",
+    "calesita"
+   ],
+   "count": 1,
+   "exclude": [
+    "Children's Day at International Friendship Park.jpg"
+   ]
+  },
+  "blog-que-hacer-en-buenos-aires-con-lluvia": {
+   "queries": [
+    "umbrellas rain street",
+    "rainy day umbrella city street"
+   ],
+   "count": 1,
+   "exclude": [
+    "Hozomon with visitors under their umbrellas, a rainy day in Tokyo, Japan.jpg",
+    "200km de Buenos Aires 2025. Sábado. Pirelli Cinturato lluvia TC2000 (2).jpg"
+   ]
+  },
+  "blog-que-hacer-en-navidad-y-ano-nuevo-en-buenos-aires": {
+   "queries": [
+    "fireworks New Year night city",
+    "Christmas lights street"
+   ],
+   "count": 1
+  },
+  "blog-que-hacer-en-palermo": {
+   "queries": [
+    "Palermo Buenos Aires lagos",
+    "Bosques de Palermo"
+   ],
+   "count": 1
+  },
+  "blog-que-hacer-en-pareja-en-buenos-aires": {
+   "queries": [
+    "Puente de la Mujer noche",
+    "Puerto Madero atardecer"
+   ],
+   "count": 1,
+   "exclude": [
+    "Frances (Appleton) Longfellow to Emmeline (Austin) Wadsworth, 27 July 1847 (1595435d-44e1-4101-9d57-5ec388c681ef).jpg"
+   ]
+  },
+  "blog-que-hacer-en-san-telmo": {
+   "queries": [
+    "San Telmo Buenos Aires calle",
+    "San Telmo Defensa"
+   ],
+   "count": 1
+  },
+  "blog-que-hacer-en-verano-en-buenos-aires": {
+   "queries": [
+    "Buenos Aires Playa",
+    "Costanera Sur Buenos Aires"
+   ],
+   "count": 1,
+   "exclude": [
+    "Sunbathing woman.jpg"
+   ]
+  },
+  "blog-que-hacer-gratis-en-buenos-aires": {
+   "queries": [
+    "Buenos Aires plaza people",
+    "Buenos Aires park people"
+   ],
+   "count": 1
+  },
+  "home-familia": {
+   "queries": [
+    "children playground park Buenos Aires",
+    "family park children playing"
+   ],
+   "count": 1
+  },
+  "home-visita": {
+   "queries": [
+    "tourists Buenos Aires street",
+    "Avenida de Mayo Buenos Aires"
+   ],
+   "count": 1
+  },
+  "home-lugares": {
+   "queries": [
+    "Parque Tres de Febrero Buenos Aires",
+    "Lago de Regatas Palermo",
+    "Bosques de Palermo lago"
+   ],
+   "count": 1,
+   "exclude": [
+    "Central Park (22800419364).jpg"
+   ]
+  },
+  "hero-rosedal": {
+   "queries": [
+    "Rosedal de Palermo",
+    "Paseo del Rosedal Buenos Aires"
+   ],
+   "count": 2
+  },
+  "hero-colon": {
+   "queries": [
+    "Teatro Colón Buenos Aires Argentina",
+    "Teatro Colón Plaza Lavalle",
+    "Teatro Colon Buenos Aires facade"
+   ],
+   "count": 1,
+   "exclude": [
+    "2019 Barranquilla (Colombia) - Fachada del Teatro Colón.jpg"
+   ]
+  },
+  "hero-caminito": {
+   "queries": [
+    "Caminito La Boca colores",
+    "Caminito Buenos Aires casas"
+   ],
+   "count": 1
+  }
+ }
+}

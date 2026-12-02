@@ -1,8 +1,7 @@
 import { InstallApp } from '../components/InstallApp';
 import { lazy, Suspense } from 'react';
 import { ssrComponents } from '../ssrComponents';
-import { PHOTO_CREDITS_HREF, eventPhoto } from '../photos/eventPhoto';
-import { placePhotoSrc } from '../places/paths';
+import { PHOTO_CREDITS_HREF, eventPhoto, poolSrc } from '../photos/eventPhoto';
 import { PageHeading } from '../components/PageHeading';
 import { AUDIENCE_HINT, AUDIENCE_LABEL } from '../domain/labels';
 import { SURPRISE_PREFERENCES } from '../domain/recommender';
@@ -128,7 +127,9 @@ export function HomePage() {
             {cityPicks.map((e) => (
               <li key={e.id}>
                 <Link to={agendaPath(e.id)} className="city-item">
-                  <img className="city-thumb" src={eventPhoto(e).src} alt="" width={160} height={100} loading="lazy" decoding="async" />
+                  {eventPhoto(e, AGENDA_EVENTS) && (
+                    <img className="city-thumb" src={eventPhoto(e, AGENDA_EVENTS)!.src} alt="" width={160} height={100} loading="lazy" decoding="async" />
+                  )}
                   <span className="city-when">{formatDates(e, today)}</span>
                   <span className="city-title">{displayTitle(e.title)}</span>
                   <span className="city-where">
@@ -144,21 +145,21 @@ export function HomePage() {
 
       <div className="home-tiles">
         <Link to="/familia" className="family-banner photo-tile">
-          <img src={placePhotoSrc('planetario')} alt="" width={640} height={400} loading="lazy" decoding="async" />
+          <img src={poolSrc('home-familia', '01')} alt="" width={640} height={400} loading="lazy" decoding="async" />
           <span className="photo-tile-text">
             <strong>¿Salís con chicos?</strong>
             <span>Planes en familia separados por edad, desde bebés hasta 6 años o más.</span>
           </span>
         </Link>
         <Link to="/de-visita" className="family-banner visit-banner photo-tile">
-          <img src={placePhotoSrc('caminito')} alt="" width={640} height={400} loading="lazy" decoding="async" />
+          <img src={poolSrc('home-visita', '01')} alt="" width={640} height={400} loading="lazy" decoding="async" />
           <span className="photo-tile-text">
             <strong>¿Estás de visita en Baires?</strong>
             <span>Qué hay hoy, por zona y cómo llegar, para quien no conoce la ciudad.</span>
           </span>
         </Link>
         <Link to="/lugares" className="family-banner visit-banner photo-tile">
-          <img src={placePhotoSrc('rosedal')} alt="" width={640} height={400} loading="lazy" decoding="async" />
+          <img src={poolSrc('home-lugares', '01')} alt="" width={640} height={400} loading="lazy" decoding="async" />
           <span className="photo-tile-text">
             <strong>Lugares para ir</strong>
             <span>Museos, parques, ferias y paseos barrio por barrio, y escapadas cerca.</span>

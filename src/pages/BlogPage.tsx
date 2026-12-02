@@ -23,13 +23,12 @@ import {
   type Post,
 } from '../blog/posts';
 import { budgetAllowed, audiencesOf } from '../domain/recommender';
-import { PLACES, placePhotoSrc } from '../places/places';
+import { PLACES } from '../places/places';
+import { postCover } from '../photos/covers';
 import { CardPhoto } from '../components/CardPhoto';
 import { Link } from '../router';
 import { useAppState } from '../state/AppState';
 
-/** Descripción de la foto de portada: el lugar que muestra. */
-const coverAlt = (id: string) => { const pl = PLACES.find((x) => x.id === id); return pl ? `${pl.name}, ${pl.barrio}` : ''; };
 const DATE_FMT = new Intl.DateTimeFormat('es-AR', { day: 'numeric', month: 'long', year: 'numeric', timeZone: 'UTC' });
 const formatDate = (iso: string) => DATE_FMT.format(new Date(`${iso}T00:00:00Z`));
 /** Minutos de lectura (unas 200 palabras por minuto, más las tarjetas). */
@@ -225,7 +224,7 @@ function PostCard({ post: p, headingLevel = 2, ev }: { post: Post; headingLevel?
   const track = ev ? { 'data-ev': ev, 'data-ev-type': 'post', 'data-ev-id': p.slug } : {};
   return (
     <article className="card photo-card" aria-labelledby={`post-${p.slug}`}>
-      {p.cover && <CardPhoto src={placePhotoSrc(p.cover)} alt={coverAlt(p.cover)} />}
+      {postCover(p.slug) && <CardPhoto src={postCover(p.slug)!} />}
       <div className="card-top">
         {p.status === 'draft' && <span className="badge badge--draft">Borrador</span>}
         {(p.tags ?? []).slice(0, 2).map((t) => (
@@ -255,9 +254,9 @@ function PostView({ post }: { post: Post }) {
       <Breadcrumbs trail={[['Blog', BLOG_PATH], [post.title, postPath(post.slug)]]} />
       {post.status === 'draft' && <span className="badge badge--draft">Borrador</span>}
       <PageHeading title={post.title} />
-      {post.cover && (
+      {postCover(post.slug) && (
         <div className="detail-photo">
-          <CardPhoto src={placePhotoSrc(post.cover)} alt={coverAlt(post.cover)} priority />
+          <CardPhoto src={postCover(post.slug)!} priority />
         </div>
       )}
       <p className="lead">{post.description}</p>

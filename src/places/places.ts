@@ -22,11 +22,13 @@ export type PlaceKind =
   | 'Coctelería'
   | 'Restaurante'
   | 'Milonga'
-  | 'Música en vivo';
+  | 'Música en vivo'
+  | 'Experiencia'
+  | 'Parque temático';
 
 /** Lugares que abren y cierran seguido (comer, beber, salir): se publican con fuente y fecha de verificación, y se
  * vuelven a verificar todos los meses (si no, salen). */
-export const VOLATILE_KINDS: readonly PlaceKind[] = ['Bar notable', 'Coctelería', 'Restaurante', 'Milonga', 'Música en vivo'];
+export const VOLATILE_KINDS: readonly PlaceKind[] = ['Bar notable', 'Coctelería', 'Restaurante', 'Milonga', 'Música en vivo', 'Experiencia', 'Parque temático'];
 /** Días que vale una verificación de un lugar volátil. */
 export const PLACE_VERIFY_DAYS = 45;
 
@@ -47,6 +49,8 @@ export interface Place {
   mapQuery?: string;
   /** false si todavía no tiene foto con licencia libre (la tarjeta se muestra sin foto). */
   photo?: false;
+  /** La foto muestra la actividad, no el lugar exacto: se marca “Foto ilustrativa”. */
+  photoIllustrative?: true;
   /** Fecha en que se verificó que existe y está abierto (AAAA-MM-DD; la fuente está en details.ts). Obligatorio en los volátiles. */
   verified?: string;
 }
@@ -126,6 +130,23 @@ export const PLACES: readonly Place[] = [
   { id: 'salon-canning', name: 'Salón Canning', barrio: 'Palermo', zone: 'Palermo y Chacarita', kind: 'Milonga', why: 'Una de las milongas más famosas de la ciudad, donde bailan porteños y visitantes.', photo: false, verified: '2026-12-02' },
   { id: 'la-viruta', name: 'La Viruta Tango Club', barrio: 'Palermo', zone: 'Palermo y Chacarita', kind: 'Milonga', why: 'Milonga de Palermo con clases para principiantes antes de bailar, hasta tarde en la noche.', photo: false, verified: '2026-12-02' },
   { id: 'niceto-club', name: 'Niceto Club', barrio: 'Palermo', zone: 'Palermo y Chacarita', kind: 'Música en vivo', why: 'Sala de recitales y fiestas de Palermo, un clásico de la noche porteña.', photo: false, verified: '2026-12-02' },
+
+  // ---------- Experiencias (verificadas: fuente + fecha) ----------
+  { id: 'kartodromo-villa-riachuelo', name: 'Kartódromo de Villa Riachuelo', barrio: 'Villa Riachuelo', zone: 'Oeste', kind: 'Experiencia', why: 'Circuito de karting de unos 900 metros en la ciudad, con alquiler de karts y escuela de manejo.', photoIllustrative: true, verified: '2026-12-02' },
+  { id: 'laser-games', name: 'Laser Games', barrio: 'Caballito', zone: 'Oeste', kind: 'Experiencia', why: 'Laser tag en equipos en arenas oscuras con luces y humo, con sedes en Caballito y Núñez.', kids: true, photoIllustrative: true, verified: '2026-12-02' },
+  { id: 'paintball-la-colina', name: 'Paintball La Colina', barrio: 'General Rodríguez', zone: 'Escapadas', kind: 'Experiencia', why: 'Campo de paintball al aire libre a unos 40 minutos del Obelisco, para jugar en equipos.', photoIllustrative: true, verified: '2026-12-02' },
+  { id: 'eureka-escape', name: 'Eureka, desafío de escape', barrio: 'Palermo', zone: 'Palermo y Chacarita', kind: 'Experiencia', why: 'Escape rooms en Palermo: un equipo, una sala temática y una hora para resolver acertijos y salir.', kids: true, photoIllustrative: true, verified: '2026-12-02' },
+  { id: 'escape-games', name: 'Escape Games', barrio: 'Palermo', zone: 'Palermo y Chacarita', kind: 'Experiencia', why: 'Una de las cadenas de escape rooms mejor valoradas de la ciudad, con sede en Palermo.', kids: true, photoIllustrative: true, verified: '2026-12-02' },
+  { id: 'club-del-escape', name: 'Club del Escape', barrio: 'Palermo', zone: 'Palermo y Chacarita', kind: 'Experiencia', why: 'Diez salas de escape entre sus sedes de Palermo y Colegiales, con temáticas para todos los gustos.', kids: true, photoIllustrative: true, verified: '2026-12-02' },
+  { id: 'altitude-trampoline', name: 'Altitude Trampoline Park', barrio: 'Belgrano', zone: 'Norte', kind: 'Experiencia', why: 'Parque de trampolines con pared de escalada, pileta de goma espuma y zona de parkour.', kids: true, photoIllustrative: true, verified: '2026-12-02' },
+  { id: 're-saltar', name: 'Re-Saltar', barrio: 'Boedo', zone: 'Oeste', kind: 'Experiencia', why: 'Parque de camas elásticas y trampolines en Boedo, para chicos y grandes.', kids: true, photoIllustrative: true, verified: '2026-12-02' },
+  { id: 'paloko-bowling', name: 'Paloko', barrio: 'Belgrano', zone: 'Norte', kind: 'Experiencia', why: 'Bowling en Belgrano con muchas pistas y equipo liviano para chicos.', kids: true, photoIllustrative: true, verified: '2026-12-02' },
+  { id: 'thelonious', name: 'Thelonious Club', barrio: 'Palermo', zone: 'Palermo y Chacarita', kind: 'Música en vivo', why: 'Club de jazz de Palermo con funciones casi todas las noches y muy buena acústica.', photoIllustrative: true, verified: '2026-12-02' },
+  { id: 'borges-1975', name: 'Borges 1975', barrio: 'Palermo', zone: 'Palermo y Chacarita', kind: 'Música en vivo', why: 'Librería, bar y club de jazz en una casona de Palermo Soho.', photoIllustrative: true, verified: '2026-12-02' },
+  { id: 'kayak-delta', name: 'Kayak en el Delta de Tigre', barrio: 'Tigre', zone: 'Escapadas', kind: 'Experiencia', why: 'Paseos guiados en kayak por los ríos y canales del Delta, a menos de una hora de la ciudad.', photoIllustrative: true, verified: '2026-12-02' },
+  { id: 'temaiken', name: 'Temaikèn', barrio: 'Escobar', zone: 'Escapadas', kind: 'Parque temático', why: 'Bioparque con animales de todo el mundo en ambientes naturales, a una hora de la ciudad.', kids: true, verified: '2026-12-02' },
+  { id: 'tecnopolis', name: 'Tecnópolis', barrio: 'Villa Martelli', zone: 'Escapadas', kind: 'Parque temático', why: 'Gran parque de ciencia, tecnología y arte en Villa Martelli, que abre por temporadas.', kids: true, verified: '2026-12-02' },
+  { id: 'ecoparque', name: 'Ecoparque de Buenos Aires', barrio: 'Palermo', zone: 'Palermo y Chacarita', kind: 'Parque', why: 'El antiguo zoológico de Palermo, hoy un parque de conservación con recorridos y actividades.', kids: true, verified: '2026-12-02' },
 ];
 
 

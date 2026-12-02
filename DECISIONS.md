@@ -478,3 +478,22 @@ Verificación: lint, typecheck, 310/310 tests, build con 20 páginas pre-renderi
   Sin foto todavía (falta foto con licencia libre): la tarjeta se muestra sin foto.
 - Rendimiento: la lista de lugares ya no se baja en la primera visita (helpers en places/paths.ts; “Lugares para ir en…”
   de la agenda se carga aparte). JS inicial 144,0/150 kB (antes 148,4): la guía puede crecer sin frenar el inicio.
+
+## Iteración 36 (02/12/2026): experiencias, fotos sin repetir y meta 10x
+
+- Pedidos del dueño: 10x más opciones, recomendaciones innovadoras (karting, paintball…) y **ninguna foto repetida**,
+  cada sugerencia con una foto relacionada.
+- **15 experiencias verificadas** (fuente + fecha; kinds 'Experiencia' y 'Parque temático', volátiles): Kartódromo de
+  Villa Riachuelo, Laser Games, Paintball La Colina, Eureka, Escape Games, Club del Escape, Altitude Trampoline Park,
+  Re-Saltar, Paloko (bowling), Thelonious, Borges 1975, kayak en el Delta, Temaikèn, Tecnópolis y Ecoparque. Cada una con
+  página, texto propio, consejo y foto única (de la actividad, marcada “Foto ilustrativa”, si no hay foto libre del lugar).
+  Se descartó un club de stand-up: sin foto adecuada ni fuente reciente (ante la duda, no se publica).
+- **Banco de fotos** (scripts/photo-pool.mjs + photo-pool.json): bancos por sala (Palacio Libertad, Colón, San Martín…),
+  por tipo de actividad, por guía del blog, accesos del inicio e imagen principal. 220 bajadas, revisadas una por una en
+  hojas de contacto: se sacaron ~100 (retratos de famosos y de políticos, carteles en otros idiomas, marcas de otras
+  empresas, fotos casi iguales, temas equivocados como una partitura o neumáticos para “lluvia”). Cada foto se usa una
+  sola vez; si un banco se queda sin fotos, la actividad va sin foto antes que repetir. Test: ninguna imagen ni archivo
+  de Commons se repite en todo el sitio (lugares, agenda, blog, inicio, imagen principal).
+- Agenda: 120/125 actividades con foto propia (faltan algunas “Para chicos”: el banco tiene 4 buenas; la rutina suma más).
+- Meta 10x (líneas de base 02/12): ~125 actividades → 1.250; 75 lugares y experiencias → 750. La rutina diaria sube sus
+  cupos (ver prompt) y mantiene el banco de fotos con revisión visual.

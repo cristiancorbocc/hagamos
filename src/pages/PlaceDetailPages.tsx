@@ -128,7 +128,7 @@ function PlaceDetail({ place: p }: { place: Place }) {
         {hasBarrioPage ? <Link to={barrioPath(barrioSlug(p.barrio))}>{p.barrio}</Link> : p.barrio} · {p.zone}
       </p>
       <div className="detail-photo">
-        {p.photo !== false && <CardPhoto src={placePhotoSrc(p.id)} alt={`${p.name}, ${p.barrio}`} priority />}
+        {p.photo !== false && <CardPhoto src={placePhotoSrc(p.id)} illustrative={p.photoIllustrative} alt={`${p.name}, ${p.barrio}`} priority />}
       </div>
       <p className="lead">{p.why}</p>
       {d && <p>{d.about}</p>}
