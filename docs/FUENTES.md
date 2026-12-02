@@ -1,0 +1,46 @@
+# Fuentes: cómo Che, hagamos no se pierde nada
+
+Meta: que nadie se pierda nada de lo que pasa en Buenos Aires, en cualquier barrio, **con información validada**.
+Relevamiento del 02/12/2026 (qué publica cada sitio y qué permite su robots.txt).
+
+## Tres canales
+
+| Canal | Qué cubre | Cómo entra | Frecuencia |
+|---|---|---|---|
+| **1. Fuentes abiertas** | Agenda oficial de la Ciudad y salas públicas | Importador automático (`npm run import:agenda`, GitHub Actions) | lun, mié, vie y lun tarde |
+| **2. Agenda investigada y verificada** | Recitales, teatro independiente y comercial, fiestas, ferias, festivales, aperturas, todo lo que no está en fuentes abiertas | La rutina diaria investiga, **verifica en la página oficial o de entradas**, escribe su propia ficha y la publica en `content/curated-events.json` con fuente y fecha de verificación | Todos los días |
+| **3. Lugares verificados** | Bares notables, coctelerías, restaurantes, bodegones, milongas, música en vivo, boliches | Igual: investigación + verificación con fuente y fecha, en `src/places/places.ts` y `details.ts` | Todos los días (alta) y re-verificación mensual |
+
+Reglas de validación (las controlan los tests):
+- Agenda investigada: id `cur-…`, fuente https, fecha de verificación. **Si no se re-verifica en 14 días, deja de mostrarse sola.**
+- Lugares de comer, beber y salir: fuente https y verificación de menos de 45 días; si no, el check falla y la rutina los
+  re-verifica o los saca. En la página del lugar se muestra “Verificado el … con esta fuente”.
+- Nunca copiar textos de otros sitios: los hechos (qué, cuándo, dónde) se verifican y la ficha se escribe con palabras propias.
+- Nunca horarios garantizados ni precios: “confirmalo en la fuente”.
+
+## Estado de cada fuente
+
+| Fuente | Tipo | Estado | Por qué |
+|---|---|---|---|
+| Turismo Buenos Aires | Oficial | ✅ Integrada | Agenda pública |
+| Complejo Teatral de Buenos Aires | Oficial | ✅ Integrada | Agenda pública |
+| Palacio Libertad | Oficial | ✅ Integrada (JSON-LD) | Publica datos estructurados |
+| Teatro Colón, Teatro Cervantes, Cultura de la Nación, museos | Oficial | 🔜 Canal 2 | No publican datos estructurados; la rutina verifica sus funciones |
+| Alternativa Teatral | Privada (teatro independiente, ~3.000 obras) | 🤝 Acuerdo | Su listado no se puede leer sin recorrer página por página, y bloquean a quien lo hace. Pedir un feed. |
+| Ticketek, AllAccess, Passline, Plateanet, Tuentrada | Boleterías | 🤝 Acuerdo / Canal 2 | Páginas armadas por JavaScript, sin datos abiertos; Passline bloquea. Se verifican eventos puntuales. |
+| Movistar Arena, Niceto, salas | Salas | 🔜 Canal 2 | Sin datos estructurados; se verifican los shows en su web. |
+| Eventbrite, Meetup | Plataformas | ⛔ No | Su robots.txt no permite leer los listados. Solo con su API oficial y acuerdo. |
+| Resident Advisor, Bandsintown | Música | ⛔ No | Bloquean el acceso automático. |
+
+## Acuerdos a pedir (los gestiona el dueño)
+
+Prioridad por cobertura: 1) Alternativa Teatral, 2) Ticketek, 3) AllAccess, 4) Passline, 5) Plateanet, 6) salas grandes
+(Movistar Arena, Niceto, La Trastienda, Vorterix), 7) productoras y festivales.
+
+Qué pedir: un feed (JSON, CSV, iCal o API) con título, fechas, sala, dirección y link de entradas, a cambio de difusión
+gratuita con link directo a su venta. Sin exclusividad ni pagos.
+
+## Control de cobertura (todos los lunes)
+
+La rutina cuenta actividades por barrio y por categoría; los barrios y rubros flojos son la prioridad de la investigación
+de esa semana. Línea de base 02/12/2026: 125 actividades, 3 fuentes, 18 de 48 barrios, 54 % en San Nicolás; 0 de noche.

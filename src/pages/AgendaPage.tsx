@@ -1,4 +1,4 @@
-import { useEffect, useRef, useState, type MouseEvent } from 'react';
+import { Suspense, lazy, useEffect, useRef, useState, type MouseEvent } from 'react';
 import { trackEvent } from '../analytics/analytics';
 import { CardPhoto } from '../components/CardPhoto';
 import { eventPhoto } from '../photos/eventPhoto';
@@ -31,8 +31,7 @@ import { ZONE_SLUG, matchesSearch, zoneFromSlug, type Landing } from '../events/
 import { eventTimeLine } from '../events/times';
 import { ZONES, barrioOf, barrioSlug, zoneOf, zoneOfBarrio, type Zone } from '../events/zones';
 import { contactLink } from '../config/site';
-import { PlaceCard } from '../components/PlaceCard';
-import { PLACES_PATH, placesIn } from '../places/places';
+import { ssrComponents } from '../ssrComponents';
 import { Link, useRouter } from '../router';
 
 /** Cuántas actividades se muestran por sección antes de “Ver las N”. */
@@ -95,6 +94,9 @@ interface AgendaPageProps {
   /** Página temática (/agenda/hoy, /agenda/gratis, /agenda/zona/…): la agenda abierta con un filtro puesto. */
   landing?: Landing;
 }
+
+// “Lugares para ir en …” (trae la lista de lugares): se baja aparte, solo cuando se elige una zona.
+const LazyNearby = lazy(() => import('./AgendaNearby').then((m) => ({ default: m.AgendaNearby })));
 
 export function AgendaPage({ events = AGENDA_EVENTS, now, fixedCategory, landing }: AgendaPageProps) {
   const today = todayInBuenosAires(now ?? new Date());
@@ -223,14 +225,8 @@ export function AgendaPage({ events = AGENDA_EVENTS, now, fixedCategory, landing
   // Saca zona, gratis y búsqueda; el día elegido se conserva.
   // Lugares para ir cuando quieras en la zona o el barrio elegidos (si el barrio no tiene, los de su zona).
   const pickedZone = (pickedBarrio ? zoneOfBarrio(pickedBarrio) : zone === 'all' ? null : (zone as Zone)) ?? null;
-  const nearbyPlaces = pickedZone
-    ? (() => {
-        const inBarrio = pickedBarrio ? placesIn({ barrio: pickedBarrio }) : [];
-        const inZone = placesIn({ zone: pickedZone }).filter((p) => !inBarrio.includes(p));
-        return [...inBarrio, ...inZone].slice(0, 3);
-      })()
-    : [];
   const whereLabel = pickedBarrio ?? (pickedZone ? pickedZone : '');
+  const Nearby = ssrComponents.Nearby ?? LazyNearby;
 
   const clearFilters = () => {
     setOnlyFree(false);
@@ -483,24 +479,10 @@ export function AgendaPage({ events = AGENDA_EVENTS, now, fixedCategory, landing
         </>
       )}
 
-      {nearbyPlaces.length > 0 && (
-        <section className="agenda-section places-nearby" aria-labelledby="places-nearby">
-          <div className="section-head">
-            <h2 id="places-nearby" className="section-title">
-              Lugares para ir en {whereLabel}
-            </h2>
-            <Link to={PLACES_PATH} className="section-link">
-              Ver todos los lugares
-            </Link>
-          </div>
-          <ul className="card-list">
-            {nearbyPlaces.map((p) => (
-              <li key={p.id}>
-                <PlaceCard place={p} />
-              </li>
-            ))}
-          </ul>
-        </section>
+      {pickedZone && (
+        <Suspense fallback={null}>
+          <Nearby zone={pickedZone} barrio={pickedBarrio} label={whereLabel} />
+        </Suspense>
       )}
 
       <p className="agenda-source">

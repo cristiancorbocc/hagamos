@@ -2,7 +2,7 @@ import { InstallApp } from '../components/InstallApp';
 import { lazy, Suspense } from 'react';
 import { ssrComponents } from '../ssrComponents';
 import { PHOTO_CREDITS_HREF, eventPhoto } from '../photos/eventPhoto';
-import { placePhotoSrc } from '../places/places';
+import { placePhotoSrc } from '../places/paths';
 import { PageHeading } from '../components/PageHeading';
 import { AUDIENCE_HINT, AUDIENCE_LABEL } from '../domain/labels';
 import { SURPRISE_PREFERENCES } from '../domain/recommender';

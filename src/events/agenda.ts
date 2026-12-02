@@ -1,8 +1,10 @@
-// Lógica de la página Agenda: carga validada de content/events.json y filtros por momento.
+// Lógica de la página Agenda: carga validada de content/events.json (fuentes abiertas) y
+// content/curated-events.json (agenda investigada y verificada), y filtros por momento.
 
 import { SITE_URL } from '../config/site';
 import rawEvents from '../../content/events.json';
-import { addDays, decodeEntities, fromIso, validateEvent, type AgendaEvent } from './importer';
+import curatedEvents from '../../content/curated-events.json';
+import { addDays, decodeEntities, dedupeEvents, fromIso, todayInBuenosAires, validateEvent, type AgendaEvent } from './importer';
 
 export type AgendaFilter = 'today' | 'weekend' | 'week' | 'all';
 /** Cuándo: un atajo (hoy, finde, 7 días, todo) o un día puntual elegido en el calendario (AAAA-MM-DD). */
@@ -12,9 +14,27 @@ const PRESETS: readonly string[] = ['today', 'weekend', 'week', 'all'];
 export const isPreset = (when: When): when is AgendaFilter => PRESETS.includes(when);
 
 /** Solo eventos válidos llegan a la UI (doble control además del importador). */
-export const AGENDA_EVENTS: readonly AgendaEvent[] = (rawEvents as unknown[]).filter(
-  (e): e is AgendaEvent => validateEvent(e).length === 0,
-);
+const valid = (list: unknown[]) => list.filter((e): e is AgendaEvent => validateEvent(e).length === 0);
+
+/** Días que dura una verificación de la agenda investigada: pasado ese plazo, sin volver a chequear, sale sola. */
+export const CURATED_FRESH_DAYS = 14;
+
+/**
+ * Agenda investigada y verificada (content/curated-events.json): lo que no está en fuentes abiertas (recitales,
+ * teatro independiente y comercial, fiestas, ferias, aperturas). Cada actividad se chequeó contra la página oficial
+ * o de entradas (sourceUrl), con su fecha de verificación en fetchedAt. Si no se volvió a verificar en
+ * CURATED_FRESH_DAYS, no se muestra: mejor no publicar que publicar algo dudoso.
+ */
+export function freshCurated(list: readonly AgendaEvent[], today: string): AgendaEvent[] {
+  const limit = addDays(today, -CURATED_FRESH_DAYS);
+  return list.filter((e) => e.fetchedAt >= limit && e.end >= today);
+}
+
+/** Solo eventos válidos llegan a la UI (doble control además del importador). Fuentes abiertas + agenda verificada. */
+export const AGENDA_EVENTS: readonly AgendaEvent[] = dedupeEvents([
+  ...valid(rawEvents as unknown[]),
+  ...freshCurated(valid(curatedEvents as unknown[]), todayInBuenosAires()),
+]);
 
 /** Último día en que se actualizó la agenda (para mostrar “actualizado el…”). */
 export function lastUpdated(events: readonly AgendaEvent[]): string | null {

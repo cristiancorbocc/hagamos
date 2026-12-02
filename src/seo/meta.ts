@@ -91,7 +91,7 @@ function placeDetailPages(): PageMeta[] {
           name: p.name,
           description: d ? `${p.why} ${d.about}` : p.why,
           url: absoluteUrl(placePath(p.id)),
-          image: absoluteUrl(placePhotoSrc(p.id)),
+          ...(p.photo === false ? {} : { image: absoluteUrl(placePhotoSrc(p.id)) }),
           isAccessibleForFree: p.free === true,
           address: { '@type': 'PostalAddress', addressLocality: p.zone === 'Escapadas' ? p.barrio : `${p.barrio}, Buenos Aires`, addressCountry: p.barrio === 'Colonia' ? 'UY' : 'AR' },
           ...(p.kids ? { touristType: 'Familias con chicos' } : {}),

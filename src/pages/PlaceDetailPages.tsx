@@ -11,6 +11,8 @@ import { PLACES, PLACES_PATH, barrioPath, placeMapUrl, placePath, placePhotoSrc,
 import { Link } from '../router';
 import { NotFoundPage } from './NotFoundPage';
 
+const VERIFIED_FMT = new Intl.DateTimeFormat('es-AR', { day: 'numeric', month: 'long', year: 'numeric', timeZone: 'UTC' });
+const verifiedLabel = (iso: string) => VERIFIED_FMT.format(new Date(`${iso}T00:00:00Z`));
 const zoneSlug = (z: string) => z.toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g, '').replace(/\s+/g, '-');
 
 /** Barrios con página propia (dos o más lugares en la guía y una introducción escrita). */
@@ -126,7 +128,7 @@ function PlaceDetail({ place: p }: { place: Place }) {
         {hasBarrioPage ? <Link to={barrioPath(barrioSlug(p.barrio))}>{p.barrio}</Link> : p.barrio} · {p.zone}
       </p>
       <div className="detail-photo">
-        <CardPhoto src={placePhotoSrc(p.id)} alt={`${p.name}, ${p.barrio}`} priority />
+        {p.photo !== false && <CardPhoto src={placePhotoSrc(p.id)} alt={`${p.name}, ${p.barrio}`} priority />}
       </div>
       <p className="lead">{p.why}</p>
       {d && <p>{d.about}</p>}
@@ -140,7 +142,14 @@ function PlaceDetail({ place: p }: { place: Place }) {
           Cómo llegar<span className="visually-hidden"> (se abre en otra pestaña)</span>
         </a>
       </p>
-      <p className="agenda-source">Antes de ir, confirmá días, horarios y precios en el sitio oficial del lugar: cambian seguido.</p>
+      <p className="agenda-source">
+        {p.verified && d?.source && (
+          <>
+            Verificado el {verifiedLabel(p.verified)} con <a href={d.source}>esta fuente</a>.{' '}
+          </>
+        )}
+        Antes de ir, confirmá días, horarios y precios en el sitio oficial del lugar: cambian seguido.
+      </p>
       <AgendaList barrio={p.barrio} />
       {near.length > 0 && (
         <section className="detail-section" aria-labelledby="cerca">

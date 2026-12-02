@@ -4,11 +4,31 @@
 // Escrito por Claude el 2026-11-30 a partir de conocimiento general; ver DECISIONS.md.
 import type { Zone } from '../events/zones';
 
+export * from './paths';
+
 export type PlaceZone = Zone | 'Escapadas';
 
 export const PLACE_ZONES: readonly PlaceZone[] = ['Centro', 'Palermo y Chacarita', 'Norte', 'Sur', 'Oeste', 'Escapadas'];
 
-export type PlaceKind = 'Museo' | 'Parque' | 'Paseo' | 'Feria y mercado' | 'Cultura' | 'Café y bar' | 'Mirador';
+export type PlaceKind =
+  | 'Museo'
+  | 'Parque'
+  | 'Paseo'
+  | 'Feria y mercado'
+  | 'Cultura'
+  | 'Café y bar'
+  | 'Mirador'
+  | 'Bar notable'
+  | 'Coctelería'
+  | 'Restaurante'
+  | 'Milonga'
+  | 'Música en vivo';
+
+/** Lugares que abren y cierran seguido (comer, beber, salir): se publican con fuente y fecha de verificación, y se
+ * vuelven a verificar todos los meses (si no, salen). */
+export const VOLATILE_KINDS: readonly PlaceKind[] = ['Bar notable', 'Coctelería', 'Restaurante', 'Milonga', 'Música en vivo'];
+/** Días que vale una verificación de un lugar volátil. */
+export const PLACE_VERIFY_DAYS = 45;
 
 export interface Place {
   id: string;
@@ -25,11 +45,12 @@ export interface Place {
   kids?: boolean;
   /** Para buscarlo en el mapa (si el nombre solo no alcanza). */
   mapQuery?: string;
+  /** false si todavía no tiene foto con licencia libre (la tarjeta se muestra sin foto). */
+  photo?: false;
+  /** Fecha en que se verificó que existe y está abierto (AAAA-MM-DD; la fuente está en details.ts). Obligatorio en los volátiles. */
+  verified?: string;
 }
 
-/** Foto del lugar (public/lugares/<id>.webp, de Wikimedia Commons; créditos en /lugares). */
-export const placePhotoSrc = (id: string) => `/lugares/${id}.webp`;
-export const PHOTO_CREDITS_ID = 'creditos-fotos';
 
 export const PLACES: readonly Place[] = [
   // ---------- Centro ----------
@@ -91,21 +112,23 @@ export const PLACES: readonly Place[] = [
   { id: 'san-isidro', name: 'Casco histórico de San Isidro', barrio: 'San Isidro', zone: 'Escapadas', kind: 'Paseo', why: 'Catedral neogótica, barrancas con vista al río y calles de casonas.', free: true, mapQuery: 'Catedral de San Isidro' },
   { id: 'la-plata', name: 'Catedral y Museo de La Plata', barrio: 'La Plata', zone: 'Escapadas', kind: 'Museo', why: 'La ciudad de las diagonales, con su catedral enorme y un museo de ciencias naturales histórico.', kids: true, mapQuery: 'Museo de La Plata' },
   { id: 'colonia', name: 'Colonia del Sacramento (Uruguay)', barrio: 'Colonia', zone: 'Escapadas', kind: 'Paseo', why: 'Barrio histórico colonial al otro lado del río, a un viaje en ferry. Llevá documento.', mapQuery: 'Barrio Histórico, Colonia del Sacramento' },
+
+  // ---------- Comer, beber y salir (verificados: fuente + fecha) ----------
+  { id: 'las-violetas', name: 'Confitería Las Violetas', barrio: 'Almagro', zone: 'Oeste', kind: 'Bar notable', why: 'Confitería centenaria de Almagro, famosa por sus meriendas, sus vitrales y su salón de otra época.', photo: false, verified: '2026-12-02' },
+  { id: 'cafe-de-los-angelitos', name: 'Café de los Angelitos', barrio: 'Balvanera', zone: 'Centro', kind: 'Bar notable', why: 'Café histórico de Rivadavia y Rincón, ligado a Gardel, con espectáculos de tango.', photo: false, verified: '2026-12-02' },
+  { id: 'la-biela', name: 'La Biela', barrio: 'Recoleta', zone: 'Norte', kind: 'Bar notable', why: 'El café clásico de Recoleta, frente a la iglesia del Pilar, elegido por Borges y Bioy Casares.', photo: false, verified: '2026-12-02' },
+  { id: 'bar-el-federal', name: 'Bar El Federal', barrio: 'San Telmo', zone: 'Sur', kind: 'Bar notable', why: 'Bar notable de San Telmo en un edificio del siglo XIX, con mostrador de madera y comida de bodegón.', photo: false, verified: '2026-12-02' },
+  { id: '36-billares', name: '36 Billares', barrio: 'Monserrat', zone: 'Centro', kind: 'Bar notable', why: 'Bar notable de la Avenida de Mayo con mesas de billar, tango y más de un siglo de historia.', photo: false, verified: '2026-12-02' },
+  { id: 'floreria-atlantico', name: 'Florería Atlántico', barrio: 'Retiro', zone: 'Centro', kind: 'Coctelería', why: 'Coctelería escondida debajo de una florería, entre los mejores bares de América Latina.', photo: false, verified: '2026-12-02' },
+  { id: 'don-julio', name: 'Don Julio', barrio: 'Palermo', zone: 'Palermo y Chacarita', kind: 'Restaurante', why: 'La parrilla más reconocida de Buenos Aires, con estrella Michelin y en la lista de los 50 mejores del mundo.', photo: false, verified: '2026-12-02' },
+  { id: 'el-preferido-de-palermo', name: 'El Preferido de Palermo', barrio: 'Palermo', zone: 'Palermo y Chacarita', kind: 'Restaurante', why: 'Bodegón de 1952 renovado por los dueños de Don Julio: clásicos porteños de cocina española e italiana.', photo: false, verified: '2026-12-02' },
+  { id: 'la-catedral-club', name: 'La Catedral Club', barrio: 'Almagro', zone: 'Oeste', kind: 'Milonga', why: 'Milonga de Almagro en un galpón con aire bohemio, con clases para empezar a bailar tango.', photo: false, verified: '2026-12-02' },
+  { id: 'salon-canning', name: 'Salón Canning', barrio: 'Palermo', zone: 'Palermo y Chacarita', kind: 'Milonga', why: 'Una de las milongas más famosas de la ciudad, donde bailan porteños y visitantes.', photo: false, verified: '2026-12-02' },
+  { id: 'la-viruta', name: 'La Viruta Tango Club', barrio: 'Palermo', zone: 'Palermo y Chacarita', kind: 'Milonga', why: 'Milonga de Palermo con clases para principiantes antes de bailar, hasta tarde en la noche.', photo: false, verified: '2026-12-02' },
+  { id: 'niceto-club', name: 'Niceto Club', barrio: 'Palermo', zone: 'Palermo y Chacarita', kind: 'Música en vivo', why: 'Sala de recitales y fiestas de Palermo, un clásico de la noche porteña.', photo: false, verified: '2026-12-02' },
 ];
 
-export const PLACES_PATH = '/lugares';
-/** Página propia de un lugar y de un barrio. */
-export const placePath = (id: string) => `${PLACES_PATH}/${id}`;
-export const barrioPath = (slug: string) => `/barrios/${slug}`;
 
-/** Link a mapas: por nombre y barrio (o la búsqueda propia del lugar). */
-export function placeMapUrl(p: Pick<Place, 'name' | 'barrio' | 'zone' | 'mapQuery'>): string {
-  const where = p.zone === 'Escapadas' ? '' : ', Ciudad de Buenos Aires';
-  const q = p.mapQuery ? `${p.mapQuery}${p.mapQuery.includes(',') ? '' : where}` : `${p.name}, ${p.barrio}${where}`;
-  return `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(q)}`;
-}
-
-/** Lugares de una zona o de un barrio (sin tildes ni mayúsculas). */
 export function placesIn(where: { zone?: PlaceZone; barrio?: string }): Place[] {
   const key = (s: string) => s.normalize('NFD').replace(/[̀-ͯ]/g, '').toLowerCase();
   return PLACES.filter((p) => (!where.zone || p.zone === where.zone) && (!where.barrio || key(p.barrio) === key(where.barrio)));

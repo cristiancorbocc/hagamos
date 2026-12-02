@@ -8,6 +8,7 @@ import { ideaPath } from '../domain/share';
 import type { Mission } from '../domain/types';
 import { agendaPath, displayTitle } from '../events/agenda';
 import type { AgendaEvent } from '../events/importer';
+import { PLACE_DETAILS } from '../places/details';
 import { PLACES, PLACES_PATH, placeMapUrl, placePhotoSrc } from '../places/places';
 
 export const OPEN_DATA_PATH = '/api';
@@ -53,7 +54,8 @@ export function openDataFiles(missions: readonly Mission[], events: readonly Age
       kids: p.kids === true,
       url: abs(`${PLACES_PATH}?zona=${zoneSlug(p.zone)}`),
       directions: placeMapUrl(p),
-      photo: abs(placePhotoSrc(p.id)),
+      photo: p.photo === false ? null : abs(placePhotoSrc(p.id)),
+      ...(p.verified ? { verified: p.verified, verifiedWith: PLACE_DETAILS[p.id]?.source } : {}),
     })),
   };
   const planes = {

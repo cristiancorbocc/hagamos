@@ -2,7 +2,7 @@
 // ilustrativa del tipo de actividad (y se dice que es ilustrativa). Todas de Wikimedia Commons, con crédito en /lugares.
 // Nunca fotos de la fuente de la agenda (sus derechos no están claros) ni generadas por IA.
 import type { AgendaEvent, Category } from '../events/importer';
-import { PHOTO_CREDITS_ID, placePhotoSrc } from '../places/places';
+import { PHOTO_CREDITS_ID, placePhotoSrc } from '../places/paths';
 
 export interface EventPhoto {
   src: string;

@@ -7,6 +7,8 @@ export interface PlaceDetail {
   about: string;
   /** Un consejo de quien conoce la ciudad. */
   tip: string;
+  /** Fuente con la que se verificó (lugares volátiles: comer, beber y salir). */
+  source?: string;
 }
 
 export const PLACE_DETAILS: Readonly<Record<string, PlaceDetail>> = {
@@ -201,6 +203,68 @@ export const PLACE_DETAILS: Readonly<Record<string, PlaceDetail>> = {
   colonia: {
     about: 'Colonia del Sacramento, en Uruguay, se visita en el día cruzando el Río de la Plata en ferry desde Buenos Aires. Su barrio histórico, Patrimonio de la Humanidad, tiene calles empedradas, un faro y casas coloniales.',
     tip: 'Llevá el documento de identidad o pasaporte: es un viaje internacional. Revisá los requisitos antes de viajar.',
+  },
+
+  // ---------- Comer, beber y salir (verificados el 02/12/2026) ----------
+  'las-violetas': {
+    about: 'Una confitería de principios del siglo XX en la esquina de Rivadavia y Medrano, declarada Bar Notable. Sus vitrales, sus arañas y su salón enorme la convierten en el lugar clásico para una merienda porteña con medialunas y masas.',
+    tip: 'La merienda es el momento ideal; los fines de semana a la tarde puede haber espera.',
+    source: 'https://turismo.buenosaires.gob.ar/es/gastronomico/las-violetas',
+  },
+  'cafe-de-los-angelitos': {
+    about: 'Un café histórico en la esquina de Rivadavia y Rincón, nacido a fines del siglo XIX y asociado a Carlos Gardel, que tenía su mesa. Hoy combina el café de siempre con espectáculos de tango en un salón restaurado.',
+    tip: 'Si querés ver el show de tango, reservá antes en su sitio oficial; para un café, alcanza con pasar.',
+    source: 'https://turismo.buenosaires.gob.ar/contenido/bares-notables',
+  },
+  'la-biela': {
+    about: 'El café más tradicional de Recoleta, frente a la Basílica del Pilar y a metros del Cementerio. Fue punto de encuentro de escritores como Borges y Bioy Casares y de pilotos de carreras, y sus paredes guardan fotos de esa historia.',
+    tip: 'Con buen tiempo, la vereda bajo el gomero es el mejor lugar para sentarse después de recorrer el cementerio.',
+    source: 'https://turismo.buenosaires.gob.ar/contenido/bares-notables',
+  },
+  'bar-el-federal': {
+    about: 'Un bar notable de San Telmo, en una esquina con edificio del siglo XIX, mostrador de madera tallada y aire de almacén antiguo. Sirve comida de bodegón y es una parada perfecta en medio de una caminata por el barrio.',
+    tip: 'Combinalo con la feria de la calle Defensa del domingo o con el Mercado de San Telmo.',
+    source: 'https://turismo.buenosaires.gob.ar/es/gastronomico/bar-el-federal',
+  },
+  '36-billares': {
+    about: 'Un bar notable de la Avenida de Mayo con más de un siglo de historia y salón de billares en el subsuelo. Mantiene el espíritu de café porteño de época y suele tener espectáculos de tango.',
+    tip: 'Sumalo a la caminata por la Avenida de Mayo, entre el Café Tortoni y el Palacio Barolo.',
+    source: 'https://turismo.buenosaires.gob.ar/es/gastronomico/36-billares',
+  },
+  'floreria-atlantico': {
+    about: 'Una coctelería escondida debajo de una florería en Retiro: se entra por el local de flores y se baja a un bar con estética de puerto e inmigración. Figura entre los mejores bares de América Latina y del mundo en la lista World’s 50 Best Bars.',
+    tip: 'Es un lugar muy buscado: conviene ir temprano o reservar, y confirmar días de apertura en su sitio oficial.',
+    source: 'https://www.theworlds50best.com/bars/the-list/floreria-atlantico.html',
+  },
+  'don-julio': {
+    about: 'La parrilla más reconocida de Buenos Aires, en una esquina de Palermo, con estrella Michelin y presencia en la lista de los 50 mejores restaurantes del mundo. Trabaja carnes de raza con maduración propia y una cava de vinos argentinos muy amplia.',
+    tip: 'Reservá con mucha anticipación en su sitio oficial; si no conseguís, El Preferido de Palermo es de los mismos dueños.',
+    source: 'https://guide.michelin.com/es/es/articulo/travel/los-mejores-restaurantes-de-carne-en-buenos-aires-argentina',
+  },
+  'el-preferido-de-palermo': {
+    about: 'Un bodegón de 1952 en Palermo que los dueños de Don Julio recuperaron con cocina porteña de raíz española e italiana: milanesas, guisos, conservas y fiambres. Está entre los mejores restaurantes de América Latina.',
+    tip: 'Es ideal para probar la cocina de bodegón porteño con un nivel altísimo; reservá antes de ir.',
+    source: 'https://guide.michelin.com/mx/es/ciudad-autonoma-de-buenos-aires/buenos-aires_777009/restaurante/el-preferido-de-palermo',
+  },
+  'la-catedral-club': {
+    about: 'Una milonga en un galpón de Almagro con decoración bohemia, obras de arte colgadas y un ambiente relajado. Además de las noches de baile, ofrece clases de tango para quienes recién empiezan.',
+    tip: 'Si nunca bailaste, llegá a la clase previa a la milonga; confirmá la grilla de la semana antes de ir.',
+    source: 'https://buenosairesherald.com/what-to-do-in-argentina/what-to-do-in-buenos-aires/herald-favorites-these-tango-clubs-offer-the-best-milongas-in-buenos-aires',
+  },
+  'salon-canning': {
+    about: 'Una de las milongas más famosas de Buenos Aires, en Palermo, con una pista amplia y bailarines de todos los niveles. Es un buen lugar para ver bailar tango de verdad, no solo como espectáculo.',
+    tip: 'Las noches cambian según el organizador: mirá la programación de la semana antes de ir.',
+    source: 'https://buenosairesherald.com/what-to-do-in-argentina/what-to-do-in-buenos-aires/herald-favorites-these-tango-clubs-offer-the-best-milongas-in-buenos-aires',
+  },
+  'la-viruta': {
+    about: 'Un club de tango en Palermo con clases para principiantes antes de cada milonga y baile hasta tarde. Mezcla porteños y visitantes y suma noches de otros ritmos, como salsa y rock and roll.',
+    tip: 'La clase de principiantes es la mejor puerta de entrada para animarse a bailar tango por primera vez.',
+    source: 'https://buenosaires.gob.ar/gcaba_historico/noticias/agosto-destila-tango-empezo-la-semana-de-las-milongas-y-se-viene-el',
+  },
+  'niceto-club': {
+    about: 'Una sala de recitales y fiestas sobre la avenida Niceto Vega, en Palermo, con bandas nacionales e internacionales y noches de baile. Es uno de los clásicos de la noche porteña.',
+    tip: 'Las entradas se venden por evento: mirá la agenda de la sala y comprá con tiempo los shows más buscados.',
+    source: 'https://www.setlist.fm/venue/niceto-club-buenos-aires-argentina-73d61265.html',
   },
 };
 

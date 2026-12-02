@@ -463,3 +463,18 @@ Verificación: lint, typecheck, 310/310 tests, build con 20 páginas pre-renderi
 - Diagnóstico de cobertura de la agenda (02/12): 125 actividades de 3 fuentes (Turismo BA 77, Palacio Libertad 39,
   Complejo Teatral 9), en 18 de los 48 barrios; 54 % en San Nicolás; 4 de gastronomía, 2 de cine, 0 de noche.
   No alcanza para “que nadie se pierda nada”: plan de fuentes y de noche/gastronomía propuesto al dueño.
+
+## Iteración 35 (02/12/2026): más fuentes, noche y gastronomía
+
+- Relevamiento de 22 fuentes (docs/FUENTES.md): casi ninguna privada publica datos estructurados y varias prohíben o
+  bloquean el acceso automático (Eventbrite, Meetup, RA, Bandsintown, Passline). Alternativa Teatral bloquea a quien
+  recorre su sitio. Decisión: no forzar el acceso (frágil y abusivo); tres canales: fuentes abiertas, **agenda
+  investigada y verificada** (content/curated-events.json, sale sola a los 14 días sin re-verificar) y **lugares
+  verificados** (fuente + fecha, re-verificación cada 45 días). Acuerdos de datos a pedir: lista en docs/FUENTES.md.
+- 12 lugares nuevos de comer, beber y salir, verificados el 02/12 con fuentes oficiales o de referencia (lista oficial de
+  Bares Notables de Turismo BA, Guía Michelin, World’s 50 Best, Gobierno de la Ciudad): Las Violetas, Café de los
+  Angelitos, La Biela, Bar El Federal, 36 Billares, Florería Atlántico, Don Julio, El Preferido de Palermo, La Catedral
+  Club, Salón Canning, La Viruta y Niceto Club. Cada uno con su página, texto propio y “Verificado el … con esta fuente”.
+  Sin foto todavía (falta foto con licencia libre): la tarjeta se muestra sin foto.
+- Rendimiento: la lista de lugares ya no se baja en la primera visita (helpers en places/paths.ts; “Lugares para ir en…”
+  de la agenda se carga aparte). JS inicial 144,0/150 kB (antes 148,4): la guía puede crecer sin frenar el inicio.
