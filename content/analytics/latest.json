@@ -1,33 +1,52 @@
 {
-  "generatedAt": "2026-12-02T01:23:05.181Z",
+  "generatedAt": "2026-12-02T12:39:05.425Z",
   "note": "Datos agregados de GA4. Rangos: hasta ayer. Sin cookies en la UE (modo de consentimiento).",
   "last7": {
-    "activeUsers": 1,
-    "sessions": 1,
-    "screenPageViews": 10,
-    "engagementRate": 1,
-    "averageSessionDuration": 2699.872384
+    "activeUsers": 17,
+    "sessions": 18,
+    "screenPageViews": 49,
+    "engagementRate": 0.7222222222222222,
+    "averageSessionDuration": 209.41442738888887
   },
   "last28": {
-    "activeUsers": 1,
-    "sessions": 1,
-    "screenPageViews": 10,
-    "engagementRate": 1,
-    "averageSessionDuration": 2699.872384
+    "activeUsers": 17,
+    "sessions": 18,
+    "screenPageViews": 49,
+    "engagementRate": 0.7222222222222222,
+    "averageSessionDuration": 209.41442738888887
   },
   "daily": [
     {
       "date": "20261130",
       "activeUsers": 1,
       "screenPageViews": 10
+    },
+    {
+      "date": "20261201",
+      "activeUsers": 16,
+      "screenPageViews": 39
     }
   ],
   "pages": [
     {
+      "pagePath": "/",
+      "screenPageViews": 30,
+      "activeUsers": 16,
+      "userEngagementDuration": 12,
+      "engagementRate": 0.7058823529411765
+    },
+    {
       "pagePath": "/agenda",
-      "screenPageViews": 8,
+      "screenPageViews": 15,
+      "activeUsers": 3,
+      "userEngagementDuration": 22,
+      "engagementRate": 1
+    },
+    {
+      "pagePath": "/ideas",
+      "screenPageViews": 2,
       "activeUsers": 1,
-      "userEngagementDuration": 0,
+      "userEngagementDuration": 16,
       "engagementRate": 1
     },
     {
@@ -40,6 +59,12 @@
   ],
   "landings": [
     {
+      "landingPage": "/",
+      "sessions": 17,
+      "engagementRate": 0.7058823529411765,
+      "bounceRate": 0.29411764705882354
+    },
+    {
       "landingPage": "/agenda",
       "sessions": 1,
       "engagementRate": 1,
@@ -49,28 +74,33 @@
   "events": [
     {
       "eventName": "page_view",
-      "eventCount": 10,
+      "eventCount": 49,
+      "totalUsers": 17
+    },
+    {
+      "eventName": "session_start",
+      "eventCount": 18,
+      "totalUsers": 17
+    },
+    {
+      "eventName": "first_visit",
+      "eventCount": 17,
+      "totalUsers": 17
+    },
+    {
+      "eventName": "scroll",
+      "eventCount": 7,
+      "totalUsers": 7
+    },
+    {
+      "eventName": "generate_plans",
+      "eventCount": 4,
       "totalUsers": 1
     },
     {
       "eventName": "agenda_filter",
-      "eventCount": 1,
-      "totalUsers": 1
-    },
-    {
-      "eventName": "first_visit",
-      "eventCount": 1,
-      "totalUsers": 1
-    },
-    {
-      "eventName": "scroll",
-      "eventCount": 1,
-      "totalUsers": 1
-    },
-    {
-      "eventName": "session_start",
-      "eventCount": 1,
-      "totalUsers": 1
+      "eventCount": 2,
+      "totalUsers": 2
     },
     {
       "eventName": "share",
@@ -81,20 +111,25 @@
   "devices": [
     {
       "deviceCategory": "desktop",
-      "activeUsers": 1,
-      "engagementRate": 1
+      "activeUsers": 12,
+      "engagementRate": 0.6666666666666666
     },
     {
       "deviceCategory": "mobile",
-      "activeUsers": 1,
-      "engagementRate": 1
+      "activeUsers": 6,
+      "engagementRate": 0.8571428571428571
     }
   ],
   "channels": [
     {
       "sessionDefaultChannelGroup": "Direct",
+      "sessions": 18,
+      "engagementRate": 0.7222222222222222
+    },
+    {
+      "sessionDefaultChannelGroup": "Unassigned",
       "sessions": 1,
-      "engagementRate": 1
+      "engagementRate": 0
     }
   ],
   "noResults": [],
