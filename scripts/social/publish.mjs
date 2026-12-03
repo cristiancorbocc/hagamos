@@ -9,6 +9,7 @@
 //   TIKTOK_CLIENT_KEY, TIKTOK_CLIENT_SECRET, TIKTOK_REFRESH_TOKEN → TikTok (Content Posting API)
 //   TIKTOK_MODE: 'bandeja' (por defecto, hasta la auditoría: llega a la bandeja de TikTok y el dueño toca Publicar) o 'directo'
 //   TIKTOK_PRIVACY (solo en modo directo; por defecto PUBLIC_TO_EVERYONE)
+//   FB_PAGE_ID, FB_TOKEN → página de Facebook (reels y posts con las placas; lo mismo que va a Instagram).
 //   YT_CLIENT_ID, YT_CLIENT_SECRET, YT_REFRESH_TOKEN → YouTube Shorts (YouTube Data API v3; cada video que sale en
 //     Instagram o TikTok se sube también como Short). YT_PRIVACY: public (por defecto), unlisted o private.
 //   SOCIAL_PAUSED=true o el archivo content/social/PAUSA → no publica ni responde (freno de mano).
@@ -264,6 +265,89 @@ async function ttSync(token) {
   }
 }
 
+// ---------- Facebook (página) ----------
+// FB_PAGE_ID + FB_TOKEN: token de usuario del sistema (no vence) con la página asignada y permisos pages_manage_posts,
+// pages_read_engagement, pages_show_list y read_insights. Con ese token se pide el de la página. Si FB_TOKEN ya es el
+// token de la página, se usa directo.
+const FB = 'https://graph.facebook.com/v23.0';
+const fbReady = () => Boolean(env.FB_PAGE_ID && env.FB_TOKEN);
+
+/** Link con UTM para medir en GA4 lo que llega desde Facebook. */
+export const facebookLink = (link) => {
+  const u = new URL(link);
+  u.searchParams.set('utm_source', 'facebook');
+  u.searchParams.set('utm_medium', 'social');
+  u.searchParams.set('utm_campaign', 'pagina');
+  return u.toString();
+};
+
+/** Texto del post de Facebook: el de Instagram sin "link en la bio" (acá el link se clica) más el link medido. */
+export function fbText(post) {
+  const base = (post.facebook?.text ?? post.instagram?.caption ?? post.tiktok?.caption ?? '').replace(/\s*\(link en la bio\)/gi, '').trim();
+  const music = post.instagram?.format === 'reel' ? musicFor(post)?.credit : null;
+  return [base, post.link ? `Todo el plan: ${facebookLink(post.link)}` : '', music ?? ''].filter(Boolean).join('\n\n');
+}
+
+/** ¿Va a Facebook? Todo lo que va a Instagram, salvo "facebook": { "skip": true }. */
+export const goesToFacebook = (post) => Boolean(post.instagram) && !post.facebook?.skip;
+
+async function fbPageToken() {
+  try {
+    const { access_token } = await api(`${FB}/${env.FB_PAGE_ID}?fields=access_token`, { token: env.FB_TOKEN });
+    return access_token ?? env.FB_TOKEN;
+  } catch {
+    return env.FB_TOKEN;
+  }
+}
+
+/** Reel (si hay video) o post con las placas. */
+async function fbPublish(post, images, videoUrl, token) {
+  const text = fbText(post);
+  const video = post.instagram?.format === 'reel' || post.tiktok?.format === 'video';
+  if (video) {
+    const start = await api(`${FB}/${env.FB_PAGE_ID}/video_reels`, { method: 'POST', token, json: { upload_phase: 'start' } });
+    const up = await fetch(`https://rupload.facebook.com/video-upload/v23.0/${start.video_id}`, { method: 'POST', headers: { Authorization: `OAuth ${token}`, file_url: videoUrl } });
+    const upData = await up.json().catch(() => ({}));
+    if (!up.ok || upData.success === false) throw new Error(`Facebook no bajó el video: ${upData.debug_info?.message ?? upData.error?.message ?? up.status}`);
+    await api(`${FB}/${env.FB_PAGE_ID}/video_reels`, { method: 'POST', token, json: { upload_phase: 'finish', video_id: start.video_id, video_state: 'PUBLISHED', description: text } });
+    return { id: start.video_id, url: `https://www.facebook.com/reel/${start.video_id}`, format: 'reel', at: new Date().toISOString() };
+  }
+  // Fotos: se suben sin publicar y se publican juntas en un solo post.
+  const media = [];
+  for (const url of images.slice(0, 10)) {
+    const { id } = await api(`${FB}/${env.FB_PAGE_ID}/photos`, { method: 'POST', token, json: { url, published: false } });
+    media.push({ media_fbid: id });
+  }
+  const { id } = await api(`${FB}/${env.FB_PAGE_ID}/feed`, { method: 'POST', token, json: { message: text, attached_media: media } });
+  return { id, url: `https://www.facebook.com/${id}`, format: 'fotos', at: new Date().toISOString() };
+}
+
+/** Datos para el equipo: seguidores y últimos posts con reacciones, comentarios y compartidos (sin datos de personas). */
+async function fbSync(token) {
+  try {
+    const page = await api(`${FB}/${env.FB_PAGE_ID}?fields=followers_count,fan_count`, { token });
+    const { data: posts = [] } = await api(
+      `${FB}/${env.FB_PAGE_ID}/posts?fields=id,created_time,permalink_url,message,shares,reactions.summary(true).limit(0),comments.summary(true).limit(0)&limit=20`,
+      { token },
+    );
+    return {
+      fetchedAt: new Date().toISOString(),
+      account: { followers: page.followers_count ?? null, likes: page.fan_count ?? null },
+      posts: posts.map((p) => ({
+        id: p.id,
+        createdAt: p.created_time,
+        url: p.permalink_url,
+        text: p.message?.slice(0, 160),
+        reactions: p.reactions?.summary?.total_count ?? 0,
+        comments: p.comments?.summary?.total_count ?? 0,
+        shares: p.shares?.count ?? 0,
+      })),
+    };
+  } catch (e) {
+    return { fetchedAt: new Date().toISOString(), error: String(e.message).slice(0, 160) };
+  }
+}
+
 // ---------- YouTube ----------
 const YT = 'https://www.googleapis.com';
 const ytReady = () => Boolean(env.YT_CLIENT_ID && env.YT_CLIENT_SECRET && env.YT_REFRESH_TOKEN);
@@ -415,6 +499,7 @@ export async function main() {
   if (!stems.length) report.push(`Sin publicación en cola para ${now.date}`);
   let ttTok = null;
   let ytTok = null;
+  let fbTok = null;
   for (const stem of stems) {
     const pubPath = `content/social/publicado/${stem}.json`;
     const published = readJson(pubPath, {});
@@ -474,6 +559,21 @@ export async function main() {
           report.push(`TikTok enviado (${published.tiktok.mode === 'bandeja' ? 'a la bandeja: falta tocar Publicar en TikTok' : published.tiktok.privacy})`);
         } catch (e) {
           failures.push(`TikTok: ${e.message}`);
+        }
+      }
+    }
+    // Facebook: lo mismo que Instagram, en el mismo turno (reel o post con las placas).
+    if (goesToFacebook(post) && isDue(post, published.facebook, now) && fbReady()) {
+      const video = post.instagram?.format === 'reel' || post.tiktok?.format === 'video';
+      if (DRY) log(`[prueba] publicaría en Facebook ${video ? 'un reel' : `${images.length} placas`}`);
+      else {
+        try {
+          if (video && !existsSync(videoFile)) throw new Error('falta el video del día');
+          await waitForUrls(video ? [videoUrl] : images);
+          published.facebook = await fbPublish(post, images, videoUrl, (fbTok ??= await fbPageToken()));
+          report.push(`Facebook publicado: ${published.facebook.url}`);
+        } catch (e) {
+          failures.push(`Facebook: ${e.message}`);
         }
       }
     }
@@ -541,6 +641,9 @@ export async function main() {
     }
     if (!DRY) writeJson(YT_BACKLOG, backlog);
   } else if (backlog.length && state.ytLocked) report.push(`YouTube: ${backlog.length} en la fila, esperando la auditoría`);
+
+  if (fbReady() && !DRY) writeJson('content/social/datos/facebook.json', await fbSync((fbTok ??= await fbPageToken())));
+  else if (!fbReady()) report.push('Facebook: sin credenciales (no se publica)');
 
   if (ytReady() && !DRY) {
     try {

@@ -8,7 +8,7 @@ import { matchRoute } from '../router';
 // @ts-expect-error módulo JS de scripts sin tipos
 import { queueStems, validatePost, validateReply } from '../../scripts/social/validate.mjs';
 // @ts-expect-error módulo JS de scripts sin tipos
-import { YT_BACKLOG, YT_DAILY, backlogPaths, goesToYoutube, igBase, isDue, ytLeft, ytMetadata } from '../../scripts/social/publish.mjs';
+import { YT_BACKLOG, YT_DAILY, backlogPaths, facebookLink, fbText, goesToFacebook, goesToYoutube, igBase, isDue, ytLeft, ytMetadata } from '../../scripts/social/publish.mjs';
 
 const DIR = 'content/social/cola';
 const files = existsSync(DIR) ? readdirSync(DIR).filter((f) => f.endsWith('.json')) : [];
@@ -271,5 +271,19 @@ describe('Fila de YouTube', () => {
     expect(ytLeft(state, '2026-12-04')).toBe(YT_DAILY);
     const p = JSON.parse(readFileSync('content/social/cola/2026-12-02-3.json', 'utf8'));
     expect(ytMetadata(p).snippet.description).not.toContain('link en la bio');
+  });
+});
+
+describe('Facebook', () => {
+  const p = JSON.parse(readFileSync('content/social/cola/2026-12-03-3.json', 'utf8'));
+  it('publica lo que va a Instagram, con el link clicable y medido', () => {
+    expect(goesToFacebook(p)).toBe(true);
+    expect(goesToFacebook({ ...p, facebook: { skip: true } })).toBe(false);
+    expect(goesToFacebook({ ...p, instagram: undefined })).toBe(false);
+    const t = fbText(p);
+    expect(t).toContain(facebookLink(p.link));
+    expect(t).toContain('utm_source=facebook');
+    expect(t).not.toContain('link en la bio');
+    expect(t).toMatch(/Música:/);
   });
 });

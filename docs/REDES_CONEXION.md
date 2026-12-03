@@ -68,6 +68,47 @@ El token de Instagram vence a los 60 días. El robot lo renueva, pero para guard
 8. **Mientras TikTok no apruebe la revisión** (sus reglas no dejan publicar en público sin ella), cada publicación llega **lista a la bandeja de TikTok** de la cuenta, con fotos, título, texto y hashtags, y música automática. Te llega una notificación: abrís, tocás **Publicar** y sale pública (unos 10 segundos por día).
 9. **Revisión de TikTok: no se pide.** Las reglas de TikTok (Content Sharing Guidelines, revisadas el 02/12/2026) no aprueban herramientas para subir contenido a cuentas propias ("A utility tool to help upload contents to the account(s) you or your team manages") y exigen que el usuario revise y consienta cada publicación en la interfaz. El robot de Che, hagamos es justamente eso, así que la revisión sería rechazada o exigiría mostrar algo que no es. Decisión: TikTok queda en modo bandeja (un toque por día).
 
+## Página de Facebook (unos 20 minutos, una sola vez)
+El robot publica en la página lo mismo que en Instagram y en el mismo turno: el reel, o el post con las placas si es de fotos. El texto es el de Instagram con el link al plan **clicable** y medido (`utm_source=facebook`). Baja seguidores, reacciones, comentarios y compartidos a `content/social/datos/facebook.json`. Para no publicar una, `"facebook": { "skip": true }`; para un texto distinto, `"facebook": { "text": "…" }`.
+
+**1. Crear la página.** Hacelo con tu Facebook, el mismo con el que entrás a developers.facebook.com.
+1. Entrá a **facebook.com/pages/create**.
+2. Completá:
+   - **Nombre:** Che, hagamos
+   - **Categoría:** "Sitio web de entretenimiento" (si no aparece, "Sitio web")
+   - **Bio:** "Qué hacer en Buenos Aires, todos los días: planes, agenda, lugares y experiencias. Gratis primero."
+3. Tocá **Crear página**.
+4. **Foto de perfil:** `brand/assets/perfil-redes.png`.
+5. **Portada:** `brand/assets/facebook-portada.png` (1640×856; la regenera `node scripts/facebook-cover.mjs`).
+6. En **Editar → Información**:
+   - **Sitio web:** https://www.chehagamos.com
+   - **Correo:** el de la marca
+   - **Nombre de usuario:** @chehagamos
+7. En **Configuración → Cuentas vinculadas**, vinculá el Instagram @chehagamos.
+
+**2. Sumar la página al portfolio comercial.** Es el mismo portfolio que usa Instagram.
+1. Entrá a **business.facebook.com → Configuración → Cuentas → Páginas → Agregar → Agregar una página** y elegí Che, hagamos.
+
+**3. Permiso en la app.**
+1. Entrá a **developers.facebook.com → Mis apps → Che hagamos → Casos de uso → Agregar caso de uso**.
+2. Elegí **"Administrar todo en tu página"** y agregalo.
+3. Adentro, verificá que figuren `pages_manage_posts`, `pages_read_engagement`, `pages_show_list` y `read_insights`.
+
+**4. Token que no vence.**
+1. Entrá a **business.facebook.com → Configuración → Usuarios → Usuarios del sistema** y elegí el que se usó para Instagram.
+2. Tocá **Asignar activos → Páginas → Che, hagamos**, activá **Control total** (o al menos *Contenido* y *Estadísticas*) y tocá **Guardar**.
+3. Tocá **Generar token**:
+   - **App:** Che hagamos
+   - **Caducidad:** Nunca
+   - **Permisos:** tildá `pages_manage_posts`, `pages_read_engagement`, `pages_show_list` y `read_insights`
+4. Tocá **Generar** y copiá el token. Se muestra una sola vez.
+
+**5. GitHub.** Entrá a **Settings → Secrets and variables → Actions → New repository secret** y cargá:
+- `FB_TOKEN`: el token
+- `FB_PAGE_ID`: el número de la página. Está en la página → **Información → Transparencia de la página → ID de la página**, o en business.facebook.com → Páginas.
+
+Desde ese momento, el robot publica en Facebook en cada turno. Meta deja hasta 30 reels por día por API: alcanza de sobra para 4.
+
 ## YouTube Shorts (unos 20 minutos, una sola vez)
 Desde el 03/12/2026 el robot sube solo, en el mismo turno, cada video que sale en Instagram o TikTok, y baja los números del canal a `content/social/datos/youtube.json`. Usa la API oficial de YouTube (gratis: 10.000 unidades por día; cada subida cuesta 1.600, así que entran las 4 diarias).
 

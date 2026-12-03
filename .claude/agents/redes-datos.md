@@ -9,7 +9,7 @@ Sos el **analista de datos sociales** del equipo de Che, hagamos. Decidís con n
 
 ## Qué leés
 - `content/social/tablero.md`: números por publicación.
-- `content/social/datos/instagram.json`, `tiktok.json` y `youtube.json`.
+- `content/social/datos/instagram.json`, `tiktok.json`, `youtube.json` y `facebook.json` (si ya está conectada).
 - `content/analytics/latest.json`, los **números del sitio**:
   - `social.rows`: visitas por día, red, campaña y página de llegada. Cruzalas con el `link` y la fecha de cada publicación (`content/social/cola/` y `publicado/`) para saber **qué post trajo gente** y si se quedó (`engagedSessions`, `pagesPerSession`, `avgSeconds`).
   - `social.byNetwork`: visitas totales por red.

@@ -3,7 +3,7 @@
 # Corre 5 veces por día; publica en los turnos de 12:30 y 19:30 de Buenos Aires (15:30 y 22:30 UTC).
 # Secretos (los carga el dueño en GitHub → Settings → Secrets → Actions; ver docs/REDES_CONEXION.md):
 #   IG_TOKEN, IG_USER_ID, TIKTOK_CLIENT_KEY, TIKTOK_CLIENT_SECRET, TIKTOK_REFRESH_TOKEN,
-#   YT_CLIENT_ID, YT_CLIENT_SECRET, YT_REFRESH_TOKEN (YouTube Shorts; variable opcional YT_PRIVACY),
+#   FB_PAGE_ID, FB_TOKEN (página de Facebook), YT_CLIENT_ID, YT_CLIENT_SECRET, YT_REFRESH_TOKEN (YouTube Shorts; variable opcional YT_PRIVACY),
 #   GH_SECRETS_TOKEN (opcional: para guardar solo los tokens renovados). Variables opcionales: TIKTOK_MODE (bandeja | directo), TIKTOK_PRIVACY.
 # Sin secretos no publica nada. FRENO DE MANO: crear content/social/PAUSA o la variable SOCIAL_PAUSED=true.
 name: Redes
@@ -84,6 +84,8 @@ jobs:
           TIKTOK_REFRESH_TOKEN: ${{ secrets.TIKTOK_REFRESH_TOKEN }}
           TIKTOK_MODE: ${{ vars.TIKTOK_MODE }}
           TIKTOK_PRIVACY: ${{ vars.TIKTOK_PRIVACY }}
+          FB_PAGE_ID: ${{ secrets.FB_PAGE_ID }}
+          FB_TOKEN: ${{ secrets.FB_TOKEN }}
           YT_CLIENT_ID: ${{ secrets.YT_CLIENT_ID }}
           YT_CLIENT_SECRET: ${{ secrets.YT_CLIENT_SECRET }}
           YT_REFRESH_TOKEN: ${{ secrets.YT_REFRESH_TOKEN }}
