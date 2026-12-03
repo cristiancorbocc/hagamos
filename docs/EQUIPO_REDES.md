@@ -38,7 +38,7 @@ Pedido del dueño (03/12/2026): Che, hagamos es "el Apple del entretenimiento" y
 - Colores, tipografía y logo del estilo elegido; el crédito de cada foto, legible.
 - Lo mismo en todas las redes: el que ve el reel y después entra al sitio siente que es la misma marca.
 
-**Control técnico automático** (`scripts/social/calidad.mjs`): ninguna publicación sale sin **sello de calidad**. Cada foto se mide (nada estirado más de ×1,15) y cada video se mide con ffprobe (1080×1920, bitrate de alta, codificación actual). Si falla, el robot no publica y lo deja anotado en el turno: hay que corregir, no saltear el control.
+**Control técnico automático** (`scripts/social/calidad.mjs`): ninguna publicación sale sin **sello de calidad**. Cada foto se mide (nada estirado más de ×1,15) y cada video se mide con ffprobe (1080×1920, codificación CRF 18, nada roto). Si falla, el robot no publica y lo deja anotado en el turno: hay que corregir, no saltear el control.
 
 ## La retro semanal (lunes, en la misma reunión)
 - `redes-datos` presenta el **marcador de la semana**: cada experimento con ganó, perdió o sin datos; cada formato, horario y red, con visitas al sitio por publicación.

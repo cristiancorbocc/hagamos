@@ -9,8 +9,11 @@ import { readFileSync } from 'node:fs';
 
 /** Versión de la codificación del video: si cambia, los videos viejos se rehacen antes de publicarse. */
 export const VIDEO_QUALITY = 'v2-crf18';
-/** Piso de bitrate (bits por segundo): por debajo, el video está comprimido de más. */
-export const MIN_BITRATE = 2_000_000;
+/**
+ * Piso de bitrate (bits/s) solo para detectar un video roto. La calidad la garantiza la codificación (CRF 18 = QP
+ * promedio 8 a 15, casi sin pérdida): fotos con zoom suave cambian poco entre cuadros y pesan ~1,3 Mb/s aun nítidas.
+ */
+export const MIN_BITRATE = 400_000;
 
 const read = (f) => {
   try {

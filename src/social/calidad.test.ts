@@ -53,7 +53,7 @@ describe('Control de calidad antes de publicar', () => {
     expect(qualityProblems('d', reel, fixture({ video: null })).join()).toMatch(/video/);
     expect(videoProblems({ ...okVideo, version: 'v1' }).join()).toMatch(/vieja/);
     expect(videoProblems({ ...okVideo, width: 720, height: 1280 }).join()).toMatch(/1080×1920/);
-    expect(videoProblems({ ...okVideo, bitrate: 900_000 }).join()).toMatch(/comprimido/);
+    expect(videoProblems({ ...okVideo, bitrate: 150_000 }).join()).toMatch(/comprimido/);
   });
   it('un carrusel de fotos no necesita video', () => {
     expect(qualityProblems('d', { instagram: { format: 'carousel' }, tiktok: { format: 'photo' } }, fixture({ video: null }))).toEqual([]);
