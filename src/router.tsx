@@ -99,6 +99,7 @@ export type Route =
   | { name: 'family'; slug?: string }
   | { name: 'landing'; path: string }
   | { name: 'visit' }
+  | { name: 'salida' }
   | { name: 'places'; id?: string; barrio?: string }
   | { name: 'blog'; slug?: string; tag?: string }
   | { name: 'search' }
@@ -116,6 +117,7 @@ export function matchRoute(path: string): Route {
   if (clean === '/redes') return { name: 'social' };
   if (clean === '/familia') return { name: 'family' };
   if (clean === '/de-visita') return { name: 'visit' };
+  if (clean === '/arma-tu-salida') return { name: 'salida' };
   if (clean === '/buscar') return { name: 'search' };
   if (clean === '/en') return { name: 'en' };
   if (clean === '/quienes-somos' || clean === '/privacidad' || clean === '/terminos') return { name: 'legal', page: clean.slice(1) };

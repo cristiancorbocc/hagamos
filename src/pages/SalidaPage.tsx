@@ -1,0 +1,142 @@
+import { useEffect, useMemo, useState } from 'react';
+import { PageHeading } from '../components/PageHeading';
+import { SITE_URL } from '../config/site';
+import type { Audience } from '../domain/types';
+import { AGENDA_EVENTS, agendaPath, displayTitle, formatDates } from '../events/agenda';
+import { todayInBuenosAires, type AgendaEvent } from '../events/importer';
+import { SALIDA_PATH, SALIDA_FAQ } from '../events/salidaPage';
+import { SALIDA_WHEN, SALIDA_WHO, buildSalidas, salidaFromQuery, salidaQuery, type Salida, type SalidaInput, type SalidaWhen } from '../events/salida';
+import { ZONES, type Zone } from '../events/zones';
+import { placePath } from '../places/paths';
+import { Link } from '../router';
+
+const onSalidaUrl = () => typeof window !== 'undefined' && window.location.pathname.startsWith(SALIDA_PATH);
+const WHENS = Object.keys(SALIDA_WHEN) as SalidaWhen[];
+const WHOS = Object.keys(SALIDA_WHO) as Audience[];
+
+function stepTitle(s: Salida['first']): string {
+  return s.kind === 'event' ? displayTitle(s.event.title) : s.place.name;
+}
+
+/** Mensaje de WhatsApp con la salida entera y el link para verla en el sitio. */
+export function salidaWhatsapp(s: Salida, input: SalidaInput, today: string): string {
+  const first = s.first.kind === 'event' ? `${stepTitle(s.first)} (${formatDates(s.first.event, today)}${s.first.event.venue ? `, ${s.first.event.venue}` : ''})` : `${s.first.place.name} (${s.first.place.barrio})`;
+  const then = s.then ? `\nDespués: ${s.then.name} (${s.then.barrio})` : '';
+  const text = `Che, ¿hagamos esto? ${SALIDA_WHEN[input.when].toLowerCase()}:\nPrimero: ${first}${then}\n${SITE_URL}${SALIDA_PATH}${salidaQuery(input)}`;
+  return `https://wa.me/?text=${encodeURIComponent(text)}`;
+}
+
+function Chips<T extends string>({ label, options, value, onChange, names }: { label: string; options: readonly T[]; value: T; onChange: (v: T) => void; names: (v: T) => string }) {
+  return (
+    <fieldset className="salida-chips">
+      <legend>{label}</legend>
+      {options.map((o) => (
+        <button key={o} type="button" className="btn btn--chip" aria-pressed={o === value} onClick={() => onChange(o)}>
+          {names(o)}
+        </button>
+      ))}
+    </fieldset>
+  );
+}
+
+/** Armá tu salida: cuándo, con quién, zona y si tiene que ser gratis → una salida completa en la misma zona. */
+export function SalidaPage({ events = AGENDA_EVENTS, now }: { events?: readonly AgendaEvent[]; now?: Date }) {
+  const today = todayInBuenosAires(now ?? new Date());
+  // La elección viene de la dirección (como en /lugares y /agenda); en el pre-render y los tests, la de por defecto.
+  const [input, setInput] = useState<SalidaInput>(() => salidaFromQuery(onSalidaUrl() ? window.location.search : ''));
+  const salidas = useMemo(() => buildSalidas(input, events, today), [input, events, today]);
+  const set = (patch: Partial<SalidaInput>) => setInput((v) => ({ ...v, ...patch }));
+
+  // La elección queda en la dirección: se puede compartir o volver a abrir tal cual.
+  useEffect(() => {
+    const query = salidaQuery(input);
+    if (onSalidaUrl() && window.location.search !== query) window.history.replaceState(window.history.state, '', `${SALIDA_PATH}${query}`);
+  }, [input]);
+
+  const zoneOptions = ['todas', ...ZONES] as const;
+  return (
+    <div className="salida">
+      <PageHeading title="Armá tu salida" />
+      <p className="lead lead--small">
+        Elegí cuándo, con quién y por dónde. Te armamos la salida completa: primero una actividad de la agenda y después dónde comer o tomar algo cerca, en la misma zona.
+      </p>
+
+      <div className="salida-form">
+        <Chips label="¿Cuándo?" options={WHENS} value={input.when} onChange={(when) => set({ when })} names={(w) => SALIDA_WHEN[w]} />
+        <Chips label="¿Con quién?" options={WHOS} value={input.who} onChange={(who) => set({ who })} names={(w) => SALIDA_WHO[w]} />
+        <Chips label="¿Por dónde?" options={zoneOptions} value={input.zone ?? 'todas'} onChange={(z) => set({ zone: z === 'todas' ? null : (z as Zone) })} names={(z) => (z === 'todas' ? 'Toda la ciudad' : z)} />
+        <label className="salida-free">
+          <input type="checkbox" checked={input.free} onChange={(e) => set({ free: e.target.checked })} /> Solo planes gratis
+        </label>
+      </div>
+
+      <section aria-live="polite" aria-labelledby="salida-results">
+        <h2 id="salida-results" className="section-title">
+          {salidas.length ? `${salidas.length === 1 ? 'Una salida' : `${salidas.length} salidas`} para ${SALIDA_WHEN[input.when].toLowerCase()}` : 'No encontramos una salida con todo eso'}
+        </h2>
+        {!salidas.length && <p>Probá con otra zona o con otro día: la agenda cambia todos los días.</p>}
+        <ol className="salida-list">
+          {salidas.map((s, i) => (
+            <li key={s.first.kind === 'event' ? s.first.event.id : s.first.place.id} className="salida-card">
+              <p className="salida-zone">
+                Salida {i + 1} · {s.zone}
+              </p>
+              <div className="salida-step">
+                <span className="salida-label">Primero</span>
+                {s.first.kind === 'event' ? (
+                  <>
+                    <Link to={agendaPath(s.first.event.id)} className="salida-title">
+                      {stepTitle(s.first)}
+                    </Link>
+                    <span className="salida-meta">
+                      {formatDates(s.first.event, today)}
+                      {s.first.event.venue ? ` · ${s.first.event.venue}` : ''}
+                      {s.first.event.free === true ? ' · Gratis' : ''}
+                    </span>
+                  </>
+                ) : (
+                  <>
+                    <Link to={placePath(s.first.place.id)} className="salida-title">
+                      {s.first.place.name}
+                    </Link>
+                    <span className="salida-meta">
+                      {s.first.place.barrio} · {s.first.place.why}
+                    </span>
+                  </>
+                )}
+              </div>
+              {s.then && (
+                <div className="salida-step">
+                  <span className="salida-label">Después</span>
+                  <Link to={placePath(s.then.id)} className="salida-title">
+                    {s.then.name}
+                  </Link>
+                  <span className="salida-meta">
+                    {s.then.barrio} · {s.then.why}
+                  </span>
+                </div>
+              )}
+              <a className="btn btn--secondary btn--small" href={salidaWhatsapp(s, input, today)} target="_blank" rel="noopener noreferrer" data-ev="share" data-ev-type="salida" data-ev-label="whatsapp">
+                Mandar por WhatsApp<span className="visually-hidden"> (se abre en otra pestaña)</span>
+              </a>
+            </li>
+          ))}
+        </ol>
+      </section>
+
+      <section className="agenda-faq" aria-labelledby="salida-faq">
+        <h2 id="salida-faq" className="section-title">
+          Preguntas frecuentes
+        </h2>
+        <dl>
+          {SALIDA_FAQ.map((f) => (
+            <div key={f.q}>
+              <dt>{f.q}</dt>
+              <dd>{f.a}</dd>
+            </div>
+          ))}
+        </dl>
+      </section>
+    </div>
+  );
+}

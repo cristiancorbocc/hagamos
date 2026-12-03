@@ -83,6 +83,9 @@ export function HomePage() {
         </div>
 
         <p className="hero-more">
+          <Link to="/arma-tu-salida" className="btn btn--secondary">
+            Armá tu salida completa
+          </Link>{' '}
           <Link to="/ideas" onClick={() => setPhase('selector')}>
             Quiero elegir tiempo y presupuesto
           </Link>

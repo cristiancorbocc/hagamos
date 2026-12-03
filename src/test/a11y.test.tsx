@@ -7,6 +7,7 @@ import { describe, expect, it } from 'vitest';
 import { App } from '../App';
 import type { AgendaEvent } from '../events/importer';
 import { AgendaPage } from '../pages/AgendaPage';
+import { SalidaPage } from '../pages/SalidaPage';
 import { RouterProvider } from '../router';
 import { makeMission, memoryStore } from './fixtures';
 
@@ -120,6 +121,17 @@ describe('accesibilidad: página de actividad', () => {
         <main>
           <EventDetailPage id="ct-x" events={[event]} now={new Date('2026-11-11T15:00:00Z')} />
         </main>
+      </RouterProvider>,
+    );
+    expect(await violations(container)).toEqual([]);
+  });
+});
+
+describe('accesibilidad: armá tu salida', () => {
+  it('sin violaciones', async () => {
+    const { container } = render(
+      <RouterProvider initialPath="/arma-tu-salida">
+        <SalidaPage now={new Date('2026-12-02T15:00:00Z')} />
       </RouterProvider>,
     );
     expect(await violations(container)).toEqual([]);

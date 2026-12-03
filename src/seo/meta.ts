@@ -19,6 +19,7 @@ import { startDateTime } from '../events/times';
 import { filterEvents } from '../events/agenda';
 import { barrioSlug, zoneOf } from '../events/zones';
 import { VISIT_FAQ, VISIT_PATH } from '../visit/visit';
+import { SALIDA_DESCRIPTION, SALIDA_FAQ, SALIDA_PATH, SALIDA_TITLE } from '../events/salidaPage';
 import { PLACES, PLACES_PATH, barrioPath, placeMapUrl, placePath, placePhotoSrc } from '../places/places';
 import { BARRIO_INTROS, PLACE_DETAILS } from '../places/details';
 import { barrioFaq, placeFaq } from '../pages/PlaceDetailPages';
@@ -584,6 +585,15 @@ export function seoPages(
         { '@context': 'https://schema.org', '@type': 'Article', headline: EN_TITLE, description: EN_DESCRIPTION, inLanguage: 'en', url: absoluteUrl(EN_PATH), image: absoluteUrl('/lugares/caminito.webp'), author: { '@type': 'Organization', name: SITE_NAME, url: absoluteUrl('/') } },
         faqLd(EN_FAQ.map((i) => ({ question: i.q, answer: i.a }))),
       ],
+      listed: true,
+    },
+    {
+      path: SALIDA_PATH,
+      file: 'arma-tu-salida.html',
+      title: `${SALIDA_TITLE} · ${SITE_NAME}`,
+      description: clip(SALIDA_DESCRIPTION),
+      type: 'website' as const,
+      jsonLd: [faqLd(SALIDA_FAQ.map((f) => ({ question: f.q, answer: f.a }))), crumbsLd([['Armá tu salida', SALIDA_PATH]])],
       listed: true,
     },
     {
