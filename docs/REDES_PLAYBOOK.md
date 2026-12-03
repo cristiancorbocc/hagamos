@@ -75,7 +75,7 @@ Formatos de cada publicación, con las mismas placas:
   - **Carrusel** (`instagram.format: "carousel"`, `tiktok.format: "photo"`): junta guardados; ideal para listas ("5 planes del finde").
   - **Video vertical** (`instagram.format: "reel"`, `tiktok.format: "video"`): las placas con zoom suave y fundidos, ~3 s cada una. Llega a más gente nueva; ideal para un lugar o una experiencia.
   - Punto de partida: video 4 días por semana y carrusel 3 (jueves, finde, siempre carrusel). Se ajusta con datos.
-  - Turnos: **cuatro por día** desde el 03/12/2026 (el dueño pidió duplicar): 10:00 y 22:00 solo TikTok; 12:30 y 19:30 Instagram y TikTok (hora de Buenos Aires). Todas en video, que también va a **YouTube Shorts** (el dueño lo sube desde public/redes/p/textos.html). Se mide qué turno rinde más.
+  - Turnos: **cuatro por día** desde el 03/12/2026 (el dueño pidió duplicar): 10:00 y 22:00 solo TikTok; 12:30 y 19:30 Instagram y TikTok (hora de Buenos Aires). Todas en video, que también se sube sola a **YouTube Shorts** en el mismo turno (robot de redes, API oficial de YouTube). Se mide qué turno rinde más.
 - El video sale sin música (por API no se pueden usar los audios de moda): el gancho tiene que funcionar en silencio, con texto grande en la primera placa.
 - Jueves: siempre "el finde". Lunes: "experiencia distinta" o "gratis en la semana". Martes: una en inglés para turistas (/en).
 - **Fase 2**: historias por API y videos con material propio (si el dueño graba).

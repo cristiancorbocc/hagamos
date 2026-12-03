@@ -68,7 +68,54 @@ El token de Instagram vence a los 60 días. El robot lo renueva, pero para guard
 8. **Mientras TikTok no apruebe la revisión** (sus reglas no dejan publicar en público sin ella), cada publicación llega **lista a la bandeja de TikTok** de la cuenta, con fotos, título, texto y hashtags, y música automática. Te llega una notificación: abrís, tocás **Publicar** y sale pública (unos 10 segundos por día).
 9. **Revisión de TikTok: no se pide.** Las reglas de TikTok (Content Sharing Guidelines, revisadas el 02/12/2026) no aprueban herramientas para subir contenido a cuentas propias ("A utility tool to help upload contents to the account(s) you or your team manages") y exigen que el usuario revise y consienta cada publicación en la interfaz. El robot de Che, hagamos es justamente eso, así que la revisión sería rechazada o exigiría mostrar algo que no es. Decisión: TikTok queda en modo bandeja (un toque por día).
 
+## YouTube Shorts (unos 20 minutos, una sola vez)
+Desde el 03/12/2026 el robot sube solo, en el mismo turno, cada video que sale en Instagram o TikTok, y baja los números del canal a `content/social/datos/youtube.json`. Usa la API oficial de YouTube (gratis: 10.000 unidades por día; cada subida cuesta 1.600, así que entran las 4 diarias).
+
+**0. El canal.** Entrá a youtube.com con la cuenta de Google de Che, hagamos, tocá tu foto → **Crear un canal**.
+- **Nombre:** Che, hagamos
+- **Identificador:** @chehagamos
+- **Foto:** `brand/assets/perfil-redes.png`
+- **Banner:** `brand/assets/youtube-banner.png` (2560×1440; lo regenera `node scripts/youtube-banner.mjs`)
+- **Descripción:** "La guía de entretenimiento de Buenos Aires: planes, salidas y lugares para hacer hoy. Todo en chehagamos.com"
+- **Vínculo:** https://www.chehagamos.com
+
+**1. Proyecto de Google (gratis).** En **console.cloud.google.com**, con la misma cuenta, creá un proyecto nuevo con el nombre "Che hagamos". No hace falta tarjeta.
+
+**2. Activar la API.** Entrá a **APIs y servicios → Biblioteca**, buscá **YouTube Data API v3** y tocá **Habilitar**.
+
+**3. Pantalla de consentimiento.** En **Google Auth Platform → Comenzar**:
+- nombre "Che hagamos" y tu email de la marca;
+- público **Externo**;
+- aceptá.
+
+Después andá a **Público → Publicar app → Confirmar** (queda "En producción"). Así el permiso no vence a los 7 días. No hace falta verificar nada: la usa solo tu cuenta.
+
+**4. Cliente.** En **Clientes → Crear cliente**, elegí el tipo **App de escritorio** con el nombre "robot redes". Copiá el **ID de cliente** y el **Secreto** y cargalos en GitHub (Settings → Secrets and variables → Actions → New repository secret) como `YT_CLIENT_ID` y `YT_CLIENT_SECRET`.
+
+**5. Permiso (un minuto).** En PowerShell, **en tu compu**, dentro de la carpeta del proyecto:
+```
+node scripts/social/youtube-auth.mjs
+```
+Pegá el ID y el Secreto cuando los pida. Se abre Google: elegí la cuenta del canal y aceptá. Si dice "Google no verificó esta app", tocá **Configuración avanzada → Ir a Che hagamos**, porque es tu propio proyecto. La llave queda copiada: cargala como secreto `YT_REFRESH_TOKEN`.
+
+**6. Auditoría de YouTube (formulario, 10 minutos; la respuesta tarda días o semanas).** Es una regla de YouTube: hasta que se apruebe, todo video subido por API queda **privado y bloqueado**. No se ve, pero tampoco rompe nada. Al aprobarse, los siguientes salen públicos solos, sin tocar nada.
+
+Formulario: **support.google.com/youtube/contact/yt_api_form**, opción *"I want to request an audit / quota extension"*. Respuestas:
+- **Organización / sitio:** Che, hagamos · https://www.chehagamos.com
+- **Número del proyecto:** el de Google Cloud (Panel del proyecto → Número del proyecto).
+- **Qué hace:** "Internal tool that uploads our own short videos (Buenos Aires event and places guides, made by us) to our own YouTube channel, @chehagamos, at scheduled times, and reads our own channel statistics. It is not offered to other users; only our channel is authorized."
+- **Usuarios:** solo la propia cuenta (1 canal).
+- **Endpoints:** `videos.insert`, `channels.list` (mine), `playlistItems.list`, `videos.list`.
+- **Cuota:** la de base alcanza (4 subidas por día).
+- **Cómo se muestran los datos:** "Statistics are stored privately in our repository to decide which topics to make next; they are not shown to third parties."
+- **Términos y privacidad del sitio:** https://www.chehagamos.com/terminos · https://www.chehagamos.com/privacidad
+
+Si el formulario pide capturas o un video del proceso, avisá a Claude y lo prepara.
+
+**Freno:** la variable `SOCIAL_PAUSED` frena también YouTube. Para subir como "no listado", creá la variable `YT_PRIVACY` = `unlisted`. Para cortar el acceso, entrá a myaccount.google.com → Seguridad → Apps de terceros y quitá "Che hagamos".
+
 ## Qué no se puede automatizar (reglas de las redes)
+- **Publicar en TikTok sin tocar "Publicar":** TikTok solo deja publicar directo a apps aprobadas en su revisión. Sus reglas no aprueban herramientas para subir a cuentas propias, y sin revisión lo publicado sale "solo yo". Por eso TikTok queda en bandeja: llega listo y se toca Publicar. Si TikTok cambia esa regla, se pasa a directo con la variable `TIKTOK_MODE=directo`.
 - **Comentarios de TikTok:** TikTok no tiene una API oficial para responderlos. El agente los lee en las métricas, pero no puede contestarlos solo.
 - **Mensajes privados de Instagram:** piden una revisión de Meta con la empresa verificada. Va como fase 2.
 - **Audios de moda:** no se pueden elegir por API. Los videos salen sin música (con texto grande, pensado para verse en silencio); en las publicaciones de fotos TikTok pone música automática.

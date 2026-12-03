@@ -8,7 +8,7 @@ import { matchRoute } from '../router';
 // @ts-expect-error módulo JS de scripts sin tipos
 import { queueStems, validatePost, validateReply } from '../../scripts/social/validate.mjs';
 // @ts-expect-error módulo JS de scripts sin tipos
-import { igBase, isDue } from '../../scripts/social/publish.mjs';
+import { goesToYoutube, igBase, isDue, ytMetadata } from '../../scripts/social/publish.mjs';
 
 const DIR = 'content/social/cola';
 const files = existsSync(DIR) ? readdirSync(DIR).filter((f) => f.endsWith('.json')) : [];
@@ -227,5 +227,25 @@ describe('historias y textos de TikTok', () => {
     ]);
     expect(html).toContain('href="/redes/v/2026-12-02-4.mp4" download');
     expect(html).toContain('Copiar texto de Instagram');
+  });
+});
+
+describe('YouTube Shorts', () => {
+  const versus = JSON.parse(readFileSync('content/social/ejemplos/versus.json', 'utf8'));
+  it('sube todo video con título #Shorts, link medido y sin marcar para niños', () => {
+    const m = ytMetadata(versus);
+    expect(goesToYoutube(versus)).toBe(true);
+    expect(m.snippet.title.endsWith('#Shorts')).toBe(true);
+    expect(m.snippet.title.length).toBeLessThanOrEqual(100);
+    expect(m.snippet.description).toContain('utm_source=youtube');
+    expect(m.snippet.description).toContain('Kevin MacLeod');
+    expect(m.status).toMatchObject({ privacyStatus: 'public', selfDeclaredMadeForKids: false, containsSyntheticMedia: false });
+    expect(ytMetadata(versus, 'cualquiera').status.privacyStatus).toBe('public');
+    expect(ytMetadata(versus, 'unlisted').status.privacyStatus).toBe('unlisted');
+  });
+  it('no sube fotos ni lo que pide saltear YouTube', () => {
+    const fotos = { ...versus, instagram: { format: 'carousel', caption: 'x' }, tiktok: { format: 'photo', title: 'x', caption: 'x' } };
+    expect(goesToYoutube(fotos)).toBe(false);
+    expect(goesToYoutube({ ...versus, youtube: { skip: true } })).toBe(false);
   });
 });

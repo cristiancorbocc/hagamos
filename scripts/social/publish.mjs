@@ -9,10 +9,13 @@
 //   TIKTOK_CLIENT_KEY, TIKTOK_CLIENT_SECRET, TIKTOK_REFRESH_TOKEN → TikTok (Content Posting API)
 //   TIKTOK_MODE: 'bandeja' (por defecto, hasta la auditoría: llega a la bandeja de TikTok y el dueño toca Publicar) o 'directo'
 //   TIKTOK_PRIVACY (solo en modo directo; por defecto PUBLIC_TO_EVERYONE)
+//   YT_CLIENT_ID, YT_CLIENT_SECRET, YT_REFRESH_TOKEN → YouTube Shorts (YouTube Data API v3; cada video que sale en
+//     Instagram o TikTok se sube también como Short). YT_PRIVACY: public (por defecto), unlisted o private.
 //   SOCIAL_PAUSED=true o el archivo content/social/PAUSA → no publica ni responde (freno de mano).
 import { existsSync, mkdirSync, readdirSync, readFileSync, writeFileSync } from 'node:fs';
 import { queueStems, validatePost, validateReply } from './validate.mjs';
 import { musicFor } from './video.mjs';
+import { youtubeText } from './captions.mjs';
 
 const SITE = 'https://www.chehagamos.com';
 /** Base de la API de Instagram según el tipo de token (EAA… = Facebook Graph; IGAA… = Instagram Graph). */
@@ -261,6 +264,73 @@ async function ttSync(token) {
   }
 }
 
+// ---------- YouTube ----------
+const YT = 'https://www.googleapis.com';
+const ytReady = () => Boolean(env.YT_CLIENT_ID && env.YT_CLIENT_SECRET && env.YT_REFRESH_TOKEN);
+
+/** Datos del Short: título (con #Shorts), descripción con link medido, categoría Viajes y eventos, idioma, no es para niños. */
+export function ytMetadata(post, privacy = 'public') {
+  const yt = youtubeText(post);
+  if (!yt) return null;
+  return {
+    snippet: { title: yt.title.slice(0, 100), description: yt.description.slice(0, 4900), categoryId: '19', defaultLanguage: 'es-419', defaultAudioLanguage: 'es-419', tags: ['Buenos Aires', 'qué hacer en Buenos Aires', 'Che hagamos'] },
+    status: { privacyStatus: ['public', 'unlisted', 'private'].includes(privacy) ? privacy : 'public', selfDeclaredMadeForKids: false, containsSyntheticMedia: false },
+  };
+}
+
+/** ¿Va a YouTube? Toda publicación con video, salvo que pida "youtube": { "skip": true }. */
+export const goesToYoutube = (post) => Boolean(ytMetadata(post)) && !post.youtube?.skip;
+
+async function ytToken() {
+  const res = await fetch('https://oauth2.googleapis.com/token', {
+    method: 'POST',
+    headers: { 'Content-Type': 'application/x-www-form-urlencoded' },
+    body: new URLSearchParams({ client_id: env.YT_CLIENT_ID, client_secret: env.YT_CLIENT_SECRET, refresh_token: env.YT_REFRESH_TOKEN, grant_type: 'refresh_token' }),
+  });
+  const data = await res.json();
+  if (!data.access_token) throw new Error(`Google no renovó el acceso a YouTube: ${data.error_description ?? data.error ?? res.status}`);
+  return data.access_token;
+}
+
+/** Subida reanudable (2 pedidos): primero los datos, después el archivo entero. Cuesta 1600 de las 10.000 unidades diarias. */
+async function ytUpload(post, videoFile, token) {
+  const bytes = readFileSync(videoFile);
+  const meta = ytMetadata(post, env.YT_PRIVACY || 'public');
+  const init = await fetch(`${YT}/upload/youtube/v3/videos?uploadType=resumable&part=snippet,status`, {
+    method: 'POST',
+    headers: { Authorization: `Bearer ${token}`, 'Content-Type': 'application/json; charset=UTF-8', 'X-Upload-Content-Length': String(bytes.length), 'X-Upload-Content-Type': 'video/mp4' },
+    body: JSON.stringify(meta),
+  });
+  const location = init.headers.get('location');
+  if (!init.ok || !location) {
+    const err = await init.json().catch(() => ({}));
+    throw new Error(`YouTube no aceptó el pedido de subida: ${err.error?.message ?? init.status}`);
+  }
+  const put = await fetch(location, { method: 'PUT', headers: { 'Content-Type': 'video/mp4', 'Content-Length': String(bytes.length) }, body: bytes });
+  const data = await put.json().catch(() => ({}));
+  if (!put.ok || !data.id) throw new Error(`YouTube no aceptó el video: ${data.error?.message ?? put.status}`);
+  return { id: data.id, url: `https://www.youtube.com/shorts/${data.id}`, privacy: data.status?.privacyStatus ?? meta.status.privacyStatus, at: new Date().toISOString() };
+}
+
+/** Datos para el agente: suscriptores, vistas y los últimos 20 Shorts con sus números (sin datos de personas). */
+async function ytSync(token) {
+  try {
+    const { items: [ch] = [] } = await api(`${YT}/youtube/v3/channels?part=statistics,contentDetails&mine=true`, { token });
+    if (!ch) return { fetchedAt: new Date().toISOString(), error: 'la cuenta no tiene canal' };
+    const uploads = ch.contentDetails?.relatedPlaylists?.uploads;
+    const { items: list = [] } = await api(`${YT}/youtube/v3/playlistItems?part=contentDetails&maxResults=20&playlistId=${uploads}`, { token });
+    const ids = list.map((x) => x.contentDetails.videoId).join(',');
+    const { items: videos = [] } = ids ? await api(`${YT}/youtube/v3/videos?part=snippet,statistics,status&id=${ids}`, { token }) : { items: [] };
+    return {
+      fetchedAt: new Date().toISOString(),
+      account: ch.statistics,
+      videos: videos.map((v) => ({ id: v.id, title: v.snippet?.title, publishedAt: v.snippet?.publishedAt, privacy: v.status?.privacyStatus, ...v.statistics })),
+    };
+  } catch (e) {
+    return { fetchedAt: new Date().toISOString(), error: String(e.message).slice(0, 160) };
+  }
+}
+
 // ---------- Turno ----------
 async function waitForUrls(urls) {
   for (let i = 0; i < 30; i++) {
@@ -322,6 +392,7 @@ export async function main() {
   const stems = queueStems(existsSync('content/social/cola') ? readdirSync('content/social/cola') : [], now.date);
   if (!stems.length) report.push(`Sin publicación en cola para ${now.date}`);
   let ttTok = null;
+  let ytTok = null;
   for (const stem of stems) {
     const pubPath = `content/social/publicado/${stem}.json`;
     const published = readJson(pubPath, {});
@@ -384,8 +455,28 @@ export async function main() {
         }
       }
     }
+    // YouTube Shorts: el mismo video, en el mismo turno.
+    if (goesToYoutube(post) && isDue(post, published.youtube, now) && ytReady()) {
+      if (DRY) log(`[prueba] subiría a YouTube el Short "${ytMetadata(post).snippet.title}"`);
+      else {
+        try {
+          if (!existsSync(videoFile)) throw new Error('falta el video del día');
+          published.youtube = await ytUpload(post, videoFile, (ytTok ??= await ytToken()));
+          report.push(`YouTube publicado: ${published.youtube.url} (${published.youtube.privacy})`);
+        } catch (e) {
+          failures.push(`YouTube: ${e.message}`);
+        }
+      }
+    }
     if (!DRY && Object.keys(published).length) writeJson(pubPath, published);
   }
+  if (ytReady() && !DRY) {
+    try {
+      writeJson('content/social/datos/youtube.json', await ytSync((ytTok ??= await ytToken())));
+    } catch (e) {
+      report.push(`Aviso: ${e.message}`);
+    }
+  } else if (!ytReady()) report.push('YouTube: sin credenciales (no se sube)');
 
   if (!DRY) writeJson(statePath, state);
   log(report.join('\n'));

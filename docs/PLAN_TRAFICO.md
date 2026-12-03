@@ -32,7 +32,7 @@ comparta. Más contenido ayuda solo si es:
 | Canal | Por qué | Costo para el dueño | Quién lo hace |
 |---|---|---|---|
 | **TikTok** (subir a 2 por día) | Es lo único que ya funciona | Tocar "Publicar" en la bandeja | Claude crea; el dueño publica |
-| **YouTube Shorts** | Los mismos videos, otro buscador (YouTube es el 2.º del mundo) | Crear el canal (10 min, una vez) | Claude prepara; se sube igual que TikTok |
+| **YouTube Shorts** | Los mismos videos, otro buscador (YouTube es el 2.º del mundo) | Crear el canal (10 min, una vez) | Se sube solo con el robot (una conexión inicial; ver docs/REDES_CONEXION.md) |
 | **Canal de WhatsApp** "Qué hacer este finde en Buenos Aires" | En Argentina todo se comparte por WhatsApp; cada mensaje reenviado trae visitas | Crear el canal (5 min) y pegar un mensaje por semana | Claude escribe el mensaje del jueves |
 | Instagram | Seguir, pero con Reels (los mismos videos) y no fotos | Nada nuevo | Claude |
 | No por ahora: X, Facebook, Pinterest | Mucho trabajo para poco tráfico de planes en BA | – | – |

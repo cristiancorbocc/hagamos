@@ -27,7 +27,7 @@ El dueño fijó **100.000 visitas al sitio en diciembre**, solo con canales org�
 3. **Publicaciones del día (4)** — el dueño pidió duplicar (03/12/2026); cadencia en docs/REDES_PLAYBOOK.md §4:
    - `content/social/cola/<fecha>.json` (12:30) y `<fecha>-2.json` (19:30): **Instagram y TikTok**.
    - `<fecha>-3.json` (10:00) y `<fecha>-4.json` (22:00): **solo TikTok** (sin el bloque `instagram`).
-   - Las cuatro con tema, pilar y **formato** distintos entre sí. Todas en video (`tiktok.format: "video"`): el mismo video va a YouTube Shorts (el dueño lo sube desde public/redes/p/textos.html).
+   - Las cuatro con tema, pilar y **formato** distintos entre sí. Todas en video (`tiktok.format: "video"`): el mismo video se sube solo a YouTube Shorts en el mismo turno. El título sale de `tiktok.title` + "#Shorts"; para otro título o descripción, `"youtube": { "title": "…", "description": "…" }`, y para no subirla, `"youtube": { "skip": true }`. Los números de YouTube llegan a content/social/datos/youtube.json.
    - **Formatos** (`"formato"`, ver docs/REDES_PLAYBOOK.md §5): `paseo`, `versus`, `adivina` y `placas`. Cada día, al menos dos de los nuevos; `placas` como mucho una vez por día; nunca el mismo formato dos publicaciones seguidas. Modelos listos en `content/social/ejemplos/`.
    - Si un día no hay material de calidad para las cuatro, hacé menos: mejor dos buenas que cuatro flojas.
    - Si en `datos/tiktok.json` ves que publicaciones de días anteriores no salieron (el dueño no tocó Publicar), no mandes las solo-TikTok y anotá en `para-el-dueno.md` cuáles publicar y cuáles borrar por vencidas.
