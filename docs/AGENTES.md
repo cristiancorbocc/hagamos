@@ -11,13 +11,28 @@ sube arriba de todo lo que necesita al dueño (las líneas con 👤).
 |---|---|---|---|---|
 | 06:00 | Robot guardián | GitHub Actions (`guardian.yml`) | Recorre todo www.chehagamos.com: páginas, links, imágenes, fuentes | `content/guardian/latest.json` y `reporte.md` |
 | 06:30 | Agente guardián (`guardian-sitio`) | Nube | Arregla lo que encontró el robot y hace un control por día | `content/guardian/bitacora.md` |
-| 07:00 | Social media manager | Nube | Instagram y TikTok: crea la publicación del día y lee métricas | `content/social/` |
+| 07:00 | Social media manager + equipo de redes | Nube | Instagram, TikTok y YouTube Shorts: arma las 4 publicaciones del día con su equipo (ver abajo) y lee métricas | `content/social/` |
 | 08:00 | Curador de la agenda (`curador-agenda`) | Nube | Suma 20 a 40 actividades verificadas y re-verifica las viejas | `content/curated-events.json`, `content/agenda/bitacora.md` |
 | 09:00 | Mejora diaria | Nube | Lugares, fotos, una mejora de UX y el blog (con las prioridades del analista) | `DECISIONS.md` |
 | 10:00 lun y jue | Analista de SEO y GEO (`analista-seo-geo`) | Nube | Lee Search Console y Analytics y arma la lista de prioridades | `content/seo/prioridades.md` |
 | Lunes | Resumen semanal | GitHub Actions (`semanal.yml`) | Junta visitas, redes y lo de cada agente | `content/semanal/` + email |
 
 Cada agente publica solo si `npm run check` da verde. Si no, descarta sus cambios y lo anota.
+
+### Equipo de redes (desde el 03/12/2026)
+El social media manager es el jefe: decide el plan y aprueba. Llama a siete especialistas dentro de su misma sesión de las 07:00, así que no suman rutinas ni costo fijo:
+
+| Especialista | Qué hace |
+|---|---|
+| `redes-datos` (Social Data Analytics) | Lee Instagram, TikTok, YouTube y GA4; evalúa los experimentos y deja `content/social/datos/informe.md` con las decisiones del día |
+| `redes-produccion` (Producción) | Convierte el plan en publicaciones: gancho, guion, datos verificados del sitio y fuentes |
+| `redes-diseno` (Diseño) | Estilo, placas, zonas seguras y legibilidad; mira la hoja y corrige |
+| `redes-edicion` (Edición y posproducción) | Ritmo, duración, movimiento y música de cada video |
+| `redes-instagram` (Instagram) | Reel, texto que invita a guardar y mandar, hashtags, historias y respuestas |
+| `redes-tiktok` (TikTok) | Gancho del primer segundo, título, texto y horario |
+| `redes-youtube` (YouTube) | Título que se busca, descripción, qué va y qué no (lo que vence rápido no va) |
+
+Las instrucciones de cada uno están en `.claude/agents/redes-*.md`. Las reglas de marca y contenido son una sola, las de `social-media-manager.md`.
 
 ## 👤 Lo que necesita el dueño (una sola vez)
 

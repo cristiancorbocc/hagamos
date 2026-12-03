@@ -16,6 +16,7 @@ export const contactLink = (subject: string) => `mailto:${CONTACT_EMAIL}?subject
 export const SOCIAL_PROFILES = [
   { name: 'Instagram', handle: '@chehagamos', url: 'https://www.instagram.com/chehagamos/' },
   { name: 'TikTok', handle: '@chehagamos', url: 'https://www.tiktok.com/@chehagamos' },
+  { name: 'YouTube', handle: '@CheHagamos', url: 'https://www.youtube.com/@CheHagamos' },
 ] as const;
 
 /** URL canónica: dominio propio desde el 01/12/2026 (antes hagamos.pages.dev, que ahora redirige acá). */

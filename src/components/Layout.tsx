@@ -185,6 +185,12 @@ function SocialIcon({ name }: { name: string }) {
         <circle cx="17.5" cy="6.5" r="1" fill="currentColor" stroke="none" />
       </svg>
     );
+  if (name === 'YouTube')
+    return (
+      <svg {...common} fill="currentColor">
+        <path d="M21.6 7.2a2.5 2.5 0 0 0-1.8-1.8C18.2 5 12 5 12 5s-6.2 0-7.8.4a2.5 2.5 0 0 0-1.8 1.8C2 8.8 2 12 2 12s0 3.2.4 4.8a2.5 2.5 0 0 0 1.8 1.8c1.6.4 7.8.4 7.8.4s6.2 0 7.8-.4a2.5 2.5 0 0 0 1.8-1.8c.4-1.6.4-4.8.4-4.8s0-3.2-.4-4.8zM10 15V9l5.2 3L10 15z" />
+      </svg>
+    );
   return (
     <svg {...common} fill="currentColor">
       <path d="M16.6 3c.3 2.2 1.6 3.6 3.9 3.8v3a7.3 7.3 0 0 1-3.9-1.2v6.3c0 3.3-2.4 6.1-5.9 6.1A5.9 5.9 0 0 1 4.8 15c0-3.6 3.2-6.4 6.9-5.8v3.2a2.7 2.7 0 0 0-3.6 2.6 2.7 2.7 0 0 0 2.7 2.7c1.6 0 2.7-1.2 2.7-3V3h3.1z" />
