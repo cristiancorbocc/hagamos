@@ -292,6 +292,8 @@ export function fbText(post) {
 /** ¿Va a Facebook? Todo lo que va a Instagram, salvo "facebook": { "skip": true }. */
 export const goesToFacebook = (post) => Boolean(post.instagram) && !post.facebook?.skip;
 
+const FB_DELETE = 'content/social/borrar-facebook.json';
+
 async function fbPageToken() {
   try {
     const { access_token } = await api(`${FB}/${env.FB_PAGE_ID}?fields=access_token`, { token: env.FB_TOKEN });
@@ -660,6 +662,26 @@ export async function main() {
     }
     if (!DRY) writeJson(YT_BACKLOG, backlog);
   } else if (backlog.length && state.ytLocked) report.push(`YouTube: ${backlog.length} en la fila, esperando la auditoría`);
+
+  // Bajas de Facebook: SOLO por pedido del dueño. Lista de ids en content/social/borrar-facebook.json; cada id
+  // borrado sale de la lista y queda anotado en content/social/borrados.json.
+  const toDelete = readJson(FB_DELETE, []);
+  if (toDelete.length && fbReady() && !DRY) {
+    const done = readJson('content/social/borrados.json', []);
+    const left = [];
+    for (const id of toDelete) {
+      try {
+        await api(`${FB}/${id}`, { method: 'DELETE', token: (fbTok ??= await fbPageToken()) });
+        done.push({ network: 'facebook', id, at: new Date().toISOString() });
+        report.push(`Facebook: borrado ${id}`);
+      } catch (e) {
+        left.push(id);
+        failures.push(`Facebook (borrar ${id}): ${metaReason(e)}`);
+      }
+    }
+    writeJson(FB_DELETE, left);
+    writeJson('content/social/borrados.json', done);
+  }
 
   if (fbReady() && !DRY) writeJson('content/social/datos/facebook.json', await fbSync((fbTok ??= await fbPageToken())));
   else if (!fbReady()) report.push('Facebook: sin credenciales (no se publica)');
