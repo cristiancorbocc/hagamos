@@ -4,15 +4,19 @@ import { App } from './App';
 import { listenForInstallPrompt, registerServiceWorker } from './pwa';
 import './styles/app.css';
 
-// App instalable y uso sin conexión (solo en producción).
+// Uso sin conexión (solo en producción).
 registerServiceWorker(import.meta.env.PROD);
 listenForInstallPrompt();
 
 const root = document.getElementById('root');
 if (root) {
-  createRoot(root).render(
-    <StrictMode>
-      <App />
-    </StrictMode>,
-  );
+  // La agenda viaja en su propio trozo (crece todos los días): se carga en paralelo con el resto y la página se
+  // monta cuando llega. Mientras tanto se ve el HTML pre-renderizado, que ya trae todo el contenido.
+  void import('./events/agendaData').finally(() => {
+    createRoot(root).render(
+      <StrictMode>
+        <App />
+      </StrictMode>,
+    );
+  });
 }

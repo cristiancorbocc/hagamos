@@ -29,6 +29,7 @@ ssrComponents.English = EnglishPage;
 ssrComponents.Nearby = AgendaNearby;
 import { AVAILABLE_MISSIONS } from './content/catalog';
 import { AGENDA_EVENTS, whenRange } from './events/agenda';
+import './events/agendaData';
 import { addDays, inWindow, todayInBuenosAires } from './events/importer';
 import { WEEKEND_FEED_PATH, weekendFeed } from './events/calendar';
 import { SITE_URL } from './config/site';

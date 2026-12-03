@@ -2,8 +2,6 @@
 // content/curated-events.json (agenda investigada y verificada), y filtros por momento.
 
 import { SITE_URL } from '../config/site';
-import rawEvents from '../../content/events.json';
-import curatedEvents from '../../content/curated-events.json';
 import { addDays, decodeEntities, dedupeEvents, fromIso, todayInBuenosAires, validateEvent, type AgendaEvent } from './importer';
 
 export type AgendaFilter = 'today' | 'weekend' | 'week' | 'all';
@@ -30,11 +28,16 @@ export function freshCurated(list: readonly AgendaEvent[], today: string): Agend
   return list.filter((e) => e.fetchedAt >= limit && e.end >= today);
 }
 
-/** Solo eventos válidos llegan a la UI (doble control además del importador). Fuentes abiertas + agenda verificada. */
-export const AGENDA_EVENTS: readonly AgendaEvent[] = dedupeEvents([
-  ...valid(rawEvents as unknown[]),
-  ...freshCurated(valid(curatedEvents as unknown[]), todayInBuenosAires()),
-]);
+/**
+ * Solo eventos válidos llegan a la UI (doble control además del importador). Fuentes abiertas + agenda verificada.
+ * Los datos viven en src/events/agendaData.ts, que se carga aparte (crecen todos los días y no pueden inflar el JS
+ * inicial): el navegador lo importa antes de mostrar la página; el pre-render y los tests, al arrancar.
+ */
+export let AGENDA_EVENTS: readonly AgendaEvent[] = [];
+
+export function setAgendaData(raw: readonly unknown[], curated: readonly unknown[], today: string = todayInBuenosAires()): void {
+  AGENDA_EVENTS = dedupeEvents([...valid([...raw]), ...freshCurated(valid([...curated]), today)]);
+}
 
 /** Último día en que se actualizó la agenda (para mostrar “actualizado el…”). */
 export function lastUpdated(events: readonly AgendaEvent[]): string | null {
