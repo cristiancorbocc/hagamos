@@ -14,7 +14,7 @@ const PLACE_PAGES = [
   ...PLACES.map((p) => [`/lugares/${p.id}`, `lugares/${p.id}.html`]),
   ...Object.keys(BARRIO_INTROS).map((b) => [`/barrios/${barrioSlug(b)}`, `barrios/${barrioSlug(b)}.html`]),
 ];
-const TAGS_USED = BLOG_TAG_IDS.filter((t) => POSTS.some((p) => p.status === 'published' && p.tags?.includes(t)));
+const TAGS_USED = BLOG_TAG_IDS.filter((t) => POSTS.some((p) => p.status === 'published' && (p.lang ?? 'es') === 'es' && p.tags?.includes(t)));
 import { FAQ } from './faq';
 import {
   eventLd,

@@ -14,8 +14,8 @@ export function VisitPage({ events = AGENDA_EVENTS, now }: { events?: readonly A
     <div className="visit">
       <PageHeading title="De visita en Buenos Aires" />
       <p className="blog-meta">
-        <Link to="/en" lang="en">
-          Read this guide in English
+        <Link to="/en" hrefLang="en">
+          Esta guía también está en inglés
         </Link>
       </p>
       <p className="lead lead--small">

@@ -1,6 +1,6 @@
 import { useEffect, useId, useState } from 'react';
 import { trackEvent } from '../analytics/analytics';
-import { POSTS, postPath } from '../blog/posts';
+import { postPath, visiblePosts } from '../blog/posts';
 import { PageHeading } from '../components/PageHeading';
 import { ideaPath } from '../domain/share';
 import { AGENDA_EVENTS, agendaPath, displayTitle, filterEvents, formatDates, sortByNext } from '../events/agenda';
@@ -30,7 +30,7 @@ export function searchSite(q: string, missions: ReadonlyArray<{ id: string; titl
     label: p.name,
     meta: `${p.kind} · ${p.barrio}`,
   }));
-  const guides = POSTS.filter((p) => p.status === 'published' && matches(q, p.title, p.description, p.query)).map((p) => ({
+  const guides = visiblePosts(false).filter((p) => matches(q, p.title, p.description, p.query)).map((p) => ({
     to: postPath(p.slug),
     label: p.title,
     meta: 'Guía',

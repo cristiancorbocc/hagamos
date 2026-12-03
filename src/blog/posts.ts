@@ -72,13 +72,13 @@ export const tagPath = (tag: BlogTag) => `${BLOG_PATH}/tema/${tag}`;
 export const postsWithTag = (tag: BlogTag, includeDrafts = false) =>
   visiblePosts(includeDrafts).filter((p) => p.tags?.includes(tag));
 
-/** Para seguir leyendo: primero las del mismo idioma, después las que comparten más temas, y entre esas las más nuevas. */
+/** Para seguir leyendo: solo del mismo idioma; primero las que comparten más temas, y entre esas las más nuevas. */
 export function relatedPosts(post: Post, limit = 3): Post[] {
   const mine = new Set(post.tags ?? []);
-  return visiblePosts(false)
+  return visiblePosts(false, postLang(post))
     .filter((p) => p.slug !== post.slug && p.slug !== post.alternate)
-    .map((p) => ({ p, same: Number(p.lang === post.lang), score: (p.tags ?? []).filter((t) => mine.has(t)).length }))
-    .sort((a, b) => b.same - a.same || b.score - a.score || b.p.published.localeCompare(a.p.published))
+    .map((p) => ({ p, score: (p.tags ?? []).filter((t) => mine.has(t)).length }))
+    .sort((a, b) => b.score - a.score || b.p.published.localeCompare(a.p.published))
     .slice(0, limit)
     .map((x) => x.p);
 }
@@ -96,9 +96,16 @@ export const POSTS: Post[] = Object.values(modules)
   .map((m) => m.default)
   .sort((a, b) => b.published.localeCompare(a.published) || a.slug.localeCompare(b.slug));
 
-/** Solo lo publicado; los borradores se ven en la beta con etiqueta (igual que los planes). */
-export const visiblePosts = (includeDrafts: boolean) =>
-  POSTS.filter((p) => includeDrafts || p.status === 'published').sort((a, b) => b.published.localeCompare(a.published));
+/** Idioma de una guía (las que no dicen nada son en español). */
+export const postLang = (p: Post): 'es' | 'en' => p.lang ?? 'es';
+
+/**
+ * Solo lo publicado, de UN idioma; los borradores se ven en la beta con etiqueta (igual que los planes).
+ * Por defecto, español: las páginas en español nunca listan guías en inglés (dueño, 03/12/2026). Las guías en inglés
+ * viven en /en y se enlazan solo con el cambio de idioma (“Read in English”).
+ */
+export const visiblePosts = (includeDrafts: boolean, lang: 'es' | 'en' = 'es') =>
+  POSTS.filter((p) => (includeDrafts || p.status === 'published') && postLang(p) === lang).sort((a, b) => b.published.localeCompare(a.published));
 
 export const postBySlug = (slug: string) => POSTS.find((p) => p.slug === slug) ?? null;
 

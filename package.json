@@ -19,7 +19,8 @@
     "og:image": "node scripts/og-image.mjs",
     "app:icons": "node scripts/app-icons.mjs",
     "size": "node scripts/check-size.mjs",
-    "check": "npm run lint && npm run typecheck && npm run test && npm run build && npm run size"
+    "idioma": "node scripts/check-idioma.mjs",
+    "check": "npm run lint && npm run typecheck && npm run test && npm run build && npm run size && npm run idioma"
   },
   "dependencies": {
     "react": "19.3.1",

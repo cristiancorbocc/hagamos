@@ -74,7 +74,7 @@ describe('blog: páginas', () => {
   it('el índice lista las guías publicadas con link', () => {
     renderAt('/blog');
     expect(screen.getByRole('heading', { level: 1 })).toHaveTextContent('Blog');
-    const first = POSTS.find((p) => p.status === 'published')!;
+    const first = POSTS.find((p) => p.status === 'published' && (p.lang ?? 'es') === 'es')!;
     expect(screen.getByRole('link', { name: first.title })).toHaveAttribute('href', postPath(first.slug));
   });
 
@@ -124,7 +124,7 @@ describe('blog: temas, índice y relacionadas', () => {
     expect(screen.getByRole('heading', { level: 1 })).toHaveTextContent('Guías: gratis');
     const nav = screen.getByRole('navigation', { name: 'Temas del blog' });
     expect(within(nav).getByRole('link', { name: /Gratis/ })).toHaveAttribute('aria-current', 'page');
-    const n = POSTS.filter((p) => p.status === 'published' && p.tags?.includes('gratis')).length;
+    const n = POSTS.filter((p) => p.status === 'published' && (p.lang ?? 'es') === 'es' && p.tags?.includes('gratis')).length;
     expect(document.querySelector(".blog .filter-result")).toHaveTextContent(`${n} guías`);
   });
 

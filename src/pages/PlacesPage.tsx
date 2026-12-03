@@ -4,6 +4,7 @@ import { PlaceCard } from '../components/PlaceCard';
 import { PHOTO_CREDITS_ID, PLACES, PLACE_ZONES, placesIn, type PlaceZone } from '../places/places';
 import { PLACE_PHOTOS } from '../places/photos';
 import { POOL_CREDITS } from '../photos/poolCredits';
+import { postBySlug, postLang } from '../blog/posts';
 import { BarrioLinks, PlaceOrBarrio } from './PlaceDetailPages';
 
 const ZONE_TITLE: Record<PlaceZone, string> = {
@@ -106,9 +107,9 @@ export function PlacesPage() {
         </ul>
         <h3>Otras fotos del sitio (agenda, guías e inicio)</h3>
         <ul>
-          {Object.values(POOL_CREDITS).map((ph) => (
+          {Object.entries(POOL_CREDITS).map(([id, ph]) => (
             <li key={ph.file}>
-              {ph.file.replace(/.[a-z]+$/i, '')}: <a href={ph.page}>{ph.author}</a>,{' '}
+              {poolLabel(id)}: <a href={ph.page}>{ph.author}</a>,{' '}
               {ph.licenseUrl ? <a href={ph.licenseUrl}>{ph.license}</a> : ph.license}
             </li>
           ))}
@@ -116,6 +117,45 @@ export function PlacesPage() {
       </section>
     </div>
   );
+}
+
+const POOL_NAMES: Record<string, string> = {
+  'sala-palacio-libertad': 'Palacio Libertad',
+  'sala-teatro-colon': 'Teatro Colón',
+  'sala-san-martin': 'Teatro San Martín',
+  'sala-usina': 'Usina del Arte',
+  'sala-recoleta': 'Centro Cultural Recoleta',
+  'sala-planetario': 'Planetario',
+  'sala-moderno': 'Museo de Arte Moderno',
+  'sala-movistar': 'Movistar Arena',
+  teatro: 'Agenda: teatro',
+  musica: 'Agenda: música',
+  cine: 'Agenda: cine',
+  danza: 'Agenda: danza',
+  fiesta: 'Agenda: fiestas',
+  infantil: 'Agenda: para chicos',
+  exposicion: 'Agenda: muestras',
+  feria: 'Agenda: ferias',
+  gastronomia: 'Agenda: gastronomía',
+  deporte: 'Agenda: deporte',
+  paseo: 'Agenda: paseos',
+  otros: 'Agenda: otros planes',
+};
+
+/**
+ * Nombre en español de una foto del banco (“Teatro Colón, foto 2”, “Guía: Qué hacer en San Telmo, foto 1”). No se
+ * muestra el nombre del archivo de Commons: casi siempre está en inglés y esta página es en español (dueño, 03/12/2026).
+ */
+export function poolLabel(id: string): string {
+  const m = id.match(/^(.*)-(\d+)$/);
+  const pool = m?.[1] ?? id;
+  const n = m ? Number(m[2]) : 0;
+  const slug = pool.startsWith('blog-') ? pool.slice(5) : '';
+  const post = slug ? postBySlug(slug) : null;
+  const name =
+    POOL_NAMES[pool] ??
+    (post ? (postLang(post) === 'es' ? `Guía: ${post.title}` : 'Guía para visitantes (en inglés)') : /^(home|hero)-/.test(pool) ? 'Inicio' : 'Otras');
+  return n ? `${name}, foto ${n}` : name;
 }
 
 /** /lugares, /lugares/:id y /barrios/:slug (todo en el mismo archivo que se baja aparte). */

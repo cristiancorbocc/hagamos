@@ -1,4 +1,4 @@
-import { BLOG_TAGS, POSTS, postPath, postText, type Post } from '../blog/posts';
+import { BLOG_TAGS, postPath, postText, visiblePosts, type Post } from '../blog/posts';
 import { Breadcrumbs } from '../components/Breadcrumbs';
 import { CardPhoto } from '../components/CardPhoto';
 import { PageHeading } from '../components/PageHeading';
@@ -27,9 +27,9 @@ function agendaIn(barrio: string, limit = 5) {
   return { today, list: sortByNext(soon, today).slice(0, limit) };
 }
 
-/** Guías del blog que citan el lugar (por id) o hablan del barrio. */
+/** Guías del blog (en español: estas páginas son en español) que citan el lugar (por id) o hablan del barrio. */
 function guidesAbout(test: (p: Post) => boolean, limit = 3) {
-  return POSTS.filter((p) => p.status === 'published' && test(p)).slice(0, limit);
+  return visiblePosts(false).filter(test).slice(0, limit);
 }
 
 function AgendaList({ barrio }: { barrio: string }) {

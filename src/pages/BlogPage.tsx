@@ -277,9 +277,9 @@ function PostView({ post }: { post: Post }) {
       </p>
       <TagChips tags={post.tags ?? []} en={en} />
       {post.alternate && postBySlug(post.alternate)?.status === 'published' && (
-        <p className="blog-meta" lang={en ? 'es' : 'en'}>
+        <p className="blog-meta" lang="es">
           <Link to={postPath(post.alternate)} hrefLang={en ? 'es-AR' : 'en'}>
-            {en ? 'Leer en español' : 'Read this guide in English'}
+            {en ? 'Leer en español' : 'Esta guía también está en inglés'}
           </Link>
         </p>
       )}

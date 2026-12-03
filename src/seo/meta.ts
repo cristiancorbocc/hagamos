@@ -23,7 +23,7 @@ import { SALIDA_DESCRIPTION, SALIDA_FAQ, SALIDA_PATH, SALIDA_TITLE } from '../ev
 import { PLACES, PLACES_PATH, barrioPath, placeMapUrl, placePath, placePhotoSrc } from '../places/places';
 import { BARRIO_INTROS, PLACE_DETAILS } from '../places/details';
 import { barrioFaq, placeFaq } from '../pages/PlaceDetailPages';
-import { BLOG_PATH, BLOG_TAGS, BLOG_TAG_IDS, POSTS, postPath, postText, tagPath, type Post } from '../blog/posts';
+import { BLOG_PATH, BLOG_TAGS, BLOG_TAG_IDS, POSTS, postLang, postPath, postText, tagPath, type Post } from '../blog/posts';
 import { LEGAL_PAGES, type LegalSlug } from '../pages/LegalPages';
 import { EN_DESCRIPTION, EN_FAQ, EN_PATH, EN_TITLE } from '../pages/EnglishPage';
 import { FAQ } from './faq';
@@ -333,6 +333,8 @@ function alternateOf(p: Post): Record<string, string> | null {
 function blogPages(): PageMeta[] {
   const published = POSTS.filter((p) => p.status === 'published');
   if (published.length === 0) return [];
+  // El blog y sus temas están en español: sus datos estructurados listan solo guías en español (las de inglés van en /en).
+  const publishedEs = published.filter((p) => postLang(p) === 'es');
   return [
     {
       path: BLOG_PATH,
@@ -347,7 +349,7 @@ function blogPages(): PageMeta[] {
           name: `Blog de ${SITE_NAME}`,
           url: absoluteUrl(BLOG_PATH),
           inLanguage: 'es-AR',
-          blogPost: published.map((p) => ({ '@type': 'BlogPosting', headline: p.title, url: absoluteUrl(postPath(p.slug)), datePublished: p.published })),
+          blogPost: publishedEs.map((p) => ({ '@type': 'BlogPosting', headline: p.title, url: absoluteUrl(postPath(p.slug)), datePublished: p.published })),
         },
         crumbsLd([['Blog', BLOG_PATH]]),
       ],
@@ -375,7 +377,7 @@ function blogPages(): PageMeta[] {
     }),
     // Una página por tema con guías: /blog/tema/<tema> (índice temático para buscadores y para la gente).
     ...BLOG_TAG_IDS.flatMap<PageMeta>((t) => {
-      const list = published.filter((p) => p.tags?.includes(t));
+      const list = publishedEs.filter((p) => p.tags?.includes(t));
       if (list.length === 0) return [];
       const label = BLOG_TAGS[t].label;
       return [

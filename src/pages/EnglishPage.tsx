@@ -7,7 +7,7 @@ import { Link } from '../router';
 import { postPath, visiblePosts } from '../blog/posts';
 
 /** Every published guide in English, newest first. */
-const EN_GUIDES = visiblePosts(false).filter((p) => p.lang === 'en');
+const EN_GUIDES = visiblePosts(false, 'en');
 
 // First English page (for visitors): the best answer to “things to do in Buenos Aires”, linking to the Spanish guide.
 // Same rules as the Spanish site: no opening hours or prices (they change), real places, honest about what is in Spanish.
