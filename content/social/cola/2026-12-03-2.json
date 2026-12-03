@@ -1,0 +1,60 @@
+{
+  "date": "2026-12-03",
+  "publishAt": "19:30",
+  "pillar": "Experiencia distinta",
+  "link": "https://www.chehagamos.com/arma-tu-salida?cuando=finde&con=amigos",
+  "sources": [
+    "src/places/places.ts#thelonious",
+    "src/places/places.ts#pasaje-lanin",
+    "src/places/places.ts#jardin-japones",
+    "src/places/places.ts#laser-games",
+    "src/places/details.ts#thelonious",
+    "src/places/details.ts#pasaje-lanin",
+    "src/places/details.ts#jardin-japones",
+    "src/places/details.ts#laser-games"
+  ],
+  "slides": [
+    {
+      "kind": "cover",
+      "title": "Si te gusta esto, andá a esto otro. Qué hacer en Buenos Aires",
+      "subtitle": "4 planes según tu gusto, para el finde."
+    },
+    {
+      "kind": "item",
+      "title": "Si te gusta el jazz de cerca",
+      "lines": ["Thelonious Club", "Palermo", "Funciones casi todas las noches"]
+    },
+    {
+      "kind": "item",
+      "title": "Si te gustan los colores",
+      "lines": ["Pasaje Lanín", "Barracas", "Gratis y siempre abierto"],
+      "photo": "/lugares/pasaje-lanin.webp",
+      "credit": "Foto: Sergio Moises Panei Pitrau / Wikimedia Commons (CC BY 4.0)"
+    },
+    {
+      "kind": "item",
+      "title": "Si querés una pausa tranquila",
+      "lines": ["Jardín Japonés", "Bosques de Palermo", "Estanque con carpas y puentes"],
+      "photo": "/lugares/jardin-japones.webp",
+      "credit": "Foto: Roberto Fiadone / Wikimedia Commons (CC BY-SA 4.0)"
+    },
+    {
+      "kind": "item",
+      "title": "Si te gusta competir",
+      "lines": ["Laser Games", "Caballito y Núñez", "Laser tag en equipos"]
+    },
+    {
+      "kind": "closing"
+    }
+  ],
+  "tiktok": {
+    "title": "Si te gusta esto, andá a esto otro: 4 planes en Buenos Aires",
+    "caption": "Qué hacer en Buenos Aires según tu gusto: jazz, colores, tranquilidad o competir. ¿Cuál es el tuyo? Contanos y mandáselo a quien siempre dice \"hagamos algo\". Todo en chehagamos.com (link en la bio) #quehacerenbuenosaires #planesbuenosaires #findeenbuenosaires #buenosaires",
+    "format": "photo"
+  },
+  "experimento": {
+    "hipotesis": "Una lista por gusto (\"si te gusta X, andá a Y\") invita a identificarse y a comentar \"el mío es…\" más que una lista por fecha.",
+    "cambio": "Serie nueva \"Si te gusta X, andá a Y\" en el turno de las 19:30, con tema de experiencias y no de agenda"
+  },
+  "estilo": "naranja"
+}

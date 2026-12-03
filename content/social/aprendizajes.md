@@ -15,3 +15,8 @@ Qué funcionó, qué no y qué cambiamos (con números). Lo actualiza el Social 
 ## Cómo iteramos (desde el 03/12/2026)
 - Cada publicación declara un experimento (hipótesis + una sola variable). El robot arma content/social/tablero.md en cada turno. A las 48 h se anota acá si ganó o perdió, con números.
 - Referencia a superar: el primer TikTok (02/12, "5 planes que no son un museo"): 455 vistas, 24 likes, 3 compartidos, 5,9 % de interacción. Instagram: el carrusel llegó a 2 cuentas.
+
+## 2026-12-03
+- Datos (tablero del 03/12 03:32 UTC, solo 24 h): el TikTok de las 12:30 del 02/12 ("5 planes que no son un museo") sigue de referencia con 476 vistas, 24 likes, 4 compartidos (5,9 %). El del calor: 136 vistas, 1 like (0,7 %): el tema climático rindió mucho menos que una lista de planes. Instagram: reels con 0 a 2 de alcance, sin comentarios ni guardados; la cuenta tiene 1 seguidor, así que el alcance de Instagram todavía no permite concluir nada. Aún no pasaron 48 h para cerrar experimentos.
+- Hoy: segunda de TikTok con la serie nueva "Si te gusta X, andá a Y" (lista de 4 planes por gusto, formato que se parece al que mejor rindió). Medir contra las 476 vistas.
+- Sin comentarios de Instagram para responder.
