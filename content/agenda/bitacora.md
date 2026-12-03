@@ -2,6 +2,17 @@
 
 Lo más nuevo arriba. Cada entrada: cuántas actividades se sumaron, re-verificaron y sacaron; cobertura por barrio y categoría; fuentes que funcionaron y las que no.
 
+## 2026-12-03 — segundo turno (nube)
+- **Sumadas: 19** (re-verificadas: 0, sacadas: 0; ninguna tenía 10 días o más). Todas abiertas con WebFetch en su ficha oficial el 03/12, sin precios. Total vigente en la agenda investigada: 45.
+- **Barrios:** San Nicolás 7 (Centro Cultural de la Cooperación, Gran Rex, Noche de las Librerías), Retiro 5 (Teatro Coliseo), Palermo 3 (Margarita, La Porteña, Viva Frida), Recoleta 1, Villa Crespo 1, Villa Soldati 1, Núñez 1.
+- **Categorías:** Música 11, Teatro 2, Cine 1, Paseo 1, Infantil 1, Deporte 1, Exposición 1 (entre otras). **Gratis: 3** (El campo en mí en el Recoleta, Malika Ayane en el Coliseo, Noche de las Librerías).
+- **Huecos más grandes:** stand-up, ferias y mercados, gastronomía, fiestas, barrios del sur y oeste (La Boca, Barracas, Boedo, Mataderos, Villa Devoto) y Año Nuevo.
+- **Fuentes que funcionaron:** centrocultural.coop (agenda por mes y fichas con sala), teatrocoliseo.org.ar (fichas), linda.buenosaires.gob.ar/agenda-anual/2026?mes=diciembre (lista de 64 eventos de la Ciudad) y sus fichas /eventos/<slug>, teatrocolon.org.ar.
+- **No abrieron:** entradas.cckonex.org (403), feriademataderos.com.ar (503), teatropicadero.com.ar y teatroopera.com.ar (503), cultura.gob.ar (403), cckirchner.gob.ar, centroculturalborges.org, teatrometropolitan.com.ar y teatrosanmartin.com.ar (no resuelven DNS), teatrogranrex.com.ar y lascala.com.ar (sin contenido sin JavaScript), paseolaplaza.com.ar (solo 2027).
+- **Descartadas a propósito:** Argentina Comic-Con, Festival Ciudad Joven y La casa de Bluey (ya están en events.json), Omar Courtz (la ficha da fechas inconsistentes), Manifiesto Hamlet y las muestras Libertablas, Vivir la muerte y Arte Mutante del Centro de la Cooperación (la fuente no da fecha de cierre), Hanguk Fest, New Order y Genesis (finalizados), Navidad en la Ciudad (la ficha es de 2025).
+- **Ojo:** Viva Frida tiene fechas sueltas hasta marzo y no se cargaron día por día; se muestra con el rango y una nota para confirmar.
+- **Idea:** la agenda anual de Linda por mes trae 64 eventos de diciembre con fecha y lugar; cada lunes recorrer sus fichas (slug en /eventos/) para cubrir recitales, ferias y deporte que no están en las fuentes abiertas. Faltan fichas de Divididos (Teatro Flores), Kevin Johansen (Gran Rex), Caballeros de la Quema (Vorterix), Los Cafres y Estelares (La Trastienda): el slug no se pudo adivinar.
+
 ## 2026-12-03 — primer turno (local)
 - **Sumadas: 26** (re-verificadas: 0, sacadas: 0; la agenda investigada estaba vacía). Todas abiertas con WebFetch en la página oficial el 03/12, sin precios.
 - **Barrios (9):** San Nicolás 6 (Teatro Colón), Palermo 5 (Bebop Club, villancicos, Museo Sívori), Recoleta 3, Balvanera 3 (Konex), Almagro 3 (Timbre 4 Sala Boedo, CAFF), Retiro 2 (Cervantes), San Cristóbal 2 (Café Vinilo), Caballito 1, Belgrano 1.
