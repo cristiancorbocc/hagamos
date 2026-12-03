@@ -8,7 +8,7 @@ import { matchRoute } from '../router';
 // @ts-expect-error módulo JS de scripts sin tipos
 import { queueStems, validatePost, validateReply } from '../../scripts/social/validate.mjs';
 // @ts-expect-error módulo JS de scripts sin tipos
-import { YT_BACKLOG, YT_DAILY, backlogPaths, facebookLink, fbText, goesToFacebook, goesToYoutube, igBase, isDue, ytLeft, ytMetadata } from '../../scripts/social/publish.mjs';
+import { YT_BACKLOG, YT_DAILY, backlogPaths, facebookLink, fbText, goesToFacebook, goesToYoutube, igBase, isDue, metaReason, ytLeft, ytMetadata } from '../../scripts/social/publish.mjs';
 
 const DIR = 'content/social/cola';
 const files = existsSync(DIR) ? readdirSync(DIR).filter((f) => f.endsWith('.json')) : [];
@@ -275,6 +275,9 @@ describe('Fila de YouTube', () => {
 });
 
 describe('Facebook', () => {
+  it('guarda el motivo de Meta y no la URL del pedido', () => {
+    expect(metaReason(new Error('GET https://graph.facebook.com/v23.0/1/posts?fields=a,b → (#10) Falta un permiso'))).toBe('(#10) Falta un permiso');
+  });
   const p = JSON.parse(readFileSync('content/social/cola/2026-12-03-3.json', 'utf8'));
   it('publica lo que va a Instagram, con el link clicable y medido', () => {
     expect(goesToFacebook(p)).toBe(true);

@@ -326,12 +326,19 @@ async function fbPublish(post, images, videoUrl, token) {
 async function fbSync(token) {
   try {
     const page = await api(`${FB}/${env.FB_PAGE_ID}?fields=followers_count,fan_count`, { token });
-    const { data: posts = [] } = await api(
-      `${FB}/${env.FB_PAGE_ID}/posts?fields=id,created_time,permalink_url,message,shares,reactions.summary(true).limit(0),comments.summary(true).limit(0)&limit=20`,
-      { token },
-    );
+    // Con reacciones y comentarios si Meta lo permite; si no (falta un permiso), al menos la lista de posts.
+    const base = `${FB}/${env.FB_PAGE_ID}/posts?limit=20&fields=id,created_time,permalink_url,message`;
+    let posts = [];
+    let warning;
+    try {
+      ({ data: posts = [] } = await api(`${base},shares,reactions.summary(true).limit(0),comments.summary(true).limit(0)`, { token }));
+    } catch (e) {
+      warning = metaReason(e);
+      ({ data: posts = [] } = await api(base, { token }));
+    }
     return {
       fetchedAt: new Date().toISOString(),
+      ...(warning ? { warning: `sin reacciones ni comentarios: ${warning}` } : {}),
       account: { followers: page.followers_count ?? null, likes: page.fan_count ?? null },
       posts: posts.map((p) => ({
         id: p.id,
@@ -344,9 +351,12 @@ async function fbSync(token) {
       })),
     };
   } catch (e) {
-    return { fetchedAt: new Date().toISOString(), error: String(e.message).slice(0, 160) };
+    return { fetchedAt: new Date().toISOString(), error: metaReason(e) };
   }
 }
+
+/** El motivo que da Meta (lo que sigue a la flecha), no la URL: así se lee en los datos. */
+export const metaReason = (e) => String(e?.message ?? e).split(' → ').pop().slice(0, 200);
 
 // ---------- YouTube ----------
 const YT = 'https://www.googleapis.com';
