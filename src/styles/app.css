@@ -1584,10 +1584,6 @@ html:has(.toast--visible) {
   color: var(--ink-muted);
 }
 
-.map-list {
-  columns: 2 14rem;
-}
-
 /* ---------- Navegación: pestañas abajo en el celular, en línea en escritorio ---------- */
 
 .nav-icon {

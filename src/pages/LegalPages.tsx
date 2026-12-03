@@ -104,6 +104,11 @@ function Privacy() {
           el pedido va sin cookies; como en cualquier visita a un sitio, Open-Meteo ve la dirección IP.
         </li>
         <li>
+          <strong>Mapa</strong>: el mapa de /mapa dibuja las calles con imágenes de OpenStreetMap, un proyecto abierto.
+          Tu navegador las pide directo a sus servidores, sin cookies ni datos tuyos; como en cualquier visita, ven la
+          dirección IP. Solo pasa si abrís el mapa.
+        </li>
+        <li>
           <strong>Alojamiento</strong>: el sitio está alojado en Cloudflare, que procesa datos técnicos mínimos para
           entregarlo y protegerlo (por ejemplo, la dirección IP).
         </li>

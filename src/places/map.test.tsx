@@ -1,7 +1,9 @@
 import { describe, expect, it } from 'vitest';
 import { fireEvent, render, screen } from '@testing-library/react';
 import { matchRoute, RouterProvider } from '../router';
-import { MapPage } from '../pages/MapPage';
+import { eventCoords, MapPage, placePins, popupHtml, venuePins } from '../pages/MapPage';
+import { AGENDA_EVENTS } from '../events/agenda';
+import { VENUE_COORDS, venueKey } from '../events/venueCoords';
 import { PLACE_COORDS } from './coords';
 import { FULL, frame, toMap } from './mapGeo';
 import { PLACES } from './places';
@@ -35,7 +37,7 @@ describe('mapa', () => {
     expect(frame([])).toEqual(FULL);
   });
 
-  it('se abre en /mapa, filtra por zona y muestra el lugar elegido', () => {
+  it('se abre en /mapa con los filtros y deja todo como links para lectores de pantalla', () => {
     expect(matchRoute('/mapa')).toEqual({ name: 'map' });
     render(
       <RouterProvider>
@@ -43,10 +45,45 @@ describe('mapa', () => {
       </RouterProvider>,
     );
     expect(screen.getByRole('heading', { level: 1 })).toHaveTextContent('Mapa de planes en Buenos Aires');
-    fireEvent.click(screen.getByRole('button', { name: 'Sur' }));
-    const pin = screen.getByRole('button', { name: 'Caminito' });
-    expect(screen.queryByRole('button', { name: 'Rosedal y Bosques de Palermo' })).toBeNull();
-    fireEvent.click(pin);
-    expect(screen.getByRole('link', { name: /Cómo llegar/ })).toBeInTheDocument();
+    expect(screen.getByRole('region', { name: /Mapa: \d+ lugares y \d+ actividades/ })).toBeInTheDocument();
+    expect(screen.getByRole('link', { name: 'Caminito' })).toBeInTheDocument();
+    fireEvent.click(screen.getByRole('button', { name: 'Lugares' }));
+    expect(screen.getByRole('button', { name: 'Lugares' })).toHaveAttribute('aria-pressed', 'true');
+    fireEvent.click(screen.getByRole('button', { name: 'Pantalla completa' }));
+    expect(document.documentElement).toHaveClass('map-lock');
+    fireEvent.click(screen.getByRole('button', { name: 'Cerrar' }));
+    expect(document.documentElement).not.toHaveClass('map-lock');
+  });
+
+  it('el pop up de un lugar trae foto, cómo llegar y texto escapado', () => {
+    const caminito = placePins().find((p) => p.place.id === 'caminito')!;
+    const html = popupHtml(caminito, '2026-12-03');
+    expect(html).toContain('Cómo llegar');
+    expect(html).toContain('data-ev="map_pick"');
+    const raro = { ...caminito, place: { ...caminito.place, name: '<b>x</b> & "y"' } };
+    expect(popupHtml(raro, '2026-12-03')).toContain('&lt;b&gt;x&lt;/b&gt; &amp; &quot;y&quot;');
+  });
+
+  it('las actividades sin coordenadas usan las de su sala y van agrupadas por punto', () => {
+    const base = AGENDA_EVENTS[0]!;
+    const a = { ...base, id: 'a', lat: null, lng: null, venue: 'Teatro Colón · Sala principal' };
+    const b = { ...base, id: 'b', lat: null, lng: null, venue: 'Teatro Colón' };
+    const c = { ...base, id: 'c', lat: null, lng: null, venue: 'Sala que no existe' };
+    expect(eventCoords(a)).toEqual(VENUE_COORDS['Teatro Colón']);
+    expect(eventCoords(c)).toBeNull();
+    const pins = venuePins([a, b, c]);
+    expect(pins).toHaveLength(1);
+    expect(pins[0]!.events.map((e) => e.id)).toEqual(['a', 'b']);
+    expect(popupHtml(pins[0]!, '2026-12-03')).toContain('2 actividades esta semana');
+  });
+
+  it('las salas con coordenadas caen en el área metropolitana', () => {
+    for (const [k, [lat, lng]] of Object.entries(VENUE_COORDS)) {
+      expect(lat, k).toBeLessThan(-34.3);
+      expect(lat, k).toBeGreaterThan(-34.95);
+      expect(lng, k).toBeGreaterThan(-58.95);
+      expect(lng, k).toBeLessThan(-58.2);
+    }
+    expect(venueKey('Usina del Arte / Sala Sinfónica')).toBe('Usina del Arte');
   });
 });
