@@ -1,6 +1,6 @@
 {
   "date": "2026-12-03",
-  "publishAt": "22:00",
+  "publishAt": "21:30",
   "pillar": "¿Adiviná dónde es?",
   "formato": "adivina",
   "estilo": "noche",
@@ -68,5 +68,6 @@
   },
   "youtube": {
     "skip": true
-  }
+  },
+  "horarioDelDueno": true
 }
