@@ -1,0 +1,23 @@
+{
+  "fotos": [
+    {
+      "photo": "/lugares/caminito.webp",
+      "source": "3402×2424",
+      "upscale": 0.4,
+      "mode": "sangre"
+    },
+    {
+      "photo": "/lugares/palacio-barolo.webp",
+      "source": "3840×5120",
+      "upscale": 0.28,
+      "mode": "sangre"
+    },
+    {
+      "photo": "/lugares/rosedal.webp",
+      "source": "3840×2560",
+      "upscale": 0.38,
+      "mode": "sangre"
+    }
+  ],
+  "maxUpscale": 1.15
+}

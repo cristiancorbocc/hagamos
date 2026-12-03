@@ -3,7 +3,7 @@
 Meta del dueño (03/12/2026): ser **best-in-class** y decidir **con datos**, incluidos los números del sitio. Un buen post no es el que tiene más likes: es el que trae gente a chehagamos.com y hace que se quede.
 
 ## Quiénes somos
-El **social media manager** (`social-media-manager`) es el jefe: dirige la reunión, decide y aprueba. Los especialistas son `redes-datos`, `redes-produccion`, `redes-diseno`, `redes-edicion`, `redes-instagram`, `redes-tiktok` y `redes-youtube` (sus instrucciones están en `.claude/agents/`).
+El **social media manager** (`social-media-manager`) es el jefe: dirige la reunión, decide y aprueba. Los especialistas son `redes-datos`, `redes-produccion`, `redes-diseno`, `redes-edicion`, `redes-instagram`, `redes-facebook`, `redes-tiktok` y `redes-youtube` (sus instrucciones están en `.claude/agents/`).
 
 ## Dónde hablamos: el pizarrón
 `content/social/equipo/pizarron.md` es la mesa de trabajo compartida. Cada uno escribe con su firma (`**redes-tiktok:**`), lee lo que dejaron los demás y responde ahí mismo ("De acuerdo con…", "No: el dato dice…"). Las entradas de más de 7 días se pasan a `content/social/equipo/historial.md` para que el pizarrón se lea rápido.
@@ -17,8 +17,28 @@ El jefe llama a cada especialista con la herramienta Agent. Los subagentes no se
    
    Si una propuesta contradice otra, lo dice y la responde.
 3. **Acta (el jefe).** El jefe decide con los datos y escribe el **Acta del día** en el pizarrón: las publicaciones, con turno, formato, tema, link y el experimento de cada una, quién hace cada cosa y qué propuestas se descartaron y por qué.
-4. **Producción con revisión cruzada.** Producción arma, diseño dibuja y edición ajusta el video. Después, cada experto de red revisa el trabajo de los demás desde su red y deja un **OK** o un **cambio pedido** en el pizarrón. Producción y diseño corrigen. Ninguna publicación sale sin el OK de las tres redes, o con el desacuerdo resuelto por el jefe.
+4. **Producción con revisión cruzada.** Producción arma, diseño dibuja y edición ajusta el video. Después, cada experto de red revisa el trabajo de los demás desde su red y deja un **OK** o un **cambio pedido** en el pizarrón. Producción y diseño corrigen. Ninguna publicación sale sin el OK de las cuatro redes y sin pasar la **vara de producto**, o con el desacuerdo resuelto por el jefe.
 5. **Cierre (el jefe).** Control en verde (`npx vitest run src/social`) y push.
+
+## La vara de producto (no negociable)
+Pedido del dueño (03/12/2026): Che, hagamos es "el Apple del entretenimiento" y la guía número 1 de Buenos Aires. Cada publicación tiene que verse y leerse a esa altura. Diseño y edición revisan con esta lista. El jefe no aprueba nada que falle un punto.
+
+**Imagen**
+- **Fotos en alta, nunca estiradas.** El robot usa la foto original de Wikimedia Commons, no la chica del sitio, y mide cuánto se estira (`scripts/social/fotos-hd.mjs`). Si no alcanza para pantalla completa, va enmarcada arriba, entera, sobre fondo oscuro. Si ni así alcanza, se elige otra foto.
+- **La foto muestra el plan.** Se ve el lugar o la experiencia real, no un detalle genérico. Una foto mediocre no se salva con texto encima.
+- **Mirar cada cuadro a tamaño real** (1080×1920) antes de dar el OK, no solo la hoja de miniaturas: bordes, caras, texto y crédito.
+
+**Mensaje**
+- **Una idea por publicación**, dicha en el primer segundo. Si el gancho no se entiende sin sonido, se reescribe.
+- **Pocas palabras por cuadro** (título de 7 palabras como mucho) y letra grande dentro de la zona segura.
+- **El dato útil siempre:** qué, dónde, cuándo y si es gratis. Verificado en el sitio y vigente.
+- **Tono:** cálido, curado, sin relleno ni exageración. Nada de "increíble", "imperdible" ni signos de más.
+
+**Marca**
+- Colores, tipografía y logo del estilo elegido; el crédito de cada foto, legible.
+- Lo mismo en todas las redes: el que ve el reel y después entra al sitio siente que es la misma marca.
+
+**Control técnico automático** (`scripts/social/calidad.mjs`): ninguna publicación sale sin **sello de calidad**. Cada foto se mide (nada estirado más de ×1,15) y cada video se mide con ffprobe (1080×1920, bitrate de alta, codificación actual). Si falla, el robot no publica y lo deja anotado en el turno: hay que corregir, no saltear el control.
 
 ## La retro semanal (lunes, en la misma reunión)
 - `redes-datos` presenta el **marcador de la semana**: cada experimento con ganó, perdió o sin datos; cada formato, horario y red, con visitas al sitio por publicación.
@@ -28,6 +48,7 @@ El jefe llama a cada especialista con la herramienta Agent. Los subagentes no se
 ## Qué mide el equipo (el informe de datos)
 **En las redes**, por publicación y red:
 - Instagram: alcance, guardados, compartidos y comentarios;
+- Facebook: reacciones, comentarios, compartidos y visitas al sitio (el link se puede tocar);
 - TikTok: vistas, likes y comentarios;
 - YouTube: vistas y likes.
 

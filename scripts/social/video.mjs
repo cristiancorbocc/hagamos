@@ -8,7 +8,8 @@
 //   node scripts/social/video.mjs AAAA-MM-DD   → public/redes/v/AAAA-MM-DD.mp4
 // Los videos de más de 10 días se borran (ya se publicaron; no tiene sentido servirlos).
 import { execFileSync } from 'node:child_process';
-import { existsSync, mkdirSync, readFileSync, readdirSync, rmSync, statSync } from 'node:fs';
+import { existsSync, mkdirSync, readFileSync, readdirSync, rmSync, statSync, writeFileSync } from 'node:fs';
+import { VIDEO_QUALITY, videoProblems } from './calidad.mjs';
 import { queueStems } from './validate.mjs';
 
 const SECONDS = 3.2;
@@ -66,7 +67,9 @@ function audio(n, total, music) {
   };
 }
 
-const encode = (out) => ['-c:v', 'libx264', '-preset', 'medium', '-crf', '24', '-r', String(FPS), '-pix_fmt', 'yuv420p', '-profile:v', 'high', '-c:a', 'aac', '-b:a', '128k', '-shortest', '-movflags', '+faststart', out];
+// Calidad alta (pedido del dueño, 03/12/2026: "imágenes pixeladas"): CRF 18 casi sin pérdida visible, con techo de
+// bitrate para que Instagram, TikTok, Facebook y YouTube no lo recompriman de más.
+const encode = (out) => ['-c:v', 'libx264', '-preset', 'slow', '-crf', '18', '-maxrate', '5M', '-bufsize', '10M', '-r', String(FPS), '-pix_fmt', 'yuv420p', '-profile:v', 'high', '-c:a', 'aac', '-b:a', '128k', '-shortest', '-movflags', '+faststart', out];
 
 /** Modo clásico: placas 4:5 con zoom suave sobre su versión desenfocada. */
 export function videoArgs(images, out, seconds = images.map(() => SECONDS), music = null) {
@@ -141,8 +144,9 @@ export function motionFilter(motion, frames) {
     'in-b': `z='1.05+0.05*on/${F}':${center}`,
     out: `z='1.10-0.10*on/${F}':${center}`,
     pan: `z='1.12':x='(iw-iw/zoom)*on/${F}':y='ih/2-(ih/zoom/2)'`,
-    // De muy cerca (×3,2) a la foto entera en las tres cuartas partes del segmento; después queda quieta.
-    reveal: `z='max(1,3.2-2.2*on/${Math.round(F * 0.75)})':${center}`,
+    // De cerca (×1,5, lo que aguanta el fondo en alta sin pixelarse) a la foto entera en las tres cuartas partes del
+    // segmento; después queda quieta.
+    reveal: `z='max(1,1.5-0.5*on/${Math.round(F * 0.75)})':${center}`,
     none: `z='1':${center}`,
   }[motion] ?? `z='1':${center}`;
   return `zoompan=${z}:d=${F}:s=1080x1920:fps=30`;
@@ -160,7 +164,7 @@ export function formatArgs(segments, out, { transitions = TRANSITIONS.naranja, m
     const frames = Math.round((s.seconds + FADE) * FPS);
     const bgIn = inputs.length / 2;
     inputs.push('-i', s.bg);
-    let chain = `[${bgIn}:v]scale=${2 * 1080}:${2 * 1920},${motionFilter(s.motion, frames)},setsar=1`;
+    let chain = `[${bgIn}:v]scale=${2 * 1080}:${2 * 1920}:flags=lanczos,${motionFilter(s.motion, frames)},setsar=1`;
     if (s.overlay) {
       const ovIn = inputs.length / 2;
       inputs.push('-i', s.overlay);
@@ -244,8 +248,23 @@ export function makeVideo(date, root = 'public') {
   }
   execFileSync('ffmpeg', args, { stdio: ['ignore', 'ignore', 'inherit'] });
   const mb = statSync(out).size / 1e6;
-  if (mb > 20) throw new Error(`El video pesa ${mb.toFixed(1)} MB (máximo 20)`);
+  // Cloudflare Pages no sirve archivos de más de 25 MiB.
+  if (mb > 24) throw new Error(`El video pesa ${mb.toFixed(1)} MB (máximo 24)`);
+  // Sello de calidad: medido con ffprobe (tamaño, bitrate, duración). publish.mjs no publica un video sin sello.
+  const stamp = { version: VIDEO_QUALITY, ...probe(out), at: new Date().toISOString() };
+  const problems = videoProblems(stamp);
+  writeFileSync(out.replace(/\.mp4$/, '.calidad.json'), `${JSON.stringify({ ...stamp, ok: !problems.length, problems }, null, 2)}\n`);
+  if (problems.length) throw new Error(`El video no pasa el control de calidad: ${problems.join('; ')}`);
   return out;
+}
+
+/** Mide un video con ffprobe: ancho, alto, bitrate (bits/s) y duración (s). */
+export function probe(file) {
+  const j = JSON.parse(
+    execFileSync('ffprobe', ['-v', 'error', '-select_streams', 'v:0', '-show_entries', 'stream=width,height,bit_rate:format=duration,bit_rate', '-of', 'json', file], { encoding: 'utf8' }),
+  );
+  const st = j.streams?.[0] ?? {};
+  return { width: st.width, height: st.height, bitrate: Number(st.bit_rate ?? j.format?.bit_rate ?? 0), seconds: Math.round(Number(j.format?.duration ?? 0) * 10) / 10 };
 }
 
 export function pruneVideos(today, days = 10, root = 'public/redes/v') {
@@ -257,8 +276,15 @@ export function pruneVideos(today, days = 10, root = 'public/redes/v') {
 /** ¿La publicación de esta fecha pide video y todavía no está hecho? */
 export function needsVideo(post, root = 'public', stem = post.date) {
   // stem = nombre en la cola (fecha o fecha-2). El mismo video sirve para el reel, la historia y TikTok.
+  // También si el video es de antes del control de calidad o de otra codificación: se rehace.
   const wants = post.instagram?.format === 'reel' || post.tiktok?.format === 'video';
-  return wants && !existsSync(`${root}/redes/v/${stem}.mp4`);
+  if (!wants) return false;
+  if (!existsSync(`${root}/redes/v/${stem}.mp4`)) return true;
+  try {
+    return JSON.parse(readFileSync(`${root}/redes/v/${stem}.calidad.json`, 'utf8')).version !== VIDEO_QUALITY;
+  } catch {
+    return true;
+  }
 }
 
 if (process.argv[1]?.endsWith('video.mjs')) {

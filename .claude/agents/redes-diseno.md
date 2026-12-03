@@ -20,6 +20,12 @@ Sos el **diseñador** del equipo de redes de Che, hagamos. Recibís una publicac
    - créditos visibles.
 4. Si algo falla, achicá el texto (en el JSON: títulos más cortos, menos líneas) o cambiá estilo o foto y volvé a dibujar. No cambies datos ni fuentes: si hace falta, avisale al SMM.
 
+## Calidad de imagen (dueño, 03/12/2026: "imágenes pixeladas, mala calidad")
+- `render.mjs` ya usa la foto **original en alta** de Wikimedia Commons (no la chica del sitio) y deja `calidad.json` con el tamaño real de cada foto y cuánto se estiró. Si una foto no alcanza, la pone **enmarcada** arriba; si ni así alcanza, **falla**: elegí otra foto (otra del mismo lugar en `public/lugares/` o `public/fotos/pool/`).
+- Revisá **cada cuadro a tamaño real** abriendo los JPG (`public/redes/p/<nombre>/…`), no solo la hoja: nitidez, bordes, caras, texto y crédito.
+- Corré `node -e "import('./scripts/social/calidad.mjs').then(m=>console.log(m.qualityProblems('<nombre>', require('./content/social/cola/<nombre>.json'))))"`: lo único que puede quedar es el aviso del video, que lo arma GitHub. Cualquier otro aviso se corrige antes del OK.
+- La vara completa está en `docs/EQUIPO_REDES.md` ("La vara de producto"). Si falla un punto, no hay OK visual.
+
 ## Reglas
 Colores y letra de la marca (render.mjs ya los usa). Nada de imágenes de IA, logos ajenos ni capturas de otras cuentas. Las reglas generales están en `.claude/agents/social-media-manager.md`.
 

@@ -3,7 +3,8 @@
 // Salen en public/redes/p/<fecha>/NN.jpg: se publican con el sitio y desde ahí las levantan Instagram y TikTok
 // (sus API piden una URL pública). Si la publicación lleva video, también dibuja los cuadros verticales animados
 // (public/redes/p/<fecha>/animado/NN-K.jpg). Borra las carpetas de más de 21 días para no acumular imágenes.
-import { existsSync, mkdirSync, readFileSync, readdirSync, rmSync } from 'node:fs';
+import { existsSync, mkdirSync, readFileSync, readdirSync, rmSync, writeFileSync } from 'node:fs';
+import { MAX_UPSCALE, photoCover } from './fotos-hd.mjs';
 import sharp from 'sharp';
 import { archivoTtf } from './fonts.mjs';
 
@@ -113,15 +114,21 @@ async function creditBand(credit, bottom) {
 
 const bodyText = (lines, color, maxH) => text(lines.join('\n'), { size: L.body, weight: 600, color, maxH, lineGap: 10, width: L.width });
 
+/** Fotos usadas en la tanda que se está dibujando (para el sello de calidad). */
+let QUALITY = [];
+const dedupe = (rows) => [...new Map(rows.map((r) => [`${r.photo}|${r.mode}|${r.upscale}`, r])).values()];
+
 /** Placa de un plan. step = cuántas líneas se ven (en el video animado: primero el título, después cada línea). */
 async function item(slide, n, total, step = Infinity) {
   const layers = [];
   const photoFile = slide.photo ? `public${slide.photo}` : null;
   if (photoFile && !existsSync(photoFile)) throw new Error(`No existe la foto ${photoFile}`);
+  // La foto en alta (no la chica del sitio), medida: si no alcanza para el recuadro, va enmarcada o frena.
+  const photo = (h) => photoCover(slide.photo, W, h, { quality: QUALITY, frameTop: L.safeTop });
   const lines = (slide.lines ?? []).slice(0, step);
   if (photoFile && T.fullPhoto) {
     // Foto a sangre con degradado; el bloque de texto se ancla abajo y no se mueve entre pasos.
-    layers.push({ input: await sharp(photoFile).resize(W, L.h, { fit: 'cover' }).png().toBuffer(), left: 0, top: 0 });
+    layers.push({ input: await photo(L.h), left: 0, top: 0 });
     const g = Buffer.from(
       `<svg xmlns="http://www.w3.org/2000/svg" width="${W}" height="${L.h}"><defs><linearGradient id="g" x1="0" y1="0" x2="0" y2="1"><stop offset="0.3" stop-color="#000" stop-opacity="0"/><stop offset="0.62" stop-color="#000" stop-opacity="0.72"/><stop offset="1" stop-color="#000" stop-opacity="0.94"/></linearGradient></defs><rect width="100%" height="100%" fill="url(#g)"/></svg>`,
     );
@@ -141,7 +148,7 @@ async function item(slide, n, total, step = Infinity) {
   }
   let y;
   if (photoFile) {
-    layers.push({ input: await sharp(photoFile).resize(W, L.photoH, { fit: 'cover' }).png().toBuffer(), left: 0, top: 0 });
+    layers.push({ input: await photo(L.photoH), left: 0, top: 0 });
     if (slide.credit) layers.push(...(await creditBand(slide.credit, L.photoH)));
     y = L.photoH + 56;
   }
@@ -189,6 +196,7 @@ export async function renderSlides(date, slides, outRoot = 'public/redes/p', { s
   const items = slides.filter((s) => s.kind === 'item').length;
   let k = 0;
   const out = [];
+  QUALITY = [];
   try {
     for (const [i, slide] of slides.entries()) {
       const n = slide.kind === 'item' ? ++k : 0;
@@ -197,10 +205,12 @@ export async function renderSlides(date, slides, outRoot = 'public/redes/p', { s
       const frames = animated ? [...Array(stepsOf(slide)).keys()].map((s) => [s, `${nn}-${s}.jpg`]) : [[Infinity, `${nn}.jpg`]];
       for (const [step, name] of frames) {
         const img = await draw(step);
-        await sharp(await img.png().toBuffer()).jpeg({ quality: 88, mozjpeg: true }).toFile(`${dir}/${name}`);
+        await sharp(await img.png().toBuffer()).jpeg({ quality: 92, mozjpeg: true }).toFile(`${dir}/${name}`);
         out.push(`/redes/p/${date}/${sub ? `${sub}/` : ''}${name}`);
       }
     }
+    // Sello de calidad: cada foto con su tamaño real y cuánto se estiró. Sin sello, publish.mjs no publica.
+    writeFileSync(`${dir}/calidad.json`, `${JSON.stringify({ fotos: dedupe(QUALITY), maxUpscale: MAX_UPSCALE }, null, 2)}\n`);
   } finally {
     MARK = true;
     T = THEMES.naranja;

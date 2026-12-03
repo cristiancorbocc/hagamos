@@ -54,7 +54,7 @@ describe('formatos de video (paseo, versus, adivina)', () => {
   });
 
   it('ffmpeg: el fondo se mueve y el texto va encima quieto; los movimientos conocidos tienen su zoom', () => {
-    expect(motionFilter('reveal', 120)).toContain("z='max(1,3.2-2.2*on/90)'");
+    expect(motionFilter('reveal', 120)).toContain("z='max(1,1.5-0.5*on/90)'");
     expect(motionFilter('loquesea', 30)).toContain("z='1'");
     const args: string[] = formatArgs(
       [
@@ -64,7 +64,7 @@ describe('formatos de video (paseo, versus, adivina)', () => {
       'out.mp4',
     );
     const graph = args[args.indexOf('-filter_complex') + 1];
-    expect(graph).toContain('[0:v]scale=2160:3840,zoompan=');
+    expect(graph).toContain('[0:v]scale=2160:3840:flags=lanczos,zoompan=');
     expect(graph).toContain('[m0][o0]overlay=0:0');
     expect(graph).toContain('xfade=transition=slideleft');
     expect(args.filter((a) => a === '-i')).toHaveLength(4); // a.jpg, a.png, b.jpg y el silencio

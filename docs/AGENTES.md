@@ -29,6 +29,7 @@ El social media manager es el jefe: decide el plan y aprueba. Llama a siete espe
 | `redes-diseno` (Diseño) | Estilo, placas, zonas seguras y legibilidad; mira la hoja y corrige |
 | `redes-edicion` (Edición y posproducción) | Ritmo, duración, movimiento y música de cada video |
 | `redes-instagram` (Instagram) | Reel, texto que invita a guardar y mandar, hashtags, historias y respuestas |
+| `redes-facebook` (Facebook) | Texto propio para un público de 35 a 65, link clicable, qué va y qué no; mira la calidad como se ve en un celular común |
 | `redes-tiktok` (TikTok) | Gancho del primer segundo, título, texto y horario |
 | `redes-youtube` (YouTube) | Título que se busca, descripción, qué va y qué no (lo que vence rápido no va) |
 

@@ -17,6 +17,7 @@ import { existsSync, mkdirSync, readdirSync, readFileSync, writeFileSync } from 
 import { queueStems, validatePost, validateReply } from './validate.mjs';
 import { musicFor } from './video.mjs';
 import { youtubeText } from './captions.mjs';
+import { qualityProblems } from './calidad.mjs';
 
 const SITE = 'https://www.chehagamos.com';
 /** Base de la API de Instagram según el tipo de token (EAA… = Facebook Graph; IGAA… = Instagram Graph). */
@@ -517,6 +518,14 @@ export async function main() {
     const problems = validatePost(post);
     if (problems.length) {
       failures.push(`${stem} no pasa el control: ${problems.join('; ')}`);
+      continue;
+    }
+    // Control de calidad: sin sello (fotos en alta, nada estirado, video medido) no sale a ninguna red.
+    const goes = { instagram: Boolean(post.instagram), tiktok: Boolean(post.tiktok), facebook: goesToFacebook(post), youtube: goesToYoutube(post) };
+    const due = Object.keys(goes).some((n) => goes[n] && isDue(post, published[n], now));
+    const bad = due ? qualityProblems(stem, post) : [];
+    if (bad.length) {
+      failures.push(`${stem} frenada por calidad: ${bad.join('; ')}`);
       continue;
     }
     const images = post.slides.map((_, i) => `${SITE}/redes/p/${stem}/${String(i + 1).padStart(2, '0')}.jpg`);

@@ -1,0 +1,17 @@
+{
+  "fotos": [
+    {
+      "photo": "/lugares/pasaje-lanin.webp",
+      "source": "3840×2560",
+      "upscale": 0.28,
+      "mode": "sangre"
+    },
+    {
+      "photo": "/lugares/jardin-japones.webp",
+      "source": "3705×2772",
+      "upscale": 0.29,
+      "mode": "sangre"
+    }
+  ],
+  "maxUpscale": 1.15
+}

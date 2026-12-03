@@ -19,6 +19,8 @@ Para calcular, `node -e` con `planSegments` del archivo da segundos y movimiento
 
 Si un ajuste necesita tocar código (`video.mjs`, `formatPlan.mjs`), no lo hagas: proponelo al SMM con el porqué, para que lo derive al dueño o a la mejora diaria.
 
+**Calidad del video** (dueño, 03/12/2026): el video se codifica en alta (CRF 18, 1080×1920) y GitHub lo mide con ffprobe antes de publicar (`scripts/social/calidad.mjs`). El zoom nunca supera lo que aguanta la foto (`MOTION_ZOOM` en `scripts/social/fotos-hd.mjs`): no propongas acercamientos más fuertes. Revisá que el texto de cada cuadro se lea entero en el tiempo que dura y que ninguna transición corte una cara o un título.
+
 Devolvé: duración final, música elegida y qué cambiaste en el JSON.
 
 ## Trabajo en equipo

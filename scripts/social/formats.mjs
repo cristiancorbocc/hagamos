@@ -7,6 +7,7 @@
 // las letras quedan nítidas. render.mjs llama a renderFormat; video.mjs arma el video con formatArgs y el manifest.
 import { mkdirSync, readdirSync, rmSync, writeFileSync } from 'node:fs';
 import sharp from 'sharp';
+import { MAX_UPSCALE, MOTION_ZOOM, photoCover } from './fotos-hd.mjs';
 import { planSegments } from './formatPlan.mjs';
 import { BRAND, INK, PAPER, SUN, renderSlides, rect, stepsOf, text } from './render.mjs';
 
@@ -91,15 +92,20 @@ export async function overlayPng(ov) {
     .toBuffer();
 }
 
-const photoFile = (p) => `public${p}`;
+/** Los fondos de foto se guardan a 1,5× (1620×2880): el zoom del video acerca sin estirar píxeles. */
+const HQ = 1.5;
+const photoBox = (p, w, h, zoom, quality) => photoCover(p, w, h, { zoom, hq: HQ, quality, frameTop: h === VH ? SAFE_TOP : undefined });
 
-async function backgroundJpg(bg, frames) {
-  if (bg.photo) return sharp(photoFile(bg.photo)).resize(VW, VH, { fit: 'cover' }).jpeg({ quality: 90 }).toBuffer();
+async function backgroundJpg(bg, frames, zoom, quality) {
+  if (bg.photo) return sharp(await photoBox(bg.photo, VW, VH, zoom, quality)).jpeg({ quality: 90, mozjpeg: true }).toBuffer();
   if (bg.split) {
-    const [a, b] = await Promise.all(bg.split.map((p) => sharp(photoFile(p)).resize(VW, VH / 2, { fit: 'cover' }).toBuffer()));
-    return rect(VW, VH, INK).composite([{ input: a, left: 0, top: 0 }, { input: b, left: 0, top: VH / 2 }]).jpeg({ quality: 90 }).toBuffer();
+    const [a, b] = await Promise.all(bg.split.map((p) => photoBox(p, VW, VH / 2, zoom, quality)));
+    return rect(VW * HQ, VH * HQ, INK)
+      .composite([{ input: a, left: 0, top: 0 }, { input: b, left: 0, top: (VH * HQ) / 2 }])
+      .jpeg({ quality: 90, mozjpeg: true })
+      .toBuffer();
   }
-  return sharp(frames[bg.frame]).jpeg({ quality: 90 }).toBuffer();
+  return sharp(frames[bg.frame]).jpeg({ quality: 92 }).toBuffer();
 }
 
 /**
@@ -125,9 +131,10 @@ export async function renderFormat(stem, post, root = 'public/redes/p') {
     });
   }
   const segments = [];
+  const quality = [];
   for (const [i, s] of plan.entries()) {
     const nn = String(i + 1).padStart(2, '0');
-    writeFileSync(`${dir}/${nn}-fondo.jpg`, await backgroundJpg(s.bg, frames));
+    writeFileSync(`${dir}/${nn}-fondo.jpg`, await backgroundJpg(s.bg, frames, MOTION_ZOOM[s.motion] ?? 1, quality));
     const seg = { bg: `${dir}/${nn}-fondo.jpg`, seconds: s.seconds, motion: s.motion, slide: s.slide ?? i };
     if (s.overlay) {
       writeFileSync(`${dir}/${nn}-texto.png`, await overlayPng(s.overlay));
@@ -135,7 +142,8 @@ export async function renderFormat(stem, post, root = 'public/redes/p') {
     }
     segments.push(seg);
   }
-  writeFileSync(`${dir}/manifest.json`, `${JSON.stringify({ formato: post.formato, segments }, null, 2)}\n`);
+  // Sello de calidad: cada foto con su tamaño real y cuánto se estiró. Sin sello, publish.mjs no publica el video.
+  writeFileSync(`${dir}/manifest.json`, `${JSON.stringify({ formato: post.formato, segments, calidad: { fotos: quality, maxUpscale: MAX_UPSCALE } }, null, 2)}\n`);
   return segments.map((s) => s.bg);
 }
 
