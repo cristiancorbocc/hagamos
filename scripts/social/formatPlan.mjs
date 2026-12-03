@@ -8,6 +8,10 @@ const words = (...t) => t.filter(Boolean).join(' ').split(/\s+/).filter(Boolean)
 const secs = (n) => Math.round(n * 10) / 10;
 
 /** Errores del formato (los suma validatePost). */
+/** Clip filmado de una placa (banco de videos): el video reemplaza a la foto de fondo; la foto queda para placas e historias. */
+const clipOf = (s, offset) => (s.video?.url ? { clip: { url: s.video.url, start: secs((s.video.start ?? 0) + offset) } } : {});
+const CLIP_URL = /^https:\/\/cdn\.pixabay\.com\/video\/[\w./-]+\.mp4$/;
+
 export function formatoErrors(post) {
   const f = post.formato ?? 'placas';
   if (!FORMATOS.includes(f)) return [`formato debe ser ${FORMATOS.join(', ')}`];
@@ -18,6 +22,8 @@ export function formatoErrors(post) {
   const photos = its.map((s) => s.photo).filter(Boolean);
   if (photos.length !== its.length) e.push(`formato ${f}: cada plan necesita su foto`);
   if (new Set(photos).size !== photos.length) e.push(`formato ${f}: no repitas una foto en la misma publicación`);
+  for (const s of its) if (s.video && (!CLIP_URL.test(s.video.url ?? '') || !/Pixabay/.test(s.video.credit ?? ''))) e.push(`formato ${f}: el video de “${s.title}” tiene que ser de Pixabay (cdn.pixabay.com), con crédito`);
+  if (its.some((s) => s.video) && f !== 'paseo') e.push('los videos filmados van en el formato paseo');
   if (f === 'paseo') {
     if (its.length < 3 || its.length > 7) e.push('formato paseo: entre 3 y 7 fotos');
     for (const s of its) if ((s.title ?? '').length > 42) e.push(`formato paseo: “${s.title}” es largo para leerlo sobre la foto (máximo 42)`);
@@ -46,12 +52,14 @@ export function planSegments(post) {
   if (f === 'paseo') {
     const c = slides[cover];
     // La portada va sobre la primera foto y el zoom sigue sin corte al primer plan (misma foto, fundido corto).
-    if (c) out.push({ bg: { photo: its[0].photo }, overlay: { type: 'title', title: c.title, subtitle: c.subtitle }, seconds: secs(Math.max(2.4, 1.2 + words(c.title, c.subtitle) / 3.5)), motion: 'in-a', slide: 'p0' });
+    const coverSecs = c ? secs(Math.max(2.4, 1.2 + words(c.title, c.subtitle) / 3.5)) : 0;
+    if (c) out.push({ bg: { photo: its[0].photo }, ...clipOf(its[0], 0), overlay: { type: 'title', title: c.title, subtitle: c.subtitle }, seconds: coverSecs, motion: 'in-a', slide: 'p0' });
     const moves = ['out', 'pan', 'in'];
     its.forEach((s, i) =>
       out.push({
         bg: { photo: s.photo },
-        overlay: { type: 'caption', title: s.title, lines: s.lines ?? [], credit: s.credit },
+        ...clipOf(s, i === 0 ? coverSecs : 0),
+        overlay: { type: 'caption', title: s.title, lines: s.lines ?? [], credit: s.video?.credit ?? s.credit },
         seconds: secs(Math.min(4.2, Math.max(2.6, 1.4 + words(s.title, ...(s.lines ?? [])) / 3.5))),
         motion: i === 0 && c ? 'in-b' : moves[i % moves.length],
         ...(i === 0 && c ? { slide: 'p0' } : {}),

@@ -555,6 +555,13 @@
     "(Teatro Colón) Salón Dorado (3).JPG",
     "Teatro Colon (ca 1908, AGN).jpg"
    ]
+  },
+  "puente-de-la-mujer": {
+   "queries": [
+    "Puente de la Mujer Puerto Madero"
+   ],
+   "count": 1,
+   "illustrative": true
   }
  }
 }

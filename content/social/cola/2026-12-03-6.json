@@ -1,0 +1,84 @@
+{
+  "date": "2026-12-03",
+  "publishAt": "19:30",
+  "horarioDelDueno": true,
+  "pillar": "Plan para hoy",
+  "formato": "paseo",
+  "estilo": "foto",
+  "music": "bossa-antigua",
+  "link": "https://www.chehagamos.com/recorridos/puerto-madero-y-costanera-sur",
+  "sources": [
+    "src/places/places.ts#puerto-madero",
+    "src/places/places.ts#reserva-costanera-sur",
+    "src/places/recorridos.ts#puerto-madero-y-costanera-sur"
+  ],
+  "experimento": {
+    "hipotesis": "Un video filmado de verdad (drone sobre el Puente de la Mujer al atardecer) retiene más y lleva más visitas que las fotos animadas.",
+    "cambio": "Primer video con imágenes filmadas del banco de videos (Pixabay), publicado a la hora del atardecer"
+  },
+  "slides": [
+    {
+      "kind": "cover",
+      "title": "Plan para hoy: ver caer el sol sobre el agua",
+      "subtitle": "Puerto Madero, a pie y gratis.",
+      "photo": "/fotos/pool/puente-de-la-mujer-01.webp",
+      "credit": "Foto: Ermell / Wikimedia Commons (CC BY-SA 4.0)"
+    },
+    {
+      "kind": "item",
+      "title": "El Puente de la Mujer",
+      "lines": ["Cruzalo a pie cuando baja el sol.", "Puerto Madero"],
+      "photo": "/fotos/pool/puente-de-la-mujer-01.webp",
+      "credit": "Foto: Ermell / Wikimedia Commons (CC BY-SA 4.0)",
+      "video": {
+        "url": "https://cdn.pixabay.com/video/2018/11/12/19309-300877493_large.mp4",
+        "credit": "Video: Caravel-Productions / Pixabay",
+        "start": 0
+      }
+    },
+    {
+      "kind": "item",
+      "title": "Los diques",
+      "lines": ["Docks de ladrillo junto al agua.", "Para caminar sin apuro."],
+      "photo": "/lugares/puerto-madero.webp",
+      "credit": "Foto: Carlos Adampol Galindo / Wikimedia Commons (CC BY-SA 2.0)",
+      "video": {
+        "url": "https://cdn.pixabay.com/video/2018/11/12/19309-300877493_large.mp4",
+        "credit": "Video: Caravel-Productions / Pixabay",
+        "start": 10.5
+      }
+    },
+    {
+      "kind": "item",
+      "title": "La Reserva Ecológica",
+      "lines": ["Para el finde: lagunas, aves y río.", "Mirá los horarios antes de ir."],
+      "photo": "/lugares/reserva-costanera-sur.webp",
+      "credit": "Foto: Rcidte / Wikimedia Commons (dominio público)"
+    },
+    {
+      "kind": "closing",
+      "title": "La tarde entera, paso a paso",
+      "subtitle": "El recorrido a pie, en chehagamos.com"
+    }
+  ],
+  "instagram": {
+    "format": "reel",
+    "caption": "Plan para hoy, gratis y a pie: ver caer el sol sobre los diques de Puerto Madero 🌇\n\nCruzá el Puente de la Mujer, caminá los docks junto al agua y, para el finde, sumá la Reserva Ecológica Costanera Sur.\n\nEl recorrido completo, con el camino en el mapa, en chehagamos.com (link en la bio).\n\n¿Con quién vas? 👇\n\n#BuenosAires #PuertoMadero #atardecer #quehacerenbuenosaires",
+    "alt": [
+      "Vista del Puente de la Mujer y los edificios de Puerto Madero, con el título: plan para hoy, ver caer el sol sobre el agua.",
+      "Toma desde el aire del Puente de la Mujer al atardecer, con gente cruzando: cruzalo a pie cuando baja el sol.",
+      "Los diques de Puerto Madero al atardecer, con los docks de ladrillo junto al agua.",
+      "Lagunas de la Reserva Ecológica Costanera Sur: para el finde, lagunas, aves y río.",
+      "Placa de cierre: la tarde entera, paso a paso, en chehagamos.com."
+    ]
+  },
+  "tiktok": {
+    "format": "video",
+    "title": "Plan para hoy en Buenos Aires: el atardecer en Puerto Madero",
+    "caption": "Gratis y a pie: el Puente de la Mujer y los diques cuando baja el sol. ¿Con quién vas? 👇 El recorrido completo en chehagamos.com #BuenosAires #PuertoMadero #atardecer"
+  },
+  "youtube": {
+    "title": "Atardecer en Puerto Madero: plan gratis para hoy en Buenos Aires",
+    "description": "Gratis y a pie: el Puente de la Mujer y los diques de Puerto Madero cuando baja el sol. Para el finde, sumá la Reserva Ecológica Costanera Sur."
+  }
+}

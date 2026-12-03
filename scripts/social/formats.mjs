@@ -135,7 +135,7 @@ export async function renderFormat(stem, post, root = 'public/redes/p') {
   for (const [i, s] of plan.entries()) {
     const nn = String(i + 1).padStart(2, '0');
     writeFileSync(`${dir}/${nn}-fondo.jpg`, await backgroundJpg(s.bg, frames, MOTION_ZOOM[s.motion] ?? 1, quality));
-    const seg = { bg: `${dir}/${nn}-fondo.jpg`, seconds: s.seconds, motion: s.motion, slide: s.slide ?? i };
+    const seg = { bg: `${dir}/${nn}-fondo.jpg`, seconds: s.seconds, motion: s.motion, slide: s.slide ?? i, ...(s.clip ? { clip: s.clip } : {}) };
     if (s.overlay) {
       writeFileSync(`${dir}/${nn}-texto.png`, await overlayPng(s.overlay));
       seg.overlay = `${dir}/${nn}-texto.png`;

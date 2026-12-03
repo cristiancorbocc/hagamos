@@ -1,0 +1,23 @@
+{
+  "fotos": [
+    {
+      "photo": "/fotos/pool/puente-de-la-mujer-01.webp",
+      "source": "3840×2880",
+      "upscale": 0.67,
+      "mode": "sangre"
+    },
+    {
+      "photo": "/lugares/puerto-madero.webp",
+      "source": "1555×1037",
+      "upscale": 0.69,
+      "mode": "enmarcada"
+    },
+    {
+      "photo": "/lugares/reserva-costanera-sur.webp",
+      "source": "1600×1200",
+      "upscale": 0.68,
+      "mode": "enmarcada"
+    }
+  ],
+  "maxUpscale": 1.15
+}

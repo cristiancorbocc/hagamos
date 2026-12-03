@@ -160,14 +160,21 @@ export function motionFilter(motion, frames) {
 export function formatArgs(segments, out, { transitions = TRANSITIONS.naranja, music = null } = {}) {
   const inputs = [];
   const parts = [];
+  let n = 0;
+  const add = (...args) => (inputs.push(...args), n++);
   segments.forEach((s, i) => {
     const frames = Math.round((s.seconds + FADE) * FPS);
-    const bgIn = inputs.length / 2;
-    inputs.push('-i', s.bg);
-    let chain = `[${bgIn}:v]scale=${2 * 1080}:${2 * 1920}:flags=lanczos,${motionFilter(s.motion, frames)},setsar=1`;
+    let chain;
+    if (s.clipFile) {
+      // Clip filmado: recortado a vertical, a 30 cuadros y, si es corto, estirando el último cuadro.
+      const bgIn = add('-ss', String(s.clip?.start ?? 0), '-i', s.clipFile);
+      chain = `[${bgIn}:v]scale=1080:1920:force_original_aspect_ratio=increase:flags=lanczos,crop=1080:1920,fps=${FPS},tpad=stop_mode=clone:stop_duration=${(s.seconds + FADE).toFixed(2)},trim=end_frame=${frames},setpts=PTS-STARTPTS,setsar=1`;
+    } else {
+      const bgIn = add('-i', s.bg);
+      chain = `[${bgIn}:v]scale=${2 * 1080}:${2 * 1920}:flags=lanczos,${motionFilter(s.motion, frames)},setsar=1`;
+    }
     if (s.overlay) {
-      const ovIn = inputs.length / 2;
-      inputs.push('-i', s.overlay);
+      const ovIn = add('-i', s.overlay);
       parts.push(`${chain}[m${i}]`, `[${ovIn}:v]format=rgba,loop=${frames - 1}:1:0,setpts=N/${FPS}/TB[o${i}]`, `[m${i}][o${i}]overlay=0:0:shortest=1,format=yuv420p[c${i}]`);
     } else parts.push(`${chain},format=yuv420p[c${i}]`);
   });
@@ -184,7 +191,7 @@ export function formatArgs(segments, out, { transitions = TRANSITIONS.naranja, m
     last = `x${i}`;
   }
   const total = (t + segments.at(-1).seconds).toFixed(2);
-  const a = audio(inputs.length / 2, total, music);
+  const a = audio(n, total, music);
   return ['-y', ...inputs, ...a.input, '-filter_complex', parts.join(';') + chain + a.filter, '-map', `[${last}]`, '-map', a.map, ...encode(out)];
 }
 
@@ -218,6 +225,14 @@ export function segmentsFrom(files, slides) {
   return out;
 }
 
+/** Baja un clip del banco de videos (la URL del CDN es pública: no lleva claves) y devuelve la ruta local. */
+export function downloadClip(url, dir = '.cache/clips') {
+  mkdirSync(dir, { recursive: true });
+  const file = `${dir}/${url.split('/').slice(-2).join('-').replace(/[^\w.-]/g, '')}`;
+  if (!existsSync(file)) execFileSync('curl', ['-sSfL', '--max-time', '120', '-o', file, url], { stdio: ['ignore', 'ignore', 'inherit'] });
+  return file;
+}
+
 export function makeVideo(date, root = 'public') {
   const base = `${root}/redes/p/${date}`;
   mkdirSync(`${root}/redes/v`, { recursive: true });
@@ -234,6 +249,8 @@ export function makeVideo(date, root = 'public') {
   if (existsSync(manifest)) {
     // Formatos nuevos (paseo, versus, adivina): fondos que se mueven + texto quieto encima (scripts/social/formats.mjs).
     const { segments } = JSON.parse(readFileSync(manifest, 'utf8'));
+    // Clips filmados (banco de videos): se bajan una vez a .cache/clips/ (no van al repo).
+    for (const s of segments) if (s.clip?.url) s.clipFile = downloadClip(s.clip.url);
     args = formatArgs(segments, out, { transitions: TRANSITIONS[post?.estilo] ?? TRANSITIONS.naranja, music: track });
   } else if (existsSync(animDir)) {
     const files = readdirSync(animDir).filter((f) => /^\d\d-\d\.jpg$/.test(f)).sort().map((f) => `${animDir}/${f}`);
