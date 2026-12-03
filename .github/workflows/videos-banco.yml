@@ -1,0 +1,26 @@
+# Prueba del banco de videos (Pixabay): confirma que el secreto PIXABAY_API_KEY funciona y muestra qué hay para una
+# búsqueda. No publica ni guarda nada. Se corre a mano: Actions → Banco de videos → Run workflow.
+name: Banco de videos
+
+on:
+  workflow_dispatch:
+    inputs:
+      busqueda:
+        description: 'Qué buscar'
+        default: 'buenos aires'
+
+permissions:
+  contents: read
+
+jobs:
+  prueba:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - run: node scripts/social/videos-banco.mjs --prueba "$BUSQUEDA"
+        env:
+          PIXABAY_API_KEY: ${{ secrets.PIXABAY_API_KEY }}
+          BUSQUEDA: ${{ inputs.busqueda }}
