@@ -1,10 +1,55 @@
 {
-  "fetchedAt": "2026-12-03T14:07:26.227Z",
+  "fetchedAt": "2026-12-03T15:14:19.496Z",
   "account": {
     "viewCount": "0",
     "subscriberCount": "0",
     "hiddenSubscriberCount": false,
-    "videoCount": "0"
+    "videoCount": "4"
   },
-  "videos": []
+  "videos": [
+    {
+      "id": "kRUSlBhALAw",
+      "title": "Decime cuánto calor hace y te digo qué hacer en Buenos Aires #Shorts",
+      "publishedAt": "2026-12-03T14:07:45Z",
+      "privacy": "public",
+      "viewCount": "0",
+      "likeCount": "0",
+      "dislikeCount": "0",
+      "favoriteCount": "0",
+      "commentCount": "0"
+    },
+    {
+      "id": "aLEh1yHYPA8",
+      "title": "¿Adiviná dónde es? #Shorts",
+      "publishedAt": "2026-12-03T14:07:42Z",
+      "privacy": "public",
+      "viewCount": "15",
+      "likeCount": "0",
+      "dislikeCount": "0",
+      "favoriteCount": "0",
+      "commentCount": "0"
+    },
+    {
+      "id": "jBdD-fLp3ZY",
+      "title": "Un domingo en San Telmo #Shorts",
+      "publishedAt": "2026-12-03T14:07:42Z",
+      "privacy": "public",
+      "viewCount": "23",
+      "likeCount": "0",
+      "dislikeCount": "0",
+      "favoriteCount": "0",
+      "commentCount": "0"
+    },
+    {
+      "id": "wGDlK1tZzvQ",
+      "title": "¿Tigre o Jardín Japonés? #Shorts",
+      "publishedAt": "2026-12-03T14:07:33Z",
+      "privacy": "public",
+      "viewCount": "30",
+      "likeCount": "0",
+      "dislikeCount": "0",
+      "favoriteCount": "0",
+      "commentCount": "0"
+    }
+  ]
 }
