@@ -7,7 +7,10 @@ import { AgendaPage } from '../pages/AgendaPage';
 import { PlacesPage } from '../pages/PlacesPage';
 import { RouterProvider, matchRoute } from '../router';
 import { seoPages } from '../seo/meta';
+import { PLACES_COUNT } from './count';
 import { PLACES, PLACE_ZONES, placeMapUrl, placesIn } from './places';
+
+it('el contador de la portada sabe cuántos lugares hay', () => expect(PLACES_COUNT).toBe(PLACES.length));
 
 const ev = (id: string, barrio: string, venue = 'Sala'): AgendaEvent => ({
   id,

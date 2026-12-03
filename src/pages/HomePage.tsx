@@ -7,7 +7,8 @@ import { PHOTO_CREDITS_HREF, eventPhoto, poolSrc } from '../photos/eventPhoto';
 import { PageHeading } from '../components/PageHeading';
 import { AUDIENCE_HINT, AUDIENCE_LABEL } from '../domain/labels';
 import { SURPRISE_PREFERENCES } from '../domain/recommender';
-import { AGENDA_EVENTS, agendaPath, displayTitle, formatDates, highlights } from '../events/agenda';
+import { AGENDA_EVENTS, agendaPath, displayTitle, filterEvents, formatDates, highlights } from '../events/agenda';
+import { PLACES_COUNT } from '../places/count';
 import { addDays, todayInBuenosAires } from '../events/importer';
 import { MONTHS, monthPath } from '../events/month';
 import type { Audience } from '../domain/types';
@@ -33,6 +34,15 @@ export function HomePage() {
   const savedCount = Object.keys(guest.items).length;
   const today = todayInBuenosAires(new Date());
   const cityPicks = highlights(AGENDA_EVENTS, today);
+  // Contador (dueño, 03/12/2026: "mostrar números siempre es indicio de confianza"): todo real, contado de lo publicado.
+  const nToday = filterEvents(AGENDA_EVENTS, 'today', today).length;
+  const nWeek = filterEvents(AGENDA_EVENTS, 'week', today).length;
+  const nAll = filterEvents(AGENDA_EVENTS, 'all', today).length + PLACES_COUNT;
+  const stats = [
+    { n: nToday, label: nToday === 1 ? 'plan hoy' : 'planes hoy', to: '/agenda?cuando=hoy', ev: 'hoy' },
+    { n: nWeek, label: 'esta semana', to: '/agenda?cuando=semana', ev: 'semana' },
+    { n: nAll, label: 'en la guía', to: '/mapa', ev: 'total' },
+  ];
 
   // Un toque: con quién salen → ideas al instante (defaults neutros, sin gasto obligatorio).
   const go = (audience: Audience) => {
@@ -49,6 +59,15 @@ export function HomePage() {
             <p className="eyebrow">Planes en Buenos Aires</p>
             <PageHeading title="Che, ¿qué hacemos hoy?" className="display" />
             <p className="lead">Decime con quién salís y te tiro tres planes al toque. Sin registrarte, sin vueltas.</p>
+            <ul className="hero-stats" aria-label="Planes en la guía">
+              {stats.map((s) => (
+                <li key={s.ev}>
+                  <Link to={s.to} className="hero-stat" data-ev="explore" data-ev-id={`contador-${s.ev}`} data-ev-label="portada">
+                    <strong>{s.n.toLocaleString('es-AR')}</strong> {s.label}
+                  </Link>
+                </li>
+              ))}
+            </ul>
           </div>
           {/* Imagen de marca: un chat de grupo (scripts/hero-image.mjs). En el celular, una franja más baja. */}
           <picture className="hero-art">
@@ -85,15 +104,27 @@ export function HomePage() {
           </div>
         </div>
 
-        <p className="hero-more">
-          <Link to="/arma-tu-salida" className="btn btn--secondary">
-            Armá tu salida completa
-          </Link>{' '}
-          <Link to="/ideas" onClick={() => setPhase('selector')}>
-            Quiero elegir tiempo y presupuesto
-          </Link>{' '}
-          · <Link to="/que-plan-va-con-vos">¿Qué plan va con vos? Hacé el test</Link>
-        </p>
+        {/* Otras formas de arrancar: tarjetas a la vista, no links escondidos (dueño, 03/12/2026). */}
+        <ul className="hero-actions" aria-label="Otras formas de armar el plan">
+          <li>
+            <Link to="/arma-tu-salida" className="hero-action">
+              <span className="hero-action__title">Armá tu salida completa</span>
+              <span className="hero-action__hint">Cuándo, con quién y dónde: la salida entera en una zona</span>
+            </Link>
+          </li>
+          <li>
+            <Link to="/ideas" className="hero-action" onClick={() => setPhase('selector')}>
+              <span className="hero-action__title">Elegí tiempo y presupuesto</span>
+              <span className="hero-action__hint">Cuántas horas tenés y cuánto querés gastar</span>
+            </Link>
+          </li>
+          <li>
+            <Link to="/que-plan-va-con-vos" className="hero-action">
+              <span className="hero-action__title">¿Qué plan va con vos?</span>
+              <span className="hero-action__hint">Hacé el test: cuatro preguntas y un plan a tu medida</span>
+            </Link>
+          </li>
+        </ul>
         {savedCount > 0 && (
           <p className="hero-saved">
             <Link to="/guardadas">

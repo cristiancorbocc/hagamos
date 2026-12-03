@@ -3637,3 +3637,92 @@ h3,
 .map-cta {
   margin: var(--s3) 0;
 }
+
+/* ---------- Portada: contador de planes y otras formas de arrancar ---------- */
+.hero-stats {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--s2);
+  margin: var(--s4) 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+.hero-stat {
+  display: inline-flex;
+  align-items: baseline;
+  gap: 6px;
+  min-height: 44px;
+  padding: 8px 14px;
+  border-radius: 999px;
+  border: 1px solid var(--border);
+  background: #fff;
+  color: var(--ink);
+  font-size: 0.9375rem;
+  text-decoration: none;
+}
+
+.hero-stat strong {
+  font-family: var(--font-display);
+  font-size: 1.25rem;
+  font-weight: 800;
+  color: var(--accent);
+}
+
+.hero-stat:hover {
+  border-color: var(--brand);
+}
+
+.hero-actions {
+  display: grid;
+  gap: var(--s3);
+  margin: var(--s4) 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+.hero-action {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  position: relative;
+  min-height: 64px;
+  padding: var(--s3) 52px var(--s3) var(--s4);
+  border-radius: var(--r-card);
+  border: 2px solid var(--brand);
+  background: var(--brand-tint);
+  color: var(--ink);
+  text-decoration: none;
+}
+
+.hero-action::after {
+  content: "→";
+  position: absolute;
+  right: var(--s4);
+  top: 50%;
+  transform: translateY(-50%);
+  font-weight: 700;
+  font-size: 1.25rem;
+  color: var(--accent);
+}
+
+.hero-action:hover {
+  background: #fff;
+}
+
+.hero-action__title {
+  font-family: var(--font-display);
+  font-size: 1.0625rem;
+  font-weight: 800;
+}
+
+.hero-action__hint {
+  font-size: 0.875rem;
+  color: var(--ink-muted);
+}
+
+@media (min-width: 768px) {
+  .hero-actions {
+    grid-template-columns: repeat(3, 1fr);
+  }
+}
