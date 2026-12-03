@@ -1,8 +1,8 @@
 {
-  "fetchedAt": "2026-12-03T15:14:19.496Z",
+  "fetchedAt": "2026-12-03T15:54:16.211Z",
   "account": {
     "viewCount": "0",
-    "subscriberCount": "0",
+    "subscriberCount": "2",
     "hiddenSubscriberCount": false,
     "videoCount": "4"
   },
@@ -23,18 +23,18 @@
       "title": "¿Adiviná dónde es? #Shorts",
       "publishedAt": "2026-12-03T14:07:42Z",
       "privacy": "public",
-      "viewCount": "15",
-      "likeCount": "0",
+      "viewCount": "104",
+      "likeCount": "2",
       "dislikeCount": "0",
       "favoriteCount": "0",
-      "commentCount": "0"
+      "commentCount": "1"
     },
     {
       "id": "jBdD-fLp3ZY",
       "title": "Un domingo en San Telmo #Shorts",
       "publishedAt": "2026-12-03T14:07:42Z",
       "privacy": "public",
-      "viewCount": "23",
+      "viewCount": "110",
       "likeCount": "0",
       "dislikeCount": "0",
       "favoriteCount": "0",
@@ -45,7 +45,7 @@
       "title": "¿Tigre o Jardín Japonés? #Shorts",
       "publishedAt": "2026-12-03T14:07:33Z",
       "privacy": "public",
-      "viewCount": "30",
+      "viewCount": "32",
       "likeCount": "0",
       "dislikeCount": "0",
       "favoriteCount": "0",
