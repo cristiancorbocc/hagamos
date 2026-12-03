@@ -9,7 +9,7 @@ const secs = (n) => Math.round(n * 10) / 10;
 
 /** Errores del formato (los suma validatePost). */
 /** Clip filmado de una placa (banco de videos): el video reemplaza a la foto de fondo; la foto queda para placas e historias. */
-const clipOf = (s, offset) => (s.video?.url ? { clip: { url: s.video.url, start: secs((s.video.start ?? 0) + offset) } } : {});
+const clipOf = (s, offset) => (s.video?.url ? { clip: { url: s.video.url, start: secs((s.video.start ?? 0) + offset), height: s.video.height } } : {});
 const CLIP_URL = /^https:\/\/cdn\.pixabay\.com\/video\/[\w./-]+\.mp4$/;
 
 export function formatoErrors(post) {

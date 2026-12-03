@@ -8,7 +8,8 @@
       "slide": "p0",
       "clip": {
         "url": "https://cdn.pixabay.com/video/2018/11/12/19309-300877493_large.mp4",
-        "start": 0
+        "start": 0,
+        "height": 1080
       },
       "overlay": "public/redes/p/2026-12-03-6/formato/01-texto.png"
     },
@@ -19,7 +20,8 @@
       "slide": "p0",
       "clip": {
         "url": "https://cdn.pixabay.com/video/2018/11/12/19309-300877493_large.mp4",
-        "start": 5.8
+        "start": 5.8,
+        "height": 1080
       },
       "overlay": "public/redes/p/2026-12-03-6/formato/02-texto.png"
     },
@@ -30,7 +32,8 @@
       "slide": 2,
       "clip": {
         "url": "https://cdn.pixabay.com/video/2018/11/12/19309-300877493_large.mp4",
-        "start": 10.5
+        "start": 10.5,
+        "height": 1080
       },
       "overlay": "public/redes/p/2026-12-03-6/formato/03-texto.png"
     },

@@ -168,7 +168,18 @@ export function formatArgs(segments, out, { transitions = TRANSITIONS.naranja, m
     if (s.clipFile) {
       // Clip filmado: recortado a vertical, a 30 cuadros y, si es corto, estirando el último cuadro.
       const bgIn = add('-ss', String(s.clip?.start ?? 0), '-i', s.clipFile);
-      chain = `[${bgIn}:v]scale=1080:1920:force_original_aspect_ratio=increase:flags=lanczos,crop=1080:1920,fps=${FPS},tpad=stop_mode=clone:stop_duration=${(s.seconds + FADE).toFixed(2)},trim=end_frame=${frames},setpts=PTS-STARTPTS,setsar=1`;
+      const base = `[${bgIn}:v]fps=${FPS},tpad=stop_mode=clone:stop_duration=${(s.seconds + FADE).toFixed(2)},trim=end_frame=${frames},setpts=PTS-STARTPTS`;
+      if (clipFramed(s.clip)) {
+        // Clip que no alcanza para llenar el vertical sin estirarse (más de 1,15×): va enmarcado y nítido, a lo ancho,
+        // sobre una copia desenfocada y oscurecida que llena la pantalla (mismo criterio que las fotos chicas).
+        const y = 300;
+        parts.push(
+          `${base},split[f${i}][g${i}]`,
+          `[g${i}]scale=1080:1920:force_original_aspect_ratio=increase,crop=1080:1920,boxblur=24:2,eq=brightness=-0.18[b${i}]`,
+          `[f${i}]scale=1080:-2:flags=lanczos[s${i}]`,
+        );
+        chain = `[b${i}][s${i}]overlay=0:${y},setsar=1`;
+      } else chain = `${base},scale=1080:1920:force_original_aspect_ratio=increase:flags=lanczos,crop=1080:1920,setsar=1`;
     } else {
       const bgIn = add('-i', s.bg);
       chain = `[${bgIn}:v]scale=${2 * 1080}:${2 * 1920}:flags=lanczos,${motionFilter(s.motion, frames)},setsar=1`;
@@ -224,6 +235,9 @@ export function segmentsFrom(files, slides) {
   }
   return out;
 }
+
+/** ¿El clip va enmarcado? Si para llenar 1920 de alto hay que estirarlo más de 1,15× (o no se sabe su tamaño), sí. */
+export const clipFramed = (clip) => !(clip?.height && 1920 / clip.height <= 1.15);
 
 /** Baja un clip del banco de videos (la URL del CDN es pública: no lleva claves) y devuelve la ruta local. */
 export function downloadClip(url, dir = '.cache/clips') {

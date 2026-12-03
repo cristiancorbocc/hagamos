@@ -33,6 +33,7 @@
       "video": {
         "url": "https://cdn.pixabay.com/video/2018/11/12/19309-300877493_large.mp4",
         "credit": "Video: Caravel-Productions / Pixabay",
+        "height": 1080,
         "start": 0
       }
     },
@@ -45,6 +46,7 @@
       "video": {
         "url": "https://cdn.pixabay.com/video/2018/11/12/19309-300877493_large.mp4",
         "credit": "Video: Caravel-Productions / Pixabay",
+        "height": 1080,
         "start": 10.5
       }
     },
