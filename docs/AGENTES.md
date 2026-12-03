@@ -32,7 +32,7 @@ El social media manager es el jefe: decide el plan y aprueba. Llama a siete espe
 | `redes-tiktok` (TikTok) | Gancho del primer segundo, título, texto y horario |
 | `redes-youtube` (YouTube) | Título que se busca, descripción, qué va y qué no (lo que vence rápido no va) |
 
-Las instrucciones de cada uno están en `.claude/agents/redes-*.md`. Las reglas de marca y contenido son una sola, las de `social-media-manager.md`.
+Trabajan como equipo: reunión diaria con pizarrón compartido (`content/social/equipo/pizarron.md`), revisión cruzada y retro los lunes, todo con datos de las redes y del sitio. Ver `docs/EQUIPO_REDES.md`. Las instrucciones de cada uno están en `.claude/agents/redes-*.md`. Las reglas de marca y contenido son una sola, las de `social-media-manager.md`.
 
 ## 👤 Lo que necesita el dueño (una sola vez)
 

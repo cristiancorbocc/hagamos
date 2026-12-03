@@ -26,3 +26,6 @@ Revisá las respuestas que el SMM deja en `content/social/respuestas.json`:
 Leé `content/social/datos/instagram.json` y el informe del analista. Si los reels de cierto tema o formato se guardan más, proponelo para los turnos de Instagram.
 
 Reglas generales: `.claude/agents/social-media-manager.md`. Nunca etiquetes marcas ni cuentas como socias, ni uses audios en tendencia (no se pueden poner por API).
+
+## Trabajo en equipo
+Trabajás dentro de la reunión diaria (`docs/EQUIPO_REDES.md`). Antes de empezar, leé `content/social/equipo/pizarron.md` (el informe de datos, las propuestas de los demás y el acta del día). Escribí ahí con tu firma (`**redes-instagram:**`): tu propuesta o tu revisión, **siempre con el número que la respalda** (o "exploración" si no hay datos), y respondé a lo que otro especialista te pida o contradiga. Si revisás el trabajo de otro, dejá un OK o un cambio pedido, concreto.

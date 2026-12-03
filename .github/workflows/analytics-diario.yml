@@ -1,4 +1,4 @@
-# Reporte diario de Google Analytics: todos los días a las 7:30 de Buenos Aires (10:30 UTC) baja los números
+# Reporte diario de Google Analytics: todos los días a las 4:30 de Buenos Aires (07:30 UTC; GitHub suele demorarlo hasta 2 h, igual llega antes del equipo de redes de las 7:00) baja los números
 # agregados de GA4 a content/analytics/latest.json para que la rutina diaria de Claude decida mejoras con datos.
 # Secretos: GA_PROPERTY_ID y GA_SA_KEY (ver docs/ANALYTICS_CONECTOR.md). Sin secretos no hace nada.
 # Para apagarlo: GitHub → Actions → "Analytics diario" → "Disable workflow".
@@ -6,7 +6,7 @@ name: Analytics diario
 
 on:
   schedule:
-    - cron: '30 10 * * *'
+    - cron: '30 7 * * *'
   workflow_dispatch:
 
 permissions:

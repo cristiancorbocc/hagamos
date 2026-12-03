@@ -106,6 +106,56 @@ const [totals7, totals28, daily, pages, landings, events, devices, channels, noR
   }),
 ]);
 
+// Redes → sitio: visitas por día, red, campaña (historia, shorts) y página de llegada. El equipo de redes cruza esto
+// con el link y la fecha de cada publicación para saber cuál trajo gente y si esa gente se quedó.
+const SOCIAL_SOURCES = '(?i).*(instagram|tiktok|youtube|youtu\\.be|facebook|fb\\.|threads|whatsapp|pinterest|linktr).*';
+const socialRows = await report(token, {
+  dateRanges: range(28),
+  dimensions: [{ name: 'date' }, { name: 'sessionSource' }, { name: 'sessionCampaignName' }, { name: 'landingPage' }],
+  metrics: ['sessions', 'engagedSessions', 'screenPageViews', 'averageSessionDuration'].map((name) => ({ name })),
+  dimensionFilter: { filter: { fieldName: 'sessionSource', stringFilter: { matchType: 'FULL_REGEXP', value: SOCIAL_SOURCES } } },
+  orderBys: [{ dimension: { dimensionName: 'date' } }],
+  limit: 2000,
+}).catch((e) => (console.log(`::warning::Redes → sitio no disponible: ${e.message}`), []));
+const network = (src) => {
+  const s = src.toLowerCase();
+  if (s.includes('instagram')) return 'instagram';
+  if (s.includes('tiktok')) return 'tiktok';
+  if (s.includes('youtu')) return 'youtube';
+  if (s.includes('facebook') || s.startsWith('fb')) return 'facebook';
+  if (s.includes('threads')) return 'threads';
+  if (s.includes('whatsapp')) return 'whatsapp';
+  return s;
+};
+const socialByNetwork = {};
+for (const r of socialRows) {
+  const n = (socialByNetwork[network(r.sessionSource)] ??= { sessions: 0, engagedSessions: 0, screenPageViews: 0 });
+  n.sessions += r.sessions;
+  n.engagedSessions += r.engagedSessions;
+  n.screenPageViews += r.screenPageViews;
+}
+// Una fila por día + red + campaña + página (m.facebook.com y l.facebook.com son la misma red).
+const merged = {};
+for (const r of socialRows) {
+  const campaign = /^\(.*\)$/.test(r.sessionCampaignName) ? null : r.sessionCampaignName;
+  const date = `${r.date.slice(0, 4)}-${r.date.slice(4, 6)}-${r.date.slice(6, 8)}`;
+  const k = [date, network(r.sessionSource), campaign, r.landingPage].join('|');
+  const m = (merged[k] ??= { date, network: network(r.sessionSource), campaign, landingPage: r.landingPage, sessions: 0, engagedSessions: 0, views: 0, seconds: 0 });
+  m.sessions += r.sessions;
+  m.engagedSessions += r.engagedSessions;
+  m.views += r.screenPageViews;
+  m.seconds += r.averageSessionDuration * r.sessions;
+}
+const social = {
+  range: 'últimos 28 días, hasta ayer',
+  byNetwork: socialByNetwork,
+  rows: Object.values(merged).map(({ views, seconds, ...m }) => ({
+    ...m,
+    pagesPerSession: m.sessions ? Math.round((views / m.sessions) * 10) / 10 : 0,
+    avgSeconds: m.sessions ? Math.round(seconds / m.sessions) : 0,
+  })),
+};
+
 // Search Console: con qué búsquedas aparecemos en Google, en qué posición y cuántos clics. Si la cuenta de servicio
 // todavía no tiene permiso en Search Console, se avisa y el resto del reporte sigue igual.
 const GSC_SITE = 'sc-domain:chehagamos.com';
@@ -204,6 +254,8 @@ const out = {
   events,
   devices,
   channels,
+  // Visitas que llegan de cada red social (por día, campaña y página de llegada).
+  social,
   noResults,
   // Contenido: guías (vistas, % que llega a la mitad y al final, clics) y temas (vistas por guía, % que termina).
   blogPosts,

@@ -18,3 +18,6 @@ Sos el **experto en TikTok** de Che, hagamos. TikTok reparte por **retención**:
 Leé `content/social/datos/tiktok.json`. Si hay publicaciones de días anteriores que no salieron (el dueño no tocó Publicar), avisá al SMM para no seguir acumulando y para que lo anote en `para-el-dueno.md`.
 
 Reglas generales: `.claude/agents/social-media-manager.md`. TikTok no deja usar audios en tendencia ni responder comentarios por API: no los prometas.
+
+## Trabajo en equipo
+Trabajás dentro de la reunión diaria (`docs/EQUIPO_REDES.md`). Antes de empezar, leé `content/social/equipo/pizarron.md` (el informe de datos, las propuestas de los demás y el acta del día). Escribí ahí con tu firma (`**redes-tiktok:**`): tu propuesta o tu revisión, **siempre con el número que la respalda** (o "exploración" si no hay datos), y respondé a lo que otro especialista te pida o contradiga. Si revisás el trabajo de otro, dejá un OK o un cambio pedido, concreto.
