@@ -130,6 +130,18 @@ export function animatedArgs(segments, out, { transitions = TRANSITIONS.naranja,
   return ['-y', ...inputs, ...a.input, '-filter_complex', parts.join(';') + chain + a.filter, '-map', `[${last}]`, '-map', a.map, ...encode(out)];
 }
 
+/**
+ * Duración de una placa animada: el texto se revela de a una línea y se lee mientras aparece, así que dura menos que
+ * la estática (≈4,5 palabras por segundo + 0,9 s, entre 2,2 y 4,6 s) más un respiro corto por cada aparición.
+ * Un reel de 5 planes queda en unos 25 s.
+ */
+export function animatedSeconds(slide, steps = 1) {
+  if (!slide) return SECONDS;
+  const words = [slide.title, slide.subtitle, ...(slide.lines ?? [])].filter(Boolean).join(' ').split(/\s+/).filter(Boolean).length;
+  const base = Math.min(4.6, Math.max(2.2, 0.9 + words / 4.5));
+  return Math.round((base + 0.25 * (steps - 1)) * 10) / 10;
+}
+
 /** Segmentos del modo animado a partir de los cuadros NN-K.jpg y de la duración de cada placa. */
 export function segmentsFrom(files, slides) {
   const bySlide = new Map();
@@ -142,8 +154,7 @@ export function segmentsFrom(files, slides) {
   const out = [];
   for (const i of [...bySlide.keys()].sort((a, b) => a - b)) {
     const steps = bySlide.get(i);
-    // Un poco más que la lectura de la placa estática: cada aparición suma un respiro.
-    const secs = stepSeconds(steps.length, slideSeconds(slides[i]) + 0.3 * (steps.length - 1));
+    const secs = stepSeconds(steps.length, animatedSeconds(slides[i], steps.length));
     steps.forEach((file, k) => out.push({ file, seconds: secs[k], slide: i }));
   }
   return out;
