@@ -90,6 +90,7 @@ export type EventName =
   | 'site_search' // buscó en el buscador general y hubo resultados (nunca el texto)
   | 'install_app' // agregó el acceso directo a la pantalla de inicio
   | 'contact_click' // tocó un link de contacto
+  | 'quiz' // usó el test “¿Qué plan va con vos?” (label = respuesta o resultado; nunca datos personales)
   | 'weather_pick'; // usó el bloque del clima de la portada (label = tipo de día; type = chip, place o guide)
 
 export type EventParams = Record<string, string | number | boolean | undefined>;

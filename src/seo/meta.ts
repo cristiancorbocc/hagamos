@@ -17,6 +17,8 @@ import { eventSummary } from '../events/eventSummary';
 import { eventPhoto } from '../photos/eventPhoto';
 import { startDateTime } from '../events/times';
 import { filterEvents } from '../events/agenda';
+import { QUIZ_PATH } from '../domain/quiz';
+import { RECORRIDOS, RECORRIDOS_PATH, recorridoPath } from '../places/recorridos';
 import { monthEvents, monthName, monthPath, monthSlug, monthSummary, monthsFor } from '../events/month';
 import { barrioSlug, zoneOf } from '../events/zones';
 import { VISIT_FAQ, VISIT_PATH } from '../visit/visit';
@@ -654,6 +656,51 @@ export function seoPages(
       description: clip(SALIDA_DESCRIPTION),
       type: 'website' as const,
       jsonLd: [faqLd(SALIDA_FAQ.map((f) => ({ question: f.q, answer: f.a }))), crumbsLd([['Armá tu salida', SALIDA_PATH]])],
+      listed: true,
+    },
+    {
+      path: RECORRIDOS_PATH,
+      file: 'recorridos.html',
+      title: seoTitle(`Recorridos a pie por Buenos Aires: un día por barrio`, SITE_NAME),
+      description: clip(`${RECORRIDOS.length} días armados por barrio: San Telmo y La Boca, Recoleta, Palermo, el centro histórico y más, con paradas en orden, mapa y el camino en Google Maps.`),
+      type: 'website',
+      jsonLd: [crumbsLd([['Recorridos', RECORRIDOS_PATH]])],
+      listed: true,
+    },
+    ...RECORRIDOS.map<PageMeta>((r) => ({
+      path: recorridoPath(r.slug),
+      file: `recorridos/${r.slug}.html`,
+      title: seoTitle(`${r.title}: recorrido a pie`, SITE_NAME),
+      description: clip(r.lead),
+      type: 'website' as const,
+      jsonLd: [
+        {
+          '@context': 'https://schema.org',
+          '@type': 'TouristTrip',
+          name: r.title,
+          description: r.lead,
+          inLanguage: 'es-AR',
+          url: absoluteUrl(recorridoPath(r.slug)),
+          itinerary: {
+            '@type': 'ItemList',
+            itemListElement: r.stops.map((s, i) => ({
+              '@type': 'ListItem',
+              position: i + 1,
+              item: { '@type': 'TouristAttraction', name: PLACES.find((p) => p.id === s.place)?.name, url: absoluteUrl(`/lugares/${s.place}`) },
+            })),
+          },
+        },
+        crumbsLd([['Recorridos', RECORRIDOS_PATH], [r.title, recorridoPath(r.slug)]]),
+      ],
+      listed: true,
+    })),
+    {
+      path: QUIZ_PATH,
+      file: 'que-plan-va-con-vos.html',
+      title: seoTitle(`¿Qué plan de Buenos Aires va con vos? Test de 4 preguntas`, SITE_NAME),
+      description: 'Respondé cuatro preguntas y descubrí tu plan ideal en Buenos Aires, con lugares reales para ir: parques, museos, milongas, cafés notables o el río.',
+      type: 'website',
+      jsonLd: [crumbsLd([['¿Qué plan va con vos?', QUIZ_PATH]])],
       listed: true,
     },
     {

@@ -90,7 +90,8 @@ export function HomePage() {
           </Link>{' '}
           <Link to="/ideas" onClick={() => setPhase('selector')}>
             Quiero elegir tiempo y presupuesto
-          </Link>
+          </Link>{' '}
+          · <Link to="/que-plan-va-con-vos">¿Qué plan va con vos? Hacé el test</Link>
         </p>
         {savedCount > 0 && (
           <p className="hero-saved">
@@ -177,7 +178,7 @@ export function HomePage() {
         </Link>
       </div>
       <p className="photo-note">
-        <Link to="/mapa">Ver todo en el mapa</Link> · <a href={PHOTO_CREDITS_HREF}>Fotos: Wikimedia Commons</a>
+        <Link to="/mapa">Ver todo en el mapa</Link> · <Link to="/recorridos">Recorridos a pie</Link> · <a href={PHOTO_CREDITS_HREF}>Fotos: Wikimedia Commons</a>
       </p>
 
       <Suspense fallback={null}>

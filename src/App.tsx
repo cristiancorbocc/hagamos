@@ -31,6 +31,8 @@ const LazyLegal = lazy(() => import('./pages/LegalPages').then((m) => ({ default
 const LazyEnglish = lazy(() => import('./pages/EnglishPage').then((m) => ({ default: m.EnglishPage })));
 // Mapa (con la lista de lugares y sus coordenadas): se baja solo al abrirlo.
 const LazyMap = lazy(() => import('./pages/MapPage').then((m) => ({ default: m.MapPage })));
+const LazyRecorridos = lazy(() => import('./pages/RecorridosPage').then((m) => ({ default: m.RecorridosPage })));
+const LazyQuiz = lazy(() => import('./pages/QuizPage').then((m) => ({ default: m.QuizPage })));
 const LazyBlog = lazy(() => import('./pages/BlogPage').then((m) => ({ default: m.BlogRoute })));
 
 function Routes() {
@@ -83,6 +85,22 @@ function Routes() {
     }
     case 'map': {
       const P = ssrComponents.Map ?? LazyMap;
+      return (
+        <Suspense fallback={<p role="status">Cargando…</p>}>
+          <P />
+        </Suspense>
+      );
+    }
+    case 'recorridos': {
+      const P = ssrComponents.Recorridos ?? LazyRecorridos;
+      return (
+        <Suspense fallback={<p role="status">Cargando…</p>}>
+          <P key={route.slug ?? ''} slug={route.slug} />
+        </Suspense>
+      );
+    }
+    case 'quiz': {
+      const P = ssrComponents.Quiz ?? LazyQuiz;
       return (
         <Suspense fallback={<p role="status">Cargando…</p>}>
           <P />

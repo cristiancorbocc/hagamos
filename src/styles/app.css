@@ -1559,6 +1559,26 @@ html:has(.toast--visible) {
   outline: none;
 }
 
+.map-route {
+  fill: none;
+  stroke: var(--brand);
+  stroke-width: 4;
+  stroke-dasharray: 8 6;
+  vector-effect: non-scaling-stroke;
+}
+
+.map-num {
+  fill: #121212;
+  font-weight: 800;
+  pointer-events: none;
+}
+
+.quiz-q {
+  border: 0;
+  margin: var(--s4) 0 0;
+  padding: 0;
+}
+
 .map-credit {
   font-size: 0.75rem;
   color: var(--ink-muted);

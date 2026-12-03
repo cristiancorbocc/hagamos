@@ -101,6 +101,8 @@ export type Route =
   | { name: 'landing'; path: string }
   | { name: 'month'; ym: string }
   | { name: 'map' }
+  | { name: 'quiz' }
+  | { name: 'recorridos'; slug?: string }
   | { name: 'visit' }
   | { name: 'salida' }
   | { name: 'places'; id?: string; barrio?: string }
@@ -123,6 +125,10 @@ export function matchRoute(path: string): Route {
   if (clean === '/arma-tu-salida') return { name: 'salida' };
   if (clean === '/buscar') return { name: 'search' };
   if (clean === '/mapa') return { name: 'map' };
+  if (clean === '/que-plan-va-con-vos') return { name: 'quiz' };
+  if (clean === '/recorridos') return { name: 'recorridos' };
+  const recorrido = /^\/recorridos\/([a-z0-9-]+)$/.exec(clean);
+  if (recorrido?.[1]) return { name: 'recorridos', slug: recorrido[1] };
   if (clean === '/en') return { name: 'en' };
   if (clean === '/quienes-somos' || clean === '/privacidad' || clean === '/terminos') return { name: 'legal', page: clean.slice(1) };
   if (clean === '/lugares') return { name: 'places' };

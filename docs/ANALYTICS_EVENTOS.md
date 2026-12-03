@@ -18,6 +18,7 @@ Código: src/analytics/analytics.ts (`trackEvent` y los atributos `data-ev` en l
 | `blog_cta` | desde un artículo fue a otra parte del sitio | label (a dónde) | |
 | `install_app` | instaló la app | | |
 | `contact_click` | "Sumá tu evento" | label | |
+| `quiz` | Test "¿Qué plan va con vos?" | content_type (answer, place, next), label (pregunta:respuesta o resultado) | |
 | `weather_pick` | Bloque "El plan según el clima" de la portada | content_type (chip, place, guide), item_id (lugar), label (calor, lluvia, lindo, frio) | |
 
 ## Lo que tiene que hacer el dueño en GA (una vez, 5 minutos)
