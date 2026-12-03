@@ -1,20 +1,30 @@
 {
-  "fetchedAt": "2026-12-02T22:40:49.859Z",
+  "fetchedAt": "2026-12-03T01:02:06.782Z",
   "account": {
     "follower_count": 1,
     "following_count": 0,
-    "likes_count": 24,
-    "video_count": 1
+    "likes_count": 25,
+    "video_count": 2
   },
   "videos": [
+    {
+      "comment_count": 0,
+      "create_time": 1796251990,
+      "id": "7714843476675808520",
+      "like_count": 1,
+      "share_count": 0,
+      "share_url": "https://www.tiktok.com/@chehagamos/video/7714843476675808520?utm_campaign=tt4d_open_api&utm_source=sbawzbu12vucr4utmb",
+      "title": "¿En qué nivel estás hoy? 28°, 32°, 35° o 38° 🌡️ Comentá tu número y mandáselo al que dice “no hace tanto calor”. Todas las piletas en chehagamos.com (link en la bio) #calorenbuenosaires #quehacerenbuenosaires #veranoenbuenosaires #buenosaires #parquenorte",
+      "view_count": 136
+    },
     {
       "create_time": 1796236636,
       "id": "7714777579130998024",
       "like_count": 24,
-      "share_count": 3,
+      "share_count": 4,
       "share_url": "https://www.tiktok.com/@chehagamos/video/7714777579130998024?utm_campaign=tt4d_open_api&utm_source=sbawzbu12vucr4utmb",
       "title": "5 planes en Buenos Aires que no son un museo: karting, escape room, trampolines, jazz en vivo y kayak en el Delta. Todos en chehagamos.com (link en la bio). #quehacerenbuenosaires #planesbuenosaires #buenosaires #experiencias #findeenbuenosaires",
-      "view_count": 455,
+      "view_count": 476,
       "comment_count": 0
     }
   ]
