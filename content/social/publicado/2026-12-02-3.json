@@ -15,5 +15,13 @@
     "mode": "bandeja",
     "format": "photo",
     "at": "2026-12-02T22:40:49.275Z"
+  },
+  "youtube": {
+    "id": "kRUSlBhALAw",
+    "url": "https://www.youtube.com/shorts/kRUSlBhALAw",
+    "privacy": "public",
+    "requested": "public",
+    "locked": false,
+    "at": "2026-12-03T14:07:22.527Z"
   }
 }
