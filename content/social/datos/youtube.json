@@ -1,11 +1,11 @@
 {
-  "fetchedAt": "2026-12-03T21:57:00.108Z",
+  "fetchedAt": "2026-12-03T22:05:11.883Z",
   "warning": "sin comentarios: GET https://www.googleapis.com/youtube/v3/commentThreads?part=snippet,replies&maxResults=50&textFormat=plainText&videoId=aLEh1yHYPA8 → Request had insufficient ",
   "account": {
     "viewCount": "0",
-    "subscriberCount": "2",
+    "subscriberCount": "3",
     "hiddenSubscriberCount": false,
-    "videoCount": "4"
+    "videoCount": "5"
   },
   "videos": [
     {
@@ -46,7 +46,7 @@
       "title": "Un domingo en San Telmo #Shorts",
       "publishedAt": "2026-12-03T14:07:42Z",
       "privacy": "public",
-      "viewCount": "224",
+      "viewCount": "279",
       "likeCount": "1",
       "dislikeCount": "0",
       "favoriteCount": "0",
@@ -57,7 +57,7 @@
       "title": "¿Tigre o Jardín Japonés? #Shorts",
       "publishedAt": "2026-12-03T14:07:33Z",
       "privacy": "public",
-      "viewCount": "184",
+      "viewCount": "147",
       "likeCount": "0",
       "dislikeCount": "0",
       "favoriteCount": "0",
