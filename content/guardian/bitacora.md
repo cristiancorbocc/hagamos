@@ -2,6 +2,12 @@
 
 Lo más nuevo arriba. Cada entrada: qué se arregló, qué quedó pendiente y por qué. Lo que necesita al dueño empieza con "👤 Para el dueño:".
 
+## Guardián (2026-12-03) — segunda pasada (jueves, nube)
+- Reporte del robot (03:49 UTC): 67 títulos largos, 0 links rotos, 0 imágenes rotas, 0 fuentes caídas, 0 lentas. Los 67 títulos ya están corregidos en el código (commit 67113ee, salió después del robot): el build local tiene 0 títulos de más de 70 caracteres en las 363 páginas. Se van a ver resueltos cuando se despliegue y corra el robot de mañana; no hizo falta tocar nada.
+- Control del jueves OK: llms.txt (98 enlaces) y llms-full.txt incluyen las 19 guías, cada una con su .md; /api al día (19 guías, 75 lugares, 47 planes, 165 actividades de agenda); sin "app" en llms.
+- `npm run check` en verde (tamaño JS 123,8 kB de 150).
+- Pendiente: confirmar mañana que el reporte baja de 67 a 0 problemas de título.
+
 ## Guardián (2026-12-03) — primera pasada (Claude, sesión local)
 - El robot recorrió 316 páginas en 54 s: 67 títulos de más de 70 caracteres, 15 páginas que decían "app" y una fuente que no respondió (Turismo BA, bares notables; puede ser pasajero).
 - Arreglado: los planes decían "la app no verifica…" → "Che, hagamos no verifica…" (14 textos), y un test nuevo lo impide (src/content/content.test.ts). La guía nightlife decía "ride-hailing apps" → "services".
