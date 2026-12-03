@@ -40,8 +40,8 @@ const SKIP_CATEGORY: Partial<Record<Audience, ReadonlySet<string>>> = {
 };
 /** Cursos, talleres y clases: están en la agenda pero no son una salida. */
 const NOT_AN_OUTING = /(^|[^a-záéíóúñ])(taller|talleres|curso|cursos|escuela|clase|clases|seminario|capacitaci[oó]n|inscripci[oó]n)([^a-záéíóúñ]|$)/i;
-/** Ferias y mercados: muchas abren solo el fin de semana (los lugares no tienen horarios cargados). */
-const WEEKEND_ONLY_KINDS = new Set<Place['kind']>(['Feria y mercado']);
+/** Las ferias (no los mercados) abren solo algunos días, casi siempre el fin de semana: los lugares no tienen horarios cargados. */
+const weekendOnly = (p: Place) => p.kind === 'Feria y mercado' && p.name.startsWith('Feria');
 const NOT_FOR_KIDS = new Set<Place['kind']>(['Coctelería', 'Milonga', 'Bar notable']);
 
 export function salidaRange(when: SalidaWhen, today: string): [string, string] {
@@ -62,7 +62,7 @@ export function buildSalidas(input: SalidaInput, events: readonly AgendaEvent[],
   const used = new Set<string>();
   const afterIn = (zone: Zone, k: number): Place | null => {
     const kinds = input.free ? WALK_KINDS : FOOD_KINDS;
-    const options = pool.filter((p) => placeZone(p) === zone && kinds.has(p.kind) && (!input.free || p.free) && (input.when === 'finde' || !WEEKEND_ONLY_KINDS.has(p.kind)) && !used.has(p.id));
+    const options = pool.filter((p) => placeZone(p) === zone && kinds.has(p.kind) && (!input.free || p.free) && (input.when === 'finde' || !weekendOnly(p)) && !used.has(p.id));
     const pick = options[k % Math.max(1, options.length)] ?? null;
     if (pick) used.add(pick.id);
     return pick;

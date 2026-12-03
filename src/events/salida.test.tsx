@@ -23,7 +23,7 @@ const events = [
 const places = [
   place('bar-sur', 'Sur', 'Bar notable'),
   place('cafe-sur', 'Sur', 'Café y bar'),
-  place('feria-sur', 'Sur', 'Feria y mercado', { kids: true }),
+  place('feria-sur', 'Sur', 'Feria y mercado', { kids: true, name: 'Feria de prueba' }),
   place('parque-sur', 'Sur', 'Parque', { free: true, kids: true }),
   place('museo-centro', 'Centro', 'Museo', { kids: true }),
   place('resto-centro', 'Centro', 'Restaurante'),
