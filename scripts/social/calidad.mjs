@@ -3,7 +3,7 @@
 // - placas: public/redes/p/<nombre>/calidad.json (lo escribe render.mjs con cada foto, su tamaño real y cuánto se estiró);
 // - formatos (paseo, versus, adivina): el bloque "calidad" de formato/manifest.json (lo escribe formats.mjs);
 // - video: public/redes/v/<nombre>.calidad.json (lo escribe video.mjs después de medir el video con ffprobe).
-// Ninguna foto puede estirarse más de MAX_UPSCALE. El video tiene que ser 1080×1920, con bitrate de alta y de la
+// Ninguna foto puede estirarse más de MAX_UPSCALE. El video tiene que ser 1080×1920, de la
 // versión de codificación actual. Si algo falla, publish.mjs NO publica y lo deja anotado en el turno.
 import { readFileSync } from 'node:fs';
 
