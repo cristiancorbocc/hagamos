@@ -1,0 +1,299 @@
+{
+  "generatedAt": "2026-12-03T12:46:21.422Z",
+  "goal": {
+    "month": "2026-12",
+    "target": 100000,
+    "sessions": 44,
+    "pct": 0,
+    "daysElapsed": 2,
+    "daysLeft": 29,
+    "neededPerDay": 3447,
+    "pace7": 22,
+    "projection": 682,
+    "onTrack": false,
+    "byChannel": {
+      "Direct": 39,
+      "Organic Social": 3,
+      "Unassigned": 2
+    },
+    "daily": [
+      {
+        "date": "20261201",
+        "sessions": 17
+      },
+      {
+        "date": "20261202",
+        "sessions": 27
+      }
+    ]
+  },
+  "note": "Datos agregados de GA4. Rangos: hasta ayer. Sin cookies en la UE (modo de consentimiento).",
+  "last7": {
+    "activeUsers": 38,
+    "sessions": 43,
+    "screenPageViews": 138,
+    "engagementRate": 0.8837209302325582,
+    "averageSessionDuration": 107.79407823255814
+  },
+  "last28": {
+    "activeUsers": 38,
+    "sessions": 43,
+    "screenPageViews": 138,
+    "engagementRate": 0.8837209302325582,
+    "averageSessionDuration": 107.79407823255814
+  },
+  "daily": [
+    {
+      "date": "20261130",
+      "activeUsers": 1,
+      "screenPageViews": 10
+    },
+    {
+      "date": "20261201",
+      "activeUsers": 16,
+      "screenPageViews": 39
+    },
+    {
+      "date": "20261202",
+      "activeUsers": 22,
+      "screenPageViews": 89
+    }
+  ],
+  "pages": [
+    {
+      "pagePath": "/",
+      "screenPageViews": 82,
+      "activeUsers": 36,
+      "userEngagementDuration": 129,
+      "engagementRate": 0.875
+    },
+    {
+      "pagePath": "/agenda",
+      "screenPageViews": 19,
+      "activeUsers": 5,
+      "userEngagementDuration": 23,
+      "engagementRate": 1
+    },
+    {
+      "pagePath": "/arma-tu-salida",
+      "screenPageViews": 8,
+      "activeUsers": 1,
+      "userEngagementDuration": 0,
+      "engagementRate": 1
+    },
+    {
+      "pagePath": "/ideas",
+      "screenPageViews": 5,
+      "activeUsers": 3,
+      "userEngagementDuration": 136,
+      "engagementRate": 1
+    },
+    {
+      "pagePath": "/blog",
+      "screenPageViews": 4,
+      "activeUsers": 2,
+      "userEngagementDuration": 19,
+      "engagementRate": 1
+    },
+    {
+      "pagePath": "/en",
+      "screenPageViews": 4,
+      "activeUsers": 2,
+      "userEngagementDuration": 5,
+      "engagementRate": 0.5
+    },
+    {
+      "pagePath": "/familia",
+      "screenPageViews": 4,
+      "activeUsers": 1,
+      "userEngagementDuration": 14,
+      "engagementRate": 1
+    },
+    {
+      "pagePath": "/guardadas",
+      "screenPageViews": 4,
+      "activeUsers": 2,
+      "userEngagementDuration": 4,
+      "engagementRate": 1
+    },
+    {
+      "pagePath": "/blog/buenos-aires-nightlife-guide",
+      "screenPageViews": 2,
+      "activeUsers": 1,
+      "userEngagementDuration": 0,
+      "engagementRate": 0
+    },
+    {
+      "pagePath": "/idea/familia-001",
+      "screenPageViews": 2,
+      "activeUsers": 1,
+      "userEngagementDuration": 4,
+      "engagementRate": 1
+    },
+    {
+      "pagePath": "/lugares",
+      "screenPageViews": 2,
+      "activeUsers": 1,
+      "userEngagementDuration": 0,
+      "engagementRate": 1
+    },
+    {
+      "pagePath": "/quienes-somos",
+      "screenPageViews": 2,
+      "activeUsers": 1,
+      "userEngagementDuration": 4,
+      "engagementRate": 1
+    }
+  ],
+  "landings": [
+    {
+      "landingPage": "/",
+      "sessions": 40,
+      "engagementRate": 0.875,
+      "bounceRate": 0.125
+    },
+    {
+      "landingPage": "/arma-tu-salida",
+      "sessions": 2,
+      "engagementRate": 1,
+      "bounceRate": 0
+    },
+    {
+      "landingPage": "/agenda",
+      "sessions": 1,
+      "engagementRate": 1,
+      "bounceRate": 0
+    },
+    {
+      "landingPage": "/en",
+      "sessions": 1,
+      "engagementRate": 0,
+      "bounceRate": 1
+    }
+  ],
+  "events": [
+    {
+      "eventName": "page_view",
+      "eventCount": 138,
+      "totalUsers": 38
+    },
+    {
+      "eventName": "session_start",
+      "eventCount": 43,
+      "totalUsers": 38
+    },
+    {
+      "eventName": "first_visit",
+      "eventCount": 38,
+      "totalUsers": 38
+    },
+    {
+      "eventName": "scroll",
+      "eventCount": 20,
+      "totalUsers": 14
+    },
+    {
+      "eventName": "user_engagement",
+      "eventCount": 7,
+      "totalUsers": 7
+    },
+    {
+      "eventName": "generate_plans",
+      "eventCount": 4,
+      "totalUsers": 1
+    },
+    {
+      "eventName": "agenda_filter",
+      "eventCount": 2,
+      "totalUsers": 2
+    },
+    {
+      "eventName": "share",
+      "eventCount": 1,
+      "totalUsers": 1
+    }
+  ],
+  "devices": [
+    {
+      "deviceCategory": "desktop",
+      "activeUsers": 23,
+      "engagementRate": 0.7916666666666666
+    },
+    {
+      "deviceCategory": "mobile",
+      "activeUsers": 17,
+      "engagementRate": 0.9523809523809523
+    },
+    {
+      "deviceCategory": "smart tv",
+      "activeUsers": 1,
+      "engagementRate": 1
+    }
+  ],
+  "channels": [
+    {
+      "sessionDefaultChannelGroup": "Direct",
+      "sessions": 40,
+      "engagementRate": 0.875
+    },
+    {
+      "sessionDefaultChannelGroup": "Organic Social",
+      "sessions": 3,
+      "engagementRate": 1
+    },
+    {
+      "sessionDefaultChannelGroup": "Unassigned",
+      "sessions": 2,
+      "engagementRate": 0
+    }
+  ],
+  "noResults": [],
+  "blogPosts": [
+    {
+      "slug": "buenos-aires-nightlife-guide",
+      "tags": [
+        "visita",
+        "amigos",
+        "pareja"
+      ],
+      "views": 2,
+      "users": 1,
+      "readHalfPct": 0,
+      "readEndPct": 0
+    }
+  ],
+  "blogTags": [
+    {
+      "tag": "visita",
+      "posts": 1,
+      "views": 2,
+      "readEnd": 0,
+      "viewsPerPost": 2,
+      "readEndPct": 0
+    },
+    {
+      "tag": "amigos",
+      "posts": 1,
+      "views": 2,
+      "readEnd": 0,
+      "viewsPerPost": 2,
+      "readEndPct": 0
+    },
+    {
+      "tag": "pareja",
+      "posts": 1,
+      "views": 2,
+      "readEnd": 0,
+      "viewsPerPost": 2,
+      "readEndPct": 0
+    }
+  ],
+  "topicPages": [],
+  "searchConsole": {
+    "range": "2026-11-03 a 2026-12-01",
+    "queries": [],
+    "pages": [],
+    "nearTop": [],
+    "lowCtr": []
+  }
+}
