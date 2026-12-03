@@ -1,0 +1,4 @@
+{
+  "fetchedAt": "2026-12-03T16:35:03.474Z",
+  "error": "GET https://graph.facebook.com/v23.0/1483709388158492/posts?fields=id,created_time,permalink_url,message,shares,reactions.summary(true).limit(0),comments.summar"
+}
