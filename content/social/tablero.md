@@ -1,13 +1,15 @@
 # Tablero de redes
 
-Lo arma el robot en cada turno (scripts/social/tablero.mjs); datos del 2026-12-03 22:11 UTC. Tasa = (likes + comentarios + guardados + compartidos) / alcance en Instagram, y (likes + comentarios + compartidos) / vistas en TikTok. TikTok aparece cuando el dueño ya publicó desde la bandeja.
+Lo arma el robot en cada turno (scripts/social/tablero.mjs); datos del 2026-12-03 22:41 UTC. Tasa = (likes + comentarios + guardados + compartidos) / alcance en Instagram, y (likes + comentarios + compartidos) / vistas en TikTok. TikTok aparece cuando el dueño ya publicó desde la bandeja.
 
 | Publicación | Gancho | Cambio probado | IG alcance | IG guard. / comp. / coment. | IG tasa | TT vistas | TT likes / comp. / coment. | TT tasa |
 |---|---|---|---|---|---|---|---|---|
-| 2026-12-03 17:30 | Si te gusta esto, andá a esto otro. Qué hacer en Buenos Aires | Serie nueva "Si te gusta X, andá a Y" en el turno de las 19:30, con tema de experiencias y no de agenda | 0 | 0 / 0 / 0 | – | – | – | – |
+| 2026-12-03 19:30 | Plan para hoy: ver caer el sol sobre el agua | Primer video con imágenes filmadas del banco de videos (Pixabay), publicado a la hora del atardecer | – | – | – | – | – | – |
+| 2026-12-03 19:30 | ¿Qué hacemos este finde? 5 planes en Buenos Aires | Horario 21 h (pedido del dueño) y pregunta "¿Cuál elegís?" al cierre | – | – | – | – | – | – |
+| 2026-12-03 17:30 | Si te gusta esto, andá a esto otro. Qué hacer en Buenos Aires | Serie nueva "Si te gusta X, andá a Y" en el turno de las 19:30, con tema de experiencias y no de agenda | 0 | 0 / 0 / 0 | – | 35 | 1 / 0 / 0 | 2.9 % |
 | 2026-12-03 14:15 | Un domingo en San Telmo | fotos originales en alta | 1 | 0 / 0 / 0 | 0.0 % | – | – | – |
 | 2026-12-03 12:30 | Un domingo en San Telmo | formato paseo | – | – | – | – | – | – |
-| 2026-12-02 22:00 | Miércoles, 22 h en Buenos Aires. ¿Qué plan te pinta? | Serie "¿Qué plan te pinta?" + video animado estilo noche con música (bossa) a las 22 h | 3 | 0 / 0 / 0 | 33.3 % | 312 | 3 / 0 / 0 | 1.0 % |
+| 2026-12-02 22:00 | Miércoles, 22 h en Buenos Aires. ¿Qué plan te pinta? | Serie "¿Qué plan te pinta?" + video animado estilo noche con música (bossa) a las 22 h | 4 | 0 / 0 / 0 | 25.0 % | 330 | 3 / 0 / 0 | 0.9 % |
 | 2026-12-02 19:15 | ¿Dónde hay pileta en Buenos Aires para pasar el día? (borrada) | – | – | – | – | – | – | – |
 | 2026-12-02 19:15 | Decime cuánto calor hace y te digo qué hacer en Buenos Aires | – | 5 | 0 / 0 / 0 | 20.0 % | 569 | 8 / 0 / 0 | 1.4 % |
-| 2026-12-02 12:30 | 5 planes en Buenos Aires que no son un museo | – | 3 | 0 / 0 / 0 | 0.0 % | 495 | 23 / 4 / 0 | 5.5 % |
+| 2026-12-02 12:30 | 5 planes en Buenos Aires que no son un museo | – | 3 | 0 / 0 / 0 | 0.0 % | 496 | 23 / 4 / 0 | 5.4 % |
