@@ -1,12 +1,23 @@
 {
-  "fetchedAt": "2026-12-03T17:25:30.728Z",
+  "fetchedAt": "2026-12-03T17:50:06.244Z",
   "account": {
     "viewCount": "0",
     "subscriberCount": "2",
     "hiddenSubscriberCount": false,
-    "videoCount": "4"
+    "videoCount": "5"
   },
   "videos": [
+    {
+      "id": "u7fLWf3ts6k",
+      "title": "Un domingo en San Telmo: feria, mercado y Parque Lezama #Shorts #Shorts",
+      "publishedAt": "2026-12-03T17:25:47Z",
+      "privacy": "public",
+      "viewCount": "0",
+      "likeCount": "0",
+      "dislikeCount": "0",
+      "favoriteCount": "0",
+      "commentCount": "0"
+    },
     {
       "id": "kRUSlBhALAw",
       "title": "Decime cuánto calor hace y te digo qué hacer en Buenos Aires #Shorts",
@@ -23,7 +34,7 @@
       "title": "¿Adiviná dónde es? #Shorts",
       "publishedAt": "2026-12-03T14:07:42Z",
       "privacy": "public",
-      "viewCount": "191",
+      "viewCount": "196",
       "likeCount": "2",
       "dislikeCount": "0",
       "favoriteCount": "0",
@@ -34,7 +45,7 @@
       "title": "Un domingo en San Telmo #Shorts",
       "publishedAt": "2026-12-03T14:07:42Z",
       "privacy": "public",
-      "viewCount": "216",
+      "viewCount": "198",
       "likeCount": "1",
       "dislikeCount": "0",
       "favoriteCount": "0",
@@ -45,7 +56,7 @@
       "title": "¿Tigre o Jardín Japonés? #Shorts",
       "publishedAt": "2026-12-03T14:07:33Z",
       "privacy": "public",
-      "viewCount": "144",
+      "viewCount": "32",
       "likeCount": "0",
       "dislikeCount": "0",
       "favoriteCount": "0",

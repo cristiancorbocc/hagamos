@@ -1,12 +1,28 @@
 {
-  "fetchedAt": "2026-12-03T17:22:18.729Z",
+  "fetchedAt": "2026-12-03T17:50:04.374Z",
   "account": {
     "id": "17841440453287173",
     "followers_count": 1,
     "follows_count": 1,
-    "media_count": 3
+    "media_count": 4
   },
   "media": [
+    {
+      "id": "18120248935832712",
+      "caption": "Un domingo en San Telmo, en tres paradas: la feria de Defensa, el Mercado y el cierre en Parque Lezama. ¿Con quién lo hacés? Guardalo para el domingo. El plan c",
+      "comments_count": 0,
+      "like_count": 0,
+      "media_type": "VIDEO",
+      "permalink": "https://www.instagram.com/reel/DgfqHLUsA4p/",
+      "timestamp": "2026-12-03T17:24:20+0000",
+      "insights": {
+        "reach": 0,
+        "views": 0,
+        "saved": 0,
+        "shares": 0,
+        "total_interactions": 0
+      }
+    },
     {
       "id": "18100949963648367",
       "caption": "Miércoles, 22 h en Buenos Aires. ¿Qué plan te pinta?\n\n🍷 Cenar tarde, como corresponde: Bar El Federal, un bodegón en un edificio del siglo XIX en San Telmo.\n💃",

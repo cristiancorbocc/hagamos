@@ -1,11 +1,20 @@
 {
-  "fetchedAt": "2026-12-03T17:25:30.091Z",
+  "fetchedAt": "2026-12-03T17:50:05.757Z",
   "warning": "sin reacciones ni comentarios: (#10) This endpoint requires the 'pages_read_user_content' permission or the 'Page Public Content Access' feature. Refer to https://developers.facebook.com/docs/apps/review/login-permissions#manage-pa",
   "account": {
     "followers": 0,
     "likes": 0
   },
   "posts": [
+    {
+      "id": "1483709388158492_122101971123566504",
+      "createdAt": "2026-12-03T17:25:39+0000",
+      "url": "https://www.facebook.com/reel/1480168677394140/",
+      "text": "Un domingo en San Telmo, a pie y en tres paradas: la feria de antigüedades de la calle Defensa, el Mercado de San Telmo (hierro del siglo XIX y comida) y el cie",
+      "reactions": 0,
+      "comments": 0,
+      "shares": 0
+    },
     {
       "id": "1483709388158492_122101876935566504",
       "createdAt": "2026-12-03T15:02:50+0000",
