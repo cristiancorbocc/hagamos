@@ -1,10 +1,19 @@
 {
-  "fetchedAt": "2026-12-03T19:19:20.940Z",
+  "fetchedAt": "2026-12-03T20:59:42.365Z",
   "account": {
     "followers": 0,
     "likes": 0
   },
   "posts": [
+    {
+      "id": "1483709388158492_122102112921566504",
+      "createdAt": "2026-12-03T20:59:37+0000",
+      "url": "https://www.facebook.com/122101960371566504/posts/122102112921566504",
+      "text": "Qué hacer en Buenos Aires según tu gusto: jazz, colores, tranquilidad o competir. ¿Cuál es el tuyo? Guardalo para el finde y mandáselo a quien siempre dice \"hag",
+      "reactions": 0,
+      "comments": 0,
+      "shares": 0
+    },
     {
       "id": "1483709388158492_122101971123566504",
       "createdAt": "2026-12-03T17:25:39+0000",
