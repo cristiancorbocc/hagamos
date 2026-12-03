@@ -1,8 +1,9 @@
 {
-  "fetchedAt": "2026-12-03T17:50:06.244Z",
+  "fetchedAt": "2026-12-03T19:19:21.335Z",
+  "warning": "sin comentarios: GET https://www.googleapis.com/youtube/v3/commentThreads?part=snippet,replies&maxResults=50&textFormat=plainText&videoId=aLEh1yHYPA8 → Request had insufficient ",
   "account": {
     "viewCount": "0",
-    "subscriberCount": "2",
+    "subscriberCount": "3",
     "hiddenSubscriberCount": false,
     "videoCount": "5"
   },
@@ -34,7 +35,7 @@
       "title": "¿Adiviná dónde es? #Shorts",
       "publishedAt": "2026-12-03T14:07:42Z",
       "privacy": "public",
-      "viewCount": "196",
+      "viewCount": "195",
       "likeCount": "2",
       "dislikeCount": "0",
       "favoriteCount": "0",
@@ -45,7 +46,7 @@
       "title": "Un domingo en San Telmo #Shorts",
       "publishedAt": "2026-12-03T14:07:42Z",
       "privacy": "public",
-      "viewCount": "198",
+      "viewCount": "216",
       "likeCount": "1",
       "dislikeCount": "0",
       "favoriteCount": "0",
@@ -56,7 +57,7 @@
       "title": "¿Tigre o Jardín Japonés? #Shorts",
       "publishedAt": "2026-12-03T14:07:33Z",
       "privacy": "public",
-      "viewCount": "32",
+      "viewCount": "145",
       "likeCount": "0",
       "dislikeCount": "0",
       "favoriteCount": "0",
