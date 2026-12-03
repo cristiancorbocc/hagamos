@@ -1,4 +1,27 @@
 {
-  "fetchedAt": "2026-12-03T16:35:03.474Z",
-  "error": "GET https://graph.facebook.com/v23.0/1483709388158492/posts?fields=id,created_time,permalink_url,message,shares,reactions.summary(true).limit(0),comments.summar"
+  "fetchedAt": "2026-12-03T17:05:30.278Z",
+  "warning": "sin reacciones ni comentarios: (#10) This endpoint requires the 'pages_read_user_content' permission or the 'Page Public Content Access' feature. Refer to https://developers.facebook.com/docs/apps/review/login-permissions#manage-pa",
+  "account": {
+    "followers": 0,
+    "likes": 0
+  },
+  "posts": [
+    {
+      "id": "1483709388158492_122101940463566504",
+      "createdAt": "2026-12-03T16:35:13+0000",
+      "url": "https://www.facebook.com/reel/1691361412564911/",
+      "text": "Un domingo en San Telmo, en tres paradas. ¿Con quién lo hacés? El plan completo en chehagamos.com #SanTelmo #BuenosAires\n\nTodo el plan: https://www.chehagamos.c",
+      "reactions": 0,
+      "comments": 0,
+      "shares": 0
+    },
+    {
+      "id": "1483709388158492_122101876935566504",
+      "createdAt": "2026-12-03T15:02:50+0000",
+      "url": "https://www.facebook.com/122101960371566504/posts/122101876935566504?substory_index=1167003322464078",
+      "reactions": 0,
+      "comments": 0,
+      "shares": 0
+    }
+  ]
 }
