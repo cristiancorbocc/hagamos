@@ -2,6 +2,7 @@
 // Sirve para los videos que llegan a la bandeja de TikTok: TikTok no deja precargar su texto por API, así que el
 // video se arma para entenderse solo y esta página es opcional: si el dueño quiere sumar texto, toca Copiar y lo pega.
 // La escribe render.mjs cada vez que dibuja placas: public/redes/p/textos.html (sale con el sitio).
+// Estilo y script van en archivos aparte (textos.css, textos.js): la política de seguridad del sitio bloquea lo inline.
 import { existsSync, readFileSync, readdirSync, writeFileSync } from 'node:fs';
 import { QUEUE_FILE } from './validate.mjs';
 
@@ -69,22 +70,7 @@ export function captionsHtml(entries) {
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="robots" content="noindex, nofollow">
 <title>Textos y links para redes · Che, hagamos</title>
-<style>
-  :root { color-scheme: light; }
-  body { margin: 0; font: 16px/1.45 system-ui, sans-serif; background: #FFF7F2; color: #121212; }
-  main { max-width: 560px; margin: 0 auto; padding: 20px 16px 48px; }
-  h1 { font-size: 22px; margin: 0 0 4px; }
-  .intro { margin: 0 0 20px; color: #555; }
-  .download { display: inline-block; margin: 4px 0 10px; padding: 10px 16px; border-radius: 10px; background: #FF4F1F; color: #fff; font-weight: 700; text-decoration: none; }
-  article { background: #fff; border-radius: 14px; padding: 16px; margin: 0 0 16px; box-shadow: 0 1px 3px rgba(0,0,0,.08); }
-  .when { margin: 0; font-size: 13px; color: #FF4A1C; font-weight: 700; text-transform: capitalize; }
-  h2 { font-size: 18px; margin: 4px 0 10px; }
-  .label { margin: 14px 0 6px; font-size: 14px; font-weight: 700; }
-  input { width: 100%; box-sizing: border-box; font: inherit; font-size: 14px; border: 1px solid #ddd; border-radius: 10px; padding: 10px; }
-  textarea { width: 100%; box-sizing: border-box; font: inherit; font-size: 15px; border: 1px solid #ddd; border-radius: 10px; padding: 10px; resize: vertical; }
-  button { margin-top: 10px; width: 100%; padding: 14px; font: inherit; font-weight: 700; color: #fff; background: #FF4A1C; border: 0; border-radius: 10px; }
-  button.ok { background: #121212; }
-</style>
+<link rel="stylesheet" href="/redes/p/textos.css">
 </head>
 <body>
 <main>
@@ -92,17 +78,7 @@ export function captionsHtml(entries) {
 <p class="intro">TikTok: tocá Copiar, abrí TikTok, pegá el texto en la publicación que llegó a la bandeja y tocá Publicar. Instagram: en la historia del día, sumá el sticker de Link y pegá el link copiado.</p>
 ${cards || '<p>No hay publicaciones en cola.</p>'}
 </main>
-<script>
-document.addEventListener('click', async (e) => {
-  const b = e.target.closest('button[data-copy]');
-  if (!b) return;
-  const t = document.getElementById(b.dataset.copy);
-  try { await navigator.clipboard.writeText(t.value); } catch { t.select(); document.execCommand('copy'); }
-  const label = b.textContent;
-  b.textContent = '¡Copiado!'; b.classList.add('ok');
-  setTimeout(() => { b.textContent = label; b.classList.remove('ok'); }, 2000);
-});
-</script>
+<script src="/redes/p/textos.js" defer></script>
 </body>
 </html>
 `;
