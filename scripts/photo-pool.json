@@ -540,6 +540,21 @@
     "Recoleta Buenos Aires"
    ],
    "count": 1
+  },
+  "historia-colon": {
+   "queries": [
+    "Teatro Colón cúpula de la sala",
+    "Teatro Colón Salón Dorado",
+    "Teatro Colon ca 1908 AGN"
+   ],
+   "count": 2,
+   "illustrative": true,
+   "exclude": [
+    "(Teatro Colón) Salón Dorado (7).JPG",
+    "(Teatro Colón) Salón Dorado (4).JPG",
+    "(Teatro Colón) Salón Dorado (3).JPG",
+    "Teatro Colon (ca 1908, AGN).jpg"
+   ]
   }
  }
 }

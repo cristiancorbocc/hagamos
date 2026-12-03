@@ -166,7 +166,7 @@ describe('tablero de resultados', () => {
     for (let i = 1; i < dates.length; i++) expect((dates[i]! - dates[i - 1]!) / 864e5, 'dos historias muy seguidas').toBeGreaterThanOrEqual(14);
   });
   it('una historia lleva fuentes web y se cuenta sin marketing', () => {
-    const base = { date: '2026-12-04', publishAt: '17:30', pillar: 'Lugar con historia', link: 'https://www.chehagamos.com/lugares/teatro-colon', experimento: { hipotesis: 'h', cambio: 'c' }, slides: [{ kind: 'cover', title: '¿Por qué se llama Colón?' }, { kind: 'closing' }], instagram: { format: 'carousel', caption: 'c en chehagamos.com' }, tiktok: { title: 't', caption: 'c' } };
+    const base = { date: '2026-12-04', publishAt: '17:30', pillar: 'Lugar con historia', link: 'https://www.chehagamos.com/lugares/teatro-colon', experimento: { hipotesis: 'h', cambio: 'c' }, slides: [{ kind: 'cover', title: '¿Por qué se llama Colón?' }, { kind: 'closing' }], instagram: { format: 'reel', caption: 'c en chehagamos.com' }, tiktok: { format: 'video', title: 't', caption: 'c' } };
     expect(validatePost({ ...base, sources: ['content/places'] }).join(' ')).toMatch(/fuente web/);
     expect(validatePost({ ...base, sources: ['https://es.wikipedia.org/wiki/Teatro_Col%C3%B3n'] })).toEqual([]);
     const folleto = { ...base, sources: ['https://x.org'], slides: [{ kind: 'cover', title: 'Un teatro imperdible' }, { kind: 'closing' }] };
@@ -194,6 +194,31 @@ describe('dos publicaciones por día', () => {
     expect(validatePost({ ...base, date: '2026-12-02', tiktok })).toEqual([]);
     expect(validatePost({ ...base, tiktok, instagram: { format: 'carousel', caption: 'Planes en chehagamos.com' } })).toEqual([]);
     expect(validatePost(base).join(' ')).toMatch(/al menos a Instagram o a TikTok/);
+  });
+});
+
+describe('nivel profesional (desde el 04/12)', () => {
+  const base = {
+    date: '2026-12-04',
+    publishAt: '12:30',
+    pillar: 'x',
+    link: 'https://www.chehagamos.com/agenda',
+    sources: ['a'],
+    experimento: { hipotesis: 'h', cambio: 'c' },
+    instagram: { format: 'reel', caption: 'Planes en chehagamos.com' },
+    tiktok: { format: 'video', title: 'Planes', caption: 'Planes en BA' },
+  };
+  const foto = { photo: '/lugares/rosedal.webp', credit: 'Foto: x / Wikimedia Commons (CC BY 2.5 AR)' };
+  it('pasa con fotos en cada dato, video y cierre al sitio', () => {
+    expect(validatePost({ ...base, slides: [{ kind: 'cover', title: 'a' }, { kind: 'item', title: 'b', ...foto }, { kind: 'closing' }] })).toEqual([]);
+  });
+  it('frena una placa de plan sin foto, un carrusel sin video, un skip sin motivo y un cierre que no lleva al sitio', () => {
+    const slides = [{ kind: 'cover', title: 'a' }, { kind: 'item', title: 'b' }, { kind: 'closing', title: 'Comentá', subtitle: 'A o B' }];
+    const e = validatePost({ ...base, slides, instagram: { format: 'carousel', caption: 'en chehagamos.com' }, tiktok: { ...base.tiktok, format: 'photo' }, youtube: { skip: true } }).join(' ');
+    expect(e).toMatch(/lleva su foto/);
+    expect(e).toMatch(/sale también en video/);
+    expect(e).toMatch(/youtube.motivo/);
+    expect(e).toMatch(/el cierre lleva al sitio/);
   });
 });
 

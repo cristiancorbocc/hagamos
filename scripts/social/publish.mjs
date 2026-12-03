@@ -665,6 +665,13 @@ export async function main() {
   if (backlog.length && ytReady() && !state.ytLocked) {
     for (const stem of [...backlog]) {
       if (ytLeft(state, now.date) <= 0) break;
+      // Los ejemplos de formato son modelos para el equipo, no publicaciones: no van al canal (el 03/12 subieron y
+      // duplicaron la del día y gastaron la cuota de YouTube).
+      if (stem.startsWith('ejemplo-')) {
+        backlog.splice(backlog.indexOf(stem), 1);
+        report.push(`YouTube: ${stem} sale de la fila (los ejemplos no se publican)`);
+        continue;
+      }
       const { post: postFile, video } = backlogPaths(stem);
       if (!existsSync(postFile) || !existsSync(video)) {
         report.push(`YouTube: ${stem} sale de la fila (ya no está el video)`);

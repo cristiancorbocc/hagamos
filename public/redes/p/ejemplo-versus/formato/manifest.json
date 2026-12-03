@@ -14,5 +14,22 @@
       "motion": "none",
       "slide": 1
     }
-  ]
+  ],
+  "calidad": {
+    "fotos": [
+      {
+        "photo": "/lugares/jardin-japones.webp",
+        "source": "3705×2772",
+        "upscale": 0.38,
+        "mode": "sangre"
+      },
+      {
+        "photo": "/lugares/tigre.webp",
+        "source": "2816×2112",
+        "upscale": 0.5,
+        "mode": "sangre"
+      }
+    ],
+    "maxUpscale": 1.15
+  }
 }

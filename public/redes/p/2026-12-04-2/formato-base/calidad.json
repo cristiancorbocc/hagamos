@@ -1,0 +1,41 @@
+{
+  "fotos": [
+    {
+      "photo": "/fotos/pool/sala-teatro-colon-06.webp",
+      "source": "3840×2560",
+      "upscale": 0.75,
+      "mode": "sangre"
+    },
+    {
+      "photo": "/fotos/pool/hero-colon-01.webp",
+      "source": "3840×2560",
+      "upscale": 0.75,
+      "mode": "sangre"
+    },
+    {
+      "photo": "/fotos/pool/sala-teatro-colon-03.webp",
+      "source": "3840×2560",
+      "upscale": 0.75,
+      "mode": "sangre"
+    },
+    {
+      "photo": "/fotos/pool/historia-colon-01.webp",
+      "source": "2912×4368",
+      "upscale": 0.44,
+      "mode": "sangre"
+    },
+    {
+      "photo": "/fotos/pool/sala-teatro-colon-02.webp",
+      "source": "2999×1986",
+      "upscale": 0.97,
+      "mode": "sangre"
+    },
+    {
+      "photo": "/fotos/pool/historia-colon-02.webp",
+      "source": "3840×5760",
+      "upscale": 0.33,
+      "mode": "sangre"
+    }
+  ],
+  "maxUpscale": 1.15
+}

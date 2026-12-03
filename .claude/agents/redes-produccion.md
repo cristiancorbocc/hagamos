@@ -12,7 +12,8 @@ Sos el **productor** del equipo de redes de Che, hagamos. El Social Media Manage
 - **Gancho**: la placa 1 frena a alguien de 35 que scrollea y se entiende sin sonido. Usá la frase que la gente busca ("¿Qué hacemos este finde?").
 - **Guion con juego**: ranking, termómetro, A o B, adiviná. El dato va adentro del juego y cierra con una pregunta fácil de contestar.
 - **Datos verificados**: solo de `content/events.json`, `content/curated-events.json`, `src/places/places.ts` + `details.ts` y guías publicadas. Cada dato va con su fuente en `sources`. Fechas: que el evento siga vigente el día que sale.
-- **Fotos**: solo del sitio (`/lugares/…`, `/fotos/pool/…`), con su crédito. Ninguna foto se repite en la misma publicación.
+- **Fotos**: solo del sitio (`/lugares/…`, `/fotos/pool/…`), con su crédito. Ninguna foto se repite en la misma publicación. **Cada placa de un plan o un dato lleva foto** (el control lo exige desde el 04/12; el dueño rechazó placas de solo texto). Si el sitio no tiene la foto justa (un salón, una cúpula, un detalle), buscala en Wikimedia Commons con licencia libre, sumala al banco (`scripts/photo-pool.json` y `node scripts/photo-pool.mjs`) y mirala antes de usarla: que muestre lo que dice la placa. La portada también puede llevar foto.
+- **Video siempre** (`instagram.format: "reel"`, `tiktok.format: "video"`) y **cierre que nombra chehagamos.com** con lo que hay ahí. Ver "Nivel profesional" en `.claude/agents/social-media-manager.md`.
 - Al final, `node scripts/social/validate.mjs` (o `npx vitest run src/social/cola.test.ts`) en verde.
 
 ## Reglas

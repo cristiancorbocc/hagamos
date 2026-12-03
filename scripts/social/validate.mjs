@@ -12,6 +12,8 @@ export const OLD_SLOTS = ['10:00', '12:30', '19:30', '22:00'];
 export const slotsFor = (date = '') => (date < '2026-12-04' ? OLD_SLOTS : SLOTS);
 const HASHTAG = /#[\p{L}\p{N}_]+/gu;
 export const HISTORY_PILLAR = 'Lugar con historia';
+/** Desde esta fecha: cada dato con foto, todo en video (también a YouTube) y el cierre lleva al sitio. */
+export const NIVEL_PRO = '2026-12-04';
 /** Adjetivos de folleto: en una historia, el valor lo cuentan los hechos. */
 const MARKETING = /imperdible|incre[ií]ble|m[aá]gic[oa]|espectacular|inolvidable|no te lo pod[eé]s perder|[uú]nic[oa] en el mundo|joya|experiencia [uú]nica|sumergite|vibrante/i;
 
@@ -55,6 +57,14 @@ export function validatePost(p) {
   // El video se publica en TikTok sin texto y se mira sin sonido: arranca con el gancho y termina con el cierre.
   const isVideo = p.instagram?.format === 'reel' || p.tiktok?.format === 'video';
   if (isVideo && (slides[0]?.kind !== 'cover' || slides.at(-1)?.kind !== 'closing')) e.push('el video empieza con una placa cover (gancho) y termina con closing');
+  // Nivel profesional (dueño, 03/12/2026: “no hay placas, queda desprolijo”; “YouTube no implementó el material”).
+  if ((p.date ?? '') >= NIVEL_PRO) {
+    for (const [i, s] of slides.entries()) if (s.kind === 'item' && !s.photo) e.push(`placa ${i + 1}: cada placa de un plan o un dato lleva su foto (nada de placas de solo texto)`);
+    if (!isVideo) e.push('cada publicación sale también en video (reel en Instagram o video en TikTok): así llega a YouTube');
+    if (p.youtube?.skip && !p.youtube?.motivo) e.push('youtube.skip necesita youtube.motivo (por qué no va al canal)');
+    const close = slides.find((s) => s.kind === 'closing');
+    if (close && (close.title || close.subtitle) && !/chehagamos\.com/.test(`${close.title ?? ''} ${close.subtitle ?? ''}`)) e.push('el cierre lleva al sitio: nombrá chehagamos.com en el título o el subtítulo');
+  }
   const ig = p.instagram;
   if (!ig && !p.tiktok) e.push('la publicación tiene que ir al menos a Instagram o a TikTok');
   if (ig && !ig.caption) e.push('falta instagram.caption');

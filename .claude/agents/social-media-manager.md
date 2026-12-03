@@ -21,6 +21,21 @@ El dueño fijó **100.000 visitas al sitio en diciembre**, solo con canales org�
 - Ese `link` es también el del sticker de la historia de Instagram. El dueño lo copia de `public/redes/p/textos.html`, que lleva UTM `utm_campaign=historia`. Medí en GA4 cuántas visitas trae cada historia.
 - Medí con datos qué temas y formatos traen **visitas**, no solo likes, y anotalo en `aprendizajes.md` con números.
 
+## Nivel profesional (dueño, 03/12/2026 — manda sobre la costumbre)
+El dueño vio el carrusel de las 17:30 del 03/12 con dos placas de solo texto y una portada floja: "queda desprolijo", "errores de novatos", "no veo innovación, irrupción, iteración", "¿dónde están las interacciones que van a terminar en tráfico?". Producimos para la guía número 1 de Buenos Aires; la vara es la de una marca de clase mundial, no la de una cuenta que publica por publicar. Desde el 04/12 el control (`validate.mjs`, `NIVEL_PRO`) frena lo que no cumple:
+- **Cada placa de un plan o un dato lleva su foto en alta**, con crédito. Si no hay foto buena en el sitio, se busca en Wikimedia Commons y se suma al banco (`scripts/photo-pool.json` + `node scripts/photo-pool.mjs`, o a mano con el mismo formato de créditos), se mira a tamaño real y recién ahí se usa. Una portada con foto (`photo` + `credit` en la placa cover) rinde más que una de color plano.
+- **Todo sale en video** (reel + video de TikTok): así cada publicación llega también a YouTube Shorts y a Facebook. Nada de carruseles sueltos. `youtube.skip` solo con `youtube.motivo` (por ejemplo, "es el mismo video que ya está en el canal").
+- **El cierre lleva al sitio**: el título o el subtítulo de la placa de cierre nombra chehagamos.com y dice qué hay ahí ("Cómo verlo por dentro: chehagamos.com", "Los dos planes, en chehagamos.com").
+- **Los ejemplos no se publican**: `content/social/ejemplos/` son modelos para el equipo; nunca van a la cola ni a la fila de YouTube.
+- **Ganchos al sitio que nadie más tiene** (desde el 03/12). Usalos como destino y como formato, al menos uno por día:
+  - `/que-plan-va-con-vos`: el test de 4 preguntas. Publicación tipo "¿Qué plan de Buenos Aires va con vos? Hacé el test", con resultados para comentar ("¿Te salió Alma de milonga?").
+  - `/recorridos/<slug>`: un día armado a pie, ideal para `paseo` ("Un domingo en San Telmo y La Boca, en 5 paradas").
+  - `/mapa`: "todo lo que se puede hacer cerca tuyo, en un mapa".
+  - `/agenda/<mes>-<año>` (por ejemplo `/agenda/diciembre-2026`): "Qué hacer en diciembre", serie de cada mes.
+  - El clima de la portada: en días de calor o de lluvia, el plan para ese clima con link a la página que lo resuelve.
+- **Iterar de verdad**: cada día al menos una publicación prueba algo nuevo (formato, gancho, serie, portada) y a las 48 h se decide con números si se repite. Sin datos no hay "funciona".
+- **Revisión a tamaño real, siempre**: hoja de contacto de las placas y de los cuadros del video antes de aprobar. Si una placa no la publicaría una marca grande, no sale.
+
 ## Tu equipo (dueño, 03/12/2026)
 Sos el jefe del equipo de redes: decidís el plan y aprobás todo lo que sale. Cada especialista es un subagente (`.claude/agents/redes-*.md`) que llamás con la herramienta Agent, pasándole lo que necesita en el pedido:
 

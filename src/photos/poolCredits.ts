@@ -1630,5 +1630,19 @@ export const POOL_CREDITS: Readonly<Record<string, { file: string; author: strin
   "license": "CC BY-SA 4.0",
   "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
   "page": "https://commons.wikimedia.org/wiki/File:Vista_desde_el_aire_del_Cementerio_de_la_Recoleta_01.jpg"
+ },
+ "historia-colon-01": {
+  "file": "Teatro Colón - Salón Dorado (1).jpg",
+  "author": "Gobierno de la Ciudad de Buenos Aires",
+  "license": "CC BY 2.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by/2.0",
+  "page": "https://commons.wikimedia.org/wiki/File:Teatro_Col%C3%B3n_-_Sal%C3%B3n_Dorado_(1).jpg"
+ },
+ "historia-colon-02": {
+  "file": "Argentina - Buenos Aires - Teatro Colón (cúpula de la sala).JPG",
+  "author": "Leandro Kibisz",
+  "license": "CC BY-SA 4.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+  "page": "https://commons.wikimedia.org/wiki/File:Argentina_-_Buenos_Aires_-_Teatro_Col%C3%B3n_(c%C3%BApula_de_la_sala).JPG"
  }
 };

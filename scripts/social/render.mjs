@@ -94,6 +94,22 @@ async function cover(slide, step = Infinity) {
   const layers = [];
   const title = await text(slide.title, { size: L.coverSize, color: T.coverInk, maxH: 640, width: L.width });
   const sub = slide.subtitle ? await text(slide.subtitle, { size: L.vertical ? 56 : 48, weight: 600, color: T.coverSub, maxH: 220, width: L.width }) : null;
+  if (slide.photo) {
+    // Portada con foto (desde el 04/12/2026, pedido del dueño: nada de placas vacías): foto a sangre, degradado y el
+    // título anclado abajo, como las placas del estilo foto.
+    if (!existsSync(`public${slide.photo}`)) throw new Error(`No existe la foto public${slide.photo}`);
+    layers.push({ input: await photoCover(slide.photo, W, L.h, { quality: QUALITY, frameTop: L.safeTop }), left: 0, top: 0 });
+    layers.push({ input: shade(L.h), left: 0, top: 0 });
+    const t = await text(slide.title, { size: L.coverSize, color: PAPER, maxH: 640, width: L.width });
+    let y = L.bottom - (sub ? sub.height + 40 : 0) - t.height;
+    layers.push({ input: await rect(120, 18, BRAND).png().toBuffer(), left: PAD, top: y - 60 });
+    layers.push({ input: t.input, left: PAD, top: y });
+    y += t.height + 40;
+    if (sub && step >= 1) layers.push({ input: (await text(slide.subtitle, { size: L.vertical ? 56 : 48, weight: 600, color: SUN, maxH: 220, width: L.width })).input, left: PAD, top: y });
+    if (slide.credit) layers.push(...(await creditBand(slide.credit, L.creditTop + 40)));
+    layers.push(...mark({ input: wordmarkSvg(300, { ink: PAPER, accent: BRAND }), left: W - PAD - 300, top: L.h - 110 }));
+    return rect(W, L.h, INK).composite(layers);
+  }
   const top = L.vertical ? centerTop(18 + 60 + title.height + (sub ? sub.height + 48 : 0)) + 78 : L.coverTop;
   layers.push({ input: title.input, left: PAD, top });
   if (sub && step >= 1) layers.push({ input: sub.input, left: PAD, top: top + title.height + 48 });
@@ -114,6 +130,12 @@ async function creditBand(credit, bottom) {
 
 const bodyText = (lines, color, maxH) => text(lines.join('\n'), { size: L.body, weight: 600, color, maxH, lineGap: 10, width: L.width });
 
+/** Degradado negro de abajo hacia arriba, para leer texto blanco sobre una foto a sangre. */
+const shade = (h) =>
+  Buffer.from(
+    `<svg xmlns="http://www.w3.org/2000/svg" width="${W}" height="${h}"><defs><linearGradient id="g" x1="0" y1="0" x2="0" y2="1"><stop offset="0.3" stop-color="#000" stop-opacity="0"/><stop offset="0.62" stop-color="#000" stop-opacity="0.72"/><stop offset="1" stop-color="#000" stop-opacity="0.94"/></linearGradient></defs><rect width="100%" height="100%" fill="url(#g)"/></svg>`,
+  );
+
 /** Fotos usadas en la tanda que se está dibujando (para el sello de calidad). */
 let QUALITY = [];
 const dedupe = (rows) => [...new Map(rows.map((r) => [`${r.photo}|${r.mode}|${r.upscale}`, r])).values()];
@@ -129,10 +151,7 @@ async function item(slide, n, total, step = Infinity) {
   if (photoFile && T.fullPhoto) {
     // Foto a sangre con degradado; el bloque de texto se ancla abajo y no se mueve entre pasos.
     layers.push({ input: await photo(L.h), left: 0, top: 0 });
-    const g = Buffer.from(
-      `<svg xmlns="http://www.w3.org/2000/svg" width="${W}" height="${L.h}"><defs><linearGradient id="g" x1="0" y1="0" x2="0" y2="1"><stop offset="0.3" stop-color="#000" stop-opacity="0"/><stop offset="0.62" stop-color="#000" stop-opacity="0.72"/><stop offset="1" stop-color="#000" stop-opacity="0.94"/></linearGradient></defs><rect width="100%" height="100%" fill="url(#g)"/></svg>`,
-    );
-    layers.push({ input: g, left: 0, top: 0 });
+    layers.push({ input: shade(L.h), left: 0, top: 0 });
     const badge = await text(`${n}/${total}`, { size: 34, color: T.accent, maxH: 60 });
     const title = await text(slide.title, { size: L.titleSize - 8, color: PAPER, maxH: 330, width: L.width });
     const full = slide.lines?.length ? await bodyText(slide.lines, PAPER, 320) : null;

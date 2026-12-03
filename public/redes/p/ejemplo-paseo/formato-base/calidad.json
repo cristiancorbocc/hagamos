@@ -1,0 +1,23 @@
+{
+  "fotos": [
+    {
+      "photo": "/lugares/feria-san-telmo.webp",
+      "source": "2040×3072",
+      "upscale": 0.63,
+      "mode": "sangre"
+    },
+    {
+      "photo": "/lugares/mercado-san-telmo.webp",
+      "source": "1744×1287",
+      "upscale": 0.62,
+      "mode": "enmarcada"
+    },
+    {
+      "photo": "/lugares/parque-lezama.webp",
+      "source": "3840×2563",
+      "upscale": 0.75,
+      "mode": "sangre"
+    }
+  ],
+  "maxUpscale": 1.15
+}

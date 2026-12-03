@@ -55,5 +55,46 @@
       "motion": "none",
       "slide": 7
     }
-  ]
+  ],
+  "calidad": {
+    "fotos": [
+      {
+        "photo": "/lugares/caminito.webp",
+        "source": "3402×2424",
+        "upscale": 0.48,
+        "mode": "enmarcada"
+      },
+      {
+        "photo": "/lugares/caminito.webp",
+        "source": "3402×2424",
+        "upscale": 0.79,
+        "mode": "sangre"
+      },
+      {
+        "photo": "/lugares/palacio-barolo.webp",
+        "source": "3840×5120",
+        "upscale": 0.56,
+        "mode": "sangre"
+      },
+      {
+        "photo": "/lugares/palacio-barolo.webp",
+        "source": "3840×5120",
+        "upscale": 0.38,
+        "mode": "sangre"
+      },
+      {
+        "photo": "/lugares/rosedal.webp",
+        "source": "3840×2560",
+        "upscale": 1.13,
+        "mode": "sangre"
+      },
+      {
+        "photo": "/lugares/rosedal.webp",
+        "source": "3840×2560",
+        "upscale": 0.75,
+        "mode": "sangre"
+      }
+    ],
+    "maxUpscale": 1.15
+  }
 }
