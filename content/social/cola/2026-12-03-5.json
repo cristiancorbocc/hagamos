@@ -1,0 +1,74 @@
+{
+  "date": "2026-12-03",
+  "publishAt": "14:15",
+  "horarioDelDueno": true,
+  "pillar": "Barrio en 1 minuto",
+  "formato": "paseo",
+  "estilo": "foto",
+  "music": "tango-de-manzana",
+  "link": "https://www.chehagamos.com/barrios/san-telmo",
+  "sources": [
+    "src/places/places.ts#feria-san-telmo",
+    "src/places/places.ts#mercado-san-telmo",
+    "src/places/places.ts#parque-lezama"
+  ],
+  "reemplaza": "2026-12-03-3 (borrada por el dueño: fotos pixeladas)",
+  "experimento": {
+    "hipotesis": "El mismo paseo en alta calidad retiene más que la versión pixelada",
+    "cambio": "fotos originales en alta"
+  },
+  "slides": [
+    {
+      "kind": "cover",
+      "title": "Un domingo en San Telmo",
+      "subtitle": "Tres paradas, a pie."
+    },
+    {
+      "kind": "item",
+      "title": "La feria de Defensa",
+      "lines": [
+        "Antigüedades y música, los domingos."
+      ],
+      "photo": "/lugares/feria-san-telmo.webp",
+      "credit": "Foto: Barcex / Wikimedia Commons (CC BY-SA 3.0)"
+    },
+    {
+      "kind": "item",
+      "title": "El Mercado de San Telmo",
+      "lines": [
+        "Hierro del siglo XIX y comida."
+      ],
+      "photo": "/lugares/mercado-san-telmo.webp",
+      "credit": "Foto: Elsapucai / Wikimedia Commons (dominio público)"
+    },
+    {
+      "kind": "item",
+      "title": "Cierre en Parque Lezama",
+      "lines": [
+        "Barranca, sombra y mate."
+      ],
+      "photo": "/lugares/parque-lezama.webp",
+      "credit": "Foto: Roberto Fiadone / Wikimedia Commons (CC BY-SA 4.0)"
+    },
+    {
+      "kind": "closing",
+      "title": "¿Con quién hacés este paseo?",
+      "subtitle": "El plan completo, en chehagamos.com"
+    }
+  ],
+  "instagram": {
+    "format": "reel",
+    "caption": "Un domingo en San Telmo, en tres paradas: la feria de Defensa, el Mercado y el cierre en Parque Lezama. ¿Con quién lo hacés? Guardalo para el domingo. El plan completo en chehagamos.com #SanTelmo #BuenosAires"
+  },
+  "facebook": {
+    "text": "Un domingo en San Telmo, a pie y en tres paradas: la feria de antigüedades de la calle Defensa, el Mercado de San Telmo (hierro del siglo XIX y comida) y el cierre en Parque Lezama. ¿Con quién lo harías? #SanTelmo"
+  },
+  "tiktok": {
+    "format": "video",
+    "title": "Un domingo en San Telmo",
+    "caption": "Tres paradas a pie: feria, mercado y parque. ¿Con quién lo hacés? #SanTelmo #BuenosAires"
+  },
+  "youtube": {
+    "title": "Un domingo en San Telmo: feria, mercado y Parque Lezama #Shorts"
+  }
+}
