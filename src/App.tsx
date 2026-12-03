@@ -11,6 +11,7 @@ import { HomePage } from './pages/HomePage';
 import { IdeaDetailPage } from './pages/IdeaDetailPage';
 import { IdeasPage } from './pages/IdeasPage';
 import { NotFoundPage } from './pages/NotFoundPage';
+import { MonthPage } from './pages/MonthPage';
 import { SavedPage } from './pages/SavedPage';
 import { RouterProvider, matchRoute, useRouter } from './router';
 import { ssrComponents } from './ssrComponents';
@@ -28,6 +29,8 @@ const LazyHow = lazy(() => import('./pages/HowItWorksPage').then((m) => ({ defau
 const LazySearch = lazy(() => import('./pages/SearchPage').then((m) => ({ default: m.SearchPage })));
 const LazyLegal = lazy(() => import('./pages/LegalPages').then((m) => ({ default: m.LegalPage })));
 const LazyEnglish = lazy(() => import('./pages/EnglishPage').then((m) => ({ default: m.EnglishPage })));
+// Mapa (con la lista de lugares y sus coordenadas): se baja solo al abrirlo.
+const LazyMap = lazy(() => import('./pages/MapPage').then((m) => ({ default: m.MapPage })));
 const LazyBlog = lazy(() => import('./pages/BlogPage').then((m) => ({ default: m.BlogRoute })));
 
 function Routes() {
@@ -78,6 +81,16 @@ function Routes() {
       const landing = landingFromPath(route.path);
       return landing ? <AgendaPage key={landing.path} landing={landing} /> : <NotFoundPage />;
     }
+    case 'map': {
+      const P = ssrComponents.Map ?? LazyMap;
+      return (
+        <Suspense fallback={<p role="status">Cargando…</p>}>
+          <P />
+        </Suspense>
+      );
+    }
+    case 'month':
+      return <MonthPage key={route.ym} ym={route.ym} />;
     case 'blog': {
       const Blog = ssrComponents.Blog ?? LazyBlog;
       return (

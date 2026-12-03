@@ -1,0 +1,168 @@
+import { PageHeading } from '../components/PageHeading';
+import { AGENDA_EVENTS, agendaPath, displayTitle, formatDates } from '../events/agenda';
+import { CATEGORY_INFO, categoryPath, groupByCategory } from '../events/categories';
+import { todayInBuenosAires, type AgendaEvent } from '../events/importer';
+import { monthEvents, monthName, monthPath, monthsFor, monthSummary } from '../events/month';
+import { eventPhoto } from '../photos/eventPhoto';
+import { Link } from '../router';
+import { NotFoundPage } from './NotFoundPage';
+
+/** Cuántas actividades por tipo antes de mandar a la agenda completa. */
+const PER_CATEGORY = 4;
+
+function EventLink({ e, today }: { e: AgendaEvent; today: string }) {
+  const photo = eventPhoto(e, AGENDA_EVENTS);
+  return (
+    <Link to={agendaPath(e.id)} className="city-item">
+      {photo && <img className="city-thumb" src={photo.src} alt="" width={160} height={100} loading="lazy" decoding="async" />}
+      <span className="city-when">{formatDates(e, today)}</span>
+      <span className="city-title">{displayTitle(e.title)}</span>
+      <span className="city-where">
+        {e.category}
+        {e.venue ? ` · ${e.venue}` : ''}
+        {e.free === true ? ' · Gratis' : ''}
+      </span>
+    </Link>
+  );
+}
+
+/** /agenda/diciembre-2026: qué hacer en el mes, con la agenda verificada (el mes actual y el siguiente). */
+export function MonthPage({ ym, events = AGENDA_EVENTS, now }: { ym: string; events?: readonly AgendaEvent[]; now?: Date }) {
+  const today = todayInBuenosAires(now ?? new Date());
+  const [current, next] = monthsFor(today) as [string, string];
+  if (ym !== current && ym !== next) return <NotFoundPage />;
+  const name = monthName(ym);
+  const list = monthEvents(events, ym, today);
+  const summary = monthSummary(events, ym, today);
+  const soon = list.slice(0, 6);
+  const free = list.filter((e) => e.free === true).slice(0, 6);
+  const groups = groupByCategory(list).filter((g) => !/^otr/i.test(CATEGORY_INFO[g.category]?.label ?? ''));
+  const other = ym === current ? next : current;
+
+  return (
+    <div className="agenda">
+      <PageHeading title={`Qué hacer en ${name} en Buenos Aires`} />
+      <p className="lead lead--small">
+        {summary?.text ?? `Todavía no hay actividades cargadas para ${name}. La agenda se actualiza todos los días: volvé pronto o mirá lo que hay esta semana.`}
+      </p>
+      <nav className="when-links" aria-label="Atajos de la agenda">
+        <Link to="/agenda/hoy" className="btn btn--chip">
+          Hoy
+        </Link>
+        <Link to="/agenda/este-finde" className="btn btn--chip">
+          Este finde
+        </Link>
+        <Link to="/agenda/gratis" className="btn btn--chip">
+          Gratis
+        </Link>
+        <Link to={monthPath(other)} className="btn btn--chip">
+          {monthName(other).replace(/^./, (c) => c.toUpperCase())}
+        </Link>
+      </nav>
+
+      {soon.length > 0 && (
+        <section className="home-city" aria-labelledby="mes-pronto">
+          <h2 id="mes-pronto" className="section-title">
+            Lo próximo de {name}
+          </h2>
+          <ul className="city-list">
+            {soon.map((e) => (
+              <li key={e.id}>
+                <EventLink e={e} today={today} />
+              </li>
+            ))}
+          </ul>
+        </section>
+      )}
+
+      {free.length > 0 && (
+        <section className="home-city" aria-labelledby="mes-gratis">
+          <div className="section-head">
+            <h2 id="mes-gratis" className="section-title">
+              Gratis en {name}
+            </h2>
+            <Link to="/agenda/gratis" className="section-link">
+              Ver todo lo gratis
+            </Link>
+          </div>
+          <ul className="city-list">
+            {free.map((e) => (
+              <li key={e.id}>
+                <EventLink e={e} today={today} />
+              </li>
+            ))}
+          </ul>
+        </section>
+      )}
+
+      {groups.map((g) => {
+        const id = `mes-${CATEGORY_INFO[g.category]?.slug ?? 'otros'}`;
+        return (
+          <section key={g.category} className="home-city" aria-labelledby={id}>
+            <div className="section-head">
+              <h2 id={id} className="section-title">
+                {CATEGORY_INFO[g.category]?.label ?? g.category} en {name}
+              </h2>
+              <Link to={categoryPath(g.category)} className="section-link">
+                Ver {g.events.length}
+              </Link>
+            </div>
+            <ul className="city-list">
+              {g.events.slice(0, PER_CATEGORY).map((e) => (
+                <li key={e.id}>
+                  <EventLink e={e} today={today} />
+                </li>
+              ))}
+            </ul>
+          </section>
+        );
+      })}
+
+      <section className="home-city" aria-labelledby="mes-guias">
+        <h2 id="mes-guias" className="section-title">
+          Para armar el mes
+        </h2>
+        <ul>
+          {ym.endsWith('-12') && (
+            <li>
+              <Link to="/blog/que-hacer-en-navidad-y-ano-nuevo-en-buenos-aires">Qué hacer en Navidad y Año Nuevo</Link>
+            </li>
+          )}
+          {/-(12|01|02)$/.test(ym) && (
+            <li>
+              <Link to="/blog/que-hacer-en-verano-en-buenos-aires">Qué hacer en verano si te quedás en la ciudad</Link>
+            </li>
+          )}
+          <li>
+            <Link to="/blog/que-hacer-un-domingo-en-buenos-aires">Qué hacer un domingo: ferias, parques y planes</Link>
+          </li>
+          <li>
+            <Link to="/blog/que-hacer-gratis-en-buenos-aires">Qué hacer gratis en Buenos Aires</Link>
+          </li>
+          <li>
+            <Link to="/lugares">Lugares para ir cualquier día, barrio por barrio</Link>
+          </li>
+        </ul>
+      </section>
+
+      {summary && (
+        <section className="home-city" aria-labelledby="mes-faq">
+          <h2 id="mes-faq" className="section-title">
+            Preguntas frecuentes
+          </h2>
+          <dl className="faq">
+            {summary.faq.map((f) => (
+              <div key={f.q} className="faq-item">
+                <dt>{f.q}</dt>
+                <dd>{f.a}</dd>
+              </div>
+            ))}
+          </dl>
+        </section>
+      )}
+      <p className="agenda-source">
+        Actividades verificadas en sus fuentes oficiales. Fechas y horarios pueden cambiar: confirmá en la fuente antes de ir.
+      </p>
+    </div>
+  );
+}

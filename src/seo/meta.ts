@@ -17,6 +17,7 @@ import { eventSummary } from '../events/eventSummary';
 import { eventPhoto } from '../photos/eventPhoto';
 import { startDateTime } from '../events/times';
 import { filterEvents } from '../events/agenda';
+import { monthEvents, monthName, monthPath, monthSlug, monthSummary, monthsFor } from '../events/month';
 import { barrioSlug, zoneOf } from '../events/zones';
 import { VISIT_FAQ, VISIT_PATH } from '../visit/visit';
 import { SALIDA_DESCRIPTION, SALIDA_FAQ, SALIDA_PATH, SALIDA_TITLE } from '../events/salidaPage';
@@ -430,6 +431,31 @@ function landingPages(events: readonly AgendaEvent[], today: string): PageMeta[]
   });
 }
 
+/** Qué hacer en el mes actual y en el siguiente (/agenda/diciembre-2026), si hay actividades. */
+function monthPages(events: readonly AgendaEvent[], today: string): PageMeta[] {
+  return monthsFor(today).flatMap<PageMeta>((ym) => {
+    const summary = monthSummary(events, ym, today);
+    if (!summary) return [];
+    const name = monthName(ym);
+    const title = `Qué hacer en ${name} en Buenos Aires`;
+    return [
+      {
+        path: monthPath(ym),
+        file: `agenda/${monthSlug(ym)}.html`,
+        title: seoTitle(title, SITE_NAME),
+        description: clip(summary.text),
+        type: 'website' as const,
+        jsonLd: [
+          ...monthEvents(events, ym, today).slice(0, 30).map(eventLd),
+          faqLd(summary.faq.map((f) => ({ question: f.q, answer: f.a }))),
+          crumbsLd([['Agenda', '/agenda'], [title, monthPath(ym)]]),
+        ],
+        listed: true,
+      },
+    ];
+  });
+}
+
 /** /familia y una página por edad; solo si hay planes para familia en este build. */
 function familyPages(missions: readonly Mission[]): PageMeta[] {
   const all = familyPlans(missions);
@@ -536,6 +562,7 @@ export function seoPages(
     ...blogPages(),
     ...familyPages(missions),
     ...landingPages(events, today),
+    ...monthPages(events, today),
     ...presentCategories(events).map<PageMeta>((c) => {
       const list = events.filter((e) => e.category === c);
       return {
@@ -627,6 +654,16 @@ export function seoPages(
       description: clip(SALIDA_DESCRIPTION),
       type: 'website' as const,
       jsonLd: [faqLd(SALIDA_FAQ.map((f) => ({ question: f.q, answer: f.a }))), crumbsLd([['Armá tu salida', SALIDA_PATH]])],
+      listed: true,
+    },
+    {
+      path: '/mapa',
+      file: 'mapa.html',
+      title: seoTitle(`Mapa de planes en Buenos Aires: lugares y agenda`, SITE_NAME),
+      description:
+        'Mapa de Buenos Aires con museos, parques, ferias, bares notables y lo que hay esta semana en la agenda, por zona y sin pedir tu ubicación.',
+      type: 'website',
+      jsonLd: [crumbsLd([['Mapa', '/mapa']])],
       listed: true,
     },
     {

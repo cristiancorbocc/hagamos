@@ -13,6 +13,7 @@ import {
   type ReactNode,
 } from 'react';
 import { LANDINGS } from './events/landings';
+import { monthFromSlug } from './events/month';
 
 interface RouterValue {
   path: string;
@@ -98,6 +99,8 @@ export type Route =
   | { name: 'social' }
   | { name: 'family'; slug?: string }
   | { name: 'landing'; path: string }
+  | { name: 'month'; ym: string }
+  | { name: 'map' }
   | { name: 'visit' }
   | { name: 'salida' }
   | { name: 'places'; id?: string; barrio?: string }
@@ -119,6 +122,7 @@ export function matchRoute(path: string): Route {
   if (clean === '/de-visita') return { name: 'visit' };
   if (clean === '/arma-tu-salida') return { name: 'salida' };
   if (clean === '/buscar') return { name: 'search' };
+  if (clean === '/mapa') return { name: 'map' };
   if (clean === '/en') return { name: 'en' };
   if (clean === '/quienes-somos' || clean === '/privacidad' || clean === '/terminos') return { name: 'legal', page: clean.slice(1) };
   if (clean === '/lugares') return { name: 'places' };
@@ -135,6 +139,10 @@ export function matchRoute(path: string): Route {
   if (family?.[1]) return { name: 'family', slug: family[1] };
   // Páginas temáticas de la agenda (hoy, finde, gratis, zonas): antes que la página de una actividad.
   if (LANDING_PATHS.has(clean)) return { name: 'landing', path: clean };
+  // Qué hacer en un mes (/agenda/diciembre-2026): antes que la página de una actividad.
+  const month = /^\/agenda\/([a-z]+-\d{4})$/.exec(clean);
+  const ym = month?.[1] ? monthFromSlug(month[1]) : null;
+  if (ym) return { name: 'month', ym };
   const category = /^\/agenda\/categoria\/([a-z-]+)$/.exec(clean);
   if (category?.[1]) return { name: 'category', slug: category[1] };
   const event = /^\/agenda\/([^/]+)$/.exec(clean);

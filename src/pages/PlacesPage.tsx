@@ -1,5 +1,6 @@
 import { useEffect, useState } from 'react';
 import { PageHeading } from '../components/PageHeading';
+import { Link } from '../router';
 import { PlaceCard } from '../components/PlaceCard';
 import { PHOTO_CREDITS_ID, PLACES, PLACE_ZONES, placesIn, type PlaceZone } from '../places/places';
 import { PLACE_PHOTOS } from '../places/photos';
@@ -48,7 +49,7 @@ export function PlacesPage() {
       <PageHeading title="Lugares para ir en Buenos Aires" />
       <p className="lead lead--small">
         Museos, parques, ferias y paseos que valen la pena cualquier día, barrio por barrio, y escapadas cerca de la ciudad.
-        Para lo que tiene fecha, mirá la agenda.
+        Para lo que tiene fecha, mirá la agenda. <Link to="/mapa">Verlos en el mapa</Link>.
       </p>
 
       <div className="quick-audience chip-row" role="group" aria-label="Zona">

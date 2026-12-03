@@ -1525,6 +1525,49 @@ html:has(.toast--visible) {
   font-size: 0.875rem;
 }
 
+/* Mapa (/mapa): imagen propia de OpenStreetMap con puntos encima */
+.map-figure {
+  margin: var(--s3) 0 0;
+}
+
+.map-svg {
+  display: block;
+  width: 100%;
+  height: auto;
+  aspect-ratio: 1183 / 1288;
+  border-radius: var(--r-card);
+  border: 1px solid var(--border);
+  background: #f2efe9;
+}
+
+.map-pin {
+  fill: var(--brand);
+  stroke: #fff;
+  stroke-width: 2;
+  vector-effect: non-scaling-stroke;
+  cursor: pointer;
+}
+
+.map-pin--event {
+  fill: var(--ink);
+}
+
+.map-pin.is-on,
+.map-pin:focus-visible {
+  fill: var(--sun);
+  stroke: var(--ink);
+  outline: none;
+}
+
+.map-credit {
+  font-size: 0.75rem;
+  color: var(--ink-muted);
+}
+
+.map-list {
+  columns: 2 14rem;
+}
+
 /* ---------- Navegación: pestañas abajo en el celular, en línea en escritorio ---------- */
 
 .nav-icon {

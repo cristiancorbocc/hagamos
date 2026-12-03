@@ -8,6 +8,7 @@ import { AUDIENCE_HINT, AUDIENCE_LABEL } from '../domain/labels';
 import { SURPRISE_PREFERENCES } from '../domain/recommender';
 import { AGENDA_EVENTS, agendaPath, displayTitle, formatDates, highlights } from '../events/agenda';
 import { addDays, todayInBuenosAires } from '../events/importer';
+import { MONTHS, monthPath } from '../events/month';
 import type { Audience } from '../domain/types';
 import { Link, useRouter } from '../router';
 import { useAppState } from '../state/AppState';
@@ -125,6 +126,9 @@ export function HomePage() {
             <Link to="/agenda/gratis" className="btn btn--chip">
               Gratis
             </Link>
+            <Link to={monthPath(today.slice(0, 7))} className="btn btn--chip">
+              {MONTHS[Number(today.slice(5, 7)) - 1]!.replace(/^./, (c) => c.toUpperCase())}
+            </Link>
             <Link to="/agenda?cuando=todo" className="btn btn--chip">
               Elegir fecha
             </Link>
@@ -168,12 +172,12 @@ export function HomePage() {
           <img src={poolSrc('home-lugares', '01')} alt="" width={640} height={400} loading="lazy" decoding="async" />
           <span className="photo-tile-text">
             <strong>Lugares para ir</strong>
-            <span>Museos, parques, ferias y paseos barrio por barrio, y escapadas cerca.</span>
+            <span>Museos, parques, ferias y paseos barrio por barrio, y escapadas cerca. También en el mapa.</span>
           </span>
         </Link>
       </div>
       <p className="photo-note">
-        <a href={PHOTO_CREDITS_HREF}>Fotos: Wikimedia Commons</a>
+        <Link to="/mapa">Ver todo en el mapa</Link> · <a href={PHOTO_CREDITS_HREF}>Fotos: Wikimedia Commons</a>
       </p>
 
       <Suspense fallback={null}>

@@ -294,3 +294,12 @@ describe('Facebook', () => {
     expect(t).toMatch(/Música:/);
   });
 });
+
+describe('youtube: título', () => {
+  it('lleva #Shorts una sola vez', async () => {
+    // @ts-expect-error script .mjs sin tipos
+    const { youtubeText } = await import('../../scripts/social/captions.mjs');
+    const t = youtubeText({ instagram: { format: 'reel', caption: 'x' }, youtube: { title: 'Un domingo en San Telmo #Shorts' } });
+    expect(t?.title).toBe('Un domingo en San Telmo #Shorts');
+  });
+});
