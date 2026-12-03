@@ -37,6 +37,8 @@ export interface Post {
   sources?: Array<{ name: string; url: string }>;
   /** Idioma si no es español ("en"): la página, el Markdown y el JSON-LD salen en ese idioma. */
   lang?: 'en';
+  /** Slug de la misma guía en el otro idioma: hreflang en las dos y link “Read in English” / “Leer en español”. */
+  alternate?: string;
   status: 'draft' | 'published';
   /** La búsqueda principal que responde (“qué hacer en pareja en buenos aires”). Una por artículo: dos artículos no compiten por la misma. */
   query?: string;
@@ -52,14 +54,14 @@ export const postPath = (slug: string) => `${BLOG_PATH}/${slug}`;
 
 /** Temas del blog: un conjunto cerrado (filtros claros y datos comparables). El orden es el de los filtros. */
 export const BLOG_TAGS = {
-  gratis: { label: 'Gratis', description: 'Planes y lugares para disfrutar Buenos Aires sin gastar.' },
-  pareja: { label: 'En pareja', description: 'Ideas para una cita o una salida de a dos.' },
-  amigos: { label: 'Con amigos', description: 'Planes para juntarse con amigos o con un grupo.' },
-  familia: { label: 'Con chicos', description: 'Qué hacer con chicos en Buenos Aires, según la edad.' },
-  visita: { label: 'Si estás de visita', description: 'Guías para quien viene a conocer Buenos Aires.' },
-  barrios: { label: 'Barrio por barrio', description: 'Qué hay en cada barrio de Buenos Aires.' },
-  temporada: { label: 'Fechas y temporada', description: 'Qué hacer según la época del año y las fechas especiales.' },
-  'bajo-techo': { label: 'Bajo techo', description: 'Planes para días de lluvia, de calor o de frío.' },
+  gratis: { label: 'Gratis', labelEn: 'Free', description: 'Planes y lugares para disfrutar Buenos Aires sin gastar.' },
+  pareja: { label: 'En pareja', labelEn: 'For couples', description: 'Ideas para una cita o una salida de a dos.' },
+  amigos: { label: 'Con amigos', labelEn: 'With friends', description: 'Planes para juntarse con amigos o con un grupo.' },
+  familia: { label: 'Con chicos', labelEn: 'With kids', description: 'Qué hacer con chicos en Buenos Aires, según la edad.' },
+  visita: { label: 'Si estás de visita', labelEn: 'For visitors', description: 'Guías para quien viene a conocer Buenos Aires.' },
+  barrios: { label: 'Barrio por barrio', labelEn: 'Neighborhoods', description: 'Qué hay en cada barrio de Buenos Aires.' },
+  temporada: { label: 'Fechas y temporada', labelEn: 'Seasons and dates', description: 'Qué hacer según la época del año y las fechas especiales.' },
+  'bajo-techo': { label: 'Bajo techo', labelEn: 'Indoors', description: 'Planes para días de lluvia, de calor o de frío.' },
 } as const;
 export type BlogTag = keyof typeof BLOG_TAGS;
 export const BLOG_TAG_IDS = Object.keys(BLOG_TAGS) as BlogTag[];
@@ -70,13 +72,13 @@ export const tagPath = (tag: BlogTag) => `${BLOG_PATH}/tema/${tag}`;
 export const postsWithTag = (tag: BlogTag, includeDrafts = false) =>
   visiblePosts(includeDrafts).filter((p) => p.tags?.includes(tag));
 
-/** Para seguir leyendo: los que comparten más temas, y entre esos los más nuevos. */
+/** Para seguir leyendo: primero las del mismo idioma, después las que comparten más temas, y entre esas las más nuevas. */
 export function relatedPosts(post: Post, limit = 3): Post[] {
   const mine = new Set(post.tags ?? []);
   return visiblePosts(false)
-    .filter((p) => p.slug !== post.slug)
-    .map((p) => ({ p, score: (p.tags ?? []).filter((t) => mine.has(t)).length }))
-    .sort((a, b) => b.score - a.score || b.p.published.localeCompare(a.p.published))
+    .filter((p) => p.slug !== post.slug && p.slug !== post.alternate)
+    .map((p) => ({ p, same: Number(p.lang === post.lang), score: (p.tags ?? []).filter((t) => mine.has(t)).length }))
+    .sort((a, b) => b.same - a.same || b.score - a.score || b.p.published.localeCompare(a.p.published))
     .slice(0, limit)
     .map((x) => x.p);
 }

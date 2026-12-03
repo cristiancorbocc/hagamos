@@ -6,6 +6,7 @@ const post: Post = {
   description:
     'Museos, centros culturales, mercados y planes en casa para cuando llueve en Buenos Aires, con chicos, en pareja o con amigos.',
   published: '2026-11-30',
+  alternate: 'what-to-do-in-buenos-aires-when-it-rains',
   status: 'published',
   query: 'qué hacer en buenos aires con lluvia',
   cover: 'malba',

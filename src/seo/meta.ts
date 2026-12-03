@@ -299,6 +299,14 @@ export function postLd(p: Post): JsonLd {
   };
 }
 
+/** hreflang de una guía que existe en los dos idiomas (solo si la otra versión está publicada). */
+function alternateOf(p: Post): Record<string, string> | null {
+  const other = p.alternate ? POSTS.find((x) => x.slug === p.alternate && x.status === 'published') : null;
+  if (!other) return null;
+  const [es, en] = p.lang === 'en' ? [other, p] : [p, other];
+  return { 'es-AR': postPath(es.slug), en: postPath(en.slug), 'x-default': postPath(es.slug) };
+}
+
 /** /blog y un archivo por artículo publicado (los borradores no se pre-renderizan). */
 function blogPages(): PageMeta[] {
   const published = POSTS.filter((p) => p.status === 'published');
@@ -331,6 +339,7 @@ function blogPages(): PageMeta[] {
         markdown: `${postPath(p.slug)}.md`,
         image: { path: postOgImage(p.slug), alt: p.title },
         ...(p.lang ? { lang: p.lang } : {}),
+        ...(alternateOf(p) ? { alternates: alternateOf(p)! } : {}),
         title: `${p.title} · ${SITE_NAME}`,
         description: clip(p.description),
         type: 'article' as const,

@@ -462,6 +462,60 @@
     "Plaza San Martín Buenos Aires"
    ],
    "count": 1
+  },
+  "blog-free-things-to-do-in-buenos-aires": {
+   "queries": [
+    "Rosedal de Palermo",
+    "Bosques de Palermo lago",
+    "Caminito La Boca colores"
+   ],
+   "count": 1,
+   "exclude": [
+    "Buenos Aires. Lago De Palermo LCCN2017656792.jpg"
+   ]
+  },
+  "blog-buenos-aires-nightlife-guide": {
+   "queries": [
+    "Obelisco de Buenos Aires de noche",
+    "Puente de la Mujer noche",
+    "Buenos Aires skyline night"
+   ],
+   "count": 1,
+   "exclude": [
+    "Avenida Corrientes por la noche - 2025 - 16.jpg"
+   ]
+  },
+  "blog-what-to-do-in-buenos-aires-when-it-rains": {
+   "queries": [
+    "Museo de Arte Latinoamericano de Buenos Aires",
+    "Biblioteca Nacional Argentina interior",
+    "Galerías Pacífico cúpula",
+    "Buenos Aires rain street"
+   ],
+   "count": 1,
+   "exclude": [
+    "Museo Nacional de Bellas Artes en Bon Marché.jpg",
+    "Interior del Café Tortoni 2025 01.jpg"
+   ]
+  },
+  "blog-tango-in-buenos-aires": {
+   "queries": [
+    "Milonga Buenos Aires tango",
+    "Tango dancers Buenos Aires",
+    "Tango San Telmo"
+   ],
+   "count": 1
+  },
+  "blog-3-days-in-buenos-aires": {
+   "queries": [
+    "Casa Rosada Plaza de Mayo",
+    "Buenos Aires aerial view",
+    "Avenida 9 de Julio Obelisco"
+   ],
+   "count": 1,
+   "exclude": [
+    "Buenos Aires - Avenida de Mayo - Palacio Barolo - Ascensor.jpg"
+   ]
   }
  }
 }

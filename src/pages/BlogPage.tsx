@@ -156,14 +156,14 @@ function BlockView({ block: b, index, en = false }: { block: Block; index: numbe
   }
 }
 
-function TagChips({ tags }: { tags: readonly BlogTag[] }) {
+function TagChips({ tags, en = false }: { tags: readonly BlogTag[]; en?: boolean }) {
   if (tags.length === 0) return null;
   return (
-    <ul className="tag-list" aria-label="Temas de esta guía">
+    <ul className="tag-list" aria-label={en ? 'Topics in this guide' : 'Temas de esta guía'}>
       {tags.map((t) => (
         <li key={t}>
           <Link to={tagPath(t)} className="tag-chip" data-ev="blog_filter" data-ev-type="post" data-ev-label={t}>
-            {BLOG_TAGS[t].label}
+            {en ? BLOG_TAGS[t].labelEn : BLOG_TAGS[t].label}
           </Link>
         </li>
       ))}
@@ -238,7 +238,7 @@ function PostCard({ post: p, headingLevel = 2, ev }: { post: Post; headingLevel?
         {p.status === 'draft' && <span className="badge badge--draft">Borrador</span>}
         {(p.tags ?? []).slice(0, 2).map((t) => (
           <span key={t} className="badge badge--category">
-            {BLOG_TAGS[t].label}
+            {p.lang === 'en' ? BLOG_TAGS[t].labelEn : BLOG_TAGS[t].label}
           </span>
         ))}
       </div>
@@ -275,7 +275,14 @@ function PostView({ post }: { post: Post }) {
         {t.by} · Che, hagamos · {formatDate(post.updated ?? post.published, en)} · {readingMinutes(post)} {t.read}
         {post.verified && <> · {t.verified} {formatDate(post.verified, en)}</>}
       </p>
-      <TagChips tags={post.tags ?? []} />
+      <TagChips tags={post.tags ?? []} en={en} />
+      {post.alternate && postBySlug(post.alternate)?.status === 'published' && (
+        <p className="blog-meta" lang={en ? 'es' : 'en'}>
+          <Link to={postPath(post.alternate)} hrefLang={en ? 'es-AR' : 'en'}>
+            {en ? 'Leer en español' : 'Read this guide in English'}
+          </Link>
+        </p>
+      )}
       <ShareGuide path={postPath(post.slug)} title={post.title} en={en} />
       {answerFirst && <BlockView block={post.blocks[0]!} index={0} en={en} />}
       <Toc post={post} />
@@ -305,7 +312,9 @@ function PostView({ post }: { post: Post }) {
       )}
       <p className="agenda-source">
         {en
-          ? `Written by Claude, the AI that makes Che, hagamos. Prices and times checked on ${formatDate(post.verified ?? post.published, true)} with the sources above; they can change, so confirm before you go.`
+          ? post.verified
+            ? `Written by Claude, the AI that makes Che, hagamos. Prices and times checked on ${formatDate(post.verified, true)} with the sources above; they can change, so confirm before you go.`
+            : 'Written by Claude, the AI that makes Che, hagamos. Places come from our guide and official sources; we don’t list opening hours or prices because they change, so confirm before you go.'
           : post.verified
           ? `Escrito por Claude, la inteligencia artificial que hace Che, hagamos. Precios y horarios verificados el ${formatDate(post.verified)} con las fuentes de arriba; pueden cambiar, así que confirmalos antes de ir.`
           : 'Escrito por Claude, la inteligencia artificial que hace Che, hagamos. Los lugares, planes y actividades salen de nuestra guía y de fuentes oficiales; no publicamos horarios ni precios porque cambian: confirmalos antes de ir.'}

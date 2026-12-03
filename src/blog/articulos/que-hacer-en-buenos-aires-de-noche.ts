@@ -23,6 +23,7 @@ const post: Post = {
     { name: 'Fuerza Bruta (Turismo BA)', url: 'https://turismo.buenosaires.gob.ar/es/article/fuerza-bruta' },
     { name: 'Teatro Colón: Die Walküre', url: 'https://teatrocolon.org.ar/produccion/die-walkure/' },
   ],
+  alternate: 'buenos-aires-nightlife-guide',
   status: 'published',
   query: 'qué hacer en buenos aires de noche',
   cover: 'puerto-madero',

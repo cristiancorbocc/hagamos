@@ -6,6 +6,7 @@ const post: Post = {
   description:
     'Una guía para disfrutar Buenos Aires sin gastar: espacios públicos que valen la pena, planes en casa o afuera y dónde ver lo gratis de esta semana.',
   published: '2026-11-30',
+  alternate: 'free-things-to-do-in-buenos-aires',
   status: 'published',
   query: 'qué hacer gratis en buenos aires',
   cover: 'reserva-costanera-sur',

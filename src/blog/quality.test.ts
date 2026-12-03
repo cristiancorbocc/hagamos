@@ -7,7 +7,7 @@ import { POSTS, postText, type Post } from './posts';
 const LEGACY = new Set(['que-hacer-gratis-en-buenos-aires', 'que-hacer-en-buenos-aires-con-lluvia', 'que-hacer-con-chicos-en-buenos-aires', 'barrios-de-buenos-aires-para-turistas']);
 const isNew = (p: Post) => !LEGACY.has(p.slug);
 const words = (s: string) => s.toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g, '').match(/[a-z0-9ñ]+/g) ?? [];
-const STOP = new Set(['de', 'en', 'la', 'el', 'y', 'que', 'a', 'los', 'las', 'con', 'para', 'por', 'un', 'una', 'hacer', 'buenos', 'aires', 'qué']);
+const STOP = new Set(['de', 'en', 'la', 'el', 'y', 'que', 'a', 'los', 'las', 'con', 'para', 'por', 'un', 'una', 'hacer', 'buenos', 'aires', 'qué', 'to', 'do', 'in', 'the', 'of', 'and', 'at', 'for', 'things', 'what', 'where', 'is', 'on', 'with', 'your']);
 const keyWords = (s: string) => new Set(words(s).filter((w) => !STOP.has(w)));
 const overlap = (a: Set<string>, b: Set<string>) => [...a].filter((w) => b.has(w)).length / Math.max(1, Math.min(a.size, b.size));
 
@@ -46,6 +46,23 @@ describe('blog: calidad a escala', () => {
       // La primera respuesta va arriba: el artículo arranca con un párrafo, no con tarjetas.
       expect(p.blocks[0]?.type, msg).toBe('p');
     }
+  });
+
+  it('las traducciones se apuntan entre sí y son de otro idioma', () => {
+    for (const p of POSTS.filter((x) => x.alternate)) {
+      const other = POSTS.find((x) => x.slug === p.alternate);
+      expect(other, p.slug).toBeTruthy();
+      expect(other!.alternate, p.slug).toBe(p.slug);
+      expect(other!.lang ?? 'es', p.slug).not.toBe(p.lang ?? 'es');
+    }
+  });
+
+  it('las guías en inglés no muestran textos en español en las tarjetas de lugares', () => {
+    for (const p of POSTS.filter((x) => x.lang === 'en'))
+      for (const b of p.blocks) {
+        expect(b.type, `${p.slug}: placesWhere y plans salen en español`).not.toMatch(/placesWhere|plans/);
+        if (b.type === 'places') for (const id of b.ids) expect(b.notes?.[id], `${p.slug}: falta la nota en inglés de ${id}`).toBeTruthy();
+      }
   });
 
   it('nada fechado en el futuro', () => {

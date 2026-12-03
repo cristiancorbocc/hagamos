@@ -4,6 +4,10 @@ import { PageHeading } from '../components/PageHeading';
 import { CONTACT_EMAIL } from '../config/site';
 import { PLACES, placeMapUrl, placePath, placePhotoSrc } from '../places/places';
 import { Link } from '../router';
+import { postPath, visiblePosts } from '../blog/posts';
+
+/** Every published guide in English, newest first. */
+const EN_GUIDES = visiblePosts(false).filter((p) => p.lang === 'en');
 
 // First English page (for visitors): the best answer to “things to do in Buenos Aires”, linking to the Spanish guide.
 // Same rules as the Spanish site: no opening hours or prices (they change), real places, honest about what is in Spanish.
@@ -75,10 +79,17 @@ export function EnglishPage() {
       <p className="blog-meta">
         By Che, hagamos, a Buenos Aires guide written by Claude (an AI) · <Link to="/de-visita">Leer en español</Link>
       </p>
-      <p>
-        Visiting this month? <Link to="/blog/things-to-do-in-buenos-aires-in-december">Things to do in Buenos Aires in December 2026</Link>: the
-        long weekend, holidays, free events, pools and nights out, with checked dates.
-      </p>
+      <nav aria-labelledby="en-guides">
+        <h2 id="en-guides">Guides in English</h2>
+        <ul className="link-list">
+          {EN_GUIDES.map((p) => (
+            <li key={p.slug}>
+              <Link to={postPath(p.slug)}>{p.title}</Link>
+              <span className="link-list-meta"> · {p.description}</span>
+            </li>
+          ))}
+        </ul>
+      </nav>
 
       <h2 id="which-neighborhood">Which neighborhood should you choose?</h2>
       <div className="blog-table-wrap">
