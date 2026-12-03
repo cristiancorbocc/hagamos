@@ -1,0 +1,54 @@
+# Resumen semanal para el dueño: los lunes a las 9:00 de Buenos Aires (12:00 UTC) arma content/semanal/<fecha>.md
+# (visitas, meta del mes, redes, qué ganó y qué perdió) y lo manda por email a chehagamos@gmail.com.
+# Para mandar el email necesita el secreto GMAIL_APP_PASSWORD (contraseña de aplicación de Google de
+# chehagamos@gmail.com, la crea y la carga el dueño; ver docs/REPORTE_SEMANAL.md). Sin el secreto, solo deja el
+# resumen en el repo. Para apagarlo: GitHub → Actions → "Resumen semanal" → "Disable workflow".
+name: Resumen semanal
+
+on:
+  schedule:
+    - cron: '0 12 * * 1'
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: semanal
+  cancel-in-progress: false
+
+jobs:
+  resumen:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-node@v5
+        with:
+          node-version-file: .nvmrc
+      - name: Armar el resumen
+        run: |
+          node scripts/social/tablero.mjs
+          node scripts/semanal.mjs
+      - name: Mandar el email
+        env:
+          GMAIL_APP_PASSWORD: ${{ secrets.GMAIL_APP_PASSWORD }}
+        run: |
+          if [ -z "$GMAIL_APP_PASSWORD" ]; then
+            echo "::notice::Sin GMAIL_APP_PASSWORD: el resumen queda en content/semanal/ y no se manda por email."
+            exit 0
+          fi
+          curl --silent --show-error --ssl-reqd --url 'smtps://smtp.gmail.com:465' \
+            --user "chehagamos@gmail.com:$GMAIL_APP_PASSWORD" \
+            --mail-from 'chehagamos@gmail.com' --mail-rcpt 'chehagamos@gmail.com' \
+            --upload-file tmp-semanal.eml
+          echo "Resumen mandado a chehagamos@gmail.com."
+      - name: Guardar el resumen
+        run: |
+          git config user.name "hagamos-semanal-bot"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add content/semanal content/social/tablero.md
+          git diff --cached --quiet && exit 0
+          git commit -m "Resumen semanal $(date -u +%F) [skip ci]"
+          git pull --rebase origin main
+          git push
