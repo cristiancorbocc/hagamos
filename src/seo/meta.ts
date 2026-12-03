@@ -488,9 +488,9 @@ export function seoPages(
     {
       path: '/agenda',
       file: 'agenda.html',
-      title: seoTitle(`Agenda de actividades en Buenos Aires`, SITE_NAME),
+      title: seoTitle([`Qué hacer en Buenos Aires: agenda de hoy y del finde`, `Agenda de actividades en Buenos Aires`], SITE_NAME),
       description:
-        'Actividades oficiales en la Ciudad de Buenos Aires para hoy, el finde y los próximos 90 días: música, teatro, ferias y más, con días, horarios y cómo llegar.',
+        'Qué hacer hoy, este finde y los próximos 90 días en Buenos Aires: recitales, teatro, ferias y más, gratis o pagos, con días, horarios y cómo llegar.',
       type: 'website',
       jsonLd: events.slice(0, 60).map(eventLd),
       listed: true,
