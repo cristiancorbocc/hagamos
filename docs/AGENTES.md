@@ -9,9 +9,9 @@ sube arriba de todo lo que necesita al dueño (las líneas con 👤).
 
 | Hora | Quién | Dónde corre | Qué hace | Deja su rastro en |
 |---|---|---|---|---|
+| 06:00 | Social media manager + equipo de redes | Nube | Instagram, Facebook, TikTok y YouTube Shorts: arma las 4 publicaciones del día (08:00, 12:30, 17:30 y 21:30) con su equipo y deja lista la de las 08:00 de mañana | `content/social/` |
 | 06:00 | Robot guardián | GitHub Actions (`guardian.yml`) | Recorre todo www.chehagamos.com: páginas, links, imágenes, fuentes | `content/guardian/latest.json` y `reporte.md` |
 | 06:30 | Agente guardián (`guardian-sitio`) | Nube | Arregla lo que encontró el robot y hace un control por día | `content/guardian/bitacora.md` |
-| 07:00 | Social media manager + equipo de redes | Nube | Instagram, TikTok y YouTube Shorts: arma las 4 publicaciones del día con su equipo (ver abajo) y lee métricas | `content/social/` |
 | 08:00 | Curador de la agenda (`curador-agenda`) | Nube | Suma 20 a 40 actividades verificadas y re-verifica las viejas | `content/curated-events.json`, `content/agenda/bitacora.md` |
 | 09:00 | Mejora diaria | Nube | Lugares, fotos, una mejora de UX y el blog (con las prioridades del analista) | `DECISIONS.md` |
 | 10:00 lun y jue | Analista de SEO y GEO (`analista-seo-geo`) | Nube | Lee Search Console y Analytics y arma la lista de prioridades | `content/seo/prioridades.md` |
@@ -20,7 +20,7 @@ sube arriba de todo lo que necesita al dueño (las líneas con 👤).
 Cada agente publica solo si `npm run check` da verde. Si no, descarta sus cambios y lo anota.
 
 ### Equipo de redes (desde el 03/12/2026)
-El social media manager es el jefe: decide el plan y aprueba. Llama a siete especialistas dentro de su misma sesión de las 07:00, así que no suman rutinas ni costo fijo:
+El social media manager es el jefe: decide el plan y aprueba. Llama a siete especialistas dentro de su misma sesión de las 06:00, así que no suman rutinas ni costo fijo:
 
 | Especialista | Qué hace |
 |---|---|

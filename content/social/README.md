@@ -4,7 +4,7 @@ Agente: `.claude/agents/social-media-manager.md` · Manual: `docs/REDES_PLAYBOOK
 
 ## Carpetas y archivos
 - `cola/AAAA-MM-DD.json` — la publicación principal del día, para Instagram y TikTok (la publica `.github/workflows/redes.yml`).
-- `cola/AAAA-MM-DD-N.json` (N = 2, 3 o 4) — las otras del día: mismo esquema, las cuatro con bloque `instagram` (Instagram, TikTok y YouTube). Turnos: -3 10:00, sin número 12:30, -2 19:30, -4 22:00. Sus placas van en `public/redes/p/AAAA-MM-DD-N/`.
+- `cola/AAAA-MM-DD-N.json` (N = 2, 3 o 4) — las otras del día: mismo esquema, las cuatro con bloque `instagram` (Instagram, TikTok y YouTube). Turnos (desde el 04/12/2026): -3 08:00, sin número 12:30, -2 17:30, -4 21:30. Sus placas van en `public/redes/p/AAAA-MM-DD-N/`.
 - `publicado/AAAA-MM-DD.json` — qué salió y dónde (lo escribe el robot).
 - `datos/instagram.json`, `datos/tiktok.json` — métricas y comentarios (los baja el robot, sin nombres de usuario).
 - `respuestas.json` — respuestas a comentarios: el agente las deja `pendiente`, el robot las manda (`enviada`).
@@ -19,7 +19,7 @@ Agente: `.claude/agents/social-media-manager.md` · Manual: `docs/REDES_PLAYBOOK
 ```json
 {
   "date": "2026-12-03",
-  "publishAt": "19:30",
+  "publishAt": "17:30",
   "pillar": "El finde",
   "experimento": { "hipotesis": "qué esperás y por qué", "cambio": "la única variable distinta" },
   "music": "bossa-antigua | tango-de-manzana | ninguna (reels; por defecto bossa-antigua)",

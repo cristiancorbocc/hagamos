@@ -4,9 +4,9 @@ Decisión del dueño (02/12/2026): el agente trabaja con autonomía, o sea que p
 
 ## Cómo funciona
 1. **Todos los días a las 7:00** (rutina en la nube) el agente mira datos y tendencias, arma la publicación del día (`content/social/cola/<fecha>.json`): carrusel de imágenes o video vertical. Dibuja las placas, las revisa, redacta respuestas a comentarios y sube todo al repo. Los tests bloquean links rotos, datos sin fuente y la palabra "app".
-2. **5 turnos por día**, a cargo de GitHub Actions (`.github/workflows/redes.yml`):
-   - si toca video, lo arma a las 10:00 y lo sube al sitio;
-   - publica a las 12:30 o a las 19:30 (Instagram: carrusel o reel; TikTok: fotos o video);
+2. **Turnos cada día**, a cargo de GitHub Actions (`.github/workflows/redes.yml`):
+   - si toca video, lo arma antes del turno y lo sube al sitio;
+   - publica a las 08:00, 12:30, 17:30 y 21:30 (Instagram, Facebook, TikTok y YouTube);
    - manda las respuestas a comentarios;
    - baja métricas y comentarios nuevos a `content/social/datos/`, sin nombres de usuario.
 3. Al otro día el agente lee esos datos y ajusta temas, formatos y horarios.

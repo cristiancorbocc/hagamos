@@ -5,7 +5,11 @@ import { formatoErrors } from './formatPlan.mjs';
 
 const APP = /\bapps?\b/i; // somos un sitio web, nunca “app”
 // Cuatro turnos por día desde el 03/12/2026 (el dueño pidió duplicar): coinciden con los turnos del robot (redes.yml).
-export const SLOTS = ['10:00', '12:30', '19:30', '22:00'];
+// Turnos (hora de Buenos Aires). Desde el 04/12/2026 el dueño los pasó a 08:00, 12:30, 17:30 y 21:30
+// (-3, sin número, -2 y -4, en ese orden); hasta el 03/12 eran 10:00, 12:30, 19:30 y 22:00.
+export const SLOTS = ['08:00', '12:30', '17:30', '21:30'];
+export const OLD_SLOTS = ['10:00', '12:30', '19:30', '22:00'];
+export const slotsFor = (date = '') => (date < '2026-12-04' ? OLD_SLOTS : SLOTS);
 const HASHTAG = /#[\p{L}\p{N}_]+/gu;
 export const HISTORY_PILLAR = 'Lugar con historia';
 /** Adjetivos de folleto: en una historia, el valor lo cuentan los hechos. */
@@ -23,7 +27,8 @@ export function validatePost(p) {
   if (!/^\d{4}-\d{2}-\d{2}$/.test(p.date ?? '')) e.push('date con formato AAAA-MM-DD');
   // Excepción puntual pedida por el dueño: horario fuera de turno, marcado en la publicación con horarioDelDueno.
   const ownerSlot = p.horarioDelDueno === true && /^([01]\d|2[0-3]):[0-5]\d$/.test(p.publishAt ?? '');
-  if (!SLOTS.includes(p.publishAt) && !ownerSlot) e.push(`publishAt debe ser ${SLOTS.join(', ')} (hora de Buenos Aires)`);
+  const slots = slotsFor(p.date);
+  if (!slots.includes(p.publishAt) && !ownerSlot) e.push(`publishAt debe ser ${slots.join(', ')} (hora de Buenos Aires)`);
   if (!p.pillar) e.push('falta pillar');
   // Desde el 03/12/2026 cada publicación es un experimento: qué se espera y qué única cosa cambia (docs/REDES_PLAYBOOK.md §8).
   if ((p.date ?? '') >= '2026-12-03' && (!p.experimento?.hipotesis || !p.experimento?.cambio)) e.push('falta experimento: { hipotesis, cambio }');

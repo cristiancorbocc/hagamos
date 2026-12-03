@@ -1,6 +1,6 @@
 # Redes (Instagram + TikTok): publica lo que dejó el Social Media Manager en content/social/cola/, manda las
 # respuestas a comentarios de content/social/respuestas.json y baja métricas y comentarios a content/social/datos/.
-# Publica en los turnos de 10:00, 12:30, 19:30 y 22:00 de Buenos Aires (cada 15 min durante cada turno, ver abajo).
+# Publica en los turnos de 08:00, 12:30, 17:30 y 21:30 de Buenos Aires (cada 15 min durante cada turno, ver abajo).
 # Secretos (los carga el dueño en GitHub → Settings → Secrets → Actions; ver docs/REDES_CONEXION.md):
 #   IG_TOKEN, IG_USER_ID, TIKTOK_CLIENT_KEY, TIKTOK_CLIENT_SECRET, TIKTOK_REFRESH_TOKEN,
 #   FB_PAGE_ID, FB_TOKEN (página de Facebook), YT_CLIENT_ID, YT_CLIENT_SECRET, YT_REFRESH_TOKEN (YouTube Shorts; variable opcional YT_PRIVACY),
@@ -10,16 +10,23 @@ name: Redes
 
 on:
   schedule:
-    # Cada 15 min en la hora de cada turno (10:00, 12:30, 19:30 y 22:00 de Buenos Aires = 13:00, 15:30, 22:30 y 01:00
-    # UTC): GitHub demora los turnos programados hasta una hora cuando está cargado, y así el post sale a horario.
-    # Nunca publica dos veces (lo publicado queda en content/social/publicado/). 19:00 y 00:00: solo datos y respuestas.
-    - cron: '0,15,30,45 13 * * *'
+    # Cada 15 min en la hora de cada turno (08:00, 12:30, 17:30 y 21:30 de Buenos Aires = 11:00, 15:30, 20:30 y 00:30
+    # UTC; turnos del dueño desde el 04/12/2026): GitHub demora los turnos programados hasta una hora cuando está
+    # cargado, y así el post sale a horario. Nunca publica dos veces (lo publicado queda en content/social/publicado/).
+    # 16:00 y 20:00 de Buenos Aires: solo datos y respuestas a comentarios.
+    - cron: '0,15,30,45 11 * * *'
+    # 09:00 y 09:30: por si la rutina de las 06:00 entrega tarde la de las 08:00 (sale apenas está, nunca dos veces).
+    - cron: '0,30 12 * * *'
     - cron: '30,45 15 * * *'
     - cron: '0,15,30,45 16 * * *'
     - cron: '0 19 * * *'
+    - cron: '30,45 20 * * *'
+    - cron: '0,15,30,45 21 * * *'
+    - cron: '0 23 * * *'
+    # 19:30 y 21:00 de Buenos Aires: los turnos de la noche del 03/12 (antes del cambio); después, datos y respuestas.
     - cron: '30,45 22 * * *'
-    - cron: '0,15,30,45 23 * * *'
     - cron: '0 0 * * *'
+    - cron: '30,45 0 * * *'
     - cron: '0,15,30,45 1 * * *'
   workflow_dispatch:
   # Prueba del video cuando cambia su código o los ejemplos de formatos: arma public/redes/v/prueba.mp4 con las últimas

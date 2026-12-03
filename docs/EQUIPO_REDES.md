@@ -8,7 +8,7 @@ El **social media manager** (`social-media-manager`) es el jefe: dirige la reuni
 ## Dónde hablamos: el pizarrón
 `content/social/equipo/pizarron.md` es la mesa de trabajo compartida. Cada uno escribe con su firma (`**redes-tiktok:**`), lee lo que dejaron los demás y responde ahí mismo ("De acuerdo con…", "No: el dato dice…"). Las entradas de más de 7 días se pasan a `content/social/equipo/historial.md` para que el pizarrón se lea rápido.
 
-## La reunión diaria (07:00, en la rutina en la nube)
+## La reunión diaria (06:00, en la rutina en la nube)
 El jefe llama a cada especialista con la herramienta Agent. Los subagentes no se ven entre sí: se hablan **a través del pizarrón**, y el jefe les pasa en cada pedido lo que tienen que leer.
 
 1. **Datos (redes-datos).** Escribe `content/social/datos/informe.md` (ver "Qué mide el equipo") y deja en el pizarrón los 3 hallazgos del día, con números.

@@ -162,7 +162,7 @@ describe('tablero de resultados', () => {
     for (let i = 1; i < dates.length; i++) expect((dates[i]! - dates[i - 1]!) / 864e5, 'dos historias muy seguidas').toBeGreaterThanOrEqual(14);
   });
   it('una historia lleva fuentes web y se cuenta sin marketing', () => {
-    const base = { date: '2026-12-04', publishAt: '19:30', pillar: 'Lugar con historia', link: 'https://www.chehagamos.com/lugares/teatro-colon', experimento: { hipotesis: 'h', cambio: 'c' }, slides: [{ kind: 'cover', title: '¿Por qué se llama Colón?' }, { kind: 'closing' }], instagram: { format: 'carousel', caption: 'c en chehagamos.com' }, tiktok: { title: 't', caption: 'c' } };
+    const base = { date: '2026-12-04', publishAt: '17:30', pillar: 'Lugar con historia', link: 'https://www.chehagamos.com/lugares/teatro-colon', experimento: { hipotesis: 'h', cambio: 'c' }, slides: [{ kind: 'cover', title: '¿Por qué se llama Colón?' }, { kind: 'closing' }], instagram: { format: 'carousel', caption: 'c en chehagamos.com' }, tiktok: { title: 't', caption: 'c' } };
     expect(validatePost({ ...base, sources: ['content/places'] }).join(' ')).toMatch(/fuente web/);
     expect(validatePost({ ...base, sources: ['https://es.wikipedia.org/wiki/Teatro_Col%C3%B3n'] })).toEqual([]);
     const folleto = { ...base, sources: ['https://x.org'], slides: [{ kind: 'cover', title: 'Un teatro imperdible' }, { kind: 'closing' }] };
