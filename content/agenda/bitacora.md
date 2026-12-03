@@ -1,5 +1,14 @@
 # Bitácora del curador de la agenda
 
+## 2026-12-03 — tercer turno (nube)
+- **Sumadas: 11** (re-verificadas: 0, sacadas: 0; ninguna tenía 10 días o más). Todas abiertas con WebFetch en su ficha oficial de linda.buenosaires.gob.ar/eventos/<slug> el 03/12, sin precios. Total vigente en la agenda investigada: 56. No llegué a 20: prefiero pocas y verificadas.
+- **Barrios:** Villa Crespo 6 (Movistar Arena: Slayer, Rata Blanca, Ángela Torres, K4OS, Alejo Igoa, Disney Celebra), Núñez 3 (Obras, River), Chacarita 1, Parque Patricios 1, Palermo 1 (BA Ferial). **Categorías:** Música 8, Infantil 2, Otros 1. Gratis: 0.
+- **Huecos más grandes:** stand-up, ferias y mercados, gastronomía, fiestas, gratis, y barrios del sur y oeste. Este turno fue casi todo música en vivo porque es lo que la Ciudad publica con ficha.
+- **Fuentes que funcionaron:** linda.buenosaires.gob.ar/eventos/<slug> (adivinando el slug con el nombre del evento: funcionó para slayer, rata-blanca, mana, diego-torres, angela-torres, k4os, nestor-en-bloque, santiago-motorizado, don-osvaldo, alejo-igoa-rescatando-la-navidad, disney-celebra-una-navidad-inolvidable, generacion-festival-de-streamers, mafalda-inmersiva, concierto-de-navidad).
+- **No existían (404) con slug adivinado:** divididos, kevin-johansen-liniers, los-cafres, estelares, dillom, daniel-caesar, airbag, el-kuelgue, bandalos-chinos, jornada-de-adopcion, a-cielo-abierto, el-plan-de-la-mariposa, caballeros-de-la-quema, buenos-aires-cumbia, san-silvestre, encendido de Navidad, Circuito de las Estaciones, Desfile Alparamis, Rave3000, Consejo en vivo, Lali + Miranda, Horvilleur, Bestia Bebé, Mató a un Policía Motorizado.
+- **Descartadas:** Mafalda Inmersiva y Concierto de Navidad (ya están en events.json y en la agenda investigada); buenosaires.gob.ar/descubrir/diciembre no da año, gratuidad ni fichas, así que no alcanza para publicar.
+- **Idea:** la agenda anual de Linda no linkea las fichas; si el sitio pudiera leer el sitemap de linda.buenosaires.gob.ar se evitarían los slugs a ciegas. Para stand-up y ferias hace falta otra fuente abierta (ver docs/FUENTES.md).
+
 Lo más nuevo arriba. Cada entrada: cuántas actividades se sumaron, re-verificaron y sacaron; cobertura por barrio y categoría; fuentes que funcionaron y las que no.
 
 ## 2026-12-03 — segundo turno (nube)
