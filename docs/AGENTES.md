@@ -23,9 +23,12 @@ Cada agente publica solo si `npm run check` da verde. Si no, descarta sus cambio
 
 1. **Darle internet al entorno de la nube.** El entorno "Default" no abre sitios externos: la búsqueda web funciona,
    pero no se puede abrir la página oficial de una sala o un evento, y sin eso el curador no publica nada (es la regla:
-   si no se pudo abrir la fuente, no se publica). Cómo: claude.ai → Code → Environments (o el menú del entorno al
-   editar una rutina en https://claude.ai/code/routines) → entorno **Default** → **Network access** → elegir acceso a
-   internet completo (o una lista de dominios permitidos). No tiene costo extra.
+   si no se pudo abrir la fuente, no se publica). Cómo: en https://claude.ai/code, abajo del cuadro de mensaje, abrir
+   el selector de entorno → pasar el mouse sobre **Default** (en "Cloud"; si no está, "More") → ícono de ajustes →
+   **Network access** → **Full** → **Save changes**. Si Default no se puede editar: crear un entorno nuevo con
+   Full y elegirlo en cada rutina (https://claude.ai/code/routines → la rutina → editar → Cloud environment).
+   Vale desde la próxima corrida. No tiene costo extra. ("Limited" con una lista de dominios no alcanza: el curador
+   visita decenas de sitios distintos de salas y boleterías.)
 2. **Contraseña de aplicación de Gmail** (`GMAIL_APP_PASSWORD` en GitHub → Settings → Secrets → Actions) para que
    llegue el email de los lunes. Ver `docs/REPORTE_SEMANAL.md`.
 
