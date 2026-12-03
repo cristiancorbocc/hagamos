@@ -18,6 +18,7 @@ const events = [
   ev('chicos-sur', 'Infantil', 'Barracas', '2026-12-05', '2026-12-06', true),
   ev('fiesta-palermo', 'Fiesta', 'Palermo', '2026-12-05', '2026-12-05'),
   ev('cine-sin-zona', 'Cine', 'Lomas de Zamora', '2026-12-05', '2026-12-05'),
+  { ...ev('taller-sur', 'Teatro', 'San Telmo', '2026-12-02', '2026-12-31'), title: 'Taller de teatro para adultos' },
 ];
 const places = [
   place('bar-sur', 'Sur', 'Bar notable'),
@@ -44,6 +45,12 @@ describe('Armá tu salida', () => {
     expect(new Set(thens).size).toBe(thens.length);
     // Con amigos no van las actividades para chicos.
     expect(s.some((x) => x.first.kind === 'event' && x.first.event.category === 'Infantil')).toBe(false);
+  });
+
+  it('cursos y talleres no son una salida; las ferias, solo el finde', () => {
+    const hoy = buildSalidas({ when: 'hoy', who: 'couple', zone: 'Sur', free: false }, events, TODAY, places);
+    expect(hoy.some((x) => x.first.kind === 'event' && x.first.event.id === 'taller-sur')).toBe(false);
+    expect(hoy.some((x) => x.then?.kind === 'Feria y mercado')).toBe(false);
   });
 
   it('con chicos: sin fiestas ni bares, y lugares aptos', () => {

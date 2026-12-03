@@ -38,6 +38,10 @@ const SKIP_CATEGORY: Partial<Record<Audience, ReadonlySet<string>>> = {
   friends: new Set(['Infantil']),
   group: new Set(['Infantil']),
 };
+/** Cursos, talleres y clases: están en la agenda pero no son una salida. */
+const NOT_AN_OUTING = /(^|[^a-záéíóúñ])(taller|talleres|curso|cursos|escuela|clase|clases|seminario|capacitaci[oó]n|inscripci[oó]n)([^a-záéíóúñ]|$)/i;
+/** Ferias y mercados: muchas abren solo el fin de semana (los lugares no tienen horarios cargados). */
+const WEEKEND_ONLY_KINDS = new Set<Place['kind']>(['Feria y mercado']);
 const NOT_FOR_KIDS = new Set<Place['kind']>(['Coctelería', 'Milonga', 'Bar notable']);
 
 export function salidaRange(when: SalidaWhen, today: string): [string, string] {
@@ -58,7 +62,7 @@ export function buildSalidas(input: SalidaInput, events: readonly AgendaEvent[],
   const used = new Set<string>();
   const afterIn = (zone: Zone, k: number): Place | null => {
     const kinds = input.free ? WALK_KINDS : FOOD_KINDS;
-    const options = pool.filter((p) => placeZone(p) === zone && kinds.has(p.kind) && (!input.free || p.free) && !used.has(p.id));
+    const options = pool.filter((p) => placeZone(p) === zone && kinds.has(p.kind) && (!input.free || p.free) && (input.when === 'finde' || !WEEKEND_ONLY_KINDS.has(p.kind)) && !used.has(p.id));
     const pick = options[k % Math.max(1, options.length)] ?? null;
     if (pick) used.add(pick.id);
     return pick;
@@ -66,7 +70,7 @@ export function buildSalidas(input: SalidaInput, events: readonly AgendaEvent[],
 
   // 1) Actividades de la agenda en el rango y la zona: primero las de fecha concreta, una por categoría.
   const evs = events
-    .filter((e) => occursBetween(e, from, to) && (!input.free || e.free === true) && !skip?.has(e.category))
+    .filter((e) => occursBetween(e, from, to) && (!input.free || e.free === true) && !skip?.has(e.category) && !NOT_AN_OUTING.test(e.title))
     .map((e) => ({ e, zone: zoneOf(e) }))
     .filter((x): x is { e: AgendaEvent; zone: Zone } => x.zone !== null && (!input.zone || x.zone === input.zone))
     .sort((a, b) => Number(Boolean(a.e.recurring)) - Number(Boolean(b.e.recurring)) || a.e.start.localeCompare(b.e.start) || a.e.title.localeCompare(b.e.title, 'es'));
