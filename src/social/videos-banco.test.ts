@@ -16,6 +16,6 @@ describe('banco de videos (Pixabay)', () => {
         { id: 2, pageURL: 'p2', tags: 'calle', duration: 8, user: 'beto', videos: { large: { url: '', width: 0, height: 0 }, medium: { url: 'M2', width: 1280, height: 720 } } },
       ],
     };
-    expect(clipsFrom(data)).toEqual([{ id: 1, page: 'p1', tags: 'río', seconds: 12, url: 'L', width: 3840, height: 2160, credit: 'Video: ana / Pixabay' }]);
+    expect(clipsFrom(data)).toEqual([{ id: 1, page: 'p1', tags: 'río', seconds: 12, url: 'L', width: 3840, height: 2160, thumb: undefined, credit: 'Video: ana / Pixabay' }]);
   });
 });

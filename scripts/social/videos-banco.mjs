@@ -23,7 +23,7 @@ export function clipsFrom(data) {
   return (data?.hits ?? [])
     .map((h) => {
       const v = ['large', 'medium'].map((k) => h.videos?.[k]).find((x) => x?.url && x.height >= MIN_H);
-      return v ? { id: h.id, page: h.pageURL, tags: h.tags, seconds: h.duration, url: v.url, width: v.width, height: v.height, credit: `Video: ${h.user} / Pixabay` } : null;
+      return v ? { id: h.id, page: h.pageURL, tags: h.tags, seconds: h.duration, url: v.url, width: v.width, height: v.height, thumb: v.thumbnail, credit: `Video: ${h.user} / Pixabay` } : null;
     })
     .filter(Boolean);
 }
@@ -34,14 +34,17 @@ if (process.argv[1]?.endsWith('videos-banco.mjs') && process.argv.includes('--pr
     console.log('PIXABAY_API_KEY: no está cargada');
     process.exit(1);
   }
-  const q = process.argv.at(-1) === '--prueba' ? 'buenos aires' : process.argv.at(-1);
-  const res = await fetch(searchUrl(key, q));
-  if (!res.ok) {
-    console.log(`Pixabay respondió ${res.status}: ${res.status === 400 ? 'la clave no es válida' : (await res.text()).slice(0, 120)}`);
-    process.exit(1);
+  const arg = process.argv.at(-1) === '--prueba' ? 'buenos aires' : process.argv.at(-1);
+  for (const q of arg.split('|').map((x) => x.trim()).filter(Boolean)) {
+    const res = await fetch(searchUrl(key, q));
+    if (!res.ok) {
+      console.log(`Pixabay respondió ${res.status}: ${res.status === 400 ? 'la clave no es válida' : (await res.text()).slice(0, 120)}`);
+      process.exit(1);
+    }
+    const data = await res.json();
+    const clips = clipsFrom(data);
+    console.log(`PIXABAY_API_KEY: funciona. "${q}": ${data.totalHits} videos, ${clips.length} en alta en esta página.`);
+    // Una línea JSON por clip (sin la clave): se copia a la publicación tal cual.
+    for (const c of clips) console.log(`CLIP ${JSON.stringify({ q, ...c })}`);
   }
-  const data = await res.json();
-  const clips = clipsFrom(data);
-  console.log(`PIXABAY_API_KEY: funciona. "${q}": ${data.totalHits} videos, ${clips.length} en alta en esta página.`);
-  for (const c of clips.slice(0, 8)) console.log(`- ${c.width}×${c.height}, ${c.seconds} s — ${c.tags} — ${c.page}`);
 }
