@@ -516,6 +516,30 @@
    "exclude": [
     "Buenos Aires - Avenida de Mayo - Palacio Barolo - Ascensor.jpg"
    ]
+  },
+  "blog-que-hacer-un-domingo-en-buenos-aires": {
+   "queries": [
+    "Feria de Mataderos",
+    "Feria de San Telmo domingo",
+    "Mataderos fair Buenos Aires"
+   ],
+   "count": 1
+  },
+  "blog-que-hacer-un-dia-de-calor-en-buenos-aires": {
+   "queries": [
+    "Jardín Botánico Buenos Aires",
+    "Jardín Japonés Buenos Aires",
+    "Bosques de Palermo lago"
+   ],
+   "count": 1
+  },
+  "blog-que-hacer-en-recoleta": {
+   "queries": [
+    "Cementerio de la Recoleta",
+    "Recoleta Cemetery",
+    "Recoleta Buenos Aires"
+   ],
+   "count": 1
   }
  }
 }
