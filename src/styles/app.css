@@ -1514,6 +1514,17 @@ html:has(.toast--visible) {
   color: var(--ink-muted);
 }
 
+/* Portada: el plan según el clima */
+.weather-line,
+.weather-source {
+  margin: var(--s2) 0 0;
+  color: var(--ink-muted);
+}
+
+.weather-source {
+  font-size: 0.875rem;
+}
+
 /* ---------- Navegación: pestañas abajo en el celular, en línea en escritorio ---------- */
 
 .nav-icon {

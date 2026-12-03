@@ -7,7 +7,7 @@ import { NotFoundPage } from './NotFoundPage';
 
 // Páginas de confianza: quiénes somos, privacidad y términos. Texto claro y honesto, sin letra chica.
 // Redactadas por Claude el 02/12/2026; conviene revisión de un abogado antes de pedir AdSense (ver DECISIONS.md).
-export const LEGAL_UPDATED = '2 de diciembre de 2026';
+export const LEGAL_UPDATED = '3 de diciembre de 2026';
 
 export const LEGAL_PAGES = {
   'quienes-somos': {
@@ -97,6 +97,11 @@ function Privacy() {
         </li>
         <li>
           <strong>Unión Europea, Reino Unido y Suiza</strong>: desde esos lugares la medición funciona sin cookies.
+        </li>
+        <li>
+          <strong>Clima de hoy</strong>: para sugerir planes según el clima, tu navegador le pide el pronóstico del
+          centro de Buenos Aires a Open-Meteo, un servicio abierto. No le mandamos tu ubicación ni ningún dato tuyo, y
+          el pedido va sin cookies; como en cualquier visita a un sitio, Open-Meteo ve la dirección IP.
         </li>
         <li>
           <strong>Alojamiento</strong>: el sitio está alojado en Cloudflare, que procesa datos técnicos mínimos para

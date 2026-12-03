@@ -1,4 +1,5 @@
 import { InstallApp } from '../components/InstallApp';
+import { HomeWeather } from './HomeWeather';
 import { lazy, Suspense } from 'react';
 import { ssrComponents } from '../ssrComponents';
 import { PHOTO_CREDITS_HREF, eventPhoto, poolSrc } from '../photos/eventPhoto';
@@ -98,6 +99,8 @@ export function HomePage() {
           </p>
         )}
       </section>
+
+      <HomeWeather />
 
       {cityPicks.length > 0 && (
         <section className="home-city" aria-labelledby="city-title">
