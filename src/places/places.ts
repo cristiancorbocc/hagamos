@@ -147,6 +147,19 @@ export const PLACES: readonly Place[] = [
   { id: 'temaiken', name: 'Temaikèn', barrio: 'Escobar', zone: 'Escapadas', kind: 'Parque temático', why: 'Bioparque con animales de todo el mundo en ambientes naturales, a una hora de la ciudad.', kids: true, verified: '2026-12-02' },
   { id: 'tecnopolis', name: 'Tecnópolis', barrio: 'Villa Martelli', zone: 'Escapadas', kind: 'Parque temático', why: 'Gran parque de ciencia, tecnología y arte en Villa Martelli, que abre por temporadas.', kids: true, verified: '2026-12-02' },
   { id: 'ecoparque', name: 'Ecoparque de Buenos Aires', barrio: 'Palermo', zone: 'Palermo y Chacarita', kind: 'Parque', why: 'El antiguo zoológico de Palermo, hoy un parque de conservación con recorridos y actividades.', kids: true, verified: '2026-12-02' },
+  { id: 'bar-conde', name: 'Bar Conde', barrio: 'Colegiales', zone: 'Palermo y Chacarita', kind: 'Bar notable', why: 'Bar notable de Colegiales, en la esquina de Conde y Federico Lacroze, reconocido por la Ciudad desde 2026.', photo: false, verified: '2026-12-03' },
+  { id: 'cafe-rivas', name: 'Café Rivas', barrio: 'San Telmo', zone: 'Sur', kind: 'Bar notable', why: 'Café de esquina en San Telmo, sumado a la lista de Bares Notables de la Ciudad en 2026.', photo: false, verified: '2026-12-03' },
+  { id: 'confiteria-el-greco', name: 'Confitería El Greco', barrio: 'Caballito', zone: 'Oeste', kind: 'Bar notable', why: 'Confitería de la avenida Rivadavia en Caballito, reconocida como Bar Notable en 2026.', photo: false, verified: '2026-12-03' },
+  { id: 'cafe-plaza-caballito', name: 'Café Plaza', barrio: 'Caballito', zone: 'Oeste', kind: 'Bar notable', why: 'Café de Caballito sobre Rivadavia, incorporado a los Bares Notables de la Ciudad en 2026.', photo: false, verified: '2026-12-03' },
+  { id: 'josephinas-cafe', name: 'Josephina’s Café', barrio: 'Recoleta', zone: 'Norte', kind: 'Bar notable', why: 'Café de Recoleta, en la calle Guido, reconocido como Bar Notable en 2026.', photo: false, verified: '2026-12-03' },
+  { id: 'la-orquidea', name: 'La Orquídea', barrio: 'Almagro', zone: 'Oeste', kind: 'Bar notable', why: 'Bar de la avenida Corrientes en Almagro, uno de los 12 Bares Notables sumados en 2026.', photo: false, verified: '2026-12-03' },
+  { id: 'la-escuela-nunez', name: 'La Escuela', barrio: 'Núñez', zone: 'Norte', kind: 'Bar notable', why: 'Bar notable de Núñez, en Manuela Pedraza y Vidal: un lugar de barrio lejos del circuito turístico.', photo: false, verified: '2026-12-03' },
+  { id: 'bar-portuario', name: 'Bar Portuario', barrio: 'La Boca', zone: 'Sur', kind: 'Bar notable', why: 'Bar de La Boca, a pasos del Riachuelo, reconocido por la Ciudad como Bar Notable en 2026.', photo: false, verified: '2026-12-03' },
+  { id: 'boca-a-boca', name: 'Boca a Boca', barrio: 'La Boca', zone: 'Sur', kind: 'Bar notable', why: 'Bar notable sobre la avenida Pérez Galdós, en el corazón de La Boca.', photo: false, verified: '2026-12-03' },
+  { id: 'bar-via-71', name: 'Bar Vía 71', barrio: 'San Nicolás', zone: 'Centro', kind: 'Bar notable', why: 'Bar notable de San Nicolás, sobre la calle Viamonte, sumado a la lista de la Ciudad en 2026.', photo: false, verified: '2026-12-03' },
+  { id: 'la-opera-corrientes', name: 'La Ópera', barrio: 'San Nicolás', zone: 'Centro', kind: 'Bar notable', why: 'Bar de la avenida Corrientes en San Nicolás, reconocido como Bar Notable en 2026.', photo: false, verified: '2026-12-03' },
+  { id: 'cafe-cortazar', name: 'Café Cortázar', barrio: 'Palermo', zone: 'Palermo y Chacarita', kind: 'Bar notable', why: 'Café de Palermo en Cabrera y Medrano, un clásico de barrio entre los Bares Notables de 2026.', photo: false, verified: '2026-12-03' },
+  { id: 'parque-de-la-costa', name: 'Parque de la Costa', barrio: 'Tigre', zone: 'Escapadas', kind: 'Parque temático', why: 'Parque de diversiones de Tigre con montañas rusas, juegos familiares, atracciones infantiles y shows.', kids: true, verified: '2026-12-03' },
 ];
 
 

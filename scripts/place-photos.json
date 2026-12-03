@@ -314,5 +314,10 @@
   "id": "ecoparque",
   "name": "Ecoparque de Buenos Aires",
   "file": "Ecoparque - Zoológico de Buenos Aires 01.jpg"
+ },
+ {
+  "id": "parque-de-la-costa",
+  "name": "Parque de la Costa",
+  "file": "Montañas rusas en el Parque de la Costa 2.jpg"
  }
 ]

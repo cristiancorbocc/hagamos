@@ -343,6 +343,71 @@ export const PLACE_DETAILS: Readonly<Record<string, PlaceDetail>> = {
     tip: 'Combinalo con el Jardín Japonés y los Bosques de Palermo; confirmá días de apertura en el sitio oficial.',
     source: 'https://buenosaires.gob.ar/gcaba_historico/noticias/programacion-de-verano-del-ecoparque',
   },
+  'bar-conde': {
+    about: 'Bar Conde es uno de los 12 locales que la Ciudad sumó en agosto de 2026 a su catálogo de Bares Notables, que reconoce cafés, bares, billares y confiterías por su antigüedad, su arquitectura o su vínculo con la historia del barrio. Queda en Conde 701, Colegiales. Es una buena excusa para salir del circuito de siempre y tomar algo donde van los vecinos.',
+    tip: 'Confirmá días y horarios antes de ir: los bares de barrio cambian de horario seguido.',
+    source: 'https://buenosaires.gob.ar/gcaba_historico/noticias/la-ciudad-suma-doce-nuevos-bares-notables-simbolos-de-los-barrios',
+  },
+  'cafe-rivas': {
+    about: 'Café Rivas es uno de los 12 locales que la Ciudad sumó en agosto de 2026 a su catálogo de Bares Notables, que reconoce cafés, bares, billares y confiterías por su antigüedad, su arquitectura o su vínculo con la historia del barrio. Queda en Estados Unidos 302, San Telmo. Es una buena excusa para salir del circuito de siempre y tomar algo donde van los vecinos.',
+    tip: 'Confirmá días y horarios antes de ir: los bares de barrio cambian de horario seguido.',
+    source: 'https://buenosaires.gob.ar/gcaba_historico/noticias/la-ciudad-suma-doce-nuevos-bares-notables-simbolos-de-los-barrios',
+  },
+  'confiteria-el-greco': {
+    about: 'Confitería El Greco es uno de los 12 locales que la Ciudad sumó en agosto de 2026 a su catálogo de Bares Notables, que reconoce cafés, bares, billares y confiterías por su antigüedad, su arquitectura o su vínculo con la historia del barrio. Queda en Avenida Rivadavia 5353, Caballito. Es una buena excusa para salir del circuito de siempre y tomar algo donde van los vecinos.',
+    tip: 'Confirmá días y horarios antes de ir: los bares de barrio cambian de horario seguido.',
+    source: 'https://buenosaires.gob.ar/gcaba_historico/noticias/la-ciudad-suma-doce-nuevos-bares-notables-simbolos-de-los-barrios',
+  },
+  'cafe-plaza-caballito': {
+    about: 'Café Plaza es uno de los 12 locales que la Ciudad sumó en agosto de 2026 a su catálogo de Bares Notables, que reconoce cafés, bares, billares y confiterías por su antigüedad, su arquitectura o su vínculo con la historia del barrio. Queda en Avenida Rivadavia 4732, Caballito. Es una buena excusa para salir del circuito de siempre y tomar algo donde van los vecinos.',
+    tip: 'Confirmá días y horarios antes de ir: los bares de barrio cambian de horario seguido.',
+    source: 'https://buenosaires.gob.ar/gcaba_historico/noticias/la-ciudad-suma-doce-nuevos-bares-notables-simbolos-de-los-barrios',
+  },
+  'josephinas-cafe': {
+    about: 'Josephina’s Café es uno de los 12 locales que la Ciudad sumó en agosto de 2026 a su catálogo de Bares Notables, que reconoce cafés, bares, billares y confiterías por su antigüedad, su arquitectura o su vínculo con la historia del barrio. Queda en Guido 1532, Recoleta. Es una buena excusa para salir del circuito de siempre y tomar algo donde van los vecinos.',
+    tip: 'Confirmá días y horarios antes de ir: los bares de barrio cambian de horario seguido.',
+    source: 'https://buenosaires.gob.ar/gcaba_historico/noticias/la-ciudad-suma-doce-nuevos-bares-notables-simbolos-de-los-barrios',
+  },
+  'la-orquidea': {
+    about: 'La Orquídea es uno de los 12 locales que la Ciudad sumó en agosto de 2026 a su catálogo de Bares Notables, que reconoce cafés, bares, billares y confiterías por su antigüedad, su arquitectura o su vínculo con la historia del barrio. Queda en Avenida Corrientes 4101, Almagro. Es una buena excusa para salir del circuito de siempre y tomar algo donde van los vecinos.',
+    tip: 'Confirmá días y horarios antes de ir: los bares de barrio cambian de horario seguido.',
+    source: 'https://buenosaires.gob.ar/gcaba_historico/noticias/la-ciudad-suma-doce-nuevos-bares-notables-simbolos-de-los-barrios',
+  },
+  'la-escuela-nunez': {
+    about: 'La Escuela es uno de los 12 locales que la Ciudad sumó en agosto de 2026 a su catálogo de Bares Notables, que reconoce cafés, bares, billares y confiterías por su antigüedad, su arquitectura o su vínculo con la historia del barrio. Queda en Manuela Pedraza 2803 y Vidal, Núñez. Es una buena excusa para salir del circuito de siempre y tomar algo donde van los vecinos.',
+    tip: 'Confirmá días y horarios antes de ir: los bares de barrio cambian de horario seguido.',
+    source: 'https://buenosaires.gob.ar/gcaba_historico/noticias/la-ciudad-suma-doce-nuevos-bares-notables-simbolos-de-los-barrios',
+  },
+  'bar-portuario': {
+    about: 'Bar Portuario es uno de los 12 locales que la Ciudad sumó en agosto de 2026 a su catálogo de Bares Notables, que reconoce cafés, bares, billares y confiterías por su antigüedad, su arquitectura o su vínculo con la historia del barrio. Queda en Pinzón 102, La Boca. Es una buena excusa para salir del circuito de siempre y tomar algo donde van los vecinos.',
+    tip: 'Confirmá días y horarios antes de ir: los bares de barrio cambian de horario seguido.',
+    source: 'https://buenosaires.gob.ar/gcaba_historico/noticias/la-ciudad-suma-doce-nuevos-bares-notables-simbolos-de-los-barrios',
+  },
+  'boca-a-boca': {
+    about: 'Boca a Boca es uno de los 12 locales que la Ciudad sumó en agosto de 2026 a su catálogo de Bares Notables, que reconoce cafés, bares, billares y confiterías por su antigüedad, su arquitectura o su vínculo con la historia del barrio. Queda en Avenida Benito Pérez Galdós 207, La Boca. Es una buena excusa para salir del circuito de siempre y tomar algo donde van los vecinos.',
+    tip: 'Confirmá días y horarios antes de ir: los bares de barrio cambian de horario seguido.',
+    source: 'https://buenosaires.gob.ar/gcaba_historico/noticias/la-ciudad-suma-doce-nuevos-bares-notables-simbolos-de-los-barrios',
+  },
+  'bar-via-71': {
+    about: 'Bar Vía 71 es uno de los 12 locales que la Ciudad sumó en agosto de 2026 a su catálogo de Bares Notables, que reconoce cafés, bares, billares y confiterías por su antigüedad, su arquitectura o su vínculo con la historia del barrio. Queda en Viamonte 1771, San Nicolás. Es una buena excusa para salir del circuito de siempre y tomar algo donde van los vecinos.',
+    tip: 'Confirmá días y horarios antes de ir: los bares de barrio cambian de horario seguido.',
+    source: 'https://buenosaires.gob.ar/gcaba_historico/noticias/la-ciudad-suma-doce-nuevos-bares-notables-simbolos-de-los-barrios',
+  },
+  'la-opera-corrientes': {
+    about: 'La Ópera es uno de los 12 locales que la Ciudad sumó en agosto de 2026 a su catálogo de Bares Notables, que reconoce cafés, bares, billares y confiterías por su antigüedad, su arquitectura o su vínculo con la historia del barrio. Queda en Avenida Corrientes 1799, San Nicolás. Es una buena excusa para salir del circuito de siempre y tomar algo donde van los vecinos.',
+    tip: 'Confirmá días y horarios antes de ir: los bares de barrio cambian de horario seguido.',
+    source: 'https://buenosaires.gob.ar/gcaba_historico/noticias/la-ciudad-suma-doce-nuevos-bares-notables-simbolos-de-los-barrios',
+  },
+  'cafe-cortazar': {
+    about: 'Café Cortázar es uno de los 12 locales que la Ciudad sumó en agosto de 2026 a su catálogo de Bares Notables, que reconoce cafés, bares, billares y confiterías por su antigüedad, su arquitectura o su vínculo con la historia del barrio. Queda en José A. Cabrera 3797 y Medrano, Palermo. Es una buena excusa para salir del circuito de siempre y tomar algo donde van los vecinos.',
+    tip: 'Confirmá días y horarios antes de ir: los bares de barrio cambian de horario seguido.',
+    source: 'https://buenosaires.gob.ar/gcaba_historico/noticias/la-ciudad-suma-doce-nuevos-bares-notables-simbolos-de-los-barrios',
+  },
+  'parque-de-la-costa': {
+    about: 'El parque de diversiones más conocido del Gran Buenos Aires, en Tigre. Según su sitio oficial reúne atracciones de adrenalina, juegos familiares, juegos infantiles y shows, con seguro de lluvia en los pasaportes.',
+    tip: 'Mirá en el sitio oficial qué atracciones están en mantenimiento y comprá solo por el canal oficial; combinalo con un paseo por el Delta.',
+    source: 'https://www.parquedelacosta.com.ar',
+  },
 };
 
 /** Introducción de cada barrio con página propia (/barrios/<slug>): los que tienen dos o más lugares en la guía. */

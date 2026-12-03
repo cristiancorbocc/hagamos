@@ -73,4 +73,5 @@ export const PLACE_PHOTOS: Readonly<Record<string, PlacePhoto>> = {
   "temaiken": {"file":"Temaiken2.jpg","author":"Mel 23","license":"CC BY-SA 4.0","licenseUrl":"https://creativecommons.org/licenses/by-sa/4.0","page":"https://commons.wikimedia.org/wiki/File:Temaiken2.jpg"},
   "tecnopolis": {"file":"Tecnópolis - panoramio.jpg","author":"Federico Matías Poli","license":"CC BY 3.0","licenseUrl":"https://creativecommons.org/licenses/by/3.0","page":"https://commons.wikimedia.org/wiki/File:Tecn%C3%B3polis_-_panoramio.jpg"},
   "ecoparque": {"file":"Ecoparque - Zoológico de Buenos Aires 01.jpg","author":"Roberto Fiadone","license":"CC BY-SA 4.0","licenseUrl":"https://creativecommons.org/licenses/by-sa/4.0","page":"https://commons.wikimedia.org/wiki/File:Ecoparque_-_Zool%C3%B3gico_de_Buenos_Aires_01.jpg"},
+  "parque-de-la-costa": {"file":"Montañas rusas en el Parque de la Costa 2.jpg","author":"Dario Alpern","license":"CC BY-SA 4.0","licenseUrl":"https://creativecommons.org/licenses/by-sa/4.0","page":"https://commons.wikimedia.org/wiki/File:Monta%C3%B1as_rusas_en_el_Parque_de_la_Costa_2.jpg"},
 };

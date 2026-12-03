@@ -497,3 +497,11 @@ Verificación: lint, typecheck, 310/310 tests, build con 20 páginas pre-renderi
 - Agenda: 120/125 actividades con foto propia (faltan algunas “Para chicos”: el banco tiene 4 buenas; la rutina suma más).
 - Meta 10x (líneas de base 02/12): ~125 actividades → 1.250; 75 lugares y experiencias → 750. La rutina diaria sube sus
   cupos (ver prompt) y mantiene el banco de fotos con revisión visual.
+
+## Mejora diaria (03/12/2026)
+
+- **Lugares nuevos: 13** (12 Bares Notables sumados por la Ciudad en agosto de 2026, fuente oficial buenosaires.gob.ar, y Parque de la Costa, sitio oficial). Barrios: Colegiales, San Telmo, Caballito (2), Recoleta, Almagro, Núñez (primero del sitio), La Boca (2), San Nicolás (2), Palermo, Tigre. Total ahora ~88 lugares y experiencias (meta 10x: 750).
+- Fotos: 1 nueva (Parque de la Costa, Commons CC BY-SA, mirada). Los 12 bares van sin foto (no hay foto libre del local; antes que repetir o inventar). Se descartó Avista Cerro: resultó ser de Córdoba, no de Buenos Aires.
+- Los textos de los bares se limitan a lo que dice la fuente oficial (reconocimiento, dirección); sin horarios ni precios.
+- Prioridades del analista: la única pendiente es del guardián (títulos). No hay tareas para la rutina.
+- Mejora de UX y artículos del blog: no entraron hoy (la sesión se usó en cobertura de lugares). Pendiente para mañana.
