@@ -8,7 +8,7 @@ import { matchRoute } from '../router';
 // @ts-expect-error módulo JS de scripts sin tipos
 import { queueStems, validatePost, validateReply } from '../../scripts/social/validate.mjs';
 // @ts-expect-error módulo JS de scripts sin tipos
-import { goesToYoutube, igBase, isDue, ytMetadata } from '../../scripts/social/publish.mjs';
+import { YT_BACKLOG, YT_DAILY, backlogPaths, goesToYoutube, igBase, isDue, ytLeft, ytMetadata } from '../../scripts/social/publish.mjs';
 
 const DIR = 'content/social/cola';
 const files = existsSync(DIR) ? readdirSync(DIR).filter((f) => f.endsWith('.json')) : [];
@@ -247,5 +247,26 @@ describe('YouTube Shorts', () => {
     const fotos = { ...versus, instagram: { format: 'carousel', caption: 'x' }, tiktok: { format: 'photo', title: 'x', caption: 'x' } };
     expect(goesToYoutube(fotos)).toBe(false);
     expect(goesToYoutube({ ...versus, youtube: { skip: true } })).toBe(false);
+  });
+});
+
+describe('Fila de YouTube', () => {
+  it('cada pendiente tiene su publicación con video y el archivo', () => {
+    const fila = JSON.parse(readFileSync(YT_BACKLOG, 'utf8')) as string[];
+    for (const stem of fila) {
+      const { post, video } = backlogPaths(stem);
+      expect(existsSync(post), post).toBe(true);
+      expect(existsSync(video), video).toBe(true);
+      expect(goesToYoutube(JSON.parse(readFileSync(post, 'utf8'))), stem).toBe(true);
+    }
+  });
+  it('cuenta la cuota por día y saca "(link en la bio)" de la descripción', () => {
+    const state: { ytDay?: { date: string; count: number } } = {};
+    expect(ytLeft(state, '2026-12-03')).toBe(YT_DAILY);
+    state.ytDay!.count = YT_DAILY;
+    expect(ytLeft(state, '2026-12-03')).toBe(0);
+    expect(ytLeft(state, '2026-12-04')).toBe(YT_DAILY);
+    const p = JSON.parse(readFileSync('content/social/cola/2026-12-02-3.json', 'utf8'));
+    expect(ytMetadata(p).snippet.description).not.toContain('link en la bio');
   });
 });

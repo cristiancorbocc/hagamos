@@ -33,7 +33,8 @@ export function youtubeText(post) {
   if (!isVideo) return null;
   const base = post.youtube?.title ?? post.tiktok?.title ?? post.slides?.[0]?.title ?? 'Che, hagamos';
   const title = `${base.slice(0, 88).trim()} #Shorts`;
-  const body = post.youtube?.description ?? post.instagram?.caption ?? post.tiktok?.caption ?? '';
+  // En YouTube el link va en la misma descripción: "(link en la bio)" no aplica.
+  const body = (post.youtube?.description ?? post.instagram?.caption ?? post.tiktok?.caption ?? '').replace(/\s*\(link en la bio\)/gi, '');
   const description = [body, post.link ? `Todo el plan: ${youtubeLink(post.link)}` : '', MUSIC_CREDIT[post.music ?? 'bossa-antigua'] ?? '']
     .filter(Boolean)
     .join('\n\n');

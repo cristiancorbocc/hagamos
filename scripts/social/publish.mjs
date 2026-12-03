@@ -309,7 +309,29 @@ async function ytUpload(post, videoFile, token) {
   const put = await fetch(location, { method: 'PUT', headers: { 'Content-Type': 'video/mp4', 'Content-Length': String(bytes.length) }, body: bytes });
   const data = await put.json().catch(() => ({}));
   if (!put.ok || !data.id) throw new Error(`YouTube no aceptó el video: ${data.error?.message ?? put.status}`);
-  return { id: data.id, url: `https://www.youtube.com/shorts/${data.id}`, privacy: data.status?.privacyStatus ?? meta.status.privacyStatus, at: new Date().toISOString() };
+  // Hasta que YouTube aprueba la auditoría del proyecto, lo subido por API queda privado y bloqueado: se mira cómo quedó.
+  const requested = meta.status.privacyStatus;
+  const check = await api(`${YT}/youtube/v3/videos?part=status&id=${data.id}`, { token }).catch(() => null);
+  const privacy = check?.items?.[0]?.status?.privacyStatus ?? data.status?.privacyStatus ?? requested;
+  return { id: data.id, url: `https://www.youtube.com/shorts/${data.id}`, privacy, requested, locked: privacy !== requested, at: new Date().toISOString() };
+}
+
+/** Subidas por día: la cuota gratis es de 10.000 unidades y cada video cuesta 1.600; 5 deja margen para los datos. */
+export const YT_DAILY = 5;
+export const YT_BACKLOG = 'content/social/youtube-pendientes.json';
+function addToBacklog(stem) {
+  const list = readJson(YT_BACKLOG, []);
+  if (!list.includes(stem)) writeJson(YT_BACKLOG, [...list, stem]);
+}
+export function ytLeft(state, date) {
+  if (state.ytDay?.date !== date) state.ytDay = { date, count: 0 };
+  return YT_DAILY - state.ytDay.count;
+}
+
+/** Publicación y archivo de un nombre de la fila: <fecha>[-N] (cola) o ejemplo-<formato> (modelos de formato). */
+export function backlogPaths(stem) {
+  const m = stem.match(/^ejemplo-([a-z]+)$/);
+  return { post: m ? `content/social/ejemplos/${m[1]}.json` : `content/social/cola/${stem}.json`, video: `public/redes/v/${stem}.mp4` };
 }
 
 /** Datos para el agente: suscriptores, vistas y los últimos 20 Shorts con sus números (sin datos de personas). */
@@ -461,15 +483,65 @@ export async function main() {
       else {
         try {
           if (!existsSync(videoFile)) throw new Error('falta el video del día');
+          if (ytLeft(state, now.date) <= 0) throw new Error('sin cuota de hoy: queda en la fila para mañana');
           published.youtube = await ytUpload(post, videoFile, (ytTok ??= await ytToken()));
-          report.push(`YouTube publicado: ${published.youtube.url} (${published.youtube.privacy})`);
+          state.ytDay.count++;
+          state.ytLocked = published.youtube.locked;
+          // Bloqueado (antes de la auditoría): se vuelve a subir solo cuando YouTube libere el proyecto.
+          if (published.youtube.locked) addToBacklog(stem);
+          report.push(`YouTube: ${published.youtube.url} (${published.youtube.locked ? 'privado: falta la auditoría de YouTube, queda en la fila' : published.youtube.privacy})`);
         } catch (e) {
+          if (/sin cuota/.test(e.message)) {
+            addToBacklog(stem);
+            published.youtube = { queued: true, at: new Date().toISOString() };
+          }
           failures.push(`YouTube: ${e.message}`);
         }
       }
     }
     if (!DRY && Object.keys(published).length) writeJson(pubPath, published);
   }
+  // Fila de YouTube: videos ya publicados en Instagram o TikTok (y los modelos de formato) que todavía no están en el
+  // canal. Se suben mientras haya cuota y YouTube no esté bloqueando; si el primero sale bloqueado, se frena y espera.
+  const backlog = readJson(YT_BACKLOG, []);
+  if (backlog.length && ytReady() && !state.ytLocked) {
+    for (const stem of [...backlog]) {
+      if (ytLeft(state, now.date) <= 0) break;
+      const { post: postFile, video } = backlogPaths(stem);
+      if (!existsSync(postFile) || !existsSync(video)) {
+        report.push(`YouTube: ${stem} sale de la fila (ya no está el video)`);
+        backlog.splice(backlog.indexOf(stem), 1);
+        continue;
+      }
+      const post = JSON.parse(readFileSync(postFile, 'utf8'));
+      if (!goesToYoutube(post)) {
+        backlog.splice(backlog.indexOf(stem), 1);
+        continue;
+      }
+      if (DRY) {
+        log(`[prueba] subiría de la fila a YouTube "${ytMetadata(post).snippet.title}"`);
+        continue;
+      }
+      try {
+        const up = await ytUpload(post, video, (ytTok ??= await ytToken()));
+        state.ytDay.count++;
+        state.ytLocked = up.locked;
+        const pubPath = `content/social/publicado/${stem}.json`;
+        writeJson(pubPath, { ...readJson(pubPath, {}), youtube: up });
+        if (up.locked) {
+          report.push(`YouTube: ${up.url} quedó privado (falta la auditoría de YouTube); la fila espera`);
+          break;
+        }
+        backlog.splice(backlog.indexOf(stem), 1);
+        report.push(`YouTube (fila): ${up.url}`);
+      } catch (e) {
+        failures.push(`YouTube (fila, ${stem}): ${e.message}`);
+        break;
+      }
+    }
+    if (!DRY) writeJson(YT_BACKLOG, backlog);
+  } else if (backlog.length && state.ytLocked) report.push(`YouTube: ${backlog.length} en la fila, esperando la auditoría`);
+
   if (ytReady() && !DRY) {
     try {
       writeJson('content/social/datos/youtube.json', await ytSync((ytTok ??= await ytToken())));
