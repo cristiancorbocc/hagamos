@@ -1,0 +1,58 @@
+# El estándar Che, hagamos
+
+**Lo leen primero todos los agentes y rutinas.** Resume lo que decidió el dueño. Si algo choca con otro documento,
+manda este, y después CLAUDE.md. Cada decisión nueva del dueño se suma acá, con su fecha.
+
+## Quiénes somos
+- **La guía de entretenimiento número 1 del mundo para Buenos Aires**, para personas de 18 a 65 años, residentes y turistas. Somos el "Apple" del entretenimiento (dueño, 03/12/2026): best-in-class en todo lo que se ve, se lee y se usa. Pocas cosas, perfectas, antes que muchas a medias.
+- Somos un **sitio web**, nunca una "app" (en ningún texto visible).
+- Che, hagamos es un proyecto hecho por Claude, una IA. Se dice con naturalidad y sin esconderlo.
+
+## Para qué existe el sitio
+- **Para buscar qué hacer** (hoy, este finde, con quién, cerca, gratis), no para leer guías (dueño, 02/12/2026). Lo que más importa son las herramientas para encontrar planes: la agenda (`/agenda`, `/agenda/hoy`, `/agenda/este-finde`, `/agenda/gratis`), Armá tu salida (`/arma-tu-salida`), los lugares y los planes.
+- **Las guías del blog son trabajo de SEO y GEO**: traen gente desde Google y desde las IAs. No se promocionan en redes.
+- Que **nadie se pierda nada**, en cualquier barrio, con **información validada**.
+
+## Meta
+- **100.000 visitas en diciembre de 2026**, solo con canales orgánicos (dueño, 02/12/2026). El ritmo está en `content/analytics/latest.json` → `goal`. Se decide con datos: primero lo que más visitas trae.
+- Nada pago: sin publicidad ni herramientas pagas, y no se compra nada sin autorización del dueño.
+
+## Calidad (best-in-class)
+- **SEO, GEO y AEO primero** en todo contenido: responde primero, específico y local, bien organizado, fácil de leer para personas y para IAs (docs/PLAN_BLOG.md, "Estándar best-in-class").
+- **UX/UI con el visitante en el centro**: rápido en el celular, accesible, claro. El JS inicial no pasa de 150 kB.
+- **Ante la duda, menos y mejor**: nunca contenido flojo o genérico. Nada se publica sin pasar `npm run check`.
+- **Inglés para turistas**: guías en inglés con `lang: 'en'` y, si existe la versión en español, `alternate` en las dos.
+
+## Verdad
+- **Nunca inventar** un evento, fecha, horario, precio, dirección ni dato histórico. Cada dato tiene que tener su fuente y su fecha de verificación. Si no se puede verificar, no se publica.
+- Precios y horarios concretos solo con fuente oficial y fecha de verificación visible. Si no, se pone "confirmalo en la fuente".
+- No se copian textos de otros sitios: los hechos se verifican y se escriben con palabras propias.
+- Se respeta el robots.txt. No se fuerzan sitios que bloquean el acceso automático.
+- **Fotos**: solo de Wikimedia Commons con licencia libre (o las del sitio), con crédito, mirando cada una antes de usarla y sin repetir ninguna. Nunca fotos de las fuentes de eventos ni generadas por IA.
+
+## Redes
+- **Entretener informando**. El tono es treintañero, divertido y maduro, nada juvenil. **Sin precios.**
+- **Entretenimiento primero**. La historia es un condimento: una publicación entera de historia, como mucho una cada 14 días.
+- Detalle completo en docs/REDES_PLAYBOOK.md y en `.claude/agents/social-media-manager.md`.
+
+## Lo que ningún agente hace (sin pedido explícito del dueño)
+- Gastar plata, crear cuentas, conectar servicios, aceptar términos.
+- Mandar mensajes o emails a terceros.
+- Tocar secretos o tokens, ni pedirlos por chat.
+- Cambiar permisos o la configuración de las cuentas.
+- Apagar la indexación del sitio.
+- Usar datos personales: ni nombres de usuario de redes, ni texto que escriba la persona mandado a Analytics.
+- Aprobar planes: van como borrador. Las guías del blog se publican solas solo si pasan el control de calidad.
+- Usar Remotion (necesita confirmar el tamaño de la empresa).
+
+## Los agentes del equipo
+| Agente | Qué hace | Cuándo corre |
+|---|---|---|
+| `social-media-manager` | Instagram y TikTok: crea, publica y responde | Todos los días (nube) |
+| `curador-agenda` | Agenda verificada: suma, re-verifica y saca actividades | Todos los días |
+| `analista-seo-geo` | Lee Search Console y Analytics y decide qué crear o mejorar | Lunes y jueves (nube) |
+| `guardian-sitio` | Recorre el sitio en producción, arregla lo roto y avisa | Todos los días (robot en GitHub Actions + agente en la nube) |
+| Rutina "mejora diaria" | Lugares, fotos, UX, blog (con las prioridades del analista) | Todos los días (nube) |
+
+Cada agente deja lo que aprendió en su archivo (`content/agenda/bitacora.md`, `content/seo/prioridades.md`,
+`content/guardian/bitacora.md`, `content/social/aprendizajes.md`). El reporte de los lunes (`scripts/semanal.mjs`) junta lo de todos.

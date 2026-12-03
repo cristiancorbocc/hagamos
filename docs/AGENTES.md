@@ -1,0 +1,40 @@
+# El equipo de agentes de Che, hagamos
+
+Che, hagamos lo hace crecer un equipo de agentes (Claude) que trabajan solos todos los días, en la nube, sin que la
+PC del dueño esté prendida. Todos leen primero `docs/PRINCIPIOS.md`. Cada uno tiene su archivo de rol en
+`.claude/agents/` y deja lo que hizo en su bitácora. El resumen de los lunes (`scripts/semanal.mjs`) junta todo y
+sube arriba de todo lo que necesita al dueño (las líneas con 👤).
+
+## Quién hace qué y cuándo (hora de Buenos Aires)
+
+| Hora | Quién | Dónde corre | Qué hace | Deja su rastro en |
+|---|---|---|---|---|
+| 06:00 | Robot guardián | GitHub Actions (`guardian.yml`) | Recorre todo www.chehagamos.com: páginas, links, imágenes, fuentes | `content/guardian/latest.json` y `reporte.md` |
+| 06:30 | Agente guardián (`guardian-sitio`) | Nube | Arregla lo que encontró el robot y hace un control por día | `content/guardian/bitacora.md` |
+| 07:00 | Social media manager | Nube | Instagram y TikTok: crea la publicación del día y lee métricas | `content/social/` |
+| 08:00 | Curador de la agenda (`curador-agenda`) | Nube | Suma 20 a 40 actividades verificadas y re-verifica las viejas | `content/curated-events.json`, `content/agenda/bitacora.md` |
+| 09:00 | Mejora diaria | Nube | Lugares, fotos, una mejora de UX y el blog (con las prioridades del analista) | `DECISIONS.md` |
+| 10:00 lun y jue | Analista de SEO y GEO (`analista-seo-geo`) | Nube | Lee Search Console y Analytics y arma la lista de prioridades | `content/seo/prioridades.md` |
+| Lunes | Resumen semanal | GitHub Actions (`semanal.yml`) | Junta visitas, redes y lo de cada agente | `content/semanal/` + email |
+
+Cada agente publica solo si `npm run check` da verde. Si no, descarta sus cambios y lo anota.
+
+## 👤 Lo que necesita el dueño (una sola vez)
+
+1. **Darle internet al entorno de la nube.** El entorno "Default" no abre sitios externos: la búsqueda web funciona,
+   pero no se puede abrir la página oficial de una sala o un evento, y sin eso el curador no publica nada (es la regla:
+   si no se pudo abrir la fuente, no se publica). Cómo: claude.ai → Code → Environments (o el menú del entorno al
+   editar una rutina en https://claude.ai/code/routines) → entorno **Default** → **Network access** → elegir acceso a
+   internet completo (o una lista de dominios permitidos). No tiene costo extra.
+2. **Contraseña de aplicación de Gmail** (`GMAIL_APP_PASSWORD` en GitHub → Settings → Secrets → Actions) para que
+   llegue el email de los lunes. Ver `docs/REPORTE_SEMANAL.md`.
+
+## Cómo apagar o pausar un agente
+
+- Rutinas en la nube: https://claude.ai/code/routines → la rutina → desactivar.
+- Robots de GitHub: GitHub → Actions → el workflow → "Disable workflow".
+
+## Cómo correr un agente a mano (en la PC)
+
+En Claude Code, dentro del repo: "usá el agente curador-agenda" (o `guardian-sitio`, `analista-seo-geo`,
+`social-media-manager`). Siguen las mismas reglas que en la nube.

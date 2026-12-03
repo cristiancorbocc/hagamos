@@ -1,0 +1,41 @@
+# Guardián del sitio: todos los días a las 6:00 de Buenos Aires (9:00 UTC) recorre www.chehagamos.com en producción
+# (todas las páginas del sitemap, links internos, imágenes y fuentes externas de lugares y agenda) y deja el reporte en
+# content/guardian/ para que el agente guardian-sitio arregle lo roto en su turno. Sin secretos.
+# Para apagarlo: GitHub → Actions → "Guardián del sitio" → "Disable workflow".
+name: Guardián del sitio
+
+on:
+  schedule:
+    - cron: '0 9 * * *'
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: guardian
+  cancel-in-progress: true
+
+jobs:
+  recorrer:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-node@v5
+        with:
+          node-version-file: .nvmrc
+      - name: Recorrer el sitio en producción
+        run: node scripts/guardian.mjs
+      - name: Guardar el reporte
+        run: |
+          if [ -z "$(git status --porcelain -- content/guardian)" ]; then
+            echo "Sin cambios en el reporte."
+            exit 0
+          fi
+          git config user.name "hagamos-guardian-bot"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add content/guardian
+          git commit -m "Guardián: reporte $(date -u +%F) [skip ci]"
+          git pull --rebase origin main
+          git push

@@ -10,6 +10,10 @@ import claudeDrafts from './missions_drafts_claude.json';
 import familyDrafts from './missions_family_claude.json';
 
 describe('catálogo', () => {
+  it('ningún plan llama “app” al sitio (somos un sitio web)', () => {
+    for (const raw of [seedRaw, claudeDrafts, familyDrafts]) expect(JSON.stringify(raw)).not.toMatch(/\bapps?\b/i);
+  });
+
   it('todas las ideas cumplen el schema', () => {
     expect(CATALOG_ERRORS).toEqual([]);
     expect(ALL_MISSIONS).toHaveLength(RAW_CATALOG.length);

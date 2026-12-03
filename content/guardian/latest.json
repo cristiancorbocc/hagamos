@@ -1,0 +1,510 @@
+{
+ "generatedAt": "2026-12-03T03:41:28.607Z",
+ "base": "https://www.chehagamos.com",
+ "pages": 316,
+ "seconds": 54,
+ "pageProblems": [
+  {
+   "url": "https://www.chehagamos.com/de-visita",
+   "problems": [
+    "<title> de 75 caracteres (más de 70)"
+   ]
+  },
+  {
+   "url": "https://www.chehagamos.com/lugares/plaza-de-mayo",
+   "problems": [
+    "<title> de 75 caracteres (más de 70)"
+   ]
+  },
+  {
+   "url": "https://www.chehagamos.com/lugares/puerto-madero",
+   "problems": [
+    "<title> de 92 caracteres (más de 70)"
+   ]
+  },
+  {
+   "url": "https://www.chehagamos.com/lugares/reserva-costanera-sur",
+   "problems": [
+    "<title> de 79 caracteres (más de 70)"
+   ]
+  },
+  {
+   "url": "https://www.chehagamos.com/lugares/museo-casa-gardel",
+   "problems": [
+    "<title> de 72 caracteres (más de 70)"
+   ]
+  },
+  {
+   "url": "https://www.chehagamos.com/lugares/rosedal",
+   "problems": [
+    "<title> de 76 caracteres (más de 70)"
+   ]
+  },
+  {
+   "url": "https://www.chehagamos.com/lugares/planetario",
+   "problems": [
+    "<title> de 74 caracteres (más de 70)"
+   ]
+  },
+  {
+   "url": "https://www.chehagamos.com/lugares/cementerio-chacarita",
+   "problems": [
+    "<title> de 74 caracteres (más de 70)"
+   ]
+  },
+  {
+   "url": "https://www.chehagamos.com/lugares/jardin-botanico",
+   "problems": [
+    "<title> de 76 caracteres (más de 70)"
+   ]
+  },
+  {
+   "url": "https://www.chehagamos.com/lugares/palermo-soho",
+   "problems": [
+    "<title> de 76 caracteres (más de 70)"
+   ]
+  },
+  {
+   "url": "https://www.chehagamos.com/lugares/cementerio-recoleta",
+   "problems": [
+    "<title> de 73 caracteres (más de 70)"
+   ]
+  },
+  {
+   "url": "https://www.chehagamos.com/lugares/bellas-artes",
+   "problems": [
+    "<title> de 78 caracteres (más de 70)"
+   ]
+  },
+  {
+   "url": "https://www.chehagamos.com/lugares/centro-cultural-recoleta",
+   "problems": [
+    "<title> de 72 caracteres (más de 70)"
+   ]
+  },
+  {
+   "url": "https://www.chehagamos.com/lugares/museo-larreta",
+   "problems": [
+    "<title> de 85 caracteres (más de 70)"
+   ]
+  },
+  {
+   "url": "https://www.chehagamos.com/lugares/museo-pasion-boquense",
+   "problems": [
+    "<title> de 71 caracteres (más de 70)"
+   ]
+  },
+  {
+   "url": "https://www.chehagamos.com/lugares/quinquela",
+   "problems": [
+    "<title> de 77 caracteres (más de 70)"
+   ]
+  },
+  {
+   "url": "https://www.chehagamos.com/lugares/museo-ciencias-naturales",
+   "problems": [
+    "<title> de 85 caracteres (más de 70)"
+   ]
+  },
+  {
+   "url": "https://www.chehagamos.com/lugares/plaza-flores",
+   "problems": [
+    "<title> de 93 caracteres (más de 70)"
+   ]
+  },
+  {
+   "url": "https://www.chehagamos.com/lugares/san-isidro",
+   "problems": [
+    "<title> de 77 caracteres (más de 70)"
+   ]
+  },
+  {
+   "url": "https://www.chehagamos.com/lugares/la-plata",
+   "problems": [
+    "<title> de 76 caracteres (más de 70)"
+   ]
+  },
+  {
+   "url": "https://www.chehagamos.com/lugares/colonia",
+   "problems": [
+    "<title> de 80 caracteres (más de 70)"
+   ]
+  },
+  {
+   "url": "https://www.chehagamos.com/lugares/las-violetas",
+   "problems": [
+    "<title> de 71 caracteres (más de 70)"
+   ]
+  },
+  {
+   "url": "https://www.chehagamos.com/lugares/kartodromo-villa-riachuelo",
+   "problems": [
+    "<title> de 77 caracteres (más de 70)"
+   ]
+  },
+  {
+   "url": "https://www.chehagamos.com/lugares/eureka-escape",
+   "problems": [
+    "<title> de 73 caracteres (más de 70)"
+   ]
+  },
+  {
+   "url": "https://www.chehagamos.com/lugares/altitude-trampoline",
+   "problems": [
+    "<title> de 72 caracteres (más de 70)"
+   ]
+  },
+  {
+   "url": "https://www.chehagamos.com/lugares/el-preferido-de-palermo",
+   "problems": [
+    "<title> de 71 caracteres (más de 70)"
+   ]
+  },
+  {
+   "url": "https://www.chehagamos.com/lugares/kayak-delta",
+   "problems": [
+    "<title> de 74 caracteres (más de 70)"
+   ]
+  },
+  {
+   "url": "https://www.chehagamos.com/lugares/ecoparque",
+   "problems": [
+    "<title> de 73 caracteres (más de 70)"
+   ]
+  },
+  {
+   "url": "https://www.chehagamos.com/barrios/la-boca",
+   "problems": [
+    "<title> de 74 caracteres (más de 70)"
+   ]
+  },
+  {
+   "url": "https://www.chehagamos.com/barrios/palermo",
+   "problems": [
+    "<title> de 74 caracteres (más de 70)"
+   ]
+  },
+  {
+   "url": "https://www.chehagamos.com/barrios/belgrano",
+   "problems": [
+    "<title> de 75 caracteres (más de 70)"
+   ]
+  },
+  {
+   "url": "https://www.chehagamos.com/barrios/san-telmo",
+   "problems": [
+    "<title> de 76 caracteres (más de 70)"
+   ]
+  },
+  {
+   "url": "https://www.chehagamos.com/barrios/recoleta",
+   "problems": [
+    "<title> de 75 caracteres (más de 70)"
+   ]
+  },
+  {
+   "url": "https://www.chehagamos.com/barrios/monserrat",
+   "problems": [
+    "<title> de 76 caracteres (más de 70)"
+   ]
+  },
+  {
+   "url": "https://www.chehagamos.com/blog/buenos-aires-nightlife-guide",
+   "problems": [
+    "<title> de 72 caracteres (más de 70)",
+    "dice “app” en el texto visible"
+   ]
+  },
+  {
+   "url": "https://www.chehagamos.com/barrios/caballito",
+   "problems": [
+    "<title> de 76 caracteres (más de 70)"
+   ]
+  },
+  {
+   "url": "https://www.chehagamos.com/barrios/puerto-madero",
+   "problems": [
+    "<title> de 80 caracteres (más de 70)"
+   ]
+  },
+  {
+   "url": "https://www.chehagamos.com/barrios/balvanera",
+   "problems": [
+    "<title> de 76 caracteres (más de 70)"
+   ]
+  },
+  {
+   "url": "https://www.chehagamos.com/blog/piletas-en-buenos-aires-para-pasar-el-dia",
+   "problems": [
+    "<title> de 77 caracteres (más de 70)"
+   ]
+  },
+  {
+   "url": "https://www.chehagamos.com/blog/que-hacer-en-buenos-aires-de-noche",
+   "problems": [
+    "<title> de 75 caracteres (más de 70)"
+   ]
+  },
+  {
+   "url": "https://www.chehagamos.com/blog/que-hacer-en-palermo",
+   "problems": [
+    "<title> de 74 caracteres (más de 70)"
+   ]
+  },
+  {
+   "url": "https://www.chehagamos.com/blog/barrios-de-buenos-aires-para-turistas",
+   "problems": [
+    "<title> de 79 caracteres (más de 70)"
+   ]
+  },
+  {
+   "url": "https://www.chehagamos.com/blog/que-hacer-en-pareja-en-buenos-aires",
+   "problems": [
+    "<title> de 82 caracteres (más de 70)"
+   ]
+  },
+  {
+   "url": "https://www.chehagamos.com/blog/que-hacer-en-san-telmo",
+   "problems": [
+    "<title> de 85 caracteres (más de 70)"
+   ]
+  },
+  {
+   "url": "https://www.chehagamos.com/blog/que-hacer-en-verano-en-buenos-aires",
+   "problems": [
+    "<title> de 76 caracteres (más de 70)"
+   ]
+  },
+  {
+   "url": "https://www.chehagamos.com/blog/que-hacer-gratis-en-buenos-aires",
+   "problems": [
+    "<title> de 84 caracteres (más de 70)"
+   ]
+  },
+  {
+   "url": "https://www.chehagamos.com/agenda/pl-1qsexgo",
+   "problems": [
+    "<title> de 96 caracteres (más de 70)"
+   ]
+  },
+  {
+   "url": "https://www.chehagamos.com/agenda/pl-7d3zh1",
+   "problems": [
+    "<title> de 76 caracteres (más de 70)"
+   ]
+  },
+  {
+   "url": "https://www.chehagamos.com/agenda/pl-1qim0y8",
+   "problems": [
+    "<title> de 87 caracteres (más de 70)"
+   ]
+  },
+  {
+   "url": "https://www.chehagamos.com/agenda/pl-rxzqx5",
+   "problems": [
+    "<title> de 79 caracteres (más de 70)"
+   ]
+  },
+  {
+   "url": "https://www.chehagamos.com/agenda/pl-1vi6hg2",
+   "problems": [
+    "<title> de 107 caracteres (más de 70)"
+   ]
+  },
+  {
+   "url": "https://www.chehagamos.com/agenda/pl-1q6kxph",
+   "problems": [
+    "<title> de 97 caracteres (más de 70)"
+   ]
+  },
+  {
+   "url": "https://www.chehagamos.com/agenda/pl-gctxn8",
+   "problems": [
+    "<title> de 110 caracteres (más de 70)"
+   ]
+  },
+  {
+   "url": "https://www.chehagamos.com/agenda/ct-1uu8tj",
+   "problems": [
+    "<title> de 81 caracteres (más de 70)"
+   ]
+  },
+  {
+   "url": "https://www.chehagamos.com/agenda/tba-1sfzhlm",
+   "problems": [
+    "<title> de 83 caracteres (más de 70)"
+   ]
+  },
+  {
+   "url": "https://www.chehagamos.com/agenda/tba-189knp",
+   "problems": [
+    "<title> de 80 caracteres (más de 70)"
+   ]
+  },
+  {
+   "url": "https://www.chehagamos.com/agenda/tba-1gfdf3n",
+   "problems": [
+    "<title> de 72 caracteres (más de 70)"
+   ]
+  },
+  {
+   "url": "https://www.chehagamos.com/agenda/pl-gvl6d2",
+   "problems": [
+    "<title> de 97 caracteres (más de 70)"
+   ]
+  },
+  {
+   "url": "https://www.chehagamos.com/agenda/pl-19dxcgn",
+   "problems": [
+    "<title> de 118 caracteres (más de 70)"
+   ]
+  },
+  {
+   "url": "https://www.chehagamos.com/agenda/pl-oyx8t6",
+   "problems": [
+    "<title> de 87 caracteres (más de 70)"
+   ]
+  },
+  {
+   "url": "https://www.chehagamos.com/agenda/tba-ujrj74",
+   "problems": [
+    "<title> de 92 caracteres (más de 70)"
+   ]
+  },
+  {
+   "url": "https://www.chehagamos.com/agenda/pl-5x8hu8",
+   "problems": [
+    "<title> de 116 caracteres (más de 70)"
+   ]
+  },
+  {
+   "url": "https://www.chehagamos.com/agenda/pl-1f4v0h0",
+   "problems": [
+    "<title> de 101 caracteres (más de 70)"
+   ]
+  },
+  {
+   "url": "https://www.chehagamos.com/agenda/pl-yo7ch6",
+   "problems": [
+    "<title> de 95 caracteres (más de 70)"
+   ]
+  },
+  {
+   "url": "https://www.chehagamos.com/agenda/pl-pj3rfq",
+   "problems": [
+    "<title> de 85 caracteres (más de 70)"
+   ]
+  },
+  {
+   "url": "https://www.chehagamos.com/idea/carta-003",
+   "problems": [
+    "dice “app” en el texto visible"
+   ]
+  },
+  {
+   "url": "https://www.chehagamos.com/idea/carta-007",
+   "problems": [
+    "dice “app” en el texto visible"
+   ]
+  },
+  {
+   "url": "https://www.chehagamos.com/idea/carta-010",
+   "problems": [
+    "dice “app” en el texto visible"
+   ]
+  },
+  {
+   "url": "https://www.chehagamos.com/idea/carta-012",
+   "problems": [
+    "dice “app” en el texto visible"
+   ]
+  },
+  {
+   "url": "https://www.chehagamos.com/idea/carta-014",
+   "problems": [
+    "dice “app” en el texto visible"
+   ]
+  },
+  {
+   "url": "https://www.chehagamos.com/idea/carta-017",
+   "problems": [
+    "dice “app” en el texto visible"
+   ]
+  },
+  {
+   "url": "https://www.chehagamos.com/idea/carta-019",
+   "problems": [
+    "dice “app” en el texto visible"
+   ]
+  },
+  {
+   "url": "https://www.chehagamos.com/idea/carta-022",
+   "problems": [
+    "dice “app” en el texto visible"
+   ]
+  },
+  {
+   "url": "https://www.chehagamos.com/idea/carta-024",
+   "problems": [
+    "dice “app” en el texto visible"
+   ]
+  },
+  {
+   "url": "https://www.chehagamos.com/idea/carta-025",
+   "problems": [
+    "dice “app” en el texto visible"
+   ]
+  },
+  {
+   "url": "https://www.chehagamos.com/idea/carta-027",
+   "problems": [
+    "dice “app” en el texto visible"
+   ]
+  },
+  {
+   "url": "https://www.chehagamos.com/idea/familia-004",
+   "problems": [
+    "dice “app” en el texto visible"
+   ]
+  },
+  {
+   "url": "https://www.chehagamos.com/idea/familia-017",
+   "problems": [
+    "dice “app” en el texto visible"
+   ]
+  },
+  {
+   "url": "https://www.chehagamos.com/en",
+   "problems": [
+    "<title> de 80 caracteres (más de 70)"
+   ]
+  },
+  {
+   "url": "https://www.chehagamos.com/idea/familia-020",
+   "problems": [
+    "dice “app” en el texto visible"
+   ]
+  },
+  {
+   "url": "https://www.chehagamos.com/arma-tu-salida",
+   "problems": [
+    "<title> de 76 caracteres (más de 70)"
+   ]
+  }
+ ],
+ "brokenLinks": [
+  {
+   "url": "https://www.chehagamos.com/cdn-cgi/l/email-protection",
+   "status": 404
+  }
+ ],
+ "brokenImages": [],
+ "deadSources": [
+  {
+   "url": "https://turismo.buenosaires.gob.ar/contenido/bares-notables",
+   "what": "lugar la-biela",
+   "status": "error: TimeoutError"
+  }
+ ],
+ "slow": []
+}

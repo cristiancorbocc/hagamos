@@ -37,7 +37,7 @@ const post: Post = {
       type: 'list',
       items: [
         'Have a late lunch or a merienda (afternoon coffee and pastries) so you can dine late.',
-        'Use the subway early in the evening; late at night, taxis and ride-hailing apps are the usual way home.',
+        'Use the subway early in the evening; late at night, taxis and ride-hailing services are the usual way home.',
         'Palermo is the main nightlife area; San Telmo and Almagro feel more bohemian; the center is for theater and historic bars.',
         'Tuesday to Thursday nights are calmer and easier for shows; Friday and Saturday are the big nights.',
       ],

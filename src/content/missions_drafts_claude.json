@@ -41,7 +41,7 @@
       "rain": "Hagan el picnic en el piso de casa, lejos de la mesa de siempre.",
       "lowEnergy": "Reduzcan el plan a una merienda corta sin moverse de casa.",
       "home": "Elijan un rincón de casa distinto y armen ahí la merienda.",
-      "outdoors": "Elijan una plaza o parque que ya conozcan; la app no verifica horarios, seguridad ni accesibilidad del lugar."
+      "outdoors": "Elijan una plaza o parque que ya conozcan; Che, hagamos no verifica horarios, seguridad ni accesibilidad del lugar."
     },
     "safetyNotes": [
       "Tengan en cuenta alergias o restricciones alimentarias de cada persona."
@@ -191,7 +191,7 @@
     "variants": {
       "rain": "Hagan la búsqueda de tres cosas recorriendo la casa o mirando por la ventana.",
       "lowEnergy": "Achiquen el recorrido a unas pocas cuadras o elijan un lugar donde sentarse a mirar.",
-      "outdoors": "Elijan una zona conocida; la app no verifica seguridad, horarios ni accesibilidad."
+      "outdoors": "Elijan una zona conocida; Che, hagamos no verifica seguridad, horarios ni accesibilidad."
     },
     "safetyNotes": [
       "No usen el teléfono mientras cruzan calles.",
@@ -284,7 +284,7 @@
     ],
     "prepMinutes": 2,
     "materialsOptional": [
-      "Papel y lápiz o una app de dibujo que ya tengan"
+      "Papel y lápiz o una aplicación de dibujo que ya tengan"
     ],
     "variants": {
       "lowEnergy": "Hagan un solo retrato cada uno.",
@@ -393,7 +393,7 @@
       "rain": "Busquen el color dentro de casa, en libros, ropa u objetos olvidados.",
       "lowEnergy": "Hagan una vuelta corta y cierren con un snack de ese color, si tienen.",
       "home": "Recorran la casa buscando objetos de ese color y armen una mini muestra.",
-      "outdoors": "Caminen por una zona que conozcan; la app no verifica seguridad, horarios ni accesibilidad."
+      "outdoors": "Caminen por una zona que conozcan; Che, hagamos no verifica seguridad, horarios ni accesibilidad."
     },
     "safetyNotes": [
       "Nada de gastos que no hayan acordado entre todos antes."
@@ -546,7 +546,7 @@
     "variants": {
       "rain": "Hagan la búsqueda dentro de casa o de un lugar techado con una lista de objetos.",
       "lowEnergy": "Achiquen la zona a unas pocas cuadras y la lista a cinco cosas.",
-      "outdoors": "Elijan una zona conocida y de día; la app no verifica seguridad ni accesibilidad del lugar."
+      "outdoors": "Elijan una zona conocida y de día; Che, hagamos no verifica seguridad ni accesibilidad del lugar."
     },
     "safetyNotes": [
       "Siempre en equipos de dos o más y sin usar el celular al cruzar la calle.",
@@ -653,7 +653,7 @@
     "variants": {
       "rain": "Busquen fotos de murales de la ciudad y armen su recorrido para otro día.",
       "lowEnergy": "Recorran solo dos o tres cuadras y paren a descansar en una plaza.",
-      "outdoors": "Elijan una zona conocida y de día; la app no verifica seguridad ni accesibilidad."
+      "outdoors": "Elijan una zona conocida y de día; Che, hagamos no verifica seguridad ni accesibilidad."
     },
     "safetyNotes": [
       "Respeten las fachadas: se mira, no se toca ni se pinta."
@@ -805,7 +805,7 @@
     "variants": {
       "lowEnergy": "Recomendación en una sola frase y listo.",
       "home": "Hagan la ronda en el living, con algo para tomar.",
-      "outdoors": "Llévenla a una plaza o parque que conozcan; la app no verifica horarios ni seguridad."
+      "outdoors": "Llévenla a una plaza o parque que conozcan; Che, hagamos no verifica horarios ni seguridad."
     },
     "safetyNotes": [
       "Se puede pasar el turno."
@@ -913,7 +913,7 @@
     "variants": {
       "rain": "Hagan lo mismo en casa: mate y juegos de cartas en el living.",
       "lowEnergy": "Solo mate y charla, a la sombra.",
-      "outdoors": "Elijan una plaza conocida y de día; la app no verifica horarios ni seguridad."
+      "outdoors": "Elijan una plaza conocida y de día; Che, hagamos no verifica horarios ni seguridad."
     },
     "safetyNotes": [
       "Dejen la plaza como la encontraron."
@@ -965,7 +965,7 @@
     "variants": {
       "rain": "Hagan el safari dentro de casa o en un espacio cubierto, con consignas de objetos.",
       "lowEnergy": "Achiquen la lista a tres consignas y quédense en la misma cuadra.",
-      "outdoors": "Elijan calles que conozcan; la app no verifica seguridad ni accesibilidad del recorrido."
+      "outdoors": "Elijan calles que conozcan; Che, hagamos no verifica seguridad ni accesibilidad del recorrido."
     },
     "safetyNotes": [
       "No fotografíen a personas sin su permiso ni el interior de casas ajenas.",
@@ -1069,7 +1069,7 @@
     "variants": {
       "rain": "Miren el cielo desde la ventana más alta que tengan y puntúen la tormenta.",
       "lowEnergy": "Háganlo desde un balcón o una ventana, sin salir.",
-      "outdoors": "Elijan un lugar que conozcan; la app no verifica horarios, seguridad ni accesibilidad del lugar."
+      "outdoors": "Elijan un lugar que conozcan; Che, hagamos no verifica horarios, seguridad ni accesibilidad del lugar."
     },
     "safetyNotes": [
       "No miren el sol de frente.",

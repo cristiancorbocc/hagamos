@@ -29,7 +29,20 @@ export function recentLearnings(md, today) {
     .trim();
 }
 
-export function weeklyMarkdown({ today, analytics, board, learnings }) {
+/** Lo que hizo cada agente en la semana (sus bitácoras) y lo que necesita al dueño (líneas con 👤). */
+export function teamMarkdown(team) {
+  const owner = team.flatMap((t) =>
+    t.text
+      .split('\n')
+      .filter((l) => l.includes('👤'))
+      .map((l) => `- ${t.title}: ${l.replace(/^[-\s]*/, '').replace(/👤\s*(Para el dueño:)?\s*/, '')}`),
+  );
+  const parts = team.filter((t) => t.text.trim()).map((t) => `### ${t.title}\n${t.text.replace(/^## /gm, '#### ').trim()}`);
+  return { owner, body: parts.join('\n\n') };
+}
+
+export function weeklyMarkdown({ today, analytics, board, learnings, team = [], guardian = null }) {
+  const t = teamMarkdown(team);
   const g = analytics.goal;
   const l7 = analytics.last7 ?? {};
   const top = (analytics.pages ?? []).slice(0, 5);
@@ -37,6 +50,7 @@ export function weeklyMarkdown({ today, analytics, board, learnings }) {
   return [
     `# Che, hagamos — resumen semanal (${today})`,
     '',
+    ...(t.owner.length ? ['## 👤 Necesita tu mano', ...t.owner, ''] : []),
     '## Visitas al sitio (últimos 7 días)',
     `- Visitas: **${n(l7.sessions)}** · personas: ${n(l7.activeUsers)} · páginas vistas: ${n(l7.screenPageViews)} · interacción: ${pct(l7.engagementRate)}`,
     g
@@ -54,6 +68,11 @@ export function weeklyMarkdown({ today, analytics, board, learnings }) {
     '',
     '## Qué ganó, qué perdió y qué cambiamos',
     learnings.replace(/^## /gm, '### ') || 'Sin aprendizajes anotados esta semana.',
+    '',
+    '## El equipo de agentes',
+    guardian ? `- Salud del sitio: ${guardian.pages} páginas revisadas el ${guardian.generatedAt.slice(0, 10)}; ${guardian.pageProblems.length} con problemas, ${guardian.brokenLinks.length} links rotos, ${guardian.brokenImages.length} imágenes rotas.` : '- Salud del sitio: sin reporte del guardián todavía.',
+    '',
+    t.body || 'Sin novedades de los agentes esta semana.',
     '',
     '—',
     'Lo arma solo el sitio cada lunes con los datos de Google Analytics, Instagram y TikTok. Detalle en el repo: content/semanal/.',
@@ -124,6 +143,12 @@ if (process.argv[1]?.endsWith('semanal.mjs')) {
     analytics: readJson('content/analytics/latest.json', {}),
     board: readText('content/social/tablero.md'),
     learnings: recentLearnings(readText('content/social/aprendizajes.md'), today),
+    guardian: readJson('content/guardian/latest.json', null),
+    team: [
+      { title: 'Curador de la agenda', text: recentLearnings(readText('content/agenda/bitacora.md'), today) },
+      { title: 'Analista de SEO y GEO', text: recentLearnings(readText('content/seo/prioridades.md'), today) },
+      { title: 'Guardián del sitio', text: recentLearnings(readText('content/guardian/bitacora.md'), today) },
+    ],
   });
   mkdirSync('content/semanal', { recursive: true });
   writeFileSync(`content/semanal/${today}.md`, md);
