@@ -22,31 +22,51 @@
     {
       "kind": "item",
       "title": "Si te gusta el jazz de cerca",
-      "lines": ["Thelonious Club", "Palermo", "Funciones casi todas las noches"]
+      "lines": [
+        "Thelonious Club",
+        "Palermo",
+        "Funciones casi todas las noches"
+      ]
     },
     {
       "kind": "item",
       "title": "Si te gustan los colores",
-      "lines": ["Pasaje Lanín", "Barracas", "Gratis y siempre abierto"],
+      "lines": [
+        "Pasaje Lanín",
+        "Barracas",
+        "Gratis y siempre abierto"
+      ],
       "photo": "/lugares/pasaje-lanin.webp",
       "credit": "Foto: Sergio Moises Panei Pitrau / Wikimedia Commons (CC BY 4.0)"
     },
     {
       "kind": "item",
       "title": "Si querés una pausa tranquila",
-      "lines": ["Jardín Japonés", "Bosques de Palermo", "Estanque con carpas y puentes"],
+      "lines": [
+        "Jardín Japonés",
+        "Bosques de Palermo",
+        "Estanque con carpas y puentes"
+      ],
       "photo": "/lugares/jardin-japones.webp",
       "credit": "Foto: Roberto Fiadone / Wikimedia Commons (CC BY-SA 4.0)"
     },
     {
       "kind": "item",
       "title": "Si te gusta competir",
-      "lines": ["Laser Games", "Caballito y Núñez", "Laser tag en equipos"]
+      "lines": [
+        "Laser Games",
+        "Caballito y Núñez",
+        "Laser tag en equipos"
+      ]
     },
     {
       "kind": "closing"
     }
   ],
+  "instagram": {
+    "format": "carousel",
+    "caption": "Qué hacer en Buenos Aires según tu gusto: jazz, colores, tranquilidad o competir. ¿Cuál es el tuyo? Guardalo para el finde y mandáselo a quien siempre dice \"hagamos algo\". Todo en chehagamos.com #QueHacerEnBuenosAires #PlanesBuenosAires #BuenosAires"
+  },
   "tiktok": {
     "title": "Si te gusta esto, andá a esto otro: 4 planes en Buenos Aires",
     "caption": "Qué hacer en Buenos Aires según tu gusto: jazz, colores, tranquilidad o competir. ¿Cuál es el tuyo? Contanos y mandáselo a quien siempre dice \"hagamos algo\". Todo en chehagamos.com (link en la bio) #quehacerenbuenosaires #planesbuenosaires #findeenbuenosaires #buenosaires",

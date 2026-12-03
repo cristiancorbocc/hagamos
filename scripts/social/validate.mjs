@@ -27,6 +27,8 @@ export function validatePost(p) {
   if (!p.pillar) e.push('falta pillar');
   // Desde el 03/12/2026 cada publicación es un experimento: qué se espera y qué única cosa cambia (docs/REDES_PLAYBOOK.md §8).
   if ((p.date ?? '') >= '2026-12-03' && (!p.experimento?.hipotesis || !p.experimento?.cambio)) e.push('falta experimento: { hipotesis, cambio }');
+  // Desde el 03/12/2026 las cuatro del día van también a Instagram (pedido del dueño).
+  if ((p.date ?? '') >= '2026-12-03' && !p.instagram) e.push('falta el bloque instagram: las cuatro del día van a Instagram, TikTok y YouTube');
   if (!/^https:\/\/www\.chehagamos\.com\//.test(p.link ?? '')) e.push('link debe ir a https://www.chehagamos.com/…');
   if (!Array.isArray(p.sources) || p.sources.length === 0) e.push('faltan sources (de dónde sale cada dato)');
   const slides = p.slides ?? [];

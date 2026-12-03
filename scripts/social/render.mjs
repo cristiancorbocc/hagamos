@@ -247,10 +247,12 @@ export function pruneOld(today, days = 21, root = 'public/redes/p') {
   for (const d of readdirSync(root)) if (/^\d{4}-\d{2}-\d{2}(-\d)?$/.test(d) && d.slice(0, 10) < limit) rmSync(`${root}/${d}`, { recursive: true });
 }
 
-if (process.argv[1]?.endsWith('render.mjs')) {
-  // AAAA-MM-DD (publicación principal) o AAAA-MM-DD-2 (segunda del día).
+// Se corre dentro de una función (y no con await de primer nivel): formats.mjs importa este módulo, y con await de
+// primer nivel los dos se esperaban entre sí y el proceso terminaba sin dibujar.
+async function cli() {
+  // AAAA-MM-DD (publicación principal) o AAAA-MM-DD-N (las otras del día).
   const stem = process.argv[2];
-  if (!/^\d{4}-\d{2}-\d{2}(-[2-9])?$/.test(stem ?? '')) throw new Error('Uso: node scripts/social/render.mjs AAAA-MM-DD[-2]');
+  if (!/^\d{4}-\d{2}-\d{2}(-[2-9])?$/.test(stem ?? '')) throw new Error('Uso: node scripts/social/render.mjs AAAA-MM-DD[-N]');
   const post = JSON.parse(readFileSync(`content/social/cola/${stem}.json`, 'utf8'));
   const estilo = post.estilo ?? 'naranja';
   const files = await renderSlides(stem, post.slides, 'public/redes/p', { estilo });
@@ -272,4 +274,11 @@ if (process.argv[1]?.endsWith('render.mjs')) {
   const { writeCaptionsPage } = await import('./captions.mjs');
   writeCaptionsPage();
   console.log(files.join('\n'));
+}
+
+if (process.argv[1]?.endsWith('render.mjs')) {
+  cli().catch((e) => {
+    console.error(e);
+    process.exit(1);
+  });
 }

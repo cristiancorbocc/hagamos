@@ -162,7 +162,7 @@ describe('tablero de resultados', () => {
     for (let i = 1; i < dates.length; i++) expect((dates[i]! - dates[i - 1]!) / 864e5, 'dos historias muy seguidas').toBeGreaterThanOrEqual(14);
   });
   it('una historia lleva fuentes web y se cuenta sin marketing', () => {
-    const base = { date: '2026-12-04', publishAt: '19:30', pillar: 'Lugar con historia', link: 'https://www.chehagamos.com/lugares/teatro-colon', experimento: { hipotesis: 'h', cambio: 'c' }, slides: [{ kind: 'cover', title: '¿Por qué se llama Colón?' }, { kind: 'closing' }], tiktok: { title: 't', caption: 'c' } };
+    const base = { date: '2026-12-04', publishAt: '19:30', pillar: 'Lugar con historia', link: 'https://www.chehagamos.com/lugares/teatro-colon', experimento: { hipotesis: 'h', cambio: 'c' }, slides: [{ kind: 'cover', title: '¿Por qué se llama Colón?' }, { kind: 'closing' }], instagram: { format: 'carousel', caption: 'c en chehagamos.com' }, tiktok: { title: 't', caption: 'c' } };
     expect(validatePost({ ...base, sources: ['content/places'] }).join(' ')).toMatch(/fuente web/);
     expect(validatePost({ ...base, sources: ['https://es.wikipedia.org/wiki/Teatro_Col%C3%B3n'] })).toEqual([]);
     const folleto = { ...base, sources: ['https://x.org'], slides: [{ kind: 'cover', title: 'Un teatro imperdible' }, { kind: 'closing' }] };
@@ -183,9 +183,12 @@ describe('dos publicaciones por día', () => {
     const files = ['2026-12-03-2.json', '2026-12-03.json', '2026-12-04.json', 'README.md', '2026-12-03-x.json'];
     expect(queueStems(files, '2026-12-03')).toEqual(['2026-12-03', '2026-12-03-2']);
   });
-  it('acepta una publicación solo para TikTok y frena una que no va a ninguna red', () => {
+  it('desde el 03/12 las cuatro van también a Instagram, y frena una que no va a ninguna red', () => {
     const base = { date: '2026-12-03', publishAt: '12:30', pillar: 'x', link: 'https://www.chehagamos.com/agenda', sources: ['a'], experimento: { hipotesis: 'h', cambio: 'c' }, slides: [{ kind: 'cover', title: 'a' }, { kind: 'closing' }] };
-    expect(validatePost({ ...base, tiktok: { format: 'photo', title: 'Planes', caption: 'Planes en BA' } })).toEqual([]);
+    const tiktok = { format: 'photo', title: 'Planes', caption: 'Planes en BA' };
+    expect(validatePost({ ...base, tiktok }).join(' ')).toMatch(/falta el bloque instagram/);
+    expect(validatePost({ ...base, date: '2026-12-02', tiktok })).toEqual([]);
+    expect(validatePost({ ...base, tiktok, instagram: { format: 'carousel', caption: 'Planes en chehagamos.com' } })).toEqual([]);
     expect(validatePost(base).join(' ')).toMatch(/al menos a Instagram o a TikTok/);
   });
 });
