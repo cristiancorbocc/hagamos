@@ -1,3 +1,4 @@
+import { ExploreTiles } from '../components/ExploreTiles';
 import { InstallApp } from '../components/InstallApp';
 import { HomeWeather } from './HomeWeather';
 import { lazy, Suspense } from 'react';
@@ -102,6 +103,8 @@ export function HomePage() {
         )}
       </section>
 
+      <ExploreTiles today={today} where="portada" />
+
       <HomeWeather />
 
       {cityPicks.length > 0 && (
@@ -178,7 +181,7 @@ export function HomePage() {
         </Link>
       </div>
       <p className="photo-note">
-        <Link to="/mapa">Ver todo en el mapa</Link> · <Link to="/recorridos">Recorridos a pie</Link> · <a href={PHOTO_CREDITS_HREF}>Fotos: Wikimedia Commons</a>
+        <a href={PHOTO_CREDITS_HREF}>Fotos: Wikimedia Commons</a>
       </p>
 
       <Suspense fallback={null}>

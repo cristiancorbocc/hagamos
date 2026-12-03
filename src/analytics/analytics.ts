@@ -91,7 +91,8 @@ export type EventName =
   | 'install_app' // agregó el acceso directo a la pantalla de inicio
   | 'contact_click' // tocó un link de contacto
   | 'quiz' // usó el test “¿Qué plan va con vos?” (label = respuesta o resultado; nunca datos personales)
-  | 'weather_pick'; // usó el bloque del clima de la portada (label = tipo de día; type = chip, place o guide)
+  | 'weather_pick' // usó el bloque del clima de la portada (label = tipo de día; type = chip, place o guide)
+  | 'explore'; // tocó una tarjeta de “Explorá Buenos Aires” (item_id = mapa, recorridos, test o mes; label = dónde estaba)
 
 export type EventParams = Record<string, string | number | boolean | undefined>;
 

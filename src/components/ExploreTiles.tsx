@@ -1,0 +1,39 @@
+import { addDays } from '../events/importer';
+import { monthName, monthPath } from '../events/month';
+import { placePhotoSrc } from '../places/paths';
+import { Link } from '../router';
+
+/**
+ * “Explorá Buenos Aires”: las cuatro herramientas que nadie más tiene, a la vista (dueño, 03/12/2026: “están como
+ * escondidas, el mapa sigo sin encontrarlo”). El mes rota solo: la última semana ya muestra el mes que viene.
+ */
+export function ExploreTiles({ today, where, title = 'Explorá Buenos Aires' }: { today: string; where: string; title?: string }) {
+  const ym = Number(today.slice(8, 10)) >= 25 ? addDays(`${today.slice(0, 7)}-28`, 7).slice(0, 7) : today.slice(0, 7);
+  const month = monthName(ym).split(' ')[0];
+  const tiles = [
+    { id: 'mapa', to: '/mapa', img: '/mapa/tarjeta.webp', title: 'Todo en el mapa', text: 'Lugares y lo que pasa esta semana, por zona. Tocá un punto y listo.' },
+    { id: 'recorridos', to: '/recorridos', img: placePhotoSrc('caminito'), title: 'Recorridos a pie', text: 'Días armados por barrio, parada por parada, para mandar al grupo.' },
+    { id: 'test', to: '/que-plan-va-con-vos', img: placePhotoSrc('rosedal'), title: '¿Qué plan va con vos?', text: 'Cuatro preguntas y te decimos tu plan ideal en la ciudad.' },
+    { id: 'mes', to: monthPath(ym), img: placePhotoSrc('puerto-madero'), title: `Qué hacer en ${month}`, text: `Lo más destacado de ${month} en Buenos Aires, en una página.` },
+  ];
+  return (
+    <section className="explore" aria-labelledby={`explore-${where}`}>
+      <h2 id={`explore-${where}`} className="section-title">
+        {title}
+      </h2>
+      <ul className="explore-grid">
+        {tiles.map((t) => (
+          <li key={t.id}>
+            <Link to={t.to} className="family-banner photo-tile" data-ev="explore" data-ev-id={t.id} data-ev-label={where}>
+              <img src={t.img} alt="" width={640} height={360} loading="lazy" decoding="async" />
+              <span className="photo-tile-text">
+                <strong>{t.title}</strong>
+                <span>{t.text}</span>
+              </span>
+            </Link>
+          </li>
+        ))}
+      </ul>
+    </section>
+  );
+}

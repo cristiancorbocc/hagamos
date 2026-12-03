@@ -1,5 +1,7 @@
 import { useEffect, useRef, type FormEvent } from 'react';
 import { ChoiceGroup, type Choice } from '../components/ChoiceGroup';
+import { ExploreTiles } from '../components/ExploreTiles';
+import { todayInBuenosAires } from '../events/importer';
 import { MissionCard } from '../components/MissionCard';
 import { PageHeading } from '../components/PageHeading';
 import {
@@ -183,6 +185,7 @@ function SelectorView() {
           </button>
         </div>
       </form>
+      <ExploreTiles today={todayInBuenosAires(new Date())} where="planes" title="Más formas de armar el plan" />
     </div>
   );
 }
@@ -328,6 +331,7 @@ function ResultsView() {
           )
         )}
       </div>
+      <ExploreTiles today={todayInBuenosAires(new Date())} where="planes" title="Más formas de armar el plan" />
     </div>
   );
 }

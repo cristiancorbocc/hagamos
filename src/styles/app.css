@@ -3608,3 +3608,36 @@ h3,
 .salida-card .btn {
   justify-self: start;
 }
+
+/* Explorá Buenos Aires: mapa, recorridos, test y mes, a la vista. Dos por fila en el celular, cuatro en escritorio. */
+.explore {
+  margin-top: var(--s6);
+}
+.explore-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: var(--s3);
+  margin: var(--s3) 0 0;
+  padding: 0;
+  list-style: none;
+}
+.explore-grid .family-banner {
+  margin-top: 0;
+  height: 100%;
+}
+.explore-grid .photo-tile-text {
+  padding: var(--s3);
+}
+@media (max-width: 479px) {
+  .explore-grid .photo-tile-text > span {
+    display: none;
+  }
+}
+@media (min-width: 1024px) {
+  .explore-grid {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+  }
+}
+.map-cta {
+  margin: var(--s3) 0;
+}

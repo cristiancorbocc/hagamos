@@ -19,7 +19,8 @@ const ZONE_LABEL: Record<Zone, string> = { Centro: 'Centro', 'Palermo y Chacarit
 /** Mapa de lugares y de la agenda de la semana, por zona. Sin pedir la ubicación: cada uno elige la zona. */
 export function MapPage({ now }: { now?: Date }) {
   const today = todayInBuenosAires(now ?? new Date());
-  const [layer, setLayer] = useState<Layer>('lugares');
+  // ?capa=agenda (desde la Agenda) abre directo lo que pasa esta semana.
+  const [layer, setLayer] = useState<Layer>(() => (typeof window !== 'undefined' && new URLSearchParams(window.location.search).get('capa') === 'agenda' ? 'agenda' : 'lugares'));
   const [zone, setZone] = useState<Zone | 'all'>('all');
   const [onlyFree, setOnlyFree] = useState(false);
   const [kids, setKids] = useState(false);

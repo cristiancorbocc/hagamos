@@ -271,6 +271,11 @@ export function AgendaPage({ events = AGENDA_EVENTS, now, fixedCategory, landing
         )}
       </div>
       {summary && <p className="lead agenda-summary">{summary.text}</p>}
+      <p className="map-cta">
+        <Link to="/mapa?capa=agenda" className="btn btn--secondary" data-ev="explore" data-ev-id="mapa" data-ev-label="agenda">
+          Ver la agenda en el mapa
+        </Link>
+      </p>
       {summary && landing && <ShareGuide path={landing.path} title={landing.seoTitle} />}
       {summary && landing?.when === 'weekend' && <CalendarSubscribe />}
 

@@ -49,7 +49,12 @@ export function PlacesPage() {
       <PageHeading title="Lugares para ir en Buenos Aires" />
       <p className="lead lead--small">
         Museos, parques, ferias y paseos que valen la pena cualquier día, barrio por barrio, y escapadas cerca de la ciudad.
-        Para lo que tiene fecha, mirá la agenda. <Link to="/mapa">Verlos en el mapa</Link> o seguí un <Link to="/recorridos">recorrido a pie</Link>.
+        Para lo que tiene fecha, mirá la agenda, o seguí un <Link to="/recorridos">recorrido a pie</Link>.
+      </p>
+      <p className="map-cta">
+        <Link to="/mapa" className="btn btn--secondary" data-ev="explore" data-ev-id="mapa" data-ev-label="lugares">
+          Ver los lugares en el mapa
+        </Link>
       </p>
 
       <div className="quick-audience chip-row" role="group" aria-label="Zona">
