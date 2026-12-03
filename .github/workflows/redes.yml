@@ -1,6 +1,6 @@
 # Redes (Instagram + TikTok): publica lo que dejó el Social Media Manager en content/social/cola/, manda las
 # respuestas a comentarios de content/social/respuestas.json y baja métricas y comentarios a content/social/datos/.
-# Corre 5 veces por día; publica en los turnos de 12:30 y 19:30 de Buenos Aires (15:30 y 22:30 UTC).
+# Publica en los turnos de 10:00, 12:30, 19:30 y 22:00 de Buenos Aires (cada 15 min durante cada turno, ver abajo).
 # Secretos (los carga el dueño en GitHub → Settings → Secrets → Actions; ver docs/REDES_CONEXION.md):
 #   IG_TOKEN, IG_USER_ID, TIKTOK_CLIENT_KEY, TIKTOK_CLIENT_SECRET, TIKTOK_REFRESH_TOKEN,
 #   FB_PAGE_ID, FB_TOKEN (página de Facebook), YT_CLIENT_ID, YT_CLIENT_SECRET, YT_REFRESH_TOKEN (YouTube Shorts; variable opcional YT_PRIVACY),
@@ -10,12 +10,17 @@ name: Redes
 
 on:
   schedule:
-    - cron: '0 13 * * *'
-    - cron: '35 15 * * *'
+    # Cada 15 min en la hora de cada turno (10:00, 12:30, 19:30 y 22:00 de Buenos Aires = 13:00, 15:30, 22:30 y 01:00
+    # UTC): GitHub demora los turnos programados hasta una hora cuando está cargado, y así el post sale a horario.
+    # Nunca publica dos veces (lo publicado queda en content/social/publicado/). 19:00 y 00:00: solo datos y respuestas.
+    - cron: '0,15,30,45 13 * * *'
+    - cron: '30,45 15 * * *'
+    - cron: '0,15,30,45 16 * * *'
     - cron: '0 19 * * *'
-    - cron: '35 22 * * *'
+    - cron: '30,45 22 * * *'
+    - cron: '0,15,30,45 23 * * *'
     - cron: '0 0 * * *'
-    - cron: '0 1 * * *'
+    - cron: '0,15,30,45 1 * * *'
   workflow_dispatch:
   # Prueba del video cuando cambia su código o los ejemplos de formatos: arma public/redes/v/prueba.mp4 con las últimas
   # placas y los videos de ejemplo (public/redes/v/ejemplo-<formato>.mp4) y los publica en el sitio.
