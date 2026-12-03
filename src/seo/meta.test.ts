@@ -8,6 +8,7 @@ import { BLOG_TAG_IDS, POSTS, postPath } from '../blog/posts';
 import { barrioSlug } from '../events/zones';
 import { BARRIO_INTROS } from '../places/details';
 import { PLACES } from '../places/places';
+import { AGENDA_EVENTS } from '../events/agenda';
 
 const PLACE_PAGES = [
   ...PLACES.map((p) => [`/lugares/${p.id}`, `lugares/${p.id}.html`]),
@@ -25,6 +26,7 @@ import {
   renderDocument,
   robotsTxt,
   seoPages,
+  seoTitle,
   sitemapXml,
 } from './meta';
 
@@ -233,5 +235,21 @@ describe('páginas privadas y de error', () => {
       expect(head).not.toContain('rel="canonical"');
     }
     expect(sitemapXml(pages, '2026-11-11')).not.toMatch(/guardadas|404/);
+  });
+});
+
+describe('títulos para Google', () => {
+  it('suelta primero la marca, después "Agenda", y si no entra corta en una palabra', () => {
+    expect(seoTitle('Recoleta', 'Agenda', 'Che, hagamos')).toBe('Recoleta · Agenda · Che, hagamos');
+    const long = 'Festival de jazz en el Anfiteatro del Parque Centenario con bandas invitadas';
+    expect(seoTitle(long, 'Agenda', 'Che, hagamos')).toBe('Festival de jazz en el Anfiteatro del Parque Centenario con bandas…');
+    expect(seoTitle(['Un título largo de verdad para probar la alternativa más corta, sí', 'Corto'], 'Che, hagamos')).toBe(
+      'Un título largo de verdad para probar la alternativa más corta, sí',
+    );
+  });
+
+  it('ninguna página del sitio pasa de 70 caracteres de título', () => {
+    const long = seoPages(ALL_MISSIONS, AGENDA_EVENTS).filter((p) => p.title.length > 70);
+    expect(long.map((p) => `${p.path}: ${p.title}`)).toEqual([]);
   });
 });

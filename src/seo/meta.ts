@@ -31,6 +31,28 @@ import { postCover } from '../photos/covers';
 
 export type JsonLd = Record<string, unknown>;
 
+/** Google corta los títulos de más de ~70 caracteres. */
+export const MAX_TITLE = 70;
+
+/**
+ * Título para buscadores que nunca pasa de MAX_TITLE: prueba cada texto principal (del más completo al más corto)
+ * con los agregados ("Agenda", la marca), y suelta primero los agregados del final. Si ni el texto solo entra,
+ * lo corta en una palabra con "…".
+ */
+export function seoTitle(main: string | string[], ...tail: string[]): string {
+  const mains = Array.isArray(main) ? main : [main];
+  for (const m of mains) {
+    for (let n = tail.length; n >= 0; n--) {
+      const t = [m, ...tail.slice(0, n)].join(' · ');
+      if (t.length <= MAX_TITLE) return t;
+    }
+  }
+  const last = mains[mains.length - 1] ?? '';
+  const cut = last.slice(0, MAX_TITLE - 1);
+  const space = cut.lastIndexOf(' ');
+  return `${(space > 30 ? cut.slice(0, space) : cut).replace(/[\s,.:;·–-]+$/, '')}…`;
+}
+
 export interface PageMeta {
   /** Ruta pública, p. ej. "/idea/carta-001". */
   path: string;
@@ -103,7 +125,7 @@ function placeDetailPages(): PageMeta[] {
     return {
       path: placePath(p.id),
       file: `lugares/${p.id}.html`,
-      title: `${p.name}: qué es, qué hacer y cómo llegar · ${SITE_NAME}`,
+      title: seoTitle([`${p.name}: qué es, qué hacer y cómo llegar`, `${p.name}: qué hacer y cómo llegar`], SITE_NAME),
       description: clip(`${p.why} ${p.free ? 'Gratis.' : ''} En ${p.barrio}, Buenos Aires: consejos, qué hay cerca y cómo llegar.`.replace(/\s+/g, ' ')),
       type: 'website' as const,
       jsonLd: [
@@ -130,7 +152,7 @@ function placeDetailPages(): PageMeta[] {
     return {
       path,
       file: `barrios/${barrioSlug(b)}.html`,
-      title: `Qué hacer en ${b}, Buenos Aires: lugares, agenda y guías · ${SITE_NAME}`,
+      title: seoTitle(`Qué hacer en ${b}, Buenos Aires: lugares, agenda y guías`, SITE_NAME),
       description: clip(BARRIO_INTROS[b]!),
       type: 'website' as const,
       jsonLd: [
@@ -315,7 +337,7 @@ function blogPages(): PageMeta[] {
     {
       path: BLOG_PATH,
       file: 'blog.html',
-      title: `Blog: guías para salir en Buenos Aires · ${SITE_NAME}`,
+      title: seoTitle(`Blog: guías para salir en Buenos Aires`, SITE_NAME),
       description: clip('Guías cortas para decidir qué hacer en Buenos Aires: gratis, con lluvia, con chicos y barrio por barrio, con lugares, planes y la agenda de la ciudad.'),
       type: 'website' as const,
       jsonLd: [
@@ -340,7 +362,7 @@ function blogPages(): PageMeta[] {
         image: { path: postOgImage(p.slug), alt: p.title },
         ...(p.lang ? { lang: p.lang } : {}),
         ...(alternateOf(p) ? { alternates: alternateOf(p)! } : {}),
-        title: `${p.title} · ${SITE_NAME}`,
+        title: seoTitle(p.title, SITE_NAME),
         description: clip(p.description),
         type: 'article' as const,
         jsonLd: [
@@ -360,7 +382,7 @@ function blogPages(): PageMeta[] {
         {
           path: tagPath(t),
           file: `blog/tema/${t}.html`,
-          title: `Guías: ${label.toLowerCase()} en Buenos Aires · ${SITE_NAME}`,
+          title: seoTitle(`Guías: ${label.toLowerCase()} en Buenos Aires`, SITE_NAME),
           description: clip(`${BLOG_TAGS[t].description} ${list.length} ${list.length === 1 ? 'guía' : 'guías'} con lugares, planes y la agenda de la ciudad.`),
           type: 'website' as const,
           jsonLd: [
@@ -393,7 +415,7 @@ function landingPages(events: readonly AgendaEvent[], today: string): PageMeta[]
     return {
       path: l.path,
       file: l.file,
-      title: `${l.seoTitle} · ${SITE_NAME}`,
+      title: seoTitle(l.seoTitle, SITE_NAME),
       description: clip(summary?.text ?? l.description),
       type: 'website' as const,
       jsonLd: [
@@ -414,7 +436,7 @@ function familyPages(missions: readonly Mission[]): PageMeta[] {
     {
       path: FAMILY_PATH,
       file: 'familia.html',
-      title: `Qué hacer con chicos en Buenos Aires · ${SITE_NAME}`,
+      title: seoTitle(`Qué hacer con chicos en Buenos Aires`, SITE_NAME),
       description: clip(
         `${all.length} planes para hacer en familia en Buenos Aires, separados por edad: bebés, 1 a 3, 3 a 6 y 6 años o más. Sin gasto obligatorio y con variante para días de lluvia.`,
       ),
@@ -427,7 +449,7 @@ function familyPages(missions: readonly Mission[]): PageMeta[] {
       return {
         path: agePath(a),
         file: `familia/${AGE_INFO[a].slug}.html`,
-        title: `${AGE_INFO[a].title} en Buenos Aires · ${SITE_NAME}`,
+        title: seoTitle(`${AGE_INFO[a].title} en Buenos Aires`, SITE_NAME),
         description: clip(`${plans.length} planes para ${AGE_INFO[a].label}. ${AGE_INFO[a].lead}`),
         type: 'website' as const,
         jsonLd: [planListLd(AGE_INFO[a].title, plans), crumbsLd([['En familia', FAMILY_PATH], [AGE_INFO[a].label, agePath(a)]])],
@@ -456,7 +478,7 @@ export function seoPages(
     {
       path: '/ideas',
       file: 'ideas.html',
-      title: `Buscar un plan · ${SITE_NAME}`,
+      title: seoTitle(`Buscar un plan`, SITE_NAME),
       description:
         'Decí con quién salís, cuánto tiempo y qué presupuesto tenés, y recibí hasta tres planes al toque.',
       type: 'website',
@@ -466,7 +488,7 @@ export function seoPages(
     {
       path: '/agenda',
       file: 'agenda.html',
-      title: `Agenda de actividades en Buenos Aires · ${SITE_NAME}`,
+      title: seoTitle(`Agenda de actividades en Buenos Aires`, SITE_NAME),
       description:
         'Actividades oficiales en la Ciudad de Buenos Aires para hoy, el finde y los próximos 90 días: música, teatro, ferias y más, con días, horarios y cómo llegar.',
       type: 'website',
@@ -476,7 +498,7 @@ export function seoPages(
     {
       path: '/como-funciona',
       file: 'como-funciona.html',
-      title: `Cómo funciona y preguntas frecuentes · ${SITE_NAME}`,
+      title: seoTitle(`Cómo funciona y preguntas frecuentes`, SITE_NAME),
       description: clip(FAQ.map((f) => f.answer).join(' ')),
       type: 'website',
       jsonLd: [faqLd()],
@@ -488,7 +510,7 @@ export function seoPages(
             path: VISIT_PATH,
             alternates: { 'es-AR': VISIT_PATH, en: EN_PATH, 'x-default': VISIT_PATH },
             file: 'de-visita.html',
-            title: `De visita en Buenos Aires: qué hacer, por zona y cómo llegar · ${SITE_NAME}`,
+            title: seoTitle(`De visita en Buenos Aires: qué hacer, por zona y cómo llegar`, SITE_NAME),
             description:
               'Guía rápida para turistas: qué hay hoy en Buenos Aires, qué hacer gratis, actividades por zona y cómo llegar. Sin registrarte.',
             type: 'website' as const,
@@ -500,7 +522,7 @@ export function seoPages(
     {
       path: PLACES_PATH,
       file: 'lugares.html',
-      title: `Lugares para ir en Buenos Aires, barrio por barrio · ${SITE_NAME}`,
+      title: seoTitle(`Lugares para ir en Buenos Aires, barrio por barrio`, SITE_NAME),
       description: clip(
         `${PLACES.length} lugares para conocer en Buenos Aires: museos, parques, ferias y paseos por zona, y escapadas cerca de la ciudad. Con cómo llegar.`,
       ),
@@ -517,7 +539,7 @@ export function seoPages(
       return {
         path: categoryPath(c),
         file: `agenda/categoria/${CATEGORY_INFO[c].slug}.html`,
-        title: `${CATEGORY_INFO[c].label} en Buenos Aires · Agenda · ${SITE_NAME}`,
+        title: seoTitle(`${CATEGORY_INFO[c].label} en Buenos Aires`, 'Agenda', SITE_NAME),
         description: clip(
           `${CATEGORY_INFO[c].label} en la Ciudad de Buenos Aires: ${list.length} ${list.length === 1 ? 'actividad' : 'actividades'} para los próximos 90 días, con días, horarios, entradas y cómo llegar.`,
         ),
@@ -529,7 +551,7 @@ export function seoPages(
     ...events.map<PageMeta>((e) => ({
       path: `/agenda/${e.id}`,
       file: `agenda/${e.id}.html`,
-      title: `${displayTitle(e.title)} · Agenda · ${SITE_NAME}`,
+      title: seoTitle(displayTitle(e.title), 'Agenda', SITE_NAME),
       description: clip(eventSummary(e, today).text),
       type: 'article',
       jsonLd: [
@@ -546,7 +568,7 @@ export function seoPages(
     ...missions.map<PageMeta>((m) => ({
       path: ideaPath(m.id),
       file: `idea/${m.id}.html`,
-      title: `${m.title} · ${SITE_NAME}`,
+      title: seoTitle(m.title, SITE_NAME),
       description: ideaDescription(m),
       type: 'article',
       jsonLd: [howToLd(m), breadcrumbLd(m)],
@@ -555,7 +577,7 @@ export function seoPages(
     {
       path: '/guardadas',
       file: 'guardadas.html',
-      title: `Guardadas · ${SITE_NAME}`,
+      title: seoTitle(`Guardadas`, SITE_NAME),
       description: 'Tus planes guardados y hechos, solo en este dispositivo.',
       type: 'website',
       jsonLd: [],
@@ -565,7 +587,7 @@ export function seoPages(
     ...(Object.keys(LEGAL_PAGES) as LegalSlug[]).map<PageMeta>((slug) => ({
       path: `/${slug}`,
       file: `${slug}.html`,
-      title: `${LEGAL_PAGES[slug].title} · ${SITE_NAME}`,
+      title: seoTitle(LEGAL_PAGES[slug].title, SITE_NAME),
       description: clip(LEGAL_PAGES[slug].description),
       type: 'website' as const,
       jsonLd: [
@@ -585,7 +607,7 @@ export function seoPages(
     {
       path: EN_PATH,
       file: 'en.html',
-      title: `${EN_TITLE} · ${SITE_NAME}`,
+      title: seoTitle(EN_TITLE, SITE_NAME),
       description: clip(EN_DESCRIPTION),
       type: 'article' as const,
       lang: 'en',
@@ -599,7 +621,7 @@ export function seoPages(
     {
       path: SALIDA_PATH,
       file: 'arma-tu-salida.html',
-      title: `${SALIDA_TITLE} · ${SITE_NAME}`,
+      title: seoTitle(SALIDA_TITLE, SITE_NAME),
       description: clip(SALIDA_DESCRIPTION),
       type: 'website' as const,
       jsonLd: [faqLd(SALIDA_FAQ.map((f) => ({ question: f.q, answer: f.a }))), crumbsLd([['Armá tu salida', SALIDA_PATH]])],
@@ -609,7 +631,7 @@ export function seoPages(
       // El buscador no se indexa (los resultados ya tienen sus propias páginas), pero se puede abrir directo.
       path: '/buscar',
       file: 'buscar.html',
-      title: `Buscar · ${SITE_NAME}`,
+      title: seoTitle(`Buscar`, SITE_NAME),
       description: 'Buscá lugares, guías, planes y actividades en Buenos Aires.',
       type: 'website',
       jsonLd: [],
@@ -619,7 +641,7 @@ export function seoPages(
     {
       path: '/redes',
       file: 'redes.html',
-      title: `Contenido para redes · ${SITE_NAME}`,
+      title: seoTitle(`Contenido para redes`, SITE_NAME),
       description: 'Placas y texto del carrusel semanal para Instagram y TikTok.',
       type: 'website',
       jsonLd: [],
@@ -629,7 +651,7 @@ export function seoPages(
     {
       path: '/404',
       file: '404.html',
-      title: `Esta página no existe · ${SITE_NAME}`,
+      title: seoTitle(`Esta página no existe`, SITE_NAME),
       description: 'La página que buscás no existe.',
       type: 'website',
       jsonLd: [],
