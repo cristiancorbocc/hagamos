@@ -16,6 +16,7 @@ manda este, y después CLAUDE.md. Cada decisión nueva del dueño se suma acá, 
 ## Meta
 - **100.000 visitas en diciembre de 2026**, solo con canales orgánicos (dueño, 02/12/2026). El ritmo está en `content/analytics/latest.json` → `goal`. Se decide con datos: primero lo que más visitas trae.
 - Nada pago: sin publicidad ni herramientas pagas, y no se compra nada sin autorización del dueño.
+- El plan para llegar está en `docs/PLAN_TRAFICO.md` (03/12/2026): agenda verificada diaria, búsquedas de temporada y chicas, compartir por WhatsApp, TikTok + Shorts. Todos los agentes lo siguen.
 
 ## Calidad (best-in-class)
 - **SEO, GEO y AEO primero** en todo contenido: responde primero, específico y local, bien organizado, fácil de leer para personas y para IAs (docs/PLAN_BLOG.md, "Estándar best-in-class").
