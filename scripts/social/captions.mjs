@@ -18,6 +18,34 @@ export const storyLink = (link) => {
   return u.toString();
 };
 
+/** Link con UTM para medir en GA4 lo que llega desde YouTube (canal Organic Video / Organic Social). */
+export const youtubeLink = (link) => {
+  const u = new URL(link);
+  u.searchParams.set('utm_source', 'youtube');
+  u.searchParams.set('utm_medium', 'social');
+  u.searchParams.set('utm_campaign', 'shorts');
+  return u.toString();
+};
+
+/** Título y descripción para YouTube Shorts (solo publicaciones con video). Título hasta 100 caracteres. */
+export function youtubeText(post) {
+  const isVideo = post.instagram?.format === 'reel' || post.tiktok?.format === 'video';
+  if (!isVideo) return null;
+  const base = post.youtube?.title ?? post.tiktok?.title ?? post.slides?.[0]?.title ?? 'Che, hagamos';
+  const title = `${base.slice(0, 88).trim()} #Shorts`;
+  const body = post.youtube?.description ?? post.instagram?.caption ?? post.tiktok?.caption ?? '';
+  const description = [body, post.link ? `Todo el plan: ${youtubeLink(post.link)}` : '', MUSIC_CREDIT[post.music ?? 'bossa-antigua'] ?? '']
+    .filter(Boolean)
+    .join('\n\n');
+  return { title, description };
+}
+
+// Crédito de la música (CC BY 4.0 pide nombrar al autor). Copia de MUSIC en video.mjs para no cargar ese módulo acá.
+const MUSIC_CREDIT = {
+  'bossa-antigua': 'Música: “Bossa Antigua”, Kevin MacLeod (incompetech.com), CC BY 4.0',
+  'tango-de-manzana': 'Música: “Tango de Manzana”, Kevin MacLeod (incompetech.com), CC BY 4.0',
+};
+
 /** Publicaciones de TikTok o Instagram desde ayer en adelante (fecha de Buenos Aires), en orden. */
 export function captionEntries(dir = 'content/social/cola', now = new Date()) {
   const yesterday = new Date(now.getTime() - 27 * 3600e3).toISOString().slice(0, 10);
@@ -57,9 +85,20 @@ export function captionsHtml(entries) {
   <textarea id="i${i}" readonly rows="6">${esc(post.instagram.caption)}</textarea>
   <button type="button" data-copy="i${i}">Copiar texto de Instagram</button>`
         : "";
+      // YouTube Shorts (pedido del dueño, 03/12/2026): el mismo video, subido a mano desde la app de YouTube.
+      const yt = youtubeText(post);
+      const youtube = yt
+        ? `
+  <p class="label">YouTube Shorts: descargá el video y subilo con este título y esta descripción</p>
+  <a class="download" href="/redes/v/${esc(stem)}.mp4" download>Descargar video</a>
+  <input id="y${i}" readonly value="${esc(yt.title)}">
+  <button type="button" data-copy="y${i}">Copiar título</button>
+  <textarea id="d${i}" readonly rows="5">${esc(yt.description)}</textarea>
+  <button type="button" data-copy="d${i}">Copiar descripción</button>`
+        : '';
       return `<article>
   <p class="when">${esc(when)}</p>
-  <h2>${esc(post.slides[0]?.title ?? stem)}</h2>${tiktok}${manual}${story}
+  <h2>${esc(post.slides[0]?.title ?? stem)}</h2>${tiktok}${manual}${story}${youtube}
 </article>`;
     })
     .join('\n');
@@ -75,7 +114,7 @@ export function captionsHtml(entries) {
 <body>
 <main>
 <h1>Textos y links para redes</h1>
-<p class="intro">TikTok: tocá Copiar, abrí TikTok, pegá el texto en la publicación que llegó a la bandeja y tocá Publicar. Instagram: en la historia del día, sumá el sticker de Link y pegá el link copiado.</p>
+<p class="intro">TikTok: tocá Copiar, abrí TikTok, pegá el texto en la publicación que llegó a la bandeja y tocá Publicar. Instagram: en la historia del día, sumá el sticker de Link y pegá el link copiado. YouTube: tocá Descargar video, abrí la app de YouTube, tocá + → Video corto, elegí el video y pegá el título y la descripción.</p>
 ${cards || '<p>No hay publicaciones en cola.</p>'}
 </main>
 <script src="/redes/p/textos.js" defer></script>

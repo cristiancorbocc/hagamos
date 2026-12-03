@@ -1,0 +1,19 @@
+{
+  "date": "2026-12-06",
+  "publishAt": "19:30",
+  "pillar": "¿Esto o esto?",
+  "formato": "versus",
+  "estilo": "naranja",
+  "music": "bossa-antigua",
+  "link": "https://www.chehagamos.com/lugares",
+  "sources": ["src/places/places.ts#tigre", "src/places/places.ts#jardin-japones"],
+  "experimento": { "hipotesis": "Una elección A o B da más comentarios que una lista", "cambio": "formato versus" },
+  "slides": [
+    { "kind": "cover", "title": "Sábado de sol: ¿cuál elegís?" },
+    { "kind": "item", "title": "Delta de Tigre", "lines": ["Ríos e islas a una hora en tren."], "photo": "/lugares/tigre.webp", "credit": "Foto: Loctus31 / Wikimedia Commons (dominio público)" },
+    { "kind": "item", "title": "Jardín Japonés", "lines": ["Estanques y puentes en Palermo."], "photo": "/lugares/jardin-japones.webp", "credit": "Foto: Roberto Fiadone / Wikimedia Commons (CC BY-SA 4.0)" },
+    { "kind": "closing", "title": "Comentá A o B", "subtitle": "Y mandáselo a quien va con vos." }
+  ],
+  "instagram": { "format": "reel", "caption": "Sábado de sol: ¿Delta de Tigre (A) o Jardín Japonés (B)? Comentá A o B. Los dos, en chehagamos.com #BuenosAires #Tigre" },
+  "tiktok": { "format": "video", "title": "¿Tigre o Jardín Japonés?", "caption": "Sábado de sol: ¿A o B? #BuenosAires" }
+}

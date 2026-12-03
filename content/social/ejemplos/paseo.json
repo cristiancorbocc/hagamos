@@ -1,0 +1,20 @@
+{
+  "date": "2026-12-06",
+  "publishAt": "12:30",
+  "pillar": "Barrio en 1 minuto",
+  "formato": "paseo",
+  "estilo": "foto",
+  "music": "tango-de-manzana",
+  "link": "https://www.chehagamos.com/barrios/san-telmo",
+  "sources": ["src/places/places.ts#feria-san-telmo", "src/places/places.ts#mercado-san-telmo", "src/places/places.ts#parque-lezama"],
+  "experimento": { "hipotesis": "Fotos que se mueven retienen más que placas de texto", "cambio": "formato paseo" },
+  "slides": [
+    { "kind": "cover", "title": "Un domingo en San Telmo", "subtitle": "Tres paradas, a pie." },
+    { "kind": "item", "title": "La feria de Defensa", "lines": ["Antigüedades y música, los domingos."], "photo": "/lugares/feria-san-telmo.webp", "credit": "Foto: Barcex / Wikimedia Commons (CC BY-SA 3.0)" },
+    { "kind": "item", "title": "El Mercado de San Telmo", "lines": ["Hierro del siglo XIX y comida."], "photo": "/lugares/mercado-san-telmo.webp", "credit": "Foto: Elsapucai / Wikimedia Commons (dominio público)" },
+    { "kind": "item", "title": "Cierre en Parque Lezama", "lines": ["Barranca, sombra y mate."], "photo": "/lugares/parque-lezama.webp", "credit": "Foto: Roberto Fiadone / Wikimedia Commons (CC BY-SA 4.0)" },
+    { "kind": "closing", "title": "¿Con quién hacés este paseo?", "subtitle": "El plan completo, en chehagamos.com" }
+  ],
+  "instagram": { "format": "reel", "caption": "Un domingo en San Telmo, en tres paradas. ¿Con quién lo hacés? El plan completo en chehagamos.com #SanTelmo #BuenosAires" },
+  "tiktok": { "format": "video", "title": "Un domingo en San Telmo", "caption": "Tres paradas a pie. ¿Con quién lo hacés? #SanTelmo #BuenosAires" }
+}

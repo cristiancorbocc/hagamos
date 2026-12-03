@@ -1,0 +1,20 @@
+{
+  "date": "2026-12-06",
+  "publishAt": "22:00",
+  "pillar": "¿Adiviná dónde es?",
+  "formato": "adivina",
+  "estilo": "noche",
+  "music": "bossa-antigua",
+  "link": "https://www.chehagamos.com/lugares",
+  "sources": ["src/places/places.ts#caminito", "src/places/places.ts#palacio-barolo", "src/places/places.ts#rosedal"],
+  "experimento": { "hipotesis": "Un juego de adivinar se mira hasta el final y se comenta", "cambio": "formato adivina" },
+  "slides": [
+    { "kind": "cover", "title": "¿Cuántos sacás de 3?", "subtitle": "Lugares de Buenos Aires, de muy cerca." },
+    { "kind": "item", "title": "Caminito", "lines": ["Casas de chapa de colores", "La Boca"], "photo": "/lugares/caminito.webp", "credit": "Foto: Diego Delso / Wikimedia Commons (CC BY-SA 3.0)" },
+    { "kind": "item", "title": "Palacio Barolo", "lines": ["Inspirado en la Divina Comedia", "Avenida de Mayo"], "photo": "/lugares/palacio-barolo.webp", "credit": "Foto: Eugenio Hansen, OFS / Wikimedia Commons (CC BY-SA 4.0)" },
+    { "kind": "item", "title": "El Rosedal", "lines": ["Lagos, botes y miles de rosas", "Bosques de Palermo"], "photo": "/lugares/rosedal.webp", "credit": "Foto: autor desconocido / Wikimedia Commons (CC BY 2.5 AR)" },
+    { "kind": "closing", "title": "¿Cuántos sacaste?", "subtitle": "Contalo en los comentarios." }
+  ],
+  "instagram": { "format": "reel", "caption": "¿Cuántos lugares de Buenos Aires reconocés de muy cerca? Contá cuántos sacaste. Todos, en chehagamos.com #BuenosAires" },
+  "tiktok": { "format": "video", "title": "¿Adiviná dónde es?", "caption": "Lugares de Buenos Aires de muy cerca. ¿Cuántos sacaste? #BuenosAires" }
+}

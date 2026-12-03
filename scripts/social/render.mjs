@@ -9,10 +9,10 @@ import { archivoTtf } from './fonts.mjs';
 
 export const W = 1080;
 export const H = 1350;
-const BRAND = '#FF4A1C';
-const INK = '#121212';
-const PAPER = '#FFF7F2';
-const SUN = '#FFC21A';
+export const BRAND = '#FF4A1C';
+export const INK = '#121212';
+export const PAPER = '#FFF7F2';
+export const SUN = '#FFC21A';
 const NIGHT = '#1D1B1A';
 const PAD = 80;
 const WEIGHT_NAME = { 500: 'Medium', 600: 'SemiBold', 700: 'Bold', 800: 'ExtraBold' };
@@ -25,7 +25,7 @@ const WM = { che: pick('WORDMARK_CHE'), rest: pick('WORDMARK_REST'), w: pickNum(
 const esc = (s) => String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
 
 /** Texto con Archivo, cortado al ancho; achica la letra hasta que entre en `maxH`. */
-async function text(str, { size, weight = 800, color = INK, width = W - PAD * 2, maxH = 600, align = 'left', lineGap = 0 }) {
+export async function text(str, { size, weight = 800, color = INK, width = W - PAD * 2, maxH = 600, align = 'left', lineGap = 0 }) {
   const fontfile = archivoTtf(weight);
   for (let s = size; s >= 20; s -= 4) {
     const img = sharp({
@@ -57,7 +57,7 @@ function wordmarkSvg(width, { ink, accent }) {
 let MARK = true;
 const mark = (layer) => (MARK ? [layer] : []);
 
-const rect = (w, h, fill) => sharp({ create: { width: w, height: h, channels: 4, background: fill } });
+export const rect = (w, h, fill) => sharp({ create: { width: w, height: h, channels: 4, background: fill } });
 
 /**
  * Estilos visuales (la publicación elige con "estilo"; el agente los rota y mide cuál rinde). Todos con los colores
@@ -257,7 +257,14 @@ if (process.argv[1]?.endsWith('render.mjs')) {
   // Historias de Instagram solo para las que van a Instagram en carrusel (si es reel, la historia es el mismo video).
   if (post.instagram && post.instagram.format !== 'reel') files.push(...(await renderStories(stem, post.slides)));
   // Cuadros del video animado (reel, historia y TikTok en video): verticales 9:16, sin logo, uno por paso.
-  if (post.instagram?.format === 'reel' || post.tiktok?.format === 'video') {
+  rmSync(`public/redes/p/${stem}/formato`, { recursive: true, force: true });
+  rmSync(`public/redes/p/${stem}/formato-base`, { recursive: true, force: true });
+  if (post.formato && post.formato !== 'placas') {
+    // Formatos nuevos (paseo, versus, adivina): fondos + capas de texto + manifest para video.mjs.
+    const { renderFormat } = await import('./formats.mjs');
+    rmSync(`public/redes/p/${stem}/animado`, { recursive: true, force: true });
+    files.push(...(await renderFormat(stem, post)));
+  } else if (post.instagram?.format === 'reel' || post.tiktok?.format === 'video') {
     rmSync(`public/redes/p/${stem}/video`, { recursive: true, force: true });
     files.push(...(await renderSlides(stem, post.slides, 'public/redes/p', { sub: 'animado', withMark: false, estilo, animated: true })));
   }

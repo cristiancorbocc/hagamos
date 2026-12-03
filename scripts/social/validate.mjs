@@ -1,8 +1,11 @@
 // Control de calidad antes de publicar o responder en redes. Si algo falla, no sale.
 // El control profundo (que cada link y cada dato exista en el sitio) está en src/social/cola.test.ts.
 
+import { formatoErrors } from './formatPlan.mjs';
+
 const APP = /\bapps?\b/i; // somos un sitio web, nunca “app”
-const SLOTS = ['12:30', '19:30'];
+// Cuatro turnos por día desde el 03/12/2026 (el dueño pidió duplicar): coinciden con los turnos del robot (redes.yml).
+export const SLOTS = ['10:00', '12:30', '19:30', '22:00'];
 const HASHTAG = /#[\p{L}\p{N}_]+/gu;
 export const HISTORY_PILLAR = 'Lugar con historia';
 /** Adjetivos de folleto: en una historia, el valor lo cuentan los hechos. */
@@ -20,7 +23,7 @@ export function validatePost(p) {
   if (!/^\d{4}-\d{2}-\d{2}$/.test(p.date ?? '')) e.push('date con formato AAAA-MM-DD');
   // Excepción puntual pedida por el dueño: horario fuera de turno, marcado en la publicación con horarioDelDueno.
   const ownerSlot = p.horarioDelDueno === true && /^([01]\d|2[0-3]):[0-5]\d$/.test(p.publishAt ?? '');
-  if (!SLOTS.includes(p.publishAt) && !ownerSlot) e.push(`publishAt debe ser ${SLOTS.join(' o ')} (hora de Buenos Aires)`);
+  if (!SLOTS.includes(p.publishAt) && !ownerSlot) e.push(`publishAt debe ser ${SLOTS.join(', ')} (hora de Buenos Aires)`);
   if (!p.pillar) e.push('falta pillar');
   // Desde el 03/12/2026 cada publicación es un experimento: qué se espera y qué única cosa cambia (docs/REDES_PLAYBOOK.md §8).
   if ((p.date ?? '') >= '2026-12-03' && (!p.experimento?.hipotesis || !p.experimento?.cambio)) e.push('falta experimento: { hipotesis, cambio }');
@@ -58,6 +61,7 @@ export function validatePost(p) {
   if (ig?.format && !['carousel', 'reel'].includes(ig.format)) e.push('instagram.format: carousel o reel');
   if (p.estilo && !['naranja', 'noche', 'papel', 'foto'].includes(p.estilo)) e.push('estilo: naranja, noche, papel o foto');
   if (p.tiktok?.format && !['photo', 'video'].includes(p.tiktok.format)) e.push('tiktok.format: photo o video');
+  e.push(...formatoErrors(p));
   if (p.tiktok?.format === 'video' && p.tiktok.caption?.length > 2200) e.push('en video, la caption de TikTok va hasta 2200 caracteres');
   if (p.tiktok) {
     if (!p.tiktok.title || p.tiktok.title.length > 90) e.push('tiktok.title entre 1 y 90 caracteres');

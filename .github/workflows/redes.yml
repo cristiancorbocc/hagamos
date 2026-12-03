@@ -16,10 +16,11 @@ on:
     - cron: '0 0 * * *'
     - cron: '0 1 * * *'
   workflow_dispatch:
-  # Prueba del video cuando cambia su código: arma public/redes/v/prueba.mp4 con las últimas placas y lo publica en el sitio.
+  # Prueba del video cuando cambia su código o los ejemplos de formatos: arma public/redes/v/prueba.mp4 con las últimas
+  # placas y los videos de ejemplo (public/redes/v/ejemplo-<formato>.mp4) y los publica en el sitio.
   push:
     branches: [main]
-    paths: ['scripts/social/video.mjs']
+    paths: ['scripts/social/video.mjs', 'public/redes/p/ejemplo-*/formato/manifest.json']
 
 permissions:
   contents: write
@@ -44,9 +45,15 @@ jobs:
           last=$(ls public/redes/p | grep -E "^[0-9]{4}-[0-9]{2}-[0-9]{2}$" | sort | tail -1)
           node scripts/social/video.mjs "$last"
           mv "public/redes/v/$last.mp4" public/redes/v/prueba.mp4
+          # Ejemplos de los formatos nuevos (paseo, versus, adivina) + una hoja con un cuadro por segundo para revisarlos.
+          for d in public/redes/p/ejemplo-*/; do
+            stem=$(basename "$d")
+            node scripts/social/video.mjs "$stem"
+            ffmpeg -y -loglevel error -i "public/redes/v/$stem.mp4" -vf "fps=1,scale=216:-1,tile=8x2" -frames:v 1 "public/redes/v/$stem-hoja.jpg"
+          done
           git config user.name "hagamos-redes-bot"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add public/redes/v/prueba.mp4
+          git add public/redes/v/prueba.mp4 public/redes/v/ejemplo-*
           git commit -m "Redes: video de prueba"
           git pull --rebase origin main
           git push

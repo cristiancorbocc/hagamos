@@ -130,6 +130,60 @@ export function animatedArgs(segments, out, { transitions = TRANSITIONS.naranja,
   return ['-y', ...inputs, ...a.input, '-filter_complex', parts.join(';') + chain + a.filter, '-map', `[${last}]`, '-map', a.map, ...encode(out)];
 }
 
+/** Zoom de ffmpeg (zoompan) para cada movimiento. frames = cuadros del segmento. */
+export function motionFilter(motion, frames) {
+  const F = Math.max(1, frames);
+  const center = `x='iw/2-(iw/zoom/2)':y='ih/2-(ih/zoom/2)'`;
+  const z = {
+    in: `z='1+0.10*on/${F}':${center}`,
+    // Dos tramos seguidos del mismo acercamiento (portada y primer plan del paseo, sobre la misma foto).
+    'in-a': `z='1+0.05*on/${F}':${center}`,
+    'in-b': `z='1.05+0.05*on/${F}':${center}`,
+    out: `z='1.10-0.10*on/${F}':${center}`,
+    pan: `z='1.12':x='(iw-iw/zoom)*on/${F}':y='ih/2-(ih/zoom/2)'`,
+    // De muy cerca (×3,2) a la foto entera en las tres cuartas partes del segmento; después queda quieta.
+    reveal: `z='max(1,3.2-2.2*on/${Math.round(F * 0.75)})':${center}`,
+    none: `z='1':${center}`,
+  }[motion] ?? `z='1':${center}`;
+  return `zoompan=${z}:d=${F}:s=1080x1920:fps=30`;
+}
+
+/**
+ * Formatos nuevos: cada segmento es un fondo que se mueve (zoompan) con una capa de texto quieta encima. Entre
+ * segmentos del mismo plan (el "¿dónde es?" y la respuesta) va un fundido corto; entre planes, la transición del estilo.
+ * segments: [{ bg, overlay?, seconds, motion, slide }].
+ */
+export function formatArgs(segments, out, { transitions = TRANSITIONS.naranja, music = null } = {}) {
+  const inputs = [];
+  const parts = [];
+  segments.forEach((s, i) => {
+    const frames = Math.round((s.seconds + FADE) * FPS);
+    const bgIn = inputs.length / 2;
+    inputs.push('-i', s.bg);
+    let chain = `[${bgIn}:v]scale=${2 * 1080}:${2 * 1920},${motionFilter(s.motion, frames)},setsar=1`;
+    if (s.overlay) {
+      const ovIn = inputs.length / 2;
+      inputs.push('-i', s.overlay);
+      parts.push(`${chain}[m${i}]`, `[${ovIn}:v]format=rgba,loop=${frames - 1}:1:0,setpts=N/${FPS}/TB[o${i}]`, `[m${i}][o${i}]overlay=0:0:shortest=1,format=yuv420p[c${i}]`);
+    } else parts.push(`${chain},format=yuv420p[c${i}]`);
+  });
+  let chain = '';
+  let last = 'c0';
+  let t = 0;
+  let k = 0;
+  for (let i = 1; i < segments.length; i++) {
+    const same = segments[i].slide === segments[i - 1].slide;
+    const d = same ? STEP_FADE : FADE;
+    const kind = same ? 'fade' : transitions[k++ % transitions.length];
+    t += segments[i - 1].seconds - (same ? STEP_FADE : FADE);
+    chain += `;[${last}][c${i}]xfade=transition=${kind}:duration=${d}:offset=${t.toFixed(2)}[x${i}]`;
+    last = `x${i}`;
+  }
+  const total = (t + segments.at(-1).seconds).toFixed(2);
+  const a = audio(inputs.length / 2, total, music);
+  return ['-y', ...inputs, ...a.input, '-filter_complex', parts.join(';') + chain + a.filter, '-map', `[${last}]`, '-map', a.map, ...encode(out)];
+}
+
 /**
  * Duración de una placa animada: el texto se revela de a una línea y se lee mientras aparece, así que dura menos que
  * la estática (≈4,5 palabras por segundo + 0,9 s, entre 2,2 y 4,6 s) más un respiro corto por cada aparición.
@@ -164,14 +218,20 @@ export function makeVideo(date, root = 'public') {
   const base = `${root}/redes/p/${date}`;
   mkdirSync(`${root}/redes/v`, { recursive: true });
   const out = `${root}/redes/v/${date}.mp4`;
-  const queue = `content/social/cola/${date}.json`;
+  // Los ejemplos de formatos (ejemplo-<formato>) viven en content/social/ejemplos/<formato>.json.
+  const queue = date.startsWith('ejemplo-') ? `content/social/ejemplos/${date.slice(8)}.json` : `content/social/cola/${date}.json`;
   const post = existsSync(queue) ? JSON.parse(readFileSync(queue, 'utf8')) : null;
   const slides = post?.slides ?? [];
   const music = musicFor(post);
   const track = music && existsSync(music.file) ? music.file : null;
   const animDir = `${base}/animado`;
+  const manifest = `${base}/formato/manifest.json`;
   let args;
-  if (existsSync(animDir)) {
+  if (existsSync(manifest)) {
+    // Formatos nuevos (paseo, versus, adivina): fondos que se mueven + texto quieto encima (scripts/social/formats.mjs).
+    const { segments } = JSON.parse(readFileSync(manifest, 'utf8'));
+    args = formatArgs(segments, out, { transitions: TRANSITIONS[post?.estilo] ?? TRANSITIONS.naranja, music: track });
+  } else if (existsSync(animDir)) {
     const files = readdirSync(animDir).filter((f) => /^\d\d-\d\.jpg$/.test(f)).sort().map((f) => `${animDir}/${f}`);
     if (files.length < 2) throw new Error(`Faltan cuadros en ${animDir}`);
     args = animatedArgs(segmentsFrom(files, slides), out, { transitions: TRANSITIONS[post?.estilo] ?? TRANSITIONS.naranja, music: track });
@@ -204,6 +264,11 @@ export function needsVideo(post, root = 'public', stem = post.date) {
 if (process.argv[1]?.endsWith('video.mjs')) {
   // 'hoy' = fecha de Buenos Aires (UTC−3).
   const arg = process.argv[2];
+  if (/^ejemplo-[a-z]+$/.test(arg ?? '')) {
+    const out = makeVideo(arg);
+    console.log(`${out} (${(statSync(out).size / 1e6).toFixed(1)} MB)`);
+    process.exit(0);
+  }
   const date = arg === 'hoy' ? new Date(Date.now() - 3 * 3600e3).toISOString().slice(0, 10) : arg;
   if (!/^\d{4}-\d{2}-\d{2}(-[2-9])?$/.test(date ?? '')) throw new Error('Uso: node scripts/social/video.mjs AAAA-MM-DD[-N]|hoy [--check]');
   const dir = 'content/social/cola';

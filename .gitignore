@@ -18,6 +18,7 @@ dist-ssr/
 importer-report.json
 tmp-pool-sheets/
 tmp-social-sheet.png
+tmp-formatos/
 tmp-semanal.*
 .ig_token.tmp
 .tt_refresh.tmp

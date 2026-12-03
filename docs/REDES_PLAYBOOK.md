@@ -75,12 +75,18 @@ Formatos de cada publicación, con las mismas placas:
   - **Carrusel** (`instagram.format: "carousel"`, `tiktok.format: "photo"`): junta guardados; ideal para listas ("5 planes del finde").
   - **Video vertical** (`instagram.format: "reel"`, `tiktok.format: "video"`): las placas con zoom suave y fundidos, ~3 s cada una. Llega a más gente nueva; ideal para un lugar o una experiencia.
   - Punto de partida: video 4 días por semana y carrusel 3 (jueves, finde, siempre carrusel). Se ajusta con datos.
-  - Turnos: 12:30 o 19:30 (hora de Buenos Aires); se prueba cuál rinde más.
+  - Turnos: **cuatro por día** desde el 03/12/2026 (el dueño pidió duplicar): 10:00 y 22:00 solo TikTok; 12:30 y 19:30 Instagram y TikTok (hora de Buenos Aires). Todas en video, que también va a **YouTube Shorts** (el dueño lo sube desde public/redes/p/textos.html). Se mide qué turno rinde más.
 - El video sale sin música (por API no se pueden usar los audios de moda): el gancho tiene que funcionar en silencio, con texto grande en la primera placa.
 - Jueves: siempre "el finde". Lunes: "experiencia distinta" o "gratis en la semana". Martes: una en inglés para turistas (/en).
 - **Fase 2**: historias por API y videos con material propio (si el dueño graba).
 
 ## 5. Formatos
+- **Cuatro formatos de video** (`"formato"` en la cola; el dueño pidió el 03/12/2026 dejar de ver siempre placas). Modelos en `content/social/ejemplos/`:
+  - `paseo` — **"Un minuto en…"**: 3 a 7 fotos a pantalla completa que se mueven, con un texto corto en cada una (máximo 42 caracteres). Para un barrio, un recorrido o un plan de día entero.
+  - `versus` — **"¿Esto o esto?"**: dos fotos (arriba A, abajo B) y una pregunta en la portada. Busca comentarios ("A o B"). Etiquetas de hasta 30 caracteres.
+  - `adivina` — **"¿Adiviná dónde es?"**: cada foto arranca muy de cerca y se aleja; la primera línea es la pista y después aparece el nombre. 2 a 5 lugares; el cierre pide contar cuántos sacaste.
+  - `placas` — las placas de texto animadas de siempre: para listas con datos (agenda del finde, gratis, termómetro). Como mucho una por día.
+  - Nunca el mismo formato dos publicaciones seguidas. Fotos solo del sitio (`/lugares/…` o `/fotos/pool/…`), con crédito y sin repetir dentro de la publicación.
 - **Instagram: reel** (el mismo video para historia). Sale con música de licencia libre que el robot le pega al video (`content/social/musica/`, Kevin MacLeod, CC BY 4.0; el crédito se suma solo al texto). Elegí el tema con `"music"`: `bossa-antigua` (noche, gastronomía, planes tranquilos) o `tango-de-manzana` (tango, historia porteña).
 - **TikTok: fotos** (`tiktok.format: "photo"`): TikTok le suma su música automática, que funciona mejor que la nuestra.
 - **Estilos visuales** (`"estilo"` en la cola): `naranja` (el original), `noche` (fondo negro y amarillo, para salidas de noche), `papel` (claro y editorial) y `foto` (foto a pantalla completa con degradado; necesita fotos en los planes). El video es vertical nativo 9:16 y el texto aparece de a una línea, con transiciones propias de cada estilo. **No repitas el mismo estilo dos publicaciones seguidas** ni el mismo par serie + estilo en la semana: el dueño no quiere un feed monotemático. Cada estilo nuevo se prueba como experimento y se compara en el tablero.

@@ -1,0 +1,18 @@
+{
+  "formato": "versus",
+  "segments": [
+    {
+      "bg": "public/redes/p/ejemplo-versus/formato/01-fondo.jpg",
+      "seconds": 6.5,
+      "motion": "in",
+      "slide": 0,
+      "overlay": "public/redes/p/ejemplo-versus/formato/01-texto.png"
+    },
+    {
+      "bg": "public/redes/p/ejemplo-versus/formato/02-fondo.jpg",
+      "seconds": 2.6,
+      "motion": "none",
+      "slide": 1
+    }
+  ]
+}
