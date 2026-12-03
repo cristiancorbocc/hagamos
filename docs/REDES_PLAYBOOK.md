@@ -77,6 +77,7 @@ Formatos de cada publicación, con las mismas placas:
 ## 5. Formatos
 - **Instagram: reel** (el mismo video para historia). Sale con música de licencia libre que el robot le pega al video (`content/social/musica/`, Kevin MacLeod, CC BY 4.0; el crédito se suma solo al texto). Elegí el tema con `"music"`: `bossa-antigua` (noche, gastronomía, planes tranquilos) o `tango-de-manzana` (tango, historia porteña).
 - **TikTok: fotos** (`tiktok.format: "photo"`): TikTok le suma su música automática, que funciona mejor que la nuestra.
+- **Estilos visuales** (`"estilo"` en la cola): `naranja` (el original), `noche` (fondo negro y amarillo, para salidas de noche), `papel` (claro y editorial) y `foto` (foto a pantalla completa con degradado; necesita fotos en los planes). El video es vertical nativo 9:16 y el texto aparece de a una línea, con transiciones propias de cada estilo. **No repitas el mismo estilo dos publicaciones seguidas** ni el mismo par serie + estilo en la semana: el dueño no quiere un feed monotemático. Cada estilo nuevo se prueba como experimento y se compara en el tablero.
 - **Series que se repiten** (la gente las reconoce y las espera; se mide cuál rinde):
   - **"¿Qué plan te pinta?"**: un día y una hora concretos ("Miércoles, 22 h") y 4 planes como situaciones, con un cierre que valide quedarse en casa.
   - **El termómetro**: qué hacer según el calor, la lluvia o el feriado.

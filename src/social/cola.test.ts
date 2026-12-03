@@ -99,6 +99,36 @@ describe('video del día (reels y TikTok)', () => {
   });
 });
 
+describe('video animado (cuadros por paso y estilos)', () => {
+  it('cada placa aparece de a una línea y cambia de transición entre placas', async () => {
+    // @ts-expect-error módulo JS de scripts sin tipos
+    const { animatedArgs, segmentsFrom, stepSeconds, TRANSITIONS } = await import('../../scripts/social/video.mjs');
+    expect(stepSeconds(1, 3)).toEqual([3]);
+    expect(stepSeconds(4, 5)).toEqual([1, 0.75, 0.75, 2.5]);
+    const files = ['d/01-0.jpg', 'd/01-1.jpg', 'd/02-0.jpg', 'd/02-1.jpg', 'd/02-2.jpg', 'd/03-0.jpg'];
+    const slides = [{ kind: 'cover', title: 'a b c', subtitle: 'd' }, { kind: 'item', title: 'x', lines: ['y', 'z'] }, { kind: 'closing' }];
+    const segs = segmentsFrom(files, slides);
+    expect(segs.map((s: { slide: number }) => s.slide)).toEqual([0, 0, 1, 1, 1, 2]);
+    const args: string[] = animatedArgs(segs, 'o.mp4', { transitions: TRANSITIONS.noche, music: 'm.mp3' });
+    const graph = args[args.indexOf('-filter_complex') + 1]!;
+    expect(graph.match(/xfade=transition=fade:duration=0.18/g)).toHaveLength(3);
+    expect(graph).toContain('xfade=transition=fadeblack:duration=0.4');
+    expect(graph).toContain('xfade=transition=circleopen:duration=0.4');
+    expect(args).toContain('m.mp3');
+  });
+  it('los estilos usan solo colores de la marca y el control los exige conocidos', async () => {
+    // @ts-expect-error módulo JS de scripts sin tipos
+    const { THEMES, stepsOf } = await import('../../scripts/social/render.mjs');
+    const brand = new Set(['#FF4A1C', '#121212', '#FFF7F2', '#FFC21A', '#1D1B1A']);
+    for (const t of Object.values(THEMES) as Array<Record<string, unknown>>) for (const v of Object.values(t)) if (typeof v === 'string') expect(brand.has(v), v).toBe(true);
+    expect(stepsOf({ kind: 'item', lines: ['a', 'b', 'c'] })).toBe(4);
+    expect(stepsOf({ kind: 'cover', title: 'a' })).toBe(1);
+    const base = { date: '2026-12-03', publishAt: '12:30', pillar: 'x', link: 'https://www.chehagamos.com/agenda', sources: ['a'], experimento: { hipotesis: 'h', cambio: 'c' }, slides: [{ kind: 'cover', title: 'a' }, { kind: 'closing' }], tiktok: { format: 'photo', title: 't', caption: 'c #a' } };
+    expect(validatePost({ ...base, estilo: 'neon' }).join(' ')).toMatch(/estilo/);
+    expect(validatePost({ ...base, estilo: 'foto' }).join(' ')).not.toMatch(/estilo/);
+  });
+});
+
 describe('tablero de resultados', () => {
   it('cruza cada publicación con sus números en Instagram (por id) y TikTok (por texto)', async () => {
     // @ts-expect-error módulo JS de scripts sin tipos

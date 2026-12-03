@@ -47,6 +47,7 @@ export function validatePost(p) {
   }
   if (ig?.alt && ig.alt.length !== slides.length) e.push('un texto alternativo por placa');
   if (ig?.format && !['carousel', 'reel'].includes(ig.format)) e.push('instagram.format: carousel o reel');
+  if (p.estilo && !['naranja', 'noche', 'papel', 'foto'].includes(p.estilo)) e.push('estilo: naranja, noche, papel o foto');
   if (p.tiktok?.format && !['photo', 'video'].includes(p.tiktok.format)) e.push('tiktok.format: photo o video');
   if (p.tiktok?.format === 'video' && p.tiktok.caption?.length > 2200) e.push('en video, la caption de TikTok va hasta 2200 caracteres');
   if (p.tiktok) {

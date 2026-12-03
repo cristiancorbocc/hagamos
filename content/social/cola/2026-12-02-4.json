@@ -76,6 +76,7 @@
   "music": "bossa-antigua",
   "experimento": {
     "hipotesis": "Una situación concreta (día y hora) con planes contados como opciones, en tono treintañero y con música, consigue más comentarios que una lista de lugares.",
-    "cambio": "Serie \"¿Qué plan te pinta?\" + reel con música (bossa) a las 22 h"
-  }
+    "cambio": "Serie \"¿Qué plan te pinta?\" + video animado estilo noche con música (bossa) a las 22 h"
+  },
+  "estilo": "noche"
 }

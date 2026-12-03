@@ -1,53 +1,49 @@
 // Video vertical (1080×1920, 9:16) a partir de las placas del día, para Reels y TikTok.
-// Cada placa dura lo que lleva leerla (2,5 a 6 s), con un zoom suave, sobre su propia versión desenfocada, y fundidos entre placas.
+// Dos modos:
+// - Animado (el de ahora): render.mjs dibuja cuadros verticales nativos por PASOS (NN-K.jpg: primero el título, después
+//   cada línea). Acá se encadenan con fundidos cortos entre pasos, para que el texto aparezca de a una línea, y una
+//   transición distinta entre placas (según el estilo). Música de licencia libre debajo.
+// - Clásico (publicaciones viejas): placas 4:5 con zoom suave sobre su versión desenfocada.
 // Necesita ffmpeg (en GitHub Actions se instala desde Ubuntu). Uso:
 //   node scripts/social/video.mjs AAAA-MM-DD   → public/redes/v/AAAA-MM-DD.mp4
 // Los videos de más de 10 días se borran (ya se publicaron; no tiene sentido servirlos).
-import { execFileSync } from "node:child_process";
-import {
-  existsSync,
-  mkdirSync,
-  readFileSync,
-  readdirSync,
-  rmSync,
-  statSync,
-} from "node:fs";
-import { queueStems } from "./validate.mjs";
+import { execFileSync } from 'node:child_process';
+import { existsSync, mkdirSync, readFileSync, readdirSync, rmSync, statSync } from 'node:fs';
+import { queueStems } from './validate.mjs';
 
 const SECONDS = 3.2;
 const FADE = 0.4;
+const STEP_FADE = 0.18;
 const FPS = 30;
-/**
- * Zona segura común a TikTok, Reels e historias:
- * - arriba, unos 240 px (encabezado y, en la grilla del perfil de Instagram, el recorte 3:4 del reel);
- * - abajo, unos 420 px (texto, música y caja de respuesta);
- * - a la derecha, unos 140 px (botones).
- * La placa se achica a 880×1100 y va en y=250, así nada importante queda tapado ni recortado.
- */
+
 /**
  * Música de los reels: temas de licencia libre (CC BY 4.0 de Kevin MacLeod, incompetech.com) guardados en
  * content/social/musica/. La publicación elige con "music"; si no dice nada, va la de por defecto. La licencia pide
  * crédito: publish.mjs lo suma al texto de Instagram.
  */
 export const MUSIC = {
-  "bossa-antigua": {
-    file: "content/social/musica/bossa-antigua.mp3",
-    credit:
-      "Música: “Bossa Antigua”, Kevin MacLeod (incompetech.com), CC BY 4.0",
-  },
-  "tango-de-manzana": {
-    file: "content/social/musica/tango-de-manzana.mp3",
-    credit:
-      "Música: “Tango de Manzana”, Kevin MacLeod (incompetech.com), CC BY 4.0",
-  },
+  'bossa-antigua': { file: 'content/social/musica/bossa-antigua.mp3', credit: 'Música: “Bossa Antigua”, Kevin MacLeod (incompetech.com), CC BY 4.0' },
+  'tango-de-manzana': { file: 'content/social/musica/tango-de-manzana.mp3', credit: 'Música: “Tango de Manzana”, Kevin MacLeod (incompetech.com), CC BY 4.0' },
 };
-export const DEFAULT_MUSIC = "bossa-antigua";
+export const DEFAULT_MUSIC = 'bossa-antigua';
 /** Tema de una publicación (null = sin música). */
-export const musicFor = (post) =>
-  post?.music === "ninguna"
-    ? null
-    : (MUSIC[post?.music ?? DEFAULT_MUSIC] ?? null);
+export const musicFor = (post) => (post?.music === 'ninguna' ? null : (MUSIC[post?.music ?? DEFAULT_MUSIC] ?? null));
 
+/** Transiciones de ffmpeg (xfade) entre placas, por estilo: cada estilo tiene su ritmo y se van alternando. */
+export const TRANSITIONS = {
+  naranja: ['slideleft', 'smoothup', 'slideleft', 'circleopen'],
+  noche: ['fadeblack', 'circleopen', 'fadeblack', 'smoothleft'],
+  papel: ['wipeleft', 'smoothup', 'wiperight', 'smoothdown'],
+  foto: ['fade', 'zoomin', 'fade', 'smoothleft'],
+};
+
+/**
+ * Zona segura común a TikTok, Reels e historias:
+ * - arriba, unos 240 px (encabezado y, en la grilla del perfil de Instagram, el recorte 3:4 del reel);
+ * - abajo, unos 420 px (texto, música y caja de respuesta);
+ * - a la derecha, unos 140 px (botones).
+ * En el modo clásico la placa se achica a 880×1100 y va en y=250; en el animado, render.mjs ya respeta la zona.
+ */
 export const FG = { w: 880, h: 1100, x: 60, y: 250 };
 
 /**
@@ -56,22 +52,25 @@ export const FG = { w: 880, h: 1100, x: 60, y: 250 };
  */
 export function slideSeconds(slide) {
   if (!slide) return SECONDS;
-  const words = [slide.title, slide.subtitle, ...(slide.lines ?? [])]
-    .filter(Boolean)
-    .join(" ")
-    .split(/\s+/)
-    .filter(Boolean).length;
+  const words = [slide.title, slide.subtitle, ...(slide.lines ?? [])].filter(Boolean).join(' ').split(/\s+/).filter(Boolean).length;
   const s = 1.2 + words / 3.5;
   return Math.round(Math.min(6, Math.max(2.5, s)) * 10) / 10;
 }
 
-export function videoArgs(
-  images,
-  out,
-  seconds = images.map(() => SECONDS),
-  music = null,
-) {
-  const inputs = images.flatMap((f) => ["-i", f]);
+/** Audio: la música recortada al largo del video, con fundido de entrada y de salida; o silencio. */
+function audio(n, total, music) {
+  return {
+    input: music ? ['-i', music] : ['-f', 'lavfi', '-t', total, '-i', 'anullsrc=channel_layout=stereo:sample_rate=44100'],
+    filter: music ? `;[${n}:a]atrim=0:${total},asetpts=N/SR/TB,afade=t=in:st=0:d=0.3,afade=t=out:st=${Math.max(0, total - 1.5).toFixed(2)}:d=1.5,volume=0.85[aud]` : '',
+    map: music ? '[aud]' : `${n}:a`,
+  };
+}
+
+const encode = (out) => ['-c:v', 'libx264', '-preset', 'medium', '-crf', '24', '-r', String(FPS), '-pix_fmt', 'yuv420p', '-profile:v', 'high', '-c:a', 'aac', '-b:a', '128k', '-shortest', '-movflags', '+faststart', out];
+
+/** Modo clásico: placas 4:5 con zoom suave sobre su versión desenfocada. */
+export function videoArgs(images, out, seconds = images.map(() => SECONDS), music = null) {
+  const inputs = images.flatMap((f) => ['-i', f]);
   const parts = images.map((_, i) => {
     const frames = Math.round(seconds[i] * FPS);
     return (
@@ -81,8 +80,8 @@ export function videoArgs(
       `[bg${i}][fg${i}]overlay=${FG.x}:${FG.y},format=yuv420p,setsar=1[c${i}]`
     );
   });
-  let chain = "";
-  let last = "c0";
+  let chain = '';
+  let last = 'c0';
   let t = 0;
   for (let i = 1; i < images.length; i++) {
     t += seconds[i - 1] - FADE;
@@ -90,132 +89,121 @@ export function videoArgs(
     last = `x${i}`;
   }
   const total = (t + seconds.at(-1)).toFixed(2);
-  return [
-    "-y",
-    ...inputs,
-    ...(music
-      ? ["-i", music]
-      : [
-          "-f",
-          "lavfi",
-          "-t",
-          total,
-          "-i",
-          "anullsrc=channel_layout=stereo:sample_rate=44100",
-        ]),
-    "-filter_complex",
-    parts.join(";") +
-      chain +
-      (music
-        ? `;[${images.length}:a]atrim=0:${total},asetpts=N/SR/TB,afade=t=in:st=0:d=0.3,afade=t=out:st=${Math.max(0, total - 1.5).toFixed(2)}:d=1.5,volume=0.85[aud]`
-        : ""),
-    "-map",
-    `[${last}]`,
-    "-map",
-    music ? "[aud]" : `${images.length}:a`,
-    "-c:v",
-    "libx264",
-    "-preset",
-    "medium",
-    "-crf",
-    "27",
-    "-r",
-    String(FPS),
-    "-pix_fmt",
-    "yuv420p",
-    "-profile:v",
-    "high",
-    "-c:a",
-    "aac",
-    "-b:a",
-    "64k",
-    "-shortest",
-    "-movflags",
-    "+faststart",
-    out,
-  ];
+  const a = audio(images.length, total, music);
+  return ['-y', ...inputs, ...a.input, '-filter_complex', parts.join(';') + chain + a.filter, '-map', `[${last}]`, '-map', a.map, ...encode(out)];
 }
 
-export function makeVideo(date, root = "public") {
-  // Cuadros sin logo (p/<nombre>/video/) si existen; si no, las placas comunes.
+/**
+ * Pasos de una placa: cuánto queda cada cuadro en pantalla. El primero (título) se lee rápido, cada línea nueva
+ * suma su lectura, y el último paso se queda lo que falte para completar el tiempo de la placa.
+ */
+export function stepSeconds(nSteps, total) {
+  if (nSteps <= 1) return [total];
+  const first = 1.0;
+  const mid = 0.75;
+  const rest = Math.max(1.6, total - first - mid * (nSteps - 2));
+  return [first, ...Array(nSteps - 2).fill(mid), rest].map((s) => Math.round(s * 100) / 100);
+}
+
+/**
+ * Modo animado: segmentos (un cuadro vertical cada uno) encadenados. Entre pasos de la misma placa, fundido corto
+ * (el texto “aparece”); entre placas, la transición del estilo. Un zoom muy leve por segmento da vida al cuadro.
+ * segments: [{ file, seconds, slide }] en orden; slide = índice de la placa a la que pertenece.
+ */
+export function animatedArgs(segments, out, { transitions = TRANSITIONS.naranja, music = null } = {}) {
+  const inputs = segments.flatMap((s) => ['-loop', '1', '-t', String(s.seconds + FADE), '-i', s.file]);
+  const parts = segments.map((s, i) => `[${i}:v]scale=1080:1920,setsar=1,fps=${FPS},format=yuv420p[c${i}]`);
+  let chain = '';
+  let last = 'c0';
+  let t = 0;
+  let k = 0;
+  for (let i = 1; i < segments.length; i++) {
+    const newSlide = segments[i].slide !== segments[i - 1].slide;
+    const d = newSlide ? FADE : STEP_FADE;
+    const kind = newSlide ? transitions[k++ % transitions.length] : 'fade';
+    t += segments[i - 1].seconds - (newSlide ? FADE : STEP_FADE);
+    chain += `;[${last}][c${i}]xfade=transition=${kind}:duration=${d}:offset=${t.toFixed(2)}[x${i}]`;
+    last = `x${i}`;
+  }
+  const total = (t + segments.at(-1).seconds).toFixed(2);
+  const a = audio(segments.length, total, music);
+  return ['-y', ...inputs, ...a.input, '-filter_complex', parts.join(';') + chain + a.filter, '-map', `[${last}]`, '-map', a.map, ...encode(out)];
+}
+
+/** Segmentos del modo animado a partir de los cuadros NN-K.jpg y de la duración de cada placa. */
+export function segmentsFrom(files, slides) {
+  const bySlide = new Map();
+  for (const f of files) {
+    const m = f.match(/(\d\d)-(\d)\.jpg$/);
+    if (!m) continue;
+    const i = Number(m[1]) - 1;
+    bySlide.set(i, [...(bySlide.get(i) ?? []), f].sort());
+  }
+  const out = [];
+  for (const i of [...bySlide.keys()].sort((a, b) => a - b)) {
+    const steps = bySlide.get(i);
+    // Un poco más que la lectura de la placa estática: cada aparición suma un respiro.
+    const secs = stepSeconds(steps.length, slideSeconds(slides[i]) + 0.3 * (steps.length - 1));
+    steps.forEach((file, k) => out.push({ file, seconds: secs[k], slide: i }));
+  }
+  return out;
+}
+
+export function makeVideo(date, root = 'public') {
   const base = `${root}/redes/p/${date}`;
-  const dir = existsSync(`${base}/video`) ? `${base}/video` : base;
-  const images = readdirSync(dir)
-    .filter((f) => f.endsWith(".jpg"))
-    .sort()
-    .map((f) => `${dir}/${f}`);
-  if (images.length < 2) throw new Error(`Faltan placas en ${dir}`);
   mkdirSync(`${root}/redes/v`, { recursive: true });
   const out = `${root}/redes/v/${date}.mp4`;
-  // Duración de cada placa según su texto (si la publicación está en la cola; si no, 3,2 s cada una).
   const queue = `content/social/cola/${date}.json`;
-  const post = existsSync(queue)
-    ? JSON.parse(readFileSync(queue, "utf8"))
-    : null;
+  const post = existsSync(queue) ? JSON.parse(readFileSync(queue, 'utf8')) : null;
   const slides = post?.slides ?? [];
   const music = musicFor(post);
-  const seconds = images.map((_, i) => slideSeconds(slides[i]));
-  execFileSync(
-    "ffmpeg",
-    videoArgs(
-      images,
-      out,
-      seconds,
-      music && existsSync(music.file) ? music.file : null,
-    ),
-    { stdio: ["ignore", "ignore", "inherit"] },
-  );
+  const track = music && existsSync(music.file) ? music.file : null;
+  const animDir = `${base}/animado`;
+  let args;
+  if (existsSync(animDir)) {
+    const files = readdirSync(animDir).filter((f) => /^\d\d-\d\.jpg$/.test(f)).sort().map((f) => `${animDir}/${f}`);
+    if (files.length < 2) throw new Error(`Faltan cuadros en ${animDir}`);
+    args = animatedArgs(segmentsFrom(files, slides), out, { transitions: TRANSITIONS[post?.estilo] ?? TRANSITIONS.naranja, music: track });
+  } else {
+    // Clásico: cuadros sin logo (p/<nombre>/video/) si existen; si no, las placas comunes.
+    const dir = existsSync(`${base}/video`) ? `${base}/video` : base;
+    const images = readdirSync(dir).filter((f) => f.endsWith('.jpg')).sort().map((f) => `${dir}/${f}`);
+    if (images.length < 2) throw new Error(`Faltan placas en ${dir}`);
+    args = videoArgs(images, out, images.map((_, i) => slideSeconds(slides[i])), track);
+  }
+  execFileSync('ffmpeg', args, { stdio: ['ignore', 'ignore', 'inherit'] });
   const mb = statSync(out).size / 1e6;
   if (mb > 20) throw new Error(`El video pesa ${mb.toFixed(1)} MB (máximo 20)`);
   return out;
 }
 
-export function pruneVideos(today, days = 10, root = "public/redes/v") {
+export function pruneVideos(today, days = 10, root = 'public/redes/v') {
   if (!existsSync(root)) return;
-  const limit = new Date(Date.parse(today) - days * 864e5)
-    .toISOString()
-    .slice(0, 10);
-  for (const f of readdirSync(root))
-    if (f.slice(0, 10) < limit) rmSync(`${root}/${f}`);
+  const limit = new Date(Date.parse(today) - days * 864e5).toISOString().slice(0, 10);
+  for (const f of readdirSync(root)) if (f.slice(0, 10) < limit) rmSync(`${root}/${f}`);
 }
 
 /** ¿La publicación de esta fecha pide video y todavía no está hecho? */
-export function needsVideo(post, root = "public", stem = post.date) {
+export function needsVideo(post, root = 'public', stem = post.date) {
   // stem = nombre en la cola (fecha o fecha-2). El mismo video sirve para el reel, la historia y TikTok.
-  const wants =
-    post.instagram?.format === "reel" || post.tiktok?.format === "video";
+  const wants = post.instagram?.format === 'reel' || post.tiktok?.format === 'video';
   return wants && !existsSync(`${root}/redes/v/${stem}.mp4`);
 }
 
-if (process.argv[1]?.endsWith("video.mjs")) {
+if (process.argv[1]?.endsWith('video.mjs')) {
   // 'hoy' = fecha de Buenos Aires (UTC−3).
   const arg = process.argv[2];
-  const date =
-    arg === "hoy"
-      ? new Date(Date.now() - 3 * 3600e3).toISOString().slice(0, 10)
-      : arg;
-  if (!/^\d{4}-\d{2}-\d{2}$/.test(date ?? ""))
-    throw new Error(
-      "Uso: node scripts/social/video.mjs AAAA-MM-DD|hoy [--check]",
-    );
-  const dir = "content/social/cola";
-  const pending = queueStems(
-    existsSync(dir) ? readdirSync(dir) : [],
-    date,
-  ).filter((s) =>
-    needsVideo(
-      JSON.parse(readFileSync(`${dir}/${s}.json`, "utf8")),
-      "public",
-      s,
-    ),
-  );
-  if (process.argv.includes("--check"))
-    console.log(pending.length ? "si" : "no");
+  const date = arg === 'hoy' ? new Date(Date.now() - 3 * 3600e3).toISOString().slice(0, 10) : arg;
+  if (!/^\d{4}-\d{2}-\d{2}(-[2-9])?$/.test(date ?? '')) throw new Error('Uso: node scripts/social/video.mjs AAAA-MM-DD[-N]|hoy [--check]');
+  const dir = 'content/social/cola';
+  const day = date.slice(0, 10);
+  const pending = date.length > 10 ? [date] : queueStems(existsSync(dir) ? readdirSync(dir) : [], day).filter((s) => needsVideo(JSON.parse(readFileSync(`${dir}/${s}.json`, 'utf8')), 'public', s));
+  if (process.argv.includes('--check')) console.log(pending.length ? 'si' : 'no');
   else {
     for (const stem of pending.length ? pending : [date]) {
       const out = makeVideo(stem);
       console.log(`${out} (${(statSync(out).size / 1e6).toFixed(1)} MB)`);
     }
-    pruneVideos(date);
+    pruneVideos(day);
   }
 }

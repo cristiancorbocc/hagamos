@@ -1,7 +1,8 @@
 // Dibuja las placas de una publicación (1080×1350, JPEG) a partir de content/social/cola/<fecha>.json.
 // Uso: node scripts/social/render.mjs <AAAA-MM-DD>
 // Salen en public/redes/p/<fecha>/NN.jpg: se publican con el sitio y desde ahí las levantan Instagram y TikTok
-// (sus API piden una URL pública). Borra las carpetas de más de 21 días para no acumular imágenes.
+// (sus API piden una URL pública). Si la publicación lleva video, también dibuja los cuadros verticales animados
+// (public/redes/p/<fecha>/animado/NN-K.jpg). Borra las carpetas de más de 21 días para no acumular imágenes.
 import { existsSync, mkdirSync, readFileSync, readdirSync, rmSync } from 'node:fs';
 import sharp from 'sharp';
 import { archivoTtf } from './fonts.mjs';
@@ -12,6 +13,7 @@ const BRAND = '#FF4A1C';
 const INK = '#121212';
 const PAPER = '#FFF7F2';
 const SUN = '#FFC21A';
+const NIGHT = '#1D1B1A';
 const PAD = 80;
 const WEIGHT_NAME = { 500: 'Medium', 600: 'SemiBold', 700: 'Bold', 800: 'ExtraBold' };
 
@@ -57,84 +59,153 @@ const mark = (layer) => (MARK ? [layer] : []);
 
 const rect = (w, h, fill) => sharp({ create: { width: w, height: h, channels: 4, background: fill } });
 
-async function cover(slide) {
+/**
+ * Estilos visuales (la publicación elige con "estilo"; el agente los rota y mide cuál rinde). Todos con los colores
+ * de la marca; cambia qué color manda en cada placa.
+ * - naranja: portada naranja, planes en papel, cierre negro (el original).
+ * - noche: fondo negro, acentos en amarillo; para planes de noche.
+ * - papel: claro y editorial, títulos grandes en naranja.
+ * - foto: la foto ocupa toda la placa, con el texto en blanco sobre un degradado.
+ */
+export const THEMES = {
+  naranja: { cover: BRAND, coverInk: PAPER, coverSub: INK, bar: SUN, item: PAPER, ink: INK, accent: BRAND, close: INK, closeInk: PAPER, closeSub: SUN },
+  noche: { cover: INK, coverInk: PAPER, coverSub: SUN, bar: BRAND, item: NIGHT, ink: PAPER, accent: SUN, close: BRAND, closeInk: PAPER, closeSub: INK },
+  papel: { cover: PAPER, coverInk: BRAND, coverSub: INK, bar: SUN, item: PAPER, ink: INK, accent: BRAND, close: SUN, closeInk: INK, closeSub: INK },
+  foto: { cover: INK, coverInk: PAPER, coverSub: SUN, bar: BRAND, item: INK, ink: PAPER, accent: SUN, close: BRAND, closeInk: PAPER, closeSub: INK, fullPhoto: true },
+};
+export const STYLES = Object.keys(THEMES);
+let T = THEMES.naranja;
+const centerTop = (blockH) => Math.round(L.safeTop + (L.bottom - L.safeTop - blockH) * 0.42);
+const isDark = (hex) => [INK, BRAND, NIGHT].includes(hex);
+const markColors = (bg) => (isDark(bg) ? { ink: PAPER, accent: bg === BRAND ? SUN : BRAND } : { ink: INK, accent: BRAND });
+
+/**
+ * Medidas según el lienzo: 1080×1350 (placas 4:5 de carrusel y TikTok) o 1080×1920 (cuadros del video, nativos 9:16,
+ * con todo el texto dentro de la zona segura: entre y=250 y y=1480, y 140 px libres a la derecha).
+ */
+const layout = (h) =>
+  h > 1500
+    ? { h, bar: 400, coverTop: 470, itemTop: 560, photoH: 980, bottom: 1480, width: W - PAD - 140, titleSize: 112, coverSize: 128, creditTop: 300, body: 50, safeTop: 250, vertical: true }
+    : { h, bar: 220, coverTop: 300, itemTop: 300, photoH: 720, bottom: h - 150, width: W - PAD * 2, titleSize: 96, coverSize: 112, creditTop: 60, body: 46, safeTop: 0, vertical: false };
+let L = layout(H);
+
+async function cover(slide, step = Infinity) {
   const layers = [];
-  const title = await text(slide.title, { size: 112, color: PAPER, maxH: 640 });
-  const top = 300;
+  const title = await text(slide.title, { size: L.coverSize, color: T.coverInk, maxH: 640, width: L.width });
+  const sub = slide.subtitle ? await text(slide.subtitle, { size: L.vertical ? 56 : 48, weight: 600, color: T.coverSub, maxH: 220, width: L.width }) : null;
+  const top = L.vertical ? centerTop(18 + 60 + title.height + (sub ? sub.height + 48 : 0)) + 78 : L.coverTop;
   layers.push({ input: title.input, left: PAD, top });
-  let y = top + title.height + 48;
-  if (slide.subtitle) {
-    const sub = await text(slide.subtitle, { size: 48, weight: 600, color: INK, maxH: 220 });
-    layers.push({ input: sub.input, left: PAD, top: y });
-    y += sub.height;
-  }
-  // Pastilla amarilla (el “sol” de la marca) arriba a la izquierda.
-  layers.push({ input: await rect(120, 18, SUN).png().toBuffer(), left: PAD, top: 220 });
-  layers.push(...mark({ input: wordmarkSvg(460, { ink: PAPER, accent: SUN }), left: PAD, top: H - 170 }));
-  return rect(W, H, BRAND).composite(layers);
+  if (sub && step >= 1) layers.push({ input: sub.input, left: PAD, top: top + title.height + 48 });
+  // Pastilla (el “sol” de la marca) arriba del título.
+  layers.push({ input: await rect(120, 18, T.bar).png().toBuffer(), left: PAD, top: L.vertical ? top - 78 : L.bar });
+  layers.push(...mark({ input: wordmarkSvg(460, markColors(T.cover)), left: PAD, top: L.h - 170 }));
+  return rect(W, L.h, T.cover).composite(layers);
 }
 
-async function item(slide, n, total) {
+async function creditBand(credit, bottom) {
+  const c = await text(credit, { size: 22, weight: 500, color: PAPER, width: W - 48, maxH: 60 });
+  const band = await rect(W, c.height + 20, 'rgba(18,18,18,0.55)').png().toBuffer();
+  return [
+    { input: band, left: 0, top: bottom - c.height - 20 },
+    { input: c.input, left: 24, top: bottom - c.height - 10 },
+  ];
+}
+
+const bodyText = (lines, color, maxH) => text(lines.join('\n'), { size: L.body, weight: 600, color, maxH, lineGap: 10, width: L.width });
+
+/** Placa de un plan. step = cuántas líneas se ven (en el video animado: primero el título, después cada línea). */
+async function item(slide, n, total, step = Infinity) {
   const layers = [];
-  let y = PAD;
-  const photoH = slide.photo ? 720 : 0;
-  if (slide.photo) {
-    const file = `public${slide.photo}`;
-    if (!existsSync(file)) throw new Error(`No existe la foto ${file}`);
-    layers.push({ input: await sharp(file).resize(W, photoH, { fit: 'cover' }).png().toBuffer(), left: 0, top: 0 });
-    if (slide.credit) {
-      const c = await text(slide.credit, { size: 22, weight: 500, color: PAPER, width: W - 48, maxH: 60 });
-      const band = await rect(W, c.height + 20, 'rgba(18,18,18,0.55)').png().toBuffer();
-      layers.push({ input: band, left: 0, top: photoH - c.height - 20 }, { input: c.input, left: 24, top: photoH - c.height - 10 });
-    }
-    y = photoH + 56;
-  } else y = 300;
-  const badge = await text(`${n}/${total}`, { size: 34, color: BRAND, maxH: 60 });
+  const photoFile = slide.photo ? `public${slide.photo}` : null;
+  if (photoFile && !existsSync(photoFile)) throw new Error(`No existe la foto ${photoFile}`);
+  const lines = (slide.lines ?? []).slice(0, step);
+  if (photoFile && T.fullPhoto) {
+    // Foto a sangre con degradado; el bloque de texto se ancla abajo y no se mueve entre pasos.
+    layers.push({ input: await sharp(photoFile).resize(W, L.h, { fit: 'cover' }).png().toBuffer(), left: 0, top: 0 });
+    const g = Buffer.from(
+      `<svg xmlns="http://www.w3.org/2000/svg" width="${W}" height="${L.h}"><defs><linearGradient id="g" x1="0" y1="0" x2="0" y2="1"><stop offset="0.3" stop-color="#000" stop-opacity="0"/><stop offset="0.62" stop-color="#000" stop-opacity="0.72"/><stop offset="1" stop-color="#000" stop-opacity="0.94"/></linearGradient></defs><rect width="100%" height="100%" fill="url(#g)"/></svg>`,
+    );
+    layers.push({ input: g, left: 0, top: 0 });
+    const badge = await text(`${n}/${total}`, { size: 34, color: T.accent, maxH: 60 });
+    const title = await text(slide.title, { size: L.titleSize - 8, color: PAPER, maxH: 330, width: L.width });
+    const full = slide.lines?.length ? await bodyText(slide.lines, PAPER, 320) : null;
+    let y = L.bottom - (full ? full.height + 28 : 0) - title.height - badge.height - 20;
+    layers.push({ input: badge.input, left: PAD, top: y });
+    y += badge.height + 20;
+    layers.push({ input: title.input, left: PAD, top: y });
+    y += title.height + 28;
+    if (lines.length) layers.push({ input: (await bodyText(lines, PAPER, 320)).input, left: PAD, top: y });
+    if (slide.credit) layers.push(...(await creditBand(slide.credit, L.creditTop + 40)));
+    layers.push(...mark({ input: wordmarkSvg(300, { ink: PAPER, accent: BRAND }), left: W - PAD - 300, top: L.h - 110 }));
+    return rect(W, L.h, INK).composite(layers);
+  }
+  let y;
+  if (photoFile) {
+    layers.push({ input: await sharp(photoFile).resize(W, L.photoH, { fit: 'cover' }).png().toBuffer(), left: 0, top: 0 });
+    if (slide.credit) layers.push(...(await creditBand(slide.credit, L.photoH)));
+    y = L.photoH + 56;
+  }
+  const badge = await text(`${n}/${total}`, { size: L.vertical ? 40 : 34, color: T.accent, maxH: 60 });
+  const title = await text(slide.title, { size: photoFile ? (L.vertical ? 84 : 76) : L.titleSize, color: T.ink, maxH: photoFile ? 260 : 420, width: L.width });
+  if (!photoFile) {
+    const full = slide.lines?.length ? await bodyText(slide.lines, T.ink, 400) : null;
+    y = L.vertical ? centerTop(badge.height + 20 + title.height + (full ? full.height + 28 : 0)) : L.itemTop;
+  }
   layers.push({ input: badge.input, left: PAD, top: y });
   y += badge.height + 20;
-  const title = await text(slide.title, { size: slide.photo ? 76 : 96, color: INK, maxH: slide.photo ? 230 : 420 });
   layers.push({ input: title.input, left: PAD, top: y });
   y += title.height + 28;
-  const room = H - 150 - y;
-  if (slide.lines?.length && room > 60) {
-    const body = await text(slide.lines.join('\n'), { size: 46, weight: 600, color: INK, maxH: room, lineGap: 10 });
-    layers.push({ input: body.input, left: PAD, top: y });
-  }
-  layers.push(...mark({ input: wordmarkSvg(300, { ink: INK, accent: BRAND }), left: W - PAD - 300, top: H - 110 }));
-  return rect(W, H, PAPER).composite(layers);
+  const room = L.bottom - y;
+  if (lines.length && room > 60) layers.push({ input: (await bodyText(lines, T.ink, room)).input, left: PAD, top: y });
+  layers.push(...mark({ input: wordmarkSvg(300, markColors(T.item)), left: W - PAD - 300, top: L.h - 110 }));
+  return rect(W, L.h, T.item).composite(layers);
 }
 
-async function closing(slide) {
+async function closing(slide, step = Infinity) {
   const layers = [];
-  const t = await text(slide.title ?? 'Todo esto y mucho más, en chehagamos.com', { size: 96, color: PAPER, maxH: 600 });
-  layers.push({ input: t.input, left: PAD, top: 360 });
-  const s = await text(slide.subtitle ?? 'Guardalo para el finde y mandáselo a quien siempre dice “hagamos algo”.', {
-    size: 44,
-    weight: 600,
-    color: SUN,
-    maxH: 260,
-  });
-  layers.push({ input: s.input, left: PAD, top: 360 + t.height + 48 });
-  layers.push(...mark({ input: wordmarkSvg(520, { ink: PAPER, accent: BRAND }), left: PAD, top: H - 190 }));
-  return rect(W, H, INK).composite(layers);
+  const t = await text(slide.title ?? 'Todo esto y mucho más, en chehagamos.com', { size: L.vertical ? 108 : 96, color: T.closeInk, maxH: 600, width: L.width });
+  const s = await text(slide.subtitle ?? 'Guardalo y mandáselo a quien siempre dice “hagamos algo”.', { size: L.vertical ? 52 : 44, weight: 600, color: T.closeSub, maxH: 260, width: L.width });
+  const top = L.vertical ? centerTop(t.height + 48 + s.height) : 360;
+  layers.push({ input: t.input, left: PAD, top });
+  if (step >= 1) layers.push({ input: s.input, left: PAD, top: top + t.height + 48 });
+  layers.push(...mark({ input: wordmarkSvg(520, markColors(T.close)), left: PAD, top: L.h - 190 }));
+  return rect(W, L.h, T.close).composite(layers);
 }
 
-/** Placas de una publicación → lista de rutas públicas (/redes/p/<fecha>/NN.jpg). */
-export async function renderSlides(date, slides, outRoot = 'public/redes/p', { sub = '', withMark = true } = {}) {
+/** Cuántos cuadros lleva cada placa en el video animado. */
+export const stepsOf = (slide) => (slide.kind === 'item' ? Math.max(1, (slide.lines?.length ?? 0) + 1) : slide.subtitle || slide.kind === 'closing' ? 2 : 1);
+
+/**
+ * Placas de una publicación → lista de rutas públicas (/redes/p/<fecha>/NN.jpg).
+ * Con animated: cuadros verticales 9:16, uno por paso (NN-K.jpg).
+ */
+export async function renderSlides(date, slides, outRoot = 'public/redes/p', { sub = '', withMark = true, estilo = 'naranja', animated = false } = {}) {
   const dir = `${outRoot}/${date}${sub ? `/${sub}` : ''}`;
   MARK = withMark;
+  T = THEMES[estilo] ?? THEMES.naranja;
+  L = layout(animated ? 1920 : H);
   rmSync(dir, { recursive: true, force: true });
   mkdirSync(dir, { recursive: true });
   const items = slides.filter((s) => s.kind === 'item').length;
   let k = 0;
   const out = [];
-  for (const [i, slide] of slides.entries()) {
-    const img = slide.kind === 'cover' ? await cover(slide) : slide.kind === 'closing' ? await closing(slide) : await item(slide, ++k, items);
-    const name = `${String(i + 1).padStart(2, '0')}.jpg`;
-    await sharp(await img.png().toBuffer()).jpeg({ quality: 86, mozjpeg: true }).toFile(`${dir}/${name}`);
-    out.push(`/redes/p/${date}/${sub ? `${sub}/` : ''}${name}`);
+  try {
+    for (const [i, slide] of slides.entries()) {
+      const n = slide.kind === 'item' ? ++k : 0;
+      const draw = (step) => (slide.kind === 'cover' ? cover(slide, step) : slide.kind === 'closing' ? closing(slide, step) : item(slide, n, items, step));
+      const nn = String(i + 1).padStart(2, '0');
+      const frames = animated ? [...Array(stepsOf(slide)).keys()].map((s) => [s, `${nn}-${s}.jpg`]) : [[Infinity, `${nn}.jpg`]];
+      for (const [step, name] of frames) {
+        const img = await draw(step);
+        await sharp(await img.png().toBuffer()).jpeg({ quality: 88, mozjpeg: true }).toFile(`${dir}/${name}`);
+        out.push(`/redes/p/${date}/${sub ? `${sub}/` : ''}${name}`);
+      }
+    }
+  } finally {
+    MARK = true;
+    T = THEMES.naranja;
+    L = layout(H);
   }
-  MARK = true;
   return out;
 }
 
@@ -181,11 +252,15 @@ if (process.argv[1]?.endsWith('render.mjs')) {
   const stem = process.argv[2];
   if (!/^\d{4}-\d{2}-\d{2}(-[2-9])?$/.test(stem ?? '')) throw new Error('Uso: node scripts/social/render.mjs AAAA-MM-DD[-2]');
   const post = JSON.parse(readFileSync(`content/social/cola/${stem}.json`, 'utf8'));
-  const files = await renderSlides(stem, post.slides);
+  const estilo = post.estilo ?? 'naranja';
+  const files = await renderSlides(stem, post.slides, 'public/redes/p', { estilo });
   // Historias de Instagram solo para las que van a Instagram en carrusel (si es reel, la historia es el mismo video).
   if (post.instagram && post.instagram.format !== 'reel') files.push(...(await renderStories(stem, post.slides)));
-  // Cuadros del video (reel, historia y TikTok): las mismas placas sin logo; video.mjs las ubica en la zona segura.
-  if (post.instagram?.format === 'reel' || post.tiktok?.format === 'video') files.push(...(await renderSlides(stem, post.slides, 'public/redes/p', { sub: 'video', withMark: false })));
+  // Cuadros del video animado (reel, historia y TikTok en video): verticales 9:16, sin logo, uno por paso.
+  if (post.instagram?.format === 'reel' || post.tiktok?.format === 'video') {
+    rmSync(`public/redes/p/${stem}/video`, { recursive: true, force: true });
+    files.push(...(await renderSlides(stem, post.slides, 'public/redes/p', { sub: 'animado', withMark: false, estilo, animated: true })));
+  }
   pruneOld(stem.slice(0, 10));
   const { writeCaptionsPage } = await import('./captions.mjs');
   writeCaptionsPage();
