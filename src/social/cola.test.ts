@@ -65,9 +65,13 @@ describe('cola de redes', () => {
     expect(validateReply({ platform: 'tiktok', commentId: '1', text: '¡Gracias!' }).length).toBe(1);
   });
 
-  it('publica una sola vez, a partir de la hora pedida y con margen de 6 horas', () => {
+  it('publica una sola vez, desde 10 minutos antes de la hora pedida y con margen de 6 horas', () => {
     const post = { date: '2026-12-03', publishAt: '19:30' };
     expect(isDue(post, undefined, { date: '2026-12-03', time: '19:00' })).toBe(false);
+    expect(isDue(post, undefined, { date: '2026-12-03', time: '19:19' })).toBe(false);
+    expect(isDue(post, undefined, { date: '2026-12-03', time: '19:20' })).toBe(true);
+    expect(isDue(post, undefined, { date: '2026-12-04', time: '01:31' })).toBe(false);
+    expect(isDue(post, undefined, { date: '2026-12-03', time: '01:31' })).toBe(false);
     expect(isDue(post, undefined, { date: '2026-12-03', time: '19:35' })).toBe(true);
     expect(isDue(post, { id: 'x' }, { date: '2026-12-03', time: '19:35' })).toBe(false);
     expect(isDue(post, undefined, { date: '2026-12-04', time: '19:35' })).toBe(false);

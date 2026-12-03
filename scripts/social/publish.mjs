@@ -41,13 +41,18 @@ export function nowBA(d = new Date()) {
   return { date: ba.slice(0, 10), time: ba.slice(11, 16) };
 }
 
-/** ¿Toca publicar? Si ya pasó la hora pedida (con 6 h de margen por si un turno falló) y todavía no salió. */
+/** Minutos antes de la hora pedida en que ya se puede publicar. GitHub larga los turnos programados tarde (el 03/12/2026
+ * el de las 19:30 arrancó 19:41): los turnos empiezan antes, en minutos impares (menos cargados), y el primero que
+ * cae dentro de este margen publica. Así sale entre las 19:20 y las 19:30, no a las 19:45. */
+export const EARLY_MIN = 10;
+
+/** ¿Toca publicar? Desde EARLY_MIN minutos antes de la hora pedida (con 6 h de margen por si un turno falló) y si todavía no salió. */
 export function isDue(post, published, now) {
-  if (post.date !== now.date) return false;
-  if (now.time < post.publishAt) return false;
+  if (post.date !== now.date || published) return false;
   const [h, m] = post.publishAt.split(':').map(Number);
   const [nh, nm] = now.time.split(':').map(Number);
-  return nh * 60 + nm - (h * 60 + m) <= 360 && !published;
+  const diff = nh * 60 + nm - (h * 60 + m);
+  return diff >= -EARLY_MIN && diff <= 360;
 }
 
 async function api(url, { method = 'GET', token, form, json } = {}) {
