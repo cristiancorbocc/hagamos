@@ -152,6 +152,15 @@ describe('tablero de resultados', () => {
     expect(validatePost(base).join(' ')).toMatch(/experimento/);
     expect(validatePost({ ...base, experimento: { hipotesis: 'h', cambio: 'c' } }).join(' ')).not.toMatch(/experimento/);
   });
+  it('las publicaciones de historia son cada tanto: como mucho una cada 14 días', () => {
+    const dates = readdirSync('content/social/cola')
+      .filter((f) => f.endsWith('.json'))
+      .map((f) => JSON.parse(readFileSync(`content/social/cola/${f}`, 'utf8')))
+      .filter((p) => p.pillar === 'Lugar con historia')
+      .map((p) => Date.parse(`${p.date}T00:00:00Z`))
+      .sort((a, b) => a - b);
+    for (let i = 1; i < dates.length; i++) expect((dates[i]! - dates[i - 1]!) / 864e5, 'dos historias muy seguidas').toBeGreaterThanOrEqual(14);
+  });
   it('una historia lleva fuentes web y se cuenta sin marketing', () => {
     const base = { date: '2026-12-04', publishAt: '19:30', pillar: 'Lugar con historia', link: 'https://www.chehagamos.com/lugares/teatro-colon', experimento: { hipotesis: 'h', cambio: 'c' }, slides: [{ kind: 'cover', title: '¿Por qué se llama Colón?' }, { kind: 'closing' }], tiktok: { title: 't', caption: 'c' } };
     expect(validatePost({ ...base, sources: ['content/places'] }).join(' ')).toMatch(/fuente web/);
