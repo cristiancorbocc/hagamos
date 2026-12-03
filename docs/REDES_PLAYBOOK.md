@@ -19,6 +19,12 @@ Ejemplos que el dueño aprobó o rechazó (02/12/2026). Sumá los nuevos cuando 
 | "Un buen trago, sin gritar" | "necesito agua YA", "modo lagarto", "te respetamos" | Humor de 30 y pico, no de 16 |
 | "Quedarse en casa (también vale)" | "$20.000 lun a vie · $24.000 finde" | Sin precios en redes |
 
+**La historia vale más que el adjetivo** (dueño, 02/12/2026). Cuando proponemos un lugar, contamos de dónde viene: por qué se llama así, quién lo hizo, qué pasó ahí. El valor cultural lo muestran los hechos, no los elogios: "Se llama Colón por Cristóbal Colón" en vez de "un teatro imperdible". Reglas:
+- **Cada dato, con fuente** que cualquiera pueda abrir (sitio oficial, Wikipedia, organismos públicos), en `sources` de la cola. Si no hay fuente, no va.
+- **Sin marketing:** nada de imperdible, increíble, mágico, único en el mundo ni joya. El control (`validate.mjs`) los frena en el pilar "Lugar con historia".
+- **Desde la realidad:** si una historia es leyenda o está discutida, se dice ("dicen que…", "la versión más contada es…"). Lo oscuro también se cuenta, con respeto.
+- **Un dato por placa** y el más sorprendente primero: el gancho es una pregunta que la historia contesta ("¿Por qué el Teatro Colón se llama así?").
+
 Antes de publicar, la placa 1 tiene que pasar tres preguntas: ¿la frenaría alguien de 35 que está scrolleando? ¿se entiende sin sonido? ¿da ganas de comentar o mandársela a alguien?
 
 ## 3. Pilares (rotan durante la semana)
@@ -81,7 +87,7 @@ Formatos de cada publicación, con las mismas placas:
 - **Series que se repiten** (la gente las reconoce y las espera; se mide cuál rinde):
   - **"¿Qué plan te pinta?"**: un día y una hora concretos ("Miércoles, 22 h") y 4 planes como situaciones, con un cierre que valide quedarse en casa.
   - **El termómetro**: qué hacer según el calor, la lluvia o el feriado.
-  - **"Lo que nadie te cuenta de…"**: un lugar con un dato curioso y verificado.
+  - **"La historia detrás de…"** (pilar "Lugar con historia"): un lugar contado por su historia, en 4 o 5 placas con un dato verificado cada una (el nombre, quién lo hizo, un episodio, un detalle que pocos saben) y el cierre hacia su página del sitio. Música `tango-de-manzana`. Al menos una por semana. Banco de datos con fuentes: `content/social/historias.md`.
   - **"Si te gusta X, andá a Y"**: recomendaciones por gusto, para guardar.
 - **Gancho**: en la placa 1 y en la primera línea del texto, con la frase que la gente busca o una situación reconocible.
 - **Cierre del texto**: siempre una pregunta concreta y fácil de contestar ("¿Cuál elegís?", "¿Qué le sumarías?"), más un pedido de guardar o mandar.

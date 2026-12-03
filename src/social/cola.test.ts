@@ -36,6 +36,11 @@ describe('cola de redes', () => {
     expect(linkExists(post.link), post.link).toBe(true);
     for (const s of post.slides) if (s.photo) expect(existsSync(`public${s.photo}`), s.photo).toBe(true);
     for (const src of post.sources as string[]) {
+      // Fuentes web (historias): https, nunca otro protocolo.
+      if (/^https?:/.test(src)) {
+        expect(src, src).toMatch(/^https:\/\//);
+        continue;
+      }
       const [file, id] = src.split('#');
       expect(existsSync(file!), src).toBe(true);
       if (file === 'content/events.json' || file === 'content/curated-events.json') expect(eventIds.has(id!), src).toBe(true);
@@ -146,6 +151,13 @@ describe('tablero de resultados', () => {
     const base = { date: '2026-12-03', publishAt: '12:30', pillar: 'x', link: 'https://www.chehagamos.com/agenda', sources: ['a'], slides: [{ kind: 'cover', title: 'a' }, { kind: 'closing' }] };
     expect(validatePost(base).join(' ')).toMatch(/experimento/);
     expect(validatePost({ ...base, experimento: { hipotesis: 'h', cambio: 'c' } }).join(' ')).not.toMatch(/experimento/);
+  });
+  it('una historia lleva fuentes web y se cuenta sin marketing', () => {
+    const base = { date: '2026-12-04', publishAt: '19:30', pillar: 'Lugar con historia', link: 'https://www.chehagamos.com/lugares/teatro-colon', experimento: { hipotesis: 'h', cambio: 'c' }, slides: [{ kind: 'cover', title: '¿Por qué se llama Colón?' }, { kind: 'closing' }], tiktok: { title: 't', caption: 'c' } };
+    expect(validatePost({ ...base, sources: ['content/places'] }).join(' ')).toMatch(/fuente web/);
+    expect(validatePost({ ...base, sources: ['https://es.wikipedia.org/wiki/Teatro_Col%C3%B3n'] })).toEqual([]);
+    const folleto = { ...base, sources: ['https://x.org'], slides: [{ kind: 'cover', title: 'Un teatro imperdible' }, { kind: 'closing' }] };
+    expect(validatePost(folleto).join(' ')).toMatch(/sin marketing/);
   });
 });
 

@@ -4,6 +4,9 @@
 const APP = /\bapps?\b/i; // somos un sitio web, nunca “app”
 const SLOTS = ['12:30', '19:30'];
 const HASHTAG = /#[\p{L}\p{N}_]+/gu;
+export const HISTORY_PILLAR = 'Lugar con historia';
+/** Adjetivos de folleto: en una historia, el valor lo cuentan los hechos. */
+const MARKETING = /imperdible|incre[ií]ble|m[aá]gic[oa]|espectacular|inolvidable|no te lo pod[eé]s perder|[uú]nic[oa] en el mundo|joya|experiencia [uú]nica|sumergite|vibrante/i;
 
 /** Archivos de la cola: <fecha>.json (la publicación principal) y <fecha>-2.json (la segunda del día, por ejemplo solo TikTok). */
 export const QUEUE_FILE = /^(\d{4}-\d{2}-\d{2})(-[2-9])?\.json$/;
@@ -24,6 +27,12 @@ export function validatePost(p) {
   if (!/^https:\/\/www\.chehagamos\.com\//.test(p.link ?? '')) e.push('link debe ir a https://www.chehagamos.com/…');
   if (!Array.isArray(p.sources) || p.sources.length === 0) e.push('faltan sources (de dónde sale cada dato)');
   const slides = p.slides ?? [];
+  // Historia (pedido del dueño, 02/12/2026): contada desde la realidad, sin marketing, y con fuentes que cualquiera pueda abrir.
+  if (p.pillar === HISTORY_PILLAR) {
+    if (!(p.sources ?? []).some((s) => /^https:\/\//.test(s))) e.push('historia: falta al menos una fuente web (https://…) para los datos');
+    const texts = [...slides.flatMap((s) => [s.title, s.subtitle, ...(s.lines ?? [])]), p.instagram?.caption, p.tiktok?.caption];
+    for (const t of texts) if (t && MARKETING.test(t)) e.push(`historia: sin marketing (“${t.match(MARKETING)[0]}”)`);
+  }
   if (slides.length < 2 || slides.length > 10) e.push('entre 2 y 10 placas');
   for (const [i, s] of slides.entries()) {
     if (!['cover', 'item', 'closing'].includes(s.kind)) e.push(`placa ${i + 1}: kind inválido`);

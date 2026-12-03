@@ -1,0 +1,91 @@
+{
+  "date": "2026-12-04",
+  "publishAt": "19:30",
+  "pillar": "Lugar con historia",
+  "link": "https://www.chehagamos.com/lugares/teatro-colon",
+  "sources": [
+    "https://teatrocolon.org.ar/el-teatro/",
+    "https://es.wikipedia.org/wiki/Teatro_Col%C3%B3n",
+    "content/social/historias.md#teatro-colón"
+  ],
+  "slides": [
+    {
+      "kind": "cover",
+      "title": "El Teatro Colón llegó 16 años tarde",
+      "subtitle": "La historia detrás del teatro, en 5 datos."
+    },
+    {
+      "kind": "item",
+      "title": "Iba a abrir en 1892",
+      "lines": [
+        "Para los 400 años de la",
+        "llegada de Colón a América.",
+        "Abrió el 25 de mayo de 1908."
+      ]
+    },
+    {
+      "kind": "item",
+      "title": "Tres arquitectos, dos muertes",
+      "lines": [
+        "Tamburini murió en 1891.",
+        "Su socio, Meano, en 1904.",
+        "Lo terminó el belga Jules Dormal."
+      ]
+    },
+    {
+      "kind": "item",
+      "title": "Se estrenó sin terminar",
+      "lines": [
+        "Primera función: Aida, de Verdi.",
+        "El Salón Dorado seguía en obra."
+      ]
+    },
+    {
+      "kind": "item",
+      "title": "La mejor acústica para ópera",
+      "lines": [
+        "Así lo votaron directores",
+        "de todo el mundo en una",
+        "encuesta de Leo Beranek."
+      ],
+      "photo": "/lugares/teatro-colon.webp",
+      "credit": "Foto: EEJCC / Wikimedia Commons (CC0)"
+    },
+    {
+      "kind": "item",
+      "title": "La cúpula que ves es de Soldi",
+      "lines": [
+        "La original se deterioró.",
+        "Raúl Soldi pintó la nueva,",
+        "inaugurada en 1966."
+      ]
+    },
+    {
+      "kind": "closing"
+    }
+  ],
+  "instagram": {
+    "caption": "Historia del Teatro Colón: iba a abrir en 1892, para los 400 años de la llegada de Colón a América. Abrió el 25 de mayo de 1908.\n\n🏛️ Antes hubo otro Colón, frente a Plaza de Mayo, de 1857 a 1888.\n📐 Tamburini murió en 1891, su socio Meano en 1904, y lo terminó el belga Jules Dormal.\n🎭 Se estrenó con Aida, de Verdi, con el Salón Dorado todavía en obra.\n🎻 En una encuesta de Leo Beranek, directores de todo el mundo eligieron su sala como la mejor para ópera.\n🎨 La cúpula que se ve hoy la pintó Raúl Soldi, en 1966.\n\nFuentes: teatrocolon.org.ar y Wikipedia. Cómo verlo por dentro, en chehagamos.com (link en la bio).\n\n¿Fuiste alguna vez? ¿A ver qué? 👇 Guardalo para cuando vayas.\n\n#teatrocolon #historiadebuenosaires #buenosaires #quehacerenbuenosaires",
+    "alt": [
+      "Placa con el título El Teatro Colón llegó 16 años tarde: la historia detrás del teatro, en 5 datos.",
+      "Placa: iba a abrir en 1892, para los 400 años de la llegada de Colón a América; abrió el 25 de mayo de 1908.",
+      "Placa: tres arquitectos, dos muertes. Tamburini murió en 1891, Meano en 1904 y lo terminó Jules Dormal.",
+      "Placa: se estrenó sin terminar, con Aida de Verdi y el Salón Dorado en obra.",
+      "Fachada del Teatro Colón y placa: la mejor acústica para ópera según una encuesta de Leo Beranek entre directores.",
+      "Placa: la cúpula que se ve hoy la pintó Raúl Soldi y se inauguró en 1966.",
+      "Placa de cierre: todo esto y mucho más en chehagamos.com."
+    ],
+    "format": "reel"
+  },
+  "tiktok": {
+    "title": "El Teatro Colón llegó 16 años tarde: su historia en 5 datos",
+    "caption": "El Teatro Colón iba a abrir en 1892 y abrió en 1908. Su historia en 5 datos, con fuentes (teatrocolon.org.ar y Wikipedia). ¿Fuiste alguna vez? 👇 Más en chehagamos.com #teatrocolon #historiadebuenosaires #buenosaires #quehacerenbuenosaires",
+    "format": "photo"
+  },
+  "music": "tango-de-manzana",
+  "estilo": "papel",
+  "experimento": {
+    "hipotesis": "Una historia real y verificada de un lugar que todos conocen se guarda y se comparte más que una lista de planes.",
+    "cambio": "Serie nueva \"La historia detrás de…\" (pedido del dueño): un dato por placa, sin adjetivos, estilo papel y música tango-de-manzana"
+  }
+}

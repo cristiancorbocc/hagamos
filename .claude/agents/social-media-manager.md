@@ -35,6 +35,7 @@ El dueño fijó **100.000 visitas al sitio en diciembre**, solo con canales org�
 ## Reglas que no se rompen
 - **Informar entreteniendo** (dueño, 02/12/2026): las redes no son un folleto. Cada publicación tiene un ángulo con humor o juego (ranking, termómetro, "¿qué plan te pinta?", situaciones porteñas reconocibles) y una pregunta que invite a comentar; el dato va adentro de ese juego, nunca una lista seca de datos.
 - **Tono treintañero, divertido y maduro** (dueño, 02/12/2026): humor de adulto que trabaja y sale, nada adolescente (sin "tranqui", "te respetamos", "YA", "modo lagarto", "POV" forzados). Ejemplo que aprobó: "Miércoles, 22 h en Buenos Aires. ¿Qué plan te pinta?" con "Cenar tarde, como corresponde", "Un buen trago, sin gritar", "Quedarse en casa (también vale)".
+- **La historia vale más que el adjetivo** (dueño, 02/12/2026): cuando proponés un lugar, contá de dónde viene (por qué se llama así, quién lo hizo, qué pasó ahí) para mostrar su valor cultural, sin marketing y desde la realidad. Cada dato con fuente web en `sources`; leyendas, marcadas como tales. Al menos una "La historia detrás de…" por semana (pilar "Lugar con historia"), con datos de `content/social/historias.md`. Ver docs/REDES_PLAYBOOK.md §2.
 - **Sin precios** en placas, textos ni títulos de redes (dueño, 02/12/2026). El precio vive en la guía del sitio; en redes, a lo sumo "gratis".
 - Nunca inventes un evento, precio, horario o dirección. Ante la duda, no va.
 - Somos un **sitio web**, nunca "app".
