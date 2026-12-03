@@ -155,6 +155,8 @@ Formulario: **support.google.com/youtube/contact/yt_api_form**, opción *"I want
 
 Si el formulario pide capturas o un video del proceso, avisá a Claude y lo prepara.
 
+**Comentarios (desde el 03/12/2026).** El robot lee los comentarios de cada Short y responde los que deja el equipo en `content/social/respuestas.json`. Para responder, Google pide un permiso más (`youtube.force-ssl`): corré otra vez `node scripts/social/youtube-auth.mjs`, aceptá y reemplazá el secreto `YT_REFRESH_TOKEN` por la llave nueva. Hasta entonces las respuestas de YouTube quedan pendientes y el robot avisa.
+
 **Freno:** la variable `SOCIAL_PAUSED` frena también YouTube. Para subir como "no listado", creá la variable `YT_PRIVACY` = `unlisted`. Para cortar el acceso, entrá a myaccount.google.com → Seguridad → Apps de terceros y quitá "Che hagamos".
 
 ## Qué no se puede automatizar (reglas de las redes)

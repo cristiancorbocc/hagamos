@@ -107,7 +107,7 @@ Formatos de cada publicación, con las mismas placas:
 6. Crédito de foto cuando sale de Wikimedia Commons: "Foto: <autor> / Wikimedia Commons".
 
 ## 7. Interacciones
-- Comentarios de Instagram: el agente responde solo (vía content/social/respuestas.json → GitHub Actions), en el día, con el dato concreto y el link a la página si sirve. Primero los que preguntan algo.
+- Comentarios de Instagram, Facebook y YouTube: el agente responde solo (vía content/social/respuestas.json → GitHub Actions), en el día, con el dato concreto y el link a la página si sirve. Primero los que preguntan algo.
 - Responder también a los elogios (corto, cálido, sin repetir la misma frase): genera conversación.
 - Si no sabemos algo: "No lo tenemos confirmado; chequealo en la fuente oficial". Nunca inventar.
 - **No se responden y van a content/social/para-el-dueno.md**: quejas serias, errores nuestros que haya que corregir en el sitio, prensa, propuestas comerciales o de canje, temas legales, pedidos de datos, cualquier cosa sensible.

@@ -6,7 +6,8 @@ import { execFileSync, spawn } from 'node:child_process';
 import { createServer } from 'node:http';
 import { createInterface } from 'node:readline/promises';
 
-const SCOPES = 'https://www.googleapis.com/auth/youtube.upload https://www.googleapis.com/auth/youtube.readonly';
+// force-ssl: leer y responder comentarios del canal (03/12/2026).
+const SCOPES = 'https://www.googleapis.com/auth/youtube.upload https://www.googleapis.com/auth/youtube.readonly https://www.googleapis.com/auth/youtube.force-ssl';
 const rl = createInterface({ input: process.stdin, output: process.stdout });
 const id = (process.env.YT_CLIENT_ID || (await rl.question('Pegá el ID de cliente de Google y Enter: '))).trim();
 const secret = (process.env.YT_CLIENT_SECRET || (await rl.question('Pegá el Secreto del cliente y Enter: '))).trim();

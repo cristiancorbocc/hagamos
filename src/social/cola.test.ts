@@ -59,6 +59,10 @@ describe('cola de redes', () => {
     expect(problems.join(' ')).toMatch(/sources/);
     expect(validateReply({ platform: 'instagram', commentId: '1', text: 'Mirá https://otro.com @alguien' }).length).toBe(2);
     expect(validateReply({ platform: 'instagram', commentId: '1', text: '¡Gracias! Está todo en https://www.chehagamos.com/agenda' })).toEqual([]);
+    // Desde el 03/12/2026 también se responde en Facebook y YouTube; TikTok no tiene API para responder.
+    expect(validateReply({ platform: 'youtube', commentId: 'Ug1', text: '¡Gracias por mirar!' })).toEqual([]);
+    expect(validateReply({ platform: 'facebook', commentId: '1_2', text: '¡Gracias!' })).toEqual([]);
+    expect(validateReply({ platform: 'tiktok', commentId: '1', text: '¡Gracias!' }).length).toBe(1);
   });
 
   it('publica una sola vez, a partir de la hora pedida y con margen de 6 horas', () => {

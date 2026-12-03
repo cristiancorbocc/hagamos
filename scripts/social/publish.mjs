@@ -339,19 +339,39 @@ async function fbSync(token) {
       warning = metaReason(e);
       ({ data: posts = [] } = await api(base, { token }));
     }
-    return {
-      fetchedAt: new Date().toISOString(),
-      ...(warning ? { warning: `sin reacciones ni comentarios: ${warning}` } : {}),
-      account: { followers: page.followers_count ?? null, likes: page.fan_count ?? null },
-      posts: posts.map((p) => ({
+    // Los comentarios de cada post (texto y si ya respondimos): para que el equipo conteste. Sin nombres de personas.
+    const commentsOf = async (id) => {
+      try {
+        const { data = [] } = await api(`${FB}/${id}/comments?fields=id,message,created_time,comments.limit(20){from}&limit=50`, { token });
+        return data.map((c) => ({
+          id: c.id,
+          text: c.message,
+          at: c.created_time,
+          answered: (c.comments?.data ?? []).some((r) => r.from?.id === env.FB_PAGE_ID),
+        }));
+      } catch {
+        return undefined;
+      }
+    };
+    const out = [];
+    for (const p of posts) {
+      const n = p.comments?.summary?.total_count ?? 0;
+      out.push({
         id: p.id,
         createdAt: p.created_time,
         url: p.permalink_url,
         text: p.message?.slice(0, 160),
         reactions: p.reactions?.summary?.total_count ?? 0,
-        comments: p.comments?.summary?.total_count ?? 0,
+        comments: n,
         shares: p.shares?.count ?? 0,
-      })),
+        ...(n > 0 ? { commentList: await commentsOf(p.id) } : {}),
+      });
+    }
+    return {
+      fetchedAt: new Date().toISOString(),
+      ...(warning ? { warning: `sin reacciones ni comentarios: ${warning}` } : {}),
+      account: { followers: page.followers_count ?? null, likes: page.fan_count ?? null },
+      posts: out,
     };
   } catch (e) {
     return { fetchedAt: new Date().toISOString(), error: metaReason(e) };
@@ -440,11 +460,28 @@ async function ytSync(token) {
     const { items: list = [] } = await api(`${YT}/youtube/v3/playlistItems?part=contentDetails&maxResults=20&playlistId=${uploads}`, { token });
     const ids = list.map((x) => x.contentDetails.videoId).join(',');
     const { items: videos = [] } = ids ? await api(`${YT}/youtube/v3/videos?part=snippet,statistics,status&id=${ids}`, { token }) : { items: [] };
-    return {
-      fetchedAt: new Date().toISOString(),
-      account: ch.statistics,
-      videos: videos.map((v) => ({ id: v.id, title: v.snippet?.title, publishedAt: v.snippet?.publishedAt, privacy: v.status?.privacyStatus, ...v.statistics })),
+    // Comentarios de cada Short (texto y si el canal ya respondió), para que el equipo conteste. Sin nombres de personas.
+    let warning;
+    const commentsOf = async (videoId) => {
+      try {
+        const { items = [] } = await api(`${YT}/youtube/v3/commentThreads?part=snippet,replies&maxResults=50&textFormat=plainText&videoId=${videoId}`, { token });
+        return items.map((t) => ({
+          id: t.snippet?.topLevelComment?.id ?? t.id,
+          text: t.snippet?.topLevelComment?.snippet?.textDisplay,
+          at: t.snippet?.topLevelComment?.snippet?.publishedAt,
+          answered: (t.replies?.comments ?? []).some((r) => r.snippet?.authorChannelId?.value === ch.id),
+        }));
+      } catch (e) {
+        warning = `sin comentarios: ${String(e.message).slice(0, 160)}`;
+        return undefined;
+      }
     };
+    const out = [];
+    for (const v of videos) {
+      const n = Number(v.statistics?.commentCount ?? 0);
+      out.push({ id: v.id, title: v.snippet?.title, publishedAt: v.snippet?.publishedAt, privacy: v.status?.privacyStatus, ...v.statistics, ...(n > 0 ? { commentList: await commentsOf(v.id) } : {}) });
+    }
+    return { fetchedAt: new Date().toISOString(), ...(warning ? { warning } : {}), account: ch.statistics, videos: out };
   } catch (e) {
     return { fetchedAt: new Date().toISOString(), error: String(e.message).slice(0, 160) };
   }
