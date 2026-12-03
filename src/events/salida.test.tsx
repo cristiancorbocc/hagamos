@@ -51,6 +51,10 @@ describe('Armá tu salida', () => {
     const hoy = buildSalidas({ when: 'hoy', who: 'couple', zone: 'Sur', free: false }, events, TODAY, places);
     expect(hoy.some((x) => x.first.kind === 'event' && x.first.event.id === 'taller-sur')).toBe(false);
     expect(hoy.some((x) => x.then?.kind === 'Feria y mercado')).toBe(false);
+    // Sin más bares en la zona, el segundo paso es una caminata cerca.
+    const solo = [place('bar-1', 'Sur', 'Bar notable'), place('paseo-1', 'Sur', 'Paseo', { free: true })];
+    const two = buildSalidas({ when: 'hoy', who: 'couple', zone: 'Sur', free: false }, [events[0]!, { ...events[0]!, id: 'otra', category: 'Cine' }], TODAY, solo);
+    expect(two.map((x) => x.then?.id)).toEqual(['bar-1', 'paseo-1']);
   });
 
   it('con chicos: sin fiestas ni bares, y lugares aptos', () => {

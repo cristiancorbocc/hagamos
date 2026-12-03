@@ -61,8 +61,11 @@ export function buildSalidas(input: SalidaInput, events: readonly AgendaEvent[],
   const pool = places.filter((p) => placeZone(p) && fitsWho(p, input.who));
   const used = new Set<string>();
   const afterIn = (zone: Zone, k: number): Place | null => {
-    const kinds = input.free ? WALK_KINDS : FOOD_KINDS;
-    const options = pool.filter((p) => placeZone(p) === zone && kinds.has(p.kind) && (!input.free || p.free) && (input.when === 'finde' || !weekendOnly(p)) && !used.has(p.id));
+    const fits = (kinds: ReadonlySet<Place['kind']>) =>
+      pool.filter((p) => placeZone(p) === zone && kinds.has(p.kind) && (!input.free || p.free) && (input.when === 'finde' || !weekendOnly(p)) && !used.has(p.id));
+    // Si en la zona no quedan lugares para comer, una caminata cerca antes que nada.
+    const first = fits(input.free ? WALK_KINDS : FOOD_KINDS);
+    const options = first.length ? first : fits(WALK_KINDS);
     const pick = options[k % Math.max(1, options.length)] ?? null;
     if (pick) used.add(pick.id);
     return pick;
