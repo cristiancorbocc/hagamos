@@ -1,5 +1,5 @@
 {
-  "fetchedAt": "2026-12-02T23:08:31.996Z",
+  "fetchedAt": "2026-12-03T00:29:53.286Z",
   "account": {
     "id": "17841440453287173",
     "followers_count": 1,
@@ -16,8 +16,8 @@
       "permalink": "https://www.instagram.com/reel/DgdpdOkNo_e/",
       "timestamp": "2026-12-02T22:40:04+0000",
       "insights": {
-        "reach": 0,
-        "views": 0,
+        "reach": 1,
+        "views": 1,
         "saved": 0,
         "shares": 0,
         "total_interactions": 0
@@ -33,7 +33,7 @@
       "timestamp": "2026-12-02T19:33:38+0000",
       "insights": {
         "reach": 2,
-        "views": 2,
+        "views": 3,
         "saved": 0,
         "shares": 0,
         "total_interactions": 0
