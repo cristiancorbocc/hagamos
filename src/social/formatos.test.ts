@@ -75,7 +75,8 @@ describe('cuatro turnos por día y YouTube Shorts', () => {
   it('los turnos coinciden con las corridas del robot (redes.yml, en UTC)', () => {
     expect(SLOTS).toEqual(['08:00', '12:30', '17:30', '21:30']);
     const yml = readFileSync('.github/workflows/redes.yml', 'utf8');
-    for (const cron of ["'0,15,30,45 11 * * *'", "'30,45 15 * * *'", "'30,45 20 * * *'", "'30,45 0 * * *'"]) expect(yml).toContain(cron);
+    // Cada turno arranca antes (minutos impares: GitHub los larga tarde) y una corrida cae dentro de los 10 minutos previos.
+    for (const cron of ["'37,47,53 10 * * *'", "'7,15,30,45 11 * * *'", "'7,17,23,30,45 15 * * *'", "'7,17,23,30,45 20 * * *'", "'7,17,23,30,45 0 * * *'"]) expect(yml).toContain(cron);
   });
 
   it('cada video trae título (con #Shorts, hasta 100) y descripción con link medible y crédito de la música', () => {
