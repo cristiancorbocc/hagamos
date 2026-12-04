@@ -10,7 +10,7 @@ import { matchTikTok } from './tablero.mjs';
 import { QUEUE_FILE } from './validate.mjs';
 
 const readJson = (f, fallback) => (existsSync(f) ? JSON.parse(readFileSync(f, 'utf8')) : fallback);
-export const DIMENSIONS = { formato: 'Formato', publishAt: 'Horario', pillar: 'Pilar', estilo: 'Estilo', music: 'Música' };
+export const DIMENSIONS = { formatoCreativo: 'Formato creativo (F01–F20)', formato: 'Formato', publishAt: 'Horario', pillar: 'Pilar', estilo: 'Estilo', music: 'Música' };
 
 /** CSV simple (con comillas opcionales) → objetos con las columnas en minúscula. */
 export function parseCsv(text) {

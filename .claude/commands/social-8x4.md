@@ -23,6 +23,14 @@ La tabla sale de `SLOT_STEM` en `scripts/social/validate.mjs`; el robot (`.githu
 turnos y publica lo que esté en la cola con el sello de calidad. Se arma primero el turno que sale antes.
 
 ## 2. Plan del día (una pieza por turno)
+- **Primero el radar y el director creativo** (dueño, 04/12/2026): `trend-pulse-scanner` (`node scripts/social/radar.mjs`
+  + WebSearch → `content/social/radar/<fecha>.md`) decide qué formato creativo F01–F20 va en cada turno, y
+  `chehagamos-creative-director` lo baja a cada pieza: `"formatoCreativo"`, `"formato"` (renderizador), `"barrio"` y,
+  en videos, `"voz"` (Elena o Tomás, alternadas) y `"sfx": true`. Cupos 50/35/15 (4 estrellas, 3 complementarios y 1
+  lab con 8 por día); nunca el mismo formato creativo, barrio ni voz en turnos seguidos. Lab de la semana:
+  `context/format-evolution-log.md`. Lo controlan `validate.mjs` y `src/social/director-audio.test.ts`.
+- **Fotos sin créditos**: escena genérica → banco `content/social/banco/libre.json` (solo `apto`, sin crédito); lugar
+  concreto → foto del sitio con su crédito. Nunca una toma de otra ciudad como si fuera Buenos Aires.
 - Leé `content/social/brief-web.md` (`node scripts/social/brief-web.mjs`), el informe de `redes-datos`,
   `content/learnings-log.md`, `docs/PRINCIPIOS.md` y `docs/REDES_PLAYBOOK.md` §2.
 - **Mezcla del día** (dueño, 04/12/2026: "los carruseles en TikTok con información generan más interacciones"; "el contenido es chato en términos de comunicación de videos"):

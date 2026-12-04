@@ -81,6 +81,10 @@ Formatos de cada publicación, con las mismas placas:
 - **Fase 2**: historias por API y videos con material propio (si el dueño graba).
 
 ## 5. Formatos
+- **Formatos creativos F01–F20** (dueño, 04/12/2026): 16 fijos (4 estrellas y 12 complementarios) y 4 de laboratorio
+  por semana, con voz en off porteña opcional y efectos. Cada uno se dibuja con uno de los seis renderizadores de abajo.
+  Detalle, tono y reglas: `.claude/skills/chehagamos-creative-director/SKILL.md`; radar diario:
+  `.claude/skills/trend-pulse-scanner/SKILL.md`; evolución y labs: `context/format-evolution-log.md`.
 - **Seis formatos de video** (`"formato"` en la cola; el dueño pidió el 03/12/2026 dejar de ver siempre placas y el 04/12/2026 videos menos chatos). Modelos en `content/social/ejemplos/`:
   - `paseo` — **"Un minuto en…"**: 3 a 7 fotos a pantalla completa que se mueven, con un texto corto en cada una (máximo 42 caracteres). Para un barrio, un recorrido o un plan de día entero.
   - `versus` — **"¿Esto o esto?"**: dos fotos (arriba A, abajo B) y una pregunta en la portada. Busca comentarios ("A o B"). Etiquetas de hasta 30 caracteres.

@@ -24,6 +24,7 @@ El social media manager es el jefe: decide el plan y aprueba. Llama a cinco espe
 
 | Especialista | Qué hace |
 |---|---|
+| Skills `trend-pulse-scanner` + `chehagamos-creative-director` (desde el 04/12/2026) | Radar del día (clima, agenda, tendencias) y grilla de formatos F01–F20 con voz y efectos; bitácora en `context/format-evolution-log.md` |
 | `redes-datos` (Social Data Analytics) | Lee Instagram, TikTok, YouTube y GA4; evalúa los experimentos y deja `content/social/datos/informe.md` con las decisiones del día |
 | `redes-produccion` (Producción) | Convierte el plan en publicaciones: gancho, guion, datos verificados del sitio y fuentes |
 | `redes-diseno` (Diseño) | Estilo, placas, zonas seguras y legibilidad; mira la hoja y corrige |

@@ -32,3 +32,10 @@ node scripts/social/postmortem.mjs        → content/social/postmortem.md
 - En `content/learnings-log.md` (el log compartido de todos los agentes): solo el aprendizaje que sirve fuera de
   redes, en una línea ("Las listas de 5 planes rinden el doble que las historias: también en el blog conviene la lista").
 - Lo que gana se repite y se escala; lo que pierde dos veces, se deja (`docs/REDES_PLAYBOOK.md` §8).
+
+## 4. Formatos creativos (F01–F20) — cada lunes
+- `postmortem.mjs` agrupa también por `formatoCreativo`. Con eso, el lunes se completa la sección "Evaluaciones
+  semanales" de `context/format-evolution-log.md`: guardados y compartidos por 1.000 vistas y retención de cada
+  formato, resultado de cada lab (F17–F20) y qué se promueve o se retira (8 → 6 → 4 por día).
+- Las hipótesis de laboratorio de la semana siguiente salen del radar (`trend-pulse-scanner`) y las ejecuta
+  `chehagamos-creative-director`.
