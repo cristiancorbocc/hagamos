@@ -1,12 +1,28 @@
 {
-  "fetchedAt": "2026-12-04T18:41:17.796Z",
+  "fetchedAt": "2026-12-04T19:07:49.229Z",
   "account": {
     "id": "17841440453287173",
     "followers_count": 3,
     "follows_count": 2,
-    "media_count": 10
+    "media_count": 11
   },
   "media": [
+    {
+      "id": "18148886971509773",
+      "caption": "Hoy arranca el finde largo y estos 3 planes gratis son solo hoy, viernes 4.\n\n🎻 Tango al aire libre: la Orquesta del Tango de Buenos Aires en el anfiteatro del ",
+      "comments_count": 0,
+      "like_count": 0,
+      "media_type": "VIDEO",
+      "permalink": "https://www.instagram.com/reel/DgiXymcv74I/",
+      "timestamp": "2026-12-04T18:41:43+0000",
+      "insights": {
+        "reach": 0,
+        "views": 1,
+        "saved": 0,
+        "shares": 0,
+        "total_interactions": 0
+      }
+    },
     {
       "id": "17882410809634471",
       "caption": "¿Cuántos lugares de Buenos Aires reconocés de muy cerca? Son tres: una flor gigante de metal, una librería dentro de un teatro y un ícono brutalista de Clorindo",
@@ -32,8 +48,8 @@
       "permalink": "https://www.instagram.com/reel/DghnNdRhVJm/",
       "timestamp": "2026-12-04T11:37:26+0000",
       "insights": {
-        "reach": 21,
-        "views": 27,
+        "reach": 22,
+        "views": 28,
         "saved": 1,
         "shares": 0,
         "total_interactions": 1

@@ -1,12 +1,12 @@
 # Tablero de redes
 
-Lo arma el robot en cada turno (scripts/social/tablero.mjs); datos del 2026-12-04 18:41 UTC. Tasa = (likes + comentarios + guardados + compartidos) / alcance en Instagram, y (likes + comentarios + compartidos) / vistas en TikTok. TikTok aparece cuando el dueño ya publicó desde la bandeja.
+Lo arma el robot en cada turno (scripts/social/tablero.mjs); datos del 2026-12-04 19:07 UTC. Tasa = (likes + comentarios + guardados + compartidos) / alcance en Instagram, y (likes + comentarios + compartidos) / vistas en TikTok. TikTok aparece cuando el dueño ya publicó desde la bandeja.
 
 | Publicación | Gancho | Cambio probado | IG alcance | IG guard. / comp. / coment. | IG tasa | TT vistas | TT likes / comp. / coment. | TT tasa |
 |---|---|---|---|---|---|---|---|---|
-| 2026-12-04 15:30 | Hoy arranca el finde largo y esto es gratis | Gancho de urgencia (solo hoy) en el turno nuevo de las 15:30 | – | – | – | – | – | – |
+| 2026-12-04 15:30 | Hoy arranca el finde largo y esto es gratis | Gancho de urgencia (solo hoy) en el turno nuevo de las 15:30 | 0 | 0 / 0 / 0 | – | – | – | – |
 | 2026-12-04 12:30 | ¿Cuántos sacás de 3? | Formato adivina con tres íconos de Buenos Aires y cierre que lleva al mapa | 7 | 0 / 0 / 0 | 0.0 % | – | – | – |
-| 2026-12-04 08:00 | Finde sin gastar: ¿cuál elegís? | Formato versus con dos planes gratis y turno de las 08:00 | 21 | 1 / 0 / 0 | 4.8 % | – | – | – |
+| 2026-12-04 08:00 | Finde sin gastar: ¿cuál elegís? | Formato versus con dos planes gratis y turno de las 08:00 | 22 | 1 / 0 / 0 | 4.5 % | – | – | – |
 | 2026-12-03 21:30 | ¿Cuántos sacás de 3? | formato adivina | 115 | 0 / 0 / 0 | 1.7 % | – | – | – |
 | 2026-12-03 19:30 | Plan para hoy: ver caer el sol sobre el agua | Primer video con imágenes filmadas del banco de videos (Pixabay), publicado a la hora del atardecer | 197 | 0 / 0 / 0 | 1.5 % | – | – | – |
 | 2026-12-03 19:30 | ¿Qué hacemos este finde? 5 planes en Buenos Aires | Horario 21 h (pedido del dueño) y pregunta "¿Cuál elegís?" al cierre | 134 | 2 / 0 / 0 | 3.7 % | – | – | – |

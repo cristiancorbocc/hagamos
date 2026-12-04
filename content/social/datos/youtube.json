@@ -1,13 +1,24 @@
 {
-  "fetchedAt": "2026-12-04T18:42:43.279Z",
+  "fetchedAt": "2026-12-04T19:07:50.871Z",
   "warning": "sin comentarios: GET https://www.googleapis.com/youtube/v3/commentThreads?part=snippet,replies&maxResults=50&textFormat=plainText&videoId=aLEh1yHYPA8 → Request had insufficient ",
   "account": {
-    "viewCount": "734",
+    "viewCount": "736",
     "subscriberCount": "3",
     "hiddenSubscriberCount": false,
-    "videoCount": "8"
+    "videoCount": "9"
   },
   "videos": [
+    {
+      "id": "t-zxkHsmz2c",
+      "title": "Qué hacer gratis hoy en Buenos Aires: 3 planes para el finde largo #Shorts",
+      "publishedAt": "2026-12-04T18:43:33Z",
+      "privacy": "public",
+      "viewCount": "1",
+      "likeCount": "0",
+      "dislikeCount": "0",
+      "favoriteCount": "0",
+      "commentCount": "0"
+    },
     {
       "id": "HzLMn7biN-s",
       "title": "Lugares icónicos de Buenos Aires en Recoleta: ¿cuántos reconocés? #Shorts",
@@ -35,7 +46,7 @@
       "title": "Planes gratis en Buenos Aires este finde: Jardín Botánico o Feria de Plaza Francia #Shorts",
       "publishedAt": "2026-12-04T11:38:51Z",
       "privacy": "public",
-      "viewCount": "117",
+      "viewCount": "130",
       "likeCount": "0",
       "dislikeCount": "0",
       "favoriteCount": "0",
@@ -90,7 +101,7 @@
       "title": "¿Tigre o Jardín Japonés? #Shorts",
       "publishedAt": "2026-12-03T14:07:33Z",
       "privacy": "public",
-      "viewCount": "186",
+      "viewCount": "157",
       "likeCount": "0",
       "dislikeCount": "0",
       "favoriteCount": "0",
