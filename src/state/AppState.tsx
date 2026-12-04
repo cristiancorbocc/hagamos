@@ -28,6 +28,11 @@ import {
   withRestored,
   withSaved,
   withoutItem,
+  withBookmark,
+  withoutBookmark,
+  withRestoredBookmark,
+  isBookmarked,
+  type BookmarkKind,
   type Feedback,
   type GuestData,
   type KeyValueStore,
@@ -67,6 +72,8 @@ export interface AppStateValue {
   seeAgain: () => void;
   save: (id: string) => void;
   unsave: (id: string) => void;
+  /** Guarda o saca una actividad de la agenda o un lugar ("Mi finde"). */
+  toggleBookmark: (kind: BookmarkKind, id: string) => void;
   markDone: (id: string) => void;
   backToLater: (id: string) => void;
   setFeedback: (id: string, feedback: Feedback) => void;
@@ -252,6 +259,28 @@ export function AppStateProvider({
   );
 
   const unsave = useCallback((id: string) => removeWithUndo(id, 'Sacada de guardadas.'), [removeWithUndo]);
+
+  const toggleBookmark = useCallback(
+    (kind: BookmarkKind, id: string) => {
+      const prev = guestRef.current.bookmarks?.[`${kind}:${id}`];
+      if (prev) {
+        commitGuest((d) => withoutBookmark(d, kind, id));
+        announce('Sacado de guardadas.', {
+          label: 'Deshacer',
+          run: () => {
+            commitGuest((d) => withRestoredBookmark(d, prev));
+            announce('Listo, volvió.');
+          },
+        });
+        return;
+      }
+      if (isBookmarked(guestRef.current, kind, id)) return;
+      commitGuest((d) => withBookmark(d, kind, id, now()));
+      trackEvent('save_plan', { content_type: kind === 'evento' ? 'event' : 'place', item_id: id });
+      announce(`Listo, quedó en Guardadas (${persistNote}).`);
+    },
+    [commitGuest, now, announce, persistNote],
+  );
   const remove = useCallback((id: string) => removeWithUndo(id, 'Sacada de la lista.'), [removeWithUndo]);
 
   const markDone = useCallback(
@@ -317,6 +346,7 @@ export function AppStateProvider({
       seeAgain,
       save,
       unsave,
+      toggleBookmark,
       markDone,
       backToLater,
       setFeedback,
@@ -339,6 +369,7 @@ export function AppStateProvider({
       seeAgain,
       save,
       unsave,
+      toggleBookmark,
       markDone,
       backToLater,
       setFeedback,
@@ -364,4 +395,9 @@ export function useAppState(): AppStateValue {
   const ctx = useContext(AppStateContext);
   if (!ctx) throw new Error('useAppState fuera de AppStateProvider');
   return ctx;
+}
+
+/** Guardar actividades y lugares; fuera del proveedor (tests de componentes sueltos) devuelve null y no se muestra. */
+export function useBookmarks(): Pick<AppStateValue, 'guest' | 'toggleBookmark'> | null {
+  return useContext(AppStateContext);
 }

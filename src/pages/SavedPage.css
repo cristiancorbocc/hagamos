@@ -1,0 +1,29 @@
+/* "Mi finde" (04/12/2026): viaja con la página diferida de Guardadas, no en el CSS inicial. */
+
+.mi-finde-list {
+  list-style: none;
+  padding: 0;
+}
+
+.mi-finde-list li {
+  display: grid;
+  grid-template-columns: 1fr auto;
+  align-items: center;
+  padding-block: var(--s2);
+  border-bottom: 1px solid var(--border);
+}
+
+.mi-finde-list .btn {
+  grid-area: 1 / 2 / 3;
+}
+
+.mi-finde-meta {
+  font-size: 0.875rem;
+  color: var(--ink-muted);
+}
+
+.badge--soon {
+  margin-left: var(--s2);
+  background: var(--brand-tint);
+  color: var(--accent-strong);
+}

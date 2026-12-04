@@ -3,6 +3,7 @@ import { SITE_URL } from '../config/site';
 import { canAddToCalendar, downloadIcs, googleCalendarUrl, icsDataUrl, icsFileName } from '../events/calendar';
 import type { AgendaEvent } from '../events/importer';
 import { useAnnounce } from '../state/AppState';
+import { BookmarkToggle } from './BookmarkToggle';
 
 /**
  * Acciones de una actividad. `compact` (lista): solo la principal y WhatsApp.
@@ -27,6 +28,7 @@ export function EventActions({ event: e, compact = false }: { event: AgendaEvent
           : mandar “{title}”{external}
         </span>
       </a>
+      <BookmarkToggle kind="evento" id={e.id} title={title} small={compact} />
       {!compact && canAddToCalendar(e) && (
         <details className="cal-menu">
           <summary className="btn btn--secondary">

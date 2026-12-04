@@ -1,6 +1,7 @@
 import type { Place } from '../places/places';
 import { placeMapUrl, placePath, placePhotoSrc } from '../places/paths';
 import { Link } from '../router';
+import { BookmarkToggle } from './BookmarkToggle';
 import { BrandPlaca } from './BrandPlaca';
 import { CardPhoto } from './CardPhoto';
 
@@ -27,6 +28,7 @@ export function PlaceCard({ place: p, headingLevel = 3, why, en = false, priorit
         <a className="btn btn--secondary btn--small" href={placeMapUrl(p)} target="_blank" rel="noopener noreferrer" data-ev="directions_click" data-ev-type="place" data-ev-id={p.id}>
           {en ? 'Directions' : 'Cómo llegar'}<span className="visually-hidden">: {p.name} {en ? '(opens in a new tab)' : '(se abre en otra pestaña)'}</span>
         </a>
+        {!en && <BookmarkToggle kind="lugar" id={p.id} title={p.name} small />}
       </div>
     </article>
   );

@@ -125,7 +125,7 @@ describe('flujo invitado completo', () => {
     expect(local!.getItem(GUEST_STORAGE_KEY)).toContain('"status":"saved"');
 
     await user.click(screen.getByRole('link', { name: /Guardadas/ }));
-    expect(heading()).toHaveTextContent('Guardadas');
+    expect(await screen.findByRole('heading', { level: 1, name: 'Guardadas' })).toBeInTheDocument();
     expect(screen.getByRole('tab', { name: /Para después/ })).toHaveAttribute('aria-selected', 'true');
     expect(screen.getByRole('link', { name: title })).toBeInTheDocument();
 
@@ -234,7 +234,7 @@ describe('estados y degradación', () => {
 
   it('guardadas vacías tiene acción', async () => {
     setup({ path: '/guardadas' });
-    expect(screen.getByText('Todavía no guardaste nada.')).toBeInTheDocument();
+    expect(screen.getByText('Todavía no guardaste ningún plan.')).toBeInTheDocument();
     expect(screen.getByRole('link', { name: '¿Qué hacemos hoy?' })).toBeInTheDocument();
   });
 });

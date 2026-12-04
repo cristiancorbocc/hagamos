@@ -9,7 +9,7 @@ Código: src/analytics/analytics.ts (`trackEvent` y los atributos `data-ev` en l
 | `page_view` | cada página | page_path, page_title | |
 | `generate_plans` | pidió planes en Ideas y hubo resultados | audience, ages, duration, budget, setting, results, recycled | sí |
 | `no_results` | una búsqueda de planes o de agenda quedó vacía | content_type (plan/agenda) y los filtros | (señal de UX) |
-| `save_plan` | guardó un plan | item_id | sí |
+| `save_plan` | guardó un plan, una actividad de la agenda o un lugar ("Mi finde", desde el 04/12/2026) | content_type (plan/event/place), item_id | sí |
 | `share` | WhatsApp o Compartir | content_type (plan/event), item_id, label (whatsapp/shared/copied) | sí |
 | `ticket_click` | Entradas / Ver en la fuente de una actividad | item_id, label (categoría o fuente) | sí |
 | `add_to_calendar` | Agendar una actividad (label: `ics` = calendario del celular, `google` = Google Calendar) | item_id, label | sí |

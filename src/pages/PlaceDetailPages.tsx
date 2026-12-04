@@ -1,5 +1,6 @@
 import { BLOG_TAGS, postPath, postText, visiblePosts, type Post } from '../blog/posts';
 import { Breadcrumbs } from '../components/Breadcrumbs';
+import { BookmarkToggle } from '../components/BookmarkToggle';
 import { BrandPlaca } from '../components/BrandPlaca';
 import { CardPhoto } from '../components/CardPhoto';
 import { PageHeading } from '../components/PageHeading';
@@ -157,6 +158,7 @@ function PlaceDetail({ place: p }: { place: Place }) {
         >
           Mandar al grupo<span className="visually-hidden"> por WhatsApp (se abre en otra pestaña)</span>
         </a>
+        <BookmarkToggle kind="lugar" id={p.id} title={p.name} />
       </p>
       <p className="agenda-source">
         {p.verified && d?.source && (

@@ -18,11 +18,23 @@ export interface SavedItem {
   feedback?: Feedback;
 }
 
+/** Actividades de la agenda y lugares guardados ("Mi finde"). Los planes siguen en `items`, como siempre. */
+export type BookmarkKind = 'evento' | 'lugar';
+export interface Bookmark {
+  kind: BookmarkKind;
+  id: string;
+  savedAt: string;
+}
+
 export interface GuestData {
   version: typeof GUEST_SCHEMA_VERSION;
   items: Record<string, SavedItem>;
+  /** Clave: "evento:<id>" o "lugar:<id>". Opcional: lo guardado antes del 04/12/2026 no lo tiene y se lee igual. */
+  bookmarks?: Record<string, Bookmark>;
   lastPreferences?: SelectorPreferences;
 }
+
+export const bookmarkKey = (kind: BookmarkKind, id: string) => `${kind}:${id}`;
 
 export type LoadStatus = 'ok' | 'empty' | 'recovered' | 'unavailable';
 export type SaveStatus = 'ok' | 'quota' | 'unavailable' | 'error';
@@ -86,6 +98,14 @@ function isIsoDate(v: unknown): v is string {
   return typeof v === 'string' && !Number.isNaN(Date.parse(v));
 }
 
+function sanitizeBookmark(raw: unknown): Bookmark | null {
+  if (typeof raw !== 'object' || raw === null) return null;
+  const r = raw as Record<string, unknown>;
+  if (r.kind !== 'evento' && r.kind !== 'lugar') return null;
+  if (typeof r.id !== 'string' || !ID_PATTERN.test(r.id) || !isIsoDate(r.savedAt)) return null;
+  return { kind: r.kind, id: r.id, savedAt: r.savedAt };
+}
+
 function sanitizeItem(raw: unknown): SavedItem | null {
   if (typeof raw !== 'object' || raw === null) return null;
   const r = raw as Record<string, unknown>;
@@ -118,6 +138,15 @@ export function migrate(raw: unknown): { data: GuestData; recovered: boolean } {
       else recovered = true;
     }
   } else if (r.items !== undefined) {
+    recovered = true;
+  }
+  if (typeof r.bookmarks === 'object' && r.bookmarks !== null) {
+    for (const [key, value] of Object.entries(r.bookmarks as Record<string, unknown>)) {
+      const b = sanitizeBookmark(value);
+      if (b && bookmarkKey(b.kind, b.id) === key) (data.bookmarks ??= {})[key] = b;
+      else recovered = true;
+    }
+  } else if (r.bookmarks !== undefined) {
     recovered = true;
   }
   if (r.lastPreferences !== undefined) {
@@ -180,7 +209,27 @@ export function clearGuestData(stores: Array<KeyValueStore | null>, keys: string
 // --- Operaciones puras sobre GuestData ---
 
 export function savedCount(data: GuestData): number {
-  return Object.keys(data.items).length;
+  return Object.keys(data.items).length + Object.keys(data.bookmarks ?? {}).length;
+}
+
+export const isBookmarked = (data: GuestData, kind: BookmarkKind, id: string) => Boolean(data.bookmarks?.[bookmarkKey(kind, id)]);
+
+export function withBookmark(data: GuestData, kind: BookmarkKind, id: string, now: Date): GuestData {
+  const key = bookmarkKey(kind, id);
+  if (data.bookmarks?.[key] || savedCount(data) >= MAX_ITEMS || !ID_PATTERN.test(id)) return data;
+  return { ...data, bookmarks: { ...data.bookmarks, [key]: { kind, id, savedAt: now.toISOString() } } };
+}
+
+export function withoutBookmark(data: GuestData, kind: BookmarkKind, id: string): GuestData {
+  const key = bookmarkKey(kind, id);
+  if (!data.bookmarks?.[key]) return data;
+  const bookmarks = { ...data.bookmarks };
+  delete bookmarks[key];
+  return { ...data, bookmarks };
+}
+
+export function withRestoredBookmark(data: GuestData, b: Bookmark): GuestData {
+  return { ...data, bookmarks: { ...data.bookmarks, [bookmarkKey(b.kind, b.id)]: b } };
 }
 
 export function withSaved(data: GuestData, id: string, now: Date): GuestData {

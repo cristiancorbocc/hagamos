@@ -12,7 +12,6 @@ import { IdeaDetailPage } from './pages/IdeaDetailPage';
 import { IdeasPage } from './pages/IdeasPage';
 import { NotFoundPage } from './pages/NotFoundPage';
 import { MonthPage } from './pages/MonthPage';
-import { SavedPage } from './pages/SavedPage';
 import { RouterProvider, matchRoute, useRouter } from './router';
 import { ssrComponents } from './ssrComponents';
 import { AppStateProvider, useAppState, type AppStateProviderProps } from './state/AppState';
@@ -25,6 +24,8 @@ const LazyPlaces = lazy(() => import('./pages/PlacesPage').then((m) => ({ defaul
 // Páginas que casi nunca son la primera que se abre: se bajan aparte.
 const LazySalida = lazy(() => import('./pages/SalidaPage').then((m) => ({ default: m.SalidaPage })));
 const LazyVisit = lazy(() => import('./pages/VisitPage').then((m) => ({ default: m.VisitPage })));
+// Guardadas y "Mi finde": no es página de entrada; se baja al abrirla.
+const LazySaved = lazy(() => import('./pages/SavedPage').then((m) => ({ default: m.SavedPage })));
 const LazyHow = lazy(() => import('./pages/HowItWorksPage').then((m) => ({ default: m.HowItWorksPage })));
 const LazySearch = lazy(() => import('./pages/SearchPage').then((m) => ({ default: m.SearchPage })));
 const LazyLegal = lazy(() => import('./pages/LegalPages').then((m) => ({ default: m.LegalPage })));
@@ -60,8 +61,14 @@ function Routes() {
       return <IdeasPage />;
     case 'idea':
       return <IdeaDetailPage key={route.id} id={route.id} />;
-    case 'saved':
-      return <SavedPage />;
+    case 'saved': {
+      const P = ssrComponents.Saved ?? LazySaved;
+      return (
+        <Suspense fallback={<p role="status">Cargando…</p>}>
+          <P />
+        </Suspense>
+      );
+    }
     case 'how': {
       const P = ssrComponents.How ?? LazyHow;
       return (

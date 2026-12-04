@@ -1,4 +1,5 @@
 import { useRef, useState, type KeyboardEvent } from 'react';
+import './SavedPage.css';
 import { ClearData } from '../components/ClearData';
 import { InstallApp } from '../components/InstallApp';
 import { DraftBadge, MissionMeta } from '../components/MissionMeta';
@@ -6,6 +7,11 @@ import { PageHeading } from '../components/PageHeading';
 import { ideaPath } from '../domain/share';
 import { Link } from '../router';
 import { useAppState } from '../state/AppState';
+import { AGENDA_EVENTS, agendaPath, displayTitle, formatDates } from '../events/agenda';
+import { todayInBuenosAires } from '../events/importer';
+import { PLACES } from '../places/places';
+import { placePath } from '../places/paths';
+import { miFinde } from '../storage/miFinde';
 import { sortedItems, type Feedback, type ItemStatus } from '../storage/guestStorage';
 
 const TABS: Array<{ status: ItemStatus; label: string }> = [
@@ -20,7 +26,10 @@ const FEEDBACK_LABEL: Record<Feedback, string> = {
 };
 
 export function SavedPage() {
-  const { guest, catalog, markDone, backToLater, remove, setPhase } = useAppState();
+  const { guest, catalog, markDone, backToLater, remove, setPhase, toggleBookmark } = useAppState();
+  const today = todayInBuenosAires(new Date());
+  const finde = miFinde(guest, AGENDA_EVENTS, PLACES, today);
+  const hayFinde = finde.proximas.length + finde.lugares.length + finde.pasadas.length > 0;
   const [active, setActive] = useState<ItemStatus>('saved');
   const tabRefs = useRef<Array<HTMLButtonElement | null>>([]);
 
@@ -43,6 +52,79 @@ export function SavedPage() {
     <div className="saved">
       <PageHeading title="Guardadas" />
       <p className="lead lead--small">Se guardan solo en este dispositivo; no se sincronizan.</p>
+
+      <section aria-labelledby="mi-finde-title">
+        <h2 id="mi-finde-title" className="section-title">
+          Mi finde
+        </h2>
+        {!hayFinde ? (
+          <p>
+            Tocá “Guardar” en cualquier actividad de la <Link to="/agenda">agenda</Link> o en un{' '}
+            <Link to="/lugares">lugar</Link> y armá acá tu finde, ordenado por fecha.
+          </p>
+        ) : (
+          <>
+            {finde.proximas.length > 0 && (
+              <>
+                <h3>De la agenda</h3>
+                <ul className="mi-finde-list">
+                  {finde.proximas.map((e) => (
+                    <li key={e.id}>
+                      <Link to={agendaPath(e.id)}>
+                        {displayTitle(e.title)}
+                      </Link>
+                      <span className="mi-finde-meta">
+                        {formatDates(e, today)} · {e.venue}
+                        {finde.terminanPronto.has(e.id) && <span className="badge badge--soon">Termina pronto</span>}
+                      </span>
+                      <button type="button" className="btn btn--quiet btn--small" onClick={() => toggleBookmark('evento', e.id)}>
+                        Quitar<span className="visually-hidden"> “{displayTitle(e.title)}”</span>
+                      </button>
+                    </li>
+                  ))}
+                </ul>
+              </>
+            )}
+            {finde.lugares.length > 0 && (
+              <>
+                <h3>Lugares</h3>
+                <ul className="mi-finde-list">
+                  {finde.lugares.map((p) => (
+                    <li key={p.id}>
+                      <Link to={placePath(p.id)}>
+                        {p.name}
+                      </Link>
+                      <span className="mi-finde-meta">
+                        {p.kind} · {p.barrio}
+                      </span>
+                      <button type="button" className="btn btn--quiet btn--small" onClick={() => toggleBookmark('lugar', p.id)}>
+                        Quitar<span className="visually-hidden"> “{p.name}”</span>
+                      </button>
+                    </li>
+                  ))}
+                </ul>
+              </>
+            )}
+            {finde.pasadas.length > 0 && (
+              <details>
+                <summary>Ya pasaron ({finde.pasadas.length})</summary>
+                <ul className="mi-finde-list">
+                  {finde.pasadas.map((b) => (
+                    <li key={b.id}>
+                      <span className="mi-finde-meta">Una actividad que ya terminó</span>
+                      <button type="button" className="btn btn--quiet btn--small" onClick={() => toggleBookmark('evento', b.id)}>
+                        Quitar
+                      </button>
+                    </li>
+                  ))}
+                </ul>
+              </details>
+            )}
+          </>
+        )}
+      </section>
+
+      <h2 className="section-title">Planes</h2>
 
       <div role="tablist" aria-label="Listas" className="tabs">
         {TABS.map((tab, index) => {
@@ -81,7 +163,7 @@ export function SavedPage() {
           <div className="empty-state">
             <p className="empty-title">
               {active === 'saved'
-                ? 'Todavía no guardaste nada.'
+                ? 'Todavía no guardaste ningún plan.'
                 : 'Todavía no marcaste ningún plan como hecho.'}
             </p>
             <p>Cuando un plan te cope, tocá “Guardar” y aparece acá.</p>
