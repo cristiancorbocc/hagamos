@@ -28,7 +28,7 @@ const LazyVisit = lazy(() => import('./pages/VisitPage').then((m) => ({ default:
 const LazyHow = lazy(() => import('./pages/HowItWorksPage').then((m) => ({ default: m.HowItWorksPage })));
 const LazySearch = lazy(() => import('./pages/SearchPage').then((m) => ({ default: m.SearchPage })));
 const LazyLegal = lazy(() => import('./pages/LegalPages').then((m) => ({ default: m.LegalPage })));
-const LazyEnglish = lazy(() => import('./pages/EnglishPage').then((m) => ({ default: m.EnglishPage })));
+const LazyEnglish = lazy(() => import('./pages/EnglishPage').then((m) => ({ default: m.EnglishRoute })));
 // Mapa (con la lista de lugares y sus coordenadas): se baja solo al abrirlo.
 const LazyMap = lazy(() => import('./pages/MapPage').then((m) => ({ default: m.MapPage })));
 const LazyRecorridos = lazy(() => import('./pages/RecorridosPage').then((m) => ({ default: m.RecorridosPage })));
@@ -129,7 +129,7 @@ function Routes() {
       const P = ssrComponents.English ?? LazyEnglish;
       return (
         <Suspense fallback={<p role="status">Loading…</p>}>
-          <P />
+          <P key={route.place ?? String(route.list ?? false)} place={route.place} list={route.list} />
         </Suspense>
       );
     }

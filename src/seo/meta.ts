@@ -30,7 +30,8 @@ import { barrioFaq, placeFaq } from '../pages/PlaceDetailPages';
 import { TYPE_PAGES, placesOfType, typeFaq, typePath } from '../places/typePages';
 import { BLOG_PATH, BLOG_TAGS, BLOG_TAG_IDS, POSTS, postLang, postPath, postText, tagPath, type Post } from '../blog/posts';
 import { LEGAL_PAGES, type LegalSlug } from '../pages/LegalPages';
-import { EN_DESCRIPTION, EN_FAQ, EN_PATH, EN_TITLE } from '../pages/EnglishPage';
+import { EN_DESCRIPTION, EN_FAQ, EN_PATH, EN_PLACES_DESCRIPTION, EN_PLACES_TITLE, EN_TITLE, enPlaceFaq } from '../pages/EnglishPage';
+import { EN_PLACES, EN_PLACE_IDS, EN_PLACES_PATH, enPlacePath } from '../places/en';
 import { FAQ } from './faq';
 import { postCover } from '../photos/covers';
 
@@ -133,6 +134,7 @@ function placeDetailPages(): PageMeta[] {
       title: seoTitle([`${p.name}: qué es, qué hacer y cómo llegar`, `${p.name}: qué hacer y cómo llegar`], SITE_NAME),
       description: clip(`${p.why} ${p.free ? 'Gratis.' : ''} En ${p.barrio}, Buenos Aires: consejos, qué hay cerca y cómo llegar.`.replace(/\s+/g, ' ')),
       type: 'website' as const,
+      ...(EN_PLACES[p.id] ? { alternates: { 'es-AR': placePath(p.id), en: enPlacePath(p.id), 'x-default': placePath(p.id) } } : {}),
       jsonLd: [
         {
           '@context': 'https://schema.org',
@@ -207,7 +209,62 @@ function placeDetailPages(): PageMeta[] {
       listed: true,
     };
   });
-  return [...places, ...barrios, ...types];
+  const enList = EN_PLACE_IDS.map((id) => PLACES.find((p) => p.id === id)).filter((p): p is (typeof PLACES)[number] => Boolean(p));
+  const enPlaces = enList.map<PageMeta>((p) => {
+    const en = EN_PLACES[p.id]!;
+    const where = p.zone === 'Escapadas' ? p.barrio : `${p.barrio}, Buenos Aires`;
+    return {
+      path: enPlacePath(p.id),
+      file: `en/places/${p.id}.html`,
+      title: seoTitle([`${p.name}, ${where}: what it is and local tips`, `${p.name}: what it is and local tips`, p.name], SITE_NAME),
+      description: clip(`${en.why} ${en.tip}`),
+      type: 'website' as const,
+      lang: 'en',
+      alternates: { 'es-AR': placePath(p.id), en: enPlacePath(p.id), 'x-default': placePath(p.id) },
+      jsonLd: [
+        {
+          '@context': 'https://schema.org',
+          '@type': 'TouristAttraction',
+          name: p.name,
+          description: `${en.why} ${en.about}`,
+          url: absoluteUrl(enPlacePath(p.id)),
+          inLanguage: 'en',
+          ...(p.photo === false ? {} : { image: absoluteUrl(placePhotoSrc(p.id)) }),
+          isAccessibleForFree: p.free === true,
+          address: { '@type': 'PostalAddress', addressLocality: where, addressCountry: p.barrio === 'Colonia' ? 'UY' : 'AR' },
+        },
+        faqLd(enPlaceFaq(p).map((i) => ({ question: i.q, answer: i.a }))),
+        crumbsLd([['In English', EN_PATH], ['Places', EN_PLACES_PATH], [p.name, enPlacePath(p.id)]]),
+      ],
+      listed: true,
+    };
+  });
+  const enIndex: PageMeta = {
+    path: EN_PLACES_PATH,
+    file: 'en/places.html',
+    title: seoTitle(EN_PLACES_TITLE, SITE_NAME),
+    description: clip(EN_PLACES_DESCRIPTION),
+    type: 'website' as const,
+    lang: 'en',
+    alternates: { 'es-AR': PLACES_PATH, en: EN_PLACES_PATH, 'x-default': PLACES_PATH },
+    jsonLd: [
+      {
+        '@context': 'https://schema.org',
+        '@type': 'CollectionPage',
+        name: EN_PLACES_TITLE,
+        url: absoluteUrl(EN_PLACES_PATH),
+        inLanguage: 'en',
+        mainEntity: {
+          '@type': 'ItemList',
+          numberOfItems: enList.length,
+          itemListElement: enList.map((p, i) => ({ '@type': 'ListItem', position: i + 1, url: absoluteUrl(enPlacePath(p.id)), name: p.name })),
+        },
+      },
+      crumbsLd([['In English', EN_PATH], ['Places', EN_PLACES_PATH]]),
+    ],
+    listed: true,
+  };
+  return [...places, ...barrios, ...types, enIndex, ...enPlaces];
 }
 
 /** /mapa: cada lugar con sus coordenadas (para buscadores y asistentes que responden "dónde queda"). */
@@ -909,6 +966,7 @@ export function llmsTxt(missions: readonly Mission[], events: readonly AgendaEve
       ? [`- [De visita en Buenos Aires](${absoluteUrl(VISIT_PATH)}): guía rápida para turistas, con qué hay hoy, actividades por zona, cómo moverse y un glosario porteño.`]
       : []),
     `- [Things to do in Buenos Aires (in English)](${absoluteUrl(EN_PATH)}): guide for visitors in English: neighborhoods, must-see places and what is on.`,
+    `- [Best places to visit in Buenos Aires (in English)](${absoluteUrl(EN_PLACES_PATH)}): ${EN_PLACE_IDS.length} places with a page each in English: sights, parks, museums, historic cafés, steakhouses, pizza, jazz, tango and day trips.`,
     `- [Lugares para ir en Buenos Aires](${absoluteUrl(PLACES_PATH)}): ${PLACES.length} lugares (museos, parques, comida, bares, música en vivo, milongas y actividades) por zona, más escapadas cerca, con cómo llegar.`,
     `- Listas por tipo: ${TYPE_PAGES.map((t) => `[${t.short}](${absoluteUrl(typePath(t.slug))}) (${placesOfType(t).length})`).join(', ')}.`,
     `- [Mapa de planes](${absoluteUrl('/mapa')}): mapa interactivo con los ${PLACES.length} lugares y las actividades de esta semana en la agenda, por zona.`,

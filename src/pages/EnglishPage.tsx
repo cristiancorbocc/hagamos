@@ -2,7 +2,9 @@ import { useEffect } from 'react';
 import { CardPhoto } from '../components/CardPhoto';
 import { PageHeading } from '../components/PageHeading';
 import { CONTACT_EMAIL } from '../config/site';
-import { PLACES, placeMapUrl, placePath, placePhotoSrc } from '../places/places';
+import { Breadcrumbs } from '../components/Breadcrumbs';
+import { EN_KIND, EN_PLACES, EN_PLACE_IDS, EN_PLACES_PATH, EN_SECTIONS, enPlacePath } from '../places/en';
+import { PLACES, placeMapUrl, placePath, placePhotoSrc, type Place } from '../places/places';
 import { Link } from '../router';
 import { postPath, visiblePosts } from '../blog/posts';
 
@@ -59,8 +61,8 @@ const MUST_SEE: Array<[id: string, text: string]> = [
   ['colonia', 'Cross the river by ferry to Uruguay’s UNESCO-listed old town. Bring your passport.'],
 ];
 
-export function EnglishPage() {
-  // The page is in English: tell the browser and screen readers.
+/** The page is in English: tell the browser and screen readers. */
+function useEnglish() {
   useEffect(() => {
     const prev = document.documentElement.lang;
     document.documentElement.lang = 'en';
@@ -68,6 +70,167 @@ export function EnglishPage() {
       document.documentElement.lang = prev;
     };
   }, []);
+}
+
+/** /en, /en/places and /en/places/:id. */
+export function EnglishRoute({ place, list }: { place?: string; list?: boolean }) {
+  if (place) return <EnPlaceDetail id={place} />;
+  return list ? <EnPlacesIndex /> : <EnglishPage />;
+}
+
+/** FAQ of an English place page (also used for structured data). */
+export function enPlaceFaq(p: Place): Array<{ q: string; a: string }> {
+  const en = EN_PLACES[p.id]!;
+  const where = p.zone === 'Escapadas' ? p.barrio : `${p.barrio}, Buenos Aires`;
+  return [
+    { q: `What is ${p.name}?`, a: `${en.why} ${en.about}` },
+    { q: `Where is ${p.name}?`, a: `In ${where}. Use “Directions” on this page to open it on the map.` },
+    { q: `What are the opening hours and prices?`, a: 'We don’t list opening hours or prices because they change often. Check the official website before you go.' },
+  ];
+}
+
+export const EN_PLACES_TITLE = 'Best places to visit in Buenos Aires: a local’s list';
+export const EN_PLACES_DESCRIPTION = `${EN_PLACE_IDS.length} places in Buenos Aires picked by locals: sights, parks, museums, historic cafés, steakhouses and pizza, jazz, tango and day trips, with tips and directions.`;
+
+function EnPlaceCard({ p }: { p: Place }) {
+  const en = EN_PLACES[p.id]!;
+  return (
+    <article className="card place-card" aria-labelledby={`en-${p.id}`}>
+      {p.photo !== false && <CardPhoto src={placePhotoSrc(p.id)} alt={`${p.name}, ${p.barrio}`} />}
+      <div className="card-top">
+        <span className="badge badge--category">{EN_KIND[p.kind]}</span>
+        {p.free && <span className="badge badge--free">Free</span>}
+      </div>
+      <h3 id={`en-${p.id}`} className="card-title">
+        <Link to={enPlacePath(p.id)} className="card-link">
+          {p.name}
+        </Link>
+      </h3>
+      <p className="event-where">{p.barrio}</p>
+      <p className="place-why">{en.why}</p>
+    </article>
+  );
+}
+
+function EnPlacesIndex() {
+  useEnglish();
+  const places = EN_PLACE_IDS.map((id) => PLACES.find((p) => p.id === id)).filter((p): p is Place => Boolean(p));
+  return (
+    <article className="places en-page" lang="en">
+      <Breadcrumbs en trail={[['In English', '/en'], ['Places', EN_PLACES_PATH]]} />
+      <PageHeading title={EN_PLACES_TITLE} />
+      <p className="lead">
+        {places.length} places we would send a friend to, from the classic sights to where locals eat pizza, dance tango and
+        hear jazz. Each one has a page in English with a local tip and directions. We never list opening hours or prices
+        because they change: check the official website before you go.
+      </p>
+      {EN_SECTIONS.map((s) => {
+        const list = places.filter((p) => EN_PLACES[p.id]!.section === s);
+        if (!list.length) return null;
+        const id = `en-${s.toLowerCase().replace(/[^a-z]+/g, '-')}`;
+        return (
+          <section key={s} className="agenda-section" aria-labelledby={id}>
+            <h2 id={id} className="section-title">
+              {s} <span className="section-count">{list.length}</span>
+            </h2>
+            <ul className="card-list">
+              {list.map((p) => (
+                <li key={p.id}>
+                  <EnPlaceCard p={p} />
+                </li>
+              ))}
+            </ul>
+          </section>
+        );
+      })}
+      <p className="agenda-source">
+        <Link to="/en">Back to the visitor’s guide</Link> · <Link to="/lugares">All {PLACES.length} places (in Spanish)</Link> ·{' '}
+        <Link to="/mapa">Map</Link>
+      </p>
+    </article>
+  );
+}
+
+function EnPlaceDetail({ id }: { id: string }) {
+  useEnglish();
+  const p = PLACES.find((x) => x.id === id);
+  const en = EN_PLACES[id];
+  if (!p || !en) {
+    return (
+      <article className="en-page" lang="en">
+        <PageHeading title="This page doesn’t exist" />
+        <p>
+          <Link to={EN_PLACES_PATH} className="btn btn--primary">
+            See all places in English
+          </Link>
+        </p>
+      </article>
+    );
+  }
+  const more = EN_PLACE_IDS.filter((x) => x !== id && EN_PLACES[x]!.section === en.section)
+    .map((x) => PLACES.find((q) => q.id === x))
+    .filter((q): q is Place => Boolean(q))
+    .slice(0, 3);
+  return (
+    <article className="place-detail en-page" lang="en">
+      <Breadcrumbs en trail={[['In English', '/en'], ['Places', EN_PLACES_PATH], [p.name, enPlacePath(p.id)]]} />
+      <div className="card-top">
+        <span className="badge badge--category">{EN_KIND[p.kind]}</span>
+        {p.free && <span className="badge badge--free">Free</span>}
+        {p.kids && <span className="badge badge--ticket">Good with kids</span>}
+      </div>
+      <PageHeading title={p.name} />
+      <p className="event-where">
+        {p.barrio}
+        {p.zone === 'Escapadas' ? '' : ', Buenos Aires'}
+      </p>
+      <div className="detail-photo">{p.photo !== false && <CardPhoto src={placePhotoSrc(p.id)} illustrative={p.photoIllustrative} alt={`${p.name}, ${p.barrio}`} priority />}</div>
+      <p className="lead">{en.why}</p>
+      <p>{en.about}</p>
+      <p className="tip">
+        <strong>Local tip:</strong> {en.tip}
+      </p>
+      <p className="card-actions">
+        <a className="btn btn--primary" href={placeMapUrl(p)} target="_blank" rel="noopener noreferrer" data-ev="directions_click" data-ev-type="place" data-ev-id={p.id}>
+          Directions<span className="visually-hidden"> (opens in a new tab)</span>
+        </a>
+        <Link to={placePath(p.id)} className="btn btn--quiet" hrefLang="es">
+          Leer en español
+        </Link>
+      </p>
+      <p className="agenda-source">Opening hours and prices change often: check the official website before you go.</p>
+      {more.length > 0 && (
+        <section className="detail-section" aria-labelledby="en-more">
+          <h2 id="en-more">More: {en.section.toLowerCase()}</h2>
+          <ul className="card-list">
+            {more.map((q) => (
+              <li key={q.id}>
+                <EnPlaceCard p={q} />
+              </li>
+            ))}
+          </ul>
+        </section>
+      )}
+      <section className="detail-section" aria-labelledby="en-faq">
+        <h2 id="en-faq">Frequently asked questions</h2>
+        <dl className="faq">
+          {enPlaceFaq(p).map((i) => (
+            <div key={i.q} className="faq-item">
+              <dt>{i.q}</dt>
+              <dd>{i.a}</dd>
+            </div>
+          ))}
+        </dl>
+      </section>
+      <p>
+        <Link to={EN_PLACES_PATH}>All places in English</Link>
+      </p>
+    </article>
+  );
+}
+
+export function EnglishPage() {
+  useEnglish();
   return (
     <article className="blog-post en-page" lang="en">
       <PageHeading title={EN_TITLE} />
@@ -118,8 +281,9 @@ export function EnglishPage() {
 
       <h2 id="must-see">12 must-see places</h2>
       <p>
-        Each place links to its page (in Spanish) with tips, what’s nearby and directions. We never list opening hours or
-        prices because they change: check the official website before you go.
+        Each place has its own page with a local tip and directions, and there are{' '}
+        <Link to={EN_PLACES_PATH}>{EN_PLACE_IDS.length} places in English</Link> in all, from steakhouses to jazz clubs and
+        tango. We never list opening hours or prices because they change: check the official website before you go.
       </p>
       <ul className="card-list">
         {MUST_SEE.map(([id, text]) => {
@@ -130,7 +294,7 @@ export function EnglishPage() {
               <article className="card place-card" aria-labelledby={`en-${id}`}>
                 <CardPhoto src={placePhotoSrc(id)} alt={`${p.name}, ${p.barrio}`} />
                 <h3 id={`en-${id}`} className="card-title">
-                  <Link to={placePath(id)} className="card-link">
+                  <Link to={EN_PLACES[id] ? enPlacePath(id) : placePath(id)} className="card-link">
                     {p.name}
                   </Link>
                 </h3>

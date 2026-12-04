@@ -16,7 +16,7 @@ import { LegalPage } from './pages/LegalPages';
 import { MapPage } from './pages/MapPage';
 import { QuizPage } from './pages/QuizPage';
 import { RecorridosPage } from './pages/RecorridosPage';
-import { EnglishPage } from './pages/EnglishPage';
+import { EnglishRoute } from './pages/EnglishPage';
 import { AgendaNearby } from './pages/AgendaNearby';
 import { ssrComponents } from './ssrComponents';
 
@@ -28,7 +28,7 @@ ssrComponents.Salida = SalidaPage;
 ssrComponents.How = HowItWorksPage;
 ssrComponents.Search = SearchPage;
 ssrComponents.Legal = LegalPage;
-ssrComponents.English = EnglishPage;
+ssrComponents.English = EnglishRoute;
 ssrComponents.Nearby = AgendaNearby;
 ssrComponents.Map = MapPage;
 ssrComponents.Quiz = QuizPage;

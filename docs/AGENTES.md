@@ -66,4 +66,5 @@ Un lugar nuevo no está terminado hasta que:
 4. Tiene foto real del lugar de Wikimedia Commons con crédito (`scripts/place-photos.mjs`), o `photo: false` si no hay una buena. Nunca una foto de otro lugar.
 5. Se miró en el celular y en modo oscuro. El sitemap, llms.txt, la página del lugar y su JSON-LD se arman solos con el build.
 6. Si su tipo tiene lista (`src/places/typePages.ts`, /lugares/tipo/…), entra solo; jazz va por id (sumalo a `ids`). Cuando un tipo sin lista llega a 5 lugares (peñas, stand-up, terrazas), se le arma la suya con intro propia. El grupo del filtro (comer, noche, cultura, aire libre, actividades) sale del tipo (`groupOf`); un tipo nuevo tiene que estar ahí o el typecheck falla.
+7. Si el lugar tiene ficha en inglés (`src/places/en.ts`, /en/places/…) y cambia su ficha en español, se actualiza la traducción (sin agregar datos). Si un lugar sale del sitio, sale también de `en.ts` (el test lo exige).
 La investigación cruda de cada tanda queda en `content/research/`.

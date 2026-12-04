@@ -108,7 +108,7 @@ export type Route =
   | { name: 'places'; id?: string; barrio?: string; tipo?: string }
   | { name: 'blog'; slug?: string; tag?: string }
   | { name: 'search' }
-  | { name: 'en' }
+  | { name: 'en'; place?: string; list?: boolean }
   | { name: 'legal'; page: string }
   | { name: 'not-found' };
 
@@ -130,6 +130,9 @@ export function matchRoute(path: string): Route {
   const recorrido = /^\/recorridos\/([a-z0-9-]+)$/.exec(clean);
   if (recorrido?.[1]) return { name: 'recorridos', slug: recorrido[1] };
   if (clean === '/en') return { name: 'en' };
+  if (clean === '/en/places') return { name: 'en', list: true };
+  const enPlace = /^\/en\/places\/([a-z0-9-]+)$/.exec(clean);
+  if (enPlace?.[1]) return { name: 'en', place: enPlace[1] };
   if (clean === '/quienes-somos' || clean === '/privacidad' || clean === '/terminos') return { name: 'legal', page: clean.slice(1) };
   if (clean === '/lugares') return { name: 'places' };
   const tipo = /^\/lugares\/tipo\/([a-z0-9-]+)$/.exec(clean);

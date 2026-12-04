@@ -13,7 +13,7 @@ export interface TypePage {
   intro: string;
   /** La pregunta principal, como la buscaría alguien (“¿Dónde comer pizza en Buenos Aires?”). */
   question: string;
-  /** Qué lugares entran: por tipo o por id. */
+  /** Qué lugares entran: los de esos tipos y, además, esos ids. */
   kinds?: readonly PlaceKind[];
   ids?: readonly string[];
 }
@@ -117,6 +117,7 @@ export const TYPE_PAGES: readonly TypePage[] = [
       'Para salir con amigos y hacer algo distinto: bares de fichines y pinball, juegos de mesa, bowling, salas de escape y realidad virtual. Funcionan bien para grupos, cumpleaños y días de lluvia. La mayoría pide reserva para las salas.',
     question: '¿Qué hacer con amigos en Buenos Aires además de ir a un bar?',
     kinds: ['Juegos'],
+    ids: ['eureka-escape', 'escape-games', 'club-del-escape', 'laser-games', 'paloko-bowling'],
   },
   {
     slug: 'museos',
@@ -144,11 +145,11 @@ export const typePageBySlug = (slug: string) => TYPE_PAGES.find((t) => t.slug ==
 
 /** Lugares de una página por tipo. */
 export function placesOfType(t: TypePage): Place[] {
-  return PLACES.filter((p) => (t.ids ? t.ids.includes(p.id) : t.kinds?.includes(p.kind)));
+  return PLACES.filter((p) => (t.kinds?.includes(p.kind) || t.ids?.includes(p.id)));
 }
 
 /** La página por tipo de un lugar (si tiene). */
-export const typePageOf = (p: Place) => TYPE_PAGES.find((t) => (t.ids ? t.ids.includes(p.id) : t.kinds?.includes(p.kind))) ?? null;
+export const typePageOf = (p: Place) => TYPE_PAGES.find((t) => (t.kinds?.includes(p.kind) || t.ids?.includes(p.id))) ?? null;
 
 /** Grupo del mapa para “Ver en el mapa” (todas las de una página caen en el mismo). */
 export const typeGroup = (t: TypePage): PlaceGroup => groupOf(placesOfType(t)[0]!.kind);

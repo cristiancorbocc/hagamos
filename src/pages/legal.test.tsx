@@ -38,7 +38,7 @@ describe('página en inglés', () => {
     renderAt('/en');
     expect(screen.getByRole('heading', { level: 1 })).toHaveTextContent('Things to do in Buenos Aires');
     expect(screen.getByRole('table')).toBeInTheDocument();
-    expect(screen.getByRole('link', { name: 'Teatro Colón' })).toHaveAttribute('href', '/lugares/teatro-colon');
+    expect(screen.getByRole('link', { name: 'Teatro Colón' })).toHaveAttribute('href', '/en/places/teatro-colon');
     expect(document.documentElement.lang).toBe('en');
     const page = seoPages([], []).find((p) => p.path === '/en')!;
     expect(headTags(page)).toContain('hreflang="es-AR" href="https://www.chehagamos.com/de-visita"');

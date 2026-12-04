@@ -10,12 +10,15 @@ import { barrioSlug } from '../events/zones';
 import { BARRIO_INTROS } from '../places/details';
 import { PLACES } from '../places/places';
 import { TYPE_PAGES } from '../places/typePages';
+import { EN_PLACE_IDS } from '../places/en';
 import { AGENDA_EVENTS } from '../events/agenda';
 
 const PLACE_PAGES = [
   ...PLACES.map((p) => [`/lugares/${p.id}`, `lugares/${p.id}.html`]),
   ...Object.keys(BARRIO_INTROS).map((b) => [`/barrios/${barrioSlug(b)}`, `barrios/${barrioSlug(b)}.html`]),
   ...TYPE_PAGES.map((t) => [`/lugares/tipo/${t.slug}`, `lugares/tipo/${t.slug}.html`]),
+  ['/en/places', 'en/places.html'],
+  ...EN_PLACE_IDS.map((id) => [`/en/places/${id}`, `en/places/${id}.html`]),
 ];
 const TAGS_USED = BLOG_TAG_IDS.filter((t) => POSTS.some((p) => p.status === 'published' && (p.lang ?? 'es') === 'es' && p.tags?.includes(t)));
 import { FAQ } from './faq';
