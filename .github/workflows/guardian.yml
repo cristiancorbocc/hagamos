@@ -39,7 +39,7 @@ jobs:
         with:
           name: capturas-produccion
           path: qa-capturas/
-          retention-days: 14
+          retention-days: 3
       - name: Guardar el reporte
         run: |
           if [ -z "$(git status --porcelain -- content/guardian)" ]; then

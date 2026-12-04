@@ -39,8 +39,8 @@ jobs:
       # Lighthouse en celular: SEO, accesibilidad y buenas prácticas tienen que dar 95+ (la velocidad avisa si baja de 85).
       - run: npx -y @lhci/cli@0.15.1 autorun
       - uses: actions/upload-artifact@v4
-        if: always()
+        if: failure()
         with:
           name: capturas-celular-y-compu
           path: qa-capturas/
-          retention-days: 14
+          retention-days: 3
