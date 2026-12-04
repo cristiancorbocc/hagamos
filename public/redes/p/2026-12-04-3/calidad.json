@@ -1,0 +1,17 @@
+{
+  "fotos": [
+    {
+      "photo": "/lugares/jardin-botanico.webp",
+      "source": "3840×2881",
+      "upscale": 0.28,
+      "mode": "sangre"
+    },
+    {
+      "photo": "/lugares/feria-plaza-francia.webp",
+      "source": "1280×960",
+      "upscale": 0.84,
+      "mode": "sangre"
+    }
+  ],
+  "maxUpscale": 1.15
+}

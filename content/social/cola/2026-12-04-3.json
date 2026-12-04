@@ -1,0 +1,35 @@
+{
+  "date": "2026-12-04",
+  "publishAt": "08:00",
+  "pillar": "¿Esto o esto?",
+  "formato": "versus",
+  "estilo": "naranja",
+  "music": "bossa-antigua",
+  "link": "https://www.chehagamos.com/agenda/gratis",
+  "sources": ["src/places/places.ts#jardin-botanico", "src/places/places.ts#feria-plaza-francia", "src/places/details.ts#feria-plaza-francia"],
+  "experimento": {
+    "hipotesis": "Una elección A o B entre dos planes gratis, publicada el viernes a la mañana, genera más comentarios que una lista, porque se contesta con una letra y se decide el finde.",
+    "cambio": "Formato versus con dos planes gratis y turno de las 08:00"
+  },
+  "slides": [
+    { "kind": "cover", "title": "Finde sin gastar: ¿cuál elegís?" },
+    { "kind": "item", "title": "Jardín Botánico", "lines": ["Invernaderos y sombra en Palermo."], "photo": "/lugares/jardin-botanico.webp", "credit": "Foto: Felipe Restrepo Acosta / Wikimedia Commons (CC BY-SA 4.0)" },
+    { "kind": "item", "title": "Feria de Plaza Francia", "lines": ["Artesanos y mate en Recoleta."], "photo": "/lugares/feria-plaza-francia.webp", "credit": "Foto: Galio / Wikimedia Commons (dominio público)" },
+    { "kind": "closing", "title": "Comentá A o B", "subtitle": "Más planes gratis en chehagamos.com" }
+  ],
+  "instagram": {
+    "format": "reel",
+    "caption": "Finde sin gastar: ¿Jardín Botánico (A) o Feria de Plaza Francia (B)? El Botánico tiene invernaderos y sombra en Palermo; la feria, artesanos y gente tirada en el pasto en Recoleta. Comentá A o B 👇\n\nMás planes gratis en chehagamos.com (link en la bio).\n\n#buenosaires #planesgratis #quehacerenbuenosaires #jardinbotanico",
+    "alt": [
+      "Portada: Finde sin gastar, ¿cuál elegís?",
+      "Invernadero de hierro y vidrio del Jardín Botánico en Palermo.",
+      "Plaza Intendente Alvear, donde funciona la feria de Plaza Francia, en Recoleta.",
+      "Cierre: comentá A o B. Más planes gratis en chehagamos.com."
+    ]
+  },
+  "tiktok": {
+    "format": "video",
+    "title": "Finde sin gastar: ¿Jardín Botánico o Feria de Plaza Francia?",
+    "caption": "Finde sin gastar: ¿A (Jardín Botánico) o B (Feria de Plaza Francia)? Comentá una letra. Más planes gratis en chehagamos.com #buenosaires #planesgratis #quehacerenbuenosaires"
+  }
+}

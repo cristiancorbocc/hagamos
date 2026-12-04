@@ -1,0 +1,35 @@
+{
+  "formato": "versus",
+  "segments": [
+    {
+      "bg": "public/redes/p/2026-12-04-3/formato/01-fondo.jpg",
+      "seconds": 6.5,
+      "motion": "in",
+      "slide": 0,
+      "overlay": "public/redes/p/2026-12-04-3/formato/01-texto.png"
+    },
+    {
+      "bg": "public/redes/p/2026-12-04-3/formato/02-fondo.jpg",
+      "seconds": 2.6,
+      "motion": "none",
+      "slide": 1
+    }
+  ],
+  "calidad": {
+    "fotos": [
+      {
+        "photo": "/lugares/jardin-botanico.webp",
+        "source": "3840×2881",
+        "upscale": 0.37,
+        "mode": "sangre"
+      },
+      {
+        "photo": "/lugares/feria-plaza-francia.webp",
+        "source": "1280×960",
+        "upscale": 1.1,
+        "mode": "sangre"
+      }
+    ],
+    "maxUpscale": 1.15
+  }
+}
