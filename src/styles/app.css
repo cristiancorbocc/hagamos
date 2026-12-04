@@ -3656,7 +3656,7 @@ h3,
   padding: 8px 14px;
   border-radius: 999px;
   border: 1px solid var(--border);
-  background: #fff;
+  background: var(--surface);
   color: var(--ink);
   font-size: 0.9375rem;
   text-decoration: none;
@@ -3707,7 +3707,7 @@ h3,
 }
 
 .hero-action:hover {
-  background: #fff;
+  background: var(--surface);
 }
 
 .hero-action__title {
