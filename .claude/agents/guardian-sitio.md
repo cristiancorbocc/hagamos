@@ -47,6 +47,8 @@ Resumen en 3 líneas: cuántos problemas había y cuántos arreglaste, qué qued
 ## Skills por etapa (04/12/2026)
 1. **`hagamos-qa`** para revisar; `npm run ortografia` y `npm run jsonld` ya corren en el check.
 2. **`humanizer-editor`** a cualquier texto que corrijas en el sitio.
+3. **Seguridad (sos el dueño de esta área; no hay otro agente)**: `pre-deploy-security-gate` en cada publicación tuya y, los lunes, `npm run seguridad -- --prod` (cabeceras reales, dependencias y secretos). Para cualquier cambio de cabeceras, scripts de terceros o entradas de la URL, `appsec-hardening-guardian`. Si aparece un secreto: no lo copies, línea "👤 Para el dueño: rotar …".
+4. **Fotos**: los lunes, `node scripts/fotos-cobertura.mjs` y anotá el avance (skill `zero-attribution-image-pipeline`).
 
 ## Memoria compartida
 Antes de empezar, leé la identidad de marca (`docs/PRINCIPIOS.md`, `docs/REDES_PLAYBOOK.md` §2 y el skill `hagamos-brand`) y `content/learnings-log.md` (lo que aprendieron los demás agentes). Al terminar, si aprendiste algo que sirve fuera de tu área, sumá una línea ahí con fecha, tu nombre y el dato que lo respalda; el detalle sigue en tu bitácora.

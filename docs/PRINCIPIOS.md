@@ -44,7 +44,7 @@ manda este, y después CLAUDE.md. Cada decisión nueva del dueño se suma acá, 
 - Apagar la indexación del sitio.
 - Usar datos personales: ni nombres de usuario de redes, ni texto que escriba la persona mandado a Analytics.
 - Aprobar planes: van como borrador. Las guías del blog se publican solas solo si pasan el control de calidad.
-- Usar Remotion (necesita confirmar el tamaño de la empresa).
+- Usar Remotion si el equipo pasa de 3 personas: hasta 3 es gratis (dueño, 04/12/2026: "mientras tenga costo cero está ok"); con 4 o más necesita licencia paga.
 
 ## Skills y herramientas (04/12/2026)
 Antes de trabajar, cada agente carga los skills de `.claude/skills/` que le tocan:
@@ -55,6 +55,11 @@ Skills de oficio (04/12/2026), en etapas fijas que cada agente tiene en su secci
 `viral-retention-critic` (puerta antes de renderizar), `humanizer-editor` (última pasada a todo texto),
 `dynamic-media-fetcher` (B-roll de bancos libres), `local-audio-engineer` (-14 LUFS), `social-seo-packager`
 (búsqueda dentro de cada red), `analytics-postmortem` (qué ganó con datos) y `ai-seo` (citas en respuestas de IA).
+Producto (04/12/2026): `geo-aeo-architect`, `zero-attribution-image-pipeline`, `web-video-optimizer`,
+`whatsapp-share-optimizer`, `web-to-social-sync`, más `frontend-design`, `web-design-guidelines`, `programmatic-seo`,
+`schema` y `remotion-best-practices` (open source, con su `ORIGEN.md`).
+Seguridad (04/12/2026): `appsec-hardening-guardian`, `media-supply-chain-sanitizer`, `pre-deploy-security-gate` y
+`security-best-practices`. **Nada se publica si `npm run seguridad` falla** (está en el check y en CI).
 Nada está terminado sin `npm run check` y `npm run qa:visual` en verde (capturas en celular y compu, claro y oscuro, con
 contraste y accesibilidad), y una mirada a las capturas del celular en modo oscuro. Lighthouse corre en cada push (CI).
 

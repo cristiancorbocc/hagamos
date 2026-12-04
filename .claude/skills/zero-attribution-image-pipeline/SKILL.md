@@ -1,0 +1,49 @@
+---
+name: zero-attribution-image-pipeline
+description: Use when a Che, hagamos place, agenda item or plan has no photo, or when a photo depends on a license that requires visible credit (CC BY, CC BY-SA). Audits coverage, searches free no-attribution banks (Pixabay, Pexels), falls back to a brand editorial placard drawn by code, and outputs 640x400 WebP under 80 KB.
+---
+
+# Fotos sin crédito obligatorio
+
+Objetivo: que **ningún lugar ni actividad quede sin imagen** y que, con el tiempo, las tarjetas no necesiten texto de
+crédito. Se fusiona con las reglas de fotos de `hagamos-lugares` (manda sobre esta skill) y con
+`media-supply-chain-sanitizer` (seguridad de cada descarga).
+
+## Lo que la ley no deja hacer (leer primero)
+- **Una foto CC BY o CC BY-SA siempre lleva crédito.** No se le saca el crédito a una foto de Commons con esas
+  licencias: primero se **reemplaza la foto** (por una sin atribución o por la placa) y recién ahí desaparece su crédito.
+- El crédito puede estar en una página central de créditos con un link discreto desde la imagen (hoy:
+  `/lugares#creditos-fotos`). Achicar ese link es una decisión de diseño que **aprueba el dueño**; borrarlo, no.
+- **Unsplash no se usa**: su API exige crédito visible al fotógrafo y servir la imagen desde sus servidores.
+- **Pexels**: la licencia no exige crédito, pero su API pide mostrar que la foto es de Pexels donde se pueda: lo
+  guardamos en la ficha de créditos.
+- **Pixabay**: sin crédito obligatorio. Tiene fotos hechas con IA: **cada foto se mira** y la que parezca IA no va.
+
+## Las reglas de siempre (no se negocian)
+- **Nada generado por IA**, nada de Google Maps, nada de fotos de las fuentes (sitios de los lugares).
+- **Una foto de banco casi nunca muestra ESE lugar.** Si no es el lugar exacto, se marca "Foto ilustrativa" (es
+  verdad, no es crédito: se mantiene). Para un lugar concreto, mejor la placa editorial que una foto de otro bar.
+- **Nunca se repite una foto** en una misma página ni entre tarjetas vecinas.
+- **Se mira cada foto** antes de usarla (entera, no la miniatura).
+
+## Pasos
+1. **Auditar**: `node scripts/fotos-cobertura.mjs` → `content/fotos/cobertura.md` (lugares y
+   actividades sin foto, licencias que piden crédito, fotos de más de 80 KB).
+2. **Nivel 1, banco sin atribución**: `node scripts/fotos-libres.mjs "<lugar o tema> Buenos Aires" --id <lugar> --bajar`
+   → `tmp-fotos/<id>-N.webp` (640×400, < 80 KB, sin metadatos) y `tmp-fotos/<id>.json` con fuente, autor y página.
+   Claves: `PIXABAY_API_KEY` (secreto de GitHub ya cargado) y `PEXELS_API_KEY` (cuenta gratis: la crea el dueño).
+3. **Nivel 2, placa editorial**: si no hay foto real que sirva,
+   `node scripts/fotos-placa.mjs <id> "<nombre>" "<barrio>" "<tipo>" --salida public/fotos/placas`.
+   Dibujada con código con los colores y la tipografía de la marca: es nuestra, no lleva crédito y no es IA.
+4. **Publicar**: la foto elegida va a `public/lugares/<id>.webp` (o al banco), su registro de licencia a
+   `src/places/photos.ts` con `license: "Pixabay"`/`"Pexels"`/`"CC0"`, y `npm run check` en verde.
+5. **Medir**: volver a correr la auditoría y anotar el avance en `content/learnings-log.md`.
+
+## Tamaño y CLS
+WebP 640×400 (el tamaño fijo de `CardPhoto`, con `width`/`height` en el HTML), < 80 KB, `loading="lazy"` salvo la
+foto principal. `toWebp()` de `scripts/lib/media-safety.mjs` lo hace solo.
+
+## Estado (04/12/2026)
+108 de 213 lugares sin foto; 91 de los 105 con foto dependen de CC BY o CC BY-SA. Agenda: 90 de 261 actividades sin
+foto (el banco se agota porque nunca se repite una foto). El reemplazo masivo y el cambio de las tarjetas esperan el OK
+del dueño (ver `docs/PLAN_PRODUCTO_SEGURIDAD.md`).

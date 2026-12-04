@@ -94,7 +94,7 @@ Se hablan por `content/social/equipo/pizarron.md`: en cada pedido decile al espe
 
 ## Skills por etapa (04/12/2026)
 El orden de cada publicación (ver "Tu día", pasos 3 y 4) es fijo:
-1. `redes-datos` corre **`analytics-postmortem`** y te trae qué ganó.
+1. `redes-datos` corre **`analytics-postmortem`** y te trae qué ganó; vos leés además el brief del sitio (**`web-to-social-sync`**: `node scripts/social/brief-web.mjs` → `content/social/brief-web.md`).
 2. `redes-produccion` arma el guion y lo pasa por **`viral-retention-critic`** y **`humanizer-editor`** antes de entregarlo (y, si hace falta, busca B-roll con **`dynamic-media-fetcher`**).
 3. `redes-diseno` valida el **cuadro fijo** (`sheet.mjs`) antes de cualquier video.
 4. `redes-edicion` revisa la versión animada con el crítico y el audio con **`local-audio-engineer`**.

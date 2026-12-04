@@ -37,6 +37,8 @@ jobs:
       - run: npm run ortografia
       # Datos estructurados: las reglas de Google para cada tipo, en el JSON-LD de todas las páginas.
       - run: npm run jsonld
+      # Seguridad: secretos en git y en lo publicado, cabeceras, security.txt y dependencias con fallas altas.
+      - run: npm run seguridad
       # Revisión visual: celular y compu, claro y oscuro (desbordes, consola, contraste y accesibilidad con axe).
       - run: npx playwright install --with-deps chromium
       - run: npm run qa:visual

@@ -35,6 +35,39 @@ El social media manager es el jefe: decide el plan y aprueba. Llama a siete espe
 
 Trabajan como equipo: reunión diaria con pizarrón compartido (`content/social/equipo/pizarron.md`), revisión cruzada y retro los lunes, todo con datos de las redes y del sitio. Ver `docs/EQUIPO_REDES.md`. Las instrucciones de cada uno están en `.claude/agents/redes-*.md`. Las reglas de marca y contenido son una sola, las de `social-media-manager.md`.
 
+## Mapa del equipo por área (04/12/2026)
+
+Tres áreas, un responsable por tarea. Si dos agentes podrían hacer lo mismo, manda esta tabla.
+
+| Área | Quién | Corre | Es dueño de | No toca |
+|---|---|---|---|---|
+| **Marketing (redes)** | `social-media-manager` (jefe) | Nube, 06:00 | Plan del día, aprobación final, comentarios | Código del sitio |
+| | `redes-datos` | Dentro del SMM | Métricas, post-mortem a 48 h, visitas que traen las redes | Producción |
+| | `redes-produccion` | Dentro del SMM | Guion, datos con fuente, B-roll | Diseño y publicación |
+| | `redes-diseno` | Dentro del SMM | Cuadro fijo (placas) | Ritmo y audio |
+| | `redes-edicion` | Dentro del SMM | Versión animada, ritmo, audio | Textos |
+| | `redes-instagram`, `-tiktok`, `-youtube`, `-facebook` | Dentro del SMM | Empaquetado y SEO de su red | Las otras redes |
+| **Producto (web)** | Rutina "mejora diaria" | Nube, 09:00 | Lugares, fotos, UX, blog, código nuevo | Agenda y redes |
+| | `curador-agenda` | Nube, 08:00 | `content/curated-events.json` (agenda investigada) | Código |
+| | `analista-seo-geo` | Nube, lun y jue | Prioridades (`content/seo/prioridades.md`) y títulos/descripciones de páginas existentes | Páginas nuevas (las hace la mejora diaria) |
+| | Robots de GitHub | Actions | Agenda importada, analytics, avisos a buscadores, resumen semanal | — |
+| **Seguridad y salud** | `guardian-sitio` (+ robot de las 06:00) | Nube, 06:30 | Lo roto en producción **y la seguridad** (control previo, cabeceras, dependencias, secretos) | Funciones nuevas |
+| | CI (`ci.yml`) | Cada push | Check completo, `npm run seguridad`, revisión visual y Lighthouse | — |
+
+### Superposiciones que había y cómo quedan
+- **Analista vs. mejora diaria** (los dos tocaban SEO): el analista decide y solo ajusta títulos y descripciones de
+  páginas que ya existen; las páginas y guías nuevas las construye la mejora diaria con `geo-aeo-architect`.
+- **Diseño vs. edición** (los dos revisaban el video): diseño aprueba el cuadro fijo; edición, la versión animada y el
+  audio. Nadie renderiza un video con una placa sin aprobar.
+- **Guardián vs. mejora diaria** (los dos tocan código): el guardián solo arregla lo roto y la seguridad; no suma
+  funciones. Lo nuevo es de la mejora diaria.
+- **Seguridad sin dueño**: ahora es del guardián, sin sumar un agente ni una rutina (costo cero).
+- **Propuesta pendiente del dueño**: unir los cuatro especialistas por red en uno solo (`redes-empaquetado`) con una
+  sección por red. Hacen el mismo trabajo con reglas distintas; uniéndolos, el SMM llama 1 agente en vez de 4 por día.
+
+Todos leen la marca (`docs/PRINCIPIOS.md`, `docs/REDES_PLAYBOOK.md` §2) y `content/learnings-log.md`, y escriben ahí lo
+que sirve a los demás.
+
 ## 👤 Lo que necesita el dueño (una sola vez)
 
 1. **Darle internet al entorno de la nube.** El entorno "Default" no abre sitios externos: la búsqueda web funciona,

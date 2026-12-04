@@ -157,7 +157,8 @@ export function MapPage({ now }: { now?: Date }) {
       markers.current = pins.map((p) =>
         L.circleMarker([p.lat, p.lng], { ...STYLE[p.kind], className: `map-dot map-dot--${p.kind}` })
           .bindPopup(popupHtml(p, today), { maxWidth: 280, minWidth: 220, autoPanPadding: [16, 16] })
-          .bindTooltip(p.kind === 'place' ? p.place.name : p.venue, { direction: 'top', offset: [0, -8] })
+          // Leaflet mete el texto del tooltip como HTML: se escapa (el nombre de la sala viene de fuentes externas).
+          .bindTooltip(esc(p.kind === 'place' ? p.place.name : p.venue), { direction: 'top', offset: [0, -8] })
           .addTo(m),
       );
     });

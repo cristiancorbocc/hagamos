@@ -11,6 +11,7 @@
 //   → content/social/broll/<fecha>[-N].json con los candidatos; con --bajar, el mejor de cada escena en tmp-broll/.
 import { mkdirSync, writeFileSync } from 'node:fs';
 import { clipsFrom, MIN_H, searchUrl } from './videos-banco.mjs';
+import { safeDownload } from '../lib/media-safety.mjs';
 
 const COMMONS = 'https://commons.wikimedia.org/w/api.php';
 const COVERR = 'https://api.coverr.co/videos';
@@ -122,14 +123,16 @@ if (process.argv[1]?.endsWith('broll.mjs')) {
     for (const [i, r] of result.entries()) {
       const best = r.candidatos[0];
       if (!best) continue;
-      const res = await fetch(best.url, { headers: { 'User-Agent': UA } });
-      if (!res.ok) {
-        console.log(`no se pudo bajar ${best.url}: HTTP ${res.status}`);
+      // Solo bancos permitidos y archivos que de verdad son video (scripts/lib/media-safety.mjs).
+      let got;
+      try {
+        got = await safeDownload(best.url, { kind: 'video', headers: { 'User-Agent': UA } });
+      } catch (e) {
+        console.log(`no se bajó ${best.url}: ${e.message}`);
         continue;
       }
-      const ext = best.url.split('?')[0].split('.').pop()?.toLowerCase() ?? 'mp4';
-      const file = `tmp-broll/${stem}/${String(i + 1).padStart(2, '0')}.${ext}`;
-      writeFileSync(file, Buffer.from(await res.arrayBuffer()));
+      const file = `tmp-broll/${stem}/${String(i + 1).padStart(2, '0')}.${got.type}`;
+      writeFileSync(file, got.buf);
       console.log(`bajado: ${file} (${best.width}×${best.height}, ${best.credit})`);
     }
   }

@@ -1,0 +1,124 @@
+# Cobertura de fotos (2026-12-04)
+
+Generado por `node scripts/fotos-cobertura.mjs` (skill `zero-attribution-image-pipeline`). No editar a mano.
+
+| | Total | Sin foto | Con licencia que pide crédito |
+|---|---|---|---|
+| Lugares | 213 | 108 (51 %) | 91 |
+| Actividades de la agenda | 261 | 90 (34 %) | ver banco |
+| Banco de fotos (`public/fotos/pool`) | 236 | — | 212 |
+
+- Licencias de las fotos de lugares: CC BY-SA: 68 · CC BY: 23 · Sin atribución: 14.
+- Licencias del banco: CC BY-SA: 166 · CC BY: 46 · Sin atribución: 24.
+- Actividades con foto real de su sala: 39; con foto ilustrativa: 132.
+- Fotos de más de 80 KB: 9 (public/lugares/barrancas-belgrano.webp (82 KB), public/lugares/museo-de-la-inmigracion.webp (91 KB), public/lugares/museo-fernandez-blanco.webp (93 KB), public/fotos/pool/blog-3-days-in-buenos-aires-01.webp (81 KB), public/fotos/pool/blog-que-hacer-en-recoleta-01.webp (88 KB), public/fotos/pool/blog-que-hacer-un-dia-de-calor-en-buenos-aires-01.webp (82 KB), public/fotos/pool/feria-04.webp (97 KB), public/fotos/pool/paseo-06.webp (87 KB), public/fotos/pool/sala-teatro-colon-05.webp (103 KB)).
+
+## Lugares sin foto
+- las-violetas
+- cafe-de-los-angelitos
+- la-biela
+- bar-el-federal
+- 36-billares
+- floreria-atlantico
+- don-julio
+- el-preferido-de-palermo
+- la-catedral-club
+- salon-canning
+- la-viruta
+- niceto-club
+- bar-conde
+- cafe-rivas
+- confiteria-el-greco
+- cafe-plaza-caballito
+- josephinas-cafe
+- la-orquidea
+- la-escuela-nunez
+- bar-portuario
+- boca-a-boca
+- bar-via-71
+- la-opera-corrientes
+- cafe-cortazar
+- el-destello
+- pinbar10
+- doda
+- jobs-nunez
+- game-house
+- lumiverse
+- vr-parque
+- v-once-escalada
+- campo-golf-ciudad
+- paracaidismo-lobos
+- the-argentine-experience
+- teatro-ciego
+- palacio-libertad
+- museo-del-humor
+- parque-de-los-ninos
+- el-desnivel
+- la-brigada
+- el-ferroviario
+- la-cabrera
+- arde
+- el-puentecito
+- el-obrero
+- club-eros
+- albamonte
+- el-imparcial
+- corrales
+- el-globito
+- el-tabano
+- la-cocina-de-batatas
+- angelin
+- burgio
+- la-mezzetta
+- pirilo
+- saverio
+- scannapieco
+- el-piave
+- la-veneziana-caballito
+- tufic
+- negro-cueva-de-cafe
+- ciro-puerto-madero
+- cuervo-cafe
+- ninina
+- rita-specialty-coffee
+- zulu-haus
+- grau-cebicheria
+- kuro-kuma
+- tres-monos
+- victor-audio-bar
+- presidente-bar
+- puerta-uno
+- sesh-bar
+- acuario-bar
+- crystal-bar
+- alvear-roof-bar
+- bocanada
+- geppetto-bar
+- buller
+- rabieta
+- hormiga-negra-almagro
+- penon-del-aguila-puerto-madero
+- cerveceria-unterturkheim
+- desarmadero
+- bebop-club
+- virasoro-bar
+- jazz-voyeur
+- prez-jazz-club
+- swing-city
+- cafe-berlin
+- torquato-tasso
+- taburete-club-de-comedia
+- stand-up-club
+- la-paila
+- la-morena
+- pulperia-argentina
+- club-gricel
+- club-villa-malcolm
+- salon-marabu
+- los-laureles
+- crobar
+- mandarine-park
+- el-querandi
+- la-ventana
+- madero-tango
+- museo-de-los-ninos-abasto

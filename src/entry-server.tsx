@@ -3,6 +3,8 @@
 
 import { renderToString } from 'react-dom/server';
 import { openDataFiles } from './seo/openData';
+import { photoCoverage } from './photos/coverage';
+import { POSTS } from './blog/posts';
 import { markdownFiles } from './seo/markdown';
 import { App } from './App';
 import { BlogRoute } from './pages/BlogPage';
@@ -63,4 +65,4 @@ export function weekendFeedFile(): [string, string] {
   return [WEEKEND_FEED_PATH, weekendFeed(CURRENT_EVENTS, days, SITE_URL)];
 }
 
-export { AGENDA_EVENTS, AVAILABLE_MISSIONS, headersFile, llmsTxt, markdownFiles, openDataFiles, renderDocument, robotsTxt, seoPages, sitemapXml };
+export { AGENDA_EVENTS, AVAILABLE_MISSIONS, POSTS, photoCoverage, headersFile, llmsTxt, markdownFiles, openDataFiles, renderDocument, robotsTxt, seoPages, sitemapXml };

@@ -1,0 +1,103 @@
+import { describe, expect, it } from 'vitest';
+// @ts-expect-error módulo JS de scripts sin tipos
+import { checkUrl, safeDownload, sniffType } from '../../scripts/lib/media-safety.mjs';
+// @ts-expect-error módulo JS de scripts sin tipos
+import { pexelsPhotos, pixabayPhotos, pixabayUrl, rankPhotos } from '../../scripts/fotos-libres.mjs';
+// @ts-expect-error módulo JS de scripts sin tipos
+import { BRAND, paletteFor, placaSvg, wrap } from '../../scripts/fotos-placa.mjs';
+// @ts-expect-error módulo JS de scripts sin tipos
+import { coverageMarkdown } from '../../scripts/fotos-cobertura.mjs';
+import { licenseFamily, noAttribution, photoCoverage } from './coverage';
+import { AGENDA_EVENTS } from '../events/agenda';
+
+const bytes = (...b: number[]) => Buffer.concat([Buffer.from(b), Buffer.alloc(16)]);
+
+describe('descargas seguras (media-supply-chain-sanitizer)', () => {
+  it('solo https, solo bancos permitidos, sin IPs ni usuarios en la URL', () => {
+    expect(checkUrl('https://upload.wikimedia.org/a.jpg')).toBeNull();
+    expect(checkUrl('https://images.pexels.com/photos/1/a.jpeg')).toBeNull();
+    expect(checkUrl('http://upload.wikimedia.org/a.jpg')).toMatch(/https/);
+    expect(checkUrl('https://evil.example.com/a.jpg')).toMatch(/no permitido/);
+    expect(checkUrl('https://169.254.169.254/latest/meta-data')).toMatch(/IP/);
+    expect(checkUrl('https://user:pass@cdn.pixabay.com/a.jpg')).toMatch(/usuario/);
+    expect(checkUrl('https://cdn.pixabay.com:8443/a.jpg')).toMatch(/puerto/);
+    expect(checkUrl('https://upload.wikimedia.org.evil.com/a.jpg')).toMatch(/no permitido/);
+  });
+
+  it('mira los primeros bytes: un SVG o un HTML disfrazado de .jpg no pasa', () => {
+    expect(sniffType(bytes(0xff, 0xd8, 0xff, 0xe0))).toBe('jpg');
+    expect(sniffType(Buffer.concat([Buffer.from('RIFF'), Buffer.alloc(4), Buffer.from('WEBPVP8 ')]))).toBe('webp');
+    expect(sniffType(Buffer.concat([Buffer.alloc(4), Buffer.from('ftypisom'), Buffer.alloc(8)]))).toBe('mp4');
+    expect(sniffType(Buffer.from('<svg xmlns="http://www.w3.org/2000/svg"><script>alert(1)</script></svg>'))).toBeNull();
+    expect(sniffType(Buffer.from('<!doctype html><html>…</html>'))).toBeNull();
+    expect(sniffType(bytes(0x4d, 0x5a, 0x90, 0x00))).toBeNull(); // ejecutable de Windows
+  });
+
+  it('revisa cada redirección y rechaza el archivo que no es lo que dice', async () => {
+    const res = (status: number, body: Buffer, headers: Record<string, string> = {}) => new Response(new Uint8Array(body), { status, headers });
+    const redirectOut = async () => res(302, Buffer.alloc(0), { location: 'https://evil.example.com/x.jpg' });
+    await expect(safeDownload('https://cdn.pixabay.com/a.jpg', { fetchImpl: redirectOut })).rejects.toThrow(/no permitido/);
+    const fakeJpg = async () => res(200, Buffer.from('<html>no soy una foto</html>'));
+    await expect(safeDownload('https://cdn.pixabay.com/a.jpg', { fetchImpl: fakeJpg })).rejects.toThrow(/no es una foto/);
+    const realJpg = async () => res(200, bytes(0xff, 0xd8, 0xff, 0xe0));
+    await expect(safeDownload('https://cdn.pixabay.com/a.jpg', { fetchImpl: realJpg })).resolves.toMatchObject({ type: 'jpg' });
+    const video = async () => res(200, bytes(0xff, 0xd8, 0xff, 0xe0));
+    await expect(safeDownload('https://cdn.pixabay.com/a.mp4', { kind: 'video', fetchImpl: video })).rejects.toThrow(/no es un video/);
+  });
+});
+
+describe('fotos sin atribución (zero-attribution-image-pipeline)', () => {
+  it('distingue licencias que piden crédito', () => {
+    expect(noAttribution('CC0')).toBe(true);
+    expect(noAttribution('Public domain')).toBe(true);
+    expect(noAttribution('Pixabay')).toBe(true);
+    expect(noAttribution('CC BY-SA 4.0')).toBe(false);
+    expect(licenseFamily('CC BY-SA 4.0')).toBe('CC BY-SA');
+  });
+
+  it('Pixabay: pide solo fotos grandes y aptas; descarta ilustraciones', () => {
+    const u = new URL(pixabayUrl('k', 'bodegón Buenos Aires'));
+    expect(u.searchParams.get('image_type')).toBe('photo');
+    expect(u.searchParams.get('safesearch')).toBe('true');
+    const out = pixabayPhotos({ hits: [{ type: 'photo', largeImageURL: 'https://pixabay.com/get/a.jpg', pageURL: 'p', user: 'u', imageWidth: 1920, imageHeight: 1280 }, { type: 'illustration', largeImageURL: 'x' }] });
+    expect(out).toHaveLength(1);
+    expect(out[0]).toMatchObject({ source: 'pixabay', license: 'Pixabay' });
+  });
+
+  it('Pexels y el orden: primero apaisadas y grandes', () => {
+    const ps = pexelsPhotos({ photos: [{ src: { large2x: 'a' }, url: 'p', photographer: 'x', width: 800, height: 1200 }, { src: { large2x: 'b' }, url: 'q', photographer: 'y', width: 3000, height: 2000 }] });
+    expect(rankPhotos(ps).map((p: { url: string }) => p.url)).toEqual(['b', 'a']);
+  });
+
+  it('la placa de respaldo usa solo colores de la marca y escapa el texto', () => {
+    const svg = placaSvg({ name: 'Bar <script>alert(1)</script>', barrio: 'San Telmo', kind: 'Bar notable' });
+    expect(svg).not.toContain('<script>');
+    expect(svg).toContain('&lt;script&gt;');
+    const colors = new Set(Object.values(BRAND));
+    for (const c of svg.match(/#[0-9A-F]{6}/gi) ?? []) expect(colors.has(c.toUpperCase())).toBe(true);
+    expect(paletteFor('Parque').bg).toBe(BRAND.amarillo);
+    expect(wrap('Confitería Las Violetas de Almagro')).toHaveLength(2);
+  });
+
+  it('la cobertura cuenta todos los lugares y actividades', () => {
+    const c = photoCoverage(AGENDA_EVENTS);
+    expect(c.places.withoutPhoto.length + Object.values(c.places.byLicense).reduce((a, b) => a + b, 0)).toBe(c.places.total);
+    expect(c.events.withoutPhoto.length + c.events.illustrative + c.events.real).toBe(c.events.total);
+    expect(coverageMarkdown(c, [], '2026-12-04')).toContain('| Lugares |');
+  });
+});
+
+describe('puente web → redes (web-to-social-sync)', () => {
+  it('ordena primero lo gratis, deja afuera lo que no está en cartel y no inventa', async () => {
+    // @ts-expect-error módulo JS de scripts sin tipos
+    const { briefMarkdown, newestPost, upcoming } = await import('../../scripts/social/brief-web.mjs');
+    const ev = (id: string, start: string, end: string, free: boolean | null) => ({ id, title: id, venue: 'Sala', barrio: 'Centro', start, end, free, sourceName: 'Fuente' });
+    const list = upcoming([ev('pago', '2026-12-01', '2026-12-30', null), ev('gratis', '2026-12-01', '2026-12-30', true), ev('viejo', '2026-11-01', '2026-11-30', true), ev('futuro', '2027-01-10', '2027-01-20', true)], '2026-12-04');
+    expect(list.map((e: { id: string }) => e.id)).toEqual(['gratis', 'pago']);
+    const post = newestPost([{ slug: 'a', title: 'A', description: 'd', published: '2026-12-01', status: 'published' }, { slug: 'b', title: 'B', description: 'd', published: '2026-12-03', status: 'draft' }]);
+    expect(post.slug).toBe('a');
+    const md = briefMarkdown({ today: '2026-12-04', events: list, post });
+    expect(md).toContain('https://www.chehagamos.com/agenda/gratis');
+    expect(md).not.toMatch(/\$\s?\d/);
+  });
+});

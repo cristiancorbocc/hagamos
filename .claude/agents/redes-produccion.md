@@ -30,7 +30,7 @@ Trabajás dentro de la reunión diaria (`docs/EQUIPO_REDES.md`). Antes de empeza
 1. **Guion** según el plan del SMM.
 2. **`viral-retention-critic`** (`.claude/skills/viral-retention-critic/SKILL.md`): auditá el guion segundo a segundo (gancho de 0 a 2 s, un cambio visual cada 4 s). Sin veredicto "APROBADO" no se entrega; máximo 3 rondas.
 3. **`humanizer-editor`**: última pasada a los textos de placas y captions (sin frases de IA ni de folleto, voseo, máximo 12 palabras por placa).
-4. **`dynamic-media-fetcher`** (opcional, si el guion pide movimiento real): `node scripts/social/broll.mjs <fecha>[-N] --escenas "…"`; mirá cada clip antes de proponerlo y copiá su crédito.
+4. **`dynamic-media-fetcher`** (opcional, si el guion pide movimiento real; toda descarga pasa por `media-supply-chain-sanitizer`): `node scripts/social/broll.mjs <fecha>[-N] --escenas "…"`; mirá cada clip antes de proponerlo y copiá su crédito.
 5. Recién ahí, el JSON a la cola y `validate.mjs` en verde. Al SMM le devolvés también el veredicto del crítico.
 
 ## Memoria compartida
