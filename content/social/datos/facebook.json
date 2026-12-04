@@ -1,10 +1,19 @@
 {
-  "fetchedAt": "2026-12-03T22:44:36.898Z",
+  "fetchedAt": "2026-12-04T00:09:10.493Z",
   "account": {
     "followers": 1,
     "likes": 1
   },
   "posts": [
+    {
+      "id": "1483709388158492_122102167059566504",
+      "createdAt": "2026-12-03T22:44:51+0000",
+      "url": "https://www.facebook.com/reel/1903117954438424/",
+      "text": "Plan para hoy, gratis y a pie: ver caer el sol sobre los diques de Puerto Madero 🌇\n\nCruzá el Puente de la Mujer, caminá los docks junto al agua y, para el find",
+      "reactions": 0,
+      "comments": 0,
+      "shares": 0
+    },
     {
       "id": "1483709388158492_122102165979566504",
       "createdAt": "2026-12-03T22:43:22+0000",

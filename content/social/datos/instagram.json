@@ -1,12 +1,44 @@
 {
-  "fetchedAt": "2026-12-03T22:41:18.940Z",
+  "fetchedAt": "2026-12-04T00:09:08.586Z",
   "account": {
     "id": "17841440453287173",
-    "followers_count": 1,
-    "follows_count": 1,
-    "media_count": 5
+    "followers_count": 2,
+    "follows_count": 2,
+    "media_count": 7
   },
   "media": [
+    {
+      "id": "18023383733736875",
+      "caption": "Plan para hoy, gratis y a pie: ver caer el sol sobre los diques de Puerto Madero 🌇\n\nCruzá el Puente de la Mujer, caminá los docks junto al agua y, para el find",
+      "comments_count": 0,
+      "like_count": 0,
+      "media_type": "VIDEO",
+      "permalink": "https://www.instagram.com/reel/DggOqkFBvJB/",
+      "timestamp": "2026-12-03T22:43:41+0000",
+      "insights": {
+        "reach": 1,
+        "views": 3,
+        "saved": 0,
+        "shares": 0,
+        "total_interactions": 0
+      }
+    },
+    {
+      "id": "17995964442073000",
+      "caption": "Qué hacer en Buenos Aires este finde (4 al 6 de diciembre): 5 planes, los gratis primero.\n\n🍝 Festival de Cocina Italiana: sáb y dom, 12 a 23 h, Hipódromo de Pa",
+      "comments_count": 0,
+      "like_count": 0,
+      "media_type": "VIDEO",
+      "permalink": "https://www.instagram.com/reel/DggOe3chY75/",
+      "timestamp": "2026-12-03T22:42:06+0000",
+      "insights": {
+        "reach": 2,
+        "views": 3,
+        "saved": 0,
+        "shares": 0,
+        "total_interactions": 0
+      }
+    },
     {
       "id": "18125672947944264",
       "caption": "Qué hacer en Buenos Aires según tu gusto: jazz, colores, tranquilidad o competir. ¿Cuál es el tuyo? Guardalo para el finde y mandáselo a quien siempre dice \"hag",
@@ -16,8 +48,8 @@
       "permalink": "https://www.instagram.com/p/DggCpC9k3pQ/",
       "timestamp": "2026-12-03T20:58:09+0000",
       "insights": {
-        "reach": 0,
-        "views": 0,
+        "reach": 1,
+        "views": 1,
         "saved": 0,
         "shares": 0,
         "total_interactions": 0
@@ -32,8 +64,8 @@
       "permalink": "https://www.instagram.com/reel/DgfqHLUsA4p/",
       "timestamp": "2026-12-03T17:24:20+0000",
       "insights": {
-        "reach": 1,
-        "views": 2,
+        "reach": 2,
+        "views": 3,
         "saved": 0,
         "shares": 0,
         "total_interactions": 0
