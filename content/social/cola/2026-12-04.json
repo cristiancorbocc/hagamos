@@ -1,0 +1,37 @@
+{
+  "date": "2026-12-04",
+  "publishAt": "12:30",
+  "pillar": "¿Adiviná dónde es?",
+  "formato": "adivina",
+  "estilo": "noche",
+  "music": "tango-de-manzana",
+  "link": "https://www.chehagamos.com/mapa",
+  "sources": ["src/places/places.ts#floralis", "src/places/places.ts#ateneo-grand-splendid", "src/places/places.ts#biblioteca-nacional"],
+  "experimento": {
+    "hipotesis": "Un juego de adivinar de muy cerca, a la hora del almuerzo, retiene hasta el final y se comenta contando cuántos se sacaron.",
+    "cambio": "Formato adivina con tres íconos de Buenos Aires y cierre que lleva al mapa"
+  },
+  "slides": [
+    { "kind": "cover", "title": "¿Cuántos sacás de 3?", "subtitle": "Lugares de Buenos Aires, de muy cerca." },
+    { "kind": "item", "title": "Floralis Genérica", "lines": ["La flor gigante de metal", "Recoleta"], "photo": "/lugares/floralis.webp", "credit": "Foto: Deensel / Wikimedia Commons (CC BY 2.0)" },
+    { "kind": "item", "title": "El Ateneo Grand Splendid", "lines": ["Una librería dentro de un teatro", "Recoleta"], "photo": "/lugares/ateneo-grand-splendid.webp", "credit": "Foto: Andrzej Otrębski / Wikimedia Commons (CC BY-SA 4.0)" },
+    { "kind": "item", "title": "Biblioteca Nacional", "lines": ["Un ícono brutalista de Clorindo Testa", "Recoleta"], "photo": "/lugares/biblioteca-nacional.webp", "credit": "Foto: Evelyn Proimos / Wikimedia Commons (CC BY 2.0)" },
+    { "kind": "closing", "title": "¿Cuántos sacaste?", "subtitle": "Contalo abajo. Todo en el mapa de chehagamos.com" }
+  ],
+  "instagram": {
+    "format": "reel",
+    "caption": "¿Cuántos lugares de Buenos Aires reconocés de muy cerca? Son tres: una flor gigante de metal, una librería dentro de un teatro y un ícono brutalista de Clorindo Testa. Contá cuántos sacaste 👇\n\nTodos, y qué hay cerca tuyo, en el mapa de chehagamos.com (link en la bio).\n\n#buenosaires #quehacerenbuenosaires #recoleta #bibliotecanacional",
+    "alt": [
+      "Portada: ¿Cuántos sacás de 3? Lugares de Buenos Aires de muy cerca.",
+      "La Floralis Genérica, la flor gigante de metal de Recoleta.",
+      "El Ateneo Grand Splendid, la librería dentro de un teatro, en Recoleta.",
+      "La Biblioteca Nacional, ícono brutalista de Clorindo Testa en Recoleta.",
+      "Cierre: ¿cuántos sacaste? Todo en el mapa de chehagamos.com."
+    ]
+  },
+  "tiktok": {
+    "format": "video",
+    "title": "¿Adiviná dónde es? Cuántos sacás de 3",
+    "caption": "Tres lugares de Buenos Aires de muy cerca. ¿Cuántos sacaste? Todos, en el mapa de chehagamos.com #buenosaires #quehacerenbuenosaires"
+  }
+}
