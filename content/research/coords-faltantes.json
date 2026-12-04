@@ -1,0 +1,17 @@
+[
+  { "id": "kartodromo-villa-riachuelo", "address": "Av. Coronel Roca 6802, Villa Riachuelo, CABA", "lat": -34.696656, "lng": -58.468351, "fuente": "https://bairessecreta.com/kartodromo-buenos-aires/" },
+  { "id": "laser-games", "address": "Dr. Nicolás Repetto 1186, Caballito, CABA", "lat": -34.607991, "lng": -58.449614, "fuente": "https://www.lasergames.com.ar/sucursales/" },
+  { "id": "eureka-escape", "address": "Humboldt 1917, Palermo Hollywood, CABA", "lat": -34.583273, "lng": -58.433471, "fuente": "https://morty.app/location/eureka-desafio-de-escape/eureka-palermo-hollywood" },
+  { "id": "escape-games", "address": "Av. Córdoba 5889, Palermo, CABA", "lat": -34.585487, "lng": -58.443183, "fuente": "https://www.escapegames.com.ar/" },
+  { "id": "club-del-escape", "address": "Av. Córdoba 4265, Palermo, CABA", "lat": -34.596255, "lng": -58.426616, "fuente": "https://www.clubdelescape.com/es/buenosaires" },
+  { "id": "altitude-trampoline", "address": "Monroe 1699, Belgrano, CABA", "lat": -34.554238, "lng": -58.453218, "fuente": "https://bairessecreta.com/en/trampoline-parks-for-kids-buenos-aires/" },
+  { "id": "paloko-bowling", "address": "Av. Cabildo 454, CABA", "lat": -34.571847, "lng": -58.441454, "fuente": "https://bairessecreta.com/en/where-to-play-bowling-buenos-aires/" },
+  { "id": "thelonious", "address": "Nicaragua 5549, Palermo Hollywood, CABA", "lat": -34.581993, "lng": -58.433021, "fuente": "https://www.thelonious.com.ar/" },
+  { "id": "kayak-delta", "address": "Kayakear, Los Álamos 160, Tigre (orilla del Río Luján)", "lat": -34.417761, "lng": -58.568949, "fuente": "https://www.airbnb.com/things-to-do/places/7985426" },
+  { "id": "confiteria-el-greco", "address": "Av. Rivadavia 5353, Caballito, CABA", "lat": -34.620162, "lng": -58.440853, "fuente": "https://buenosaires.gob.ar/gcaba_historico/noticias/la-ciudad-suma-doce-nuevos-bares-notables-simbolos-de-los-barrios" },
+  { "id": "cafe-plaza-caballito", "address": "Av. Rivadavia 4732, Caballito, CABA", "lat": -34.616452, "lng": -58.432096, "fuente": "https://buenosaires.gob.ar/gcaba_historico/noticias/la-ciudad-suma-doce-nuevos-bares-notables-simbolos-de-los-barrios" },
+  { "id": "josephinas-cafe", "address": "Guido 1532, CABA", "lat": -34.592512, "lng": -58.386970, "fuente": "https://buenosaires.gob.ar/gcaba_historico/noticias/la-ciudad-suma-doce-nuevos-bares-notables-simbolos-de-los-barrios" },
+  { "id": "la-orquidea", "address": "Av. Corrientes 4101, Almagro, CABA", "lat": -34.602917, "lng": -58.422670, "fuente": "https://buenosaires.gob.ar/gcaba_historico/noticias/la-ciudad-suma-doce-nuevos-bares-notables-simbolos-de-los-barrios" },
+  { "id": "bar-portuario", "address": "Pinzón 102, La Boca, CABA", "lat": -34.632174, "lng": -58.356024, "fuente": "https://buenosaires.gob.ar/gcaba_historico/noticias/la-ciudad-suma-doce-nuevos-bares-notables-simbolos-de-los-barrios" },
+  { "id": "bar-via-71", "address": "Viamonte 1771, San Nicolás, CABA", "lat": -34.600753, "lng": -58.392349, "fuente": "https://buenosaires.gob.ar/gcaba_historico/noticias/la-ciudad-suma-doce-nuevos-bares-notables-simbolos-de-los-barrios" }
+]

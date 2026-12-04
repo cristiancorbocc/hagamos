@@ -278,11 +278,6 @@ export const PLACE_DETAILS: Readonly<Record<string, PlaceDetail>> = {
     tip: 'Es ideal para grupos: reservá turno antes y llegá unos minutos antes para la explicación.',
     source: 'https://www.timeout.com/buenos-aires/kids-activities-fun-original-ideas',
   },
-  'paintball-la-colina': {
-    about: 'Un campo de paintball al aire libre en General Rodríguez, con escenarios para jugar por equipos y equipo de protección incluido. Es una salida de día completo para despedidas, cumpleaños o grupos de amigos con ganas de adrenalina.',
-    tip: 'Llevá ropa que se pueda manchar y calzado firme; organizá el viaje en grupo porque queda fuera de la ciudad.',
-    source: 'https://bairessecreta.com/en/paintball-buenos-aires/',
-  },
   'eureka-escape': {
     about: 'Salas de escape en Palermo Hollywood: el equipo entra a una habitación temática y tiene una hora para resolver acertijos, encontrar pistas y abrir la puerta. Es un plan distinto para amigos, parejas o familias con chicos grandes.',
     tip: 'Los grupos de 3 a 5 personas suelen disfrutarlo más; reservá horario en su sitio oficial.',

@@ -21,6 +21,10 @@ describe('mapa', () => {
     for (const id of ['plaza-de-mayo', 'teatro-colon', 'caminito', 'feria-san-telmo', 'cementerio-recoleta', 'rosedal', 'reserva-costanera-sur']) expect(PLACE_COORDS[id], id).toBeTruthy();
   });
 
+  it('cada lugar tiene coordenadas: sale en el mapa y en los datos para buscadores', () => {
+    for (const p of PLACES) expect(PLACE_COORDS[p.id], p.id).toBeTruthy();
+  });
+
   it('Plaza de Mayo queda al este de Palermo y al norte de La Boca', () => {
     const plaza = toMap(...(PLACE_COORDS['plaza-de-mayo'] as [number, number]))!;
     const rosedal = toMap(...(PLACE_COORDS['rosedal'] as [number, number]))!;

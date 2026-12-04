@@ -1,6 +1,7 @@
 // Generado por scripts/places-coords.mjs (OpenStreetMap / Nominatim, © colaboradores de OpenStreetMap, ODbL).
 // Completados a mano el 03/12/2026 (direcciones conocidas): Palacio Barolo, Puente de la Mujer, Plaza Dorrego, Pasaje Lanín,
 // Museo de Ciencias Naturales, Catedral de San Isidro, Las Violetas, La Viruta y Parque Saavedra.
+// 04/12/2026: 15 lugares que no tenían punto, con su dirección oficial (USIG de la Ciudad y OpenStreetMap; ver content/research/coords-faltantes.json).
 // [latitud, longitud] de cada lugar, para el mapa. Corregir a mano si alguno cae mal (el script no pisa los que ya están).
 export const PLACE_COORDS: Readonly<Record<string, readonly [number, number]>> = {
   'plaza-de-mayo': [-34.60845, -58.37218],
@@ -194,4 +195,19 @@ export const PLACE_COORDS: Readonly<Record<string, readonly [number, number]>> =
   'los-laureles': [-34.64945, -58.37943],
   'crobar': [-34.5692392, -58.420215],
   'mandarine-park': [-34.564168, -58.403397],
+  'kartodromo-villa-riachuelo': [-34.69666, -58.46835],
+  'laser-games': [-34.60799, -58.44961],
+  'eureka-escape': [-34.58327, -58.43347],
+  'escape-games': [-34.58549, -58.44318],
+  'club-del-escape': [-34.59625, -58.42662],
+  'altitude-trampoline': [-34.55424, -58.45322],
+  'paloko-bowling': [-34.57185, -58.44145],
+  'thelonious': [-34.58199, -58.43302],
+  'kayak-delta': [-34.41776, -58.56895],
+  'confiteria-el-greco': [-34.62016, -58.44085],
+  'cafe-plaza-caballito': [-34.61645, -58.4321],
+  'josephinas-cafe': [-34.59251, -58.38697],
+  'la-orquidea': [-34.60292, -58.42267],
+  'bar-portuario': [-34.63217, -58.35602],
+  'bar-via-71': [-34.60075, -58.39235],
 };
