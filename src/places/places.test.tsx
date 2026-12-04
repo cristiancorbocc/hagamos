@@ -8,7 +8,7 @@ import { PlacesPage } from '../pages/PlacesPage';
 import { RouterProvider, matchRoute } from '../router';
 import { seoPages } from '../seo/meta';
 import { PLACES_COUNT } from './count';
-import { PLACES, PLACE_ZONES, placeMapUrl, placesIn } from './places';
+import { PLACES, PLACE_GROUPS, PLACE_ZONES, filterFromQuery, groupOf, matchesFilter, placeMapUrl, placesIn } from './places';
 
 it('el contador de la portada sabe cuántos lugares hay', () => expect(PLACES_COUNT).toBe(PLACES.length));
 
@@ -122,6 +122,33 @@ describe('página de lugares', () => {
     expect(window.location.search).toBe('?zona=oeste');
     const card = screen.getByRole('article', { name: 'Feria de Mataderos' });
     expect(within(card).getByRole('link', { name: /Cómo llegar/ })).toHaveAttribute('target', '_blank');
+  });
+
+  it('filtro por tipo: combina con la zona, queda en la dirección y abre desde un link', async () => {
+    const user = userEvent.setup();
+    window.history.replaceState({}, '', '/lugares');
+    render(
+      <RouterProvider>
+        <PlacesPage />
+      </RouterProvider>,
+    );
+    const tipos = screen.getByRole('group', { name: 'Qué buscás' });
+    await user.click(within(tipos).getByRole('button', { name: 'Comer' }));
+    const comer = PLACES.filter((p) => groupOf(p.kind) === 'comer');
+    expect(screen.getAllByRole('article')).toHaveLength(comer.length);
+    expect(screen.getByRole('status')).toHaveTextContent(`${comer.length} lugares`);
+    await user.click(screen.getByRole('button', { name: 'Zona Sur' }));
+    expect(screen.getAllByRole('article')).toHaveLength(comer.filter((p) => p.zone === 'Sur').length);
+    expect(window.location.search).toBe('?zona=sur&tipo=comer');
+    await user.click(within(tipos).getByRole('button', { name: 'Gratis' }));
+    for (const a of screen.queryAllByRole('article')) expect(PLACES.find((p) => p.name === a.getAttribute('aria-label') || a.textContent?.includes(p.name))?.free).toBe(true);
+    expect(filterFromQuery('?tipo=noche')).toBe('noche');
+    expect(filterFromQuery('?tipo=<script>')).toBe('all');
+  });
+
+  it('cada grupo tiene lugares y todo lugar cae en un grupo', () => {
+    for (const g of PLACE_GROUPS) expect(PLACES.filter((p) => matchesFilter(p, g.id)).length, g.id).toBeGreaterThanOrEqual(10);
+    for (const p of PLACES) expect(PLACE_GROUPS.map((g) => g.id), p.id).toContain(groupOf(p.kind));
   });
 
   it('SEO: página propia con lista de atracciones y migas', () => {

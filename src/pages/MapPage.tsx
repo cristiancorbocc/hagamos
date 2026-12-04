@@ -8,7 +8,7 @@ import { todayInBuenosAires, type AgendaEvent } from '../events/importer';
 import { VENUE_COORDS, venueKey } from '../events/venueCoords';
 import { zoneOf, ZONES, type Zone } from '../events/zones';
 import { PLACE_COORDS } from '../places/coords';
-import { PLACES, type Place } from '../places/places';
+import { PLACES, type Place, PLACE_GROUPS, filterFromQuery, groupOf, type PlaceGroup } from '../places/places';
 import { placeMapUrl, placePath, placePhotoSrc } from '../places/paths';
 import { Link, useRouter } from '../router';
 
@@ -104,8 +104,11 @@ export function MapPage({ now }: { now?: Date }) {
   // ?capa=agenda (desde la Agenda) abre directo lo que pasa esta semana.
   const [layer, setLayer] = useState<Layer>(() => (typeof window !== 'undefined' && new URLSearchParams(window.location.search).get('capa') === 'agenda' ? 'agenda' : 'todo'));
   const [zone, setZone] = useState<ZoneChip>('all');
-  const [onlyFree, setOnlyFree] = useState(false);
-  const [kids, setKids] = useState(false);
+  // ?tipo= (desde Lugares o las páginas por tipo) abre el mapa ya filtrado.
+  const initial = typeof window === 'undefined' ? 'all' : filterFromQuery(window.location.search);
+  const [group, setGroup] = useState<PlaceGroup | 'all'>(initial === 'chicos' || initial === 'gratis' ? 'all' : initial);
+  const [onlyFree, setOnlyFree] = useState(initial === 'gratis');
+  const [kids, setKids] = useState(initial === 'chicos');
   const [full, setFull] = useState(false);
   const box = useRef<HTMLDivElement>(null);
   const map = useRef<LeafletMap | null>(null);
@@ -116,8 +119,8 @@ export function MapPage({ now }: { now?: Date }) {
   const venues = useMemo(() => venuePins(filterEvents(AGENDA_EVENTS, 'week', today)), [today]);
 
   const pins: Pin[] = [
-    ...(layer === 'agenda' ? [] : places.filter((p) => (!onlyFree || p.place.free) && (!kids || p.place.kids))),
-    ...(layer === 'lugares' || kids ? [] : venues.flatMap((v) => (onlyFree ? (v.events.some((e) => e.free === true) ? [{ ...v, events: v.events.filter((e) => e.free === true) }] : []) : [v]))),
+    ...(layer === 'agenda' ? [] : places.filter((p) => (!onlyFree || p.place.free) && (!kids || p.place.kids) && (group === 'all' || groupOf(p.place.kind) === group))),
+    ...(layer === 'lugares' || kids || group !== 'all' ? [] : venues.flatMap((v) => (onlyFree ? (v.events.some((e) => e.free === true) ? [{ ...v, events: v.events.filter((e) => e.free === true) }] : []) : [v]))),
   ];
   const nPlaces = pins.filter((p) => p.kind === 'place').length;
   const nEvents = pins.reduce((n, p) => n + (p.kind === 'venue' ? p.events.length : 0), 0);
@@ -217,10 +220,18 @@ export function MapPage({ now }: { now?: Date }) {
       <div className="quick-audience chip-row" role="group" aria-label="Qué mostrar">
         {chip(layer === 'todo', 'Todo', () => setLayer('todo'))}
         {chip(layer === 'lugares', 'Lugares', () => setLayer('lugares'))}
-        {chip(layer === 'agenda', 'Esta semana', () => (setLayer('agenda'), setKids(false)))}
+        {chip(layer === 'agenda', 'Esta semana', () => (setLayer('agenda'), setKids(false), setGroup('all')))}
         {chip(onlyFree, 'Gratis', () => setOnlyFree((v) => !v))}
         {layer !== 'agenda' && chip(kids, 'Con chicos', () => setKids((v) => !v))}
       </div>
+      {layer !== 'agenda' && (
+        <div className="quick-audience chip-row" role="group" aria-label="Tipo de lugar">
+          {chip(group === 'all', 'Todos los tipos', () => setGroup('all'))}
+          {PLACE_GROUPS.map((g) => (
+            <span key={g.id}>{chip(group === g.id, g.label, () => setGroup(g.id))}</span>
+          ))}
+        </div>
+      )}
       <div className="quick-audience chip-row" role="group" aria-label="Zona">
         {chip(zone === 'all', 'Toda la ciudad', () => setZone('all'))}
         {ZONES.map((z) => (
@@ -240,7 +251,7 @@ export function MapPage({ now }: { now?: Date }) {
               <i className="map-key map-key--place" /> {nPlaces} lugares
             </span>
           )}
-          {layer !== 'lugares' && !kids && (
+          {layer !== 'lugares' && !kids && group === 'all' && (
             <span>
               <i className="map-key map-key--venue" /> {nEvents} actividades esta semana
             </span>

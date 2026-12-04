@@ -2,7 +2,7 @@ import { useEffect, useState } from 'react';
 import { PageHeading } from '../components/PageHeading';
 import { Link } from '../router';
 import { PlaceCard } from '../components/PlaceCard';
-import { PHOTO_CREDITS_ID, PLACES, PLACE_ZONES, placesIn, type PlaceZone } from '../places/places';
+import { PHOTO_CREDITS_ID, PLACES, PLACE_GROUPS, PLACE_ZONES, filterFromQuery, matchesFilter, placesIn, type PlaceFilter, type PlaceZone } from '../places/places';
 import { PLACE_PHOTOS } from '../places/photos';
 import { POOL_CREDITS } from '../photos/poolCredits';
 import { postBySlug, postLang } from '../blog/posts';
@@ -26,6 +26,9 @@ const ZONE_HINT: Record<PlaceZone, string> = {
   Escapadas: 'Fuera de la ciudad, para ir y volver en el día.',
 };
 
+/** Chips de tipo: los grupos y dos atajos. */
+export const FILTER_CHIPS: readonly { id: PlaceFilter; label: string }[] = [...PLACE_GROUPS, { id: 'chicos', label: 'Con chicos' }, { id: 'gratis', label: 'Gratis' }];
+
 const slug = (z: PlaceZone) => z.toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g, '').replace(/\s+/g, '-');
 
 /** Guía de lugares para ir cuando quieras, por zona. */
@@ -35,14 +38,19 @@ export function PlacesPage() {
     const z = new URLSearchParams(window.location.search).get('zona');
     return PLACE_ZONES.find((x) => slug(x) === z) ?? 'all';
   });
+  const [tipo, setTipo] = useState<PlaceFilter>(() => (typeof window === 'undefined' ? 'all' : filterFromQuery(window.location.search)));
 
   useEffect(() => {
     if (typeof window === 'undefined' || !window.location.pathname.startsWith('/lugares')) return;
-    const query = zone === 'all' ? '' : `?zona=${slug(zone)}`;
+    const q = new URLSearchParams();
+    if (zone !== 'all') q.set('zona', slug(zone));
+    if (tipo !== 'all') q.set('tipo', tipo);
+    const query = q.toString() ? `?${q.toString()}` : '';
     if (window.location.search !== query) window.history.replaceState(window.history.state, '', `/lugares${query}`);
-  }, [zone]);
+  }, [zone, tipo]);
 
   const zones = zone === 'all' ? PLACE_ZONES : [zone];
+  const total = zones.reduce((n, z) => n + placesIn({ zone: z }).filter((p) => matchesFilter(p, tipo)).length, 0);
 
   return (
     <div className="places">
@@ -52,11 +60,21 @@ export function PlacesPage() {
         Para lo que tiene fecha, mirá la agenda, o seguí un <Link to="/recorridos">recorrido a pie</Link>.
       </p>
       <p className="map-cta">
-        <Link to="/mapa" className="btn btn--secondary" data-ev="explore" data-ev-id="mapa" data-ev-label="lugares">
+        <Link to={tipo === 'all' ? '/mapa' : `/mapa?tipo=${tipo}`} className="btn btn--secondary" data-ev="explore" data-ev-id="mapa" data-ev-label="lugares">
           Ver los lugares en el mapa
         </Link>
       </p>
 
+      <div className="quick-audience chip-row" role="group" aria-label="Qué buscás">
+        <button type="button" className="btn btn--chip" aria-pressed={tipo === 'all'} onClick={() => setTipo('all')}>
+          Todo
+        </button>
+        {FILTER_CHIPS.map((f) => (
+          <button key={f.id} type="button" className="btn btn--chip" aria-pressed={tipo === f.id} onClick={() => setTipo(f.id)}>
+            {f.label}
+          </button>
+        ))}
+      </div>
       <div className="quick-audience chip-row" role="group" aria-label="Zona">
         <button type="button" className="btn btn--chip" aria-pressed={zone === 'all'} onClick={() => setZone('all')}>
           Todas
@@ -68,8 +86,14 @@ export function PlacesPage() {
         ))}
       </div>
 
+      <p className="section-hint" role="status">
+        {total === 1 ? '1 lugar' : `${total} lugares`}
+        {total === 0 && ': probá con otra zona o con otro tipo.'}
+      </p>
+
       {zones.map((z) => {
-        const list = placesIn({ zone: z });
+        const list = placesIn({ zone: z }).filter((p) => matchesFilter(p, tipo));
+        if (!list.length) return null;
         const id = `lugares-${slug(z)}`;
         return (
           <section key={z} className="agenda-section" aria-labelledby={id}>

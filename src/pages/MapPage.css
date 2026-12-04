@@ -202,11 +202,6 @@ html.map-lock body {
 /* En el celular los filtros van en una sola fila que se desliza, para que el mapa quede a la vista. */
 @media (max-width: 767px) {
   .map-page .chip-row {
-    flex-wrap: nowrap;
     margin-block: var(--s2);
-  }
-
-  .map-page .chip-row > span {
-    flex: 0 0 auto;
   }
 }

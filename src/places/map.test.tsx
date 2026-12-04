@@ -6,7 +6,7 @@ import { AGENDA_EVENTS } from '../events/agenda';
 import { VENUE_COORDS, venueKey } from '../events/venueCoords';
 import { PLACE_COORDS } from './coords';
 import { FULL, frame, toMap } from './mapGeo';
-import { PLACES } from './places';
+import { PLACES, groupOf } from './places';
 
 describe('mapa', () => {
   it('cada lugar de la ciudad con coordenadas cae dentro del mapa; las escapadas, afuera', () => {
@@ -57,6 +57,21 @@ describe('mapa', () => {
     expect(document.documentElement).toHaveClass('map-lock');
     fireEvent.click(screen.getByRole('button', { name: 'Cerrar' }));
     expect(document.documentElement).not.toHaveClass('map-lock');
+  });
+
+  it('filtro por tipo: ?tipo=comer abre solo lugares para comer, sin la agenda', () => {
+    window.history.replaceState({}, '', '/mapa?tipo=comer');
+    render(
+      <RouterProvider>
+        <MapPage now={new Date('2026-12-03T15:00:00Z')} />
+      </RouterProvider>,
+    );
+    const n = PLACES.filter((p) => groupOf(p.kind) === 'comer' && PLACE_COORDS[p.id]).length;
+    expect(screen.getByRole('region', { name: `Mapa: ${n} lugares y 0 actividades de esta semana` })).toBeInTheDocument();
+    expect(screen.getByRole('button', { name: 'Comer' })).toHaveAttribute('aria-pressed', 'true');
+    fireEvent.click(screen.getByRole('button', { name: 'Todos los tipos' }));
+    expect(screen.getByRole('region', { name: /Mapa: \d+ lugares y [1-9]\d* actividades/ })).toBeInTheDocument();
+    window.history.replaceState({}, '', '/');
   });
 
   it('el pop up de un lugar trae foto, cómo llegar y texto escapado', () => {

@@ -42,6 +42,63 @@ export type PlaceKind =
 /** Lugares que abren y cierran seguido (comer, beber, salir): se publican con fuente y fecha de verificación, y se
  * vuelven a verificar todos los meses (si no, salen). */
 export const VOLATILE_KINDS: readonly PlaceKind[] = ['Bar notable', 'Coctelería', 'Restaurante', 'Milonga', 'Música en vivo', 'Experiencia', 'Parque temático', 'Parrilla', 'Bodegón', 'Pizzería', 'Heladería', 'Café de especialidad', 'Terraza', 'Cervecería', 'Stand-up', 'Peña', 'Boliche', 'Juegos', 'Deporte y aventura', 'Clases'];
+/** Para filtrar: qué tipo de salida es cada lugar (dueño, 04/12/2026: comer, noche, actividades, cultura). */
+export type PlaceGroup = 'comer' | 'noche' | 'cultura' | 'aire-libre' | 'actividades';
+
+export const PLACE_GROUPS: readonly { id: PlaceGroup; label: string }[] = [
+  { id: 'comer', label: 'Comer' },
+  { id: 'noche', label: 'Salir de noche' },
+  { id: 'cultura', label: 'Cultura' },
+  { id: 'aire-libre', label: 'Al aire libre' },
+  { id: 'actividades', label: 'Actividades' },
+];
+
+const GROUP_OF: Record<PlaceKind, PlaceGroup> = {
+  Museo: 'cultura',
+  Cultura: 'cultura',
+  Mirador: 'cultura',
+  Parque: 'aire-libre',
+  Paseo: 'aire-libre',
+  'Feria y mercado': 'aire-libre',
+  'Café y bar': 'comer',
+  Restaurante: 'comer',
+  Parrilla: 'comer',
+  Bodegón: 'comer',
+  Pizzería: 'comer',
+  Heladería: 'comer',
+  'Café de especialidad': 'comer',
+  'Bar notable': 'noche',
+  Coctelería: 'noche',
+  Cervecería: 'noche',
+  Terraza: 'noche',
+  'Música en vivo': 'noche',
+  Milonga: 'noche',
+  Peña: 'noche',
+  Boliche: 'noche',
+  'Stand-up': 'noche',
+  Experiencia: 'actividades',
+  'Parque temático': 'actividades',
+  Juegos: 'actividades',
+  'Deporte y aventura': 'actividades',
+  Clases: 'actividades',
+};
+
+export const groupOf = (k: PlaceKind): PlaceGroup => GROUP_OF[k];
+
+/** Filtro de tipo de las páginas de lugares y del mapa (“Con chicos” y “Gratis” son atajos). */
+export type PlaceFilter = PlaceGroup | 'chicos' | 'gratis' | 'all';
+
+export const PLACE_FILTER_IDS: readonly PlaceFilter[] = [...PLACE_GROUPS.map((g) => g.id), 'chicos', 'gratis'];
+
+export const matchesFilter = (p: Place, f: PlaceFilter): boolean =>
+  f === 'all' ? true : f === 'chicos' ? !!p.kids : f === 'gratis' ? !!p.free : GROUP_OF[p.kind] === f;
+
+/** Lee ?tipo= de la URL (solo valores conocidos). */
+export function filterFromQuery(search: string): PlaceFilter {
+  const t = new URLSearchParams(search).get('tipo');
+  return PLACE_FILTER_IDS.find((x) => x === t) ?? 'all';
+}
+
 /** Días que vale una verificación de un lugar volátil. */
 export const PLACE_VERIFY_DAYS = 45;
 

@@ -1790,6 +1790,17 @@ html:has(.toast--visible) {
   white-space: nowrap;
 }
 
+/* Lugares y mapa: en el celular cada fila de filtros se desliza, así los lugares quedan a la vista. */
+@media (max-width: 767px) {
+  .places .chip-row {
+    flex-wrap: nowrap;
+  }
+
+  .places .chip-row > span {
+    flex: 0 0 auto;
+  }
+}
+
 @media (min-width: 768px) {
   .chip-row {
     flex-wrap: wrap;
