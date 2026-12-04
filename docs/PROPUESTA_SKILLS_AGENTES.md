@@ -1,56 +1,61 @@
-# Propuesta: skills y librerías para que los agentes den mejores resultados
+# Skills, plugins, integraciones y software de Che, hagamos
 
-Pedido del dueño (04/12/2026): "Decime qué librerías/skills necesitan y para qué".
-Criterio: priorizar lo que ataca los problemas que el dueño tuvo que marcar a mano:
+Pedido del dueño (04/12/2026): "Concentrate en las skills, habilidades necesarias o plugins, integraciones o
+softwares que necesitemos para este proyecto". Criterio: gratis, sin crear cuentas a nombre de nadie y atacando los
+problemas que el dueño tuvo que marcar a mano (UX en el celular y en modo oscuro, SEO/GEO, calidad de redes, datos
+que no se inventan, textos sin errores).
 
-- UX en el celular y en modo oscuro;
-- SEO y GEO;
-- calidad de las publicaciones en redes;
-- datos que no deben inventarse.
+## 1. Ya funcionando (instalado y probado)
 
-## Diagnóstico rápido
-
-- **Los skills del proyecto están desactualizados.** Los 8 de `.claude/skills/` describen el producto original del paquete v1.4 (por ejemplo, `hagamos-content` habla de "actividades para parejas" y "misiones"). Hoy el sitio es la guía de entretenimiento de Buenos Aires. Cada vez que un agente los carga, recibe contexto equivocado. **Es lo más barato y lo que más rinde arreglar.**
-- **La revisión visual en el celular depende de que alguien mire.** Hoy la hago a mano en el navegador. Ningún robot saca capturas en el celular y en modo oscuro en cada cambio. Por eso se escaparon el contador en blanco y los chips desalineados.
-- **Ya tenemos:**
-  - tests (Vitest), lint con reglas de accesibilidad y axe-core;
-  - control de peso y control de idioma;
-  - sharp y ffmpeg (fotos y video), GA4 y Search Console;
-  - IndexNow y el guardián diario.
-
-## 1. Skills nuevos o reescritos (gratis, los escribo yo)
-
-| Skill | Para qué | Qué agente lo usa |
+| Herramienta | Qué hace | Dónde corre |
 |---|---|---|
-| `hagamos-sitio` (reemplaza product/content/engineering) | Qué es Che, hagamos hoy, sus reglas (sitio y no app, sin precios ni horarios, fotos solo con licencia), el stack y el checklist de "terminado" | Todos |
-| `hagamos-seo-geo` | Checklist por tipo de página (título, descripción, canonical, JSON-LD por tipo, FAQ, migas, hreflang, sitemap, llms.txt). Cómo escribir para que una IA nos cite: respuesta en la primera frase, datos con fuente, listas | Analista SEO/GEO, rutina diaria |
-| `hagamos-qa-visual` | Revisión en celular (375 px) y compu, en claro y oscuro: qué mirar y cómo usar las capturas automáticas | Guardián, rutina diaria, yo |
-| `hagamos-lugares` | Cómo investigar y verificar un lugar: fuentes válidas, fecha, coordenadas, foto de Commons, en qué lista entra, ficha en inglés | Curador, rutina diaria |
-| `hagamos-redes-calidad` (junta lo que hoy está repartido) | Reglas de calidad de video y placas, las 4 redes sin saltear, revisar los frames en tamaño completo | Social Media Manager y su equipo |
+| **Playwright + axe-core** (`npm run qa:visual`) | 16 páginas × celular y compu × claro y oscuro: desbordes, errores de consola y accesibilidad grave, con capturas | CI en cada cambio y guardián diario contra producción |
+| **Lighthouse CI** | SEO, accesibilidad y buenas prácticas ≥95 (frena); velocidad ≥85 (avisa) | CI |
+| **cspell + diccionarios de español e inglés** (`npm run ortografia`) | Revisa todo el texto visible de las 588 páginas en español y las 51 en inglés. Una palabra mal escrita frena; los nombres propios solo avisan. Las erratas de la agenda importada se corrigen solas (`ERRATAS` en `src/events/importer.ts`) | `npm run check` y CI |
+| Control de idioma (`npm run idioma`) | Ningún texto en inglés en páginas en español | `npm run check` y CI |
+| Control de peso (`npm run size`) | JS ≤150 kB, CSS ≤10 kB, HTML ≤40 kB | `npm run check` |
+| sharp, resvg, opentype.js, ffmpeg | Fotos, placas y videos de redes | Scripts y GitHub Actions |
+| GA4, Search Console, IndexNow | Datos de visitas y búsquedas; aviso a buscadores | Rutinas diarias |
+| **Skills del proyecto** (`.claude/skills/`) | 9 al día: producto, contenido, ingeniería, QA, UX/UI, marca, SEO/GEO, lugares y calidad de redes (+ infra y agent-ops, manuales) | Todos los agentes |
+| Plugins ya activos en tu cuenta | "Frontend design" y un paquete de 106 skills de redes (estrategia, guiones, video, diseño, analítica) | Sesiones de Claude |
 
-## 2. Librerías y herramientas (todas gratis y de código abierto)
+Lo que encontraron las herramientas nuevas y ya está arreglado:
 
-| Herramienta | Para qué | Impacto |
+- contraste en Armá tu salida;
+- tablas deslizables sin acceso por teclado;
+- primera foto de cada lista sin prioridad (pizzerías en el celular: de 5,7 s a 2,6 s);
+- 6 erratas en la agenda: "catidad", "guieadas", "turísiticos", "pronpone", "filósoficos", "reirte";
+- además, "Sigmud" y "Gonzado" en la agenda, y "Guiraldes" en la agenda investigada;
+- el marco del sitio (menú y pie, en español) en las páginas en inglés se leía con pronunciación inglesa;
+- los créditos de foto aparecían en español en las páginas en inglés.
+
+## 2. Plugins gratis para instalar (los instalás vos con un clic)
+
+| Plugin | De quién | Para qué lo usaríamos |
 |---|---|---|
-| **Playwright** (`@playwright/test`) | Capturas automáticas de las páginas clave en celular y compu, en claro y oscuro, en cada cambio (en GitHub Actions). Compara contra la versión anterior y falla si algo se rompe (texto ilegible, desborde, botones fuera de pantalla). Combinado con axe-core, revisa la accesibilidad en el navegador real. | **Alto.** Es la respuesta directa a "siempre revisar UX/UI". |
-| **Lighthouse CI** | Nota de rendimiento, SEO, accesibilidad y buenas prácticas en cada deploy; falla si baja. | Alto para SEO, porque Google mide la velocidad. |
-| **Validador de datos estructurados** (`schema-dts` + un test con el validador de schema.org) | Tipos de TypeScript para el JSON-LD: un dato mal armado no compila. Hoy lo revisamos con tests propios. | Medio. |
-| **lychee** (verificador de links) | Revisa todos los links externos del sitio (fuentes, entradas, sitios oficiales) cada semana y avisa cuáles se cayeron. | Medio. Cuida la confianza: un link roto a la fuente le quita credibilidad. |
-| **LanguageTool** (corrector en español, autoalojado en GitHub Actions) | Ortografía y gramática de guías, fichas y textos de redes antes de publicar. | Medio. Calidad de texto, best-in-class. |
+| **Design** | Anthropic | Crítica de diseño, revisión de accesibilidad y textos de interfaz (UX writing) antes de dar algo por terminado |
+| **Marketing** | Anthropic | Auditoría SEO, revisión de marca y armado de contenido. Sus conectores pagos (Ahrefs, Similarweb, HubSpot) no hacen falta |
+| **AI Search Visibility (GEO/AEO)** | Comunidad (revisado por el directorio) | Medir si ChatGPT, Perplexity y Google AI Overviews nos citan, y qué páginas citan en lugar de las nuestras. Es la medición que hoy nos falta para GEO |
+| **SEO Writers** | Comunidad (revisado por el directorio) | Flujo de redacción con revisión de "no inventar" y de lector externo: encaja con nuestra regla de verdad |
 
-## 3. Accesos que tenés que dar vos (sin costo salvo donde se aclara)
+## 3. Integraciones que dependen de vos (todas opcionales)
 
-| Acceso | Para qué | Costo |
-|---|---|---|
-| Search Console: confirmar que la cuenta de servicio tiene permiso | El reporte ya la consulta y hoy vuelve vacía. Puede ser porque el sitio es nuevo o por falta de permiso. Lo reviso y te aviso. | Gratis |
-| Conectar GitHub en claude.ai (si las rutinas en la nube lo piden) | Que las rutinas en la nube trabajen sobre el repositorio sin tu PC prendida | Gratis |
+| Integración | Para qué | Costo | Mi opinión |
+|---|---|---|---|
+| Conectar GitHub en claude.ai | Que las rutinas en la nube trabajen sin tu PC prendida | Gratis | **Sí**: es lo que más autonomía suma |
+| Canva (conector) | Que diseñes o retoques placas en Canva y yo las complete con datos | Gratis con cuenta de Canva | Opcional: hoy las placas salen de nuestros scripts |
+| Cloudflare (conector) | Ver deploys y errores de Cloudflare sin abrir el panel | Gratis | Opcional: hoy lo veo en producción y en GitHub |
 
-## 4. Orden que propongo
+## 4. Lo que decidí no sumar (y por qué)
 
-1. **Hoy, sin costo**:
-   - reescribir los skills (`hagamos-sitio`, `hagamos-seo-geo`, `hagamos-qa-visual`, `hagamos-lugares`);
-   - sumar Playwright con capturas en celular, compu, claro y oscuro, como paso obligatorio del check y del guardián.
-2. **Esta semana**: Lighthouse CI y lychee.
-3. **Después**: LanguageTool y validación de schema.
+- **lychee** (verificador de links): el guardián ya revisa los links internos y las fuentes externas cada día.
+- **LanguageTool**: necesita un servidor Java o mandar los textos a su API pública. Para ortografía, cspell resuelve
+  local y gratis. La gramática y el estilo los cubren los skills de contenido.
+- **Remotion** (video con React): queda en pausa hasta que confirmes el tamaño de la empresa, porque su licencia
+  depende de eso. Mientras tanto sigo con ffmpeg.
+- **Herramientas SEO pagas** (Ahrefs, Semrush, Similarweb): con Search Console y GA4 alcanza para el volumen actual.
 
-Nada de esto cuesta plata ni crea cuentas. Si me das el OK, arranco por el punto 1.
+## 5. Próximo paso sin costo
+
+- Validar el JSON-LD con tipos (`schema-dts`), para que un dato estructurado mal armado no compile.
+- Lo hago en un cambio aparte, cuando no haya otra cosa más urgente.
