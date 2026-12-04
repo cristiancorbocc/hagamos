@@ -1,8 +1,8 @@
 {
-  "fetchedAt": "2026-12-04T02:17:34.113Z",
+  "fetchedAt": "2026-12-04T11:35:47.273Z",
   "account": {
     "id": "17841440453287173",
-    "followers_count": 2,
+    "followers_count": 3,
     "follows_count": 2,
     "media_count": 8
   },
@@ -16,8 +16,8 @@
       "permalink": "https://www.instagram.com/reel/Dggfs_hMqh0/",
       "timestamp": "2026-12-04T01:12:32+0000",
       "insights": {
-        "reach": 1,
-        "views": 2,
+        "reach": 19,
+        "views": 24,
         "saved": 0,
         "shares": 0,
         "total_interactions": 0
@@ -27,32 +27,32 @@
       "id": "18023383733736875",
       "caption": "Plan para hoy, gratis y a pie: ver caer el sol sobre los diques de Puerto Madero 🌇\n\nCruzá el Puente de la Mujer, caminá los docks junto al agua y, para el find",
       "comments_count": 0,
-      "like_count": 0,
+      "like_count": 3,
       "media_type": "VIDEO",
       "permalink": "https://www.instagram.com/reel/DggOqkFBvJB/",
       "timestamp": "2026-12-03T22:43:41+0000",
       "insights": {
-        "reach": 4,
-        "views": 5,
+        "reach": 185,
+        "views": 213,
         "saved": 0,
         "shares": 0,
-        "total_interactions": 0
+        "total_interactions": 3
       }
     },
     {
       "id": "17995964442073000",
       "caption": "Qué hacer en Buenos Aires este finde (4 al 6 de diciembre): 5 planes, los gratis primero.\n\n🍝 Festival de Cocina Italiana: sáb y dom, 12 a 23 h, Hipódromo de Pa",
       "comments_count": 0,
-      "like_count": 1,
+      "like_count": 3,
       "media_type": "VIDEO",
       "permalink": "https://www.instagram.com/reel/DggOe3chY75/",
       "timestamp": "2026-12-03T22:42:06+0000",
       "insights": {
-        "reach": 15,
-        "views": 20,
-        "saved": 0,
+        "reach": 133,
+        "views": 157,
+        "saved": 2,
         "shares": 0,
-        "total_interactions": 1
+        "total_interactions": 5
       }
     },
     {
@@ -75,16 +75,16 @@
       "id": "18120248935832712",
       "caption": "Un domingo en San Telmo, en tres paradas: la feria de Defensa, el Mercado y el cierre en Parque Lezama. ¿Con quién lo hacés? Guardalo para el domingo. El plan c",
       "comments_count": 0,
-      "like_count": 0,
+      "like_count": 2,
       "media_type": "VIDEO",
       "permalink": "https://www.instagram.com/reel/DgfqHLUsA4p/",
       "timestamp": "2026-12-03T17:24:20+0000",
       "insights": {
-        "reach": 2,
-        "views": 3,
+        "reach": 76,
+        "views": 95,
         "saved": 0,
         "shares": 0,
-        "total_interactions": 0
+        "total_interactions": 2
       }
     },
     {

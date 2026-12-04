@@ -1,8 +1,8 @@
 {
-  "fetchedAt": "2026-12-04T02:17:36.830Z",
+  "fetchedAt": "2026-12-04T11:38:32.341Z",
   "warning": "sin comentarios: GET https://www.googleapis.com/youtube/v3/commentThreads?part=snippet,replies&maxResults=50&textFormat=plainText&videoId=aLEh1yHYPA8 → Request had insufficient ",
   "account": {
-    "viewCount": "0",
+    "viewCount": "734",
     "subscriberCount": "3",
     "hiddenSubscriberCount": false,
     "videoCount": "5"
@@ -13,7 +13,7 @@
       "title": "Un domingo en San Telmo: feria, mercado y Parque Lezama #Shorts #Shorts",
       "publishedAt": "2026-12-03T17:25:47Z",
       "privacy": "public",
-      "viewCount": "2",
+      "viewCount": "3",
       "likeCount": "0",
       "dislikeCount": "0",
       "favoriteCount": "0",
