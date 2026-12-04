@@ -24,7 +24,7 @@ on:
   # placas y los videos de ejemplo (public/redes/v/ejemplo-<formato>.mp4) y los publica en el sitio.
   push:
     branches: [main]
-    paths: ['scripts/social/video.mjs', 'public/redes/p/ejemplo-*/formato/manifest.json']
+    paths: ['scripts/social/video.mjs', 'scripts/social/audio-mix.mjs', 'scripts/social/voz.mjs', 'public/redes/p/ejemplo-*/formato/**']
 
 permissions:
   contents: write
