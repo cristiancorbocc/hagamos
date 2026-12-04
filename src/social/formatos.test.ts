@@ -78,7 +78,7 @@ describe('ocho turnos por día y YouTube Shorts', () => {
     // Cada turno arranca antes (minutos impares: GitHub los larga tarde) y una corrida cae dentro de los 10 minutos previos.
     const runs = new Set<number>();
     for (const [, min, hours] of yml.matchAll(/- cron: '([\d,]+) ([\d,]+) \* \* \*'/g))
-      for (const h of hours.split(',')) for (const m of min.split(',')) runs.add(Number(h) * 60 + Number(m));
+      for (const h of (hours ?? '').split(',')) for (const m of (min ?? '').split(',')) runs.add(Number(h) * 60 + Number(m));
     for (const slot of SLOTS) {
       const [h, m] = slot.split(':').map(Number);
       const utc = (h * 60 + m + 180) % 1440; // Buenos Aires = UTC−3
