@@ -32,7 +32,7 @@ agenda ya aparecen en Google entre la posición 5 y la 11.
   3. "Mi finde" en Guardadas: secciones por tipo, agenda por fecha, vencidas archivadas.
   4. Evento `save` con tipo en GA4 (sin datos personales).
   5. `npm run check`, revisión en celular y modo oscuro, publicar y verificar.
-- **Estado:** Propuesta
+- **Estado:** Aprobado (04/12/2026, dueño: "Aprobado todo")
 
 ### #2 · Páginas por fecha especial, automáticas: "Qué hacer el feriado del 8 de diciembre"
 - **Frente:** SEO/GEO
@@ -58,7 +58,7 @@ agenda ya aparecen en Google entre la posición 5 y la 11.
   3. Título, descripción, H1, FAQ (`geo-aeo-architect`) y JSON-LD `ItemList` de `Event`.
   4. Enlaces internos y sitemap; aviso a buscadores.
   5. `npm run check`, celular, modo oscuro, publicar y verificar en producción.
-- **Estado:** Propuesta
+- **Estado:** Aprobado (04/12/2026, dueño: "Aprobado todo")
 
 ### #3 · "El finde en 30 segundos" + vista previa propia para mandar por WhatsApp
 - **Frente:** Marketing y viralidad
@@ -82,4 +82,4 @@ agenda ya aparecen en Google entre la posición 5 y la 11.
   2. Usarla en `og:image` de `/agenda/este-finde` y probar la vista previa.
   3. Sección "finde" en el brief y la serie del jueves en el playbook y el SMM.
   4. `npm run check`, revisión de la imagen a tamaño real, publicar y verificar.
-- **Estado:** Propuesta
+- **Estado:** Aprobado (04/12/2026, dueño: "Aprobado todo")

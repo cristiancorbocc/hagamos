@@ -9,6 +9,7 @@
 export const ALLOWED_HOSTS = [
   'commons.wikimedia.org',
   'upload.wikimedia.org',
+  'thumb.wikimedia.org', // desde 12/2026 Commons sirve las miniaturas en alta desde acá
   'pixabay.com',
   'cdn.pixabay.com',
   'api.pexels.com',

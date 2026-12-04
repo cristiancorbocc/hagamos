@@ -1,0 +1,29 @@
+{
+  "fotos": [
+    {
+      "photo": "/fotos/pool/blog-tango-in-buenos-aires-01.webp",
+      "source": "3456×2304",
+      "upscale": 0.59,
+      "mode": "sangre"
+    },
+    {
+      "photo": "/lugares/parque-centenario.webp",
+      "source": "1280×960",
+      "upscale": 0.84,
+      "mode": "sangre"
+    },
+    {
+      "photo": "/lugares/palermo-soho.webp",
+      "source": "3840×2550",
+      "upscale": 0.28,
+      "mode": "sangre"
+    },
+    {
+      "photo": "/lugares/usina-del-arte.webp",
+      "source": "2362×1575",
+      "upscale": 0.46,
+      "mode": "sangre"
+    }
+  ],
+  "maxUpscale": 1.15
+}

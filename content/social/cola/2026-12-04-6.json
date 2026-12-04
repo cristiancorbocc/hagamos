@@ -1,0 +1,86 @@
+{
+  "date": "2026-12-04",
+  "publishAt": "15:30",
+  "pillar": "Gratis",
+  "estilo": "noche",
+  "music": "bossa-antigua",
+  "link": "https://www.chehagamos.com/agenda/gratis",
+  "sources": [
+    "content/curated-events.json#cur-orquesta-del-tango-anfiteatro-centenario-2026",
+    "content/curated-events.json#cur-feliz-palermo-navidad-2026",
+    "content/events.json#tba-1t5fokf",
+    "https://buenosaires.gob.ar/noticias/los-imperdibles-para-disfrutar-el-fin-de-semana-largo-en-la-ciudad-0",
+    "https://buenosaires.gob.ar/descubrir/feliz-palermo-edicion-navidad"
+  ],
+  "experimento": {
+    "hipotesis": "Una lista de planes gratis que vencen hoy, publicada a media tarde cuando se decide la noche del viernes, supera el promedio de guardados de las listas publicadas a la mañana.",
+    "cambio": "Gancho de urgencia (solo hoy) en el turno nuevo de las 15:30"
+  },
+  "slides": [
+    {
+      "kind": "cover",
+      "title": "Hoy arranca el finde largo y esto es gratis",
+      "subtitle": "3 planes que son solo hoy",
+      "photo": "/fotos/pool/blog-tango-in-buenos-aires-01.webp",
+      "credit": "Foto ilustrativa: Ilan Costica / Wikimedia Commons (CC BY-SA 3.0)"
+    },
+    {
+      "kind": "item",
+      "title": "Tango al aire libre en Centenario",
+      "lines": [
+        "Orquesta del Tango de Buenos Aires",
+        "En el anfiteatro, por orden de llegada"
+      ],
+      "photo": "/lugares/parque-centenario.webp",
+      "credit": "Foto: Galio / Wikimedia Commons (CC BY-SA 3.0)"
+    },
+    {
+      "kind": "item",
+      "title": "Feliz Palermo, edición Navidad",
+      "lines": [
+        "Más de 100 locales de Palermo Soho",
+        "Música, descuentos y regalos de fin de año"
+      ],
+      "photo": "/lugares/palermo-soho.webp",
+      "credit": "Foto: P. Hughes / Wikimedia Commons (CC BY 4.0)"
+    },
+    {
+      "kind": "item",
+      "title": "Danza japonesa en la Usina del Arte",
+      "lines": [
+        "Mionoya: Poesía en movimiento",
+        "Gratis, con reserva previa"
+      ],
+      "photo": "/lugares/usina-del-arte.webp",
+      "credit": "Foto: autor desconocido / Wikimedia Commons (CC BY 2.5 AR)"
+    },
+    {
+      "kind": "closing",
+      "title": "¿Cuál elegís para esta noche?",
+      "subtitle": "Toda la agenda gratis en chehagamos.com"
+    }
+  ],
+  "instagram": {
+    "format": "reel",
+    "caption": "Hoy arranca el finde largo y estos 3 planes gratis son solo hoy, viernes 4.\n\n🎻 Tango al aire libre: la Orquesta del Tango de Buenos Aires en el anfiteatro del Parque Centenario, por orden de llegada.\n🎁 Feliz Palermo, edición Navidad: más de 100 locales de Palermo Soho con música y descuentos (sigue mañana).\n🎎 Mionoya, danza japonesa en la Usina del Arte: gratis, con reserva previa.\n\n¿Cuál elegís para esta noche? Mandáselo a quien todavía no tiene plan.\n\nHorarios y cómo llegar, en chehagamos.com/agenda/gratis (link en la bio). Fuente: Gobierno de la Ciudad y Usina del Arte.\n\n#buenosaires #findelargo #planesgratis #quehacerenbuenosaires #tango",
+    "alt": [
+      "Músicos con bandoneones y violines tocando tango en la calle, con el título: hoy arranca el finde largo y esto es gratis.",
+      "El lago del Parque Centenario, donde está el anfiteatro del concierto de tango.",
+      "El cartel de Palermo en la plazoleta Cortázar, en Palermo Soho.",
+      "La fachada de ladrillo y la torre del reloj de la Usina del Arte, en La Boca.",
+      "Cierre: ¿cuál elegís para esta noche? Toda la agenda gratis en chehagamos.com."
+    ]
+  },
+  "tiktok": {
+    "format": "video",
+    "title": "Qué hacer gratis hoy en Buenos Aires: arranca el finde largo",
+    "caption": "Planes gratis para hoy viernes en Buenos Aires: tango en Parque Centenario, Feliz Palermo edición Navidad y danza japonesa en la Usina del Arte. ¿Cuál elegís? Toda la agenda en chehagamos.com #buenosaires #findelargo #planesgratis #quehacerenbuenosaires"
+  },
+  "youtube": {
+    "title": "Qué hacer gratis hoy en Buenos Aires: 3 planes para el finde largo",
+    "description": "Tres planes gratis para el viernes 4 de diciembre en Buenos Aires: la Orquesta del Tango de Buenos Aires en el anfiteatro del Parque Centenario, Feliz Palermo edición Navidad en Palermo Soho y Mionoya, danza japonesa en la Usina del Arte (con reserva). Horarios, cómo llegar y toda la agenda gratis en https://www.chehagamos.com/agenda/gratis\n\nFotos: Ilan Costica, Galio y P. Hughes / Wikimedia Commons.\n\n#buenosaires #findelargo #planesgratis"
+  },
+  "facebook": {
+    "text": "Hoy arranca el finde largo y estos 3 planes gratis son solo hoy:\n\n🎻 Tango al aire libre con la Orquesta del Tango de Buenos Aires, en el anfiteatro del Parque Centenario (por orden de llegada).\n🎁 Feliz Palermo, edición Navidad: más de 100 locales de Palermo Soho con música y descuentos (sigue mañana).\n🎎 Mionoya, danza japonesa en la Usina del Arte, gratis con reserva.\n\n¿Cuál elegís para esta noche? Horarios y toda la agenda gratis: https://www.chehagamos.com/agenda/gratis"
+  }
+}

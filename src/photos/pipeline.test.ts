@@ -15,6 +15,7 @@ const bytes = (...b: number[]) => Buffer.concat([Buffer.from(b), Buffer.alloc(16
 describe('descargas seguras (media-supply-chain-sanitizer)', () => {
   it('solo https, solo bancos permitidos, sin IPs ni usuarios en la URL', () => {
     expect(checkUrl('https://upload.wikimedia.org/a.jpg')).toBeNull();
+    expect(checkUrl('https://thumb.wikimedia.org/wikipedia/commons/thumb/e/ef/a.jpg/3840px-a.jpg')).toBeNull();
     expect(checkUrl('https://images.pexels.com/photos/1/a.jpeg')).toBeNull();
     expect(checkUrl('http://upload.wikimedia.org/a.jpg')).toMatch(/https/);
     expect(checkUrl('https://evil.example.com/a.jpg')).toMatch(/no permitido/);
