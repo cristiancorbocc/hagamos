@@ -1,10 +1,19 @@
 {
-  "fetchedAt": "2026-12-04T20:30:26.184Z",
+  "fetchedAt": "2026-12-04T20:43:43.226Z",
   "account": {
     "followers": 1,
     "likes": 1
   },
   "posts": [
+    {
+      "id": "1483709388158492_122102975259566504",
+      "createdAt": "2026-12-04T20:30:38+0000",
+      "url": "https://www.facebook.com/reel/1871623687171300/",
+      "text": "El Teatro Colón iba a abrir en 1892 y abrió en 1908. Se estrenó con Aida, de Verdi, con el Salón Dorado todavía en obra, y la cúpula que se ve hoy la pintó Raúl",
+      "reactions": 0,
+      "comments": 0,
+      "shares": 0
+    },
     {
       "id": "1483709388158492_122102915187566504",
       "createdAt": "2026-12-04T18:42:55+0000",

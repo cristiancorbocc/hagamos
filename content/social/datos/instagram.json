@@ -1,12 +1,28 @@
 {
-  "fetchedAt": "2026-12-04T20:28:41.850Z",
+  "fetchedAt": "2026-12-04T20:43:41.375Z",
   "account": {
     "id": "17841440453287173",
     "followers_count": 3,
     "follows_count": 2,
-    "media_count": 11
+    "media_count": 12
   },
   "media": [
+    {
+      "id": "18609564106065995",
+      "caption": "Historia del Teatro Colón: iba a abrir en 1892, para los 400 años de la llegada de Colón a América. Abrió el 25 de mayo de 1908.\n\n🏛️ Antes hubo otro Colón, fre",
+      "comments_count": 0,
+      "like_count": 0,
+      "media_type": "VIDEO",
+      "permalink": "https://www.instagram.com/reel/DgikFaOhpvC/",
+      "timestamp": "2026-12-04T20:29:20+0000",
+      "insights": {
+        "reach": 0,
+        "views": 0,
+        "saved": 0,
+        "shares": 0,
+        "total_interactions": 0
+      }
+    },
     {
       "id": "18148886971509773",
       "caption": "Hoy arranca el finde largo y estos 3 planes gratis son solo hoy, viernes 4.\n\n🎻 Tango al aire libre: la Orquesta del Tango de Buenos Aires en el anfiteatro del ",
@@ -32,7 +48,7 @@
       "permalink": "https://www.instagram.com/reel/DgiCz_bNXRg/",
       "timestamp": "2026-12-04T15:38:38+0000",
       "insights": {
-        "reach": 8,
+        "reach": 10,
         "views": 13,
         "saved": 0,
         "shares": 0,
