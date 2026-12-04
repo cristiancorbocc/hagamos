@@ -1,26 +1,25 @@
 ---
 name: hagamos-engineering
-description: Use when implementing HAGAMOS code, architecture, data persistence, recommendation engine, integrations, dependencies, deployment, or technical debt tasks.
+description: Use when changing Che, hagamos code: React/Vite/TypeScript site, prerender, SEO generator, scripts, GitHub Actions, performance budgets, dependencies.
 ---
 
-# HAGAMOS engineering skill
+# Che, hagamos: ingeniería
 
-Read relevant sections of `04_ARQUITECTURA_Y_SEGURIDAD.md`, `05_QA_ACEPTACION.md`, `DECISIONES_PENDIENTES.md`, and the task's product/UX sections. Inspect repo state first.
+## Stack
+React 19 + Vite + TypeScript estricto, CSS plano (`src/styles/app.css`, chunks perezosos con su CSS), prerender a HTML
+estático (`src/entry-server.tsx` + `scripts/prerender.mjs`), Cloudflare Pages publica `main` solo. Leaflet + OSM en /mapa.
 
-## Guardrails
-- MVP uses deterministic local content; no LLM/API call in recommendation runtime.
-- No new dependency/provider, auth, payments, analytics, location, notifications, migrations or deploy without approval and cost/data review.
-- Minimal repo changes, TypeScript strict, validate content, lockfile preserved.
-- Secrets stay in env/vault; no tokens in localStorage, logs, fixtures or prompts.
-- No production data. No secrets available to untrusted jobs.
+## Comandos
+- `npm run check`: lint, typecheck, tests, build, peso (JS ≤150 kB, CSS ≤10 kB gzip) e idioma.
+- `npm run qa:visual`: capturas y controles en celular/compu, claro/oscuro (Playwright + axe). `QA_BASE=https://www.chehagamos.com` para producción.
+- Lighthouse: en CI (`lighthouserc.json`). En Windows local: abrir Chromium de Playwright con `--remote-debugging-port=9222` y `npx lighthouse URL --port=9222`.
 
-## Procedure
-1. Check `git status`; don't overwrite uncommitted work.
-2. Identify smallest relevant modules and criteria.
-3. Write plan ≤5 steps; ask if blocker/cost/privacy decision unresolved.
-4. Implement one task, avoid unrelated refactor.
-5. Run targeted tests then required lint/typecheck/build; inspect diff for secrets/unintended files.
-6. Report exact tests/results and untested areas. Never push/deploy unless explicitly approved.
-
-## Completion checklist
-Pure recommendation function where applicable; hard filters preserved; deterministic fallback; tests for duplicates/pool short; accessible UI; no unexpected deps/network calls; docs updated only when relevant.
+## Reglas
+- Rutas en `src/router.tsx`; páginas perezosas registradas en `src/ssrComponents.ts`, `entry-server.tsx` y `src/test/setup.ts`.
+- Cada página indexable: entrada en `seoPages()` de `src/seo/meta.ts` (título ≤65, descripción, JSON-LD, migas,
+  `alternates` si hay otro idioma) y línea en `llmsTxt` si es una sección.
+- Colores siempre con variables del tema (`--surface`, `--paper`, `--ink`, `--accent` para texto); nunca #fff fijo.
+- La primera tarjeta con foto de una lista va con `priority` (LCP); el resto, diferida.
+- Zonas que se deslizan de costado: `role="region"`, `aria-label` y `tabIndex={0}`.
+- Archivos con CRLF: editar preservando el fin de línea.
+- Antes de push: `git pull --rebase origin main` (stash si hace falta). Commits en español, con Co-Authored-By.

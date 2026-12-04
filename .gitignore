@@ -24,3 +24,5 @@ tmp-semanal.*
 .tt_refresh.tmp
 tmp-banner-zonas.png
 .cache/
+qa-capturas/
+.lighthouseci/

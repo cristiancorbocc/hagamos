@@ -1,0 +1,22 @@
+---
+name: hagamos-redes-calidad
+description: Use when producing, reviewing or fixing Che, hagamos social posts (Instagram, TikTok, YouTube Shorts, Facebook): video and slide quality, the four-network rule, captions and timing.
+---
+
+# Che, hagamos: calidad en redes
+
+Leé `docs/REDES_PLAYBOOK.md`, `docs/EQUIPO_REDES.md` y `.claude/agents/social-media-manager.md`.
+
+## Reglas
+- **Las 4 redes siempre**: cada publicación va a Instagram, TikTok, YouTube Shorts y Facebook; si son placas, se
+  convierten en video para las redes de video. `validate.mjs` rechaza saltear redes.
+- **A tiempo**: los turnos 08:00, 12:30, 17:30 y 21:30 (Buenos Aires); el robot arranca antes.
+- **Calidad visual**: fotos HD de Commons (nunca pixeladas ni de otro lugar), texto dentro de las zonas seguras,
+  revisar los frames en tamaño completo antes de dar el OK (`scripts/social/sheet.mjs`).
+- **Sin precios**, sin política, sin sorteos, sin mensajes privados.
+- Entretenimiento primero; historia como mucho una cada 14 días.
+- Música con licencia y crédito (Kevin MacLeod / Pixabay); video filmado de Pixabay con crédito.
+
+## Herramientas
+ffmpeg (formatos paseo, versus, adivina, placas animadas: `scripts/social/video.mjs`), resvg/sharp para placas.
+Remotion queda fuera hasta que el dueño confirme si su licencia gratis aplica (`docs/PRINCIPIOS.md`).

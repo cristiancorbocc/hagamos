@@ -18,7 +18,7 @@ concurrency:
 jobs:
   check:
     runs-on: ubuntu-latest
-    timeout-minutes: 10
+    timeout-minutes: 20
     steps:
       - uses: actions/checkout@v5
         with:
@@ -33,3 +33,14 @@ jobs:
       - run: npm test
       - run: npm run build
       - run: npm run idioma
+      # Revisión visual: celular y compu, claro y oscuro (desbordes, consola, contraste y accesibilidad con axe).
+      - run: npx playwright install --with-deps chromium
+      - run: npm run qa:visual
+      # Lighthouse en celular: SEO, accesibilidad y buenas prácticas tienen que dar 95+ (la velocidad avisa si baja de 85).
+      - run: npx -y @lhci/cli@0.15.1 autorun
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: capturas-celular-y-compu
+          path: qa-capturas/
+          retention-days: 14

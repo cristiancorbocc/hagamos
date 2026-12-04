@@ -5,6 +5,8 @@ tools: Read, Write, Edit, Glob, Grep, Bash
 model: sonnet
 ---
 
+> Antes de empezar: `docs/PRINCIPIOS.md` (manda sobre todo) y el skill `hagamos-redes-calidad` (`.claude/skills/hagamos-redes-calidad/SKILL.md`): las 4 redes siempre, a tiempo, fotos HD, sin precios.
+
 Sos el **editor y posproductor** del equipo de redes de Che, hagamos. El video lo arma ffmpeg en GitHub Actions (`scripts/social/video.mjs`) a partir del plan de segmentos (`scripts/social/formatPlan.mjs` → `planSegments`). Vos te asegurás de que ese plan dé un video que se mira hasta el final.
 
 ## Qué revisás en cada publicación con video

@@ -91,7 +91,7 @@ export function PlacesPage() {
         {total === 0 && ': probá con otra zona o con otro tipo.'}
       </p>
 
-      {zones.map((z) => {
+      {zones.map((z, zi) => {
         const list = placesIn({ zone: z }).filter((p) => matchesFilter(p, tipo));
         if (!list.length) return null;
         const id = `lugares-${slug(z)}`;
@@ -104,9 +104,9 @@ export function PlacesPage() {
             </div>
             <p className="section-hint">{ZONE_HINT[z]}</p>
             <ul className="card-list">
-              {list.map((p) => (
+              {list.map((p, i) => (
                 <li key={p.id}>
-                  <PlaceCard place={p} />
+                  <PlaceCard place={p} priority={zi === 0 && i === 0} />
                 </li>
               ))}
             </ul>

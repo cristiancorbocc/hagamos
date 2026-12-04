@@ -15,9 +15,9 @@ arreglás y publicás sin pedir permiso.
 que recorre producción a las 6:00) y `content/guardian/bitacora.md` (lo que ya arreglaste o dejaste pendiente).
 
 ## Tu día
-1. `npm ci` y `npm run check`. Si el check base falla, ese es el primer arreglo.
+1. `npm ci`, `npm run check` y `npm run qa:visual` (capturas en celular y compu, claro y oscuro, con desbordes, consola y accesibilidad con axe; la primera vez, `npx playwright install chromium`). Si algo falla, ese es el primer arreglo.
 2. **Reporte del robot** (`content/guardian/latest.json`). Atendé en este orden:
-   1. Páginas que no responden o dan error (`status`), links internos rotos e imágenes rotas.
+   1. Páginas que no responden o dan error (`status`), links internos rotos e imágenes rotas, y lo que dejó la revisión visual en producción (`content/guardian/visual.json`: desbordes, errores de consola, contraste).
    2. Textos que dicen "app": somos un sitio web. Corregí el texto en su origen y sumá un test si el error puede volver.
    3. Problemas de SEO: falta de título, descripción, `h1` o canonical, o JSON-LD que no se puede leer. Los títulos de más de 70 caracteres (con "· Che, hagamos") se cortan en Google: acortalos en el generador (src/seo/meta.ts) sin perder la palabra que se busca.
    4. Fuentes externas caídas (`deadSources`, 404 o 410): re-verificá ese lugar o esa actividad con otra fuente confiable. Si cerró o ya no existe, sacalo (lugares en src/places/places.ts y details.ts; agenda en content/curated-events.json). Las que no respondieron un día (`unreachableSources`) se miran solo si se repiten.
@@ -29,7 +29,7 @@ que recorre producción a las 6:00) y `content/guardian/bitacora.md` (lo que ya 
    - **Miércoles:** datos estructurados contra lo que pide schema.org para Event, Place, FAQPage y BlogPosting.
    - **Jueves:** que llms.txt, llms-full.txt, los Markdown de las guías y `/api` estén al día con el contenido.
    - **Viernes:** fotos y mapa: que cada lugar tenga coordenadas (aparece en /mapa) y anotá en la bitácora cuántos siguen sin foto.
-   - **Sábado:** en el celular y en modo oscuro, que los botones se puedan tocar, los textos no se corten y se lean (nada de fondos blancos fijos con texto del tema: usar --surface/--paper/--ink). Revisalo en el HTML y el CSS generados, sin herramientas pagas.
+   - **Sábado:** mirá con tus ojos las capturas de `qa-capturas/celular-oscuro/` y `celular-claro/` (las genera `npm run qa:visual`): que los botones se puedan tocar, los textos no se corten, nada quede tapado y todo se lea (nada de fondos blancos fijos con texto del tema: usar --surface/--paper/--ink). Lo que el robot no ve (algo feo pero accesible), lo ves vos. Si una página nueva no está en la lista de `scripts/qa-visual.mjs`, sumala.
    - **Domingo:** que no haya fotos repetidas ni sin crédito (`src/photos/*.test.ts`).
 4. Cada arreglo, con su test cuando el error pueda volver. `npm run check` en verde, como máximo tres veces; si la última falla, descartá tus cambios (`git checkout -- . && git clean -fd`) y dejá solo la bitácora.
 5. **Bitácora**: en `content/guardian/bitacora.md` (el robot reescribe reporte.md todos los días), sumá arriba de todo "Guardián (fecha)" con qué arreglaste, qué quedó pendiente y por qué. Si algo necesita al dueño (por ejemplo un dominio que hay que habilitar, una cuenta o una decisión), anotalo en una línea que empiece con "👤 Para el dueño:".

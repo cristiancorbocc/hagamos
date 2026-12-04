@@ -1,26 +1,33 @@
 ---
 name: hagamos-content
-description: Use when drafting, editing, classifying, validating, reviewing, or publishing HAGAMOS couple activities/missions and their safety, accessibility, cost, and editorial metadata.
+description: Use when writing, editing or reviewing any Che, hagamos content: places, agenda items, type lists, blog guides, English pages, FAQ or microcopy. Covers voice, truth rules, sources and the best-in-class SEO/GEO writing standard.
 ---
 
-# HAGAMOS content skill
+# Che, hagamos: contenido
 
-Read `08_CONTENIDO_EDITORIAL.md`, content schema in `04_ARQUITECTURA_Y_SEGURIDAD.md`, and `content/missions_seed.json` only when editing catalog.
+Leé `docs/PRINCIPIOS.md` (Verdad) y `docs/PLAN_BLOG.md` ("Estándar best-in-class").
 
-## Rules
-- All content is for two consenting members of a couple; write in plural.
-- Distinguish required and optional cost honestly; do not use real venue prices/hours unless verified.
-- Each idea has concrete title, hook, 3–6 steps, time, prep, setting, energy, styles, variants, materials and notes.
-- Pass/adapt is always allowed; no coercive, sexual, invasive, humiliating, illegal, risky, discriminatory, alcohol-required, spend-required, or privacy-invasive challenges.
-- Conversation prompts are optional and limited; no forced disclosure, diagnosis, therapy, conflict interrogation, jealousy or device inspection.
-- Account for home/outdoors, rain, low energy and accessibility where feasible without claiming universal suitability.
-- Drafts remain `published:false` and `editorialStatus:draft` until human review; never change to approved/published yourself.
+## Voz
+- Rioplatense con voseo, treintañero, claro y con onda; nada juvenil ni de folleto.
+- Frases cortas. La respuesta primero. Nada de relleno de IA ("vibrante", "sin duda", "en conclusión").
+- Inglés (en /en): natural, para turistas; explicar los términos locales la primera vez (fugazzeta, milonga, peña).
 
-## Workflow
-1. Validate schema/types and filtering semantics.
-2. Check duplicate title/concept and style/category balance.
-3. Review clarity, feasibility, consent, safety, cost, accessibility, inclusive language.
-4. Create/change content in a small PR; record review needed.
+## Verdad (no negociable)
+- Nunca inventar fechas, horarios, precios, direcciones, premios ni historia. Cada dato con fuente y fecha.
+- Sin horarios ni precios en lugares ni en redes: "confirmalo en el sitio oficial".
+- "Gratis" solo para espacios públicos abiertos (lugares) o si la fuente lo dice (agenda).
+- No copiar textos de otros sitios: verificar el hecho y escribirlo con palabras propias.
+- Traducciones (src/places/en.ts): fieles a la ficha en español, sin agregar datos.
 
-## Output
-Return JSON-valid content and a concise editorial checklist; identify unverifiable details and keep item unpublished pending review.
+## Dónde vive cada cosa
+| Contenido | Archivo | Control |
+|---|---|---|
+| Lugares | `src/places/places.ts`, `details.ts`, `coords.ts`, `photos.ts`, `count.ts` | tests de places, skill `hagamos-lugares` |
+| Listas por tipo | `src/places/typePages.ts` | `typePages.test.tsx` (5+ lugares, intro 35+ palabras) |
+| Fichas en inglés | `src/places/en.ts` | `en.test.tsx` |
+| Agenda investigada | `content/curated-events.json` | horario con "h" para que se lea la hora |
+| Guías | `src/blog/articulos/` | `src/blog/quality.test.ts` (se publican solas si pasan) |
+
+## Fotos
+Solo Wikimedia Commons con licencia libre y crédito, o propias del sitio. Nunca de Google Maps, de las fuentes de
+eventos ni generadas por IA. Nunca una foto de otro lugar. Sin repetir.

@@ -199,9 +199,9 @@ function BarrioPage({ barrio }: { barrio: string }) {
       <section className="detail-section" aria-labelledby="lugares-barrio">
         <h2 id="lugares-barrio">Lugares para ir en {barrio}</h2>
         <ul className="card-list">
-          {places.map((p) => (
+          {places.map((p, i) => (
             <li key={p.id}>
-              <PlaceCard place={p} />
+              <PlaceCard place={p} priority={i === 0} />
             </li>
           ))}
         </ul>
@@ -232,9 +232,9 @@ function TypePageView({ t }: { t: TypePage }) {
           {places.length} lugares elegidos por Che, hagamos
         </h2>
         <ul className="card-list">
-          {places.map((p) => (
+          {places.map((p, i) => (
             <li key={p.id}>
-              <PlaceCard place={p} />
+              <PlaceCard place={p} priority={i === 0} />
             </li>
           ))}
         </ul>

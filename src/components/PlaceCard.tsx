@@ -4,11 +4,12 @@ import { Link } from '../router';
 import { CardPhoto } from './CardPhoto';
 
 /** Un lugar recomendado: qué es, dónde queda y cómo llegar. Sin horarios ni precios (cambian). */
-export function PlaceCard({ place: p, headingLevel = 3, why, en = false }: { place: Place; headingLevel?: 2 | 3; why?: string; en?: boolean }) {
+/** `priority`: es la primera tarjeta que se ve al abrir la página (su foto se carga ya, no en diferido). */
+export function PlaceCard({ place: p, headingLevel = 3, why, en = false, priority = false }: { place: Place; headingLevel?: 2 | 3; why?: string; en?: boolean; priority?: boolean }) {
   const Heading = headingLevel === 2 ? 'h2' : 'h3';
   return (
     <article className="card place-card" aria-labelledby={`pl-${p.id}`}>
-      {p.photo !== false && <CardPhoto src={placePhotoSrc(p.id)} illustrative={p.photoIllustrative} alt={`${p.name}, ${p.barrio}`} />}
+      {p.photo !== false && <CardPhoto src={placePhotoSrc(p.id)} illustrative={p.photoIllustrative} alt={`${p.name}, ${p.barrio}`} priority={priority} />}
       <div className="card-top">
         <span className="badge badge--category">{p.kind}</span>
         {p.free && <span className="badge badge--free">{en ? 'Free' : 'Gratis'}</span>}

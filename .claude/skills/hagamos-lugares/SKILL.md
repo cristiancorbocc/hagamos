@@ -1,0 +1,23 @@
+---
+name: hagamos-lugares
+description: Use when adding, verifying, updating or removing a place on Che, hagamos (restaurants, bars, museums, parks, activities), including coordinates, photos, type lists and English pages.
+---
+
+# Che, hagamos: lugares
+
+Checklist completo en `docs/AGENTES.md` → "Al sumar un lugar". Resumen:
+
+1. **Verificar** que existe y está abierto en su fuente oficial (o medio confiable del año). Guardar `source` y `verified`.
+2. **Ficha**: `places.ts` (id, nombre, barrio, zona por `zoneOfBarrio`, tipo, `why` de 50-170), `details.ts` (`about`
+   25+ palabras, `tip`, `source`). Sin horarios ni precios. `free` solo espacio público.
+3. **Coordenadas** en `coords.ts` (el test lo exige: sale en /mapa y en el ItemList con GeoCoordinates).
+4. **Contador**: `count.ts` = cantidad total (test).
+5. **Foto**: Commons con licencia libre (`scripts/place-photos.mjs`), que muestre ESE lugar; si no hay, `photo: false`.
+6. **Listas**: si el tipo tiene lista (`typePages.ts`) entra solo; jazz y escape rooms van por id. Un tipo que llega a 5
+   lugares merece su lista.
+7. **Inglés**: si está en `en.ts`, actualizar la traducción cuando cambie la ficha; si sale del sitio, sale de ahí.
+8. **Volátiles** (comer, beber, salir, juegos, clases): se re-verifican; a los 45 días sin verificar salen.
+9. `npm run check` + `npm run qa:visual`.
+
+Fuentes que sirven: sitio oficial, redes oficiales del lugar, Ciudad de Buenos Aires (Bares Notables), medios
+confiables. Nunca reseñas copiadas ni datos de Google Maps guardados.

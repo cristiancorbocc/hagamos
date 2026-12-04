@@ -1,26 +1,30 @@
 ---
 name: hagamos-product
-description: Use when changing HAGAMOS product scope, flows, feature requirements, acceptance criteria, roadmap, or when a request conflicts with the product brief. Do not use for brand-only, implementation-only, security-only, or editorial-only tasks.
+description: Use when deciding what Che, hagamos (chehagamos.com, the Buenos Aires entertainment guide) should build next, changing a page or flow, writing acceptance criteria, or when a request conflicts with the owner's decisions. Not for copy-only or code-only tasks.
 ---
 
-# HAGAMOS product skill
+# Che, hagamos: producto
 
-Read `01_PRODUCTO.md`, relevant section in `03_UX_UI_FLOWS.md`, and `DECISIONES_PENDIENTES.md`. Load only relevant sections; do not copy all docs into a prompt.
+Leé primero `docs/PRINCIPIOS.md` (manda sobre todo) y `docs/PLAN_TRAFICO.md`.
 
-## Procedure
-1. Identify requested outcome, phase, and acceptance checks.
-2. Check `DECISIONES_PENDIENTES.md` for unresolved prerequisites.
-3. Preserve couple-only audience, guest-first MVP, deterministic recommendations, no runtime AI/payment/analytics/GPS in MVP.
-4. Identify data/privacy/cost side effects. If any require unapproved decision, stop before implementation and state blocker/options.
-5. Write a small issue/task with dependencies and 3–6 testable acceptance criteria.
-6. Ensure engagement is healthy: no shame, coercion, intimacy scoring, streak guilt, hidden sharing, or dark patterns.
+## Qué es hoy
+- Sitio web estático (www.chehagamos.com) para encontrar **qué hacer en Buenos Aires**: agenda verificada, lugares, mapa,
+  listas por tipo, recorridos, Armá tu salida, test, guías (SEO/GEO) y versión en inglés para turistas.
+- Público: 18 a 65 años, residentes y turistas. Meta: 100.000 visitas orgánicas en diciembre de 2026.
+- Nunca "app" en un texto visible. Sin cuentas, sin backend, sin pagos ni publicidad.
 
-## Product defaults
-- Product for two people in a couple; no friend/solo selection.
-- Three options max; only as many as valid; never invent.
-- Use “idea/plan” in public copy unless “misión” is validated.
-- Guest flow before signup.
-- Any shared-space data requires explicit bilateral consent; individual histories private by default.
+## Cómo decidir
+1. ¿Ayuda a encontrar un plan más rápido o trae visitas orgánicas (Google, IAs, WhatsApp, redes)? Si no, no va.
+2. Datos primero: `content/analytics/latest.json` (GA4 + Search Console) y `content/seo/prioridades.md`.
+3. Menos y mejor: una funcionalidad perfecta antes que tres a medias.
+4. Toda funcionalidad nueva entra en las rutinas: checklist en `docs/AGENTES.md`, SEO/GEO (meta.ts, sitemap, llms.txt),
+   página en `scripts/qa-visual.mjs` si es una plantilla nueva.
 
-## Output
-Provide: confirmed facts, assumptions, proposed scope, exclusions, acceptance checks, dependencies, decisions requiring creator approval. Never claim market validation without user research.
+## "Terminado" significa
+- `npm run check` y `npm run qa:visual` en verde (celular y compu, claro y oscuro).
+- Mirada humana a las capturas del celular en modo oscuro.
+- SEO/GEO revisado: título, descripción, canonical, JSON-LD, texto prerenderizado, sitemap, llms.txt.
+- Subido a `main` y revisado en producción.
+
+## Necesita al dueño
+Plata, cuentas, mensajes a terceros, datos personales, apagar la indexación, sumar un backend.

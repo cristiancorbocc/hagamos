@@ -19,7 +19,7 @@ concurrency:
 jobs:
   recorrer:
     runs-on: ubuntu-latest
-    timeout-minutes: 15
+    timeout-minutes: 30
     steps:
       - uses: actions/checkout@v5
       - uses: actions/setup-node@v5
@@ -27,6 +27,19 @@ jobs:
           node-version-file: .nvmrc
       - name: Recorrer el sitio en producción
         run: node scripts/guardian.mjs
+      - name: Revisión visual en producción (celular y compu, claro y oscuro)
+        continue-on-error: true
+        run: |
+          npm ci
+          npx playwright install --with-deps chromium
+          QA_BASE=https://www.chehagamos.com npm run qa:visual || true
+          cp qa-capturas/reporte.json content/guardian/visual.json
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: capturas-produccion
+          path: qa-capturas/
+          retention-days: 14
       - name: Guardar el reporte
         run: |
           if [ -z "$(git status --porcelain -- content/guardian)" ]; then

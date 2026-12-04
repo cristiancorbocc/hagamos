@@ -92,11 +92,11 @@ export function enPlaceFaq(p: Place): Array<{ q: string; a: string }> {
 export const EN_PLACES_TITLE = 'Best places to visit in Buenos Aires: a local’s list';
 export const EN_PLACES_DESCRIPTION = `${EN_PLACE_IDS.length} places in Buenos Aires picked by locals: sights, parks, museums, historic cafés, steakhouses and pizza, jazz, tango and day trips, with tips and directions.`;
 
-function EnPlaceCard({ p }: { p: Place }) {
+function EnPlaceCard({ p, priority = false }: { p: Place; priority?: boolean }) {
   const en = EN_PLACES[p.id]!;
   return (
     <article className="card place-card" aria-labelledby={`en-${p.id}`}>
-      {p.photo !== false && <CardPhoto src={placePhotoSrc(p.id)} alt={`${p.name}, ${p.barrio}`} />}
+      {p.photo !== false && <CardPhoto src={placePhotoSrc(p.id)} alt={`${p.name}, ${p.barrio}`} priority={priority} />}
       <div className="card-top">
         <span className="badge badge--category">{EN_KIND[p.kind]}</span>
         {p.free && <span className="badge badge--free">Free</span>}
@@ -124,7 +124,7 @@ function EnPlacesIndex() {
         hear jazz. Each one has a page in English with a local tip and directions. We never list opening hours or prices
         because they change: check the official website before you go.
       </p>
-      {EN_SECTIONS.map((s) => {
+      {EN_SECTIONS.map((s, si) => {
         const list = places.filter((p) => EN_PLACES[p.id]!.section === s);
         if (!list.length) return null;
         const id = `en-${s.toLowerCase().replace(/[^a-z]+/g, '-')}`;
@@ -134,9 +134,9 @@ function EnPlacesIndex() {
               {s} <span className="section-count">{list.length}</span>
             </h2>
             <ul className="card-list">
-              {list.map((p) => (
+              {list.map((p, i) => (
                 <li key={p.id}>
-                  <EnPlaceCard p={p} />
+                  <EnPlaceCard p={p} priority={si === 0 && i === 0} />
                 </li>
               ))}
             </ul>
@@ -255,7 +255,7 @@ export function EnglishPage() {
       </nav>
 
       <h2 id="which-neighborhood">Which neighborhood should you choose?</h2>
-      <div className="blog-table-wrap">
+      <div className="blog-table-wrap" role="region" aria-label="Buenos Aires neighborhoods at a glance" tabIndex={0}>
         <table className="blog-table">
           <caption>Buenos Aires neighborhoods at a glance</caption>
           <thead>

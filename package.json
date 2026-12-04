@@ -20,6 +20,7 @@
     "app:icons": "node scripts/app-icons.mjs",
     "size": "node scripts/check-size.mjs",
     "idioma": "node scripts/check-idioma.mjs",
+    "qa:visual": "node scripts/qa-visual.mjs",
     "check": "npm run lint && npm run typecheck && npm run test && npm run build && npm run size && npm run idioma"
   },
   "dependencies": {
@@ -47,6 +48,7 @@
     "globals": "17.14.0",
     "jsdom": "31.0.0",
     "opentype.js": "2.0.0",
+    "playwright": "^1.65.2",
     "sharp": "^0.34.5",
     "typescript": "6.0.3",
     "typescript-eslint": "8.72.2",

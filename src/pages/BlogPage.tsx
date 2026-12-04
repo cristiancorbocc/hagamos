@@ -109,7 +109,7 @@ function BlockView({ block: b, index, en = false }: { block: Block; index: numbe
       );
     case 'table':
       return (
-        <div className="blog-table-wrap">
+        <div className="blog-table-wrap" role="region" aria-label={b.caption} tabIndex={0}>
           <table className="blog-table">
             <caption>{b.caption}</caption>
             <thead>

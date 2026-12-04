@@ -1,19 +1,23 @@
 ---
 name: hagamos-qa
-description: Use when validating HAGAMOS behavior, tests, release readiness, bug reports, accessibility, privacy, or regression risk.
+description: Use when validating Che, hagamos before shipping: tests, visual review on phone and desktop in light and dark mode, accessibility, Lighthouse, production checks.
 ---
 
-# HAGAMOS QA skill
+# Che, hagamos: QA
 
-Read `05_QA_ACEPTACION.md`, relevant feature spec, and `RELEASE_CHECKLIST.md`. Verify actual behavior; do not infer passing from source inspection alone.
+## Antes de dar algo por terminado
+1. `npm run check` en verde.
+2. `npm run qa:visual` en verde: 16 páginas × celular (375 px) y compu × claro y oscuro. Falla con desbordes, errores
+   de consola y problemas graves de axe (contraste, foco, nombres). Si sumaste una plantilla, agregala a la lista.
+3. **Mirar** las capturas de `qa-capturas/celular-oscuro/` y `celular-claro/` de lo que cambiaste: el robot no ve lo
+   feo (alineación, jerarquía, aire). El dueño usa modo oscuro en el celular.
+4. SEO/GEO en el HTML de `dist/`: `<title>`, descripción, canonical, `lang`, hreflang, JSON-LD (tipos correctos),
+   texto visible prerenderizado, sitemap y llms.txt.
+5. Después del deploy: la URL da 200, sin errores de consola, y una mirada en celular oscuro en producción.
 
-## Procedure
-1. Classify severity/impact; identify environment and exact reproduction.
-2. Map issue to acceptance criteria and affected flows.
-3. Run narrow reproduction/tests; then relevant suite.
-4. Check accessibility and viewport if UI affected; privacy/RLS if data/auth affected.
-5. Inspect diff and logs for sensitive data or scope creep.
-6. Report pass/fail with command, exact result, limitations, severity, and next action.
+## Lighthouse (CI)
+SEO, accesibilidad y buenas prácticas ≥95 (falla); velocidad ≥85 (avisa). Si baja la velocidad: LCP (foto principal
+con prioridad), JS sin usar, imágenes.
 
-## Release gates
-Never call release-ready when legal naming/privacy/terms/hosting costs/security/accessibility required by the release are unresolved. Do not publish/deploy, change permissions, merge, or create data without explicit approval.
+## Reportar
+Qué se probó, con qué comando y el resultado real. Nunca afirmar algo que no se corrió.
