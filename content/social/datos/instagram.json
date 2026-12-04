@@ -1,26 +1,42 @@
 {
-  "fetchedAt": "2026-12-04T11:35:47.273Z",
+  "fetchedAt": "2026-12-04T12:04:40.078Z",
   "account": {
     "id": "17841440453287173",
     "followers_count": 3,
     "follows_count": 2,
-    "media_count": 8
+    "media_count": 9
   },
   "media": [
+    {
+      "id": "18658350592004117",
+      "caption": "Finde sin gastar: ¿Jardín Botánico (A) o Feria de Plaza Francia (B)? El Botánico tiene invernaderos y sombra en Palermo; la feria, artesanos y gente tirada en e",
+      "comments_count": 0,
+      "like_count": 0,
+      "media_type": "VIDEO",
+      "permalink": "https://www.instagram.com/reel/DghnNdRhVJm/",
+      "timestamp": "2026-12-04T11:37:26+0000",
+      "insights": {
+        "reach": 0,
+        "views": 0,
+        "saved": 0,
+        "shares": 0,
+        "total_interactions": 0
+      }
+    },
     {
       "id": "18124128095078343",
       "caption": "¿Cuántos lugares de Buenos Aires reconocés de muy cerca? Contá cuántos sacaste. Todos, en chehagamos.com #BuenosAires\n\nMúsica: “Bossa Antigua”, Kevin MacLeod (i",
       "comments_count": 0,
-      "like_count": 0,
+      "like_count": 1,
       "media_type": "VIDEO",
       "permalink": "https://www.instagram.com/reel/Dggfs_hMqh0/",
       "timestamp": "2026-12-04T01:12:32+0000",
       "insights": {
-        "reach": 19,
-        "views": 24,
+        "reach": 22,
+        "views": 29,
         "saved": 0,
         "shares": 0,
-        "total_interactions": 0
+        "total_interactions": 1
       }
     },
     {
@@ -32,8 +48,8 @@
       "permalink": "https://www.instagram.com/reel/DggOqkFBvJB/",
       "timestamp": "2026-12-03T22:43:41+0000",
       "insights": {
-        "reach": 185,
-        "views": 213,
+        "reach": 189,
+        "views": 216,
         "saved": 0,
         "shares": 0,
         "total_interactions": 3
@@ -75,16 +91,16 @@
       "id": "18120248935832712",
       "caption": "Un domingo en San Telmo, en tres paradas: la feria de Defensa, el Mercado y el cierre en Parque Lezama. ¿Con quién lo hacés? Guardalo para el domingo. El plan c",
       "comments_count": 0,
-      "like_count": 2,
+      "like_count": 3,
       "media_type": "VIDEO",
       "permalink": "https://www.instagram.com/reel/DgfqHLUsA4p/",
       "timestamp": "2026-12-03T17:24:20+0000",
       "insights": {
-        "reach": 76,
-        "views": 95,
+        "reach": 84,
+        "views": 104,
         "saved": 0,
         "shares": 0,
-        "total_interactions": 2
+        "total_interactions": 3
       }
     },
     {
