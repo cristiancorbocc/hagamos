@@ -244,6 +244,12 @@ export function downloadClip(url, dir = '.cache/clips') {
   return file;
 }
 
+/**
+ * Estilo nuevo (voz en off + efectos) en las publicaciones de la cola. Apagado por pedido del dueño el 04/12/2026
+ * ("no tiene onda"): vuelve a true recién cuando apruebe un video de referencia mejorado.
+ */
+export const ESTILO_NUEVO_APROBADO = false;
+
 /** Arma el video. `music` = { id, file } (de chooseMusic), null = sin música, sin dato = el tema por defecto. */
 export function makeVideo(date, root = 'public', music = undefined) {
   const base = `${root}/redes/p/${date}`;
@@ -256,10 +262,12 @@ export function makeVideo(date, root = 'public', music = undefined) {
   const chosen = music === undefined ? (post?.music === 'ninguna' ? null : DEFAULT_TRACK) : music;
   const track = chosen && existsSync(chosen.file) ? chosen.file : null;
   // Voz en off porteña (opcional, "voz" en la publicación) y efectos (pop + whoosh) si la publicación los pide.
-  const quien = post?.voz ? quienPara(post, date) : null;
-  const vo = post?.voz ? generarVoz(post.voz.texto, quien, `.cache/voz/${date}`) : null;
+  // Candado (dueño, 04/12/2026): el estilo nuevo no sale hasta que lo apruebe; mientras tanto solo los ejemplos lo usan.
+  const nuevo = ESTILO_NUEVO_APROBADO || date.startsWith('ejemplo-');
+  const quien = nuevo && post?.voz ? quienPara(post, date) : null;
+  const vo = quien ? generarVoz(post.voz.texto, quien, `.cache/voz/${date}`) : null;
   if (vo) writeFileSync(`${root}/redes/v/${date}.vtt`, readFileSync(vo.vtt));
-  const mix = { voice: vo?.mp3 ?? null, sfx: post?.sfx || vo ? SFX : null };
+  const mix = { voice: vo?.mp3 ?? null, sfx: (nuevo && post?.sfx) || vo ? SFX : null };
   const animDir = `${base}/animado`;
   const manifest = `${base}/formato/manifest.json`;
   let args;
