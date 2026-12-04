@@ -1,0 +1,87 @@
+{
+  "date": "2026-12-04",
+  "publishAt": "20:30",
+  "pillar": "Gratis",
+  "estilo": "noche",
+  "music": "bossa-antigua",
+  "link": "https://www.chehagamos.com/blog/que-hacer-el-fin-de-semana-largo-de-diciembre-en-buenos-aires",
+  "sources": [
+    "content/events.json#tba-11hvkvz",
+    "content/events.json#tba-1c9n07h",
+    "content/events.json#tba-qhcs1v",
+    "https://planetario.buenosaires.gob.ar/telescopios",
+    "https://usinadelarte.ar/actividad/lutheria-en-buenos-aires-25o-edicion-en-la-usina-del-arte/",
+    "src/blog/articulos/que-hacer-el-fin-de-semana-largo-de-diciembre-en-buenos-aires.ts"
+  ],
+  "experimento": {
+    "hipotesis": "Una lista para guardar (planes gratis de los días que vienen), publicada el viernes a la noche, junta más guardados que una lista de planes para el mismo día.",
+    "cambio": "Llamado a guardar en la portada y planes repartidos en los días del finde largo"
+  },
+  "slides": [
+    {
+      "kind": "cover",
+      "title": "Guardalo: 3 planes gratis para el finde largo",
+      "subtitle": "Sábado, domingo y lunes en Buenos Aires",
+      "photo": "/fotos/pool/blog-que-hacer-el-fin-de-semana-largo-de-diciembre-en-buenos-aires-01.webp",
+      "credit": "Foto ilustrativa: Carlos.martinez1309 / Wikimedia Commons (CC BY-SA 4.0)"
+    },
+    {
+      "kind": "item",
+      "title": "Mirar el cielo por telescopio",
+      "lines": [
+        "Planetario, sábado y domingo a la noche",
+        "Si está nublado, no se hace"
+      ],
+      "photo": "/lugares/planetario.webp",
+      "credit": "Foto: Luis Argerich / Wikimedia Commons (CC BY 2.0)"
+    },
+    {
+      "kind": "item",
+      "title": "Feria de Mataderos",
+      "lines": [
+        "Domingo: comida típica, folclore y artesanías",
+        "Mataderos"
+      ],
+      "photo": "/lugares/feria-mataderos.webp",
+      "credit": "Foto: Carlos Adampol Galindo / Wikimedia Commons (CC BY-SA 2.0)"
+    },
+    {
+      "kind": "item",
+      "title": "Luthería en Buenos Aires",
+      "lines": [
+        "Instrumentos hechos a mano, probados en vivo",
+        "Usina del Arte, hasta el lunes"
+      ],
+      "photo": "/fotos/pool/sala-usina-01.webp",
+      "credit": "Foto: Mauro Alfieri / Wikimedia Commons (CC BY-SA 2.5)"
+    },
+    {
+      "kind": "closing",
+      "title": "El finde largo, día por día",
+      "subtitle": "Toda la agenda en chehagamos.com"
+    }
+  ],
+  "instagram": {
+    "format": "reel",
+    "caption": "Guardalo para el finde largo: 3 planes gratis para sábado, domingo y lunes en Buenos Aires.\n\n🔭 Observación por telescopio en el Planetario, sábado y domingo a la noche (si está nublado, no se hace).\n🥟 Feria de Mataderos, el domingo: comida típica, folclore y artesanías.\n🎸 Luthería en Buenos Aires, en la Usina del Arte: constructores de instrumentos de todo el país, con músicos que los prueban en vivo. Sábado, domingo y lunes.\n\n¿Con quién vas? Mandáselo.\n\nEl finde largo día por día, con horarios, en chehagamos.com (link en la bio).\n\n#buenosaires #findelargo #planesgratis #quehacerenbuenosaires",
+    "alt": [
+      "Atardecer sobre el lago de Palermo, con el título: guardalo, 3 planes gratis para el finde largo.",
+      "El Planetario Galileo Galilei, una cúpula sobre patas junto a un lago en Palermo.",
+      "Pastelitos fritos en la Feria de Mataderos.",
+      "Gente en el hall de la Usina del Arte, con escaleras y pasarelas de metal.",
+      "Cierre: el finde largo, día por día. Toda la agenda en chehagamos.com."
+    ]
+  },
+  "tiktok": {
+    "format": "video",
+    "title": "Qué hacer gratis el finde largo en Buenos Aires",
+    "caption": "Finde largo en Buenos Aires: telescopios en el Planetario, Feria de Mataderos y Luthería en la Usina del Arte. Todo gratis. Guardalo y mandáselo a tu grupo. Día por día en chehagamos.com #buenosaires #findelargo #planesgratis #quehacerenbuenosaires"
+  },
+  "youtube": {
+    "title": "Qué hacer gratis el finde largo de diciembre en Buenos Aires #Shorts",
+    "description": "Tres planes gratis para el fin de semana largo de diciembre en Buenos Aires: observación por telescopio en el Planetario (sábado y domingo, si el cielo está despejado), la Feria de Mataderos (domingo) y Luthería en Buenos Aires en la Usina del Arte (sábado a lunes). Día por día, con horarios: https://www.chehagamos.com/blog/que-hacer-el-fin-de-semana-largo-de-diciembre-en-buenos-aires\n\nFotos: Carlos.martinez1309, Luis Argerich, Carlos Adampol Galindo y Mauro Alfieri / Wikimedia Commons.\n\n#buenosaires #findelargo"
+  },
+  "facebook": {
+    "text": "Guardalo para el finde largo: 3 planes gratis en Buenos Aires.\n\n🔭 Observación por telescopio en el Planetario, sábado y domingo a la noche (si está nublado, no se hace).\n🥟 Feria de Mataderos, el domingo: comida típica, folclore y artesanías.\n🎸 Luthería en Buenos Aires, en la Usina del Arte: instrumentos hechos a mano y probados en vivo, de sábado a lunes.\n\nEl finde largo día por día, con horarios: https://www.chehagamos.com/blog/que-hacer-el-fin-de-semana-largo-de-diciembre-en-buenos-aires"
+  }
+}

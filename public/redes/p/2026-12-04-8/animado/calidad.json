@@ -1,0 +1,29 @@
+{
+  "fotos": [
+    {
+      "photo": "/fotos/pool/blog-que-hacer-el-fin-de-semana-largo-de-diciembre-en-buenos-aires-01.webp",
+      "source": "3840×2158",
+      "upscale": 0.89,
+      "mode": "sangre"
+    },
+    {
+      "photo": "/lugares/planetario.webp",
+      "source": "3840×2532",
+      "upscale": 0.39,
+      "mode": "sangre"
+    },
+    {
+      "photo": "/lugares/feria-mataderos.webp",
+      "source": "1200×800",
+      "upscale": 0.9,
+      "mode": "enmarcada"
+    },
+    {
+      "photo": "/fotos/pool/sala-usina-01.webp",
+      "source": "1296×864",
+      "upscale": 1.13,
+      "mode": "sangre"
+    }
+  ],
+  "maxUpscale": 1.15
+}

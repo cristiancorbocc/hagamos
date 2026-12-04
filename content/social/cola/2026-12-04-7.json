@@ -1,0 +1,86 @@
+{
+  "date": "2026-12-04",
+  "publishAt": "18:30",
+  "pillar": "¿Adiviná dónde es?",
+  "formato": "adivina",
+  "estilo": "noche",
+  "music": "tango-de-manzana",
+  "link": "https://www.chehagamos.com/blog/que-hacer-un-dia-de-calor-en-buenos-aires",
+  "sources": [
+    "src/places/details.ts#jardin-japones",
+    "src/places/details.ts#rosedal",
+    "src/places/details.ts#reserva-costanera-sur",
+    "src/blog/articulos/que-hacer-un-dia-de-calor-en-buenos-aires.ts"
+  ],
+  "experimento": {
+    "hipotesis": "El juego de adivinar con portada de foto (y no solo texto, como el de las 12:30) retiene más en los primeros 2 segundos.",
+    "cambio": "Portada con foto de verano en lugar de portada de solo texto, mismo formato adivina"
+  },
+  "slides": [
+    {
+      "kind": "cover",
+      "title": "Con este calor, ¿cuántos reconocés?",
+      "subtitle": "3 lugares verdes de Buenos Aires, de muy cerca",
+      "photo": "/fotos/pool/blog-que-hacer-en-verano-en-buenos-aires-01.webp",
+      "credit": "Foto ilustrativa: GCBA / Wikimedia Commons (CC BY 2.5 AR)"
+    },
+    {
+      "kind": "item",
+      "title": "Jardín Japonés",
+      "lines": [
+        "Estanque con carpas, puentes y cascadas",
+        "Palermo"
+      ],
+      "photo": "/lugares/jardin-japones.webp",
+      "credit": "Foto: Roberto Fiadone / Wikimedia Commons (CC BY-SA 4.0)"
+    },
+    {
+      "kind": "item",
+      "title": "El Rosedal",
+      "lines": [
+        "Miles de rosales junto a un lago",
+        "Bosques de Palermo, gratis"
+      ],
+      "photo": "/lugares/rosedal.webp",
+      "credit": "Foto: autor desconocido / Wikimedia Commons (CC BY 2.5 AR)"
+    },
+    {
+      "kind": "item",
+      "title": "Reserva Ecológica Costanera Sur",
+      "lines": [
+        "Lagunas y pastizales junto al río",
+        "Puerto Madero, gratis"
+      ],
+      "photo": "/lugares/reserva-costanera-sur.webp",
+      "credit": "Foto: Rcidte / Wikimedia Commons (dominio público)"
+    },
+    {
+      "kind": "closing",
+      "title": "¿Cuántos sacaste?",
+      "subtitle": "Planes para un día de calor en chehagamos.com"
+    }
+  ],
+  "instagram": {
+    "format": "reel",
+    "caption": "Con este calor, ¿cuántos lugares verdes de Buenos Aires reconocés de muy cerca? Son tres: un estanque con carpas y puentes, miles de rosales junto a un lago y lagunas con pastizales al lado del río. Contá cuántos sacaste 👇\n\nTip para la Reserva: llevá agua y gorra, que hay poca sombra.\n\nQué hacer un día de calor, hora por hora, en chehagamos.com (link en la bio).\n\n#buenosaires #calor #quehacerenbuenosaires #jardinjapones #rosedal",
+    "alt": [
+      "Gente en una playa urbana de Buenos Aires con sombrillas amarillas, con el título: con este calor, ¿cuántos reconocés?",
+      "El Jardín Japonés de Palermo, con su estanque, puentes rojos y una pérgola.",
+      "El Rosedal de Palermo, con canteros de rosas, bancos y palmeras.",
+      "La Reserva Ecológica Costanera Sur, con pastizales y los edificios de Puerto Madero al fondo.",
+      "Cierre: ¿cuántos sacaste? Planes para un día de calor en chehagamos.com."
+    ]
+  },
+  "tiktok": {
+    "format": "video",
+    "title": "¿Cuántos lugares verdes de Buenos Aires reconocés?",
+    "caption": "Con este calor, 3 lugares verdes de Buenos Aires de muy cerca: ¿cuántos sacaste? Planes para un día de calor en chehagamos.com #buenosaires #calor #quehacerenbuenosaires #adivina"
+  },
+  "youtube": {
+    "title": "¿Reconocés estos 3 lugares verdes de Buenos Aires? #Shorts",
+    "description": "Tres lugares verdes de Buenos Aires vistos de muy cerca: el Jardín Japonés, el Rosedal de Palermo y la Reserva Ecológica Costanera Sur. ¿Cuántos reconociste? Qué hacer un día de calor, hora por hora: https://www.chehagamos.com/blog/que-hacer-un-dia-de-calor-en-buenos-aires\n\nFotos: GCBA, Roberto Fiadone y Rcidte / Wikimedia Commons.\n\n#buenosaires #calor"
+  },
+  "facebook": {
+    "text": "Con este calor, un juego: tres lugares verdes de Buenos Aires vistos de muy cerca. Un estanque con carpas y puentes, miles de rosales junto a un lago y lagunas con pastizales al lado del río. ¿Cuántos sacaste? Contalo abajo 👇\n\nQué hacer un día de calor, hora por hora: https://www.chehagamos.com/blog/que-hacer-un-dia-de-calor-en-buenos-aires"
+  }
+}
