@@ -11,6 +11,15 @@
 
 Lo más nuevo arriba. Cada entrada: cuántas actividades se sumaron, re-verificaron y sacaron; cobertura por barrio y categoría; fuentes que funcionaron y las que no.
 
+## 2026-12-03 — tercer turno (pedido del dueño: "son pocos planes")
+- **Sumadas: 68** (de 56 a 124 vigentes en la agenda investigada), del 4 al 24/12, cada una abierta en su fuente oficial. Unas 28 gratis (solo donde la fuente lo dice).
+- **Categorías:** Teatro 13 (incluye 2 de stand-up), Música 11, Cine 10, Fiesta 10, Paseo 9, Exposición 5, Infantil 4, Otros 3, Deporte 2, Feria 1.
+- **Barrios nuevos o reforzados:** San Nicolás, Monserrat, San Telmo, Recoleta, Palermo, Caballito, Chacarita, Núñez, La Boca, Villa Devoto, Parque Avellaneda y Nueva Pompeya.
+- **Fuentes que funcionaron:** buenosaires.gob.ar/descubrir, linda.buenosaires.gob.ar/eventos, nicetoclub.com/agenda, cckonex.org, timbre4.com, mnba.gob.ar, malba.org.ar, multiteatro.com.ar, teatroastral.com.ar, paseolaplaza.com.ar/obras.
+- **No abrieron:** paseolaplaza.com.ar fichas (429), entradas.cckonex.org (403), teatromaipo, teatropicadero (500), centroculturalrecoleta.org, usinadelarte.org.
+- **Ojo:** cartelera de Paseo La Plaza, Multiteatro y Astral sin fechas puntuales (quedan como cartelera, "confirmá horarios"); Myrath y Six Sex con horas dudosas en la fuente. Horarios llevados al formato "20 h" para que el sitio los lea.
+- **Huecos:** gastronomía (0), ferias (1), barrios del sur y oeste (Barracas, Mataderos, Villa Urquiza).
+
 ## 2026-12-03 — segundo turno (nube)
 - **Sumadas: 19** (re-verificadas: 0, sacadas: 0; ninguna tenía 10 días o más). Todas abiertas con WebFetch en su ficha oficial el 03/12, sin precios. Total vigente en la agenda investigada: 45.
 - **Barrios:** San Nicolás 7 (Centro Cultural de la Cooperación, Gran Rex, Noche de las Librerías), Retiro 5 (Teatro Coliseo), Palermo 3 (Margarita, La Porteña, Viva Frida), Recoleta 1, Villa Crespo 1, Villa Soldati 1, Núñez 1.
