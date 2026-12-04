@@ -32,7 +32,7 @@ agenda ya aparecen en Google entre la posición 5 y la 11.
   3. "Mi finde" en Guardadas: secciones por tipo, agenda por fecha, vencidas archivadas.
   4. Evento `save` con tipo en GA4 (sin datos personales).
   5. `npm run check`, revisión en celular y modo oscuro, publicar y verificar.
-- **Estado:** Aprobado (04/12/2026, dueño: "Aprobado todo")
+- **Estado:** Hecho (04/12/2026, commit 92670d4). Se mide el 11/12: eventos `save_plan` con content_type event o place y sesiones de usuarios que vuelven (GA4).
 
 ### #2 · Páginas por fecha especial, automáticas: "Qué hacer el feriado del 8 de diciembre"
 - **Frente:** SEO/GEO
@@ -58,7 +58,7 @@ agenda ya aparecen en Google entre la posición 5 y la 11.
   3. Título, descripción, H1, FAQ (`geo-aeo-architect`) y JSON-LD `ItemList` de `Event`.
   4. Enlaces internos y sitemap; aviso a buscadores.
   5. `npm run check`, celular, modo oscuro, publicar y verificar en producción.
-- **Estado:** Aprobado (04/12/2026, dueño: "Aprobado todo")
+- **Estado:** Hecho (04/12/2026, commit bda2ad9). 8 fechas (8/12 a 2/4); la del 8 de diciembre ya indexable con 40 actividades. Se mide el 11/12: impresiones y clics de `/agenda/feriado-8-de-diciembre` y `/agenda/navidad` en Search Console.
 
 ### #3 · "El finde en 30 segundos" + vista previa propia para mandar por WhatsApp
 - **Frente:** Marketing y viralidad
@@ -82,4 +82,4 @@ agenda ya aparecen en Google entre la posición 5 y la 11.
   2. Usarla en `og:image` de `/agenda/este-finde` y probar la vista previa.
   3. Sección "finde" en el brief y la serie del jueves en el playbook y el SMM.
   4. `npm run check`, revisión de la imagen a tamaño real, publicar y verificar.
-- **Estado:** Aprobado (04/12/2026, dueño: "Aprobado todo")
+- **Estado:** Hecho (04/12/2026, commit a83da12). Primera pieza de la serie: jueves 10/12 a las 17:30. Se mide a los 3 jueves (24/12): visitas a `/agenda/este-finde` con UTM `finde` y `share` desde esa página.

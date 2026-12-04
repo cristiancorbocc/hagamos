@@ -16,6 +16,8 @@ Identidad de marca (leer antes de escribir o diseñar): `docs/PRINCIPIOS.md`, `d
 Formato: `- AAAA-MM-DD · agente · aprendizaje (dato que lo respalda) → qué hacer distinto`
 
 ## Diciembre 2026
+- 2026-12-04 · ingeniería · Commons empezó a servir las fotos en alta desde `thumb.wikimedia.org` (antes `upload.wikimedia.org`) y el filtro de descargas las frenaba: el render decía "foto chica" con fotos de 4288 px → host sumado a `scripts/lib/media-safety.mjs` con test. Si una foto de Commons aparece "chica", mirá primero si la descarga falló.
+- 2026-12-04 · ingeniería · GitHub larga tarde las corridas programadas (la de las 12:30 no corrió hasta que se disparó a mano a las 12:35) → si un turno no salió 10 minutos después de su hora, dispararlo a mano (`workflow_dispatch` de redes.yml).
 - 2026-12-04 · ingeniería · La música de los videos salía a -24 LUFS, 10 dB por debajo del estándar de las redes (medido con ebur128) → desde hoy pasa por loudnorm a -14 LUFS (`scripts/social/video.mjs`, skill `local-audio-engineer`). Todo cambio de audio se mide antes de subir.
 - 2026-12-04 · ingeniería · Buscando "Buenos Aires night" en Commons, el primer clip era un tranvía de Bruselas → ningún resultado de un banco de imágenes o video se usa sin mirarlo (skill `dynamic-media-fetcher`).
 - 2026-12-04 · redes-datos · TikTok devuelve algunos videos sin título → el post-mortem los une por la hora del turno (±3 h). Quien cruce métricas de TikTok no confíe solo en el título.
