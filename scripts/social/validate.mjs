@@ -7,9 +7,14 @@ const APP = /\bapps?\b/i; // somos un sitio web, nunca “app”
 // Cuatro turnos por día desde el 03/12/2026 (el dueño pidió duplicar): coinciden con los turnos del robot (redes.yml).
 // Turnos (hora de Buenos Aires). Desde el 04/12/2026 el dueño los pasó a 08:00, 12:30, 17:30 y 21:30
 // (-3, sin número, -2 y -4, en ese orden); hasta el 03/12 eran 10:00, 12:30, 19:30 y 22:00.
-export const SLOTS = ['08:00', '12:30', '17:30', '21:30'];
+// Desde el 04/12/2026 (a partir de la corrida de las 12:30), 8 por día × 4 redes (dueño, /social-8x4).
+export const SLOTS = ['08:00', '10:30', '12:30', '15:30', '17:30', '18:30', '20:30', '22:00'];
 export const OLD_SLOTS = ['10:00', '12:30', '19:30', '22:00'];
 export const slotsFor = (date = '') => (date < '2026-12-04' ? OLD_SLOTS : SLOTS);
+/** Archivo de cada turno (se mantienen los nombres que ya existían para no romper la cola): <fecha><sufijo>.json. */
+export const SLOT_STEM = { '08:00': '-3', '10:30': '-5', '12:30': '', '15:30': '-6', '17:30': '-2', '18:30': '-7', '20:30': '-8', '22:00': '-4' };
+/** El turno de un archivo de la cola ('2026-12-04-6' → '15:30'). */
+export const slotOfStem = (stem) => Object.entries(SLOT_STEM).find(([, s]) => stem.slice(10) === s)?.[0] ?? null;
 const HASHTAG = /#[\p{L}\p{N}_]+/gu;
 export const HISTORY_PILLAR = 'Lugar con historia';
 /** Desde esta fecha: cada dato con foto, todo en video (también a YouTube) y el cierre lleva al sitio. */
