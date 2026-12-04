@@ -1,91 +1,101 @@
 {
-  "fetchedAt": "2026-12-04T15:39:27.280Z",
+  "fetchedAt": "2026-12-04T18:42:32.149Z",
   "account": {
-    "follower_count": 3,
     "following_count": 0,
-    "likes_count": 50,
-    "video_count": 8
+    "likes_count": 53,
+    "video_count": 9,
+    "follower_count": 4
   },
   "videos": [
     {
-      "title": "",
-      "view_count": 100,
-      "comment_count": 0,
-      "create_time": 1796385901,
-      "id": "7715418668036951314",
-      "like_count": 1,
+      "create_time": 1796399354,
+      "id": "7715476448487689490",
+      "like_count": 0,
       "share_count": 0,
-      "share_url": "https://www.tiktok.com/@chehagamos/video/7715418668036951314?utm_campaign=tt4d_open_api&utm_source=sbawzbu12vucr4utmb"
+      "share_url": "https://www.tiktok.com/@chehagamos/video/7715476448487689490?utm_campaign=tt4d_open_api&utm_source=sbawzbu12vucr4utmb",
+      "title": "",
+      "view_count": 46,
+      "comment_count": 0
     },
     {
+      "id": "7715418668036951314",
+      "like_count": 2,
       "share_count": 0,
+      "share_url": "https://www.tiktok.com/@chehagamos/video/7715418668036951314?utm_campaign=tt4d_open_api&utm_source=sbawzbu12vucr4utmb",
+      "title": "",
+      "view_count": 143,
+      "comment_count": 0,
+      "create_time": 1796385901
+    },
+    {
       "share_url": "https://www.tiktok.com/@chehagamos/video/7715263809157369096?utm_campaign=tt4d_open_api&utm_source=sbawzbu12vucr4utmb",
       "title": "",
-      "view_count": 130,
+      "view_count": 148,
       "comment_count": 0,
       "create_time": 1796349854,
       "id": "7715263809157369096",
-      "like_count": 1
+      "like_count": 1,
+      "share_count": 0
     },
     {
+      "like_count": 6,
+      "share_count": 0,
+      "share_url": "https://www.tiktok.com/@chehagamos/video/7715215425193233665?utm_campaign=tt4d_open_api&utm_source=sbawzbu12vucr4utmb",
       "title": "",
-      "view_count": 202,
+      "view_count": 310,
       "comment_count": 0,
       "create_time": 1796338588,
-      "id": "7715215425193233665",
-      "like_count": 4,
-      "share_count": 0,
-      "share_url": "https://www.tiktok.com/@chehagamos/video/7715215425193233665?utm_campaign=tt4d_open_api&utm_source=sbawzbu12vucr4utmb"
+      "id": "7715215425193233665"
     },
     {
       "like_count": 9,
       "share_count": 2,
       "share_url": "https://www.tiktok.com/@chehagamos/video/7715186502103305479?utm_campaign=tt4d_open_api&utm_source=sbawzbu12vucr4utmb",
       "title": "Qué hacer en Buenos Aires según tu gusto: jazz, colores, tranquilidad o competir. ¿Cuál es el tuyo? Contanos y mandáselo a quien siempre dice \"hagamos algo\". Todo en chehagamos.com (link en la bio) #quehacerenbuenosaires #planesbuenosaires #findeenbuenosaires #buenosaires",
-      "view_count": 574,
+      "view_count": 576,
       "comment_count": 0,
       "create_time": 1796331847,
       "id": "7715186502103305479"
     },
     {
-      "share_count": 0,
-      "share_url": "https://www.tiktok.com/@chehagamos/video/7715130397700443410?utm_campaign=tt4d_open_api&utm_source=sbawzbu12vucr4utmb",
       "title": "",
-      "view_count": 155,
+      "view_count": 168,
       "comment_count": 0,
       "create_time": 1796318784,
       "id": "7715130397700443410",
-      "like_count": 2
+      "like_count": 2,
+      "share_count": 0,
+      "share_url": "https://www.tiktok.com/@chehagamos/video/7715130397700443410?utm_campaign=tt4d_open_api&utm_source=sbawzbu12vucr4utmb"
     },
     {
-      "share_count": 0,
-      "share_url": "https://www.tiktok.com/@chehagamos/video/7714879690359524615?utm_campaign=tt4d_open_api&utm_source=sbawzbu12vucr4utmb",
-      "title": "Miércoles, 22 h en Buenos Aires: cenar tarde en un bodegón, aprender tango de una vez, un buen trago sin gritar o quedarse en casa (también vale). ¿Cuál elegís? Más planes de noche en chehagamos.com (link en la bio) #buenosairesdenoche #quehacerenbuenosaires #tangobuenosaires #planesbuenosaires #buenosaires",
       "view_count": 368,
       "comment_count": 0,
       "create_time": 1796260422,
       "id": "7714879690359524615",
-      "like_count": 3
+      "like_count": 3,
+      "share_count": 0,
+      "share_url": "https://www.tiktok.com/@chehagamos/video/7714879690359524615?utm_campaign=tt4d_open_api&utm_source=sbawzbu12vucr4utmb",
+      "title": "Miércoles, 22 h en Buenos Aires: cenar tarde en un bodegón, aprender tango de una vez, un buen trago sin gritar o quedarse en casa (también vale). ¿Cuál elegís? Más planes de noche en chehagamos.com (link en la bio) #buenosairesdenoche #quehacerenbuenosaires #tangobuenosaires #planesbuenosaires #buenosaires"
     },
     {
-      "share_url": "https://www.tiktok.com/@chehagamos/video/7714843476675808520?utm_campaign=tt4d_open_api&utm_source=sbawzbu12vucr4utmb",
       "title": "¿En qué nivel estás hoy? 28°, 32°, 35° o 38° 🌡️ Comentá tu número y mandáselo al que dice “no hace tanto calor”. Todas las piletas en chehagamos.com (link en la bio) #calorenbuenosaires #quehacerenbuenosaires #veranoenbuenosaires #buenosaires #parquenorte",
-      "view_count": 573,
+      "view_count": 577,
       "comment_count": 0,
       "create_time": 1796251990,
       "id": "7714843476675808520",
       "like_count": 8,
-      "share_count": 0
+      "share_count": 0,
+      "share_url": "https://www.tiktok.com/@chehagamos/video/7714843476675808520?utm_campaign=tt4d_open_api&utm_source=sbawzbu12vucr4utmb"
     },
     {
-      "id": "7714777579130998024",
-      "like_count": 23,
-      "share_count": 4,
       "share_url": "https://www.tiktok.com/@chehagamos/video/7714777579130998024?utm_campaign=tt4d_open_api&utm_source=sbawzbu12vucr4utmb",
       "title": "5 planes en Buenos Aires que no son un museo: karting, escape room, trampolines, jazz en vivo y kayak en el Delta. Todos en chehagamos.com (link en la bio). #quehacerenbuenosaires #planesbuenosaires #buenosaires #experiencias #findeenbuenosaires",
-      "view_count": 500,
+      "view_count": 501,
       "comment_count": 0,
-      "create_time": 1796236636
+      "create_time": 1796236636,
+      "id": "7714777579130998024",
+      "like_count": 23,
+      "share_count": 4
     }
   ]
 }

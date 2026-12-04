@@ -1,5 +1,5 @@
 {
-  "fetchedAt": "2026-12-04T16:39:08.199Z",
+  "fetchedAt": "2026-12-04T18:41:17.796Z",
   "account": {
     "id": "17841440453287173",
     "followers_count": 3,
@@ -16,8 +16,8 @@
       "permalink": "https://www.instagram.com/reel/DgiCz_bNXRg/",
       "timestamp": "2026-12-04T15:38:38+0000",
       "insights": {
-        "reach": 0,
-        "views": 2,
+        "reach": 7,
+        "views": 10,
         "saved": 0,
         "shares": 0,
         "total_interactions": 0
@@ -32,8 +32,8 @@
       "permalink": "https://www.instagram.com/reel/DghnNdRhVJm/",
       "timestamp": "2026-12-04T11:37:26+0000",
       "insights": {
-        "reach": 18,
-        "views": 24,
+        "reach": 21,
+        "views": 27,
         "saved": 1,
         "shares": 0,
         "total_interactions": 1
@@ -43,16 +43,16 @@
       "id": "18124128095078343",
       "caption": "¿Cuántos lugares de Buenos Aires reconocés de muy cerca? Contá cuántos sacaste. Todos, en chehagamos.com #BuenosAires\n\nMúsica: “Bossa Antigua”, Kevin MacLeod (i",
       "comments_count": 0,
-      "like_count": 1,
+      "like_count": 2,
       "media_type": "VIDEO",
       "permalink": "https://www.instagram.com/reel/Dggfs_hMqh0/",
       "timestamp": "2026-12-04T01:12:32+0000",
       "insights": {
-        "reach": 93,
-        "views": 116,
+        "reach": 115,
+        "views": 139,
         "saved": 0,
         "shares": 0,
-        "total_interactions": 1
+        "total_interactions": 2
       }
     },
     {
