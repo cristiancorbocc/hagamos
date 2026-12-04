@@ -1,0 +1,74 @@
+{
+  "formato": "cuenta",
+  "segments": [
+    {
+      "bg": "public/redes/p/ejemplo-cuenta/formato/01-fondo.jpg",
+      "seconds": 2.2,
+      "motion": "none",
+      "slide": 0
+    },
+    {
+      "bg": "public/redes/p/ejemplo-cuenta/formato/02-fondo.jpg",
+      "seconds": 3.8,
+      "motion": "out",
+      "slide": 1,
+      "overlay": "public/redes/p/ejemplo-cuenta/formato/02-texto.png"
+    },
+    {
+      "bg": "public/redes/p/ejemplo-cuenta/formato/03-fondo.jpg",
+      "seconds": 3.8,
+      "motion": "pan",
+      "slide": 2,
+      "overlay": "public/redes/p/ejemplo-cuenta/formato/03-texto.png"
+    },
+    {
+      "bg": "public/redes/p/ejemplo-cuenta/formato/04-fondo.jpg",
+      "seconds": 3.7,
+      "motion": "in",
+      "slide": 3,
+      "overlay": "public/redes/p/ejemplo-cuenta/formato/04-texto.png"
+    },
+    {
+      "bg": "public/redes/p/ejemplo-cuenta/formato/05-fondo.jpg",
+      "seconds": 4.2,
+      "motion": "reveal",
+      "slide": 4,
+      "overlay": "public/redes/p/ejemplo-cuenta/formato/05-texto.png"
+    },
+    {
+      "bg": "public/redes/p/ejemplo-cuenta/formato/06-fondo.jpg",
+      "seconds": 2.6,
+      "motion": "none",
+      "slide": 5
+    }
+  ],
+  "calidad": {
+    "fotos": [
+      {
+        "photo": "/lugares/reserva-costanera-sur.webp",
+        "source": "1600×1200",
+        "upscale": 0.74,
+        "mode": "enmarcada"
+      },
+      {
+        "photo": "/lugares/usina-del-arte.webp",
+        "source": "2362×1575",
+        "upscale": 0.51,
+        "mode": "enmarcada"
+      },
+      {
+        "photo": "/lugares/museo-ciencias-naturales.webp",
+        "source": "3840×2560",
+        "upscale": 0.83,
+        "mode": "sangre"
+      },
+      {
+        "photo": "/lugares/planetario.webp",
+        "source": "3840×2532",
+        "upscale": 1.14,
+        "mode": "sangre"
+      }
+    ],
+    "maxUpscale": 1.15
+  }
+}

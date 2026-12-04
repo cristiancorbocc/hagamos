@@ -70,7 +70,13 @@ export function validatePost(p) {
     if (!isVideo) e.push('cada publicación sale también en video (reel en Instagram o video en TikTok): así llega a YouTube');
     // Dueño, 03/12/2026: "todo tiene que ser subido a las 4 redes"; si son placas, van en video a las redes de video.
     if (!p.tiktok) e.push('falta el bloque tiktok: cada publicación va a las cuatro redes');
-    else if (p.tiktok.format !== 'video') e.push('tiktok.format tiene que ser video (las placas se arman como video)');
+    // Carrusel de fotos en TikTok (dueño, 04/12/2026: "los carruseles con información generan más interacciones"):
+    // solo para placas, y el video igual se arma (reel en Instagram) para Instagram, Facebook y YouTube.
+    else if (p.tiktok.format === 'photo') {
+      if ((p.formato ?? 'placas') !== 'placas') e.push('el carrusel de TikTok (tiktok.format photo) es para placas; los otros formatos son video');
+      if (p.instagram?.format !== 'reel') e.push('carrusel en TikTok: Instagram va en reel, así el mismo video llega a Facebook y YouTube');
+      if (slides.length < 3) e.push('carrusel en TikTok: al menos 3 placas');
+    } else if (p.tiktok.format !== 'video') e.push('tiktok.format: video o photo (carrusel)');
     if (p.youtube?.skip) e.push('youtube.skip no va más: cada publicación sale también como Short');
     if (p.facebook?.skip) e.push('facebook.skip no va más: cada publicación sale también en Facebook');
     // Ninguna foto se repite en la misma publicación, portada incluida (04/12/2026: la prueba A/B encontró la portada

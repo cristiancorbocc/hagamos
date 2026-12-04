@@ -25,7 +25,11 @@ turnos y publica lo que esté en la cola con el sello de calidad. Se arma primer
 ## 2. Plan del día (una pieza por turno)
 - Leé `content/social/brief-web.md` (`node scripts/social/brief-web.mjs`), el informe de `redes-datos`,
   `content/learnings-log.md`, `docs/PRINCIPIOS.md` y `docs/REDES_PLAYBOOK.md` §2.
-- **Formatos** (`paseo`, `versus`, `adivina`, `placas`): cada uno 2 veces por día, nunca dos seguidas iguales.
+- **Mezcla del día** (dueño, 04/12/2026: "los carruseles en TikTok con información generan más interacciones"; "el contenido es chato en términos de comunicación de videos"):
+  - **3 o 4 carruseles en TikTok**: `formato` `placas` con `tiktok.format: "photo"` (Instagram sigue en `reel`, así el mismo video va a Facebook y YouTube). Carrusel con información para guardar: 5 a 8 placas, un dato útil y verificado por placa (qué es, dónde, para quién, el truco), portada con la promesa ("Guardalo: …") y cierre que pide guardar o mandar. En TikTok llegan con título y texto cargados.
+  - **4 o 5 videos**, de al menos 4 formatos distintos entre `paseo`, `versus`, `adivina`, `cuenta`, `pov` y `placas` animadas. Ningún formato de video más de 2 veces por día ni dos publicaciones seguidas iguales.
+  - **Una palanca nueva por pieza**, anotada en `experimento.cambio`, para que el post-mortem diga qué funciona: gancho (pregunta, dato que sorprende, "POV", "error que todos cometen", número, "guardalo"), ritmo (cortes rápidos de 1,5 s o tomas lentas), largo (menos de 12 s, 15 a 20 s, 30 s), estilo visual, clima de la música, texto en pantalla (poco y grande o denso para pausar) y cierre (pregunta, "mandáselo a…", "guardalo"). En el día, al menos 4 palancas distintas.
+  - Cada lunes el post-mortem compara en TikTok carrusel contra video (vistas, likes, guardados, compartidos) y la mezcla se ajusta con esos números, no a ojo.
 - **Temas, lugares y fotos**: ninguno se repite en el día ni en los últimos 14 días (`content/social/publicado/`).
 - **Por horario**: mañana (08:00, 10:30) para decidir el día; mediodía (12:30) juego o dato; tarde (15:30, 17:30)
   planes de hoy y esta noche; noche (18:30, 20:30, 22:00) para guardar, mandar al grupo y el finde. Jueves 17:30:
@@ -40,7 +44,7 @@ turnos y publica lo que esté en la cola con el sello de calidad. Se arma primer
 3. Fotos → `zero-attribution-image-pipeline` (sin IA; reales del sitio o Commons en alta; nunca Unsplash).
 4. Empaquetado por red → `social-seo-packager` (`instagram`, `tiktok`, `youtube`, `facebook`, alt por placa).
 5. `node scripts/social/render.mjs <stem>` y mirar el cuadro fijo: `node scripts/social/formats.mjs <stem>`
-   (paseo, versus, adivina) o `node scripts/social/sheet.mjs <stem> --animado` (placas) → **mirá
+   (paseo, versus, adivina, cuenta, pov) o `node scripts/social/sheet.mjs <stem> --animado` (placas) → **mirá
    tmp-social-sheet.png a tamaño real**. Si algo se ve mal, se corrige y se vuelve a renderizar (cambiar el JSON
    después de renderizar invalida el sello).
 6. Control: `qualityProblems` de `scripts/social/calidad.mjs` sin problemas (el video lo arma el robot en el turno) y

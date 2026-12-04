@@ -1,0 +1,20 @@
+{
+  "date": "2026-12-06",
+  "publishAt": "20:30",
+  "pillar": "POV",
+  "formato": "pov",
+  "estilo": "foto",
+  "link": "https://www.chehagamos.com/lugares",
+  "sources": ["src/places/places.ts#cafe-tortoni", "src/places/places.ts#palacio-barolo", "src/places/places.ts#teatro-colon", "src/places/places.ts#puerto-madero"],
+  "experimento": { "hipotesis": "Una situación con la que la gente se identifica (POV) se comparte más que una lista", "cambio": "formato pov con cortes rápidos" },
+  "slides": [
+    { "kind": "cover", "title": "POV: vienen amigos de afuera y te toca hacer de guía" },
+    { "kind": "item", "title": "Café en el Tortoni", "photo": "/lugares/cafe-tortoni.webp", "credit": "Foto: Ferchulandia05 / Wikimedia Commons (CC BY-SA 3.0)" },
+    { "kind": "item", "title": "Mirar arriba en el Barolo", "photo": "/lugares/palacio-barolo.webp", "credit": "Foto: Eugenio Hansen, OFS / Wikimedia Commons (CC BY-SA 4.0)" },
+    { "kind": "item", "title": "Visita guiada al Colón", "photo": "/lugares/teatro-colon.webp", "credit": "Foto: EEJCC / Wikimedia Commons (CC0)" },
+    { "kind": "item", "title": "Atardecer en los diques", "photo": "/lugares/puerto-madero.webp", "credit": "Foto: Carlos Adampol Galindo / Wikimedia Commons (CC BY-SA 2.0)" },
+    { "kind": "closing", "title": "Mandáselo a quien viene", "subtitle": "El recorrido, en chehagamos.com" }
+  ],
+  "instagram": { "format": "reel", "caption": "POV: vienen amigos de afuera y te toca hacer de guía. Mandáselo a quien viene. El recorrido, en chehagamos.com #BuenosAires #QueHacerEnBuenosAires" },
+  "tiktok": { "format": "video", "title": "POV: te toca hacer de guía", "caption": "Cuatro paradas para quedar bien con las visitas. ¿Qué agregás? #BuenosAires" }
+}

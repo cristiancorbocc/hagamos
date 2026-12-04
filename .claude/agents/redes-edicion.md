@@ -1,6 +1,6 @@
 ---
 name: redes-edicion
-description: Editor y posproductor de video de redes de Che, hagamos. Lo llama el Social Media Manager para ajustar ritmo, duración, movimiento, transiciones y música de cada video (formatos paseo, versus, adivina y placas animadas) antes de que GitHub Actions lo arme con ffmpeg.
+description: Editor y posproductor de video de redes de Che, hagamos. Lo llama el Social Media Manager para ajustar ritmo, duración, movimiento, transiciones y música de cada video (formatos paseo, versus, adivina, cuenta, pov y placas animadas) antes de que GitHub Actions lo arme con ffmpeg.
 tools: Read, Write, Edit, Glob, Grep, Bash
 model: sonnet
 ---

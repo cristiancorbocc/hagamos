@@ -1,0 +1,68 @@
+{
+  "formato": "pov",
+  "segments": [
+    {
+      "bg": "public/redes/p/ejemplo-pov/formato/01-fondo.jpg",
+      "seconds": 2.6,
+      "motion": "in",
+      "slide": 0,
+      "overlay": "public/redes/p/ejemplo-pov/formato/01-texto.png"
+    },
+    {
+      "bg": "public/redes/p/ejemplo-pov/formato/02-fondo.jpg",
+      "seconds": 2.2,
+      "motion": "out",
+      "slide": 1,
+      "overlay": "public/redes/p/ejemplo-pov/formato/02-texto.png"
+    },
+    {
+      "bg": "public/redes/p/ejemplo-pov/formato/03-fondo.jpg",
+      "seconds": 2,
+      "motion": "pan",
+      "slide": 2,
+      "overlay": "public/redes/p/ejemplo-pov/formato/03-texto.png"
+    },
+    {
+      "bg": "public/redes/p/ejemplo-pov/formato/04-fondo.jpg",
+      "seconds": 2,
+      "motion": "in",
+      "slide": 3,
+      "overlay": "public/redes/p/ejemplo-pov/formato/04-texto.png"
+    },
+    {
+      "bg": "public/redes/p/ejemplo-pov/formato/05-fondo.jpg",
+      "seconds": 2.6,
+      "motion": "none",
+      "slide": 4
+    }
+  ],
+  "calidad": {
+    "fotos": [
+      {
+        "photo": "/lugares/cafe-tortoni.webp",
+        "source": "2816×2112",
+        "upscale": 1,
+        "mode": "sangre"
+      },
+      {
+        "photo": "/lugares/palacio-barolo.webp",
+        "source": "3840×5120",
+        "upscale": 0.41,
+        "mode": "sangre"
+      },
+      {
+        "photo": "/lugares/teatro-colon.webp",
+        "source": "3840×2743",
+        "upscale": 0.78,
+        "mode": "sangre"
+      },
+      {
+        "photo": "/lugares/puerto-madero.webp",
+        "source": "1555×1037",
+        "upscale": 0.76,
+        "mode": "enmarcada"
+      }
+    ],
+    "maxUpscale": 1.15
+  }
+}

@@ -1,7 +1,10 @@
 // Parte pura de los formatos de video (sin dibujar): qué formatos hay, qué exige cada uno y el plan de segmentos.
 // La usan validate.mjs (sin dependencias) y formats.mjs (que dibuja). Detalle de cada formato en formats.mjs.
 
-export const FORMATOS = ['placas', 'paseo', 'versus', 'adivina'];
+export const FORMATOS = ['placas', 'paseo', 'versus', 'adivina', 'cuenta', 'pov'];
+
+/** Frase de un POV: la portada empieza con "POV:" (así se reconoce el formato en TikTok y Reels). */
+export const POV = /^POV: \S/;
 
 const items = (post) => (post.slides ?? []).filter((s) => s.kind === 'item');
 const words = (...t) => t.filter(Boolean).join(' ').split(/\s+/).filter(Boolean).length;
@@ -34,6 +37,17 @@ export function formatoErrors(post) {
     for (const s of its) if ((s.title ?? '').length > 30) e.push(`formato versus: “${s.title}” es largo para la etiqueta (máximo 30)`);
   }
   if (f === 'adivina' && (its.length < 2 || its.length > 5)) e.push('formato adivina: entre 2 y 5 lugares');
+  if (f === 'cuenta') {
+    if (its.length < 3 || its.length > 5) e.push('formato cuenta: entre 3 y 5 puestos (se cuentan del último al #1)');
+    for (const s of its) if ((s.title ?? '').length > 38) e.push(`formato cuenta: “${s.title}” es largo para el puesto (máximo 38)`);
+  }
+  if (f === 'pov') {
+    const c = post.slides?.find((s) => s.kind === 'cover');
+    if (!POV.test(c?.title ?? '')) e.push('formato pov: la portada empieza con "POV: " (la frase queda fija arriba todo el video)');
+    if ((c?.title ?? '').length > 70) e.push('formato pov: la frase del POV hasta 70 caracteres (se lee de un vistazo)');
+    if (its.length < 3 || its.length > 6) e.push('formato pov: entre 3 y 6 fotos');
+    for (const s of its) if ((s.title ?? '').length > 32) e.push(`formato pov: “${s.title}” es largo para la etiqueta (máximo 32)`);
+  }
   return e;
 }
 
@@ -76,6 +90,35 @@ export function planSegments(post) {
       out.push({ bg: { photo: s.photo }, overlay: { type: 'quiz', n: i + 1, total: its.length, hint: (s.lines ?? [])[0] }, seconds: 3.8, motion: 'reveal', slide: `q${i}` });
       out.push({ bg: { photo: s.photo }, overlay: { type: 'answer', title: s.title, lines: (s.lines ?? []).slice(1), credit: s.credit }, seconds: 2.6, motion: 'none', slide: `q${i}` });
     });
+    end();
+  } else if (f === 'cuenta') {
+    // "Cuenta regresiva" (no es un ranking por reseñas ni votos: descartado por el dueño el 04/12/2026; el orden es un criterio verificable, como horario, distancia o antigüedad): hace esperar al #1. La cola lista los puestos del #1 para abajo; el video los
+    // muestra al revés (del último al primero) y el #1 dura más y se acerca.
+    if (cover >= 0) out.push({ bg: { frame: cover }, overlay: null, seconds: 2.2, motion: 'none' });
+    const moves = ['out', 'pan', 'in'];
+    [...its].reverse().forEach((s, k) => {
+      const n = its.length - k;
+      const first = n === 1;
+      out.push({
+        bg: { photo: s.photo },
+        overlay: { type: 'rank', n, title: s.title, lines: s.lines ?? [], credit: s.credit },
+        seconds: first ? 4.2 : secs(Math.min(3.8, Math.max(2.6, 1.4 + words(s.title, ...(s.lines ?? [])) / 3.5))),
+        motion: first ? 'reveal' : moves[k % moves.length],
+      });
+    });
+    end();
+  } else if (f === 'pov') {
+    // "POV: …": la frase de la portada queda fija arriba y las fotos pasan rápido abajo (cortes de 1,6 a 2,2 s):
+    // el gancho se lee desde el primer cuadro, sin placa de portada, y el ritmo cambia respecto de los otros formatos.
+    const line = slides[cover]?.title ?? '';
+    its.forEach((s, i) =>
+      out.push({
+        bg: { photo: s.photo },
+        overlay: { type: 'pov', pov: line, title: s.title, credit: s.credit },
+        seconds: i === 0 ? 2.6 : secs(Math.min(2.2, Math.max(1.6, 1 + words(s.title) / 4))),
+        motion: ['in', 'out', 'pan'][i % 3],
+      }),
+    );
     end();
   }
   return out;

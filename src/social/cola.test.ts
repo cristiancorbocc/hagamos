@@ -229,7 +229,7 @@ describe('nivel profesional (desde el 04/12)', () => {
     expect(e).toMatch(/lleva su foto/);
     expect(e).toMatch(/sale también en video/);
     expect(e).toMatch(/youtube.skip no va más/);
-    expect(e).toMatch(/tiktok.format tiene que ser video/);
+    expect(e).toMatch(/Instagram va en reel/); // el carrusel de TikTok necesita el reel para Facebook y YouTube
     expect(validatePost({ ...base, slides: [{ kind: 'cover', title: 'a' }], facebook: { skip: true } }).join(' ')).toMatch(/facebook.skip no va más/);
     expect(e).toMatch(/el cierre lleva al sitio/);
   });

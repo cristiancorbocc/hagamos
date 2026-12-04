@@ -1,0 +1,20 @@
+{
+  "date": "2026-12-06",
+  "publishAt": "18:30",
+  "pillar": "Cuenta regresiva",
+  "formato": "cuenta",
+  "estilo": "naranja",
+  "link": "https://www.chehagamos.com/lugares",
+  "sources": ["src/places/places.ts#planetario", "src/places/places.ts#museo-ciencias-naturales", "src/places/places.ts#usina-del-arte", "src/places/places.ts#reserva-costanera-sur"],
+  "experimento": { "hipotesis": "Contar del 4 al 1 hace esperar el final: más retención que una lista en orden", "cambio": "formato cuenta" },
+  "slides": [
+    { "kind": "cover", "title": "4 planes con chicos en la ciudad", "subtitle": "Del 4 al 1. El último es una nave espacial." },
+    { "kind": "item", "title": "Planetario Galileo Galilei", "lines": ["Funciones en la cúpula para grandes y chicos."], "photo": "/lugares/planetario.webp", "credit": "Foto: Luis Argerich / Wikimedia Commons (CC BY 2.0)" },
+    { "kind": "item", "title": "Museo de Ciencias Naturales", "lines": ["Dinosaurios, minerales y animales."], "photo": "/lugares/museo-ciencias-naturales.webp", "credit": "Foto: Erico Valadares / Wikimedia Commons (CC BY-SA 3.0)" },
+    { "kind": "item", "title": "Usina del Arte", "lines": ["Conciertos, muestras y actividades para chicos."], "photo": "/lugares/usina-del-arte.webp", "credit": "Foto: autor desconocido / Wikimedia Commons (CC BY 2.5 AR)" },
+    { "kind": "item", "title": "Reserva Costanera Sur", "lines": ["Senderos entre lagunas, junto al río."], "photo": "/lugares/reserva-costanera-sur.webp", "credit": "Foto: Rcidte / Wikimedia Commons (dominio público)" },
+    { "kind": "closing", "title": "¿Cuál hacés primero?", "subtitle": "Los cuatro, en chehagamos.com" }
+  ],
+  "instagram": { "format": "reel", "caption": "4 planes con chicos en Buenos Aires, del 4 al 1. ¿Cuál hacés primero? Los cuatro, en chehagamos.com #BuenosAires #PlanesConChicos" },
+  "tiktok": { "format": "video", "title": "4 planes con chicos, del 4 al 1", "caption": "El último es una nave espacial. ¿Cuál hacés primero? #BuenosAires #PlanesConChicos" }
+}

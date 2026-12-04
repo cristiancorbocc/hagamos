@@ -3,6 +3,8 @@
 // - paseo:   "Un minuto en…": fotos a pantalla completa que se mueven (efecto Ken Burns), con un texto corto cada una.
 // - versus:  "¿Esto o esto?": dos fotos, una arriba y otra abajo, y una pregunta para comentar A o B.
 // - adivina: "¿Adiviná dónde es?": la foto arranca muy de cerca, se aleja hasta verse entera y después aparece el nombre.
+// - cuenta:  cuenta regresiva del último puesto al #1, con el número grande (04/12/2026). Orden verificable, nunca reseñas.
+// - pov:     "POV: …": la frase fija arriba y fotos que pasan rápido con una etiqueta (04/12/2026).
 // Cada segmento del video es un fondo (foto o cuadro) que se mueve y una capa de texto encima que NO se mueve: así
 // las letras quedan nítidas. render.mjs llama a renderFormat; video.mjs arma el video con formatArgs y el manifest.
 import { mkdirSync, readdirSync, rmSync, writeFileSync } from 'node:fs';
@@ -71,6 +73,28 @@ export async function overlayPng(ov) {
       const p = await pill(`Pista: ${ov.hint}`, { bg: 'rgba(18,18,18,0.78)', size: 42 });
       layers.push({ input: p.box, left: PAD, top: SAFE_BOTTOM - p.h }, { input: p.t.input, left: PAD + 24, top: SAFE_BOTTOM - p.h + 14 });
     }
+  } else if (ov.type === 'rank') {
+    layers.push({ input: gradient(0.4, 0.75), left: 0, top: 0 });
+    const t = await text(ov.title, { size: ov.n === 1 ? 96 : 84, color: PAPER, width: TEXT_W, maxH: 420 });
+    const l = ov.lines?.length ? await text(ov.lines.join('\n'), { size: 46, weight: 600, color: PAPER, width: TEXT_W, maxH: 300, lineGap: 8 }) : null;
+    const num = await text(`#${ov.n}`, { size: ov.n === 1 ? 260 : 200, color: ov.n === 1 ? SUN : BRAND, maxH: 300 });
+    const y = SAFE_BOTTOM - t.height - (l ? l.height + 28 : 0);
+    layers.push({ input: num.input, left: PAD - 6, top: y - num.height - 30 });
+    layers.push({ input: t.input, left: PAD, top: y });
+    if (l) layers.push({ input: l.input, left: PAD, top: y + t.height + 28 });
+    if (ov.credit) layers.push({ input: topShade, left: 0, top: 0 }, ...(await creditLayer(ov.credit, SAFE_TOP)));
+  } else if (ov.type === 'pov') {
+    // La frase en caja blanca, como el texto nativo de TikTok: se reconoce al instante.
+    const q = await text(ov.pov, { size: 58, weight: 800, color: INK, width: TEXT_W - 56, maxH: 330, align: 'center' });
+    const boxW = q.width + 56;
+    const boxH = q.height + 40;
+    const left = Math.round((VW - boxW) / 2);
+    layers.push({ input: topShade, left: 0, top: 0 });
+    layers.push({ input: await rect(boxW, boxH, PAPER).png().toBuffer(), left, top: SAFE_TOP }, { input: q.input, left: left + 28, top: SAFE_TOP + 20 });
+    layers.push(...(await creditLayer(ov.credit, SAFE_TOP + boxH + 18)));
+    layers.push({ input: gradient(0.62, 0.9), left: 0, top: 0 });
+    const p = await pill(ov.title, { bg: BRAND, size: 54 });
+    layers.push({ input: p.box, left: PAD, top: SAFE_BOTTOM - p.h }, { input: p.t.input, left: PAD + 24, top: SAFE_BOTTOM - p.h + 14 });
   } else if (ov.type === 'versus') {
     const half = VH / 2;
     const q = await text(ov.question, { size: 76, color: PAPER, width: VW - 2 * PAD, maxH: 230, align: 'center' });

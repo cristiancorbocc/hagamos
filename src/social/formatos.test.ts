@@ -12,7 +12,7 @@ import { youtubeText } from '../../scripts/social/captions.mjs';
 const EJEMPLOS = 'content/social/ejemplos';
 const ejemplo = (f: string) => JSON.parse(readFileSync(`${EJEMPLOS}/${f}.json`, 'utf8'));
 
-describe('formatos de video (paseo, versus, adivina)', () => {
+describe('formatos de video (paseo, versus, adivina, cuenta, pov)', () => {
   it('los ejemplos pasan el control completo y cada foto existe en el sitio', () => {
     for (const f of readdirSync(EJEMPLOS)) {
       const post = JSON.parse(readFileSync(`${EJEMPLOS}/${f}`, 'utf8'));
@@ -51,6 +51,38 @@ describe('formatos de video (paseo, versus, adivina)', () => {
     expect(plan[0].bg).toEqual(plan[1].bg);
     expect([plan[0].motion, plan[1].motion]).toEqual(['in-a', 'in-b']);
     expect(plan[0].slide).toBe(plan[1].slide);
+  });
+
+  it('cuenta: va del último puesto al #1, el #1 al final, más largo y con acercamiento', () => {
+    const plan = planSegments(ejemplo('cuenta'));
+    const ranks = plan.filter((s: { overlay?: { type: string } }) => s.overlay?.type === 'rank');
+    expect(ranks.map((s: { overlay: { n: number } }) => s.overlay.n)).toEqual([4, 3, 2, 1]);
+    expect(ranks.at(-1).overlay.title).toBe('Planetario Galileo Galilei');
+    expect(ranks.at(-1).motion).toBe('reveal');
+    expect(ranks.at(-1).seconds).toBeGreaterThan(Math.max(...ranks.slice(0, -1).map((s: { seconds: number }) => s.seconds)));
+    expect(plan.at(-1).bg).toEqual({ frame: 5 });
+    const cuenta = ejemplo('cuenta');
+    expect(formatoErrors({ ...cuenta, slides: cuenta.slides.slice(0, 3) }).join(' ')).toMatch(/entre 3 y 5/);
+  });
+
+  it('pov: la frase queda fija arriba en cada foto, sin placa de portada, con cortes rápidos', () => {
+    const plan = planSegments(ejemplo('pov'));
+    const fotos = plan.filter((s: { overlay?: { type: string } }) => s.overlay?.type === 'pov');
+    expect(fotos).toHaveLength(4);
+    expect(plan[0].overlay.pov).toBe('POV: vienen amigos de afuera y te toca hacer de guía');
+    for (const s of fotos) expect(s.overlay.pov).toBe(plan[0].overlay.pov);
+    for (const s of fotos.slice(1)) expect(s.seconds).toBeLessThanOrEqual(2.2);
+    const pov = ejemplo('pov');
+    const sinPov = { ...pov, slides: pov.slides.map((s: { kind: string }) => (s.kind === 'cover' ? { ...s, title: 'Vienen amigos de afuera' } : s)) };
+    expect(formatoErrors(sinPov).join(' ')).toMatch(/POV: /);
+  });
+
+  it('carrusel en TikTok: solo placas, con el reel de Instagram para que el video llegue a Facebook y YouTube', () => {
+    const base = { ...ejemplo('cuenta'), formato: 'placas', tiktok: { format: 'photo', title: 'Planes con chicos', caption: 'Guardalo. #BuenosAires' } };
+    expect(validatePost(base)).toEqual([]);
+    expect(validatePost({ ...base, formato: 'pov' }).join(' ')).toMatch(/carrusel de TikTok/);
+    expect(validatePost({ ...base, instagram: { ...base.instagram, format: 'carousel' } }).join(' ')).toMatch(/Instagram va en reel/);
+    expect(youtubeText(base)).not.toBeNull();
   });
 
   it('ffmpeg: el fondo se mueve y el texto va encima quieto; los movimientos conocidos tienen su zoom', () => {

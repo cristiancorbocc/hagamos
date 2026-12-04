@@ -1,0 +1,29 @@
+{
+  "fotos": [
+    {
+      "photo": "/lugares/cafe-tortoni.webp",
+      "source": "2816×2112",
+      "upscale": 0.91,
+      "mode": "sangre"
+    },
+    {
+      "photo": "/lugares/palacio-barolo.webp",
+      "source": "3840×5120",
+      "upscale": 0.38,
+      "mode": "sangre"
+    },
+    {
+      "photo": "/lugares/teatro-colon.webp",
+      "source": "3840×2743",
+      "upscale": 0.7,
+      "mode": "sangre"
+    },
+    {
+      "photo": "/lugares/puerto-madero.webp",
+      "source": "1555×1037",
+      "upscale": 0.69,
+      "mode": "enmarcada"
+    }
+  ],
+  "maxUpscale": 1.15
+}
