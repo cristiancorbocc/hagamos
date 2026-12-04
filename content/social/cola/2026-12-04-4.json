@@ -1,0 +1,68 @@
+{
+  "date": "2026-12-04",
+  "publishAt": "21:30",
+  "pillar": "¿Esto o esto?",
+  "formato": "versus",
+  "estilo": "noche",
+  "music": "bossa-antigua",
+  "link": "https://www.chehagamos.com/lugares/tipo/pizzerias",
+  "sources": [
+    "src/places/places.ts#guerrin",
+    "src/places/places.ts#el-cuartito",
+    "src/places/details.ts#guerrin",
+    "src/places/details.ts#el-cuartito"
+  ],
+  "experimento": {
+    "hipotesis": "Una elección A o B sobre comida, a la hora de decidir la cena del viernes, genera más comentarios que un lugar solo, porque todos tienen una pizzería favorita.",
+    "cambio": "Versus de comida (dos pizzerías clásicas) en el turno de las 21:30"
+  },
+  "slides": [
+    {
+      "kind": "cover",
+      "title": "Viernes de pizza: ¿cuál elegís?"
+    },
+    {
+      "kind": "item",
+      "title": "Güerrín",
+      "lines": [
+        "Muzza de parado, en Corrientes."
+      ],
+      "photo": "/lugares/guerrin.webp",
+      "credit": "Foto: Horacio Cambeiro / Wikimedia Commons (CC BY-SA 4.0)"
+    },
+    {
+      "kind": "item",
+      "title": "El Cuartito",
+      "lines": [
+        "Fugazzeta famosa, en Retiro."
+      ],
+      "photo": "/lugares/el-cuartito.webp",
+      "credit": "Foto: ProtoplasmaKid / Wikimedia Commons (CC BY-SA 4.0)"
+    },
+    {
+      "kind": "closing",
+      "title": "Comentá A o B",
+      "subtitle": "Las pizzerías clásicas, en chehagamos.com"
+    }
+  ],
+  "instagram": {
+    "format": "reel",
+    "caption": "Viernes de pizza: ¿Güerrín (A) o El Cuartito (B)? Güerrín, en Corrientes, abre desde 1932 y es famosa por la muzza al molde, de parado. El Cuartito, en Retiro, es una pizzería clásica desde 1934, con paredes tapizadas de pósters de fútbol y boxeo y una fugazzeta famosa. Comentá A o B 👇\n\nLas pizzerías clásicas, en chehagamos.com (link en la bio).\n\n#buenosaires #pizza #quehacerenbuenosaires",
+    "alt": [
+      "Portada: Viernes de pizza, ¿cuál elegís?",
+      "Güerrín, la pizzería de la avenida Corrientes.",
+      "El Cuartito, la pizzería clásica de Retiro, con sus paredes de pósters.",
+      "Cierre: comentá A o B. Las pizzerías clásicas, en chehagamos.com."
+    ]
+  },
+  "facebook": {"text": "Esta noche, viernes de pizza: ¿Güerrín (A) o El Cuartito (B)? Güerrín, en Corrientes, es famosa por la muzza al molde, de parado; El Cuartito, en Retiro, abre desde 1934 y tiene una fugazzeta famosa. Contanos tu letra 👇\n\n#pizza #buenosaires"},
+  "tiktok": {
+    "format": "video",
+    "title": "Viernes de pizza: ¿Güerrín o El Cuartito?",
+    "caption": "¿A (Güerrín, muzza de parado) o B (El Cuartito, fugazzeta)? Comentá una letra. Las pizzerías clásicas, en chehagamos.com #buenosaires #pizza #quehacerenbuenosaires"
+  },
+  "youtube": {
+    "title": "Pizzerías clásicas de Buenos Aires: Güerrín o El Cuartito",
+    "description": "Dos pizzerías clásicas de Buenos Aires: Güerrín, en Corrientes, abierta desde 1932, y El Cuartito, en Retiro, desde 1934. ¿Cuál elegís? Las pizzerías clásicas, en chehagamos.com #pizza #buenosaires #Shorts"
+  }
+}

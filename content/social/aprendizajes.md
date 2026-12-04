@@ -20,3 +20,10 @@ Qué funcionó, qué no y qué cambiamos (con números). Lo actualiza el Social 
 - Datos (tablero del 03/12 03:32 UTC, solo 24 h): el TikTok de las 12:30 del 02/12 ("5 planes que no son un museo") sigue de referencia con 476 vistas, 24 likes, 4 compartidos (5,9 %). El del calor: 136 vistas, 1 like (0,7 %): el tema climático rindió mucho menos que una lista de planes. Instagram: reels con 0 a 2 de alcance, sin comentarios ni guardados; la cuenta tiene 1 seguidor, así que el alcance de Instagram todavía no permite concluir nada. Aún no pasaron 48 h para cerrar experimentos.
 - Hoy: segunda de TikTok con la serie nueva "Si te gusta X, andá a Y" (lista de 4 planes por gusto, formato que se parece al que mejor rindió). Medir contra las 476 vistas.
 - Sin comentarios de Instagram para responder.
+
+## 2026-12-04
+- Datos (informe de redes-datos, todo exploración: cuentas con 1 a 3 seguidores): en TikTok "5 planes que no son un museo" sigue arriba con 496 vistas y 23 likes, contra 473 vistas y 11,3 likes de promedio de los 3 videos con 48 h; "¿Qué plan te pinta?" perdió (352 vistas, 3 likes). Paseo: 92 y 31 vistas, sin 48 h. Instagram: 4,4 de alcance promedio en 8 publicaciones, 0 guardados y 0 compartidos. YouTube: 147 vistas promedio por short.
+- Sitio: Facebook es la única red con visitas medibles (13 sesiones, 11 con interacción). TikTok, Instagram y YouTube figuran en 0 porque los links no llevan `utm_source`. Pendiente para el dueño o ingeniería (fuera de mi alcance): etiquetar los links de bajada.
+- Hoy: versus (08:00, planes gratis), adivina (12:30), paseo (17:30, historia del Colón), versus de pizza (21:30). Reglas de salida: versus o paseo por debajo de 213 vistas en TikTok a las 48 h pierden; el segundo versus de hoy decide si el formato sigue.
+- Mañana 08:00: lista de placas (3 parques gratis), el 70 % de lo que ganó (la lista).
+- Error aprendido: en `placas` no se escribe `"formato": "placas"` en el JSON (el control espera sello de formato); se omite el campo.

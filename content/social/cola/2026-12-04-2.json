@@ -96,5 +96,12 @@
     "hipotesis": "Una historia real contada sobre fotos del lugar se mira hasta el final y lleva más visitas a la ficha que las placas de texto.",
     "cambio": "Serie “La historia detrás de…” en video (paseo), con una foto por dato y cierre que invita a la ficha del lugar"
   },
-  "formato": "paseo"
+  "formato": "paseo",
+  "youtube": {
+    "title": "Historia del Teatro Colón: por qué tardó 16 años en abrir",
+    "description": "El Teatro Colón iba a abrir en 1892 y abrió el 25 de mayo de 1908. Cinco datos de su historia, con fuentes: teatrocolon.org.ar y Wikipedia. Visitas guiadas y funciones en chehagamos.com #teatrocolon #buenosaires #Shorts"
+  },
+  "facebook": {
+    "text": "El Teatro Colón iba a abrir en 1892 y abrió en 1908. Se estrenó con Aida, de Verdi, con el Salón Dorado todavía en obra, y la cúpula que se ve hoy la pintó Raúl Soldi en 1966. ¿Fuiste alguna vez? Contanos a ver qué 👇\n\n#teatrocolon #buenosaires"
+  }
 }

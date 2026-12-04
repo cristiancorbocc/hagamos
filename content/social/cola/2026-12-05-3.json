@@ -1,0 +1,87 @@
+{
+  "date": "2026-12-05",
+  "publishAt": "08:00",
+  "pillar": "Gratis",
+  "estilo": "papel",
+  "music": "bossa-antigua",
+  "link": "https://www.chehagamos.com/agenda/gratis",
+  "sources": [
+    "src/places/places.ts#parque-centenario",
+    "src/places/places.ts#barrancas-belgrano",
+    "src/places/places.ts#parque-saavedra"
+  ],
+  "experimento": {
+    "hipotesis": "Una lista corta de planes gratis publicada el sábado a la mañana, cuando se decide el día, rinde cerca de las 496 vistas de la lista que mejor anduvo en TikTok.",
+    "cambio": "Lista de 3 parques gratis, con gancho por situación (qué hacer hoy sábado) y turno de las 08:00"
+  },
+  "slides": [
+    {
+      "kind": "cover",
+      "title": "3 parques gratis para hoy",
+      "subtitle": "Sábado sin gastar en Buenos Aires.",
+      "photo": "/lugares/parque-saavedra.webp",
+      "credit": "Foto: Defensoría del Pueblo de la Ciudad de Buenos Aires / Wikimedia Commons (CC BY-SA 4.0)"
+    },
+    {
+      "kind": "item",
+      "title": "Parque Centenario",
+      "lines": [
+        "Caballito",
+        "Lago, anfiteatro y feria de libros",
+        "Gratis"
+      ],
+      "photo": "/lugares/parque-centenario.webp",
+      "credit": "Foto: Galio / Wikimedia Commons (CC BY-SA 3.0)"
+    },
+    {
+      "kind": "item",
+      "title": "Barrancas de Belgrano",
+      "lines": [
+        "Belgrano",
+        "Glorieta y árboles añosos",
+        "Gratis"
+      ],
+      "photo": "/lugares/barrancas-belgrano.webp",
+      "credit": "Foto: Roberto Fiadone / Wikimedia Commons (CC BY-SA 4.0)"
+    },
+    {
+      "kind": "item",
+      "title": "Parque Saavedra",
+      "lines": [
+        "Saavedra",
+        "Pasto y juegos para una tarde",
+        "Gratis"
+      ],
+      "photo": "/lugares/parque-saavedra.webp",
+      "credit": "Foto: Defensoría del Pueblo de la Ciudad de Buenos Aires / Wikimedia Commons (CC BY-SA 4.0)"
+    },
+    {
+      "kind": "closing",
+      "title": "¿A cuál vas primero?",
+      "subtitle": "Más planes gratis en chehagamos.com"
+    }
+  ],
+  "instagram": {
+    "format": "reel",
+    "caption": "Sábado sin gastar: 3 parques para hoy. Parque Centenario (Caballito): lago, anfiteatro y feria de libros. Barrancas de Belgrano: glorieta y árboles añosos, a metros del Barrio Chino. Parque Saavedra: pasto y juegos para una tarde tranquila. ¿A cuál vas primero? 👇 Guardalo y mandáselo a quien siempre dice \"hagamos algo\".\n\nMás planes gratis en chehagamos.com (link en la bio).\n\n#buenosaires #planesgratis #quehacerenbuenosaires #sabado",
+    "alt": [
+      "Portada: 3 parques gratis para hoy, sobre el Parque Saavedra con un árbol en flor.",
+      "El lago y el verde del Parque Centenario, en Caballito.",
+      "Las Barrancas de Belgrano, con césped en desnivel y árboles añosos.",
+      "El Parque Saavedra, con pasto amplio para una tarde tranquila.",
+      "Cierre: ¿a cuál vas primero? Más planes gratis en chehagamos.com."
+    ]
+  },
+  "tiktok": {
+    "format": "video",
+    "title": "Sábado sin gastar: 3 parques gratis en Buenos Aires",
+    "caption": "Qué hacer hoy sábado en Buenos Aires sin gastar: Parque Centenario, Barrancas de Belgrano y Parque Saavedra. ¿A cuál vas primero? Más en chehagamos.com #buenosaires #planesgratis #quehacerenbuenosaires"
+  },
+  "youtube": {
+    "title": "Sábado sin gastar: 3 parques gratis en Buenos Aires",
+    "description": "Tres parques gratis de Buenos Aires: Parque Centenario (Caballito), Barrancas de Belgrano y Parque Saavedra. ¿A cuál vas primero? Más planes gratis en chehagamos.com #planesgratis #buenosaires #Shorts"
+  },
+  "facebook": {
+    "text": "Sábado sin gastar: 3 parques para ir. Parque Centenario (Caballito) con lago, anfiteatro y feria de libros; Barrancas de Belgrano con árboles añosos; Parque Saavedra con pasto y juegos. ¿A cuál vas primero? 👇\n\n#planesgratis #buenosaires"
+  }
+}

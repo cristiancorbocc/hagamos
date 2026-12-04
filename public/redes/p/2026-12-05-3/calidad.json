@@ -1,0 +1,29 @@
+{
+  "fotos": [
+    {
+      "photo": "/lugares/parque-saavedra.webp",
+      "source": "2144×1424",
+      "upscale": 0.95,
+      "mode": "sangre"
+    },
+    {
+      "photo": "/lugares/parque-centenario.webp",
+      "source": "1280×960",
+      "upscale": 0.84,
+      "mode": "sangre"
+    },
+    {
+      "photo": "/lugares/barrancas-belgrano.webp",
+      "source": "2513×1435",
+      "upscale": 0.5,
+      "mode": "sangre"
+    },
+    {
+      "photo": "/lugares/parque-saavedra.webp",
+      "source": "2144×1424",
+      "upscale": 0.51,
+      "mode": "sangre"
+    }
+  ],
+  "maxUpscale": 1.15
+}

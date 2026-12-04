@@ -1,0 +1,17 @@
+{
+  "fotos": [
+    {
+      "photo": "/lugares/guerrin.webp",
+      "source": "3840×2880",
+      "upscale": 0.28,
+      "mode": "sangre"
+    },
+    {
+      "photo": "/lugares/el-cuartito.webp",
+      "source": "3840×2560",
+      "upscale": 0.28,
+      "mode": "sangre"
+    }
+  ],
+  "maxUpscale": 1.15
+}

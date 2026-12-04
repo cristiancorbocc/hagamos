@@ -1,0 +1,35 @@
+{
+  "formato": "versus",
+  "segments": [
+    {
+      "bg": "public/redes/p/2026-12-04-4/formato/01-fondo.jpg",
+      "seconds": 6.5,
+      "motion": "in",
+      "slide": 0,
+      "overlay": "public/redes/p/2026-12-04-4/formato/01-texto.png"
+    },
+    {
+      "bg": "public/redes/p/2026-12-04-4/formato/02-fondo.jpg",
+      "seconds": 2.6,
+      "motion": "none",
+      "slide": 1
+    }
+  ],
+  "calidad": {
+    "fotos": [
+      {
+        "photo": "/lugares/guerrin.webp",
+        "source": "3840×2880",
+        "upscale": 0.37,
+        "mode": "sangre"
+      },
+      {
+        "photo": "/lugares/el-cuartito.webp",
+        "source": "3840×2560",
+        "upscale": 0.41,
+        "mode": "sangre"
+      }
+    ],
+    "maxUpscale": 1.15
+  }
+}
