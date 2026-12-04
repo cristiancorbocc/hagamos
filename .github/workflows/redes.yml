@@ -71,7 +71,8 @@ jobs:
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           git add public/redes/v/prueba.mp4 public/redes/v/ejemplo-*
           git commit -m "Redes: video de prueba"
-          git pull --rebase origin main
+          # Armar el video del día deja cambios sin subir (su .mp4 renombrado y su .calidad.json): se guardan aparte.
+          git pull --rebase --autostash origin main
           git push
       # Si la publicación de hoy pide video (reel / TikTok en video), se arma y se sube al sitio antes del turno.
       - name: Preparar video del día
