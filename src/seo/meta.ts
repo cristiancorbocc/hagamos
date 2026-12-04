@@ -24,6 +24,7 @@ import { barrioSlug, zoneOf } from '../events/zones';
 import { VISIT_FAQ, VISIT_PATH } from '../visit/visit';
 import { SALIDA_DESCRIPTION, SALIDA_FAQ, SALIDA_PATH, SALIDA_TITLE } from '../events/salidaPage';
 import { PLACES, PLACES_PATH, barrioPath, placeMapUrl, placePath, placePhotoSrc } from '../places/places';
+import { PLACE_COORDS } from '../places/coords';
 import { BARRIO_INTROS, PLACE_DETAILS } from '../places/details';
 import { barrioFaq, placeFaq } from '../pages/PlaceDetailPages';
 import { BLOG_PATH, BLOG_TAGS, BLOG_TAG_IDS, POSTS, postLang, postPath, postText, tagPath, type Post } from '../blog/posts';
@@ -177,6 +178,29 @@ function placeDetailPages(): PageMeta[] {
     };
   });
   return [...places, ...barrios];
+}
+
+/** /mapa: cada lugar con sus coordenadas (para buscadores y asistentes que responden "dónde queda"). */
+export function mapLd(): JsonLd {
+  const pins = PLACES.filter((p) => PLACE_COORDS[p.id]);
+  return {
+    '@context': 'https://schema.org',
+    '@type': 'ItemList',
+    name: 'Mapa de planes en Buenos Aires',
+    numberOfItems: pins.length,
+    itemListElement: pins.map((p, i) => ({
+      '@type': 'ListItem',
+      position: i + 1,
+      item: {
+        '@type': 'TouristAttraction',
+        name: p.name,
+        description: p.why,
+        url: absoluteUrl(placePath(p.id)),
+        geo: { '@type': 'GeoCoordinates', latitude: PLACE_COORDS[p.id]![0], longitude: PLACE_COORDS[p.id]![1] },
+        ...(p.free ? { isAccessibleForFree: true } : {}),
+      },
+    })),
+  };
 }
 
 export function placesLd(): JsonLd {
@@ -664,7 +688,16 @@ export function seoPages(
       title: seoTitle(`Recorridos a pie por Buenos Aires: un día por barrio`, SITE_NAME),
       description: clip(`${RECORRIDOS.length} días armados por barrio: San Telmo y La Boca, Recoleta, Palermo, el centro histórico y más, con paradas en orden, mapa y el camino en Google Maps.`),
       type: 'website',
-      jsonLd: [crumbsLd([['Recorridos', RECORRIDOS_PATH]])],
+      jsonLd: [
+        {
+          '@context': 'https://schema.org',
+          '@type': 'ItemList',
+          name: 'Recorridos a pie por Buenos Aires',
+          numberOfItems: RECORRIDOS.length,
+          itemListElement: RECORRIDOS.map((r, i) => ({ '@type': 'ListItem', position: i + 1, name: r.title, url: absoluteUrl(recorridoPath(r.slug)) })),
+        },
+        crumbsLd([['Recorridos', RECORRIDOS_PATH]]),
+      ],
       listed: true,
     },
     ...RECORRIDOS.map<PageMeta>((r) => ({
@@ -707,10 +740,9 @@ export function seoPages(
       path: '/mapa',
       file: 'mapa.html',
       title: seoTitle(`Mapa de planes en Buenos Aires: lugares y agenda`, SITE_NAME),
-      description:
-        'Mapa de Buenos Aires con museos, parques, ferias, bares notables y lo que hay esta semana en la agenda, por zona y sin pedir tu ubicación.',
+      description: clip(`Mapa interactivo de Buenos Aires con ${PLACES.length} lugares (museos, parques, bares, comida y salidas) y lo que hay esta semana en la agenda. Por zona, sin pedir tu ubicación.`),
       type: 'website',
-      jsonLd: [crumbsLd([['Mapa', '/mapa']])],
+      jsonLd: [mapLd(), crumbsLd([['Mapa', '/mapa']])],
       listed: true,
     },
     {
@@ -848,6 +880,10 @@ export function llmsTxt(missions: readonly Mission[], events: readonly AgendaEve
       : []),
     `- [Things to do in Buenos Aires (in English)](${absoluteUrl(EN_PATH)}): guide for visitors in English: neighborhoods, must-see places and what is on.`,
     `- [Lugares para ir en Buenos Aires](${absoluteUrl(PLACES_PATH)}): ${PLACES.length} museos, parques, ferias y paseos por zona, más escapadas cerca, con cómo llegar.`,
+    `- [Mapa de planes](${absoluteUrl('/mapa')}): mapa interactivo con los ${PLACES.length} lugares y las actividades de esta semana en la agenda, por zona.`,
+    `- [Recorridos a pie](${absoluteUrl(RECORRIDOS_PATH)}): ${RECORRIDOS.length} días armados por barrio, con paradas en orden y el camino en el mapa.`,
+    `- [Armá tu salida](${absoluteUrl(SALIDA_PATH)}): una salida completa en una misma zona según cuándo, con quién y si tiene que ser gratis.`,
+    `- [¿Qué plan va con vos?](${absoluteUrl(QUIZ_PATH)}): test de cuatro preguntas que termina en un plan real para ir.`,
     `- [Cómo funciona y preguntas frecuentes](${absoluteUrl('/como-funciona')})`,
     '',
     '## Guías',
