@@ -1,9 +1,11 @@
-// “Agendar”: archivo .ics (iCalendar, RFC 5545) para sumar una actividad al calendario del celular.
-// Eventos de día completo: la fuente no siempre da la hora exacta y no la inventamos.
+// “Agendar”: archivo .ics (iCalendar, RFC 5545) para el calendario del celular, o Google Calendar.
+// Con la hora de la función cuando la fuente la da (así el aviso llega a tiempo); si no, de día completo: no la inventamos.
+// Lo que está en cartelera se agenda en su próxima función (dueño, 04/12/2026: “Agregar al calendario” en cada actividad).
 
 import { SITE_NAME } from '../config/site';
-import { displayTitle, occursBetween } from './agenda';
-import { addDays, type AgendaEvent } from './importer';
+import { displayTitle, nextDate, occursBetween } from './agenda';
+import { addDays, todayInBuenosAires, type AgendaEvent } from './importer';
+import { timeOn } from './times';
 
 const compact = (iso: string) => iso.replace(/-/g, '');
 
@@ -19,24 +21,78 @@ function fold(line: string): string {
   return parts.join('\r\n');
 }
 
-/** true si tiene fechas concretas (las funciones recurrentes “en cartelera” no se agendan). */
-export const canAddToCalendar = (e: AgendaEvent) => !e.recurring;
+/** Todo lo vigente se puede agendar: lo que está en cartelera, en su próxima función. */
+export const canAddToCalendar = (e: AgendaEvent) => Boolean(e.start);
+
+/** Hora de Buenos Aires (UTC−3, sin horario de verano) → UTC en formato iCalendar (20261121T220000Z). */
+function utcStamp(day: string, hhmm: string, plusMinutes = 0): string {
+  const [y, m, d] = day.split('-').map(Number) as [number, number, number];
+  const [h, min] = hhmm.split(':').map(Number) as [number, number];
+  return new Date(Date.UTC(y, m - 1, d, h + 3, min + plusMinutes)).toISOString().replace(/[-:]/g, '').replace(/\.\d{3}/, '');
+}
+
+/** Inicio y fin con hora de un día: una sola función (dura 2 h) o un horario de apertura. Sin certeza → null. */
+function timedOn(e: AgendaEvent, day: string): [string, string] | null {
+  const info = timeOn(e, day);
+  if (info?.kind === 'times' && info.times.length === 1) return [utcStamp(day, info.times[0]!), utcStamp(day, info.times[0]!, 120)];
+  if (info?.kind === 'range') return [utcStamp(day, info.from), utcStamp(day, info.to, info.to <= info.from ? 24 * 60 : 0)];
+  return null;
+}
+
+export interface CalendarSlot {
+  start: string;
+  end: string;
+  /** Inicio y fin en UTC si se sabe la hora; si no, es de día completo. */
+  timed: [string, string] | null;
+}
+
+/** Qué se agenda: cada día puntual que falta, la próxima función de lo que está en cartelera, o el rango (día completo). */
+export function calendarSlots(e: AgendaEvent, today: string): CalendarSlot[] {
+  const next = (d: string) => ({ start: d, end: d, timed: timedOn(e, d) });
+  if (e.days) {
+    const left = e.days.filter((d) => d >= today);
+    return (left.length ? left : [nextDate(e, today)]).map(next);
+  }
+  if (e.recurring || e.weekdays) return [next(nextDate(e, today))];
+  if (e.start === e.end) return [next(e.start)];
+  return [{ start: e.start > today ? e.start : today, end: e.end, timed: null }];
+}
+
+/** Link para sumarlo a Google Calendar (la primera fecha): en Android el .ics no siempre abre el calendario. */
+export function googleCalendarUrl(e: AgendaEvent, siteUrl: string, now: Date = new Date()): string {
+  const slot = calendarSlots(e, todayInBuenosAires(now))[0]!;
+  const dates = slot.timed ? slot.timed.join('/') : `${compact(slot.start)}/${compact(addDays(slot.end, 1))}`;
+  const q = new URLSearchParams({
+    action: 'TEMPLATE',
+    text: displayTitle(e.title),
+    dates,
+    location: [e.venue, e.address, 'Ciudad de Buenos Aires'].filter(Boolean).join(', '),
+    details: `${e.schedule}\nMás info: ${siteUrl}/agenda/${e.id}\nConfirmá horarios en la fuente: ${e.sourceUrl}`,
+    ctz: 'America/Argentina/Buenos_Aires',
+  });
+  return `https://calendar.google.com/calendar/render?${q.toString()}`;
+}
 
 export function buildIcs(e: AgendaEvent, now: Date = new Date()): string {
   const stamp = now.toISOString().replace(/[-:]/g, '').replace(/\.\d{3}/, '');
-  const ranges: Array<[string, string]> = e.days ? e.days.map((d) => [d, d]) : [[e.start, e.end]];
+  const slots = calendarSlots(e, todayInBuenosAires(now));
   const location = [e.venue, e.address, 'Ciudad de Buenos Aires'].filter(Boolean).join(', ');
   const description = `${e.schedule}\nConfirmá horarios en la fuente: ${e.sourceUrl}`;
-  const events = ranges.flatMap(([start, end], i) => [
+  const events = slots.flatMap(({ start, end, timed }, i) => [
     'BEGIN:VEVENT',
     `UID:${e.id}-${i}@che-hagamos`,
     `DTSTAMP:${stamp}`,
-    `DTSTART;VALUE=DATE:${compact(start)}`,
-    `DTEND;VALUE=DATE:${compact(addDays(end, 1))}`,
+    ...(timed ? [`DTSTART:${timed[0]}`, `DTEND:${timed[1]}`] : [`DTSTART;VALUE=DATE:${compact(start)}`, `DTEND;VALUE=DATE:${compact(addDays(end, 1))}`]),
     fold(`SUMMARY:${icsEscape(displayTitle(e.title))}`),
     fold(`LOCATION:${icsEscape(location)}`),
     fold(`DESCRIPTION:${icsEscape(description)}`),
     fold(`URL:${e.sourceUrl}`),
+    // Aviso: una hora antes si se sabe la hora; si es de día completo, a las 9 de ese día en Buenos Aires.
+    'BEGIN:VALARM',
+    'ACTION:DISPLAY',
+    fold(`DESCRIPTION:${icsEscape(displayTitle(e.title))}`),
+    timed ? 'TRIGGER:-PT1H' : 'TRIGGER:PT9H',
+    'END:VALARM',
     'END:VEVENT',
   ]);
   return ['BEGIN:VCALENDAR', 'VERSION:2.0', `PRODID:-//${SITE_NAME}//Agenda//ES`, 'CALSCALE:GREGORIAN', ...events, 'END:VCALENDAR', ''].join('\r\n');

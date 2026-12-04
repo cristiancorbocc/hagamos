@@ -12,7 +12,7 @@ Código: src/analytics/analytics.ts (`trackEvent` y los atributos `data-ev` en l
 | `save_plan` | guardó un plan | item_id | sí |
 | `share` | WhatsApp o Compartir | content_type (plan/event), item_id, label (whatsapp/shared/copied) | sí |
 | `ticket_click` | Entradas / Ver en la fuente de una actividad | item_id, label (categoría o fuente) | sí |
-| `add_to_calendar` | Agendar una actividad | item_id | sí |
+| `add_to_calendar` | Agendar una actividad (label: `ics` = calendario del celular, `google` = Google Calendar) | item_id, label | sí |
 | `directions_click` | Cómo llegar (lugar o actividad) | content_type (place/event), item_id | sí |
 | `agenda_filter` | usó filtros de la agenda (1 por segundo como máximo) | when, free, where, category, search (sí/no), results | |
 | `blog_cta` | desde un artículo fue a otra parte del sitio | label (a dónde) | |

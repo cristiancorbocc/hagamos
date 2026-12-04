@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest';
 import { displayTitle, formatDates, formatWeekdays, highlights, eventWhatsappUrl, occursBetween } from './agenda';
-import { buildIcs, canAddToCalendar, icsEscape, icsFileName } from './calendar';
+import { buildIcs, calendarSlots, canAddToCalendar, googleCalendarUrl, icsEscape, icsFileName } from './calendar';
 import { parseWeekdays, type AgendaEvent } from './importer';
 
 const base: AgendaEvent = {
@@ -24,26 +24,53 @@ const base: AgendaEvent = {
 };
 
 describe('agendar (.ics)', () => {
-  it('días puntuales → un evento de día completo por día', () => {
+  it('días puntuales → un evento por día, con la hora de la función (19 h de Buenos Aires = 22 UTC) y aviso 1 h antes', () => {
     const ics = buildIcs({ ...base, days: ['2026-11-21', '2026-11-22'] }, new Date('2026-11-11T12:00:00Z'));
     expect(ics.match(/BEGIN:VEVENT/g)).toHaveLength(2);
-    expect(ics).toContain('DTSTART;VALUE=DATE:20261121');
-    expect(ics).toContain('DTEND;VALUE=DATE:20261122');
-    expect(ics).toContain('DTSTART;VALUE=DATE:20261122');
+    expect(ics).toContain('DTSTART:20261121T220000Z');
+    expect(ics).toContain('DTEND:20261122T000000Z');
+    expect(ics).toContain('DTSTART:20261122T220000Z');
+    expect(ics).toContain('TRIGGER:-PT1H');
+    // Sin hora en el texto: día completo, con aviso a la mañana.
+    const sinHora = buildIcs({ ...base, schedule: 'Sábado y domingo', days: ['2026-11-21'] }, new Date('2026-11-11T12:00:00Z'));
+    expect(sinHora).toContain('DTSTART;VALUE=DATE:20261121');
+    expect(sinHora).toContain('DTEND;VALUE=DATE:20261122');
+    expect(sinHora).toContain('TRIGGER:PT9H');
     expect(ics).toContain('SUMMARY:Obra\\, con coma\\; y punto');
     expect(ics.startsWith('BEGIN:VCALENDAR\r\n')).toBe(true);
     expect(ics).toContain('\r\nEND:VCALENDAR');
   });
 
   it('rango → un solo evento con fin exclusivo', () => {
-    const ics = buildIcs({ ...base, start: '2026-11-26', end: '2026-12-10' });
+    const ics = buildIcs({ ...base, start: '2026-11-26', end: '2026-12-10' }, new Date('2026-11-11T12:00:00Z'));
     expect(ics).toContain('DTSTART;VALUE=DATE:20261126');
     expect(ics).toContain('DTEND;VALUE=DATE:20261211');
   });
 
-  it('las funciones “en cartelera” no se agendan (no tienen fecha concreta)', () => {
-    expect(canAddToCalendar({ ...base, recurring: true })).toBe(false);
-    expect(canAddToCalendar(base)).toBe(true);
+  it('lo que está en cartelera se agenda en su próxima función, con su hora', () => {
+    const obra = { ...base, start: '2026-11-01', end: '2026-12-31', recurring: true as const, weekdays: [4], schedule: 'Jueves, 21:30 h' };
+    expect(canAddToCalendar(obra)).toBe(true);
+    // Miércoles 11/11 → jueves 12/11 a las 21:30 (00:30 UTC del viernes).
+    expect(calendarSlots(obra, '2026-11-11')).toEqual([{ start: '2026-11-12', end: '2026-11-12', timed: ['20261113T003000Z', '20261113T023000Z'] }]);
+    const ics = buildIcs(obra, new Date('2026-11-11T12:00:00Z'));
+    expect(ics.match(/BEGIN:VEVENT/g)).toHaveLength(1);
+    expect(ics).toContain('DTSTART:20261113T003000Z');
+  });
+
+  it('horario de apertura (“de 14 a 19 h”) y días que ya pasaron', () => {
+    const muestra = { ...base, schedule: 'Sábado de 14 a 19 h', days: ['2026-11-07', '2026-11-14'] };
+    expect(calendarSlots(muestra, '2026-11-11')).toEqual([{ start: '2026-11-14', end: '2026-11-14', timed: ['20261114T170000Z', '20261114T220000Z'] }]);
+  });
+
+  it('Google Calendar: link con título, fechas, lugar y la página del sitio', () => {
+    const url = new URL(googleCalendarUrl({ ...base, days: ['2026-11-21'] }, 'https://www.chehagamos.com', new Date('2026-11-11T12:00:00Z')));
+    expect(url.origin).toBe('https://calendar.google.com');
+    expect(url.searchParams.get('dates')).toBe('20261121T220000Z/20261122T000000Z');
+    expect(url.searchParams.get('text')).toBe(displayTitle(base.title));
+    expect(url.searchParams.get('location')).toContain('Teatro Regio');
+    expect(url.searchParams.get('details')).toContain('https://www.chehagamos.com/agenda/ct-abc');
+    const rango = new URL(googleCalendarUrl({ ...base, start: '2026-11-26', end: '2026-12-10' }, 'https://x', new Date('2026-11-11T12:00:00Z')));
+    expect(rango.searchParams.get('dates')).toBe('20261126/20261211');
   });
 
   it('escape y nombre de archivo', () => {

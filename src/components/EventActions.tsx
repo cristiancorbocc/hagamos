@@ -1,5 +1,6 @@
 import { displayTitle, eventWhatsappUrl, mapsUrl } from '../events/agenda';
-import { canAddToCalendar, downloadIcs, icsDataUrl, icsFileName } from '../events/calendar';
+import { SITE_URL } from '../config/site';
+import { canAddToCalendar, downloadIcs, googleCalendarUrl, icsDataUrl, icsFileName } from '../events/calendar';
 import type { AgendaEvent } from '../events/importer';
 import { useAnnounce } from '../state/AppState';
 
@@ -27,22 +28,33 @@ export function EventActions({ event: e, compact = false }: { event: AgendaEvent
         </span>
       </a>
       {!compact && canAddToCalendar(e) && (
-        <a
-          className="btn btn--secondary"
-          href={icsDataUrl(e)}
-          download={icsFileName(e)}
-          data-ev="add_to_calendar"
-          data-ev-type="event"
-          data-ev-id={e.id}
-          onClick={(ev) => {
-            if (downloadIcs(e)) {
-              ev.preventDefault();
-              announce('Listo: abrí el archivo para sumarlo a tu calendario.');
-            }
-          }}
-        >
-          Agendar<span className="visually-hidden">: sumar “{title}” a tu calendario</span>
-        </a>
+        <details className="cal-menu">
+          <summary className="btn btn--secondary">
+            Agendar<span className="visually-hidden">: sumar “{title}” a tu calendario</span>
+          </summary>
+          <div className="cal-menu-list">
+            <a
+              className="btn btn--quiet"
+              href={icsDataUrl(e)}
+              download={icsFileName(e)}
+              data-ev="add_to_calendar"
+              data-ev-type="event"
+              data-ev-id={e.id}
+              data-ev-label="ics"
+              onClick={(ev) => {
+                if (downloadIcs(e)) {
+                  ev.preventDefault();
+                  announce('Listo: abrí el archivo para sumarlo a tu calendario.');
+                }
+              }}
+            >
+              Calendario del celular (iPhone, Outlook)
+            </a>
+            <a className="btn btn--quiet" href={googleCalendarUrl(e, SITE_URL)} target="_blank" rel="noopener noreferrer" data-ev="add_to_calendar" data-ev-type="event" data-ev-id={e.id} data-ev-label="google">
+              Google Calendar<span className="visually-hidden">{external}</span>
+            </a>
+          </div>
+        </details>
       )}
       {!compact && (
         <a className="btn btn--quiet" href={mapsUrl(e)} target="_blank" rel="noopener noreferrer" data-ev="directions_click" data-ev-type="event" data-ev-id={e.id}>

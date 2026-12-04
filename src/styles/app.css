@@ -497,6 +497,31 @@ a:hover {
   background: var(--brand-tint);
 }
 
+/* Agendar: dos opciones (archivo .ics o Google Calendar); al abrir, ocupa su renglón y las opciones van debajo. */
+.cal-menu[open] {
+  flex-basis: 100%;
+}
+
+.cal-menu > summary {
+  list-style: none;
+}
+
+.cal-menu > summary::-webkit-details-marker {
+  display: none;
+}
+
+.cal-menu-list {
+  display: grid;
+  justify-items: start;
+  width: fit-content;
+  margin-top: var(--s2);
+  padding: var(--s2);
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  background: var(--surface);
+  box-shadow: var(--shadow-card);
+}
+
 .btn--chip {
   background: var(--surface);
   color: var(--ink);
