@@ -18,10 +18,12 @@ export const ALLOWED_HOSTS = [
   'api.coverr.co',
   'cdn.coverr.co',
   'storage.coverr.co',
+  'incompetech.com', // música de los videos de redes (Kevin MacLeod, CC BY 4.0; scripts/social/musica.mjs)
 ];
 
 export const MAX_IMAGE_BYTES = 15 * 1024 * 1024;
 export const MAX_VIDEO_BYTES = 200 * 1024 * 1024;
+export const MAX_AUDIO_BYTES = 30 * 1024 * 1024;
 
 /** Error con la razón: la URL no se baja si no pasa. */
 export function checkUrl(raw, hosts = ALLOWED_HOSTS) {
@@ -50,19 +52,22 @@ export function sniffType(buf) {
   if (b.toString('ascii', 4, 8) === 'ftyp') return 'mp4';
   if (b[0] === 0x1a && b[1] === 0x45 && b[2] === 0xdf && b[3] === 0xa3) return 'webm';
   if (b.toString('ascii', 0, 4) === 'OggS') return 'ogv';
+  // MP3: etiqueta ID3 al principio o directamente un cuadro de audio (11 bits en 1).
+  if (b.toString('ascii', 0, 3) === 'ID3' || (b[0] === 0xff && (b[1] & 0xe0) === 0xe0)) return 'mp3';
   return null;
 }
 
 export const IMAGE_TYPES = ['jpg', 'png', 'webp'];
 export const VIDEO_TYPES = ['mp4', 'webm', 'ogv'];
+export const AUDIO_TYPES = ['mp3'];
 
 /**
  * Baja una URL de un banco permitido y devuelve { buf, type }. Sigue hasta 3 redirecciones, revisando cada destino.
- * `kind`: 'image' o 'video' (define tipos aceptados y tamaño máximo).
+ * `kind`: 'image', 'video' o 'audio' (define tipos aceptados y tamaño máximo).
  */
 export async function safeDownload(raw, { kind = 'image', headers = {}, fetchImpl = fetch, hosts = ALLOWED_HOSTS } = {}) {
-  const types = kind === 'video' ? VIDEO_TYPES : IMAGE_TYPES;
-  const max = kind === 'video' ? MAX_VIDEO_BYTES : MAX_IMAGE_BYTES;
+  const types = kind === 'video' ? VIDEO_TYPES : kind === 'audio' ? AUDIO_TYPES : IMAGE_TYPES;
+  const max = kind === 'video' ? MAX_VIDEO_BYTES : kind === 'audio' ? MAX_AUDIO_BYTES : MAX_IMAGE_BYTES;
   let url = raw;
   for (let hop = 0; hop < 4; hop++) {
     const problem = checkUrl(url, hosts);
@@ -80,7 +85,7 @@ export async function safeDownload(raw, { kind = 'image', headers = {}, fetchImp
     const buf = Buffer.from(await res.arrayBuffer());
     if (buf.length > max) throw new Error(`archivo de más (${buf.length} bytes)`);
     const type = sniffType(buf);
-    if (!type || !types.includes(type)) throw new Error(`no es ${kind === 'video' ? 'un video' : 'una foto'} real (${type ?? 'tipo desconocido'})`);
+    if (!type || !types.includes(type)) throw new Error(`no es ${{ video: 'un video', audio: 'un audio' }[kind] ?? 'una foto'} real (${type ?? 'tipo desconocido'})`);
     return { buf, type, url };
   }
   throw new Error('demasiadas redirecciones');

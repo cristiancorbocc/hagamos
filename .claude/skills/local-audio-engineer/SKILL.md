@@ -33,3 +33,5 @@ Aceptable: I entre -15 y -13 LUFS, Peak ≤ -1 dBFS.
 ## Reglas
 - Cualquier cambio en la cadena de audio se prueba renderizando un video corto y midiéndolo con ebur128 antes de subir.
 - Música solo de licencia libre con crédito; nunca temas comerciales.
+- La elige `scripts/social/musica.mjs`: catálogo `content/social/musica/catalogo.json` (Kevin MacLeod, CC BY 4.0), ningún tema
+  repetido en 7 días (dueño, 04/12/2026). Sumar temas = título exacto de incompetech.com con el mp3 verificado.

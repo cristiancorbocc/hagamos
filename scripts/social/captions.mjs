@@ -5,6 +5,7 @@
 // Estilo y script van en archivos aparte (textos.css, textos.js): la política de seguridad del sitio bloquea lo inline.
 import { existsSync, readFileSync, readdirSync, writeFileSync } from 'node:fs';
 import { QUEUE_FILE } from './validate.mjs';
+import { musicCredit, withPlayedMusic } from './musica.mjs';
 
 const esc = (s) => String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
 const DAYS = ['domingo', 'lunes', 'martes', 'miércoles', 'jueves', 'viernes', 'sábado'];
@@ -36,17 +37,11 @@ export function youtubeText(post) {
   const title = `${base.replace(/\s*#shorts/gi, '').slice(0, 88).trim()} #Shorts`;
   // En YouTube el link va en la misma descripción: "(link en la bio)" no aplica.
   const body = (post.youtube?.description ?? post.instagram?.caption ?? post.tiktok?.caption ?? '').replace(/\s*\(link en la bio\)/gi, '');
-  const description = [body, post.link ? `Todo el plan: ${youtubeLink(post.link)}` : '', MUSIC_CREDIT[post.music ?? 'bossa-antigua'] ?? '']
+  const description = [body, post.link ? `Todo el plan: ${youtubeLink(post.link)}` : '', musicCredit(post) ?? '']
     .filter(Boolean)
     .join('\n\n');
   return { title, description };
 }
-
-// Crédito de la música (CC BY 4.0 pide nombrar al autor). Copia de MUSIC en video.mjs para no cargar ese módulo acá.
-const MUSIC_CREDIT = {
-  'bossa-antigua': 'Música: “Bossa Antigua”, Kevin MacLeod (incompetech.com), CC BY 4.0',
-  'tango-de-manzana': 'Música: “Tango de Manzana”, Kevin MacLeod (incompetech.com), CC BY 4.0',
-};
 
 /** Publicaciones de TikTok o Instagram desde ayer en adelante (fecha de Buenos Aires), en orden. */
 export function captionEntries(dir = 'content/social/cola', now = new Date()) {
@@ -54,7 +49,7 @@ export function captionEntries(dir = 'content/social/cola', now = new Date()) {
   if (!existsSync(dir)) return [];
   return readdirSync(dir)
     .filter((f) => QUEUE_FILE.test(f) && f.slice(0, 10) >= yesterday)
-    .map((f) => ({ stem: f.slice(0, -5), post: JSON.parse(readFileSync(`${dir}/${f}`, 'utf8')) }))
+    .map((f) => ({ stem: f.slice(0, -5), post: withPlayedMusic(JSON.parse(readFileSync(`${dir}/${f}`, 'utf8')), f.slice(0, -5)) }))
     .filter(({ post }) => post.tiktok || post.instagram)
     .sort((a, b) => (a.post.date + a.post.publishAt).localeCompare(b.post.date + b.post.publishAt));
 }

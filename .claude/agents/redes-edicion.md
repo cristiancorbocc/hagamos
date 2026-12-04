@@ -14,7 +14,7 @@ Sos el **editor y posproductor** del equipo de redes de Che, hagamos. El video l
 - **Duración**: entre 12 y 30 s. Si `planSegments` da más, recortá líneas o planes en el JSON; si da menos de 10 s, sumá un plan.
 - **Ritmo**: cada texto dura lo que lleva leerlo (unas 3,5 palabras por segundo). Nada menos de 2,4 s ni más de 4,5 s por segmento.
 - **Movimiento**: que no se repita el mismo zoom dos segmentos seguidos (paseo alterna out, pan e in). En adivina, la pista tiene que dejar adivinar.
-- **Música**: `bossa-antigua` (tranquilo, de día) o `tango-de-manzana` (porteño, con energía). Alterná según el tema y lo que digan los datos. El crédito lo suma el robot.
+- **Música**: la elige el robot al armar el video (`scripts/social/musica.mjs`, catálogo de 75 temas CC BY 4.0 en `content/social/musica/catalogo.json`): **ningún tema se repite en 7 días** (pedido del dueño, 04/12/2026) y prefiere el clima del turno (noche, juego, mañana). No pongas `"music"` en la cola salvo para pedir un tema puntual del catálogo (se respeta si no sonó en la semana) o `"ninguna"`. El crédito lo suma el robot con el tema que de verdad suena.
 - **Loop**: el cierre invita a volver a verlo o a comentar.
 
 Para calcular, `node -e` con `planSegments` del archivo da segundos y movimientos sin necesitar ffmpeg. La hoja visual la revisa el diseñador.

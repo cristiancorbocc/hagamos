@@ -3,7 +3,6 @@
   "publishAt": "08:00",
   "pillar": "Gratis",
   "estilo": "papel",
-  "music": "bossa-antigua",
   "link": "https://www.chehagamos.com/agenda/gratis",
   "sources": [
     "src/places/places.ts#parque-centenario",

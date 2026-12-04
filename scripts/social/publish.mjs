@@ -15,7 +15,7 @@
 //   SOCIAL_PAUSED=true o el archivo content/social/PAUSA → no publica ni responde (freno de mano).
 import { existsSync, mkdirSync, readdirSync, readFileSync, writeFileSync } from 'node:fs';
 import { queueStems, validatePost, validateReply } from './validate.mjs';
-import { musicFor } from './video.mjs';
+import { musicCredit, withPlayedMusic } from './musica.mjs';
 import { youtubeText } from './captions.mjs';
 import { qualityProblems } from './calidad.mjs';
 
@@ -78,8 +78,8 @@ const ig = (path, opts = {}) => api(`${IG}${path}`, { token: env.IG_TOKEN, ...op
 
 async function igPublish(post, images, videoUrl) {
   // Los reels llevan música de licencia libre: la licencia pide el crédito en el texto.
-  const music = post.instagram.format === 'reel' ? musicFor(post) : null;
-  const caption = music ? `${post.instagram.caption}\n\n${music.credit}` : post.instagram.caption;
+  const music = post.instagram.format === 'reel' ? musicCredit(post) : null;
+  const caption = music ? `${post.instagram.caption}\n\n${music}` : post.instagram.caption;
   let container;
   if (post.instagram.format === 'reel') {
     // Reel: Instagram baja el video desde el sitio (la API con inicio de sesión de Instagram solo acepta URL pública).
@@ -290,7 +290,7 @@ export const facebookLink = (link) => {
 /** Texto del post de Facebook: el de Instagram sin "link en la bio" (acá el link se clica) más el link medido. */
 export function fbText(post) {
   const base = (post.facebook?.text ?? post.instagram?.caption ?? post.tiktok?.caption ?? '').replace(/\s*\(link en la bio\)/gi, '').trim();
-  const music = post.instagram?.format === 'reel' ? musicFor(post)?.credit : null;
+  const music = post.instagram?.format === 'reel' ? musicCredit(post) : null;
   return [base, post.link ? `Todo el plan: ${facebookLink(post.link)}` : '', music ?? ''].filter(Boolean).join('\n\n');
 }
 
@@ -560,20 +560,22 @@ export async function main() {
   for (const stem of stems) {
     const pubPath = `content/social/publicado/${stem}.json`;
     const published = readJson(pubPath, {});
-    const post = JSON.parse(readFileSync(`content/social/cola/${stem}.json`, 'utf8'));
-    const problems = validatePost(post);
+    const queued = JSON.parse(readFileSync(`content/social/cola/${stem}.json`, 'utf8'));
+    const problems = validatePost(queued);
     if (problems.length) {
       failures.push(`${stem} no pasa el control: ${problems.join('; ')}`);
       continue;
     }
     // Control de calidad: sin sello (fotos en alta, nada estirado, video medido) no sale a ninguna red.
-    const goes = { instagram: Boolean(post.instagram), tiktok: Boolean(post.tiktok), facebook: goesToFacebook(post), youtube: goesToYoutube(post) };
-    const due = Object.keys(goes).some((n) => goes[n] && isDue(post, published[n], now));
-    const bad = due ? qualityProblems(stem, post) : [];
+    const goes = { instagram: Boolean(queued.instagram), tiktok: Boolean(queued.tiktok), facebook: goesToFacebook(queued), youtube: goesToYoutube(queued) };
+    const due = Object.keys(goes).some((n) => goes[n] && isDue(queued, published[n], now));
+    const bad = due ? qualityProblems(stem, queued) : [];
     if (bad.length) {
       failures.push(`${stem} frenada por calidad: ${bad.join('; ')}`);
       continue;
     }
+    // El crédito de la música sale del tema que suena en el video (sello), no de lo que pedía la cola.
+    const post = withPlayedMusic(queued, stem);
     const images = post.slides.map((_, i) => `${SITE}/redes/p/${stem}/${String(i + 1).padStart(2, '0')}.jpg`);
     const videoUrl = `${SITE}/redes/v/${stem}.mp4`;
     const videoFile = `public/redes/v/${stem}.mp4`;
@@ -691,7 +693,7 @@ export async function main() {
         backlog.splice(backlog.indexOf(stem), 1);
         continue;
       }
-      const post = JSON.parse(readFileSync(postFile, 'utf8'));
+      const post = withPlayedMusic(JSON.parse(readFileSync(postFile, 'utf8')), stem);
       if (!goesToYoutube(post)) {
         backlog.splice(backlog.indexOf(stem), 1);
         continue;

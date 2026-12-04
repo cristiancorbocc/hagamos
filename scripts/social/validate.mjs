@@ -2,6 +2,7 @@
 // El control profundo (que cada link y cada dato exista en el sitio) está en src/social/cola.test.ts.
 
 import { formatoErrors } from './formatPlan.mjs';
+import { trackById } from './musica.mjs';
 
 const APP = /\bapps?\b/i; // somos un sitio web, nunca “app”
 // Turnos (hora de Buenos Aires); coinciden con las corridas del robot (redes.yml). Hasta el 03/12/2026 eran 10:00, 12:30,
@@ -42,6 +43,8 @@ export function validatePost(p) {
   if ((p.date ?? '') >= '2026-12-03' && !p.instagram) e.push('falta el bloque instagram: las cuatro del día van a Instagram, TikTok y YouTube');
   if (!/^https:\/\/www\.chehagamos\.com\//.test(p.link ?? '')) e.push('link debe ir a https://www.chehagamos.com/…');
   if (!Array.isArray(p.sources) || p.sources.length === 0) e.push('faltan sources (de dónde sale cada dato)');
+  // La música la elige el robot (ninguna repetida en 7 días); "music" solo para pedir un tema del catálogo o "ninguna".
+  if (p.music !== undefined && p.music !== 'ninguna' && !trackById(p.music)) e.push(`music "${p.music}" no está en content/social/musica/catalogo.json (mejor no ponerla: la elige el robot)`);
   const slides = p.slides ?? [];
   // Historia (pedido del dueño, 02/12/2026): contada desde la realidad, sin marketing, y con fuentes que cualquiera pueda abrir.
   if (p.pillar === HISTORY_PILLAR) {

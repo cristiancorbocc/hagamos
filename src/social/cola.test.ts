@@ -99,7 +99,7 @@ describe('video del día (reels y TikTok)', () => {
   });
   it('los reels llevan música de licencia libre, con fundido al final y crédito', async () => {
     // @ts-expect-error módulo JS de scripts sin tipos
-    const { videoArgs, musicFor, MUSIC } = await import('../../scripts/social/video.mjs');
+    const { videoArgs } = await import('../../scripts/social/video.mjs');
     const args: string[] = videoArgs(['a.jpg', 'b.jpg'], 'o.mp4', [3, 3], 'm.mp3');
     expect(args).toContain('m.mp3');
     expect(args).not.toContain('anullsrc=channel_layout=stereo:sample_rate=44100');
@@ -107,10 +107,8 @@ describe('video del día (reels y TikTok)', () => {
     expect(args).toContain('[aud]');
     // Música a -14 LUFS, el volumen al que normalizan las redes.
     expect(args[args.indexOf('-filter_complex') + 1]).toContain('loudnorm=I=-14:TP=-1.5:LRA=11');
-    expect(musicFor({}).credit).toMatch(/Kevin MacLeod.*CC BY 4\.0/);
-    expect(musicFor({ music: 'tango-de-manzana' })).toBe(MUSIC['tango-de-manzana']);
-    expect(musicFor({ music: 'ninguna' })).toBeNull();
-    for (const m of Object.values(MUSIC) as Array<{ file: string }>) expect(existsSync(m.file), m.file).toBe(true);
+    // Si el tema es más corto que el video, vuelve a empezar en vez de cortar el audio.
+    expect(args.slice(args.indexOf('m.mp3') - 3, args.indexOf('m.mp3'))).toEqual(['-stream_loop', '-1', '-i']);
   });
 });
 

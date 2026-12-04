@@ -31,6 +31,8 @@ turnos y publica lo que esté en la cola con el sello de calidad. Se arma primer
   planes de hoy y esta noche; noche (18:30, 20:30, 22:00) para guardar, mandar al grupo y el finde. Jueves 17:30:
   "El finde en 30 segundos".
 - Datos **solo del sitio**, cada uno en `sources`. Sin precios. Horarios y duraciones solo en el sitio.
+- **Música**: no la elijas. El robot pone un tema del catálogo que no sonó en los últimos 7 días
+  (`scripts/social/musica.mjs`). Sin campo `"music"` en la cola, salvo `"ninguna"` o un tema puntual del catálogo.
 
 ## 3. Circuito de calidad (obligatorio, en este orden)
 1. Guion → `viral-retention-critic` (gancho en el segundo 1, portada con foto, cada placa se entiende sin sonido).

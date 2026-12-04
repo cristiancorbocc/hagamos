@@ -22,7 +22,7 @@ Agente: `.claude/agents/social-media-manager.md` · Manual: `docs/REDES_PLAYBOOK
   "publishAt": "17:30",
   "pillar": "El finde",
   "experimento": { "hipotesis": "qué esperás y por qué", "cambio": "la única variable distinta" },
-  "music": "bossa-antigua | tango-de-manzana | ninguna (reels; por defecto bossa-antigua)",
+  "music": "opcional: id de content/social/musica/catalogo.json o ninguna (sin el campo, el robot elige un tema que no sonó en 7 días)",
   "link": "https://www.chehagamos.com/agenda/este-finde",
   "sources": ["content/events.json#<id>", "src/places/places.ts#<id>"],
   "slides": [

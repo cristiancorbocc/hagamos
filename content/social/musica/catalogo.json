@@ -1,0 +1,382 @@
+{
+  "_nota": "Temas de Kevin MacLeod (incompetech.com), licencia CC BY 4.0: se pueden usar gratis con crédito. Cada título se verificó el 04/12/2026 (la URL del mp3 respondió 200). El robot baja el tema elegido al armar el video (scripts/social/musica.mjs); no se guardan en el repo. Sumar un tema = sumar su título exacto de incompetech.com y verificar que el mp3 exista.",
+  "autor": "Kevin MacLeod",
+  "licencia": "CC BY 4.0",
+  "tracks": [
+    {
+      "id": "carefree",
+      "title": "Carefree",
+      "mood": "alegre"
+    },
+    {
+      "id": "fluffing-a-duck",
+      "title": "Fluffing a Duck",
+      "mood": "alegre"
+    },
+    {
+      "id": "monkeys-spinning-monkeys",
+      "title": "Monkeys Spinning Monkeys",
+      "mood": "alegre"
+    },
+    {
+      "id": "pixel-peeker-polka-faster",
+      "title": "Pixel Peeker Polka - faster",
+      "mood": "alegre"
+    },
+    {
+      "id": "merry-go",
+      "title": "Merry Go",
+      "mood": "alegre"
+    },
+    {
+      "id": "happy-happy-game-show",
+      "title": "Happy Happy Game Show",
+      "mood": "alegre"
+    },
+    {
+      "id": "life-of-riley",
+      "title": "Life of Riley",
+      "mood": "alegre"
+    },
+    {
+      "id": "bushwick-tarantella",
+      "title": "Bushwick Tarantella",
+      "mood": "alegre"
+    },
+    {
+      "id": "quirky-dog",
+      "title": "Quirky Dog",
+      "mood": "alegre"
+    },
+    {
+      "id": "easy-lemon",
+      "title": "Easy Lemon",
+      "mood": "alegre"
+    },
+    {
+      "id": "hyperfun",
+      "title": "Hyperfun",
+      "mood": "alegre"
+    },
+    {
+      "id": "breaktime",
+      "title": "Breaktime",
+      "mood": "alegre"
+    },
+    {
+      "id": "spazzmatica-polka",
+      "title": "Spazzmatica Polka",
+      "mood": "alegre"
+    },
+    {
+      "id": "vivacity",
+      "title": "Vivacity",
+      "mood": "alegre"
+    },
+    {
+      "id": "jaunty-gumption",
+      "title": "Jaunty Gumption",
+      "mood": "alegre"
+    },
+    {
+      "id": "amazing-plan",
+      "title": "Amazing Plan",
+      "mood": "alegre"
+    },
+    {
+      "id": "fuzzball-parade",
+      "title": "Fuzzball Parade",
+      "mood": "alegre"
+    },
+    {
+      "id": "electrodoodle",
+      "title": "Electrodoodle",
+      "mood": "alegre"
+    },
+    {
+      "id": "inspired",
+      "title": "Inspired",
+      "mood": "alegre"
+    },
+    {
+      "id": "wholesome",
+      "title": "Wholesome",
+      "mood": "alegre"
+    },
+    {
+      "id": "digital-lemonade",
+      "title": "Digital Lemonade",
+      "mood": "alegre"
+    },
+    {
+      "id": "happy-alley",
+      "title": "Happy Alley",
+      "mood": "alegre"
+    },
+    {
+      "id": "salty-ditty",
+      "title": "Salty Ditty",
+      "mood": "alegre"
+    },
+    {
+      "id": "brightly-fancy",
+      "title": "Brightly Fancy",
+      "mood": "alegre"
+    },
+    {
+      "id": "lively-lumpsucker",
+      "title": "Lively Lumpsucker",
+      "mood": "alegre"
+    },
+    {
+      "id": "plucky-daisy",
+      "title": "Plucky Daisy",
+      "mood": "alegre"
+    },
+    {
+      "id": "pinball-spring",
+      "title": "Pinball Spring",
+      "mood": "alegre"
+    },
+    {
+      "id": "run-amok",
+      "title": "Run Amok",
+      "mood": "alegre"
+    },
+    {
+      "id": "upbeat-forever",
+      "title": "Upbeat Forever",
+      "mood": "alegre"
+    },
+    {
+      "id": "gonna-start",
+      "title": "Gonna Start",
+      "mood": "alegre"
+    },
+    {
+      "id": "faster-does-it",
+      "title": "Faster Does It",
+      "mood": "alegre"
+    },
+    {
+      "id": "wallpaper",
+      "title": "Wallpaper",
+      "mood": "groove"
+    },
+    {
+      "id": "local-forecast",
+      "title": "Local Forecast",
+      "mood": "groove"
+    },
+    {
+      "id": "funkorama",
+      "title": "Funkorama",
+      "mood": "groove"
+    },
+    {
+      "id": "hep-cats",
+      "title": "Hep Cats",
+      "mood": "groove"
+    },
+    {
+      "id": "show-your-moves",
+      "title": "Show Your Moves",
+      "mood": "groove"
+    },
+    {
+      "id": "funky-chunk",
+      "title": "Funky Chunk",
+      "mood": "groove"
+    },
+    {
+      "id": "groove-grove",
+      "title": "Groove Grove",
+      "mood": "groove"
+    },
+    {
+      "id": "cool-vibes",
+      "title": "Cool Vibes",
+      "mood": "groove"
+    },
+    {
+      "id": "daily-beetle",
+      "title": "Daily Beetle",
+      "mood": "groove"
+    },
+    {
+      "id": "rollin-at-5",
+      "title": "Rollin at 5",
+      "mood": "groove"
+    },
+    {
+      "id": "rollin-at-5-electronic",
+      "title": "Rollin at 5 - electronic",
+      "mood": "groove"
+    },
+    {
+      "id": "stringed-disco",
+      "title": "Stringed Disco",
+      "mood": "groove"
+    },
+    {
+      "id": "movement-proposition",
+      "title": "Movement Proposition",
+      "mood": "groove"
+    },
+    {
+      "id": "george-street-shuffle",
+      "title": "George Street Shuffle",
+      "mood": "groove"
+    },
+    {
+      "id": "kool-kats",
+      "title": "Kool Kats",
+      "mood": "groove"
+    },
+    {
+      "id": "overcast",
+      "title": "Overcast",
+      "mood": "tranqui"
+    },
+    {
+      "id": "dreamer",
+      "title": "Dreamer",
+      "mood": "tranqui"
+    },
+    {
+      "id": "laid-back-guitars",
+      "title": "Laid Back Guitars",
+      "mood": "tranqui"
+    },
+    {
+      "id": "chill-wave",
+      "title": "Chill Wave",
+      "mood": "tranqui"
+    },
+    {
+      "id": "fretless",
+      "title": "Fretless",
+      "mood": "tranqui"
+    },
+    {
+      "id": "blue-feather",
+      "title": "Blue Feather",
+      "mood": "tranqui"
+    },
+    {
+      "id": "sidewalk-shade",
+      "title": "Sidewalk Shade",
+      "mood": "tranqui"
+    },
+    {
+      "id": "heartwarming",
+      "title": "Heartwarming",
+      "mood": "tranqui"
+    },
+    {
+      "id": "off-to-osaka",
+      "title": "Off to Osaka",
+      "mood": "tranqui"
+    },
+    {
+      "id": "pamgaea",
+      "title": "Pamgaea",
+      "mood": "tranqui"
+    },
+    {
+      "id": "airport-lounge",
+      "title": "Airport Lounge",
+      "mood": "noche"
+    },
+    {
+      "id": "lobby-time",
+      "title": "Lobby Time",
+      "mood": "noche"
+    },
+    {
+      "id": "smooth-lovin",
+      "title": "Smooth Lovin",
+      "mood": "noche"
+    },
+    {
+      "id": "backbay-lounge",
+      "title": "Backbay Lounge",
+      "mood": "noche"
+    },
+    {
+      "id": "night-on-the-docks-sax",
+      "title": "Night on the Docks - Sax",
+      "mood": "noche"
+    },
+    {
+      "id": "jazz-brunch",
+      "title": "Jazz Brunch",
+      "mood": "noche"
+    },
+    {
+      "id": "dances-and-dames",
+      "title": "Dances and Dames",
+      "mood": "noche"
+    },
+    {
+      "id": "whiskey-on-the-mississippi",
+      "title": "Whiskey on the Mississippi",
+      "mood": "noche"
+    },
+    {
+      "id": "maple-leaf-rag",
+      "title": "Maple Leaf Rag",
+      "mood": "noche"
+    },
+    {
+      "id": "sneaky-snitch",
+      "title": "Sneaky Snitch",
+      "mood": "misterio"
+    },
+    {
+      "id": "scheming-weasel-faster",
+      "title": "Scheming Weasel faster",
+      "mood": "misterio"
+    },
+    {
+      "id": "investigations",
+      "title": "Investigations",
+      "mood": "misterio"
+    },
+    {
+      "id": "hidden-agenda",
+      "title": "Hidden Agenda",
+      "mood": "misterio"
+    },
+    {
+      "id": "spy-glass",
+      "title": "Spy Glass",
+      "mood": "misterio"
+    },
+    {
+      "id": "bossa-antigua",
+      "title": "Bossa Antigua",
+      "mood": "latina"
+    },
+    {
+      "id": "tango-de-manzana",
+      "title": "Tango de Manzana",
+      "mood": "latina"
+    },
+    {
+      "id": "samba-isobel",
+      "title": "Samba Isobel",
+      "mood": "latina"
+    },
+    {
+      "id": "latin-industries",
+      "title": "Latin Industries",
+      "mood": "latina"
+    },
+    {
+      "id": "tiki-bar-mixer",
+      "title": "Tiki Bar Mixer",
+      "mood": "latina"
+    }
+  ]
+}

@@ -45,6 +45,18 @@ describe('descargas seguras (media-supply-chain-sanitizer)', () => {
     const video = async () => res(200, bytes(0xff, 0xd8, 0xff, 0xe0));
     await expect(safeDownload('https://cdn.pixabay.com/a.mp4', { kind: 'video', fetchImpl: video })).rejects.toThrow(/no es un video/);
   });
+
+  it('música de incompetech: solo mp3 real (ID3 o cuadro de audio), nunca una página disfrazada', async () => {
+    const res = (body: Buffer) => async () => new Response(new Uint8Array(body), { status: 200 });
+    const url = 'https://incompetech.com/music/royalty-free/mp3-royaltyfree/Carefree.mp3';
+    expect(checkUrl(url)).toBeNull();
+    expect(sniffType(Buffer.concat([Buffer.from('ID3'), Buffer.alloc(13)]))).toBe('mp3');
+    expect(sniffType(bytes(0xff, 0xfb, 0x90, 0x00))).toBe('mp3');
+    await expect(safeDownload(url, { kind: 'audio', fetchImpl: res(Buffer.concat([Buffer.from('ID3'), Buffer.alloc(13)])) })).resolves.toMatchObject({ type: 'mp3' });
+    await expect(safeDownload(url, { kind: 'audio', fetchImpl: res(Buffer.from('<!doctype html><html>404</html>')) })).rejects.toThrow(/no es un audio/);
+    await expect(safeDownload(url, { kind: 'audio', fetchImpl: res(bytes(0xff, 0xd8, 0xff, 0xe0)) })).rejects.toThrow(/no es un audio/);
+    await expect(safeDownload('https://cdn.pixabay.com/a.jpg', { fetchImpl: res(Buffer.concat([Buffer.from('ID3'), Buffer.alloc(13)])) })).rejects.toThrow(/no es una foto/);
+  });
 });
 
 describe('fotos sin atribución (zero-attribution-image-pipeline)', () => {

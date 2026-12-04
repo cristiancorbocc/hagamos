@@ -11,6 +11,7 @@ import { execFileSync } from 'node:child_process';
 import { existsSync, mkdirSync, readFileSync, readdirSync, rmSync, statSync, writeFileSync } from 'node:fs';
 import { VIDEO_QUALITY, videoProblems } from './calidad.mjs';
 import { queueStems } from './validate.mjs';
+import { LOCAL, chooseMusic } from './musica.mjs';
 
 const SECONDS = 3.2;
 const FADE = 0.4;
@@ -18,19 +19,11 @@ const STEP_FADE = 0.18;
 const FPS = 30;
 
 /**
- * Música de los reels: temas de licencia libre (CC BY 4.0 de Kevin MacLeod, incompetech.com) guardados en
- * content/social/musica/. La publicación elige con "music"; si no dice nada, va la de por defecto. La licencia pide
- * crédito: publish.mjs lo suma al texto de Instagram.
+ * Música de los reels: la elige scripts/social/musica.mjs (catálogo de temas CC BY 4.0, ninguno repetido en 7 días).
+ * Sin elección (ejemplos de formato), suena el tema guardado por defecto.
  */
-export const MUSIC = {
-  'bossa-antigua': { file: 'content/social/musica/bossa-antigua.mp3', credit: 'Música: “Bossa Antigua”, Kevin MacLeod (incompetech.com), CC BY 4.0' },
-  'tango-de-manzana': { file: 'content/social/musica/tango-de-manzana.mp3', credit: 'Música: “Tango de Manzana”, Kevin MacLeod (incompetech.com), CC BY 4.0' },
-};
-export const DEFAULT_MUSIC = 'bossa-antigua';
-/** Tema de una publicación (null = sin música). */
-export const musicFor = (post) => (post?.music === 'ninguna' ? null : (MUSIC[post?.music ?? DEFAULT_MUSIC] ?? null));
+export const DEFAULT_TRACK = { id: 'bossa-antigua', file: LOCAL['bossa-antigua'] };
 
-/** Transiciones de ffmpeg (xfade) entre placas, por estilo: cada estilo tiene su ritmo y se van alternando. */
 export const TRANSITIONS = {
   naranja: ['slideleft', 'smoothup', 'slideleft', 'circleopen'],
   noche: ['fadeblack', 'circleopen', 'fadeblack', 'smoothleft'],
@@ -68,7 +61,7 @@ export const LOUDNORM = 'loudnorm=I=-14:TP=-1.5:LRA=11,aresample=44100';
 
 function audio(n, total, music) {
   return {
-    input: music ? ['-i', music] : ['-f', 'lavfi', '-t', total, '-i', 'anullsrc=channel_layout=stereo:sample_rate=44100'],
+    input: music ? ['-stream_loop', '-1', '-i', music] : ['-f', 'lavfi', '-t', total, '-i', 'anullsrc=channel_layout=stereo:sample_rate=44100'],
     filter: music ? `;[${n}:a]atrim=0:${total},asetpts=N/SR/TB,afade=t=in:st=0:d=0.3,afade=t=out:st=${Math.max(0, total - 1.5).toFixed(2)}:d=1.5,${LOUDNORM}[aud]` : '',
     map: music ? '[aud]' : `${n}:a`,
   };
@@ -254,7 +247,8 @@ export function downloadClip(url, dir = '.cache/clips') {
   return file;
 }
 
-export function makeVideo(date, root = 'public') {
+/** Arma el video. `music` = { id, file } (de chooseMusic), null = sin música, sin dato = el tema por defecto. */
+export function makeVideo(date, root = 'public', music = undefined) {
   const base = `${root}/redes/p/${date}`;
   mkdirSync(`${root}/redes/v`, { recursive: true });
   const out = `${root}/redes/v/${date}.mp4`;
@@ -262,8 +256,8 @@ export function makeVideo(date, root = 'public') {
   const queue = date.startsWith('ejemplo-') ? `content/social/ejemplos/${date.slice(8)}.json` : `content/social/cola/${date}.json`;
   const post = existsSync(queue) ? JSON.parse(readFileSync(queue, 'utf8')) : null;
   const slides = post?.slides ?? [];
-  const music = musicFor(post);
-  const track = music && existsSync(music.file) ? music.file : null;
+  const chosen = music === undefined ? (post?.music === 'ninguna' ? null : DEFAULT_TRACK) : music;
+  const track = chosen && existsSync(chosen.file) ? chosen.file : null;
   const animDir = `${base}/animado`;
   const manifest = `${base}/formato/manifest.json`;
   let args;
@@ -289,7 +283,7 @@ export function makeVideo(date, root = 'public') {
   // Cloudflare Pages no sirve archivos de más de 25 MiB.
   if (mb > 24) throw new Error(`El video pesa ${mb.toFixed(1)} MB (máximo 24)`);
   // Sello de calidad: medido con ffprobe (tamaño, bitrate, duración). publish.mjs no publica un video sin sello.
-  const stamp = { version: VIDEO_QUALITY, ...probe(out), at: new Date().toISOString() };
+  const stamp = { version: VIDEO_QUALITY, ...probe(out), music: track ? chosen.id : null, at: new Date().toISOString() };
   const problems = videoProblems(stamp);
   writeFileSync(out.replace(/\.mp4$/, '.calidad.json'), `${JSON.stringify({ ...stamp, ok: !problems.length, problems }, null, 2)}\n`);
   if (problems.length) throw new Error(`El video no pasa el control de calidad: ${problems.join('; ')}`);
@@ -341,7 +335,12 @@ if (process.argv[1]?.endsWith('video.mjs')) {
   if (process.argv.includes('--check')) console.log(pending.length ? 'si' : 'no');
   else {
     for (const stem of pending.length ? pending : [date]) {
-      const out = makeVideo(stem);
+      // Uno por vez: cada sello anota su tema, así el próximo video del día no lo repite.
+      const queued = `${dir}/${stem}.json`;
+      const post = existsSync(queued) ? JSON.parse(readFileSync(queued, 'utf8')) : null;
+      const music = await chooseMusic(post, stem);
+      const out = makeVideo(stem, 'public', music);
+      if (music) console.log(`${stem}: ${music.credit}`);
       console.log(`${out} (${(statSync(out).size / 1e6).toFixed(1)} MB)`);
     }
     pruneVideos(day);
