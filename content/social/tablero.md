@@ -1,10 +1,10 @@
 # Tablero de redes
 
-Lo arma el robot en cada turno (scripts/social/tablero.mjs); datos del 2026-12-04 02:04 UTC. Tasa = (likes + comentarios + guardados + compartidos) / alcance en Instagram, y (likes + comentarios + compartidos) / vistas en TikTok. TikTok aparece cuando el dueño ya publicó desde la bandeja.
+Lo arma el robot en cada turno (scripts/social/tablero.mjs); datos del 2026-12-04 02:17 UTC. Tasa = (likes + comentarios + guardados + compartidos) / alcance en Instagram, y (likes + comentarios + compartidos) / vistas en TikTok. TikTok aparece cuando el dueño ya publicó desde la bandeja.
 
 | Publicación | Gancho | Cambio probado | IG alcance | IG guard. / comp. / coment. | IG tasa | TT vistas | TT likes / comp. / coment. | TT tasa |
 |---|---|---|---|---|---|---|---|---|
-| 2026-12-03 21:30 | ¿Cuántos sacás de 3? | formato adivina | 0 | 0 / 0 / 0 | – | – | – | – |
+| 2026-12-03 21:30 | ¿Cuántos sacás de 3? | formato adivina | 1 | 0 / 0 / 0 | 0.0 % | – | – | – |
 | 2026-12-03 19:30 | Plan para hoy: ver caer el sol sobre el agua | Primer video con imágenes filmadas del banco de videos (Pixabay), publicado a la hora del atardecer | 4 | 0 / 0 / 0 | 0.0 % | – | – | – |
 | 2026-12-03 19:30 | ¿Qué hacemos este finde? 5 planes en Buenos Aires | Horario 21 h (pedido del dueño) y pregunta "¿Cuál elegís?" al cierre | 15 | 0 / 0 / 0 | 6.7 % | – | – | – |
 | 2026-12-03 17:30 | Si te gusta esto, andá a esto otro. Qué hacer en Buenos Aires | Serie nueva "Si te gusta X, andá a Y" en el turno de las 19:30, con tema de experiencias y no de agenda | 1 | 0 / 0 / 0 | 0.0 % | 213 | 4 / 0 / 0 | 1.9 % |
