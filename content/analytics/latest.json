@@ -1,20 +1,21 @@
 {
-  "generatedAt": "2026-12-03T12:46:21.422Z",
+  "generatedAt": "2026-12-04T08:45:46.635Z",
   "goal": {
     "month": "2026-12",
     "target": 100000,
-    "sessions": 44,
-    "pct": 0,
-    "daysElapsed": 2,
-    "daysLeft": 29,
-    "neededPerDay": 3447,
-    "pace7": 22,
-    "projection": 682,
+    "sessions": 84,
+    "pct": 0.1,
+    "daysElapsed": 3,
+    "daysLeft": 28,
+    "neededPerDay": 3569,
+    "pace7": 28,
+    "projection": 868,
     "onTrack": false,
     "byChannel": {
-      "Direct": 39,
-      "Organic Social": 3,
-      "Unassigned": 2
+      "Direct": 64,
+      "Organic Social": 13,
+      "Unassigned": 6,
+      "Organic Search": 1
     },
     "daily": [
       {
@@ -23,24 +24,28 @@
       },
       {
         "date": "20261202",
-        "sessions": 27
+        "sessions": 25
+      },
+      {
+        "date": "20261203",
+        "sessions": 42
       }
     ]
   },
   "note": "Datos agregados de GA4. Rangos: hasta ayer. Sin cookies en la UE (modo de consentimiento).",
   "last7": {
-    "activeUsers": 38,
-    "sessions": 43,
-    "screenPageViews": 138,
-    "engagementRate": 0.8837209302325582,
-    "averageSessionDuration": 107.79407823255814
+    "activeUsers": 59,
+    "sessions": 79,
+    "screenPageViews": 279,
+    "engagementRate": 0.8607594936708861,
+    "averageSessionDuration": 162.93864343037973
   },
   "last28": {
-    "activeUsers": 38,
-    "sessions": 43,
-    "screenPageViews": 138,
-    "engagementRate": 0.8837209302325582,
-    "averageSessionDuration": 107.79407823255814
+    "activeUsers": 59,
+    "sessions": 79,
+    "screenPageViews": 279,
+    "engagementRate": 0.8607594936708861,
+    "averageSessionDuration": 162.93864343037973
   },
   "daily": [
     {
@@ -57,36 +62,76 @@
       "date": "20261202",
       "activeUsers": 22,
       "screenPageViews": 89
+    },
+    {
+      "date": "20261203",
+      "activeUsers": 24,
+      "screenPageViews": 141
     }
   ],
   "pages": [
     {
       "pagePath": "/",
-      "screenPageViews": 82,
-      "activeUsers": 36,
-      "userEngagementDuration": 129,
-      "engagementRate": 0.875
+      "screenPageViews": 144,
+      "activeUsers": 47,
+      "userEngagementDuration": 167,
+      "engagementRate": 0.8548387096774194
     },
     {
       "pagePath": "/agenda",
-      "screenPageViews": 19,
-      "activeUsers": 5,
+      "screenPageViews": 29,
+      "activeUsers": 7,
       "userEngagementDuration": 23,
       "engagementRate": 1
     },
     {
-      "pagePath": "/arma-tu-salida",
-      "screenPageViews": 8,
-      "activeUsers": 1,
+      "pagePath": "/mapa",
+      "screenPageViews": 18,
+      "activeUsers": 2,
+      "userEngagementDuration": 30,
+      "engagementRate": 0.6666666666666666
+    },
+    {
+      "pagePath": "/lugares",
+      "screenPageViews": 13,
+      "activeUsers": 6,
       "userEngagementDuration": 0,
+      "engagementRate": 0.6666666666666666
+    },
+    {
+      "pagePath": "/arma-tu-salida",
+      "screenPageViews": 11,
+      "activeUsers": 2,
+      "userEngagementDuration": 7,
+      "engagementRate": 1
+    },
+    {
+      "pagePath": "/en",
+      "screenPageViews": 8,
+      "activeUsers": 3,
+      "userEngagementDuration": 38,
       "engagementRate": 1
     },
     {
       "pagePath": "/ideas",
-      "screenPageViews": 5,
-      "activeUsers": 3,
+      "screenPageViews": 7,
+      "activeUsers": 4,
       "userEngagementDuration": 136,
       "engagementRate": 1
+    },
+    {
+      "pagePath": "/agenda/cur-el-cascanueces-colon-2026",
+      "screenPageViews": 4,
+      "activeUsers": 2,
+      "userEngagementDuration": 0,
+      "engagementRate": 1
+    },
+    {
+      "pagePath": "/agenda/este-finde",
+      "screenPageViews": 4,
+      "activeUsers": 2,
+      "userEngagementDuration": 0,
+      "engagementRate": 0.5
     },
     {
       "pagePath": "/blog",
@@ -96,11 +141,11 @@
       "engagementRate": 1
     },
     {
-      "pagePath": "/en",
+      "pagePath": "/blog/que-hacer-un-domingo-en-buenos-aires",
       "screenPageViews": 4,
-      "activeUsers": 2,
-      "userEngagementDuration": 5,
-      "engagementRate": 0.5
+      "activeUsers": 1,
+      "userEngagementDuration": 0,
+      "engagementRate": 1
     },
     {
       "pagePath": "/familia",
@@ -117,11 +162,39 @@
       "engagementRate": 1
     },
     {
+      "pagePath": "/recorridos/puerto-madero-y-costanera-sur",
+      "screenPageViews": 4,
+      "activeUsers": 2,
+      "userEngagementDuration": 0,
+      "engagementRate": 1
+    },
+    {
+      "pagePath": "/agenda/diciembre-2026",
+      "screenPageViews": 2,
+      "activeUsers": 1,
+      "userEngagementDuration": 0,
+      "engagementRate": 1
+    },
+    {
+      "pagePath": "/barrios/san-telmo",
+      "screenPageViews": 2,
+      "activeUsers": 1,
+      "userEngagementDuration": 0,
+      "engagementRate": 1
+    },
+    {
       "pagePath": "/blog/buenos-aires-nightlife-guide",
       "screenPageViews": 2,
       "activeUsers": 1,
       "userEngagementDuration": 0,
-      "engagementRate": 0
+      "engagementRate": 1
+    },
+    {
+      "pagePath": "/blog/piletas-en-buenos-aires-para-pasar-el-dia",
+      "screenPageViews": 2,
+      "activeUsers": 1,
+      "userEngagementDuration": 28,
+      "engagementRate": 1
     },
     {
       "pagePath": "/idea/familia-001",
@@ -131,7 +204,21 @@
       "engagementRate": 1
     },
     {
-      "pagePath": "/lugares",
+      "pagePath": "/lugares/guerrin",
+      "screenPageViews": 2,
+      "activeUsers": 1,
+      "userEngagementDuration": 0,
+      "engagementRate": 0
+    },
+    {
+      "pagePath": "/lugares/tres-monos",
+      "screenPageViews": 2,
+      "activeUsers": 1,
+      "userEngagementDuration": 0,
+      "engagementRate": 1
+    },
+    {
+      "pagePath": "/que-plan-va-con-vos",
       "screenPageViews": 2,
       "activeUsers": 1,
       "userEngagementDuration": 0,
@@ -143,17 +230,55 @@
       "activeUsers": 1,
       "userEngagementDuration": 4,
       "engagementRate": 1
+    },
+    {
+      "pagePath": "/recorridos/san-telmo-y-la-boca",
+      "screenPageViews": 2,
+      "activeUsers": 1,
+      "userEngagementDuration": 0,
+      "engagementRate": 1
+    },
+    {
+      "pagePath": "/agenda/tba-60p67f",
+      "screenPageViews": 1,
+      "activeUsers": 1,
+      "userEngagementDuration": 0,
+      "engagementRate": 1
     }
   ],
   "landings": [
     {
       "landingPage": "/",
-      "sessions": 40,
-      "engagementRate": 0.875,
-      "bounceRate": 0.125
+      "sessions": 61,
+      "engagementRate": 0.8524590163934426,
+      "bounceRate": 0.14754098360655737
+    },
+    {
+      "landingPage": "/lugares",
+      "sessions": 4,
+      "engagementRate": 0.75,
+      "bounceRate": 0.25
     },
     {
       "landingPage": "/arma-tu-salida",
+      "sessions": 3,
+      "engagementRate": 1,
+      "bounceRate": 0
+    },
+    {
+      "landingPage": "/agenda/este-finde",
+      "sessions": 2,
+      "engagementRate": 0.5,
+      "bounceRate": 0.5
+    },
+    {
+      "landingPage": "/mapa",
+      "sessions": 2,
+      "engagementRate": 0.5,
+      "bounceRate": 0.5
+    },
+    {
+      "landingPage": "/recorridos/puerto-madero-y-costanera-sur",
       "sessions": 2,
       "engagementRate": 1,
       "bounceRate": 0
@@ -165,7 +290,37 @@
       "bounceRate": 0
     },
     {
-      "landingPage": "/en",
+      "landingPage": "/agenda/cur-el-cascanueces-colon-2026",
+      "sessions": 1,
+      "engagementRate": 1,
+      "bounceRate": 0
+    },
+    {
+      "landingPage": "/barrios/san-telmo",
+      "sessions": 1,
+      "engagementRate": 1,
+      "bounceRate": 0
+    },
+    {
+      "landingPage": "/blog/piletas-en-buenos-aires-para-pasar-el-dia",
+      "sessions": 1,
+      "engagementRate": 1,
+      "bounceRate": 0
+    },
+    {
+      "landingPage": "/blog/que-hacer-un-domingo-en-buenos-aires",
+      "sessions": 1,
+      "engagementRate": 1,
+      "bounceRate": 0
+    },
+    {
+      "landingPage": "/ideas",
+      "sessions": 1,
+      "engagementRate": 1,
+      "bounceRate": 0
+    },
+    {
+      "landingPage": "/lugares/tres-monos",
       "sessions": 1,
       "engagementRate": 0,
       "bounceRate": 1
@@ -174,28 +329,28 @@
   "events": [
     {
       "eventName": "page_view",
-      "eventCount": 138,
-      "totalUsers": 38
+      "eventCount": 279,
+      "totalUsers": 59
     },
     {
       "eventName": "session_start",
-      "eventCount": 43,
-      "totalUsers": 38
+      "eventCount": 79,
+      "totalUsers": 59
     },
     {
       "eventName": "first_visit",
-      "eventCount": 38,
-      "totalUsers": 38
+      "eventCount": 59,
+      "totalUsers": 59
     },
     {
       "eventName": "scroll",
-      "eventCount": 20,
-      "totalUsers": 14
+      "eventCount": 39,
+      "totalUsers": 18
     },
     {
       "eventName": "user_engagement",
-      "eventCount": 7,
-      "totalUsers": 7
+      "eventCount": 12,
+      "totalUsers": 12
     },
     {
       "eventName": "generate_plans",
@@ -208,7 +363,27 @@
       "totalUsers": 2
     },
     {
+      "eventName": "blog_read_50",
+      "eventCount": 1,
+      "totalUsers": 1
+    },
+    {
+      "eventName": "explore",
+      "eventCount": 1,
+      "totalUsers": 1
+    },
+    {
+      "eventName": "map_pick",
+      "eventCount": 1,
+      "totalUsers": 1
+    },
+    {
       "eventName": "share",
+      "eventCount": 1,
+      "totalUsers": 1
+    },
+    {
+      "eventName": "toc_click",
       "eventCount": 1,
       "totalUsers": 1
     }
@@ -216,13 +391,13 @@
   "devices": [
     {
       "deviceCategory": "desktop",
-      "activeUsers": 23,
-      "engagementRate": 0.7916666666666666
+      "activeUsers": 36,
+      "engagementRate": 0.7872340425531915
     },
     {
       "deviceCategory": "mobile",
-      "activeUsers": 17,
-      "engagementRate": 0.9523809523809523
+      "activeUsers": 25,
+      "engagementRate": 0.9743589743589743
     },
     {
       "deviceCategory": "smart tv",
@@ -233,22 +408,121 @@
   "channels": [
     {
       "sessionDefaultChannelGroup": "Direct",
-      "sessions": 40,
-      "engagementRate": 0.875
+      "sessions": 65,
+      "engagementRate": 0.8615384615384616
     },
     {
       "sessionDefaultChannelGroup": "Organic Social",
-      "sessions": 3,
-      "engagementRate": 1
+      "sessions": 13,
+      "engagementRate": 0.8461538461538461
     },
     {
       "sessionDefaultChannelGroup": "Unassigned",
-      "sessions": 2,
+      "sessions": 6,
       "engagementRate": 0
+    },
+    {
+      "sessionDefaultChannelGroup": "Organic Search",
+      "sessions": 1,
+      "engagementRate": 1
     }
   ],
+  "social": {
+    "range": "últimos 28 días, hasta ayer",
+    "byNetwork": {
+      "facebook": {
+        "sessions": 13,
+        "engagedSessions": 11,
+        "screenPageViews": 26
+      }
+    },
+    "rows": [
+      {
+        "date": "2026-12-02",
+        "network": "facebook",
+        "campaign": null,
+        "landingPage": "/",
+        "sessions": 3,
+        "engagedSessions": 3,
+        "pagesPerSession": 2,
+        "avgSeconds": 21
+      },
+      {
+        "date": "2026-12-03",
+        "network": "facebook",
+        "campaign": "pagina",
+        "landingPage": "/recorridos/puerto-madero-y-costanera-sur",
+        "sessions": 2,
+        "engagedSessions": 2,
+        "pagesPerSession": 2,
+        "avgSeconds": 7
+      },
+      {
+        "date": "2026-12-03",
+        "network": "facebook",
+        "campaign": null,
+        "landingPage": "/lugares",
+        "sessions": 3,
+        "engagedSessions": 2,
+        "pagesPerSession": 1.7,
+        "avgSeconds": 4
+      },
+      {
+        "date": "2026-12-03",
+        "network": "facebook",
+        "campaign": "pagina",
+        "landingPage": "/arma-tu-salida",
+        "sessions": 1,
+        "engagedSessions": 1,
+        "pagesPerSession": 3,
+        "avgSeconds": 31
+      },
+      {
+        "date": "2026-12-03",
+        "network": "facebook",
+        "campaign": "pagina",
+        "landingPage": "/barrios/san-telmo",
+        "sessions": 1,
+        "engagedSessions": 1,
+        "pagesPerSession": 2,
+        "avgSeconds": 6
+      },
+      {
+        "date": "2026-12-03",
+        "network": "facebook",
+        "campaign": "pagina",
+        "landingPage": "/lugares",
+        "sessions": 1,
+        "engagedSessions": 1,
+        "pagesPerSession": 3,
+        "avgSeconds": 6
+      },
+      {
+        "date": "2026-12-03",
+        "network": "facebook",
+        "campaign": null,
+        "landingPage": "/agenda/este-finde",
+        "sessions": 2,
+        "engagedSessions": 1,
+        "pagesPerSession": 1.5,
+        "avgSeconds": 3
+      }
+    ]
+  },
   "noResults": [],
   "blogPosts": [
+    {
+      "slug": "que-hacer-un-domingo-en-buenos-aires",
+      "tags": [
+        "gratis",
+        "barrios",
+        "amigos"
+      ],
+      "views": 4,
+      "users": 1,
+      "readHalfPct": 0,
+      "readEndPct": 0
+    },
     {
       "slug": "buenos-aires-nightlife-guide",
       "tags": [
@@ -260,19 +534,48 @@
       "users": 1,
       "readHalfPct": 0,
       "readEndPct": 0
+    },
+    {
+      "slug": "piletas-en-buenos-aires-para-pasar-el-dia",
+      "tags": [
+        "temporada",
+        "familia"
+      ],
+      "views": 2,
+      "users": 1,
+      "blog_read_50": 1,
+      "toc_click": 1,
+      "readHalfPct": 50,
+      "readEndPct": 0
     }
   ],
   "blogTags": [
     {
-      "tag": "visita",
+      "tag": "gratis",
       "posts": 1,
-      "views": 2,
+      "views": 4,
       "readEnd": 0,
-      "viewsPerPost": 2,
+      "viewsPerPost": 4,
+      "readEndPct": 0
+    },
+    {
+      "tag": "barrios",
+      "posts": 1,
+      "views": 4,
+      "readEnd": 0,
+      "viewsPerPost": 4,
       "readEndPct": 0
     },
     {
       "tag": "amigos",
+      "posts": 2,
+      "views": 6,
+      "readEnd": 0,
+      "viewsPerPost": 3,
+      "readEndPct": 0
+    },
+    {
+      "tag": "visita",
       "posts": 1,
       "views": 2,
       "readEnd": 0,
@@ -286,13 +589,164 @@
       "readEnd": 0,
       "viewsPerPost": 2,
       "readEndPct": 0
+    },
+    {
+      "tag": "temporada",
+      "posts": 1,
+      "views": 2,
+      "readEnd": 0,
+      "viewsPerPost": 2,
+      "readEndPct": 0
+    },
+    {
+      "tag": "familia",
+      "posts": 1,
+      "views": 2,
+      "readEnd": 0,
+      "viewsPerPost": 2,
+      "readEndPct": 0
     }
   ],
   "topicPages": [],
   "searchConsole": {
-    "range": "2026-11-03 a 2026-12-01",
-    "queries": [],
-    "pages": [],
+    "range": "2026-11-04 a 2026-12-02",
+    "queries": [
+      {
+        "query": "costanera sur",
+        "clicks": 0,
+        "impressions": 1,
+        "ctr": 0,
+        "position": 55
+      },
+      {
+        "query": "el rosedal",
+        "clicks": 0,
+        "impressions": 1,
+        "ctr": 0,
+        "position": 56
+      },
+      {
+        "query": "hot wheels city experience",
+        "clicks": 0,
+        "impressions": 1,
+        "ctr": 0,
+        "position": 10
+      },
+      {
+        "query": "hot wheels city experience buenos aires",
+        "clicks": 0,
+        "impressions": 1,
+        "ctr": 0,
+        "position": 13
+      },
+      {
+        "query": "hot wheels experience",
+        "clicks": 0,
+        "impressions": 1,
+        "ctr": 0,
+        "position": 10
+      }
+    ],
+    "pages": [
+      {
+        "page": "https://www.chehagamos.com/",
+        "clicks": 0,
+        "impressions": 1,
+        "ctr": 0,
+        "position": 2
+      },
+      {
+        "page": "https://www.chehagamos.com/agenda",
+        "clicks": 0,
+        "impressions": 3,
+        "ctr": 0,
+        "position": 5.7
+      },
+      {
+        "page": "https://www.chehagamos.com/agenda/pl-1f4v0h0",
+        "clicks": 0,
+        "impressions": 12,
+        "ctr": 0,
+        "position": 8.7
+      },
+      {
+        "page": "https://www.chehagamos.com/agenda/pl-5caguk",
+        "clicks": 0,
+        "impressions": 1,
+        "ctr": 0,
+        "position": 8
+      },
+      {
+        "page": "https://www.chehagamos.com/agenda/pl-5x8hu8",
+        "clicks": 0,
+        "impressions": 1,
+        "ctr": 0,
+        "position": 8
+      },
+      {
+        "page": "https://www.chehagamos.com/agenda/pl-ezekr7",
+        "clicks": 0,
+        "impressions": 1,
+        "ctr": 0,
+        "position": 7
+      },
+      {
+        "page": "https://www.chehagamos.com/agenda/tba-1thay0d",
+        "clicks": 0,
+        "impressions": 3,
+        "ctr": 0,
+        "position": 11
+      },
+      {
+        "page": "https://www.chehagamos.com/agenda/tba-qjggum",
+        "clicks": 0,
+        "impressions": 1,
+        "ctr": 0,
+        "position": 3
+      },
+      {
+        "page": "https://www.chehagamos.com/agenda/tba-uwsx1p",
+        "clicks": 0,
+        "impressions": 1,
+        "ctr": 0,
+        "position": 12
+      },
+      {
+        "page": "https://www.chehagamos.com/blog/que-hacer-el-fin-de-semana-largo-de-diciembre-en-buenos-aires",
+        "clicks": 0,
+        "impressions": 1,
+        "ctr": 0,
+        "position": 9
+      },
+      {
+        "page": "https://www.chehagamos.com/lugares/la-catedral-club",
+        "clicks": 0,
+        "impressions": 3,
+        "ctr": 0,
+        "position": 8.7
+      },
+      {
+        "page": "https://www.chehagamos.com/lugares/palermo-soho",
+        "clicks": 0,
+        "impressions": 1,
+        "ctr": 0,
+        "position": 10
+      },
+      {
+        "page": "https://www.chehagamos.com/lugares/reserva-costanera-sur",
+        "clicks": 0,
+        "impressions": 1,
+        "ctr": 0,
+        "position": 55
+      },
+      {
+        "page": "https://www.chehagamos.com/lugares/rosedal",
+        "clicks": 0,
+        "impressions": 1,
+        "ctr": 0,
+        "position": 56
+      }
+    ],
     "nearTop": [],
     "lowCtr": []
   }
