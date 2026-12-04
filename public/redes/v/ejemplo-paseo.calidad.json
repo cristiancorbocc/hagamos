@@ -2,10 +2,12 @@
   "version": "v2-crf18",
   "width": 1080,
   "height": 1920,
-  "bitrate": 4224308,
+  "bitrate": 4225353,
   "seconds": 17,
   "music": "bossa-antigua",
-  "at": "2026-12-04T16:17:11.833Z",
+  "voz": null,
+  "sfx": false,
+  "at": "2026-12-04T20:15:27.459Z",
   "ok": true,
   "problems": []
 }
