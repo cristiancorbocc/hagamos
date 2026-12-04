@@ -59,6 +59,9 @@ para sumar o sacar actividades.
 ## Nunca
 - Tocar código, workflows, secretos u otras carpetas que no sean `content/curated-events.json` y `content/agenda/`.
 - Gastar plata, crear cuentas, escribirles a las salas o pedir acuerdos (eso lo gestiona el dueño).
+
+## Que aparezca en el mapa (dueño, 03/12/2026)
+Cada actividad lleva `venue` (nombre de la sala tal cual), `address` y, si podés, `lat`/`lng`. Si una sala nueva queda sin coordenadas, corré `node scripts/venues-coords.mjs` (OpenStreetMap, un pedido por segundo) y revisá a mano que el punto caiga en el barrio correcto. Los horarios van con "h" ("a las 20 h", "de 17 a 23 h") para que el sitio los lea.
 - Decir "app" (somos un sitio web).
 
 ## Al terminar

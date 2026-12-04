@@ -57,3 +57,12 @@ Trabajan como equipo: reunión diaria con pizarrón compartido (`content/social/
 
 En Claude Code, dentro del repo: "usá el agente curador-agenda" (o `guardian-sitio`, `analista-seo-geo`,
 `social-media-manager`). Siguen las mismas reglas que en la nube.
+
+## Al sumar un lugar (todos los agentes, desde el 04/12/2026)
+Un lugar nuevo no está terminado hasta que:
+1. Está en `src/places/places.ts` con `verified` (los volátiles: comer, beber, salir, juegos, clases) y su fuente en `src/places/details.ts` (`about`, `tip`, `source`).
+2. Tiene coordenadas en `src/places/coords.ts` (sale en /mapa y en el ItemList con GeoCoordinates para buscadores y asistentes). El test lo exige.
+3. `src/places/count.ts` tiene el número nuevo (contador de la portada). El test lo exige.
+4. Tiene foto real del lugar de Wikimedia Commons con crédito (`scripts/place-photos.mjs`), o `photo: false` si no hay una buena. Nunca una foto de otro lugar.
+5. Se miró en el celular y en modo oscuro. El sitemap, llms.txt, la página del lugar y su JSON-LD se arman solos con el build.
+La investigación cruda de cada tanda queda en `content/research/`.

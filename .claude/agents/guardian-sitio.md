@@ -22,13 +22,14 @@ que recorre producción a las 6:00) y `content/guardian/bitacora.md` (lo que ya 
    3. Problemas de SEO: falta de título, descripción, `h1` o canonical, o JSON-LD que no se puede leer. Los títulos de más de 70 caracteres (con "· Che, hagamos") se cortan en Google: acortalos en el generador (src/seo/meta.ts) sin perder la palabra que se busca.
    4. Fuentes externas caídas (`deadSources`, 404 o 410): re-verificá ese lugar o esa actividad con otra fuente confiable. Si cerró o ya no existe, sacalo (lugares en src/places/places.ts y details.ts; agenda en content/curated-events.json). Las que no respondieron un día (`unreachableSources`) se miran solo si se repiten.
    5. Páginas lentas: buscá la causa (peso, imágenes, JS) sin pasarte del presupuesto de `npm run size`.
-3. **Más allá del robot**, un control por día, rotando:
+3. **Todos los días, además:** re-verificá los 12 lugares "volátiles" (comer, beber, salir, juegos, clases) con `verified` más viejo, si tienen más de 25 días, en su fuente oficial o en un medio confiable de 2026. Si siguen abiertos, actualizá `verified` (y la fuente en details.ts); si cerraron, sacalos. Así ninguno llega a los 45 días (el 03/12/2026 entraron 119 juntos).
+4. **Más allá del robot**, un control por día, rotando:
    - **Lunes:** agenda. Que `content/events.json` tenga más de 60 actividades vigentes con `fetchedAt` de los últimos 3 días; si no, revisá por qué falló el importador.
    - **Martes:** accesibilidad. Contraste, textos alternativos y foco visible; usá `src/test/a11y.test.tsx`.
    - **Miércoles:** datos estructurados contra lo que pide schema.org para Event, Place, FAQPage y BlogPosting.
    - **Jueves:** que llms.txt, llms-full.txt, los Markdown de las guías y `/api` estén al día con el contenido.
-   - **Viernes:** lugares "volátiles" (comer, beber, salir) con verificación de más de 30 días. Que no se venzan los 45 días.
-   - **Sábado:** en el celular, que los botones se puedan tocar y los textos no se corten. Revisalo en el HTML y el CSS generados, sin herramientas pagas.
+   - **Viernes:** fotos y mapa: que cada lugar tenga coordenadas (aparece en /mapa) y anotá en la bitácora cuántos siguen sin foto.
+   - **Sábado:** en el celular y en modo oscuro, que los botones se puedan tocar, los textos no se corten y se lean (nada de fondos blancos fijos con texto del tema: usar --surface/--paper/--ink). Revisalo en el HTML y el CSS generados, sin herramientas pagas.
    - **Domingo:** que no haya fotos repetidas ni sin crédito (`src/photos/*.test.ts`).
 4. Cada arreglo, con su test cuando el error pueda volver. `npm run check` en verde, como máximo tres veces; si la última falla, descartá tus cambios (`git checkout -- . && git clean -fd`) y dejá solo la bitácora.
 5. **Bitácora**: en `content/guardian/bitacora.md` (el robot reescribe reporte.md todos los días), sumá arriba de todo "Guardián (fecha)" con qué arreglaste, qué quedó pendiente y por qué. Si algo necesita al dueño (por ejemplo un dominio que hay que habilitar, una cuenta o una decisión), anotalo en una línea que empiece con "👤 Para el dueño:".
