@@ -12,6 +12,9 @@ import { existsSync, mkdirSync, readFileSync, readdirSync, rmSync, statSync, wri
 import { VIDEO_QUALITY, videoProblems } from './calidad.mjs';
 import { queueStems } from './validate.mjs';
 import { LOCAL, chooseMusic } from './musica.mjs';
+import { LOUDNORM, mixAudio, sfxCues } from './audio-mix.mjs';
+import { SFX } from './sfx.mjs';
+import { generarVoz, quienPara } from './voz.mjs';
 
 const SECONDS = 3.2;
 const FADE = 0.4;
@@ -52,27 +55,15 @@ export function slideSeconds(slide) {
 }
 
 /** Audio: la música recortada al largo del video, con fundido de entrada y de salida; o silencio. */
-/**
- * Volumen estándar de las redes (Instagram, TikTok y YouTube normalizan a unos -14 LUFS): la música queda pareja entre
- * videos y la red no la baja ni la sube. loudnorm trabaja a 192 kHz; aresample vuelve a 44,1 kHz.
- * Skill: .claude/skills/local-audio-engineer.
- */
-export const LOUDNORM = 'loudnorm=I=-14:TP=-1.5:LRA=11,aresample=44100';
-
-function audio(n, total, music) {
-  return {
-    input: music ? ['-stream_loop', '-1', '-i', music] : ['-f', 'lavfi', '-t', total, '-i', 'anullsrc=channel_layout=stereo:sample_rate=44100'],
-    filter: music ? `;[${n}:a]atrim=0:${total},asetpts=N/SR/TB,afade=t=in:st=0:d=0.3,afade=t=out:st=${Math.max(0, total - 1.5).toFixed(2)}:d=1.5,${LOUDNORM}[aud]` : '',
-    map: music ? '[aud]' : `${n}:a`,
-  };
-}
+// Volumen estándar (-14 LUFS), ducking de música bajo la voz y efectos: scripts/social/audio-mix.mjs.
+export { LOUDNORM };
 
 // Calidad alta (pedido del dueño, 03/12/2026: "imágenes pixeladas"): CRF 18 casi sin pérdida visible, con techo de
 // bitrate para que Instagram, TikTok, Facebook y YouTube no lo recompriman de más.
 const encode = (out) => ['-c:v', 'libx264', '-preset', 'slow', '-crf', '18', '-maxrate', '5M', '-bufsize', '10M', '-r', String(FPS), '-pix_fmt', 'yuv420p', '-profile:v', 'high', '-c:a', 'aac', '-b:a', '128k', '-shortest', '-movflags', '+faststart', out];
 
 /** Modo clásico: placas 4:5 con zoom suave sobre su versión desenfocada. */
-export function videoArgs(images, out, seconds = images.map(() => SECONDS), music = null) {
+export function videoArgs(images, out, seconds = images.map(() => SECONDS), music = null, { voice = null, sfx = null } = {}) {
   const inputs = images.flatMap((f) => ['-i', f]);
   const parts = images.map((_, i) => {
     const frames = Math.round(seconds[i] * FPS);
@@ -86,13 +77,15 @@ export function videoArgs(images, out, seconds = images.map(() => SECONDS), musi
   let chain = '';
   let last = 'c0';
   let t = 0;
+  const cuts = [];
   for (let i = 1; i < images.length; i++) {
     t += seconds[i - 1] - FADE;
+    cuts.push(t);
     chain += `;[${last}][c${i}]xfade=transition=fade:duration=${FADE}:offset=${t.toFixed(2)}[x${i}]`;
     last = `x${i}`;
   }
   const total = (t + seconds.at(-1)).toFixed(2);
-  const a = audio(images.length, total, music);
+  const a = mixAudio(images.length, total, { music, voice, sfx: sfxCues(cuts, sfx) });
   return ['-y', ...inputs, ...a.input, '-filter_complex', parts.join(';') + chain + a.filter, '-map', `[${last}]`, '-map', a.map, ...encode(out)];
 }
 
@@ -113,23 +106,25 @@ export function stepSeconds(nSteps, total) {
  * (el texto “aparece”); entre placas, la transición del estilo. Un zoom muy leve por segmento da vida al cuadro.
  * segments: [{ file, seconds, slide }] en orden; slide = índice de la placa a la que pertenece.
  */
-export function animatedArgs(segments, out, { transitions = TRANSITIONS.naranja, music = null } = {}) {
+export function animatedArgs(segments, out, { transitions = TRANSITIONS.naranja, music = null, voice = null, sfx = null } = {}) {
   const inputs = segments.flatMap((s) => ['-loop', '1', '-t', String(s.seconds + FADE), '-i', s.file]);
   const parts = segments.map((s, i) => `[${i}:v]scale=1080:1920,setsar=1,fps=${FPS},format=yuv420p[c${i}]`);
   let chain = '';
   let last = 'c0';
   let t = 0;
   let k = 0;
+  const cuts = [];
   for (let i = 1; i < segments.length; i++) {
     const newSlide = segments[i].slide !== segments[i - 1].slide;
     const d = newSlide ? FADE : STEP_FADE;
     const kind = newSlide ? transitions[k++ % transitions.length] : 'fade';
     t += segments[i - 1].seconds - (newSlide ? FADE : STEP_FADE);
+    if (newSlide) cuts.push(t);
     chain += `;[${last}][c${i}]xfade=transition=${kind}:duration=${d}:offset=${t.toFixed(2)}[x${i}]`;
     last = `x${i}`;
   }
   const total = (t + segments.at(-1).seconds).toFixed(2);
-  const a = audio(segments.length, total, music);
+  const a = mixAudio(segments.length, total, { music, voice, sfx: sfxCues(cuts, sfx) });
   return ['-y', ...inputs, ...a.input, '-filter_complex', parts.join(';') + chain + a.filter, '-map', `[${last}]`, '-map', a.map, ...encode(out)];
 }
 
@@ -157,7 +152,7 @@ export function motionFilter(motion, frames) {
  * segmentos del mismo plan (el "¿dónde es?" y la respuesta) va un fundido corto; entre planes, la transición del estilo.
  * segments: [{ bg, overlay?, seconds, motion, slide }].
  */
-export function formatArgs(segments, out, { transitions = TRANSITIONS.naranja, music = null } = {}) {
+export function formatArgs(segments, out, { transitions = TRANSITIONS.naranja, music = null, voice = null, sfx = null } = {}) {
   const inputs = [];
   const parts = [];
   let n = 0;
@@ -193,16 +188,18 @@ export function formatArgs(segments, out, { transitions = TRANSITIONS.naranja, m
   let last = 'c0';
   let t = 0;
   let k = 0;
+  const cuts = [];
   for (let i = 1; i < segments.length; i++) {
     const same = segments[i].slide === segments[i - 1].slide;
     const d = same ? STEP_FADE : FADE;
     const kind = same ? 'fade' : transitions[k++ % transitions.length];
     t += segments[i - 1].seconds - (same ? STEP_FADE : FADE);
+    if (!same) cuts.push(t);
     chain += `;[${last}][c${i}]xfade=transition=${kind}:duration=${d}:offset=${t.toFixed(2)}[x${i}]`;
     last = `x${i}`;
   }
   const total = (t + segments.at(-1).seconds).toFixed(2);
-  const a = audio(n, total, music);
+  const a = mixAudio(n, total, { music, voice, sfx: sfxCues(cuts, sfx) });
   return ['-y', ...inputs, ...a.input, '-filter_complex', parts.join(';') + chain + a.filter, '-map', `[${last}]`, '-map', a.map, ...encode(out)];
 }
 
@@ -258,6 +255,11 @@ export function makeVideo(date, root = 'public', music = undefined) {
   const slides = post?.slides ?? [];
   const chosen = music === undefined ? (post?.music === 'ninguna' ? null : DEFAULT_TRACK) : music;
   const track = chosen && existsSync(chosen.file) ? chosen.file : null;
+  // Voz en off porteña (opcional, "voz" en la publicación) y efectos (pop + whoosh) si la publicación los pide.
+  const quien = post?.voz ? quienPara(post, date) : null;
+  const vo = post?.voz ? generarVoz(post.voz.texto, quien, `.cache/voz/${date}`) : null;
+  if (vo) writeFileSync(`${root}/redes/v/${date}.vtt`, readFileSync(vo.vtt));
+  const mix = { voice: vo?.mp3 ?? null, sfx: post?.sfx || vo ? SFX : null };
   const animDir = `${base}/animado`;
   const manifest = `${base}/formato/manifest.json`;
   let args;
@@ -266,24 +268,24 @@ export function makeVideo(date, root = 'public', music = undefined) {
     const { segments } = JSON.parse(readFileSync(manifest, 'utf8'));
     // Clips filmados (banco de videos): se bajan una vez a .cache/clips/ (no van al repo).
     for (const s of segments) if (s.clip?.url) s.clipFile = downloadClip(s.clip.url);
-    args = formatArgs(segments, out, { transitions: TRANSITIONS[post?.estilo] ?? TRANSITIONS.naranja, music: track });
+    args = formatArgs(segments, out, { transitions: TRANSITIONS[post?.estilo] ?? TRANSITIONS.naranja, music: track, ...mix });
   } else if (existsSync(animDir)) {
     const files = readdirSync(animDir).filter((f) => /^\d\d-\d\.jpg$/.test(f)).sort().map((f) => `${animDir}/${f}`);
     if (files.length < 2) throw new Error(`Faltan cuadros en ${animDir}`);
-    args = animatedArgs(segmentsFrom(files, slides), out, { transitions: TRANSITIONS[post?.estilo] ?? TRANSITIONS.naranja, music: track });
+    args = animatedArgs(segmentsFrom(files, slides), out, { transitions: TRANSITIONS[post?.estilo] ?? TRANSITIONS.naranja, music: track, ...mix });
   } else {
     // Clásico: cuadros sin logo (p/<nombre>/video/) si existen; si no, las placas comunes.
     const dir = existsSync(`${base}/video`) ? `${base}/video` : base;
     const images = readdirSync(dir).filter((f) => f.endsWith('.jpg')).sort().map((f) => `${dir}/${f}`);
     if (images.length < 2) throw new Error(`Faltan placas en ${dir}`);
-    args = videoArgs(images, out, images.map((_, i) => slideSeconds(slides[i])), track);
+    args = videoArgs(images, out, images.map((_, i) => slideSeconds(slides[i])), track, mix);
   }
   execFileSync('ffmpeg', args, { stdio: ['ignore', 'ignore', 'inherit'] });
   const mb = statSync(out).size / 1e6;
   // Cloudflare Pages no sirve archivos de más de 25 MiB.
   if (mb > 24) throw new Error(`El video pesa ${mb.toFixed(1)} MB (máximo 24)`);
   // Sello de calidad: medido con ffprobe (tamaño, bitrate, duración). publish.mjs no publica un video sin sello.
-  const stamp = { version: VIDEO_QUALITY, ...probe(out), music: track ? chosen.id : null, at: new Date().toISOString() };
+  const stamp = { version: VIDEO_QUALITY, ...probe(out), music: track ? chosen.id : null, voz: vo ? vo.voz : null, sfx: Boolean(mix.sfx), at: new Date().toISOString() };
   const problems = videoProblems(stamp);
   writeFileSync(out.replace(/\.mp4$/, '.calidad.json'), `${JSON.stringify({ ...stamp, ok: !problems.length, problems }, null, 2)}\n`);
   if (problems.length) throw new Error(`El video no pasa el control de calidad: ${problems.join('; ')}`);
