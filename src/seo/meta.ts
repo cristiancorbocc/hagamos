@@ -11,7 +11,8 @@ import { CATEGORY_INFO, categoryPath, presentCategories } from '../events/catego
 import { todayInBuenosAires, type AgendaEvent, type Category } from '../events/importer';
 import { AGE_BANDS, agesLabel } from '../domain/labels';
 import { AGE_INFO, FAMILY_FAQ, FAMILY_PATH, agePath, familyPlans } from '../family/family';
-import { LANDINGS } from '../events/landings';
+import { FECHAS, MINIMO_ACTIVIDADES, fechaLanding, fechasCercanas } from '../events/fechas';
+import { LANDINGS, type Landing } from '../events/landings';
 import { landingSummary } from '../events/landingSummary';
 import { eventSummary } from '../events/eventSummary';
 import { eventPhoto } from '../photos/eventPhoto';
@@ -535,7 +536,11 @@ function blogPages(): PageMeta[] {
 /** Páginas temáticas de la agenda con las actividades que hoy cumplen cada filtro. */
 function landingPages(events: readonly AgendaEvent[], today: string): PageMeta[] {
   if (events.length === 0) return [];
-  return LANDINGS.map<PageMeta>((l) => {
+  // Fechas especiales (feriados, Navidad…): se listan desde 30 días antes y con agenda suficiente; si no, la página
+  // existe (la ruta es fija) pero no se indexa, para no publicar una página flaca.
+  const cercanas = new Set(fechasCercanas(today).map((x) => x.fecha.slug));
+  const fechas = FECHAS.map((f) => fechaLanding(f, today)).filter((l): l is Landing => l !== null);
+  return [...LANDINGS, ...fechas].map<PageMeta>((l) => {
     const list = filterEvents(events, l.when, today, l.free === true).filter((e) => !l.zone || zoneOf(e) === l.zone);
     const summary = landingSummary(l, events, today);
     return {
@@ -549,7 +554,7 @@ function landingPages(events: readonly AgendaEvent[], today: string): PageMeta[]
         ...(summary ? [faqLd(summary.faq.map((f) => ({ question: f.q, answer: f.a })))] : []),
         crumbsLd([['Agenda', '/agenda'], [l.title, l.path]]),
       ],
-      listed: true,
+      ...(l.fecha && (!cercanas.has(l.fecha.slug) || list.length < MINIMO_ACTIVIDADES) ? { listed: false, noindex: true } : { listed: true }),
     };
   });
 }

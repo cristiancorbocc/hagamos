@@ -11,6 +11,7 @@ import { AGENDA_EVENTS, agendaPath, displayTitle, filterEvents, formatDates, hig
 import { PLACES_COUNT } from '../places/count';
 import { addDays, todayInBuenosAires } from '../events/importer';
 import { MONTHS, monthPath } from '../events/month';
+import { fechaChip, fechasCercanas } from '../events/fechas';
 import type { Audience } from '../domain/types';
 import { Link, useRouter } from '../router';
 import { useAppState } from '../state/AppState';
@@ -35,6 +36,8 @@ export function HomePage() {
   const today = todayInBuenosAires(new Date());
   const cityPicks = highlights(AGENDA_EVENTS, today);
   // Contador (dueño, 03/12/2026: "mostrar números siempre es indicio de confianza"): todo real, contado de lo publicado.
+  // La próxima fecha especial (feriado, Navidad…) si toca en las próximas dos semanas.
+  const fecha = fechasCercanas(today, 14)[0];
   const nToday = filterEvents(AGENDA_EVENTS, 'today', today).length;
   const nWeek = filterEvents(AGENDA_EVENTS, 'week', today).length;
   const nAll = filterEvents(AGENDA_EVENTS, 'all', today).length + PLACES_COUNT;
@@ -158,6 +161,11 @@ export function HomePage() {
             <Link to="/agenda/este-finde" className="btn btn--chip">
               Este finde
             </Link>
+            {fecha && (
+              <Link to={`/agenda/${fecha.fecha.slug}`} className="btn btn--chip">
+                {fechaChip(fecha.fecha)}
+              </Link>
+            )}
             <Link to="/agenda/gratis" className="btn btn--chip">
               Gratis
             </Link>

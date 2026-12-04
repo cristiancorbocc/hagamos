@@ -12,6 +12,7 @@ import {
   type MouseEvent,
   type ReactNode,
 } from 'react';
+import { FECHA_PATHS } from './events/fechas';
 import { LANDINGS } from './events/landings';
 import { monthFromSlug } from './events/month';
 
@@ -85,7 +86,7 @@ export function Link({ to, onClick, children, ...rest }: LinkProps) {
   );
 }
 
-const LANDING_PATHS = new Set(LANDINGS.map((l) => l.path));
+const LANDING_PATHS = new Set([...LANDINGS.map((l) => l.path), ...FECHA_PATHS]);
 
 export type Route =
   | { name: 'home' }

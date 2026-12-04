@@ -1,6 +1,9 @@
 // Páginas temáticas de la agenda: responden búsquedas reales (“qué hacer hoy en Buenos Aires”,
 // “qué hacer gratis”, “qué hacer en Palermo”). Son la misma agenda abierta con un filtro puesto.
-import type { AgendaFilter } from './agenda';
+import type { When } from './agenda';
+import type { FechaEspecial } from './fechas';
+import { FECHAS, fechaLanding } from './fechas';
+import { todayInBuenosAires } from './importer';
 import { ZONES, type Zone } from './zones';
 
 export interface Landing {
@@ -14,7 +17,10 @@ export interface Landing {
   seoTitle: string;
   /** Qué responde la página, en una frase. */
   description: string;
-  when: AgendaFilter;
+  /** Atajo (hoy, finde, todo) o un día puntual (AAAA-MM-DD, en las páginas de fechas especiales). */
+  when: When;
+  /** Página de una fecha especial (feriado, Navidad…): ver fechas.ts. */
+  fecha?: FechaEspecial;
   free?: boolean;
   zone?: Zone;
 }
@@ -76,7 +82,13 @@ export const LANDINGS: Landing[] = [
   })),
 ];
 
-export const landingFromPath = (path: string): Landing | null => LANDINGS.find((l) => l.path === path) ?? null;
+/** Página temática por ruta; las de fechas especiales se arman con su próxima fecha (desde hoy). */
+export function landingFromPath(path: string, today: string = todayInBuenosAires()): Landing | null {
+  const fixed = LANDINGS.find((l) => l.path === path);
+  if (fixed) return fixed;
+  const fecha = FECHAS.find((f) => `/agenda/${f.slug}` === path);
+  return fecha ? fechaLanding(fecha, today) : null;
+}
 
 /** Texto comparable para buscar: sin tildes, mayúsculas ni signos. */
 export const searchKey = (s: string) =>
