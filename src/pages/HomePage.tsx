@@ -109,7 +109,7 @@ export function HomePage() {
           <li>
             <Link to="/arma-tu-salida" className="hero-action">
               <span className="hero-action__title">Armá tu salida completa</span>
-              <span className="hero-action__hint">Cuándo, con quién y dónde: la salida entera en una zona</span>
+              <span className="hero-action__hint">La salida entera en una zona, según cuándo y con quién</span>
             </Link>
           </li>
           <li>
@@ -121,7 +121,7 @@ export function HomePage() {
           <li>
             <Link to="/que-plan-va-con-vos" className="hero-action">
               <span className="hero-action__title">¿Qué plan va con vos?</span>
-              <span className="hero-action__hint">Hacé el test: cuatro preguntas y un plan a tu medida</span>
+              <span className="hero-action__hint">Cuatro preguntas y un plan a tu medida</span>
             </Link>
           </li>
         </ul>
