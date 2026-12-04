@@ -1,12 +1,31 @@
 {
- "generatedAt": "2026-12-03T11:15:17.736Z",
+ "generatedAt": "2026-12-04T09:59:17.378Z",
  "base": "https://www.chehagamos.com",
- "pages": 370,
- "seconds": 57,
- "pageProblems": [],
+ "pages": 634,
+ "seconds": 110,
+ "pageProblems": [
+  {
+   "url": "https://www.chehagamos.com/lugares/prez-jazz-club",
+   "problems": [
+    "<title> de 74 caracteres (más de 70)"
+   ]
+  }
+ ],
  "brokenLinks": [],
  "brokenImages": [],
- "deadSources": [],
- "unreachableSources": [],
+ "deadSources": [
+  {
+   "url": "https://www.xulsolar.org.ar/prensa/Actividades-0526.pdf",
+   "what": "lugar museo-xul-solar",
+   "status": 404
+  }
+ ],
+ "unreachableSources": [
+  {
+   "url": "https://www.virasorobar.com.ar/eventos.php",
+   "what": "lugar virasoro-bar",
+   "status": "error: UND_ERR_CONNECT_TIMEOUT"
+  }
+ ],
  "slow": []
 }
