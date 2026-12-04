@@ -1,17 +1,18 @@
 # Tablero de redes
 
-Lo arma el robot en cada turno (scripts/social/tablero.mjs); datos del 2026-12-04 15:04 UTC. Tasa = (likes + comentarios + guardados + compartidos) / alcance en Instagram, y (likes + comentarios + compartidos) / vistas en TikTok. TikTok aparece cuando el dueño ya publicó desde la bandeja.
+Lo arma el robot en cada turno (scripts/social/tablero.mjs); datos del 2026-12-04 15:37 UTC. Tasa = (likes + comentarios + guardados + compartidos) / alcance en Instagram, y (likes + comentarios + compartidos) / vistas en TikTok. TikTok aparece cuando el dueño ya publicó desde la bandeja.
 
 | Publicación | Gancho | Cambio probado | IG alcance | IG guard. / comp. / coment. | IG tasa | TT vistas | TT likes / comp. / coment. | TT tasa |
 |---|---|---|---|---|---|---|---|---|
+| 2026-12-04 12:30 | ¿Cuántos sacás de 3? | Formato adivina con tres íconos de Buenos Aires y cierre que lleva al mapa | – | – | – | – | – | – |
 | 2026-12-04 08:00 | Finde sin gastar: ¿cuál elegís? | Formato versus con dos planes gratis y turno de las 08:00 | 17 | 1 / 0 / 0 | 5.9 % | – | – | – |
-| 2026-12-03 21:30 | ¿Cuántos sacás de 3? | formato adivina | 70 | 0 / 0 / 0 | 1.4 % | – | – | – |
+| 2026-12-03 21:30 | ¿Cuántos sacás de 3? | formato adivina | 86 | 0 / 0 / 0 | 1.2 % | – | – | – |
 | 2026-12-03 19:30 | Plan para hoy: ver caer el sol sobre el agua | Primer video con imágenes filmadas del banco de videos (Pixabay), publicado a la hora del atardecer | 196 | 0 / 0 / 0 | 1.5 % | – | – | – |
 | 2026-12-03 19:30 | ¿Qué hacemos este finde? 5 planes en Buenos Aires | Horario 21 h (pedido del dueño) y pregunta "¿Cuál elegís?" al cierre | 134 | 2 / 0 / 0 | 3.7 % | – | – | – |
-| 2026-12-03 17:30 | Si te gusta esto, andá a esto otro. Qué hacer en Buenos Aires | Serie nueva "Si te gusta X, andá a Y" en el turno de las 19:30, con tema de experiencias y no de agenda | 1 | 0 / 0 / 0 | 0.0 % | 573 | 9 / 2 / 0 | 1.9 % |
-| 2026-12-03 14:15 | Un domingo en San Telmo | fotos originales en alta | 118 | 0 / 0 / 0 | 2.5 % | – | – | – |
+| 2026-12-03 17:30 | Si te gusta esto, andá a esto otro. Qué hacer en Buenos Aires | Serie nueva "Si te gusta X, andá a Y" en el turno de las 19:30, con tema de experiencias y no de agenda | 1 | 0 / 0 / 0 | 0.0 % | 574 | 9 / 2 / 0 | 1.9 % |
+| 2026-12-03 14:15 | Un domingo en San Telmo | fotos originales en alta | 127 | 0 / 0 / 0 | 2.4 % | – | – | – |
 | 2026-12-03 12:30 | Un domingo en San Telmo | formato paseo | – | – | – | – | – | – |
 | 2026-12-02 22:00 | Miércoles, 22 h en Buenos Aires. ¿Qué plan te pinta? | Serie "¿Qué plan te pinta?" + video animado estilo noche con música (bossa) a las 22 h | 4 | 0 / 0 / 0 | 25.0 % | 368 | 3 / 0 / 0 | 0.8 % |
 | 2026-12-02 19:15 | ¿Dónde hay pileta en Buenos Aires para pasar el día? (borrada) | – | – | – | – | – | – | – |
-| 2026-12-02 19:15 | Decime cuánto calor hace y te digo qué hacer en Buenos Aires | – | 5 | 0 / 0 / 0 | 20.0 % | 571 | 8 / 0 / 0 | 1.4 % |
-| 2026-12-02 12:30 | 5 planes en Buenos Aires que no son un museo | – | 3 | 0 / 0 / 0 | 0.0 % | 499 | 23 / 4 / 0 | 5.4 % |
+| 2026-12-02 19:15 | Decime cuánto calor hace y te digo qué hacer en Buenos Aires | – | 5 | 0 / 0 / 0 | 20.0 % | 573 | 8 / 0 / 0 | 1.4 % |
+| 2026-12-02 12:30 | 5 planes en Buenos Aires que no son un museo | – | 3 | 0 / 0 / 0 | 0.0 % | 500 | 23 / 4 / 0 | 5.4 % |

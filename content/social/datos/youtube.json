@@ -1,5 +1,5 @@
 {
-  "fetchedAt": "2026-12-04T15:04:32.423Z",
+  "fetchedAt": "2026-12-04T15:39:41.889Z",
   "warning": "sin comentarios: GET https://www.googleapis.com/youtube/v3/commentThreads?part=snippet,replies&maxResults=50&textFormat=plainText&videoId=aLEh1yHYPA8 → Request had insufficient ",
   "account": {
     "viewCount": "734",
@@ -13,7 +13,7 @@
       "title": "¿Qué hacemos este finde? 5 planes en Buenos Aires #Shorts",
       "publishedAt": "2026-12-04T11:38:53Z",
       "privacy": "public",
-      "viewCount": "93",
+      "viewCount": "29",
       "likeCount": "0",
       "dislikeCount": "0",
       "favoriteCount": "0",
@@ -24,7 +24,7 @@
       "title": "Planes gratis en Buenos Aires este finde: Jardín Botánico o Feria de Plaza Francia #Shorts",
       "publishedAt": "2026-12-04T11:38:51Z",
       "privacy": "public",
-      "viewCount": "4",
+      "viewCount": "117",
       "likeCount": "0",
       "dislikeCount": "0",
       "favoriteCount": "0",
@@ -35,7 +35,7 @@
       "title": "Un domingo en San Telmo: feria, mercado y Parque Lezama #Shorts #Shorts",
       "publishedAt": "2026-12-03T17:25:47Z",
       "privacy": "public",
-      "viewCount": "3",
+      "viewCount": "4",
       "likeCount": "0",
       "dislikeCount": "0",
       "favoriteCount": "0",
