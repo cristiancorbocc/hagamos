@@ -20,8 +20,8 @@ con un rol, que deciden y escriben). Los robots traen datos y publican; los agen
 | **SEO y GEO** | Agente **analista-seo-geo** (lun y jue) | Analytics, Search Console, búsquedas reales en Google y en las IA | Prioriza qué crear o mejorar | `content/seo/prioridades.md` |
 | **Producto y contenido** | Rutina **mejora diaria** (09:00) | Prioridades del analista, lote de revisión, agenda, fotos | Suma lugares, revisa 10 ítems, una mejora de UX, guías del blog | Commit a `main` = sitio publicado |
 | **Calidad y seguridad** | Robot *Guardián* (06:00) + agente **guardian-sitio** (06:30) | Las 634 páginas en producción | Busca links rotos, fuentes caídas, títulos largos y cabeceras; arregla con test | `content/guardian/`, arreglos |
-| **Redes** | Agente **social-media-manager** (06:00) y su equipo: **redes-datos**, **redes-produccion**, **redes-diseno**, **redes-edicion**, **redes-empaquetado** | Brief del sitio, métricas por red, aprendizajes | Reunión diaria por el pizarrón: deciden, producen y revisan 4 piezas | Cola en `content/social/cola/` |
-| **Publicación de redes** | Robot *Redes* (08:00, 12:30, 17:30, 21:30) | La cola | Arma el video, controla la calidad y publica en IG, FB, YouTube y la bandeja de TikTok | Publicaciones |
+| **Redes** | Agente **social-media-manager** (06:00) y su equipo: **redes-datos**, **redes-produccion**, **redes-diseno**, **redes-edicion**, **redes-empaquetado** | Brief del sitio, métricas por red, aprendizajes | Reunión diaria por el pizarrón: deciden, producen y revisan 8 piezas (`/social-8x4`) | Cola en `content/social/cola/` |
+| **Publicación de redes** | Robot *Redes* (8 turnos: 08:00 a 22:00) | La cola | Arma el video, controla la calidad y publica en IG, FB, YouTube y la bandeja de TikTok | Publicaciones |
 | **Distribución** | Robot *Avisar a buscadores* | Cada publicación del sitio | Avisa a Bing y Yandex (IndexNow) | Indexación más rápida |
 | **Crecimiento** (nuevo) | Motor **daily-product-growth-engine** (dentro de la mejora diaria) | La foto del día | Propone 3 mejoras con ticket listo | `context/product-roadmap-log.md` |
 

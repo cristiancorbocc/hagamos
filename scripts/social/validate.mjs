@@ -4,9 +4,8 @@
 import { formatoErrors } from './formatPlan.mjs';
 
 const APP = /\bapps?\b/i; // somos un sitio web, nunca “app”
-// Cuatro turnos por día desde el 03/12/2026 (el dueño pidió duplicar): coinciden con los turnos del robot (redes.yml).
-// Turnos (hora de Buenos Aires). Desde el 04/12/2026 el dueño los pasó a 08:00, 12:30, 17:30 y 21:30
-// (-3, sin número, -2 y -4, en ese orden); hasta el 03/12 eran 10:00, 12:30, 19:30 y 22:00.
+// Turnos (hora de Buenos Aires); coinciden con las corridas del robot (redes.yml). Hasta el 03/12/2026 eran 10:00, 12:30,
+// 19:30 y 22:00; el 04/12 a la mañana, 08:00, 12:30, 17:30 y 21:30.
 // Desde el 04/12/2026 (a partir de la corrida de las 12:30), 8 por día × 4 redes (dueño, /social-8x4).
 export const SLOTS = ['08:00', '10:30', '12:30', '15:30', '17:30', '18:30', '20:30', '22:00'];
 export const OLD_SLOTS = ['10:00', '12:30', '19:30', '22:00'];
