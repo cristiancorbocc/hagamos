@@ -105,3 +105,18 @@ describe('historial de música', () => {
     );
   });
 });
+
+describe('créditos en el texto, no en pantalla (dueño, 04/12/2026)', () => {
+  it('suma "Fotos: Wikimedia Commons" al texto si alguna foto es de Commons, y nada en pantalla', async () => {
+    // @ts-expect-error módulo JS de scripts sin tipos
+    const { photoCredit, postCredits } = await import('../../scripts/social/musica.mjs');
+    // @ts-expect-error módulo JS de scripts sin tipos
+    const { CREDITOS_EN_PANTALLA } = await import('../../scripts/social/render.mjs');
+    const commons = { music: 'bossa-antigua', slides: [{ kind: 'item', credit: 'Foto: X / Wikimedia Commons (CC BY-SA 4.0)' }] };
+    expect(photoCredit(commons)).toBe('Fotos: Wikimedia Commons');
+    expect(postCredits(commons)).toMatch(/Bossa Antigua[\s\S]*\nFotos: Wikimedia Commons$/);
+    expect(postCredits(commons, false)).toBe('Fotos: Wikimedia Commons');
+    expect(photoCredit({ slides: [{ kind: 'item', photo: '/fotos/libres/px-1-x.jpg' }] })).toBeNull();
+    expect(CREDITOS_EN_PANTALLA).toBe(false);
+  });
+});

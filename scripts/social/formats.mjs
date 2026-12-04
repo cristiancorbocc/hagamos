@@ -11,7 +11,7 @@ import { mkdirSync, readdirSync, rmSync, writeFileSync } from 'node:fs';
 import sharp from 'sharp';
 import { MAX_UPSCALE, MOTION_ZOOM, photoCover } from './fotos-hd.mjs';
 import { planSegments } from './formatPlan.mjs';
-import { BRAND, INK, PAPER, SUN, renderSlides, rect, stepsOf, text } from './render.mjs';
+import { BRAND, CREDITOS_EN_PANTALLA, INK, PAPER, SUN, renderSlides, rect, stepsOf, text } from './render.mjs';
 
 export const VW = 1080;
 export const VH = 1920;
@@ -36,7 +36,7 @@ async function pill(str, { bg = BRAND, color = PAPER, size = 44 } = {}) {
 }
 
 async function creditLayer(credit, top) {
-  if (!credit) return [];
+  if (!credit || !CREDITOS_EN_PANTALLA) return [];
   const c = await text(credit, { size: 22, weight: 500, color: PAPER, width: VW - 2 * PAD, maxH: 60 });
   return [{ input: c.input, left: PAD, top }];
 }
@@ -63,7 +63,7 @@ export async function overlayPng(ov) {
     }
     layers.push({ input: t.input, left: PAD, top: y });
     if (l) layers.push({ input: l.input, left: PAD, top: y + t.height + 28 });
-    if (ov.credit) layers.push({ input: topShade, left: 0, top: 0 }, ...(await creditLayer(ov.credit, SAFE_TOP)));
+    if (ov.credit && CREDITOS_EN_PANTALLA) layers.push({ input: topShade, left: 0, top: 0 }, ...(await creditLayer(ov.credit, SAFE_TOP)));
   } else if (ov.type === 'quiz') {
     layers.push({ input: topShade, left: 0, top: 0 });
     const q = await text('¿Adiviná dónde es?', { size: 96, color: PAPER, width: TEXT_W, maxH: 300 });
@@ -82,7 +82,7 @@ export async function overlayPng(ov) {
     layers.push({ input: num.input, left: PAD - 6, top: y - num.height - 30 });
     layers.push({ input: t.input, left: PAD, top: y });
     if (l) layers.push({ input: l.input, left: PAD, top: y + t.height + 28 });
-    if (ov.credit) layers.push({ input: topShade, left: 0, top: 0 }, ...(await creditLayer(ov.credit, SAFE_TOP)));
+    if (ov.credit && CREDITOS_EN_PANTALLA) layers.push({ input: topShade, left: 0, top: 0 }, ...(await creditLayer(ov.credit, SAFE_TOP)));
   } else if (ov.type === 'pov') {
     // La frase en caja blanca, como el texto nativo de TikTok: se reconoce al instante.
     const q = await text(ov.pov, { size: 58, weight: 800, color: INK, width: TEXT_W - 56, maxH: 330, align: 'center' });

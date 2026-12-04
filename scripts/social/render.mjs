@@ -119,7 +119,11 @@ async function cover(slide, step = Infinity) {
   return rect(W, L.h, T.cover).composite(layers);
 }
 
+// Sin créditos en pantalla (dueño, 04/12/2026): van en el texto de la publicación (musica.mjs, postCredits).
+export const CREDITOS_EN_PANTALLA = false;
+
 async function creditBand(credit, bottom) {
+  if (!CREDITOS_EN_PANTALLA) return [];
   const c = await text(credit, { size: 22, weight: 500, color: PAPER, width: W - 48, maxH: 60 });
   const band = await rect(W, c.height + 20, 'rgba(18,18,18,0.55)').png().toBuffer();
   return [

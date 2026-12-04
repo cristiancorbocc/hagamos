@@ -5,7 +5,7 @@
 // Estilo y script van en archivos aparte (textos.css, textos.js): la política de seguridad del sitio bloquea lo inline.
 import { existsSync, readFileSync, readdirSync, writeFileSync } from 'node:fs';
 import { QUEUE_FILE } from './validate.mjs';
-import { musicCredit, withPlayedMusic } from './musica.mjs';
+import { postCredits, withPlayedMusic } from './musica.mjs';
 
 const esc = (s) => String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
 const DAYS = ['domingo', 'lunes', 'martes', 'miércoles', 'jueves', 'viernes', 'sábado'];
@@ -37,7 +37,7 @@ export function youtubeText(post) {
   const title = `${base.replace(/\s*#shorts/gi, '').slice(0, 88).trim()} #Shorts`;
   // En YouTube el link va en la misma descripción: "(link en la bio)" no aplica.
   const body = (post.youtube?.description ?? post.instagram?.caption ?? post.tiktok?.caption ?? '').replace(/\s*\(link en la bio\)/gi, '');
-  const description = [body, post.link ? `Todo el plan: ${youtubeLink(post.link)}` : '', musicCredit(post) ?? '']
+  const description = [body, post.link ? `Todo el plan: ${youtubeLink(post.link)}` : '', postCredits(post) ?? '']
     .filter(Boolean)
     .join('\n\n');
   return { title, description };

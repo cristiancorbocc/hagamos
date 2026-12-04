@@ -15,7 +15,7 @@
 //   SOCIAL_PAUSED=true o el archivo content/social/PAUSA → no publica ni responde (freno de mano).
 import { existsSync, mkdirSync, readdirSync, readFileSync, writeFileSync } from 'node:fs';
 import { queueStems, validatePost, validateReply } from './validate.mjs';
-import { musicCredit, withPlayedMusic } from './musica.mjs';
+import { postCredits, withPlayedMusic } from './musica.mjs';
 import { youtubeText } from './captions.mjs';
 import { qualityProblems } from './calidad.mjs';
 
@@ -78,7 +78,7 @@ const ig = (path, opts = {}) => api(`${IG}${path}`, { token: env.IG_TOKEN, ...op
 
 async function igPublish(post, images, videoUrl) {
   // Los reels llevan música de licencia libre: la licencia pide el crédito en el texto.
-  const music = post.instagram.format === 'reel' ? musicCredit(post) : null;
+  const music = postCredits(post, post.instagram.format === 'reel');
   const caption = music ? `${post.instagram.caption}\n\n${music}` : post.instagram.caption;
   let container;
   if (post.instagram.format === 'reel') {
@@ -290,7 +290,7 @@ export const facebookLink = (link) => {
 /** Texto del post de Facebook: el de Instagram sin "link en la bio" (acá el link se clica) más el link medido. */
 export function fbText(post) {
   const base = (post.facebook?.text ?? post.instagram?.caption ?? post.tiktok?.caption ?? '').replace(/\s*\(link en la bio\)/gi, '').trim();
-  const music = post.instagram?.format === 'reel' ? musicCredit(post) : null;
+  const music = postCredits(post, post.instagram?.format === 'reel');
   return [base, post.link ? `Todo el plan: ${facebookLink(post.link)}` : '', music ?? ''].filter(Boolean).join('\n\n');
 }
 

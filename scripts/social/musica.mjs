@@ -116,6 +116,18 @@ export async function chooseMusic(post, stem, { history = musicHistory(), downlo
   return { id: local.id, file: LOCAL[local.id], credit: creditOf(local) };
 }
 
+/**
+ * Crédito de las fotos (dueño, 04/12/2026): nada en pantalla; en el texto de la publicación, una línea simple.
+ * El crédito completo de cada foto (autor y licencia) sigue guardado en la cola (slides[].credit).
+ */
+export const FOTOS_COMMONS = 'Fotos: Wikimedia Commons';
+export const photoCredit = (post) => ((post?.slides ?? []).some((s) => /commons/i.test(s.credit ?? '')) ? FOTOS_COMMONS : null);
+
+/** Créditos para el texto de la publicación: música (si es video) y fotos. */
+export function postCredits(post, video = true) {
+  return [video ? musicCredit(post) : null, photoCredit(post)].filter(Boolean).join('\n') || null;
+}
+
 /** Crédito de la música de una publicación ("music": id del catálogo; sin dato, el tema por defecto). */
 export function musicCredit(post) {
   if (post?.music === 'ninguna') return null;
