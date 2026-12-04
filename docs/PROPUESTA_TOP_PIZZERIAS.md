@@ -96,8 +96,49 @@ Reglas para que no lo manipulen:
   - Le pongo un **tope de gasto diario** en la consola: cuando se llega al tope, la página muestra la lista sin notas.
 - **Para tenerlo mañana**: si hoy creás el proyecto y cargás la clave, mañana está publicado. Sin la clave, puedo dejar listo todo menos los números.
 
-## 6. Mi recomendación
+## 6. ¿De dónde sacamos opiniones gratis con 25 visitas por día? (04/12/2026)
 
-1. **Ya**: ranking en vivo con la API oficial (cumple las reglas, sale rápido y es transparente).
-2. **En 2 a 4 semanas**: "Votá tu pizzería" con datos propios. Necesita tu OK para sumar un backend chico. Es lo que nos vuelve únicos: un ranking del consumidor que es nuestro y que podemos mostrar en todos lados.
-3. **No** scraping ni fotos de Maps, aunque estén a la vista: el riesgo para la marca no vale la pena.
+Pregunta del dueño: "de dónde podemos sacar los comentarios y referencias de las personas de forma gratuita para armar el ranking… Imaginate que tengo 25/día". Con ese volumen, votar en el sitio no alcanza: 25 visitas por día dan pocos votos por semana, y un ranking con 30 votos no es objetivo.
+
+| Fuente | ¿Gratis con nuestro volumen? | ¿Se puede usar para un ranking? | Veredicto |
+|---|---|---|---|
+| **Google Places API, en vivo** | **Sí.** La nota (`rating`) y la cantidad de reseñas (`userRatingCount`) están en la tarifa Pro de Text Search, que tiene **5.000 llamadas gratis por mes**. 25 visitas por día son unas 750 por mes; aunque cada una use 3 llamadas, son 2.250: menos de la mitad del cupo. | Sí, mostrando los datos en vivo, con la atribución de Google y sin guardarlos. | **La base del ranking.** Son las opiniones de miles de personas por pizzería, gratis para nosotros. |
+| **Comentarios en nuestras redes** ("Comentá tu pizzería favorita") | Sí: leemos los comentarios de nuestras propias publicaciones con las API que ya usamos (Instagram, Facebook y YouTube). | Sí, y los números son nuestros: se pueden mostrar en el sitio y en los videos sin límite. Se cuenta un voto por cuenta y solo para pizzerías de la lista de candidatas. | **El complemento propio.** Las redes llegan a mucha más gente que el sitio y la encuesta genera contenido. |
+| TripAdvisor (Content API) | Tiene 5.000 llamadas gratis por mes, pero pide tarjeta y que aprueben el uso. | Solo da hasta 5 reseñas por lugar y exige su logo y sus "burbujas". Es la mirada del turista. | Fase 2, solo si queremos sumar "lo que dicen los turistas". |
+| Foursquare | Las notas y reseñas parecen estar en sus campos "Premium", que se pagan. | Poca gente lo usa en Argentina. | Descartada. |
+| Reddit (r/BuenosAires, r/argentina) | No: desde 2025 hay que pedir aprobación y el uso comercial exige contrato. | Son pocos hilos y conversaciones, no puntajes. | Descartada como fuente. Sirve para leer a mano qué recomienda la gente. |
+| OpenStreetMap y Wikidata | Sí | No tienen notas ni reseñas. | Solo sirven para los datos fijos (nombre, dirección, coordenadas). |
+| Copiar Google Maps, Guía Óleo o TripAdvisor | — | **No**: lo prohíben sus condiciones. | Descartada. |
+
+Fuentes:
+
+- Google: [Text Search (New), campos por tarifa](https://developers.google.com/maps/documentation/places/web-service/text-search) y [uso y facturación](https://developers.google.com/maps/documentation/places/web-service/usage-and-billing).
+- TripAdvisor: [preguntas frecuentes](https://tripadvisor-content-api.readme.io/reference/faq) y [requisitos de visualización](https://tripadvisor-content-api.readme.io/reference/display-requirements).
+- Foursquare: [precios](https://foursquare.com/pricing/).
+- Reddit: [nota de TechCrunch sobre su política de datos](https://techcrunch.com/2024/05/09/reddit-locks-down-its-public-data-in-new-content-policy-says-use-now-requires-a-contract).
+- Antes de activar cualquiera de estas fuentes, confirmo las tarifas y condiciones en la página oficial.
+
+### El "gratis" de Google tiene una condición
+
+Google pide un proyecto de Google Cloud con facturación activada (una tarjeta), aunque no gastemos nada. Para que no haya sorpresas:
+
+- **Tope de llamadas por día** en la consola, por ejemplo 150. Si se supera, la página muestra la lista sin notas; no se cobra nada.
+- **Alerta de presupuesto** de USD 1: si algún día se cobrara algo, te llega un correo.
+- La clave queda **restringida** a chehagamos.com y a la API de Places.
+- Fuera de las visitas, la API se usa solo en la búsqueda semanal de pizzerías nuevas (unas 20 llamadas por mes).
+
+Con 25 visitas por día el costo es **USD 0**. El cupo gratis alcanza hasta unas 1.600 visitas por mes al ranking (a 3 llamadas cada una); recién ahí habría que decidir si subimos el tope.
+
+### "La voz de los seguidores": el ranking con votos propios
+
+- Una vez por mes, una publicación en Instagram, Facebook y YouTube: "¿Cuál es la mejor pizzería de Buenos Aires? Comentá una sola".
+- Un script lee los comentarios de esas publicaciones, reconoce los nombres de la lista de candidatas (con sus variantes: "Güerrín", "Guerrin") y cuenta un voto por cuenta.
+- En la página del ranking se ve aparte: "Top 20 según Google" y "Lo que votaron nuestros seguidores en diciembre (N votos)". No se mezclan en un solo número hasta que haya suficientes votos (propongo más de 300) para que pesen.
+- TikTok no entra en el conteo: su API para leer comentarios es para investigadores. Ahí la encuesta sirve igual como contenido.
+
+## 7. Mi recomendación
+
+1. **Ya**: ranking en vivo con la API oficial de Google. Con tu volumen es gratis, cumple las reglas y es transparente. Solo necesito que crees el proyecto de Google Cloud con el tope y la alerta (te dejo el paso a paso) y cargues la clave en los Secrets de GitHub.
+2. **Mientras tanto, sin costo**: la encuesta mensual en redes, "La voz de los seguidores". Lo armo yo: el conteo, la página y el video con el resultado. Es nuestra y la podemos mostrar en todos lados.
+3. **Votar en el sitio** queda para cuando haya más visitas: con 25 por día no suma.
+4. **No** scraping ni fotos de Maps, aunque estén a la vista: el riesgo para la marca no vale la pena.
