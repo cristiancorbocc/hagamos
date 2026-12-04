@@ -1,19 +1,30 @@
 {
-  "fetchedAt": "2026-12-04T15:39:41.889Z",
+  "fetchedAt": "2026-12-04T16:25:38.639Z",
   "warning": "sin comentarios: GET https://www.googleapis.com/youtube/v3/commentThreads?part=snippet,replies&maxResults=50&textFormat=plainText&videoId=aLEh1yHYPA8 → Request had insufficient ",
   "account": {
     "viewCount": "734",
     "subscriberCount": "3",
     "hiddenSubscriberCount": false,
-    "videoCount": "7"
+    "videoCount": "8"
   },
   "videos": [
+    {
+      "id": "HzLMn7biN-s",
+      "title": "Lugares icónicos de Buenos Aires en Recoleta: ¿cuántos reconocés? #Shorts",
+      "publishedAt": "2026-12-04T15:40:04Z",
+      "privacy": "public",
+      "viewCount": "0",
+      "likeCount": "0",
+      "dislikeCount": "0",
+      "favoriteCount": "0",
+      "commentCount": "0"
+    },
     {
       "id": "iC-wiMcklz8",
       "title": "¿Qué hacemos este finde? 5 planes en Buenos Aires #Shorts",
       "publishedAt": "2026-12-04T11:38:53Z",
       "privacy": "public",
-      "viewCount": "29",
+      "viewCount": "98",
       "likeCount": "0",
       "dislikeCount": "0",
       "favoriteCount": "0",

@@ -1,12 +1,28 @@
 {
-  "fetchedAt": "2026-12-04T15:37:58.088Z",
+  "fetchedAt": "2026-12-04T16:25:36.822Z",
   "account": {
     "id": "17841440453287173",
     "followers_count": 3,
     "follows_count": 2,
-    "media_count": 9
+    "media_count": 10
   },
   "media": [
+    {
+      "id": "17882410809634471",
+      "caption": "¿Cuántos lugares de Buenos Aires reconocés de muy cerca? Son tres: una flor gigante de metal, una librería dentro de un teatro y un ícono brutalista de Clorindo",
+      "comments_count": 0,
+      "like_count": 0,
+      "media_type": "VIDEO",
+      "permalink": "https://www.instagram.com/reel/DgiCz_bNXRg/",
+      "timestamp": "2026-12-04T15:38:38+0000",
+      "insights": {
+        "reach": 0,
+        "views": 1,
+        "saved": 0,
+        "shares": 0,
+        "total_interactions": 0
+      }
+    },
     {
       "id": "18658350592004117",
       "caption": "Finde sin gastar: ¿Jardín Botánico (A) o Feria de Plaza Francia (B)? El Botánico tiene invernaderos y sombra en Palermo; la feria, artesanos y gente tirada en e",
@@ -16,8 +32,8 @@
       "permalink": "https://www.instagram.com/reel/DghnNdRhVJm/",
       "timestamp": "2026-12-04T11:37:26+0000",
       "insights": {
-        "reach": 17,
-        "views": 23,
+        "reach": 18,
+        "views": 24,
         "saved": 1,
         "shares": 0,
         "total_interactions": 1
@@ -32,8 +48,8 @@
       "permalink": "https://www.instagram.com/reel/Dggfs_hMqh0/",
       "timestamp": "2026-12-04T01:12:32+0000",
       "insights": {
-        "reach": 86,
-        "views": 106,
+        "reach": 91,
+        "views": 112,
         "saved": 0,
         "shares": 0,
         "total_interactions": 1
@@ -49,7 +65,7 @@
       "timestamp": "2026-12-03T22:43:41+0000",
       "insights": {
         "reach": 196,
-        "views": 223,
+        "views": 224,
         "saved": 0,
         "shares": 0,
         "total_interactions": 3
@@ -96,7 +112,7 @@
       "permalink": "https://www.instagram.com/reel/DgfqHLUsA4p/",
       "timestamp": "2026-12-03T17:24:20+0000",
       "insights": {
-        "reach": 127,
+        "reach": 128,
         "views": 149,
         "saved": 0,
         "shares": 0,
