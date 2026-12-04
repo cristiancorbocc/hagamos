@@ -1,4 +1,5 @@
 import { render, screen, within } from '@testing-library/react';
+import { looseAll } from '../test/ld';
 import userEvent from '@testing-library/user-event';
 import { afterEach, describe, expect, it } from 'vitest';
 import type { AgendaEvent } from '../events/importer';
@@ -155,7 +156,7 @@ describe('página de lugares', () => {
     const page = seoPages([], [])!.find((p) => p.path === '/lugares')!;
     expect(page.file).toBe('lugares.html');
     expect(page.description.length).toBeLessThanOrEqual(160);
-    expect(page.jsonLd.map((ld) => ld['@type'])).toEqual(['ItemList', 'BreadcrumbList']);
-    expect(page.jsonLd[0]!.numberOfItems).toBe(PLACES.length);
+    expect(looseAll(page.jsonLd).map((ld) => ld['@type'])).toEqual(['ItemList', 'BreadcrumbList']);
+    expect(looseAll(page.jsonLd)[0]!.numberOfItems).toBe(PLACES.length);
   });
 });

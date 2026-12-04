@@ -12,6 +12,7 @@ que no se inventan, textos sin errores).
 | **Playwright + axe-core** (`npm run qa:visual`) | 16 páginas × celular y compu × claro y oscuro: desbordes, errores de consola y accesibilidad grave, con capturas | CI en cada cambio y guardián diario contra producción |
 | **Lighthouse CI** | SEO, accesibilidad y buenas prácticas ≥95 (frena); velocidad ≥85 (avisa) | CI |
 | **cspell + diccionarios de español e inglés** (`npm run ortografia`) | Revisa todo el texto visible de las 588 páginas en español y las 51 en inglés. Una palabra mal escrita frena; los nombres propios solo avisan. Las erratas de la agenda importada se corrigen solas (`ERRATAS` en `src/events/importer.ts`) | `npm run check` y CI |
+| **schema-dts + control de datos estructurados** (`npm run jsonld`) | El JSON-LD se arma con los tipos de schema.org: una propiedad mal escrita no compila. Además revisa los 2.343 bloques de las 661 páginas con las reglas de Google por tipo | `npm run check` y CI |
 | Control de idioma (`npm run idioma`) | Ningún texto en inglés en páginas en español | `npm run check` y CI |
 | Control de peso (`npm run size`) | JS ≤150 kB, CSS ≤10 kB, HTML ≤40 kB | `npm run check` |
 | sharp, resvg, opentype.js, ffmpeg | Fotos, placas y videos de redes | Scripts y GitHub Actions |
@@ -28,6 +29,8 @@ Lo que encontraron las herramientas nuevas y ya está arreglado:
 - además, "Sigmud" y "Gonzado" en la agenda, y "Guiraldes" en la agenda investigada;
 - el marco del sitio (menú y pie, en español) en las páginas en inglés se leía con pronunciación inglesa;
 - los créditos de foto aparecían en español en las páginas en inglés.
+- eventos con la dirección vacía en sus datos estructurados (en la agenda, sus listas y portadas), y la guía en
+  inglés sin fecha de publicación.
 
 ## 2. Plugins gratis para instalar (los instalás vos con un clic)
 
@@ -57,5 +60,4 @@ Lo que encontraron las herramientas nuevas y ya está arreglado:
 
 ## 5. Próximo paso sin costo
 
-- Validar el JSON-LD con tipos (`schema-dts`), para que un dato estructurado mal armado no compile.
-- Lo hago en un cambio aparte, cuando no haya otra cosa más urgente.
+- Velocidad: bajar el JavaScript sin usar (unos 120 kB) y el tiempo de bloqueo (unos 350 ms) que marca Lighthouse.

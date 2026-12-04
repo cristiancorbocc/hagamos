@@ -1,4 +1,5 @@
 import { render, screen, within } from '@testing-library/react';
+import { looseAll } from '../test/ld';
 import { describe, expect, it } from 'vitest';
 import { matchRoute, RouterProvider } from '../router';
 import { AgendaPage } from '../pages/AgendaPage';
@@ -85,7 +86,7 @@ describe('página de una categoría', () => {
     const teatro = pages.find((p) => p.path === '/agenda/categoria/teatro')!;
     expect(teatro.file).toBe('agenda/categoria/teatro.html');
     expect(teatro.title).toMatch(/^Teatro en Buenos Aires · Agenda/);
-    expect(teatro.jsonLd.map((ld) => ld['@type'])).toEqual(['Event', 'Event', 'BreadcrumbList']);
+    expect(looseAll(teatro.jsonLd).map((ld) => ld['@type'])).toEqual(['Event', 'Event', 'BreadcrumbList']);
     expect(pages.find((p) => p.path === '/agenda/categoria/ferias')).toBeUndefined();
   });
 });

@@ -32,6 +32,7 @@ añosos
 bagualas
 bailás
 band
+bandoneonista
 bandoneón
 bands
 baristas
@@ -104,6 +105,7 @@ contanos
 cookies
 cosplay
 cotidianeidad
+covers
 crayones
 cruzá
 cubanitos
@@ -142,6 +144,7 @@ fotogénico
 fritti
 fugazza
 fugazzeta
+funk
 futbolera
 futboleros
 gaucha
@@ -149,6 +152,8 @@ gauchas
 gelato
 gourmet
 gramajo
+groove
+grooves
 grossi
 gryshoots
 guardá
@@ -246,6 +251,7 @@ payadores
 pegá
 peli
 pensás
+percusionista
 petit
 photo
 piadina
@@ -256,12 +262,14 @@ pinball
 pinballs
 pingüino
 planesbuenosaires
+planesgratis
 plasticola
 plastilina
 platitos
 pochoclos
 podés
 porchetta
+power
 prepizza
 prestá
 priorizá
@@ -284,11 +292,13 @@ recorrés
 reggaetón
 repasador
 reprograma
+reprogramada
 repártanlos
 reseros
 reservá
 resolvé
 retro
+reversionan
 risotto
 roll
 rollers
@@ -297,6 +307,7 @@ rutenberg
 sabés
 sacá
 sacás
+samba
 sfogliatelle
 shoppings
 shops
@@ -322,6 +333,8 @@ sushi
 tahini
 tangobuenosaires
 tanguera
+tanguería
+tanguerías
 teatrocolon
 teau
 techno

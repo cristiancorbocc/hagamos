@@ -24,6 +24,12 @@ que no está en el diccionario frena; los nombres propios solo avisan. Cómo se 
 - palabra bien escrita (voseo, comida, préstamo del inglés, hashtag) → se suma a `.cspell/palabras.txt`.
 Nunca sumar una errata a `palabras.txt` para que pase.
 
+## Datos estructurados (`npm run jsonld`, parte del check)
+Lee el JSON-LD de todas las páginas de `dist/` y aplica las reglas de Google por tipo (Event con name, startDate y
+location; BreadcrumbList con posiciones y item; FAQPage con respuestas; artículos con fecha, imagen y autor), más
+URLs absolutas a https://www.chehagamos.com, fechas ISO y nada vacío. Si falla, se arregla el generador en
+`src/seo/meta.ts`, nunca el control.
+
 ## Lighthouse (CI)
 SEO, accesibilidad y buenas prácticas ≥95 (falla); velocidad ≥85 (avisa). Si baja la velocidad: LCP (foto principal
 con prioridad), JS sin usar, imágenes.

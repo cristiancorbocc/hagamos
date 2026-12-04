@@ -1,4 +1,5 @@
 import { render, screen, within } from '@testing-library/react';
+import { looseAll } from '../test/ld';
 import userEvent from '@testing-library/user-event';
 import { afterEach, describe, expect, it } from 'vitest';
 import { AgendaPage } from '../pages/AgendaPage';
@@ -86,10 +87,10 @@ describe('páginas temáticas de la agenda', () => {
       const p = pages.find((x) => x.path === l.path)!;
       expect(p.file).toBe(l.file);
       expect(p.description.length).toBeLessThanOrEqual(160);
-      expect(p.jsonLd.at(-1)!['@type']).toBe('BreadcrumbList');
+      expect(looseAll(p.jsonLd).at(-1)!['@type']).toBe('BreadcrumbList');
     }
     const free = pages.find((p) => p.path === '/agenda/gratis')!;
-    expect(free.jsonLd.filter((ld) => ld['@type'] === 'Event')).toHaveLength(1);
+    expect(looseAll(free.jsonLd).filter((ld) => ld['@type'] === 'Event')).toHaveLength(1);
     const titles = pages.map((p) => p.title);
     expect(new Set(titles).size).toBe(titles.length);
   });
@@ -97,9 +98,9 @@ describe('páginas temáticas de la agenda', () => {
   it('datos estructurados: la fecha lleva hora cuando hay una sola función', () => {
     const pages = seoPages([], EVENTS, '2026-11-12');
     const godot = pages.find((p) => p.path === '/agenda/esperando-a-godot')!;
-    expect(godot.jsonLd[0]!.startDate).toBe('2026-11-14T20:00:00-03:00');
+    expect(looseAll(godot.jsonLd)[0]!.startDate).toBe('2026-11-14T20:00:00-03:00');
     const muestra = pages.find((p) => p.path === '/agenda/muestra-de-diciembre')!;
-    expect(muestra.jsonLd[0]!.startDate).toBe('2026-12-05');
+    expect(looseAll(muestra.jsonLd)[0]!.startDate).toBe('2026-12-05');
   });
 });
 

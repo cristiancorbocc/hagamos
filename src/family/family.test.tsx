@@ -1,4 +1,5 @@
 import { render, screen, within } from '@testing-library/react';
+import { looseAll } from '../test/ld';
 import userEvent from '@testing-library/user-event';
 import { describe, expect, it } from 'vitest';
 import { App } from '../App';
@@ -67,13 +68,13 @@ describe('familia: datos', () => {
     const main = pages.find((p) => p.path === '/familia')!;
     expect(main.title).toMatch(/^Qué hacer con chicos en Buenos Aires/);
     expect(main.description.length).toBeLessThanOrEqual(160);
-    expect(main.jsonLd.map((ld) => ld['@type'])).toEqual(['ItemList', 'FAQPage', 'BreadcrumbList']);
-    expect((main.jsonLd[1]!.mainEntity as unknown[]).length).toBe(FAMILY_FAQ.length);
+    expect(looseAll(main.jsonLd).map((ld) => ld['@type'])).toEqual(['ItemList', 'FAQPage', 'BreadcrumbList']);
+    expect((looseAll(main.jsonLd)[1]!.mainEntity as unknown[]).length).toBe(FAMILY_FAQ.length);
     for (const slug of ['bebes', '1-a-3', '3-a-6', '6-o-mas']) {
       const p = pages.find((x) => x.path === `/familia/${slug}`)!;
       expect(p.file).toBe(`familia/${slug}.html`);
       expect(p.description.length).toBeLessThanOrEqual(160);
-      expect(p.jsonLd[0]!.numberOfItems as number).toBeGreaterThanOrEqual(3);
+      expect(looseAll(p.jsonLd)[0]!.numberOfItems as number).toBeGreaterThanOrEqual(3);
     }
     expect(seoPages([FAMILY[3]!], []).some((p) => p.path.startsWith('/familia'))).toBe(false);
   });

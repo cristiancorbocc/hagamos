@@ -21,8 +21,9 @@
     "size": "node scripts/check-size.mjs",
     "idioma": "node scripts/check-idioma.mjs",
     "ortografia": "node scripts/check-ortografia.mjs",
+    "jsonld": "node scripts/check-jsonld.mjs",
     "qa:visual": "node scripts/qa-visual.mjs",
-    "check": "npm run lint && npm run typecheck && npm run test && npm run build && npm run size && npm run idioma && npm run ortografia"
+    "check": "npm run lint && npm run typecheck && npm run test && npm run build && npm run size && npm run idioma && npm run ortografia && npm run jsonld"
   },
   "dependencies": {
     "leaflet": "^1.9.4",
@@ -52,6 +53,7 @@
     "jsdom": "31.0.0",
     "opentype.js": "2.0.0",
     "playwright": "^1.65.2",
+    "schema-dts": "^2.1.0",
     "sharp": "^0.34.5",
     "typescript": "6.0.3",
     "typescript-eslint": "8.72.2",

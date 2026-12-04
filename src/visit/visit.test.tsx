@@ -1,4 +1,5 @@
 import { render, screen, within } from '@testing-library/react';
+import { looseAll } from '../test/ld';
 import { describe, expect, it } from 'vitest';
 import type { AgendaEvent } from '../events/importer';
 import { VisitPage } from '../pages/VisitPage';
@@ -80,8 +81,8 @@ describe('de visita en Buenos Aires', () => {
     const page = seoPages([], EVENTS, TODAY).find((p) => p.path === '/de-visita')!;
     expect(page.file).toBe('de-visita.html');
     expect(page.description.length).toBeLessThanOrEqual(160);
-    expect(page.jsonLd.map((ld) => ld['@type'])).toEqual(['FAQPage', 'BreadcrumbList']);
-    expect((page.jsonLd[0]!.mainEntity as unknown[]).length).toBe(VISIT_FAQ.length);
+    expect(looseAll(page.jsonLd).map((ld) => ld['@type'])).toEqual(['FAQPage', 'BreadcrumbList']);
+    expect((looseAll(page.jsonLd)[0]!.mainEntity as unknown[]).length).toBe(VISIT_FAQ.length);
     expect(new Set(GLOSSARY.map((g) => g.term)).size).toBe(GLOSSARY.length);
     expect(seoPages([], [], TODAY).some((p) => p.path === '/de-visita')).toBe(false);
   });

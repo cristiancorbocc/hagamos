@@ -1,4 +1,5 @@
 import { existsSync } from 'node:fs';
+import { looseAll } from '../test/ld';
 import { render, screen, within } from '@testing-library/react';
 import { describe, expect, it } from 'vitest';
 import { App } from '../App';
@@ -96,12 +97,12 @@ describe('blog: páginas', () => {
   it('SEO: índice y artículos pre-renderizados con BlogPosting, preguntas y migas; en llms.txt', () => {
     const pages = seoPages([], []);
     const index = pages.find((p) => p.path === '/blog')!;
-    expect(index.jsonLd[0]!['@type']).toBe('Blog');
+    expect(looseAll(index.jsonLd)[0]!['@type']).toBe('Blog');
     for (const post of POSTS.filter((p) => p.status === 'published')) {
       const page = pages.find((p) => p.path === postPath(post.slug))!;
       expect(page.file).toBe(`blog/${post.slug}.html`);
       expect(page.type).toBe('article');
-      expect(page.jsonLd.map((ld) => ld['@type'])).toEqual(['BlogPosting', 'FAQPage', 'BreadcrumbList']);
+      expect(looseAll(page.jsonLd).map((ld) => ld['@type'])).toEqual(['BlogPosting', 'FAQPage', 'BreadcrumbList']);
       expect(page.description.length).toBeLessThanOrEqual(160);
     }
     expect(llmsTxt([])).toContain('/blog/que-hacer-en-buenos-aires-con-lluvia');

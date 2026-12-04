@@ -1,4 +1,5 @@
 import { describe, expect, it } from 'vitest';
+import { loose } from '../test/ld';
 import { INDEXING_ENABLED, SITE_URL } from '../config/site';
 import { ALL_MISSIONS } from '../content/catalog';
 import { renderPage } from '../entry-server';
@@ -131,7 +132,7 @@ describe('páginas y metadatos', () => {
 
 describe('datos estructurados', () => {
   it('HowTo con pasos, tiempo total y preparación', () => {
-    const ld = howToLd(mission);
+    const ld = loose(howToLd(mission));
     expect(ld['@type']).toBe('HowTo');
     expect(ld.totalTime).toBe('PT45M');
     expect(ld.prepTime).toBe('PT5M');
@@ -143,7 +144,7 @@ describe('datos estructurados', () => {
   });
 
   it('FAQPage idéntico a las preguntas visibles', () => {
-    const ld = faqLd() as { mainEntity: Array<{ name: string; acceptedAnswer: { text: string } }> };
+    const ld = loose(faqLd()) as { mainEntity: Array<{ name: string; acceptedAnswer: { text: string } }> };
     expect(ld.mainEntity.map((q) => [q.name, q.acceptedAnswer.text])).toEqual(
       FAQ.map((f) => [f.question, f.answer]),
     );
@@ -225,7 +226,7 @@ describe('agenda en SEO', () => {
   });
 
   it('precio desconocido no se declara gratis', () => {
-    expect(eventLd({ ...event, free: null }).isAccessibleForFree).toBeUndefined();
+    expect(loose(eventLd({ ...event, free: null })).isAccessibleForFree).toBeUndefined();
   });
 
   it('la página /agenda lleva los eventos como datos estructurados', () => {

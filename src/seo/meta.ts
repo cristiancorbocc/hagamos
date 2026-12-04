@@ -35,7 +35,17 @@ import { EN_PLACES, EN_PLACE_IDS, EN_PLACES_PATH, enPlacePath } from '../places/
 import { FAQ } from './faq';
 import { postCover } from '../photos/covers';
 
-export type JsonLd = Record<string, unknown>;
+import type { Organization, Thing, WithContext } from 'schema-dts';
+
+/**
+ * Dato estructurado (JSON-LD) con los tipos de schema.org (schema-dts): una propiedad mal escrita o un valor del
+ * tipo equivocado no compila. Las reglas de Google para cada tipo las revisa scripts/check-jsonld.mjs en dist/.
+ */
+export type JsonLd = WithContext<Thing>;
+
+/** Fechas de la guía en inglés (/en): publicada el 01/12/2026; actualizar EN_UPDATED cuando cambie su contenido. */
+const EN_PUBLISHED = '2026-12-01';
+const EN_UPDATED = '2026-12-04';
 
 /** Google corta los títulos de más de ~70 caracteres. */
 export const MAX_TITLE = 70;
@@ -99,7 +109,7 @@ export function websiteLd(): JsonLd {
 }
 
 /** La organización detrás del sitio, con sus redes oficiales (sameAs): así buscadores e IAs unen la marca y sus cuentas. */
-export function organizationLd(): JsonLd {
+export function organizationLd(): Organization {
   return {
     '@type': 'Organization',
     name: SITE_NAME,
@@ -367,7 +377,7 @@ export function eventLd(e: AgendaEvent): JsonLd {
       name: e.venue || e.address,
       address: {
         '@type': 'PostalAddress',
-        streetAddress: e.address,
+        ...(e.address ? { streetAddress: e.address } : {}),
         addressLocality: 'Ciudad Autónoma de Buenos Aires',
         addressCountry: 'AR',
       },
@@ -755,7 +765,7 @@ export function seoPages(
       lang: 'en',
       alternates: { 'es-AR': VISIT_PATH, en: EN_PATH, 'x-default': VISIT_PATH },
       jsonLd: [
-        { '@context': 'https://schema.org', '@type': 'Article', headline: EN_TITLE, description: EN_DESCRIPTION, inLanguage: 'en', url: absoluteUrl(EN_PATH), image: absoluteUrl('/lugares/caminito.webp'), author: { '@type': 'Organization', name: SITE_NAME, url: absoluteUrl('/') } },
+        { '@context': 'https://schema.org', '@type': 'Article', headline: EN_TITLE, description: EN_DESCRIPTION, inLanguage: 'en', url: absoluteUrl(EN_PATH), datePublished: EN_PUBLISHED, dateModified: EN_UPDATED, image: absoluteUrl('/lugares/caminito.webp'), author: { '@type': 'Organization', name: SITE_NAME, url: absoluteUrl('/') } },
         faqLd(EN_FAQ.map((i) => ({ question: i.q, answer: i.a }))),
       ],
       listed: true,
