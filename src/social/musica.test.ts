@@ -37,7 +37,7 @@ describe('música de los videos (ninguna repetida en la semana)', () => {
     for (let d = 0; d < 30; d++, day = addDays(day, 1)) {
       for (const s of SLOTS) {
         const stem = `${day}${s}`;
-        const pick = (rankTracks({ format: d % 2 ? 'adivina' : 'placas' }, stem, history) as Track[])[0]!;
+        const pick = (rankTracks({ formato: d % 2 ? 'adivina' : 'placas' }, stem, history) as Track[])[0]!;
         const prev = history.filter((h) => h.music === pick.id).map((h) => h.stem.slice(0, 10)).sort().at(-1);
         if (prev) expect(Date.parse(day) - Date.parse(prev), `${pick.id} en ${stem}`).toBeGreaterThanOrEqual(NO_REPEAT_DAYS * 864e5);
         history.push({ stem, music: pick.id });
@@ -48,7 +48,7 @@ describe('música de los videos (ninguna repetida en la semana)', () => {
   it('prefiere el clima del turno y respeta el tema pedido si no sonó en la semana', () => {
     const noche = (rankTracks({}, '2026-12-10-8', []) as Track[])[0]!;
     expect(['noche', 'tranqui', 'latina']).toContain(noche.mood);
-    expect((rankTracks({ format: 'adivina' }, '2026-12-10', []) as Track[])[0]!.mood).toBe('misterio');
+    expect((rankTracks({ formato: 'adivina' }, '2026-12-10', []) as Track[])[0]!.mood).toBe('misterio');
     expect((rankTracks({ music: 'carefree' }, '2026-12-10', []) as Track[])[0]!.id).toBe('carefree');
     const used = [{ stem: '2026-12-07-3', music: 'carefree' }];
     expect((rankTracks({ music: 'carefree' }, '2026-12-10', used) as Track[]).map((t) => t.id)).not.toContain('carefree');

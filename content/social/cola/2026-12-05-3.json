@@ -12,7 +12,7 @@
   ],
   "experimento": {
     "hipotesis": "Una lista corta de planes gratis publicada el sábado a la mañana, cuando se decide el día, rinde cerca de las 496 vistas de la lista que mejor anduvo en TikTok.",
-    "cambio": "Lista de 3 parques gratis, con gancho por situación (qué hacer hoy sábado) y turno de las 08:00"
+    "cambio": "Lista de 3 parques gratis, con gancho por situación (qué hacer hoy sábado) y turno de las 08:00 Y en TikTok sale como carrusel de fotos (primer día de la mezcla nueva)."
   },
   "slides": [
     {
@@ -73,7 +73,7 @@
     ]
   },
   "tiktok": {
-    "format": "video",
+    "format": "photo",
     "title": "Qué hacer gratis en Buenos Aires este sábado: 3 parques",
     "caption": "Qué hacer hoy sábado en Buenos Aires sin gastar: Parque Centenario, Barrancas de Belgrano y Parque Saavedra. ¿A cuál vas primero? Más en chehagamos.com #buenosaires #planesgratis #quehacerenbuenosaires"
   },
