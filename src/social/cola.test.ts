@@ -8,7 +8,7 @@ import { matchRoute } from '../router';
 // @ts-expect-error módulo JS de scripts sin tipos
 import { queueStems, validatePost, validateReply } from '../../scripts/social/validate.mjs';
 // @ts-expect-error módulo JS de scripts sin tipos
-import { YT_BACKLOG, YT_DAILY, backlogPaths, facebookLink, fbText, goesToFacebook, goesToYoutube, igBase, isDue, metaReason, ytLeft, ytMetadata } from '../../scripts/social/publish.mjs';
+import { YT_BACKLOG, YT_DAILY, backlogPaths, facebookLink, fbText, goesToFacebook, goesToYoutube, igBase, isDue, metaReason, ytLeft, ytMetadata, ytQuotaDay } from '../../scripts/social/publish.mjs';
 
 const DIR = 'content/social/cola';
 const files = existsSync(DIR) ? readdirSync(DIR).filter((f) => f.endsWith('.json')) : [];
@@ -221,7 +221,9 @@ describe('nivel profesional (desde el 04/12)', () => {
     const e = validatePost({ ...base, slides, instagram: { format: 'carousel', caption: 'en chehagamos.com' }, tiktok: { ...base.tiktok, format: 'photo' }, youtube: { skip: true } }).join(' ');
     expect(e).toMatch(/lleva su foto/);
     expect(e).toMatch(/sale también en video/);
-    expect(e).toMatch(/youtube.motivo/);
+    expect(e).toMatch(/youtube.skip no va más/);
+    expect(e).toMatch(/tiktok.format tiene que ser video/);
+    expect(validatePost({ ...base, slides: [{ kind: 'cover', title: 'a' }], facebook: { skip: true } }).join(' ')).toMatch(/facebook.skip no va más/);
     expect(e).toMatch(/el cierre lleva al sitio/);
   });
 });
@@ -302,6 +304,11 @@ describe('Fila de YouTube', () => {
     state.ytDay!.count = YT_DAILY;
     expect(ytLeft(state, '2026-12-03')).toBe(0);
     expect(ytLeft(state, '2026-12-04')).toBe(YT_DAILY);
+    // La cuota se renueva a la medianoche del Pacífico: 22:30 de Buenos Aires del 03/12 todavía es el 03/12 allá, y
+    // 04:00 de Buenos Aires del 04/12 (07:00 UTC) también.
+    expect(ytQuotaDay(new Date('2026-12-04T01:30:00Z'))).toBe('2026-12-03');
+    expect(ytQuotaDay(new Date('2026-12-04T07:00:00Z'))).toBe('2026-12-03');
+    expect(ytQuotaDay(new Date('2026-12-04T08:30:00Z'))).toBe('2026-12-04');
     const p = JSON.parse(readFileSync('content/social/cola/2026-12-02-3.json', 'utf8'));
     expect(ytMetadata(p).snippet.description).not.toContain('link en la bio');
   });

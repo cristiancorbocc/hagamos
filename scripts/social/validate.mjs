@@ -61,7 +61,11 @@ export function validatePost(p) {
   if ((p.date ?? '') >= NIVEL_PRO) {
     for (const [i, s] of slides.entries()) if (s.kind === 'item' && !s.photo) e.push(`placa ${i + 1}: cada placa de un plan o un dato lleva su foto (nada de placas de solo texto)`);
     if (!isVideo) e.push('cada publicación sale también en video (reel en Instagram o video en TikTok): así llega a YouTube');
-    if (p.youtube?.skip && !p.youtube?.motivo) e.push('youtube.skip necesita youtube.motivo (por qué no va al canal)');
+    // Dueño, 03/12/2026: "todo tiene que ser subido a las 4 redes"; si son placas, van en video a las redes de video.
+    if (!p.tiktok) e.push('falta el bloque tiktok: cada publicación va a las cuatro redes');
+    else if (p.tiktok.format !== 'video') e.push('tiktok.format tiene que ser video (las placas se arman como video)');
+    if (p.youtube?.skip) e.push('youtube.skip no va más: cada publicación sale también como Short');
+    if (p.facebook?.skip) e.push('facebook.skip no va más: cada publicación sale también en Facebook');
     const close = slides.find((s) => s.kind === 'closing');
     if (close && (close.title || close.subtitle) && !/chehagamos\.com/.test(`${close.title ?? ''} ${close.subtitle ?? ''}`)) e.push('el cierre lleva al sitio: nombrá chehagamos.com en el título o el subtítulo');
   }

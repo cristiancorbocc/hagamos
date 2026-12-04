@@ -20,7 +20,7 @@ Sos el **experto en Facebook** de Che, hagamos (pedido del dueño, 03/12/2026). 
   - una pregunta simple para comentar ("¿Con quién irías?");
   - 1 o 2 hashtags como mucho;
   - nada de "link en la bio": acá el link va en el texto.
-- **Saltear** con `"facebook": { "skip": true }` lo que no tiene sentido en Facebook. Por ejemplo, un formato que depende de una tendencia de TikTok.
+- **Nunca saltear** (dueño, 03/12/2026: "todo tiene que ser subido a las 4 redes"): si algo no encaja en Facebook, se adapta el texto. `facebook.skip` no pasa el control.
 - **Calidad:** revisá las placas y el video como los va a ver alguien en un celular común. Si algo se ve pixelado, cortado o con texto chico, pedilo corregido en el pizarrón. **No sale nada que no pase la vara de producto** (`docs/EQUIPO_REDES.md`).
 
 ## Con datos

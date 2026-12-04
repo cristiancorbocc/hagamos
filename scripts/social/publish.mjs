@@ -445,6 +445,8 @@ function addToBacklog(stem) {
   const list = readJson(YT_BACKLOG, []);
   if (!list.includes(stem)) writeJson(YT_BACKLOG, [...list, stem]);
 }
+/** La cuota de YouTube se renueva a la medianoche del Pacífico (05:00 de Buenos Aires), no a la de Buenos Aires. */
+export const ytQuotaDay = (d = new Date()) => new Intl.DateTimeFormat('en-CA', { timeZone: 'America/Los_Angeles' }).format(d);
 export function ytLeft(state, date) {
   if (state.ytDay?.date !== date) state.ytDay = { date, count: 0 };
   return YT_DAILY - state.ytDay.count;
@@ -646,7 +648,7 @@ export async function main() {
       else {
         try {
           if (!existsSync(videoFile)) throw new Error('falta el video del día');
-          if (ytLeft(state, now.date) <= 0) throw new Error('sin cuota de hoy: queda en la fila para mañana');
+          if (ytLeft(state, ytQuotaDay()) <= 0) throw new Error('sin cuota de hoy: queda en la fila y sale apenas se renueva (05:00)');
           published.youtube = await ytUpload(post, videoFile, (ytTok ??= await ytToken()));
           state.ytDay.count++;
           state.ytLocked = published.youtube.locked;
@@ -666,10 +668,16 @@ export async function main() {
   }
   // Fila de YouTube: videos ya publicados en Instagram o TikTok (y los modelos de formato) que todavía no están en el
   // canal. Se suben mientras haya cuota y YouTube no esté bloqueando; si el primero sale bloqueado, se frena y espera.
+  // Lo del día tiene prioridad (03/12/2026: la fila gastó la cuota y el post de las 19:30 no llegó al canal): la fila
+  // solo usa lo que sobra después de reservar un lugar por cada publicación de hoy que todavía no subió.
   const backlog = readJson(YT_BACKLOG, []);
+  const reserved = stems.filter((s) => {
+    const post = JSON.parse(readFileSync(`content/social/cola/${s}.json`, 'utf8'));
+    return goesToYoutube(post) && !readJson(`content/social/publicado/${s}.json`, {}).youtube?.id;
+  }).length;
   if (backlog.length && ytReady() && !state.ytLocked) {
     for (const stem of [...backlog]) {
-      if (ytLeft(state, now.date) <= 0) break;
+      if (ytLeft(state, ytQuotaDay()) - reserved <= 0) break;
       // Los ejemplos de formato son modelos para el equipo, no publicaciones: no van al canal (el 03/12 subieron y
       // duplicaron la del día y gastaron la cuota de YouTube).
       if (stem.startsWith('ejemplo-')) {
