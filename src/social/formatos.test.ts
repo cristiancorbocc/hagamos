@@ -71,12 +71,21 @@ describe('formatos de video (paseo, versus, adivina)', () => {
   });
 });
 
-describe('cuatro turnos por día y YouTube Shorts', () => {
+describe('ocho turnos por día y YouTube Shorts', () => {
   it('los turnos coinciden con las corridas del robot (redes.yml, en UTC)', () => {
     expect(SLOTS).toEqual(['08:00', '10:30', '12:30', '15:30', '17:30', '18:30', '20:30', '22:00']);
     const yml = readFileSync('.github/workflows/redes.yml', 'utf8');
     // Cada turno arranca antes (minutos impares: GitHub los larga tarde) y una corrida cae dentro de los 10 minutos previos.
-    for (const cron of ["'37,47,53 10 * * *'", "'7,15,30,45 11 * * *'", "'7,17,23,30,45 15 * * *'", "'7,17,23,30,45 20 * * *'", "'7,17,23,30,45 0 * * *'"]) expect(yml).toContain(cron);
+    const runs = new Set<number>();
+    for (const [, min, hours] of yml.matchAll(/- cron: '([\d,]+) ([\d,]+) \* \* \*'/g))
+      for (const h of hours.split(',')) for (const m of min.split(',')) runs.add(Number(h) * 60 + Number(m));
+    for (const slot of SLOTS) {
+      const [h, m] = slot.split(':').map(Number);
+      const utc = (h * 60 + m + 180) % 1440; // Buenos Aires = UTC−3
+      const at = (d: number) => runs.has((utc + d + 1440) % 1440);
+      expect([-9, -8, -7, -6, -5, -4, -3, -2, -1].some(at), `${slot}: corrida en los 10 minutos previos`).toBe(true);
+      expect(at(0) && at(15), `${slot}: corrida a la hora y 15 minutos después`).toBe(true);
+    }
   });
 
   it('cada video trae título (con #Shorts, hasta 100) y descripción con link medible y crédito de la música', () => {
