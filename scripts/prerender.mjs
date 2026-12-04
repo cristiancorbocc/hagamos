@@ -21,6 +21,17 @@ for (const page of pages) {
 }
 
 const today = new Date().toISOString().slice(0, 10);
+
+// Vista previa de /agenda/este-finde con los planes gratis del finde (se regenera en cada build).
+// Si algo falla al dibujarla, va la imagen general: el sitio se publica igual.
+mkdirSync(join(dist, 'og'), { recursive: true });
+try {
+  const { ogFindePng } = await import('./og-finde.mjs');
+  writeFileSync(join(dist, 'og', 'este-finde.png'), ogFindePng(server.findeOg(server.CURRENT_EVENTS, server.todayInBuenosAires())));
+} catch (error) {
+  console.warn(`og-finde: no se pudo dibujar (${error.message}); va la imagen general`);
+  writeFileSync(join(dist, 'og', 'este-finde.png'), readFileSync(join(dist, 'og.png')));
+}
 writeFileSync(join(dist, 'sitemap.xml'), server.sitemapXml(pages, today));
 writeFileSync(join(dist, 'robots.txt'), server.robotsTxt());
 writeFileSync(join(dist, 'llms.txt'), server.llmsTxt(server.AVAILABLE_MISSIONS, server.CURRENT_EVENTS));

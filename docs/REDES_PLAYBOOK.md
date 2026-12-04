@@ -77,7 +77,7 @@ Formatos de cada publicación, con las mismas placas:
   - Punto de partida: video 4 días por semana y carrusel 3 (jueves, finde, siempre carrusel). Se ajusta con datos.
   - Turnos: **ocho por día** desde el 04/12/2026 a las 12:30 (dueño, rutina `/social-8x4`): 08:00, 10:30, 12:30, 15:30, 17:30, 18:30, 20:30 y 22:00 (hora de Buenos Aires), las ocho en Instagram, TikTok, YouTube Shorts y Facebook. Antes: cuatro (08:00, 12:30, 17:30 y 21:30). YouTube sube hasta 5 por día por cuota; el resto sale al día siguiente desde `youtube-pendientes.json`. Se mide qué turno rinde más.
 - El video sale sin música (por API no se pueden usar los audios de moda): el gancho tiene que funcionar en silencio, con texto grande en la primera placa.
-- Jueves: siempre "el finde". Lunes: "experiencia distinta" o "gratis en la semana". Martes: una en inglés para turistas (/en).
+- Jueves: siempre "el finde". **Jueves 17:30: serie fija "El finde en 30 segundos"** (desde el 04/12/2026, #3 del motor de crecimiento): los 3 planes gratis del finde que trae el brief (sección "El finde en 30 segundos"), en video, con cierre y link a `/agenda/este-finde` (UTM `utm_campaign=finde`). Son los mismos que muestra la vista previa de esa página al mandarla por WhatsApp. Se evalúa a los 3 jueves en `postmortem.md`: si no supera el promedio de su red, se cambia. Lunes: "experiencia distinta" o "gratis en la semana". Martes: una en inglés para turistas (/en).
 - **Fase 2**: historias por API y videos con material propio (si el dueño graba).
 
 ## 5. Formatos

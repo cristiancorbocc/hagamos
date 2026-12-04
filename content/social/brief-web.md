@@ -18,6 +18,13 @@ Sin precios ni horarios en redes; cada dato va con su fuente en `sources`.
 - **Visita guiada al Templo Reino de Iemanjá Bomí** · Templo Reino de Iemanjá Bomí (Parque Avellaneda) · hasta el 2026-12-04 · gratis → https://www.chehagamos.com/agenda/cur-visita-templo-iemanja-bomi-2026 · fuente: Gobierno de la Ciudad de Buenos Aires
 - **Mionoya: Poesía en movimiento** · Usina del Arte (La Boca) · hasta el 2026-12-04 · gratis → https://www.chehagamos.com/agenda/tba-1t5fokf · fuente: Turismo BA (Ente de Turismo de la Ciudad de Buenos Aires)
 
+## El finde en 30 segundos (serie de los jueves a las 17:30)
+Los gratis del sábado 5 y domingo 6 de diciembre, los mismos que muestra la vista previa de https://www.chehagamos.com/agenda/este-finde al mandarla por WhatsApp:
+- **Entre el sonido y el tiempo: visita guiada a la Usina del Arte** · Usina del Arte → https://www.chehagamos.com/agenda/cur-usina-entre-el-sonido-y-el-tiempo-2026
+- **Feliz Palermo, edición Navidad** · Palermo Soho (Godoy Cruz, Paraguay, Julián Álvarez y Niceto Vega) → https://www.chehagamos.com/agenda/cur-feliz-palermo-navidad-2026
+- **Recorridos públicos en el Museo Moderno** · Museo de Arte Moderno de Buenos Aires → https://www.chehagamos.com/agenda/cur-recorridos-publicos-museo-moderno-2026
+- Cierre y link de la pieza: https://www.chehagamos.com/agenda/este-finde (con UTM `utm_campaign=finde`).
+
 ## Guía más nueva del blog
 - **Qué hacer en Recoleta: cementerio, museos, feria y cafés** → https://www.chehagamos.com/blog/que-hacer-en-recoleta
   Guía de Recoleta para residentes y turistas: el Cementerio, el Bellas Artes, la feria de Plaza Francia, la Floralis, cafés notables y cómo armar el recorrido.

@@ -21,7 +21,7 @@ export function upcoming(events, from, days = 3) {
 export const newestPost = (posts) =>
   [...posts].filter((p) => p.status === 'published' && !p.lang).sort((a, b) => (b.updated ?? b.published).localeCompare(a.updated ?? a.published))[0] ?? null;
 
-export function briefMarkdown({ today, events, post }) {
+export function briefMarkdown({ today, events, post, finde }) {
   const free = events.filter((e) => e.free === true).slice(0, 6);
   const closing = events.filter((e) => e.end <= addDays(today, 3)).slice(0, 4);
   const line = (e) => `- **${e.title}** · ${e.venue}${e.barrio ? ` (${e.barrio})` : ''} · hasta el ${e.end}${e.free === true ? ' · gratis' : ''} → ${SITE}/agenda/${e.id} · fuente: ${e.sourceName}`;
@@ -36,6 +36,11 @@ ${free.map(line).join('\n') || '- Nada gratis cargado para estos días.'}
 
 ## Últimos días: terminan antes del ${addDays(today, 3)} (${closing.length})
 ${closing.map(line).join('\n') || '- Nada termina estos días.'}
+
+## El finde en 30 segundos (serie de los jueves a las 17:30)
+${finde?.picks?.length ? `Los gratis del ${finde.label}, los mismos que muestra la vista previa de ${SITE}/agenda/este-finde al mandarla por WhatsApp:
+${finde.picks.map((p) => `- **${p.title}** · ${p.venue} → ${SITE}/agenda/${p.id}`).join('\n')}
+- Cierre y link de la pieza: ${SITE}/agenda/este-finde (con UTM \`utm_campaign=finde\`).` : '- Sin planes gratis cargados para el finde todavía.'}
 
 ## Guía más nueva del blog
 ${post ? `- **${post.title}** → ${SITE}/blog/${post.slug}\n  ${post.description}` : '- Ninguna.'}
@@ -52,6 +57,7 @@ if (process.argv[1]?.endsWith('brief-web.mjs')) {
   const today = process.argv[2] ?? new Date().toLocaleDateString('sv-SE', { timeZone: 'America/Argentina/Buenos_Aires' });
   const events = upcoming(server.AGENDA_EVENTS, today);
   mkdirSync('content/social', { recursive: true });
-  writeFileSync('content/social/brief-web.md', briefMarkdown({ today, events, post: newestPost(server.POSTS) }));
+  const finde = server.findeOg(server.AGENDA_EVENTS, today);
+  writeFileSync('content/social/brief-web.md', briefMarkdown({ today, events, post: newestPost(server.POSTS), finde }));
   console.log(`brief-web: ${events.length} actividades en los próximos 3 días → content/social/brief-web.md`);
 }

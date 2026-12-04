@@ -11,6 +11,7 @@ import { CATEGORY_INFO, categoryPath, presentCategories } from '../events/catego
 import { todayInBuenosAires, type AgendaEvent, type Category } from '../events/importer';
 import { AGE_BANDS, agesLabel } from '../domain/labels';
 import { AGE_INFO, FAMILY_FAQ, FAMILY_PATH, agePath, familyPlans } from '../family/family';
+import { FINDE_OG_PATH } from '../events/findeOg';
 import { FECHAS, MINIMO_ACTIVIDADES, fechaLanding, fechasCercanas } from '../events/fechas';
 import { LANDINGS, type Landing } from '../events/landings';
 import { landingSummary } from '../events/landingSummary';
@@ -546,6 +547,8 @@ function landingPages(events: readonly AgendaEvent[], today: string): PageMeta[]
     return {
       path: l.path,
       file: l.file,
+      // El finde con su propia vista previa (planes gratis y fecha), regenerada en cada build: scripts/og-finde.mjs.
+      ...(l.when === 'weekend' && !l.zone && !l.free ? { image: { path: FINDE_OG_PATH, alt: 'Planes gratis de este fin de semana en Buenos Aires, con la fecha' } } : {}),
       title: seoTitle(l.seoTitle, SITE_NAME),
       description: clip(summary?.text ?? l.description),
       type: 'website' as const,

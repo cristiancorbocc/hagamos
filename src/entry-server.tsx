@@ -68,4 +68,6 @@ export function weekendFeedFile(): [string, string] {
   return [WEEKEND_FEED_PATH, weekendFeed(CURRENT_EVENTS, days, SITE_URL)];
 }
 
+export { findeOg } from './events/findeOg';
+export { todayInBuenosAires };
 export { AGENDA_EVENTS, AVAILABLE_MISSIONS, PLACES, POSTS, photoCoverage, headersFile, llmsTxt, markdownFiles, openDataFiles, renderDocument, robotsTxt, securityTxt, seoPages, sitemapXml };
