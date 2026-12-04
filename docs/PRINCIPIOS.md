@@ -49,7 +49,7 @@ manda este, y después CLAUDE.md. Cada decisión nueva del dueño se suma acá, 
 ## Skills y herramientas (04/12/2026)
 Antes de trabajar, cada agente carga los skills de `.claude/skills/` que le tocan:
 `hagamos-product` (qué construir y cuándo está terminado), `hagamos-content` (voz y verdad), `hagamos-seo-geo`,
-`hagamos-lugares`, `hagamos-rankings`, `hagamos-ux-ui`, `hagamos-qa`, `hagamos-engineering`, `hagamos-brand` y
+`hagamos-lugares`, `hagamos-ux-ui`, `hagamos-qa`, `hagamos-engineering`, `hagamos-brand` y
 `hagamos-redes-calidad`.
 Nada está terminado sin `npm run check` y `npm run qa:visual` en verde (capturas en celular y compu, claro y oscuro, con
 contraste y accesibilidad), y una mirada a las capturas del celular en modo oscuro. Lighthouse corre en cada push (CI).

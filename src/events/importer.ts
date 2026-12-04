@@ -406,11 +406,42 @@ export function dedupeEvents(events: AgendaEvent[]): AgendaEvent[] {
 }
 
 /** Combina lo nuevo con lo existente: actualiza por id, descarta lo vencido y ordena. */
+// Erratas de las fuentes (dueño, 04/12/2026: best-in-class también es escribir sin errores).
+// La agenda se importa tal como la publica cada fuente; si trae una errata, acá se corrige sola en cada
+// importación. Cuando `npm run ortografia` marca una palabra mal escrita que viene de la agenda importada, se suma
+// a esta lista (no se toca content/events.json a mano: la próxima importación lo pisaría).
+
+/** Palabra mal escrita → palabra correcta (en minúscula; se respeta la mayúscula inicial). */
+export const ERRATAS: Record<string, string> = {
+  catidad: 'cantidad',
+  filósoficos: 'filosóficos',
+  guieadas: 'guiadas',
+  pronpone: 'propone',
+  turísiticos: 'turísticos',
+  reirte: 'reírte',
+  sigmud: 'Sigmund',
+  gonzado: 'Gonzalo',
+};
+
+const LETTER = 'A-Za-zÁÉÍÓÚÜÑáéíóúüñ';
+const ERRATA_RE = new RegExp(`(?<![${LETTER}])(${Object.keys(ERRATAS).join('|')})(?![${LETTER}])`, 'giu');
+
+/** Corrige las erratas conocidas en un texto. */
+export function corregirErratas(text: string): string {
+  if (!text) return text;
+  return text.replace(ERRATA_RE, (found) => {
+    const fixed = ERRATAS[found.toLowerCase()];
+    if (!fixed) return found;
+    return found.charAt(0) === found.charAt(0).toUpperCase() ? fixed.charAt(0).toUpperCase() + fixed.slice(1) : fixed;
+  });
+}
+
 export function mergeEvents(existing: AgendaEvent[], incoming: AgendaEvent[], today: string): AgendaEvent[] {
   const byId = new Map<string, AgendaEvent>();
   for (const e of existing) if (inWindow(e, today)) byId.set(e.id, e);
   for (const e of incoming) if (inWindow(e, today)) byId.set(e.id, e);
-  return dedupeEvents([...byId.values()]).sort((a, b) => a.start.localeCompare(b.start) || a.title.localeCompare(b.title, 'es'));
+  const fixed = [...byId.values()].map((e) => ({ ...e, title: corregirErratas(e.title), description: corregirErratas(e.description) }));
+  return dedupeEvents(fixed).sort((a, b) => a.start.localeCompare(b.start) || a.title.localeCompare(b.title, 'es'));
 }
 
 /** Proceso completo sobre el HTML ya descargado. */

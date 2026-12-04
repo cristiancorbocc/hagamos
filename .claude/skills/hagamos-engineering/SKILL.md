@@ -10,7 +10,7 @@ React 19 + Vite + TypeScript estricto, CSS plano (`src/styles/app.css`, chunks p
 estático (`src/entry-server.tsx` + `scripts/prerender.mjs`), Cloudflare Pages publica `main` solo. Leaflet + OSM en /mapa.
 
 ## Comandos
-- `npm run check`: lint, typecheck, tests, build, peso (JS ≤150 kB, CSS ≤10 kB gzip) e idioma.
+- `npm run check`: lint, typecheck, tests, build, peso (JS ≤150 kB, CSS ≤10 kB gzip), idioma y ortografía.
 - `npm run qa:visual`: capturas y controles en celular/compu, claro/oscuro (Playwright + axe). `QA_BASE=https://www.chehagamos.com` para producción.
 - Lighthouse: en CI (`lighthouserc.json`). En Windows local: abrir Chromium de Playwright con `--remote-debugging-port=9222` y `npx lighthouse URL --port=9222`.
 

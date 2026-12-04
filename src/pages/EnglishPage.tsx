@@ -96,7 +96,7 @@ function EnPlaceCard({ p, priority = false }: { p: Place; priority?: boolean }) 
   const en = EN_PLACES[p.id]!;
   return (
     <article className="card place-card" aria-labelledby={`en-${p.id}`}>
-      {p.photo !== false && <CardPhoto src={placePhotoSrc(p.id)} alt={`${p.name}, ${p.barrio}`} priority={priority} />}
+      {p.photo !== false && <CardPhoto en src={placePhotoSrc(p.id)} alt={`${p.name}, ${p.barrio}`} priority={priority} />}
       <div className="card-top">
         <span className="badge badge--category">{EN_KIND[p.kind]}</span>
         {p.free && <span className="badge badge--free">Free</span>}
@@ -184,7 +184,7 @@ function EnPlaceDetail({ id }: { id: string }) {
         {p.barrio}
         {p.zone === 'Escapadas' ? '' : ', Buenos Aires'}
       </p>
-      <div className="detail-photo">{p.photo !== false && <CardPhoto src={placePhotoSrc(p.id)} illustrative={p.photoIllustrative} alt={`${p.name}, ${p.barrio}`} priority />}</div>
+      <div className="detail-photo">{p.photo !== false && <CardPhoto en src={placePhotoSrc(p.id)} illustrative={p.photoIllustrative} alt={`${p.name}, ${p.barrio}`} priority />}</div>
       <p className="lead">{en.why}</p>
       <p>{en.about}</p>
       <p className="tip">
@@ -194,7 +194,7 @@ function EnPlaceDetail({ id }: { id: string }) {
         <a className="btn btn--primary" href={placeMapUrl(p)} target="_blank" rel="noopener noreferrer" data-ev="directions_click" data-ev-type="place" data-ev-id={p.id}>
           Directions<span className="visually-hidden"> (opens in a new tab)</span>
         </a>
-        <Link to={placePath(p.id)} className="btn btn--quiet" hrefLang="es">
+        <Link to={placePath(p.id)} className="btn btn--quiet" hrefLang="es" lang="es">
           Leer en español
         </Link>
       </p>
@@ -240,7 +240,7 @@ export function EnglishPage() {
         without rushing, and many of the best things are free.
       </p>
       <p className="blog-meta">
-        By Che, hagamos, a Buenos Aires guide written by Claude (an AI) · <Link to="/de-visita">Leer en español</Link>
+        By Che, hagamos, a Buenos Aires guide written by Claude (an AI) · <Link to="/de-visita" hrefLang="es" lang="es">Leer en español</Link>
       </p>
       <nav aria-labelledby="en-guides">
         <h2 id="en-guides">Guides in English</h2>
@@ -292,7 +292,7 @@ export function EnglishPage() {
           return (
             <li key={id}>
               <article className="card place-card" aria-labelledby={`en-${id}`}>
-                <CardPhoto src={placePhotoSrc(id)} alt={`${p.name}, ${p.barrio}`} />
+                <CardPhoto en src={placePhotoSrc(id)} alt={`${p.name}, ${p.barrio}`} />
                 <h3 id={`en-${id}`} className="card-title">
                   <Link to={EN_PLACES[id] ? enPlacePath(id) : placePath(id)} className="card-link">
                     {p.name}

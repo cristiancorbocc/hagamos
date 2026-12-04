@@ -1,3 +1,5 @@
+> **Descartada por el dueño el 04/12/2026** ("Olvidate de esta idea"). Queda como registro: no se construye ni se retoma sin que el dueño lo pida.
+
 # Propuesta: rankings "según los que comen" (arranca con el Top 20 de pizzerías)
 
 Pedido del dueño (04/12/2026): una sección nueva con listas armadas a partir de las reseñas de Google Maps.

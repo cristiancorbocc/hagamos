@@ -1,0 +1,8 @@
+{
+  "version": "0.2",
+  "language": "en",
+  "minWordLength": 4,
+  "dictionaryDefinitions": [{ "name": "hagamos-en", "path": "./.cspell/words-en.txt", "addWords": true }],
+  "dictionaries": ["hagamos-en"],
+  "ignoreRegExpList": ["Urls", "Email"]
+}

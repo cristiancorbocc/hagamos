@@ -43,7 +43,9 @@ export function Layout({ children }: { children: ReactNode }) {
   const count = Object.keys(guest.items).length;
 
   return (
-    <div className={toast ? 'shell shell--toast' : 'shell'}>
+    // El marco (menú, pie, avisos) está en español en todas las páginas; las páginas en inglés marcan su contenido
+    // con lang="en". Así un lector de pantalla pronuncia bien cada parte (WCAG 3.1.2).
+    <div className={toast ? 'shell shell--toast' : 'shell'} lang="es-AR">
       <a className="skip-link" href="#contenido">
         Saltar al contenido
       </a>

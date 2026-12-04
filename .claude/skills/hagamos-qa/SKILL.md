@@ -15,6 +15,15 @@ description: Use when validating Che, hagamos before shipping: tests, visual rev
    texto visible prerenderizado, sitemap y llms.txt.
 5. Después del deploy: la URL da 200, sin errores de consola, y una mirada en celular oscuro en producción.
 
+## Ortografía (`npm run ortografia`, parte del check)
+Revisa todo el texto visible en español de `dist/` con el diccionario de español de cspell. Una palabra en minúscula
+que no está en el diccionario frena; los nombres propios solo avisan. Cómo se arregla:
+- errata nuestra → se corrige el texto;
+- errata que viene de la agenda importada (`content/events.json`) → se suma a `ERRATAS` en `src/events/importer.ts`
+  (se corrige sola en cada importación; no editar events.json a mano);
+- palabra bien escrita (voseo, comida, préstamo del inglés, hashtag) → se suma a `.cspell/palabras.txt`.
+Nunca sumar una errata a `palabras.txt` para que pase.
+
 ## Lighthouse (CI)
 SEO, accesibilidad y buenas prácticas ≥95 (falla); velocidad ≥85 (avisa). Si baja la velocidad: LCP (foto principal
 con prioridad), JS sin usar, imágenes.

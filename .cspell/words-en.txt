@@ -1,0 +1,36 @@
+# Words that are right in our English pages but not in the English dictionary: Spanish food and culture terms
+# explained to tourists. One per line. Typos do NOT go here.
+aperitivos
+bodegón
+cabeceo
+campeones
+ciegas
+colectiva
+confitería
+cortina
+dulce
+empanadas
+fainá
+fileteado
+fotógrafa
+fugazzeta
+hagamos
+lancha
+leche
+locro
+medialunas
+merienda
+milonga
+milongas
+morcilla
+museo
+muzzarella
+napolitana
+parrilla
+peña
+porteño
+porteños
+provoleta
+pulpería
+tanda
+tandas

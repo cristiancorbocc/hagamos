@@ -1,0 +1,9 @@
+{
+  "version": "0.2",
+  "language": "es,es-ES",
+  "import": ["@cspell/dict-es-es/cspell-ext.json"],
+  "minWordLength": 4,
+  "dictionaryDefinitions": [{ "name": "hagamos", "path": "./.cspell/palabras.txt", "addWords": true }],
+  "dictionaries": ["hagamos"],
+  "ignoreRegExpList": ["Urls", "Email"]
+}

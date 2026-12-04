@@ -5,7 +5,7 @@ import { PHOTO_CREDITS_HREF } from '../photos/eventPhoto';
  * y carga diferida salvo que sea la foto principal de la pantalla (`priority`).
  */
 /** `alt`: qué muestra la foto (para lectores de pantalla y Google Imágenes). Vacío si solo acompaña un título que ya lo dice. */
-export function CardPhoto({ src, illustrative = false, priority = false, alt = '' }: { src: string; illustrative?: boolean; priority?: boolean; alt?: string }) {
+export function CardPhoto({ src, illustrative = false, priority = false, alt = '', en = false }: { src: string; illustrative?: boolean; priority?: boolean; alt?: string; en?: boolean }) {
   return (
     <div className="card-photo">
       <img
@@ -18,8 +18,8 @@ export function CardPhoto({ src, illustrative = false, priority = false, alt = '
         {...(priority ? { fetchPriority: 'high' as const } : {})}
       />
       <a className="photo-credit" href={PHOTO_CREDITS_HREF}>
-        {illustrative ? 'Foto ilustrativa · ' : 'Foto: '}Wikimedia Commons
-        <span className="visually-hidden"> (ver autor y licencia)</span>
+        {en ? (illustrative ? 'Illustrative photo · ' : 'Photo: ') : illustrative ? 'Foto ilustrativa · ' : 'Foto: '}Wikimedia Commons
+        <span className="visually-hidden">{en ? ' (see author and license)' : ' (ver autor y licencia)'}</span>
       </a>
     </div>
   );

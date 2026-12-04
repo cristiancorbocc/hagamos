@@ -233,7 +233,7 @@ function PostCard({ post: p, headingLevel = 2, ev }: { post: Post; headingLevel?
   const track = ev ? { 'data-ev': ev, 'data-ev-type': 'post', 'data-ev-id': p.slug } : {};
   return (
     <article className="card photo-card" aria-labelledby={`post-${p.slug}`}>
-      {postCover(p.slug) && <CardPhoto src={postCover(p.slug)!} />}
+      {postCover(p.slug) && <CardPhoto src={postCover(p.slug)!} en={p.lang === 'en'} />}
       <div className="card-top">
         {p.status === 'draft' && <span className="badge badge--draft">Borrador</span>}
         {(p.tags ?? []).slice(0, 2).map((t) => (
@@ -267,7 +267,7 @@ function PostView({ post }: { post: Post }) {
       <PageHeading title={post.title} />
       {postCover(post.slug) && (
         <div className="detail-photo">
-          <CardPhoto src={postCover(post.slug)!} priority />
+          <CardPhoto src={postCover(post.slug)!} priority en={en} />
         </div>
       )}
       <p className="lead">{post.description}</p>

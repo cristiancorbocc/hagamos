@@ -18,6 +18,8 @@ Leé `docs/PRINCIPIOS.md` (Verdad) y `docs/PLAN_BLOG.md` ("Estándar best-in-cla
 - "Gratis" solo para espacios públicos abiertos (lugares) o si la fuente lo dice (agenda).
 - No copiar textos de otros sitios: verificar el hecho y escribirlo con palabras propias.
 - Traducciones (src/places/en.ts): fieles a la ficha en español, sin agregar datos.
+- Sin faltas: `npm run ortografia` revisa todo el texto en español (ver el skill `hagamos-qa`). Tildes del voseo
+  bien puestas: "andá", "tenés", "reírte".
 
 ## Dónde vive cada cosa
 | Contenido | Archivo | Control |

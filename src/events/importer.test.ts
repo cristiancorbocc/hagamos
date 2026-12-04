@@ -1,5 +1,7 @@
 import { describe, expect, it } from 'vitest';
+import agendaFile from '../../content/events.json';
 import {
+  corregirErratas,
   importFromHtml,
   inWindow,
   dedupeEvents,
@@ -254,5 +256,24 @@ describe('entidades HTML de las fuentes', () => {
     expect(decodeEntities('Rock &amp; tango &#x2013; en vivo')).toBe('Rock & tango – en vivo');
     expect(decodeEntities('&nada;')).toBe('&nada;');
     expect(displayTitle('Exposición &#34;Luis Camnitzer&#34;')).toBe('Exposición "Luis Camnitzer"');
+  });
+});
+
+describe('erratas de las fuentes', () => {
+  it('corrige palabras sueltas y respeta la mayúscula inicial', () => {
+    expect(corregirErratas('Visitas guieadas y una gran catidad de puestos')).toBe('Visitas guiadas y una gran cantidad de puestos');
+    expect(corregirErratas('Turísiticos. Vení a reirte')).toBe('Turísticos. Vení a reírte');
+    expect(corregirErratas('El Dr. Sigmud Freud')).toBe('El Dr. Sigmund Freud');
+  });
+
+  it('no toca palabras que solo contienen la errata', () => {
+    expect(corregirErratas('catidades recatidad')).toBe('catidades recatidad');
+  });
+
+  it('la agenda publicada no tiene erratas conocidas', () => {
+    for (const e of agendaFile) {
+      expect(corregirErratas(e.title)).toBe(e.title);
+      expect(corregirErratas(e.description)).toBe(e.description);
+    }
   });
 });
