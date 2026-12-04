@@ -6,7 +6,7 @@ import { headersFile } from '../seo/meta';
 describe('control de seguridad (pre-deploy-security-gate)', () => {
   it('encuentra secretos con formato conocido y no confunde texto común', () => {
     expect(findSecrets('const k = "AIza' + 'A'.repeat(35) + '"')).toEqual([{ line: 1, name: 'Google API key' }]);
-    expect(findSecrets('x\n-----BEGIN PRIVATE KEY-----')[0]).toMatchObject({ line: 2, name: 'Clave privada' });
+    expect(findSecrets('x\n-----BEGIN ' + 'PRIVATE KEY-----')[0]).toMatchObject({ line: 2, name: 'Clave privada' });
     expect(findSecrets('token: ghp_' + 'a'.repeat(36))[0].name).toBe('Token de GitHub');
     expect(findSecrets('PIXABAY_API_KEY: ${{ secrets.PIXABAY_API_KEY }}')).toEqual([]);
     expect(findSecrets('Planes gratis en Buenos Aires')).toEqual([]);
