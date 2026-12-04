@@ -1,11 +1,11 @@
 {
-  "fetchedAt": "2026-12-04T21:30:50.559Z",
+  "fetchedAt": "2026-12-04T21:43:46.958Z",
   "warning": "sin comentarios: GET https://www.googleapis.com/youtube/v3/commentThreads?part=snippet,replies&maxResults=50&textFormat=plainText&videoId=aLEh1yHYPA8 → Request had insufficient ",
   "account": {
     "viewCount": "736",
     "subscriberCount": "3",
     "hiddenSubscriberCount": false,
-    "videoCount": "9"
+    "videoCount": "10"
   },
   "videos": [
     {
@@ -46,7 +46,7 @@
       "title": "¿Qué hacemos este finde? 5 planes en Buenos Aires #Shorts",
       "publishedAt": "2026-12-04T11:38:53Z",
       "privacy": "public",
-      "viewCount": "103",
+      "viewCount": "123",
       "likeCount": "0",
       "dislikeCount": "0",
       "favoriteCount": "0",
@@ -101,7 +101,7 @@
       "title": "Un domingo en San Telmo #Shorts",
       "publishedAt": "2026-12-03T14:07:42Z",
       "privacy": "public",
-      "viewCount": "235",
+      "viewCount": "237",
       "likeCount": "0",
       "dislikeCount": "0",
       "favoriteCount": "0",
@@ -112,7 +112,7 @@
       "title": "¿Tigre o Jardín Japonés? #Shorts",
       "publishedAt": "2026-12-03T14:07:33Z",
       "privacy": "public",
-      "viewCount": "157",
+      "viewCount": "160",
       "likeCount": "0",
       "dislikeCount": "0",
       "favoriteCount": "0",

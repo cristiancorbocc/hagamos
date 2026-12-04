@@ -1,17 +1,17 @@
 # Tablero de redes
 
-Lo arma el robot en cada turno (scripts/social/tablero.mjs); datos del 2026-12-04 21:28 UTC. Tasa = (likes + comentarios + guardados + compartidos) / alcance en Instagram, y (likes + comentarios + compartidos) / vistas en TikTok. TikTok aparece cuando el dueño ya publicó desde la bandeja.
+Lo arma el robot en cada turno (scripts/social/tablero.mjs); datos del 2026-12-04 21:43 UTC. Tasa = (likes + comentarios + guardados + compartidos) / alcance en Instagram, y (likes + comentarios + compartidos) / vistas en TikTok. TikTok aparece cuando el dueño ya publicó desde la bandeja.
 
 | Publicación | Gancho | Cambio probado | IG alcance | IG guard. / comp. / coment. | IG tasa | TT vistas | TT likes / comp. / coment. | TT tasa |
 |---|---|---|---|---|---|---|---|---|
-| 2026-12-04 18:30 | Con este calor, ¿cuántos reconocés? | Portada con foto de verano en lugar de portada de solo texto, mismo formato adivina | – | – | – | – | – | – |
+| 2026-12-04 18:30 | Con este calor, ¿cuántos reconocés? | Portada con foto de verano en lugar de portada de solo texto, mismo formato adivina | 0 | 0 / 0 / 0 | – | – | – | – |
 | 2026-12-04 17:30 | El Teatro Colón llegó 16 años tarde | Serie “La historia detrás de…” en video (paseo), con una foto por dato y cierre que invita a la ficha del lugar | 0 | 0 / 0 / 0 | – | – | – | – |
 | 2026-12-04 15:30 | Hoy arranca el finde largo y esto es gratis | Gancho de urgencia (solo hoy) en el turno nuevo de las 15:30 | 6 | 0 / 0 / 0 | 0.0 % | 143 | 2 / 0 / 0 | 1.4 % |
-| 2026-12-04 12:30 | ¿Cuántos sacás de 3? | Formato adivina con tres íconos de Buenos Aires y cierre que lleva al mapa | 11 | 0 / 0 / 0 | 0.0 % | – | – | – |
+| 2026-12-04 12:30 | ¿Cuántos sacás de 3? | Formato adivina con tres íconos de Buenos Aires y cierre que lleva al mapa | 12 | 0 / 0 / 0 | 0.0 % | – | – | – |
 | 2026-12-04 08:00 | Finde sin gastar: ¿cuál elegís? | Formato versus con dos planes gratis y turno de las 08:00 | 24 | 1 / 0 / 0 | 4.2 % | – | – | – |
 | 2026-12-03 21:30 | ¿Cuántos sacás de 3? | formato adivina | 116 | 0 / 0 / 0 | 1.7 % | – | – | – |
 | 2026-12-03 19:30 | Plan para hoy: ver caer el sol sobre el agua | Primer video con imágenes filmadas del banco de videos (Pixabay), publicado a la hora del atardecer | 197 | 0 / 0 / 0 | 1.5 % | – | – | – |
-| 2026-12-03 19:30 | ¿Qué hacemos este finde? 5 planes en Buenos Aires | Horario 21 h (pedido del dueño) y pregunta "¿Cuál elegís?" al cierre | 134 | 2 / 0 / 0 | 3.7 % | – | – | – |
+| 2026-12-03 19:30 | ¿Qué hacemos este finde? 5 planes en Buenos Aires | Horario 21 h (pedido del dueño) y pregunta "¿Cuál elegís?" al cierre | 135 | 2 / 0 / 0 | 3.7 % | – | – | – |
 | 2026-12-03 17:30 | Si te gusta esto, andá a esto otro. Qué hacer en Buenos Aires | Serie nueva "Si te gusta X, andá a Y" en el turno de las 19:30, con tema de experiencias y no de agenda | 1 | 0 / 0 / 0 | 0.0 % | 577 | 9 / 2 / 0 | 1.9 % |
 | 2026-12-03 14:15 | Un domingo en San Telmo | fotos originales en alta | 128 | 0 / 0 / 0 | 2.3 % | – | – | – |
 | 2026-12-03 12:30 | Un domingo en San Telmo | formato paseo | – | – | – | – | – | – |

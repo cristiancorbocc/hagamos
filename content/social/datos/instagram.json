@@ -1,12 +1,28 @@
 {
-  "fetchedAt": "2026-12-04T21:28:41.905Z",
+  "fetchedAt": "2026-12-04T21:43:45.236Z",
   "account": {
     "id": "17841440453287173",
     "followers_count": 3,
     "follows_count": 2,
-    "media_count": 12
+    "media_count": 13
   },
   "media": [
+    {
+      "id": "18119491730028353",
+      "caption": "Con este calor, ¿cuántos lugares verdes de Buenos Aires reconocés de muy cerca? Son tres: un estanque con carpas y puentes, miles de rosales junto a un lago y l",
+      "comments_count": 0,
+      "like_count": 0,
+      "media_type": "VIDEO",
+      "permalink": "https://www.instagram.com/reel/Dgiq805hepr/",
+      "timestamp": "2026-12-04T21:29:20+0000",
+      "insights": {
+        "reach": 0,
+        "views": 0,
+        "saved": 0,
+        "shares": 0,
+        "total_interactions": 0
+      }
+    },
     {
       "id": "18609564106065995",
       "caption": "Historia del Teatro Colón: iba a abrir en 1892, para los 400 años de la llegada de Colón a América. Abrió el 25 de mayo de 1908.\n\n🏛️ Antes hubo otro Colón, fre",
@@ -48,7 +64,7 @@
       "permalink": "https://www.instagram.com/reel/DgiCz_bNXRg/",
       "timestamp": "2026-12-04T15:38:38+0000",
       "insights": {
-        "reach": 11,
+        "reach": 12,
         "views": 15,
         "saved": 0,
         "shares": 0,
@@ -112,7 +128,7 @@
       "permalink": "https://www.instagram.com/reel/DggOe3chY75/",
       "timestamp": "2026-12-03T22:42:06+0000",
       "insights": {
-        "reach": 134,
+        "reach": 135,
         "views": 159,
         "saved": 2,
         "shares": 0,
