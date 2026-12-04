@@ -4,6 +4,7 @@
 //      node scripts/photo-pool.mjs --sheet    → además arma hojas de contacto en ./tmp-pool-sheets para revisarlas
 // Para sacar una foto mala: borrá public/fotos/pool/<archivo>.webp, sumá su nombre de Commons a `exclude` del banco
 // y corré de nuevo (repone otra). Genera src/photos/poolIndex.ts (liviano) y src/photos/poolCredits.ts (créditos).
+import { safeDownload } from './lib/media-safety.mjs';
 import fs from 'node:fs';
 import sharp from 'sharp';
 
@@ -61,7 +62,7 @@ for (const [pool, cfg] of Object.entries(CFG.pools)) {
         if (!fs.existsSync(`${OUT}/${id}.webp`)) break;
       }
       try {
-        const buf = Buffer.from(await (await fetch(info.thumburl ?? info.url, { headers: UA })).arrayBuffer());
+        const buf = (await safeDownload(info.thumburl ?? info.url, { headers: UA })).buf;
         await sharp(buf).rotate().resize(640, 400, { fit: 'cover', position: 'attention' }).webp({ quality: 62 }).toFile(`${OUT}/${id}.webp`);
       } catch {
         continue;

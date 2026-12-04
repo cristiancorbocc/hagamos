@@ -69,6 +69,58 @@ export function patterns(obs) {
   return { base, n: obs.length, out };
 }
 
+/** Cómo leer cada red: cuándo salió cada cosa y qué números mira (Facebook no da vistas por API: solo interacciones). */
+export const NETWORKS = {
+  instagram: { label: 'Instagram', items: (d) => d.media ?? [], at: (x) => Date.parse(x.timestamp), views: (x) => x.insights?.views ?? null, inter: (x) => num(x.insights?.total_interactions ?? num(x.like_count) + num(x.comments_count)) + num(x.insights?.saved) },
+  tiktok: { label: 'TikTok', items: (d) => d.videos ?? [], at: (x) => num(x.create_time) * 1000, views: (x) => num(x.view_count), inter: (x) => num(x.like_count) + num(x.comment_count) + num(x.share_count) },
+  youtube: { label: 'YouTube', items: (d) => d.videos ?? [], at: (x) => Date.parse(x.publishedAt), views: (x) => num(x.viewCount), inter: (x) => num(x.likeCount) + num(x.commentCount) },
+  facebook: { label: 'Facebook', items: (d) => d.posts ?? [], at: (x) => Date.parse(x.createdAt), views: () => null, inter: (x) => num(x.reactions) + num(x.comments) + num(x.shares) },
+};
+
+/**
+ * Tablero diario por red (dueño, 04/12/2026: "retroalimentación con los datos para mejorar día a día"): cada
+ * publicación de la cola se une, en cada red, con lo publicado hasta 3 h antes o después de su turno. Desde 24 h
+ * (marcado "parcial" hasta las 48 h). Devuelve, por red, las filas y el promedio.
+ */
+export function byNetwork(entries, data, now = new Date(), minHours = 24) {
+  const out = {};
+  for (const [key, net] of Object.entries(NETWORKS)) {
+    const items = net.items(data[key] ?? {});
+    const rows = [];
+    for (const { stem, post } of entries) {
+      if (post.borrado) continue;
+      const at = Date.parse(`${post.date}T${post.publishAt ?? '12:00'}:00-03:00`);
+      const age = (now.getTime() - at) / 3600000;
+      if (age < minHours) continue;
+      const near = items.filter((x) => Math.abs(net.at(x) - at) <= 3 * 3600000).sort((a, b) => Math.abs(net.at(a) - at) - Math.abs(net.at(b) - at))[0];
+      if (!near) continue;
+      rows.push({ stem, title: post.slides?.[0]?.title ?? stem, formato: post.formato ?? 'placas', views: net.views(near), inter: net.inter(near), partial: age < 48 });
+    }
+    const metric = (r) => r.views ?? r.inter;
+    const avg = rows.length ? rows.reduce((a, r) => a + metric(r), 0) / rows.length : 0;
+    out[key] = { label: net.label, avg, metric: rows.some((r) => r.views !== null) ? 'vistas' : 'interacciones', rows: rows.map((r) => ({ ...r, vsAvg: avg ? metric(r) / avg - 1 : 0 })).sort((a, b) => b.stem.localeCompare(a.stem)) };
+  }
+  return out;
+}
+
+export function networkMarkdown(nets) {
+  const pct = (x) => `${x >= 0 ? '+' : ''}${Math.round(x * 100)} %`;
+  const lines = ['## Tablero diario por red', '', 'Cada publicación contra el promedio de su red (desde 24 h; "parcial" hasta las 48 h). Lo lee `redes-empaquetado` cada mañana para decidir un cambio por red.', ''];
+  for (const n of Object.values(nets)) {
+    lines.push(`### ${n.label} · promedio ${Math.round(n.avg)} ${n.metric} (${n.rows.length} publicaciones)`, '');
+    if (!n.rows.length) {
+      lines.push('Todavía sin publicaciones unidas con 24 h o más.', '');
+      continue;
+    }
+    lines.push('| Publicación | Formato | Vistas | Interacciones | Contra el promedio |', '|---|---|---|---|---|');
+    for (const r of n.rows.slice(0, 8)) lines.push(`| ${r.stem}${r.partial ? ' (parcial)' : ''} · ${r.title} | ${r.formato} | ${r.views ?? '—'} | ${r.inter} | ${pct(r.vsAvg)} |`);
+    const best = [...n.rows].sort((a, b) => b.vsAvg - a.vsAvg)[0];
+    const worst = [...n.rows].sort((a, b) => a.vsAvg - b.vsAvg)[0];
+    lines.push('', `Mejor: ${best.stem} (${pct(best.vsAvg)}). Peor: ${worst.stem} (${pct(worst.vsAvg)}).`, '');
+  }
+  return lines.join('\n');
+}
+
 /** Veredicto honesto: con menos de 3 publicaciones por grupo, es una pista, no una conclusión. */
 export const verdict = (g) => (g.n < 3 ? 'pista (pocas publicaciones)' : g.vsBase >= 0.2 ? 'gana: repetir y escalar' : g.vsBase <= -0.2 ? 'pierde: probar otra cosa' : 'empata');
 
@@ -95,6 +147,9 @@ if (process.argv[1]?.endsWith('postmortem.mjs')) {
   const csvRows = existsSync(csvDir) ? readdirSync(csvDir).filter((f) => f.endsWith('.csv')).flatMap((f) => parseCsv(readFileSync(`${csvDir}/${f}`, 'utf8'))) : [];
   const tt = readJson('content/social/datos/tiktok.json', {});
   const result = patterns(observations(entries, tt.videos ?? [], csvRows));
-  writeFileSync('content/social/postmortem.md', postmortemMarkdown(result));
+  const data = Object.fromEntries(Object.keys(NETWORKS).map((k) => [k, readJson(`content/social/datos/${k}.json`, {})]));
+  writeFileSync('content/social/postmortem.md', `${postmortemMarkdown(result)}
+${networkMarkdown(byNetwork(entries, data))}
+`);
   console.log(`post-mortem: ${result.n} publicaciones con 48 h o más`);
 }

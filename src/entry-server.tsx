@@ -41,7 +41,8 @@ import './events/agendaData';
 import { addDays, inWindow, todayInBuenosAires } from './events/importer';
 import { WEEKEND_FEED_PATH, weekendFeed } from './events/calendar';
 import { SITE_URL } from './config/site';
-import { headersFile, llmsTxt, renderDocument, robotsTxt, seoPages, sitemapXml } from './seo/meta';
+import { PLACES } from './places/places';
+import { headersFile, llmsTxt, renderDocument, robotsTxt, securityTxt, seoPages, sitemapXml } from './seo/meta';
 
 /** Almacenamiento vacío que no guarda nada: el HTML pre-renderizado nunca tiene datos ni avisos de un visitante. */
 const emptyStore = () => ({
@@ -65,4 +66,4 @@ export function weekendFeedFile(): [string, string] {
   return [WEEKEND_FEED_PATH, weekendFeed(CURRENT_EVENTS, days, SITE_URL)];
 }
 
-export { AGENDA_EVENTS, AVAILABLE_MISSIONS, POSTS, photoCoverage, headersFile, llmsTxt, markdownFiles, openDataFiles, renderDocument, robotsTxt, seoPages, sitemapXml };
+export { AGENDA_EVENTS, AVAILABLE_MISSIONS, PLACES, POSTS, photoCoverage, headersFile, llmsTxt, markdownFiles, openDataFiles, renderDocument, robotsTxt, securityTxt, seoPages, sitemapXml };

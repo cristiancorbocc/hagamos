@@ -2,6 +2,7 @@
 // que la portada de la guía) con el título encima. La usan WhatsApp, redes y Google Discover (pide 1200 px de ancho).
 // Uso: node scripts/og-posts.mjs [--force]   → escribe public/og/blog/<slug>.jpg (solo las que faltan, o todas con --force)
 // blog.test.tsx exige que cada guía publicada tenga la suya.
+import { safeDownload } from './lib/media-safety.mjs';
 import { existsSync, mkdirSync, readdirSync, readFileSync } from 'node:fs';
 import sharp from 'sharp';
 import { textPath, textWidth } from './lib/archivo.mjs';
@@ -45,7 +46,7 @@ async function photo(slug) {
   ).then((x) => x.json());
   const info = Object.values(r.query?.pages ?? {})[0]?.imageinfo?.[0];
   if (!info) return null;
-  return Buffer.from(await (await fetch(info.thumburl ?? info.url, { headers: UA })).arrayBuffer());
+  return (await safeDownload(info.thumburl ?? info.url, { headers: UA })).buf;
 }
 
 let made = 0;

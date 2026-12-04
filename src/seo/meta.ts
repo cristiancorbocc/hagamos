@@ -1022,11 +1022,14 @@ export function headersFile(indexing = INDEXING_ENABLED): string {
   return [
     '# Generado por scripts/prerender.mjs (no editar a mano).',
     '/*',
-    "  Content-Security-Policy: default-src 'self'; script-src 'self' https://static.cloudflareinsights.com https://www.googletagmanager.com; style-src 'self'; img-src 'self' data: https://tile.openstreetmap.org https://*.google-analytics.com https://*.googletagmanager.com; font-src 'self'; connect-src 'self' https://api.open-meteo.com https://cloudflareinsights.com https://*.google-analytics.com https://*.analytics.google.com https://www.googletagmanager.com; object-src 'none'; base-uri 'self'; form-action 'self'; frame-ancestors 'none'",
+    "  Content-Security-Policy: default-src 'self'; script-src 'self' https://static.cloudflareinsights.com https://www.googletagmanager.com; style-src 'self'; img-src 'self' data: https://tile.openstreetmap.org https://*.google-analytics.com https://*.googletagmanager.com; font-src 'self'; connect-src 'self' https://api.open-meteo.com https://cloudflareinsights.com https://*.google-analytics.com https://*.analytics.google.com https://www.googletagmanager.com; object-src 'none'; base-uri 'self'; form-action 'self'; frame-ancestors 'none'; upgrade-insecure-requests",
     '  X-Content-Type-Options: nosniff',
     '  Referrer-Policy: strict-origin-when-cross-origin',
     '  Permissions-Policy: geolocation=(), camera=(), microphone=(), payment=(), usb=(), interest-cohort=()',
     '  X-Frame-Options: DENY',
+    // HSTS sin preload (reversible). En el panel de Cloudflare queda apagado para no mandarlo dos veces.
+    '  Strict-Transport-Security: max-age=31536000; includeSubDomains',
+    '  Cross-Origin-Opener-Policy: same-origin',
     ...(indexing ? [] : ['  X-Robots-Tag: noindex, nofollow']),
     '',
     '/assets/*',
@@ -1045,6 +1048,23 @@ export function headersFile(indexing = INDEXING_ENABLED): string {
     '# El service worker nunca se cachea: así cada publicación nueva llega a quien tiene el acceso directo.',
     '/sw.js',
     '  Cache-Control: no-cache',
+    '',
+    '/.well-known/security.txt',
+    '  Content-Type: text/plain; charset=utf-8',
+    '',
+  ].join('\n');
+}
+
+/**
+ * /.well-known/security.txt (RFC 9116): a quién avisar si alguien encuentra una falla de seguridad. Se regenera en
+ * cada build, así Expires nunca vence (360 días después de la build; la norma pide menos de un año).
+ */
+export function securityTxt(now = new Date()): string {
+  return [
+    `Contact: mailto:${CONTACT_EMAIL}`,
+    `Expires: ${new Date(now.getTime() + 360 * 86400000).toISOString()}`,
+    'Preferred-Languages: es, en',
+    `Canonical: ${SITE_URL}/.well-known/security.txt`,
     '',
   ].join('\n');
 }

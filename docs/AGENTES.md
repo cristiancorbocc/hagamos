@@ -20,7 +20,7 @@ sube arriba de todo lo que necesita al dueño (las líneas con 👤).
 Cada agente publica solo si `npm run check` da verde. Si no, descarta sus cambios y lo anota.
 
 ### Equipo de redes (desde el 03/12/2026)
-El social media manager es el jefe: decide el plan y aprueba. Llama a siete especialistas dentro de su misma sesión de las 06:00, así que no suman rutinas ni costo fijo:
+El social media manager es el jefe: decide el plan y aprueba. Llama a cinco especialistas dentro de su misma sesión de las 06:00, así que no suman rutinas ni costo fijo:
 
 | Especialista | Qué hace |
 |---|---|
@@ -28,10 +28,7 @@ El social media manager es el jefe: decide el plan y aprueba. Llama a siete espe
 | `redes-produccion` (Producción) | Convierte el plan en publicaciones: gancho, guion, datos verificados del sitio y fuentes |
 | `redes-diseno` (Diseño) | Estilo, placas, zonas seguras y legibilidad; mira la hoja y corrige |
 | `redes-edicion` (Edición y posproducción) | Ritmo, duración, movimiento y música de cada video |
-| `redes-instagram` (Instagram) | Reel, texto que invita a guardar y mandar, hashtags, historias y respuestas |
-| `redes-facebook` (Facebook) | Texto propio para un público de 35 a 65, link clicable, qué va y qué no; mira la calidad como se ve en un celular común |
-| `redes-tiktok` (TikTok) | Gancho del primer segundo, título, texto y horario |
-| `redes-youtube` (YouTube) | Título que se busca, descripción, qué va y qué no (lo que vence rápido no va) |
+| `redes-empaquetado` (las cuatro redes, desde el 04/12/2026) | Feedback diario por red con el tablero de `postmortem.md` (un cambio por red por día) y empaquetado de Instagram, TikTok, YouTube y Facebook, cada una con sus reglas |
 
 Trabajan como equipo: reunión diaria con pizarrón compartido (`content/social/equipo/pizarron.md`), revisión cruzada y retro los lunes, todo con datos de las redes y del sitio. Ver `docs/EQUIPO_REDES.md`. Las instrucciones de cada uno están en `.claude/agents/redes-*.md`. Las reglas de marca y contenido son una sola, las de `social-media-manager.md`.
 
@@ -46,7 +43,7 @@ Tres áreas, un responsable por tarea. Si dos agentes podrían hacer lo mismo, m
 | | `redes-produccion` | Dentro del SMM | Guion, datos con fuente, B-roll | Diseño y publicación |
 | | `redes-diseno` | Dentro del SMM | Cuadro fijo (placas) | Ritmo y audio |
 | | `redes-edicion` | Dentro del SMM | Versión animada, ritmo, audio | Textos |
-| | `redes-instagram`, `-tiktok`, `-youtube`, `-facebook` | Dentro del SMM | Empaquetado y SEO de su red | Las otras redes |
+| | `redes-empaquetado` | Dentro del SMM | Feedback diario y empaquetado de las 4 redes | Producción y diseño |
 | **Producto (web)** | Rutina "mejora diaria" | Nube, 09:00 | Lugares, fotos, UX, blog, código nuevo | Agenda y redes |
 | | `curador-agenda` | Nube, 08:00 | `content/curated-events.json` (agenda investigada) | Código |
 | | `analista-seo-geo` | Nube, lun y jue | Prioridades (`content/seo/prioridades.md`) y títulos/descripciones de páginas existentes | Páginas nuevas (las hace la mejora diaria) |
@@ -62,8 +59,8 @@ Tres áreas, un responsable por tarea. Si dos agentes podrían hacer lo mismo, m
 - **Guardián vs. mejora diaria** (los dos tocan código): el guardián solo arregla lo roto y la seguridad; no suma
   funciones. Lo nuevo es de la mejora diaria.
 - **Seguridad sin dueño**: ahora es del guardián, sin sumar un agente ni una rutina (costo cero).
-- **Propuesta pendiente del dueño**: unir los cuatro especialistas por red en uno solo (`redes-empaquetado`) con una
-  sección por red. Hacen el mismo trabajo con reglas distintas; uniéndolos, el SMM llama 1 agente en vez de 4 por día.
+- **Cuatro especialistas por red → `redes-empaquetado`** (aprobado por el dueño, 04/12/2026): un solo agente con una
+  sección por red (nada de lo que sabía cada uno se perdió) y un feedback diario por red con datos. El SMM llama 1 agente en vez de 4.
 
 Todos leen la marca (`docs/PRINCIPIOS.md`, `docs/REDES_PLAYBOOK.md` §2) y `content/learnings-log.md`, y escriben ahí lo
 que sirve a los demás.
@@ -101,3 +98,10 @@ Un lugar nuevo no está terminado hasta que:
 6. Si su tipo tiene lista (`src/places/typePages.ts`, /lugares/tipo/…), entra solo; jazz va por id (sumalo a `ids`). Cuando un tipo sin lista llega a 5 lugares (peñas, stand-up, terrazas), se le arma la suya con intro propia. El grupo del filtro (comer, noche, cultura, aire libre, actividades) sale del tipo (`groupOf`); un tipo nuevo tiene que estar ahí o el typecheck falla.
 7. Si el lugar tiene ficha en inglés (`src/places/en.ts`, /en/places/…) y cambia su ficha en español, se actualiza la traducción (sin agregar datos). Si un lugar sale del sitio, sale también de `en.ts` (el test lo exige).
 La investigación cruda de cada tanda queda en `content/research/`.
+
+## Revisión always-on (04/12/2026)
+El dueño pidió que la optimización del sitio y la revisión a detalle de todos los planes sea permanente ("no debe
+quedar nada afuera"). `node scripts/revision-rotativa.mjs` ordena los 282 ítems (47 planes, lugares y guías) por su
+última revisión y deja el lote del día en `content/producto/revision.md`. La rutina **mejora diaria** revisa 10 por día
+(paso 3 de su prompt) y les pone la fecha de hoy: el ciclo completo es de ~29 días y vuelve a empezar. Lo que no tiene
+foto muestra la placa de marca (`BrandPlaca`), nunca un hueco.

@@ -3,6 +3,7 @@
 //   Lugares: node scripts/place-photos.mjs scripts/place-photos.json
 //   (La agenda, el blog y el inicio usan el banco de scripts/photo-pool.mjs.)
 // "position" (opcional) fija el encuadre del recorte (por ejemplo "bottom"). Cada foto se recorta a 16:10 y se achica a 640×400 en WebP (~30 kB). El crédito (autor, licencia, link) es obligatorio.
+import { safeDownload } from './lib/media-safety.mjs';
 import fs from 'node:fs';
 import sharp from 'sharp';
 
@@ -20,7 +21,7 @@ for (const c of list) {
   const md = info.extmetadata ?? {};
   const license = md.LicenseShortName?.value ?? '';
   if (!/^(CC0|CC BY|Public domain)/i.test(license) || /NC|ND/.test(license)) { console.log('licencia no apta', c.id, license); continue; }
-  const buf = Buffer.from(await (await fetch(info.thumburl ?? info.url, { headers: UA })).arrayBuffer());
+  const buf = (await safeDownload(info.thumburl ?? info.url, { headers: UA })).buf;
   await sharp(buf).rotate().resize(640, 400, { fit: 'cover', position: c.position ?? 'attention' }).webp({ quality: 62 }).toFile(`${OUT}/${c.id}.webp`);
   const artist =
     (md.Artist?.value ?? '')

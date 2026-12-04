@@ -17,9 +17,16 @@ export function CardPhoto({ src, illustrative = false, priority = false, alt = '
         decoding="async"
         {...(priority ? { fetchPriority: 'high' as const } : {})}
       />
-      <a className="photo-credit" href={PHOTO_CREDITS_HREF}>
-        {en ? (illustrative ? 'Illustrative photo · ' : 'Photo: ') : illustrative ? 'Foto ilustrativa · ' : 'Foto: '}Wikimedia Commons
-        <span className="visually-hidden">{en ? ' (see author and license)' : ' (ver autor y licencia)'}</span>
+      {/* Crédito casi imperceptible (dueño, 04/12/2026): un © chico que lleva a autor y licencia de cada foto. */}
+      <a
+        className="photo-credit"
+        href={PHOTO_CREDITS_HREF}
+        title={en ? (illustrative ? 'Illustrative photo · Wikimedia Commons' : 'Photo: Wikimedia Commons') : illustrative ? 'Foto ilustrativa · Wikimedia Commons' : 'Foto: Wikimedia Commons'}
+      >
+        <span aria-hidden="true">©</span>
+        <span className="visually-hidden">
+          {en ? (illustrative ? 'Illustrative photo' : 'Photo') : illustrative ? 'Foto ilustrativa' : 'Foto'}: Wikimedia Commons{en ? ' (see author and license)' : ' (ver autor y licencia)'}
+        </span>
       </a>
     </div>
   );

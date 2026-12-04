@@ -1,7 +1,7 @@
 import { describe, expect, it } from 'vitest';
 // @ts-expect-error módulo JS de scripts sin tipos
 import { FORBIDDEN_FILES, findSecrets, headerProblems, securityTxtProblems } from '../../scripts/security/gate.mjs';
-import { headersFile } from '../seo/meta';
+import { headersFile, securityTxt } from '../seo/meta';
 
 describe('control de seguridad (pre-deploy-security-gate)', () => {
   it('encuentra secretos con formato conocido y no confunde texto común', () => {
@@ -17,8 +17,21 @@ describe('control de seguridad (pre-deploy-security-gate)', () => {
     for (const f of ['src/config/site.ts', 'package.json', '.env.example.md']) expect(FORBIDDEN_FILES.test(f), f).toBe(false);
   });
 
-  it('las cabeceras que publicamos pasan el control', () => {
-    expect(headerProblems(headersFile())).toEqual([]);
+  it('las cabeceras que publicamos pasan el control, con HSTS y aislamiento de ventana', () => {
+    const h = headersFile();
+    expect(headerProblems(h, { hsts: true })).toEqual([]);
+    expect(h).toMatch(/Strict-Transport-Security: max-age=31536000; includeSubDomains\n/);
+    expect(h).not.toMatch(/preload/);
+    expect(h).toMatch(/Cross-Origin-Opener-Policy: same-origin/);
+    expect(h).toMatch(/upgrade-insecure-requests/);
+  });
+
+  it('el security.txt que generamos cumple RFC 9116 y no vence', () => {
+    const now = new Date('2026-12-04T12:00:00Z');
+    const txt = securityTxt(now);
+    expect(securityTxtProblems(txt, now)).toEqual([]);
+    expect(txt).toMatch(/^Contact: mailto:chehagamos@gmail\.com$/m);
+    expect(txt).toMatch(/^Canonical: https:\/\/www\.chehagamos\.com\/\.well-known\/security\.txt$/m);
   });
 
   it('detecta una CSP floja o cabeceras faltantes', () => {

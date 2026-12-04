@@ -1,5 +1,6 @@
 import { Fragment } from 'react';
 import { EventActions } from '../components/EventActions';
+import { BrandPlaca } from '../components/BrandPlaca';
 import { CardPhoto } from '../components/CardPhoto';
 import { eventPhoto } from '../photos/eventPhoto';
 import { PageHeading } from '../components/PageHeading';
@@ -10,7 +11,7 @@ import { todayInBuenosAires, type AgendaEvent } from '../events/importer';
 import { zoneOf } from '../events/zones';
 import { Link, useRouter } from '../router';
 
-/** Página propia de una actividad: lo que se comparte por WhatsApp trae gente a la app, no a la fuente. */
+/** Página propia de una actividad: lo que se comparte por WhatsApp trae gente al sitio, no a la fuente. */
 export function EventDetailPage({ id, events = AGENDA_EVENTS, now }: { id: string; events?: readonly AgendaEvent[]; now?: Date }) {
   const { previous } = useRouter();
   const today = todayInBuenosAires(now ?? new Date());
@@ -43,11 +44,9 @@ export function EventDetailPage({ id, events = AGENDA_EVENTS, now }: { id: strin
         {e.free === true && <span className="badge badge--free">Gratis</span>}
       </div>
       <PageHeading title={displayTitle(e.title)} className="detail-title" />
-      {photo && (
       <div className="detail-photo">
-         <CardPhoto src={photo.src} illustrative={photo.illustrative} alt={photo.illustrative ? '' : (e.venue ?? '')} priority />
+        {photo ? <CardPhoto src={photo.src} illustrative={photo.illustrative} alt={photo.illustrative ? '' : (e.venue ?? '')} priority /> : <BrandPlaca kind={e.category} where={e.barrio ?? e.venue} seed={e.id} />}
       </div>
-      )}
       <p className="lead event-when-lead">
         {formatDates(e, today)}
         {nextTime && ` · ${nextTime}`}

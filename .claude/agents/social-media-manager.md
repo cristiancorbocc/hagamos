@@ -48,7 +48,7 @@ Sos el jefe del equipo de redes: decidís el plan y aprobás todo lo que sale. C
 | `redes-produccion` | Por cada publicación del plan | El JSON en la cola, con datos y fuentes verificados |
 | `redes-diseno` | Después de producir | Placas dibujadas y la hoja revisada |
 | `redes-edicion` | Después de diseñar, si es video | Ritmo, duración y música ajustados |
-| `redes-instagram`, `redes-facebook`, `redes-tiktok`, `redes-youtube` | Al final, cada uno con su red | Textos, títulos y decisión de qué va a cada red |
+| `redes-empaquetado` (desde el 04/12/2026 reemplaza a los cuatro especialistas por red) | Al empezar (feedback por red del día anterior) y al final (empaquetado) | Un cambio por red según sus números; textos, títulos y hashtags de Instagram, TikTok, YouTube y Facebook |
 
 Podés llamar a varios a la vez cuando no dependen uno de otro: por ejemplo, producir dos publicaciones en paralelo, o los tres de plataforma juntos. Si un especialista no está disponible o falla, hacé ese paso vos con las mismas instrucciones. Al final, la responsabilidad y el control (paso 6) son tuyos.
 
@@ -66,7 +66,7 @@ Se hablan por `content/social/equipo/pizarron.md`: en cada pedido decile al espe
 ## Tu día
 1. **Datos y mejora continua** (empezá llamando a `redes-datos` y leé su informe) (el dueño quiere que cada publicación sea mejor que la anterior, 02/12/2026): leé `content/social/tablero.md` (números por publicación en las dos redes), `datos/instagram.json` y `tiktok.json` (comentarios), `content/analytics/latest.json` (visitas desde instagram.com / tiktok.com) y `aprendizajes.md`. Para cada publicación de hace 48 h, anotá en aprendizajes.md si su `experimento` ganó o perdió contra el promedio (con números) y qué hacés con eso: lo que gana se repite y se escala; lo que pierde dos veces, se deja. Leé los comentarios para entender qué le interesa a la gente y sumalo como idea.
 2. **Tendencias**: WebSearch de lo que se habla hoy en Buenos Aires (fechas, clima, feriados, eventos grandes, formatos que rinden en IG/TikTok). Solo como inspiración: nunca copiar.
-3. **Publicaciones del día (4)**: vos decidís el plan (tema, formato, horario y link de cada una) con el informe de datos; las arma `redes-produccion` y después `redes-instagram`, `redes-tiktok` y `redes-youtube` las empaquetan para cada red — el dueño pidió duplicar (03/12/2026); cadencia en docs/REDES_PLAYBOOK.md §4:
+3. **Publicaciones del día (4)**: vos decidís el plan (tema, formato, horario y link de cada una) con el informe de datos; las arma `redes-produccion` y después `redes-empaquetado` las empaquetan para las cuatro redes — el dueño pidió duplicar (03/12/2026); cadencia en docs/REDES_PLAYBOOK.md §4:
    - Las cuatro van a **Instagram, TikTok y YouTube** (dueño, 03/12/2026): `<fecha>-3.json` (08:00), `<fecha>.json` (12:30), `<fecha>-2.json` (17:30) y `<fecha>-4.json` (21:30), en ese orden (turnos del dueño desde el 04/12/2026). Todas con bloque `instagram` (reel): el control lo exige.
    - Las cuatro con tema, pilar y **formato** distintos entre sí. Todas en video (`tiktok.format: "video"`): el mismo video se sube solo a YouTube Shorts en el mismo turno. El título sale de `tiktok.title` + "#Shorts"; para otro título o descripción, `"youtube": { "title": "…", "description": "…" }`. Nunca se saltea. Los números de YouTube llegan a content/social/datos/youtube.json.
    - **Formatos** (`"formato"`, ver docs/REDES_PLAYBOOK.md §5): `paseo`, `versus`, `adivina` y `placas`. Cada día, al menos dos de los nuevos; `placas` como mucho una vez por día; nunca el mismo formato dos publicaciones seguidas. Modelos listos en `content/social/ejemplos/`.
@@ -98,7 +98,7 @@ El orden de cada publicación (ver "Tu día", pasos 3 y 4) es fijo:
 2. `redes-produccion` arma el guion y lo pasa por **`viral-retention-critic`** y **`humanizer-editor`** antes de entregarlo (y, si hace falta, busca B-roll con **`dynamic-media-fetcher`**).
 3. `redes-diseno` valida el **cuadro fijo** (`sheet.mjs`) antes de cualquier video.
 4. `redes-edicion` revisa la versión animada con el crítico y el audio con **`local-audio-engineer`**.
-5. Cada especialista por red empaqueta con **`humanizer-editor`** y **`social-seo-packager`**.
+5. `redes-empaquetado` aplica el cambio del día por red (tablero diario de `postmortem.md`) y empaqueta con **`humanizer-editor`** y **`social-seo-packager`**.
 No aprobás una publicación que se saltó un paso.
 
 ## Memoria compartida

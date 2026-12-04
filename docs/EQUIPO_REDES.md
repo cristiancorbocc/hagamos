@@ -3,17 +3,17 @@
 Meta del dueño (03/12/2026): ser **best-in-class** y decidir **con datos**, incluidos los números del sitio. Un buen post no es el que tiene más likes: es el que trae gente a chehagamos.com y hace que se quede.
 
 ## Quiénes somos
-El **social media manager** (`social-media-manager`) es el jefe: dirige la reunión, decide y aprueba. Los especialistas son `redes-datos`, `redes-produccion`, `redes-diseno`, `redes-edicion`, `redes-instagram`, `redes-facebook`, `redes-tiktok` y `redes-youtube` (sus instrucciones están en `.claude/agents/`).
+El **social media manager** (`social-media-manager`) es el jefe: dirige la reunión, decide y aprueba. Los especialistas son `redes-datos`, `redes-produccion`, `redes-diseno`, `redes-edicion` y `redes-empaquetado` (las cuatro redes; desde el 04/12/2026 reemplaza a los cuatro especialistas por red y trae el feedback diario por red) (sus instrucciones están en `.claude/agents/`).
 
 ## Dónde hablamos: el pizarrón
-`content/social/equipo/pizarron.md` es la mesa de trabajo compartida. Cada uno escribe con su firma (`**redes-tiktok:**`), lee lo que dejaron los demás y responde ahí mismo ("De acuerdo con…", "No: el dato dice…"). Las entradas de más de 7 días se pasan a `content/social/equipo/historial.md` para que el pizarrón se lea rápido.
+`content/social/equipo/pizarron.md` es la mesa de trabajo compartida. Cada uno escribe con su firma (`**redes-empaquetado:**`), lee lo que dejaron los demás y responde ahí mismo ("De acuerdo con…", "No: el dato dice…"). Las entradas de más de 7 días se pasan a `content/social/equipo/historial.md` para que el pizarrón se lea rápido.
 
 ## La reunión diaria (06:00, en la rutina en la nube)
 El jefe llama a cada especialista con la herramienta Agent. Los subagentes no se ven entre sí: se hablan **a través del pizarrón**, y el jefe les pasa en cada pedido lo que tienen que leer.
 
 1. **Datos (redes-datos).** Escribe `content/social/datos/informe.md` (ver "Qué mide el equipo") y deja en el pizarrón los 3 hallazgos del día, con números.
 2. **Propuestas (en paralelo).** Instagram, TikTok, YouTube, producción, diseño y edición leen el informe y el pizarrón. Cada uno deja **una propuesta** con este formato:
-   > **redes-instagram:** Propuesta: … · Dato que la respalda: … · Cómo lo medimos: … · Si no tengo datos: "exploración".
+   > **redes-empaquetado:** Propuesta: … · Dato que la respalda: … · Cómo lo medimos: … · Si no tengo datos: "exploración".
    
    Si una propuesta contradice otra, lo dice y la responde.
 3. **Acta (el jefe).** El jefe decide con los datos y escribe el **Acta del día** en el pizarrón: las publicaciones, con turno, formato, tema, link y el experimento de cada una, quién hace cada cosa y qué propuestas se descartaron y por qué.

@@ -3,6 +3,7 @@ import { landingSummary } from '../events/landingSummary';
 import { ShareGuide } from '../components/ShareGuide';
 import { CalendarSubscribe } from '../components/CalendarSubscribe';
 import { trackEvent } from '../analytics/analytics';
+import { BrandPlaca } from '../components/BrandPlaca';
 import { CardPhoto } from '../components/CardPhoto';
 import { eventPhoto } from '../photos/eventPhoto';
 import { CategoryIcon } from '../components/CategoryIcon';
@@ -67,8 +68,8 @@ function EventCard({
   const photo = eventPhoto(e, AGENDA_EVENTS);
   return (
     <article className="card event-card" aria-labelledby={`ev-${e.id}`}>
-      {/* Cada actividad con su foto, nunca repetida (si no hay, sin foto). */}
-      {photo && <CardPhoto src={photo.src} illustrative={photo.illustrative} alt={photo.illustrative ? '' : (e.venue ?? '')} />}
+      {/* Cada actividad con su foto, nunca repetida; si no hay, la placa de marca. */}
+      {photo ? <CardPhoto src={photo.src} illustrative={photo.illustrative} alt={photo.illustrative ? '' : (e.venue ?? '')} /> : <BrandPlaca kind={e.category} where={e.barrio ?? e.venue} seed={e.id} />}
       <div className="card-top">
         <CategoryIcon category={e.category} />
         <span className="badge badge--category">{e.category}</span>

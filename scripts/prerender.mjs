@@ -25,6 +25,8 @@ writeFileSync(join(dist, 'sitemap.xml'), server.sitemapXml(pages, today));
 writeFileSync(join(dist, 'robots.txt'), server.robotsTxt());
 writeFileSync(join(dist, 'llms.txt'), server.llmsTxt(server.AVAILABLE_MISSIONS, server.CURRENT_EVENTS));
 writeFileSync(join(dist, '_headers'), server.headersFile());
+mkdirSync(join(dist, '.well-known'), { recursive: true });
+writeFileSync(join(dist, '.well-known', 'security.txt'), server.securityTxt());
 
 // Guías en Markdown para modelos de lenguaje: /blog/<slug>.md y /llms-full.txt.
 const markdown = server.markdownFiles(server.AVAILABLE_MISSIONS);

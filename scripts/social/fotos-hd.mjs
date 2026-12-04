@@ -5,6 +5,7 @@
 // es una foto que se va a ver mal, y el control de calidad (calidad.mjs) frena la publicación.
 import { existsSync, mkdirSync, readFileSync, writeFileSync } from 'node:fs';
 import sharp from 'sharp';
+import { safeDownload } from '../lib/media-safety.mjs';
 
 const CACHE = '.cache/fotos-hd';
 const UA = { 'user-agent': 'CheHagamosBot/1.0 (https://www.chehagamos.com)' };
@@ -46,10 +47,10 @@ export async function hdPhoto(sitePath) {
     const info = Object.values(r.query?.pages ?? {})[0]?.imageinfo?.[0];
     if (!info) return `public${sitePath}`;
     // Si el original es más chico que lo pedido, Commons devuelve el original.
-    const res = await fetch(info.thumburl ?? info.url, { headers: UA });
-    if (!res.ok) return `public${sitePath}`;
+    // Descarga segura (media-supply-chain-sanitizer): solo Commons, tipo real de imagen y tamaño máximo.
+    const got = await safeDownload(info.thumburl ?? info.url, { headers: UA });
     mkdirSync(CACHE, { recursive: true });
-    const buf = await sharp(Buffer.from(await res.arrayBuffer())).rotate().jpeg({ quality: 94, mozjpeg: true }).toBuffer();
+    const buf = await sharp(got.buf).rotate().jpeg({ quality: 94, mozjpeg: true }).toBuffer();
     writeFileSync(out, buf);
     return out;
   } catch {

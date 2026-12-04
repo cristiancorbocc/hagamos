@@ -51,3 +51,27 @@ describe('post-mortem de redes (analytics-postmortem)', () => {
     expect(matchByTime(post('2026-12-03', '08:00', 'paseo', 'x'), videos)).toBeNull();
   });
 });
+
+describe('tablero diario por red', () => {
+  it('une cada publicación con lo publicado en cada red cerca de su turno y lo compara con el promedio de la red', async () => {
+    // @ts-expect-error módulo JS de scripts sin tipos
+    const { byNetwork, networkMarkdown } = await import('../../scripts/social/postmortem.mjs');
+    const entries = [
+      { stem: '2026-12-01', post: { date: '2026-12-01', publishAt: '12:30', slides: [{ title: 'A' }] } },
+      { stem: '2026-12-01-2', post: { date: '2026-12-01', publishAt: '17:30', slides: [{ title: 'B' }] } },
+      { stem: '2026-12-04', post: { date: '2026-12-04', publishAt: '12:30', slides: [{ title: 'Nueva' }] } },
+    ];
+    const ts = (d: string) => Math.floor(Date.parse(d) / 1000);
+    const data = {
+      tiktok: { videos: [{ create_time: ts('2026-12-01T15:40:00Z'), view_count: 300, like_count: 1 }, { create_time: ts('2026-12-01T20:35:00Z'), view_count: 100 }] },
+      facebook: { posts: [{ createdAt: '2026-12-01T15:31:00Z', reactions: 4, comments: 1, shares: 1 }] },
+    };
+    const nets = byNetwork(entries, data, new Date('2026-12-04T16:00:00Z'));
+    expect(nets.tiktok.rows.map((r: { stem: string }) => r.stem)).toEqual(['2026-12-01-2', '2026-12-01']);
+    expect(nets.tiktok.avg).toBe(200);
+    expect(nets.tiktok.rows[1].vsAvg).toBeCloseTo(0.5);
+    expect(nets.facebook.metric).toBe('interacciones');
+    expect(nets.youtube.rows).toEqual([]);
+    expect(networkMarkdown(nets)).toContain('### TikTok · promedio 200 vistas');
+  });
+});

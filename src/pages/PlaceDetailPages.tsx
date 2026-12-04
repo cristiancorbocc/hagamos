@@ -1,8 +1,10 @@
 import { BLOG_TAGS, postPath, postText, visiblePosts, type Post } from '../blog/posts';
 import { Breadcrumbs } from '../components/Breadcrumbs';
+import { BrandPlaca } from '../components/BrandPlaca';
 import { CardPhoto } from '../components/CardPhoto';
 import { PageHeading } from '../components/PageHeading';
 import { PlaceCard } from '../components/PlaceCard';
+import { guideShareUrl } from '../components/ShareGuide';
 import { AGENDA_EVENTS, agendaPath, displayTitle, filterEvents, formatDates, sortByNext } from '../events/agenda';
 import { todayInBuenosAires } from '../events/importer';
 import { barrioOf, barrioSlug } from '../events/zones';
@@ -130,7 +132,7 @@ function PlaceDetail({ place: p }: { place: Place }) {
         {hasBarrioPage ? <Link to={barrioPath(barrioSlug(p.barrio))}>{p.barrio}</Link> : p.barrio} · {p.zone}
       </p>
       <div className="detail-photo">
-        {p.photo !== false && <CardPhoto src={placePhotoSrc(p.id)} illustrative={p.photoIllustrative} alt={`${p.name}, ${p.barrio}`} priority />}
+        {p.photo !== false ? <CardPhoto src={placePhotoSrc(p.id)} illustrative={p.photoIllustrative} alt={`${p.name}, ${p.barrio}`} priority /> : <BrandPlaca kind={p.kind} where={p.barrio} seed={p.id} />}
       </div>
       <p className="lead">{p.why}</p>
       {d && <p>{d.about}</p>}
@@ -142,6 +144,18 @@ function PlaceDetail({ place: p }: { place: Place }) {
       <p className="card-actions">
         <a className="btn btn--primary" href={placeMapUrl(p)} target="_blank" rel="noopener noreferrer" data-ev="directions_click" data-ev-type="place" data-ev-id={p.id}>
           Cómo llegar<span className="visually-hidden"> (se abre en otra pestaña)</span>
+        </a>
+        <a
+          className="btn btn--secondary"
+          href={`https://wa.me/?text=${encodeURIComponent(`Che, ¿vamos a ${p.name} (${p.barrio})?\n${guideShareUrl(placePath(p.id), 'whatsapp', 'lugar')}`)}`}
+          target="_blank"
+          rel="noopener noreferrer"
+          data-ev="share"
+          data-ev-type="place"
+          data-ev-id={p.id}
+          data-ev-label="whatsapp"
+        >
+          Mandar al grupo<span className="visually-hidden"> por WhatsApp (se abre en otra pestaña)</span>
         </a>
       </p>
       <p className="agenda-source">

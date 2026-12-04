@@ -1,4 +1,5 @@
 import { useEffect } from 'react';
+import { BrandPlaca } from '../components/BrandPlaca';
 import { CardPhoto } from '../components/CardPhoto';
 import { PageHeading } from '../components/PageHeading';
 import { CONTACT_EMAIL } from '../config/site';
@@ -96,7 +97,7 @@ function EnPlaceCard({ p, priority = false }: { p: Place; priority?: boolean }) 
   const en = EN_PLACES[p.id]!;
   return (
     <article className="card place-card" aria-labelledby={`en-${p.id}`}>
-      {p.photo !== false && <CardPhoto en src={placePhotoSrc(p.id)} alt={`${p.name}, ${p.barrio}`} priority={priority} />}
+      {p.photo !== false ? <CardPhoto en src={placePhotoSrc(p.id)} alt={`${p.name}, ${p.barrio}`} priority={priority} /> : <BrandPlaca kind={p.kind} where={p.barrio} seed={p.id} />}
       <div className="card-top">
         <span className="badge badge--category">{EN_KIND[p.kind]}</span>
         {p.free && <span className="badge badge--free">Free</span>}
@@ -184,7 +185,7 @@ function EnPlaceDetail({ id }: { id: string }) {
         {p.barrio}
         {p.zone === 'Escapadas' ? '' : ', Buenos Aires'}
       </p>
-      <div className="detail-photo">{p.photo !== false && <CardPhoto en src={placePhotoSrc(p.id)} illustrative={p.photoIllustrative} alt={`${p.name}, ${p.barrio}`} priority />}</div>
+      <div className="detail-photo">{p.photo !== false ? <CardPhoto en src={placePhotoSrc(p.id)} illustrative={p.photoIllustrative} alt={`${p.name}, ${p.barrio}`} priority /> : <BrandPlaca kind={p.kind} where={p.barrio} seed={p.id} />}</div>
       <p className="lead">{en.why}</p>
       <p>{en.about}</p>
       <p className="tip">

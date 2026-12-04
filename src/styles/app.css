@@ -3121,22 +3121,140 @@ h3,
   object-fit: cover;
 }
 
+/* Crédito casi imperceptible: un © de 24 px (lo mínimo tocable) que lleva a autor y licencia. */
 .photo-credit {
   position: absolute;
-  right: var(--s2);
-  bottom: var(--s2);
-  padding: 2px 6px;
-  border-radius: 4px;
-  background: rgb(0 0 0 / 55%);
-  color: #fff;
-  font-size: 0.6875rem;
+  right: 6px;
+  bottom: 6px;
+  display: grid;
+  place-items: center;
+  width: 24px;
+  height: 24px;
+  border-radius: 50%;
+  background: rgb(0 0 0 / 28%);
+  color: rgb(255 255 255 / 80%);
+  font-size: 0.75rem;
+  line-height: 1;
   z-index: 1;
   text-decoration: none;
+  opacity: 0.75;
 }
 
 .photo-credit:hover,
 .photo-credit:focus-visible {
-  text-decoration: underline;
+  opacity: 1;
+  background: rgb(0 0 0 / 60%);
+}
+
+/* ---------- Placa de marca (lo que no tiene foto) ---------- */
+
+.brand-placa {
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
+  gap: 2px;
+  padding: var(--s4);
+  isolation: isolate;
+  font-family: var(--font-display);
+  --placa-bg: #ff4a1c;
+  --placa-fg: #121212;
+  --placa-accent: #ffc21a;
+
+  background: var(--placa-bg);
+  color: var(--placa-fg);
+}
+
+.brand-placa::before,
+.brand-placa::after {
+  content: '';
+  position: absolute;
+  z-index: -1;
+  border-radius: 50%;
+  background: var(--placa-accent);
+}
+
+.brand-placa::before {
+  top: -38%;
+  right: -10%;
+  width: 46%;
+  aspect-ratio: 1;
+}
+
+.brand-placa::after {
+  top: 12%;
+  right: 30%;
+  width: 9%;
+  aspect-ratio: 1;
+  opacity: 0.85;
+}
+
+.brand-placa--carbon {
+  --placa-bg: #1d1b1a;
+  --placa-fg: #fff7f2;
+  --placa-accent: #ff4a1c;
+}
+
+.brand-placa--amarillo {
+  --placa-bg: #ffc21a;
+  --placa-fg: #121212;
+  --placa-accent: #ff4a1c;
+}
+
+.brand-placa--crema {
+  --placa-bg: #fff7f2;
+  --placa-fg: #121212;
+  --placa-accent: #ff4a1c;
+}
+
+.brand-placa__kind {
+  max-width: 70%;
+  font-size: clamp(1.375rem, 5.5vw, 1.75rem);
+  font-weight: 800;
+  line-height: 1.05;
+  letter-spacing: -0.02em;
+  text-wrap: balance;
+}
+
+.brand-placa__where {
+  font-size: 0.8125rem;
+  font-weight: 600;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  opacity: 0.8;
+}
+
+/* Composición 2: el círculo grande abajo a la derecha, el chico arriba. */
+.brand-placa--v1::before {
+  top: auto;
+  bottom: -45%;
+  right: -12%;
+  width: 52%;
+}
+
+.brand-placa--v1::after {
+  top: 14%;
+  right: 12%;
+  width: 7%;
+}
+
+/* Composición 3: una media luna arriba a la izquierda del texto. */
+.brand-placa--v2::before {
+  top: -30%;
+  right: auto;
+  left: 48%;
+  width: 40%;
+}
+
+.brand-placa--v2::after {
+  top: auto;
+  bottom: 18%;
+  right: 8%;
+  width: 11%;
+}
+
+/* En una grilla, la crema no se pierde contra el fondo oscuro ni contra el claro. */
+.brand-placa--crema {
+  box-shadow: inset 0 0 0 1px rgb(0 0 0 / 6%);
 }
 
 .photo-credits {
