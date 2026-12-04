@@ -1,0 +1,33 @@
+{
+  "instagram": {
+    "id": "18609564106065995",
+    "permalink": "https://www.instagram.com/reel/DgikFaOhpvC/",
+    "at": "2026-12-04T20:29:28.331Z"
+  },
+  "stories": {
+    "ids": [
+      "18133989587509991"
+    ],
+    "at": "2026-12-04T20:30:09.824Z"
+  },
+  "tiktok": {
+    "publish_id": "v_inbox_url~v2.7715548346391496710",
+    "mode": "bandeja",
+    "format": "video",
+    "at": "2026-12-04T20:30:10.869Z"
+  },
+  "facebook": {
+    "id": "1871623687171300",
+    "url": "https://www.facebook.com/reel/1871623687171300",
+    "format": "reel",
+    "at": "2026-12-04T20:30:22.708Z"
+  },
+  "youtube": {
+    "id": "dQvTPRVHqMw",
+    "url": "https://www.youtube.com/shorts/dQvTPRVHqMw",
+    "privacy": "public",
+    "requested": "public",
+    "locked": false,
+    "at": "2026-12-04T20:30:25.342Z"
+  }
+}
