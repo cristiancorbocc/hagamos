@@ -1,0 +1,8 @@
+# Reloj del robot de redes: ver worker.mjs y README.md. Las crons van en UTC (Buenos Aires = UTC−3).
+name = "reloj-redes"
+main = "worker.mjs"
+compatibility_date = "2026-12-01"
+workers_dev = false
+
+[triggers]
+crons = ["57 10,0 * * *", "12 11,1 * * *", "27 13,15,18,20,21,23 * * *", "42 13,15,18,20,21,23 * * *"]
