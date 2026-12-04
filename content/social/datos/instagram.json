@@ -1,5 +1,5 @@
 {
-  "fetchedAt": "2026-12-04T00:09:08.586Z",
+  "fetchedAt": "2026-12-04T01:11:56.477Z",
   "account": {
     "id": "17841440453287173",
     "followers_count": 2,
@@ -16,8 +16,8 @@
       "permalink": "https://www.instagram.com/reel/DggOqkFBvJB/",
       "timestamp": "2026-12-03T22:43:41+0000",
       "insights": {
-        "reach": 1,
-        "views": 3,
+        "reach": 4,
+        "views": 5,
         "saved": 0,
         "shares": 0,
         "total_interactions": 0
@@ -27,16 +27,16 @@
       "id": "17995964442073000",
       "caption": "Qué hacer en Buenos Aires este finde (4 al 6 de diciembre): 5 planes, los gratis primero.\n\n🍝 Festival de Cocina Italiana: sáb y dom, 12 a 23 h, Hipódromo de Pa",
       "comments_count": 0,
-      "like_count": 0,
+      "like_count": 1,
       "media_type": "VIDEO",
       "permalink": "https://www.instagram.com/reel/DggOe3chY75/",
       "timestamp": "2026-12-03T22:42:06+0000",
       "insights": {
-        "reach": 2,
-        "views": 3,
+        "reach": 10,
+        "views": 14,
         "saved": 0,
         "shares": 0,
-        "total_interactions": 0
+        "total_interactions": 1
       }
     },
     {

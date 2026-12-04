@@ -1,5 +1,5 @@
 {
-  "fetchedAt": "2026-12-04T00:09:10.867Z",
+  "fetchedAt": "2026-12-04T01:13:28.783Z",
   "warning": "sin comentarios: GET https://www.googleapis.com/youtube/v3/commentThreads?part=snippet,replies&maxResults=50&textFormat=plainText&videoId=aLEh1yHYPA8 → Request had insufficient ",
   "account": {
     "viewCount": "0",
@@ -24,7 +24,7 @@
       "title": "Decime cuánto calor hace y te digo qué hacer en Buenos Aires #Shorts",
       "publishedAt": "2026-12-03T14:07:45Z",
       "privacy": "public",
-      "viewCount": "8",
+      "viewCount": "10",
       "likeCount": "0",
       "dislikeCount": "0",
       "favoriteCount": "0",
@@ -35,7 +35,7 @@
       "title": "¿Adiviná dónde es? #Shorts",
       "publishedAt": "2026-12-03T14:07:42Z",
       "privacy": "public",
-      "viewCount": "206",
+      "viewCount": "255",
       "likeCount": "2",
       "dislikeCount": "0",
       "favoriteCount": "0",
