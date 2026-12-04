@@ -1,6 +1,6 @@
 {
   "_nota": "Guion del video POV hecho con Remotion (referencia para el dueño, 04/12/2026). Datos de src/places/places.ts; fotos = ids de Wikimedia Commons del sitio (las baja en alta scripts/preparar.mjs). Sin precios ni horarios.",
-  "gancho": { "etiqueta": "POV", "lineas": ["vienen amigos", "de afuera"], "remate": ["y te toca", "hacer de guía"] },
+  "gancho": { "etiqueta": "POV:", "lineas": ["vienen amigos", "de afuera"], "remate": ["y te toca", "hacer de guía"] },
   "paradas": [
     {
       "antes": "Café en el",

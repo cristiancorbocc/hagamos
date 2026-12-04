@@ -1,0 +1,44 @@
+{
+  "_nota": "Referencia 2 (04/12/2026): fotos de Pexels (content/social/banco/pexels.json). Datos de src/places/places.ts: los cuatro tienen free: true; Caminito 'con tango en la calle'; la Feria de San Telmo 'los domingos'. Sin precios ni horarios.",
+  "gancho": { "etiqueta": "Buenos Aires", "lineas": ["4 planes que", "parecen de viaje"], "remate": ["y son", "gratis"] },
+  "paradas": [
+    {
+      "antes": "Tango en la calle en",
+      "nombre": "Caminito",
+      "barrio": "La Boca",
+      "fotos": [
+        { "id": "pexels-13143243", "foco": "50% 40%" },
+        { "id": "pexels-8242975", "foco": "50% 55%" }
+      ]
+    },
+    {
+      "antes": "Los domingos, la feria de",
+      "nombre": "San Telmo",
+      "barrio": "San Telmo",
+      "fotos": [
+        { "id": "pexels-38148585", "foco": "50% 50%" },
+        { "id": "pexels-38148586", "foco": "50% 45%" }
+      ]
+    },
+    {
+      "antes": "La flor gigante de metal",
+      "nombre": "Floralis",
+      "barrio": "Recoleta",
+      "fotos": [
+        { "id": "pexels-13284100", "foco": "50% 50%" },
+        { "id": "pexels-17362545", "foco": "50% 40%", "girar": true }
+      ]
+    },
+    {
+      "antes": "Atardecer en los diques de",
+      "nombre": "Puerto Madero",
+      "barrio": "Puerto Madero",
+      "fotos": [
+        { "id": "pexels-30901869", "foco": "50% 50%" },
+        { "id": "pexels-22690858", "foco": "50% 50%" }
+      ]
+    }
+  ],
+  "cierre": { "lineas": ["Guardalo", "para el finde"], "sitio": "chehagamos.com" },
+  "musica": { "id": "latin-industries", "desde": 0.383, "bpm": 123 }
+}

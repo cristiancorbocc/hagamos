@@ -25,12 +25,12 @@ const Gancho: React.FC<{ g: Guion }> = ({ g }) => {
       <AbsoluteFill style={{ justifyContent: 'center', alignItems: 'flex-start', padding: '0 90px', fontFamily: FUENTE }}>
         <Golpe desde={0}>
           <div style={{ backgroundColor: BRAND, color: PAPER, fontWeight: 900, fontSize: 96, padding: '6px 34px', borderRadius: 18, transform: 'rotate(-4deg)', marginBottom: 34 }}>
-            {g.gancho.etiqueta}:
+            {g.gancho.etiqueta}
           </div>
         </Golpe>
         {g.gancho.lineas.map((l, k) => (
           <Golpe key={l} desde={golpe(1 + k, bpm)}>
-            <div style={{ color: PAPER, fontWeight: 900, fontSize: 132, lineHeight: 1.02, letterSpacing: -3, textShadow: sombraTexto }}>{l}</div>
+            <div style={{ color: PAPER, fontWeight: 900, fontSize: Math.min(132, Math.floor(1500 / l.length)), lineHeight: 1.02, letterSpacing: -3, textShadow: sombraTexto, whiteSpace: 'nowrap' }}>{l}</div>
           </Golpe>
         ))}
         <div style={{ marginTop: 30 }}>
@@ -73,8 +73,8 @@ const BloqueParada: React.FC<{ p: Parada; bpm: number }> = ({ p, bpm }) => {
           <div style={{ color: PAPER, fontWeight: 700, fontSize: 64, textShadow: sombraTexto, marginBottom: 6 }}>{p.antes}</div>
         </Golpe>
         <Golpe desde={golpe(1, bpm)}>
-          <div style={{ fontWeight: 900, letterSpacing: -4, lineHeight: 1.05 }}>
-            <Resaltado desde={golpe(1, bpm) + 2} tamaño={178}>
+          <div style={{ fontWeight: 900, letterSpacing: -4, lineHeight: 1.05, whiteSpace: 'nowrap' }}>
+            <Resaltado desde={golpe(1, bpm) + 2} tamaño={Math.min(178, Math.floor(1350 / p.nombre.length))}>
               {p.nombre}
             </Resaltado>
           </div>
