@@ -1,6 +1,7 @@
 // Control de calidad antes de publicar o responder en redes. Si algo falla, no sale.
 // El control profundo (que cada link y cada dato exista en el sitio) está en src/social/cola.test.ts.
 
+import { existsSync, readFileSync } from 'node:fs';
 import { formatoErrors } from './formatPlan.mjs';
 import { trackById } from './musica.mjs';
 import { vozProblems } from './voz.mjs';
@@ -22,13 +23,19 @@ export const HISTORY_PILLAR = 'Lugar con historia';
 /** Desde esta fecha: cada dato con foto, todo en video (también a YouTube) y el cierre lleva al sitio. */
 export const NIVEL_PRO = '2026-12-04';
 /**
- * Desde esta fecha, cero créditos visibles en redes (dueño, 04/12/2026): nada de Wikimedia Commons; fotos del banco
- * sin créditos (public/fotos/libres/, cuadros de videos de Pixabay) y clips de Pixabay. Ver content/social/banco/.
+ * Cero créditos visibles (dueño, 04/12/2026), con la verdad primero: Pixabay casi no tiene Buenos Aires (al buscar
+ * "obelisco" o "puerto madero" devuelve Dubái, Japón o Río). Por eso:
+ * - Escena genérica (lluvia, bar, música en la calle, fuego, picnic, café): foto del banco sin créditos
+ *   (public/fotos/libres/), solo si está marcada "apto" en content/social/banco/libre.json (alguien la miró).
+ * - Lugar concreto de Buenos Aires: la foto del sitio (/lugares/…), con su crédito chico, hasta que haya una propia o
+ *   sin atribución de ESE lugar. Nunca una toma de otra ciudad presentada como Buenos Aires.
  */
-export const SIN_CREDITOS = '2026-12-05';
-/** Foto del banco sin créditos. */
-/** La única pieza de esa fecha armada antes de la regla (08:00 del 05/12, con prueba A/B en curso): sale como está. */
-const ANTES_DE_LA_REGLA = (p) => p.date === '2026-12-05' && p.publishAt === '08:00';
+const BANCO = 'content/social/banco/libre.json';
+let aptas;
+export function fotoLibreApta(foto) {
+  aptas ??= new Set(existsSync(BANCO) ? JSON.parse(readFileSync(BANCO, 'utf8')).medios.filter((m) => m.apto).map((m) => m.foto) : []);
+  return aptas.has(foto);
+}
 export const LIBRE = /^\/fotos\/libres\/[a-z0-9-]+\.jpg$/;
 /** Adjetivos de folleto: en una historia, el valor lo cuentan los hechos. */
 const MARKETING = /imperdible|incre[ií]ble|m[aá]gic[oa]|espectacular|inolvidable|no te lo pod[eé]s perder|[uú]nic[oa] en el mundo|joya|experiencia [uú]nica|sumergite|vibrante/i;
@@ -73,7 +80,7 @@ export function validatePost(p) {
     if (s.title && s.title.length > 70) e.push(`placa ${i + 1}: title de más de 70 caracteres`);
     const libre = LIBRE.test(s.photo ?? '');
     if (s.photo && !libre && !/^\/(lugares|fotos\/pool)\/[a-z0-9-]+\.webp$/.test(s.photo)) e.push(`placa ${i + 1}: la foto tiene que ser del sitio o del banco sin créditos`);
-    if (s.photo && !libre && (p.date ?? '') >= SIN_CREDITOS && !ANTES_DE_LA_REGLA(p)) e.push(`placa ${i + 1}: desde el ${SIN_CREDITOS} las redes van sin créditos visibles: usá una foto de public/fotos/libres/ (content/social/banco/libre.json), no de Commons`);
+    if (libre && !fotoLibreApta(s.photo)) e.push(`placa ${i + 1}: ${s.photo} no está marcada "apto" en ${BANCO} (mirala antes: que muestre lo que dice la placa)`);
     if (s.photo && !libre && !s.credit) e.push(`placa ${i + 1}: foto sin crédito`);
     if (libre && s.credit) e.push(`placa ${i + 1}: las fotos del banco sin créditos no llevan crédito en pantalla`);
     for (const t of [s.title, s.subtitle, ...(s.lines ?? [])]) if (t && APP.test(t)) e.push(`placa ${i + 1}: dice “app”`);

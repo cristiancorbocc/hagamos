@@ -5,8 +5,9 @@
 //   videos en alta: se baja el clip (descarga segura, media-safety.mjs), ffmpeg saca un cuadro y sharp lo recodifica sin
 //   metadatos. Los videos se usan tal cual en los formatos (slides[i].video; los baja video.mjs al armar).
 // - Corre en GitHub Actions (ahí están la clave PIXABAY_API_KEY y ffmpeg): .github/workflows/banco-libre.yml.
-// - Sale: public/fotos/libres/<id>.jpg y content/social/banco/libre.json. Cada entrada nace con "lugar": null; quien la
-//   use para un lugar concreto tiene que MIRAR el cuadro y confirmar que es ese lugar (una toma genérica es ilustrativa).
+// - Sale: public/fotos/libres/<id>.jpg y content/social/banco/libre.json. Cada entrada nace sin "apto": se puede usar
+//   recién cuando alguien MIRA el cuadro y le pone "apto": true y un "tema" (la escena que de verdad muestra). Pixabay
+//   casi no tiene Buenos Aires: "lugar" queda null y ninguna toma se presenta como un lugar de la ciudad.
 //
 //   node scripts/social/banco-libre.mjs [--por-busqueda 3] [--maximo 90]
 import { execFileSync } from 'node:child_process';
@@ -96,7 +97,8 @@ if (process.argv[1]?.endsWith('banco-libre.mjs')) {
   const per = arg('--por-busqueda', 3);
   const max = arg('--maximo', 90);
   const queries = JSON.parse(readFileSync(BUSQUEDAS, 'utf8')).busquedas;
-  let bank = existsSync(BANCO) ? JSON.parse(readFileSync(BANCO, 'utf8')).medios : [];
+  const prev = existsSync(BANCO) ? JSON.parse(readFileSync(BANCO, 'utf8')) : {};
+  let bank = prev.medios ?? [];
   mkdirSync(FOTOS, { recursive: true });
   mkdirSync('.cache/banco', { recursive: true });
   let added = 0;
@@ -129,6 +131,6 @@ if (process.argv[1]?.endsWith('banco-libre.mjs')) {
     }
   }
   mkdirSync('content/social/banco', { recursive: true });
-  writeFileSync(BANCO, `${JSON.stringify({ actualizado: new Date().toISOString().slice(0, 10), fuente: 'Pixabay', medios: bank }, null, 2)}\n`);
+  writeFileSync(BANCO, `${JSON.stringify({ ...prev, actualizado: new Date().toISOString().slice(0, 10), fuente: 'Pixabay', medios: bank }, null, 2)}\n`);
   console.log(`Banco: ${bank.length} medios (${added} nuevos)`);
 }

@@ -17,7 +17,10 @@
       "foto": "/fotos/libres/px-269960-buenos-aires.jpg",
       "licencia": "Pixabay (sin atribución)",
       "lugar": null,
-      "fotoSize": "1080×1920"
+      "fotoSize": "1080×1920",
+      "revisado": "2026-12-04",
+      "apto": true,
+      "tema": "músico callejero en la vereda"
     },
     {
       "id": "px-254787-buenos-aires",
@@ -34,7 +37,9 @@
       "foto": "/fotos/libres/px-254787-buenos-aires.jpg",
       "licencia": "Pixabay (sin atribución)",
       "lugar": null,
-      "fotoSize": "1080×1920"
+      "fotoSize": "1080×1920",
+      "revisado": "2026-12-04",
+      "apto": false
     },
     {
       "id": "px-7399-buenos-aires",
@@ -51,7 +56,9 @@
       "foto": "/fotos/libres/px-7399-buenos-aires.jpg",
       "licencia": "Pixabay (sin atribución)",
       "lugar": null,
-      "fotoSize": "1920×1080"
+      "fotoSize": "1920×1080",
+      "revisado": "2026-12-04",
+      "apto": false
     },
     {
       "id": "px-296958-buenos-aires-city",
@@ -68,7 +75,9 @@
       "foto": "/fotos/libres/px-296958-buenos-aires-city.jpg",
       "licencia": "Pixabay (sin atribución)",
       "lugar": null,
-      "fotoSize": "1080×1920"
+      "fotoSize": "1080×1920",
+      "revisado": "2026-12-04",
+      "apto": false
     },
     {
       "id": "px-3149-buenos-aires-city",
@@ -85,7 +94,9 @@
       "foto": "/fotos/libres/px-3149-buenos-aires-city.jpg",
       "licencia": "Pixabay (sin atribución)",
       "lugar": null,
-      "fotoSize": "1920×1080"
+      "fotoSize": "1920×1080",
+      "revisado": "2026-12-04",
+      "apto": false
     },
     {
       "id": "px-9464-buenos-aires-city",
@@ -102,7 +113,9 @@
       "foto": "/fotos/libres/px-9464-buenos-aires-city.jpg",
       "licencia": "Pixabay (sin atribución)",
       "lugar": null,
-      "fotoSize": "1920×1080"
+      "fotoSize": "1920×1080",
+      "revisado": "2026-12-04",
+      "apto": false
     },
     {
       "id": "px-250395-buenos-aires-night",
@@ -119,7 +132,9 @@
       "foto": "/fotos/libres/px-250395-buenos-aires-night.jpg",
       "licencia": "Pixabay (sin atribución)",
       "lugar": null,
-      "fotoSize": "1080×1920"
+      "fotoSize": "1080×1920",
+      "revisado": "2026-12-04",
+      "apto": false
     },
     {
       "id": "px-283431-buenos-aires-night",
@@ -136,7 +151,9 @@
       "foto": "/fotos/libres/px-283431-buenos-aires-night.jpg",
       "licencia": "Pixabay (sin atribución)",
       "lugar": null,
-      "fotoSize": "1080×1920"
+      "fotoSize": "1080×1920",
+      "revisado": "2026-12-04",
+      "apto": false
     },
     {
       "id": "px-3134-buenos-aires-night",
@@ -153,7 +170,9 @@
       "foto": "/fotos/libres/px-3134-buenos-aires-night.jpg",
       "licencia": "Pixabay (sin atribución)",
       "lugar": null,
-      "fotoSize": "1920×1080"
+      "fotoSize": "1920×1080",
+      "revisado": "2026-12-04",
+      "apto": false
     },
     {
       "id": "px-10859-obelisco-buenos-aires",
@@ -170,7 +189,9 @@
       "foto": "/fotos/libres/px-10859-obelisco-buenos-aires.jpg",
       "licencia": "Pixabay (sin atribución)",
       "lugar": null,
-      "fotoSize": "1920×1080"
+      "fotoSize": "1920×1080",
+      "revisado": "2026-12-04",
+      "apto": false
     },
     {
       "id": "px-3520-obelisco-buenos-aires",
@@ -187,7 +208,9 @@
       "foto": "/fotos/libres/px-3520-obelisco-buenos-aires.jpg",
       "licencia": "Pixabay (sin atribución)",
       "lugar": null,
-      "fotoSize": "1920×1080"
+      "fotoSize": "1920×1080",
+      "revisado": "2026-12-04",
+      "apto": false
     },
     {
       "id": "px-2114-obelisco-buenos-aires",
@@ -204,7 +227,9 @@
       "foto": "/fotos/libres/px-2114-obelisco-buenos-aires.jpg",
       "licencia": "Pixabay (sin atribución)",
       "lugar": null,
-      "fotoSize": "1920×1080"
+      "fotoSize": "1920×1080",
+      "revisado": "2026-12-04",
+      "apto": false
     },
     {
       "id": "px-39220-caminito-la-boca",
@@ -221,7 +246,9 @@
       "foto": "/fotos/libres/px-39220-caminito-la-boca.jpg",
       "licencia": "Pixabay (sin atribución)",
       "lugar": null,
-      "fotoSize": "1920×1080"
+      "fotoSize": "1920×1080",
+      "revisado": "2026-12-04",
+      "apto": false
     },
     {
       "id": "px-175183-caminito-la-boca",
@@ -238,7 +265,9 @@
       "foto": "/fotos/libres/px-175183-caminito-la-boca.jpg",
       "licencia": "Pixabay (sin atribución)",
       "lugar": null,
-      "fotoSize": "1920×1080"
+      "fotoSize": "1920×1080",
+      "revisado": "2026-12-04",
+      "apto": false
     },
     {
       "id": "px-46133-caminito-la-boca",
@@ -255,7 +284,9 @@
       "foto": "/fotos/libres/px-46133-caminito-la-boca.jpg",
       "licencia": "Pixabay (sin atribución)",
       "lugar": null,
-      "fotoSize": "1920×1080"
+      "fotoSize": "1920×1080",
+      "revisado": "2026-12-04",
+      "apto": false
     },
     {
       "id": "px-137209-puerto-madero",
@@ -272,7 +303,9 @@
       "foto": "/fotos/libres/px-137209-puerto-madero.jpg",
       "licencia": "Pixabay (sin atribución)",
       "lugar": null,
-      "fotoSize": "1080×1920"
+      "fotoSize": "1080×1920",
+      "revisado": "2026-12-04",
+      "apto": false
     },
     {
       "id": "px-136212-puerto-madero",
@@ -289,7 +322,9 @@
       "foto": "/fotos/libres/px-136212-puerto-madero.jpg",
       "licencia": "Pixabay (sin atribución)",
       "lugar": null,
-      "fotoSize": "1080×1920"
+      "fotoSize": "1080×1920",
+      "revisado": "2026-12-04",
+      "apto": false
     },
     {
       "id": "px-46821-puerto-madero",
@@ -306,7 +341,9 @@
       "foto": "/fotos/libres/px-46821-puerto-madero.jpg",
       "licencia": "Pixabay (sin atribución)",
       "lugar": null,
-      "fotoSize": "1920×1080"
+      "fotoSize": "1920×1080",
+      "revisado": "2026-12-04",
+      "apto": false
     },
     {
       "id": "px-137126-puente-de-la-mujer",
@@ -323,7 +360,9 @@
       "foto": "/fotos/libres/px-137126-puente-de-la-mujer.jpg",
       "licencia": "Pixabay (sin atribución)",
       "lugar": null,
-      "fotoSize": "1920×1080"
+      "fotoSize": "1920×1080",
+      "revisado": "2026-12-04",
+      "apto": false
     },
     {
       "id": "px-120556-puente-de-la-mujer",
@@ -340,7 +379,9 @@
       "foto": "/fotos/libres/px-120556-puente-de-la-mujer.jpg",
       "licencia": "Pixabay (sin atribución)",
       "lugar": null,
-      "fotoSize": "1920×1080"
+      "fotoSize": "1920×1080",
+      "revisado": "2026-12-04",
+      "apto": false
     },
     {
       "id": "px-220121-puente-de-la-mujer",
@@ -357,7 +398,9 @@
       "foto": "/fotos/libres/px-220121-puente-de-la-mujer.jpg",
       "licencia": "Pixabay (sin atribución)",
       "lugar": null,
-      "fotoSize": "1920×1080"
+      "fotoSize": "1920×1080",
+      "revisado": "2026-12-04",
+      "apto": false
     },
     {
       "id": "px-13788-buenos-aires-tango",
@@ -374,7 +417,9 @@
       "foto": "/fotos/libres/px-13788-buenos-aires-tango.jpg",
       "licencia": "Pixabay (sin atribución)",
       "lugar": null,
-      "fotoSize": "1920×1080"
+      "fotoSize": "1920×1080",
+      "revisado": "2026-12-04",
+      "apto": false
     },
     {
       "id": "px-4753-buenos-aires-tango",
@@ -391,7 +436,10 @@
       "foto": "/fotos/libres/px-4753-buenos-aires-tango.jpg",
       "licencia": "Pixabay (sin atribución)",
       "lugar": null,
-      "fotoSize": "1920×1080"
+      "fotoSize": "1920×1080",
+      "revisado": "2026-12-04",
+      "apto": true,
+      "tema": "cielo nublado"
     },
     {
       "id": "px-49523-buenos-aires-tango",
@@ -408,7 +456,10 @@
       "foto": "/fotos/libres/px-49523-buenos-aires-tango.jpg",
       "licencia": "Pixabay (sin atribución)",
       "lugar": null,
-      "fotoSize": "1920×1080"
+      "fotoSize": "1920×1080",
+      "revisado": "2026-12-04",
+      "apto": true,
+      "tema": "cielo nublado"
     },
     {
       "id": "px-254450-palermo-buenos-aires",
@@ -425,7 +476,9 @@
       "foto": "/fotos/libres/px-254450-palermo-buenos-aires.jpg",
       "licencia": "Pixabay (sin atribución)",
       "lugar": null,
-      "fotoSize": "1920×1080"
+      "fotoSize": "1920×1080",
+      "revisado": "2026-12-04",
+      "apto": false
     },
     {
       "id": "px-48473-palermo-buenos-aires",
@@ -442,7 +495,10 @@
       "foto": "/fotos/libres/px-48473-palermo-buenos-aires.jpg",
       "licencia": "Pixabay (sin atribución)",
       "lugar": null,
-      "fotoSize": "1920×1080"
+      "fotoSize": "1920×1080",
+      "revisado": "2026-12-04",
+      "apto": true,
+      "tema": "cerveza en vaso"
     },
     {
       "id": "px-127117-palermo-buenos-aires",
@@ -459,7 +515,9 @@
       "foto": "/fotos/libres/px-127117-palermo-buenos-aires.jpg",
       "licencia": "Pixabay (sin atribución)",
       "lugar": null,
-      "fotoSize": "1920×1080"
+      "fotoSize": "1920×1080",
+      "revisado": "2026-12-04",
+      "apto": false
     },
     {
       "id": "px-45830-recoleta-buenos-aires",
@@ -476,7 +534,9 @@
       "foto": "/fotos/libres/px-45830-recoleta-buenos-aires.jpg",
       "licencia": "Pixabay (sin atribución)",
       "lugar": null,
-      "fotoSize": "1920×1080"
+      "fotoSize": "1920×1080",
+      "revisado": "2026-12-04",
+      "apto": false
     },
     {
       "id": "px-137231-recoleta-buenos-aires",
@@ -493,7 +553,9 @@
       "foto": "/fotos/libres/px-137231-recoleta-buenos-aires.jpg",
       "licencia": "Pixabay (sin atribución)",
       "lugar": null,
-      "fotoSize": "1920×1080"
+      "fotoSize": "1920×1080",
+      "revisado": "2026-12-04",
+      "apto": false
     },
     {
       "id": "px-107130-recoleta-buenos-aires",
@@ -510,7 +572,9 @@
       "foto": "/fotos/libres/px-107130-recoleta-buenos-aires.jpg",
       "licencia": "Pixabay (sin atribución)",
       "lugar": null,
-      "fotoSize": "1920×1080"
+      "fotoSize": "1920×1080",
+      "revisado": "2026-12-04",
+      "apto": false
     },
     {
       "id": "px-129855-san-telmo",
@@ -527,7 +591,9 @@
       "foto": "/fotos/libres/px-129855-san-telmo.jpg",
       "licencia": "Pixabay (sin atribución)",
       "lugar": null,
-      "fotoSize": "1920×1080"
+      "fotoSize": "1920×1080",
+      "revisado": "2026-12-04",
+      "apto": false
     },
     {
       "id": "px-179231-san-telmo",
@@ -544,7 +610,9 @@
       "foto": "/fotos/libres/px-179231-san-telmo.jpg",
       "licencia": "Pixabay (sin atribución)",
       "lugar": null,
-      "fotoSize": "1920×1080"
+      "fotoSize": "1920×1080",
+      "revisado": "2026-12-04",
+      "apto": false
     },
     {
       "id": "px-30084-san-telmo",
@@ -561,7 +629,9 @@
       "foto": "/fotos/libres/px-30084-san-telmo.jpg",
       "licencia": "Pixabay (sin atribución)",
       "lugar": null,
-      "fotoSize": "1920×1080"
+      "fotoSize": "1920×1080",
+      "revisado": "2026-12-04",
+      "apto": false
     },
     {
       "id": "px-213102-avenida-9-de-julio",
@@ -578,7 +648,9 @@
       "foto": "/fotos/libres/px-213102-avenida-9-de-julio.jpg",
       "licencia": "Pixabay (sin atribución)",
       "lugar": null,
-      "fotoSize": "1920×1080"
+      "fotoSize": "1920×1080",
+      "revisado": "2026-12-04",
+      "apto": false
     },
     {
       "id": "px-187422-avenida-9-de-julio",
@@ -595,7 +667,9 @@
       "foto": "/fotos/libres/px-187422-avenida-9-de-julio.jpg",
       "licencia": "Pixabay (sin atribución)",
       "lugar": null,
-      "fotoSize": "1920×1080"
+      "fotoSize": "1920×1080",
+      "revisado": "2026-12-04",
+      "apto": false
     },
     {
       "id": "px-43778-avenida-9-de-julio",
@@ -612,7 +686,9 @@
       "foto": "/fotos/libres/px-43778-avenida-9-de-julio.jpg",
       "licencia": "Pixabay (sin atribución)",
       "lugar": null,
-      "fotoSize": "1920×1080"
+      "fotoSize": "1920×1080",
+      "revisado": "2026-12-04",
+      "apto": false
     },
     {
       "id": "px-149927-buenos-aires-street",
@@ -629,7 +705,9 @@
       "foto": "/fotos/libres/px-149927-buenos-aires-street.jpg",
       "licencia": "Pixabay (sin atribución)",
       "lugar": null,
-      "fotoSize": "1080×1920"
+      "fotoSize": "1080×1920",
+      "revisado": "2026-12-04",
+      "apto": false
     },
     {
       "id": "px-29033-buenos-aires-street",
@@ -646,7 +724,9 @@
       "foto": "/fotos/libres/px-29033-buenos-aires-street.jpg",
       "licencia": "Pixabay (sin atribución)",
       "lugar": null,
-      "fotoSize": "1920×1080"
+      "fotoSize": "1920×1080",
+      "revisado": "2026-12-04",
+      "apto": false
     },
     {
       "id": "px-34599-buenos-aires-street",
@@ -663,7 +743,9 @@
       "foto": "/fotos/libres/px-34599-buenos-aires-street.jpg",
       "licencia": "Pixabay (sin atribución)",
       "lugar": null,
-      "fotoSize": "1920×1080"
+      "fotoSize": "1920×1080",
+      "revisado": "2026-12-04",
+      "apto": false
     },
     {
       "id": "px-29263-rio-de-la-plata",
@@ -680,7 +762,9 @@
       "foto": "/fotos/libres/px-29263-rio-de-la-plata.jpg",
       "licencia": "Pixabay (sin atribución)",
       "lugar": null,
-      "fotoSize": "1920×1080"
+      "fotoSize": "1920×1080",
+      "revisado": "2026-12-04",
+      "apto": false
     },
     {
       "id": "px-53493-rio-de-la-plata",
@@ -697,7 +781,9 @@
       "foto": "/fotos/libres/px-53493-rio-de-la-plata.jpg",
       "licencia": "Pixabay (sin atribución)",
       "lugar": null,
-      "fotoSize": "1920×1080"
+      "fotoSize": "1920×1080",
+      "revisado": "2026-12-04",
+      "apto": false
     },
     {
       "id": "px-77235-rio-de-la-plata",
@@ -714,7 +800,9 @@
       "foto": "/fotos/libres/px-77235-rio-de-la-plata.jpg",
       "licencia": "Pixabay (sin atribución)",
       "lugar": null,
-      "fotoSize": "1920×1080"
+      "fotoSize": "1920×1080",
+      "revisado": "2026-12-04",
+      "apto": false
     },
     {
       "id": "px-285977-tigre-delta-argentina",
@@ -731,7 +819,9 @@
       "foto": "/fotos/libres/px-285977-tigre-delta-argentina.jpg",
       "licencia": "Pixabay (sin atribución)",
       "lugar": null,
-      "fotoSize": "1080×1920"
+      "fotoSize": "1080×1920",
+      "revisado": "2026-12-04",
+      "apto": false
     },
     {
       "id": "px-260537-tigre-delta-argentina",
@@ -748,7 +838,9 @@
       "foto": "/fotos/libres/px-260537-tigre-delta-argentina.jpg",
       "licencia": "Pixabay (sin atribución)",
       "lugar": null,
-      "fotoSize": "1080×1920"
+      "fotoSize": "1080×1920",
+      "revisado": "2026-12-04",
+      "apto": false
     },
     {
       "id": "px-260552-tigre-delta-argentina",
@@ -765,7 +857,9 @@
       "foto": "/fotos/libres/px-260552-tigre-delta-argentina.jpg",
       "licencia": "Pixabay (sin atribución)",
       "lugar": null,
-      "fotoSize": "1080×1920"
+      "fotoSize": "1080×1920",
+      "revisado": "2026-12-04",
+      "apto": false
     },
     {
       "id": "px-260542-argentina-asado",
@@ -782,7 +876,9 @@
       "foto": "/fotos/libres/px-260542-argentina-asado.jpg",
       "licencia": "Pixabay (sin atribución)",
       "lugar": null,
-      "fotoSize": "1080×1920"
+      "fotoSize": "1080×1920",
+      "revisado": "2026-12-04",
+      "apto": false
     },
     {
       "id": "px-147797-argentina-asado",
@@ -799,7 +895,9 @@
       "foto": "/fotos/libres/px-147797-argentina-asado.jpg",
       "licencia": "Pixabay (sin atribución)",
       "lugar": null,
-      "fotoSize": "1920×1080"
+      "fotoSize": "1920×1080",
+      "revisado": "2026-12-04",
+      "apto": false
     },
     {
       "id": "px-35193-argentina-asado",
@@ -816,7 +914,9 @@
       "foto": "/fotos/libres/px-35193-argentina-asado.jpg",
       "licencia": "Pixabay (sin atribución)",
       "lugar": null,
-      "fotoSize": "1920×1080"
+      "fotoSize": "1920×1080",
+      "revisado": "2026-12-04",
+      "apto": false
     },
     {
       "id": "px-35908-mate-argentina",
@@ -833,7 +933,9 @@
       "foto": "/fotos/libres/px-35908-mate-argentina.jpg",
       "licencia": "Pixabay (sin atribución)",
       "lugar": null,
-      "fotoSize": "1920×1080"
+      "fotoSize": "1920×1080",
+      "revisado": "2026-12-04",
+      "apto": false
     },
     {
       "id": "px-37443-mate-argentina",
@@ -850,7 +952,9 @@
       "foto": "/fotos/libres/px-37443-mate-argentina.jpg",
       "licencia": "Pixabay (sin atribución)",
       "lugar": null,
-      "fotoSize": "1920×1080"
+      "fotoSize": "1920×1080",
+      "revisado": "2026-12-04",
+      "apto": false
     },
     {
       "id": "px-99413-mate-argentina",
@@ -867,7 +971,9 @@
       "foto": "/fotos/libres/px-99413-mate-argentina.jpg",
       "licencia": "Pixabay (sin atribución)",
       "lugar": null,
-      "fotoSize": "1920×1080"
+      "fotoSize": "1920×1080",
+      "revisado": "2026-12-04",
+      "apto": false
     },
     {
       "id": "px-215093-tango-dance",
@@ -884,7 +990,9 @@
       "foto": "/fotos/libres/px-215093-tango-dance.jpg",
       "licencia": "Pixabay (sin atribución)",
       "lugar": null,
-      "fotoSize": "1080×1920"
+      "fotoSize": "1080×1920",
+      "revisado": "2026-12-04",
+      "apto": false
     },
     {
       "id": "px-215026-tango-dance",
@@ -901,7 +1009,9 @@
       "foto": "/fotos/libres/px-215026-tango-dance.jpg",
       "licencia": "Pixabay (sin atribución)",
       "lugar": null,
-      "fotoSize": "1080×1920"
+      "fotoSize": "1080×1920",
+      "revisado": "2026-12-04",
+      "apto": false
     },
     {
       "id": "px-2089-tango-dance",
@@ -918,7 +1028,10 @@
       "foto": "/fotos/libres/px-2089-tango-dance.jpg",
       "licencia": "Pixabay (sin atribución)",
       "lugar": null,
-      "fotoSize": "1920×1080"
+      "fotoSize": "1920×1080",
+      "revisado": "2026-12-04",
+      "apto": true,
+      "tema": "baile en la calle"
     },
     {
       "id": "px-4428-street-musician",
@@ -935,7 +1048,10 @@
       "foto": "/fotos/libres/px-4428-street-musician.jpg",
       "licencia": "Pixabay (sin atribución)",
       "lugar": null,
-      "fotoSize": "1920×1080"
+      "fotoSize": "1920×1080",
+      "revisado": "2026-12-04",
+      "apto": true,
+      "tema": "música en la calle de noche"
     },
     {
       "id": "px-8645-street-musician",
@@ -952,7 +1068,10 @@
       "foto": "/fotos/libres/px-8645-street-musician.jpg",
       "licencia": "Pixabay (sin atribución)",
       "lugar": null,
-      "fotoSize": "1920×1080"
+      "fotoSize": "1920×1080",
+      "revisado": "2026-12-04",
+      "apto": true,
+      "tema": "violinista callejero"
     },
     {
       "id": "px-21782-street-musician",
@@ -969,7 +1088,9 @@
       "foto": "/fotos/libres/px-21782-street-musician.jpg",
       "licencia": "Pixabay (sin atribución)",
       "lugar": null,
-      "fotoSize": "1920×1080"
+      "fotoSize": "1920×1080",
+      "revisado": "2026-12-04",
+      "apto": false
     },
     {
       "id": "px-225764-friends-toast-bar",
@@ -986,7 +1107,9 @@
       "foto": "/fotos/libres/px-225764-friends-toast-bar.jpg",
       "licencia": "Pixabay (sin atribución)",
       "lugar": null,
-      "fotoSize": "1080×1920"
+      "fotoSize": "1080×1920",
+      "revisado": "2026-12-04",
+      "apto": false
     },
     {
       "id": "px-227113-friends-toast-bar",
@@ -1003,7 +1126,10 @@
       "foto": "/fotos/libres/px-227113-friends-toast-bar.jpg",
       "licencia": "Pixabay (sin atribución)",
       "lugar": null,
-      "fotoSize": "1080×1920"
+      "fotoSize": "1080×1920",
+      "revisado": "2026-12-04",
+      "apto": true,
+      "tema": "barman preparando un trago"
     },
     {
       "id": "px-363873-friends-toast-bar",
@@ -1020,7 +1146,10 @@
       "foto": "/fotos/libres/px-363873-friends-toast-bar.jpg",
       "licencia": "Pixabay (sin atribución)",
       "lugar": null,
-      "fotoSize": "1080×1920"
+      "fotoSize": "1080×1920",
+      "revisado": "2026-12-04",
+      "apto": true,
+      "tema": "manos de amigos juntas"
     },
     {
       "id": "px-225661-friends-laughing-night",
@@ -1037,7 +1166,9 @@
       "foto": "/fotos/libres/px-225661-friends-laughing-night.jpg",
       "licencia": "Pixabay (sin atribución)",
       "lugar": null,
-      "fotoSize": "1920×1080"
+      "fotoSize": "1920×1080",
+      "revisado": "2026-12-04",
+      "apto": false
     },
     {
       "id": "px-32938-friends-laughing-night",
@@ -1054,7 +1185,9 @@
       "foto": "/fotos/libres/px-32938-friends-laughing-night.jpg",
       "licencia": "Pixabay (sin atribución)",
       "lugar": null,
-      "fotoSize": "1920×1080"
+      "fotoSize": "1920×1080",
+      "revisado": "2026-12-04",
+      "apto": false
     },
     {
       "id": "px-11722-friends-laughing-night",
@@ -1071,7 +1204,10 @@
       "foto": "/fotos/libres/px-11722-friends-laughing-night.jpg",
       "licencia": "Pixabay (sin atribución)",
       "lugar": null,
-      "fotoSize": "1920×1080"
+      "fotoSize": "1920×1080",
+      "revisado": "2026-12-04",
+      "apto": true,
+      "tema": "lluvia en la ventana"
     },
     {
       "id": "px-123072-concert-crowd",
@@ -1088,7 +1224,9 @@
       "foto": "/fotos/libres/px-123072-concert-crowd.jpg",
       "licencia": "Pixabay (sin atribución)",
       "lugar": null,
-      "fotoSize": "1920×1080"
+      "fotoSize": "1920×1080",
+      "revisado": "2026-12-04",
+      "apto": false
     },
     {
       "id": "px-2402-concert-crowd",
@@ -1105,7 +1243,10 @@
       "foto": "/fotos/libres/px-2402-concert-crowd.jpg",
       "licencia": "Pixabay (sin atribución)",
       "lugar": null,
-      "fotoSize": "1920×1080"
+      "fotoSize": "1920×1080",
+      "revisado": "2026-12-04",
+      "apto": true,
+      "tema": "calesita y feria"
     },
     {
       "id": "px-24490-concert-crowd",
@@ -1122,7 +1263,9 @@
       "foto": "/fotos/libres/px-24490-concert-crowd.jpg",
       "licencia": "Pixabay (sin atribución)",
       "lugar": null,
-      "fotoSize": "1920×1080"
+      "fotoSize": "1920×1080",
+      "revisado": "2026-12-04",
+      "apto": false
     },
     {
       "id": "px-227567-theater-stage-lights",
@@ -1139,7 +1282,9 @@
       "foto": "/fotos/libres/px-227567-theater-stage-lights.jpg",
       "licencia": "Pixabay (sin atribución)",
       "lugar": null,
-      "fotoSize": "1080×1920"
+      "fotoSize": "1080×1920",
+      "revisado": "2026-12-04",
+      "apto": false
     },
     {
       "id": "px-3735-theater-stage-lights",
@@ -1156,7 +1301,9 @@
       "foto": "/fotos/libres/px-3735-theater-stage-lights.jpg",
       "licencia": "Pixabay (sin atribución)",
       "lugar": null,
-      "fotoSize": "1920×1080"
+      "fotoSize": "1920×1080",
+      "revisado": "2026-12-04",
+      "apto": false
     },
     {
       "id": "px-230248-theater-stage-lights",
@@ -1173,7 +1320,9 @@
       "foto": "/fotos/libres/px-230248-theater-stage-lights.jpg",
       "licencia": "Pixabay (sin atribución)",
       "lugar": null,
-      "fotoSize": "1920×1080"
+      "fotoSize": "1920×1080",
+      "revisado": "2026-12-04",
+      "apto": false
     },
     {
       "id": "px-236256-coffee-shop-city",
@@ -1190,7 +1339,10 @@
       "foto": "/fotos/libres/px-236256-coffee-shop-city.jpg",
       "licencia": "Pixabay (sin atribución)",
       "lugar": null,
-      "fotoSize": "1080×1920"
+      "fotoSize": "1080×1920",
+      "revisado": "2026-12-04",
+      "apto": true,
+      "tema": "café con galletitas"
     },
     {
       "id": "px-132069-coffee-shop-city",
@@ -1207,7 +1359,9 @@
       "foto": "/fotos/libres/px-132069-coffee-shop-city.jpg",
       "licencia": "Pixabay (sin atribución)",
       "lugar": null,
-      "fotoSize": "1920×1080"
+      "fotoSize": "1920×1080",
+      "revisado": "2026-12-04",
+      "apto": false
     },
     {
       "id": "px-209424-coffee-shop-city",
@@ -1224,7 +1378,10 @@
       "foto": "/fotos/libres/px-209424-coffee-shop-city.jpg",
       "licencia": "Pixabay (sin atribución)",
       "lugar": null,
-      "fotoSize": "1920×1080"
+      "fotoSize": "1920×1080",
+      "revisado": "2026-12-04",
+      "apto": true,
+      "tema": "café de filtro"
     },
     {
       "id": "px-244231-bookstore",
@@ -1241,7 +1398,9 @@
       "foto": "/fotos/libres/px-244231-bookstore.jpg",
       "licencia": "Pixabay (sin atribución)",
       "lugar": null,
-      "fotoSize": "1920×1080"
+      "fotoSize": "1920×1080",
+      "revisado": "2026-12-04",
+      "apto": false
     },
     {
       "id": "px-11254-bookstore",
@@ -1258,7 +1417,9 @@
       "foto": "/fotos/libres/px-11254-bookstore.jpg",
       "licencia": "Pixabay (sin atribución)",
       "lugar": null,
-      "fotoSize": "1920×1080"
+      "fotoSize": "1920×1080",
+      "revisado": "2026-12-04",
+      "apto": false
     },
     {
       "id": "px-122355-art-museum-gallery",
@@ -1275,7 +1436,9 @@
       "foto": "/fotos/libres/px-122355-art-museum-gallery.jpg",
       "licencia": "Pixabay (sin atribución)",
       "lugar": null,
-      "fotoSize": "1080×1920"
+      "fotoSize": "1080×1920",
+      "revisado": "2026-12-04",
+      "apto": false
     },
     {
       "id": "px-21536-art-museum-gallery",
@@ -1292,7 +1455,9 @@
       "foto": "/fotos/libres/px-21536-art-museum-gallery.jpg",
       "licencia": "Pixabay (sin atribución)",
       "lugar": null,
-      "fotoSize": "1920×1080"
+      "fotoSize": "1920×1080",
+      "revisado": "2026-12-04",
+      "apto": false
     },
     {
       "id": "px-206371-art-museum-gallery",
@@ -1309,7 +1474,9 @@
       "foto": "/fotos/libres/px-206371-art-museum-gallery.jpg",
       "licencia": "Pixabay (sin atribución)",
       "lugar": null,
-      "fotoSize": "1920×1080"
+      "fotoSize": "1920×1080",
+      "revisado": "2026-12-04",
+      "apto": false
     },
     {
       "id": "px-228129-park-picnic-summer",
@@ -1326,7 +1493,10 @@
       "foto": "/fotos/libres/px-228129-park-picnic-summer.jpg",
       "licencia": "Pixabay (sin atribución)",
       "lugar": null,
-      "fotoSize": "1080×2048"
+      "fotoSize": "1080×2048",
+      "revisado": "2026-12-04",
+      "apto": true,
+      "tema": "picnic con vino y quesos"
     },
     {
       "id": "px-118131-park-picnic-summer",
@@ -1343,7 +1513,9 @@
       "foto": "/fotos/libres/px-118131-park-picnic-summer.jpg",
       "licencia": "Pixabay (sin atribución)",
       "lugar": null,
-      "fotoSize": "1080×1920"
+      "fotoSize": "1080×1920",
+      "revisado": "2026-12-04",
+      "apto": false
     },
     {
       "id": "px-118130-park-picnic-summer",
@@ -1360,7 +1532,9 @@
       "foto": "/fotos/libres/px-118130-park-picnic-summer.jpg",
       "licencia": "Pixabay (sin atribución)",
       "lugar": null,
-      "fotoSize": "1080×1920"
+      "fotoSize": "1080×1920",
+      "revisado": "2026-12-04",
+      "apto": false
     },
     {
       "id": "px-181716-city-bike-ride",
@@ -1377,7 +1551,9 @@
       "foto": "/fotos/libres/px-181716-city-bike-ride.jpg",
       "licencia": "Pixabay (sin atribución)",
       "lugar": null,
-      "fotoSize": "1080×1920"
+      "fotoSize": "1080×1920",
+      "revisado": "2026-12-04",
+      "apto": false
     },
     {
       "id": "px-91853-city-bike-ride",
@@ -1394,7 +1570,10 @@
       "foto": "/fotos/libres/px-91853-city-bike-ride.jpg",
       "licencia": "Pixabay (sin atribución)",
       "lugar": null,
-      "fotoSize": "1920×1080"
+      "fotoSize": "1920×1080",
+      "revisado": "2026-12-04",
+      "apto": true,
+      "tema": "bici entre árboles de otoño"
     },
     {
       "id": "px-93587-city-bike-ride",
@@ -1411,7 +1590,9 @@
       "foto": "/fotos/libres/px-93587-city-bike-ride.jpg",
       "licencia": "Pixabay (sin atribución)",
       "lugar": null,
-      "fotoSize": "1920×1080"
+      "fotoSize": "1920×1080",
+      "revisado": "2026-12-04",
+      "apto": false
     },
     {
       "id": "px-381248-street-food-market",
@@ -1428,7 +1609,9 @@
       "foto": "/fotos/libres/px-381248-street-food-market.jpg",
       "licencia": "Pixabay (sin atribución)",
       "lugar": null,
-      "fotoSize": "1080×1920"
+      "fotoSize": "1080×1920",
+      "revisado": "2026-12-04",
+      "apto": false
     },
     {
       "id": "px-15421-street-food-market",
@@ -1445,7 +1628,10 @@
       "foto": "/fotos/libres/px-15421-street-food-market.jpg",
       "licencia": "Pixabay (sin atribución)",
       "lugar": null,
-      "fotoSize": "1920×1080"
+      "fotoSize": "1920×1080",
+      "revisado": "2026-12-04",
+      "apto": true,
+      "tema": "puesto de mercado"
     },
     {
       "id": "px-11702-street-food-market",
@@ -1462,7 +1648,9 @@
       "foto": "/fotos/libres/px-11702-street-food-market.jpg",
       "licencia": "Pixabay (sin atribución)",
       "lugar": null,
-      "fotoSize": "1920×1080"
+      "fotoSize": "1920×1080",
+      "revisado": "2026-12-04",
+      "apto": false
     },
     {
       "id": "px-141842-pizza-oven",
@@ -1479,7 +1667,10 @@
       "foto": "/fotos/libres/px-141842-pizza-oven.jpg",
       "licencia": "Pixabay (sin atribución)",
       "lugar": null,
-      "fotoSize": "1080×1920"
+      "fotoSize": "1080×1920",
+      "revisado": "2026-12-04",
+      "apto": true,
+      "tema": "manos amasando"
     },
     {
       "id": "px-15178-pizza-oven",
@@ -1496,7 +1687,10 @@
       "foto": "/fotos/libres/px-15178-pizza-oven.jpg",
       "licencia": "Pixabay (sin atribución)",
       "lugar": null,
-      "fotoSize": "1920×1080"
+      "fotoSize": "1920×1080",
+      "revisado": "2026-12-04",
+      "apto": true,
+      "tema": "fuego"
     },
     {
       "id": "px-2336-pizza-oven",
@@ -1513,7 +1707,10 @@
       "foto": "/fotos/libres/px-2336-pizza-oven.jpg",
       "licencia": "Pixabay (sin atribución)",
       "lugar": null,
-      "fotoSize": "1920×1080"
+      "fotoSize": "1920×1080",
+      "revisado": "2026-12-04",
+      "apto": true,
+      "tema": "fuego"
     },
     {
       "id": "px-206294-ice-cream-summer",
@@ -1530,7 +1727,9 @@
       "foto": "/fotos/libres/px-206294-ice-cream-summer.jpg",
       "licencia": "Pixabay (sin atribución)",
       "lugar": null,
-      "fotoSize": "1080×1920"
+      "fotoSize": "1080×1920",
+      "revisado": "2026-12-04",
+      "apto": false
     },
     {
       "id": "px-7951-ice-cream-summer",
@@ -1547,7 +1746,9 @@
       "foto": "/fotos/libres/px-7951-ice-cream-summer.jpg",
       "licencia": "Pixabay (sin atribución)",
       "lugar": null,
-      "fotoSize": "1920×1080"
+      "fotoSize": "1920×1080",
+      "revisado": "2026-12-04",
+      "apto": false
     },
     {
       "id": "px-104785-ice-cream-summer",
@@ -1564,7 +1765,10 @@
       "foto": "/fotos/libres/px-104785-ice-cream-summer.jpg",
       "licencia": "Pixabay (sin atribución)",
       "lugar": null,
-      "fotoSize": "1920×1080"
+      "fotoSize": "1920×1080",
+      "revisado": "2026-12-04",
+      "apto": false
     }
-  ]
+  ],
+  "nota": "apto = alguien miró el cuadro y muestra una escena genérica real (tema). lugar = null siempre: ninguna toma de Pixabay se presenta como un lugar de Buenos Aires."
 }
