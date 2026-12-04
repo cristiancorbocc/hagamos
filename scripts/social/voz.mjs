@@ -2,6 +2,7 @@
 // es-AR-TomasNeural, ritmo +10 %, y subtítulos automáticos .srt y .vtt. Gratis y sin cuenta (pip install edge-tts).
 // La voz es opcional: la publicación la pide con "voz": { "texto": "...", "quien": "elena" | "tomas" }. Si edge-tts
 // falla, el video sale igual sin voz (ningún turno se saltea).
+// Subtítulos: el .vtt queda junto al video (public/redes/v/<nombre>.vtt).
 import { execFileSync } from 'node:child_process';
 import { existsSync, mkdirSync, readFileSync, writeFileSync } from 'node:fs';
 
