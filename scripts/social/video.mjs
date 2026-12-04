@@ -286,6 +286,11 @@ export function makeVideo(date, root = 'public', music = undefined) {
   if (mb > 24) throw new Error(`El video pesa ${mb.toFixed(1)} MB (máximo 24)`);
   // Sello de calidad: medido con ffprobe (tamaño, bitrate, duración). publish.mjs no publica un video sin sello.
   const stamp = { version: VIDEO_QUALITY, ...probe(out), music: track ? chosen.id : null, voz: vo ? vo.voz : null, sfx: Boolean(mix.sfx), at: new Date().toISOString() };
+  // La voz tiene que entrar entera en el video (unos 13 caracteres por segundo a +10 %): si no, el final se corta.
+  if (vo && vo.seconds + 0.3 > stamp.seconds) {
+    stamp.vozCortada = true;
+    console.warn(`::warning::${date}: la voz dura ${vo.seconds.toFixed(1)} s y el video ${stamp.seconds} s; acortá voz.texto`);
+  }
   const problems = videoProblems(stamp);
   writeFileSync(out.replace(/\.mp4$/, '.calidad.json'), `${JSON.stringify({ ...stamp, ok: !problems.length, problems }, null, 2)}\n`);
   if (problems.length) throw new Error(`El video no pasa el control de calidad: ${problems.join('; ')}`);

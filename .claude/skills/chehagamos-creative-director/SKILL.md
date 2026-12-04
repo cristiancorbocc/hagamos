@@ -64,7 +64,9 @@ métrica y resultado en `context/format-evolution-log.md`. Si un lab gana dos se
 ## Voz en off (opcional, F01, F02, F05, F08 y F10 primero)
 - `"voz": { "texto": "...", "quien": "elena" | "tomas" }`. edge-tts es-AR a +10 %, subtítulos `.srt`/`.vtt`
   automáticos (`scripts/social/voz.mjs`). La música baja sola cuando habla (`scripts/social/audio-mix.mjs`).
-- Máximo 260 caracteres (unos 15 s). El texto dice lo mismo que la pantalla, en criollo, sin precios.
+- Máximo 260 caracteres y, sobre todo, que **entre en el video**: unos 13 caracteres por segundo (un video de 10 s
+  aguanta unos 120). Si no entra, el sello marca `vozCortada` y el final se pierde. Dice lo mismo que la pantalla, en
+  criollo, sin precios.
 - Elena y Tomás se alternan: nunca la misma voz en dos turnos seguidos. Sin `quien`, alterna solo por turno.
 - Si edge-tts falla, el video sale igual sin voz: ningún turno se saltea.
 - `"sfx": true` suma pop en el gancho y whoosh en cada cambio de plan (`assets/sfx/`, generados por código).
