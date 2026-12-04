@@ -34,7 +34,7 @@ describe('video con clips filmados', () => {
     expect(fc).toContain('crop=1080:1920');
     expect(fc).toContain('[4:a]');
   });
-  it('la publicación con clip pide que el video sea de Pixabay y con crédito', async () => {
+  it('la publicación con clip pide que el video sea de Pixabay (el crédito ya no va en pantalla)', async () => {
     // @ts-expect-error módulo JS de scripts sin tipos
     const { formatoErrors } = await import('../../scripts/social/formatPlan.mjs');
     const item = (video: unknown) => ({ kind: 'item', title: 't', photo: '/lugares/x.webp', video });

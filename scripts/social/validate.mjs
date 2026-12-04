@@ -19,6 +19,15 @@ const HASHTAG = /#[\p{L}\p{N}_]+/gu;
 export const HISTORY_PILLAR = 'Lugar con historia';
 /** Desde esta fecha: cada dato con foto, todo en video (también a YouTube) y el cierre lleva al sitio. */
 export const NIVEL_PRO = '2026-12-04';
+/**
+ * Desde esta fecha, cero créditos visibles en redes (dueño, 04/12/2026): nada de Wikimedia Commons; fotos del banco
+ * sin créditos (public/fotos/libres/, cuadros de videos de Pixabay) y clips de Pixabay. Ver content/social/banco/.
+ */
+export const SIN_CREDITOS = '2026-12-05';
+/** Foto del banco sin créditos. */
+/** La única pieza de esa fecha armada antes de la regla (08:00 del 05/12, con prueba A/B en curso): sale como está. */
+const ANTES_DE_LA_REGLA = (p) => p.date === '2026-12-05' && p.publishAt === '08:00';
+export const LIBRE = /^\/fotos\/libres\/[a-z0-9-]+\.jpg$/;
 /** Adjetivos de folleto: en una historia, el valor lo cuentan los hechos. */
 const MARKETING = /imperdible|incre[ií]ble|m[aá]gic[oa]|espectacular|inolvidable|no te lo pod[eé]s perder|[uú]nic[oa] en el mundo|joya|experiencia [uú]nica|sumergite|vibrante/i;
 
@@ -57,8 +66,11 @@ export function validatePost(p) {
     if (!['cover', 'item', 'closing'].includes(s.kind)) e.push(`placa ${i + 1}: kind inválido`);
     if (s.kind !== 'closing' && !s.title) e.push(`placa ${i + 1}: falta title`);
     if (s.title && s.title.length > 70) e.push(`placa ${i + 1}: title de más de 70 caracteres`);
-    if (s.photo && !/^\/(lugares|fotos\/pool)\/[a-z0-9-]+\.webp$/.test(s.photo)) e.push(`placa ${i + 1}: la foto tiene que ser del sitio`);
-    if (s.photo && !s.credit) e.push(`placa ${i + 1}: foto sin crédito`);
+    const libre = LIBRE.test(s.photo ?? '');
+    if (s.photo && !libre && !/^\/(lugares|fotos\/pool)\/[a-z0-9-]+\.webp$/.test(s.photo)) e.push(`placa ${i + 1}: la foto tiene que ser del sitio o del banco sin créditos`);
+    if (s.photo && !libre && (p.date ?? '') >= SIN_CREDITOS && !ANTES_DE_LA_REGLA(p)) e.push(`placa ${i + 1}: desde el ${SIN_CREDITOS} las redes van sin créditos visibles: usá una foto de public/fotos/libres/ (content/social/banco/libre.json), no de Commons`);
+    if (s.photo && !libre && !s.credit) e.push(`placa ${i + 1}: foto sin crédito`);
+    if (libre && s.credit) e.push(`placa ${i + 1}: las fotos del banco sin créditos no llevan crédito en pantalla`);
     for (const t of [s.title, s.subtitle, ...(s.lines ?? [])]) if (t && APP.test(t)) e.push(`placa ${i + 1}: dice “app”`);
   }
   // El video se publica en TikTok sin texto y se mira sin sonido: arranca con el gancho y termina con el cierre.

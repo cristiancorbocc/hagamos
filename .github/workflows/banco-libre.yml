@@ -1,0 +1,45 @@
+# Banco de medios sin créditos para redes (scripts/social/banco-libre.mjs): busca videos en Pixabay, guarda el link de
+# cada clip y un cuadro en alta (public/fotos/libres/) para placas y carruseles. Los lunes suma más; también a mano.
+name: Banco sin créditos
+
+on:
+  schedule:
+    - cron: '17 7 * * 1'
+  workflow_dispatch:
+    inputs:
+      maximo:
+        description: 'Cuántos medios nuevos como máximo'
+        default: '90'
+
+permissions:
+  contents: write
+
+concurrency:
+  group: banco-libre
+  cancel-in-progress: false
+
+jobs:
+  banco:
+    runs-on: ubuntu-latest
+    timeout-minutes: 40
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-node@v5
+        with:
+          node-version-file: .nvmrc
+      - run: npm ci
+      - name: Sumar medios
+        env:
+          PIXABAY_API_KEY: ${{ secrets.PIXABAY_API_KEY }}
+          MAXIMO: ${{ inputs.maximo || '40' }}
+        run: |
+          sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg > /dev/null
+          node scripts/social/banco-libre.mjs --por-busqueda 3 --maximo "$MAXIMO"
+      - name: Guardar
+        run: |
+          git config user.name "hagamos-redes-bot"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add public/fotos/libres content/social/banco
+          git diff --cached --quiet || git commit -m "Redes: banco sin créditos [skip ci]"
+          git pull --rebase origin main
+          git push
