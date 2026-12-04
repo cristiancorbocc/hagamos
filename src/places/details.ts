@@ -398,6 +398,41 @@ export const PLACE_DETAILS: Readonly<Record<string, PlaceDetail>> = {
     tip: 'Confirmá días y horarios antes de ir: los bares de barrio cambian de horario seguido.',
     source: 'https://buenosaires.gob.ar/gcaba_historico/noticias/la-ciudad-suma-doce-nuevos-bares-notables-simbolos-de-los-barrios',
   },
+  'bar-sur': {
+    about: 'Bar Sur es un bar notable de San Telmo que abrió en 1967 como club privado de amigos y hoy es una tanguería. Según la página de turismo de la Ciudad ofrece tres funciones por día (menos los domingos), con más de diez artistas en vivo, y cuatro opciones: solo el show, cena show, show con clase introductoria o cena show con clase. Queda en Estados Unidos 299.',
+    tip: 'La sala es chica: conviene reservar con anticipación y confirmar días y horarios en la fuente.',
+    source: 'https://turismo.buenosaires.gob.ar/es/gastronomico/bar-sur',
+  },
+  'el-querandi': {
+    about: 'El Querandí abrió en 1920 en Perú y Moreno, fue punto de encuentro de los estudiantes del Colegio Nacional Buenos Aires y reabrió en 1992 tras una restauración que conservó las sillas Thonet y la boiserie de cedro. Es bar notable. De noche ofrece cena show con un recorrido por la historia del tango; de día funciona como restaurante.',
+    tip: 'Reservá la cena show con tiempo y confirmá días y horarios en la fuente.',
+    source: 'https://turismo.buenosaires.gob.ar/es/gastronomico/el-querandi',
+  },
+  'el-viejo-almacen': {
+    about: 'Una de las tanguerías más tradicionales de San Telmo, en Independencia 303. El edificio funcionaba como almacén en 1769 y en 1969 Edmundo Rivero lo convirtió en templo del tango. La página de turismo de la Ciudad lo describe como cena show con cocina argentina e internacional y unas dos horas de espectáculo.',
+    tip: 'Si vas con tiempo, sumá un paseo por San Telmo antes de la función; confirmá horarios en la fuente.',
+    source: 'https://turismo.buenosaires.gob.ar/en/atractivo/el-viejo-almac%C3%A9n',
+  },
+  'la-ventana': {
+    about: 'La Ventana funciona en un viejo conventillo de San Telmo, en Balcarce 431, inaugurado como espacio de espectáculos en 1982 con sus interiores originales. Según la página de turismo de la Ciudad el show reúne a más de 30 artistas, con orquesta de tango y música folclórica, y suma platos argentinos e internacionales y una bodega con vinos del país.',
+    tip: 'Es un plan para una noche entera: reservá y confirmá el horario en la fuente.',
+    source: 'https://turismo.buenosaires.gob.ar/es/gastronomico/la-ventana',
+  },
+  'madero-tango': {
+    about: 'Cena show de tango y folklore en Puerto Madero (Av. Alicia Moreau de Justo 2100). La página de turismo de la Ciudad cuenta cinco modalidades, de platea a experiencia a la carta, cada una con cena de tres pasos, y entradas que incluyen una clase de tango con bailarines del elenco.',
+    tip: 'Compará las modalidades y comprá solo por el canal oficial; confirmá horarios en la fuente.',
+    source: 'https://turismo.buenosaires.gob.ar/es/gastronomico/madero-tango',
+  },
+  'confiteria-la-ideal': {
+    about: 'Fundada en 1912, la Confitería La Ideal (Suipacha 384) cerró en 2017 y reabrió tras una restauración del edificio que terminó en noviembre de 2022. Su gran atractivo es la cúpula centenaria de 60 paneles de vitrales, con arañas originales, y una lavandería propia donde se elabora lo que se vende. Según la Ciudad, en los años 70 su primer piso se volvió salón de milonga.',
+    tip: 'Confirmá en la fuente qué se ofrece hoy (cafetería, milonga, clases): la página no lista actividades actuales.',
+    source: 'https://turismo.buenosaires.gob.ar/es/gastronomico/confiteria-la-ideal',
+  },
+  'museo-de-los-ninos-abasto': {
+    about: 'Museo interactivo dentro del Shopping Abasto (Av. Corrientes 3247, nivel 2), pensado para chicos de hasta 12 años. Según la página de turismo de la Ciudad recrea una ciudad a escala de los chicos, donde se juega a ser constructor, médico o cajero de supermercado, con un sector blando para menores de 3, una sala de exposiciones y un auditorio.',
+    tip: 'Confirmá días, horarios y entradas en el sitio oficial antes de ir.',
+    source: 'https://turismo.buenosaires.gob.ar/es/article/museo-de-los-ni%C3%B1os-abasto-0',
+  },
   'parque-de-la-costa': {
     about: 'El parque de diversiones más conocido del Gran Buenos Aires, en Tigre. Según su sitio oficial reúne atracciones de adrenalina, juegos familiares, juegos infantiles y shows, con seguro de lluvia en los pasaportes.',
     tip: 'Mirá en el sitio oficial qué atracciones están en mantenimiento y comprá solo por el canal oficial; combinalo con un paseo por el Delta.',

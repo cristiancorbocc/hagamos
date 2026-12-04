@@ -16,6 +16,7 @@ import {
   defaultFilter,
   displayTitle,
   filterEvents,
+  nextDayWithEvents,
   formatDates,
   formatDay,
   formatLongDay,
@@ -173,6 +174,11 @@ export function AgendaPage({ events = AGENDA_EVENTS, now, fixedCategory, landing
     inRange.filter((e) => (!onlyFree || e.free === true) && inWhere(e)),
     today,
   );
+  // Si el día o el finde elegido quedó vacío, se ofrece el próximo día con actividades (con los mismos filtros).
+  const nextOpen =
+    visible.length === 0 && !searching
+      ? nextDayWithEvents(scoped, when, today, (e) => (!onlyFree || e.free === true) && inWhere(e) && matchesSearch(e, query))
+      : null;
   // Cuántas quedarían al tocar cada filtro (para no mandar a nadie a una lista vacía).
   const freeCount = inRange.filter((e) => e.free === true && inWhere(e)).length;
   const whereCount = (where: string) => inRange.filter((e) => inWhere(e, where) && (!onlyFree || e.free === true)).length;
@@ -448,6 +454,13 @@ export function AgendaPage({ events = AGENDA_EVENTS, now, fixedCategory, landing
                   ? `No encontramos “${query.trim()}” en la agenda${onlyFree || zone !== 'all' ? ' con esos filtros' : ''}.`
                   : `No hay actividades ${emptyLabel(when)}${narrowed ? ' con esos filtros' : ''}.`}
               </p>
+              {nextOpen && (
+                <p>
+                  <button type="button" className="link-button" onClick={() => setWhen(nextOpen.iso)}>
+                    El próximo día con actividades es el {formatLongDay(nextOpen.iso)} ({nextOpen.count})
+                  </button>
+                </p>
+              )}
               <button type="button" className="btn btn--secondary btn--small" onClick={clearAll}>
                 Ver todo
               </button>

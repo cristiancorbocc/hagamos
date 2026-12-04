@@ -8,9 +8,17 @@ const post: Post = {
   description:
     'Where to experience tango in Buenos Aires: milongas with beginner classes, free tango, shows in historic cafés, milonga etiquette and the Gardel route.',
   published: '2026-12-02',
-  verified: '2026-12-02',
+  updated: '2026-12-04',
+  verified: '2026-12-04',
   lang: 'en',
-  sources: [{ name: 'Casa de la Cultura: Milonga de campeones', url: 'https://casadelaculturaba.org/actividad/milonga-de-campeones/' }],
+  sources: [
+    { name: 'Casa de la Cultura: Milonga de campeones', url: 'https://casadelaculturaba.org/actividad/milonga-de-campeones/' },
+    { name: 'Turismo Buenos Aires: Bar Sur', url: 'https://turismo.buenosaires.gob.ar/es/gastronomico/bar-sur' },
+    { name: 'Turismo Buenos Aires: El Querandí', url: 'https://turismo.buenosaires.gob.ar/es/gastronomico/el-querandi' },
+    { name: 'Turismo Buenos Aires: El Viejo Almacén', url: 'https://turismo.buenosaires.gob.ar/en/atractivo/el-viejo-almac%C3%A9n' },
+    { name: 'Turismo Buenos Aires: La Ventana', url: 'https://turismo.buenosaires.gob.ar/es/gastronomico/la-ventana' },
+    { name: 'Turismo Buenos Aires: Madero Tango', url: 'https://turismo.buenosaires.gob.ar/es/gastronomico/madero-tango' },
+  ],
   status: 'published',
   query: 'tango in buenos aires',
   cover: 'museo-casa-gardel',
@@ -28,7 +36,7 @@ const post: Post = {
       rows: [
         ['Milonga', 'A social dance where locals dance', 'Seeing real tango up close, or dancing', 'Salón Canning, La Viruta, La Catedral Club'],
         ['Beginner class', 'A group class before the milonga starts', 'Trying your first steps', 'La Viruta, La Catedral Club'],
-        ['Tango show', 'A staged performance, often with dinner', 'Watching professionals', 'Café de los Angelitos'],
+        ['Tango show', 'A staged performance, often with dinner', 'Watching professionals', 'Bar Sur, El Querandí, El Viejo Almacén, La Ventana, Madero Tango, Café de los Angelitos'],
         ['Street tango', 'Dancers and musicians performing outdoors', 'A free first taste', 'Caminito, San Telmo on Sundays'],
       ],
     },
@@ -80,6 +88,22 @@ const post: Post = {
         '36-billares': 'A century-old bar on Avenida de Mayo with pool tables and tango.',
       },
     },
+    { type: 'h2', text: 'Dinner shows in San Telmo, Monserrat and Puerto Madero' },
+    {
+      type: 'p',
+      text: 'The city tourism board lists several long-running dinner-show venues. Bar Sur, in San Telmo, is a notable bar open since 1967 with a small room and an optional introductory class. El Querandí, on the corner of Perú and Moreno in Monserrat, opened in 1920 and tells the history of tango in its show. El Viejo Almacén, in a San Telmo building dating to 1769, runs a nightly dinner show. La Ventana is a restored tenement house in San Telmo, and Madero Tango offers several dinner-show formats in Puerto Madero. Book ahead and confirm days, times and prices at the source.',
+    },
+    {
+      type: 'places',
+      ids: ['bar-sur', 'el-querandi', 'el-viejo-almacen', 'la-ventana', 'madero-tango'],
+      notes: {
+        'bar-sur': 'A notable bar since 1967 with a small tango room; classes are optional.',
+        'el-querandi': 'A 1920 notable bar whose dinner show traces the history of tango.',
+        'el-viejo-almacen': 'A San Telmo classic in a building from 1769, with a nightly dinner show.',
+        'la-ventana': 'A restored tenement house with tango and folklore on stage.',
+        'madero-tango': 'A Puerto Madero dinner show with several packages and an optional class.',
+      },
+    },
     { type: 'h2', text: 'The Carlos Gardel route' },
     {
       type: 'p',
@@ -110,6 +134,10 @@ const post: Post = {
         {
           q: 'What is the difference between a milonga and a tango show?',
           a: 'A milonga is a social dance where locals dance and visitors can watch or join. A tango show is a staged performance by professionals, often with dinner.',
+        },
+        {
+          q: 'Where can I see a tango dinner show in Buenos Aires?',
+          a: 'The city tourism board lists Bar Sur, El Viejo Almacén and La Ventana in San Telmo, El Querandí in Monserrat and Madero Tango in Puerto Madero. Reserve in advance and check the current schedule at each venue.',
         },
         {
           q: 'What time do milongas start in Buenos Aires?',

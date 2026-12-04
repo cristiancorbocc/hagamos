@@ -119,6 +119,23 @@ export function filterEvents(
   return events.filter((e) => occursBetween(e, from, to) && (!onlyFree || e.free === true));
 }
 
+/** Primer día después del rango mirado con actividades que cumplan el filtro (para no dejar la lista vacía sin salida). */
+export function nextDayWithEvents(
+  events: readonly AgendaEvent[],
+  when: When,
+  today: string,
+  keep: (e: AgendaEvent) => boolean = () => true,
+): { iso: string; count: number } | null {
+  const [, to] = whenRange(when, today);
+  const limit = lastSelectableDay(today);
+  const pool = events.filter(keep);
+  for (let d = addDays(to, 1); d <= limit; d = addDays(d, 1)) {
+    const count = pool.filter((e) => occursBetween(e, d, d)).length;
+    if (count > 0) return { iso: d, count };
+  }
+  return null;
+}
+
 const DAY_FMT = new Intl.DateTimeFormat('es-AR', { weekday: 'short', day: 'numeric', month: 'short', timeZone: 'UTC' });
 
 export const formatDay = (iso: string) => DAY_FMT.format(fromIso(iso)).replace(/\./g, '');

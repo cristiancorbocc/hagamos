@@ -505,3 +505,13 @@ Verificación: lint, typecheck, 310/310 tests, build con 20 páginas pre-renderi
 - Los textos de los bares se limitan a lo que dice la fuente oficial (reconocimiento, dirección); sin horarios ni precios.
 - Prioridades del analista: la única pendiente es del guardián (títulos). No hay tareas para la rutina.
 - Mejora de UX y artículos del blog: no entraron hoy (la sesión se usó en cobertura de lugares). Pendiente para mañana.
+
+## Mejora diaria (04/12/2026)
+
+- **Lugares nuevos: 7** (fuente oficial turismo.buenosaires.gob.ar, verificados hoy): Bar Sur, El Viejo Almacén y La Ventana (San Telmo), El Querandí (Monserrat), Madero Tango (Puerto Madero), Confitería La Ideal (San Nicolás) y Museo de los Niños Abasto (Balvanera). Total 213 lugares y experiencias (meta 10x: 750). Quedó por debajo del cupo de 10–15: Mundo Marino, paintball y otros no se publicaron porque no se pudo confirmar fuente reciente (ante la duda, no se publica). Gala Tango se descartó: su ficha repite la dirección de La Ventana.
+- Fotos: 3 nuevas de Commons con licencia libre, miradas una por una (Bar Sur, El Viejo Almacén —foto histórica—, La Ideal). La de El Querandí se sacó (letrero cortado). Madero Tango, La Ventana, El Querandí y el Museo Abasto van sin foto.
+- Coordenadas de 4 lugares puestas a mano (Nominatim no los encontró); revisar en el mapa.
+- **UX**: agenda vacía con salida (backlog #2): si el día o el finde elegido no tiene nada, ofrece "El próximo día con actividades es…" respetando los filtros. Con test.
+- **Analista**: tarea 3 hecha (/arma-tu-salida: título, descripción y FAQ "¿Qué hacemos hoy?"). Quedan pendientes 1, 4, 5, 6 y 10; la 4 y la 5 (Navidad/Año Nuevo) esperan fuente oficial: hoy no hay programa de la Ciudad publicado.
+- **Blog**: guía en inglés de tango mejorada (updated 04/12): sección de cenas show con los 5 lugares nuevos, tabla, FAQ y fuentes. Sin artículos nuevos (nada verificable sin inventar).
+- Agenda y events.json: no se tocaron (curador).

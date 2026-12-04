@@ -3,7 +3,7 @@ import userEvent from '@testing-library/user-event';
 import { afterEach, describe, expect, it } from 'vitest';
 import { AgendaPage } from '../pages/AgendaPage';
 import { RouterProvider } from '../router';
-import { calendarDays, filterEvents, filterRange, formatDates, mapsUrl, parseWhen, whenQuery, whenRange } from './agenda';
+import { calendarDays, filterEvents, nextDayWithEvents, filterRange, formatDates, mapsUrl, parseWhen, whenQuery, whenRange } from './agenda';
 import type { AgendaEvent } from './importer';
 
 const base: Omit<AgendaEvent, 'id' | 'title' | 'start' | 'end'> = {
@@ -200,5 +200,15 @@ describe('calendario: elegir el día', () => {
     expect(more).toHaveAttribute('href', '/agenda/categoria/musica');
     await user.click(more);
     expect(window.location.pathname + window.location.search).toBe('/agenda/categoria/musica?cuando=todo');
+  });
+});
+
+describe('próximo día con actividades', () => {
+  it('ofrece el primer día posterior al rango que tenga actividades y respeta el filtro', () => {
+    const events = [ev('a', '2026-12-10'), ev('b', '2026-12-10', '2026-12-10', { free: true }), ev('c', '2026-12-12')];
+    expect(nextDayWithEvents(events, 'today', '2026-12-04')).toEqual({ iso: '2026-12-10', count: 2 });
+    expect(nextDayWithEvents(events, '2026-12-10', '2026-12-04')).toEqual({ iso: '2026-12-12', count: 1 });
+    expect(nextDayWithEvents(events, 'today', '2026-12-04', (e) => e.free === true)).toEqual({ iso: '2026-12-10', count: 1 });
+    expect(nextDayWithEvents(events, '2026-12-12', '2026-12-04')).toBeNull();
   });
 });

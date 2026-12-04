@@ -509,5 +509,20 @@
   "id": "club-sunderland",
   "name": "Club Sunderland",
   "file": "Buenos Aires - Tango dancers in Sunderland Club - 7078.jpg"
+ },
+ {
+  "id": "bar-sur",
+  "name": "Bar Sur",
+  "file": "Bar Sur, San Telmo.jpg"
+ },
+ {
+  "id": "el-viejo-almacen",
+  "name": "El Viejo Almacén",
+  "file": "San Telmo, El Viejo Almacén.jpg"
+ },
+ {
+  "id": "confiteria-la-ideal",
+  "name": "Confitería La Ideal",
+  "file": "Confitería La Ideal 01.jpg"
  }
 ]
