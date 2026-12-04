@@ -578,7 +578,7 @@ export function seoPages(
       file: 'lugares.html',
       title: seoTitle(`Lugares para ir en Buenos Aires, barrio por barrio`, SITE_NAME),
       description: clip(
-        `${PLACES.length} lugares para conocer en Buenos Aires: museos, parques, ferias y paseos por zona, y escapadas cerca de la ciudad. Con cómo llegar.`,
+        `${PLACES.length} lugares en Buenos Aires: museos, parques, parrillas, bodegones, pizzerías, bares, jazz, peñas, milongas y actividades por zona, más escapadas. Con cómo llegar.`,
       ),
       type: 'website' as const,
       jsonLd: [placesLd(), crumbsLd([['Lugares', PLACES_PATH]])],
@@ -879,7 +879,7 @@ export function llmsTxt(missions: readonly Mission[], events: readonly AgendaEve
       ? [`- [De visita en Buenos Aires](${absoluteUrl(VISIT_PATH)}): guía rápida para turistas, con qué hay hoy, actividades por zona, cómo moverse y un glosario porteño.`]
       : []),
     `- [Things to do in Buenos Aires (in English)](${absoluteUrl(EN_PATH)}): guide for visitors in English: neighborhoods, must-see places and what is on.`,
-    `- [Lugares para ir en Buenos Aires](${absoluteUrl(PLACES_PATH)}): ${PLACES.length} museos, parques, ferias y paseos por zona, más escapadas cerca, con cómo llegar.`,
+    `- [Lugares para ir en Buenos Aires](${absoluteUrl(PLACES_PATH)}): ${PLACES.length} lugares (museos, parques, comida, bares, música en vivo, milongas y actividades) por zona, más escapadas cerca, con cómo llegar.`,
     `- [Mapa de planes](${absoluteUrl('/mapa')}): mapa interactivo con los ${PLACES.length} lugares y las actividades de esta semana en la agenda, por zona.`,
     `- [Recorridos a pie](${absoluteUrl(RECORRIDOS_PATH)}): ${RECORRIDOS.length} días armados por barrio, con paradas en orden y el camino en el mapa.`,
     `- [Armá tu salida](${absoluteUrl(SALIDA_PATH)}): una salida completa en una misma zona según cuándo, con quién y si tiene que ser gratis.`,
@@ -900,7 +900,7 @@ export function llmsTxt(missions: readonly Mission[], events: readonly AgendaEve
     '',
     `- [Índice de datos](${absoluteUrl('/api/index.json')})`,
     `- [Agenda](${absoluteUrl('/api/agenda.json')}): actividades vigentes con fecha, lugar, barrio, si es gratis y fuente oficial.`,
-    `- [Lugares](${absoluteUrl('/api/lugares.json')}): museos, parques, ferias y paseos por zona, con cómo llegar.`,
+    `- [Lugares](${absoluteUrl('/api/lugares.json')}): museos, parques, comida, bares, música y actividades por zona, con cómo llegar.`,
     `- [Planes](${absoluteUrl('/api/planes.json')}): planes por público, duración y si obligan a gastar.`,
     `- [Guías](${absoluteUrl('/api/guias.json')}): artículos del blog por tema.`,
     '',

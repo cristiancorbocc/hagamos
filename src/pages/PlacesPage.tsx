@@ -48,7 +48,7 @@ export function PlacesPage() {
     <div className="places">
       <PageHeading title="Lugares para ir en Buenos Aires" />
       <p className="lead lead--small">
-        Museos, parques, ferias y paseos que valen la pena cualquier día, barrio por barrio, y escapadas cerca de la ciudad.
+        Museos, parques, parrillas, bodegones, pizzerías, bares, jazz, peñas, milongas y cosas para hacer que valen la pena cualquier día, barrio por barrio, y escapadas cerca de la ciudad.
         Para lo que tiene fecha, mirá la agenda, o seguí un <Link to="/recorridos">recorrido a pie</Link>.
       </p>
       <p className="map-cta">

@@ -1,0 +1,322 @@
+[
+  {
+    "id": "guerrin",
+    "name": "Güerrín",
+    "file": "Fachada de la tradicional pizzería Pizzería Güerrín sobre la Avenida Corrientes, en la Ciudad de Buenos Aires.jpg",
+    "license": "CC BY-SA 4.0",
+    "width": 4000,
+    "why": "Commons category Guerrin; description: Güerrín facade on Av. Corrientes (Corrientes 1368)."
+  },
+  {
+    "id": "el-cuartito",
+    "name": "El Cuartito",
+    "file": "Pizzería El Cuartito 04.jpg",
+    "license": "CC BY-SA 4.0",
+    "width": 5568,
+    "why": "Category El Cuartito; description gives Talcahuano 937; window sign reads 'El Cuartito desde 1934'."
+  },
+  {
+    "id": "las-cuartetas",
+    "name": "Las Cuartetas",
+    "file": "Las cuartetas.JPG",
+    "license": "CC BY-SA 4.0",
+    "width": 2048,
+    "why": "Category Las Cuartetas; facade with the 'Las Cuartetas' sign on Av. Corrientes."
+  },
+  {
+    "id": "banchero",
+    "name": "Banchero",
+    "file": "Pizzeria Banchero.jpg",
+    "license": "CC BY-SA 4.0",
+    "width": 3000,
+    "why": "Description: dining room of the Banchero pizzeria in La Boca (not the Corrientes branch)."
+  },
+  {
+    "id": "el-imperio",
+    "name": "El Imperio de la Pizza",
+    "file": "El Imperio de la Pizza 01.jpg",
+    "license": "CC BY-SA 4.0",
+    "width": 5568,
+    "why": "Description: El Imperio de la Pizza, Chacarita; interior with the 'Imperio de la Chacarita' neon."
+  },
+  {
+    "id": "cadore",
+    "name": "Cadore",
+    "file": "Heladería Cadore, Avenida Corrientes.jpg",
+    "license": "CC BY-SA 4.0",
+    "width": 1440,
+    "why": "Description: Heladería Cadore, Av. Corrientes 1695; 'Cadore' sign visible."
+  },
+  {
+    "id": "cafe-margot",
+    "name": "Café Margot",
+    "file": "Café Margot, el emblemático cafe de Boedo.jpg",
+    "license": "CC BY-SA 4.0",
+    "width": 3024,
+    "why": "Category Café Margot; description: entrance at Av. Boedo 857; 'café Margot' sign above door."
+  },
+  {
+    "id": "bar-oviedo",
+    "name": "Bar Oviedo",
+    "file": "Bar Oviedo Mataderos 06.JPG",
+    "license": "CC BY-SA 4.0",
+    "width": 4608,
+    "why": "Category Bar Oviedo; description: Bar Oviedo, Av. Lisandro de la Torre 2407, Mataderos."
+  },
+  {
+    "id": "museo-evita",
+    "name": "Museo Evita",
+    "file": "Museo lafinur 2298 004 ex.jpg",
+    "license": "CC BY-SA 3.0",
+    "width": 2256,
+    "why": "In Commons category Museo Evita (Lafinur street facade, heritage-monument photo)."
+  },
+  {
+    "id": "coleccion-fortabat",
+    "name": "Colección Amalia Lacroze de Fortabat",
+    "file": "Fortabat Museum at Puerto Madero.jpg",
+    "license": "CC BY 2.0",
+    "width": 3851,
+    "why": "Description: Fortabat Art Museum, Puerto Madero; building lettering reads 'Colección de Arte Amalia Lacroze de Fortabat'."
+  },
+  {
+    "id": "museo-moderno",
+    "name": "Museo de Arte Moderno de Buenos Aires",
+    "file": "MAMBA, San Telmo.jpg",
+    "license": "CC BY 2.5 ar",
+    "width": 5184,
+    "why": "Description and category: Museo de Arte Moderno de Buenos Aires, San Telmo (Av. San Juan facade)."
+  },
+  {
+    "id": "palacio-libertad",
+    "name": "Palacio Libertad",
+    "file": "Centro Cultural Kirchner 2016.jpg",
+    "license": "CC BY-SA 4.0",
+    "width": 6000,
+    "why": "Category Palacio Libertad (ex Centro Cultural Kirchner); full facade of the former Correo Central."
+  },
+  {
+    "id": "museo-xul-solar",
+    "name": "Museo Xul Solar",
+    "file": "Museo Xul Solar interior.jpg",
+    "license": "CC BY-SA 4.0",
+    "width": 4526,
+    "why": "Description: interior of Museo Xul Solar, Laprida 1212."
+  },
+  {
+    "id": "museo-arte-decorativo",
+    "name": "Museo Nacional de Arte Decorativo",
+    "file": "Museo de Arte Decorativo.jpg",
+    "license": "CC BY-SA 3.0",
+    "width": 4272,
+    "why": "Categories Palacio Errázuriz / Museo Nacional de Arte Decorativo; heritage-monument photo of the palace."
+  },
+  {
+    "id": "museo-fernandez-blanco",
+    "name": "Museo Fernández Blanco",
+    "file": "Museo fernandez blacno foto jordan 01.jpg",
+    "license": "CC BY-SA 4.0",
+    "width": 6000,
+    "why": "Category Museo Isaac Fernández Blanco; Palacio Noel facade."
+  },
+  {
+    "id": "ateneo-grand-splendid",
+    "name": "El Ateneo Grand Splendid",
+    "file": "Buenos Aires ksiegarnia El Ateneo 1.jpg",
+    "license": "CC BY-SA 4.0",
+    "width": 6000,
+    "why": "Category El Ateneo Grand Splendid (interior); the theatre-bookstore hall with stage and dome fresco."
+  },
+  {
+    "id": "museo-de-la-inmigracion",
+    "name": "Museo de la Inmigración (MUNTREF)",
+    "file": "Vista externa del ex Hotel de Inmigrantes, Buenos Aires.jpg",
+    "license": "CC BY-SA 3.0",
+    "width": 3872,
+    "why": "Category Hotel de Inmigrantes (seat of the MUNTREF Museo de la Inmigración); exterior of the building."
+  },
+  {
+    "id": "museo-historico-nacional",
+    "name": "Museo Histórico Nacional",
+    "file": "Frente del Museo Histórico Nacional.jpg",
+    "license": "CC BY-SA 2.0",
+    "width": 5184,
+    "why": "Category Museo Histórico Nacional; description 'Frente del Museo Histórico Nacional' (Parque Lezama, Defensa 1600)."
+  },
+  {
+    "id": "museo-sivori",
+    "name": "Museo Sívori",
+    "file": "Museo sivori gcba.jpg",
+    "license": "CC BY 2.5 ar",
+    "width": 2126,
+    "why": "Category Museo Sívori; 'Museo Municipal Eduardo Sívori' lettering on the entrance."
+  },
+  {
+    "id": "biblioteca-nacional",
+    "name": "Biblioteca Nacional Mariano Moreno",
+    "file": "Biblioteca Nacional de la República Argentina, Buenos Aires, Argentina-21Feb2011.jpg",
+    "license": "CC BY 2.0",
+    "width": 3571,
+    "why": "Category and description: Biblioteca Nacional de la República Argentina (Clorindo Testa building, Agüero 2502)."
+  },
+  {
+    "id": "prohibido-no-tocar",
+    "name": "Museo Participativo de Ciencias Prohibido No Tocar",
+    "file": "Museo Prohibido No Tocar (7502683348).jpg",
+    "license": "CC BY 2.0",
+    "width": 1200,
+    "why": "Description names the Museo Participativo de Ciencias (Prohibido No Tocar); interior exhibit."
+  },
+  {
+    "id": "paseo-de-la-historieta",
+    "name": "Paseo de la Historieta",
+    "file": "Мафальда памятник.jpg",
+    "license": "CC BY-SA 4.0",
+    "width": 2710,
+    "why": "Category Mafalda statue (San Telmo): the Mafalda bench at Defensa y Chile, the Paseo's landmark."
+  },
+  {
+    "id": "republica-de-los-ninos",
+    "name": "República de los Niños",
+    "file": "Desde el lago una mirada hacia el castillo.JPG",
+    "license": "CC BY-SA 3.0",
+    "width": 4000,
+    "why": "Category República de los Niños; the lake and castle in Gonnet."
+  },
+  {
+    "id": "isla-martin-garcia",
+    "name": "Isla Martín García",
+    "file": "Isla Martín García 01.jpg",
+    "license": "CC BY-SA 4.0",
+    "width": 2560,
+    "why": "Category Isla Martín García; description 'Isla Martín García, Argentina'."
+  },
+  {
+    "id": "san-antonio-de-areco",
+    "name": "San Antonio de Areco",
+    "file": "Plaza Ruiz de Arellano, San Antonio de Areco, Buenos Aires.jpg",
+    "license": "Public domain",
+    "width": 2080,
+    "why": "Description: Plaza Ruiz de Arellano, San Antonio de Areco (the address in our data)."
+  },
+  {
+    "id": "lujan",
+    "name": "Basílica y museos de Luján",
+    "file": "Basilica Lujan.JPG",
+    "license": "CC BY-SA 3.0",
+    "width": 2627,
+    "why": "Category Nuestra Señora de Luján Basilica; the basilica itself."
+  },
+  {
+    "id": "museo-de-arte-tigre",
+    "name": "Museo de Arte Tigre",
+    "file": "Museo de arte de Tigre.JPG",
+    "license": "CC BY-SA 3.0",
+    "width": 3872,
+    "why": "Category Museo de Arte Tigre; the former Tigre Club building on Paseo Victorica."
+  },
+  {
+    "id": "villa-ocampo",
+    "name": "Villa Ocampo",
+    "file": "Villa Ocampo.jpg",
+    "license": "CC BY 2.0",
+    "width": 2897,
+    "why": "Category Villa Ocampo; description: Victoria Ocampo's former residence in San Isidro."
+  },
+  {
+    "id": "chascomus",
+    "name": "Laguna de Chascomús",
+    "file": "Costanera de Chascomús.jpg",
+    "license": "CC BY-SA 4.0",
+    "width": 4608,
+    "why": "Category Chascomús Lagoon; description: costanera of Laguna de Chascomús."
+  },
+  {
+    "id": "paseo-de-la-costa-vicente-lopez",
+    "name": "Paseo de la Costa de Vicente López",
+    "file": "Paseo de la Costa de Vicente López.jpg",
+    "license": "CC BY-SA 4.0",
+    "width": 4180,
+    "why": "Category Paseo de la Costa; description: Vicente López riverside."
+  },
+  {
+    "id": "feria-plaza-francia",
+    "name": "Feria Artesanal de Plaza Francia",
+    "file": "Buenos Aires - Recoleta - Plaza Intendente Alvear.jpg",
+    "license": "Public domain",
+    "width": 1280,
+    "why": "Category Plaza Intendente Alvear; description says it is the plaza known as Plaza Francia that hosts the craft fair; fair stalls visible."
+  },
+  {
+    "id": "museo-arte-popular",
+    "name": "Museo de Arte Popular José Hernández",
+    "file": "Vista del frente del MAP - Museo de Arte Popular José Hernández.jpg",
+    "license": "CC BY-SA 4.0",
+    "width": 6000,
+    "why": "Category Museo de Arte Popular José Hernández; description: facade of the MAP."
+  },
+  {
+    "id": "museo-del-cine",
+    "name": "Museo del Cine Pablo Ducrós Hicken",
+    "file": "Museo del Cine, Buenos Aires.jpg",
+    "license": "CC BY 2.5 ar",
+    "width": 3895,
+    "why": "Category Museo del Cine Pablo Ducrós Hicken; description names the museum."
+  },
+  {
+    "id": "museo-perlotti",
+    "name": "Museo de Esculturas Luis Perlotti",
+    "file": "Museo de Esculturas Luis Perlotti, Buenos Aires 18.jpg",
+    "license": "CC BY 4.0",
+    "width": 5184,
+    "why": "Category and description: Museo de Esculturas Luis Perlotti, Pujol 644, Caballito (interior)."
+  },
+  {
+    "id": "la-trastienda",
+    "name": "La Trastienda Club",
+    "file": "Beatsteaks in Buenos Aires - La Trastienda.jpg",
+    "license": "CC BY-SA 2.0",
+    "width": 3216,
+    "why": "Category La Trastienda Club; description gives Balcarce 460; neon sign on facade."
+  },
+  {
+    "id": "teatro-vorterix",
+    "name": "Teatro Vorterix",
+    "file": "Teatro Vorterix fachada.jpg",
+    "license": "CC BY-SA 4.0",
+    "width": 2312,
+    "why": "Category Teatro Vorterix; description gives Av. Federico Lacroze 3455, Colegiales."
+  },
+  {
+    "id": "paseo-la-plaza",
+    "name": "Paseo La Plaza",
+    "file": "Paseo La Plaza - panoramio.jpg",
+    "license": "CC BY-SA 3.0",
+    "width": 2278,
+    "why": "Category Paseo La Plaza; description gives Av. Corrientes 1660."
+  },
+  {
+    "id": "pena-casa-de-la-cultura",
+    "name": "Peña de la Casa de la Cultura",
+    "file": "Fachada del Diario La Prensa.jpg",
+    "license": "CC BY-SA 3.0",
+    "width": 3963,
+    "why": "Category Casa de la Cultura de Buenos Aires: the ex La Prensa palace at Av. de Mayo 575 where the peña is held."
+  },
+  {
+    "id": "el-beso",
+    "name": "El Beso",
+    "file": "El Beso in Buenos Aires.jpg",
+    "license": "CC BY 2.0",
+    "width": 3648,
+    "why": "Title and description: El Beso milonga (tango hall), Buenos Aires; no address in file, but it is the only milonga of that name."
+  },
+  {
+    "id": "club-sunderland",
+    "name": "Club Sunderland",
+    "file": "Buenos Aires - Tango dancers in Sunderland Club - 7078.jpg",
+    "license": "CC BY-SA 3.0",
+    "width": 4368,
+    "why": "Description: milonga in the Sunderland basketball club, Buenos Aires."
+  }
+]

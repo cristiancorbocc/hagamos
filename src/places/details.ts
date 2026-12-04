@@ -408,6 +408,601 @@ export const PLACE_DETAILS: Readonly<Record<string, PlaceDetail>> = {
     tip: 'Mirá en el sitio oficial qué atracciones están en mantenimiento y comprá solo por el canal oficial; combinalo con un paseo por el Delta.',
     source: 'https://www.parquedelacosta.com.ar',
   },
+  'el-destello': {
+    about: 'Un bar temático lleno de máquinas arcade y pinballs de los 80 y 90. Pedís una cerveza o algo para picar y las fichas vienen incluidas. Es solo para mayores de 18: plan ideal para ir con amigos.',
+    tip: 'Andá con un grupo y armá un torneo de juegos de pelea; los fines de semana se llena, así que conviene llegar temprano.',
+    source: 'https://www.lanacion.com.ar/que-sale/cinco-actividades-para-que-los-adultos-disfruten-como-ninos-en-el-mes-de-las-infancias-nid05082026/',
+  },
+  'pinbar10': {
+    about: 'Un bar dedicado al pinball, con máquinas clásicas como Los locos Addams, Terminator 2 o Medieval Madness, además de arcades y metegol. Organiza torneos mensuales que suman puntos en el ranking internacional de la IFPA. Para nostálgicos y para quien nunca jugó a un flipper de verdad.',
+    tip: 'Anotate en un torneo aunque seas principiante: es la mejor forma de conocer a los fanáticos y aprender trucos.',
+    source: 'https://www.timeout.com/es/buenos-aires/bares-juegos-arcade-maquinitas-pinball-bowling-juegos-mesa',
+  },
+  'doda': {
+    about: 'Un bar creado por fanáticos de los juegos de mesa, con una biblioteca enorme de títulos para todos los niveles. Los miércoles suele haber torneos y lanzamientos. Sirve para una salida con amigos, una cita distinta o una tarde en familia.',
+    tip: 'Si no sabés qué elegir, pedí una recomendación según cuántos son y cuánto tiempo tienen. Tiene una versión chica, Mini Doda, en el Mercat Villa Crespo.',
+    source: 'https://www.timeout.com/es/buenos-aires/bares-juegos-arcade-maquinitas-pinball-bowling-juegos-mesa',
+  },
+  'jobs-nunez': {
+    about: 'La sede de Núñez de Jobs, un bar de juegos con más de tres décadas de historia. Tiene bowling, minigolf, pool, tejo de aire y una pista de autitos enorme, además de una cabina telefónica retro entre las mesas. Para grupos de amigos y festejos.',
+    tip: 'Si van en grupo un viernes o sábado, reservá el bowling. Jobs tiene otras sedes: en Boedo hay arquería y en Palermo, arcades.',
+    source: 'https://www.lanacion.com.ar/que-sale/cinco-actividades-para-que-los-adultos-disfruten-como-ninos-en-el-mes-de-las-infancias-nid05082026/',
+  },
+  'game-house': {
+    about: 'Juegos de escape inmersivos donde un grupo tiene que resolver enigmas contra reloj, con escenografías trabajadas, efectos especiales y actores. Está recomendado desde los nueve años, así que sirve para amigos y para familias.',
+    tip: 'Elegí la sala según el grupo: hay temáticas de más suspenso y otras más livianas. Tiene otra sede en Av. Santa Fe 4569, Palermo.',
+    source: 'https://www.lanacion.com.ar/que-sale/cinco-actividades-para-que-los-adultos-disfruten-como-ninos-en-el-mes-de-las-infancias-nid05082026/',
+  },
+  'lumiverse': {
+    about: 'El primer espacio de juegos LED interactivos del país: seis salas temáticas que ponen a prueba la coordinación, la velocidad y el trabajo en equipo. Funciona tanto para grupos de adultos como para chicos.',
+    tip: 'Se reserva en su web. Andá con ropa cómoda y zapatillas: se corre y se salta bastante.',
+    source: 'https://www.lanacion.com.ar/que-sale/cinco-actividades-para-que-los-adultos-disfruten-como-ninos-en-el-mes-de-las-infancias-nid05082026/',
+  },
+  'vr-parque': {
+    about: 'Un parque de realidad virtual de unos 900 m², con dos arenas donde los jugadores se mueven libremente con cascos, más otros sectores de juegos. Se juega en grupo, en equipos o todos contra todos. Hace cumpleaños y salidas grupales.',
+    tip: 'Rinde más si van cuatro o más: la arena está pensada para jugar en grupo. Queda enfrente del Shopping Abasto.',
+    source: 'https://mercado.com.ar/vida-y-estilo/vr-arena-se-transforma-en-vr-parque-y-anuncia-una-nueva-etapa-de-expansion-en-latinoamerica',
+  },
+  'v-once-escalada': {
+    about: 'Un gimnasio de boulder, la escalada a poca altura (de tres a cinco metros) sobre colchonetas, sin cuerdas ni arnés. Cada uno elige sus vías y prueba a su ritmo. Es un buen primer contacto con la escalada, solo, con amigos o en familia.',
+    tip: 'No hace falta equipo propio: las zapatillas de escalada se alquilan ahí. Calentá bien manos y hombros antes de empezar.',
+    source: 'https://www.c5n.com/lifestyle/si-te-gusta-escalar-esta-es-la-salida-destacada-hacer-buenos-aires-y-divertirse-una-forma-unica-n229984',
+  },
+  'campo-golf-ciudad': {
+    about: 'La cancha pública de golf de Buenos Aires, de 18 hoyos, en plena zona de los lagos de Palermo. Se juega con turno reservado en la web de la Ciudad. Para golfistas con matrícula que quieran jugar una vuelta sin ser socios de un club.',
+    tip: 'Reservá el turno con anticipación en el sitio de la Ciudad y llevá tu matrícula de la AAG, que es requisito para jugar.',
+    source: 'https://buenosaires.gob.ar/jefaturadegabinete/deportes/golf-en-el-campo-de-la-ciudad',
+  },
+  'paracaidismo-lobos': {
+    about: 'En el Aeroclub Fortín Lobos funciona el Club Escuela Paracaidistas Argentinos, donde se hacen saltos de bautismo en tándem y cursos para empezar en la disciplina. Lobos suma además su laguna, ideal para quedarse el día.',
+    tip: 'Mirá el pronóstico antes de ir: con viento fuerte o nubes bajas el salto se reprograma. Después, almorzá a orillas de la laguna.',
+    source: 'https://www.iprofesional.com/turismo/451313-a-2-horas-de-caba-y-con-laguna-el-pueblo-ideal-para-hacer-paracaidismo-y-turismo-aventura',
+  },
+  'the-argentine-experience': {
+    about: 'Una propuesta gastronómica en Palermo Hollywood: cenas de varios pasos con vinos argentinos en las que los invitados preparan parte de la comida, y clases de cocina de unas tres horas en las que se come lo que se cocina. Pensada sobre todo para turistas.',
+    tip: 'Ideal para el primer o segundo día de un viaje: te llevás datos y costumbres que sirven para el resto de la estadía.',
+    source: 'https://www.theargentineexperience.com/',
+  },
+  'teatro-ciego': {
+    about: 'Un teatro pionero donde todo sucede a oscuras, con un equipo que incluye a personas con discapacidad visual. Hay obras, cenas a ciegas, experiencias sensoriales y propuestas para chicos. Una salida distinta para parejas, amigos o familias.',
+    tip: 'Animate a la cena a ciegas: adivinar qué estás comiendo es parte del plan. Revisá la cartelera en su sitio, que cambia seguido.',
+    source: 'https://www.teatrociego.org/',
+  },
+  'museo-evita': {
+    about: 'Un museo dedicado a la vida de Eva Duarte de Perón, en un petit hotel de principios del siglo XX. Recorre su infancia, su carrera de actriz y su etapa pública con vestidos, documentos y objetos personales. Interesa a curiosos de la historia argentina y a turistas.',
+    tip: 'Combinalo con el Jardín Botánico o el Museo de Arte Popular, a pocas cuadras.',
+    source: 'https://turismo.buenosaires.gob.ar/es/atractivo/museo-evita',
+  },
+  'coleccion-fortabat': {
+    about: 'El museo que reúne la colección de Amalia Lacroze de Fortabat, con obras de grandes artistas argentinos como Berni o Xul Solar y piezas internacionales, más muestras temporarias. El edificio, sobre el dique de Puerto Madero, tiene salas amplias y luminosas.',
+    tip: 'A la salida, caminá por los diques hasta el Puente de la Mujer, sobre todo al atardecer.',
+    source: 'https://www.perfil.com/noticias/cultura/como-se-forma-la-mirada-de-un-coleccionista-marcelo-pacheco-exhibe-su-acervo-personal-a42.phtml',
+  },
+  'museo-moderno': {
+    about: 'Uno de los museos de arte moderno y contemporáneo más importantes del país, en un antiguo edificio industrial. Tiene una colección enorme y varias muestras en simultáneo, y en 2026 cumplió 70 años. Bueno para una tarde de arte en San Telmo.',
+    tip: 'Combinalo con el MACBA, que está al lado, y terminá en los bares y anticuarios de San Telmo.',
+    source: 'https://www.lanacion.com.ar/cultura/como-seguir-habitando-el-futuro-entre-bosques-imaginarios-y-fantasmas-nid22082026/',
+  },
+  'palacio-libertad': {
+    about: 'Un edificio monumental que fue el Correo Central y hoy funciona como centro cultural nacional. Tiene salas de concierto, espacios de exposición y una explanada donde se hacen recitales al aire libre. Buena parte de su programación es gratuita.',
+    tip: 'Revisá la agenda en el sitio oficial: los conciertos gratuitos suelen pedir reserva online y las entradas vuelan.',
+    source: 'https://bairessecreta.com/tributo-a-queen-virus-rock-pop-y-reggaton-un-mega-concierto-gratis-y-al-aire-libre-en-puerto-madero-este-fin-de-semana/',
+  },
+  'museo-xul-solar': {
+    about: 'El museo funciona en la casa donde vivió Xul Solar, pintor y amigo de Borges, con un interior de niveles y escaleras pensado para su obra. Muestra pinturas, objetos e inventos. Ideal para curiosos del arte argentino.',
+    tip: 'Hacé la visita guiada: sin ella se pierden los juegos de palabras y los idiomas inventados que esconde cada cuadro.',
+    source: 'https://www.xulsolar.org.ar/prensa/Actividades-0526.pdf',
+  },
+  'museo-arte-decorativo': {
+    about: 'El museo ocupa el Palacio Errázuriz, una residencia de principios del siglo XX con salones decorados en distintos estilos europeos. Muestra arte decorativo, pintura y objetos de época, y suma muestras que cruzan arte, diseño y oficios.',
+    tip: 'Queda a pocas cuadras del Museo de Arte Popular José Hernández: se pueden hacer los dos en una tarde.',
+    source: 'https://www.argentina.gob.ar/node/484730',
+  },
+  'museo-fernandez-blanco': {
+    about: 'Un museo de la Ciudad dedicado al arte hispanoamericano, con una de las colecciones de platería colonial más importantes. Funciona en el Palacio Noel y tiene una segunda sede, la Casa Fernández Blanco, en Monserrat. Suele programar conciertos de música antigua.',
+    tip: 'Mirá la agenda de conciertos: escuchar música barroca en estas salas es una experiencia aparte.',
+    source: 'https://buenosaires.gob.ar/gcaba_historico/noticias/festival-de-musica-barroca-puentes-musicales-2026',
+  },
+  'ateneo-grand-splendid': {
+    about: 'Un antiguo teatro y cine convertido en librería, que conserva la sala con palcos, telón y cúpula pintada. Está entre las librerías más lindas del mundo y se puede recorrer libremente. Desde 2026 suma además un recorrido con entrada por el tercer piso.',
+    tip: 'Subí a los palcos para la mejor foto de la sala y tomate algo en el café del escenario.',
+    source: 'https://turismo.buenosaires.gob.ar/es/atractivo/el-ateneo-grand-splendid',
+  },
+  'museo-de-la-inmigracion': {
+    about: 'Funciona en el edificio donde se alojaban los inmigrantes recién llegados al puerto, y cuenta cómo fueron ese viaje y esa llegada. Comparte espacio con un centro de arte contemporáneo de la Universidad Nacional de Tres de Febrero. Para quien tenga abuelos inmigrantes y para turistas curiosos.',
+    tip: 'Si tenés antepasados inmigrantes, llevá nombres y fechas: el recorrido ayuda a entender de dónde y cómo llegaron.',
+    source: 'https://untref.edu.ar/muntref/wp-content/uploads/2026/03/Infancias.pdf',
+  },
+  'museo-historico-nacional': {
+    about: 'El museo de historia más importante del país, en la antigua casona de la familia Lezama. Reúne objetos, pinturas y documentos desde la época colonial hasta el siglo XX. En vacaciones suma talleres y juegos para chicos.',
+    tip: 'Combinalo con una caminata por el Parque Lezama y la iglesia ortodoxa rusa de cúpulas azules, enfrente.',
+    source: 'https://www.argentina.gob.ar/node/506802',
+  },
+  'museo-sivori': {
+    about: 'El museo de artes plásticas de la Ciudad, dedicado al arte argentino, con colección propia y muestras temporarias. Está frente al puente del Rosedal, así que se suma fácil a un día en los lagos. Fue distinguido como espacio accesible.',
+    tip: 'Planealo como parte de un paseo por el Rosedal: entrá al museo en las horas de más sol y después seguí por los lagos.',
+    source: 'https://buenosaires.gob.ar/gcaba_historico/noticias/inauguracion-atmosferismo-alejandra-seeber',
+  },
+  'museo-del-humor': {
+    about: 'El museo de la Ciudad dedicado al humor gráfico y la historieta reabrió en 2026 en los Altos de Elorriaga, una casona histórica de Monserrat. Repasa la historia del humor gráfico argentino con dibujos y muestras temáticas. Para todas las edades.',
+    tip: 'Sumalo a una caminata por el casco histórico: queda cerca de la Manzana de las Luces y de Plaza de Mayo.',
+    source: 'https://buenosaires.gob.ar/gcaba_historico/noticias/la-red-de-museos-de-la-ciudad-crece-35-exposiciones-y-dos-nuevas',
+  },
+  'biblioteca-nacional': {
+    about: 'La biblioteca más importante del país, en un edificio de hormigón suspendido sobre una plaza, obra de Clorindo Testa, Francisco Bullrich y Alicia Cazzaniga. Ofrece visitas guiadas gratuitas, muestras y actividades culturales.',
+    tip: 'Hacé la visita guiada y después recorré la plaza que rodea el edificio: la vista hacia Recoleta y el río es de las mejores de la zona.',
+    source: 'https://www.argentina.gob.ar/node/41196',
+  },
+  'prohibido-no-tocar': {
+    about: 'Un museo de ciencias interactivo dentro del Centro Cultural Recoleta, pionero en enseñar ciencia a través del juego. Tiene módulos para experimentar con fuerzas, luz, sonido y tecnología. Pensado para chicos en edad escolar, aunque los grandes también se enganchan.',
+    tip: 'Dedicale al menos dos horas, y en vacaciones de invierno andá temprano, que es cuando más se llena.',
+    source: 'https://www.perfil.com/noticias/amp/sociedad/5-museos-ideales-de-la-ciudad-de-buenos-aires-para-chicos-en-vacaciones-de-invierno-a50.phtml',
+  },
+  'parque-de-los-ninos': {
+    about: 'Un espacio verde público sobre el Río de la Plata, con sectores de juegos, bicisendas, mesas para picnic y un paseo junto al agua. Una pasarela lo conecta con la costa de Vicente López. Ideal para pasar el día con chicos.',
+    tip: 'Llevá bici o rollers: la bicisenda sigue por la costa hacia Vicente López. En verano suele recibir las actividades de BA Playa.',
+    source: 'https://turismo.buenosaires.gob.ar/es/atractivo/parque-de-los-ni%C3%B1os',
+  },
+  'paseo-de-la-historieta': {
+    about: 'Un recorrido al aire libre con esculturas de personajes clásicos del cómic argentino, repartidas por San Telmo, Monserrat y Puerto Madero. Arranca en la esquina de Defensa y Chile, con Mafalda sentada en un banco. Gratis y perfecto para hacer con chicos.',
+    tip: 'La foto con Mafalda tiene fila los fines de semana: andá temprano y seguí después hacia la feria de San Telmo.',
+    source: 'https://www.argentina.travel/novedades/el-circuito-de-mafalda-en-buenos-aires',
+  },
+  'republica-de-los-ninos': {
+    about: 'Un parque de 50 hectáreas inaugurado en 1951, con una ciudad a escala de los chicos: edificios de cuento, un lago y muchísimo verde. La entrada es libre y se llega en tren desde Constitución. Un clásico de las salidas en familia.',
+    tip: 'Combinalo en el mismo día con el Museo de La Plata, a pocos kilómetros. Llevá mate y algo para hacer picnic.',
+    source: 'https://www.canal26.com/turismo/2026/04/13/la-republica-de-los-ninos-en-buenos-aires-donde-queda-y-como-llegar-en-tren/',
+  },
+  'isla-martin-garcia': {
+    about: 'Una isla del Río de la Plata a la que se llega en barco desde la Estación Fluvial de Tigre, con unas dos horas de navegación. Tiene un pueblo pequeño, un faro, el antiguo lazareto y senderos, y se recorre con visita guiada. Un día completo de naturaleza e historia.',
+    tip: 'Reservá la excursión con anticipación: la salida es temprano a la mañana desde Tigre, así que conviene tomar el tren con tiempo.',
+    source: 'https://www.c5n.com/lifestyle/la-escapada-cerca-buenos-aires-viajar-el-tiempo-lancha-n226428',
+  },
+  'san-antonio-de-areco': {
+    about: 'Un pueblo bonaerense con casco histórico de calles tranquilas, pulperías y talleres de artesanos. Tiene el Museo Ricardo Güiraldes, una costanera junto al río y estancias para pasar el día de campo. Se llega en micro desde Retiro.',
+    tip: 'Entrá a algún taller de artesanos del centro y almorzá en una pulpería; después, siesta a la sombra en la costanera.',
+    source: 'https://www.canal26.com/turismo/2026/06/18/escapada-cerca-de-caba-el-pueblo-bonaerense-de-calles-tranquilas-tradicion-gaucha-y-postales-que-parecen-europeas/',
+  },
+  'lujan': {
+    about: 'Luján combina la Basílica de Nuestra Señora de Luján con el Complejo Museográfico Enrique Udaondo, que reúne el antiguo Cabildo, la Casa del Virrey y museos de transporte. Todo queda alrededor de la plaza, así que se recorre a pie en un día.',
+    tip: 'Si buscás tranquilidad, evitá las fechas de peregrinación. A los chicos suelen fascinarles los carruajes y autos antiguos del museo.',
+    source: 'https://www.canal26.com/historia/2026/10/19/ocupa-dos-manzanas-y-media-reune-tres-monumentos-historicos-y-conserva-el-poncho-de-san-martin-como-es-el-museo-bonaerense-que-recorre-el-pasado-argentino/',
+  },
+  'museo-de-arte-tigre': {
+    about: 'El museo funciona en el antiguo Tigre Club, un edificio de principios del siglo XX sobre el Paseo Victorica. Reúne arte argentino de los siglos XIX y XX y muestras temporarias, y el edificio en sí ya vale la visita. En 2026 cumplió 20 años.',
+    tip: 'Caminá el Paseo Victorica a la orilla del río antes o después de la visita; al atardecer es lo más lindo de Tigre.',
+    source: 'https://www.infobae.com/cultura/2026/04/12/muestras-de-lula-mari-y-ricardo-garabito-abren-las-celebraciones-de-los-20-anos-del-museo-tigre/',
+  },
+  'villa-ocampo': {
+    about: 'La residencia de la escritora Victoria Ocampo, una casona rodeada de jardines con barranca al río, hoy de la UNESCO. Se recorre con visitas guiadas que cuentan la vida cultural que pasó por ahí, y tiene casa de té.',
+    tip: 'Reservá la visita con tiempo y quedate a merendar en la casa de té, con vista al jardín.',
+    source: 'https://www.canal26.com/turismo/2026/02/26/una-verdadera-joya-arquitectonica-donde-queda-la-historica-residencia-que-ofrece-las-mejores-meriendas-de-buenos-aires/',
+  },
+  'chascomus': {
+    about: 'La laguna de Chascomús tiene una costanera para recorrer a pie o en bici y se presta para kayak, windsurf y pesca. El pueblo suma un casco histórico y la Capilla de los Negros. Se llega en auto o en tren desde Constitución.',
+    tip: 'Quedate hasta el atardecer en la costanera: es el mejor momento de la laguna. No se recomienda meterse a nadar.',
+    source: 'https://www.canal26.com/turismo/2026/08/01/a-solo-120-km-de-buenos-aires-el-pueblo-con-laguna-gigante-atardeceres-unicos-y-una-historia-que-pocos-conocen/',
+  },
+  'paseo-de-la-costa-vicente-lopez': {
+    about: 'Un paseo costero público que va de Hipólito Yrigoyen a la General Paz, con senda peatonal, bicisenda, canchas, juegos para chicos, un muelle, un faro y un observatorio de aves. En algunos fines de semana largos se cierra a los autos.',
+    tip: 'Llevá mate y una lona: el atardecer sobre el río es el gran plan. Por la pasarela se sigue hasta el Parque de los Niños.',
+    source: 'https://www.canal26.com/turismo/2026/02/13/una-calle-de-buenos-aires-se-vuelve-peatonal-el-cambio-perfecto-para-disfrutar-un-paseo-frente-al-rio-el-fin-de-semana-largo/',
+  },
+  'feria-plaza-francia': {
+    about: 'Una de las ferias artesanales más antiguas de la ciudad, que empezó en 1970, en la plaza Intendente Alvear, junto a Plaza Francia. Hay puestos de artesanías en cuero, madera, plata y textiles, músicos y gente tirada en el pasto. Funciona sobre todo los fines de semana.',
+    tip: 'Combinala con el Cementerio de la Recoleta y el Centro Cultural Recoleta, que están al lado.',
+    source: 'https://turismo.buenosaires.gob.ar/en/atractivo/plaza-francia-craft-fair',
+  },
+  'museo-arte-popular': {
+    about: 'Un museo de la Ciudad dedicado al arte popular argentino: platería gaucha, mates, tejidos, cestería y piezas de pueblos originarios, con muestras temporarias. Para conocer la tradición criolla sin salir de la ciudad.',
+    tip: 'Queda a pocas cuadras del Museo de Arte Decorativo y del Museo Evita: elegí dos y armá una tarde de museos en Palermo.',
+    source: 'https://buenosaires.gob.ar/gcaba_historico/noticias/la-red-de-museos-de-la-ciudad-crece-35-exposiciones-y-dos-nuevas',
+  },
+  'museo-del-cine': {
+    about: 'El museo de la Ciudad dedicado al cine argentino, con un gran archivo de películas, afiches, equipos y vestuario. Arma muestras temáticas y actividades. Para cinéfilos y curiosos de la historia del espectáculo.',
+    tip: 'Combinalo con la Usina del Arte, a una cuadra, y con Caminito si querés seguir el paseo por La Boca.',
+    source: 'https://buenosaires.gob.ar/gcaba_historico/noticias/la-red-de-museos-de-la-ciudad-crece-35-exposiciones-y-dos-nuevas',
+  },
+  'museo-perlotti': {
+    about: 'Un museo de la Ciudad en la casa donde vivió el escultor Luis Perlotti, con su obra sobre temas americanos y de pueblos originarios, más muestras temporarias de escultura. Un lugar chico y tranquilo para conocer otra cara del arte argentino.',
+    tip: 'Sumalo a un paseo por Caballito: el Parque Centenario y el Mercado del Progreso no quedan lejos.',
+    source: 'https://buenosaires.gob.ar/gcaba_historico/noticias/la-red-de-museos-de-la-ciudad-crece-35-exposiciones-y-dos-nuevas',
+  },
+  'el-desnivel': {
+    about: 'Una parrilla sin vueltas a pocas cuadras de Plaza Dorrego, siempre llena de vecinos y turistas. Se viene por la carne a la parrilla y los platos abundantes, en un salón ruidoso y con poca luz. Ideal para grupos que quieren comer bien sin ceremonia.',
+    tip: 'Empezá con el choripán y seguí con un bife de chorizo para compartir. Los domingos de feria se llena: llegá temprano o andá entre semana.',
+    source: 'https://www.canal26.com/turismo/2026/05/12/tienen-la-mejor-parrilla-de-san-telmo-el-bodegon-con-menu-barato-que-cautiva-con-sus-cortes-y-sus-porciones-generosas/',
+  },
+  'la-brigada': {
+    about: 'Abrió en 1992 sobre la calle Estados Unidos y se volvió una referencia de la parrilla porteña, con salón lleno de recuerdos futboleros. Es para una comida con tiempo: cortes clásicos, achuras y buen vino.',
+    tip: 'Reservá, porque suele estar lleno. Pedí un corte para compartir y dejá que lo corten en la mesa con cuchara: es parte del show.',
+    source: 'https://canal26.com/turismo/2026/09/27/san-telmo-mas-alla-de-pirilo-bares-historicos-bodegones-y-rincones-secretos-para-recorrer-a-pie',
+  },
+  'el-ferroviario': {
+    about: 'Nació como comedor del club Ferroviario y hoy es un templo de la carne del oeste porteño, con salones enormes y mesas largas. Además de parrilla hay milanesas, pastas y picadas. Ideal para ir en grupo grande o en familia.',
+    tip: 'Andá con hambre y en grupo: las porciones están pensadas para compartir. Combinalo con un partido de Vélez o una vuelta por Liniers.',
+    source: 'https://www.canal26.com/turismo/2026/03/03/el-templo-de-la-carne-que-nadie-se-pierde-en-liniers-asado-libre-porciones-gigantes-y-precios-accesibles/',
+  },
+  'la-cabrera': {
+    about: 'Nació en 2002 en la esquina de Cabrera y Thames, de la mano del cocinero Gastón Riveira, y se convirtió en una de las parrillas más conocidas de Buenos Aires. Es un plan para darse un gusto, con cortes grandes para compartir.',
+    tip: 'Reservá, porque suele estar llena. Arrancá con provoleta, chorizo y morcilla, y elegí un corte grande para dos.',
+    source: 'https://www.iprofesional.com/turismo/456436-la-parrilla-de-barrio-que-eligen-famosos-y-turistas-que-pedir-y-cuanto-se-gasta',
+  },
+  'arde': {
+    about: 'Combina parrilla, cocina porteña clásica y espíritu de bodegón en un salón amplio con ventanales, cava a la vista y mesas sobre la vereda. Hay cortes, achuras y tablas para compartir, además de milanesas, albóndigas y pastas caseras.',
+    tip: 'Si van varios, pedí una tabla de parrilla para el centro. Para algo bien porteño, probá la milanesa Maryland o el revuelto gramajo.',
+    source: 'https://www.c5n.com/lifestyle/la-parrilla-buenos-aires-albondigas-caseras-pastas-artesanales-y-guarniciones-tradicionales-n227293',
+  },
+  'el-puentecito': {
+    about: 'Nació como pulpería y posta de carretas en la esquina de Luján y Vieytes, y por sus mesas pasaron Yrigoyen y Alfonsín. Hoy sirve parrilla, pescados y platos de cocina española en un salón cargado de historia.',
+    tip: 'Probá las rabas o el pulpo, y si vas por carne, empezá con mollejas y provoleta. Combinalo con una vuelta por el Distrito de Diseño de Barracas.',
+    source: 'https://www.canal26.com/historia/2026/01/10/el-bodegon-donde-comieron-yrigoyen-y-alfonsin-y-es-mas-antiguo-que-el-virreinato-en-cual-tradicional-barrio-esta-ubicado-y-que-pedir/',
+  },
+  'el-obrero': {
+    about: 'Abrió como fonda para los trabajadores del puerto y sigue con su carta rioplatense de siempre, en un salón decorado con recuerdos de fútbol. Por sus mesas pasaron Robert De Niro, Bono y Francis Mallmann.',
+    tip: 'Pedí la milanesa o los ravioles verdes, que son la estrella. Es muy concurrido: llegá temprano. Para moverte de noche por la zona, mejor en taxi o auto.',
+    source: 'https://www.canal26.com/turismo/2026/04/28/tiene-la-mejor-milanesa-de-buenos-aires-el-bodegon-porteno-que-eligieron-robert-de-niro-y-bono-para-comer-rico-y-abundante/',
+  },
+  'club-eros': {
+    about: 'Funciona dentro del Club Social, Deportivo y Cultural Eros, con salón retro, sin pretensiones y un mural de Diego en la fachada. La carta es de comida casera: milanesas, pastas y carne. Para ir con amigos o en familia.',
+    tip: 'Pedí una milanesa para compartir y dejá lugar para el flan o la tarantela. Es una buena parada antes o después de recorrer Palermo Soho.',
+    source: 'https://www.iprofesional.com/negocios/450325-bodegon-y-milanesas-gigantes-nueva-apuesta-de-clubes-barrio-buenos-aires',
+  },
+  'albamonte': {
+    about: 'Una casa de comidas de tradición italiana sobre la avenida Corrientes, a metros de la estación Federico Lacroze. La carta es larga y abundante, con clásicos porteños e italianos, y las pastas caseras son las protagonistas.',
+    tip: 'Pedí pastas y guardá espacio para el flan. Combinalo con una visita al Cementerio de la Chacarita, que está enfrente.',
+    source: 'https://www.canal26.com/recetas/2026/10/04/hugo-bodegonero-de-maipu-para-mi-el-flan-que-tiene-burbujas-esta-mal-hecho/',
+  },
+  'el-imparcial': {
+    about: 'Un bodegón de tradición española que desde 1933 funciona en la esquina de Hipólito Yrigoyen y Salta. La carta es enorme, con guisos, pescados y clásicos ibéricos, en un salón que conserva el aire de otro siglo.',
+    tip: 'Probá la cazuela de mariscos o el puchero. Queda cerca del Congreso y de la Avenida de Mayo, así que sumalo a un paseo por el centro histórico.',
+    source: 'https://www.canal26.com/historia/2026/10/12/fue-fundado-en-1860-sobrevivio-a-un-derrumbe-y-prohibio-hablar-de-politica-hoy-es-el-bodegon-mas-antiguo-de-caba/',
+  },
+  'corrales': {
+    about: 'Lo abrió Jorge Norcini en 2007 y en 2014 se mudó a un edificio grande que estaba abandonado. La carta va de la parrilla a los mariscos y las pastas, con platos abundantes y ambiente bien de barrio.',
+    tip: 'Pedí el pulpo a la gallega para compartir o el bife Corrales con fritas, huevos y provoleta. Combinalo con la Feria de Mataderos.',
+    source: 'https://www.canal26.com/turismo/2026/03/01/futbol-historia-y-calidad-el-bodegon-de-mataderos-que-ofrece-los-mejores-platos-con-carne-y-tambien-mariscos-frescos/',
+  },
+  'el-globito': {
+    about: 'Funciona en la sede del Club Atlético Huracán sobre la avenida Caseros y es uno de los bodegones de club más populares de la ciudad. Platos abundantes, buena relación entre lo que pagás y lo que comés, y hasta cerveza propia.',
+    tip: 'Reservá con anticipación. Pedí una milanesa para dos y, de postre, panqueque con dulce de leche. Antes, date una vuelta por el Parque de los Patricios.',
+    source: 'https://www.iprofesional.com/negocios/450325-bodegon-y-milanesas-gigantes-nueva-apuesta-de-clubes-barrio-buenos-aires',
+  },
+  'el-tabano': {
+    about: 'Una cocina llevada por mujeres dentro de un club de barrio, con el clima de los bodegones de antes. Hay empanadas fritas, tortilla y milanesas, todo abundante y casero. Para ir con amigos o en familia.',
+    tip: 'Pedí empanadas fritas para arrancar y una milanesa napolitana con huevos fritos para compartir.',
+    source: 'https://www.iprofesional.com/negocios/450325-bodegon-y-milanesas-gigantes-nueva-apuesta-de-clubes-barrio-buenos-aires',
+  },
+  'la-cocina-de-batatas': {
+    about: 'Marcelo Espósito dejó el fútbol, empezó vendiendo tartas y sándwiches en 2001 y terminó armando un bodegón que se llenó por el boca en boca. Lo atiende con su familia y la carta es casera y abundante.',
+    tip: 'Pedí la carne al horno con papas españolas o batatas fritas. El salón es chico: llegá temprano.',
+    source: 'https://www.canal26.com/turismo/2026/09/11/jugo-en-all-boys-dejo-el-futbol-y-creo-la-carne-al-horno-con-papas-que-convirtio-su-bodegon-en-una-institucion-de-floresta/',
+  },
+  'guerrin': {
+    about: 'Un templo de la pizza porteña con una sola sede, frente a los teatros de Corrientes. Se come de parado en la barra o sentado en el salón, y es parada obligada antes o después de una función.',
+    tip: 'Pedí una porción de muzzarella o de fugazzeta con queso y comela de parado, como manda la tradición. La fila avanza rápido.',
+    source: 'https://www.canal26.com/turismo/2026/06/25/que-tiene-guerrin-que-nadie-la-supera-la-pizzeria-de-corrientes-con-la-fila-mas-famosa-de-buenos-aires/',
+  },
+  'el-cuartito': {
+    about: 'Un clásico porteño que sigue en el mismo local de Talcahuano, con mesas compartidas y barra para comer de parado. Ideal para una comida rápida y sabrosa en el centro.',
+    tip: 'Pedí fugazzeta o napolitana y acompañala con fainá. Si hay fila, la barra es la vía rápida.',
+    source: 'https://www.iprofesional.com/recreo/468553-cuanto-cuesta-comer-en-la-emblematica-pizzeria-el-cuartito',
+  },
+  'las-cuartetas': {
+    about: 'Una de las pizzerías históricas de la avenida, con salones largos y movimiento constante. La pizza es gruesa, esponjosa y con mucha muzzarella, al estilo más porteño.',
+    tip: 'Pedí la súper muzzarella o la fugazzeta rellena. Queda a pasos del Obelisco: combinala con un paseo por Corrientes.',
+    source: 'https://www.canal26.com/turismo/2026/02/08/dia-mundial-de-la-pizza-cuanto-sale-comer-en-las-cuartetas-una-de-las-mejores-pizzerias-de-buenos-aires/',
+  },
+  'banchero': {
+    about: 'La familia Banchero abrió el local en 1932 en la esquina de Almirante Brown y Suárez, que sigue funcionando. Es parte de la historia de la pizza porteña y un buen alto en una recorrida por La Boca.',
+    tip: 'Pedí fugazzeta rellena o el combo porteño de porción, fainá y bebida. Sumalo a una visita a Caminito o a la Bombonera.',
+    source: 'https://www.canal26.com/turismo/2026/04/18/cuanto-cuesta-comer-de-parado-en-banchero-la-pizzeria-portena-donde-nacio-la-fugazzeta/',
+  },
+  'el-imperio': {
+    about: 'Fundada por José Caramés, se convirtió en un emblema de Chacarita, frente al cementerio y la estación Federico Lacroze. Su fugazzeta lleva mucha muzzarella, cebolla y un toque de provenzal.',
+    tip: 'Pedí la fugazzeta rellena, entera o por porción. Combinala con Albamonte o con una visita al Cementerio de la Chacarita.',
+    source: 'https://www.canal26.com/turismo/2026/06/27/el-ingrediente-secreto-de-la-pizzeria-el-imperio-considerada-la-mejor-fugazzeta-de-caba/',
+  },
+  'angelin': {
+    about: 'Un clásico de barrio entre Villa Crespo y Palermo, llevado por la tercera generación de la familia. Además de la canchera, de salsa especiada y sin queso, hay fugazza, fugazzeta y pizzas al molde.',
+    tip: 'Probá la canchera, aunque sea una porción, y comela en la barra o frente a la ventana que da a la avenida.',
+    source: 'https://www.canal26.com/turismo/2026/05/28/las-mejores-pizzerias-de-buenos-aires-en-2026-historia-precios-y-que-pedir-en-cada-una/',
+  },
+  'burgio': {
+    about: 'La fundó el inmigrante italiano Giuseppe Burgio sobre la avenida Cabildo. Cerró en la pandemia y reabrió conservando el horno, las venecitas originales y la receta de siempre. Hay pizzas al molde, media masa y empanadas.',
+    tip: 'Pedí fugazzeta y cerrá con el flan casero. Si estás por el Barrio Chino o las Barrancas, queda a pocas cuadras.',
+    source: 'https://www.canal26.com/historia/2026/02/22/los-locales-de-pizzerias-mas-antiguos-por-barrio-un-mapa-historico-del-adn-porteno/',
+  },
+  'la-mezzetta': {
+    about: 'Un local chico y siempre lleno sobre la avenida Álvarez Thomas, con barra y pocas mesas. Es una de las referencias porteñas de la fugazzeta rellena.',
+    tip: 'Pedí fugazzeta rellena o muzzarella con fainá. Va bien después de una vuelta por el Mercado de Pulgas de Colegiales.',
+    source: 'https://www.canal26.com/turismo/2026/05/28/las-mejores-pizzerias-de-buenos-aires-en-2026-historia-precios-y-que-pedir-en-cada-una/',
+  },
+  'pirilo': {
+    about: 'Una parada clásica para comer rápido en pleno San Telmo, sobre la calle de la feria de los domingos. La carta es corta y porteña: muzzarella al molde, fugazza, fugazzeta y fainá.',
+    tip: 'Pedí una porción de muzzarella al molde con fainá. Ideal como pausa mientras recorrés la Feria de San Telmo.',
+    source: 'https://www.canal26.com/turismo/2026/05/28/las-mejores-pizzerias-de-buenos-aires-en-2026-historia-precios-y-que-pedir-en-cada-una/',
+  },
+  'cadore': {
+    about: 'La fundó Silvestre Olivotti, de una familia que hacía helado artesanal en el norte de Italia desde 1881. Tiene más de 40 sabores y es un clásico para cerrar una salida al teatro por Corrientes.',
+    tip: 'Pedí dulce de leche, la especialidad de la casa. Combinalo con una pizza en Corrientes y una función de teatro.',
+    source: 'https://www.canal26.com/turismo/2026/04/12/dia-mundial-del-helado-cuanto-cuesta-tomar-un-helado-en-cadore-la-heladeria-mas-prestigiosa-de-buenos-aires/',
+  },
+  'saverio': {
+    about: 'Una heladería histórica sobre la avenida San Juan, con helado artesanal y una historia que atraviesa más de un siglo de vida porteña. Es una parada con mucha historia para cualquier edad.',
+    tip: 'Pedí algún sabor clásico italiano y comelo caminando por San Juan. Sumalo a un paseo por Boedo, que está a pocas cuadras.',
+    source: 'https://www.cronista.com/informacion-gral/noche-de-las-heladerias-2026-donde-conseguir-2x1-en-buenos-aires-barrio-por-barrio/',
+  },
+  'scannapieco': {
+    about: 'La familia Scannapieco hace helado artesanal desde la primera mitad del siglo XX. Su local de Álvarez Thomas abrió en 2010 frente al Mercado de Pulgas y es un clásico de la zona.',
+    tip: 'Pedí dulce de leche, el sabor estrella. Combinalo con una recorrida por el Mercado de Pulgas, que está enfrente.',
+    source: 'https://www.cronista.com/informacion-gral/noche-de-las-heladerias-2026-donde-conseguir-2x1-en-buenos-aires-barrio-por-barrio/',
+  },
+  'el-piave': {
+    about: 'La marca nació en Wilde y lleva el nombre de un río del norte de Italia. Su local de Barracas, en la esquina de Montes de Oca y Olavarría, volvió a abrir tras años cerrado y es un punto de encuentro del barrio.',
+    tip: 'Con tantos sabores, probá dos que no conozcas. Va bien después de recorrer Barracas o el Parque Lezama.',
+    source: 'https://www.cronista.com/informacion-gral/noche-de-las-heladerias-2026-donde-conseguir-2x1-en-buenos-aires-barrio-por-barrio/',
+  },
+  'la-veneziana-caballito': {
+    about: 'Elabora sus helados artesanales en la casa y es conocida por sus cubanitos. Es la típica heladería de barrio a la que se vuelve de chico y de grande.',
+    tip: 'Probá un cucurucho con cubanitos. Queda cerca del Parque Centenario: sumalo a una tarde en el parque.',
+    source: 'https://www.cronista.com/informacion-gral/noche-de-las-heladerias-2026-donde-conseguir-2x1-en-buenos-aires-barrio-por-barrio/',
+  },
+  'tufic': {
+    about: 'Un local de barrio en Palermo Soho que hizo del dulce de leche su especialidad, con varios sabores dedicados al clásico argentino. Ideal para cortar una caminata por la zona.',
+    tip: 'Pedí alguno de sus dulces de leche, como el merengado o el de chocotorta. Combinalo con un paseo por Plaza Serrano.',
+    source: 'https://www.cronista.com/informacion-gral/noche-de-las-heladerias-2026-donde-conseguir-2x1-en-buenos-aires-barrio-por-barrio/',
+  },
+  'negro-cueva-de-cafe': {
+    about: 'Nació en 2015 en un local chiquito de Suipacha y hoy tuesta sus propios granos en Fuego Tostadores. En 2026 quedó séptimo en South America\'s 100 Best Coffee Shops. Para una pausa de buen café en pleno centro.',
+    tip: 'Pedí un espresso o un filtrado para probar sus tuestes. Es chico: ideal para un café rápido entre trámites o paseos por el centro.',
+    source: 'https://www.lanacion.com.ar/que-sale/que-cafeterias-de-la-argentina-fueron-elegidas-por-south-americas-100-best-coffee-shops-2026-nid21092026/',
+  },
+  'ciro-puerto-madero': {
+    about: 'Trabaja con café de especialidad de origen brasileño, desarrollado junto a Modo Barista Coffee Roasters, y suma cocina de inspiración italiana. También tiene sede en Palermo. Buen plan para un desayuno o una merienda junto al río.',
+    tip: 'Probá el affogato con helado italiano o un flat white. Combinalo con una caminata por los diques o la Reserva Ecológica.',
+    source: 'https://www.canal26.com/turismo/2026/09/16/cafe-de-especialidad-los-3-coffee-shops-de-buenos-aires-que-entraron-al-ranking-de-las-mejores-de-argentina/',
+  },
+  'cuervo-cafe': {
+    about: 'Lo fundaron Pablo Tokatlian y Agustín Caro en 2017 y desde 2021 tuesta su propio café. Ofrece espresso, métodos de filtrado, pastelería y brunch. Para desayunar sin apuro o trabajar un rato.',
+    tip: 'Pedí un filtrado del día y algo de su pastelería. Si querés brunch, andá temprano el fin de semana.',
+    source: 'https://www.lanacion.com.ar/que-sale/que-cafeterias-de-la-argentina-fueron-elegidas-por-south-americas-100-best-coffee-shops-2026-nid21092026/',
+  },
+  'ninina': {
+    about: 'Abrió en Palermo en 2013 y combina café de especialidad con panes y pastelería propios hechos con recetas familiares. Es un clásico para un desayuno largo o un brunch de fin de semana.',
+    tip: 'Pedí algo de su panadería con un café con leche. Los fines de semana se llena: llegá temprano.',
+    source: 'https://www.lanacion.com.ar/que-sale/que-cafeterias-de-la-argentina-fueron-elegidas-por-south-americas-100-best-coffee-shops-2026-nid21092026/',
+  },
+  'rita-specialty-coffee': {
+    about: 'Abrió en 2021 y en 2026 quedó entre las mejores cafeterías de Sudamérica. Además del café, se destacan la pastelería artesanal y la arquitectura del lugar.',
+    tip: 'Pedí un café con algo de pastelería y quedate un rato a disfrutar el espacio. Queda a una cuadra de Plaza Armenia.',
+    source: 'https://www.lanacion.com.ar/que-sale/que-cafeterias-de-la-argentina-fueron-elegidas-por-south-americas-100-best-coffee-shops-2026-nid21092026/',
+  },
+  'zulu-haus': {
+    about: 'Combina café de especialidad con varios métodos de preparación, cocina de inspiración japonesa y pastelería artesanal. La casona y su ambientación hacen que valga el viaje a la zona norte.',
+    tip: 'Probá el flat sésamo, con tahini y miel. Combinalo con una caminata por la costa de Vicente López.',
+    source: 'https://www.lanacion.com.ar/que-sale/que-cafeterias-de-la-argentina-fueron-elegidas-por-south-americas-100-best-coffee-shops-2026-nid21092026/',
+  },
+  'grau-cebicheria': {
+    about: 'El Abasto es el corazón de la cocina peruana en Buenos Aires, y Grau, del chef Raúl Zorrilla Porta, homenajea a la costa del Perú. El salón es grande y se puede elegir el pescado del día.',
+    tip: 'Pedí un cebiche clásico para arrancar y una chicha morada. Combinalo con una vuelta por el Abasto y la Casa Carlos Gardel.',
+    source: 'https://www.c5n.com/lifestyle/el-mejor-restaurante-comida-peruana-buenos-aires-visitar-febrero-2026-n229233',
+  },
+  'kuro-kuma': {
+    about: 'Funciona en Vía Viva, el polo gastronómico debajo del viaducto del Mitre, en pleno Barrio Chino. La carta recorre fideos, platos picantes, sushi y coctelería de autor, y también abre para desayunos y meriendas.',
+    tip: 'Probá los fideos voladores malayos o el tteokbokki. Combinalo con una recorrida por las tiendas del Barrio Chino.',
+    source: 'https://www.c5n.com/lifestyle/este-es-el-restaurante-cocina-asiatica-que-es-una-joyita-este-2026-n228397',
+  },
+  'cafe-margot': {
+    about: 'Una esquina protegida de la avenida Boedo con el aire de los cafés porteños de siempre. Su especialidad es el sándwich de pavita al escabeche, creación de los años 40, y también hay picadas, lomitos y pastas.',
+    tip: 'Pedí el sándwich de pavita con un cortado. Sumalo a una recorrida tanguera por Boedo y la Esquina Homero Manzi.',
+    source: 'https://www.canal26.com/turismo/2026/09/18/el-historico-cafe-de-boedo-que-cautivo-a-peron-tiene-mas-de-120-anos-y-sirve-un-sandwich-que-es-leyenda/',
+  },
+  'bar-oviedo': {
+    about: 'Habría funcionado como posta de diligencias y almacén de campo, y fue punto de encuentro de reseros y de payadas con guitarra. Conserva su fachada de ladrillo y su gran salón de bar porteño antiguo.',
+    tip: 'Pedí el sándwich de jamón crudo y queso en pan francés. Ideal para combinar con la Feria de Mataderos, que está a pasos.',
+    source: 'https://www.canal26.com/turismo/2026/10/30/fue-posta-de-diligencias-y-refugio-de-grandes-payadores-hoy-es-un-bodegon-historico-que-conserva-el-pasado-rural-de-caba/',
+  },
+  'tres-monos': {
+    about: 'Es una barra chica y animada, de esas donde el bartender te habla y la música está alta. Quedó en el puesto 21 de The World\'s 50 Best Bars 2026 y apuesta por destilados y sabores de acá. Ideal para probar la coctelería porteña de primer nivel sin solemnidad.',
+    tip: 'Llegá temprano o andá entre semana: se llena rápido. Pedile al bartender algo con destilados argentinos y combinalo con una vuelta por los bares de Palermo Soho.',
+    source: 'https://www.forbesargentina.com/lifestyle/dos-bares-argentinos-50-mejores-mundo-n99748',
+  },
+  'victor-audio-bar': {
+    about: 'Es un bar de escucha: la música y el equipo de sonido son tan protagonistas como los tragos. En 2026 debutó en el puesto 31 de The World\'s 50 Best Bars. Va bien para una noche tranquila en pareja o con amigos que disfrutan la música.',
+    tip: 'Andá a escuchar, no a gritar: es el plan para charlar bajo y tomar algo bien hecho. Queda a pocas cuadras de Tres Monos, así que se pueden combinar en la misma noche.',
+    source: 'https://www.forbesargentina.com/lifestyle/dos-bares-argentinos-50-mejores-mundo-n99748',
+  },
+  'presidente-bar': {
+    about: 'Es un bar de salón, con luces bajas, sillones y bartenders que preparan clásicos y tragos de autor. Adentro tiene un espacio más reservado tipo biblioteca. Para una salida especial, un festejo o una cita.',
+    tip: 'Reservá si vas de jueves a sábado. Vestite un poquito mejor que para un bar común y pedí un clásico: es donde la casa luce.',
+    source: 'https://www.presidentebar.com.ar/',
+  },
+  'puerta-uno': {
+    about: 'Se entra por una puerta negra y adentro hay arañas, velas, arte y luz tenue. La carta mezcla clásicos con tragos de la casa, y también hay vinos y cervezas. Un buen plan en zona norte para una cita o una previa tranquila.',
+    tip: 'Probá el Antidote, uno de los tragos de la casa, con final ahumado. Queda cerca del Barrio Chino: cená algo ahí antes.',
+    source: 'https://www.timeout.com/es/buenos-aires/mejores-bares-buenos-aires-cocktail-guide-visit-bue-mejores-tragos',
+  },
+  'sesh-bar': {
+    about: 'Escondido detrás de las heladeras de Bros & Hops, tiene luz cálida, velas y una terraza climatizada. La carta tiene una docena de cócteles de autor, frescos y algo experimentales. Para quien busca el juego del bar escondido sin perder calidad en el vaso.',
+    tip: 'Reservá los fines de semana. Si te gustan los tragos cítricos, pedí el Para Un Ratito.',
+    source: 'https://www.timeout.com/es/buenos-aires/mejores-bares-buenos-aires-cocktail-guide-visit-bue-mejores-tragos',
+  },
+  'acuario-bar': {
+    about: 'Está en el Edificio Bonet, en Paraguay y Suipacha, con una estética entre clásica y moderna. La carta gira alrededor de vinos argentinos, aperitivos, highballs y tragos sin alcohol. Pensado para salir del trabajo y quedarse un rato.',
+    tip: 'Si hay lindo tiempo, buscá una de las mesitas de la vereda. Combinalo con una caminata por la zona de Plaza San Martín.',
+    source: 'https://www.timeout.com/es/buenos-aires/que-comer-microcentro-mejores-restaurantes-ada-acuario-bar-cora',
+  },
+  'crystal-bar': {
+    about: 'Está en lo más alto del hotel Alvear Icon, en Puerto Madero, y se presenta como el rooftop bar más alto de la ciudad. Hay cócteles, tapas y una vista enorme sobre el río y los rascacielos. Para una ocasión especial o para mostrarle la ciudad desde arriba a alguien que viene de afuera.',
+    tip: 'Andá al atardecer y reservá antes. Después bajá a caminar por los diques.',
+    source: 'https://www.alvearicon.com/',
+  },
+  'alvear-roof-bar': {
+    about: 'Es el bar en altura del Alvear Palace, uno de los hoteles más tradicionales de la ciudad. Sirve tragos y bocados en un ambiente distendido, con vista abierta sobre Recoleta. Va bien para un after office elegante o para empezar una salida especial.',
+    tip: 'Conviene llegar para el atardecer. Antes o después, caminá hasta Plaza Francia y el Cementerio de la Recoleta, que quedan a pocas cuadras.',
+    source: 'https://www.alvearpalace.com/',
+  },
+  'bocanada': {
+    about: 'Es un bar con terraza en pleno San Telmo, con platos para picar entre varios, tragos de autor y DJ algunas noches. Algunos días abre también al mediodía, así que sirve tanto para almorzar como para arrancar la noche. Ideal para grupos de amigos.',
+    tip: 'En días de calor pedí el tinto de verano y subí a la terraza. Si vas un domingo, combinalo con la Feria de San Telmo.',
+    source: 'https://www.timeout.com/es/buenos-aires/mejores-bares-buenos-aires-cocktail-guide-visit-bue-mejores-tragos',
+  },
+  'geppetto-bar': {
+    about: 'Tiene mucha luz natural por su gran ventanal y una terraza para tomar algo al aire libre. Hay vermú, fernet, gin tonic y cervezas, y para comer milanesa napolitana, pastel de papa o empanadas. Un plan relajado de barrio, lejos del circuito turístico.',
+    tip: 'Aprovechá la terraza en las noches templadas y pedí una cerveza negra tirada. Es un buen punto para arrancar una noche en Villa Urquiza.',
+    source: 'https://www.timeout.com/es/buenos-aires/mejores-bares-buenos-aires-cocktail-guide-visit-bue-mejores-tragos',
+  },
+  'buller': {
+    about: 'Nació en 1999, inspirado en los brewpubs de Estados Unidos, y fue pionero de la cerveza artesanal porteña. Tiene canillas fijas y especiales que rotan, comida ahumada y pantallas para ver deportes. Va bien con amigos o después de pasear por Recoleta.',
+    tip: 'Pedí la Honey Beer, la favorita de la casa. Si hay lugar, subí a la terraza con vista al cementerio.',
+    source: 'https://www.timeout.com/es/buenos-aires/mejores-cervecerias-donde-tomar-cerveza',
+  },
+  'rabieta': {
+    about: 'Funciona en el viejo café La París, en el Hipódromo de Palermo, y combina el edificio histórico con una propuesta moderna. Elabora más de veinte estilos, de IPA y Porter a lagers. Buen plan para grupos grandes o después de una tarde en los bosques de Palermo.',
+    tip: 'Probá la Lager Patria, una edición especial hecha con granos argentinos. Andá temprano y caminá antes por los lagos de Palermo.',
+    source: 'https://www.timeout.com/es/buenos-aires/mejores-cervecerias-donde-tomar-cerveza',
+  },
+  'hormiga-negra-almagro': {
+    about: 'Hormiga Negra elabora su propia cerveza y la sirve en sus bares de distintos barrios; el de Almagro es animado y descontracturado. Además de cerveza hay tragos simples y comida para compartir. Para juntarse con amigos sin tanta producción.',
+    tip: 'Además de una pinta, probá el Cynar Julep. Para comer, las papas bravas van con todo.',
+    source: 'https://www.timeout.com/es/buenos-aires/mejores-bares-buenos-aires-cocktail-guide-visit-bue-mejores-tragos',
+  },
+  'penon-del-aguila-puerto-madero': {
+    about: 'Peñón del Águila nació en La Cumbrecita, en las sierras de Córdoba, y en Puerto Madero tiene una sede sobre el agua. La vista panorámica al Puente de la Mujer es el gran atractivo. Plan de tarde y noche para ir con amigos o con visitas de afuera.',
+    tip: 'Pedí la Oktoberfest, la más vendida, con unos tequeños. Andá al atardecer para ver cómo se encienden las luces de los diques.',
+    source: 'https://www.timeout.com/es/buenos-aires/mejores-cervecerias-donde-tomar-cerveza',
+  },
+  'cerveceria-unterturkheim': {
+    about: 'La abrió una familia argentina en 2004 en homenaje a un bisabuelo que emigró desde Untertürkheim, Alemania. Tiene muchas cervezas importadas y algunas locales, y una decoración llena de objetos de colección. Para amantes de la cerveza y grupos con ganas de algo distinto.',
+    tip: 'Si van varios, animense a la bota de dos litros. Pedí una cerveza de trigo alemana y mirá con calma la colección de vasos.',
+    source: 'https://www.timeout.com/es/buenos-aires/mejores-cervecerias-donde-tomar-cerveza',
+  },
+  'desarmadero': {
+    about: 'Está en la esquina de Gorriti y Lavalleja y tiene un segundo local al lado. Las canillas rotan entre IPAs, pilsners, stouts imperiales y estilos menos comunes, y las paredes están llenas de murales. Para quien quiere probar muchas cervezas distintas en una noche.',
+    tip: 'Andá probando estilos de a medias pintas y acompañá con empanadas de osobuco o buñuelos de acelga.',
+    source: 'https://www.timeout.com/es/buenos-aires/mejores-cervecerias-donde-tomar-cerveza',
+  },
+  'bebop-club': {
+    about: 'Lo dirige el sommelier Aldo Graziani y es uno de los clubes de jazz más activos de la ciudad, con funciones todas las noches. Además de jazz hay big bands, soul, blues y homenajes. Para una salida con buena música y buen vino, en pareja o con amigos.',
+    tip: 'Mirá la cartelera y sacá entrada antes: varios shows se agotan. Las noches de big band son un gran plan para estrenarse.',
+    source: 'https://www.bebopclub.com.ar/',
+  },
+  'virasoro-bar': {
+    about: 'Funciona en una casa de los años 20 y programa jazz moderno con figuras conocidas y nombres nuevos de la escena local. Es íntimo, con pocas mesas cerca del escenario. Ideal para quien quiere escuchar jazz con atención.',
+    tip: 'Suele haber dos funciones por noche: elegí la primera si querés cenar tranquilo antes. Reservá por la web.',
+    source: 'https://www.virasorobar.com.ar/eventos.php',
+  },
+  'jazz-voyeur': {
+    about: 'Está en el subsuelo del hotel Meliá Recoleta Plaza y mucha gente llega de boca en boca. Lo fundó un mallorquín fanático del jazz; programa sobre todo músicos locales, con algún invitado internacional. La grilla va del swing a la bossa y al jazz contemporáneo.',
+    tip: 'Mirá quién toca antes de ir, porque el estilo cambia mucho de noche a noche. Queda a pocas cuadras de Plaza Francia.',
+    source: 'https://noticias.perfil.com/noticias/showbiz/el-jazz-revive-en-el-centenario-de-miles-y-coltrane.phtml',
+  },
+  'prez-jazz-club': {
+    about: 'Abrió en 2022 y se ganó un lugar entre los clubes de jazz porteños por su sonido y su programación, que tira al hard bop y al jazz clásico. Tiene barra de cócteles. Para fanáticos del jazz tradicional y para quien quiere escuchar con atención.',
+    tip: 'Si te gusta el jazz clásico, buscá las noches de hard bop en la cartelera. Combinalo con una cena en Recoleta.',
+    source: 'https://noticias.perfil.com/noticias/showbiz/el-jazz-revive-en-el-centenario-de-miles-y-coltrane.phtml',
+  },
+  'swing-city': {
+    about: 'Empezó como escuela de baile y desde 2023 funciona también como club, con foco en el swing y las big bands. Cuando arranca la música, la pista frente al escenario se llena de bailarines. Para quien quiere escuchar jazz y además moverse.',
+    tip: 'No vayas a quedarte quieto: llevá calzado cómodo y animate a la pista aunque no sepas bailar.',
+    source: 'https://noticias.perfil.com/noticias/showbiz/el-jazz-revive-en-el-centenario-de-miles-y-coltrane.phtml',
+  },
+  'la-trastienda': {
+    about: 'Es una de las salas medianas más conocidas de la ciudad, en un edificio antiguo de la calle Balcarce. Por su escenario pasan músicos nacionales e internacionales de muchos géneros. Para ver de cerca a artistas que en otro lado llenan estadios.',
+    tip: 'Mirá la agenda y comprá con tiempo. Después caminá hasta San Telmo para tomar algo.',
+    source: 'https://indiehoy.com/agenda/cerounno-vinyltracker-y-juan-97-en-la-trastienda/',
+  },
+  'cafe-berlin': {
+    about: 'Es una sala para unas 180 personas sobre la avenida San Martín, con músicos de la escena independiente y artistas conocidos en formato íntimo. Se escucha bien y se ve de cerca. Un plan para vecinos del oeste y para quien quiere salir de Palermo.',
+    tip: 'Revisá la agenda y comprá anticipada. Antes, paseá por la Plaza Arenales, que queda cerca.',
+    source: 'https://indiehoy.com/agenda/luaso-en-cafe-berlin/',
+  },
+  'teatro-vorterix': {
+    about: 'Es una de las salas de rock más activas de la ciudad, en un teatro sobre la avenida Lacroze. Tocan bandas locales y artistas internacionales de gira. Para ver un show con buen sonido sin ir a un estadio.',
+    tip: 'Comprá la entrada con tiempo y llegá temprano para tener buen lugar. Queda cerca de la estación Federico Lacroze del subte B.',
+    source: 'https://indiehoy.com/lugares/teatro-vorterix/',
+  },
+  'torquato-tasso': {
+    about: 'Es una sala con historia en la calle Defensa, cerca del Parque Lezama, donde se escucha tango, folklore y jazz. El ambiente es de bodegón elegante, con cena antes del show. Para escuchar música argentina en vivo en un lugar con alma.',
+    tip: 'Mirá la programación y sacá entrada antes. Combinalo con una caminata por el Parque Lezama.',
+    source: 'https://bairessecreta.com/mejores-clubes-jazz-buenos-aires/',
+  },
+  'taburete-club-de-comedia': {
+    about: 'Se presenta como el primer club de comedia del país dedicado al stand-up. Tiene unas 50 ubicaciones, todas en mesas, y se puede comer y tomar durante el show. Hay stand-up, unipersonales, humor negro e improvisación.',
+    tip: 'Reservá: es chico y se llena. Está en un primer piso por escalera; después seguí la noche por Plaza Serrano.',
+    source: 'https://taburetecomedia.com.ar/',
+  },
+  'stand-up-club': {
+    about: 'Es un club de comedia chico, con comida y bebida, y una cartelera de comediantes que va cambiando. También organiza micrófonos abiertos donde prueban material los que recién arrancan. Buen plan para quien va a ver stand-up por primera vez.',
+    tip: 'Si te gusta descubrir talentos, andá a una noche de micrófono abierto. Llegá con tiempo para comer antes del show.',
+    source: 'https://standupclubarg.com/donde-ver-standup-buenos-aires-recoleta',
+  },
+  'paseo-la-plaza': {
+    about: 'Es un pasaje con varias salas sobre Corrientes, entre ellas la Terraza Teatro Bar y el Konzert Café, donde se concentra buena parte del stand-up porteño. Hay funciones de todos los estilos a lo largo de la noche. Para elegir entre muchos shows en un mismo lugar.',
+    tip: 'Mirá la cartelera y elegí sala: la Terraza Teatro Bar tiene formato con mesas y tragos. Después, pizza en Corrientes.',
+    source: 'https://www.paseolaplaza.com.ar/off',
+  },
+  'la-paila': {
+    about: 'Es una de las peñas porteñas de siempre, enfocada en el folklore del noroeste y en la cocina regional. Hay música en vivo y, si se da, baile entre las mesas. Para quien tiene raíces del interior y para turistas que quieren conocer el folklore.',
+    tip: 'Pedí empanadas y un vino del norte, y quedate hasta tarde: la peña se arma de verdad cuando avanza la noche.',
+    source: 'https://www.lanacion.com.ar/espectaculos/musica/el-boom-del-folklore-en-buenos-aires-grandes-festivales-streaming-y-una-tendencia-que-sigue-en-alza-nid11102026/',
+  },
+  'la-morena': {
+    about: 'La armaron dos amigos norteños y funciona como restaurante de comida regional que de noche se vuelve peña. Las guitarras aparecen tarde y la gente se suma a cantar. Para una cena larga con amigos y folklore espontáneo.',
+    tip: 'No vayas temprano si buscás música: las guitarras arrancan de noche. Pedí empanadas salteñas.',
+    source: 'https://www.lanacion.com.ar/espectaculos/musica/el-boom-del-folklore-en-buenos-aires-grandes-festivales-streaming-y-una-tendencia-que-sigue-en-alza-nid11102026/',
+  },
+  'pulperia-argentina': {
+    about: 'Funciona en una casona con un muro original de 1714 sobre la calle Defensa. Tiene comida criolla, visitas guiadas por los patios y el aljibe, y peñas y música en vivo los fines de semana. Para conocer la historia del barrio y terminar con folklore.',
+    tip: 'Andá el viernes o el sábado a la noche para la peña y, si podés, hacé antes la visita guiada a la casa.',
+    source: 'https://mercado.com.ar/vida-y-estilo/pulperia-argentina-abre-visitas-guiadas-y-agenda-cultural-en-una-casona-de-1714',
+  },
+  'pena-casa-de-la-cultura': {
+    about: 'La organiza la Casa de la Cultura de la Ciudad en Las Rotativas, el subsuelo del edificio histórico de Avenida de Mayo. Primero hay clase de pasos y después música y baile en vivo. No hace falta saber bailar y la entrada es libre hasta completar la sala.',
+    tip: 'Llegá temprano porque el lugar es limitado. Es un plan de primera hora de la noche: después, cená por la Avenida de Mayo.',
+    source: 'https://www.eldestapeweb.com/sociedad/pena-folclorica-gratis-ciudad-buenos-aires-plan-ideal-jubilados-20261024173733',
+  },
+  'el-beso': {
+    about: 'Es una de las milongas más tradicionales de la ciudad, en un salón pequeño sobre la calle Riobamba. Funcionan ahí distintas milongas según el día, con música de la época de oro. Ideal para quien ya baila; si estás empezando, buscá una milonga con clase.',
+    tip: 'Respetá los códigos: cabeceo para invitar y ropa algo arreglada. Mirá qué milonga hay ese día antes de ir.',
+    source: 'https://www.eldestapeweb.com/cultura/semana-milongas-reservar-entradas-gratuitas-bailar-tango-buenos-aires-2026729173443',
+  },
+  'club-sunderland': {
+    about: 'Es un club social y deportivo de Villa Urquiza que tiene milonga en su salón. El ambiente es de barrio, con habitués y parejas que bailan muy bien. Para ver y bailar tango como lo bailan los porteños.',
+    tip: 'Si no bailás, andá igual a mirar desde una mesa. Prestá atención a los códigos de la pista antes de salir a bailar.',
+    source: 'https://www.eldestapeweb.com/cultura/semana-milongas-reservar-entradas-gratuitas-bailar-tango-buenos-aires-2026729173443',
+  },
+  'club-gricel': {
+    about: 'Es uno de los salones de tango más queridos de la ciudad, con milongas distintas según el día, de las más tradicionales a otras con clase para principiantes. Suena mucho la música de las orquestas de los años 40 y 50. Para bailar en serio o empezar con una clase.',
+    tip: 'Si estás arrancando, elegí una noche con clase previa. Las milongas más tradicionales piden calzado y ropa de milonga.',
+    source: 'https://www.eldestapeweb.com/cultura/semana-milongas-reservar-entradas-gratuitas-bailar-tango-buenos-aires-2026729173443',
+  },
+  'club-villa-malcolm': {
+    about: 'Es un club social sobre la avenida Córdoba donde funcionan varias milongas a lo largo de la semana. Mezcla bailarines de toda la vida con gente joven, en un ambiente relajado. Buen lugar para quien está aprendiendo y quiere bailar sin presión.',
+    tip: 'Mirá qué milonga hay cada día y si tiene clase previa. Queda cerca de los bares de Villa Crespo para seguir la noche.',
+    source: 'https://www.eldestapeweb.com/cultura/semana-milongas-reservar-entradas-gratuitas-bailar-tango-buenos-aires-2026729173443',
+  },
+  'salon-marabu': {
+    about: 'Es un salón de baile con mucha historia tanguera, a pocas cuadras del Obelisco. Hoy recibe distintas milongas a lo largo de la semana. Para bailar o mirar tango en un lugar que guarda el aire de los viejos salones porteños.',
+    tip: 'Revisá qué milonga hay ese día antes de ir. Combinalo con una cena por la calle Corrientes.',
+    source: 'https://www.eldestapeweb.com/cultura/semana-milongas-reservar-entradas-gratuitas-bailar-tango-buenos-aires-2026729173443',
+  },
+  'los-laureles': {
+    about: 'Abrió en 1893 como pulpería y almacén y hoy es un bar notable con pisos calcáreos, aberturas de madera y un piano. Tiene milongas, clases de tango y cenas show con música en vivo. Para vivir el tango en un bar de barrio con historia.',
+    tip: 'Andá un viernes o sábado a la noche para la música en vivo. Es una buena excusa para conocer Barracas, fuera del circuito turístico.',
+    source: 'https://turismo.buenosaires.gob.ar/es/otros-establecimientos/los-laureles',
+  },
+  'crobar': {
+    about: 'Es uno de los clubes de electrónica más conocidos del país, con varias salas y un espacio al aire libre. Pasan DJs de primer nivel de la escena local e internacional. Para quien quiere bailar techno y house hasta que sale el sol.',
+    tip: 'Comprá la entrada anticipada y mirá quién toca: el line-up cambia cada fin de semana. Solo para mayores de 18.',
+    source: 'https://www.crobar.com.ar/fechas',
+  },
+  'mandarine-park': {
+    about: 'Tiene dos espacios: Mandarine Park, al aire libre frente al río, para grandes producciones, y Mandarine Tent, cubierto, para fiestas más chicas o días de lluvia. Recibe fiestas y festivales de electrónica de convocatoria masiva. Para una noche grande con amigos.',
+    tip: 'No hay fiesta todas las semanas: mirá la agenda y comprá la entrada con tiempo. Planeá la vuelta, porque queda lejos del subte.',
+    source: 'https://www.mandarinepark.com/',
+  },
 };
 
 /** Introducción de cada barrio con página propia (/barrios/<slug>): los que tienen dos o más lugares en la guía. */
