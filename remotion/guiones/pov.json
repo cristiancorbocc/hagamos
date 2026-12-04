@@ -1,0 +1,38 @@
+{
+  "_nota": "Guion del video POV hecho con Remotion (referencia para el dueño, 04/12/2026). Datos de src/places/places.ts; fotos = ids de Wikimedia Commons del sitio (las baja en alta scripts/preparar.mjs). Sin precios ni horarios.",
+  "gancho": { "etiqueta": "POV", "lineas": ["vienen amigos", "de afuera"], "remate": ["y te toca", "hacer de guía"] },
+  "paradas": [
+    {
+      "antes": "Café en el",
+      "nombre": "Tortoni",
+      "barrio": "Monserrat",
+      "fotos": [
+        { "id": "cafe-tortoni", "foco": "40% 60%" },
+        { "id": "cafe-tortoni", "foco": "18% 84%", "zoom": 1.3 }
+      ]
+    },
+    {
+      "antes": "Mirar arriba en el",
+      "nombre": "Barolo",
+      "barrio": "Balvanera",
+      "fotos": [{ "id": "palacio-barolo", "foco": "50% 30%", "subir": true }]
+    },
+    {
+      "antes": "Visita guiada al",
+      "nombre": "Colón",
+      "barrio": "San Nicolás",
+      "fotos": [
+        { "id": "sala-teatro-colon-06", "foco": "50% 55%" },
+        { "id": "historia-colon-02", "foco": "50% 40%", "girar": true }
+      ]
+    },
+    {
+      "antes": "Atardecer en los",
+      "nombre": "diques",
+      "barrio": "Puerto Madero",
+      "fotos": [{ "id": "puente-de-la-mujer-01", "foco": "30% 50%" }]
+    }
+  ],
+  "cierre": { "lineas": ["Mandáselo", "a quien viene"], "sitio": "chehagamos.com" },
+  "musica": { "id": "show-your-moves", "desde": 15.906, "bpm": 136 }
+}
