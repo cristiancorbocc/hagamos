@@ -105,6 +105,8 @@ describe('video del día (reels y TikTok)', () => {
     expect(args).not.toContain('anullsrc=channel_layout=stereo:sample_rate=44100');
     expect(args[args.indexOf('-filter_complex') + 1]).toMatch(/atrim=0:5\.60.*afade=t=out:st=4\.10/);
     expect(args).toContain('[aud]');
+    // Música a -14 LUFS, el volumen al que normalizan las redes.
+    expect(args[args.indexOf('-filter_complex') + 1]).toContain('loudnorm=I=-14:TP=-1.5:LRA=11');
     expect(musicFor({}).credit).toMatch(/Kevin MacLeod.*CC BY 4\.0/);
     expect(musicFor({ music: 'tango-de-manzana' })).toBe(MUSIC['tango-de-manzana']);
     expect(musicFor({ music: 'ninguna' })).toBeNull();
@@ -139,6 +141,13 @@ describe('video animado (cuadros por paso y estilos)', () => {
     const base = { date: '2026-12-03', publishAt: '12:30', pillar: 'x', link: 'https://www.chehagamos.com/agenda', sources: ['a'], experimento: { hipotesis: 'h', cambio: 'c' }, slides: [{ kind: 'cover', title: 'a' }, { kind: 'closing' }], tiktok: { format: 'photo', title: 't', caption: 'c #a' } };
     expect(validatePost({ ...base, estilo: 'neon' }).join(' ')).toMatch(/estilo/);
     expect(validatePost({ ...base, estilo: 'foto' }).join(' ')).not.toMatch(/estilo/);
+  });
+
+  it('no repite una foto en la misma publicación, portada incluida', () => {
+    const post = JSON.parse(readFileSync('content/social/cola/2026-12-05-3.json', 'utf8'));
+    expect(validatePost(post)).toEqual([]);
+    const slides = post.slides.map((s: { kind: string }, i: number) => (i === 0 ? { ...s, photo: post.slides[3].photo } : s));
+    expect(validatePost({ ...post, slides }).join(' ')).toMatch(/no repitas una foto/);
   });
 });
 

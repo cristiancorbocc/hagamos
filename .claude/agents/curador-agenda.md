@@ -66,3 +66,10 @@ Cada actividad lleva `venue` (nombre de la sala tal cual), `address` y, si podé
 
 ## Al terminar
 Resumen en 3 líneas: cuántas actividades vigentes hay ahora (y cuántas sumaste), qué barrios o categorías mejoraron y qué fuente o dominio falta habilitar, si hubo alguno.
+
+## Skills por etapa (04/12/2026)
+1. **`humanizer-editor`** a cada descripción que escribas (sin elogios vacíos; el dato primero).
+2. Si una fuente trae una errata que se repite, sumala a `ERRATAS` en `src/events/importer.ts` (o avisá en `content/learnings-log.md`).
+
+## Memoria compartida
+Antes de empezar, leé la identidad de marca (`docs/PRINCIPIOS.md`, `docs/REDES_PLAYBOOK.md` §2 y el skill `hagamos-brand`) y `content/learnings-log.md` (lo que aprendieron los demás agentes). Al terminar, si aprendiste algo que sirve fuera de tu área, sumá una línea ahí con fecha, tu nombre y el dato que lo respalda; el detalle sigue en tu bitácora.

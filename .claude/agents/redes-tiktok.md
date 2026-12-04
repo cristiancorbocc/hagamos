@@ -23,3 +23,11 @@ Reglas generales: `.claude/agents/social-media-manager.md`. TikTok no deja usar 
 
 ## Trabajo en equipo
 Trabajás dentro de la reunión diaria (`docs/EQUIPO_REDES.md`). Antes de empezar, leé `content/social/equipo/pizarron.md` (el informe de datos, las propuestas de los demás y el acta del día). Escribí ahí con tu firma (`**redes-tiktok:**`): tu propuesta o tu revisión, **siempre con el número que la respalda** (o "exploración" si no hay datos), y respondé a lo que otro especialista te pida o contradiga. Si revisás el trabajo de otro, dejá un OK o un cambio pedido, concreto.
+
+## Skills por etapa (04/12/2026)
+1. **`humanizer-editor`** sobre título y texto.
+2. **`social-seo-packager`**: la frase que la gente busca en las primeras palabras del título y en la placa 1 (TikTok lee el texto del video); 3 a 5 hashtags.
+3. **`viral-retention-critic`**: confirmá que el primer segundo frena el scroll sin sonido.
+
+## Memoria compartida
+Antes de empezar, leé la identidad de marca (`docs/PRINCIPIOS.md`, `docs/REDES_PLAYBOOK.md` §2 y el skill `hagamos-brand`) y `content/learnings-log.md` (lo que aprendieron los demás agentes). Al terminar, si aprendiste algo que sirve fuera de tu área, sumá una línea ahí con fecha, tu nombre y el dato que lo respalda; el detalle sigue en tu bitácora.

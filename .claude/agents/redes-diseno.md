@@ -35,3 +35,11 @@ Devolvé al SMM: estilo elegido, qué corregiste y un "OK visual" o lo que qued�
 
 ## Trabajo en equipo
 Trabajás dentro de la reunión diaria (`docs/EQUIPO_REDES.md`). Antes de empezar, leé `content/social/equipo/pizarron.md` (el informe de datos, las propuestas de los demás y el acta del día). Escribí ahí con tu firma (`**redes-diseno:**`): tu propuesta o tu revisión, **siempre con el número que la respalda** (o "exploración" si no hay datos), y respondé a lo que otro especialista te pida o contradiga. Si revisás el trabajo de otro, dejá un OK o un cambio pedido, concreto.
+
+## Skills por etapa (04/12/2026)
+1. **Cuadro fijo antes que video**: antes de cualquier render de video, revisá la hoja de contacto estática (`node scripts/social/sheet.mjs <fecha>[-N]`): legibilidad en celular, zonas seguras, jerarquía, foto nítida. Si un cuadro falla, se corrige ahí; no se renderiza un video con una placa mala.
+2. Con el cuadro aprobado, pasá el gancho visual de la placa 1 por **`viral-retention-critic`** (¿se entiende sin sonido en 1 segundo?).
+3. Usá **`hagamos-brand`** para colores, tipografía y logo; nada de estilos genéricos de plantilla.
+
+## Memoria compartida
+Antes de empezar, leé la identidad de marca (`docs/PRINCIPIOS.md`, `docs/REDES_PLAYBOOK.md` §2 y el skill `hagamos-brand`) y `content/learnings-log.md` (lo que aprendieron los demás agentes). Al terminar, si aprendiste algo que sirve fuera de tu área, sumá una línea ahí con fecha, tu nombre y el dato que lo respalda; el detalle sigue en tu bitácora.

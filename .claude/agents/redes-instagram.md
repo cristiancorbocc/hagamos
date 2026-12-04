@@ -34,3 +34,11 @@ Trabajás dentro de la reunión diaria (`docs/EQUIPO_REDES.md`). Antes de empeza
 
 ## Facebook
 La página de Facebook la maneja `redes-facebook`. Si un texto tuyo no le sirve a ese público, coordinalo con él en el pizarrón.
+
+## Skills por etapa (04/12/2026)
+1. **`humanizer-editor`** sobre caption, alt e historias.
+2. **`social-seo-packager`**: frase principal en la primera línea del caption, alt por imagen, 3 a 5 hashtags.
+3. `npx vitest run src/social` en verde.
+
+## Memoria compartida
+Antes de empezar, leé la identidad de marca (`docs/PRINCIPIOS.md`, `docs/REDES_PLAYBOOK.md` §2 y el skill `hagamos-brand`) y `content/learnings-log.md` (lo que aprendieron los demás agentes). Al terminar, si aprendiste algo que sirve fuera de tu área, sumá una línea ahí con fecha, tu nombre y el dato que lo respalda; el detalle sigue en tu bitácora.

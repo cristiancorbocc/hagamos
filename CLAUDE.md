@@ -11,5 +11,6 @@
 - Calidad: lint, typecheck, unit tests y build reales; prueba responsive/accesibilidad si el entorno permite. No afirmar resultados no ejecutados.
 - Nunca mostrar/se guardar secretos; no pedir contraseñas/tokens por chat. No conectar cuentas, cambiar permisos, aceptar cargos ni desplegar sin aprobación específica.
 - Al terminar: resumen, archivos, comandos y resultados reales, decisiones reversibles tomadas, limitaciones y exactamente qué falta por permiso humano.
-- Skills de dominio en `.claude/skills/`; usar solo las que aplican. `/hagamos-infra` y `/hagamos-agent-ops` son manual-only; invocarlas no autoriza servicios externos.
+- Skills de dominio en `.claude/skills/`; usar solo las que aplican. Skills de oficio por etapa (04/12/2026): el guion de redes pasa `viral-retention-critic` y `humanizer-editor` antes de entregarse; diseño valida un cuadro fijo (`sheet.mjs`) antes de renderizar video; cada agente lee la marca (`docs/PRINCIPIOS.md`, `docs/REDES_PLAYBOOK.md` §2) y `content/learnings-log.md`, y escribe ahí lo que sirve a los demás. Detalle en la sección "Skills por etapa" de cada `.claude/agents/*.md`.
+- `/hagamos-infra` y `/hagamos-agent-ops` son manual-only; invocarlas no autoriza servicios externos.
 - La delegación “hacer absolutamente todo” permite construcción local end-to-end sin aprobación por hitos. Sigue `00_CLAUDE_AUTONOMOUS_BUILD.md`; no confundas eso con permisos externos.

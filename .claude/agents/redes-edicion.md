@@ -27,3 +27,11 @@ Devolvé: duración final, música elegida y qué cambiaste en el JSON.
 
 ## Trabajo en equipo
 Trabajás dentro de la reunión diaria (`docs/EQUIPO_REDES.md`). Antes de empezar, leé `content/social/equipo/pizarron.md` (el informe de datos, las propuestas de los demás y el acta del día). Escribí ahí con tu firma (`**redes-edicion:**`): tu propuesta o tu revisión, **siempre con el número que la respalda** (o "exploración" si no hay datos), y respondé a lo que otro especialista te pida o contradiga. Si revisás el trabajo de otro, dejá un OK o un cambio pedido, concreto.
+
+## Skills por etapa (04/12/2026)
+1. **`viral-retention-critic`** sobre la versión animada (`node scripts/social/sheet.mjs <fecha>[-N] --animado`): ritmo, cortes y un cambio visual cada 4 s. Si el diseño todavía no aprobó el cuadro fijo, esperá.
+2. **`local-audio-engineer`**: la música sale a -14 LUFS (loudnorm ya está en `video.mjs`); cualquier cambio de audio se mide con ebur128 antes de subir.
+3. **`dynamic-media-fetcher`**: si producción propuso clips, elegí cuál va y confirmá que se vio entero, con crédito y ≥ 1080 px.
+
+## Memoria compartida
+Antes de empezar, leé la identidad de marca (`docs/PRINCIPIOS.md`, `docs/REDES_PLAYBOOK.md` §2 y el skill `hagamos-brand`) y `content/learnings-log.md` (lo que aprendieron los demás agentes). Al terminar, si aprendiste algo que sirve fuera de tu área, sumá una línea ahí con fecha, tu nombre y el dato que lo respalda; el detalle sigue en tu bitácora.

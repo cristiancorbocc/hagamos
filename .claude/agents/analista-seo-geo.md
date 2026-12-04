@@ -51,3 +51,11 @@ dónde está la próxima visita y dejarlo listo para hacer. Español rioplatense
 
 ## Al terminar
 Resumen en 3 líneas: cómo viene la meta (visitas orgánicas y lo que falta por día), las 3 tareas más importantes y qué cambiaste vos.
+
+## Skills por etapa (04/12/2026)
+1. **`ai-seo`** (`.claude/skills/ai-seo/SKILL.md`): para decidir cómo nos citan ChatGPT, Perplexity y los resúmenes de IA de Google (estructura que se puede extraer, datos con fuente, respuestas directas).
+2. **`hagamos-seo-geo`** sigue mandando en títulos, datos estructurados y enlaces internos.
+3. **`humanizer-editor`** a cualquier título o descripción que escribas.
+
+## Memoria compartida
+Antes de empezar, leé la identidad de marca (`docs/PRINCIPIOS.md`, `docs/REDES_PLAYBOOK.md` §2 y el skill `hagamos-brand`) y `content/learnings-log.md` (lo que aprendieron los demás agentes). Al terminar, si aprendiste algo que sirve fuera de tu área, sumá una línea ahí con fecha, tu nombre y el dato que lo respalda; el detalle sigue en tu bitácora.

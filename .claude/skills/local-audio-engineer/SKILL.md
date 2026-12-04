@@ -1,0 +1,35 @@
+---
+name: local-audio-engineer
+description: Use when touching audio in Che, hagamos social videos (music, loudness, fades, future voice-over): -14 LUFS loudness normalization, sidechain ducking recipes with ffmpeg, and local TTS options. All local and free.
+---
+
+# Ingeniero de audio local
+
+El audio de los videos lo arma `scripts/social/video.mjs` con ffmpeg en GitHub Actions. Lo usa `redes-edicion`.
+
+## Lo que ya está andando
+- **Volumen estándar de las redes: -14 LUFS integrado, pico real ≤ -1,5 dBTP.** Desde el 04/12/2026 la música pasa
+  por `LOUDNORM` (`loudnorm=I=-14:TP=-1.5:LRA=11,aresample=44100`) después de los fundidos. Antes salía a unos
+  **-24 LUFS** (medido con ebur128): 10 dB por debajo de lo que esperan Instagram, TikTok y YouTube, que la habrían
+  subido con su propio criterio o dejado bajita. Medición de prueba con el filtro nuevo: -14,2 LUFS, pico -1,3 dB.
+- Fundido de entrada de 0,3 s y de salida de 1,5 s; música con licencia y crédito (`content/social/musica/`).
+
+## Cómo medir un video
+```
+ffmpeg -hide_banner -i video.mp4 -af ebur128=peak=true -f null -   # mirá "I:" (LUFS) y "Peak:" en el resumen
+```
+Aceptable: I entre -15 y -13 LUFS, Peak ≤ -1 dBFS.
+
+## Si algún día hay voz (hoy no: los videos se miran sin sonido y TikTok usa su música)
+- **Ducking**: la música baja sola cuando habla la voz. En ffmpeg:
+  `[musica][voz]sidechaincompress=threshold=0.03:ratio=8:attack=20:release=300[musica_baja];[musica_baja][voz]amix=inputs=2:duration=first:normalize=0,loudnorm=I=-14:TP=-1.5:LRA=11[aud]`
+- **Voz local y gratis (TTS)**: Piper (licencia MIT) tiene voces en español; Kokoro tiene pocas voces en español. Antes
+  de usar una voz: escucharla entera, confirmar su licencia y que suene natural en rioplatense. Una voz que suena a
+  robot baja la retención más de lo que la sube. Esto es un experimento que decide el Social Media Manager con datos,
+  no un default.
+- **Limpieza de voz** (si se graba): `highpass=f=80,afftdn=nf=-25,acompressor` y después loudnorm.
+- **Silencios** (si se graba): `silenceremove=start_periods=1:start_threshold=-45dB:stop_periods=-1:stop_threshold=-45dB:stop_duration=0.4`.
+
+## Reglas
+- Cualquier cambio en la cadena de audio se prueba renderizando un video corto y midiéndolo con ebur128 antes de subir.
+- Música solo de licencia libre con crédito; nunca temas comerciales.

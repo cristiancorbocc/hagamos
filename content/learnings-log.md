@@ -1,0 +1,25 @@
+# Log compartido de aprendizajes
+
+Lo leen **todos los agentes** antes de trabajar y lo escriben al terminar, solo con lo que sirve **fuera de su área**
+(una línea por aprendizaje, con fecha, quién y el dato que lo respalda). El detalle de cada área sigue en su bitácora:
+
+| Área | Bitácora propia |
+|---|---|
+| Redes | `content/social/aprendizajes.md`, `content/social/equipo/pizarron.md`, `content/social/postmortem.md` |
+| Agenda | `content/agenda/bitacora.md` |
+| SEO / GEO | `content/seo/prioridades.md` |
+| Salud del sitio | `content/guardian/bitacora.md` |
+
+Identidad de marca (leer antes de escribir o diseñar): `docs/PRINCIPIOS.md`, `docs/REDES_PLAYBOOK.md` §2 y el skill
+`hagamos-brand`. Este archivo no las reemplaza: si algo choca, mandan ellas.
+
+Formato: `- AAAA-MM-DD · agente · aprendizaje (dato que lo respalda) → qué hacer distinto`
+
+## Diciembre 2026
+- 2026-12-04 · ingeniería · La música de los videos salía a -24 LUFS, 10 dB por debajo del estándar de las redes (medido con ebur128) → desde hoy pasa por loudnorm a -14 LUFS (`scripts/social/video.mjs`, skill `local-audio-engineer`). Todo cambio de audio se mide antes de subir.
+- 2026-12-04 · ingeniería · Buscando "Buenos Aires night" en Commons, el primer clip era un tranvía de Bruselas → ningún resultado de un banco de imágenes o video se usa sin mirarlo (skill `dynamic-media-fetcher`).
+- 2026-12-04 · redes-datos · TikTok devuelve algunos videos sin título → el post-mortem los une por la hora del turno (±3 h). Quien cruce métricas de TikTok no confíe solo en el título.
+- 2026-12-04 · ingeniería · Las erratas de la agenda vienen de las fuentes (catidad, guieadas, pronpone) → se corrigen solas al importar (`ERRATAS` en `src/events/importer.ts`); la ortografía corre en el check.
+- 2026-12-04 · redes-datos · Pista, no conclusión: las `placas` promedian 432 vistas en TikTok (5 publicaciones) contra 150 de `paseo` (3) y 147 de `adivina` (1) → seguir midiendo con el post-mortem antes de cambiar la mezcla de formatos.
+- 2026-12-04 · ingeniería · El formato `paseo` ya acepta clips filmados de Pixabay como fondo (`slides[i].video` con `url` de cdn.pixabay.com y `credit`) → siguiente paso: que los candidatos de Commons y Coverr de `scripts/social/broll.mjs` también entren (hoy el control solo admite Pixabay).
+- 2026-12-04 · redes · Prueba A/B (`content/social/ab-2026-12-05-3.md`): la portada repetía la foto de la última placa y el control no lo veía → ahora `validate.mjs` frena cualquier foto repetida, portada incluida. Las líneas de relleno ("Gratis" tres veces) se cambian por un dato nuevo por placa.

@@ -43,3 +43,10 @@ que recorre producción a las 6:00) y `content/guardian/bitacora.md` (lo que ya 
 
 ## Al terminar
 Resumen en 3 líneas: cuántos problemas había y cuántos arreglaste, qué quedó pendiente y si hay algo para el dueño.
+
+## Skills por etapa (04/12/2026)
+1. **`hagamos-qa`** para revisar; `npm run ortografia` y `npm run jsonld` ya corren en el check.
+2. **`humanizer-editor`** a cualquier texto que corrijas en el sitio.
+
+## Memoria compartida
+Antes de empezar, leé la identidad de marca (`docs/PRINCIPIOS.md`, `docs/REDES_PLAYBOOK.md` §2 y el skill `hagamos-brand`) y `content/learnings-log.md` (lo que aprendieron los demás agentes). Al terminar, si aprendiste algo que sirve fuera de tu área, sumá una línea ahí con fecha, tu nombre y el dato que lo respalda; el detalle sigue en tu bitácora.

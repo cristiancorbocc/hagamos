@@ -59,10 +59,17 @@ export function slideSeconds(slide) {
 }
 
 /** Audio: la música recortada al largo del video, con fundido de entrada y de salida; o silencio. */
+/**
+ * Volumen estándar de las redes (Instagram, TikTok y YouTube normalizan a unos -14 LUFS): la música queda pareja entre
+ * videos y la red no la baja ni la sube. loudnorm trabaja a 192 kHz; aresample vuelve a 44,1 kHz.
+ * Skill: .claude/skills/local-audio-engineer.
+ */
+export const LOUDNORM = 'loudnorm=I=-14:TP=-1.5:LRA=11,aresample=44100';
+
 function audio(n, total, music) {
   return {
     input: music ? ['-i', music] : ['-f', 'lavfi', '-t', total, '-i', 'anullsrc=channel_layout=stereo:sample_rate=44100'],
-    filter: music ? `;[${n}:a]atrim=0:${total},asetpts=N/SR/TB,afade=t=in:st=0:d=0.3,afade=t=out:st=${Math.max(0, total - 1.5).toFixed(2)}:d=1.5,volume=0.85[aud]` : '',
+    filter: music ? `;[${n}:a]atrim=0:${total},asetpts=N/SR/TB,afade=t=in:st=0:d=0.3,afade=t=out:st=${Math.max(0, total - 1.5).toFixed(2)}:d=1.5,${LOUDNORM}[aud]` : '',
     map: music ? '[aud]' : `${n}:a`,
   };
 }

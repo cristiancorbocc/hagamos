@@ -66,6 +66,10 @@ export function validatePost(p) {
     else if (p.tiktok.format !== 'video') e.push('tiktok.format tiene que ser video (las placas se arman como video)');
     if (p.youtube?.skip) e.push('youtube.skip no va más: cada publicación sale también como Short');
     if (p.facebook?.skip) e.push('facebook.skip no va más: cada publicación sale también en Facebook');
+    // Ninguna foto se repite en la misma publicación, portada incluida (04/12/2026: la prueba A/B encontró la portada
+    // con la misma foto que la última placa; el control de formatos solo miraba las placas de planes).
+    const fotos = slides.map((s) => s.photo).filter(Boolean);
+    if (new Set(fotos).size !== fotos.length) e.push('no repitas una foto en la misma publicación (tampoco la de la portada)');
     const close = slides.find((s) => s.kind === 'closing');
     if (close && (close.title || close.subtitle) && !/chehagamos\.com/.test(`${close.title ?? ''} ${close.subtitle ?? ''}`)) e.push('el cierre lleva al sitio: nombrá chehagamos.com en el título o el subtítulo');
   }

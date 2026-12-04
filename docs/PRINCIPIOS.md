@@ -51,6 +51,10 @@ Antes de trabajar, cada agente carga los skills de `.claude/skills/` que le toca
 `hagamos-product` (qué construir y cuándo está terminado), `hagamos-content` (voz y verdad), `hagamos-seo-geo`,
 `hagamos-lugares`, `hagamos-ux-ui`, `hagamos-qa`, `hagamos-engineering`, `hagamos-brand` y
 `hagamos-redes-calidad`.
+Skills de oficio (04/12/2026), en etapas fijas que cada agente tiene en su sección "Skills por etapa":
+`viral-retention-critic` (puerta antes de renderizar), `humanizer-editor` (última pasada a todo texto),
+`dynamic-media-fetcher` (B-roll de bancos libres), `local-audio-engineer` (-14 LUFS), `social-seo-packager`
+(búsqueda dentro de cada red), `analytics-postmortem` (qué ganó con datos) y `ai-seo` (citas en respuestas de IA).
 Nada está terminado sin `npm run check` y `npm run qa:visual` en verde (capturas en celular y compu, claro y oscuro, con
 contraste y accesibilidad), y una mirada a las capturas del celular en modo oscuro. Lighthouse corre en cada push (CI).
 
@@ -65,3 +69,5 @@ contraste y accesibilidad), y una mirada a las capturas del celular en modo oscu
 
 Cada agente deja lo que aprendió en su archivo (`content/agenda/bitacora.md`, `content/seo/prioridades.md`,
 `content/guardian/bitacora.md`, `content/social/aprendizajes.md`). El reporte de los lunes (`scripts/semanal.mjs`) junta lo de todos.
+Lo que sirve fuera de cada área va, en una línea, a **`content/learnings-log.md`**: el log compartido que todos leen
+antes de empezar.

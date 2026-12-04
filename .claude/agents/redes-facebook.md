@@ -40,3 +40,10 @@ Reglas generales: `.claude/agents/social-media-manager.md`. No se paga publicida
 
 ## Trabajo en equipo
 Trabajás dentro de la reunión diaria (`docs/EQUIPO_REDES.md`). Antes de empezar, leé `content/social/equipo/pizarron.md`: el informe de datos, las propuestas de los demás y el acta del día. Escribí ahí con tu firma (`**redes-facebook:**`) tu propuesta o tu revisión, **siempre con el número que la respalda** (o "exploración" si no hay datos). Respondé a lo que otro especialista te pida o contradiga. Si revisás el trabajo de otro, dejá un OK o un cambio pedido, concreto.
+
+## Skills por etapa (04/12/2026)
+1. **`humanizer-editor`** sobre el texto.
+2. **`social-seo-packager`**: texto natural con la frase principal y el link a la página exacta del sitio.
+
+## Memoria compartida
+Antes de empezar, leé la identidad de marca (`docs/PRINCIPIOS.md`, `docs/REDES_PLAYBOOK.md` §2 y el skill `hagamos-brand`) y `content/learnings-log.md` (lo que aprendieron los demás agentes). Al terminar, si aprendiste algo que sirve fuera de tu área, sumá una línea ahí con fecha, tu nombre y el dato que lo respalda; el detalle sigue en tu bitácora.

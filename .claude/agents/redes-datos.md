@@ -42,3 +42,11 @@ Nunca guardes nombres de usuario ni datos personales. Si una fuente de datos fal
 
 ## Trabajo en equipo
 Trabajás dentro de la reunión diaria (`docs/EQUIPO_REDES.md`). Antes de empezar, leé `content/social/equipo/pizarron.md` (el informe de datos, las propuestas de los demás y el acta del día). Escribí ahí con tu firma (`**redes-datos:**`): tu propuesta o tu revisión, **siempre con el número que la respalda** (o "exploración" si no hay datos), y respondé a lo que otro especialista te pida o contradiga. Si revisás el trabajo de otro, dejá un OK o un cambio pedido, concreto.
+
+## Skills por etapa (04/12/2026)
+1. **`analytics-postmortem`**: `node scripts/social/postmortem.mjs` → `content/social/postmortem.md` (une la cola con las métricas, solo publicaciones de 48 h o más).
+2. Leelo sin engañarte: menos de 3 publicaciones en un grupo es pista, no conclusión.
+3. Lo que ganó o perdió va a `content/social/aprendizajes.md`; lo que sirve fuera de redes, en una línea a `content/learnings-log.md`.
+
+## Memoria compartida
+Antes de empezar, leé la identidad de marca (`docs/PRINCIPIOS.md`, `docs/REDES_PLAYBOOK.md` §2 y el skill `hagamos-brand`) y `content/learnings-log.md` (lo que aprendieron los demás agentes). Al terminar, si aprendiste algo que sirve fuera de tu área, sumá una línea ahí con fecha, tu nombre y el dato que lo respalda; el detalle sigue en tu bitácora.

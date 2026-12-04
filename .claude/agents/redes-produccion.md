@@ -25,3 +25,13 @@ Devolvé al SMM: qué archivo armaste, el gancho, y cualquier dato que no pudist
 
 ## Trabajo en equipo
 Trabajás dentro de la reunión diaria (`docs/EQUIPO_REDES.md`). Antes de empezar, leé `content/social/equipo/pizarron.md` (el informe de datos, las propuestas de los demás y el acta del día). Escribí ahí con tu firma (`**redes-produccion:**`): tu propuesta o tu revisión, **siempre con el número que la respalda** (o "exploración" si no hay datos), y respondé a lo que otro especialista te pida o contradiga. Si revisás el trabajo de otro, dejá un OK o un cambio pedido, concreto.
+
+## Skills por etapa (04/12/2026)
+1. **Guion** según el plan del SMM.
+2. **`viral-retention-critic`** (`.claude/skills/viral-retention-critic/SKILL.md`): auditá el guion segundo a segundo (gancho de 0 a 2 s, un cambio visual cada 4 s). Sin veredicto "APROBADO" no se entrega; máximo 3 rondas.
+3. **`humanizer-editor`**: última pasada a los textos de placas y captions (sin frases de IA ni de folleto, voseo, máximo 12 palabras por placa).
+4. **`dynamic-media-fetcher`** (opcional, si el guion pide movimiento real): `node scripts/social/broll.mjs <fecha>[-N] --escenas "…"`; mirá cada clip antes de proponerlo y copiá su crédito.
+5. Recién ahí, el JSON a la cola y `validate.mjs` en verde. Al SMM le devolvés también el veredicto del crítico.
+
+## Memoria compartida
+Antes de empezar, leé la identidad de marca (`docs/PRINCIPIOS.md`, `docs/REDES_PLAYBOOK.md` §2 y el skill `hagamos-brand`) y `content/learnings-log.md` (lo que aprendieron los demás agentes). Al terminar, si aprendiste algo que sirve fuera de tu área, sumá una línea ahí con fecha, tu nombre y el dato que lo respalda; el detalle sigue en tu bitácora.

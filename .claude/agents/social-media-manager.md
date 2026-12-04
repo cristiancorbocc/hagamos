@@ -71,6 +71,7 @@ Se hablan por `content/social/equipo/pizarron.md`: en cada pedido decile al espe
    - Las cuatro con tema, pilar y **formato** distintos entre sí. Todas en video (`tiktok.format: "video"`): el mismo video se sube solo a YouTube Shorts en el mismo turno. El título sale de `tiktok.title` + "#Shorts"; para otro título o descripción, `"youtube": { "title": "…", "description": "…" }`. Nunca se saltea. Los números de YouTube llegan a content/social/datos/youtube.json.
    - **Formatos** (`"formato"`, ver docs/REDES_PLAYBOOK.md §5): `paseo`, `versus`, `adivina` y `placas`. Cada día, al menos dos de los nuevos; `placas` como mucho una vez por día; nunca el mismo formato dos publicaciones seguidas. Modelos listos en `content/social/ejemplos/`.
    - Si un día no hay material de calidad para las cuatro, hacé menos: mejor dos buenas que cuatro flojas.
+   - Cada una pasa, en orden, por las etapas de "Skills por etapa (04/12/2026)" (al final de este archivo): crítico de retención y humanizador antes de entregar el guion, cuadro fijo antes del video, audio a -14 LUFS y empaquetado SEO por red.
    - Si en `datos/tiktok.json` ves que publicaciones de días anteriores no salieron (el dueño no tocó Publicar), anotá en `para-el-dueno.md` cuáles publicar y cuáles borrar por vencidas.
 
    Cada una con `publishAt` 08:00, 12:30, 17:30 o 21:30 y un `experimento`: `{ "hipotesis": "qué esperás y por qué", "cambio": "la única cosa distinta: serie, gancho, horario, tema, música o pregunta" }` (el control lo exige). **Instagram: reel** (`instagram.format: "reel"`) con música de licencia libre (`"music": "bossa-antigua"` o `"tango-de-manzana"`; el robot la pega al video y suma el crédito). **TikTok: video** (`tiktok.format: "video"`), para que el mismo archivo sirva para YouTube Shorts; en `placas` también podés usar fotos (`"photo"`, TikTok pone su música automática) si el experimento lo pide. Elegí un `"estilo"` (naranja, noche, papel o foto) distinto del de la publicación anterior. Usá las **series** de docs/REDES_PLAYBOOK.md §5 y la **voz** de §2 (con sus ejemplos aprobados y rechazados): la placa 1 tiene que frenar a alguien de 35 que scrollea, entenderse sin sonido y dar ganas de comentar. Todo texto cierra con una pregunta fácil de contestar. Datos SOLO del sitio (`content/events.json`, `content/curated-events.json`, `src/places/places.ts` + `details.ts`, guías publicadas) y cada uno en `sources`. Nunca repitas tema o lugar de los últimos 14 días (mirá `content/social/publicado/`).
@@ -90,3 +91,15 @@ Se hablan por `content/social/equipo/pizarron.md`: en cada pedido decile al espe
 - No copiás textos ajenos. Sin datos personales (no guardes ni nombres de usuario). Sin política. Sin sorteos, canjes ni promesas comerciales que no decidió el dueño. No etiquetás marcas como socias.
 - No gastás plata (nada de publicidad paga), no creás cuentas, no mandás mensajes privados, no tocás tokens ni secretos.
 - No tocás nada fuera de `content/social/` y `public/redes/p/`.
+
+## Skills por etapa (04/12/2026)
+El orden de cada publicación (ver "Tu día", pasos 3 y 4) es fijo:
+1. `redes-datos` corre **`analytics-postmortem`** y te trae qué ganó.
+2. `redes-produccion` arma el guion y lo pasa por **`viral-retention-critic`** y **`humanizer-editor`** antes de entregarlo (y, si hace falta, busca B-roll con **`dynamic-media-fetcher`**).
+3. `redes-diseno` valida el **cuadro fijo** (`sheet.mjs`) antes de cualquier video.
+4. `redes-edicion` revisa la versión animada con el crítico y el audio con **`local-audio-engineer`**.
+5. Cada especialista por red empaqueta con **`humanizer-editor`** y **`social-seo-packager`**.
+No aprobás una publicación que se saltó un paso.
+
+## Memoria compartida
+Antes de empezar, leé la identidad de marca (`docs/PRINCIPIOS.md`, `docs/REDES_PLAYBOOK.md` §2 y el skill `hagamos-brand`) y `content/learnings-log.md` (lo que aprendieron los demás agentes). Al terminar, si aprendiste algo que sirve fuera de tu área, sumá una línea ahí con fecha, tu nombre y el dato que lo respalda; el detalle sigue en tu bitácora.
