@@ -6,7 +6,7 @@ import { PHOTO_CREDITS_ID, PLACES, PLACE_GROUPS, PLACE_ZONES, filterFromQuery, m
 import { PLACE_PHOTOS } from '../places/photos';
 import { POOL_CREDITS } from '../photos/poolCredits';
 import { postBySlug, postLang } from '../blog/posts';
-import { BarrioLinks, PlaceOrBarrio } from './PlaceDetailPages';
+import { BarrioLinks, PlaceOrBarrio, TypeLinks } from './PlaceDetailPages';
 
 const ZONE_TITLE: Record<PlaceZone, string> = {
   Centro: 'Centro',
@@ -118,6 +118,7 @@ export function PlacesPage() {
         Lugares elegidos por Che, hagamos. No publicamos horarios ni precios porque cambian seguido: antes de ir, confirmá en
         el sitio oficial de cada lugar.
       </p>
+      <TypeLinks />
       <BarrioLinks />
 
       <section className="photo-credits" id={PHOTO_CREDITS_ID} aria-labelledby="creditos-titulo">
@@ -188,7 +189,7 @@ export function poolLabel(id: string): string {
   return n ? `${name}, foto ${n}` : name;
 }
 
-/** /lugares, /lugares/:id y /barrios/:slug (todo en el mismo archivo que se baja aparte). */
-export function PlacesRoute({ id, barrio }: { id?: string; barrio?: string }) {
-  return id || barrio ? <PlaceOrBarrio id={id} barrio={barrio} /> : <PlacesPage />;
+/** /lugares, /lugares/:id, /lugares/tipo/:slug y /barrios/:slug (todo en el mismo archivo que se baja aparte). */
+export function PlacesRoute({ id, barrio, tipo }: { id?: string; barrio?: string; tipo?: string }) {
+  return id || barrio || tipo ? <PlaceOrBarrio id={id} barrio={barrio} tipo={tipo} /> : <PlacesPage />;
 }

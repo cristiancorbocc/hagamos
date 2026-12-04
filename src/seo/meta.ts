@@ -27,6 +27,7 @@ import { PLACES, PLACES_PATH, barrioPath, placeMapUrl, placePath, placePhotoSrc 
 import { PLACE_COORDS } from '../places/coords';
 import { BARRIO_INTROS, PLACE_DETAILS } from '../places/details';
 import { barrioFaq, placeFaq } from '../pages/PlaceDetailPages';
+import { TYPE_PAGES, placesOfType, typeFaq, typePath } from '../places/typePages';
 import { BLOG_PATH, BLOG_TAGS, BLOG_TAG_IDS, POSTS, postLang, postPath, postText, tagPath, type Post } from '../blog/posts';
 import { LEGAL_PAGES, type LegalSlug } from '../pages/LegalPages';
 import { EN_DESCRIPTION, EN_FAQ, EN_PATH, EN_TITLE } from '../pages/EnglishPage';
@@ -177,7 +178,36 @@ function placeDetailPages(): PageMeta[] {
       listed: true,
     };
   });
-  return [...places, ...barrios];
+  const types = TYPE_PAGES.map<PageMeta>((t) => {
+    const list = placesOfType(t);
+    const path = typePath(t.slug);
+    return {
+      path,
+      file: `lugares/tipo/${t.slug}.html`,
+      title: seoTitle([`${t.title}: ${list.length} para ir`, t.title], SITE_NAME),
+      description: clip(`${list.length} lugares elegidos por Che, hagamos: ${list.slice(0, 4).map((p) => `${p.name} (${p.barrio})`).join(', ')} y más. ${t.intro}`),
+      type: 'website' as const,
+      jsonLd: [
+        {
+          '@context': 'https://schema.org',
+          '@type': 'CollectionPage',
+          name: t.title,
+          description: t.intro,
+          url: absoluteUrl(path),
+          inLanguage: 'es-AR',
+          mainEntity: {
+            '@type': 'ItemList',
+            numberOfItems: list.length,
+            itemListElement: list.map((p, i) => ({ '@type': 'ListItem', position: i + 1, url: absoluteUrl(placePath(p.id)), name: p.name })),
+          },
+        },
+        faqLd(typeFaq(t).map((i) => ({ question: i.q, answer: i.a }))),
+        crumbsLd([['Lugares', PLACES_PATH], [t.short, path]]),
+      ],
+      listed: true,
+    };
+  });
+  return [...places, ...barrios, ...types];
 }
 
 /** /mapa: cada lugar con sus coordenadas (para buscadores y asistentes que responden "dónde queda"). */
@@ -880,6 +910,7 @@ export function llmsTxt(missions: readonly Mission[], events: readonly AgendaEve
       : []),
     `- [Things to do in Buenos Aires (in English)](${absoluteUrl(EN_PATH)}): guide for visitors in English: neighborhoods, must-see places and what is on.`,
     `- [Lugares para ir en Buenos Aires](${absoluteUrl(PLACES_PATH)}): ${PLACES.length} lugares (museos, parques, comida, bares, música en vivo, milongas y actividades) por zona, más escapadas cerca, con cómo llegar.`,
+    `- Listas por tipo: ${TYPE_PAGES.map((t) => `[${t.short}](${absoluteUrl(typePath(t.slug))}) (${placesOfType(t).length})`).join(', ')}.`,
     `- [Mapa de planes](${absoluteUrl('/mapa')}): mapa interactivo con los ${PLACES.length} lugares y las actividades de esta semana en la agenda, por zona.`,
     `- [Recorridos a pie](${absoluteUrl(RECORRIDOS_PATH)}): ${RECORRIDOS.length} días armados por barrio, con paradas en orden y el camino en el mapa.`,
     `- [Armá tu salida](${absoluteUrl(SALIDA_PATH)}): una salida completa en una misma zona según cuándo, con quién y si tiene que ser gratis.`,

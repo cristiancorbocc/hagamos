@@ -1792,11 +1792,11 @@ html:has(.toast--visible) {
 
 /* Lugares y mapa: en el celular cada fila de filtros se desliza, así los lugares quedan a la vista. */
 @media (max-width: 767px) {
-  .places .chip-row {
+  .places .quick-audience.chip-row {
     flex-wrap: nowrap;
   }
 
-  .places .chip-row > span {
+  .places .quick-audience.chip-row > span {
     flex: 0 0 auto;
   }
 }
@@ -3398,6 +3398,9 @@ h3,
 }
 
 .barrio-links ul {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--s2);
   margin: var(--s3) 0 0;
   padding: 0;
   list-style: none;

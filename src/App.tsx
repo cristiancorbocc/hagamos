@@ -145,7 +145,7 @@ function Routes() {
       const Places = ssrComponents.Places ?? LazyPlaces;
       return (
         <Suspense fallback={<p role="status">Cargando…</p>}>
-          <Places key={route.id ?? route.barrio ?? 'all'} id={route.id} barrio={route.barrio} />
+          <Places key={route.id ?? route.barrio ?? route.tipo ?? 'all'} id={route.id} barrio={route.barrio} tipo={route.tipo} />
         </Suspense>
       );
     }

@@ -8,6 +8,7 @@ import { todayInBuenosAires } from '../events/importer';
 import { barrioOf, barrioSlug } from '../events/zones';
 import { BARRIO_INTROS, PLACE_DETAILS } from '../places/details';
 import { PLACES, PLACES_PATH, barrioPath, placeMapUrl, placePath, placePhotoSrc, type Place } from '../places/places';
+import { TYPE_PAGES, placesOfType, typeFaq, typeGroup, typePageBySlug, typePageOf, typePath, type TypePage } from '../places/typePages';
 import { Link } from '../router';
 import { NotFoundPage } from './NotFoundPage';
 
@@ -109,6 +110,7 @@ export function placeFaq(p: Place): Array<{ q: string; a: string }> {
 function PlaceDetail({ place: p }: { place: Place }) {
   const d = PLACE_DETAILS[p.id];
   const hasBarrioPage = BARRIOS_WITH_PAGE.includes(p.barrio);
+  const type = typePageOf(p);
   const near = (() => {
     const same = PLACES.filter((x) => x.id !== p.id && x.barrio === p.barrio);
     const zone = PLACES.filter((x) => x.id !== p.id && x.zone === p.zone && x.barrio !== p.barrio);
@@ -150,6 +152,11 @@ function PlaceDetail({ place: p }: { place: Place }) {
         )}
         Antes de ir, confirmá días, horarios y precios en el sitio oficial del lugar: cambian seguido.
       </p>
+      {type && (
+        <p>
+          Más para elegir: <Link to={typePath(type.slug)}>{type.title}</Link>.
+        </p>
+      )}
       <AgendaList barrio={p.barrio} />
       {near.length > 0 && (
         <section className="detail-section" aria-labelledby="cerca">
@@ -206,6 +213,72 @@ function BarrioPage({ barrio }: { barrio: string }) {
   );
 }
 
+/** /lugares/tipo/:slug: una lista curada por tipo (pizzerías, bodegones, jazz…), con mapa y preguntas. */
+function TypePageView({ t }: { t: TypePage }) {
+  const places = placesOfType(t);
+  const others = TYPE_PAGES.filter((x) => x.slug !== t.slug);
+  return (
+    <article className="place-detail">
+      <Breadcrumbs trail={[['Lugares', PLACES_PATH], [t.short, typePath(t.slug)]]} />
+      <PageHeading title={t.title} />
+      <p className="lead">{t.intro}</p>
+      <p className="card-actions">
+        <Link to={`/mapa?tipo=${typeGroup(t)}`} className="btn btn--secondary" data-ev="explore" data-ev-id="mapa" data-ev-label={`tipo-${t.slug}`}>
+          Ver en el mapa
+        </Link>
+      </p>
+      <section className="detail-section" aria-labelledby="lista-tipo">
+        <h2 id="lista-tipo">
+          {places.length} lugares elegidos por Che, hagamos
+        </h2>
+        <ul className="card-list">
+          {places.map((p) => (
+            <li key={p.id}>
+              <PlaceCard place={p} />
+            </li>
+          ))}
+        </ul>
+      </section>
+      <p className="agenda-source">No publicamos horarios ni precios porque cambian seguido: antes de ir, confirmá en el sitio oficial de cada lugar.</p>
+      <Faq items={typeFaq(t)} />
+      <nav className="barrio-links" aria-labelledby="otros-tipos">
+        <h2 id="otros-tipos" className="section-title">
+          Más listas
+        </h2>
+        <ul className="chip-row">
+          {others.map((x) => (
+            <li key={x.slug}>
+              <Link to={typePath(x.slug)} className="btn btn--chip">
+                {x.short}
+              </Link>
+            </li>
+          ))}
+        </ul>
+      </nav>
+    </article>
+  );
+}
+
+/** Páginas por tipo, para enlazarlas desde /lugares. */
+export function TypeLinks() {
+  return (
+    <nav className="barrio-links" aria-labelledby="tipos-titulo">
+      <h2 id="tipos-titulo" className="section-title">
+        Por tipo de plan
+      </h2>
+      <ul className="chip-row">
+        {TYPE_PAGES.map((t) => (
+          <li key={t.slug}>
+            <Link to={typePath(t.slug)} className="btn btn--chip">
+              {t.short}
+            </Link>
+          </li>
+        ))}
+      </ul>
+    </nav>
+  );
+}
+
 /** Barrios con página, para enlazarlos desde /lugares. */
 export function BarrioLinks() {
   return (
@@ -226,8 +299,12 @@ export function BarrioLinks() {
   );
 }
 
-/** /lugares/:id y /barrios/:slug. */
-export function PlaceOrBarrio({ id, barrio }: { id?: string; barrio?: string }) {
+/** /lugares/:id, /lugares/tipo/:slug y /barrios/:slug. */
+export function PlaceOrBarrio({ id, barrio, tipo }: { id?: string; barrio?: string; tipo?: string }) {
+  if (tipo) {
+    const t = typePageBySlug(tipo);
+    return t ? <TypePageView t={t} /> : <NotFoundPage />;
+  }
   if (id) {
     const place = PLACES.find((p) => p.id === id);
     return place ? <PlaceDetail place={place} /> : <NotFoundPage />;
