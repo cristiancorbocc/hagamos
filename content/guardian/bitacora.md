@@ -2,6 +2,12 @@
 
 Lo más nuevo arriba. Cada entrada: qué se arregló, qué quedó pendiente y por qué. Lo que necesita al dueño empieza con "👤 Para el dueño:".
 
+## Guardián (2026-12-04) — viernes (nube)
+- Reporte del robot (03/12): 370 páginas, 0 problemas de página, 0 links rotos, 0 imágenes rotas, 0 fuentes caídas, 0 lentas. Nada para arreglar.
+- Lugares volátiles: los 158 con fecha `verified` son del 02 o 03/12; ninguno llega a 25 días, no hay nada que re-verificar todavía.
+- Control del viernes (fotos y mapa): 206 lugares, 206 con coordenadas (0 sin mapa); 104 siguen sin foto (se suman solo con Wikimedia Commons con licencia libre).
+- `npm run check` en verde (JS 130,7 kB de 150). No corrí `qa:visual` (sin navegador de pruebas verificado en esta sesión).
+
 ## Guardián (2026-12-03) — segunda pasada (jueves, nube)
 - Reporte del robot (03:49 UTC): 67 títulos largos, 0 links rotos, 0 imágenes rotas, 0 fuentes caídas, 0 lentas. Los 67 títulos ya están corregidos en el código (commit 67113ee, salió después del robot): el build local tiene 0 títulos de más de 70 caracteres en las 363 páginas. Se van a ver resueltos cuando se despliegue y corra el robot de mañana; no hizo falta tocar nada.
 - Control del jueves OK: llms.txt (98 enlaces) y llms-full.txt incluyen las 19 guías, cada una con su .md; /api al día (19 guías, 75 lugares, 47 planes, 165 actividades de agenda); sin "app" en llms.
