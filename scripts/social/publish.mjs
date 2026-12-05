@@ -478,13 +478,18 @@ export function engagementOf(post, pub, datos) {
 
 /** Las publicaciones con video de un día, ordenadas por interacción (y vistas para desempatar); las primeras YT_DAILY. */
 export function rankForYoutube(date, { stems, readPost, readPub, hasVideo, datos }) {
+  const enCanal = new Set((datos.youtube?.videos ?? []).map((v) => norm(v.title)));
   return stems
     .filter((s) => s === date || new RegExp(`^${date}-[0-9]+$`).test(s))
     .map((stem) => ({ stem, post: readPost(stem), pub: readPub(stem) }))
     .filter(({ stem, post, pub }) => post && goesToYoutube(post) && hasVideo(stem) && !pub.youtube?.id && (pub.instagram || pub.facebook || pub.tiktok))
-    .map(({ stem, post, pub }) => ({ stem, ...engagementOf(post, pub, datos) }))
+    .map(({ stem, post, pub }) => ({ stem, titulo: norm(ytMetadata(post).snippet.title), ...engagementOf(post, pub, datos) }))
     .sort((a, b) => b.interacciones - a.interacciones || b.vistas - a.vistas || a.stem.localeCompare(b.stem))
-    .slice(0, YT_DAILY);
+    // Nunca dos videos iguales en el canal (dueño, 05/12/2026): fuera lo que ya tiene un título igual en YouTube o en
+    // la misma tanda.
+    .filter((e, i, all) => !enCanal.has(e.titulo) && all.findIndex((x) => x.titulo === e.titulo) === i)
+    .slice(0, YT_DAILY)
+    .map((e) => ({ stem: e.stem, interacciones: e.interacciones, vistas: e.vistas, redes: e.redes }));
 }
 
 /** Datos para el agente: suscriptores, vistas y los últimos 20 Shorts con sus números (sin datos de personas). */
@@ -686,7 +691,7 @@ export async function main() {
       readPost: (s) => (existsSync(`content/social/cola/${s}.json`) ? JSON.parse(readFileSync(`content/social/cola/${s}.json`, 'utf8')) : null),
       readPub: (s) => readJson(`${pubDir}/${s}.json`, {}),
       hasVideo: (s) => existsSync(`public/redes/v/${s}.mp4`),
-      datos: Object.fromEntries(['instagram', 'facebook', 'tiktok'].map((n) => [n, readJson(`content/social/datos/${n}.json`, {})])),
+      datos: Object.fromEntries(['instagram', 'facebook', 'tiktok', 'youtube'].map((n) => [n, readJson(`content/social/datos/${n}.json`, {})])),
     });
     picks = { fecha: now.date, deDia: ayer, elegidas: elegidas.map((e) => ({ ...e, subida: null })) };
     if (!DRY) writeJson(YT_PICKS, picks);

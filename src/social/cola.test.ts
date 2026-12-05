@@ -309,7 +309,7 @@ describe('Fila de YouTube', () => {
     };
     const top = rankForYoutube('2026-12-04', {
       stems,
-      readPost: (s: string) => (s === '2026-12-04-2' ? { ...versus, tiktok: { ...versus.tiktok, caption } } : versus),
+      readPost: (s: string) => ({ ...versus, youtube: { title: `Plan ${s}` }, ...(s === '2026-12-04-2' ? { tiktok: { ...versus.tiktok, caption } } : {}) }),
       readPub: (s: string) => pubs[s],
       hasVideo: (s: string) => s !== '2026-12-04-6',
       datos,
@@ -319,6 +319,18 @@ describe('Fila de YouTube', () => {
     expect(top).toHaveLength(YT_DAILY);
     expect(top[0]).toMatchObject({ interacciones: 50, redes: ['instagram', 'facebook'] });
     expect(top[1]).toMatchObject({ interacciones: 31, vistas: 910, redes: ['instagram', 'tiktok'] });
+    // Un título que ya está en el canal no se vuelve a subir.
+    const yaSubido = rankForYoutube('2026-12-04', {
+      stems,
+      readPost: () => versus,
+      readPub: (s: string) => pubs[s],
+      hasVideo: () => true,
+      datos: { ...datos, youtube: { videos: [{ title: ytMetadata(versus).snippet.title }] } },
+    });
+    expect(yaSubido).toEqual([]);
+    // Y dos publicaciones con el mismo título no suben las dos.
+    const mismas = rankForYoutube('2026-12-04', { stems, readPost: () => versus, readPub: (s: string) => pubs[s], hasVideo: () => true, datos });
+    expect(mismas).toHaveLength(1);
     expect(backlogPaths('2026-12-04-2').video).toBe('public/redes/v/2026-12-04-2.mp4');
   });
   it('cuenta la cuota por día y saca "(link en la bio)" de la descripción', () => {
