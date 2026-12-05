@@ -1,6 +1,6 @@
 # Tablero de redes
 
-Lo arma el robot en cada turno (scripts/social/tablero.mjs); datos del 2026-12-05 21:43 UTC. Tasa = (likes + comentarios + guardados + compartidos) / alcance en Instagram, y (likes + comentarios + compartidos) / vistas en TikTok. TikTok aparece cuando el dueño ya publicó desde la bandeja.
+Lo arma el robot en cada turno (scripts/social/tablero.mjs); datos del 2026-12-05 21:49 UTC. Tasa = (likes + comentarios + guardados + compartidos) / alcance en Instagram, y (likes + comentarios + compartidos) / vistas en TikTok. TikTok aparece cuando el dueño ya publicó desde la bandeja.
 
 | Publicación | Gancho | Cambio probado | IG alcance | IG guard. / comp. / coment. | IG tasa | TT vistas | TT likes / comp. / coment. | TT tasa |
 |---|---|---|---|---|---|---|---|---|
@@ -8,7 +8,7 @@ Lo arma el robot en cada turno (scripts/social/tablero.mjs); datos del 2026-12-0
 | 2026-12-05 17:30 | 4 cervecerías por zona en Buenos Aires | Lista por zona con una cervecería de cada una, en el turno de las 17:30 | 0 | 0 / 0 / 0 | – | – | – | – |
 | 2026-12-05 15:30 | Hoy sábado 5/12: 3 planes para esta tarde | Carrusel de agenda del día con la hora en cada placa, a las 15:30 | 17 | 1 / 0 / 0 | 17.6 % | 181 | 6 / 0 / 0 | 3.3 % |
 | 2026-12-05 12:30 | ¿Bodegón o parrilla? | Versus de categorías (bodegón o parrilla) con pregunta de almuerzo, a las 12:30 | 2 | 0 / 0 / 0 | 0.0 % | – | – | – |
-| 2026-12-05 10:30 | Guardalo: 3 mercados para esta mañana de sábado | Carrusel de 5 placas con un dato para decidir (qué hay y cuándo conviene ir) en TikTok, a las 10:30 | 84 | 1 / 0 / 0 | 2.4 % | – | – | – |
+| 2026-12-05 10:30 | Guardalo: 3 mercados para esta mañana de sábado | Carrusel de 5 placas con un dato para decidir (qué hay y cuándo conviene ir) en TikTok, a las 10:30 | 87 | 1 / 0 / 0 | 2.3 % | – | – | – |
 | 2026-12-05 08:00 | 4 cafés notables para el desayuno de este sábado | Gancho por situación ("Desayuno de sábado") con cuatro cafés notables, uno por placa, en el turno de las 08:00 | 115 | 1 / 0 / 0 | 5.2 % | 132 | 3 / 0 / 0 | 2.3 % |
 | 2026-12-04 23:00 | 5 bares escondidos en Buenos Aires | Primer video pensado para locales y sin fotos de los lugares: cada bar es una puerta que se abre | 103 | 1 / 0 / 0 | 1.9 % | – | – | – |
 | 2026-12-04 21:20 | 4 planes que parecen de viaje y son gratis | Primer video armado con Remotion y fotos de Pexels (vuelta después de la pausa) | 86 | 2 / 0 / 0 | 4.7 % | – | – | – |
