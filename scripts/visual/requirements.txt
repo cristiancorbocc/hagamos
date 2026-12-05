@@ -1,0 +1,3 @@
+# Banco visual de Buenos Aires (scripts/visual/). Solo herramientas locales y de GitHub Actions; el sitio no las usa.
+Pillow>=11,<14
+numpy>=1.26

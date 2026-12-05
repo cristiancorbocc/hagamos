@@ -1,0 +1,968 @@
+{
+  "version": 1,
+  "actualizado": "2026-12-04",
+  "fuentes": [
+    {
+      "id": "pexels-33583570",
+      "origen": "pexels",
+      "pexels": 33583570,
+      "url_descarga": "https://images.pexels.com/photos/33583570/pexels-photo-33583570.jpeg?auto=compress&cs=tinysrgb&h=3000",
+      "pagina": "https://www.pexels.com/photo/33583570/",
+      "autor": "Fotógrafo de Pexels (figura en la página; Pexels no exige crédito)",
+      "licencia": "Pexels (uso comercial, sin atribución obligatoria)",
+      "requiere_credito": false,
+      "credito": null,
+      "tema": "Estatua del Cementerio de la Recoleta",
+      "barrio": "Recoleta",
+      "foco": [
+        0.35,
+        0.45
+      ],
+      "lugar_real": true,
+      "apta": true,
+      "revisada": "2026-12-04",
+      "nota": "Foto ya muy procesada por su autor (HDR): usar solo de apoyo.",
+      "resolucion_origen": "2250x3000"
+    },
+    {
+      "id": "pexels-16131861",
+      "origen": "pexels",
+      "pexels": 16131861,
+      "url_descarga": "https://images.pexels.com/photos/16131861/pexels-photo-16131861.jpeg?auto=compress&cs=tinysrgb&h=3000",
+      "pagina": "https://www.pexels.com/photo/16131861/",
+      "autor": "Fotógrafo de Pexels (figura en la página; Pexels no exige crédito)",
+      "licencia": "Pexels (uso comercial, sin atribución obligatoria)",
+      "requiere_credito": false,
+      "credito": null,
+      "tema": "El Ateneo Grand Splendid: librería y café en el escenario de un teatro de 1919",
+      "barrio": "Recoleta",
+      "foco": [
+        0.5,
+        0.56
+      ],
+      "lugar_real": true,
+      "apta": true,
+      "revisada": "2026-12-04",
+      "nota": "Se ve el cartel de El Ateneo en el escenario: es el lugar real (Av. Santa Fe 1860).",
+      "resolucion_origen": "2000x3000",
+      "foco_por_placement": {
+        "4x5": [
+          0.5,
+          0.62
+        ],
+        "16x9": [
+          0.5,
+          0.66
+        ]
+      }
+    },
+    {
+      "id": "pexels-16150781",
+      "origen": "pexels",
+      "pexels": 16150781,
+      "url_descarga": "https://images.pexels.com/photos/16150781/pexels-photo-16150781.jpeg?auto=compress&cs=tinysrgb&h=3000",
+      "pagina": "https://www.pexels.com/photo/16150781/",
+      "autor": "Fotógrafo de Pexels (figura en la página; Pexels no exige crédito)",
+      "licencia": "Pexels (uso comercial, sin atribución obligatoria)",
+      "requiere_credito": false,
+      "credito": null,
+      "tema": "Café con medialunas (ilustrativa)",
+      "barrio": "Ilustrativa",
+      "foco": [
+        0.5,
+        0.5
+      ],
+      "lugar_real": false,
+      "apta": false,
+      "revisada": "2026-12-04",
+      "nota": "Descartada: tazas y sobres de una cadena de cafés como protagonistas.",
+      "resolucion_origen": "2250x3000"
+    },
+    {
+      "id": "commons-la-biela",
+      "origen": "wikimedia-commons",
+      "url_descarga": "https://thumb.wikimedia.org/wikipedia/commons/thumb/0/05/La_Biela_Recoleta.jpg/3840px-La_Biela_Recoleta.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+      "pagina": "https://commons.wikimedia.org/wiki/File:La_Biela_Recoleta.jpg",
+      "autor": "Jrivell",
+      "licencia": "CC BY-SA 3.0",
+      "licencia_url": "https://creativecommons.org/licenses/by-sa/3.0",
+      "requiere_credito": true,
+      "credito": "Foto: Jrivell / Wikimedia Commons, CC BY-SA 3.0",
+      "tema": "La Biela, café de Recoleta",
+      "barrio": "Recoleta",
+      "foco": [
+        0.5,
+        0.5
+      ],
+      "lugar_real": true,
+      "apta": false,
+      "revisada": "2026-12-04",
+      "nota": "Descartada: la toma la dominan carteles de una marca de bebidas y el café está cerrado.",
+      "resolucion_origen": "3840x2560"
+    },
+    {
+      "id": "commons-pilar",
+      "origen": "wikimedia-commons",
+      "url_descarga": "https://thumb.wikimedia.org/wikipedia/commons/thumb/5/56/Bas%C3%ADlica_Nuestra_Se%C3%B1ora_del_Pilar_%28Buenos_Aires%29.jpg/3840px-Bas%C3%ADlica_Nuestra_Se%C3%B1ora_del_Pilar_%28Buenos_Aires%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+      "pagina": "https://commons.wikimedia.org/wiki/File:Bas%C3%ADlica_Nuestra_Se%C3%B1ora_del_Pilar_(Buenos_Aires).jpg",
+      "autor": "Butterfly austral",
+      "licencia": "CC BY-SA 3.0",
+      "licencia_url": "https://creativecommons.org/licenses/by-sa/3.0",
+      "requiere_credito": true,
+      "credito": "Foto: Butterfly austral / Wikimedia Commons, CC BY-SA 3.0",
+      "tema": "Basílica del Pilar",
+      "barrio": "Recoleta",
+      "foco": [
+        0.42,
+        0.5
+      ],
+      "lugar_real": true,
+      "apta": true,
+      "revisada": "2026-12-04",
+      "nota": "Basílica del Pilar con flores al frente, día de sol.",
+      "resolucion_origen": "3840x2473",
+      "foco_por_placement": {
+        "16x9": [
+          0.5,
+          0.55
+        ]
+      }
+    },
+    {
+      "id": "pexels-33476541",
+      "origen": "pexels",
+      "pexels": 33476541,
+      "url_descarga": "https://images.pexels.com/photos/33476541/pexels-photo-33476541.jpeg?auto=compress&cs=tinysrgb&h=3000",
+      "pagina": "https://www.pexels.com/photo/33476541/",
+      "autor": "Fotógrafo de Pexels (figura en la página; Pexels no exige crédito)",
+      "licencia": "Pexels (uso comercial, sin atribución obligatoria)",
+      "requiere_credito": false,
+      "credito": null,
+      "tema": "Obelisco de noche",
+      "barrio": "San Nicolás",
+      "foco": [
+        0.48,
+        0.45
+      ],
+      "lugar_real": true,
+      "apta": true,
+      "revisada": "2026-12-04",
+      "nota": "Obelisco en la hora azul desde Corrientes.",
+      "resolucion_origen": "2000x3000"
+    },
+    {
+      "id": "pexels-33112815",
+      "origen": "pexels",
+      "pexels": 33112815,
+      "url_descarga": "https://images.pexels.com/photos/33112815/pexels-photo-33112815.jpeg?auto=compress&cs=tinysrgb&h=3000",
+      "pagina": "https://www.pexels.com/photo/33112815/",
+      "autor": "Fotógrafo de Pexels (figura en la página; Pexels no exige crédito)",
+      "licencia": "Pexels (uso comercial, sin atribución obligatoria)",
+      "requiere_credito": false,
+      "credito": null,
+      "tema": "Obelisco de noche con colectivos",
+      "barrio": "San Nicolás",
+      "foco": [
+        0.5,
+        0.48
+      ],
+      "lugar_real": true,
+      "apta": true,
+      "revisada": "2026-12-04",
+      "nota": "Obelisco de noche con colectivos y el Teatro Broadway.",
+      "resolucion_origen": "2250x3000",
+      "foco_por_placement": {
+        "16x9": [
+          0.5,
+          0.62
+        ]
+      }
+    },
+    {
+      "id": "pexels-37919823",
+      "origen": "pexels",
+      "pexels": 37919823,
+      "url_descarga": "https://images.pexels.com/photos/37919823/pexels-photo-37919823.jpeg?auto=compress&cs=tinysrgb&h=3000",
+      "pagina": "https://www.pexels.com/photo/37919823/",
+      "autor": "Fotógrafo de Pexels (figura en la página; Pexels no exige crédito)",
+      "licencia": "Pexels (uso comercial, sin atribución obligatoria)",
+      "requiere_credito": false,
+      "credito": null,
+      "tema": "Avenida Corrientes de noche",
+      "barrio": "San Nicolás",
+      "foco": [
+        0.55,
+        0.5
+      ],
+      "lugar_real": true,
+      "apta": true,
+      "revisada": "2026-12-04",
+      "nota": "Corrientes con Güerrín, el Apolo y el Metropolitan; el Obelisco al fondo. Multitud en plano general.",
+      "resolucion_origen": "4000x3000",
+      "foco_por_placement": {
+        "16x9": [
+          0.55,
+          0.42
+        ]
+      }
+    },
+    {
+      "id": "commons-corrientes-noche",
+      "origen": "wikimedia-commons",
+      "url_descarga": "https://thumb.wikimedia.org/wikipedia/commons/thumb/c/cd/Avenida_Corrientes_por_la_noche_-_2025_-_02.jpg/3840px-Avenida_Corrientes_por_la_noche_-_2025_-_02.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+      "pagina": "https://commons.wikimedia.org/wiki/File:Avenida_Corrientes_por_la_noche_-_2025_-_02.jpg",
+      "autor": "ProtoplasmaKid",
+      "licencia": "CC BY-SA 4.0",
+      "licencia_url": "https://creativecommons.org/licenses/by-sa/4.0",
+      "requiere_credito": true,
+      "credito": "Foto: ProtoplasmaKid / Wikimedia Commons, CC BY-SA 4.0",
+      "tema": "Avenida Corrientes de noche",
+      "barrio": "San Nicolás",
+      "foco": [
+        0.5,
+        0.5
+      ],
+      "lugar_real": true,
+      "apta": false,
+      "revisada": "2026-12-04",
+      "nota": "Descartada: una persona en primer plano queda expuesta.",
+      "resolucion_origen": "3840x2560"
+    }
+  ],
+  "piezas": [
+    {
+      "id": "img-noche-corrientes-16x9",
+      "tipo": "imagen",
+      "ruta": "banco-visual-ba/16x9/img-noche-corrientes-16x9.jpg",
+      "placement": "16x9",
+      "resolucion": "1920x1080",
+      "redes": "YouTube (video y miniatura), video de Facebook",
+      "barrio": "San Nicolás",
+      "tema": "Avenida Corrientes de noche",
+      "estetica": "nocturno-corrientes",
+      "paleta": {
+        "marca": [
+          "#121212",
+          "#ffc21a",
+          "#ff4a1c"
+        ],
+        "dominantes": [
+          "#492e3d",
+          "#12141a",
+          "#0f1217",
+          "#7e7a87",
+          "#29171e"
+        ]
+      },
+      "licencia": "Pexels (uso comercial, sin atribución obligatoria)",
+      "autor": "Fotógrafo de Pexels (figura en la página; Pexels no exige crédito)",
+      "url_fuente": "https://www.pexels.com/photo/37919823/",
+      "requiere_credito": false,
+      "credito": null,
+      "lugar_real": true,
+      "fuentes": [
+        "pexels-37919823"
+      ],
+      "texto": null,
+      "estado": "revision",
+      "creado": "2026-12-04",
+      "receta": {
+        "fuente": "pexels-37919823",
+        "placement": "16x9",
+        "estetica": "nocturno-corrientes",
+        "texto": null,
+        "posicion": "arriba",
+        "firma": false,
+        "foco": null
+      },
+      "origen": "foto-libre"
+    },
+    {
+      "id": "img-noche-corrientes-1x1",
+      "tipo": "imagen",
+      "ruta": "banco-visual-ba/1x1/img-noche-corrientes-1x1.jpg",
+      "placement": "1x1",
+      "resolucion": "1080x1080",
+      "redes": "Feed de Facebook e Instagram (cuadrado)",
+      "barrio": "San Nicolás",
+      "tema": "Avenida Corrientes de noche",
+      "estetica": "nocturno-corrientes",
+      "paleta": {
+        "marca": [
+          "#121212",
+          "#ffc21a",
+          "#ff4a1c"
+        ],
+        "dominantes": [
+          "#492c35",
+          "#807881",
+          "#111216",
+          "#0f1012",
+          "#1b141a"
+        ]
+      },
+      "licencia": "Pexels (uso comercial, sin atribución obligatoria)",
+      "autor": "Fotógrafo de Pexels (figura en la página; Pexels no exige crédito)",
+      "url_fuente": "https://www.pexels.com/photo/37919823/",
+      "requiere_credito": false,
+      "credito": null,
+      "lugar_real": true,
+      "fuentes": [
+        "pexels-37919823"
+      ],
+      "texto": null,
+      "estado": "revision",
+      "creado": "2026-12-04",
+      "receta": {
+        "fuente": "pexels-37919823",
+        "placement": "1x1",
+        "estetica": "nocturno-corrientes",
+        "texto": null,
+        "posicion": "arriba",
+        "firma": false,
+        "foco": null
+      },
+      "origen": "foto-libre"
+    },
+    {
+      "id": "img-noche-obelisco-4x5",
+      "tipo": "imagen",
+      "ruta": "banco-visual-ba/4x5/img-noche-obelisco-4x5.jpg",
+      "placement": "4x5",
+      "resolucion": "1080x1350",
+      "redes": "Feed y carruseles de Instagram y Facebook",
+      "barrio": "San Nicolás",
+      "tema": "Obelisco de noche",
+      "estetica": "nocturno-corrientes",
+      "paleta": {
+        "marca": [
+          "#121212",
+          "#ffc21a",
+          "#ff4a1c"
+        ],
+        "dominantes": [
+          "#3f2d30",
+          "#181f30",
+          "#757fb3",
+          "#495a7e",
+          "#cca864"
+        ]
+      },
+      "licencia": "Pexels (uso comercial, sin atribución obligatoria)",
+      "autor": "Fotógrafo de Pexels (figura en la página; Pexels no exige crédito)",
+      "url_fuente": "https://www.pexels.com/photo/33476541/",
+      "requiere_credito": false,
+      "credito": null,
+      "lugar_real": true,
+      "fuentes": [
+        "pexels-33476541"
+      ],
+      "texto": [
+        "Salimos",
+        "al centro"
+      ],
+      "estado": "revision",
+      "creado": "2026-12-04",
+      "receta": {
+        "fuente": "pexels-33476541",
+        "placement": "4x5",
+        "estetica": "nocturno-corrientes",
+        "texto": "Salimos|al centro",
+        "posicion": "arriba",
+        "firma": false,
+        "foco": null
+      },
+      "origen": "foto-libre"
+    },
+    {
+      "id": "img-noche-obelisco-9x16",
+      "tipo": "imagen",
+      "ruta": "banco-visual-ba/9x16/img-noche-obelisco-9x16.jpg",
+      "placement": "9x16",
+      "resolucion": "1080x1920",
+      "redes": "TikTok, Instagram Reels, YouTube Shorts, Facebook Reels, Historias",
+      "barrio": "San Nicolás",
+      "tema": "Obelisco de noche con colectivos",
+      "estetica": "nocturno-corrientes",
+      "paleta": {
+        "marca": [
+          "#121212",
+          "#ffc21a",
+          "#ff4a1c"
+        ],
+        "dominantes": [
+          "#141215",
+          "#0f1012",
+          "#1d181a",
+          "#4f3931",
+          "#b89c50"
+        ]
+      },
+      "licencia": "Pexels (uso comercial, sin atribución obligatoria)",
+      "autor": "Fotógrafo de Pexels (figura en la página; Pexels no exige crédito)",
+      "url_fuente": "https://www.pexels.com/photo/33112815/",
+      "requiere_credito": false,
+      "credito": null,
+      "lugar_real": true,
+      "fuentes": [
+        "pexels-33112815"
+      ],
+      "texto": [
+        "Corrientes",
+        "no duerme"
+      ],
+      "estado": "revision",
+      "creado": "2026-12-04",
+      "receta": {
+        "fuente": "pexels-33112815",
+        "placement": "9x16",
+        "estetica": "nocturno-corrientes",
+        "texto": "Corrientes|no duerme",
+        "posicion": "arriba",
+        "firma": false,
+        "foco": null
+      },
+      "origen": "foto-libre"
+    },
+    {
+      "id": "img-recoleta-ateneo-4x5",
+      "tipo": "imagen",
+      "ruta": "banco-visual-ba/4x5/img-recoleta-ateneo-4x5.jpg",
+      "placement": "4x5",
+      "resolucion": "1080x1350",
+      "redes": "Feed y carruseles de Instagram y Facebook",
+      "barrio": "Recoleta",
+      "tema": "El Ateneo Grand Splendid: librería y café en el escenario de un teatro de 1919",
+      "estetica": "golden-recoleta",
+      "paleta": {
+        "marca": [
+          "#ff4a1c",
+          "#ffc21a",
+          "#fff7f2"
+        ],
+        "dominantes": [
+          "#493d35",
+          "#292b2b",
+          "#8c5338",
+          "#9b734e",
+          "#d2af8c"
+        ]
+      },
+      "licencia": "Pexels (uso comercial, sin atribución obligatoria)",
+      "autor": "Fotógrafo de Pexels (figura en la página; Pexels no exige crédito)",
+      "url_fuente": "https://www.pexels.com/photo/16131861/",
+      "requiere_credito": false,
+      "credito": null,
+      "lugar_real": true,
+      "fuentes": [
+        "pexels-16131861"
+      ],
+      "texto": [
+        "Libros y café",
+        "en un teatro"
+      ],
+      "estado": "revision",
+      "creado": "2026-12-04",
+      "receta": {
+        "fuente": "pexels-16131861",
+        "placement": "4x5",
+        "estetica": "golden-recoleta",
+        "texto": "Libros y café|en un teatro",
+        "posicion": "arriba",
+        "firma": false,
+        "foco": null
+      },
+      "origen": "foto-libre"
+    },
+    {
+      "id": "img-recoleta-ateneo-9x16",
+      "tipo": "imagen",
+      "ruta": "banco-visual-ba/9x16/img-recoleta-ateneo-9x16.jpg",
+      "placement": "9x16",
+      "resolucion": "1080x1920",
+      "redes": "TikTok, Instagram Reels, YouTube Shorts, Facebook Reels, Historias",
+      "barrio": "Recoleta",
+      "tema": "El Ateneo Grand Splendid: librería y café en el escenario de un teatro de 1919",
+      "estetica": "golden-recoleta",
+      "paleta": {
+        "marca": [
+          "#ff4a1c",
+          "#ffc21a",
+          "#fff7f2"
+        ],
+        "dominantes": [
+          "#443c34",
+          "#292b2b",
+          "#926b47",
+          "#824f37",
+          "#caa67f"
+        ]
+      },
+      "licencia": "Pexels (uso comercial, sin atribución obligatoria)",
+      "autor": "Fotógrafo de Pexels (figura en la página; Pexels no exige crédito)",
+      "url_fuente": "https://www.pexels.com/photo/16131861/",
+      "requiere_credito": false,
+      "credito": null,
+      "lugar_real": true,
+      "fuentes": [
+        "pexels-16131861"
+      ],
+      "texto": [
+        "Libros y café",
+        "en un teatro"
+      ],
+      "estado": "revision",
+      "creado": "2026-12-04",
+      "receta": {
+        "fuente": "pexels-16131861",
+        "placement": "9x16",
+        "estetica": "golden-recoleta",
+        "texto": "Libros y café|en un teatro",
+        "posicion": "arriba",
+        "firma": false,
+        "foco": null
+      },
+      "origen": "foto-libre"
+    },
+    {
+      "id": "img-recoleta-pilar-16x9",
+      "tipo": "imagen",
+      "ruta": "banco-visual-ba/16x9/img-recoleta-pilar-16x9.jpg",
+      "placement": "16x9",
+      "resolucion": "1920x1080",
+      "redes": "YouTube (video y miniatura), video de Facebook",
+      "barrio": "Recoleta",
+      "tema": "Basílica del Pilar",
+      "estetica": "golden-recoleta",
+      "paleta": {
+        "marca": [
+          "#ff4a1c",
+          "#ffc21a",
+          "#fff7f2"
+        ],
+        "dominantes": [
+          "#6c4e22",
+          "#9dadb9",
+          "#899292",
+          "#aec0cb",
+          "#d1d3cc"
+        ]
+      },
+      "licencia": "CC BY-SA 3.0",
+      "autor": "Butterfly austral",
+      "url_fuente": "https://commons.wikimedia.org/wiki/File:Bas%C3%ADlica_Nuestra_Se%C3%B1ora_del_Pilar_(Buenos_Aires).jpg",
+      "requiere_credito": true,
+      "credito": "Foto: Butterfly austral / Wikimedia Commons, CC BY-SA 3.0",
+      "lugar_real": true,
+      "fuentes": [
+        "commons-pilar"
+      ],
+      "texto": [
+        "Recoleta",
+        "de paseo"
+      ],
+      "estado": "revision",
+      "creado": "2026-12-04",
+      "receta": {
+        "fuente": "commons-pilar",
+        "placement": "16x9",
+        "estetica": "golden-recoleta",
+        "texto": "Recoleta|de paseo",
+        "posicion": "abajo",
+        "firma": false,
+        "foco": null
+      },
+      "origen": "foto-libre"
+    },
+    {
+      "id": "vid-noche-obelisco-corrientes-16x9",
+      "tipo": "video",
+      "origen": "foto-libre",
+      "ruta": "banco-visual-ba/16x9/vid-noche-obelisco-corrientes-16x9.mp4",
+      "placement": "16x9",
+      "resolucion": "1920x1080",
+      "redes": "YouTube (video y miniatura), video de Facebook",
+      "barrio": "San Nicolás",
+      "tema": "Noche en Corrientes y el Obelisco",
+      "estetica": "nocturno-corrientes",
+      "paleta": {
+        "marca": [
+          "#121212",
+          "#ffc21a",
+          "#ff4a1c"
+        ],
+        "dominantes": [
+          "#121316",
+          "#1c171b",
+          "#65524d",
+          "#171417",
+          "#121315"
+        ]
+      },
+      "licencia": "Pexels (uso comercial, sin atribución obligatoria)",
+      "autor": "Fotógrafo de Pexels (figura en la página; Pexels no exige crédito)",
+      "url_fuente": "https://www.pexels.com/photo/33112815/ · https://www.pexels.com/photo/37919823/",
+      "requiere_credito": false,
+      "credito": null,
+      "lugar_real": true,
+      "fuentes": [
+        "pexels-33112815",
+        "pexels-37919823"
+      ],
+      "video": {
+        "codec": "h264",
+        "resolucion": "1920x1080",
+        "fps": 30.0,
+        "cuadros": 180,
+        "pix_fmt": "yuv420p",
+        "duracion_s": 6.0,
+        "peso_bytes": 5432535,
+        "movimientos": [
+          "acercar",
+          "izq"
+        ],
+        "transicion": "fundido"
+      },
+      "estado": "revision",
+      "creado": "2026-12-04",
+      "receta": {
+        "id": "vid-noche-obelisco-corrientes",
+        "tomas": [
+          "pexels-33112815:acercar",
+          "pexels-37919823:izq"
+        ],
+        "placement": "16x9",
+        "estetica": "nocturno-corrientes",
+        "duracion": 6.0,
+        "fps": 30,
+        "transicion": "fundido",
+        "fundido": 8
+      }
+    },
+    {
+      "id": "vid-noche-obelisco-corrientes-4x5",
+      "tipo": "video",
+      "origen": "foto-libre",
+      "ruta": "banco-visual-ba/4x5/vid-noche-obelisco-corrientes-4x5.mp4",
+      "placement": "4x5",
+      "resolucion": "1080x1350",
+      "redes": "Feed y carruseles de Instagram y Facebook",
+      "barrio": "San Nicolás",
+      "tema": "Noche en Corrientes y el Obelisco",
+      "estetica": "nocturno-corrientes",
+      "paleta": {
+        "marca": [
+          "#121212",
+          "#ffc21a",
+          "#ff4a1c"
+        ],
+        "dominantes": [
+          "#121316",
+          "#1c171b",
+          "#66534e",
+          "#171417",
+          "#121315"
+        ]
+      },
+      "licencia": "Pexels (uso comercial, sin atribución obligatoria)",
+      "autor": "Fotógrafo de Pexels (figura en la página; Pexels no exige crédito)",
+      "url_fuente": "https://www.pexels.com/photo/33112815/ · https://www.pexels.com/photo/37919823/",
+      "requiere_credito": false,
+      "credito": null,
+      "lugar_real": true,
+      "fuentes": [
+        "pexels-33112815",
+        "pexels-37919823"
+      ],
+      "video": {
+        "codec": "h264",
+        "resolucion": "1080x1350",
+        "fps": 30.0,
+        "cuadros": 180,
+        "pix_fmt": "yuv420p",
+        "duracion_s": 6.0,
+        "peso_bytes": 4158203,
+        "movimientos": [
+          "acercar",
+          "izq"
+        ],
+        "transicion": "fundido"
+      },
+      "estado": "revision",
+      "creado": "2026-12-04",
+      "receta": {
+        "id": "vid-noche-obelisco-corrientes",
+        "tomas": [
+          "pexels-33112815:acercar",
+          "pexels-37919823:izq"
+        ],
+        "placement": "4x5",
+        "estetica": "nocturno-corrientes",
+        "duracion": 6.0,
+        "fps": 30,
+        "transicion": "fundido",
+        "fundido": 8
+      }
+    },
+    {
+      "id": "vid-noche-obelisco-corrientes-9x16",
+      "tipo": "video",
+      "origen": "foto-libre",
+      "ruta": "banco-visual-ba/9x16/vid-noche-obelisco-corrientes-9x16.mp4",
+      "placement": "9x16",
+      "resolucion": "1080x1920",
+      "redes": "TikTok, Instagram Reels, YouTube Shorts, Facebook Reels, Historias",
+      "barrio": "San Nicolás",
+      "tema": "Noche en Corrientes y el Obelisco",
+      "estetica": "nocturno-corrientes",
+      "paleta": {
+        "marca": [
+          "#121212",
+          "#ffc21a",
+          "#ff4a1c"
+        ],
+        "dominantes": [
+          "#121316",
+          "#1c171b",
+          "#65524e",
+          "#171417",
+          "#121315"
+        ]
+      },
+      "licencia": "Pexels (uso comercial, sin atribución obligatoria)",
+      "autor": "Fotógrafo de Pexels (figura en la página; Pexels no exige crédito)",
+      "url_fuente": "https://www.pexels.com/photo/33112815/ · https://www.pexels.com/photo/37919823/",
+      "requiere_credito": false,
+      "credito": null,
+      "lugar_real": true,
+      "fuentes": [
+        "pexels-33112815",
+        "pexels-37919823"
+      ],
+      "video": {
+        "codec": "h264",
+        "resolucion": "1080x1920",
+        "fps": 30.0,
+        "cuadros": 180,
+        "pix_fmt": "yuv420p",
+        "duracion_s": 6.0,
+        "peso_bytes": 5121585,
+        "movimientos": [
+          "acercar",
+          "izq"
+        ],
+        "transicion": "fundido"
+      },
+      "estado": "revision",
+      "creado": "2026-12-04",
+      "receta": {
+        "id": "vid-noche-obelisco-corrientes",
+        "tomas": [
+          "pexels-33112815:acercar",
+          "pexels-37919823:izq"
+        ],
+        "placement": "9x16",
+        "estetica": "nocturno-corrientes",
+        "duracion": 6.0,
+        "fps": 30,
+        "transicion": "fundido",
+        "fundido": 8
+      }
+    },
+    {
+      "id": "vid-recoleta-ateneo-pilar-16x9",
+      "tipo": "video",
+      "ruta": "banco-visual-ba/16x9/vid-recoleta-ateneo-pilar-16x9.mp4",
+      "placement": "16x9",
+      "resolucion": "1920x1080",
+      "redes": "YouTube (video y miniatura), video de Facebook",
+      "barrio": "Recoleta",
+      "tema": "Arquitectura y café en Recoleta",
+      "estetica": "golden-recoleta",
+      "paleta": {
+        "marca": [
+          "#ff4a1c",
+          "#ffc21a",
+          "#fff7f2"
+        ],
+        "dominantes": [
+          "#423e38",
+          "#292e2d",
+          "#605241",
+          "#8c6b49",
+          "#c4a176"
+        ]
+      },
+      "licencia": "Pexels (uso comercial, sin atribución obligatoria) + CC BY-SA 3.0",
+      "autor": "Fotógrafo de Pexels (figura en la página; Pexels no exige crédito) · Butterfly austral",
+      "url_fuente": "https://www.pexels.com/photo/16131861/ · https://commons.wikimedia.org/wiki/File:Bas%C3%ADlica_Nuestra_Se%C3%B1ora_del_Pilar_(Buenos_Aires).jpg",
+      "requiere_credito": true,
+      "credito": "Foto: Butterfly austral / Wikimedia Commons, CC BY-SA 3.0",
+      "lugar_real": true,
+      "fuentes": [
+        "pexels-16131861",
+        "commons-pilar"
+      ],
+      "video": {
+        "codec": "h264",
+        "resolucion": "1920x1080",
+        "fps": 30.0,
+        "cuadros": 180,
+        "pix_fmt": "yuv420p",
+        "duracion_s": 6.0,
+        "peso_bytes": 4014602,
+        "movimientos": [
+          "acercar",
+          "der"
+        ],
+        "transicion": "fundido"
+      },
+      "estado": "revision",
+      "creado": "2026-12-04",
+      "receta": {
+        "id": "vid-recoleta-ateneo-pilar",
+        "tomas": [
+          "pexels-16131861:acercar",
+          "commons-pilar:der"
+        ],
+        "placement": "16x9",
+        "estetica": "golden-recoleta",
+        "duracion": 6.0,
+        "fps": 30,
+        "transicion": "fundido",
+        "fundido": 8
+      },
+      "origen": "foto-libre"
+    },
+    {
+      "id": "vid-recoleta-ateneo-pilar-4x5",
+      "tipo": "video",
+      "ruta": "banco-visual-ba/4x5/vid-recoleta-ateneo-pilar-4x5.mp4",
+      "placement": "4x5",
+      "resolucion": "1080x1350",
+      "redes": "Feed y carruseles de Instagram y Facebook",
+      "barrio": "Recoleta",
+      "tema": "Arquitectura y café en Recoleta",
+      "estetica": "golden-recoleta",
+      "paleta": {
+        "marca": [
+          "#ff4a1c",
+          "#ffc21a",
+          "#fff7f2"
+        ],
+        "dominantes": [
+          "#423e38",
+          "#292e2d",
+          "#605241",
+          "#8c6b49",
+          "#c4a176"
+        ]
+      },
+      "licencia": "Pexels (uso comercial, sin atribución obligatoria) + CC BY-SA 3.0",
+      "autor": "Fotógrafo de Pexels (figura en la página; Pexels no exige crédito) · Butterfly austral",
+      "url_fuente": "https://www.pexels.com/photo/16131861/ · https://commons.wikimedia.org/wiki/File:Bas%C3%ADlica_Nuestra_Se%C3%B1ora_del_Pilar_(Buenos_Aires).jpg",
+      "requiere_credito": true,
+      "credito": "Foto: Butterfly austral / Wikimedia Commons, CC BY-SA 3.0",
+      "lugar_real": true,
+      "fuentes": [
+        "pexels-16131861",
+        "commons-pilar"
+      ],
+      "video": {
+        "codec": "h264",
+        "resolucion": "1080x1350",
+        "fps": 30.0,
+        "cuadros": 180,
+        "pix_fmt": "yuv420p",
+        "duracion_s": 6.0,
+        "peso_bytes": 3033828,
+        "movimientos": [
+          "acercar",
+          "der"
+        ],
+        "transicion": "fundido"
+      },
+      "estado": "revision",
+      "creado": "2026-12-04",
+      "receta": {
+        "id": "vid-recoleta-ateneo-pilar",
+        "tomas": [
+          "pexels-16131861:acercar",
+          "commons-pilar:der"
+        ],
+        "placement": "4x5",
+        "estetica": "golden-recoleta",
+        "duracion": 6.0,
+        "fps": 30,
+        "transicion": "fundido",
+        "fundido": 8
+      },
+      "origen": "foto-libre"
+    },
+    {
+      "id": "vid-recoleta-ateneo-pilar-9x16",
+      "tipo": "video",
+      "ruta": "banco-visual-ba/9x16/vid-recoleta-ateneo-pilar-9x16.mp4",
+      "placement": "9x16",
+      "resolucion": "1080x1920",
+      "redes": "TikTok, Instagram Reels, YouTube Shorts, Facebook Reels, Historias",
+      "barrio": "Recoleta",
+      "tema": "Arquitectura y café en Recoleta",
+      "estetica": "golden-recoleta",
+      "paleta": {
+        "marca": [
+          "#ff4a1c",
+          "#ffc21a",
+          "#fff7f2"
+        ],
+        "dominantes": [
+          "#423e38",
+          "#292d2d",
+          "#605241",
+          "#8c6b49",
+          "#c4a176"
+        ]
+      },
+      "licencia": "Pexels (uso comercial, sin atribución obligatoria) + CC BY-SA 3.0",
+      "autor": "Fotógrafo de Pexels (figura en la página; Pexels no exige crédito) · Butterfly austral",
+      "url_fuente": "https://www.pexels.com/photo/16131861/ · https://commons.wikimedia.org/wiki/File:Bas%C3%ADlica_Nuestra_Se%C3%B1ora_del_Pilar_(Buenos_Aires).jpg",
+      "requiere_credito": true,
+      "credito": "Foto: Butterfly austral / Wikimedia Commons, CC BY-SA 3.0",
+      "lugar_real": true,
+      "fuentes": [
+        "pexels-16131861",
+        "commons-pilar"
+      ],
+      "video": {
+        "codec": "h264",
+        "resolucion": "1080x1920",
+        "fps": 30.0,
+        "cuadros": 180,
+        "pix_fmt": "yuv420p",
+        "duracion_s": 6.0,
+        "peso_bytes": 3455690,
+        "movimientos": [
+          "acercar",
+          "der"
+        ],
+        "transicion": "fundido"
+      },
+      "estado": "revision",
+      "creado": "2026-12-04",
+      "receta": {
+        "id": "vid-recoleta-ateneo-pilar",
+        "tomas": [
+          "pexels-16131861:acercar",
+          "commons-pilar:der"
+        ],
+        "placement": "9x16",
+        "estetica": "golden-recoleta",
+        "duracion": 6.0,
+        "fps": 30,
+        "transicion": "fundido",
+        "fundido": 8
+      },
+      "origen": "foto-libre"
+    }
+  ]
+}

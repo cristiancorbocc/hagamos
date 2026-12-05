@@ -33,3 +33,10 @@ tmp-remotion.mp4
 
 # Banco musical propio: los .wav se regeneran con el comando del catálogo (scripts/compose_track.py); van al repo solo los .mp3
 banco-musical/**/*.wav
+# Banco visual: en git va solo el catálogo; fotos y videos se rehacen con --reconstruir (ver banco-visual-ba/README.md)
+banco-visual-ba/**/*.jpg
+banco-visual-ba/**/*.png
+banco-visual-ba/**/*.webp
+banco-visual-ba/**/*.mp4
+banco-visual-ba/_revision/
+scripts/visual/__pycache__/
