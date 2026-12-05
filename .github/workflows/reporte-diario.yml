@@ -1,0 +1,47 @@
+# Reporte diario para el dueño (pedido del 05/12/2026): todos los días a las 8 de Buenos Aires (11:00 UTC; GitHub puede
+# demorarlo un rato) arma el reporte de ayer y de los últimos 7 días (sesiones, guardar, compartir por WhatsApp, pantalla
+# de inicio, SEO y GEO) y lo publica como aviso (issue) en el repositorio. El aviso menciona al dueño, así GitHub le
+# manda un mail. Cierra el reporte del día anterior para que no se acumulen.
+# Secretos: GA_PROPERTY_ID y GA_SA_KEY (los mismos de "Analytics diario"). Sin secretos no hace nada.
+# Para apagarlo: GitHub → Actions → "Reporte diario" → "Disable workflow".
+name: Reporte diario
+
+on:
+  schedule:
+    - cron: '0 11 * * *'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  issues: write
+
+concurrency:
+  group: reporte-diario
+  cancel-in-progress: false
+
+jobs:
+  reporte:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-node@v5
+        with:
+          node-version-file: .nvmrc
+      - name: Armar el reporte
+        env:
+          GA_PROPERTY_ID: ${{ secrets.GA_PROPERTY_ID }}
+          GA_SA_KEY: ${{ secrets.GA_SA_KEY }}
+        run: node scripts/reporte-diario.mjs reporte.md
+      - name: Publicarlo como aviso para el dueño
+        if: hashFiles('reporte.md') != ''
+        env:
+          GH_TOKEN: ${{ github.token }}
+          DUENO: ${{ github.repository_owner }}
+        run: |
+          gh label create reporte --color 1D76DB --description "Reporte diario de visitas, SEO y GEO" --force
+          for n in $(gh issue list --label reporte --state open --json number --jq '.[].number'); do
+            gh issue close "$n" --reason completed
+          done
+          printf '\n\n@%s' "$DUENO" >> reporte.md
+          gh issue create --title "$(cat reporte.md.titulo)" --label reporte --body-file reporte.md

@@ -1,0 +1,37 @@
+import { describe, expect, it } from 'vitest';
+// @ts-expect-error módulo de scripts en JavaScript
+import { armarReporte, variacion } from '../../scripts/lib/reporte-formato.mjs';
+
+const cero = { sesiones: 0, comprometidas: 0, usuarios: 0 };
+const base = {
+  fecha: '2026-12-04',
+  dia: { actual: { sesiones: 56, comprometidas: 51, usuarios: 47 }, previo: { sesiones: 31, comprometidas: 27, usuarios: 23 } },
+  semana: { actual: { sesiones: 126, comprometidas: 112, usuarios: 100 }, previo: cero },
+  eventos: { dia: { guardar: { actual: 1, previo: 0 } }, semana: {} },
+  canales: [{ canal: 'Redes sociales', actual: 42, previo: 0 }],
+  seo: {
+    organicas: { dia: { actual: 9, previo: 1 }, semana: { actual: 10, previo: 0 } },
+    gsc: { rango: '2026-11-27 a 2026-12-03', actual: { clics: 2, impresiones: 232, posicion: 25.8 }, previo: { clics: 0, impresiones: 0, posicion: 0 }, consultas: [{ query: 'rosedal', impresiones: 1, posicion: 7, clics: 1 }] },
+  },
+  geo: { ia: { actual: 0, previo: 0, fuentes: [] }, bing: { actual: 0, previo: 0 } },
+  meta: { mes: 126, objetivo: 100000, diasRestantes: 27 },
+};
+
+describe('reporte diario', () => {
+  it('compara contra el período anterior', () => {
+    expect(variacion(56, 31)).toBe('▲ +81 % (56 vs 31)');
+    expect(variacion(20, 40)).toBe('▼ -50 % (20 vs 40)');
+    expect(variacion(3, 0)).toBe('nuevo (3 vs 0)');
+    expect(variacion(0, 0)).toBe('sin cambios (0 vs 0)');
+  });
+
+  it('tiene sesiones, acciones clave, SEO y GEO, en castellano', () => {
+    const md = armarReporte(base);
+    for (const t of ['## Sesiones', '## Acciones clave', 'Guardar un plan', 'Compartir por WhatsApp', 'Agregar a la pantalla de inicio', '## SEO (Google)', '## GEO (inteligencias artificiales)'])
+      expect(md).toContain(t);
+    expect(md).toContain('viernes, 4 de diciembre');
+    expect(md).toContain('(0,1 %)');
+    expect(md).toContain('"rosedal": 1 aparición, posición 7,0, 1 clic');
+    expect(md).not.toMatch(/\bapp\b/i);
+  });
+});

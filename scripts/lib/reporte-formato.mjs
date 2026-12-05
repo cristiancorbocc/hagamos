@@ -1,0 +1,90 @@
+// Arma el texto del reporte diario (Markdown para un aviso de GitHub). Función pura: los números llegan armados desde
+// scripts/reporte-diario.mjs, así se puede probar sin conectarse a Google.
+
+const num = (n) => Math.round(n).toLocaleString('es-AR');
+const plural = (n, uno, varios) => `${num(n)} ${Math.round(n) === 1 ? uno : varios}`;
+const pct1 = (n) => n.toLocaleString('es-AR', { minimumFractionDigits: 1, maximumFractionDigits: 1 });
+
+/** "+25 % (40 vs 32)"; si antes era 0, "nuevo". */
+export function variacion(actual, previo) {
+  if (!previo) return actual ? `nuevo (${num(actual)} vs 0)` : 'sin cambios (0 vs 0)';
+  const pct = Math.round(((actual - previo) / previo) * 100);
+  const flecha = pct > 0 ? '▲' : pct < 0 ? '▼' : '=';
+  return `${flecha} ${pct > 0 ? '+' : ''}${pct} % (${num(actual)} vs ${num(previo)})`;
+}
+
+const fechaLarga = (iso) =>
+  new Date(`${iso}T12:00:00-03:00`).toLocaleDateString('es-AR', { weekday: 'long', day: 'numeric', month: 'long', timeZone: 'America/Argentina/Buenos_Aires' });
+
+export const EVENTOS = [
+  ['guardar', 'Guardar un plan'],
+  ['compartir_whatsapp', 'Compartir por WhatsApp'],
+  ['agregar_pantalla_inicio', 'Agregar a la pantalla de inicio'],
+];
+
+/**
+ * @param {object} d
+ * @param {string} d.fecha  día reportado (ayer), AAAA-MM-DD
+ * @param {{actual: object, previo: object}} d.dia     { sesiones, comprometidas, usuarios }
+ * @param {{actual: object, previo: object}} d.semana
+ * @param {{dia: object, semana: object}} d.eventos      { guardar: {actual, previo}, ... }
+ * @param {{canal: string, actual: number, previo: number}[]} d.canales  últimos 7 días
+ * @param {object} d.seo   { organicas: {dia, semana}, gsc: null | {rango, actual, previo, consultas} }
+ * @param {object} d.geo   { ia: {actual, previo, fuentes}, bing: {actual, previo} }
+ * @param {{mes: number, objetivo: number, diasRestantes: number} | null} d.meta
+ */
+export function armarReporte(d) {
+  const l = [];
+  l.push(`Reporte del **${fechaLarga(d.fecha)}** (${d.fecha}). Solo visitas reales de www.chehagamos.com: sin las pruebas automáticas.`);
+  l.push('');
+  l.push('## Sesiones');
+  l.push('| | Ayer vs anteayer | Últimos 7 días vs 7 anteriores |');
+  l.push('|---|---|---|');
+  l.push(`| Sesiones | ${variacion(d.dia.actual.sesiones, d.dia.previo.sesiones)} | ${variacion(d.semana.actual.sesiones, d.semana.previo.sesiones)} |`);
+  l.push(`| Sesiones con interacción | ${variacion(d.dia.actual.comprometidas, d.dia.previo.comprometidas)} | ${variacion(d.semana.actual.comprometidas, d.semana.previo.comprometidas)} |`);
+  l.push(`| Personas | ${variacion(d.dia.actual.usuarios, d.dia.previo.usuarios)} | ${variacion(d.semana.actual.usuarios, d.semana.previo.usuarios)} |`);
+  if (d.meta) {
+    const falta = Math.max(0, d.meta.objetivo - d.meta.mes);
+    const porDia = d.meta.diasRestantes > 0 ? Math.ceil(falta / d.meta.diasRestantes) : falta;
+    l.push('');
+    l.push(`**Meta del mes:** ${num(d.meta.mes)} de ${num(d.meta.objetivo)} sesiones (${pct1((d.meta.mes / d.meta.objetivo) * 100)} %). Para llegar hacen falta ${num(porDia)} por día.`);
+  }
+  l.push('');
+  l.push('## Acciones clave');
+  l.push('| Evento | Ayer vs anteayer | Últimos 7 días vs 7 anteriores |');
+  l.push('|---|---|---|');
+  for (const [id, nombre] of EVENTOS) {
+    const dia = d.eventos.dia[id] ?? { actual: 0, previo: 0 };
+    const sem = d.eventos.semana[id] ?? { actual: 0, previo: 0 };
+    l.push(`| ${nombre} | ${variacion(dia.actual, dia.previo)} | ${variacion(sem.actual, sem.previo)} |`);
+  }
+  if (d.canales.length) {
+    l.push('');
+    l.push('## De dónde vienen (7 días)');
+    l.push('| Canal | Sesiones vs 7 anteriores |');
+    l.push('|---|---|');
+    for (const c of d.canales) l.push(`| ${c.canal} | ${variacion(c.actual, c.previo)} |`);
+  }
+  l.push('');
+  l.push('## SEO (Google)');
+  l.push(`- Visitas desde Google: ayer ${variacion(d.seo.organicas.dia.actual, d.seo.organicas.dia.previo)}; 7 días ${variacion(d.seo.organicas.semana.actual, d.seo.organicas.semana.previo)}.`);
+  if (d.seo.gsc) {
+    const g = d.seo.gsc;
+    l.push(`- Search Console (${g.rango}, llega con 2 o 3 días de atraso): clics ${variacion(g.actual.clics, g.previo.clics)}; apariciones ${variacion(g.actual.impresiones, g.previo.impresiones)}; posición promedio ${pct1(g.actual.posicion)} (antes ${g.previo.posicion ? pct1(g.previo.posicion) : '—'}; más bajo es mejor).`);
+    if (g.consultas.length) {
+      l.push('- Búsquedas donde más aparecemos:');
+      for (const q of g.consultas) l.push(`  - "${q.query}": ${plural(q.impresiones, 'aparición', 'apariciones')}, posición ${pct1(q.posicion)}, ${plural(q.clics, 'clic', 'clics')}`);
+    }
+  } else {
+    l.push('- Search Console no respondió hoy.');
+  }
+  l.push('');
+  l.push('## GEO (inteligencias artificiales)');
+  l.push(`- Visitas desde ChatGPT, Perplexity, Gemini, Copilot y Claude (7 días): ${variacion(d.geo.ia.actual, d.geo.ia.previo)}.`);
+  if (d.geo.ia.fuentes.length) l.push(`  - ${d.geo.ia.fuentes.map((f) => `${f.fuente}: ${num(f.sesiones)}`).join(' · ')}`);
+  l.push(`- Visitas desde Bing, el buscador que usan ChatGPT y Copilot (7 días): ${variacion(d.geo.bing.actual, d.geo.bing.previo)}.`);
+  l.push('- Las citas en las respuestas de Copilot se ven en Bing Webmaster Tools → AI Performance (no tiene acceso automático).');
+  l.push('');
+  l.push('_Lo arma solo `scripts/reporte-diario.mjs` todos los días a las 8 de Buenos Aires._');
+  return l.join('\n');
+}

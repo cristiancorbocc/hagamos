@@ -1,0 +1,132 @@
+// Reporte diario para el dueño (pedido del 05/12/2026): sesiones de ayer vs anteayer y de los últimos 7 días vs los 7
+// anteriores, las acciones clave (guardar, compartir por WhatsApp, agregar a la pantalla de inicio), SEO y GEO.
+// Solo cuenta visitas a www.chehagamos.com (las pruebas automáticas corren en localhost y quedan afuera).
+// Uso: GA_PROPERTY_ID=… GA_SA_KEY='{…}' node scripts/reporte-diario.mjs [salida.md]
+// Sin secretos no hace nada. La clave nunca se imprime.
+import { writeFileSync } from 'node:fs';
+import { accessToken, gaReport, gscQuery } from './lib/ga.mjs';
+import { GOAL } from './lib/goal.mjs';
+import { armarReporte } from './lib/reporte-formato.mjs';
+
+const PROPERTY = process.env.GA_PROPERTY_ID?.trim();
+const KEY_JSON = process.env.GA_SA_KEY?.trim();
+const OUT = process.argv[2] ?? 'reporte-diario.md';
+if (!PROPERTY || !KEY_JSON) {
+  console.log('::notice::Faltan GA_PROPERTY_ID o GA_SA_KEY: no se armó el reporte.');
+  process.exit(0);
+}
+
+const token = await accessToken(KEY_JSON);
+const RANGOS = [
+  { name: 'ayer', startDate: 'yesterday', endDate: 'yesterday' },
+  { name: 'anteayer', startDate: '2daysAgo', endDate: '2daysAgo' },
+  { name: 'semana', startDate: '7daysAgo', endDate: 'yesterday' },
+  { name: 'semanaPrevia', startDate: '14daysAgo', endDate: '8daysAgo' },
+];
+const SEMANAS = RANGOS.slice(2);
+const HOST = { filter: { fieldName: 'hostName', inListFilter: { values: ['www.chehagamos.com', 'chehagamos.com'] } } };
+const y = (...exprs) => ({ andGroup: { expressions: [HOST, ...exprs] } });
+const ga = (body) => gaReport(token, PROPERTY, body);
+
+const porRango = (rows, metric) => Object.fromEntries(RANGOS.map((r) => [r.name, rows.filter((x) => x.dateRange === r.name).reduce((s, x) => s + x[metric], 0)]));
+const par = (m, a, p) => ({ actual: m[a] ?? 0, previo: m[p] ?? 0 });
+
+// Ayer según Buenos Aires (la propiedad de GA está en esa zona horaria).
+const hoyBA = new Date().toLocaleDateString('en-CA', { timeZone: 'America/Argentina/Buenos_Aires' });
+const ayer = new Date(Date.parse(`${hoyBA}T12:00:00Z`) - 86400000).toISOString().slice(0, 10);
+
+const IA = 'chatgpt|openai|perplexity|gemini|bard|copilot|claude';
+const [totales, eventos, canales, organicas, ia, mes] = await Promise.all([
+  ga({ dateRanges: RANGOS, dimensionFilter: HOST, metrics: [{ name: 'sessions' }, { name: 'engagedSessions' }, { name: 'totalUsers' }] }),
+  ga({
+    dateRanges: RANGOS,
+    dimensions: [{ name: 'eventName' }],
+    metrics: [{ name: 'eventCount' }],
+    dimensionFilter: y({ filter: { fieldName: 'eventName', inListFilter: { values: ['guardar', 'save_plan', 'compartir_whatsapp', 'agregar_pantalla_inicio', 'install_app'] } } }),
+  }),
+  ga({ dateRanges: SEMANAS, dimensions: [{ name: 'sessionDefaultChannelGroup' }], metrics: [{ name: 'sessions' }], dimensionFilter: HOST }),
+  ga({
+    dateRanges: RANGOS,
+    dimensions: [{ name: 'sessionSource' }],
+    metrics: [{ name: 'sessions' }],
+    dimensionFilter: y({ filter: { fieldName: 'sessionMedium', stringFilter: { matchType: 'EXACT', value: 'organic' } } }),
+  }),
+  ga({
+    dateRanges: SEMANAS,
+    dimensions: [{ name: 'sessionSource' }],
+    metrics: [{ name: 'sessions' }],
+    dimensionFilter: y({ filter: { fieldName: 'sessionSource', stringFilter: { matchType: 'PARTIAL_REGEXP', value: IA, caseSensitive: false } } }),
+  }),
+  ga({ dateRanges: [{ startDate: `${GOAL.month}-01`, endDate: 'yesterday' }], dimensionFilter: HOST, metrics: [{ name: 'sessions' }] }),
+]);
+
+// Con un solo rango GA no agrega la dimensión dateRange: se completa a mano.
+const tot = (metric) => porRango(totales, metric);
+const ses = tot('sessions');
+const comp = tot('engagedSessions');
+const usu = tot('totalUsers');
+const bloque = (a, p) => ({ actual: { sesiones: ses[a], comprometidas: comp[a], usuarios: usu[a] }, previo: { sesiones: ses[p], comprometidas: comp[p], usuarios: usu[p] } });
+
+// Guardar y pantalla de inicio: el evento base (save_plan, install_app) existe desde antes que su versión "clave";
+// se toma el mayor de los dos para que la comparación con días viejos sea justa.
+const ev = (nombre) => porRango(eventos.filter((e) => e.eventName === nombre), 'eventCount');
+const maxDe = (a, b) => Object.fromEntries(RANGOS.map((r) => [r.name, Math.max(a[r.name], b[r.name])]));
+const conteo = { guardar: maxDe(ev('guardar'), ev('save_plan')), compartir_whatsapp: ev('compartir_whatsapp'), agregar_pantalla_inicio: maxDe(ev('agregar_pantalla_inicio'), ev('install_app')) };
+const eventosPor = (a, p) => Object.fromEntries(Object.entries(conteo).map(([k, m]) => [k, par(m, a, p)]));
+
+const nombresCanal = { Direct: 'Directo', 'Organic Social': 'Redes sociales', 'Organic Search': 'Buscadores', Referral: 'Otros sitios', Unassigned: 'Sin asignar', 'Organic Video': 'Video', Email: 'Email' };
+const listaCanales = [...new Set(canales.map((c) => c.sessionDefaultChannelGroup))]
+  .map((c) => {
+    const m = porRango(canales.filter((x) => x.sessionDefaultChannelGroup === c), 'sessions');
+    return { canal: nombresCanal[c] ?? c, ...par(m, 'semana', 'semanaPrevia') };
+  })
+  .sort((a, b) => b.actual - a.actual);
+
+const google = porRango(organicas.filter((o) => /google/i.test(o.sessionSource)), 'sessions');
+const bing = porRango(organicas.filter((o) => /bing/i.test(o.sessionSource)), 'sessions');
+const iaRango = porRango(ia, 'sessions');
+const iaFuentes = [...new Set(ia.filter((x) => x.dateRange === 'semana').map((x) => x.sessionSource))].map((f) => ({
+  fuente: f,
+  sesiones: ia.filter((x) => x.dateRange === 'semana' && x.sessionSource === f).reduce((s, x) => s + x.sessions, 0),
+}));
+
+// Search Console: dos ventanas de 7 días que terminan hace 2 días (los datos llegan con atraso).
+const dia = (n) => new Date(Date.parse(`${hoyBA}T12:00:00Z`) - n * 86400000).toISOString().slice(0, 10);
+let gsc = null;
+try {
+  const [act, prev, consultas] = await Promise.all([
+    gscQuery(token, { startDate: dia(8), endDate: dia(2) }),
+    gscQuery(token, { startDate: dia(15), endDate: dia(9) }),
+    gscQuery(token, { startDate: dia(8), endDate: dia(2), dimensions: ['query'], rowLimit: 250 }),
+  ]);
+  const resumen = (rows) => ({ clics: rows[0]?.clicks ?? 0, impresiones: rows[0]?.impressions ?? 0, posicion: rows[0]?.position ?? 0 });
+  gsc = {
+    rango: `${dia(8)} a ${dia(2)}`,
+    actual: resumen(act),
+    previo: resumen(prev),
+    consultas: consultas
+      .sort((a, b) => b.impressions - a.impressions || a.position - b.position)
+      .slice(0, 5)
+      .map((r) => ({ query: r.keys[0], impresiones: r.impressions, posicion: r.position, clics: r.clicks })),
+  };
+} catch (e) {
+  console.log(`::warning::Search Console no disponible: ${e.message}`);
+}
+
+const finMes = new Date(Date.UTC(Number(GOAL.month.slice(0, 4)), Number(GOAL.month.slice(5, 7)), 0)).toISOString().slice(0, 10);
+const diasRestantes = Math.max(0, Math.round((Date.parse(finMes) - Date.parse(ayer)) / 86400000));
+const meta = ayer.startsWith(GOAL.month) ? { mes: mes[0]?.sessions ?? 0, objetivo: GOAL.sessions, diasRestantes } : null;
+
+const md = armarReporte({
+  fecha: ayer,
+  dia: bloque('ayer', 'anteayer'),
+  semana: bloque('semana', 'semanaPrevia'),
+  eventos: { dia: eventosPor('ayer', 'anteayer'), semana: eventosPor('semana', 'semanaPrevia') },
+  canales: listaCanales,
+  seo: { organicas: { dia: par(google, 'ayer', 'anteayer'), semana: par(google, 'semana', 'semanaPrevia') }, gsc },
+  geo: { ia: { ...par(iaRango, 'semana', 'semanaPrevia'), fuentes: iaFuentes }, bing: par(bing, 'semana', 'semanaPrevia') },
+  meta,
+});
+writeFileSync(OUT, md);
+writeFileSync(`${OUT}.titulo`, `📊 Reporte diario · ${ayer}`);
+console.log(md);
