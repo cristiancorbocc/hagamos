@@ -1,13 +1,42 @@
 {
-  "fecha": "2026-12-04",
-  "deDia": "2026-12-03",
+  "fecha": "2026-12-05",
+  "deDia": "2026-12-04",
   "elegidas": [
     {
-      "stem": "2026-12-03-6",
-      "interacciones": 3,
-      "vistas": 224,
+      "stem": "2026-12-04-5",
+      "interacciones": 2,
+      "vistas": 110,
       "redes": [
         "instagram",
+        "facebook"
+      ],
+      "subida": "https://www.youtube.com/shorts/U5VzbWq833A"
+    },
+    {
+      "stem": "2026-12-04-9",
+      "interacciones": 1,
+      "vistas": 70,
+      "redes": [
+        "instagram",
+        "facebook"
+      ],
+      "subida": null
+    },
+    {
+      "stem": "2026-12-04-8",
+      "interacciones": 1,
+      "vistas": 65,
+      "redes": [
+        "instagram",
+        "facebook"
+      ],
+      "subida": null
+    },
+    {
+      "stem": "2026-12-04-7",
+      "interacciones": 0,
+      "vistas": 0,
+      "redes": [
         "facebook"
       ],
       "subida": null

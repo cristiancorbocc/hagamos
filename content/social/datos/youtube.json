@@ -1,8 +1,8 @@
 {
-  "fetchedAt": "2026-12-05T02:26:17.427Z",
+  "fetchedAt": "2026-12-05T11:10:02.123Z",
   "warning": "sin comentarios: GET https://www.googleapis.com/youtube/v3/commentThreads?part=snippet,replies&maxResults=50&textFormat=plainText&videoId=aLEh1yHYPA8 → Request had insufficient ",
   "account": {
-    "viewCount": "736",
+    "viewCount": "890",
     "subscriberCount": "3",
     "hiddenSubscriberCount": false,
     "videoCount": "10"
@@ -13,7 +13,7 @@
       "title": "Historia del Teatro Colón: por qué tardó 16 años en abrir #Shorts",
       "publishedAt": "2026-12-04T20:30:46Z",
       "privacy": "public",
-      "viewCount": "6",
+      "viewCount": "9",
       "likeCount": "1",
       "dislikeCount": "0",
       "favoriteCount": "0",
@@ -57,7 +57,7 @@
       "title": "Planes gratis en Buenos Aires este finde: Jardín Botánico o Feria de Plaza Francia #Shorts",
       "publishedAt": "2026-12-04T11:38:51Z",
       "privacy": "public",
-      "viewCount": "131",
+      "viewCount": "136",
       "likeCount": "0",
       "dislikeCount": "0",
       "favoriteCount": "0",
@@ -68,7 +68,7 @@
       "title": "Un domingo en San Telmo: feria, mercado y Parque Lezama #Shorts #Shorts",
       "publishedAt": "2026-12-03T17:25:47Z",
       "privacy": "public",
-      "viewCount": "5",
+      "viewCount": "9",
       "likeCount": "0",
       "dislikeCount": "0",
       "favoriteCount": "0",
