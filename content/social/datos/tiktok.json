@@ -1,41 +1,51 @@
 {
-  "fetchedAt": "2026-12-05T00:15:06.148Z",
+  "fetchedAt": "2026-12-05T01:54:29.837Z",
   "account": {
     "follower_count": 4,
     "following_count": 0,
     "likes_count": 64,
-    "video_count": 11
+    "video_count": 12
   },
   "videos": [
     {
-      "share_url": "https://www.tiktok.com/@chehagamos/video/7715550831310802183?utm_campaign=tt4d_open_api&utm_source=sbawzbu12vucr4utmb",
       "title": "",
-      "view_count": 143,
+      "view_count": 25,
+      "comment_count": 0,
+      "create_time": 1796430396,
+      "id": "7715609727815732532",
+      "like_count": 0,
+      "share_count": 0,
+      "share_url": "https://www.tiktok.com/@chehagamos/video/7715609727815732532?utm_campaign=tt4d_open_api&utm_source=sbawzbu12vucr4utmb"
+    },
+    {
       "comment_count": 0,
       "create_time": 1796416674,
       "id": "7715550831310802183",
       "like_count": 2,
-      "share_count": 0
+      "share_count": 0,
+      "share_url": "https://www.tiktok.com/@chehagamos/video/7715550831310802183?utm_campaign=tt4d_open_api&utm_source=sbawzbu12vucr4utmb",
+      "title": "",
+      "view_count": 143
     },
     {
-      "share_url": "https://www.tiktok.com/@chehagamos/video/7715521491860720903?utm_campaign=tt4d_open_api&utm_source=sbawzbu12vucr4utmb",
-      "title": "Planes gratis para hoy viernes en Buenos Aires: tango en Parque Centenario, Feliz Palermo edición Navidad y danza japonesa en la Usina del Arte. ¿Cuál elegís? Toda la agenda en chehagamos.com #buenosaires #findelargo #planesgratis #quehacerenbuenosaires",
-      "view_count": 164,
-      "comment_count": 0,
       "create_time": 1796409843,
       "id": "7715521491860720903",
       "like_count": 3,
-      "share_count": 0
+      "share_count": 0,
+      "share_url": "https://www.tiktok.com/@chehagamos/video/7715521491860720903?utm_campaign=tt4d_open_api&utm_source=sbawzbu12vucr4utmb",
+      "title": "Planes gratis para hoy viernes en Buenos Aires: tango en Parque Centenario, Feliz Palermo edición Navidad y danza japonesa en la Usina del Arte. ¿Cuál elegís? Toda la agenda en chehagamos.com #buenosaires #findelargo #planesgratis #quehacerenbuenosaires",
+      "view_count": 169,
+      "comment_count": 0
     },
     {
-      "share_count": 0,
-      "share_url": "https://www.tiktok.com/@chehagamos/video/7715476448487689490?utm_campaign=tt4d_open_api&utm_source=sbawzbu12vucr4utmb",
-      "title": "",
-      "view_count": 79,
+      "view_count": 95,
       "comment_count": 0,
       "create_time": 1796399354,
       "id": "7715476448487689490",
-      "like_count": 0
+      "like_count": 0,
+      "share_count": 0,
+      "share_url": "https://www.tiktok.com/@chehagamos/video/7715476448487689490?utm_campaign=tt4d_open_api&utm_source=sbawzbu12vucr4utmb",
+      "title": ""
     },
     {
       "share_count": 0,
@@ -48,44 +58,44 @@
       "like_count": 2
     },
     {
+      "title": "",
+      "view_count": 212,
       "comment_count": 0,
       "create_time": 1796349854,
       "id": "7715263809157369096",
       "like_count": 1,
       "share_count": 0,
-      "share_url": "https://www.tiktok.com/@chehagamos/video/7715263809157369096?utm_campaign=tt4d_open_api&utm_source=sbawzbu12vucr4utmb",
-      "title": "",
-      "view_count": 187
+      "share_url": "https://www.tiktok.com/@chehagamos/video/7715263809157369096?utm_campaign=tt4d_open_api&utm_source=sbawzbu12vucr4utmb"
     },
     {
-      "create_time": 1796338588,
-      "id": "7715215425193233665",
-      "like_count": 12,
       "share_count": 0,
       "share_url": "https://www.tiktok.com/@chehagamos/video/7715215425193233665?utm_campaign=tt4d_open_api&utm_source=sbawzbu12vucr4utmb",
       "title": "",
       "view_count": 534,
-      "comment_count": 0
+      "comment_count": 0,
+      "create_time": 1796338588,
+      "id": "7715215425193233665",
+      "like_count": 12
     },
     {
-      "share_count": 2,
-      "share_url": "https://www.tiktok.com/@chehagamos/video/7715186502103305479?utm_campaign=tt4d_open_api&utm_source=sbawzbu12vucr4utmb",
       "title": "Qué hacer en Buenos Aires según tu gusto: jazz, colores, tranquilidad o competir. ¿Cuál es el tuyo? Contanos y mandáselo a quien siempre dice \"hagamos algo\". Todo en chehagamos.com (link en la bio) #quehacerenbuenosaires #planesbuenosaires #findeenbuenosaires #buenosaires",
       "view_count": 577,
       "comment_count": 0,
       "create_time": 1796331847,
       "id": "7715186502103305479",
-      "like_count": 9
+      "like_count": 9,
+      "share_count": 2,
+      "share_url": "https://www.tiktok.com/@chehagamos/video/7715186502103305479?utm_campaign=tt4d_open_api&utm_source=sbawzbu12vucr4utmb"
     },
     {
+      "view_count": 168,
       "comment_count": 0,
       "create_time": 1796318784,
       "id": "7715130397700443410",
       "like_count": 2,
       "share_count": 0,
       "share_url": "https://www.tiktok.com/@chehagamos/video/7715130397700443410?utm_campaign=tt4d_open_api&utm_source=sbawzbu12vucr4utmb",
-      "title": "",
-      "view_count": 168
+      "title": ""
     },
     {
       "comment_count": 0,
@@ -98,14 +108,14 @@
       "view_count": 368
     },
     {
-      "like_count": 8,
       "share_count": 0,
       "share_url": "https://www.tiktok.com/@chehagamos/video/7714843476675808520?utm_campaign=tt4d_open_api&utm_source=sbawzbu12vucr4utmb",
       "title": "¿En qué nivel estás hoy? 28°, 32°, 35° o 38° 🌡️ Comentá tu número y mandáselo al que dice “no hace tanto calor”. Todas las piletas en chehagamos.com (link en la bio) #calorenbuenosaires #quehacerenbuenosaires #veranoenbuenosaires #buenosaires #parquenorte",
       "view_count": 577,
       "comment_count": 0,
       "create_time": 1796251990,
-      "id": "7714843476675808520"
+      "id": "7714843476675808520",
+      "like_count": 8
     },
     {
       "create_time": 1796236636,
