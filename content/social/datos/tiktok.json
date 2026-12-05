@@ -1,71 +1,71 @@
 {
-  "fetchedAt": "2026-12-05T13:30:10.881Z",
+  "fetchedAt": "2026-12-05T15:30:11.035Z",
   "account": {
-    "video_count": 14,
     "follower_count": 4,
     "following_count": 0,
-    "likes_count": 64
+    "likes_count": 68,
+    "video_count": 14
   },
   "videos": [
     {
-      "title": "Desayuno de sábado en Buenos Aires: Confitería La Ideal, Café Margot, Bar Oviedo y Esquina Homero Manzi. ¿Cuál va primero? Guardalo. Más en chehagamos.com #buenosaires #cafesdebuenosaires #barnotable",
-      "view_count": 19,
-      "comment_count": 0,
-      "create_time": 1796474249,
       "id": "7715798106331286792",
-      "like_count": 0,
+      "like_count": 3,
       "share_count": 0,
-      "share_url": "https://www.tiktok.com/@chehagamos/video/7715798106331286792?utm_campaign=tt4d_open_api&utm_source=sbawzbu12vucr4utmb"
+      "share_url": "https://www.tiktok.com/@chehagamos/video/7715798106331286792?utm_campaign=tt4d_open_api&utm_source=sbawzbu12vucr4utmb",
+      "title": "Desayuno de sábado en Buenos Aires: Confitería La Ideal, Café Margot, Bar Oviedo y Esquina Homero Manzi. ¿Cuál va primero? Guardalo. Más en chehagamos.com #buenosaires #cafesdebuenosaires #barnotable",
+      "view_count": 89,
+      "comment_count": 0,
+      "create_time": 1796474249
     },
     {
-      "id": "7715664329760312584",
-      "like_count": 0,
-      "share_count": 0,
       "share_url": "https://www.tiktok.com/@chehagamos/video/7715664329760312584?utm_campaign=tt4d_open_api&utm_source=sbawzbu12vucr4utmb",
       "title": "",
-      "view_count": 72,
+      "view_count": 76,
       "comment_count": 0,
-      "create_time": 1796443104
+      "create_time": 1796443104,
+      "id": "7715664329760312584",
+      "like_count": 0,
+      "share_count": 0
     },
     {
-      "like_count": 1,
       "share_count": 0,
       "share_url": "https://www.tiktok.com/@chehagamos/video/7715609727815732532?utm_campaign=tt4d_open_api&utm_source=sbawzbu12vucr4utmb",
       "title": "",
-      "view_count": 66,
+      "view_count": 67,
       "comment_count": 0,
       "create_time": 1796430396,
-      "id": "7715609727815732532"
+      "id": "7715609727815732532",
+      "like_count": 1
     },
     {
-      "id": "7715550831310802183",
       "like_count": 2,
       "share_count": 0,
       "share_url": "https://www.tiktok.com/@chehagamos/video/7715550831310802183?utm_campaign=tt4d_open_api&utm_source=sbawzbu12vucr4utmb",
       "title": "",
       "view_count": 144,
       "comment_count": 0,
-      "create_time": 1796416674
+      "create_time": 1796416674,
+      "id": "7715550831310802183"
     },
     {
-      "like_count": 3,
+      "create_time": 1796409843,
+      "id": "7715521491860720903",
+      "like_count": 4,
       "share_count": 0,
       "share_url": "https://www.tiktok.com/@chehagamos/video/7715521491860720903?utm_campaign=tt4d_open_api&utm_source=sbawzbu12vucr4utmb",
       "title": "Planes gratis para hoy viernes en Buenos Aires: tango en Parque Centenario, Feliz Palermo edición Navidad y danza japonesa en la Usina del Arte. ¿Cuál elegís? Toda la agenda en chehagamos.com #buenosaires #findelargo #planesgratis #quehacerenbuenosaires",
-      "view_count": 232,
-      "comment_count": 0,
-      "create_time": 1796409843,
-      "id": "7715521491860720903"
+      "view_count": 277,
+      "comment_count": 0
     },
     {
-      "share_url": "https://www.tiktok.com/@chehagamos/video/7715476448487689490?utm_campaign=tt4d_open_api&utm_source=sbawzbu12vucr4utmb",
-      "title": "",
-      "view_count": 133,
-      "comment_count": 0,
       "create_time": 1796399354,
       "id": "7715476448487689490",
       "like_count": 0,
-      "share_count": 0
+      "share_count": 0,
+      "share_url": "https://www.tiktok.com/@chehagamos/video/7715476448487689490?utm_campaign=tt4d_open_api&utm_source=sbawzbu12vucr4utmb",
+      "title": "",
+      "view_count": 135,
+      "comment_count": 0
     },
     {
       "id": "7715418668036951314",
@@ -88,64 +88,64 @@
       "share_count": 0
     },
     {
-      "share_count": 0,
-      "share_url": "https://www.tiktok.com/@chehagamos/video/7715215425193233665?utm_campaign=tt4d_open_api&utm_source=sbawzbu12vucr4utmb",
-      "title": "",
       "view_count": 536,
       "comment_count": 0,
       "create_time": 1796338588,
       "id": "7715215425193233665",
-      "like_count": 12
+      "like_count": 12,
+      "share_count": 0,
+      "share_url": "https://www.tiktok.com/@chehagamos/video/7715215425193233665?utm_campaign=tt4d_open_api&utm_source=sbawzbu12vucr4utmb",
+      "title": ""
     },
     {
-      "title": "Qué hacer en Buenos Aires según tu gusto: jazz, colores, tranquilidad o competir. ¿Cuál es el tuyo? Contanos y mandáselo a quien siempre dice \"hagamos algo\". Todo en chehagamos.com (link en la bio) #quehacerenbuenosaires #planesbuenosaires #findeenbuenosaires #buenosaires",
-      "view_count": 578,
-      "comment_count": 0,
-      "create_time": 1796331847,
       "id": "7715186502103305479",
       "like_count": 9,
       "share_count": 2,
-      "share_url": "https://www.tiktok.com/@chehagamos/video/7715186502103305479?utm_campaign=tt4d_open_api&utm_source=sbawzbu12vucr4utmb"
+      "share_url": "https://www.tiktok.com/@chehagamos/video/7715186502103305479?utm_campaign=tt4d_open_api&utm_source=sbawzbu12vucr4utmb",
+      "title": "Qué hacer en Buenos Aires según tu gusto: jazz, colores, tranquilidad o competir. ¿Cuál es el tuyo? Contanos y mandáselo a quien siempre dice \"hagamos algo\". Todo en chehagamos.com (link en la bio) #quehacerenbuenosaires #planesbuenosaires #findeenbuenosaires #buenosaires",
+      "view_count": 578,
+      "comment_count": 0,
+      "create_time": 1796331847
     },
     {
+      "title": "",
+      "view_count": 170,
+      "comment_count": 0,
       "create_time": 1796318784,
       "id": "7715130397700443410",
       "like_count": 2,
       "share_count": 0,
-      "share_url": "https://www.tiktok.com/@chehagamos/video/7715130397700443410?utm_campaign=tt4d_open_api&utm_source=sbawzbu12vucr4utmb",
-      "title": "",
-      "view_count": 170,
-      "comment_count": 0
+      "share_url": "https://www.tiktok.com/@chehagamos/video/7715130397700443410?utm_campaign=tt4d_open_api&utm_source=sbawzbu12vucr4utmb"
     },
     {
+      "create_time": 1796260422,
       "id": "7714879690359524615",
       "like_count": 3,
       "share_count": 0,
       "share_url": "https://www.tiktok.com/@chehagamos/video/7714879690359524615?utm_campaign=tt4d_open_api&utm_source=sbawzbu12vucr4utmb",
       "title": "Miércoles, 22 h en Buenos Aires: cenar tarde en un bodegón, aprender tango de una vez, un buen trago sin gritar o quedarse en casa (también vale). ¿Cuál elegís? Más planes de noche en chehagamos.com (link en la bio) #buenosairesdenoche #quehacerenbuenosaires #tangobuenosaires #planesbuenosaires #buenosaires",
       "view_count": 368,
-      "comment_count": 0,
-      "create_time": 1796260422
+      "comment_count": 0
     },
     {
+      "share_url": "https://www.tiktok.com/@chehagamos/video/7714843476675808520?utm_campaign=tt4d_open_api&utm_source=sbawzbu12vucr4utmb",
       "title": "¿En qué nivel estás hoy? 28°, 32°, 35° o 38° 🌡️ Comentá tu número y mandáselo al que dice “no hace tanto calor”. Todas las piletas en chehagamos.com (link en la bio) #calorenbuenosaires #quehacerenbuenosaires #veranoenbuenosaires #buenosaires #parquenorte",
-      "view_count": 582,
+      "view_count": 584,
       "comment_count": 0,
       "create_time": 1796251990,
       "id": "7714843476675808520",
       "like_count": 8,
-      "share_count": 0,
-      "share_url": "https://www.tiktok.com/@chehagamos/video/7714843476675808520?utm_campaign=tt4d_open_api&utm_source=sbawzbu12vucr4utmb"
+      "share_count": 0
     },
     {
-      "comment_count": 0,
-      "create_time": 1796236636,
-      "id": "7714777579130998024",
       "like_count": 23,
       "share_count": 4,
       "share_url": "https://www.tiktok.com/@chehagamos/video/7714777579130998024?utm_campaign=tt4d_open_api&utm_source=sbawzbu12vucr4utmb",
       "title": "5 planes en Buenos Aires que no son un museo: karting, escape room, trampolines, jazz en vivo y kayak en el Delta. Todos en chehagamos.com (link en la bio). #quehacerenbuenosaires #planesbuenosaires #buenosaires #experiencias #findeenbuenosaires",
-      "view_count": 505
+      "view_count": 505,
+      "comment_count": 0,
+      "create_time": 1796236636,
+      "id": "7714777579130998024"
     }
   ]
 }
