@@ -1,12 +1,44 @@
 {
-  "fetchedAt": "2026-12-05T00:11:48.290Z",
+  "fetchedAt": "2026-12-05T00:58:09.291Z",
   "account": {
     "id": "17841440453287173",
     "followers_count": 3,
     "follows_count": 2,
-    "media_count": 12
+    "media_count": 14
   },
   "media": [
+    {
+      "id": "18141839044653261",
+      "caption": "4 planes en Buenos Aires que parecen de viaje y son gratis:\n\n💃 Tango en la calle en Caminito, La Boca\n🧺 La feria de San Telmo, los domingos\n🌸 La Floralis, la",
+      "comments_count": 0,
+      "like_count": 0,
+      "media_type": "VIDEO",
+      "permalink": "https://www.instagram.com/reel/Dgi9276OAfJ/",
+      "timestamp": "2026-12-05T00:14:20+0000",
+      "insights": {
+        "reach": 0,
+        "views": 6,
+        "saved": 0,
+        "shares": 0,
+        "total_interactions": 0
+      }
+    },
+    {
+      "id": "17915750262592146",
+      "caption": "Guardalo para el finde largo: 3 planes gratis para sábado, domingo y lunes en Buenos Aires.\n\n🔭 Observación por telescopio en el Planetario, sábado y domingo a ",
+      "comments_count": 0,
+      "like_count": 0,
+      "media_type": "VIDEO",
+      "permalink": "https://www.instagram.com/reel/Dgi9nWUhDmM/",
+      "timestamp": "2026-12-05T00:12:25+0000",
+      "insights": {
+        "reach": 2,
+        "views": 5,
+        "saved": 0,
+        "shares": 0,
+        "total_interactions": 0
+      }
+    },
     {
       "id": "18609564106065995",
       "caption": "Historia del Teatro Colón: iba a abrir en 1892, para los 400 años de la llegada de Colón a América. Abrió el 25 de mayo de 1908.\n\n🏛️ Antes hubo otro Colón, fre",
@@ -16,8 +48,8 @@
       "permalink": "https://www.instagram.com/reel/DgikFaOhpvC/",
       "timestamp": "2026-12-04T20:29:20+0000",
       "insights": {
-        "reach": 9,
-        "views": 8,
+        "reach": 10,
+        "views": 9,
         "saved": 0,
         "shares": 0,
         "total_interactions": 0
@@ -32,8 +64,8 @@
       "permalink": "https://www.instagram.com/reel/DgiXymcv74I/",
       "timestamp": "2026-12-04T18:41:43+0000",
       "insights": {
-        "reach": 8,
-        "views": 10,
+        "reach": 9,
+        "views": 12,
         "saved": 0,
         "shares": 0,
         "total_interactions": 0
@@ -48,8 +80,8 @@
       "permalink": "https://www.instagram.com/reel/DgiCz_bNXRg/",
       "timestamp": "2026-12-04T15:38:38+0000",
       "insights": {
-        "reach": 17,
-        "views": 23,
+        "reach": 21,
+        "views": 25,
         "saved": 0,
         "shares": 0,
         "total_interactions": 0
@@ -64,8 +96,8 @@
       "permalink": "https://www.instagram.com/reel/DghnNdRhVJm/",
       "timestamp": "2026-12-04T11:37:26+0000",
       "insights": {
-        "reach": 30,
-        "views": 39,
+        "reach": 31,
+        "views": 40,
         "saved": 1,
         "shares": 0,
         "total_interactions": 1
