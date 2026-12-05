@@ -1,0 +1,105 @@
+{
+  "date": "2026-12-05",
+  "publishAt": "12:30",
+  "pillar": "¿Esto o esto?",
+  "estilo": "naranja",
+  "link": "https://www.chehagamos.com/lugares/tipo/bodegones",
+  "sources": [
+    "src/places/places.ts#el-globito",
+    "src/places/places.ts#el-tabano",
+    "src/places/places.ts#la-brigada",
+    "src/places/places.ts#el-ferroviario"
+  ],
+  "experimento": {
+    "hipotesis": "Una pregunta A o B sobre qué comer el sábado al mediodía, con foto de comida, junta más comentarios que una lista.",
+    "cambio": "Versus de categorías (bodegón o parrilla) con pregunta de almuerzo, a las 12:30"
+  },
+  "slides": [
+    {
+      "kind": "cover",
+      "title": "¿Bodegón o parrilla?",
+      "subtitle": "Para el almuerzo de este sábado",
+      "photo": "/fotos/pool/gastronomia-06.webp",
+      "credit": "Foto: Horacio Cambeiro / Wikimedia Commons (CC BY-SA 4.0)"
+    },
+    {
+      "kind": "closing",
+      "title": "Comentá A o B",
+      "subtitle": "Bodegones y parrillas en chehagamos.com"
+    }
+  ],
+  "remotion": {
+    "plantilla": "versus",
+    "look": {
+      "paleta": "sol",
+      "titulo": "sticker",
+      "transicion": "zoom"
+    },
+    "gancho": {
+      "etiqueta": "Almuerzo de sábado",
+      "lineas": [
+        "¿Bodegón",
+        "o parrilla?"
+      ],
+      "remate": []
+    },
+    "paradas": [
+      {
+        "antes": "Milanesas gigantes y mantel a cuadros:",
+        "nombre": "Bodegón",
+        "barrio": "Porciones para compartir",
+        "fotos": [
+          {
+            "id": "pexels-13543306",
+            "foco": "50% 50%"
+          }
+        ]
+      },
+      {
+        "antes": "Carne a las brasas, cortada a cuchara:",
+        "nombre": "Parrilla",
+        "barrio": "Porciones enormes",
+        "fotos": [
+          {
+            "id": "pexels-32875726",
+            "foco": "50% 50%"
+          },
+          {
+            "id": "pexels-18299587",
+            "foco": "50% 50%"
+          }
+        ]
+      }
+    ],
+    "duelo": {
+      "pregunta": "¿A o B?"
+    },
+    "cierre": {
+      "lineas": [
+        "Comentá",
+        "tu elegido"
+      ],
+      "sitio": "chehagamos.com"
+    }
+  },
+  "instagram": {
+    "format": "reel",
+    "caption": "¿Bodegón o parrilla para el almuerzo de este sábado?\n\nA) Bodegón: milanesas gigantes, manteles a cuadros y porciones para compartir (El Globito, El Tábano)\nB) Parrilla: carne a las brasas y porciones enormes (La Brigada, El Ferroviario)\n\nComentá A o B.\n\nTodos los bodegones en chehagamos.com (link en la bio).\n\n#buenosaires #bodegon #parrilla #quehacerenbuenosaires",
+    "alt": [
+      "Chorizos a la parrilla, con el título: ¿Bodegón o parrilla?",
+      "Cierre: comentá A o B. Bodegones y parrillas en chehagamos.com."
+    ]
+  },
+  "tiktok": {
+    "format": "video",
+    "title": "¿Bodegón o parrilla para el sábado?",
+    "caption": "¿A (bodegón) o B (parrilla) para el almuerzo del sábado en Buenos Aires? Comentá una letra. Más en chehagamos.com #buenosaires #bodegon #parrilla"
+  },
+  "youtube": {
+    "title": "¿Bodegón o parrilla? Almuerzo de sábado en Buenos Aires #Shorts",
+    "description": "¿Bodegón o parrilla para el almuerzo del sábado? Bodegón: El Globito (Parque Patricios) y El Tábano (Coghlan), con milanesas gigantes, manteles a cuadros y porciones para compartir. Parrilla: La Brigada (San Telmo) y El Ferroviario (Liniers), con carne a las brasas y porciones enormes. Todos: https://www.chehagamos.com/lugares/tipo/bodegones\n\n#buenosaires #bodegon #parrilla"
+  },
+  "facebook": {
+    "text": "¿Bodegón o parrilla para el almuerzo de este sábado?\n\nA) Bodegón: milanesas gigantes y porciones para compartir (El Globito, El Tábano)\nB) Parrilla: carne a las brasas y porciones enormes (La Brigada, El Ferroviario)\n\nComentá A o B. Todos los bodegones: https://www.chehagamos.com/lugares/tipo/bodegones"
+  }
+}

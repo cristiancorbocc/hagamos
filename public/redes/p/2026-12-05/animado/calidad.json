@@ -1,0 +1,11 @@
+{
+  "fotos": [
+    {
+      "photo": "/fotos/pool/gastronomia-06.webp",
+      "source": "3840×2160",
+      "upscale": 0.89,
+      "mode": "sangre"
+    }
+  ],
+  "maxUpscale": 1.15
+}
