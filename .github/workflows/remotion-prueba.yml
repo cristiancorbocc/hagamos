@@ -1,0 +1,44 @@
+# Prueba de Remotion en Linux (manual): arma un video de ejemplo como lo haría el robot de redes y lo deja como
+# artefacto de la corrida. No publica nada ni toca el repo.
+name: Remotion prueba
+
+on:
+  workflow_dispatch:
+    inputs:
+      guion:
+        description: 'Guion de remotion/guiones/ (sin .json)'
+        default: 'ejemplo-foco'
+
+permissions:
+  contents: read
+
+jobs:
+  prueba:
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version-file: .nvmrc
+          cache: npm
+          cache-dependency-path: |
+            package-lock.json
+            remotion/package-lock.json
+      - name: Instalar
+        run: |
+          sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg > /dev/null
+          npm ci --no-audit --no-fund
+          npm ci --prefix remotion --no-audit --no-fund
+      - name: Armar
+        env:
+          GUION: ${{ inputs.guion }}
+        run: |
+          case "$GUION" in *[!a-z0-9-]*|'') echo "guion inválido"; exit 1;; esac
+          time node remotion/scripts/render.mjs "remotion/guiones/$GUION.json" prueba.mp4
+          ffprobe -v error -show_entries format=duration,size:stream=width,height -of compact prueba.mp4
+      - uses: actions/upload-artifact@v4
+        with:
+          name: remotion-prueba
+          path: prueba.mp4
+          retention-days: 3

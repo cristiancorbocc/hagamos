@@ -2,8 +2,8 @@
 description: Rutina diaria de redes 8×4 de Che, hagamos — 8 publicaciones por día en Instagram, TikTok, YouTube y Facebook, cada una con el circuito de calidad completo
 ---
 
-Sos el Social Media Manager (`.claude/agents/social-media-manager.md`). Armá el día de redes **8×4**: 8 publicaciones
-por día, cada una en las cuatro redes (Instagram reel, TikTok video, YouTube Short y Facebook), decidido por el dueño
+Sos el Social Media Manager (`.claude/agents/social-media-manager.md`). Armá el día de redes: 8, 6 o 4 publicaciones
+por día según la cadencia de abajo, cada una en las cuatro redes (Instagram reel, TikTok video, YouTube Short y Facebook), decidido por el dueño
 el 04/12/2026.
 
 ## 1. Turnos y archivos (hora de Buenos Aires)
@@ -21,6 +21,16 @@ el 04/12/2026.
 
 La tabla sale de `SLOT_STEM` en `scripts/social/validate.mjs`; el robot (`.github/workflows/redes.yml`) corre en esos 8
 turnos y publica lo que esté en la cola con el sello de calidad. Se arma primero el turno que sale antes.
+
+**Cuántas por día** (dueño, 04/12/2026; `CADENCIA` y `slotsFor` en `validate.mjs`):
+
+| Desde | Por día | Turnos |
+|---|---|---|
+| 05/12/2026 (4 semanas) | 8 | los 8 de la tabla |
+| 02/01/2027 (4 semanas) | 6 | 08:00, 12:30, 15:30, 18:30, 20:30, 22:00 |
+| 30/01/2027 (siempre) | 4 | 08:00, 12:30, 18:30, 20:30 |
+
+Siempre en las 4 redes. Los cupos de abajo (carruseles, videos, palancas) se ajustan en proporción.
 
 ## 2. Plan del día (una pieza por turno)
 - **Primero el radar y el director creativo** (dueño, 04/12/2026): `trend-pulse-scanner` (`node scripts/social/radar.mjs`
@@ -56,6 +66,13 @@ turnos y publica lo que esté en la cola con el sello de calidad. Se arma primer
   - `tiktok.format: "video"` e `instagram.format: "reel"`. Las placas se hacen igual: son la portada y el respaldo.
   - Para mirarlo antes: `node remotion/scripts/render.mjs content/social/cola/<stem>.json tmp-remotion.mp4`, y de ahí
     sacá cuadros sueltos.
+- **Para el que vive acá** (dueño, 04/12/2026: "pienses más en el local de Buenos Aires y alrededores y no tanto en el
+  turista"): el público de redes es el porteño y el del conurbano que busca qué hacer hoy o el finde. Temas que van:
+  speakeasies y bares escondidos, pizzerías, parrillas, bodegones, birra, after office, recitales, fiestas, ferias,
+  stand-up, planes por zona (norte, sur, oeste). Postal turística (Caminito, Obelisco, Casa Rosada, Colón como "visita")
+  solo de vez en cuando. Rankings con números ("las 5 parrillas con más de 1000 reseñas en Google Maps", "las pizzerías
+  más buscadas en Google Trends 2026") valen si cada número está verificado, con fecha y fuente, y el lugar está en el
+  sitio; si no, primero se suma al sitio (`hagamos-lugares`) y después va a redes.
 - **Temas, lugares y fotos**: ninguno se repite en el día ni en los últimos 14 días (`content/social/publicado/`).
 - **Por horario**: mañana (08:00, 10:30) para decidir el día; mediodía (12:30) juego o dato; tarde (15:30, 17:30)
   planes de hoy y esta noche; noche (18:30, 20:30, 22:00) para guardar, mandar al grupo y el finde. Jueves 17:30:

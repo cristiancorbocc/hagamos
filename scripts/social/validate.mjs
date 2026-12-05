@@ -14,7 +14,17 @@ const APP = /\bapps?\b/i; // somos un sitio web, nunca “app”
 // Desde el 04/12/2026 (a partir de la corrida de las 12:30), 8 por día × 4 redes (dueño, /social-8x4).
 export const SLOTS = ['08:00', '10:30', '12:30', '15:30', '17:30', '18:30', '20:30', '22:00'];
 export const OLD_SLOTS = ['10:00', '12:30', '19:30', '22:00'];
-export const slotsFor = (date = '') => (date < '2026-12-04' ? OLD_SLOTS : SLOTS);
+/**
+ * Cuántas por día (dueño, 04/12/2026: "8 publicaciones durante las primeras cuatro semanas, 6 las siguientes 4 semanas y
+ * luego always on 4 posteos por día en las 4 redes"). Los turnos que salen son un subconjunto de SLOTS: el robot corre
+ * en los 8 igual y, si no hay pieza, no publica nada.
+ */
+export const CADENCIA = [
+  { desde: '2026-12-04', turnos: SLOTS },
+  { desde: '2027-01-02', turnos: ['08:00', '12:30', '15:30', '18:30', '20:30', '22:00'] },
+  { desde: '2027-01-30', turnos: ['08:00', '12:30', '18:30', '20:30'] },
+];
+export const slotsFor = (date = '') => (date < '2026-12-04' ? OLD_SLOTS : CADENCIA.filter((c) => date >= c.desde).at(-1).turnos);
 /** Archivo de cada turno (se mantienen los nombres que ya existían para no romper la cola): <fecha><sufijo>.json. */
 export const SLOT_STEM = { '08:00': '-3', '10:30': '-5', '12:30': '', '15:30': '-6', '17:30': '-2', '18:30': '-7', '20:30': '-8', '22:00': '-4' };
 /** El turno de un archivo de la cola ('2026-12-04-6' → '15:30'). */

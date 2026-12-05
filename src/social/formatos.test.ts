@@ -3,7 +3,7 @@ import { describe, expect, it } from 'vitest';
 // @ts-expect-error módulo JS de scripts sin tipos
 import { formatoErrors, planSegments } from '../../scripts/social/formatPlan.mjs';
 // @ts-expect-error módulo JS de scripts sin tipos
-import { SLOTS, validatePost } from '../../scripts/social/validate.mjs';
+import { SLOTS, slotsFor, validatePost } from '../../scripts/social/validate.mjs';
 // @ts-expect-error módulo JS de scripts sin tipos
 import { formatArgs, motionFilter } from '../../scripts/social/video.mjs';
 // @ts-expect-error módulo JS de scripts sin tipos
@@ -118,6 +118,16 @@ describe('ocho turnos por día y YouTube Shorts', () => {
       expect([-9, -8, -7, -6, -5, -4, -3, -2, -1].some(at), `${slot}: corrida en los 10 minutos previos`).toBe(true);
       expect(at(0) && at(15), `${slot}: corrida a la hora y 15 minutos después`).toBe(true);
     }
+  });
+
+  it('cadencia del dueño: 8 por día 4 semanas, 6 las 4 siguientes y después 4 por día', () => {
+    expect(slotsFor('2026-12-05')).toHaveLength(8);
+    expect(slotsFor('2027-01-01')).toHaveLength(8);
+    expect(slotsFor('2027-01-02')).toHaveLength(6);
+    expect(slotsFor('2027-01-29')).toHaveLength(6);
+    expect(slotsFor('2027-01-30')).toHaveLength(4);
+    expect(slotsFor('2027-08-15')).toHaveLength(4);
+    for (const d of ['2027-01-10', '2027-03-01']) for (const t of slotsFor(d)) expect(SLOTS).toContain(t);
   });
 
   it('cada video trae título (con #Shorts, hasta 100) y descripción con link medible y crédito de la música', () => {
