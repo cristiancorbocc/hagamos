@@ -1,12 +1,28 @@
 {
-  "fetchedAt": "2026-12-05T11:06:44.888Z",
+  "fetchedAt": "2026-12-05T11:13:41.640Z",
   "account": {
     "id": "17841440453287173",
     "followers_count": 3,
     "follows_count": 2,
-    "media_count": 15
+    "media_count": 16
   },
   "media": [
+    {
+      "id": "18099691649448089",
+      "caption": "4 cafés notables de Buenos Aires para el desayuno de este sábado:\n\n🏛️ Confitería La Ideal, San Nicolás: de 1912, con cúpula de vitrales\n🥪 Café Margot, Boedo: ",
+      "comments_count": 0,
+      "like_count": 0,
+      "media_type": "VIDEO",
+      "permalink": "https://www.instagram.com/reel/DgkIxXdhJhq/",
+      "timestamp": "2026-12-05T11:09:03+0000",
+      "insights": {
+        "reach": 0,
+        "views": 0,
+        "saved": 0,
+        "shares": 0,
+        "total_interactions": 0
+      }
+    },
     {
       "id": "18009221340008136",
       "caption": "5 bares escondidos en Buenos Aires para este viernes:\n\n🚪 Puerta Uno, Belgrano: detrás de una puerta negra, uno de los primeros bares ocultos de la ciudad\n🧊 SE",
@@ -32,7 +48,7 @@
       "permalink": "https://www.instagram.com/reel/Dgi9276OAfJ/",
       "timestamp": "2026-12-05T00:14:20+0000",
       "insights": {
-        "reach": 58,
+        "reach": 59,
         "views": 70,
         "saved": 1,
         "shares": 0,

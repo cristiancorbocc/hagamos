@@ -23,7 +23,11 @@
     "at": "2026-12-05T00:15:13.712Z"
   },
   "youtube": {
-    "queued": true,
-    "at": "2026-12-05T00:15:13.713Z"
+    "id": "L4FM4EhfUfc",
+    "url": "https://www.youtube.com/shorts/L4FM4EhfUfc",
+    "privacy": "public",
+    "requested": "public",
+    "locked": false,
+    "at": "2026-12-05T11:13:43.520Z"
   }
 }
