@@ -8,7 +8,7 @@ import { matchRoute } from '../router';
 // @ts-expect-error módulo JS de scripts sin tipos
 import { queueStems, validatePost, validateReply } from '../../scripts/social/validate.mjs';
 // @ts-expect-error módulo JS de scripts sin tipos
-import { YT_BACKLOG, YT_DAILY, backlogPaths, facebookLink, fbText, goesToFacebook, goesToYoutube, igBase, isDue, metaReason, ytLeft, ytMetadata, ytQuotaDay } from '../../scripts/social/publish.mjs';
+import { YT_DAILY, backlogPaths, rankForYoutube, facebookLink, fbText, goesToFacebook, goesToYoutube, igBase, isDue, metaReason, ytLeft, ytMetadata, ytQuotaDay } from '../../scripts/social/publish.mjs';
 
 const DIR = 'content/social/cola';
 const files = existsSync(DIR) ? readdirSync(DIR).filter((f) => f.endsWith('.json')) : [];
@@ -296,14 +296,30 @@ describe('YouTube Shorts', () => {
 });
 
 describe('Fila de YouTube', () => {
-  it('cada pendiente tiene su publicación con video y el archivo', () => {
-    const fila = JSON.parse(readFileSync(YT_BACKLOG, 'utf8')) as string[];
-    for (const stem of fila) {
-      const { post, video } = backlogPaths(stem);
-      expect(existsSync(post), post).toBe(true);
-      expect(existsSync(video), video).toBe(true);
-      expect(goesToYoutube(JSON.parse(readFileSync(post, 'utf8'))), stem).toBe(true);
-    }
+  it('sube a YouTube las 5 de ayer con más interacción en Instagram, Facebook y TikTok', () => {
+    const versus = JSON.parse(readFileSync('content/social/ejemplos/versus.json', 'utf8'));
+    const caption = 'Siete planes para el finde en Buenos Aires que no te podés perder este sábado';
+    const stems = ['2026-12-04', '2026-12-04-2', '2026-12-04-3', '2026-12-04-4', '2026-12-04-5', '2026-12-04-6', '2026-12-04-7', '2026-12-03', 'ejemplo-versus'];
+    const pubs: Record<string, object> = Object.fromEntries(stems.map((s, i) => [s, { instagram: { id: `ig${i}` }, facebook: { id: `fb${i}` } }]));
+    pubs['2026-12-04-7'] = { ...pubs['2026-12-04-7'], youtube: { id: 'ya' } };
+    const datos = {
+      instagram: { media: stems.map((_, i) => ({ id: `ig${i}`, insights: { total_interactions: i, views: 10 } })) },
+      facebook: { posts: [{ url: 'https://www.facebook.com/reel/fb0', reactions: 50 }] },
+      tiktok: { videos: [{ title: `${caption} #buenosaires`, like_count: 30, view_count: 900 }] },
+    };
+    const top = rankForYoutube('2026-12-04', {
+      stems,
+      readPost: (s: string) => (s === '2026-12-04-2' ? { ...versus, tiktok: { ...versus.tiktok, caption } } : versus),
+      readPub: (s: string) => pubs[s],
+      hasVideo: (s: string) => s !== '2026-12-04-6',
+      datos,
+    });
+    // Solo las de ese día, con video y que no estén ya en YouTube; primero la que más interacción sumó entre redes.
+    expect(top.map((t: { stem: string }) => t.stem)).toEqual(['2026-12-04', '2026-12-04-2', '2026-12-04-5', '2026-12-04-4', '2026-12-04-3']);
+    expect(top).toHaveLength(YT_DAILY);
+    expect(top[0]).toMatchObject({ interacciones: 50, redes: ['instagram', 'facebook'] });
+    expect(top[1]).toMatchObject({ interacciones: 31, vistas: 910, redes: ['instagram', 'tiktok'] });
+    expect(backlogPaths('2026-12-04-2').video).toBe('public/redes/v/2026-12-04-2.mp4');
   });
   it('cuenta la cuota por día y saca "(link en la bio)" de la descripción', () => {
     const state: { ytDay?: { date: string; count: number } } = {};

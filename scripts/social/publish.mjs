@@ -438,13 +438,10 @@ async function ytUpload(post, videoFile, token) {
   return { id: data.id, url: `https://www.youtube.com/shorts/${data.id}`, privacy, requested, locked: privacy !== requested, at: new Date().toISOString() };
 }
 
-/** Subidas por día: la cuota gratis es de 10.000 unidades y cada video cuesta 1.600; 5 deja margen para los datos. */
+/** Subidas por día: la cuota gratis es de 10.000 unidades y cada video cuesta 1.600; 5 deja margen para los datos.
+ * Son las 5 de ayer con más interacción en las otras redes (rankForYoutube). */
 export const YT_DAILY = 5;
-export const YT_BACKLOG = 'content/social/youtube-pendientes.json';
-function addToBacklog(stem) {
-  const list = readJson(YT_BACKLOG, []);
-  if (!list.includes(stem)) writeJson(YT_BACKLOG, [...list, stem]);
-}
+export const YT_PICKS = 'content/social/youtube-elegidas.json';
 /** La cuota de YouTube se renueva a la medianoche del Pacífico (05:00 de Buenos Aires), no a la de Buenos Aires. */
 export const ytQuotaDay = (d = new Date()) => new Intl.DateTimeFormat('en-CA', { timeZone: 'America/Los_Angeles' }).format(d);
 export function ytLeft(state, date) {
@@ -456,6 +453,38 @@ export function ytLeft(state, date) {
 export function backlogPaths(stem) {
   const m = stem.match(/^ejemplo-([a-z]+)$/);
   return { post: m ? `content/social/ejemplos/${m[1]}.json` : `content/social/cola/${stem}.json`, video: `public/redes/v/${stem}.mp4` };
+}
+
+// YouTube con las que más enganchan (dueño, 05/12/2026): no se pide más cuota. Instagram, Facebook y TikTok dicen
+// cuáles fueron las 5 publicaciones con más interacción de ayer, y esas suben a YouTube hoy, una por turno.
+const norm = (s = '') => String(s).toLowerCase().normalize('NFD').replace(/[^a-z0-9]+/g, ' ').trim();
+const sum = (...n) => n.reduce((a, b) => a + (Number(b) || 0), 0);
+
+/** Interacción de una publicación en las otras tres redes (me gusta, comentarios, guardados y compartidos) y vistas. */
+export function engagementOf(post, pub, datos) {
+  const ig = (datos.instagram?.media ?? []).find((m) => pub.instagram?.id && m.id === pub.instagram.id);
+  const fb = (datos.facebook?.posts ?? []).find((x) => pub.facebook?.id && String(x.url ?? x.id).includes(pub.facebook.id));
+  // TikTok queda en la bandeja y lo publica el dueño: se reconoce por el texto.
+  const cap = norm(post.tiktok?.caption ?? post.tiktok?.title ?? '');
+  const tt = cap.length >= 20 ? (datos.tiktok?.videos ?? []).find((v) => {
+    const t = norm(v.title);
+    return t.length >= 20 && (cap.includes(t.slice(0, 40)) || t.includes(cap.slice(0, 40)));
+  }) : undefined;
+  const igI = ig ? (ig.insights?.total_interactions ?? sum(ig.like_count, ig.comments_count, ig.insights?.saved, ig.insights?.shares)) : 0;
+  const interacciones = sum(igI, fb?.reactions, fb?.comments, fb?.shares, tt?.like_count, tt?.comment_count, tt?.share_count);
+  const vistas = sum(ig?.insights?.views, tt?.view_count);
+  return { interacciones, vistas, redes: [ig && 'instagram', fb && 'facebook', tt && 'tiktok'].filter(Boolean) };
+}
+
+/** Las publicaciones con video de un día, ordenadas por interacción (y vistas para desempatar); las primeras YT_DAILY. */
+export function rankForYoutube(date, { stems, readPost, readPub, hasVideo, datos }) {
+  return stems
+    .filter((s) => s === date || new RegExp(`^${date}-[0-9]+$`).test(s))
+    .map((stem) => ({ stem, post: readPost(stem), pub: readPub(stem) }))
+    .filter(({ stem, post, pub }) => post && goesToYoutube(post) && hasVideo(stem) && !pub.youtube?.id && (pub.instagram || pub.facebook || pub.tiktok))
+    .map(({ stem, post, pub }) => ({ stem, ...engagementOf(post, pub, datos) }))
+    .sort((a, b) => b.interacciones - a.interacciones || b.vistas - a.vistas || a.stem.localeCompare(b.stem))
+    .slice(0, YT_DAILY);
 }
 
 /** Datos para el agente: suscriptores, vistas y los últimos 20 Shorts con sus números (sin datos de personas). */
@@ -567,7 +596,7 @@ export async function main() {
       continue;
     }
     // Control de calidad: sin sello (fotos en alta, nada estirado, video medido) no sale a ninguna red.
-    const goes = { instagram: Boolean(queued.instagram), tiktok: Boolean(queued.tiktok), facebook: goesToFacebook(queued), youtube: goesToYoutube(queued) };
+    const goes = { instagram: Boolean(queued.instagram), tiktok: Boolean(queued.tiktok), facebook: goesToFacebook(queued) };
     const due = Object.keys(goes).some((n) => goes[n] && isDue(queued, published[n], now));
     const bad = due ? qualityProblems(stem, queued) : [];
     if (bad.length) {
@@ -644,83 +673,45 @@ export async function main() {
         }
       }
     }
-    // YouTube Shorts: el mismo video, en el mismo turno.
-    if (goesToYoutube(post) && isDue(post, published.youtube, now) && ytReady()) {
-      if (DRY) log(`[prueba] subiría a YouTube el Short "${ytMetadata(post).snippet.title}"`);
-      else {
-        try {
-          if (!existsSync(videoFile)) throw new Error('falta el video del día');
-          if (ytLeft(state, ytQuotaDay()) <= 0) throw new Error('sin cuota de hoy: queda en la fila y sale apenas se renueva (05:00)');
-          published.youtube = await ytUpload(post, videoFile, (ytTok ??= await ytToken()));
-          state.ytDay.count++;
-          state.ytLocked = published.youtube.locked;
-          // Bloqueado (antes de la auditoría): se vuelve a subir solo cuando YouTube libere el proyecto.
-          if (published.youtube.locked) addToBacklog(stem);
-          report.push(`YouTube: ${published.youtube.url} (${published.youtube.locked ? 'privado: falta la auditoría de YouTube, queda en la fila' : published.youtube.privacy})`);
-        } catch (e) {
-          if (/sin cuota/.test(e.message)) {
-            addToBacklog(stem);
-            published.youtube = { queued: true, at: new Date().toISOString() };
-          }
-          failures.push(`YouTube: ${e.message}`);
-        }
-      }
-    }
     if (!DRY && Object.keys(published).length) writeJson(pubPath, published);
   }
-  // Fila de YouTube: videos ya publicados en Instagram o TikTok (y los modelos de formato) que todavía no están en el
-  // canal. Se suben mientras haya cuota y YouTube no esté bloqueando; si el primero sale bloqueado, se frena y espera.
-  // Lo del día tiene prioridad (03/12/2026: la fila gastó la cuota y el post de las 19:30 no llegó al canal): la fila
-  // solo usa lo que sobra después de reservar un lugar por cada publicación de hoy que todavía no subió.
-  const backlog = readJson(YT_BACKLOG, []);
-  const reserved = stems.filter((s) => {
-    const post = JSON.parse(readFileSync(`content/social/cola/${s}.json`, 'utf8'));
-    return goesToYoutube(post) && !readJson(`content/social/publicado/${s}.json`, {}).youtube?.id;
-  }).length;
-  if (backlog.length && ytReady() && !state.ytLocked) {
-    for (const stem of [...backlog]) {
-      if (ytLeft(state, ytQuotaDay()) - reserved <= 0) break;
-      // Los ejemplos de formato son modelos para el equipo, no publicaciones: no van al canal (el 03/12 subieron y
-      // duplicaron la del día y gastaron la cuota de YouTube).
-      if (stem.startsWith('ejemplo-')) {
-        backlog.splice(backlog.indexOf(stem), 1);
-        report.push(`YouTube: ${stem} sale de la fila (los ejemplos no se publican)`);
-        continue;
-      }
-      const { post: postFile, video } = backlogPaths(stem);
-      if (!existsSync(postFile) || !existsSync(video)) {
-        report.push(`YouTube: ${stem} sale de la fila (ya no está el video)`);
-        backlog.splice(backlog.indexOf(stem), 1);
-        continue;
-      }
-      const post = withPlayedMusic(JSON.parse(readFileSync(postFile, 'utf8')), stem);
-      if (!goesToYoutube(post)) {
-        backlog.splice(backlog.indexOf(stem), 1);
-        continue;
-      }
-      if (DRY) {
-        log(`[prueba] subiría de la fila a YouTube "${ytMetadata(post).snippet.title}"`);
-        continue;
-      }
+  // YouTube: las 5 de ayer con más interacción en Instagram, Facebook y TikTok, una por turno. Se eligen en el primer
+  // turno después de las 06:00 (la cuota se renueva a las 05:00) y lo que no sube en el día no pasa al siguiente.
+  let picks = readJson(YT_PICKS, null);
+  if (picks?.fecha !== now.date && now.time >= '06:00') {
+    const ayer = nowBA(new Date(Date.now() - 86400e3)).date;
+    const pubDir = 'content/social/publicado';
+    const elegidas = rankForYoutube(ayer, {
+      stems: existsSync(pubDir) ? readdirSync(pubDir).filter((f) => f.endsWith('.json')).map((f) => f.slice(0, -5)) : [],
+      readPost: (s) => (existsSync(`content/social/cola/${s}.json`) ? JSON.parse(readFileSync(`content/social/cola/${s}.json`, 'utf8')) : null),
+      readPub: (s) => readJson(`${pubDir}/${s}.json`, {}),
+      hasVideo: (s) => existsSync(`public/redes/v/${s}.mp4`),
+      datos: Object.fromEntries(['instagram', 'facebook', 'tiktok'].map((n) => [n, readJson(`content/social/datos/${n}.json`, {})])),
+    });
+    picks = { fecha: now.date, deDia: ayer, elegidas: elegidas.map((e) => ({ ...e, subida: null })) };
+    if (!DRY) writeJson(YT_PICKS, picks);
+    report.push(`YouTube: elegidas de ${ayer} → ${elegidas.map((e) => `${e.stem} (${e.interacciones})`).join(', ') || 'ninguna'}`);
+  }
+  const next = picks?.fecha === now.date ? picks.elegidas.find((e) => !e.subida) : null;
+  if (next && ytReady() && !state.ytLocked && ytLeft(state, ytQuotaDay()) > 0) {
+    const { post: postFile, video } = backlogPaths(next.stem);
+    const post = withPlayedMusic(JSON.parse(readFileSync(postFile, 'utf8')), next.stem);
+    if (DRY) log(`[prueba] subiría a YouTube "${ytMetadata(post).snippet.title}"`);
+    else {
       try {
         const up = await ytUpload(post, video, (ytTok ??= await ytToken()));
         state.ytDay.count++;
         state.ytLocked = up.locked;
-        const pubPath = `content/social/publicado/${stem}.json`;
+        const pubPath = `content/social/publicado/${next.stem}.json`;
         writeJson(pubPath, { ...readJson(pubPath, {}), youtube: up });
-        if (up.locked) {
-          report.push(`YouTube: ${up.url} quedó privado (falta la auditoría de YouTube); la fila espera`);
-          break;
-        }
-        backlog.splice(backlog.indexOf(stem), 1);
-        report.push(`YouTube (fila): ${up.url}`);
+        next.subida = up.url;
+        writeJson(YT_PICKS, picks);
+        report.push(`YouTube: ${up.url} (${next.stem}, ${next.interacciones} interacciones ayer)${up.locked ? ' quedó privado: falta la auditoría' : ''}`);
       } catch (e) {
-        failures.push(`YouTube (fila, ${stem}): ${e.message}`);
-        break;
+        failures.push(`YouTube (${next.stem}): ${e.message}`);
       }
     }
-    if (!DRY) writeJson(YT_BACKLOG, backlog);
-  } else if (backlog.length && state.ytLocked) report.push(`YouTube: ${backlog.length} en la fila, esperando la auditoría`);
+  } else if (next && state.ytLocked) report.push('YouTube: esperando la auditoría');
 
   // Bajas de Facebook: SOLO por pedido del dueño. Lista de ids en content/social/borrar-facebook.json; cada id
   // borrado sale de la lista y queda anotado en content/social/borrados.json.

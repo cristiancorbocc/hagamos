@@ -101,9 +101,7 @@ Siempre en las 4 redes. Los cupos de abajo (carruseles, videos, palancas) se aju
    saltea ninguno.
 
 ## 4. Límites que hay que saber
-- **YouTube**: la cuota gratis alcanza para unas 5 subidas por día; lo que pasa de eso queda en
-  `content/social/youtube-pendientes.json` y sale al día siguiente. Para 8 por día hace falta que el dueño pida más
-  cuota a Google (formulario gratis).
+- **YouTube**: la cuota gratis alcanza para 5 subidas por día, así que YouTube no recibe todo: las 5 publicaciones de ayer con más interacción en Instagram, Facebook y TikTok suben a YouTube hoy, una por turno desde las 06:00 (`content/social/youtube-elegidas.json`; dueño, 05/12/2026: no se pide más cuota). Por eso el gancho de cada pieza se juega en las otras tres redes.
 - **TikTok**: llega a la bandeja; el dueño toca Publicar (hasta que TikTok apruebe la publicación directa).
 
 $ARGUMENTS

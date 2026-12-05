@@ -139,7 +139,7 @@ node scripts/social/youtube-auth.mjs
 ```
 Pegá el ID y el Secreto cuando los pida. Se abre Google: elegí la cuenta del canal y aceptá. Si dice "Google no verificó esta app", tocá **Configuración avanzada → Ir a Che hagamos**, porque es tu propio proyecto. La llave queda copiada: cargala como secreto `YT_REFRESH_TOKEN`.
 
-**Estado (03/12/2026): conectado y público.** El 03/12 se subieron los primeros 4 Shorts y salieron públicos sin auditoría: se verificó desde afuera. El robot igual revisa cada subida. Si YouTube la deja privada y bloqueada, frena la fila (`content/social/youtube-pendientes.json`) y la retoma sola cuando una subida vuelve a salir pública. **Desde el 04/12/2026 el formulario hace falta**: con 8 publicaciones por día, la cuota gratis alcanza para 5 subidas y las otras 3 quedan en la fila todos los días.
+**Estado (03/12/2026): conectado y público.** El 03/12 se subieron los primeros 4 Shorts y salieron públicos sin auditoría: se verificó desde afuera. El robot igual revisa cada subida. Si YouTube la deja privada y bloqueada, frena las subidas y las retoma sola cuando una subida vuelve a salir pública. **Desde el 05/12/2026 no se pide más cuota** (decisión del dueño): las 5 publicaciones de ayer con más interacción en Instagram, Facebook y TikTok suben a YouTube hoy, una por turno desde las 06:00 (`content/social/youtube-elegidas.json`; dueño, 05/12/2026: no se pide más cuota). El formulario de abajo queda por si algún día hace falta.
 
 **6. Auditoría de YouTube (solo si hace falta; formulario de 10 minutos, la respuesta tarda días o semanas).** La regla de YouTube es que, sin auditoría, lo subido por API puede quedar **privado y bloqueado**.
 
