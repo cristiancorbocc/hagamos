@@ -1,5 +1,5 @@
 {
-  "fetchedAt": "2026-12-05T18:53:41.441Z",
+  "fetchedAt": "2026-12-05T19:28:56.508Z",
   "account": {
     "id": "17841440453287173",
     "followers_count": 4,
@@ -11,16 +11,16 @@
       "id": "18383674663243127",
       "caption": "Hoy sábado 5/12, 3 planes para esta tarde en Buenos Aires:\n\n🕓 16 h: recorrido público en el Museo Moderno (San Telmo), gratis y sin inscripción\n🎸 18 h: Sonido",
       "comments_count": 0,
-      "like_count": 0,
+      "like_count": 1,
       "media_type": "VIDEO",
       "permalink": "https://www.instagram.com/reel/Dgk7JBiAVrN/",
       "timestamp": "2026-12-05T18:29:18+0000",
       "insights": {
-        "reach": 0,
-        "views": 0,
+        "reach": 1,
+        "views": 6,
         "saved": 0,
         "shares": 0,
-        "total_interactions": 0
+        "total_interactions": 1
       }
     },
     {
@@ -33,7 +33,7 @@
       "timestamp": "2026-12-05T15:29:22+0000",
       "insights": {
         "reach": 1,
-        "views": 4,
+        "views": 5,
         "saved": 0,
         "shares": 0,
         "total_interactions": 0
@@ -48,8 +48,8 @@
       "permalink": "https://www.instagram.com/reel/DgkY0bXNIqJ/",
       "timestamp": "2026-12-05T13:29:21+0000",
       "insights": {
-        "reach": 67,
-        "views": 76,
+        "reach": 69,
+        "views": 80,
         "saved": 1,
         "shares": 0,
         "total_interactions": 2
