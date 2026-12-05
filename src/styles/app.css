@@ -3121,6 +3121,17 @@ h3,
   object-fit: cover;
 }
 
+/* Etiqueta de foto de referencia: chica, arriba a la izquierda, legible sobre cualquier foto (claro y oscuro). */
+.ilustrativa {
+  position: absolute;
+  inset: 8px auto auto 8px;
+  padding: 2px 8px;
+  border-radius: 9px;
+  background: #fff7f2e6;
+  color: #121212;
+  font-size: 0.75rem;
+}
+
 /* Crédito casi imperceptible: un © de 24 px (lo mínimo tocable) que lleva a autor y licencia. */
 .photo-credit {
   position: absolute;

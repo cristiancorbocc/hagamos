@@ -97,7 +97,7 @@ function EnPlaceCard({ p, priority = false }: { p: Place; priority?: boolean }) 
   const en = EN_PLACES[p.id]!;
   return (
     <article className="card place-card" aria-labelledby={`en-${p.id}`}>
-      {p.photo !== false ? <CardPhoto en src={placePhotoSrc(p.id)} alt={`${p.name}, ${p.barrio}`} priority={priority} /> : <BrandPlaca kind={p.kind} where={p.barrio} seed={p.id} />}
+      {p.photo !== false ? <CardPhoto en src={placePhotoSrc(p.id)} illustrative={p.photoIllustrative} alt={p.photoIllustrative ? `Illustrative photo (not ${p.name})` : `${p.name}, ${p.barrio}`} priority={priority} /> : <BrandPlaca kind={p.kind} where={p.barrio} seed={p.id} />}
       <div className="card-top">
         <span className="badge badge--category">{EN_KIND[p.kind]}</span>
         {p.free && <span className="badge badge--free">Free</span>}
@@ -185,7 +185,7 @@ function EnPlaceDetail({ id }: { id: string }) {
         {p.barrio}
         {p.zone === 'Escapadas' ? '' : ', Buenos Aires'}
       </p>
-      <div className="detail-photo">{p.photo !== false ? <CardPhoto en src={placePhotoSrc(p.id)} illustrative={p.photoIllustrative} alt={`${p.name}, ${p.barrio}`} priority /> : <BrandPlaca kind={p.kind} where={p.barrio} seed={p.id} />}</div>
+      <div className="detail-photo">{p.photo !== false ? <CardPhoto en src={placePhotoSrc(p.id)} illustrative={p.photoIllustrative} alt={p.photoIllustrative ? `Illustrative photo (not ${p.name})` : `${p.name}, ${p.barrio}`} priority /> : <BrandPlaca kind={p.kind} where={p.barrio} seed={p.id} />}</div>
       <p className="lead">{en.why}</p>
       <p>{en.about}</p>
       <p className="tip">
@@ -293,7 +293,7 @@ export function EnglishPage() {
           return (
             <li key={id}>
               <article className="card place-card" aria-labelledby={`en-${id}`}>
-                <CardPhoto en src={placePhotoSrc(id)} alt={`${p.name}, ${p.barrio}`} />
+                <CardPhoto en src={placePhotoSrc(id)} illustrative={p.photoIllustrative} alt={p.photoIllustrative ? `Illustrative photo (not ${p.name})` : `${p.name}, ${p.barrio}`} />
                 <h3 id={`en-${id}`} className="card-title">
                   <Link to={EN_PLACES[id] ? enPlacePath(id) : placePath(id)} className="card-link">
                     {p.name}

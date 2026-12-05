@@ -4,7 +4,7 @@ import type { Escapada } from './escapadas';
 import { ESCAPADA_PHOTOS } from './photos';
 
 /** Foto de un lugar del sitio que queda ahí (fotos con licencia y crédito en /lugares). */
-export const fotoDe = (e: Escapada) => (e.lugares ?? []).map((id) => PLACES.find((p) => p.id === id)).find((p) => p && p.photo !== false);
+export const fotoDe = (e: Escapada) => (e.lugares ?? []).map((id) => PLACES.find((p) => p.id === id)).find((p) => p && p.photo !== false && !p.photoIllustrative);
 
 /** Foto de la escapada: la propia (Wikimedia Commons, public/escapadas) o la de un lugar de la guía que queda ahí. */
 export const fotoEscapada = (e: Escapada): string | null => {

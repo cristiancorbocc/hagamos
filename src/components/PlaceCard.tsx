@@ -11,7 +11,7 @@ export function PlaceCard({ place: p, headingLevel = 3, why, en = false, priorit
   const Heading = headingLevel === 2 ? 'h2' : 'h3';
   return (
     <article className="card place-card" aria-labelledby={`pl-${p.id}`}>
-      {p.photo !== false ? <CardPhoto src={placePhotoSrc(p.id)} illustrative={p.photoIllustrative} alt={`${p.name}, ${p.barrio}`} priority={priority} en={en} /> : <BrandPlaca kind={p.kind} where={p.barrio} seed={p.id} />}
+      {p.photo !== false ? <CardPhoto src={placePhotoSrc(p.id)} illustrative={p.photoIllustrative} alt={p.photoIllustrative ? (en ? `Illustrative photo (not ${p.name})` : `Foto ilustrativa (no es ${p.name})`) : `${p.name}, ${p.barrio}`} priority={priority} en={en} /> : <BrandPlaca kind={p.kind} where={p.barrio} seed={p.id} />}
       <div className="card-top">
         <span className="badge badge--category">{p.kind}</span>
         {p.free && <span className="badge badge--free">{en ? 'Free' : 'Gratis'}</span>}

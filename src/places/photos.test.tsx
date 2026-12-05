@@ -35,4 +35,31 @@ describe('fotos de lugares', () => {
     expect(img).toHaveAttribute('height', '400');
     expect(screen.getByRole('link', { name: /Foto: Wikimedia Commons/ })).toHaveAttribute('href', `/lugares#${PHOTO_CREDITS_ID}`);
   });
+
+  it('una foto de referencia se avisa a la vista y no se hace pasar por el lugar', () => {
+    const place = PLACES.find((x) => x.id === 'las-violetas')!;
+    expect(place.photoIllustrative).toBe(true);
+    const { container } = render(
+      <RouterProvider initialPath="/lugares">
+        <PlaceCard place={place} />
+      </RouterProvider>,
+    );
+    expect(screen.getByText('Foto ilustrativa')).toBeInTheDocument();
+    expect(container.querySelector('img')).toHaveAttribute('alt', 'Foto ilustrativa (no es Confitería Las Violetas)');
+  });
+
+  it('en una misma lista cada lugar tiene una foto distinta (dueño, 05/12/2026)', () => {
+    const porTipo = new Map<string, string[]>();
+    for (const p of PLACES.filter((x) => x.photo !== false)) {
+      const archivo = PLACE_PHOTOS[p.id]?.file ?? '';
+      porTipo.set(p.kind, [...(porTipo.get(p.kind) ?? []), archivo]);
+    }
+    for (const [tipo, archivos] of porTipo) expect(new Set(archivos).size, tipo).toBe(archivos.length);
+  });
+
+  it('los cafés ya no muestran placa: tienen foto real o de referencia', () => {
+    const cafes = PLACES.filter((x) => x.kind === 'Bar notable' || x.kind === 'Café de especialidad');
+    expect(cafes.length).toBeGreaterThan(20);
+    for (const p of cafes) expect(p.photo, p.id).not.toBe(false);
+  });
 });

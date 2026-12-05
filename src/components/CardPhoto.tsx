@@ -17,6 +17,12 @@ export function CardPhoto({ src, illustrative = false, priority = false, alt = '
         decoding="async"
         {...(priority ? { fetchPriority: 'high' as const } : {})}
       />
+      {/* Foto de referencia (no es el lugar exacto): se avisa siempre a la vista (dueño, 05/12/2026). */}
+      {illustrative && (
+        <b className="ilustrativa" aria-hidden="true">
+          {en ? 'Illustrative photo' : 'Foto ilustrativa'}
+        </b>
+      )}
       {/* Crédito casi imperceptible (dueño, 04/12/2026): un © chico que lleva a autor y licencia de cada foto. */}
       <a
         className="photo-credit"

@@ -54,7 +54,7 @@ export function openDataFiles(missions: readonly Mission[], events: readonly Age
       kids: p.kids === true,
       url: abs(`${PLACES_PATH}?zona=${zoneSlug(p.zone)}`),
       directions: placeMapUrl(p),
-      photo: p.photo === false ? null : abs(placePhotoSrc(p.id)),
+      photo: p.photo === false || p.photoIllustrative ? null : abs(placePhotoSrc(p.id)),
       ...(p.verified ? { verified: p.verified, verifiedWith: PLACE_DETAILS[p.id]?.source } : {}),
     })),
   };

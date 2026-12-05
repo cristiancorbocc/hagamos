@@ -33,6 +33,7 @@ for (const c of list) {
       .replace(/^Taken by the uploader, w:\w+:Usuario:/i, '')
       .replace(/ \d{2}:\d{2}, .*\(UTC\)$/, '')
       .replace(/ \(my daughter\)$/, '')
+      .replace(/ \(talk\)$/, '')
       .replace(/…$/, '') || 'Autor desconocido';
   out.push({ id: c.id, file: c.file, author: artist.slice(0, 80), license, licenseUrl: md.LicenseUrl?.value ?? '', page: info.descriptionurl });
   console.log('ok', c.id, license, fs.statSync(`${OUT}/${c.id}.webp`).size);

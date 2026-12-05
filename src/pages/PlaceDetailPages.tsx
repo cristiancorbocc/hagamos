@@ -133,7 +133,7 @@ function PlaceDetail({ place: p }: { place: Place }) {
         {hasBarrioPage ? <Link to={barrioPath(barrioSlug(p.barrio))}>{p.barrio}</Link> : p.barrio} · {p.zone}
       </p>
       <div className="detail-photo">
-        {p.photo !== false ? <CardPhoto src={placePhotoSrc(p.id)} illustrative={p.photoIllustrative} alt={`${p.name}, ${p.barrio}`} priority /> : <BrandPlaca kind={p.kind} where={p.barrio} seed={p.id} />}
+        {p.photo !== false ? <CardPhoto src={placePhotoSrc(p.id)} illustrative={p.photoIllustrative} alt={p.photoIllustrative ? `Foto ilustrativa (no es ${p.name})` : `${p.name}, ${p.barrio}`} priority /> : <BrandPlaca kind={p.kind} where={p.barrio} seed={p.id} />}
       </div>
       <p className="lead">{p.why}</p>
       {d && <p>{d.about}</p>}
