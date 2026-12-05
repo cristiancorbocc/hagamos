@@ -1,5 +1,5 @@
 {
-  "fetchedAt": "2026-12-05T15:43:37.788Z",
+  "fetchedAt": "2026-12-05T15:48:15.264Z",
   "warning": "sin comentarios: GET https://www.googleapis.com/youtube/v3/commentThreads?part=snippet,replies&maxResults=50&textFormat=plainText&videoId=aLEh1yHYPA8 → Request had insufficient ",
   "account": {
     "viewCount": "890",
@@ -35,8 +35,8 @@
       "title": "4 planes gratis en Buenos Aires que parecen de viaje #Shorts",
       "publishedAt": "2026-12-05T11:14:09Z",
       "privacy": "public",
-      "viewCount": "4",
-      "likeCount": "0",
+      "viewCount": "118",
+      "likeCount": "1",
       "dislikeCount": "0",
       "favoriteCount": "0",
       "commentCount": "0"
@@ -112,7 +112,7 @@
       "title": "Un domingo en San Telmo: feria, mercado y Parque Lezama #Shorts #Shorts",
       "publishedAt": "2026-12-03T17:25:47Z",
       "privacy": "public",
-      "viewCount": "67",
+      "viewCount": "117",
       "likeCount": "0",
       "dislikeCount": "0",
       "favoriteCount": "0",
@@ -123,7 +123,7 @@
       "title": "Decime cuánto calor hace y te digo qué hacer en Buenos Aires #Shorts",
       "publishedAt": "2026-12-03T14:07:45Z",
       "privacy": "public",
-      "viewCount": "108",
+      "viewCount": "114",
       "likeCount": "1",
       "dislikeCount": "0",
       "favoriteCount": "0",
