@@ -22,7 +22,14 @@ export const LEGAL_PAGES = {
     title: 'Términos de uso',
     description: 'Las reglas de uso de Che, hagamos: información orientativa, fuentes, links externos, derechos sobre los contenidos y contacto.',
   },
+  fotografos: {
+    title: 'Mandanos tus fotos de Buenos Aires',
+    description: 'Si sacás fotos de Buenos Aires, mandanos las tuyas: qué fotos buscamos, cómo mandarlas, el crédito que te damos y las condiciones de uso, en lenguaje claro.',
+  },
 } as const;
+
+/** Versión de las condiciones para fotógrafos: va en el permiso de cada foto del banco visual (catalogo.json). */
+export const FOTOGRAFOS_VERSION = '2026-12-05';
 export type LegalSlug = keyof typeof LEGAL_PAGES;
 export const isLegalSlug = (s: string): s is LegalSlug => s in LEGAL_PAGES;
 
@@ -117,6 +124,11 @@ function Privacy() {
           dirección IP. Solo pasa si abrís el mapa.
         </li>
         <li>
+          <strong>Si nos mandás fotos</strong> (ver <Link to="/fotografos">Mandanos tus fotos</Link>): guardamos tu
+          nombre o usuario y el link que elegiste para el crédito, junto a la foto. Tu mail lo usamos solo para hablar de
+          tus fotos y no lo publicamos.
+        </li>
+        <li>
           <strong>Alojamiento</strong>: el sitio está alojado en Cloudflare, que procesa datos técnicos mínimos para
           entregarlo y protegerlo (por ejemplo, la dirección IP).
         </li>
@@ -174,6 +186,10 @@ function Terms() {
         <li>Los datos de la agenda pertenecen a sus fuentes oficiales y se usan según sus licencias, indicadas en cada actividad.</li>
         <li>Las fotos son de Wikimedia Commons, con sus licencias y créditos en la página de Lugares.</li>
         <li>
+          Las fotos que nos mandan fotógrafos siguen siendo de quien las sacó y se usan según las{' '}
+          <Link to="/fotografos">condiciones para fotógrafos</Link>.
+        </li>
+        <li>
           Los datos abiertos de <a href="/api/index.json">/api</a> se pueden usar citando a Che, hagamos con el link de cada
           ítem.
         </li>
@@ -189,9 +205,110 @@ function Terms() {
   );
 }
 
-const BODY: Record<LegalSlug, () => ReactNode> = { 'quienes-somos': AboutUs, privacidad: Privacy, terminos: Terms };
+const ASUNTO_FOTOS = 'Fotos para Che, hagamos';
 
-/** /quienes-somos, /privacidad y /terminos. Se cargan aparte. */
+function Photographers() {
+  return (
+    <>
+      <p className="lead">
+        ¿Sacás fotos de Buenos Aires? Mandanos las tuyas. Las mejores las usamos en el sitio y en nuestras redes, siempre
+        con tu nombre y el link a tu cuenta.
+      </p>
+      <h2>Qué fotos buscamos</h2>
+      <ul>
+        <li>
+          <strong>Lugares concretos de la ciudad</strong>: un café, una esquina, un teatro, una feria, un parque, una
+          fachada. Decinos cuál es y en qué barrio.
+        </li>
+        <li>
+          <strong>Nítidas y grandes</strong>: 2000 píxeles de ancho o más, tal como salen de la cámara o del celular.
+          Sirven horizontales y verticales.
+        </li>
+        <li>
+          <strong>Reales</strong>: sin marcas de agua, sin filtros fuertes, sin montajes y sin nada hecho con
+          inteligencia artificial.
+        </li>
+        <li>
+          <strong>Sin personas reconocibles en primer plano</strong>, salvo que tengas su permiso para que la foto se
+          publique.
+        </li>
+      </ul>
+      <h2>Cómo mandarlas</h2>
+      <ol>
+        <li>
+          Escribinos a <a href={contactLink(ASUNTO_FOTOS)}>{CONTACT_EMAIL}</a> con el asunto “{ASUNTO_FOTOS}”.
+        </li>
+        <li>Adjuntá hasta 10 fotos o pegá un link para bajarlas (Google Drive, WeTransfer o parecido).</li>
+        <li>Para cada foto, contanos qué lugar es y en qué barrio.</li>
+        <li>Decinos cómo querés figurar: tu nombre o tu usuario, y el link a tu Instagram o tu web.</li>
+        <li>
+          Escribí esta frase: “Soy autor de estas fotos y acepto las condiciones de chehagamos.com/fotografos”.
+        </li>
+      </ol>
+      <p>Miramos todas. Te avisamos cuáles usamos y dónde.</p>
+      <h2>Qué ganás</h2>
+      <ul>
+        <li>
+          <strong>Tu crédito, siempre</strong>: en el sitio, tu nombre y tu link en los créditos de la foto; en redes, te
+          nombramos y te etiquetamos en la publicación.
+        </li>
+        <li>
+          <strong>Visibilidad</strong>: las fotos que más nos gustan salen destacadas en Instagram, TikTok, YouTube y
+          Facebook.
+        </li>
+        <li>
+          <strong>Tus fotos siguen siendo tuyas</strong>: las podés vender, publicar o usar donde quieras.
+        </li>
+      </ul>
+      <p>Para que quede claro: no pagamos por las fotos. Es una colaboración a cambio de crédito y difusión.</p>
+      <h2>Condiciones de uso de tus fotos</h2>
+      <p>Al mandarnos una foto con la frase de arriba, aceptás esto:</p>
+      <ol>
+        <li>
+          <strong>Sos el autor</strong> de la foto, tenés los derechos para compartirla y no está hecha ni modificada con
+          inteligencia artificial.
+        </li>
+        <li>
+          <strong>Nos das permiso de uso</strong> gratuito, no exclusivo y sin vencimiento para usarla en
+          www.chehagamos.com y en las cuentas de Che, hagamos en redes sociales.
+        </li>
+        <li>
+          <strong>Podemos adaptarla</strong>: recortarla, ajustar el color, ponerle texto encima y usarla en videos.
+        </li>
+        <li>
+          <strong>Siempre te damos crédito</strong> como nos pediste, en la foto, en los créditos de la página o en el
+          texto de la publicación.
+        </li>
+        <li>
+          <strong>No la vendemos</strong> ni se la damos a terceros para que la usen como foto suya.
+        </li>
+        <li>
+          <strong>Si aparecen personas reconocibles</strong>, tenés su permiso para que la foto se publique.
+        </li>
+        <li>
+          <strong>La podés retirar cuando quieras</strong>: escribinos y en un plazo de 7 días la sacamos del sitio, la
+          dejamos de usar y borramos las publicaciones en redes donde aparece.
+        </li>
+        <li>
+          <strong>Rigen las leyes de la República Argentina.</strong>
+        </li>
+      </ol>
+      <p className="agenda-source">
+        Versión de las condiciones: {FOTOGRAFOS_VERSION}. Si las cambiamos, las fotos que ya nos mandaste siguen con la
+        versión que aceptaste.
+      </p>
+    </>
+  );
+}
+
+const BODY: Record<LegalSlug, () => ReactNode> = {
+  'quienes-somos': AboutUs,
+  privacidad: Privacy,
+  terminos: Terms,
+  fotografos: Photographers,
+};
+
+/** /quienes-somos, /privacidad, /terminos y /fotografos. Se cargan aparte. */
 export function LegalPage({ page }: { page: string }) {
   if (!isLegalSlug(page)) return <NotFoundPage />;
   const Body = BODY[page];

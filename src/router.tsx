@@ -138,7 +138,7 @@ export function matchRoute(path: string): Route {
   if (clean === '/en/places') return { name: 'en', list: true };
   const enPlace = /^\/en\/places\/([a-z0-9-]+)$/.exec(clean);
   if (enPlace?.[1]) return { name: 'en', place: enPlace[1] };
-  if (clean === '/quienes-somos' || clean === '/privacidad' || clean === '/terminos') return { name: 'legal', page: clean.slice(1) };
+  if (clean === '/quienes-somos' || clean === '/privacidad' || clean === '/terminos' || clean === '/fotografos') return { name: 'legal', page: clean.slice(1) };
   if (clean === '/lugares') return { name: 'places' };
   const tipo = /^\/lugares\/tipo\/([a-z0-9-]+)$/.exec(clean);
   if (tipo?.[1]) return { name: 'places', tipo: tipo[1] };

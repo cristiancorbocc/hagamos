@@ -105,7 +105,7 @@ def hacer(cat: dict, fid: str, pl: bv.Placement, estetica: str, lineas: list[str
     if debug:
         bv.guardar_jpeg(bv.dibujar_zonas(img, pl), bv.REVISION / f"{pid}-zonas.jpg")
     pieza = {
-        "id": pid, "tipo": "imagen", "origen": "foto-libre", "ruta": bv.relativa(ruta), "placement": pl.clave, "resolucion": pl.resolucion,
+        "id": pid, "tipo": "imagen", "origen": bv.origen_pieza([fuente]), "ruta": bv.relativa(ruta), "placement": pl.clave, "resolucion": pl.resolucion,
         "redes": pl.redes, "barrio": fuente["barrio"], "tema": tema or fuente["tema"], "estetica": estetica,
         "paleta": {"marca": [bv.hexa(c) for c in preset["paleta"]], "dominantes": bv.colores_dominantes(img)},
         **bv.creditos([fuente]), "fuentes": [fid], "texto": lineas or None,

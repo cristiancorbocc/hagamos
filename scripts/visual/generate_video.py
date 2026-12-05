@@ -172,7 +172,7 @@ def hacer(cat: dict, pid_base: str, tomas: list[tuple[str, str]], pl: bv.Placeme
             raise SystemExit(f"ffmpeg falló armando {pid}.")
     info = sondear(ruta)
     pieza = {
-        "id": pid, "tipo": "video", "origen": "foto-libre", "ruta": bv.relativa(ruta), "placement": pl.clave, "resolucion": info["resolucion"],
+        "id": pid, "tipo": "video", "origen": bv.origen_pieza(fuentes), "ruta": bv.relativa(ruta), "placement": pl.clave, "resolucion": info["resolucion"],
         "redes": pl.redes, "barrio": " / ".join(dict.fromkeys(f["barrio"] for f in fuentes)),
         "tema": tema or " / ".join(dict.fromkeys(f["tema"] for f in fuentes)), "estetica": estetica,
         "paleta": {"marca": [bv.hexa(c) for c in preset["paleta"]], "dominantes": bv.colores_dominantes(preparadas[0][0])},

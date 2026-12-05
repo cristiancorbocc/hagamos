@@ -43,3 +43,28 @@ pip install -r scripts/visual/requirements.txt
 python scripts/visual/stylize_image.py --reconstruir
 python scripts/visual/generate_video.py --reconstruir
 ```
+
+## Fotos que nos mandan fotógrafos
+La convocatoria está en www.chehagamos.com/fotografos. Se llega desde el pie del sitio; no está en el menú.
+
+**Antes de cargar una foto**, alguien lee el mail y confirma tres cosas:
+- que el fotógrafo escribió la frase de aceptación;
+- qué lugar y barrio es cada foto;
+- cómo quiere figurar.
+
+**Para cargarla:**
+```
+python scripts/visual/fotos_recibidas.py --archivo <foto> --id fotografo-<nombre>-<lugar> --autor "<nombre o @usuario>" \
+    --autor-url <https://...> --tema "<qué muestra>" --barrio <barrio> --lugar-real --aceptado <AAAA-MM-DD del mail>
+```
+
+**Qué hace el script:**
+- borra EXIF y GPS;
+- mide la calidad con el mismo filtro que las fotos de bancos;
+- guarda un resguardo en `recibidas/`, fuera de git. Esa foto no se puede volver a bajar de ningún lado: hay que hacer copia de esa carpeta;
+- la anota en `catalogo.json` con `origen: "fotografo"`, el permiso (fecha y versión de las condiciones) y el crédito obligatorio;
+- las piezas que salen de esa foto quedan como `foto-fotografo`.
+
+El mail del fotógrafo no se guarda en el repo.
+
+**Si pide retirarla:** `--retirar <id>`. Hay 7 días para sacarla de todos lados, y el script lista las piezas a borrar en redes.

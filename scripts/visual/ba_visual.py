@@ -29,7 +29,7 @@ from datetime import date
 from pathlib import Path
 
 import numpy as np
-from PIL import Image, ImageDraw, ImageFilter, ImageFont
+from PIL import Image, ImageDraw, ImageFile, ImageFilter, ImageFont
 
 RAIZ = Path(__file__).resolve().parent.parent.parent
 BANCO = RAIZ / "banco-visual-ba"
@@ -393,9 +393,21 @@ def verificar_archivo(ruta: Path) -> tuple[int, int]:
         return im.size
 
 
+def origen_pieza(fuentes: list[dict]) -> str:
+    """Cómo se marca una pieza en el catálogo según sus fotos: de fotógrafo (con permiso) o de banco libre."""
+    return "foto-fotografo" if any(f.get("origen") == "fotografo" for f in fuentes) else "foto-libre"
+
+
 def bajar_fuente(fuente: dict) -> Path:
     """Baja la foto de origen una sola vez a .cache/banco-visual/fuentes/ (fuera de git) con la descarga segura."""
     destino = CACHE_FUENTES / f"{fuente['id']}.jpg"
+    if not destino.exists() and fuente.get("origen") == "fotografo":
+        # Las fotos que nos mandan no se bajan de ningún lado: se restauran desde su resguardo (fotos_recibidas.py).
+        resguardo = RAIZ / fuente.get("archivo", "")
+        if not fuente.get("archivo") or not resguardo.exists():
+            raise SystemExit(f"Falta el resguardo de {fuente['id']} ({fuente.get('archivo')}): pedile la foto otra vez al fotógrafo.")
+        destino.parent.mkdir(parents=True, exist_ok=True)
+        destino.write_bytes(resguardo.read_bytes())
     if not destino.exists():
         cmd = [nodo(), str(AYUDANTE_DESCARGA), fuente["url_descarga"], str(destino), "--min-ancho", str(fuente.get("min_ancho", 1080))]
         salida = subprocess.run(cmd, cwd=RAIZ, capture_output=True, text=True)
@@ -481,6 +493,8 @@ def relativa(ruta: Path) -> str:
 def guardar_jpeg(img: Image.Image, ruta: Path) -> None:
     """JPEG 4:4:4 calidad 92, sin metadatos (Pillow no copia EXIF si no se le pasa)."""
     ruta.parent.mkdir(parents=True, exist_ok=True)
+    # JPEG progresivo y optimizado de fotos grandes y con mucho detalle: Pillow necesita un búfer del tamaño de la foto.
+    ImageFile.MAXBLOCK = max(ImageFile.MAXBLOCK, img.width * img.height * 3)
     img.convert("RGB").save(ruta, "JPEG", quality=92, subsampling=0, optimize=True, progressive=True)
 
 

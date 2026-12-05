@@ -14,6 +14,22 @@ describe('páginas de confianza', () => {
   it('rutas propias', () => {
     expect(matchRoute('/privacidad')).toEqual({ name: 'legal', page: 'privacidad' });
     expect(matchRoute('/quienes-somos')).toEqual({ name: 'legal', page: 'quienes-somos' });
+    expect(matchRoute('/fotografos')).toEqual({ name: 'legal', page: 'fotografos' });
+  });
+
+  it('fotógrafos: qué buscamos, cómo mandar, el crédito y las condiciones; se llega desde el pie, no desde el menú', () => {
+    renderAt('/fotografos');
+    expect(screen.getByRole('heading', { level: 1 })).toHaveTextContent('Mandanos tus fotos de Buenos Aires');
+    for (const name of ['Qué fotos buscamos', 'Cómo mandarlas', 'Qué ganás', 'Condiciones de uso de tus fotos'])
+      expect(screen.getByRole('heading', { name })).toBeInTheDocument();
+    expect(screen.getByRole('link', { name: 'chehagamos@gmail.com' })).toHaveAttribute(
+      'href',
+      'mailto:chehagamos@gmail.com?subject=Fotos%20para%20Che%2C%20hagamos',
+    );
+    expect(screen.getByText(/no pagamos por las fotos/)).toBeInTheDocument();
+    expect(screen.getByText(/en un plazo de 7 días/)).toBeInTheDocument();
+    expect(screen.getByRole('contentinfo')).toContainElement(screen.getByRole('link', { name: 'Mandanos tus fotos' }));
+    expect(screen.getByRole('navigation', { name: 'Principal' })).not.toHaveTextContent('Mandanos tus fotos');
   });
 
   it('quiénes somos dice que lo hace una IA, de dónde salen los datos y cómo contactarnos', () => {
