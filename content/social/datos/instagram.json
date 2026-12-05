@@ -1,12 +1,28 @@
 {
-  "fetchedAt": "2026-12-05T15:28:44.712Z",
+  "fetchedAt": "2026-12-05T15:43:35.975Z",
   "account": {
     "id": "17841440453287173",
     "followers_count": 4,
     "follows_count": 2,
-    "media_count": 17
+    "media_count": 18
   },
   "media": [
+    {
+      "id": "18001329252058232",
+      "caption": "¿Bodegón o parrilla para el almuerzo de este sábado?\n\nA) Bodegón: milanesas gigantes, manteles a cuadros y porciones para compartir (El Globito, El Tábano)\nB) P",
+      "comments_count": 0,
+      "like_count": 0,
+      "media_type": "VIDEO",
+      "permalink": "https://www.instagram.com/reel/DgkmjevKZPS/",
+      "timestamp": "2026-12-05T15:29:22+0000",
+      "insights": {
+        "reach": 0,
+        "views": 1,
+        "saved": 0,
+        "shares": 0,
+        "total_interactions": 0
+      }
+    },
     {
       "id": "18399753682166033",
       "caption": "3 mercados de Buenos Aires para esta mañana de sábado:\n\n🪑 Mercado de Pulgas, Colegiales: un galpón con muebles antiguos y objetos raros\n🧀 Mercado del Progreso",
@@ -16,8 +32,8 @@
       "permalink": "https://www.instagram.com/reel/DgkY0bXNIqJ/",
       "timestamp": "2026-12-05T13:29:21+0000",
       "insights": {
-        "reach": 10,
-        "views": 24,
+        "reach": 21,
+        "views": 42,
         "saved": 0,
         "shares": 0,
         "total_interactions": 1
@@ -32,7 +48,7 @@
       "permalink": "https://www.instagram.com/reel/DgkIxXdhJhq/",
       "timestamp": "2026-12-05T11:09:03+0000",
       "insights": {
-        "reach": 112,
+        "reach": 113,
         "views": 126,
         "saved": 1,
         "shares": 0,
@@ -48,7 +64,7 @@
       "permalink": "https://www.instagram.com/reel/DgjJNzOBhiB/",
       "timestamp": "2026-12-05T01:53:44+0000",
       "insights": {
-        "reach": 102,
+        "reach": 103,
         "views": 117,
         "saved": 1,
         "shares": 0,
@@ -81,7 +97,7 @@
       "timestamp": "2026-12-05T00:12:25+0000",
       "insights": {
         "reach": 57,
-        "views": 67,
+        "views": 69,
         "saved": 1,
         "shares": 0,
         "total_interactions": 1
@@ -96,8 +112,8 @@
       "permalink": "https://www.instagram.com/reel/DgikFaOhpvC/",
       "timestamp": "2026-12-04T20:29:20+0000",
       "insights": {
-        "reach": 26,
-        "views": 28,
+        "reach": 27,
+        "views": 30,
         "saved": 0,
         "shares": 0,
         "total_interactions": 0
@@ -113,7 +129,7 @@
       "timestamp": "2026-12-04T18:41:43+0000",
       "insights": {
         "reach": 27,
-        "views": 35,
+        "views": 36,
         "saved": 0,
         "shares": 0,
         "total_interactions": 0
@@ -129,7 +145,7 @@
       "timestamp": "2026-12-04T15:38:38+0000",
       "insights": {
         "reach": 47,
-        "views": 54,
+        "views": 60,
         "saved": 0,
         "shares": 0,
         "total_interactions": 0
