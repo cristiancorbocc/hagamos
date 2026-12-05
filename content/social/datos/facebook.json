@@ -1,10 +1,19 @@
 {
-  "fetchedAt": "2026-12-04T21:54:47.583Z",
+  "fetchedAt": "2026-12-05T00:15:14.546Z",
   "account": {
     "followers": 1,
     "likes": 1
   },
   "posts": [
+    {
+      "id": "1483709388158492_122103066933566504",
+      "createdAt": "2026-12-05T00:14:08+0000",
+      "url": "https://www.facebook.com/reel/1209008058235495/",
+      "text": "Guardalo para el finde largo: 3 planes gratis en Buenos Aires.\n\n🔭 Observación por telescopio en el Planetario, sábado y domingo a la noche (si está nublado, no",
+      "reactions": 0,
+      "comments": 0,
+      "shares": 0
+    },
     {
       "id": "1483709388158492_122102999421566504",
       "createdAt": "2026-12-04T21:31:14+0000",

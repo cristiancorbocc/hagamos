@@ -1,28 +1,12 @@
 {
-  "fetchedAt": "2026-12-04T21:54:46.496Z",
+  "fetchedAt": "2026-12-05T00:11:48.290Z",
   "account": {
     "id": "17841440453287173",
     "followers_count": 3,
     "follows_count": 2,
-    "media_count": 13
+    "media_count": 12
   },
   "media": [
-    {
-      "id": "18119491730028353",
-      "caption": "Con este calor, ¿cuántos lugares verdes de Buenos Aires reconocés de muy cerca? Son tres: un estanque con carpas y puentes, miles de rosales junto a un lago y l",
-      "comments_count": 0,
-      "like_count": 0,
-      "media_type": "VIDEO",
-      "permalink": "https://www.instagram.com/reel/Dgiq805hepr/",
-      "timestamp": "2026-12-04T21:29:20+0000",
-      "insights": {
-        "reach": 0,
-        "views": 0,
-        "saved": 0,
-        "shares": 0,
-        "total_interactions": 0
-      }
-    },
     {
       "id": "18609564106065995",
       "caption": "Historia del Teatro Colón: iba a abrir en 1892, para los 400 años de la llegada de Colón a América. Abrió el 25 de mayo de 1908.\n\n🏛️ Antes hubo otro Colón, fre",
@@ -32,8 +16,8 @@
       "permalink": "https://www.instagram.com/reel/DgikFaOhpvC/",
       "timestamp": "2026-12-04T20:29:20+0000",
       "insights": {
-        "reach": 0,
-        "views": 0,
+        "reach": 9,
+        "views": 8,
         "saved": 0,
         "shares": 0,
         "total_interactions": 0
@@ -48,8 +32,8 @@
       "permalink": "https://www.instagram.com/reel/DgiXymcv74I/",
       "timestamp": "2026-12-04T18:41:43+0000",
       "insights": {
-        "reach": 6,
-        "views": 7,
+        "reach": 8,
+        "views": 10,
         "saved": 0,
         "shares": 0,
         "total_interactions": 0
@@ -64,8 +48,8 @@
       "permalink": "https://www.instagram.com/reel/DgiCz_bNXRg/",
       "timestamp": "2026-12-04T15:38:38+0000",
       "insights": {
-        "reach": 12,
-        "views": 15,
+        "reach": 17,
+        "views": 23,
         "saved": 0,
         "shares": 0,
         "total_interactions": 0
@@ -80,8 +64,8 @@
       "permalink": "https://www.instagram.com/reel/DghnNdRhVJm/",
       "timestamp": "2026-12-04T11:37:26+0000",
       "insights": {
-        "reach": 24,
-        "views": 30,
+        "reach": 30,
+        "views": 39,
         "saved": 1,
         "shares": 0,
         "total_interactions": 1
