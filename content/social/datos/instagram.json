@@ -1,12 +1,28 @@
 {
-  "fetchedAt": "2026-12-05T13:28:44.943Z",
+  "fetchedAt": "2026-12-05T13:43:28.205Z",
   "account": {
     "id": "17841440453287173",
     "followers_count": 4,
     "follows_count": 2,
-    "media_count": 16
+    "media_count": 17
   },
   "media": [
+    {
+      "id": "18399753682166033",
+      "caption": "3 mercados de Buenos Aires para esta mañana de sábado:\n\n🪑 Mercado de Pulgas, Colegiales: un galpón con muebles antiguos y objetos raros\n🧀 Mercado del Progreso",
+      "comments_count": 0,
+      "like_count": 0,
+      "media_type": "VIDEO",
+      "permalink": "https://www.instagram.com/reel/DgkY0bXNIqJ/",
+      "timestamp": "2026-12-05T13:29:21+0000",
+      "insights": {
+        "reach": 0,
+        "views": 0,
+        "saved": 0,
+        "shares": 0,
+        "total_interactions": 0
+      }
+    },
     {
       "id": "18099691649448089",
       "caption": "4 cafés notables de Buenos Aires para el desayuno de este sábado:\n\n🏛️ Confitería La Ideal, San Nicolás: de 1912, con cúpula de vitrales\n🥪 Café Margot, Boedo: ",
@@ -33,7 +49,7 @@
       "timestamp": "2026-12-05T01:53:44+0000",
       "insights": {
         "reach": 100,
-        "views": 113,
+        "views": 114,
         "saved": 1,
         "shares": 0,
         "total_interactions": 2
