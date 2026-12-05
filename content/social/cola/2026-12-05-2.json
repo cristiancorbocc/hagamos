@@ -1,0 +1,112 @@
+{
+  "date": "2026-12-05",
+  "publishAt": "17:30",
+  "pillar": "Noche",
+  "estilo": "noche",
+  "link": "https://www.chehagamos.com/lugares/tipo/cervecerias",
+  "sources": [
+    "src/places/places.ts#buller",
+    "src/places/places.ts#rabieta",
+    "src/places/places.ts#hormiga-negra-almagro",
+    "src/places/places.ts#cerveceria-unterturkheim"
+  ],
+  "experimento": {
+    "hipotesis": "Una lista ordenada por zona (norte, Palermo, oeste, sur) se manda más al grupo porque cada uno encuentra la suya.",
+    "cambio": "Lista por zona con una cervecería de cada una, en el turno de las 17:30"
+  },
+  "slides": [
+    {
+      "kind": "cover",
+      "title": "4 cervecerías por zona en Buenos Aires",
+      "subtitle": "Para la birra de este sábado",
+      "photo": "/fotos/libres/px-48473-palermo-buenos-aires.jpg"
+    },
+    {
+      "kind": "closing",
+      "title": "Mandáselo al grupo",
+      "subtitle": "Todas las cervecerías en chehagamos.com"
+    }
+  ],
+  "remotion": {
+    "plantilla": "lista",
+    "look": {
+      "paleta": "papel",
+      "titulo": "bloque",
+      "transicion": "flash"
+    },
+    "gancho": {
+      "etiqueta": "Birra de sábado",
+      "lineas": [
+        "4 cervecerías,",
+        "una por zona"
+      ],
+      "remate": [
+        "¿Cuál te",
+        "queda cerca?"
+      ],
+      "fotos": [
+        {
+          "id": "pexels-14506153",
+          "foco": "50% 50%"
+        },
+        {
+          "id": "pexels-22690612",
+          "foco": "50% 50%"
+        }
+      ]
+    },
+    "paradas": [
+      {
+        "antes": "Brewpub con vista al cementerio:",
+        "nombre": "Buller",
+        "barrio": "Recoleta",
+        "fotos": []
+      },
+      {
+        "antes": "Más de veinte estilos propios:",
+        "nombre": "Rabieta",
+        "barrio": "Palermo",
+        "fotos": []
+      },
+      {
+        "antes": "After office de barrio, birra propia:",
+        "nombre": "Hormiga Negra",
+        "barrio": "Almagro",
+        "fotos": []
+      },
+      {
+        "antes": "Vasos y botas de temática alemana:",
+        "nombre": "Untertürkheim",
+        "barrio": "San Telmo",
+        "fotos": []
+      }
+    ],
+    "cierre": {
+      "lineas": [
+        "Mandáselo",
+        "al grupo"
+      ],
+      "sitio": "chehagamos.com"
+    }
+  },
+  "instagram": {
+    "format": "reel",
+    "caption": "4 cervecerías de Buenos Aires, una por zona, para la birra de este sábado:\n\n🍺 Buller, Recoleta: el primer brewpub de la ciudad, con terraza frente al cementerio\n🐎 Rabieta, Palermo: más de veinte estilos propios dentro del histórico café La París\n🎶 Hormiga Negra, Almagro: bar de cerveza propia y buena música, un after office de barrio\n🥨 Untertürkheim, San Telmo: temática alemana y una colección de vasos y botas\n\n¿Cuál te queda cerca? Mandáselo al grupo.\n\nTodas las cervecerías en chehagamos.com (link en la bio).\n\n#buenosaires #cerveceria #cervezaartesanal #quehacerenbuenosaires",
+    "alt": [
+      "Primer plano de la espuma de una cerveza, con el título: 4 cervecerías por zona en Buenos Aires.",
+      "Cierre: mandáselo al grupo. Todas las cervecerías en chehagamos.com."
+    ]
+  },
+  "tiktok": {
+    "format": "video",
+    "title": "4 cervecerías en Buenos Aires, una por zona",
+    "caption": "Cervecerías en Buenos Aires para este sábado: Buller (Recoleta), Rabieta (Palermo), Hormiga Negra (Almagro) y Untertürkheim (San Telmo). ¿Cuál te queda cerca? Mandáselo al grupo. Más en chehagamos.com #buenosaires #cerveceria #cervezaartesanal"
+  },
+  "youtube": {
+    "title": "4 cervecerías en Buenos Aires, una por zona #Shorts",
+    "description": "Cuatro cervecerías de Buenos Aires para un sábado: Buller (Recoleta), el primer brewpub de la ciudad; Rabieta (Palermo), con más de veinte estilos propios; Hormiga Negra (Almagro), bar de cerveza propia; y Cervecería Untertürkheim (San Telmo), de temática alemana. Todas: https://www.chehagamos.com/lugares/tipo/cervecerias\n\n#buenosaires #cerveceria"
+  },
+  "facebook": {
+    "text": "4 cervecerías de Buenos Aires, una por zona, para la birra de este sábado:\n\n🍺 Buller, Recoleta: el primer brewpub de la ciudad, con terraza frente al cementerio\n🐎 Rabieta, Palermo: más de veinte estilos propios dentro del café La París\n🎶 Hormiga Negra, Almagro: bar de cerveza propia y buena música\n🥨 Untertürkheim, San Telmo: temática alemana y una colección de vasos y botas\n\n¿Cuál te queda cerca? Todas: https://www.chehagamos.com/lugares/tipo/cervecerias"
+  }
+}

@@ -1,0 +1,11 @@
+{
+  "fotos": [
+    {
+      "photo": "/fotos/libres/px-48473-palermo-buenos-aires.jpg",
+      "source": "1920×1080",
+      "upscale": 0.56,
+      "mode": "enmarcada"
+    }
+  ],
+  "maxUpscale": 1.15
+}
