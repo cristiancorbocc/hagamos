@@ -1,12 +1,28 @@
 {
-  "fetchedAt": "2026-12-05T21:28:39.531Z",
+  "fetchedAt": "2026-12-05T21:43:29.192Z",
   "account": {
     "id": "17841440453287173",
     "followers_count": 5,
     "follows_count": 2,
-    "media_count": 20
+    "media_count": 21
   },
   "media": [
+    {
+      "id": "18010564454790655",
+      "caption": "Sábado a la noche en grupo en Buenos Aires: stand-up o recital.\n\n😂 Paseo La Plaza, Corrientes: la mayor cantidad de funciones de stand-up de la ciudad (los sáb",
+      "comments_count": 0,
+      "like_count": 0,
+      "media_type": "VIDEO",
+      "permalink": "https://www.instagram.com/reel/DglPvTYToFw/",
+      "timestamp": "2026-12-05T21:29:06+0000",
+      "insights": {
+        "reach": 0,
+        "views": 0,
+        "saved": 0,
+        "shares": 0,
+        "total_interactions": 0
+      }
+    },
     {
       "id": "18032040452877583",
       "caption": "4 cervecerías de Buenos Aires, una por zona, para la birra de este sábado:\n\n🍺 Buller, Recoleta: el primer brewpub de la ciudad, con terraza frente al cementeri",
@@ -32,8 +48,8 @@
       "permalink": "https://www.instagram.com/reel/Dgk7JBiAVrN/",
       "timestamp": "2026-12-05T18:29:18+0000",
       "insights": {
-        "reach": 16,
-        "views": 24,
+        "reach": 17,
+        "views": 25,
         "saved": 1,
         "shares": 0,
         "total_interactions": 3
@@ -64,8 +80,8 @@
       "permalink": "https://www.instagram.com/reel/DgkY0bXNIqJ/",
       "timestamp": "2026-12-05T13:29:21+0000",
       "insights": {
-        "reach": 82,
-        "views": 94,
+        "reach": 84,
+        "views": 98,
         "saved": 1,
         "shares": 0,
         "total_interactions": 2
@@ -112,7 +128,7 @@
       "permalink": "https://www.instagram.com/reel/Dgi9276OAfJ/",
       "timestamp": "2026-12-05T00:14:20+0000",
       "insights": {
-        "reach": 85,
+        "reach": 86,
         "views": 104,
         "saved": 2,
         "shares": 0,
@@ -128,7 +144,7 @@
       "permalink": "https://www.instagram.com/reel/Dgi9nWUhDmM/",
       "timestamp": "2026-12-05T00:12:25+0000",
       "insights": {
-        "reach": 60,
+        "reach": 61,
         "views": 72,
         "saved": 1,
         "shares": 0,
@@ -240,8 +256,8 @@
       "permalink": "https://www.instagram.com/reel/DggOe3chY75/",
       "timestamp": "2026-12-03T22:42:06+0000",
       "insights": {
-        "reach": 156,
-        "views": 194,
+        "reach": 159,
+        "views": 195,
         "saved": 2,
         "shares": 0,
         "total_interactions": 6
@@ -309,22 +325,6 @@
         "saved": 0,
         "shares": 0,
         "total_interactions": 1
-      }
-    },
-    {
-      "id": "17902847694393871",
-      "caption": "5 planes en Buenos Aires que no son un museo 👇\n\n🏎️ Karting en Villa Riachuelo\n🔐 Escape room en Palermo\n🤸 Trampolines en Belgrano\n🎷 Jazz en vivo en Palermo\n",
-      "comments_count": 0,
-      "like_count": 0,
-      "media_type": "CAROUSEL_ALBUM",
-      "permalink": "https://www.instagram.com/p/DgdULI6lvf-/",
-      "timestamp": "2026-12-02T19:33:38+0000",
-      "insights": {
-        "reach": 4,
-        "views": 7,
-        "saved": 0,
-        "shares": 0,
-        "total_interactions": 0
       }
     }
   ]
