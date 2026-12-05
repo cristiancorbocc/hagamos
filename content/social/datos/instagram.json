@@ -1,5 +1,5 @@
 {
-  "fetchedAt": "2026-12-05T20:51:41.951Z",
+  "fetchedAt": "2026-12-05T21:28:39.531Z",
   "account": {
     "id": "17841440453287173",
     "followers_count": 5,
@@ -27,16 +27,16 @@
       "id": "18383674663243127",
       "caption": "Hoy sábado 5/12, 3 planes para esta tarde en Buenos Aires:\n\n🕓 16 h: recorrido público en el Museo Moderno (San Telmo), gratis y sin inscripción\n🎸 18 h: Sonido",
       "comments_count": 0,
-      "like_count": 1,
+      "like_count": 2,
       "media_type": "VIDEO",
       "permalink": "https://www.instagram.com/reel/Dgk7JBiAVrN/",
       "timestamp": "2026-12-05T18:29:18+0000",
       "insights": {
-        "reach": 15,
-        "views": 20,
-        "saved": 0,
+        "reach": 16,
+        "views": 24,
+        "saved": 1,
         "shares": 0,
-        "total_interactions": 1
+        "total_interactions": 3
       }
     },
     {
@@ -64,8 +64,8 @@
       "permalink": "https://www.instagram.com/reel/DgkY0bXNIqJ/",
       "timestamp": "2026-12-05T13:29:21+0000",
       "insights": {
-        "reach": 80,
-        "views": 90,
+        "reach": 82,
+        "views": 94,
         "saved": 1,
         "shares": 0,
         "total_interactions": 2
@@ -80,7 +80,7 @@
       "permalink": "https://www.instagram.com/reel/DgkIxXdhJhq/",
       "timestamp": "2026-12-05T11:09:03+0000",
       "insights": {
-        "reach": 114,
+        "reach": 115,
         "views": 128,
         "saved": 1,
         "shares": 0,
@@ -112,8 +112,8 @@
       "permalink": "https://www.instagram.com/reel/Dgi9276OAfJ/",
       "timestamp": "2026-12-05T00:14:20+0000",
       "insights": {
-        "reach": 80,
-        "views": 101,
+        "reach": 85,
+        "views": 104,
         "saved": 2,
         "shares": 0,
         "total_interactions": 5
@@ -128,8 +128,8 @@
       "permalink": "https://www.instagram.com/reel/Dgi9nWUhDmM/",
       "timestamp": "2026-12-05T00:12:25+0000",
       "insights": {
-        "reach": 59,
-        "views": 71,
+        "reach": 60,
+        "views": 72,
         "saved": 1,
         "shares": 0,
         "total_interactions": 1
@@ -240,8 +240,8 @@
       "permalink": "https://www.instagram.com/reel/DggOe3chY75/",
       "timestamp": "2026-12-03T22:42:06+0000",
       "insights": {
-        "reach": 155,
-        "views": 189,
+        "reach": 156,
+        "views": 194,
         "saved": 2,
         "shares": 0,
         "total_interactions": 6
