@@ -96,7 +96,7 @@ describe('páginas y metadatos', () => {
       ['/quienes-somos', 'quienes-somos.html'],
       ['/privacidad', 'privacidad.html'],
       ['/terminos', 'terminos.html'],
-      ['/fotografos', 'fotografos.html'],
+      ['/fotosbuenosaires', 'fotosbuenosaires.html'],
       ['/en', 'en.html'],
       ['/arma-tu-salida', 'arma-tu-salida.html'],
       ['/recorridos', 'recorridos.html'],

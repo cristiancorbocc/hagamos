@@ -45,17 +45,17 @@ python scripts/visual/generate_video.py --reconstruir
 ```
 
 ## Fotos que nos mandan fotógrafos
-La convocatoria está en www.chehagamos.com/fotografos. Se llega desde el pie del sitio; no está en el menú.
+La convocatoria está en www.chehagamos.com/fotosbuenosaires. Se llega desde el pie del sitio; no está en el menú.
 
 **Antes de cargar una foto**, alguien lee el mail y confirma tres cosas:
 - que el fotógrafo escribió la frase de aceptación;
 - qué lugar y barrio es cada foto;
-- cómo quiere figurar.
+- cómo quiere figurar, su Instagram y su portfolio (los dos son obligatorios).
 
 **Para cargarla:**
 ```
-python scripts/visual/fotos_recibidas.py --archivo <foto> --id fotografo-<nombre>-<lugar> --autor "<nombre o @usuario>" \
-    --autor-url <https://...> --tema "<qué muestra>" --barrio <barrio> --lugar-real --aceptado <AAAA-MM-DD del mail>
+python scripts/visual/fotos_recibidas.py --archivo <foto> --id fotografo-<nombre>-<lugar> --autor "<nombre>" \
+    --instagram https://www.instagram.com/<usuario>/ --portfolio <https://...> --tema "<qué muestra>" --barrio <barrio> --lugar-real --aceptado <AAAA-MM-DD del mail>
 ```
 
 **Qué hace el script:**

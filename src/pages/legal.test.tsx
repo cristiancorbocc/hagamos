@@ -14,13 +14,13 @@ describe('páginas de confianza', () => {
   it('rutas propias', () => {
     expect(matchRoute('/privacidad')).toEqual({ name: 'legal', page: 'privacidad' });
     expect(matchRoute('/quienes-somos')).toEqual({ name: 'legal', page: 'quienes-somos' });
-    expect(matchRoute('/fotografos')).toEqual({ name: 'legal', page: 'fotografos' });
+    expect(matchRoute('/fotosbuenosaires')).toEqual({ name: 'legal', page: 'fotosbuenosaires' });
   });
 
   it('fotógrafos: qué buscamos, cómo mandar, el crédito y las condiciones; se llega desde el pie, no desde el menú', () => {
-    renderAt('/fotografos');
+    renderAt('/fotosbuenosaires');
     expect(screen.getByRole('heading', { level: 1 })).toHaveTextContent('Mandanos tus fotos de Buenos Aires');
-    for (const name of ['Qué fotos buscamos', 'Cómo mandarlas', 'Qué ganás', 'Condiciones de uso de tus fotos'])
+    for (const name of ['Qué fotos buscamos', 'Cómo mandarlas', 'Qué ganás', 'Términos y condiciones para fotógrafos'])
       expect(screen.getByRole('heading', { name })).toBeInTheDocument();
     expect(screen.getByRole('link', { name: 'chehagamos@gmail.com' })).toHaveAttribute(
       'href',
@@ -28,6 +28,10 @@ describe('páginas de confianza', () => {
     );
     expect(screen.getByText(/no pagamos por las fotos/)).toBeInTheDocument();
     expect(screen.getByText(/en un plazo de 7 días/)).toBeInTheDocument();
+    expect(screen.getByText('No hace falta que sean fotos artísticas.')).toBeInTheDocument();
+    expect(screen.getByText(/Sin esa frase no podemos usar las fotos/)).toBeInTheDocument();
+    expect(screen.getByText(/combinarlas con otras imágenes/)).toBeInTheDocument();
+    expect(screen.getByText('tu Instagram y el link a tu portfolio')).toBeInTheDocument();
     expect(screen.getByRole('contentinfo')).toContainElement(screen.getByRole('link', { name: 'Mandanos tus fotos' }));
     expect(screen.getByRole('navigation', { name: 'Principal' })).not.toHaveTextContent('Mandanos tus fotos');
   });

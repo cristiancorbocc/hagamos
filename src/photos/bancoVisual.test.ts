@@ -10,6 +10,8 @@ type Fuente = {
   origen: string;
   url_descarga: string | null;
   permiso?: { aceptado: string; condiciones: string; version: string };
+  instagram?: string;
+  portfolio?: string;
   pagina: string;
   autor: string;
   licencia: string;
@@ -49,7 +51,7 @@ const RESOLUCION: Record<string, string> = { '9x16': '1080x1920', '4x5': '1080x1
 const MARCA = ['#ff4a1c', '#121212', '#fff7f2', '#ffc21a'];
 const ESTETICAS = ['golden-recoleta', 'nocturno-corrientes', 'editorial-palermo'];
 
-describe('fotos de fotógrafos (chehagamos.com/fotografos)', () => {
+describe('fotos de fotógrafos (chehagamos.com/fotosbuenosaires)', () => {
   it('el script usa la misma versión de las condiciones que muestra la página', () => {
     const pagina = /FOTOGRAFOS_VERSION = '([\d-]+)'/.exec(readFileSync('src/pages/LegalPages.tsx', 'utf8'))?.[1];
     const script = /VERSION_CONDICIONES = "([\d-]+)"/.exec(readFileSync('scripts/visual/fotos_recibidas.py', 'utf8'))?.[1];
@@ -63,12 +65,14 @@ describe('banco visual de Buenos Aires (catálogo)', () => {
     expect(catalogo.fuentes.length).toBeGreaterThan(0);
     for (const f of catalogo.fuentes) {
       if (f.origen === 'fotografo') {
-        // Fotos que nos mandan (chehagamos.com/fotografos): permiso por escrito, crédito siempre, nada de su mail.
-        expect(f.permiso?.condiciones, f.id).toBe('https://www.chehagamos.com/fotografos');
+        // Fotos que nos mandan (chehagamos.com/fotosbuenosaires): permiso por escrito, crédito siempre, nada de su mail.
+        expect(f.permiso?.condiciones, f.id).toBe('https://www.chehagamos.com/fotosbuenosaires');
         expect(f.permiso?.aceptado, f.id).toMatch(/^\d{4}-\d{2}-\d{2}$/);
         expect(f.requiere_credito, f.id).toBe(true);
         expect(f.credito, f.id).toMatch(/^Foto: .+/);
         expect(f.pagina, f.id).toMatch(/^https:\/\//);
+        expect(f.instagram, `${f.id}: Instagram obligatorio`).toMatch(/^https:\/\/www\.instagram\.com\/[A-Za-z0-9._]+\/$/);
+        expect(f.portfolio, `${f.id}: portfolio obligatorio`).toMatch(/^https:\/\//);
         expect(JSON.stringify(f), `${f.id}: el mail del fotógrafo no va al repo`).not.toMatch(/[a-z0-9._%+-]+@[a-z0-9-]+\.[a-z]{2,}/i);
         continue;
       }

@@ -1,9 +1,10 @@
 #!/usr/bin/env python3
-"""Fotos que nos mandan fotógrafos (www.chehagamos.com/fotografos) → banco visual de Buenos Aires.
+"""Fotos que nos mandan fotógrafos (www.chehagamos.com/fotosbuenosaires) → banco visual de Buenos Aires.
 
 Antes de correr esto, una persona ya leyó el mail y confirmó dos cosas:
 - el fotógrafo escribió la frase de aceptación ("Soy autor de estas fotos y acepto las condiciones...");
-- dijo qué lugar y barrio es cada foto, y cómo quiere figurar.
+- dijo qué lugar y barrio es cada foto, cómo quiere figurar, su Instagram y su portfolio (los dos son obligatorios:
+  se comparten en cada comunicación que usa la foto).
 
 Qué hace con cada foto:
 1. **Revisa el archivo**: tiene que ser una foto de verdad (JPEG, PNG o WebP mirados en los bytes) de 40 MB como
@@ -17,7 +18,7 @@ Qué hace con cada foto:
    - la de resguardo, en banco-visual-ba/recibidas/<id>.jpg (no se puede volver a bajar de ningún lado: hacer copia
      de esta carpeta).
 5. **La anota en banco-visual-ba/catalogo.json** como fuente con:
-   - `origen: "fotografo"` y crédito obligatorio ("Foto: <nombre>");
+   - `origen: "fotografo"`, su Instagram, su portfolio y el crédito obligatorio ("Foto: <nombre> (@usuario)");
    - el permiso: fecha y versión de las condiciones aceptadas.
 
    El mail del fotógrafo NO se guarda en el repo.
@@ -30,7 +31,8 @@ Si el fotógrafo pide retirarla (condición 7: hay 7 días):
 
 Uso:
   python scripts/visual/fotos_recibidas.py --archivo ~/Downloads/IMG_1234.jpg --id fotografo-juanperez-violetas \\
-      --autor "Juan Pérez" --autor-url https://www.instagram.com/juanperez/ --tema "Salón de Las Violetas" \\
+      --autor "Juan Pérez" --instagram https://www.instagram.com/juanperez/ --portfolio https://juanperez.com \\
+      --tema "Salón de Las Violetas" \\
       --barrio Almagro --lugar-real --aceptado 2026-12-06
   python scripts/visual/fotos_recibidas.py --retirar fotografo-juanperez-violetas
 """
@@ -50,7 +52,7 @@ import ba_visual as bv  # noqa: E402
 from PIL import Image, ImageOps  # noqa: E402
 
 RECIBIDAS = bv.BANCO / "recibidas"
-CONDICIONES = "https://www.chehagamos.com/fotografos"
+CONDICIONES = "https://www.chehagamos.com/fotosbuenosaires"
 # La misma versión que muestra la página (src/pages/LegalPages.tsx, FOTOGRAFOS_VERSION).
 VERSION_CONDICIONES = "2026-12-05"
 MAX_BYTES = 40 * 1024 * 1024
@@ -102,8 +104,12 @@ def medir(img: Image.Image, ruta_tmp: Path) -> tuple[dict, str | None]:
 def recibir(a: argparse.Namespace) -> None:
     if not re.fullmatch(r"fotografo-[a-z0-9-]+", a.id):
         raise SystemExit("El id va en minúsculas y empieza con 'fotografo-' (ej.: fotografo-juanperez-violetas).")
-    if not a.autor_url.startswith("https://"):
-        raise SystemExit("--autor-url tiene que ser un link https (su Instagram o su web).")
+    m = re.fullmatch(r"https://(?:www\.)?instagram\.com/([A-Za-z0-9._]{1,30})/?", a.instagram or "")
+    if not m:
+        raise SystemExit("--instagram tiene que ser el link a su perfil: https://www.instagram.com/<usuario>/")
+    if not (a.portfolio or "").startswith("https://") or "instagram.com" in a.portfolio:
+        raise SystemExit("--portfolio tiene que ser un link https a su trabajo (web, Behance, Flickr...), distinto del Instagram.")
+    usuario = m.group(1)
     date.fromisoformat(a.aceptado)
     cat = bv.cargar_catalogo()
     if any(f["id"] == a.id for f in cat["fuentes"]):
@@ -122,9 +128,9 @@ def recibir(a: argparse.Namespace) -> None:
 
     fuente = {
         "id": a.id, "origen": "fotografo", "url_descarga": None, "archivo": bv.relativa(resguardo),
-        "pagina": a.autor_url, "autor": a.autor,
+        "pagina": a.portfolio, "autor": a.autor, "instagram": f"https://www.instagram.com/{usuario}/", "portfolio": a.portfolio,
         "licencia": f"Permiso de uso de Che, hagamos (condiciones {VERSION_CONDICIONES})",
-        "requiere_credito": True, "credito": f"Foto: {a.autor}",
+        "requiere_credito": True, "credito": f"Foto: {a.autor} (@{usuario})",
         "permiso": {"aceptado": a.aceptado, "condiciones": CONDICIONES, "version": VERSION_CONDICIONES},
         "tema": a.tema, "barrio": a.barrio, "foco": [0.5, 0.5], "lugar_real": bool(a.lugar_real), "apta": True,
         "revisada": str(date.today()), "nota": a.nota or "", "resolucion_origen": f"{ancho}x{alto}", "calidad": calidad,
@@ -157,11 +163,12 @@ def retirar(fid: str) -> None:
 
 def main() -> None:
     bv.consola_utf8()
-    p = argparse.ArgumentParser(description="Fotos de fotógrafos (chehagamos.com/fotografos) al banco visual.")
+    p = argparse.ArgumentParser(description="Fotos de fotógrafos (chehagamos.com/fotosbuenosaires) al banco visual.")
     p.add_argument("--archivo", help="la foto tal como llegó")
     p.add_argument("--id", help="fotografo-<nombre>-<lugar>")
     p.add_argument("--autor", help="cómo quiere figurar (nombre o @usuario)")
-    p.add_argument("--autor-url", help="link https a su Instagram o su web")
+    p.add_argument("--instagram", help="link a su perfil de Instagram (obligatorio)")
+    p.add_argument("--portfolio", help="link https a su portfolio: web, Behance, Flickr (obligatorio)")
     p.add_argument("--tema", help="qué muestra la foto")
     p.add_argument("--barrio")
     p.add_argument("--lugar-real", action="store_true", help="se reconoce el lugar")
@@ -172,7 +179,7 @@ def main() -> None:
     if a.retirar:
         retirar(a.retirar)
         return
-    faltan = [n for n in ("archivo", "id", "autor", "autor_url", "tema", "barrio", "aceptado") if not getattr(a, n)]
+    faltan = [n for n in ("archivo", "id", "autor", "instagram", "portfolio", "tema", "barrio", "aceptado") if not getattr(a, n)]
     if faltan:
         raise SystemExit("Faltan datos: " + ", ".join("--" + n.replace("_", "-") for n in faltan))
     recibir(a)
