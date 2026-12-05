@@ -1,0 +1,84 @@
+{
+  "date": "2026-12-06",
+  "publishAt": "10:30",
+  "pillar": "Cultura",
+  "estilo": "naranja",
+  "link": "https://www.chehagamos.com/lugares/tipo/museos",
+  "sources": [
+    "src/places/places.ts#museo-fernandez-blanco",
+    "src/places/places.ts#museo-xul-solar",
+    "src/places/places.ts#museo-casa-gardel",
+    "src/places/places.ts#museo-larreta"
+  ],
+  "experimento": {
+    "hipotesis": "Un carrusel de museos-casa poco conocidos se guarda más que los museos de siempre, porque ofrece algo nuevo para el domingo.",
+    "cambio": "Carrusel de museos que son casas, con un dato para elegir en cada placa, a las 10:30"
+  },
+  "slides": [
+    {
+      "kind": "cover",
+      "title": "Domingo de museos: 3 casas que no son las de siempre",
+      "subtitle": "Guardalo y elegí",
+      "photo": "/lugares/museo-larreta.webp",
+      "credit": "Foto: Roberto Fiadone / Wikimedia Commons (CC BY-SA 3.0)"
+    },
+    {
+      "kind": "item",
+      "title": "Museo Fernández Blanco",
+      "lines": [
+        "Retiro: platería colonial y arte hispanoamericano.",
+        "En el Palacio Noel, una casona neocolonial con jardín propio."
+      ],
+      "photo": "/lugares/museo-fernandez-blanco.webp",
+      "credit": "Foto: Jordan Rutenberg / Wikimedia Commons (CC BY-SA 4.0)"
+    },
+    {
+      "kind": "item",
+      "title": "Museo Xul Solar",
+      "lines": [
+        "Recoleta: la casa de Xul Solar, con sus pinturas, inventos y juegos.",
+        "Un edificio tan original como su obra."
+      ],
+      "photo": "/lugares/museo-xul-solar.webp",
+      "credit": "Foto: Roberto Fiadone / Wikimedia Commons (CC BY-SA 4.0)"
+    },
+    {
+      "kind": "item",
+      "title": "Museo Casa Carlos Gardel",
+      "lines": [
+        "Balvanera: la casa donde vivió Gardel, en el barrio del Abasto.",
+        "Entre fileteados y tango."
+      ],
+      "photo": "/lugares/museo-casa-gardel.webp",
+      "credit": "Foto: Roberto Fiadone / Wikimedia Commons (CC BY-SA 4.0)"
+    },
+    {
+      "kind": "closing",
+      "title": "¿Cuál elegís?",
+      "subtitle": "Mandáselo a quien venga. Más museos en chehagamos.com"
+    }
+  ],
+  "instagram": {
+    "format": "reel",
+    "caption": "Domingo de museos en Buenos Aires: 3 casas que no son las de siempre.\n\n🏛️ Museo Fernández Blanco, Retiro: platería colonial y arte hispanoamericano en el Palacio Noel\n🎨 Museo Xul Solar, Recoleta: la casa del artista, con sus pinturas, inventos y juegos\n🎶 Museo Casa Carlos Gardel, Balvanera: la casa donde vivió Gardel, entre fileteados y tango\n\n¿Cuál elegís? Guardalo y mandáselo a quien venga.\n\nMás museos en chehagamos.com (link en la bio).\n\n#buenosaires #museos #domingo #quehacerenbuenosaires",
+    "alt": [
+      "Casona del Museo Larreta, con el título: Domingo de museos, 3 casas que no son las de siempre.",
+      "Museo Fernández Blanco, en Retiro.",
+      "Museo Xul Solar, en Recoleta.",
+      "Museo Casa Carlos Gardel, en Balvanera.",
+      "Cierre: ¿cuál elegís? Más museos en chehagamos.com."
+    ]
+  },
+  "tiktok": {
+    "format": "photo",
+    "title": "Guardalo: 3 museos-casa para un domingo en Buenos Aires",
+    "caption": "Domingo de museos en Buenos Aires: Museo Fernández Blanco, Museo Xul Solar y Museo Casa Carlos Gardel. ¿Cuál elegís? Guardalo. Más en chehagamos.com #buenosaires #museos #quehacerenbuenosaires"
+  },
+  "youtube": {
+    "title": "3 museos-casa de Buenos Aires para un domingo #Shorts",
+    "description": "Tres museos que son casas, en Buenos Aires: el Museo Fernández Blanco (Retiro), el Museo Xul Solar (Recoleta) y el Museo Casa Carlos Gardel (Balvanera). Más museos: https://www.chehagamos.com/lugares/tipo/museos\n\n#buenosaires #museos"
+  },
+  "facebook": {
+    "text": "Domingo de museos en Buenos Aires: 3 casas que no son las de siempre.\n\n🏛️ Museo Fernández Blanco, Retiro: platería colonial y arte hispanoamericano en el Palacio Noel\n🎨 Museo Xul Solar, Recoleta: la casa del artista, con sus pinturas, inventos y juegos\n🎶 Museo Casa Carlos Gardel, Balvanera: la casa donde vivió Gardel, entre fileteados y tango\n\n¿Cuál elegís? Más museos: https://www.chehagamos.com/lugares/tipo/museos"
+  }
+}

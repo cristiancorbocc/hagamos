@@ -24,6 +24,16 @@ Reglas:
 - Solo colores de la marca.
 - Si el banco de Pexels no tiene fotos que muestren lo que dice un video, esa parada va como puerta (solo en `lista`). Si no alcanza, la pieza va en placas con fotos del sitio, con el mismo tema y el mismo turno.
 
+## 2026-12-05
+
+**social-media-manager (acta, corrida de las 06:00):** se armaron los 8 turnos del plan del dueño; no se llamó a los especialistas (corrida corta, el jefe hizo cada paso). Cambios respecto del plan y por qué:
+- 08:00: iba `lista` de cafés de especialidad; `variedad.mjs` no deja una tercera lista seguida y el banco de Pexels no tiene fotos de cafés de acá, así que salió en placas con cafés notables (La Ideal, Margot, Oviedo, Homero Manzi), con fotos del sitio.
+- 18:30: iba escape rooms; las fotos de esos lugares son ilustrativas (de otras ciudades), así que no se usaron. Salió "stand-up o recital" con salas del sitio y un evento verificado del 05/12.
+- 12:30 versus de categorías (bodegón o parrilla): el banco no tiene fotos de bodegones; la parte del bodegón lleva una sola foto (tango frente a un bodegón).
+- 22:00 `foco` en Bar Sur (el banco tiene su fachada y tango en bares). 20:30 pizzerías con el ranking de Google Trends del 04/12; las 5 paradas van como puerta (sin fotos de esos locales).
+- Mañana 06/12: 08:00 lista de 5 cafés de especialidad y 10:30 carrusel de museos-casa.
+- Pedido al curador y a diseño: fotos reales de Buenos Aires para bodegones, parrillas, cervecerías, cafés de especialidad y juegos (hoy son el hueco que más limita los videos).
+
 ## 2026-12-03
 
 **social-media-manager:** Arranca el equipo. Pedidos del dueño para hoy:

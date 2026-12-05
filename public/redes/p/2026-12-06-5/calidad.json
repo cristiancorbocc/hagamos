@@ -1,0 +1,29 @@
+{
+  "fotos": [
+    {
+      "photo": "/lugares/museo-larreta.webp",
+      "source": "2664×1774",
+      "upscale": 0.76,
+      "mode": "sangre"
+    },
+    {
+      "photo": "/lugares/museo-fernandez-blanco.webp",
+      "source": "3840×2560",
+      "upscale": 0.28,
+      "mode": "sangre"
+    },
+    {
+      "photo": "/lugares/museo-xul-solar.webp",
+      "source": "3840×2777",
+      "upscale": 0.28,
+      "mode": "sangre"
+    },
+    {
+      "photo": "/lugares/museo-casa-gardel.webp",
+      "source": "3039×2456",
+      "upscale": 0.36,
+      "mode": "sangre"
+    }
+  ],
+  "maxUpscale": 1.15
+}
