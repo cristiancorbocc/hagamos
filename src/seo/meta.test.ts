@@ -257,6 +257,8 @@ describe('títulos para Google', () => {
     expect(seoTitle('Recoleta', 'Agenda', 'Che, hagamos')).toBe('Recoleta · Agenda · Che, hagamos');
     const long = 'Festival de jazz en el Anfiteatro del Parque Centenario con bandas invitadas';
     expect(seoTitle(long, 'Agenda', 'Che, hagamos')).toBe('Festival de jazz en el Anfiteatro del Parque Centenario con bandas…');
+    // el "&" se escapa como &amp; en el HTML y ocupa 5 caracteres
+    expect(seoTitle('Prez Jazz & Music Club: qué es, qué hacer y cómo llegar', 'Che, hagamos').replace(/&/g, '&amp;').length).toBeLessThanOrEqual(70);
     expect(seoTitle(['Un título largo de verdad para probar la alternativa más corta, sí', 'Corto'], 'Che, hagamos')).toBe(
       'Un título largo de verdad para probar la alternativa más corta, sí',
     );

@@ -521,7 +521,7 @@ export const PLACE_DETAILS: Readonly<Record<string, PlaceDetail>> = {
   'museo-xul-solar': {
     about: 'El museo funciona en la casa donde vivió Xul Solar, pintor y amigo de Borges, con un interior de niveles y escaleras pensado para su obra. Muestra pinturas, objetos e inventos. Ideal para curiosos del arte argentino.',
     tip: 'Hacé la visita guiada: sin ella se pierden los juegos de palabras y los idiomas inventados que esconde cada cuadro.',
-    source: 'https://www.xulsolar.org.ar/prensa/Actividades-0526.pdf',
+    source: 'https://www.xulsolar.org.ar/',
   },
   'museo-arte-decorativo': {
     about: 'El museo ocupa el Palacio Errázuriz, una residencia de principios del siglo XX con salones decorados en distintos estilos europeos. Muestra arte decorativo, pintura y objetos de época, y suma muestras que cruzan arte, diseño y oficios.',

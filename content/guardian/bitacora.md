@@ -2,6 +2,13 @@
 
 Lo más nuevo arriba. Cada entrada: qué se arregló, qué quedó pendiente y por qué. Lo que necesita al dueño empieza con "👤 Para el dueño:".
 
+## Guardián (2026-12-05) — sábado (nube)
+- Reporte del robot (04/12): 634 páginas, 2 problemas. Arreglado: el título de /lugares/prez-jazz-club medía 74 caracteres porque el "&" se escapa como `&amp;` en el HTML; `seoTitle` ahora cuenta el "&" como 5 (con test) y ese título quedó en 56.
+- Fuente caída: museo-xul-solar (PDF de prensa 404) → reemplazada por la home oficial xulsolar.org.ar (responde 200). Virasoro Bar no respondió (timeout): se mira solo si se repite.
+- Lugares volátiles: ninguno pasa de 25 días (los más viejos son del 02/12). Nada que re-verificar.
+- `npm run check` fallaba por ortografía en los textos de redes (hashtags y usuarios como #cafes, #standup, @cafesdebuenosaires, "animás"): sumadas a `.cspell/palabras.txt` sin tocar content/social/. Después, check en verde.
+- Control del sábado (capturas del celular): no se pudo; `qa:visual` no corre en esta sesión (Chromium de Playwright no instalado y sin descarga). Queda para la próxima.
+
 ## Guardián (2026-12-04) — viernes (nube)
 - Reporte del robot (03/12): 370 páginas, 0 problemas de página, 0 links rotos, 0 imágenes rotas, 0 fuentes caídas, 0 lentas. Nada para arreglar.
 - Lugares volátiles: los 158 con fecha `verified` son del 02 o 03/12; ninguno llega a 25 días, no hay nada que re-verificar todavía.

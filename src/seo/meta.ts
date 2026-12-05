@@ -59,12 +59,14 @@ export const MAX_TITLE = 70;
  * con los agregados ("Agenda", la marca), y suelta primero los agregados del final. Si ni el texto solo entra,
  * lo corta en una palabra con "…".
  */
+const titleLen = (t: string) => t.length + (t.match(/&/g)?.length ?? 0) * 4; // en el HTML, "&" ocupa 5 caracteres (&amp;)
+
 export function seoTitle(main: string | string[], ...tail: string[]): string {
   const mains = Array.isArray(main) ? main : [main];
   for (const m of mains) {
     for (let n = tail.length; n >= 0; n--) {
       const t = [m, ...tail.slice(0, n)].join(' · ');
-      if (t.length <= MAX_TITLE) return t;
+      if (titleLen(t) <= MAX_TITLE) return t;
     }
   }
   const last = mains[mains.length - 1] ?? '';
