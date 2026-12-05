@@ -14,9 +14,10 @@ El dueño aprobó esta grilla el 04/12 a la noche ("Espectacular"). La rutina de
 | 15:30 | 2026-12-05-6 | "Qué hay hoy sábado en la agenda" (solo actividades verificadas del 05/12) | Carrusel en TikTok | /agenda/hoy |
 | 17:30 | 2026-12-05-2 | "Birra de sábado: 4 cervecerías por zona" | Video Remotion `lista` | /lugares/tipo/cervecerias |
 | 18:30 | 2026-12-05-7 | Escape rooms y juegos para ir en grupo | Carrusel en TikTok | /lugares/tipo/juegos-y-escape-rooms |
-| 20:30 | 2026-12-05-8 | "5 pizzerías porteñas para esta noche" (elegidas por nosotros, SIN ranking ni números) | Video Remotion `lista` | /lugares/tipo/pizzerias |
+| 20:30 | 2026-12-05-8 | "5/12: las 5 pizzerías más buscadas en Google en 2026" (Güerrín, El Cuartito, La Mezzetta, San Carlos, El Fortín, en ese orden; datos en `content/research/rankings/2026-12-04-pizzerias-google-trends.json`) | Video Remotion `lista` (las paradas sin foto van como puerta) | /lugares/tipo/pizzerias |
 | 22:00 | 2026-12-05-4 | "Sábado tarde: milongas y bares de jazz" | Video Remotion `foco` (un lugar, 4 fotos, 3 datos) | /lugares/tipo/milongas |
 
+- **Juego con la fecha** (dueño, 04/12: "hoy es 6 de diciembre, y te doy 6 lugares... podemos ser divertidos"): la de las 20:30 juega con el 5/12 → 5 pizzerías. El ranking es el de Google Trends de la Ciudad (01/01 al 04/12/2026, Güerrín = 100: El Cuartito 34, La Mezzetta 13, San Carlos 10, El Fortín 2). En pantalla va como "las más buscadas en Google en 2026" y en `sources` va el link de Trends. No poner los índices en pantalla salvo el de Güerrín = 100 si suma.
 Reglas:
 - Para el que vive acá.
 - Nada de "gratis": el 04/12 ya salieron dos.

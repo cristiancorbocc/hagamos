@@ -74,6 +74,10 @@ Siempre en las 4 redes. Los cupos de abajo (carruseles, videos, palancas) se aju
   solo de vez en cuando. Rankings con números ("las 5 parrillas con más de 1000 reseñas en Google Maps", "las pizzerías
   más buscadas en Google Trends 2026") valen si cada número está verificado, con fecha y fuente, y el lugar está en el
   sitio; si no, primero se suma al sitio (`hagamos-lugares`) y después va a redes.
+- **Números que la gente quiere** (dueño, 04/12/2026: "a las personas les gustan los datos", "es divertido usar números… jugar con los números del día"):
+  - **El número del día**: al menos una pieza por día juega con la fecha ("5/12: 5 pizzerías", "6/12: 6 planes"). La cantidad de lugares coincide con el día del mes cuando el número entra en un video (hasta 8); si no, con otra cifra del día.
+  - **Rankings con datos**: Google Trends de la Ciudad (los temas de Google, que suman todas las formas de escribir el nombre, comparados de a 5 con un ancla y con el promedio del período) o Google Maps (puntaje y cantidad de reseñas: solo los números, nunca sus fotos ni textos de reseñas). Cada ranking se guarda primero en `content/research/rankings/<fecha>-<tema>.json` con método, links y fecha, y se vuelve a medir el día que sale. Todos los lugares del ranking tienen que estar en el sitio: si falta alguno, primero se suma (`hagamos-lugares`).
+- **Algo nuevo cada tanto** (dueño, 04/12/2026: el karting "tuvo mucho engagement… es algo nuevo, novedoso"): por semana, al menos 2 piezas de algo que nadie espera de una guía (karting, escape rooms, simuladores, tiro con arco, kayak, parapente, clases raras, lugares nuevos que sumó el curador). Se toman de lo último que entró al sitio.
 - **Temas, lugares y fotos**: ninguno se repite en el día ni en los últimos 14 días (`content/social/publicado/`).
 - **Por horario**: mañana (08:00, 10:30) para decidir el día; mediodía (12:30) juego o dato; tarde (15:30, 17:30)
   planes de hoy y esta noche; noche (18:30, 20:30, 22:00) para guardar, mandar al grupo y el finde. Jueves 17:30:

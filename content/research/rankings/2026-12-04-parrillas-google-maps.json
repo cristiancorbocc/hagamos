@@ -1,0 +1,24 @@
+{
+  "titulo": "Las parrillas mejor puntuadas de la Ciudad de Buenos Aires con más de 1000 reseñas en Google Maps",
+  "fuente": "Google Maps (puntaje y cantidad de reseñas visibles en la ficha; sin fotos)",
+  "consultado": "2026-12-04",
+  "metodo": [
+    "Búsquedas en Google Maps: 'parrillas en Ciudad de Buenos Aires' y 'parrilla en <zona>' para San Telmo/centro, Belgrano/Núñez, Caballito/Flores y Villa Urquiza/Devoto/Mataderos.",
+    "Filtro: categoría de Google 'Parrilla' (no 'Restaurante'), dentro de la Ciudad y con más de 1000 reseñas.",
+    "Orden: puntaje (Google lo redondea a un decimal) y, si empatan, más reseñas.",
+    "Cada ficha del top se abrió para confirmar categoría, dirección, puntaje y reseñas."
+  ],
+  "ranking": [
+    { "puesto": 1, "nombre": "Mago - Parrilla de Mercado", "puntaje": 4.9, "resenas": 2657, "direccion": "Monroe 1595", "barrio": "Belgrano", "maps": "https://www.google.com/maps/place/Mago+-+Parrilla+de+Mercado/@-34.553448,-58.4520963,17z", "enSitio": null },
+    { "puesto": 2, "nombre": "Boca de Lobo Caballito", "puntaje": 4.8, "resenas": 4578, "direccion": "Méndez de Andés 652", "barrio": "Caballito", "maps": "https://www.google.com/maps/search/BOCA+DE+LOBO+Caballito+Buenos+Aires", "enSitio": null },
+    { "puesto": 3, "nombre": "Maure Parrilla", "puntaje": 4.8, "resenas": 3382, "direccion": "Av. Córdoba 6401", "barrio": "Chacarita", "maps": "https://www.google.com/maps/search/Maure+Parrilla+Buenos+Aires", "enSitio": null },
+    { "puesto": 4, "nombre": "Celia Parrilla Argentina", "puntaje": 4.8, "resenas": 1592, "direccion": "Thames 1699", "barrio": "Palermo", "maps": "https://www.google.com/maps/search/Celia+Parrilla+Argentina+Buenos+Aires", "enSitio": null },
+    { "puesto": 5, "nombre": "Parrilla Sanabria Palermo", "puntaje": 4.8, "resenas": 1001, "direccion": "Gascón 1488", "barrio": "Palermo", "maps": "https://www.google.com/maps/search/Parrilla+Sanabria+Palermo+Buenos+Aires", "enSitio": null }
+  ],
+  "afuera": [
+    { "nombre": "TOMAHAWK", "puntaje": 4.8, "resenas": 1530, "motivo": "Google lo clasifica como Restaurante" },
+    { "nombre": "Parrilla RO-MAR", "puntaje": 4.8, "resenas": 1344, "motivo": "Google lo clasifica como Restaurante" }
+  ],
+  "siguen": "4,7: Hierro Palermo (11.780), CAMPOBRAVO Caballito (4934), A Raja Cincha (4294), Hierro San Telmo (2079), Cachita (1682), Vitte Grill & Wine (1077).",
+  "limites": "Google Maps muestra hasta unas 120 fichas por búsqueda: es un relevamiento por zonas, no el padrón completo. Los puntajes cambian todos los días; Sanabria entra justo (1001). Volver a medir el día que se publica."
+}

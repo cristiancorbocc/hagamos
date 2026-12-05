@@ -1,0 +1,33 @@
+{
+  "titulo": "Las pizzerías más buscadas en Google en la Ciudad de Buenos Aires en 2026",
+  "fuente": "Google Trends",
+  "consultado": "2026-12-04",
+  "region": "Ciudad Autónoma de Buenos Aires (AR-C)",
+  "periodo": "2026-01-01 a 2026-12-04",
+  "metodo": [
+    "1) Temas y consultas relacionadas 'Principales' del término 'pizzería' (AR-C, 2026): https://trends.google.com/trends/explore?date=2026-01-01%202026-12-04&geo=AR-C&q=pizzer%C3%ADa&hl=es",
+    "2) Comparación directa de los temas de Google (entidades: suman todas las formas de escribir el nombre), de a 5 y siempre con Güerrín como ancla, promedio semanal del período.",
+    "3) Índice relativo: Güerrín = 100. Son proporciones de búsqueda, no cantidades absolutas."
+  ],
+  "comparaciones": [
+    "https://trends.google.com/trends/explore?date=2026-01-01%202026-12-04&geo=AR-C&q=%2Fg%2F1wc494km,%2Fg%2F1hc0rvt1n,%2Fg%2F1tlbqbg8,%2Fg%2F11kw4c1cn6,%2Fg%2F1td1r1vb&hl=es",
+    "https://trends.google.com/trends/explore?date=2026-01-01%202026-12-04&geo=AR-C&q=%2Fg%2F1wc494km,%2Fg%2F12vst65s0,%2Fg%2F11b6t7ytz3,%2Fg%2F11xh5rsbs9,%2Fg%2F1tgs2384&hl=es",
+    "https://trends.google.com/trends/explore?date=2026-01-01%202026-12-04&geo=AR-C&q=%2Fg%2F1wc494km,%2Fg%2F11f_j21sp7,%2Fg%2F1tdqpv2j,%2Fg%2F11f5hlsxlq&hl=es",
+    "https://trends.google.com/trends/explore?date=2026-01-01%202026-12-04&geo=AR-C&q=%2Fg%2F1wc494km,%2Fg%2F1w_vpgsm,%2Fg%2F11bxtxychw,%2Fg%2F1v1kr15n,%2Fg%2F1tlbqbg8&hl=es"
+  ],
+  "ranking": [
+    { "puesto": 1, "nombre": "Güerrín", "tema": "/g/1wc494km", "promedio": 24.1, "indice": 100, "enSitio": "guerrin" },
+    { "puesto": 2, "nombre": "El Cuartito", "tema": "/g/1hc0rvt1n", "promedio": 8.2, "indice": 34, "enSitio": "el-cuartito" },
+    { "puesto": 3, "nombre": "La Mezzetta", "tema": "/g/1tgs2384", "promedio": 3.1, "indice": 13, "enSitio": "la-mezzetta" },
+    { "puesto": 4, "nombre": "San Carlos Pizzería", "tema": "/g/1tlbqbg8", "promedio": 2.3, "indice": 10, "enSitio": "san-carlos" },
+    { "puesto": 5, "nombre": "El Fortín", "tema": "/g/1td1r1vb", "promedio": 0.4, "indice": 2, "enSitio": "el-fortin" }
+  ],
+  "despues": [
+    { "nombre": "Los Inmortales", "tema": "/g/1w_vpgsm", "promedio": 0.3 },
+    { "nombre": "Banchero", "tema": "/g/11kw4c1cn6", "promedio": 0.2 },
+    { "nombre": "El Corte", "tema": "/g/11b6t7ytz3", "promedio": 0.2 },
+    { "nombre": "Burgio", "tema": "/g/1tdqpv2j", "promedio": 0.2 },
+    { "nombre": "La Cueva", "tema": "/g/12vst65s0", "promedio": 0.1 }
+  ],
+  "limites": "Del 3.º puesto en adelante los valores son bajos y cercanos (el 5.º y el 6.º se separan por 0,1). Las cadenas (Kentucky, La Continental) quedan afuera porque Google las parte en un tema por local. Volver a medir antes de reutilizar el dato."
+}

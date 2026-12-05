@@ -155,6 +155,8 @@ export const PLACE_COORDS: Readonly<Record<string, readonly [number, number]>> =
   'burgio': [-34.558401, -58.459551],
   'la-mezzetta': [-34.578113, -58.460926],
   'pirilo': [-34.617577, -58.371712],
+  'san-carlos': [-34.615566, -58.429833],
+  'el-fortin': [-34.624274, -58.511659],
   'cadore': [-34.604173, -58.390652],
   'saverio': [-34.62395, -58.404204],
   'scannapieco': [-34.5832, -58.444723],

@@ -753,6 +753,16 @@ export const PLACE_DETAILS: Readonly<Record<string, PlaceDetail>> = {
     tip: 'Pedí una porción de muzzarella al molde con fainá. Ideal como pausa mientras recorrés la Feria de San Telmo.',
     source: 'https://www.canal26.com/turismo/2026/05/28/las-mejores-pizzerias-de-buenos-aires-en-2026-historia-precios-y-que-pedir-en-cada-una/',
   },
+  'san-carlos': {
+    about: 'Un clásico de Caballito abierto desde 1968 sobre la avenida Rivadavia, con una carta enorme y salón siempre en movimiento. La estrella es la pizza de 7 quesos, rellena y con bordes de queso, y las pizzas salen volando por el aire desde la cocina.',
+    tip: 'No toma reservas: andá temprano o a contraturno. Si van varios, pedí la de 7 quesos para compartir.',
+    source: 'https://www.canal26.com/turismo/2026/05/11/la-pizzeria-de-caballito-con-show-de-pizza-en-el-aire-donde-queda-y-cuanto-cuesta/',
+  },
+  'el-fortin': {
+    about: 'Emprendimiento familiar fundado en 1962 por Don Perfecto Purdón y seguido por su hijo y su nieto, en la esquina de Álvarez Jonte y Lope de Vega. La Legislatura porteña la declaró Sitio de Interés Cultural en 2006. Pizzas al molde muy cargadas y torta de ricota cocinada en horno a leña.',
+    tip: 'Probá la de anchoas o la fugazzeta y dejá lugar para la torta de ricota. Queda lejos del centro: combinalo con una vuelta por el oeste.',
+    source: 'https://turismo.buenosaires.gob.ar/es/otros-establecimientos/el-fort%C3%ADn',
+  },
   'cadore': {
     about: 'La fundó Silvestre Olivotti, de una familia que hacía helado artesanal en el norte de Italia desde 1881. Tiene más de 40 sabores y es un clásico para cerrar una salida al teatro por Corrientes.',
     tip: 'Pedí dulce de leche, la especialidad de la casa. Combinalo con una pizza en Corrientes y una función de teatro.',
