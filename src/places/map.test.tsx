@@ -49,7 +49,7 @@ describe('mapa', () => {
       </RouterProvider>,
     );
     expect(screen.getByRole('heading', { level: 1 })).toHaveTextContent('Mapa de planes en Buenos Aires');
-    expect(screen.getByRole('region', { name: /Mapa: \d+ lugares y \d+ actividades/ })).toBeInTheDocument();
+    expect(screen.getByRole('region', { name: /Mapa: \d+ lugares, \d+ escapadas y \d+ actividades/ })).toBeInTheDocument();
     expect(screen.getByRole('link', { name: 'Caminito' })).toBeInTheDocument();
     fireEvent.click(screen.getByRole('button', { name: 'Lugares' }));
     expect(screen.getByRole('button', { name: 'Lugares' })).toHaveAttribute('aria-pressed', 'true');
@@ -67,10 +67,10 @@ describe('mapa', () => {
       </RouterProvider>,
     );
     const n = PLACES.filter((p) => groupOf(p.kind) === 'comer' && PLACE_COORDS[p.id]).length;
-    expect(screen.getByRole('region', { name: `Mapa: ${n} lugares y 0 actividades de esta semana` })).toBeInTheDocument();
+    expect(screen.getByRole('region', { name: `Mapa: ${n} lugares, 0 escapadas y 0 actividades de esta semana` })).toBeInTheDocument();
     expect(screen.getByRole('button', { name: 'Comer' })).toHaveAttribute('aria-pressed', 'true');
     fireEvent.click(screen.getByRole('button', { name: 'Todos los tipos' }));
-    expect(screen.getByRole('region', { name: /Mapa: \d+ lugares y [1-9]\d* actividades/ })).toBeInTheDocument();
+    expect(screen.getByRole('region', { name: /Mapa: \d+ lugares, \d+ escapadas y [1-9]\d* actividades/ })).toBeInTheDocument();
     window.history.replaceState({}, '', '/');
   });
 

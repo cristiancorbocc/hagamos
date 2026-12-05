@@ -87,6 +87,11 @@ html.map-lock body {
   background: #1d1d1b;
 }
 
+.map-key--escapada {
+  background: #ffc21a;
+  border-color: #1d1d1b;
+}
+
 .map-dot {
   cursor: pointer;
   transition: stroke-width 0.15s;

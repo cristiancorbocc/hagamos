@@ -11,6 +11,8 @@ import { PLACE_COORDS } from '../places/coords';
 import { PLACES, type Place, PLACE_GROUPS, filterFromQuery, groupOf, type PlaceGroup } from '../places/places';
 import { placeMapUrl, placePath, placePhotoSrc } from '../places/paths';
 import { Link, useRouter } from '../router';
+import { ESCAPADAS, escapadaPath, tiempoLabel, type Escapada } from '../escapadas/escapadas';
+import { fotoEscapada, gancho } from '../escapadas/foto';
 
 // Mapa interactivo (dueño, 03/12/2026: "la UX del mapa es malísima"): se acerca con dos dedos o la rueda, se arrastra,
 // va a pantalla completa y cada punto abre un pop up con la info. Base de OpenStreetMap (Leaflet); sin pedir ubicación.
@@ -36,7 +38,19 @@ export interface VenuePin {
   venue: string;
   events: AgendaEvent[];
 }
-export type Pin = PlacePin | VenuePin;
+/** Una escapada de /escapadas (pueblos y lugares a menos de 4 horas en auto): color propio en el mapa. */
+export interface EscapadaPin {
+  kind: 'escapada';
+  key: string;
+  lat: number;
+  lng: number;
+  zone: string;
+  escapada: Escapada;
+}
+export type Pin = PlacePin | VenuePin | EscapadaPin;
+
+export const escapadaPins = (): EscapadaPin[] =>
+  ESCAPADAS.map((e) => ({ kind: 'escapada' as const, key: `e:${e.slug}`, lat: e.coords[0], lng: e.coords[1], zone: 'Escapadas', escapada: e }));
 
 const ZONE_LABEL: Record<Zone, string> = { Centro: 'Centro', 'Palermo y Chacarita': 'Palermo', Norte: 'Norte', Sur: 'Sur', Oeste: 'Oeste' };
 
@@ -71,6 +85,13 @@ const esc = (s: string) => s.replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&
 
 /** Contenido del pop up (HTML escapado; los links internos los maneja el router). */
 export function popupHtml(pin: Pin, today: string): string {
+  if (pin.kind === 'escapada') {
+    const e = pin.escapada;
+    const src = fotoEscapada(e);
+    const photo = src ? `<img src="${src}" alt="" width="640" height="400">` : '';
+    const href = escapadaPath(e.slug);
+    return `<div class="map-pop">${photo}<p class="map-pop__kind">Escapada · ${esc(tiempoLabel(e.minutos))} en auto · ${e.km} km</p><a class="map-pop__title" href="${href}" data-ev="map_pick" data-ev-type="escapada" data-ev-id="${esc(e.slug)}">${esc(e.nombre)}</a><p>${esc(gancho(e))}</p><p class="map-pop__actions"><a href="${href}">Ver la escapada</a></p></div>`;
+  }
   if (pin.kind === 'place') {
     const p = pin.place;
     const photo = p.photo !== false ? `<img src="${placePhotoSrc(p.id)}" alt="" width="640" height="400">` : '';
@@ -95,6 +116,8 @@ const CIUDAD: [[number, number], [number, number]] = [
 const STYLE = {
   place: { radius: 8, color: '#fff', weight: 2, fillColor: '#ff4f1f', fillOpacity: 1 },
   venue: { radius: 8, color: '#fff', weight: 2, fillColor: '#1d1d1b', fillOpacity: 1 },
+  // Escapadas: amarillo de la marca con borde negro, un poco más grande (se ven de lejos, con el mapa alejado).
+  escapada: { radius: 10, color: '#1d1d1b', weight: 2.5, fillColor: '#ffc21a', fillOpacity: 1 },
 };
 
 /** /mapa: lugares para ir cualquier día y lo que pasa esta semana, en un mapa que se mueve. */
@@ -117,12 +140,15 @@ export function MapPage({ now }: { now?: Date }) {
 
   const places = useMemo(() => placePins(), []);
   const venues = useMemo(() => venuePins(filterEvents(AGENDA_EVENTS, 'week', today)), [today]);
+  const escapadas = useMemo(() => escapadaPins(), []);
 
   const pins: Pin[] = [
     ...(layer === 'agenda' ? [] : places.filter((p) => (!onlyFree || p.place.free) && (!kids || p.place.kids) && (group === 'all' || groupOf(p.place.kind) === group))),
+    ...(layer === 'agenda' || onlyFree || group !== 'all' ? [] : escapadas.filter((p) => !kids || p.escapada.chicos)),
     ...(layer === 'lugares' || kids || group !== 'all' ? [] : venues.flatMap((v) => (onlyFree ? (v.events.some((e) => e.free === true) ? [{ ...v, events: v.events.filter((e) => e.free === true) }] : []) : [v]))),
   ];
   const nPlaces = pins.filter((p) => p.kind === 'place').length;
+  const nEscapadas = pins.filter((p) => p.kind === 'escapada').length;
   const nEvents = pins.reduce((n, p) => n + (p.kind === 'venue' ? p.events.length : 0), 0);
 
   // Crear el mapa (solo en el navegador).
@@ -158,7 +184,7 @@ export function MapPage({ now }: { now?: Date }) {
         L.circleMarker([p.lat, p.lng], { ...STYLE[p.kind], className: `map-dot map-dot--${p.kind}` })
           .bindPopup(popupHtml(p, today), { maxWidth: 280, minWidth: 220, autoPanPadding: [16, 16] })
           // Leaflet mete el texto del tooltip como HTML: se escapa (el nombre de la sala viene de fuentes externas).
-          .bindTooltip(esc(p.kind === 'place' ? p.place.name : p.venue), { direction: 'top', offset: [0, -8] })
+          .bindTooltip(esc(p.kind === 'place' ? p.place.name : p.kind === 'escapada' ? `Escapada: ${p.escapada.nombre}` : p.venue), { direction: 'top', offset: [0, -8] })
           .addTo(m),
       );
     });
@@ -171,10 +197,10 @@ export function MapPage({ now }: { now?: Date }) {
     if (!ready || !m) return;
     void import('leaflet').then((L) => {
       if (zone === 'all') return void m.flyToBounds(CIUDAD, { duration: 0.6 });
-      const inZone = places.filter((p) => p.zone === zone);
+      const inZone = [...places, ...(zone === 'Escapadas' ? escapadas : [])].filter((p) => p.zone === zone);
       if (inZone.length) m.flyToBounds(L.latLngBounds(inZone.map((p) => [p.lat, p.lng])), { padding: [24, 24], duration: 0.6 });
     });
-  }, [zone, ready, places]);
+  }, [zone, ready, places, escapadas]);
 
   // Pantalla completa: el mapa ocupa todo, sin scroll atrás; Esc sale.
   useEffect(() => {
@@ -242,7 +268,7 @@ export function MapPage({ now }: { now?: Date }) {
       </div>
 
       <div ref={wrap} className={`map-wrap${full ? ' is-full' : ''}`}>
-        <div ref={box} className="map-canvas" role="region" aria-label={`Mapa: ${nPlaces} lugares y ${nEvents} actividades de esta semana`} />
+        <div ref={box} className="map-canvas" role="region" aria-label={`Mapa: ${nPlaces} lugares, ${nEscapadas} escapadas y ${nEvents} actividades de esta semana`} />
         <button type="button" className="btn btn--secondary map-full-btn" onClick={() => setFull((v) => !v)} aria-pressed={full}>
           {full ? 'Cerrar' : 'Pantalla completa'}
         </button>
@@ -250,6 +276,11 @@ export function MapPage({ now }: { now?: Date }) {
           {layer !== 'agenda' && (
             <span>
               <i className="map-key map-key--place" /> {nPlaces} lugares
+            </span>
+          )}
+          {nEscapadas > 0 && (
+            <span>
+              <i className="map-key map-key--escapada" /> {nEscapadas} escapadas
             </span>
           )}
           {layer !== 'lugares' && !kids && group === 'all' && (
@@ -266,6 +297,10 @@ export function MapPage({ now }: { now?: Date }) {
           p.kind === 'place' ? (
             <li key={p.key}>
               <Link to={placePath(p.place.id)}>{p.place.name}</Link>, {p.place.barrio}
+            </li>
+          ) : p.kind === 'escapada' ? (
+            <li key={p.key}>
+              Escapada: <Link to={escapadaPath(p.escapada.slug)}>{p.escapada.nombre}</Link>, {tiempoLabel(p.escapada.minutos)} en auto
             </li>
           ) : (
             p.events.map((e) => (

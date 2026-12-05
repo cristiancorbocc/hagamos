@@ -4,6 +4,8 @@ import { matchRoute, RouterProvider } from '../router';
 import { existsSync, statSync } from 'node:fs';
 import { EscapadasPage, comoLlegarUrl, escapadaWhatsapp, fotoEscapada, pasaFiltro, vecinas } from '../pages/EscapadasPage';
 import { ESCAPADA_PHOTOS } from './photos';
+import { fotoIlustrativa } from './foto';
+import { escapadaPins, popupHtml } from '../pages/MapPage';
 import { PLACES } from '../places/places';
 import { seoPages } from '../seo/meta';
 import { ESCAPADAS, escapadaFaq, tiempoLabel } from './escapadas';
@@ -95,5 +97,26 @@ describe('escapadas', () => {
     expect(v).toHaveLength(3);
     expect(v.some((x) => x.slug === e.slug)).toBe(false);
     expect(v.map((x) => x.slug)).toContain('lujan');
+  });
+
+  it('en el mapa cada escapada tiene su punto con pop up propio', () => {
+    const pins = escapadaPins();
+    expect(pins).toHaveLength(ESCAPADAS.length);
+    const lobos = pins.find((p) => p.escapada.slug === 'lobos')!;
+    const html = popupHtml(lobos, '2026-12-05');
+    expect(html).toContain('Escapada ·');
+    expect(html).toContain('href="/escapadas/lobos"');
+  });
+
+  it('la foto que no es del lugar se avisa como ilustrativa', () => {
+    const c = ESCAPADAS.find((e) => e.slug === 'campanopolis')!;
+    expect(fotoIlustrativa(c)).toBe(true);
+    render(
+      <RouterProvider>
+        <EscapadasPage slug="campanopolis" />
+      </RouterProvider>,
+    );
+    expect(screen.getByRole('img', { name: /Foto ilustrativa/ })).toBeInTheDocument();
+    expect(screen.getByText(/No encontramos una foto libre de Campanópolis/)).toBeInTheDocument();
   });
 });

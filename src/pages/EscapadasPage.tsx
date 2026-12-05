@@ -14,10 +14,10 @@ import {
   type Duracion,
   type Escapada,
 } from '../escapadas/escapadas';
-import { ESCAPADA_PHOTOS } from '../escapadas/photos';
+import { fotoEscapada, fotoIlustrativa, gancho } from '../escapadas/foto';
 import { PHOTO_CREDITS_HREF } from '../photos/eventPhoto';
 import { PLACES } from '../places/places';
-import { placePath, placePhotoSrc } from '../places/paths';
+import { placePath } from '../places/paths';
 import { Link } from '../router';
 import { NotFoundPage } from './NotFoundPage';
 
@@ -45,21 +45,10 @@ export const comoLlegarUrl = (e: Escapada) => {
 export const escapadaWhatsapp = (e: Escapada) =>
   `Che, ¿nos hacemos una escapada a ${e.nombre}? Queda a ${tiempoLabel(e.minutos)} en auto.\n${guideShareUrl(escapadaPath(e.slug), 'whatsapp')}`;
 
-/** Foto de un lugar del sitio que queda ahí (fotos con licencia y crédito en /lugares). */
-export const fotoDe = (e: Escapada) => (e.lugares ?? []).map((id) => PLACES.find((p) => p.id === id)).find((p) => p && p.photo !== false);
-
-/** Foto de la escapada: la propia (Wikimedia Commons, public/escapadas) o la de un lugar de la guía que queda ahí. */
-export const fotoEscapada = (e: Escapada): string | null => {
-  if (ESCAPADA_PHOTOS[e.slug]) return `/escapadas/${e.slug}.webp`;
-  const p = fotoDe(e);
-  return p ? placePhotoSrc(p.id) : null;
-};
+export { fotoDe, fotoEscapada } from '../escapadas/foto';
 
 const ETIQUETA: Record<Duracion, string> = { dia: 'Día', finde: 'Finde', 'finde-largo': 'Finde largo' };
 const etiquetas = (e: Escapada) => [...e.duracion.map((d) => ETIQUETA[d]), ...(e.agua ? [e.agua === 'laguna' ? 'Laguna' : 'Río'] : [])];
-
-/** Primera oración del lead: el gancho de la tarjeta. */
-const gancho = (e: Escapada) => `${e.lead.split('. ')[0]!.replace(/\.$/, '')}.`;
 
 /** Distancia aproximada en línea recta entre dos escapadas (para sugerir las vecinas). */
 const lejania = (a: Escapada, b: Escapada) => Math.hypot(a.coords[0] - b.coords[0], (a.coords[1] - b.coords[1]) * Math.cos((a.coords[0] * Math.PI) / 180));
@@ -84,6 +73,7 @@ function Tarjeta({ e, titulo = 'h2' }: { e: Escapada; titulo?: 'h2' | 'h3' }) {
             <span className="brand-placa__where">{e.partido}</span>
           </span>
         )}
+        {fotoIlustrativa(e) && <span className="escapada-card__ilustrativa">Foto ilustrativa</span>}
         <span className="escapada-card__tiempo">{tiempoLabel(e.minutos)} en auto</span>
       </div>
       <div className="escapada-card__body">
@@ -115,13 +105,22 @@ function Detail({ e }: { e: Escapada }) {
       <PageHeading title={`Escapada a ${e.nombre}`} />
       {foto && (
         <div className="escapada-hero">
-          <img src={foto} alt={`Vista de ${e.nombre}`} width={640} height={400} fetchPriority="high" decoding="async" />
-          <a className="photo-credit" href={PHOTO_CREDITS_HREF} title="Foto: Wikimedia Commons">
+          <img
+            src={foto}
+            alt={fotoIlustrativa(e) ? `Foto ilustrativa: un pueblo medieval de piedra parecido a ${e.nombre}` : `Vista de ${e.nombre}`}
+            width={640}
+            height={400}
+            fetchPriority="high"
+            decoding="async"
+          />
+          {fotoIlustrativa(e) && <span className="escapada-card__ilustrativa">Foto ilustrativa</span>}
+          <a className="photo-credit" href={PHOTO_CREDITS_HREF} title={fotoIlustrativa(e) ? 'Foto ilustrativa · Wikimedia Commons' : 'Foto: Wikimedia Commons'}>
             <span aria-hidden="true">©</span>
-            <span className="visually-hidden">Foto: Wikimedia Commons (ver autor y licencia)</span>
+            <span className="visually-hidden">{fotoIlustrativa(e) ? 'Foto ilustrativa' : 'Foto'}: Wikimedia Commons (ver autor y licencia)</span>
           </a>
         </div>
       )}
+      {foto && fotoIlustrativa(e) && <p className="escapada-hero__nota">No encontramos una foto libre de {e.nombre}: la de arriba es un pueblo medieval de piedra parecido, para que te hagas una idea.</p>}
       <p className="lead lead--small">{e.lead}</p>
       <dl className="escapada-datos">
         <div>
