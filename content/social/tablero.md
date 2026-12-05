@@ -1,6 +1,6 @@
 # Tablero de redes
 
-Lo arma el robot en cada turno (scripts/social/tablero.mjs); datos del 2026-12-05 18:43 UTC. Tasa = (likes + comentarios + guardados + compartidos) / alcance en Instagram, y (likes + comentarios + compartidos) / vistas en TikTok. TikTok aparece cuando el dueño ya publicó desde la bandeja.
+Lo arma el robot en cada turno (scripts/social/tablero.mjs); datos del 2026-12-05 18:53 UTC. Tasa = (likes + comentarios + guardados + compartidos) / alcance en Instagram, y (likes + comentarios + compartidos) / vistas en TikTok. TikTok aparece cuando el dueño ya publicó desde la bandeja.
 
 | Publicación | Gancho | Cambio probado | IG alcance | IG guard. / comp. / coment. | IG tasa | TT vistas | TT likes / comp. / coment. | TT tasa |
 |---|---|---|---|---|---|---|---|---|
@@ -18,7 +18,7 @@ Lo arma el robot en cada turno (scripts/social/tablero.mjs); datos del 2026-12-0
 | 2026-12-04 08:00 | Finde sin gastar: ¿cuál elegís? | Formato versus con dos planes gratis y turno de las 08:00 | 67 | 1 / 0 / 0 | 1.5 % | – | – | – |
 | 2026-12-03 21:30 | ¿Cuántos sacás de 3? | formato adivina | 116 | 0 / 0 / 0 | 1.7 % | – | – | – |
 | 2026-12-03 19:30 | Plan para hoy: ver caer el sol sobre el agua | Primer video con imágenes filmadas del banco de videos (Pixabay), publicado a la hora del atardecer | 198 | 0 / 0 / 0 | 1.5 % | – | – | – |
-| 2026-12-03 19:30 | ¿Qué hacemos este finde? 5 planes en Buenos Aires | Horario 21 h (pedido del dueño) y pregunta "¿Cuál elegís?" al cierre | 152 | 2 / 0 / 0 | 3.9 % | – | – | – |
+| 2026-12-03 19:30 | ¿Qué hacemos este finde? 5 planes en Buenos Aires | Horario 21 h (pedido del dueño) y pregunta "¿Cuál elegís?" al cierre | 153 | 2 / 0 / 0 | 3.9 % | – | – | – |
 | 2026-12-03 17:30 | Si te gusta esto, andá a esto otro. Qué hacer en Buenos Aires | Serie nueva "Si te gusta X, andá a Y" en el turno de las 19:30, con tema de experiencias y no de agenda | 1 | 0 / 0 / 0 | 0.0 % | 578 | 9 / 2 / 0 | 1.9 % |
 | 2026-12-03 14:15 | Un domingo en San Telmo | fotos originales en alta | 129 | 0 / 0 / 0 | 2.3 % | – | – | – |
 | 2026-12-03 12:30 | Un domingo en San Telmo | formato paseo | – | – | – | – | – | – |
