@@ -1,5 +1,5 @@
 {
-  "fetchedAt": "2026-12-05T13:43:28.205Z",
+  "fetchedAt": "2026-12-05T14:10:03.976Z",
   "account": {
     "id": "17841440453287173",
     "followers_count": 4,
@@ -17,7 +17,7 @@
       "timestamp": "2026-12-05T13:29:21+0000",
       "insights": {
         "reach": 0,
-        "views": 0,
+        "views": 5,
         "saved": 0,
         "shares": 0,
         "total_interactions": 0
@@ -48,7 +48,7 @@
       "permalink": "https://www.instagram.com/reel/DgjJNzOBhiB/",
       "timestamp": "2026-12-05T01:53:44+0000",
       "insights": {
-        "reach": 100,
+        "reach": 101,
         "views": 114,
         "saved": 1,
         "shares": 0,
@@ -59,16 +59,16 @@
       "id": "18141839044653261",
       "caption": "4 planes en Buenos Aires que parecen de viaje y son gratis:\n\n💃 Tango en la calle en Caminito, La Boca\n🧺 La feria de San Telmo, los domingos\n🌸 La Floralis, la",
       "comments_count": 0,
-      "like_count": 0,
+      "like_count": 1,
       "media_type": "VIDEO",
       "permalink": "https://www.instagram.com/reel/Dgi9276OAfJ/",
       "timestamp": "2026-12-05T00:14:20+0000",
       "insights": {
-        "reach": 61,
-        "views": 73,
-        "saved": 1,
+        "reach": 62,
+        "views": 75,
+        "saved": 2,
         "shares": 0,
-        "total_interactions": 1
+        "total_interactions": 3
       }
     },
     {
@@ -97,7 +97,7 @@
       "timestamp": "2026-12-04T20:29:20+0000",
       "insights": {
         "reach": 24,
-        "views": 24,
+        "views": 26,
         "saved": 0,
         "shares": 0,
         "total_interactions": 0
@@ -113,7 +113,7 @@
       "timestamp": "2026-12-04T18:41:43+0000",
       "insights": {
         "reach": 24,
-        "views": 32,
+        "views": 34,
         "saved": 0,
         "shares": 0,
         "total_interactions": 0
@@ -192,7 +192,7 @@
       "permalink": "https://www.instagram.com/reel/DggOe3chY75/",
       "timestamp": "2026-12-03T22:42:06+0000",
       "insights": {
-        "reach": 138,
+        "reach": 139,
         "views": 166,
         "saved": 2,
         "shares": 0,
