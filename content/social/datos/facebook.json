@@ -1,10 +1,19 @@
 {
-  "fetchedAt": "2026-12-05T20:30:21.054Z",
+  "fetchedAt": "2026-12-05T20:43:30.607Z",
   "account": {
     "followers": 1,
     "likes": 1
   },
   "posts": [
+    {
+      "id": "1483709388158492_122103832257566504",
+      "createdAt": "2026-12-05T20:30:34+0000",
+      "url": "https://www.facebook.com/reel/3624304064413170/",
+      "text": "4 cervecerías de Buenos Aires, una por zona, para la birra de este sábado:\n\n🍺 Buller, Recoleta: el primer brewpub de la ciudad, con terraza frente al cementeri",
+      "reactions": 0,
+      "comments": 0,
+      "shares": 0
+    },
     {
       "id": "1483709388158492_122103748803566504",
       "createdAt": "2026-12-05T18:30:39+0000",

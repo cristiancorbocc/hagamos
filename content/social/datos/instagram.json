@@ -1,12 +1,28 @@
 {
-  "fetchedAt": "2026-12-05T20:28:43.599Z",
+  "fetchedAt": "2026-12-05T20:43:28.904Z",
   "account": {
     "id": "17841440453287173",
     "followers_count": 4,
     "follows_count": 2,
-    "media_count": 19
+    "media_count": 20
   },
   "media": [
+    {
+      "id": "18032040452877583",
+      "caption": "4 cervecerías de Buenos Aires, una por zona, para la birra de este sábado:\n\n🍺 Buller, Recoleta: el primer brewpub de la ciudad, con terraza frente al cementeri",
+      "comments_count": 0,
+      "like_count": 0,
+      "media_type": "VIDEO",
+      "permalink": "https://www.instagram.com/reel/DglI4TTBAZK/",
+      "timestamp": "2026-12-05T20:29:21+0000",
+      "insights": {
+        "reach": 0,
+        "views": 0,
+        "saved": 0,
+        "shares": 0,
+        "total_interactions": 0
+      }
+    },
     {
       "id": "18383674663243127",
       "caption": "Hoy sábado 5/12, 3 planes para esta tarde en Buenos Aires:\n\n🕓 16 h: recorrido público en el Museo Moderno (San Telmo), gratis y sin inscripción\n🎸 18 h: Sonido",
@@ -16,8 +32,8 @@
       "permalink": "https://www.instagram.com/reel/Dgk7JBiAVrN/",
       "timestamp": "2026-12-05T18:29:18+0000",
       "insights": {
-        "reach": 13,
-        "views": 18,
+        "reach": 14,
+        "views": 20,
         "saved": 0,
         "shares": 0,
         "total_interactions": 1
@@ -48,8 +64,8 @@
       "permalink": "https://www.instagram.com/reel/DgkY0bXNIqJ/",
       "timestamp": "2026-12-05T13:29:21+0000",
       "insights": {
-        "reach": 73,
-        "views": 87,
+        "reach": 80,
+        "views": 90,
         "saved": 1,
         "shares": 0,
         "total_interactions": 2
@@ -224,7 +240,7 @@
       "permalink": "https://www.instagram.com/reel/DggOe3chY75/",
       "timestamp": "2026-12-03T22:42:06+0000",
       "insights": {
-        "reach": 154,
+        "reach": 155,
         "views": 189,
         "saved": 2,
         "shares": 0,
