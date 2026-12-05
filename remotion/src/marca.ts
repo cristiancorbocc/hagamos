@@ -3,8 +3,6 @@ export const BRAND = '#FF4A1C';
 export const INK = '#121212';
 export const PAPER = '#FFF7F2';
 export const SUN = '#FFC21A';
-export const CELESTE = '#74C7F0';
-export const NAVY = '#0B2A4A';
 
 export const FPS = 30;
 export const W = 1080;
@@ -14,14 +12,15 @@ export const H = 1920;
 export const golpe = (b: number, bpm: number) => Math.round((b * 60 * FPS) / bpm);
 
 /**
- * Paletas (dueño, 04/12/2026: "no quiero que salgan todos iguales"). Todas son de la marca; cambian qué color manda.
+ * Paletas (dueño, 04/12/2026: "no quiero que salgan todos iguales"; "usá los colores de la marca solamente"): solo
+ * naranja, tinta, papel y sol; cambia qué color manda.
  * acento = barra del nombre y etiqueta; remate = segunda barra del gancho; cierre = pantalla final.
  */
 export const PALETAS = {
   naranja: { acento: BRAND, tintaAcento: PAPER, remate: SUN, tintaRemate: INK, cierre: BRAND, cierre1: INK, cierre2: PAPER, chip: PAPER, tintaChip: INK, pin: BRAND, globo: PAPER, puntos: INK, logo: INK, barrido: BRAND, velo: 'rgba(18,18,18,0.42)' },
   noche: { acento: SUN, tintaAcento: INK, remate: PAPER, tintaRemate: INK, cierre: INK, cierre1: SUN, cierre2: PAPER, chip: INK, tintaChip: PAPER, pin: SUN, globo: SUN, puntos: INK, logo: PAPER, barrido: SUN, velo: 'rgba(8,8,20,0.55)' },
   papel: { acento: INK, tintaAcento: PAPER, remate: BRAND, tintaRemate: PAPER, cierre: PAPER, cierre1: BRAND, cierre2: INK, chip: INK, tintaChip: PAPER, pin: BRAND, globo: BRAND, puntos: PAPER, logo: INK, barrido: PAPER, velo: 'rgba(18,18,18,0.38)' },
-  celeste: { acento: CELESTE, tintaAcento: NAVY, remate: SUN, tintaRemate: INK, cierre: CELESTE, cierre1: NAVY, cierre2: INK, chip: PAPER, tintaChip: NAVY, pin: CELESTE, globo: NAVY, puntos: CELESTE, logo: NAVY, barrido: CELESTE, velo: 'rgba(11,42,74,0.45)' },
+  sol: { acento: SUN, tintaAcento: INK, remate: BRAND, tintaRemate: PAPER, cierre: SUN, cierre1: INK, cierre2: BRAND, chip: INK, tintaChip: SUN, pin: SUN, globo: INK, puntos: SUN, logo: INK, barrido: SUN, velo: 'rgba(18,18,18,0.45)' },
 } as const;
 
 export type Paleta = (typeof PALETAS)[keyof typeof PALETAS];

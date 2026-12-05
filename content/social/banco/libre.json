@@ -1030,8 +1030,9 @@
       "lugar": null,
       "fotoSize": "1920×1080",
       "revisado": "2026-12-04",
-      "apto": true,
-      "tema": "baile en la calle"
+      "apto": false,
+      "tema": "baile en la calle",
+      "motivo": "Es capoeira, no tango, y no se ve Buenos Aires (04/12/2026)"
     },
     {
       "id": "px-4428-street-musician",

@@ -14,7 +14,8 @@ import { existsSync, readdirSync, readFileSync } from 'node:fs';
 import { aptas } from './banco-pexels.mjs';
 
 export const PLANTILLAS = ['lista', 'versus', 'foco'];
-export const PALETAS = ['naranja', 'noche', 'papel', 'celeste'];
+// Solo colores de la marca (dueño, 04/12/2026).
+export const PALETAS = ['naranja', 'noche', 'papel', 'sol'];
 export const TITULOS = ['bloque', 'contorno', 'sticker'];
 export const TRANSICIONES = ['flash', 'barrido', 'zoom'];
 export const DIAS = { lugar: 7, foto: 21, gancho: 14 };

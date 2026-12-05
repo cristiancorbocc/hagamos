@@ -32,7 +32,7 @@ describe('variedad de los videos de Remotion (dueño: "no quiero que salgan todo
   });
 
   it('un lugar no vuelve en 7 días, una foto en 21 y el arranque del gancho en 14', () => {
-    const otro = { ...foco, plantilla: 'foco', look: { paleta: 'celeste', titulo: 'contorno', transicion: 'barrido' } };
+    const otro = { ...foco, plantilla: 'foco', look: { paleta: 'sol', titulo: 'contorno', transicion: 'barrido' } };
     const previo = h('2026-12-01', '2026-12-01', { ...versus, look: { paleta: 'papel', titulo: 'sticker', transicion: 'zoom' } });
     // Mismo lugar (El Mercado), misma foto y mismo arranque, 5 días después.
     const mercado = versus.paradas![0]!;

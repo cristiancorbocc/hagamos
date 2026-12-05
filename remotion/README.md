@@ -15,7 +15,7 @@ Para que no salgan todos iguales:
   - `versus`: dos lugares, uno contra otro, y la pregunta.
   - `foco`: un lugar, cuatro fotos y tres datos.
 - **Look** (en `src/marca.ts`):
-  - paleta: `naranja`, `noche`, `papel` o `celeste`;
+  - paleta: `naranja`, `noche`, `papel` o `sol`;
   - título: `bloque`, `contorno` o `sticker`;
   - transición: `flash`, `barrido` o `zoom`.
 

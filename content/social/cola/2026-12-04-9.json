@@ -1,0 +1,142 @@
+{
+  "date": "2026-12-04",
+  "publishAt": "21:20",
+  "horarioDelDueno": true,
+  "pillar": "Gratis",
+  "estilo": "naranja",
+  "music": "latin-industries",
+  "link": "https://www.chehagamos.com/agenda/gratis",
+  "sources": [
+    "src/places/places.ts#caminito",
+    "src/places/places.ts#feria-san-telmo",
+    "src/places/places.ts#floralis",
+    "src/places/places.ts#puerto-madero"
+  ],
+  "experimento": {
+    "hipotesis": "Un video con fotos nuevas en alta, cortes al compás de la música y un gancho de contraste retiene más que los videos de placas.",
+    "cambio": "Primer video armado con Remotion y fotos de Pexels (vuelta después de la pausa)"
+  },
+  "slides": [
+    {
+      "kind": "cover",
+      "title": "4 planes que parecen de viaje y son gratis",
+      "subtitle": "Buenos Aires",
+      "photo": "/lugares/caminito.webp",
+      "credit": "Foto: Diego Delso / Wikimedia Commons (CC BY-SA 3.0)"
+    },
+    {
+      "kind": "closing",
+      "title": "Guardalo para el finde",
+      "subtitle": "Más planes gratis en chehagamos.com"
+    }
+  ],
+  "remotion": {
+    "gancho": {
+      "etiqueta": "Buenos Aires",
+      "lineas": [
+        "4 planes que",
+        "parecen de viaje"
+      ],
+      "remate": [
+        "y son",
+        "gratis"
+      ]
+    },
+    "paradas": [
+      {
+        "antes": "Tango en la calle en",
+        "nombre": "Caminito",
+        "barrio": "La Boca",
+        "fotos": [
+          {
+            "id": "pexels-13143243",
+            "foco": "50% 40%"
+          },
+          {
+            "id": "pexels-8242975",
+            "foco": "50% 55%"
+          }
+        ]
+      },
+      {
+        "antes": "Los domingos, la feria de",
+        "nombre": "San Telmo",
+        "barrio": "San Telmo",
+        "fotos": [
+          {
+            "id": "pexels-38148585",
+            "foco": "50% 50%"
+          },
+          {
+            "id": "pexels-38148586",
+            "foco": "50% 45%"
+          }
+        ]
+      },
+      {
+        "antes": "La flor gigante de metal",
+        "nombre": "Floralis",
+        "barrio": "Recoleta",
+        "fotos": [
+          {
+            "id": "pexels-13284100",
+            "foco": "50% 50%"
+          },
+          {
+            "id": "pexels-17362545",
+            "foco": "50% 40%",
+            "girar": true
+          }
+        ]
+      },
+      {
+        "antes": "Atardecer en los diques de",
+        "nombre": "Puerto Madero",
+        "barrio": "Puerto Madero",
+        "fotos": [
+          {
+            "id": "pexels-30901869",
+            "foco": "50% 50%"
+          },
+          {
+            "id": "pexels-22690858",
+            "foco": "50% 50%"
+          }
+        ]
+      }
+    ],
+    "cierre": {
+      "lineas": [
+        "Guardalo",
+        "para el finde"
+      ],
+      "sitio": "chehagamos.com"
+    },
+    "plantilla": "lista",
+    "look": {
+      "paleta": "naranja",
+      "titulo": "bloque",
+      "transicion": "flash"
+    }
+  },
+  "instagram": {
+    "format": "reel",
+    "caption": "4 planes en Buenos Aires que parecen de viaje y son gratis:\n\n💃 Tango en la calle en Caminito, La Boca\n🧺 La feria de San Telmo, los domingos\n🌸 La Floralis, la flor gigante de metal de Recoleta\n🌅 Atardecer en los diques de Puerto Madero\n\nGuardalo para el finde y mandáselo a quien te acompaña.\n\nMás planes gratis en chehagamos.com (link en la bio).\n\n#buenosaires #planesgratis #quehacerenbuenosaires #findesemana",
+    "alt": [
+      "Casas de chapa de colores de Caminito, en La Boca, con el título: 4 planes que parecen de viaje y son gratis.",
+      "Cierre: guardalo para el finde. Más planes gratis en chehagamos.com."
+    ]
+  },
+  "tiktok": {
+    "format": "video",
+    "title": "4 planes gratis en Buenos Aires que parecen de viaje",
+    "caption": "Tango en Caminito, la feria de San Telmo, la Floralis y el atardecer en Puerto Madero. Cuatro planes gratis en Buenos Aires que parecen de viaje. Guardalo para el finde. Más en chehagamos.com #buenosaires #planesgratis #quehacerenbuenosaires"
+  },
+  "youtube": {
+    "title": "4 planes gratis en Buenos Aires que parecen de viaje #Shorts",
+    "description": "Cuatro planes gratis en Buenos Aires: tango en la calle en Caminito (La Boca), la feria de San Telmo los domingos, la Floralis en Recoleta y el atardecer en los diques de Puerto Madero. Más planes gratis: https://www.chehagamos.com/agenda/gratis\n\n#buenosaires #planesgratis"
+  },
+  "facebook": {
+    "text": "4 planes en Buenos Aires que parecen de viaje y son gratis:\n\n💃 Tango en la calle en Caminito, La Boca\n🧺 La feria de San Telmo, los domingos\n🌸 La Floralis, la flor gigante de metal de Recoleta\n🌅 Atardecer en los diques de Puerto Madero\n\nGuardalo para el finde. Más planes gratis: https://www.chehagamos.com/agenda/gratis"
+  }
+}

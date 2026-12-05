@@ -1,0 +1,32 @@
+{
+  "version": "v2-crf18",
+  "width": 1080,
+  "height": 1920,
+  "bitrate": 7260807,
+  "seconds": 18.2,
+  "music": "latin-industries",
+  "voz": null,
+  "sfx": true,
+  "remotion": {
+    "plantilla": "lista",
+    "look": {
+      "paleta": "naranja",
+      "titulo": "bloque",
+      "transicion": "flash"
+    },
+    "fotos": [
+      "pexels-13143243",
+      "pexels-8242975",
+      "pexels-38148585",
+      "pexels-38148586",
+      "pexels-13284100",
+      "pexels-17362545",
+      "pexels-30901869",
+      "pexels-22690858"
+    ],
+    "bpm": 122
+  },
+  "at": "2026-12-05T00:07:37.972Z",
+  "ok": true,
+  "problems": []
+}
