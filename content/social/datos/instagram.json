@@ -1,12 +1,28 @@
 {
-  "fetchedAt": "2026-12-05T23:28:43.006Z",
+  "fetchedAt": "2026-12-05T23:43:31.952Z",
   "account": {
     "id": "17841440453287173",
     "followers_count": 6,
     "follows_count": 2,
-    "media_count": 21
+    "media_count": 22
   },
   "media": [
+    {
+      "id": "18212517427369851",
+      "caption": "5/12: las 5 pizzerías más buscadas en Google en 2026 en la Ciudad de Buenos Aires (Google Trends, del 1/1 al 4/12):\n\n1️⃣ Güerrín, San Nicolás: porción de muzza ",
+      "comments_count": 0,
+      "like_count": 0,
+      "media_type": "VIDEO",
+      "permalink": "https://www.instagram.com/reel/DgldepVzXBC/",
+      "timestamp": "2026-12-05T23:29:20+0000",
+      "insights": {
+        "reach": 0,
+        "views": 0,
+        "saved": 0,
+        "shares": 0,
+        "total_interactions": 0
+      }
+    },
     {
       "id": "18010564454790655",
       "caption": "Sábado a la noche en grupo en Buenos Aires: stand-up o recital.\n\n😂 Paseo La Plaza, Corrientes: la mayor cantidad de funciones de stand-up de la ciudad (los sáb",
@@ -16,8 +32,8 @@
       "permalink": "https://www.instagram.com/reel/DglPvTYToFw/",
       "timestamp": "2026-12-05T21:29:06+0000",
       "insights": {
-        "reach": 5,
-        "views": 9,
+        "reach": 7,
+        "views": 11,
         "saved": 0,
         "shares": 0,
         "total_interactions": 0
@@ -48,8 +64,8 @@
       "permalink": "https://www.instagram.com/reel/Dgk7JBiAVrN/",
       "timestamp": "2026-12-05T18:29:18+0000",
       "insights": {
-        "reach": 33,
-        "views": 50,
+        "reach": 35,
+        "views": 55,
         "saved": 1,
         "shares": 0,
         "total_interactions": 3
@@ -128,7 +144,7 @@
       "permalink": "https://www.instagram.com/reel/Dgi9276OAfJ/",
       "timestamp": "2026-12-05T00:14:20+0000",
       "insights": {
-        "reach": 96,
+        "reach": 97,
         "views": 116,
         "saved": 2,
         "shares": 0,
@@ -306,22 +322,6 @@
       "insights": {
         "reach": 4,
         "views": 5,
-        "saved": 0,
-        "shares": 0,
-        "total_interactions": 1
-      }
-    },
-    {
-      "id": "18179169361456051",
-      "caption": "Decime cuánto calor hace y te digo qué hacer en Buenos Aires 🌡️\n\n28° → “está lindo”: mate y sombra en los Bosques de Palermo.\n32° → “necesito agua YA”: Parque ",
-      "comments_count": 0,
-      "like_count": 1,
-      "media_type": "VIDEO",
-      "permalink": "https://www.instagram.com/reel/DgdpdOkNo_e/",
-      "timestamp": "2026-12-02T22:40:04+0000",
-      "insights": {
-        "reach": 5,
-        "views": 6,
         "saved": 0,
         "shares": 0,
         "total_interactions": 1

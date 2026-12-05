@@ -1,10 +1,19 @@
 {
-  "fetchedAt": "2026-12-05T23:31:09.624Z",
+  "fetchedAt": "2026-12-05T23:43:32.898Z",
   "account": {
     "followers": 1,
     "likes": 1
   },
   "posts": [
+    {
+      "id": "1483709388158492_122103946257566504",
+      "createdAt": "2026-12-05T23:31:24+0000",
+      "url": "https://www.facebook.com/reel/1698636344954108/",
+      "text": "5/12: las 5 pizzerías más buscadas en Google en 2026 en la Ciudad de Buenos Aires (Google Trends, del 1/1 al 4/12):\n\n1️⃣ Güerrín, San Nicolás\n2️⃣ El Cuartito, R",
+      "reactions": 0,
+      "comments": 0,
+      "shares": 0
+    },
     {
       "id": "1483709388158492_122103871353566504",
       "createdAt": "2026-12-05T21:30:16+0000",
@@ -172,14 +181,6 @@
       "createdAt": "2026-12-03T17:25:39+0000",
       "url": "https://www.facebook.com/reel/1480168677394140/",
       "text": "Un domingo en San Telmo, a pie y en tres paradas: la feria de antigüedades de la calle Defensa, el Mercado de San Telmo (hierro del siglo XIX y comida) y el cie",
-      "reactions": 0,
-      "comments": 0,
-      "shares": 0
-    },
-    {
-      "id": "1483709388158492_122101876935566504",
-      "createdAt": "2026-12-03T15:02:50+0000",
-      "url": "https://www.facebook.com/122101960371566504/posts/122101876935566504?substory_index=1167003322464078",
       "reactions": 0,
       "comments": 0,
       "shares": 0
