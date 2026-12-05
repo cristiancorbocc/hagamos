@@ -515,3 +515,14 @@ Verificación: lint, typecheck, 310/310 tests, build con 20 páginas pre-renderi
 - **Analista**: tarea 3 hecha (/arma-tu-salida: título, descripción y FAQ "¿Qué hacemos hoy?"). Quedan pendientes 1, 4, 5, 6 y 10; la 4 y la 5 (Navidad/Año Nuevo) esperan fuente oficial: hoy no hay programa de la Ciudad publicado.
 - **Blog**: guía en inglés de tango mejorada (updated 04/12): sección de cenas show con los 5 lugares nuevos, tabla, FAQ y fuentes. Sin artículos nuevos (nada verificable sin inventar).
 - Agenda y events.json: no se tocaron (curador).
+
+## Mejora diaria (05/12/2026)
+
+- **Revisión rotativa (lote de 10, todos lugares):** Barrancas de Belgrano, Barrio Chino, Bellas Artes, Café Tortoni, Caminito, Cementerio de la Chacarita, Cementerio de la Recoleta, Centro Cultural Recoleta, Colonia y Feria de Mataderos. Textos revisados (sin horarios ni precios), todos siguen vigentes; `verified` = 05/12. Hallazgos: Tortoni figura en Av. de Mayo 825 en la Ciudad (nuestro texto no pone número); la ficha oficial de Bebop Club está desactualizada (Moreno 364) y nuestra dirección Uriarte 1658 es la correcta según el club; Bellas Artes tiene obras en salas en 2026. Bitácora en content/learnings-log.md.
+- **Lugares nuevos: 10** (fuente: fichas de turismo.buenosaires.gob.ar abiertas hoy): Bar de Rodney (Chacarita), Sky Bar Pulitzer (Retiro), Café San Bernardo y Mercat Villa Crespo y Centro Cultural Matienzo (Villa Crespo), Salón Pueyrredón y Mercado Soho (Palermo), El Tropezón (Balvanera), Bar El Colonial (Monserrat) y Mercado San Nicolás. Total 225 (meta 10x: 750; 30 % del camino). Quedó por debajo del cupo de 10–15 experiencias innovadoras: no hubo fuente reciente para karting, paintball ni otras nuevas (ante la duda, no se publica). Sin fotos (placa de marca): ninguna libre del local; hoy no se sumaron fotos. 4 coordenadas puestas a mano, aproximadas.
+- **Prioridades del analista:** #1 hecha (FAQ de feriado cercano en /agenda/este-finde, con test). Siguen #4 y #5 (Navidad y Año Nuevo: sin programa oficial publicado), #6 y #10.
+- **Mejora de UX:** el aviso de feriado cercano es la mejora del día (no había propuesta aprobada pendiente: #1, #2 y #3 están hechas).
+- **Blog:** sin artículos nuevos hoy (la guía de Navidad espera fuente oficial; ante la duda, no se publica).
+- **Propuestas nuevas:** #4 "Mi barrio" (UX), #5 Portada de experiencias (SEO/GEO), #6 Mandar "Mi finde" por WhatsApp (marketing).
+- 👤 Para el dueño: elegir propuesta (Aprobado el #N).
+- Check completo en verde (773 tests, seguridad).

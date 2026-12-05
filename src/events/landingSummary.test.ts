@@ -17,7 +17,9 @@ describe('respuesta primero en /agenda/hoy y /agenda/este-finde', () => {
     expect(s.text).toContain('entre ellas 2 de teatro');
     expect(s.text).toContain('2 son gratis');
     expect(s.text).not.toContain('Obra d');
-    expect(s.faq[0]!.q).toBe('¿Qué hay gratis este fin de semana en Buenos Aires?');
+    expect(s.faq[0]!.q).toBe('¿Hay feriado cerca de este fin de semana en Buenos Aires?');
+    expect(s.faq[0]!.a).toContain('/agenda/feriado-8-de-diciembre');
+    expect(s.faq.some((f) => f.q === '¿Qué hay gratis este fin de semana en Buenos Aires?')).toBe(true);
     expect(s.faq.length).toBeGreaterThanOrEqual(2);
   });
 
@@ -30,5 +32,16 @@ describe('respuesta primero en /agenda/hoy y /agenda/este-finde', () => {
   it('no aplica a gratis ni a zonas, ni sin actividades', () => {
     expect(landingSummary(landingFromPath('/agenda/gratis')!, events, TODAY)).toBeNull();
     expect(landingSummary(landingFromPath('/agenda/este-finde')!, [], TODAY)).toBeNull();
+  });
+});
+
+describe('feriadoCercano', () => {
+  it('detecta el feriado del martes 8 de diciembre de 2026 para el fin de semana del 5 y 6', async () => {
+    const { feriadoCercano } = await import('./landingSummary');
+    expect(feriadoCercano('2026-12-05', '2026-12-06')?.date).toBe('2026-12-08');
+  });
+  it('no avisa si no hay feriado cerca', async () => {
+    const { feriadoCercano } = await import('./landingSummary');
+    expect(feriadoCercano('2026-12-12', '2026-12-13')).toBeNull();
   });
 });

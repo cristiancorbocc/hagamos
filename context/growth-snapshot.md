@@ -1,39 +1,41 @@
-# Foto del día · 2026-12-04
+# Foto del día · 2026-12-05
 
 La arma `scripts/growth-snapshot.mjs` para el motor de crecimiento diario. Todo sale de archivos del repo (y el clima de Open-Meteo).
 
 ## Meta de visitas
-- 84 sesiones en 2026-12 (0.1 % de 100000); ritmo de 7 días: 28 por día; hacen falta 3569 por día. Proyección: 868.
-- Por canal: Direct 64 · Organic Social 13 · Unassigned 6 · Organic Search 1.
-- Entradas principales: / (61) · /lugares (4) · /arma-tu-salida (3) · /agenda/este-finde (2) · /mapa (2).
-- Búsquedas internas sin resultado: 0.
+- 343 sesiones en 2026-12 (0.3 % de 100000); ritmo de 7 días: 86 por día; hacen falta 3691 por día. Proyección: 2665.
+- Por canal: Direct 271 · Organic Social 42 · Unassigned 20 · Organic Search 10.
+- Entradas principales: / (79) · /agenda.html (32) · /index.html (32) · /en/places/teatro-colon.html (31) · /lugares.html (31).
+- Búsquedas internas sin resultado: 1.
 
 ## Google (Search Console)
-- /agenda/pl-1f4v0h0: 12 impresiones, posición 8.7
-- /agenda: 3 impresiones, posición 5.7
-- /agenda/tba-1thay0d: 3 impresiones, posición 11
-- /lugares/la-catedral-club: 3 impresiones, posición 8.7
-- /: 1 impresiones, posición 2
+- /blog/piletas-en-buenos-aires-para-pasar-el-dia: 33 impresiones, posición 8
+- /blog/que-hacer-en-pareja-en-buenos-aires: 24 impresiones, posición 66.7
+- /blog/planes-con-amigos-sin-gastar-en-buenos-aires: 18 impresiones, posición 32
+- /agenda/pl-1f4v0h0: 15 impresiones, posición 8.7
+- /agenda: 7 impresiones, posición 44.3
 
 ## Agenda
-- 111 actividades en los próximos 3 días (21 gratis confirmadas).
+- 109 actividades en los próximos 3 días (20 gratis confirmadas).
 
 ## Clima (5 días)
-- 2026-12-04: máx 28 °C, lluvia 0 %
-- 2026-12-05: máx 30 °C, lluvia 8 %
-- 2026-12-06: máx 29 °C, lluvia 25 %
+- 2026-12-05: máx 31 °C, lluvia 31 %
+- 2026-12-06: máx 30 °C, lluvia 39 %
 - 2026-12-07: máx 32 °C, lluvia 20 %
-- 2026-12-08: máx 28 °C, lluvia 14 %
+- 2026-12-08: máx 25 °C, lluvia 10 %
+- 2026-12-09: máx 24 °C, lluvia 83 %
 
 ## Redes
-- Instagram: 3 seguidores, 9 publicaciones, 66 vistas promedio.
-- TikTok: 7 videos, 344 vistas promedio.
-- YouTube: 7 videos, 106 vistas promedio. Facebook: 7 publicaciones.
+- Instagram: 3 seguidores, 16 publicaciones, 73 vistas promedio.
+- TikTok: 13 videos, 284 vistas promedio.
+- YouTube: 13 videos, 92 vistas promedio. Facebook: 15 publicaciones.
 
 ## Calidad y huecos
 - Fotos: 108 de 213 lugares y 90 de 261 actividades sin foto (muestran la placa de marca).
-- Guardián: 1 problemas en 634 páginas, 1 fuentes caídas.
+- Guardián: 535 problemas en 672 páginas, 1 fuentes caídas.
 - Planes publicados: 47 de 47 (el resto espera aprobación del dueño).
 
 ## Propuestas anteriores (no repetir)
-- Ninguna todavía.
+- Guardar actividades y lugares: "Mi finde"
+- Páginas por fecha especial, automáticas: "Qué hacer el feriado del 8 de diciembre"
+- "El finde en 30 segundos" + vista previa propia para mandar por WhatsApp

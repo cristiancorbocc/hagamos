@@ -433,6 +433,56 @@ export const PLACE_DETAILS: Readonly<Record<string, PlaceDetail>> = {
     tip: 'Confirmá días, horarios y entradas en el sitio oficial antes de ir.',
     source: 'https://turismo.buenosaires.gob.ar/es/article/museo-de-los-ni%C3%B1os-abasto-0',
   },
+  'bar-de-rodney': {
+    about: 'Empezó en los años treinta como almacén y despacho de bebidas, y durante años fue punto de encuentro de músicos del rock local. Después de un tiempo cerrado reabrió en 2015 con su aspecto original; en 2013 la Legislatura de la Ciudad lo declaró de Interés Cultural.',
+    tip: 'Es un buen cierre para una tarde por Chacarita: combinalo con el Cementerio de la Chacarita o con un paseo por el barrio. Confirmá días y horarios en la fuente.',
+    source: 'https://turismo.buenosaires.gob.ar/es/otros-establecimientos/bar-de-rodney',
+  },
+  'sky-bar-pulitzer': {
+    about: 'Funciona en la terraza del piso 13 del Hotel Pulitzer, en Maipú 907, y es conocido por su vista de Buenos Aires, sobre todo al atardecer. En la barra hay tragos de autor de la bartender Inés de los Santos, según la página de turismo de la Ciudad.',
+    tip: 'Para ver el atardecer conviene llegar con tiempo y confirmar días, horarios y reservas en la fuente.',
+    source: 'https://turismo.buenosaires.gob.ar/es/otros-establecimientos/sky-bar-%E2%80%93-hotel-pulitzer',
+  },
+  'cafe-san-bernardo': {
+    about: 'Inaugurado en 1912, forma parte de los Bares Notables de la Ciudad y funciona como café, bar y club social del barrio. Tiene una gran sala de billares y un salón con mesas de juego donde se organizan torneos de metegol, ping pong y pool.',
+    tip: 'Es un plan para ir en grupo y jugar: preguntá en el lugar por los torneos y confirmá días y horarios en la fuente.',
+    source: 'https://turismo.buenosaires.gob.ar/es/otros-establecimientos/san-bernardo',
+  },
+  'salon-pueyrredon': {
+    about: 'Es un espacio de música en vivo en Av. Santa Fe 4560, con bandas de todo tipo, sobre todo punk rock. Según la página de turismo de la Ciudad, también hay recitales acústicos y lecturas de poesía.',
+    tip: 'Mirá la cartelera de la semana antes de ir, porque cambia según la noche, y confirmá días y horarios en la fuente.',
+    source: 'https://turismo.buenosaires.gob.ar/es/otros-establecimientos/sal%C3%B3n-pueyrred%C3%B3n',
+  },
+  'centro-cultural-matienzo': {
+    about: 'Funciona en una casona de tres pisos de unos mil metros cuadrados, en Pringles 1249. Combina centro cultural y club nocturno, con teatro, exposiciones, lecturas de poesía y música en vivo, barras en cada piso y una terraza, según la página de turismo de la Ciudad.',
+    tip: 'Cada noche tiene su propuesta: mirá la programación antes de ir y confirmá días y horarios en la fuente.',
+    source: 'https://turismo.buenosaires.gob.ar/es/otros-establecimientos/centro-cultural-matienzo',
+  },
+  'el-tropezon': {
+    about: 'Según la página de turismo de la Ciudad, es uno de los cinco restaurantes más antiguos de Buenos Aires: lo fundaron en 1896 dos inmigrantes españoles y es conocido por su puchero de gallina. Pasaron por sus mesas Carlos Gardel y Federico García Lorca; estuvo cerrado 34 años, reabrió en 2017 y en 2019 fue declarado Sitio de Interés Cultural.',
+    tip: 'Queda sobre Callao, cerca del Congreso: combinalo con el Palacio Barolo o la Avenida de Mayo. Confirmá días, horarios y reservas en la fuente.',
+    source: 'https://turismo.buenosaires.gob.ar/es/gastronomico/el-tropezon',
+  },
+  'bar-el-colonial': {
+    about: 'Es un Bar Notable de Monserrat que abrió a comienzos del siglo XX como almacén y bar, y conserva partes de ladrillo de la época colonial. Se lo conoce por el café y por los sándwiches de fiambres regionales; está a una cuadra de la Manzana de las Luces y aparece en películas argentinas como Nueve reinas.',
+    tip: 'Va bien de parada en un recorrido por Monserrat y la Manzana de las Luces. Confirmá días y horarios en la fuente.',
+    source: 'https://turismo.buenosaires.gob.ar/es/gastronomico/bar-el-colonial',
+  },
+  'mercat-villa-crespo': {
+    about: 'Es un mercado gastronómico de tres plantas y unos 2.700 m² en Thames 747. Reúne comida de calidad, productos naturales y proveedores de comercio justo, con charlas, degustaciones y eventos; en el primer piso hay un callejón asiático con cocina coreana y japonesa, un bar de tragos y una pastelería de matcha.',
+    tip: 'Para ir en grupo y que cada uno elija lo suyo. Mirá la agenda de eventos y confirmá días y horarios en la fuente.',
+    source: 'https://turismo.buenosaires.gob.ar/es/otros-establecimientos/mercat-villa-crespo',
+  },
+  'mercado-soho': {
+    about: 'Es un mercado gastronómico de dos pisos en Armenia 1744, inspirado en los mercados europeos, con once propuestas de cocinas de distintas partes del mundo. Abajo hay comida callejera para comer al paso y arriba platos gourmet más elaborados, según la página de turismo de la Ciudad.',
+    tip: 'Sirve para un almuerzo o una cena de grupo con gustos distintos, a pasos de Plaza Serrano. Confirmá días y horarios en la fuente.',
+    source: 'https://turismo.buenosaires.gob.ar/es/otros-establecimientos/mercado-soho',
+  },
+  'mercado-san-nicolas': {
+    about: 'Es un mercado renovado, con aspecto moderno, que reabrió en abril de 2019 en Av. Córdoba 1750. Tiene puestos de productos frescos, una estación de comida saludable, un patio de comidas y un espacio de coworking, según la página de turismo de la Ciudad.',
+    tip: 'Una opción cómoda para almorzar en el centro, entre oficinas y universidades. Confirmá días y horarios en la fuente.',
+    source: 'https://turismo.buenosaires.gob.ar/es/otros-establecimientos/mercado-de-san-nicolas',
+  },
   'parque-de-la-costa': {
     about: 'El parque de diversiones más conocido del Gran Buenos Aires, en Tigre. Según su sitio oficial reúne atracciones de adrenalina, juegos familiares, juegos infantiles y shows, con seguro de lluvia en los pasaportes.',
     tip: 'Mirá en el sitio oficial qué atracciones están en mantenimiento y comprá solo por el canal oficial; combinalo con un paseo por el Delta.',

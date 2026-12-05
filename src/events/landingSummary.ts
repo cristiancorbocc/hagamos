@@ -4,7 +4,7 @@
 import { displayTitle, filterEvents, formatLongDay, whenRange } from './agenda';
 import { CATEGORY_INFO } from './categories';
 import type { AgendaEvent, Category } from './importer';
-import { FERIADOS_FUENTE } from './fechas';
+import { FECHAS, FERIADOS_FUENTE } from './fechas';
 import type { Landing } from './landings';
 
 export interface LandingSummary {
@@ -63,7 +63,33 @@ export function landingSummary(landing: Landing, events: readonly AgendaEvent[],
     q: `¿De dónde salen estas actividades?`,
     a: 'De fuentes oficiales: Turismo BA, el Complejo Teatral de Buenos Aires y el Palacio Libertad, entre otras. La agenda se actualiza los lunes, miércoles y viernes; antes de ir, confirmá el horario en la fuente.',
   });
+  const feriado = landing.when === 'weekend' ? feriadoCercano(from, to) : null;
+  if (feriado) {
+    const f = feriado.fecha;
+    faq.unshift({
+      q: `¿Hay feriado cerca de este fin de semana en Buenos Aires?`,
+      a: `Sí: ${f.name} (${formatLongDay(feriado.date)}) es feriado nacional por ${f.motivo}, según el calendario oficial (${FERIADOS_FUENTE}). Lo que hay ese día está en /agenda/${f.slug}. Muchos museos y teatros abren igual; confirmá el horario en la fuente de cada actividad.`,
+    });
+  }
   return { text, faq };
+}
+
+const sumarDias = (iso: string, n: number) => {
+  const d = new Date(`${iso}T12:00:00Z`);
+  d.setUTCDate(d.getUTCDate() + n);
+  return d.toISOString().slice(0, 10);
+};
+
+/** Feriado nacional pegado al fin de semana (hasta 1 día antes o 3 después): para avisar del finde largo. */
+export function feriadoCercano(from: string, to: string) {
+  const desde = sumarDias(from, -1);
+  const hasta = sumarDias(to, 3);
+  for (const fecha of FECHAS) {
+    if (!fecha.feriado) continue;
+    const date = fecha.dates.find((d) => d >= desde && d <= hasta && (d < from || d > to));
+    if (date) return { fecha, date };
+  }
+  return null;
 }
 
 /** Página de una fecha especial: respuesta directa arriba (qué es ese día y qué hay), para Google y las IA. */

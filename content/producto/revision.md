@@ -1,6 +1,6 @@
 # Revisión rotativa del contenido
 
-Lo arma `scripts/revision-rotativa.mjs` el 2026-12-04. 282 ítems: 47 planes, 213 lugares y 22 guías. Con 10 por día, el ciclo completo es de 29 días. 48 nunca tuvieron fecha de revisión: van primero.
+Lo arma `scripts/revision-rotativa.mjs` el 2026-12-05. 294 ítems: 47 planes, 225 lugares y 22 guías. Con 10 por día, el ciclo completo es de 30 días. 38 nunca tuvieron fecha de revisión: van primero.
 
 Lo más viejo: sin fecha. Cada ítem revisado lleva la fecha de hoy y baja al final de la fila.
 
@@ -8,16 +8,16 @@ Lo más viejo: sin fecha. Cada ítem revisado lleva la fecha de hoy y baja al fi
 
 | # | Tipo | Ítem | Última revisión | Dónde se edita |
 |---|---|---|---|---|
-| 1 | lugar | [Barrancas de Belgrano](https://www.chehagamos.com/lugares/barrancas-belgrano) (`barrancas-belgrano`) | nunca | src/places/places.ts y src/places/details.ts |
-| 2 | lugar | [Barrio Chino](https://www.chehagamos.com/lugares/barrio-chino) (`barrio-chino`) | nunca | src/places/places.ts y src/places/details.ts |
-| 3 | lugar | [Museo Nacional de Bellas Artes](https://www.chehagamos.com/lugares/bellas-artes) (`bellas-artes`) | nunca | src/places/places.ts y src/places/details.ts |
-| 4 | lugar | [Café Tortoni](https://www.chehagamos.com/lugares/cafe-tortoni) (`cafe-tortoni`) | nunca | src/places/places.ts y src/places/details.ts |
-| 5 | lugar | [Caminito](https://www.chehagamos.com/lugares/caminito) (`caminito`) | nunca | src/places/places.ts y src/places/details.ts |
-| 6 | lugar | [Cementerio de la Chacarita](https://www.chehagamos.com/lugares/cementerio-chacarita) (`cementerio-chacarita`) | nunca | src/places/places.ts y src/places/details.ts |
-| 7 | lugar | [Cementerio de la Recoleta](https://www.chehagamos.com/lugares/cementerio-recoleta) (`cementerio-recoleta`) | nunca | src/places/places.ts y src/places/details.ts |
-| 8 | lugar | [Centro Cultural Recoleta](https://www.chehagamos.com/lugares/centro-cultural-recoleta) (`centro-cultural-recoleta`) | nunca | src/places/places.ts y src/places/details.ts |
-| 9 | lugar | [Colonia del Sacramento (Uruguay)](https://www.chehagamos.com/lugares/colonia) (`colonia`) | nunca | src/places/places.ts y src/places/details.ts |
-| 10 | lugar | [Feria de Mataderos](https://www.chehagamos.com/lugares/feria-mataderos) (`feria-mataderos`) | nunca | src/places/places.ts y src/places/details.ts |
+| 1 | lugar | [Feria de San Telmo](https://www.chehagamos.com/lugares/feria-san-telmo) (`feria-san-telmo`) | nunca | src/places/places.ts y src/places/details.ts |
+| 2 | lugar | [Floralis Genérica](https://www.chehagamos.com/lugares/floralis) (`floralis`) | nunca | src/places/places.ts y src/places/details.ts |
+| 3 | lugar | [Esquina Homero Manzi](https://www.chehagamos.com/lugares/homero-manzi) (`homero-manzi`) | nunca | src/places/places.ts y src/places/details.ts |
+| 4 | lugar | [Jardín Botánico Carlos Thays](https://www.chehagamos.com/lugares/jardin-botanico) (`jardin-botanico`) | nunca | src/places/places.ts y src/places/details.ts |
+| 5 | lugar | [Jardín Japonés](https://www.chehagamos.com/lugares/jardin-japones) (`jardin-japones`) | nunca | src/places/places.ts y src/places/details.ts |
+| 6 | lugar | [Ciudad Cultural Konex](https://www.chehagamos.com/lugares/konex) (`konex`) | nunca | src/places/places.ts y src/places/details.ts |
+| 7 | lugar | [Catedral y Museo de La Plata](https://www.chehagamos.com/lugares/la-plata) (`la-plata`) | nunca | src/places/places.ts y src/places/details.ts |
+| 8 | lugar | [MALBA](https://www.chehagamos.com/lugares/malba) (`malba`) | nunca | src/places/places.ts y src/places/details.ts |
+| 9 | lugar | [Manzana de las Luces](https://www.chehagamos.com/lugares/manzana-de-las-luces) (`manzana-de-las-luces`) | nunca | src/places/places.ts y src/places/details.ts |
+| 10 | lugar | [Mercado de Pulgas](https://www.chehagamos.com/lugares/mercado-de-pulgas) (`mercado-de-pulgas`) | nunca | src/places/places.ts y src/places/details.ts |
 
 ## Qué se revisa en cada uno
 
@@ -29,16 +29,6 @@ Nunca inventar datos: lo que no se puede verificar en la fuente se saca o se dej
 
 ## Lo que sigue (próximos 3 días)
 
-- lugar · Feria de San Telmo (nunca)
-- lugar · Floralis Genérica (nunca)
-- lugar · Esquina Homero Manzi (nunca)
-- lugar · Jardín Botánico Carlos Thays (nunca)
-- lugar · Jardín Japonés (nunca)
-- lugar · Ciudad Cultural Konex (nunca)
-- lugar · Catedral y Museo de La Plata (nunca)
-- lugar · MALBA (nunca)
-- lugar · Manzana de las Luces (nunca)
-- lugar · Mercado de Pulgas (nunca)
 - lugar · Mercado del Progreso (nunca)
 - lugar · Mercado de San Telmo (nunca)
 - lugar · Museo Casa Carlos Gardel (nunca)
@@ -59,3 +49,13 @@ Nunca inventar datos: lo que no se puede verificar en la fuente se saca o se dej
 - lugar · Plaza Flores y Basílica de San José de Flores (nunca)
 - lugar · Plaza San Martín (nunca)
 - lugar · Fundación Proa (nunca)
+- lugar · Diques de Puerto Madero y Puente de la Mujer (nunca)
+- lugar · Museo Benito Quinquela Martín (nunca)
+- lugar · Reserva Ecológica Costanera Sur (nunca)
+- lugar · Rosedal y Bosques de Palermo (nunca)
+- lugar · Casco histórico de San Isidro (nunca)
+- lugar · Teatro Colón (nunca)
+- lugar · Delta de Tigre (nunca)
+- lugar · Usina del Arte (nunca)
+- plan · Playlist de tres momentos (2026-11-11)
+- plan · Una vuelta con ojos nuevos (2026-11-11)

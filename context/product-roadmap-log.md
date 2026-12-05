@@ -4,6 +4,42 @@ Lo escribe la skill `daily-product-growth-engine` (comando `/mejora-diaria` y ru
 nuevo va arriba. Estados: **Propuesta** → **Aprobado (fecha)** → **Hecho (fecha, commit)** → resultado a los 7 días.
 Para aprobar alcanza con decir "Aprobado el #N".
 
+## 2026-12-05 (sábado, finde largo: feriado el martes 8)
+
+Foto del día: 109 actividades en los próximos 3 días, 30 °C sábado y 32 °C el lunes con 20-25 % de lluvia, 28 visitas por
+día (1 de Google), 225 lugares y experiencias (meta 750) y 108 lugares sin foto.
+
+### #4 · "Mi barrio": recordar el barrio y mostrarlo primero en la agenda
+- **Frente:** UX y retención
+- **Qué es:** un selector de barrio (o zona) arriba de la agenda y de "Armá tu salida" que se acuerda en el celular. Lo
+  de tu barrio y el de al lado sale primero y la página lo dice ("Cerca tuyo: Villa Crespo y Palermo"). Sin GPS ni cuenta.
+- **Por qué mueve la aguja:** 109 actividades en 3 días es mucho para recorrer; quien vuelve tiene que filtrar de cero cada vez.
+- **Qué archivos toca:** `src/events/agenda.ts`, la página de agenda y sus filtros, `src/storage/` (clave nueva), tests y `docs/ANALYTICS_EVENTOS.md`.
+- **Impacto esperado:** exploración: no hay dato propio de uso de filtros por barrio; se mide con el evento de filtro y las sesiones que vuelven (GA4) a los 7 días.
+- **Esfuerzo:** chico a mediano. **Riesgo:** esconder actividades buenas de otros barrios; se evita ordenando, no ocultando.
+- **Plan técnico:** 1. Guardar barrio en el celular (con try/catch). 2. Ordenar por zona sin ocultar. 3. Texto visible y botón "Quitar". 4. Tests, check, celular y modo oscuro.
+- **Estado:** Propuesta
+
+### #5 · Portada de experiencias: "Qué hacer en Buenos Aires: karting, escape rooms, paintball y más"
+- **Frente:** SEO/GEO
+- **Qué es:** una página `/experiencias` que reúne las experiencias verificadas por tipo (karting, escape rooms, trampolines, laser tag, kayak, golf, simuladores), con un H2 en pregunta y respuesta de 40-60 palabras por tipo, tabla sin precios ni horarios y enlaces a cada ficha.
+- **Por qué mueve la aguja:** hoy solo existe "Juegos y escape rooms" entre los tipos; las búsquedas "dónde hacer karting / escape room en Buenos Aires" no tienen página nuestra. Google ya muestra 5 fichas nuestras en posiciones 5 a 11, así que una portada temática puede entrar.
+- **Qué archivos toca:** `src/places/` (agrupación), generador de páginas y sitemap, `llms.txt`, tests de títulos y JSON-LD.
+- **Impacto esperado:** exploración: sin posiciones propias para esas consultas todavía; se mide con Search Console a los 14 días.
+- **Esfuerzo:** mediano. **Riesgo:** contenido flaco si hay pocos lugares por tipo; solo se listan los tipos con 3 o más.
+- **Plan técnico:** 1. Agrupar por tipo. 2. Plantilla con respuesta directa y FAQ. 3. Sitemap y llms.txt. 4. Tests y check.
+- **Estado:** Propuesta
+
+### #6 · Mandar "Mi finde" por WhatsApp: lista guardada compartible
+- **Frente:** Marketing y viralidad
+- **Qué es:** un botón en Guardadas que arma un enlace con las actividades y lugares guardados (hasta 8) y un mensaje listo para WhatsApp ("Mirá lo que armé para el finde"), con UTM. Quien abre el enlace ve la lista y puede guardarla.
+- **Por qué mueve la aguja:** el canal directo es 64 de 84 visitas y las redes son 13: lo que se comparte en grupos de amigos trae gente nueva. Planear en grupo es el uso típico de un finde largo.
+- **Qué archivos toca:** `src/pages/SavedPage.tsx`, una ruta de lista compartida, `src/storage/`, sanitizado de la entrada (appsec: los ids vienen de la URL), tests.
+- **Impacto esperado:** exploración: no hay dato de compartidos de listas; se mide con el evento `share` y las sesiones con UTM a los 14 días.
+- **Esfuerzo:** mediano. **Riesgo:** entradas de la URL no confiables; se valida cada id contra la lista conocida y no se muestra texto de la URL.
+- **Plan técnico:** 1. Codificar ids. 2. Ruta que valida y muestra. 3. Botón y mensaje con UTM. 4. Seguridad, tests, check, celular y modo oscuro.
+- **Estado:** Propuesta
+
 ## 2026-12-04 (viernes, arranca el finde largo del 4 al 8)
 
 Foto del día: 84 visitas en diciembre (28 por día; 1 de Google), 111 actividades en los próximos 3 días (21 gratis),
