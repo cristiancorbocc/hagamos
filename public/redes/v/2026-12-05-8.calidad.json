@@ -1,0 +1,26 @@
+{
+  "version": "v2-crf18",
+  "width": 1080,
+  "height": 1920,
+  "bitrate": 1591403,
+  "seconds": 23.6,
+  "music": "upbeat-forever",
+  "voz": null,
+  "sfx": true,
+  "remotion": {
+    "plantilla": "lista",
+    "look": {
+      "paleta": "noche",
+      "titulo": "contorno",
+      "transicion": "zoom"
+    },
+    "fotos": [
+      "pexels-33112815",
+      "pexels-36808742"
+    ],
+    "bpm": 109.35
+  },
+  "at": "2026-12-05T11:05:15.237Z",
+  "ok": true,
+  "problems": []
+}

@@ -1,0 +1,27 @@
+{
+  "version": "v2-crf18",
+  "width": 1080,
+  "height": 1920,
+  "bitrate": 2347878,
+  "seconds": 24.2,
+  "music": "vivacity",
+  "voz": null,
+  "sfx": true,
+  "remotion": {
+    "plantilla": "versus",
+    "look": {
+      "paleta": "sol",
+      "titulo": "sticker",
+      "transicion": "zoom"
+    },
+    "fotos": [
+      "pexels-13543306",
+      "pexels-32875726",
+      "pexels-18299587"
+    ],
+    "bpm": 71
+  },
+  "at": "2026-12-05T11:00:58.363Z",
+  "ok": true,
+  "problems": []
+}

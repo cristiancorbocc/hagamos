@@ -1,0 +1,26 @@
+{
+  "version": "v2-crf18",
+  "width": 1080,
+  "height": 1920,
+  "bitrate": 2035590,
+  "seconds": 17.1,
+  "music": "brightly-fancy",
+  "voz": null,
+  "sfx": true,
+  "remotion": {
+    "plantilla": "lista",
+    "look": {
+      "paleta": "papel",
+      "titulo": "bloque",
+      "transicion": "flash"
+    },
+    "fotos": [
+      "pexels-14506153",
+      "pexels-22690612"
+    ],
+    "bpm": 130.95
+  },
+  "at": "2026-12-05T11:02:48.592Z",
+  "ok": true,
+  "problems": []
+}

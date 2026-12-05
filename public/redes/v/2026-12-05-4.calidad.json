@@ -1,0 +1,28 @@
+{
+  "version": "v2-crf18",
+  "width": 1080,
+  "height": 1920,
+  "bitrate": 2143067,
+  "seconds": 18.7,
+  "music": "easy-lemon",
+  "voz": null,
+  "sfx": true,
+  "remotion": {
+    "plantilla": "foco",
+    "look": {
+      "paleta": "sol",
+      "titulo": "sticker",
+      "transicion": "barrido"
+    },
+    "fotos": [
+      "pexels-16523252",
+      "pexels-33731252",
+      "pexels-33731269",
+      "pexels-33731287"
+    ],
+    "bpm": 79.425
+  },
+  "at": "2026-12-05T11:06:27.174Z",
+  "ok": true,
+  "problems": []
+}
