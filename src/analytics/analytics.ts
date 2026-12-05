@@ -4,6 +4,7 @@
 //   en la UE, Reino Unido y Suiza, sin cookies (modo de consentimiento).
 // - Nunca se manda lo que alguien escribe ni datos personales: páginas vistas y eventos con valores cerrados.
 import { GA_MEASUREMENT_ID } from '../config/site';
+import { metaConversion, metaPageview, type Conversion } from './meta';
 
 export type Consent = 'granted' | 'denied';
 export const CONSENT_KEY = 'hagamos:medicion';
@@ -66,6 +67,7 @@ export function loadAnalytics(id = GA_MEASUREMENT_ID, w: Window & AnalyticsWindo
 export function trackPageview(path: string, title: string, w: AnalyticsWindow = window as AnalyticsWindow): void {
   if (!loaded || !w.gtag) return;
   w.gtag('event', 'page_view', { page_path: path, page_title: title, page_location: `${window.location.origin}${path}` });
+  metaPageview();
 }
 
 /**
@@ -97,12 +99,30 @@ export type EventName =
 
 export type EventParams = Record<string, string | number | boolean | undefined>;
 
+/**
+ * Las tres conversiones del dueño (04/12/2026), con el mismo nombre en GA4 y en el píxel de Meta. Salen además del
+ * evento de siempre (share, save_plan, install_app), así los informes viejos no se cortan.
+ */
+export function conversionDe(name: EventName, params: EventParams): Conversion | null {
+  if (name === 'share' && params.label === 'whatsapp') return 'compartir_whatsapp';
+  if (name === 'save_plan') return 'guardar';
+  if (name === 'install_app') return 'agregar_pantalla_inicio';
+  return null;
+}
+
 /** Manda un evento si la persona dio permiso y GA está cargado. Si no, no hace nada. */
 export function trackEvent(name: EventName, params: EventParams = {}, w: AnalyticsWindow = (typeof window === 'undefined' ? {} : window) as AnalyticsWindow): void {
   if (!loaded || !w.gtag) return;
   const clean: Record<string, string | number | boolean> = {};
   for (const [k, v] of Object.entries(params)) if (v !== undefined) clean[k] = typeof v === 'string' ? v.slice(0, 100) : v;
   w.gtag('event', name, clean);
+  const conv = conversionDe(name, params);
+  if (conv) {
+    w.gtag('event', conv, clean);
+    const meta: Record<string, string> = {};
+    for (const k of ['content_type', 'item_id'] as const) if (typeof clean[k] === 'string') meta[k] = clean[k] as string;
+    metaConversion(conv, meta);
+  }
 }
 
 /**

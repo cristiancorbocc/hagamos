@@ -142,7 +142,7 @@ describe('video animado (cuadros por paso y estilos)', () => {
   });
 
   it('no repite una foto en la misma publicación, portada incluida', () => {
-    const post = JSON.parse(readFileSync('content/social/cola/2026-12-05-3.json', 'utf8'));
+    const post = JSON.parse(readFileSync('content/social/retiradas/2026-12-05-3.json', 'utf8'));
     expect(validatePost(post)).toEqual([]);
     const slides = post.slides.map((s: { kind: string }, i: number) => (i === 0 ? { ...s, photo: post.slides[3].photo } : s));
     expect(validatePost({ ...post, slides }).join(' ')).toMatch(/no repitas una foto/);

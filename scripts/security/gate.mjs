@@ -23,6 +23,17 @@ export const SECRET_PATTERNS = [
   ['Token de TikTok', /\bact\.[A-Za-z0-9]{30,}/],
 ];
 
+/**
+ * `.env.example` es la única excepción a FORBIDDEN_FILES: lista los nombres de las claves para el que arma el .env, y
+ * solo pasa si todas están vacías (KEY= sin nada). Con un valor cargado, es un secreto más.
+ */
+export const envExampleProblems = (text) =>
+  text
+    .split(/\r?\n/)
+    .map((l, i) => ({ l: l.trim(), i: i + 1 }))
+    .filter(({ l }) => l && !l.startsWith('#') && !/^[A-Z][A-Z0-9_]*=$/.test(l))
+    .map(({ l, i }) => `línea ${i}: "${l.split('=')[0]}" tiene que quedar vacía (KEY=)`);
+/** Archivos que pueden traer secretos y nunca se suben. */
 /** Archivos que pueden traer secretos y nunca se suben. */
 export const FORBIDDEN_FILES = /(^|\/)(\.env(\.[\w-]+)?|.*\.pem|.*\.p12|id_rsa|credentials\.json|.*service[-_]?account.*\.json|che-hagamos-.*\.json)$/i;
 
@@ -79,7 +90,10 @@ if (process.argv[1]?.endsWith('gate.mjs')) {
 
   // 1) Secretos en lo que está en git y en lo que se publica (dist/).
   const tracked = execFileSync('git', ['ls-files', '-z'], { encoding: 'utf8' }).split('\0').filter(Boolean);
-  for (const f of tracked) if (FORBIDDEN_FILES.test(f)) block.push(`archivo que no se sube: ${f}`);
+  for (const f of tracked) {
+    if (/(^|\/)\.env\.example$/.test(f)) for (const pr of envExampleProblems(readFileSync(f, 'utf8'))) block.push(`${f}, ${pr}`);
+    else if (FORBIDDEN_FILES.test(f)) block.push(`archivo que no se sube: ${f}`);
+  }
   const files = [...tracked.filter((f) => !/package-lock\.json$|\.(png|jpe?g|webp|mp4|mp3|woff2?|ttf|ico|pdf|zip)$/i.test(f)), ...(existsSync('dist') ? walk('dist').filter((f) => /\.(html|js|txt|json|xml|md|css)$/.test(f)) : [])];
   for (const f of files) {
     if (!existsSync(f)) continue;

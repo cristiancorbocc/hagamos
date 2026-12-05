@@ -132,3 +132,48 @@ describe('eventos', () => {
     expect(eventFromElement(document.getElementById('out'))).toBeNull();
   });
 });
+
+describe('píxel de Meta y conversiones del dueño', () => {
+  type W = Window & import('./meta').MetaWindow & { dataLayer: unknown[]; gtag?: (...a: unknown[]) => void };
+  const fbqCalls = (w: W) => ((w.fbq as unknown as { queue: ArrayLike<unknown>[] }).queue ?? []).map((a) => Array.from(a));
+
+  it('se carga sin script en línea, sin recolección automática y no en Europa', async () => {
+    const { loadMetaPixel, resetMetaForTests } = await import('./meta');
+    resetMetaForTests();
+    expect(loadMetaPixel('123', {} as W, 'Europe/Madrid')).toBe(false);
+    const w = {} as W;
+    expect(loadMetaPixel('123', w, 'America/Argentina/Buenos_Aires')).toBe(true);
+    expect(loadMetaPixel('123', w, 'America/Argentina/Buenos_Aires')).toBe(false);
+    expect(fbqCalls(w)).toEqual([
+      ['set', 'autoConfig', false, '123'],
+      ['init', '123'],
+    ]);
+    const s = document.head.querySelector<HTMLScriptElement>('script[src="https://connect.facebook.net/en_US/fbevents.js"]');
+    expect(s?.async).toBe(true);
+    s?.remove();
+    const { META_PIXEL_ID } = await import('../config/site');
+    expect(META_PIXEL_ID).toMatch(/^\d{15,16}$/);
+  });
+
+  it('compartir por WhatsApp, guardar y agregar a la pantalla de inicio salen con su nombre en GA4 y en Meta', async () => {
+    const { loadAnalytics, trackEvent, conversionDe } = await import('./analytics');
+    const { loadMetaPixel } = await import('./meta');
+    const w = { dataLayer: [] as unknown[] } as unknown as W;
+    loadAnalytics('G-TEST123', w);
+    (window as unknown as W).fbq = undefined;
+    loadMetaPixel('123', window as unknown as W, 'America/Argentina/Buenos_Aires');
+    trackEvent('share', { content_type: 'place', item_id: 'planetario', label: 'whatsapp' }, w);
+    trackEvent('share', { content_type: 'plan', item_id: 'x', label: 'copied' }, w);
+    trackEvent('save_plan', { content_type: 'event', item_id: 'e1' }, w);
+    trackEvent('install_app', {}, w);
+    const ga = w.dataLayer.map((a) => Array.from(a as ArrayLike<unknown>)).filter((a) => a[0] === 'event').map((a) => a[1]);
+    expect(ga).toEqual(['share', 'compartir_whatsapp', 'share', 'save_plan', 'guardar', 'install_app', 'agregar_pantalla_inicio']);
+    const meta = fbqCalls(window as unknown as W).filter((a) => a[0] === 'trackCustom');
+    expect(meta).toEqual([
+      ['trackCustom', 'compartir_whatsapp', { content_type: 'place', item_id: 'planetario' }],
+      ['trackCustom', 'guardar', { content_type: 'event', item_id: 'e1' }],
+      ['trackCustom', 'agregar_pantalla_inicio', {}],
+    ]);
+    expect(conversionDe('ticket_click', {})).toBeNull();
+  });
+});

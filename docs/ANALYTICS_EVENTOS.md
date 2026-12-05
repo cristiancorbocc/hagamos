@@ -46,3 +46,23 @@ están en el repo. El reporte diario (`content/analytics/latest.json`) trae ya c
 - `blogPosts`: por guía, vistas, usuarios, `readHalfPct` y `readEndPct` (% de vistas que llegan a la mitad y al final) y clics.
 - `blogTags`: por tema, guías, vistas por guía y % que termina.
 - `topicPages`: visitas a cada página de tema.
+
+## Conversiones del dueño (04/12/2026): GA4 y píxel de Meta
+
+Salen además del evento de siempre, con el mismo nombre en GA4 (`gtag('event', …)`) y en Meta (`fbq('trackCustom', …)`).
+La regla está en `conversionDe` de `src/analytics/analytics.ts`; el píxel, en `src/analytics/meta.ts` (ID 4028152460655128).
+
+| Conversión | Cuándo | Parámetros |
+|---|---|---|
+| `compartir_whatsapp` | `share` con `label = whatsapp` (botones de WhatsApp de planes, lugares, actividades, guías, test y recorridos) | `content_type`, `item_id` |
+| `guardar` | `save_plan` (plan, lugar o actividad a Guardadas) | `content_type`, `item_id` |
+| `agregar_pantalla_inicio` | `install_app` (aceptó el acceso directo) | — |
+
+El píxel manda además `PageView` en cada cambio de página. Sin coincidencia avanzada ni recolección automática
+(`autoConfig` apagado), no se carga en Europa y se apaga con el mismo interruptor que GA (Cómo funciona).
+
+Lo que hace el dueño en las consolas (no se puede desde el código):
+- **GA4** → Administrar → Eventos: cuando aparezcan (hasta 24 h), marcar los tres como **eventos clave**.
+- **Meta** → Administrador de eventos → píxel 4028152460655128: crear tres **conversiones personalizadas** con
+  regla "evento personalizado = compartir_whatsapp / guardar / agregar_pantalla_inicio" y, si se quiere, verificar el
+  dominio chehagamos.com en la configuración del negocio.

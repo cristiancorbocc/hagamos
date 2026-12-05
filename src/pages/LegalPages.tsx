@@ -7,7 +7,7 @@ import { NotFoundPage } from './NotFoundPage';
 
 // Páginas de confianza: quiénes somos, privacidad y términos. Texto claro y honesto, sin letra chica.
 // Redactadas por Claude el 02/12/2026; conviene revisión de un abogado antes de pedir AdSense (ver DECISIONS.md).
-export const LEGAL_UPDATED = '3 de diciembre de 2026';
+export const LEGAL_UPDATED = '4 de diciembre de 2026';
 
 export const LEGAL_PAGES = {
   'quienes-somos': {
@@ -16,7 +16,7 @@ export const LEGAL_PAGES = {
   },
   privacidad: {
     title: 'Política de privacidad',
-    description: 'Qué datos usa Che, hagamos (casi ninguno), cómo medimos las visitas con Google Analytics, cómo desactivarlo y cuáles son tus derechos.',
+    description: 'Qué datos usa Che, hagamos (casi ninguno), cómo medimos las visitas con Google Analytics y el píxel de Meta, cómo desactivarlo y cuáles son tus derechos.',
   },
   terminos: {
     title: 'Términos de uso',
@@ -76,7 +76,7 @@ function Privacy() {
     <>
       <p className="lead">
         En pocas palabras: no tenemos cuentas, no te pedimos datos personales y lo que guardás queda en tu dispositivo.
-        Medimos las visitas con Google Analytics para saber qué funciona, y lo podés desactivar.
+        Medimos las visitas con Google Analytics y el píxel de Meta para saber qué funciona, y lo podés desactivar.
       </p>
       <h2>Quién es responsable</h2>
       <p>
@@ -94,6 +94,14 @@ function Privacy() {
           sirven (por ejemplo, si alguien tocó “Cómo llegar” o leyó una guía hasta el final). Google usa cookies propias y
           recibe datos técnicos de la visita (páginas, tipo de dispositivo, ubicación aproximada). Nunca le mandamos lo que
           escribís en el buscador ni lo que guardás. Tenemos apagadas las funciones de publicidad y de señales de Google.
+        </li>
+        <li>
+          <strong>Píxel de Meta</strong>: para saber cuántas visitas llegan desde nuestras publicaciones en Instagram y
+          Facebook, usamos el píxel de Meta. Recibe la página que mirás y tres acciones: compartir por WhatsApp, guardar
+          y agregar el sitio a la pantalla de inicio (con el id del plan o lugar, nunca tus guardadas ni lo que
+          escribís). Tenemos apagadas la coincidencia avanzada y la recolección automática. Meta usa sus cookies y, si
+          tenés sesión iniciada en Facebook o Instagram, puede asociar la visita a tu cuenta según su propia política
+          de datos, incluido el uso para publicidad. Desde Europa no se carga.
         </li>
         <li>
           <strong>Unión Europea, Reino Unido y Suiza</strong>: desde esos lugares la medición funciona sin cookies.
@@ -116,7 +124,8 @@ function Privacy() {
       <h2>Cómo desactivar la medición</h2>
       <p>
         En <Link to="/como-funciona">Cómo funciona</Link> podés desactivarla en este navegador. También podés usar el
-        complemento oficial de Google para no ser medido en ningún sitio, o borrar las cookies de tu navegador.
+        complemento oficial de Google para no ser medido en ningún sitio, ajustar en tu cuenta de Meta cómo usa la
+        actividad de otros sitios, o borrar las cookies de tu navegador.
       </p>
       <h2>Publicidad</h2>
       <p>

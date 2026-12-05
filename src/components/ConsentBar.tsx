@@ -1,5 +1,6 @@
 import { useEffect, useState } from 'react';
 import { analyticsEnabled, installClickTracking, loadAnalytics, readConsent, saveConsent, trackPageview, type Consent } from '../analytics/analytics';
+import { loadMetaPixel } from '../analytics/meta';
 import { useRouter } from '../router';
 
 const storage = () => {
@@ -22,6 +23,7 @@ export function ConsentBar() {
   useEffect(() => {
     if (!on) return;
     loadAnalytics();
+    loadMetaPixel();
     installClickTracking();
   }, [on]);
 
@@ -44,6 +46,7 @@ export function ConsentSetting() {
     if (next === 'denied' && typeof window !== 'undefined') window.location.reload();
     else {
       loadAnalytics();
+      loadMetaPixel();
       installClickTracking();
     }
   };

@@ -372,3 +372,6 @@ wikivoyage
 windsurf
 ítalo
 findelargo
+speakeasy
+speakeasies
+baresbuenosaires

@@ -7,6 +7,8 @@ export const SITE_NAME = 'Che, hagamos';
  * No es un secreto: va en el HTML público de cualquier sitio que usa GA.
  */
 export const GA_MEASUREMENT_ID = 'G-Q683RLYTVP';
+/** Píxel de Meta (dueño, 04/12/2026). Vacío = no se carga. Mismo interruptor que GA (ver src/analytics/meta.ts). */
+export const META_PIXEL_ID = '4028152460655128';
 
 /** Contacto público del proyecto (comentarios, “Sumá tu evento”, prensa). */
 export const CONTACT_EMAIL = 'chehagamos@gmail.com';

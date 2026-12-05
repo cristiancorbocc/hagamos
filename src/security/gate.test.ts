@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest';
 // @ts-expect-error módulo JS de scripts sin tipos
-import { FORBIDDEN_FILES, findSecrets, headerProblems, securityTxtProblems } from '../../scripts/security/gate.mjs';
+import { FORBIDDEN_FILES, envExampleProblems, findSecrets, headerProblems, securityTxtProblems } from '../../scripts/security/gate.mjs';
 import { headersFile, securityTxt } from '../seo/meta';
 
 describe('control de seguridad (pre-deploy-security-gate)', () => {
@@ -15,6 +15,10 @@ describe('control de seguridad (pre-deploy-security-gate)', () => {
   it('frena archivos de credenciales', () => {
     for (const f of ['.env', 'config/.env.local', 'key.pem', 'che-hagamos-beb218da7f3e.json', 'credentials.json']) expect(FORBIDDEN_FILES.test(f), f).toBe(true);
     for (const f of ['src/config/site.ts', 'package.json', '.env.example.md']) expect(FORBIDDEN_FILES.test(f), f).toBe(false);
+    // .env.example solo con claves vacías.
+    expect(envExampleProblems('# comentario\nPEXELS_API_KEY=\n\nFLICKR_API_KEY=\r\n')).toEqual([]);
+    expect(envExampleProblems('PEXELS_API_KEY=abc123')).toHaveLength(1);
+    expect(envExampleProblems('export X=1')).toHaveLength(1);
   });
 
   it('las cabeceras que publicamos pasan el control, con HSTS y aislamiento de ventana', () => {

@@ -49,7 +49,9 @@ export function HowItWorksPage() {
           <li>
             Contamos visitas con Google Analytics para saber qué páginas sirven. Usa cookies propias de Google y solo
             recibe qué páginas mirás y qué botones tocás, nunca tus guardadas ni lo que escribís. Sin publicidad ni
-            perfiles. Si entrás desde la Unión Europea se cuenta sin cookies. Podés desactivarlo acá:
+            perfiles. Si entrás desde la Unión Europea se cuenta sin cookies. También usamos el píxel de Meta para saber
+            cuántas visitas llegan desde Instagram y Facebook y si alguien comparte, guarda o suma el sitio a su
+            pantalla de inicio (no se usa en Europa). Las dos mediciones se desactivan juntas acá:
             <ConsentSetting />
           </li>
         ) : (
