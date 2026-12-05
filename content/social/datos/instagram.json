@@ -1,5 +1,5 @@
 {
-  "fetchedAt": "2026-12-05T15:48:13.513Z",
+  "fetchedAt": "2026-12-05T18:28:40.594Z",
   "account": {
     "id": "17841440453287173",
     "followers_count": 4,
@@ -16,8 +16,8 @@
       "permalink": "https://www.instagram.com/reel/DgkmjevKZPS/",
       "timestamp": "2026-12-05T15:29:22+0000",
       "insights": {
-        "reach": 0,
-        "views": 1,
+        "reach": 1,
+        "views": 4,
         "saved": 0,
         "shares": 0,
         "total_interactions": 0
@@ -32,27 +32,27 @@
       "permalink": "https://www.instagram.com/reel/DgkY0bXNIqJ/",
       "timestamp": "2026-12-05T13:29:21+0000",
       "insights": {
-        "reach": 34,
-        "views": 45,
-        "saved": 0,
+        "reach": 66,
+        "views": 76,
+        "saved": 1,
         "shares": 0,
-        "total_interactions": 1
+        "total_interactions": 2
       }
     },
     {
       "id": "18099691649448089",
       "caption": "4 cafés notables de Buenos Aires para el desayuno de este sábado:\n\n🏛️ Confitería La Ideal, San Nicolás: de 1912, con cúpula de vitrales\n🥪 Café Margot, Boedo: ",
       "comments_count": 0,
-      "like_count": 3,
+      "like_count": 5,
       "media_type": "VIDEO",
       "permalink": "https://www.instagram.com/reel/DgkIxXdhJhq/",
       "timestamp": "2026-12-05T11:09:03+0000",
       "insights": {
-        "reach": 113,
-        "views": 126,
+        "reach": 114,
+        "views": 127,
         "saved": 1,
         "shares": 0,
-        "total_interactions": 5
+        "total_interactions": 7
       }
     },
     {
@@ -75,16 +75,16 @@
       "id": "18141839044653261",
       "caption": "4 planes en Buenos Aires que parecen de viaje y son gratis:\n\n💃 Tango en la calle en Caminito, La Boca\n🧺 La feria de San Telmo, los domingos\n🌸 La Floralis, la",
       "comments_count": 0,
-      "like_count": 1,
+      "like_count": 2,
       "media_type": "VIDEO",
       "permalink": "https://www.instagram.com/reel/Dgi9276OAfJ/",
       "timestamp": "2026-12-05T00:14:20+0000",
       "insights": {
-        "reach": 66,
-        "views": 78,
+        "reach": 78,
+        "views": 93,
         "saved": 2,
         "shares": 0,
-        "total_interactions": 3
+        "total_interactions": 5
       }
     },
     {
@@ -96,7 +96,7 @@
       "permalink": "https://www.instagram.com/reel/Dgi9nWUhDmM/",
       "timestamp": "2026-12-05T00:12:25+0000",
       "insights": {
-        "reach": 57,
+        "reach": 58,
         "views": 69,
         "saved": 1,
         "shares": 0,
@@ -112,8 +112,8 @@
       "permalink": "https://www.instagram.com/reel/DgikFaOhpvC/",
       "timestamp": "2026-12-04T20:29:20+0000",
       "insights": {
-        "reach": 27,
-        "views": 32,
+        "reach": 35,
+        "views": 35,
         "saved": 0,
         "shares": 0,
         "total_interactions": 0
@@ -128,8 +128,8 @@
       "permalink": "https://www.instagram.com/reel/DgiXymcv74I/",
       "timestamp": "2026-12-04T18:41:43+0000",
       "insights": {
-        "reach": 27,
-        "views": 36,
+        "reach": 48,
+        "views": 62,
         "saved": 0,
         "shares": 0,
         "total_interactions": 0
@@ -144,7 +144,7 @@
       "permalink": "https://www.instagram.com/reel/DgiCz_bNXRg/",
       "timestamp": "2026-12-04T15:38:38+0000",
       "insights": {
-        "reach": 47,
+        "reach": 53,
         "views": 61,
         "saved": 0,
         "shares": 0,
@@ -203,16 +203,16 @@
       "id": "17995964442073000",
       "caption": "Qué hacer en Buenos Aires este finde (4 al 6 de diciembre): 5 planes, los gratis primero.\n\n🍝 Festival de Cocina Italiana: sáb y dom, 12 a 23 h, Hipódromo de Pa",
       "comments_count": 0,
-      "like_count": 3,
+      "like_count": 4,
       "media_type": "VIDEO",
       "permalink": "https://www.instagram.com/reel/DggOe3chY75/",
       "timestamp": "2026-12-03T22:42:06+0000",
       "insights": {
-        "reach": 141,
-        "views": 167,
+        "reach": 152,
+        "views": 185,
         "saved": 2,
         "shares": 0,
-        "total_interactions": 5
+        "total_interactions": 6
       }
     },
     {
