@@ -88,3 +88,93 @@ export function armarReporte(d) {
   l.push('_Lo arma solo `scripts/reporte-diario.mjs` todos los días a las 8 de Buenos Aires._');
   return l.join('\n');
 }
+
+const DIAS = ['domingo', 'lunes', 'martes', 'miércoles', 'jueves', 'viernes', 'sábado'];
+const diaMes = (iso) => `${Number(iso.slice(8, 10))}/${Number(iso.slice(5, 7))}`;
+const nombreDia = (iso) => DIAS[new Date(`${iso}T12:00:00Z`).getUTCDay()];
+const fechaCorta = (iso) => `${nombreDia(iso).slice(0, 3)} ${diaMes(iso)}`;
+
+/** "del lunes 30/11 al domingo 6/12". */
+export const rangoSemana = (desde, hasta) => `del ${nombreDia(desde)} ${diaMes(desde)} al ${nombreDia(hasta)} ${diaMes(hasta)}`;
+
+/**
+ * Reporte semanal: 7 días contra los 7 anteriores (los lunes, de lunes a domingo).
+ * @param {object} d
+ * @param {string} d.desde  primer día, AAAA-MM-DD
+ * @param {string} d.hasta  último día, AAAA-MM-DD
+ * @param {{actual: object, previo: object}} d.semana   { sesiones, comprometidas, usuarios }
+ * @param {{fecha: string, actual: number, previo: number}[]} d.dias  cada día contra el mismo día de la semana anterior
+ * @param {object} d.eventos   { guardar: {actual, previo}, ... }
+ * @param {{canal: string, actual: number, previo: number}[]} d.canales
+ * @param {{pagina: string, sesiones: number}[]} d.paginas  páginas de entrada más usadas
+ * @param {object} d.seo   { organicas: {actual, previo}, gsc: null | {rango, actual, previo, consultas} }
+ * @param {object} d.geo   { ia: {actual, previo, fuentes}, bing: {actual, previo} }
+ * @param {{mes: number, objetivo: number, diasRestantes: number} | null} d.meta
+ */
+export function armarReporteSemanal(d) {
+  const l = [];
+  const fila = (nombre, a, p) => `| ${nombre} | ${variacion(a, p)} |`;
+  l.push(`Semana **${rangoSemana(d.desde, d.hasta)}** contra los 7 días anteriores. Solo visitas reales de www.chehagamos.com: sin las pruebas automáticas.`);
+  l.push('');
+  l.push('## Sesiones');
+  l.push('| | Estos 7 días vs los 7 anteriores |');
+  l.push('|---|---|');
+  l.push(fila('Sesiones', d.semana.actual.sesiones, d.semana.previo.sesiones));
+  l.push(fila('Sesiones con interacción', d.semana.actual.comprometidas, d.semana.previo.comprometidas));
+  l.push(fila('Personas', d.semana.actual.usuarios, d.semana.previo.usuarios));
+  if (d.meta) {
+    const falta = Math.max(0, d.meta.objetivo - d.meta.mes);
+    const porDia = d.meta.diasRestantes > 0 ? Math.ceil(falta / d.meta.diasRestantes) : falta;
+    l.push('');
+    l.push(`**Meta del mes:** ${num(d.meta.mes)} de ${num(d.meta.objetivo)} sesiones (${pct1((d.meta.mes / d.meta.objetivo) * 100)} %). Para llegar hacen falta ${num(porDia)} por día.`);
+  }
+  l.push('');
+  l.push('## Día por día');
+  l.push('| Día | Sesiones vs el mismo día de la semana anterior |');
+  l.push('|---|---|');
+  for (const x of d.dias) l.push(fila(fechaCorta(x.fecha), x.actual, x.previo));
+  const mejor = [...d.dias].sort((a, b) => b.actual - a.actual)[0];
+  if (mejor?.actual) l.push('', `El mejor día fue el ${fechaLarga(mejor.fecha)}, con ${plural(mejor.actual, 'sesión', 'sesiones')}.`);
+  l.push('');
+  l.push('## Acciones clave');
+  l.push('| Evento | Estos 7 días vs los 7 anteriores |');
+  l.push('|---|---|');
+  for (const [id, nombre] of EVENTOS) {
+    const e = d.eventos[id] ?? { actual: 0, previo: 0 };
+    l.push(fila(nombre, e.actual, e.previo));
+  }
+  if (d.canales.length) {
+    l.push('');
+    l.push('## De dónde vienen');
+    l.push('| Canal | Estos 7 días vs los 7 anteriores |');
+    l.push('|---|---|');
+    for (const c of d.canales) l.push(fila(c.canal, c.actual, c.previo));
+  }
+  if (d.paginas.length) {
+    l.push('');
+    l.push('## Por dónde entran');
+    for (const p of d.paginas) l.push(`- ${p.pagina}: ${plural(p.sesiones, 'sesión', 'sesiones')}`);
+  }
+  l.push('');
+  l.push('## SEO (Google)');
+  l.push(`- Visitas desde Google: ${variacion(d.seo.organicas.actual, d.seo.organicas.previo)}.`);
+  if (d.seo.gsc) {
+    const g = d.seo.gsc;
+    l.push(`- Search Console (${g.rango}, llega con 2 o 3 días de atraso): clics ${variacion(g.actual.clics, g.previo.clics)}; apariciones ${variacion(g.actual.impresiones, g.previo.impresiones)}; posición promedio ${pct1(g.actual.posicion)} (antes ${g.previo.posicion ? pct1(g.previo.posicion) : '—'}; más bajo es mejor).`);
+    if (g.consultas.length) {
+      l.push('- Búsquedas donde más aparecemos:');
+      for (const q of g.consultas) l.push(`  - "${q.query}": ${plural(q.impresiones, 'aparición', 'apariciones')}, posición ${pct1(q.posicion)}, ${plural(q.clics, 'clic', 'clics')}`);
+    }
+  } else {
+    l.push('- Search Console no respondió hoy.');
+  }
+  l.push('');
+  l.push('## GEO (inteligencias artificiales)');
+  l.push(`- Visitas desde ChatGPT, Perplexity, Gemini, Copilot y Claude: ${variacion(d.geo.ia.actual, d.geo.ia.previo)}.`);
+  if (d.geo.ia.fuentes.length) l.push(`  - ${d.geo.ia.fuentes.map((f) => `${f.fuente}: ${num(f.sesiones)}`).join(' · ')}`);
+  l.push(`- Visitas desde Bing, el buscador que usan ChatGPT y Copilot: ${variacion(d.geo.bing.actual, d.geo.bing.previo)}.`);
+  l.push('- Las citas en las respuestas de Copilot se ven en Bing Webmaster Tools → AI Performance (no tiene acceso automático).');
+  l.push('');
+  l.push('_Lo arma solo `scripts/reporte-semanal.mjs` todos los lunes a las 8:30 de Buenos Aires._');
+  return l.join('\n');
+}

@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest';
 // @ts-expect-error módulo de scripts en JavaScript
-import { armarReporte, variacion } from '../../scripts/lib/reporte-formato.mjs';
+import { armarReporte, armarReporteSemanal, rangoSemana, variacion } from '../../scripts/lib/reporte-formato.mjs';
 
 const cero = { sesiones: 0, comprometidas: 0, usuarios: 0 };
 const base = {
@@ -32,6 +32,31 @@ describe('reporte diario', () => {
     expect(md).toContain('viernes, 4 de diciembre');
     expect(md).toContain('(0,1 %)');
     expect(md).toContain('"rosedal": 1 aparición, posición 7,0, 1 clic');
+    expect(md).not.toMatch(/\bapp\b/i);
+  });
+});
+
+describe('reporte semanal', () => {
+  it('cubre la semana día por día, con acciones clave, SEO y GEO', () => {
+    expect(rangoSemana('2026-11-30', '2026-12-06')).toBe('del lunes 30/11 al domingo 6/12');
+    const md = armarReporteSemanal({
+      desde: '2026-11-30',
+      hasta: '2026-12-06',
+      semana: base.semana,
+      dias: [
+        { fecha: '2026-11-30', actual: 1, previo: 0 },
+        { fecha: '2026-12-04', actual: 56, previo: 0 },
+      ],
+      eventos: { compartir_whatsapp: { actual: 2, previo: 1 } },
+      canales: base.canales,
+      paginas: [{ pagina: 'Inicio (/)', sesiones: 40 }],
+      seo: { organicas: { actual: 10, previo: 2 }, gsc: base.seo.gsc },
+      geo: base.geo,
+      meta: base.meta,
+    });
+    for (const t of ['## Día por día', '| lun 30/11 |', '## Acciones clave', 'Compartir por WhatsApp | ▲ +100 % (2 vs 1)', '## Por dónde entran', '## SEO (Google)', '## GEO (inteligencias artificiales)'])
+      expect(md).toContain(t);
+    expect(md).toContain('El mejor día fue el viernes, 4 de diciembre, con 56 sesiones.');
     expect(md).not.toMatch(/\bapp\b/i);
   });
 });

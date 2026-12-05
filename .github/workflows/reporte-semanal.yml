@@ -1,0 +1,48 @@
+# Reporte semanal para el dueño (pedido del 05/12/2026): los lunes a las 8:30 de Buenos Aires (11:30 UTC; GitHub puede
+# demorarlo un rato) arma el reporte de la semana de lunes a domingo contra la anterior (sesiones día por día, guardar,
+# compartir por WhatsApp, pantalla de inicio, canales, páginas de entrada, SEO y GEO) y lo publica como aviso (issue)
+# en el repositorio. El aviso menciona al dueño, así GitHub le manda un mail. Cierra el reporte semanal anterior.
+# Corrido a mano otro día, muestra los 7 días que terminan ayer.
+# Secretos: GA_PROPERTY_ID y GA_SA_KEY (los mismos de "Analytics diario"). Sin secretos no hace nada.
+# Para apagarlo: GitHub → Actions → "Reporte semanal" → "Disable workflow".
+name: Reporte semanal
+
+on:
+  schedule:
+    - cron: '30 11 * * 1'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  issues: write
+
+concurrency:
+  group: reporte-semanal
+  cancel-in-progress: false
+
+jobs:
+  reporte:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-node@v5
+        with:
+          node-version-file: .nvmrc
+      - name: Armar el reporte
+        env:
+          GA_PROPERTY_ID: ${{ secrets.GA_PROPERTY_ID }}
+          GA_SA_KEY: ${{ secrets.GA_SA_KEY }}
+        run: node scripts/reporte-semanal.mjs reporte.md
+      - name: Publicarlo como aviso para el dueño
+        if: hashFiles('reporte.md') != ''
+        env:
+          GH_TOKEN: ${{ github.token }}
+          DUENO: ${{ github.repository_owner }}
+        run: |
+          gh label create reporte-semanal --color 0E8A16 --description "Reporte semanal de visitas, SEO y GEO" --force
+          for n in $(gh issue list --label reporte-semanal --state open --json number --jq '.[].number'); do
+            gh issue close "$n" --reason completed
+          done
+          printf '\n\n@%s' "$DUENO" >> reporte.md
+          gh issue create --title "$(cat reporte.md.titulo)" --label reporte-semanal --body-file reporte.md
