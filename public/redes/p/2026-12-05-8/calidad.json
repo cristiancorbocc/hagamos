@@ -1,0 +1,11 @@
+{
+  "fotos": [
+    {
+      "photo": "/fotos/libres/px-141842-pizza-oven.jpg",
+      "source": "1080×1920",
+      "upscale": 1,
+      "mode": "sangre"
+    }
+  ],
+  "maxUpscale": 1.15
+}

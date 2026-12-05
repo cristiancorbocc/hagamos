@@ -1,0 +1,121 @@
+{
+  "date": "2026-12-05",
+  "publishAt": "20:30",
+  "pillar": "Comer",
+  "estilo": "noche",
+  "link": "https://www.chehagamos.com/lugares/tipo/pizzerias",
+  "sources": [
+    "content/research/rankings/2026-12-04-pizzerias-google-trends.json",
+    "https://trends.google.com/trends/explore?date=2026-01-01%202026-12-04&geo=AR-C&q=%2Fg%2F1wc494km,%2Fg%2F1hc0rvt1n,%2Fg%2F1tlbqbg8,%2Fg%2F11kw4c1cn6,%2Fg%2F1td1r1vb&hl=es",
+    "src/places/places.ts#guerrin",
+    "src/places/places.ts#el-cuartito",
+    "src/places/places.ts#la-mezzetta",
+    "src/places/places.ts#san-carlos",
+    "src/places/places.ts#el-fortin"
+  ],
+  "experimento": {
+    "hipotesis": "Un ranking con el número del día (5/12, 5 pizzerías) y dato de Google se comenta y se manda más que una lista sin dato.",
+    "cambio": "Ranking con dato de Google Trends y juego con la fecha (5/12: 5 pizzerías), a las 20:30"
+  },
+  "slides": [
+    {
+      "kind": "cover",
+      "title": "5/12: las 5 pizzerías más buscadas en Google en 2026",
+      "subtitle": "Ranking de la Ciudad de Buenos Aires",
+      "photo": "/fotos/libres/px-141842-pizza-oven.jpg"
+    },
+    {
+      "kind": "closing",
+      "title": "Mandáselo al grupo",
+      "subtitle": "Todas las pizzerías en chehagamos.com"
+    }
+  ],
+  "remotion": {
+    "plantilla": "lista",
+    "look": {
+      "paleta": "noche",
+      "titulo": "contorno",
+      "transicion": "zoom"
+    },
+    "gancho": {
+      "etiqueta": "Ranking de Google 2026",
+      "lineas": [
+        "5/12: las 5 pizzerías",
+        "más buscadas"
+      ],
+      "remate": [
+        "¿Cuál es tu",
+        "número uno?"
+      ],
+      "fotos": [
+        {
+          "id": "pexels-33112815",
+          "foco": "50% 50%"
+        },
+        {
+          "id": "pexels-36808742",
+          "foco": "50% 50%"
+        }
+      ]
+    },
+    "paradas": [
+      {
+        "antes": "La más buscada en Google:",
+        "nombre": "Güerrín",
+        "barrio": "San Nicolás",
+        "fotos": []
+      },
+      {
+        "antes": "Fugazzeta y pósters de fútbol:",
+        "nombre": "El Cuartito",
+        "barrio": "Retiro",
+        "fotos": []
+      },
+      {
+        "antes": "Fugazzeta rellena, de parado:",
+        "nombre": "La Mezzetta",
+        "barrio": "Villa Ortúzar",
+        "fotos": []
+      },
+      {
+        "antes": "Pizza de 7 quesos, desde 1968:",
+        "nombre": "San Carlos",
+        "barrio": "Caballito",
+        "fotos": []
+      },
+      {
+        "antes": "Torta de ricota al horno de leña:",
+        "nombre": "El Fortín",
+        "barrio": "Monte Castro",
+        "fotos": []
+      }
+    ],
+    "cierre": {
+      "lineas": [
+        "Elegí tu",
+        "número uno"
+      ],
+      "sitio": "chehagamos.com"
+    }
+  },
+  "instagram": {
+    "format": "reel",
+    "caption": "5/12: las 5 pizzerías más buscadas en Google en 2026 en la Ciudad de Buenos Aires (Google Trends, del 1/1 al 4/12):\n\n1️⃣ Güerrín, San Nicolás: porción de muzza al molde de parado, desde 1932\n2️⃣ El Cuartito, Retiro: fugazzeta famosa y pósters de fútbol, desde 1934\n3️⃣ La Mezzetta, Villa Ortúzar: fugazzeta rellena que se come de parado\n4️⃣ San Carlos, Caballito: pizza de 7 quesos, desde 1968\n5️⃣ El Fortín, Monte Castro: pizza al molde y torta de ricota al horno de leña\n\n¿Cuál es tu número uno? Mandáselo al grupo.\n\nTodas las pizzerías en chehagamos.com (link en la bio).\n\n#buenosaires #pizzeria #pizzabuenosaires #quehacerenbuenosaires",
+    "alt": [
+      "Manos amasando pizza, con el título: 5/12, las 5 pizzerías más buscadas en Google en 2026.",
+      "Cierre: mandáselo al grupo. Todas las pizzerías en chehagamos.com."
+    ]
+  },
+  "tiktok": {
+    "format": "video",
+    "title": "5/12: las 5 pizzerías más buscadas en Google en 2026",
+    "caption": "Las pizzerías más buscadas en Google en Buenos Aires en 2026: Güerrín, El Cuartito, La Mezzetta, San Carlos y El Fortín. ¿Cuál es tu número uno? Mandáselo al grupo. Más en chehagamos.com #buenosaires #pizzeria #pizzabuenosaires"
+  },
+  "youtube": {
+    "title": "Las 5 pizzerías más buscadas en Google en Buenos Aires, 2026 #Shorts",
+    "description": "Ranking según Google Trends (Ciudad de Buenos Aires, 1/1 al 4/12 de 2026): 1) Güerrín, 2) El Cuartito, 3) La Mezzetta, 4) San Carlos y 5) El Fortín. Todas las pizzerías: https://www.chehagamos.com/lugares/tipo/pizzerias\n\n#buenosaires #pizzeria"
+  },
+  "facebook": {
+    "text": "5/12: las 5 pizzerías más buscadas en Google en 2026 en la Ciudad de Buenos Aires (Google Trends, del 1/1 al 4/12):\n\n1️⃣ Güerrín, San Nicolás\n2️⃣ El Cuartito, Retiro\n3️⃣ La Mezzetta, Villa Ortúzar\n4️⃣ San Carlos, Caballito\n5️⃣ El Fortín, Monte Castro\n\n¿Cuál es tu número uno? Todas las pizzerías: https://www.chehagamos.com/lugares/tipo/pizzerias"
+  }
+}
