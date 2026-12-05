@@ -1,0 +1,104 @@
+{
+  "date": "2026-12-05",
+  "publishAt": "22:00",
+  "pillar": "Noche",
+  "estilo": "noche",
+  "link": "https://www.chehagamos.com/lugares/tipo/milongas",
+  "sources": [
+    "src/places/places.ts#bar-sur"
+  ],
+  "experimento": {
+    "hipotesis": "Un video de un solo lugar con cuatro fotos y tres datos retiene más que una lista a la noche, cuando ya se decidió la salida.",
+    "cambio": "Video foco de un solo lugar (Bar Sur) con tres datos en pantalla, a las 22:00"
+  },
+  "slides": [
+    {
+      "kind": "cover",
+      "title": "Tango en un bar de San Telmo",
+      "subtitle": "Bar Sur, abierto desde 1967",
+      "photo": "/lugares/bar-sur.webp",
+      "credit": "Foto: ProtoplasmaKid / Wikimedia Commons (CC BY-SA 4.0)"
+    },
+    {
+      "kind": "closing",
+      "title": "Guardalo para esta noche",
+      "subtitle": "Todas las milongas en chehagamos.com"
+    }
+  ],
+  "remotion": {
+    "plantilla": "foco",
+    "look": {
+      "paleta": "sol",
+      "titulo": "sticker",
+      "transicion": "barrido"
+    },
+    "gancho": {
+      "etiqueta": "Sábado a la noche",
+      "lineas": [
+        "Tango en un bar",
+        "de San Telmo"
+      ],
+      "remate": [
+        "¿Te animás",
+        "a la clase?"
+      ]
+    },
+    "paradas": [
+      {
+        "antes": "Entrá a un bar notable:",
+        "nombre": "Bar Sur",
+        "barrio": "San Telmo",
+        "fotos": [
+          {
+            "id": "pexels-16523252",
+            "foco": "50% 50%"
+          },
+          {
+            "id": "pexels-33731252",
+            "foco": "50% 50%"
+          },
+          {
+            "id": "pexels-33731269",
+            "foco": "50% 50%"
+          },
+          {
+            "id": "pexels-33731287",
+            "foco": "50% 50%"
+          }
+        ]
+      }
+    ],
+    "datos": [
+      "Abierto desde 1967",
+      "Show de tango en una sala chica",
+      "Podés sumar una clase introductoria"
+    ],
+    "cierre": {
+      "lineas": [
+        "Guardalo",
+        "para esta noche"
+      ],
+      "sitio": "chehagamos.com"
+    }
+  },
+  "instagram": {
+    "format": "reel",
+    "caption": "Tango en un bar de San Telmo para este sábado a la noche:\n\n🎻 Bar Sur, San Telmo: bar notable abierto desde 1967, con show de tango en una sala chica\n💃 Podés sumar una clase introductoria\n\n¿Te animás a la clase? Guardalo para esta noche.\n\nTodas las milongas en chehagamos.com (link en la bio).\n\n#buenosaires #tango #milonga #quehacerenbuenosaires",
+    "alt": [
+      "Esquina de San Telmo con el cartel de Bar Sur, con el título: Tango en un bar de San Telmo.",
+      "Cierre: guardalo para esta noche. Todas las milongas en chehagamos.com."
+    ]
+  },
+  "tiktok": {
+    "format": "video",
+    "title": "Tango en un bar de San Telmo: Bar Sur",
+    "caption": "Sábado a la noche en Buenos Aires: Bar Sur, bar notable de San Telmo abierto desde 1967, con show de tango y clase introductoria. ¿Te animás? Guardalo. Más en chehagamos.com #buenosaires #tango #milonga"
+  },
+  "youtube": {
+    "title": "Tango en un bar de San Telmo: Bar Sur #Shorts",
+    "description": "Bar Sur es un bar notable de San Telmo, abierto desde 1967, con show de tango y opción de clase introductoria en una sala chica. Todas las milongas: https://www.chehagamos.com/lugares/tipo/milongas\n\n#buenosaires #tango"
+  },
+  "facebook": {
+    "text": "Tango en un bar de San Telmo para este sábado a la noche:\n\n🎻 Bar Sur, San Telmo: bar notable abierto desde 1967, con show de tango en una sala chica y opción de clase introductoria\n\n¿Te animás a la clase? Todas las milongas: https://www.chehagamos.com/lugares/tipo/milongas"
+  }
+}
