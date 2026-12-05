@@ -5,8 +5,9 @@ Genera la música con MusicGen de Meta (facebook/musicgen-small) corriendo en es
 sin servicios pagos ni APIs externas. La primera vez baja el modelo (~2,3 GB) a la caché de Hugging Face; después
 funciona sin conexión. Después de generar, un master de estudio con pedalboard deja la pista lista para publicar.
 
-LICENCIA: el código de MusicGen es MIT, pero los PESOS del modelo son CC BY-NC 4.0 (no comercial). Por eso toda pista
-de este motor entra al catálogo "en revisión" y no se publica en las cuentas de la marca hasta que el dueño lo apruebe.
+LICENCIA: el código de MusicGen es MIT, pero los PESOS del modelo son CC BY-NC 4.0 (no comercial). El dueño aprobó el
+05/12/2026 usar las pistas en las cuentas de la marca sabiendo eso. Una pista que pasa la medición queda "disponible";
+la que no, "en revisión".
 
 Uso:
   python scripts/compose_track.py --nombre neosoul-reels-88 --plataforma reels --mood neo-soul --duracion 12
@@ -44,8 +45,8 @@ RAIZ = Path(__file__).resolve().parent.parent
 BANCO = RAIZ / 'banco-musical'
 CATALOGO = BANCO / 'catalogo.json'
 MODELOS = {'small': 'facebook/musicgen-small', 'stereo-small': 'facebook/musicgen-stereo-small'}
-LICENCIA = ('Generada en local con MusicGen (Meta). Código MIT; pesos del modelo CC BY-NC 4.0 (no comercial): '
-            'uso en cuentas de la marca sin confirmar, no publicar hasta que el dueño lo apruebe')
+LICENCIA = ('Generada en local con MusicGen (Meta). Código MIT; pesos del modelo CC BY-NC 4.0 (no comercial). '
+            'El dueño aprobó usar estas pistas en las cuentas de la marca el 05/12/2026, conociendo esa licencia')
 NOTAS = ['Do', 'Do#', 'Re', 'Mi♭', 'Mi', 'Fa', 'Fa#', 'Sol', 'La♭', 'La', 'Si♭', 'Si']
 
 PLATAFORMAS = {
@@ -443,7 +444,7 @@ def main(argv=None) -> int:
             'genero': MOODS[a.mood]['genero'] if a.mood else 'a medida',
             'para_voz': a.para_voz,
             'uso': a.uso or PLATAFORMAS[a.plataforma]['uso'],
-            'estado': 'en revisión',
+            'estado': 'disponible' if not problemas else 'en revisión',
             'motor': f'MusicGen {MODELOS[a.modelo]} (local)',
             'prompt': prompt,
             'toma': toma + 1,

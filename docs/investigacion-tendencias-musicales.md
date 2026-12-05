@@ -91,8 +91,8 @@ gancho, la duración y si se baja la pista para voz.
 4. Medir siempre: loudness integrado, pico real, y energía por bandas antes de dar una pista por buena.
 5. Motor (decisión del dueño, 05/12/2026): la síntesis a mano sonaba a videojuego viejo y se reemplazó por MusicGen de
    Meta (`facebook/musicgen-small`) corriendo en local, con prompts en inglés de producción actual y un master de estudio.
-   Los pesos de MusicGen tienen licencia CC BY-NC 4.0 (no comercial): ninguna pista se publica en las cuentas de la marca
-   hasta que el dueño lo apruebe. Fuente: https://facebookresearch.github.io/audiocraft/model_cards/MUSICGEN_MODEL_CARD.html
+   Los pesos de MusicGen tienen licencia CC BY-NC 4.0 (no comercial); el dueño aprobó el 05/12/2026 usar las pistas en
+   las cuentas de la marca conociendo esa licencia. Fuente: https://facebookresearch.github.io/audiocraft/model_cards/MUSICGEN_MODEL_CARD.html
 
 ## Fuentes
 

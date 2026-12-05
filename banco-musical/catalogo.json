@@ -1,5 +1,5 @@
 {
-  "descripcion": "Banco de música de Che, hagamos para redes. Desde el 05/12/2026 las pistas se generan en local con MusicGen (scripts/compose_track.py, skill social-music-composer) y un master de estudio. Los pesos de MusicGen son CC BY-NC 4.0: toda pista entra \"en revisión\" y no se publica hasta que el dueño apruebe la licencia y el sonido. Estados: en revisión, disponible, usado. Los .wav no van al repo: se regeneran con \"comando\".",
+  "descripcion": "Banco de música de Che, hagamos para redes. Desde el 05/12/2026 las pistas se generan en local con MusicGen (scripts/compose_track.py, skill social-music-composer) y un master de estudio. Los pesos de MusicGen son CC BY-NC 4.0; el dueño aprobó usarlas en las cuentas de la marca el 05/12/2026. Estados: disponible, usado, en revisión (no pasó la medición). Los .wav no van al repo: se regeneran con \"comando\".",
   "pistas": [
     {
       "id": "neosoul-urbano-reels-88",
@@ -13,11 +13,11 @@
       "genero": "neo-soul / lo-fi urbano",
       "para_voz": false,
       "uso": "Instagram Reels: lo-fi urbano / neo-soul para planes de noche, bares y lugares lindos",
-      "estado": "en revisión",
+      "estado": "disponible",
       "motor": "MusicGen facebook/musicgen-small (local)",
       "prompt": "modern neo-soul lo-fi urban instrumental, 88 BPM, warm Rhodes electric piano playing jazzy ninth chords, punchy dusty boom bap drums with a laid-back swing, deep round sub bass, soft vinyl texture, subtle sidechain compression, starts immediately with the full beat, strong groove from the first second, studio mix, clean modern production, high fidelity, instrumental, trending social media background music",
       "toma": 2,
-      "licencia": "Generada en local con MusicGen (Meta). Código MIT; pesos del modelo CC BY-NC 4.0 (no comercial): uso en cuentas de la marca sin confirmar, no publicar hasta que el dueño lo apruebe",
+      "licencia": "Generada en local con MusicGen (Meta). Código MIT; pesos del modelo CC BY-NC 4.0 (no comercial). El dueño aprobó usar estas pistas en las cuentas de la marca el 05/12/2026, conociendo esa licencia",
       "creada": "2026-12-05",
       "objetivo_lufs": -14.0,
       "medicion": {
