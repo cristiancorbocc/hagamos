@@ -1,0 +1,29 @@
+{
+  "fotos": [
+    {
+      "photo": "/lugares/mercado-san-telmo.webp",
+      "source": "1744×1287",
+      "upscale": 1.05,
+      "mode": "sangre"
+    },
+    {
+      "photo": "/lugares/mercado-de-pulgas.webp",
+      "source": "2848×1899",
+      "upscale": 0.38,
+      "mode": "sangre"
+    },
+    {
+      "photo": "/lugares/mercado-progreso.webp",
+      "source": "2048×1536",
+      "upscale": 0.53,
+      "mode": "sangre"
+    },
+    {
+      "photo": "/lugares/barrio-chino.webp",
+      "source": "2560×1846",
+      "upscale": 0.42,
+      "mode": "sangre"
+    }
+  ],
+  "maxUpscale": 1.15
+}

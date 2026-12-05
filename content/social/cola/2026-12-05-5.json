@@ -1,0 +1,86 @@
+{
+  "date": "2026-12-05",
+  "pillar": "Ferias",
+  "estilo": "naranja",
+  "publishAt": "10:30",
+  "link": "https://www.chehagamos.com/lugares/tipo/ferias-y-mercados",
+  "sources": [
+    "src/places/places.ts#mercado-de-pulgas",
+    "src/places/details.ts#mercado-de-pulgas",
+    "src/places/places.ts#mercado-progreso",
+    "src/places/details.ts#mercado-progreso",
+    "src/places/places.ts#barrio-chino",
+    "src/places/details.ts#barrio-chino"
+  ],
+  "experimento": {
+    "hipotesis": "Un carrusel con un dato útil por placa y un plan para hoy se guarda más que un video en la mañana del sábado.",
+    "cambio": "Carrusel de 5 placas con un dato para decidir (qué hay y cuándo conviene ir) en TikTok, a las 10:30"
+  },
+  "slides": [
+    {
+      "kind": "cover",
+      "title": "Guardalo: 3 mercados para esta mañana de sábado",
+      "subtitle": "Dónde ir y qué llevarte",
+      "photo": "/lugares/mercado-san-telmo.webp",
+      "credit": "Foto: Elsapucai / Wikimedia Commons (dominio público)"
+    },
+    {
+      "kind": "item",
+      "title": "Mercado de Pulgas",
+      "lines": [
+        "Colegiales: un galpón con muebles antiguos y objetos raros.",
+        "Andá sin apuro y preguntá: muchos puestos guardan más de lo que muestran."
+      ],
+      "photo": "/lugares/mercado-de-pulgas.webp",
+      "credit": "Foto: Roberto Fiadone / Wikimedia Commons (CC BY-SA 3.0)"
+    },
+    {
+      "kind": "item",
+      "title": "Mercado del Progreso",
+      "lines": [
+        "Caballito: mercado de barrio de más de cien años, con frutas, quesos y comida.",
+        "Se recorre bajo techo, sirve si el día está feo."
+      ],
+      "photo": "/lugares/mercado-progreso.webp",
+      "credit": "Foto: Lutetios / Wikimedia Commons (CC BY-SA 3.0)"
+    },
+    {
+      "kind": "item",
+      "title": "Barrio Chino",
+      "lines": [
+        "Belgrano: almacenes asiáticos y comida callejera, con su arco de entrada.",
+        "Los fines de semana se llena: andá con paciencia."
+      ],
+      "photo": "/lugares/barrio-chino.webp",
+      "credit": "Foto: Roberto Fiadone / Wikimedia Commons (CC BY-SA 4.0)"
+    },
+    {
+      "kind": "closing",
+      "title": "¿Cuál elegís?",
+      "subtitle": "Mandáselo a quien venga. Ferias y mercados en chehagamos.com"
+    }
+  ],
+  "instagram": {
+    "format": "reel",
+    "caption": "3 mercados de Buenos Aires para esta mañana de sábado:\n\n🪑 Mercado de Pulgas, Colegiales: un galpón con muebles antiguos y objetos raros\n🧀 Mercado del Progreso, Caballito: mercado de barrio de más de cien años, con puestos de comida\n🏮 Barrio Chino, Belgrano: almacenes asiáticos y comida callejera\n\n¿Cuál elegís? Guardalo y mandáselo a quien venga.\n\nTodas las ferias y mercados en chehagamos.com (link en la bio).\n\n#buenosaires #ferias #mercados #quehacerenbuenosaires",
+    "alt": [
+      "Mercado de hierro de San Telmo con el título: 3 mercados para esta mañana de sábado.",
+      "Mercado de Pulgas, Colegiales.",
+      "Mercado del Progreso, Caballito.",
+      "Barrio Chino, Belgrano.",
+      "Cierre: ¿cuál elegís? Ferias y mercados en chehagamos.com."
+    ]
+  },
+  "tiktok": {
+    "format": "photo",
+    "title": "Guardalo: 3 mercados para esta mañana de sábado en Buenos Aires",
+    "caption": "Qué hacer un sábado a la mañana en Buenos Aires: Mercado de Pulgas, Mercado del Progreso y Barrio Chino. ¿Cuál elegís? Guardalo. Más en chehagamos.com #buenosaires #mercados #quehacerenbuenosaires"
+  },
+  "youtube": {
+    "title": "3 mercados de Buenos Aires para un sábado a la mañana #Shorts",
+    "description": "Tres mercados de Buenos Aires para una mañana de sábado: el Mercado de Pulgas (Colegiales), un galpón con muebles antiguos; el Mercado del Progreso (Caballito), mercado de barrio de más de cien años; y el Barrio Chino (Belgrano), con almacenes asiáticos y comida callejera. Todos: https://www.chehagamos.com/lugares/tipo/ferias-y-mercados\n\n#buenosaires #mercados"
+  },
+  "facebook": {
+    "text": "3 mercados de Buenos Aires para esta mañana de sábado:\n\n🪑 Mercado de Pulgas, Colegiales: un galpón con muebles antiguos y objetos raros\n🧀 Mercado del Progreso, Caballito: mercado de barrio de más de cien años, con puestos de comida\n🏮 Barrio Chino, Belgrano: almacenes asiáticos y comida callejera\n\n¿Cuál elegís? Todos: https://www.chehagamos.com/lugares/tipo/ferias-y-mercados"
+  }
+}
