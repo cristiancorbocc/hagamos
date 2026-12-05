@@ -1,0 +1,120 @@
+{
+  "date": "2026-12-06",
+  "publishAt": "08:00",
+  "pillar": "Comer",
+  "estilo": "naranja",
+  "link": "https://www.chehagamos.com/lugares/tipo/cafes-de-especialidad",
+  "sources": [
+    "src/places/places.ts#negro-cueva-de-cafe",
+    "src/places/places.ts#cuervo-cafe",
+    "src/places/places.ts#ninina",
+    "src/places/places.ts#rita-specialty-coffee",
+    "src/places/places.ts#zulu-haus"
+  ],
+  "experimento": {
+    "hipotesis": "Una lista para el desayuno de domingo, publicada a las 08:00, se guarda más que una lista de bares de noche.",
+    "cambio": "Gancho por situación (desayuno de domingo) con cinco cafés y zona repartida (centro, Palermo, norte), a las 08:00"
+  },
+  "slides": [
+    {
+      "kind": "cover",
+      "title": "5 cafés de especialidad para el domingo",
+      "subtitle": "Guardalo para el desayuno",
+      "photo": "/lugares/cafe-tortoni.webp",
+      "credit": "Foto: Ferchulandia05 / Wikimedia Commons (CC BY-SA 3.0)"
+    },
+    {
+      "kind": "closing",
+      "title": "Guardalo para el domingo",
+      "subtitle": "Todos los cafés en chehagamos.com"
+    }
+  ],
+  "remotion": {
+    "plantilla": "lista",
+    "look": {
+      "paleta": "naranja",
+      "titulo": "contorno",
+      "transicion": "flash"
+    },
+    "gancho": {
+      "etiqueta": "Desayuno de domingo",
+      "lineas": [
+        "5 cafés",
+        "de especialidad"
+      ],
+      "remate": [
+        "¿Por cuál",
+        "empezás?"
+      ],
+      "fotos": [
+        {
+          "id": "pexels-20774827",
+          "foco": "50% 60%"
+        },
+        {
+          "id": "pexels-32910339",
+          "foco": "50% 50%"
+        }
+      ]
+    },
+    "paradas": [
+      {
+        "antes": "El pionero del Microcentro:",
+        "nombre": "Negro Cueva de Café",
+        "barrio": "San Nicolás",
+        "fotos": []
+      },
+      {
+        "antes": "Tuesta sus propios granos:",
+        "nombre": "Cuervo Café",
+        "barrio": "Palermo",
+        "fotos": []
+      },
+      {
+        "antes": "Café, panadería y brunch:",
+        "nombre": "Ninina",
+        "barrio": "Palermo",
+        "fotos": []
+      },
+      {
+        "antes": "Pastelería de autor y diseño:",
+        "nombre": "Rita",
+        "barrio": "Palermo",
+        "fotos": []
+      },
+      {
+        "antes": "En una casona japonesa:",
+        "nombre": "Zulu Haus",
+        "barrio": "La Lucila",
+        "fotos": []
+      }
+    ],
+    "cierre": {
+      "lineas": [
+        "Guardalo",
+        "para el finde"
+      ],
+      "sitio": "chehagamos.com"
+    }
+  },
+  "instagram": {
+    "format": "reel",
+    "caption": "5 cafés de especialidad en Buenos Aires para el desayuno de este domingo:\n\n☕ Negro Cueva de Café, San Nicolás: pionero del café de especialidad en el Microcentro\n🫘 Cuervo Café, Palermo: tuesta sus propios granos\n🥐 Ninina, Palermo: café, panadería y tostadero\n🍰 Rita Specialty Coffee, Palermo: pastelería de autor en un espacio de diseño\n🏡 Zulu Haus, La Lucila: en una casona centenaria de inspiración japonesa\n\n¿Por cuál empezás? Guardalo.\n\nTodos los cafés de especialidad en chehagamos.com (link en la bio).\n\n#buenosaires #cafedeespecialidad #brunch #quehacerenbuenosaires",
+    "alt": [
+      "Fachada del Café Tortoni, con el título: 5 cafés de especialidad para el domingo.",
+      "Cierre: guardalo para el domingo. Todos los cafés en chehagamos.com."
+    ]
+  },
+  "tiktok": {
+    "format": "video",
+    "title": "5 cafés de especialidad en Buenos Aires para el domingo",
+    "caption": "Café de especialidad en Buenos Aires para el domingo: Negro Cueva de Café, Cuervo Café, Ninina, Rita y Zulu Haus. ¿Por cuál empezás? Guardalo. Más en chehagamos.com #buenosaires #cafedeespecialidad #brunch"
+  },
+  "youtube": {
+    "title": "5 cafés de especialidad en Buenos Aires para el domingo #Shorts",
+    "description": "Cinco cafés de especialidad de Buenos Aires: Negro Cueva de Café (San Nicolás), Cuervo Café (Palermo), Ninina (Palermo), Rita Specialty Coffee (Palermo) y Zulu Haus (La Lucila). Todos: https://www.chehagamos.com/lugares/tipo/cafes-de-especialidad\n\n#buenosaires #cafedeespecialidad"
+  },
+  "facebook": {
+    "text": "5 cafés de especialidad en Buenos Aires para el desayuno de este domingo:\n\n☕ Negro Cueva de Café, San Nicolás\n🫘 Cuervo Café, Palermo\n🥐 Ninina, Palermo\n🍰 Rita Specialty Coffee, Palermo\n🏡 Zulu Haus, La Lucila\n\n¿Por cuál empezás? Todos: https://www.chehagamos.com/lugares/tipo/cafes-de-especialidad"
+  }
+}
