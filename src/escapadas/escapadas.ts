@@ -79,7 +79,7 @@ export const ESCAPADAS: readonly Escapada[] = [
     coords: [-34.42353, -58.58176],
     lugares: ['tigre', 'kayak-delta', 'museo-de-arte-tigre', 'parque-de-la-costa'],
     fuentes: ['https://www.lanacion.com.ar/salud/salidas-en-catamaran-entre-canales-y-vegetacion-frondosa-para-internarse-en-otro-mundo-nid01032025/', 'https://www.welcomeargentina.com/tigre/delta-catamaran.html'],
-    verified: '2026-12-04',
+    verified: '2026-12-05',
   },
   {
     slug: 'campanopolis',
@@ -100,7 +100,7 @@ export const ESCAPADAS: readonly Escapada[] = [
     tips: ['Comprá la entrada con anticipación en campanopolis.com.ar: abre algunos días por semana.', 'Calzado cómodo: hay escaleras y tierra.'],
     coords: [-34.78731, -58.61242],
     fuentes: ['https://campanopolis.com.ar/', 'https://www.canal26.com/turismo/2026/08/06/parece-un-pueblo-de-la-edad-media-pero-esta-a-minutos-de-caba-tiene-castillos-puentes-y-callecitas-medievales/'],
-    verified: '2026-12-04',
+    verified: '2026-12-05',
   },
   {
     slug: 'pilar',
@@ -327,6 +327,29 @@ export const ESCAPADAS: readonly Escapada[] = [
     coords: [-33.67581, -59.66272],
     fuentes: ['https://www.ambito.com/lifestyle/la-escapada-cerca-buenos-aires-ideal-pasear-bote-y-disfrutar-la-naturaleza-n6304663', 'https://www.lanacion.com.ar/salud/salida-de-fin-de-semana-las-mejores-vistas-sobre-el-parana-y-una-torta-imperdible-a-menos-de-dos-nid12042024/'],
     verified: '2026-12-04',
+  },
+  {
+    slug: 'navarro',
+    nombre: 'Navarro y su laguna',
+    partido: 'Navarro',
+    lead: 'Navarro, a unas dos horas por la ruta 7, tiene una laguna rodeada de parque a pocas cuadras del centro, con camping, picnic y atardeceres. Suma un fortín réplica, el parque de Dorrego, pulperías de estilo gauchesco y pueblos rurales cerca. Sirve para el día o un finde tranquilo.',
+    km: 134,
+    minutos: 104,
+    duracion: ['dia', 'finde'],
+    agua: 'laguna',
+    chicos: true,
+    actividades: [
+      { titulo: 'El parque de la laguna', texto: 'El Parque Municipal Laguna de Navarro está a pocas cuadras del centro: se camina, se hace picnic, se toma mate y se ve el atardecer. Tiene sectores de camping.' },
+      { titulo: 'Fortín San Lorenzo', texto: 'Una réplica construida en 1997 con ranchos de barro y paja y empalizada, que muestra cómo era la antigua frontera.' },
+      { titulo: 'Parque y Museo Dorrego', texto: 'Recuerda el lugar donde fue fusilado Manuel Dorrego en 1828, después de la batalla de Navarro.' },
+      { titulo: 'Pulperías y pueblos rurales', texto: 'La Pulpería de Moreira y el almacén museo La Protegida; más lejos, Las Marianas, Villa Moll y José Juan Almeyra.' },
+    ],
+    comer: 'Pastas caseras, asado, empanadas, fiambres y tortas negras, en pulperías y almacenes del pueblo.',
+    llegar: 'En auto por la ruta 7, la ruta 5 en Luján por un tramo corto y la ruta provincial 47. Sin auto, hay que combinar tren y colectivo: confirmá el recorrido antes.',
+    tips: ['Las notas no coinciden sobre la pesca y los deportes náuticos en la laguna: preguntá en turismo local antes de ir con equipo.', 'La Fiesta del Buñuelo suele ser en agosto y llena el pueblo.'],
+    coords: [-35.00586, -59.27795],
+    fuentes: ['https://www.canal26.com/turismo/2026/09/04/el-pueblo-bonaerense-de-la-fiesta-del-bunuelo-que-esconde-una-laguna-pulperias-y-un-capitulo-clave-de-la-historia-argentina/', 'https://www.lanacion.com.ar/sociedad/el-refugio-rural-a-126-km-de-buenos-aires-con-laguna-fortin-y-gastronomia-gauchesca-para-una-nid17112025/'],
+    verified: '2026-12-05',
   },
 ];
 
