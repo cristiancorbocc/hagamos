@@ -1,0 +1,28 @@
+{
+  "version": "v2-crf18",
+  "width": 1080,
+  "height": 1920,
+  "bitrate": 2319945,
+  "seconds": 19,
+  "music": "happy-alley",
+  "voz": null,
+  "sfx": true,
+  "remotion": {
+    "plantilla": "lista",
+    "look": {
+      "paleta": "noche",
+      "titulo": "contorno",
+      "transicion": "barrido"
+    },
+    "fotos": [
+      "pexels-37919823",
+      "pexels-29594092",
+      "pexels-37104852",
+      "pexels-33476565"
+    ],
+    "bpm": 136.45
+  },
+  "at": "2026-12-05T00:14:25.416Z",
+  "ok": true,
+  "problems": []
+}

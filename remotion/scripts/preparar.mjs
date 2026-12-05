@@ -20,7 +20,7 @@ const PUB = path.join(REMOTION, 'public');
 /** Fotos del guion a remotion/public/fotos/<id>.jpg. */
 export async function prepararFotos(g, { log = console.log } = {}) {
   mkdirSync(path.join(PUB, 'fotos'), { recursive: true });
-  const ids = [...new Set(g.paradas.flatMap((p) => p.fotos.map((f) => f.id)))];
+  const ids = [...new Set([...(g.gancho?.fotos ?? []), ...g.paradas.flatMap((p) => p.fotos)].map((f) => f.id))];
   const banco = bancoPexels(path.join(RAIZ, 'content/social/banco/pexels.json'));
   for (const id of ids) {
     // "pexels-<n>": del banco de Pexels revisado; si no, una foto del sitio (Wikimedia Commons) en alta.

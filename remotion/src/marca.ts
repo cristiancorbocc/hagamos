@@ -39,7 +39,8 @@ export type Plantilla = 'lista' | 'versus' | 'foco';
 export type Guion = {
   plantilla?: Plantilla;
   look?: Look;
-  gancho: { etiqueta: string; lineas: string[]; remate: string[] };
+  /** fotos: para el montaje del gancho cuando las paradas no tienen foto (escenas generales de la ciudad). */
+  gancho: { etiqueta: string; lineas: string[]; remate: string[]; fotos?: Foto[] };
   paradas: Parada[];
   /** foco: tres datos cortos, uno por foto. */
   datos?: string[];

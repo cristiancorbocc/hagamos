@@ -2,7 +2,7 @@
 // mismas fotos con los mismos lugares con preguntas similares. No estás siendo creativo").
 //
 // Una publicación con bloque "remotion" (el guion del video, sin la música: la elige el robot) tiene que:
-// - cambiar plantilla, paleta, título y transición respecto del video anterior, y no repetir la combinación de los
+// - cambiar paleta, título y transición respecto del video anterior (la plantilla, no tres veces seguidas), y no repetir la combinación de los
 //   últimos 6;
 // - no repetir lugares de los últimos 7 días, fotos de los últimos 21 ni el arranque del gancho de los últimos 14;
 //   un gancho entero no se repite nunca.
@@ -37,7 +37,7 @@ export const ganchoDe = (g) => norm([...(g.gancho?.lineas ?? []), ...(g.gancho?.
 /** Las tres primeras palabras: "4 planes que", "pov llegas a"... */
 export const aperturaDe = (g) => ganchoDe(g).split(' ').slice(0, 3).join(' ');
 export const lugaresDe = (g) => (g.paradas ?? []).map((p) => norm(p.nombre));
-export const fotosDe = (g) => (g.paradas ?? []).flatMap((p) => p.fotos.map((f) => f.id));
+export const fotosDe = (g) => [...(g.gancho?.fotos ?? []), ...(g.paradas ?? []).flatMap((p) => p.fotos)].map((f) => f.id);
 export const comboDe = (g) => [g.plantilla ?? 'lista', g.look?.paleta, g.look?.titulo, g.look?.transicion].join('/');
 
 const dias = (a, b) => Math.round((Date.parse(a) - Date.parse(b)) / 864e5);
@@ -85,7 +85,7 @@ export function elegirLook(plantilla, previos = [], semilla = '') {
 /** Plantilla que menos se usó últimamente y que no es la del video anterior. */
 export function sugerirPlantilla(previos = []) {
   const ult = previos.slice(0, 6).map((h) => h.g.plantilla ?? 'lista');
-  return PLANTILLAS.filter((p) => p !== ult[0]).sort((a, b) => ult.filter((u) => u === a).length - ult.filter((u) => u === b).length)[0];
+  return PLANTILLAS.filter((p) => !(p === ult[0] && p === ult[1])).sort((a, b) => ult.filter((u) => u === a).length - ult.filter((u) => u === b).length)[0];
 }
 
 /** Errores de forma del guion (vale para la cola y para remotion/guiones/). */
@@ -121,7 +121,11 @@ export function estructuraProblems(g, { pexels = aptas() } = {}) {
     if (!p.nombre || p.nombre.length > 20) e.push(`parada ${i + 1}: nombre entre 1 y 20 caracteres`);
     if (!p.barrio) e.push(`parada ${i + 1}: falta barrio`);
     if ((p.antes ?? '').length > 38) e.push(`parada ${i + 1}: "antes" de más de 38 caracteres`);
-    if (!(p.fotos ?? []).length) e.push(`parada ${i + 1}: sin fotos`);
+    // Sin foto solo en listas (sale una puerta que se abre): nunca una foto de otro lugar como si fuera este.
+    if (!(p.fotos ?? []).length && plantilla !== 'lista') e.push(`parada ${i + 1}: sin fotos (solo una lista puede tener paradas sin foto)`);
+  }
+  if (paradas.some((p) => !(p.fotos ?? []).length) && !(g.gancho?.fotos ?? []).length) e.push('si hay paradas sin foto, el gancho lleva gancho.fotos (escenas de la ciudad del banco)');
+  for (const [i, p] of [...paradas, { fotos: g.gancho?.fotos ?? [] }].entries()) {
     for (const f of p.fotos ?? []) {
       if (!ids.has(f.id)) e.push(`parada ${i + 1}: ${f.id} no está apta en el banco de Pexels (content/social/banco/pexels.json)`);
       if (vistas.has(f.id)) e.push(`parada ${i + 1}: ${f.id} repetida en el mismo video`);
@@ -143,7 +147,9 @@ export function variedadProblems(post, previos) {
   const e = [];
   const ant = previos[0]?.g;
   if (ant) {
-    if ((g.plantilla ?? 'lista') === (ant.plantilla ?? 'lista')) e.push(`la plantilla "${g.plantilla ?? 'lista'}" es la del video anterior (${previos[0].stem})`);
+    // Una plantilla puede repetirse una vez seguida (las listas son el formato fuerte), nunca tres veces.
+    const p = g.plantilla ?? 'lista';
+    if (previos[1] && p === (ant.plantilla ?? 'lista') && p === (previos[1].g.plantilla ?? 'lista')) e.push(`la plantilla "${p}" ya salió en los dos videos anteriores (${previos[1].stem} y ${previos[0].stem})`);
     for (const k of ['paleta', 'titulo', 'transicion']) if (g.look?.[k] && g.look[k] === ant.look?.[k]) e.push(`${k} "${g.look[k]}" igual al video anterior (${previos[0].stem})`);
     if (norm((g.cierre?.lineas ?? []).join(' ')) === norm((ant.cierre?.lineas ?? []).join(' '))) e.push(`el cierre es el mismo del video anterior (${previos[0].stem})`);
   }

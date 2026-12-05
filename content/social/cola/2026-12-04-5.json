@@ -1,0 +1,128 @@
+{
+  "date": "2026-12-04",
+  "publishAt": "23:00",
+  "horarioDelDueno": true,
+  "pillar": "Noche",
+  "estilo": "noche",
+  "link": "https://www.chehagamos.com/lugares/tipo/coctelerias",
+  "sources": [
+    "src/places/places.ts#puerta-uno",
+    "src/places/places.ts#sesh-bar",
+    "src/places/places.ts#floreria-atlantico",
+    "src/places/places.ts#jazz-voyeur",
+    "src/places/places.ts#presidente-bar"
+  ],
+  "experimento": {
+    "hipotesis": "Un tema para la gente de acá (bares escondidos, viernes a la noche) junta más compartidos que los planes turísticos.",
+    "cambio": "Primer video pensado para locales y sin fotos de los lugares: cada bar es una puerta que se abre"
+  },
+  "slides": [
+    {
+      "kind": "cover",
+      "title": "5 bares escondidos en Buenos Aires",
+      "subtitle": "Para este viernes a la noche",
+      "photo": "/fotos/libres/px-227113-friends-toast-bar.jpg"
+    },
+    {
+      "kind": "closing",
+      "title": "Mandáselo al grupo",
+      "subtitle": "Todas las coctelerías en chehagamos.com"
+    }
+  ],
+  "remotion": {
+    "plantilla": "lista",
+    "look": {
+      "paleta": "noche",
+      "titulo": "contorno",
+      "transicion": "barrido"
+    },
+    "gancho": {
+      "etiqueta": "Viernes a la noche",
+      "lineas": [
+        "5 bares escondidos",
+        "en Buenos Aires"
+      ],
+      "remate": [
+        "¿Encontrás",
+        "la puerta?"
+      ],
+      "fotos": [
+        {
+          "id": "pexels-37919823",
+          "foco": "50% 50%"
+        },
+        {
+          "id": "pexels-29594092",
+          "foco": "50% 50%"
+        },
+        {
+          "id": "pexels-37104852",
+          "foco": "50% 50%"
+        },
+        {
+          "id": "pexels-33476565",
+          "foco": "50% 50%"
+        }
+      ]
+    },
+    "paradas": [
+      {
+        "antes": "Detrás de una puerta negra:",
+        "nombre": "Puerta Uno",
+        "barrio": "Belgrano",
+        "fotos": []
+      },
+      {
+        "antes": "Se entra por las heladeras:",
+        "nombre": "SESH Bar",
+        "barrio": "Palermo",
+        "fotos": []
+      },
+      {
+        "antes": "Debajo de una florería:",
+        "nombre": "Florería Atlántico",
+        "barrio": "Retiro",
+        "fotos": []
+      },
+      {
+        "antes": "Jazz en el subsuelo de un hotel:",
+        "nombre": "Jazz Voyeur",
+        "barrio": "Recoleta",
+        "fotos": []
+      },
+      {
+        "antes": "Y adentro, un bar más reservado:",
+        "nombre": "Presidente",
+        "barrio": "Recoleta",
+        "fotos": []
+      }
+    ],
+    "cierre": {
+      "lineas": [
+        "Mandáselo",
+        "al grupo"
+      ],
+      "sitio": "chehagamos.com"
+    }
+  },
+  "instagram": {
+    "format": "reel",
+    "caption": "5 bares escondidos en Buenos Aires para este viernes:\n\n🚪 Puerta Uno, Belgrano: detrás de una puerta negra, uno de los primeros bares ocultos de la ciudad\n🧊 SESH Bar, Palermo: se entra por las heladeras de una cervecería\n🌷 Florería Atlántico, Retiro: debajo de una florería\n🎷 Jazz Voyeur Club, Recoleta: jazz en vivo en el subsuelo de un hotel\n🍸 Presidente Bar, Recoleta: con un bar más reservado adentro\n\n¿Cuál ya conocías? Mandáselo al grupo.\n\nTodas las coctelerías en chehagamos.com (link en la bio).\n\n#buenosaires #speakeasy #baresbuenosaires #quehacerenbuenosaires",
+    "alt": [
+      "Un barman prepara un trago en la barra, con el título: 5 bares escondidos en Buenos Aires.",
+      "Cierre: mandáselo al grupo. Todas las coctelerías en chehagamos.com."
+    ]
+  },
+  "tiktok": {
+    "format": "video",
+    "title": "5 bares escondidos en Buenos Aires",
+    "caption": "Speakeasy en Buenos Aires: Puerta Uno, SESH Bar, Florería Atlántico, Jazz Voyeur y Presidente. Cinco bares escondidos para el viernes. ¿Cuál ya conocías? Mandáselo al grupo. Más en chehagamos.com #buenosaires #speakeasy #baresbuenosaires"
+  },
+  "youtube": {
+    "title": "5 bares escondidos en Buenos Aires (speakeasy) #Shorts",
+    "description": "Cinco bares escondidos en Buenos Aires: Puerta Uno (Belgrano), detrás de una puerta negra; SESH Bar (Palermo), se entra por las heladeras de una cervecería; Florería Atlántico (Retiro), debajo de una florería; Jazz Voyeur Club (Recoleta), en el subsuelo de un hotel; y Presidente Bar (Recoleta), con un bar más reservado adentro. Todas las coctelerías: https://www.chehagamos.com/lugares/tipo/coctelerias\n\n#buenosaires #speakeasy"
+  },
+  "facebook": {
+    "text": "5 bares escondidos en Buenos Aires para este viernes:\n\n🚪 Puerta Uno, Belgrano: detrás de una puerta negra\n🧊 SESH Bar, Palermo: se entra por las heladeras de una cervecería\n🌷 Florería Atlántico, Retiro: debajo de una florería\n🎷 Jazz Voyeur Club, Recoleta: jazz en el subsuelo de un hotel\n🍸 Presidente Bar, Recoleta: con un bar más reservado adentro\n\n¿Cuál ya conocías? Todas las coctelerías: https://www.chehagamos.com/lugares/tipo/coctelerias"
+  }
+}

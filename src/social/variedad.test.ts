@@ -21,9 +21,10 @@ describe('variedad de los videos de Remotion (dueño: "no quiero que salgan todo
     for (const g of [versus, foco, lista, guion('gratis')]) expect(estructuraProblems({ look: { paleta: 'naranja', titulo: 'bloque', transicion: 'flash' }, ...g })).toEqual([]);
   });
 
-  it('rechaza plantilla, look y cierre iguales al video anterior', () => {
+  it('rechaza look y cierre iguales al video anterior, y una plantilla tres veces seguida', () => {
     const post = { date: '2026-12-06', publishAt: '10:30', remotion: { ...lista, cierre: versus.cierre, look: versus.look } };
-    const p = variedadProblems(post, [h('2026-12-06-3', '2026-12-06', { ...versus, plantilla: 'lista' })]).join('\n');
+    const previos = [h('2026-12-06-3', '2026-12-06', { ...versus, plantilla: 'lista' }), h('2026-12-05-8', '2026-12-05', { ...foco, plantilla: 'lista' })];
+    const p = variedadProblems(post, previos).join('\n');
     expect(p).toMatch(/plantilla "lista"/);
     expect(p).toMatch(/paleta/);
     expect(p).toMatch(/titulo/);
@@ -47,14 +48,14 @@ describe('variedad de los videos de Remotion (dueño: "no quiero que salgan todo
     expect(tarde).toMatch(/el gancho es el mismo/);
   });
 
-  it('elegirLook nunca repite paleta, título ni transición del anterior, y rota las plantillas', () => {
+  it('elegirLook nunca repite paleta, título ni transición del anterior, y ninguna plantilla sale tres veces seguidas', () => {
     const previos: ReturnType<typeof h>[] = [];
     for (let i = 0; i < 12; i++) {
       const plantilla = sugerirPlantilla(previos);
       const look = elegirLook(plantilla, previos, `d${i}`);
       const ant = previos[0]?.g;
       if (ant) {
-        expect(plantilla).not.toBe(ant.plantilla);
+        if (previos[1]) expect(plantilla === ant.plantilla && plantilla === previos[1].g.plantilla).toBe(false);
         for (const k of ['paleta', 'titulo', 'transicion']) expect(look[k]).not.toBe(ant.look?.[k]);
       }
       previos.unshift(h(`s${i}`, '2026-12-06', { plantilla, look }));

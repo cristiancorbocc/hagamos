@@ -67,7 +67,7 @@ export async function renderizar(json, salida, { musicaId = null, musicaArchivo 
     renameSync(menos, salida);
     mb = statSync(salida).size / 1e6;
   }
-  return { ok: true, segundos: Math.round((composition.durationInFrames / composition.fps) * 10) / 10, mb: Math.round(mb * 10) / 10, lufsAntes: lufs, musica: g.musica, plantilla: g.plantilla ?? 'lista', look: g.look ?? null, fotos: [...new Set(g.paradas.flatMap((p) => p.fotos.map((f) => f.id)))] };
+  return { ok: true, segundos: Math.round((composition.durationInFrames / composition.fps) * 10) / 10, mb: Math.round(mb * 10) / 10, lufsAntes: lufs, musica: g.musica, plantilla: g.plantilla ?? 'lista', look: g.look ?? null, fotos: [...new Set([...(g.gancho?.fotos ?? []), ...g.paradas.flatMap((p) => p.fotos)].map((f) => f.id))] };
 }
 
 if (process.argv[1]?.endsWith('render.mjs')) {

@@ -71,14 +71,57 @@ const Fotos: React.FC<{ fotos: Foto[]; dur: number; beat: number; look: Look }> 
   );
 };
 
-/** Una parada: fotos, barrio, "antes" y el nombre grande. */
+/**
+ * Parada sin foto (el banco no tiene ese lugar y no se muestra otro como si fuera él): una puerta que se abre y deja
+ * salir la luz del color de la paleta. Ideal para bares escondidos.
+ */
+const Puerta: React.FC<{ bpm: number; look: Look }> = ({ bpm, look }) => {
+  const frame = useCurrentFrame();
+  const pal = PALETAS[look.paleta];
+  const beat = golpe(1, bpm);
+  const luz = pal.acento === INK ? PAPER : pal.acento;
+  const abre = spring({ frame: frame - golpe(0.5, bpm), fps: FPS, config: { damping: 16, stiffness: 90 } });
+  const brillo = 0.75 + 0.25 * latido(frame, beat);
+  return (
+    <AbsoluteFill style={{ backgroundColor: INK }}>
+      <AbsoluteFill style={{ background: `radial-gradient(ellipse 60% 45% at 50% 42%, ${luz}${Math.round(40 * abre * brillo).toString(16).padStart(2, '0')} 0%, transparent 70%)` }} />
+      <div style={{ position: 'absolute', left: 540 - 210, top: 420, width: 420, height: 700, perspective: 1600, transform: `scale(${1 + 0.0016 * frame})`, transformOrigin: '50% 60%' }}>
+        <div style={{ position: 'absolute', inset: 0, borderRadius: '210px 210px 8px 8px', backgroundColor: luz, opacity: 0.25 + 0.75 * abre * brillo, boxShadow: `0 0 ${160 * abre}px ${luz}` }} />
+        <div
+          style={{
+            position: 'absolute',
+            inset: 0,
+            borderRadius: '210px 210px 8px 8px',
+            backgroundColor: '#1d1d1d',
+            border: `6px solid ${PAPER}22`,
+            transformOrigin: 'left center',
+            transform: `rotateY(${-66 * abre}deg)`,
+          }}
+        >
+          <div style={{ position: 'absolute', right: 46, top: 380, width: 22, height: 22, borderRadius: 11, backgroundColor: PAPER, opacity: 0.6 }} />
+        </div>
+      </div>
+    </AbsoluteFill>
+  );
+};
+
+/** Una parada: fotos (o la puerta si no hay), barrio, "antes" y el nombre grande. */
 const BloqueParada: React.FC<{ p: Parada; bpm: number; dur: number; look: Look }> = ({ p, bpm, dur, look }) => {
   const beat = golpe(1, bpm);
   const pal = PALETAS[look.paleta];
   return (
     <AbsoluteFill style={{ fontFamily: FUENTE }}>
-      <Fotos fotos={p.fotos.slice(0, 2)} dur={dur} beat={beat} look={look} />
-      <Sombra />
+      {p.fotos.length ? (
+        <>
+          <Fotos fotos={p.fotos.slice(0, 2)} dur={dur} beat={beat} look={look} />
+          <Sombra />
+        </>
+      ) : (
+        <>
+          <Puerta bpm={bpm} look={look} />
+          <Corte look={look} />
+        </>
+      )}
       <AbsoluteFill style={{ justifyContent: 'flex-end', padding: '0 90px 380px' }}>
         <div style={{ marginBottom: 36 }}>
           <Barrio desde={golpe(1.5, bpm)} nombre={p.barrio} paleta={pal} />
@@ -290,7 +333,7 @@ export const Video: React.FC<{ g: Guion }> = ({ g }) => {
   return (
     <AbsoluteFill style={{ backgroundColor: INK }}>
       <Sequence durationInFrames={largo('gancho')} name="Gancho">
-        {plantilla === 'versus' ? <GanchoVersus g={g} look={look} /> : <Gancho g={g} look={look} fotos={plantilla === 'foco' ? g.paradas[0].fotos : g.paradas.map((p) => p.fotos[0])} />}
+        {plantilla === 'versus' ? <GanchoVersus g={g} look={look} /> : <Gancho g={g} look={look} fotos={g.gancho.fotos?.length ? g.gancho.fotos : plantilla === 'foco' ? g.paradas[0].fotos : g.paradas.flatMap((p) => p.fotos.slice(0, 1))} />}
       </Sequence>
       {plantilla === 'lista'
         ? g.paradas.map((p, i) => (
