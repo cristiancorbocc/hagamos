@@ -1,19 +1,30 @@
 {
-  "fetchedAt": "2026-12-05T11:30:46.506Z",
+  "fetchedAt": "2026-12-05T11:43:54.412Z",
   "warning": "sin comentarios: GET https://www.googleapis.com/youtube/v3/commentThreads?part=snippet,replies&maxResults=50&textFormat=plainText&videoId=aLEh1yHYPA8 → Request had insufficient ",
   "account": {
     "viewCount": "890",
     "subscriberCount": "3",
     "hiddenSubscriberCount": false,
-    "videoCount": "12"
+    "videoCount": "13"
   },
   "videos": [
+    {
+      "id": "1IAtl3G-3Hc",
+      "title": "Qué hacer gratis el finde largo de diciembre en Buenos Aires #Shorts",
+      "publishedAt": "2026-12-05T11:31:10Z",
+      "privacy": "public",
+      "viewCount": "0",
+      "likeCount": "0",
+      "dislikeCount": "0",
+      "favoriteCount": "0",
+      "commentCount": "0"
+    },
     {
       "id": "L4FM4EhfUfc",
       "title": "4 planes gratis en Buenos Aires que parecen de viaje #Shorts",
       "publishedAt": "2026-12-05T11:14:09Z",
       "privacy": "public",
-      "viewCount": "3",
+      "viewCount": "4",
       "likeCount": "0",
       "dislikeCount": "0",
       "favoriteCount": "0",
@@ -35,8 +46,8 @@
       "title": "Historia del Teatro Colón: por qué tardó 16 años en abrir #Shorts",
       "publishedAt": "2026-12-04T20:30:46Z",
       "privacy": "public",
-      "viewCount": "51",
-      "likeCount": "1",
+      "viewCount": "71",
+      "likeCount": "2",
       "dislikeCount": "0",
       "favoriteCount": "0",
       "commentCount": "0"
@@ -46,7 +57,7 @@
       "title": "Qué hacer gratis hoy en Buenos Aires: 3 planes para el finde largo #Shorts",
       "publishedAt": "2026-12-04T18:43:33Z",
       "privacy": "public",
-      "viewCount": "47",
+      "viewCount": "65",
       "likeCount": "0",
       "dislikeCount": "0",
       "favoriteCount": "0",
@@ -90,7 +101,7 @@
       "title": "Un domingo en San Telmo: feria, mercado y Parque Lezama #Shorts #Shorts",
       "publishedAt": "2026-12-03T17:25:47Z",
       "privacy": "public",
-      "viewCount": "52",
+      "viewCount": "67",
       "likeCount": "0",
       "dislikeCount": "0",
       "favoriteCount": "0",
@@ -101,7 +112,7 @@
       "title": "Decime cuánto calor hace y te digo qué hacer en Buenos Aires #Shorts",
       "publishedAt": "2026-12-03T14:07:45Z",
       "privacy": "public",
-      "viewCount": "28",
+      "viewCount": "34",
       "likeCount": "0",
       "dislikeCount": "0",
       "favoriteCount": "0",
