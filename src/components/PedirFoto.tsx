@@ -9,8 +9,10 @@ export const FOTOS_PATH = '/fotosbuenosaires';
  */
 export function PedirFoto({ nombre }: { nombre: string }) {
   return (
-    <p className="agenda-source pedir-foto">
-      ¿Tenés una foto de {nombre}? <Link to={FOTOS_PATH}>Mandala y sale con tu nombre</Link>.
+    <p className="photo-note pedir-foto">
+      ¿Tenés una foto de {nombre}? <strong>
+        <Link to={FOTOS_PATH}>Mandala y sale con tu nombre</Link>
+      </strong>.
     </p>
   );
 }

@@ -3296,11 +3296,6 @@ h3,
   border-radius: var(--r-card);
 }
 
-/* Pedido de foto pegado a la foto o la placa de la ficha. */
-.agenda-source.pedir-foto {
-  margin-top: calc(-1 * var(--s2));
-}
-
 /* ---------- Fotos en el inicio ---------- */
 
 .photo-tile {
