@@ -139,7 +139,7 @@ node scripts/social/youtube-auth.mjs
 ```
 Pegá el ID y el Secreto cuando los pida. Se abre Google: elegí la cuenta del canal y aceptá. Si dice "Google no verificó esta app", tocá **Configuración avanzada → Ir a Che hagamos**, porque es tu propio proyecto. La llave queda copiada: cargala como secreto `YT_REFRESH_TOKEN`.
 
-**Estado (03/12/2026): conectado y público.** El 03/12 se subieron los primeros 4 Shorts y salieron públicos sin auditoría: se verificó desde afuera. El robot igual revisa cada subida. Si YouTube la deja privada y bloqueada, frena la fila (`content/social/youtube-pendientes.json`) y la retoma sola cuando una subida vuelve a salir pública. El formulario de abajo hace falta solo si eso pasa, o si algún día se necesita más cuota.
+**Estado (03/12/2026): conectado y público.** El 03/12 se subieron los primeros 4 Shorts y salieron públicos sin auditoría: se verificó desde afuera. El robot igual revisa cada subida. Si YouTube la deja privada y bloqueada, frena la fila (`content/social/youtube-pendientes.json`) y la retoma sola cuando una subida vuelve a salir pública. **Desde el 04/12/2026 el formulario hace falta**: con 8 publicaciones por día, la cuota gratis alcanza para 5 subidas y las otras 3 quedan en la fila todos los días.
 
 **6. Auditoría de YouTube (solo si hace falta; formulario de 10 minutos, la respuesta tarda días o semanas).** La regla de YouTube es que, sin auditoría, lo subido por API puede quedar **privado y bloqueado**.
 
@@ -149,7 +149,8 @@ Formulario: **support.google.com/youtube/contact/yt_api_form**, opción *"I want
 - **Qué hace:** "Internal tool that uploads our own short videos (Buenos Aires event and places guides, made by us) to our own YouTube channel, @chehagamos, at scheduled times, and reads our own channel statistics. It is not offered to other users; only our channel is authorized."
 - **Usuarios:** solo la propia cuenta (1 canal).
 - **Endpoints:** `videos.insert`, `channels.list` (mine), `playlistItems.list`, `videos.list`.
-- **Cuota:** la de base alcanza (4 subidas por día).
+- **Cuota (hace falta desde el 04/12/2026):** pedir **50.000 unidades por día**. Texto: "We publish 8 short videos per day (6 from January 2027, 4 after that). Each upload costs 1,600 units, so 8 uploads need 12,800 units, plus about 1,000 units for reading our own statistics and comments. The default 10,000 units only allow 5 uploads, and the rest pile up in a queue. 50,000 units cover the daily schedule, re-uploads and growth."
+
 - **Cómo se muestran los datos:** "Statistics are stored privately in our repository to decide which topics to make next; they are not shown to third parties."
 - **Términos y privacidad del sitio:** https://www.chehagamos.com/terminos · https://www.chehagamos.com/privacidad
 
