@@ -1,5 +1,5 @@
 {
-  "fetchedAt": "2026-12-05T00:58:10.701Z",
+  "fetchedAt": "2026-12-05T01:13:52.983Z",
   "warning": "sin comentarios: GET https://www.googleapis.com/youtube/v3/commentThreads?part=snippet,replies&maxResults=50&textFormat=plainText&videoId=aLEh1yHYPA8 → Request had insufficient ",
   "account": {
     "viewCount": "736",
@@ -24,7 +24,7 @@
       "title": "Qué hacer gratis hoy en Buenos Aires: 3 planes para el finde largo #Shorts",
       "publishedAt": "2026-12-04T18:43:33Z",
       "privacy": "public",
-      "viewCount": "1",
+      "viewCount": "2",
       "likeCount": "0",
       "dislikeCount": "0",
       "favoriteCount": "0",
