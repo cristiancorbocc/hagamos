@@ -1,0 +1,80 @@
+{
+  "date": "2026-12-05",
+  "publishAt": "15:30",
+  "pillar": "Hoy",
+  "estilo": "naranja",
+  "link": "https://www.chehagamos.com/agenda/hoy",
+  "sources": [
+    "content/curated-events.json#cur-recorridos-publicos-museo-moderno-2026",
+    "content/curated-events.json#cur-sonido-konex-buenos-vampiros",
+    "content/curated-events.json#cur-cine-bajo-las-estrellas-parque-memoria-2026"
+  ],
+  "experimento": {
+    "hipotesis": "Un carrusel con la hora de cada plan de hoy se guarda más que una lista general, porque se usa en el momento.",
+    "cambio": "Carrusel de agenda del día con la hora en cada placa, a las 15:30"
+  },
+  "slides": [
+    {
+      "kind": "cover",
+      "title": "Hoy sábado 5/12: 3 planes para esta tarde",
+      "subtitle": "Guardalo y elegí",
+      "photo": "/lugares/malba.webp",
+      "credit": "Foto: Galio / Wikimedia Commons (dominio público)"
+    },
+    {
+      "kind": "item",
+      "title": "16 h: recorrido en el Museo Moderno",
+      "lines": [
+        "San Telmo: recorrido público, gratis y sin inscripción."
+      ],
+      "photo": "/lugares/museo-moderno.webp",
+      "credit": "Foto: Gobierno de la Ciudad de Buenos Aires / Wikimedia Commons (CC BY 2.5 ar)"
+    },
+    {
+      "kind": "item",
+      "title": "18 h: Sonido Konex",
+      "lines": [
+        "Balvanera: Buenos Vampiros, Nina Suárez y Tomates en Verano, en el patio."
+      ],
+      "photo": "/lugares/konex.webp",
+      "credit": "Foto: Ctangir / Wikimedia Commons (CC BY-SA 4.0)"
+    },
+    {
+      "kind": "item",
+      "title": "19 h: cine bajo las estrellas",
+      "lines": [
+        "Parque de la Memoria, Belgrano: cine al aire libre frente al río, con entrada libre y gratuita."
+      ],
+      "photo": "/lugares/parque-memoria.webp",
+      "credit": "Foto: ProtoplasmaKid / Wikimedia Commons (CC BY-SA 4.0)"
+    },
+    {
+      "kind": "closing",
+      "title": "¿Cuál te pinta?",
+      "subtitle": "Todo lo de hoy en chehagamos.com/agenda/hoy"
+    }
+  ],
+  "instagram": {
+    "format": "reel",
+    "caption": "Hoy sábado 5/12, 3 planes para esta tarde en Buenos Aires:\n\n🕓 16 h: recorrido público en el Museo Moderno (San Telmo), gratis y sin inscripción\n🎸 18 h: Sonido Konex en el patio, con Buenos Vampiros, Nina Suárez y Tomates en Verano (Balvanera)\n🎬 19 h: cine bajo las estrellas en el Parque de la Memoria (Belgrano), entrada libre y gratuita\n\n¿Cuál te pinta? Guardalo.\n\nTodo lo de hoy en chehagamos.com (link en la bio).\n\n#buenosaires #quehacerhoy #agendabuenosaires #quehacerenbuenosaires",
+    "alt": [
+      "Fachada del MALBA con el título: Hoy sábado 5/12, 3 planes para esta tarde.",
+      "16 h: recorrido en el Museo Moderno, San Telmo.",
+      "18 h: Sonido Konex, Balvanera.",
+      "19 h: cine bajo las estrellas, Parque de la Memoria.",
+      "Cierre: ¿cuál te pinta? Todo lo de hoy en chehagamos.com/agenda/hoy."
+    ]
+  },
+  "tiktok": {
+    "format": "photo",
+    "title": "Guardalo: 3 planes para hoy sábado en Buenos Aires",
+    "caption": "Qué hacer hoy sábado 5/12 en Buenos Aires: recorrido en el Museo Moderno (16 h), Sonido Konex (18 h) y cine bajo las estrellas (19 h). ¿Cuál te pinta? Guardalo. Más en chehagamos.com #buenosaires #quehacerhoy #agenda"
+  },
+  "youtube": {
+    "title": "Qué hacer hoy sábado 5 de diciembre en Buenos Aires #Shorts",
+    "description": "Tres planes para hoy sábado 5 de diciembre en Buenos Aires: recorrido público en el Museo Moderno a las 16 h (San Telmo), Sonido Konex a las 18 h (Balvanera) y cine bajo las estrellas a las 19 h en el Parque de la Memoria (Belgrano). Agenda de hoy: https://www.chehagamos.com/agenda/hoy\n\n#buenosaires #quehacerhoy"
+  },
+  "facebook": {
+    "text": "Hoy sábado 5/12, 3 planes para esta tarde en Buenos Aires:\n\n🕓 16 h: recorrido público en el Museo Moderno (San Telmo)\n🎸 18 h: Sonido Konex en el patio (Balvanera)\n🎬 19 h: cine bajo las estrellas en el Parque de la Memoria (Belgrano)\n\n¿Cuál te pinta? Todo lo de hoy: https://www.chehagamos.com/agenda/hoy"
+  }
+}

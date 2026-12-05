@@ -1,0 +1,29 @@
+{
+  "fotos": [
+    {
+      "photo": "/lugares/malba.webp",
+      "source": "1280×848",
+      "upscale": 0.84,
+      "mode": "enmarcada"
+    },
+    {
+      "photo": "/lugares/museo-moderno.webp",
+      "source": "3840×2560",
+      "upscale": 0.28,
+      "mode": "sangre"
+    },
+    {
+      "photo": "/lugares/konex.webp",
+      "source": "3840×2908",
+      "upscale": 0.28,
+      "mode": "sangre"
+    },
+    {
+      "photo": "/lugares/parque-memoria.webp",
+      "source": "3840×2560",
+      "upscale": 0.28,
+      "mode": "sangre"
+    }
+  ],
+  "maxUpscale": 1.15
+}
