@@ -1,18 +1,2892 @@
 {
- "generatedAt": "2026-12-04T09:59:17.378Z",
+ "generatedAt": "2026-12-05T09:44:54.455Z",
  "base": "https://www.chehagamos.com",
- "pages": 634,
- "seconds": 110,
+ "pages": 672,
+ "seconds": 94,
  "pageProblems": [
   {
    "url": "https://www.chehagamos.com/lugares/prez-jazz-club",
    "problems": [
     "<title> de 74 caracteres (más de 70)"
    ]
+  },
+  {
+   "url": "https://www.chehagamos.com/blog/que-hacer-con-chicos-en-buenos-aires",
+   "problems": [
+    "status 429"
+   ]
+  },
+  {
+   "url": "https://www.chehagamos.com/blog/que-hacer-en-buenos-aires-con-lluvia",
+   "problems": [
+    "status 429"
+   ]
+  },
+  {
+   "url": "https://www.chehagamos.com/blog/que-hacer-en-pareja-en-buenos-aires",
+   "problems": [
+    "status 429"
+   ]
+  },
+  {
+   "url": "https://www.chehagamos.com/blog/que-hacer-en-san-telmo",
+   "problems": [
+    "status 429"
+   ]
+  },
+  {
+   "url": "https://www.chehagamos.com/blog/que-hacer-en-verano-en-buenos-aires",
+   "problems": [
+    "status 429"
+   ]
+  },
+  {
+   "url": "https://www.chehagamos.com/blog/tema/gratis",
+   "problems": [
+    "status 429"
+   ]
+  },
+  {
+   "url": "https://www.chehagamos.com/blog/que-hacer-gratis-en-buenos-aires",
+   "problems": [
+    "status 429"
+   ]
+  },
+  {
+   "url": "https://www.chehagamos.com/blog/tema/pareja",
+   "problems": [
+    "status 429"
+   ]
+  },
+  {
+   "url": "https://www.chehagamos.com/blog/tema/amigos",
+   "problems": [
+    "status 429"
+   ]
+  },
+  {
+   "url": "https://www.chehagamos.com/blog/tema/familia",
+   "problems": [
+    "status 429"
+   ]
+  },
+  {
+   "url": "https://www.chehagamos.com/blog/tema/visita",
+   "problems": [
+    "status 429"
+   ]
+  },
+  {
+   "url": "https://www.chehagamos.com/blog/tema/barrios",
+   "problems": [
+    "status 429"
+   ]
+  },
+  {
+   "url": "https://www.chehagamos.com/blog/tema/temporada",
+   "problems": [
+    "status 429"
+   ]
+  },
+  {
+   "url": "https://www.chehagamos.com/blog/tema/bajo-techo",
+   "problems": [
+    "status 429"
+   ]
+  },
+  {
+   "url": "https://www.chehagamos.com/familia",
+   "problems": [
+    "status 429"
+   ]
+  },
+  {
+   "url": "https://www.chehagamos.com/familia/1-a-3",
+   "problems": [
+    "status 429"
+   ]
+  },
+  {
+   "url": "https://www.chehagamos.com/familia/bebes",
+   "problems": [
+    "status 429"
+   ]
+  },
+  {
+   "url": "https://www.chehagamos.com/familia/6-o-mas",
+   "problems": [
+    "status 429"
+   ]
+  },
+  {
+   "url": "https://www.chehagamos.com/agenda/hoy",
+   "problems": [
+    "status 429"
+   ]
+  },
+  {
+   "url": "https://www.chehagamos.com/familia/3-a-6",
+   "problems": [
+    "status 429"
+   ]
+  },
+  {
+   "url": "https://www.chehagamos.com/agenda/este-finde",
+   "problems": [
+    "status 429"
+   ]
+  },
+  {
+   "url": "https://www.chehagamos.com/agenda/gratis",
+   "problems": [
+    "status 429"
+   ]
+  },
+  {
+   "url": "https://www.chehagamos.com/agenda/zona/centro",
+   "problems": [
+    "status 429"
+   ]
+  },
+  {
+   "url": "https://www.chehagamos.com/agenda/zona/palermo-y-chacarita",
+   "problems": [
+    "status 429"
+   ]
+  },
+  {
+   "url": "https://www.chehagamos.com/agenda/zona/sur",
+   "problems": [
+    "status 429"
+   ]
+  },
+  {
+   "url": "https://www.chehagamos.com/agenda/zona/oeste",
+   "problems": [
+    "status 429"
+   ]
+  },
+  {
+   "url": "https://www.chehagamos.com/agenda/feriado-8-de-diciembre",
+   "problems": [
+    "status 429"
+   ]
+  },
+  {
+   "url": "https://www.chehagamos.com/agenda/nochebuena",
+   "problems": [
+    "status 429"
+   ]
+  },
+  {
+   "url": "https://www.chehagamos.com/agenda/navidad",
+   "problems": [
+    "status 429"
+   ]
+  },
+  {
+   "url": "https://www.chehagamos.com/agenda/fin-de-ano",
+   "problems": [
+    "status 429"
+   ]
+  },
+  {
+   "url": "https://www.chehagamos.com/agenda/ano-nuevo",
+   "problems": [
+    "status 429"
+   ]
+  },
+  {
+   "url": "https://www.chehagamos.com/agenda/enero-2027",
+   "problems": [
+    "status 429"
+   ]
+  },
+  {
+   "url": "https://www.chehagamos.com/agenda/diciembre-2026",
+   "problems": [
+    "status 429"
+   ]
+  },
+  {
+   "url": "https://www.chehagamos.com/agenda/categoria/teatro",
+   "problems": [
+    "status 429"
+   ]
+  },
+  {
+   "url": "https://www.chehagamos.com/agenda/categoria/musica",
+   "problems": [
+    "status 429"
+   ]
+  },
+  {
+   "url": "https://www.chehagamos.com/agenda/zona/norte",
+   "problems": [
+    "status 429"
+   ]
+  },
+  {
+   "url": "https://www.chehagamos.com/agenda/categoria/danza",
+   "problems": [
+    "status 429"
+   ]
+  },
+  {
+   "url": "https://www.chehagamos.com/agenda/categoria/infantil",
+   "problems": [
+    "status 429"
+   ]
+  },
+  {
+   "url": "https://www.chehagamos.com/agenda/categoria/fiestas",
+   "problems": [
+    "status 429"
+   ]
+  },
+  {
+   "url": "https://www.chehagamos.com/agenda/categoria/exposiciones",
+   "problems": [
+    "status 429"
+   ]
+  },
+  {
+   "url": "https://www.chehagamos.com/agenda/categoria/ferias",
+   "problems": [
+    "status 429"
+   ]
+  },
+  {
+   "url": "https://www.chehagamos.com/agenda/categoria/gastronomia",
+   "problems": [
+    "status 429"
+   ]
+  },
+  {
+   "url": "https://www.chehagamos.com/agenda/categoria/deporte",
+   "problems": [
+    "status 429"
+   ]
+  },
+  {
+   "url": "https://www.chehagamos.com/agenda/categoria/otros",
+   "problems": [
+    "status 429"
+   ]
+  },
+  {
+   "url": "https://www.chehagamos.com/agenda/categoria/paseos",
+   "problems": [
+    "status 429"
+   ]
+  },
+  {
+   "url": "https://www.chehagamos.com/agenda/pl-4mrbpo",
+   "problems": [
+    "status 429"
+   ]
+  },
+  {
+   "url": "https://www.chehagamos.com/agenda/pl-edau2d",
+   "problems": [
+    "status 429"
+   ]
+  },
+  {
+   "url": "https://www.chehagamos.com/agenda/categoria/cine",
+   "problems": [
+    "status 429"
+   ]
+  },
+  {
+   "url": "https://www.chehagamos.com/agenda/pl-1utzplj",
+   "problems": [
+    "status 429"
+   ]
+  },
+  {
+   "url": "https://www.chehagamos.com/agenda/pl-odf7ic",
+   "problems": [
+    "status 429"
+   ]
+  },
+  {
+   "url": "https://www.chehagamos.com/agenda/pl-5caguk",
+   "problems": [
+    "status 429"
+   ]
+  },
+  {
+   "url": "https://www.chehagamos.com/agenda/pl-f8v5f8",
+   "problems": [
+    "status 429"
+   ]
+  },
+  {
+   "url": "https://www.chehagamos.com/agenda/pl-1qsexgo",
+   "problems": [
+    "status 429"
+   ]
+  },
+  {
+   "url": "https://www.chehagamos.com/agenda/pl-1jxfrb",
+   "problems": [
+    "status 429"
+   ]
+  },
+  {
+   "url": "https://www.chehagamos.com/agenda/pl-140aucx",
+   "problems": [
+    "status 429"
+   ]
+  },
+  {
+   "url": "https://www.chehagamos.com/agenda/pl-1qim0y8",
+   "problems": [
+    "status 429"
+   ]
+  },
+  {
+   "url": "https://www.chehagamos.com/agenda/pl-rxzqx5",
+   "problems": [
+    "status 429"
+   ]
+  },
+  {
+   "url": "https://www.chehagamos.com/agenda/pl-1p5nesk",
+   "problems": [
+    "status 429"
+   ]
+  },
+  {
+   "url": "https://www.chehagamos.com/agenda/pl-1uarvxx",
+   "problems": [
+    "status 429"
+   ]
+  },
+  {
+   "url": "https://www.chehagamos.com/agenda/pl-7d3zh1",
+   "problems": [
+    "status 429"
+   ]
+  },
+  {
+   "url": "https://www.chehagamos.com/agenda/pl-16fa8oj",
+   "problems": [
+    "status 429"
+   ]
+  },
+  {
+   "url": "https://www.chehagamos.com/agenda/pl-1vi6hg2",
+   "problems": [
+    "status 429"
+   ]
+  },
+  {
+   "url": "https://www.chehagamos.com/agenda/pl-1q6kxph",
+   "problems": [
+    "status 429"
+   ]
+  },
+  {
+   "url": "https://www.chehagamos.com/agenda/pl-gctxn8",
+   "problems": [
+    "status 429"
+   ]
+  },
+  {
+   "url": "https://www.chehagamos.com/agenda/pl-zjlsqs",
+   "problems": [
+    "status 429"
+   ]
+  },
+  {
+   "url": "https://www.chehagamos.com/agenda/pl-1p2791d",
+   "problems": [
+    "status 429"
+   ]
+  },
+  {
+   "url": "https://www.chehagamos.com/agenda/pl-mtwl3x",
+   "problems": [
+    "status 429"
+   ]
+  },
+  {
+   "url": "https://www.chehagamos.com/agenda/pl-ezekr7",
+   "problems": [
+    "status 429"
+   ]
+  },
+  {
+   "url": "https://www.chehagamos.com/agenda/pl-1f9pz9d",
+   "problems": [
+    "status 429"
+   ]
+  },
+  {
+   "url": "https://www.chehagamos.com/agenda/tba-60p67f",
+   "problems": [
+    "status 429"
+   ]
+  },
+  {
+   "url": "https://www.chehagamos.com/agenda/ct-fz0sn7",
+   "problems": [
+    "status 429"
+   ]
+  },
+  {
+   "url": "https://www.chehagamos.com/agenda/tba-1yuxv07",
+   "problems": [
+    "status 429"
+   ]
+  },
+  {
+   "url": "https://www.chehagamos.com/agenda/tba-2kts6d",
+   "problems": [
+    "status 429"
+   ]
+  },
+  {
+   "url": "https://www.chehagamos.com/agenda/tba-g7jrd2",
+   "problems": [
+    "status 429"
+   ]
+  },
+  {
+   "url": "https://www.chehagamos.com/agenda/tba-71c15u",
+   "problems": [
+    "status 429"
+   ]
+  },
+  {
+   "url": "https://www.chehagamos.com/agenda/tba-1az6co4",
+   "problems": [
+    "status 429"
+   ]
+  },
+  {
+   "url": "https://www.chehagamos.com/agenda/pl-1wpogyk",
+   "problems": [
+    "status 429"
+   ]
+  },
+  {
+   "url": "https://www.chehagamos.com/agenda/tba-19xrp73",
+   "problems": [
+    "status 429"
+   ]
+  },
+  {
+   "url": "https://www.chehagamos.com/agenda/tba-1lswb5i",
+   "problems": [
+    "status 429"
+   ]
+  },
+  {
+   "url": "https://www.chehagamos.com/agenda/tba-6on4oe",
+   "problems": [
+    "status 429"
+   ]
+  },
+  {
+   "url": "https://www.chehagamos.com/agenda/tba-c3mj8",
+   "problems": [
+    "status 429"
+   ]
+  },
+  {
+   "url": "https://www.chehagamos.com/agenda/tba-157ph5m",
+   "problems": [
+    "status 429"
+   ]
+  },
+  {
+   "url": "https://www.chehagamos.com/agenda/tba-lef6b",
+   "problems": [
+    "status 429"
+   ]
+  },
+  {
+   "url": "https://www.chehagamos.com/agenda/tba-13cw7nx",
+   "problems": [
+    "status 429"
+   ]
+  },
+  {
+   "url": "https://www.chehagamos.com/agenda/tba-1i3cobd",
+   "problems": [
+    "status 429"
+   ]
+  },
+  {
+   "url": "https://www.chehagamos.com/agenda/ct-1uu8tj",
+   "problems": [
+    "status 429"
+   ]
+  },
+  {
+   "url": "https://www.chehagamos.com/agenda/ct-14xhjc8",
+   "problems": [
+    "status 429"
+   ]
+  },
+  {
+   "url": "https://www.chehagamos.com/agenda/tba-3tbz9l",
+   "problems": [
+    "status 429"
+   ]
+  },
+  {
+   "url": "https://www.chehagamos.com/agenda/tba-1eto9aq",
+   "problems": [
+    "status 429"
+   ]
+  },
+  {
+   "url": "https://www.chehagamos.com/agenda/tba-1c9n07h",
+   "problems": [
+    "status 429"
+   ]
+  },
+  {
+   "url": "https://www.chehagamos.com/agenda/tba-1cw70qu",
+   "problems": [
+    "status 429"
+   ]
+  },
+  {
+   "url": "https://www.chehagamos.com/agenda/tba-nkl4vy",
+   "problems": [
+    "status 429"
+   ]
+  },
+  {
+   "url": "https://www.chehagamos.com/agenda/tba-43ahb",
+   "problems": [
+    "status 429"
+   ]
+  },
+  {
+   "url": "https://www.chehagamos.com/agenda/tba-v25mh8",
+   "problems": [
+    "status 429"
+   ]
+  },
+  {
+   "url": "https://www.chehagamos.com/agenda/tba-1thay0d",
+   "problems": [
+    "status 429"
+   ]
+  },
+  {
+   "url": "https://www.chehagamos.com/agenda/ct-12d2ma0",
+   "problems": [
+    "status 429"
+   ]
+  },
+  {
+   "url": "https://www.chehagamos.com/agenda/tba-1thf661",
+   "problems": [
+    "status 429"
+   ]
+  },
+  {
+   "url": "https://www.chehagamos.com/agenda/tba-brjr4g",
+   "problems": [
+    "status 429"
+   ]
+  },
+  {
+   "url": "https://www.chehagamos.com/agenda/tba-vmj92f",
+   "problems": [
+    "status 429"
+   ]
+  },
+  {
+   "url": "https://www.chehagamos.com/agenda/tba-d2bs6d",
+   "problems": [
+    "status 429"
+   ]
+  },
+  {
+   "url": "https://www.chehagamos.com/agenda/tba-16aafi6",
+   "problems": [
+    "status 429"
+   ]
+  },
+  {
+   "url": "https://www.chehagamos.com/agenda/ct-18655vd",
+   "problems": [
+    "status 429"
+   ]
+  },
+  {
+   "url": "https://www.chehagamos.com/agenda/tba-prccep",
+   "problems": [
+    "status 429"
+   ]
+  },
+  {
+   "url": "https://www.chehagamos.com/agenda/tba-1mxacnm",
+   "problems": [
+    "status 429"
+   ]
+  },
+  {
+   "url": "https://www.chehagamos.com/agenda/ct-q9j208",
+   "problems": [
+    "status 429"
+   ]
+  },
+  {
+   "url": "https://www.chehagamos.com/agenda/tba-lum73e",
+   "problems": [
+    "status 429"
+   ]
+  },
+  {
+   "url": "https://www.chehagamos.com/agenda/tba-c0nvpc",
+   "problems": [
+    "status 429"
+   ]
+  },
+  {
+   "url": "https://www.chehagamos.com/agenda/tba-10yghgv",
+   "problems": [
+    "status 429"
+   ]
+  },
+  {
+   "url": "https://www.chehagamos.com/agenda/tba-jleq1z",
+   "problems": [
+    "status 429"
+   ]
+  },
+  {
+   "url": "https://www.chehagamos.com/agenda/tba-ixvw79",
+   "problems": [
+    "status 429"
+   ]
+  },
+  {
+   "url": "https://www.chehagamos.com/agenda/tba-1iedp1i",
+   "problems": [
+    "status 429"
+   ]
+  },
+  {
+   "url": "https://www.chehagamos.com/agenda/tba-1y37pqt",
+   "problems": [
+    "status 429"
+   ]
+  },
+  {
+   "url": "https://www.chehagamos.com/agenda/tba-pf0un",
+   "problems": [
+    "status 429"
+   ]
+  },
+  {
+   "url": "https://www.chehagamos.com/agenda/tba-1o84x4q",
+   "problems": [
+    "status 429"
+   ]
+  },
+  {
+   "url": "https://www.chehagamos.com/agenda/tba-cx7mqr",
+   "problems": [
+    "status 429"
+   ]
+  },
+  {
+   "url": "https://www.chehagamos.com/agenda/tba-51qwyd",
+   "problems": [
+    "status 429"
+   ]
+  },
+  {
+   "url": "https://www.chehagamos.com/agenda/tba-11hvkvz",
+   "problems": [
+    "status 429"
+   ]
+  },
+  {
+   "url": "https://www.chehagamos.com/agenda/tba-gce70f",
+   "problems": [
+    "status 429"
+   ]
+  },
+  {
+   "url": "https://www.chehagamos.com/agenda/tba-11zfl0z",
+   "problems": [
+    "status 429"
+   ]
+  },
+  {
+   "url": "https://www.chehagamos.com/agenda/tba-1l0zsq",
+   "problems": [
+    "status 429"
+   ]
+  },
+  {
+   "url": "https://www.chehagamos.com/agenda/tba-z7rik5",
+   "problems": [
+    "status 429"
+   ]
+  },
+  {
+   "url": "https://www.chehagamos.com/agenda/tba-40pan8",
+   "problems": [
+    "status 429"
+   ]
+  },
+  {
+   "url": "https://www.chehagamos.com/agenda/tba-kjfp2c",
+   "problems": [
+    "status 429"
+   ]
+  },
+  {
+   "url": "https://www.chehagamos.com/agenda/tba-t86yxa",
+   "problems": [
+    "status 429"
+   ]
+  },
+  {
+   "url": "https://www.chehagamos.com/agenda/tba-ozx7ne",
+   "problems": [
+    "status 429"
+   ]
+  },
+  {
+   "url": "https://www.chehagamos.com/agenda/tba-1pno92t",
+   "problems": [
+    "status 429"
+   ]
+  },
+  {
+   "url": "https://www.chehagamos.com/agenda/tba-1sfzhlm",
+   "problems": [
+    "status 429"
+   ]
+  },
+  {
+   "url": "https://www.chehagamos.com/agenda/tba-19cteet",
+   "problems": [
+    "status 429"
+   ]
+  },
+  {
+   "url": "https://www.chehagamos.com/agenda/tba-189knp",
+   "problems": [
+    "status 429"
+   ]
+  },
+  {
+   "url": "https://www.chehagamos.com/agenda/tba-1ye1sg2",
+   "problems": [
+    "status 429"
+   ]
+  },
+  {
+   "url": "https://www.chehagamos.com/agenda/tba-1gfdf3n",
+   "problems": [
+    "status 429"
+   ]
+  },
+  {
+   "url": "https://www.chehagamos.com/agenda/tba-qjggum",
+   "problems": [
+    "status 429"
+   ]
+  },
+  {
+   "url": "https://www.chehagamos.com/agenda/tba-1t1ckhb",
+   "problems": [
+    "status 429"
+   ]
+  },
+  {
+   "url": "https://www.chehagamos.com/agenda/ct-1rk5fg4",
+   "problems": [
+    "status 429"
+   ]
+  },
+  {
+   "url": "https://www.chehagamos.com/agenda/tba-10cg6zf",
+   "problems": [
+    "status 429"
+   ]
+  },
+  {
+   "url": "https://www.chehagamos.com/agenda/tba-1iv61q9",
+   "problems": [
+    "status 429"
+   ]
+  },
+  {
+   "url": "https://www.chehagamos.com/agenda/pl-oyx8t6",
+   "problems": [
+    "status 429"
+   ]
+  },
+  {
+   "url": "https://www.chehagamos.com/agenda/pl-qsucxt",
+   "problems": [
+    "status 429"
+   ]
+  },
+  {
+   "url": "https://www.chehagamos.com/agenda/pl-1e2btou",
+   "problems": [
+    "status 429"
+   ]
+  },
+  {
+   "url": "https://www.chehagamos.com/agenda/tba-u2ceyt",
+   "problems": [
+    "status 429"
+   ]
+  },
+  {
+   "url": "https://www.chehagamos.com/agenda/tba-ujrj74",
+   "problems": [
+    "status 429"
+   ]
+  },
+  {
+   "url": "https://www.chehagamos.com/agenda/pl-1kbl7kr",
+   "problems": [
+    "status 429"
+   ]
+  },
+  {
+   "url": "https://www.chehagamos.com/agenda/tba-d9qvmz",
+   "problems": [
+    "status 429"
+   ]
+  },
+  {
+   "url": "https://www.chehagamos.com/agenda/tba-1m7whpj",
+   "problems": [
+    "status 429"
+   ]
+  },
+  {
+   "url": "https://www.chehagamos.com/agenda/tba-auo1hc",
+   "problems": [
+    "status 429"
+   ]
+  },
+  {
+   "url": "https://www.chehagamos.com/agenda/tba-12vqa2h",
+   "problems": [
+    "status 429"
+   ]
+  },
+  {
+   "url": "https://www.chehagamos.com/agenda/tba-1mfdc14",
+   "problems": [
+    "status 429"
+   ]
+  },
+  {
+   "url": "https://www.chehagamos.com/agenda/tba-1oax5fw",
+   "problems": [
+    "status 429"
+   ]
+  },
+  {
+   "url": "https://www.chehagamos.com/agenda/tba-w9y2oa",
+   "problems": [
+    "status 429"
+   ]
+  },
+  {
+   "url": "https://www.chehagamos.com/agenda/tba-xwtlhs",
+   "problems": [
+    "status 429"
+   ]
+  },
+  {
+   "url": "https://www.chehagamos.com/agenda/tba-1bwd468",
+   "problems": [
+    "status 429"
+   ]
+  },
+  {
+   "url": "https://www.chehagamos.com/agenda/pl-5x8hu8",
+   "problems": [
+    "status 429"
+   ]
+  },
+  {
+   "url": "https://www.chehagamos.com/agenda/tba-1cob168",
+   "problems": [
+    "status 429"
+   ]
+  },
+  {
+   "url": "https://www.chehagamos.com/agenda/tba-lht1sn",
+   "problems": [
+    "status 429"
+   ]
+  },
+  {
+   "url": "https://www.chehagamos.com/agenda/pl-yo7ch6",
+   "problems": [
+    "status 429"
+   ]
+  },
+  {
+   "url": "https://www.chehagamos.com/agenda/pl-1f4v0h0",
+   "problems": [
+    "status 429"
+   ]
+  },
+  {
+   "url": "https://www.chehagamos.com/agenda/pl-pj3rfq",
+   "problems": [
+    "status 429"
+   ]
+  },
+  {
+   "url": "https://www.chehagamos.com/agenda/pl-183ma36",
+   "problems": [
+    "status 429"
+   ]
+  },
+  {
+   "url": "https://www.chehagamos.com/agenda/pl-cdkg7s",
+   "problems": [
+    "status 429"
+   ]
+  },
+  {
+   "url": "https://www.chehagamos.com/agenda/cur-el-cascanueces-colon-2026",
+   "problems": [
+    "status 429"
+   ]
+  },
+  {
+   "url": "https://www.chehagamos.com/agenda/cur-conciertos-barrocos-navidad-colon",
+   "problems": [
+    "status 429"
+   ]
+  },
+  {
+   "url": "https://www.chehagamos.com/agenda/cur-un-sueno-navideno-colon-2026",
+   "problems": [
+    "status 429"
+   ]
+  },
+  {
+   "url": "https://www.chehagamos.com/agenda/cur-filarmonica-80-anos-colon",
+   "problems": [
+    "status 429"
+   ]
+  },
+  {
+   "url": "https://www.chehagamos.com/agenda/cur-concierto-entre-almohadones-colon",
+   "problems": [
+    "status 429"
+   ]
+  },
+  {
+   "url": "https://www.chehagamos.com/agenda/tba-qhcs1v",
+   "problems": [
+    "status 429"
+   ]
+  },
+  {
+   "url": "https://www.chehagamos.com/agenda/cur-historias-secretas-colon",
+   "problems": [
+    "status 429"
+   ]
+  },
+  {
+   "url": "https://www.chehagamos.com/agenda/cur-arbol-konex-2026",
+   "problems": [
+    "status 429"
+   ]
+  },
+  {
+   "url": "https://www.chehagamos.com/agenda/cur-sonido-konex-buenos-vampiros",
+   "problems": [
+    "status 429"
+   ]
+  },
+  {
+   "url": "https://www.chehagamos.com/agenda/cur-bebop-big-band-lunes-diciembre",
+   "problems": [
+    "status 429"
+   ]
+  },
+  {
+   "url": "https://www.chehagamos.com/agenda/cur-james-carter-quintet-bebop",
+   "problems": [
+    "status 429"
+   ]
+  },
+  {
+   "url": "https://www.chehagamos.com/agenda/cur-cumbia-konex-damas-gratis",
+   "problems": [
+    "status 429"
+   ]
+  },
+  {
+   "url": "https://www.chehagamos.com/agenda/cur-beatles-para-chicos-bebop",
+   "problems": [
+    "status 429"
+   ]
+  },
+  {
+   "url": "https://www.chehagamos.com/agenda/cur-festival-cartografias-sonoras-vinilo",
+   "problems": [
+    "status 429"
+   ]
+  },
+  {
+   "url": "https://www.chehagamos.com/agenda/cur-nadia-larcher-santiago-arias-vinilo",
+   "problems": [
+    "status 429"
+   ]
+  },
+  {
+   "url": "https://www.chehagamos.com/agenda/cur-la-gente-timbre4",
+   "problems": [
+    "status 429"
+   ]
+  },
+  {
+   "url": "https://www.chehagamos.com/agenda/cur-el-movimiento-cervantes",
+   "problems": [
+    "status 429"
+   ]
+  },
+  {
+   "url": "https://www.chehagamos.com/agenda/cur-fernandez-fierro-caff-19-dic",
+   "problems": [
+    "status 429"
+   ]
+  },
+  {
+   "url": "https://www.chehagamos.com/agenda/cur-don-olimpio-parque-centenario",
+   "problems": [
+    "status 429"
+   ]
+  },
+  {
+   "url": "https://www.chehagamos.com/agenda/cur-villancicos-palermo-2026",
+   "problems": [
+    "status 429"
+   ]
+  },
+  {
+   "url": "https://www.chehagamos.com/agenda/cur-concierto-de-navidad-floralis-2026",
+   "problems": [
+    "status 429"
+   ]
+  },
+  {
+   "url": "https://www.chehagamos.com/agenda/cur-santos-vega-cervantes",
+   "problems": [
+    "status 429"
+   ]
+  },
+  {
+   "url": "https://www.chehagamos.com/agenda/cur-villancicos-pilar-recoleta-2026",
+   "problems": [
+    "status 429"
+   ]
+  },
+  {
+   "url": "https://www.chehagamos.com/agenda/cur-villancicos-belgrano-2026",
+   "problems": [
+    "status 429"
+   ]
+  },
+  {
+   "url": "https://www.chehagamos.com/agenda/cur-la-forma-sonambula-cooperacion",
+   "problems": [
+    "status 429"
+   ]
+  },
+  {
+   "url": "https://www.chehagamos.com/agenda/cur-salon-manuel-belgrano-70-sivori",
+   "problems": [
+    "status 429"
+   ]
+  },
+  {
+   "url": "https://www.chehagamos.com/agenda/cur-los-mareados-se-reencuentran-cooperacion",
+   "problems": [
+    "status 429"
+   ]
+  },
+  {
+   "url": "https://www.chehagamos.com/agenda/cur-madurando-suenos-cooperacion",
+   "problems": [
+    "status 429"
+   ]
+  },
+  {
+   "url": "https://www.chehagamos.com/agenda/cur-gorriones-oro-y-gris-cooperacion",
+   "problems": [
+    "status 429"
+   ]
+  },
+  {
+   "url": "https://www.chehagamos.com/agenda/cur-malika-ayane-coliseo",
+   "problems": [
+    "status 429"
+   ]
+  },
+  {
+   "url": "https://www.chehagamos.com/agenda/cur-el-campo-en-mi-extraordinaria-ccr",
+   "problems": [
+    "status 429"
+   ]
+  },
+  {
+   "url": "https://www.chehagamos.com/agenda/cur-genetics-trick-of-the-tail-coliseo",
+   "problems": [
+    "status 429"
+   ]
+  },
+  {
+   "url": "https://www.chehagamos.com/agenda/cur-zoe-gotusso-un-dia-de-verano-coliseo",
+   "problems": [
+    "status 429"
+   ]
+  },
+  {
+   "url": "https://www.chehagamos.com/agenda/cur-elena-roger-en-concierto-coliseo",
+   "problems": [
+    "status 429"
+   ]
+  },
+  {
+   "url": "https://www.chehagamos.com/agenda/cur-margarita-en-vivo-campo-de-polo",
+   "problems": [
+    "status 429"
+   ]
+  },
+  {
+   "url": "https://www.chehagamos.com/agenda/cur-noche-de-las-librerias-2026",
+   "problems": [
+    "status 429"
+   ]
+  },
+  {
+   "url": "https://www.chehagamos.com/agenda/cur-agarrate-catalina-gran-rex-2026",
+   "problems": [
+    "status 429"
+   ]
+  },
+  {
+   "url": "https://www.chehagamos.com/agenda/cur-diego-torres-movistar-arena-2026",
+   "problems": [
+    "status 429"
+   ]
+  },
+  {
+   "url": "https://www.chehagamos.com/agenda/cur-slayer-reign-in-blood-movistar-arena",
+   "problems": [
+    "status 429"
+   ]
+  },
+  {
+   "url": "https://www.chehagamos.com/agenda/cur-rata-blanca-movistar-arena-2026",
+   "problems": [
+    "status 429"
+   ]
+  },
+  {
+   "url": "https://www.chehagamos.com/agenda/cur-k4os-nothing-lasts-4ever-movistar-arena",
+   "problems": [
+    "status 429"
+   ]
+  },
+  {
+   "url": "https://www.chehagamos.com/agenda/cur-angela-torres-movistar-arena-2026",
+   "problems": [
+    "status 429"
+   ]
+  },
+  {
+   "url": "https://www.chehagamos.com/agenda/cur-alejo-igoa-rescatando-la-navidad-movistar-arena",
+   "problems": [
+    "status 429"
+   ]
+  },
+  {
+   "url": "https://www.chehagamos.com/agenda/cur-popfest-parque-norte-2026",
+   "problems": [
+    "status 429"
+   ]
+  },
+  {
+   "url": "https://www.chehagamos.com/agenda/cur-festival-la-portena-hipodromo-2026",
+   "problems": [
+    "status 429"
+   ]
+  },
+  {
+   "url": "https://www.chehagamos.com/agenda/cur-disney-celebra-navidad-movistar-arena",
+   "problems": [
+    "status 429"
+   ]
+  },
+  {
+   "url": "https://www.chehagamos.com/agenda/cur-mana-vivir-sin-aire-river-2026",
+   "problems": [
+    "status 429"
+   ]
+  },
+  {
+   "url": "https://www.chehagamos.com/agenda/cur-generacion-festival-de-streamers-ba-ferial",
+   "problems": [
+    "status 429"
+   ]
+  },
+  {
+   "url": "https://www.chehagamos.com/agenda/cur-don-osvaldo-estadio-huracan-2026",
+   "problems": [
+    "status 429"
+   ]
+  },
+  {
+   "url": "https://www.chehagamos.com/agenda/cur-navidad-avenida-de-mayo-2026",
+   "problems": [
+    "status 429"
+   ]
+  },
+  {
+   "url": "https://www.chehagamos.com/agenda/cur-red-bull-rodando-buenos-aires-2026",
+   "problems": [
+    "status 429"
+   ]
+  },
+  {
+   "url": "https://www.chehagamos.com/agenda/cur-cine-bajo-las-estrellas-parque-memoria-2026",
+   "problems": [
+    "status 429"
+   ]
+  },
+  {
+   "url": "https://www.chehagamos.com/agenda/cur-jornada-adopcion-parque-rivadavia-2026",
+   "problems": [
+    "status 429"
+   ]
+  },
+  {
+   "url": "https://www.chehagamos.com/agenda/cur-feliz-palermo-navidad-2026",
+   "problems": [
+    "status 429"
+   ]
+  },
+  {
+   "url": "https://www.chehagamos.com/agenda/cur-visita-villa-devoto-plaza-arenales-2026",
+   "problems": [
+    "status 429"
+   ]
+  },
+  {
+   "url": "https://www.chehagamos.com/agenda/cur-visita-museo-numismatico-bcra-2026",
+   "problems": [
+    "status 429"
+   ]
+  },
+  {
+   "url": "https://www.chehagamos.com/agenda/cur-visita-casal-de-catalunya-2026",
+   "problems": [
+    "status 429"
+   ]
+  },
+  {
+   "url": "https://www.chehagamos.com/agenda/cur-recorrido-futbol-casco-historico-2026",
+   "problems": [
+    "status 429"
+   ]
+  },
+  {
+   "url": "https://www.chehagamos.com/agenda/cur-corrientes-24hs-diciembre-2026",
+   "problems": [
+    "status 429"
+   ]
+  },
+  {
+   "url": "https://www.chehagamos.com/agenda/cur-recorrido-rock-casco-historico-2026",
+   "problems": [
+    "status 429"
+   ]
+  },
+  {
+   "url": "https://www.chehagamos.com/agenda/cur-usina-entre-el-sonido-y-el-tiempo-2026",
+   "problems": [
+    "status 429"
+   ]
+  },
+  {
+   "url": "https://www.chehagamos.com/agenda/cur-recorridos-publicos-museo-moderno-2026",
+   "problems": [
+    "status 429"
+   ]
+  },
+  {
+   "url": "https://www.chehagamos.com/agenda/cur-ccr-ano-2000-carrera-mortal",
+   "problems": [
+    "status 429"
+   ]
+  },
+  {
+   "url": "https://www.chehagamos.com/agenda/cur-ccr-blanca-navidad",
+   "problems": [
+    "status 429"
+   ]
+  },
+  {
+   "url": "https://www.chehagamos.com/agenda/cur-ccr-the-hitcher-rutas-salvajes",
+   "problems": [
+    "status 429"
+   ]
+  },
+  {
+   "url": "https://www.chehagamos.com/agenda/cur-ccr-el-prisionero-de-zenda",
+   "problems": [
+    "status 429"
+   ]
+  },
+  {
+   "url": "https://www.chehagamos.com/agenda/cur-ccr-los-fantasmas-contraatacan",
+   "problems": [
+    "status 429"
+   ]
+  },
+  {
+   "url": "https://www.chehagamos.com/agenda/cur-ccr-un-camino-para-dos",
+   "problems": [
+    "status 429"
+   ]
+  },
+  {
+   "url": "https://www.chehagamos.com/agenda/cur-ccr-pelicula-sorpresa",
+   "problems": [
+    "status 429"
+   ]
+  },
+  {
+   "url": "https://www.chehagamos.com/agenda/cur-escalandrum-piazzolla-74-centenario-2026",
+   "problems": [
+    "status 429"
+   ]
+  },
+  {
+   "url": "https://www.chehagamos.com/agenda/cur-viejo-baldio-casa-de-la-cultura-2026",
+   "problems": [
+    "status 429"
+   ]
+  },
+  {
+   "url": "https://www.chehagamos.com/agenda/cur-mujeres-rock-blues-casa-de-la-cultura-2026",
+   "problems": [
+    "status 429"
+   ]
+  },
+  {
+   "url": "https://www.chehagamos.com/agenda/cur-cuarto-soda-arena-sur-2026",
+   "problems": [
+    "status 429"
+   ]
+  },
+  {
+   "url": "https://www.chehagamos.com/agenda/cur-guaco-arena-sur-2026",
+   "problems": [
+    "status 429"
+   ]
+  },
+  {
+   "url": "https://www.chehagamos.com/agenda/cur-myrath-arena-sur-2026",
+   "problems": [
+    "status 429"
+   ]
+  },
+  {
+   "url": "https://www.chehagamos.com/agenda/cur-planetario-veo-veo-2026",
+   "problems": [
+    "status 429"
+   ]
+  },
+  {
+   "url": "https://www.chehagamos.com/agenda/cur-planetario-vuelta-por-el-universo-2026",
+   "problems": [
+    "status 429"
+   ]
+  },
+  {
+   "url": "https://www.chehagamos.com/agenda/cur-orquesta-del-plata-anfiteatro-centenario-2026",
+   "problems": [
+    "status 429"
+   ]
+  },
+  {
+   "url": "https://www.chehagamos.com/agenda/cur-planetario-alerta-espacial-2026",
+   "problems": [
+    "status 429"
+   ]
+  },
+  {
+   "url": "https://www.chehagamos.com/agenda/cur-planetario-agujeros-negros-2026",
+   "problems": [
+    "status 429"
+   ]
+  },
+  {
+   "url": "https://www.chehagamos.com/agenda/cur-la-curiosidad-timbre4",
+   "problems": [
+    "status 429"
+   ]
+  },
+  {
+   "url": "https://www.chehagamos.com/agenda/cur-asmik-grigorian-grandes-interpretes-colon-2026",
+   "problems": [
+    "status 429"
+   ]
+  },
+  {
+   "url": "https://www.chehagamos.com/agenda/cur-baraka-multiteatro-2026",
+   "problems": [
+    "status 429"
+   ]
+  },
+  {
+   "url": "https://www.chehagamos.com/agenda/cur-eureka-multiteatro-2026",
+   "problems": [
+    "status 429"
+   ]
+  },
+  {
+   "url": "https://www.chehagamos.com/agenda/cur-8-mujeres-multiteatro-2026",
+   "problems": [
+    "status 429"
+   ]
+  },
+  {
+   "url": "https://www.chehagamos.com/agenda/cur-el-jefe-del-jefe-paseo-la-plaza-2026",
+   "problems": [
+    "status 429"
+   ]
+  },
+  {
+   "url": "https://www.chehagamos.com/agenda/cur-extremos-paseo-la-plaza-2026",
+   "problems": [
+    "status 429"
+   ]
+  },
+  {
+   "url": "https://www.chehagamos.com/agenda/cur-chanta-teatro-astral-2026",
+   "problems": [
+    "status 429"
+   ]
+  },
+  {
+   "url": "https://www.chehagamos.com/agenda/cur-el-funeral-de-los-objetos-paseo-la-plaza-2026",
+   "problems": [
+    "status 429"
+   ]
+  },
+  {
+   "url": "https://www.chehagamos.com/agenda/cur-caidos-del-mapa-paseo-la-plaza-2026",
+   "problems": [
+    "status 429"
+   ]
+  },
+  {
+   "url": "https://www.chehagamos.com/agenda/cur-opiniones-varias-paseo-la-plaza-2026",
+   "problems": [
+    "status 429"
+   ]
+  },
+  {
+   "url": "https://www.chehagamos.com/agenda/cur-lo-quiero-ya-paseo-la-plaza-2026",
+   "problems": [
+    "status 429"
+   ]
+  },
+  {
+   "url": "https://www.chehagamos.com/agenda/cur-lucas-lauriente-paseo-la-plaza-2026",
+   "problems": [
+    "status 429"
+   ]
+  },
+  {
+   "url": "https://www.chehagamos.com/agenda/cur-con-la-nuestra-paseo-la-plaza-2026",
+   "problems": [
+    "status 429"
+   ]
+  },
+  {
+   "url": "https://www.chehagamos.com/agenda/cur-romulo-maccio-mnba-2026",
+   "problems": [
+    "status 429"
+   ]
+  },
+  {
+   "url": "https://www.chehagamos.com/agenda/cur-goya-tapices-mnba-2026",
+   "problems": [
+    "status 429"
+   ]
+  },
+  {
+   "url": "https://www.chehagamos.com/agenda/cur-susana-rodriguez-mnba-2026",
+   "problems": [
+    "status 429"
+   ]
+  },
+  {
+   "url": "https://www.chehagamos.com/agenda/cur-leandro-katz-mnba-2026",
+   "problems": [
+    "status 429"
+   ]
+  },
+  {
+   "url": "https://www.chehagamos.com/agenda/cur-ciclo-shohei-imamura-malba-2026",
+   "problems": [
+    "status 429"
+   ]
+  },
+  {
+   "url": "https://www.chehagamos.com/agenda/cur-diciembre-negro-malba-2026",
+   "problems": [
+    "status 429"
+   ]
+  },
+  {
+   "url": "https://www.chehagamos.com/agenda/cur-rave3000-club-ciudad-2026",
+   "problems": [
+    "status 429"
+   ]
+  },
+  {
+   "url": "https://www.chehagamos.com/agenda/cur-six-sex-c-art-media-2026",
+   "problems": [
+    "status 429"
+   ]
+  },
+  {
+   "url": "https://www.chehagamos.com/agenda/cur-circuito-estaciones-verano-2026",
+   "problems": [
+    "status 429"
+   ]
+  },
+  {
+   "url": "https://www.chehagamos.com/agenda/cur-club-69-niceto-2026",
+   "problems": [
+    "status 429"
+   ]
+  },
+  {
+   "url": "https://www.chehagamos.com/agenda/cur-fiesta-rose-humboldt-2026",
+   "problems": [
+    "status 429"
+   ]
+  },
+  {
+   "url": "https://www.chehagamos.com/agenda/cur-festival-plasma-niceto-2026",
+   "problems": [
+    "status 429"
+   ]
+  },
+  {
+   "url": "https://www.chehagamos.com/agenda/cur-belkis-ayon-malba-2026",
+   "problems": [
+    "status 429"
+   ]
+  },
+  {
+   "url": "https://www.chehagamos.com/agenda/cur-temble-timbre4-2026",
+   "problems": [
+    "status 429"
+   ]
+  },
+  {
+   "url": "https://www.chehagamos.com/agenda/cur-fiesta-expreso-kingston-niceto-2026",
+   "problems": [
+    "status 429"
+   ]
+  },
+  {
+   "url": "https://www.chehagamos.com/agenda/cur-final-de-fiesta-atca-niceto-2026",
+   "problems": [
+    "status 429"
+   ]
+  },
+  {
+   "url": "https://www.chehagamos.com/agenda/cur-2h-fiesta-niceto-2026",
+   "problems": [
+    "status 429"
+   ]
+  },
+  {
+   "url": "https://www.chehagamos.com/agenda/cur-bailaromorir-aftershow-humboldt-2026",
+   "problems": [
+    "status 429"
+   ]
+  },
+  {
+   "url": "https://www.chehagamos.com/agenda/cur-fiesta-motel-niceto-2026",
+   "problems": [
+    "status 429"
+   ]
+  },
+  {
+   "url": "https://www.chehagamos.com/agenda/cur-funky-torinos-bebop-2026",
+   "problems": [
+    "status 429"
+   ]
+  },
+  {
+   "url": "https://www.chehagamos.com/agenda/cur-adrian-iaies-cuarteto-bebop-2026",
+   "problems": [
+    "status 429"
+   ]
+  },
+  {
+   "url": "https://www.chehagamos.com/agenda/cur-matine-hay-plan-konex-2026",
+   "problems": [
+    "status 429"
+   ]
+  },
+  {
+   "url": "https://www.chehagamos.com/agenda/cur-la-rolinga-stone-konex-2026",
+   "problems": [
+    "status 429"
+   ]
+  },
+  {
+   "url": "https://www.chehagamos.com/agenda/cur-sol-feige-classics-deluxe-bebop-2026",
+   "problems": [
+    "status 429"
+   ]
+  },
+  {
+   "url": "https://www.chehagamos.com/agenda/cur-bebop-rb-collective-miercoles-2026",
+   "problems": [
+    "status 429"
+   ]
+  },
+  {
+   "url": "https://www.chehagamos.com/agenda/cur-woody-allen-night-bebop-2026",
+   "problems": [
+    "status 429"
+   ]
+  },
+  {
+   "url": "https://www.chehagamos.com/agenda/cur-trio-oriental-bebop-2026",
+   "problems": [
+    "status 429"
+   ]
+  },
+  {
+   "url": "https://www.chehagamos.com/agenda/cur-prince-experience-bebop-2026",
+   "problems": [
+    "status 429"
+   ]
+  },
+  {
+   "url": "https://www.chehagamos.com/agenda/cur-leo-garcia-mar-25-anos-bebop-2026",
+   "problems": [
+    "status 429"
+   ]
+  },
+  {
+   "url": "https://www.chehagamos.com/agenda/cur-grito-sagrado-bebop-2026",
+   "problems": [
+    "status 429"
+   ]
+  },
+  {
+   "url": "https://www.chehagamos.com/agenda/cur-elis-y-tom-bebop-2026",
+   "problems": [
+    "status 429"
+   ]
+  },
+  {
+   "url": "https://www.chehagamos.com/agenda/cur-getz-y-gilberto-bebop-2026",
+   "problems": [
+    "status 429"
+   ]
+  },
+  {
+   "url": "https://www.chehagamos.com/agenda/cur-homenaje-chucho-valdes-bebop-2026",
+   "problems": [
+    "status 429"
+   ]
+  },
+  {
+   "url": "https://www.chehagamos.com/agenda/cur-trio-sin-tiempo-new-york-sessions-bebop-2026",
+   "problems": [
+    "status 429"
+   ]
+  },
+  {
+   "url": "https://www.chehagamos.com/agenda/cur-gingersoul-bebop-2026",
+   "problems": [
+    "status 429"
+   ]
+  },
+  {
+   "url": "https://www.chehagamos.com/agenda/cur-ismael-grossman-tercera-persona-vinilo-2026",
+   "problems": [
+    "status 429"
+   ]
+  },
+  {
+   "url": "https://www.chehagamos.com/agenda/cur-baptiste-herbin-minino-garay-bebop-2026",
+   "problems": [
+    "status 429"
+   ]
+  },
+  {
+   "url": "https://www.chehagamos.com/agenda/cur-las-gipsy-swing-y-blues-vinilo-2026",
+   "problems": [
+    "status 429"
+   ]
+  },
+  {
+   "url": "https://www.chehagamos.com/agenda/cur-black-tobacco-vinilo-2026",
+   "problems": [
+    "status 429"
+   ]
+  },
+  {
+   "url": "https://www.chehagamos.com/agenda/cur-reset-timbre4-sala-mexico-2026",
+   "problems": [
+    "status 429"
+   ]
+  },
+  {
+   "url": "https://www.chehagamos.com/agenda/cur-ta-bueno-che-coliseo-2026",
+   "problems": [
+    "status 429"
+   ]
+  },
+  {
+   "url": "https://www.chehagamos.com/idea/carta-003",
+   "problems": [
+    "status 429"
+   ]
+  },
+  {
+   "url": "https://www.chehagamos.com/idea/carta-002",
+   "problems": [
+    "status 429"
+   ]
+  },
+  {
+   "url": "https://www.chehagamos.com/idea/carta-007",
+   "problems": [
+    "status 429"
+   ]
+  },
+  {
+   "url": "https://www.chehagamos.com/idea/carta-009",
+   "problems": [
+    "status 429"
+   ]
+  },
+  {
+   "url": "https://www.chehagamos.com/idea/carta-008",
+   "problems": [
+    "status 429"
+   ]
+  },
+  {
+   "url": "https://www.chehagamos.com/idea/carta-011",
+   "problems": [
+    "status 429"
+   ]
+  },
+  {
+   "url": "https://www.chehagamos.com/idea/carta-010",
+   "problems": [
+    "status 429"
+   ]
+  },
+  {
+   "url": "https://www.chehagamos.com/idea/carta-014",
+   "problems": [
+    "status 429"
+   ]
+  },
+  {
+   "url": "https://www.chehagamos.com/idea/carta-012",
+   "problems": [
+    "status 429"
+   ]
+  },
+  {
+   "url": "https://www.chehagamos.com/idea/carta-013",
+   "problems": [
+    "status 429"
+   ]
+  },
+  {
+   "url": "https://www.chehagamos.com/idea/carta-015",
+   "problems": [
+    "status 429"
+   ]
+  },
+  {
+   "url": "https://www.chehagamos.com/idea/carta-016",
+   "problems": [
+    "status 429"
+   ]
+  },
+  {
+   "url": "https://www.chehagamos.com/idea/carta-006",
+   "problems": [
+    "status 429"
+   ]
+  },
+  {
+   "url": "https://www.chehagamos.com/idea/carta-018",
+   "problems": [
+    "status 429"
+   ]
+  },
+  {
+   "url": "https://www.chehagamos.com/idea/carta-017",
+   "problems": [
+    "status 429"
+   ]
+  },
+  {
+   "url": "https://www.chehagamos.com/idea/carta-020",
+   "problems": [
+    "status 429"
+   ]
+  },
+  {
+   "url": "https://www.chehagamos.com/idea/carta-021",
+   "problems": [
+    "status 429"
+   ]
+  },
+  {
+   "url": "https://www.chehagamos.com/idea/carta-023",
+   "problems": [
+    "status 429"
+   ]
+  },
+  {
+   "url": "https://www.chehagamos.com/idea/carta-022",
+   "problems": [
+    "status 429"
+   ]
+  },
+  {
+   "url": "https://www.chehagamos.com/idea/carta-024",
+   "problems": [
+    "status 429"
+   ]
+  },
+  {
+   "url": "https://www.chehagamos.com/idea/carta-025",
+   "problems": [
+    "status 429"
+   ]
+  },
+  {
+   "url": "https://www.chehagamos.com/idea/carta-026",
+   "problems": [
+    "status 429"
+   ]
+  },
+  {
+   "url": "https://www.chehagamos.com/idea/carta-028",
+   "problems": [
+    "status 429"
+   ]
+  },
+  {
+   "url": "https://www.chehagamos.com/idea/carta-029",
+   "problems": [
+    "status 429"
+   ]
+  },
+  {
+   "url": "https://www.chehagamos.com/idea/carta-030",
+   "problems": [
+    "status 429"
+   ]
+  },
+  {
+   "url": "https://www.chehagamos.com/idea/familia-002",
+   "problems": [
+    "status 429"
+   ]
+  },
+  {
+   "url": "https://www.chehagamos.com/idea/familia-001",
+   "problems": [
+    "status 429"
+   ]
+  },
+  {
+   "url": "https://www.chehagamos.com/idea/carta-027",
+   "problems": [
+    "status 429"
+   ]
+  },
+  {
+   "url": "https://www.chehagamos.com/idea/carta-019",
+   "problems": [
+    "status 429"
+   ]
+  },
+  {
+   "url": "https://www.chehagamos.com/idea/familia-004",
+   "problems": [
+    "status 429"
+   ]
+  },
+  {
+   "url": "https://www.chehagamos.com/idea/familia-003",
+   "problems": [
+    "status 429"
+   ]
+  },
+  {
+   "url": "https://www.chehagamos.com/idea/familia-005",
+   "problems": [
+    "status 429"
+   ]
+  },
+  {
+   "url": "https://www.chehagamos.com/idea/familia-006",
+   "problems": [
+    "status 429"
+   ]
+  },
+  {
+   "url": "https://www.chehagamos.com/idea/familia-009",
+   "problems": [
+    "status 429"
+   ]
+  },
+  {
+   "url": "https://www.chehagamos.com/idea/familia-011",
+   "problems": [
+    "status 429"
+   ]
+  },
+  {
+   "url": "https://www.chehagamos.com/idea/familia-008",
+   "problems": [
+    "status 429"
+   ]
+  },
+  {
+   "url": "https://www.chehagamos.com/idea/familia-007",
+   "problems": [
+    "status 429"
+   ]
+  },
+  {
+   "url": "https://www.chehagamos.com/idea/familia-010",
+   "problems": [
+    "status 429"
+   ]
+  },
+  {
+   "url": "https://www.chehagamos.com/idea/familia-012",
+   "problems": [
+    "status 429"
+   ]
+  },
+  {
+   "url": "https://www.chehagamos.com/idea/familia-014",
+   "problems": [
+    "status 429"
+   ]
+  },
+  {
+   "url": "https://www.chehagamos.com/idea/familia-015",
+   "problems": [
+    "status 429"
+   ]
+  },
+  {
+   "url": "https://www.chehagamos.com/idea/familia-016",
+   "problems": [
+    "status 429"
+   ]
+  },
+  {
+   "url": "https://www.chehagamos.com/idea/familia-013",
+   "problems": [
+    "status 429"
+   ]
+  },
+  {
+   "url": "https://www.chehagamos.com/idea/familia-017",
+   "problems": [
+    "status 429"
+   ]
+  },
+  {
+   "url": "https://www.chehagamos.com/idea/familia-018",
+   "problems": [
+    "status 429"
+   ]
+  },
+  {
+   "url": "https://www.chehagamos.com/idea/familia-019",
+   "problems": [
+    "status 429"
+   ]
+  },
+  {
+   "url": "https://www.chehagamos.com/idea/familia-020",
+   "problems": [
+    "status 429"
+   ]
+  },
+  {
+   "url": "https://www.chehagamos.com/quienes-somos",
+   "problems": [
+    "status 429"
+   ]
+  },
+  {
+   "url": "https://www.chehagamos.com/privacidad",
+   "problems": [
+    "status 429"
+   ]
+  },
+  {
+   "url": "https://www.chehagamos.com/terminos",
+   "problems": [
+    "status 429"
+   ]
+  },
+  {
+   "url": "https://www.chehagamos.com/arma-tu-salida",
+   "problems": [
+    "status 429"
+   ]
+  },
+  {
+   "url": "https://www.chehagamos.com/recorridos/san-telmo-y-la-boca",
+   "problems": [
+    "status 429"
+   ]
+  },
+  {
+   "url": "https://www.chehagamos.com/recorridos/recoleta",
+   "problems": [
+    "status 429"
+   ]
+  },
+  {
+   "url": "https://www.chehagamos.com/en",
+   "problems": [
+    "status 429"
+   ]
+  },
+  {
+   "url": "https://www.chehagamos.com/recorridos/palermo-verde",
+   "problems": [
+    "status 429"
+   ]
+  },
+  {
+   "url": "https://www.chehagamos.com/recorridos/puerto-madero-y-costanera-sur",
+   "problems": [
+    "status 429"
+   ]
+  },
+  {
+   "url": "https://www.chehagamos.com/recorridos/centro-historico",
+   "problems": [
+    "status 429"
+   ]
+  },
+  {
+   "url": "https://www.chehagamos.com/recorridos/belgrano",
+   "problems": [
+    "status 429"
+   ]
+  },
+  {
+   "url": "https://www.chehagamos.com/escapadas",
+   "problems": [
+    "status 429"
+   ]
+  },
+  {
+   "url": "https://www.chehagamos.com/escapadas/tigre",
+   "problems": [
+    "status 429"
+   ]
+  },
+  {
+   "url": "https://www.chehagamos.com/escapadas/pilar",
+   "problems": [
+    "status 429"
+   ]
+  },
+  {
+   "url": "https://www.chehagamos.com/escapadas/carlos-keen",
+   "problems": [
+    "status 429"
+   ]
+  },
+  {
+   "url": "https://www.chehagamos.com/escapadas/campanopolis",
+   "problems": [
+    "status 429"
+   ]
+  },
+  {
+   "url": "https://www.chehagamos.com/escapadas/lujan",
+   "problems": [
+    "status 429"
+   ]
+  },
+  {
+   "url": "https://www.chehagamos.com/recorridos",
+   "problems": [
+    "status 429"
+   ]
+  },
+  {
+   "url": "https://www.chehagamos.com/escapadas/capilla-del-senor",
+   "problems": [
+    "status 429"
+   ]
+  },
+  {
+   "url": "https://www.chehagamos.com/escapadas/uribelarrea",
+   "problems": [
+    "status 429"
+   ]
+  },
+  {
+   "url": "https://www.chehagamos.com/escapadas/tomas-jofre",
+   "problems": [
+    "status 429"
+   ]
+  },
+  {
+   "url": "https://www.chehagamos.com/escapadas/san-antonio-de-areco",
+   "problems": [
+    "status 429"
+   ]
+  },
+  {
+   "url": "https://www.chehagamos.com/escapadas/lobos",
+   "problems": [
+    "status 429"
+   ]
+  },
+  {
+   "url": "https://www.chehagamos.com/escapadas/chascomus",
+   "problems": [
+    "status 429"
+   ]
+  },
+  {
+   "url": "https://www.chehagamos.com/escapadas/san-pedro",
+   "problems": [
+    "status 429"
+   ]
+  },
+  {
+   "url": "https://www.chehagamos.com/que-plan-va-con-vos",
+   "problems": [
+    "status 429"
+   ]
+  },
+  {
+   "url": "https://www.chehagamos.com/mapa",
+   "problems": [
+    "status 429"
+   ]
   }
  ],
- "brokenLinks": [],
- "brokenImages": [],
+ "brokenLinks": [
+  {
+   "url": "https://www.chehagamos.com/buscar",
+   "status": 429
+  },
+  {
+   "url": "https://www.chehagamos.com/guardadas",
+   "status": 429
+  }
+ ],
+ "brokenImages": [
+  {
+   "url": "https://www.chehagamos.com/marca/hero-franja.webp",
+   "status": 429
+  },
+  {
+   "url": "https://www.chehagamos.com/mapa/tarjeta.webp",
+   "status": 429
+  },
+  {
+   "url": "https://www.chehagamos.com/lugares/caminito.webp",
+   "status": 429
+  },
+  {
+   "url": "https://www.chehagamos.com/lugares/tigre.webp",
+   "status": 429
+  },
+  {
+   "url": "https://www.chehagamos.com/lugares/puerto-madero.webp",
+   "status": 429
+  },
+  {
+   "url": "https://www.chehagamos.com/lugares/rosedal.webp",
+   "status": 429
+  },
+  {
+   "url": "https://www.chehagamos.com/lugares/reserva-costanera-sur.webp",
+   "status": 429
+  },
+  {
+   "url": "https://www.chehagamos.com/fotos/pool/otros-07.webp",
+   "status": 429
+  },
+  {
+   "url": "https://www.chehagamos.com/fotos/pool/danza-03.webp",
+   "status": 429
+  },
+  {
+   "url": "https://www.chehagamos.com/fotos/pool/cine-05.webp",
+   "status": 429
+  },
+  {
+   "url": "https://www.chehagamos.com/fotos/pool/home-familia-01.webp",
+   "status": 429
+  },
+  {
+   "url": "https://www.chehagamos.com/fotos/pool/home-visita-01.webp",
+   "status": 429
+  },
+  {
+   "url": "https://www.chehagamos.com/fotos/pool/home-lugares-01.webp",
+   "status": 429
+  },
+  {
+   "url": "https://www.chehagamos.com/fotos/pool/blog-que-hacer-en-recoleta-01.webp",
+   "status": 429
+  },
+  {
+   "url": "https://www.chehagamos.com/fotos/pool/blog-que-hacer-un-dia-de-calor-en-buenos-aires-01.webp",
+   "status": 429
+  },
+  {
+   "url": "https://www.chehagamos.com/fotos/pool/blog-que-hacer-un-domingo-en-buenos-aires-01.webp",
+   "status": 429
+  },
+  {
+   "url": "https://www.chehagamos.com/fotos/pool/musica-06.webp",
+   "status": 429
+  },
+  {
+   "url": "https://www.chehagamos.com/fotos/pool/musica-12.webp",
+   "status": 429
+  },
+  {
+   "url": "https://www.chehagamos.com/fotos/pool/sala-teatro-colon-03.webp",
+   "status": 429
+  },
+  {
+   "url": "https://www.chehagamos.com/fotos/pool/musica-07.webp",
+   "status": 429
+  },
+  {
+   "url": "https://www.chehagamos.com/fotos/pool/cine-01.webp",
+   "status": 429
+  },
+  {
+   "url": "https://www.chehagamos.com/fotos/pool/cine-04.webp",
+   "status": 429
+  },
+  {
+   "url": "https://www.chehagamos.com/fotos/pool/cine-02.webp",
+   "status": 429
+  },
+  {
+   "url": "https://www.chehagamos.com/fotos/pool/danza-02.webp",
+   "status": 429
+  },
+  {
+   "url": "https://www.chehagamos.com/fotos/pool/danza-04.webp",
+   "status": 429
+  },
+  {
+   "url": "https://www.chehagamos.com/fotos/pool/fiesta-01.webp",
+   "status": 429
+  },
+  {
+   "url": "https://www.chehagamos.com/fotos/pool/infantil-01.webp",
+   "status": 429
+  },
+  {
+   "url": "https://www.chehagamos.com/fotos/pool/exposicion-20.webp",
+   "status": 429
+  },
+  {
+   "url": "https://www.chehagamos.com/fotos/pool/sala-palacio-libertad-02.webp",
+   "status": 429
+  },
+  {
+   "url": "https://www.chehagamos.com/fotos/pool/exposicion-01.webp",
+   "status": 429
+  },
+  {
+   "url": "https://www.chehagamos.com/fotos/pool/exposicion-11.webp",
+   "status": 429
+  },
+  {
+   "url": "https://www.chehagamos.com/fotos/pool/feria-02.webp",
+   "status": 429
+  },
+  {
+   "url": "https://www.chehagamos.com/fotos/pool/gastronomia-02.webp",
+   "status": 429
+  },
+  {
+   "url": "https://www.chehagamos.com/fotos/pool/gastronomia-04.webp",
+   "status": 429
+  },
+  {
+   "url": "https://www.chehagamos.com/fotos/pool/gastronomia-01.webp",
+   "status": 429
+  },
+  {
+   "url": "https://www.chehagamos.com/fotos/pool/gastronomia-03.webp",
+   "status": 429
+  },
+  {
+   "url": "https://www.chehagamos.com/fotos/pool/deporte-02.webp",
+   "status": 429
+  },
+  {
+   "url": "https://www.chehagamos.com/fotos/pool/deporte-01.webp",
+   "status": 429
+  },
+  {
+   "url": "https://www.chehagamos.com/fotos/pool/sala-usina-01.webp",
+   "status": 429
+  },
+  {
+   "url": "https://www.chehagamos.com/fotos/pool/sala-moderno-03.webp",
+   "status": 429
+  },
+  {
+   "url": "https://www.chehagamos.com/fotos/pool/sala-palacio-libertad-09.webp",
+   "status": 429
+  },
+  {
+   "url": "https://www.chehagamos.com/fotos/pool/sala-palacio-libertad-11.webp",
+   "status": 429
+  },
+  {
+   "url": "https://www.chehagamos.com/fotos/pool/sala-planetario-03.webp",
+   "status": 429
+  },
+  {
+   "url": "https://www.chehagamos.com/fotos/pool/otros-09.webp",
+   "status": 429
+  },
+  {
+   "url": "https://www.chehagamos.com/fotos/pool/otros-08.webp",
+   "status": 429
+  },
+  {
+   "url": "https://www.chehagamos.com/lugares/plaza-de-mayo.webp",
+   "status": 429
+  },
+  {
+   "url": "https://www.chehagamos.com/lugares/teatro-colon.webp",
+   "status": 429
+  },
+  {
+   "url": "https://www.chehagamos.com/lugares/palacio-barolo.webp",
+   "status": 429
+  },
+  {
+   "url": "https://www.chehagamos.com/lugares/manzana-de-las-luces.webp",
+   "status": 429
+  },
+  {
+   "url": "https://www.chehagamos.com/lugares/cafe-tortoni.webp",
+   "status": 429
+  },
+  {
+   "url": "https://www.chehagamos.com/lugares/plaza-san-martin.webp",
+   "status": 429
+  },
+  {
+   "url": "https://www.chehagamos.com/lugares/museo-casa-gardel.webp",
+   "status": 429
+  },
+  {
+   "url": "https://www.chehagamos.com/lugares/konex.webp",
+   "status": 429
+  },
+  {
+   "url": "https://www.chehagamos.com/lugares/coleccion-fortabat.webp",
+   "status": 429
+  },
+  {
+   "url": "https://www.chehagamos.com/lugares/museo-fernandez-blanco.webp",
+   "status": 429
+  },
+  {
+   "url": "https://www.chehagamos.com/lugares/museo-de-la-inmigracion.webp",
+   "status": 429
+  },
+  {
+   "url": "https://www.chehagamos.com/lugares/guerrin.webp",
+   "status": 429
+  },
+  {
+   "url": "https://www.chehagamos.com/lugares/el-cuartito.webp",
+   "status": 429
+  },
+  {
+   "url": "https://www.chehagamos.com/lugares/las-cuartetas.webp",
+   "status": 429
+  },
+  {
+   "url": "https://www.chehagamos.com/lugares/cadore.webp",
+   "status": 429
+  },
+  {
+   "url": "https://www.chehagamos.com/lugares/la-trastienda.webp",
+   "status": 429
+  },
+  {
+   "url": "https://www.chehagamos.com/lugares/paseo-la-plaza.webp",
+   "status": 429
+  },
+  {
+   "url": "https://www.chehagamos.com/lugares/pena-casa-de-la-cultura.webp",
+   "status": 429
+  },
+  {
+   "url": "https://www.chehagamos.com/lugares/el-beso.webp",
+   "status": 429
+  },
+  {
+   "url": "https://www.chehagamos.com/lugares/confiteria-la-ideal.webp",
+   "status": 429
+  },
+  {
+   "url": "https://www.chehagamos.com/lugares/jardin-japones.webp",
+   "status": 429
+  },
+  {
+   "url": "https://www.chehagamos.com/lugares/planetario.webp",
+   "status": 429
+  },
+  {
+   "url": "https://www.chehagamos.com/lugares/malba.webp",
+   "status": 429
+  },
+  {
+   "url": "https://www.chehagamos.com/lugares/jardin-botanico.webp",
+   "status": 429
+  },
+  {
+   "url": "https://www.chehagamos.com/lugares/palermo-soho.webp",
+   "status": 429
+  },
+  {
+   "url": "https://www.chehagamos.com/lugares/cementerio-chacarita.webp",
+   "status": 429
+  },
+  {
+   "url": "https://www.chehagamos.com/lugares/mercado-de-pulgas.webp",
+   "status": 429
+  },
+  {
+   "url": "https://www.chehagamos.com/lugares/eureka-escape.webp",
+   "status": 429
+  },
+  {
+   "url": "https://www.chehagamos.com/lugares/escape-games.webp",
+   "status": 429
+  },
+  {
+   "url": "https://www.chehagamos.com/lugares/club-del-escape.webp",
+   "status": 429
+  },
+  {
+   "url": "https://www.chehagamos.com/lugares/paloko-bowling.webp",
+   "status": 429
+  },
+  {
+   "url": "https://www.chehagamos.com/lugares/thelonious.webp",
+   "status": 429
+  },
+  {
+   "url": "https://www.chehagamos.com/lugares/borges-1975.webp",
+   "status": 429
+  },
+  {
+   "url": "https://www.chehagamos.com/lugares/ecoparque.webp",
+   "status": 429
+  },
+  {
+   "url": "https://www.chehagamos.com/lugares/museo-evita.webp",
+   "status": 429
+  },
+  {
+   "url": "https://www.chehagamos.com/lugares/museo-arte-decorativo.webp",
+   "status": 429
+  },
+  {
+   "url": "https://www.chehagamos.com/lugares/museo-sivori.webp",
+   "status": 429
+  },
+  {
+   "url": "https://www.chehagamos.com/lugares/museo-arte-popular.webp",
+   "status": 429
+  },
+  {
+   "url": "https://www.chehagamos.com/lugares/el-imperio.webp",
+   "status": 429
+  },
+  {
+   "url": "https://www.chehagamos.com/lugares/teatro-vorterix.webp",
+   "status": 429
+  },
+  {
+   "url": "https://www.chehagamos.com/lugares/cementerio-recoleta.webp",
+   "status": 429
+  },
+  {
+   "url": "https://www.chehagamos.com/lugares/bellas-artes.webp",
+   "status": 429
+  },
+  {
+   "url": "https://www.chehagamos.com/lugares/floralis.webp",
+   "status": 429
+  },
+  {
+   "url": "https://www.chehagamos.com/lugares/centro-cultural-recoleta.webp",
+   "status": 429
+  },
+  {
+   "url": "https://www.chehagamos.com/lugares/barrio-chino.webp",
+   "status": 429
+  },
+  {
+   "url": "https://www.chehagamos.com/lugares/barrancas-belgrano.webp",
+   "status": 429
+  },
+  {
+   "url": "https://www.chehagamos.com/lugares/museo-larreta.webp",
+   "status": 429
+  },
+  {
+   "url": "https://www.chehagamos.com/lugares/parque-memoria.webp",
+   "status": 429
+  },
+  {
+   "url": "https://www.chehagamos.com/lugares/parque-saavedra.webp",
+   "status": 429
+  },
+  {
+   "url": "https://www.chehagamos.com/lugares/altitude-trampoline.webp",
+   "status": 429
+  },
+  {
+   "url": "https://www.chehagamos.com/lugares/museo-xul-solar.webp",
+   "status": 429
+  },
+  {
+   "url": "https://www.chehagamos.com/lugares/ateneo-grand-splendid.webp",
+   "status": 429
+  },
+  {
+   "url": "https://www.chehagamos.com/lugares/biblioteca-nacional.webp",
+   "status": 429
+  },
+  {
+   "url": "https://www.chehagamos.com/lugares/prohibido-no-tocar.webp",
+   "status": 429
+  },
+  {
+   "url": "https://www.chehagamos.com/lugares/feria-plaza-francia.webp",
+   "status": 429
+  },
+  {
+   "url": "https://www.chehagamos.com/lugares/club-sunderland.webp",
+   "status": 429
+  },
+  {
+   "url": "https://www.chehagamos.com/lugares/feria-san-telmo.webp",
+   "status": 429
+  },
+  {
+   "url": "https://www.chehagamos.com/lugares/mercado-san-telmo.webp",
+   "status": 429
+  },
+  {
+   "url": "https://www.chehagamos.com/lugares/usina-del-arte.webp",
+   "status": 429
+  },
+  {
+   "url": "https://www.chehagamos.com/lugares/proa.webp",
+   "status": 429
+  },
+  {
+   "url": "https://www.chehagamos.com/lugares/quinquela.webp",
+   "status": 429
+  },
+  {
+   "url": "https://www.chehagamos.com/lugares/pasaje-lanin.webp",
+   "status": 429
+  },
+  {
+   "url": "https://www.chehagamos.com/lugares/parque-lezama.webp",
+   "status": 429
+  },
+  {
+   "url": "https://www.chehagamos.com/lugares/museo-pasion-boquense.webp",
+   "status": 429
+  },
+  {
+   "url": "https://www.chehagamos.com/lugares/museo-moderno.webp",
+   "status": 429
+  },
+  {
+   "url": "https://www.chehagamos.com/lugares/museo-historico-nacional.webp",
+   "status": 429
+  },
+  {
+   "url": "https://www.chehagamos.com/lugares/paseo-de-la-historieta.webp",
+   "status": 429
+  },
+  {
+   "url": "https://www.chehagamos.com/lugares/museo-del-cine.webp",
+   "status": 429
+  },
+  {
+   "url": "https://www.chehagamos.com/lugares/banchero.webp",
+   "status": 429
+  },
+  {
+   "url": "https://www.chehagamos.com/lugares/bar-sur.webp",
+   "status": 429
+  },
+  {
+   "url": "https://www.chehagamos.com/lugares/el-viejo-almacen.webp",
+   "status": 429
+  },
+  {
+   "url": "https://www.chehagamos.com/lugares/feria-mataderos.webp",
+   "status": 429
+  },
+  {
+   "url": "https://www.chehagamos.com/lugares/parque-centenario.webp",
+   "status": 429
+  },
+  {
+   "url": "https://www.chehagamos.com/lugares/museo-ciencias-naturales.webp",
+   "status": 429
+  },
+  {
+   "url": "https://www.chehagamos.com/lugares/mercado-progreso.webp",
+   "status": 429
+  },
+  {
+   "url": "https://www.chehagamos.com/lugares/homero-manzi.webp",
+   "status": 429
+  },
+  {
+   "url": "https://www.chehagamos.com/lugares/plaza-flores.webp",
+   "status": 429
+  },
+  {
+   "url": "https://www.chehagamos.com/lugares/parque-avellaneda.webp",
+   "status": 429
+  },
+  {
+   "url": "https://www.chehagamos.com/lugares/plaza-arenales.webp",
+   "status": 429
+  },
+  {
+   "url": "https://www.chehagamos.com/lugares/kartodromo-villa-riachuelo.webp",
+   "status": 429
+  },
+  {
+   "url": "https://www.chehagamos.com/lugares/laser-games.webp",
+   "status": 429
+  },
+  {
+   "url": "https://www.chehagamos.com/lugares/re-saltar.webp",
+   "status": 429
+  },
+  {
+   "url": "https://www.chehagamos.com/lugares/museo-perlotti.webp",
+   "status": 429
+  },
+  {
+   "url": "https://www.chehagamos.com/lugares/cafe-margot.webp",
+   "status": 429
+  },
+  {
+   "url": "https://www.chehagamos.com/lugares/bar-oviedo.webp",
+   "status": 429
+  },
+  {
+   "url": "https://www.chehagamos.com/lugares/san-isidro.webp",
+   "status": 429
+  },
+  {
+   "url": "https://www.chehagamos.com/lugares/la-plata.webp",
+   "status": 429
+  },
+  {
+   "url": "https://www.chehagamos.com/lugares/colonia.webp",
+   "status": 429
+  },
+  {
+   "url": "https://www.chehagamos.com/lugares/kayak-delta.webp",
+   "status": 429
+  },
+  {
+   "url": "https://www.chehagamos.com/lugares/temaiken.webp",
+   "status": 429
+  },
+  {
+   "url": "https://www.chehagamos.com/lugares/tecnopolis.webp",
+   "status": 429
+  },
+  {
+   "url": "https://www.chehagamos.com/lugares/parque-de-la-costa.webp",
+   "status": 429
+  },
+  {
+   "url": "https://www.chehagamos.com/lugares/republica-de-los-ninos.webp",
+   "status": 429
+  },
+  {
+   "url": "https://www.chehagamos.com/lugares/isla-martin-garcia.webp",
+   "status": 429
+  },
+  {
+   "url": "https://www.chehagamos.com/lugares/san-antonio-de-areco.webp",
+   "status": 429
+  },
+  {
+   "url": "https://www.chehagamos.com/lugares/lujan.webp",
+   "status": 429
+  },
+  {
+   "url": "https://www.chehagamos.com/lugares/museo-de-arte-tigre.webp",
+   "status": 429
+  },
+  {
+   "url": "https://www.chehagamos.com/lugares/villa-ocampo.webp",
+   "status": 429
+  },
+  {
+   "url": "https://www.chehagamos.com/lugares/chascomus.webp",
+   "status": 429
+  },
+  {
+   "url": "https://www.chehagamos.com/lugares/paseo-de-la-costa-vicente-lopez.webp",
+   "status": 429
+  },
+  {
+   "url": "https://www.chehagamos.com/fotos/pool/blog-piletas-en-buenos-aires-para-pasar-el-dia-01.webp",
+   "status": 429
+  },
+  {
+   "url": "https://www.chehagamos.com/fotos/pool/blog-que-hacer-el-fin-de-semana-largo-de-diciembre-en-buenos-aires-01.webp",
+   "status": 429
+  },
+  {
+   "url": "https://www.chehagamos.com/fotos/pool/blog-que-hacer-en-buenos-aires-de-noche-01.webp",
+   "status": 429
+  },
+  {
+   "url": "https://www.chehagamos.com/fotos/pool/blog-planes-con-amigos-sin-gastar-en-buenos-aires-01.webp",
+   "status": 429
+  },
+  {
+   "url": "https://www.chehagamos.com/fotos/pool/blog-que-hacer-en-navidad-y-ano-nuevo-en-buenos-aires-01.webp",
+   "status": 429
+  },
+  {
+   "url": "https://www.chehagamos.com/fotos/pool/blog-que-hacer-en-palermo-01.webp",
+   "status": 429
+  },
+  {
+   "url": "https://www.chehagamos.com/fotos/pool/blog-barrios-de-buenos-aires-para-turistas-01.webp",
+   "status": 429
+  },
+  {
+   "url": "https://www.chehagamos.com/fotos/pool/blog-que-hacer-con-chicos-en-buenos-aires-01.webp",
+   "status": 429
+  },
+  {
+   "url": "https://www.chehagamos.com/fotos/pool/blog-que-hacer-en-buenos-aires-con-lluvia-01.webp",
+   "status": 429
+  },
+  {
+   "url": "https://www.chehagamos.com/fotos/pool/blog-que-hacer-en-pareja-en-buenos-aires-01.webp",
+   "status": 429
+  },
+  {
+   "url": "https://www.chehagamos.com/fotos/pool/blog-que-hacer-en-san-telmo-01.webp",
+   "status": 429
+  },
+  {
+   "url": "https://www.chehagamos.com/fotos/pool/blog-que-hacer-en-verano-en-buenos-aires-01.webp",
+   "status": 429
+  },
+  {
+   "url": "https://www.chehagamos.com/fotos/pool/blog-que-hacer-gratis-en-buenos-aires-01.webp",
+   "status": 429
+  },
+  {
+   "url": "https://www.chehagamos.com/fotos/pool/blog-buenos-aires-nightlife-guide-01.webp",
+   "status": 429
+  },
+  {
+   "url": "https://www.chehagamos.com/fotos/pool/blog-tango-in-buenos-aires-01.webp",
+   "status": 429
+  },
+  {
+   "url": "https://www.chehagamos.com/fotos/pool/blog-3-days-in-buenos-aires-01.webp",
+   "status": 429
+  },
+  {
+   "url": "https://www.chehagamos.com/fotos/pool/blog-free-things-to-do-in-buenos-aires-01.webp",
+   "status": 429
+  },
+  {
+   "url": "https://www.chehagamos.com/fotos/pool/blog-things-to-do-in-buenos-aires-in-december-01.webp",
+   "status": 429
+  },
+  {
+   "url": "https://www.chehagamos.com/fotos/pool/blog-what-to-do-in-buenos-aires-when-it-rains-01.webp",
+   "status": 429
+  }
+ ],
  "deadSources": [
   {
    "url": "https://www.xulsolar.org.ar/prensa/Actividades-0526.pdf",
@@ -24,7 +2898,7 @@
   {
    "url": "https://www.virasorobar.com.ar/eventos.php",
    "what": "lugar virasoro-bar",
-   "status": "error: UND_ERR_CONNECT_TIMEOUT"
+   "status": "error: ETIMEDOUT"
   }
  ],
  "slow": []
