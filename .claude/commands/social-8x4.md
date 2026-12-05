@@ -38,6 +38,24 @@ turnos y publica lo que esté en la cola con el sello de calidad. Se arma primer
   - **4 o 5 videos**, de al menos 4 formatos distintos entre `paseo`, `versus`, `adivina`, `cuenta`, `pov` y `placas` animadas. Ningún formato de video más de 2 veces por día ni dos publicaciones seguidas iguales.
   - **Una palanca nueva por pieza**, anotada en `experimento.cambio`, para que el post-mortem diga qué funciona: gancho (pregunta, dato que sorprende, "POV", "error que todos cometen", número, "guardalo"), ritmo (cortes rápidos de 1,5 s o tomas lentas), largo (menos de 12 s, 15 a 20 s, 30 s), estilo visual, clima de la música, texto en pantalla (poco y grande o denso para pausar) y cierre (pregunta, "mandáselo a…", "guardalo"). En el día, al menos 4 palancas distintas.
   - Cada lunes el post-mortem compara en TikTok carrusel contra video (vistas, likes, guardados, compartidos) y la mezcla se ajusta con esos números, no a ojo.
+- **Videos de Remotion** (dueño, 04/12/2026: aprobó el estilo "tiene onda, movimiento, es canchero, tiene fotos nuevas" y
+  pidió "no quiero que salgan todos iguales"): los videos van con un bloque `"remotion"` en la publicación (el guion,
+  sin música; la pone el robot y corta al compás). Antes de escribirlo corré
+  `node scripts/social/variedad.mjs <fecha-turno>`: da plantilla y look sugeridos y la lista de lugares, fotos y
+  arranques de gancho que no se pueden usar. Plantillas (ejemplos en `remotion/guiones/ejemplo-*.json`):
+  - `lista`: 3 a 5 paradas, 1 o 2 fotos cada una;
+  - `versus`: 2 lugares y `duelo.pregunta`;
+  - `foco`: un lugar, 4 fotos y 3 `datos`.
+
+  Reglas:
+  - Fotos solo del banco de Pexels (`content/social/banco/pexels.json`, `apto`) y que muestren lo que dice el texto. Si
+    el banco no tiene el lugar, ese tema va en placas.
+  - Nunca el mismo look ni la misma plantilla que el video anterior. Un lugar no vuelve antes de 7 días, una foto antes
+    de 21 y el arranque del gancho antes de 14.
+  - Si el video repite, el robot no lo arma (no se publica). Revisá con `node scripts/social/variedad.mjs --todo`.
+  - `tiktok.format: "video"` e `instagram.format: "reel"`. Las placas se hacen igual: son la portada y el respaldo.
+  - Para mirarlo antes: `node remotion/scripts/render.mjs content/social/cola/<stem>.json tmp-remotion.mp4`, y de ahí
+    sacá cuadros sueltos.
 - **Temas, lugares y fotos**: ninguno se repite en el día ni en los últimos 14 días (`content/social/publicado/`).
 - **Por horario**: mañana (08:00, 10:30) para decidir el día; mediodía (12:30) juego o dato; tarde (15:30, 17:30)
   planes de hoy y esta noche; noche (18:30, 20:30, 22:00) para guardar, mandar al grupo y el finde. Jueves 17:30:

@@ -1,0 +1,60 @@
+{
+  "_nota": "Ejemplo de plantilla (04/12/2026). Datos de src/places/places.ts y content/curated-events.json; fotos del banco de Pexels. La música la elige el robot en la cola; acá va fija.",
+  "plantilla": "foco",
+  "gancho": {
+    "etiqueta": "Teatro Colón",
+    "lineas": [
+      "Entrá a una de",
+      "las grandes salas"
+    ],
+    "remate": [
+      "líricas",
+      "del mundo"
+    ]
+  },
+  "paradas": [
+    {
+      "antes": "Mirá para arriba en el",
+      "nombre": "Teatro Colón",
+      "barrio": "San Nicolás",
+      "fotos": [
+        {
+          "id": "pexels-13132908",
+          "foco": "50% 50%"
+        },
+        {
+          "id": "pexels-33126369",
+          "foco": "50% 50%"
+        },
+        {
+          "id": "pexels-16131862",
+          "foco": "50% 50%"
+        },
+        {
+          "id": "pexels-33126408",
+          "foco": "50% 40%"
+        }
+      ]
+    }
+  ],
+  "datos": [
+    "Arma sus espectáculos en talleres propios",
+    "Además de las funciones, tiene visitas guiadas",
+    "Mirá para arriba: la araña de la sala"
+  ],
+  "cierre": {
+    "lineas": [
+      "Mandáselo",
+      "a tu cita"
+    ],
+    "sitio": "chehagamos.com"
+  },
+  "look": {
+    "paleta": "celeste",
+    "titulo": "contorno",
+    "transicion": "barrido"
+  },
+  "musica": {
+    "id": "funkorama"
+  }
+}

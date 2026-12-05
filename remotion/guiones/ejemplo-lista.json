@@ -1,0 +1,69 @@
+{
+  "_nota": "Ejemplo de plantilla (04/12/2026). Datos de src/places/places.ts y content/curated-events.json; fotos del banco de Pexels. La música la elige el robot en la cola; acá va fija.",
+  "plantilla": "lista",
+  "gancho": {
+    "etiqueta": "Turista en tu ciudad",
+    "lineas": [
+      "3 lugares para",
+      "llevar visitas"
+    ],
+    "remate": [
+      "y quedar",
+      "como un rey"
+    ]
+  },
+  "paradas": [
+    {
+      "antes": "El edificio con forma de nave:",
+      "nombre": "Planetario",
+      "barrio": "Palermo",
+      "fotos": [
+        {
+          "id": "pexels-22718712",
+          "foco": "50% 50%"
+        }
+      ]
+    },
+    {
+      "antes": "Mausoleos y la tumba de Evita en",
+      "nombre": "La Recoleta",
+      "barrio": "Recoleta",
+      "fotos": [
+        {
+          "id": "pexels-33583570",
+          "foco": "50% 40%"
+        }
+      ]
+    },
+    {
+      "antes": "Cabildo, Catedral y Casa Rosada en",
+      "nombre": "Plaza de Mayo",
+      "barrio": "Monserrat",
+      "fotos": [
+        {
+          "id": "pexels-7858371",
+          "foco": "50% 50%"
+        },
+        {
+          "id": "pexels-32300174",
+          "foco": "50% 50%"
+        }
+      ]
+    }
+  ],
+  "cierre": {
+    "lineas": [
+      "Mandáselo",
+      "a tu visita"
+    ],
+    "sitio": "chehagamos.com"
+  },
+  "look": {
+    "paleta": "noche",
+    "titulo": "sticker",
+    "transicion": "zoom"
+  },
+  "musica": {
+    "id": "stringed-disco"
+  }
+}

@@ -1,7 +1,7 @@
 // Piezas reutilizables: foto con movimiento al compás, palabras que entran de golpe, flash de corte, recorrido y logo.
 import React from 'react';
 import { AbsoluteFill, Img, interpolate, spring, staticFile, useCurrentFrame, useVideoConfig } from 'remotion';
-import { BRAND, FPS, INK, PAPER, SUN, type Foto } from './marca';
+import { BRAND, FPS, INK, PAPER, PALETAS, SUN, type Foto, type Look, type Paleta } from './marca';
 
 const clamp = { extrapolateLeft: 'clamp', extrapolateRight: 'clamp' } as const;
 
@@ -15,12 +15,15 @@ export const latido = (frame: number, beat: number) => {
  * Foto a sangre que entra con un golpe (de 1,18 a 1 en pocos cuadros), después se mueve sola (acerca, sube o gira)
  * y late con la música.
  */
-export const FotoViva: React.FC<{ foto: Foto; dur: number; beat: number }> = ({ foto, dur, beat }) => {
+export const FotoViva: React.FC<{ foto: Foto; dur: number; beat: number; zoom?: boolean }> = ({ foto, dur, beat, zoom = false }) => {
   const frame = useCurrentFrame();
   const entrada = spring({ frame, fps: FPS, config: { damping: 14, stiffness: 180 } });
+  // Transición "zoom": entra desde mucho más cerca y desenfocada (un empujón de cámara en vez de un flash).
+  const empujon = zoom ? interpolate(frame, [0, 7], [1.5, 1], { ...clamp, easing: (t) => 1 - (1 - t) ** 3 }) : 1;
+  const desenfoque = zoom ? interpolate(frame, [0, 4], [7, 0], clamp) : 0;
   const base = foto.zoom ?? 1;
   const deriva = interpolate(frame, [0, dur], [1, 1.12], clamp);
-  const escala = base * (1.18 - 0.18 * entrada) * deriva * (1 + 0.018 * latido(frame, beat)) * (foto.subir ? 1.35 : 1) * (foto.girar ? 1.45 : 1);
+  const escala = empujon * base * (1.18 - 0.18 * entrada) * deriva * (1 + 0.018 * latido(frame, beat)) * (foto.subir ? 1.35 : 1) * (foto.girar ? 1.45 : 1);
   const y = foto.subir ? interpolate(frame, [0, dur], [14, -14], clamp) : 0;
   const giro = foto.girar ? interpolate(frame, [0, dur], [0, 14], clamp) : interpolate(frame, [0, 8], [-2.5, 0], clamp);
   return (
@@ -34,6 +37,7 @@ export const FotoViva: React.FC<{ foto: Foto; dur: number; beat: number }> = ({ 
           objectPosition: foto.foco,
           transformOrigin: foto.foco,
           transform: `translateY(${y}%) scale(${escala}) rotate(${giro}deg)`,
+          filter: desenfoque ? `blur(${desenfoque}px)` : undefined,
         }}
       />
     </AbsoluteFill>
@@ -55,6 +59,18 @@ export const Flash: React.FC = () => {
   const o = interpolate(frame, [0, 5], [0.75, 0], clamp);
   return <AbsoluteFill style={{ backgroundColor: PAPER, opacity: o }} />;
 };
+
+/** Transición "barrido": un paño del color de la paleta cruza la pantalla y destapa la foto nueva. */
+export const Barrido: React.FC<{ color: string }> = ({ color }) => {
+  const frame = useCurrentFrame();
+  const x = interpolate(frame, [0, 10], [0, 112], { ...clamp, easing: (t) => t * t });
+  if (frame > 10) return null;
+  return <AbsoluteFill style={{ backgroundColor: color, transform: `translateX(${x}%) skewX(-10deg)`, transformOrigin: 'left center' }} />;
+};
+
+/** El corte entre fotos según el look (el zoom vive en FotoViva). */
+export const Corte: React.FC<{ look: Look }> = ({ look }) =>
+  look.transicion === 'barrido' ? <Barrido color={PALETAS[look.paleta].barrido} /> : look.transicion === 'flash' ? <Flash /> : null;
 
 /** Texto que entra de golpe: grande y torcido a cero, con rebote. `desde` = cuadro en que aparece. */
 export const Golpe: React.FC<{ desde: number; children: React.ReactNode; style?: React.CSSProperties }> = ({ desde, children, style }) => {
@@ -96,8 +112,56 @@ export const Resaltado: React.FC<{ desde: number; color?: string; tinta?: string
   );
 };
 
+/**
+ * El nombre del lugar, en tres tratamientos (look.titulo):
+ * - bloque: barra de color detrás;
+ * - contorno: letras caladas que se llenan en el golpe siguiente;
+ * - sticker: etiqueta torcida con sombra dura.
+ */
+export const Titulo: React.FC<{ desde: number; beat: number; texto: string; tamaño: number; look: Look }> = ({ desde, beat, texto, tamaño, look }) => {
+  const frame = useCurrentFrame();
+  const pal = PALETAS[look.paleta];
+  if (look.titulo === 'contorno') {
+    const lleno = interpolate(frame, [desde + beat, desde + beat + 4], [0, 1], clamp);
+    const t = tamaño * 1.12;
+    return (
+      <span style={{ position: 'relative', display: 'inline-block', fontSize: t, fontWeight: 900, letterSpacing: -3 }}>
+        <span style={{ color: 'transparent', WebkitTextStroke: `${Math.max(3, t / 40)}px ${PAPER}` }}>{texto}</span>
+        <span style={{ position: 'absolute', left: 0, top: 0, color: pal.acento === INK ? PAPER : pal.acento, clipPath: `inset(${(1 - lleno) * 100}% 0 0 0)` }}>{texto}</span>
+      </span>
+    );
+  }
+  if (look.titulo === 'sticker') {
+    const s = spring({ frame: frame - desde, fps: FPS, config: { damping: 9, stiffness: 200 } });
+    return (
+      <span
+        style={{
+          display: 'inline-block',
+          fontSize: tamaño,
+          fontWeight: 900,
+          letterSpacing: -3,
+          color: pal.tintaAcento,
+          backgroundColor: pal.acento,
+          padding: `${tamaño * 0.06}px ${tamaño * 0.2}px`,
+          borderRadius: tamaño * 0.12,
+          border: `6px solid ${pal.acento === INK ? PAPER : INK}`,
+          boxShadow: `12px 12px 0 ${pal.acento === INK ? PAPER : INK}`,
+          transform: `rotate(${-3 + (1 - s) * -8}deg)`,
+        }}
+      >
+        {texto}
+      </span>
+    );
+  }
+  return (
+    <Resaltado desde={desde + 2} tamaño={tamaño} color={pal.acento} tinta={pal.tintaAcento}>
+      {texto}
+    </Resaltado>
+  );
+};
+
 /** Chip con el barrio (alfiler + nombre), entra deslizándose desde la izquierda. */
-export const Barrio: React.FC<{ desde: number; nombre: string }> = ({ desde, nombre }) => {
+export const Barrio: React.FC<{ desde: number; nombre: string; paleta?: Paleta }> = ({ desde, nombre, paleta = PALETAS.naranja }) => {
   const frame = useCurrentFrame();
   const s = spring({ frame: frame - desde, fps: FPS, config: { damping: 15, stiffness: 160 } });
   if (frame < desde) return null;
@@ -107,8 +171,8 @@ export const Barrio: React.FC<{ desde: number; nombre: string }> = ({ desde, nom
         display: 'inline-flex',
         alignItems: 'center',
         gap: 14,
-        backgroundColor: PAPER,
-        color: INK,
+        backgroundColor: paleta.chip,
+        color: paleta.tintaChip,
         fontWeight: 700,
         fontSize: 46,
         padding: '14px 30px 14px 22px',
@@ -118,8 +182,8 @@ export const Barrio: React.FC<{ desde: number; nombre: string }> = ({ desde, nom
       }}
     >
       <svg width="34" height="44" viewBox="0 0 24 32" aria-hidden>
-        <path fill={BRAND} d="M12 0C5.4 0 0 5.2 0 11.7 0 20.4 12 32 12 32s12-11.6 12-20.3C24 5.2 18.6 0 12 0z" />
-        <circle cx="12" cy="11.5" r="4.6" fill={PAPER} />
+        <path fill={paleta.pin} d="M12 0C5.4 0 0 5.2 0 11.7 0 20.4 12 32 12 32s12-11.6 12-20.3C24 5.2 18.6 0 12 0z" />
+        <circle cx="12" cy="11.5" r="4.6" fill={paleta.chip} />
       </svg>
       {nombre}
     </div>
@@ -171,13 +235,13 @@ export const Recorrido: React.FC<{ total: number; actual: number; progreso: numb
 };
 
 /** Logo (globo de diálogo de la marca) + nombre del sitio. */
-export const Logo: React.FC<{ sitio: string; tinta?: string }> = ({ sitio, tinta = INK }) => (
+export const Logo: React.FC<{ sitio: string; tinta?: string; globo?: string; puntos?: string }> = ({ sitio, tinta = INK, globo = PAPER, puntos = INK }) => (
   <div style={{ display: 'flex', alignItems: 'center', gap: 22 }}>
     <svg width="96" height="96" viewBox="0 0 32 32" aria-hidden>
-      <path fill={PAPER} d="M16 3C8.8 3 3 8.2 3 14.6c0 3.6 1.8 6.8 4.7 8.9L6.5 29l6.1-3.3c1.1.3 2.2.4 3.4.4 7.2 0 13-5.2 13-11.5S23.2 3 16 3z" />
-      <circle fill={INK} cx="10.5" cy="14.8" r="2.1" />
-      <circle fill={INK} cx="16" cy="14.8" r="2.1" />
-      <circle fill={INK} cx="21.5" cy="14.8" r="2.1" />
+      <path fill={globo} d="M16 3C8.8 3 3 8.2 3 14.6c0 3.6 1.8 6.8 4.7 8.9L6.5 29l6.1-3.3c1.1.3 2.2.4 3.4.4 7.2 0 13-5.2 13-11.5S23.2 3 16 3z" />
+      <circle fill={puntos} cx="10.5" cy="14.8" r="2.1" />
+      <circle fill={puntos} cx="16" cy="14.8" r="2.1" />
+      <circle fill={puntos} cx="21.5" cy="14.8" r="2.1" />
     </svg>
     <span style={{ fontSize: 64, fontWeight: 900, color: tinta, letterSpacing: -1 }}>{sitio}</span>
   </div>

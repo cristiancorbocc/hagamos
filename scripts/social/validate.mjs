@@ -6,6 +6,7 @@ import { formatoErrors } from './formatPlan.mjs';
 import { trackById } from './musica.mjs';
 import { vozProblems } from './voz.mjs';
 import { formatoCreativoProblems } from './formatos-creativos.mjs';
+import { estructuraProblems } from './variedad.mjs';
 
 const APP = /\bapps?\b/i; // somos un sitio web, nunca “app”
 // Turnos (hora de Buenos Aires); coinciden con las corridas del robot (redes.yml). Hasta el 03/12/2026 eran 10:00, 12:30,
@@ -66,6 +67,12 @@ export function validatePost(p) {
   // Director creativo (04/12/2026): voz en off porteña opcional, efectos y formato creativo F01–F20.
   e.push(...vozProblems(p.voz), ...formatoCreativoProblems(p));
   if (p.sfx !== undefined && typeof p.sfx !== 'boolean') e.push('sfx: true o false');
+  // Video de Remotion (dueño, 04/12/2026): el guion va en "remotion"; la variedad entre días la revisa video.mjs.
+  if (p.remotion) {
+    e.push(...estructuraProblems(p.remotion).map((x) => `remotion: ${x}`));
+    if (p.remotion.musica) e.push('remotion: sin "musica" (la elige el robot, sin repetir en 7 días)');
+    if (p.tiktok?.format === 'photo') e.push('remotion: es un video; tiktok.format va en video');
+  }
   const slides = p.slides ?? [];
   // Historia (pedido del dueño, 02/12/2026): contada desde la realidad, sin marketing, y con fuentes que cualquiera pueda abrir.
   if (p.pillar === HISTORY_PILLAR) {

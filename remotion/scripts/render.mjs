@@ -1,0 +1,78 @@
+// Arma un video de Remotion listo para publicar: material, render, volumen a -14 LUFS y +faststart.
+// Lo llama el robot (scripts/social/video.mjs) para las publicaciones con bloque "remotion"; sirve también a mano.
+//
+//   node remotion/scripts/render.mjs content/social/cola/2026-12-06-3.json public/redes/v/2026-12-06-3.mp4 \
+//        --musica-id latin-industries --musica-archivo .cache/musica/latin-industries.mp3
+//   node remotion/scripts/render.mjs remotion/guiones/ejemplo-versus.json remotion/out/ejemplo-versus.mp4
+//
+// El JSON puede ser un guion (remotion/guiones/) o una publicación de la cola (se usa su bloque "remotion").
+// Imprime una línea JSON al final: { ok, segundos, mb, musica, plantilla, look }.
+import { execFileSync, spawnSync } from 'node:child_process';
+import { mkdirSync, readFileSync, renameSync, rmSync, statSync } from 'node:fs';
+import path from 'node:path';
+import { ffmpegBin } from '../../scripts/social/tempo.mjs';
+import { REMOTION, prepararFijos, prepararFotos, prepararMusica } from './preparar.mjs';
+
+const arg = (k) => {
+  const i = process.argv.indexOf(k);
+  return i > 0 ? process.argv[i + 1] : null;
+};
+
+/** Mide el volumen y lo deja en -14 LUFS (dos pasadas, lineal) copiando el video tal cual. */
+export function normalizar(entrada, salida, bin = ffmpegBin()) {
+  // loudnorm escribe su medición en stderr.
+  const medir = spawnSync(bin, ['-hide_banner', '-i', entrada, '-vn', '-af', 'loudnorm=I=-14:TP=-1.5:LRA=11:print_format=json', '-f', 'null', process.platform === 'win32' ? 'NUL' : '/dev/null'], { encoding: 'utf8' }).stderr;
+  const j = JSON.parse(medir.slice(medir.lastIndexOf('{'), medir.lastIndexOf('}') + 1));
+  const af = `loudnorm=I=-14:TP=-1.5:LRA=11:measured_I=${j.input_i}:measured_TP=${j.input_tp}:measured_LRA=${j.input_lra}:measured_thresh=${j.input_thresh}:offset=${j.target_offset}:linear=true`;
+  execFileSync(bin, ['-hide_banner', '-loglevel', 'error', '-y', '-i', entrada, '-c:v', 'copy', '-af', af, '-ar', '48000', '-c:a', 'aac', '-b:a', '192k', '-movflags', '+faststart', salida]);
+  return Number(j.input_i);
+}
+
+export async function renderizar(json, salida, { musicaId = null, musicaArchivo = null, crf = 21, log = console.log } = {}) {
+  const datos = JSON.parse(readFileSync(json, 'utf8'));
+  const g = structuredClone(datos.remotion ?? datos);
+  await prepararFotos(g, { log });
+  await prepararMusica(g, { id: musicaId ?? g.musica?.id, archivo: musicaArchivo });
+  prepararFijos();
+  const { bundle } = await import('@remotion/bundler');
+  const { renderMedia, selectComposition } = await import('@remotion/renderer');
+  const serveUrl = await bundle({ entryPoint: path.join(REMOTION, 'src/index.ts'), rootDir: REMOTION, publicDir: path.join(REMOTION, 'public') });
+  const inputProps = { g };
+  const composition = await selectComposition({ serveUrl, id: 'Cola', inputProps });
+  const tmp = path.join(REMOTION, 'out', `.${path.basename(salida)}`);
+  mkdirSync(path.dirname(tmp), { recursive: true });
+  mkdirSync(path.dirname(path.resolve(salida)), { recursive: true });
+  let ultimo = -1;
+  await renderMedia({
+    composition,
+    serveUrl,
+    codec: 'h264',
+    crf,
+    pixelFormat: 'yuv420p',
+    outputLocation: tmp,
+    inputProps,
+    onProgress: ({ progress }) => {
+      const p = Math.floor(progress * 10);
+      if (p !== ultimo) log(`render ${p * 10}%`);
+      ultimo = p;
+    },
+  });
+  const lufs = normalizar(tmp, salida);
+  rmSync(tmp, { force: true });
+  // Cloudflare Pages no sirve archivos de más de 25 MiB: si se pasa, se vuelve a comprimir un poco más.
+  let mb = statSync(salida).size / 1e6;
+  if (mb > 22) {
+    const menos = `${salida}.tmp.mp4`;
+    execFileSync(ffmpegBin(), ['-hide_banner', '-loglevel', 'error', '-y', '-i', salida, '-c:v', 'libx264', '-crf', '25', '-preset', 'medium', '-pix_fmt', 'yuv420p', '-c:a', 'copy', '-movflags', '+faststart', menos]);
+    renameSync(menos, salida);
+    mb = statSync(salida).size / 1e6;
+  }
+  return { ok: true, segundos: Math.round((composition.durationInFrames / composition.fps) * 10) / 10, mb: Math.round(mb * 10) / 10, lufsAntes: lufs, musica: g.musica, plantilla: g.plantilla ?? 'lista', look: g.look ?? null, fotos: [...new Set(g.paradas.flatMap((p) => p.fotos.map((f) => f.id)))] };
+}
+
+if (process.argv[1]?.endsWith('render.mjs')) {
+  const [json, salida] = process.argv.slice(2);
+  if (!json || !salida) throw new Error('Uso: node remotion/scripts/render.mjs <guion o publicación.json> <salida.mp4> [--musica-id id --musica-archivo f.mp3] [--crf 21]');
+  const r = await renderizar(json, salida, { musicaId: arg('--musica-id'), musicaArchivo: arg('--musica-archivo'), crf: Number(arg('--crf') ?? 21), log: (m) => console.error(m) });
+  console.log(JSON.stringify(r));
+}

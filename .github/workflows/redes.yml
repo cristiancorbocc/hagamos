@@ -36,12 +36,17 @@ concurrency:
 jobs:
   turno:
     runs-on: ubuntu-latest
-    timeout-minutes: 20
+    # Remotion tarda 1 o 2 minutos por video; video.mjs corta a los 14 minutos y deja el resto para la próxima corrida.
+    timeout-minutes: 30
     steps:
       - uses: actions/checkout@v5
       - uses: actions/setup-node@v5
         with:
           node-version-file: .nvmrc
+          cache: npm
+          cache-dependency-path: |
+            package-lock.json
+            remotion/package-lock.json
       - name: Prueba de video
         if: github.event_name == 'push'
         run: |
@@ -68,7 +73,15 @@ jobs:
       - name: Preparar video del día
         if: github.event_name != 'push'
         id: video
-        run: echo "falta=$(node scripts/social/video.mjs hoy --check)" >> "$GITHUB_OUTPUT"
+        run: |
+          echo "falta=$(node scripts/social/video.mjs hoy --check)" >> "$GITHUB_OUTPUT"
+          echo "remotion=$(node scripts/social/video.mjs hoy --remotion)" >> "$GITHUB_OUTPUT"
+      # Videos de Remotion (bloque "remotion" en la publicación): hace falta sharp y la fuente (raíz) y Remotion con su Chrome.
+      - name: Instalar Remotion
+        if: github.event_name != 'push' && steps.video.outputs.falta == 'si' && steps.video.outputs.remotion == 'si'
+        run: |
+          npm ci --no-audit --no-fund
+          npm ci --prefix remotion --no-audit --no-fund
       - name: Armar y publicar el video en el sitio
         if: github.event_name != 'push' && steps.video.outputs.falta == 'si'
         run: |

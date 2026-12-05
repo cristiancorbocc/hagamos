@@ -53,6 +53,8 @@ export function musicHistory(root = 'public/redes/v', queueDir = 'content/social
 /** Clima que le va al turno: noche para los de la noche, misterio para el juego de adivinar. */
 export function moodsFor(post, stem) {
   if (post?.formato === 'adivina') return ['misterio', 'groove'];
+  // Remotion corta al compás: temas con pulso marcado.
+  if (post?.remotion) return ['alegre', 'groove', 'latina'];
   if (/-(4|7|8)$/.test(stem)) return ['noche', 'tranqui', 'latina'];
   if (/-(3|5)$/.test(stem)) return ['alegre', 'tranqui'];
   return ['alegre', 'groove', 'latina'];

@@ -4,6 +4,8 @@
 //   cada línea). Acá se encadenan con fundidos cortos entre pasos, para que el texto aparezca de a una línea, y una
 //   transición distinta entre placas (según el estilo). Música de licencia libre debajo.
 // - Clásico (publicaciones viejas): placas 4:5 con zoom suave sobre su versión desenfocada.
+// - Remotion (dueño, 04/12/2026): si la publicación trae un bloque "remotion" (el guion), el video lo arma
+//   remotion/scripts/render.mjs con fotos de Pexels, cortes al compás y un look que no se repite (variedad.mjs).
 // Necesita ffmpeg (en GitHub Actions se instala desde Ubuntu). Uso:
 //   node scripts/social/video.mjs AAAA-MM-DD   → public/redes/v/AAAA-MM-DD.mp4
 // Los videos de más de 10 días se borran (ya se publicaron; no tiene sentido servirlos).
@@ -15,6 +17,7 @@ import { LOCAL, chooseMusic } from './musica.mjs';
 import { LOUDNORM, mixAudio, sfxCues } from './audio-mix.mjs';
 import { SFX } from './sfx.mjs';
 import { generarVoz, quienPara } from './voz.mjs';
+import { historial, remotionProblems } from './variedad.mjs';
 
 const SECONDS = 3.2;
 const FADE = 0.4;
@@ -270,8 +273,20 @@ export function makeVideo(date, root = 'public', music = undefined) {
   const mix = { voice: vo?.mp3 ?? null, sfx: (nuevo && post?.sfx) || vo ? SFX : null };
   const animDir = `${base}/animado`;
   const manifest = `${base}/formato/manifest.json`;
-  let args;
-  if (existsSync(manifest)) {
+  let args = null;
+  let remotion = null;
+  if (post?.remotion) {
+    // Nada de repetir plantilla, look, lugares, fotos ni ganchos: si repite, no hay video (y no se publica).
+    const problemas = remotionProblems(post, historial());
+    if (problemas.length) throw new Error(`${date}: el video de Remotion repite o está mal armado: ${problemas.join('; ')}`);
+    const tema = chosen && existsSync(chosen.file) ? chosen : DEFAULT_TRACK;
+    const salida = execFileSync('node', ['remotion/scripts/render.mjs', queue, out, '--musica-id', tema.id, '--musica-archivo', tema.file], {
+      encoding: 'utf8',
+      stdio: ['ignore', 'pipe', 'inherit'],
+      maxBuffer: 1e7,
+    });
+    remotion = JSON.parse(salida.trim().split('\n').at(-1));
+  } else if (existsSync(manifest)) {
     // Formatos nuevos (paseo, versus, adivina): fondos que se mueven + texto quieto encima (scripts/social/formats.mjs).
     const { segments } = JSON.parse(readFileSync(manifest, 'utf8'));
     // Clips filmados (banco de videos): se bajan una vez a .cache/clips/ (no van al repo).
@@ -288,12 +303,20 @@ export function makeVideo(date, root = 'public', music = undefined) {
     if (images.length < 2) throw new Error(`Faltan placas en ${dir}`);
     args = videoArgs(images, out, images.map((_, i) => slideSeconds(slides[i])), track, mix);
   }
-  execFileSync('ffmpeg', args, { stdio: ['ignore', 'ignore', 'inherit'] });
+  if (args) execFileSync('ffmpeg', args, { stdio: ['ignore', 'ignore', 'inherit'] });
   const mb = statSync(out).size / 1e6;
   // Cloudflare Pages no sirve archivos de más de 25 MiB.
   if (mb > 24) throw new Error(`El video pesa ${mb.toFixed(1)} MB (máximo 24)`);
   // Sello de calidad: medido con ffprobe (tamaño, bitrate, duración). publish.mjs no publica un video sin sello.
-  const stamp = { version: VIDEO_QUALITY, ...probe(out), music: track ? chosen.id : null, voz: vo ? vo.voz : null, sfx: Boolean(mix.sfx), at: new Date().toISOString() };
+  const stamp = {
+    version: VIDEO_QUALITY,
+    ...probe(out),
+    music: remotion ? remotion.musica.id : track ? chosen.id : null,
+    voz: vo ? vo.voz : null,
+    sfx: Boolean(mix.sfx) || Boolean(remotion),
+    ...(remotion ? { remotion: { plantilla: remotion.plantilla, look: remotion.look, fotos: remotion.fotos, bpm: remotion.musica.bpm } } : {}),
+    at: new Date().toISOString(),
+  };
   // La voz tiene que entrar entera en el video (unos 13 caracteres por segundo a +10 %): si no, el final se corta.
   if (vo && vo.seconds + 0.3 > stamp.seconds) {
     stamp.vozCortada = true;
@@ -347,9 +370,20 @@ if (process.argv[1]?.endsWith('video.mjs')) {
   const dir = 'content/social/cola';
   const day = date.slice(0, 10);
   const pending = date.length > 10 ? [date] : queueStems(existsSync(dir) ? readdirSync(dir) : [], day).filter((s) => needsVideo(JSON.parse(readFileSync(`${dir}/${s}.json`, 'utf8')), 'public', s));
+  const leer = (s) => (existsSync(`${dir}/${s}.json`) ? JSON.parse(readFileSync(`${dir}/${s}.json`, 'utf8')) : null);
+  // Por orden de horario: si no alcanza el tiempo, sale primero lo que se publica antes.
+  pending.sort((a, b) => (leer(a)?.publishAt ?? '').localeCompare(leer(b)?.publishAt ?? ''));
   if (process.argv.includes('--check')) console.log(pending.length ? 'si' : 'no');
+  // ¿Hace falta instalar Remotion en esta corrida? (Actions solo lo instala si alguna pendiente lo usa.)
+  else if (process.argv.includes('--remotion')) console.log(pending.some((s) => leer(s)?.remotion) ? 'si' : 'no');
   else {
+    const inicio = Date.now();
     for (const stem of pending.length ? pending : [date]) {
+      // Tope de 14 minutos por corrida (Remotion tarda 1 o 2 minutos por video): lo que falta sale en la próxima.
+      if (Date.now() - inicio > 14 * 60e3) {
+        console.log(`${stem}: queda para la próxima corrida (tope de tiempo)`);
+        continue;
+      }
       // Uno por vez: cada sello anota su tema, así el próximo video del día no lo repite.
       const queued = `${dir}/${stem}.json`;
       const post = existsSync(queued) ? JSON.parse(readFileSync(queued, 'utf8')) : null;

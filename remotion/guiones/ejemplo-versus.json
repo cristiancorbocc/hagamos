@@ -1,0 +1,58 @@
+{
+  "_nota": "Ejemplo de plantilla (04/12/2026). Datos de src/places/places.ts y content/curated-events.json; fotos del banco de Pexels. La música la elige el robot en la cola; acá va fija.",
+  "plantilla": "versus",
+  "gancho": {
+    "etiqueta": "San Telmo",
+    "lineas": [
+      "¿Cuál elegís",
+      "para el finde?"
+    ],
+    "remate": []
+  },
+  "paradas": [
+    {
+      "antes": "De hierro, del siglo XIX:",
+      "nombre": "El Mercado",
+      "barrio": "San Telmo",
+      "fotos": [
+        {
+          "id": "pexels-17914082",
+          "foco": "50% 50%"
+        },
+        {
+          "id": "pexels-38148594",
+          "foco": "50% 45%"
+        }
+      ]
+    },
+    {
+      "antes": "Mostrador de madera y bodegón en",
+      "nombre": "El Federal",
+      "barrio": "San Telmo",
+      "fotos": [
+        {
+          "id": "pexels-40753990",
+          "foco": "50% 50%"
+        }
+      ]
+    }
+  ],
+  "duelo": {
+    "pregunta": "¿A o B?"
+  },
+  "cierre": {
+    "lineas": [
+      "Comentá",
+      "tu elegido"
+    ],
+    "sitio": "chehagamos.com"
+  },
+  "look": {
+    "paleta": "papel",
+    "titulo": "sticker",
+    "transicion": "zoom"
+  },
+  "musica": {
+    "id": "samba-isobel"
+  }
+}
