@@ -1,7 +1,7 @@
 # Investigación: qué música funciona hoy en las redes (diciembre de 2026)
 
 Informe técnico para la skill `social-music-composer` (`.claude/skills/social-music-composer/SKILL.md`) y el motor
-`scripts/compose_track.py`. Investigado el 04/12/2026 con búsquedas web; las fuentes están al final, numeradas.
+`scripts/compose_track.py` (MusicGen en local desde el 05/12/2026). Investigado el 04/12/2026 con búsquedas web; las fuentes están al final, numeradas.
 
 **Advertencia sobre la evidencia.** Casi no hay estudios públicos y controlados que midan "qué música retiene más" en
 cada red. Lo que sigue mezcla tres tipos de fuente, y cada dato dice de cuál viene:
@@ -89,8 +89,10 @@ gancho, la duración y si se baja la pista para voz.
    8 dB por debajo de -14 LUFS (≈ -22 LUFS) para que la voz quede arriba.
 3. Duración en compases exactos y cola corta para que el loop no se note.
 4. Medir siempre: loudness integrado, pico real, y energía por bandas antes de dar una pista por buena.
-5. Nada de IA generativa de terceros: todo sale de síntesis local (numpy/scipy), sin muestras de nadie, así que no hay
-   derechos ni créditos que pedir.
+5. Motor (decisión del dueño, 05/12/2026): la síntesis a mano sonaba a videojuego viejo y se reemplazó por MusicGen de
+   Meta (`facebook/musicgen-small`) corriendo en local, con prompts en inglés de producción actual y un master de estudio.
+   Los pesos de MusicGen tienen licencia CC BY-NC 4.0 (no comercial): ninguna pista se publica en las cuentas de la marca
+   hasta que el dueño lo apruebe. Fuente: https://facebookresearch.github.io/audiocraft/model_cards/MUSICGEN_MODEL_CARD.html
 
 ## Fuentes
 
