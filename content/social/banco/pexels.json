@@ -1,6 +1,6 @@
 {
   "nota": "Fotos de Buenos Aires de Pexels elegidas y miradas una por una por Claude el 04/12/2026 (dueño: \"Pexels ya, gratis\"). Licencia de Pexels: uso comercial sin atribución; no vender la foto tal cual, no insinuar que una persona o marca respalda algo, no mostrar a personas de forma ofensiva. \"lugar\" = id de src/places/places.ts solo cuando la foto muestra ese lugar. Se bajan en alta con scripts/social/banco-pexels.mjs (descarga segura). Pexels no da claves de API nuevas: las fotos se eligen a mano en pexels.com.",
-  "actualizado": "2026-12-04",
+  "actualizado": "2026-12-05",
   "fuente": "Pexels",
   "medios": [
     {
@@ -948,6 +948,162 @@
       "licencia": "Pexels (sin atribución, uso comercial)",
       "apto": true,
       "revisado": "2026-12-04"
+    },
+    {
+      "id": "pexels-5056621",
+      "pexels": 5056621,
+      "page": "https://www.pexels.com/photo/5056621/",
+      "tema": "pizza saliendo del horno de piso (referencia)",
+      "lugar": null,
+      "vertical": true,
+      "licencia": "Pexels (sin atribución, uso comercial)",
+      "apto": true,
+      "revisado": "2026-12-05",
+      "referencia": true
+    },
+    {
+      "id": "pexels-5056863",
+      "pexels": 5056863,
+      "page": "https://www.pexels.com/photo/5056863/",
+      "tema": "pizza en la pala junto al horno (referencia)",
+      "lugar": null,
+      "vertical": true,
+      "licencia": "Pexels (sin atribución, uso comercial)",
+      "apto": true,
+      "revisado": "2026-12-05",
+      "referencia": true
+    },
+    {
+      "id": "pexels-2762942",
+      "pexels": 2762942,
+      "page": "https://www.pexels.com/photo/2762942/",
+      "tema": "porciones de pizza con mucho queso (referencia)",
+      "lugar": null,
+      "vertical": true,
+      "licencia": "Pexels (sin atribución, uso comercial)",
+      "apto": true,
+      "revisado": "2026-12-05",
+      "referencia": true
+    },
+    {
+      "id": "pexels-905847",
+      "pexels": 905847,
+      "page": "https://www.pexels.com/photo/905847/",
+      "tema": "pizza en la pala frente al horno de leña (referencia)",
+      "lugar": null,
+      "vertical": false,
+      "licencia": "Pexels (sin atribución, uso comercial)",
+      "apto": true,
+      "revisado": "2026-12-05",
+      "referencia": true
+    },
+    {
+      "id": "pexels-5902953",
+      "pexels": 5902953,
+      "page": "https://www.pexels.com/photo/5902953/",
+      "tema": "pizza con cebolla y aceitunas sobre la mesa (referencia)",
+      "lugar": null,
+      "vertical": false,
+      "licencia": "Pexels (sin atribución, uso comercial)",
+      "apto": true,
+      "revisado": "2026-12-05",
+      "referencia": true
+    },
+    {
+      "id": "pexels-1267342",
+      "pexels": 1267342,
+      "page": "https://www.pexels.com/photo/1267342/",
+      "tema": "cerveza recién tirada en una cervecería con tanques (referencia)",
+      "lugar": null,
+      "vertical": false,
+      "licencia": "Pexels (sin atribución, uso comercial)",
+      "apto": true,
+      "revisado": "2026-12-05",
+      "referencia": true
+    },
+    {
+      "id": "pexels-12360534",
+      "pexels": 12360534,
+      "page": "https://www.pexels.com/photo/12360534/",
+      "tema": "barra de canillas de cerveza de noche (referencia)",
+      "lugar": null,
+      "vertical": true,
+      "licencia": "Pexels (sin atribución, uso comercial)",
+      "apto": true,
+      "revisado": "2026-12-05",
+      "referencia": true
+    },
+    {
+      "id": "pexels-5530264",
+      "pexels": 5530264,
+      "page": "https://www.pexels.com/photo/5530264/",
+      "tema": "pinta tirada de la canilla (referencia)",
+      "lugar": null,
+      "vertical": false,
+      "licencia": "Pexels (sin atribución, uso comercial)",
+      "apto": true,
+      "revisado": "2026-12-05",
+      "referencia": true
+    },
+    {
+      "id": "pexels-5858067",
+      "pexels": 5858067,
+      "page": "https://www.pexels.com/photo/5858067/",
+      "tema": "jarra de cerveza tirada de la canilla (referencia)",
+      "lugar": null,
+      "vertical": false,
+      "licencia": "Pexels (sin atribución, uso comercial)",
+      "apto": true,
+      "revisado": "2026-12-05",
+      "referencia": true
+    },
+    {
+      "id": "pexels-38895450",
+      "pexels": 38895450,
+      "page": "https://www.pexels.com/photo/38895450/",
+      "tema": "cerveza servida de la canilla a la jarra (referencia)",
+      "lugar": null,
+      "vertical": true,
+      "licencia": "Pexels (sin atribución, uso comercial)",
+      "apto": true,
+      "revisado": "2026-12-05",
+      "referencia": true
+    },
+    {
+      "id": "pexels-4779182",
+      "pexels": 4779182,
+      "page": "https://www.pexels.com/photo/4779182/",
+      "tema": "canillas de cerveza en una cervecería (referencia)",
+      "lugar": null,
+      "vertical": false,
+      "licencia": "Pexels (sin atribución, uso comercial)",
+      "apto": true,
+      "revisado": "2026-12-05",
+      "referencia": true
+    },
+    {
+      "id": "pexels-22797802",
+      "pexels": 22797802,
+      "page": "https://www.pexels.com/photo/22797802/",
+      "tema": "pizza recién salida del horno (referencia)",
+      "lugar": null,
+      "vertical": true,
+      "licencia": "Pexels (sin atribución, uso comercial)",
+      "apto": true,
+      "revisado": "2026-12-05",
+      "referencia": true
+    },
+    {
+      "id": "pexels-18024288",
+      "pexels": 18024288,
+      "page": "https://www.pexels.com/photo/18024288/",
+      "tema": "pizza entera servida en la mesa (referencia)",
+      "lugar": null,
+      "vertical": false,
+      "licencia": "Pexels (sin atribución, uso comercial)",
+      "apto": true,
+      "revisado": "2026-12-05",
+      "referencia": true
     }
   ]
 }
