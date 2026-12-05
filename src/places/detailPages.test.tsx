@@ -51,4 +51,15 @@ describe('páginas de lugar y de barrio', () => {
     renderAt('/lugares/no-existe');
     expect(screen.getByRole('heading', { level: 1 })).toHaveTextContent(/no existe/i);
   });
+
+  it('donde no hay foto propia pide una, y donde la hay no', () => {
+    const { unmount } = renderAt('/lugares/don-julio');
+    expect(screen.getByRole('link', { name: 'Mandala y sale con tu nombre' })).toHaveAttribute('href', '/fotosbuenosaires');
+    unmount();
+    const r = renderAt('/lugares/las-violetas');
+    expect(screen.getByRole('link', { name: 'Mandala y sale con tu nombre' })).toBeInTheDocument();
+    r.unmount();
+    renderAt('/lugares/teatro-colon');
+    expect(screen.queryByRole('link', { name: 'Mandala y sale con tu nombre' })).toBeNull();
+  });
 });

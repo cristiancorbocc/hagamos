@@ -3,6 +3,7 @@ import { Breadcrumbs } from '../components/Breadcrumbs';
 import { BookmarkToggle } from '../components/BookmarkToggle';
 import { BrandPlaca } from '../components/BrandPlaca';
 import { CardPhoto } from '../components/CardPhoto';
+import { PedirFoto } from '../components/PedirFoto';
 import { PageHeading } from '../components/PageHeading';
 import { PlaceCard } from '../components/PlaceCard';
 import { guideShareUrl } from '../components/ShareGuide';
@@ -135,6 +136,7 @@ function PlaceDetail({ place: p }: { place: Place }) {
       <div className="detail-photo">
         {p.photo !== false ? <CardPhoto src={placePhotoSrc(p.id)} illustrative={p.photoIllustrative} alt={p.photoIllustrative ? `Foto ilustrativa (no es ${p.name})` : `${p.name}, ${p.barrio}`} priority /> : <BrandPlaca kind={p.kind} where={p.barrio} seed={p.id} />}
       </div>
+      {(p.photo === false || p.photoIllustrative) && <PedirFoto nombre={p.name} />}
       <p className="lead">{p.why}</p>
       {d && <p>{d.about}</p>}
       {d && (

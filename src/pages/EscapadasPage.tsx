@@ -1,6 +1,7 @@
 import { useState } from 'react';
 import './EscapadasPage.css';
 import { PageHeading } from '../components/PageHeading';
+import { PedirFoto } from '../components/PedirFoto';
 import { guideShareUrl } from '../components/ShareGuide';
 import {
   DURACION_LABEL,
@@ -121,6 +122,7 @@ function Detail({ e }: { e: Escapada }) {
         </div>
       )}
       {foto && fotoIlustrativa(e) && <p className="escapada-hero__nota">No encontramos una foto libre de {e.nombre}: la de arriba es un pueblo medieval de piedra parecido, para que te hagas una idea.</p>}
+      {(!foto || fotoIlustrativa(e)) && <PedirFoto nombre={e.nombre} />}
       <p className="lead lead--small">{e.lead}</p>
       <dl className="escapada-datos">
         <div>
