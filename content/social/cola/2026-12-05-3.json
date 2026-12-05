@@ -1,0 +1,95 @@
+{
+  "date": "2026-12-05",
+  "publishAt": "08:00",
+  "pillar": "Comer",
+  "estilo": "naranja",
+  "link": "https://www.chehagamos.com/lugares/tipo/bares-notables",
+  "sources": [
+    "src/places/places.ts#confiteria-la-ideal",
+    "src/places/places.ts#cafe-margot",
+    "src/places/places.ts#bar-oviedo",
+    "src/places/places.ts#homero-manzi"
+  ],
+  "experimento": {
+    "hipotesis": "Un plan para la mañana del sábado, con el café como excusa para salir, junta más guardados que la lista nocturna de bares.",
+    "cambio": "Gancho por situación (\"Desayuno de sábado\") con cuatro cafés notables, uno por placa, en el turno de las 08:00"
+  },
+  "slides": [
+    {
+      "kind": "cover",
+      "title": "4 cafés notables para el desayuno de este sábado",
+      "subtitle": "Guardalo y elegí el tuyo",
+      "photo": "/lugares/cafe-tortoni.webp",
+      "credit": "Foto: Ferchulandia05 / Wikimedia Commons (CC BY-SA 3.0)"
+    },
+    {
+      "kind": "item",
+      "title": "Confitería La Ideal",
+      "lines": [
+        "De 1912, con cúpula de vitrales.",
+        "San Nicolás"
+      ],
+      "photo": "/lugares/confiteria-la-ideal.webp",
+      "credit": "Foto: Roberto Fiadone / Wikimedia Commons (CC BY-SA 4.0)"
+    },
+    {
+      "kind": "item",
+      "title": "Café Margot",
+      "lines": [
+        "Edificio de 1904, famoso por su sándwich de pavita al escabeche.",
+        "Boedo"
+      ],
+      "photo": "/lugares/cafe-margot.webp",
+      "credit": "Foto: Lucia Pallero / Wikimedia Commons (CC BY-SA 4.0)"
+    },
+    {
+      "kind": "item",
+      "title": "Bar Oviedo",
+      "lines": [
+        "El antiguo bar de los payadores, frente al corazón histórico.",
+        "Mataderos"
+      ],
+      "photo": "/lugares/bar-oviedo.webp",
+      "credit": "Foto: Roberto Fiadone / Wikimedia Commons (CC BY-SA 4.0)"
+    },
+    {
+      "kind": "item",
+      "title": "Esquina Homero Manzi",
+      "lines": [
+        "Café notable en San Juan y Boedo, la esquina que nombra el tango “Sur”.",
+        "Boedo"
+      ],
+      "photo": "/lugares/homero-manzi.webp",
+      "credit": "Foto: Defensoría del Pueblo de la Ciudad de Buenos Aires / Wikimedia Commons (CC BY-SA 4.0)"
+    },
+    {
+      "kind": "closing",
+      "title": "¿Cuál va primero?",
+      "subtitle": "Guardalo. Todos los bares notables en chehagamos.com"
+    }
+  ],
+  "instagram": {
+    "format": "reel",
+    "caption": "4 cafés notables de Buenos Aires para el desayuno de este sábado:\n\n🏛️ Confitería La Ideal, San Nicolás: de 1912, con cúpula de vitrales\n🥪 Café Margot, Boedo: edificio de 1904, famoso por su sándwich de pavita al escabeche\n🎻 Bar Oviedo, Mataderos: el antiguo bar de los payadores\n🎶 Esquina Homero Manzi, Boedo: la esquina que nombra el tango “Sur”\n\n¿Cuál va primero? Guardalo para el finde.\n\nTodos los bares notables en chehagamos.com (link en la bio).\n\n#buenosaires #barnotable #cafesdebuenosaires #quehacerenbuenosaires",
+    "alt": [
+      "Fachada de un café notable de Buenos Aires con el título: 4 cafés notables para el desayuno de este sábado.",
+      "Confitería La Ideal, San Nicolás.",
+      "Café Margot, Boedo.",
+      "Bar Oviedo, Mataderos.",
+      "Esquina Homero Manzi, Boedo.",
+      "Cierre: ¿cuál va primero? Todos los bares notables en chehagamos.com."
+    ]
+  },
+  "tiktok": {
+    "format": "photo",
+    "title": "Guardalo: 4 cafés notables para el sábado",
+    "caption": "Desayuno de sábado en Buenos Aires: Confitería La Ideal, Café Margot, Bar Oviedo y Esquina Homero Manzi. ¿Cuál va primero? Guardalo. Más en chehagamos.com #buenosaires #cafesdebuenosaires #barnotable"
+  },
+  "youtube": {
+    "title": "4 cafés notables de Buenos Aires para el sábado #Shorts",
+    "description": "Cuatro cafés notables de Buenos Aires para un desayuno de sábado: Confitería La Ideal (San Nicolás), de 1912 y con cúpula de vitrales; Café Margot (Boedo), en un edificio de 1904; Bar Oviedo (Mataderos), el antiguo bar de los payadores; y la Esquina Homero Manzi (Boedo), la esquina que nombra el tango “Sur”. Todos: https://www.chehagamos.com/lugares/tipo/bares-notables\n\n#buenosaires #cafes"
+  },
+  "facebook": {
+    "text": "4 cafés notables de Buenos Aires para el desayuno de este sábado:\n\n🏛️ Confitería La Ideal, San Nicolás: de 1912, con cúpula de vitrales\n🥪 Café Margot, Boedo: edificio de 1904, famoso por su sándwich de pavita al escabeche\n🎻 Bar Oviedo, Mataderos: el antiguo bar de los payadores\n🎶 Esquina Homero Manzi, Boedo: la esquina que nombra el tango “Sur”\n\n¿Cuál va primero?\n\nTodos: https://www.chehagamos.com/lugares/tipo/bares-notables"
+  }
+}
