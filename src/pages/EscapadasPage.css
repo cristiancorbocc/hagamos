@@ -1,32 +1,195 @@
 /* Escapadas (05/12/2026): se carga solo con la página, fuera del presupuesto de la primera visita. */
 
-/* Sin foto: placa de marca chica con el tiempo en auto. */
-.city-thumb.escapada-placa {
-  position: relative;
+/* ---------- Filtros ---------- */
+.escapada-filtros {
+  margin: var(--s3) 0 var(--s2);
+}
+
+.escapada-filtros .day {
+  display: inline-flex;
+  flex: 0 0 auto;
+  align-items: center;
+  gap: 6px;
+  min-height: 44px;
+  padding: 0 var(--s3);
+  white-space: nowrap;
+}
+
+.escapada-filtros__n {
+  font-size: 0.8125rem;
+  font-weight: 600;
+  opacity: 0.7;
+}
+
+@media (max-width: 767px) {
+  .places .escapada-filtros.chip-row {
+    flex-wrap: nowrap;
+  }
+}
+
+.escapada-resultado {
+  margin: 0 0 var(--s3);
+  color: var(--ink-muted);
+  font-size: 0.875rem;
+}
+
+/* ---------- Tarjetas con foto ---------- */
+.escapada-grid {
+  list-style: none;
+  margin: 0 0 var(--s5);
+  padding: 0;
   display: grid;
-  place-content: center;
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, 290px), 1fr));
+  gap: var(--s4);
+}
+
+.escapada-card {
+  position: relative;
+  display: flex;
+  flex-direction: column;
   overflow: hidden;
-  padding: var(--s2);
-  text-align: center;
-  font-size: 1.125rem;
-  font-weight: 800;
-  line-height: 1.1;
+  border: 1px solid var(--border);
+  border-radius: var(--r-card);
+  background: var(--surface);
+  box-shadow: var(--shadow-card);
+  transition: transform 0.15s ease, box-shadow 0.15s ease;
 }
 
-.city-thumb.escapada-placa::before {
-  top: -30%;
-  right: -25%;
-  width: 70%;
+.escapada-card:hover {
+  transform: translateY(-2px);
 }
 
-.city-thumb.escapada-placa::after {
-  display: none;
+.escapada-card:focus-within {
+  outline: 3px solid var(--accent);
+  outline-offset: 2px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .escapada-card {
+    transition: none;
+  }
+
+  .escapada-card:hover {
+    transform: none;
+  }
+}
+
+.escapada-card__media {
+  position: relative;
+  aspect-ratio: 16 / 10;
+  background: var(--surface-muted, #eee);
+}
+
+.escapada-card__media img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.escapada-card__placa {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  /* El texto arriba: abajo va el tiempo en auto. */
+  justify-content: flex-start;
+}
+
+/* El tiempo en auto, lo primero que se mira. */
+.escapada-card__tiempo {
+  position: absolute;
+  left: var(--s2);
+  bottom: var(--s2);
+  padding: 4px 10px;
+  border-radius: 999px;
+  background: rgb(18 18 18 / 78%);
+  color: #fff;
+  font-size: 0.8125rem;
+  font-weight: 700;
+}
+
+.escapada-card__body {
+  display: flex;
+  flex-direction: column;
+  gap: var(--s1);
+  padding: var(--s3) var(--s4) var(--s4);
+}
+
+.escapada-card__title {
+  margin: 0;
+  font-size: 1.1875rem;
+  line-height: 1.2;
+}
+
+/* Toda la tarjeta se toca: el link del título la cubre entera. */
+.escapada-card__link {
+  color: var(--ink);
+  text-decoration: none;
+}
+
+.escapada-card__link::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+}
+
+.escapada-card__link:focus-visible {
+  outline: none;
+}
+
+.escapada-card__gancho {
+  margin: 0;
+  color: var(--ink-muted);
+  font-size: 0.9375rem;
+  line-height: 1.45;
+}
+
+.escapada-tags {
+  list-style: none;
+  margin: var(--s1) 0 0;
+  padding: 0;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+
+.escapada-tags li {
+  padding: 2px 10px;
+  border-radius: 999px;
+  background: var(--brand-tint);
+  color: var(--accent-strong, var(--accent));
+  font-size: 0.8125rem;
+  font-weight: 600;
+}
+
+/* ---------- Ficha ---------- */
+.escapada-volver {
+  margin: 0 0 var(--s2);
+  font-size: 0.9375rem;
+}
+
+.escapada-hero {
+  position: relative;
+  max-width: 720px;
+  aspect-ratio: 16 / 10;
+  margin: var(--s3) 0;
+  overflow: hidden;
+  border-radius: var(--r-card);
+  background: var(--surface-muted, #eee);
+}
+
+.escapada-hero img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
 }
 
 .escapada-datos {
   display: grid;
   grid-template-columns: repeat(3, minmax(0, 1fr));
   gap: var(--s2);
+  max-width: 720px;
   margin: var(--s3) 0;
 }
 
@@ -47,12 +210,50 @@
   font-weight: 700;
 }
 
-.escapada-filtros {
+.escapada-actividades {
+  list-style: none;
+  counter-reset: actividad;
   margin: var(--s3) 0;
+  padding: 0;
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, 260px), 1fr));
+  gap: var(--s3);
 }
 
-.escapada-filtros .day {
-  min-height: 44px;
+.escapada-actividades li {
+  counter-increment: actividad;
+  position: relative;
+  padding: var(--s3) var(--s4) var(--s3) calc(var(--s4) + 2.25rem);
+  border: 1px solid var(--border);
+  border-radius: var(--r-control);
+  background: var(--surface);
+}
+
+.escapada-actividades li::before {
+  content: counter(actividad);
+  position: absolute;
+  left: var(--s3);
+  top: var(--s3);
+  display: grid;
+  place-items: center;
+  width: 1.75rem;
+  height: 1.75rem;
+  border-radius: 50%;
+  background: var(--brand);
+  color: var(--on-brand);
+  font-weight: 800;
+  font-size: 0.875rem;
+}
+
+.escapada-actividades h3 {
+  margin: 0 0 4px;
+  font-size: 1rem;
+}
+
+.escapada-actividades p {
+  margin: 0;
+  font-size: 0.9375rem;
+  line-height: 1.45;
 }
 
 .escapada-faq h3 {

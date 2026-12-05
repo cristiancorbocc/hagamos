@@ -1,7 +1,9 @@
 import { describe, expect, it } from 'vitest';
 import { render, screen } from '@testing-library/react';
 import { matchRoute, RouterProvider } from '../router';
-import { EscapadasPage, comoLlegarUrl, escapadaWhatsapp, pasaFiltro } from '../pages/EscapadasPage';
+import { existsSync, statSync } from 'node:fs';
+import { EscapadasPage, comoLlegarUrl, escapadaWhatsapp, fotoEscapada, pasaFiltro, vecinas } from '../pages/EscapadasPage';
+import { ESCAPADA_PHOTOS } from './photos';
 import { PLACES } from '../places/places';
 import { seoPages } from '../seo/meta';
 import { ESCAPADAS, escapadaFaq, tiempoLabel } from './escapadas';
@@ -72,5 +74,26 @@ describe('escapadas', () => {
     const metas = seoPages([]);
     for (const x of ESCAPADAS) expect(metas.some((m) => m.path === `/escapadas/${x.slug}` && m.listed), x.slug).toBe(true);
     expect(metas.find((m) => m.path === '/escapadas')?.title).toContain('Escapadas cerca de Buenos Aires');
+  });
+
+  it('cada foto propia existe, pesa poco y tiene crédito; casi todas tienen foto', () => {
+    for (const [slug, ph] of Object.entries(ESCAPADA_PHOTOS)) {
+      expect(ESCAPADAS.some((e) => e.slug === slug), slug).toBe(true);
+      const f = `public/escapadas/${slug}.webp`;
+      expect(existsSync(f), f).toBe(true);
+      expect(statSync(f).size, f).toBeLessThan(80_000);
+      expect(ph.author.length, slug).toBeGreaterThan(0);
+      expect(ph.page, slug).toMatch(/^https:\/\/commons\.wikimedia\.org\//);
+    }
+    const conFoto = ESCAPADAS.filter((e) => fotoEscapada(e)).length;
+    expect(conFoto / ESCAPADAS.length).toBeGreaterThanOrEqual(0.8);
+  });
+
+  it('sugiere escapadas vecinas sin repetir la actual', () => {
+    const e = ESCAPADAS.find((x) => x.slug === 'carlos-keen')!;
+    const v = vecinas(e);
+    expect(v).toHaveLength(3);
+    expect(v.some((x) => x.slug === e.slug)).toBe(false);
+    expect(v.map((x) => x.slug)).toContain('lujan');
   });
 });

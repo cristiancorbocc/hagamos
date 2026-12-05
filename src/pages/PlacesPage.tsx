@@ -1,4 +1,6 @@
 import { useEffect, useState } from 'react';
+import { ESCAPADAS } from '../escapadas/escapadas';
+import { ESCAPADA_PHOTOS } from '../escapadas/photos';
 import { PageHeading } from '../components/PageHeading';
 import { Link } from '../router';
 import { PlaceCard } from '../components/PlaceCard';
@@ -131,6 +133,19 @@ export function PlacesPage() {
             return (
               <li key={p.id}>
                 {p.name}: <a href={ph.page}>{ph.author}</a>,{' '}
+                {ph.licenseUrl ? <a href={ph.licenseUrl}>{ph.license}</a> : ph.license}
+              </li>
+            );
+          })}
+        </ul>
+        <h3>Escapadas</h3>
+        <ul>
+          {ESCAPADAS.map((e) => {
+            const ph = ESCAPADA_PHOTOS[e.slug];
+            if (!ph) return null;
+            return (
+              <li key={e.slug}>
+                {e.nombre}: <a href={ph.page}>{ph.author}</a>,{' '}
                 {ph.licenseUrl ? <a href={ph.licenseUrl}>{ph.license}</a> : ph.license}
               </li>
             );

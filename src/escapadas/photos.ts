@@ -1,0 +1,20 @@
+// Generado por scripts/place-photos.mjs: fotos de Wikimedia Commons con su crédito. No editar a mano.
+export interface PlacePhoto {
+  /** Archivo en Wikimedia Commons. */
+  file: string;
+  author: string;
+  license: string;
+  licenseUrl: string;
+  /** Página de la foto en Commons (crédito y licencia completos). */
+  page: string;
+}
+
+export const ESCAPADA_PHOTOS: Readonly<Record<string, PlacePhoto>> = {
+  "pilar": {"file":"Plaza Intendente Torcuato de Alvear.JPG","author":"Roberto Fiadone","license":"CC BY-SA 3.0","licenseUrl":"https://creativecommons.org/licenses/by-sa/3.0","page":"https://commons.wikimedia.org/wiki/File:Plaza_Intendente_Torcuato_de_Alvear.JPG"},
+  "carlos-keen": {"file":"Carlos Keen Estación y Molino.jpg","author":"Roberto Fiadone","license":"CC BY-SA 3.0","licenseUrl":"https://creativecommons.org/licenses/by-sa/3.0","page":"https://commons.wikimedia.org/wiki/File:Carlos_Keen_Estaci%C3%B3n_y_Molino.jpg"},
+  "capilla-del-senor": {"file":"Plaza San Martín Capilla del Señor, fuente de los sapos 02.jpg","author":"Roberto Fiadone","license":"CC BY-SA 4.0","licenseUrl":"https://creativecommons.org/licenses/by-sa/4.0","page":"https://commons.wikimedia.org/wiki/File:Plaza_San_Mart%C3%ADn_Capilla_del_Se%C3%B1or,_fuente_de_los_sapos_02.jpg"},
+  "uribelarrea": {"file":"Uribelarrea 2.jpg","author":"Fernando Archuby","license":"CC BY-SA 4.0","licenseUrl":"https://creativecommons.org/licenses/by-sa/4.0","page":"https://commons.wikimedia.org/wiki/File:Uribelarrea_2.jpg"},
+  "tomas-jofre": {"file":"Almacén Fronteras - Tomás Jofré.jpg","author":"Julianmiti","license":"CC BY-SA 4.0","licenseUrl":"https://creativecommons.org/licenses/by-sa/4.0","page":"https://commons.wikimedia.org/wiki/File:Almac%C3%A9n_Fronteras_-_Tom%C3%A1s_Jofr%C3%A9.jpg"},
+  "lobos": {"file":"Laguna de lobos, atardecer.jpg","author":"Rodrigob876","license":"CC BY-SA 4.0","licenseUrl":"https://creativecommons.org/licenses/by-sa/4.0","page":"https://commons.wikimedia.org/wiki/File:Laguna_de_lobos,_atardecer.jpg"},
+  "san-pedro": {"file":"Parque Jose Novau, San Pedro, Provincia de Buenos Aires.jpg","author":"Roberto Fiadone","license":"CC BY-SA 4.0","licenseUrl":"https://creativecommons.org/licenses/by-sa/4.0","page":"https://commons.wikimedia.org/wiki/File:Parque_Jose_Novau,_San_Pedro,_Provincia_de_Buenos_Aires.jpg"},
+};

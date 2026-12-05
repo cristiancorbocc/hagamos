@@ -14,6 +14,8 @@ import {
   type Duracion,
   type Escapada,
 } from '../escapadas/escapadas';
+import { ESCAPADA_PHOTOS } from '../escapadas/photos';
+import { PHOTO_CREDITS_HREF } from '../photos/eventPhoto';
 import { PLACES } from '../places/places';
 import { placePath, placePhotoSrc } from '../places/paths';
 import { Link } from '../router';
@@ -43,19 +45,83 @@ export const comoLlegarUrl = (e: Escapada) => {
 export const escapadaWhatsapp = (e: Escapada) =>
   `Che, ¿nos hacemos una escapada a ${e.nombre}? Queda a ${tiempoLabel(e.minutos)} en auto.\n${guideShareUrl(escapadaPath(e.slug), 'whatsapp')}`;
 
-/** Foto de un lugar del sitio que queda ahí (fotos con licencia y crédito en /lugares); si no hay, va sin foto. */
+/** Foto de un lugar del sitio que queda ahí (fotos con licencia y crédito en /lugares). */
 export const fotoDe = (e: Escapada) => (e.lugares ?? []).map((id) => PLACES.find((p) => p.id === id)).find((p) => p && p.photo !== false);
+
+/** Foto de la escapada: la propia (Wikimedia Commons, public/escapadas) o la de un lugar de la guía que queda ahí. */
+export const fotoEscapada = (e: Escapada): string | null => {
+  if (ESCAPADA_PHOTOS[e.slug]) return `/escapadas/${e.slug}.webp`;
+  const p = fotoDe(e);
+  return p ? placePhotoSrc(p.id) : null;
+};
+
+const ETIQUETA: Record<Duracion, string> = { dia: 'Día', finde: 'Finde', 'finde-largo': 'Finde largo' };
+const etiquetas = (e: Escapada) => [...e.duracion.map((d) => ETIQUETA[d]), ...(e.agua ? [e.agua === 'laguna' ? 'Laguna' : 'Río'] : [])];
+
+/** Primera oración del lead: el gancho de la tarjeta. */
+const gancho = (e: Escapada) => `${e.lead.split('. ')[0]!.replace(/\.$/, '')}.`;
+
+/** Distancia aproximada en línea recta entre dos escapadas (para sugerir las vecinas). */
+const lejania = (a: Escapada, b: Escapada) => Math.hypot(a.coords[0] - b.coords[0], (a.coords[1] - b.coords[1]) * Math.cos((a.coords[0] * Math.PI) / 180));
+export const vecinas = (e: Escapada, n = 3) => ESCAPADAS.filter((x) => x.slug !== e.slug).sort((a, b) => lejania(e, a) - lejania(e, b)).slice(0, n);
 
 const PLACA_TONOS = ['amarillo', 'carbon', 'crema'] as const;
 
 const fecha = (iso: string) => new Date(`${iso}T12:00:00-03:00`).toLocaleDateString('es-AR', { day: 'numeric', month: 'long', year: 'numeric' });
 const host = (url: string) => new URL(url).hostname.replace(/^www\./, '');
 
+function Tarjeta({ e, titulo = 'h2' }: { e: Escapada; titulo?: 'h2' | 'h3' }) {
+  const src = fotoEscapada(e);
+  const Titulo = titulo;
+  return (
+    <li className="escapada-card">
+      <div className="escapada-card__media">
+        {src ? (
+          <img src={src} alt="" width={640} height={400} loading="lazy" decoding="async" />
+        ) : (
+          <span className={`brand-placa brand-placa--${PLACA_TONOS[ESCAPADAS.indexOf(e) % PLACA_TONOS.length]} escapada-card__placa`} aria-hidden="true">
+            <span className="brand-placa__kind">{e.nombre}</span>
+            <span className="brand-placa__where">{e.partido}</span>
+          </span>
+        )}
+        <span className="escapada-card__tiempo">{tiempoLabel(e.minutos)} en auto</span>
+      </div>
+      <div className="escapada-card__body">
+        <Titulo className="escapada-card__title">
+          <Link to={escapadaPath(e.slug)} className="escapada-card__link">
+            {e.nombre}
+          </Link>
+        </Titulo>
+        <p className="escapada-card__gancho">{gancho(e)}</p>
+        <ul className="escapada-tags" aria-label="Ideal para">
+          {etiquetas(e).map((t) => (
+            <li key={t}>{t}</li>
+          ))}
+          <li>{e.km} km</li>
+        </ul>
+      </div>
+    </li>
+  );
+}
+
 function Detail({ e }: { e: Escapada }) {
   const lugares = (e.lugares ?? []).flatMap((id) => PLACES.filter((p) => p.id === id));
+  const foto = fotoEscapada(e);
   return (
     <article className="places escapada">
+      <p className="escapada-volver">
+        <Link to={ESCAPADAS_PATH}>← Todas las escapadas</Link>
+      </p>
       <PageHeading title={`Escapada a ${e.nombre}`} />
+      {foto && (
+        <div className="escapada-hero">
+          <img src={foto} alt={`Vista de ${e.nombre}`} width={640} height={400} fetchPriority="high" decoding="async" />
+          <a className="photo-credit" href={PHOTO_CREDITS_HREF} title="Foto: Wikimedia Commons">
+            <span aria-hidden="true">©</span>
+            <span className="visually-hidden">Foto: Wikimedia Commons (ver autor y licencia)</span>
+          </a>
+        </div>
+      )}
       <p className="lead lead--small">{e.lead}</p>
       <dl className="escapada-datos">
         <div>
@@ -89,13 +155,14 @@ function Detail({ e }: { e: Escapada }) {
         </a>
       </p>
       <h2 className="section-title">Qué hacer en {e.nombre}</h2>
-      <ul>
+      <ol className="escapada-actividades">
         {e.actividades.map((a) => (
           <li key={a.titulo}>
-            <strong>{a.titulo}.</strong> {a.texto}
+            <h3>{a.titulo}</h3>
+            <p>{a.texto}</p>
           </li>
         ))}
-      </ul>
+      </ol>
       <h2 className="section-title">Dónde comer</h2>
       <p>{e.comer}</p>
       <h2 className="section-title">Cómo llegar</h2>
@@ -120,6 +187,12 @@ function Detail({ e }: { e: Escapada }) {
           </ul>
         </>
       )}
+      <h2 className="section-title">Otras escapadas cerca de {e.nombre}</h2>
+      <ul className="escapada-grid escapada-grid--vecinas">
+        {vecinas(e).map((x) => (
+          <Tarjeta key={x.slug} e={x} titulo="h3" />
+        ))}
+      </ul>
       <h2 className="section-title">Preguntas frecuentes</h2>
       {escapadaFaq(e).map((f) => (
         <section key={f.q} className="escapada-faq">
@@ -156,33 +229,21 @@ export function EscapadasPage({ slug }: { slug?: string }) {
     <div className="places">
       <PageHeading title="Escapadas cerca de Buenos Aires" />
       <p className="lead lead--small">
-        {ESCAPADAS.length} planes a menos de 4 horas en auto para el día, el finde o el finde largo: pueblos con asado y campo, lagunas, el Delta y lugares para hacer algo distinto. Ordenadas de la más cerca a la más lejos.
+        {ESCAPADAS.length} planes a menos de 4 horas en auto para el día, el finde o el finde largo: pueblos con asado y campo, lagunas, el Delta y lugares para hacer algo distinto.
       </p>
-      <div className="button-row escapada-filtros" role="group" aria-label="Filtrar escapadas">
+      <div className="button-row chip-row escapada-filtros" role="group" aria-label="Filtrar escapadas">
         {FILTROS.map((f) => (
           <button key={f.id} type="button" className="day day--preset" aria-pressed={filtro === f.id} onClick={() => setFiltro(f.id)}>
-            {f.label}
+            {f.label} <span className="escapada-filtros__n">{ESCAPADAS.filter((e) => pasaFiltro(e, f.id)).length}</span>
           </button>
         ))}
       </div>
-      <ul className="city-list">
+      <p className="escapada-resultado" aria-live="polite">
+        {lista.length === 1 ? '1 escapada' : `${lista.length} escapadas`}, de la más cerca a la más lejos
+      </p>
+      <ul className="escapada-grid">
         {lista.map((e) => (
-          <li key={e.slug}>
-            <Link to={escapadaPath(e.slug)} className="city-item escapada-item">
-              {fotoDe(e) ? (
-                <img className="city-thumb" src={placePhotoSrc(fotoDe(e)!.id)} alt="" width={160} height={100} loading="lazy" decoding="async" />
-              ) : (
-                <span className={`city-thumb brand-placa escapada-placa brand-placa--${PLACA_TONOS[ESCAPADAS.indexOf(e) % PLACA_TONOS.length]}`} aria-hidden="true">
-                  {e.km} km
-                </span>
-              )}
-              <span className="city-when">
-                {tiempoLabel(e.minutos)} · {e.km} km
-              </span>
-              <span className="city-title">{e.nombre}</span>
-              <span className="city-where">{e.lead.split(': ')[0]!.split('. ')[0]}.</span>
-            </Link>
-          </li>
+          <Tarjeta key={e.slug} e={e} />
         ))}
       </ul>
       <h2 className="section-title">Preguntas frecuentes</h2>
@@ -193,7 +254,7 @@ export function EscapadasPage({ slug }: { slug?: string }) {
         </section>
       ))}
       <p className="agenda-source">
-        Sumamos escapadas nuevas todo el tiempo, cada una verificada en su fuente. <Link to="/recorridos">Recorridos a pie por la Ciudad</Link> · <Link to="/mapa">Mapa</Link>
+        Sumamos escapadas nuevas todo el tiempo, cada una verificada en su fuente. Fotos de Wikimedia Commons (<a href={PHOTO_CREDITS_HREF}>autores y licencias</a>). <Link to="/recorridos">Recorridos a pie por la Ciudad</Link> · <Link to="/mapa">Mapa</Link>
       </p>
     </div>
   );
