@@ -30,3 +30,6 @@ tmp-broll/
 tmp-fotos/
 dist-ssr-tools/
 tmp-remotion.mp4
+
+# Banco musical propio: los .wav se regeneran con el comando del catálogo (scripts/compose_track.py); van al repo solo los .mp3
+banco-musical/**/*.wav
