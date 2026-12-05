@@ -1,12 +1,28 @@
 {
-  "fetchedAt": "2026-12-05T01:53:07.504Z",
+  "fetchedAt": "2026-12-05T02:05:19.695Z",
   "account": {
     "id": "17841440453287173",
     "followers_count": 3,
     "follows_count": 2,
-    "media_count": 14
+    "media_count": 15
   },
   "media": [
+    {
+      "id": "18009221340008136",
+      "caption": "5 bares escondidos en Buenos Aires para este viernes:\n\n🚪 Puerta Uno, Belgrano: detrás de una puerta negra, uno de los primeros bares ocultos de la ciudad\n🧊 SE",
+      "comments_count": 0,
+      "like_count": 1,
+      "media_type": "VIDEO",
+      "permalink": "https://www.instagram.com/reel/DgjJNzOBhiB/",
+      "timestamp": "2026-12-05T01:53:44+0000",
+      "insights": {
+        "reach": 0,
+        "views": 1,
+        "saved": 0,
+        "shares": 0,
+        "total_interactions": 1
+      }
+    },
     {
       "id": "18141839044653261",
       "caption": "4 planes en Buenos Aires que parecen de viaje y son gratis:\n\n💃 Tango en la calle en Caminito, La Boca\n🧺 La feria de San Telmo, los domingos\n🌸 La Floralis, la",
@@ -17,7 +33,7 @@
       "timestamp": "2026-12-05T00:14:20+0000",
       "insights": {
         "reach": 18,
-        "views": 23,
+        "views": 25,
         "saved": 0,
         "shares": 0,
         "total_interactions": 0
@@ -32,8 +48,8 @@
       "permalink": "https://www.instagram.com/reel/Dgi9nWUhDmM/",
       "timestamp": "2026-12-05T00:12:25+0000",
       "insights": {
-        "reach": 7,
-        "views": 11,
+        "reach": 9,
+        "views": 12,
         "saved": 0,
         "shares": 0,
         "total_interactions": 0
@@ -80,8 +96,8 @@
       "permalink": "https://www.instagram.com/reel/DgiCz_bNXRg/",
       "timestamp": "2026-12-04T15:38:38+0000",
       "insights": {
-        "reach": 26,
-        "views": 32,
+        "reach": 27,
+        "views": 33,
         "saved": 0,
         "shares": 0,
         "total_interactions": 0
@@ -97,7 +113,7 @@
       "timestamp": "2026-12-04T11:37:26+0000",
       "insights": {
         "reach": 37,
-        "views": 49,
+        "views": 50,
         "saved": 1,
         "shares": 0,
         "total_interactions": 1
@@ -177,7 +193,7 @@
       "timestamp": "2026-12-03T17:24:20+0000",
       "insights": {
         "reach": 128,
-        "views": 149,
+        "views": 152,
         "saved": 0,
         "shares": 0,
         "total_interactions": 3

@@ -1,5 +1,5 @@
 {
-  "fetchedAt": "2026-12-05T01:54:38.762Z",
+  "fetchedAt": "2026-12-05T02:05:21.575Z",
   "warning": "sin comentarios: GET https://www.googleapis.com/youtube/v3/commentThreads?part=snippet,replies&maxResults=50&textFormat=plainText&videoId=aLEh1yHYPA8 → Request had insufficient ",
   "account": {
     "viewCount": "736",
