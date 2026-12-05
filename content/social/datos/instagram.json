@@ -1,12 +1,28 @@
 {
-  "fetchedAt": "2026-12-05T18:28:40.594Z",
+  "fetchedAt": "2026-12-05T18:43:29.298Z",
   "account": {
     "id": "17841440453287173",
     "followers_count": 4,
     "follows_count": 2,
-    "media_count": 18
+    "media_count": 19
   },
   "media": [
+    {
+      "id": "18383674663243127",
+      "caption": "Hoy sábado 5/12, 3 planes para esta tarde en Buenos Aires:\n\n🕓 16 h: recorrido público en el Museo Moderno (San Telmo), gratis y sin inscripción\n🎸 18 h: Sonido",
+      "comments_count": 0,
+      "like_count": 0,
+      "media_type": "VIDEO",
+      "permalink": "https://www.instagram.com/reel/Dgk7JBiAVrN/",
+      "timestamp": "2026-12-05T18:29:18+0000",
+      "insights": {
+        "reach": 0,
+        "views": 0,
+        "saved": 0,
+        "shares": 0,
+        "total_interactions": 0
+      }
+    },
     {
       "id": "18001329252058232",
       "caption": "¿Bodegón o parrilla para el almuerzo de este sábado?\n\nA) Bodegón: milanesas gigantes, manteles a cuadros y porciones para compartir (El Globito, El Tábano)\nB) P",
@@ -32,7 +48,7 @@
       "permalink": "https://www.instagram.com/reel/DgkY0bXNIqJ/",
       "timestamp": "2026-12-05T13:29:21+0000",
       "insights": {
-        "reach": 66,
+        "reach": 67,
         "views": 76,
         "saved": 1,
         "shares": 0,
@@ -128,7 +144,7 @@
       "permalink": "https://www.instagram.com/reel/DgiXymcv74I/",
       "timestamp": "2026-12-04T18:41:43+0000",
       "insights": {
-        "reach": 48,
+        "reach": 50,
         "views": 62,
         "saved": 0,
         "shares": 0,
@@ -209,7 +225,7 @@
       "timestamp": "2026-12-03T22:42:06+0000",
       "insights": {
         "reach": 152,
-        "views": 185,
+        "views": 187,
         "saved": 2,
         "shares": 0,
         "total_interactions": 6
