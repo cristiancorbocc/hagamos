@@ -15,6 +15,7 @@ sube arriba de todo lo que necesita al dueño (las líneas con 👤).
 | 08:00 | Curador de la agenda (`curador-agenda`) | Nube | Suma 20 a 40 actividades verificadas y re-verifica las viejas | `content/curated-events.json`, `content/agenda/bitacora.md` |
 | 09:00 | Mejora diaria | Nube | Lugares, fotos, una mejora de UX y el blog (con las prioridades del analista) | `DECISIONS.md` |
 | 10:00 lun y jue | Analista de SEO y GEO (`analista-seo-geo`) | Nube | Lee Search Console y Analytics y arma la lista de prioridades | `content/seo/prioridades.md` |
+| 12:00 | Curador de Escapadas (`curador-escapadas`) | Nube | Suma 1 a 3 escapadas verificadas por día y re-verifica las viejas (la sección es acumulativa) | `src/escapadas/escapadas.ts`, `content/escapadas/bitacora.md` |
 | Lunes | Resumen semanal | GitHub Actions (`semanal.yml`) | Junta visitas, redes y lo de cada agente | `content/semanal/` + email |
 
 Cada agente publica solo si `npm run check` da verde. Si no, descarta sus cambios y lo anota.
@@ -47,6 +48,7 @@ Tres áreas, un responsable por tarea. Si dos agentes podrían hacer lo mismo, m
 | | `redes-empaquetado` | Dentro del SMM | Feedback diario y empaquetado de las 4 redes | Producción y diseño |
 | **Producto (web)** | Rutina "mejora diaria" | Nube, 09:00 | Lugares, fotos, UX, blog, código nuevo | Agenda y redes |
 | | `curador-agenda` | Nube, 08:00 | `content/curated-events.json` (agenda investigada) | Código |
+| | `curador-escapadas` | Nube, 12:00 | `src/escapadas/escapadas.ts` (sección Escapadas) | El resto del código |
 | | `analista-seo-geo` | Nube, lun y jue | Prioridades (`content/seo/prioridades.md`) y títulos/descripciones de páginas existentes | Páginas nuevas (las hace la mejora diaria) |
 | | Robots de GitHub | Actions | Agenda importada, analytics, avisos a buscadores, resumen semanal | — |
 | **Seguridad y salud** | `guardian-sitio` (+ robot de las 06:00) | Nube, 06:30 | Lo roto en producción **y la seguridad** (control previo, cabeceras, dependencias, secretos) | Funciones nuevas |

@@ -1,0 +1,65 @@
+/* Escapadas (05/12/2026): se carga solo con la página, fuera del presupuesto de la primera visita. */
+
+/* Sin foto: placa de marca chica con el tiempo en auto. */
+.city-thumb.escapada-placa {
+  position: relative;
+  display: grid;
+  place-content: center;
+  overflow: hidden;
+  padding: var(--s2);
+  text-align: center;
+  font-size: 1.125rem;
+  font-weight: 800;
+  line-height: 1.1;
+}
+
+.city-thumb.escapada-placa::before {
+  top: -30%;
+  right: -25%;
+  width: 70%;
+}
+
+.city-thumb.escapada-placa::after {
+  display: none;
+}
+
+.escapada-datos {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: var(--s2);
+  margin: var(--s3) 0;
+}
+
+.escapada-datos div {
+  padding: var(--s2) var(--s3);
+  border: 1px solid var(--border);
+  border-radius: var(--r-control);
+  background: var(--surface);
+}
+
+.escapada-datos dt {
+  color: var(--ink-muted);
+  font-size: 0.8125rem;
+}
+
+.escapada-datos dd {
+  margin: 0;
+  font-weight: 700;
+}
+
+.escapada-filtros {
+  margin: var(--s3) 0;
+}
+
+.escapada-filtros .day {
+  min-height: 44px;
+}
+
+.escapada-faq h3 {
+  margin: var(--s4) 0 var(--s1);
+  font-size: 1rem;
+}
+
+.escapada-faq p {
+  margin: 0;
+}

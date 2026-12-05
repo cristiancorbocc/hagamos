@@ -37,6 +37,8 @@ function pages() {
     '/barrios/palermo',
     '/mapa',
     '/recorridos',
+    '/escapadas',
+    '/escapadas/chascomus',
     '/arma-tu-salida',
     '/que-plan-va-con-vos',
     '/blog',

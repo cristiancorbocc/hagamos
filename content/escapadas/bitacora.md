@@ -1,0 +1,21 @@
+# Bitácora de Escapadas
+
+La sección /escapadas es acumulativa (dueño, 05/12/2026): se suman escapadas nuevas todos los días y no vencen, pero
+se re-verifican. Instrucciones en `.claude/agents/curador-escapadas.md`.
+
+## 2026-12-04 — arranque con 12
+
+Sumadas: Tigre y el Delta, Campanópolis, Pilar, Luján, Carlos Keen, Capilla del Señor, San Antonio de Areco,
+Uribelarrea, Tomás Jofré, Lobos, Chascomús y San Pedro. Distancia y tiempo con OSRM desde el Obelisco (-34.6037,
+-58.3816), sin tránsito.
+
+Fuentes que sirvieron: canal26.com/turismo (notas de 2026 con fecha en la URL), iprofesional.com/turismo,
+ambito.com/lifestyle, lanacion.com.ar, welcomeargentina.com (portal de turismo), campanopolis.com.ar (oficial). Las
+búsquedas casi no devuelven las páginas oficiales de los municipios: probá abrir directo el sitio del municipio.
+
+Candidatas (verificar antes de sumar): San Isidro (casco histórico y barrancas; ya está como lugar), La Plata y la
+República de los Niños (ya están como lugares), Escobar y Temaikèn, Navarro y su laguna, Azcuénaga, Villa Ruiz,
+Mercedes, San Andrés de Giles, Gualeguaychú, Tandil (verificar que no pase de 4 horas), Baradero, Zárate y el
+Paraná de las Palmas, Magdalena y Punta Indio, Ranchos y la laguna de Ranchos, Monte y la laguna de las Perdices,
+Roque Pérez, Ernestina, Coronel Brandsen, Isla Martín García (ya está como lugar; se llega en barco, no en auto),
+Colonia del Sacramento (ferry, no entra por la regla de auto).

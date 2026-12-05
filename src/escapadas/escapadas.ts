@@ -1,0 +1,346 @@
+// Escapadas: planes para el día, el finde o el finde largo a no más de 4 horas en auto desde la Ciudad (dueño,
+// 05/12/2026: "armalo como sección"; pueblos y también lugares para hacer cosas, como Tigre, Pilar o Campanópolis).
+// La sección es acumulativa: cada día se suman escapadas nuevas y no vencen como la agenda, pero se re-verifican.
+// Datos estables: nunca horarios ni precios (se confirman en la fuente). Distancia y tiempo en auto: ruta más corta
+// desde el Obelisco según OpenStreetMap (OSRM), sin tránsito. Escrito por Claude el 04/12/2026.
+
+export type Duracion = 'dia' | 'finde' | 'finde-largo';
+export type Agua = 'laguna' | 'rio';
+
+export interface Actividad {
+  titulo: string;
+  texto: string;
+}
+
+export interface Escapada {
+  slug: string;
+  nombre: string;
+  /** Partido o localidad de referencia. */
+  partido: string;
+  /** Respuesta primero: qué es y para quién (25 a 60 palabras). */
+  lead: string;
+  /** Kilómetros por ruta desde el Obelisco. */
+  km: number;
+  /** Minutos en auto desde el Obelisco, sin tránsito. */
+  minutos: number;
+  duracion: readonly Duracion[];
+  agua?: Agua;
+  chicos: boolean;
+  /** Qué hacer: 3 a 5 cosas concretas. */
+  actividades: readonly Actividad[];
+  /** Comer: el asado y lo típico del lugar, sin nombres de locales que no verificamos. */
+  comer: string;
+  /** Cómo llegar: ruta en auto y, si hay, transporte público. */
+  llegar: string;
+  /** Consejos prácticos. */
+  tips: readonly string[];
+  coords: readonly [number, number];
+  /** Lugares del sitio que quedan ahí (ids de src/places/places.ts). */
+  lugares?: readonly string[];
+  /** Fuentes que se pueden abrir (oficial o medio confiable del año). */
+  fuentes: readonly string[];
+  verified: string;
+}
+
+export const ESCAPADAS_PATH = '/escapadas';
+export const escapadaPath = (slug: string) => `${ESCAPADAS_PATH}/${slug}`;
+
+export const DURACION_LABEL: Record<Duracion, string> = { dia: 'Para el día', finde: 'Para el finde', 'finde-largo': 'Para el finde largo' };
+
+/** "unos 40 minutos", "1 h 30 min": redondeado a 5 minutos, porque el tránsito cambia todo. */
+export function tiempoLabel(min: number): string {
+  const m = Math.max(5, Math.round(min / 5) * 5);
+  if (m < 60) return `${m} minutos`;
+  const h = Math.floor(m / 60);
+  const r = m % 60;
+  return r ? `${h} h ${r} min` : `${h} ${h === 1 ? 'hora' : 'horas'}`;
+}
+
+export const ESCAPADAS: readonly Escapada[] = [
+  {
+    slug: 'tigre',
+    nombre: 'Tigre y el Delta',
+    partido: 'Tigre',
+    lead: 'Tigre es la escapada más cercana con agua: a media hora de la Ciudad, tiene paseos en lancha y catamarán por los ríos del Delta, el Puerto de Frutos, el Museo de Arte Tigre y la costanera de los clubes de remo. Sirve para el día, con o sin chicos.',
+    km: 32,
+    minutos: 26,
+    duracion: ['dia'],
+    agua: 'rio',
+    chicos: true,
+    actividades: [
+      { titulo: 'Navegar el Delta', texto: 'Hay paseos en lancha y en catamarán que salen del Puerto de Frutos o del muelle y recorren los ríos principales del Delta. Es la forma más fácil de ver las casas sobre el agua.' },
+      { titulo: 'Puerto de Frutos', texto: 'Abrió en 1938 sobre tres dársenas: muebles de mimbre, junco, plantas, dulces y artesanías. Entre semana se recorre más tranquilo que el fin de semana.' },
+      { titulo: 'Museo de Arte Tigre', texto: 'Funciona en el viejo Tigre Club, un edificio de principios del siglo XX frente al río, con una colección de arte argentino.' },
+      { titulo: 'Paseo Victorica', texto: 'La costanera de los clubes de remo, con árboles y bancos frente al río Luján. Ideal para caminar al atardecer.' },
+    ],
+    comer: 'En la costanera y en el Puerto de Frutos hay paradores y parrillas. Para algo distinto, algunos almacenes de isla se alcanzan en lancha colectiva.',
+    llegar: 'En auto por el Acceso Norte (Panamericana), ramal Tigre. Sin auto, el tren Mitre ramal Tigre llega desde Retiro.',
+    tips: ['El fin de semana se llena: si podés, andá un día de semana.', 'Las lanchas colectivas sirven para ir a las islas como hacen los isleños.', 'Confirmá horarios de paseos y del museo en sus sitios oficiales.'],
+    coords: [-34.42353, -58.58176],
+    lugares: ['tigre', 'kayak-delta', 'museo-de-arte-tigre', 'parque-de-la-costa'],
+    fuentes: ['https://www.lanacion.com.ar/salud/salidas-en-catamaran-entre-canales-y-vegetacion-frondosa-para-internarse-en-otro-mundo-nid01032025/', 'https://www.welcomeargentina.com/tigre/delta-catamaran.html'],
+    verified: '2026-12-04',
+  },
+  {
+    slug: 'campanopolis',
+    nombre: 'Campanópolis',
+    partido: 'González Catán, La Matanza',
+    lead: 'Campanópolis es una aldea de estilo medieval escondida en un bosque de González Catán, a unos 40 minutos de la Ciudad: castillos, puentes y callecitas armados con materiales reciclados. Se recorre solo con visita guiada y entrada comprada en su sitio oficial.',
+    km: 36,
+    minutos: 40,
+    duracion: ['dia'],
+    chicos: true,
+    actividades: [
+      { titulo: 'Visita guiada', texto: 'El recorrido dura un poco más de una hora y pasa por torres, puentes, un lago y casas que parecen de otro siglo. No se entra por libre: hay que reservar.' },
+      { titulo: 'Fotos', texto: 'Es uno de los lugares más fotogénicos cerca de Buenos Aires: llevá el celular cargado.' },
+      { titulo: 'La historia', texto: 'La armó un empresario, Antonio Campana, con piezas rescatadas de demoliciones. La guía cuenta cómo nació.' },
+    ],
+    comer: 'Es una salida de media jornada: combinala con un asado o una parrilla de la zona oeste a la vuelta.',
+    llegar: 'En auto por la autopista Riccheri o la ruta 3 hasta González Catán. En tren, el Belgrano Sur llega a la estación González Catán.',
+    tips: ['Comprá la entrada con anticipación en campanopolis.com.ar: abre algunos días por semana.', 'Calzado cómodo: hay escaleras y tierra.'],
+    coords: [-34.78731, -58.61242],
+    fuentes: ['https://campanopolis.com.ar/', 'https://www.canal26.com/turismo/2026/08/06/parece-un-pueblo-de-la-edad-media-pero-esta-a-minutos-de-caba-tiene-castillos-puentes-y-callecitas-medievales/'],
+    verified: '2026-12-04',
+  },
+  {
+    slug: 'pilar',
+    nombre: 'Pilar',
+    partido: 'Pilar',
+    lead: 'Pilar, a menos de una hora, sirve para una salida corta de naturaleza: la Reserva Natural del Pilar tiene senderos, observación de aves y actividades guiadas gratuitas, y el casco histórico suma la iglesia de Nuestra Señora del Pilar y el museo de la ciudad.',
+    km: 58,
+    minutos: 43,
+    duracion: ['dia'],
+    agua: 'rio',
+    chicos: true,
+    actividades: [
+      { titulo: 'Reserva Natural del Pilar', texto: 'Bañados y bosque nativo junto al río Luján, con senderos para caminar y mirar aves. Organiza caminatas guiadas, incluso nocturnas, que suelen ser gratis.' },
+      { titulo: 'Casco histórico', texto: 'La plaza, la iglesia de Nuestra Señora del Pilar y el Museo Histórico Municipal, para sumar algo de historia a la salida.' },
+      { titulo: 'Para descansar', texto: 'La zona tiene hoteles con spa y golf para quien quiera una noche sin manejar de vuelta.' },
+    ],
+    comer: 'El centro y los alrededores tienen parrillas y restaurantes de todo tipo; llevá mate y algo para comer si vas a pasar la mañana en la reserva.',
+    llegar: 'En auto por el Acceso Norte (Panamericana), ramal Pilar. En tren, la línea San Martín llega desde Retiro.',
+    tips: ['Las actividades de la reserva se suspenden con lluvia: mirá su agenda antes de ir.', 'Repelente en verano.'],
+    coords: [-34.45709, -58.91416],
+    fuentes: ['https://www.pilaradiario.com/reserva-natural-pilar-a25759', 'https://jetsmart.com/blog/que-visitar-en-pilar'],
+    verified: '2026-12-04',
+  },
+  {
+    slug: 'lujan',
+    nombre: 'Luján',
+    partido: 'Luján',
+    lead: 'Luján, a una hora de la Ciudad, combina la Basílica, el Complejo Museográfico Enrique Udaondo y la costanera del río Luján para pasar el día. Es la base ideal para sumar Carlos Keen u otro pueblo cercano a la vuelta.',
+    km: 76,
+    minutos: 70,
+    duracion: ['dia'],
+    agua: 'rio',
+    chicos: true,
+    actividades: [
+      { titulo: 'La Basílica', texto: 'El templo neogótico de Nuestra Señora de Luján, el santuario más visitado del país. Vale entrar aunque no seas creyente.' },
+      { titulo: 'Complejo Museográfico Enrique Udaondo', texto: 'Al lado de la Basílica: el Cabildo, la casa del Virrey y un museo de transporte con carruajes y el primer tren del país.' },
+      { titulo: 'Costanera del río Luján', texto: 'Recreos, juegos y lugar para tirarse al pasto. En verano hay paseos en bote.' },
+    ],
+    comer: 'Alrededor de la plaza hay parrillas y restaurantes de toda la vida; a la tarde, la costanera es para merendar.',
+    llegar: 'En auto por el Acceso Oeste (ruta 7). En tren, la línea Sarmiento con combinación en Moreno, o colectivos desde la Ciudad.',
+    tips: ['Evitá los fines de semana de peregrinación si buscás tranquilidad.', 'Combiná con Carlos Keen, a unos 15 minutos.'],
+    coords: [-34.56444, -59.12147],
+    lugares: ['lujan'],
+    fuentes: ['https://www.ambito.com/lifestyle/lujan/todas-las-caras-centro-religioso-historico-y-cultural-n5558199'],
+    verified: '2026-12-04',
+  },
+  {
+    slug: 'carlos-keen',
+    nombre: 'Carlos Keen',
+    partido: 'Luján',
+    lead: 'Carlos Keen es un pueblo rural del partido de Luján con casas de fines del siglo XIX, la vieja estación convertida en centro cultural y cerca de veinte restaurantes de campo. Es el clásico para ir a comer un asado largo y caminar calles de tierra.',
+    km: 103,
+    minutos: 82,
+    duracion: ['dia', 'finde'],
+    chicos: true,
+    actividades: [
+      { titulo: 'Comer de campo', texto: 'La razón principal para ir: parrillas y restaurantes de campo con asado, empanadas y pastas caseras.' },
+      { titulo: 'La estación y El Granero', texto: 'La ex estación de tren reúne un museo rural, una feria artesanal y el centro cultural y turístico.' },
+      { titulo: 'Caminar el pueblo', texto: 'Buena parte del pueblo está protegida como patrimonio: fachadas originales, calles de tierra y mucho verde para fotos.' },
+      { titulo: 'Vino de la zona', texto: 'Hay un viñedo de pocas hectáreas que recibe visitas: un plan distinto para la provincia.' },
+    ],
+    comer: 'Asado, pastas caseras y picadas en restaurantes de campo. La mayoría abre de viernes a domingo y feriados.',
+    llegar: 'En auto por el Acceso Oeste (ruta 7) hacia Luján y el desvío a Carlos Keen. Sin auto, colectivo a Luján y desde ahí otro al pueblo.',
+    tips: ['Entre semana casi todo está cerrado: andá de viernes a domingo o feriado.', 'Reservá si vas en grupo un domingo.'],
+    coords: [-34.48636, -59.21916],
+    fuentes: ['https://www.iprofesional.com/turismo/367194-escapadas-desde-buenos-aires-laguna-de-lobos-y-carlos-keen', 'https://www.airedesantafe.com.ar/turismo/el-refugio-rural-una-hora-caba-que-sorprende-vinedos-boutique-asado-la-cruz-y-museos-antiguos-n665744'],
+    verified: '2026-12-04',
+  },
+  {
+    slug: 'capilla-del-senor',
+    nombre: 'Capilla del Señor',
+    partido: 'Exaltación de la Cruz',
+    lead: 'Capilla del Señor, cabecera de Exaltación de la Cruz, tiene uno de los cascos históricos mejor conservados de la provincia: la parroquia de 1866, la vieja estación de tren y calles con casonas antiguas. Se camina en una tarde y combina bien con un almuerzo de campo.',
+    km: 85,
+    minutos: 63,
+    duracion: ['dia'],
+    chicos: true,
+    actividades: [
+      { titulo: 'Casco histórico', texto: 'Calles con casas del siglo XIX y principios del XX, protegidas como patrimonio. Se recorre a pie sin apuro.' },
+      { titulo: 'La parroquia', texto: 'La iglesia de Exaltación de la Cruz, de 1866, con campanario y torre del reloj, es el centro del pueblo.' },
+      { titulo: 'La estación', texto: 'El edificio original del ferrocarril sigue en pie y es parte del circuito histórico.' },
+    ],
+    comer: 'Restaurantes de campo y parrillas en el pueblo y en los alrededores rurales; ideal para un almuerzo largo de domingo.',
+    llegar: 'En auto por la Panamericana, ramal Pilar, y luego la ruta 8 hasta el kilómetro 68 aproximadamente.',
+    tips: ['Andá con tiempo para caminar: el encanto está en las calles.', 'Combina con Pilar o Luján en el mismo día.'],
+    coords: [-34.28695, -59.10174],
+    fuentes: ['https://www.ambito.com/lifestyle/la-joya-oculta-buenos-aires-perfecta-viajar-al-pasado-y-sentir-una-paz-absoluta-n6266812', 'https://buenosairesfreewalks.com/?p=3475'],
+    verified: '2026-12-04',
+  },
+  {
+    slug: 'san-antonio-de-areco',
+    nombre: 'San Antonio de Areco',
+    partido: 'San Antonio de Areco',
+    lead: 'San Antonio de Areco es la capital de la tradición gaucha, a una hora y media: la costanera del río Areco, el Puente Viejo de 1857, talleres de plateros y talabarteros, pulperías y asado a la estaca. Da para el día, pero rinde más con una noche.',
+    km: 120,
+    minutos: 87,
+    duracion: ['dia', 'finde', 'finde-largo'],
+    agua: 'rio',
+    chicos: true,
+    actividades: [
+      { titulo: 'Costanera y Puente Viejo', texto: 'La orilla del río Areco es para caminar, hacer picnic y tomar mate. El Puente Viejo, de 1857, es la foto obligada.' },
+      { titulo: 'Talleres de artesanos', texto: 'Platería y talabartería criolla en talleres abiertos al público: se ve cómo trabajan.' },
+      { titulo: 'Pulperías', texto: 'Almacenes de ramos generales donde todavía se toma algo en el mostrador, como hace cien años.' },
+      { titulo: 'Fiesta de la Tradición', texto: 'En noviembre, alrededor del Día de la Tradición, el pueblo se llena de desfiles gauchos, jineteadas y peñas.' },
+    ],
+    comer: 'Asado a la estaca y parrillas junto al río; en las pulperías, picadas y empanadas.',
+    llegar: 'En auto por la Panamericana y luego la ruta 8. Hay micros desde Retiro.',
+    tips: ['Para la Fiesta de la Tradición, reservá alojamiento con mucha anticipación.', 'Confirmá horarios de talleres y museos con la oficina de turismo de Areco.'],
+    coords: [-34.24373, -59.47342],
+    lugares: ['san-antonio-de-areco'],
+    fuentes: ['https://www.canal26.com/turismo/2026/06/18/escapada-cerca-de-caba-el-pueblo-bonaerense-de-calles-tranquilas-tradicion-gaucha-y-postales-que-parecen-europeas/', 'https://www.iprofesional.com/turismo/368378-escapadas-a-san-antonio-de-areco-y-chascomus-que-podes-hacer'],
+    verified: '2026-12-04',
+  },
+  {
+    slug: 'uribelarrea',
+    nombre: 'Uribelarrea',
+    partido: 'Cañuelas',
+    lead: 'Uribelarrea es un pueblo rural de Cañuelas, a poco más de una hora, con calles de tierra, una plaza con iglesia, pulperías históricas, ferias de artesanos y restaurantes de campo. Se puede recorrer a caballo y es de los favoritos para un domingo largo de asado.',
+    km: 87,
+    minutos: 68,
+    duracion: ['dia'],
+    chicos: true,
+    actividades: [
+      { titulo: 'La plaza y la iglesia', texto: 'El centro del pueblo, con la iglesia de Nuestra Señora de Luján y casas de ladrillo de hace más de un siglo.' },
+      { titulo: 'Pulperías', texto: 'Almacenes de campo con picadas, salames y algo fresco para tomar.' },
+      { titulo: 'A caballo', texto: 'Hay paseos a caballo para recorrer el pueblo y el campo que lo rodea.' },
+      { titulo: 'Ferias de artesanos', texto: 'Los fines de semana hay puestos de artesanías y productos regionales.' },
+    ],
+    comer: 'Restaurantes de campo con asado, pastas y quesos de la zona; picnic en las afueras si preferís llevar lo tuyo.',
+    llegar: 'En auto por la autopista Ezeiza-Cañuelas y la ruta 205. En tren, el Roca hasta Cañuelas y combinación, con pocas frecuencias.',
+    tips: ['El domingo es el día más lindo y el más lleno: reservá para comer.', 'Calles de tierra: con lluvia, cuidado con el auto.'],
+    coords: [-35.11547, -58.89841],
+    fuentes: ['https://canal26.com/turismo/2026/09/25/a-10-kilometros-de-canuelas-el-historico-pueblo-rural-que-parece-detenido-en-el-tiempo-y-se-puede-descubrir-a-caballo/', 'https://www.iprofesional.com/estilo-de-vida/460594-el-pueblo-que-esta-a-2-horas-de-buenos-aires-y-es-perfecto-para-desconectarse'],
+    verified: '2026-12-04',
+  },
+  {
+    slug: 'tomas-jofre',
+    nombre: 'Tomás Jofré',
+    partido: 'Mercedes',
+    lead: 'Tomás Jofré es un pueblo chiquito de Mercedes, a una hora y media, famoso por comer: picadas con salame quintero, pastas caseras y asado al asador a la vista. Suma feria artesanal, cabalgatas y un tren turístico que llega desde Mercedes los domingos.',
+    km: 108,
+    minutos: 94,
+    duracion: ['dia'],
+    chicos: true,
+    actividades: [
+      { titulo: 'La picada y el asado', texto: 'Tablas de fiambres con el salame quintero de Mercedes, pastas caseras y asado al asador que se hace frente a los comensales.' },
+      { titulo: 'Tren turístico', texto: 'Los domingos sale un tren turístico desde Mercedes hasta la estación del pueblo.' },
+      { titulo: 'Feria y cabalgatas', texto: 'Feria artesanal, paseos a caballo y la estación histórica para caminar después de comer.' },
+    ],
+    comer: 'Restaurantes de campo con picada, pastas y asado; la mayoría trabaja de viernes a domingo y feriados.',
+    llegar: 'En auto por el Acceso Oeste (ruta 7) hasta Mercedes y desde ahí unos 15 kilómetros por ruta provincial.',
+    tips: ['Entre semana muchos lugares cierran.', 'Pasá por Mercedes a comprar salame quintero para llevar.'],
+    coords: [-34.69815, -59.31774],
+    fuentes: ['https://www.canal26.com/turismo/2026/05/26/a-horas-de-caba-el-pueblito-bonaerense-perfecto-para-visitar-en-invierno-y-disfrutar-de-las-parrilladas-de-campo/', 'https://www.ambito.com/lifestyle/escapada-el-pueblo-una-hora-caba-donde-hacen-los-mejores-asados-la-region-n5983659'],
+    verified: '2026-12-04',
+  },
+  {
+    slug: 'lobos',
+    nombre: 'Lobos y su laguna',
+    partido: 'Lobos',
+    lead: 'Lobos tiene una laguna de unas 800 hectáreas a 15 kilómetros del centro, con kayak, remo, kitesurf, stand up paddle y pesca, más la villa de Logüercio en la orilla. Es además la capital del paracaidismo: el aeroclub hace vuelos y saltos.',
+    km: 103,
+    minutos: 82,
+    duracion: ['dia', 'finde'],
+    agua: 'laguna',
+    chicos: true,
+    actividades: [
+      { titulo: 'Deportes en la laguna', texto: 'Kayak, remo, kitesurf y stand up paddle. En verano, la laguna se llena de velas y tablas.' },
+      { titulo: 'Pesca y camping', texto: 'El camping del Club de Pesca tiene muelles, proveeduría y duchas; para pescar hace falta la licencia (gratis para menores de 14).' },
+      { titulo: 'Villa Logüercio', texto: 'Un pueblito sobre la orilla, con costanera para caminar, picnic y atardeceres sobre el agua.' },
+      { titulo: 'Paracaidismo', texto: 'Lobos es la capital nacional del paracaidismo: hay saltos en tándem y vuelos de bautismo sobre la laguna.' },
+    ],
+    comer: 'Asado en el camping o en las parrillas del pueblo; también hay estancias con día de campo.',
+    llegar: 'En auto por la autopista Ezeiza-Cañuelas y la ruta 205. En tren, el Roca con combinación en Cañuelas.',
+    tips: ['Para pescar, sacá la licencia de pesca de la provincia antes de ir.', 'Con viento, la laguna es de los kitesurfistas: buen día para mirar.'],
+    coords: [-35.18563, -59.09784],
+    lugares: ['paracaidismo-lobos'],
+    fuentes: ['https://www.iprofesional.com/turismo/451313-a-2-horas-de-caba-y-con-laguna-el-pueblo-ideal-para-hacer-paracaidismo-y-turismo-aventura', 'https://www.canal26.com/turismo/2026/05/18/villa-loguercio-la-escapada-silenciosa-junto-a-la-laguna-de-lobos-para-caminar-remar-y-bajar-un-cambio/'],
+    verified: '2026-12-04',
+  },
+  {
+    slug: 'chascomus',
+    nombre: 'Chascomús y su laguna',
+    partido: 'Chascomús',
+    lead: 'Chascomús, a una hora y media por la ruta 2, gira alrededor de su laguna: una vuelta de 30 kilómetros para hacer en bici o en auto, kayak, lancha y pesca de pejerrey. La ciudad suma la Capilla de los Negros, la Casa de Casco y el palacio municipal de Salamone.',
+    km: 126,
+    minutos: 91,
+    duracion: ['dia', 'finde', 'finde-largo'],
+    agua: 'laguna',
+    chicos: true,
+    actividades: [
+      { titulo: 'La vuelta a la laguna', texto: 'El camino de circunvalación, asfaltado y de unos 30 kilómetros, se hace en bici, caminando un tramo o en auto. Arranca en la costanera.' },
+      { titulo: 'Kayak, lancha y pesca', texto: 'La laguna es apta para navegar y famosa por el pejerrey. No se recomienda nadar.' },
+      { titulo: 'Capilla de los Negros', texto: 'Una capilla construida por descendientes de personas esclavizadas, hoy sitio de memoria.' },
+      { titulo: 'Historia en el centro', texto: 'La Casa de Casco y el Palacio Municipal, obra de Francisco Salamone de 1939, en una ciudad declarada Lugar Histórico Nacional.' },
+    ],
+    comer: 'Parrillas sobre la costanera y estancias con día de campo en los alrededores.',
+    llegar: 'En auto por la autopista Buenos Aires-La Plata y la ruta 2. También hay micros y tren desde Constitución.',
+    tips: ['El atardecer sobre la laguna es el momento del día.', 'Para pescar, licencia de pesca de la provincia.'],
+    coords: [-35.57869, -58.01383],
+    lugares: ['chascomus'],
+    fuentes: ['https://www.canal26.com/turismo/2026/08/01/a-solo-120-km-de-buenos-aires-el-pueblo-con-laguna-gigante-atardeceres-unicos-y-una-historia-que-pocos-conocen/', 'https://www.welcomeargentina.com/chascomus/laguna-chascomus.html'],
+    verified: '2026-12-04',
+  },
+  {
+    slug: 'san-pedro',
+    nombre: 'San Pedro',
+    partido: 'San Pedro',
+    lead: 'San Pedro, a dos horas por la Panamericana, está sobre las barrancas del Paraná: miradores sobre el río, una playa pública, el circuito de escaleras pintadas y la reserva de Vuelta de Obligado con senderos y aves. Es para el finde, con kayak y pesca.',
+    km: 172,
+    minutos: 118,
+    duracion: ['finde', 'finde-largo'],
+    agua: 'rio',
+    chicos: true,
+    actividades: [
+      { titulo: 'Barrancas y miradores', texto: 'El paseo costero es un balcón natural con algunas de las mejores vistas del Paraná en la provincia.' },
+      { titulo: 'Playa y río', texto: 'Playa pública sobre el río, kayak en verano, paseos en lancha y pesca en los riachos del Delta.' },
+      { titulo: 'Vuelta de Obligado', texto: 'Reserva sobre las barrancas, con senderos y avistaje de aves, en el lugar de la batalla de 1845.' },
+      { titulo: 'Circuito de las Escaleras', texto: 'Escaleras que bajan a la costa, intervenidas por artistas con colores: ideales para fotos.' },
+    ],
+    comer: 'Parrillas y pescado de río en la costa; en la zona también se compran ensaimadas y frutas de las quintas.',
+    llegar: 'En auto por la Panamericana y la ruta 9 (unas dos horas sin tránsito). Hay micros desde Retiro.',
+    tips: ['En verano, llevá protector y gorra: las barrancas tienen poca sombra.', 'Dos días alcanzan para el pueblo y Vuelta de Obligado.'],
+    coords: [-33.67581, -59.66272],
+    fuentes: ['https://www.ambito.com/lifestyle/la-escapada-cerca-buenos-aires-ideal-pasear-bote-y-disfrutar-la-naturaleza-n6304663', 'https://www.lanacion.com.ar/salud/salida-de-fin-de-semana-las-mejores-vistas-sobre-el-parana-y-una-torta-imperdible-a-menos-de-dos-nid12042024/'],
+    verified: '2026-12-04',
+  },
+];
+
+export const escapadaBySlug = (slug: string) => ESCAPADAS.find((e) => e.slug === slug);
+
+/** Ordenadas de la más cerca a la más lejos. */
+export const escapadasPorDistancia = () => [...ESCAPADAS].sort((a, b) => a.minutos - b.minutos);
+
+/** Preguntas de cada escapada (para la página y el FAQPage): respuestas cortas y con datos. */
+export function escapadaFaq(e: Escapada): { q: string; a: string }[] {
+  const dur = e.duracion.map((d) => DURACION_LABEL[d].toLowerCase()).join(', ');
+  return [
+    { q: `¿A cuánto está ${e.nombre} de Buenos Aires?`, a: `A unos ${e.km} km del Obelisco por ruta: alrededor de ${tiempoLabel(e.minutos)} en auto sin tránsito. ${e.llegar}` },
+    { q: `¿Qué hacer en ${e.nombre}?`, a: `${e.actividades.map((a) => a.titulo).join(', ')}. ${e.actividades[0]!.texto}` },
+    { q: `¿Conviene ir en el día o quedarse?`, a: `Funciona ${dur}. ${e.tips[0]}` },
+  ];
+}

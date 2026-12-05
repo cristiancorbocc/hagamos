@@ -4,7 +4,7 @@ import { placePhotoSrc } from '../places/paths';
 import { Link } from '../router';
 
 /**
- * “Explorá Buenos Aires”: las cuatro herramientas que nadie más tiene, a la vista (dueño, 03/12/2026: “están como
+ * “Explorá Buenos Aires”: las cuatro herramientas (desde el 05/12/2026, Escapadas en lugar del test, que sigue arriba en la portada) que nadie más tiene, a la vista (dueño, 03/12/2026: “están como
  * escondidas, el mapa sigo sin encontrarlo”). El mes rota solo: la última semana ya muestra el mes que viene.
  */
 export function ExploreTiles({ today, where, title = 'Explorá Buenos Aires' }: { today: string; where: string; title?: string }) {
@@ -13,7 +13,7 @@ export function ExploreTiles({ today, where, title = 'Explorá Buenos Aires' }: 
   const tiles = [
     { id: 'mapa', to: '/mapa', img: '/mapa/tarjeta.webp', title: 'Todo en el mapa', text: 'Lugares y lo que pasa esta semana, por zona. Tocá un punto y listo.' },
     { id: 'recorridos', to: '/recorridos', img: placePhotoSrc('caminito'), title: 'Recorridos a pie', text: 'Días armados por barrio, parada por parada, para mandar al grupo.' },
-    { id: 'test', to: '/que-plan-va-con-vos', img: placePhotoSrc('rosedal'), title: '¿Qué plan va con vos?', text: 'Cuatro preguntas y te decimos tu plan ideal en la ciudad.' },
+    { id: 'escapadas', to: '/escapadas', img: placePhotoSrc('tigre'), title: 'Escapadas', text: 'Pueblos, lagunas y el Delta a menos de 4 horas, para el día o el finde.' },
     { id: 'mes', to: monthPath(ym), img: placePhotoSrc('puerto-madero'), title: `Qué hacer en ${month}`, text: `Lo más destacado de ${month} en Buenos Aires, en una página.` },
   ];
   return (

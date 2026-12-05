@@ -104,6 +104,7 @@ export type Route =
   | { name: 'map' }
   | { name: 'quiz' }
   | { name: 'recorridos'; slug?: string }
+  | { name: 'escapadas'; slug?: string }
   | { name: 'visit' }
   | { name: 'salida' }
   | { name: 'places'; id?: string; barrio?: string; tipo?: string }
@@ -130,6 +131,9 @@ export function matchRoute(path: string): Route {
   if (clean === '/recorridos') return { name: 'recorridos' };
   const recorrido = /^\/recorridos\/([a-z0-9-]+)$/.exec(clean);
   if (recorrido?.[1]) return { name: 'recorridos', slug: recorrido[1] };
+  if (clean === '/escapadas') return { name: 'escapadas' };
+  const escapada = /^\/escapadas\/([a-z0-9-]+)$/.exec(clean);
+  if (escapada?.[1]) return { name: 'escapadas', slug: escapada[1] };
   if (clean === '/en') return { name: 'en' };
   if (clean === '/en/places') return { name: 'en', list: true };
   const enPlace = /^\/en\/places\/([a-z0-9-]+)$/.exec(clean);

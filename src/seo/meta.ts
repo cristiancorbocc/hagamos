@@ -21,6 +21,8 @@ import { startDateTime } from '../events/times';
 import { filterEvents } from '../events/agenda';
 import { QUIZ_PATH } from '../domain/quiz';
 import { RECORRIDOS, RECORRIDOS_PATH, recorridoPath } from '../places/recorridos';
+import { ESCAPADAS, ESCAPADAS_PATH, escapadaFaq, escapadaPath, escapadasPorDistancia, tiempoLabel } from '../escapadas/escapadas';
+import { ESCAPADAS_FAQ } from '../pages/EscapadasPage';
 import { monthEvents, monthName, monthPath, monthSlug, monthSummary, monthsFor } from '../events/month';
 import { barrioSlug, zoneOf } from '../events/zones';
 import { VISIT_FAQ, VISIT_PATH } from '../visit/visit';
@@ -829,6 +831,47 @@ export function seoPages(
           },
         },
         crumbsLd([['Recorridos', RECORRIDOS_PATH], [r.title, recorridoPath(r.slug)]]),
+      ],
+      listed: true,
+    })),
+    {
+      path: ESCAPADAS_PATH,
+      file: 'escapadas.html',
+      title: seoTitle(`Escapadas cerca de Buenos Aires: ${ESCAPADAS.length} planes a menos de 4 horas`, SITE_NAME),
+      description: clip(`${ESCAPADAS.length} escapadas desde Buenos Aires para el día o el finde, con distancia y tiempo en auto: ${escapadasPorDistancia().map((e) => e.nombre).slice(0, 6).join(', ')} y más.`),
+      type: 'website',
+      jsonLd: [
+        {
+          '@context': 'https://schema.org',
+          '@type': 'ItemList',
+          name: 'Escapadas cerca de Buenos Aires',
+          numberOfItems: ESCAPADAS.length,
+          itemListElement: escapadasPorDistancia().map((e, i) => ({ '@type': 'ListItem', position: i + 1, name: e.nombre, url: absoluteUrl(escapadaPath(e.slug)) })),
+        },
+        faqLd(ESCAPADAS_FAQ.map((f) => ({ question: f.q, answer: f.a }))),
+        crumbsLd([['Escapadas', ESCAPADAS_PATH]]),
+      ],
+      listed: true,
+    },
+    ...ESCAPADAS.map<PageMeta>((e) => ({
+      path: escapadaPath(e.slug),
+      file: `escapadas/${e.slug}.html`,
+      title: seoTitle(`Escapada a ${e.nombre}: qué hacer a ${tiempoLabel(e.minutos)} de Buenos Aires`, SITE_NAME),
+      description: clip(e.lead),
+      type: 'article' as const,
+      jsonLd: [
+        {
+          '@context': 'https://schema.org',
+          '@type': 'TouristDestination',
+          name: e.nombre,
+          description: e.lead,
+          url: absoluteUrl(escapadaPath(e.slug)),
+          geo: { '@type': 'GeoCoordinates', latitude: e.coords[0], longitude: e.coords[1] },
+          containedInPlace: { '@type': 'AdministrativeArea', name: `${e.partido}, provincia de Buenos Aires` },
+          includesAttraction: e.actividades.map((a) => ({ '@type': 'TouristAttraction', name: a.titulo })),
+        },
+        faqLd(escapadaFaq(e).map((f) => ({ question: f.q, answer: f.a }))),
+        crumbsLd([['Escapadas', ESCAPADAS_PATH], [e.nombre, escapadaPath(e.slug)]]),
       ],
       listed: true,
     })),
