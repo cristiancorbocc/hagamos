@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Compositor local de música para las redes de Che, hagamos (skill social-music-composer).
 
-Genera la música con MusicGen de Meta (facebook/musicgen-small) corriendo en esta máquina con transformers + torch:
+Genera la música con MusicGen de Meta (facebook/musicgen-stereo-small por defecto) corriendo en esta máquina con transformers + torch:
 sin servicios pagos ni APIs externas. La primera vez baja el modelo (~2,3 GB) a la caché de Hugging Face; después
 funciona sin conexión. Después de generar, un master de estudio con pedalboard deja la pista lista para publicar.
 
@@ -57,37 +57,46 @@ PLATAFORMAS = {
 }
 
 # Prompts base por mood: producción actual, nunca retro. {bpm} se reemplaza por el tempo pedido.
+# Prompts base por mood: producción actual, nunca retro. {bpm} se reemplaza por el tempo pedido.
+# Aprendizaje 05/12/2026 (el dueño: "pueden mejorar los ritmos"): MusicGen arma mejor groove cuando el prompt describe la
+# batería tiempo por tiempo (dónde cae el kick, la caja en 2 y 4, hi-hats en corcheas o semicorcheas, swing) y suena
+# embarrado si se le pide "deep sub bass": se pide "tight punchy bass" y "controlled low end".
 MOODS = {
     'neo-soul': {
         'bpm': 88, 'genero': 'neo-soul / lo-fi urbano',
-        'prompt': 'modern neo-soul lo-fi urban instrumental, {bpm} BPM, warm Rhodes electric piano playing jazzy ninth chords, '
-                  'punchy dusty boom bap drums with a laid-back swing, deep round sub bass, soft vinyl texture, '
-                  'subtle sidechain compression',
+        'prompt': 'modern neo-soul instrumental, {bpm} BPM, tight head-nodding boom bap drum groove, punchy kick on 1 and the '
+                  'and of 2, crisp snappy snare on 2 and 4, swung sixteenth-note hi-hats, warm Rhodes electric piano with '
+                  'jazzy ninth chords, round tight bass guitar, controlled low end',
     },
     'lofi-focus': {
         'bpm': 82, 'genero': 'lo-fi hip hop',
-        'prompt': 'modern lo-fi hip hop beat, {bpm} BPM, warm vinyl Rhodes chords, punchy dusty drums, deep sub bass, '
-                  'soft tape saturation, sidechain compression, calm and focused',
+        'prompt': 'modern lo-fi hip hop beat, {bpm} BPM, steady laid-back drum groove, soft punchy kick, crisp rimshot snare '
+                  'on 2 and 4, swung eighth-note hi-hats, warm Rhodes chords, mellow tight bass, soft tape saturation, '
+                  'controlled low end, calm and focused',
     },
     'energetico': {
         'bpm': 122, 'genero': 'deep house minimalista',
-        'prompt': 'minimal deep house groove, {bpm} BPM, punchy four-on-the-floor kick, crisp shuffled hi-hats, warm rolling '
-                  'bassline, airy chord stabs with sidechain compression, modern club production',
+        'prompt': 'minimal deep house groove, {bpm} BPM, tight punchy four-on-the-floor kick, snappy clap on 2 and 4, crisp '
+                  'open hi-hats on every offbeat, shuffled sixteenth-note shaker, short plucky bassline, airy chord stabs '
+                  'with sidechain pumping, controlled low end, modern club production',
     },
     'urbano': {
         'bpm': 100, 'genero': 'afrobeats suave',
-        'prompt': 'smooth afrobeats instrumental, {bpm} BPM, laid-back log drum groove, warm clean guitar licks, shakers and '
-                  'congas, deep sub bass, modern Afro-pop production',
+        'prompt': 'smooth afrobeats instrumental, {bpm} BPM, bouncy syncopated afrobeats drum pattern, crisp rimshots and '
+                  'claps, busy sixteenth-note shakers and hi-hats, congas, punchy short kick, warm clean guitar licks, '
+                  'tight log drum bass, controlled low end, modern Afro-pop production',
     },
     'inspirador': {
         'bpm': 100, 'genero': 'pop instrumental luminoso',
-        'prompt': 'uplifting modern pop instrumental, {bpm} BPM, bright acoustic guitar and soft grand piano, warm claps, '
-                  'deep bass, feel-good summer vibe',
+        'prompt': 'uplifting modern pop instrumental, {bpm} BPM, driving steady drum beat, punchy kick, bright claps on 2 and '
+                  '4, crisp eighth-note hi-hats, strummed acoustic guitar and soft grand piano, tight bass, feel-good '
+                  'summer vibe, controlled low end',
     },
     'tenso': {
         'bpm': 90, 'genero': 'ambient cinematográfico moderno',
-        'prompt': 'modern cinematic ambient, {bpm} BPM, deep pulsing bass, tense evolving pads, subtle ticking percussion, '
-                  'distant felt piano, building suspense, wide stereo',
+        'prompt': 'modern cinematic suspense instrumental, {bpm} BPM, steady ticking sixteenth-note percussion, tight low '
+                  'tom pulse on every beat, tense evolving pads, pulsing synth bass, distant felt piano, building suspense, '
+                  'wide stereo, controlled low end',
     },
 }
 CIERRE_CALIDAD = 'studio mix, clean modern production, high fidelity, instrumental, trending social media background music'
@@ -179,51 +188,77 @@ def fundidos(x: np.ndarray, segundos: float = 0.5) -> np.ndarray:
     return x
 
 
-# Balance de referencia de una mezcla moderna (medido como en medir()): graves y medios-agudos respecto de los medios.
-GRAVES_SOBRE_MEDIOS_DB = 8.5
-AGUDOS_SOBRE_MEDIOS_DB = -6.0
+# Balance de referencia de una mezcla moderna (medido como en medir()), en dB.
+SUB_SOBRE_GRAVES_DB = -6.0      # sub (<60 Hz) respecto de 60-300 Hz: más arriba, en el celular es barro o nada
+GRAVES_SOBRE_MEDIOS_DB = 8.0    # 60-300 Hz respecto de 300 Hz-3 kHz
+AGUDOS_SOBRE_MEDIOS_DB = -6.0   # 3-16 kHz respecto de 300 Hz-3 kHz
 
 
-def tono_adaptativo(x: np.ndarray) -> tuple[float, float]:
-    """Cuánto corregir graves (<300 Hz) y agudos (>3 kHz) para acercar la toma a una mezcla de radio (±5 dB)."""
+def tono_adaptativo(x: np.ndarray) -> tuple[float, float, float]:
+    """Cuánto corregir sub, graves y agudos para acercar la toma a una mezcla de radio (con topes)."""
     f, p = signal.welch(x.mean(axis=0), fs=SR, nperseg=8192)
     banda = lambda lo, hi: 10 * np.log10(np.sum(p[(f >= lo) & (f < hi)]) + 1e-20)  # noqa: E731
-    medios = banda(300, 3000)
-    graves = float(np.clip(GRAVES_SOBRE_MEDIOS_DB - (banda(20, 300) - medios), -5, 2))
-    agudos = float(np.clip(AGUDOS_SOBRE_MEDIOS_DB - (banda(3000, 16000) - medios), -3, 5))
-    return round(graves, 1), round(agudos, 1)
+    medios, graves = banda(300, 3000), banda(60, 300)
+    sub = float(np.clip(SUB_SOBRE_GRAVES_DB - (banda(20, 60) - graves), -12, 1))
+    grav = float(np.clip(GRAVES_SOBRE_MEDIOS_DB - (graves - medios), -6, 2))
+    agud = float(np.clip(AGUDOS_SOBRE_MEDIOS_DB - (banda(3000, 16000) - medios), -3, 5))
+    return round(sub, 1), round(grav, 1), round(agud, 1)
+
+
+def ecualizar(x: np.ndarray) -> np.ndarray:
+    """Hasta tres pasadas de tono adaptativo: cada una corrige lo que movió la anterior (los estantes se superponen)."""
+    from pedalboard import HighShelfFilter, LowShelfFilter, Pedalboard
+
+    for pasada in range(3):
+        sub, grav, agud = tono_adaptativo(x)
+        if pasada and max(abs(sub), abs(grav), abs(agud)) < 0.5:
+            break
+        x = Pedalboard([
+            LowShelfFilter(cutoff_frequency_hz=65, gain_db=sub, q=0.7),
+            LowShelfFilter(cutoff_frequency_hz=200, gain_db=grav, q=0.7),
+            HighShelfFilter(cutoff_frequency_hz=4500, gain_db=agud, q=0.7),
+        ])(x.astype(np.float32), SR)
+    return x
 
 
 def master(x: np.ndarray, sr_modelo: int, para_voz: bool) -> tuple[np.ndarray, float]:
-    from pedalboard import Compressor, HighpassFilter, HighShelfFilter, LowpassFilter, LowShelfFilter, Pedalboard, PeakFilter
+    from pedalboard import Compressor, HighpassFilter, LowpassFilter, Pedalboard, PeakFilter
 
     g = math.gcd(SR, sr_modelo)
     x = signal.resample_poly(x, SR // g, sr_modelo // g, axis=1)  # 32 kHz → 44,1 kHz
     if x.shape[0] == 1:
         x = np.vstack([x, x])
     x = (x - x.mean(axis=1, keepdims=True)).astype(np.float32)
-    graves_db, agudos_db = tono_adaptativo(x)
-    cadena = Pedalboard([
+    x = Pedalboard([
         HighpassFilter(cutoff_frequency_hz=38),                           # fuera el sub que el celular no reproduce
-        LowShelfFilter(cutoff_frequency_hz=150, gain_db=graves_db, q=0.7),
-        PeakFilter(cutoff_frequency_hz=260, gain_db=1.0, q=0.8),          # calidez: cuerpo en los medios graves
-        HighShelfFilter(cutoff_frequency_hz=4500, gain_db=agudos_db, q=0.7),  # presencia y aire
         LowpassFilter(cutoff_frequency_hz=15800),                         # siseo de cuantización de EnCodec
-        Compressor(threshold_db=-20, ratio=2.0, attack_ms=15, release_ms=180),  # pegamento suave
+    ])(x, SR)
+    x = ecualizar(x)                                                      # sub, graves, presencia y aire
+    cadena = Pedalboard([
+        PeakFilter(cutoff_frequency_hz=260, gain_db=1.0, q=0.8),          # calidez: cuerpo en los medios graves
+        # Compresión de batería: ataque lento deja pasar el golpe (pegada) y el release corto devuelve el aire entre
+        # golpes; así el pulso se marca más que con un "pegamento" lento.
+        Compressor(threshold_db=-18, ratio=2.5, attack_ms=25, release_ms=90),
     ])
     x = cadena(x, SR).astype(np.float64)
     if para_voz:
         x = signal.sosfiltfilt(signal.butter(2, 70, btype='highpass', fs=SR, output='sos'), x, axis=1)
         x = ranura_voz(x)
     objetivo, techo = (-22.0 if para_voz else -14.0), -1.5
-    for _ in range(6):
-        x = x * 10 ** ((objetivo - lufs(x)) / 20)
-        x = limitador(x, techo - 0.3)
-        tp = pico_real(x)
-        if tp > techo:
-            x = x * 10 ** ((techo - 0.05 - tp) / 20)
-        if abs(lufs(x) - objetivo) < 0.3 and pico_real(x) <= techo:
+    # El loudness (BS.1770 casi no cuenta el sub) y el limitador vuelven a inflar el sub de una toma muy grave:
+    # después de nivelar se mide otra vez y, si se pasó, se ecualiza y se nivela de nuevo.
+    for ronda in range(3):
+        for _ in range(6):
+            x = x * 10 ** ((objetivo - lufs(x)) / 20)
+            x = limitador(x, techo - 0.3)
+            tp = pico_real(x)
+            if tp > techo:
+                x = x * 10 ** ((techo - 0.05 - tp) / 20)
+            if abs(lufs(x) - objetivo) < 0.3 and pico_real(x) <= techo:
+                break
+        if ronda == 2 or tono_adaptativo(x)[0] > -2.0:
             break
+        x = ecualizar(x / (np.max(np.abs(x)) + 1e-9) * 0.5).astype(np.float64)
     return x, objetivo
 
 
@@ -259,7 +294,49 @@ def estimar_bpm(mono: np.ndarray) -> float:
     return round(60 * fps / lags[np.argmax(ac[lags])], 1)
 
 
-def medir(x: np.ndarray) -> dict:
+def envolvente_ataques(mono: np.ndarray) -> tuple[np.ndarray, float]:
+    hop = 512
+    _, _, S = signal.stft(mono, fs=SR, nperseg=2048, noverlap=2048 - hop)
+    env = np.maximum(0, np.diff(np.log1p(np.abs(S)), axis=1)).sum(axis=0)
+    return env - env.mean(), SR / hop
+
+
+def pulso(mono: np.ndarray, bpm_pedido: float | None) -> tuple[float, float | None]:
+    """(claridad del pulso 0-1, desvío de tempo en %).
+
+    Claridad: autocorrelación de la envolvente de ataques en 1, 2, 3 y 4 tiempos, sobre la energía total. Un groove
+    marcado y constante repite sus golpes cada tiempo durante toda la toma (≈0,3-0,6); uno flojo o que se desarma, no
+    (<0,2). Si hay BPM pedido se mide en ese tempo (o el doble o la mitad, que se cuentan igual).
+    """
+    env, fps = envolvente_ataques(mono)
+    ac = np.correlate(env, env, 'full')[len(env) - 1:]
+    ac = ac / (ac[0] + 1e-12)
+    candidatos = []
+    if bpm_pedido:
+        for factor in (0.5, 1.0, 2.0):
+            lag = 60 * fps / (bpm_pedido * factor)
+            if 60 * fps / 170 <= lag <= 60 * fps / 60:
+                candidatos.append(lag)
+    else:
+        candidatos = list(np.arange(int(fps * 60 / 160), int(fps * 60 / 70)))
+    mejor, lag_mejor = -1.0, None
+    for lag in candidatos:
+        valores = []
+        for k in range(1, 5):
+            c = int(round(k * lag))
+            if c + 2 < len(ac):
+                valores.append(ac[max(0, c - 2): c + 3].max())  # ±2 cuadros: tolera el swing
+        v = float(np.mean(valores)) if valores else 0.0
+        if v > mejor:
+            mejor, lag_mejor = v, lag
+    desvio = None
+    if bpm_pedido:
+        est = estimar_bpm(mono)
+        desvio = round(100 * min(abs(est * k / bpm_pedido - 1) for k in (0.5, 1, 2)), 1)
+    return round(max(mejor, 0.0), 3), desvio
+
+
+def medir(x: np.ndarray, bpm: float | None = None) -> dict:
     mono = x.mean(axis=0)
     f, p = signal.welch(mono, fs=SR, nperseg=8192)
     tot = np.sum(p[(f >= 20) & (f <= 20000)]) + 1e-20
@@ -275,6 +352,8 @@ def medir(x: np.ndarray) -> dict:
         'bandas_pct': bandas,
         'muestras_recortadas': int(np.sum(np.abs(x) >= 0.999)),
         'bpm_estimado': estimar_bpm(mono),
+        'pulso': pulso(mono, bpm)[0],
+        'desvio_tempo_pct': pulso(mono, bpm)[1],
         'tonalidad_estimada': estimar_tonalidad(mono),
         'segundos': round(x.shape[1] / SR, 2),
     }
@@ -303,6 +382,12 @@ def evaluar(m: dict, plataforma: str, para_voz: bool) -> list[str]:
     b = m['bandas_pct']
     if para_voz and b['medios_voz'] > 30:
         malos.append(f"la zona de la voz tiene {b['medios_voz']} % de la energía (máximo 30 %)")
+    if b['sub'] > 35:
+        malos.append(f"sub excesivo ({b['sub']} % debajo de 60 Hz): retumba en auriculares y no se oye en el celular")
+    if m.get('desvio_tempo_pct') is not None and m['desvio_tempo_pct'] > 8:
+        malos.append(f"fuera de tempo: {m['bpm_estimado']} BPM, {m['desvio_tempo_pct']} % lejos de lo pedido")
+    if m.get('pulso') is not None and m['pulso'] < 0.15:
+        malos.append(f"pulso flojo ({m['pulso']}): el groove no se sostiene")
     if b['sub'] + b['graves'] > 88:
         malos.append('demasiados graves: va a sonar embarrado en el celular')
     if b['agudos'] + b['aire'] < 1.0:
@@ -368,17 +453,17 @@ def main(argv=None) -> int:
     ap.add_argument('--bpm', type=float, help='tempo que se pide en el prompt (MusicGen lo sigue de forma aproximada)')
     ap.add_argument('--duracion', type=float, help='segundos (5 a 30; musicgen-small se entrenó con clips de 30 s)')
     ap.add_argument('--para-voz', action='store_true', help='arreglo despojado, zona 300 Hz-3 kHz despejada, -22 LUFS')
-    ap.add_argument('--modelo', choices=list(MODELOS), default='small')
+    ap.add_argument('--modelo', choices=list(MODELOS), default='stereo-small')  # aprendizaje 05/12: mejor pulso y brillo
     ap.add_argument('--guidance', type=float, default=3.0, help='cuánto se pega al prompt (3 es el valor de Meta)')
     ap.add_argument('--semilla', type=int, help='por defecto sale del nombre: el mismo comando repite la toma')
-    ap.add_argument('--tomas', type=int, default=3, help='tomas que se generan; queda la mejor medida (1 a 4)')
+    ap.add_argument('--tomas', type=int, default=4, help='tomas que se generan; queda la de mejor pulso (1 a 6)')
     ap.add_argument('--uso', help='para qué tipo de video sirve (va al catálogo)')
     ap.add_argument('--medir', type=Path, help='solo mide un .wav y sale')
     ap.add_argument('--no-catalogo', action='store_true')
     a = ap.parse_args(argv)
 
     if a.medir:
-        print(json.dumps(medir(leer_wav(a.medir)), ensure_ascii=False, indent=2))
+        print(json.dumps(medir(leer_wav(a.medir), a.bpm), ensure_ascii=False, indent=2))
         return 0
     if not (a.nombre and a.plataforma and (a.mood or a.prompt)):
         ap.error('faltan --nombre, --plataforma y --mood o --prompt (o usá --medir)')
@@ -399,17 +484,18 @@ def main(argv=None) -> int:
     semilla = a.semilla if a.semilla is not None else int(hashlib.sha256(ident.encode()).hexdigest()[:8], 16)
     print(f'prompt: {prompt}')
 
-    crudos, sr_modelo = generar(prompt, duracion + 0.3, a.modelo, semilla, a.guidance, max(1, min(4, a.tomas)))
+    crudos, sr_modelo = generar(prompt, duracion + 0.3, a.modelo, semilla, a.guidance, max(1, min(6, a.tomas)))
     mejor = None
     for i, crudo in enumerate(crudos):
         x, objetivo = master(crudo, sr_modelo, a.para_voz)
         x = fundidos(x[:, : int(duracion * SR)])
-        mi = medir(x)
+        mi = medir(x, bpm)
         malos = evaluar(mi, a.plataforma, a.para_voz)
         b = mi['bandas_pct']
-        # Menos problemas primero; a igualdad, la de mejor balance (graves no excesivos, algo de brillo).
-        puntaje = (len(malos), abs(b['sub'] + b['graves'] - 75) - 3 * min(b['agudos'] + b['aire'], 6))
-        print(f'· toma {i + 1}: {mi["lufs_integrado"]} LUFS, graves {b["sub"] + b["graves"]:.0f} %, '
+        # Menos problemas primero; a igualdad, la de pulso más marcado y en tempo, con algo de peso al balance.
+        desvio = mi['desvio_tempo_pct'] or 0.0
+        puntaje = (len(malos), -mi['pulso'] + 0.01 * max(0.0, desvio - 3) + 0.002 * abs(b['sub'] + b['graves'] - 75))
+        print(f'· toma {i + 1}: pulso {mi["pulso"]}, tempo {mi["bpm_estimado"]} BPM, sub {b["sub"]:.0f} %, graves {b["sub"] + b["graves"]:.0f} %, '
               f'brillo {b["agudos"] + b["aire"]:.1f} %' + (f' ({"; ".join(malos)})' if malos else ''), flush=True)
         if mejor is None or puntaje < mejor[0]:
             mejor = (puntaje, i, x)
@@ -422,7 +508,7 @@ def main(argv=None) -> int:
     pcm = guardar_wav(wav, x, np.random.default_rng(semilla))
     guardar_mp3(mp3, pcm)
 
-    m = medir(leer_wav(wav))
+    m = medir(leer_wav(wav), bpm)
     problemas = evaluar(m, a.plataforma, a.para_voz)
     print(json.dumps(m, ensure_ascii=False, indent=2))
     print(('✗ no pasa: ' + '; '.join(problemas)) if problemas else '✓ medición técnica ok (falta el oído del dueño)')
