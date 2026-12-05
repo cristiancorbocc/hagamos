@@ -1,0 +1,29 @@
+{
+  "fotos": [
+    {
+      "photo": "/lugares/paseo-la-plaza.webp",
+      "source": "2278×1708",
+      "upscale": 1.12,
+      "mode": "sangre"
+    },
+    {
+      "photo": "/lugares/la-trastienda.webp",
+      "source": "3216×2144",
+      "upscale": 0.46,
+      "mode": "sangre"
+    },
+    {
+      "photo": "/lugares/teatro-vorterix.webp",
+      "source": "2312×1672",
+      "upscale": 0.59,
+      "mode": "sangre"
+    },
+    {
+      "photo": "/lugares/pena-casa-de-la-cultura.webp",
+      "source": "3840×3062",
+      "upscale": 0.32,
+      "mode": "sangre"
+    }
+  ],
+  "maxUpscale": 1.15
+}

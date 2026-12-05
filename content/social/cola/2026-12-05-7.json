@@ -1,0 +1,84 @@
+{
+  "date": "2026-12-05",
+  "publishAt": "18:30",
+  "pillar": "Noche",
+  "estilo": "noche",
+  "link": "https://www.chehagamos.com/agenda/hoy",
+  "sources": [
+    "src/places/places.ts#paseo-la-plaza",
+    "content/curated-events.json#cur-lucas-lauriente-paseo-la-plaza-2026",
+    "src/places/places.ts#la-trastienda",
+    "src/places/places.ts#teatro-vorterix",
+    "content/curated-events.json#cur-mujeres-rock-blues-casa-de-la-cultura-2026"
+  ],
+  "experimento": {
+    "hipotesis": "Un carrusel para armar la salida del grupo, con una sala por placa, se manda más que uno de un solo rubro.",
+    "cambio": "Carrusel de salas para salir en grupo, con cierre que pide mandarlo al chat, a las 18:30"
+  },
+  "slides": [
+    {
+      "kind": "cover",
+      "title": "Sábado a la noche en grupo: stand-up o recital",
+      "subtitle": "Stand-up en Paseo La Plaza, sobre Corrientes",
+      "photo": "/lugares/paseo-la-plaza.webp",
+      "credit": "Foto: Estany3 / Wikimedia Commons (CC BY-SA 3.0)"
+    },
+    {
+      "kind": "item",
+      "title": "La Trastienda Club",
+      "lines": [
+        "Monserrat: sala histórica de recitales de rock, pop y tango.",
+        "Mirá la agenda de hoy en su sitio."
+      ],
+      "photo": "/lugares/la-trastienda.webp",
+      "credit": "Foto: Mandy / Wikimedia Commons (CC BY-SA 2.0)"
+    },
+    {
+      "kind": "item",
+      "title": "Teatro Vorterix",
+      "lines": [
+        "Colegiales: bandas de rock, pop y metal durante todo el año.",
+        "Mirá la agenda de hoy en su sitio."
+      ],
+      "photo": "/lugares/teatro-vorterix.webp",
+      "credit": "Foto: Roberto Fiadone / Wikimedia Commons (CC BY-SA 4.0)"
+    },
+    {
+      "kind": "item",
+      "title": "19 h: mujeres del rock y blues",
+      "lines": [
+        "Casa de la Cultura, Monserrat: Darinka Tejera y Silvana Smaldoni. Entrada gratuita."
+      ],
+      "photo": "/lugares/pena-casa-de-la-cultura.webp",
+      "credit": "Foto: Kaled Naya / Wikimedia Commons (CC BY-SA 3.0)"
+    },
+    {
+      "kind": "closing",
+      "title": "Mandáselo al grupo",
+      "subtitle": "Elijan sala. Más en chehagamos.com"
+    }
+  ],
+  "instagram": {
+    "format": "reel",
+    "caption": "Sábado a la noche en grupo en Buenos Aires: stand-up o recital.\n\n😂 Paseo La Plaza, Corrientes: la mayor cantidad de funciones de stand-up de la ciudad (los sábados, Lucas Lauriente; confirmá el horario)\n🎸 La Trastienda, Monserrat: sala histórica de recitales de rock, pop y tango\n🤘 Teatro Vorterix, Colegiales: bandas de rock, pop y metal\n🎶 19 h, Casa de la Cultura, Monserrat: mujeres del rock y blues, con entrada gratuita\n\n¿Cuál elige el grupo? Mandáselo.\n\nMás en chehagamos.com (link en la bio).\n\n#buenosaires #standup #recitales #quehacerenbuenosaires",
+    "alt": [
+      "Paseo La Plaza, sobre la avenida Corrientes, con el título: Sábado a la noche en grupo, stand-up o recital.",
+      "La Trastienda Club, en Monserrat.",
+      "Teatro Vorterix, en Colegiales.",
+      "Casa de la Cultura, en Monserrat.",
+      "Cierre: mandáselo al grupo. Más en chehagamos.com."
+    ]
+  },
+  "tiktok": {
+    "format": "photo",
+    "title": "Guardalo: stand-up o recital este sábado a la noche",
+    "caption": "Sábado a la noche en Buenos Aires: stand-up en Paseo La Plaza, recitales en La Trastienda y Teatro Vorterix, y a las 19 h mujeres del rock y blues en la Casa de la Cultura. ¿Cuál elige el grupo? Mandáselo. Más en chehagamos.com #buenosaires #standup #recitales"
+  },
+  "youtube": {
+    "title": "Salir en grupo un sábado a la noche en Buenos Aires #Shorts",
+    "description": "Planes para un sábado a la noche en grupo en Buenos Aires: stand-up en Paseo La Plaza (Corrientes), recitales en La Trastienda Club (Monserrat) y Teatro Vorterix (Colegiales), y a las 19 h mujeres del rock y blues en la Casa de la Cultura, con entrada gratuita. Más: https://www.chehagamos.com/agenda/hoy\n\n#buenosaires #standup"
+  },
+  "facebook": {
+    "text": "Sábado a la noche en grupo en Buenos Aires: stand-up o recital.\n\n😂 Paseo La Plaza, Corrientes: la mayor cantidad de funciones de stand-up de la ciudad (los sábados, Lucas Lauriente; confirmá el horario)\n🎸 La Trastienda, Monserrat: sala histórica de recitales de rock, pop y tango\n🤘 Teatro Vorterix, Colegiales: bandas de rock, pop y metal\n🎶 19 h, Casa de la Cultura, Monserrat: mujeres del rock y blues, con entrada gratuita\n\n¿Cuál elige el grupo? https://www.chehagamos.com/agenda/hoy"
+  }
+}
