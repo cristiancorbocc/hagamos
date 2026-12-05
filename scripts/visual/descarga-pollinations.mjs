@@ -10,7 +10,7 @@
 import { descargar } from '../lib/descarga-segura.mjs';
 import { ALLOWED_HOSTS, safeDownload } from '../lib/media-safety.mjs';
 
-export const POLLINATIONS_HOSTS = [...ALLOWED_HOSTS, 'image.pollinations.ai'];
+export const POLLINATIONS_HOSTS = [...ALLOWED_HOSTS, 'image.pollinations.ai', 'gen.pollinations.ai'];
 
 export function descargaPollinations(url, opciones) {
   const headers = { ...(opciones.headers ?? {}) };
@@ -22,7 +22,7 @@ if (process.argv[1]?.endsWith('descarga-pollinations.mjs')) {
   const [url, salida] = process.argv.slice(2);
   try {
     if (!url || !salida) throw new Error('Uso: node scripts/visual/descarga-pollinations.mjs <url> <salida.jpg>');
-    if (new URL(url).hostname !== 'image.pollinations.ai') throw new Error('este ayudante solo baja de image.pollinations.ai');
+    if (!['image.pollinations.ai', 'gen.pollinations.ai'].includes(new URL(url).hostname)) throw new Error('este ayudante solo baja de Pollinations');
     console.log(JSON.stringify(await descargar(url, salida, { download: descargaPollinations })));
   } catch (e) {
     console.log(JSON.stringify({ ok: false, error: e.message }));

@@ -54,7 +54,7 @@ describe('banco visual de Buenos Aires (catálogo)', () => {
     for (const f of catalogo.fuentes) {
       const ia = f.origen === 'ia-pollinations';
       // Pollinations se permite solo para este banco (dueño, 04/12/2026); la lista global del sitio no cambia.
-      expect(checkUrl(f.url_descarga, ia ? ['image.pollinations.ai'] : ALLOWED_HOSTS), f.id).toBeNull();
+      expect(checkUrl(f.url_descarga, ia ? ['image.pollinations.ai', 'gen.pollinations.ai'] : ALLOWED_HOSTS), f.id).toBeNull();
       expect(['pexels', 'wikimedia-commons', 'ia-pollinations'], f.id).toContain(f.origen);
       expect(f.licencia, f.id).not.toMatch(/\b(ND|NC)\b/i);
       if (ia) {

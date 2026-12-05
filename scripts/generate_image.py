@@ -39,6 +39,7 @@ from __future__ import annotations
 
 import argparse
 import json
+import os
 import subprocess
 import sys
 import time
@@ -53,7 +54,11 @@ import ba_visual as bv  # noqa: E402
 from PIL import Image  # noqa: E402
 
 AYUDANTE = bv.RAIZ / "scripts" / "visual" / "descarga-pollinations.mjs"
-BASE = "https://image.pollinations.ai/prompt/"
+# Sin cuenta: la API clásica (gratis, chica y con marca de agua). Con POLLINATIONS_TOKEN (clave sk_ de la cuenta del
+# dueño, enter.pollinations.ai/keys): la API nueva, que es la única que acepta la clave (docs oficiales, 05/12/2026).
+BASE_CLASICA = "https://image.pollinations.ai/prompt/"
+BASE_CUENTA = "https://gen.pollinations.ai/image/"
+BASE = BASE_CUENTA if os.environ.get("POLLINATIONS_TOKEN") else BASE_CLASICA
 CACHE_IA = bv.RAIZ / ".cache" / "banco-visual" / "ia"
 
 LUZ = {
