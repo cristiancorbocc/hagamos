@@ -2,6 +2,27 @@
 
 Mesa de trabajo compartida (cómo se usa: docs/EQUIPO_REDES.md). Cada entrada lleva fecha y firma. Lo de más de 7 días pasa a historial.md.
 
+## ⚠️ PLAN APROBADO POR EL DUEÑO para el sábado 2026-12-05 (obligatorio)
+
+El dueño aprobó esta grilla el 04/12 a la noche ("Espectacular"). La rutina de las 06:00 la sigue tal cual: no cambia temas, turnos ni formatos. Decide solo los lugares de cada lista (siempre del sitio y con fotos que muestren lo que dice el texto), la plantilla y el look que sugiera `variedad.mjs`, y el empaquetado.
+
+| Turno | Archivo | Pieza | Formato | Link |
+|---|---|---|---|---|
+| 08:00 | 2026-12-05-3 | "Desayuno de sábado: 4 cafés de especialidad para arrancar" | Video Remotion `lista` | /lugares/tipo/cafes-de-especialidad |
+| 10:30 | 2026-12-05-5 | "Feria o mercado: a dónde ir esta mañana" | Carrusel en TikTok (placas, `tiktok.format: "photo"`) | /lugares/tipo/ferias-y-mercados |
+| 12:30 | 2026-12-05 | "¿Bodegón o parrilla?" | Video Remotion `versus` con `duelo.pregunta` | /lugares/tipo/bodegones |
+| 15:30 | 2026-12-05-6 | "Qué hay hoy sábado en la agenda" (solo actividades verificadas del 05/12) | Carrusel en TikTok | /agenda/hoy |
+| 17:30 | 2026-12-05-2 | "Birra de sábado: 4 cervecerías por zona" | Video Remotion `lista` | /lugares/tipo/cervecerias |
+| 18:30 | 2026-12-05-7 | Escape rooms y juegos para ir en grupo | Carrusel en TikTok | /lugares/tipo/juegos-y-escape-rooms |
+| 20:30 | 2026-12-05-8 | "5 pizzerías porteñas para esta noche" (elegidas por nosotros, SIN ranking ni números) | Video Remotion `lista` | /lugares/tipo/pizzerias |
+| 22:00 | 2026-12-05-4 | "Sábado tarde: milongas y bares de jazz" | Video Remotion `foco` (un lugar, 4 fotos, 3 datos) | /lugares/tipo/milongas |
+
+Reglas:
+- Para el que vive acá.
+- Nada de "gratis": el 04/12 ya salieron dos.
+- Solo colores de la marca.
+- Si el banco de Pexels no tiene fotos que muestren lo que dice un video, esa parada va como puerta (solo en `lista`). Si no alcanza, la pieza va en placas con fotos del sitio, con el mismo tema y el mismo turno.
+
 ## 2026-12-03
 
 **social-media-manager:** Arranca el equipo. Pedidos del dueño para hoy:

@@ -33,6 +33,7 @@ turnos y publica lo que esté en la cola con el sello de calidad. Se arma primer
 Siempre en las 4 redes. Los cupos de abajo (carruseles, videos, palancas) se ajustan en proporción.
 
 ## 2. Plan del día (una pieza por turno)
+- **Si `content/social/equipo/pizarron.md` tiene un "PLAN APROBADO POR EL DUEÑO" para la fecha, manda sobre todo lo de abajo**: se respetan sus temas, turnos, formatos y links tal cual. El radar y el equipo solo eligen los lugares de cada lista, la plantilla, el look y el empaquetado.
 - **Primero el radar y el director creativo** (dueño, 04/12/2026): `trend-pulse-scanner` (`node scripts/social/radar.mjs`
   + WebSearch → `content/social/radar/<fecha>.md`) decide qué formato creativo F01–F20 va en cada turno, y
   `chehagamos-creative-director` lo baja a cada pieza: `"formatoCreativo"`, `"formato"` (renderizador), `"barrio"` y,
