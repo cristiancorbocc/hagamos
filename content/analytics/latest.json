@@ -1,21 +1,21 @@
 {
-  "generatedAt": "2026-12-04T08:45:46.635Z",
+  "generatedAt": "2026-12-05T08:30:04.848Z",
   "goal": {
     "month": "2026-12",
     "target": 100000,
-    "sessions": 84,
-    "pct": 0.1,
-    "daysElapsed": 3,
-    "daysLeft": 28,
-    "neededPerDay": 3569,
-    "pace7": 28,
-    "projection": 868,
+    "sessions": 343,
+    "pct": 0.3,
+    "daysElapsed": 4,
+    "daysLeft": 27,
+    "neededPerDay": 3691,
+    "pace7": 86,
+    "projection": 2665,
     "onTrack": false,
     "byChannel": {
-      "Direct": 64,
-      "Organic Social": 13,
-      "Unassigned": 6,
-      "Organic Search": 1
+      "Direct": 271,
+      "Organic Social": 42,
+      "Unassigned": 20,
+      "Organic Search": 10
     },
     "daily": [
       {
@@ -28,24 +28,28 @@
       },
       {
         "date": "20261203",
-        "sessions": 42
+        "sessions": 36
+      },
+      {
+        "date": "20261204",
+        "sessions": 265
       }
     ]
   },
   "note": "Datos agregados de GA4. Rangos: hasta ayer. Sin cookies en la UE (modo de consentimiento).",
   "last7": {
-    "activeUsers": 59,
-    "sessions": 79,
-    "screenPageViews": 279,
-    "engagementRate": 0.8607594936708861,
-    "averageSessionDuration": 162.93864343037973
+    "activeUsers": 293,
+    "sessions": 328,
+    "screenPageViews": 929,
+    "engagementRate": 0.9115853658536586,
+    "averageSessionDuration": 73.35341720121951
   },
   "last28": {
-    "activeUsers": 59,
-    "sessions": 79,
-    "screenPageViews": 279,
-    "engagementRate": 0.8607594936708861,
-    "averageSessionDuration": 162.93864343037973
+    "activeUsers": 293,
+    "sessions": 328,
+    "screenPageViews": 929,
+    "engagementRate": 0.9115853658536586,
+    "averageSessionDuration": 73.35341720121951
   },
   "daily": [
     {
@@ -67,36 +71,111 @@
       "date": "20261203",
       "activeUsers": 24,
       "screenPageViews": 141
+    },
+    {
+      "date": "20261204",
+      "activeUsers": 237,
+      "screenPageViews": 650
     }
   ],
   "pages": [
     {
       "pagePath": "/",
-      "screenPageViews": 144,
-      "activeUsers": 47,
-      "userEngagementDuration": 167,
-      "engagementRate": 0.8548387096774194
+      "screenPageViews": 211,
+      "activeUsers": 53,
+      "userEngagementDuration": 265,
+      "engagementRate": 0.8625
     },
     {
-      "pagePath": "/agenda",
-      "screenPageViews": 29,
-      "activeUsers": 7,
-      "userEngagementDuration": 23,
+      "pagePath": "/lugares/teatro-colon.html",
+      "screenPageViews": 69,
+      "activeUsers": 31,
+      "userEngagementDuration": 0,
+      "engagementRate": 0.967741935483871
+    },
+    {
+      "pagePath": "/index.html",
+      "screenPageViews": 68,
+      "activeUsers": 32,
+      "userEngagementDuration": 0,
+      "engagementRate": 0.90625
+    },
+    {
+      "pagePath": "/lugares/tipo/pizzerias.html",
+      "screenPageViews": 67,
+      "activeUsers": 31,
+      "userEngagementDuration": 0,
       "engagementRate": 1
     },
     {
+      "pagePath": "/en/places/teatro-colon.html",
+      "screenPageViews": 66,
+      "activeUsers": 31,
+      "userEngagementDuration": 0,
+      "engagementRate": 1
+    },
+    {
+      "pagePath": "/agenda.html",
+      "screenPageViews": 65,
+      "activeUsers": 32,
+      "userEngagementDuration": 0,
+      "engagementRate": 0.875
+    },
+    {
+      "pagePath": "/lugares.html",
+      "screenPageViews": 62,
+      "activeUsers": 31,
+      "userEngagementDuration": 0,
+      "engagementRate": 0.9032258064516129
+    },
+    {
       "pagePath": "/mapa",
-      "screenPageViews": 18,
-      "activeUsers": 2,
-      "userEngagementDuration": 30,
-      "engagementRate": 0.6666666666666666
+      "screenPageViews": 36,
+      "activeUsers": 4,
+      "userEngagementDuration": 43,
+      "engagementRate": 0.8333333333333334
+    },
+    {
+      "pagePath": "/agenda",
+      "screenPageViews": 33,
+      "activeUsers": 8,
+      "userEngagementDuration": 23,
+      "engagementRate": 0.9
     },
     {
       "pagePath": "/lugares",
-      "screenPageViews": 13,
-      "activeUsers": 6,
+      "screenPageViews": 25,
+      "activeUsers": 7,
+      "userEngagementDuration": 180,
+      "engagementRate": 0.875
+    },
+    {
+      "pagePath": "/lugares/tipo/coctelerias",
+      "screenPageViews": 21,
+      "activeUsers": 11,
       "userEngagementDuration": 0,
-      "engagementRate": 0.6666666666666666
+      "engagementRate": 0.6363636363636364
+    },
+    {
+      "pagePath": "/blog/que-hacer-el-fin-de-semana-largo-de-diciembre-en-buenos-aires",
+      "screenPageViews": 17,
+      "activeUsers": 9,
+      "userEngagementDuration": 7,
+      "engagementRate": 0.7777777777777778
+    },
+    {
+      "pagePath": "/blog/piletas-en-buenos-aires-para-pasar-el-dia",
+      "screenPageViews": 14,
+      "activeUsers": 6,
+      "userEngagementDuration": 677,
+      "engagementRate": 1
+    },
+    {
+      "pagePath": "/guardadas",
+      "screenPageViews": 12,
+      "activeUsers": 4,
+      "userEngagementDuration": 19,
+      "engagementRate": 1
     },
     {
       "pagePath": "/arma-tu-salida",
@@ -107,17 +186,73 @@
     },
     {
       "pagePath": "/en",
-      "screenPageViews": 8,
+      "screenPageViews": 10,
       "activeUsers": 3,
-      "userEngagementDuration": 38,
+      "userEngagementDuration": 48,
       "engagementRate": 1
     },
     {
+      "pagePath": "/lugares/tipo/pizzerias",
+      "screenPageViews": 10,
+      "activeUsers": 2,
+      "userEngagementDuration": 0,
+      "engagementRate": 0.5
+    },
+    {
       "pagePath": "/ideas",
-      "screenPageViews": 7,
+      "screenPageViews": 9,
       "activeUsers": 4,
-      "userEngagementDuration": 136,
+      "userEngagementDuration": 149,
+      "engagementRate": 0.8
+    },
+    {
+      "pagePath": "/agenda/este-finde",
+      "screenPageViews": 8,
+      "activeUsers": 4,
+      "userEngagementDuration": 17,
       "engagementRate": 1
+    },
+    {
+      "pagePath": "/blog/que-hacer-un-dia-de-calor-en-buenos-aires",
+      "screenPageViews": 8,
+      "activeUsers": 4,
+      "userEngagementDuration": 0,
+      "engagementRate": 1
+    },
+    {
+      "pagePath": "/escapadas",
+      "screenPageViews": 8,
+      "activeUsers": 1,
+      "userEngagementDuration": 0,
+      "engagementRate": 1
+    },
+    {
+      "pagePath": "/agenda/gratis",
+      "screenPageViews": 6,
+      "activeUsers": 3,
+      "userEngagementDuration": 0,
+      "engagementRate": 1
+    },
+    {
+      "pagePath": "/buscar",
+      "screenPageViews": 6,
+      "activeUsers": 1,
+      "userEngagementDuration": 26,
+      "engagementRate": 1
+    },
+    {
+      "pagePath": "/lugares/teatro-colon",
+      "screenPageViews": 5,
+      "activeUsers": 3,
+      "userEngagementDuration": 7,
+      "engagementRate": 0.6666666666666666
+    },
+    {
+      "pagePath": "/agenda/ct-12d2ma0",
+      "screenPageViews": 4,
+      "activeUsers": 1,
+      "userEngagementDuration": 0,
+      "engagementRate": 0
     },
     {
       "pagePath": "/agenda/cur-el-cascanueces-colon-2026",
@@ -125,13 +260,6 @@
       "activeUsers": 2,
       "userEngagementDuration": 0,
       "engagementRate": 1
-    },
-    {
-      "pagePath": "/agenda/este-finde",
-      "screenPageViews": 4,
-      "activeUsers": 2,
-      "userEngagementDuration": 0,
-      "engagementRate": 0.5
     },
     {
       "pagePath": "/blog",
@@ -148,6 +276,13 @@
       "engagementRate": 1
     },
     {
+      "pagePath": "/en/places/teatro-colon",
+      "screenPageViews": 4,
+      "activeUsers": 1,
+      "userEngagementDuration": 0,
+      "engagementRate": 1
+    },
+    {
       "pagePath": "/familia",
       "screenPageViews": 4,
       "activeUsers": 1,
@@ -155,10 +290,17 @@
       "engagementRate": 1
     },
     {
-      "pagePath": "/guardadas",
+      "pagePath": "/lugares/rosedal",
       "screenPageViews": 4,
       "activeUsers": 2,
-      "userEngagementDuration": 4,
+      "userEngagementDuration": 0,
+      "engagementRate": 1
+    },
+    {
+      "pagePath": "/quienes-somos",
+      "screenPageViews": 4,
+      "activeUsers": 2,
+      "userEngagementDuration": 16,
       "engagementRate": 1
     },
     {
@@ -169,7 +311,35 @@
       "engagementRate": 1
     },
     {
+      "pagePath": "/agenda/categoria/teatro",
+      "screenPageViews": 2,
+      "activeUsers": 1,
+      "userEngagementDuration": 0,
+      "engagementRate": 1
+    },
+    {
+      "pagePath": "/agenda/cur-feliz-palermo-navidad-2026",
+      "screenPageViews": 2,
+      "activeUsers": 1,
+      "userEngagementDuration": 0,
+      "engagementRate": 1
+    },
+    {
+      "pagePath": "/agenda/cur-nadia-larcher-santiago-arias-vinilo",
+      "screenPageViews": 2,
+      "activeUsers": 1,
+      "userEngagementDuration": 25,
+      "engagementRate": 1
+    },
+    {
       "pagePath": "/agenda/diciembre-2026",
+      "screenPageViews": 2,
+      "activeUsers": 1,
+      "userEngagementDuration": 0,
+      "engagementRate": 1
+    },
+    {
+      "pagePath": "/barrios/palermo",
       "screenPageViews": 2,
       "activeUsers": 1,
       "userEngagementDuration": 0,
@@ -190,10 +360,31 @@
       "engagementRate": 1
     },
     {
-      "pagePath": "/blog/piletas-en-buenos-aires-para-pasar-el-dia",
+      "pagePath": "/blog/que-hacer-gratis-en-buenos-aires",
       "screenPageViews": 2,
       "activeUsers": 1,
-      "userEngagementDuration": 28,
+      "userEngagementDuration": 0,
+      "engagementRate": 1
+    },
+    {
+      "pagePath": "/en/places",
+      "screenPageViews": 2,
+      "activeUsers": 1,
+      "userEngagementDuration": 0,
+      "engagementRate": 0
+    },
+    {
+      "pagePath": "/en/places/la-cabrera",
+      "screenPageViews": 2,
+      "activeUsers": 1,
+      "userEngagementDuration": 0,
+      "engagementRate": 0
+    },
+    {
+      "pagePath": "/escapadas/chascomus",
+      "screenPageViews": 2,
+      "activeUsers": 1,
+      "userEngagementDuration": 0,
       "engagementRate": 1
     },
     {
@@ -204,7 +395,42 @@
       "engagementRate": 1
     },
     {
+      "pagePath": "/lugares/el-fortin",
+      "screenPageViews": 2,
+      "activeUsers": 1,
+      "userEngagementDuration": 10,
+      "engagementRate": 1
+    },
+    {
       "pagePath": "/lugares/guerrin",
+      "screenPageViews": 2,
+      "activeUsers": 1,
+      "userEngagementDuration": 0,
+      "engagementRate": 1
+    },
+    {
+      "pagePath": "/lugares/las-violetas",
+      "screenPageViews": 2,
+      "activeUsers": 1,
+      "userEngagementDuration": 4,
+      "engagementRate": 1
+    },
+    {
+      "pagePath": "/lugares/tipo/bares-de-jazz",
+      "screenPageViews": 2,
+      "activeUsers": 1,
+      "userEngagementDuration": 0,
+      "engagementRate": 0
+    },
+    {
+      "pagePath": "/lugares/tipo/bares-notables",
+      "screenPageViews": 2,
+      "activeUsers": 1,
+      "userEngagementDuration": 0,
+      "engagementRate": 1
+    },
+    {
+      "pagePath": "/lugares/tipo/heladerias",
       "screenPageViews": 2,
       "activeUsers": 1,
       "userEngagementDuration": 0,
@@ -218,6 +444,13 @@
       "engagementRate": 1
     },
     {
+      "pagePath": "/privacidad",
+      "screenPageViews": 2,
+      "activeUsers": 1,
+      "userEngagementDuration": 0,
+      "engagementRate": 1
+    },
+    {
       "pagePath": "/que-plan-va-con-vos",
       "screenPageViews": 2,
       "activeUsers": 1,
@@ -225,15 +458,15 @@
       "engagementRate": 1
     },
     {
-      "pagePath": "/quienes-somos",
+      "pagePath": "/recorridos/san-telmo-y-la-boca",
       "screenPageViews": 2,
       "activeUsers": 1,
-      "userEngagementDuration": 4,
+      "userEngagementDuration": 0,
       "engagementRate": 1
     },
     {
-      "pagePath": "/recorridos/san-telmo-y-la-boca",
-      "screenPageViews": 2,
+      "pagePath": "/agenda/feriado-8-de-diciembre",
+      "screenPageViews": 1,
       "activeUsers": 1,
       "userEngagementDuration": 0,
       "engagementRate": 1
@@ -249,15 +482,87 @@
   "landings": [
     {
       "landingPage": "/",
-      "sessions": 61,
-      "engagementRate": 0.8524590163934426,
-      "bounceRate": 0.14754098360655737
+      "sessions": 79,
+      "engagementRate": 0.8607594936708861,
+      "bounceRate": 0.13924050632911392
+    },
+    {
+      "landingPage": "/agenda.html",
+      "sessions": 32,
+      "engagementRate": 0.875,
+      "bounceRate": 0.125
+    },
+    {
+      "landingPage": "/index.html",
+      "sessions": 32,
+      "engagementRate": 0.90625,
+      "bounceRate": 0.09375
+    },
+    {
+      "landingPage": "/en/places/teatro-colon.html",
+      "sessions": 31,
+      "engagementRate": 1,
+      "bounceRate": 0
+    },
+    {
+      "landingPage": "/lugares.html",
+      "sessions": 31,
+      "engagementRate": 0.9032258064516129,
+      "bounceRate": 0.0967741935483871
+    },
+    {
+      "landingPage": "/lugares/teatro-colon.html",
+      "sessions": 31,
+      "engagementRate": 0.967741935483871,
+      "bounceRate": 0.03225806451612903
+    },
+    {
+      "landingPage": "/lugares/tipo/pizzerias.html",
+      "sessions": 31,
+      "engagementRate": 1,
+      "bounceRate": 0
+    },
+    {
+      "landingPage": "/lugares/tipo/coctelerias",
+      "sessions": 11,
+      "engagementRate": 0.6363636363636364,
+      "bounceRate": 0.36363636363636365
+    },
+    {
+      "landingPage": "/blog/que-hacer-el-fin-de-semana-largo-de-diciembre-en-buenos-aires",
+      "sessions": 9,
+      "engagementRate": 0.7777777777777778,
+      "bounceRate": 0.2222222222222222
+    },
+    {
+      "landingPage": "/blog/piletas-en-buenos-aires-para-pasar-el-dia",
+      "sessions": 6,
+      "engagementRate": 1,
+      "bounceRate": 0
     },
     {
       "landingPage": "/lugares",
+      "sessions": 5,
+      "engagementRate": 0.8,
+      "bounceRate": 0.2
+    },
+    {
+      "landingPage": "/agenda/este-finde",
       "sessions": 4,
-      "engagementRate": 0.75,
-      "bounceRate": 0.25
+      "engagementRate": 1,
+      "bounceRate": 0
+    },
+    {
+      "landingPage": "/blog/que-hacer-un-dia-de-calor-en-buenos-aires",
+      "sessions": 4,
+      "engagementRate": 1,
+      "bounceRate": 0
+    },
+    {
+      "landingPage": "/agenda/gratis",
+      "sessions": 3,
+      "engagementRate": 1,
+      "bounceRate": 0
     },
     {
       "landingPage": "/arma-tu-salida",
@@ -266,16 +571,22 @@
       "bounceRate": 0
     },
     {
-      "landingPage": "/agenda/este-finde",
-      "sessions": 2,
-      "engagementRate": 0.5,
-      "bounceRate": 0.5
+      "landingPage": "/lugares/teatro-colon",
+      "sessions": 3,
+      "engagementRate": 0.6666666666666666,
+      "bounceRate": 0.3333333333333333
     },
     {
       "landingPage": "/mapa",
+      "sessions": 3,
+      "engagementRate": 1,
+      "bounceRate": 0
+    },
+    {
+      "landingPage": "",
       "sessions": 2,
-      "engagementRate": 0.5,
-      "bounceRate": 0.5
+      "engagementRate": 0,
+      "bounceRate": 1
     },
     {
       "landingPage": "/recorridos/puerto-madero-y-costanera-sur",
@@ -296,13 +607,13 @@
       "bounceRate": 0
     },
     {
-      "landingPage": "/barrios/san-telmo",
+      "landingPage": "/agenda/cur-nadia-larcher-santiago-arias-vinilo",
       "sessions": 1,
       "engagementRate": 1,
       "bounceRate": 0
     },
     {
-      "landingPage": "/blog/piletas-en-buenos-aires-para-pasar-el-dia",
+      "landingPage": "/barrios/san-telmo",
       "sessions": 1,
       "engagementRate": 1,
       "bounceRate": 0
@@ -320,37 +631,59 @@
       "bounceRate": 0
     },
     {
-      "landingPage": "/lugares/tres-monos",
+      "landingPage": "/lugares/rosedal",
       "sessions": 1,
-      "engagementRate": 0,
-      "bounceRate": 1
+      "engagementRate": 1,
+      "bounceRate": 0
+    },
+    {
+      "landingPage": "/privacidad",
+      "sessions": 1,
+      "engagementRate": 1,
+      "bounceRate": 0
+    },
+    {
+      "landingPage": "/quienes-somos",
+      "sessions": 1,
+      "engagementRate": 1,
+      "bounceRate": 0
     }
   ],
   "events": [
     {
       "eventName": "page_view",
-      "eventCount": 279,
-      "totalUsers": 59
+      "eventCount": 929,
+      "totalUsers": 293
     },
     {
       "eventName": "session_start",
-      "eventCount": 79,
-      "totalUsers": 59
+      "eventCount": 324,
+      "totalUsers": 290
     },
     {
       "eventName": "first_visit",
-      "eventCount": 59,
-      "totalUsers": 59
+      "eventCount": 290,
+      "totalUsers": 290
     },
     {
       "eventName": "scroll",
-      "eventCount": 39,
-      "totalUsers": 18
+      "eventCount": 88,
+      "totalUsers": 31
     },
     {
       "eventName": "user_engagement",
-      "eventCount": 12,
-      "totalUsers": 12
+      "eventCount": 35,
+      "totalUsers": 26
+    },
+    {
+      "eventName": "blog_read_50",
+      "eventCount": 5,
+      "totalUsers": 5
+    },
+    {
+      "eventName": "blog_read_100",
+      "eventCount": 4,
+      "totalUsers": 4
     },
     {
       "eventName": "generate_plans",
@@ -358,12 +691,37 @@
       "totalUsers": 1
     },
     {
+      "eventName": "save_plan",
+      "eventCount": 3,
+      "totalUsers": 2
+    },
+    {
       "eventName": "agenda_filter",
       "eventCount": 2,
       "totalUsers": 2
     },
     {
-      "eventName": "blog_read_50",
+      "eventName": "no_results",
+      "eventCount": 2,
+      "totalUsers": 1
+    },
+    {
+      "eventName": "share",
+      "eventCount": 2,
+      "totalUsers": 2
+    },
+    {
+      "eventName": "site_search",
+      "eventCount": 2,
+      "totalUsers": 1
+    },
+    {
+      "eventName": "click",
+      "eventCount": 1,
+      "totalUsers": 1
+    },
+    {
+      "eventName": "compartir_whatsapp",
       "eventCount": 1,
       "totalUsers": 1
     },
@@ -373,12 +731,17 @@
       "totalUsers": 1
     },
     {
-      "eventName": "map_pick",
+      "eventName": "form_start",
       "eventCount": 1,
       "totalUsers": 1
     },
     {
-      "eventName": "share",
+      "eventName": "guardar",
+      "eventCount": 1,
+      "totalUsers": 1
+    },
+    {
+      "eventName": "map_pick",
       "eventCount": 1,
       "totalUsers": 1
     },
@@ -390,14 +753,14 @@
   ],
   "devices": [
     {
-      "deviceCategory": "desktop",
-      "activeUsers": 36,
-      "engagementRate": 0.7872340425531915
+      "deviceCategory": "mobile",
+      "activeUsers": 236,
+      "engagementRate": 0.9429657794676806
     },
     {
-      "deviceCategory": "mobile",
-      "activeUsers": 25,
-      "engagementRate": 0.9743589743589743
+      "deviceCategory": "desktop",
+      "activeUsers": 60,
+      "engagementRate": 0.8205128205128205
     },
     {
       "deviceCategory": "smart tv",
@@ -408,22 +771,22 @@
   "channels": [
     {
       "sessionDefaultChannelGroup": "Direct",
-      "sessions": 65,
-      "engagementRate": 0.8615384615384616
+      "sessions": 272,
+      "engagementRate": 0.9264705882352942
     },
     {
       "sessionDefaultChannelGroup": "Organic Social",
-      "sessions": 13,
-      "engagementRate": 0.8461538461538461
+      "sessions": 42,
+      "engagementRate": 0.8809523809523809
     },
     {
       "sessionDefaultChannelGroup": "Unassigned",
-      "sessions": 6,
+      "sessions": 20,
       "engagementRate": 0
     },
     {
       "sessionDefaultChannelGroup": "Organic Search",
-      "sessions": 1,
+      "sessions": 10,
       "engagementRate": 1
     }
   ],
@@ -431,9 +794,9 @@
     "range": "últimos 28 días, hasta ayer",
     "byNetwork": {
       "facebook": {
-        "sessions": 13,
-        "engagedSessions": 11,
-        "screenPageViews": 26
+        "sessions": 42,
+        "engagedSessions": 37,
+        "screenPageViews": 81
       }
     },
     "rows": [
@@ -463,9 +826,9 @@
         "campaign": null,
         "landingPage": "/lugares",
         "sessions": 3,
-        "engagedSessions": 2,
-        "pagesPerSession": 1.7,
-        "avgSeconds": 4
+        "engagedSessions": 3,
+        "pagesPerSession": 2,
+        "avgSeconds": 5
       },
       {
         "date": "2026-12-03",
@@ -503,14 +866,145 @@
         "campaign": null,
         "landingPage": "/agenda/este-finde",
         "sessions": 2,
-        "engagedSessions": 1,
+        "engagedSessions": 2,
+        "pagesPerSession": 2,
+        "avgSeconds": 5
+      },
+      {
+        "date": "2026-12-04",
+        "network": "facebook",
+        "campaign": "pagina",
+        "landingPage": "/lugares/tipo/coctelerias",
+        "sessions": 5,
+        "engagedSessions": 4,
+        "pagesPerSession": 1.8,
+        "avgSeconds": 3
+      },
+      {
+        "date": "2026-12-04",
+        "network": "facebook",
+        "campaign": "pagina",
+        "landingPage": "/blog/que-hacer-el-fin-de-semana-largo-de-diciembre-en-buenos-aires",
+        "sessions": 4,
+        "engagedSessions": 3,
+        "pagesPerSession": 1.8,
+        "avgSeconds": 4
+      },
+      {
+        "date": "2026-12-04",
+        "network": "facebook",
+        "campaign": null,
+        "landingPage": "/lugares/tipo/coctelerias",
+        "sessions": 6,
+        "engagedSessions": 3,
         "pagesPerSession": 1.5,
         "avgSeconds": 3
+      },
+      {
+        "date": "2026-12-04",
+        "network": "facebook",
+        "campaign": "pagina",
+        "landingPage": "/blog/que-hacer-un-dia-de-calor-en-buenos-aires",
+        "sessions": 2,
+        "engagedSessions": 2,
+        "pagesPerSession": 2,
+        "avgSeconds": 6
+      },
+      {
+        "date": "2026-12-04",
+        "network": "facebook",
+        "campaign": "pagina",
+        "landingPage": "/lugares/teatro-colon",
+        "sessions": 2,
+        "engagedSessions": 2,
+        "pagesPerSession": 2,
+        "avgSeconds": 18
+      },
+      {
+        "date": "2026-12-04",
+        "network": "facebook",
+        "campaign": null,
+        "landingPage": "/blog/que-hacer-el-fin-de-semana-largo-de-diciembre-en-buenos-aires",
+        "sessions": 4,
+        "engagedSessions": 4,
+        "pagesPerSession": 2,
+        "avgSeconds": 11
+      },
+      {
+        "date": "2026-12-04",
+        "network": "facebook",
+        "campaign": null,
+        "landingPage": "/agenda/gratis",
+        "sessions": 3,
+        "engagedSessions": 3,
+        "pagesPerSession": 2,
+        "avgSeconds": 5
+      },
+      {
+        "date": "2026-12-04",
+        "network": "facebook",
+        "campaign": "pagina",
+        "landingPage": "/mapa",
+        "sessions": 1,
+        "engagedSessions": 1,
+        "pagesPerSession": 2,
+        "avgSeconds": 6
+      },
+      {
+        "date": "2026-12-04",
+        "network": "facebook",
+        "campaign": null,
+        "landingPage": "/blog/que-hacer-un-dia-de-calor-en-buenos-aires",
+        "sessions": 2,
+        "engagedSessions": 2,
+        "pagesPerSession": 2,
+        "avgSeconds": 6
       }
     ]
   },
-  "noResults": [],
+  "noResults": [
+    {
+      "pagePath": "/buscar",
+      "eventCount": 2
+    }
+  ],
   "blogPosts": [
+    {
+      "slug": "que-hacer-el-fin-de-semana-largo-de-diciembre-en-buenos-aires",
+      "tags": [
+        "temporada"
+      ],
+      "views": 17,
+      "users": 9,
+      "readHalfPct": 0,
+      "readEndPct": 0
+    },
+    {
+      "slug": "piletas-en-buenos-aires-para-pasar-el-dia",
+      "tags": [
+        "temporada",
+        "familia"
+      ],
+      "views": 14,
+      "users": 6,
+      "blog_read_50": 5,
+      "blog_read_100": 3,
+      "toc_click": 1,
+      "readHalfPct": 36,
+      "readEndPct": 21
+    },
+    {
+      "slug": "que-hacer-un-dia-de-calor-en-buenos-aires",
+      "tags": [
+        "bajo-techo",
+        "temporada",
+        "familia"
+      ],
+      "views": 8,
+      "users": 4,
+      "readHalfPct": 0,
+      "readEndPct": 0
+    },
     {
       "slug": "que-hacer-un-domingo-en-buenos-aires",
       "tags": [
@@ -536,26 +1030,40 @@
       "readEndPct": 0
     },
     {
-      "slug": "piletas-en-buenos-aires-para-pasar-el-dia",
+      "slug": "que-hacer-gratis-en-buenos-aires",
       "tags": [
-        "temporada",
-        "familia"
+        "gratis"
       ],
       "views": 2,
       "users": 1,
-      "blog_read_50": 1,
-      "toc_click": 1,
-      "readHalfPct": 50,
-      "readEndPct": 0
+      "blog_read_100": 1,
+      "readHalfPct": 0,
+      "readEndPct": 50
     }
   ],
   "blogTags": [
     {
-      "tag": "gratis",
+      "tag": "temporada",
+      "posts": 3,
+      "views": 39,
+      "readEnd": 3,
+      "viewsPerPost": 13,
+      "readEndPct": 8
+    },
+    {
+      "tag": "familia",
+      "posts": 2,
+      "views": 22,
+      "readEnd": 3,
+      "viewsPerPost": 11,
+      "readEndPct": 14
+    },
+    {
+      "tag": "bajo-techo",
       "posts": 1,
-      "views": 4,
+      "views": 8,
       "readEnd": 0,
-      "viewsPerPost": 4,
+      "viewsPerPost": 8,
       "readEndPct": 0
     },
     {
@@ -565,6 +1073,14 @@
       "readEnd": 0,
       "viewsPerPost": 4,
       "readEndPct": 0
+    },
+    {
+      "tag": "gratis",
+      "posts": 2,
+      "views": 6,
+      "readEnd": 1,
+      "viewsPerPost": 3,
+      "readEndPct": 17
     },
     {
       "tag": "amigos",
@@ -589,28 +1105,117 @@
       "readEnd": 0,
       "viewsPerPost": 2,
       "readEndPct": 0
-    },
-    {
-      "tag": "temporada",
-      "posts": 1,
-      "views": 2,
-      "readEnd": 0,
-      "viewsPerPost": 2,
-      "readEndPct": 0
-    },
-    {
-      "tag": "familia",
-      "posts": 1,
-      "views": 2,
-      "readEnd": 0,
-      "viewsPerPost": 2,
-      "readEndPct": 0
     }
   ],
   "topicPages": [],
   "searchConsole": {
-    "range": "2026-11-04 a 2026-12-02",
+    "range": "2026-11-05 a 2026-12-03",
     "queries": [
+      {
+        "query": "actividades divertidas en pareja",
+        "clicks": 0,
+        "impressions": 1,
+        "ctr": 0,
+        "position": 71
+      },
+      {
+        "query": "barrio la boca",
+        "clicks": 0,
+        "impressions": 1,
+        "ctr": 0,
+        "position": 87
+      },
+      {
+        "query": "barrios buenos aires",
+        "clicks": 0,
+        "impressions": 1,
+        "ctr": 0,
+        "position": 65
+      },
+      {
+        "query": "barrios de buenos aires",
+        "clicks": 0,
+        "impressions": 1,
+        "ctr": 0,
+        "position": 89
+      },
+      {
+        "query": "buenos aires bus amarillo",
+        "clicks": 0,
+        "impressions": 1,
+        "ctr": 0,
+        "position": 10
+      },
+      {
+        "query": "bus turistico buenos aires",
+        "clicks": 0,
+        "impressions": 1,
+        "ctr": 0,
+        "position": 12
+      },
+      {
+        "query": "caballito capital federal",
+        "clicks": 0,
+        "impressions": 1,
+        "ctr": 0,
+        "position": 66
+      },
+      {
+        "query": "cancha de boca juniors ubicacion",
+        "clicks": 0,
+        "impressions": 1,
+        "ctr": 0,
+        "position": 70
+      },
+      {
+        "query": "centro cultural recoleta buenos aires",
+        "clicks": 0,
+        "impressions": 1,
+        "ctr": 0,
+        "position": 52
+      },
+      {
+        "query": "centro recoleta",
+        "clicks": 0,
+        "impressions": 2,
+        "ctr": 0,
+        "position": 41.5
+      },
+      {
+        "query": "che catedral",
+        "clicks": 0,
+        "impressions": 1,
+        "ctr": 0,
+        "position": 11
+      },
+      {
+        "query": "club del escape",
+        "clicks": 0,
+        "impressions": 1,
+        "ctr": 0,
+        "position": 52
+      },
+      {
+        "query": "club del escape palermo",
+        "clicks": 0,
+        "impressions": 1,
+        "ctr": 0,
+        "position": 11
+      },
+      {
+        "query": "club homero manzi",
+        "clicks": 0,
+        "impressions": 1,
+        "ctr": 0,
+        "position": 68
+      },
+      {
+        "query": "cosas para hacer en pareja",
+        "clicks": 0,
+        "impressions": 1,
+        "ctr": 0,
+        "position": 63
+      },
       {
         "query": "costanera sur",
         "clicks": 0,
@@ -619,11 +1224,74 @@
         "position": 55
       },
       {
-        "query": "el rosedal",
+        "query": "el preferido de palermo",
         "clicks": 0,
         "impressions": 1,
         "ctr": 0,
-        "position": 56
+        "position": 49
+      },
+      {
+        "query": "el rosedal",
+        "clicks": 0,
+        "impressions": 2,
+        "ctr": 0,
+        "position": 32
+      },
+      {
+        "query": "el rosedal buenos aires",
+        "clicks": 0,
+        "impressions": 1,
+        "ctr": 0,
+        "position": 60
+      },
+      {
+        "query": "escape room palermo",
+        "clicks": 0,
+        "impressions": 1,
+        "ctr": 0,
+        "position": 33
+      },
+      {
+        "query": "feira de san telmo",
+        "clicks": 0,
+        "impressions": 1,
+        "ctr": 0,
+        "position": 20
+      },
+      {
+        "query": "feria de san telmo buenos aires",
+        "clicks": 0,
+        "impressions": 1,
+        "ctr": 0,
+        "position": 53
+      },
+      {
+        "query": "feria san telmo",
+        "clicks": 0,
+        "impressions": 1,
+        "ctr": 0,
+        "position": 20
+      },
+      {
+        "query": "feria san telmo horario",
+        "clicks": 0,
+        "impressions": 1,
+        "ctr": 0,
+        "position": 61
+      },
+      {
+        "query": "hasta que hora es la comic con",
+        "clicks": 0,
+        "impressions": 1,
+        "ctr": 0,
+        "position": 11
+      },
+      {
+        "query": "horario feria san telmo",
+        "clicks": 0,
+        "impressions": 1,
+        "ctr": 0,
+        "position": 57
       },
       {
         "query": "hot wheels city experience",
@@ -645,29 +1313,421 @@
         "impressions": 1,
         "ctr": 0,
         "position": 10
+      },
+      {
+        "query": "hot wheels experiencia",
+        "clicks": 0,
+        "impressions": 1,
+        "ctr": 0,
+        "position": 11
+      },
+      {
+        "query": "hoy en buenos aires que hacer",
+        "clicks": 0,
+        "impressions": 1,
+        "ctr": 0,
+        "position": 91
+      },
+      {
+        "query": "jardin japones palermo",
+        "clicks": 0,
+        "impressions": 1,
+        "ctr": 0,
+        "position": 52
+      },
+      {
+        "query": "la biela buenos aires",
+        "clicks": 0,
+        "impressions": 1,
+        "ctr": 0,
+        "position": 59
+      },
+      {
+        "query": "la casa de bluey",
+        "clicks": 0,
+        "impressions": 3,
+        "ctr": 0,
+        "position": 10
+      },
+      {
+        "query": "la ratonera teatro liceo horarios",
+        "clicks": 0,
+        "impressions": 3,
+        "ctr": 0,
+        "position": 10
+      },
+      {
+        "query": "lista de planes para hacer en pareja",
+        "clicks": 0,
+        "impressions": 1,
+        "ctr": 0,
+        "position": 98
+      },
+      {
+        "query": "lo que el rio hace",
+        "clicks": 0,
+        "impressions": 1,
+        "ctr": 0,
+        "position": 56
+      },
+      {
+        "query": "lo que el rio hace teatro",
+        "clicks": 0,
+        "impressions": 3,
+        "ctr": 0,
+        "position": 10.7
+      },
+      {
+        "query": "mercado de san telmo",
+        "clicks": 0,
+        "impressions": 3,
+        "ctr": 0,
+        "position": 16.3
+      },
+      {
+        "query": "mercado del progreso",
+        "clicks": 0,
+        "impressions": 2,
+        "ctr": 0,
+        "position": 52.5
+      },
+      {
+        "query": "mercado san telmo",
+        "clicks": 0,
+        "impressions": 1,
+        "ctr": 0,
+        "position": 26
+      },
+      {
+        "query": "museo de boca juniors",
+        "clicks": 0,
+        "impressions": 1,
+        "ctr": 0,
+        "position": 67
+      },
+      {
+        "query": "museo de ciencias",
+        "clicks": 0,
+        "impressions": 1,
+        "ctr": 0,
+        "position": 65
+      },
+      {
+        "query": "museo de ciencias naturales",
+        "clicks": 0,
+        "impressions": 1,
+        "ctr": 0,
+        "position": 46
+      },
+      {
+        "query": "museo participativo de ciencias - prohibido no tocar fotos",
+        "clicks": 0,
+        "impressions": 1,
+        "ctr": 0,
+        "position": 60
+      },
+      {
+        "query": "omnibus turistico buenos aires",
+        "clicks": 0,
+        "impressions": 2,
+        "ctr": 0,
+        "position": 10.5
+      },
+      {
+        "query": "palermo cosas para hacer",
+        "clicks": 0,
+        "impressions": 1,
+        "ctr": 0,
+        "position": 71
+      },
+      {
+        "query": "palermo jardin japones",
+        "clicks": 0,
+        "impressions": 1,
+        "ctr": 0,
+        "position": 69
+      },
+      {
+        "query": "palermo que hacer",
+        "clicks": 0,
+        "impressions": 1,
+        "ctr": 0,
+        "position": 38
+      },
+      {
+        "query": "parque norte piletas cuando abren",
+        "clicks": 0,
+        "impressions": 1,
+        "ctr": 0,
+        "position": 12
+      },
+      {
+        "query": "parque norte temporada de pileta 2027",
+        "clicks": 0,
+        "impressions": 1,
+        "ctr": 0,
+        "position": 9
+      },
+      {
+        "query": "plan de domingo en pareja",
+        "clicks": 0,
+        "impressions": 1,
+        "ctr": 0,
+        "position": 75
+      },
+      {
+        "query": "planes divertidos para hacer en pareja",
+        "clicks": 0,
+        "impressions": 1,
+        "ctr": 0,
+        "position": 58
+      },
+      {
+        "query": "planes en pareja",
+        "clicks": 0,
+        "impressions": 1,
+        "ctr": 0,
+        "position": 91
+      },
+      {
+        "query": "planes en pareja originales",
+        "clicks": 0,
+        "impressions": 1,
+        "ctr": 0,
+        "position": 64
+      },
+      {
+        "query": "planes originales para hacer en pareja",
+        "clicks": 0,
+        "impressions": 1,
+        "ctr": 0,
+        "position": 60
+      },
+      {
+        "query": "planes para amigas",
+        "clicks": 0,
+        "impressions": 1,
+        "ctr": 0,
+        "position": 37
+      },
+      {
+        "query": "planes para hacer con amigos",
+        "clicks": 0,
+        "impressions": 1,
+        "ctr": 0,
+        "position": 33
+      },
+      {
+        "query": "planes para hacer con pareja",
+        "clicks": 0,
+        "impressions": 1,
+        "ctr": 0,
+        "position": 39
+      },
+      {
+        "query": "planes para hacer con tu novia",
+        "clicks": 0,
+        "impressions": 1,
+        "ctr": 0,
+        "position": 78
+      },
+      {
+        "query": "planes para hacer con tu pareja",
+        "clicks": 0,
+        "impressions": 1,
+        "ctr": 0,
+        "position": 39
+      },
+      {
+        "query": "planes para ir en pareja",
+        "clicks": 0,
+        "impressions": 1,
+        "ctr": 0,
+        "position": 47
+      },
+      {
+        "query": "planes para salir con amigos",
+        "clicks": 0,
+        "impressions": 1,
+        "ctr": 0,
+        "position": 19
+      },
+      {
+        "query": "planes para salir en pareja",
+        "clicks": 0,
+        "impressions": 1,
+        "ctr": 0,
+        "position": 38
+      },
+      {
+        "query": "planes sencillos en pareja",
+        "clicks": 0,
+        "impressions": 1,
+        "ctr": 0,
+        "position": 100
+      },
+      {
+        "query": "planes sin gastar dinero",
+        "clicks": 0,
+        "impressions": 2,
+        "ctr": 0,
+        "position": 19.5
+      },
+      {
+        "query": "plaza serrano palermo como llegar",
+        "clicks": 0,
+        "impressions": 1,
+        "ctr": 0,
+        "position": 37
+      },
+      {
+        "query": "plaza sicilia",
+        "clicks": 0,
+        "impressions": 1,
+        "ctr": 0,
+        "position": 58
+      },
+      {
+        "query": "pop fest 101.5",
+        "clicks": 0,
+        "impressions": 1,
+        "ctr": 0,
+        "position": 11
+      },
+      {
+        "query": "que hacer en bs as hoy",
+        "clicks": 0,
+        "impressions": 1,
+        "ctr": 0,
+        "position": 31
+      },
+      {
+        "query": "que hacer hoy en bsas",
+        "clicks": 0,
+        "impressions": 1,
+        "ctr": 0,
+        "position": 30
+      },
+      {
+        "query": "que hacer hoy en caba",
+        "clicks": 0,
+        "impressions": 1,
+        "ctr": 0,
+        "position": 59
+      },
+      {
+        "query": "que hay para hacer hoy en caba",
+        "clicks": 0,
+        "impressions": 1,
+        "ctr": 0,
+        "position": 70
+      },
+      {
+        "query": "qué hacer hoy en buenos aires",
+        "clicks": 0,
+        "impressions": 1,
+        "ctr": 0,
+        "position": 63
+      },
+      {
+        "query": "qué hacer un día de lluvia",
+        "clicks": 0,
+        "impressions": 1,
+        "ctr": 0,
+        "position": 40
+      },
+      {
+        "query": "rosedal",
+        "clicks": 0,
+        "impressions": 1,
+        "ctr": 0,
+        "position": 10
+      },
+      {
+        "query": "rosedal de palermo",
+        "clicks": 0,
+        "impressions": 1,
+        "ctr": 0,
+        "position": 7
+      },
+      {
+        "query": "salidas para hacer en pareja",
+        "clicks": 0,
+        "impressions": 1,
+        "ctr": 0,
+        "position": 63
+      },
+      {
+        "query": "san telmo",
+        "clicks": 0,
+        "impressions": 1,
+        "ctr": 0,
+        "position": 9
+      },
+      {
+        "query": "teatro colon argentina",
+        "clicks": 0,
+        "impressions": 1,
+        "ctr": 0,
+        "position": 5
       }
     ],
     "pages": [
       {
+        "page": "https://www.chehagamos.com/agenda/este-finde",
+        "clicks": 1,
+        "impressions": 1,
+        "ctr": 100,
+        "position": 33
+      },
+      {
+        "page": "https://www.chehagamos.com/blog/piletas-en-buenos-aires-para-pasar-el-dia",
+        "clicks": 1,
+        "impressions": 33,
+        "ctr": 3,
+        "position": 8
+      },
+      {
         "page": "https://www.chehagamos.com/",
         "clicks": 0,
-        "impressions": 1,
+        "impressions": 3,
         "ctr": 0,
-        "position": 2
+        "position": 6.7
       },
       {
         "page": "https://www.chehagamos.com/agenda",
         "clicks": 0,
-        "impressions": 3,
+        "impressions": 7,
         "ctr": 0,
-        "position": 5.7
+        "position": 44.3
+      },
+      {
+        "page": "https://www.chehagamos.com/agenda/ct-14xhjc8",
+        "clicks": 0,
+        "impressions": 1,
+        "ctr": 0,
+        "position": 10
+      },
+      {
+        "page": "https://www.chehagamos.com/agenda/hoy",
+        "clicks": 0,
+        "impressions": 7,
+        "ctr": 0,
+        "position": 41
       },
       {
         "page": "https://www.chehagamos.com/agenda/pl-1f4v0h0",
         "clicks": 0,
-        "impressions": 12,
+        "impressions": 15,
         "ctr": 0,
         "position": 8.7
+      },
+      {
+        "page": "https://www.chehagamos.com/agenda/pl-1w022pd",
+        "clicks": 0,
+        "impressions": 1,
+        "ctr": 0,
+        "position": 7
       },
       {
         "page": "https://www.chehagamos.com/agenda/pl-5caguk",
@@ -679,9 +1739,9 @@
       {
         "page": "https://www.chehagamos.com/agenda/pl-5x8hu8",
         "clicks": 0,
-        "impressions": 1,
+        "impressions": 2,
         "ctr": 0,
-        "position": 8
+        "position": 9
       },
       {
         "page": "https://www.chehagamos.com/agenda/pl-ezekr7",
@@ -691,18 +1751,81 @@
         "position": 7
       },
       {
+        "page": "https://www.chehagamos.com/agenda/tba-1o84x4q",
+        "clicks": 0,
+        "impressions": 1,
+        "ctr": 0,
+        "position": 60
+      },
+      {
+        "page": "https://www.chehagamos.com/agenda/tba-1oax5fw",
+        "clicks": 0,
+        "impressions": 2,
+        "ctr": 0,
+        "position": 10.5
+      },
+      {
+        "page": "https://www.chehagamos.com/agenda/tba-1t1ckhb",
+        "clicks": 0,
+        "impressions": 7,
+        "ctr": 0,
+        "position": 10.6
+      },
+      {
         "page": "https://www.chehagamos.com/agenda/tba-1thay0d",
         "clicks": 0,
-        "impressions": 3,
+        "impressions": 4,
         "ctr": 0,
         "position": 11
       },
       {
-        "page": "https://www.chehagamos.com/agenda/tba-qjggum",
+        "page": "https://www.chehagamos.com/agenda/tba-1yuxv07",
         "clicks": 0,
         "impressions": 1,
         "ctr": 0,
-        "position": 3
+        "position": 9
+      },
+      {
+        "page": "https://www.chehagamos.com/agenda/tba-2kts6d",
+        "clicks": 0,
+        "impressions": 7,
+        "ctr": 0,
+        "position": 9.1
+      },
+      {
+        "page": "https://www.chehagamos.com/agenda/tba-auo1hc",
+        "clicks": 0,
+        "impressions": 1,
+        "ctr": 0,
+        "position": 4
+      },
+      {
+        "page": "https://www.chehagamos.com/agenda/tba-c0nvpc",
+        "clicks": 0,
+        "impressions": 4,
+        "ctr": 0,
+        "position": 22
+      },
+      {
+        "page": "https://www.chehagamos.com/agenda/tba-g7jrd2",
+        "clicks": 0,
+        "impressions": 1,
+        "ctr": 0,
+        "position": 12
+      },
+      {
+        "page": "https://www.chehagamos.com/agenda/tba-prccep",
+        "clicks": 0,
+        "impressions": 4,
+        "ctr": 0,
+        "position": 10.3
+      },
+      {
+        "page": "https://www.chehagamos.com/agenda/tba-qjggum",
+        "clicks": 0,
+        "impressions": 2,
+        "ctr": 0,
+        "position": 6
       },
       {
         "page": "https://www.chehagamos.com/agenda/tba-uwsx1p",
@@ -712,25 +1835,242 @@
         "position": 12
       },
       {
-        "page": "https://www.chehagamos.com/blog/que-hacer-el-fin-de-semana-largo-de-diciembre-en-buenos-aires",
+        "page": "https://www.chehagamos.com/agenda/tba-v25mh8",
         "clicks": 0,
-        "impressions": 1,
+        "impressions": 2,
+        "ctr": 0,
+        "position": 8
+      },
+      {
+        "page": "https://www.chehagamos.com/agenda/tba-vmj92f",
+        "clicks": 0,
+        "impressions": 4,
+        "ctr": 0,
+        "position": 10.3
+      },
+      {
+        "page": "https://www.chehagamos.com/agenda/tba-x73kh3",
+        "clicks": 0,
+        "impressions": 2,
         "ctr": 0,
         "position": 9
       },
       {
-        "page": "https://www.chehagamos.com/lugares/la-catedral-club",
+        "page": "https://www.chehagamos.com/barrios/caballito",
+        "clicks": 0,
+        "impressions": 1,
+        "ctr": 0,
+        "position": 66
+      },
+      {
+        "page": "https://www.chehagamos.com/barrios/la-boca",
+        "clicks": 0,
+        "impressions": 1,
+        "ctr": 0,
+        "position": 87
+      },
+      {
+        "page": "https://www.chehagamos.com/barrios/palermo",
+        "clicks": 0,
+        "impressions": 1,
+        "ctr": 0,
+        "position": 71
+      },
+      {
+        "page": "https://www.chehagamos.com/barrios/recoleta",
+        "clicks": 0,
+        "impressions": 1,
+        "ctr": 0,
+        "position": 13
+      },
+      {
+        "page": "https://www.chehagamos.com/blog/barrios-de-buenos-aires-para-turistas",
         "clicks": 0,
         "impressions": 3,
         "ctr": 0,
-        "position": 8.7
+        "position": 54
       },
       {
-        "page": "https://www.chehagamos.com/lugares/palermo-soho",
+        "page": "https://www.chehagamos.com/blog/planes-con-amigos-sin-gastar-en-buenos-aires",
+        "clicks": 0,
+        "impressions": 18,
+        "ctr": 0,
+        "position": 32
+      },
+      {
+        "page": "https://www.chehagamos.com/blog/que-hacer-con-chicos-en-buenos-aires",
+        "clicks": 0,
+        "impressions": 2,
+        "ctr": 0,
+        "position": 9
+      },
+      {
+        "page": "https://www.chehagamos.com/blog/que-hacer-el-fin-de-semana-largo-de-diciembre-en-buenos-aires",
+        "clicks": 0,
+        "impressions": 6,
+        "ctr": 0,
+        "position": 7.5
+      },
+      {
+        "page": "https://www.chehagamos.com/blog/que-hacer-en-buenos-aires-con-lluvia",
+        "clicks": 0,
+        "impressions": 3,
+        "ctr": 0,
+        "position": 69
+      },
+      {
+        "page": "https://www.chehagamos.com/blog/que-hacer-en-navidad-y-ano-nuevo-en-buenos-aires",
+        "clicks": 0,
+        "impressions": 4,
+        "ctr": 0,
+        "position": 9.3
+      },
+      {
+        "page": "https://www.chehagamos.com/blog/que-hacer-en-palermo",
+        "clicks": 0,
+        "impressions": 2,
+        "ctr": 0,
+        "position": 48
+      },
+      {
+        "page": "https://www.chehagamos.com/blog/que-hacer-en-pareja-en-buenos-aires",
+        "clicks": 0,
+        "impressions": 24,
+        "ctr": 0,
+        "position": 66.7
+      },
+      {
+        "page": "https://www.chehagamos.com/blog/tema/pareja",
+        "clicks": 0,
+        "impressions": 1,
+        "ctr": 0,
+        "position": 63
+      },
+      {
+        "page": "https://www.chehagamos.com/familia/1-a-3",
+        "clicks": 0,
+        "impressions": 1,
+        "ctr": 0,
+        "position": 11
+      },
+      {
+        "page": "https://www.chehagamos.com/familia/bebes",
         "clicks": 0,
         "impressions": 1,
         "ctr": 0,
         "position": 10
+      },
+      {
+        "page": "https://www.chehagamos.com/idea/familia-009",
+        "clicks": 0,
+        "impressions": 1,
+        "ctr": 0,
+        "position": 11
+      },
+      {
+        "page": "https://www.chehagamos.com/idea/familia-015",
+        "clicks": 0,
+        "impressions": 1,
+        "ctr": 0,
+        "position": 3
+      },
+      {
+        "page": "https://www.chehagamos.com/lugares/centro-cultural-recoleta",
+        "clicks": 0,
+        "impressions": 3,
+        "ctr": 0,
+        "position": 56.7
+      },
+      {
+        "page": "https://www.chehagamos.com/lugares/club-del-escape",
+        "clicks": 0,
+        "impressions": 7,
+        "ctr": 0,
+        "position": 30.9
+      },
+      {
+        "page": "https://www.chehagamos.com/lugares/el-preferido-de-palermo",
+        "clicks": 0,
+        "impressions": 1,
+        "ctr": 0,
+        "position": 49
+      },
+      {
+        "page": "https://www.chehagamos.com/lugares/feria-san-telmo",
+        "clicks": 0,
+        "impressions": 5,
+        "ctr": 0,
+        "position": 42.2
+      },
+      {
+        "page": "https://www.chehagamos.com/lugares/homero-manzi",
+        "clicks": 0,
+        "impressions": 1,
+        "ctr": 0,
+        "position": 68
+      },
+      {
+        "page": "https://www.chehagamos.com/lugares/jardin-japones",
+        "clicks": 0,
+        "impressions": 2,
+        "ctr": 0,
+        "position": 60.5
+      },
+      {
+        "page": "https://www.chehagamos.com/lugares/la-biela",
+        "clicks": 0,
+        "impressions": 2,
+        "ctr": 0,
+        "position": 33.5
+      },
+      {
+        "page": "https://www.chehagamos.com/lugares/la-catedral-club",
+        "clicks": 0,
+        "impressions": 4,
+        "ctr": 0,
+        "position": 9.3
+      },
+      {
+        "page": "https://www.chehagamos.com/lugares/mercado-progreso",
+        "clicks": 0,
+        "impressions": 2,
+        "ctr": 0,
+        "position": 52.5
+      },
+      {
+        "page": "https://www.chehagamos.com/lugares/mercado-san-telmo",
+        "clicks": 0,
+        "impressions": 5,
+        "ctr": 0,
+        "position": 16.8
+      },
+      {
+        "page": "https://www.chehagamos.com/lugares/museo-casa-gardel",
+        "clicks": 0,
+        "impressions": 1,
+        "ctr": 0,
+        "position": 6
+      },
+      {
+        "page": "https://www.chehagamos.com/lugares/museo-ciencias-naturales",
+        "clicks": 0,
+        "impressions": 2,
+        "ctr": 0,
+        "position": 55.5
+      },
+      {
+        "page": "https://www.chehagamos.com/lugares/museo-pasion-boquense",
+        "clicks": 0,
+        "impressions": 3,
+        "ctr": 0,
+        "position": 66.3
+      },
+      {
+        "page": "https://www.chehagamos.com/lugares/palermo-soho",
+        "clicks": 0,
+        "impressions": 5,
+        "ctr": 0,
+        "position": 14.6
       },
       {
         "page": "https://www.chehagamos.com/lugares/reserva-costanera-sur",
@@ -742,9 +2082,30 @@
       {
         "page": "https://www.chehagamos.com/lugares/rosedal",
         "clicks": 0,
+        "impressions": 5,
+        "ctr": 0,
+        "position": 28.2
+      },
+      {
+        "page": "https://www.chehagamos.com/lugares/salon-canning",
+        "clicks": 0,
         "impressions": 1,
         "ctr": 0,
-        "position": 56
+        "position": 12
+      },
+      {
+        "page": "https://www.chehagamos.com/lugares/teatro-colon",
+        "clicks": 0,
+        "impressions": 1,
+        "ctr": 0,
+        "position": 5
+      },
+      {
+        "page": "https://www.chehagamos.com/quienes-somos",
+        "clicks": 0,
+        "impressions": 1,
+        "ctr": 0,
+        "position": 8
       }
     ],
     "nearTop": [],
