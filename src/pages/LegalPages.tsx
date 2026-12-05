@@ -219,23 +219,53 @@ function Photographers() {
         sacada con el celular, sirve. Lo que importa es que se vea bien y muestre la ciudad.
       </p>
       <h2>Qué fotos buscamos</h2>
+      <p>
+        <strong>Edificios y lugares, sin gente.</strong> Queremos que se vea el lugar tal como es, para que quien lo mira
+        diga “ahí quiero ir”.
+      </p>
       <ul>
         <li>
-          <strong>Lugares de la ciudad</strong>: un café, una esquina, un teatro, una feria, un parque, una fachada, un
-          plato. Decinos cuál es y en qué barrio.
+          <strong>Fachadas y entradas</strong> de bares notables, cafés, teatros, museos, centros culturales, parrillas,
+          heladerías y librerías, con el cartel o el nombre a la vista.
+        </li>
+        <li>
+          <strong>Interiores con ambiente</strong>: el salón de un café antiguo, la barra de un bar, la sala de un
+          teatro, mesas puestas. Vacíos o con gente de espaldas o lejos.
+        </li>
+        <li>
+          <strong>Calles, esquinas y paisajes</strong>: Caminito, una calle de San Telmo, Puerto Madero, el Rosedal, la
+          costanera, un atardecer en el río.
+        </li>
+        <li>
+          <strong>Escapadas a menos de 4 horas</strong>: pueblos de la provincia, estaciones de tren, plazas, lagunas,
+          el Delta, almacenes de campo.
+        </li>
+        <li>
+          <strong>Detalles</strong>: fileteado, vitrales, baldosas, carteles, un plato o una medialuna con café sobre la
+          mesa.
+        </li>
+      </ul>
+      <h3>Para que la podamos usar</h3>
+      <ul>
+        <li>
+          <strong>Sin personas reconocibles</strong>. Si aparece alguien, que sea de espaldas, de lejos o borroso. Una
+          cara en primer plano solo sirve si tenés el permiso por escrito de esa persona.
         </li>
         <li>
           <strong>Nítidas y grandes</strong>: 2000 píxeles de ancho o más, tal como salen de la cámara o del celular.
-          Sirven horizontales y verticales.
+          Mejor de día o con buena luz. Sirven horizontales y verticales.
         </li>
         <li>
           <strong>Reales</strong>: sin marcas de agua, sin montajes y sin nada hecho con inteligencia artificial.
         </li>
         <li>
-          <strong>Sin personas reconocibles en primer plano</strong>, salvo que tengas su permiso para que la foto se
-          publique.
+          <strong>Con el nombre del lugar</strong>: contanos qué es y en qué barrio o pueblo.
         </li>
       </ul>
+      <p>
+        No nos sirven: selfies, fotos de recitales o de eventos con público, capturas de pantalla ni fotos bajadas de
+        internet.
+      </p>
       <h2>Cómo mandarlas</h2>
       <ol>
         <li>

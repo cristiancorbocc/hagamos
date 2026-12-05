@@ -1,5 +1,5 @@
 import { useEffect, useState } from 'react';
-import { analyticsEnabled, installClickTracking, loadAnalytics, readConsent, saveConsent, trackPageview, type Consent } from '../analytics/analytics';
+import { analyticsEnabled, esVisitaReal, installClickTracking, loadAnalytics, readConsent, saveConsent, trackPageview, type Consent } from '../analytics/analytics';
 import { loadMetaPixel } from '../analytics/meta';
 import { useRouter } from '../router';
 
@@ -18,7 +18,7 @@ const storage = () => {
  */
 export function ConsentBar() {
   const { path } = useRouter();
-  const [on] = useState(() => analyticsEnabled() && readConsent(storage()) !== 'denied');
+  const [on] = useState(() => analyticsEnabled() && esVisitaReal() && readConsent(storage()) !== 'denied');
 
   useEffect(() => {
     if (!on) return;
@@ -44,7 +44,7 @@ export function ConsentSetting() {
     setConsent(next);
     // Apagar la medición ya cargada exige recargar la página.
     if (next === 'denied' && typeof window !== 'undefined') window.location.reload();
-    else {
+    else if (esVisitaReal()) {
       loadAnalytics();
       loadMetaPixel();
       installClickTracking();

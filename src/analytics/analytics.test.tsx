@@ -1,6 +1,6 @@
 import { fireEvent, render, screen } from '@testing-library/react';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
-import { CONSENT_KEY, loadAnalytics, readConsent, resetAnalyticsForTests, saveConsent, trackPageview } from './analytics';
+import { CONSENT_KEY, esVisitaReal, loadAnalytics, readConsent, resetAnalyticsForTests, saveConsent, trackPageview } from './analytics';
 
 const store = () => {
   const m = new Map<string, string>();
@@ -12,7 +12,10 @@ beforeEach(() => {
   document.head.querySelectorAll('script[src*="googletagmanager"]').forEach((s) => s.remove());
   localStorage.clear();
 });
-afterEach(() => vi.resetModules());
+afterEach(() => {
+  vi.resetModules();
+  vi.unstubAllGlobals();
+});
 
 describe('medición con permiso', () => {
   it('guarda y lee la elección; ignora valores raros', () => {
@@ -53,6 +56,8 @@ describe('medición con permiso', () => {
 
   it('con ID: carga GA sola, sin aviso en pantalla', async () => {
     vi.doMock('../config/site', async (orig) => ({ ...(await orig<object>()), GA_MEASUREMENT_ID: 'G-TEST123' }));
+    // jsdom corre en localhost: se simula la visita de una persona en www.chehagamos.com.
+    vi.stubGlobal('location', { ...window.location, hostname: 'www.chehagamos.com', reload: () => {} });
     const { ConsentBar } = await import('../components/ConsentBar');
     const { RouterProvider } = await import('../router');
     const { container } = render(
@@ -67,6 +72,8 @@ describe('medición con permiso', () => {
 
   it('con ID: quien la desactivó no carga GA; puede volver a activarla en Cómo funciona', async () => {
     vi.doMock('../config/site', async (orig) => ({ ...(await orig<object>()), GA_MEASUREMENT_ID: 'G-TEST123' }));
+    // jsdom corre en localhost: se simula la visita de una persona en www.chehagamos.com.
+    vi.stubGlobal('location', { ...window.location, hostname: 'www.chehagamos.com', reload: () => {} });
     localStorage.setItem(CONSENT_KEY, 'denied');
     const { ConsentBar, ConsentSetting } = await import('../components/ConsentBar');
     const { RouterProvider } = await import('../router');
@@ -175,5 +182,16 @@ describe('píxel de Meta y conversiones del dueño', () => {
       ['trackCustom', 'agregar_pantalla_inicio', {}],
     ]);
     expect(conversionDe('ticket_click', {})).toBeNull();
+  });
+});
+
+describe('esVisitaReal', () => {
+  const ua = 'Mozilla/5.0 (Linux; Android 14) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0 Mobile Safari/537.36';
+  it('mide solo personas en el sitio publicado, no las pruebas automáticas', () => {
+    expect(esVisitaReal({ hostname: 'www.chehagamos.com' }, { userAgent: ua, webdriver: false })).toBe(true);
+    expect(esVisitaReal({ hostname: 'localhost' }, { userAgent: ua, webdriver: false })).toBe(false);
+    expect(esVisitaReal({ hostname: 'www.chehagamos.com' }, { userAgent: ua, webdriver: true })).toBe(false);
+    expect(esVisitaReal({ hostname: 'www.chehagamos.com' }, { userAgent: `${ua} Chrome-Lighthouse`, webdriver: false })).toBe(false);
+    expect(esVisitaReal({ hostname: 'www.chehagamos.com' }, { userAgent: ua.replace('Chrome/', 'HeadlessChrome/'), webdriver: false })).toBe(false);
   });
 });

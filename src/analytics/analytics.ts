@@ -11,6 +11,24 @@ export const CONSENT_KEY = 'hagamos:medicion';
 
 export const analyticsEnabled = () => GA_MEASUREMENT_ID.trim() !== '';
 
+/** Dominios donde se mide. Las pruebas automáticas (Lighthouse y Playwright en GitHub, en localhost) no cuentan. */
+const PROD_HOSTS = new Set(['www.chehagamos.com', 'chehagamos.com']);
+
+/**
+ * ¿Es una visita de una persona en el sitio publicado? (05/12/2026: el 4/12 unas 190 sesiones eran Lighthouse en
+ * GitHub Actions —Des Moines, Boydton, pantalla 412×823— y inflaban Analytics.) Fuera del dominio, con el navegador
+ * manejado por un programa o con Lighthouse / Chrome sin pantalla, no se carga ni Analytics ni el píxel de Meta.
+ */
+export function esVisitaReal(
+  loc: Pick<Location, 'hostname'> | undefined = typeof location === 'undefined' ? undefined : location,
+  nav: Pick<Navigator, 'userAgent' | 'webdriver'> | undefined = typeof navigator === 'undefined' ? undefined : navigator,
+): boolean {
+  if (!loc || !nav) return false;
+  if (!PROD_HOSTS.has(loc.hostname)) return false;
+  if (nav.webdriver) return false;
+  return !/Chrome-Lighthouse|HeadlessChrome|PageSpeed/i.test(nav.userAgent);
+}
+
 type Gtag = (...args: unknown[]) => void;
 interface AnalyticsWindow {
   dataLayer?: unknown[];
