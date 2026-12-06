@@ -1164,5 +1164,13 @@
  {
   "id": "estacion-constitucion",
   "file": "Fachada estación Constitución.png"
+ },
+ {
+  "id": "cafe-de-garcia",
+  "file": "Café de García 16.jpg"
+ },
+ {
+  "id": "raices-saavedra",
+  "file": "Restaurant raices en saavedra.jpg"
  }
 ]

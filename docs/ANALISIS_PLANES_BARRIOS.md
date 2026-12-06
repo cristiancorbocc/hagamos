@@ -113,6 +113,29 @@ nuevas: Parque Patricios, Liniers, La Paternal y Saavedra. La introducción de B
 Lugano, pero hoy no se puede leer (da error 403) y ningún medio confirma visitas abiertas. Para Vélez Sarsfield solo
 aparecen plazas de barrio renovadas; el club Vélez y su estadio quedan en Liniers. Cuando haya una fuente, se suman.
 
+## 3d. Cuarta tanda: bares y restaurantes por barrio (verificada el 05/12/2026)
+
+Antes de esta tanda había coctelerías solo en Palermo, Retiro, Recoleta y Belgrano, 5 restaurantes en total, y 13 barrios de la Ciudad sin ningún bar, café ni restaurante. Se sumaron 12 lugares (252 → 264), cada uno con fuente:
+
+| Lugar | Barrio | Tipo | Fuente |
+|---|---|---|---|
+| Bar 878 (bar sin cartel) | Villa Crespo | Coctelería | World's 50 Best Discovery |
+| Doppelgänger | San Telmo | Coctelería | Turismo de la Ciudad |
+| La Fuerza (vermutería) | Chacarita | Coctelería | El Cronista |
+| Uptown & The Bronx (entrada por un vagón de subte) | Palermo | Coctelería | World's 50 Best Discovery |
+| Anchoíta | Chacarita | Restaurante | Guía Michelin |
+| Trescha (una estrella Michelin) | Villa Crespo | Restaurante | Guía Michelin |
+| Anafe (Bib Gourmand) | Colegiales | Restaurante | Guía Michelin |
+| Una Canción Coreana | Flores | Restaurante | Turismo de la Ciudad |
+| Café de García | Villa Devoto | Bar notable | Turismo de la Ciudad |
+| Raíces | Saavedra | Bodegón | Mercado |
+| Bodegón del Club Chacabuco | Parque Chacabuco | Bodegón | El Cronista |
+| El Buzón | Nueva Pompeya | Café y bar | Turismo de la Ciudad |
+
+Páginas de barrio nuevas: Chacarita, Colegiales, Villa Devoto, Parque Chacabuco y Nueva Pompeya.
+
+Barrios que todavía no tienen gastronomía: Agronomía, Constitución, La Paternal, Parque Avellaneda, Versalles, Villa Real, Villa Riachuelo y Villa Soldati. Hay candidatos sin verificar del todo: Viejo Mundo en La Paternal (Warnes y Raulies, el nombre varía según la fuente), Bar Alemán en Villa Devoto y Mondongo & Coliflor en Parque Chacabuco.
+
 ## 4. Candidatos priorizados (falta verificarlos o les falta un dato)
 
 Prioridad A: suman un barrio que hoy está en cero o completan una lista. B: suman valor en un barrio con poca oferta.

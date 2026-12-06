@@ -1228,6 +1228,66 @@ export const PLACE_DETAILS: Readonly<Record<string, PlaceDetail>> = {
     tip: 'Entrá al hall aunque no viajes y mirá para arriba. Es una zona de mucho movimiento: andá de día y con tus cosas cerca.',
     source: 'https://turismo.buenosaires.gob.ar/es/atractivo/constitucion',
   },
+  'bar-878': {
+    about: 'Funciona desde hace más de veinte años detrás de una puerta sin cartel en Villa Crespo. Nació como bar escondido, llegó a estar entre los mejores bares del mundo y hoy es un clásico tranquilo, con buena coctelería y vinos argentinos.',
+    tip: 'Tocá el timbre del 878 de Thames: no hay letrero. Ideal para arrancar la noche con un vermut.',
+    source: 'https://www.theworlds50best.com/discovery/Establishments/Argentina/Buenos-Aires/Bar-878.html',
+  },
+  'doppelganger': {
+    about: 'Una esquina de San Telmo, un poco fuera del circuito, dedicada solo a los cócteles: destilados de alta gama, frutas frescas y muchos vermuts y whiskies. La regla de la casa está escrita en la pared: acá no hay vino ni cerveza.',
+    tip: 'Pedí un Old Fashioned, el trago por el que es famoso, o dejate recomendar por la barra.',
+    source: 'https://turismo.buenosaires.gob.ar/es/otros-establecimientos/doppelg%C3%A4nger',
+  },
+  'la-fuerza': {
+    about: 'Abrió en 2018 en la esquina de Dorrego y Castillo y ayudó a que el vermut volviera a estar de moda en Buenos Aires. Hacen sus propios vermuts, rojo y blanco entre otros, con uvas de una bodega de Mendoza.',
+    tip: 'Pedí el vermut de la casa con soda y algo para picar. Si te gusta, en el bar venden las botellas.',
+    source: 'https://www.cronista.com/pyme/garage/empezaron-con-un-bar-en-chacarita-fueron-premiados-por-la-revista-time-y-revolucionaron-la-forma-de-tomar-vermut',
+  },
+  'uptown': {
+    about: 'La entrada es una boca de subte en la calle Arévalo: bajás la escalera, pasás un molinete y entrás por la puerta de un vagón. Adentro hay azulejos de estación, grafitis y la carta de tragos en un cartel de metro.',
+    tip: 'Reservá antes: es uno de los bares ocultos más buscados de la ciudad y suele haber espera.',
+    source: 'https://www.theworlds50best.com/discovery/Establishments/Argentina/Buenos-Aires/Uptown.html',
+  },
+  'anchoita': {
+    about: 'Funciona en una antigua fábrica de sifones de Chacarita, con cocina abierta y una parrilla rodeada de barra para ver a los cocineros. La carta es para compartir: fiambres y quesos argentinos, platos de raíz guaraní, pescados de río y de mar, y carnes.',
+    tip: 'Reservá con tiempo, porque suele estar completo. Si no conseguís lugar, cerca tiene su propia panadería.',
+    source: 'https://guide.michelin.com/en/ciudad-autonoma-de-buenos-aires/buenos-aires_777009/restaurant/anchoita',
+  },
+  'trescha': {
+    about: 'El restaurante del cocinero Tomás Treschanski en Villa Crespo, con una estrella de la Guía Michelin y lugar entre los mejores de América Latina. Es una cocina moderna y de autor, pensada para ver de cerca cómo se cocina.',
+    tip: 'Es un plan para una ocasión especial: reservá con anticipación.',
+    source: 'https://guide.michelin.com/en/ciudad-autonoma-de-buenos-aires/buenos-aires_777009/restaurant/trescha',
+  },
+  'anafe': {
+    about: 'Un restaurante de Colegiales donde el fuego, el humo y la parrilla mandan. Mezcla influencias asiáticas, judías y mediterráneas con la tradición argentina, en platos para compartir como su arroz con calamares.',
+    tip: 'Andá en grupo y pedí varios platos al centro para probar más cosas.',
+    source: 'https://guide.michelin.com/en/ciudad-autonoma-de-buenos-aires/buenos-aires_777009/restaurant/anafe',
+  },
+  'una-cancion-coreana': {
+    about: 'Está sobre la avenida Carabobo, en el corazón del Barrio Coreano de Flores. Es un restaurante familiar de los que acercaron la cocina coreana a los porteños, con platos caseros de la cocina coreana.',
+    tip: 'Combinalo con una caminata por los mercados coreanos de Carabobo. Llevá efectivo, por las dudas.',
+    source: 'https://turismo.buenosaires.gob.ar/es/atractivo/1230-h-almuerzo-coreano-en-flores',
+  },
+  'cafe-de-garcia': {
+    about: 'Lo abrió un inmigrante asturiano en 1927 en una esquina de Devoto y es Bar Notable y Sitio de Interés Cultural. Tiene paredes llenas de recuerdos, mesas de billar y una picada de decenas de platitos que se volvió leyenda.',
+    tip: 'Andá con hambre y en grupo para la picada, y reservá si vas un fin de semana a la noche.',
+    source: 'https://turismo.buenosaires.gob.ar/es/gastronomico/caf%C3%A9-de-garc%C3%ADa',
+  },
+  'raices-saavedra': {
+    about: 'Ocupa la esquina de Larralde y Estomba, donde a principios del siglo XX funcionaba la proveeduría general del barrio. Hace cocina casera argentina, con pastas y recetas clásicas, y se define como cocina casera con historia.',
+    tip: 'Sumalo a una vuelta por el Parque Saavedra.',
+    source: 'https://mercado.com.ar/protagonistas/raices-un-rincon-de-comida-casera-en-saavedra',
+  },
+  'club-chacabuco': {
+    about: 'El restaurante del Club Gimnasio Chacabuco, un club de barrio de los de siempre. Es un bodegón de entradas clásicas y minutas, famoso sobre todo por su tortilla de papas.',
+    tip: 'Pedí la tortilla para compartir. Después, una vuelta por el Parque Chacabuco, a pocas cuadras.',
+    source: 'https://www.cronista.com/clase/gourmet/el-club-de-barrio-porteno-que-tiene-un-bodegon-imperdible-y-prepara-una-de-las-mejores-tortillas-de-la-ciudad',
+  },
+  'el-buzon': {
+    about: 'Un bar de esquina en Nueva Pompeya, el barrio que el tango hizo famoso. La guía oficial de turismo de la Ciudad lo recomienda por su buen café y su carta de comida cuidada.',
+    tip: 'Combinalo con una visita al Santuario de Nueva Pompeya y una caminata por el barrio.',
+    source: 'https://turismo.buenosaires.gob.ar/es/gastronomico/el-buz%C3%B3n',
+  },
 };
 
 /** Introducción de cada barrio con página propia (/barrios/<slug>): los que tienen dos o más lugares en la guía. */
@@ -1263,7 +1323,7 @@ export const BARRIO_INTROS: Readonly<Record<string, string>> = {
   'Núñez':
     'Núñez está junto al río: el Museo Sitio de Memoria ESMA, Patrimonio Mundial, el Parque de los Niños sobre la costanera y bares y juegos para salir en el norte.',
   'Villa Crespo':
-    'Villa Crespo es el barrio que está de moda sin dejar de ser de barrio: el Café San Bernardo, el Mercat, la pista de swing de Swing City, milongas y el Centro Cultural Matienzo.',
+    'Villa Crespo es el barrio que está de moda sin dejar de ser de barrio: el Café San Bernardo, el Mercat, la pista de swing de Swing City, milongas, el Centro Cultural Matienzo, el Bar 878 sin cartel y la estrella Michelin de Trescha.',
   Flores:
     'Flores tiene dos caras: la plaza y la basílica de San José de Flores, en el corazón del barrio, y el Barrio Coreano sobre Carabobo, con cocina coreana de verdad.',
   'Parque Patricios':
@@ -1275,5 +1335,15 @@ export const BARRIO_INTROS: Readonly<Record<string, string>> = {
   'Parque Chas':
     'Parque Chas es el barrio laberinto: calles en círculo con nombres de ciudades europeas y, en su borde, El Faro, el bodegón y Bar Notable con tango en vivo.',
   Saavedra:
-    'Saavedra es el norte verde de la ciudad: el Parque Saavedra, con juegos y pasto, y el Parque Sarmiento, el gran polideportivo con pista de atletismo, bicisenda y pileta.',
+    'Saavedra es el norte verde de la ciudad: el Parque Saavedra, con juegos y pasto, el Parque Sarmiento, el gran polideportivo con pista de atletismo, bicisenda y pileta, y la cocina casera de Raíces.',
+  Chacarita:
+    'Chacarita es el barrio de moda para comer y tomar algo: el vermut de La Fuerza, Anchoíta, pizzerías y bodegones clásicos, el Bar de Rodney y el enorme Cementerio de la Chacarita.',
+  Colegiales:
+    'Colegiales es barrio de casas bajas y buenos planes: el Mercado de Pulgas, el Bar Conde, los recitales del Teatro Vorterix y la cocina a las brasas de Anafe.',
+  'Villa Devoto':
+    'Villa Devoto es el jardín del oeste porteño: la Plaza Arenales, el Café de García con sus billares y su picada famosa, y música en vivo en Café Berlín.',
+  'Parque Chacabuco':
+    'Parque Chacabuco tiene uno de los grandes parques de la ciudad y, a pocas cuadras, el bodegón del Club Chacabuco, famoso por su tortilla de papas.',
+  'Nueva Pompeya':
+    'Nueva Pompeya es el barrio del tango: el santuario, las esquinas que nombran las letras y bares de barrio como El Buzón.',
 };
