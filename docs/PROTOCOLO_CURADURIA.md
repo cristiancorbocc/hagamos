@@ -40,17 +40,28 @@ más encuentra, en toda la Ciudad y a 4 horas o menos, sin publicar nada que no 
 Se informa en la bitácora como "40/40/20: 8/8/4". Si una parte no se llena con material verificado, queda corta: nunca
 se rellena con algo dudoso.
 
-## Filtro anti-alucinación (sin estos 3, no entra ni a borrador)
+## Filtro anti-alucinación
+Regla del dueño (06/12/2026): "no quiero descartar ninguna actividad o plan disponible". Lo único innegociable es
+que exista y siga disponible según una fuente abierta hoy (punto 1). Los puntos 2 y 3 se completan siempre que la
+fuente los dé; si no los da, el plan entra igual ("confirmá en la fuente") y el Quality Gate lo deja con un aviso.
 1. **URL fuente verificada**: abierta con WebFetch/curl hoy, y que diga lo que escribimos. Que responda 200 no
    alcanza: hay dominios oficiales vencidos que hoy muestran spam (el 06/12 pasó con `elculturalsanmartin.org`,
    `gualeguaychuturismo.com` y `usinadelarte.org`). Leer el texto y confirmar que habla del lugar.
 2. **Ubicación exacta**: sala y dirección (agenda) o coordenadas Nominatim (escapadas), y tiempo de viaje real por OSRM
    para todo lo que esté fuera de la Ciudad.
 3. **Días y horarios concretos** tal como los publica la fuente (para escapadas permanentes: días de apertura del
-   atractivo principal, si la fuente los da; si no los da, se dice "consultá en la fuente").
+   atractivo principal, si la fuente los da; si no los da, se dice "consultá en la fuente"). Lo mismo en la agenda.
 Costo: **no es requisito** (dueño, 06/12/2026: "no me interesan los costos"). Si la fuente dice gratis o entrada
 libre, se marca `free: true` / GRATIS; si no, no se busca ni se anota el precio. El Quality Gate tampoco lo pide (dueño,
 06/12: "si no sabemos si el plan es gratis o pago, no importa"); lo que siempre controla es que esté abierto y no vencido.
+Si la fuente trae el costo, mejor: `free: true` si es gratis y `pago: true` si cobra entrada (sin monto).
+
+## Qué descarta el Quality Gate y qué no (dueño, 06/12/2026)
+- **Descarta:** lo que ya terminó, lo repetido, la fuente que ya no existe (404/410 o dominio caído), datos rotos
+  (fechas inválidas) y escapadas a más de 4 h reales.
+- **Publica igual, con aviso en la corrida diaria:** sin hora, dirección sin altura, barrio no oficial, verificación
+  de más de 14 días, fuente que bloquea robots, km o minutos mal declarados. El curador lo completa en la próxima
+  corrida; nunca se borra por eso.
 
 ## Deduplicación
 Antes de sumar, buscar el nombre y el lugar en: `content/events.json`, `content/curated-events.json`,

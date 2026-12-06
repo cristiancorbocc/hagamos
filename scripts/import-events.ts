@@ -27,6 +27,7 @@ import { importPalacioLibertad } from '../src/events/palacioLibertad.ts';
 import { ENABLED_SOURCES, type SourceEntry } from '../src/events/sources.ts';
 import {
   aplicaGate,
+  esGrave,
   GATE_DESDE,
   estadoDeRespuesta,
   fallaDeFuente,
@@ -35,7 +36,7 @@ import {
   type ResultadoGate,
 } from '../src/events/qualityGate.ts';
 import { ESCAPADAS, type Escapada } from '../src/escapadas/escapadas.ts';
-import { OBELISCO, quitarEscapada, revisarRuta } from '../src/escapadas/qualityGate.ts';
+import { esFallaGraveRuta, OBELISCO, quitarEscapada, revisarRuta } from '../src/escapadas/qualityGate.ts';
 
 const root = join(dirname(fileURLToPath(import.meta.url)), '..');
 const eventsFile = join(root, 'content', 'events.json');
@@ -176,11 +177,13 @@ function nombresDeLugares(): string[] {
 interface GateEscapadas {
   revisadas: number;
   descartadas: Array<{ escapada: Escapada; fallas: string[] }>;
+  /** Siguen publicadas: datos a corregir por el curador (dueño 06/12: no descartar nada disponible). */
+  avisos: Array<{ escapada: Escapada; fallas: string[] }>;
   sinValidar: Array<{ slug: string; motivo: string }>;
 }
 
 async function gateEscapadas(today: string, revisarTodo: boolean): Promise<GateEscapadas> {
-  const res: GateEscapadas = { revisadas: 0, descartadas: [], sinValidar: [] };
+  const res: GateEscapadas = { revisadas: 0, descartadas: [], avisos: [], sinValidar: [] };
   const alcance = ESCAPADAS.filter((e) => revisarTodo || e.verified >= GATE_DESDE);
   if (SIN_RED || alcance.length === 0) return res;
   const fuentes = await estadosUrls(alcance.flatMap((e) => [...e.fuentes]));
@@ -201,7 +204,10 @@ async function gateEscapadas(today: string, revisarTodo: boolean): Promise<GateE
       // Si el servicio de mapas está caído no se puede probar nada en contra: se reintenta mañana.
       res.sinValidar.push({ slug: e.slug, motivo: error instanceof Error ? error.message : String(error) });
     }
-    if (fallas.length > 0) res.descartadas.push({ escapada: e, fallas });
+    // Solo pasar las 4 h saca una escapada; fuente o datos mal declarados quedan como aviso (el lugar sigue ahí).
+    const graves = fallas.filter(esFallaGraveRuta);
+    if (graves.length > 0) res.descartadas.push({ escapada: e, fallas: graves });
+    else if (fallas.length > 0) res.avisos.push({ escapada: e, fallas });
   }
   return res;
 }
@@ -217,13 +223,16 @@ async function gateCuraduria(today: string, publicados: AgendaEvent[], revisarTo
   const enAlcance = res.aprobados.filter((e) => revisarTodo || aplicaGate(e));
   const estados = await estadosUrls(enAlcance.map((e) => e.sourceUrl));
   const caidos = new Map<string, Falla>();
+  const avisos = [...res.avisos];
   for (const e of enAlcance) {
     const f = fallaDeFuente(estados.get(e.sourceUrl) ?? 'bloqueada', e.fetchedAt, today);
-    if (f) caidos.set(e.id, f);
+    if (f && esGrave(f)) caidos.set(e.id, f);
+    else if (f) avisos.push({ event: e, fallas: [f] });
   }
   return {
     aprobados: res.aprobados.filter((e) => !caidos.has(e.id)),
     descartados: [...res.descartados, ...res.aprobados.filter((e) => caidos.has(e.id)).map((e) => ({ event: e, fallas: [caidos.get(e.id)!] }))],
+    avisos: avisos.filter((a) => !caidos.has(a.event.id)),
   };
 }
 
@@ -231,7 +240,7 @@ function bitacoraDescartes(today: string, cur: ResultadoGate, esc: GateEscapadas
   const lineas = [`## ${today}`, ''];
   for (const d of cur.descartados)
     lineas.push(`- Agenda \`${d.event.id}\` (${d.event.title}): ${d.fallas.map((f) => `[${f.criterio}] ${f.motivo}`).join('; ')}`);
-  for (const d of esc.descartadas) lineas.push(`- Escapada \`${d.escapada.slug}\`: [distancia/fuente] ${d.fallas.join('; ')}`);
+  for (const d of esc.descartadas) lineas.push(`- Escapada \`${d.escapada.slug}\`: [distancia] ${d.fallas.join('; ')}`);
   return `${lineas.join('\n')}\n\n`;
 }
 
@@ -320,6 +329,10 @@ async function main(): Promise<void> {
     ...cur.descartados.map((d) => `  - \`${d.event.id}\`: ${d.fallas.map((f) => `[${f.criterio}] ${f.motivo}`).join('; ')}`),
     ...esc.descartadas.map((d) => `  - escapada \`${d.escapada.slug}\`: ${d.fallas.join('; ')}`),
     ...esc.sinValidar.map((s) => `  - escapada \`${s.slug}\` sin validar: ${s.motivo}`),
+    '',
+    `Publicadas igual, con datos a completar (${cur.avisos.length + esc.avisos.length}):`,
+    ...cur.avisos.map((a) => `  - \`${a.event.id}\`: ${a.fallas.map((f) => `[${f.criterio}] ${f.motivo}`).join('; ')}`),
+    ...esc.avisos.map((a) => `  - escapada \`${a.escapada.slug}\`: ${a.fallas.join('; ')}`),
   );
   console.log(lines.join('\n'));
   if (esc.sinValidar.length > 0) console.log(`::warning::${esc.sinValidar.length} escapada(s) no se pudieron validar (Nominatim/OSRM); se reintenta mañana.`);

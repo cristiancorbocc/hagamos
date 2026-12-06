@@ -5,7 +5,7 @@ import curated from '../../content/curated-events.json';
 import published from '../../content/events.json';
 import { PLACES } from '../places/places';
 import { ESCAPADAS } from '../escapadas/escapadas';
-import { distanciaKm, OBELISCO, quitarEscapada, revisarRuta } from '../escapadas/qualityGate';
+import { distanciaKm, esFallaGraveRuta, OBELISCO, quitarEscapada, revisarRuta } from '../escapadas/qualityGate';
 import type { AgendaEvent } from './importer';
 import { aplicaGate, estadoDeRespuesta, fallaDeFuente, filtrarCurados, revisarPlan, type ContextoGate } from './qualityGate';
 
@@ -56,18 +56,21 @@ describe('Quality Gate de la curaduría', () => {
     expect(criterios({ ...bueno, schedule: 'Viernes 20:30 hs' })).not.toContain('fecha');
     expect(criterios({ ...bueno, schedule: 'Sábado 19 de diciembre desde las 15.30.' })).not.toContain('fecha');
     expect(criterios({ ...bueno, schedule: 'Domingo de 20 a 2' })).not.toContain('fecha');
+    expect(criterios({ ...bueno, schedule: 'Horario del museo: 11 a 19.30.' })).not.toContain('fecha');
     expect(criterios({ ...bueno, schedule: 'Sábado 19 de diciembre' })).toContain('fecha');
     expect(criterios({ ...bueno, address: 'Av. Sarmiento s/n' })).not.toContain('ubicacion');
     expect(criterios({ ...bueno, address: 'Avenida de Mayo' })).toContain('ubicacion');
   });
 
-  it('descarta en lugar de dejar en borrador, y lo viejo espera su re-verificación', () => {
-    const viejo = { ...bueno, id: 'cur-viejo', title: 'Otro plan', fetchedAt: '2026-12-01', schedule: 'Jueves' };
-    const nuevoMalo = { ...bueno, id: 'cur-malo', title: 'Plan sin hora', schedule: 'Jueves' };
-    const r = filtrarCurados([bueno, viejo, nuevoMalo], ctx);
-    expect(r.aprobados.map((e) => e.id)).toEqual(['cur-jazz-prueba', 'cur-viejo']);
-    expect(r.descartados.map((d) => d.event.id)).toEqual(['cur-malo']);
-    expect(filtrarCurados([viejo], ctx, true).descartados).toHaveLength(1);
+  it('nunca descarta un plan disponible: sin hora, sin altura o barrio raro se publica con aviso (dueño, 06/12)', () => {
+    const sinHora = { ...bueno, id: 'cur-sin-hora', title: 'Plan sin horario', schedule: 'Jueves' };
+    const sinAltura = { ...bueno, id: 'cur-sin-altura', title: 'Plan sin altura', address: 'Avenida de Mayo', barrio: 'CABA' };
+    const terminado = { ...bueno, id: 'cur-terminado', title: 'Plan terminado', start: '2026-11-01', end: '2026-12-01' };
+    const r = filtrarCurados([bueno, sinHora, sinAltura, terminado, { ...bueno, id: 'cur-repetido' }], ctx);
+    expect(r.aprobados.map((e) => e.id)).toEqual(['cur-jazz-prueba', 'cur-sin-hora', 'cur-sin-altura']);
+    expect(r.descartados.map((d) => d.event.id)).toEqual(['cur-terminado', 'cur-repetido']);
+    expect(r.avisos.map((a) => a.event.id)).toEqual(['cur-sin-hora', 'cur-sin-altura']);
+    expect(filtrarCurados([sinHora], ctx, true).descartados).toHaveLength(0);
   });
 
   it('lee bien el estado de una fuente', () => {
@@ -77,7 +80,8 @@ describe('Quality Gate de la curaduría', () => {
     expect(estadoDeRespuesta(403)).toBe('bloqueada');
     expect(fallaDeFuente('caida', '2026-12-08', '2026-12-08')).not.toBeNull();
     expect(fallaDeFuente('bloqueada', '2026-12-07', '2026-12-08')).toBeNull();
-    expect(fallaDeFuente('bloqueada', '2026-12-01', '2026-12-08')).not.toBeNull();
+    expect(fallaDeFuente('bloqueada', '2026-12-01', '2026-12-08')?.aviso).toBe(true);
+    expect(fallaDeFuente('caida', '2026-12-08', '2026-12-08')?.aviso).toBeUndefined();
   });
 
   it('todo lo que el curador verificó desde que rige el gate lo pasa (sin red)', () => {
@@ -101,6 +105,8 @@ describe('Quality Gate de Escapadas (validación 5)', () => {
     expect(revisarRuta({ ...e, minutos: 250 }, { km: 33, minutos: 250 }, [-34.42, -58.58]).join()).toMatch(/4 h/);
     expect(revisarRuta(e, { km: 33, minutos: 30 }, [-31.4, -64.18]).join()).toMatch(/coordenadas/);
     expect(revisarRuta(e, { km: 33, minutos: 30 }, null).join()).toMatch(/Nominatim/);
+    expect(esFallaGraveRuta('la ruta real es de 260 min (más de 4 h)')).toBe(true);
+    expect(esFallaGraveRuta('Nominatim no encontró el lugar por su nombre')).toBe(false);
   });
 
   it('todas quedan a 4 h o menos y su línea recta es coherente con los km declarados', () => {

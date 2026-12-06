@@ -11,7 +11,7 @@ Horas de Buenos Aires (UTC−3).
 |---|---|---|---|
 | 01:00 | Curador de la agenda (publica solo si pasa el Quality Gate) | Rutina nube `trig_019HZoSK6NDm3bzkRHkDRW5t` | `content/curated-events.json`, `content/agenda/bitacora.md` |
 | 01:00 | Curador de escapadas | Rutina nube `trig_012wybdKFjxkCaNN2uPhX1Mu` | `src/escapadas/escapadas.ts` |
-| 03:30 | Agenda + Quality Gate: importa fuentes abiertas, descarta lo curado que no pasa las 6 validaciones, build, deploy e IndexNow | Actions `agenda-diaria.yml` | `content/events.json`, `content/curaduria/descartes.md` |
+| 03:30 | Agenda + Quality Gate: importa fuentes abiertas, descarta solo lo terminado, repetido, con fuente caída o >4 h (lo demás sale con aviso), build, deploy e IndexNow | Actions `agenda-diaria.yml` | `content/events.json`, `content/curaduria/descartes.md` |
 | 04:30 | Analytics diario | Actions `analytics-diario.yml` | `content/analytics/` |
 | 06:00 | Social Media Manager + equipo (arma la cola del día) | Rutina nube `trig_01UVC7AjynJQFc7zD8p43qXM` | `content/social/cola/` |
 | 06:00 | Robot guardián (recorre producción) | Actions `guardian.yml` | `content/guardian/` |
@@ -90,7 +90,7 @@ Horas de Buenos Aires (UTC−3).
 
 ## Pendiente
 
-- Quality Gate en transición: rige completo para lo verificado desde el 07/12. Aplicado hoy a todo descartaría 33 de 152 planes curados (25 sin hora, 5 sin dirección exacta, 4 vencidos, 3 duplicados). El costo NO es requisito (dueño, 06/12 noche). Mirar `content/curaduria/descartes.md`.
+- 06/12 noche: **ningún plan disponible se descarta** (dueño: "no quiero descartar ninguna actividad o plan disponible"). El Quality Gate solo saca lo terminado, repetido, con fuente caída (404/410) o a más de 4 h; sin hora, sin altura, barrio raro, verificación vieja o fuente que bloquea robots → se publica con aviso (23 hoy, en el resumen de la corrida de las 03:30) y el curador lo completa. Costo: optativo, mejor si está (`free`/`pago`, nunca el monto).
 - 👤 Dueño: mirar la referencia v2 (`reports/redes-editorial-prueba/test-reel-v2.mp4`).
   `watch` (06/12): mejor que la v1 (gancho desde 0,0 s, textos dentro de la zona segura, cierre con link). Detalles:
   "Para innovar" entra cortado por el borde izquierdo (19,5 s) y deja una franja negra abajo; textos fantasma

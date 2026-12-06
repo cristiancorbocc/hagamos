@@ -1,5 +1,16 @@
 # DECISIONS — MVP local HAGAMOS (2026-11-10)
 
+## Quality Gate: nunca descartar un plan disponible (06/12/2026, noche)
+
+- Dueño: "A mí me interesa mostrar planes; si tiene datos de costos, mucho mejor, pero no quiero descartar ninguna
+  actividad o plan disponible."
+- El gate separa **graves** (terminado, repetido, fuente 404/410 o dominio caído, fechas inválidas, escapada a más de
+  4 h reales) de **avisos** (sin hora, dirección sin altura, barrio no oficial, verificación de más de 14 días, fuente
+  que bloquea robots, km/minutos/coordenadas que no cierran). Solo lo grave sale de `curated-events.json` o
+  `escapadas.ts`; lo demás se publica y se lista en el resumen diario para que el curador lo complete.
+- Costo: optativo. `free: true` / `pago: true` si la fuente lo dice; el monto nunca se guarda ni se muestra.
+- Se mantiene que el sitio oculta lo verificado hace más de 14 días hasta su re-verificación (regla de verdad).
+
 ## Tráfico orgánico: planes por barrio, fechas reales y "combinar cerca" (06/12/2026)
 
 - Landings `/planes/<barrio>-<intención>` solo con 4+ planes reales (anti página flaca): hoy 37 + índice `/planes`.

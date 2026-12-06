@@ -28,6 +28,9 @@ export function distanciaKm(a: readonly [number, number], b: readonly [number, n
 const cerca = (declarado: number, real: number, t: { relativa: number; absoluta: number }) =>
   Math.abs(declarado - real) <= Math.max(t.absoluta, real * t.relativa);
 
+/** Lo único grave en una escapada: pasar las 4 h. El resto (km o minutos mal declarados, coordenadas) es aviso. */
+export const esFallaGraveRuta = (motivo: string) => /más de 4 h/.test(motivo);
+
 /** Fallas de la validación 5 (vacío = pasa). `geo` = lo que devolvió Nominatim para el nombre, o null si nada. */
 export function revisarRuta(
   e: { km: number; minutos: number; coords: readonly [number, number] },
