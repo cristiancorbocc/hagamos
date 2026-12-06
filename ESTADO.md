@@ -34,7 +34,7 @@ Horas de Buenos Aires (UTC−3).
   Lecheros, Museo Saavedra). Los eventos de fuera de la Ciudad van como actividad de su escapada, sin tocar el formato.
   El test de escapadas ahora acepta hasta la latitud de Colón (-32). Fotos de Commons revisadas a mano: Morea queda
   con placa (la única "Morea" de Commons era Moreda de Aller, en España).
-- 06/12: **curaduría 100% autónoma**: planes y escapadas se publican solos si pasan el Quality Gate (fuente activa, barrio y dirección reales, fecha y hora vigentes, `free`/`pago` confirmado, ≤4 h con Nominatim + OSRM, sin duplicados); lo que no pasa se descarta solo. `agenda-semanal.yml` → `agenda-diaria.yml` a las 03:30 ART. Motor de crecimiento, gastos, permisos y credenciales siguen con aprobación del dueño.
+- 06/12: **curaduría 100% autónoma**: planes y escapadas se publican solos si pasan el Quality Gate (fuente activa, barrio y dirección reales, fecha y hora vigentes, sin vencer, ≤4 h con Nominatim + OSRM, sin duplicados); lo que no pasa se descarta solo. `agenda-semanal.yml` → `agenda-diaria.yml` a las 03:30 ART. Motor de crecimiento, gastos, permisos y credenciales siguen con aprobación del dueño.
 - 06/12 (noche): **motor de formatos evolutivo 70/20/10** en lugar de la rotación fija de 6. Registro vivo
   `content/social/formatos_activos.json` (ALWAYS_ON: duelo, mapa-barrio, micro-itinerario; TESTING: anti-plan, zoom,
   clima; 0 pruebas). La grilla (`formatos-editoriales.mjs`) da formato y modo por turno: 70 % explotación por score,
@@ -76,7 +76,7 @@ Horas de Buenos Aires (UTC−3).
 
 ## Pendiente
 
-- Quality Gate en transición: rige completo para lo verificado desde el 07/12. Aplicado hoy a todo descartaría 125 de 152 planes curados (118 sin `free`/`pago`). Mirar `content/curaduria/descartes.md` y que el curador complete costo y hora al re-verificar; si no, la agenda curada se achica en ~14 días.
+- Quality Gate en transición: rige completo para lo verificado desde el 07/12. Aplicado hoy a todo descartaría 33 de 152 planes curados (25 sin hora, 5 sin dirección exacta, 4 vencidos, 3 duplicados). El costo NO es requisito (dueño, 06/12 noche). Mirar `content/curaduria/descartes.md`.
 - Revisar que las rutinas de la nube de los curadores (`trig_019HZ…`, `trig_012wy…`) lean el archivo del agente y no
   un texto copiado; si copian el texto, sumarles "seguí `docs/PROTOCOLO_CURADURIA.md`".
 - 👤 Dueño: mirar el Reel de prueba (`reports/redes-editorial-prueba/reel-micro-itinerario.mp4`). Si lo aprueba,

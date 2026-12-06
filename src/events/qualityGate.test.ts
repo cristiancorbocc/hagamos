@@ -34,7 +34,8 @@ const criterios = (e: AgendaEvent, c: ContextoGate = ctx, otros: AgendaEvent[] =
 describe('Quality Gate de la curaduría', () => {
   it('aprueba un plan completo y verificado', () => {
     expect(revisarPlan(bueno, [], ctx)).toEqual([]);
-    expect(criterios({ ...bueno, free: null, pago: true })).toEqual([]);
+    // Sin saber si es gratis o pago igual se publica (dueño, 06/12/2026).
+    expect(criterios({ ...bueno, free: null })).toEqual([]);
   });
 
   it('descarta cada una de las fallas, por criterio', () => {
@@ -44,8 +45,6 @@ describe('Quality Gate de la curaduría', () => {
     expect(criterios({ ...bueno, schedule: 'Jueves' })).toContain('fecha');
     expect(criterios({ ...bueno, end: '2026-12-01', start: '2026-11-01' })).toContain('fecha');
     expect(criterios({ ...bueno, fetchedAt: '2026-11-01' })).toContain('fecha');
-    expect(criterios({ ...bueno, free: null })).toContain('costo');
-    expect(criterios({ ...bueno, pago: true })).toContain('costo');
     expect(criterios({ ...bueno, title: 'Teatro Colón' })).toContain('duplicado');
     expect(criterios(bueno, { ...ctx, publicados: [{ ...bueno, id: 'tba-1', title: 'CICLO DE JAZZ DE PRUEBA' }] })).toContain('duplicado');
     expect(criterios(bueno, ctx, [{ ...bueno, id: 'cur-otro' }])).toContain('duplicado');
@@ -63,8 +62,8 @@ describe('Quality Gate de la curaduría', () => {
   });
 
   it('descarta en lugar de dejar en borrador, y lo viejo espera su re-verificación', () => {
-    const viejo = { ...bueno, id: 'cur-viejo', title: 'Otro plan', fetchedAt: '2026-12-01', free: null };
-    const nuevoMalo = { ...bueno, id: 'cur-malo', title: 'Plan sin costo', free: null };
+    const viejo = { ...bueno, id: 'cur-viejo', title: 'Otro plan', fetchedAt: '2026-12-01', schedule: 'Jueves' };
+    const nuevoMalo = { ...bueno, id: 'cur-malo', title: 'Plan sin hora', schedule: 'Jueves' };
     const r = filtrarCurados([bueno, viejo, nuevoMalo], ctx);
     expect(r.aprobados.map((e) => e.id)).toEqual(['cur-jazz-prueba', 'cur-viejo']);
     expect(r.descartados.map((d) => d.event.id)).toEqual(['cur-malo']);

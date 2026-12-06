@@ -19,8 +19,6 @@ export interface AgendaEvent {
   lng: number | null;
   /** true solo si la fuente lo marca gratis; null = no informado (nunca se asume pago). */
   free: boolean | null;
-  /** true si la fuente confirma que se paga (Quality Gate, 06/12/2026). El precio nunca se guarda ni se muestra. */
-  pago?: true;
   /** Primer y último día (YYYY-MM-DD, hora de Buenos Aires). */
   start: string;
   end: string;
@@ -503,8 +501,6 @@ export function validateEvent(e: unknown): string[] {
   for (const k of ['lat', 'lng'] as const) if (!(r[k] === null || typeof r[k] === 'number')) errors.push(`${k} inválido`);
   if (typeof r.sourceUrl === 'string' && !/^https?:\/\//.test(r.sourceUrl)) errors.push('sourceUrl debe ser http(s)');
   if (r.recurring !== undefined && r.recurring !== true) errors.push('recurring debe ser true');
-  if (r.pago !== undefined && r.pago !== true) errors.push('pago debe ser true');
-  if (r.pago === true && r.free === true) errors.push('no puede ser gratis y pago a la vez');
   if (r.weekdays !== undefined && !(Array.isArray(r.weekdays) && r.weekdays.length > 0 && r.weekdays.every((d) => Number.isInteger(d) && d >= 0 && d <= 6)))
     errors.push('weekdays inválido');
   if (r.ticketUrl !== undefined && !(typeof r.ticketUrl === 'string' && /^https?:\/\//.test(r.ticketUrl)))

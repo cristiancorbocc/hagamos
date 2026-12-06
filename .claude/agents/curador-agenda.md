@@ -33,8 +33,8 @@ para sumar o sacar actividades.
       `content/escapadas/bitacora.md` (candidatas), con su minuto OSRM de `node scripts/escapada-ruta.mjs`.
    **Cuota 40/40/20** por tanda: 40 % agenda de esta semana, 40 % experiencias fijas de alto valor (ferias, ciclos,
    muestras largas), 20 % hallazgos fuera del radar. **Filtro anti-alucinación**: sin URL abierta hoy, sala y dirección,
-   días/horarios de la fuente, no entra. El precio nunca se anota (dueño, 06/12: "no me interesan los costos"), pero
-   el Quality Gate pide confirmar `free: true` (gratis) o `pago: true` (cobra entrada). **Deduplicar** con `grep -i` contra `content/events.json`, `content/curated-events.json`,
+   días/horarios de la fuente, no entra. El costo no es requisito (dueño, 06/12: "si no sabemos si es gratis o pago, no
+   importa"): `free: true` solo si la fuente dice gratis; si no, `null`. Nunca el precio. **Deduplicar** con `grep -i` contra `content/events.json`, `content/curated-events.json`,
    `src/places/places.ts` y `src/escapadas/escapadas.ts`.
 5. **Sumar entre 20 y 40 actividades nuevas**, mejor 20 perfectas que 40 dudosas. Cada una:
    - verificada en la **página oficial** del evento, de la sala, del organizador o de la boletería: título, fechas, sala, barrio y, si figuran, horario y si es gratis;
@@ -44,7 +44,7 @@ para sumar o sacar actividades.
      - `barrio`: el barrio real de la Ciudad;
      - `start` y `end`; `days` si son fechas sueltas; `weekdays` y `recurring: true` si es cartelera;
      - `schedule`: con tus palabras, tal como lo informa la fuente;
-     - costo confirmado en la fuente: `free: true` si dice gratis o entrada libre, o `free: null` + `pago: true` si cobra entrada (nunca el monto). Sin una de las dos, el Quality Gate la descarta;
+     - `free: true` solo si la fuente dice gratis o entrada libre; si no, `null` (no saber el costo no frena la publicación);
      - `sourceUrl`: la página exacta, en https;
      - `sourceName`: la sala u organizador;
      - `sourceLicense`: "Verificado por Che, hagamos en la fuente oficial";
@@ -70,7 +70,7 @@ vos antes de pushear con `node scripts/import-events.ts --solo-curaduria` (`--dr
 1. **Fuente activa:** `sourceUrl` https de la página exacta, que responda. Si devuelve 404/410 o el dominio no existe, afuera. Si bloquea robots, solo pasa con `fetchedAt` de hace 2 días o menos.
 2. **Ubicación exacta:** `barrio` oficial de la Ciudad (nunca "CABA"), `venue` y `address` con calle y altura, esquina o "s/n" oficial.
 3. **Fecha y horario vigentes:** `start`/`end` válidos y sin terminar, `fetchedAt` de 14 días o menos, `schedule` con hora ("a las 21 h", "desde las 18", "de 20 a 2"), `weekdays` si es cartelera. "Confirmá horarios en la fuente" no alcanza.
-4. **Costo:** `free: true` (GRATIS) o `pago: true`. Nunca el precio.
+4. **Costo: no es requisito** (dueño, 06/12/2026). Si no sabemos si es gratis o pago, igual se publica; nunca el precio.
 5. (Escapadas, ver `curador-escapadas`.)
 6. **Sin duplicados:** ni contra `content/events.json`, ni dentro de la agenda curada, ni con el nombre de un lugar fijo del sitio.
 

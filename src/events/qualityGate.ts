@@ -3,7 +3,8 @@
 //   1. URL fuente verificada y activa (se chequea en red en scripts/import-events.ts).
 //   2. Barrio oficial de la Ciudad, sala y dirección real (calle y altura, o esquina).
 //   3. Fechas vigentes, horario con hora y verificación reciente.
-//   4. Costo confirmado: `free: true` (GRATIS) o `pago: true` (la fuente cobra; el precio nunca se guarda).
+//   4. Costo: NO es requisito (dueño, 06/12/2026: "si no sabemos si es gratis o pago, no importa"). `free: true`
+//      solo si la fuente dice gratis; si no, `null`. El precio nunca se guarda.
 //   5. Escapadas: distancia y tiempo reales ≤ 4 h desde el Obelisco (Nominatim + OSRM, en red, src/escapadas/qualityGate.ts).
 //   6. Sin duplicados contra content/events.json, la propia agenda curada y los lugares del sitio.
 // Lo que no pasa se descarta solo (no queda en borrador). Autocontenido con extensiones .ts: lo ejecuta Node directo.
@@ -20,7 +21,7 @@ export const VERIFICACION_DIAS = 14;
 /** Una fuente que bloquea robots (401/403/429) o falla un rato solo se acepta si el curador la abrió hace ≤2 días. */
 export const TOLERANCIA_BLOQUEO_DIAS = 2;
 
-export type Criterio = 'fuente' | 'ubicacion' | 'fecha' | 'costo' | 'distancia' | 'duplicado';
+export type Criterio = 'fuente' | 'ubicacion' | 'fecha' | 'distancia' | 'duplicado';
 
 export interface Falla {
   criterio: Criterio;
@@ -70,10 +71,6 @@ export function revisarPlan(e: AgendaEvent, otrosCurados: readonly AgendaEvent[]
   if (!TIENE_HORA.test(e.schedule)) f.push({ criterio: 'fecha', motivo: `horario sin hora confirmada: "${e.schedule}"` });
   if (e.recurring && !(e.weekdays && e.weekdays.length > 0)) f.push({ criterio: 'fecha', motivo: 'cartelera sin días de la semana' });
   if (e.days?.some((d) => d < e.start || d > e.end)) f.push({ criterio: 'fecha', motivo: 'days fuera de start/end' });
-
-  // 4. Costo real o GRATIS explícito (nunca un monto en la ficha).
-  if (e.free === true && e.pago === true) f.push({ criterio: 'costo', motivo: 'no puede ser gratis y pago a la vez' });
-  else if (e.free !== true && e.pago !== true) f.push({ criterio: 'costo', motivo: 'falta confirmar en la fuente si es GRATIS (free) o pago (pago)' });
 
   // 6. Duplicados.
   const key = titleKey(e.title);

@@ -21,10 +21,11 @@ Decisiones reversibles tomadas por Claude bajo el mandato de `00_CLAUDE_AUTONOMO
   validaciones del Quality Gate (`src/events/qualityGate.ts`, `src/escapadas/qualityGate.ts`) y lo que no pasa se
   descarta solo (`content/curaduria/descartes.md`). Siguen con aprobación: motor de crecimiento (`context/`), gastos,
   permisos y credenciales.
-- **Costo sin precio:** el criterio "costo real o GRATIS" se cumple con `free: true` o `pago: true` (campo nuevo). El
-  monto nunca se guarda ni se muestra (regla de verdad y decisión 03/12 sobre precios, todavía abierta).
-- **Transición:** el gate completo rige para lo verificado desde el 07/12/2026. Aplicado hoy a todo, descartaría 125 de
-  152 planes (118 sin costo confirmado), así que lo anterior sigue hasta su re-verificación (≤14 días).
+- **Costo fuera del gate (corrección del dueño, 06/12 noche):** "si no sabemos si el plan es gratis o pago, no importa".
+  Un plan sin costo informado se publica igual; `free: true` solo si la fuente dice gratis; nunca el precio. Lo que
+  siempre se controla: que esté abierto (fuente activa) y no vencido. El campo `pago` que se había sumado se sacó.
+- **Transición:** el gate completo rige para lo verificado desde el 07/12/2026. Aplicado hoy a todo, descartaría 33 de
+  152 planes (25 sin hora en el horario, 5 sin dirección exacta, 4 vencidos, 3 duplicados), así que lo anterior sigue hasta su re-verificación (≤14 días).
 - **Dónde se publica:** la agenda curada sigue en `content/curated-events.json` (el sitio la lee directo y la combina con
   `events.json` sin duplicar). Mudarla a `events.json` duplicaría fichas y mezclaría la caducidad de 90 días del importador
   con la de 14 días de la curaduría.
