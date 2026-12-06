@@ -104,19 +104,27 @@ describe('formatos de video (paseo, versus, adivina, cuenta, pov)', () => {
 });
 
 describe('ocho turnos por día y YouTube Shorts', () => {
-  it('los turnos coinciden con las corridas del robot (redes.yml, en UTC)', () => {
+  it('los turnos coinciden con el Worker (a horario) y el respaldo de redes.yml (en UTC)', () => {
     expect(SLOTS).toEqual(['08:00', '10:30', '12:30', '15:30', '17:30', '18:30', '20:30', '22:00']);
-    const yml = readFileSync('.github/workflows/redes.yml', 'utf8');
-    // Cada turno arranca antes (minutos impares: GitHub los larga tarde) y una corrida cae dentro de los 10 minutos previos.
-    const runs = new Set<number>();
-    for (const [, min, hours] of yml.matchAll(/- cron: '([\d,]+) ([\d,]+) \* \* \*'/g))
-      for (const h of (hours ?? '').split(',')) for (const m of (min ?? '').split(',')) runs.add(Number(h) * 60 + Number(m));
+    // Desde el 06/12/2026: el Worker de Cloudflare (infra/reloj-redes) dispara dentro de los 10 minutos previos y otra
+    // vez después; redes.yml deja UN respaldo por turno dentro de la hora siguiente (publish.mjs acepta hasta 6 h tarde).
+    const minutos = (file: string) => {
+      const runs = new Set<number>();
+      for (const [, min, hours] of readFileSync(file, 'utf8').matchAll(/["']([\d,]+) ([\d,]+) \* \* \*["']/g))
+        for (const h of (hours ?? '').split(',')) for (const m of (min ?? '').split(',')) runs.add(Number(h) * 60 + Number(m));
+      return runs;
+    };
+    const worker = minutos('infra/reloj-redes/wrangler.toml');
+    const github = minutos('.github/workflows/redes.yml');
+    expect(github.size, 'un respaldo por turno, no más').toBe(SLOTS.length);
     for (const slot of SLOTS) {
       const [h, m] = slot.split(':').map(Number);
       const utc = (h * 60 + m + 180) % 1440; // Buenos Aires = UTC−3
-      const at = (d: number) => runs.has((utc + d + 1440) % 1440);
-      expect([-9, -8, -7, -6, -5, -4, -3, -2, -1].some(at), `${slot}: corrida en los 10 minutos previos`).toBe(true);
-      expect(at(0) && at(15), `${slot}: corrida a la hora y 15 minutos después`).toBe(true);
+      const en = (runs: Set<number>, ds: number[]) => ds.some((d) => runs.has((utc + d + 1440) % 1440));
+      const rango = (de: number, a: number) => Array.from({ length: a - de + 1 }, (_, i) => de + i);
+      expect(en(worker, rango(-9, -1)), `${slot}: el Worker corre en los 10 minutos previos`).toBe(true);
+      expect(en(worker, rango(1, 20)), `${slot}: el Worker vuelve a correr después`).toBe(true);
+      expect(en(github, rango(15, 59)), `${slot}: respaldo de GitHub en la hora siguiente`).toBe(true);
     }
   });
 

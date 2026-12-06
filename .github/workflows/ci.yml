@@ -6,6 +6,11 @@ on:
   pull_request:
   push:
     branches: [main]
+    # Commits que solo tocan datos o textos (robots de redes, agenda, reportes, bitácoras) no necesitan el control
+    # completo: ~85 min de Actions por día (06/12/2026, DIAGNOSTICO_ARQUITECTURA.md §4). Cloudflare publica igual.
+    paths-ignore:
+      - 'content/**'
+      - '**/*.md'
   workflow_dispatch:
 
 permissions:

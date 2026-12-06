@@ -10,15 +10,14 @@ name: Redes
 
 on:
   schedule:
-    # 8 turnos por día desde el 04/12/2026 (/social-8x4): 08:00, 10:30, 12:30, 15:30, 17:30, 18:30, 20:30 y 22:00 de
-    # Buenos Aires = 11:00, 13:30, 15:30, 18:30, 20:30, 21:30, 23:30 y 01:00 UTC.
-    # Cada turno corre 4 veces: 23 y 7 minutos antes (en minutos impares, porque GitHub larga tarde los de :00 y :30;
-    # publish.mjs acepta publicar hasta 10 minutos antes), a la hora y 15 minutos después. Lo que quedó atrasado sale en
-    # la corrida siguiente (hasta 6 h tarde) y nunca se publica dos veces (content/social/publicado/). Cada corrida
-    # también baja datos y responde comentarios. 32 corridas por día: menos minutos de Actions que con 4 turnos.
-    - cron: '37,53 10,0 * * *'
-    - cron: '0,15 11,1 * * *'
-    - cron: '7,23,30,45 13,15,18,20,21,23 * * *'
+    # 8 turnos por día (/social-8x4): 08:00, 10:30, 12:30, 15:30, 17:30, 18:30, 20:30 y 22:00 de Buenos Aires
+    # = 11:00, 13:30, 15:30, 18:30, 20:30, 21:30, 23:30 y 01:00 UTC.
+    # Desde el 06/12/2026 el que dispara a horario es el Worker de Cloudflare (infra/reloj-redes: 2-3 minutos antes y
+    # 12-13 después de cada turno). Acá queda UN respaldo por turno, 23 minutos después (minuto impar: GitHub larga
+    # tarde los de :00 y :30). publish.mjs publica lo atrasado hasta 6 h tarde y nunca dos veces (content/social/publicado/).
+    # Antes eran 32 corridas por día (DIAGNOSTICO_ARQUITECTURA.md §4).
+    - cron: '23 11,1 * * *'
+    - cron: '53 13,15,18,20,21,23 * * *'
   workflow_dispatch:
   # Prueba del video cuando cambia su código o los ejemplos de formatos: arma public/redes/v/prueba.mp4 con las últimas
   # placas y los videos de ejemplo (public/redes/v/ejemplo-<formato>.mp4) y los publica en el sitio.

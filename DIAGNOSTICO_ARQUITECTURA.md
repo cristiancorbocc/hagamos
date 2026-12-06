@@ -59,6 +59,8 @@ Todos usan `ubuntu-latest` (el runner más barato). El repo es público desde el
 
 ## 4. Cómo bajar el consumo de Actions
 
+**Aplicado el 06/12/2026:** puntos 1, 2 (con `paths-ignore` de `content/**` y `**/*.md`; Lighthouse y Playwright siguen en cada push de código) y 3.
+
 Con el repo público ya no hay costo; esto importa solo si se vuelve a privado o para no gastar de más.
 
 1. **`buscadores.yml`: sacar el disparo por push** y dejar solo el diario (o el diario + uno a las 2 h del último push).
@@ -72,7 +74,7 @@ Con el repo público ya no hay costo; esto importa solo si se vuelve a privado o
 
 Resultado estimado: de ~6.000 a ~1.500–2.000 min/mes, dentro del plan gratis privado.
 
-**Antes de dejarlo público (ya está público): revisar que** no haya secretos en el historial (`npm run seguridad`, lo
+**Auditoría del 06/12/2026 (repo público): historial completo sin secretos.** Además se revisó que no haya secretos en el historial (`npm run seguridad`, lo
 hace en cada CI), que ningún workflow use `pull_request_target` (no hay), que los secretos solo vayan en
 `secrets.*` (sí) y que `content/` no tenga datos personales (los reportes de GA son agregados).
 
@@ -87,7 +89,7 @@ reportes, deploy de Cloudflare en cada push, CI.
 - Cargar o renovar secretos y cuentas (redes, GA, Search Console), si un token vence sin `GH_SECRETS_TOKEN`.
 - Fotos propias del celular cuando no hay foto libre; responder comentarios delicados.
 - Cualquier gasto, cuenta nueva, dominio o cambio de permisos.
-- Mover las 11 skills externas y `web-dev` dentro de `.claude/skills/` al repo (ver `ESTADO.md`).
+- Mover `web-dev` a `.claude/skills/` y arreglar referencias en skills (ver `ESTADO.md`).
 
 ## 6. Limpieza (aprobada por el dueño y hecha el 06/12/2026)
 
