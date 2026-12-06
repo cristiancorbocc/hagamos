@@ -18,12 +18,23 @@ import { monthFromSlug } from './events/month';
 
 interface RouterValue {
   path: string;
-  /** Ruta anterior dentro de la app (para “Volver”); null si se entró directo. */
+  /** Ruta anterior dentro del sitio, con sus filtros (?…), para “Volver”; null si se entró directo. */
   previous: string | null;
   navigate: (to: string) => void;
 }
 
 const RouterContext = createContext<RouterValue | null>(null);
+
+/**
+ * Al volver (Atrás o “← Volver”) la página vuelve a donde estaba la persona, no arriba de todo.
+ * Cada entrada del historial guarda su desplazamiento (`y`) antes de irse; `takeRestoreY` lo da una sola vez.
+ */
+let restoreY: number | null = null;
+export function takeRestoreY(): number | null {
+  const y = restoreY;
+  restoreY = null;
+  return y;
+}
 
 function currentPath(): string {
   return typeof window === 'undefined' ? '/' : window.location.pathname || '/';
@@ -35,7 +46,9 @@ export function RouterProvider({ children, initialPath }: { children: ReactNode;
   const [previous, setPrevious] = useState<string | null>(null);
 
   useEffect(() => {
-    const onPop = () => {
+    const onPop = (ev: PopStateEvent) => {
+      const y = (ev.state as { y?: unknown } | null)?.y;
+      restoreY = typeof y === 'number' ? y : null;
       setPrevious(null);
       setPath(currentPath());
     };
@@ -44,8 +57,10 @@ export function RouterProvider({ children, initialPath }: { children: ReactNode;
   }, []);
 
   const navigate = useCallback((to: string) => {
-    const from = currentPath();
+    // “Volver” tiene que traer los filtros puestos (?zona=, ?gratis=, ?fecha=…): se guarda la dirección con su búsqueda.
+    const from = `${currentPath()}${window.location.search}`;
     if (to === from) return;
+    window.history.replaceState({ ...(window.history.state as object | null), y: window.scrollY }, '');
     window.history.pushState({}, '', to);
     setPrevious(from);
     setPath(currentPath());
@@ -83,6 +98,29 @@ export function Link({ to, onClick, children, ...rest }: LinkProps) {
     <a href={to} onClick={handle} {...rest}>
       {children}
     </a>
+  );
+}
+
+/**
+ * “← Volver”: si se llegó desde otra página del sitio (y `accept` la acepta), vuelve atrás en el historial, con los
+ * filtros y el lugar de la lista; si se entró directo, va a `fallback`.
+ */
+export function BackLink({ fallback, accept = () => true, children, className }: { fallback: string; accept?: (previous: string) => boolean; children: ReactNode; className?: string }) {
+  const { previous } = useRouter();
+  const back = previous && accept(previous) ? previous : null;
+  const onClick = (event: MouseEvent<HTMLAnchorElement>) => {
+    if (!back || event.button !== 0 || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
+    event.preventDefault();
+    window.history.back();
+  };
+  return back ? (
+    <a href={back} onClick={onClick} className={className}>
+      {children}
+    </a>
+  ) : (
+    <Link to={fallback} className={className}>
+      {children}
+    </Link>
   );
 }
 

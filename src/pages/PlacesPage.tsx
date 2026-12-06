@@ -88,10 +88,32 @@ export function PlacesPage() {
         ))}
       </div>
 
-      <p className="section-hint" role="status">
-        {total === 1 ? '1 lugar' : `${total} lugares`}
-        {total === 0 && ': probá con otra zona o con otro tipo.'}
-      </p>
+      <div className="filter-result">
+        <p className="results-summary" role="status">
+          {total === 1 ? '1 lugar' : `${total} lugares`}
+          {total === 0 && ' con esos filtros'}
+        </p>
+        {(zone !== 'all' || tipo !== 'all') && (
+          <button
+            type="button"
+            className="link-button"
+            onClick={() => {
+              setZone('all');
+              setTipo('all');
+            }}
+          >
+            Limpiar filtros
+          </button>
+        )}
+      </div>
+      {total === 0 && (
+        <div className="notice notice--info">
+          <p>No hay lugares de ese tipo en {zone === 'all' ? 'la guía' : ZONE_TITLE[zone]}. Probá en toda la ciudad:</p>
+          <button type="button" className="btn btn--secondary btn--small" onClick={() => setZone('all')}>
+            Ver en todas las zonas
+          </button>
+        </div>
+      )}
 
       {zones.map((z, zi) => {
         const list = placesIn({ zone: z }).filter((p) => matchesFilter(p, tipo));

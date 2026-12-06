@@ -83,6 +83,6 @@ export const VISIT_FAQ: VisitFaq[] = [
   {
     question: '¿La información es confiable?',
     answer:
-      'La agenda sale de fuentes oficiales de la Ciudad y del Estado nacional, citadas en cada actividad, y se actualiza lunes, miércoles y viernes. Antes de ir conviene confirmar horario y precio en la fuente.',
+      'La agenda sale de fuentes oficiales de la Ciudad y del Estado nacional, citadas en cada actividad, y se actualiza todos los días. Antes de ir conviene confirmar horario y precio en la fuente.',
   },
 ];

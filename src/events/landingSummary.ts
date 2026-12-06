@@ -61,7 +61,7 @@ export function landingSummary(landing: Landing, events: readonly AgendaEvent[],
   }
   faq.push({
     q: `¿De dónde salen estas actividades?`,
-    a: 'De fuentes oficiales: Turismo BA, el Complejo Teatral de Buenos Aires y el Palacio Libertad, entre otras. La agenda se actualiza los lunes, miércoles y viernes; antes de ir, confirmá el horario en la fuente.',
+    a: 'De fuentes oficiales: Turismo BA, el Complejo Teatral de Buenos Aires y el Palacio Libertad, entre otras. La agenda se actualiza todos los días; antes de ir, confirmá el horario en la fuente.',
   });
   const feriado = landing.when === 'weekend' ? feriadoCercano(from, to) : null;
   if (feriado) {

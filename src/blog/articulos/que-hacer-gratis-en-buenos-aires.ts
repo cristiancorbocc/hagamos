@@ -17,7 +17,7 @@ const post: Post = {
     { type: 'p', text: 'Plazas, parques y paseos donde no se paga para entrar. Llevá agua, mirá el pronóstico y listo.' },
     { type: 'placesWhere', free: true, limit: 8 },
     { type: 'h2', text: 'Lo gratis de esta semana' },
-    { type: 'p', text: 'La agenda de la ciudad se actualiza lunes, miércoles y viernes con actividades de fuentes oficiales. Muchas son con entrada libre: recitales, muestras, visitas guiadas y actividades para chicos.' },
+    { type: 'p', text: 'La agenda de la ciudad se actualiza todos los días con actividades de fuentes oficiales. Muchas son con entrada libre: recitales, muestras, visitas guiadas y actividades para chicos.' },
     { type: 'cta', to: '/agenda/gratis', label: 'Ver lo gratis en la agenda' },
     { type: 'h2', text: 'Planes que no obligan a gastar' },
     { type: 'p', text: 'Si preferís armar algo propio, estos planes están pensados para hacerse sin gasto obligatorio, en pareja, con amigos o en grupo.' },

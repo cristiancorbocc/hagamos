@@ -136,7 +136,7 @@ export const WEEKEND_FEED_PATH = '/agenda/gratis-este-finde.ics';
 /**
  * Calendario de suscripción: las actividades gratis del próximo fin de semana, un evento de día completo por día en que
  * hay función. Cada uno lleva a su página en el sitio (y la fuente en la descripción). Se regenera con cada publicación
- * (la agenda se actualiza lunes, miércoles y viernes), así que quien se suscribe ve el finde nuevo sin hacer nada.
+ * (la agenda se actualiza todos los días), así que quien se suscribe ve el finde nuevo sin hacer nada.
  */
 export function weekendFeed(events: readonly AgendaEvent[], days: readonly string[], siteUrl: string, now: Date = new Date()): string {
   const stamp = now.toISOString().replace(/[-:]/g, '').replace(/\.\d{3}/, '');

@@ -50,6 +50,16 @@ Horas de Buenos Aires (UTC−3).
   `THREADS_MODE=text|video` (video solo si existe el .mp4). Token renovado cada 7 días (`th_refresh_token`) y guardado
   por `redes.yml` con `GH_SECRETS_TOKEN`. Sin secretos se saltea limpio. Prueba:
   `node scripts/social/threads.mjs dry-run [stem] --ahora AAAA-MM-DDTHH:MM`.
+- 06/12 (noche): **auditoría y mejora UX/UI mobile-first** (skill `impeccable`): "← Volver" y el botón Atrás
+  vuelven a la lista **con los filtros** (`?zona=`, `?gratis=`, `?fecha=`, `?q=`) **y al mismo lugar del scroll**
+  (`BackLink` y `takeRestoreY` en `src/router.tsx`); filtro de Escapadas en la URL (`?tipo=dia`); agenda sin
+  resultados con "Para no quedarte sin plan" (4 actividades próximas); Lugares con "Limpiar filtros" en un toque;
+  ficha de actividad con las acciones apenas después de los datos (WhatsApp → Cómo llegar → Ver fuente oficial →
+  Guardar → Agendar); "cuándo" de las tarjetas en acento; token `--surface-muted` (el fondo de foto era gris claro en
+  modo oscuro); avisos con tinte en lugar de barra lateral; contraste AA en el número del filtro activo de Escapadas.
+  Texto falso corregido en 9 lugares: la agenda se actualiza todos los días (no "lunes, miércoles y viernes").
+  Test nuevo `src/test/volver.test.tsx`. QA visual 72/72; Lighthouse local: a11y, buenas prácticas y SEO 100, CLS 0,
+  velocidad 65–82 en esta compu (avisa bajo 85, no frena).
 - 06/12 (noche): SEO/GEO diario con estándar máximo: analista SEO/GEO todos los días (antes cada 48 h); `scripts/check-seo.mjs` en `npm run check` (título, descripción, canonical, un h1, duplicados, links rotos, sitemap; avisos de huérfanas y contenido corto en `content/seo/auditoria.md`); 52 páginas huérfanas → 0 (el mes enlaza todas sus actividades y fechas especiales, /ideas enlaza todas las ideas); fuera del build las actividades sin funciones por delante. Todo el sistema documentado en `docs/SEO_GEO.md`.
 - 06/12: **seguridad, Firecrawl, impeccable y watch** (detalle en `DECISIONS.md`): historial (433 commits) y
   workflows sin secretos ni riesgos; `buscadores.yml` → `contents: read`; `gate.mjs` frena workflows sin permisos y
@@ -92,6 +102,13 @@ Horas de Buenos Aires (UTC−3).
   token largo y los secretos `THREADS_USER_ID` y `THREADS_ACCESS_TOKEN`. Hasta entonces el robot lo saltea.
 - La regla de 4 h existe solo en Threads: la misma pieza de agenda de las 15:30 del 06/12 salió en las otras redes con
   eventos que empezaban en 35 min. Decidir si se aplica a las cinco redes.
+- 👤 Dueño (UX): ¿barra fija abajo en la ficha del celular con "Mandar al grupo" y "Cómo llegar"? Hoy quedan a un
+  scroll corto debajo de la foto (~0,4 kB de CSS; quedan 0,9 kB del presupuesto).
+- 👤 Dueño (UX): ¿sacamos la etiqueta chica arriba del título de la portada ("Planes en Buenos Aires")? `impeccable`
+  la marca como recurso a evitar.
+- Velocidad (Lighthouse celular): TBT 400–730 ms en local; mirar el número de CI. Si queda bajo 85, el candidato es
+  `/lugares` (más de 260 tarjetas en el HTML inicial). La captura completa de `/lugares` pasa los 30 s de `qa-visual`
+  en máquinas lentas.
 - 06/12 noche: **ningún plan disponible se descarta** (dueño: "no quiero descartar ninguna actividad o plan disponible"). El Quality Gate solo saca lo terminado, repetido, con fuente caída (404/410), sin hora de inicio (dueño, 06/12 noche) o a más de 4 h; sin altura, barrio raro, verificación vieja o fuente que bloquea robots → se publica con aviso (23 hoy, en el resumen de la corrida de las 03:30) y el curador lo completa. Costo: optativo, mejor si está (`free`/`pago`, nunca el monto). Desde las 22 h tampoco se esconde lo no re-verificado en 14 días: se ve con "Confirmá fecha y horario en la fuente" (dueño: "Sí, que se vean").
 - Muchas fichas de lugares no tienen `source` (47 de 267; 32 tampoco tienen fecha de verificación): a esas 32 no se
   les pueden afirmar atributos en redes hasta verificarlas. La foto del Parque Saavedra en Commons es del "Barrio Parque Saavedra": revisar que muestre el parque.

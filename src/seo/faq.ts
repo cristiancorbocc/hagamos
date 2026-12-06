@@ -50,7 +50,7 @@ export const FAQ: FaqEntry[] = [
   {
     question: '¿De dónde sale la agenda?',
     answer:
-      'De fuentes oficiales de la Ciudad y del Estado nacional (Turismo BA, Complejo Teatral y Palacio Libertad), citadas en cada actividad con link al original. Se actualiza sola los lunes, miércoles y viernes. Antes de ir, conviene confirmar horarios y precios en la fuente.',
+      'De fuentes oficiales de la Ciudad y del Estado nacional (Turismo BA, Complejo Teatral y Palacio Libertad), citadas en cada actividad con link al original. Se actualiza sola todos los días. Antes de ir, conviene confirmar horarios y precios en la fuente.',
   },
   {
     question: '¿Sirve si estoy de visita en Buenos Aires?',

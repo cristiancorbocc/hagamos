@@ -23,7 +23,7 @@ const post: Post = {
     { type: 'plans', audience: 'couple', limit: 6 },
     { type: 'cta', to: '/ideas', label: 'Armar un plan en pareja' },
     { type: 'h2', text: 'Lo que hay esta semana' },
-    { type: 'p', text: 'Teatro, recitales, cine y muestras: la agenda de la ciudad se actualiza tres veces por semana con actividades de fuentes oficiales. Muchas son gratis. Elegir juntos qué ver ya es parte del plan.' },
+    { type: 'p', text: 'Teatro, recitales, cine y muestras: la agenda de la ciudad se actualiza todos los días con actividades de fuentes oficiales. Muchas son gratis. Elegir juntos qué ver ya es parte del plan.' },
     { type: 'cta', to: '/agenda', label: 'Ver la agenda de la semana' },
     { type: 'h2', text: 'Tres consejos para que la salida salga bien' },
     {

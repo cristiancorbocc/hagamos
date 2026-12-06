@@ -25,6 +25,7 @@
   /* Base neutra */
   --paper: #f6f5f2;
   --surface: #ffffff;
+  --surface-muted: #ebe9e4; /* fondo de la foto mientras carga (misma caja: no mueve la página) */
   --ink: #121212;
   --ink-muted: #5b5b5f;
   --border: #e4e2dd;
@@ -79,6 +80,7 @@
   :root {
     --paper: #0b0b0c;
     --surface: #18181b;
+    --surface-muted: #232327;
     --ink: #f5f5f7;
     --ink-muted: #a1a1aa;
     --border: #2a2a2e;
@@ -598,11 +600,25 @@ a:hover {
 }
 
 .notice--info {
-  border-left: 4px solid var(--accent);
+  background: var(--brand-tint);
+  border-color: transparent;
 }
 
 .notice--warn {
-  border-left: 4px solid var(--hot);
+  border-color: var(--hot);
+}
+
+/* Sin resultados: el aviso y, abajo, planes para no quedarse con la pantalla vacía. */
+.empty-results .agenda-section {
+  margin-top: var(--s5);
+}
+
+.places > .filter-result {
+  margin: var(--s3) 0 var(--s2);
+}
+
+.places > .filter-result .results-summary {
+  margin: 0;
 }
 
 .badge {
@@ -1442,6 +1458,11 @@ html:has(.toast--visible) {
 
 .event-when {
   margin-bottom: var(--s1);
+}
+
+/* El cuándo, lo primero que se busca en la tarjeta: en el color de acento, como en la portada. */
+.event-when strong {
+  color: var(--accent);
 }
 
 .event-schedule,
@@ -3123,7 +3144,7 @@ h3,
   aspect-ratio: 16 / 10;
   overflow: hidden;
   border-radius: var(--r-card) var(--r-card) 0 0;
-  background: var(--surface-muted, #eee);
+  background: var(--surface-muted);
 }
 
 .card-photo img {

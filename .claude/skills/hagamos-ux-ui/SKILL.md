@@ -12,6 +12,10 @@ description: Use when designing or changing what visitors see on chehagamos.com:
 - Botones de al menos 44 px de alto para tocar. Menús que se abren en el flujo (no flotando fuera de la pantalla).
 - Números que dan confianza (contadores), siempre con su link.
 - Nada de "app" en los textos.
+- Filtros siempre en la URL (`replaceState`) y "← Volver" con `BackLink` (`src/router.tsx`): la persona vuelve a la
+  lista con sus filtros y al mismo lugar del scroll (06/12/2026).
+- Nunca una pantalla vacía: sin resultados, decir por qué, "Limpiar filtros" en un toque y planes alternativos.
+- Ficha: acciones apenas después de los datos clave, en orden Mandar al grupo → Cómo llegar → Fuente oficial.
 
 ## Componentes que ya existen (reusar antes de crear)
 `PlaceCard` (con `priority`), `CardPhoto`, `Breadcrumbs` (`en` para inglés), `PageHeading`, chips `.btn--chip` con

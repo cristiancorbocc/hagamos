@@ -110,7 +110,7 @@ describe('página propia por actividad', () => {
     expect(screen.getByText('Días y horarios')).toBeInTheDocument();
     expect(screen.getAllByText(/Teatro Regio/).length).toBeGreaterThan(0);
     expect(screen.getByText(/es una propuesta de teatro en Teatro Regio/)).toBeInTheDocument();
-    for (const name of [/^Entradas/, /^Mandar al grupo por WhatsApp/, /^Cómo llegar/, /^Más info en la fuente/, /^Calendario del celular/, /^Google Calendar/]) {
+    for (const name of [/^Entradas/, /^Mandar al grupo por WhatsApp/, /^Cómo llegar/, /^Ver fuente oficial/, /^Calendario del celular/, /^Google Calendar/]) {
       expect(screen.getByRole('link', { name })).toBeInTheDocument();
     }
     expect(screen.getByText('Agendar')).toBeInTheDocument();

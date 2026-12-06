@@ -12,7 +12,7 @@ import { IdeaDetailPage } from './pages/IdeaDetailPage';
 import { IdeasPage } from './pages/IdeasPage';
 import { NotFoundPage } from './pages/NotFoundPage';
 import { MonthPage } from './pages/MonthPage';
-import { RouterProvider, matchRoute, useRouter } from './router';
+import { RouterProvider, matchRoute, takeRestoreY, useRouter } from './router';
 import { ssrComponents } from './ssrComponents';
 import { AppStateProvider, useAppState, type AppStateProviderProps } from './state/AppState';
 
@@ -52,6 +52,12 @@ function Routes() {
     }
     // Un aviso de otra pantalla (“Guardada”, “Deshacer”) ya no aplica: se cierra al navegar.
     dismissToast();
+    // Volviendo atrás: al mismo lugar de la lista (los filtros vienen en la dirección).
+    const y = takeRestoreY();
+    if (y !== null) {
+      window.requestAnimationFrame?.(() => window.scrollTo?.(0, y));
+      return;
+    }
     window.scrollTo?.(0, 0);
     document.querySelector<HTMLElement>('[data-page-heading]')?.focus();
   }, [path, dismissToast]);

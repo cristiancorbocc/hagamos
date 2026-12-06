@@ -1,4 +1,4 @@
-import { useState } from 'react';
+import { useEffect, useState } from 'react';
 import './EscapadasPage.css';
 import { DataTable } from '../components/DataTable';
 import { PageHeading } from '../components/PageHeading';
@@ -20,7 +20,7 @@ import { fotoEscapada, fotoIlustrativa, gancho } from '../escapadas/foto';
 import { PHOTO_CREDITS_HREF } from '../photos/eventPhoto';
 import { PLACES } from '../places/places';
 import { placePath } from '../places/paths';
-import { Link } from '../router';
+import { BackLink, Link } from '../router';
 import { NotFoundPage } from './NotFoundPage';
 
 type Filtro = 'todas' | Duracion | 'agua';
@@ -118,7 +118,9 @@ function Detail({ e }: { e: Escapada }) {
   return (
     <article className="places escapada">
       <p className="escapada-volver">
-        <Link to={ESCAPADAS_PATH}>← Todas las escapadas</Link>
+        <BackLink fallback={ESCAPADAS_PATH} accept={(p) => p === ESCAPADAS_PATH || p.startsWith(`${ESCAPADAS_PATH}?`)}>
+          ← Todas las escapadas
+        </BackLink>
       </p>
       <PageHeading title={`Escapada a ${e.nombre}`} />
       {foto && (
@@ -239,7 +241,17 @@ function Detail({ e }: { e: Escapada }) {
 
 /** /escapadas y /escapadas/:slug */
 export function EscapadasPage({ slug }: { slug?: string }) {
-  const [filtro, setFiltro] = useState<Filtro>('todas');
+  // El filtro queda en la dirección (?tipo=dia): sobrevive a entrar a una escapada y volver, y se puede compartir.
+  const [filtro, setFiltro] = useState<Filtro>(() => {
+    if (typeof window === 'undefined') return 'todas';
+    const t = new URLSearchParams(window.location.search).get('tipo');
+    return FILTROS.find((f) => f.id === t)?.id ?? 'todas';
+  });
+  useEffect(() => {
+    if (slug || typeof window === 'undefined' || window.location.pathname !== ESCAPADAS_PATH) return;
+    const query = filtro === 'todas' ? '' : `?tipo=${filtro}`;
+    if (window.location.search !== query) window.history.replaceState(window.history.state, '', `${ESCAPADAS_PATH}${query}`);
+  }, [filtro, slug]);
   if (slug) {
     const e = escapadaBySlug(slug);
     return e ? <Detail e={e} /> : <NotFoundPage />;

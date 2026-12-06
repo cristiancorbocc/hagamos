@@ -6,7 +6,7 @@ import { ShareButton } from '../components/ShareButton';
 import { WhatsAppButton } from '../components/WhatsAppButton';
 import { STYLE_LABEL, VARIANT_LABEL, prepLabel } from '../domain/labels';
 import type { MissionVariants } from '../domain/types';
-import { Link, useRouter } from '../router';
+import { BackLink, Link } from '../router';
 import { useAppState } from '../state/AppState';
 import type { Feedback } from '../storage/guestStorage';
 
@@ -22,9 +22,7 @@ export function IdeaDetailPage({ id }: { id: string }) {
   const { catalog, guest, markDone, backToLater, setFeedback } = useAppState();
   const stepsRef = useRef<HTMLHeadingElement>(null);
   const mission = catalog.find((m) => m.id === id);
-  const { previous } = useRouter();
   // Volver a donde estabas (resultados, guardadas, inicio); si entraste directo, a buscar planes.
-  const backTo = previous && !previous.startsWith('/idea/') ? previous : '/ideas';
 
   if (!mission) {
     return (
@@ -52,7 +50,9 @@ export function IdeaDetailPage({ id }: { id: string }) {
   return (
     <article className="detail">
       <p className="detail-back">
-        <Link to={backTo}>← Volver</Link>
+        <BackLink fallback="/ideas" accept={(p) => !p.startsWith('/idea/')}>
+          ← Volver
+        </BackLink>
       </p>
       <div className="card-top">
         <DraftBadge mission={mission} />

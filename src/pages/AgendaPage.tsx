@@ -182,6 +182,13 @@ export function AgendaPage({ events = AGENDA_EVENTS, now, fixedCategory, landing
     visible.length === 0 && !searching
       ? nextDayWithEvents(scoped, when, today, (e) => (!onlyFree || e.free === true) && inWhere(e) && matchesSearch(e, query))
       : null;
+  // Sin resultados: en lugar de una pantalla vacía, lo próximo que hay (primero respetando “gratis”, después todo).
+  const alternatives = (() => {
+    if (visible.length > 0) return [];
+    const upcoming = sortByNext(filterEvents(scoped, 'all', today), today);
+    const free = onlyFree ? upcoming.filter((e) => e.free === true) : [];
+    return (free.length > 0 ? free : upcoming).slice(0, SECTION_PREVIEW);
+  })();
   // Cuántas quedarían al tocar cada filtro (para no mandar a nadie a una lista vacía).
   const freeCount = inRange.filter((e) => e.free === true && inWhere(e)).length;
   const whereCount = (where: string) => inRange.filter((e) => inWhere(e, where) && (!onlyFree || e.free === true)).length;
@@ -292,7 +299,7 @@ export function AgendaPage({ events = AGENDA_EVENTS, now, fixedCategory, landing
         <div className="empty-state">
           <p className="empty-title">Todavía no hay actividades vigentes para mostrar.</p>
           <p>
-            Las fuentes todavía no publicaron actividades vigentes. Las revisamos automáticamente tres veces por semana;
+            Las fuentes todavía no publicaron actividades vigentes. Las revisamos automáticamente todos los días;
             mientras tanto, buscá un plan.
           </p>
           <Link to="/ideas" className="btn btn--primary">
@@ -451,22 +458,38 @@ export function AgendaPage({ events = AGENDA_EVENTS, now, fixedCategory, landing
           </div>
 
           {visible.length === 0 ? (
-            <div className="notice notice--info">
-              <p>
-                {searching
-                  ? `No encontramos “${query.trim()}” en la agenda${onlyFree || zone !== 'all' ? ' con esos filtros' : ''}.`
-                  : `No hay actividades ${emptyLabel(when)}${narrowed ? ' con esos filtros' : ''}.`}
-              </p>
-              {nextOpen && (
+            <div className="empty-results">
+              <div className="notice notice--info">
                 <p>
-                  <button type="button" className="link-button" onClick={() => setWhen(nextOpen.iso)}>
-                    El próximo día con actividades es el {formatLongDay(nextOpen.iso)} ({nextOpen.count})
-                  </button>
+                  {searching
+                    ? `No encontramos “${query.trim()}” en la agenda${onlyFree || zone !== 'all' ? ' con esos filtros' : ''}.`
+                    : `No hay actividades ${emptyLabel(when)}${narrowed ? ' con esos filtros' : ''}.`}
                 </p>
+                {nextOpen && (
+                  <p>
+                    <button type="button" className="link-button" onClick={() => setWhen(nextOpen.iso)}>
+                      El próximo día con actividades es el {formatLongDay(nextOpen.iso)} ({nextOpen.count})
+                    </button>
+                  </p>
+                )}
+                <button type="button" className="btn btn--secondary btn--small" onClick={clearAll}>
+                  Ver todo
+                </button>
+              </div>
+              {alternatives.length > 0 && (
+                <section className="agenda-section" aria-labelledby="agenda-alt">
+                  <h2 id="agenda-alt" className="section-title">
+                    Para no quedarte sin plan
+                  </h2>
+                  <ul className="card-list">
+                    {alternatives.map((e) => (
+                      <li key={e.id}>
+                        <EventCard event={e} today={today} day={nextDate(e, today)} headingLevel={3} />
+                      </li>
+                    ))}
+                  </ul>
+                </section>
               )}
-              <button type="button" className="btn btn--secondary btn--small" onClick={clearAll}>
-                Ver todo
-              </button>
             </div>
           ) : fixedCategory || searching ? (
             <ul className="card-list">
@@ -541,7 +564,7 @@ export function AgendaPage({ events = AGENDA_EVENTS, now, fixedCategory, landing
             <a href={SOURCE_URL}>{SOURCE_NAME}</a> ({SOURCE_LICENSE})
           </>
         )}
-        .{updated ? ` Actualizado el ${formatDay(updated)}.` : ''} Se actualiza sola los lunes, miércoles y viernes. Antes
+        .{updated ? ` Actualizado el ${formatDay(updated)}.` : ''} Se actualiza sola todos los días. Antes
         de ir, confirmá días, horarios y precios en la fuente.
       </p>
       <p className="agenda-source">

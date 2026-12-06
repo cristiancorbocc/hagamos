@@ -6,30 +6,61 @@ import { useAnnounce } from '../state/AppState';
 import { BookmarkToggle } from './BookmarkToggle';
 
 /**
- * Acciones de una actividad. `compact` (lista): solo la principal y WhatsApp.
- * Completa (página propia): también agendar, cómo llegar y más info.
+ * Acciones de una actividad. `compact` (lista): la fuente y WhatsApp.
+ * Completa (página propia): mandar al grupo, cómo llegar (Google Maps), fuente oficial, guardar y agendar.
  */
 export function EventActions({ event: e, compact = false }: { event: AgendaEvent; compact?: boolean }) {
   const announce = useAnnounce();
   const title = displayTitle(e.title);
   const external = ' (se abre en otra pestaña)';
+  const sourceLink = (className: string) => (
+    <a className={className} href={e.ticketUrl ?? e.sourceUrl} target="_blank" rel="noopener noreferrer" data-ev="ticket_click" data-ev-type="event" data-ev-id={e.id} data-ev-label={e.category}>
+      {e.ticketUrl ? 'Entradas' : compact ? 'Ver en la fuente' : 'Ver fuente oficial'}
+      <span className="visually-hidden">
+        : {title}
+        {external}
+      </span>
+    </a>
+  );
+  const whatsapp = (
+    <a className={compact ? 'btn btn--secondary btn--small' : 'btn btn--primary'} href={eventWhatsappUrl(e)} target="_blank" rel="noopener noreferrer" data-ev="share" data-ev-type="event" data-ev-id={e.id} data-ev-label="whatsapp">
+      {compact ? 'WhatsApp' : 'Mandar al grupo por WhatsApp'}
+      <span className="visually-hidden">
+        : mandar “{title}”{external}
+      </span>
+    </a>
+  );
+  // Lista: la fuente y WhatsApp. Página propia: mandar al grupo primero, después cómo llegar y la fuente.
+  if (compact)
+    return (
+      <div className="card-actions">
+        {sourceLink('btn btn--secondary btn--small')}
+        {whatsapp}
+        <BookmarkToggle kind="evento" id={e.id} title={title} small />
+      </div>
+    );
   return (
-    <div className="card-actions">
-      <a className={compact ? 'btn btn--secondary btn--small' : 'btn btn--primary'} href={e.ticketUrl ?? e.sourceUrl} target="_blank" rel="noopener noreferrer" data-ev="ticket_click" data-ev-type="event" data-ev-id={e.id} data-ev-label={e.category}>
-        {e.ticketUrl ? 'Entradas' : 'Ver en la fuente'}
+    <div className="card-actions event-actions">
+      {whatsapp}
+      <a className="btn btn--secondary" href={mapsUrl(e)} target="_blank" rel="noopener noreferrer" data-ev="directions_click" data-ev-type="event" data-ev-id={e.id}>
+        Cómo llegar
         <span className="visually-hidden">
-          : {title}
+          : {title} en Google Maps
           {external}
         </span>
       </a>
-      <a className={compact ? 'btn btn--secondary btn--small' : 'btn btn--primary'} href={eventWhatsappUrl(e)} target="_blank" rel="noopener noreferrer" data-ev="share" data-ev-type="event" data-ev-id={e.id} data-ev-label="whatsapp">
-        {compact ? 'WhatsApp' : 'Mandar al grupo por WhatsApp'}
-        <span className="visually-hidden">
-          : mandar “{title}”{external}
-        </span>
-      </a>
-      <BookmarkToggle kind="evento" id={e.id} title={title} small={compact} />
-      {!compact && canAddToCalendar(e) && (
+      {sourceLink('btn btn--secondary')}
+      {e.ticketUrl && (
+        <a className="btn btn--quiet" href={e.sourceUrl} target="_blank" rel="noopener noreferrer" data-ev="ticket_click" data-ev-type="event" data-ev-id={e.id} data-ev-label="fuente">
+          Ver fuente oficial
+          <span className="visually-hidden">
+            : {title}
+            {external}
+          </span>
+        </a>
+      )}
+      <BookmarkToggle kind="evento" id={e.id} title={title} />
+      {canAddToCalendar(e) && (
         <details className="cal-menu">
           <summary className="btn btn--secondary">
             Agendar<span className="visually-hidden">: sumar “{title}” a tu calendario</span>
@@ -57,24 +88,6 @@ export function EventActions({ event: e, compact = false }: { event: AgendaEvent
             </a>
           </div>
         </details>
-      )}
-      {!compact && (
-        <a className="btn btn--quiet" href={mapsUrl(e)} target="_blank" rel="noopener noreferrer" data-ev="directions_click" data-ev-type="event" data-ev-id={e.id}>
-          Cómo llegar
-          <span className="visually-hidden">
-            : {title}
-            {external}
-          </span>
-        </a>
-      )}
-      {!compact && e.ticketUrl && (
-        <a className="btn btn--quiet" href={e.sourceUrl} target="_blank" rel="noopener noreferrer" data-ev="ticket_click" data-ev-type="event" data-ev-id={e.id} data-ev-label="fuente">
-          Más info en la fuente
-          <span className="visually-hidden">
-            : {title}
-            {external}
-          </span>
-        </a>
       )}
     </div>
   );

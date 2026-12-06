@@ -10,7 +10,7 @@ import { AGENDA_EVENTS, displayTitle, formatDates, needsReconfirm, nextDate } fr
 import { eventTimeLine } from '../events/times';
 import { todayInBuenosAires, type AgendaEvent } from '../events/importer';
 import { zoneOf } from '../events/zones';
-import { Link, useRouter } from '../router';
+import { BackLink, Link } from '../router';
 
 /** "2026-11-20" → "20/11". */
 const formatShort = (iso: string) => `${iso.slice(8, 10)}/${iso.slice(5, 7)}`;
@@ -19,10 +19,8 @@ const LazyEventNearby = lazy(() => import('./EventNearby').then((m) => ({ defaul
 
 /** Página propia de una actividad: lo que se comparte por WhatsApp trae gente al sitio, no a la fuente. */
 export function EventDetailPage({ id, events = AGENDA_EVENTS, now }: { id: string; events?: readonly AgendaEvent[]; now?: Date }) {
-  const { previous } = useRouter();
   const today = todayInBuenosAires(now ?? new Date());
   const e = events.find((x) => x.id === id);
-  const backTo = previous && previous !== `/agenda/${id}` ? previous : '/agenda';
 
   if (!e || e.end < today) {
     return (
@@ -44,7 +42,9 @@ export function EventDetailPage({ id, events = AGENDA_EVENTS, now }: { id: strin
   return (
     <article className="detail">
       <p className="detail-back">
-        <Link to={backTo}>← Volver</Link>
+        <BackLink fallback="/agenda" accept={(p) => !p.startsWith(`/agenda/${id}`)}>
+          ← Volver
+        </BackLink>
       </p>
       <div className="card-top">
         <span className="badge badge--category">{e.category}</span>
@@ -91,10 +91,11 @@ export function EventDetailPage({ id, events = AGENDA_EVENTS, now }: { id: strin
         </div>
       </dl>
 
+      {/* Las acciones apenas después de los datos clave: en el celular quedan a mano sin scrollear el texto. */}
+      <EventActions event={e} />
+
       <p className="event-summary">{summary.text}</p>
       {e.description && <p>{e.description}</p>}
-
-      <EventActions event={e} />
 
       <Suspense fallback={null}>
         <Nearby event={e} />
