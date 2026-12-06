@@ -265,4 +265,7 @@ export const PLACE_COORDS: Readonly<Record<string, readonly [number, number]>> =
   'raices-saavedra': [-34.55663, -58.48239],
   'club-chacabuco': [-34.63171, -58.44601],
   'el-buzon': [-34.65192, -58.41718],
+  'smart-plaza-parque-patricios': [-34.63999, -58.4093],
+  'patio-de-los-lecheros': [-34.62333, -58.45432],
+  'museo-saavedra': [-34.56831, -58.50779],
 };

@@ -3371,5 +3371,76 @@
     "sourceName": "Gobierno de la Ciudad de Buenos Aires",
     "sourceLicense": "Verificado por Che, hagamos en la fuente oficial",
     "fetchedAt": "2026-12-03"
+  },
+  {
+    "id": "cur-industria-proa-2026",
+    "title": "Industria",
+    "description": "Muestra sobre la creación industrial con fotografía, cine, video, diseño e instalaciones inmersivas sobre siderurgia, construcción y energía. Buena excusa para cruzar a La Boca un día de semana.",
+    "category": "Exposición",
+    "venue": "Fundación Proa",
+    "address": "Av. Pedro de Mendoza 1929",
+    "barrio": "La Boca",
+    "lat": -34.63886,
+    "lng": -58.36051,
+    "free": null,
+    "start": "2026-12-05",
+    "end": "2027-03-31",
+    "recurring": true,
+    "weekdays": [
+      0,
+      3,
+      4,
+      5,
+      6
+    ],
+    "schedule": "Desde el 5 de diciembre de 2026 hasta marzo de 2027. Miércoles a domingos de 12 a 19 h, con visitas guiadas a las 15 y a las 17 h. Los miércoles, sin cargo.",
+    "sourceUrl": "https://proa.org/esp/current-exhibitions.php",
+    "sourceName": "Fundación Proa",
+    "sourceLicense": "Verificado por Che, hagamos en la fuente oficial",
+    "fetchedAt": "2026-12-06"
+  },
+  {
+    "id": "cur-lamisovski-trio-recoleta-2026-12-11",
+    "title": "Santiago Lamisovski Trío en Canciones al atardecer",
+    "description": "Recital del ciclo de bandas y solistas del Recoleta, en la Capilla del centro cultural. Se entra por orden de llegada.",
+    "category": "Música",
+    "venue": "Centro Cultural Recoleta",
+    "address": "Junín 1930",
+    "barrio": "Recoleta",
+    "lat": -34.5863,
+    "lng": -58.39251,
+    "free": true,
+    "start": "2026-12-11",
+    "end": "2026-12-11",
+    "days": [
+      "2026-12-11"
+    ],
+    "schedule": "Viernes 11 de diciembre a las 19.30 h, en la Capilla. Sin cargo para residentes argentinos, por orden de llegada hasta agotar la capacidad.",
+    "sourceUrl": "https://www.centroculturalrecoleta.org/agenda/ciclos/canciones-al-atardecer",
+    "sourceName": "Centro Cultural Recoleta",
+    "sourceLicense": "Verificado por Che, hagamos en la fuente oficial",
+    "fetchedAt": "2026-12-06"
+  },
+  {
+    "id": "cur-prisionero-de-zenda-recoleta-2026-12-12",
+    "title": "El prisionero de Zenda en Sábados de superacción",
+    "description": "Clásico de aventuras en pantalla grande, dentro del ciclo mensual que recupera el cine de los sábados de la tele de antes.",
+    "category": "Cine",
+    "venue": "Centro Cultural Recoleta",
+    "address": "Junín 1930",
+    "barrio": "Recoleta",
+    "lat": -34.5863,
+    "lng": -58.39251,
+    "free": true,
+    "start": "2026-12-12",
+    "end": "2026-12-12",
+    "days": [
+      "2026-12-12"
+    ],
+    "schedule": "Sábado 12 de diciembre a las 18 h. Sin cargo para argentinos y residentes, con reserva en Entradas BA; sujeto a capacidad de sala.",
+    "sourceUrl": "https://www.centroculturalrecoleta.org/agenda/ciclos/sabados-de-superaccion",
+    "sourceName": "Centro Cultural Recoleta",
+    "sourceLicense": "Verificado por Che, hagamos en la fuente oficial",
+    "fetchedAt": "2026-12-06"
   }
 ]

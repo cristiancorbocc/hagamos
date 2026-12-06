@@ -23,9 +23,9 @@ describe('escapadas', () => {
       expect(e.fuentes.length, e.slug).toBeGreaterThan(0);
       for (const f of e.fuentes) expect(f, e.slug).toMatch(/^https:\/\//);
       expect(e.verified, e.slug).toMatch(/^\d{4}-\d{2}-\d{2}$/);
-      // Provincia de Buenos Aires (y alrededores): nada de coordenadas inventadas.
+      // Provincia de Buenos Aires y alrededores (Rosario y la costa entrerriana, 06/12/2026): nada de coordenadas inventadas.
       expect(e.coords[0], e.slug).toBeGreaterThan(-39);
-      expect(e.coords[0], e.slug).toBeLessThan(-33);
+      expect(e.coords[0], e.slug).toBeLessThan(-32);
       expect(e.coords[1], e.slug).toBeGreaterThan(-63);
       expect(e.coords[1], e.slug).toBeLessThan(-57);
       for (const id of e.lugares ?? []) expect(PLACES.some((p) => p.id === id), `${e.slug}: ${id}`).toBe(true);

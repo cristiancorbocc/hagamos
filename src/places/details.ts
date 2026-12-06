@@ -1133,6 +1133,21 @@ export const PLACE_DETAILS: Readonly<Record<string, PlaceDetail>> = {
     tip: 'Ir el domingo y sumar la Feria de Mataderos, que se arma en la misma esquina, es la mejor combinación del oeste.',
     source: 'https://turismo.buenosaires.gob.ar/es/otros-establecimientos/museo-criollo-de-los-corrales',
   },
+  'smart-plaza-parque-patricios': {
+    about: 'Es el patio gastronómico renovado del programa BA Capital Gastronómica, en el Distrito Tecnológico. Tiene seis puestos con hamburguesas, pizzas, comida natural, helado, pastelería, café y cerveza, y lugar para unas 800 personas al aire libre.',
+    tip: 'Acepta mascotas: sirve para ir con el perro y combinarlo con una vuelta por Parque Patricios.',
+    source: 'https://buenosaires.gob.ar/desarrolloeconomico/desarrollo-gastronomico/smart-plaza-patio-parque-patricios',
+  },
+  'patio-de-los-lecheros': {
+    about: 'El predio fue una estación de tren donde se vendía la leche que llegaba de los tambos del interior. Quedó en desuso en 1961 y en 2016 reabrió como patio gastronómico al aire libre, con parrilla, pastas, pizzas, cocina internacional, un sector de mercado con productos regionales y actividades culturales de día y de noche.',
+    tip: 'Las cocinas abren al mediodía y los viernes y sábados cierra tarde: sirve para cenar al aire libre.',
+    source: 'https://buenosaires.gob.ar/desarrolloeconomico/desarrollo-gastronomico/patio-de-los-lecheros',
+  },
+  'museo-saavedra': {
+    about: 'Es el primer museo histórico de la Ciudad y funciona en la casona de la antigua chacra de Luis María Saavedra, sobrino del presidente de la Primera Junta. Sus diez salas recorren la historia argentina del Virreinato a 1912, con platería, peinetones, mobiliario, armas y documentos: guarda más de 23.000 objetos.',
+    tip: 'Está en medio del Parque General Paz: combiná la visita con una caminata por el parque.',
+    source: 'https://turismo.buenosaires.gob.ar/es/otros-establecimientos/museo-hist%C3%B3rico-cornelio-de-saavedra',
+  },
   'timbre-4': {
     about: 'Timbre 4 nació en un PH de la avenida Boedo, en la casa del director Claudio Tolcachir, y en 2010 creció hacia la calle México. Hoy es una de las salas independientes más importantes de la ciudad, con muchas obras en cartel a la vez y escuela de teatro.',
     tip: 'Ideal para ver teatro de autor fuera de la calle Corrientes. Reservá con tiempo: las funciones suelen agotarse.',
