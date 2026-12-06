@@ -1,5 +1,5 @@
 {
-  "fetchedAt": "2026-12-06T00:29:46.199Z",
+  "fetchedAt": "2026-12-06T00:59:57.544Z",
   "warning": "sin comentarios: GET https://www.googleapis.com/youtube/v3/commentThreads?part=snippet,replies&maxResults=50&textFormat=plainText&videoId=aLEh1yHYPA8 → Request had insufficient ",
   "account": {
     "viewCount": "1154",
@@ -46,7 +46,7 @@
       "title": "5 bares escondidos en Buenos Aires (speakeasy) #Shorts",
       "publishedAt": "2026-12-05T11:10:19Z",
       "privacy": "public",
-      "viewCount": "128",
+      "viewCount": "126",
       "likeCount": "0",
       "dislikeCount": "0",
       "favoriteCount": "0",
@@ -68,7 +68,7 @@
       "title": "Qué hacer gratis hoy en Buenos Aires: 3 planes para el finde largo #Shorts",
       "publishedAt": "2026-12-04T18:43:33Z",
       "privacy": "public",
-      "viewCount": "975",
+      "viewCount": "989",
       "likeCount": "6",
       "dislikeCount": "0",
       "favoriteCount": "0",
@@ -90,7 +90,7 @@
       "title": "¿Qué hacemos este finde? 5 planes en Buenos Aires #Shorts",
       "publishedAt": "2026-12-04T11:38:53Z",
       "privacy": "public",
-      "viewCount": "126",
+      "viewCount": "125",
       "likeCount": "0",
       "dislikeCount": "0",
       "favoriteCount": "0",
