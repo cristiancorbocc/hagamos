@@ -1,10 +1,19 @@
 {
-  "fetchedAt": "2026-12-06T18:30:25.829Z",
+  "fetchedAt": "2026-12-06T18:43:37.256Z",
   "account": {
     "followers": 1,
     "likes": 1
   },
   "posts": [
+    {
+      "id": "1483709388158492_122104714281566504",
+      "createdAt": "2026-12-06T18:30:46+0000",
+      "url": "https://www.facebook.com/reel/2241798116764911/",
+      "text": "6/12: 6 planes gratis para hoy domingo en Buenos Aires, y casi todos terminan hoy.\n\n🖼️ Recorridos en el Museo Moderno\n💃 Danza contemporánea en el Teatro San M",
+      "reactions": 0,
+      "comments": 0,
+      "shares": 0
+    },
     {
       "id": "1483709388158492_122104591005566504",
       "createdAt": "2026-12-06T15:30:57+0000",
@@ -172,15 +181,6 @@
       "createdAt": "2026-12-04T11:38:40+0000",
       "url": "https://www.facebook.com/reel/2539360149884950/",
       "text": "Este finde sin gastar: ¿Jardín Botánico (A) o Feria de Plaza Francia (B)? El Botánico tiene invernaderos y sombra en Palermo; la feria, artesanos y gente tirada",
-      "reactions": 0,
-      "comments": 0,
-      "shares": 0
-    },
-    {
-      "id": "1483709388158492_122102236533566504",
-      "createdAt": "2026-12-04T01:13:41+0000",
-      "url": "https://www.facebook.com/reel/1045430461910045/",
-      "text": "¿Cuántos lugares de Buenos Aires reconocés de muy cerca? Contá cuántos sacaste. Todos, en chehagamos.com #BuenosAires\n\nTodo el plan: https://www.chehagamos.com/",
       "reactions": 0,
       "comments": 0,
       "shares": 0

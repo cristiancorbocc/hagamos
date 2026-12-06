@@ -1,20 +1,20 @@
 # Tablero de redes
 
-Lo arma el robot en cada turno (scripts/social/tablero.mjs); datos del 2026-12-06 18:28 UTC. Tasa = (likes + comentarios + guardados + compartidos) / alcance en Instagram, y (likes + comentarios + compartidos) / vistas en TikTok. TikTok aparece cuando el dueño ya publicó desde la bandeja.
+Lo arma el robot en cada turno (scripts/social/tablero.mjs); datos del 2026-12-06 18:43 UTC. Tasa = (likes + comentarios + guardados + compartidos) / alcance en Instagram, y (likes + comentarios + compartidos) / vistas en TikTok. TikTok aparece cuando el dueño ya publicó desde la bandeja.
 
 | Publicación | Gancho | Cambio probado | IG alcance | IG guard. / comp. / coment. | IG tasa | TT vistas | TT likes / comp. / coment. | TT tasa |
 |---|---|---|---|---|---|---|---|---|
-| 2026-12-06 15:30 | 6/12: 6 planes gratis para hoy | Juego con la fecha: 6/12 con 6 planes gratis del domingo, con el "último día" como urgencia, a las 15:30 | – | – | – | – | – | – |
+| 2026-12-06 15:30 | 6/12: 6 planes gratis para hoy | Juego con la fecha: 6/12 con 6 planes gratis del domingo, con el "último día" como urgencia, a las 15:30 | 0 | 0 / 0 / 0 | – | – | – | – |
 | 2026-12-06 12:30 | Domingo por el oeste: 3 planes | Tema nuevo (el oeste, Mataderos) con paseo de fotos reales y cierre que pide guardar, a las 12:30 | 52 | 0 / 0 / 0 | 3.8 % | – | – | – |
-| 2026-12-06 10:30 | Domingo de museos: 3 casas que no son las de siempre | Carrusel de museos que son casas, con un dato para elegir en cada placa, a las 10:30 | 58 | 0 / 0 / 0 | 0.0 % | 155 | 3 / 0 / 0 | 1.9 % |
+| 2026-12-06 10:30 | Domingo de museos: 3 casas que no son las de siempre | Carrusel de museos que son casas, con un dato para elegir en cada placa, a las 10:30 | 59 | 0 / 0 / 0 | 0.0 % | 155 | 3 / 0 / 0 | 1.9 % |
 | 2026-12-06 08:00 | 5 cafés de especialidad para el domingo | Gancho por situación (desayuno de domingo) con cinco cafés y zona repartida (centro, Palermo, norte), a las 08:00 | 4 | 0 / 0 / 0 | 0.0 % | – | – | – |
 | 2026-12-05 22:00 | Tango en un bar de San Telmo | Video foco de un solo lugar (Bar Sur) con tres datos en pantalla, a las 22:00 | 100 | 0 / 0 / 0 | 0.0 % | 148 | 0 / 0 / 0 | 0.0 % |
 | 2026-12-05 20:30 | 5/12: las 5 pizzerías más buscadas en Google en 2026 | Ranking con dato de Google Trends y juego con la fecha (5/12: 5 pizzerías), a las 20:30 | 99 | 0 / 0 / 0 | 1.0 % | – | – | – |
 | 2026-12-05 18:30 | Sábado a la noche en grupo: stand-up o recital | Carrusel de salas para salir en grupo, con cierre que pide mandarlo al chat, a las 18:30 | 53 | 0 / 0 / 0 | 0.0 % | 148 | 0 / 0 / 0 | 0.0 % |
 | 2026-12-05 17:30 | 4 cervecerías por zona en Buenos Aires | Lista por zona con una cervecería de cada una, en el turno de las 17:30 | 9 | 0 / 0 / 0 | 0.0 % | – | – | – |
-| 2026-12-05 15:30 | Hoy sábado 5/12: 3 planes para esta tarde | Carrusel de agenda del día con la hora en cada placa, a las 15:30 | 99 | 1 / 1 / 0 | 4.0 % | 304 | 6 / 0 / 0 | 2.0 % |
+| 2026-12-05 15:30 | Hoy sábado 5/12: 3 planes para esta tarde | Carrusel de agenda del día con la hora en cada placa, a las 15:30 | 101 | 1 / 1 / 0 | 3.0 % | 304 | 6 / 0 / 0 | 2.0 % |
 | 2026-12-05 12:30 | ¿Bodegón o parrilla? | Versus de categorías (bodegón o parrilla) con pregunta de almuerzo, a las 12:30 | 7 | 0 / 0 / 0 | 0.0 % | – | – | – |
-| 2026-12-05 10:30 | Guardalo: 3 mercados para esta mañana de sábado | Carrusel de 5 placas con un dato para decidir (qué hay y cuándo conviene ir) en TikTok, a las 10:30 | 104 | 1 / 0 / 0 | 1.9 % | – | – | – |
+| 2026-12-05 10:30 | Guardalo: 3 mercados para esta mañana de sábado | Carrusel de 5 placas con un dato para decidir (qué hay y cuándo conviene ir) en TikTok, a las 10:30 | 104 | 1 / 0 / 0 | 1.0 % | – | – | – |
 | 2026-12-05 08:00 | 4 cafés notables para el desayuno de este sábado | Gancho por situación ("Desayuno de sábado") con cuatro cafés notables, uno por placa, en el turno de las 08:00 | 115 | 1 / 0 / 0 | 5.2 % | 158 | 3 / 0 / 0 | 1.9 % |
 | 2026-12-04 23:00 | 5 bares escondidos en Buenos Aires | Primer video pensado para locales y sin fotos de los lugares: cada bar es una puerta que se abre | 104 | 1 / 0 / 0 | 1.9 % | – | – | – |
 | 2026-12-04 21:20 | 4 planes que parecen de viaje y son gratis | Primer video armado con Remotion y fotos de Pexels (vuelta después de la pausa) | 97 | 2 / 0 / 0 | 4.1 % | – | – | – |
@@ -25,7 +25,7 @@ Lo arma el robot en cada turno (scripts/social/tablero.mjs); datos del 2026-12-0
 | 2026-12-04 12:30 | ¿Cuántos sacás de 3? | Formato adivina con tres íconos de Buenos Aires y cierre que lleva al mapa | 54 | 0 / 0 / 0 | 0.0 % | – | – | – |
 | 2026-12-04 08:00 | Finde sin gastar: ¿cuál elegís? | Formato versus con dos planes gratis y turno de las 08:00 | 68 | 1 / 0 / 0 | 1.5 % | – | – | – |
 | 2026-12-03 21:30 | ¿Cuántos sacás de 3? | formato adivina | 117 | 0 / 0 / 0 | 1.7 % | – | – | – |
-| 2026-12-03 19:30 | Plan para hoy: ver caer el sol sobre el agua | Primer video con imágenes filmadas del banco de videos (Pixabay), publicado a la hora del atardecer | 199 | 0 / 0 / 0 | 1.5 % | – | – | – |
+| 2026-12-03 19:30 | Plan para hoy: ver caer el sol sobre el agua | Primer video con imágenes filmadas del banco de videos (Pixabay), publicado a la hora del atardecer | – | – | – | – | – | – |
 | 2026-12-03 19:30 | ¿Qué hacemos este finde? 5 planes en Buenos Aires | Horario 21 h (pedido del dueño) y pregunta "¿Cuál elegís?" al cierre | – | – | – | – | – | – |
 | 2026-12-03 17:30 | Si te gusta esto, andá a esto otro. Qué hacer en Buenos Aires | Serie nueva "Si te gusta X, andá a Y" en el turno de las 19:30, con tema de experiencias y no de agenda | – | – | – | 578 | 9 / 2 / 0 | 1.9 % |
 | 2026-12-03 14:15 | Un domingo en San Telmo | fotos originales en alta | – | – | – | – | – | – |
