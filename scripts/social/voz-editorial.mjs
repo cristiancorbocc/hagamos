@@ -46,6 +46,27 @@ const MAYUSCULAS = /\b(?!GRATIS\b)[A-ZÁÉÍÓÚÑ]{5,}(?:\s+[A-ZÁÉÍÓÚÑ]{3
 
 const emojisDe = (t) => t.match(EMOJI) ?? [];
 
+/**
+ * Gancho (dueño, 06/12/2026): de 0 a 3 s, una tensión, un dato contraintuitivo o un problema real del porteño, en 12
+ * palabras como máximo. Prohibido abrir con un título descriptivo ("San Telmo de 5 a 9", "Un domingo en Palermo").
+ */
+export const GANCHO_DESCRIPTIVO = [
+  /^(?:[A-ZÁÉÍÓÚÑ][\p{L}]+[\s,]+){1,3}(?:de|en|entre)\s+(?:\d|(?:una|dos|tres|cuatro|cinco|seis|siete|ocho|nueve|diez|once|doce)(?![\p{L}]))/u,
+  /^(?:un|una|el|este)\s+(?:d[ií]a|tarde|noche|ma[nñ]ana|finde|fin de semana|lunes|martes|mi[eé]rcoles|jueves|viernes|s[aá]bado|domingo)\s+(?:en|por)\s/iu,
+  /^(?:\d+|tres|cuatro|cinco)\s+(?:paradas|lugares|planes|bares|caf[eé]s)\s+(?:en|de|para)\s/iu,
+];
+// Bordes de palabra con letras acentuadas (\b de JavaScript no reconoce "dejá" como palabra).
+const TENSION = /(?<![\p{L}])(?:si|no|nunca|nadie|siempre|dej[aá]|evit\p{L}*|filas?|perd\p{L}*|antes de|despu[eé]s de|sin|mientras|en vez|todos|error|te com[eé]s|cansad\p{L}*|harto|otra vez|lo mismo|mism[oa]s?|pero|ni|menos|casi nadie|otro barrio)(?![\p{L}])|[?¿:;]/iu;
+export function ganchoProblems(t) {
+  if (!t) return [];
+  const e = [];
+  const n = t.trim().split(/\s+/).length;
+  if (n > 12) e.push(`gancho de ${n} palabras: máximo 12`);
+  if (GANCHO_DESCRIPTIVO.some((r) => r.test(t.trim()))) e.push(`gancho descriptivo ("${t.slice(0, 40)}"): abrí con una tensión, un dato contraintuitivo o un problema real del porteño`);
+  else if (!TENSION.test(t)) e.push(`gancho sin tensión ("${t.slice(0, 40)}"): problema real, contraste o dato que no se espera`);
+  return e;
+}
+
 /** Problemas de un texto suelto. `pantalla`: texto que va sobre la imagen o en la voz (más estricto). */
 export function textoProblems(t, { pantalla = false } = {}) {
   if (!t || typeof t !== 'string') return [];
@@ -84,6 +105,11 @@ export function vozEditorialProblems(post) {
   for (const t of pantalla) e.push(...textoProblems(t, { pantalla: true }).map((x) => `pantalla/voz: ${x}`));
   for (const t of caption) e.push(...textoProblems(t).map((x) => `texto de la red: ${x}`));
   for (const t of ganchos) if (ARRANQUES_GASTADOS.some((r) => r.test(t.trim()))) e.push(`gancho gastado ("${t.slice(0, 30)}…"): abrí con curiosidad, contraste o pérdida`);
+  // El gancho que se oye (o, sin voz, el de pantalla) se mide con la regla de tensión desde la voz respirada.
+  if ((post.date ?? '') >= '2026-12-08') {
+    const primero = post.voz?.bloques?.[0] ?? (post.remotion ? (post.remotion.gancho?.lineas ?? []).join(' ') : post.slides?.find((s) => s.kind === 'cover')?.title);
+    e.push(...ganchoProblems(primero).map((x) => `gancho: ${x}`));
+  }
   return [...new Set(e)];
 }
 

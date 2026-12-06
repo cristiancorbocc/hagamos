@@ -39,8 +39,8 @@ describe('voz en off porteña (edge-tts)', () => {
       throw new Error('sin red');
     };
     expect(generarVoz('Hola', 'tomas', '.cache/test-voz/x', fail)).toBeNull();
-    expect(calls[0]).toEqual(expect.arrayContaining(['scripts/social/voz_palabras.py', 'es-AR-TomasNeural', '+13%']));
-    expect(calls[1]).toEqual(expect.arrayContaining(['es-AR-TomasNeural', '--rate=+13%', '--write-subtitles']));
+    expect(calls[0]).toEqual(expect.arrayContaining(['scripts/social/voz_palabras.py', 'es-AR-TomasNeural', '+5%']));
+    expect(calls[1]).toEqual(expect.arrayContaining(['es-AR-TomasNeural', '--rate=+5%', '--write-subtitles']));
   });
 });
 

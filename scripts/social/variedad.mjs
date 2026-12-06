@@ -10,6 +10,7 @@
 //
 //   node scripts/social/variedad.mjs 2026-12-06-3   → look sugerido, lo que no se puede usar y los problemas
 //   node scripts/social/variedad.mjs --todo          → revisa toda la cola
+import { conFotoReal } from './anti-turista.mjs';
 import { existsSync, readdirSync, readFileSync } from 'node:fs';
 import { aptas } from './banco-pexels.mjs';
 
@@ -89,7 +90,7 @@ export function sugerirPlantilla(previos = []) {
 }
 
 /** Errores de forma del guion (vale para la cola y para remotion/guiones/). */
-export function estructuraProblems(g, { pexels = aptas() } = {}) {
+export function estructuraProblems(g, { pexels = aptas(), post = null } = {}) {
   const e = [];
   const plantilla = g.plantilla ?? 'lista';
   if (!PLANTILLAS.includes(plantilla)) e.push(`remotion.plantilla: ${PLANTILLAS.join(', ')}`);
@@ -120,9 +121,13 @@ export function estructuraProblems(g, { pexels = aptas() } = {}) {
   if (g.cierre?.sitio !== 'chehagamos.com') e.push('cierre.sitio: chehagamos.com');
   for (const l of g.cierre?.lineas ?? []) if (l.length > 18) e.push(`cierre: renglón de más de 18 caracteres ("${l}")`);
   const ids = new Set(pexels.map((m) => m.id));
+  // Dueño, 06/12/2026: la foto real del lugar (Wikimedia Commons, no ilustrativa) también vale en el video, solo en
+  // su propia parada ("id" = "lugar") y con el crédito de Commons en una placa (sale en el texto de cada red).
+  const reales = conFotoReal();
+  let commons = false;
   const vistas = new Set();
   for (const [i, p] of paradas.entries()) {
-    if (!p.nombre || p.nombre.length > 20) e.push(`parada ${i + 1}: nombre entre 1 y 20 caracteres`);
+    if (!p.nombre || p.nombre.length > 26) e.push(`parada ${i + 1}: nombre entre 1 y 26 caracteres (si es largo, sale en dos renglones)`);
     if (!p.barrio) e.push(`parada ${i + 1}: falta barrio`);
     if ((p.antes ?? '').length > 38) e.push(`parada ${i + 1}: "antes" de más de 38 caracteres`);
     if ((p.porque ?? '').length > 70) e.push(`parada ${i + 1}: "porque" de más de 70 caracteres`);
@@ -136,12 +141,15 @@ export function estructuraProblems(g, { pexels = aptas() } = {}) {
   if (!grafica && paradas.some((p) => !(p.fotos ?? []).length) && !(g.gancho?.fotos ?? []).length) e.push('si hay paradas sin foto, el gancho lleva gancho.fotos (escenas de la ciudad del banco)');
   for (const [i, p] of [...paradas, { fotos: g.gancho?.fotos ?? [] }].entries()) {
     for (const f of p.fotos ?? []) {
-      if (!ids.has(f.id)) e.push(`parada ${i + 1}: ${f.id} no está apta en el banco de Pexels (content/social/banco/pexels.json)`);
+      const real = reales.has(f.id) && f.id === p.lugar;
+      if (real) commons = true;
+      if (!ids.has(f.id) && !real) e.push(`parada ${i + 1}: ${f.id} no está apta en el banco de Pexels (content/social/banco/pexels.json) ni es la foto real de su lugar`);
       if (vistas.has(f.id)) e.push(`parada ${i + 1}: ${f.id} repetida en el mismo video`);
       vistas.add(f.id);
       if (!/^\d{1,3}% \d{1,3}%$/.test(f.foco ?? '')) e.push(`parada ${i + 1}: foco "x% y%" en ${f.id}`);
     }
   }
+  if (commons && post && !(post.slides ?? []).some((s) => /commons/i.test(s.credit ?? ''))) e.push('fotos de Wikimedia Commons en el video: sumá su crédito en las placas ("credit": "Foto: Autor / Wikimedia Commons (licencia)")');
   const textos = [g.gancho?.etiqueta, ...(g.gancho?.lineas ?? []), ...(g.gancho?.remate ?? []), ...paradas.flatMap((p) => [p.antes, p.nombre, p.barrio, p.porque, p.evitar]), ...(g.datos ?? []), g.duelo?.pregunta, ...(g.cierre?.lineas ?? [])].filter(Boolean);
   for (const t of textos) {
     if (APP.test(t)) e.push(`dice "app": "${t}"`);
@@ -178,7 +186,7 @@ export function variedadProblems(post, previos) {
 }
 
 /** Todo lo que impide armar el video de una publicación con bloque remotion. */
-export const remotionProblems = (post, hist = historial()) => [...estructuraProblems(post.remotion), ...variedadProblems(post, anteriores(post, hist))];
+export const remotionProblems = (post, hist = historial()) => [...estructuraProblems(post.remotion, { post }), ...variedadProblems(post, anteriores(post, hist))];
 
 if (process.argv[1]?.endsWith('variedad.mjs')) {
   const hist = historial();

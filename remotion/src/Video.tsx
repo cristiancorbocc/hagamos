@@ -4,7 +4,7 @@
 import React from 'react';
 import { Audio } from '@remotion/media';
 import { AbsoluteFill, interpolate, Sequence, spring, staticFile, useCurrentFrame } from 'remotion';
-import { FPS, INK, LOOK_BASE, PALETAS, PAPER, duracion, golpe, inicios, type Foto, type Guion, type Look, type Parada } from './marca';
+import { FPS, INK, LOOK_BASE, PALETAS, PAPER, ajustar, duracion, golpe, inicios, tramos, volumenMusica, vozManda, type Foto, type Guion, type Look, type Parada } from './marca';
 import { Barrio, Corte, FotoViva, Golpe, latido, Logo, Recorrido, Resaltado, Sombra, Titulo } from './piezas';
 import { BadgeClima, BadgeGasto, BadgeHora, Evitar, Grano, Kicker, MiniMapa, Subtitulos, TarjetaEditorial, Tratamiento } from './editorial';
 
@@ -16,6 +16,7 @@ const sombraTexto = '0 6px 28px rgba(0,0,0,0.55)';
 const clamp = { extrapolateLeft: 'clamp', extrapolateRight: 'clamp' } as const;
 /** Tamaño de letra para que un renglón entre en el ancho (sin cortar palabras). */
 const entra = (texto: string, max: number, ancho = 1500) => Math.min(max, Math.floor(ancho / Math.max(1, texto.length)));
+const FACTOR_LOOK = { bloque: 1.08, contorno: 1.14, sticker: 1.3 } as const;
 
 /** Gancho: montaje (una foto por golpe), etiqueta, frase y remate. */
 const Gancho: React.FC<{ g: Guion; look: Look; fotos: Foto[] }> = ({ g, look, fotos }) => {
@@ -114,7 +115,7 @@ const BloqueParada: React.FC<{ p: Parada; bpm: number; dur: number; look: Look; 
         </>
       ) : (
         <>
-          <TarjetaEditorial p={p} n={n} pal={pal} paradas={paradas} oscuro={look.paleta === 'noche'} />
+          <TarjetaEditorial p={{ ...p, porque: undefined }} n={n} pal={pal} paradas={paradas} oscuro={look.paleta === 'noche'} />
           <Sombra fuerza={0.75} />
           <Corte look={look} />
         </>
@@ -130,16 +131,21 @@ const BloqueParada: React.FC<{ p: Parada; bpm: number; dur: number; look: Look; 
           <Barrio desde={golpe(1.5, bpm)} nombre={p.barrio} paleta={pal} />
         </div>
         <Golpe desde={golpe(0.5, bpm)}>
-          <div style={{ color: PAPER, fontWeight: 700, fontSize: entra(p.antes, 64, 1700), textShadow: sombraTexto, marginBottom: 10, whiteSpace: 'nowrap' }}>{p.antes}</div>
+          <div style={{ color: PAPER, fontWeight: 700, fontSize: ajustar(p.antes, 64, 880, 0.95).tamaño, textShadow: sombraTexto, marginBottom: 10, whiteSpace: 'nowrap' }}>{p.antes}</div>
         </Golpe>
         <Golpe desde={golpe(1, bpm)}>
-          <div style={{ fontWeight: 900, letterSpacing: -4, lineHeight: 1.05, whiteSpace: 'nowrap' }}>
-            <Titulo desde={golpe(1, bpm)} beat={beat} texto={p.nombre} tamaño={entra(p.nombre, 178, 1350)} look={look} />
-          </div>
+          {(() => {
+            const a = ajustar(p.nombre, 160, 880, FACTOR_LOOK[look.titulo]);
+            return a.lineas.map((l) => (
+              <div key={l} style={{ fontWeight: 900, letterSpacing: -4, lineHeight: 1.08, whiteSpace: 'nowrap', marginBottom: 8 }}>
+                <Titulo desde={golpe(1, bpm)} beat={beat} texto={l} tamaño={a.tamaño} look={look} />
+              </div>
+            ));
+          })()}
         </Golpe>
-        {p.porque && p.fotos.length ? (
+        {p.porque ? (
           <Golpe desde={golpe(2.5, bpm)} style={{ marginTop: 18 }}>
-            <div style={{ color: PAPER, fontWeight: 700, fontSize: 48, lineHeight: 1.15, textShadow: sombraTexto, maxWidth: 860 }}>{p.porque}</div>
+            <div style={{ color: PAPER, fontWeight: 700, fontSize: 46, lineHeight: 1.18, textShadow: sombraTexto, maxWidth: 860, display: '-webkit-box', WebkitLineClamp: 3, WebkitBoxOrient: 'vertical', overflow: 'hidden' }}>{p.porque}</div>
           </Golpe>
         ) : null}
         {p.evitar ? (
@@ -299,6 +305,8 @@ const Dato: React.FC<{ g: Guion; look: Look; i: number; dur: number }> = ({ g, l
 /** Cierre: la pantalla se pinta del color de la paleta, la frase entra de a golpes y aparece el sitio. */
 const Cierre: React.FC<{ g: Guion; look: Look }> = ({ g, look }) => {
   const frame = useCurrentFrame();
+  // Con voz respirada, la placa de marca aparece junto con "chehagamos punto com" (la escena arranca con esa frase).
+  const marca = vozManda(g) ? 4 : golpe(3, g.musica.bpm);
   const pal = PALETAS[look.paleta];
   const bpm = g.musica.bpm;
   const sube = spring({ frame, fps: FPS, config: { damping: 18, stiffness: 140 } });
@@ -322,7 +330,7 @@ const Cierre: React.FC<{ g: Guion; look: Look }> = ({ g, look }) => {
         </div>
       </AbsoluteFill>
       <AbsoluteFill style={{ justifyContent: 'flex-end', alignItems: 'center', paddingBottom: 260 }}>
-        <Golpe desde={golpe(3, bpm)} style={{ scale: String(pulso) }}>
+        <Golpe desde={marca} style={{ scale: String(pulso) }}>
           <Logo sitio={g.cierre.sitio} tinta={pal.logo} globo={pal.globo} puntos={pal.puntos} />
         </Golpe>
       </AbsoluteFill>
@@ -337,22 +345,21 @@ export const Video: React.FC<{ g: Guion }> = ({ g }) => {
   const bpm = g.musica.bpm;
   const total = duracion(g);
   const ps = inicios(g);
-  const desde = (parte: string) => golpe(ps.find((x) => x.parte === parte)!.desde, bpm);
-  // Largo = dónde empieza la parte siguiente menos dónde empieza esta (redondear cada largo por separado deja cuadros negros).
-  const largo = (parte: string) => {
-    const x = ps.find((y) => y.parte === parte)!;
-    return golpe(x.desde + x.golpes, bpm) - golpe(x.desde, bpm);
-  };
+  // Cada parte en cuadros. Con voz respirada, la escena cambia justo cuando termina la pausa de la voz anterior;
+  // sin voz, al compás. Largo = dónde empieza la siguiente menos dónde empieza esta (sin cuadros negros).
+  const tr = tramos(g);
+  const desde = (parte: string) => tr.find((x) => x.parte === parte)!.desde;
+  const largo = (parte: string) => tr.find((x) => x.parte === parte)!.largo;
   // Cortes (para el whoosh): cada parte y la mitad de los bloques con dos fotos.
-  const cortes = ps.slice(1).map((x) => golpe(x.desde, bpm));
+  const cortes = tr.slice(1).map((x) => x.desde);
   const esLista = plantilla === 'lista' || plantilla === 'ruta';
-  if (esLista) g.paradas.forEach((p, i) => p.fotos.length > 1 && cortes.push(golpe(ps[i + 1].desde + 3, bpm)));
+  if (esLista) g.paradas.forEach((p, i) => p.fotos.length > 1 && cortes.push(tr[i + 1].desde + Math.round(tr[i + 1].largo / 2 / golpe(1, bpm)) * golpe(1, bpm)));
   // Voz en off: la música baja mientras habla (ducking simple con las marcas por palabra).
   const voz = g.voz?.palabras.length ? g.voz : null;
   const habla = voz ? [Math.round((voz.palabras[0].t0 - 0.25) * FPS), Math.round((voz.palabras[voz.palabras.length - 1].t1 + 0.3) * FPS)] : null;
-  const paradas = ps.filter((x) => x.parte.startsWith('parada'));
-  const actual = paradas.filter((x) => frame >= golpe(x.desde, bpm)).length - 1;
-  const progreso = actual >= 0 ? (frame - golpe(paradas[actual].desde, bpm)) / golpe(6, bpm) : 0;
+  const paradas = tr.filter((x) => x.parte.startsWith('parada'));
+  const actual = paradas.filter((x) => frame >= x.desde).length - 1;
+  const progreso = actual >= 0 ? (frame - paradas[actual].desde) / paradas[actual].largo : 0;
   return (
     <AbsoluteFill style={{ backgroundColor: INK }}>
       <Sequence durationInFrames={largo('gancho')} name="Gancho">
@@ -393,7 +400,11 @@ export const Video: React.FC<{ g: Guion }> = ({ g }) => {
       <Audio
         src={staticFile(`musica/${g.musica.id}.mp3`)}
         trimBefore={Math.round(g.musica.desde * FPS)}
-        volume={(f) => interpolate(f, [0, 3, total - 20, total], [0, 0.9, 0.9, 0], clamp) * (habla && f >= habla[0] && f <= habla[1] ? 0.32 : 1)}
+        volume={(f) =>
+          g.voz?.bloques?.length
+            ? interpolate(f, [0, 6, total - 24, total], [0, 1, 1, 0], clamp) * volumenMusica(g, f / FPS)
+            : interpolate(f, [0, 3, total - 20, total], [0, 0.9, 0.9, 0], clamp) * (habla && f >= habla[0] && f <= habla[1] ? 0.32 : 1)
+        }
       />
       {voz ? <Audio src={staticFile(voz.archivo)} volume={1} /> : null}
       {cortes.map((c) => (

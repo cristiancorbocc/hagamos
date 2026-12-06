@@ -42,6 +42,9 @@ Actualizado: 06/12/2026 (voz editorial adulta y motor de formatos evolutivo 70/2
   1. **Brecha de curiosidad:** "El mejor horario para el Rosedal no es el que pensás."
   2. **Contraste:** "Mismo domingo, dos ciudades: Mataderos o Palermo."
   3. **Aversión a la pérdida:** "Si vas a San Telmo después de las 13, ya te comiste la fila."
+  Gancho de 0 a 3 s en 12 palabras como máximo, con tensión, dato contraintuitivo o problema real del porteño; nunca
+  un título descriptivo ("San Telmo de 5 a 9"). Contenido para porteños: sin postales turísticas (Caminito, Obelisco,
+  Mafalda, Puerto Madero clásico) salvo un evento puntual nuevo (06/12/2026).
   Prohibido: "POV" gastado, "3 planes que…", "Cosas que…", números sin promesa y cualquier gancho que la pieza no paga.
 - **Cierre:** una acción útil y adulta ("Guardalo para el sábado", "Mandáselo a quien siempre propone lo mismo"),
   con el sitio. Nunca "¡Seguinos para más!".

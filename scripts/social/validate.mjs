@@ -8,6 +8,8 @@ import { vozProblems } from './voz.mjs';
 import { formatoCreativoProblems } from './formatos-creativos.mjs';
 import { estructuraProblems } from './variedad.mjs';
 import { EDITORIAL_DESDE, formatoEditorialProblems, motorProblems, rotacionProblems } from './formatos-editoriales.mjs';
+import { postalesProblems } from './anti-turista.mjs';
+import { vozRespiradaProblems } from './voz.mjs';
 import { vozEditorialProblems } from './voz-editorial.mjs';
 import { repetidosProblems, todosLosUsos } from './visual-history.mjs';
 
@@ -82,7 +84,7 @@ export function validatePost(p, ctx = {}) {
   if (p.sfx !== undefined && typeof p.sfx !== 'boolean') e.push('sfx: true o false');
   // Video de Remotion (dueño, 04/12/2026): el guion va en "remotion"; la variedad entre días la revisa video.mjs.
   if (p.remotion) {
-    e.push(...estructuraProblems(p.remotion).map((x) => `remotion: ${x}`));
+    e.push(...estructuraProblems(p.remotion, { post: p }).map((x) => `remotion: ${x}`));
     if (p.remotion.musica) e.push('remotion: sin "musica" (la elige el robot, sin repetir en 7 días)');
     if (p.tiktok?.format === 'photo') e.push('remotion: es un video; tiktok.format va en video');
   }
@@ -158,12 +160,25 @@ export function validatePost(p, ctx = {}) {
   return e;
 }
 
+/** Partes del video de Remotion sin el cierre (gancho + paradas, A/B/duelo o datos): una por bloque de voz. */
+export function partesConVoz(g) {
+  if (!g) return null;
+  if (g.plantilla === 'versus') return 4;
+  if (g.plantilla === 'foco') return 1 + (g.datos ?? []).length;
+  return 1 + (g.paradas ?? []).length;
+}
+
 /** Formato editorial, modo del motor, orden, voz y repetición visual. `ctx.stem` = nombre en la cola; ctx.cola / ctx.usos para tests. */
 export function editorialProblems(p, ctx = {}) {
   const stem = ctx.stem ?? `${p.date}${SLOT_STEM[p.publishAt] ?? ''}`;
   return [
     ...formatoEditorialProblems(p, ctx.registro),
     ...motorProblems(p),
+    ...postalesProblems(p),
+    ...(p.remotion ? vozRespiradaProblems(p, partesConVoz(p.remotion)) : []),
+    // Dueño, 06/12/2026: en el video ninguna parada sin foto (nada de tarjeta vacía con el número): cambiá el lugar
+    // por otro con foto real (node scripts/social/anti-turista.mjs --lugares <fecha>).
+    ...(p.remotion?.paradas ?? []).filter((x) => !x.fotos?.length).map((x) => `parada "${x.nombre}" sin foto: en el video cada parada lleva foto real; cambiá el lugar por otro con foto (anti-turista.mjs --lugares)`),
     ...vozEditorialProblems(p),
     ...rotacionProblems(p, stem, ctx.cola),
     ...repetidosProblems(p, stem, ctx.usos ?? todosLosUsos()),

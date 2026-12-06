@@ -44,6 +44,11 @@ Two ideas run through everything here:
    tap and loses the trust — and platforms punish the bounce that follows. The strongest hooks
    are *extracted from the truth of the content*, not bolted on top of it.
 
+## Che, hagamos (manda sobre lo de abajo)
+Gancho de video: 0 a 3 s, máximo 12 palabras, con tensión, dato contraintuitivo o problema real del porteño. Nunca un
+título descriptivo ("San Telmo de 5 a 9"). Lo controla `ganchoProblems` en `scripts/social/voz-editorial.mjs`. Va como
+primer bloque de `voz.bloques`. Sin postales turísticas (`scripts/social/anti-turista.mjs`). Dueño, 06/12/2026.
+
 ## Step 0 — Read the foundation first
 
 Load `brand-profile.md` and `voice.md`. A hook in the wrong voice still fails; the fingerprint

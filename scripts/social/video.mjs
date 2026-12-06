@@ -13,10 +13,11 @@ import { execFileSync } from 'node:child_process';
 import { existsSync, mkdirSync, readFileSync, readdirSync, rmSync, statSync, writeFileSync } from 'node:fs';
 import { VIDEO_QUALITY, videoProblems } from './calidad.mjs';
 import { queueStems } from './validate.mjs';
-import { LOCAL, chooseMusic } from './musica.mjs';
+import { LOCAL, chooseMusic, musicHistory } from './musica.mjs';
 import { LOUDNORM, mixAudio, sfxCues } from './audio-mix.mjs';
 import { SFX } from './sfx.mjs';
-import { generarVoz, quienPara } from './voz.mjs';
+import { bloquesDe, conCierre, generarVoz, generarVozBloques, quienPara } from './voz.mjs';
+import { elegirPistaPropia, vibraDe } from './musica-propia.mjs';
 import { historial, remotionProblems } from './variedad.mjs';
 
 const SECONDS = 3.2;
@@ -268,7 +269,8 @@ export function makeVideo(date, root = 'public', music = undefined) {
   // Candado (dueño, 04/12/2026): el estilo nuevo no sale hasta que lo apruebe; mientras tanto solo los ejemplos lo usan.
   const nuevo = ESTILO_NUEVO_APROBADO || date.startsWith('ejemplo-');
   const quien = nuevo && post?.voz ? quienPara(post, date) : null;
-  const vo = quien ? generarVoz(post.voz.texto, quien, `.cache/voz/${date}`) : null;
+  // Voz respirada (dueño, 06/12/2026): un bloque por idea, pausas de 450 a 650 ms y el cierre a chehagamos.com.
+  const vo = quien ? (generarVozBloques(conCierre(bloquesDe(post)), quien, `.cache/voz/${date}`) ?? (post.voz.texto ? generarVoz(post.voz.texto, quien, `.cache/voz/${date}`) : null)) : null;
   if (vo) writeFileSync(`${root}/redes/v/${date}.vtt`, readFileSync(vo.vtt));
   const mix = { voice: vo?.mp3 ?? null, sfx: (nuevo && post?.sfx) || vo ? SFX : null };
   const animDir = `${base}/animado`;
@@ -279,7 +281,13 @@ export function makeVideo(date, root = 'public', music = undefined) {
     // Nada de repetir plantilla, look, lugares, fotos ni ganchos: si repite, no hay video (y no se publica).
     const problemas = remotionProblems(post, historial());
     if (problemas.length) throw new Error(`${date}: el video de Remotion repite o está mal armado: ${problemas.join('; ')}`);
-    const tema = chosen && existsSync(chosen.file) ? chosen : DEFAULT_TRACK;
+    let tema = chosen && existsSync(chosen.file) ? chosen : DEFAULT_TRACK;
+    // Con voz: música propia con groove (banco-musical/) según la vibra del plan, sin repetir las últimas 8.
+    if (vo?.bloques?.length) {
+      const usadas = musicHistory().slice(-8).map((h) => h.music);
+      const propia = elegirPistaPropia({ vibra: vibraDe(post), usadas });
+      if (propia) tema = propia;
+    }
     // Voz con marcas por palabra (voz.mjs): Remotion la mezcla, baja la música y dibuja los subtítulos activos.
     const conVoz = vo?.palabras?.length ? ['--voz', `.cache/voz/${date}`] : [];
     const salida = execFileSync('node', ['remotion/scripts/render.mjs', queue, out, '--musica-id', tema.id, '--musica-archivo', tema.file, ...conVoz], {

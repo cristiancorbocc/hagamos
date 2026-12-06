@@ -64,9 +64,15 @@ export type Guion = {
   gasto?: Gasto;
   /** Clima real del día (radar de Open-Meteo), para el formato reactivo. */
   clima?: { tipo: 'lluvia' | 'calor' | 'frio' | 'lindo'; temp: number };
-  /** Voz en off: archivo en remotion/public/ y marcas por palabra para los subtítulos activos. */
-  voz?: { archivo: string; palabras: Palabra[] };
+  /**
+   * Voz en off: archivo en remotion/public/, marcas por palabra (subtítulos activos) y, con la voz respirada, el tramo
+   * de cada bloque (gancho, una parte por parada, cierre): cada escena arranca cuando termina la pausa anterior.
+   */
+  voz?: { archivo: string; palabras: Palabra[]; bloques?: Tramo[] };
+  /** Volumen de la música (lineal): sola (sin voz), en las pausas entre bloques y bajo la voz. Lo calcula render.mjs. */
+  mezcla?: { sola: number; pausa: number; bajo: number };
 };
+export type Tramo = { desde: number; hasta: number };
 
 /** Golpes de cada parte (lista): gancho 6, cada parada 6, cierre 6. */
 export const GOLPES = { gancho: 6, parada: 6, cierre: 6, duelo: 4, dato: 4 };
@@ -86,9 +92,83 @@ export const inicios = (g: Guion) => {
   return partes(g).map((x) => ({ ...x, desde: (b += x.golpes) - x.golpes }));
 };
 
-/** Largo del video: los golpes de las partes y, si hay voz, que entre entera (el cierre se estira). */
+/** Segundos que queda la placa final después de la última palabra del cierre. */
+export const COLA_FINAL = 1.4;
+
+/** ¿La voz trae un bloque por parte del video? Entonces los cortes los marca la voz, no el compás. */
+export const vozManda = (g: Guion) => Boolean(g.voz?.bloques?.length && g.voz.bloques.length === partes(g).length);
+
+/** Cada parte en cuadros: { parte, desde, largo }. Con voz respirada, cada parte empieza al terminar la pausa anterior. */
+export function tramos(g: Guion): { parte: string; desde: number; largo: number }[] {
+  const ps = partes(g);
+  if (vozManda(g)) {
+    const bs = g.voz!.bloques!;
+    const ini = bs.map((b, i) => (i === 0 ? 0 : Math.round(b.desde * FPS)));
+    const fin = Math.ceil(((bs[bs.length - 1]?.hasta ?? 0) + COLA_FINAL) * FPS);
+    return ps.map((x, i) => ({ parte: x.parte, desde: ini[i] ?? 0, largo: (ini[i + 1] ?? fin) - (ini[i] ?? 0) }));
+  }
+  const bpm = g.musica.bpm;
+  return inicios(g).map((x) => ({ parte: x.parte, desde: golpe(x.desde, bpm), largo: golpe(x.desde + x.golpes, bpm) - golpe(x.desde, bpm) }));
+}
+
+/** Largo del video: con voz respirada, hasta la placa final; si no, los golpes y que la voz entre entera. */
 export const duracion = (g: Guion) => {
+  if (vozManda(g)) {
+    const u = tramos(g).at(-1);
+    return u ? u.desde + u.largo : 0;
+  }
   const base = golpe(partes(g).reduce((s, x) => s + x.golpes, 0), g.musica.bpm) + 15;
-  const voz = g.voz?.palabras.length ? Math.ceil((g.voz.palabras[g.voz.palabras.length - 1].t1 + 1) * FPS) : 0;
+  const voz = g.voz?.palabras.length ? Math.ceil(((g.voz.palabras.at(-1)?.t1 ?? 0) + 1) * FPS) : 0;
   return Math.max(base, voz);
 };
+
+/**
+ * Volumen de la música en el segundo t (lineal): sola antes y después de la voz, baja mientras habla (ducking suave,
+ * entra en 0,15 s y suelta en 0,25 s) y sube en las pausas entre bloques para que el tema respire con la imagen.
+ */
+export function volumenMusica(g: Guion, t: number): number {
+  const m = g.mezcla ?? { sola: 0.9, pausa: 0.55, bajo: 0.32 };
+  const bs = g.voz?.bloques?.length ? g.voz.bloques : g.voz?.palabras.length ? [{ desde: g.voz.palabras[0]?.t0 ?? 0, hasta: g.voz.palabras.at(-1)?.t1 ?? 0 }] : [];
+  if (!bs.length) return m.sola;
+  const xs: number[] = [];
+  const ys: number[] = [];
+  const punto = (x: number, y: number) => {
+    const ult = xs.at(-1);
+    if (ult !== undefined && x <= ult) x = ult + 0.001;
+    xs.push(x);
+    ys.push(y);
+  };
+  punto(0, m.sola);
+  bs.forEach((b, i) => {
+    const antes = i === 0 ? m.sola : m.pausa;
+    punto(Math.max(0, b.desde - 0.15), antes);
+    punto(b.desde, m.bajo);
+    punto(b.hasta, m.bajo);
+    punto(b.hasta + 0.25, i === bs.length - 1 ? m.sola : m.pausa);
+  });
+  const x = (k: number) => xs[k] ?? 0;
+  const y = (k: number) => ys[k] ?? m.sola;
+  if (t <= x(0)) return y(0);
+  for (let k = 1; k < xs.length; k++) if (t <= x(k)) return y(k - 1) + ((y(k) - y(k - 1)) * (t - x(k - 1))) / (x(k) - x(k - 1) || 1);
+  return y(ys.length - 1);
+}
+
+/** Ancho medio de una letra de Archivo 900, en em (medido): para calcular cuánto ocupa un renglón. */
+const EM = 0.62;
+/**
+ * Título que nunca corta palabras ni se sale del cuadro: en un renglón si entra grande; si no, en dos renglones
+ * partidos por palabras (nunca adentro de una palabra). factor: cuánto agranda el look (contorno, sticker).
+ */
+export function ajustar(texto: string, max: number, ancho = 900, factor = 1): { tamaño: number; lineas: string[] } {
+  const mide = (t: string) => Math.floor(ancho / (Math.max(1, t.length) * EM * factor));
+  const uno = Math.min(max, mide(texto));
+  const palabras = texto.split(/\s+/).filter(Boolean);
+  if (uno >= Math.min(max, 120) || palabras.length < 2) return { tamaño: uno, lineas: [texto] };
+  let mejor = { tamaño: uno, lineas: [texto] };
+  for (let k = 1; k < palabras.length; k++) {
+    const l = [palabras.slice(0, k).join(' '), palabras.slice(k).join(' ')];
+    const t = Math.min(max, ...l.map(mide));
+    if (t > mejor.tamaño) mejor = { tamaño: t, lineas: l };
+  }
+  return mejor;
+}

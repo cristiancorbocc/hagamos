@@ -53,15 +53,36 @@ export function completarGuion(g, datos = {}, { voz = null, coords = coordsDelSi
     const archivo = `voz/${path.basename(voz)}.mp3`;
     copyFileSync(`${voz}.mp3`, path.join(REMOTION, 'public', archivo));
     g.voz = { archivo, palabras: JSON.parse(readFileSync(`${voz}.palabras.json`, 'utf8')) };
+    // Voz respirada: el tramo de cada bloque marca los cortes de escena (voz.mjs → <base>.bloques.json).
+    if (existsSync(`${voz}.bloques.json`)) g.voz.bloques = JSON.parse(readFileSync(`${voz}.bloques.json`, 'utf8'));
   }
   return g;
+}
+
+/**
+ * Mezcla (dueño, 06/12/2026: "presencia musical con groove", ducking suave, que suba en las pausas). Relativo a la voz:
+ * la música sola queda 1 dB debajo (≈ -15 LUFS cuando el video termina en -14), en las pausas 5 dB debajo y mientras
+ * habla 10 dB debajo. Se mide la voz y el tema y se pasa a volúmenes lineales para Remotion.
+ */
+export const MEZCLA_DB = { sola: -1, pausa: -5, bajo: -10 };
+export function lufsDe(file, bin = ffmpegBin()) {
+  const err = spawnSync(bin, ['-hide_banner', '-nostats', '-i', file, '-af', 'loudnorm=print_format=json', '-f', 'null', process.platform === 'win32' ? 'NUL' : '/dev/null'], { encoding: 'utf8' }).stderr ?? '';
+  const m = err.match(/"input_i" : "(-?[\d.]+)"/);
+  return m ? Number(m[1]) : null;
+}
+export function mezclaDe(lufsVoz, lufsMusica, db = MEZCLA_DB) {
+  if (lufsVoz == null || lufsMusica == null || !Number.isFinite(lufsVoz) || !Number.isFinite(lufsMusica)) return null;
+  const lin = (rel) => Math.min(1, Math.round(10 ** ((lufsVoz + rel - lufsMusica) / 20) * 1000) / 1000);
+  return { sola: lin(db.sola), pausa: lin(db.pausa), bajo: lin(db.bajo) };
 }
 
 export async function renderizar(json, salida, { musicaId = null, musicaArchivo = null, voz = null, crf = 21, log = console.log } = {}) {
   const datos = JSON.parse(readFileSync(json, 'utf8'));
   const g = completarGuion(structuredClone(datos.remotion ?? datos), datos, { voz });
   await prepararFotos(g, { log });
-  await prepararMusica(g, { id: musicaId ?? g.musica?.id, archivo: musicaArchivo });
+  const segundosVoz = g.voz?.bloques?.length ? g.voz.bloques.at(-1).hasta + 2 : 0;
+  await prepararMusica(g, { id: musicaId ?? g.musica?.id, archivo: musicaArchivo, minimo: segundosVoz });
+  if (g.voz?.bloques?.length) g.mezcla = mezclaDe(lufsDe(path.join(REMOTION, 'public', g.voz.archivo)), lufsDe(path.join(REMOTION, 'public', 'musica', `${g.musica.id}.mp3`))) ?? undefined;
   prepararFijos();
   const { bundle } = await import('@remotion/bundler');
   const { renderMedia, selectComposition } = await import('@remotion/renderer');
@@ -96,7 +117,7 @@ export async function renderizar(json, salida, { musicaId = null, musicaArchivo 
     renameSync(menos, salida);
     mb = statSync(salida).size / 1e6;
   }
-  return { ok: true, segundos: Math.round((composition.durationInFrames / composition.fps) * 10) / 10, mb: Math.round(mb * 10) / 10, lufsAntes: lufs, musica: g.musica, plantilla: g.plantilla ?? 'lista', look: g.look ?? null, formato: g.formato ?? null, voz: Boolean(g.voz), fotos: [...new Set([...(g.gancho?.fotos ?? []), ...g.paradas.flatMap((p) => p.fotos)].map((f) => f.id))] };
+  return { ok: true, segundos: Math.round((composition.durationInFrames / composition.fps) * 10) / 10, mb: Math.round(mb * 10) / 10, lufsAntes: lufs, musica: g.musica, plantilla: g.plantilla ?? 'lista', look: g.look ?? null, formato: g.formato ?? null, voz: Boolean(g.voz), bloques: g.voz?.bloques ?? null, mezcla: g.mezcla ?? null, fotos: [...new Set([...(g.gancho?.fotos ?? []), ...g.paradas.flatMap((p) => p.fotos)].map((f) => f.id))] };
 }
 
 if (process.argv[1]?.endsWith('render.mjs')) {

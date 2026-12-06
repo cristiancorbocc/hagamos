@@ -207,7 +207,20 @@ export const Evitar: React.FC<{ texto: string; desde: number }> = ({ texto, desd
 export function frasesDe(palabras: Palabra[], max = 4) {
   const out: Palabra[][] = [];
   let cur: Palabra[] = [];
-  for (const p of palabras) {
+  // Una marca con dos palabras ("casi nadie") se separa en dos, repartiendo el tiempo por letras.
+  const sueltas = palabras.flatMap((p) => {
+    const ws = p.w.trim().split(/\s+/).filter(Boolean);
+    if (ws.length < 2) return [p];
+    const n = ws.reduce((s, w) => s + w.length, 0);
+    let t = p.t0;
+    return ws.map((w) => {
+      const t1 = t + ((p.t1 - p.t0) * w.length) / n;
+      const x = { w, t0: t, t1 };
+      t = t1;
+      return x;
+    });
+  });
+  for (const p of sueltas) {
     if (cur.length && p.t0 - cur[cur.length - 1].t1 > 0.3) {
       out.push(cur);
       cur = [];
@@ -234,12 +247,15 @@ export const Subtitulos: React.FC<{ palabras: Palabra[]; acento?: string }> = ({
   if (!f) return null;
   return (
     <div style={{ position: 'absolute', top: 330, left: 80, right: 140, display: 'flex', justifyContent: 'center' }}>
-      <div style={{ backgroundColor: 'rgba(18,18,18,0.82)', borderRadius: 16, padding: '14px 26px', fontFamily: FUENTE, fontWeight: 900, fontSize: 58, lineHeight: 1.15, textAlign: 'center', color: PAPER }}>
+      {/* Palabras separadas por un espacio real y un hueco fijo: nunca se pegan ("casi nadie", no "casinadie"). La palabra
+          activa cambia de color y se subraya, sin agrandarse (agrandar la montaba sobre la de al lado). */}
+      <div style={{ backgroundColor: 'rgba(18,18,18,0.82)', borderRadius: 16, padding: '14px 30px', fontFamily: FUENTE, fontWeight: 900, fontSize: 56, lineHeight: 1.2, color: PAPER, display: 'flex', flexWrap: 'wrap', justifyContent: 'center', columnGap: 18, rowGap: 4, maxWidth: 820 }}>
         {f.map((p, k) => {
           const activa = t >= p.t0 && t < p.t1 + 0.05;
           return (
-            <span key={k} style={{ color: activa ? acento : PAPER, display: 'inline-block', transform: `scale(${activa ? 1.08 : 1})`, margin: '0 8px' }}>
+            <span key={k} style={{ color: activa ? acento : PAPER, whiteSpace: 'nowrap', borderBottom: `5px solid ${activa ? acento : 'transparent'}` }}>
               {p.w}
+              {k < f.length - 1 ? ' ' : ''}
             </span>
           );
         })}

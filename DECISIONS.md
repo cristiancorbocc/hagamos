@@ -616,3 +616,20 @@ Pedido del dueño: más profundidad en la investigación de planes y escapadas a
 - Graduación: score ≥ promedio × 1,15 y mayor que 0. La búsqueda web de formatos nuevos la hace la rutina de Claude
   (Actions no tiene WebSearch); el script deja el pedido y valida el formato nuevo (plantilla existente, voz, id único).
 - Transición: obligatorio desde la tanda del 08/12 (`EVOLUTIVO_DESDE`); no se tocó ni regeneró la cola existente.
+## Redes: voz respirada, gancho con tensión y regla anti-turista (06/12/2026, noche)
+- Pedido del dueño después de ver el video de prueba "San Telmo de 5 a 9": voz menos apurada, gancho que no sea un
+  título, nada de postales, música con flow, cierre con la web y tres bugs visuales.
+- Voz: edge-tts a +5 % (antes +13 %), un bloque por parte (gancho y una oración por parada) en `voz.bloques`, silencios
+  reales de 0,6 s tras el gancho, 0,5 s entre paradas y 0,55 s antes del cierre. El cierre "Para innovar en tus planes,
+  chehagamos punto com." lo agrega el robot (no se escribe a mano). Texto de 40 a 66 palabras con el cierre (18–24 s).
+- Las escenas cambian cuando termina la pausa de la voz anterior (`tramos` en `remotion/src/marca.ts`) y la placa
+  final entra con el cierre.
+- Música: pistas propias con groove de `banco-musical/` según la vibra del plan (`musica-propia.mjs`). Mezcla medida en
+  LUFS: sola ≈ 1 dB debajo de la voz, en las pausas −5 dB y mientras habla −10 dB (ducking suave de 150/250 ms).
+  "-14 dB respecto a la voz" se tomó como techo del ducking: a −14 constante la música desaparece en el celular.
+- Anti-turista (`anti-turista.mjs`, en `validate.mjs`): Caminito, Obelisco, Mafalda, Puerto Madero clásico, Casa
+  Rosada, Recoleta, Tortoni, Ateneo, Floralis, Bombonera, Feria de San Telmo, Colón y Barolo frenan la pieza salvo
+  `"postalEvento"`. El gancho (≤12 palabras) no puede ser descriptivo y tiene que tener tensión (`ganchoProblems`).
+- Toda parada de video con foto: la foto real del lugar (Commons, no ilustrativa, `"id": "<lugar>"`) o Pexels; sin
+  foto, la pieza no sale. Títulos de tarjeta en 1 o 2 renglones sin cortar palabras; karaoke con espacios reales.
+- `ESTILO_NUEVO_APROBADO` sigue en `false` hasta que el dueño apruebe la referencia v2.

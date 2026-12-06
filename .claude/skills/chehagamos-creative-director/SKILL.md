@@ -52,7 +52,14 @@ Arranque (06/12): ALWAYS_ON `duelo`, `mapa-barrio`, `micro-itinerario`; TESTING 
 ## Voz (resumen; manda `.agents/brand-profile.md`)
 - Editor porteño de 35, observacional y directo. Cada parada: **por qué** (`porque`, ≤ 70) y, si es cierto, **qué
   evitar** (`evitar`, ≤ 42): la fila de las 20, el combo para turistas, la mesa sobre la avenida.
-- Gancho en 2 segundos con brecha de curiosidad, contraste o aversión a la pérdida; nada de "POV:", "3 planes que…".
+- Gancho (0 a 3 s, máximo 12 palabras): una tensión, un dato contraintuitivo o un problema real del porteño ("Dejá
+  Palermo este sábado: Saavedra tiene lago, bicisenda y bodegón."). Nunca un título descriptivo ("San Telmo de 5 a 9",
+  "Un domingo en Palermo"); lo frena `ganchoProblems` desde el 08/12. Nada de "POV:", "3 planes que…".
+- **Anti-turista (dueño, 06/12):** el contenido es para porteños. Sin paradas de postal (Caminito, Obelisco, Mafalda,
+  Puerto Madero clásico, Casa Rosada, Recoleta, Tortoni, Ateneo, Bombonera, Feria de San Telmo, Colón, Barolo) salvo
+  un evento puntual nuevo declarado con `"postalEvento"`. Prioridad: bares de barrio, cafés de especialidad, centros
+  culturales, ciclos de música o cine, librerías, comida real. Elegí con
+  `node scripts/social/anti-turista.mjs --lugares <fecha> [--barrio X]` (solo lugares con foto real libre).
 - Sin "!", sin emojis en pantalla, máximo 2 funcionales en el texto de cada red, sin la lista negra.
 - Sin precios en pantalla ni voz: el gasto va como nivel (`gratis`, `bajo`, `medio`, `alto`) estimado por el tipo de
   lugar; montos reales recién cuando el dueño decida (ver `ESTADO.md`). Las horas del micro-itinerario son la hora
@@ -63,14 +70,20 @@ Arranque (06/12): ALWAYS_ON `duelo`, `mapa-barrio`, `micro-itinerario`; TESTING 
   (`node scripts/social/visual-history.mjs <stem>` para revisar, `--libres <fecha>` para ver qué queda).
 - Capa 1: foto real del lugar o B-roll atmosférico del banco (detalle, luz, textura, mesa, calle, arte; nada de gente
   posando a cámara). Capa 2: tratamiento de color y grano de la marca (automático en Remotion). Capa 3: si no hay foto
-  libre, la parada va **sin fotos** (`fotos: []`) y sale la tarjeta editorial con número, porqué y **mini-mapa** (poné
-  `"lugar": "<id de src/places>"` y las coordenadas salen solas). En placas: `"grafico": true` en la placa.
+  libre, en placas va `"grafico": true`. **En video, ninguna parada sin foto** (dueño, 06/12): usá la foto real del
+  lugar (`"fotos": [{"id": "<id del lugar>"}]`, Commons no ilustrativa, con una placa de créditos) o una de Pexels; si no
+  hay, cambiá la parada por otro lugar que sí tenga. Poné siempre `"lugar": "<id de src/places>"`.
 
-## Voz en off
-- `"voz": { "texto": "...", "quien": "elena" | "tomas" }`, edge-tts es-AR a +13 % con marcas por palabra: en Remotion
-  salen subtítulos activos (palabra resaltada) en la zona segura de arriba y la música baja sola. Hasta 260 caracteres.
+## Voz en off (ritmo respirado, dueño 06/12)
+- `"voz": { "bloques": ["<gancho>", "<parada 1>", "<parada 2>", "<parada 3>"], "quien": "elena" | "tomas" }`: un
+  bloque por parte del video (gancho + una sola oración de ≤16 palabras por parada). El cierre "Para innovar en tus
+  planes, chehagamos punto com." lo suma el robot: no lo escribas. Total 40 a 66 palabras con el cierre (18–24 s).
+- edge-tts es-AR a +5 %; silencios reales de 0,6 s tras el gancho, 0,5 s entre paradas y 0,55 s antes del cierre. Cada
+  escena cambia cuando termina la pausa de la voz anterior y la placa final entra con el cierre.
+- Música: pista propia con groove de `banco-musical/` según la vibra (`musica-propia.mjs`); se mide en LUFS y baja
+  10 dB mientras habla, sube en las pausas y queda casi al nivel de la voz al final.
 - Candado: `ESTILO_NUEVO_APROBADO` en `scripts/social/video.mjs` sigue en `false` hasta que el dueño apruebe el video de
-  referencia; mientras tanto la voz solo sale en los ejemplos.
+  referencia (v2: `reports/redes-editorial-prueba/test-reel-v2.mp4`).
 
 ## Antes de entregar
 `viral-retention-critic` → `humanizer-editor` → `voz-editorial.mjs` → `social-seo-packager` → render y cuadro fijo →

@@ -20,7 +20,17 @@ ffmpeg -hide_banner -i video.mp4 -af ebur128=peak=true -f null -   # mirá "I:" 
 ```
 Aceptable: I entre -15 y -13 LUFS, Peak ≤ -1 dBFS.
 
-## Si algún día hay voz (hoy no: los videos se miran sin sonido y TikTok usa su música)
+## Videos con voz (Remotion, dueño 06/12/2026)
+- Voz edge-tts es-AR a +5 % por bloques (`scripts/social/voz.mjs`): silencios de 0,6/0,5/0,55 s y cierre fijo
+  "Para innovar en tus planes, chehagamos punto com.". Deja `.mp3`, `.palabras.json` y `.bloques.json`.
+- Mezcla (`remotion/scripts/render.mjs` → `mezclaDe`): mide voz y música con ebur128 y fija ganancias relativas a la
+  voz: música sola −1 dB, en pausas −5 dB, mientras habla −10 dB. La curva (`volumenMusica` en `remotion/src/marca.ts`)
+  ataca en 150 ms y suelta en 250 ms: ducking suave, la música respira en las pausas.
+- Música: pistas propias con groove (`scripts/social/musica-propia.mjs`, `banco-musical/catalogo.json`); si la pista es
+  más corta que el video se alarga con rampas de volumen + adelay + amix (el ffmpeg de Remotion no trae acrossfade
+  ni afade).
+
+## Recetas de ffmpeg (sistema con ffmpeg completo)
 - **Ducking**: la música baja sola cuando habla la voz. En ffmpeg:
   `[musica][voz]sidechaincompress=threshold=0.03:ratio=8:attack=20:release=300[musica_baja];[musica_baja][voz]amix=inputs=2:duration=first:normalize=0,loudnorm=I=-14:TP=-1.5:LRA=11[aud]`
 - **Voz local y gratis (TTS)**: Piper (licencia MIT) tiene voces en español; Kokoro tiene pocas voces en español. Antes

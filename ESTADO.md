@@ -29,6 +29,14 @@ Horas de Buenos Aires (UTC−3).
 
 ## Cambios recientes (lo último arriba)
 
+- 06/12 (noche, tras ver el video "San Telmo de 5 a 9"): **voz respirada** (edge-tts +5 %, `voz.bloques` = gancho +
+  una oración por parada, silencios de 0,6/0,5/0,55 s, 18–24 s) con **cierre automático** "Para innovar en tus planes,
+  chehagamos punto com." sincronizado con la placa final; escenas que cambian al terminar cada pausa; **gancho con
+  tensión** ≤12 palabras (nunca título descriptivo); **regla anti-turista** (`anti-turista.mjs`: sin Caminito,
+  Obelisco, Mafalda, Puerto Madero… salvo `postalEvento`); **música propia con groove** según la vibra y mezcla medida
+  en LUFS (−10 dB bajo la voz, sube en las pausas); ninguna parada de video sin foto (foto real Commons del lugar o
+  Pexels); títulos de tarjeta sin cortar palabras y karaoke con espacios. Todo obligatorio desde el 08/12 en
+  `validate.mjs`. Referencia v2: `reports/redes-editorial-prueba/test-reel-v2.mp4` (Saavedra, ~23 s).
 - 06/12: skill **`watch`** (solo uso manual local; `gate.mjs` frena cualquier workflow que la nombre):
   `node .claude/skills/watch/watch.mjs <video>` saca 1 cuadro cada 2 s (o `--cada 1.5`, máx. 40) + `hoja.jpg` con la
   zona segura 9:16, `--cortes` y `--audio`; todo en `/tmp/watch-audit/`, `--limpiar` al terminar. Usa el ffmpeg de
@@ -63,28 +71,15 @@ Horas de Buenos Aires (UTC−3).
   y deduplicación. Ya están en `curador-agenda` y `curador-escapadas`. Prueba en borrador:
   `content/curaduria/prueba-2026-12-06.md` (los 10 planes pasan, más el Museo Saavedra; Tandil, Mar de Ajó y
   El Palmar quedan afuera por OSRM). Dominios "oficiales" tomados por spam: San Martín, Gualeguaychú turismo, Usina.
-- 06/12: **redes a nivel editorial** (obligatorio desde el 08/12, `EDITORIAL_DESDE`): voz adulta y curadora en
-  `.agents/brand-profile.md` + 5 skills de redes, control `voz-editorial.mjs`; **6 formatos rotativos**
-  (`formatos-editoriales.mjs`: anti-plan, micro-itinerario, duelo, zoom, mapa-barrio, clima) en lugar de F01–F20;
-  **ningún visual repetido en 45 días** (`visual-history.mjs` → `content/social/datos/visual_history.json`, lo registra
-  `publish.mjs`); capa gráfica propia en Remotion (`remotion/src/editorial.tsx`: tarjeta de revista, badges, mini-mapa,
-  grano y color unificado) y en placas (`grafico: true`); plantilla Remotion `ruta`; B-roll atmosférico
-  (`atmosfera.mjs`, `busquedas.json` por categoría, preset `marca-unificada` en `ba_visual.py`); voz +13 % con marcas
-  por palabra y subtítulos activos; **loop de aprendizaje** `analyze-learnings.mjs` → `content/social/datos/LEARNINGS.md`
-  (lo corre la rutina de las 06:00 antes de escribir y el resumen del lunes). Prueba local: 1 Reel y 1 carrusel en
-  `reports/redes-editorial-prueba/`.
+- 06/12: **redes a nivel editorial** (desde el 08/12): manual de voz en `.agents/brand-profile.md` + `voz-editorial.mjs`,
+  ningún visual repetido en 45 días (`visual_history.json`), capa gráfica propia en Remotion y placas, plantilla
+  `ruta`, B-roll atmosférico y loop `analyze-learnings.mjs` → `content/social/datos/LEARNINGS.md`.
 - 06/12: skills archivadas en `docs/archivo/skills-viejas/` (`frontend-design`, `scheduling-and-queue`,
   `platform-specs-and-validation`); `web-dev` movida a `.claude/skills/`; referencias viejas corregidas.
 
 - 06/12: Actions al mínimo: `buscadores.yml` solo diario (sin push ni espera de 4 min), `ci.yml` ignora `content/**` y `*.md`, `redes.yml` de 32 a 8 cron (uno de respaldo por turno, 23 min después; el Worker dispara a horario). Estimado: de ~6.000 a ~1.500 min/mes.
-- 06/12: las 11 skills externas quedaron versionadas en `.claude/skills/`.
 - 06/12: limpieza aprobada por el dueño: borradas copias viejas de skills, prompts, plantillas, propuestas descartadas y scripts sin uso (incluido Pollinations); paquete v1.4 movido a `docs/paquete-v1.4/` y roadmaps a `docs/archivo/`. Falta actualizar `ba-visual-director` (menciona `generate_image.py`).
-- 06/12: reorganización: `CLAUDE.md` corto con protocolo de auto-memoria, este `ESTADO.md`,
-  `DIAGNOSTICO_ARQUITECTURA.md`, 11 skills externas (marketingskills + social-media-skills, solo texto, MIT),
-  `.agents/brand-profile.md`, `.agents/product-marketing.md` y skill propia `web-dev`.
 - 06/12: curadores a la 01:00; analista cada 48 h; mejora diaria sin priorizar categorías + revisión diaria de diseño.
-- 06/12: tarjetas de "Esta semana" parejas (placa de marca cuando no hay foto); límite de CSS 11 kB.
-- 06/12: repo público → Actions gratis; las publicaciones de redes volvieron a salir.
 - 06/12: 12 lugares nuevos (speakeasies, bodegones, restaurantes por barrio) y 5 páginas de barrio nuevas.
 
 ## Pendiente
@@ -97,11 +92,10 @@ Horas de Buenos Aires (UTC−3).
   Secrets de GitHub). Hasta entonces el plan B no corre.
 - 👤 Dueño: confirmar que `GH_SECRETS_TOKEN` sea un token fine-grained solo de este repo con "Secrets: write", y que
   GitHub → Settings → Actions → Workflow permissions esté en "Read" por defecto.
-- 👤 Dueño: mirar el Reel de prueba (`reports/redes-editorial-prueba/reel-micro-itinerario.mp4`).
-  `watch` le encontró (06/12): arranque sin texto en 0,0 s; en 7,5 s "Evitá la fila…" encimado y bajo la franja de
-  420 px; nombres de paradas y descripciones dentro de la franja de abajo; subtítulos del Federal sobre la placa
-  "Guardalo" (12–13,5 s). Conviene corregir `video.mjs`/`remotion/` antes de aprobar. Si lo aprueba,
-  pasar `ESTILO_NUEVO_APROBADO` a `true` en `scripts/social/video.mjs` (voz en off + subtítulos activos en la cola).
+- 👤 Dueño: mirar la referencia v2 (`reports/redes-editorial-prueba/test-reel-v2.mp4`). Si la aprueba, pasar
+  `ESTILO_NUEVO_APROBADO` a `true` en `scripts/social/video.mjs` (voz respirada + subtítulos activos en la cola).
+- Solo 48 lugares de porteños tienen foto real libre (Commons no ilustrativa); sumar fotos reales de lugares de barrio
+  para que la regla "ninguna parada sin foto" no achique demasiado los recorridos.
 - Precios: resuelto el 06/12 ("no me interesan los costos"): ni el sitio ni las redes muestran precio; GRATIS cuando
   la fuente lo dice. Horario solo si está en la base; si no, "confirmalo en la fuente".
 - Anti-repetición: visuales ya en 45 días (`visual_history.json`); lugares siguen en 7 días (`variedad.mjs`).

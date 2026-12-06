@@ -22,7 +22,16 @@ async def main(voz: str, ritmo: str, base: str, texto: str) -> None:
                 mp3.write(chunk["data"])
             elif chunk["type"] == "WordBoundary":
                 t0 = chunk["offset"] / 1e7  # unidades de 100 ns
-                palabras.append({"w": chunk["text"], "t0": round(t0, 3), "t1": round(t0 + chunk["duration"] / 1e7, 3)})
+                dur = chunk["duration"] / 1e7
+                # Si edge-tts devuelve dos palabras en una marca ("casi nadie"), se separan repartiendo el tiempo por
+                # letras: los subtítulos nunca muestran palabras pegadas.
+                partes = chunk["text"].split()
+                total = sum(len(x) for x in partes) or 1
+                desde = t0
+                for x in partes:
+                    hasta = desde + dur * len(x) / total
+                    palabras.append({"w": x, "t0": round(desde, 3), "t1": round(hasta, 3)})
+                    desde = hasta
     with open(f"{base}.palabras.json", "w", encoding="utf-8") as f:
         json.dump(palabras, f, ensure_ascii=False)
 

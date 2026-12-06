@@ -32,6 +32,12 @@ The **master scripting craft** for short-form vertical video — win the first 3
 for sound-off *and* sound-on, cash the hook's promise, and hold the loop. The **platform skills** specialize it,
 the **human** shoots it, **WoopSocial publishes** the finished file.
 
+## Che, hagamos: ritmo respirado (dueño, 06/12/2026)
+Guion en `voz.bloques`: gancho (≤12 palabras, con tensión) + una oración por parada; el robot suma el cierre "Para
+innovar en tus planes, chehagamos punto com." y silencios de 0,5–0,6 s entre bloques. 18 a 24 s en total, voz a +5 %.
+Los cortes de escena caen al final de cada pausa. Sin paradas sin foto ni postales turísticas. Detalle:
+`.claude/skills/chehagamos-creative-director/SKILL.md`.
+
 ## The POV: the script's only job is to be un-skippable
 In short-form the metric that decides everything is **watch-through, not likes** — so a script isn't "words to
 say," it's a retention machine. Two truths most scripts ignore. First, **~80% watch on mute** — so write the
