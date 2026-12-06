@@ -21,7 +21,7 @@ import { postCredits, withPlayedMusic } from './musica.mjs';
 import { youtubeText } from './captions.mjs';
 import { qualityProblems } from './calidad.mjs';
 import { registrar as registrarVisuales } from './visual-history.mjs';
-import { anotarHistorial, goesToThreads, leerAgenda, leerHistorial, mostrarPrueba, prepararThreads, publicarThreads, thMode, thReady, thRefreshIfOld } from './threads.mjs';
+import { anotarHistorial, goesToThreads, leerAgenda, vigencia, leerHistorial, mostrarPrueba, prepararThreads, publicarThreads, thMode, thReady, thRefreshIfOld } from './threads.mjs';
 
 const SITE = 'https://www.chehagamos.com';
 /** Base de la API de Instagram según el tipo de token (EAA… = Facebook Graph; IGAA… = Instagram Graph). */
@@ -495,7 +495,7 @@ export function rankForYoutube(date, { stems, readPost, readPub, hasVideo, datos
   return stems
     .filter((s) => s === date || new RegExp(`^${date}-[0-9]+$`).test(s))
     .map((stem) => ({ stem, post: readPost(stem), pub: readPub(stem) }))
-    .filter(({ stem, post, pub }) => post && goesToYoutube(post) && hasVideo(stem) && !pub.youtube?.id && (pub.instagram || pub.facebook || pub.tiktok))
+    .filter(({ stem, post, pub }) => post && goesToYoutube(post) && hasVideo(stem) && !pub.youtube?.id && Boolean(pub.instagram?.id || pub.facebook?.id || pub.tiktok?.publish_id))
     .map(({ stem, post, pub }) => ({ stem, titulo: norm(ytMetadata(post).snippet.title), ...engagementOf(post, pub, datos) }))
     .sort((a, b) => b.interacciones - a.interacciones || b.vistas - a.vistas || a.stem.localeCompare(b.stem))
     // Nunca dos videos iguales en el canal (dueño, 05/12/2026): fuera lo que ya tiene un título igual en YouTube o en
@@ -628,6 +628,22 @@ export async function main() {
       failures.push(`${stem} frenada por calidad: ${bad.join('; ')}`);
       continue;
     }
+    // Regla de 4 h en las cinco redes (dueño, 06/12/2026): si un evento de la pieza empieza en menos de 4 h (hora de
+    // Buenos Aires), es hoy sin hora o ya terminó, la pieza no sale en ninguna red. Queda anotada para no reintentar.
+    if (due) {
+      const vig = vigencia(queued, (thAgenda ??= leerAgenda()), Date.now(), now.date);
+      if (!vig.ok) {
+        const motivo = vig.chequeos.filter((c) => !c.ok).map((c) => c.motivo).join(' · ').slice(0, 400);
+        if (DRY) log(`[prueba] ${stem} no sale por la regla de 4 h: ${motivo}`);
+        else {
+          const omitido = { omitido: `4 h: ${motivo}`, at: new Date().toISOString() };
+          for (const n of [...Object.keys(goes).filter((k) => goes[k]), 'threads']) if (!published[n]) published[n] = omitido;
+          writeJson(pubPath, published);
+        }
+        report.push(`${stem} no sale (regla de 4 h): ${motivo}`);
+        continue;
+      }
+    }
     // El crédito de la música sale del tema que suena en el video (sello), no de lo que pedía la cola.
     const post = withPlayedMusic(queued, stem);
     const images = post.slides.map((_, i) => `${SITE}/redes/p/${stem}/${String(i + 1).padStart(2, '0')}.jpg`);
@@ -647,7 +663,7 @@ export async function main() {
       }
     }
     // Historias: después de la publicación del feed, con el mismo material (placas verticales o el video del reel).
-    if (post.instagram && published.instagram && !published.stories && igReady()) {
+    if (post.instagram && published.instagram?.id && !published.stories && igReady()) {
       const reel = post.instagram.format === 'reel';
       const dir = `public/redes/p/${stem}/historia`;
       const urls = reel ? [videoUrl] : existsSync(dir) ? readdirSync(dir).filter((f) => f.endsWith('.jpg')).sort().map((f) => `${SITE}/redes/p/${stem}/historia/${f}`) : [];
@@ -745,7 +761,19 @@ export async function main() {
     if (!DRY) writeJson(YT_PICKS, picks);
     report.push(`YouTube: elegidas de ${ayer} → ${elegidas.map((e) => `${e.stem} (${e.interacciones})`).join(', ') || 'ninguna'}`);
   }
-  const next = picks?.fecha === now.date ? picks.elegidas.find((e) => !e.subida) : null;
+  // Regla de 4 h también en YouTube: lo de ayer con un evento que ya empezó o termina no sube; pasa a la siguiente.
+  let next = null;
+  for (const e of picks?.fecha === now.date ? picks.elegidas.filter((x) => !x.subida) : []) {
+    const pf = backlogPaths(e.stem).post;
+    const vig = existsSync(pf) ? vigencia(JSON.parse(readFileSync(pf, 'utf8')), (thAgenda ??= leerAgenda()), Date.now(), now.date) : { ok: true };
+    if (vig.ok) {
+      next = e;
+      break;
+    }
+    e.subida = `omitido (4 h): ${vig.chequeos.filter((c) => !c.ok).map((c) => c.motivo).join(' · ').slice(0, 200)}`;
+    report.push(`YouTube: ${e.stem} no sube por la regla de 4 h`);
+    if (!DRY) writeJson(YT_PICKS, picks);
+  }
   if (next && ytReady() && !state.ytLocked && ytLeft(state, ytQuotaDay()) > 0) {
     const { post: postFile, video } = backlogPaths(next.stem);
     const post = withPlayedMusic(JSON.parse(readFileSync(postFile, 'utf8')), next.stem);

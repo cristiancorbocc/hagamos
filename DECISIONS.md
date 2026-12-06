@@ -15,6 +15,13 @@ el guardián del UX/UI, agregalo."
   sitio viejo) y una captura lenta ya no corta toda la revisión.
 - Sistema documentado en `docs/UX_UI.md`.
 
+## Regla de 4 h en las cinco redes (06/12/2026, noche, dueño: "Sí, aplicala")
+
+- La pieza de agenda de las 15:30 del 06/12 salió en IG/FB/TikTok con eventos que empezaban en 35 min. Ahora la misma
+  regla de Threads (`vigencia` en `threads.mjs`) corre en `publish.mjs` para todas las redes y en YouTube (lo de ayer).
+- Para no dejar turnos vacíos (redes 100% automáticas), `validate.mjs` la aplica al armar la cola, con el turno como
+  "ahora": el equipo elige eventos que empiecen 4 h después o mueve la pieza a un turno más temprano.
+
 ## Threads como 5.ª red, texto primero (06/12/2026, noche, pedido del dueño)
 
 - Post de texto porteño + link clickeable al plan, con la misma App de Meta. Lo arma `scripts/social/threads.mjs` desde

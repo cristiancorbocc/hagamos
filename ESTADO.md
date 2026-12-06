@@ -29,6 +29,11 @@ Horas de Buenos Aires (UTC−3).
 
 ## Cambios recientes (lo último arriba)
 
+- 06/12 (noche): **regla de 4 h en las cinco redes** (dueño: "Sí, aplicala"): una pieza con un evento que empieza en
+  menos de 4 h (hora de Buenos Aires), es hoy sin hora o terminó no sale en ninguna red (queda anotada como
+  `omitido` en `publicado/`); YouTube saltea lo de ayer que ya no llega y sube la siguiente. Al armar la cola
+  (`validate.mjs`, desde la tanda del 08/12) se frena antes: cada evento tiene que empezar 4 h después del turno.
+
 - 06/12 (noche, dueño: "si hay que automatizar, avancemos"): **guardián de UX/UI** (`.claude/agents/guardian-ux.md`,
   rutina diaria 07:15) + **`npm run qa:flujos`** (8 recorridos de UX con Playwright; frena en CI y corre en producción
   en el robot de las 06:00 → `content/guardian/flujos.json`). Sistema documentado en `docs/UX_UI.md`; bitácora
@@ -111,8 +116,6 @@ Horas de Buenos Aires (UTC−3).
 
 ## Pendiente
 
-- La regla de 4 h existe solo en Threads: la misma pieza de agenda de las 15:30 del 06/12 salió en las otras redes con
-  eventos que empezaban en 35 min. Decidir si se aplica a las cinco redes.
 - 👤 Dueño (UX): ¿sacamos la etiqueta chica arriba del título de la portada ("Planes en Buenos Aires")? `impeccable`
   la marca como recurso a evitar.
 - Velocidad (Lighthouse celular): TBT 400–730 ms en local; mirar el número de CI. Si queda bajo 85, el candidato es

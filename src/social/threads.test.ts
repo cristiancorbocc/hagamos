@@ -141,3 +141,14 @@ describe('Threads: sin recuperar turnos viejos', () => {
     expect(threadsATiempo({ publishAt: '15:30' }, { time: '20:27' })).toBe(false);
   });
 });
+
+describe('Regla de 4 h en la cola (las cinco redes)', () => {
+  it('frena al armar la cola una pieza con un evento que empieza menos de 4 h después del turno', async () => {
+    // @ts-expect-error módulo .mjs sin tipos
+    const { validatePost } = await import('../../scripts/social/validate.mjs');
+    const ev = evento({ start: '2027-01-10', end: '2027-01-10', days: ['2027-01-10'], schedule: 'Domingo 10, 19 h' });
+    const pieza = { ...post, date: '2027-01-10', publishAt: '17:30', sources: ['content/curated-events.json#ev'] };
+    expect(validatePost(pieza, { agenda: [ev] }).join(' ')).toMatch(/regla de 4 h/);
+    expect(validatePost({ ...pieza, publishAt: '12:30' }, { agenda: [ev] }).join(' ')).not.toMatch(/regla de 4 h/);
+  });
+});

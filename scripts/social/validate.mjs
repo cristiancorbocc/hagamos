@@ -14,7 +14,7 @@ import { vozElegidaProblems } from './voz-evolutiva.mjs';
 import { vozEditorialProblems } from './voz-editorial.mjs';
 import { factualProblems, vozVsPlacaProblems } from './guion-verificado.mjs';
 import { repetidosProblems, todosLosUsos } from './visual-history.mjs';
-import { threadsProblems, threadsText } from './threads.mjs';
+import { baEpoch, leerAgenda, threadsProblems, threadsText, vigencia } from './threads.mjs';
 
 const APP = /\bapps?\b/i; // somos un sitio web, nunca “app”
 // Turnos (hora de Buenos Aires); coinciden con las corridas del robot (redes.yml). Hasta el 03/12/2026 eran 10:00, 12:30,
@@ -66,6 +66,10 @@ export function queueStems(files, date) {
   return files.map((f) => f.match(QUEUE_FILE)).filter((m) => m && m[1] === date).map((m) => m[0].slice(0, -5)).sort();
 }
 
+export const REGLA_4H_DESDE = '2026-12-08';
+let agendaCache = null;
+const hoyBA = () => new Date(Date.now() - 3 * 3600e3).toISOString().slice(0, 10);
+
 export function validatePost(p, ctx = {}) {
   const e = [];
   if (!/^\d{4}-\d{2}-\d{2}$/.test(p.date ?? '')) e.push('date con formato AAAA-MM-DD');
@@ -85,6 +89,12 @@ export function validatePost(p, ctx = {}) {
   // Director creativo (04/12/2026): voz en off porteña opcional, efectos y formato creativo F01–F20.
   e.push(...vozProblems(p.voz), ...formatoCreativoProblems(p));
   if (p.sfx !== undefined && typeof p.sfx !== 'boolean') e.push('sfx: true o false');
+  // Regla de 4 h (dueño, 06/12/2026) al armar la cola: cada evento de la pieza tiene que empezar 4 h o más después de
+  // su turno (hora de Buenos Aires). Solo piezas de hoy en adelante (lo viejo ya salió) y desde la tanda del 08/12.
+  if ((p.date ?? '') >= REGLA_4H_DESDE && (p.date ?? '') >= hoyBA() && /^\d{2}:\d{2}$/.test(p.publishAt ?? '') && /^https:\/\//.test(p.link ?? '')) {
+    const vig = vigencia(p, ctx.agenda ?? (agendaCache ??= leerAgenda()), baEpoch(p.date, p.publishAt), p.date);
+    for (const c of vig.chequeos.filter((x) => !x.ok)) e.push(`regla de 4 h: ${c.motivo} (elegí eventos que empiecen 4 h después del turno o pasá la pieza a un turno más temprano)`);
+  }
   // Threads (06/12/2026): texto propio opcional ("threads": { text | gancho | cierre | evento | skip }); si no, se arma solo.
   if (p.threads && !p.threads.skip && /^https:\/\/www\.chehagamos\.com\//.test(p.link ?? '')) e.push(...threadsProblems(threadsText(p)).map((x) => `threads: ${x}`));
   // Video de Remotion (dueño, 04/12/2026): el guion va en "remotion"; la variedad entre días la revisa video.mjs.
