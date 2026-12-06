@@ -574,3 +574,15 @@ Pedido del dueño: más profundidad en la investigación de planes y escapadas a
   igual. Fichas y redes siguen sin precio; GRATIS cuando la fuente lo dice.
 - Aprendizaje: que una URL "oficial" responda 200 no alcanza. `elculturalsanmartin.org`, `gualeguaychuturismo.com` y
   `usinadelarte.org` hoy son spam o dominios estacionados.
+## Redes: motor de formatos evolutivo 70/20/10 (06/12/2026, noche)
+- Pedido del dueño: "reemplazar la rotación rígida de 6 formatos por un Motor Editorial Evolutivo" que investigue,
+  cree, testee, mida y adopte o descarte formatos solo.
+- Registro vivo `content/social/formatos_activos.json`. Arranque: ALWAYS_ON duelo (proxy versus, índice 3), mapa-barrio
+  (proxy placas, índice 2) y micro-itinerario (pedido explícito, sin datos en contra); TESTING anti-plan, zoom y clima
+  (sus equivalentes viejos dieron índice 0).
+- Selector reproducible por fecha (misma fecha = misma grilla). La exploración cuenta las piezas ya en cola para no
+  pasarse de 3 pruebas. Se mantiene "nunca el mismo formato en dos turnos seguidos"; se eliminan "todos por día" y
+  "no el mismo turno de ayer".
+- Graduación: score ≥ promedio × 1,15 y mayor que 0. La búsqueda web de formatos nuevos la hace la rutina de Claude
+  (Actions no tiene WebSearch); el script deja el pedido y valida el formato nuevo (plantilla existente, voz, id único).
+- Transición: obligatorio desde la tanda del 08/12 (`EVOLUTIVO_DESDE`); no se tocó ni regeneró la cola existente.

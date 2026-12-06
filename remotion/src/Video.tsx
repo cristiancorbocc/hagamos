@@ -44,9 +44,9 @@ const Gancho: React.FC<{ g: Guion; look: Look; fotos: Foto[] }> = ({ g, look, fo
       )}
       <AbsoluteFill style={{ backgroundColor: pal.velo }} />
       <AbsoluteFill style={{ justifyContent: 'center', alignItems: 'flex-start', padding: '0 90px', fontFamily: FUENTE }}>
-        {g.formato && FORMATO[g.formato] ? (
+        {g.formato && (FORMATO[g.formato] ?? g.formatoNombre) ? (
           <div style={{ marginBottom: 30 }}>
-            <Kicker texto={FORMATO[g.formato]} />
+            <Kicker texto={FORMATO[g.formato] ?? g.formatoNombre ?? ''} />
           </div>
         ) : null}
         <Golpe desde={0}>

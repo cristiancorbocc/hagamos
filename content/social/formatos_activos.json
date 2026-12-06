@@ -1,0 +1,204 @@
+{
+  "_que_es": "Registro vivo de formatos editoriales de redes (motor evolutivo 70/20/10, dueño 06/12/2026). Lo lee scripts/social/formatos-editoriales.mjs (selector y validación), lo actualiza analyze-learnings.mjs (pruebas y score) y evolve-formats.mjs (graduación, archivo y formatos nuevos). Estados: ALWAYS_ON, TESTING, ARCHIVED. plantilla_remotion: lista, versus, foco, ruta o placas (carrusel).",
+  "actualizado": "2026-12-06",
+  "formatos": [
+    {
+      "id": "duelo",
+      "nombre": "El Duelo",
+      "hipotesis": "Dos opciones opuestas para el mismo momento obligan a elegir y a comentar: el contraste genera conversación y compartidos.",
+      "estructura_guion": "Gancho de contraste (mismo momento, dos ciudades) → opción A con por qué y para quién → opción B con por qué y para quién → pregunta abierta que obliga a elegir.",
+      "plantilla_remotion": "versus",
+      "render": [
+        "remotion:versus",
+        "versus"
+      ],
+      "pieza": "reel",
+      "gancho": "contraste",
+      "ejemplo": "Mismo sábado, dos ciudades: Mataderos o Palermo.",
+      "requisitos": {
+        "barrio": false,
+        "paradas": [
+          2,
+          2
+        ]
+      },
+      "estado": "ALWAYS_ON",
+      "pruebas_realizadas": 0,
+      "score_promedio": 3,
+      "score_origen": "proxy inicial: render versus (índice 3, el más alto de LEARNINGS al 06/12)",
+      "creado": "2026-12-06",
+      "origen": "6 formatos editoriales del 06/12",
+      "historial": [
+        {
+          "fecha": "2026-12-06",
+          "estado": "ALWAYS_ON",
+          "motivo": "mejor índice de los formatos viejos equivalentes (versus)"
+        }
+      ]
+    },
+    {
+      "id": "mapa-barrio",
+      "nombre": "Mapa Táctico de Barrio",
+      "hipotesis": "Un carrusel con criterio real sobre una zona se guarda para usarlo después: maximiza guardados.",
+      "estructura_guion": "Portada con pérdida (no termines en la cuadra equivocada) → 4 a 6 paradas con por qué y qué evitar → cierre: guardalo antes de ir.",
+      "plantilla_remotion": "placas",
+      "render": [
+        "placas"
+      ],
+      "pieza": "carrusel",
+      "gancho": "aversión a la pérdida",
+      "ejemplo": "Chacarita en 6 paradas. Guardalo antes de ir y no termines en la cuadra equivocada.",
+      "requisitos": {
+        "barrio": true,
+        "items": [
+          4,
+          10
+        ],
+        "carrusel": true
+      },
+      "estado": "ALWAYS_ON",
+      "pruebas_realizadas": 0,
+      "score_promedio": 2,
+      "score_origen": "proxy inicial: render placas (índice 2, la pieza de mayor impacto de la cuenta es un carrusel de placas)",
+      "creado": "2026-12-06",
+      "origen": "6 formatos editoriales del 06/12",
+      "historial": [
+        {
+          "fecha": "2026-12-06",
+          "estado": "ALWAYS_ON",
+          "motivo": "placas/carrusel: segundo mejor índice y la pieza top de la cuenta"
+        }
+      ]
+    },
+    {
+      "id": "micro-itinerario",
+      "nombre": "Micro-Itinerario",
+      "hipotesis": "Resolver la salida entera (3 paradas en orden, con hora y gasto) es más útil que una lista suelta: se guarda y se comparte con quien va.",
+      "estructura_guion": "Gancho de curiosidad (el orden que nadie hace) → parada 1 con hora y por qué → parada 2 con qué evitar → parada 3 → gasto total estimado y cierre.",
+      "plantilla_remotion": "ruta",
+      "render": [
+        "remotion:ruta"
+      ],
+      "pieza": "reel",
+      "gancho": "brecha de curiosidad",
+      "ejemplo": "San Telmo de 17 a 22, en el orden que nadie hace.",
+      "requisitos": {
+        "barrio": true,
+        "paradas": [
+          3,
+          3
+        ]
+      },
+      "estado": "ALWAYS_ON",
+      "pruebas_realizadas": 0,
+      "score_promedio": null,
+      "score_origen": "sin dato: formato nuevo; entra como ALWAYS_ON porque es el pedido explícito del dueño (06/12) y no tiene equivalente viejo con índice 0",
+      "creado": "2026-12-06",
+      "origen": "6 formatos editoriales del 06/12",
+      "historial": [
+        {
+          "fecha": "2026-12-06",
+          "estado": "ALWAYS_ON",
+          "motivo": "sin datos en contra; los equivalentes de lista suelta (paseo) dieron índice 0"
+        }
+      ]
+    },
+    {
+      "id": "anti-plan",
+      "nombre": "El Anti-Plan",
+      "hipotesis": "Decir dónde NO ir y la alternativa concreta activa la aversión a la pérdida y genera comentarios de gente que coincide o discute.",
+      "estructura_guion": "Gancho de pérdida (si vas a X a tal hora, perdiste) → lo que evitar → 2 o 3 alternativas con por qué → cierre.",
+      "plantilla_remotion": "lista",
+      "render": [
+        "remotion:lista",
+        "paseo",
+        "pov"
+      ],
+      "pieza": "reel",
+      "gancho": "aversión a la pérdida",
+      "ejemplo": "Si vas a Caminito un domingo a las 15, perdiste. Tres esquinas de La Boca sin la fila.",
+      "requisitos": {
+        "barrio": true
+      },
+      "estado": "TESTING",
+      "pruebas_realizadas": 0,
+      "score_promedio": null,
+      "score_origen": "a medir: su equivalente viejo (paseo) dio índice 0",
+      "creado": "2026-12-06",
+      "origen": "6 formatos editoriales del 06/12",
+      "historial": [
+        {
+          "fecha": "2026-12-06",
+          "estado": "TESTING",
+          "motivo": "equivalente viejo (paseo) con índice 0: se mide con datos propios"
+        }
+      ]
+    },
+    {
+      "id": "zoom",
+      "nombre": "Zoom Quirúrgico",
+      "hipotesis": "Un solo lugar contado en profundidad (el dato que nadie dice y cuándo ir) retiene más que una lista.",
+      "estructura_guion": "Gancho de curiosidad con el dato raro → contexto → 3 datos con contexto → cuándo ir y qué evitar.",
+      "plantilla_remotion": "foco",
+      "render": [
+        "remotion:foco",
+        "paseo"
+      ],
+      "pieza": "reel",
+      "gancho": "brecha de curiosidad",
+      "ejemplo": "El Palacio Barolo tiene un faro. Casi nadie sube a la hora en que vale la pena.",
+      "requisitos": {
+        "barrio": true,
+        "paradas": [
+          1,
+          1
+        ],
+        "datos": 3
+      },
+      "estado": "TESTING",
+      "pruebas_realizadas": 0,
+      "score_promedio": null,
+      "score_origen": "a medir: el gancho de curiosidad rindió menos que la afirmación (0.8 contra 1.4)",
+      "creado": "2026-12-06",
+      "origen": "6 formatos editoriales del 06/12",
+      "historial": [
+        {
+          "fecha": "2026-12-06",
+          "estado": "TESTING",
+          "motivo": "gancho de curiosidad por debajo de la afirmación en LEARNINGS"
+        }
+      ]
+    },
+    {
+      "id": "clima",
+      "nombre": "Reactivo al Clima",
+      "hipotesis": "Planes filtrados por el clima real de hoy son útiles en el momento y se comparten el mismo día.",
+      "estructura_guion": "Gancho con el dato del clima (34 °C a las 16) → 3 planes que lo resuelven con por qué → cierre.",
+      "plantilla_remotion": "lista",
+      "render": [
+        "remotion:lista",
+        "paseo",
+        "placas"
+      ],
+      "pieza": "reel",
+      "gancho": "aversión a la pérdida",
+      "ejemplo": "34 °C a las 16. Tres lugares con sombra o aire de verdad, sin pagar entrada.",
+      "requisitos": {
+        "barrio": false
+      },
+      "estado": "TESTING",
+      "pruebas_realizadas": 0,
+      "score_promedio": null,
+      "score_origen": "a medir: la pieza vieja de calor dio índice 0",
+      "creado": "2026-12-06",
+      "origen": "6 formatos editoriales del 06/12",
+      "historial": [
+        {
+          "fecha": "2026-12-06",
+          "estado": "TESTING",
+          "motivo": "pieza vieja de calor con índice 0 (138 vistas)"
+        }
+      ]
+    }
+  ]
+}

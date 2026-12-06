@@ -21,7 +21,7 @@ license: MIT
 > turistas, ruido). Sin signos de exclamación, sin emojis infantiles (máx. 2 funcionales), sin la lista negra
 > (imperdible, mágico, único, joya oculta, planazo, enamorate…). Datos solo de la base del sitio; sin precios en
 > pantalla ni voz (solo **GRATIS**). Antes de escribir, leé `content/social/datos/LEARNINGS.md`. Cada pieza es uno de
-> los 6 formatos editoriales (`chehagamos-creative-director`). Publica el robot (`scripts/social/publish.mjs`):
+> los formatos del motor evolutivo 70/20/10 (`chehagamos-creative-director`, `content/social/formatos_activos.json`). Publica el robot (`scripts/social/publish.mjs`):
 > nada de WoopSocial ni generadores de imágenes con IA. El control automático es `node scripts/social/voz-editorial.mjs`.
 > Acá la voz ya está definida: esta skill solo sirve para **afinarla** con publicaciones propias que funcionaron
 > (las de mejor índice en `LEARNINGS.md`). El resultado va a `.agents/brand-profile.md`, no a un `voice.md` aparte.

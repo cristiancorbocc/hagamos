@@ -26,6 +26,14 @@ Horas de Buenos Aires (UTC−3).
 
 ## Cambios recientes (lo último arriba)
 
+- 06/12 (noche): **motor de formatos evolutivo 70/20/10** en lugar de la rotación fija de 6. Registro vivo
+  `content/social/formatos_activos.json` (ALWAYS_ON: duelo, mapa-barrio, micro-itinerario; TESTING: anti-plan, zoom,
+  clima; 0 pruebas). La grilla (`formatos-editoriales.mjs`) da formato y modo por turno: 70 % explotación por score,
+  20 % iteración de un parámetro, 10 % exploración de formatos en prueba (máx. 3 pruebas). `analyze-learnings.mjs`
+  carga pruebas/score y el índice promedio en LEARNINGS.md; `evolve-formats.mjs` (lunes, semanal.yml) gradúa con +15 %
+  sobre el promedio, archiva con motivo y, si quedan menos de 2 en prueba, deja `content/social/formatos-pedido-id.md`
+  para que la rutina de redes de Claude haga I+D con WebSearch y cargue 1 formato nuevo (`--agregar`). Manda desde la
+  tanda del 08/12; la cola armada hasta el 07/12 no se tocó.
 - 06/12: curaduría en 4 capas (`docs/PROTOCOLO_CURADURIA.md`): fuentes semilla en `content/fuentes-curaduria.json`
   (51), barrios rotativos, nicho, escapadas validadas con `scripts/escapada-ruta.mjs` (OSRM, más de 240 min afuera;
   bandas día/finde), cuota 40/40/20, filtro de 4 datos (fuente, ubicación y viaje, días/horario; el costo no es requisito)
@@ -72,6 +80,8 @@ Horas de Buenos Aires (UTC−3).
 - Banco visual: con 45 días de bloqueo quedan 63 fotos de Pexels y 14 del banco libre usables al 08/12; el resto sale
   con capa gráfica. Sumar fotos atmosféricas (`banco-libre.yml` ya busca por categoría) o fotos propias del dueño.
 - Las métricas de redes no traen retención por API: el índice de LEARNINGS la cuenta en 0 hasta que haya dato.
+- Motor evolutivo: un ALWAYS_ON que rinde mal no baja solo (el pedido solo pidió graduar/archivar TESTING); revisar
+  cuando haya 3-4 semanas de datos. El score inicial de duelo (3) y mapa-barrio (2) es un proxy de formatos viejos.
 - Ojo con el CI: los cambios en `content/**` (agenda curada) ya no pasan el control completo en GitHub; los curadores corren `npm run check` antes de pushear y Cloudflare frena si el build falla.
 - GA4 cuenta pruebas de localhost y bots: falta excluirlos.
 - Barrios sin gastronomía: Agronomía, Constitución, La Paternal, Parque Avellaneda, Versalles, Villa Real,
@@ -79,8 +89,9 @@ Horas de Buenos Aires (UTC−3).
 
 ## Próximos pasos
 
-1. 07/12 06:00: la rutina de redes arma las piezas del 08/12 con los 6 formatos; mirar que pasen `validate.mjs`
-   (si algo frena, el turno no sale) y que LEARNINGS.md se lea antes de escribir.
+1. 07/12 06:00: la rutina de redes arma las piezas del 08/12 con la grilla 70/20/10 (`formatoEditorial` + `motor`);
+   mirar que pasen `validate.mjs` (si algo frena, el turno no sale) y que LEARNINGS.md se lea antes de escribir.
+   Lunes 14/12: primera corrida de `evolve-formats.mjs` (difícil que ya gradúe: hacen falta 3 pruebas medidas a 48 h).
 2. Primera corrida de los curadores a la 01:00 y de la revisión de diseño (07/12): mirar sus bitácoras y que
    informen la cuota 40/40/20 y los minutos OSRM.
 3. Mirar que los 8 turnos de redes de mañana salgan a horario con el Worker y el respaldo nuevo.

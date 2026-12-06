@@ -1,72 +1,48 @@
-// Motor de diversidad editorial (dueño, 06/12/2026): 6 formatos rotativos, nivel editorial adulto.
-// Reemplaza a los 20 formatos creativos F01–F20 (formatos-creativos.mjs queda solo para leer publicaciones viejas).
-// Skill: .claude/skills/chehagamos-creative-director. Cada publicación lleva "formatoEditorial" con uno de los 6 ids.
+// Motor editorial evolutivo de redes (dueño, 06/12/2026): 70 % explotación / 20 % iteración / 10 % exploración.
+// Los formatos viven en un registro vivo, content/social/formatos_activos.json (estado ALWAYS_ON, TESTING o ARCHIVED,
+// pruebas_realizadas y score_promedio). analyze-learnings.mjs actualiza pruebas y score; evolve-formats.mjs (lunes)
+// gradúa o archiva los que están a prueba y pide formatos nuevos. Skill: .claude/skills/chehagamos-creative-director.
+// Cada publicación lleva "formatoEditorial" (id del registro) y "motor": { modo, iteracion? }.
 //
-// Reglas de rotación (las controla validate.mjs desde EDITORIAL_DESDE):
-// - nunca el mismo formato en dos turnos seguidos (también de un día al siguiente: 22:00 → 08:00);
-// - nunca el mismo formato en el mismo turno dos días seguidos (si el 08:00 de ayer fue duelo, hoy no);
-// - un día de 6 turnos o más usa los 6 formatos.
+// Reglas que controla validate.mjs desde EDITORIAL_DESDE: formato existente en el registro con lo que exige, nunca el
+// mismo formato en dos turnos seguidos y, desde EVOLUTIVO_DESDE, el modo del motor. La rotación fija de 6 formatos
+// (todos por día, nunca el mismo turno de ayer) quedó reemplazada el 06/12 y no se aplica a ninguna pieza.
 //
-//   node scripts/social/formatos-editoriales.mjs 2026-12-08 [--turnos 8]   → grilla sugerida + aprendizajes + fotos libres
-import { existsSync, readdirSync, readFileSync } from 'node:fs';
+//   node scripts/social/formatos-editoriales.mjs 2026-12-08 [--turnos 8]   → grilla 70/20/10 + aprendizajes + fotos libres
+import { existsSync, readdirSync, readFileSync, writeFileSync } from 'node:fs';
 
 /** Desde esta fecha los formatos, la voz editorial y el bloqueo visual de 45 días son obligatorios. */
 export const EDITORIAL_DESDE = '2026-12-08';
-
 /**
- * Los 6 formatos. render: con qué se dibuja ("remotion:<plantilla>" o el formato de placas/ffmpeg).
- * gancho: la palanca psicológica por defecto (brecha de curiosidad, contraste o aversión a la pérdida).
+ * Desde esta fecha manda el motor evolutivo (la cola armada hasta el 07/12 no se toca ni se regenera: la próxima
+ * tanda que arme el pipeline es la del 08/12).
  */
-export const FORMATOS_EDITORIALES = {
-  'anti-plan': {
-    nombre: 'El Anti-Plan',
-    que: 'Dónde ir para esquivar lo saturado o turístico: la alternativa concreta y qué evitar.',
-    pieza: 'reel',
-    render: ['remotion:lista', 'paseo', 'pov'],
-    gancho: 'aversión a la pérdida',
-    ejemplo: 'Si vas a Caminito un domingo a las 15, perdiste. Tres esquinas de La Boca sin la fila.',
-  },
-  'micro-itinerario': {
-    nombre: 'Micro-Itinerario',
-    que: 'Ruta cronológica de 3 paradas en un barrio, con hora sugerida de cada parada y gasto estimado (gratis, bajo, medio o alto).',
-    pieza: 'reel',
-    render: ['remotion:ruta'],
-    gancho: 'brecha de curiosidad',
-    ejemplo: 'San Telmo de 17 a 22, en el orden que nadie hace.',
-  },
-  duelo: {
-    nombre: 'El Duelo',
-    que: 'Dos opciones opuestas para el mismo momento (gratis cultural vs. gastronómico, sur vs. norte) y para quién es cada una.',
-    pieza: 'reel',
-    render: ['remotion:versus', 'versus'],
-    gancho: 'contraste',
-    ejemplo: 'Mismo sábado, dos ciudades: Mataderos o Palermo.',
-  },
-  zoom: {
-    nombre: 'Zoom Quirúrgico',
-    que: 'Un solo lugar o actividad de la agenda contado con profundidad: contexto, el dato que nadie dice y cuándo ir.',
-    pieza: 'reel',
-    render: ['remotion:foco', 'paseo'],
-    gancho: 'brecha de curiosidad',
-    ejemplo: 'El Palacio Barolo tiene un faro. Casi nadie sube a la hora en que vale la pena.',
-  },
-  'mapa-barrio': {
-    nombre: 'Mapa Táctico de Barrio',
-    que: 'Carrusel: curaduría de una zona con criterio real (dónde comer, dónde no, qué cuadra caminar, a qué hora).',
-    pieza: 'carrusel',
-    render: ['placas'],
-    gancho: 'aversión a la pérdida',
-    ejemplo: 'Chacarita en 6 paradas. Guardalo antes de ir y no termines en la cuadra equivocada.',
-  },
-  clima: {
-    nombre: 'Reactivo al Clima',
-    que: 'Planes filtrados por la temperatura o la lluvia real de hoy en Buenos Aires (radar de Open-Meteo).',
-    pieza: 'reel',
-    render: ['remotion:lista', 'paseo', 'placas'],
-    gancho: 'aversión a la pérdida',
-    ejemplo: '34 °C a las 16. Tres lugares con sombra o aire de verdad, sin pagar entrada.',
-  },
-};
+export const EVOLUTIVO_DESDE = '2026-12-08';
+
+export const REGISTRO = 'content/social/formatos_activos.json';
+export const ESTADOS = ['ALWAYS_ON', 'TESTING', 'ARCHIVED'];
+/** Plantillas que existen hoy (Remotion o carrusel de placas): un formato nuevo solo puede usar una de estas. */
+export const PLANTILLAS = ['lista', 'versus', 'foco', 'ruta', 'placas'];
+export const MODOS = ['explotacion', 'iteracion', 'exploracion'];
+export const REPARTO = { explotacion: 0.7, iteracion: 0.2, exploracion: 0.1 };
+export const PARAMETROS_ITERACION = ['barrio', 'horario', 'gancho'];
+export const PALANCAS = ['brecha de curiosidad', 'contraste', 'aversión a la pérdida'];
+/** Pruebas medidas (48 h con datos) que necesita un formato TESTING antes de que el lunes lo gradúe o lo archive. */
+export const PRUEBAS_PARA_DECIDIR = 3;
+
+export function leerRegistro(file = REGISTRO) {
+  return JSON.parse(readFileSync(file, 'utf8'));
+}
+export function guardarRegistro(reg, file = REGISTRO) {
+  writeFileSync(file, `${JSON.stringify(reg, null, 2)}
+`);
+}
+const porId = (reg) => Object.fromEntries(reg.formatos.map((f) => [f.id, f]));
+/** Renders aceptados de un formato: los explícitos o el de su plantilla. */
+export const rendersDe = (f) => f.render ?? [f.plantilla_remotion === 'placas' ? 'placas' : `remotion:${f.plantilla_remotion}`];
+
+/** Compatibilidad: mapa id → formato (con pieza, gancho, que) para radar y scripts viejos. */
+export const FORMATOS_EDITORIALES = existsSync(REGISTRO) ? Object.fromEntries(leerRegistro().formatos.map((f) => [f.id, { ...f, que: f.hipotesis }])) : {};
 export const ORDEN = Object.keys(FORMATOS_EDITORIALES);
 export const GASTOS = ['gratis', 'bajo', 'medio', 'alto'];
 export const CLIMAS = ['lluvia', 'calor', 'frio', 'lindo'];
@@ -79,49 +55,64 @@ export const renderDe = (post) => (post.remotion ? `remotion:${post.remotion.pla
 
 const largo = (t, n) => typeof t === 'string' && t.trim().length > 0 && t.length <= n;
 
-/** Lo que exige cada formato a la pieza (además de validatePost). */
-export function formatoEditorialProblems(post) {
+/** Lo que exige el formato a la pieza (además de validatePost): requisitos del registro + reglas propias de los 6 de base. */
+export function formatoEditorialProblems(post, reg = leerRegistro()) {
   const id = post.formatoEditorial;
-  if (!id) return [`falta formatoEditorial (${ORDEN.join(', ')})`];
-  const f = FORMATOS_EDITORIALES[id];
-  if (!f) return [`formatoEditorial "${id}" no existe (${ORDEN.join(', ')})`];
+  const ids = reg.formatos.map((f) => f.id);
+  if (!id) return [`falta formatoEditorial (${ids.join(', ')})`];
+  const f = porId(reg)[id];
+  if (!f) return [`formatoEditorial "${id}" no existe en ${REGISTRO} (${ids.join(', ')})`];
   const e = [];
   const r = renderDe(post);
-  if (!f.render.includes(r)) e.push(`${id} se dibuja con ${f.render.join(' o ')}, no con ${r}`);
+  const renders = rendersDe(f);
+  if (!renders.includes(r)) e.push(`${id} se dibuja con ${renders.join(' o ')}, no con ${r}`);
   const g = post.remotion;
   const paradas = g?.paradas ?? [];
   if (g && g.formato !== id) e.push(`remotion.formato tiene que ser "${id}" (igual a formatoEditorial: sale como etiqueta y habilita la capa gráfica)`);
   const items = (post.slides ?? []).filter((s) => s.kind === 'item');
-  if (!post.barrio && id !== 'clima' && id !== 'duelo') e.push(`${id}: falta "barrio" (el principal de la pieza)`);
+  const q = f.requisitos ?? {};
+  if (q.barrio && !post.barrio) e.push(`${id}: falta "barrio" (el principal de la pieza)`);
+  if (q.paradas && g) {
+    const [min, max] = q.paradas;
+    if (paradas.length < min || paradas.length > max) e.push(`${id}: ${min === max ? `exactamente ${min}` : `de ${min} a ${max}`} parada${max === 1 ? '' : 's'}`);
+  }
+  if (q.paradas && !g && post.formato === 'placas' && f.plantilla_remotion !== 'placas') {
+    const [min, max] = q.paradas;
+    if (items.length < min || items.length > max) e.push(`${id}: ${min === max ? `exactamente ${min}` : `de ${min} a ${max}`} opciones`);
+  }
+  if (q.items && (items.length < q.items[0] || items.length > q.items[1])) e.push(`${id}: de ${q.items[0]} a ${q.items[1]} paradas en el carrusel`);
+  if (q.carrusel && post.instagram?.format !== 'carousel' && post.tiktok?.format !== 'photo') e.push(`${id}: es carrusel (instagram.format carousel o tiktok.format photo)`);
+  if (q.datos && g && (g.datos ?? []).length !== q.datos) e.push(`${id}: ${q.datos} datos con contexto`);
   if (id === 'anti-plan') {
     const conEvitar = g ? paradas.filter((p) => largo(p.evitar, 42)).length : items.filter((s) => largo(s.evitar, 60) || (s.lines ?? []).some((l) => /^(evit[aá]|ojo|no vayas|esquiv[aá])/i.test(l))).length;
     if (conEvitar < 1) e.push('anti-plan: al menos una parada con "evitar" (qué esquivar: fila, hora pico, combo turístico), hasta 42 caracteres');
   }
   if (id === 'micro-itinerario') {
-    if (paradas.length !== 3) e.push('micro-itinerario: exactamente 3 paradas');
     const horas = paradas.map((p) => p.hora);
     if (!horas.every((h) => HORA.test(h ?? ''))) e.push('micro-itinerario: cada parada con "hora" HH:MM (hora sugerida de la ruta, no el horario del lugar)');
     else if (horas.some((h, i) => i && h <= horas[i - 1])) e.push('micro-itinerario: las horas van en orden cronológico');
     if (!GASTOS.includes(g?.gasto)) e.push(`micro-itinerario: "gasto" total estimado: ${GASTOS.join(', ')} (sin montos: regla de precios)`);
     if (new Set(paradas.map((p) => p.barrio)).size > 1) e.push('micro-itinerario: las 3 paradas en el mismo barrio');
   }
-  if (id === 'duelo') {
-    const n = g ? paradas.length : items.length;
-    if (n !== 2) e.push('duelo: exactamente 2 opciones');
-    if (g && !g.duelo?.pregunta) e.push('duelo: falta duelo.pregunta');
-  }
-  if (id === 'zoom' && g && paradas.length !== 1) e.push('zoom: un solo lugar');
-  if (id === 'zoom' && g && (g.datos ?? []).length !== 3) e.push('zoom: 3 datos con contexto');
-  if (id === 'mapa-barrio') {
-    if (post.instagram?.format !== 'carousel' && post.tiktok?.format !== 'photo') e.push('mapa-barrio: es carrusel (instagram.format carousel o tiktok.format photo)');
-    if (items.length < 4) e.push('mapa-barrio: al menos 4 paradas');
-  }
+  if (id === 'duelo' && g && !g.duelo?.pregunta) e.push('duelo: falta duelo.pregunta');
   if (id === 'clima') {
     const c = post.clima;
     if (!c || !CLIMAS.includes(c.tipo) || typeof c.temp !== 'number') e.push(`clima: falta "clima": { tipo: ${CLIMAS.join('|')}, temp: °C, fuente: "content/social/radar/<fecha>.md" } (dato real del radar)`);
     else if (!/^content\/social\/radar\/\d{4}-\d{2}-\d{2}\.md$/.test(c.fuente ?? '')) e.push('clima.fuente: el radar del día (content/social/radar/<fecha>.md)');
   }
   return e;
+}
+
+/** El modo del motor (desde EVOLUTIVO_DESDE): "motor": { "modo": explotacion|iteracion|exploracion, "iteracion"?: { parametro, valor } }. */
+export function motorProblems(post) {
+  if ((post.date ?? '') < EVOLUTIVO_DESDE) return [];
+  const m = post.motor;
+  if (!m || !MODOS.includes(m.modo)) return [`falta "motor": { "modo": ${MODOS.join(' | ')} } (lo da la grilla de formatos-editoriales.mjs)`];
+  if (m.modo === 'iteracion') {
+    const it = m.iteracion;
+    if (!it || !PARAMETROS_ITERACION.includes(it.parametro) || !largo(it.valor, 120)) return [`iteración: "motor.iteracion": { parametro: ${PARAMETROS_ITERACION.join(' | ')}, valor: qué se cambió } (para poder medir la variante)`];
+  }
+  return [];
 }
 
 /** Publicaciones de la cola: { stem, post }, ordenadas por fecha y turno. */
@@ -134,44 +125,88 @@ export function colaOrdenada(dir = 'content/social/cola') {
     .sort((a, b) => `${a.post.date} ${a.post.publishAt}`.localeCompare(`${b.post.date} ${b.post.publishAt}`));
 }
 
-const ayer = (d) => new Date(Date.parse(`${d}T12:00:00Z`) - 864e5).toISOString().slice(0, 10);
-
-/** Reglas de rotación de una publicación contra sus vecinas de la cola (el turno anterior y el mismo turno de ayer). */
+/** Única regla de orden que queda: nunca el mismo formato en dos turnos seguidos (también 22:00 → 08:00). */
 export function rotacionProblems(post, stem, cola = colaOrdenada()) {
   const id = post.formatoEditorial;
   if (!id) return [];
-  const e = [];
   const clave = `${post.date} ${post.publishAt}`;
-  const antes = cola.filter((x) => `${x.post.date} ${x.post.publishAt}` < clave && x.stem !== stem && x.post.formatoEditorial);
-  const previo = antes.at(-1);
-  if (previo && previo.post.formatoEditorial === id) e.push(`mismo formato editorial que el turno anterior (${previo.stem}: ${id})`);
-  const mismoTurno = cola.find((x) => x.post.date === ayer(post.date) && x.post.publishAt === post.publishAt);
-  if (mismoTurno?.post.formatoEditorial === id) e.push(`mismo formato editorial que ayer en el turno de las ${post.publishAt} (${mismoTurno.stem}: ${id})`);
-  return e;
+  const previo = cola.filter((x) => `${x.post.date} ${x.post.publishAt}` < clave && x.stem !== stem && x.post.formatoEditorial).at(-1);
+  return previo && previo.post.formatoEditorial === id ? [`mismo formato editorial que el turno anterior (${previo.stem}: ${id})`] : [];
 }
 
-/** Reglas del día completo: los 6 formatos si hay 6 turnos o más. */
-export function diaProblems(posts) {
-  const ids = posts.map((p) => p.formatoEditorial).filter(Boolean);
-  if (posts.length >= 6 && ids.length === posts.length) {
-    const faltan = ORDEN.filter((f) => !ids.includes(f));
-    if (faltan.length) return [`día de ${posts.length} turnos sin ${faltan.join(', ')}: van los 6 formatos`];
+/** Azar reproducible por fecha (la misma fecha da la misma grilla, en la rutina y en los tests). */
+export function azar(semilla) {
+  let h = 1779033703 ^ semilla.length;
+  for (const c of semilla) {
+    h = Math.imul(h ^ c.charCodeAt(0), 3432918353);
+    h = (h << 13) | (h >>> 19);
   }
-  return [];
+  let a = h >>> 0;
+  return () => {
+    a = (a + 0x6d2b79f5) | 0;
+    let t = Math.imul(a ^ (a >>> 15), 1 | a);
+    t = (t + Math.imul(t ^ (t >>> 7), 61 | t)) ^ t;
+    return ((t ^ (t >>> 14)) >>> 0) / 4294967296;
+  };
+}
+
+function elegirPonderado(lista, peso, rnd) {
+  const total = lista.reduce((s, x) => s + peso(x), 0);
+  let r = rnd() * total;
+  for (const x of lista) if ((r -= peso(x)) <= 0) return x;
+  return lista.at(-1);
 }
 
 /**
- * Grilla sugerida: rota un lugar por día, así ningún turno repite el formato del día anterior y dos turnos seguidos
- * nunca coinciden.
+ * Grilla 70/20/10 de un día. Por turno: 70 % explotación (ALWAYS_ON ponderado por score_promedio), 20 % iteración
+ * (ALWAYS_ON con un parámetro cambiado: barrio, horario o gancho) y 10 % exploración (TESTING con menos de 3 pruebas,
+ * contando las que ya están en la cola). Nunca el mismo formato en dos turnos seguidos.
  */
-export function grillaEditorial(date, n = 8, tipoDia = 'lindo') {
-  const dia = Math.floor(Date.parse(`${date}T12:00:00Z`) / 864e5);
+export function grillaEditorial(date, n = 8, { reg = leerRegistro(), cola = colaOrdenada() } = {}) {
   const turnos = TURNOS_N[n] ?? TURNOS;
-  // Avanza 2 lugares por día: con 8, 6 o 4 turnos, ni el mismo turno de ayer ni el último de ayer (22:00 → 08:00)
-  // repiten formato (avanzar 1 haría coincidir el 22:00 de ayer con el 08:00 de hoy cuando hay 8 turnos).
-  // tipoDia queda para el texto del radar: el formato "clima" usa el clima real del día en cualquier turno.
-  void tipoDia;
-  return turnos.map((hora, i) => ({ hora, formato: ORDEN[(2 * dia + i) % ORDEN.length] }));
+  const rnd = azar(`${date}/${turnos.length}`);
+  const fijos = reg.formatos.filter((f) => f.estado === 'ALWAYS_ON');
+  const prueba = reg.formatos.filter((f) => f.estado === 'TESTING');
+  const conScore = fijos.map((f) => f.score_promedio).filter((x) => typeof x === 'number' && x > 0);
+  const piso = conScore.length ? Math.max(0.5, (conScore.reduce((a, b) => a + b, 0) / conScore.length) * 0.5) : 1;
+  const peso = (f) => Math.max(piso, f.score_promedio ?? 0);
+  const otrosDias = cola.filter((x) => x.post.date !== date && (x.post.date ?? '') >= EVOLUTIVO_DESDE);
+  const usos = (id) => otrosDias.filter((x) => x.post.formatoEditorial === id).length;
+  const asignados = {};
+  let previo = cola.filter((x) => `${x.post.date}` < date && x.post.formatoEditorial).at(-1)?.post.formatoEditorial ?? null;
+  const grilla = [];
+  for (const hora of turnos) {
+    const r = rnd();
+    let modo = r < REPARTO.explotacion ? 'explotacion' : r < REPARTO.explotacion + REPARTO.iteracion ? 'iteracion' : 'exploracion';
+    let candidatos = [];
+    if (modo === 'exploracion') {
+      candidatos = prueba.filter((f) => f.id !== previo && Math.max(f.pruebas_realizadas ?? 0, usos(f.id)) + (asignados[f.id] ?? 0) < PRUEBAS_PARA_DECIDIR);
+      if (!candidatos.length) modo = 'explotacion';
+    }
+    if (modo !== 'exploracion') {
+      candidatos = fijos.filter((f) => f.id !== previo);
+      if (!candidatos.length) candidatos = prueba.filter((f) => f.id !== previo);
+    }
+    if (!candidatos.length) candidatos = reg.formatos.filter((f) => f.estado !== 'ARCHIVED');
+    const f = modo === 'exploracion' ? elegirPonderado(candidatos, () => 1, rnd) : elegirPonderado(candidatos, peso, rnd);
+    const item = { hora, formato: f.id, modo };
+    if (modo === 'iteracion') {
+      const parametro = PARAMETROS_ITERACION[Math.floor(rnd() * PARAMETROS_ITERACION.length)];
+      const barrios = [...new Set(cola.filter((x) => x.post.formatoEditorial === f.id && x.post.barrio).map((x) => x.post.barrio))].slice(-3);
+      const otras = PALANCAS.filter((p) => p !== f.gancho);
+      const valor =
+        parametro === 'gancho'
+          ? `gancho con ${otras[Math.floor(rnd() * otras.length)]} en vez de ${f.gancho}`
+          : parametro === 'barrio'
+            ? `un barrio que este formato no usó${barrios.length ? ` (no ${barrios.join(', ')})` : ''}`
+            : `el formato a las ${hora}, un turno donde no suele ir`;
+      item.iteracion = { parametro, valor };
+    }
+    asignados[f.id] = (asignados[f.id] ?? 0) + 1;
+    previo = f.id;
+    grilla.push(item);
+  }
+  return grilla;
 }
 
 /** Primeras líneas útiles de LEARNINGS.md (lo que el guionista tiene que tener en la cabeza). */
@@ -187,15 +222,19 @@ if (process.argv[1]?.endsWith('formatos-editoriales.mjs')) {
   const date = process.argv[2] ?? new Date(Date.now() - 3 * 3600e3).toISOString().slice(0, 10);
   const i = process.argv.indexOf('--turnos');
   const n = i > 0 ? Number(process.argv[i + 1]) : 8;
-  const radar = `content/social/radar/${date}.md`;
-  const tipo = existsSync(radar) ? (readFileSync(radar, 'utf8').match(/Tipo de día: \*\*(\w+)\*\*/)?.[1] ?? 'lindo') : 'lindo';
+  const reg = leerRegistro();
+  const f = porId(reg);
   const { libresHoy } = await import('./visual-history.mjs');
   const lib = libresHoy(date);
-  console.log(`# Grilla editorial ${date} (${n} turnos, día ${tipo})\n`);
-  for (const p of grillaEditorial(date, n, tipo)) {
-    const f = FORMATOS_EDITORIALES[p.formato];
-    console.log(`- ${p.hora}  ${p.formato.padEnd(16)} ${f.pieza.padEnd(8)} gancho: ${f.gancho}. ${f.que}`);
+  console.log(`# Grilla editorial ${date} (${n} turnos, motor 70/20/10)\n`);
+  for (const p of grillaEditorial(date, n, { reg })) {
+    const x = f[p.formato];
+    const extra = p.iteracion ? ` · varía ${p.iteracion.parametro}: ${p.iteracion.valor}` : '';
+    console.log(`- ${p.hora}  ${p.modo.padEnd(11)} ${p.formato.padEnd(16)} ${x.estado.padEnd(9)} ${x.pieza ?? ''} · ${x.plantilla_remotion}. ${x.estructura_guion}${extra}`);
   }
+  console.log('\nEn cada pieza: "formatoEditorial" y "motor": { "modo", "iteracion"? } tal cual la grilla.');
+  console.log(`\n## Formatos (${REGISTRO})`);
+  for (const x of reg.formatos) console.log(`- ${x.id} · ${x.estado} · pruebas ${x.pruebas_realizadas} · score ${x.score_promedio ?? 'sin dato'}`);
   console.log(`\n## Fotos usables hoy (sin repetir en 45 días)\n- Pexels: ${lib.pexels.length} · banco libre: ${lib.libre.length}. Si no alcanza: capa gráfica (parada sin fotos / grafico: true).`);
   console.log(`\n## Leé antes de escribir (content/social/datos/LEARNINGS.md)\n${resumenAprendizajes().join('\n')}`);
 }

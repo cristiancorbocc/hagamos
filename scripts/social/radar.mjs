@@ -99,12 +99,12 @@ ${ev.join('\n') || '- Nada cargado para hoy.'}
 - Tema de conversación del día en Argentina:
 - Audio o formato que está creciendo en TikTok/Reels Argentina:
 
-## Grilla editorial (manda desde el ${EDITORIAL_DESDE}: 6 formatos rotativos)
+## Grilla editorial (manda desde el ${EDITORIAL_DESDE}: motor evolutivo 70/20/10, content/social/formatos_activos.json)
 > Antes de escribir: \`node scripts/social/analyze-learnings.mjs\` y leer \`content/social/datos/LEARNINGS.md\`.
 
-| Turno | Formato editorial | Pieza | Gancho por defecto | Por qué |
-|---|---|---|---|---|
-${grillaEditorial(date, plan.length, tipo).map((p) => `| ${p.hora} | ${p.formato} | ${FORMATOS_EDITORIALES[p.formato].pieza} | ${FORMATOS_EDITORIALES[p.formato].gancho} | |`).join('\n')}
+| Turno | Modo | Formato editorial | Pieza | Gancho por defecto | Variante |
+|---|---|---|---|---|---|
+${grillaEditorial(date, plan.length).map((p) => `| ${p.hora} | ${p.modo} | ${p.formato} | ${FORMATOS_EDITORIALES[p.formato].pieza} | ${FORMATOS_EDITORIALES[p.formato].gancho} | ${p.iteracion ? `${p.iteracion.parametro}: ${p.iteracion.valor}` : ''} |`).join('\n')}
 
 Grilla vieja F01–F20 (solo referencia): ${plan.map((p) => `${p.hora} ${p.formato}`).join(' · ')}
 `;

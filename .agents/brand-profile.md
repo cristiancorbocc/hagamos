@@ -2,7 +2,7 @@
 
 Lo leen las skills de redes y marketing (brand-profile, voice-builder, hook-writer, short-form-video-script,
 carousel-writer, copywriting…). Manda `docs/PRINCIPIOS.md`; el detalle de redes está en `docs/REDES_PLAYBOOK.md`.
-Actualizado: 06/12/2026 (voz editorial adulta y 6 formatos, pedido del dueño).
+Actualizado: 06/12/2026 (voz editorial adulta y motor de formatos evolutivo 70/20/10, pedido del dueño).
 
 ## Identity
 - **Qué es:** un sitio web (nunca "app") para encontrar qué hacer en Buenos Aires: agenda, lugares, experiencias,

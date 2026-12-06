@@ -37,9 +37,13 @@ Siempre en las 4 redes. Los cupos de abajo (carruseles, videos, palancas) se aju
 - **Primero LEARNINGS, radar y director creativo** (dueño, 06/12/2026; obligatorio desde el 08/12):
   `node scripts/social/analyze-learnings.mjs` y leer `content/social/datos/LEARNINGS.md`; después
   `trend-pulse-scanner` (`node scripts/social/radar.mjs` + WebSearch → `content/social/radar/<fecha>.md`) y
-  `node scripts/social/formatos-editoriales.mjs <fecha>`. `chehagamos-creative-director` asigna uno de los **6 formatos
-  editoriales** por turno (`"formatoEditorial"`: anti-plan, micro-itinerario, duelo, zoom, mapa-barrio, clima), nunca
-  el mismo en turnos seguidos ni en el mismo turno de ayer. Voz adulta y curadora (`.agents/brand-profile.md`), ningún
+  `node scripts/social/formatos-editoriales.mjs <fecha>`. **Motor evolutivo 70/20/10** (06/12, desde la tanda del 08/12;
+  la cola ya armada no se toca): la grilla da por turno formato y modo (explotación, iteración con un parámetro
+  cambiado o exploración de un formato en prueba) según `content/social/formatos_activos.json`; cada pieza lleva
+  `"formatoEditorial"` y `"motor": { "modo", "iteracion"? }` tal cual la grilla, nunca el mismo formato en turnos
+  seguidos. **Si `content/social/formatos-pedido-id.md` dice "estado: PENDIENTE"**, antes de la grilla: WebSearch de
+  formatos que hoy retienen en cuentas culturales/urbanas, cruzar con LEARNINGS, diseñar 1 formato con una plantilla
+  existente y cargarlo con `node scripts/social/evolve-formats.mjs --agregar <json>`. Voz adulta y curadora (`.agents/brand-profile.md`), ningún
   visual repetido en 45 días (`visual-history.mjs`; si no hay foto libre, capa gráfica). Lo controlan `validate.mjs`
   (`voz-editorial.mjs`, `formatos-editoriales.mjs`, `visual-history.mjs`) y `src/social/editorial.test.ts`.
   `"formatoCreativo"` (F01–F20) ya no se usa.

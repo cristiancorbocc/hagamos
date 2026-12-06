@@ -43,6 +43,9 @@ export function coordsDelSitio(file = path.join(REMOTION, '..', 'src/places/coor
  */
 export function completarGuion(g, datos = {}, { voz = null, coords = coordsDelSitio() } = {}) {
   if (!g.formato && datos.formatoEditorial) g.formato = datos.formatoEditorial;
+  // Formatos nuevos del motor evolutivo: la etiqueta sale del registro vivo (content/social/formatos_activos.json).
+  const registro = path.join(REMOTION, '..', 'content/social/formatos_activos.json');
+  if (g.formato && !g.formatoNombre && existsSync(registro)) g.formatoNombre = JSON.parse(readFileSync(registro, 'utf8')).formatos?.find((f) => f.id === g.formato)?.nombre;
   if (!g.clima && datos.clima) g.clima = { tipo: datos.clima.tipo, temp: datos.clima.temp };
   for (const p of g.paradas ?? []) if (!p.coords && p.lugar && coords[p.lugar]) p.coords = coords[p.lugar];
   if (voz && existsSync(`${voz}.mp3`) && existsSync(`${voz}.palabras.json`)) {

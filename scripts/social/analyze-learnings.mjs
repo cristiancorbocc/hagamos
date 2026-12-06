@@ -10,6 +10,7 @@
 //
 //   node scripts/social/analyze-learnings.mjs [--hoy AAAA-MM-DD]
 import { existsSync, readdirSync, readFileSync, writeFileSync } from 'node:fs';
+import { REGISTRO, guardarRegistro, leerRegistro } from './formatos-editoriales.mjs';
 import { matchTikTok } from './tablero.mjs';
 import { matchByTime } from './postmortem.mjs';
 
@@ -115,10 +116,29 @@ export function agrupar(obs, dim) {
     .sort((a, b) => b.indice - a.indice || b.cada1000 - a.cada1000);
 }
 
+/** Índice medio de toda la cuenta (la vara de evolve-formats.mjs: un formato en prueba se gradúa con +15 %). */
+export function promedioGlobal(obs) {
+  return obs.length ? Math.round((obs.reduce((a, o) => a + o.indice, 0) / obs.length) * 100) / 100 : 0;
+}
+
+/** Pruebas medidas y score de cada formato del registro vivo (no cambia estados: eso es de evolve-formats.mjs). */
+export function actualizarRegistro(reg, obs, hoy) {
+  for (const f of reg.formatos) {
+    const xs = obs.filter((o) => o.dims.formato === f.id);
+    f.pruebas_realizadas = xs.length;
+    if (xs.length) {
+      f.score_promedio = Math.round((xs.reduce((a, o) => a + o.indice, 0) / xs.length) * 100) / 100;
+      f.score_origen = `medido: ${xs.length} publicaciones con 48 h o más`;
+    }
+  }
+  reg.actualizado = hoy;
+  return reg;
+}
+
 const DIMS = { formato: 'Formato', gancho: 'Tipo de gancho', barrio: 'Barrio', duracion: 'Duración', horario: 'Horario' };
 
 /** LEARNINGS.md (máximo 80 líneas). */
-export function learningsMd(obs, hoy = new Date().toISOString().slice(0, 10)) {
+export function learningsMd(obs, hoy = new Date().toISOString().slice(0, 10), reg = existsSync(REGISTRO) ? leerRegistro() : { formatos: [] }) {
   const L = [
     `# LEARNINGS — redes de Che, hagamos (${hoy})`,
     '',
@@ -126,13 +146,27 @@ export function learningsMd(obs, hoy = new Date().toISOString().slice(0, 10)) {
     `> Índice = guardados ×${PESOS.guardados} + compartidos ×${PESOS.compartidos} + comentarios ×${PESOS.comentarios} + retención ×${PESOS.retencion}. Publicaciones con 48 h o más.`,
     '',
   ];
+  const motor = () => {
+    const vivos = reg.formatos.filter((f) => f.estado !== 'ARCHIVED');
+    const fuera = reg.formatos.filter((f) => f.estado === 'ARCHIVED');
+    const M = ['', '## Motor de formatos (content/social/formatos_activos.json)'];
+    for (const f of vivos) M.push(`- ${f.id} · ${f.estado} · pruebas ${f.pruebas_realizadas} · score ${f.score_promedio ?? 'sin dato'}`);
+    if (fuera.length) {
+      M.push('', '## Hipótesis descartadas (no repetir)');
+      for (const f of fuera.slice(-6)) M.push(`- ${f.id}: ${f.motivo_archivo ?? 'archivado'}`);
+    }
+    return M;
+  };
   if (!obs.length) {
     L.push('- Todavía no hay publicaciones con números de 48 h o más. Seguí la grilla editorial y el manual de voz.');
+    L.push('- Índice promedio de la cuenta: **0**');
+    L.push(...motor());
     return `${L.join('\n')}\n`;
   }
   const conRet = obs.filter((o) => o.retencion != null).length;
   const chica = obs.length < 20;
   L.push(`- Muestra: ${obs.length} publicaciones; ${conRet} con dato de retención${conRet ? '' : ' (las redes todavía no lo dan por API: cuenta 0)'}.${chica ? ' **Muestra chica: tomalo como pista, no como ley.**' : ''}`);
+  L.push(`- Índice promedio de la cuenta: **${promedioGlobal(obs)}** (vara del lunes: un formato en prueba se gradúa si la supera en un 15 %).`);
   L.push('');
   L.push('## Reglas para el próximo guion');
   const reglas = [];
@@ -151,6 +185,7 @@ export function learningsMd(obs, hoy = new Date().toISOString().slice(0, 10)) {
   L.push('');
   L.push('## Las 3 de menor impacto (no repetir el enfoque)');
   for (const o of [...obs].sort((a, b) => a.indice - b.indice || a.vistas - b.vistas).slice(0, 3)) L.push(`- ${o.stem} · ${o.dims.formato} · "${o.gancho.slice(0, 60)}" · índice ${o.indice}, ${o.vistas} vistas`);
+  L.push(...motor());
   for (const [dim, nombre] of Object.entries(DIMS)) {
     const g = agrupar(obs, dim).slice(0, 6);
     if (L.length + g.length + 4 > MAX_LINEAS) break;
@@ -161,9 +196,14 @@ export function learningsMd(obs, hoy = new Date().toISOString().slice(0, 10)) {
 }
 
 /** Escribe LEARNINGS.md y devuelve las observaciones (lo usa semanal.mjs). */
-export function escribirLearnings({ hoy = new Date(), salida = SALIDA } = {}) {
+export function escribirLearnings({ hoy = new Date(), salida = SALIDA, registro = REGISTRO, dryRun = false } = {}) {
   const obs = observaciones({ hoy });
-  writeFileSync(salida, learningsMd(obs, hoy.toISOString().slice(0, 10)));
+  const fecha = hoy.toISOString().slice(0, 10);
+  const reg = existsSync(registro) ? actualizarRegistro(leerRegistro(registro), obs, fecha) : { formatos: [] };
+  if (!dryRun) {
+    if (existsSync(registro)) guardarRegistro(reg, registro);
+    writeFileSync(salida, learningsMd(obs, fecha, reg));
+  }
   return obs;
 }
 

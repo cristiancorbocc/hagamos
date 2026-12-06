@@ -30,6 +30,8 @@ jobs:
         run: |
           node scripts/social/tablero.mjs
           node scripts/semanal.mjs
+      - name: Evolucionar formatos de redes (después de analyze-learnings, que corre dentro de semanal.mjs)
+        run: node scripts/social/evolve-formats.mjs
       - name: Mandar el email
         env:
           GMAIL_APP_PASSWORD: ${{ secrets.GMAIL_APP_PASSWORD }}
@@ -47,7 +49,8 @@ jobs:
         run: |
           git config user.name "hagamos-semanal-bot"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add content/semanal content/social/tablero.md content/social/datos/LEARNINGS.md
+          git add content/semanal content/social/tablero.md content/social/datos/LEARNINGS.md content/social/formatos_activos.json
+          [ -f content/social/formatos-pedido-id.md ] && git add content/social/formatos-pedido-id.md
           git diff --cached --quiet && exit 0
           git commit -m "Resumen semanal $(date -u +%F) [skip ci]"
           git pull --rebase origin main

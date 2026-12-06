@@ -58,6 +58,8 @@ export type Guion = {
   musica: { id: string; desde: number; bpm: number };
   /** Formato editorial (anti-plan, micro-itinerario, duelo, zoom, mapa-barrio, clima): sale como etiqueta de revista. */
   formato?: string;
+  /** Nombre de revista de un formato nuevo del registro vivo (lo completa render.mjs). */
+  formatoNombre?: string;
   /** Gasto total estimado de la ruta (sin montos). */
   gasto?: Gasto;
   /** Clima real del día (radar de Open-Meteo), para el formato reactivo. */

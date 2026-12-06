@@ -1,8 +1,10 @@
-// Nivel editorial de redes (dueño, 06/12/2026): 6 formatos rotativos, manual de voz, bloqueo visual de 45 días,
-// subtítulos por palabra y loop de aprendizaje.
+// Nivel editorial de redes (dueño, 06/12/2026): motor evolutivo 70/20/10 sobre un registro vivo de formatos, manual de
+// voz, bloqueo visual de 45 días, subtítulos por palabra y loop de aprendizaje.
 import { describe, expect, it } from 'vitest';
 // @ts-expect-error módulo JS de scripts sin tipos
-import { ORDEN, diaProblems, formatoEditorialProblems, grillaEditorial, rotacionProblems } from '../../scripts/social/formatos-editoriales.mjs';
+import { ORDEN, formatoEditorialProblems, grillaEditorial, leerRegistro, motorProblems, rotacionProblems } from '../../scripts/social/formatos-editoriales.mjs';
+// @ts-expect-error módulo JS de scripts sin tipos
+import { agregarFormato, evolucionar, formatoNuevoProblems, pedidoMd, promedioDeLearnings, registroProblems } from '../../scripts/social/evolve-formats.mjs';
 // @ts-expect-error módulo JS de scripts sin tipos
 import { textoProblems, vozEditorialProblems } from '../../scripts/social/voz-editorial.mjs';
 // @ts-expect-error módulo JS de scripts sin tipos
@@ -16,33 +18,112 @@ import { agrupar, learningsMd, tipoDeGancho } from '../../scripts/social/analyze
 
 const dia = (k: number) => new Date(Date.UTC(2026, 11, 8 + k)).toISOString().slice(0, 10);
 
-describe('rotación de los 6 formatos', () => {
-  it('ningún turno repite el anterior (tampoco 22:00 → 08:00) ni el mismo turno de ayer, con 8, 6 y 4 por día', () => {
-    for (const n of [8, 6, 4]) {
-      let prev: { formato: string }[] | null = null;
-      for (let k = 0; k < 90; k++) {
-        const g = grillaEditorial(dia(k), n) as { formato: string }[];
-        for (let i = 1; i < g.length; i++) expect(g[i]!.formato).not.toBe(g[i - 1]!.formato);
-        if (prev) {
-          expect(g[0]!.formato).not.toBe(prev.at(-1)!.formato);
-          g.forEach((x, i) => expect(x.formato).not.toBe(prev![i]!.formato));
-        }
-        if (n >= 6) expect(new Set(g.map((x) => x.formato)).size).toBe(6);
-        prev = g;
-      }
-    }
+type Formato = { id: string; estado: string; pruebas_realizadas: number; score_promedio: number | null; hipotesis: string; motivo_archivo?: string; plantilla_remotion: string };
+type Reg = { formatos: Formato[] };
+const copia = (): Reg => JSON.parse(JSON.stringify(leerRegistro()));
+
+describe('motor editorial evolutivo 70/20/10', () => {
+  it('el registro arranca con 3 ALWAYS_ON, 3 TESTING, 0 pruebas y plantillas existentes', () => {
+    const reg = copia();
+    expect(registroProblems(reg)).toEqual([]);
+    expect(reg.formatos.filter((f) => f.estado === 'ALWAYS_ON')).toHaveLength(3);
+    expect(reg.formatos.filter((f) => f.estado === 'TESTING')).toHaveLength(3);
+    expect(reg.formatos.every((f) => f.pruebas_realizadas === 0)).toBe(true);
   });
 
-  it('la cola frena el mismo formato seguido o en el mismo turno de ayer', () => {
+  it('reparte cerca de 70/20/10, explota lo que más rinde y nunca repite formato en turnos seguidos', () => {
+    const reg = copia();
+    // TESTING con lugar de sobra para medir el reparto puro (sin el tope de 3 pruebas).
+    const cuenta: Record<string, number> = { explotacion: 0, iteracion: 0, exploracion: 0 };
+    const porFormato: Record<string, number> = {};
+    let total = 0;
+    for (let k = 0; k < 200; k++) {
+      const g = grillaEditorial(dia(k), 8, { reg, cola: [] }) as { formato: string; modo: string; iteracion?: { parametro: string; valor: string } }[];
+      for (let i = 1; i < g.length; i++) expect(g[i]!.formato).not.toBe(g[i - 1]!.formato);
+      for (const x of g) {
+        cuenta[x.modo]!++;
+        total++;
+        if (x.modo === 'iteracion') expect(['barrio', 'horario', 'gancho']).toContain(x.iteracion!.parametro);
+        if (x.modo === 'exploracion') expect(reg.formatos.find((f) => f.id === x.formato)!.estado).toBe('TESTING');
+        else expect(reg.formatos.find((f) => f.id === x.formato)!.estado).toBe('ALWAYS_ON');
+        porFormato[x.formato] = (porFormato[x.formato] ?? 0) + 1;
+      }
+    }
+    expect(cuenta.explotacion! / total).toBeGreaterThan(0.62);
+    expect(cuenta.explotacion! / total).toBeLessThan(0.78);
+    expect(cuenta.iteracion! / total).toBeGreaterThan(0.15);
+    expect(cuenta.iteracion! / total).toBeLessThan(0.25);
+    expect(cuenta.exploracion! / total).toBeGreaterThan(0.06);
+    expect(cuenta.exploracion! / total).toBeLessThan(0.14);
+    expect(porFormato['duelo']!).toBeGreaterThan(porFormato['micro-itinerario']!);
+  });
+
+  it('la misma fecha da la misma grilla y la exploración respeta el tope de 3 pruebas (contando la cola)', () => {
+    const reg = copia();
+    expect(grillaEditorial('2026-12-08', 8, { reg, cola: [] })).toEqual(grillaEditorial('2026-12-08', 8, { reg, cola: [] }));
+    const cola = ['anti-plan', 'zoom', 'clima'].flatMap((id) => [1, 2, 3].map((n) => ({ stem: `${id}${n}`, post: { date: '2026-12-08', publishAt: '08:00', formatoEditorial: id } })));
+    for (let k = 1; k < 40; k++) for (const x of grillaEditorial(dia(k), 8, { reg, cola }) as { modo: string }[]) expect(x.modo).not.toBe('exploracion');
+  });
+
+  it('valida el modo del motor desde la próxima tanda y deja en paz la cola vieja', () => {
+    expect(motorProblems({ date: '2026-12-07' })).toEqual([]);
+    expect(motorProblems({ date: '2026-12-08' }).join(' ')).toMatch(/motor/);
+    expect(motorProblems({ date: '2026-12-08', motor: { modo: 'explotacion' } })).toEqual([]);
+    expect(motorProblems({ date: '2026-12-08', motor: { modo: 'iteracion' } }).join(' ')).toMatch(/parametro/);
+    expect(motorProblems({ date: '2026-12-08', motor: { modo: 'iteracion', iteracion: { parametro: 'gancho', valor: 'contraste en vez de curiosidad' } } })).toEqual([]);
+  });
+
+  it('solo frena el mismo formato en dos turnos seguidos (la rotación fija ya no existe)', () => {
     const post = { date: '2026-12-09', publishAt: '10:30', formatoEditorial: 'duelo' };
     const cola = [
       { stem: '2026-12-08-5', post: { date: '2026-12-08', publishAt: '10:30', formatoEditorial: 'duelo' } },
-      { stem: '2026-12-09-3', post: { date: '2026-12-09', publishAt: '08:00', formatoEditorial: 'duelo' } },
+      { stem: '2026-12-09', post: { date: '2026-12-09', publishAt: '08:00', formatoEditorial: 'duelo' } },
     ];
-    expect(rotacionProblems(post, '2026-12-09-5', cola)).toHaveLength(2);
-    expect(diaProblems(ORDEN.slice(0, 5).concat(['zoom']).map((f: string) => ({ formatoEditorial: f })))).toHaveLength(1);
+    expect(rotacionProblems(post, '2026-12-09-2', cola)).toHaveLength(1);
+    // Mismo turno de ayer con otro formato en el medio: antes se frenaba, ahora no.
+    expect(rotacionProblems(post, '2026-12-09-2', [cola[0], { stem: '2026-12-09', post: { date: '2026-12-09', publishAt: '08:00', formatoEditorial: 'zoom' } }])).toHaveLength(0);
   });
 
+  it('el lunes gradúa con +15 % sobre el promedio, archiva lo que no llega y deja el motivo', () => {
+    const reg = copia();
+    const f = (id: string) => reg.formatos.find((x) => x.id === id)!;
+    Object.assign(f('anti-plan'), { pruebas_realizadas: 3, score_promedio: 2.4 });
+    Object.assign(f('zoom'), { pruebas_realizadas: 4, score_promedio: 1.1 });
+    Object.assign(f('clima'), { pruebas_realizadas: 2, score_promedio: 9 });
+    const { cambios, vara } = evolucionar(reg, 2, '2026-12-14');
+    expect(vara).toBe(2.3);
+    expect(f('anti-plan').estado).toBe('ALWAYS_ON');
+    expect(f('zoom').estado).toBe('ARCHIVED');
+    expect(f('zoom').motivo_archivo).toMatch(/no funcionó.*Hipótesis descartada/);
+    expect(f('clima').estado).toBe('TESTING');
+    expect(cambios).toHaveLength(2);
+    // Con una cuenta en 0 hace falta impacto real para graduar.
+    const r2 = copia();
+    Object.assign(r2.formatos.find((x) => x.id === 'zoom')!, { pruebas_realizadas: 3, score_promedio: 0 });
+    evolucionar(r2, 0, '2026-12-14');
+    expect(r2.formatos.find((x) => x.id === 'zoom')!.estado).toBe('ARCHIVED');
+  });
+
+  it('pide I+D con lo que gana y lo descartado, y solo acepta formatos nuevos con plantilla existente', () => {
+    const reg = copia();
+    expect(promedioDeLearnings('- Índice promedio de la cuenta: **1.18** (vara…)')).toBe(1.18);
+    const md = pedidoMd(reg, '## Reglas para el próximo guion\n- Formato: más duelo\n\n## Otra', '2026-12-14');
+    expect(md).toMatch(/estado: PENDIENTE/);
+    expect(md).toMatch(/WebSearch/);
+    expect(md).toMatch(/más duelo/);
+    const nuevo = { id: 'la-cuadra', nombre: 'La cuadra', hipotesis: 'Una sola cuadra contada a fondo se guarda', estructura_guion: 'Gancho → 3 puertas → cierre', plantilla_remotion: 'lista', ejemplo: 'Una cuadra de Villa Crespo que cambia a las 19.' };
+    expect(formatoNuevoProblems(nuevo, reg)).toEqual([]);
+    expect(formatoNuevoProblems({ ...nuevo, plantilla_remotion: 'karaoke' }, reg).join(' ')).toMatch(/plantilla/);
+    expect(formatoNuevoProblems({ ...nuevo, id: 'duelo' }, reg).join(' ')).toMatch(/ya existe/);
+    expect(formatoNuevoProblems({ ...nuevo, ejemplo: '¡Un planazo imperdible!' }, reg).length).toBeGreaterThan(0);
+    const f = agregarFormato(reg, nuevo, '2026-12-15');
+    expect(f).toMatchObject({ estado: 'TESTING', pruebas_realizadas: 0, score_promedio: null });
+    expect(registroProblems(reg)).toEqual([]);
+    expect(formatoEditorialProblems({ formatoEditorial: 'la-cuadra', remotion: { plantilla: 'lista', formato: 'la-cuadra', paradas: [] } }, reg)).toEqual([]);
+  });
+});
+
+describe('lo que exige cada formato', () => {
   it('cada formato exige lo suyo', () => {
     const ruta = { formatoEditorial: 'micro-itinerario', barrio: 'San Telmo', remotion: { plantilla: 'ruta', formato: 'micro-itinerario', gasto: 'medio', paradas: [{ hora: '17:00', barrio: 'X' }, { hora: '19:00', barrio: 'X' }, { hora: '21:00', barrio: 'X' }] } };
     expect(formatoEditorialProblems(ruta)).toEqual([]);
@@ -51,6 +132,7 @@ describe('rotación de los 6 formatos', () => {
     expect(formatoEditorialProblems({ formatoEditorial: 'clima', formato: 'placas' }).join(' ')).toMatch(/clima/);
     expect(formatoEditorialProblems({ formatoEditorial: 'anti-plan', barrio: 'La Boca', formato: 'paseo', slides: [{ kind: 'item', lines: ['Andá temprano'] }] }).join(' ')).toMatch(/evitar/);
     expect(formatoEditorialProblems({ formatoEditorial: 'top20' }).join(' ')).toMatch(/no existe/);
+    expect(ORDEN).toContain('duelo');
   });
 });
 

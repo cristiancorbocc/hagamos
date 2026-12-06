@@ -7,7 +7,7 @@ import { trackById } from './musica.mjs';
 import { vozProblems } from './voz.mjs';
 import { formatoCreativoProblems } from './formatos-creativos.mjs';
 import { estructuraProblems } from './variedad.mjs';
-import { EDITORIAL_DESDE, formatoEditorialProblems, rotacionProblems } from './formatos-editoriales.mjs';
+import { EDITORIAL_DESDE, formatoEditorialProblems, motorProblems, rotacionProblems } from './formatos-editoriales.mjs';
 import { vozEditorialProblems } from './voz-editorial.mjs';
 import { repetidosProblems, todosLosUsos } from './visual-history.mjs';
 
@@ -152,16 +152,18 @@ export function validatePost(p, ctx = {}) {
     if (APP.test(`${p.tiktok.title} ${p.tiktok.caption}`)) e.push('TikTok dice “app”');
     if ((p.tiktok.caption?.match(HASHTAG) ?? []).length > 5) e.push('más de 5 hashtags en TikTok');
   }
-  // Nivel editorial (dueño, 06/12/2026): 6 formatos rotativos, manual de voz y ningún visual repetido en 45 días.
+  // Nivel editorial (dueño, 06/12/2026): formatos del registro vivo (motor 70/20/10), manual de voz y ningún visual
+  // repetido en 45 días.
   if ((p.date ?? '') >= EDITORIAL_DESDE) e.push(...editorialProblems(p, ctx));
   return e;
 }
 
-/** Formato editorial, rotación, voz y repetición visual. `ctx.stem` = nombre en la cola; ctx.cola / ctx.usos para tests. */
+/** Formato editorial, modo del motor, orden, voz y repetición visual. `ctx.stem` = nombre en la cola; ctx.cola / ctx.usos para tests. */
 export function editorialProblems(p, ctx = {}) {
   const stem = ctx.stem ?? `${p.date}${SLOT_STEM[p.publishAt] ?? ''}`;
   return [
-    ...formatoEditorialProblems(p),
+    ...formatoEditorialProblems(p, ctx.registro),
+    ...motorProblems(p),
     ...vozEditorialProblems(p),
     ...rotacionProblems(p, stem, ctx.cola),
     ...repetidosProblems(p, stem, ctx.usos ?? todosLosUsos()),

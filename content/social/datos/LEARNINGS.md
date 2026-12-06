@@ -4,6 +4,7 @@
 > Índice = guardados ×3 + compartidos ×4 + comentarios ×2 + retención ×10. Publicaciones con 48 h o más.
 
 - Muestra: 11 publicaciones; 0 con dato de retención (las redes todavía no lo dan por API: cuenta 0). **Muestra chica: tomalo como pista, no como ley.**
+- Índice promedio de la cuenta: **1.18** (vara del lunes: un formato en prueba se gradúa si la supera en un 15 %).
 
 ## Reglas para el próximo guion
 - Formato: más **render: versus** (índice 3, n=1); menos **render: adivina** (índice 0, n=2).
@@ -24,6 +25,14 @@
 - 2026-12-02-3 · render: placas · "Decime cuánto calor hace y te digo qué hacer en Buenos Aires" · índice 0, 138 vistas
 - 2026-12-03-3 · render: paseo · "Un domingo en San Telmo" · índice 0, 170 vistas
 - 2026-12-04 · render: adivina · "¿Cuántos sacás de 3?" · índice 0, 274 vistas
+
+## Motor de formatos (content/social/formatos_activos.json)
+- duelo · ALWAYS_ON · pruebas 0 · score 3
+- mapa-barrio · ALWAYS_ON · pruebas 0 · score 2
+- micro-itinerario · ALWAYS_ON · pruebas 0 · score sin dato
+- anti-plan · TESTING · pruebas 0 · score sin dato
+- zoom · TESTING · pruebas 0 · score sin dato
+- clima · TESTING · pruebas 0 · score sin dato
 
 ## Formato
 | Valor | n | Índice medio | Índice c/1.000 vistas |
