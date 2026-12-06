@@ -87,9 +87,9 @@ Horas de Buenos Aires (UTC−3).
 - Quality Gate en transición: rige completo para lo verificado desde el 07/12. Aplicado hoy a todo descartaría 33 de 152 planes curados (25 sin hora, 5 sin dirección exacta, 4 vencidos, 3 duplicados). El costo NO es requisito (dueño, 06/12 noche). Mirar `content/curaduria/descartes.md`.
 - Revisar que las rutinas de la nube de los curadores (`trig_019HZ…`, `trig_012wy…`) lean el archivo del agente y no
   un texto copiado; si copian el texto, sumarles "seguí `docs/PROTOCOLO_CURADURIA.md`".
-- 👤 Dueño: para activar Firecrawl, crear la cuenta (plan gratis) y cargar `FIRECRAWL_API_KEY` en `.env.local`, en
-  GitHub → Settings → Secrets y en el entorno de las rutinas en la nube de los curadores (las rutinas no leen los
-  Secrets de GitHub). Hasta entonces el plan B no corre.
+- 👤 Dueño: Firecrawl ya anda en local y en GitHub Secrets (06/12, probado con la cartelera del Complejo Teatral).
+  Falta cargar `FIRECRAWL_API_KEY` en las variables del entorno de la nube `env_01BnnZbQDpcK2Qp8kKmS7HzP` (lo usan los
+  dos curadores) y, si su red es limitada, permitir `api.firecrawl.dev`.
 - 👤 Dueño: confirmar que `GH_SECRETS_TOKEN` sea un token fine-grained solo de este repo con "Secrets: write", y que
   GitHub → Settings → Actions → Workflow permissions esté en "Read" por defecto.
 - 👤 Dueño: mirar la referencia v2 (`reports/redes-editorial-prueba/test-reel-v2.mp4`). Si la aprueba, pasar
