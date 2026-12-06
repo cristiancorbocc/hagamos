@@ -27,3 +27,7 @@ Qué funcionó, qué no y qué cambiamos (con números). Lo actualiza el Social 
 - Hoy: versus (08:00, planes gratis), adivina (12:30), paseo (17:30, historia del Colón), versus de pizza (21:30). Reglas de salida: versus o paseo por debajo de 213 vistas en TikTok a las 48 h pierden; el segundo versus de hoy decide si el formato sigue.
 - Mañana 08:00: lista de placas (3 parques gratis), el 70 % de lo que ganó (la lista).
 - Error aprendido: en `placas` no se escribe `"formato": "placas"` en el JSON (el control espera sello de formato); se omite el campo.
+
+## 2026-12-06
+- Hoy se probó (exploración, sin datos): paseo del oeste (12:30), carrusel con el número del día (6/12, 6 planes, 15:30), carrusel del sur (17:30), POV de escapadas (18:30), lista after office (20:30), carrusel sin bar (22:00). Medir en TikTok contra 496 vistas (lista de referencia).
+- Aprendido: en un carrusel la portada no puede repetir foto de un ítem (validate lo frena); en `paseo` el video abre con la foto del primer ítem. Para ver si una foto del sitio llega: `node` con `photoFit` de fotos-hd.mjs antes de armar.

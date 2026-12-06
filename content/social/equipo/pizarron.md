@@ -139,3 +139,13 @@ Sitio destino: retienen mejor `/arma-tu-salida` y el recorrido de Puerto Madero 
 - Aplicado de la revisión cruzada: bloques `youtube` (título buscable) y `facebook.text` en las cinco; el 21:30 cambió Banchero por El Cuartito (la foto de sillas apiladas parecía local cerrado); alt de Barrancas corregido; caption del adivina con "mandáselo".
 - Descartado: Facebook proponía paseo por Puerto Madero (ya salió 2 veces en 2 días y el paseo rinde 62 vistas); clima binario de Instagram (el clima rindió menos que la lista en la comparación válida); versus "tipo lista de 5" de TikTok/YouTube para las 21:30 (hoy ya hay un formato lista mañana).
 - No aplicado: cuadro 1 con fotos en versus/adivina (es el diseño del formato; queda como pedido de diseño para el dueño/ingeniería) y `utm_source` por red en los links: el robot solo etiqueta Facebook; fuera de mi alcance (scripts).
+
+## 2026-12-06
+
+**social-media-manager (acta, corrida de las 06:00; sin llamar a especialistas, el jefe hizo cada paso):**
+- 08:00 lista de cafés y 10:30 carrusel de museos-casa ya estaban armados de ayer. Hoy: 12:30 paseo "Domingo por el oeste" (Mataderos), 15:30 carrusel "6/12: 6 planes gratis para hoy" (juego con la fecha, agenda verificada del 06/12), 17:30 carrusel del sur, 18:30 POV de escapadas, 20:30 lista (puertas) "5 bares para el after office", 22:00 carrusel "Salí sin ir a un bar". Mañana lunes 07/12: 08:00 carrusel planes con chicos y 10:30 paseo del centro.
+- Dato que decidió: el lunes 7 es día no laborable y el martes 8 feriado (blog del sitio), así que se pensó en el que vive acá y en el finde largo. Todo sigue en exploración (cuentas de 1 a 3 seguidores).
+- Mezcla: 4 carruseles de TikTok (10:30, 15:30, 17:30, 22:00) y 4 videos (lista, paseo, pov, lista); palancas distintas por pieza en `experimento.cambio`.
+- Límite: el banco de Pexels no tiene fotos de los lugares de hoy, así que no hubo `versus` ni `foco` (variedad.mjs no deja una tercera lista seguida); se usaron paseo y pov con fotos del sitio. Las fotos de `/escapadas/` miden 640×400 y el control de nitidez las frena: pedido a ingeniería, sumarlas al índice de fotos en alta.
+- Descartado: heladerías (3 de 4 tienen foto ilustrativa) y un POV de barrios del oeste (fotos apagadas, no llegaba a la vara de producto).
+- Respuestas a comentarios: 0 (no hay comentarios en los datos).

@@ -1,0 +1,86 @@
+{
+  "date": "2026-12-07",
+  "publishAt": "10:30",
+  "pillar": "Plan para hoy",
+  "formato": "paseo",
+  "estilo": "foto",
+  "link": "https://www.chehagamos.com/lugares/cafe-tortoni",
+  "sources": [
+    "src/places/places.ts#cafe-tortoni",
+    "src/places/places.ts#plaza-san-martin",
+    "src/places/places.ts#cementerio-recoleta",
+    "src/places/places.ts#plaza-de-mayo",
+    "content/curated-events.json#cur-navidad-avenida-de-mayo-2026"
+  ],
+  "experimento": {
+    "hipotesis": "Un paseo corto para el día no laborable, publicado a media mañana cuando se decide qué hacer, junta más visitas que un plan de noche.",
+    "cambio": "Paseo de 3 clásicos del centro con el dato de hoy (Navidad en la Avenida de Mayo), a las 10:30"
+  },
+  "slides": [
+    {
+      "kind": "cover",
+      "title": "Lunes largo en el centro: 3 clásicos",
+      "subtitle": "Para hoy, a pie",
+      "photo": "/lugares/plaza-de-mayo.webp",
+      "credit": "Foto: Julia Sumangil / Wikimedia Commons (CC BY-SA 4.0)"
+    },
+    {
+      "kind": "item",
+      "title": "Café Tortoni",
+      "lines": [
+        "El café notable más famoso de la ciudad.",
+        "Sobre la Avenida de Mayo, donde hoy hay Navidad gratis."
+      ],
+      "photo": "/lugares/cafe-tortoni.webp",
+      "credit": "Foto: Ferchulandia05 / Wikimedia Commons (CC BY-SA 3.0)"
+    },
+    {
+      "kind": "item",
+      "title": "Plaza San Martín",
+      "lines": [
+        "Barrancas con árboles enormes y palacios alrededor.",
+        "Un respiro en pleno centro."
+      ],
+      "photo": "/lugares/plaza-san-martin.webp",
+      "credit": "Foto: Banfield / Wikimedia Commons (CC BY-SA 3.0)"
+    },
+    {
+      "kind": "item",
+      "title": "Cementerio de la Recoleta",
+      "lines": [
+        "Una ciudad de mausoleos y esculturas.",
+        "Con la tumba de Evita."
+      ],
+      "photo": "/lugares/cementerio-recoleta.webp",
+      "credit": "Foto: Sking / Wikimedia Commons (CC BY-SA 3.0)"
+    },
+    {
+      "kind": "closing",
+      "title": "Guardalo para tu lunes",
+      "subtitle": "Más planes para hoy en chehagamos.com"
+    }
+  ],
+  "instagram": {
+    "format": "reel",
+    "caption": "Lunes largo en el centro de Buenos Aires: 3 clásicos para hacer a pie.\n\n☕ Café Tortoni: el café notable más famoso, sobre la Avenida de Mayo (donde hoy hay Navidad, gratis)\n🌳 Plaza San Martín: barrancas con árboles enormes en pleno centro\n🏛️ Cementerio de la Recoleta: una ciudad de mausoleos, con la tumba de Evita\n\n¿Por cuál arrancás? Guardalo.\n\nMás planes para hoy en chehagamos.com (link en la bio).\n\n#buenosaires #findelargo #quehacerenbuenosaires #centro",
+    "alt": [
+      "Plaza de Mayo y la Casa Rosada, con el título: Lunes largo en el centro, 3 clásicos.",
+      "Fachada del Café Tortoni, en la Avenida de Mayo.",
+      "Plaza San Martín, con sus árboles y barrancas.",
+      "Mausoleos del Cementerio de la Recoleta.",
+      "Cierre: guardalo para tu lunes. Más planes para hoy en chehagamos.com."
+    ]
+  },
+  "tiktok": {
+    "format": "video",
+    "title": "Qué hacer hoy en el centro de Buenos Aires: 3 clásicos a pie",
+    "caption": "Lunes largo en el centro: Café Tortoni, Plaza San Martín y Cementerio de la Recoleta. ¿Por cuál arrancás? Guardalo. Más en chehagamos.com #buenosaires #findelargo #quehacerenbuenosaires"
+  },
+  "youtube": {
+    "title": "Qué hacer en el centro de Buenos Aires: 3 clásicos a pie #Shorts",
+    "description": "Tres clásicos del centro de Buenos Aires para hacer a pie: el Café Tortoni, la Plaza San Martín y el Cementerio de la Recoleta. Más: https://www.chehagamos.com/lugares/cafe-tortoni\n\n#buenosaires #centro"
+  },
+  "facebook": {
+    "text": "Lunes largo en el centro de Buenos Aires: 3 clásicos para hacer a pie.\n\n☕ Café Tortoni, sobre la Avenida de Mayo (hoy hay Navidad, gratis)\n🌳 Plaza San Martín\n🏛️ Cementerio de la Recoleta\n\n¿Por cuál arrancás? Más planes: https://www.chehagamos.com/lugares/cafe-tortoni"
+  }
+}

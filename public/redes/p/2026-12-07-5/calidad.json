@@ -1,0 +1,29 @@
+{
+  "fotos": [
+    {
+      "photo": "/lugares/plaza-de-mayo.webp",
+      "source": "1000×920",
+      "upscale": 1.08,
+      "mode": "enmarcada"
+    },
+    {
+      "photo": "/lugares/cafe-tortoni.webp",
+      "source": "2816×2112",
+      "upscale": 0.64,
+      "mode": "sangre"
+    },
+    {
+      "photo": "/lugares/plaza-san-martin.webp",
+      "source": "2080×1544",
+      "upscale": 0.87,
+      "mode": "sangre"
+    },
+    {
+      "photo": "/lugares/cementerio-recoleta.webp",
+      "source": "2848×2144",
+      "upscale": 0.63,
+      "mode": "sangre"
+    }
+  ],
+  "maxUpscale": 1.15
+}

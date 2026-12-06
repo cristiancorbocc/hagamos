@@ -1,0 +1,68 @@
+{
+  "formato": "paseo",
+  "segments": [
+    {
+      "bg": "public/redes/p/2026-12-07-5/formato/01-fondo.jpg",
+      "seconds": 4.3,
+      "motion": "in-a",
+      "slide": "p0",
+      "overlay": "public/redes/p/2026-12-07-5/formato/01-texto.png"
+    },
+    {
+      "bg": "public/redes/p/2026-12-07-5/formato/02-fondo.jpg",
+      "seconds": 4.2,
+      "motion": "in-b",
+      "slide": "p0",
+      "overlay": "public/redes/p/2026-12-07-5/formato/02-texto.png"
+    },
+    {
+      "bg": "public/redes/p/2026-12-07-5/formato/03-fondo.jpg",
+      "seconds": 4.2,
+      "motion": "pan",
+      "slide": 2,
+      "overlay": "public/redes/p/2026-12-07-5/formato/03-texto.png"
+    },
+    {
+      "bg": "public/redes/p/2026-12-07-5/formato/04-fondo.jpg",
+      "seconds": 4.2,
+      "motion": "in",
+      "slide": 3,
+      "overlay": "public/redes/p/2026-12-07-5/formato/04-texto.png"
+    },
+    {
+      "bg": "public/redes/p/2026-12-07-5/formato/05-fondo.jpg",
+      "seconds": 2.6,
+      "motion": "none",
+      "slide": 4
+    }
+  ],
+  "calidad": {
+    "fotos": [
+      {
+        "photo": "/lugares/cafe-tortoni.webp",
+        "source": "2816×2112",
+        "upscale": 0.95,
+        "mode": "sangre"
+      },
+      {
+        "photo": "/lugares/cafe-tortoni.webp",
+        "source": "2816×2112",
+        "upscale": 1,
+        "mode": "sangre"
+      },
+      {
+        "photo": "/lugares/plaza-san-martin.webp",
+        "source": "2080×1544",
+        "upscale": 0.58,
+        "mode": "enmarcada"
+      },
+      {
+        "photo": "/lugares/cementerio-recoleta.webp",
+        "source": "2848×2144",
+        "upscale": 0.99,
+        "mode": "sangre"
+      }
+    ],
+    "maxUpscale": 1.15
+  }
+}
