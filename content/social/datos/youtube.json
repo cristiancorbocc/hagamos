@@ -1,19 +1,30 @@
 {
-  "fetchedAt": "2026-12-06T15:43:49.796Z",
+  "fetchedAt": "2026-12-06T15:49:21.602Z",
   "warning": "sin comentarios: GET https://www.googleapis.com/youtube/v3/commentThreads?part=snippet,replies&maxResults=50&textFormat=plainText&videoId=aLEh1yHYPA8 → Request had insufficient ",
   "account": {
     "viewCount": "3242",
     "subscriberCount": "3",
     "hiddenSubscriberCount": false,
-    "videoCount": "18"
+    "videoCount": "19"
   },
   "videos": [
+    {
+      "id": "lO3UxDPr7V0",
+      "title": "Salir en grupo un sábado a la noche en Buenos Aires #Shorts",
+      "publishedAt": "2026-12-06T15:44:24Z",
+      "privacy": "public",
+      "viewCount": "2",
+      "likeCount": "0",
+      "dislikeCount": "0",
+      "favoriteCount": "0",
+      "commentCount": "0"
+    },
     {
       "id": "IV20nzmzp5Q",
       "title": "Las 5 pizzerías más buscadas en Google en Buenos Aires, 2026 #Shorts",
       "publishedAt": "2026-12-06T15:31:11Z",
       "privacy": "public",
-      "viewCount": "0",
+      "viewCount": "1",
       "likeCount": "0",
       "dislikeCount": "0",
       "favoriteCount": "0",
@@ -24,7 +35,7 @@
       "title": "3 mercados de Buenos Aires para un sábado a la mañana #Shorts",
       "publishedAt": "2026-12-06T14:04:29Z",
       "privacy": "public",
-      "viewCount": "149",
+      "viewCount": "164",
       "likeCount": "1",
       "dislikeCount": "0",
       "favoriteCount": "0",
