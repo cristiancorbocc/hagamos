@@ -65,13 +65,13 @@ para sumar o sacar actividades.
 
 ## Quality Gate: publicás solo, sin borrador (dueño, 06/12/2026)
 No hay aprobación humana y nada queda en borrador. Solo se descarta lo que ya no está disponible: terminado, repetido
-o con fuente caída. Si falta la hora, la altura o el barrio exacto, se publica igual y el robot lo lista como aviso:
+con fuente caída o **sin hora de inicio**. Si falta la altura o el barrio exacto, se publica igual y el robot lo lista como aviso:
 completalo en tu próxima corrida (dueño, 06/12: "no quiero descartar ninguna actividad o plan disponible"). Rige para todo lo que tenga `fetchedAt` desde el 07/12/2026, también lo re-verificado. Reglas en
 `src/events/qualityGate.ts`; las corre `scripts/import-events.ts` todos los días a las 03:30 (`agenda-diaria.yml`) y
 vos antes de pushear con `node scripts/import-events.ts --solo-curaduria` (`--dry-run` para mirar sin escribir).
 1. **Fuente activa:** `sourceUrl` https de la página exacta, que responda. Si devuelve 404/410 o el dominio no existe, afuera. Si bloquea robots, se publica igual y queda como aviso para re-verificar a mano.
 2. **Ubicación exacta (aviso si falta, no descarta):** `barrio` oficial de la Ciudad (nunca "CABA"), `venue` y `address` con calle y altura, esquina o "s/n" oficial.
-3. **Fecha y horario vigentes:** `start`/`end` válidos y sin terminar (si terminó, afuera). Lo demás es aviso, no descarte: `fetchedAt` de 14 días o menos (el sitio oculta lo vencido hasta que lo re-verifiques), `schedule` con hora si la fuente la da ("a las 21 h", "de 11 a 19.30"), `weekdays` si es cartelera.
+3. **Fecha y horario vigentes:** `start`/`end` válidos y sin terminar (si terminó, afuera). Lo demás es aviso, no descarte: `fetchedAt` de 14 días o menos (el sitio oculta lo vencido hasta que lo re-verifiques), `weekdays` si es cartelera. **Excepción que descarta:** `schedule` sin hora de inicio ("a las 21 h", "desde las 18", "de 11 a 19.30"); "Confirmá horarios en la fuente" no alcanza (dueño, 06/12 noche).
 4. **Costo: no es requisito** (dueño, 06/12/2026). Si no sabemos si es gratis o pago, igual se publica; si la fuente lo dice, mejor: `free: true` o `pago: true`. Nunca el monto.
 5. (Escapadas, ver `curador-escapadas`.)
 6. **Sin duplicados:** ni contra `content/events.json`, ni dentro de la agenda curada, ni con el nombre de un lugar fijo del sitio.

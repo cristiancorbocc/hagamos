@@ -65,7 +65,7 @@ Horas de Buenos Aires (UTC−3).
   Lecheros, Museo Saavedra). Los eventos de fuera de la Ciudad van como actividad de su escapada, sin tocar el formato.
   El test de escapadas ahora acepta hasta la latitud de Colón (-32). Fotos de Commons revisadas a mano: Morea queda
   con placa (la única "Morea" de Commons era Moreda de Aller, en España).
-- 06/12: **curaduría 100% autónoma**: planes y escapadas se publican solos si pasan el Quality Gate (fuente activa, barrio y dirección reales, fecha y hora vigentes, sin vencer, ≤4 h con Nominatim + OSRM, sin duplicados); lo que no pasa se descarta solo. `agenda-semanal.yml` → `agenda-diaria.yml` a las 03:30 ART. Motor de crecimiento, gastos, permisos y credenciales siguen con aprobación del dueño.
+- 06/12: **curaduría 100% autónoma**: planes y escapadas se publican solos si pasan el Quality Gate (fuente activa, sin vencer, con hora de inicio, ≤4 h con Nominatim + OSRM, sin duplicados); lo que no pasa se descarta solo. `agenda-semanal.yml` → `agenda-diaria.yml` a las 03:30 ART. Motor de crecimiento, gastos, permisos y credenciales siguen con aprobación del dueño.
 - 06/12 (noche): **motor de formatos evolutivo 70/20/10** en lugar de la rotación fija de 6. Registro vivo
   `content/social/formatos_activos.json` (ALWAYS_ON: duelo, mapa-barrio, micro-itinerario; TESTING: anti-plan, zoom,
   clima; 0 pruebas). La grilla (`formatos-editoriales.mjs`) da formato y modo por turno: 70 % explotación por score,
@@ -89,7 +89,7 @@ Horas de Buenos Aires (UTC−3).
 
 ## Pendiente
 
-- 06/12 noche: **ningún plan disponible se descarta** (dueño: "no quiero descartar ninguna actividad o plan disponible"). El Quality Gate solo saca lo terminado, repetido, con fuente caída (404/410) o a más de 4 h; sin hora, sin altura, barrio raro, verificación vieja o fuente que bloquea robots → se publica con aviso (23 hoy, en el resumen de la corrida de las 03:30) y el curador lo completa. Costo: optativo, mejor si está (`free`/`pago`, nunca el monto).
+- 06/12 noche: **ningún plan disponible se descarta** (dueño: "no quiero descartar ninguna actividad o plan disponible"). El Quality Gate solo saca lo terminado, repetido, con fuente caída (404/410), sin hora de inicio (dueño, 06/12 noche) o a más de 4 h; sin altura, barrio raro, verificación vieja o fuente que bloquea robots → se publica con aviso (23 hoy, en el resumen de la corrida de las 03:30) y el curador lo completa. Costo: optativo, mejor si está (`free`/`pago`, nunca el monto).
 - 👤 Dueño: mirar la referencia v3 (`reports/redes-editorial-prueba/test-reel-v3-elena.mp4` y `-tomas.mp4`) y elegir
   voz. Si la aprueba, pasar `ESTILO_NUEVO_APROBADO` a `true` en `scripts/social/video.mjs`.
 - Muchas fichas de lugares no tienen `source` (47 de 267; 32 tampoco tienen fecha de verificación): a esas 32 no se

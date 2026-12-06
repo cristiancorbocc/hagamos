@@ -4,8 +4,8 @@
 
 - Dueño: "A mí me interesa mostrar planes; si tiene datos de costos, mucho mejor, pero no quiero descartar ninguna
   actividad o plan disponible."
-- El gate separa **graves** (terminado, repetido, fuente 404/410 o dominio caído, fechas inválidas, escapada a más de
-  4 h reales) de **avisos** (sin hora, dirección sin altura, barrio no oficial, verificación de más de 14 días, fuente
+- El gate separa **graves** (terminado, repetido, fuente 404/410 o dominio caído, fechas inválidas, sin hora de inicio
+  —dueño, 06/12 noche: "sólo descarta los que [no] tiene hora de inicio"—, escapada a más de 4 h reales) de **avisos** (dirección sin altura, barrio no oficial, verificación de más de 14 días, fuente
   que bloquea robots, km/minutos/coordenadas que no cierran). Solo lo grave sale de `curated-events.json` o
   `escapadas.ts`; lo demás se publica y se lista en el resumen diario para que el curador lo complete.
 - Costo: optativo. `free: true` / `pago: true` si la fuente lo dice; el monto nunca se guarda ni se muestra.
@@ -34,7 +34,7 @@ Decisiones reversibles tomadas por Claude bajo el mandato de `00_CLAUDE_AUTONOMO
   permisos y credenciales.
 - **Costo fuera del gate (corrección del dueño, 06/12 noche):** "si no sabemos si el plan es gratis o pago, no importa".
   Un plan sin costo informado se publica igual; `free: true` solo si la fuente dice gratis; nunca el precio. Lo que
-  siempre se controla: que esté abierto (fuente activa) y no vencido. El campo `pago` que se había sumado se sacó.
+  siempre se controla: que esté abierto (fuente activa) y no vencido. El campo `pago` queda como dato optativo ("si tiene datos de costos, mucho mejor"), nunca como requisito.
 - **Transición:** el gate completo rige para lo verificado desde el 07/12/2026. Aplicado hoy a todo, descartaría 33 de
   152 planes (25 sin hora en el horario, 5 sin dirección exacta, 4 vencidos, 3 duplicados), así que lo anterior sigue hasta su re-verificación (≤14 días).
 - **Dónde se publica:** la agenda curada sigue en `content/curated-events.json` (el sitio la lee directo y la combina con

@@ -58,8 +58,8 @@ Si la fuente trae el costo, mejor: `free: true` si es gratis y `pago: true` si c
 
 ## Qué descarta el Quality Gate y qué no (dueño, 06/12/2026)
 - **Descarta:** lo que ya terminó, lo repetido, la fuente que ya no existe (404/410 o dominio caído), datos rotos
-  (fechas inválidas) y escapadas a más de 4 h reales.
-- **Publica igual, con aviso en la corrida diaria:** sin hora, dirección sin altura, barrio no oficial, verificación
+  (fechas inválidas), plan sin hora de inicio (dueño, 06/12 noche) y escapadas a más de 4 h reales.
+- **Publica igual, con aviso en la corrida diaria:** dirección sin altura, barrio no oficial, verificación
   de más de 14 días, fuente que bloquea robots, km o minutos mal declarados. El curador lo completa en la próxima
   corrida; nunca se borra por eso.
 

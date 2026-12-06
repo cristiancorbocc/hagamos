@@ -3383,6 +3383,7 @@
     "lat": -34.63886,
     "lng": -58.36051,
     "free": null,
+    "pago": true,
     "start": "2026-12-05",
     "end": "2027-03-31",
     "recurring": true,

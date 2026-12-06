@@ -8,8 +8,8 @@
 //   5. Escapadas: distancia y tiempo reales ≤ 4 h desde el Obelisco (Nominatim + OSRM, en red, src/escapadas/qualityGate.ts).
 //   6. Sin duplicados contra content/events.json, la propia agenda curada y los lugares del sitio.
 // Dueño, 06/12/2026: "no quiero descartar ninguna actividad o plan disponible". Solo se DESCARTA lo que ya no está
-// disponible o sobra: terminado, repetido, fuente que ya no existe (404/410) o datos rotos. Todo lo demás (sin hora,
-// dirección sin altura, barrio no oficial, verificación vieja, fuente que bloquea robots) se PUBLICA igual con un
+// disponible o sobra: terminado, repetido, fuente que ya no existe (404/410), sin hora de inicio o datos rotos. Todo
+// lo demás (dirección sin altura, barrio no oficial, verificación vieja, fuente que bloquea robots) se PUBLICA igual con un
 // aviso para que el curador lo complete. Lo descartado no queda en borrador. Autocontenido con extensiones .ts: lo ejecuta Node directo.
 
 import { addDays, fromIso, titleKey, type AgendaEvent } from './importer.ts';
@@ -76,7 +76,8 @@ export function revisarPlan(e: AgendaEvent, otrosCurados: readonly AgendaEvent[]
   else if (e.fetchedAt < addDays(ctx.today, -VERIFICACION_DIAS) && ctx.vigencia !== false)
     f.push({ criterio: 'fecha', motivo: `verificado hace más de ${VERIFICACION_DIAS} días: re-verificar`, aviso: true });
   if (ctx.vigencia !== false && ISO.test(e.end) && e.end < ctx.today) f.push({ criterio: 'fecha', motivo: 'ya terminó' });
-  if (!TIENE_HORA.test(e.schedule)) f.push({ criterio: 'fecha', motivo: `horario sin hora confirmada: "${e.schedule}"`, aviso: true });
+  // Sin hora de inicio se descarta (dueño, 06/12 noche: "sólo descarta los que [no] tiene hora de inicio").
+  if (!TIENE_HORA.test(e.schedule)) f.push({ criterio: 'fecha', motivo: `sin hora de inicio: "${e.schedule}"` });
   if (e.recurring && !(e.weekdays && e.weekdays.length > 0)) f.push({ criterio: 'fecha', motivo: 'cartelera sin días de la semana', aviso: true });
   if (e.days?.some((d) => d < e.start || d > e.end)) f.push({ criterio: 'fecha', motivo: 'days fuera de start/end' });
 

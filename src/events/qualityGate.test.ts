@@ -62,15 +62,14 @@ describe('Quality Gate de la curaduría', () => {
     expect(criterios({ ...bueno, address: 'Avenida de Mayo' })).toContain('ubicacion');
   });
 
-  it('nunca descarta un plan disponible: sin hora, sin altura o barrio raro se publica con aviso (dueño, 06/12)', () => {
+  it('sin altura o barrio raro se publica con aviso; sin hora de inicio se descarta (dueño, 06/12)', () => {
     const sinHora = { ...bueno, id: 'cur-sin-hora', title: 'Plan sin horario', schedule: 'Jueves' };
     const sinAltura = { ...bueno, id: 'cur-sin-altura', title: 'Plan sin altura', address: 'Avenida de Mayo', barrio: 'CABA' };
     const terminado = { ...bueno, id: 'cur-terminado', title: 'Plan terminado', start: '2026-11-01', end: '2026-12-01' };
     const r = filtrarCurados([bueno, sinHora, sinAltura, terminado, { ...bueno, id: 'cur-repetido' }], ctx);
-    expect(r.aprobados.map((e) => e.id)).toEqual(['cur-jazz-prueba', 'cur-sin-hora', 'cur-sin-altura']);
-    expect(r.descartados.map((d) => d.event.id)).toEqual(['cur-terminado', 'cur-repetido']);
-    expect(r.avisos.map((a) => a.event.id)).toEqual(['cur-sin-hora', 'cur-sin-altura']);
-    expect(filtrarCurados([sinHora], ctx, true).descartados).toHaveLength(0);
+    expect(r.aprobados.map((e) => e.id)).toEqual(['cur-jazz-prueba', 'cur-sin-altura']);
+    expect(r.descartados.map((d) => d.event.id)).toEqual(['cur-sin-hora', 'cur-terminado', 'cur-repetido']);
+    expect(r.avisos.map((a) => a.event.id)).toEqual(['cur-sin-altura']);
   });
 
   it('lee bien el estado de una fuente', () => {
