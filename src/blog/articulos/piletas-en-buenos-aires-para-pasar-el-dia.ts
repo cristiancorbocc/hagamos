@@ -7,9 +7,9 @@ import type { Post } from '../posts';
 //   (apertura el 05/01/2026 y turnos con miBA). Al 02/12/2026 la Ciudad no anunció la temporada 2026-2027.
 const post: Post = {
   slug: 'piletas-en-buenos-aires-para-pasar-el-dia',
-  title: 'Piletas en Buenos Aires para pasar el día: temporada 2026-2027',
+  title: 'Piletas en Buenos Aires 2026-2027: Parque Norte y la Ciudad',
   description:
-    'Dónde hay pileta para pasar el día en la Ciudad de Buenos Aires: Parque Norte ya abrió y los 12 natatorios públicos, con direcciones, precios y turnos.',
+    'Piletas para pasar el día en Buenos Aires: Parque Norte abre hasta el 28/02/2027 y los 12 natatorios públicos de la Ciudad, con direcciones, precios y turnos.',
   published: '2026-12-02',
   verified: '2026-12-02',
   sources: [

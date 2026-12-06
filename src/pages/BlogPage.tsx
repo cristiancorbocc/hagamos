@@ -28,6 +28,7 @@ import { postCover } from '../photos/covers';
 import { CardPhoto } from '../components/CardPhoto';
 import { ShareGuide } from '../components/ShareGuide';
 import { Link } from '../router';
+import { withGlance } from '../blog/glance';
 import { useAppState } from '../state/AppState';
 
 const DATE_FMT = new Intl.DateTimeFormat('es-AR', { day: 'numeric', month: 'long', year: 'numeric', timeZone: 'UTC' });
@@ -252,7 +253,8 @@ function PostCard({ post: p, headingLevel = 2, ev }: { post: Post; headingLevel?
   );
 }
 
-function PostView({ post }: { post: Post }) {
+function PostView({ post: raw }: { post: Post }) {
+  const post = withGlance(raw);
   const { half, end } = useReadTracking(post);
   const middle = Math.floor(post.blocks.length / 2);
   // El primer párrafo responde la pregunta: va arriba, antes del índice.

@@ -20,6 +20,11 @@ for (const page of pages) {
   writeFileSync(target, html);
 }
 
+// Atajos cortos (/hoy, /finde, /gratis): la misma página, con canonical a la ruta de la agenda (no compiten entre sí).
+for (const [alias, target] of Object.entries(server.LANDING_ALIASES)) {
+  writeFileSync(join(dist, `${alias.slice(1)}.html`), readFileSync(join(dist, `${target.slice(1)}.html`)));
+}
+
 const today = new Date().toISOString().slice(0, 10);
 
 // Vista previa de /agenda/este-finde con los planes gratis del finde (se regenera en cada build).

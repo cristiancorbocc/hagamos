@@ -13,7 +13,7 @@ import { AGE_BANDS, agesLabel } from '../domain/labels';
 import { AGE_INFO, FAMILY_FAQ, FAMILY_PATH, agePath, familyPlans } from '../family/family';
 import { FINDE_OG_PATH } from '../events/findeOg';
 import { FECHAS, MINIMO_ACTIVIDADES, fechaLanding, fechasCercanas } from '../events/fechas';
-import { LANDINGS, type Landing } from '../events/landings';
+import { LANDINGS, datedLanding, weekendLabel, type Landing } from '../events/landings';
 import { landingSummary } from '../events/landingSummary';
 import { eventSummary } from '../events/eventSummary';
 import { eventPhoto } from '../photos/eventPhoto';
@@ -24,7 +24,7 @@ import { RECORRIDOS, RECORRIDOS_PATH, recorridoPath } from '../places/recorridos
 import { ESCAPADAS, ESCAPADAS_PATH, escapadaFaq, escapadaPath, escapadasPorDistancia, tiempoLabel } from '../escapadas/escapadas';
 import { ESCAPADAS_FAQ } from '../pages/EscapadasPage';
 import { monthEvents, monthName, monthPath, monthSlug, monthSummary, monthsFor } from '../events/month';
-import { barrioSlug, zoneOf } from '../events/zones';
+import { barrioOf, barrioSlug, zoneOf } from '../events/zones';
 import { VISIT_FAQ, VISIT_PATH } from '../visit/visit';
 import { SALIDA_DESCRIPTION, SALIDA_FAQ, SALIDA_PATH, SALIDA_TITLE } from '../events/salidaPage';
 import { PLACES, PLACES_PATH, barrioPath, placeMapUrl, placePath, placePhotoSrc } from '../places/places';
@@ -37,6 +37,8 @@ import { LEGAL_PAGES, type LegalSlug } from '../pages/LegalPages';
 import { EN_DESCRIPTION, EN_FAQ, EN_PATH, EN_PLACES_DESCRIPTION, EN_PLACES_TITLE, EN_TITLE, enPlaceFaq } from '../pages/EnglishPage';
 import { EN_PLACES, EN_PLACE_IDS, EN_PLACES_PATH, enPlacePath } from '../places/en';
 import { FAQ } from './faq';
+import { PLACE_SEO_TITLES } from './quickWins';
+import { INTENCIONES, MIN_PLANES, PLANES_PATH, planCount, planFaq, planPath, planSets } from '../planes/planes';
 import { postCover } from '../photos/covers';
 
 import type { Organization, Thing, WithContext } from 'schema-dts';
@@ -147,7 +149,7 @@ function placeDetailPages(): PageMeta[] {
     return {
       path: placePath(p.id),
       file: `lugares/${p.id}.html`,
-      title: seoTitle([`${p.name}: qué es, qué hacer y cómo llegar`, `${p.name}: qué hacer y cómo llegar`], SITE_NAME),
+      title: seoTitle([...(PLACE_SEO_TITLES[p.id] ?? []), `${p.name}: qué es, qué hacer y cómo llegar`, `${p.name}: qué hacer y cómo llegar`], SITE_NAME),
       description: clip(`${p.why} ${p.free ? 'Gratis.' : ''} En ${p.barrio}, Buenos Aires: consejos, qué hay cerca y cómo llegar.`.replace(/\s+/g, ' ')),
       type: 'website' as const,
       ...(EN_PLACES[p.id] ? { alternates: { 'es-AR': placePath(p.id), en: enPlacePath(p.id), 'x-default': placePath(p.id) } } : {}),
@@ -362,6 +364,13 @@ export function howToLd(m: Mission): JsonLd {
 }
 
 /** Actividad de la agenda oficial como schema.org Event, con la fuente original como URL. */
+/** "La ratonera en Teatro Liceo: fechas y horarios", del más completo al más corto. */
+export function eventSeoTitles(e: AgendaEvent): string[] {
+  const t = displayTitle(e.title);
+  const venue = e.venue ? e.venue.split(' · ')[0]!.trim() : '';
+  return [...(venue && !t.toLowerCase().includes(venue.toLowerCase()) ? [`${t} en ${venue}: fechas y horarios`] : []), `${t}: fechas y horarios`, t];
+}
+
 export function eventLd(e: AgendaEvent): JsonLd {
   const ld: JsonLd = {
     '@context': 'https://schema.org',
@@ -390,7 +399,7 @@ export function eventLd(e: AgendaEvent): JsonLd {
       ...(e.lat !== null && e.lng !== null ? { geo: { '@type': 'GeoCoordinates', latitude: e.lat, longitude: e.lng } } : {}),
     },
   };
-  if (e.description) ld.description = e.description;
+  ld.description = e.description || eventSummary(e, todayInBuenosAires()).text;
   if (e.free === true) ld.isAccessibleForFree = true;
   return ld;
 }
@@ -545,7 +554,7 @@ function landingPages(events: readonly AgendaEvent[], today: string): PageMeta[]
   // existe (la ruta es fija) pero no se indexa, para no publicar una página flaca.
   const cercanas = new Set(fechasCercanas(today).map((x) => x.fecha.slug));
   const fechas = FECHAS.map((f) => fechaLanding(f, today)).filter((l): l is Landing => l !== null);
-  return [...LANDINGS, ...fechas].map<PageMeta>((l) => {
+  return [...LANDINGS.map((l) => datedLanding(l, today)), ...fechas].map<PageMeta>((l) => {
     const list = filterEvents(events, l.when, today, l.free === true).filter((e) => !l.zone || zoneOf(e) === l.zone);
     const summary = landingSummary(l, events, today);
     return {
@@ -564,6 +573,62 @@ function landingPages(events: readonly AgendaEvent[], today: string): PageMeta[]
       ...(l.fecha && (!cercanas.has(l.fecha.slug) || list.length < MINIMO_ACTIVIDADES) ? { listed: false, noindex: true } : { listed: true }),
     };
   });
+}
+
+/** /planes/<barrio>-<intención>: solo las combinaciones con 4 planes o más en este build (y el índice /planes). */
+function planPages(events: readonly AgendaEvent[], today: string): PageMeta[] {
+  const sets = planSets(events, today);
+  if (sets.length === 0) return [];
+  const detail = sets.map<PageMeta>((s) => {
+    const info = INTENCIONES[s.intencion];
+    const path = planPath(s.barrio, s.intencion);
+    const n = planCount(s);
+    const items = [
+      ...s.places.map((p) => ({ url: absoluteUrl(placePath(p.id)), name: p.name })),
+      ...s.events.map((e) => ({ url: absoluteUrl(`/agenda/${e.id}`), name: displayTitle(e.title) })),
+    ];
+    return {
+      path,
+      file: `${path.slice(1)}.html`,
+      title: seoTitle([info.seoTitle(s.barrio, n), info.title(s.barrio)], SITE_NAME),
+      description: clip(info.lead(s.barrio, s.places.length, s.events.length)),
+      type: 'website' as const,
+      jsonLd: [
+        {
+          '@context': 'https://schema.org',
+          '@type': 'CollectionPage',
+          name: info.title(s.barrio),
+          url: absoluteUrl(path),
+          inLanguage: 'es-AR',
+          mainEntity: { '@type': 'ItemList', numberOfItems: items.length, itemListElement: items.map((x, i) => ({ '@type': 'ListItem', position: i + 1, url: x.url, name: x.name })) },
+        },
+        faqLd(planFaq(s).map((f) => ({ question: f.q, answer: f.a }))),
+        crumbsLd([['Planes por barrio', PLANES_PATH], [info.title(s.barrio), path]]),
+      ],
+      listed: true,
+    };
+  });
+  return [
+    {
+      path: PLANES_PATH,
+      file: 'planes.html',
+      title: seoTitle('Planes por barrio en Buenos Aires: gratis, con lluvia y más', SITE_NAME),
+      description: clip(`Qué hacer gratis, si llueve, con chicos o de noche en cada barrio de Buenos Aires: ${sets.length} listas armadas con lugares verificados y la agenda vigente.`),
+      type: 'website' as const,
+      jsonLd: [
+        {
+          '@context': 'https://schema.org',
+          '@type': 'ItemList',
+          name: 'Planes por barrio en Buenos Aires',
+          numberOfItems: sets.length,
+          itemListElement: sets.map((s, i) => ({ '@type': 'ListItem', position: i + 1, url: absoluteUrl(planPath(s.barrio, s.intencion)), name: INTENCIONES[s.intencion].title(s.barrio) })),
+        },
+        crumbsLd([['Planes por barrio', PLANES_PATH]]),
+      ],
+      listed: true,
+    },
+    ...detail,
+  ];
 }
 
 /** Qué hacer en el mes actual y en el siguiente (/agenda/diciembre-2026), si hay actividades. */
@@ -698,6 +763,7 @@ export function seoPages(
     ...familyPages(missions),
     ...landingPages(events, today),
     ...monthPages(events, today),
+    ...planPages(events, today),
     ...presentCategories(events).map<PageMeta>((c) => {
       const list = events.filter((e) => e.category === c);
       return {
@@ -715,7 +781,8 @@ export function seoPages(
     ...events.map<PageMeta>((e) => ({
       path: `/agenda/${e.id}`,
       file: `agenda/${e.id}.html`,
-      title: seoTitle(displayTitle(e.title), 'Agenda', SITE_NAME),
+      // Las búsquedas que llegan a una actividad piden sala y horario ("la ratonera teatro liceo horarios").
+      title: seoTitle(eventSeoTitles(e), SITE_NAME),
       description: clip(eventSummary(e, today).text),
       type: 'article',
       jsonLd: [
@@ -1007,6 +1074,9 @@ export function llmsTxt(missions: readonly Mission[], events: readonly AgendaEve
   const family = familyPlans(missions);
   const ideas = missions.filter((m) => !family.includes(m)).map(line).join('\n');
   const sources = [...new Set(events.map((e) => `${e.sourceName} (${e.sourceLicense})`))].join('; ');
+  const today = todayInBuenosAires();
+  const weekend = filterEvents(events, 'weekend', today).slice(0, 25);
+  const planes = planSets(events, today);
   const categories = presentCategories(events)
     .map((c) => `- [${CATEGORY_INFO[c].label}](${absoluteUrl(categoryPath(c))}): ${events.filter((e) => e.category === c).length} actividades vigentes.`)
     .join('\n');
@@ -1016,6 +1086,13 @@ export function llmsTxt(missions: readonly Mission[], events: readonly AgendaEve
     `> ${SITE_DESCRIPTION}`,
     '',
     'Guía de entretenimiento de Buenos Aires para residentes y turistas: agenda diaria con fuentes oficiales, guías con datos verificados, lugares y planes armados. En español rioplatense (es-AR). No requiere registro. Las recomendaciones se eligen con reglas fijas según público (pareja, amigos, grupo o familia con chicos por edad), tiempo, presupuesto, energía y lugar. Ningún plan obliga a gastar salvo que se elija presupuesto flexible.',
+    '',
+    '## Qué resuelve',
+    '',
+    '- Qué hacer hoy, este finde o en una fecha, gratis o pago, por barrio y zona, con la fuente oficial de cada actividad.',
+    '- Lugares verificados (museos, parques, bares notables, comida, música, milongas) con barrio, cómo llegar y qué hay cerca a pie.',
+    '- Planes por barrio según el día (gratis, con lluvia, con chicos, de noche) y escapadas a menos de 4 horas en auto.',
+    '- Sin precios ni horarios garantizados: cambian seguido y cada página manda a confirmarlos en la fuente.',
     '',
     '## Páginas',
     '',
@@ -1057,8 +1134,42 @@ export function llmsTxt(missions: readonly Mission[], events: readonly AgendaEve
     `- [Guías](${absoluteUrl('/api/guias.json')}): artículos del blog por tema.`,
     '',
     ...(events.length > 0
-      ? ['## Agenda por momento, precio y zona', '', LANDINGS.map((l) => `- [${l.title}](${absoluteUrl(l.path)}): ${l.description}`).join('\n'), '']
+      ? ['## Agenda por momento, precio y zona', '', LANDINGS.map((l) => datedLanding(l, today)).map((l) => `- [${l.title}](${absoluteUrl(l.path)}): ${l.description}`).join('\n'), '']
       : []),
+    ...(weekend.length > 0
+      ? [
+          `## Este finde en Buenos Aires (${weekendLabel(today)})`,
+          '',
+          'Actividades vigentes este fin de semana, con su fuente oficial en cada página. Confirmá días y horarios en la fuente.',
+          '',
+          weekend.map((e) => `- [${displayTitle(e.title)}](${absoluteUrl(`/agenda/${e.id}`)}): ${[e.category, e.venue ? e.venue.split(' · ')[0] : '', barrioOf(e), e.free === true ? 'gratis' : ''].filter(Boolean).join(' · ')}.`).join('\n'),
+          '',
+        ]
+      : []),
+    ...(planes.length > 0
+      ? [
+          '## Planes por barrio (gratis, si llueve, con chicos, de noche)',
+          '',
+          `Listas armadas con los lugares de la guía y la agenda vigente; solo se publica la combinación con ${MIN_PLANES} planes o más. Índice: ${absoluteUrl(PLANES_PATH)}`,
+          '',
+          planes.map((x) => `- [${INTENCIONES[x.intencion].title(x.barrio)}](${absoluteUrl(planPath(x.barrio, x.intencion))}): ${planCount(x)} planes.`).join('\n'),
+          '',
+        ]
+      : []),
+    '## Barrios',
+    '',
+    Object.keys(BARRIO_INTROS)
+      .map((b) => `- [Qué hacer en ${b}](${absoluteUrl(barrioPath(barrioSlug(b)))}): ${clip(BARRIO_INTROS[b]!, 200)}`)
+      .join('\n'),
+    '',
+    '## Escapadas cerca de Buenos Aires',
+    '',
+    `Distancia y tiempo en auto por ruta desde el Obelisco (OpenStreetMap), sin tránsito. Índice con tabla comparativa: ${absoluteUrl(ESCAPADAS_PATH)}`,
+    '',
+    escapadasPorDistancia()
+      .map((e) => `- [${e.nombre}](${absoluteUrl(escapadaPath(e.slug))}): ${e.km} km, ${tiempoLabel(e.minutos)} en auto. ${e.lead}`)
+      .join('\n'),
+    '',
     ...(categories ? ['## Agenda por categoría', '', categories, ''] : []),
     '## Planes',
     '',

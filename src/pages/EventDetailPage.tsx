@@ -1,4 +1,5 @@
-import { Fragment } from 'react';
+import { Fragment, Suspense, lazy } from 'react';
+import { ssrComponents } from '../ssrComponents';
 import { EventActions } from '../components/EventActions';
 import { BrandPlaca } from '../components/BrandPlaca';
 import { CardPhoto } from '../components/CardPhoto';
@@ -10,6 +11,8 @@ import { eventTimeLine } from '../events/times';
 import { todayInBuenosAires, type AgendaEvent } from '../events/importer';
 import { zoneOf } from '../events/zones';
 import { Link, useRouter } from '../router';
+
+const LazyEventNearby = lazy(() => import('./EventNearby').then((m) => ({ default: m.EventNearby })));
 
 /** Página propia de una actividad: lo que se comparte por WhatsApp trae gente al sitio, no a la fuente. */
 export function EventDetailPage({ id, events = AGENDA_EVENTS, now }: { id: string; events?: readonly AgendaEvent[]; now?: Date }) {
@@ -30,6 +33,7 @@ export function EventDetailPage({ id, events = AGENDA_EVENTS, now }: { id: strin
     );
   }
 
+  const Nearby = ssrComponents.EventNearby ?? LazyEventNearby;
   const zone = zoneOf(e);
   const photo = eventPhoto(e, AGENDA_EVENTS);
   const nextTime = eventTimeLine(e, nextDate(e, today), today);
@@ -83,6 +87,10 @@ export function EventDetailPage({ id, events = AGENDA_EVENTS, now }: { id: strin
       {e.description && <p>{e.description}</p>}
 
       <EventActions event={e} />
+
+      <Suspense fallback={null}>
+        <Nearby event={e} />
+      </Suspense>
 
       <section className="agenda-faq" aria-labelledby="event-faq-title">
         <h2 id="event-faq-title">Preguntas frecuentes</h2>

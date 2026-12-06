@@ -1,5 +1,6 @@
 import { useState } from 'react';
 import './EscapadasPage.css';
+import { DataTable } from '../components/DataTable';
 import { PageHeading } from '../components/PageHeading';
 import { PedirFoto } from '../components/PedirFoto';
 import { guideShareUrl } from '../components/ShareGuide';
@@ -56,6 +57,22 @@ const lejania = (a: Escapada, b: Escapada) => Math.hypot(a.coords[0] - b.coords[
 export const vecinas = (e: Escapada, n = 3) => ESCAPADAS.filter((x) => x.slug !== e.slug).sort((a, b) => lejania(e, a) - lejania(e, b)).slice(0, n);
 
 const PLACA_TONOS = ['amarillo', 'carbon', 'crema'] as const;
+
+const idealPara = (e: Escapada) => e.duracion.map((d) => DURACION_LABEL[d].replace('Para el ', '')).join(', ');
+
+/** Tabla comparativa con datos duros (distancia y tiempo por ruta desde el Obelisco, OpenStreetMap). Sin precios ni horarios. */
+function Comparativa({ lista, caption }: { lista: readonly Escapada[]; caption: string }) {
+  return (
+    <DataTable
+      caption={caption}
+      head={['Destino', 'Partido', 'Distancia', 'En auto', 'Ideal para', 'Con chicos', 'Agua']}
+      rows={lista.map((e) => ({
+        key: e.slug,
+        cells: [<Link to={escapadaPath(e.slug)}>{e.nombre}</Link>, e.partido, `${e.km} km`, tiempoLabel(e.minutos), idealPara(e), e.chicos ? 'Sí' : '—', e.agua ? (e.agua === 'laguna' ? 'Laguna' : 'Río') : '—'],
+      }))}
+    />
+  );
+}
 
 const fecha = (iso: string) => new Date(`${iso}T12:00:00-03:00`).toLocaleDateString('es-AR', { day: 'numeric', month: 'long', year: 'numeric' });
 const host = (url: string) => new URL(url).hostname.replace(/^www\./, '');
@@ -188,6 +205,8 @@ function Detail({ e }: { e: Escapada }) {
           </ul>
         </>
       )}
+      <h2 className="section-title">Cómo se compara con otras escapadas cerca</h2>
+      <Comparativa lista={[e, ...vecinas(e)]} caption={`${e.nombre} y escapadas vecinas: distancia y tiempo desde el Obelisco`} />
       <h2 className="section-title">Otras escapadas cerca de {e.nombre}</h2>
       <ul className="escapada-grid escapada-grid--vecinas">
         {vecinas(e).map((x) => (
@@ -232,6 +251,10 @@ export function EscapadasPage({ slug }: { slug?: string }) {
       <p className="lead lead--small">
         {ESCAPADAS.length} planes a menos de 4 horas en auto para el día, el finde o el finde largo: pueblos con asado y campo, lagunas, el Delta y lugares para hacer algo distinto.
       </p>
+      <p className="escapada-resumen">
+        En resumen: la más cerca es {escapadasPorDistancia()[0]!.nombre} ({tiempoLabel(escapadasPorDistancia()[0]!.minutos)} en auto); {ESCAPADAS.filter((x) => x.duracion.includes('dia')).length} sirven para ir y volver en el día, {ESCAPADAS.filter((x) => x.agua).length} tienen laguna o río y{' '}
+        {ESCAPADAS.filter((x) => x.chicos).length} van bien con chicos. Distancia y tiempo son por ruta desde el Obelisco, sin tránsito.
+      </p>
       <div className="button-row chip-row escapada-filtros" role="group" aria-label="Filtrar escapadas">
         {FILTROS.map((f) => (
           <button key={f.id} type="button" className="day day--preset" aria-pressed={filtro === f.id} onClick={() => setFiltro(f.id)}>
@@ -247,6 +270,8 @@ export function EscapadasPage({ slug }: { slug?: string }) {
           <Tarjeta key={e.slug} e={e} />
         ))}
       </ul>
+      <h2 className="section-title">Todas las escapadas, de un vistazo</h2>
+      <Comparativa lista={escapadasPorDistancia()} caption="Escapadas cerca de Buenos Aires: distancia, tiempo en auto y para qué sirve cada una" />
       <h2 className="section-title">Preguntas frecuentes</h2>
       {ESCAPADAS_FAQ.map((f) => (
         <section key={f.q} className="escapada-faq">

@@ -13,7 +13,7 @@ import {
   type ReactNode,
 } from 'react';
 import { FECHA_PATHS } from './events/fechas';
-import { LANDINGS } from './events/landings';
+import { LANDINGS, LANDING_ALIASES } from './events/landings';
 import { monthFromSlug } from './events/month';
 
 interface RouterValue {
@@ -86,7 +86,7 @@ export function Link({ to, onClick, children, ...rest }: LinkProps) {
   );
 }
 
-const LANDING_PATHS = new Set([...LANDINGS.map((l) => l.path), ...FECHA_PATHS]);
+const LANDING_PATHS = new Set([...LANDINGS.map((l) => l.path), ...FECHA_PATHS, ...Object.keys(LANDING_ALIASES)]);
 
 export type Route =
   | { name: 'home' }
@@ -105,6 +105,7 @@ export type Route =
   | { name: 'quiz' }
   | { name: 'recorridos'; slug?: string }
   | { name: 'escapadas'; slug?: string }
+  | { name: 'planes'; slug?: string }
   | { name: 'visit' }
   | { name: 'salida' }
   | { name: 'places'; id?: string; barrio?: string; tipo?: string }
@@ -131,6 +132,9 @@ export function matchRoute(path: string): Route {
   if (clean === '/recorridos') return { name: 'recorridos' };
   const recorrido = /^\/recorridos\/([a-z0-9-]+)$/.exec(clean);
   if (recorrido?.[1]) return { name: 'recorridos', slug: recorrido[1] };
+  if (clean === '/planes') return { name: 'planes' };
+  const plan = /^\/planes\/([a-z0-9-]+)$/.exec(clean);
+  if (plan?.[1]) return { name: 'planes', slug: plan[1] };
   if (clean === '/escapadas') return { name: 'escapadas' };
   const escapada = /^\/escapadas\/([a-z0-9-]+)$/.exec(clean);
   if (escapada?.[1]) return { name: 'escapadas', slug: escapada[1] };

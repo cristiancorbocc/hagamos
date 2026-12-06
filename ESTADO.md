@@ -27,6 +27,7 @@ Horas de Buenos Aires (UTC−3).
 
 ## Cambios recientes (lo último arriba)
 
+- 06/12: tráfico orgánico y retención: 37 landings `/planes/<barrio>-<intención>` (gratis, lluvia, con chicos, de noche; solo con 4+ planes) + índice `/planes`; fecha real en título y h1 de hoy/finde/gratis y atajos `/hoy`, `/finde`, `/gratis`; 10 quick wins de Search Console (títulos de actividades "en Sala: fechas y horarios", 8 lugares, 3 guías; detalle en `content/seo/prioridades.md`); `llms.txt` con agenda del finde, planes, barrios y escapadas; tablas comparativas en escapadas y "De un vistazo" en 12 guías; botón "Mandar al grupo por WhatsApp" con nombre, barrio, precio/GRATIS, horario y link; "Combinar con algo cerca" (≤15 min a pie) en lugares y actividades.
 - 06/12: la prueba de curaduría pasó al sitio: 3 actividades en la agenda (Proa "Industria", Lamisovski Trío y
   "El prisionero de Zenda" en el Recoleta), 5 escapadas nuevas (Ciervo de los Pantanos, Gualeguaychú y su carnaval,
   Rosario, Colón, Morea y la Fiesta del Lechón; ya son 18) y 3 lugares (Smart Plaza Parque Patricios, Patio de los
@@ -103,3 +104,4 @@ Horas de Buenos Aires (UTC−3).
    informen la cuota 40/40/20 y los minutos OSRM.
 4. Mirar que los 8 turnos de redes de mañana salgan a horario con el Worker y el respaldo nuevo.
 5. Seguir sumando 10–15 lugares por día hasta la meta 10x (750).
+6. 20/12: medir en Search Console los 10 quick wins y las páginas `/planes` (impresiones, CTR, posición) y ajustar títulos.

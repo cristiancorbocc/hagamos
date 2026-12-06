@@ -22,8 +22,8 @@ export function EventActions({ event: e, compact = false }: { event: AgendaEvent
           {external}
         </span>
       </a>
-      <a className={compact ? 'btn btn--secondary btn--small' : 'btn btn--secondary'} href={eventWhatsappUrl(e)} target="_blank" rel="noopener noreferrer" data-ev="share" data-ev-type="event" data-ev-id={e.id} data-ev-label="whatsapp">
-        WhatsApp
+      <a className={compact ? 'btn btn--secondary btn--small' : 'btn btn--primary'} href={eventWhatsappUrl(e)} target="_blank" rel="noopener noreferrer" data-ev="share" data-ev-type="event" data-ev-id={e.id} data-ev-label="whatsapp">
+        {compact ? 'WhatsApp' : 'Mandar al grupo por WhatsApp'}
         <span className="visually-hidden">
           : mandar “{title}”{external}
         </span>

@@ -14,6 +14,7 @@ import { PLACES } from '../places/places';
 import { TYPE_PAGES } from '../places/typePages';
 import { EN_PLACE_IDS } from '../places/en';
 import { AGENDA_EVENTS } from '../events/agenda';
+import { PLANES_PATH, planPath, planSets } from '../planes/planes';
 
 const PLACE_PAGES = [
   ...PLACES.map((p) => [`/lugares/${p.id}`, `lugares/${p.id}.html`]),
@@ -22,6 +23,9 @@ const PLACE_PAGES = [
   ['/en/places', 'en/places.html'],
   ...EN_PLACE_IDS.map((id) => [`/en/places/${id}`, `en/places/${id}.html`]),
 ];
+/** Landings /planes/<barrio>-<intención> que salen solo con los lugares (sin agenda): índice + una por combinación. */
+const PLAN_SETS = planSets([]);
+const PLAN_PAGES = PLAN_SETS.length > 0 ? [[PLANES_PATH, 'planes.html'], ...PLAN_SETS.map((s) => [planPath(s.barrio, s.intencion), `${planPath(s.barrio, s.intencion).slice(1)}.html`])] : [];
 const TAGS_USED = BLOG_TAG_IDS.filter((t) => POSTS.some((p) => p.status === 'published' && (p.lang ?? 'es') === 'es' && p.tags?.includes(t)));
 import { FAQ } from './faq';
 import {
@@ -91,6 +95,7 @@ describe('páginas y metadatos', () => {
       ['/blog', 'blog.html'],
       ...POSTS.filter((p) => p.status === 'published').map((p) => [postPath(p.slug), `blog/${p.slug}.html`]),
       ...TAGS_USED.map((t) => [`/blog/tema/${t}`, `blog/tema/${t}.html`]),
+      ...PLAN_PAGES,
       ['/idea/idea-x', 'idea/idea-x.html'],
       ['/guardadas', 'guardadas.html'],
       ['/quienes-somos', 'quienes-somos.html'],
@@ -159,7 +164,7 @@ describe('archivos para buscadores', () => {
   it('sitemap con todas las páginas listadas', () => {
     const xml = sitemapXml(seoPages([mission]), '2026-11-10');
     expect(xml).toContain(`<loc>${SITE_URL}/idea/idea-x</loc>`);
-    expect(xml.match(/<url>/g)).toHaveLength(8 + POSTS.filter((p) => p.status === 'published').length + TAGS_USED.length + PLACE_PAGES.length + 8 + RECORRIDOS.length + 1 + ESCAPADAS.length);
+    expect(xml.match(/<url>/g)).toHaveLength(8 + POSTS.filter((p) => p.status === 'published').length + TAGS_USED.length + PLACE_PAGES.length + 8 + RECORRIDOS.length + 1 + ESCAPADAS.length + PLAN_PAGES.length);
   });
 
   it('llms.txt enumera las ideas con enlace', () => {

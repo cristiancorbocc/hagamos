@@ -2,9 +2,9 @@ import type { Post } from '../posts';
 
 const post: Post = {
   slug: 'que-hacer-en-pareja-en-buenos-aires',
-  title: 'Qué hacer en pareja en Buenos Aires: planes para salir de la rutina',
+  title: 'Planes en pareja en Buenos Aires: ideas originales para salir',
   description:
-    'Ideas para una cita o una tarde en pareja en Buenos Aires: paseos lindos, cultura, planes en casa y la agenda de la semana, sin gasto obligatorio.',
+    'Planes en pareja en Buenos Aires para salir de la rutina: citas originales, paseos, cultura, planes en casa y la agenda de la semana, sin gasto obligatorio.',
   published: '2026-11-30',
   status: 'published',
   query: 'qué hacer en pareja en buenos aires',

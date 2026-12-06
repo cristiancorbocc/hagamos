@@ -2,7 +2,28 @@
 
 La arma el agente `analista-seo-geo` (lunes y jueves) y la ejecuta la rutina diaria. Ordenada por visitas esperadas.
 
-## 2026-12-03 (jueves)
+## 2026-12-06 (domingo): quick wins con el primer dato de Search Console
+
+Datos: 05/11 al 03/12 (`content/analytics/latest.json`). Pocas impresiones todavía (máx. 33 por página), así que la
+apuesta es responder la búsqueda exacta en título y h1 de las páginas que ya aparecen entre la posición 6 y la 70.
+
+| # | Página | Búsqueda (posición) | Qué se hizo (06/12) |
+|---|---|---|---|
+| 1 | Todas las actividades (`/agenda/<id>`) | "la ratonera teatro liceo horarios" (10), "lo que el rio hace teatro" (10,7), "hot wheels city experience" (10), "la casa de bluey" (10) | Título "Obra en Sala: fechas y horarios"; JSON-LD Event siempre con descripción |
+| 2 | `/blog/piletas-en-buenos-aires-para-pasar-el-dia` (33 impr., pos. 8, 1 clic) | "parque norte piletas cuando abren" (12), "temporada de pileta 2027" (9) | Título "Piletas en Buenos Aires 2026-2027: Parque Norte y la Ciudad" y descripción con la fecha de cierre |
+| 3 | `/blog/que-hacer-en-pareja-en-buenos-aires` (24 impr., pos. 67) | "planes en pareja originales", "planes para salir en pareja" (38) | Título y h1 "Planes en pareja en Buenos Aires: ideas originales para salir" |
+| 4 | `/blog/planes-con-amigos-sin-gastar-en-buenos-aires` (18 impr., pos. 32) | "planes sin gastar dinero" (19,5), "planes para salir con amigos" (19) | Título "…sin gastar plata…" y descripción con "sin gastar dinero" |
+| 5 | `/agenda/hoy` (7 impr., pos. 41) | "que hacer hoy en caba" (59), "que hacer hoy en bsas" (30) | Fecha real en título y h1; atajo `/hoy` |
+| 6 | `/lugares/mercado-san-telmo` (pos. 16,8) | "mercado de san telmo" (16,3) | Título "Mercado de San Telmo: qué comer, qué ver y cómo llegar" |
+| 7 | `/lugares/club-del-escape` (pos. 31) | "club del escape palermo" (11), "escape room palermo" (33) | Título "Club del Escape: escape rooms en Palermo y Colegiales" |
+| 8 | `/lugares/rosedal` (pos. 28) | "rosedal de palermo" (7), "el rosedal" (32) | Título "El Rosedal de Palermo: qué ver, lagos y cómo llegar" |
+| 9 | `/lugares/feria-san-telmo` (pos. 42) | "feria san telmo" (20), "feria san telmo horario" (61) | Título "Feria de San Telmo: los domingos en Defensa…" (el día está en la ficha; la hora no se publica) |
+| 10 | `/lugares/palermo-soho`, `/lugares/la-catedral-club`, `/lugares/centro-cultural-recoleta`, `/lugares/la-biela` | "plaza serrano palermo como llegar" (37), "che catedral" (11), "centro recoleta" (41,5), "la biela buenos aires" (59) | Títulos con la búsqueda exacta (`src/seo/quickWins.ts`) |
+
+Además: 37 landings nuevas `/planes/<barrio>-<intención>` enlazadas desde cada barrio, `/lugares` y `llms.txt`.
+**Medir el 20/12:** CTR y posición de estas 10 en Search Console; si una no se movió, probar otra variante de título.
+
+
 
 **Cómo viene la meta:** 44 sesiones en lo que va de diciembre (39 directas, 3 de redes, 2 sin asignar), 0 orgánicas de Google.
 El ritmo de 7 días es 22 por día y la proyección del mes es 682, contra las 3.447 por día que harían falta para 100.000.

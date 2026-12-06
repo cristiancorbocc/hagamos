@@ -34,6 +34,7 @@ const LazyEnglish = lazy(() => import('./pages/EnglishPage').then((m) => ({ defa
 const LazyMap = lazy(() => import('./pages/MapPage').then((m) => ({ default: m.MapPage })));
 const LazyRecorridos = lazy(() => import('./pages/RecorridosPage').then((m) => ({ default: m.RecorridosPage })));
 const LazyEscapadas = lazy(() => import('./pages/EscapadasPage').then((m) => ({ default: m.EscapadasPage })));
+const LazyPlanes = lazy(() => import('./pages/PlanesPage').then((m) => ({ default: m.PlanesPage })));
 const LazyQuiz = lazy(() => import('./pages/QuizPage').then((m) => ({ default: m.QuizPage })));
 const LazyBlog = lazy(() => import('./pages/BlogPage').then((m) => ({ default: m.BlogRoute })));
 
@@ -109,6 +110,14 @@ function Routes() {
     }
     case 'escapadas': {
       const P = ssrComponents.Escapadas ?? LazyEscapadas;
+      return (
+        <Suspense fallback={<p role="status">Cargando…</p>}>
+          <P key={route.slug ?? ''} slug={route.slug} />
+        </Suspense>
+      );
+    }
+    case 'planes': {
+      const P = ssrComponents.Planes ?? LazyPlanes;
       return (
         <Suspense fallback={<p role="status">Cargando…</p>}>
           <P key={route.slug ?? ''} slug={route.slug} />

@@ -243,10 +243,24 @@ export function displayTitle(raw: string): string {
 export const agendaPath = (id: string) => `/agenda/${encodeURIComponent(id)}`;
 
 /** Mensaje de WhatsApp: lleva a la página de la actividad en Che, hagamos (no a la fuente). */
-export function eventWhatsappUrl(e: AgendaEvent): string {
-  const where = e.venue ? ` · ${e.venue}` : '';
-  const message = `Che, ¿hagamos esto? ${displayTitle(e.title)} · ${formatDates(e)}${where}\n${SITE_URL}${agendaPath(e.id)}`;
-  return `https://wa.me/?text=${encodeURIComponent(message)}`;
+/**
+ * Mensaje para mandar al grupo: nombre, dónde, precio (GRATIS solo si la fuente lo dice), días y horario según la
+ * fuente, y el link al sitio (trae gente; la fuente está en la página). Nunca un precio inventado.
+ */
+export function eventWhatsappText(e: AgendaEvent, today?: string): string {
+  const where = [e.venue ? e.venue.split(' · ')[0] : '', e.barrio].filter(Boolean).join(', ');
+  const price = e.free === true ? 'GRATIS' : e.ticketUrl ? 'Con entrada (el precio está en la página de entradas)' : 'Confirmalo en la fuente';
+  return [
+    `Che, ¿hagamos esto? ${displayTitle(e.title)} · ${formatDates(e, today)}${e.venue ? ` · ${e.venue}` : ''}`,
+    ...(where ? [`📍 ${where}`] : []),
+    `💸 ${price}`,
+    ...(e.schedule ? [`🕒 ${e.schedule} (según la fuente)`] : []),
+    `${SITE_URL}${agendaPath(e.id)}`,
+  ].join('\n');
+}
+
+export function eventWhatsappUrl(e: AgendaEvent, today?: string): string {
+  return `https://wa.me/?text=${encodeURIComponent(eventWhatsappText(e, today))}`;
 }
 
 /** Destacados para la portada: próximos 7 días; primero funciones con fecha por venir, luego en curso, al final recurrentes. */

@@ -13,6 +13,9 @@ import { barrioOf, barrioSlug } from '../events/zones';
 import { BARRIO_INTROS, PLACE_DETAILS } from '../places/details';
 import { PLACES, PLACES_PATH, barrioPath, placeMapUrl, placePath, placePhotoSrc, type Place } from '../places/places';
 import { TYPE_PAGES, placesOfType, typeFaq, typeGroup, typePageBySlug, typePageOf, typePath, type TypePage } from '../places/typePages';
+import { CombineNearby } from '../components/CombineNearby';
+import { nearbyCombos, placeCoords } from '../places/nearby';
+import { INTENCIONES, PLANES_PATH, planPath, planSets } from '../planes/planes';
 import { Link } from '../router';
 import { NotFoundPage } from './NotFoundPage';
 
@@ -111,13 +114,33 @@ export function placeFaq(p: Place): Array<{ q: string; a: string }> {
   ];
 }
 
+/**
+ * Mensaje para mandar al grupo: nombre, barrio, precio (GRATIS solo en espacios públicos sin entrada) y horario.
+ * No guardamos precios ni horarios de lugares (cambian seguido): el mensaje manda a confirmarlos en la fuente.
+ */
+export function placeWhatsappText(p: Place): string {
+  return [
+    `Che, ¿vamos a ${p.name} (${p.barrio})?`,
+    `📍 ${p.barrio}${p.zone === 'Escapadas' ? '' : ', Buenos Aires'}`,
+    `💸 ${p.free ? 'GRATIS (espacio público, sin entrada)' : 'Precio: confirmalo en el sitio oficial'}`,
+    `🕒 Horario: confirmalo en el sitio oficial antes de ir`,
+    guideShareUrl(placePath(p.id), 'whatsapp', 'lugar'),
+  ].join('\n');
+}
+
+const nearbyCombosFor = (p: Place) => {
+  const c = placeCoords(p.id);
+  return c && p.zone !== 'Escapadas' ? nearbyCombos(c, { excludeId: p.id }) : [];
+};
+
 function PlaceDetail({ place: p }: { place: Place }) {
   const d = PLACE_DETAILS[p.id];
   const hasBarrioPage = BARRIOS_WITH_PAGE.includes(p.barrio);
   const type = typePageOf(p);
+  const combos = new Set(nearbyCombosFor(p).map((c) => c.place.id));
   const near = (() => {
-    const same = PLACES.filter((x) => x.id !== p.id && x.barrio === p.barrio);
-    const zone = PLACES.filter((x) => x.id !== p.id && x.zone === p.zone && x.barrio !== p.barrio);
+    const same = PLACES.filter((x) => x.id !== p.id && !combos.has(x.id) && x.barrio === p.barrio);
+    const zone = PLACES.filter((x) => x.id !== p.id && !combos.has(x.id) && x.zone === p.zone && x.barrio !== p.barrio);
     return [...same, ...zone].slice(0, 3);
   })();
   const guides = guidesAbout((post) => post.blocks.some((b) => b.type === 'places' && b.ids.includes(p.id)) || postText(post).includes(p.name));
@@ -145,12 +168,9 @@ function PlaceDetail({ place: p }: { place: Place }) {
         </p>
       )}
       <p className="card-actions">
-        <a className="btn btn--primary" href={placeMapUrl(p)} target="_blank" rel="noopener noreferrer" data-ev="directions_click" data-ev-type="place" data-ev-id={p.id}>
-          Cómo llegar<span className="visually-hidden"> (se abre en otra pestaña)</span>
-        </a>
         <a
-          className="btn btn--secondary"
-          href={`https://wa.me/?text=${encodeURIComponent(`Che, ¿vamos a ${p.name} (${p.barrio})?\n${guideShareUrl(placePath(p.id), 'whatsapp', 'lugar')}`)}`}
+          className="btn btn--primary"
+          href={`https://wa.me/?text=${encodeURIComponent(placeWhatsappText(p))}`}
           target="_blank"
           rel="noopener noreferrer"
           data-ev="share"
@@ -158,7 +178,10 @@ function PlaceDetail({ place: p }: { place: Place }) {
           data-ev-id={p.id}
           data-ev-label="whatsapp"
         >
-          Mandar al grupo<span className="visually-hidden"> por WhatsApp (se abre en otra pestaña)</span>
+          Mandar al grupo por WhatsApp<span className="visually-hidden"> (se abre en otra pestaña)</span>
+        </a>
+        <a className="btn btn--secondary" href={placeMapUrl(p)} target="_blank" rel="noopener noreferrer" data-ev="directions_click" data-ev-type="place" data-ev-id={p.id}>
+          Cómo llegar<span className="visually-hidden"> (se abre en otra pestaña)</span>
         </a>
         <BookmarkToggle kind="lugar" id={p.id} title={p.name} />
       </p>
@@ -175,6 +198,7 @@ function PlaceDetail({ place: p }: { place: Place }) {
           Más para elegir: <Link to={typePath(type.slug)}>{type.title}</Link>.
         </p>
       )}
+      <CombineNearby from={p.zone === 'Escapadas' ? null : placeCoords(p.id)} excludeId={p.id} name={p.name} />
       <AgendaList barrio={p.barrio} />
       {near.length > 0 && (
         <section className="detail-section" aria-labelledby="cerca">
@@ -206,6 +230,28 @@ export function barrioFaq(barrio: string): Array<{ q: string; a: string }> {
   ];
 }
 
+/** Atajos a /planes/<barrio>-<intención> (solo los que existen en este build). */
+function PlanLinks({ barrio }: { barrio: string }) {
+  const sets = planSets(AGENDA_EVENTS).filter((s) => s.barrio === barrio);
+  if (sets.length === 0) return null;
+  return (
+    <nav className="barrio-links" aria-labelledby="planes-barrio">
+      <h2 id="planes-barrio" className="section-title">
+        Planes en {barrio} según el día
+      </h2>
+      <ul className="chip-row">
+        {sets.map((s) => (
+          <li key={s.intencion}>
+            <Link to={planPath(barrio, s.intencion)} className="btn btn--chip">
+              {INTENCIONES[s.intencion].title(barrio)}
+            </Link>
+          </li>
+        ))}
+      </ul>
+    </nav>
+  );
+}
+
 function BarrioPage({ barrio }: { barrio: string }) {
   const places = PLACES.filter((p) => p.barrio === barrio);
   const guides = guidesAbout((post) => postText(post).includes(barrio) || post.title.includes(barrio));
@@ -225,6 +271,7 @@ function BarrioPage({ barrio }: { barrio: string }) {
         </ul>
       </section>
       <AgendaList barrio={barrio} />
+      <PlanLinks barrio={barrio} />
       <GuidesList posts={guides} />
       <Faq items={barrioFaq(barrio)} />
     </article>
@@ -304,6 +351,9 @@ export function BarrioLinks() {
       <h2 id="barrios-titulo" className="section-title">
         Barrio por barrio
       </h2>
+      <p>
+        <Link to={PLANES_PATH}>Planes por barrio: gratis, si llueve, con chicos o de noche</Link>
+      </p>
       <ul className="chip-row">
         {BARRIOS_WITH_PAGE.map((b) => (
           <li key={b}>

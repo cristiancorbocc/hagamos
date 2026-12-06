@@ -1,5 +1,18 @@
 # DECISIONS — MVP local HAGAMOS (2026-11-10)
 
+## Tráfico orgánico: planes por barrio, fechas reales y "combinar cerca" (06/12/2026)
+
+- Landings `/planes/<barrio>-<intención>` solo con 4+ planes reales (anti página flaca): hoy 37 + índice `/planes`.
+- Hoy/finde/gratis con la fecha real en título y h1; atajos `/hoy`, `/finde`, `/gratis` con canonical (no 301: el
+  middleware de Cloudflare corre antes que `_redirects` y no se tocó sin `appsec-hardening-guardian`).
+- `llms.txt` sigue generándose en el build (`llmsTxt` → `dist/llms.txt`), no en `public/`: un archivo commiteado en
+  `public/` quedaría viejo entre builds y pisaría al generado. Se le sumaron agenda del finde, planes, barrios y escapadas.
+- Tablas comparativas sin precio ni horario (regla de verdad): escapadas con km y tiempo por ruta; guías con barrio,
+  tipo, entrada y "con chicos".
+- WhatsApp: "Mandar al grupo por WhatsApp" con nombre, barrio, GRATIS solo si lo dice la fuente o es espacio público,
+  horario de la fuente (actividades) o "confirmalo" (lugares) y link con UTM.
+- "Combinar con algo cerca": 1 o 2 lugares a ≤15 min a pie (línea recta × 1,3 a 4,8 km/h), en lugares y actividades.
+
 Decisiones reversibles tomadas por Claude bajo el mandato de `00_CLAUDE_AUTONOMOUS_BUILD.md`. Ninguna es aprobación de lanzamiento, marca ni contenido.
 
 ## Curaduría 100% autónoma y agenda diaria (06/12/2026, pedido del dueño)

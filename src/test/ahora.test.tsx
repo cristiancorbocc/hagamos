@@ -110,7 +110,7 @@ describe('página propia por actividad', () => {
     expect(screen.getByText('Días y horarios')).toBeInTheDocument();
     expect(screen.getAllByText(/Teatro Regio/).length).toBeGreaterThan(0);
     expect(screen.getByText(/es una propuesta de teatro en Teatro Regio/)).toBeInTheDocument();
-    for (const name of [/^Entradas/, /^WhatsApp/, /^Cómo llegar/, /^Más info en la fuente/, /^Calendario del celular/, /^Google Calendar/]) {
+    for (const name of [/^Entradas/, /^Mandar al grupo por WhatsApp/, /^Cómo llegar/, /^Más info en la fuente/, /^Calendario del celular/, /^Google Calendar/]) {
       expect(screen.getByRole('link', { name })).toBeInTheDocument();
     }
     expect(screen.getByText('Agendar')).toBeInTheDocument();
@@ -136,7 +136,7 @@ describe('página propia por actividad', () => {
   it('SEO: una página pre-renderizada por actividad con su Event', () => {
     const page = seoPages([], [ev('ct-abc', { title: 'LA OBRA' })]).find((p) => p.path === '/agenda/ct-abc')!;
     expect(page.file).toBe('agenda/ct-abc.html');
-    expect(page.title).toMatch(/^La Obra · Agenda/);
+    expect(page.title).toBe('La Obra en Teatro Regio: fechas y horarios · Che, hagamos');
     expect(JSON.stringify(page.jsonLd)).toContain('"url":"https://www.chehagamos.com/agenda/ct-abc"');
   });
 });

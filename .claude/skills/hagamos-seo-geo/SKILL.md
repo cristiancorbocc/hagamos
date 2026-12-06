@@ -28,5 +28,15 @@ concreta ("pizzerías en Buenos Aires", "dónde bailar tango") y no compite con 
 `content/analytics/latest.json` → `searchConsole` (búsquedas, páginas, casi top 10, CTR bajo). Prioridades en
 `content/seo/prioridades.md`. Cambios chicos de título y descripción se hacen directo; páginas nuevas, con datos.
 
+## Páginas programáticas (06/12/2026)
+- `/planes/<barrio>-<intención>` (gratis, lluvia, con-chicos, de-noche) en `src/planes/planes.ts`: lugares de la guía +
+  agenda de 30 días del barrio. **Solo se publican con 4 planes o más** (`MIN_PLANES`); si no, no existen. Nuevas
+  intenciones: una entrada en `INTENCIONES` con filtro de datos reales, nunca texto sin datos.
+- `/agenda/hoy`, `/agenda/este-finde` y `/agenda/gratis` llevan la fecha real en título y h1 (`datedLanding`, se
+  recalcula en cada build). `/hoy`, `/finde` y `/gratis` son la misma página con canonical a la de la agenda.
+- Títulos de actividades: "Título en Sala: fechas y horarios" (`eventSeoTitles`). Quick wins de lugares con datos de
+  Search Console en `src/seo/quickWins.ts`: revisarlos cuando haya datos nuevos.
+- Guías sin tabla propia muestran "De un vistazo" automática (`src/blog/glance.ts`) con los lugares que recomiendan.
+
 ## Control
 Lighthouse SEO ≥95 en CI; `src/seo/meta.test.ts`; revisar el HTML generado de la página tocada.

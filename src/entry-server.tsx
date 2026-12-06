@@ -22,6 +22,8 @@ import { RecorridosPage } from './pages/RecorridosPage';
 import { EscapadasPage } from './pages/EscapadasPage';
 import { EnglishRoute } from './pages/EnglishPage';
 import { AgendaNearby } from './pages/AgendaNearby';
+import { EventNearby } from './pages/EventNearby';
+import { PlanesPage } from './pages/PlanesPage';
 import { ssrComponents } from './ssrComponents';
 
 ssrComponents.Blog = BlogRoute;
@@ -35,6 +37,8 @@ ssrComponents.Search = SearchPage;
 ssrComponents.Legal = LegalPage;
 ssrComponents.English = EnglishRoute;
 ssrComponents.Nearby = AgendaNearby;
+ssrComponents.EventNearby = EventNearby;
+ssrComponents.Planes = PlanesPage;
 ssrComponents.Map = MapPage;
 ssrComponents.Quiz = QuizPage;
 ssrComponents.Recorridos = RecorridosPage;
@@ -71,5 +75,6 @@ export function weekendFeedFile(): [string, string] {
 }
 
 export { findeOg } from './events/findeOg';
+export { LANDING_ALIASES } from './events/landings';
 export { todayInBuenosAires };
 export { AGENDA_EVENTS, AVAILABLE_MISSIONS, PLACES, POSTS, photoCoverage, headersFile, llmsTxt, markdownFiles, openDataFiles, renderDocument, robotsTxt, securityTxt, seoPages, sitemapXml };

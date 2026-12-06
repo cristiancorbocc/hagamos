@@ -1,9 +1,9 @@
 // Páginas temáticas de la agenda: responden búsquedas reales (“qué hacer hoy en Buenos Aires”,
 // “qué hacer gratis”, “qué hacer en Palermo”). Son la misma agenda abierta con un filtro puesto.
-import type { When } from './agenda';
+import { whenRange, type When } from './agenda';
 import type { FechaEspecial } from './fechas';
 import { FECHAS, fechaLanding } from './fechas';
-import { todayInBuenosAires } from './importer';
+import { addDays, todayInBuenosAires } from './importer';
 import { ZONES, type Zone } from './zones';
 
 export interface Landing {
@@ -82,10 +82,58 @@ export const LANDINGS: Landing[] = [
   })),
 ];
 
+const WEEKDAY = new Intl.DateTimeFormat('es-AR', { weekday: 'long', timeZone: 'UTC' });
+const NUM = new Intl.DateTimeFormat('es-AR', { day: 'numeric', timeZone: 'UTC' });
+const DIA_MES = new Intl.DateTimeFormat('es-AR', { day: 'numeric', month: 'long', timeZone: 'UTC' });
+const at = (iso: string) => new Date(`${iso}T12:00:00Z`);
+
+/** "domingo 6 de diciembre" */
+export const dayLabel = (iso: string) => `${WEEKDAY.format(at(iso))} ${DIA_MES.format(at(iso))}`;
+
+const pairLabel = (from: string, to: string) =>
+  from.slice(5, 7) === to.slice(5, 7) ? `${NUM.format(at(from))} y ${DIA_MES.format(at(to))}` : `${DIA_MES.format(at(from))} y ${DIA_MES.format(at(to))}`;
+
+/** "12 y 13 de diciembre", "31 de enero y 1 de febrero" o "domingo 6 de diciembre" (si el finde ya es hoy, domingo). */
+export function weekendLabel(today: string): string {
+  const [from, to] = whenRange('weekend', today);
+  return from === to ? dayLabel(from) : pairLabel(from, to);
+}
+
+/** El próximo finde entero (sábado y domingo): el domingo ya mira al de la semana que viene. */
+export function nextFullWeekendLabel(today: string): string {
+  const [from, to] = whenRange('weekend', today);
+  return from === to ? pairLabel(addDays(from, 6), addDays(from, 7)) : pairLabel(from, to);
+}
+
+/**
+ * Hoy, finde y gratis con la fecha real en el título y el h1 (se recalcula en cada build y en el navegador):
+ * "Qué hacer hoy en Buenos Aires: domingo 6 de diciembre". Las demás páginas quedan igual.
+ */
+export function datedLanding(l: Landing, today: string = todayInBuenosAires()): Landing {
+  if (l.zone || l.fecha) return l;
+  if (l.when === 'today') {
+    const t = `Qué hacer hoy en Buenos Aires: ${dayLabel(today)}`;
+    return { ...l, title: t, seoTitle: t };
+  }
+  if (l.when === 'weekend') {
+    const w = weekendLabel(today);
+    return { ...l, title: `Qué hacer este finde en Buenos Aires: ${w}`, seoTitle: `Qué hacer este fin de semana en Buenos Aires: ${w}` };
+  }
+  if (l.free) {
+    const w = nextFullWeekendLabel(today);
+    return { ...l, title: `Qué hacer gratis en Buenos Aires: el finde del ${w} y más`, seoTitle: `Planes gratis en Buenos Aires: finde del ${w}` };
+  }
+  return l;
+}
+
+/** Atajos cortos que llevan a las páginas de agenda (/hoy → /agenda/hoy). */
+export const LANDING_ALIASES: Readonly<Record<string, string>> = { '/hoy': '/agenda/hoy', '/finde': '/agenda/este-finde', '/gratis': '/agenda/gratis' };
+
 /** Página temática por ruta; las de fechas especiales se arman con su próxima fecha (desde hoy). */
 export function landingFromPath(path: string, today: string = todayInBuenosAires()): Landing | null {
-  const fixed = LANDINGS.find((l) => l.path === path);
-  if (fixed) return fixed;
+  const target = LANDING_ALIASES[path] ?? path;
+  const fixed = LANDINGS.find((l) => l.path === target);
+  if (fixed) return datedLanding(fixed, today);
   const fecha = FECHAS.find((f) => `/agenda/${f.slug}` === path);
   return fecha ? fechaLanding(fecha, today) : null;
 }

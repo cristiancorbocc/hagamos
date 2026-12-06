@@ -2,9 +2,9 @@ import type { Post } from '../posts';
 
 const post: Post = {
   slug: 'planes-con-amigos-sin-gastar-en-buenos-aires',
-  title: 'Planes con amigos sin gastar en Buenos Aires',
+  title: 'Planes con amigos sin gastar plata en Buenos Aires',
   description:
-    'Ideas para juntarte con amigos en Buenos Aires sin gastar de más: parques, ferias, museos y planes armados para grupo, con la agenda gratuita de la semana.',
+    'Planes para salir con amigos sin gastar dinero en Buenos Aires: parques, ferias, museos y planes armados para grupo, con la agenda gratuita de la semana.',
   published: '2026-12-01',
   status: 'published',
   query: 'planes con amigos sin gastar en buenos aires',
