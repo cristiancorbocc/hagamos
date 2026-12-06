@@ -1,19 +1,136 @@
-# Instrucciones permanentes para Claude Code — HAGAMOS
+# CLAUDE.md — Che, hagamos (www.chehagamos.com)
 
-- Fuente canónica: `00_CLAUDE_AUTONOMOUS_BUILD.md`, `00_LEEME.md` y el resto del paquete v1.4. Si existen archivos anteriores, usar v1.4 y no mezclar versiones.
-- El usuario delegó construir el MVP “absolutamente todo” lo que Claude pueda hacer. No quedarse en un resumen ni esperar aprobación por cada hito. Inspeccionar repo y avanzar con defaults reversibles; construir, probar, corregir y documentar.
-- Lee `00_CLAUDE_AUTONOMOUS_BUILD.md` primero. Construcción local autorizada; cuentas/proveedores/costos/push/merge/deploy/publicación/datos reales no autorizados.
-- Stack default: React + Vite + TypeScript strict, CSS Modules/plain CSS, app estática, JSON y recomendador determinístico. Sin backend, DB, login, API IA, pagos, analytics de terceros, GPS ni notificaciones en MVP.
-- SOMOS UN SITIO WEB, NO UNA APP: ningún texto visible dice “app” (no mentir).
-- CONTENIDO (directiva del dueño, 02/12/2026): todo contenido se piensa primero para SEO, GEO y AEO, y tiene que ser best-in-class: Che, hagamos es la guía de entretenimiento número 1 del mundo para Buenos Aires. Best-in-class = calidad, bien organizado y fácil de leer para personas y para IA; UX/UI con el visitante en el centro. Seguir el “Estándar best-in-class” de docs/PLAN_BLOG.md; ante la duda, escribir menos y mejor.
-- Mantén HAGAMOS como nombre de trabajo provisional; no afirmar despeje legal ni registrar marca. La indexación en buscadores está prendida por decisión del dueño (30/11/2026); no apagarla sin que lo pida. Los seeds son drafts; no aprobar/publicar contenido automáticamente. Excepción decidida por el dueño el 30/11/2026: los artículos del blog se publican solos (status 'published') si pasan src/blog/quality.test.ts y el check completo; el dueño revisa después y puede despublicar. Planes y demás contenido siguen como borrador.
-- Antes de editar: `git status`, preservar cambios; hacer plan breve y ejecutar, no esperar aprobaciones ordinarias. Si un bloqueo externo aparece, terminar todo lo independiente.
-- Calidad: lint, typecheck, unit tests y build reales; prueba responsive/accesibilidad si el entorno permite. No afirmar resultados no ejecutados.
-- Nunca mostrar/se guardar secretos; no pedir contraseñas/tokens por chat. No conectar cuentas, cambiar permisos, aceptar cargos ni desplegar sin aprobación específica.
-- Al terminar: resumen, archivos, comandos y resultados reales, decisiones reversibles tomadas, limitaciones y exactamente qué falta por permiso humano.
-- Skills de dominio en `.claude/skills/`; usar solo las que aplican. Skills de oficio por etapa (04/12/2026): el guion de redes pasa `viral-retention-critic` y `humanizer-editor` antes de entregarse; diseño valida un cuadro fijo (`sheet.mjs`) antes de renderizar video; cada agente lee la marca (`docs/PRINCIPIOS.md`, `docs/REDES_PLAYBOOK.md` §2) y `content/learnings-log.md`, y escribe ahí lo que sirve a los demás. Detalle en la sección "Skills por etapa" de cada `.claude/agents/*.md`.
-- Producto y seguridad (04/12/2026): toda imagen nueva sigue `zero-attribution-image-pipeline` (sin IA, mirada, WebP 640×400 < 80 KB; a una foto CC BY/BY-SA no se le saca el crédito: se reemplaza la foto); toda guía sigue `geo-aeo-architect`; todo video web, `web-video-optimizer`. Toda descarga de fotos o videos pasa por `scripts/lib/media-safety.mjs` (`media-supply-chain-sanitizer`). Cambios de cabeceras, scripts de terceros, entradas de la URL o HTML crudo: `appsec-hardening-guardian`. `npm run check` incluye `npm run seguridad -- --sin-red`; si falla, no se publica. Nunca `dangerouslySetInnerHTML`, `'unsafe-inline'` ni dependencias nuevas sin necesidad. Mapa del equipo y responsables: `docs/AGENTES.md`.
-- Motor de crecimiento diario (04/12/2026): `/mejora-diaria` (skill `daily-product-growth-engine`). Corre `node scripts/growth-snapshot.mjs`, propone 3 mejoras (UX y retención, SEO/GEO, marketing y viralidad) con ticket listo en `context/product-roadmap-log.md` y NO construye sin aprobación. Con "Aprobado el #N" del dueño se construye, se prueba (check, celular, modo oscuro, seguridad) y se publica. La rutina en la nube "mejora diaria" lo corre cada día y construye lo marcado como Aprobado. Radiografía y plan de la empresa: `docs/EMPRESA.md`.
-- Redes 8×4 (04/12/2026): `/social-8x4` (`.claude/commands/social-8x4.md`) arma cada día 8 publicaciones (08:00, 10:30, 12:30, 15:30, 17:30, 18:30, 20:30 y 22:00) para Instagram, TikTok, YouTube y Facebook, en `content/social/cola/` por fecha y turno (tabla de archivos en el comando), cada una con el circuito completo: `viral-retention-critic`, `humanizer-editor`, fotos sin IA en alta, `social-seo-packager`, render, cuadro fijo revisado, `calidad.mjs` y tests. Ningún turno se saltea.
-- `/hagamos-infra` y `/hagamos-agent-ops` son manual-only; invocarlas no autoriza servicios externos.
-- La delegación “hacer absolutamente todo” permite construcción local end-to-end sin aprobación por hitos. Sigue `00_CLAUDE_AUTONOMOUS_BUILD.md`; no confundas eso con permisos externos.
+Instrucciones permanentes. Corto a propósito: el detalle vive en `docs/` y en las skills (`.claude/skills/`).
+Respondé al dueño siempre en español rioplatense.
+
+## ⚠️ Protocolo obligatorio de auto-memoria (regla crítica)
+
+En **toda** conversación, cada vez que el dueño pida, cambie o decida algo sobre chehagamos.com (código, reglas de
+negocio, contenido, SEO, redes, rutinas o workflows), al terminar la tarea y **sin esperar a que lo pida**:
+
+1. Actualizá `ESTADO.md`: qué corre solo, qué cambió hoy (fecha dd/mm/aaaa), qué quedó pendiente y el próximo paso.
+   Reemplazá lo viejo en lugar de apilar: el archivo no pasa de ~120 líneas.
+2. Si cambió un **criterio** (cómo se hace algo), actualizá la `SKILL.md` que corresponda o el doc de `docs/` dueño
+   del tema (tabla "Dónde vive cada regla", abajo). Una línea con fecha y la palabra del dueño alcanza.
+3. Si la decisión es grande, una sección corta en `DECISIONS.md`.
+4. Nunca copies reglas largas acá: este archivo se carga en cada turno.
+
+## Qué es
+
+Sitio web (NUNCA "app" en ningún texto visible) para encontrar qué hacer en Buenos Aires: agenda, Armá tu salida,
+lugares, experiencias, escapadas, mapa y blog. Público 18 a 65, locales y turistas. Meta: la guía de entretenimiento
+número 1 del mundo para Buenos Aires (best-in-class). HAGAMOS es nombre de trabajo: no afirmar despeje legal.
+
+## Stack
+
+- React 19 + Vite + TypeScript strict, CSS plano (`src/styles/app.css`), sin backend, DB, login ni API de IA en el sitio.
+- Prerender SSR (`src/entry-server.tsx` + `scripts/prerender.mjs`) → `dist/` estático.
+- Hosting: Cloudflare Pages desde `main` (push = publica en ~2 min). `functions/_middleware.ts`: cabeceras y
+  redirecciones (no tocar sin `appsec-hardening-guardian`).
+- Datos en TS/JSON dentro del repo; recomendador determinístico (`src/domain/`).
+- Analytics: GA4 sin datos personales (`src/analytics/`). Indexación prendida (decisión del dueño 30/11/2026).
+- Robots: GitHub Actions (repo público desde 06/12/2026 → minutos gratis) + rutinas de Claude en la nube.
+
+## Mapa de carpetas
+
+| Carpeta | Qué hay |
+|---|---|
+| `src/pages/` | Páginas (Home, Agenda, Lugares, Escapadas, Mapa, Blog, Salida, Ideas, Familia, Visita, EN…) |
+| `src/components/` | Componentes compartidos (tarjetas, filtros, chips, cabecera) |
+| `src/events/` | Agenda: importador, filtros, fechas especiales, meses |
+| `src/places/` | Lugares: `places.ts` (lista), `details.ts` (about, tip, fuente, `BARRIO_INTROS`), `coords.ts`, `photos.ts`, `count.ts` |
+| `src/escapadas/` | Escapadas a ≤4 h en auto (acumulativa) |
+| `src/blog/` | Guías SEO/GEO (`articulos/`) y su test de calidad (`quality.test.ts`) |
+| `src/photos/` | Elección de fotos sin repetir (`eventPhoto.ts`) y placas de marca (`placa.ts`) |
+| `src/seo/` | Títulos, meta, JSON-LD, cabeceras de seguridad (`meta.ts`) |
+| `src/domain/` | Tipos, etiquetas y recomendador |
+| `content/` | Datos y bitácoras: `curated-events.json`, `events.json`, `social/` (cola, publicado, datos), `seo/`, `guardian/`, `agenda/`, `escapadas/`, `learnings-log.md` |
+| `context/` | Motor de crecimiento: `product-roadmap-log.md`, `growth-snapshot.md` |
+| `scripts/` | Robots y controles (abajo) |
+| `scripts/social/` | Redes: render, video, música, voz, validación, publicación |
+| `scripts/visual/` | Banco visual de BA en Python (`ba_visual.py`) |
+| `remotion/` | Plantillas de video de Remotion (licencia gratis mientras el equipo sea ≤3) |
+| `banco-visual-ba/`, `banco-musical/` | Catálogos de fotos/clips y música propia (los binarios no van a git) |
+| `public/` | Estáticos: fotos (`fotos/`, `lugares/`, `escapadas/`), `redes/` (placas y videos), `marca/` |
+| `.claude/agents/` | Roles de los agentes; `.claude/commands/`: `/mejora-diaria`, `/social-8x4` |
+| `.agents/` | Contexto de marca para skills externas (`brand-profile.md`, `product-marketing.md`) |
+| `docs/` | Principios, playbooks y planes (tabla abajo) |
+| `infra/reloj-redes/` | Worker de Cloudflare que dispara el robot de redes a horario |
+
+## Scripts principales
+
+| Script | Función |
+|---|---|
+| `scripts/prerender.mjs` | Genera el HTML estático de cada ruta, sitemap, llms.txt y /api |
+| `scripts/import-events.ts` | Arma `content/events.json` desde la agenda curada |
+| `scripts/place-photos.mjs` | Baja y convierte fotos de Commons para lugares (`place-photos.json`) |
+| `scripts/photo-pool.mjs` | Bancos de fotos por actividad/categoría (`photo-pool.json`) |
+| `scripts/fotos-cobertura.mjs` | Cuántas fichas no tienen foto |
+| `scripts/revision-rotativa.mjs` | Lote diario de 10 ítems a re-verificar (`content/producto/revision.md`) |
+| `scripts/growth-snapshot.mjs` | Foto del día para el motor de crecimiento |
+| `scripts/guardian.mjs` | Recorre producción: links, imágenes, SEO, "app" |
+| `scripts/indexnow.mjs` | Avisa URLs a Bing/Yandex |
+| `scripts/ga-report.mjs`, `reporte-diario.mjs`, `reporte-semanal.mjs`, `semanal.mjs` | Reportes y resumen del lunes |
+| `scripts/security/gate.mjs` | Control de seguridad (secretos, cabeceras, dependencias) |
+| `scripts/check-*.mjs` | Peso, idioma ("app"), ortografía y JSON-LD |
+| `scripts/qa-visual.mjs` | Capturas celular/compu, claro/oscuro, axe |
+| `scripts/social/publish.mjs` | Publica la cola en IG, FB, TikTok y YouTube (8 horarios fijos) |
+| `scripts/social/video.mjs`, `render.mjs`, `sheet.mjs` | Video (ffmpeg/Remotion), placas y hoja de cuadros |
+| `scripts/social/validate.mjs`, `variedad.mjs`, `calidad.mjs` | Controles de cada publicación |
+| `scripts/compose_track.py` | Música propia por síntesis (sin samples) |
+| `scripts/lib/media-safety.mjs` | Toda descarga de fotos/videos pasa por acá |
+
+## Comandos
+
+```
+npm run dev            # sitio local (vite)
+npm run check          # lint + typecheck + tests + build + peso + idioma + ortografía + JSON-LD + seguridad (sin red)
+npm run build          # dist/ prerenderizado
+npm test               # vitest
+npm run qa:visual      # capturas y accesibilidad (necesita build + preview)
+npm run seguridad      # control de seguridad completo
+node scripts/social/validate.mjs <fecha>   # valida la cola de redes de un día
+```
+Deploy: `git pull --rebase --autostash` y `git push origin HEAD:main` solo con `npm run check` en verde.
+Node local en Windows: `C:\Users\ACER\.local\node`.
+
+## Reglas que no se negocian
+
+- **Verdad:** nada inventado. Cada lugar/actividad con fuente abierta y reciente. Sin horarios garantizados ni
+  precios en tarjetas ni redes ("confirmalo en la fuente"); a lo sumo "GRATIS".
+- **Fotos:** nunca IA en el sitio, nunca Google Maps ni Unsplash, nunca repetidas, siempre mirarlas antes de publicar.
+  Commons (CC0/PD primero; CC BY/BY-SA con © chico) o placa de marca. Pipeline: `zero-attribution-image-pipeline`.
+- **Contenido:** SEO/GEO/AEO primero y best-in-class (`docs/PLAN_BLOG.md`). Ante la duda, menos y mejor.
+  Los artículos del blog se publican solos si pasan `src/blog/quality.test.ts` y el check; planes y demás, borrador.
+- **Plata y cuentas:** no gastar, no crear cuentas, no conectar servicios, no mandar mensajes, no cambiar permisos
+  sin aprobación específica del dueño. Invocar `/hagamos-infra` o `/hagamos-agent-ops` no autoriza nada externo.
+- **Repo compartido:** otras sesiones trabajan acá. Commitear solo lo propio; nunca `git stash`, `reset` ni cambiar
+  de rama. No commitear `.claude/launch.json`, `reports/`, `research_notes/`.
+
+## Seguridad
+
+- Cero API keys, tokens o contraseñas en código, docs, commits ni historial. Los secretos viven solo en GitHub →
+  Settings → Secrets (redes, GA) y en `.env` local (ignorado; plantilla en `.env.example`). Nunca pedirlos por chat.
+- El repo es **público**: todo lo que se commitea se ve. `npm run seguridad` busca secretos en git y en `dist/`.
+- Nunca `dangerouslySetInnerHTML`, `'unsafe-inline'`, ni dependencias nuevas sin necesidad. Cabeceras, scripts de
+  terceros, entradas de URL o HTML crudo → skill `appsec-hardening-guardian`. Antes de pushear código o workflows →
+  `pre-deploy-security-gate`.
+
+## Dónde vive cada regla (leer solo lo que la tarea necesita)
+
+| Tema | Archivo |
+|---|---|
+| Principios y marca (manda sobre todo) | `docs/PRINCIPIOS.md`, skill `hagamos-brand`, `.agents/brand-profile.md` |
+| Contenido, lugares y blog | skills `hagamos-content`, `hagamos-lugares`, `geo-aeo-architect`; `docs/PLAN_BLOG.md`, `docs/FUENTES.md` |
+| SEO / GEO | skills `hagamos-seo-geo`, `seo-audit`, `schema`, `ai-seo`; `content/seo/prioridades.md` |
+| Redes | `docs/REDES_PLAYBOOK.md`, `.claude/commands/social-8x4.md`, skill `hagamos-redes-calidad` |
+| UX/UI y código | skills `hagamos-ux-ui`, `web-dev` (hoy en `.agents/skills/web-dev/`), `hagamos-engineering`, `hagamos-qa` |
+| Agentes, rutinas y horarios | `docs/AGENTES.md`, `ESTADO.md` |
+| Motor de crecimiento | skill `daily-product-growth-engine` (`/mejora-diaria`), `context/product-roadmap-log.md` |
+| Decisiones con fecha | `DECISIONS.md` (lo último arriba de cada tema) |
+| Arquitectura y costos | `DIAGNOSTICO_ARQUITECTURA.md` |
+
+## Al terminar una tarea
+
+Resumen corto en español: qué cambió, comandos corridos y su resultado real, qué falta y qué necesita al dueño.
+No afirmar resultados que no se ejecutaron. Y aplicar el protocolo de auto-memoria de arriba.

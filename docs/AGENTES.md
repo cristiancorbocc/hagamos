@@ -9,13 +9,13 @@ sube arriba de todo lo que necesita al dueño (las líneas con 👤).
 
 | Hora | Quién | Dónde corre | Qué hace | Deja su rastro en |
 |---|---|---|---|---|
-| 06:00 | Social media manager + equipo de redes | Nube | Instagram, Facebook, TikTok y YouTube Shorts: arma las 4 publicaciones del día (08:00, 12:30, 17:30 y 21:30) con su equipo y deja lista la de las 08:00 de mañana | `content/social/` |
+| 01:00 | Curador de la agenda (`curador-agenda`) | Nube | Suma 20 a 40 actividades verificadas y re-verifica las viejas | `content/curated-events.json`, `content/agenda/bitacora.md` |
+| 01:00 | Curador de Escapadas (`curador-escapadas`) | Nube | Suma 1 a 3 escapadas verificadas por día y re-verifica las viejas (la sección es acumulativa) | `src/escapadas/escapadas.ts`, `content/escapadas/bitacora.md` |
+| 06:00 | Social media manager + equipo de redes | Nube | Instagram, Facebook, TikTok y YouTube Shorts: arma las 8 publicaciones del día (08:00, 10:30, 12:30, 15:30, 17:30, 18:30, 20:30 y 22:00) con su equipo (`/social-8x4`) | `content/social/` |
 | 06:00 | Robot guardián | GitHub Actions (`guardian.yml`) | Recorre todo www.chehagamos.com: páginas, links, imágenes, fuentes | `content/guardian/latest.json` y `reporte.md` |
 | 06:30 | Agente guardián (`guardian-sitio`) | Nube | Arregla lo que encontró el robot y hace un control por día | `content/guardian/bitacora.md` |
-| 08:00 | Curador de la agenda (`curador-agenda`) | Nube | Suma 20 a 40 actividades verificadas y re-verifica las viejas | `content/curated-events.json`, `content/agenda/bitacora.md` |
-| 09:00 | Mejora diaria | Nube | Lugares, fotos, una mejora de UX y el blog (con las prioridades del analista) | `DECISIONS.md` |
-| 10:00 lun y jue | Analista de SEO y GEO (`analista-seo-geo`) | Nube | Lee Search Console y Analytics y arma la lista de prioridades | `content/seo/prioridades.md` |
-| 12:00 | Curador de Escapadas (`curador-escapadas`) | Nube | Suma 1 a 3 escapadas verificadas por día y re-verifica las viejas (la sección es acumulativa) | `src/escapadas/escapadas.ts`, `content/escapadas/bitacora.md` |
+| 09:00 | Mejora diaria | Nube | Lugares de todas las categorías y barrios, fotos, revisión diaria de diseño UX/UI, una mejora y el blog (con las prioridades del analista) | `DECISIONS.md` |
+| 10:00 cada 48 h | Analista de SEO y GEO (`analista-seo-geo`) | Nube | Lee Search Console y Analytics y arma la lista de prioridades | `content/seo/prioridades.md` |
 | Lunes | Resumen semanal | GitHub Actions (`semanal.yml`) | Junta visitas, redes y lo de cada agente | `content/semanal/` + email |
 
 Cada agente publica solo si `npm run check` da verde. Si no, descarta sus cambios y lo anota.

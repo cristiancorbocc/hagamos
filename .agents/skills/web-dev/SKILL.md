@@ -1,0 +1,71 @@
+---
+name: web-dev
+description: Use when changing the code of www.chehagamos.com (Che, hagamos) — pages, routes, components, filters, data files, prerender or styles. Maps the architecture (custom router, SSR prerender, data modules, photo picker, filters) so you go straight to the right file. For visual rules see hagamos-ux-ui; for budgets and dependencies see hagamos-engineering; for checks see hagamos-qa.
+---
+
+# web-dev — arquitectura de chehagamos.com
+
+Sitio estático: React 19 + Vite + TypeScript strict, prerenderizado. Sin backend. Todo dato vive en el repo.
+
+## Flujo de una página
+
+1. `src/main.tsx` hidrata; `src/entry-server.tsx` renderiza en el build (SSR).
+2. `scripts/prerender.mjs` recorre todas las rutas → `dist/<ruta>/index.html` con `<title>`, meta, JSON-LD
+   (`src/seo/`), más `sitemap.xml`, `llms.txt`, `llms-full.txt` y `/api/*.json`.
+3. Router propio, sin librerías: `src/router.tsx` (`matchRoute(path)` → `{ name, ... }`, `Link`, `useRouter`).
+   `src/App.tsx` hace el `switch` por `route.name`. Ruta nueva = caso en `matchRoute` + caso en `App.tsx` +
+   la ruta en el prerender + test.
+4. Páginas grandes se cargan aparte con `lazy()` (Lugares, Blog, EN, Mapa…). En SSR se usan `ssrComponents`.
+   Presupuesto: JS inicial ≤150 kB, CSS ≤11 kB gzip (`scripts/check-size.mjs`).
+
+## Módulos de datos
+
+| Módulo | Qué | Claves |
+|---|---|---|
+| `src/events/agenda.ts` | Agenda | `AGENDA_EVENTS`, `filterEvents(events, when, today)`, `highlights`, `formatDates`, `agendaPath`, `parseWhen` (`?cuando=`, `?fecha=AAAA-MM-DD`) |
+| `src/events/fechas.ts`, `month.ts` | Fechas especiales y páginas por mes | `fechasCercanas`, `monthPath` |
+| `src/events/importer.ts` | Fecha de hoy en BA | `todayInBuenosAires`, `addDays` |
+| `src/places/places.ts` | Lugares | `PLACES`, `PlaceKind`, `VOLATILE_KINDS` (se re-verifican seguido) |
+| `src/places/details.ts` | Texto por lugar y por barrio | about, tip, source; `BARRIO_INTROS` crea `/barrios/<slug>` |
+| `src/places/coords.ts`, `photos.ts`, `count.ts` | Coordenadas, fotos generadas, `PLACES_COUNT` | `count.ts` lo regenera el script de fotos |
+| `src/escapadas/escapadas.ts` | Escapadas ≤4 h | km/min calculados |
+| `src/blog/articulos/*.ts` | Guías | pasan `src/blog/quality.test.ts` |
+| `src/family`, `src/visit`, `src/weather` | Familia por edad, "de visita", clima | — |
+| `src/storage/` | "Guardadas" y "Mi finde" en localStorage | nunca datos personales |
+| `src/domain/` | Tipos, etiquetas (`AUDIENCE_LABEL`) y recomendador determinístico | `SURPRISE_PREFERENCES` |
+
+## Filtros
+
+- **Agenda** (`AgendaPage.tsx`): cuándo (`AgendaFilter` = today / weekend / week / all, o un día puntual), categoría,
+  gratis, zona y barrio. Las páginas temáticas (`/agenda/gratis`, `/agenda/este-finde`, `/agenda/<fecha-especial>`)
+  son "landings" que arrancan con un filtro fijo. El estado vive en la URL (links compartibles, botón Atrás).
+- **Lugares** (`PlacesPage.tsx`): por zona, barrio y tipo (`PlaceKind`); fichas en `PlaceDetailPages.tsx`.
+- **Búsqueda** (`SearchPage.tsx`): sobre agenda + lugares + guías. El texto de la persona nunca va a Analytics.
+- Barra de filtros con test: `src/components/filterBar.test.tsx`.
+
+## Componentes clave (`src/components/`)
+
+`Layout` (cabecera/pie), `PlaceCard`, `CardPhoto` (foto o placa), `BrandPlaca` (placa de marca sin foto),
+`ExploreTiles`, `ScrollRail`, `SaveToggle`/`BookmarkToggle`, `ShareButton`/`WhatsAppButton`, `CalendarSubscribe`,
+`Breadcrumbs`, `PageHeading`, `ConsentBar`, `ErrorBoundary`, `ToastRegion`.
+
+## Fotos
+
+- `src/photos/eventPhoto.ts`: elige foto por evento/lugar sin repetir en todo el sitio (test `eventPhoto.test.ts`).
+- Sin foto → placa de marca (`placaTone`, `placaVariant` en `src/photos/placa.ts`), nunca un hueco.
+- Fotos nuevas solo con `scripts/place-photos.mjs` / `photo-pool.mjs` (pasan por `scripts/lib/media-safety.mjs`).
+
+## Estilos
+
+- CSS global `src/styles/app.css` (+ algunos `*.css` por página). Variables de marca y modo oscuro con
+  `prefers-color-scheme`. Revisar siempre celular 390×844 y oscuro.
+
+## Seguridad
+
+- Cabeceras en `src/seo/meta.ts` y `functions/_middleware.ts`. Nada de `dangerouslySetInnerHTML` ni
+  `'unsafe-inline'`. Entradas de URL siempre validadas (ver `parseWhen`).
+
+## Antes de terminar
+
+`npm run check`. Si cambió lo visible: `npm run qa:visual` o capturas en celular y compu, claro y oscuro.
+Actualizá esta skill si cambia la arquitectura.
