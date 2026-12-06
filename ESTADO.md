@@ -29,6 +29,9 @@ Horas de Buenos Aires (UTC−3).
 
 ## Cambios recientes (lo último arriba)
 
+- 06/12: Firecrawl conectado en los tres lugares (`.env.local`, GitHub Secrets y variables del entorno de nube
+  Default, red completa); probado en local con la cartelera del Complejo Teatral. Las rutinas de los curadores leen
+  `.claude/agents/curador-*.md` (no un texto copiado), así que ya tienen el plan B y el protocolo de curaduría.
 - 06/12 (noche, tras ver el video "San Telmo de 5 a 9"): **voz respirada** (edge-tts +5 %, `voz.bloques` = gancho +
   una oración por parada, silencios de 0,6/0,5/0,55 s, 18–24 s) con **cierre automático** "Para innovar en tus planes,
   chehagamos punto com." sincronizado con la placa final; escenas que cambian al terminar cada pausa; **gancho con
@@ -85,11 +88,6 @@ Horas de Buenos Aires (UTC−3).
 ## Pendiente
 
 - Quality Gate en transición: rige completo para lo verificado desde el 07/12. Aplicado hoy a todo descartaría 33 de 152 planes curados (25 sin hora, 5 sin dirección exacta, 4 vencidos, 3 duplicados). El costo NO es requisito (dueño, 06/12 noche). Mirar `content/curaduria/descartes.md`.
-- Revisar que las rutinas de la nube de los curadores (`trig_019HZ…`, `trig_012wy…`) lean el archivo del agente y no
-  un texto copiado; si copian el texto, sumarles "seguí `docs/PROTOCOLO_CURADURIA.md`".
-- 👤 Dueño: Firecrawl ya anda en local y en GitHub Secrets (06/12, probado con la cartelera del Complejo Teatral).
-  Falta cargar `FIRECRAWL_API_KEY` en las variables del entorno de la nube `env_01BnnZbQDpcK2Qp8kKmS7HzP` (lo usan los
-  dos curadores) y, si su red es limitada, permitir `api.firecrawl.dev`.
 - 👤 Dueño: confirmar que `GH_SECRETS_TOKEN` sea un token fine-grained solo de este repo con "Secrets: write", y que
   GitHub → Settings → Actions → Workflow permissions esté en "Read" por defecto.
 - 👤 Dueño: mirar la referencia v2 (`reports/redes-editorial-prueba/test-reel-v2.mp4`). Si la aprueba, pasar
