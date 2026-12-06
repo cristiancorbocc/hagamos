@@ -15,7 +15,8 @@ sube arriba de todo lo que necesita al dueño (las líneas con 👤).
 | 06:00 | Social media manager + equipo de redes | Nube | Instagram, Facebook, TikTok y YouTube Shorts: arma las 8 publicaciones del día (08:00, 10:30, 12:30, 15:30, 17:30, 18:30, 20:30 y 22:00) con su equipo (`/social-8x4`) | `content/social/` |
 | 06:00 | Robot guardián | GitHub Actions (`guardian.yml`) | Recorre todo www.chehagamos.com: páginas, links, imágenes, fuentes | `content/guardian/latest.json` y `reporte.md` |
 | 06:30 | Agente guardián (`guardian-sitio`) | Nube | Arregla lo que encontró el robot y hace un control por día | `content/guardian/bitacora.md` |
-| 09:00 | Mejora diaria | Nube | Lugares de todas las categorías y barrios, fotos, revisión diaria de diseño UX/UI, una mejora y el blog (con las prioridades del analista) | `DECISIONS.md` |
+| 07:15 | Guardián de UX/UI (`guardian-ux`) | Nube | Lee la revisión visual y los flujos de UX del robot de las 06:00, revisa a fondo una superficie por día (celular y compu, claro y oscuro), puntúa /20 y arregla hasta 3 cosas con test (ver `docs/UX_UI.md`) | `content/ux/bitacora.md` |
+| 09:00 | Mejora diaria | Nube | Lugares de todas las categorías y barrios, fotos, una mejora y el blog (con las prioridades del analista); revisa en celular y oscuro solo lo que construye (la revisión de diseño es del guardián de UX/UI) | `DECISIONS.md` |
 | 10:00 diario | Analista de SEO y GEO (`analista-seo-geo`) | Nube | Auditoría técnica (`check-seo.mjs`), Search Console, GEO; mejora y publica solo (ver `docs/SEO_GEO.md`) | `content/seo/prioridades.md`, `content/seo/auditoria.md` |
 | Lunes | Resumen semanal | GitHub Actions (`semanal.yml`) | Junta visitas, redes y lo de cada agente | `content/semanal/` + email |
 
@@ -68,7 +69,8 @@ Tres áreas, un responsable por tarea. Si dos agentes podrían hacer lo mismo, m
 | | `analista-seo-geo` | Nube, diario 10:00 | Prioridades, auditoría técnica, títulos/descripciones, enlaces internos y huérfanas de páginas existentes | Páginas nuevas (las hace la mejora diaria) |
 | | Robots de GitHub | Actions | Agenda importada y Quality Gate (diario 03:30), analytics, avisos a buscadores, resumen semanal | — |
 | **Seguridad y salud** | `guardian-sitio` (+ robot de las 06:00) | Nube, 06:30 | Lo roto en producción **y la seguridad** (control previo, cabeceras, dependencias, secretos) | Funciones nuevas |
-| | CI (`ci.yml`) | Cada push | Check completo, `npm run seguridad`, revisión visual y Lighthouse | — |
+| **UX/UI** | `guardian-ux` (+ `qa:visual` y `qa:flujos` del robot de las 06:00) | Nube, 07:15 | Que todo se entienda y se use bien en el celular: flujos, filtros, tarjetas, fichas, estados vacíos, accesibilidad, marca | Datos y textos de contenido |
+| | CI (`ci.yml`) | Cada push | Check completo, `npm run seguridad`, revisión visual, flujos de UX y Lighthouse | — |
 
 ### Superposiciones que había y cómo quedan
 - **Analista vs. mejora diaria** (los dos tocaban SEO): el analista decide y mejora páginas que ya existen (títulos,
@@ -77,6 +79,10 @@ Tres áreas, un responsable por tarea. Si dos agentes podrían hacer lo mismo, m
   audio. Nadie renderiza un video con una placa sin aprobar.
 - **Guardián vs. mejora diaria** (los dos tocan código): el guardián solo arregla lo roto y la seguridad; no suma
   funciones. Lo nuevo es de la mejora diaria.
+- **Guardián vs. guardián de UX/UI vs. mejora diaria** (06/12/2026): `guardian-sitio` arregla lo **roto** (links,
+  SEO, fuentes, seguridad); `guardian-ux` cuida que se **entienda y se use bien** (le pasaron la accesibilidad de los
+  martes y la mirada de capturas de los sábados); la mejora diaria construye lo **nuevo** y ya no hace la revisión de
+  diseño diaria.
 - **Seguridad sin dueño**: ahora es del guardián, sin sumar un agente ni una rutina (costo cero).
 - **Cuatro especialistas por red → `redes-empaquetado`** (aprobado por el dueño, 04/12/2026): un solo agente con una
   sección por red (nada de lo que sabía cada uno se perdió) y un feedback diario por red con datos. El SMM llama 1 agente en vez de 4.

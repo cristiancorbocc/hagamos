@@ -76,6 +76,7 @@ número 1 del mundo para Buenos Aires (best-in-class). HAGAMOS es nombre de trab
 | `scripts/firecrawl-scrape.mjs` | Plan B de los curadores: Markdown de páginas con JavaScript (Firecrawl, `FIRECRAWL_API_KEY`) |
 | `scripts/check-*.mjs` | Peso, idioma ("app"), ortografía, JSON-LD y SEO técnico (`check-seo.mjs --reporte` → `content/seo/auditoria.md`) |
 | `scripts/qa-visual.mjs` | Capturas celular/compu, claro/oscuro, axe |
+| `scripts/qa-flujos.mjs` | Recorridos de UX en el celular (volver con filtros, sin pantallas vacías, barra fija, táctiles) |
 | `scripts/social/publish.mjs` | Publica la cola en IG, FB, TikTok, YouTube y Threads (8 horarios fijos) |
 | `scripts/social/threads.mjs` | Threads texto primero: copy ≤480, regla de 4 h, sin repetir, `dry-run` con el payload |
 | `scripts/social/video.mjs`, `render.mjs`, `sheet.mjs` | Video (ffmpeg/Remotion), placas y hoja de cuadros |
@@ -91,6 +92,7 @@ npm run check          # lint + typecheck + tests + build + peso + idioma + orto
 npm run build          # dist/ prerenderizado
 npm test               # vitest
 npm run qa:visual      # capturas y accesibilidad (necesita build + preview)
+npm run qa:flujos      # recorridos de UX en el celular (necesita build)
 npm run seguridad      # control de seguridad completo
 node scripts/social/validate.mjs <fecha>   # valida la cola de redes de un día
 ```
@@ -137,7 +139,7 @@ Node local en Windows: `C:\Users\ACER\.local\node`.
 | Contenido, lugares y blog | skills `hagamos-content`, `hagamos-lugares`, `geo-aeo-architect`; `docs/PLAN_BLOG.md`, `docs/FUENTES.md` |
 | SEO / GEO (corre solo, diario) | `docs/SEO_GEO.md`; skills `hagamos-seo-geo`, `seo-audit`, `schema`, `ai-seo`; `content/seo/prioridades.md` |
 | Redes | `docs/REDES_PLAYBOOK.md`, `.claude/commands/social-8x4.md`, skill `hagamos-redes-calidad` |
-| UX/UI y código | skills `hagamos-ux-ui`, `web-dev`, `hagamos-engineering`, `hagamos-qa`; `impeccable` solo para mejoras visuales |
+| UX/UI y código | `docs/UX_UI.md` (agente `guardian-ux`), skills `hagamos-ux-ui`, `web-dev`, `hagamos-engineering`, `hagamos-qa`; `impeccable` solo para mejoras visuales |
 | Agentes, rutinas y horarios | `docs/AGENTES.md`, `ESTADO.md` |
 | Motor de crecimiento | skill `daily-product-growth-engine` (`/mejora-diaria`), `context/product-roadmap-log.md` |
 | Decisiones con fecha | `DECISIONS.md` (lo último arriba de cada tema) |

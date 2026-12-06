@@ -34,6 +34,11 @@ jobs:
           npx playwright install --with-deps chromium
           QA_BASE=https://www.chehagamos.com npm run qa:visual || true
           cp qa-capturas/reporte.json content/guardian/visual.json
+      - name: Flujos de UX en producción (lo lee el agente guardian-ux)
+        continue-on-error: true
+        run: |
+          QA_BASE=https://www.chehagamos.com npm run qa:flujos || true
+          cp qa-capturas/flujos.json content/guardian/flujos.json
       - uses: actions/upload-artifact@v6
         if: always()
         with:

@@ -14,8 +14,9 @@ Horas de Buenos Aires (UTC−3).
 | 03:30 | Agenda + Quality Gate: importa fuentes abiertas, descarta solo lo terminado, repetido, con fuente caída o >4 h (lo demás sale con aviso), build, deploy e IndexNow | Actions `agenda-diaria.yml` | `content/events.json`, `content/curaduria/descartes.md` |
 | 04:30 | Analytics diario | Actions `analytics-diario.yml` | `content/analytics/` |
 | 06:00 | Social Media Manager + equipo (arma la cola del día) | Rutina nube `trig_01UVC7AjynJQFc7zD8p43qXM` | `content/social/cola/` |
-| 06:00 | Robot guardián (recorre producción) | Actions `guardian.yml` | `content/guardian/` |
+| 06:00 | Robot guardián (recorre producción) | Actions `guardian.yml` | `content/guardian/` (+ `visual.json`, `flujos.json`) |
 | 06:30 | Agente guardián (arregla lo roto) | Rutina nube `trig_01FbqQKzyR4YvgwYDAL3GqXv` | `content/guardian/bitacora.md` |
+| 07:15 | Guardián de UX/UI (`guardian-ux`): revisión visual y flujos de producción, una superficie por día, arreglos con test | Rutina nube (ver `docs/AGENTES.md`) | `content/ux/bitacora.md` |
 | 08:00 | Reporte diario | Actions `reporte-diario.yml` | `content/` |
 | 09:00 | Mejora diaria: lugares (todas las categorías, todos los barrios), fotos, revisión de diseño UX/UI, blog, 3 propuestas | Rutina nube `trig_01N918exM2aYCrsZiMxYGNNM` | `DECISIONS.md`, `context/product-roadmap-log.md` |
 | 10:00 diario | Analista SEO/GEO: auditoría técnica (`check-seo.mjs --reporte`), quick wins, `/planes`, GEO; mejora y publica solo | Rutina nube `trig_0198rWHC3DmnDLxdpXJL9WSo` | `content/seo/prioridades.md`, `content/seo/auditoria.md` |
@@ -28,6 +29,11 @@ Horas de Buenos Aires (UTC−3).
 
 ## Cambios recientes (lo último arriba)
 
+- 06/12 (noche, dueño: "si hay que automatizar, avancemos"): **guardián de UX/UI** (`.claude/agents/guardian-ux.md`,
+  rutina diaria 07:15) + **`npm run qa:flujos`** (8 recorridos de UX con Playwright; frena en CI y corre en producción
+  en el robot de las 06:00 → `content/guardian/flujos.json`). Sistema documentado en `docs/UX_UI.md`; bitácora
+  `content/ux/bitacora.md`. La revisión de diseño sale de la mejora diaria y del guardián del sitio. QA con puerto
+  libre al azar (otra `vite preview` abierta respondía con un sitio viejo).
 - 06/12 (noche, dueño: "Sí, agregala"): **barra fija en el celular** en las fichas de actividad, lugar y escapada
   (`src/components/QuickActions.tsx`): "Mandar al grupo" y "Cómo llegar" arriba de las pestañas, solo cuando el botón
   de WhatsApp de la ficha no se ve entero; en la compu no aparece. Se mide aparte en GA4 (`share` con

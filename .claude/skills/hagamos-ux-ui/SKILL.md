@@ -5,6 +5,9 @@ description: Use when designing or changing what visitors see on chehagamos.com:
 
 # Che, hagamos: UX/UI
 
+Sistema completo (reglas, componentes, controles y decisiones): `docs/UX_UI.md`. Dueño del área: agente
+`guardian-ux` (rutina diaria 07:15). Controles: `npm run qa:visual` y `npm run qa:flujos`.
+
 ## Principios
 - Celular primero (375 px) y con modo oscuro: es como lo usa el dueño y la mayoría.
 - El plan a la vista: filtros en una fila que se desliza en el celular (`.quick-audience.chip-row`), listas de links que envuelven.

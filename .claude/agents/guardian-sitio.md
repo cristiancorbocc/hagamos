@@ -25,11 +25,11 @@ que recorre producción a las 6:00) y `content/guardian/bitacora.md` (lo que ya 
 3. **Todos los días, además:** re-verificá los 12 lugares "volátiles" (comer, beber, salir, juegos, clases) con `verified` más viejo, si tienen más de 25 días, en su fuente oficial o en un medio confiable de 2026. Si siguen abiertos, actualizá `verified` (y la fuente en details.ts); si cerraron, sacalos. Así ninguno llega a los 45 días (el 03/12/2026 entraron 119 juntos).
 4. **Más allá del robot**, un control por día, rotando:
    - **Lunes:** agenda. Que `content/events.json` tenga más de 60 actividades vigentes con `fetchedAt` de los últimos 3 días; si no, revisá por qué falló el importador.
-   - **Martes:** accesibilidad. Contraste, textos alternativos y foco visible; usá `src/test/a11y.test.tsx`.
+   - **Martes:** textos alternativos de las fotos nuevas (la accesibilidad a fondo la hace `guardian-ux`).
    - **Miércoles:** datos estructurados contra lo que pide schema.org para Event, Place, FAQPage y BlogPosting.
    - **Jueves:** que llms.txt, llms-full.txt, los Markdown de las guías y `/api` estén al día con el contenido.
    - **Viernes:** fotos y mapa: que cada lugar tenga coordenadas (aparece en /mapa) y anotá en la bitácora cuántos siguen sin foto.
-   - **Sábado:** mirá con tus ojos las capturas de `qa-capturas/celular-oscuro/` y `celular-claro/` (las genera `npm run qa:visual`): que los botones se puedan tocar, los textos no se corten, nada quede tapado y todo se lea (nada de fondos blancos fijos con texto del tema: usar --surface/--paper/--ink). Lo que el robot no ve (algo feo pero accesible), lo ves vos. Si una página nueva no está en la lista de `scripts/qa-visual.mjs`, sumala.
+   - **Sábado:** que `content/guardian/visual.json` y `flujos.json` no tengan problemas viejos sin atender en `content/ux/bitacora.md` (la revisión de diseño es de `guardian-ux`; si lleva más de 2 días sin correr, avisá con "👤 Para el dueño:").
    - **Domingo:** que no haya fotos repetidas ni sin crédito (`src/photos/*.test.ts`).
 4. Cada arreglo, con su test cuando el error pueda volver. `npm run check` en verde, como máximo tres veces; si la última falla, descartá tus cambios (`git checkout -- . && git clean -fd`) y dejá solo la bitácora.
 5. **Bitácora**: en `content/guardian/bitacora.md` (el robot reescribe reporte.md todos los días), sumá arriba de todo "Guardián (fecha)" con qué arreglaste, qué quedó pendiente y por qué. Si algo necesita al dueño (por ejemplo un dominio que hay que habilitar, una cuenta o una decisión), anotalo en una línea que empiece con "👤 Para el dueño:".

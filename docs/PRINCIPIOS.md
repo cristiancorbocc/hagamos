@@ -70,6 +70,7 @@ contraste y accesibilidad), y una mirada a las capturas del celular en modo oscu
 | `curador-agenda` | Agenda verificada: suma, re-verifica y saca actividades | Todos los días |
 | `analista-seo-geo` | Lee Search Console y Analytics y decide qué crear o mejorar | Lunes y jueves (nube) |
 | `guardian-sitio` | Recorre el sitio en producción, arregla lo roto y avisa | Todos los días (robot en GitHub Actions + agente en la nube) |
+| `guardian-ux` | Que todo se entienda y se use bien en el celular: flujos, filtros, fichas, estados vacíos, accesibilidad (`docs/UX_UI.md`) | Todos los días, 07:15 (nube) |
 | Rutina "mejora diaria" | Lugares, fotos, UX, blog (con las prioridades del analista) | Todos los días (nube) |
 
 Cada agente deja lo que aprendió en su archivo (`content/agenda/bitacora.md`, `content/seo/prioridades.md`,

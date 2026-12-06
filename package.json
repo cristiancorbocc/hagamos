@@ -25,6 +25,7 @@
     "jsonld": "node scripts/check-jsonld.mjs",
     "seguridad": "node scripts/security/gate.mjs",
     "qa:visual": "node scripts/qa-visual.mjs",
+    "qa:flujos": "node scripts/qa-flujos.mjs",
     "check": "npm run lint && npm run typecheck && npm run test && npm run build && npm run size && npm run idioma && npm run ortografia && npm run jsonld && npm run seo && npm run seguridad -- --sin-red"
   },
   "dependencies": {

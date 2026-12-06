@@ -1,0 +1,238 @@
+// Flujos de UX de punta a punta (dueño, 06/12/2026: "si hay que automatizar, avancemos").
+// Lo que la revisión visual (qa-visual.mjs) no ve porque mira páginas sueltas: recorridos de una persona real en el
+// celular. Cada flujo es una promesa del sitio; si se rompe, frena la publicación (CI) o avisa (robot de las 6:00).
+//   1. Volver de una ficha trae los filtros y el mismo lugar de la lista.
+//   2. Una búsqueda sin resultados nunca deja la pantalla vacía.
+//   3. Lugares: "Limpiar filtros" en un toque.
+//   4. Escapadas: el filtro queda en la dirección y sobrevive a entrar y volver.
+//   5. Ficha de actividad: acciones en orden (Mandar al grupo → Cómo llegar → Ver fuente oficial).
+//   6. Barra fija del celular: aparece lejos de los botones, se esconde cerca y nunca sale en la compu.
+//   7. Nada tocable de menos de 24 px en el celular (WCAG 2.5.8).
+// Uso: npm run build && npm run qa:flujos   (o QA_BASE=https://www.chehagamos.com npm run qa:flujos)
+/* global document, window, location -- partes que corren dentro del navegador (page.evaluate) */
+import { spawn } from 'node:child_process';
+import { createServer } from 'node:net';
+import { mkdirSync, writeFileSync } from 'node:fs';
+import { chromium } from 'playwright';
+
+const OUT = 'qa-capturas';
+/** Puerto libre al azar: con uno fijo, otro `vite preview` abierto (de otra sesión) respondía con un sitio viejo. */
+const PORT = await new Promise((resolve, reject) => {
+  const srv = createServer();
+  srv.once('error', reject);
+  srv.listen(0, () => {
+    const { port } = srv.address();
+    srv.close(() => resolve(port));
+  });
+});
+const MOBILE = { viewport: { width: 375, height: 812 }, isMobile: true, hasTouch: true, deviceScaleFactor: 1 };
+const DESKTOP = { viewport: { width: 1440, height: 900 } };
+
+async function startServer() {
+  const proc = spawn(process.execPath, ['node_modules/vite/bin/vite.js', 'preview', '--port', String(PORT), '--strictPort'], { stdio: 'ignore' });
+  for (let i = 0; i < 60; i++) {
+    try {
+      if ((await fetch(`http://localhost:${PORT}/`)).ok) return proc;
+    } catch {
+      /* todavía arrancando */
+    }
+    await new Promise((r) => setTimeout(r, 250));
+  }
+  proc.kill();
+  throw new Error('No arrancó vite preview');
+}
+
+const wait = (ms) => new Promise((r) => setTimeout(r, ms));
+/** Sin scroll suave: la prueba lee la posición apenas se mueve. */
+const scrollTo = (page, y) => page.evaluate((top) => window.scrollTo({ top, behavior: 'instant' }), y);
+const here = (page) => page.evaluate(() => location.pathname + location.search);
+function check(cond, msg) {
+  if (!cond) throw new Error(msg);
+}
+
+/** Espera a que la página ya esté en la mano de React (los botones responden). */
+async function open(page, origin, path) {
+  await page.goto(origin + path, { waitUntil: 'networkidle', timeout: 45_000 });
+  await wait(400);
+}
+
+const FLUJOS = [
+  {
+    id: 'volver-con-filtros',
+    nombre: 'Volver de una ficha trae los filtros y el lugar de la lista',
+    async run(page, origin) {
+      await open(page, origin, '/agenda?cuando=todo&gratis=1');
+      const start = await here(page);
+      check(start.includes('gratis=1'), `la agenda no guardó el filtro en la dirección (${start})`);
+      const cards = page.locator('.event-card .card-link');
+      check((await cards.count()) >= 3, 'la agenda con "gratis" tiene menos de 3 actividades para probar');
+      const target = cards.nth(2);
+      await target.scrollIntoViewIfNeeded();
+      await page.evaluate(() => window.scrollBy({ top: -120, behavior: 'instant' }));
+      await wait(200);
+      const y = await page.evaluate(() => window.scrollY);
+      await target.click();
+      await page.waitForURL(/\/agenda\/[^/?]+$/, { timeout: 10_000 });
+      const back = page.locator('.detail-back a');
+      check((await back.getAttribute('href')) === start, `"← Volver" lleva a ${await back.getAttribute('href')} y no a ${start}`);
+      await back.click();
+      await page.waitForURL((u) => u.pathname === '/agenda', { timeout: 10_000 });
+      await wait(600);
+      check((await here(page)) === start, `al volver quedó ${await here(page)} en lugar de ${start}`);
+      const after = await page.evaluate(() => window.scrollY);
+      check(Math.abs(after - y) < 120, `al volver la lista quedó en ${Math.round(after)} px y no en ${Math.round(y)} px`);
+    },
+  },
+  {
+    id: 'agenda-sin-resultados',
+    nombre: 'Una búsqueda sin resultados ofrece planes, no una pantalla vacía',
+    async run(page, origin) {
+      await open(page, origin, '/agenda?q=zzqxwvk');
+      await page.locator('.empty-results').waitFor({ timeout: 10_000 });
+      check((await page.locator('.empty-results .event-card').count()) >= 1, 'sin resultados no muestra actividades alternativas');
+      check((await page.getByRole('button', { name: 'Limpiar filtros' }).count()) === 1, 'falta "Limpiar filtros"');
+      check((await page.getByRole('button', { name: 'Ver todo' }).count()) === 1, 'falta "Ver todo"');
+    },
+  },
+  {
+    id: 'lugares-limpiar',
+    nombre: 'Lugares: "Limpiar filtros" en un toque',
+    async run(page, origin) {
+      await open(page, origin, '/lugares?zona=centro&tipo=gratis');
+      const clear = page.locator('.places > .filter-result .link-button');
+      await clear.waitFor({ timeout: 10_000 });
+      await clear.click();
+      await wait(300);
+      check((await here(page)) === '/lugares', `después de limpiar quedó ${await here(page)}`);
+      check((await page.locator('.places > .filter-result .link-button').count()) === 0, '"Limpiar filtros" sigue a la vista sin filtros');
+    },
+  },
+  {
+    id: 'escapadas-filtro',
+    nombre: 'Escapadas: el filtro sobrevive a entrar y volver',
+    async run(page, origin) {
+      await open(page, origin, '/escapadas');
+      await page.locator('.escapada-filtros button', { hasText: 'Para el día' }).click();
+      await wait(200);
+      check((await here(page)) === '/escapadas?tipo=dia', `el filtro no quedó en la dirección (${await here(page)})`);
+      await page.locator('.escapada-card__link').first().click();
+      await page.waitForURL(/\/escapadas\/[a-z0-9-]+$/, { timeout: 10_000 });
+      await page.locator('.escapada-volver a').click();
+      await page.waitForURL((u) => u.pathname === '/escapadas', { timeout: 10_000 });
+      await wait(400);
+      check((await here(page)) === '/escapadas?tipo=dia', `al volver quedó ${await here(page)}`);
+      const pressed = await page.locator('.escapada-filtros [aria-pressed="true"]').innerText();
+      check(pressed.startsWith('Para el día'), `al volver el filtro marcado es "${pressed}"`);
+    },
+  },
+  {
+    id: 'ficha-acciones',
+    nombre: 'Ficha de actividad: acciones en orden',
+    async run(page, origin) {
+      await open(page, origin, '/agenda?cuando=todo');
+      const href = await page.locator('.event-card .card-link').first().getAttribute('href');
+      await open(page, origin, href);
+      const labels = await page.locator('.event-actions > a, .event-actions > button').evaluateAll((els) => els.map((e) => e.textContent.trim()));
+      check(labels[0]?.startsWith('Mandar al grupo por WhatsApp'), `la primera acción es "${labels[0]}"`);
+      check(labels[1]?.startsWith('Cómo llegar'), `la segunda acción es "${labels[1]}"`);
+      check(labels.some((l) => /^(Entradas|Ver fuente oficial)/.test(l)), 'falta "Ver fuente oficial" o "Entradas"');
+    },
+  },
+  {
+    id: 'barra-fija',
+    nombre: 'Barra fija del celular en las fichas',
+    async run(page, origin) {
+      await open(page, origin, '/agenda?cuando=todo');
+      const event = await page.locator('.event-card .card-link').first().getAttribute('href');
+      for (const [path, main] of [
+        [event, '.event-actions a'],
+        ['/lugares/teatro-colon', '.place-detail .card-actions a'],
+        ['/escapadas/chascomus', '.escapada .hero-more a'],
+      ]) {
+        await open(page, origin, path);
+        const bar = page.locator('.quick-actions');
+        await bar.waitFor({ state: 'attached', timeout: 10_000 });
+        await scrollTo(page, await page.evaluate(() => document.body.scrollHeight - 1600));
+        await wait(500);
+        check(await bar.isVisible(), `${path}: la barra no aparece lejos de los botones`);
+        const box = await bar.boundingBox();
+        const nav = await page.locator('.site-header nav').boundingBox();
+        check(box && nav && box.y + box.height <= nav.y + 1, `${path}: la barra queda encima de las pestañas`);
+        await page.locator(main).first().evaluate((el) => el.scrollIntoView({ block: 'center', behavior: 'instant' }));
+        await wait(500);
+        check(!(await bar.isVisible()), `${path}: la barra sigue a la vista con los botones de la ficha en pantalla`);
+      }
+    },
+  },
+  {
+    id: 'barra-fija-compu',
+    nombre: 'La barra fija no sale en la compu',
+    desktop: true,
+    async run(page, origin) {
+      await open(page, origin, '/lugares/teatro-colon');
+      await scrollTo(page, await page.evaluate(() => document.body.scrollHeight - 1200));
+      await wait(500);
+      check(!(await page.locator('.quick-actions').isVisible()), 'la barra fija aparece en la compu');
+    },
+  },
+  {
+    id: 'objetivos-tactiles',
+    nombre: 'Nada tocable de menos de 24 px en el celular',
+    async run(page, origin) {
+      for (const path of ['/', '/agenda', '/lugares', '/escapadas']) {
+        await open(page, origin, path);
+        const small = await page.evaluate(() =>
+          [...document.querySelectorAll('main button, main .btn, main .day, main .cat-tab, nav a')]
+            .filter((el) => {
+              const r = el.getBoundingClientRect();
+              return r.width > 0 && r.height > 0 && (r.height < 24 || r.width < 24) && window.getComputedStyle(el).visibility !== 'hidden';
+            })
+            .slice(0, 3)
+            .map((el) => `${el.tagName.toLowerCase()}.${String(el.className).split(' ')[0]} "${el.textContent.trim().slice(0, 20)}"`),
+        );
+        check(small.length === 0, `${path}: ${small.join(', ')}`);
+      }
+    },
+  },
+];
+
+async function main() {
+  const base = process.env.QA_BASE?.replace(/\/$/, '');
+  const server = base ? null : await startServer();
+  const origin = base ?? `http://localhost:${PORT}`;
+  const browser = await chromium.launch();
+  const results = [];
+  try {
+    for (const f of FLUJOS) {
+      const ctx = await browser.newContext({ ...(f.desktop ? DESKTOP : MOBILE), locale: 'es-AR', timezoneId: 'America/Argentina/Buenos_Aires' });
+      // Sin analítica ni mapas de afuera: más rápido y sin contar visitas de prueba.
+      await ctx.route(/tile\.openstreetmap\.org|googletagmanager|google-analytics|facebook/, (r) => r.abort());
+      const page = await ctx.newPage();
+      try {
+        await f.run(page, origin);
+        results.push({ id: f.id, nombre: f.nombre, ok: true });
+      } catch (e) {
+        results.push({ id: f.id, nombre: f.nombre, ok: false, error: e.message.split('\n')[0] });
+        mkdirSync(OUT, { recursive: true });
+        await page.screenshot({ path: `${OUT}/flujo-${f.id}.png` }).catch(() => {});
+      }
+      await ctx.close();
+    }
+  } finally {
+    await browser.close();
+    server?.kill();
+  }
+  mkdirSync(OUT, { recursive: true });
+  const failed = results.filter((r) => !r.ok);
+  writeFileSync(`${OUT}/flujos.json`, JSON.stringify({ origin, fecha: new Date().toISOString(), results }, null, 2));
+  if (failed.length) {
+    console.error(`✗ flujos de UX: ${failed.length} de ${results.length} fallaron\n- ${failed.map((r) => `${r.nombre}: ${r.error}`).join('\n- ')}`);
+    process.exit(1);
+  }
+  console.log(`ok flujos de UX: ${results.length} recorridos en celular y compu (${results.map((r) => r.id).join(', ')})`);
+}
+
+main().catch((e) => {
+  console.error(e);
+  process.exit(1);
+});

@@ -9,6 +9,7 @@
 // Uso: npm run build && npm run qa:visual   (o QA_BASE=https://www.chehagamos.com npm run qa:visual para producción)
 /* global document, window, axe -- partes que corren dentro del navegador (page.evaluate) */
 import { spawn } from 'node:child_process';
+import { createServer } from 'node:net';
 import { mkdirSync, readFileSync, readdirSync, writeFileSync } from 'node:fs';
 import { createRequire } from 'node:module';
 import { chromium } from 'playwright';
@@ -16,7 +17,15 @@ import { chromium } from 'playwright';
 const require = createRequire(import.meta.url);
 const AXE = readFileSync(require.resolve('axe-core/axe.min.js'), 'utf8');
 const OUT = 'qa-capturas';
-const PORT = 4180;
+/** Puerto libre al azar: con uno fijo, otro `vite preview` abierto (de otra sesión) respondía con un sitio viejo. */
+const PORT = await new Promise((resolve, reject) => {
+  const srv = createServer();
+  srv.once('error', reject);
+  srv.listen(0, () => {
+    const { port } = srv.address();
+    srv.close(() => resolve(port));
+  });
+});
 
 /** Páginas clave: una de cada plantilla (si cambia una plantilla, se ve acá). */
 function pages() {
@@ -129,7 +138,11 @@ async function main() {
             window.scrollTo(0, 0);
           });
           await page.waitForLoadState('networkidle').catch(() => {});
-          await page.screenshot({ path: `${dir}/${slug(path)}.png`, fullPage: vp.name === 'celular' });
+          // Páginas muy largas (/lugares tiene 260+ tarjetas) tardan en capturarse entero: más margen, y si igual
+          // falla se anota como problema de esa vista en lugar de cortar toda la revisión.
+          await page
+            .screenshot({ path: `${dir}/${slug(path)}.png`, fullPage: vp.name === 'celular', timeout: 180_000 })
+            .catch((e) => problems.push(`${where}: no se pudo capturar (${e.message.split('\n')[0]})`));
           await page.close();
         }
         await ctx.close();

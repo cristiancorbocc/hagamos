@@ -1,5 +1,20 @@
 # DECISIONS — MVP local HAGAMOS (2026-11-10)
 
+## Guardián de UX/UI y flujos automáticos (06/12/2026, noche, pedido del dueño)
+
+Dueño: "Documentá todo lo que sea necesario, si hay que automatizar, avancemos. Si tenés que crear un agente que sea
+el guardián del UX/UI, agregalo."
+- **Agente nuevo `guardian-ux`** (`.claude/agents/guardian-ux.md`), rutina diaria en la nube a las 07:15: lee los
+  reportes de producción, revisa a fondo una superficie por día (rotativa), puntúa /20 con `impeccable` audit y
+  arregla hasta 3 cosas con test. Bitácora `content/ux/bitacora.md`.
+- **`npm run qa:flujos`** (`scripts/qa-flujos.mjs`, Playwright): 8 recorridos de UX en el celular y la compu. Frena
+  en CI y corre en producción en el robot de las 06:00 (`content/guardian/flujos.json`). Sin analítica en la prueba.
+- Reparto: la revisión de diseño diaria sale de la mejora diaria y la accesibilidad de los martes y las capturas de los
+  sábados salen de `guardian-sitio`; las dos pasan al guardián de UX/UI. Sin superposiciones.
+- `qa-visual` y `qa-flujos` usan un puerto libre al azar (con uno fijo, otra `vite preview` abierta respondía con un
+  sitio viejo) y una captura lenta ya no corta toda la revisión.
+- Sistema documentado en `docs/UX_UI.md`.
+
 ## Threads como 5.ª red, texto primero (06/12/2026, noche, pedido del dueño)
 
 - Post de texto porteño + link clickeable al plan, con la misma App de Meta. Lo arma `scripts/social/threads.mjs` desde

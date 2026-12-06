@@ -1,0 +1,70 @@
+# UX/UI de Che, hagamos
+
+Cómo se ve y cómo se usa www.chehagamos.com. Manda `docs/PRINCIPIOS.md`; esto baja esos principios a reglas,
+componentes y controles. Dueño del área: el agente `guardian-ux` (`.claude/agents/guardian-ux.md`). Última
+actualización: 06/12/2026.
+
+## Para quién y dónde
+- Personas de 18 a 65, locales y turistas, **en el celular** (375–390 px) y muchas en **modo oscuro**. La compu
+  (1280–1440 px) se cuida igual, pero se diseña primero para el pulgar.
+- La meta de cada pantalla: entender qué hace en **3 segundos** y elegir un plan **sin scrollear** (portada) o en
+  **un toque** (filtros).
+
+## Reglas
+1. **Marca**: un acento (`--brand` #ff4a1c para fondos y botones, `--accent` para texto naranja con contraste AA en
+   claro y oscuro), Archivo 800 en títulos, papel `--paper`. Colores siempre con variables: en oscuro cambian solas.
+2. **Tocable**: botones y chips de 44 px o más; nada tocable de menos de 24 px (WCAG 2.5.8, lo controla
+   `qa:flujos`).
+3. **Filtros**: en una fila que se desliza en el celular; el activo se ve (fondo naranja y ✓ o `aria-pressed`);
+   cuántos resultados quedan, a la vista; **"Limpiar filtros" en un toque** cuando hay alguno puesto.
+4. **Filtros en la dirección** (`?cuando=`, `?fecha=`, `?gratis=`, `?zona=`, `?barrio=`, `?q=`, `?tipo=`) con
+   `history.replaceState`: se comparten y sobreviven a entrar a una ficha y volver.
+5. **Volver**: "← Volver" con `BackLink` (`src/router.tsx`). Si se llegó desde el sitio, vuelve atrás en el historial
+   con los filtros y **el mismo lugar del scroll** (`takeRestoreY`); si se entró directo, va a la lista.
+6. **Nunca una pantalla vacía**: decir por qué, ofrecer el próximo día con actividades, "Ver todo"/"Limpiar filtros"
+   y **alternativas** ("Para no quedarte sin plan", 4 actividades próximas).
+7. **Tarjetas**: foto 640×400 (16:10) o placa de marca en la misma caja (CLS 0); arriba los badges (categoría,
+   GRATIS solo si la fuente lo dice, "Con entrada", "Con chicos"); título; **cuándo** en color de acento; dónde
+   (sala · barrio). Sin precios ni horarios garantizados. Toda la tarjeta lleva a la ficha.
+8. **Ficha**: datos clave (días y horarios, dónde, precio según la fuente) y enseguida las acciones, en este orden:
+   **Mandar al grupo por WhatsApp → Cómo llegar (Google Maps) → Ver fuente oficial** (o Entradas) → Guardar →
+   Agendar. En el celular, la **barra fija** `QuickActions` (Mandar al grupo + Cómo llegar) aparece arriba de las
+   pestañas solo cuando esos botones no se ven; en la compu no existe.
+9. **Estados**: hover, foco visible (anillo `--focus`), activo (`scale(0.98)`), deshabilitado, cargando (texto
+   "Cargando…", nunca un hueco) y vacío. Movimiento corto (180–220 ms) y apagado con `prefers-reduced-motion`.
+10. **Textos de la interfaz**: voseo, verbos que dicen la acción ("Mandar al grupo", "Limpiar filtros"); nunca "app".
+11. **Prohibido** (criterio de `impeccable`): etiquetas chicas nuevas arriba de los títulos, barras de color a un
+    costado de una caja redondeada, texto con degradé, emojis como íconos, sombras duras sin desenfoque, tarjetas
+    dentro de tarjetas.
+12. **Presupuesto**: JS inicial ≤150 kB, CSS ≤11 kB gzip (`npm run size`). Lighthouse en celular: accesibilidad,
+    buenas prácticas y SEO ≥95 (frena), velocidad ≥85 (avisa).
+
+## Componentes (reusar antes de crear)
+| Componente | Para qué |
+|---|---|
+| `PlaceCard`, `EventCard` (en `AgendaPage`), `MissionCard` | Tarjetas de lugar, actividad e idea |
+| `CardPhoto`, `BrandPlaca` | Foto con © chico o placa de marca, misma caja |
+| `EventActions` (`compact` en listas) | Acciones de la actividad en el orden de la regla 8 |
+| `QuickActions` | Barra fija del celular en las fichas |
+| `BackLink` (`router.tsx`) | "← Volver" con filtros y scroll |
+| `Breadcrumbs`, `PageHeading` | Migas y h1 con foco al navegar |
+| `ScrollRail`, chips `.btn--chip` con `aria-pressed`, `.select-pill`, `.switch-pill` | Filtros |
+| `.notice--info` (fondo tinte), `.empty-results` | Avisos y estados vacíos |
+
+## Controles automáticos
+| Control | Qué mira | Cuándo | Si falla |
+|---|---|---|---|
+| `npm run check` | Lint, tipos, tests (incluye `contrast.test.ts`, `volver.test.tsx`, `QuickActions.test.tsx`), build, peso | Cada push (CI) | Frena |
+| `npm run qa:visual` | 18 páginas × celular/compu × claro/oscuro: desbordes, consola, axe (contraste y más) | CI y robot 6:00 en producción (`content/guardian/visual.json`) | Frena en CI; avisa en producción |
+| `npm run qa:flujos` | 8 recorridos: volver con filtros y scroll, sin resultados con alternativas, limpiar filtros, filtro de escapadas, orden de acciones, barra fija (celular y compu), objetivos táctiles | CI y robot 6:00 en producción (`content/guardian/flujos.json`) | Frena en CI; avisa en producción |
+| Lighthouse (`lighthouserc.json`) | 6 páginas en celular | Cada push (CI) | Frena bajo 95 en a11y/SEO/buenas prácticas; avisa bajo 85 en velocidad |
+| Agente `guardian-ux` | Revisión a ojo de una superficie por día, puntaje /20, arreglos con test | Rutina diaria en la nube, 07:15 | Bitácora `content/ux/bitacora.md` |
+
+Si se suma una página o un flujo nuevo al sitio, se suma a `scripts/qa-visual.mjs` o `scripts/qa-flujos.mjs` en el
+mismo cambio.
+
+## Decisiones (lo último arriba)
+- 06/12/2026: barra fija del celular en las fichas (dueño: "Sí, agregala"). Se mide aparte en GA4
+  (`share` con `label=whatsapp_barra`, `directions_click` con `label=barra`).
+- 06/12/2026: auditoría inicial 16/20; volver con filtros y scroll, estados vacíos con alternativas, orden de acciones
+  de la ficha, `--surface-muted` en oscuro. Pendiente del dueño: la etiqueta chica arriba del título de la portada.

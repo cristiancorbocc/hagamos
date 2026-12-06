@@ -9,6 +9,9 @@ description: Use when validating Che, hagamos before shipping: tests, visual rev
 1. `npm run check` en verde.
 2. `npm run qa:visual` en verde: 16 páginas × celular (375 px) y compu × claro y oscuro. Falla con desbordes, errores
    de consola y problemas graves de axe (contraste, foco, nombres). Si sumaste una plantilla, agregala a la lista.
+2b. `npm run qa:flujos` en verde: los recorridos de UX en el celular (volver con filtros y scroll, sin resultados con
+   alternativas, limpiar filtros, filtro de escapadas, orden de acciones de la ficha, barra fija y objetivos
+   táctiles). Si sumaste un flujo, agregalo a `scripts/qa-flujos.mjs`. Detalle en `docs/UX_UI.md`.
 3. **Mirar** las capturas de `qa-capturas/celular-oscuro/` y `celular-claro/` de lo que cambiaste: el robot no ve lo
    feo (alineación, jerarquía, aire). El dueño usa modo oscuro en el celular.
 4. SEO/GEO en el HTML de `dist/`: `<title>`, descripción, canonical, `lang`, hreflang, JSON-LD (tipos correctos),
