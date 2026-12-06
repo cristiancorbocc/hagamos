@@ -1,12 +1,28 @@
 {
-  "fetchedAt": "2026-12-06T21:31:32.157Z",
+  "fetchedAt": "2026-12-06T21:35:29.887Z",
   "account": {
     "id": "17841440453287173",
     "followers_count": 7,
     "follows_count": 2,
-    "media_count": 28
+    "media_count": 29
   },
   "media": [
+    {
+      "id": "18122870539790250",
+      "caption": "POV: el próximo finde te escapás de la Ciudad sin irte lejos.\n\n🚤 Tigre y el Delta: ríos e islas, a una hora en tren desde Retiro\n🌅 Laguna de Chascomús: costan",
+      "comments_count": 0,
+      "like_count": 0,
+      "media_type": "VIDEO",
+      "permalink": "https://www.instagram.com/reel/Dgn08NaB8ZN/",
+      "timestamp": "2026-12-06T21:32:52+0000",
+      "insights": {
+        "reach": 0,
+        "views": 0,
+        "saved": 0,
+        "shares": 0,
+        "total_interactions": 0
+      }
+    },
     {
       "id": "18170297479487662",
       "caption": "Domingo en el sur de Buenos Aires: 5 planes de barrio para el que vive acá.\n\n🎻 Nueva Pompeya: el barrio de tango de Homero Manzi\n🎭 Galpón de Catalinas Sur, La",
@@ -17,7 +33,7 @@
       "timestamp": "2026-12-06T20:29:25+0000",
       "insights": {
         "reach": 6,
-        "views": 19,
+        "views": 21,
         "saved": 0,
         "shares": 0,
         "total_interactions": 0
@@ -80,7 +96,7 @@
       "permalink": "https://www.instagram.com/reel/Dgm-ciQh8Rc/",
       "timestamp": "2026-12-06T13:36:49+0000",
       "insights": {
-        "reach": 8,
+        "reach": 9,
         "views": 8,
         "saved": 0,
         "shares": 0,
@@ -309,22 +325,6 @@
         "saved": 0,
         "shares": 0,
         "total_interactions": 0
-      }
-    },
-    {
-      "id": "18658350592004117",
-      "caption": "Finde sin gastar: ¿Jardín Botánico (A) o Feria de Plaza Francia (B)? El Botánico tiene invernaderos y sombra en Palermo; la feria, artesanos y gente tirada en e",
-      "comments_count": 0,
-      "like_count": 0,
-      "media_type": "VIDEO",
-      "permalink": "https://www.instagram.com/reel/DghnNdRhVJm/",
-      "timestamp": "2026-12-04T11:37:26+0000",
-      "insights": {
-        "reach": 68,
-        "views": 91,
-        "saved": 1,
-        "shares": 0,
-        "total_interactions": 1
       }
     }
   ]
