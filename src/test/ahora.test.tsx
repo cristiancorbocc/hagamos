@@ -117,6 +117,26 @@ describe('página propia por actividad', () => {
     expect(screen.getByRole('link', { name: '← Volver' })).toHaveAttribute('href', '/agenda');
   });
 
+  it('plan curado sin re-verificar hace más de 14 días: se ve igual, pidiendo confirmar (dueño, 06/12)', () => {
+    const viejo = ev('cur-viejo', { title: 'Muestra larga', start: '2026-10-01', end: '2027-03-01', fetchedAt: '2026-10-20' });
+    render(
+      <RouterProvider initialPath="/agenda/cur-viejo">
+        <EventDetailPage id="cur-viejo" events={[viejo]} now={NOW} />
+      </RouterProvider>,
+    );
+    expect(screen.getByRole('heading', { level: 1 })).toHaveTextContent('Muestra larga');
+    expect(screen.getByText(/Lo verificamos el 20\/10: confirmalo en la fuente/)).toBeInTheDocument();
+  });
+
+  it('la tarjeta de la agenda también lo avisa', () => {
+    render(
+      <RouterProvider initialPath="/agenda">
+        <AgendaPage events={[ev('cur-viejo', { start: '2026-10-01', end: '2027-03-01', fetchedAt: '2026-10-20' }), ev('cur-nuevo')]} now={NOW} />
+      </RouterProvider>,
+    );
+    expect(screen.getAllByText('Confirmá fecha y horario en la fuente antes de ir.')).toHaveLength(1);
+  });
+
   it('actividad terminada o inexistente: lo dice y ofrece la agenda', () => {
     render(
       <RouterProvider initialPath="/agenda/vieja">

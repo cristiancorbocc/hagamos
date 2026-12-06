@@ -14,19 +14,23 @@ export const isPreset = (when: When): when is AgendaFilter => PRESETS.includes(w
 /** Solo eventos válidos llegan a la UI (doble control además del importador). */
 const valid = (list: unknown[]) => list.filter((e): e is AgendaEvent => validateEvent(e).length === 0);
 
-/** Días que dura una verificación de la agenda investigada: pasado ese plazo, sin volver a chequear, sale sola. */
+/** Días que dura una verificación de la agenda investigada: pasado ese plazo, la ficha pide confirmar en la fuente. */
 export const CURATED_FRESH_DAYS = 14;
 
 /**
  * Agenda investigada y verificada (content/curated-events.json): lo que no está en fuentes abiertas (recitales,
  * teatro independiente y comercial, fiestas, ferias, aperturas). Cada actividad se chequeó contra la página oficial
- * o de entradas (sourceUrl), con su fecha de verificación en fetchedAt. Si no se volvió a verificar en
- * CURATED_FRESH_DAYS, no se muestra: mejor no publicar que publicar algo dudoso.
+ * o de entradas (sourceUrl), con su fecha de verificación en fetchedAt. Se muestra todo lo que no terminó (dueño,
+ * 06/12/2026: "no quiero descartar ninguna actividad o plan disponible"); lo que no se re-verificó en
+ * CURATED_FRESH_DAYS sale con la leyenda de confirmar en la fuente (`needsReconfirm`).
  */
 export function freshCurated(list: readonly AgendaEvent[], today: string): AgendaEvent[] {
-  const limit = addDays(today, -CURATED_FRESH_DAYS);
-  return list.filter((e) => e.fetchedAt >= limit && e.end >= today);
+  return list.filter((e) => e.end >= today);
 }
+
+/** Plan curado sin re-verificar hace más de CURATED_FRESH_DAYS: se muestra igual, pidiendo confirmar en la fuente. */
+export const needsReconfirm = (e: Pick<AgendaEvent, 'id' | 'fetchedAt'>, today: string) =>
+  e.id.startsWith('cur-') && e.fetchedAt < addDays(today, -CURATED_FRESH_DAYS);
 
 /**
  * Solo eventos válidos llegan a la UI (doble control además del importador). Fuentes abiertas + agenda verificada.

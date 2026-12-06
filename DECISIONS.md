@@ -29,7 +29,9 @@
   que bloquea robots, km/minutos/coordenadas que no cierran). Solo lo grave sale de `curated-events.json` o
   `escapadas.ts`; lo demás se publica y se lista en el resumen diario para que el curador lo complete.
 - Costo: optativo. `free: true` / `pago: true` si la fuente lo dice; el monto nunca se guarda ni se muestra.
-- Se mantiene que el sitio oculta lo verificado hace más de 14 días hasta su re-verificación (regla de verdad).
+- El sitio ya no oculta lo verificado hace más de 14 días (dueño, 06/12 noche: "Sí, que se vean"): se muestra mientras
+  no termine, con "Confirmá fecha y horario en la fuente antes de ir" en la tarjeta y la fecha de la última
+  verificación en la ficha (`needsReconfirm` en `src/events/agenda.ts`).
 
 ## Tráfico orgánico: planes por barrio, fechas reales y "combinar cerca" (06/12/2026)
 

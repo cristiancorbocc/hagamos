@@ -76,7 +76,7 @@ Horas de Buenos Aires (UTC−3).
 
 ## Pendiente
 
-- 06/12 noche: **ningún plan disponible se descarta** (dueño: "no quiero descartar ninguna actividad o plan disponible"). El Quality Gate solo saca lo terminado, repetido, con fuente caída (404/410), sin hora de inicio (dueño, 06/12 noche) o a más de 4 h; sin altura, barrio raro, verificación vieja o fuente que bloquea robots → se publica con aviso (23 hoy, en el resumen de la corrida de las 03:30) y el curador lo completa. Costo: optativo, mejor si está (`free`/`pago`, nunca el monto).
+- 06/12 noche: **ningún plan disponible se descarta** (dueño: "no quiero descartar ninguna actividad o plan disponible"). El Quality Gate solo saca lo terminado, repetido, con fuente caída (404/410), sin hora de inicio (dueño, 06/12 noche) o a más de 4 h; sin altura, barrio raro, verificación vieja o fuente que bloquea robots → se publica con aviso (23 hoy, en el resumen de la corrida de las 03:30) y el curador lo completa. Costo: optativo, mejor si está (`free`/`pago`, nunca el monto). Desde las 22 h tampoco se esconde lo no re-verificado en 14 días: se ve con "Confirmá fecha y horario en la fuente" (dueño: "Sí, que se vean").
 - 👤 Dueño: mirar la referencia v3 (`reports/redes-editorial-prueba/test-reel-v3-elena.mp4` y `-tomas.mp4`) y elegir
   voz. Si la aprueba, pasar `ESTILO_NUEVO_APROBADO` a `true` en `scripts/social/video.mjs`.
 - Muchas fichas de lugares no tienen `source` (47 de 267; 32 tampoco tienen fecha de verificación): a esas 32 no se

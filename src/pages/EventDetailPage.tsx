@@ -6,11 +6,14 @@ import { CardPhoto } from '../components/CardPhoto';
 import { eventPhoto } from '../photos/eventPhoto';
 import { PageHeading } from '../components/PageHeading';
 import { eventSummary } from '../events/eventSummary';
-import { AGENDA_EVENTS, displayTitle, formatDates, nextDate } from '../events/agenda';
+import { AGENDA_EVENTS, displayTitle, formatDates, needsReconfirm, nextDate } from '../events/agenda';
 import { eventTimeLine } from '../events/times';
 import { todayInBuenosAires, type AgendaEvent } from '../events/importer';
 import { zoneOf } from '../events/zones';
 import { Link, useRouter } from '../router';
+
+/** "2026-11-20" → "20/11". */
+const formatShort = (iso: string) => `${iso.slice(8, 10)}/${iso.slice(5, 7)}`;
 
 const LazyEventNearby = lazy(() => import('./EventNearby').then((m) => ({ default: m.EventNearby })));
 
@@ -59,7 +62,12 @@ export function EventDetailPage({ id, events = AGENDA_EVENTS, now }: { id: strin
       <dl className="event-facts">
         <div>
           <dt>Días y horarios</dt>
-          <dd>{e.schedule}</dd>
+          <dd>
+            {e.schedule}
+            {needsReconfirm(e, today) && (
+              <span className="event-reconfirm"> Lo verificamos el {formatShort(e.fetchedAt)}: confirmalo en la fuente antes de ir.</span>
+            )}
+          </dd>
         </div>
         {(e.venue || e.address) && (
           <div>

@@ -22,7 +22,7 @@ para sumar o sacar actividades.
 
 ## Tu día
 1. `npm ci`. Fecha de hoy: `TZ=America/Argentina/Buenos_Aires date +%F`.
-2. **Limpieza:** sacá lo terminado y lo cancelado. Re-verificá en su fuente todo lo que tenga `fetchedAt` de hace 10 días o más: actualizá `fetchedAt` o sacalo si cambió o ya no figura. Lo que no se re-verifica en 14 días desaparece solo del sitio.
+2. **Limpieza:** sacá lo terminado y lo cancelado. Re-verificá en su fuente todo lo que tenga `fetchedAt` de hace 10 días o más: actualizá `fetchedAt` o sacalo si cambió o ya no figura. Lo que no se re-verifica en 14 días sigue en el sitio pero con "confirmá en la fuente" (dueño, 06/12): re-verificalo para sacarle la leyenda.
 3. **Cobertura:** contá actividades vigentes por barrio, categoría y momento (hoy, finde, gratis) entre las dos agendas. Empezá por los huecos más grandes.
 4. **Búsqueda en 4 capas, obligatoria y en orden** (dueño, 06/12/2026; detalle en `docs/PROTOCOLO_CURADURIA.md`):
    1. Barrido de las fuentes semilla de `content/fuentes-curaduria.json` (todas menos `escapadas`);
@@ -71,7 +71,7 @@ completalo en tu próxima corrida (dueño, 06/12: "no quiero descartar ninguna a
 vos antes de pushear con `node scripts/import-events.ts --solo-curaduria` (`--dry-run` para mirar sin escribir).
 1. **Fuente activa:** `sourceUrl` https de la página exacta, que responda. Si devuelve 404/410 o el dominio no existe, afuera. Si bloquea robots, se publica igual y queda como aviso para re-verificar a mano.
 2. **Ubicación exacta (aviso si falta, no descarta):** `barrio` oficial de la Ciudad (nunca "CABA"), `venue` y `address` con calle y altura, esquina o "s/n" oficial.
-3. **Fecha y horario vigentes:** `start`/`end` válidos y sin terminar (si terminó, afuera). Lo demás es aviso, no descarte: `fetchedAt` de 14 días o menos (el sitio oculta lo vencido hasta que lo re-verifiques), `weekdays` si es cartelera. **Excepción que descarta:** `schedule` sin hora de inicio ("a las 21 h", "desde las 18", "de 11 a 19.30"); "Confirmá horarios en la fuente" no alcanza (dueño, 06/12 noche).
+3. **Fecha y horario vigentes:** `start`/`end` válidos y sin terminar (si terminó, afuera). Lo demás es aviso, no descarte: `fetchedAt` de 14 días o menos (si pasa, el sitio lo muestra igual con "confirmá en la fuente" hasta que lo re-verifiques), `weekdays` si es cartelera. **Excepción que descarta:** `schedule` sin hora de inicio ("a las 21 h", "desde las 18", "de 11 a 19.30"); "Confirmá horarios en la fuente" no alcanza (dueño, 06/12 noche).
 4. **Costo: no es requisito** (dueño, 06/12/2026). Si no sabemos si es gratis o pago, igual se publica; si la fuente lo dice, mejor: `free: true` o `pago: true`. Nunca el monto.
 5. (Escapadas, ver `curador-escapadas`.)
 6. **Sin duplicados:** ni contra `content/events.json`, ni dentro de la agenda curada, ni con el nombre de un lugar fijo del sitio.

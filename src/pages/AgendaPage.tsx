@@ -24,6 +24,7 @@ import {
   isPreset,
   lastSelectableDay,
   lastUpdated,
+  needsReconfirm,
   nextDate,
   parseWhen,
   sortByNext,
@@ -86,6 +87,7 @@ function EventCard({
         {time && <span className="event-time"> · {time}</span>}
       </p>
       {(e.venue || e.barrio) && <p className="event-where">{[e.venue, e.barrio].filter(Boolean).join(' · ')}</p>}
+      {needsReconfirm(e, today) && <p className="event-reconfirm">Confirmá fecha y horario en la fuente antes de ir.</p>}
       <EventActions event={e} compact />
     </article>
   );

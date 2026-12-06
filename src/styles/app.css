@@ -1451,6 +1451,18 @@ html:has(.toast--visible) {
   margin-bottom: var(--s2);
 }
 
+.event-reconfirm {
+  font-size: 0.875rem;
+  color: var(--ink-muted);
+  font-style: italic;
+  margin-bottom: var(--s2);
+}
+
+dd .event-reconfirm {
+  display: block;
+  margin: var(--s1) 0 0;
+}
+
 .agenda-source {
   margin-top: var(--s6);
   font-size: 0.875rem;

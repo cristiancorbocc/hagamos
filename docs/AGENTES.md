@@ -28,7 +28,7 @@ activa, fecha vigente (nunca vencido) con hora de inicio, distancia real ≤4 h 
 caída, más de 4 h) o no tiene hora de inicio y lo anota en `content/curaduria/descartes.md`; si falta un dato, publica igual con aviso (dueño,
 06/12: "no quiero descartar ninguna actividad o plan disponible"). Corre a diario a las 03:30 (`agenda-diaria.yml`) y cada curador lo corre
 antes de pushear (`node scripts/import-events.ts --solo-curaduria`). Rige completo para lo verificado desde el
-07/12/2026; lo anterior se re-verifica en 14 días o vence solo. Siguen pidiendo aprobación del dueño: las propuestas
+07/12/2026; lo anterior se re-verifica en 14 días; si no, se sigue viendo con "confirmá en la fuente". Siguen pidiendo aprobación del dueño: las propuestas
 del motor de crecimiento (`context/`), gastos, permisos y credenciales.
 
 **Plan B de lectura (06/12/2026):** si WebFetch vuelve vacío porque la página se arma con JavaScript, los dos

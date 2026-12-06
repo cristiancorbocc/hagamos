@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest';
 import curated from '../../content/curated-events.json';
-import { CURATED_FRESH_DAYS, freshCurated } from './agenda';
+import { CURATED_FRESH_DAYS, freshCurated, needsReconfirm } from './agenda';
 import { validateEvent, type AgendaEvent } from './importer';
 
 const base: AgendaEvent = {
@@ -19,9 +19,13 @@ describe('agenda investigada y verificada', () => {
     }
   });
 
-  it(`sale sola si no se volvió a verificar en ${CURATED_FRESH_DAYS} días o si ya terminó`, () => {
+  it(`sale sola solo si terminó; sin re-verificar en ${CURATED_FRESH_DAYS} días se ve con aviso (dueño, 06/12)`, () => {
     expect(freshCurated([base], '2026-12-05')).toHaveLength(1);
     expect(freshCurated([base], '2026-12-20')).toHaveLength(0); // terminó
-    expect(freshCurated([{ ...base, end: '2027-03-01' }], '2026-12-20')).toHaveLength(0); // 18 días sin verificar
+    const larga = { ...base, end: '2027-03-01' };
+    expect(freshCurated([larga], '2026-12-20')).toHaveLength(1); // 18 días sin verificar: sigue
+    expect(needsReconfirm(larga, '2026-12-20')).toBe(true);
+    expect(needsReconfirm(larga, '2026-12-10')).toBe(false);
+    expect(needsReconfirm({ ...larga, id: 'tba-1' }, '2026-12-20')).toBe(false); // fuentes abiertas: las renueva el robot
   });
 });
