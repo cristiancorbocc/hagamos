@@ -249,10 +249,11 @@ export function downloadClip(url, dir = '.cache/clips') {
 }
 
 /**
- * Estilo nuevo (voz en off + efectos) en las publicaciones de la cola. Apagado por pedido del dueño el 04/12/2026
- * ("no tiene onda"): vuelve a true recién cuando apruebe un video de referencia mejorado.
+ * Estilo nuevo (voz en off + efectos) en las publicaciones de la cola. Apagado por el dueño el 04/12/2026 ("no tiene
+ * onda"); APROBADO el 06/12/2026 con la referencia final (reports/redes-editorial-prueba/test-reel-final.mp4): voz
+ * respirada de Elena con prosodia SSML, gancho con golpe, portada sin texto duplicado y música en composé.
  */
-export const ESTILO_NUEVO_APROBADO = false;
+export const ESTILO_NUEVO_APROBADO = true;
 
 /** Arma el video. `music` = { id, file } (de chooseMusic), null = sin música, sin dato = el tema por defecto. */
 export function makeVideo(date, root = 'public', music = undefined) {

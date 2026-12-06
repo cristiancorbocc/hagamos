@@ -20,7 +20,8 @@ export const VOCES = { elena: 'es-AR-ElenaNeural', tomas: 'es-AR-TomasNeural' };
 export const RITMO = '+5%';
 /** Prosodia por parte: el gancho arranca con energía (más rápido y más agudo); el cierre, firme. */
 export const PROSODIA = {
-  gancho: { rate: '+8%', pitch: '+4Hz', volume: '+0%' },
+  // Boom de arranque (dueño, 06/12/2026): el gancho sale de un tirón, con más energía, sin pausas adentro.
+  gancho: { rate: '+9%', pitch: '+6Hz', volume: '+10%' },
   parada: { rate: RITMO, pitch: '+0Hz', volume: '+0%' },
   cierre: { rate: '+3%', pitch: '+2Hz', volume: '+0%' },
 };
@@ -30,8 +31,8 @@ export const ENFASIS = { pitch: 2, volume: 8 };
 export const VOZ_AB = ['tomas', 'elena'];
 /** Cierre obligatorio de todo video con voz (dueño, 06/12/2026), escrito como se pronuncia; *…* = énfasis. */
 export const CIERRE_VOZ = 'Para innovar en tus planes, *chehagamos punto com*.';
-/** Silencio que se oye (s): 550 ms después del gancho, entre paradas y antes del cierre; 350 ms entre frases. */
-export const PAUSAS = { gancho: 0.55, parada: 0.55, cierre: 0.55, frase: 0.35 };
+/** Silencio que se oye (s): 500 ms después del gancho, entre paradas y antes del cierre; 350 ms entre frases. */
+export const PAUSAS = { gancho: 0.5, parada: 0.55, cierre: 0.55, frase: 0.35 };
 /** Aire que se deja antes de la primera palabra y después de la última de cada bloque (s). */
 export const ENTRADA = 0.03;
 export const COLA = 0.12;
@@ -46,13 +47,23 @@ export const MAX_ORACIONES_PARADA = 2;
 export const PYTHON = process.env.PYTHON ?? (process.platform === 'win32' ? 'python' : 'python3');
 export const MAX_TEXTO = 260;
 
-/** Si la publicación no dice quién habla, alternan por turno (dos turnos seguidos nunca con la misma voz). */
+/** Orden de los turnos del día (sufijo del archivo de la cola), de 08:00 a 22:00. */
 export const ORDEN_TURNOS = ['-3', '-5', '', '-6', '-2', '-7', '-8', '-4'];
+/**
+ * Voz por defecto (dueño, 06/12/2026, al aprobar la v3): Elena es la principal ("más fluida, cálida y porteña");
+ * Tomás queda como secundaria para rotación y pruebas A/B: 20 % de las piezas, elegidas por sorteo fijo según el
+ * nombre de la pieza (la misma pieza siempre sale con la misma voz). La publicación puede pedir una con "quien".
+ */
+export const VOZ_PRINCIPAL = 'elena';
+export const ROTACION = { elena: 0.8, tomas: 0.2 };
+const sorteo = (t) => {
+  let h = 2166136261;
+  for (const c of String(t)) h = Math.imul(h ^ c.codePointAt(0), 16777619) >>> 0;
+  return h / 2 ** 32;
+};
 export function quienPara(post, stem = '') {
   if (post?.voz?.quien) return post.voz.quien;
-  const suf = stem.slice(10);
-  const i = Math.max(0, ORDEN_TURNOS.indexOf(suf));
-  return i % 2 ? 'tomas' : 'elena';
+  return sorteo(stem || post?.date || '') < ROTACION.tomas ? 'tomas' : VOZ_PRINCIPAL;
 }
 
 /** SRT → WebVTT (coma decimal → punto, cabecera WEBVTT). */
@@ -126,10 +137,12 @@ export function segmentosDe(bloques) {
   const n = bloques.length;
   const out = [];
   bloques.forEach((b, i) => {
-    const frasesB = String(b).match(/[^.?!…]+[.?!…]*/g)?.map((x) => x.trim()).filter((x) => /\p{L}/u.test(x)) ?? [];
+    // El gancho va entero en un solo segmento (sin el silencio de 350 ms entre sus frases): sale de un tirón.
+    const frasesB = i === 0 && n > 1 ? [String(b).trim()] : (String(b).match(/[^.?!…]+[.?!…]*/g)?.map((x) => x.trim()).filter((x) => /\p{L}/u.test(x)) ?? []);
     frasesB.forEach((f, k) => {
       const base = PROSODIA[parteDe(i, n)];
-      const enfasis = /\*[^*]+\*/.test(f);
+      // El gancho ya tiene su energía propia: el énfasis no se suma ahí.
+      const enfasis = i > 0 && /\*[^*]+\*/.test(f);
       out.push({
         texto: hablado(f),
         bloque: i,
@@ -146,15 +159,15 @@ export function segmentosDe(bloques) {
 
 const escaparXml = (t) => t.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
 /** El guion como SSML (W3C): prosodia por parte, énfasis moderado en *palabras clave* y pausas explícitas. */
-export function ssmlDe(bloques, voz = VOCES.tomas) {
+export function ssmlDe(bloques, voz = VOCES[VOZ_PRINCIPAL]) {
   const n = bloques.length;
   const cuerpo = bloques
     .map((b, i) => {
       const pr = PROSODIA[parteDe(i, n)];
       const frasesB = String(b).match(/[^.?!…]+[.?!…]*/g)?.map((x) => x.trim()).filter((x) => /\p{L}/u.test(x)) ?? [];
-      const txt = frasesB.map((f) => escaparXml(f).replace(/\*([^*]+)\*/g, '<emphasis level="moderate">$1</emphasis>')).join(`<break time="${PAUSAS.frase * 1000}ms"/>`);
+      const txt = frasesB.map((f) => escaparXml(f).replace(/\*([^*]+)\*/g, '<emphasis level="moderate">$1</emphasis>')).join(i === 0 ? ' ' : `<break time="${PAUSAS.frase * 1000}ms"/>`);
       const pausa = pausaTras(i, n);
-      return `    <prosody rate="${pr.rate}" pitch="${pr.pitch}">${txt}</prosody>${pausa ? `<break time="${Math.round(pausa * 1000)}ms"/>` : ''}`;
+      return `    <prosody rate="${pr.rate}" pitch="${pr.pitch}" volume="${pr.volume}">${txt}</prosody>${pausa ? `<break time="${Math.round(pausa * 1000)}ms"/>` : ''}`;
     })
     .join('\n');
   return `<speak version="1.0" xmlns="http://www.w3.org/2001/10/synthesis" xml:lang="es-AR">\n  <voice name="${voz}">\n${cuerpo}\n  </voice>\n</speak>\n`;
@@ -195,6 +208,9 @@ export function vozRespiradaProblems(post, partes = null) {
   const bs = v.bloques.map((b) => String(b).trim());
   if (bs.some(esCierre)) e.push('voz.bloques: no escribas el cierre, lo suma el robot ("Para innovar en tus planes, chehagamos punto com.")');
   const [gancho, ...resto] = bs;
+  // Golpe inicial (dueño, 06/12/2026): el gancho abre con pregunta o exclamación para que la voz levante la
+  // entonación desde la primera sílaba; nada de afirmación plana.
+  if (gancho && !/^[¿¡]/.test(hablado(gancho))) e.push('voz.bloques[0] (gancho): arrancá con "¿" o "¡" para que la voz levante desde la primera sílaba');
   const ng = palabrasDe(hablado(gancho)).length;
   if (ng < MIN_PALABRAS_GANCHO || ng > MAX_PALABRAS_GANCHO) e.push(`voz.bloques[0] (gancho): de ${MIN_PALABRAS_GANCHO} a ${MAX_PALABRAS_GANCHO} palabras (tiene ${ng})`);
   bs.forEach((b, i) => {

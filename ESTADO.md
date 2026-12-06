@@ -29,14 +29,18 @@ Horas de Buenos Aires (UTC−3).
 
 ## Cambios recientes (lo último arriba)
 
+- 06/12 (noche): **plantilla de video APROBADA por el dueño** y en producción (`ESTILO_NUEVO_APROBADO = true`; rige
+  desde la tanda del 08/12, ninguna pieza ya armada trae voz). Elena es la voz principal y Tomás sale en un 20 %
+  (sorteo fijo por pieza, para A/B). Gancho con golpe: arranca con "¿"/"¡", de un tirón a +9 %/+6 Hz/+10 %, 500 ms
+  hasta la parada 1; música que entra de golpe con acento y whoosh en el cuadro 0; portada solo con la etiqueta
+  barrio · momento (sin repetir la frase del karaoke). Referencia: `reports/redes-editorial-prueba/test-reel-final.mp4`.
 - 06/12 (noche, tras ver la v2): **videos alineados al brand book y a la web**: tono "un amigo que te tira la posta";
   Remotion con los tokens de `app.css` (naranja acento único con texto negro, papel #F6F5F2, Archivo 800, 180 ms;
   `marca-check.mjs` lo controla y da el checklist); **gancho motivador** 8–14 palabras sin folleto; **voz ≠ placa**
   y **verdad por lugar** (`guion-verificado.mjs`: cada atributo tiene que estar en la ficha con fuente); **prosodia
   SSML** (`<base>.ssml`, gancho +8 %/+4 Hz, énfasis en `*palabras*`, 350/550 ms, síntesis por frase); **música en
   composé** (arranque arriba 2,5 s, −15 dB bajo la voz, sube en pausas, cierre marcado con golpe). Ficha del Parque
-  Saavedra corregida (no tiene lago; ahora con fuente oficial: patio de juegos con calesita). Referencia v3 en
-  `reports/redes-editorial-prueba/test-reel-v3-elena.mp4` y `-tomas.mp4` (A/B de voces).
+  Saavedra corregida (no tiene lago; ahora con fuente oficial: patio de juegos con calesita). A/B de voces en la v3: ganó Elena.
 - 06/12 (noche, tras el video "San Telmo de 5 a 9"): voz respirada por bloques con cierre automático a la web,
   escenas que cortan en las pausas, regla anti-turista (`anti-turista.mjs`), música propia con groove, ninguna parada
   sin foto, títulos sin cortar palabras y karaoke con espacios (obligatorio desde el 08/12).
@@ -77,8 +81,6 @@ Horas de Buenos Aires (UTC−3).
 ## Pendiente
 
 - 06/12 noche: **ningún plan disponible se descarta** (dueño: "no quiero descartar ninguna actividad o plan disponible"). El Quality Gate solo saca lo terminado, repetido, con fuente caída (404/410), sin hora de inicio (dueño, 06/12 noche) o a más de 4 h; sin altura, barrio raro, verificación vieja o fuente que bloquea robots → se publica con aviso (23 hoy, en el resumen de la corrida de las 03:30) y el curador lo completa. Costo: optativo, mejor si está (`free`/`pago`, nunca el monto). Desde las 22 h tampoco se esconde lo no re-verificado en 14 días: se ve con "Confirmá fecha y horario en la fuente" (dueño: "Sí, que se vean").
-- 👤 Dueño: mirar la referencia v3 (`reports/redes-editorial-prueba/test-reel-v3-elena.mp4` y `-tomas.mp4`) y elegir
-  voz. Si la aprueba, pasar `ESTILO_NUEVO_APROBADO` a `true` en `scripts/social/video.mjs`.
 - Muchas fichas de lugares no tienen `source` (47 de 267; 32 tampoco tienen fecha de verificación): a esas 32 no se
   les pueden afirmar atributos en redes hasta verificarlas. La foto del Parque Saavedra en Commons es del "Barrio Parque Saavedra": revisar que muestre el parque.
 - `watch` sobre la v2 (otra sesión) marcó detalles chicos que siguen en la v3: "Para innovar" entra por el borde

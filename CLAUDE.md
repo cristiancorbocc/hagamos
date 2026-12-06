@@ -100,6 +100,9 @@ Node local en Windows: `C:\Users\ACER\.local\node`.
 
 - **Verdad:** nada inventado. Cada lugar/actividad con fuente abierta y reciente. Sin horarios garantizados ni
   precios en tarjetas ni redes ("confirmalo en la fuente"); a lo sumo "GRATIS".
+- **Video de redes:** plantilla aprobada por el dueño el 06/12/2026 (`ESTILO_NUEVO_APROBADO = true`): voz de Elena
+  con prosodia SSML, gancho con "¿"/"¡", portada solo con barrio · momento, música en composé, cierre a la web.
+  Criterio en la skill `chehagamos-creative-director`.
 - **Fotos:** nunca IA en el sitio, nunca Google Maps ni Unsplash, nunca repetidas, siempre mirarlas antes de publicar.
   Commons (CC0/PD primero; CC BY/BY-SA con © chico) o placa de marca. Pipeline: `zero-attribution-image-pipeline`.
 - **Contenido:** SEO/GEO/AEO primero y best-in-class (`docs/PLAN_BLOG.md`). Ante la duda, menos y mejor.

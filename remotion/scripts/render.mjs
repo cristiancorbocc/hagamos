@@ -66,7 +66,7 @@ export function completarGuion(g, datos = {}, { voz = null, coords = coordsDelSi
  */
 // Niveles de la música respecto de la voz (dB, medidos en LUFS). Composé del 06/12/2026: arranque arriba con el
 // golpe del tema, unos 15 dB debajo mientras habla, sube en las pausas y remata con el cierre.
-export const MEZCLA_DB = { sola: -1, gancho: -6, pausa: -5, bajo: -15, cierre: -8 };
+export const MEZCLA_DB = { sola: -1, gancho: -4, pausa: -5, bajo: -15, cierre: -8 };
 export function lufsDe(file, bin = ffmpegBin()) {
   const err = spawnSync(bin, ['-hide_banner', '-nostats', '-i', file, '-af', 'loudnorm=print_format=json', '-f', 'null', process.platform === 'win32' ? 'NUL' : '/dev/null'], { encoding: 'utf8' }).stderr ?? '';
   const m = err.match(/"input_i" : "(-?[\d.]+)"/);

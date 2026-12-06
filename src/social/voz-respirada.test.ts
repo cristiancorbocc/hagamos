@@ -21,7 +21,7 @@ const w = (texto: string, t0: number, paso = 0.3) => texto.split(' ').map((x, i)
 
 // Guion de la v3 (06/12/2026): gancho que corta la rutina, una idea por parada, *énfasis* y datos de la ficha.
 const V3 = [
-  '¿Otro finde igual que siempre? ¡Cortá la rutina en *Saavedra*!',
+  '¿Otro finde haciendo exactamente lo mismo? Cortá por *Saavedra* con este plan.',
   'Arrancá pedaleando entre árboles, lejos del tránsito, en la *bicisenda* del Sarmiento.',
   'Después, mate y pasto bajo los árboles, con *calesita* incluida.',
   'Y cerrás comiendo *como en casa*. En la vieja proveeduría de la esquina.',
@@ -35,7 +35,8 @@ describe('voz respirada', () => {
     expect(bloquesDe({ voz: { texto: 'Uno dos. Tres cuatro. Para innovar en tus planes, chehagamos punto com.' } })).toEqual(['Uno dos.', 'Tres cuatro.']);
   });
 
-  it('deja silencios reales de 450 a 650 ms entre bloques y 350 ms entre frases', () => {
+  it('deja silencios reales de 450 a 650 ms entre bloques (500 tras el gancho) y 350 ms entre frases', () => {
+    expect(PAUSAS.gancho).toBe(0.5);
     expect(PAUSAS.frase).toBe(0.35);
     for (const p of [PAUSAS.gancho, PAUSAS.parada, PAUSAS.cierre]) {
       expect(p).toBeGreaterThanOrEqual(0.45);
@@ -59,6 +60,8 @@ describe('voz respirada', () => {
     expect(vozRespiradaProblems({ ...post, voz: { bloques: [...V3.slice(0, 3), 'Cerrá en Raíces. Pedí la tortilla. Y el flan.'] } }, 4).join(' ')).toMatch(/máximo 2 oraciones/);
     expect(vozRespiradaProblems({ ...post, voz: { bloques: [...V3.slice(0, 3), 'Y cerrás la noche comiendo como en casa en una vieja proveeduría de esquina.'] } }, 4).join(' ')).toMatch(/oración de 14 palabras/);
     expect(vozRespiradaProblems({ ...post, voz: { bloques: ['Mirá esto.', ...V3.slice(1)] } }, 4).join(' ')).toMatch(/de 8 a 14 palabras/);
+    // Golpe inicial: el gancho arranca con pregunta o exclamación, nunca con una afirmación plana.
+    expect(vozRespiradaProblems({ ...post, voz: { bloques: ['Otro finde igual que siempre, cortá la rutina en Saavedra.', ...V3.slice(1)] } }, 4).join(' ')).toMatch(/arrancá con/);
     expect(vozRespiradaProblems({ date: '2026-12-08', voz: { texto: 'Todo junto.' } }).join(' ')).toMatch(/bloques/);
     expect(vozRespiradaProblems({ date: '2026-12-07', voz: { texto: 'Pieza vieja.' } })).toEqual([]);
   });
@@ -105,6 +108,7 @@ describe('música con groove y armonía con la voz', () => {
 
   it('composé: arranque arriba, 15 dB debajo de la voz, sube en las pausas y remata con el cierre', () => {
     const m = mezclaDe(-21, -14.4);
+    expect(m.gancho).toBeGreaterThan(m.pausa); // arranque con boom
     expect(m.sola).toBeGreaterThan(m.gancho);
     expect(m.gancho).toBeGreaterThan(m.cierre);
     expect(m.pausa).toBeGreaterThan(m.cierre);
@@ -146,18 +150,20 @@ describe('títulos de tarjeta', () => {
 describe('prosodia con SSML', () => {
   it('arma el SSML con prosodia por parte, énfasis moderado y pausas de 350 y 550 ms', () => {
     const x = ssmlDe(conCierre(V3), 'es-AR-ElenaNeural');
-    expect(x).toMatch(/<prosody rate="\+8%" pitch="\+4Hz">¿Otro finde/);
+    expect(x).toMatch(/<prosody rate="\+9%" pitch="\+6Hz" volume="\+10%">¿Otro finde haciendo exactamente lo mismo\? Cortá/);
     expect(x).toMatch(/<emphasis level="moderate">Saavedra<\/emphasis>/);
     expect(x).toMatch(/<break time="350ms"\/>/);
-    expect(x.match(/<break time="550ms"\/>/g)).toHaveLength(4);
+    expect(x.match(/<break time="500ms"\/>/g)).toHaveLength(1);
+    expect(x.match(/<break time="550ms"\/>/g)).toHaveLength(3);
     expect(x).not.toMatch(/\*/);
   });
 
   it('sintetiza frase por frase con la prosodia del SSML (edge-tts gratis no acepta SSML propio)', () => {
     const s = segmentosDe(conCierre(V3));
-    expect(s.map((x: { bloque: number }) => x.bloque)).toEqual([0, 0, 1, 2, 3, 3, 4]);
-    expect(s[0]).toMatchObject({ rate: '+8%', pitch: '+4Hz', pausa: PAUSAS.frase });
-    expect(s[1]).toMatchObject({ pitch: '+6Hz', volume: '+8%', pausa: PAUSAS.gancho, texto: '¡Cortá la rutina en Saavedra!' });
+    // El gancho sale de un tirón (un solo segmento, sin pausa adentro) con su boost de energía.
+    expect(s.map((x: { bloque: number }) => x.bloque)).toEqual([0, 1, 2, 3, 3, 4]);
+    expect(s[0]).toMatchObject({ rate: '+9%', pitch: '+6Hz', volume: '+10%', pausa: PAUSAS.gancho, texto: '¿Otro finde haciendo exactamente lo mismo? Cortá por Saavedra con este plan.' });
+    expect(s[1]).toMatchObject({ pitch: '+2Hz', volume: '+8%' });
     expect(s.at(-1)).toMatchObject({ pausa: 0 });
   });
 });

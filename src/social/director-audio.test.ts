@@ -20,9 +20,12 @@ describe('voz en off porteña (edge-tts)', () => {
     expect(vtt).not.toMatch(/^\d+$/m);
     expect(srtSeconds(SRT)).toBeCloseTo(5.295);
   });
-  it('alterna Elena y Tomás entre turnos seguidos si la publicación no elige', () => {
-    const voces = ORDEN_TURNOS.map((s: string) => quienPara({ voz: { texto: 'x' } }, `2026-12-05${s}`));
-    for (let i = 1; i < voces.length; i++) expect(voces[i]).not.toBe(voces[i - 1]);
+  it('Elena es la voz principal y Tomás sale en un 20 % de las piezas (sorteo fijo por pieza)', () => {
+    const stems = Array.from({ length: 60 }, (_, d) => ORDEN_TURNOS.map((s: string) => `2026-${String(1 + (d % 12)).padStart(2, '0')}-${String(1 + (d % 28)).padStart(2, '0')}${s}`)).flat();
+    const tomas = stems.filter((s) => quienPara({ voz: { texto: 'x' } }, s) === 'tomas').length / stems.length;
+    expect(tomas).toBeGreaterThan(0.12);
+    expect(tomas).toBeLessThan(0.28);
+    expect(quienPara({ voz: { texto: 'x' } }, '2026-12-05-3')).toBe(quienPara({ voz: { texto: 'x' } }, '2026-12-05-3'));
     expect(quienPara({ voz: { texto: 'x', quien: 'tomas' } }, '2026-12-05-3')).toBe('tomas');
   });
   it('controla el texto: sin precios, corto y con una voz conocida', () => {

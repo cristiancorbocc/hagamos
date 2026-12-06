@@ -682,3 +682,9 @@ Pedido del dueño: más profundidad en la investigación de planes y escapadas a
   golpe seco al entrar la placa final.
 - Marca: el video usaba amarillo como acento y texto claro sobre naranja; ahora todo sale de los tokens de la web
   (naranja acento único con texto negro, papel #F6F5F2, Archivo 800, 180 ms). `marca-check.mjs` da el checklist.
+## Redes: plantilla de video aprobada (06/12/2026, noche)
+- El dueño aprobó la v3 ("quedó excelente") con cuatro ajustes, aplicados en la referencia final
+  (`reports/redes-editorial-prueba/test-reel-final.mp4`): Elena como voz principal (Tomás 20 % por sorteo fijo para
+  A/B), gancho que arranca con "¿"/"¡" y sale de un tirón (+9 %, +6 Hz, +10 % de volumen, 500 ms hasta la parada 1),
+  acento y whoosh con la música entrando de golpe en el cuadro 0, y portada solo con la etiqueta barrio · momento.
+- `ESTILO_NUEVO_APROBADO = true`: la voz sale en la cola desde la tanda del 08/12 (ninguna pieza ya armada trae voz).

@@ -24,7 +24,8 @@ Aceptable: I entre -15 y -13 LUFS, Peak ≤ -1 dBFS.
 - Voz edge-tts es-AR a +5 % por bloques (`scripts/social/voz.mjs`): silencios de 0,6/0,5/0,55 s y cierre fijo
   "Para innovar en tus planes, chehagamos punto com.". Deja `.mp3`, `.palabras.json` y `.bloques.json`.
 - Mezcla en composé (`remotion/scripts/render.mjs` → `mezclaDe`, 06/12/2026): mide voz y música en LUFS y fija
-  niveles relativos a la voz: arranque (primeros 2,5 s) −6 dB, mientras habla −15 dB, pausas −5 dB, cierre −8 dB,
+  niveles relativos a la voz: arranque (primeros 2,5 s) −4 dB, con la música entrando de golpe en el cuadro 0 más un
+  acento (`pop`) y un whoosh sutil, mientras habla −15 dB, pausas −5 dB, cierre −8 dB,
   sola −1 dB. La curva (`volumenMusica` en `remotion/src/marca.ts`) ataca en 150 ms y suelta en 250 ms; al entrar la
   placa final suena un golpe seco (`sfx/pop.wav`).
 - Prosodia: `voz.mjs` arma el SSML (`<base>.ssml`) y lo sintetiza frase por frase con ritmo, tono y volumen de cada

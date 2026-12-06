@@ -45,7 +45,8 @@ Two ideas run through everything here:
    are *extracted from the truth of the content*, not bolted on top of it.
 
 ## Che, hagamos (manda sobre lo de abajo)
-Gancho de video: 0 a 3 s, 8 a 14 palabras con energía que sube: tensión + ganas de salir, cortar la rutina o
+Gancho de video: 0 a 3 s, 8 a 14 palabras con energía que sube, que arranca con "¿" o "¡" (la voz levanta desde la
+primera sílaba; nunca una afirmación plana como "Otro finde igual que siempre"): tensión + ganas de salir, cortar la rutina o
 inspiración ("Si tu sábado viene igual que los últimos cuatro, cortá la rutina con esto."). Nunca un título
 descriptivo ("San Telmo de 5 a 9") ni una lista de atributos de folleto ("Saavedra tiene lago, bicisenda y bodegón").
 Solo promete lo que está en la ficha del sitio de las paradas (`guion-verificado.mjs`). Lo controla `ganchoProblems` en `scripts/social/voz-editorial.mjs`. Va como

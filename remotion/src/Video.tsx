@@ -25,6 +25,32 @@ const Gancho: React.FC<{ g: Guion; look: Look; fotos: Foto[] }> = ({ g, look, fo
   const bpm = g.musica.bpm;
   const beat = golpe(1, bpm);
   const n = Math.floor(frame / beat);
+  // Con voz respirada la frase del gancho la dice la voz y la muestra el karaoke de arriba: la portada lleva solo la
+  // etiqueta del barrio y el momento, para que la misma frase nunca esté dos veces en pantalla (dueño, 06/12/2026).
+  const soloEtiqueta = vozManda(g);
+  if (soloEtiqueta)
+    return (
+      <AbsoluteFill>
+        {fotos.length ? (
+          <Sequence key={n} from={n * beat} durationInFrames={beat} layout="none">
+            <Tratamiento>
+              <FotoViva foto={fotos[n % fotos.length]} dur={beat} beat={beat} zoom={look.transicion === 'zoom'} />
+            </Tratamiento>
+            {n > 0 ? <Corte look={look} /> : null}
+          </Sequence>
+        ) : (
+          <AbsoluteFill style={{ backgroundColor: INK }} />
+        )}
+        <AbsoluteFill style={{ backgroundColor: pal.velo }} />
+        <AbsoluteFill style={{ justifyContent: 'center', alignItems: 'center', fontFamily: FUENTE }}>
+          <Golpe desde={0}>
+            <div style={{ backgroundColor: pal.acento, color: pal.tintaAcento, fontWeight: 800, fontSize: entra(g.gancho.etiqueta, 96, 1100), letterSpacing: 6, textTransform: 'uppercase', padding: '10px 40px', borderRadius: 18, transform: 'rotate(-4deg)' }}>
+              {g.gancho.etiqueta}
+            </div>
+          </Golpe>
+        </AbsoluteFill>
+      </AbsoluteFill>
+    );
   return (
     <AbsoluteFill>
       {fotos.length ? (
@@ -402,11 +428,19 @@ export const Video: React.FC<{ g: Guion }> = ({ g }) => {
         trimBefore={Math.round(g.musica.desde * FPS)}
         volume={(f) =>
           g.voz?.bloques?.length
-            ? interpolate(f, [0, 6, total - 24, total], [0, 1, 1, 0], clamp) * volumenMusica(g, f / FPS)
+            ? // Con voz: la música entra de golpe en el primer golpe del tema (sin fundido) y se apaga con la placa final.
+              interpolate(f, [0, 1, total - 24, total], [0.85, 1, 1, 0], clamp) * volumenMusica(g, f / FPS)
             : interpolate(f, [0, 3, total - 20, total], [0, 0.9, 0.9, 0], clamp) * (habla && f >= habla[0] && f <= habla[1] ? 0.32 : 1)
         }
       />
       {voz ? <Audio src={staticFile(voz.archivo)} volume={1} /> : null}
+      {vozManda(g) ? (
+        // Boom de arranque (dueño, 06/12/2026): acento y whoosh sutil en el cuadro 0, junto con la voz y el golpe del tema.
+        <Sequence from={0} durationInFrames={24} layout="none">
+          <Audio src={staticFile('sfx/pop.wav')} volume={0.6} />
+          <Audio src={staticFile('sfx/whoosh.wav')} volume={0.35} />
+        </Sequence>
+      ) : null}
       {vozManda(g) ? (
         // Cierre marcado: un golpe seco cuando entra la placa final con "Para innovar en tus planes…".
         <Sequence from={desde('cierre')} durationInFrames={20} layout="none">

@@ -53,8 +53,9 @@ Arranque (06/12): ALWAYS_ON `duelo`, `mapa-barrio`, `micro-itinerario`; TESTING 
 - Editor porteño de 35, observacional y directo. Cada parada: **por qué** (`porque`, ≤ 70) y, si es cierto, **qué
   evitar** (`evitar`, ≤ 42): la fila de las 20, el combo para turistas, la mesa sobre la avenida.
 - Tono: "un amigo que te tira la posta", igual que la web. Cero agencia de turismo, cero locutor de TV.
-- Gancho (0 a 3 s, 8 a 14 palabras): tensión + ganas de salir, cortar la rutina o inspiración, con energía que sube
-  ("¿Otro finde igual que siempre? ¡Cortá la rutina en Saavedra!"). Nunca un título descriptivo ("San Telmo de 5 a 9")
+- Gancho (0 a 3 s, 8 a 14 palabras): tensión + ganas de salir, cortar la rutina o inspiración, con energía que sube.
+  **Arranca siempre con "¿" o "¡"** para que la voz levante desde la primera sílaba ("¿Otro finde haciendo exactamente
+  lo mismo? Cortá por Saavedra con este plan."); nunca una afirmación plana. Nunca un título descriptivo ("San Telmo de 5 a 9")
   ni una lista de atributos ("Saavedra tiene lago, bicisenda y bodegón"); lo frena `ganchoProblems`.
 - **Voz ≠ placa:** la tarjeta lleva el dato duro (hora, lugar, dirección) y la voz cuenta el porqué con otras
   palabras; la voz no lee el "antes", no dice la hora y no repite el "porque" (`vozVsPlacaProblems`).
@@ -81,15 +82,20 @@ Arranque (06/12): ALWAYS_ON `duelo`, `mapa-barrio`, `micro-itinerario`; TESTING 
   hay, cambiá la parada por otro lugar que sí tenga. Poné siempre `"lugar": "<id de src/places>"`.
 
 ## Voz en off (ritmo respirado, dueño 06/12)
+- **Plantilla de video APROBADA por el dueño el 06/12/2026** (`reports/redes-editorial-prueba/test-reel-final.mp4`).
+  Voz: **Elena por defecto**; Tomás sale solo en un 20 % de las piezas (sorteo fijo, para A/B) o si la pieza lo pide.
 - `"voz": { "bloques": ["<gancho>", "<parada 1>", "<parada 2>", "<parada 3>"], "quien": "elena" | "tomas" }`: un
   bloque por parte del video (gancho + 1 o 2 oraciones de ≤12 palabras por parada). `*palabra*` marca el énfasis
   (barrio, plan, cierre). El cierre "Para innovar en tus
   planes, chehagamos punto com." lo suma el robot: no lo escribas. Total 40 a 66 palabras con el cierre (18–24 s).
-- Prosodia SSML (`<base>.ssml`): gancho a +8 % y +4 Hz, paradas a +5 %, cierre a +3 % y +2 Hz; énfasis moderado en
-  las `*palabras*`; 350 ms entre frases y 550 ms entre partes. Se sintetiza frase por frase (edge-tts gratis no acepta
+- Prosodia SSML (`<base>.ssml`): gancho de un tirón (sin pausa adentro) a +9 %, +6 Hz y +10 % de volumen, 500 ms
+  hasta la parada 1; paradas a +5 %; cierre a +3 % y +2 Hz; énfasis moderado en las `*palabras*`; 350 ms entre frases
+  de una parada y 550 ms entre partes. Se sintetiza frase por frase (edge-tts gratis no acepta
   SSML propio). Cada
   escena cambia cuando termina la pausa de la voz anterior y la placa final entra con el cierre.
-- Música en composé (`volumenMusica`): los primeros 2,5 s arriba con el golpe del tema, unos 15 dB debajo de la voz
+- Portada (0–3 s): solo la etiqueta del barrio y el momento (`gancho.etiqueta`, "Saavedra · finde"); la frase del
+  gancho la dice la voz y la muestra el karaoke, nunca dos veces en pantalla.
+- Música en composé (`volumenMusica`): arranca de golpe en el cuadro 0 con acento y whoosh; los primeros 2,5 s arriba, unos 15 dB debajo de la voz
   mientras habla, sube en las pausas de 550 ms y remata con el cierre (más un golpe seco cuando entra la placa final).
 - Candado: `ESTILO_NUEVO_APROBADO` en `scripts/social/video.mjs` sigue en `false` hasta que el dueño apruebe el video de
   referencia (v3: `reports/redes-editorial-prueba/test-reel-v3-elena.mp4` y `-tomas.mp4`).
