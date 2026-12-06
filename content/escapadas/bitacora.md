@@ -3,6 +3,22 @@
 La sección /escapadas es acumulativa (dueño, 05/12/2026): se suman escapadas nuevas todos los días y no vencen, pero
 se re-verifican. Instrucciones en `.claude/agents/curador-escapadas.md`.
 
+## 2026-12-06 (noche) — 8 nuevas, ya son 26
+
+Pedido del dueño: "sumá las escapadas que valgan la pena". Sumadas (km y minutos OSRM desde el Obelisco): La Plata
+(58 km, 46 min), San Isidro (27, 25), Escobar con Temaikèn y el Jardín Japonés (54, 40), San Miguel del Monte (112, 85),
+Mercedes (109, 90), Baradero (150, 101), Punta Indio y el Parque Costero del Sur (143, 118) y Victoria, Entre Ríos
+(335, 219). Las 26 pasan el Quality Gate con Nominatim + OSRM. Fotos de Commons revisadas a mano (las 8 son del lugar).
+
+Fuentes que abrieron: turismo.laplata.gob.ar, museo.fcnym.unlp.edu.ar, sanisidro.gob.ar/san-isidro/turismo,
+escobar.gob.ar/agenda (escobar.gob.ar/turismo da 403), temaiken.org.ar, monte.gob.ar/turismo (página de la laguna),
+nw.mercedes.gob.ar/turismo, turismo.baradero.gob.ar/atractivos. Sin oficial que abra: Punta Indio (puntaindio.gov.ar
+sin DNS en www y 404 en /turismo) y Victoria (victoria.gob.ar dio 429): van con Infobae y Canal 26 de 2026; re-verificar
+con el sitio oficial. Dominios muertos: jardinjaponesescobar.com.ar, villaocampo.org (estacionado),
+catedraldelaplata.*, abadiadelninodios.org.ar.
+
+Candidatas para mañana (OSRM ya calculado): Dolores (217 km, 153 min) y Ramallo (218 km, 141 min).
+
 ## 2026-12-04 — arranque con 12
 
 Sumadas: Tigre y el Delta, Campanópolis, Pilar, Luján, Carlos Keen, Capilla del Señor, San Antonio de Areco,

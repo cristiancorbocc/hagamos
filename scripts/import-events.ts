@@ -197,7 +197,9 @@ async function gateEscapadas(today: string, revisarTodo: boolean): Promise<GateE
     }
     try {
       await sleep(1100); // Nominatim: una consulta por segundo.
-      const geo = (await geocodificar(`${e.nombre}, ${e.partido}, Buenos Aires`)) ?? (await sleep(1100), await geocodificar(`${e.partido}, Buenos Aires`));
+      // "Victoria, Entre Ríos" ya trae su provincia: solo se agrega Buenos Aires cuando el partido no dice otra.
+      const lugar = e.partido.includes(',') ? e.partido : `${e.partido}, Buenos Aires`;
+      const geo = (await geocodificar(`${e.nombre}, ${lugar}`)) ?? (await sleep(1100), await geocodificar(lugar));
       const ruta = await rutaOsrm(e.coords);
       fallas.push(...revisarRuta(e, ruta, geo));
     } catch (error) {
