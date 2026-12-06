@@ -1158,6 +1158,56 @@ export const PLACE_DETAILS: Readonly<Record<string, PlaceDetail>> = {
     tip: 'Andá en grupo y pedí para compartir: las porciones son enormes. Es parte del circuito de bodegones de club de la Ciudad.',
     source: 'https://www.iprofesional.com/negocios/450325-bodegon-y-milanesas-gigantes-nueva-apuesta-de-clubes-barrio-buenos-aires',
   },
+  'parque-de-la-ciudad': {
+    about: 'Es un parque enorme de Villa Soldati, sobre la avenida Fernández de la Cruz, con la Torre Espacial en el medio. Según la Ciudad, la entrada general es gratis. En vacaciones arma propuestas gratuitas para chicos, como el Parque de Verano y el Parque de Invierno, con juegos, deportes y talleres.',
+    tip: 'Se llega en premetro (estación Parque de la Ciudad) o en colectivo. La Torre Espacial sigue cerrada al público mientras renuevan sus ascensores.',
+    source: 'https://buenosaires.gob.ar/el-parque',
+  },
+  'parque-chacabuco': {
+    about: 'Es uno de los espacios verdes más grandes de la ciudad y el corazón del barrio que lleva su nombre. Según la Ciudad tiene natatorio, centro cultural, anfiteatro y pista de atletismo, y desde hace más de un siglo es el lugar de los vecinos para pasar el día al aire libre.',
+    tip: 'En verano la pileta pública se llena: andá temprano. Las clases del polideportivo son gratuitas con inscripción.',
+    source: 'https://turismo.buenosaires.gob.ar/es/otros-establecimientos/parque-chacabuco',
+  },
+  'parque-de-los-patricios': {
+    about: 'Lo diseñó Carlos Thays a principios del siglo XX sobre los antiguos corrales y mataderos del sur, y le dio nombre al barrio. Hoy es uno de los pulmones verdes de la ciudad, rodeado por el Distrito Tecnológico y a pocas cuadras del estadio de Huracán.',
+    tip: 'Combinalo con un almuerzo en El Globito, el bodegón de Huracán, y una vuelta por el Palacio Ducó por fuera.',
+    source: 'https://turismo.buenosaires.gob.ar/es/atractivo/parque-patricios',
+  },
+  'circuito-cultural-barracas': {
+    about: 'Es un grupo de teatro comunitario de vecinos de Barracas que nació de Los Calandracas, un grupo de teatro callejero, y tiene su sala en la avenida Iriarte 2165. Su obra más conocida, El casamiento de Anita y Mirko, convierte al público en invitados de una boda, con más de sesenta vecinos en escena.',
+    tip: 'Andá con ganas de bailar: en El casamiento de Anita y Mirko el público es parte de la fiesta. Seguí la cartelera en las redes del grupo.',
+    source: 'https://www.lanacion.com.ar/espectaculos/teatro/el-casamiento-de-anita-y-mirko-la-obra-de-los-vecinos-de-barracas-que-se-convirtio-en-un-inusual-nid06102024/',
+  },
+  lacade: {
+    about: 'Es el bodegón de la sede social de Racing en Villa del Parque, en Nogoyá 3065, donde antes funcionaba el buffet del club. Abrió en enero de 2026 y tiene lugar para unas ciento cincuenta personas. La decoración y varios platos homenajean a ídolos e historia de Racing.',
+    tip: 'Reservá: desde que abrió suele llenarse. No hace falta ser hincha para ir, pero ayuda.',
+    source: 'https://www.infogastronomica.com.ar/en-villa-del-parque-el-nuevo-bodegon-de-la-sede-social-de-racing-sorrentinos-academicos-y-reservas-agotadas/',
+  },
+  'bodegon-de-villa-luro': {
+    about: 'Es el bodegón tradicional de Villa Luro, sobre la avenida Rivadavia al 9800. Al mediodía hace guisos y platos del día, como lentejas, mondongo o pastel de papa, y la carta suma parrilla, minutas y milanesas grandes para compartir.',
+    tip: 'Ideal para un almuerzo de guiso un día de frío. Confirmá días de apertura en la fuente: no abre todos los días.',
+    source: 'https://www.canal26.com/turismo/2025/11/26/la-joyita-oculta-de-villa-luro-el-bodegon-con-platos-abundantes-y-precios-que-no-duelen/',
+  },
+  'el-tokio': {
+    about: 'Abrió en 1930 en la esquina de Álvarez Jonte y el pasaje Tokio, del que toma el nombre, y conserva su toldo histórico. Cerró en 2023 y reabrió en 2025 después de una restauración. Funciona como café de barrio de día y como bodegón algunas noches.',
+    tip: 'Sumá una vuelta por el barrio: El Sol de Galicia, en Villa Santa Rita, hace churros y pastelitos desde 1957.',
+    source: 'https://www.canal26.com/turismo/2026/08/05/el-tokio-el-bar-casi-centenario-de-villa-santa-rita-que-conserva-su-toldo-historico-y-es-considerado-un-santuario-porteno/',
+  },
+  'versalles-esperando-la-carroza': {
+    about: 'Versalles es un barrio residencial del oeste, de casas bajas y calles arboladas. Ahí se filmó Esperando la carroza: la casa de Mamá Cora sigue en Echenagucía 1232. El Paseo Versalles, entre Barragán y Lascano, es su corredor verde, y la heladería Sandro lleva más de cincuenta años en el barrio.',
+    tip: 'Hacé el recorrido de cine completo: en la esquina de Nogoyá y Gallardo estaba el café de El hijo de la novia.',
+    source: 'https://www.timeout.com/es/buenos-aires/que-hacer-en-versalles-roncesvalles-acacia-negra-sandro-helados-glorieta-de-versalles',
+  },
+  'nueva-pompeya': {
+    about: 'Homero Manzi lo llamó barrio de tango y la Ciudad lo presenta como el más tanguero de Buenos Aires. Su ícono es el santuario neogótico de Nuestra Señora de Pompeya, en Esquiú y Sáenz, y otro de sus símbolos es el Puente Alsina, sobre el Riachuelo.',
+    tip: 'Escuchá el tango Sur de Homero Manzi antes de ir: el barrio se camina distinto. El santuario se recorre libre en su horario.',
+    source: 'https://turismo.buenosaires.gob.ar/es/atractivo/nueva-pompeya',
+  },
+  'barrio-rawson': {
+    about: 'Es un pequeño barrio parque dentro de Agronomía, en el triángulo que forman Tinogasta, Zamudio y la avenida San Martín. Se construyó como vivienda obrera en los años treinta, con casitas de techos de tejas, calles curvas y jardines. Julio Cortázar vivió ahí entre 1934 y 1951.',
+    tip: 'Es un barrio residencial: caminalo en silencio y buscá la placa en la casa donde vivió Cortázar, sobre la calle que hoy lleva su nombre.',
+    source: 'https://www.canal26.com/turismo/2026/05/25/el-barrio-secreto-de-buenos-aires-donde-vivio-julio-cortazar-casitas-inglesas-gatos-guardianes-y-un-encanto-unico/',
+  },
 };
 
 /** Introducción de cada barrio con página propia (/barrios/<slug>): los que tienen dos o más lugares en la guía. */
@@ -1187,7 +1237,7 @@ export const BARRIO_INTROS: Readonly<Record<string, string>> = {
   Mataderos:
     'Mataderos es el barrio más criollo de la ciudad: los domingos, la Feria de Mataderos con folklore y comida regional; al lado, el Museo Criollo de los Corrales y bodegones de barrio.',
   Barracas:
-    'Barracas mezcla viejos depósitos y casonas: el Pasaje Lanín pintado por Marino Santa María, la milonga del bar Los Laureles, bodegones históricos y El Piave para el helado.',
+    'Barracas mezcla viejos depósitos y casonas: el Pasaje Lanín pintado por Marino Santa María, el teatro comunitario del Circuito Cultural Barracas, la milonga de Los Laureles y bodegones históricos.',
   'Villa Urquiza':
     'Villa Urquiza es un barrio de casas bajas y vida de vereda: el Centro Cultural 25 de Mayo sobre Triunvirato, la milonga del Club Sunderland, parrillas y bares con terraza.',
   'Núñez':
@@ -1196,4 +1246,12 @@ export const BARRIO_INTROS: Readonly<Record<string, string>> = {
     'Villa Crespo es el barrio que está de moda sin dejar de ser de barrio: el Café San Bernardo, el Mercat, la pista de swing de Swing City, milongas y el Centro Cultural Matienzo.',
   Flores:
     'Flores tiene dos caras: la plaza y la basílica de San José de Flores, en el corazón del barrio, y el Barrio Coreano sobre Carabobo, con cocina coreana de verdad.',
+  'Parque Patricios':
+    'Parque Patricios es el sur de los corrales convertidos en parque: el Parque de los Patricios de Carlos Thays, el Palacio Ducó de Huracán y El Globito, el bodegón del club.',
+  Liniers:
+    'Liniers es la puerta oeste de la ciudad: el barrio boliviano sobre José León Suárez, con salteñas y productos andinos, y El Ferroviario, la parrilla gigante al lado de la cancha de Vélez.',
+  'La Paternal':
+    'La Paternal es tierra de Maradona: La Casa de D10S, a metros de la cancha de Argentinos Juniors, y planes de barrio como los flippers de Pinbar10.',
+  Saavedra:
+    'Saavedra es el norte verde de la ciudad: el Parque Saavedra, con juegos y pasto, y el Parque Sarmiento, el gran polideportivo con pista de atletismo, bicisenda y pileta.',
 };

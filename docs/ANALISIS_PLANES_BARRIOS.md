@@ -20,6 +20,8 @@ los candidatos, en las tablas de abajo. Ningún dato sale de Google Maps. Las co
   **memoria y la historia reciente**, la **astronomía** y los **paseos insólitos** (barrios con algo único).
 - **Se sumaron 13 lugares verificados** en 12 barrios fuera del circuito: 2 de esos barrios (Parque Chas y Villa Pueyrredón) estaban en cero. También
   se sumaron **8 páginas de barrio nuevas** (/barrios/…). La guía queda en 238 lugares.
+- **Segunda tanda (mismo día, pedido del dueño: "todavía veo pocos planes en el oeste y el sur")**: 10 lugares más
+  y 4 páginas de barrio. La guía queda en **248 lugares** y los barrios en cero bajan de 15 a **5** (ver sección 3b).
 
 ## 2. Matriz barrio × tipo (antes y después)
 
@@ -78,6 +80,29 @@ Agosto.
 Páginas de barrio nuevas (`BARRIO_INTROS`): Almagro, Boedo, Mataderos, Barracas, Villa Urquiza, Núñez, Villa Crespo y
 Flores. Cada una arma su ItemList y sus preguntas frecuentes, y entra sola en el sitemap y en llms.txt.
 
+## 3b. Segunda tanda: más oeste y sur (verificada el 05/12/2026)
+
+| Lugar | Barrio | Tipo | Por qué vale | Fuente |
+| --- | --- | --- | --- | --- |
+| Parque de la Ciudad | Villa Soldati (0 → 1) | Parque (gratis) | Parque enorme con entrada libre y los parques de verano e invierno de la Ciudad | [Ciudad de Buenos Aires](https://buenosaires.gob.ar/el-parque) |
+| Parque Chacabuco | Parque Chacabuco (0 → 1) | Parque (gratis) | Pileta pública, pista, anfiteatro y centro cultural | [Turismo BA](https://turismo.buenosaires.gob.ar/es/otros-establecimientos/parque-chacabuco) |
+| Parque de los Patricios | Parque Patricios (1 → 2) | Parque (gratis) | El parque de Thays sobre los antiguos corrales | [Turismo BA](https://turismo.buenosaires.gob.ar/es/atractivo/parque-patricios) |
+| Circuito Cultural Barracas | Barracas (4 → 5) | Cultura | Teatro comunitario: El casamiento de Anita y Mirko, una obra que es una fiesta | [La Nación 06/10/2024](https://www.lanacion.com.ar/espectaculos/teatro/el-casamiento-de-anita-y-mirko-la-obra-de-los-vecinos-de-barracas-que-se-convirtio-en-un-inusual-nid06102024/) |
+| Lacadé, el bodegón de Racing | Villa del Parque (0 → 1) | Bodegón | Bodegón de club abierto en 2026 | [Info Gastronómica 06/2026](https://www.infogastronomica.com.ar/en-villa-del-parque-el-nuevo-bodegon-de-la-sede-social-de-racing-sorrentinos-academicos-y-reservas-agotadas/), [iProfesional 27/08/2026](https://www.iprofesional.com/negocios/463167-el-boom-de-los-bodegones-dispara-un-nuevo-circuito-gastronomico-en-la-ciudad) |
+| El Bodegón de Villa Luro | Villa Luro (0 → 1) | Bodegón | El clásico de guisos sobre Rivadavia | [Canal 26 26/11/2025](https://www.canal26.com/turismo/2025/11/26/la-joyita-oculta-de-villa-luro-el-bodegon-con-platos-abundantes-y-precios-que-no-duelen/) |
+| El Tokio | Villa Santa Rita (0 → 1) | Café y bar | Bar de 1930 con toldo histórico, reabierto en 2025 | [Canal 26 05/08/2026](https://www.canal26.com/turismo/2026/08/05/el-tokio-el-bar-casi-centenario-de-villa-santa-rita-que-conserva-su-toldo-historico-y-es-considerado-un-santuario-porteno/) |
+| Versalles, el barrio de Esperando la carroza | Versalles (0 → 1) | Paseo (gratis) | La casa de Mamá Cora y el Paseo Versalles | [Time Out](https://www.timeout.com/es/buenos-aires/que-hacer-en-versalles-roncesvalles-acacia-negra-sandro-helados-glorieta-de-versalles) |
+| Nueva Pompeya, el barrio del tango | Nueva Pompeya (0 → 1) | Paseo (gratis) | El santuario neogótico y el Puente Alsina | [Turismo BA](https://turismo.buenosaires.gob.ar/es/atractivo/nueva-pompeya) |
+| Barrio Rawson, el rincón de Cortázar | Agronomía (0 → 1) | Paseo (gratis) | Casitas de los años treinta donde vivió Cortázar | [Canal 26 25/05/2026](https://www.canal26.com/turismo/2026/05/25/el-barrio-secreto-de-buenos-aires-donde-vivio-julio-cortazar-casitas-inglesas-gatos-guardianes-y-un-encanto-unico/) |
+
+Todos tienen foto real de Commons, revisada a mano, salvo El Bodegón de Villa Luro (placa de marca). Páginas de barrio
+nuevas: Parque Patricios, Liniers, La Paternal y Saavedra. La introducción de Barracas suma el Circuito Cultural.
+
+**Barrios que siguen en cero** (5): Constitución, Villa General Mitre, Villa Real, Vélez Sarsfield y Villa Lugano. En las
+fuentes oficiales y en los medios no apareció ningún plan estable y verificable para ellos. Pistas para la próxima
+tanda: el mural del Guernica y el bodegón Gino en Villa General Mitre (según la Ciudad), Plaza Constitución y la
+historia de su estación, y la oferta de los clubes de barrio de Lugano y Vélez Sarsfield.
+
 ## 4. Candidatos priorizados (falta verificarlos o les falta un dato)
 
 Prioridad A: suman un barrio que hoy está en cero o completan una lista. B: suman valor en un barrio con poca oferta.
@@ -85,12 +110,12 @@ C: hay que seguirlos, pero hoy no se pueden publicar.
 
 | Prio | Lugar o plan | Barrio | Qué falta | Fuente inicial |
 | --- | --- | --- | --- | --- |
-| A | Lacadé, el bodegón de Racing en su sede | Villa del Parque (0) | Dirección y foto | [iProfesional 27/08/2026](https://www.iprofesional.com/negocios/463167-el-boom-de-los-bodegones-dispara-un-nuevo-circuito-gastronomico-en-la-ciudad) |
+| ✓ | Lacadé, el bodegón de Racing en su sede (sumado en la tanda 2) | Villa del Parque | — | [iProfesional 27/08/2026](https://www.iprofesional.com/negocios/463167-el-boom-de-los-bodegones-dispara-un-nuevo-circuito-gastronomico-en-la-ciudad) |
 | A | Comedor GEVP (Gimnasia y Esgrima de Villa del Parque) | Villa del Parque (0) | Dirección y confirmar que sigue abierto | Ídem; [La Nación 2022](https://www.lanacion.com.ar/sociedad/gimnasia-y-esgrima-de-villa-del-parque-el-club-que-cumple-100-anos-y-sorprende-con-un-comedor-que-le-nid28032022/) |
 | A | Bodegón del Club Sahores | Villa del Parque (0) | Una fuente de 2026 (la última es de 09/2025) | [Canal 26](https://www.canal26.com/general/2025/09/10/el-bodegon-de-villa-del-parque-con-un-sinfin-de-platos-abundantes-por-menos-de-20000/) |
-| A | El Bodegón de Villa Luro y Puchero (cantina) | Villa Luro (0) | Una nota con fecha de 2026 | [El Cronista](https://www.cronista.com/clase/gourmet/la-guia-definitiva-de-los-bodegones-en-caba-para-este-fin-de-semana-abundante-rico-y-a-buen-precio) |
+| ✓/B | El Bodegón de Villa Luro (sumado en la tanda 2); Puchero, en Rivadavia 10300, falta confirmar (una nota de 2026 nombra otra cantina en esa dirección) | Villa Luro | — | [El Cronista](https://www.cronista.com/clase/gourmet/la-guia-definitiva-de-los-bodegones-en-caba-para-este-fin-de-semana-abundante-rico-y-a-buen-precio) |
 | A | Sótanos del Seminario de Villa Devoto (visita guiada) | Villa Devoto | Confirmar visitas en 2026 (la nota es de 10/2025) | [C5N](https://www.c5n.com/sociedad/estos-son-los-9-destinos-mas-escondidos-caba-y-que-se-pueden-visitar-cualquier-momento-del-ano-n217918) |
-| A | El Buzón, bar tanguero | Nueva Pompeya (0) | Confirmar que sigue abierto | [Turismo BA](https://turismo.buenosaires.gob.ar/es/gastronomico/el-buzón) |
+| B | El Buzón, bar tanguero (el barrio ya tiene su paseo) | Nueva Pompeya | Confirmar que sigue abierto | [Turismo BA](https://turismo.buenosaires.gob.ar/es/gastronomico/el-buzón) |
 | A | Una peña más (Zorra Bar, La Homero Manzi, Batacazo Cultural en Almagro) para abrir la lista de peñas | Almagro | Confirmar que hacen peña hoy | [Ciudad, Noche de las Peñas](https://www.buenosaires.gob.ar/cultura/nochedelaspenas) |
 | B | Club Chacabuco (bodegón) | Flores | Dirección | [iProfesional 27/08/2026](https://www.iprofesional.com/negocios/463167-el-boom-de-los-bodegones-dispara-un-nuevo-circuito-gastronomico-en-la-ciudad) |
 | B | Club Saber (bodegón) | Parque Chas | Dirección | [iProfesional 16/03/2026](https://www.iprofesional.com/negocios/450325-bodegon-y-milanesas-gigantes-nueva-apuesta-de-clubes-barrio-buenos-aires) |
