@@ -138,6 +138,10 @@ export function eml({ from, to, subject, html }) {
 
 if (process.argv[1]?.endsWith('semanal.mjs')) {
   const today = process.argv[2] ?? new Date(Date.now() - 3 * 3600e3).toISOString().slice(0, 10);
+  // Loop de aprendizaje de redes (06/12/2026): LEARNINGS.md nuevo cada lunes; sus reglas van al resumen.
+  const { escribirLearnings, SALIDA } = await import('./social/analyze-learnings.mjs');
+  escribirLearnings({ hoy: new Date(`${today}T12:00:00-03:00`) });
+  const reglasRedes = readText(SALIDA).split('## Reglas para el próximo guion')[1]?.split('\n## ')[0]?.trim() ?? '';
   const md = weeklyMarkdown({
     today,
     analytics: readJson('content/analytics/latest.json', {}),
@@ -148,6 +152,7 @@ if (process.argv[1]?.endsWith('semanal.mjs')) {
       { title: 'Curador de la agenda', text: recentLearnings(readText('content/agenda/bitacora.md'), today) },
       { title: 'Analista de SEO y GEO', text: recentLearnings(readText('content/seo/prioridades.md'), today) },
       { title: 'Guardián del sitio', text: recentLearnings(readText('content/guardian/bitacora.md'), today) },
+      { title: 'Redes: qué funciona (LEARNINGS.md)', text: reglasRedes },
     ],
   });
   mkdirSync('content/semanal', { recursive: true });

@@ -187,8 +187,46 @@ async function item(slide, n, total, step = Infinity) {
   y += title.height + 28;
   const room = L.bottom - y;
   if (lines.length && room > 60) layers.push({ input: (await bodyText(lines, T.ink, room)).input, left: PAD, top: y });
+  // Capa gráfica (06/12/2026): placa sin foto libre en 45 días → número grande de revista, filete y mini-mapa
+  // esquemático del lugar (coordenadas de src/places/coords.ts), en vez de una placa de solo texto.
+  if (!photoFile && slide.grafico) layers.push(...(await capaGrafica(slide, n)));
   layers.push(...mark({ input: wordmarkSvg(300, markColors(T.item)), left: W - PAD - 300, top: L.h - 110 }));
   return rect(W, L.h, T.item).composite(layers);
+}
+
+let COORDS = null;
+/** [lat, lon] de los lugares del sitio (src/places/coords.ts). */
+export function coordsLugar(id) {
+  if (!COORDS) {
+    COORDS = {};
+    const f = 'src/places/coords.ts';
+    if (existsSync(f)) for (const [, k, la, lo] of readFileSync(f, 'utf8').matchAll(/'([a-z0-9-]+)':\s*\[(-?\d+\.\d+),\s*(-?\d+\.\d+)\]/g)) COORDS[k] = [Number(la), Number(lo)];
+  }
+  return COORDS[id] ?? null;
+}
+
+/** Mini-mapa esquemático (SVG, sin mapas de terceros): damero girado como el porteño y el alfiler del lugar. */
+export function miniMapaSvg(lado, { ink, accent, fondo }) {
+  const lineas = Array.from({ length: 16 }, (_, k) => {
+    const y = k * 40 - lado / 2;
+    return `<line x1="${-lado}" x2="${lado * 2}" y1="${y}" y2="${y}" stroke="${ink}" stroke-width="${k % 4 ? 2 : 6}"/><line y1="${-lado}" y2="${lado * 2}" x1="${y}" x2="${y}" stroke="${ink}" stroke-width="${k % 5 ? 2 : 6}"/>`;
+  }).join('');
+  const c = lado / 2;
+  return Buffer.from(
+    `<svg xmlns="http://www.w3.org/2000/svg" width="${lado}" height="${lado}"><rect width="100%" height="100%" rx="18" fill="${fondo}"/><g opacity="0.18" transform="rotate(-38 ${c} ${c})">${lineas}</g><circle cx="${c}" cy="${c}" r="70" fill="${accent}" opacity="0.18"/><path transform="translate(${c - 24} ${c - 64}) scale(2)" fill="${accent}" d="M12 0C5.4 0 0 5.2 0 11.7 0 20.4 12 32 12 32s12-11.6 12-20.3C24 5.2 18.6 0 12 0z"/><circle cx="${c}" cy="${c - 41}" r="9" fill="${fondo}"/></svg>`,
+  );
+}
+
+async function capaGrafica(slide, n) {
+  const out = [];
+  const num = await text(String(n).padStart(2, '0'), { size: L.vertical ? 420 : 340, weight: 800, color: T.accent, maxH: 480 });
+  out.push({ input: num.input, left: PAD - 10, top: L.h - 140 - num.height });
+  out.push({ input: Buffer.from(`<svg xmlns="http://www.w3.org/2000/svg" width="${W - PAD * 2}" height="6"><rect width="100%" height="6" fill="${T.ink}"/></svg>`), left: PAD, top: L.h - 160 - num.height });
+  if (slide.lugar && coordsLugar(slide.lugar)) {
+    const lado = L.vertical ? 360 : 300;
+    out.push({ input: miniMapaSvg(lado, { ink: T.ink, accent: BRAND, fondo: T.item === INK ? '#1e1e1e' : '#f3e9e1' }), left: W - PAD - lado, top: L.h - 140 - lado });
+  }
+  return out;
 }
 
 async function closing(slide, step = Infinity) {

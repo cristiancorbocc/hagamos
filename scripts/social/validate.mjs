@@ -7,6 +7,9 @@ import { trackById } from './musica.mjs';
 import { vozProblems } from './voz.mjs';
 import { formatoCreativoProblems } from './formatos-creativos.mjs';
 import { estructuraProblems } from './variedad.mjs';
+import { EDITORIAL_DESDE, formatoEditorialProblems, rotacionProblems } from './formatos-editoriales.mjs';
+import { vozEditorialProblems } from './voz-editorial.mjs';
+import { repetidosProblems, todosLosUsos } from './visual-history.mjs';
 
 const APP = /\bapps?\b/i; // somos un sitio web, nunca “app”
 // Turnos (hora de Buenos Aires); coinciden con las corridas del robot (redes.yml). Hasta el 03/12/2026 eran 10:00, 12:30,
@@ -58,7 +61,7 @@ export function queueStems(files, date) {
   return files.map((f) => f.match(QUEUE_FILE)).filter((m) => m && m[1] === date).map((m) => m[0].slice(0, -5)).sort();
 }
 
-export function validatePost(p) {
+export function validatePost(p, ctx = {}) {
   const e = [];
   if (!/^\d{4}-\d{2}-\d{2}$/.test(p.date ?? '')) e.push('date con formato AAAA-MM-DD');
   // Excepción puntual pedida por el dueño: horario fuera de turno, marcado en la publicación con horarioDelDueno.
@@ -107,7 +110,8 @@ export function validatePost(p) {
   if (isVideo && (slides[0]?.kind !== 'cover' || slides.at(-1)?.kind !== 'closing')) e.push('el video empieza con una placa cover (gancho) y termina con closing');
   // Nivel profesional (dueño, 03/12/2026: “no hay placas, queda desprolijo”; “YouTube no implementó el material”).
   if ((p.date ?? '') >= NIVEL_PRO) {
-    for (const [i, s] of slides.entries()) if (s.kind === 'item' && !s.photo) e.push(`placa ${i + 1}: cada placa de un plan o un dato lleva su foto (nada de placas de solo texto)`);
+    // Desde EDITORIAL_DESDE, una placa sin foto libre usa la capa gráfica de la marca (grafico: true), nunca una foto repetida.
+    for (const [i, s] of slides.entries()) if (s.kind === 'item' && !s.photo && !((p.date ?? '') >= EDITORIAL_DESDE && s.grafico === true)) e.push(`placa ${i + 1}: cada placa de un plan o un dato lleva su foto o, desde ${EDITORIAL_DESDE}, grafico: true (capa gráfica)`);
     if (!isVideo) e.push('cada publicación sale también en video (reel en Instagram o video en TikTok): así llega a YouTube');
     // Dueño, 03/12/2026: "todo tiene que ser subido a las 4 redes"; si son placas, van en video a las redes de video.
     if (!p.tiktok) e.push('falta el bloque tiktok: cada publicación va a las cuatro redes');
@@ -148,7 +152,20 @@ export function validatePost(p) {
     if (APP.test(`${p.tiktok.title} ${p.tiktok.caption}`)) e.push('TikTok dice “app”');
     if ((p.tiktok.caption?.match(HASHTAG) ?? []).length > 5) e.push('más de 5 hashtags en TikTok');
   }
+  // Nivel editorial (dueño, 06/12/2026): 6 formatos rotativos, manual de voz y ningún visual repetido en 45 días.
+  if ((p.date ?? '') >= EDITORIAL_DESDE) e.push(...editorialProblems(p, ctx));
   return e;
+}
+
+/** Formato editorial, rotación, voz y repetición visual. `ctx.stem` = nombre en la cola; ctx.cola / ctx.usos para tests. */
+export function editorialProblems(p, ctx = {}) {
+  const stem = ctx.stem ?? `${p.date}${SLOT_STEM[p.publishAt] ?? ''}`;
+  return [
+    ...formatoEditorialProblems(p),
+    ...vozEditorialProblems(p),
+    ...rotacionProblems(p, stem, ctx.cola),
+    ...repetidosProblems(p, stem, ctx.usos ?? todosLosUsos()),
+  ];
 }
 
 export function validateReply(r) {

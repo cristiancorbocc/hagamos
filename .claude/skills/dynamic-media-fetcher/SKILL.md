@@ -14,7 +14,13 @@ node scripts/social/broll.mjs <fecha>[-N] --escenas "tango en la calle|obelisco 
 node scripts/social/broll.mjs <fecha>[-N] --escenas "…" --bajar     # baja el mejor de cada escena a tmp-broll/
 ```
 Deja `content/social/broll/<fecha>[-N].json` con hasta 8 candidatos por escena: fuente, página, archivo, tamaño,
-duración y crédito. Ordena primero los de 5 a 30 s y, entre ellos, los más altos (más margen para recortar a 9:16).
+duración y crédito. Descarta los planos genéricos de gente posando a cámara y ordena primero los de 5 a 30 s, después
+los que más huelen a atmósfera (detalle, luz, textura) y, entre ellos, los más altos (más margen para recortar a 9:16).
+
+**Atmósfera primero (06/12/2026):** pedí escenas por categoría — vibra, luz, textura, calle, mesa, arte — con planos
+detalle ("cobblestone close up", "neon sign rain", "wine glass pouring"), no "people having fun". Las búsquedas del
+banco están en `content/social/banco/busquedas.json` y el filtro en `scripts/social/atmosfera.mjs`. Ningún clip se
+repite en 45 días (`visual-history.mjs`).
 
 | Banco | Clave | Licencia y crédito |
 |---|---|---|

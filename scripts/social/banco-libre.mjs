@@ -13,6 +13,7 @@
 import { execFileSync } from 'node:child_process';
 import { existsSync, mkdirSync, readFileSync, rmSync, writeFileSync } from 'node:fs';
 import { safeDownload } from '../lib/media-safety.mjs';
+import { busquedasPlanas, esGenerico, puntajeAtmosfera } from './atmosfera.mjs';
 
 export const BUSQUEDAS = 'content/social/banco/busquedas.json';
 export const BANCO = 'content/social/banco/libre.json';
@@ -59,8 +60,14 @@ export function entryFrom(hit, q) {
   };
 }
 
-/** Ordena candidatos: verticales primero, después los más largos (más cuadros para elegir). */
-export const rank = (entries) => [...entries].sort((a, b) => Number(b.vertical) - Number(a.vertical) || (b.video.seconds ?? 0) - (a.video.seconds ?? 0));
+/**
+ * Ordena candidatos (06/12/2026): fuera los planos genéricos de gente posando a cámara; primero los que más huelen a
+ * atmósfera (detalle, luz, textura), después verticales y después los más largos.
+ */
+export const rank = (entries) =>
+  entries
+    .filter((e) => !esGenerico(e.tags))
+    .sort((a, b) => puntajeAtmosfera(b.tags) - puntajeAtmosfera(a.tags) || Number(b.vertical) - Number(a.vertical) || (b.video.seconds ?? 0) - (a.video.seconds ?? 0));
 
 /** Suma entradas nuevas sin repetir clips (el mismo video puede aparecer en varias búsquedas). */
 export function merge(bank, fresh) {
@@ -96,7 +103,7 @@ if (process.argv[1]?.endsWith('banco-libre.mjs')) {
   };
   const per = arg('--por-busqueda', 3);
   const max = arg('--maximo', 90);
-  const queries = JSON.parse(readFileSync(BUSQUEDAS, 'utf8')).busquedas;
+  const queries = busquedasPlanas(BUSQUEDAS).map((x) => x.q);
   const prev = existsSync(BANCO) ? JSON.parse(readFileSync(BANCO, 'utf8')) : {};
   let bank = prev.medios ?? [];
   mkdirSync(FOTOS, { recursive: true });
@@ -109,7 +116,7 @@ if (process.argv[1]?.endsWith('banco-libre.mjs')) {
       console.warn(`Pixabay ${res.status} para "${q}"`);
       continue;
     }
-    const fresh = rank((await res.json()).hits.map((h) => entryFrom(h, q)).filter(Boolean));
+    const fresh = rank((await res.json()).hits.map((h) => entryFrom(h, q)).filter(Boolean)).map((e) => ({ ...e, categoria: busquedasPlanas(BUSQUEDAS).find((x) => x.q === q)?.cat ?? null }));
     const before = bank.length;
     bank = merge(bank, fresh);
     const nuevos = bank.slice(before, before + per);

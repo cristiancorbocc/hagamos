@@ -6,6 +6,10 @@ import { Audio } from '@remotion/media';
 import { AbsoluteFill, interpolate, Sequence, spring, staticFile, useCurrentFrame } from 'remotion';
 import { FPS, INK, LOOK_BASE, PALETAS, PAPER, duracion, golpe, inicios, type Foto, type Guion, type Look, type Parada } from './marca';
 import { Barrio, Corte, FotoViva, Golpe, latido, Logo, Recorrido, Resaltado, Sombra, Titulo } from './piezas';
+import { BadgeClima, BadgeGasto, BadgeHora, Evitar, Grano, Kicker, MiniMapa, Subtitulos, TarjetaEditorial, Tratamiento } from './editorial';
+
+/** Nombre de revista de cada formato editorial (etiqueta arriba del gancho). */
+const FORMATO: Record<string, string> = { 'anti-plan': 'El Anti-Plan', 'micro-itinerario': 'Micro-Itinerario', duelo: 'El Duelo', zoom: 'Zoom', 'mapa-barrio': 'Mapa de barrio', clima: 'Según el clima' };
 
 const FUENTE = 'Archivo, sans-serif';
 const sombraTexto = '0 6px 28px rgba(0,0,0,0.55)';
@@ -22,12 +26,29 @@ const Gancho: React.FC<{ g: Guion; look: Look; fotos: Foto[] }> = ({ g, look, fo
   const n = Math.floor(frame / beat);
   return (
     <AbsoluteFill>
-      <Sequence key={n} from={n * beat} durationInFrames={beat} layout="none">
-        <FotoViva foto={fotos[n % fotos.length]} dur={beat} beat={beat} zoom={look.transicion === 'zoom'} />
-        {n > 0 ? <Corte look={look} /> : null}
-      </Sequence>
+      {fotos.length ? (
+        <Sequence key={n} from={n * beat} durationInFrames={beat} layout="none">
+          <Tratamiento>
+            <FotoViva foto={fotos[n % fotos.length]} dur={beat} beat={beat} zoom={look.transicion === 'zoom'} />
+          </Tratamiento>
+          {n > 0 ? <Corte look={look} /> : null}
+        </Sequence>
+      ) : (
+        <AbsoluteFill style={{ backgroundColor: INK }}>
+          {g.paradas.some((p) => p.coords) ? (
+            <div style={{ position: 'absolute', right: -60, bottom: 260, opacity: 0.5, transform: 'rotate(-6deg)' }}>
+              <MiniMapa paradas={g.paradas} tamaño={620} tinta={PAPER} fondo="#1e1e1e" />
+            </div>
+          ) : null}
+        </AbsoluteFill>
+      )}
       <AbsoluteFill style={{ backgroundColor: pal.velo }} />
       <AbsoluteFill style={{ justifyContent: 'center', alignItems: 'flex-start', padding: '0 90px', fontFamily: FUENTE }}>
+        {g.formato && FORMATO[g.formato] ? (
+          <div style={{ marginBottom: 30 }}>
+            <Kicker texto={FORMATO[g.formato]} />
+          </div>
+        ) : null}
         <Golpe desde={0}>
           <div style={{ backgroundColor: pal.acento, color: pal.tintaAcento, fontWeight: 900, fontSize: entra(g.gancho.etiqueta, 96, 1300), padding: '6px 34px', borderRadius: 18, transform: 'rotate(-4deg)', marginBottom: 34 }}>
             {g.gancho.etiqueta}
@@ -47,6 +68,10 @@ const Gancho: React.FC<{ g: Guion; look: Look; fotos: Foto[] }> = ({ g, look, fo
             </Golpe>
           ))}
         </div>
+        <div style={{ marginTop: 40, display: 'flex', gap: 18 }}>
+          {g.gasto ? <BadgeGasto gasto={g.gasto} desde={golpe(4, bpm)} /> : null}
+          {g.clima ? <BadgeClima tipo={g.clima.tipo} temp={g.clima.temp} desde={golpe(4, bpm)} /> : null}
+        </div>
       </AbsoluteFill>
     </AbsoluteFill>
   );
@@ -62,7 +87,9 @@ const Fotos: React.FC<{ fotos: Foto[]; dur: number; beat: number; look: Look }> 
         const largo = fotos.length > 1 ? (k === 0 ? mitad : dur - mitad) : dur;
         return (
           <Sequence key={k} from={desde} durationInFrames={largo} layout="none">
-            <FotoViva foto={f} dur={largo} beat={beat} zoom={look.transicion === 'zoom'} />
+            <Tratamiento>
+              <FotoViva foto={f} dur={largo} beat={beat} zoom={look.transicion === 'zoom'} />
+            </Tratamiento>
             <Corte look={look} />
           </Sequence>
         );
@@ -72,41 +99,10 @@ const Fotos: React.FC<{ fotos: Foto[]; dur: number; beat: number; look: Look }> 
 };
 
 /**
- * Parada sin foto (el banco no tiene ese lugar y no se muestra otro como si fuera él): una puerta que se abre y deja
- * salir la luz del color de la paleta. Ideal para bares escondidos.
+ * Una parada: fotos (o, sin foto libre en 45 días, la tarjeta editorial con mini-mapa), barrio, hora sugerida,
+ * "antes", el nombre grande, el porqué y qué evitar.
  */
-const Puerta: React.FC<{ bpm: number; look: Look }> = ({ bpm, look }) => {
-  const frame = useCurrentFrame();
-  const pal = PALETAS[look.paleta];
-  const beat = golpe(1, bpm);
-  const luz = pal.acento === INK ? PAPER : pal.acento;
-  const abre = spring({ frame: frame - golpe(0.5, bpm), fps: FPS, config: { damping: 16, stiffness: 90 } });
-  const brillo = 0.75 + 0.25 * latido(frame, beat);
-  return (
-    <AbsoluteFill style={{ backgroundColor: INK }}>
-      <AbsoluteFill style={{ background: `radial-gradient(ellipse 60% 45% at 50% 42%, ${luz}${Math.round(40 * abre * brillo).toString(16).padStart(2, '0')} 0%, transparent 70%)` }} />
-      <div style={{ position: 'absolute', left: 540 - 210, top: 420, width: 420, height: 700, perspective: 1600, transform: `scale(${1 + 0.0016 * frame})`, transformOrigin: '50% 60%' }}>
-        <div style={{ position: 'absolute', inset: 0, borderRadius: '210px 210px 8px 8px', backgroundColor: luz, opacity: 0.25 + 0.75 * abre * brillo, boxShadow: `0 0 ${160 * abre}px ${luz}` }} />
-        <div
-          style={{
-            position: 'absolute',
-            inset: 0,
-            borderRadius: '210px 210px 8px 8px',
-            backgroundColor: '#1d1d1d',
-            border: `6px solid ${PAPER}22`,
-            transformOrigin: 'left center',
-            transform: `rotateY(${-66 * abre}deg)`,
-          }}
-        >
-          <div style={{ position: 'absolute', right: 46, top: 380, width: 22, height: 22, borderRadius: 11, backgroundColor: PAPER, opacity: 0.6 }} />
-        </div>
-      </div>
-    </AbsoluteFill>
-  );
-};
-
-/** Una parada: fotos (o la puerta si no hay), barrio, "antes" y el nombre grande. */
-const BloqueParada: React.FC<{ p: Parada; bpm: number; dur: number; look: Look }> = ({ p, bpm, dur, look }) => {
+const BloqueParada: React.FC<{ p: Parada; bpm: number; dur: number; look: Look; n?: number; paradas?: Parada[]; ruta?: boolean }> = ({ p, bpm, dur, look, n = 1, paradas, ruta = false }) => {
   const beat = golpe(1, bpm);
   const pal = PALETAS[look.paleta];
   return (
@@ -118,12 +114,19 @@ const BloqueParada: React.FC<{ p: Parada; bpm: number; dur: number; look: Look }
         </>
       ) : (
         <>
-          <Puerta bpm={bpm} look={look} />
+          <TarjetaEditorial p={p} n={n} pal={pal} paradas={paradas} oscuro={look.paleta === 'noche'} />
+          <Sombra fuerza={0.75} />
           <Corte look={look} />
         </>
       )}
+      {ruta && p.fotos.length && paradas?.some((x) => x.coords) ? (
+        <div style={{ position: 'absolute', right: 150, top: 520 }}>
+          <MiniMapa paradas={paradas} actual={paradas.indexOf(p)} tamaño={300} />
+        </div>
+      ) : null}
       <AbsoluteFill style={{ justifyContent: 'flex-end', padding: '0 90px 380px' }}>
-        <div style={{ marginBottom: 36 }}>
+        <div style={{ marginBottom: 36, display: 'flex', gap: 18, alignItems: 'center' }}>
+          {p.hora ? <BadgeHora hora={p.hora} desde={golpe(1, bpm)} /> : null}
           <Barrio desde={golpe(1.5, bpm)} nombre={p.barrio} paleta={pal} />
         </div>
         <Golpe desde={golpe(0.5, bpm)}>
@@ -134,6 +137,16 @@ const BloqueParada: React.FC<{ p: Parada; bpm: number; dur: number; look: Look }
             <Titulo desde={golpe(1, bpm)} beat={beat} texto={p.nombre} tamaño={entra(p.nombre, 178, 1350)} look={look} />
           </div>
         </Golpe>
+        {p.porque && p.fotos.length ? (
+          <Golpe desde={golpe(2.5, bpm)} style={{ marginTop: 18 }}>
+            <div style={{ color: PAPER, fontWeight: 700, fontSize: 48, lineHeight: 1.15, textShadow: sombraTexto, maxWidth: 860 }}>{p.porque}</div>
+          </Golpe>
+        ) : null}
+        {p.evitar ? (
+          <div style={{ marginTop: 22 }}>
+            <Evitar texto={p.evitar} desde={golpe(3.5, bpm)} />
+          </div>
+        ) : null}
       </AbsoluteFill>
     </AbsoluteFill>
   );
@@ -150,7 +163,13 @@ const GanchoVersus: React.FC<{ g: Guion; look: Look }> = ({ g, look }) => {
   const mitad = (p: Parada, k: number) => (
     <Sequence from={golpe(k, bpm)} layout="none">
       <div style={{ position: 'absolute', left: 0, right: 0, top: k === 0 ? 0 : 960, height: 960, overflow: 'hidden' }}>
-        <FotoViva foto={p.fotos[0]} dur={golpe(6, bpm)} beat={beat} zoom={look.transicion === 'zoom'} />
+        {p.fotos[0] ? (
+          <Tratamiento>
+            <FotoViva foto={p.fotos[0]} dur={golpe(6, bpm)} beat={beat} zoom={look.transicion === 'zoom'} />
+          </Tratamiento>
+        ) : (
+          <AbsoluteFill style={{ backgroundColor: k === 0 ? INK : '#2a1a14' }} />
+        )}
         <Corte look={look} />
         <AbsoluteFill style={{ backgroundColor: pal.velo }} />
         <div style={{ position: 'absolute', left: 70, [k === 0 ? 'top' : 'bottom']: k === 0 ? 640 : 130, fontFamily: FUENTE }}>
@@ -211,7 +230,7 @@ const Duelo: React.FC<{ g: Guion; look: Look; golpes: number }> = ({ g, look, go
     <AbsoluteFill style={{ backgroundColor: INK, fontFamily: FUENTE }}>
       {g.paradas.slice(0, 2).map((p, k) => (
         <div key={p.nombre} style={{ position: 'absolute', left: 0, right: 0, top: k * 960, height: 960, overflow: 'hidden' }}>
-          <FotoViva foto={p.fotos.at(-1)!} dur={golpe(golpes, bpm)} beat={beat} />
+          {p.fotos.length ? <FotoViva foto={p.fotos.at(-1)!} dur={golpe(golpes, bpm)} beat={beat} /> : <AbsoluteFill style={{ backgroundColor: k === 0 ? INK : '#2a1a14' }} />}
           <AbsoluteFill style={{ backgroundColor: turno === k ? 'rgba(0,0,0,0.15)' : 'rgba(0,0,0,0.55)' }} />
           <div style={{ position: 'absolute', left: 70, top: k === 0 ? 260 : 560, display: 'flex', alignItems: 'center', gap: 34 }}>
             <div
@@ -255,12 +274,12 @@ const Dato: React.FC<{ g: Guion; look: Look; i: number; dur: number }> = ({ g, l
   const bpm = g.musica.bpm;
   const beat = golpe(1, bpm);
   const p = g.paradas[0];
-  const foto = p.fotos[(i + 1) % p.fotos.length];
+  const foto = p.fotos.length ? p.fotos[(i + 1) % p.fotos.length] : null;
   const texto = g.datos?.[i] ?? '';
   const sube = interpolate(frame, [golpe(0.5, bpm), golpe(0.5, bpm) + 8], [60, 0], clamp);
   return (
     <AbsoluteFill style={{ fontFamily: FUENTE }}>
-      <Fotos fotos={[foto]} dur={dur} beat={beat} look={look} />
+      {foto ? <Fotos fotos={[foto]} dur={dur} beat={beat} look={look} /> : <TarjetaEditorial p={{ ...p, porque: undefined }} n={i + 1} pal={pal} oscuro />}
       <Sombra fuerza={0.9} />
       <div style={{ position: 'absolute', top: 210, left: 90 }}>
         <Barrio desde={0} nombre={p.nombre} paleta={pal} />
@@ -326,7 +345,11 @@ export const Video: React.FC<{ g: Guion }> = ({ g }) => {
   };
   // Cortes (para el whoosh): cada parte y la mitad de los bloques con dos fotos.
   const cortes = ps.slice(1).map((x) => golpe(x.desde, bpm));
-  if (plantilla === 'lista') g.paradas.forEach((p, i) => p.fotos.length > 1 && cortes.push(golpe(ps[i + 1].desde + 3, bpm)));
+  const esLista = plantilla === 'lista' || plantilla === 'ruta';
+  if (esLista) g.paradas.forEach((p, i) => p.fotos.length > 1 && cortes.push(golpe(ps[i + 1].desde + 3, bpm)));
+  // Voz en off: la música baja mientras habla (ducking simple con las marcas por palabra).
+  const voz = g.voz?.palabras.length ? g.voz : null;
+  const habla = voz ? [Math.round((voz.palabras[0].t0 - 0.25) * FPS), Math.round((voz.palabras[voz.palabras.length - 1].t1 + 0.3) * FPS)] : null;
   const paradas = ps.filter((x) => x.parte.startsWith('parada'));
   const actual = paradas.filter((x) => frame >= golpe(x.desde, bpm)).length - 1;
   const progreso = actual >= 0 ? (frame - golpe(paradas[actual].desde, bpm)) / golpe(6, bpm) : 0;
@@ -335,14 +358,14 @@ export const Video: React.FC<{ g: Guion }> = ({ g }) => {
       <Sequence durationInFrames={largo('gancho')} name="Gancho">
         {plantilla === 'versus' ? <GanchoVersus g={g} look={look} /> : <Gancho g={g} look={look} fotos={g.gancho.fotos?.length ? g.gancho.fotos : plantilla === 'foco' ? g.paradas[0].fotos : g.paradas.flatMap((p) => p.fotos.slice(0, 1))} />}
       </Sequence>
-      {plantilla === 'lista'
+      {esLista
         ? g.paradas.map((p, i) => (
             <Sequence key={p.nombre} from={desde(`parada${i}`)} durationInFrames={largo(`parada${i}`)} name={p.nombre}>
-              <BloqueParada p={p} bpm={bpm} dur={largo(`parada${i}`)} look={look} />
+              <BloqueParada p={p} bpm={bpm} dur={largo(`parada${i}`)} look={look} n={i + 1} paradas={g.paradas} ruta={plantilla === 'ruta'} />
             </Sequence>
           ))
         : null}
-      {plantilla === 'lista' && actual >= 0 && frame < desde('cierre') ? <Recorrido total={g.paradas.length} actual={actual} progreso={progreso} /> : null}
+      {esLista && actual >= 0 && frame < desde('cierre') ? <Recorrido total={g.paradas.length} actual={actual} progreso={progreso} /> : null}
       {plantilla === 'versus' ? (
         <>
           {(['a', 'b'] as const).map((k, i) => (
@@ -365,11 +388,14 @@ export const Video: React.FC<{ g: Guion }> = ({ g }) => {
       <Sequence from={desde('cierre')} name="Cierre">
         <Cierre g={g} look={look} />
       </Sequence>
+      <Grano />
+      {voz ? <Subtitulos palabras={voz.palabras} /> : null}
       <Audio
         src={staticFile(`musica/${g.musica.id}.mp3`)}
         trimBefore={Math.round(g.musica.desde * FPS)}
-        volume={(f) => interpolate(f, [0, 3, total - 20, total], [0, 0.9, 0.9, 0], clamp)}
+        volume={(f) => interpolate(f, [0, 3, total - 20, total], [0, 0.9, 0.9, 0], clamp) * (habla && f >= habla[0] && f <= habla[1] ? 0.32 : 1)}
       />
+      {voz ? <Audio src={staticFile(voz.archivo)} volume={1} /> : null}
       {cortes.map((c) => (
         <Sequence key={`w${c}`} from={Math.max(0, c - 6)} durationInFrames={20} layout="none">
           <Audio src={staticFile('sfx/whoosh.wav')} volume={0.45} />

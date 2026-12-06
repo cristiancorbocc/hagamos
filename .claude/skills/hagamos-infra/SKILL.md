@@ -6,7 +6,7 @@ disable-model-invocation: true
 
 # HAGAMOS infrastructure skill — manual invocation only
 
-Read `15_INFRAESTRUCTURA.md`, `DECISIONES_PENDIENTES.md`, and `RELEASE_CHECKLIST.md`. This skill does not grant authorization to create accounts, connect repositories, buy domains, change billing, or deploy.
+Read `docs/paquete-v1.4/15_INFRAESTRUCTURA.md`, `docs/archivo/DECISIONES_PENDIENTES.md`, and `RELEASE_CHECKLIST.md`. This skill does not grant authorization to create accounts, connect repositories, buy domains, change billing, or deploy.
 
 ## Current recommended MVP architecture
 - Private GitHub repository.

@@ -1,0 +1,712 @@
+{
+ "_nota": "Visuales usados en redes (fotos, clips, URLs). No se repiten en 45 días: scripts/social/visual-history.mjs.",
+ "bloqueoDias": 45,
+ "actualizado": "2026-12-06",
+ "usos": [
+  {
+   "clave": "sitio:kartodromo-villa-riachuelo",
+   "stem": "2026-12-02",
+   "date": "2026-12-02"
+  },
+  {
+   "clave": "sitio:club-del-escape",
+   "stem": "2026-12-02",
+   "date": "2026-12-02"
+  },
+  {
+   "clave": "sitio:altitude-trampoline",
+   "stem": "2026-12-02",
+   "date": "2026-12-02"
+  },
+  {
+   "clave": "sitio:thelonious",
+   "stem": "2026-12-02",
+   "date": "2026-12-02"
+  },
+  {
+   "clave": "sitio:kayak-delta",
+   "stem": "2026-12-02",
+   "date": "2026-12-02"
+  },
+  {
+   "clave": "sitio:rosedal",
+   "stem": "2026-12-02-3",
+   "date": "2026-12-02"
+  },
+  {
+   "clave": "sitio:puerto-madero",
+   "stem": "2026-12-02-3",
+   "date": "2026-12-02"
+  },
+  {
+   "clave": "sitio:usina-del-arte",
+   "stem": "2026-12-03",
+   "date": "2026-12-03"
+  },
+  {
+   "clave": "sitio:feria-mataderos",
+   "stem": "2026-12-03",
+   "date": "2026-12-03"
+  },
+  {
+   "clave": "sitio:planetario",
+   "stem": "2026-12-03",
+   "date": "2026-12-03"
+  },
+  {
+   "clave": "sitio:teatro-colon",
+   "stem": "2026-12-03",
+   "date": "2026-12-03"
+  },
+  {
+   "clave": "sitio:pasaje-lanin",
+   "stem": "2026-12-03-2",
+   "date": "2026-12-03"
+  },
+  {
+   "clave": "sitio:jardin-japones",
+   "stem": "2026-12-03-2",
+   "date": "2026-12-03"
+  },
+  {
+   "clave": "sitio:feria-san-telmo",
+   "stem": "2026-12-03-3",
+   "date": "2026-12-03"
+  },
+  {
+   "clave": "sitio:mercado-san-telmo",
+   "stem": "2026-12-03-3",
+   "date": "2026-12-03"
+  },
+  {
+   "clave": "sitio:parque-lezama",
+   "stem": "2026-12-03-3",
+   "date": "2026-12-03"
+  },
+  {
+   "clave": "sitio:caminito",
+   "stem": "2026-12-03-4",
+   "date": "2026-12-03"
+  },
+  {
+   "clave": "sitio:palacio-barolo",
+   "stem": "2026-12-03-4",
+   "date": "2026-12-03"
+  },
+  {
+   "clave": "sitio:rosedal",
+   "stem": "2026-12-03-4",
+   "date": "2026-12-03"
+  },
+  {
+   "clave": "sitio:feria-san-telmo",
+   "stem": "2026-12-03-5",
+   "date": "2026-12-03"
+  },
+  {
+   "clave": "sitio:mercado-san-telmo",
+   "stem": "2026-12-03-5",
+   "date": "2026-12-03"
+  },
+  {
+   "clave": "sitio:parque-lezama",
+   "stem": "2026-12-03-5",
+   "date": "2026-12-03"
+  },
+  {
+   "clave": "sitio:pool/puente-de-la-mujer-01",
+   "stem": "2026-12-03-6",
+   "date": "2026-12-03"
+  },
+  {
+   "clave": "url:https://cdn.pixabay.com/video/2018/11/12/19309-300877493_large.mp4",
+   "stem": "2026-12-03-6",
+   "date": "2026-12-03"
+  },
+  {
+   "clave": "sitio:puerto-madero",
+   "stem": "2026-12-03-6",
+   "date": "2026-12-03"
+  },
+  {
+   "clave": "sitio:reserva-costanera-sur",
+   "stem": "2026-12-03-6",
+   "date": "2026-12-03"
+  },
+  {
+   "clave": "sitio:floralis",
+   "stem": "2026-12-04",
+   "date": "2026-12-04"
+  },
+  {
+   "clave": "sitio:ateneo-grand-splendid",
+   "stem": "2026-12-04",
+   "date": "2026-12-04"
+  },
+  {
+   "clave": "sitio:biblioteca-nacional",
+   "stem": "2026-12-04",
+   "date": "2026-12-04"
+  },
+  {
+   "clave": "sitio:pool/sala-teatro-colon-06",
+   "stem": "2026-12-04-2",
+   "date": "2026-12-04"
+  },
+  {
+   "clave": "sitio:pool/hero-colon-01",
+   "stem": "2026-12-04-2",
+   "date": "2026-12-04"
+  },
+  {
+   "clave": "sitio:pool/sala-teatro-colon-03",
+   "stem": "2026-12-04-2",
+   "date": "2026-12-04"
+  },
+  {
+   "clave": "sitio:pool/historia-colon-01",
+   "stem": "2026-12-04-2",
+   "date": "2026-12-04"
+  },
+  {
+   "clave": "sitio:pool/sala-teatro-colon-02",
+   "stem": "2026-12-04-2",
+   "date": "2026-12-04"
+  },
+  {
+   "clave": "sitio:pool/historia-colon-02",
+   "stem": "2026-12-04-2",
+   "date": "2026-12-04"
+  },
+  {
+   "clave": "sitio:jardin-botanico",
+   "stem": "2026-12-04-3",
+   "date": "2026-12-04"
+  },
+  {
+   "clave": "sitio:feria-plaza-francia",
+   "stem": "2026-12-04-3",
+   "date": "2026-12-04"
+  },
+  {
+   "clave": "libre:px-227113-friends-toast-bar",
+   "stem": "2026-12-04-5",
+   "date": "2026-12-04"
+  },
+  {
+   "clave": "pexels:37919823",
+   "stem": "2026-12-04-5",
+   "date": "2026-12-04"
+  },
+  {
+   "clave": "pexels:29594092",
+   "stem": "2026-12-04-5",
+   "date": "2026-12-04"
+  },
+  {
+   "clave": "pexels:37104852",
+   "stem": "2026-12-04-5",
+   "date": "2026-12-04"
+  },
+  {
+   "clave": "pexels:33476565",
+   "stem": "2026-12-04-5",
+   "date": "2026-12-04"
+  },
+  {
+   "clave": "sitio:pool/blog-tango-in-buenos-aires-01",
+   "stem": "2026-12-04-6",
+   "date": "2026-12-04"
+  },
+  {
+   "clave": "sitio:parque-centenario",
+   "stem": "2026-12-04-6",
+   "date": "2026-12-04"
+  },
+  {
+   "clave": "sitio:palermo-soho",
+   "stem": "2026-12-04-6",
+   "date": "2026-12-04"
+  },
+  {
+   "clave": "sitio:usina-del-arte",
+   "stem": "2026-12-04-6",
+   "date": "2026-12-04"
+  },
+  {
+   "clave": "sitio:pool/blog-que-hacer-en-verano-en-buenos-aires-01",
+   "stem": "2026-12-04-7",
+   "date": "2026-12-04"
+  },
+  {
+   "clave": "sitio:jardin-japones",
+   "stem": "2026-12-04-7",
+   "date": "2026-12-04"
+  },
+  {
+   "clave": "sitio:rosedal",
+   "stem": "2026-12-04-7",
+   "date": "2026-12-04"
+  },
+  {
+   "clave": "sitio:reserva-costanera-sur",
+   "stem": "2026-12-04-7",
+   "date": "2026-12-04"
+  },
+  {
+   "clave": "sitio:pool/blog-que-hacer-el-fin-de-semana-largo-de-diciembre-en-buenos-aires-01",
+   "stem": "2026-12-04-8",
+   "date": "2026-12-04"
+  },
+  {
+   "clave": "sitio:planetario",
+   "stem": "2026-12-04-8",
+   "date": "2026-12-04"
+  },
+  {
+   "clave": "sitio:feria-mataderos",
+   "stem": "2026-12-04-8",
+   "date": "2026-12-04"
+  },
+  {
+   "clave": "sitio:pool/sala-usina-01",
+   "stem": "2026-12-04-8",
+   "date": "2026-12-04"
+  },
+  {
+   "clave": "sitio:caminito",
+   "stem": "2026-12-04-9",
+   "date": "2026-12-04"
+  },
+  {
+   "clave": "pexels:13143243",
+   "stem": "2026-12-04-9",
+   "date": "2026-12-04"
+  },
+  {
+   "clave": "pexels:8242975",
+   "stem": "2026-12-04-9",
+   "date": "2026-12-04"
+  },
+  {
+   "clave": "pexels:38148585",
+   "stem": "2026-12-04-9",
+   "date": "2026-12-04"
+  },
+  {
+   "clave": "pexels:38148586",
+   "stem": "2026-12-04-9",
+   "date": "2026-12-04"
+  },
+  {
+   "clave": "pexels:13284100",
+   "stem": "2026-12-04-9",
+   "date": "2026-12-04"
+  },
+  {
+   "clave": "pexels:17362545",
+   "stem": "2026-12-04-9",
+   "date": "2026-12-04"
+  },
+  {
+   "clave": "pexels:30901869",
+   "stem": "2026-12-04-9",
+   "date": "2026-12-04"
+  },
+  {
+   "clave": "pexels:22690858",
+   "stem": "2026-12-04-9",
+   "date": "2026-12-04"
+  },
+  {
+   "clave": "sitio:pool/gastronomia-06",
+   "stem": "2026-12-05",
+   "date": "2026-12-05"
+  },
+  {
+   "clave": "pexels:13543306",
+   "stem": "2026-12-05",
+   "date": "2026-12-05"
+  },
+  {
+   "clave": "pexels:32875726",
+   "stem": "2026-12-05",
+   "date": "2026-12-05"
+  },
+  {
+   "clave": "pexels:18299587",
+   "stem": "2026-12-05",
+   "date": "2026-12-05"
+  },
+  {
+   "clave": "libre:px-48473-palermo-buenos-aires",
+   "stem": "2026-12-05-2",
+   "date": "2026-12-05"
+  },
+  {
+   "clave": "pexels:38895450",
+   "stem": "2026-12-05-2",
+   "date": "2026-12-05"
+  },
+  {
+   "clave": "pexels:4779182",
+   "stem": "2026-12-05-2",
+   "date": "2026-12-05"
+  },
+  {
+   "clave": "pexels:1267342",
+   "stem": "2026-12-05-2",
+   "date": "2026-12-05"
+  },
+  {
+   "clave": "pexels:12360534",
+   "stem": "2026-12-05-2",
+   "date": "2026-12-05"
+  },
+  {
+   "clave": "pexels:5530264",
+   "stem": "2026-12-05-2",
+   "date": "2026-12-05"
+  },
+  {
+   "clave": "pexels:5858067",
+   "stem": "2026-12-05-2",
+   "date": "2026-12-05"
+  },
+  {
+   "clave": "sitio:cafe-tortoni",
+   "stem": "2026-12-05-3",
+   "date": "2026-12-05"
+  },
+  {
+   "clave": "sitio:confiteria-la-ideal",
+   "stem": "2026-12-05-3",
+   "date": "2026-12-05"
+  },
+  {
+   "clave": "sitio:cafe-margot",
+   "stem": "2026-12-05-3",
+   "date": "2026-12-05"
+  },
+  {
+   "clave": "sitio:bar-oviedo",
+   "stem": "2026-12-05-3",
+   "date": "2026-12-05"
+  },
+  {
+   "clave": "sitio:homero-manzi",
+   "stem": "2026-12-05-3",
+   "date": "2026-12-05"
+  },
+  {
+   "clave": "sitio:bar-sur",
+   "stem": "2026-12-05-4",
+   "date": "2026-12-05"
+  },
+  {
+   "clave": "pexels:16523252",
+   "stem": "2026-12-05-4",
+   "date": "2026-12-05"
+  },
+  {
+   "clave": "pexels:33731252",
+   "stem": "2026-12-05-4",
+   "date": "2026-12-05"
+  },
+  {
+   "clave": "pexels:33731269",
+   "stem": "2026-12-05-4",
+   "date": "2026-12-05"
+  },
+  {
+   "clave": "pexels:33731287",
+   "stem": "2026-12-05-4",
+   "date": "2026-12-05"
+  },
+  {
+   "clave": "sitio:mercado-san-telmo",
+   "stem": "2026-12-05-5",
+   "date": "2026-12-05"
+  },
+  {
+   "clave": "sitio:mercado-de-pulgas",
+   "stem": "2026-12-05-5",
+   "date": "2026-12-05"
+  },
+  {
+   "clave": "sitio:mercado-progreso",
+   "stem": "2026-12-05-5",
+   "date": "2026-12-05"
+  },
+  {
+   "clave": "sitio:barrio-chino",
+   "stem": "2026-12-05-5",
+   "date": "2026-12-05"
+  },
+  {
+   "clave": "sitio:malba",
+   "stem": "2026-12-05-6",
+   "date": "2026-12-05"
+  },
+  {
+   "clave": "sitio:museo-moderno",
+   "stem": "2026-12-05-6",
+   "date": "2026-12-05"
+  },
+  {
+   "clave": "sitio:konex",
+   "stem": "2026-12-05-6",
+   "date": "2026-12-05"
+  },
+  {
+   "clave": "sitio:parque-memoria",
+   "stem": "2026-12-05-6",
+   "date": "2026-12-05"
+  },
+  {
+   "clave": "sitio:paseo-la-plaza",
+   "stem": "2026-12-05-7",
+   "date": "2026-12-05"
+  },
+  {
+   "clave": "sitio:la-trastienda",
+   "stem": "2026-12-05-7",
+   "date": "2026-12-05"
+  },
+  {
+   "clave": "sitio:teatro-vorterix",
+   "stem": "2026-12-05-7",
+   "date": "2026-12-05"
+  },
+  {
+   "clave": "sitio:pena-casa-de-la-cultura",
+   "stem": "2026-12-05-7",
+   "date": "2026-12-05"
+  },
+  {
+   "clave": "libre:px-141842-pizza-oven",
+   "stem": "2026-12-05-8",
+   "date": "2026-12-05"
+  },
+  {
+   "clave": "pexels:22797802",
+   "stem": "2026-12-05-8",
+   "date": "2026-12-05"
+  },
+  {
+   "clave": "pexels:18024288",
+   "stem": "2026-12-05-8",
+   "date": "2026-12-05"
+  },
+  {
+   "clave": "pexels:5056621",
+   "stem": "2026-12-05-8",
+   "date": "2026-12-05"
+  },
+  {
+   "clave": "pexels:5902953",
+   "stem": "2026-12-05-8",
+   "date": "2026-12-05"
+  },
+  {
+   "clave": "pexels:2762942",
+   "stem": "2026-12-05-8",
+   "date": "2026-12-05"
+  },
+  {
+   "clave": "pexels:905847",
+   "stem": "2026-12-05-8",
+   "date": "2026-12-05"
+  },
+  {
+   "clave": "pexels:5056863",
+   "stem": "2026-12-05-8",
+   "date": "2026-12-05"
+  },
+  {
+   "clave": "sitio:museo-criollo-corrales",
+   "stem": "2026-12-06",
+   "date": "2026-12-06"
+  },
+  {
+   "clave": "sitio:feria-mataderos",
+   "stem": "2026-12-06",
+   "date": "2026-12-06"
+  },
+  {
+   "clave": "sitio:museo-del-automovil",
+   "stem": "2026-12-06",
+   "date": "2026-12-06"
+  },
+  {
+   "clave": "sitio:parque-chacabuco",
+   "stem": "2026-12-06",
+   "date": "2026-12-06"
+  },
+  {
+   "clave": "sitio:paseo-de-la-historieta",
+   "stem": "2026-12-06-2",
+   "date": "2026-12-06"
+  },
+  {
+   "clave": "sitio:nueva-pompeya",
+   "stem": "2026-12-06-2",
+   "date": "2026-12-06"
+  },
+  {
+   "clave": "sitio:galpon-catalinas-sur",
+   "stem": "2026-12-06-2",
+   "date": "2026-12-06"
+  },
+  {
+   "clave": "sitio:circuito-cultural-barracas",
+   "stem": "2026-12-06-2",
+   "date": "2026-12-06"
+  },
+  {
+   "clave": "sitio:usina-del-arte",
+   "stem": "2026-12-06-2",
+   "date": "2026-12-06"
+  },
+  {
+   "clave": "sitio:parque-de-los-patricios",
+   "stem": "2026-12-06-2",
+   "date": "2026-12-06"
+  },
+  {
+   "clave": "sitio:cafe-tortoni",
+   "stem": "2026-12-06-3",
+   "date": "2026-12-06"
+  },
+  {
+   "clave": "pexels:20774827",
+   "stem": "2026-12-06-3",
+   "date": "2026-12-06"
+  },
+  {
+   "clave": "pexels:32910339",
+   "stem": "2026-12-06-3",
+   "date": "2026-12-06"
+  },
+  {
+   "clave": "libre:px-4428-street-musician",
+   "stem": "2026-12-06-4",
+   "date": "2026-12-06"
+  },
+  {
+   "clave": "sitio:pena-casa-de-la-cultura",
+   "stem": "2026-12-06-4",
+   "date": "2026-12-06"
+  },
+  {
+   "clave": "sitio:konex",
+   "stem": "2026-12-06-4",
+   "date": "2026-12-06"
+  },
+  {
+   "clave": "sitio:planetario",
+   "stem": "2026-12-06-4",
+   "date": "2026-12-06"
+  },
+  {
+   "clave": "sitio:observatorio-amigos-astronomia",
+   "stem": "2026-12-06-4",
+   "date": "2026-12-06"
+  },
+  {
+   "clave": "sitio:museo-larreta",
+   "stem": "2026-12-06-5",
+   "date": "2026-12-06"
+  },
+  {
+   "clave": "sitio:museo-fernandez-blanco",
+   "stem": "2026-12-06-5",
+   "date": "2026-12-06"
+  },
+  {
+   "clave": "sitio:museo-xul-solar",
+   "stem": "2026-12-06-5",
+   "date": "2026-12-06"
+  },
+  {
+   "clave": "sitio:museo-casa-gardel",
+   "stem": "2026-12-06-5",
+   "date": "2026-12-06"
+  },
+  {
+   "clave": "sitio:pool/sala-san-martin-04",
+   "stem": "2026-12-06-6",
+   "date": "2026-12-06"
+  },
+  {
+   "clave": "sitio:museo-moderno",
+   "stem": "2026-12-06-6",
+   "date": "2026-12-06"
+  },
+  {
+   "clave": "sitio:pool/sala-san-martin-02",
+   "stem": "2026-12-06-6",
+   "date": "2026-12-06"
+  },
+  {
+   "clave": "sitio:centro-cultural-recoleta",
+   "stem": "2026-12-06-6",
+   "date": "2026-12-06"
+  },
+  {
+   "clave": "sitio:pool/sala-san-martin-01",
+   "stem": "2026-12-06-6",
+   "date": "2026-12-06"
+  },
+  {
+   "clave": "sitio:parque-centenario",
+   "stem": "2026-12-06-6",
+   "date": "2026-12-06"
+  },
+  {
+   "clave": "sitio:pool/danza-02",
+   "stem": "2026-12-06-6",
+   "date": "2026-12-06"
+  },
+  {
+   "clave": "sitio:lujan",
+   "stem": "2026-12-06-7",
+   "date": "2026-12-06"
+  },
+  {
+   "clave": "sitio:tigre",
+   "stem": "2026-12-06-7",
+   "date": "2026-12-06"
+  },
+  {
+   "clave": "sitio:chascomus",
+   "stem": "2026-12-06-7",
+   "date": "2026-12-06"
+  },
+  {
+   "clave": "sitio:san-antonio-de-areco",
+   "stem": "2026-12-06-7",
+   "date": "2026-12-06"
+  },
+  {
+   "clave": "sitio:isla-martin-garcia",
+   "stem": "2026-12-06-7",
+   "date": "2026-12-06"
+  },
+  {
+   "clave": "libre:px-227113-friends-toast-bar",
+   "stem": "2026-12-06-8",
+   "date": "2026-12-06"
+  },
+  {
+   "clave": "pexels:14506153",
+   "stem": "2026-12-06-8",
+   "date": "2026-12-06"
+  },
+  {
+   "clave": "pexels:22690642",
+   "stem": "2026-12-06-8",
+   "date": "2026-12-06"
+  }
+ ]
+}

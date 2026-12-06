@@ -22,5 +22,5 @@ description: Use when designing or changing what visitors see on chehagamos.com:
 excepciones por página. Presupuesto de CSS: 10 kB gzip.
 
 ## Skills externos útiles
-Si están instalados: `frontend-design` (dirección visual) y el plugin Design de Anthropic (`design-critique`,
+Si están instalados: el plugin `frontend-design` (dirección visual) y el plugin Design de Anthropic (`design-critique`,
 `accessibility-review`, `ux-copy`) para revisar una pantalla antes de cerrarla.

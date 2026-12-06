@@ -15,6 +15,17 @@ description: >-
 version: 1.0.0
 ---
 
+> **Che, hagamos — esto manda sobre todo lo que sigue (06/12/2026).** Leé primero `.agents/brand-profile.md`
+> (sección *Voice — manual editorial*). Tono adulto y curador para 25–45 que viven en Buenos Aires: observacional,
+> directo, porteño natural, con criterio (por qué vale la pena y qué evitar: filas, horarios saturados, combos para
+> turistas, ruido). Sin signos de exclamación, sin emojis infantiles (máx. 2 funcionales), sin la lista negra
+> (imperdible, mágico, único, joya oculta, planazo, enamorate…). Datos solo de la base del sitio; sin precios en
+> pantalla ni voz (solo **GRATIS**). Antes de escribir, leé `content/social/datos/LEARNINGS.md`. Cada pieza es uno de
+> los 6 formatos editoriales (`chehagamos-creative-director`). Publica el robot (`scripts/social/publish.mjs`):
+> nada de WoopSocial ni generadores de imágenes con IA. El control automático es `node scripts/social/voz-editorial.mjs`.
+> Lo que acá dice "el humano filma" lo hace Remotion (`remotion/`) con fotos, B-roll y gráfica propia; la voz en off
+> es edge-tts (`scripts/social/voz.mjs`, es-AR a +13 %) con subtítulos activos por palabra.
+
 # short-form-video-script
 
 The **master scripting craft** for short-form vertical video — win the first 3 seconds, arc with open loops, write

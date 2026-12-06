@@ -175,7 +175,44 @@ PRESETS: dict[str, dict] = {
         "texto": {"barra": PAPEL, "letra": NOCHE, "acento": NARANJA},
         "paleta": [PAPEL, NOCHE, NARANJA],
     },
+    # Tratamiento unificado de la marca (06/12/2026): el mismo que aplica Remotion (remotion/src/editorial.tsx,
+    # <Tratamiento/>) sobre fotos de Commons y bancos, para que todo se vea de la misma casa aunque venga de lugares
+    # distintos: contraste suave, saturación baja, sombras cálidas y grano fino.
+    "marca-unificada": {
+        "nombre": "Tratamiento de marca (unificado)",
+        "curva": [(0, 16), (64, 62), (128, 130), (200, 210), (255, 246)],
+        "canal": {"r": [(128, 134)], "b": [(128, 122)]},
+        "luces": (PAPEL, 0.05),
+        "sombras": (NARANJA, 0.06),
+        "saturacion": 0.88,
+        "vineta": 0.16,
+        "grano": 3.5,
+        "texto": {"barra": NARANJA, "letra": PAPEL, "acento": SOL},
+        "paleta": [NARANJA, PAPEL, NOCHE],
+    },
 }
+
+# B-roll atmosférico por categoría (content/social/banco/busquedas.json, mismo archivo que banco-libre.mjs y broll.mjs):
+# planos detalle, luz y textura; nunca el plano frontal de gente posando a cámara.
+CATEGORIAS_ATMOSFERA = ("vibra", "luz", "textura", "calle", "mesa", "arte")
+TAGS_GENERICOS = ("portrait", "selfie", "posing", "model", "smiling", "looking at camera", "headshot", "businessman", "office")
+
+
+def busquedas_atmosfera(categoria: str | None = None) -> list[str]:
+    """Búsquedas para Pexels/Pixabay de una categoría (o de todas)."""
+    import json as _json
+
+    ruta = Path(__file__).resolve().parents[2] / "content" / "social" / "banco" / "busquedas.json"
+    cats = _json.loads(ruta.read_text(encoding="utf-8")).get("categorias", {})
+    if categoria:
+        return list(cats.get(categoria, []))
+    return [q for c in CATEGORIAS_ATMOSFERA for q in cats.get(c, [])]
+
+
+def es_generico(tags: str) -> bool:
+    """True si los tags delatan la foto de banco genérica (descartarla)."""
+    t = (tags or "").lower()
+    return any(x in t for x in TAGS_GENERICOS)
 
 
 def lut(puntos: list[tuple[int, int]]) -> np.ndarray:

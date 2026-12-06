@@ -26,6 +26,19 @@ Horas de Buenos Aires (UTC−3).
 
 ## Cambios recientes (lo último arriba)
 
+- 06/12: **redes a nivel editorial** (obligatorio desde el 08/12, `EDITORIAL_DESDE`): voz adulta y curadora en
+  `.agents/brand-profile.md` + 5 skills de redes, control `voz-editorial.mjs`; **6 formatos rotativos**
+  (`formatos-editoriales.mjs`: anti-plan, micro-itinerario, duelo, zoom, mapa-barrio, clima) en lugar de F01–F20;
+  **ningún visual repetido en 45 días** (`visual-history.mjs` → `content/social/datos/visual_history.json`, lo registra
+  `publish.mjs`); capa gráfica propia en Remotion (`remotion/src/editorial.tsx`: tarjeta de revista, badges, mini-mapa,
+  grano y color unificado) y en placas (`grafico: true`); plantilla Remotion `ruta`; B-roll atmosférico
+  (`atmosfera.mjs`, `busquedas.json` por categoría, preset `marca-unificada` en `ba_visual.py`); voz +13 % con marcas
+  por palabra y subtítulos activos; **loop de aprendizaje** `analyze-learnings.mjs` → `content/social/datos/LEARNINGS.md`
+  (lo corre la rutina de las 06:00 antes de escribir y el resumen del lunes). Prueba local: 1 Reel y 1 carrusel en
+  `reports/redes-editorial-prueba/`.
+- 06/12: skills archivadas en `docs/archivo/skills-viejas/` (`frontend-design`, `scheduling-and-queue`,
+  `platform-specs-and-validation`); `web-dev` movida a `.claude/skills/`; referencias viejas corregidas.
+
 - 06/12: Actions al mínimo: `buscadores.yml` solo diario (sin push ni espera de 4 min), `ci.yml` ignora `content/**` y `*.md`, `redes.yml` de 32 a 8 cron (uno de respaldo por turno, 23 min después; el Worker dispara a horario). Estimado: de ~6.000 a ~1.500 min/mes.
 - 06/12: auditoría de secretos en los 429 commits de todas las ramas: ninguno expuesto (solo patrones del control de seguridad, un ejemplo `YOUR_MAPBOX_ACCESS_TOKEN` y `.env.example` vacío). El ID de GA4 y la clave de IndexNow son públicos por diseño.
 - 06/12: las 11 skills externas quedaron versionadas en `.claude/skills/`.
@@ -40,12 +53,16 @@ Horas de Buenos Aires (UTC−3).
 
 ## Pendiente
 
-- Desde la sesión principal (esta no puede escribir en `.claude/`): mover `.agents/skills/web-dev/` a `.claude/skills/web-dev/`; archivar en `docs/archivo/skills-viejas/` las skills duplicadas (candidata clara: `frontend-design`, igual al plugin `frontend-design`); sacar la mención a `scripts/generate_image.py` de `ba-visual-director`; corregir en `hagamos-infra` y `hagamos-agent-ops` las rutas del paquete v1.4 (ahora `docs/paquete-v1.4/`) y `DECISIONES_PENDIENTES.md` (ahora `docs/archivo/`).
-- 👤 Dueño: decidir si las redes muestran precio y horario. Pedido del 06/12 ("precio real, GRATIS si es libre,
+- 👤 Dueño: mirar el Reel de prueba (`reports/redes-editorial-prueba/reel-micro-itinerario.mp4`). Si lo aprueba,
+  pasar `ESTILO_NUEVO_APROBADO` a `true` en `scripts/social/video.mjs` (voz en off + subtítulos activos en la cola).
+- 👤 Dueño: decidir si las redes muestran precio y horario (el 06/12 también pidió "gasto total estimado" en el
+  micro-itinerario: hoy sale como nivel gratis/bajo/medio/alto, sin montos). Pedido del 06/12 ("precio real, GRATIS si es libre,
   horario/tip"), pero la base hoy no guarda precios (decisión 03/12) y `validate.mjs`/`variedad.mjs` frenan precios.
   Mientras tanto: GRATIS cuando es libre; precio/horario solo si están en la base, si no "confirmalo en la fuente".
-- Anti-repetición de 21 días por lugar: hoy el control (`variedad.mjs`) frena lugares de los últimos 7 días y fotos
-  de 21. Falta `data/social_history.json` y subir lugares a 21 días (ver propuesta en el diagnóstico).
+- Anti-repetición: visuales ya en 45 días (`visual_history.json`); lugares siguen en 7 días (`variedad.mjs`).
+- Banco visual: con 45 días de bloqueo quedan 63 fotos de Pexels y 14 del banco libre usables al 08/12; el resto sale
+  con capa gráfica. Sumar fotos atmosféricas (`banco-libre.yml` ya busca por categoría) o fotos propias del dueño.
+- Las métricas de redes no traen retención por API: el índice de LEARNINGS la cuenta en 0 hasta que haya dato.
 - Ojo con el CI: los cambios en `content/**` (agenda curada) ya no pasan el control completo en GitHub; los curadores corren `npm run check` antes de pushear y Cloudflare frena si el build falla.
 - GA4 cuenta pruebas de localhost y bots: falta excluirlos.
 - Barrios sin gastronomía: Agronomía, Constitución, La Paternal, Parque Avellaneda, Versalles, Villa Real,
@@ -53,6 +70,8 @@ Horas de Buenos Aires (UTC−3).
 
 ## Próximos pasos
 
-1. Primera corrida de los curadores a la 01:00 y de la revisión de diseño (07/12): mirar sus bitácoras.
-2. Mirar que los 8 turnos de redes de mañana salgan a horario con el Worker y el respaldo nuevo.
-3. Seguir sumando 10–15 lugares por día hasta la meta 10x (750).
+1. 07/12 06:00: la rutina de redes arma las piezas del 08/12 con los 6 formatos; mirar que pasen `validate.mjs`
+   (si algo frena, el turno no sale) y que LEARNINGS.md se lea antes de escribir.
+2. Primera corrida de los curadores a la 01:00 y de la revisión de diseño (07/12): mirar sus bitácoras.
+3. Mirar que los 8 turnos de redes de mañana salgan a horario con el Worker y el respaldo nuevo.
+4. Seguir sumando 10–15 lugares por día hasta la meta 10x (750).

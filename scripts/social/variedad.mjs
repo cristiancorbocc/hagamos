@@ -13,12 +13,12 @@
 import { existsSync, readdirSync, readFileSync } from 'node:fs';
 import { aptas } from './banco-pexels.mjs';
 
-export const PLANTILLAS = ['lista', 'versus', 'foco'];
+export const PLANTILLAS = ['lista', 'versus', 'foco', 'ruta'];
 // Solo colores de la marca (dueño, 04/12/2026).
 export const PALETAS = ['naranja', 'noche', 'papel', 'sol'];
 export const TITULOS = ['bloque', 'contorno', 'sticker'];
 export const TRANSICIONES = ['flash', 'barrido', 'zoom'];
-export const DIAS = { lugar: 7, foto: 21, gancho: 14 };
+export const DIAS = { lugar: 7, foto: 45, gancho: 14 }; // fotos: 45 días desde el 06/12/2026 (visual-history.mjs)
 export const COMBOS_SIN_REPETIR = 6;
 
 const APP = /\bapps?\b/i;
@@ -104,9 +104,13 @@ export function estructuraProblems(g, { pexels = aptas() } = {}) {
     if (paradas.length !== 2) e.push('versus: exactamente 2 paradas');
     if (!g.duelo?.pregunta) e.push('versus: falta duelo.pregunta');
   }
+  // Con formato editorial (06/12/2026) una parada puede ir sin fotos: sale la tarjeta editorial (capa gráfica).
+  const grafica = Boolean(g.formato);
+  if (plantilla === 'ruta' && paradas.length !== 3) e.push('ruta: exactamente 3 paradas');
   if (plantilla === 'foco') {
     if (paradas.length !== 1) e.push('foco: una sola parada');
-    if ((paradas[0]?.fotos.length ?? 0) < 4) e.push('foco: 4 fotos del lugar');
+    const nf = paradas[0]?.fotos.length ?? 0;
+    if (nf < 4 && !(grafica && nf === 0)) e.push('foco: 4 fotos del lugar (o ninguna, con formato editorial: capa gráfica)');
     if ((g.datos ?? []).length !== 3) e.push('foco: 3 datos');
     for (const d of g.datos ?? []) if (d.length > 60) e.push(`foco: dato de más de 60 caracteres ("${d}")`);
   }
@@ -121,10 +125,15 @@ export function estructuraProblems(g, { pexels = aptas() } = {}) {
     if (!p.nombre || p.nombre.length > 20) e.push(`parada ${i + 1}: nombre entre 1 y 20 caracteres`);
     if (!p.barrio) e.push(`parada ${i + 1}: falta barrio`);
     if ((p.antes ?? '').length > 38) e.push(`parada ${i + 1}: "antes" de más de 38 caracteres`);
-    // Sin foto solo en listas (sale una puerta que se abre): nunca una foto de otro lugar como si fuera este.
-    if (!(p.fotos ?? []).length && plantilla !== 'lista') e.push(`parada ${i + 1}: sin fotos (solo una lista puede tener paradas sin foto)`);
+    if ((p.porque ?? '').length > 70) e.push(`parada ${i + 1}: "porque" de más de 70 caracteres`);
+    if ((p.evitar ?? '').length > 42) e.push(`parada ${i + 1}: "evitar" de más de 42 caracteres`);
+    if (p.hora !== undefined && !/^([01]\d|2[0-3]):[0-5]\d$/.test(p.hora)) e.push(`parada ${i + 1}: hora HH:MM`);
+    if (p.lugar !== undefined && !/^[a-z0-9-]+$/.test(p.lugar)) e.push(`parada ${i + 1}: lugar es el id de src/places`);
+    // Sin foto: en listas y rutas, o en cualquier plantilla con formato editorial (tarjeta editorial). Nunca una foto
+    // de otro lugar como si fuera este.
+    if (!(p.fotos ?? []).length && !['lista', 'ruta'].includes(plantilla) && !grafica) e.push(`parada ${i + 1}: sin fotos (solo listas, rutas o piezas con formato editorial)`);
   }
-  if (paradas.some((p) => !(p.fotos ?? []).length) && !(g.gancho?.fotos ?? []).length) e.push('si hay paradas sin foto, el gancho lleva gancho.fotos (escenas de la ciudad del banco)');
+  if (!grafica && paradas.some((p) => !(p.fotos ?? []).length) && !(g.gancho?.fotos ?? []).length) e.push('si hay paradas sin foto, el gancho lleva gancho.fotos (escenas de la ciudad del banco)');
   for (const [i, p] of [...paradas, { fotos: g.gancho?.fotos ?? [] }].entries()) {
     for (const f of p.fotos ?? []) {
       if (!ids.has(f.id)) e.push(`parada ${i + 1}: ${f.id} no está apta en el banco de Pexels (content/social/banco/pexels.json)`);
@@ -133,7 +142,7 @@ export function estructuraProblems(g, { pexels = aptas() } = {}) {
       if (!/^\d{1,3}% \d{1,3}%$/.test(f.foco ?? '')) e.push(`parada ${i + 1}: foco "x% y%" en ${f.id}`);
     }
   }
-  const textos = [g.gancho?.etiqueta, ...(g.gancho?.lineas ?? []), ...(g.gancho?.remate ?? []), ...paradas.flatMap((p) => [p.antes, p.nombre, p.barrio]), ...(g.datos ?? []), g.duelo?.pregunta, ...(g.cierre?.lineas ?? [])].filter(Boolean);
+  const textos = [g.gancho?.etiqueta, ...(g.gancho?.lineas ?? []), ...(g.gancho?.remate ?? []), ...paradas.flatMap((p) => [p.antes, p.nombre, p.barrio, p.porque, p.evitar]), ...(g.datos ?? []), g.duelo?.pregunta, ...(g.cierre?.lineas ?? [])].filter(Boolean);
   for (const t of textos) {
     if (APP.test(t)) e.push(`dice "app": "${t}"`);
     if (PRECIO.test(t)) e.push(`sin precios en redes: "${t}"`);

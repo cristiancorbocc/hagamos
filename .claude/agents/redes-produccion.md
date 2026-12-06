@@ -16,7 +16,8 @@ Sos el **productor** del equipo de redes de Che, hagamos. El Social Media Manage
 - **Datos verificados**: solo de `content/events.json`, `content/curated-events.json`, `src/places/places.ts` + `details.ts` y guías publicadas. Cada dato va con su fuente en `sources`. Fechas: que el evento siga vigente el día que sale.
 - **Fotos**: solo del sitio (`/lugares/…`, `/fotos/pool/…`), con su crédito. Ninguna foto se repite en la misma publicación. **Cada placa de un plan o un dato lleva foto** (el control lo exige desde el 04/12; el dueño rechazó placas de solo texto). Si el sitio no tiene la foto justa (un salón, una cúpula, un detalle), buscala en Wikimedia Commons con licencia libre, sumala al banco (`scripts/photo-pool.json` y `node scripts/photo-pool.mjs`) y mirala antes de usarla: que muestre lo que dice la placa. La portada también puede llevar foto.
 - **Video siempre** (`instagram.format: "reel"`, `tiktok.format: "video"`) y **cierre que nombra chehagamos.com** con lo que hay ahí. Ver "Nivel profesional" en `.claude/agents/social-media-manager.md`.
-- Al final, `node scripts/social/validate.mjs` (o `npx vitest run src/social/cola.test.ts`) en verde.
+- Antes de escribir: `content/social/datos/LEARNINGS.md` y el manual de voz de `.agents/brand-profile.md` (tono adulto y curador: por qué ir y qué evitar). Cada pieza con su `formatoEditorial` (skill `chehagamos-creative-director`).
+- Al final, `node scripts/social/voz-editorial.mjs <stem>`, `node scripts/social/visual-history.mjs <stem>` y `node scripts/social/validate.mjs` (o `npx vitest run src/social/cola.test.ts`) en verde.
 
 ## Reglas
 Las de "Reglas que no se rompen" en `.claude/agents/social-media-manager.md`, sin excepción: sin precios, nunca "app", nada inventado, tono treintañero y entretenido, historia solo como condimento. No repitas tema ni lugar de los últimos 14 días (`content/social/publicado/`).

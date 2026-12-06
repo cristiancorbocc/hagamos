@@ -5,6 +5,7 @@
 //   node scripts/social/radar.mjs [AAAA-MM-DD] [--turnos 8]   → content/social/radar/<fecha>.md
 import { existsSync, mkdirSync, readFileSync, writeFileSync } from 'node:fs';
 import { COMPLEMENTARIOS, CUPOS, ESTRELLAS } from './formatos-creativos.mjs';
+import { EDITORIAL_DESDE, FORMATOS_EDITORIALES, grillaEditorial } from './formatos-editoriales.mjs';
 
 export const RADAR_DIR = 'content/social/radar';
 export const TURNOS = { 8: ['08:00', '10:30', '12:30', '15:30', '17:30', '18:30', '20:30', '22:00'], 6: ['08:00', '12:30', '15:30', '18:30', '20:30', '22:00'], 4: ['08:00', '12:30', '18:30', '20:30'] };
@@ -98,10 +99,14 @@ ${ev.join('\n') || '- Nada cargado para hoy.'}
 - Tema de conversación del día en Argentina:
 - Audio o formato que está creciendo en TikTok/Reels Argentina:
 
-## Grilla propuesta
-| Turno | Rol | Formato creativo | Por qué |
-|---|---|---|---|
-${plan.map((p) => `| ${p.hora} | ${p.rol} | ${p.formato} | |`).join('\n')}
+## Grilla editorial (manda desde el ${EDITORIAL_DESDE}: 6 formatos rotativos)
+> Antes de escribir: \`node scripts/social/analyze-learnings.mjs\` y leer \`content/social/datos/LEARNINGS.md\`.
+
+| Turno | Formato editorial | Pieza | Gancho por defecto | Por qué |
+|---|---|---|---|---|
+${grillaEditorial(date, plan.length, tipo).map((p) => `| ${p.hora} | ${p.formato} | ${FORMATOS_EDITORIALES[p.formato].pieza} | ${FORMATOS_EDITORIALES[p.formato].gancho} | |`).join('\n')}
+
+Grilla vieja F01–F20 (solo referencia): ${plan.map((p) => `${p.hora} ${p.formato}`).join(' · ')}
 `;
 }
 

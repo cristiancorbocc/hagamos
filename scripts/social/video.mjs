@@ -280,7 +280,9 @@ export function makeVideo(date, root = 'public', music = undefined) {
     const problemas = remotionProblems(post, historial());
     if (problemas.length) throw new Error(`${date}: el video de Remotion repite o está mal armado: ${problemas.join('; ')}`);
     const tema = chosen && existsSync(chosen.file) ? chosen : DEFAULT_TRACK;
-    const salida = execFileSync('node', ['remotion/scripts/render.mjs', queue, out, '--musica-id', tema.id, '--musica-archivo', tema.file], {
+    // Voz con marcas por palabra (voz.mjs): Remotion la mezcla, baja la música y dibuja los subtítulos activos.
+    const conVoz = vo?.palabras?.length ? ['--voz', `.cache/voz/${date}`] : [];
+    const salida = execFileSync('node', ['remotion/scripts/render.mjs', queue, out, '--musica-id', tema.id, '--musica-archivo', tema.file, ...conVoz], {
       encoding: 'utf8',
       stdio: ['ignore', 'pipe', 'inherit'],
       maxBuffer: 1e7,
@@ -318,7 +320,7 @@ export function makeVideo(date, root = 'public', music = undefined) {
     at: new Date().toISOString(),
   };
   // La voz tiene que entrar entera en el video (unos 13 caracteres por segundo a +10 %): si no, el final se corta.
-  if (vo && vo.seconds + 0.3 > stamp.seconds) {
+  if (vo && !remotion?.voz && vo.seconds + 0.3 > stamp.seconds) {
     stamp.vozCortada = true;
     console.warn(`::warning::${date}: la voz dura ${vo.seconds.toFixed(1)} s y el video ${stamp.seconds} s; acortá voz.texto`);
   }

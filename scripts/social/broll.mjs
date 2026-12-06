@@ -12,6 +12,7 @@
 import { mkdirSync, writeFileSync } from 'node:fs';
 import { clipsFrom, MIN_H, searchUrl } from './videos-banco.mjs';
 import { safeDownload } from '../lib/media-safety.mjs';
+import { esGenerico, puntajeAtmosfera } from './atmosfera.mjs';
 
 const COMMONS = 'https://commons.wikimedia.org/w/api.php';
 const COVERR = 'https://api.coverr.co/videos';
@@ -67,10 +68,13 @@ export function coverrClipsFrom(data, minH = MIN_H) {
     .map((h) => ({ source: 'coverr', id: h.id, page: `https://coverr.co/videos/${h.id}`, url: h.urls.mp4_download ?? h.urls.mp4, width: h.max_width, height: h.max_height, seconds: h.duration ?? null, credit: 'Video: Coverr' }));
 }
 
-/** Mejor clip primero: más alto (más margen para recortar a 9:16) y de 5 a 30 segundos. */
+/**
+ * Mejor clip primero: sin planos genéricos de gente posando (atmosfera.mjs), de 5 a 30 segundos, más atmósfera
+ * (detalle, luz, textura) y más alto (más margen para recortar a 9:16).
+ */
 export function rankClips(clips) {
   const fits = (c) => (c.seconds == null || (c.seconds >= 5 && c.seconds <= 30) ? 1 : 0);
-  return [...clips].sort((a, b) => fits(b) - fits(a) || (b.height ?? 0) - (a.height ?? 0));
+  return clips.filter((c) => !esGenerico(`${c.tags ?? ''} ${c.id ?? ''}`)).sort((a, b) => fits(b) - fits(a) || puntajeAtmosfera(`${b.tags ?? ''} ${b.id}`) - puntajeAtmosfera(`${a.tags ?? ''} ${a.id}`) || (b.height ?? 0) - (a.height ?? 0));
 }
 
 async function getJson(url, headers = {}) {

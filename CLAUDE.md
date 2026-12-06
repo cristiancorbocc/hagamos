@@ -124,7 +124,7 @@ Node local en Windows: `C:\Users\ACER\.local\node`.
 | Contenido, lugares y blog | skills `hagamos-content`, `hagamos-lugares`, `geo-aeo-architect`; `docs/PLAN_BLOG.md`, `docs/FUENTES.md` |
 | SEO / GEO | skills `hagamos-seo-geo`, `seo-audit`, `schema`, `ai-seo`; `content/seo/prioridades.md` |
 | Redes | `docs/REDES_PLAYBOOK.md`, `.claude/commands/social-8x4.md`, skill `hagamos-redes-calidad` |
-| UX/UI y código | skills `hagamos-ux-ui`, `web-dev` (hoy en `.agents/skills/web-dev/`), `hagamos-engineering`, `hagamos-qa` |
+| UX/UI y código | skills `hagamos-ux-ui`, `web-dev`, `hagamos-engineering`, `hagamos-qa` |
 | Agentes, rutinas y horarios | `docs/AGENTES.md`, `ESTADO.md` |
 | Motor de crecimiento | skill `daily-product-growth-engine` (`/mejora-diaria`), `context/product-roadmap-log.md` |
 | Decisiones con fecha | `DECISIONS.md` (lo último arriba de cada tema) |

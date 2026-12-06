@@ -40,7 +40,7 @@ describe('variedad de los videos de Remotion (dueño: "no quiero que salgan todo
     const repetido = { ...otro, gancho: versus.gancho, paradas: [{ ...mercado, fotos: [...foco.paradas![0]!.fotos.slice(0, 3), mercado.fotos[0]!] }] };
     const p = variedadProblems({ date: '2026-12-06', publishAt: '08:00', remotion: repetido }, [previo]).join('\n');
     expect(p).toMatch(/el mercado.*7 días/);
-    expect(p).toMatch(/foto pexels-17914082.*21 días/);
+    expect(p).toMatch(/foto pexels-17914082.*45 días/);
     expect(p).toMatch(/gancho/);
     // A los 30 días ya puede volver todo menos el gancho entero.
     const tarde = variedadProblems({ date: '2026-12-31', publishAt: '08:00', remotion: repetido }, [previo]).join('\n');

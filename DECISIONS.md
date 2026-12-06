@@ -541,3 +541,22 @@ Verificación: lint, typecheck, 310/310 tests, build con 20 páginas pre-renderi
 
 - El dueño marcó que las tarjetas de "Esta semana en la ciudad" salían desparejas. Ahora todas las de una fila tienen la misma altura y las que no tienen foto muestran una mini placa de marca en vez de un hueco.
 - El CSS ya estaba en 10.239 de 10.240 bytes (gzip), así que cualquier arreglo lo pasaba. El límite sube de 10 a 11 kB (`scripts/check-size.mjs`). Es reversible y el CSS se sigue cargando en un solo archivo chico.
+
+## Redes nivel editorial: 6 formatos, voz adulta, 45 días sin repetir visuales y LEARNINGS (06/12/2026)
+
+Pedido del dueño: "nivel editorial adulto, curado, porteño y 100 % autónomo".
+- **Voz:** `.agents/brand-profile.md` reescrito (editor porteño de 35, 25–45 que viven acá, por qué ir y qué evitar,
+  sin "!", sin emojis infantiles, lista negra). Lo controla `scripts/social/voz-editorial.mjs` dentro de `validate.mjs`.
+- **6 formatos rotativos** (`formatoEditorial`): anti-plan, micro-itinerario, duelo, zoom, mapa-barrio (carrusel) y
+  clima. Reemplazan a F01–F20. Rotación: avanza 2 lugares por día, así nunca se repite el turno anterior (ni 22:00 →
+  08:00) ni el mismo turno de ayer, con 8, 6 o 4 por día (probado 90 días en `src/social/editorial.test.ts`).
+- **Visuales:** ningún visual en 45 días (`content/social/datos/visual_history.json`, lo registra `publish.mjs`). Sin
+  foto libre → capa gráfica propia (tarjeta editorial + mini-mapa esquemático con coordenadas de OSM; en placas,
+  `grafico: true`). B-roll atmosférico por categoría y fuera los planos de gente posando (`atmosfera.mjs`).
+- **Voz en off:** edge-tts +13 % con marcas por palabra → subtítulos activos en Remotion. El candado
+  `ESTILO_NUEVO_APROBADO` sigue en `false` (decisión del dueño del 04/12): se levanta cuando apruebe el video de prueba.
+- **Precios:** el micro-itinerario lleva "gasto estimado" como nivel (gratis/bajo/medio/alto), sin montos: la regla
+  de precios sigue hasta que el dueño la cambie.
+- **Obligatorio desde el 08/12/2026** (`EDITORIAL_DESDE`), para no frenar lo que ya estaba en cola para el 07/12.
+- Skills archivadas por contradecir el sistema: `frontend-design` (duplicada del plugin), `scheduling-and-queue` y
+  `platform-specs-and-validation` (WoopSocial) → `docs/archivo/skills-viejas/`.

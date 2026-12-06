@@ -32,14 +32,15 @@ describe('voz en off porteña (edge-tts)', () => {
     expect(vozProblems({ texto: 'x'.repeat(300) }).join()).toMatch(/máximo/);
     expect(vozProblems({ texto: 'hola', quien: 'jorge' }).join()).toMatch(/elena o tomas/);
   });
-  it('usa es-AR a +10 % y si edge-tts falla el video sale igual sin voz', () => {
+  it('usa es-AR a +13 %, primero con marcas por palabra, y si edge-tts falla el video sale igual sin voz', () => {
     const calls: string[][] = [];
     const fail = (_cmd: string, args: string[]) => {
       calls.push(args);
       throw new Error('sin red');
     };
     expect(generarVoz('Hola', 'tomas', '.cache/test-voz/x', fail)).toBeNull();
-    expect(calls[0]).toEqual(expect.arrayContaining(['es-AR-TomasNeural', '--rate=+10%', '--write-subtitles']));
+    expect(calls[0]).toEqual(expect.arrayContaining(['scripts/social/voz_palabras.py', 'es-AR-TomasNeural', '+13%']));
+    expect(calls[1]).toEqual(expect.arrayContaining(['es-AR-TomasNeural', '--rate=+13%', '--write-subtitles']));
   });
 });
 

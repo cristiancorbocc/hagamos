@@ -1,6 +1,6 @@
 ---
 name: ba-visual-director
-description: Use when a Che, hagamos post needs Buenos Aires visuals of its own — stylized stills, placards or 6-second B-roll clips for TikTok, Instagram, YouTube and Facebook — from the free-photo bank banco-visual-ba/ (Pexels and Wikimedia Commons by default; Pollinations.ai AI images only inside this bank, approved by the owner on 2026-12-04 and always tagged origen ia-pollinations). Picks and checks real sharp photos, applies the three brand looks, keeps text inside each network's safe zone, and delivers a "Pack completo" (9:16, 4:5, 16:9) logged in banco-visual-ba/catalogo.json.
+description: Use when a Che, hagamos post needs Buenos Aires visuals of its own — stylized stills, placards or 6-second B-roll clips for TikTok, Instagram, YouTube and Facebook — from the free-photo bank banco-visual-ba/ (Pexels and Wikimedia Commons only; the old Pollinations generator was removed on 2026-12-06). Picks and checks real sharp photos, applies the three brand looks, keeps text inside each network's safe zone, and delivers a "Pack completo" (9:16, 4:5, 16:9) logged in banco-visual-ba/catalogo.json.
 ---
 
 # Director visual de Buenos Aires
@@ -26,13 +26,13 @@ Se combina con:
 - **Dos orígenes, siempre marcados**, en `"origen"` de cada pieza del catálogo:
   - `foto-libre`: foto real de Pexels o Commons. Es la opción por defecto y **la única** si la pieza muestra un
     lugar real.
-  - `ia-pollinations`: `scripts/generate_image.py`. El dueño la aprobó el 04/12/2026 ("Usa Pollination.ai") **solo
+  - `ia-pollinations`: ya no hay generador en el repo (`scripts/generate_image.py` se borró el 06/12/2026: el plan
+    gratis de Pollinations es inutilizable). Las piezas viejas con ese origen siguen marcadas; si vuelve, **solo
     para este banco**:
     - el sitio y la cola de redes siguen sin IA (`zero-attribution-image-pipeline`, `calidad.mjs`,
       `docs/PRINCIPIOS.md`);
     - usar estas piezas ahí lo decide el dueño aparte;
     - una imagen de IA nunca se presenta como un lugar real.
-  - Sin cuenta, Pollinations entrega 576×1024 con su marca de agua. El script **frena** y no agranda.
     `POLLINATIONS_TOKEN` (cuenta del dueño) da alta resolución.
 - **Buenos Aires de verdad.**
   - Si la pieza dice "Corrientes", la foto es de Corrientes.
@@ -120,20 +120,8 @@ medio no se lee más. El texto tiene que ser verdad: una foto de mediodía no di
    - **qué se descarta**: foto blanda, ruido fuerte, marca de agua, carteles de una marca como protagonistas, gente
      expuesta en primer plano, IA o una ciudad que no es Buenos Aires.
 
-## Generar con Pollinations (solo si el dueño lo pide para la pieza)
-```
-python scripts/generate_image.py --tema "quiet Recoleta street corner with Parisian-style buildings"     --barrio "Recoleta (ilustrativa)" --estetica golden-recoleta --placement 9x16 --seed 42 --id ia-recoleta-esquina
-```
-- El prompt va en inglés. Pide arquitectura porteña real, luz natural según la estética, lente de 35 mm y nada de
-  personas en primer plano, texto ni marcas de agua.
-- La misma semilla con el mismo prompt da la misma imagen. Se piden el ancho y alto exactos del placement.
-- Si el servidor tarda, reintenta con espera creciente (`--reintentos` y `--espera`).
-- La descarga pasa por `scripts/visual/descarga-pollinations.mjs`:
-  - hace la misma verificación que `media-safety`;
-  - el dominio se suma solo ahí, no en la lista global;
-  - recodifica, así que no queda EXIF.
-- `--aceptar-baja` deja una baja resolución solo en `_revision/`. `--foto-libre <fuente>` procesa una foto real
-  cuando la arquitectura tiene que ser fiel.
+## Generar con IA
+Retirado el 06/12/2026 (sin script ni plan gratis usable). Si el dueño lo vuelve a pedir, se arma de nuevo con su OK.
 
 ## Pack completo: de una idea a las 4 redes
 Pedido tipo: *"Pack de Noche en Corrientes"*.

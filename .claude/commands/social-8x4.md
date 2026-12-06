@@ -34,12 +34,15 @@ Siempre en las 4 redes. Los cupos de abajo (carruseles, videos, palancas) se aju
 
 ## 2. Plan del día (una pieza por turno)
 - **Si `content/social/equipo/pizarron.md` tiene un "PLAN APROBADO POR EL DUEÑO" para la fecha, manda sobre todo lo de abajo**: se respetan sus temas, turnos, formatos y links tal cual. El radar y el equipo solo eligen los lugares de cada lista, la plantilla, el look y el empaquetado.
-- **Primero el radar y el director creativo** (dueño, 04/12/2026): `trend-pulse-scanner` (`node scripts/social/radar.mjs`
-  + WebSearch → `content/social/radar/<fecha>.md`) decide qué formato creativo F01–F20 va en cada turno, y
-  `chehagamos-creative-director` lo baja a cada pieza: `"formatoCreativo"`, `"formato"` (renderizador), `"barrio"` y,
-  en videos, `"voz"` (Elena o Tomás, alternadas) y `"sfx": true`. Cupos 50/35/15 (4 estrellas, 3 complementarios y 1
-  lab con 8 por día); nunca el mismo formato creativo, barrio ni voz en turnos seguidos. Lab de la semana:
-  `context/format-evolution-log.md`. Lo controlan `validate.mjs` y `src/social/director-audio.test.ts`.
+- **Primero LEARNINGS, radar y director creativo** (dueño, 06/12/2026; obligatorio desde el 08/12):
+  `node scripts/social/analyze-learnings.mjs` y leer `content/social/datos/LEARNINGS.md`; después
+  `trend-pulse-scanner` (`node scripts/social/radar.mjs` + WebSearch → `content/social/radar/<fecha>.md`) y
+  `node scripts/social/formatos-editoriales.mjs <fecha>`. `chehagamos-creative-director` asigna uno de los **6 formatos
+  editoriales** por turno (`"formatoEditorial"`: anti-plan, micro-itinerario, duelo, zoom, mapa-barrio, clima), nunca
+  el mismo en turnos seguidos ni en el mismo turno de ayer. Voz adulta y curadora (`.agents/brand-profile.md`), ningún
+  visual repetido en 45 días (`visual-history.mjs`; si no hay foto libre, capa gráfica). Lo controlan `validate.mjs`
+  (`voz-editorial.mjs`, `formatos-editoriales.mjs`, `visual-history.mjs`) y `src/social/editorial.test.ts`.
+  `"formatoCreativo"` (F01–F20) ya no se usa.
 - **Fotos sin créditos**: escena genérica → banco `content/social/banco/libre.json` (solo `apto`, sin crédito); lugar
   concreto → foto del sitio con su crédito. Nunca una toma de otra ciudad como si fuera Buenos Aires.
 - Leé `content/social/brief-web.md` (`node scripts/social/brief-web.mjs`), el informe de `redes-datos`,

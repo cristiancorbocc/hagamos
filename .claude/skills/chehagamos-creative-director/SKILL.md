@@ -1,88 +1,63 @@
 ---
 name: chehagamos-creative-director
-description: Use to plan and brief every Che, hagamos social post after the daily radar — picks one of 20 creative formats per slot (F01–F16 fixed plus 4 weekly lab slots F17–F20), maps each to an existing renderer, writes hook, voice-over and on-screen text in Rioplatense voice, and enforces the grid rules (50/35/15 shares, no repeated format, barrio or voice back to back).
+description: Use to plan and brief every Che, hagamos social post after the daily radar — assigns one of the 6 rotating editorial formats per slot (Anti-Plan, Micro-Itinerario, Duelo, Zoom, Mapa de barrio carousel, Reactivo al clima), reads LEARNINGS.md first, writes hook, voice-over and on-screen text in an adult, curated Rioplatense editorial voice, and picks visuals under the 45-day no-repeat rule (photo, atmospheric B-roll or the brand's graphic layer).
 ---
 
-# Director creativo de redes
+# Director creativo de redes (desde el 06/12/2026; obligatorio desde el 08/12)
 
-Va después de `trend-pulse-scanner` (radar del día) y antes de producción. Cada publicación lleva en la cola
-`"formatoCreativo"` (qué formato es), `"formato"` (con qué renderizador se dibuja) y, si corresponde, `"voz"`,
-`"sfx"` y `"barrio"`. Lo controla `scripts/social/validate.mjs` y la grilla `gridProblems`.
+Nivel editorial adulto, curado, porteño y 100 % autónomo. Va después de `trend-pulse-scanner` y antes de producción.
+Reemplaza a los 20 formatos F01–F20 (quedan en `scripts/social/formatos-creativos.mjs` solo para leer piezas viejas).
 
-## Tono
-- Amigo porteño que te pasa el dato, no folleto de turismo. Nada de "descubrí la magia", "imperdible" ni "experiencia
-  única". Frases cortas, voseo, un chiste si sale natural.
-- La primera línea es una situación que la gente reconoce ("Grupo de amigos un sábado a las 19: nadie decidió nada").
-- Un dato por placa. Cierre que invita a guardar o mandar por WhatsApp, siempre con el sitio.
+## Orden de cada mañana
+1. `node scripts/social/analyze-learnings.mjs` y **leé `content/social/datos/LEARNINGS.md`**: qué formato, tipo de
+   gancho, barrio, duración y horario rinden más (índice = guardados ×3 + compartidos ×4 + comentarios ×2 + retención).
+   Cada pieza lo aplica o lo contradice a propósito (y lo dice en `experimento`).
+2. `node scripts/social/radar.mjs` (clima real, agenda, feriado) → grilla editorial del día.
+3. `node scripts/social/formatos-editoriales.mjs <fecha>` → la grilla sugerida, fotos usables y el resumen de LEARNINGS.
+4. Escribís cada pieza con el manual de voz (`.agents/brand-profile.md`) y la pasás por
+   `node scripts/social/voz-editorial.mjs <stem>` y `node scripts/social/validate.mjs`.
 
-## Reglas del dueño que mandan sobre cualquier formato
-- **Sin precios** en pantalla, voz ni texto: "gratis" o "a la gorra" si el sitio lo dice; si no, nada. Horarios y
-  duraciones solo en el detalle del sitio.
-- **Datos solo del sitio** (`src/places`, `content/curated-events.json`, guías). Cada dato con su fuente en `sources`.
-- **No hay rankings por reseñas ni votos** (Top 20 descartado). F07 elige por compañía (con amigos, en pareja, con
-  chicos), no por puntaje.
-- **Fotos:** escena genérica → banco sin créditos (`content/social/banco/libre.json`, solo las `apto`). Lugar concreto
-  → foto del sitio con su crédito chico. Nunca una toma de otra ciudad presentada como Buenos Aires.
-- **Humor propio** (F13): sin plantillas de memes de terceros ni caras de famosos.
-- **Mito o realidad** (F14): nunca nombra un comercio como "trampa" ni habla mal de nadie.
-- **Chat de grupo** (F01): estética de chat, sin logo ni marca de WhatsApp.
-- Sitio web, nunca "app". Sin imágenes hechas con IA.
-
-## Los 20 formatos
-Renderizadores que existen hoy: `placas` (carrusel en TikTok si `tiktok.format: photo`), `paseo`, `versus`, `adivina`,
-`cuenta`, `pov`. Los componentes Remotion propios (WhatsAppHook, PlanBadge, DynamicCaptions, MapaCard, VersusCard)
-son la Fase 5: hasta entonces cada formato usa el renderizador indicado.
-
-### Estrellas (50 % de la grilla)
-| Id | Qué es | Formato | Gancho |
+## Los 6 formatos (`"formatoEditorial"` en la cola)
+| Id | Qué es | Se dibuja con | Exige |
 |---|---|---|---|
-| F01-chat-grupo | Un chat de amigos que no se decide; la respuesta son 3 planes | pov (portada = el mensaje del grupo) o placas | "Grupo: ¿qué hacemos hoy? Nadie: …" |
-| F02-radar-express | 12–15 s, un plan cada 1,5 s, ritmo alto | pov o paseo, cortes de 1,6 s | "5 planes en 12 segundos" |
-| F03-guia-bolsillo | Guía de un barrio o tema para guardar | placas (carrusel en TikTok) | "Guardalo para el finde" |
-| F04-duelo-barrial | Dos barrios o dos planes frente a frente | versus o placas | "¿San Telmo o Palermo un domingo?" |
+| `anti-plan` | Dónde ir para esquivar lo saturado o turístico | `remotion` lista, `paseo` o `pov` | al menos una parada con `evitar` (≤ 42) |
+| `micro-itinerario` | 3 paradas en un barrio, en orden, con hora sugerida y gasto total estimado | `remotion` **ruta** | 3 paradas, `hora` HH:MM creciente, mismo barrio, `remotion.gasto`: gratis/bajo/medio/alto |
+| `duelo` | Dos opciones opuestas para el mismo momento y para quién es cada una | `remotion` versus o `versus` | 2 opciones + `duelo.pregunta` |
+| `zoom` | Un solo lugar o evento contado con profundidad | `remotion` foco o `paseo` | 1 parada + 3 datos con contexto |
+| `mapa-barrio` | Carrusel: curaduría de una zona con criterio real | `placas` (carrusel) | ≥ 4 paradas, `instagram.format: carousel` o `tiktok.format: photo` |
+| `clima` | Planes según la temperatura o la lluvia real de hoy | `remotion` lista, `paseo` o `placas` | `"clima": { tipo, temp, fuente: "content/social/radar/<fecha>.md" }` |
 
-### Complementarios (35 %)
-| Id | Qué es | Formato |
-|---|---|---|
-| F05-rincon-secreto | Un lugar que pocos conocen, revelado al final | adivina o paseo |
-| F06-presupuesto-cero | Planes gratis (sin montos) | placas o paseo |
-| F07-top3-compania | 3 planes según con quién vas (no ranking) | cuenta (3 ítems) |
-| F08-pov-barrio | POV de una situación en un barrio | pov |
-| F09-plan-b-clima | Qué hacer si llueve o hace calor hoy | placas o paseo |
-| F10-itinerario-horas | Un día armado por momentos (mañana, mediodía, tarde, noche), sin horas del lugar | placas o paseo |
-| F11-mapa-tesoro | Recorrido a pie por puntos cercanos (mapa en la Fase 5) | placas o paseo |
-| F12-checklist-finde | Lista de lo que hay este finde | placas |
-| F13-codex-amigos | Tipos de amigos y el plan para cada uno (humor propio) | placas |
-| F14-mito-realidad | Creencias sobre la ciudad, con el dato verificado | placas o versus |
-| F15-pregunta-comunidad | Pregunta abierta que invita a comentar | placas |
-| F16-dato-curioso | Un dato verificado y su lugar | placas o adivina |
+Todas llevan `"barrio"` (salvo duelo y clima, opcional). Con Remotion, `remotion.formato` = el mismo id (sale como
+etiqueta de revista arriba del gancho y habilita la capa gráfica).
 
-### Laboratorio (15 %): F17–F20
-Cuatro formatos nuevos por semana, uno por día en el slot lab. Id: `F17-lab-<nombre>` (hasta `F20`). Hipótesis,
-métrica y resultado en `context/format-evolution-log.md`. Si un lab gana dos semanas seguidas, se propone como fijo.
+## Rotación (la frena `validate.mjs`)
+- Nunca el mismo formato en dos turnos seguidos (también 22:00 de ayer → 08:00 de hoy).
+- Nunca el mismo formato en el mismo turno dos días seguidos.
+- Un día de 6 turnos o más usa los 6. La grilla de `grillaEditorial()` ya cumple todo: cambiala solo con motivo.
 
-## Voz en off (opcional, F01, F02, F05, F08 y F10 primero)
-- `"voz": { "texto": "...", "quien": "elena" | "tomas" }`. edge-tts es-AR a +10 %, subtítulos `.srt`/`.vtt`
-  automáticos (`scripts/social/voz.mjs`). La música baja sola cuando habla (`scripts/social/audio-mix.mjs`).
-- Máximo 260 caracteres y, sobre todo, que **entre en el video**: unos 13 caracteres por segundo (un video de 10 s
-  aguanta unos 120). Si no entra, el sello marca `vozCortada` y el final se pierde. Dice lo mismo que la pantalla, en
-  criollo, sin precios.
-- Elena y Tomás se alternan: nunca la misma voz en dos turnos seguidos. Sin `quien`, alterna solo por turno.
-- Si edge-tts falla, el video sale igual sin voz: ningún turno se saltea.
-- `"sfx": true` suma pop en el gancho y whoosh en cada cambio de plan (`assets/sfx/`, generados por código).
+## Voz (resumen; manda `.agents/brand-profile.md`)
+- Editor porteño de 35, observacional y directo. Cada parada: **por qué** (`porque`, ≤ 70) y, si es cierto, **qué
+  evitar** (`evitar`, ≤ 42): la fila de las 20, el combo para turistas, la mesa sobre la avenida.
+- Gancho en 2 segundos con brecha de curiosidad, contraste o aversión a la pérdida; nada de "POV:", "3 planes que…".
+- Sin "!", sin emojis en pantalla, máximo 2 funcionales en el texto de cada red, sin la lista negra.
+- Sin precios en pantalla ni voz: el gasto va como nivel (`gratis`, `bajo`, `medio`, `alto`) estimado por el tipo de
+  lugar; montos reales recién cuando el dueño decida (ver `ESTADO.md`). Las horas del micro-itinerario son la hora
+  sugerida de la ruta, no el horario del lugar.
 
-## Grilla del día
-| Etapa | Por día | Estrellas | Complementarios | Lab |
-|---|---|---|---|---|
-| Mes 1 | 8 | 4 | 3 | 1 |
-| Mes 2 | 6 | 3 | 2 | 1 |
-| Mes 3+ | 4 | 2 | 1 | 1 |
+## Visuales: 3 capas y bloqueo de 45 días
+- Ningún visual (foto, clip, URL) se repite en 45 días: `content/social/datos/visual_history.json`
+  (`node scripts/social/visual-history.mjs <stem>` para revisar, `--libres <fecha>` para ver qué queda).
+- Capa 1: foto real del lugar o B-roll atmosférico del banco (detalle, luz, textura, mesa, calle, arte; nada de gente
+  posando a cámara). Capa 2: tratamiento de color y grano de la marca (automático en Remotion). Capa 3: si no hay foto
+  libre, la parada va **sin fotos** (`fotos: []`) y sale la tarjeta editorial con número, porqué y **mini-mapa** (poné
+  `"lugar": "<id de src/places>"` y las coordenadas salen solas). En placas: `"grafico": true` en la placa.
 
-- Partí de la grilla del radar; cambiá solo con un motivo escrito en el radar.
-- Nunca el mismo formato creativo, barrio (`"barrio"` en la cola) ni voz en dos turnos seguidos.
-- Los carruseles de TikTok (3–4 por día) salen de F03, F12, F13, F15 y F16 en placas.
-- Cada pieza mantiene su `experimento` (una sola palanca).
+## Voz en off
+- `"voz": { "texto": "...", "quien": "elena" | "tomas" }`, edge-tts es-AR a +13 % con marcas por palabra: en Remotion
+  salen subtítulos activos (palabra resaltada) en la zona segura de arriba y la música baja sola. Hasta 260 caracteres.
+- Candado: `ESTILO_NUEVO_APROBADO` en `scripts/social/video.mjs` sigue en `false` hasta que el dueño apruebe el video de
+  referencia; mientras tanto la voz solo sale en los ejemplos.
 
 ## Antes de entregar
-`viral-retention-critic` → `humanizer-editor` → `social-seo-packager` → render y cuadro fijo (`sheet.mjs`) →
+`viral-retention-critic` → `humanizer-editor` → `voz-editorial.mjs` → `social-seo-packager` → render y cuadro fijo →
 `node scripts/social/calidad.mjs` y `npx vitest run src/social`.

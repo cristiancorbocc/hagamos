@@ -8,7 +8,7 @@
 // El JSON puede ser un guion (remotion/guiones/) o una publicación de la cola (se usa su bloque "remotion").
 // Imprime una línea JSON al final: { ok, segundos, mb, musica, plantilla, look }.
 import { execFileSync, spawnSync } from 'node:child_process';
-import { mkdirSync, readFileSync, renameSync, rmSync, statSync } from 'node:fs';
+import { copyFileSync, existsSync, mkdirSync, readFileSync, renameSync, rmSync, statSync } from 'node:fs';
 import path from 'node:path';
 import { ffmpegBin } from '../../scripts/social/tempo.mjs';
 import { REMOTION, prepararFijos, prepararFotos, prepararMusica } from './preparar.mjs';
@@ -28,9 +28,35 @@ export function normalizar(entrada, salida, bin = ffmpegBin()) {
   return Number(j.input_i);
 }
 
-export async function renderizar(json, salida, { musicaId = null, musicaArchivo = null, crf = 21, log = console.log } = {}) {
+/** [lat, lon] de cada lugar del sitio (src/places/coords.ts, generado desde OpenStreetMap), para el mini-mapa. */
+export function coordsDelSitio(file = path.join(REMOTION, '..', 'src/places/coords.ts')) {
+  if (!existsSync(file)) return {};
+  const out = {};
+  for (const [, id, lat, lon] of readFileSync(file, 'utf8').matchAll(/'([a-z0-9-]+)':\s*\[(-?\d+\.\d+),\s*(-?\d+\.\d+)\]/g)) out[id] = [Number(lat), Number(lon)];
+  return out;
+}
+
+/**
+ * Completa el guion con lo que sale de la publicación y del sitio: formato editorial y clima (etiquetas), coordenadas
+ * de cada parada (mini-mapa) y la voz con marcas por palabra (subtítulos activos). `voz`: base de voz.mjs
+ * (<base>.mp3 + <base>.palabras.json) o null.
+ */
+export function completarGuion(g, datos = {}, { voz = null, coords = coordsDelSitio() } = {}) {
+  if (!g.formato && datos.formatoEditorial) g.formato = datos.formatoEditorial;
+  if (!g.clima && datos.clima) g.clima = { tipo: datos.clima.tipo, temp: datos.clima.temp };
+  for (const p of g.paradas ?? []) if (!p.coords && p.lugar && coords[p.lugar]) p.coords = coords[p.lugar];
+  if (voz && existsSync(`${voz}.mp3`) && existsSync(`${voz}.palabras.json`)) {
+    mkdirSync(path.join(REMOTION, 'public', 'voz'), { recursive: true });
+    const archivo = `voz/${path.basename(voz)}.mp3`;
+    copyFileSync(`${voz}.mp3`, path.join(REMOTION, 'public', archivo));
+    g.voz = { archivo, palabras: JSON.parse(readFileSync(`${voz}.palabras.json`, 'utf8')) };
+  }
+  return g;
+}
+
+export async function renderizar(json, salida, { musicaId = null, musicaArchivo = null, voz = null, crf = 21, log = console.log } = {}) {
   const datos = JSON.parse(readFileSync(json, 'utf8'));
-  const g = structuredClone(datos.remotion ?? datos);
+  const g = completarGuion(structuredClone(datos.remotion ?? datos), datos, { voz });
   await prepararFotos(g, { log });
   await prepararMusica(g, { id: musicaId ?? g.musica?.id, archivo: musicaArchivo });
   prepararFijos();
@@ -67,12 +93,12 @@ export async function renderizar(json, salida, { musicaId = null, musicaArchivo 
     renameSync(menos, salida);
     mb = statSync(salida).size / 1e6;
   }
-  return { ok: true, segundos: Math.round((composition.durationInFrames / composition.fps) * 10) / 10, mb: Math.round(mb * 10) / 10, lufsAntes: lufs, musica: g.musica, plantilla: g.plantilla ?? 'lista', look: g.look ?? null, fotos: [...new Set([...(g.gancho?.fotos ?? []), ...g.paradas.flatMap((p) => p.fotos)].map((f) => f.id))] };
+  return { ok: true, segundos: Math.round((composition.durationInFrames / composition.fps) * 10) / 10, mb: Math.round(mb * 10) / 10, lufsAntes: lufs, musica: g.musica, plantilla: g.plantilla ?? 'lista', look: g.look ?? null, formato: g.formato ?? null, voz: Boolean(g.voz), fotos: [...new Set([...(g.gancho?.fotos ?? []), ...g.paradas.flatMap((p) => p.fotos)].map((f) => f.id))] };
 }
 
 if (process.argv[1]?.endsWith('render.mjs')) {
   const [json, salida] = process.argv.slice(2);
-  if (!json || !salida) throw new Error('Uso: node remotion/scripts/render.mjs <guion o publicación.json> <salida.mp4> [--musica-id id --musica-archivo f.mp3] [--crf 21]');
-  const r = await renderizar(json, salida, { musicaId: arg('--musica-id'), musicaArchivo: arg('--musica-archivo'), crf: Number(arg('--crf') ?? 21), log: (m) => console.error(m) });
+  if (!json || !salida) throw new Error('Uso: node remotion/scripts/render.mjs <guion o publicación.json> <salida.mp4> [--musica-id id --musica-archivo f.mp3] [--voz .cache/voz/<stem>] [--crf 21]');
+  const r = await renderizar(json, salida, { musicaId: arg('--musica-id'), musicaArchivo: arg('--musica-archivo'), voz: arg('--voz'), crf: Number(arg('--crf') ?? 21), log: (m) => console.error(m) });
   console.log(JSON.stringify(r));
 }

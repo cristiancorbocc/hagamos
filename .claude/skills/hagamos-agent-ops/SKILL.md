@@ -6,7 +6,7 @@ disable-model-invocation: true
 
 # HAGAMOS agent operations (manual invocation only)
 
-Read `07_AGENTE_DE_MEJORAS.md`, `06_ROADMAP_Y_COSTOS.md`, `DECISIONES_PENDIENTES.md`, and security guidance before any work.
+Read `docs/paquete-v1.4/07_AGENTE_DE_MEJORAS.md`, `docs/paquete-v1.4/06_ROADMAP_Y_COSTOS.md`, `docs/archivo/DECISIONES_PENDIENTES.md`, and security guidance before any work.
 
 This skill is deliberately manual-only. The agent is not authorized until creator approves repo/provider, schedule, permissions, budget caps, secrets model, and kill switch. A proposal is not authorization.
 

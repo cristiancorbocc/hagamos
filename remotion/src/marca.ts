@@ -28,14 +28,22 @@ export type Look = { paleta: keyof typeof PALETAS; titulo: 'bloque' | 'contorno'
 export const LOOK_BASE: Look = { paleta: 'naranja', titulo: 'bloque', transicion: 'flash' };
 
 export type Foto = { id: string; foco: string; zoom?: number; subir?: boolean; girar?: boolean };
-export type Parada = { antes: string; nombre: string; barrio: string; fotos: Foto[] };
+/**
+ * Una parada. Sin fotos (bloqueadas 45 días o sin foto libre) sale la capa gráfica: tarjeta editorial + mini-mapa.
+ * porque / evitar: el criterio editorial (por qué vale la pena, qué esquivar). hora: hora sugerida de la ruta.
+ * lugar: id de src/places (render.mjs completa coords desde src/places/coords.ts para el mini-mapa).
+ */
+export type Parada = { antes: string; nombre: string; barrio: string; fotos: Foto[]; porque?: string; evitar?: string; hora?: string; lugar?: string; coords?: [number, number] };
+export type Palabra = { w: string; t0: number; t1: number };
+export type Gasto = 'gratis' | 'bajo' | 'medio' | 'alto';
 /**
  * Plantillas:
  * - lista: gancho + 3 a 5 paradas + cierre.
  * - versus: dos lugares, uno contra otro, y la pregunta.
  * - foco: un lugar, cuatro fotos y tres datos.
+ * - ruta: micro-itinerario de 3 paradas con hora, mini-mapa y gasto estimado (06/12/2026).
  */
-export type Plantilla = 'lista' | 'versus' | 'foco';
+export type Plantilla = 'lista' | 'versus' | 'foco' | 'ruta';
 export type Guion = {
   plantilla?: Plantilla;
   look?: Look;
@@ -48,6 +56,14 @@ export type Guion = {
   duelo?: { pregunta: string };
   cierre: { lineas: string[]; sitio: string };
   musica: { id: string; desde: number; bpm: number };
+  /** Formato editorial (anti-plan, micro-itinerario, duelo, zoom, mapa-barrio, clima): sale como etiqueta de revista. */
+  formato?: string;
+  /** Gasto total estimado de la ruta (sin montos). */
+  gasto?: Gasto;
+  /** Clima real del día (radar de Open-Meteo), para el formato reactivo. */
+  clima?: { tipo: 'lluvia' | 'calor' | 'frio' | 'lindo'; temp: number };
+  /** Voz en off: archivo en remotion/public/ y marcas por palabra para los subtítulos activos. */
+  voz?: { archivo: string; palabras: Palabra[] };
 };
 
 /** Golpes de cada parte (lista): gancho 6, cada parada 6, cierre 6. */
@@ -58,6 +74,7 @@ export function partes(g: Guion): { parte: string; golpes: number }[] {
   const p = g.plantilla ?? 'lista';
   if (p === 'versus') return [{ parte: 'gancho', golpes: 6 }, { parte: 'a', golpes: 6 }, { parte: 'b', golpes: 6 }, { parte: 'duelo', golpes: GOLPES.duelo }, { parte: 'cierre', golpes: 6 }];
   if (p === 'foco') return [{ parte: 'gancho', golpes: 6 }, ...(g.datos ?? []).map((_, i) => ({ parte: `dato${i}`, golpes: GOLPES.dato })), { parte: 'cierre', golpes: 6 }];
+  // lista y ruta: gancho, una parte por parada y cierre.
   return [{ parte: 'gancho', golpes: 6 }, ...g.paradas.map((_, i) => ({ parte: `parada${i}`, golpes: 6 })), { parte: 'cierre', golpes: 6 }];
 }
 
@@ -67,4 +84,9 @@ export const inicios = (g: Guion) => {
   return partes(g).map((x) => ({ ...x, desde: (b += x.golpes) - x.golpes }));
 };
 
-export const duracion = (g: Guion) => golpe(partes(g).reduce((s, x) => s + x.golpes, 0), g.musica.bpm) + 15;
+/** Largo del video: los golpes de las partes y, si hay voz, que entre entera (el cierre se estira). */
+export const duracion = (g: Guion) => {
+  const base = golpe(partes(g).reduce((s, x) => s + x.golpes, 0), g.musica.bpm) + 15;
+  const voz = g.voz?.palabras.length ? Math.ceil((g.voz.palabras[g.voz.palabras.length - 1].t1 + 1) * FPS) : 0;
+  return Math.max(base, voz);
+};

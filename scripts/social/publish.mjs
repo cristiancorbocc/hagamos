@@ -18,6 +18,7 @@ import { queueStems, validatePost, validateReply } from './validate.mjs';
 import { postCredits, withPlayedMusic } from './musica.mjs';
 import { youtubeText } from './captions.mjs';
 import { qualityProblems } from './calidad.mjs';
+import { registrar as registrarVisuales } from './visual-history.mjs';
 
 const SITE = 'https://www.chehagamos.com';
 /** Base de la API de Instagram según el tipo de token (EAA… = Facebook Graph; IGAA… = Instagram Graph). */
@@ -678,7 +679,15 @@ export async function main() {
         }
       }
     }
-    if (!DRY && Object.keys(published).length) writeJson(pubPath, published);
+    if (!DRY && Object.keys(published).length) {
+      writeJson(pubPath, published);
+      // Historial visual: lo que salió no vuelve en 45 días (visual-history.mjs).
+      try {
+        registrarVisuales(queued, stem, { hoy: now.date });
+      } catch (err) {
+        report.push(`Historial visual sin actualizar: ${err.message}`);
+      }
+    }
   }
   // YouTube: las 5 de ayer con más interacción en Instagram, Facebook y TikTok, una por turno. Se eligen en el primer
   // turno después de las 06:00 (la cuota se renueva a las 05:00) y lo que no sube en el día no pasa al siguiente.
