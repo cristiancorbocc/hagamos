@@ -1,12 +1,28 @@
 {
-  "fetchedAt": "2026-12-06T23:28:46.328Z",
+  "fetchedAt": "2026-12-06T23:43:37.034Z",
   "account": {
     "id": "17841440453287173",
     "followers_count": 8,
     "follows_count": 2,
-    "media_count": 29
+    "media_count": 30
   },
   "media": [
+    {
+      "id": "18091823966303550",
+      "caption": "5 bares de Buenos Aires para el after office del lunes:\n\n🥃 Acuario Bar, Retiro: highballs y vinos de Mendoza\n🚇 Uptown & The Bronx, Palermo: se entra por una b",
+      "comments_count": 0,
+      "like_count": 0,
+      "media_type": "VIDEO",
+      "permalink": "https://www.instagram.com/reel/DgoCR1yO830/",
+      "timestamp": "2026-12-06T23:29:23+0000",
+      "insights": {
+        "reach": 0,
+        "views": 0,
+        "saved": 0,
+        "shares": 0,
+        "total_interactions": 0
+      }
+    },
     {
       "id": "18122870539790250",
       "caption": "POV: el próximo finde te escapás de la Ciudad sin irte lejos.\n\n🚤 Tigre y el Delta: ríos e islas, a una hora en tren desde Retiro\n🌅 Laguna de Chascomús: costan",
@@ -16,8 +32,8 @@
       "permalink": "https://www.instagram.com/reel/Dgn08NaB8ZN/",
       "timestamp": "2026-12-06T21:32:52+0000",
       "insights": {
-        "reach": 109,
-        "views": 135,
+        "reach": 117,
+        "views": 136,
         "saved": 0,
         "shares": 0,
         "total_interactions": 4
@@ -48,7 +64,7 @@
       "permalink": "https://www.instagram.com/reel/Dgnf9JeBlP2/",
       "timestamp": "2026-12-06T18:29:28+0000",
       "insights": {
-        "reach": 97,
+        "reach": 98,
         "views": 108,
         "saved": 0,
         "shares": 0,
@@ -64,8 +80,8 @@
       "permalink": "https://www.instagram.com/reel/DgnLWrgi05o/",
       "timestamp": "2026-12-06T15:29:24+0000",
       "insights": {
-        "reach": 70,
-        "views": 76,
+        "reach": 71,
+        "views": 77,
         "saved": 0,
         "shares": 0,
         "total_interactions": 2
@@ -96,8 +112,8 @@
       "permalink": "https://www.instagram.com/reel/Dgm-ciQh8Rc/",
       "timestamp": "2026-12-06T13:36:49+0000",
       "insights": {
-        "reach": 11,
-        "views": 12,
+        "reach": 12,
+        "views": 13,
         "saved": 0,
         "shares": 0,
         "total_interactions": 0
@@ -306,22 +322,6 @@
       "insights": {
         "reach": 52,
         "views": 64,
-        "saved": 0,
-        "shares": 0,
-        "total_interactions": 0
-      }
-    },
-    {
-      "id": "17882410809634471",
-      "caption": "¿Cuántos lugares de Buenos Aires reconocés de muy cerca? Son tres: una flor gigante de metal, una librería dentro de un teatro y un ícono brutalista de Clorindo",
-      "comments_count": 0,
-      "like_count": 0,
-      "media_type": "VIDEO",
-      "permalink": "https://www.instagram.com/reel/DgiCz_bNXRg/",
-      "timestamp": "2026-12-04T15:38:38+0000",
-      "insights": {
-        "reach": 54,
-        "views": 62,
         "saved": 0,
         "shares": 0,
         "total_interactions": 0

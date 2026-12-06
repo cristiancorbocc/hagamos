@@ -1,10 +1,19 @@
 {
-  "fetchedAt": "2026-12-06T23:30:22.733Z",
+  "fetchedAt": "2026-12-06T23:43:46.404Z",
   "account": {
     "followers": 1,
     "likes": 1
   },
   "posts": [
+    {
+      "id": "1483709388158492_122104872345566504",
+      "createdAt": "2026-12-06T23:30:32+0000",
+      "url": "https://www.facebook.com/reel/1468784441446568/",
+      "text": "5 bares de Buenos Aires para el after office del lunes:\n\n🥃 Acuario Bar, Retiro\n🚇 Uptown & The Bronx, Palermo (se entra por una boca de subte)\n🎧 Victor Audio ",
+      "reactions": 0,
+      "comments": 0,
+      "shares": 0
+    },
     {
       "id": "1483709388158492_122104819077566504",
       "createdAt": "2026-12-06T21:34:01+0000",
@@ -172,15 +181,6 @@
       "createdAt": "2026-12-04T20:30:38+0000",
       "url": "https://www.facebook.com/reel/1871623687171300/",
       "text": "El Teatro Colón iba a abrir en 1892 y abrió en 1908. Se estrenó con Aida, de Verdi, con el Salón Dorado todavía en obra, y la cúpula que se ve hoy la pintó Raúl",
-      "reactions": 0,
-      "comments": 0,
-      "shares": 0
-    },
-    {
-      "id": "1483709388158492_122102915187566504",
-      "createdAt": "2026-12-04T18:42:55+0000",
-      "url": "https://www.facebook.com/reel/2434356777309206/",
-      "text": "Hoy arranca el finde largo y estos 3 planes gratis son solo hoy:\n\n🎻 Tango al aire libre con la Orquesta del Tango de Buenos Aires, en el anfiteatro del Parque ",
       "reactions": 0,
       "comments": 0,
       "shares": 0
