@@ -1,3 +1,4 @@
+import { useRef } from 'react';
 import { BLOG_TAGS, postPath, postText, visiblePosts, type Post } from '../blog/posts';
 import { Breadcrumbs } from '../components/Breadcrumbs';
 import { BookmarkToggle } from '../components/BookmarkToggle';
@@ -6,6 +7,7 @@ import { CardPhoto } from '../components/CardPhoto';
 import { PedirFoto } from '../components/PedirFoto';
 import { PageHeading } from '../components/PageHeading';
 import { PlaceCard } from '../components/PlaceCard';
+import { QuickActions } from '../components/QuickActions';
 import { guideShareUrl } from '../components/ShareGuide';
 import { AGENDA_EVENTS, agendaPath, displayTitle, filterEvents, formatDates, sortByNext } from '../events/agenda';
 import { todayInBuenosAires } from '../events/importer';
@@ -135,6 +137,7 @@ const nearbyCombosFor = (p: Place) => {
 
 function PlaceDetail({ place: p }: { place: Place }) {
   const d = PLACE_DETAILS[p.id];
+  const actionsRef = useRef<HTMLParagraphElement>(null);
   const hasBarrioPage = BARRIOS_WITH_PAGE.includes(p.barrio);
   const type = typePageOf(p);
   const combos = new Set(nearbyCombosFor(p).map((c) => c.place.id));
@@ -167,7 +170,7 @@ function PlaceDetail({ place: p }: { place: Place }) {
           <strong>Consejo:</strong> {d.tip}
         </p>
       )}
-      <p className="card-actions">
+      <p className="card-actions" ref={actionsRef}>
         <a
           className="btn btn--primary"
           href={`https://wa.me/?text=${encodeURIComponent(placeWhatsappText(p))}`}
@@ -185,6 +188,7 @@ function PlaceDetail({ place: p }: { place: Place }) {
         </a>
         <BookmarkToggle kind="lugar" id={p.id} title={p.name} />
       </p>
+      <QuickActions watch={actionsRef} whatsappHref={`https://wa.me/?text=${encodeURIComponent(placeWhatsappText(p))}`} mapsHref={placeMapUrl(p)} title={p.name} type="place" id={p.id} />
       <p className="agenda-source">
         {p.verified && d?.source && (
           <>

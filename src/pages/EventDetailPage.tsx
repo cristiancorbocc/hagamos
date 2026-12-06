@@ -1,12 +1,13 @@
-import { Fragment, Suspense, lazy } from 'react';
+import { Fragment, Suspense, lazy, useRef } from 'react';
 import { ssrComponents } from '../ssrComponents';
 import { EventActions } from '../components/EventActions';
+import { QuickActions } from '../components/QuickActions';
 import { BrandPlaca } from '../components/BrandPlaca';
 import { CardPhoto } from '../components/CardPhoto';
 import { eventPhoto } from '../photos/eventPhoto';
 import { PageHeading } from '../components/PageHeading';
 import { eventSummary } from '../events/eventSummary';
-import { AGENDA_EVENTS, displayTitle, formatDates, needsReconfirm, nextDate } from '../events/agenda';
+import { AGENDA_EVENTS, displayTitle, eventWhatsappUrl, formatDates, mapsUrl, needsReconfirm, nextDate } from '../events/agenda';
 import { eventTimeLine } from '../events/times';
 import { todayInBuenosAires, type AgendaEvent } from '../events/importer';
 import { zoneOf } from '../events/zones';
@@ -21,6 +22,7 @@ const LazyEventNearby = lazy(() => import('./EventNearby').then((m) => ({ defaul
 export function EventDetailPage({ id, events = AGENDA_EVENTS, now }: { id: string; events?: readonly AgendaEvent[]; now?: Date }) {
   const today = todayInBuenosAires(now ?? new Date());
   const e = events.find((x) => x.id === id);
+  const actionsRef = useRef<HTMLDivElement>(null);
 
   if (!e || e.end < today) {
     return (
@@ -92,7 +94,10 @@ export function EventDetailPage({ id, events = AGENDA_EVENTS, now }: { id: strin
       </dl>
 
       {/* Las acciones apenas después de los datos clave: en el celular quedan a mano sin scrollear el texto. */}
-      <EventActions event={e} />
+      <div ref={actionsRef}>
+        <EventActions event={e} />
+      </div>
+      <QuickActions watch={actionsRef} whatsappHref={eventWhatsappUrl(e)} mapsHref={mapsUrl(e)} title={displayTitle(e.title)} type="event" id={e.id} />
 
       <p className="event-summary">{summary.text}</p>
       {e.description && <p>{e.description}</p>}

@@ -28,6 +28,10 @@ Horas de Buenos Aires (UTC−3).
 
 ## Cambios recientes (lo último arriba)
 
+- 06/12 (noche, dueño: "Sí, agregala"): **barra fija en el celular** en las fichas de actividad, lugar y escapada
+  (`src/components/QuickActions.tsx`): "Mandar al grupo" y "Cómo llegar" arriba de las pestañas, solo cuando el botón
+  de WhatsApp de la ficha no se ve entero; en la compu no aparece. Se mide aparte en GA4 (`share` con
+  `label=whatsapp_barra`, `directions_click` con `label=barra`).
 - 06/12 (noche): **voz evolutiva** (dueño: "ese es el estándar… no quiero que el cierre sea siempre el mismo; que
   vayas aprendiendo e iterando, humanizando la voz"). `content/social/voz_registro.json` + `voz-evolutiva.mjs`: 5
   cierres (el aprobado "innovar" ALWAYS_ON + 4 en prueba) y 3 perfiles de voz (aprobada, charla, entusiasta) con
@@ -102,8 +106,6 @@ Horas de Buenos Aires (UTC−3).
   token largo y los secretos `THREADS_USER_ID` y `THREADS_ACCESS_TOKEN`. Hasta entonces el robot lo saltea.
 - La regla de 4 h existe solo en Threads: la misma pieza de agenda de las 15:30 del 06/12 salió en las otras redes con
   eventos que empezaban en 35 min. Decidir si se aplica a las cinco redes.
-- 👤 Dueño (UX): ¿barra fija abajo en la ficha del celular con "Mandar al grupo" y "Cómo llegar"? Hoy quedan a un
-  scroll corto debajo de la foto (~0,4 kB de CSS; quedan 0,9 kB del presupuesto).
 - 👤 Dueño (UX): ¿sacamos la etiqueta chica arriba del título de la portada ("Planes en Buenos Aires")? `impeccable`
   la marca como recurso a evitar.
 - Velocidad (Lighthouse celular): TBT 400–730 ms en local; mirar el número de CI. Si queda bajo 85, el candidato es

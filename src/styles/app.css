@@ -1743,6 +1743,35 @@ dd .event-reconfirm {
     padding-bottom: var(--s3);
   }
 
+  /* Barra fija de la ficha: mandar al grupo y cómo llegar, arriba de las pestañas (solo si los botones no se ven). */
+  .quick-actions:not([hidden]) {
+    display: flex;
+    gap: var(--s2);
+    position: fixed;
+    left: 0;
+    right: 0;
+    bottom: calc(var(--tabbar-h) + env(safe-area-inset-bottom));
+    z-index: 14;
+    padding: var(--s2) var(--s4);
+    background: color-mix(in srgb, var(--paper) 94%, transparent);
+    backdrop-filter: saturate(180%) blur(16px);
+    -webkit-backdrop-filter: saturate(180%) blur(16px);
+    border-top: 1px solid var(--border);
+    animation: quick-in 220ms var(--ease);
+  }
+
+  .quick-actions .btn {
+    flex: 1 1 0;
+  }
+
+  .shell:has(.quick-actions:not([hidden])) {
+    padding-bottom: calc(var(--tabbar-h) + env(safe-area-inset-bottom) + 4rem);
+  }
+
+  html:has(.quick-actions:not([hidden])) {
+    scroll-padding-bottom: calc(var(--tabbar-h) + env(safe-area-inset-bottom) + 5rem);
+  }
+
   .header-inner {
     padding-top: var(--s2);
     padding-bottom: var(--s2);
@@ -3188,6 +3217,24 @@ h3,
 .photo-credit:focus-visible {
   opacity: 1;
   background: rgb(0 0 0 / 60%);
+}
+
+/* Barra fija de la ficha: solo en el celular (ver la regla dentro de max-width: 767px). */
+.quick-actions {
+  display: none;
+}
+
+@keyframes quick-in {
+  from {
+    transform: translateY(100%);
+    opacity: 0;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .quick-actions:not([hidden]) {
+    animation: none;
+  }
 }
 
 /* ---------- Placa de marca (lo que no tiene foto) ---------- */

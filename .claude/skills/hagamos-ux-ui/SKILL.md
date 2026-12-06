@@ -15,7 +15,8 @@ description: Use when designing or changing what visitors see on chehagamos.com:
 - Filtros siempre en la URL (`replaceState`) y "← Volver" con `BackLink` (`src/router.tsx`): la persona vuelve a la
   lista con sus filtros y al mismo lugar del scroll (06/12/2026).
 - Nunca una pantalla vacía: sin resultados, decir por qué, "Limpiar filtros" en un toque y planes alternativos.
-- Ficha: acciones apenas después de los datos clave, en orden Mandar al grupo → Cómo llegar → Fuente oficial.
+- Ficha: acciones apenas después de los datos clave, en orden Mandar al grupo → Cómo llegar → Fuente oficial. En el
+  celular, `QuickActions` (barra fija arriba de las pestañas) cuando esos botones no se ven (dueño, 06/12/2026).
 
 ## Componentes que ya existen (reusar antes de crear)
 `PlaceCard` (con `priority`), `CardPhoto`, `Breadcrumbs` (`en` para inglés), `PageHeading`, chips `.btn--chip` con

@@ -1,8 +1,9 @@
-import { useEffect, useState } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import './EscapadasPage.css';
 import { DataTable } from '../components/DataTable';
 import { PageHeading } from '../components/PageHeading';
 import { PedirFoto } from '../components/PedirFoto';
+import { QuickActions } from '../components/QuickActions';
 import { guideShareUrl } from '../components/ShareGuide';
 import {
   DURACION_LABEL,
@@ -115,6 +116,7 @@ function Tarjeta({ e, titulo = 'h2' }: { e: Escapada; titulo?: 'h2' | 'h3' }) {
 function Detail({ e }: { e: Escapada }) {
   const lugares = (e.lugares ?? []).flatMap((id) => PLACES.filter((p) => p.id === id));
   const foto = fotoEscapada(e);
+  const actionsRef = useRef<HTMLParagraphElement>(null);
   return (
     <article className="places escapada">
       <p className="escapada-volver">
@@ -157,7 +159,7 @@ function Detail({ e }: { e: Escapada }) {
           <dd>{e.duracion.map((d) => DURACION_LABEL[d].replace('Para el ', '')).join(' · ')}</dd>
         </div>
       </dl>
-      <p className="hero-more">
+      <p className="hero-more" ref={actionsRef}>
         <a
           className="btn btn--primary"
           href={`https://wa.me/?text=${encodeURIComponent(escapadaWhatsapp(e))}`}
@@ -174,6 +176,7 @@ function Detail({ e }: { e: Escapada }) {
           Cómo llegar<span className="visually-hidden"> (se abre en otra pestaña)</span>
         </a>
       </p>
+      <QuickActions watch={actionsRef} whatsappHref={`https://wa.me/?text=${encodeURIComponent(escapadaWhatsapp(e))}`} mapsHref={comoLlegarUrl(e)} title={e.nombre} type="escapada" id={e.slug} />
       <h2 className="section-title">Qué hacer en {e.nombre}</h2>
       <ol className="escapada-actividades">
         {e.actividades.map((a) => (
