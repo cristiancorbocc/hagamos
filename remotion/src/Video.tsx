@@ -125,7 +125,7 @@ const BloqueParada: React.FC<{ p: Parada; bpm: number; dur: number; look: Look; 
           <MiniMapa paradas={paradas} actual={paradas.indexOf(p)} tamaño={300} />
         </div>
       ) : null}
-      <AbsoluteFill style={{ justifyContent: 'flex-end', padding: '0 90px 380px' }}>
+      <AbsoluteFill style={{ justifyContent: 'flex-end', padding: '0 150px 440px 90px' }}>
         <div style={{ marginBottom: 36, display: 'flex', gap: 18, alignItems: 'center' }}>
           {p.hora ? <BadgeHora hora={p.hora} desde={golpe(1, bpm)} /> : null}
           <Barrio desde={golpe(1.5, bpm)} nombre={p.barrio} paleta={pal} />
@@ -329,7 +329,7 @@ const Cierre: React.FC<{ g: Guion; look: Look }> = ({ g, look }) => {
           </svg>
         </div>
       </AbsoluteFill>
-      <AbsoluteFill style={{ justifyContent: 'flex-end', alignItems: 'center', paddingBottom: 260 }}>
+      <AbsoluteFill style={{ justifyContent: 'flex-end', alignItems: 'center', paddingBottom: 460 }}>
         <Golpe desde={marca} style={{ scale: String(pulso) }}>
           <Logo sitio={g.cierre.sitio} tinta={pal.logo} globo={pal.globo} puntos={pal.puntos} />
         </Golpe>
