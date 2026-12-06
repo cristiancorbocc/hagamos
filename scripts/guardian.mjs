@@ -50,9 +50,20 @@ export function assetsOf(html, base) {
   return { links: [...links], images: [...images] };
 }
 
+// Cloudflare responde 429 si pedimos muy rápido: se espera y se reintenta (no es una página rota).
+async function pedir(url, opts, intentos = 4) {
+  let r = await fetch(url, opts);
+  for (let i = 1; i < intentos && r.status === 429; i++) {
+    const espera = Math.min(Number(r.headers.get('retry-after')) || 2 * i, 10) * 1000;
+    await new Promise((ok) => setTimeout(ok, espera));
+    r = await fetch(url, opts);
+  }
+  return r;
+}
+
 async function status(url, method = 'HEAD') {
   try {
-    const r = await fetch(url, { method, headers: UA, redirect: 'follow', signal: AbortSignal.timeout(20000) });
+    const r = await pedir(url, { method, headers: UA, redirect: 'follow', signal: AbortSignal.timeout(20000) });
     if (method === 'HEAD' && (r.status === 405 || r.status === 403)) return status(url, 'GET');
     return r.status;
   } catch (e) {
@@ -84,11 +95,11 @@ async function main() {
   const links = new Set();
   const images = new Set();
   const slow = [];
-  await pool(urls, 6, async (url) => {
+  await pool(urls, 3, async (url) => {
     const t = Date.now();
     let r;
     try {
-      r = await fetch(url, { headers: UA, signal: AbortSignal.timeout(30000) });
+      r = await pedir(url, { headers: UA, signal: AbortSignal.timeout(30000) });
     } catch (e) {
       pageProblems.push({ url, problems: [`no responde (${e.cause?.code ?? e.name})`] });
       return;
@@ -108,8 +119,8 @@ async function main() {
   });
   const known = new Set(urls.map((u) => u.replace(/\/$/, '')));
   const toCheck = [...links].filter((l) => !known.has(l.replace(/\/$/, '')));
-  const brokenLinks = (await pool(toCheck, 6, async (u) => ({ url: u, status: await status(u) }))).filter((x) => x.status !== 200);
-  const brokenImages = (await pool([...images], 8, async (u) => ({ url: u, status: await status(u) }))).filter((x) => x.status !== 200);
+  const brokenLinks = (await pool(toCheck, 3, async (u) => ({ url: u, status: await status(u) }))).filter((x) => x.status !== 200);
+  const brokenImages = (await pool([...images], 3, async (u) => ({ url: u, status: await status(u) }))).filter((x) => x.status !== 200);
 
   // Fuentes externas: si una fuente de lugar o de agenda ya no existe, el dato puede estar viejo.
   const sources = new Map();

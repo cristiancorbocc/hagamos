@@ -2,6 +2,15 @@
 
 Lo más nuevo arriba. Cada entrada: qué se arregló, qué quedó pendiente y por qué. Lo que necesita al dueño empieza con "👤 Para el dueño:".
 
+
+## Guardián (2026-12-06) — domingo (nube)
+- Reporte del robot (05/12): 672 páginas, 536 "problemas": 368 páginas, 2 links y 164 imágenes con status 429 (Cloudflare frenó al robot por pedir muy rápido; no son páginas rotas) + 1 título largo (prez-jazz-club, ya arreglado ayer). Arreglo: `scripts/guardian.mjs` ahora reintenta los 429 con espera y baja la concurrencia de 6/8 a 3. Se confirma mañana con el reporte de las 6:00.
+- Fuentes: xulsolar ya reemplazada ayer; Virasoro no se repite en el reporte nuevo que haya (mirar mañana).
+- Volátiles: el más viejo es del 02/12 (4 días); nada que re-verificar.
+- Domingo (fotos repetidas o sin crédito): `src/photos` en verde.
+- `npm run check` en verde; sumadas 6 palabras de redes a `.cspell/palabras.txt` (arrancás, escapás, hashtags pegados) sin tocar content/social/. `qa:visual` no corrido (sin Chromium en la sesión).
+- 👤 Para el dueño: si los 429 siguen aunque el robot espere, revisar la regla de rate limiting de Cloudflare para el User-Agent del guardián.
+
 ## Guardián (2026-12-05) — sábado (nube)
 - Reporte del robot (04/12): 634 páginas, 2 problemas. Arreglado: el título de /lugares/prez-jazz-club medía 74 caracteres porque el "&" se escapa como `&amp;` en el HTML; `seoTitle` ahora cuenta el "&" como 5 (con test) y ese título quedó en 56.
 - Fuente caída: museo-xul-solar (PDF de prensa 404) → reemplazada por la home oficial xulsolar.org.ar (responde 200). Virasoro Bar no respondió (timeout): se mira solo si se repite.
