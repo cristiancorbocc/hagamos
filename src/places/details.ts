@@ -1093,6 +1093,71 @@ export const PLACE_DETAILS: Readonly<Record<string, PlaceDetail>> = {
     tip: 'No hay fiesta todas las semanas: mirá la agenda y comprá la entrada con tiempo. Planeá la vuelta, porque queda lejos del subte.',
     source: 'https://www.mandarinepark.com/',
   },
+  'la-casa-de-d10s': {
+    about: 'Es la primera casa propia de Diego Maradona y su familia, que Argentinos Juniors le regaló cuando cumplió 18 años. Queda en Lascano 2257, a metros del estadio que hoy lleva su nombre, y guarda más de 3000 objetos originales de Diego. La Legislatura porteña la declaró de Interés Deportivo, Turístico y Cultural.',
+    tip: 'Armá la tarde completa en La Paternal: la casa, la escultura de Diego y la cancha de Argentinos. Las entradas se compran en la puerta o se reservan antes; confirmá días en la fuente.',
+    source: 'https://turismo.buenosaires.gob.ar/es/otros-establecimientos/la-casa-de-d1os',
+  },
+  'museo-sitio-esma': {
+    about: 'Funciona en el ex Casino de Oficiales de la ESMA, donde la última dictadura tuvo uno de sus mayores centros clandestinos de detención. La muestra permanente reconstruye lo que pasó con testimonios y pruebas de los juicios. En 2023 la UNESCO lo inscribió en la Lista del Patrimonio Mundial.',
+    tip: 'Es una visita intensa: andá con tiempo y sin apuro. Hay visitas guiadas y audioguías; según la Ciudad, se ingresa desde los 15 años. Confirmá días en la fuente.',
+    source: 'https://turismo.buenosaires.gob.ar/es/otros-establecimientos/museo-sitio-de-memoria-esma',
+  },
+  'observatorio-amigos-astronomia': {
+    about: 'La Asociación Argentina Amigos de la Astronomía tiene su sede y su observatorio en el Parque Centenario. Según la Ciudad, los viernes y sábados desde el anochecer, si no está nublado, abre el observatorio para mirar por telescopio. También da cursos, charlas y jornadas especiales para eclipses y cometas.',
+    tip: 'Mirá el pronóstico antes de ir: si está nublado no hay observación. Un plan distinto para una cita o para ir con chicos curiosos.',
+    source: 'https://turismo.buenosaires.gob.ar/es/otros-establecimientos/asociacion-amigos-de-la-astronomia',
+  },
+  'parque-chas': {
+    about: 'Parque Chas es el único barrio de Buenos Aires con un trazado de calles en círculo. En el centro, las calles llevan nombres de ciudades europeas como Ginebra, Berna, Dublín o La Haya. Alejandro Dolina lo volvió leyenda: se dice que el que entra no sabe por dónde va a salir.',
+    tip: 'Bajá en la estación De los Incas de la línea B y caminalo sin mapa: perderse es parte del paseo.',
+    source: 'https://turismo.buenosaires.gob.ar/es/atractivo/parque-chas',
+  },
+  'barrio-coreano': {
+    about: 'En el Bajo Flores, sobre la avenida Carabobo, vive buena parte de la comunidad coreana de la ciudad desde hace más de 50 años. Hay restaurantes con parrilla coreana, pastelerías, cafés, mercados con productos importados y carteles en coreano. La Ciudad tiene un circuito a pie para recorrerlo.',
+    tip: 'Según la Ciudad, conviene ir de lunes a viernes o el sábado temprano: varios locales cierran el sábado a la tarde y el domingo.',
+    source: 'https://turismo.buenosaires.gob.ar/es/turismo-en-barrios/barrio-coreano-circuito-2',
+  },
+  'barrio-boliviano-liniers': {
+    about: 'Sobre la calle José León Suárez, a pocas cuadras de la estación Liniers del tren Sarmiento, se concentran los comercios de la comunidad boliviana. Hay puestos de comida andina, salteñas, frutas, especias, textiles y artesanías. La Ciudad lo incluye entre sus recorridos por la Latinoamérica porteña.',
+    tip: 'Andá con hambre y efectivo, y probá una salteña recién hecha. De mañana hay menos gente.',
+    source: 'https://turismo.buenosaires.gob.ar/en/atractivo/900am-latin-america-liniers',
+  },
+  'galpon-catalinas-sur': {
+    about: 'El Grupo de Teatro Catalinas Sur nació a principios de los años ochenta entre vecinos de La Boca. En 1997 convirtió un galpón en su teatro, en Benito Pérez Galdós 93. Ahí estrena obras de teatro comunitario donde actúan decenas de vecinos, y tiene grupo de títeres, orquesta propia y talleres abiertos.',
+    tip: 'Si hay función de El fulgor argentino, no te la pierdas. Seguí la cartelera en las redes del grupo.',
+    source: 'https://www.tiempoar.com.ar/ta_article/40-anos-del-grupo-de-teatro-catalinas-sur-el-arte-es-un-derecho-y-la-construccion-es-colectiva/',
+  },
+  'museo-criollo-corrales': {
+    about: 'Funciona en uno de los edificios de la antigua administración de los Mataderos, frente a la recova de la Avenida de los Corrales. Muestra objetos de la vida de campo, la tradición gaucha y la historia del barrio de los corrales. Es Monumento Histórico Nacional.',
+    tip: 'Ir el domingo y sumar la Feria de Mataderos, que se arma en la misma esquina, es la mejor combinación del oeste.',
+    source: 'https://turismo.buenosaires.gob.ar/es/otros-establecimientos/museo-criollo-de-los-corrales',
+  },
+  'timbre-4': {
+    about: 'Timbre 4 nació en un PH de la avenida Boedo, en la casa del director Claudio Tolcachir, y en 2010 creció hacia la calle México. Hoy es una de las salas independientes más importantes de la ciudad, con muchas obras en cartel a la vez y escuela de teatro.',
+    tip: 'Ideal para ver teatro de autor fuera de la calle Corrientes. Reservá con tiempo: las funciones suelen agotarse.',
+    source: 'https://www.lanacion.com.ar/espectaculos/teatro/el-arranque-del-ano-mas-duro-de-nuestra-historia-timbre-4-una-de-las-grandes-usinas-de-la-escena-nid15032026/',
+  },
+  'el-banderin': {
+    about: 'Abrió en 1923 como almacén en la esquina de Guardia Vieja y Billinghurst, en Almagro, y hoy es Bar Notable. Sus paredes están cubiertas por cientos de banderines de clubes de fútbol de todo el mundo, muchos traídos por los mismos clientes. Funciona como café y restorán de barrio.',
+    tip: 'Si viajás, llevale un banderín de un club que no tengan: es la tradición de la casa.',
+    source: 'https://www.lanacion.com.ar/sabado/un-bar-museo-del-futbol-han-venido-con-un-martillo-para-clavar-sus-banderines-en-la-pared-nid26122025',
+  },
+  'centro-cultural-25-de-mayo': {
+    about: 'Es un antiguo cine teatro de Villa Urquiza, sobre la avenida Triunvirato 4444, recuperado por la Ciudad como centro cultural. Tiene una sala principal y la Sala Redonda, con teatro, música, cine, muestras y milonga. En 2026 recibió funciones del Festival Internacional de Buenos Aires.',
+    tip: 'Mirá la cartelera de la Ciudad: es una forma de ver buen teatro y música cerca de casa si vivís en el norte o el oeste.',
+    source: 'https://buenosaires.gob.ar/gcaba_historico/cultura/centro-cultural-25-de-mayo',
+  },
+  'parque-sarmiento': {
+    about: 'Es el gran polideportivo de Saavedra, sobre la avenida Balbín. Tiene pista de atletismo, bicisenda, circuito aeróbico, canchas de tenis, vóley de playa y fútbol, pista de patín, BMX, y pileta en verano. La Ciudad dicta clases y escuelas deportivas.',
+    tip: 'Para correr o pedalear lejos del tránsito es de lo mejor de la ciudad. La pileta y las escuelas tienen inscripción: mirá la fuente.',
+    source: 'https://buenosaires.gob.ar/jefaturadegabinete/deportes/parque-sarmiento',
+  },
+  'bodegon-17-de-agosto': {
+    about: 'Es el bodegón del Club Cultural y Deportivo 17 de Agosto, en Villa Pueyrredón, que abrió en marzo de 2026. La carta tiene milanesas gigantes, parrilla, pastas y platos para compartir. Se entra por el club, pero no hace falta ser socio para comer.',
+    tip: 'Andá en grupo y pedí para compartir: las porciones son enormes. Es parte del circuito de bodegones de club de la Ciudad.',
+    source: 'https://www.iprofesional.com/negocios/450325-bodegon-y-milanesas-gigantes-nueva-apuesta-de-clubes-barrio-buenos-aires',
+  },
 };
 
 /** Introducción de cada barrio con página propia (/barrios/<slug>): los que tienen dos o más lugares en la guía. */
@@ -1115,4 +1180,20 @@ export const BARRIO_INTROS: Readonly<Record<string, string>> = {
     'Balvanera incluye el Abasto y el Congreso: el Palacio Barolo, el Museo Casa Carlos Gardel y la Ciudad Cultural Konex, entre el tango y la cultura alternativa.',
   'Puerto Madero':
     'Puerto Madero es el antiguo puerto reciclado: diques, docks de ladrillo, el Puente de la Mujer y, al lado, la Reserva Ecológica Costanera Sur, el mejor lugar para caminar junto al río.',
+  Almagro:
+    'Almagro es barrio de cafés y de tango: la Confitería Las Violetas, el bar El Banderín con sus banderines de fútbol, La Catedral Club para bailar, la sala Timbre 4 y cervecerías para el after office.',
+  Boedo:
+    'Boedo es el barrio del tango Sur: la Esquina Homero Manzi en San Juan y Boedo, el Café Margot y, a pasos, Timbre 4, una de las grandes salas del teatro independiente.',
+  Mataderos:
+    'Mataderos es el barrio más criollo de la ciudad: los domingos, la Feria de Mataderos con folklore y comida regional; al lado, el Museo Criollo de los Corrales y bodegones de barrio.',
+  Barracas:
+    'Barracas mezcla viejos depósitos y casonas: el Pasaje Lanín pintado por Marino Santa María, la milonga del bar Los Laureles, bodegones históricos y El Piave para el helado.',
+  'Villa Urquiza':
+    'Villa Urquiza es un barrio de casas bajas y vida de vereda: el Centro Cultural 25 de Mayo sobre Triunvirato, la milonga del Club Sunderland, parrillas y bares con terraza.',
+  'Núñez':
+    'Núñez está junto al río: el Museo Sitio de Memoria ESMA, Patrimonio Mundial, el Parque de los Niños sobre la costanera y bares y juegos para salir en el norte.',
+  'Villa Crespo':
+    'Villa Crespo es el barrio que está de moda sin dejar de ser de barrio: el Café San Bernardo, el Mercat, la pista de swing de Swing City, milongas y el Centro Cultural Matienzo.',
+  Flores:
+    'Flores tiene dos caras: la plaza y la basílica de San José de Flores, en el corazón del barrio, y el Barrio Coreano sobre Carabobo, con cocina coreana de verdad.',
 };
