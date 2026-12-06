@@ -1,0 +1,97 @@
+{
+  "date": "2026-12-06",
+  "publishAt": "18:30",
+  "pillar": "Escapadas",
+  "formato": "pov",
+  "estilo": "foto",
+  "link": "https://www.chehagamos.com/escapadas",
+  "sources": [
+    "src/places/places.ts#lujan",
+    "src/places/places.ts#tigre",
+    "src/places/places.ts#chascomus",
+    "src/places/places.ts#san-antonio-de-areco",
+    "src/places/places.ts#isla-martin-garcia"
+  ],
+  "experimento": {
+    "hipotesis": "Un POV de escapadas para el próximo finde, publicado el domingo a la tarde cuando se planea la semana, se guarda y se manda más que un plan de la ciudad.",
+    "cambio": "Formato POV con tema escapadas (cerca de la Ciudad) y cierre que pide mandarlo a con quién vas, a las 18:30"
+  },
+  "slides": [
+    {
+      "kind": "cover",
+      "title": "POV: el próximo finde te escapás de la Ciudad sin irte lejos",
+      "subtitle": "Guardalo para el finde",
+      "photo": "/lugares/lujan.webp",
+      "credit": "Foto: Yaninaamira / Wikimedia Commons (CC BY-SA 3.0)"
+    },
+    {
+      "kind": "item",
+      "title": "Tigre y el Delta",
+      "lines": [
+        "Ríos e islas a una hora en tren desde Retiro.",
+        "Lanchas, Puerto de Frutos y recreos."
+      ],
+      "photo": "/lugares/tigre.webp",
+      "credit": "Foto: Loctus31 / Wikimedia Commons (dominio público)"
+    },
+    {
+      "kind": "item",
+      "title": "Laguna de Chascomús",
+      "lines": [
+        "Una laguna enorme con costanera y atardeceres naranjas.",
+        "Hay deportes náuticos."
+      ],
+      "photo": "/lugares/chascomus.webp",
+      "credit": "Foto: Dario Alpern / Wikimedia Commons (CC BY-SA 4.0)"
+    },
+    {
+      "kind": "item",
+      "title": "San Antonio de Areco",
+      "lines": [
+        "El pueblo de la tradición gaucha.",
+        "Pulperías, artesanos y el río Areco."
+      ],
+      "photo": "/lugares/san-antonio-de-areco.webp",
+      "credit": "Foto: Banfield / Wikimedia Commons (dominio público)"
+    },
+    {
+      "kind": "item",
+      "title": "Isla Martín García",
+      "lines": [
+        "Una isla con historia en medio del Río de la Plata.",
+        "Faro, viejo lazareto y senderos."
+      ],
+      "photo": "/lugares/isla-martin-garcia.webp",
+      "credit": "Foto: Roberto Fiadone / Wikimedia Commons (CC BY-SA 4.0)"
+    },
+    {
+      "kind": "closing",
+      "title": "Mandáselo a con quien te escapás",
+      "subtitle": "Todas las escapadas en chehagamos.com"
+    }
+  ],
+  "instagram": {
+    "format": "reel",
+    "caption": "POV: el próximo finde te escapás de la Ciudad sin irte lejos.\n\n🚤 Tigre y el Delta: ríos e islas, a una hora en tren desde Retiro\n🌅 Laguna de Chascomús: costanera y atardeceres naranjas\n🐎 San Antonio de Areco: el pueblo de la tradición gaucha\n🏝️ Isla Martín García: faro, viejo lazareto y senderos\n\n¿Con quién te escapás? Guardalo y mandáselo.\n\nTodas las escapadas en chehagamos.com (link en la bio).\n\n#buenosaires #escapadas #quehacerenbuenosaires #finde",
+    "alt": [
+      "Agujas góticas de la Basílica de Luján, con el título: POV, el próximo finde te escapás de la Ciudad sin irte lejos.",
+      "Lanchas y muelle en el Delta de Tigre.",
+      "Costanera de la laguna de Chascomús, con árboles y agua.",
+      "Plaza con palmeras y jardines en San Antonio de Areco.",
+      "Casas bajas y una capilla al fondo, en la Isla Martín García.",
+      "Cierre: mandáselo a con quien te escapás. Todas las escapadas en chehagamos.com."
+    ]
+  },
+  "tiktok": {
+    "format": "video",
+    "title": "POV: escapadas cerca de Buenos Aires para el próximo finde",
+    "caption": "POV: el próximo finde te escapás. Tigre, Chascomús, San Antonio de Areco e Isla Martín García. ¿Con quién? Guardalo. Más en chehagamos.com #buenosaires #escapadas #quehacerenbuenosaires"
+  },
+  "youtube": {
+    "title": "Escapadas cerca de Buenos Aires para el finde: 4 ideas #Shorts",
+    "description": "Cuatro escapadas cerca de Buenos Aires: el Delta de Tigre, la laguna de Chascomús, San Antonio de Areco y la Isla Martín García. Todas las escapadas: https://www.chehagamos.com/escapadas\n\n#buenosaires #escapadas"
+  },
+  "facebook": {
+    "text": "POV: el próximo finde te escapás de la Ciudad sin irte lejos.\n\n🚤 Tigre y el Delta\n🌅 Laguna de Chascomús\n🐎 San Antonio de Areco\n🏝️ Isla Martín García\n\n¿Con quién te escapás? Todas las escapadas: https://www.chehagamos.com/escapadas"
+  }
+}
