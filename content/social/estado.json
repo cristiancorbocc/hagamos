@@ -3,5 +3,7 @@
     "date": "2026-12-06",
     "count": 5
   },
-  "ytLocked": false
+  "ytLocked": false,
+  "threadsTokenRefreshedAt": "2026-12-06T23:28:46.817Z",
+  "threadsTokenExpiresAt": "2027-02-04T23:00:19.817Z"
 }

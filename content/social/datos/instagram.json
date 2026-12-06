@@ -1,8 +1,8 @@
 {
-  "fetchedAt": "2026-12-06T22:59:06.913Z",
+  "fetchedAt": "2026-12-06T23:28:46.328Z",
   "account": {
     "id": "17841440453287173",
-    "followers_count": 7,
+    "followers_count": 8,
     "follows_count": 2,
     "media_count": 29
   },
@@ -11,16 +11,16 @@
       "id": "18122870539790250",
       "caption": "POV: el próximo finde te escapás de la Ciudad sin irte lejos.\n\n🚤 Tigre y el Delta: ríos e islas, a una hora en tren desde Retiro\n🌅 Laguna de Chascomús: costan",
       "comments_count": 0,
-      "like_count": 2,
+      "like_count": 4,
       "media_type": "VIDEO",
       "permalink": "https://www.instagram.com/reel/Dgn08NaB8ZN/",
       "timestamp": "2026-12-06T21:32:52+0000",
       "insights": {
-        "reach": 67,
-        "views": 95,
+        "reach": 109,
+        "views": 135,
         "saved": 0,
         "shares": 0,
-        "total_interactions": 2
+        "total_interactions": 4
       }
     },
     {
@@ -32,7 +32,7 @@
       "permalink": "https://www.instagram.com/reel/Dgntrm3hYvH/",
       "timestamp": "2026-12-06T20:29:25+0000",
       "insights": {
-        "reach": 56,
+        "reach": 57,
         "views": 63,
         "saved": 0,
         "shares": 0,
@@ -48,8 +48,8 @@
       "permalink": "https://www.instagram.com/reel/Dgnf9JeBlP2/",
       "timestamp": "2026-12-06T18:29:28+0000",
       "insights": {
-        "reach": 96,
-        "views": 106,
+        "reach": 97,
+        "views": 108,
         "saved": 0,
         "shares": 0,
         "total_interactions": 0
@@ -64,8 +64,8 @@
       "permalink": "https://www.instagram.com/reel/DgnLWrgi05o/",
       "timestamp": "2026-12-06T15:29:24+0000",
       "insights": {
-        "reach": 69,
-        "views": 74,
+        "reach": 70,
+        "views": 76,
         "saved": 0,
         "shares": 0,
         "total_interactions": 2
@@ -97,7 +97,7 @@
       "timestamp": "2026-12-06T13:36:49+0000",
       "insights": {
         "reach": 11,
-        "views": 10,
+        "views": 12,
         "saved": 0,
         "shares": 0,
         "total_interactions": 0
