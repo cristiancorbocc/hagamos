@@ -1,5 +1,5 @@
 {
-  "fetchedAt": "2026-12-06T15:49:19.794Z",
+  "fetchedAt": "2026-12-06T18:28:51.014Z",
   "account": {
     "id": "17841440453287173",
     "followers_count": 7,
@@ -11,16 +11,16 @@
       "id": "18348400516277828",
       "caption": "Domingo por el oeste de Buenos Aires: 3 planes para el que vive acá.\n\n🎻 Feria de Mataderos: comidas regionales, artesanías y folclore en la calle (y al lado, e",
       "comments_count": 0,
-      "like_count": 0,
+      "like_count": 2,
       "media_type": "VIDEO",
       "permalink": "https://www.instagram.com/reel/DgnLWrgi05o/",
       "timestamp": "2026-12-06T15:29:24+0000",
       "insights": {
-        "reach": 0,
-        "views": 0,
+        "reach": 52,
+        "views": 60,
         "saved": 0,
         "shares": 0,
-        "total_interactions": 0
+        "total_interactions": 2
       }
     },
     {
@@ -32,8 +32,8 @@
       "permalink": "https://www.instagram.com/reel/Dgm-rxehz_a/",
       "timestamp": "2026-12-06T13:38:44+0000",
       "insights": {
-        "reach": 44,
-        "views": 50,
+        "reach": 58,
+        "views": 63,
         "saved": 0,
         "shares": 0,
         "total_interactions": 0
@@ -48,8 +48,8 @@
       "permalink": "https://www.instagram.com/reel/Dgm-ciQh8Rc/",
       "timestamp": "2026-12-06T13:36:49+0000",
       "insights": {
-        "reach": 3,
-        "views": 3,
+        "reach": 4,
+        "views": 4,
         "saved": 0,
         "shares": 0,
         "total_interactions": 0
@@ -80,8 +80,8 @@
       "permalink": "https://www.instagram.com/reel/DgldepVzXBC/",
       "timestamp": "2026-12-05T23:29:20+0000",
       "insights": {
-        "reach": 98,
-        "views": 116,
+        "reach": 99,
+        "views": 117,
         "saved": 0,
         "shares": 0,
         "total_interactions": 1
@@ -112,8 +112,8 @@
       "permalink": "https://www.instagram.com/reel/DglI4TTBAZK/",
       "timestamp": "2026-12-05T20:29:21+0000",
       "insights": {
-        "reach": 6,
-        "views": 8,
+        "reach": 9,
+        "views": 11,
         "saved": 0,
         "shares": 0,
         "total_interactions": 0
@@ -128,8 +128,8 @@
       "permalink": "https://www.instagram.com/reel/Dgk7JBiAVrN/",
       "timestamp": "2026-12-05T18:29:18+0000",
       "insights": {
-        "reach": 98,
-        "views": 125,
+        "reach": 99,
+        "views": 128,
         "saved": 1,
         "shares": 1,
         "total_interactions": 4
@@ -193,7 +193,7 @@
       "timestamp": "2026-12-05T01:53:44+0000",
       "insights": {
         "reach": 104,
-        "views": 119,
+        "views": 120,
         "saved": 1,
         "shares": 0,
         "total_interactions": 2
@@ -320,7 +320,7 @@
       "permalink": "https://www.instagram.com/reel/DggOqkFBvJB/",
       "timestamp": "2026-12-03T22:43:41+0000",
       "insights": {
-        "reach": 198,
+        "reach": 199,
         "views": 226,
         "saved": 0,
         "shares": 0,
