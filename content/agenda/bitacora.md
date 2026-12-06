@@ -63,3 +63,14 @@ Lo más nuevo arriba. Cada entrada: cuántas actividades se sumaron, re-verifica
 - **Descartadas a propósito:** Esperando a Godot y Ricardo III (ya en events.json), Invasiones I (la ficha es de la temporada 2027), exposición de Alicia D'Amico y San Martín en los '80 (sin fecha de cierre), Polo: la ficha de la Ciudad dice 14 h pero otras fuentes dicen 16:30 h, se publicó con aviso de confirmar.
 - **Hueco más grande:** ferias, gastronomía, stand-up (sin fuente oficial abierta), barrios del sur y oeste. Quedó por debajo de las 20 sumas por la regla de oro: sin ficha oficial abierta, no se publica.
 - **Idea:** pedir a quien administra el entorno que habilite teatroflores.com.ar, planetario.gob.ar y sansilvestrebuenosaires.com, y buscar el slug real de las fichas de linda desde un sitemap.
+
+## 2026-12-06 — nube
+- **Sumadas: 15** (re-verificadas: 0, sacadas: las terminadas el 04 y el 05/12 salvo las que citan publicaciones de redes en cola (se dejaron porque publicaciones de redes en cola las citan); nada tenía `fetchedAt` de 10 días o más). Todas abiertas con WebFetch en la página oficial de la sala o de la ficha el 06/12, sin precios. Total vigente en la agenda investigada: 136. Quedó por debajo de las 20 por la regla de oro.
+- **Barrios:** Palermo 8 (Bebop Club), San Nicolás 5 (Teatro Colón 4, Centro de la Cooperación 1), Balvanera 2 (Konex). **Gratis: 1** (Literatura y Dictadura).
+- **Categorías:** Música 11, Paseo 1, Fiesta 1, Otros 1, más las del Colón.
+- **Fuentes que funcionaron:** teatrocolon.org.ar (calendario y fichas), teatrocoliseo.org.ar, bebopclub.com.ar y su ticketera, cafevinilo.com.ar, cckonex.org (home), centrocultural.coop/eventos, linda agenda-anual (lista sin fichas).
+- **No sirvieron:** entradas.cckonex.org (403; Chukujam y Bingo Drag se verificaron en la home de cckonex.org), Trío Luminar en teatrocolon.org.ar (pantalla de verificación), complejoteatral.gob.ar (pantalla de verificación), estadioobras.com.ar (503), teatrosanmartin.com.ar (no resuelve DNS: habilitarlo), linda.buenosaires.gob.ar/agenda y /eventos (cargan por JavaScript), buenosaires.gob.ar/eventos-etiquetas (404).
+- **Descartadas:** Mesa Dulce (sin ficha abierta y es hoy), La Bomba de Tiempo (ya en events.json), shows de Divididos, Kevin Johansen, Los Cafres y Estelares (sin ficha oficial abierta).
+- **Hueco más grande:** barrios del sur y oeste, ferias, gastronomía y stand-up; casi todo lo verificable viene de salas con sitio abierto en Palermo y el Centro.
+- **Idea:** pedir que el entorno habilite entradas.cckonex.org, estadioobras.com.ar y teatrosanmartin.com.ar, y buscar el sitemap de linda para recorrer fichas con fecha y gratuidad.
+- 👤 Para el dueño: habilitar teatrosanmartin.com.ar y entradas.cckonex.org en la red del entorno (docs/AGENTES.md).
