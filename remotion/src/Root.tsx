@@ -7,7 +7,7 @@ import { FPS, H, W, duracion, type Guion } from './marca';
 import { Video } from './Video';
 
 // Archivo (OFL), la fuente de la marca; la copia scripts/preparar.mjs a public/fuentes.
-for (const weight of ['700', '900']) {
+for (const weight of ['700', '800']) {
   loadFont({ family: 'Archivo', url: staticFile(`fuentes/archivo-${weight}.woff2`), weight });
 }
 

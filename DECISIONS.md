@@ -644,3 +644,19 @@ Pedido del dueño: más profundidad en la investigación de planes y escapadas a
 - Toda parada de video con foto: la foto real del lugar (Commons, no ilustrativa, `"id": "<lugar>"`) o Pexels; sin
   foto, la pieza no sale. Títulos de tarjeta en 1 o 2 renglones sin cortar palabras; karaoke con espacios reales.
 - `ESTILO_NUEVO_APROBADO` sigue en `false` hasta que el dueño apruebe la referencia v2.
+## Redes: brand book, gancho motivador, verdad por lugar, prosodia SSML y música en composé (06/12/2026, noche)
+- Pedido del dueño después de ver la v2 (Saavedra): tono "un amigo que te tira la posta" igual que la web, gancho que
+  motive (no folleto), voz que no lea la placa, cero alucinaciones ("el Parque Saavedra no tiene lago"), prosodia con
+  SSML, voz femenina como A/B y música que respire con la voz.
+- El "lago" salió de nuestra propia ficha (`details.ts`, sin fuente). Se corrigió con la página oficial de la Comuna 12
+  (patio de juegos con calesita) y desde el 08/12 un atributo solo se dice si está en la ficha y la ficha tiene
+  `source` o `verified` (`guion-verificado.mjs`, en `validate.mjs`).
+- Gancho: 8 a 14 palabras (el dueño pidió 8 a 11, pero sus tres ejemplos tienen 13 y 14); cada oración de la voz, 12
+  como máximo; una exclamación suave por pieza en la voz (en pantalla siguen prohibidas).
+- SSML: el servicio gratis de edge-tts no acepta SSML propio (escapa el texto; solo ritmo, tono y volumen). Se guarda el
+  SSML del guion (`<base>.ssml`) y se sintetiza frase por frase con su prosodia; `<emphasis>` se aproxima con +2 Hz y
+  +8 % de volumen en la frase. Si algún día hay un TTS que acepte SSML, se le pasa el archivo tal cual.
+- Música: arranque −6 dB respecto de la voz (2,5 s), −15 dB mientras habla, −5 dB en pausas, −8 dB con el cierre y un
+  golpe seco al entrar la placa final.
+- Marca: el video usaba amarillo como acento y texto claro sobre naranja; ahora todo sale de los tokens de la web
+  (naranja acento único con texto negro, papel #F6F5F2, Archivo 800, 180 ms). `marca-check.mjs` da el checklist.

@@ -51,20 +51,20 @@ const Gancho: React.FC<{ g: Guion; look: Look; fotos: Foto[] }> = ({ g, look, fo
           </div>
         ) : null}
         <Golpe desde={0}>
-          <div style={{ backgroundColor: pal.acento, color: pal.tintaAcento, fontWeight: 900, fontSize: entra(g.gancho.etiqueta, 96, 1300), padding: '6px 34px', borderRadius: 18, transform: 'rotate(-4deg)', marginBottom: 34 }}>
+          <div style={{ backgroundColor: pal.acento, color: pal.tintaAcento, fontWeight: 800, fontSize: entra(g.gancho.etiqueta, 96, 1300), padding: '6px 34px', borderRadius: 18, transform: 'rotate(-4deg)', marginBottom: 34 }}>
             {g.gancho.etiqueta}
           </div>
         </Golpe>
         {g.gancho.lineas.map((l, k) => (
           <Golpe key={l} desde={golpe(1 + k, bpm)}>
-            <div style={{ color: PAPER, fontWeight: 900, fontSize: entra(l, 132), lineHeight: 1.02, letterSpacing: -3, textShadow: sombraTexto, whiteSpace: 'nowrap' }}>{l}</div>
+            <div style={{ color: PAPER, fontWeight: 800, fontSize: entra(l, 132), lineHeight: 1.02, letterSpacing: -3, textShadow: sombraTexto, whiteSpace: 'nowrap' }}>{l}</div>
           </Golpe>
         ))}
         <div style={{ marginTop: 30 }}>
           {g.gancho.remate.map((l, k) => (
             <Golpe key={l} desde={golpe(3 + k * 0.5, bpm)} style={{ marginTop: 10 }}>
               <Resaltado desde={golpe(3 + k * 0.5, bpm) + 3} color={pal.remate} tinta={pal.tintaRemate} tamaño={entra(l, 92, 1400)}>
-                <span style={{ fontWeight: 900 }}>{l}</span>
+                <span style={{ fontWeight: 800 }}>{l}</span>
               </Resaltado>
             </Golpe>
           ))}
@@ -137,7 +137,7 @@ const BloqueParada: React.FC<{ p: Parada; bpm: number; dur: number; look: Look; 
           {(() => {
             const a = ajustar(p.nombre, 160, 880, FACTOR_LOOK[look.titulo]);
             return a.lineas.map((l) => (
-              <div key={l} style={{ fontWeight: 900, letterSpacing: -4, lineHeight: 1.08, whiteSpace: 'nowrap', marginBottom: 8 }}>
+              <div key={l} style={{ fontWeight: 800, letterSpacing: -4, lineHeight: 1.08, whiteSpace: 'nowrap', marginBottom: 8 }}>
                 <Titulo desde={golpe(1, bpm)} beat={beat} texto={l} tamaño={a.tamaño} look={look} />
               </div>
             ));
@@ -203,7 +203,7 @@ const GanchoVersus: React.FC<{ g: Guion; look: Look }> = ({ g, look }) => {
             backgroundColor: pal.remate,
             color: pal.tintaRemate,
             fontSize: 110,
-            fontWeight: 900,
+            fontWeight: 800,
             display: 'flex',
             alignItems: 'center',
             justifyContent: 'center',
@@ -217,7 +217,7 @@ const GanchoVersus: React.FC<{ g: Guion; look: Look }> = ({ g, look }) => {
       <div style={{ position: 'absolute', left: 0, right: 0, top: 160, display: 'flex', flexDirection: 'column', alignItems: 'center' }}>
         {g.gancho.lineas.map((l, k) => (
           <Golpe key={l} desde={golpe(3 + k, bpm)}>
-            <div style={{ color: PAPER, fontWeight: 900, fontSize: entra(l, 110), letterSpacing: -2, textShadow: sombraTexto, whiteSpace: 'nowrap' }}>{l}</div>
+            <div style={{ color: PAPER, fontWeight: 800, fontSize: entra(l, 110), letterSpacing: -2, textShadow: sombraTexto, whiteSpace: 'nowrap' }}>{l}</div>
           </Golpe>
         ))}
       </div>
@@ -248,7 +248,7 @@ const Duelo: React.FC<{ g: Guion; look: Look; golpes: number }> = ({ g, look, go
                 color: k === 0 ? pal.tintaAcento : pal.tintaRemate,
                 border: `6px solid ${PAPER}`,
                 fontSize: 110,
-                fontWeight: 900,
+                fontWeight: 800,
                 display: 'flex',
                 alignItems: 'center',
                 justifyContent: 'center',
@@ -257,14 +257,14 @@ const Duelo: React.FC<{ g: Guion; look: Look; golpes: number }> = ({ g, look, go
             >
               {k === 0 ? 'A' : 'B'}
             </div>
-            <div style={{ color: PAPER, fontSize: entra(p.nombre, 96, 1100), fontWeight: 900, letterSpacing: -2, textShadow: sombraTexto, whiteSpace: 'nowrap' }}>{p.nombre}</div>
+            <div style={{ color: PAPER, fontSize: entra(p.nombre, 96, 1100), fontWeight: 800, letterSpacing: -2, textShadow: sombraTexto, whiteSpace: 'nowrap' }}>{p.nombre}</div>
           </div>
         </div>
       ))}
       <Corte look={look} />
       <AbsoluteFill style={{ justifyContent: 'center', alignItems: 'center' }}>
         <Golpe desde={golpe(0.5, bpm)}>
-          <div style={{ backgroundColor: PAPER, color: INK, fontWeight: 900, fontSize: entra(g.duelo?.pregunta ?? '', 120, 1300), padding: '14px 40px', borderRadius: 20, transform: 'rotate(-2deg)', boxShadow: '0 12px 40px rgba(0,0,0,0.45)', whiteSpace: 'nowrap' }}>
+          <div style={{ backgroundColor: PAPER, color: INK, fontWeight: 800, fontSize: entra(g.duelo?.pregunta ?? '', 120, 1300), padding: '14px 40px', borderRadius: 20, transform: 'rotate(-2deg)', boxShadow: '0 12px 40px rgba(0,0,0,0.45)', whiteSpace: 'nowrap' }}>
             {g.duelo?.pregunta}
           </div>
         </Golpe>
@@ -294,7 +294,7 @@ const Dato: React.FC<{ g: Guion; look: Look; i: number; dur: number }> = ({ g, l
         <Golpe desde={0} style={{ marginBottom: 24 }}>
           <Titulo desde={0} beat={beat} texto={String(i + 1).padStart(2, '0')} tamaño={200} look={look} />
         </Golpe>
-        <div style={{ color: PAPER, fontSize: texto.length > 34 ? 72 : 84, fontWeight: 900, lineHeight: 1.05, letterSpacing: -2, textShadow: sombraTexto, transform: `translateY(${sube}px)`, opacity: frame >= golpe(0.5, bpm) ? 1 : 0, maxWidth: 900 }}>
+        <div style={{ color: PAPER, fontSize: texto.length > 34 ? 72 : 84, fontWeight: 800, lineHeight: 1.05, letterSpacing: -2, textShadow: sombraTexto, transform: `translateY(${sube}px)`, opacity: frame >= golpe(0.5, bpm) ? 1 : 0, maxWidth: 900 }}>
           {texto}
         </div>
       </AbsoluteFill>
@@ -320,7 +320,7 @@ const Cierre: React.FC<{ g: Guion; look: Look }> = ({ g, look }) => {
       <AbsoluteFill style={{ justifyContent: 'center', padding: '0 90px', transform: `scale(${pulso})`, transformOrigin: '20% 50%' }}>
         {g.cierre.lineas.map((l, k) => (
           <Golpe key={l} desde={golpe(0.5 + k, bpm)}>
-            <div style={{ color: k === 0 ? pal.cierre1 : pal.cierre2, fontWeight: 900, fontSize: entra(l, 140, 1600), lineHeight: 1.02, letterSpacing: -4, whiteSpace: 'nowrap' }}>{l}</div>
+            <div style={{ color: k === 0 ? pal.cierre1 : pal.cierre2, fontWeight: 800, fontSize: entra(l, 140, 1600), lineHeight: 1.02, letterSpacing: -4, whiteSpace: 'nowrap' }}>{l}</div>
           </Golpe>
         ))}
         <div style={{ marginTop: 40, opacity: frame >= golpe(2, bpm) ? 1 : 0, transform: `translateX(${flecha + (frame > golpe(3, bpm) ? vaiven : 0)}px)` }}>
@@ -407,6 +407,12 @@ export const Video: React.FC<{ g: Guion }> = ({ g }) => {
         }
       />
       {voz ? <Audio src={staticFile(voz.archivo)} volume={1} /> : null}
+      {vozManda(g) ? (
+        // Cierre marcado: un golpe seco cuando entra la placa final con "Para innovar en tus planes…".
+        <Sequence from={desde('cierre')} durationInFrames={20} layout="none">
+          <Audio src={staticFile('sfx/pop.wav')} volume={0.55} />
+        </Sequence>
+      ) : null}
       {cortes.map((c) => (
         <Sequence key={`w${c}`} from={Math.max(0, c - 6)} durationInFrames={20} layout="none">
           <Audio src={staticFile('sfx/whoosh.wav')} volume={0.45} />

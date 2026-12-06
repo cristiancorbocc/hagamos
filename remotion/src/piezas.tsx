@@ -125,7 +125,7 @@ export const Titulo: React.FC<{ desde: number; beat: number; texto: string; tama
     const lleno = interpolate(frame, [desde + beat, desde + beat + 4], [0, 1], clamp);
     const t = tamaño * 1.12;
     return (
-      <span style={{ position: 'relative', display: 'inline-block', fontSize: t, fontWeight: 900, letterSpacing: -3 }}>
+      <span style={{ position: 'relative', display: 'inline-block', fontSize: t, fontWeight: 800, letterSpacing: -3 }}>
         <span style={{ color: 'transparent', WebkitTextStroke: `${Math.max(3, t / 40)}px ${PAPER}` }}>{texto}</span>
         <span style={{ position: 'absolute', left: 0, top: 0, color: pal.acento === INK ? PAPER : pal.acento, clipPath: `inset(${(1 - lleno) * 100}% 0 0 0)` }}>{texto}</span>
       </span>
@@ -138,7 +138,7 @@ export const Titulo: React.FC<{ desde: number; beat: number; texto: string; tama
         style={{
           display: 'inline-block',
           fontSize: tamaño,
-          fontWeight: 900,
+          fontWeight: 800,
           letterSpacing: -3,
           color: pal.tintaAcento,
           backgroundColor: pal.acento,
@@ -218,7 +218,7 @@ export const Recorrido: React.FC<{ total: number; actual: number; progreso: numb
               backgroundColor: hecho ? SUN : 'rgba(18,18,18,0.6)',
               border: `5px solid ${hecho ? SUN : 'rgba(255,247,242,0.6)'}`,
               color: INK,
-              fontWeight: 900,
+              fontWeight: 800,
               fontSize: 30,
               display: 'flex',
               alignItems: 'center',
@@ -243,6 +243,6 @@ export const Logo: React.FC<{ sitio: string; tinta?: string; globo?: string; pun
       <circle fill={puntos} cx="16" cy="14.8" r="2.1" />
       <circle fill={puntos} cx="21.5" cy="14.8" r="2.1" />
     </svg>
-    <span style={{ fontSize: 64, fontWeight: 900, color: tinta, letterSpacing: -1 }}>{sitio}</span>
+    <span style={{ fontSize: 64, fontWeight: 800, color: tinta, letterSpacing: -1 }}>{sitio}</span>
   </div>
 );

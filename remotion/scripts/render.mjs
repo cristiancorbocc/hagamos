@@ -64,7 +64,9 @@ export function completarGuion(g, datos = {}, { voz = null, coords = coordsDelSi
  * la música sola queda 1 dB debajo (≈ -15 LUFS cuando el video termina en -14), en las pausas 5 dB debajo y mientras
  * habla 10 dB debajo. Se mide la voz y el tema y se pasa a volúmenes lineales para Remotion.
  */
-export const MEZCLA_DB = { sola: -1, pausa: -5, bajo: -10 };
+// Niveles de la música respecto de la voz (dB, medidos en LUFS). Composé del 06/12/2026: arranque arriba con el
+// golpe del tema, unos 15 dB debajo mientras habla, sube en las pausas y remata con el cierre.
+export const MEZCLA_DB = { sola: -1, gancho: -6, pausa: -5, bajo: -15, cierre: -8 };
 export function lufsDe(file, bin = ffmpegBin()) {
   const err = spawnSync(bin, ['-hide_banner', '-nostats', '-i', file, '-af', 'loudnorm=print_format=json', '-f', 'null', process.platform === 'win32' ? 'NUL' : '/dev/null'], { encoding: 'utf8' }).stderr ?? '';
   const m = err.match(/"input_i" : "(-?[\d.]+)"/);
@@ -73,7 +75,7 @@ export function lufsDe(file, bin = ffmpegBin()) {
 export function mezclaDe(lufsVoz, lufsMusica, db = MEZCLA_DB) {
   if (lufsVoz == null || lufsMusica == null || !Number.isFinite(lufsVoz) || !Number.isFinite(lufsMusica)) return null;
   const lin = (rel) => Math.min(1, Math.round(10 ** ((lufsVoz + rel - lufsMusica) / 20) * 1000) / 1000);
-  return { sola: lin(db.sola), pausa: lin(db.pausa), bajo: lin(db.bajo) };
+  return Object.fromEntries(Object.entries(db).map(([k, v]) => [k, lin(v)]));
 }
 
 export async function renderizar(json, salida, { musicaId = null, musicaArchivo = null, voz = null, crf = 21, log = console.log } = {}) {

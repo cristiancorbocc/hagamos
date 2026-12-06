@@ -52,9 +52,15 @@ Arranque (06/12): ALWAYS_ON `duelo`, `mapa-barrio`, `micro-itinerario`; TESTING 
 ## Voz (resumen; manda `.agents/brand-profile.md`)
 - Editor porteño de 35, observacional y directo. Cada parada: **por qué** (`porque`, ≤ 70) y, si es cierto, **qué
   evitar** (`evitar`, ≤ 42): la fila de las 20, el combo para turistas, la mesa sobre la avenida.
-- Gancho (0 a 3 s, máximo 12 palabras): una tensión, un dato contraintuitivo o un problema real del porteño ("Dejá
-  Palermo este sábado: Saavedra tiene lago, bicisenda y bodegón."). Nunca un título descriptivo ("San Telmo de 5 a 9",
-  "Un domingo en Palermo"); lo frena `ganchoProblems` desde el 08/12. Nada de "POV:", "3 planes que…".
+- Tono: "un amigo que te tira la posta", igual que la web. Cero agencia de turismo, cero locutor de TV.
+- Gancho (0 a 3 s, 8 a 14 palabras): tensión + ganas de salir, cortar la rutina o inspiración, con energía que sube
+  ("¿Otro finde igual que siempre? ¡Cortá la rutina en Saavedra!"). Nunca un título descriptivo ("San Telmo de 5 a 9")
+  ni una lista de atributos ("Saavedra tiene lago, bicisenda y bodegón"); lo frena `ganchoProblems`.
+- **Voz ≠ placa:** la tarjeta lleva el dato duro (hora, lugar, dirección) y la voz cuenta el porqué con otras
+  palabras; la voz no lee el "antes", no dice la hora y no repite el "porque" (`vozVsPlacaProblems`).
+- **Verdad por lugar:** cada atributo (lago, terraza, bicisenda, milonga, vista…) tiene que estar en la ficha del
+  sitio de ESE lugar, y la ficha tiene que tener fuente o fecha de verificación (`node scripts/social/guion-verificado.mjs`).
+  Si no está, no se dice; si hace falta, primero se verifica y se carga la fuente en `src/places/details.ts`.
 - **Anti-turista (dueño, 06/12):** el contenido es para porteños. Sin paradas de postal (Caminito, Obelisco, Mafalda,
   Puerto Madero clásico, Casa Rosada, Recoleta, Tortoni, Ateneo, Bombonera, Feria de San Telmo, Colón, Barolo) salvo
   un evento puntual nuevo declarado con `"postalEvento"`. Prioridad: bares de barrio, cafés de especialidad, centros
@@ -76,14 +82,17 @@ Arranque (06/12): ALWAYS_ON `duelo`, `mapa-barrio`, `micro-itinerario`; TESTING 
 
 ## Voz en off (ritmo respirado, dueño 06/12)
 - `"voz": { "bloques": ["<gancho>", "<parada 1>", "<parada 2>", "<parada 3>"], "quien": "elena" | "tomas" }`: un
-  bloque por parte del video (gancho + una sola oración de ≤16 palabras por parada). El cierre "Para innovar en tus
+  bloque por parte del video (gancho + 1 o 2 oraciones de ≤12 palabras por parada). `*palabra*` marca el énfasis
+  (barrio, plan, cierre). El cierre "Para innovar en tus
   planes, chehagamos punto com." lo suma el robot: no lo escribas. Total 40 a 66 palabras con el cierre (18–24 s).
-- edge-tts es-AR a +5 %; silencios reales de 0,6 s tras el gancho, 0,5 s entre paradas y 0,55 s antes del cierre. Cada
+- Prosodia SSML (`<base>.ssml`): gancho a +8 % y +4 Hz, paradas a +5 %, cierre a +3 % y +2 Hz; énfasis moderado en
+  las `*palabras*`; 350 ms entre frases y 550 ms entre partes. Se sintetiza frase por frase (edge-tts gratis no acepta
+  SSML propio). Cada
   escena cambia cuando termina la pausa de la voz anterior y la placa final entra con el cierre.
-- Música: pista propia con groove de `banco-musical/` según la vibra (`musica-propia.mjs`); se mide en LUFS y baja
-  10 dB mientras habla, sube en las pausas y queda casi al nivel de la voz al final.
+- Música en composé (`volumenMusica`): los primeros 2,5 s arriba con el golpe del tema, unos 15 dB debajo de la voz
+  mientras habla, sube en las pausas de 550 ms y remata con el cierre (más un golpe seco cuando entra la placa final).
 - Candado: `ESTILO_NUEVO_APROBADO` en `scripts/social/video.mjs` sigue en `false` hasta que el dueño apruebe el video de
-  referencia (v2: `reports/redes-editorial-prueba/test-reel-v2.mp4`).
+  referencia (v3: `reports/redes-editorial-prueba/test-reel-v3-elena.mp4` y `-tomas.mp4`).
 
 ## Antes de entregar
 `viral-retention-critic` → `humanizer-editor` → `voz-editorial.mjs` → `social-seo-packager` → render y cuadro fijo →

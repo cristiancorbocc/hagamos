@@ -117,8 +117,9 @@ export const PLACE_DETAILS: Readonly<Record<string, PlaceDetail>> = {
     tip: 'Es un lugar para recorrer con calma y en silencio; la vista al río acompaña la reflexión.',
   },
   'parque-saavedra': {
-    about: 'Un parque amplio en Saavedra, con árboles, un lago y espacio para correr y hacer picnic, lejos del ruido del centro. Lo eligen las familias del barrio para pasar la tarde.',
+    about: 'Un parque amplio en Saavedra, con árboles, pasto y un patio de juegos con calesita que la Ciudad renovó. Lo eligen las familias del barrio para pasar la tarde.',
     tip: 'Es un buen plan de fin de semana con chicos si vivís o te quedás en la zona norte.',
+    source: 'https://buenosaires.gob.ar/gcaba_historico/mejoras-comunales-en-comuna-12/patio-de-juegos-parque-saavedra',
   },
   caminito: {
     about: 'El pasaje de casas de chapa pintadas de colores, en La Boca, es una de las postales de Buenos Aires. Hay tango en la calle, artistas, fileteado y el recuerdo del puerto y de Benito Quinquela Martín, que impulsó su creación.',

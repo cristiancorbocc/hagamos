@@ -82,7 +82,7 @@ export const Badge: React.FC<{ texto: string; desde?: number; fondo?: string; ti
 export const BadgeGasto: React.FC<{ gasto: Gasto; desde?: number }> = ({ gasto, desde }) => (
   <Badge texto={GASTO[gasto]} desde={desde} fondo={gasto === 'gratis' ? SUN : INK} tinta={gasto === 'gratis' ? INK : PAPER} />
 );
-export const BadgeHora: React.FC<{ hora: string; desde?: number }> = ({ hora, desde }) => <Badge texto={hora} desde={desde} fondo={BRAND} tinta={PAPER} />;
+export const BadgeHora: React.FC<{ hora: string; desde?: number }> = ({ hora, desde }) => <Badge texto={hora} desde={desde} fondo={BRAND} tinta={INK} />;
 export const BadgeClima: React.FC<{ tipo: keyof typeof CLIMA; temp: number; desde?: number }> = ({ tipo, temp, desde }) => (
   <Badge texto={`${CLIMA[tipo]} · ${Math.round(temp)} °C`} desde={desde} fondo={SUN} tinta={INK} />
 );
@@ -171,10 +171,10 @@ export const TarjetaEditorial: React.FC<{ p: Parada; n: number; pal: Paleta; par
   return (
     <AbsoluteFill style={{ backgroundColor: fondo, fontFamily: FUENTE }}>
       <div style={{ position: 'absolute', top: 500, left: 90, right: 90, display: 'flex', justifyContent: 'space-between', alignItems: 'flex-start' }}>
-        <div style={{ fontSize: 260, fontWeight: 900, letterSpacing: -12, lineHeight: 0.8, color: pal.acento === INK && !oscuro ? BRAND : pal.acento, transform: `translateY(${(1 - entra) * 60}px)` }}>
+        <div style={{ fontSize: 260, fontWeight: 800, letterSpacing: -12, lineHeight: 0.8, color: pal.acento === INK && !oscuro ? BRAND : pal.acento, transform: `translateY(${(1 - entra) * 60}px)` }}>
           {String(n).padStart(2, '0')}
         </div>
-        {p.coords ? <MiniMapa paradas={paradas ?? [p]} actual={(paradas ?? [p]).indexOf(p)} tamaño={340} tinta={tinta} fondo={oscuro ? '#1e1e1e' : '#f3e9e1'} acento={BRAND} /> : null}
+        {p.coords ? <MiniMapa paradas={paradas ?? [p]} actual={(paradas ?? [p]).indexOf(p)} tamaño={340} tinta={tinta} fondo={oscuro ? '#18181b' : '#ffffff'} acento={BRAND} /> : null}
       </div>
       <div style={{ position: 'absolute', top: 900, left: 90, right: 90, height: 6, backgroundColor: tinta, transform: `scaleX(${entra})`, transformOrigin: 'left' }} />
       {p.porque ? (
@@ -194,7 +194,7 @@ export const Evitar: React.FC<{ texto: string; desde: number }> = ({ texto, desd
   if (frame < desde) return null;
   return (
     <div style={{ display: 'inline-flex', alignItems: 'center', gap: 16, backgroundColor: 'rgba(18,18,18,0.78)', color: PAPER, fontFamily: FUENTE, fontWeight: 700, fontSize: 42, padding: '10px 24px', borderRadius: 10, opacity: p }}>
-      <span style={{ color: SUN, fontWeight: 900 }}>Evitá</span>
+      <span style={{ color: SUN, fontWeight: 800 }}>Evitá</span>
       <span style={{ position: 'relative' }}>
         {texto}
         <span style={{ position: 'absolute', left: 0, top: '54%', height: 5, width: `${p * 100}%`, backgroundColor: BRAND }} />
@@ -239,7 +239,7 @@ export function frasesDe(palabras: Palabra[], max = 4) {
  * Subtítulos activos sincronizados con la voz: la frase que suena, con la palabra actual resaltada. Zona segura 9:16:
  * arriba (debajo del recorrido, a 330 px), lejos de la interfaz de TikTok/Reels de abajo y del costado derecho.
  */
-export const Subtitulos: React.FC<{ palabras: Palabra[]; acento?: string }> = ({ palabras, acento = SUN }) => {
+export const Subtitulos: React.FC<{ palabras: Palabra[]; acento?: string }> = ({ palabras, acento = BRAND }) => {
   const frame = useCurrentFrame();
   const t = frame / FPS;
   const frases = frasesDe(palabras);
@@ -249,7 +249,7 @@ export const Subtitulos: React.FC<{ palabras: Palabra[]; acento?: string }> = ({
     <div style={{ position: 'absolute', top: 330, left: 80, right: 140, display: 'flex', justifyContent: 'center' }}>
       {/* Palabras separadas por un espacio real y un hueco fijo: nunca se pegan ("casi nadie", no "casinadie"). La palabra
           activa cambia de color y se subraya, sin agrandarse (agrandar la montaba sobre la de al lado). */}
-      <div style={{ backgroundColor: 'rgba(18,18,18,0.82)', borderRadius: 16, padding: '14px 30px', fontFamily: FUENTE, fontWeight: 900, fontSize: 56, lineHeight: 1.2, color: PAPER, display: 'flex', flexWrap: 'wrap', justifyContent: 'center', columnGap: 18, rowGap: 4, maxWidth: 820 }}>
+      <div style={{ backgroundColor: 'rgba(18,18,18,0.82)', borderRadius: 16, padding: '14px 30px', fontFamily: FUENTE, fontWeight: 800, fontSize: 56, lineHeight: 1.2, color: PAPER, display: 'flex', flexWrap: 'wrap', justifyContent: 'center', columnGap: 18, rowGap: 4, maxWidth: 820 }}>
         {f.map((p, k) => {
           const activa = t >= p.t0 && t < p.t1 + 0.05;
           return (

@@ -35,14 +35,17 @@ Horas de Buenos Aires (UTC−3).
 - 06/12: Firecrawl conectado en los tres lugares (`.env.local`, GitHub Secrets y variables del entorno de nube
   Default, red completa); probado en local con la cartelera del Complejo Teatral. Las rutinas de los curadores leen
   `.claude/agents/curador-*.md` (no un texto copiado), así que ya tienen el plan B y el protocolo de curaduría.
-- 06/12 (noche, tras ver el video "San Telmo de 5 a 9"): **voz respirada** (edge-tts +5 %, `voz.bloques` = gancho +
-  una oración por parada, silencios de 0,6/0,5/0,55 s, 18–24 s) con **cierre automático** "Para innovar en tus planes,
-  chehagamos punto com." sincronizado con la placa final; escenas que cambian al terminar cada pausa; **gancho con
-  tensión** ≤12 palabras (nunca título descriptivo); **regla anti-turista** (`anti-turista.mjs`: sin Caminito,
-  Obelisco, Mafalda, Puerto Madero… salvo `postalEvento`); **música propia con groove** según la vibra y mezcla medida
-  en LUFS (−10 dB bajo la voz, sube en las pausas); ninguna parada de video sin foto (foto real Commons del lugar o
-  Pexels); títulos de tarjeta sin cortar palabras y karaoke con espacios. Todo obligatorio desde el 08/12 en
-  `validate.mjs`. Referencia v2: `reports/redes-editorial-prueba/test-reel-v2.mp4` (Saavedra, ~23 s).
+- 06/12 (noche, tras ver la v2): **videos alineados al brand book y a la web**: tono "un amigo que te tira la posta";
+  Remotion con los tokens de `app.css` (naranja acento único con texto negro, papel #F6F5F2, Archivo 800, 180 ms;
+  `marca-check.mjs` lo controla y da el checklist); **gancho motivador** 8–14 palabras sin folleto; **voz ≠ placa**
+  y **verdad por lugar** (`guion-verificado.mjs`: cada atributo tiene que estar en la ficha con fuente); **prosodia
+  SSML** (`<base>.ssml`, gancho +8 %/+4 Hz, énfasis en `*palabras*`, 350/550 ms, síntesis por frase); **música en
+  composé** (arranque arriba 2,5 s, −15 dB bajo la voz, sube en pausas, cierre marcado con golpe). Ficha del Parque
+  Saavedra corregida (no tiene lago; ahora con fuente oficial: patio de juegos con calesita). Referencia v3 en
+  `reports/redes-editorial-prueba/test-reel-v3-elena.mp4` y `-tomas.mp4` (A/B de voces).
+- 06/12 (noche, tras el video "San Telmo de 5 a 9"): voz respirada por bloques con cierre automático a la web,
+  escenas que cortan en las pausas, regla anti-turista (`anti-turista.mjs`), música propia con groove, ninguna parada
+  sin foto, títulos sin cortar palabras y karaoke con espacios (obligatorio desde el 08/12).
 - 06/12: skill **`watch`** (solo uso manual local; `gate.mjs` frena cualquier workflow que la nombre):
   `node .claude/skills/watch/watch.mjs <video>` saca 1 cuadro cada 2 s (o `--cada 1.5`, máx. 40) + `hoja.jpg` con la
   zona segura 9:16, `--cortes` y `--audio`; todo en `/tmp/watch-audit/`, `--limpiar` al terminar. Usa el ffmpeg de
@@ -80,23 +83,19 @@ Horas de Buenos Aires (UTC−3).
 - 06/12: **redes a nivel editorial** (desde el 08/12): manual de voz en `.agents/brand-profile.md` + `voz-editorial.mjs`,
   ningún visual repetido en 45 días (`visual_history.json`), capa gráfica propia en Remotion y placas, plantilla
   `ruta`, B-roll atmosférico y loop `analyze-learnings.mjs` → `content/social/datos/LEARNINGS.md`.
-- 06/12: skills archivadas en `docs/archivo/skills-viejas/` (`frontend-design`, `scheduling-and-queue`,
-  `platform-specs-and-validation`); `web-dev` movida a `.claude/skills/`; referencias viejas corregidas.
-
 - 06/12: Actions al mínimo: `buscadores.yml` solo diario (sin push ni espera de 4 min), `ci.yml` ignora `content/**` y `*.md`, `redes.yml` de 32 a 8 cron (uno de respaldo por turno, 23 min después; el Worker dispara a horario). Estimado: de ~6.000 a ~1.500 min/mes.
 - 06/12: limpieza aprobada por el dueño: borradas copias viejas de skills, prompts, plantillas, propuestas descartadas y scripts sin uso (incluido Pollinations); paquete v1.4 movido a `docs/paquete-v1.4/` y roadmaps a `docs/archivo/`. Falta actualizar `ba-visual-director` (menciona `generate_image.py`).
-- 06/12: curadores a la 01:00; analista cada 48 h; mejora diaria sin priorizar categorías + revisión diaria de diseño.
 - 06/12: 12 lugares nuevos (speakeasies, bodegones, restaurantes por barrio) y 5 páginas de barrio nuevas.
 
 ## Pendiente
 
 - 06/12 noche: **ningún plan disponible se descarta** (dueño: "no quiero descartar ninguna actividad o plan disponible"). El Quality Gate solo saca lo terminado, repetido, con fuente caída (404/410) o a más de 4 h; sin hora, sin altura, barrio raro, verificación vieja o fuente que bloquea robots → se publica con aviso (23 hoy, en el resumen de la corrida de las 03:30) y el curador lo completa. Costo: optativo, mejor si está (`free`/`pago`, nunca el monto).
-- 👤 Dueño: mirar la referencia v2 (`reports/redes-editorial-prueba/test-reel-v2.mp4`).
-  `watch` (06/12): mejor que la v1 (gancho desde 0,0 s, textos dentro de la zona segura, cierre con link). Detalles:
-  "Para innovar" entra cortado por el borde izquierdo (19,5 s) y deja una franja negra abajo; textos fantasma
-  ("…s nueve", "A las siete") entrando por abajo fuera de zona (10,5 y 15 s); subtítulo "chehagamos punto com"
-  (21 s); en el mini-mapa el 3 tapa al 2; el cierre "Para innovar en tus planes" suena a marketing, no a la voz editorial. Si la aprueba, pasar
-  `ESTILO_NUEVO_APROBADO` a `true` en `scripts/social/video.mjs` (voz respirada + subtítulos activos en la cola).
+- 👤 Dueño: mirar la referencia v3 (`reports/redes-editorial-prueba/test-reel-v3-elena.mp4` y `-tomas.mp4`) y elegir
+  voz. Si la aprueba, pasar `ESTILO_NUEVO_APROBADO` a `true` en `scripts/social/video.mjs`.
+- Muchas fichas de lugares no tienen `source` (47 de 267; 32 tampoco tienen fecha de verificación): a esas 32 no se
+  les pueden afirmar atributos en redes hasta verificarlas. La foto del Parque Saavedra en Commons es del "Barrio Parque Saavedra": revisar que muestre el parque.
+- `watch` sobre la v2 (otra sesión) marcó detalles chicos que siguen en la v3: "Para innovar" entra por el borde
+  izquierdo en la animación del cierre y en el mini-mapa el 3 tapa al 2.
 - Solo 48 lugares de porteños tienen foto real libre (Commons no ilustrativa); sumar fotos reales de lugares de barrio
   para que la regla "ninguna parada sin foto" no achique demasiado los recorridos.
 - Precios: resuelto el 06/12 ("no me interesan los costos"): ni el sitio ni las redes muestran precio; GRATIS cuando

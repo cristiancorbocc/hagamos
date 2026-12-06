@@ -92,7 +92,7 @@ export async function prepararMusica(g, { id = g.musica?.id, archivo = null, min
 export function prepararFijos() {
   for (const d of ['sfx', 'fuentes']) mkdirSync(path.join(PUB, d), { recursive: true });
   for (const s of ['pop', 'whoosh']) copyFileSync(path.join(RAIZ, `assets/sfx/${s}.wav`), path.join(PUB, 'sfx', `${s}.wav`));
-  for (const w of [700, 900])
+  for (const w of [700, 800])
     copyFileSync(path.join(RAIZ, `node_modules/@fontsource/archivo/files/archivo-latin-${w}-normal.woff2`), path.join(PUB, 'fuentes', `archivo-${w}.woff2`));
 }
 

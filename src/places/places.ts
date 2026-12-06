@@ -158,7 +158,7 @@ export const PLACES: readonly Place[] = [
   { id: 'barrancas-belgrano', name: 'Barrancas de Belgrano', barrio: 'Belgrano', zone: 'Norte', kind: 'Parque', why: 'Parque en desnivel con glorieta y árboles añosos, a metros del Barrio Chino.', free: true, kids: true, verified: '2026-12-05' },
   { id: 'museo-larreta', name: 'Museo de Arte Español Enrique Larreta', barrio: 'Belgrano', zone: 'Norte', kind: 'Museo', why: 'Casona con arte español y un jardín andaluz escondido.' },
   { id: 'parque-memoria', name: 'Parque de la Memoria', barrio: 'Belgrano', zone: 'Norte', kind: 'Parque', why: 'Monumento a las víctimas del terrorismo de Estado, frente al río.', free: true, mapQuery: 'Parque de la Memoria, Costanera Norte' },
-  { id: 'parque-saavedra', name: 'Parque Saavedra', barrio: 'Saavedra', zone: 'Norte', kind: 'Parque', why: 'Parque de barrio amplio, con juegos y pasto para una tarde tranquila.', free: true, kids: true },
+  { id: 'parque-saavedra', name: 'Parque Saavedra', barrio: 'Saavedra', zone: 'Norte', kind: 'Parque', why: 'Parque de barrio amplio, con juegos y pasto para una tarde tranquila.', free: true, kids: true, verified: '2026-12-06' },
 
   // ---------- Sur ----------
   { id: 'caminito', name: 'Caminito', barrio: 'La Boca', zone: 'Sur', kind: 'Paseo', why: 'El pasaje de casas de chapa de colores, con tango en la calle; el clásico de La Boca.', free: true, verified: '2026-12-05' },

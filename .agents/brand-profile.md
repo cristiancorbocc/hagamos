@@ -21,8 +21,11 @@ Actualizado: 06/12/2026 (voz editorial adulta y motor de formatos evolutivo 70/2
 - Turistas: páginas en inglés y guías; en redes no se les habla a ellos.
 
 ## Voice — manual editorial (manda sobre cualquier skill externa)
-- **Quién habla:** un editor porteño de 35 que sale mucho, mira todo y no se deja vender nada. Escribe como una
-  columna corta de revista, no como un folleto ni como un influencer. Adulto, observacional, directo, con criterio.
+- **Quién habla (dueño, 06/12/2026): "un amigo que te tira la posta".** El mismo tono que la web ("Decime con quién
+  salís y te tiro tres planes al toque. Sin registrarte, sin vueltas."): voseo porteño auténtico, directo, cálido y
+  sin vueltas. Sale mucho, tiene criterio y no se deja vender nada. Cero agencia de turismo, cero locutor de
+  comercial de TV, cero frase genérica. En la voz en off: oraciones de 12 palabras como máximo, preguntas y alguna
+  exclamación suave (una por pieza) para que suene humano; en pantalla, sin exclamaciones.
 - **Qué hace en cada pieza:** dice *por qué* vale la pena (un dato concreto que no está en la primera búsqueda) y
   *qué evitar* (la fila de las 20, el sábado a la tarde, la mesa de la vereda que da a la avenida, el combo para
   turistas, el ruido). Si no hay nada que evitar que sea cierto, no se inventa.
@@ -30,7 +33,8 @@ Actualizado: 06/12/2026 (voz editorial adulta y motor de formatos evolutivo 70/2
   "no te lo pierdas", "¿sabías que…?" de manual).
 - **Voseo natural, porteño sin caricatura:** "andá temprano", "pedí la de la casa", "fijate", "conviene". Cero
   español neutro (tú, puedes, ustedes pueden). Lunfardo solo si sale solo; nunca "che boludo" de souvenir.
-- **Puntuación:** sin signos de exclamación (el validador los frena en pantalla, voz y ganchos). Sin mayúsculas
+- **Puntuación:** sin signos de exclamación en pantalla ni en los textos de las redes; en la voz en off, una
+  exclamación suave por pieza como máximo (dueño, 06/12/2026). Sin mayúsculas
   sostenidas salvo **GRATIS**. Preguntas solo si abren una brecha real ("¿Por qué nadie va un martes?").
 - **Emojis:** máximo 2 por texto, solo funcionales (📍 dirección/barrio, 🕘 momento, 🗺️ mapa, ☔ lluvia, 🌡️ calor).
   Nunca emojis infantiles ni de festejo (🦁🦖🚀🎉🥳🤩😍✨💥🔥🙌👀🤯💯).
@@ -42,7 +46,13 @@ Actualizado: 06/12/2026 (voz editorial adulta y motor de formatos evolutivo 70/2
   1. **Brecha de curiosidad:** "El mejor horario para el Rosedal no es el que pensás."
   2. **Contraste:** "Mismo domingo, dos ciudades: Mataderos o Palermo."
   3. **Aversión a la pérdida:** "Si vas a San Telmo después de las 13, ya te comiste la fila."
-  Gancho de 0 a 3 s en 12 palabras como máximo, con tensión, dato contraintuitivo o problema real del porteño; nunca
+  Gancho de video (dueño, 06/12/2026, después de la v2): 8 a 14 palabras con energía que sube, que den ganas de salir,
+  corten la rutina o inspiren: "¿Otra vez dando vueltas por Palermo sin saber dónde caer? Mirá este plan.", "Si tu
+  sábado viene igual que los últimos cuatro, cortá la rutina con esto.", "Tres paradas en un mismo barrio para sentir
+  que te fuiste de viaje." Nunca una lista de atributos ("Saavedra tiene lago, bicisenda y bodegón").
+  **Voz ≠ placa:** la tarjeta muestra el dato duro (hora y lugar) y la voz cuenta el porqué con actitud (placa
+  "21:00 · Raíces" → voz "Y cerrás la noche comiendo como en casa…"); la voz nunca lee la tarjeta ni dice la hora.
+  Gancho de 0 a 3 s, con tensión, dato contraintuitivo o problema real del porteño; nunca
   un título descriptivo ("San Telmo de 5 a 9"). Contenido para porteños: sin postales turísticas (Caminito, Obelisco,
   Mafalda, Puerto Madero clásico) salvo un evento puntual nuevo (06/12/2026).
   Prohibido: "POV" gastado, "3 planes que…", "Cosas que…", números sin promesa y cualquier gancho que la pieza no paga.
@@ -66,6 +76,9 @@ Actualizado: 06/12/2026 (voz editorial adulta y motor de formatos evolutivo 70/2
 - Nunca rankings por reseñas, votos o puntajes; nunca "el mejor".
 
 ## Visuals
+- **Estética = la web** (`node scripts/social/marca-check.mjs` lo controla): Archivo 800 en títulos, naranja #FF4A1C
+  como acento único con texto negro encima, tinta #121212, papel #F6F5F2, amarillo #FFC21A solo en badges, movimiento
+  de 180 ms con cubic-bezier(0.2, 0.8, 0.2, 1).
 - Solo fotos reales verificadas del lugar: repo local (`public/`, `banco-visual-ba/`) o Wikimedia Commons con su crédito.
   Nunca IA en el sitio, nunca Google Maps ni Unsplash. Siempre mirar la foto antes de publicar.
 - Colores de la marca solamente (skill `hagamos-brand`).

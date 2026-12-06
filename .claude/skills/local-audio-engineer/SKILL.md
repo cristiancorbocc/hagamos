@@ -23,9 +23,12 @@ Aceptable: I entre -15 y -13 LUFS, Peak ≤ -1 dBFS.
 ## Videos con voz (Remotion, dueño 06/12/2026)
 - Voz edge-tts es-AR a +5 % por bloques (`scripts/social/voz.mjs`): silencios de 0,6/0,5/0,55 s y cierre fijo
   "Para innovar en tus planes, chehagamos punto com.". Deja `.mp3`, `.palabras.json` y `.bloques.json`.
-- Mezcla (`remotion/scripts/render.mjs` → `mezclaDe`): mide voz y música con ebur128 y fija ganancias relativas a la
-  voz: música sola −1 dB, en pausas −5 dB, mientras habla −10 dB. La curva (`volumenMusica` en `remotion/src/marca.ts`)
-  ataca en 150 ms y suelta en 250 ms: ducking suave, la música respira en las pausas.
+- Mezcla en composé (`remotion/scripts/render.mjs` → `mezclaDe`, 06/12/2026): mide voz y música en LUFS y fija
+  niveles relativos a la voz: arranque (primeros 2,5 s) −6 dB, mientras habla −15 dB, pausas −5 dB, cierre −8 dB,
+  sola −1 dB. La curva (`volumenMusica` en `remotion/src/marca.ts`) ataca en 150 ms y suelta en 250 ms; al entrar la
+  placa final suena un golpe seco (`sfx/pop.wav`).
+- Prosodia: `voz.mjs` arma el SSML (`<base>.ssml`) y lo sintetiza frase por frase con ritmo, tono y volumen de cada
+  parte; los `<break>` son silencios reales (350 ms entre frases, 550 ms entre partes).
 - Música: pistas propias con groove (`scripts/social/musica-propia.mjs`, `banco-musical/catalogo.json`); si la pista es
   más corta que el video se alarga con rampas de volumen + adelay + amix (el ffmpeg de Remotion no trae acrossfade
   ni afade).

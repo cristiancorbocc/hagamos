@@ -45,8 +45,10 @@ Two ideas run through everything here:
    are *extracted from the truth of the content*, not bolted on top of it.
 
 ## Che, hagamos (manda sobre lo de abajo)
-Gancho de video: 0 a 3 s, máximo 12 palabras, con tensión, dato contraintuitivo o problema real del porteño. Nunca un
-título descriptivo ("San Telmo de 5 a 9"). Lo controla `ganchoProblems` en `scripts/social/voz-editorial.mjs`. Va como
+Gancho de video: 0 a 3 s, 8 a 14 palabras con energía que sube: tensión + ganas de salir, cortar la rutina o
+inspiración ("Si tu sábado viene igual que los últimos cuatro, cortá la rutina con esto."). Nunca un título
+descriptivo ("San Telmo de 5 a 9") ni una lista de atributos de folleto ("Saavedra tiene lago, bicisenda y bodegón").
+Solo promete lo que está en la ficha del sitio de las paradas (`guion-verificado.mjs`). Lo controla `ganchoProblems` en `scripts/social/voz-editorial.mjs`. Va como
 primer bloque de `voz.bloques`. Sin postales turísticas (`scripts/social/anti-turista.mjs`). Dueño, 06/12/2026.
 
 ## Step 0 — Read the foundation first

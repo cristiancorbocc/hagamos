@@ -2,7 +2,7 @@
 // (dueño, 06/12/2026, después de ver el video de prueba "San Telmo de 5 a 9").
 import { describe, expect, it } from 'vitest';
 // @ts-expect-error módulo JS de scripts sin tipos
-import { CIERRE_VOZ, PAUSAS, RITMO, bloquesDe, conCierre, pausaTras, unirBloques, vozRespiradaProblems } from '../../scripts/social/voz.mjs';
+import { CIERRE_VOZ, PAUSAS, RITMO, bloquesDe, conCierre, hablado, pausaTras, segmentosDe, ssmlDe, unirBloques, vozRespiradaProblems } from '../../scripts/social/voz.mjs';
 // @ts-expect-error módulo JS de scripts sin tipos
 import { ganchoProblems } from '../../scripts/social/voz-editorial.mjs';
 // @ts-expect-error módulo JS de scripts sin tipos
@@ -11,20 +11,33 @@ import { esPostal, postalesProblems } from '../../scripts/social/anti-turista.mj
 import { elegirPistaPropia } from '../../scripts/social/musica-propia.mjs';
 // @ts-expect-error módulo JS de scripts sin tipos
 import { mezclaDe } from '../../remotion/scripts/render.mjs';
+// @ts-expect-error módulo JS de scripts sin tipos
+import { factualProblems, vozVsPlacaProblems } from '../../scripts/social/guion-verificado.mjs';
+// @ts-expect-error módulo JS de scripts sin tipos
+import { checkEstetica } from '../../scripts/social/marca-check.mjs';
 import { ajustar, duracion, FPS, tramos, volumenMusica, type Guion } from '../../remotion/src/marca';
 
 const w = (texto: string, t0: number, paso = 0.3) => texto.split(' ').map((x, i) => ({ w: x, t0: t0 + i * paso, t1: t0 + i * paso + 0.25 }));
+
+// Guion de la v3 (06/12/2026): gancho que corta la rutina, una idea por parada, *énfasis* y datos de la ficha.
+const V3 = [
+  '¿Otro finde igual que siempre? ¡Cortá la rutina en *Saavedra*!',
+  'Arrancá pedaleando entre árboles, lejos del tránsito, en la *bicisenda* del Sarmiento.',
+  'Después, mate y pasto bajo los árboles, con *calesita* incluida.',
+  'Y cerrás comiendo *como en casa*. En la vieja proveeduría de la esquina.',
+];
 
 describe('voz respirada', () => {
   it('habla casi a velocidad natural y cierra siempre con la web', () => {
     expect(RITMO).toBe('+5%');
     expect(conCierre(['Gancho.', 'Parada.'])).toEqual(['Gancho.', 'Parada.', CIERRE_VOZ]);
-    expect(CIERRE_VOZ).toBe('Para innovar en tus planes, chehagamos punto com.');
+    expect(hablado(CIERRE_VOZ)).toBe('Para innovar en tus planes, chehagamos punto com.');
     expect(bloquesDe({ voz: { texto: 'Uno dos. Tres cuatro. Para innovar en tus planes, chehagamos punto com.' } })).toEqual(['Uno dos.', 'Tres cuatro.']);
   });
 
-  it('deja silencios reales de 450 a 650 ms entre bloques', () => {
-    for (const p of Object.values(PAUSAS) as number[]) {
+  it('deja silencios reales de 450 a 650 ms entre bloques y 350 ms entre frases', () => {
+    expect(PAUSAS.frase).toBe(0.35);
+    for (const p of [PAUSAS.gancho, PAUSAS.parada, PAUSAS.cierre]) {
       expect(p).toBeGreaterThanOrEqual(0.45);
       expect(p).toBeLessThanOrEqual(0.65);
     }
@@ -40,22 +53,30 @@ describe('voz respirada', () => {
   });
 
   it('pide un bloque por parte, una oración por parada y 18 a 24 segundos de texto', () => {
-    const post = { date: '2026-12-08', voz: { bloques: ['Dejá Palermo este sábado: Saavedra tiene lago, bicisenda y bodegón.', 'A las cinco, Parque Sarmiento: bicisenda y pista entre árboles, lejos del tránsito.', 'A las siete, picnic en el lago del Parque Saavedra, sin el ruido del centro.', 'A las nueve, cena casera en Raíces, la vieja proveeduría del barrio.'] } };
+    const post = { date: '2026-12-08', voz: { bloques: V3 } };
     expect(vozRespiradaProblems(post, 4)).toEqual([]);
     expect(vozRespiradaProblems(post, 5).join(' ')).toMatch(/tiene que haber 5/);
-    expect(vozRespiradaProblems({ ...post, voz: { bloques: [...post.voz.bloques.slice(0, 3), 'Cerrá en Raíces. Pedí la tortilla.'] } }, 4).join(' ')).toMatch(/una sola oración/);
+    expect(vozRespiradaProblems({ ...post, voz: { bloques: [...V3.slice(0, 3), 'Cerrá en Raíces. Pedí la tortilla. Y el flan.'] } }, 4).join(' ')).toMatch(/máximo 2 oraciones/);
+    expect(vozRespiradaProblems({ ...post, voz: { bloques: [...V3.slice(0, 3), 'Y cerrás la noche comiendo como en casa en una vieja proveeduría de esquina.'] } }, 4).join(' ')).toMatch(/oración de 14 palabras/);
+    expect(vozRespiradaProblems({ ...post, voz: { bloques: ['Mirá esto.', ...V3.slice(1)] } }, 4).join(' ')).toMatch(/de 8 a 14 palabras/);
     expect(vozRespiradaProblems({ date: '2026-12-08', voz: { texto: 'Todo junto.' } }).join(' ')).toMatch(/bloques/);
     expect(vozRespiradaProblems({ date: '2026-12-07', voz: { texto: 'Pieza vieja.' } })).toEqual([]);
   });
 });
 
 describe('gancho y anti-turista', () => {
-  it('prohíbe abrir con un título descriptivo y pide tensión en 12 palabras', () => {
+  it('prohíbe el título descriptivo y el folleto; pide tensión y ganas de salir', () => {
     expect(ganchoProblems('San Telmo de 5 a 9').join(' ')).toMatch(/descriptivo/);
     expect(ganchoProblems('Un domingo en San Telmo').join(' ')).toMatch(/descriptivo/);
+    expect(ganchoProblems('Dejá Palermo este sábado: Saavedra tiene lago, bicisenda y bodegón.').join(' ')).toMatch(/folleto/);
     expect(ganchoProblems('Lindo plan para hoy').join(' ')).toMatch(/tensión/);
-    expect(ganchoProblems('Dejá de caer en los mismos tres bares de Palermo este sábado.')).toEqual([]);
-    expect(ganchoProblems('Si vas a San Telmo antes de las cinco te comés todas las filas.').join(' ')).toMatch(/máximo 12/);
+    expect(ganchoProblems('Dejá de caer en los mismos tres bares de Palermo este sábado.').join(' ')).toMatch(/motivación/);
+    // Los tres ejemplos buenos del dueño pasan.
+    expect(ganchoProblems('¿Otra vez dando vueltas por Palermo sin saber dónde caer? Mirá este plan.')).toEqual([]);
+    expect(ganchoProblems('Si tu sábado viene igual que los últimos cuatro, cortá la rutina con esto.')).toEqual([]);
+    expect(ganchoProblems('Tres paradas en un mismo barrio para sentir que te fuiste de viaje.')).toEqual([]);
+    expect(ganchoProblems(V3[0])).toEqual([]);
+    expect(ganchoProblems('Si vas a San Telmo un domingo antes de las cinco te comés todas las filas otra vez.').join(' ')).toMatch(/máximo 14/);
   });
 
   it('frena las postales turísticas salvo un evento puntual declarado', () => {
@@ -82,16 +103,22 @@ describe('música con groove y armonía con la voz', () => {
     expect(elegirPistaPropia({ vibra: 'noche', pistas, usadas: ['lofi'] }).id).toBe('soul');
   });
 
-  it('la música sola casi al nivel de la voz, más baja mientras habla y sube en las pausas', () => {
+  it('composé: arranque arriba, 15 dB debajo de la voz, sube en las pausas y remata con el cierre', () => {
     const m = mezclaDe(-21, -14.4);
-    expect(m.sola).toBeGreaterThan(m.pausa);
-    expect(m.pausa).toBeGreaterThan(m.bajo);
-    // 10 dB debajo de la voz mientras habla: (-21 - 10) - (-14.4) = -16.6 dB → 0,148.
-    expect(m.bajo).toBeCloseTo(0.148, 2);
-    const g = { gancho: { etiqueta: '', lineas: [], remate: [] }, paradas: [], cierre: { lineas: [], sitio: '' }, musica: { id: 'x', desde: 0, bpm: 90 }, mezcla: { sola: 0.8, pausa: 0.5, bajo: 0.2 }, voz: { archivo: 'v', palabras: [], bloques: [{ desde: 0.2, hasta: 3 }, { desde: 3.6, hasta: 6 }] } } as Guion;
-    expect(volumenMusica(g, 1.5)).toBeCloseTo(0.2);
-    expect(volumenMusica(g, 3.3)).toBeCloseTo(0.5);
-    expect(volumenMusica(g, 8)).toBeCloseTo(0.8);
+    expect(m.sola).toBeGreaterThan(m.gancho);
+    expect(m.gancho).toBeGreaterThan(m.cierre);
+    expect(m.pausa).toBeGreaterThan(m.cierre);
+    expect(m.cierre).toBeGreaterThan(m.bajo);
+    // 15 dB debajo de la voz mientras habla: (-21 - 15) - (-14.4) = -21.6 dB → 0,083.
+    expect(m.bajo).toBeCloseTo(0.083, 2);
+    const bloques = [{ desde: 0, hasta: 4 }, { desde: 4.55, hasta: 8 }, { desde: 8.55, hasta: 11 }];
+    const g = { gancho: { etiqueta: '', lineas: [], remate: [] }, paradas: [], cierre: { lineas: [], sitio: '' }, musica: { id: 'x', desde: 0, bpm: 90 }, mezcla: { sola: 0.9, gancho: 0.6, pausa: 0.5, bajo: 0.1, cierre: 0.35 }, voz: { archivo: 'v', palabras: [], bloques } } as Guion;
+    expect(volumenMusica(g, 1)).toBeCloseTo(0.6); // arranque con el golpe del tema
+    expect(volumenMusica(g, 3.5)).toBeCloseTo(0.1); // sigue el gancho: baja
+    expect(volumenMusica(g, 4.3)).toBeCloseTo(0.5); // pausa entre partes: sube
+    expect(volumenMusica(g, 6)).toBeCloseTo(0.1);
+    expect(volumenMusica(g, 10)).toBeCloseTo(0.35); // cierre marcado
+    expect(volumenMusica(g, 12)).toBeCloseTo(0.9);
   });
 
   it('cada escena empieza cuando termina la pausa de la voz anterior y la placa final aparece con el cierre', () => {
@@ -113,5 +140,56 @@ describe('títulos de tarjeta', () => {
     expect(a.lineas.join(' ')).toBe('Seguí por Defensa Mafalda');
     for (const l of a.lineas) expect(l.length * 0.62 * 1.08 * a.tamaño).toBeLessThanOrEqual(880);
     expect(ajustar('Raíces', 160, 880).lineas).toEqual(['Raíces']);
+  });
+});
+
+describe('prosodia con SSML', () => {
+  it('arma el SSML con prosodia por parte, énfasis moderado y pausas de 350 y 550 ms', () => {
+    const x = ssmlDe(conCierre(V3), 'es-AR-ElenaNeural');
+    expect(x).toMatch(/<prosody rate="\+8%" pitch="\+4Hz">¿Otro finde/);
+    expect(x).toMatch(/<emphasis level="moderate">Saavedra<\/emphasis>/);
+    expect(x).toMatch(/<break time="350ms"\/>/);
+    expect(x.match(/<break time="550ms"\/>/g)).toHaveLength(4);
+    expect(x).not.toMatch(/\*/);
+  });
+
+  it('sintetiza frase por frase con la prosodia del SSML (edge-tts gratis no acepta SSML propio)', () => {
+    const s = segmentosDe(conCierre(V3));
+    expect(s.map((x: { bloque: number }) => x.bloque)).toEqual([0, 0, 1, 2, 3, 3, 4]);
+    expect(s[0]).toMatchObject({ rate: '+8%', pitch: '+4Hz', pausa: PAUSAS.frase });
+    expect(s[1]).toMatchObject({ pitch: '+6Hz', volume: '+8%', pausa: PAUSAS.gancho, texto: '¡Cortá la rutina en Saavedra!' });
+    expect(s.at(-1)).toMatchObject({ pausa: 0 });
+  });
+});
+
+describe('guion verificado y marca', () => {
+  // Lo que dijo la v2: "A las siete, picnic en el lago del Parque Saavedra" (no tiene lago) con la placa "A las siete".
+  const v2 = {
+    date: '2026-12-08',
+    voz: { bloques: ['Dejá Palermo este sábado: Saavedra tiene lago, bicisenda y bodegón.', 'A las cinco, Parque Sarmiento: bicisenda y pista entre árboles, lejos del tránsito.', 'A las siete, picnic en el lago del Parque Saavedra, sin el ruido del centro.'] },
+    remotion: {
+      paradas: [
+        { antes: 'A las cinco', nombre: 'Parque Sarmiento', lugar: 'parque-sarmiento', porque: 'Bicisenda y pista entre árboles, lejos del tránsito.' },
+        { antes: 'A las siete', nombre: 'Parque Saavedra', lugar: 'parque-saavedra', porque: 'Árboles, lago y picnic, lejos del ruido del centro.' },
+      ],
+    },
+  };
+  it('frena el lago inventado y la voz que lee la placa (v2)', () => {
+    expect(factualProblems(v2).join(' ')).toMatch(/lago/);
+    expect(vozVsPlacaProblems(v2).join(' ')).toMatch(/lee la tarjeta/);
+    expect(vozVsPlacaProblems(v2).join(' ')).toMatch(/dice la hora/);
+  });
+
+  it('solo deja decir lo que está en la ficha con fuente', () => {
+    const fs = { a: { nombre: 'A', texto: 'bodegon con cocina casera y pastas', fuente: 'https://x', verificado: null }, b: { nombre: 'B', texto: 'parque con lago', fuente: null, verificado: null } };
+    const post = (voz: string, lugar = 'a') => ({ date: '2026-12-08', voz: { bloques: ['Gancho.', voz] }, remotion: { paradas: [{ antes: 'Cerrá en', nombre: 'A', lugar }] } });
+    expect(factualProblems(post('Comé pastas como en casa.'), fs)).toEqual([]);
+    expect(factualProblems(post('Comé pastas mirando el río.'), fs).join(' ')).toMatch(/río/);
+    expect(factualProblems(post('Picnic frente al lago.', 'b'), fs).join(' ')).toMatch(/sin fuente|ni fecha/);
+  });
+
+  it('los colores, la fuente y el movimiento del video son los de la web', () => {
+    const filas = checkEstetica();
+    expect(filas.filter((x: { ok: boolean }) => !x.ok)).toEqual([]);
   });
 });

@@ -33,7 +33,9 @@ for sound-off *and* sound-on, cash the hook's promise, and hold the loop. The **
 the **human** shoots it, **WoopSocial publishes** the finished file.
 
 ## Che, hagamos: ritmo respirado (dueño, 06/12/2026)
-Guion en `voz.bloques`: gancho (≤12 palabras, con tensión) + una oración por parada; el robot suma el cierre "Para
+Tono "un amigo que te tira la posta" (como la web). Guion en `voz.bloques`: gancho (8 a 14 palabras que dan ganas de
+salir) + 1 o 2 oraciones de ≤12 palabras por parada, con `*énfasis*` en la palabra clave. La voz no lee la placa: la
+placa lleva hora y lugar, la voz el porqué. Todo atributo sale de la ficha verificada del lugar; el robot suma el cierre "Para
 innovar en tus planes, chehagamos punto com." y silencios de 0,5–0,6 s entre bloques. 18 a 24 s en total, voz a +5 %.
 Los cortes de escena caen al final de cada pausa. Sin paradas sin foto ni postales turísticas. Detalle:
 `.claude/skills/chehagamos-creative-director/SKILL.md`.

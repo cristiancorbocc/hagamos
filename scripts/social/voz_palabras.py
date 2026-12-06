@@ -1,6 +1,8 @@
 """Voz en off con marcas de tiempo por palabra (WordBoundary) para los subtítulos activos de Remotion.
 
-Uso: python scripts/social/voz_palabras.py <voz> <ritmo> <salida_sin_extension> <texto>
+Uso: python scripts/social/voz_palabras.py <voz> <ritmo> <salida_sin_extension> <texto> [tono] [volumen]
+tono y volumen (opcionales, p. ej. +4Hz y +8%): la prosodia de esa frase (voz.mjs arma el SSML del guion y lo
+sintetiza frase por frase porque el servicio gratis de edge-tts no acepta SSML propio).
 Deja <salida>.mp3 y <salida>.palabras.json ([{"w": "palabra", "t0": s, "t1": s}, ...]).
 edge-tts es gratis y sin cuenta (pip install edge-tts). Lo llama scripts/social/voz.mjs.
 """
@@ -13,8 +15,8 @@ import sys
 import edge_tts
 
 
-async def main(voz: str, ritmo: str, base: str, texto: str) -> None:
-    com = edge_tts.Communicate(texto, voz, rate=ritmo, boundary="WordBoundary")
+async def main(voz: str, ritmo: str, base: str, texto: str, tono: str = "+0Hz", volumen: str = "+0%") -> None:
+    com = edge_tts.Communicate(texto, voz, rate=ritmo, pitch=tono, volume=volumen, boundary="WordBoundary")
     palabras = []
     with open(f"{base}.mp3", "wb") as mp3:
         async for chunk in com.stream():
@@ -37,6 +39,6 @@ async def main(voz: str, ritmo: str, base: str, texto: str) -> None:
 
 
 if __name__ == "__main__":
-    if len(sys.argv) != 5:
+    if len(sys.argv) not in (5, 6, 7):
         sys.exit(__doc__)
     asyncio.run(main(*sys.argv[1:]))

@@ -7,23 +7,41 @@
 // La voz es opcional: la publicación la pide con "voz": { "texto": "...", "quien": "elena" | "tomas" }. Si edge-tts
 // falla, el video sale igual sin voz (ningún turno se saltea).
 // Subtítulos: el .vtt queda junto al video (public/redes/v/<nombre>.vtt).
+// Prosodia con SSML (dueño, 06/12/2026, después de la v2: "que deje de sonar monótono y robótico"): el guion se arma
+// como SSML (ssmlDe: <prosody> por parte, <emphasis level="moderate"> en las *palabras clave* y <break> de 350 ms entre
+// frases y 550 ms entre paradas) y queda en <base>.ssml. El servicio gratis de edge-tts no acepta SSML propio (escapa
+// el texto y solo deja ritmo, tono y volumen), así que ese SSML se sintetiza frase por frase: cada frase con su
+// prosodia y cada <break> como silencio real. El énfasis sube tono y volumen de la frase que lo lleva.
 import { execFileSync, spawnSync } from 'node:child_process';
 import { existsSync, mkdirSync, readFileSync, writeFileSync } from 'node:fs';
 import { ffmpegBin } from './tempo.mjs';
 
 export const VOCES = { elena: 'es-AR-ElenaNeural', tomas: 'es-AR-TomasNeural' };
 export const RITMO = '+5%';
-/** Cierre obligatorio de todo video con voz (dueño, 06/12/2026), escrito como se pronuncia. */
-export const CIERRE_VOZ = 'Para innovar en tus planes, chehagamos punto com.';
-/** Silencio que se oye (s) después del gancho, entre paradas y antes del cierre: entre 450 y 650 ms. */
-export const PAUSAS = { gancho: 0.6, parada: 0.5, cierre: 0.55 };
+/** Prosodia por parte: el gancho arranca con energía (más rápido y más agudo); el cierre, firme. */
+export const PROSODIA = {
+  gancho: { rate: '+8%', pitch: '+4Hz', volume: '+0%' },
+  parada: { rate: RITMO, pitch: '+0Hz', volume: '+0%' },
+  cierre: { rate: '+3%', pitch: '+2Hz', volume: '+0%' },
+};
+/** Énfasis moderado (lo que edge-tts permite): la frase con *palabra clave* sube 2 Hz y 8 % de volumen. */
+export const ENFASIS = { pitch: 2, volume: 8 };
+/** Voz de las pruebas A/B: Tomás (grave, de locutor) y Elena (más cálida y cercana). */
+export const VOZ_AB = ['tomas', 'elena'];
+/** Cierre obligatorio de todo video con voz (dueño, 06/12/2026), escrito como se pronuncia; *…* = énfasis. */
+export const CIERRE_VOZ = 'Para innovar en tus planes, *chehagamos punto com*.';
+/** Silencio que se oye (s): 550 ms después del gancho, entre paradas y antes del cierre; 350 ms entre frases. */
+export const PAUSAS = { gancho: 0.55, parada: 0.55, cierre: 0.55, frase: 0.35 };
 /** Aire que se deja antes de la primera palabra y después de la última de cada bloque (s). */
 export const ENTRADA = 0.03;
 export const COLA = 0.12;
 /** Desde esta fecha la voz va por bloques (gancho, una oración por parada) y con el cierre a la web. */
 export const VOZ_RESPIRADA_DESDE = '2026-12-08';
-export const MAX_PALABRAS_GANCHO = 12;
-export const MAX_PALABRAS_PARADA = 16;
+/** Gancho: de 8 a 14 palabras (el dueño pidió 8 a 11; sus ejemplos llegan a 14). Cada oración: 12 como máximo. */
+export const MIN_PALABRAS_GANCHO = 8;
+export const MAX_PALABRAS_GANCHO = 14;
+export const MAX_PALABRAS_ORACION = 12;
+export const MAX_ORACIONES_PARADA = 2;
 /** Python: en Windows el de python.org se llama python; en Actions (Linux), python3. */
 export const PYTHON = process.env.PYTHON ?? (process.platform === 'win32' ? 'python' : 'python3');
 export const MAX_TEXTO = 260;
@@ -72,6 +90,10 @@ export function vozProblems(voz) {
 
 const palabrasDe = (t) => String(t ?? '').trim().split(/\s+/).filter(Boolean);
 const esCierre = (t) => /chehagamos punto com/i.test(t ?? '');
+/** Texto que se pronuncia (sin las marcas de énfasis *…*). */
+export const hablado = (t) => String(t ?? '').replace(/\*/g, '');
+/** Oraciones de un bloque (cortan en . ? ! y …; los signos de apertura ¿ ¡ quedan con su oración). */
+export const oracionesDe = (t) => (hablado(t).match(/[^.?!…]+[.?!…]*/g) ?? []).map((x) => x.trim()).filter((x) => x && /\p{L}/u.test(x));
 
 /** Bloques de voz de una publicación, sin el cierre: "voz.bloques" o, en piezas viejas, "voz.texto" por oraciones. */
 export function bloquesDe(post) {
@@ -90,6 +112,54 @@ export function pausaTras(i, n) {
   return i === n - 2 ? PAUSAS.cierre : PAUSAS.parada;
 }
 
+const parteDe = (i, n) => (i === 0 ? 'gancho' : i === n - 1 ? 'cierre' : 'parada');
+const sumar = (base, extra, unidad) => {
+  const v = Number(String(base).replace(/[^\d.+-]/g, '')) + extra;
+  return `${v >= 0 ? '+' : ''}${v}${unidad}`;
+};
+
+/**
+ * Segmentos a sintetizar: una frase por segmento, con su prosodia y el silencio que va después (350 ms entre frases
+ * del mismo bloque, PAUSAS entre bloques). bloques: textos con el cierre incluido; *palabra* marca el énfasis.
+ */
+export function segmentosDe(bloques) {
+  const n = bloques.length;
+  const out = [];
+  bloques.forEach((b, i) => {
+    const frasesB = String(b).match(/[^.?!…]+[.?!…]*/g)?.map((x) => x.trim()).filter((x) => /\p{L}/u.test(x)) ?? [];
+    frasesB.forEach((f, k) => {
+      const base = PROSODIA[parteDe(i, n)];
+      const enfasis = /\*[^*]+\*/.test(f);
+      out.push({
+        texto: hablado(f),
+        bloque: i,
+        enfasis,
+        rate: base.rate,
+        pitch: enfasis ? sumar(base.pitch, ENFASIS.pitch, 'Hz') : base.pitch,
+        volume: enfasis ? sumar(base.volume, ENFASIS.volume, '%') : base.volume,
+        pausa: k < frasesB.length - 1 ? PAUSAS.frase : pausaTras(i, n),
+      });
+    });
+  });
+  return out;
+}
+
+const escaparXml = (t) => t.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
+/** El guion como SSML (W3C): prosodia por parte, énfasis moderado en *palabras clave* y pausas explícitas. */
+export function ssmlDe(bloques, voz = VOCES.tomas) {
+  const n = bloques.length;
+  const cuerpo = bloques
+    .map((b, i) => {
+      const pr = PROSODIA[parteDe(i, n)];
+      const frasesB = String(b).match(/[^.?!…]+[.?!…]*/g)?.map((x) => x.trim()).filter((x) => /\p{L}/u.test(x)) ?? [];
+      const txt = frasesB.map((f) => escaparXml(f).replace(/\*([^*]+)\*/g, '<emphasis level="moderate">$1</emphasis>')).join(`<break time="${PAUSAS.frase * 1000}ms"/>`);
+      const pausa = pausaTras(i, n);
+      return `    <prosody rate="${pr.rate}" pitch="${pr.pitch}">${txt}</prosody>${pausa ? `<break time="${Math.round(pausa * 1000)}ms"/>` : ''}`;
+    })
+    .join('\n');
+  return `<speak version="1.0" xmlns="http://www.w3.org/2001/10/synthesis" xml:lang="es-AR">\n  <voice name="${voz}">\n${cuerpo}\n  </voice>\n</speak>\n`;
+}
+
 /**
  * Une los bloques: recorta cada uno de su primera a su última palabra (con ENTRADA y COLA de aire) y suma el silencio
  * justo para que la pausa que se oye sea la de PAUSAS. partes: [{ palabras, dur }] (tiempos de cada bloque suelto).
@@ -103,10 +173,13 @@ export function unirBloques(partes) {
   partes.forEach((p, i) => {
     const desde = Math.max(0, (p.palabras[0]?.t0 ?? 0) - ENTRADA);
     const hasta = Math.min(p.dur ?? Infinity, (p.palabras.at(-1)?.t1 ?? p.dur) + COLA);
-    const relleno = Math.max(0, pausaTras(i, partes.length) - ENTRADA - COLA);
+    const relleno = Math.max(0, (p.pausa ?? pausaTras(i, partes.length)) - ENTRADA - COLA);
     const r3 = (x) => Math.round(x * 1000) / 1000;
     for (const w of p.palabras) palabras.push({ w: w.w, t0: r3(w.t0 - desde + t), t1: r3(w.t1 - desde + t) });
-    bloques.push({ desde: r3(t), hasta: r3(t + hasta - desde) });
+    // Las frases del mismo bloque se juntan: cada bloque va de su primera frase al final de la última.
+    const b = p.bloque ?? i;
+    if (bloques[b]) bloques[b].hasta = r3(t + hasta - desde);
+    else bloques[b] = { desde: r3(t), hasta: r3(t + hasta - desde) };
     recortes.push({ desde: r3(desde), hasta: r3(hasta), relleno: r3(relleno) });
     t += hasta - desde + relleno;
   });
@@ -122,13 +195,18 @@ export function vozRespiradaProblems(post, partes = null) {
   const bs = v.bloques.map((b) => String(b).trim());
   if (bs.some(esCierre)) e.push('voz.bloques: no escribas el cierre, lo suma el robot ("Para innovar en tus planes, chehagamos punto com.")');
   const [gancho, ...resto] = bs;
-  if (palabrasDe(gancho).length > MAX_PALABRAS_GANCHO) e.push(`voz.bloques[0] (gancho): máximo ${MAX_PALABRAS_GANCHO} palabras`);
+  const ng = palabrasDe(hablado(gancho)).length;
+  if (ng < MIN_PALABRAS_GANCHO || ng > MAX_PALABRAS_GANCHO) e.push(`voz.bloques[0] (gancho): de ${MIN_PALABRAS_GANCHO} a ${MAX_PALABRAS_GANCHO} palabras (tiene ${ng})`);
+  bs.forEach((b, i) => {
+    const os = oracionesDe(b);
+    const larga = os.find((o) => palabrasDe(o).length > MAX_PALABRAS_ORACION);
+    if (larga) e.push(`voz.bloques[${i}]: oración de ${palabrasDe(larga).length} palabras; máximo ${MAX_PALABRAS_ORACION} para que respire ("${larga.slice(0, 40)}…")`);
+  });
   resto.forEach((b, i) => {
-    if (palabrasDe(b).length > MAX_PALABRAS_PARADA) e.push(`voz.bloques[${i + 1}]: máximo ${MAX_PALABRAS_PARADA} palabras (una oración clara)`);
-    if (/[.!?;]\s+\S/.test(b)) e.push(`voz.bloques[${i + 1}]: una sola oración por parada`);
+    if (oracionesDe(b).length > MAX_ORACIONES_PARADA) e.push(`voz.bloques[${i + 1}]: máximo ${MAX_ORACIONES_PARADA} oraciones cortas por parada`);
   });
   if (partes != null && bs.length !== partes) e.push(`voz.bloques: tiene que haber ${partes} (gancho + uno por parte del video); hay ${bs.length}`);
-  const total = conCierre(bs).reduce((s, b) => s + palabrasDe(b).length, 0);
+  const total = conCierre(bs).reduce((s, b) => s + palabrasDe(hablado(b)).length, 0);
   if (total < 40 || total > 66) e.push(`voz: ${total} palabras con el cierre; van de 40 a 66 para un video de 18 a 24 segundos con aire`);
   return e;
 }
@@ -149,10 +227,11 @@ export function generarVozBloques(bloques, quien, base, { run = execFileSync, bi
   mkdirSync(base.replace(/\/[^/]+$/, ''), { recursive: true });
   const voz = VOCES[quien] ?? VOCES.elena;
   const partes = [];
+  writeFileSync(`${base}.ssml`, ssmlDe(bloques, voz));
   try {
-    bloques.forEach((texto, i) => {
-      run(PYTHON, ['scripts/social/voz_palabras.py', voz, RITMO, `${base}-b${i}`, texto], { stdio: ['ignore', 'ignore', 'inherit'] });
-      partes.push({ mp3: `${base}-b${i}.mp3`, palabras: JSON.parse(readFileSync(`${base}-b${i}.palabras.json`, 'utf8')), dur: dur(`${base}-b${i}.mp3`, bin) });
+    segmentosDe(bloques).forEach((sg, i) => {
+      run(PYTHON, ['scripts/social/voz_palabras.py', voz, sg.rate, `${base}-s${i}`, sg.texto, sg.pitch, sg.volume], { stdio: ['ignore', 'ignore', 'inherit'] });
+      partes.push({ mp3: `${base}-s${i}.mp3`, palabras: JSON.parse(readFileSync(`${base}-s${i}.palabras.json`, 'utf8')), dur: dur(`${base}-s${i}.mp3`, bin), bloque: sg.bloque, pausa: sg.pausa });
     });
   } catch (err) {
     console.warn(`Sin voz (edge-tts: ${err.message.split('\n')[0]}); el video sale con música sola.`);
@@ -173,7 +252,7 @@ export function generarVozBloques(bloques, quien, base, { run = execFileSync, bi
   const srt = `${srtDePalabras(u.palabras)}\n`;
   writeFileSync(`${base}.srt`, srt);
   writeFileSync(`${base}.vtt`, srtToVtt(srt));
-  return { mp3: `${base}.mp3`, srt: `${base}.srt`, vtt: `${base}.vtt`, palabras: u.palabras, bloques: u.bloques, seconds: u.seconds, voz };
+  return { mp3: `${base}.mp3`, srt: `${base}.srt`, vtt: `${base}.vtt`, ssml: `${base}.ssml`, palabras: u.palabras, bloques: u.bloques, seconds: u.seconds, voz };
 }
 
 const ts = (t) => {

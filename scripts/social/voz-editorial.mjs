@@ -47,34 +47,46 @@ const MAYUSCULAS = /\b(?!GRATIS\b)[A-ZÁÉÍÓÚÑ]{5,}(?:\s+[A-ZÁÉÍÓÚÑ]{3
 const emojisDe = (t) => t.match(EMOJI) ?? [];
 
 /**
- * Gancho (dueño, 06/12/2026): de 0 a 3 s, una tensión, un dato contraintuitivo o un problema real del porteño, en 12
- * palabras como máximo. Prohibido abrir con un título descriptivo ("San Telmo de 5 a 9", "Un domingo en Palermo").
+ * Gancho (dueño, 06/12/2026): de 0 a 3 s, una tensión, un dato contraintuitivo o un problema real del porteño.
+ * Prohibido abrir con un título descriptivo ("San Telmo de 5 a 9", "Un domingo en Palermo"). Después de la v2: tiene
+ * que dar ganas de salir, cortar la rutina o inspirar, con energía que sube; nunca una lista de atributos tipo folleto
+ * ("Saavedra tiene lago, bicisenda y bodegón"). Ejemplos buenos del dueño: "¿Otra vez dando vueltas por Palermo sin
+ * saber dónde caer? Mirá este plan." / "Si tu sábado viene igual que los últimos cuatro, cortá la rutina con esto."
  */
 export const GANCHO_DESCRIPTIVO = [
   /^(?:[A-ZÁÉÍÓÚÑ][\p{L}]+[\s,]+){1,3}(?:de|en|entre)\s+(?:\d|(?:una|dos|tres|cuatro|cinco|seis|siete|ocho|nueve|diez|once|doce)(?![\p{L}]))/u,
   /^(?:un|una|el|este)\s+(?:d[ií]a|tarde|noche|ma[nñ]ana|finde|fin de semana|lunes|martes|mi[eé]rcoles|jueves|viernes|s[aá]bado|domingo)\s+(?:en|por)\s/iu,
-  /^(?:\d+|tres|cuatro|cinco)\s+(?:paradas|lugares|planes|bares|caf[eé]s)\s+(?:en|de|para)\s/iu,
+  /^(?:\d+|tres|cuatro|cinco)\s+(?:paradas|lugares|planes|bares|caf[eé]s)\s+(?:en|de|para)\s(?![^.?!]*(?:sentir|cortar|cortá|salir|viaje)(?![\p{L}]))/iu,
 ];
+/** Enumeración de folleto: "tiene lago, bicisenda y bodegón", "con terraza, música y tragos". */
+export const ENUMERACION_FOLLETO = /(?<![\p{L}])(?:tiene|tienen|hay|con|ofrece)\s+[^.?!,]{2,30},\s*[^.?!,]{2,30}\s+y\s+[^.?!,]{2,30}/iu;
 // Bordes de palabra con letras acentuadas (\b de JavaScript no reconoce "dejá" como palabra).
 const TENSION = /(?<![\p{L}])(?:si|no|nunca|nadie|siempre|dej[aá]|evit\p{L}*|filas?|perd\p{L}*|antes de|despu[eé]s de|sin|mientras|en vez|todos|error|te com[eé]s|cansad\p{L}*|harto|otra vez|lo mismo|mism[oa]s?|pero|ni|menos|casi nadie|otro barrio)(?![\p{L}])|[?¿:;]/iu;
-export function ganchoProblems(t) {
+/** Motivación: ganas de salir, cortar la rutina o inspiración (verbos de acción en voseo, viaje, rutina). */
+const MOTIVACION = /(?<![\p{L}])(?:rutina|igual|otra vez|cort[aá]|mir[aá]|sal[ií]|and[aá]|ven[ií]|prob[aá]|cambi[aá]|animate|dale|ganas|viaje|te fuiste|escapate|plan|sorprend\p{L}*|distint[oa]|nuev[oa])(?![\p{L}])/iu;
+export function ganchoProblems(t, { max = 14 } = {}) {
   if (!t) return [];
+  t = String(t).replace(/\*/g, '');
   const e = [];
   const n = t.trim().split(/\s+/).length;
-  if (n > 12) e.push(`gancho de ${n} palabras: máximo 12`);
+  if (n > max) e.push(`gancho de ${n} palabras: máximo ${max}`);
   if (GANCHO_DESCRIPTIVO.some((r) => r.test(t.trim()))) e.push(`gancho descriptivo ("${t.slice(0, 40)}"): abrí con una tensión, un dato contraintuitivo o un problema real del porteño`);
+  else if (ENUMERACION_FOLLETO.test(t)) e.push(`gancho de folleto ("${t.slice(0, 40)}"): no enumeres atributos; dale ganas de salir o de cortar la rutina`);
   else if (!TENSION.test(t)) e.push(`gancho sin tensión ("${t.slice(0, 40)}"): problema real, contraste o dato que no se espera`);
+  else if (!MOTIVACION.test(t)) e.push(`gancho sin motivación ("${t.slice(0, 40)}"): que dé ganas de salir, cortar la rutina o inspire ("mirá", "cortá", "otra vez", "rutina")`);
   return e;
 }
 
 /** Problemas de un texto suelto. `pantalla`: texto que va sobre la imagen o en la voz (más estricto). */
-export function textoProblems(t, { pantalla = false } = {}) {
+export function textoProblems(t, { pantalla = false, voz = false } = {}) {
   if (!t || typeof t !== 'string') return [];
+  t = t.replace(/\*/g, '');
   const p = [];
   const negra = t.match(NEGRA);
   if (negra) p.push(`palabra de folleto "${negra[0]}" (lista negra del manual de voz)`);
   else if (UNICO_RELLENO.test(t)) p.push(`"único" como adjetivo de relleno: contá el dato que lo hace distinto`);
-  if (EXCLAMACION.test(t)) p.push(`signos de exclamación: el tono editorial no grita ("${t.slice(0, 40)}…")`);
+  // En la voz se permite una exclamación suave por pieza (dueño, 06/12: "exclamaciones suaves"); en pantalla, nunca.
+  if (!voz && EXCLAMACION.test(t)) p.push(`signos de exclamación: el tono editorial no grita ("${t.slice(0, 40)}…")`);
   const em = emojisDe(t);
   const inf = em.filter((e) => EMOJIS_INFANTILES.includes(e));
   if (inf.length) p.push(`emojis infantiles o de festejo: ${[...new Set(inf)].join(' ')}`);
@@ -103,6 +115,10 @@ export function vozEditorialProblems(post) {
   const { pantalla, caption, ganchos } = textosDe(post);
   const e = [];
   for (const t of pantalla) e.push(...textoProblems(t, { pantalla: true }).map((x) => `pantalla/voz: ${x}`));
+  const bloquesVoz = post.voz?.bloques ?? [];
+  for (const t of bloquesVoz) e.push(...textoProblems(t, { pantalla: true, voz: true }).map((x) => `voz: ${x}`));
+  const exclamaciones = bloquesVoz.join(' ').match(/!/g)?.length ?? 0;
+  if (exclamaciones > 1) e.push(`voz: ${exclamaciones} exclamaciones; una suave por pieza como máximo`);
   for (const t of caption) e.push(...textoProblems(t).map((x) => `texto de la red: ${x}`));
   for (const t of ganchos) if (ARRANQUES_GASTADOS.some((r) => r.test(t.trim()))) e.push(`gancho gastado ("${t.slice(0, 30)}…"): abrí con curiosidad, contraste o pérdida`);
   // El gancho que se oye (o, sin voz, el de pantalla) se mide con la regla de tensión desde la voz respirada.

@@ -1,8 +1,16 @@
-// Marca de Che, hagamos para los videos (mismos colores que scripts/social/render.mjs).
+// Marca de Che, hagamos para los videos: los mismos tokens que la web (src/styles/app.css) y el brand book
+// (skill hagamos-brand). Los controla src/social/marca-video.test.ts y scripts/social/marca-check.mjs.
+// Naranja fileteado = acento único; el texto sobre naranja va en negro (5,6:1, el blanco no llega a AA); el amarillo
+// sol es solo para badges secundarios; papel y tinta como en la web.
 export const BRAND = '#FF4A1C';
 export const INK = '#121212';
-export const PAPER = '#FFF7F2';
+export const PAPER = '#F6F5F2';
 export const SUN = '#FFC21A';
+/** Acento para texto grande sobre papel (--accent de la web). */
+export const ACCENT = '#C42B0E';
+/** Movimiento de la web: 180 ms con cubic-bezier(0.2, 0.8, 0.2, 1) (--motion y --ease de app.css). */
+export const MOTION_MS = 180;
+export const EASE = [0.2, 0.8, 0.2, 1] as const;
 
 export const FPS = 30;
 export const W = 1080;
@@ -17,10 +25,12 @@ export const golpe = (b: number, bpm: number) => Math.round((b * 60 * FPS) / bpm
  * acento = barra del nombre y etiqueta; remate = segunda barra del gancho; cierre = pantalla final.
  */
 export const PALETAS = {
-  naranja: { acento: BRAND, tintaAcento: PAPER, remate: SUN, tintaRemate: INK, cierre: BRAND, cierre1: INK, cierre2: PAPER, chip: PAPER, tintaChip: INK, pin: BRAND, globo: PAPER, puntos: INK, logo: INK, barrido: BRAND, velo: 'rgba(18,18,18,0.42)' },
-  noche: { acento: SUN, tintaAcento: INK, remate: PAPER, tintaRemate: INK, cierre: INK, cierre1: SUN, cierre2: PAPER, chip: INK, tintaChip: PAPER, pin: SUN, globo: SUN, puntos: INK, logo: PAPER, barrido: SUN, velo: 'rgba(8,8,20,0.55)' },
-  papel: { acento: INK, tintaAcento: PAPER, remate: BRAND, tintaRemate: PAPER, cierre: PAPER, cierre1: BRAND, cierre2: INK, chip: INK, tintaChip: PAPER, pin: BRAND, globo: BRAND, puntos: PAPER, logo: INK, barrido: PAPER, velo: 'rgba(18,18,18,0.38)' },
-  sol: { acento: SUN, tintaAcento: INK, remate: BRAND, tintaRemate: PAPER, cierre: SUN, cierre1: INK, cierre2: BRAND, chip: INK, tintaChip: SUN, pin: SUN, globo: INK, puntos: SUN, logo: INK, barrido: SUN, velo: 'rgba(18,18,18,0.45)' },
+  // Dueño, 06/12/2026 (después de la v2): "match 100 % con la web". Todas las paletas usan el naranja como acento
+  // principal y el amarillo solo en badges y chips; cambia qué color de fondo manda (naranja, tinta o papel).
+  naranja: { acento: BRAND, tintaAcento: INK, remate: PAPER, tintaRemate: INK, cierre: BRAND, cierre1: INK, cierre2: PAPER, chip: PAPER, tintaChip: INK, pin: BRAND, globo: PAPER, puntos: INK, logo: INK, barrido: BRAND, velo: 'rgba(18,18,18,0.42)' },
+  noche: { acento: BRAND, tintaAcento: INK, remate: SUN, tintaRemate: INK, cierre: INK, cierre1: PAPER, cierre2: BRAND, chip: INK, tintaChip: PAPER, pin: BRAND, globo: BRAND, puntos: INK, logo: PAPER, barrido: BRAND, velo: 'rgba(8,8,10,0.55)' },
+  papel: { acento: INK, tintaAcento: PAPER, remate: BRAND, tintaRemate: INK, cierre: PAPER, cierre1: INK, cierre2: ACCENT, chip: INK, tintaChip: PAPER, pin: BRAND, globo: BRAND, puntos: INK, logo: INK, barrido: PAPER, velo: 'rgba(18,18,18,0.38)' },
+  sol: { acento: BRAND, tintaAcento: INK, remate: SUN, tintaRemate: INK, cierre: BRAND, cierre1: INK, cierre2: PAPER, chip: SUN, tintaChip: INK, pin: BRAND, globo: INK, puntos: SUN, logo: INK, barrido: BRAND, velo: 'rgba(18,18,18,0.45)' },
 } as const;
 
 export type Paleta = (typeof PALETAS)[keyof typeof PALETAS];
@@ -69,8 +79,8 @@ export type Guion = {
    * de cada bloque (gancho, una parte por parada, cierre): cada escena arranca cuando termina la pausa anterior.
    */
   voz?: { archivo: string; palabras: Palabra[]; bloques?: Tramo[] };
-  /** Volumen de la música (lineal): sola (sin voz), en las pausas entre bloques y bajo la voz. Lo calcula render.mjs. */
-  mezcla?: { sola: number; pausa: number; bajo: number };
+  /** Volumen de la música (lineal): sola, en las pausas, bajo la voz, en el arranque (gancho) y con el cierre. Lo calcula render.mjs. */
+  mezcla?: { sola: number; pausa: number; bajo: number; gancho?: number; cierre?: number };
 };
 export type Tramo = { desde: number; hasta: number };
 
@@ -122,12 +132,20 @@ export const duracion = (g: Guion) => {
   return Math.max(base, voz);
 };
 
+/** Segundos del arranque con la música arriba (dueño, 06/12/2026: "los primeros 2,5 s con golpe rítmico claro"). */
+export const INTRO_MUSICA = 2.5;
+
 /**
- * Volumen de la música en el segundo t (lineal): sola antes y después de la voz, baja mientras habla (ducking suave,
- * entra en 0,15 s y suelta en 0,25 s) y sube en las pausas entre bloques para que el tema respire con la imagen.
+ * Volumen de la música en el segundo t (lineal), en composé con la voz (dueño, 06/12/2026):
+ * - arranque (0 a 2,5 s, sobre el gancho): la música arriba, con el golpe del tema;
+ * - mientras habla: ducking suave (entra en 0,15 s y suelta en 0,25 s) a "bajo" (unos 15 dB debajo de la voz);
+ * - en las pausas de 550 ms entre paradas: sube a "pausa" para que el tema respire con el corte de imagen;
+ * - con el cierre ("Para innovar en tus planes, chehagamos punto com."): sube a "cierre" y remata con la placa final;
+ * - después de la voz: "sola".
  */
 export function volumenMusica(g: Guion, t: number): number {
-  const m = g.mezcla ?? { sola: 0.9, pausa: 0.55, bajo: 0.32 };
+  const m0 = g.mezcla ?? { sola: 0.9, pausa: 0.55, bajo: 0.32 };
+  const m = { gancho: m0.pausa, cierre: m0.bajo, ...m0 };
   const bs = g.voz?.bloques?.length ? g.voz.bloques : g.voz?.palabras.length ? [{ desde: g.voz.palabras[0]?.t0 ?? 0, hasta: g.voz.palabras.at(-1)?.t1 ?? 0 }] : [];
   if (!bs.length) return m.sola;
   const xs: number[] = [];
@@ -138,13 +156,21 @@ export function volumenMusica(g: Guion, t: number): number {
     xs.push(x);
     ys.push(y);
   };
-  punto(0, m.sola);
+  const ultimo = bs.length - 1;
   bs.forEach((b, i) => {
-    const antes = i === 0 ? m.sola : m.pausa;
-    punto(Math.max(0, b.desde - 0.15), antes);
-    punto(b.desde, m.bajo);
-    punto(b.hasta, m.bajo);
-    punto(b.hasta + 0.25, i === bs.length - 1 ? m.sola : m.pausa);
+    // Con un solo bloque (voz vieja, de corrido) no hay cierre aparte: todo es "bajo" después del arranque.
+    const nivel = i === ultimo && i > 0 ? m.cierre : m.bajo;
+    if (i === 0) {
+      punto(0, m.gancho);
+      const fin = Math.min(INTRO_MUSICA, b.hasta);
+      punto(fin, m.gancho);
+      if (fin < b.hasta) punto(fin + 0.25, nivel);
+    } else {
+      punto(Math.max(0, b.desde - 0.15), m.pausa);
+      punto(b.desde, nivel);
+    }
+    punto(b.hasta, nivel);
+    punto(b.hasta + 0.25, i === ultimo ? m.sola : m.pausa);
   });
   const x = (k: number) => xs[k] ?? 0;
   const y = (k: number) => ys[k] ?? m.sola;
@@ -153,7 +179,7 @@ export function volumenMusica(g: Guion, t: number): number {
   return y(ys.length - 1);
 }
 
-/** Ancho medio de una letra de Archivo 900, en em (medido): para calcular cuánto ocupa un renglón. */
+/** Ancho medio de una letra de Archivo 800-900, en em (medido con 900: con 800 sobra un poco): para calcular cuánto ocupa un renglón. */
 const EM = 0.62;
 /**
  * Título que nunca corta palabras ni se sale del cuadro: en un renglón si entra grande; si no, en dos renglones

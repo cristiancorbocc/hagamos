@@ -11,6 +11,7 @@ import { EDITORIAL_DESDE, formatoEditorialProblems, motorProblems, rotacionProbl
 import { postalesProblems } from './anti-turista.mjs';
 import { vozRespiradaProblems } from './voz.mjs';
 import { vozEditorialProblems } from './voz-editorial.mjs';
+import { factualProblems, vozVsPlacaProblems } from './guion-verificado.mjs';
 import { repetidosProblems, todosLosUsos } from './visual-history.mjs';
 
 const APP = /\bapps?\b/i; // somos un sitio web, nunca “app”
@@ -176,6 +177,8 @@ export function editorialProblems(p, ctx = {}) {
     ...motorProblems(p),
     ...postalesProblems(p),
     ...(p.remotion ? vozRespiradaProblems(p, partesConVoz(p.remotion)) : []),
+    ...factualProblems(p),
+    ...vozVsPlacaProblems(p),
     // Dueño, 06/12/2026: en el video ninguna parada sin foto (nada de tarjeta vacía con el número): cambiá el lugar
     // por otro con foto real (node scripts/social/anti-turista.mjs --lugares <fecha>).
     ...(p.remotion?.paradas ?? []).filter((x) => !x.fotos?.length).map((x) => `parada "${x.nombre}" sin foto: en el video cada parada lleva foto real; cambiá el lugar por otro con foto (anti-turista.mjs --lugares)`),
