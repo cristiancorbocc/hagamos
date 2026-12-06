@@ -127,5 +127,10 @@ Formatos de cada publicación, con las mismas placas:
 - **Tablero**: `content/social/tablero.md` (lo arma el robot en cada turno con scripts/social/tablero.mjs) muestra por publicación alcance, vistas, guardados, compartidos y comentarios en las dos redes, y la tasa de interacción. Referencia a superar: el primer TikTok (455 vistas, 24 likes, 3 compartidos).
 - Cada día el agente lee el tablero, anota en content/social/aprendizajes.md qué experimento ganó o perdió (con números, a las 48 h) y decide el próximo. Lo que gana se repite y se escala; lo que pierde dos veces, se deja. Cada lunes, balance de la semana.
 
+- **Revisión de videos con `watch` (06/12/2026, solo manual en la PC):** antes de aprobar un Reel o estudiar una
+  referencia, `node .claude/skills/watch/watch.mjs <archivo.mp4>` saca 1 cuadro cada 2 s y una hoja con la zona segura
+  marcada. Solo archivos locales: las referencias de otras cuentas las baja o graba el dueño (no se descargan links).
+  Se estudia la estructura (gancho, ritmo, composición, cierre), nunca se copian textos, música ni imágenes.
+
 ## 9. Fotos y derechos
 Solo fotos del sitio (Commons, con crédito) o placas propias. Nunca fotos de las fuentes de eventos, de otras cuentas ni generadas por IA. Música: en TikTok, la automática de la red; en los reels, solo temas de licencia libre de content/social/musica/ con su crédito.

@@ -31,6 +31,11 @@ antes de pushear (`node scripts/import-events.ts --solo-curaduria`). Rige comple
 07/12/2026; lo anterior se re-verifica en 14 días o vence solo. Siguen pidiendo aprobación del dueño: las propuestas
 del motor de crecimiento (`context/`), gastos, permisos y credenciales.
 
+**Plan B de lectura (06/12/2026):** si WebFetch vuelve vacío porque la página se arma con JavaScript, los dos
+curadores usan `node scripts/firecrawl-scrape.mjs <url>` (Firecrawl por API REST, sin MCP). La clave
+`FIRECRAWL_API_KEY` está en las variables del entorno de nube Default. Nunca para saltar bloqueos; anotan en la
+bitácora qué dominios lo necesitaron.
+
 ### Equipo de redes (desde el 03/12/2026)
 El social media manager es el jefe: decide el plan y aprueba. Llama a cinco especialistas dentro de su misma sesión de las 06:00, así que no suman rutinas ni costo fijo:
 
@@ -81,7 +86,7 @@ que sirve a los demás.
 
 ## 👤 Lo que necesita el dueño (una sola vez)
 
-1. **Darle internet al entorno de la nube.** El entorno "Default" no abre sitios externos: la búsqueda web funciona,
+1. ✅ (hecho el 06/12/2026: Default con acceso Completo y `FIRECRAWL_API_KEY` en sus variables) **Darle internet al entorno de la nube.** El entorno "Default" no abre sitios externos: la búsqueda web funciona,
    pero no se puede abrir la página oficial de una sala o un evento, y sin eso el curador no publica nada (es la regla:
    si no se pudo abrir la fuente, no se publica). Cómo: en https://claude.ai/code, abajo del cuadro de mensaje, abrir
    el selector de entorno → pasar el mouse sobre **Default** (en "Cloud"; si no está, "More") → ícono de ajustes →

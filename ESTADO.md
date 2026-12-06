@@ -29,12 +29,6 @@ Horas de Buenos Aires (UTC−3).
 
 ## Cambios recientes (lo último arriba)
 
-- 06/12: GitHub endurecido por el dueño: `GH_SECRETS_TOKEN` nuevo (fine-grained, solo `hagamos`, Secrets: read/write)
-  para que `redes.yml` guarde solos los tokens renovados de Instagram y TikTok; permisos por defecto de Actions en
-  "Read" (cada workflow declara los suyos). Sin tokens clásicos; `reloj-redes` es el token del Worker.
-- 06/12: Firecrawl conectado en los tres lugares (`.env.local`, GitHub Secrets y variables del entorno de nube
-  Default, red completa); probado en local con la cartelera del Complejo Teatral. Las rutinas de los curadores leen
-  `.claude/agents/curador-*.md` (no un texto copiado), así que ya tienen el plan B y el protocolo de curaduría.
 - 06/12 (noche, tras ver la v2): **videos alineados al brand book y a la web**: tono "un amigo que te tira la posta";
   Remotion con los tokens de `app.css` (naranja acento único con texto negro, papel #F6F5F2, Archivo 800, 180 ms;
   `marca-check.mjs` lo controla y da el checklist); **gancho motivador** 8–14 palabras sin folleto; **voz ≠ placa**
@@ -46,18 +40,11 @@ Horas de Buenos Aires (UTC−3).
 - 06/12 (noche, tras el video "San Telmo de 5 a 9"): voz respirada por bloques con cierre automático a la web,
   escenas que cortan en las pausas, regla anti-turista (`anti-turista.mjs`), música propia con groove, ninguna parada
   sin foto, títulos sin cortar palabras y karaoke con espacios (obligatorio desde el 08/12).
-- 06/12: skill **`watch`** (solo uso manual local; `gate.mjs` frena cualquier workflow que la nombre):
-  `node .claude/skills/watch/watch.mjs <video>` saca 1 cuadro cada 2 s (o `--cada 1.5`, máx. 40) + `hoja.jpg` con la
-  zona segura 9:16, `--cortes` y `--audio`; todo en `/tmp/watch-audit/`, `--limpiar` al terminar. Usa el ffmpeg de
-  Remotion si no hay otro. Probada sobre el Reel de prueba (no existía `/tmp/test-reel-v2.mp4`): ver hallazgos abajo.
-- 06/12: **auditoría de seguridad del repo público** (skill nueva `security-audit`): historial completo (433 commits,
-  todas las ramas, `npm run seguridad -- --historial`) sin ningún secreto; 12 workflows revisados: secretos siempre a
-  nivel de paso, sin `pull_request_target` ni inyección; `buscadores.yml` no declaraba permisos → `contents: read`.
-  El control ahora frena workflows sin `permissions:` y claves de Firecrawl. `npm run seguridad` (con npm audit): ok.
-- 06/12: **Firecrawl como plan B de los curadores** (API REST, sin MCP): `scripts/firecrawl-scrape.mjs <url>` cuando
-  WebFetch vuelve vacío por JavaScript; nunca para saltar bloqueos. Sin `FIRECRAWL_API_KEY` sale con código 2 y no hace nada.
-- 06/12: skill `impeccable` (pbakaus, Apache 2.0) en `.claude/skills/impeccable/`, solo texto (sin su lanzador que baja
-  un binario); usarla solo para mejoras visuales.
+- 06/12: **seguridad, Firecrawl, impeccable y watch** (detalle en `DECISIONS.md`): historial (433 commits) y
+  workflows sin secretos ni riesgos; `buscadores.yml` → `contents: read`; `gate.mjs` frena workflows sin permisos y
+  claves de Firecrawl (`--historial` recorre git). El dueño dejó Actions en "Read" y `GH_SECRETS_TOKEN` fine-grained.
+  Firecrawl (API REST, sin MCP) como plan B de los curadores, con la clave en `.env.local`, GitHub y entorno Default.
+  `impeccable` solo texto. `watch`: revisión manual de videos **locales** (no baja links), nunca en workflows.
 - 06/12: tráfico orgánico y retención: 37 landings `/planes/<barrio>-<intención>` (gratis, lluvia, con chicos, de noche; solo con 4+ planes) + índice `/planes`; fecha real en título y h1 de hoy/finde/gratis y atajos `/hoy`, `/finde`, `/gratis`; 10 quick wins de Search Console (títulos de actividades "en Sala: fechas y horarios", 8 lugares, 3 guías; detalle en `content/seo/prioridades.md`); `llms.txt` con agenda del finde, planes, barrios y escapadas; tablas comparativas en escapadas y "De un vistazo" en 12 guías; botón "Mandar al grupo por WhatsApp" con nombre, barrio, precio/GRATIS, horario y link; "Combinar con algo cerca" (≤15 min a pie) en lugares y actividades.
 - 06/12: la prueba de curaduría pasó al sitio: 3 actividades en la agenda (Proa "Industria", Lamisovski Trío y
   "El prisionero de Zenda" en el Recoleta), 5 escapadas nuevas (Ciervo de los Pantanos, Gualeguaychú y su carnaval,

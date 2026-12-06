@@ -59,3 +59,4 @@ fecha y "benchmark".
   Federal siguen sobre la placa "Guardalo".
 - 06/12/2026: `test-reel-v2.mp4` (23,2 s, 16 cuadros, plano medio 2,1 s): v2 corrige gancho y zonas; quedan
   entradas de texto cortadas en transiciones, subtítulo "punto com" y el 3 tapando al 2 en el mini-mapa.
+- 06/12/2026 (dueño, "Oka"): queda solo para archivos locales; no se agregan descargas de links de redes.

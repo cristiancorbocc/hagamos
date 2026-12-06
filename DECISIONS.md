@@ -1,5 +1,25 @@
 # DECISIONS — MVP local HAGAMOS (2026-11-10)
 
+## Seguridad del repo público, Firecrawl, impeccable y watch (06/12/2026, pedidos del dueño)
+
+- **Auditoría primero, cambios después.** Historial completo (433 commits, todas las ramas) sin secretos; 12 workflows
+  con secretos solo a nivel de paso, sin `pull_request_target` ni inyección. Único arreglo: `buscadores.yml` sin
+  `permissions:` → `contents: read`. El control (`gate.mjs`) ahora frena workflows sin permisos declarados, triggers
+  riesgosos, datos del evento interpolados y claves de Firecrawl; `--historial` recorre todo git. Skill `security-audit`.
+- **GitHub endurecido por el dueño:** Workflow permissions del repo en "Read"; `GH_SECRETS_TOKEN` fine-grained solo de
+  `hagamos` con Secrets: read/write (guarda los tokens renovados de Instagram y TikTok); sin tokens clásicos.
+- **Firecrawl por API REST, no MCP** ("sin activar servidores MCP globales innecesarios"): un MCP carga sus
+  herramientas en cada conversación. `scripts/firecrawl-scrape.mjs` es plan B de los curadores solo cuando WebFetch
+  vuelve vacío por JavaScript; nunca para saltar robots.txt, login, captcha ni fuentes ⛔. Clave en `.env.local`,
+  GitHub Secrets y variables del entorno de nube Default (red completa). Plan gratis: si se acaban los créditos, el
+  script avisa y el curador sigue sin esa fuente (no hay gasto).
+- **impeccable solo texto:** se copió SKILL.md + referencias (Apache 2.0); se dejó afuera su lanzador porque baja y
+  ejecuta un binario externo. Solo para mejoras visuales; la marca y `hagamos-ux-ui` mandan.
+- **watch solo manual y local:** nunca en workflows (lo frena `gate.mjs`); 1 cuadro cada 2 s (máx. 40) + hoja con zona
+  segura; temporales en `/tmp/watch-audit/`, borrados al terminar; usa el ffmpeg de Remotion. **Solo archivos locales**:
+  no descarga links de YouTube, Facebook, Instagram ni TikTok (términos de las redes, derechos y una dependencia que se
+  rompe seguido). El dueño lo aceptó ("Oka", 06/12): para referencias, baja o graba el video y pasa la ruta.
+
 ## Quality Gate: nunca descartar un plan disponible (06/12/2026, noche)
 
 - Dueño: "A mí me interesa mostrar planes; si tiene datos de costos, mucho mejor, pero no quiero descartar ninguna
