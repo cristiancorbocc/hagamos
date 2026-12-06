@@ -133,21 +133,21 @@ export const PLACES: readonly Place[] = [
   { id: 'palacio-barolo', name: 'Palacio Barolo', barrio: 'Balvanera', zone: 'Centro', kind: 'Mirador', why: 'Edificio inspirado en la Divina Comedia, con visitas guiadas y vista a la Avenida de Mayo desde lo alto.' },
   { id: 'reserva-costanera-sur', name: 'Reserva Ecológica Costanera Sur', barrio: 'Puerto Madero', zone: 'Centro', kind: 'Parque', why: 'Senderos entre lagunas y pastizales junto al río, a pocas cuadras de los rascacielos.', free: true, kids: true },
   { id: 'puerto-madero', name: 'Diques de Puerto Madero y Puente de la Mujer', barrio: 'Puerto Madero', zone: 'Centro', kind: 'Paseo', why: 'Caminata junto al agua entre docks de ladrillo reciclados, ideal al atardecer.', free: true },
-  { id: 'manzana-de-las-luces', name: 'Manzana de las Luces', barrio: 'Monserrat', zone: 'Centro', kind: 'Museo', why: 'Conjunto de edificios coloniales con túneles históricos y visitas guiadas.' },
+  { id: 'manzana-de-las-luces', name: 'Manzana de las Luces', barrio: 'Monserrat', zone: 'Centro', kind: 'Museo', why: 'Conjunto de edificios coloniales de Monserrat, con la Iglesia de San Ignacio y visitas guiadas.', verified: '2026-12-06' },
   { id: 'cafe-tortoni', name: 'Café Tortoni', barrio: 'Monserrat', zone: 'Centro', kind: 'Café y bar', why: 'El café notable más famoso de la ciudad, sobre la Avenida de Mayo.', verified: '2026-12-05' },
   { id: 'plaza-san-martin', name: 'Plaza San Martín', barrio: 'Retiro', zone: 'Centro', kind: 'Parque', why: 'Barrancas con árboles enormes y palacios alrededor; un respiro en pleno centro.', free: true },
   { id: 'museo-casa-gardel', name: 'Museo Casa Carlos Gardel', barrio: 'Balvanera', zone: 'Centro', kind: 'Museo', why: 'La casa donde vivió Gardel, en el barrio del Abasto, entre fileteados y tango.' },
-  { id: 'konex', name: 'Ciudad Cultural Konex', barrio: 'Balvanera', zone: 'Centro', kind: 'Cultura', why: 'Ex fábrica convertida en centro cultural; ahí toca La Bomba de Tiempo.' },
+  { id: 'konex', name: 'Ciudad Cultural Konex', barrio: 'Balvanera', zone: 'Centro', kind: 'Cultura', why: 'Ex fábrica convertida en centro cultural; ahí toca La Bomba de Tiempo.', verified: '2026-12-06' },
 
   // ---------- Palermo y Chacarita ----------
-  { id: 'jardin-japones', name: 'Jardín Japonés', barrio: 'Palermo', zone: 'Palermo y Chacarita', kind: 'Parque', why: 'Estanques con carpas, puentes y un paseo tranquilo en medio de los bosques de Palermo.', kids: true },
+  { id: 'jardin-japones', name: 'Jardín Japonés', barrio: 'Palermo', zone: 'Palermo y Chacarita', kind: 'Parque', why: 'Estanques con carpas, puentes y un paseo tranquilo en medio de los bosques de Palermo.', kids: true, verified: '2026-12-06' },
   { id: 'rosedal', name: 'Rosedal y Bosques de Palermo', barrio: 'Palermo', zone: 'Palermo y Chacarita', kind: 'Parque', why: 'Lagos, botes, miles de rosas y el parque más grande para pasar la tarde al aire libre.', free: true, kids: true, mapQuery: 'Rosedal de Palermo' },
   { id: 'planetario', name: 'Planetario Galileo Galilei', barrio: 'Palermo', zone: 'Palermo y Chacarita', kind: 'Museo', why: 'El edificio con forma de nave espacial, con funciones en la cúpula para grandes y chicos.', kids: true },
-  { id: 'malba', name: 'MALBA', barrio: 'Palermo', zone: 'Palermo y Chacarita', kind: 'Museo', why: 'Museo de arte latinoamericano moderno y contemporáneo, con cine propio.', mapQuery: 'MALBA Museo de Arte Latinoamericano de Buenos Aires' },
+  { id: 'malba', name: 'MALBA', barrio: 'Palermo', zone: 'Palermo y Chacarita', kind: 'Museo', why: 'Museo de arte latinoamericano moderno y contemporáneo, con cine propio.', mapQuery: 'MALBA Museo de Arte Latinoamericano de Buenos Aires', verified: '2026-12-06' },
   { id: 'jardin-botanico', name: 'Jardín Botánico Carlos Thays', barrio: 'Palermo', zone: 'Palermo y Chacarita', kind: 'Parque', why: 'Miles de especies de plantas, invernaderos y senderos a la sombra.', free: true, kids: true },
   { id: 'palermo-soho', name: 'Plaza Serrano y Palermo Soho', barrio: 'Palermo', zone: 'Palermo y Chacarita', kind: 'Paseo', why: 'Calles empedradas con diseño, bares y murales para caminar sin rumbo.', free: true, mapQuery: 'Plaza Serrano, Palermo' },
   { id: 'cementerio-chacarita', name: 'Cementerio de la Chacarita', barrio: 'Chacarita', zone: 'Palermo y Chacarita', kind: 'Paseo', why: 'El cementerio más grande de la ciudad, donde descansa Gardel; patrimonio y silencio.', verified: '2026-12-05' },
-  { id: 'mercado-de-pulgas', name: 'Mercado de Pulgas', barrio: 'Colegiales', zone: 'Palermo y Chacarita', kind: 'Feria y mercado', why: 'Galpón lleno de muebles antiguos, objetos raros y cosas para revolver.', mapQuery: 'Mercado de Pulgas, Colegiales' },
+  { id: 'mercado-de-pulgas', name: 'Mercado de Pulgas', barrio: 'Colegiales', zone: 'Palermo y Chacarita', kind: 'Feria y mercado', why: 'Galpón lleno de muebles antiguos, objetos raros y cosas para revolver.', mapQuery: 'Mercado de Pulgas, Colegiales', verified: '2026-12-06' },
 
   // ---------- Norte ----------
   { id: 'cementerio-recoleta', name: 'Cementerio de la Recoleta', barrio: 'Recoleta', zone: 'Norte', kind: 'Paseo', why: 'Una ciudad de mausoleos y esculturas, con la tumba de Evita.', verified: '2026-12-05' },

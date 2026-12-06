@@ -1,4 +1,4 @@
-# Foto del día · 2026-12-05
+# Foto del día · 2026-12-06
 
 La arma `scripts/growth-snapshot.mjs` para el motor de crecimiento diario. Todo sale de archivos del repo (y el clima de Open-Meteo).
 
@@ -16,19 +16,19 @@ La arma `scripts/growth-snapshot.mjs` para el motor de crecimiento diario. Todo 
 - /agenda: 7 impresiones, posición 44.3
 
 ## Agenda
-- 109 actividades en los próximos 3 días (20 gratis confirmadas).
+- 100 actividades en los próximos 3 días (17 gratis confirmadas).
 
 ## Clima (5 días)
-- 2026-12-05: máx 31 °C, lluvia 31 %
-- 2026-12-06: máx 30 °C, lluvia 39 %
-- 2026-12-07: máx 32 °C, lluvia 20 %
-- 2026-12-08: máx 25 °C, lluvia 10 %
-- 2026-12-09: máx 24 °C, lluvia 83 %
+- 2026-12-06: máx 31 °C, lluvia 52 %
+- 2026-12-07: máx 32 °C, lluvia 27 %
+- 2026-12-08: máx 24 °C, lluvia 35 %
+- 2026-12-09: máx 24 °C, lluvia 87 %
+- 2026-12-10: máx 29 °C, lluvia 27 %
 
 ## Redes
-- Instagram: 3 seguidores, 16 publicaciones, 73 vistas promedio.
-- TikTok: 13 videos, 284 vistas promedio.
-- YouTube: 13 videos, 92 vistas promedio. Facebook: 15 publicaciones.
+- Instagram: 6 seguidores, 20 publicaciones, 82 vistas promedio.
+- TikTok: 18 videos, 253 vistas promedio.
+- YouTube: 14 videos, 231 vistas promedio. Facebook: 20 publicaciones.
 
 ## Calidad y huecos
 - Fotos: 108 de 213 lugares y 90 de 261 actividades sin foto (muestran la placa de marca).
@@ -36,6 +36,9 @@ La arma `scripts/growth-snapshot.mjs` para el motor de crecimiento diario. Todo 
 - Planes publicados: 47 de 47 (el resto espera aprobación del dueño).
 
 ## Propuestas anteriores (no repetir)
+- "Mi barrio": recordar el barrio y mostrarlo primero en la agenda
+- Portada de experiencias: "Qué hacer en Buenos Aires: karting, escape rooms, paintball y más"
+- Mandar "Mi finde" por WhatsApp: lista guardada compartible
 - Guardar actividades y lugares: "Mi finde"
 - Páginas por fecha especial, automáticas: "Qué hacer el feriado del 8 de diciembre"
 - "El finde en 30 segundos" + vista previa propia para mandar por WhatsApp

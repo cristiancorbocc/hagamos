@@ -1,6 +1,6 @@
 # Revisión rotativa del contenido
 
-Lo arma `scripts/revision-rotativa.mjs` el 2026-12-05. 294 ítems: 47 planes, 225 lugares y 22 guías. Con 10 por día, el ciclo completo es de 30 días. 38 nunca tuvieron fecha de revisión: van primero.
+Lo arma `scripts/revision-rotativa.mjs` el 2026-12-06. 333 ítems: 47 planes, 264 lugares y 22 guías. Con 10 por día, el ciclo completo es de 34 días. 33 nunca tuvieron fecha de revisión: van primero.
 
 Lo más viejo: sin fecha. Cada ítem revisado lleva la fecha de hoy y baja al final de la fila.
 
@@ -12,12 +12,12 @@ Lo más viejo: sin fecha. Cada ítem revisado lleva la fecha de hoy y baja al fi
 | 2 | lugar | [Floralis Genérica](https://www.chehagamos.com/lugares/floralis) (`floralis`) | nunca | src/places/places.ts y src/places/details.ts |
 | 3 | lugar | [Esquina Homero Manzi](https://www.chehagamos.com/lugares/homero-manzi) (`homero-manzi`) | nunca | src/places/places.ts y src/places/details.ts |
 | 4 | lugar | [Jardín Botánico Carlos Thays](https://www.chehagamos.com/lugares/jardin-botanico) (`jardin-botanico`) | nunca | src/places/places.ts y src/places/details.ts |
-| 5 | lugar | [Jardín Japonés](https://www.chehagamos.com/lugares/jardin-japones) (`jardin-japones`) | nunca | src/places/places.ts y src/places/details.ts |
-| 6 | lugar | [Ciudad Cultural Konex](https://www.chehagamos.com/lugares/konex) (`konex`) | nunca | src/places/places.ts y src/places/details.ts |
-| 7 | lugar | [Catedral y Museo de La Plata](https://www.chehagamos.com/lugares/la-plata) (`la-plata`) | nunca | src/places/places.ts y src/places/details.ts |
-| 8 | lugar | [MALBA](https://www.chehagamos.com/lugares/malba) (`malba`) | nunca | src/places/places.ts y src/places/details.ts |
-| 9 | lugar | [Manzana de las Luces](https://www.chehagamos.com/lugares/manzana-de-las-luces) (`manzana-de-las-luces`) | nunca | src/places/places.ts y src/places/details.ts |
-| 10 | lugar | [Mercado de Pulgas](https://www.chehagamos.com/lugares/mercado-de-pulgas) (`mercado-de-pulgas`) | nunca | src/places/places.ts y src/places/details.ts |
+| 5 | lugar | [Catedral y Museo de La Plata](https://www.chehagamos.com/lugares/la-plata) (`la-plata`) | nunca | src/places/places.ts y src/places/details.ts |
+| 6 | lugar | [Mercado del Progreso](https://www.chehagamos.com/lugares/mercado-progreso) (`mercado-progreso`) | nunca | src/places/places.ts y src/places/details.ts |
+| 7 | lugar | [Mercado de San Telmo](https://www.chehagamos.com/lugares/mercado-san-telmo) (`mercado-san-telmo`) | nunca | src/places/places.ts y src/places/details.ts |
+| 8 | lugar | [Museo Casa Carlos Gardel](https://www.chehagamos.com/lugares/museo-casa-gardel) (`museo-casa-gardel`) | nunca | src/places/places.ts y src/places/details.ts |
+| 9 | lugar | [Museo Argentino de Ciencias Naturales](https://www.chehagamos.com/lugares/museo-ciencias-naturales) (`museo-ciencias-naturales`) | nunca | src/places/places.ts y src/places/details.ts |
+| 10 | lugar | [Museo de Arte Español Enrique Larreta](https://www.chehagamos.com/lugares/museo-larreta) (`museo-larreta`) | nunca | src/places/places.ts y src/places/details.ts |
 
 ## Qué se revisa en cada uno
 
@@ -29,11 +29,6 @@ Nunca inventar datos: lo que no se puede verificar en la fuente se saca o se dej
 
 ## Lo que sigue (próximos 3 días)
 
-- lugar · Mercado del Progreso (nunca)
-- lugar · Mercado de San Telmo (nunca)
-- lugar · Museo Casa Carlos Gardel (nunca)
-- lugar · Museo Argentino de Ciencias Naturales (nunca)
-- lugar · Museo de Arte Español Enrique Larreta (nunca)
 - lugar · La Bombonera y su museo (nunca)
 - lugar · Palacio Barolo (nunca)
 - lugar · Plaza Serrano y Palermo Soho (nunca)
@@ -59,3 +54,8 @@ Nunca inventar datos: lo que no se puede verificar en la fuente se saca o se dej
 - lugar · Usina del Arte (nunca)
 - plan · Playlist de tres momentos (2026-11-11)
 - plan · Una vuelta con ojos nuevos (2026-11-11)
+- plan · Museo de objetos cotidianos (2026-11-11)
+- plan · Picnic con lo que haya (2026-11-11)
+- plan · Cocina a cuatro manos (2026-11-11)
+- plan · Torneo de juegos inventados (2026-11-11)
+- plan · Exploradores de barrio (2026-11-11)

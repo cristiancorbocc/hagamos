@@ -34,3 +34,8 @@ Formato: `- AAAA-MM-DD · agente · aprendizaje (dato que lo respalda) → qué 
 - 05/12/2026 (revisión rotativa): la ficha oficial de turismo.buenosaires.gob.ar de Bebop Club dice Moreno 364 (Monserrat), pero el sitio oficial del club (bebopclub.com.ar) dice Uriarte 1658, Palermo Soho, y que el local original cerró en 2020. Nuestra ficha (Uriarte 1658) es la correcta; la fuente de la Ciudad está desactualizada. Café Tortoni: la Ciudad lo lista en Av. de Mayo 825 (no 829). Bellas Artes: hay obras de renovación de salas en 2026; sin cambios en el texto (no habla de salas).
 - 05/12/2026: sin coordenadas automáticas (Nominatim sin resultado) Sky Bar Pulitzer, Café San Bernardo, Salón Pueyrredón y Bar El Colonial: se muestran sin pin hasta ponerlas a mano con fuente.
 - 05/12/2026: coordenadas puestas a mano (aproximadas, por cuadra) de Sky Bar Pulitzer, Bar El Colonial, Café San Bernardo y Salón Pueyrredón; revisar en el mapa.
+
+## 2026-12-06 · Revisión rotativa (lote de 10)
+- Verificados y con `verified` de hoy: MALBA (abierto, cine y muestras hasta marzo 2027), Konex, Jardín Japonés, Mercado de Pulgas (plaza nueva en obra al lado) y Manzana de las Luces (la ficha oficial dice túneles cerrados por restauración: se sacó la promesa de túneles del texto y del "why").
+- Sin fecha nueva (no se pudo confirmar en fuente): Feria de San Telmo (la ficha oficial no da días), Floralis, Jardín Botánico (la ficha dio 404), Catedral y Museo de La Plata.
+- Esquina Homero Manzi: sigue abierta según notas de mayo-julio 2026, pero corre riesgo de cierre por un juicio laboral; revisar de nuevo en la próxima vuelta antes de recomendarla.

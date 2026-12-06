@@ -526,3 +526,13 @@ Verificación: lint, typecheck, 310/310 tests, build con 20 páginas pre-renderi
 - **Propuestas nuevas:** #4 "Mi barrio" (UX), #5 Portada de experiencias (SEO/GEO), #6 Mandar "Mi finde" por WhatsApp (marketing).
 - 👤 Para el dueño: elegir propuesta (Aprobado el #N).
 - Check completo en verde (773 tests, seguridad).
+
+## Mejora diaria (06/12/2026)
+
+- **Revisión rotativa (lote de 10, lugares):** verificados y con fecha de hoy MALBA, Konex, Jardín Japonés, Mercado de Pulgas y Manzana de las Luces. En la Manzana la ficha oficial dice que los túneles están cerrados por restauración: se sacó esa promesa del texto. Quedaron sin fecha nueva (no se pudo confirmar en fuente): Feria de San Telmo, Floralis, Jardín Botánico, Catedral y Museo de La Plata. Esquina Homero Manzi sigue abierta pero con riesgo de cierre por un juicio laboral; se revisa en la próxima vuelta. Bitácora en content/learnings-log.md.
+- **Lugares y experiencias nuevos: 0.** Karting, escape rooms y paintball solo aparecen en notas de terceros, sin sitio oficial confirmable: ante la duda, no se publica. Fotos nuevas: 0. Total 269 entradas (meta 750).
+- **Arreglo:** el check fallaba por "drag" y "queens" (agenda del curador); se sumaron al diccionario.
+- **Analista:** #4 y #5 (Navidad y Año Nuevo) siguen sin programa oficial de la Ciudad publicado; no se tocó la guía.
+- **UX y blog:** sin mejora ni artículos hoy (no había propuesta aprobada; el tiempo se fue en verificar).
+- **Propuestas nuevas:** #7 "Si llueve" (UX), #8 guía de piletas al podio (SEO/GEO), #9 tarjeta "Plan de hoy" para compartir (marketing).
+- 👤 Para el dueño: elegir propuesta (Aprobado el #N).

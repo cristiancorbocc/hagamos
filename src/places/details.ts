@@ -33,7 +33,7 @@ export const PLACE_DETAILS: Readonly<Record<string, PlaceDetail>> = {
     tip: 'Andá al atardecer: el sol cae sobre los diques y después se puede seguir hasta la Costanera Sur.',
   },
   'manzana-de-las-luces': {
-    about: 'Un conjunto de edificios coloniales en pleno Monserrat que incluye la Iglesia de San Ignacio, la más antigua de la ciudad, y el Colegio Nacional de Buenos Aires. Las visitas guiadas incluyen túneles históricos que corren bajo el barrio.',
+    about: 'Un conjunto de edificios coloniales en pleno Monserrat que incluye la Iglesia de San Ignacio, la más antigua de la ciudad, y el Colegio Nacional de Buenos Aires. Tiene visitas guiadas; los túneles históricos que corren bajo el barrio figuran cerrados por restauración en la ficha oficial, así que conviene confirmarlo antes de ir.',
     tip: 'Se combina bien con Plaza de Mayo y con San Telmo, que empieza a pocas cuadras.',
   },
   'cafe-tortoni': {

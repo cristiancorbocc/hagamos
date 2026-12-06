@@ -4,6 +4,40 @@ Lo escribe la skill `daily-product-growth-engine` (comando `/mejora-diaria` y ru
 nuevo va arriba. Estados: **Propuesta** → **Aprobado (fecha)** → **Hecho (fecha, commit)** → resultado a los 7 días.
 Para aprobar alcanza con decir "Aprobado el #N".
 
+## 2026-12-06 (domingo; el miércoles 9 llueve 87 %)
+
+Foto del día: 100 actividades en 3 días, 343 sesiones en diciembre (86 por día; 10 de Google), 31 °C hoy y 87 % de lluvia el miércoles, 108 lugares sin foto y la guía de piletas con 33 impresiones en posición 8.
+
+### #7 · Botón "Si llueve": plan B con actividades bajo techo
+- **Frente:** UX y retención
+- **Qué es:** cuando el pronóstico del día elegido tiene 50 % o más de lluvia, la agenda y "Armá tu salida" muestran un aviso con un botón "Ver planes bajo techo" que filtra museos, teatros, cines, cafés y actividades cubiertas. Sin cuenta ni GPS.
+- **Por qué mueve la aguja:** el miércoles 9 tiene 87 % de lluvia y hoy 52 %; en esos días quien abre el sitio al aire libre se va con las manos vacías.
+- **Qué archivos toca:** `src/events/agenda.ts`, el clima ya cargado en la agenda, `src/pages/` de Armá tu salida, tests y `docs/ANALYTICS_EVENTOS.md`.
+- **Impacto esperado:** exploración: no hay dato propio de rebote por lluvia; se mide con el evento del botón y las sesiones con más de una página.
+- **Esfuerzo:** chico. **Riesgo:** etiquetar mal lo "bajo techo"; se usa solo una lista explícita de tipos.
+- **Plan técnico:** 1. Marcar los tipos cubiertos. 2. Aviso según pronóstico. 3. Filtro y texto claro. 4. Tests, check, celular y modo oscuro.
+- **Estado:** Propuesta
+
+### #8 · Subir la guía de piletas del puesto 8 al podio: tabla, FAQ y enlaces desde el calor
+- **Frente:** SEO/GEO
+- **Qué es:** reforzar `/blog/piletas-en-buenos-aires-para-pasar-el-dia` (33 impresiones, posición 8) con respuesta directa de 40-60 palabras, tabla por barrio sin precios ni horarios, FAQ y enlaces cruzados desde la guía de calor, la agenda y lugares verdes.
+- **Por qué mueve la aguja:** es la página con más impresiones de Google (33) y ya está cerca de la primera página alta; el calor de diciembre es demanda de temporada.
+- **Qué archivos toca:** `src/blog/articulos/` (la guía), enlaces internos en guías vecinas, tests de calidad del blog.
+- **Impacto esperado:** 33 impresiones en posición 8; pasar al 5 suele duplicar los clics. Se mide en Search Console a los 14 días.
+- **Esfuerzo:** chico. **Riesgo:** datos viejos de piletas; solo se agrega lo verificado en fuente oficial.
+- **Plan técnico:** 1. Revisar fuentes. 2. Reestructurar con H2 en pregunta. 3. Enlaces internos. 4. Tests y check.
+- **Estado:** Propuesta
+
+### #9 · "Plan de hoy" en una imagen para compartir: tarjeta del día con 3 ideas
+- **Frente:** Marketing y viralidad
+- **Qué es:** una tarjeta compartible (enlace con vista previa) con "3 planes para hoy en Buenos Aires", armada de la agenda del día, con botón de WhatsApp y UTM. Se actualiza sola cada mañana.
+- **Por qué mueve la aguja:** las redes traen 42 sesiones y el canal directo 271: lo que circula en grupos de amigos es la vía más barata de sumar gente nueva.
+- **Qué archivos toca:** generador de páginas, vista previa Open Graph, `src/pages/`, tests y seguridad (sin entradas de la URL).
+- **Impacto esperado:** exploración: no hay dato de compartidos de la agenda; se mide con el evento `share` y sesiones con UTM a los 14 días.
+- **Esfuerzo:** mediano. **Riesgo:** mostrar una actividad cancelada; solo entran actividades verificadas del día.
+- **Plan técnico:** 1. Elegir 3 actividades del día. 2. Página y vista previa. 3. Botón con UTM. 4. Tests, seguridad y check.
+- **Estado:** Propuesta
+
 ## 2026-12-05 (sábado, finde largo: feriado el martes 8)
 
 Foto del día: 109 actividades en los próximos 3 días, 30 °C sábado y 32 °C el lunes con 20-25 % de lluvia, 28 visitas por
