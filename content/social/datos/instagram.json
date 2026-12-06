@@ -1,5 +1,5 @@
 {
-  "fetchedAt": "2026-12-06T18:52:16.690Z",
+  "fetchedAt": "2026-12-06T20:28:48.476Z",
   "account": {
     "id": "17841440453287173",
     "followers_count": 7,
@@ -16,8 +16,8 @@
       "permalink": "https://www.instagram.com/reel/Dgnf9JeBlP2/",
       "timestamp": "2026-12-06T18:29:28+0000",
       "insights": {
-        "reach": 1,
-        "views": 2,
+        "reach": 85,
+        "views": 103,
         "saved": 0,
         "shares": 0,
         "total_interactions": 0
@@ -32,8 +32,8 @@
       "permalink": "https://www.instagram.com/reel/DgnLWrgi05o/",
       "timestamp": "2026-12-06T15:29:24+0000",
       "insights": {
-        "reach": 55,
-        "views": 63,
+        "reach": 61,
+        "views": 66,
         "saved": 0,
         "shares": 0,
         "total_interactions": 2
@@ -48,8 +48,8 @@
       "permalink": "https://www.instagram.com/reel/Dgm-rxehz_a/",
       "timestamp": "2026-12-06T13:38:44+0000",
       "insights": {
-        "reach": 61,
-        "views": 64,
+        "reach": 62,
+        "views": 65,
         "saved": 0,
         "shares": 0,
         "total_interactions": 0
@@ -64,8 +64,8 @@
       "permalink": "https://www.instagram.com/reel/Dgm-ciQh8Rc/",
       "timestamp": "2026-12-06T13:36:49+0000",
       "insights": {
-        "reach": 4,
-        "views": 4,
+        "reach": 7,
+        "views": 8,
         "saved": 0,
         "shares": 0,
         "total_interactions": 0
@@ -75,16 +75,16 @@
       "id": "18121448225098338",
       "caption": "Tango en un bar de San Telmo para este sábado a la noche:\n\n🎻 Bar Sur, San Telmo: bar notable abierto desde 1967, con show de tango en una sala chica\n💃 Podés s",
       "comments_count": 0,
-      "like_count": 0,
+      "like_count": 1,
       "media_type": "VIDEO",
       "permalink": "https://www.instagram.com/reel/DglntLzCpik/",
       "timestamp": "2026-12-06T00:58:40+0000",
       "insights": {
-        "reach": 100,
-        "views": 114,
+        "reach": 101,
+        "views": 115,
         "saved": 0,
         "shares": 0,
-        "total_interactions": 0
+        "total_interactions": 1
       }
     },
     {
@@ -96,8 +96,8 @@
       "permalink": "https://www.instagram.com/reel/DgldepVzXBC/",
       "timestamp": "2026-12-05T23:29:20+0000",
       "insights": {
-        "reach": 99,
-        "views": 117,
+        "reach": 100,
+        "views": 118,
         "saved": 0,
         "shares": 0,
         "total_interactions": 1
@@ -128,8 +128,8 @@
       "permalink": "https://www.instagram.com/reel/DglI4TTBAZK/",
       "timestamp": "2026-12-05T20:29:21+0000",
       "insights": {
-        "reach": 9,
-        "views": 11,
+        "reach": 11,
+        "views": 13,
         "saved": 0,
         "shares": 0,
         "total_interactions": 0
@@ -144,7 +144,7 @@
       "permalink": "https://www.instagram.com/reel/Dgk7JBiAVrN/",
       "timestamp": "2026-12-05T18:29:18+0000",
       "insights": {
-        "reach": 101,
+        "reach": 102,
         "views": 128,
         "saved": 1,
         "shares": 1,
