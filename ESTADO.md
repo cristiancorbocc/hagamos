@@ -61,7 +61,7 @@ Horas de Buenos Aires (UTC−3).
   por `redes.yml` con `GH_SECRETS_TOKEN`. Sin secretos se saltea limpio. Prueba:
   `node scripts/social/threads.mjs dry-run [stem] --ahora AAAA-MM-DDTHH:MM`. El dueño creó el perfil de la marca
   (threads.com/@chehagamos), habilitó la API en la App de Meta y cargó los secretos el 06/12 a la noche; Threads solo
-  publica la pieza de su turno (hasta 60 min tarde, nunca lo atrasado del día). En la web: Threads en el pie y en
+  publica la pieza de su turno (hasta 60 min tarde, nunca lo atrasado del día). **Primer post real: 06/12 20:43** (threads.com/@chehagamos/post/DgoD-FIILIw). Publica en `/me`: `THREADS_USER_ID` ya no se usa. En la web: Threads en el pie y en
   `sameAs`; las redes pasaron a una fila de 5 botones de 44 px (ícono + nombre, "@chehagamos" una sola vez).
 - 06/12 (noche): **auditoría y mejora UX/UI mobile-first** (skill `impeccable`): "← Volver" y el botón Atrás
   vuelven a la lista **con los filtros** (`?zona=`, `?gratis=`, `?fecha=`, `?q=`) **y al mismo lugar del scroll**
@@ -111,7 +111,6 @@ Horas de Buenos Aires (UTC−3).
 
 ## Pendiente
 
-- Threads: confirmar el primer post real (turno 20:30 del 06/12) en `content/social/publicado/2026-12-06-8.json`.
 - La regla de 4 h existe solo en Threads: la misma pieza de agenda de las 15:30 del 06/12 salió en las otras redes con
   eventos que empezaban en 35 min. Decidir si se aplica a las cinco redes.
 - 👤 Dueño (UX): ¿sacamos la etiqueta chica arriba del título de la portada ("Planes en Buenos Aires")? `impeccable`
