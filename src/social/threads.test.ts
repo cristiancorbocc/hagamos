@@ -1,0 +1,133 @@
+import { describe, expect, it } from 'vitest';
+import {
+  MAX_CHARS,
+  baEpoch,
+  chequeoHorario,
+  claveThreads,
+  goesToThreads,
+  horaDelEvento,
+  prepararThreads,
+  repetido,
+  sanitize,
+  thMode,
+  thReady,
+  threadsLink,
+  threadsProblems,
+  threadsText,
+  // @ts-expect-error módulo .mjs sin tipos
+} from '../../scripts/social/threads.mjs';
+
+const post = {
+  date: '2026-12-07',
+  publishAt: '12:30',
+  pillar: 'Plan para hoy',
+  link: 'https://www.chehagamos.com/lugares/feria-mataderos',
+  sources: ['src/places/places.ts#feria-mataderos'],
+  slides: [
+    { kind: 'cover', title: 'Domingo por el oeste: 3 planes' },
+    { kind: 'item', title: 'Feria de Mataderos', lines: ['Comidas regionales y folclore en la calle.'] },
+    { kind: 'item', title: 'Museo del Automóvil', lines: ['Villa Real: los coches de Fangio.'] },
+    { kind: 'item', title: 'Parque Chacabuco', lines: ['Pileta pública y anfiteatro.'] },
+    { kind: 'item', title: 'Plaza Irlanda', lines: ['Picnic bajo los árboles.'] },
+    { kind: 'closing', title: 'Guardalo para el domingo', subtitle: 'Más planes en chehagamos.com' },
+  ],
+};
+
+const evento = (over: object) => ({ id: 'ev', title: 'Recital', start: '2026-12-07', end: '2026-12-07', days: ['2026-12-07'], schedule: 'Domingo 7, 21 h', ...over });
+
+describe('Threads: texto', () => {
+  it('arma gancho + hasta 3 planes + cierre con link medido, dentro de 480', () => {
+    const t = threadsText(post);
+    expect(t.split('\n')[0]).toBe('Domingo por el oeste: 3 planes');
+    expect(t).toContain('• Feria de Mataderos. Comidas regionales y folclore en la calle.');
+    expect(t).toContain('Y 1 más en el link.');
+    expect(t).toContain(threadsLink(post.link));
+    expect(t).not.toContain('Plaza Irlanda');
+    expect(t.length).toBeLessThanOrEqual(MAX_CHARS);
+    expect(threadsProblems(t)).toEqual([]);
+  });
+
+  it('acorta y saca líneas antes de pasarse de 480 (nunca corta palabras)', () => {
+    const largo = { ...post, slides: post.slides.map((s) => (s.kind === 'item' ? { ...s, lines: ['x'.repeat(10) + ' ' + 'palabra '.repeat(30)] } : s)) };
+    const t = threadsText(largo);
+    expect(t.length).toBeLessThanOrEqual(MAX_CHARS);
+    expect(t).toContain('chehagamos.com');
+  });
+
+  it('usa el texto propio de la cola y le suma el link si no lo trae', () => {
+    const t = threadsText({ ...post, threads: { text: '¿Domingo sin plan? Mataderos te espera.' } });
+    expect(t).toMatch(/^¿Domingo sin plan\?/);
+    expect(t).toContain('utm_source=threads');
+  });
+
+  it('frena secretos, links ajenos, “app”, precios y marketing', () => {
+    expect(threadsProblems('Mirá https://otro.com')).toContain('solo links a https://www.chehagamos.com');
+    expect(threadsProblems(`token EAA${'a'.repeat(70)} https://www.chehagamos.com/`).join()).toMatch(/secreto/);
+    expect(threadsProblems('Bajate la app https://www.chehagamos.com/').join()).toMatch(/app/);
+    expect(threadsProblems('Entrada $ 5000 https://www.chehagamos.com/').join()).toMatch(/precios/);
+    expect(threadsProblems('Un plan imperdible https://www.chehagamos.com/').join()).toMatch(/marketing/);
+  });
+
+  it('sanitiza caracteres invisibles y de control', () => {
+    expect(sanitize('Hola\u200B  che\u0007\n\n\n\nchau')).toBe('Hola che\n\nchau');
+  });
+});
+
+describe('Threads: regla de 4 horas (hora de Buenos Aires)', () => {
+  it('lee la hora más temprana o la apertura, y no inventa', () => {
+    expect(horaDelEvento('Jueves, 21:30 h. Viernes, 21 h.')).toEqual({ kind: 'times', times: ['21:00', '21:30'] });
+    expect(horaDelEvento('Miércoles a domingos, 14 a 20 h')).toEqual({ kind: 'range', from: '14:00', to: '20:00' });
+    expect(horaDelEvento('Domingo 6 de diciembre de 20 a 2: DJ 20.30')).toEqual({ kind: 'range', from: '20:00', to: '02:00' });
+    expect(horaDelEvento('Sábado y domingo')).toBeNull();
+  });
+
+  it('sale con 4 h o más; no sale con menos, si ya empezó o si terminó', () => {
+    const e = evento({});
+    expect(chequeoHorario(e, baEpoch('2026-12-07', '17:00'), '2026-12-07').ok).toBe(true);
+    expect(chequeoHorario(e, baEpoch('2026-12-07', '17:01'), '2026-12-07').ok).toBe(false);
+    expect(chequeoHorario(e, baEpoch('2026-12-07', '22:00'), '2026-12-07').ok).toBe(false);
+    expect(chequeoHorario(e, baEpoch('2026-12-08', '10:00'), '2026-12-08').motivo).toMatch(/terminó/);
+  });
+
+  it('hoy sin hora no sale; un día futuro sin hora sí', () => {
+    const sinHora = evento({ schedule: 'Domingo' });
+    expect(chequeoHorario(sinHora, baEpoch('2026-12-07', '08:00'), '2026-12-07').ok).toBe(false);
+    expect(chequeoHorario(sinHora, baEpoch('2026-12-06', '08:00'), '2026-12-06').ok).toBe(true);
+  });
+
+  it('una publicación de agenda no sale si un evento no llega a las 4 h', () => {
+    const p = { ...post, link: 'https://www.chehagamos.com/agenda/hoy', sources: ['content/curated-events.json#ev'] };
+    const ok = prepararThreads(p, { stem: 's', nowMs: baEpoch('2026-12-07', '12:30'), hoy: '2026-12-07', agenda: [evento({})], historial: [] });
+    expect(ok.sale).toBe(true);
+    const tarde = prepararThreads(p, { stem: 's', nowMs: baEpoch('2026-12-07', '18:30'), hoy: '2026-12-07', agenda: [evento({})], historial: [] });
+    expect(tarde.sale).toBe(false);
+    expect(tarde.motivos[0]).toMatch(/^4 h:/);
+    const vencido = prepararThreads(p, { stem: 's', nowMs: baEpoch('2026-12-07', '12:30'), hoy: '2026-12-07', agenda: [], historial: [] });
+    expect(vencido.motivos.join()).toMatch(/no está en la agenda/);
+  });
+});
+
+describe('Threads: repetidos, modos y credenciales', () => {
+  it('la misma URL no vuelve en 7 días; en páginas de lista se compara el texto', () => {
+    const clave = claveThreads(post, 'x');
+    expect(clave).toBe('url:/lugares/feria-mataderos');
+    const ahora = Date.parse('2026-12-10T12:00:00Z');
+    expect(repetido(clave, [{ clave, stem: 'a', at: '2026-12-05T12:00:00Z' }], ahora)).toBeTruthy();
+    expect(repetido(clave, [{ clave, stem: 'a', at: '2026-12-01T12:00:00Z' }], ahora)).toBeNull();
+    expect(claveThreads({ ...post, link: 'https://www.chehagamos.com/agenda/hoy' }, 'x')).toMatch(/^texto:/);
+  });
+
+  it('texto por defecto; video solo con THREADS_MODE=video y el .mp4 listo', () => {
+    expect(thMode({})).toBe('text');
+    const base = { stem: 's', nowMs: baEpoch('2026-12-07', '08:00'), hoy: '2026-12-07', agenda: [], historial: [] };
+    expect(prepararThreads(post, { ...base, mode: 'video', hayVideo: false }).payload.media_type).toBe('TEXT');
+    const v = prepararThreads(post, { ...base, mode: 'video', hayVideo: true, videoUrl: 'https://www.chehagamos.com/redes/v/s.mp4' });
+    expect(v.payload).toMatchObject({ media_type: 'VIDEO', video_url: 'https://www.chehagamos.com/redes/v/s.mp4' });
+  });
+
+  it('sin credenciales se saltea; "threads": { skip } la deja afuera', () => {
+    expect(thReady({})).toBe(false);
+    expect(thReady({ THREADS_USER_ID: '1', THREADS_ACCESS_TOKEN: 't' })).toBe(true);
+    expect(goesToThreads({ ...post, threads: { skip: true } })).toBe(false);
+  });
+});

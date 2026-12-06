@@ -21,13 +21,22 @@ Horas de Buenos Aires (UTC−3).
 | 10:00 diario | Analista SEO/GEO: auditoría técnica (`check-seo.mjs --reporte`), quick wins, `/planes`, GEO; mejora y publica solo | Rutina nube `trig_0198rWHC3DmnDLxdpXJL9WSo` | `content/seo/prioridades.md`, `content/seo/auditoria.md` |
 | Cada build (mín. 03:30 diario) | Landings `/planes/<barrio>-<intención>` (4+ planes), fecha real en hoy/finde/gratis, `llms.txt`, sitemap | `agenda-diaria.yml` (publica aunque no haya cambios) | `dist/` |
 | 10:30 | Avisar a buscadores (IndexNow) | Actions `buscadores.yml` | — |
-| 08:00, 10:30, 12:30, 15:30, 17:30, 18:30, 20:30, 22:00 | Publicar en IG, FB, TikTok y YouTube | Actions `redes.yml` (cron + Worker `infra/reloj-redes`) | `content/social/publicado/`, `datos/` |
+| 08:00, 10:30, 12:30, 15:30, 17:30, 18:30, 20:30, 22:00 | Publicar en IG, FB, TikTok, YouTube y Threads (texto + link; Threads espera los secretos) | Actions `redes.yml` (cron + Worker `infra/reloj-redes`) | `content/social/publicado/`, `datos/` |
 | Lunes 18:00 | Segunda pasada de la agenda (Turismo BA publica su semana tarde) | Actions `agenda-diaria.yml` | `content/events.json` |
 | Lunes | Resumen semanal, reporte semanal, banco sin créditos | Actions `semanal.yml`, `reporte-semanal.yml`, `banco-libre.yml` | `content/semanal/` |
 | Cada push a main | CI completo + deploy de Cloudflare Pages | `ci.yml` + Cloudflare | — |
 
 ## Cambios recientes (lo último arriba)
 
+- 06/12 (noche): **Threads como 5.ª red, texto primero** (`scripts/social/threads.mjs`, llamado desde `publish.mjs`
+  en los 8 turnos): gancho + hasta 3 planes + cierre con link medido (`utm_source=threads`), ≤480 caracteres; texto
+  propio opcional en la cola (`threads.text|gancho|cierre|evento|skip`). Regla dura de **4 h** (hora de Buenos Aires:
+  si un evento de la agenda nombrado en la publicación empieza en menos de 4 h, es hoy sin hora o terminó, no sale en
+  Threads), **sin repetir** la misma URL en 7 días (`content/social/threads-historial.json`), texto controlado con
+  los patrones de secretos de `gate.mjs` + links solo a chehagamos.com, sin "app", precios ni marketing.
+  `THREADS_MODE=text|video` (video solo si existe el .mp4). Token renovado cada 7 días (`th_refresh_token`) y guardado
+  por `redes.yml` con `GH_SECRETS_TOKEN`. Sin secretos se saltea limpio. Prueba:
+  `node scripts/social/threads.mjs dry-run [stem] --ahora AAAA-MM-DDTHH:MM`.
 - 06/12 (noche): SEO/GEO diario con estándar máximo: analista SEO/GEO todos los días (antes cada 48 h); `scripts/check-seo.mjs` en `npm run check` (título, descripción, canonical, un h1, duplicados, links rotos, sitemap; avisos de huérfanas y contenido corto en `content/seo/auditoria.md`); 52 páginas huérfanas → 0 (el mes enlaza todas sus actividades y fechas especiales, /ideas enlaza todas las ideas); fuera del build las actividades sin funciones por delante. Todo el sistema documentado en `docs/SEO_GEO.md`.
 - 06/12 (noche): **plantilla de video APROBADA por el dueño** y en producción (`ESTILO_NUEVO_APROBADO = true`; rige
   desde la tanda del 08/12, ninguna pieza ya armada trae voz). Elena es la voz principal y Tomás sale en un 20 %
@@ -81,6 +90,10 @@ Horas de Buenos Aires (UTC−3).
 
 ## Pendiente
 
+- 👤 Dueño: activar Threads (docs/REDES_CONEXION.md → "Threads"): caso de uso de Threads en la App de Meta,
+  token largo y los secretos `THREADS_USER_ID` y `THREADS_ACCESS_TOKEN`. Hasta entonces el robot lo saltea.
+- La regla de 4 h existe solo en Threads: la misma pieza de agenda de las 15:30 del 06/12 salió en las otras redes con
+  eventos que empezaban en 35 min. Decidir si se aplica a las cinco redes.
 - 06/12 noche: **ningún plan disponible se descarta** (dueño: "no quiero descartar ninguna actividad o plan disponible"). El Quality Gate solo saca lo terminado, repetido, con fuente caída (404/410), sin hora de inicio (dueño, 06/12 noche) o a más de 4 h; sin altura, barrio raro, verificación vieja o fuente que bloquea robots → se publica con aviso (23 hoy, en el resumen de la corrida de las 03:30) y el curador lo completa. Costo: optativo, mejor si está (`free`/`pago`, nunca el monto). Desde las 22 h tampoco se esconde lo no re-verificado en 14 días: se ve con "Confirmá fecha y horario en la fuente" (dueño: "Sí, que se vean").
 - Muchas fichas de lugares no tienen `source` (47 de 267; 32 tampoco tienen fecha de verificación): a esas 32 no se
   les pueden afirmar atributos en redes hasta verificarlas. La foto del Parque Saavedra en Commons es del "Barrio Parque Saavedra": revisar que muestre el parque.
@@ -98,6 +111,7 @@ Horas de Buenos Aires (UTC−3).
   cuando haya 3-4 semanas de datos. El score inicial de duelo (3) y mapa-barrio (2) es un proxy de formatos viejos.
 - Ojo con el CI: los cambios en `content/**` (agenda curada) ya no pasan el control completo en GitHub; los curadores corren `npm run check` antes de pushear y Cloudflare frena si el build falla.
 - GA4 cuenta pruebas de localhost y bots: falta excluirlos.
+- Falta actualizar la skill `ba-visual-director` (menciona `generate_image.py`, borrado en la limpieza del 06/12).
 - Barrios sin gastronomía: Agronomía, Constitución, La Paternal, Parque Avellaneda, Versalles, Villa Real,
   Villa Riachuelo, Villa Soldati (`docs/ANALISIS_PLANES_BARRIOS.md`).
 

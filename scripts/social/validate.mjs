@@ -13,6 +13,7 @@ import { vozRespiradaProblems } from './voz.mjs';
 import { vozEditorialProblems } from './voz-editorial.mjs';
 import { factualProblems, vozVsPlacaProblems } from './guion-verificado.mjs';
 import { repetidosProblems, todosLosUsos } from './visual-history.mjs';
+import { threadsProblems, threadsText } from './threads.mjs';
 
 const APP = /\bapps?\b/i; // somos un sitio web, nunca “app”
 // Turnos (hora de Buenos Aires); coinciden con las corridas del robot (redes.yml). Hasta el 03/12/2026 eran 10:00, 12:30,
@@ -83,6 +84,8 @@ export function validatePost(p, ctx = {}) {
   // Director creativo (04/12/2026): voz en off porteña opcional, efectos y formato creativo F01–F20.
   e.push(...vozProblems(p.voz), ...formatoCreativoProblems(p));
   if (p.sfx !== undefined && typeof p.sfx !== 'boolean') e.push('sfx: true o false');
+  // Threads (06/12/2026): texto propio opcional ("threads": { text | gancho | cierre | evento | skip }); si no, se arma solo.
+  if (p.threads && !p.threads.skip && /^https:\/\/www\.chehagamos\.com\//.test(p.link ?? '')) e.push(...threadsProblems(threadsText(p)).map((x) => `threads: ${x}`));
   // Video de Remotion (dueño, 04/12/2026): el guion va en "remotion"; la variedad entre días la revisa video.mjs.
   if (p.remotion) {
     e.push(...estructuraProblems(p.remotion, { post: p }).map((x) => `remotion: ${x}`));

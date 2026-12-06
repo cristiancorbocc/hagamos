@@ -109,6 +109,24 @@ El robot publica en la página lo mismo que en Instagram y en el mismo turno: el
 
 Desde ese momento, el robot publica en Facebook en cada turno. Meta deja hasta 30 reels por día por API: alcanza de sobra para 4.
 
+## Threads (unos 15 minutos, una sola vez)
+
+Texto primero (dueño, 06/12/2026): en cada turno sale un post corto en voz porteña con el link al plan
+(`scripts/social/threads.mjs`, desde `publish.mjs`). Usa la **misma App de Meta** (Che hagamos).
+
+1. En developers.facebook.com → la App → **Agregar caso de uso → Acceder a la API de Threads**. Permisos:
+   `threads_basic` y `threads_content_publish` (para leer métricas más adelante: `threads_manage_insights`).
+2. En **Roles → Evaluadores de Threads** sumá la cuenta de Threads de la marca y aceptá la invitación desde la cuenta
+   (Configuración → Cuenta → Permisos de sitios web).
+3. Generá el **token de usuario de larga duración** de Threads (dura 60 días) desde el panel del caso de uso.
+   Con ese token, `https://graph.threads.net/v1.0/me?fields=id` te da el número de la cuenta.
+4. GitHub → **Settings → Secrets and variables → Actions** → cargá `THREADS_USER_ID` (el número) y
+   `THREADS_ACCESS_TOKEN` (el token). Opcional, en **Variables**: `THREADS_MODE` = `text` (por defecto) o `video`.
+
+El robot renueva el token cada 7 días (`th_refresh_token`) y lo guarda solo con `GH_SECRETS_TOKEN`. Sin los dos
+secretos, Threads se saltea y las otras redes siguen igual. Prueba sin publicar:
+`node scripts/social/threads.mjs dry-run [<fecha-o-stem>] [--ahora AAAA-MM-DDTHH:MM]`.
+
 ## YouTube Shorts (unos 20 minutos, una sola vez)
 Desde el 03/12/2026 el robot sube solo, en el mismo turno, cada video que sale en Instagram o TikTok, y baja los números del canal a `content/social/datos/youtube.json`. Usa la API oficial de YouTube (gratis: 10.000 unidades por día; cada subida cuesta 1.600, así que entran las 4 diarias).
 

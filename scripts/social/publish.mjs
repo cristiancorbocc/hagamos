@@ -12,6 +12,8 @@
 //   FB_PAGE_ID, FB_TOKEN → página de Facebook (reels y posts con las placas; lo mismo que va a Instagram).
 //   YT_CLIENT_ID, YT_CLIENT_SECRET, YT_REFRESH_TOKEN → YouTube Shorts (YouTube Data API v3; cada video que sale en
 //     Instagram o TikTok se sube también como Short). YT_PRIVACY: public (por defecto), unlisted o private.
+//   THREADS_USER_ID, THREADS_ACCESS_TOKEN → Threads (texto primero con link al plan; threads.mjs). THREADS_MODE: text
+//     (por defecto) o video. Sin credenciales se saltea limpio. El token vence a los 60 días y se renueva solo cada 7.
 //   SOCIAL_PAUSED=true o el archivo content/social/PAUSA → no publica ni responde (freno de mano).
 import { existsSync, mkdirSync, readdirSync, readFileSync, writeFileSync } from 'node:fs';
 import { queueStems, validatePost, validateReply } from './validate.mjs';
@@ -19,6 +21,7 @@ import { postCredits, withPlayedMusic } from './musica.mjs';
 import { youtubeText } from './captions.mjs';
 import { qualityProblems } from './calidad.mjs';
 import { registrar as registrarVisuales } from './visual-history.mjs';
+import { anotarHistorial, goesToThreads, leerAgenda, leerHistorial, mostrarPrueba, prepararThreads, publicarThreads, thMode, thReady, thRefreshIfOld } from './threads.mjs';
 
 const SITE = 'https://www.chehagamos.com';
 /** Base de la API de Instagram según el tipo de token (EAA… = Facebook Graph; IGAA… = Instagram Graph). */
@@ -585,6 +588,13 @@ export async function main() {
     report.push(`Instagram: ${sent} respuestas enviadas`);
   } else report.push('Instagram: sin credenciales (no se publica)');
 
+  // 1b) Threads: renovar el token largo (60 días) cada 7. Un error acá no frena a las otras redes.
+  if (thReady() && !DRY) {
+    const fresh = await thRefreshIfOld(state).catch((e) => (report.push(`Aviso: ${e.message}`), null));
+    if (fresh) writeFileSync(process.env.RUNNER_TEMP ? `${process.env.RUNNER_TEMP}/th_token` : '.th_token.tmp', fresh, { mode: 0o600 });
+  } else if (!thReady()) report.push('Threads: sin credenciales (no se publica)');
+  let thAgenda = null;
+
   // 2) ¿Toca publicar hoy?
   // Puede haber más de una publicación por día: <fecha>.json y <fecha>-2.json (por ejemplo, la segunda de TikTok).
   const stems = queueStems(existsSync('content/social/cola') ? readdirSync('content/social/cola') : [], now.date);
@@ -676,6 +686,26 @@ export async function main() {
           report.push(`Facebook publicado: ${published.facebook.url}`);
         } catch (e) {
           failures.push(`Facebook: ${e.message}`);
+        }
+      }
+    }
+    // Threads: texto porteño + link al plan, con la regla de 4 h y sin repetir (threads.mjs). En la prueba muestra el
+    // payload aunque no haya credenciales; en serio, sin credenciales se saltea y las otras redes siguen igual.
+    if (goesToThreads(post) && isDue(post, published.threads, now) && (DRY || thReady())) {
+      const nowMs = Date.now();
+      const prep = prepararThreads(post, { stem, nowMs, hoy: now.date, agenda: (thAgenda ??= leerAgenda()), historial: leerHistorial(), mode: thMode(), hayVideo: existsSync(videoFile), videoUrl });
+      if (DRY) log(`[prueba] ${mostrarPrueba(prep, now)}`);
+      else if (!prep.sale) {
+        published.threads = { omitido: prep.motivos.join(' · ').slice(0, 400), at: new Date().toISOString() };
+        report.push(`Threads: ${stem} no sale (${prep.motivos[0]})`);
+      } else {
+        try {
+          if (prep.payload.media_type === 'VIDEO') await waitForUrls([videoUrl]);
+          published.threads = await publicarThreads(prep);
+          anotarHistorial({ clave: prep.clave, stem, id: published.threads.id, at: published.threads.at });
+          report.push(`Threads publicado: ${published.threads.permalink ?? published.threads.id}`);
+        } catch (e) {
+          failures.push(`Threads: ${metaReason(e)}`);
         }
       }
     }

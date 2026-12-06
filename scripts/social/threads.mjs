@@ -1,0 +1,323 @@
+// Threads (5.ª red, dueño 06/12/2026): texto primero. Un post corto en voz porteña con link clickeable al plan.
+// Lo llama publish.mjs en cada turno, con la misma publicación de la cola que va a las otras cuatro redes.
+//
+//   node scripts/social/threads.mjs dry-run [<stem>] [--ahora AAAA-MM-DDTHH:MM]
+//     → muestra el payload exacto (texto, link, chequeo de 4 h y de repetidos) sin llamar a la API.
+//
+// API oficial (graph.threads.net, v1.0): POST /{THREADS_USER_ID}/threads (contenedor) → POST /{id}/threads_publish.
+// Credenciales SOLO por entorno (GitHub Secrets): THREADS_USER_ID, THREADS_ACCESS_TOKEN (token largo de Threads,
+// 60 días, se renueva solo cada 7 con th_refresh_token). Sin credenciales: se saltea limpio y las otras redes siguen.
+// THREADS_MODE: text (por defecto) | video (si existe el .mp4 del turno lo sube con el texto; si no, texto).
+import { existsSync, mkdirSync, readFileSync, readdirSync, writeFileSync } from 'node:fs';
+import { createHash } from 'node:crypto';
+import { findSecrets } from '../security/gate.mjs';
+
+export const TH = 'https://graph.threads.net/v1.0';
+export const MAX_CHARS = 480; // Threads permite 500: margen para que nunca corte.
+export const MIN_ANTICIPACION_MIN = 240; // 4 h entre ahora y el inicio del evento (hora de Buenos Aires).
+export const DIAS_SIN_REPETIR = 7; // el mismo plan (misma URL) no vuelve a Threads en 7 días, como los lugares en variedad.mjs
+export const HISTORIAL = 'content/social/threads-historial.json';
+const SITE = 'https://www.chehagamos.com';
+const APP = /\bapps?\b/i; // somos un sitio web, nunca "app"
+const PRECIO = /\$\s?\d|\b\d[\d.]*\s?(pesos|ars|usd|d[oó]lares)\b/i; // sin precios: a lo sumo "GRATIS"
+const MARKETING = /imperdible|incre[ií]ble|m[aá]gic[oa]|espectacular|inolvidable|no te lo pod[eé]s perder|experiencia [uú]nica|sumergite|vibrante/i;
+// Páginas "de lista" que cambian solas (agenda de hoy, gratis, finde…): ahí se repite el link, no el texto.
+const HUB = /^\/(agenda(\/(hoy|manana|este-finde|gratis|semana|[a-z-]+-este-finde))?|planes|escapadas|mapa|blog|arma-tu-salida|lugares(\/tipo\/[a-z-]+)?)?\/?$/;
+
+export const thReady = (env = process.env) => Boolean(env.THREADS_USER_ID && env.THREADS_ACCESS_TOKEN);
+export const thMode = (env = process.env) => (env.THREADS_MODE === 'video' ? 'video' : 'text');
+
+/** ¿Va a Threads? Todo lo de la cola, salvo "threads": { "skip": true }. */
+export const goesToThreads = (post) => Boolean(post?.link) && !post.threads?.skip;
+
+/** Link con UTM para medir en GA4 lo que llega desde Threads. */
+export function threadsLink(link) {
+  const u = new URL(link);
+  u.searchParams.set('utm_source', 'threads');
+  u.searchParams.set('utm_medium', 'social');
+  u.searchParams.set('utm_campaign', 'perfil');
+  return u.toString();
+}
+
+// ---------- Texto ----------
+/** Sanitiza: NFC, sin caracteres de control ni invisibles, sin espacios dobles, máximo 2 saltos seguidos. */
+export function sanitize(text = '') {
+  return String(text)
+    .normalize('NFC')
+    // eslint-disable-next-line no-control-regex
+    .replace(/[\u0000-\u0009\u000B-\u001F\u007F\u200B-\u200F\u202A-\u202E\u2066-\u2069\uFEFF]/g, '')
+    .replace(/[ \t]+/g, ' ')
+    .replace(/ *\n */g, '\n')
+    .replace(/\n{3,}/g, '\n\n')
+    .trim();
+}
+
+const limpio = (s = '') => sanitize(s).replace(/\s*\(link en la bio\)/gi, '').replace(/\s*(Más|Todas?|Todos)[^.]*chehagamos\.com\.?/gi, '').trim();
+const conPunto = (s) => (/[.!?…:]$/.test(s) ? s : `${s}.`);
+
+/** Líneas de planes: las placas de cada plan; si el video no tiene placas de plan, las líneas con emoji del texto de IG. */
+function lineasDePlanes(post) {
+  const items = (post.slides ?? []).filter((s) => s.kind === 'item' && s.title);
+  if (items.length >= 2) return items.map((s) => `• ${limpio(s.title)}${s.lines?.[0] ? `. ${conPunto(limpio(s.lines[0]))}` : ''}`);
+  const cap = post.instagram?.caption ?? post.tiktok?.caption ?? '';
+  return cap
+    .split('\n')
+    .slice(1)
+    .map((l) => l.trim())
+    .filter((l) => /^\p{Extended_Pictographic}|^[•·-]\s/u.test(l))
+    .map((l) => `• ${limpio(l.replace(/^(\p{Extended_Pictographic}|️|[•·-])+\s*/u, ''))}`);
+}
+
+/**
+ * Copy Text-First: gancho (línea 1) + 2 o 3 líneas de planes + cierre con link exacto. Máximo MAX_CHARS.
+ * Si el equipo escribió "threads": { "text" } en la cola, manda ese texto (se le suma el link si no lo trae).
+ */
+export function threadsText(post) {
+  const link = threadsLink(post.link);
+  const propio = post.threads?.text && sanitize(post.threads.text);
+  if (propio) return propio.includes('chehagamos.com') ? propio : `${propio}\n\n${link}`;
+  const cover = (post.slides ?? []).find((s) => s.kind === 'cover');
+  const closing = (post.slides ?? []).find((s) => s.kind === 'closing');
+  const gancho = limpio(post.threads?.gancho ?? cover?.title ?? post.pillar ?? '');
+  const invitacion = limpio(post.threads?.cierre ?? closing?.title ?? '¿A cuál vas?');
+  const cierre = `${conPunto(invitacion)} El plan completo: ${link}`;
+  const planes = lineasDePlanes(post);
+  // Hasta 3 líneas; si no entra, se acortan y después se sacan (nunca se corta una palabra).
+  for (let n = Math.min(3, planes.length); n >= 0; n--) {
+    for (const corta of [false, true]) {
+      const body = planes.slice(0, n).map((l) => (corta ? l.split('. ')[0] : l));
+      const resto = planes.length - n;
+      if (resto > 0 && n > 0) body.push(`Y ${resto} más en el link.`);
+      const text = sanitize([gancho, body.join('\n'), cierre].filter(Boolean).join('\n\n'));
+      if (text.length <= MAX_CHARS) return text;
+    }
+  }
+  return sanitize(`${gancho}\n\n${cierre}`).slice(0, MAX_CHARS);
+}
+
+/** Controles del texto antes de mandarlo (mismos patrones de secretos que scripts/security/gate.mjs). */
+export function threadsProblems(text) {
+  const e = [];
+  if (!text) return ['texto vacío'];
+  if (text.length > MAX_CHARS) e.push(`${text.length} caracteres (máximo ${MAX_CHARS})`);
+  const secretos = findSecrets(text);
+  if (secretos.length) e.push(`parece traer un secreto (${secretos.map((s) => s.name).join(', ')})`);
+  const links = text.match(/https?:\/\/\S+/g) ?? [];
+  if (!links.length) e.push('falta el link a chehagamos.com');
+  if (links.some((l) => !l.startsWith(SITE))) e.push('solo links a https://www.chehagamos.com');
+  if (APP.test(text)) e.push('dice “app”: somos un sitio web');
+  if (PRECIO.test(text)) e.push('sin precios (a lo sumo GRATIS)');
+  if (MARKETING.test(text)) e.push(`sin marketing (“${text.match(MARKETING)[0]}”)`);
+  if (/(^|\s)@\w/.test(text)) e.push('sin menciones a usuarios');
+  if ((text.match(/(^|\s)#[\p{L}\d_]+/gu) ?? []).length > 1) e.push('Threads admite un solo tema (#)');
+  return e;
+}
+
+// ---------- Regla de 4 horas ----------
+/** Epoch (ms) de un día y hora de Buenos Aires (UTC−3 fijo, sin horario de verano). */
+export const baEpoch = (day, hhmm = '00:00') => {
+  const [y, m, d] = day.split('-').map(Number);
+  const [h, min] = hhmm.split(':').map(Number);
+  return Date.UTC(y, m - 1, d, h + 3, min);
+};
+const norm = (s = '') => s.toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g, '');
+const hh = (h, m) => `${String(h).padStart(2, '0')}:${m ?? '00'}`;
+
+/**
+ * Hora del evento leída del texto de horarios. Conservadora: con varias funciones toma la MÁS TEMPRANA; con horario de
+ * apertura ("de 14 a 20 h") devuelve el rango. Sin hora clara → null (nunca se inventa).
+ */
+export function horaDelEvento(schedule = '') {
+  const t = norm(schedule)
+    .replace(/\b(lunes|martes|miercoles|jueves|viernes|sabados?|domingos?)\s+\d{1,2}\b(?!\s*(?:h\b|hs\b|horas?\b|[:.]\d))/g, '$1')
+    .replace(/\b(?:del|al|el)\s+\d{1,2}(?:\s+de\s+[a-z]+)?/g, ' ')
+    .replace(/\b\d{1,2}\s+de\s+[a-z]+/g, ' ');
+  const C = '(?<!\\d)(2[0-3]|[01]?\\d)(?:[:.]([0-5]\\d))?(?!\\d)';
+  const rango = new RegExp(`${C}\\s*(?:h|hs|horas?)?\\.?\\s+a\\s+(?:las\\s+)?${C}\\s*(?:h|hs|horas?)\\b`).exec(t) ??
+    new RegExp(`\\bde\\s+(?:las\\s+)?${C}\\s*(?:h|hs|horas?)?\\s+a\\s+(?:las\\s+)?${C}`).exec(t);
+  if (rango) return { kind: 'range', from: hh(rango[1], rango[2]), to: hh(rango[3], rango[4]) };
+  const horas = [];
+  for (const m of t.matchAll(new RegExp(`((?:${C}\\s*(?:,|y)\\s*)*${C})\\s*(?:h|hs|horas?)\\b`, 'g')))
+    for (const one of m[1].matchAll(new RegExp(C, 'g'))) horas.push(hh(one[1], one[2]));
+  for (const m of t.matchAll(/(?:a las\s+)(2[0-3]|[01]?\d)(?:[:.]([0-5]\d))?\b/g)) horas.push(hh(m[1], m[2]));
+  if (!horas.length) for (const m of t.matchAll(/(?<![\d.])(2[0-3]|[01]?\d)[:.]([0-5]\d)(?![\d.])/g)) horas.push(hh(m[1], m[2]));
+  if (!horas.length) return null;
+  return { kind: 'times', times: [...new Set(horas)].sort() };
+}
+
+const diaSemana = (day) => new Date(`${day}T12:00:00Z`).getUTCDay();
+/** ¿Tiene función ese día? (días puntuales, días de la semana o rango corrido). */
+export function ocurreEl(e, day) {
+  if (e.days) return e.days.includes(day);
+  if (!e.start || day < e.start || day > (e.end ?? e.start)) return false;
+  return !e.weekdays || e.weekdays.includes(diaSemana(day));
+}
+/** Próximo día con función desde `day` (inclusive), o null si ya terminó. */
+export function proximoDia(e, day) {
+  if (e.days) return e.days.filter((d) => d >= day).sort()[0] ?? null;
+  const fin = e.end ?? e.start;
+  for (let d = e.start > day ? e.start : day, i = 0; d <= fin && i < 400; i++) {
+    if (ocurreEl(e, d)) return d;
+    d = new Date(Date.parse(`${d}T12:00:00Z`) + 864e5).toISOString().slice(0, 10);
+  }
+  return null;
+}
+
+/**
+ * Regla dura (dueño, 06/12/2026): inicio del evento − ahora ≥ 4 h, en hora de Buenos Aires.
+ * - Si hay función HOY se juzga la de hoy (el post habla de hoy): la función más temprana (o la apertura, si es un
+ *   horario "de 14 a 20 h") tiene que empezar en 4 h o más; sin hora clara → no sale.
+ * - Si no hay función hoy, la próxima: sin hora se toma el comienzo del día (conservador).
+ * - Terminado → no sale.
+ */
+export function chequeoHorario(e, nowMs, hoy) {
+  const day = ocurreEl(e, hoy) ? hoy : proximoDia(e, hoy);
+  if (!day) return { ok: false, motivo: `"${e.title}" ya terminó` };
+  const hora = horaDelEvento(e.schedule);
+  if (!hora && day === hoy) return { ok: false, motivo: `"${e.title}" es hoy y la fuente no da la hora: no se puede asegurar 4 h de anticipación` };
+  const inicio = baEpoch(day, !hora ? '00:00' : hora.kind === 'range' ? hora.from : hora.times[0]);
+  const faltan = Math.round((inicio - nowMs) / 60000);
+  const que = 'empieza';
+  if (faltan < MIN_ANTICIPACION_MIN) return { ok: false, motivo: `"${e.title}" ${que} en ${faltan} min (mínimo ${MIN_ANTICIPACION_MIN})`, dia: day, faltan };
+  return { ok: true, dia: day, faltan, que };
+}
+
+/** Eventos de la agenda que nombra la publicación: link /agenda/<id>, sources "content/…events.json#id" o threads.evento. */
+export function eventosDelPost(post, agenda) {
+  const byId = new Map(agenda.map((e) => [e.id, e]));
+  const ids = new Set();
+  const path = new URL(post.link).pathname;
+  const m = path.match(/^\/agenda\/([a-z0-9-]+)\/?$/);
+  if (m && byId.has(m[1])) ids.add(m[1]);
+  for (const s of post.sources ?? []) {
+    const x = String(s).match(/events\.json#([\w-]+)/);
+    if (x) ids.add(x[1]);
+  }
+  for (const id of [post.threads?.evento ?? []].flat()) ids.add(id);
+  return [...ids].map((id) => byId.get(id) ?? { id, title: id, faltante: true });
+}
+
+export function leerAgenda() {
+  const read = (f) => (existsSync(f) ? JSON.parse(readFileSync(f, 'utf8')) : []);
+  const ev = read('content/events.json');
+  return [...read('content/curated-events.json'), ...(Array.isArray(ev) ? ev : (ev.events ?? []))];
+}
+
+/** Vigencia de toda la publicación: si UN evento no llega a las 4 h (o no está en la agenda), no sale en Threads. */
+export function vigencia(post, agenda, nowMs, hoy) {
+  const eventos = eventosDelPost(post, agenda);
+  const chequeos = eventos.map((e) => (e.faltante ? { ok: false, motivo: `"${e.id}" no está en la agenda (¿vencido?)` } : { id: e.id, ...chequeoHorario(e, nowMs, hoy) }));
+  return { ok: chequeos.every((c) => c.ok), eventos: eventos.length, chequeos };
+}
+
+// ---------- Repetidos ----------
+/** Clave de repetido: la URL del plan; en páginas de lista (agenda de hoy, gratis…), el texto. */
+export function claveThreads(post, text) {
+  const path = new URL(post.link).pathname;
+  if (HUB.test(path)) return `texto:${createHash('sha256').update(text).digest('hex').slice(0, 16)}`;
+  return `url:${path.replace(/\/$/, '')}`;
+}
+export function repetido(clave, historial, nowMs) {
+  return historial.find((h) => h.clave === clave && (clave.startsWith('texto:') || nowMs - Date.parse(h.at) < DIAS_SIN_REPETIR * 864e5)) ?? null;
+}
+
+// ---------- Payload y API ----------
+/** Todo lo que se mandaría a Threads y por qué sale o no. No llama a ninguna API. */
+export function prepararThreads(post, { stem, nowMs = Date.now(), hoy, agenda = leerAgenda(), historial = [], mode = thMode(), hayVideo = false, videoUrl } = {}) {
+  const text = threadsText(post);
+  const problemas = threadsProblems(text);
+  const vig = vigencia(post, agenda, nowMs, hoy);
+  const clave = claveThreads(post, text);
+  const rep = repetido(clave, historial, nowMs);
+  const video = mode === 'video' && hayVideo;
+  const payload = video ? { media_type: 'VIDEO', video_url: videoUrl, text } : { media_type: 'TEXT', text, link_attachment: threadsLink(post.link) };
+  const motivos = [...problemas.map((p) => `texto: ${p}`), ...vig.chequeos.filter((c) => !c.ok).map((c) => `4 h: ${c.motivo}`), ...(rep ? [`repetido: ya salió ${rep.stem} (${rep.at.slice(0, 10)})`] : [])];
+  return { stem, sale: motivos.length === 0, motivos, payload, chars: text.length, clave, vigencia: vig };
+}
+
+async function th(path, { method = 'GET', form = {}, token }) {
+  const url = new URL(`${TH}${path}`);
+  let body;
+  if (method === 'GET') {
+    for (const [k, v] of Object.entries(form)) url.searchParams.set(k, v);
+    url.searchParams.set('access_token', token);
+  } else body = new URLSearchParams({ ...form, access_token: token });
+  const res = await fetch(url, { method, body });
+  const data = await res.json().catch(() => ({}));
+  if (!res.ok || data.error) throw new Error(`Threads ${method} ${path} → ${data.error?.message ?? res.status}`);
+  return data;
+}
+
+/** Publica: contenedor → espera a que termine (texto: segundos; video: hasta ~5 min) → threads_publish → permalink. */
+export async function publicarThreads(prep, { env = process.env, sleep = (ms) => new Promise((r) => setTimeout(r, ms)) } = {}) {
+  const token = env.THREADS_ACCESS_TOKEN;
+  const uid = env.THREADS_USER_ID;
+  const { id: creation } = await th(`/${uid}/threads`, { method: 'POST', form: prep.payload, token });
+  for (let i = 0; ; i++) {
+    const { status, error_message } = await th(`/${creation}`, { form: { fields: 'status,error_message' }, token });
+    if (status === 'FINISHED') break;
+    if (status === 'ERROR' || status === 'EXPIRED') throw new Error(`Threads rechazó el contenedor (${status}${error_message ? `: ${error_message}` : ''})`);
+    if (i >= 30) throw new Error('Threads no terminó de procesar a tiempo');
+    await sleep(prep.payload.media_type === 'VIDEO' ? 10000 : 3000);
+  }
+  const { id } = await th(`/${uid}/threads_publish`, { method: 'POST', form: { creation_id: creation }, token });
+  const { permalink } = await th(`/${id}`, { form: { fields: 'permalink' }, token }).catch(() => ({}));
+  return { id, permalink: permalink ?? null, mode: prep.payload.media_type === 'VIDEO' ? 'video' : 'text', clave: prep.clave, at: new Date().toISOString() };
+}
+
+/**
+ * El token largo de Threads dura 60 días; se renueva cada 7 (tiene que tener más de 24 h y no estar vencido).
+ * Devuelve el token nuevo (redes.yml lo guarda en GitHub Secrets con GH_SECRETS_TOKEN) o null si no tocaba.
+ */
+export async function thRefreshIfOld(state, env = process.env) {
+  const last = state.threadsTokenRefreshedAt ? Date.parse(state.threadsTokenRefreshedAt) : 0;
+  if (Date.now() - last < 7 * 864e5) return null;
+  const url = `https://graph.threads.net/refresh_access_token?grant_type=th_refresh_token&access_token=${encodeURIComponent(env.THREADS_ACCESS_TOKEN)}`;
+  const res = await fetch(url);
+  const data = await res.json().catch(() => ({}));
+  if (!res.ok || !data.access_token) throw new Error('No se pudo renovar el token de Threads');
+  state.threadsTokenRefreshedAt = new Date().toISOString();
+  state.threadsTokenExpiresAt = new Date(Date.now() + (data.expires_in ?? 5184000) * 1000).toISOString();
+  return data.access_token;
+}
+
+export const leerHistorial = () => (existsSync(HISTORIAL) ? JSON.parse(readFileSync(HISTORIAL, 'utf8')) : []);
+export function anotarHistorial(entry) {
+  const h = leerHistorial();
+  h.push(entry);
+  // 90 días alcanzan para los repetidos; el archivo no crece sin fin.
+  const corte = Date.now() - 90 * 864e5;
+  mkdirSync('content/social', { recursive: true });
+  writeFileSync(HISTORIAL, JSON.stringify(h.filter((x) => Date.parse(x.at) >= corte), null, 2) + '\n');
+}
+
+/** Vista de la prueba: el payload exacto, sin el token. */
+export function mostrarPrueba(prep, now) {
+  const v = prep.vigencia;
+  return [
+    `── Threads · ${prep.stem} · ${prep.sale ? 'SALE' : 'NO SALE'} (${now.date} ${now.time} ART)`,
+    `POST ${TH}/{THREADS_USER_ID}/threads`,
+    JSON.stringify(prep.payload, null, 2),
+    `Caracteres: ${prep.chars}/${MAX_CHARS} · clave de repetido: ${prep.clave}`,
+    `Regla de 4 h: ${v.eventos ? v.chequeos.map((c) => (c.ok ? `ok "${c.id}" ${c.que} en ${c.faltan} min (${c.dia})` : `✗ ${c.motivo}`)).join(' | ') : 'sin eventos con fecha (lugar o guía siempre disponible)'}`,
+    ...(prep.motivos.length ? [`Motivos: ${prep.motivos.join(' · ')}`] : []),
+  ].join('\n');
+}
+
+if (process.argv[1]?.endsWith('threads.mjs')) {
+  const args = process.argv.slice(2).filter((a) => a !== 'dry-run');
+  const i = args.indexOf('--ahora');
+  const ahora = i >= 0 ? args.splice(i, 2)[1] : null;
+  const nowMs = ahora ? baEpoch(ahora.slice(0, 10), ahora.slice(11, 16)) : Date.now();
+  const ba = new Date(nowMs - 3 * 3600e3).toISOString();
+  const now = { date: ba.slice(0, 10), time: ba.slice(11, 16) };
+  const stems = args.length ? args : readdirSync('content/social/cola').filter((f) => f.startsWith(now.date)).map((f) => f.slice(0, -5)).sort();
+  const agenda = leerAgenda();
+  const historial = leerHistorial();
+  for (const stem of stems) {
+    const post = JSON.parse(readFileSync(`content/social/cola/${stem}.json`, 'utf8'));
+    const prep = prepararThreads(post, { stem, nowMs, hoy: now.date, agenda, historial, hayVideo: existsSync(`public/redes/v/${stem}.mp4`), videoUrl: `${SITE}/redes/v/${stem}.mp4` });
+    console.log(`${mostrarPrueba(prep, now)}\n`);
+  }
+  console.log(`Credenciales: ${thReady() ? 'cargadas' : 'sin THREADS_USER_ID / THREADS_ACCESS_TOKEN (en el robot se saltea limpio)'} · modo ${thMode()} · prueba: no se llamó a ninguna API.`);
+}

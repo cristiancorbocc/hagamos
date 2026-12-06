@@ -1,5 +1,17 @@
 # DECISIONS — MVP local HAGAMOS (2026-11-10)
 
+## Threads como 5.ª red, texto primero (06/12/2026, noche, pedido del dueño)
+
+- Post de texto porteño + link clickeable al plan, con la misma App de Meta. Lo arma `scripts/social/threads.mjs` desde
+  la cola (sin depender del video); `THREADS_MODE=video` queda listo para probar después.
+- Regla de 4 h aplicada literal: inicio del evento − ahora ≥ 4 h en hora de Buenos Aires. Con varias funciones se toma
+  la más temprana y con horario de apertura ("de 14 a 20 h") la apertura; si el evento es hoy y la fuente no da la
+  hora, no sale (no se inventa). Si un solo evento de la pieza no pasa, la pieza entera no sale en Threads.
+- "Rango de gasto" del pedido: no se pone. Manda la regla de verdad (sin precios en redes; a lo sumo GRATIS).
+- Repetidos: misma URL de plan → 7 días sin volver (como los lugares en `variedad.mjs`); páginas de lista
+  (`/agenda/hoy`, `/lugares/tipo/…`) → no se repite el mismo texto.
+- No había un `refresh-tokens.yml`: la renovación vive en `publish.mjs` + `redes.yml` como la de Instagram.
+
 ## SEO/GEO diario con estándar máximo (06/12/2026, noche)
 
 - Dueño: "SEO y GEO son optimizaciones diarias que ya tenés que conocer. Máximos estándares." y "no quiero volver a

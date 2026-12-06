@@ -65,6 +65,17 @@ en verde. Nunca saltear una red (`youtube.skip` y `facebook.skip` no pasan el co
   Meta del dueño) y **visitas que se quedan** (`content/analytics/latest.json` → `social.byNetwork`).
 - No se paga publicidad, no se publica en grupos, no se manda nada por privado.
 
+### Threads — texto primero, el link se toca (desde el 06/12/2026)
+- El robot arma solo el texto con la cola: gancho (título de la portada) + hasta 3 planes de las placas + cierre con
+  el link medido (`utm_source=threads`). Máximo 480 caracteres.
+- Si el gancho de la portada no frena el scroll en texto, escribí `threads.gancho` (pregunta o contraste porteño
+  corto) o el texto entero en `threads.text` (voz de "un amigo que te tira la posta", voseo, sin tono turístico ni de
+  publicidad, sin precios: a lo sumo GRATIS, un solo #tema como mucho). `threads.cierre` cambia la invitación final.
+- Regla dura: si un evento de la agenda que nombra la publicación empieza en menos de 4 h (hora de Buenos Aires),
+  no tiene hora y es hoy, o ya terminó, no sale en Threads. Los eventos se leen del link `/agenda/<id>`, de las
+  `sources` `content/…events.json#id` o de `threads.evento`. La misma URL no vuelve en 7 días
+  (`content/social/threads-historial.json`). `threads.skip: true` la deja afuera.
+
 ## 3. Comentarios (Instagram, Facebook, YouTube)
 Las respuestas las escribe el SMM; vos las revisás en `content/social/respuestas.json`: con el dato concreto, sin
 repetir frases, y nunca en los casos que van a `para-el-dueno.md` (quejas serias, prensa, propuestas comerciales,

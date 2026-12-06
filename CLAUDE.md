@@ -76,7 +76,8 @@ número 1 del mundo para Buenos Aires (best-in-class). HAGAMOS es nombre de trab
 | `scripts/firecrawl-scrape.mjs` | Plan B de los curadores: Markdown de páginas con JavaScript (Firecrawl, `FIRECRAWL_API_KEY`) |
 | `scripts/check-*.mjs` | Peso, idioma ("app"), ortografía, JSON-LD y SEO técnico (`check-seo.mjs --reporte` → `content/seo/auditoria.md`) |
 | `scripts/qa-visual.mjs` | Capturas celular/compu, claro/oscuro, axe |
-| `scripts/social/publish.mjs` | Publica la cola en IG, FB, TikTok y YouTube (8 horarios fijos) |
+| `scripts/social/publish.mjs` | Publica la cola en IG, FB, TikTok, YouTube y Threads (8 horarios fijos) |
+| `scripts/social/threads.mjs` | Threads texto primero: copy ≤480, regla de 4 h, sin repetir, `dry-run` con el payload |
 | `scripts/social/video.mjs`, `render.mjs`, `sheet.mjs` | Video (ffmpeg/Remotion), placas y hoja de cuadros |
 | `scripts/social/validate.mjs`, `variedad.mjs`, `calidad.mjs` | Controles de cada publicación |
 | `scripts/compose_track.py` | Música propia por síntesis (sin samples) |
@@ -119,7 +120,7 @@ Node local en Windows: `C:\Users\ACER\.local\node`.
 ## Seguridad
 
 - Cero API keys, tokens o contraseñas en código, docs, commits ni historial. Los secretos viven solo en GitHub →
-  Settings → Secrets (redes, GA, `FIRECRAWL_API_KEY`) y en `.env`/`.env.local` (ignorados; plantilla en `.env.example`).
+  Settings → Secrets (redes, incluido `THREADS_USER_ID`/`THREADS_ACCESS_TOKEN`, GA, `FIRECRAWL_API_KEY`) y en `.env`/`.env.local` (ignorados; plantilla en `.env.example`).
   Nunca pedirlos por chat. Clave nueva → nombre vacío en `.env.example` + patrón en `gate.mjs` (skill `security-audit`).
 - El repo es **público**: todo lo que se commitea se ve. `npm run seguridad` busca secretos en git, `dist/` y
   workflows; `-- --historial` recorre todo el historial. Auditoría completa: skill `security-audit`.

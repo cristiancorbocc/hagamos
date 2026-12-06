@@ -22,6 +22,7 @@ tmp-formatos/
 tmp-semanal.*
 .ig_token.tmp
 .tt_refresh.tmp
+.th_token.tmp
 tmp-banner-zonas.png
 .cache/
 qa-capturas/

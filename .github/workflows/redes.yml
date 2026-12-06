@@ -4,6 +4,7 @@
 # Secretos (los carga el dueño en GitHub → Settings → Secrets → Actions; ver docs/REDES_CONEXION.md):
 #   IG_TOKEN, IG_USER_ID, TIKTOK_CLIENT_KEY, TIKTOK_CLIENT_SECRET, TIKTOK_REFRESH_TOKEN,
 #   FB_PAGE_ID, FB_TOKEN (página de Facebook), YT_CLIENT_ID, YT_CLIENT_SECRET, YT_REFRESH_TOKEN (YouTube Shorts; variable opcional YT_PRIVACY),
+#   THREADS_USER_ID, THREADS_ACCESS_TOKEN (Threads, texto con link; variable opcional THREADS_MODE: text | video),
 #   GH_SECRETS_TOKEN (opcional: para guardar solo los tokens renovados). Variables opcionales: TIKTOK_MODE (bandeja | directo), TIKTOK_PRIVACY.
 # Sin secretos no publica nada. FRENO DE MANO: crear content/social/PAUSA o la variable SOCIAL_PAUSED=true.
 name: Redes
@@ -109,6 +110,9 @@ jobs:
           YT_CLIENT_SECRET: ${{ secrets.YT_CLIENT_SECRET }}
           YT_REFRESH_TOKEN: ${{ secrets.YT_REFRESH_TOKEN }}
           YT_PRIVACY: ${{ vars.YT_PRIVACY }}
+          THREADS_USER_ID: ${{ secrets.THREADS_USER_ID }}
+          THREADS_ACCESS_TOKEN: ${{ secrets.THREADS_ACCESS_TOKEN }}
+          THREADS_MODE: ${{ vars.THREADS_MODE }}
           SOCIAL_PAUSED: ${{ vars.SOCIAL_PAUSED }}
         run: node scripts/social/publish.mjs run
       - name: Tablero de resultados
@@ -127,7 +131,11 @@ jobs:
             if [ -n "$GH_TOKEN" ]; then gh secret set TIKTOK_REFRESH_TOKEN < "$RUNNER_TEMP/tt_refresh" && echo "Token de TikTok guardado.";
             else echo "::warning::TikTok entregó un token nuevo y no se pudo guardar (falta GH_SECRETS_TOKEN)."; fi
           fi
-          rm -f "$RUNNER_TEMP/ig_token" "$RUNNER_TEMP/tt_refresh"
+          if [ -s "$RUNNER_TEMP/th_token" ]; then
+            if [ -n "$GH_TOKEN" ]; then gh secret set THREADS_ACCESS_TOKEN < "$RUNNER_TEMP/th_token" && echo "Token de Threads renovado y guardado.";
+            else echo "::warning::Token de Threads renovado pero sin GH_SECRETS_TOKEN para guardarlo: vence en 60 días."; fi
+          fi
+          rm -f "$RUNNER_TEMP/ig_token" "$RUNNER_TEMP/tt_refresh" "$RUNNER_TEMP/th_token"
       - name: Guardar lo publicado y los datos
         if: always()
         run: |

@@ -10,6 +10,8 @@ Leé `docs/REDES_PLAYBOOK.md`, `docs/EQUIPO_REDES.md` y `.claude/agents/social-m
 ## Reglas
 - **Las 4 redes siempre**: cada publicación va a Instagram, TikTok, YouTube Shorts y Facebook; si son placas, se
   convierten en video para las redes de video. `validate.mjs` rechaza saltear redes.
+- **Threads (5.ª, desde 06/12/2026)**: texto primero con link al plan (`threads.mjs`, ≤480). No sale si un evento
+  nombrado empieza en menos de 4 h (hora de Buenos Aires) o si la misma URL salió en 7 días. Prueba: `threads.mjs dry-run`.
 - **A tiempo**: los turnos 08:00, 12:30, 17:30 y 21:30 (Buenos Aires); el robot arranca antes.
 - **Calidad visual**: fotos HD de Commons (nunca pixeladas ni de otro lugar), texto dentro de las zonas seguras,
   revisar los frames en tamaño completo antes de dar el OK (`scripts/social/sheet.mjs`).
