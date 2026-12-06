@@ -1,0 +1,26 @@
+{
+  "version": "v2-crf18",
+  "width": 1080,
+  "height": 1920,
+  "bitrate": 1372974,
+  "seconds": 25.3,
+  "music": "life-of-riley",
+  "voz": null,
+  "sfx": true,
+  "remotion": {
+    "plantilla": "lista",
+    "look": {
+      "paleta": "noche",
+      "titulo": "sticker",
+      "transicion": "barrido"
+    },
+    "fotos": [
+      "pexels-14506153",
+      "pexels-22690642"
+    ],
+    "bpm": 102
+  },
+  "at": "2026-12-06T13:33:40.329Z",
+  "ok": true,
+  "problems": []
+}

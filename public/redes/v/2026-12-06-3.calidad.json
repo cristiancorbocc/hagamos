@@ -1,0 +1,26 @@
+{
+  "version": "v2-crf18",
+  "width": 1080,
+  "height": 1920,
+  "bitrate": 1533663,
+  "seconds": 35.6,
+  "music": "monkeys-spinning-monkeys",
+  "voz": null,
+  "sfx": true,
+  "remotion": {
+    "plantilla": "lista",
+    "look": {
+      "paleta": "naranja",
+      "titulo": "contorno",
+      "transicion": "flash"
+    },
+    "fotos": [
+      "pexels-20774827",
+      "pexels-32910339"
+    ],
+    "bpm": 72
+  },
+  "at": "2026-12-06T13:30:38.569Z",
+  "ok": true,
+  "problems": []
+}
