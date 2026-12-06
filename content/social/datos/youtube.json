@@ -1,13 +1,24 @@
 {
-  "fetchedAt": "2026-12-06T13:40:05.003Z",
+  "fetchedAt": "2026-12-06T13:43:54.372Z",
   "warning": "sin comentarios: GET https://www.googleapis.com/youtube/v3/commentThreads?part=snippet,replies&maxResults=50&textFormat=plainText&videoId=aLEh1yHYPA8 → Request had insufficient ",
   "account": {
     "viewCount": "3242",
     "subscriberCount": "3",
     "hiddenSubscriberCount": false,
-    "videoCount": "14"
+    "videoCount": "15"
   },
   "videos": [
+    {
+      "id": "sHc8T63dgJw",
+      "title": "Qué hacer hoy sábado 5 de diciembre en Buenos Aires #Shorts",
+      "publishedAt": "2026-12-06T13:40:33Z",
+      "privacy": "public",
+      "viewCount": "0",
+      "likeCount": "0",
+      "dislikeCount": "0",
+      "favoriteCount": "0",
+      "commentCount": "0"
+    },
     {
       "id": "_G-ofE2k5Ys",
       "title": "¿Reconocés estos 3 lugares verdes de Buenos Aires? #Shorts",

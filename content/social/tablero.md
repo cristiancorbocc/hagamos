@@ -1,13 +1,13 @@
 # Tablero de redes
 
-Lo arma el robot en cada turno (scripts/social/tablero.mjs); datos del 2026-12-06 13:34 UTC. Tasa = (likes + comentarios + guardados + compartidos) / alcance en Instagram, y (likes + comentarios + compartidos) / vistas en TikTok. TikTok aparece cuando el dueño ya publicó desde la bandeja.
+Lo arma el robot en cada turno (scripts/social/tablero.mjs); datos del 2026-12-06 13:43 UTC. Tasa = (likes + comentarios + guardados + compartidos) / alcance en Instagram, y (likes + comentarios + compartidos) / vistas en TikTok. TikTok aparece cuando el dueño ya publicó desde la bandeja.
 
 | Publicación | Gancho | Cambio probado | IG alcance | IG guard. / comp. / coment. | IG tasa | TT vistas | TT likes / comp. / coment. | TT tasa |
 |---|---|---|---|---|---|---|---|---|
-| 2026-12-06 10:30 | Domingo de museos: 3 casas que no son las de siempre | Carrusel de museos que son casas, con un dato para elegir en cada placa, a las 10:30 | – | – | – | – | – | – |
-| 2026-12-06 08:00 | 5 cafés de especialidad para el domingo | Gancho por situación (desayuno de domingo) con cinco cafés y zona repartida (centro, Palermo, norte), a las 08:00 | – | – | – | – | – | – |
+| 2026-12-06 10:30 | Domingo de museos: 3 casas que no son las de siempre | Carrusel de museos que son casas, con un dato para elegir en cada placa, a las 10:30 | 0 | 0 / 0 / 0 | – | – | – | – |
+| 2026-12-06 08:00 | 5 cafés de especialidad para el domingo | Gancho por situación (desayuno de domingo) con cinco cafés y zona repartida (centro, Palermo, norte), a las 08:00 | 0 | 0 / 0 / 0 | – | – | – | – |
 | 2026-12-05 22:00 | Tango en un bar de San Telmo | Video foco de un solo lugar (Bar Sur) con tres datos en pantalla, a las 22:00 | 100 | 0 / 0 / 0 | 0.0 % | 143 | 0 / 0 / 0 | 0.0 % |
-| 2026-12-05 20:30 | 5/12: las 5 pizzerías más buscadas en Google en 2026 | Ranking con dato de Google Trends y juego con la fecha (5/12: 5 pizzerías), a las 20:30 | 92 | 0 / 0 / 0 | 1.1 % | – | – | – |
+| 2026-12-05 20:30 | 5/12: las 5 pizzerías más buscadas en Google en 2026 | Ranking con dato de Google Trends y juego con la fecha (5/12: 5 pizzerías), a las 20:30 | 93 | 0 / 0 / 0 | 1.1 % | – | – | – |
 | 2026-12-05 18:30 | Sábado a la noche en grupo: stand-up o recital | Carrusel de salas para salir en grupo, con cierre que pide mandarlo al chat, a las 18:30 | 49 | 0 / 0 / 0 | 0.0 % | 143 | 0 / 0 / 0 | 0.0 % |
 | 2026-12-05 17:30 | 4 cervecerías por zona en Buenos Aires | Lista por zona con una cervecería de cada una, en el turno de las 17:30 | 3 | 0 / 0 / 0 | 0.0 % | – | – | – |
 | 2026-12-05 15:30 | Hoy sábado 5/12: 3 planes para esta tarde | Carrusel de agenda del día con la hora en cada placa, a las 15:30 | 97 | 1 / 1 / 0 | 4.1 % | 277 | 6 / 0 / 0 | 2.2 % |
@@ -25,8 +25,8 @@ Lo arma el robot en cada turno (scripts/social/tablero.mjs); datos del 2026-12-0
 | 2026-12-03 21:30 | ¿Cuántos sacás de 3? | formato adivina | 116 | 0 / 0 / 0 | 1.7 % | – | – | – |
 | 2026-12-03 19:30 | Plan para hoy: ver caer el sol sobre el agua | Primer video con imágenes filmadas del banco de videos (Pixabay), publicado a la hora del atardecer | 198 | 0 / 0 / 0 | 1.5 % | – | – | – |
 | 2026-12-03 19:30 | ¿Qué hacemos este finde? 5 planes en Buenos Aires | Horario 21 h (pedido del dueño) y pregunta "¿Cuál elegís?" al cierre | 169 | 1 / 0 / 0 | 3.0 % | – | – | – |
-| 2026-12-03 17:30 | Si te gusta esto, andá a esto otro. Qué hacer en Buenos Aires | Serie nueva "Si te gusta X, andá a Y" en el turno de las 19:30, con tema de experiencias y no de agenda | 1 | 0 / 0 / 0 | 0.0 % | 578 | 9 / 2 / 0 | 1.9 % |
-| 2026-12-03 14:15 | Un domingo en San Telmo | fotos originales en alta | 130 | 0 / 0 / 0 | 3.1 % | – | – | – |
+| 2026-12-03 17:30 | Si te gusta esto, andá a esto otro. Qué hacer en Buenos Aires | Serie nueva "Si te gusta X, andá a Y" en el turno de las 19:30, con tema de experiencias y no de agenda | – | – | – | 578 | 9 / 2 / 0 | 1.9 % |
+| 2026-12-03 14:15 | Un domingo en San Telmo | fotos originales en alta | – | – | – | – | – | – |
 | 2026-12-03 12:30 | Un domingo en San Telmo | formato paseo | – | – | – | – | – | – |
 | 2026-12-02 22:00 | Miércoles, 22 h en Buenos Aires. ¿Qué plan te pinta? | Serie "¿Qué plan te pinta?" + video animado estilo noche con música (bossa) a las 22 h | – | – | – | 371 | 3 / 0 / 0 | 0.8 % |
 | 2026-12-02 19:15 | ¿Dónde hay pileta en Buenos Aires para pasar el día? (borrada) | – | – | – | – | – | – | – |

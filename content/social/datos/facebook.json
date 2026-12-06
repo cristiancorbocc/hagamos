@@ -1,10 +1,19 @@
 {
-  "fetchedAt": "2026-12-06T13:40:04.689Z",
+  "fetchedAt": "2026-12-06T13:43:54.038Z",
   "account": {
     "followers": 1,
     "likes": 1
   },
   "posts": [
+    {
+      "id": "1483709388158492_122104487295566504",
+      "createdAt": "2026-12-06T13:40:22+0000",
+      "url": "https://www.facebook.com/reel/1653896183181559/",
+      "text": "Domingo de museos en Buenos Aires: 3 casas que no son las de siempre.\n\n🏛️ Museo Fernández Blanco, Retiro: platería colonial y arte hispanoamericano en el Palac",
+      "reactions": 0,
+      "comments": 0,
+      "shares": 0
+    },
     {
       "id": "1483709388158492_122104486005566504",
       "createdAt": "2026-12-06T13:38:26+0000",
@@ -172,15 +181,6 @@
       "createdAt": "2026-12-03T22:44:51+0000",
       "url": "https://www.facebook.com/reel/1903117954438424/",
       "text": "Plan para hoy, gratis y a pie: ver caer el sol sobre los diques de Puerto Madero 🌇\n\nCruzá el Puente de la Mujer, caminá los docks junto al agua y, para el find",
-      "reactions": 0,
-      "comments": 0,
-      "shares": 0
-    },
-    {
-      "id": "1483709388158492_122102165979566504",
-      "createdAt": "2026-12-03T22:43:22+0000",
-      "url": "https://www.facebook.com/reel/1513763420857004/",
-      "text": "Qué hacer en Buenos Aires este finde (4 al 6 de diciembre): 5 planes, los gratis primero.\n\n🍝 Festival de Cocina Italiana: sáb y dom, 12 a 23 h, Hipódromo de Pa",
       "reactions": 0,
       "comments": 0,
       "shares": 0

@@ -1,12 +1,44 @@
 {
-  "fetchedAt": "2026-12-06T13:34:19.530Z",
+  "fetchedAt": "2026-12-06T13:43:50.457Z",
   "account": {
     "id": "17841440453287173",
     "followers_count": 6,
     "follows_count": 2,
-    "media_count": 23
+    "media_count": 25
   },
   "media": [
+    {
+      "id": "17995239561073202",
+      "caption": "Domingo de museos en Buenos Aires: 3 casas que no son las de siempre.\n\n🏛️ Museo Fernández Blanco, Retiro: platería colonial y arte hispanoamericano en el Palac",
+      "comments_count": 0,
+      "like_count": 0,
+      "media_type": "VIDEO",
+      "permalink": "https://www.instagram.com/reel/Dgm-rxehz_a/",
+      "timestamp": "2026-12-06T13:38:44+0000",
+      "insights": {
+        "reach": 0,
+        "views": 0,
+        "saved": 0,
+        "shares": 0,
+        "total_interactions": 0
+      }
+    },
+    {
+      "id": "18116930090269852",
+      "caption": "5 cafés de especialidad en Buenos Aires para el desayuno de este domingo:\n\n☕ Negro Cueva de Café, San Nicolás: pionero del café de especialidad en el Microcentr",
+      "comments_count": 0,
+      "like_count": 0,
+      "media_type": "VIDEO",
+      "permalink": "https://www.instagram.com/reel/Dgm-ciQh8Rc/",
+      "timestamp": "2026-12-06T13:36:49+0000",
+      "insights": {
+        "reach": 0,
+        "views": 0,
+        "saved": 0,
+        "shares": 0,
+        "total_interactions": 0
+      }
+    },
     {
       "id": "18121448225098338",
       "caption": "Tango en un bar de San Telmo para este sábado a la noche:\n\n🎻 Bar Sur, San Telmo: bar notable abierto desde 1967, con show de tango en una sala chica\n💃 Podés s",
@@ -32,7 +64,7 @@
       "permalink": "https://www.instagram.com/reel/DgldepVzXBC/",
       "timestamp": "2026-12-05T23:29:20+0000",
       "insights": {
-        "reach": 92,
+        "reach": 93,
         "views": 110,
         "saved": 0,
         "shares": 0,
@@ -81,7 +113,7 @@
       "timestamp": "2026-12-05T18:29:18+0000",
       "insights": {
         "reach": 97,
-        "views": 124,
+        "views": 125,
         "saved": 1,
         "shares": 1,
         "total_interactions": 4
@@ -291,38 +323,6 @@
         "reach": 169,
         "views": 208,
         "saved": 1,
-        "shares": 0,
-        "total_interactions": 5
-      }
-    },
-    {
-      "id": "18125672947944264",
-      "caption": "Qué hacer en Buenos Aires según tu gusto: jazz, colores, tranquilidad o competir. ¿Cuál es el tuyo? Guardalo para el finde y mandáselo a quien siempre dice \"hag",
-      "comments_count": 0,
-      "like_count": 0,
-      "media_type": "CAROUSEL_ALBUM",
-      "permalink": "https://www.instagram.com/p/DggCpC9k3pQ/",
-      "timestamp": "2026-12-03T20:58:09+0000",
-      "insights": {
-        "reach": 1,
-        "views": 1,
-        "saved": 0,
-        "shares": 0,
-        "total_interactions": 0
-      }
-    },
-    {
-      "id": "18120248935832712",
-      "caption": "Un domingo en San Telmo, en tres paradas: la feria de Defensa, el Mercado y el cierre en Parque Lezama. ¿Con quién lo hacés? Guardalo para el domingo. El plan c",
-      "comments_count": 0,
-      "like_count": 4,
-      "media_type": "VIDEO",
-      "permalink": "https://www.instagram.com/reel/DgfqHLUsA4p/",
-      "timestamp": "2026-12-03T17:24:20+0000",
-      "insights": {
-        "reach": 130,
-        "views": 153,
-        "saved": 0,
         "shares": 0,
         "total_interactions": 5
       }
