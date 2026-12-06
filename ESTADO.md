@@ -19,6 +19,8 @@ Horas de Buenos Aires (UTC−3).
 | 08:00 | Reporte diario | Actions `reporte-diario.yml` | `content/` |
 | 09:00 | Mejora diaria: lugares (todas las categorías, todos los barrios), fotos, revisión de diseño UX/UI, blog, 3 propuestas | Rutina nube `trig_01N918exM2aYCrsZiMxYGNNM` | `DECISIONS.md`, `context/product-roadmap-log.md` |
 | 10:00 cada 48 h | Analista SEO/GEO | Rutina nube `trig_0198rWHC3DmnDLxdpXJL9WSo` | `content/seo/prioridades.md` |
+| 10:00 cada 48 h | Medir quick wins de SEO y `/planes` y probar otra variante de título si no se movieron | Analista SEO/GEO (misma rutina) | `src/seo/quickWins.ts`, `content/seo/prioridades.md` |
+| Cada build (mín. 03:30 diario) | Landings `/planes/<barrio>-<intención>` (4+ planes), fecha real en hoy/finde/gratis, `llms.txt`, sitemap | `agenda-diaria.yml` (publica aunque no haya cambios) | `dist/` |
 | 10:30 | Avisar a buscadores (IndexNow) | Actions `buscadores.yml` | — |
 | 08:00, 10:30, 12:30, 15:30, 17:30, 18:30, 20:30, 22:00 | Publicar en IG, FB, TikTok y YouTube | Actions `redes.yml` (cron + Worker `infra/reloj-redes`) | `content/social/publicado/`, `datos/` |
 | Lunes 18:00 | Segunda pasada de la agenda (Turismo BA publica su semana tarde) | Actions `agenda-diaria.yml` | `content/events.json` |
@@ -104,4 +106,3 @@ Horas de Buenos Aires (UTC−3).
    informen la cuota 40/40/20 y los minutos OSRM.
 4. Mirar que los 8 turnos de redes de mañana salgan a horario con el Worker y el respaldo nuevo.
 5. Seguir sumando 10–15 lugares por día hasta la meta 10x (750).
-6. 20/12: medir en Search Console los 10 quick wins y las páginas `/planes` (impresiones, CTR, posición) y ajustar títulos.

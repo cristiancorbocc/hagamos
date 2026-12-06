@@ -27,6 +27,15 @@ dónde está la próxima visita y dejarlo listo para hacer. Español rioplatense
 - **Demanda real** (con WebSearch): las búsquedas de temporada de esta semana ("qué hacer este finde en Buenos Aires", feriados, calor, Navidad, Año Nuevo, vacaciones) y qué páginas aparecen primero. Esas páginas no se copian: se superan.
 - **GEO**: preguntá con WebSearch lo que preguntaría una persona ("qué hacer hoy en Buenos Aires", "planes gratis en Buenos Aires", "things to do in Buenos Aires") y anotá si nos citan y a quién citan. Si una IA cita a otro sitio, mirá qué tiene esa página que la nuestra no: un dato concreto, una tabla, una respuesta directa o frescura.
 
+- **Quick wins y planes por barrio (desde el 06/12/2026, automático, sin preguntar al dueño)**: cada corrida medí en
+  `searchConsole.pages` y `queries` los títulos de `src/seo/quickWins.ts`, los títulos de actividades ("en Sala: fechas y
+  horarios") y las páginas `/planes/*`, `/agenda/hoy`, `/agenda/este-finde` y `/agenda/gratis`. Comparalos con la tabla
+  "quick wins" de `content/seo/prioridades.md` (posición y CTR del 06/12). Con 14 días o más de datos desde el cambio:
+  si una página bajó o no se movió, probá otra variante de título (una por vez, con la búsqueda exacta al principio y
+  datos de la ficha) y anotá cuál; si subió, dejala. Las búsquedas nuevas entre las posiciones 6 y 20 que pidan un
+  lugar suman su título a `quickWins.ts`. Si una combinación barrio + intención tiene búsquedas pero no llega a 4 planes,
+  anotala para que la mejora diaria sume lugares en ese barrio (nunca bajes `MIN_PLANES`).
+
 ## Qué decidís
 **El sitio es para buscar qué hacer** (docs/PRINCIPIOS.md). Priorizá, en este orden:
 1. Las **páginas de búsqueda de planes**: agenda por momento, por categoría y por barrio; Armá tu salida; lugares. Mejorarlas (título, descripción, primer párrafo, FAQ, datos estructurados, enlaces internos) suele rendir más que escribir algo nuevo.

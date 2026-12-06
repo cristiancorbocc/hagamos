@@ -3,7 +3,8 @@
 #   1. importa las actividades de los próximos 90 días de las fuentes abiertas (src/events/sources.ts);
 #   2. pasa la agenda curada y las Escapadas por las 6 validaciones (src/events/qualityGate.ts): lo que no pasa se
 #      descarta solo y queda anotado en content/curaduria/descartes.md (nada espera aprobación humana);
-#   3. corre pruebas y build; si todo pasa, commitea y pushea a main → Cloudflare Pages despliega en ~2 min;
+#   3. corre pruebas y build; si todo pasa, commitea y pushea a main → Cloudflare Pages despliega en ~2 min (si no
+#      hubo cambios, un commit vacío: las páginas de hoy/finde/gratis necesitan el build del día por la fecha);
 #   4. avisa a IndexNow con el sitemap recién armado.
 # El commit NO lleva [skip ci]: Cloudflare Pages también saltea los commits con esa marca y la agenda no se
 # publicaría. Igual no dispara otros workflows (los push con GITHUB_TOKEN no lo hacen) y ci.yml ignora content/**.
@@ -51,12 +52,17 @@ jobs:
         run: |
           archivos="content/events.json content/curated-events.json src/escapadas/escapadas.ts content/curaduria"
           git add -A -- $archivos
-          if git diff --cached --quiet; then
-            echo "Sin cambios en la agenda."
-            exit 0
-          fi
           git config user.name "hagamos-agenda-bot"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          if git diff --cached --quiet; then
+            # Sin cambios igual se publica: /agenda/hoy, /agenda/este-finde, /agenda/gratis y llms.txt llevan la fecha
+            # del día en el HTML (se arma en el build); sin un deploy diario, Google vería la fecha de ayer.
+            git commit --allow-empty -m "Sitio: build diario con las fechas de hoy ($(date -u +%F))"
+            git pull --rebase origin main
+            git push
+            echo "publicado=si" >> "$GITHUB_OUTPUT"
+            exit 0
+          fi
           git commit -m "Agenda: $(node -p "require('./content/events.json').length") de fuentes abiertas y $(node -p "require('./content/curated-events.json').length") curadas, gate aplicado ($(date -u +%F))"
           # Si alguien publicó algo mientras corría, se suma sin pisarlo.
           git pull --rebase origin main

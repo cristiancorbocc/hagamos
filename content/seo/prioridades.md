@@ -21,7 +21,7 @@ apuesta es responder la búsqueda exacta en título y h1 de las páginas que ya 
 | 10 | `/lugares/palermo-soho`, `/lugares/la-catedral-club`, `/lugares/centro-cultural-recoleta`, `/lugares/la-biela` | "plaza serrano palermo como llegar" (37), "che catedral" (11), "centro recoleta" (41,5), "la biela buenos aires" (59) | Títulos con la búsqueda exacta (`src/seo/quickWins.ts`) |
 
 Además: 37 landings nuevas `/planes/<barrio>-<intención>` enlazadas desde cada barrio, `/lugares` y `llms.txt`.
-**Medir el 20/12:** CTR y posición de estas 10 en Search Console; si una no se movió, probar otra variante de título.
+**Medición automática:** el analista SEO (cada 48 h) compara posición y CTR contra esta tabla y, con 14 días de datos, prueba otra variante de título en las que no se movieron. No hace falta preguntar al dueño.
 
 
 
