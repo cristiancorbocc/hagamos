@@ -1,0 +1,85 @@
+{
+  "date": "2026-12-06",
+  "publishAt": "12:30",
+  "pillar": "Salir",
+  "formato": "paseo",
+  "estilo": "foto",
+  "link": "https://www.chehagamos.com/lugares/feria-mataderos",
+  "sources": [
+    "src/places/places.ts#feria-mataderos",
+    "src/places/places.ts#museo-criollo-corrales",
+    "src/places/places.ts#museo-del-automovil",
+    "src/places/places.ts#parque-chacabuco"
+  ],
+  "experimento": {
+    "hipotesis": "Un paseo por el oeste, pensado para el que vive acá, junta más guardados que las postales del centro.",
+    "cambio": "Tema nuevo (el oeste, Mataderos) con paseo de fotos reales y cierre que pide guardar, a las 12:30"
+  },
+  "slides": [
+    {
+      "kind": "cover",
+      "title": "Domingo por el oeste: 3 planes",
+      "subtitle": "Empezá por la feria",
+      "photo": "/lugares/museo-criollo-corrales.webp",
+      "credit": "Foto: CamilaMazza / Wikimedia Commons (CC BY-SA 4.0)"
+    },
+    {
+      "kind": "item",
+      "title": "Feria de Mataderos",
+      "lines": [
+        "Comidas regionales, artesanías y folclore en la calle.",
+        "Funciona solo algunos días: mirá cuáles antes de ir."
+      ],
+      "photo": "/lugares/feria-mataderos.webp",
+      "credit": "Foto: Carlos Adampol Galindo / Wikimedia Commons (CC BY-SA 2.0)"
+    },
+    {
+      "kind": "item",
+      "title": "Museo del Automóvil",
+      "lines": [
+        "Villa Real: los coches de Fangio y Oscar Gálvez.",
+        "Con talleres y estaciones de servicio recreados."
+      ],
+      "photo": "/lugares/museo-del-automovil.webp",
+      "credit": "Foto: Roberto Fiadone / Wikimedia Commons (CC BY-SA 4.0)"
+    },
+    {
+      "kind": "item",
+      "title": "Parque Chacabuco",
+      "lines": [
+        "Pileta pública, pista de atletismo y anfiteatro.",
+        "Uno de los parques más grandes de la Ciudad."
+      ],
+      "photo": "/lugares/parque-chacabuco.webp",
+      "credit": "Foto: JonySniuk / Wikimedia Commons (CC BY-SA 4.0)"
+    },
+    {
+      "kind": "closing",
+      "title": "Guardalo para el próximo domingo",
+      "subtitle": "Más planes del oeste en chehagamos.com"
+    }
+  ],
+  "instagram": {
+    "format": "reel",
+    "caption": "Domingo por el oeste de Buenos Aires: 3 planes para el que vive acá.\n\n🎻 Feria de Mataderos: comidas regionales, artesanías y folclore en la calle (y al lado, el Museo Criollo de los Corrales)\n🏎️ Museo del Automóvil, Villa Real: los coches de Fangio y Oscar Gálvez\n🌳 Parque Chacabuco: pileta pública, pista de atletismo y anfiteatro\n\n¿Con cuál arrancás? Guardalo para el próximo domingo.\n\nLos días de la feria y más planes del oeste en chehagamos.com (link en la bio).\n\n#buenosaires #mataderos #quehacerenbuenosaires #domingo",
+    "alt": [
+      "Fachada del Museo Criollo de los Corrales, en Mataderos, con el título: Domingo por el oeste, 3 planes.",
+      "Feria de Mataderos: comidas regionales, artesanías y folclore en la calle.",
+      "Museo del Automóvil, en Villa Real.",
+      "Parque Chacabuco, uno de los parques más grandes de la Ciudad.",
+      "Cierre: guardalo para el próximo domingo. Más planes del oeste en chehagamos.com."
+    ]
+  },
+  "tiktok": {
+    "format": "video",
+    "title": "Qué hacer un domingo en el oeste de Buenos Aires: Mataderos y más",
+    "caption": "Domingo por el oeste: Feria de Mataderos, Museo del Automóvil y Parque Chacabuco. ¿Con cuál arrancás? Guardalo. Más en chehagamos.com #buenosaires #mataderos #quehacerenbuenosaires"
+  },
+  "youtube": {
+    "title": "Qué hacer en el oeste de Buenos Aires: Feria de Mataderos y 2 planes más #Shorts",
+    "description": "Tres planes en el oeste de Buenos Aires: la Feria de Mataderos, el Museo del Automóvil (Villa Real) y el Parque Chacabuco. Más planes: https://www.chehagamos.com/lugares/feria-mataderos\n\n#buenosaires #mataderos"
+  },
+  "facebook": {
+    "text": "Domingo por el oeste de Buenos Aires: 3 planes para el que vive acá.\n\n🎻 Feria de Mataderos: comidas regionales, artesanías y folclore en la calle\n🏎️ Museo del Automóvil, en Villa Real\n🌳 Parque Chacabuco: pileta pública, pista de atletismo y anfiteatro\n\n¿Con cuál arrancás? Más planes del oeste: https://www.chehagamos.com/lugares/feria-mataderos"
+  }
+}

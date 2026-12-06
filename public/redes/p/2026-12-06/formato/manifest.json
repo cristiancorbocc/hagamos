@@ -1,0 +1,68 @@
+{
+  "formato": "paseo",
+  "segments": [
+    {
+      "bg": "public/redes/p/2026-12-06/formato/01-fondo.jpg",
+      "seconds": 4.1,
+      "motion": "in-a",
+      "slide": "p0",
+      "overlay": "public/redes/p/2026-12-06/formato/01-texto.png"
+    },
+    {
+      "bg": "public/redes/p/2026-12-06/formato/02-fondo.jpg",
+      "seconds": 4.2,
+      "motion": "in-b",
+      "slide": "p0",
+      "overlay": "public/redes/p/2026-12-06/formato/02-texto.png"
+    },
+    {
+      "bg": "public/redes/p/2026-12-06/formato/03-fondo.jpg",
+      "seconds": 4.2,
+      "motion": "pan",
+      "slide": 2,
+      "overlay": "public/redes/p/2026-12-06/formato/03-texto.png"
+    },
+    {
+      "bg": "public/redes/p/2026-12-06/formato/04-fondo.jpg",
+      "seconds": 4.2,
+      "motion": "in",
+      "slide": 3,
+      "overlay": "public/redes/p/2026-12-06/formato/04-texto.png"
+    },
+    {
+      "bg": "public/redes/p/2026-12-06/formato/05-fondo.jpg",
+      "seconds": 2.6,
+      "motion": "none",
+      "slide": 4
+    }
+  ],
+  "calidad": {
+    "fotos": [
+      {
+        "photo": "/lugares/feria-mataderos.webp",
+        "source": "1200×800",
+        "upscale": 0.95,
+        "mode": "enmarcada"
+      },
+      {
+        "photo": "/lugares/feria-mataderos.webp",
+        "source": "1200×800",
+        "upscale": 0.99,
+        "mode": "enmarcada"
+      },
+      {
+        "photo": "/lugares/museo-del-automovil.webp",
+        "source": "3840×2873",
+        "upscale": 0.75,
+        "mode": "sangre"
+      },
+      {
+        "photo": "/lugares/parque-chacabuco.webp",
+        "source": "1366×768",
+        "upscale": 0.87,
+        "mode": "enmarcada"
+      }
+    ],
+    "maxUpscale": 1.15
+  }
+}

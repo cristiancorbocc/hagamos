@@ -1,0 +1,29 @@
+{
+  "fotos": [
+    {
+      "photo": "/lugares/museo-criollo-corrales.webp",
+      "source": "2592×1456",
+      "upscale": 0.42,
+      "mode": "enmarcada"
+    },
+    {
+      "photo": "/lugares/feria-mataderos.webp",
+      "source": "1200×800",
+      "upscale": 0.9,
+      "mode": "enmarcada"
+    },
+    {
+      "photo": "/lugares/museo-del-automovil.webp",
+      "source": "3840×2873",
+      "upscale": 0.67,
+      "mode": "sangre"
+    },
+    {
+      "photo": "/lugares/parque-chacabuco.webp",
+      "source": "1366×768",
+      "upscale": 0.79,
+      "mode": "enmarcada"
+    }
+  ],
+  "maxUpscale": 1.15
+}
