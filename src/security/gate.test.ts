@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest';
 // @ts-expect-error módulo JS de scripts sin tipos
-import { FORBIDDEN_FILES, envExampleProblems, findSecrets, headerProblems, securityTxtProblems } from '../../scripts/security/gate.mjs';
+import { FORBIDDEN_FILES, envExampleProblems, findSecrets, headerProblems, historySecrets, securityTxtProblems, workflowProblems } from '../../scripts/security/gate.mjs';
 import { headersFile, securityTxt } from '../seo/meta';
 
 describe('control de seguridad (pre-deploy-security-gate)', () => {
@@ -10,6 +10,21 @@ describe('control de seguridad (pre-deploy-security-gate)', () => {
     expect(findSecrets('token: ghp_' + 'a'.repeat(36))[0].name).toBe('Token de GitHub');
     expect(findSecrets('PIXABAY_API_KEY: ${{ secrets.PIXABAY_API_KEY }}')).toEqual([]);
     expect(findSecrets('Planes gratis en Buenos Aires')).toEqual([]);
+  });
+
+  it('encuentra claves de Firecrawl y secretos en el historial, salteando los tests', () => {
+    expect(findSecrets('FIRECRAWL_API_KEY=fc-' + 'a1'.repeat(16))[0].name).toBe('Clave de Firecrawl');
+    const key = 'fc-' + 'b2'.repeat(16);
+    const log = `commit 1234567aaaa\n+++ b/scripts/x.mjs\n+const k = '${key}';\ncommit 89abcdefff\n+++ b/src/x.test.ts\n+const k = '${key}';`;
+    expect(historySecrets(log.split('\n'))).toEqual(['1234567 scripts/x.mjs (Clave de Firecrawl)']);
+  });
+
+  it('frena workflows sin permisos declarados o con triggers riesgosos', () => {
+    expect(workflowProblems('on:\n  push:\npermissions:\n  contents: read\njobs: {}')).toEqual([]);
+    expect(workflowProblems('on:\n  push:\njobs: {}')).toHaveLength(1);
+    expect(workflowProblems('on:\n  pull_request_target:\npermissions:\n  contents: read')).toHaveLength(1);
+    expect(workflowProblems('permissions:\n  contents: read\n      - run: node .claude/skills/watch/watch.mjs x.mp4')).toHaveLength(1);
+    expect(workflowProblems('permissions:\n  contents: read\n      - run: echo "${{ github.event.issue.title }}"')).toHaveLength(1);
   });
 
   it('frena archivos de credenciales', () => {

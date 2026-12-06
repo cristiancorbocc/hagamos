@@ -10,7 +10,11 @@ description: Use before every Che, hagamos push or deploy that changes code, dep
 npm run check                       # ya incluye: npm run seguridad -- --sin-red
 npm run seguridad                   # + npm audit (fallas altas o críticas bloquean)
 npm run seguridad -- --prod         # + compara las cabeceras reales de www.chehagamos.com
+npm run seguridad -- --historial    # + secretos en todo el historial de git (auditoría completa: skill security-audit)
 ```
+Desde el 06/12/2026 también frena workflows sin `permissions:`, con `pull_request_target`/`workflow_run` o con
+`${{ github.event.* }}` interpolado, y claves de Firecrawl (`fc-…`).
+
 CI corre `npm run seguridad` en cada push (`.github/workflows/ci.yml`).
 
 ## Qué revisa (`scripts/security/gate.mjs`)

@@ -9,6 +9,10 @@ on:
     - cron: '30 13 * * *'
   workflow_dispatch:
 
+# Solo lee el repo: el token de Actions no puede escribir nada (auditoría del 06/12/2026).
+permissions:
+  contents: read
+
 concurrency:
   group: buscadores
   cancel-in-progress: true

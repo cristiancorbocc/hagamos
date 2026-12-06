@@ -29,6 +29,18 @@ Horas de Buenos Aires (UTC−3).
 
 ## Cambios recientes (lo último arriba)
 
+- 06/12: skill **`watch`** (solo uso manual local; `gate.mjs` frena cualquier workflow que la nombre):
+  `node .claude/skills/watch/watch.mjs <video>` saca 1 cuadro cada 2 s (o `--cada 1.5`, máx. 40) + `hoja.jpg` con la
+  zona segura 9:16, `--cortes` y `--audio`; todo en `/tmp/watch-audit/`, `--limpiar` al terminar. Usa el ffmpeg de
+  Remotion si no hay otro. Probada sobre el Reel de prueba (no existía `/tmp/test-reel-v2.mp4`): ver hallazgos abajo.
+- 06/12: **auditoría de seguridad del repo público** (skill nueva `security-audit`): historial completo (433 commits,
+  todas las ramas, `npm run seguridad -- --historial`) sin ningún secreto; 12 workflows revisados: secretos siempre a
+  nivel de paso, sin `pull_request_target` ni inyección; `buscadores.yml` no declaraba permisos → `contents: read`.
+  El control ahora frena workflows sin `permissions:` y claves de Firecrawl. `npm run seguridad` (con npm audit): ok.
+- 06/12: **Firecrawl como plan B de los curadores** (API REST, sin MCP): `scripts/firecrawl-scrape.mjs <url>` cuando
+  WebFetch vuelve vacío por JavaScript; nunca para saltar bloqueos. Sin `FIRECRAWL_API_KEY` sale con código 2 y no hace nada.
+- 06/12: skill `impeccable` (pbakaus, Apache 2.0) en `.claude/skills/impeccable/`, solo texto (sin su lanzador que baja
+  un binario); usarla solo para mejoras visuales.
 - 06/12: tráfico orgánico y retención: 37 landings `/planes/<barrio>-<intención>` (gratis, lluvia, con chicos, de noche; solo con 4+ planes) + índice `/planes`; fecha real en título y h1 de hoy/finde/gratis y atajos `/hoy`, `/finde`, `/gratis`; 10 quick wins de Search Console (títulos de actividades "en Sala: fechas y horarios", 8 lugares, 3 guías; detalle en `content/seo/prioridades.md`); `llms.txt` con agenda del finde, planes, barrios y escapadas; tablas comparativas en escapadas y "De un vistazo" en 12 guías; botón "Mandar al grupo por WhatsApp" con nombre, barrio, precio/GRATIS, horario y link; "Combinar con algo cerca" (≤15 min a pie) en lugares y actividades.
 - 06/12: la prueba de curaduría pasó al sitio: 3 actividades en la agenda (Proa "Industria", Lamisovski Trío y
   "El prisionero de Zenda" en el Recoleta), 5 escapadas nuevas (Ciervo de los Pantanos, Gualeguaychú y su carnaval,
@@ -65,7 +77,6 @@ Horas de Buenos Aires (UTC−3).
   `platform-specs-and-validation`); `web-dev` movida a `.claude/skills/`; referencias viejas corregidas.
 
 - 06/12: Actions al mínimo: `buscadores.yml` solo diario (sin push ni espera de 4 min), `ci.yml` ignora `content/**` y `*.md`, `redes.yml` de 32 a 8 cron (uno de respaldo por turno, 23 min después; el Worker dispara a horario). Estimado: de ~6.000 a ~1.500 min/mes.
-- 06/12: auditoría de secretos en los 429 commits de todas las ramas: ninguno expuesto (solo patrones del control de seguridad, un ejemplo `YOUR_MAPBOX_ACCESS_TOKEN` y `.env.example` vacío). El ID de GA4 y la clave de IndexNow son públicos por diseño.
 - 06/12: las 11 skills externas quedaron versionadas en `.claude/skills/`.
 - 06/12: limpieza aprobada por el dueño: borradas copias viejas de skills, prompts, plantillas, propuestas descartadas y scripts sin uso (incluido Pollinations); paquete v1.4 movido a `docs/paquete-v1.4/` y roadmaps a `docs/archivo/`. Falta actualizar `ba-visual-director` (menciona `generate_image.py`).
 - 06/12: reorganización: `CLAUDE.md` corto con protocolo de auto-memoria, este `ESTADO.md`,
@@ -81,7 +92,15 @@ Horas de Buenos Aires (UTC−3).
 - Quality Gate en transición: rige completo para lo verificado desde el 07/12. Aplicado hoy a todo descartaría 33 de 152 planes curados (25 sin hora, 5 sin dirección exacta, 4 vencidos, 3 duplicados). El costo NO es requisito (dueño, 06/12 noche). Mirar `content/curaduria/descartes.md`.
 - Revisar que las rutinas de la nube de los curadores (`trig_019HZ…`, `trig_012wy…`) lean el archivo del agente y no
   un texto copiado; si copian el texto, sumarles "seguí `docs/PROTOCOLO_CURADURIA.md`".
-- 👤 Dueño: mirar el Reel de prueba (`reports/redes-editorial-prueba/reel-micro-itinerario.mp4`). Si lo aprueba,
+- 👤 Dueño: para activar Firecrawl, crear la cuenta (plan gratis) y cargar `FIRECRAWL_API_KEY` en `.env.local`, en
+  GitHub → Settings → Secrets y en el entorno de las rutinas en la nube de los curadores (las rutinas no leen los
+  Secrets de GitHub). Hasta entonces el plan B no corre.
+- 👤 Dueño: confirmar que `GH_SECRETS_TOKEN` sea un token fine-grained solo de este repo con "Secrets: write", y que
+  GitHub → Settings → Actions → Workflow permissions esté en "Read" por defecto.
+- 👤 Dueño: mirar el Reel de prueba (`reports/redes-editorial-prueba/reel-micro-itinerario.mp4`).
+  `watch` le encontró (06/12): arranque sin texto en 0,0 s; en 7,5 s "Evitá la fila…" encimado y bajo la franja de
+  420 px; nombres de paradas y descripciones dentro de la franja de abajo; subtítulos del Federal sobre la placa
+  "Guardalo" (12–13,5 s). Conviene corregir `video.mjs`/`remotion/` antes de aprobar. Si lo aprueba,
   pasar `ESTILO_NUEVO_APROBADO` a `true` en `scripts/social/video.mjs` (voz en off + subtítulos activos en la cola).
 - Precios: resuelto el 06/12 ("no me interesan los costos"): ni el sitio ni las redes muestran precio; GRATIS cuando
   la fuente lo dice. Horario solo si está en la base; si no, "confirmalo en la fuente".

@@ -3,9 +3,11 @@
 //   npm run seguridad                 → secretos + cabeceras + security.txt + npm audit (necesita red)
 //   npm run seguridad -- --sin-red    → lo mismo sin npm audit (para el check local)
 //   npm run seguridad -- --prod       → además compara las cabeceras reales de www.chehagamos.com
+//   npm run seguridad -- --historial  → además busca secretos en TODO el historial de git (todas las ramas)
 //
 // Sale con código 1 si algo bloquea. Nunca imprime un secreto entero: solo archivo, línea y tipo.
-import { execFileSync, spawnSync } from 'node:child_process';
+import { execFileSync, spawn, spawnSync } from 'node:child_process';
+import { createInterface } from 'node:readline';
 import { existsSync, readFileSync, readdirSync, statSync } from 'node:fs';
 import { join } from 'node:path';
 
@@ -21,6 +23,7 @@ export const SECRET_PATTERNS = [
   ['Token de Meta', /\bEAA[A-Za-z0-9]{60,}/],
   ['Token OAuth de Google', /\bya29\.[A-Za-z0-9_-]{20,}|\b1\/\/0[A-Za-z0-9_-]{30,}/],
   ['Token de TikTok', /\bact\.[A-Za-z0-9]{30,}/],
+  ['Clave de Firecrawl', /\bfc-[a-f0-9]{32}\b/],
 ];
 
 /**
@@ -81,6 +84,34 @@ export function securityTxtProblems(text, now = new Date()) {
   return p;
 }
 
+/**
+ * Problemas de un workflow de GitHub Actions: sin `permissions:` arriba (hereda los permisos por defecto del repo),
+ * `pull_request_target`/`workflow_run` (corren código ajeno con secretos) y datos del evento interpolados en el YAML
+ * (inyección de comandos con un título de PR o de issue).
+ */
+export function workflowProblems(text) {
+  const p = [];
+  if (!/^permissions:/m.test(text)) p.push('sin bloque permissions: arriba (poné contents: read y subí solo lo que haga falta)');
+  if (/^\s*(pull_request_target|workflow_run):/m.test(text)) p.push('trigger pull_request_target/workflow_run');
+  if (/permissions:\s*write-all/.test(text)) p.push('permissions: write-all');
+  if (/skills\/watch\b|watch\.mjs/.test(text)) p.push('usa la skill watch, que es solo para sesiones locales (decisión del 06/12/2026)');
+  const n = text.split(/\r?\n/).filter((l) => /\$\{\{\s*github\.(event|head_ref)/.test(l)).length;
+  if (n) p.push(`datos del evento interpolados (${n} línea/s): pasalos por env:`);
+  return p;
+}
+
+/** Secretos en los parches de todo el historial. Saltea los tests y este archivo (traen patrones de ejemplo). */
+export function historySecrets(lines, st = { file: '', commit: '' }) {
+  const out = new Set();
+  for (const line of lines) {
+    if (line.startsWith('commit ')) st.commit = line.slice(7, 14);
+    else if (line.startsWith('+++ b/')) st.file = line.slice(6);
+    else if (line.startsWith('+') && !/\.test\.[jt]sx?$|scripts\/security\/gate\.mjs$/.test(st.file))
+      for (const s of findSecrets(line.slice(1))) out.add(`${st.commit} ${st.file} (${s.name})`);
+  }
+  return [...out];
+}
+
 const walk = (dir) => readdirSync(dir).flatMap((f) => (statSync(join(dir, f)).isDirectory() ? walk(join(dir, f)) : [join(dir, f)]));
 
 if (process.argv[1]?.endsWith('gate.mjs')) {
@@ -98,6 +129,21 @@ if (process.argv[1]?.endsWith('gate.mjs')) {
   for (const f of files) {
     if (!existsSync(f)) continue;
     for (const s of findSecrets(readFileSync(f, 'utf8'))) block.push(`posible secreto (${s.name}) en ${f}:${s.line}`);
+  }
+
+  // 1b) Workflows de GitHub Actions: permisos declarados y sin triggers riesgosos.
+  for (const f of tracked.filter((t) => /^\.github\/workflows\/.+\.ya?ml$/.test(t)))
+    for (const p of workflowProblems(readFileSync(f, 'utf8'))) block.push(`${f}: ${p}`);
+
+  // 1c) Historial completo de git (solo con --historial: tarda).
+  if (args.includes('--historial')) {
+    // En streaming: con videos e imágenes el historial pesa más de 1 GB (los binarios no se leen).
+    const git = spawn('git', ['log', '--all', '-p', '--no-color', '--format=commit %H']);
+    const st = { file: '', commit: '' };
+    const found = new Set();
+    for await (const line of createInterface({ input: git.stdout, crlfDelay: Infinity })) for (const h of historySecrets([line], st)) found.add(h);
+    for (const h of found) block.push(`posible secreto en el historial: ${h}`);
+    if (!found.size) console.log('historial: ningún secreto en ningún commit de ninguna rama');
   }
 
   // 2) Cabeceras que publica Cloudflare Pages (dist/_headers).

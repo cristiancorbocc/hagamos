@@ -32,6 +32,10 @@ Reglas de validación (las controlan los tests):
 | Eventbrite, Meetup | Plataformas | ⛔ No | Su robots.txt no permite leer los listados. Solo con su API oficial y acuerdo. |
 | Resident Advisor, Bandsintown | Música | ⛔ No | Bloquean el acceso automático. |
 
+**Páginas armadas por JavaScript (06/12/2026):** si WebFetch vuelve vacío, los curadores usan
+`node scripts/firecrawl-scrape.mjs <url>` (Firecrawl `/v1/scrape`, Markdown limpio; necesita `FIRECRAWL_API_KEY`).
+Sirve para renderizar, no para saltar bloqueos: lo marcado ⛔ sigue afuera, y también robots.txt, login y captcha.
+
 ## Acuerdos a pedir (los gestiona el dueño)
 
 Prioridad por cobertura: 1) Alternativa Teatral, 2) Ticketek, 3) AllAccess, 4) Passline, 5) Plateanet, 6) salas grandes

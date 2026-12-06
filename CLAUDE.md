@@ -71,7 +71,9 @@ número 1 del mundo para Buenos Aires (best-in-class). HAGAMOS es nombre de trab
 | `scripts/guardian.mjs` | Recorre producción: links, imágenes, SEO, "app" |
 | `scripts/indexnow.mjs` | Avisa URLs a Bing/Yandex |
 | `scripts/ga-report.mjs`, `reporte-diario.mjs`, `reporte-semanal.mjs`, `semanal.mjs` | Reportes y resumen del lunes |
-| `scripts/security/gate.mjs` | Control de seguridad (secretos, cabeceras, dependencias) |
+| `scripts/security/gate.mjs` | Control de seguridad (secretos, historial, workflows, cabeceras, dependencias) |
+| `.claude/skills/watch/watch.mjs` | Mirar un video local con pocos cuadros (solo manual, nunca en workflows) |
+| `scripts/firecrawl-scrape.mjs` | Plan B de los curadores: Markdown de páginas con JavaScript (Firecrawl, `FIRECRAWL_API_KEY`) |
 | `scripts/check-*.mjs` | Peso, idioma ("app"), ortografía y JSON-LD |
 | `scripts/qa-visual.mjs` | Capturas celular/compu, claro/oscuro, axe |
 | `scripts/social/publish.mjs` | Publica la cola en IG, FB, TikTok y YouTube (8 horarios fijos) |
@@ -113,8 +115,10 @@ Node local en Windows: `C:\Users\ACER\.local\node`.
 ## Seguridad
 
 - Cero API keys, tokens o contraseñas en código, docs, commits ni historial. Los secretos viven solo en GitHub →
-  Settings → Secrets (redes, GA) y en `.env` local (ignorado; plantilla en `.env.example`). Nunca pedirlos por chat.
-- El repo es **público**: todo lo que se commitea se ve. `npm run seguridad` busca secretos en git y en `dist/`.
+  Settings → Secrets (redes, GA, `FIRECRAWL_API_KEY`) y en `.env`/`.env.local` (ignorados; plantilla en `.env.example`).
+  Nunca pedirlos por chat. Clave nueva → nombre vacío en `.env.example` + patrón en `gate.mjs` (skill `security-audit`).
+- El repo es **público**: todo lo que se commitea se ve. `npm run seguridad` busca secretos en git, `dist/` y
+  workflows; `-- --historial` recorre todo el historial. Auditoría completa: skill `security-audit`.
 - Nunca `dangerouslySetInnerHTML`, `'unsafe-inline'`, ni dependencias nuevas sin necesidad. Cabeceras, scripts de
   terceros, entradas de URL o HTML crudo → skill `appsec-hardening-guardian`. Antes de pushear código o workflows →
   `pre-deploy-security-gate`.
@@ -127,7 +131,7 @@ Node local en Windows: `C:\Users\ACER\.local\node`.
 | Contenido, lugares y blog | skills `hagamos-content`, `hagamos-lugares`, `geo-aeo-architect`; `docs/PLAN_BLOG.md`, `docs/FUENTES.md` |
 | SEO / GEO | skills `hagamos-seo-geo`, `seo-audit`, `schema`, `ai-seo`; `content/seo/prioridades.md` |
 | Redes | `docs/REDES_PLAYBOOK.md`, `.claude/commands/social-8x4.md`, skill `hagamos-redes-calidad` |
-| UX/UI y código | skills `hagamos-ux-ui`, `web-dev`, `hagamos-engineering`, `hagamos-qa` |
+| UX/UI y código | skills `hagamos-ux-ui`, `web-dev`, `hagamos-engineering`, `hagamos-qa`; `impeccable` solo para mejoras visuales |
 | Agentes, rutinas y horarios | `docs/AGENTES.md`, `ESTADO.md` |
 | Motor de crecimiento | skill `daily-product-growth-engine` (`/mejora-diaria`), `context/product-roadmap-log.md` |
 | Decisiones con fecha | `DECISIONS.md` (lo último arriba de cada tema) |
