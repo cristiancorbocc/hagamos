@@ -1,10 +1,19 @@
 {
-  "fetchedAt": "2026-12-06T20:30:28.012Z",
+  "fetchedAt": "2026-12-06T20:43:33.134Z",
   "account": {
     "followers": 1,
     "likes": 1
   },
   "posts": [
+    {
+      "id": "1483709388158492_122104781241566504",
+      "createdAt": "2026-12-06T20:30:41+0000",
+      "url": "https://www.facebook.com/reel/2392141901712879/",
+      "text": "Domingo en el sur de Buenos Aires: 5 planes de barrio para el que vive acá.\n\n🎻 Nueva Pompeya, el barrio de tango\n🎭 Galpón de Catalinas Sur, La Boca\n💍 Circuit",
+      "reactions": 0,
+      "comments": 0,
+      "shares": 0
+    },
     {
       "id": "1483709388158492_122104714281566504",
       "createdAt": "2026-12-06T18:30:46+0000",
@@ -172,15 +181,6 @@
       "createdAt": "2026-12-04T15:40:02+0000",
       "url": "https://www.facebook.com/reel/1304934508711509/",
       "text": "Hoy, un juego: tres lugares de Recoleta vistos de muy cerca. Una flor gigante de metal, una librería dentro de un teatro y un ícono brutalista. ¿Cuántos sacaste",
-      "reactions": 0,
-      "comments": 0,
-      "shares": 0
-    },
-    {
-      "id": "1483709388158492_122102635419566504",
-      "createdAt": "2026-12-04T11:38:40+0000",
-      "url": "https://www.facebook.com/reel/2539360149884950/",
-      "text": "Este finde sin gastar: ¿Jardín Botánico (A) o Feria de Plaza Francia (B)? El Botánico tiene invernaderos y sombra en Palermo; la feria, artesanos y gente tirada",
       "reactions": 0,
       "comments": 0,
       "shares": 0

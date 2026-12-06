@@ -1,12 +1,28 @@
 {
-  "fetchedAt": "2026-12-06T20:28:48.476Z",
+  "fetchedAt": "2026-12-06T20:43:32.150Z",
   "account": {
     "id": "17841440453287173",
     "followers_count": 7,
     "follows_count": 2,
-    "media_count": 27
+    "media_count": 28
   },
   "media": [
+    {
+      "id": "18170297479487662",
+      "caption": "Domingo en el sur de Buenos Aires: 5 planes de barrio para el que vive acá.\n\n🎻 Nueva Pompeya: el barrio de tango de Homero Manzi\n🎭 Galpón de Catalinas Sur, La",
+      "comments_count": 0,
+      "like_count": 0,
+      "media_type": "VIDEO",
+      "permalink": "https://www.instagram.com/reel/Dgntrm3hYvH/",
+      "timestamp": "2026-12-06T20:29:25+0000",
+      "insights": {
+        "reach": 0,
+        "views": 0,
+        "saved": 0,
+        "shares": 0,
+        "total_interactions": 0
+      }
+    },
     {
       "id": "17932936191310700",
       "caption": "6/12: 6 planes gratis para hoy domingo en Buenos Aires, y casi todos terminan hoy.\n\n🖼️ Recorridos en el Museo Moderno, San Telmo\n💃 Danza contemporánea en el T",
@@ -16,7 +32,7 @@
       "permalink": "https://www.instagram.com/reel/Dgnf9JeBlP2/",
       "timestamp": "2026-12-06T18:29:28+0000",
       "insights": {
-        "reach": 85,
+        "reach": 93,
         "views": 103,
         "saved": 0,
         "shares": 0,
@@ -49,7 +65,7 @@
       "timestamp": "2026-12-06T13:38:44+0000",
       "insights": {
         "reach": 62,
-        "views": 65,
+        "views": 66,
         "saved": 0,
         "shares": 0,
         "total_interactions": 0
@@ -64,7 +80,7 @@
       "permalink": "https://www.instagram.com/reel/Dgm-ciQh8Rc/",
       "timestamp": "2026-12-06T13:36:49+0000",
       "insights": {
-        "reach": 7,
+        "reach": 8,
         "views": 8,
         "saved": 0,
         "shares": 0,
@@ -129,7 +145,7 @@
       "timestamp": "2026-12-05T20:29:21+0000",
       "insights": {
         "reach": 11,
-        "views": 13,
+        "views": 14,
         "saved": 0,
         "shares": 0,
         "total_interactions": 0
@@ -309,22 +325,6 @@
         "saved": 1,
         "shares": 0,
         "total_interactions": 1
-      }
-    },
-    {
-      "id": "18124128095078343",
-      "caption": "¿Cuántos lugares de Buenos Aires reconocés de muy cerca? Contá cuántos sacaste. Todos, en chehagamos.com #BuenosAires\n\nMúsica: “Bossa Antigua”, Kevin MacLeod (i",
-      "comments_count": 0,
-      "like_count": 2,
-      "media_type": "VIDEO",
-      "permalink": "https://www.instagram.com/reel/Dggfs_hMqh0/",
-      "timestamp": "2026-12-04T01:12:32+0000",
-      "insights": {
-        "reach": 117,
-        "views": 140,
-        "saved": 0,
-        "shares": 0,
-        "total_interactions": 2
       }
     }
   ]
