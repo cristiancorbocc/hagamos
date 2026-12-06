@@ -127,7 +127,8 @@ describe('Threads: repetidos, modos y credenciales', () => {
 
   it('sin credenciales se saltea; "threads": { skip } la deja afuera', () => {
     expect(thReady({})).toBe(false);
-    expect(thReady({ THREADS_USER_ID: '1', THREADS_ACCESS_TOKEN: 't' })).toBe(true);
+    expect(thReady({ THREADS_ACCESS_TOKEN: 't' })).toBe(true);
+    expect(thReady({ THREADS_USER_ID: '1' })).toBe(false);
     expect(goesToThreads({ ...post, threads: { skip: true } })).toBe(false);
   });
 });

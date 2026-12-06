@@ -4,8 +4,8 @@
 //   node scripts/social/threads.mjs dry-run [<stem>] [--ahora AAAA-MM-DDTHH:MM]
 //     → muestra el payload exacto (texto, link, chequeo de 4 h y de repetidos) sin llamar a la API.
 //
-// API oficial (graph.threads.net, v1.0): POST /{THREADS_USER_ID}/threads (contenedor) → POST /{id}/threads_publish.
-// Credenciales SOLO por entorno (GitHub Secrets): THREADS_USER_ID, THREADS_ACCESS_TOKEN (token largo de Threads,
+// API oficial (graph.threads.net, v1.0): POST /me/threads (contenedor) → POST /{id}/threads_publish.
+// Credenciales SOLO por entorno (GitHub Secrets): THREADS_ACCESS_TOKEN (token largo de Threads; publica en /me,
 // 60 días, se renueva solo cada 7 con th_refresh_token). Sin credenciales: se saltea limpio y las otras redes siguen.
 // THREADS_MODE: text (por defecto) | video (si existe el .mp4 del turno lo sube con el texto; si no, texto).
 import { existsSync, mkdirSync, readFileSync, readdirSync, writeFileSync } from 'node:fs';
@@ -24,7 +24,10 @@ const MARKETING = /imperdible|incre[ií]ble|m[aá]gic[oa]|espectacular|inolvidab
 // Páginas "de lista" que cambian solas (agenda de hoy, gratis, finde…): ahí se repite el link, no el texto.
 const HUB = /^\/(agenda(\/(hoy|manana|este-finde|gratis|semana|[a-z-]+-este-finde))?|planes|escapadas|mapa|blog|arma-tu-salida|lugares(\/tipo\/[a-z-]+)?)?\/?$/;
 
-export const thReady = (env = process.env) => Boolean(env.THREADS_USER_ID && env.THREADS_ACCESS_TOKEN);
+// Se publica en la cuenta dueña del token (/me): el número de cuenta no hace falta. El 06/12/2026 el primer turno falló
+// con "The requested resource does not exist" porque THREADS_USER_ID no era el de la cuenta (queda solo como referencia).
+export const thReady = (env = process.env) => Boolean(env.THREADS_ACCESS_TOKEN);
+export const TH_CUENTA = 'me';
 export const thMode = (env = process.env) => (env.THREADS_MODE === 'video' ? 'video' : 'text');
 
 /** ¿Va a Threads? Todo lo de la cola, salvo "threads": { "skip": true }. */
@@ -251,7 +254,7 @@ async function th(path, { method = 'GET', form = {}, token }) {
 /** Publica: contenedor → espera a que termine (texto: segundos; video: hasta ~5 min) → threads_publish → permalink. */
 export async function publicarThreads(prep, { env = process.env, sleep = (ms) => new Promise((r) => setTimeout(r, ms)) } = {}) {
   const token = env.THREADS_ACCESS_TOKEN;
-  const uid = env.THREADS_USER_ID;
+  const uid = TH_CUENTA;
   const { id: creation } = await th(`/${uid}/threads`, { method: 'POST', form: prep.payload, token });
   for (let i = 0; ; i++) {
     const { status, error_message } = await th(`/${creation}`, { form: { fields: 'status,error_message' }, token });
@@ -296,7 +299,7 @@ export function mostrarPrueba(prep, now) {
   const v = prep.vigencia;
   return [
     `── Threads · ${prep.stem} · ${prep.sale ? 'SALE' : 'NO SALE'} (${now.date} ${now.time} ART)`,
-    `POST ${TH}/{THREADS_USER_ID}/threads`,
+    `POST ${TH}/me/threads`,
     JSON.stringify(prep.payload, null, 2),
     `Caracteres: ${prep.chars}/${MAX_CHARS} · clave de repetido: ${prep.clave}`,
     `Regla de 4 h: ${v.eventos ? v.chequeos.map((c) => (c.ok ? `ok "${c.id}" ${c.que} en ${c.faltan} min (${c.dia})` : `✗ ${c.motivo}`)).join(' | ') : 'sin eventos con fecha (lugar o guía siempre disponible)'}`,
@@ -319,5 +322,5 @@ if (process.argv[1]?.endsWith('threads.mjs')) {
     const prep = prepararThreads(post, { stem, nowMs, hoy: now.date, agenda, historial, hayVideo: existsSync(`public/redes/v/${stem}.mp4`), videoUrl: `${SITE}/redes/v/${stem}.mp4` });
     console.log(`${mostrarPrueba(prep, now)}\n`);
   }
-  console.log(`Credenciales: ${thReady() ? 'cargadas' : 'sin THREADS_USER_ID / THREADS_ACCESS_TOKEN (en el robot se saltea limpio)'} · modo ${thMode()} · prueba: no se llamó a ninguna API.`);
+  console.log(`Credenciales: ${thReady() ? 'cargadas' : 'sin THREADS_ACCESS_TOKEN (en el robot se saltea limpio)'} · modo ${thMode()} · prueba: no se llamó a ninguna API.`);
 }

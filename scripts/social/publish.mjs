@@ -12,7 +12,7 @@
 //   FB_PAGE_ID, FB_TOKEN → página de Facebook (reels y posts con las placas; lo mismo que va a Instagram).
 //   YT_CLIENT_ID, YT_CLIENT_SECRET, YT_REFRESH_TOKEN → YouTube Shorts (YouTube Data API v3; cada video que sale en
 //     Instagram o TikTok se sube también como Short). YT_PRIVACY: public (por defecto), unlisted o private.
-//   THREADS_USER_ID, THREADS_ACCESS_TOKEN → Threads (texto primero con link al plan; threads.mjs). THREADS_MODE: text
+//   THREADS_ACCESS_TOKEN → Threads (publica en la cuenta del token, /me) (texto primero con link al plan; threads.mjs). THREADS_MODE: text
 //     (por defecto) o video. Sin credenciales se saltea limpio. El token vence a los 60 días y se renueva solo cada 7.
 //   SOCIAL_PAUSED=true o el archivo content/social/PAUSA → no publica ni responde (freno de mano).
 import { existsSync, mkdirSync, readdirSync, readFileSync, writeFileSync } from 'node:fs';

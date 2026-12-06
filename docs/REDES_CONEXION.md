@@ -120,8 +120,9 @@ Texto primero (dueño, 06/12/2026): en cada turno sale un post corto en voz port
    (Configuración → Cuenta → Permisos de sitios web).
 3. Generá el **token de usuario de larga duración** de Threads (dura 60 días) desde el panel del caso de uso.
    Con ese token, `https://graph.threads.net/v1.0/me?fields=id` te da el número de la cuenta.
-4. GitHub → **Settings → Secrets and variables → Actions** → cargá `THREADS_USER_ID` (el número) y
-   `THREADS_ACCESS_TOKEN` (el token). Opcional, en **Variables**: `THREADS_MODE` = `text` (por defecto) o `video`.
+4. GitHub → **Settings → Secrets and variables → Actions** → cargá `THREADS_ACCESS_TOKEN` (el token). El robot
+   publica en la cuenta dueña del token (`/me`); `THREADS_USER_ID` ya no hace falta (06/12/2026: el número cargado
+   no era el de la cuenta y Threads respondió "The requested resource does not exist"). Opcional, en **Variables**: `THREADS_MODE` = `text` (por defecto) o `video`.
 
 El robot renueva el token cada 7 días (`th_refresh_token`) y lo guarda solo con `GH_SECRETS_TOKEN`. Sin los dos
 secretos, Threads se saltea y las otras redes siguen igual. Prueba sin publicar:
