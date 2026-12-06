@@ -1,0 +1,35 @@
+{
+  "fotos": [
+    {
+      "photo": "/fotos/libres/px-4428-street-musician.jpg",
+      "source": "1920×1080",
+      "upscale": 0.56,
+      "mode": "enmarcada"
+    },
+    {
+      "photo": "/lugares/pena-casa-de-la-cultura.webp",
+      "source": "3840×3062",
+      "upscale": 0.32,
+      "mode": "sangre"
+    },
+    {
+      "photo": "/lugares/konex.webp",
+      "source": "3840×2908",
+      "upscale": 0.34,
+      "mode": "sangre"
+    },
+    {
+      "photo": "/lugares/planetario.webp",
+      "source": "3840×2532",
+      "upscale": 0.39,
+      "mode": "sangre"
+    },
+    {
+      "photo": "/lugares/observatorio-amigos-astronomia.webp",
+      "source": "3840×2880",
+      "upscale": 0.34,
+      "mode": "sangre"
+    }
+  ],
+  "maxUpscale": 1.15
+}

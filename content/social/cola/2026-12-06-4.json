@@ -1,0 +1,94 @@
+{
+  "date": "2026-12-06",
+  "publishAt": "22:00",
+  "pillar": "Salir",
+  "estilo": "noche",
+  "link": "https://www.chehagamos.com/lugares/pena-casa-de-la-cultura",
+  "sources": [
+    "src/places/places.ts#pena-casa-de-la-cultura",
+    "src/places/places.ts#konex",
+    "src/places/places.ts#planetario",
+    "src/places/places.ts#observatorio-amigos-astronomia"
+  ],
+  "experimento": {
+    "hipotesis": "Un carrusel de planes para la semana que no son un bar, publicado el domingo a la noche cuando se arma la semana, se guarda más que un plan puntual.",
+    "cambio": "Tema nuevo (salir sin ir a un bar) con dato para elegir en cada placa y cierre que pide guardar para la semana, a las 22:00"
+  },
+  "slides": [
+    {
+      "kind": "cover",
+      "title": "Salí sin ir a un bar: 4 planes para la semana",
+      "subtitle": "Guardalo y elegí",
+      "photo": "/fotos/libres/px-4428-street-musician.jpg"
+    },
+    {
+      "kind": "item",
+      "title": "Peña de la Casa de la Cultura",
+      "lines": [
+        "Peña folklórica gratuita, sobre la Avenida de Mayo.",
+        "Primero una clase de pasos y después música en vivo."
+      ],
+      "photo": "/lugares/pena-casa-de-la-cultura.webp",
+      "credit": "Foto: Kaled Naya / Wikimedia Commons (CC BY-SA 3.0)"
+    },
+    {
+      "kind": "item",
+      "title": "Ciudad Cultural Konex",
+      "lines": [
+        "Una ex fábrica convertida en centro cultural.",
+        "Ahí toca La Bomba de Tiempo."
+      ],
+      "photo": "/lugares/konex.webp",
+      "credit": "Foto: Ctangir / Wikimedia Commons (CC BY-SA 4.0)"
+    },
+    {
+      "kind": "item",
+      "title": "Planetario Galileo Galilei",
+      "lines": [
+        "El edificio con forma de nave espacial, en Palermo.",
+        "Funciones en la cúpula para grandes y chicos."
+      ],
+      "photo": "/lugares/planetario.webp",
+      "credit": "Foto: Luis Argerich / Wikimedia Commons (CC BY 2.0)"
+    },
+    {
+      "kind": "item",
+      "title": "Observatorio de Amigos de la Astronomía",
+      "lines": [
+        "En el Parque Centenario: la Luna y los planetas.",
+        "Viernes y sábados al anochecer, si está despejado."
+      ],
+      "photo": "/lugares/observatorio-amigos-astronomia.webp",
+      "credit": "Foto: RevistaHamartia / Wikimedia Commons (CC BY-SA 3.0)"
+    },
+    {
+      "kind": "closing",
+      "title": "¿Cuál elegís?",
+      "subtitle": "Guardalo para la semana. Más planes en chehagamos.com"
+    }
+  ],
+  "instagram": {
+    "format": "reel",
+    "caption": "Salí sin ir a un bar: 4 planes de Buenos Aires para esta semana.\n\n💃 Peña de la Casa de la Cultura, Monserrat: folklore gratis, con clase de pasos y música en vivo\n🥁 Ciudad Cultural Konex, Balvanera: una ex fábrica con La Bomba de Tiempo\n🪐 Planetario Galileo Galilei, Palermo: funciones en la cúpula\n🔭 Observatorio de Amigos de la Astronomía, Caballito: la Luna y los planetas por telescopio\n\n¿Cuál elegís? Guardalo para la semana.\n\nMás planes en chehagamos.com (link en la bio).\n\n#buenosaires #quehacerenbuenosaires #planesdenoche #lunes",
+    "alt": [
+      "Gente bailando en la vereda de noche, con una guitarra de fondo, con el título: Salí sin ir a un bar, 4 planes para la semana.",
+      "Peña de la Casa de la Cultura, sobre la Avenida de Mayo.",
+      "Ciudad Cultural Konex, la ex fábrica de Balvanera.",
+      "Planetario Galileo Galilei, el edificio con forma de nave espacial.",
+      "Observatorio de Amigos de la Astronomía, en el Parque Centenario.",
+      "Cierre: ¿cuál elegís? Guardalo para la semana, en chehagamos.com."
+    ]
+  },
+  "tiktok": {
+    "format": "photo",
+    "title": "Guardalo: 4 planes en Buenos Aires para salir sin ir a un bar",
+    "caption": "Salí sin ir a un bar: Peña de la Casa de la Cultura, Konex, Planetario y Observatorio de Amigos de la Astronomía. ¿Cuál elegís? Guardalo. Más en chehagamos.com #buenosaires #quehacerenbuenosaires #planesdenoche"
+  },
+  "youtube": {
+    "title": "Qué hacer en Buenos Aires sin ir a un bar: 4 planes #Shorts",
+    "description": "Cuatro planes en Buenos Aires para salir sin ir a un bar: la Peña de la Casa de la Cultura, Konex, el Planetario y el Observatorio de Amigos de la Astronomía. Más: https://www.chehagamos.com/lugares/pena-casa-de-la-cultura\n\n#buenosaires #planesdenoche"
+  },
+  "facebook": {
+    "text": "Salí sin ir a un bar: 4 planes de Buenos Aires para esta semana.\n\n💃 Peña de la Casa de la Cultura\n🥁 Ciudad Cultural Konex\n🪐 Planetario Galileo Galilei\n🔭 Observatorio de Amigos de la Astronomía\n\n¿Cuál elegís? Más planes: https://www.chehagamos.com/lugares/pena-casa-de-la-cultura"
+  }
+}
