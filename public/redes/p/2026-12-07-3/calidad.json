@@ -1,0 +1,35 @@
+{
+  "fotos": [
+    {
+      "photo": "/lugares/temaiken.webp",
+      "source": "1920×1080",
+      "upscale": 0.56,
+      "mode": "enmarcada"
+    },
+    {
+      "photo": "/lugares/ecoparque.webp",
+      "source": "3840×2882",
+      "upscale": 0.47,
+      "mode": "sangre"
+    },
+    {
+      "photo": "/lugares/museo-ciencias-naturales.webp",
+      "source": "3840×2560",
+      "upscale": 0.53,
+      "mode": "sangre"
+    },
+    {
+      "photo": "/lugares/prohibido-no-tocar.webp",
+      "source": "1200×800",
+      "upscale": 0.9,
+      "mode": "enmarcada"
+    },
+    {
+      "photo": "/lugares/parque-de-la-ciudad.webp",
+      "source": "1920×1080",
+      "upscale": 0.56,
+      "mode": "enmarcada"
+    }
+  ],
+  "maxUpscale": 1.15
+}
