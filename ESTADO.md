@@ -29,6 +29,9 @@ Horas de Buenos Aires (UTC−3).
 
 ## Cambios recientes (lo último arriba)
 
+- 06/12: GitHub endurecido por el dueño: `GH_SECRETS_TOKEN` nuevo (fine-grained, solo `hagamos`, Secrets: read/write)
+  para que `redes.yml` guarde solos los tokens renovados de Instagram y TikTok; permisos por defecto de Actions en
+  "Read" (cada workflow declara los suyos). Sin tokens clásicos; `reloj-redes` es el token del Worker.
 - 06/12: Firecrawl conectado en los tres lugares (`.env.local`, GitHub Secrets y variables del entorno de nube
   Default, red completa); probado en local con la cartelera del Complejo Teatral. Las rutinas de los curadores leen
   `.claude/agents/curador-*.md` (no un texto copiado), así que ya tienen el plan B y el protocolo de curaduría.
@@ -88,8 +91,6 @@ Horas de Buenos Aires (UTC−3).
 ## Pendiente
 
 - Quality Gate en transición: rige completo para lo verificado desde el 07/12. Aplicado hoy a todo descartaría 33 de 152 planes curados (25 sin hora, 5 sin dirección exacta, 4 vencidos, 3 duplicados). El costo NO es requisito (dueño, 06/12 noche). Mirar `content/curaduria/descartes.md`.
-- 👤 Dueño: confirmar que `GH_SECRETS_TOKEN` sea un token fine-grained solo de este repo con "Secrets: write", y que
-  GitHub → Settings → Actions → Workflow permissions esté en "Read" por defecto.
 - 👤 Dueño: mirar la referencia v2 (`reports/redes-editorial-prueba/test-reel-v2.mp4`). Si la aprueba, pasar
   `ESTILO_NUEVO_APROBADO` a `true` en `scripts/social/video.mjs` (voz respirada + subtítulos activos en la cola).
 - Solo 48 lugares de porteños tienen foto real libre (Commons no ilustrativa); sumar fotos reales de lugares de barrio

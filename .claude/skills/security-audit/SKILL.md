@@ -57,3 +57,5 @@ Cada servicio nuevo: nombre vacío en `.env.example` (`KEY=`), patrón en `SECRE
 - 06/12/2026: primera auditoría completa con el repo público. 433 commits de todas las ramas: cero secretos.
   12 workflows: `buscadores.yml` no declaraba `permissions:` (corregido a `contents: read`); sin
   `pull_request_target`, sin inyección de eventos, secretos siempre a nivel de paso.
+- 06/12/2026 (dueño): `GH_SECRETS_TOKEN` fine-grained solo de `hagamos` con Secrets: read/write; Workflow
+  permissions del repo en "Read"; cero tokens clásicos. Único otro token: `reloj-redes` (Worker de Cloudflare).
