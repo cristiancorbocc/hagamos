@@ -1,5 +1,5 @@
 {
-  "fetchedAt": "2026-12-06T21:43:36.911Z",
+  "fetchedAt": "2026-12-06T22:33:46.510Z",
   "account": {
     "id": "17841440453287173",
     "followers_count": 7,
@@ -11,16 +11,16 @@
       "id": "18122870539790250",
       "caption": "POV: el próximo finde te escapás de la Ciudad sin irte lejos.\n\n🚤 Tigre y el Delta: ríos e islas, a una hora en tren desde Retiro\n🌅 Laguna de Chascomús: costan",
       "comments_count": 0,
-      "like_count": 0,
+      "like_count": 2,
       "media_type": "VIDEO",
       "permalink": "https://www.instagram.com/reel/Dgn08NaB8ZN/",
       "timestamp": "2026-12-06T21:32:52+0000",
       "insights": {
-        "reach": 0,
-        "views": 0,
+        "reach": 17,
+        "views": 70,
         "saved": 0,
         "shares": 0,
-        "total_interactions": 0
+        "total_interactions": 2
       }
     },
     {
@@ -32,8 +32,8 @@
       "permalink": "https://www.instagram.com/reel/Dgntrm3hYvH/",
       "timestamp": "2026-12-06T20:29:25+0000",
       "insights": {
-        "reach": 12,
-        "views": 23,
+        "reach": 50,
+        "views": 57,
         "saved": 0,
         "shares": 0,
         "total_interactions": 0
@@ -49,7 +49,7 @@
       "timestamp": "2026-12-06T18:29:28+0000",
       "insights": {
         "reach": 95,
-        "views": 105,
+        "views": 106,
         "saved": 0,
         "shares": 0,
         "total_interactions": 0
@@ -64,8 +64,8 @@
       "permalink": "https://www.instagram.com/reel/DgnLWrgi05o/",
       "timestamp": "2026-12-06T15:29:24+0000",
       "insights": {
-        "reach": 66,
-        "views": 71,
+        "reach": 68,
+        "views": 73,
         "saved": 0,
         "shares": 0,
         "total_interactions": 2
@@ -97,7 +97,7 @@
       "timestamp": "2026-12-06T13:36:49+0000",
       "insights": {
         "reach": 9,
-        "views": 8,
+        "views": 10,
         "saved": 0,
         "shares": 0,
         "total_interactions": 0
@@ -123,16 +123,16 @@
       "id": "18212517427369851",
       "caption": "5/12: las 5 pizzerías más buscadas en Google en 2026 en la Ciudad de Buenos Aires (Google Trends, del 1/1 al 4/12):\n\n1️⃣ Güerrín, San Nicolás: porción de muzza ",
       "comments_count": 0,
-      "like_count": 1,
+      "like_count": 2,
       "media_type": "VIDEO",
       "permalink": "https://www.instagram.com/reel/DgldepVzXBC/",
       "timestamp": "2026-12-05T23:29:20+0000",
       "insights": {
         "reach": 100,
-        "views": 118,
+        "views": 119,
         "saved": 0,
         "shares": 0,
-        "total_interactions": 1
+        "total_interactions": 2
       }
     },
     {
@@ -177,7 +177,7 @@
       "timestamp": "2026-12-05T18:29:18+0000",
       "insights": {
         "reach": 103,
-        "views": 128,
+        "views": 130,
         "saved": 1,
         "shares": 1,
         "total_interactions": 4
