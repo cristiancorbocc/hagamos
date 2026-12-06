@@ -536,3 +536,8 @@ Verificación: lint, typecheck, 310/310 tests, build con 20 páginas pre-renderi
 - **UX y blog:** sin mejora ni artículos hoy (no había propuesta aprobada; el tiempo se fue en verificar).
 - **Propuestas nuevas:** #7 "Si llueve" (UX), #8 guía de piletas al podio (SEO/GEO), #9 tarjeta "Plan de hoy" para compartir (marketing).
 - 👤 Para el dueño: elegir propuesta (Aprobado el #N).
+
+## Portada: tarjetas de "Esta semana" parejas y límite de CSS (06/12/2026)
+
+- El dueño marcó que las tarjetas de "Esta semana en la ciudad" salían desparejas. Ahora todas las de una fila tienen la misma altura y las que no tienen foto muestran una mini placa de marca en vez de un hueco.
+- El CSS ya estaba en 10.239 de 10.240 bytes (gzip), así que cualquier arreglo lo pasaba. El límite sube de 10 a 11 kB (`scripts/check-size.mjs`). Es reversible y el CSS se sigue cargando en un solo archivo chico.

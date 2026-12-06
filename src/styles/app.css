@@ -3334,6 +3334,8 @@ h3,
   grid-template-columns: 5.5rem minmax(0, 1fr);
   column-gap: var(--s3);
   align-items: center;
+  align-content: center;
+  height: 100%;
 }
 
 .city-item > :not(.city-thumb) {
@@ -3341,6 +3343,7 @@ h3,
 }
 
 .city-thumb {
+  contain: paint;
   grid-column: 1;
   grid-row: 1 / span 3;
   width: 5.5rem;

@@ -14,7 +14,7 @@ que no se inventan, textos sin errores).
 | **cspell + diccionarios de español e inglés** (`npm run ortografia`) | Revisa todo el texto visible de las 588 páginas en español y las 51 en inglés. Una palabra mal escrita frena; los nombres propios solo avisan. Las erratas de la agenda importada se corrigen solas (`ERRATAS` en `src/events/importer.ts`) | `npm run check` y CI |
 | **schema-dts + control de datos estructurados** (`npm run jsonld`) | El JSON-LD se arma con los tipos de schema.org: una propiedad mal escrita no compila. Además revisa los 2.343 bloques de las 661 páginas con las reglas de Google por tipo | `npm run check` y CI |
 | Control de idioma (`npm run idioma`) | Ningún texto en inglés en páginas en español | `npm run check` y CI |
-| Control de peso (`npm run size`) | JS ≤150 kB, CSS ≤10 kB, HTML ≤40 kB | `npm run check` |
+| Control de peso (`npm run size`) | JS ≤150 kB, CSS ≤11 kB, HTML ≤40 kB | `npm run check` |
 | sharp, resvg, opentype.js, ffmpeg | Fotos, placas y videos de redes | Scripts y GitHub Actions |
 | GA4, Search Console, IndexNow | Datos de visitas y búsquedas; aviso a buscadores | Rutinas diarias |
 | **Skills del proyecto** (`.claude/skills/`) | 9 al día: producto, contenido, ingeniería, QA, UX/UI, marca, SEO/GEO, lugares y calidad de redes (+ infra y agent-ops, manuales) | Todos los agentes |

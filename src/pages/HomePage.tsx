@@ -4,6 +4,7 @@ import { HomeWeather } from './HomeWeather';
 import { lazy, Suspense } from 'react';
 import { ssrComponents } from '../ssrComponents';
 import { PHOTO_CREDITS_HREF, eventPhoto, poolSrc } from '../photos/eventPhoto';
+import { placaTone, placaVariant } from '../photos/placa';
 import { PageHeading } from '../components/PageHeading';
 import { AUDIENCE_HINT, AUDIENCE_LABEL } from '../domain/labels';
 import { SURPRISE_PREFERENCES } from '../domain/recommender';
@@ -180,8 +181,11 @@ export function HomePage() {
             {cityPicks.map((e) => (
               <li key={e.id}>
                 <Link to={agendaPath(e.id)} className="city-item">
-                  {eventPhoto(e, AGENDA_EVENTS) && (
+                  {eventPhoto(e, AGENDA_EVENTS) ? (
                     <img className="city-thumb" src={eventPhoto(e, AGENDA_EVENTS)!.src} alt="" width={160} height={100} loading="lazy" decoding="async" />
+                  ) : (
+                    // Sin foto, una mini placa de marca: así todas las tarjetas tienen la misma forma.
+                    <span className={`city-thumb brand-placa brand-placa--${placaTone(e.category)} brand-placa--v${placaVariant(e.id)}`} aria-hidden="true" />
                   )}
                   <span className="city-when">{formatDates(e, today)}</span>
                   <span className="city-title">{displayTitle(e.title)}</span>

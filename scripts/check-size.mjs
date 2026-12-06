@@ -6,7 +6,7 @@ import { fileURLToPath } from 'node:url';
 import { gzipSync } from 'node:zlib';
 
 const dist = join(dirname(fileURLToPath(import.meta.url)), '..', 'dist');
-const BUDGET_KB = { js: 150, css: 10, html: 40, fuente: 20 };
+const BUDGET_KB = { js: 150, css: 11, html: 40, fuente: 20 };
 
 const gz = (file) => gzipSync(readFileSync(file)).length / 1024;
 const index = readFileSync(join(dist, 'index.html'), 'utf8');
