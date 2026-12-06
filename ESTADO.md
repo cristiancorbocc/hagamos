@@ -91,7 +91,11 @@ Horas de Buenos Aires (UTC−3).
 ## Pendiente
 
 - Quality Gate en transición: rige completo para lo verificado desde el 07/12. Aplicado hoy a todo descartaría 33 de 152 planes curados (25 sin hora, 5 sin dirección exacta, 4 vencidos, 3 duplicados). El costo NO es requisito (dueño, 06/12 noche). Mirar `content/curaduria/descartes.md`.
-- 👤 Dueño: mirar la referencia v2 (`reports/redes-editorial-prueba/test-reel-v2.mp4`). Si la aprueba, pasar
+- 👤 Dueño: mirar la referencia v2 (`reports/redes-editorial-prueba/test-reel-v2.mp4`).
+  `watch` (06/12): mejor que la v1 (gancho desde 0,0 s, textos dentro de la zona segura, cierre con link). Detalles:
+  "Para innovar" entra cortado por el borde izquierdo (19,5 s) y deja una franja negra abajo; textos fantasma
+  ("…s nueve", "A las siete") entrando por abajo fuera de zona (10,5 y 15 s); subtítulo "chehagamos punto com"
+  (21 s); en el mini-mapa el 3 tapa al 2; el cierre "Para innovar en tus planes" suena a marketing, no a la voz editorial. Si la aprueba, pasar
   `ESTILO_NUEVO_APROBADO` a `true` en `scripts/social/video.mjs` (voz respirada + subtítulos activos en la cola).
 - Solo 48 lugares de porteños tienen foto real libre (Commons no ilustrativa); sumar fotos reales de lugares de barrio
   para que la regla "ninguna parada sin foto" no achique demasiado los recorridos.

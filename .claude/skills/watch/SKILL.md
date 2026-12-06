@@ -57,3 +57,5 @@ fecha y "benchmark".
   (gancho tarde); en 7,5 s "Evitá la fila…" encimado con otro texto y bajo la franja de 420 px; nombres de paradas y
   descripciones (Mercado, Mafalda, El Federal) dentro de la franja de abajo; en 12 y 13,5 s los subtítulos del
   Federal siguen sobre la placa "Guardalo".
+- 06/12/2026: `test-reel-v2.mp4` (23,2 s, 16 cuadros, plano medio 2,1 s): v2 corrige gancho y zonas; quedan
+  entradas de texto cortadas en transiciones, subtítulo "punto com" y el 3 tapando al 2 en el mini-mapa.
