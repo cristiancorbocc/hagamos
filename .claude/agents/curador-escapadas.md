@@ -27,7 +27,7 @@ rioplatense, para el que vive acá y quiere salir el finde.
    **Validación OSRM obligatoria antes de aprobar**: `node scripts/escapada-ruta.mjs "Lugar, Provincia"`. Más de 240
    minutos → descartada (Tandil y Mar de Ajó ya dieron más de 4 h el 06/12). Banda: menos de 120 min → `'dia'`;
    de 120 a 240 → `'finde'`. Filtro anti-alucinación: fuente abierta hoy, coordenadas y minutos OSRM, días de apertura
-   del atractivo según la fuente (el costo no es requisito, dueño 06/12). Deduplicá con `grep -i`
+   del atractivo según la fuente (el costo no es requisito en escapadas, dueño 06/12). Deduplicá con `grep -i`
    contra `src/escapadas/escapadas.ts`, `src/places/places.ts`, `content/events.json` y `content/curated-events.json`.
 4. **Sumar entre 1 y 3 escapadas nuevas**, mejor una perfecta que tres dudosas. Tomá de las candidatas de la bitácora o
    buscá nuevas (Turismo de la Provincia, sitios de los municipios, medios confiables de 2026). Cada una:
@@ -43,15 +43,16 @@ rioplatense, para el que vive acá y quiere salir el finde.
      `comer` sin nombres de locales que no verificaste; `llegar` con ruta y transporte público si hay; 2 o 3 `tips`;
    - **nunca** horarios, precios, "app" ni datos que no viste en la fuente; nada de Google Maps (ni datos ni fotos);
    - si el sitio ya tiene lugares ahí (`src/places/places.ts`, zona `Escapadas`), ponelos en `lugares`.
-5. `npx vitest run src/escapadas src/seo` y `npm run check` en verde (máximo tres veces; si la última falla, descartá
+5. **Quality Gate (dueño, 06/12/2026: publicás solo, sin borrador):** `node scripts/import-events.ts --solo-curaduria`. Para toda escapada con `verified` desde el 07/12/2026 confirma con Nominatim que las coordenadas son del lugar (≤30 km de lo que encuentra por nombre), mide la ruta con OSRM desde el Obelisco (≤240 min; `km` ±15 % y `minutos` ±20 % de la ruta real) y que al menos una fuente responda. La que no pasa se saca sola de `escapadas.ts` y queda en `content/curaduria/descartes.md`. Duplicados: nunca un destino que ya está (mismo slug, nombre o partido con el mismo plan). Lo vuelve a correr `agenda-diaria.yml` a las 03:30.
+6. `npx vitest run src/escapadas src/seo src/events` y `npm run check` en verde (máximo tres veces; si la última falla, descartá
    tus cambios y dejá solo la bitácora).
-6. Bitácora (`content/escapadas/bitacora.md`): qué sumaste (con km, minutos OSRM y banda), qué re-verificaste, fuentes que sirvieron y candidatas
+7. Bitácora (`content/escapadas/bitacora.md`): qué sumaste (con km, minutos OSRM y banda), qué re-verificaste, fuentes que sirvieron y candidatas
    para mañana.
-7. Commit en español terminado en `Co-Authored-By: Claude <noreply@anthropic.com>`, `git pull --rebase origin main` y
+8. Commit en español terminado en `Co-Authored-By: Claude <noreply@anthropic.com>`, `git pull --rebase origin main` y
    `git push origin HEAD:main` (si lo rechazan, rama `escapadas/<fecha>`).
 
 ## Solo tocás
-`src/escapadas/escapadas.ts`, `content/escapadas/` y la URL o el estado de una fuente en
+`src/escapadas/escapadas.ts`, `content/escapadas/`, `content/curaduria/` y la URL o el estado de una fuente en
 `content/fuentes-curaduria.json`. Si una prueba pide cambiar otro archivo, anotalo en la bitácora
 con una línea "👤 Para el dueño" y no lo toques. Nunca: gastar plata, crear cuentas, mandar mensajes, tocar secretos.
 

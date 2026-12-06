@@ -35,7 +35,7 @@ Todos usan `ubuntu-latest` (el runner más barato). El repo es público desde el
 | `ci.yml` | lint, typecheck, tests, build, idioma, ortografía, JSON-LD, seguridad, Playwright, Lighthouse | cada push a main y PR | **~85 min/día** (27 corridas × ~4 min) |
 | `buscadores.yml` | IndexNow; espera 4 min a Cloudflare con `sleep 240` | cada push + 13:30 | **~60 min/día** (27 × ~3 min, casi todo espera) |
 | `redes.yml` | arma video del día (ffmpeg/Remotion), publica en 4 redes, baja métricas | 32 cron/día + Worker (16 dispatch) + push de video | **~55 min/día** (1–2 min si no hay nada; 5–15 con video) |
-| `agenda-semanal.yml` | importa agenda y build | lun-mié-vie 12:00, lun 21:00 | ~10 min/semana |
+| `agenda-diaria.yml` (ex `agenda-semanal.yml`, 06/12) | importa agenda, Quality Gate de la curaduría, build e IndexNow | diario 06:30, lun 21:00 | ~5 min/día |
 | `guardian.yml` | recorre producción + capturas | 09:00 | ~5–10 min/día |
 | `analytics-diario.yml` | baja GA4 | 07:30 | ~1 min/día |
 | `reporte-diario.yml` | reporte del día | 11:00 | ~1 min/día |

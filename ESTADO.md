@@ -9,8 +9,9 @@ Horas de Buenos Aires (UTC−3).
 
 | Hora | Qué | Dónde | Deja rastro en |
 |---|---|---|---|
-| 01:00 | Curador de la agenda (todo el contenido de la agenda) | Rutina nube `trig_019HZoSK6NDm3bzkRHkDRW5t` | `content/curated-events.json`, `content/agenda/bitacora.md` |
+| 01:00 | Curador de la agenda (publica solo si pasa el Quality Gate) | Rutina nube `trig_019HZoSK6NDm3bzkRHkDRW5t` | `content/curated-events.json`, `content/agenda/bitacora.md` |
 | 01:00 | Curador de escapadas | Rutina nube `trig_012wybdKFjxkCaNN2uPhX1Mu` | `src/escapadas/escapadas.ts` |
+| 03:30 | Agenda + Quality Gate: importa fuentes abiertas, descarta lo curado que no pasa las 6 validaciones, build, deploy e IndexNow | Actions `agenda-diaria.yml` | `content/events.json`, `content/curaduria/descartes.md` |
 | 04:30 | Analytics diario | Actions `analytics-diario.yml` | `content/analytics/` |
 | 06:00 | Social Media Manager + equipo (arma la cola del día) | Rutina nube `trig_01UVC7AjynJQFc7zD8p43qXM` | `content/social/cola/` |
 | 06:00 | Robot guardián (recorre producción) | Actions `guardian.yml` | `content/guardian/` |
@@ -20,12 +21,13 @@ Horas de Buenos Aires (UTC−3).
 | 10:00 cada 48 h | Analista SEO/GEO | Rutina nube `trig_0198rWHC3DmnDLxdpXJL9WSo` | `content/seo/prioridades.md` |
 | 10:30 | Avisar a buscadores (IndexNow) | Actions `buscadores.yml` | — |
 | 08:00, 10:30, 12:30, 15:30, 17:30, 18:30, 20:30, 22:00 | Publicar en IG, FB, TikTok y YouTube | Actions `redes.yml` (cron + Worker `infra/reloj-redes`) | `content/social/publicado/`, `datos/` |
-| Lun, mié, vie 09:00 | Importar agenda y build | Actions `agenda-semanal.yml` | `content/events.json` |
+| Lunes 18:00 | Segunda pasada de la agenda (Turismo BA publica su semana tarde) | Actions `agenda-diaria.yml` | `content/events.json` |
 | Lunes | Resumen semanal, reporte semanal, banco sin créditos | Actions `semanal.yml`, `reporte-semanal.yml`, `banco-libre.yml` | `content/semanal/` |
 | Cada push a main | CI completo + deploy de Cloudflare Pages | `ci.yml` + Cloudflare | — |
 
 ## Cambios recientes (lo último arriba)
 
+- 06/12: **curaduría 100% autónoma**: planes y escapadas se publican solos si pasan el Quality Gate (fuente activa, barrio y dirección reales, fecha y hora vigentes, `free`/`pago` confirmado, ≤4 h con Nominatim + OSRM, sin duplicados); lo que no pasa se descarta solo. `agenda-semanal.yml` → `agenda-diaria.yml` a las 03:30 ART. Motor de crecimiento, gastos, permisos y credenciales siguen con aprobación del dueño.
 - 06/12 (noche): **motor de formatos evolutivo 70/20/10** en lugar de la rotación fija de 6. Registro vivo
   `content/social/formatos_activos.json` (ALWAYS_ON: duelo, mapa-barrio, micro-itinerario; TESTING: anti-plan, zoom,
   clima; 0 pruebas). La grilla (`formatos-editoriales.mjs`) da formato y modo por turno: 70 % explotación por score,
@@ -67,6 +69,7 @@ Horas de Buenos Aires (UTC−3).
 
 ## Pendiente
 
+- Quality Gate en transición: rige completo para lo verificado desde el 07/12. Aplicado hoy a todo descartaría 125 de 152 planes curados (118 sin `free`/`pago`). Mirar `content/curaduria/descartes.md` y que el curador complete costo y hora al re-verificar; si no, la agenda curada se achica en ~14 días.
 - Pasar la prueba del 06/12 a producción: items 1–3 a `curated-events.json`; Rosario, Colón y Ciervo de los Pantanos
   como escapadas; Morea y Carnaval del País son eventos con fecha y `escapadas.ts` hoy no guarda eventos (decidir si
   van a la agenda curada con barrio "Escapadas" o si `Escapada` suma un campo de fechas).
@@ -89,10 +92,11 @@ Horas de Buenos Aires (UTC−3).
 
 ## Próximos pasos
 
-1. 07/12 06:00: la rutina de redes arma las piezas del 08/12 con la grilla 70/20/10 (`formatoEditorial` + `motor`);
+1. 07/12: primera corrida de los curadores (01:00) y de `agenda-diaria.yml` (03:30): mirar `content/curaduria/descartes.md` (se esperan 8 duplicados y 4 vencidos) y que haya habido deploy.
+2. 07/12 06:00: la rutina de redes arma las piezas del 08/12 con la grilla 70/20/10 (`formatoEditorial` + `motor`);
    mirar que pasen `validate.mjs` (si algo frena, el turno no sale) y que LEARNINGS.md se lea antes de escribir.
    Lunes 14/12: primera corrida de `evolve-formats.mjs` (difícil que ya gradúe: hacen falta 3 pruebas medidas a 48 h).
-2. Primera corrida de los curadores a la 01:00 y de la revisión de diseño (07/12): mirar sus bitácoras y que
+3. Primera corrida de los curadores a la 01:00 y de la revisión de diseño (07/12): mirar sus bitácoras y que
    informen la cuota 40/40/20 y los minutos OSRM.
-3. Mirar que los 8 turnos de redes de mañana salgan a horario con el Worker y el respaldo nuevo.
-4. Seguir sumando 10–15 lugares por día hasta la meta 10x (750).
+4. Mirar que los 8 turnos de redes de mañana salgan a horario con el Worker y el respaldo nuevo.
+5. Seguir sumando 10–15 lugares por día hasta la meta 10x (750).

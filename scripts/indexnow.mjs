@@ -2,6 +2,7 @@
 // Lee el sitemap publicado y manda todas las URLs. Google no usa IndexNow: para Google está el sitemap
 // (robots.txt lo anuncia) y Search Console.
 // Uso: node scripts/indexnow.mjs   (lo corre .github/workflows/buscadores.yml)
+//      node scripts/indexnow.mjs --dist   usa dist/sitemap.xml del build recién hecho (agenda-diaria.yml)
 import { readFileSync } from 'node:fs';
 
 const site = 'https://www.chehagamos.com';

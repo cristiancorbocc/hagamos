@@ -1,9 +1,15 @@
-// Importación semanal de la agenda → content/events.json.
-// Recorre SOLO las fuentes habilitadas en src/events/sources.ts (licencia abierta o permiso escrito).
-// Uso: `npm run import:agenda` (Node ejecuta TypeScript directamente). Lo corre GitHub Actions cada lunes.
+// Importación diaria de la agenda + Quality Gate de la curaduría (dueño, 06/12/2026: autonomía total de publicación).
+// 1. Recorre SOLO las fuentes habilitadas en src/events/sources.ts (licencia abierta o permiso escrito) → content/events.json.
+// 2. Pasa la agenda curada (content/curated-events.json) y las Escapadas (src/escapadas/escapadas.ts) por las 6
+//    validaciones de src/events/qualityGate.ts y src/escapadas/qualityGate.ts. Lo que no pasa se descarta solo y queda
+//    anotado en content/curaduria/descartes.md: nada espera aprobación humana.
+// Uso:
+//   npm run import:agenda                       todo, escribe los archivos (lo corre agenda-diaria.yml a las 03:30)
+//   node scripts/import-events.ts --dry-run     igual, pero no escribe nada: muestra qué publicaría y qué descartaría
+//   node scripts/import-events.ts --solo-curaduria   solo el gate (lo corren los curadores antes de pushear)
+//   --sin-red                                   sin internet: salta fuentes, chequeo de URLs y rutas (solo pruebas)
 // Un pedido por fuente, identificado, con 10 s entre fuentes. Si una fuente falla, las demás siguen.
-
-import { appendFileSync, existsSync, readFileSync, writeFileSync } from 'node:fs';
+import { appendFileSync, existsSync, mkdirSync, readFileSync, writeFileSync } from 'node:fs';
 import { dirname, join } from 'node:path';
 import { setTimeout as sleep } from 'node:timers/promises';
 import { fileURLToPath } from 'node:url';
@@ -19,11 +25,31 @@ import {
 import { findJsonLdEvents, normalizeJsonLdEvent } from '../src/events/jsonld.ts';
 import { importPalacioLibertad } from '../src/events/palacioLibertad.ts';
 import { ENABLED_SOURCES, type SourceEntry } from '../src/events/sources.ts';
+import {
+  aplicaGate,
+  GATE_DESDE,
+  estadoDeRespuesta,
+  fallaDeFuente,
+  filtrarCurados,
+  type Falla,
+  type ResultadoGate,
+} from '../src/events/qualityGate.ts';
+import { ESCAPADAS, type Escapada } from '../src/escapadas/escapadas.ts';
+import { OBELISCO, quitarEscapada, revisarRuta } from '../src/escapadas/qualityGate.ts';
 
 const root = join(dirname(fileURLToPath(import.meta.url)), '..');
 const eventsFile = join(root, 'content', 'events.json');
 const reportFile = join(root, 'importer-report.json');
-const USER_AGENT = 'HAGAMOS-bot/1.0 (+https://www.chehagamos.com; agenda semanal, 1 pedido por fuente por semana)';
+const curatedFile = join(root, 'content', 'curated-events.json');
+const escapadasFile = join(root, 'src', 'escapadas', 'escapadas.ts');
+const placesFile = join(root, 'src', 'places', 'places.ts');
+const descartesFile = join(root, 'content', 'curaduria', 'descartes.md');
+
+const args = new Set(process.argv.slice(2));
+const DRY_RUN = args.has('--dry-run');
+const SIN_RED = args.has('--sin-red');
+const SOLO_CURADURIA = args.has('--solo-curaduria');
+const USER_AGENT = 'HAGAMOS-bot/1.0 (+https://www.chehagamos.com; agenda diaria, 1 pedido por fuente por día)';
 
 interface SourceReport {
   id: string;
@@ -91,52 +117,212 @@ async function readSource(source: SourceEntry, now: Date): Promise<{ events: Age
   };
 }
 
+// ---------- Quality Gate: red ----------
+
+const GATE_CONCURRENCIA = 6;
+
+/** Estado real de una URL: HEAD y, si el sitio no lo acepta, GET. */
+async function estadoUrl(url: string): Promise<ReturnType<typeof estadoDeRespuesta>> {
+  const pedir = (method: 'HEAD' | 'GET') =>
+    fetch(url, { method, redirect: 'follow', headers: { 'User-Agent': USER_AGENT }, signal: AbortSignal.timeout(20_000) });
+  try {
+    let r = await pedir('HEAD');
+    if ([403, 405, 501].includes(r.status)) r = await pedir('GET');
+    return estadoDeRespuesta(r.status);
+  } catch (error) {
+    const code = (error as { cause?: { code?: string } }).cause?.code;
+    return estadoDeRespuesta(code === 'ENOTFOUND' || code === 'EAI_NONAME' ? 'sin-dominio' : 'error');
+  }
+}
+
+/** Chequea muchas URLs (sin repetir) con pocas conexiones a la vez. */
+async function estadosUrls(urls: string[]): Promise<Map<string, ReturnType<typeof estadoDeRespuesta>>> {
+  const unicas = [...new Set(urls)];
+  const out = new Map<string, ReturnType<typeof estadoDeRespuesta>>();
+  let i = 0;
+  await Promise.all(
+    Array.from({ length: Math.min(GATE_CONCURRENCIA, unicas.length) }, async () => {
+      while (i < unicas.length) {
+        const url = unicas[i++]!;
+        out.set(url, await estadoUrl(url));
+      }
+    }),
+  );
+  return out;
+}
+
+async function geocodificar(q: string): Promise<[number, number] | null> {
+  const url = `https://nominatim.openstreetmap.org/search?${new URLSearchParams({ q, format: 'json', limit: '1', countrycodes: 'ar' })}`;
+  const r = await fetch(url, { headers: { 'User-Agent': USER_AGENT }, signal: AbortSignal.timeout(20_000) });
+  if (!r.ok) throw new Error(`Nominatim respondió ${r.status}`);
+  const [hit] = (await r.json()) as Array<{ lat: string; lon: string }>;
+  return hit ? [Number(hit.lat), Number(hit.lon)] : null;
+}
+
+async function rutaOsrm(destino: readonly [number, number]): Promise<{ km: number; minutos: number }> {
+  const url = `https://router.project-osrm.org/route/v1/driving/${OBELISCO[1]},${OBELISCO[0]};${destino[1]},${destino[0]}?overview=false`;
+  const r = await fetch(url, { headers: { 'User-Agent': USER_AGENT }, signal: AbortSignal.timeout(20_000) });
+  if (!r.ok) throw new Error(`OSRM respondió ${r.status}`);
+  const route = ((await r.json()) as { routes?: Array<{ distance: number; duration: number }> }).routes?.[0];
+  if (!route) throw new Error('OSRM no encontró ruta');
+  return { km: Math.round(route.distance / 1000), minutos: Math.round(route.duration / 60) };
+}
+
+/** Nombres de los lugares del sitio, leídos del archivo (places.ts importa módulos que Node no resuelve solo). */
+function nombresDeLugares(): string[] {
+  return [...readFileSync(placesFile, 'utf8').matchAll(/\bname: '((?:[^'\\]|\\.)+)'/g)].map((m) => m[1]!.replace(/\\'/g, "'"));
+}
+
+interface GateEscapadas {
+  revisadas: number;
+  descartadas: Array<{ escapada: Escapada; fallas: string[] }>;
+  sinValidar: Array<{ slug: string; motivo: string }>;
+}
+
+async function gateEscapadas(today: string, revisarTodo: boolean): Promise<GateEscapadas> {
+  const res: GateEscapadas = { revisadas: 0, descartadas: [], sinValidar: [] };
+  const alcance = ESCAPADAS.filter((e) => revisarTodo || e.verified >= GATE_DESDE);
+  if (SIN_RED || alcance.length === 0) return res;
+  const fuentes = await estadosUrls(alcance.flatMap((e) => [...e.fuentes]));
+  for (const e of alcance) {
+    res.revisadas += 1;
+    const fallas: string[] = [];
+    const estados = e.fuentes.map((u) => fuentes.get(u) ?? 'bloqueada');
+    if (!estados.includes('activa')) {
+      const f = fallaDeFuente(estados.includes('bloqueada') ? 'bloqueada' : 'caida', e.verified, today);
+      if (f) fallas.push(f.motivo);
+    }
+    try {
+      await sleep(1100); // Nominatim: una consulta por segundo.
+      const geo = (await geocodificar(`${e.nombre}, ${e.partido}, Buenos Aires`)) ?? (await sleep(1100), await geocodificar(`${e.partido}, Buenos Aires`));
+      const ruta = await rutaOsrm(e.coords);
+      fallas.push(...revisarRuta(e, ruta, geo));
+    } catch (error) {
+      // Si el servicio de mapas está caído no se puede probar nada en contra: se reintenta mañana.
+      res.sinValidar.push({ slug: e.slug, motivo: error instanceof Error ? error.message : String(error) });
+    }
+    if (fallas.length > 0) res.descartadas.push({ escapada: e, fallas });
+  }
+  return res;
+}
+
+async function gateCuraduria(today: string, publicados: AgendaEvent[], revisarTodo: boolean): Promise<ResultadoGate> {
+  const curados: AgendaEvent[] = existsSync(curatedFile) ? JSON.parse(readFileSync(curatedFile, 'utf8')) : [];
+  const ctx = { today, publicados, lugares: nombresDeLugares() };
+  // --revisar-todo (solo para probar): aplica el gate completo también a lo verificado antes de GATE_DESDE.
+  const res = filtrarCurados(curados, ctx, revisarTodo);
+  if (SIN_RED) return res;
+
+  // Validación 1: la fuente de cada plan sigue en pie.
+  const enAlcance = res.aprobados.filter((e) => revisarTodo || aplicaGate(e));
+  const estados = await estadosUrls(enAlcance.map((e) => e.sourceUrl));
+  const caidos = new Map<string, Falla>();
+  for (const e of enAlcance) {
+    const f = fallaDeFuente(estados.get(e.sourceUrl) ?? 'bloqueada', e.fetchedAt, today);
+    if (f) caidos.set(e.id, f);
+  }
+  return {
+    aprobados: res.aprobados.filter((e) => !caidos.has(e.id)),
+    descartados: [...res.descartados, ...res.aprobados.filter((e) => caidos.has(e.id)).map((e) => ({ event: e, fallas: [caidos.get(e.id)!] }))],
+  };
+}
+
+function bitacoraDescartes(today: string, cur: ResultadoGate, esc: GateEscapadas): string {
+  const lineas = [`## ${today}`, ''];
+  for (const d of cur.descartados)
+    lineas.push(`- Agenda \`${d.event.id}\` (${d.event.title}): ${d.fallas.map((f) => `[${f.criterio}] ${f.motivo}`).join('; ')}`);
+  for (const d of esc.descartadas) lineas.push(`- Escapada \`${d.escapada.slug}\`: [distancia/fuente] ${d.fallas.join('; ')}`);
+  return `${lineas.join('\n')}\n\n`;
+}
+
+// ---------- Corrida ----------
+
 async function main(): Promise<void> {
   const now = new Date();
   const today = todayInBuenosAires(now);
+  const revisarTodo = args.has('--revisar-todo');
   const existing: AgendaEvent[] = existsSync(eventsFile) ? JSON.parse(readFileSync(eventsFile, 'utf8')) : [];
   const incoming: AgendaEvent[] = [];
   const reports: SourceReport[] = [];
 
-  for (const [i, source] of ENABLED_SOURCES.entries()) {
-    if (i > 0) await sleep(10_000);
-    try {
-      const { events, report } = await readSource(source, now);
-      incoming.push(...events);
-      reports.push(report);
-    } catch (error) {
-      reports.push({
-        id: source.id,
-        name: source.name,
-        ok: false,
-        stale: false,
-        total: 0,
-        accepted: 0,
-        inWindow: 0,
-        rejected: 0,
-        error: error instanceof Error ? error.message : String(error),
-      });
+  if (!SOLO_CURADURIA && !SIN_RED) {
+    for (const [i, source] of ENABLED_SOURCES.entries()) {
+      if (i > 0) await sleep(10_000);
+      try {
+        const { events, report } = await readSource(source, now);
+        incoming.push(...events);
+        reports.push(report);
+      } catch (error) {
+        reports.push({
+          id: source.id,
+          name: source.name,
+          ok: false,
+          stale: false,
+          total: 0,
+          accepted: 0,
+          inWindow: 0,
+          rejected: 0,
+          error: error instanceof Error ? error.message : String(error),
+        });
+      }
     }
   }
 
-  const events = mergeEvents(existing, incoming, today);
+  const events = SOLO_CURADURIA ? existing : mergeEvents(existing, incoming, today);
   const invalid = events.flatMap((e) => validateEvent(e).map((err) => `${e.id}: ${err}`));
   if (invalid.length > 0) throw new Error(`Eventos inválidos, no se publica nada:\n${invalid.join('\n')}`);
 
-  writeFileSync(eventsFile, `${JSON.stringify(events, null, 2)}\n`);
-  writeFileSync(reportFile, `${JSON.stringify({ fetchedAt: today, total: events.length, sources: reports }, null, 2)}\n`);
+  // Quality Gate de la curaduría (validaciones 1 a 6).
+  const cur = await gateCuraduria(today, events, revisarTodo);
+  const esc = await gateEscapadas(today, revisarTodo);
+  const invalidCur = cur.aprobados.flatMap((e) => validateEvent(e).map((err) => `${e.id}: ${err}`));
+  if (invalidCur.length > 0) throw new Error(`Agenda curada con fichas mal formadas:\n${invalidCur.join('\n')}`);
+
+  if (!DRY_RUN) {
+    if (!SOLO_CURADURIA) {
+      writeFileSync(eventsFile, `${JSON.stringify(events, null, 2)}\n`);
+      writeFileSync(reportFile, `${JSON.stringify({ fetchedAt: today, total: events.length, sources: reports }, null, 2)}\n`);
+    }
+    if (cur.descartados.length > 0) writeFileSync(curatedFile, `${JSON.stringify(cur.aprobados, null, 2)}\n`);
+    if (esc.descartadas.length > 0) {
+      let fuente = readFileSync(escapadasFile, 'utf8');
+      for (const d of esc.descartadas) fuente = quitarEscapada(fuente, d.escapada.slug) ?? fuente;
+      writeFileSync(escapadasFile, fuente);
+    }
+    if (cur.descartados.length + esc.descartadas.length > 0) {
+      mkdirSync(dirname(descartesFile), { recursive: true });
+      if (!existsSync(descartesFile))
+        writeFileSync(descartesFile, '# Descartes automáticos del Quality Gate\n\nLo que no pasó alguna de las 6 validaciones (src/events/qualityGate.ts). Lo último arriba.\n\n');
+      const [titulo, ...resto] = readFileSync(descartesFile, 'utf8').split('\n\n');
+      writeFileSync(descartesFile, [titulo, resto.shift(), bitacoraDescartes(today, cur, esc).trimEnd(), ...resto].join('\n\n'));
+    }
+  }
 
   const lines = [
-    `## Agenda semanal (${today}): ${events.length} actividades vigentes`,
+    `## Agenda diaria (${today})${DRY_RUN ? ' — prueba en seco, no se escribió nada' : ''}: ${events.length} actividades de fuentes abiertas`,
     '',
-    '| Fuente | Estado | En la fuente | Con fecha confiable | En los próximos 90 días | Descartadas |',
-    '| --- | --- | --- | --- | --- | --- |',
-    ...reports.map(
-      (r) =>
-        `| ${r.name} | ${r.ok ? (r.stale ? 'desactualizada' : 'ok') : `error: ${r.error}`} | ${r.total} | ${r.accepted} | ${r.inWindow} | ${r.rejected} |`,
-    ),
   ];
+  if (reports.length > 0)
+    lines.push(
+      '| Fuente | Estado | En la fuente | Con fecha confiable | En los próximos 90 días | Descartadas |',
+      '| --- | --- | --- | --- | --- | --- |',
+      ...reports.map(
+        (r) =>
+          `| ${r.name} | ${r.ok ? (r.stale ? 'desactualizada' : 'ok') : `error: ${r.error}`} | ${r.total} | ${r.accepted} | ${r.inWindow} | ${r.rejected} |`,
+      ),
+      '',
+    );
+  lines.push(
+    `### Quality Gate${revisarTodo ? ' (todo, como si fuera nuevo)' : ''}`,
+    '',
+    `- Agenda curada: ${cur.aprobados.length} publicadas, ${cur.descartados.length} descartadas.`,
+    `- Escapadas: ${esc.revisadas} revisadas con Nominatim + OSRM, ${esc.descartadas.length} descartadas${esc.sinValidar.length ? `, ${esc.sinValidar.length} sin validar hoy (servicio de mapas caído)` : ''}.`,
+    ...cur.descartados.map((d) => `  - \`${d.event.id}\`: ${d.fallas.map((f) => `[${f.criterio}] ${f.motivo}`).join('; ')}`),
+    ...esc.descartadas.map((d) => `  - escapada \`${d.escapada.slug}\`: ${d.fallas.join('; ')}`),
+    ...esc.sinValidar.map((s) => `  - escapada \`${s.slug}\` sin validar: ${s.motivo}`),
+  );
   console.log(lines.join('\n'));
+  if (esc.sinValidar.length > 0) console.log(`::warning::${esc.sinValidar.length} escapada(s) no se pudieron validar (Nominatim/OSRM); se reintenta mañana.`);
   if (process.env.GITHUB_STEP_SUMMARY) appendFileSync(process.env.GITHUB_STEP_SUMMARY, `${lines.join('\n')}\n`);
 }
 

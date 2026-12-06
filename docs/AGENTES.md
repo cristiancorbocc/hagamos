@@ -9,8 +9,9 @@ sube arriba de todo lo que necesita al dueño (las líneas con 👤).
 
 | Hora | Quién | Dónde corre | Qué hace | Deja su rastro en |
 |---|---|---|---|---|
-| 01:00 | Curador de la agenda (`curador-agenda`) | Nube | Suma 20 a 40 actividades verificadas y re-verifica las viejas | `content/curated-events.json`, `content/agenda/bitacora.md` |
+| 01:00 | Curador de la agenda (`curador-agenda`) | Nube | Suma 20 a 40 actividades verificadas y re-verifica las viejas; publica solo si pasa el Quality Gate | `content/curated-events.json`, `content/agenda/bitacora.md` |
 | 01:00 | Curador de Escapadas (`curador-escapadas`) | Nube | Suma 1 a 3 escapadas verificadas por día y re-verifica las viejas (la sección es acumulativa) | `src/escapadas/escapadas.ts`, `content/escapadas/bitacora.md` |
+| 03:30 | Robot de agenda + Quality Gate | GitHub Actions (`agenda-diaria.yml`) | Importa fuentes abiertas, pasa la agenda curada y las Escapadas por las 6 validaciones, descarta lo que no pasa, build, deploy e IndexNow | `content/events.json`, `content/curaduria/descartes.md` |
 | 06:00 | Social media manager + equipo de redes | Nube | Instagram, Facebook, TikTok y YouTube Shorts: arma las 8 publicaciones del día (08:00, 10:30, 12:30, 15:30, 17:30, 18:30, 20:30 y 22:00) con su equipo (`/social-8x4`) | `content/social/` |
 | 06:00 | Robot guardián | GitHub Actions (`guardian.yml`) | Recorre todo www.chehagamos.com: páginas, links, imágenes, fuentes | `content/guardian/latest.json` y `reporte.md` |
 | 06:30 | Agente guardián (`guardian-sitio`) | Nube | Arregla lo que encontró el robot y hace un control por día | `content/guardian/bitacora.md` |
@@ -19,6 +20,16 @@ sube arriba de todo lo que necesita al dueño (las líneas con 👤).
 | Lunes | Resumen semanal | GitHub Actions (`semanal.yml`) | Junta visitas, redes y lo de cada agente | `content/semanal/` + email |
 
 Cada agente publica solo si `npm run check` da verde. Si no, descarta sus cambios y lo anota.
+
+### Curaduría 100% autónoma (dueño, 06/12/2026)
+Los curadores de agenda y Escapadas publican sin aprobación humana y sin borradores. El freno es automático: el
+**Quality Gate** (`src/events/qualityGate.ts`, `src/escapadas/qualityGate.ts`) exige las 6 validaciones —fuente
+activa, barrio y dirección reales, fecha y horario vigentes, costo confirmado (`free: true` o `pago: true`, nunca el
+monto), distancia real ≤4 h con Nominatim + OSRM para Escapadas y cero duplicados— y lo que no pasa se descarta solo y
+queda en `content/curaduria/descartes.md`. Corre a diario a las 03:30 (`agenda-diaria.yml`) y cada curador lo corre
+antes de pushear (`node scripts/import-events.ts --solo-curaduria`). Rige completo para lo verificado desde el
+07/12/2026; lo anterior se re-verifica en 14 días o vence solo. Siguen pidiendo aprobación del dueño: las propuestas
+del motor de crecimiento (`context/`), gastos, permisos y credenciales.
 
 ### Equipo de redes (desde el 03/12/2026)
 El social media manager es el jefe: decide el plan y aprueba. Llama a cinco especialistas dentro de su misma sesión de las 06:00, así que no suman rutinas ni costo fijo:
@@ -50,7 +61,7 @@ Tres áreas, un responsable por tarea. Si dos agentes podrían hacer lo mismo, m
 | | `curador-agenda` | Nube, 08:00 | `content/curated-events.json` (agenda investigada) | Código |
 | | `curador-escapadas` | Nube, 12:00 | `src/escapadas/escapadas.ts` (sección Escapadas) | El resto del código |
 | | `analista-seo-geo` | Nube, lun y jue | Prioridades (`content/seo/prioridades.md`) y títulos/descripciones de páginas existentes | Páginas nuevas (las hace la mejora diaria) |
-| | Robots de GitHub | Actions | Agenda importada, analytics, avisos a buscadores, resumen semanal | — |
+| | Robots de GitHub | Actions | Agenda importada y Quality Gate (diario 03:30), analytics, avisos a buscadores, resumen semanal | — |
 | **Seguridad y salud** | `guardian-sitio` (+ robot de las 06:00) | Nube, 06:30 | Lo roto en producción **y la seguridad** (control previo, cabeceras, dependencias, secretos) | Funciones nuevas |
 | | CI (`ci.yml`) | Cada push | Check completo, `npm run seguridad`, revisión visual y Lighthouse | — |
 

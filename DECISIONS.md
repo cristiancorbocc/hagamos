@@ -2,6 +2,22 @@
 
 Decisiones reversibles tomadas por Claude bajo el mandato de `00_CLAUDE_AUTONOMOUS_BUILD.md`. Ninguna es aprobación de lanzamiento, marca ni contenido.
 
+## Curaduría 100% autónoma y agenda diaria (06/12/2026, pedido del dueño)
+
+- **Sin borradores ni aprobación humana** para planes de la agenda curada y Escapadas: se publican solos si pasan las 6
+  validaciones del Quality Gate (`src/events/qualityGate.ts`, `src/escapadas/qualityGate.ts`) y lo que no pasa se
+  descarta solo (`content/curaduria/descartes.md`). Siguen con aprobación: motor de crecimiento (`context/`), gastos,
+  permisos y credenciales.
+- **Costo sin precio:** el criterio "costo real o GRATIS" se cumple con `free: true` o `pago: true` (campo nuevo). El
+  monto nunca se guarda ni se muestra (regla de verdad y decisión 03/12 sobre precios, todavía abierta).
+- **Transición:** el gate completo rige para lo verificado desde el 07/12/2026. Aplicado hoy a todo, descartaría 125 de
+  152 planes (118 sin costo confirmado), así que lo anterior sigue hasta su re-verificación (≤14 días).
+- **Dónde se publica:** la agenda curada sigue en `content/curated-events.json` (el sitio la lee directo y la combina con
+  `events.json` sin duplicar). Mudarla a `events.json` duplicaría fichas y mezclaría la caducidad de 90 días del importador
+  con la de 14 días de la curaduría.
+- **`agenda-semanal.yml` → `agenda-diaria.yml`:** todos los días 06:30 UTC (03:30 ART) + la pasada del lunes 21:00 UTC
+  (bug de Turismo BA del 16 y 30/11). El commit no lleva `[skip ci]`: Cloudflare Pages también lo saltearía y no habría
+  deploy. IndexNow se avisa con `dist/sitemap.xml` del mismo job.
 ## Estado inicial encontrado
 
 - `C:\HAGAMOS_Paquete_Claude_v1.4` contenía solo la especificación v1.4. **No era un repositorio git** y no había código. No se modificó ningún archivo del paquete salvo `.gitignore` (se agregaron 3 líneas al final).

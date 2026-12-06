@@ -1,0 +1,130 @@
+// Quality Gate de la curaduría (dueño, 06/12/2026: "autonomía total de publicación").
+// Los curadores publican solos, sin borrador ni aprobación humana, pero SOLO lo que pasa las 6 validaciones:
+//   1. URL fuente verificada y activa (se chequea en red en scripts/import-events.ts).
+//   2. Barrio oficial de la Ciudad, sala y dirección real (calle y altura, o esquina).
+//   3. Fechas vigentes, horario con hora y verificación reciente.
+//   4. Costo confirmado: `free: true` (GRATIS) o `pago: true` (la fuente cobra; el precio nunca se guarda).
+//   5. Escapadas: distancia y tiempo reales ≤ 4 h desde el Obelisco (Nominatim + OSRM, en red, src/escapadas/qualityGate.ts).
+//   6. Sin duplicados contra content/events.json, la propia agenda curada y los lugares del sitio.
+// Lo que no pasa se descarta solo (no queda en borrador). Autocontenido con extensiones .ts: lo ejecuta Node directo.
+
+import { addDays, fromIso, titleKey, type AgendaEvent } from './importer.ts';
+import { zoneOfBarrio } from './zones.ts';
+
+/** Desde esta fecha de verificación (`fetchedAt`) rige el gate completo. Lo anterior se re-verifica en ≤14 días. */
+export const GATE_DESDE = '2026-12-07';
+
+/** Días que vale una verificación del curador (igual que la caducidad del sitio). */
+export const VERIFICACION_DIAS = 14;
+
+/** Una fuente que bloquea robots (401/403/429) o falla un rato solo se acepta si el curador la abrió hace ≤2 días. */
+export const TOLERANCIA_BLOQUEO_DIAS = 2;
+
+export type Criterio = 'fuente' | 'ubicacion' | 'fecha' | 'costo' | 'distancia' | 'duplicado';
+
+export interface Falla {
+  criterio: Criterio;
+  motivo: string;
+}
+
+export interface ContextoGate {
+  today: string;
+  /** Lo que ya publica el importador de fuentes abiertas (content/events.json). */
+  publicados: readonly AgendaEvent[];
+  /** Nombres de los lugares del sitio (src/places/places.ts). */
+  lugares: readonly string[];
+  /** false en los tests sobre datos fijos: la vigencia depende del día en que se corre. */
+  vigencia?: boolean;
+}
+
+/** El gate completo aplica a lo verificado desde GATE_DESDE (planes nuevos y re-verificados). */
+export const aplicaGate = (e: Pick<AgendaEvent, 'fetchedAt'>) => e.fetchedAt >= GATE_DESDE;
+
+const ISO = /^\d{4}-\d{2}-\d{2}$/;
+/** "20 h", "20:30 h", "a las 21", "desde las 15.30", "de 20 a 2", "21.30 h", "20hs". */
+const TIENE_HORA = /\b\d{1,2}([:.]\d{2})?\s*(h|hs|horas)\b|\blas \d{1,2}([:.]\d{2})?\b|\bde \d{1,2}([:.]\d{2})? a \d{1,2}\b/i;
+/** Calle y altura ("Corrientes 1530"), esquina ("Av. de Mayo y Perú") o sin número oficial ("Av. Sarmiento s/n"). */
+const DIRECCION_REAL = /[a-záéíóúñ.]{2,}\s+\d{1,5}\b|\S\s+y\s+\S|[a-záéíóúñ.]{2,}\s+s\/n\b/i;
+
+const overlaps = (a: AgendaEvent, b: AgendaEvent) => a.start <= b.end && b.start <= a.end;
+
+/** Validaciones 2, 3, 4 y 6 (todo lo que no necesita red). Devuelve las fallas; vacío = pasa. */
+export function revisarPlan(e: AgendaEvent, otrosCurados: readonly AgendaEvent[], ctx: ContextoGate): Falla[] {
+  const f: Falla[] = [];
+
+  // 1 (parte sin red): la fuente es una página exacta en https.
+  if (!/^https:\/\/[^\s/]+\.[^\s/]+\/?\S*$/.test(e.sourceUrl)) f.push({ criterio: 'fuente', motivo: 'sourceUrl debe ser una página https' });
+  if (!e.sourceName.trim()) f.push({ criterio: 'fuente', motivo: 'falta sourceName (sala u organizador)' });
+
+  // 2. Ubicación exacta.
+  if (!zoneOfBarrio(e.barrio)) f.push({ criterio: 'ubicacion', motivo: `"${e.barrio}" no es un barrio oficial de la Ciudad` });
+  if (!e.venue.trim()) f.push({ criterio: 'ubicacion', motivo: 'falta la sala o el lugar (venue)' });
+  if (!DIRECCION_REAL.test(e.address)) f.push({ criterio: 'ubicacion', motivo: `dirección sin calle y altura: "${e.address}"` });
+
+  // 3. Fecha, días y horario vigentes y confirmados.
+  if (!ISO.test(e.start) || !ISO.test(e.end) || e.end < e.start) f.push({ criterio: 'fecha', motivo: 'start/end inválidos' });
+  if (!ISO.test(e.fetchedAt) || e.fetchedAt > ctx.today) f.push({ criterio: 'fecha', motivo: 'fetchedAt inválido o en el futuro' });
+  else if (e.fetchedAt < addDays(ctx.today, -VERIFICACION_DIAS) && ctx.vigencia !== false)
+    f.push({ criterio: 'fecha', motivo: `verificado hace más de ${VERIFICACION_DIAS} días` });
+  if (ctx.vigencia !== false && ISO.test(e.end) && e.end < ctx.today) f.push({ criterio: 'fecha', motivo: 'ya terminó' });
+  if (!TIENE_HORA.test(e.schedule)) f.push({ criterio: 'fecha', motivo: `horario sin hora confirmada: "${e.schedule}"` });
+  if (e.recurring && !(e.weekdays && e.weekdays.length > 0)) f.push({ criterio: 'fecha', motivo: 'cartelera sin días de la semana' });
+  if (e.days?.some((d) => d < e.start || d > e.end)) f.push({ criterio: 'fecha', motivo: 'days fuera de start/end' });
+
+  // 4. Costo real o GRATIS explícito (nunca un monto en la ficha).
+  if (e.free === true && e.pago === true) f.push({ criterio: 'costo', motivo: 'no puede ser gratis y pago a la vez' });
+  else if (e.free !== true && e.pago !== true) f.push({ criterio: 'costo', motivo: 'falta confirmar en la fuente si es GRATIS (free) o pago (pago)' });
+
+  // 6. Duplicados.
+  const key = titleKey(e.title);
+  const dupPublicado = ctx.publicados.find((p) => titleKey(p.title) === key && overlaps(p, e));
+  if (dupPublicado) f.push({ criterio: 'duplicado', motivo: `ya está en events.json (${dupPublicado.id})` });
+  const dupCurado = otrosCurados.find((o) => o.id === e.id || (titleKey(o.title) === key && overlaps(o, e)));
+  if (dupCurado) f.push({ criterio: 'duplicado', motivo: `repetido en la agenda curada (${dupCurado.id})` });
+  if (ctx.lugares.some((n) => titleKey(n) === key)) f.push({ criterio: 'duplicado', motivo: 'es un lugar fijo del sitio, no una actividad' });
+
+  return f;
+}
+
+export interface ResultadoGate {
+  aprobados: AgendaEvent[];
+  descartados: Array<{ event: AgendaEvent; fallas: Falla[] }>;
+}
+
+/**
+ * Pasa toda la agenda curada por el gate (sin red). Lo verificado antes de GATE_DESDE solo se controla en lo
+ * básico (vigencia y duplicados) hasta su próxima re-verificación; 	odo aplica el gate completo a todo (pruebas).
+ * Ante un duplicado, gana el primero de la lista.
+ */
+export function filtrarCurados(curados: readonly AgendaEvent[], ctx: ContextoGate, todo = false): ResultadoGate {
+  const aprobados: AgendaEvent[] = [];
+  const descartados: ResultadoGate['descartados'] = [];
+  for (const e of curados) {
+    const todas = revisarPlan(e, aprobados, ctx);
+    const fallas = todo || aplicaGate(e) ? todas : todas.filter((x) => x.criterio === 'duplicado' || x.motivo === 'ya terminó');
+    if (fallas.length === 0) aprobados.push(e);
+    else descartados.push({ event: e, fallas });
+  }
+  return { aprobados, descartados };
+}
+
+export type EstadoUrl = 'activa' | 'caida' | 'bloqueada';
+
+/** Cómo leer la respuesta de una fuente: 2xx/3xx activa; 404/410 o sin dominio caída; el resto, bloqueada. */
+export function estadoDeRespuesta(status: number | 'sin-dominio' | 'error'): EstadoUrl {
+  if (status === 'sin-dominio') return 'caida';
+  if (status === 'error') return 'bloqueada';
+  if (status >= 200 && status < 400) return 'activa';
+  if (status === 404 || status === 410) return 'caida';
+  return 'bloqueada';
+}
+
+/** Validación 1 con el resultado de red: una fuente bloqueada solo pasa si el curador la abrió hace muy poco. */
+export function fallaDeFuente(estado: EstadoUrl, fetchedAt: string, today: string): Falla | null {
+  if (estado === 'activa') return null;
+  if (estado === 'caida') return { criterio: 'fuente', motivo: 'la fuente ya no existe (404/410 o dominio caído)' };
+  const dias = Math.round((fromIso(today).getTime() - fromIso(fetchedAt).getTime()) / 86400000);
+  return dias <= TOLERANCIA_BLOQUEO_DIAS
+    ? null
+    : { criterio: 'fuente', motivo: `la fuente no responde al robot y la verificación tiene ${dias} días` };
+}

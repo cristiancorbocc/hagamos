@@ -62,7 +62,7 @@ número 1 del mundo para Buenos Aires (best-in-class). HAGAMOS es nombre de trab
 | Script | Función |
 |---|---|
 | `scripts/prerender.mjs` | Genera el HTML estático de cada ruta, sitemap, llms.txt y /api |
-| `scripts/import-events.ts` | Arma `content/events.json` desde la agenda curada |
+| `scripts/import-events.ts` | Diario 03:30 ART: importa fuentes abiertas a `content/events.json` y aplica el Quality Gate (`src/events/qualityGate.ts`) a la agenda curada y Escapadas (`--dry-run`, `--solo-curaduria`) |
 | `scripts/place-photos.mjs` | Baja y convierte fotos de Commons para lugares (`place-photos.json`) |
 | `scripts/photo-pool.mjs` | Bancos de fotos por actividad/categoría (`photo-pool.json`) |
 | `scripts/fotos-cobertura.mjs` | Cuántas fichas no tienen foto |
@@ -101,7 +101,10 @@ Node local en Windows: `C:\Users\ACER\.local\node`.
 - **Fotos:** nunca IA en el sitio, nunca Google Maps ni Unsplash, nunca repetidas, siempre mirarlas antes de publicar.
   Commons (CC0/PD primero; CC BY/BY-SA con © chico) o placa de marca. Pipeline: `zero-attribution-image-pipeline`.
 - **Contenido:** SEO/GEO/AEO primero y best-in-class (`docs/PLAN_BLOG.md`). Ante la duda, menos y mejor.
-  Los artículos del blog se publican solos si pasan `src/blog/quality.test.ts` y el check; planes y demás, borrador.
+  Los artículos del blog se publican solos si pasan `src/blog/quality.test.ts` y el check. La curaduría de planes y
+  escapadas es 100% autónoma (06/12/2026): se publica sola si pasa las 6 validaciones del Quality Gate
+  (`src/events/qualityGate.ts`, corre a diario a las 03:30 ART) y lo que no pasa se descarta, nunca queda en borrador.
+  Siguen con aprobación del dueño: propuestas del motor de crecimiento (`context/`), gastos, permisos y credenciales.
 - **Plata y cuentas:** no gastar, no crear cuentas, no conectar servicios, no mandar mensajes, no cambiar permisos
   sin aprobación específica del dueño. Invocar `/hagamos-infra` o `/hagamos-agent-ops` no autoriza nada externo.
 - **Repo compartido:** otras sesiones trabajan acá. Commitear solo lo propio; nunca `git stash`, `reset` ni cambiar

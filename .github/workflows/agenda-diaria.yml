@@ -1,0 +1,78 @@
+# Agenda diaria + Quality Gate de la curaduría (dueño, 06/12/2026: autonomía total de publicación).
+# Todos los días a las 03:30 de Buenos Aires (06:30 UTC), después de los curadores de la 01:00:
+#   1. importa las actividades de los próximos 90 días de las fuentes abiertas (src/events/sources.ts);
+#   2. pasa la agenda curada y las Escapadas por las 6 validaciones (src/events/qualityGate.ts): lo que no pasa se
+#      descarta solo y queda anotado en content/curaduria/descartes.md (nada espera aprobación humana);
+#   3. corre pruebas y build; si todo pasa, commitea y pushea a main → Cloudflare Pages despliega en ~2 min;
+#   4. avisa a IndexNow con el sitemap recién armado.
+# El commit NO lleva [skip ci]: Cloudflare Pages también saltea los commits con esa marca y la agenda no se
+# publicaría. Igual no dispara otros workflows (los push con GITHUB_TOKEN no lo hacen) y ci.yml ignora content/**.
+# Sin secretos: usa el GITHUB_TOKEN del propio repo.
+# - Error real (fuente caída, formato cambiado, pruebas o build fallidos): no publica y GitHub avisa por email.
+# - Fuente desactualizada (no publicó su semana): se informa en el resumen, sin marcar error.
+# GitHub puede demorar los horarios programados algunos minutos en momentos de mucha carga.
+# Para apagarlo: GitHub → Actions → "Agenda diaria (03:30)" → "Disable workflow".
+name: Agenda diaria (03:30)
+
+on:
+  schedule:
+    - cron: '30 6 * * *'
+    # Segunda pasada los lunes a las 18:00 (21:00 UTC): el lunes a la madrugada Turismo BA todavía muestra la semana
+    # que terminó el domingo (pasó el 16 y el 30 de noviembre de 2026). Si ya estaba al día, no cambia nada.
+    - cron: '0 21 * * 1'
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: agenda
+  cancel-in-progress: false
+
+jobs:
+  importar:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-node@v5
+        with:
+          node-version-file: .nvmrc
+          cache: npm
+      - run: npm ci
+      - name: Importar agenda y aplicar el Quality Gate
+        run: npm run import:agenda
+      - name: Verificar (pruebas y build)
+        run: |
+          npm test
+          npm run build
+      - name: Publicar si hubo cambios
+        id: publicar
+        run: |
+          archivos="content/events.json content/curated-events.json src/escapadas/escapadas.ts content/curaduria"
+          git add -A -- $archivos
+          if git diff --cached --quiet; then
+            echo "Sin cambios en la agenda."
+            exit 0
+          fi
+          git config user.name "hagamos-agenda-bot"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git commit -m "Agenda: $(node -p "require('./content/events.json').length") de fuentes abiertas y $(node -p "require('./content/curated-events.json').length") curadas, gate aplicado ($(date -u +%F))"
+          # Si alguien publicó algo mientras corría, se suma sin pisarlo.
+          git pull --rebase origin main
+          git push
+          echo "publicado=si" >> "$GITHUB_OUTPUT"
+      - name: Avisar a IndexNow
+        if: steps.publicar.outputs.publicado == 'si'
+        # Usa el sitemap del build de este job (dist/), sin esperar el deploy: los buscadores pasan después.
+        run: node scripts/indexnow.mjs --dist || echo "::warning::IndexNow no respondió; lo reintenta buscadores.yml a las 10:30."
+      - name: Resumen de fuentes
+        run: |
+          node -e "
+            const r = require('./importer-report.json');
+            for (const s of r.sources) {
+              if (!s.ok) console.log('::error::' + s.name + ': ' + s.error);
+              else if (s.stale) console.log('::notice::' + s.name + ' no publicó la semana actual; no se sumaron actividades nuevas de esa fuente.');
+            }
+            process.exit(r.sources.some((s) => !s.ok) ? 1 : 0);
+          "

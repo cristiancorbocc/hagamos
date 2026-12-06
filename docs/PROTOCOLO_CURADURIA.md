@@ -49,7 +49,9 @@ se rellena con algo dudoso.
 3. **Días y horarios concretos** tal como los publica la fuente (para escapadas permanentes: días de apertura del
    atractivo principal, si la fuente los da; si no los da, se dice "consultá en la fuente").
 Costo: **no es requisito** (dueño, 06/12/2026: "no me interesan los costos"). Si la fuente dice gratis o entrada
-libre, se marca `free: true` / GRATIS; si no, no se busca ni se anota el precio.
+libre, se marca `free: true` / GRATIS; si no, no se busca ni se anota el precio. Desde el 07/12 el Quality Gate de
+la agenda (`src/events/qualityGate.ts`) pide además `pago: true` cuando la fuente cobra entrada (sin monto): sin
+`free` ni `pago`, el plan se descarta. Escapadas no lo piden.
 
 ## Deduplicación
 Antes de sumar, buscar el nombre y el lugar en: `content/events.json`, `content/curated-events.json`,

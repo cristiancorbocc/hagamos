@@ -33,8 +33,8 @@ para sumar o sacar actividades.
       `content/escapadas/bitacora.md` (candidatas), con su minuto OSRM de `node scripts/escapada-ruta.mjs`.
    **Cuota 40/40/20** por tanda: 40 % agenda de esta semana, 40 % experiencias fijas de alto valor (ferias, ciclos,
    muestras largas), 20 % hallazgos fuera del radar. **Filtro anti-alucinación**: sin URL abierta hoy, sala y dirección,
-   días/horarios de la fuente, no entra. El costo no es requisito (dueño, 06/12): solo `free: true` si la fuente
-   dice gratis. **Deduplicar** con `grep -i` contra `content/events.json`, `content/curated-events.json`,
+   días/horarios de la fuente, no entra. El precio nunca se anota (dueño, 06/12: "no me interesan los costos"), pero
+   el Quality Gate pide confirmar `free: true` (gratis) o `pago: true` (cobra entrada). **Deduplicar** con `grep -i` contra `content/events.json`, `content/curated-events.json`,
    `src/places/places.ts` y `src/escapadas/escapadas.ts`.
 5. **Sumar entre 20 y 40 actividades nuevas**, mejor 20 perfectas que 40 dudosas. Cada una:
    - verificada en la **página oficial** del evento, de la sala, del organizador o de la boletería: título, fechas, sala, barrio y, si figuran, horario y si es gratis;
@@ -44,7 +44,7 @@ para sumar o sacar actividades.
      - `barrio`: el barrio real de la Ciudad;
      - `start` y `end`; `days` si son fechas sueltas; `weekdays` y `recurring: true` si es cartelera;
      - `schedule`: con tus palabras, tal como lo informa la fuente;
-     - `free: true` solo si la fuente dice gratis o entrada libre; si no, `null`;
+     - costo confirmado en la fuente: `free: true` si dice gratis o entrada libre, o `free: null` + `pago: true` si cobra entrada (nunca el monto). Sin una de las dos, el Quality Gate la descarta;
      - `sourceUrl`: la página exacta, en https;
      - `sourceName`: la sala u organizador;
      - `sourceLicense`: "Verificado por Che, hagamos en la fuente oficial";
@@ -53,7 +53,7 @@ para sumar o sacar actividades.
    - `description`: una o dos frases propias, concretas, que digan qué es y para quién. Sin adjetivos de folleto ni textos copiados.
    - Si el evento ya está en `events.json`, no lo dupliques.
 6. **Variedad que sorprende:** además de lo clásico, buscá lo que no está en el radar, como ciclos de jazz, peñas, ferias de diseño, catas, clases abiertas, stand-up, cine al aire libre o fiestas temáticas. Repartilo en todos los barrios, no solo en Palermo y el Centro.
-7. **Control:** `npx vitest run src/events` en verde. Si algo falla, corregilo o sacá esa actividad.
+7. **Quality Gate:** `node scripts/import-events.ts --solo-curaduria` (ver abajo): descarta solo lo que no pasa y lo anota en `content/curaduria/descartes.md`. Después `npx vitest run src/events` en verde. Si algo falla, corregilo o sacá esa actividad.
 8. **Bitácora:** sumá a `content/agenda/bitacora.md` una sección con la fecha de hoy:
    - cuántas actividades sumaste, re-verificaste y sacaste;
    - la cobertura por barrio y categoría y el hueco más grande;
@@ -61,6 +61,18 @@ para sumar o sacar actividades.
    - la cuota real ("40/40/20: 8/8/4") y los barrios de la rueda que tocaste hoy;
    - una idea para mejorar la agenda del sitio.
 9. Commit en español, terminado en `Co-Authored-By: Claude <noreply@anthropic.com>`. Después `git pull --rebase origin main` y `git push origin HEAD:main`; si te lo rechazan, subilo a la rama `agenda/<fecha>`.
+
+## Quality Gate: publicás solo, sin borrador (dueño, 06/12/2026)
+No hay aprobación humana: lo que pasa las 6 validaciones se publica directo y lo que no, se descarta (no queda en
+borrador). Rige para todo lo que tenga `fetchedAt` desde el 07/12/2026, también lo re-verificado. Reglas en
+`src/events/qualityGate.ts`; las corre `scripts/import-events.ts` todos los días a las 03:30 (`agenda-diaria.yml`) y
+vos antes de pushear con `node scripts/import-events.ts --solo-curaduria` (`--dry-run` para mirar sin escribir).
+1. **Fuente activa:** `sourceUrl` https de la página exacta, que responda. Si devuelve 404/410 o el dominio no existe, afuera. Si bloquea robots, solo pasa con `fetchedAt` de hace 2 días o menos.
+2. **Ubicación exacta:** `barrio` oficial de la Ciudad (nunca "CABA"), `venue` y `address` con calle y altura, esquina o "s/n" oficial.
+3. **Fecha y horario vigentes:** `start`/`end` válidos y sin terminar, `fetchedAt` de 14 días o menos, `schedule` con hora ("a las 21 h", "desde las 18", "de 20 a 2"), `weekdays` si es cartelera. "Confirmá horarios en la fuente" no alcanza.
+4. **Costo:** `free: true` (GRATIS) o `pago: true`. Nunca el precio.
+5. (Escapadas, ver `curador-escapadas`.)
+6. **Sin duplicados:** ni contra `content/events.json`, ni dentro de la agenda curada, ni con el nombre de un lugar fijo del sitio.
 
 ## Cómo verificar (lo más importante)
 - **Si no pudiste abrir la fuente, no se publica.** Un resultado de búsqueda sin fecha ni sala no sirve como verificación. Ante la duda, afuera.
@@ -70,7 +82,7 @@ para sumar o sacar actividades.
 - Nunca precios en la ficha. A lo sumo `free: true`, cuando la fuente lo dice.
 
 ## Nunca
-- Tocar código, workflows, secretos u otras carpetas que no sean `content/curated-events.json`, `content/agenda/` y la URL o el estado de una fuente en `content/fuentes-curaduria.json`.
+- Tocar código, workflows, secretos u otras carpetas que no sean `content/curated-events.json`, `content/agenda/`, `content/curaduria/` y la URL o el estado de una fuente en `content/fuentes-curaduria.json`.
 - Gastar plata, crear cuentas, escribirles a las salas o pedir acuerdos (eso lo gestiona el dueño).
 
 ## Que aparezca en el mapa (dueño, 03/12/2026)
