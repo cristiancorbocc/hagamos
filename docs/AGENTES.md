@@ -16,7 +16,7 @@ sube arriba de todo lo que necesita al dueño (las líneas con 👤).
 | 06:00 | Robot guardián | GitHub Actions (`guardian.yml`) | Recorre todo www.chehagamos.com: páginas, links, imágenes, fuentes | `content/guardian/latest.json` y `reporte.md` |
 | 06:30 | Agente guardián (`guardian-sitio`) | Nube | Arregla lo que encontró el robot y hace un control por día | `content/guardian/bitacora.md` |
 | 09:00 | Mejora diaria | Nube | Lugares de todas las categorías y barrios, fotos, revisión diaria de diseño UX/UI, una mejora y el blog (con las prioridades del analista) | `DECISIONS.md` |
-| 10:00 cada 48 h | Analista de SEO y GEO (`analista-seo-geo`) | Nube | Lee Search Console y Analytics y arma la lista de prioridades | `content/seo/prioridades.md` |
+| 10:00 diario | Analista de SEO y GEO (`analista-seo-geo`) | Nube | Auditoría técnica (`check-seo.mjs`), Search Console, GEO; mejora y publica solo (ver `docs/SEO_GEO.md`) | `content/seo/prioridades.md`, `content/seo/auditoria.md` |
 | Lunes | Resumen semanal | GitHub Actions (`semanal.yml`) | Junta visitas, redes y lo de cada agente | `content/semanal/` + email |
 
 Cada agente publica solo si `npm run check` da verde. Si no, descarta sus cambios y lo anota.
@@ -65,14 +65,14 @@ Tres áreas, un responsable por tarea. Si dos agentes podrían hacer lo mismo, m
 | **Producto (web)** | Rutina "mejora diaria" | Nube, 09:00 | Lugares, fotos, UX, blog, código nuevo | Agenda y redes |
 | | `curador-agenda` | Nube, 08:00 | `content/curated-events.json` (agenda investigada) | Código |
 | | `curador-escapadas` | Nube, 12:00 | `src/escapadas/escapadas.ts` (sección Escapadas) | El resto del código |
-| | `analista-seo-geo` | Nube, lun y jue | Prioridades (`content/seo/prioridades.md`) y títulos/descripciones de páginas existentes | Páginas nuevas (las hace la mejora diaria) |
+| | `analista-seo-geo` | Nube, diario 10:00 | Prioridades, auditoría técnica, títulos/descripciones, enlaces internos y huérfanas de páginas existentes | Páginas nuevas (las hace la mejora diaria) |
 | | Robots de GitHub | Actions | Agenda importada y Quality Gate (diario 03:30), analytics, avisos a buscadores, resumen semanal | — |
 | **Seguridad y salud** | `guardian-sitio` (+ robot de las 06:00) | Nube, 06:30 | Lo roto en producción **y la seguridad** (control previo, cabeceras, dependencias, secretos) | Funciones nuevas |
 | | CI (`ci.yml`) | Cada push | Check completo, `npm run seguridad`, revisión visual y Lighthouse | — |
 
 ### Superposiciones que había y cómo quedan
-- **Analista vs. mejora diaria** (los dos tocaban SEO): el analista decide y solo ajusta títulos y descripciones de
-  páginas que ya existen; las páginas y guías nuevas las construye la mejora diaria con `geo-aeo-architect`.
+- **Analista vs. mejora diaria** (los dos tocaban SEO): el analista decide y mejora páginas que ya existen (títulos,
+  descripciones, enlaces internos, huérfanas y contenido corto); las páginas y guías nuevas las construye la mejora diaria con `geo-aeo-architect`.
 - **Diseño vs. edición** (los dos revisaban el video): diseño aprueba el cuadro fijo; edición, la versión animada y el
   audio. Nadie renderiza un video con una placa sin aprobar.
 - **Guardián vs. mejora diaria** (los dos tocan código): el guardián solo arregla lo roto y la seguridad; no suma

@@ -18,8 +18,7 @@ Horas de Buenos Aires (UTC−3).
 | 06:30 | Agente guardián (arregla lo roto) | Rutina nube `trig_01FbqQKzyR4YvgwYDAL3GqXv` | `content/guardian/bitacora.md` |
 | 08:00 | Reporte diario | Actions `reporte-diario.yml` | `content/` |
 | 09:00 | Mejora diaria: lugares (todas las categorías, todos los barrios), fotos, revisión de diseño UX/UI, blog, 3 propuestas | Rutina nube `trig_01N918exM2aYCrsZiMxYGNNM` | `DECISIONS.md`, `context/product-roadmap-log.md` |
-| 10:00 cada 48 h | Analista SEO/GEO | Rutina nube `trig_0198rWHC3DmnDLxdpXJL9WSo` | `content/seo/prioridades.md` |
-| 10:00 cada 48 h | Medir quick wins de SEO y `/planes` y probar otra variante de título si no se movieron | Analista SEO/GEO (misma rutina) | `src/seo/quickWins.ts`, `content/seo/prioridades.md` |
+| 10:00 diario | Analista SEO/GEO: auditoría técnica (`check-seo.mjs --reporte`), quick wins, `/planes`, GEO; mejora y publica solo | Rutina nube `trig_0198rWHC3DmnDLxdpXJL9WSo` | `content/seo/prioridades.md`, `content/seo/auditoria.md` |
 | Cada build (mín. 03:30 diario) | Landings `/planes/<barrio>-<intención>` (4+ planes), fecha real en hoy/finde/gratis, `llms.txt`, sitemap | `agenda-diaria.yml` (publica aunque no haya cambios) | `dist/` |
 | 10:30 | Avisar a buscadores (IndexNow) | Actions `buscadores.yml` | — |
 | 08:00, 10:30, 12:30, 15:30, 17:30, 18:30, 20:30, 22:00 | Publicar en IG, FB, TikTok y YouTube | Actions `redes.yml` (cron + Worker `infra/reloj-redes`) | `content/social/publicado/`, `datos/` |
@@ -29,6 +28,7 @@ Horas de Buenos Aires (UTC−3).
 
 ## Cambios recientes (lo último arriba)
 
+- 06/12 (noche): SEO/GEO diario con estándar máximo: analista SEO/GEO todos los días (antes cada 48 h); `scripts/check-seo.mjs` en `npm run check` (título, descripción, canonical, un h1, duplicados, links rotos, sitemap; avisos de huérfanas y contenido corto en `content/seo/auditoria.md`); 52 páginas huérfanas → 0 (el mes enlaza todas sus actividades y fechas especiales, /ideas enlaza todas las ideas); fuera del build las actividades sin funciones por delante. Todo el sistema documentado en `docs/SEO_GEO.md`.
 - 06/12 (noche): **plantilla de video APROBADA por el dueño** y en producción (`ESTILO_NUEVO_APROBADO = true`; rige
   desde la tanda del 08/12, ninguna pieza ya armada trae voz). Elena es la voz principal y Tomás sale en un 20 %
   (sorteo fijo por pieza, para A/B). Gancho con golpe: arranca con "¿"/"¡", de un tirón a +9 %/+6 Hz/+10 %, 500 ms

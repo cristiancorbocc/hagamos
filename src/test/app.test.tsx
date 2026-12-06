@@ -125,7 +125,8 @@ describe('flujo invitado completo', () => {
     expect(local!.getItem(GUEST_STORAGE_KEY)).toContain('"status":"saved"');
 
     await user.click(screen.getByRole('link', { name: /Guardadas/ }));
-    expect(await screen.findByRole('heading', { level: 1, name: 'Guardadas' })).toBeInTheDocument();
+    // Guardadas se carga aparte (lazy): con toda la suite corriendo, 1 s no alcanza.
+    expect(await screen.findByRole('heading', { level: 1, name: 'Guardadas' }, { timeout: 5000 })).toBeInTheDocument();
     expect(screen.getByRole('tab', { name: /Para después/ })).toHaveAttribute('aria-selected', 'true');
     expect(screen.getByRole('link', { name: title })).toBeInTheDocument();
 

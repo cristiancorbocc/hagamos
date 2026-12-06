@@ -3514,6 +3514,14 @@ h3,
   border-bottom: 0;
 }
 
+/* Resto de las actividades del mes: plegado, pero en el HTML (los buscadores las ven). */
+.month-more summary {
+  cursor: pointer;
+  color: var(--accent);
+  font-weight: 600;
+  margin: var(--s2) 0;
+}
+
 /* ---------- Páginas de lugar y de barrio ---------- */
 
 .breadcrumbs ol {

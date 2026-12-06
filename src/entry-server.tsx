@@ -44,7 +44,7 @@ ssrComponents.Quiz = QuizPage;
 ssrComponents.Recorridos = RecorridosPage;
 ssrComponents.Escapadas = EscapadasPage;
 import { AVAILABLE_MISSIONS } from './content/catalog';
-import { AGENDA_EVENTS, whenRange } from './events/agenda';
+import { AGENDA_EVENTS, occursBetween, whenRange } from './events/agenda';
 import './events/agendaData';
 import { addDays, inWindow, todayInBuenosAires } from './events/importer';
 import { WEEKEND_FEED_PATH, weekendFeed } from './events/calendar';
@@ -64,7 +64,8 @@ export function renderPage(path: string): string {
 }
 
 /** Solo actividades vigentes el día del build: Google no debe recibir eventos terminados. */
-export const CURRENT_EVENTS = AGENDA_EVENTS.filter((e) => inWindow(e, todayInBuenosAires()));
+// Y con alguna función por delante: una obra de sábados que termina el martes ya no tiene fecha útil.
+export const CURRENT_EVENTS = AGENDA_EVENTS.filter((e) => inWindow(e, todayInBuenosAires()) && occursBetween(e, todayInBuenosAires(), e.end));
 
 /** Calendario para suscribirse: planes gratis del próximo finde (ruta → contenido .ics). */
 export function weekendFeedFile(): [string, string] {

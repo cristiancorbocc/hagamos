@@ -2,6 +2,7 @@ import { PageHeading } from '../components/PageHeading';
 import { AGENDA_EVENTS, agendaPath, displayTitle, formatDates } from '../events/agenda';
 import { CATEGORY_INFO, categoryPath, groupByCategory } from '../events/categories';
 import { todayInBuenosAires, type AgendaEvent } from '../events/importer';
+import { fechasCercanas } from '../events/fechas';
 import { monthEvents, monthName, monthPath, monthsFor, monthSummary } from '../events/month';
 import { eventPhoto } from '../photos/eventPhoto';
 import { Link } from '../router';
@@ -36,7 +37,10 @@ export function MonthPage({ ym, events = AGENDA_EVENTS, now }: { ym: string; eve
   const summary = monthSummary(events, ym, today);
   const soon = list.slice(0, 6);
   const free = list.filter((e) => e.free === true).slice(0, 6);
-  const groups = groupByCategory(list).filter((g) => !/^otr/i.test(CATEGORY_INFO[g.category]?.label ?? ''));
+  // Todas las categorías (también "Otros"): cada actividad del mes queda enlazada desde acá, así ninguna página
+  // de actividad queda huérfana para los buscadores (scripts/check-seo.mjs lo controla).
+  const groups = groupByCategory(list);
+  const fechas = fechasCercanas(today).filter((x) => x.date.slice(0, 7) === ym);
   const other = ym === current ? next : current;
 
   return (
@@ -114,9 +118,39 @@ export function MonthPage({ ym, events = AGENDA_EVENTS, now }: { ym: string; eve
                 </li>
               ))}
             </ul>
+            {g.events.length > PER_CATEGORY && (
+              <details className="month-more">
+                <summary>
+                  Ver {g.events.length - PER_CATEGORY} más de {(CATEGORY_INFO[g.category]?.label ?? g.category).toLowerCase()}
+                </summary>
+                <ul className="link-list">
+                  {g.events.slice(PER_CATEGORY).map((e) => (
+                    <li key={e.id}>
+                      <Link to={agendaPath(e.id)}>{displayTitle(e.title)}</Link>
+                      <span className="link-list-meta"> · {formatDates(e, today)}</span>
+                    </li>
+                  ))}
+                </ul>
+              </details>
+            )}
           </section>
         );
       })}
+
+      {fechas.length > 0 && (
+        <section className="home-city" aria-labelledby="mes-fechas">
+          <h2 id="mes-fechas" className="section-title">
+            Fechas especiales de {name}
+          </h2>
+          <ul>
+            {fechas.map(({ fecha }) => (
+              <li key={fecha.slug}>
+                <Link to={`/agenda/${fecha.slug}`}>Qué hacer {fecha.name.startsWith('el ') ? fecha.name : `en ${fecha.name}`} en Buenos Aires</Link>
+              </li>
+            ))}
+          </ul>
+        </section>
+      )}
 
       <section className="home-city" aria-labelledby="mes-guias">
         <h2 id="mes-guias" className="section-title">

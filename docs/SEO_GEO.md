@@ -1,0 +1,53 @@
+# SEO y GEO de Che, hagamos: cómo funciona todo
+
+Fuente de verdad del sistema de tráfico orgánico (Google, Bing y respuestas de IAs). Actualizado el 06/12/2026.
+Palabra del dueño: "SEO y GEO son optimizaciones diarias que ya tenés que conocer. Máximos estándares." Todo lo de
+acá corre solo: **no se le pregunta nada al dueño sobre SEO ni GEO** (solo plata, cuentas o mensajes).
+
+## 1. Qué corre solo y cuándo (hora de Buenos Aires)
+
+| Cuándo | Qué | Dónde | Deja rastro en |
+|---|---|---|---|
+| 03:30 diario | Importa la agenda, aplica el Quality Gate y **publica siempre** (commit vacío si no hubo cambios): las páginas con fecha se rehacen todos los días | `.github/workflows/agenda-diaria.yml` | `content/events.json`, deploy de Cloudflare |
+| 04:30 diario | Baja GA4 y Search Console | `.github/workflows/analytics-diario.yml` | `content/analytics/latest.json` |
+| 10:00 diario | **Analista SEO/GEO**: auditoría técnica, datos de Search Console, control GEO, mejoras y publicación | Rutina nube `trig_0198rWHC3DmnDLxdpXJL9WSo` (rol: `.claude/agents/analista-seo-geo.md`) | `content/seo/prioridades.md`, `content/seo/auditoria.md` |
+| 10:30 diario | Avisa todas las URLs del sitemap a IndexNow (Bing, Yandex…) | `.github/workflows/buscadores.yml` | — |
+| Cada push a `main` | `npm run check` (incluye `npm run seo`) + deploy | `ci.yml` + Cloudflare Pages | — |
+
+## 2. Piezas del sitio
+
+| Pieza | Archivos | Regla |
+|---|---|---|
+| Títulos, descripciones, JSON-LD, sitemap | `src/seo/meta.ts` | Título ≤70 con la marca, descripción ≤160, siempre BreadcrumbList |
+| Quick wins de Search Console | `src/seo/quickWins.ts` | Título por lugar con la búsqueda exacta; solo datos de la ficha. Lo itera el analista |
+| Títulos de actividades | `eventSeoTitles` en `meta.ts` | "Obra en Sala: fechas y horarios" |
+| Hoy / finde / gratis con fecha | `datedLanding` en `src/events/landings.ts` | Fecha real en título y h1; atajos `/hoy`, `/finde`, `/gratis` (canonical a la de la agenda) |
+| Planes por barrio | `src/planes/planes.ts`, `src/pages/PlanesPage.tsx` | `/planes/<barrio>-<gratis\|lluvia\|con-chicos\|de-noche>` solo con **4+ planes reales** (`MIN_PLANES`, nunca bajarlo). Índice `/planes`, links desde cada barrio y `/lugares` |
+| Página del mes | `src/pages/MonthPage.tsx` | Enlaza **todas** las actividades del mes y sus fechas especiales (nada huérfano) |
+| Actividades publicadas | `CURRENT_EVENTS` en `src/entry-server.tsx` | Solo vigentes y con alguna función por delante |
+| Tablas comparativas | `src/components/DataTable.tsx`, `src/blog/glance.ts`, `EscapadasPage.tsx` | Datos duros sin precio ni horario; guías sin tabla propia muestran "De un vistazo" |
+| GEO para IAs | `llmsTxt` en `meta.ts` → `dist/llms.txt`; `src/seo/markdown.ts` → `/blog/*.md`, `/llms-full.txt`; `/api/*.json` | Se generan en cada build (no van en `public/`) |
+| Compartir y retención | `placeWhatsappText`, `eventWhatsappText`, `src/components/CombineNearby.tsx`, `src/places/nearby.ts` | WhatsApp con nombre, barrio, GRATIS o "confirmalo", horario de la fuente y link con UTM; 1-2 lugares a ≤15 min a pie |
+
+## 3. Controles automáticos
+
+- `npm run seo` (`scripts/check-seo.mjs`, dentro de `npm run check`). **Frena** si hay: título o descripción faltante
+  o fuera de largo, canonical mal puesto, más o menos de un h1, títulos repetidos, links internos rotos, o páginas del
+  sitemap que no existen o están en noindex. **Avisa** (no frena): páginas huérfanas, contenido corto (<150 palabras),
+  descripciones repetidas, imágenes sin alt. `--reporte` escribe `content/seo/auditoria.md`.
+- `npm run jsonld` (datos estructurados según las reglas de Google), `npm run size` (peso), `npm run idioma` y
+  `npm run ortografia`.
+- Tests: `src/planes/planes.test.ts`, `src/seo/meta.test.ts`, `src/blog/quality.test.ts`.
+
+## 4. El estándar (lo aplica el analista todos los días)
+
+Una búsqueda por página; respuesta directa en 25-70 palabras; fechas visibles; FAQ visible = FAQ del JSON-LD;
+3+ links internos por página y las nuevas enlazadas desde su hub el mismo día; tablas con datos duros; nada inventado
+ni generado en masa sin valor. Detalle completo en `.claude/agents/analista-seo-geo.md` y la skill `hagamos-seo-geo`.
+
+## 5. Para cambiar algo
+
+- Una intención nueva de `/planes`: una entrada en `INTENCIONES` (`src/planes/planes.ts`) con filtro de datos reales.
+- Un título de lugar por datos: `src/seo/quickWins.ts`.
+- La cadencia o el prompt del analista: la rutina `trig_0198rWHC3DmnDLxdpXJL9WSo` (claude.ai/code/routines) y su rol.
+- Historial de decisiones: `DECISIONS.md` (sección "Tráfico orgánico" y "SEO/GEO diario").

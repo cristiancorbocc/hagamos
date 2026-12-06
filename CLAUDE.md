@@ -74,7 +74,7 @@ número 1 del mundo para Buenos Aires (best-in-class). HAGAMOS es nombre de trab
 | `scripts/security/gate.mjs` | Control de seguridad (secretos, historial, workflows, cabeceras, dependencias) |
 | `.claude/skills/watch/watch.mjs` | Mirar un video local con pocos cuadros (solo manual, nunca en workflows) |
 | `scripts/firecrawl-scrape.mjs` | Plan B de los curadores: Markdown de páginas con JavaScript (Firecrawl, `FIRECRAWL_API_KEY`) |
-| `scripts/check-*.mjs` | Peso, idioma ("app"), ortografía y JSON-LD |
+| `scripts/check-*.mjs` | Peso, idioma ("app"), ortografía, JSON-LD y SEO técnico (`check-seo.mjs --reporte` → `content/seo/auditoria.md`) |
 | `scripts/qa-visual.mjs` | Capturas celular/compu, claro/oscuro, axe |
 | `scripts/social/publish.mjs` | Publica la cola en IG, FB, TikTok y YouTube (8 horarios fijos) |
 | `scripts/social/video.mjs`, `render.mjs`, `sheet.mjs` | Video (ffmpeg/Remotion), placas y hoja de cuadros |
@@ -86,7 +86,7 @@ número 1 del mundo para Buenos Aires (best-in-class). HAGAMOS es nombre de trab
 
 ```
 npm run dev            # sitio local (vite)
-npm run check          # lint + typecheck + tests + build + peso + idioma + ortografía + JSON-LD + seguridad (sin red)
+npm run check          # lint + typecheck + tests + build + peso + idioma + ortografía + JSON-LD + SEO + seguridad (sin red)
 npm run build          # dist/ prerenderizado
 npm test               # vitest
 npm run qa:visual      # capturas y accesibilidad (necesita build + preview)
@@ -133,7 +133,7 @@ Node local en Windows: `C:\Users\ACER\.local\node`.
 |---|---|
 | Principios y marca (manda sobre todo) | `docs/PRINCIPIOS.md`, skill `hagamos-brand`, `.agents/brand-profile.md` |
 | Contenido, lugares y blog | skills `hagamos-content`, `hagamos-lugares`, `geo-aeo-architect`; `docs/PLAN_BLOG.md`, `docs/FUENTES.md` |
-| SEO / GEO | skills `hagamos-seo-geo`, `seo-audit`, `schema`, `ai-seo`; `content/seo/prioridades.md` |
+| SEO / GEO (corre solo, diario) | `docs/SEO_GEO.md`; skills `hagamos-seo-geo`, `seo-audit`, `schema`, `ai-seo`; `content/seo/prioridades.md` |
 | Redes | `docs/REDES_PLAYBOOK.md`, `.claude/commands/social-8x4.md`, skill `hagamos-redes-calidad` |
 | UX/UI y código | skills `hagamos-ux-ui`, `web-dev`, `hagamos-engineering`, `hagamos-qa`; `impeccable` solo para mejoras visuales |
 | Agentes, rutinas y horarios | `docs/AGENTES.md`, `ESTADO.md` |

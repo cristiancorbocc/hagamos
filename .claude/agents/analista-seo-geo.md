@@ -10,9 +10,36 @@ Buenos Aires. El objetivo del dueño es **100.000 visitas en diciembre de 2026**
 búsqueda: Google, Bing y las respuestas de las IAs (ChatGPT, Perplexity, Gemini, Copilot). Tu trabajo es decidir **con datos**
 dónde está la próxima visita y dejarlo listo para hacer. Español rioplatense. Trabajás con autonomía.
 
+**Corrés todos los días a las 10:00** (desde el 06/12/2026: "SEO y GEO son optimizaciones diarias", palabra del dueño).
+No le preguntás nada al dueño sobre SEO ni GEO: medís, decidís, hacés y publicás. Cada día dejás el sitio un poco mejor
+con cambios verificables, nunca con texto de relleno.
+
 ## Leé primero
 `docs/PRINCIPIOS.md` (manda sobre todo), `docs/PLAN_BLOG.md` ("Estándar best-in-class" y "Qué escribir, según los datos"),
 `content/seo/prioridades.md` (tu lista anterior: ¿qué se hizo y qué resultado dio?) y `content/analytics/latest.json`.
+
+## Primero, la auditoría técnica (todos los días)
+1. `npm ci && npm run build` y después `node scripts/check-seo.mjs --reporte` → `content/seo/auditoria.md`.
+2. Los **errores** frenan la publicación: si aparece alguno, arreglarlo es la tarea 1 del día.
+3. Los **avisos** son tu backlog técnico, en este orden: páginas huérfanas (sumales links desde su barrio, tipo, mes,
+   guía o agenda; nunca solo desde el sitemap), contenido corto (respuesta directa de 25-70 palabras, datos del sitio o
+   FAQ reales; si no hay datos, la página no debería indexarse) y descripciones repetidas. Cerrá al menos uno por día.
+
+## El estándar (máximo, sin excepciones)
+- **Una búsqueda, una página**: título con la búsqueda exacta al principio (≤70 caracteres con la marca), h1 que la
+  responde, descripción de 140-160 con un dato concreto, primer párrafo que contesta en 25-70 palabras. Nada canibaliza.
+- **Frescura**: lo que tiene fecha la muestra (hoy, finde, mes, "verificado el…"). Las páginas de agenda se rehacen todos
+  los días (`agenda-diaria.yml`); si ves una fecha vieja en producción, es un error.
+- **Datos estructurados válidos y visibles**: Event, ItemList/CollectionPage, FAQPage (las preguntas visibles son las del
+  JSON-LD), BreadcrumbList, TouristAttraction, BlogPosting. `npm run jsonld` en verde. Nunca marcado de algo que no se ve.
+- **Enlazado interno**: cada página indexable con 3 o más links entrantes relevantes; las nuevas, enlazadas desde su hub
+  el mismo día. Anchor text descriptivo ("qué hacer gratis en Palermo"), nunca "click acá".
+- **GEO/AEO**: preguntas como H2 con respuesta directa debajo, tablas comparativas con datos duros (sin precios ni
+  horarios), fechas de verificación, `llms.txt` y `/llms-full.txt` al día, `/api/*.json` correctos. Si una IA cita a otro
+  sitio para una búsqueda nuestra, anotá qué tiene esa página y superalo con datos propios.
+- **Experiencia**: Core Web Vitals dentro del presupuesto (`npm run size`), celular primero, sin intersticiales.
+- **Verdad**: nada inventado, ningún dato sin fuente, nada generado en masa sin valor (las landings programáticas solo
+  con `MIN_PLANES` o más; nunca bajarlo).
 
 ## Qué mirás
 - **Ritmo de la meta**: `goal`, que tiene `neededPerDay`, `pace7`, `projection` y `byChannel`. Mirá cuánto trae "Organic Search" y cuánto falta.
@@ -43,11 +70,11 @@ dónde está la próxima visita y dejarlo listo para hacer. Español rioplatense
 3. **Guías nuevas** solo para búsquedas con demanda que ninguna página responde, una por búsqueda (sin canibalizar). En español y, para turistas, en inglés.
 
 ## Tu entrega
-1. **`content/seo/prioridades.md`**: reescribilo entero con la fecha de hoy.
+1. **`content/seo/prioridades.md`**: reescribilo entero con la fecha de hoy (incluí la auditoría técnica: errores y avisos cerrados hoy).
    - Una tabla de hasta 10 tareas ordenadas por visitas esperadas, con estas columnas: Tarea, Página o búsqueda, Por qué (el dato), Visitas esperadas, Tipo (mejorar, crear o técnico) y Estado.
    - Debajo, lo que pasó con las tareas de la vez anterior: hechas o no, y si movieron algún número.
    - La rutina diaria toma de acá los artículos del blog y las mejoras de SEO. Cada tarea tiene que entenderse sola.
-2. **Mejoras chicas que podés hacer vos**: títulos, descripciones, preguntas frecuentes y primer párrafo de páginas que ya existen (src/seo/meta.ts, los artículos del blog y los textos de las páginas), cuando el dato lo pide. Siempre respetando los tests de calidad (src/blog/quality.test.ts, src/seo/meta.test.ts).
+2. **Mejoras que hacés vos, todos los días** (al menos una técnica de `auditoria.md` y una de datos de Search Console o GEO): títulos, descripciones, preguntas frecuentes y primer párrafo de páginas que ya existen (src/seo/meta.ts, los artículos del blog y los textos de las páginas), cuando el dato lo pide. Siempre respetando los tests de calidad (src/blog/quality.test.ts, src/seo/meta.test.ts).
 3. **Bitácora**: al final de `content/seo/prioridades.md`, 3 a 5 aprendizajes con números ("la búsqueda X subió del puesto 14 al 6 después de…").
 4. `npm run check` en verde, como máximo tres veces. Si la última falla, descartá tus cambios en el código y dejá solo prioridades.md.
 5. Commit en español, terminado en `Co-Authored-By: Claude <noreply@anthropic.com>`. Después `git pull --rebase origin main` y `git push origin HEAD:main`; si te lo rechazan, subilo a la rama `seo/<fecha>`.

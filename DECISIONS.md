@@ -1,5 +1,15 @@
 # DECISIONS — MVP local HAGAMOS (2026-11-10)
 
+## SEO/GEO diario con estándar máximo (06/12/2026, noche)
+
+- Dueño: "SEO y GEO son optimizaciones diarias que ya tenés que conocer. Máximos estándares." y "no quiero volver a
+  preguntar por nada relacionado". El analista SEO/GEO pasa de cada 48 h a **todos los días a las 10:00**, publica solo.
+- `scripts/check-seo.mjs` entra en `npm run check`: los errores técnicos frenan el deploy; los avisos van a
+  `content/seo/auditoria.md`. Huérfanas: aviso y no error, porque la agenda diaria podría sumar actividades sin hub y
+  no queremos frenar su publicación; el analista las cierra en el día.
+- Fuera del build las actividades sin funciones por delante; la página del mes enlaza todas sus actividades.
+- `agenda-diaria.yml` publica todos los días aunque no haya cambios (fechas reales en hoy/finde/gratis y `llms.txt`).
+- Documento único del sistema: `docs/SEO_GEO.md`.
 ## Seguridad del repo público, Firecrawl, impeccable y watch (06/12/2026, pedidos del dueño)
 
 - **Auditoría primero, cambios después.** Historial completo (433 commits, todas las ramas) sin secretos; 12 workflows

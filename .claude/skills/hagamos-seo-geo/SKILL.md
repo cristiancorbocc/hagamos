@@ -28,6 +28,8 @@ concreta ("pizzerías en Buenos Aires", "dónde bailar tango") y no compite con 
 `content/analytics/latest.json` → `searchConsole` (búsquedas, páginas, casi top 10, CTR bajo). Prioridades en
 `content/seo/prioridades.md`. Cambios chicos de título y descripción se hacen directo; páginas nuevas, con datos.
 
+Mapa completo del sistema (rutinas, piezas, controles, estándar): `docs/SEO_GEO.md`.
+
 ## Páginas programáticas (06/12/2026)
 - `/planes/<barrio>-<intención>` (gratis, lluvia, con-chicos, de-noche) en `src/planes/planes.ts`: lugares de la guía +
   agenda de 30 días del barrio. **Solo se publican con 4 planes o más** (`MIN_PLANES`); si no, no existen. Nuevas
@@ -39,4 +41,5 @@ concreta ("pizzerías en Buenos Aires", "dónde bailar tango") y no compite con 
 - Guías sin tabla propia muestran "De un vistazo" automática (`src/blog/glance.ts`) con los lugares que recomiendan.
 
 ## Control
+- `npm run seo` (`scripts/check-seo.mjs`, dentro de `npm run check`): errores técnicos frenan; avisos (huérfanas, contenido corto) en `content/seo/auditoria.md` con `--reporte`. El analista los trabaja todos los días (06/12/2026, "SEO y GEO son optimizaciones diarias").
 Lighthouse SEO ≥95 en CI; `src/seo/meta.test.ts`; revisar el HTML generado de la página tocada.

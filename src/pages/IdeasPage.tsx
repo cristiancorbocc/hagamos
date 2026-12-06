@@ -15,6 +15,7 @@ import {
   listToText,
 } from '../domain/labels';
 import type { Audience, Mission, SelectorPreferences } from '../domain/types';
+import { ideaPath } from '../domain/share';
 import { Link } from '../router';
 import { useAppState } from '../state/AppState';
 
@@ -186,7 +187,26 @@ function SelectorView() {
         </div>
       </form>
       <ExploreTiles today={todayInBuenosAires(new Date())} where="planes" title="Más formas de armar el plan" />
+      <AllIdeas />
     </div>
+  );
+}
+
+/** Índice de todas las ideas (plegado): cada página de idea queda enlazada para los buscadores. */
+function AllIdeas() {
+  const { catalog } = useAppState();
+  if (catalog.length === 0) return null;
+  return (
+    <details className="month-more">
+      <summary>Ver las {catalog.length} ideas</summary>
+      <ul className="link-list">
+        {catalog.map((m) => (
+          <li key={m.id}>
+            <Link to={ideaPath(m.id)}>{m.title}</Link>
+          </li>
+        ))}
+      </ul>
+    </details>
   );
 }
 
