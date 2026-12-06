@@ -24,7 +24,19 @@ para sumar o sacar actividades.
 1. `npm ci`. Fecha de hoy: `TZ=America/Argentina/Buenos_Aires date +%F`.
 2. **Limpieza:** sacá lo terminado y lo cancelado. Re-verificá en su fuente todo lo que tenga `fetchedAt` de hace 10 días o más: actualizá `fetchedAt` o sacalo si cambió o ya no figura. Lo que no se re-verifica en 14 días desaparece solo del sitio.
 3. **Cobertura:** contá actividades vigentes por barrio, categoría y momento (hoy, finde, gratis) entre las dos agendas. Empezá por los huecos más grandes.
-4. **Sumar entre 20 y 40 actividades nuevas**, mejor 20 perfectas que 40 dudosas. Cada una:
+4. **Búsqueda en 4 capas, obligatoria y en orden** (dueño, 06/12/2026; detalle en `docs/PROTOCOLO_CURADURIA.md`):
+   1. Barrido de las fuentes semilla de `content/fuentes-curaduria.json` (todas menos `escapadas`);
+   2. tres barrios de la rueda (Chacarita, Villa Crespo, Colegiales, San Telmo, Almagro, Boedo, Caballito, Belgrano,
+      Saavedra, Parque Patricios), con mes y año actuales en la búsqueda, más el barrio con menos cobertura;
+   3. nicho y novedades: ciclos, pop-ups, muestras nuevas, talleres de un día, gratis del finde;
+   4. fiestas y eventos de escapadas a 4 h o menos: se los pasás al curador de escapadas en
+      `content/escapadas/bitacora.md` (candidatas), con su minuto OSRM de `node scripts/escapada-ruta.mjs`.
+   **Cuota 40/40/20** por tanda: 40 % agenda de esta semana, 40 % experiencias fijas de alto valor (ferias, ciclos,
+   muestras largas), 20 % hallazgos fuera del radar. **Filtro anti-alucinación**: sin URL abierta hoy, sala y dirección,
+   días/horarios de la fuente, no entra. El costo no es requisito (dueño, 06/12): solo `free: true` si la fuente
+   dice gratis. **Deduplicar** con `grep -i` contra `content/events.json`, `content/curated-events.json`,
+   `src/places/places.ts` y `src/escapadas/escapadas.ts`.
+5. **Sumar entre 20 y 40 actividades nuevas**, mejor 20 perfectas que 40 dudosas. Cada una:
    - verificada en la **página oficial** del evento, de la sala, del organizador o de la boletería: título, fechas, sala, barrio y, si figuran, horario y si es gratis;
    - con formato `AgendaEvent` (src/events/importer.ts):
      - `id`: `cur-<slug>`;
@@ -40,14 +52,15 @@ para sumar o sacar actividades.
      - `ticketUrl`: solo si la fuente lo publica;
    - `description`: una o dos frases propias, concretas, que digan qué es y para quién. Sin adjetivos de folleto ni textos copiados.
    - Si el evento ya está en `events.json`, no lo dupliques.
-5. **Variedad que sorprende:** además de lo clásico, buscá lo que no está en el radar, como ciclos de jazz, peñas, ferias de diseño, catas, clases abiertas, stand-up, cine al aire libre o fiestas temáticas. Repartilo en todos los barrios, no solo en Palermo y el Centro.
-6. **Control:** `npx vitest run src/events` en verde. Si algo falla, corregilo o sacá esa actividad.
-7. **Bitácora:** sumá a `content/agenda/bitacora.md` una sección con la fecha de hoy:
+6. **Variedad que sorprende:** además de lo clásico, buscá lo que no está en el radar, como ciclos de jazz, peñas, ferias de diseño, catas, clases abiertas, stand-up, cine al aire libre o fiestas temáticas. Repartilo en todos los barrios, no solo en Palermo y el Centro.
+7. **Control:** `npx vitest run src/events` en verde. Si algo falla, corregilo o sacá esa actividad.
+8. **Bitácora:** sumá a `content/agenda/bitacora.md` una sección con la fecha de hoy:
    - cuántas actividades sumaste, re-verificaste y sacaste;
    - la cobertura por barrio y categoría y el hueco más grande;
-   - qué fuentes funcionaron y cuáles no (con el motivo);
+   - qué fuentes funcionaron y cuáles no (con el motivo; si una semilla cambió de URL, corregila en `content/fuentes-curaduria.json`);
+   - la cuota real ("40/40/20: 8/8/4") y los barrios de la rueda que tocaste hoy;
    - una idea para mejorar la agenda del sitio.
-8. Commit en español, terminado en `Co-Authored-By: Claude <noreply@anthropic.com>`. Después `git pull --rebase origin main` y `git push origin HEAD:main`; si te lo rechazan, subilo a la rama `agenda/<fecha>`.
+9. Commit en español, terminado en `Co-Authored-By: Claude <noreply@anthropic.com>`. Después `git pull --rebase origin main` y `git push origin HEAD:main`; si te lo rechazan, subilo a la rama `agenda/<fecha>`.
 
 ## Cómo verificar (lo más importante)
 - **Si no pudiste abrir la fuente, no se publica.** Un resultado de búsqueda sin fecha ni sala no sirve como verificación. Ante la duda, afuera.
@@ -57,7 +70,7 @@ para sumar o sacar actividades.
 - Nunca precios en la ficha. A lo sumo `free: true`, cuando la fuente lo dice.
 
 ## Nunca
-- Tocar código, workflows, secretos u otras carpetas que no sean `content/curated-events.json` y `content/agenda/`.
+- Tocar código, workflows, secretos u otras carpetas que no sean `content/curated-events.json`, `content/agenda/` y la URL o el estado de una fuente en `content/fuentes-curaduria.json`.
 - Gastar plata, crear cuentas, escribirles a las salas o pedir acuerdos (eso lo gestiona el dueño).
 
 ## Que aparezca en el mapa (dueño, 03/12/2026)

@@ -560,3 +560,17 @@ Pedido del dueño: "nivel editorial adulto, curado, porteño y 100 % autónomo".
 - **Obligatorio desde el 08/12/2026** (`EDITORIAL_DESDE`), para no frenar lo que ya estaba en cola para el 07/12.
 - Skills archivadas por contradecir el sistema: `frontend-design` (duplicada del plugin), `scheduling-and-queue` y
   `platform-specs-and-validation` (WoopSocial) → `docs/archivo/skills-viejas/`.
+
+## Curaduría en 4 capas y escapadas validadas con OSRM (06/12/2026)
+
+Pedido del dueño: más profundidad en la investigación de planes y escapadas a 4 horas o menos.
+- Fuentes semilla en `content/fuentes-curaduria.json` (51, cada una probada el 06/12 con su estado).
+- Protocolo obligatorio en `docs/PROTOCOLO_CURADURIA.md`, referenciado por `curador-agenda` y `curador-escapadas`:
+  4 capas (semillas → barrios rotativos → nicho → escapadas), cuota 40/40/20, filtro anti-alucinación de 4 datos y
+  deduplicación contra agenda, lugares y escapadas.
+- `scripts/escapada-ruta.mjs` (Nominatim + OSRM): más de 240 min → descartada; menos de 120 → "día"; 120 a 240 → "finde".
+  Tandil (264 min) y Mar de Ajó (257) quedan afuera aunque el pedido los nombraba.
+- El costo **no es requisito** del filtro (dueño, 06/12: "no me interesan los costos"): un plan sin costo publicado entra
+  igual. Fichas y redes siguen sin precio; GRATIS cuando la fuente lo dice.
+- Aprendizaje: que una URL "oficial" responda 200 no alcanza. `elculturalsanmartin.org`, `gualeguaychuturismo.com` y
+  `usinadelarte.org` hoy son spam o dominios estacionados.

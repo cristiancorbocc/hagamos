@@ -20,7 +20,16 @@ rioplatense, para el que vive acá y quiere salir el finde.
 1. `npm ci`. Fecha: `TZ=America/Argentina/Buenos_Aires date +%F`.
 2. **Re-verificar**: abrí la fuente de las 2 escapadas con `verified` más viejo; si sigue en pie, actualizá `verified`;
    si algo cambió (cerró un lugar, ya no hay tren turístico), corregí el texto o sacá ese dato.
-3. **Sumar entre 1 y 3 escapadas nuevas**, mejor una perfecta que tres dudosas. Tomá de las candidatas de la bitácora o
+3. **Búsqueda en 4 capas** (dueño, 06/12/2026; detalle en `docs/PROTOCOLO_CURADURIA.md`): barrido de las fuentes
+   semilla de categoría `escapadas` en `content/fuentes-curaduria.json` (municipios, Turismo de la Provincia, fiestas de
+   la semana), candidatas que dejó el curador de la agenda, nicho (fiestas regionales, estancias, lagunas, circuitos
+   históricos o de naturaleza) y al menos **un hallazgo poco conocido** por corrida (el 20 % de la cuota 40/40/20).
+   **Validación OSRM obligatoria antes de aprobar**: `node scripts/escapada-ruta.mjs "Lugar, Provincia"`. Más de 240
+   minutos → descartada (Tandil y Mar de Ajó ya dieron más de 4 h el 06/12). Banda: menos de 120 min → `'dia'`;
+   de 120 a 240 → `'finde'`. Filtro anti-alucinación: fuente abierta hoy, coordenadas y minutos OSRM, días de apertura
+   del atractivo según la fuente (el costo no es requisito, dueño 06/12). Deduplicá con `grep -i`
+   contra `src/escapadas/escapadas.ts`, `src/places/places.ts`, `content/events.json` y `content/curated-events.json`.
+4. **Sumar entre 1 y 3 escapadas nuevas**, mejor una perfecta que tres dudosas. Tomá de las candidatas de la bitácora o
    buscá nuevas (Turismo de la Provincia, sitios de los municipios, medios confiables de 2026). Cada una:
    - destino a **4 horas o menos** en auto desde el Obelisco; no repetir una que ya está;
    - **al menos una fuente que pudiste ABRIR** (WebFetch) y que diga lo que escribís: sitio oficial del municipio o del
@@ -28,20 +37,22 @@ rioplatense, para el que vive acá y quiere salir el finde.
    - `km` y `minutos`: coordenadas con Nominatim (`https://nominatim.openstreetmap.org/search?q=...&format=json&limit=1`,
      con User-Agent propio y una consulta por segundo) y ruta con OSRM
      (`https://router.project-osrm.org/route/v1/driving/-58.3816,-34.6037;<lon>,<lat>?overview=false`): distancia en km
-     redondeada y duración en minutos. Si no podés calcularlo, esa escapada no entra hoy;
+     redondeada y duración en minutos; `scripts/escapada-ruta.mjs` hace los dos pasos. Si no podés calcularlo, esa
+     escapada no entra hoy;
    - `lead` de 25 a 60 palabras que responde primero (qué es, a cuánto, para quién); 3 a 5 `actividades` concretas;
      `comer` sin nombres de locales que no verificaste; `llegar` con ruta y transporte público si hay; 2 o 3 `tips`;
    - **nunca** horarios, precios, "app" ni datos que no viste en la fuente; nada de Google Maps (ni datos ni fotos);
    - si el sitio ya tiene lugares ahí (`src/places/places.ts`, zona `Escapadas`), ponelos en `lugares`.
-4. `npx vitest run src/escapadas src/seo` y `npm run check` en verde (máximo tres veces; si la última falla, descartá
+5. `npx vitest run src/escapadas src/seo` y `npm run check` en verde (máximo tres veces; si la última falla, descartá
    tus cambios y dejá solo la bitácora).
-5. Bitácora (`content/escapadas/bitacora.md`): qué sumaste, qué re-verificaste, fuentes que sirvieron y candidatas
+6. Bitácora (`content/escapadas/bitacora.md`): qué sumaste (con km, minutos OSRM y banda), qué re-verificaste, fuentes que sirvieron y candidatas
    para mañana.
-6. Commit en español terminado en `Co-Authored-By: Claude <noreply@anthropic.com>`, `git pull --rebase origin main` y
+7. Commit en español terminado en `Co-Authored-By: Claude <noreply@anthropic.com>`, `git pull --rebase origin main` y
    `git push origin HEAD:main` (si lo rechazan, rama `escapadas/<fecha>`).
 
 ## Solo tocás
-`src/escapadas/escapadas.ts` y `content/escapadas/`. Si una prueba pide cambiar otro archivo, anotalo en la bitácora
+`src/escapadas/escapadas.ts`, `content/escapadas/` y la URL o el estado de una fuente en
+`content/fuentes-curaduria.json`. Si una prueba pide cambiar otro archivo, anotalo en la bitácora
 con una línea "👤 Para el dueño" y no lo toques. Nunca: gastar plata, crear cuentas, mandar mensajes, tocar secretos.
 
 Terminá con un resumen de 3 líneas: cuáles sumaste (con km y tiempo), cuáles re-verificaste y qué candidatas quedan.

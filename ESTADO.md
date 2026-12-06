@@ -26,6 +26,12 @@ Horas de Buenos Aires (UTC−3).
 
 ## Cambios recientes (lo último arriba)
 
+- 06/12: curaduría en 4 capas (`docs/PROTOCOLO_CURADURIA.md`): fuentes semilla en `content/fuentes-curaduria.json`
+  (51), barrios rotativos, nicho, escapadas validadas con `scripts/escapada-ruta.mjs` (OSRM, más de 240 min afuera;
+  bandas día/finde), cuota 40/40/20, filtro de 4 datos (fuente, ubicación y viaje, días/horario; el costo no es requisito)
+  y deduplicación. Ya están en `curador-agenda` y `curador-escapadas`. Prueba en borrador:
+  `content/curaduria/prueba-2026-12-06.md` (los 10 planes pasan, más el Museo Saavedra; Tandil, Mar de Ajó y
+  El Palmar quedan afuera por OSRM). Dominios "oficiales" tomados por spam: San Martín, Gualeguaychú turismo, Usina.
 - 06/12: **redes a nivel editorial** (obligatorio desde el 08/12, `EDITORIAL_DESDE`): voz adulta y curadora en
   `.agents/brand-profile.md` + 5 skills de redes, control `voz-editorial.mjs`; **6 formatos rotativos**
   (`formatos-editoriales.mjs`: anti-plan, micro-itinerario, duelo, zoom, mapa-barrio, clima) en lugar de F01–F20;
@@ -53,12 +59,15 @@ Horas de Buenos Aires (UTC−3).
 
 ## Pendiente
 
+- Pasar la prueba del 06/12 a producción: items 1–3 a `curated-events.json`; Rosario, Colón y Ciervo de los Pantanos
+  como escapadas; Morea y Carnaval del País son eventos con fecha y `escapadas.ts` hoy no guarda eventos (decidir si
+  van a la agenda curada con barrio "Escapadas" o si `Escapada` suma un campo de fechas).
+- Revisar que las rutinas de la nube de los curadores (`trig_019HZ…`, `trig_012wy…`) lean el archivo del agente y no
+  un texto copiado; si copian el texto, sumarles "seguí `docs/PROTOCOLO_CURADURIA.md`".
 - 👤 Dueño: mirar el Reel de prueba (`reports/redes-editorial-prueba/reel-micro-itinerario.mp4`). Si lo aprueba,
   pasar `ESTILO_NUEVO_APROBADO` a `true` en `scripts/social/video.mjs` (voz en off + subtítulos activos en la cola).
-- 👤 Dueño: decidir si las redes muestran precio y horario (el 06/12 también pidió "gasto total estimado" en el
-  micro-itinerario: hoy sale como nivel gratis/bajo/medio/alto, sin montos). Pedido del 06/12 ("precio real, GRATIS si es libre,
-  horario/tip"), pero la base hoy no guarda precios (decisión 03/12) y `validate.mjs`/`variedad.mjs` frenan precios.
-  Mientras tanto: GRATIS cuando es libre; precio/horario solo si están en la base, si no "confirmalo en la fuente".
+- Precios: resuelto el 06/12 ("no me interesan los costos"): ni el sitio ni las redes muestran precio; GRATIS cuando
+  la fuente lo dice. Horario solo si está en la base; si no, "confirmalo en la fuente".
 - Anti-repetición: visuales ya en 45 días (`visual_history.json`); lugares siguen en 7 días (`variedad.mjs`).
 - Banco visual: con 45 días de bloqueo quedan 63 fotos de Pexels y 14 del banco libre usables al 08/12; el resto sale
   con capa gráfica. Sumar fotos atmosféricas (`banco-libre.yml` ya busca por categoría) o fotos propias del dueño.
@@ -72,6 +81,7 @@ Horas de Buenos Aires (UTC−3).
 
 1. 07/12 06:00: la rutina de redes arma las piezas del 08/12 con los 6 formatos; mirar que pasen `validate.mjs`
    (si algo frena, el turno no sale) y que LEARNINGS.md se lea antes de escribir.
-2. Primera corrida de los curadores a la 01:00 y de la revisión de diseño (07/12): mirar sus bitácoras.
+2. Primera corrida de los curadores a la 01:00 y de la revisión de diseño (07/12): mirar sus bitácoras y que
+   informen la cuota 40/40/20 y los minutos OSRM.
 3. Mirar que los 8 turnos de redes de mañana salgan a horario con el Worker y el respaldo nuevo.
 4. Seguir sumando 10–15 lugares por día hasta la meta 10x (750).
