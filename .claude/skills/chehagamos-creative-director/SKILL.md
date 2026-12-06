@@ -86,8 +86,20 @@ Arranque (06/12): ALWAYS_ON `duelo`, `mapa-barrio`, `micro-itinerario`; TESTING 
   Voz: **Elena por defecto**; Tomás sale solo en un 20 % de las piezas (sorteo fijo, para A/B) o si la pieza lo pide.
 - `"voz": { "bloques": ["<gancho>", "<parada 1>", "<parada 2>", "<parada 3>"], "quien": "elena" | "tomas" }`: un
   bloque por parte del video (gancho + 1 o 2 oraciones de ≤12 palabras por parada). `*palabra*` marca el énfasis
-  (barrio, plan, cierre). El cierre "Para innovar en tus
-  planes, chehagamos punto com." lo suma el robot: no lo escribas. Total 40 a 66 palabras con el cierre (18–24 s).
+  (barrio, plan, cierre). El cierre lo suma el robot: no lo escribas. Total 40 a 66 palabras con el cierre (18–24 s).
+- **El video aprobado es el estándar** (dueño, 06/12: "ese es el estándar que estoy buscando") para **todos** los
+  formatos (lista, ruta, versus/duelo, foco): misma voz respirada, gancho con golpe, portada solo etiqueta, composé.
+- **Cierre rotativo y voz que aprende** (dueño, 06/12: "no quiero que sea siempre el mismo… que vayas aprendiendo lo
+  que funciona e iterándolo, humanizando mucho más la voz"): `content/social/voz_registro.json` tiene cierres y
+  perfiles de voz ALWAYS_ON / TESTING / ARCHIVED. Corré `node scripts/social/voz-evolutiva.mjs <fecha>` y poné en cada
+  pieza `"voz": { …, "cierre": "<id>", "perfil": "<id>" }` (si falta, `video.mjs` elige igual: cierre 60/40 sin repetir
+  el del turno anterior, perfil 70/30). Los lunes `evolve-formats.mjs` gradúa (+15 %, 3 pruebas) o archiva (−30 %, 5).
+  Cierre nuevo: termina en "chehagamos punto com.", ≤12 palabras, 2 renglones de ≤20 letras para la placa, sin "app",
+  sin "!" y sin folleto; agregalo como TESTING con `origen`. Máximo 6 cierres vivos.
+- **Voz humana** (cómo se escribe): hablá como un amigo que te tira la posta. Arrancá alguna parada con "mirá", "ojo",
+  "posta" o "y si"; alterná largo de oraciones (una de 4 palabras después de una de 10); una pregunta retórica por
+  pieza; contracciones y voseo ("te tirás", "cerrás"); nada de enumerar tres sustantivos seguidos en cada parada.
+  El perfil (prosodia + micro-variación frase a frase de ritmo, tono y pausa) lo pone `voz.mjs`.
 - Prosodia SSML (`<base>.ssml`): gancho de un tirón (sin pausa adentro) a +9 %, +6 Hz y +10 % de volumen, 500 ms
   hasta la parada 1; paradas a +5 %; cierre a +3 % y +2 Hz; énfasis moderado en las `*palabras*`; 350 ms entre frases
   de una parada y 550 ms entre partes. Se sintetiza frase por frase (edge-tts gratis no acepta
@@ -97,8 +109,8 @@ Arranque (06/12): ALWAYS_ON `duelo`, `mapa-barrio`, `micro-itinerario`; TESTING 
   gancho la dice la voz y la muestra el karaoke, nunca dos veces en pantalla.
 - Música en composé (`volumenMusica`): arranca de golpe en el cuadro 0 con acento y whoosh; los primeros 2,5 s arriba, unos 15 dB debajo de la voz
   mientras habla, sube en las pausas de 550 ms y remata con el cierre (más un golpe seco cuando entra la placa final).
-- Candado: `ESTILO_NUEVO_APROBADO` en `scripts/social/video.mjs` sigue en `false` hasta que el dueño apruebe el video de
-  referencia (v3: `reports/redes-editorial-prueba/test-reel-v3-elena.mp4` y `-tomas.mp4`).
+- `ESTILO_NUEVO_APROBADO = true` desde el 06/12/2026 (referencia: `test-reel-final.mp4`; duelo de prueba con cierre
+  rotativo y perfil "charla": `reports/redes-editorial-prueba/test-reel-duelo.mp4`).
 
 ## Antes de entregar
 `viral-retention-critic` → `humanizer-editor` → `voz-editorial.mjs` → `social-seo-packager` → render y cuadro fijo →

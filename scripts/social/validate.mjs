@@ -10,6 +10,7 @@ import { estructuraProblems } from './variedad.mjs';
 import { EDITORIAL_DESDE, formatoEditorialProblems, motorProblems, rotacionProblems } from './formatos-editoriales.mjs';
 import { postalesProblems } from './anti-turista.mjs';
 import { vozRespiradaProblems } from './voz.mjs';
+import { vozElegidaProblems } from './voz-evolutiva.mjs';
 import { vozEditorialProblems } from './voz-editorial.mjs';
 import { factualProblems, vozVsPlacaProblems } from './guion-verificado.mjs';
 import { repetidosProblems, todosLosUsos } from './visual-history.mjs';
@@ -180,6 +181,7 @@ export function editorialProblems(p, ctx = {}) {
     ...motorProblems(p),
     ...postalesProblems(p),
     ...(p.remotion ? vozRespiradaProblems(p, partesConVoz(p.remotion)) : []),
+    ...vozElegidaProblems(p.voz),
     ...factualProblems(p),
     ...vozVsPlacaProblems(p),
     // Dueño, 06/12/2026: en el video ninguna parada sin foto (nada de tarjeta vacía con el número): cambiá el lugar

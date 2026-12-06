@@ -57,7 +57,12 @@ Actualizado: 06/12/2026 (voz editorial adulta y motor de formatos evolutivo 70/2
   Mafalda, Puerto Madero clásico) salvo un evento puntual nuevo (06/12/2026).
   Prohibido: "POV" gastado, "3 planes que…", "Cosas que…", números sin promesa y cualquier gancho que la pieza no paga.
 - **Cierre:** una acción útil y adulta ("Guardalo para el sábado", "Mandáselo a quien siempre propone lo mismo"),
-  con el sitio. Nunca "¡Seguinos para más!".
+  con el sitio. Nunca "¡Seguinos para más!". En la voz del video el cierre **rota** (dueño, 06/12/2026: "no quiero
+  que sea siempre el mismo"): sale de `content/social/voz_registro.json` y se queda el que mejor rinde.
+- **Voz humana (dueño, 06/12/2026: "humanizando mucho más la voz"):** que suene a alguien contándole a un amigo, no a
+  un guion leído: alguna parada arranca con "mirá", "ojo", "posta" o "y si…"; oraciones de largo alternado (una de 4
+  palabras después de una de 10); una pregunta retórica por pieza; nada de tres sustantivos en fila en cada parada.
+  La prosodia y la micro-variación frase a frase las pone el robot según el perfil de voz.
 
 ### Antes y después
 | Folleto (no) | Editorial (sí) |

@@ -28,6 +28,19 @@ Horas de Buenos Aires (UTC−3).
 
 ## Cambios recientes (lo último arriba)
 
+- 06/12 (noche): **voz evolutiva** (dueño: "ese es el estándar… no quiero que el cierre sea siempre el mismo; que
+  vayas aprendiendo e iterando, humanizando la voz"). `content/social/voz_registro.json` + `voz-evolutiva.mjs`: 5
+  cierres (el aprobado "innovar" ALWAYS_ON + 4 en prueba) y 3 perfiles de voz (aprobada, charla, entusiasta) con
+  micro-variación frase a frase de ritmo, tono y pausas. `video.mjs` elige por pieza (sin repetir el cierre del turno
+  anterior), la placa final dice lo mismo que la voz, el sello guarda `vozCierre`/`vozPerfil`; `analyze-learnings`
+  los mide y los lunes `evolve-formats` gradúa o archiva. El estándar rige para todos los formatos (prueba de duelo:
+  `reports/redes-editorial-prueba/test-reel-duelo.mp4`). Versus con voz: portada solo etiqueta y la A del duelo
+  ya no queda debajo del karaoke.
+- 06/12 (noche): **plantilla de video APROBADA** (`ESTILO_NUEVO_APROBADO = true`, rige desde la tanda del 08/12):
+  Elena principal (Tomás 20 % por sorteo fijo), gancho con "¿"/"¡" de un tirón a +9 %/+6 Hz/+10 %, golpe en el
+  cuadro 0, portada solo etiqueta barrio · momento, Remotion con los tokens de la web (`marca-check.mjs`), voz ≠ placa,
+  cada atributo verificado en la ficha (`guion-verificado.mjs`), prosodia por frase y música en composé, voz respirada
+  por bloques, anti-turista y ninguna parada sin foto. Referencia: `reports/redes-editorial-prueba/test-reel-final.mp4`.
 - 06/12 (noche): **Threads como 5.ª red, texto primero** (`scripts/social/threads.mjs`, llamado desde `publish.mjs`
   en los 8 turnos): gancho + hasta 3 planes + cierre con link medido (`utm_source=threads`), ≤480 caracteres; texto
   propio opcional en la cola (`threads.text|gancho|cierre|evento|skip`). Regla dura de **4 h** (hora de Buenos Aires:
@@ -38,21 +51,6 @@ Horas de Buenos Aires (UTC−3).
   por `redes.yml` con `GH_SECRETS_TOKEN`. Sin secretos se saltea limpio. Prueba:
   `node scripts/social/threads.mjs dry-run [stem] --ahora AAAA-MM-DDTHH:MM`.
 - 06/12 (noche): SEO/GEO diario con estándar máximo: analista SEO/GEO todos los días (antes cada 48 h); `scripts/check-seo.mjs` en `npm run check` (título, descripción, canonical, un h1, duplicados, links rotos, sitemap; avisos de huérfanas y contenido corto en `content/seo/auditoria.md`); 52 páginas huérfanas → 0 (el mes enlaza todas sus actividades y fechas especiales, /ideas enlaza todas las ideas); fuera del build las actividades sin funciones por delante. Todo el sistema documentado en `docs/SEO_GEO.md`.
-- 06/12 (noche): **plantilla de video APROBADA por el dueño** y en producción (`ESTILO_NUEVO_APROBADO = true`; rige
-  desde la tanda del 08/12, ninguna pieza ya armada trae voz). Elena es la voz principal y Tomás sale en un 20 %
-  (sorteo fijo por pieza, para A/B). Gancho con golpe: arranca con "¿"/"¡", de un tirón a +9 %/+6 Hz/+10 %, 500 ms
-  hasta la parada 1; música que entra de golpe con acento y whoosh en el cuadro 0; portada solo con la etiqueta
-  barrio · momento (sin repetir la frase del karaoke). Referencia: `reports/redes-editorial-prueba/test-reel-final.mp4`.
-- 06/12 (noche, tras ver la v2): **videos alineados al brand book y a la web**: tono "un amigo que te tira la posta";
-  Remotion con los tokens de `app.css` (naranja acento único con texto negro, papel #F6F5F2, Archivo 800, 180 ms;
-  `marca-check.mjs` lo controla y da el checklist); **gancho motivador** 8–14 palabras sin folleto; **voz ≠ placa**
-  y **verdad por lugar** (`guion-verificado.mjs`: cada atributo tiene que estar en la ficha con fuente); **prosodia
-  SSML** (`<base>.ssml`, gancho +8 %/+4 Hz, énfasis en `*palabras*`, 350/550 ms, síntesis por frase); **música en
-  composé** (arranque arriba 2,5 s, −15 dB bajo la voz, sube en pausas, cierre marcado con golpe). Ficha del Parque
-  Saavedra corregida (no tiene lago; ahora con fuente oficial: patio de juegos con calesita). A/B de voces en la v3: ganó Elena.
-- 06/12 (noche, tras el video "San Telmo de 5 a 9"): voz respirada por bloques con cierre automático a la web,
-  escenas que cortan en las pausas, regla anti-turista (`anti-turista.mjs`), música propia con groove, ninguna parada
-  sin foto, títulos sin cortar palabras y karaoke con espacios (obligatorio desde el 08/12).
 - 06/12: **seguridad, Firecrawl, impeccable y watch** (detalle en `DECISIONS.md`): historial (433 commits) y
   workflows sin secretos ni riesgos; `buscadores.yml` → `contents: read`; `gate.mjs` frena workflows sin permisos y
   claves de Firecrawl (`--historial` recorre git). El dueño dejó Actions en "Read" y `GH_SECRETS_TOKEN` fine-grained.

@@ -28,6 +28,9 @@ Frases y palabras que delatan a una IA o a un folleto:
 - Mezclá frases cortas y medianas; nada de tres frases seguidas con la misma forma.
 - Una idea por frase. Lo importante primero. Cortá adjetivos: si sacás uno y no se pierde nada, sacalo.
 - En placas: máximo 12 palabras por placa y una idea; en captions, primera línea de 125 caracteres o menos.
+- En la voz en off (dueño, 06/12/2026: "humanizando mucho más la voz"): que suene contado, no leído. Alguna parada
+  arranca con "mirá", "ojo", "posta" o "y si…"; alterná una oración de 4 palabras con una de 10; una pregunta retórica
+  por pieza; nada de tres sustantivos en fila. El cierre no se escribe: rota solo (`content/social/voz_registro.json`).
 
 ## Pasada 3 — Huella humana
 - Un detalle concreto y verificable en lugar de un elogio ("abre a las 7 de la tarde y se llena a las 9" solo si el

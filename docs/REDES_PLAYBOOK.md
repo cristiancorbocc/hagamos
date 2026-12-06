@@ -81,6 +81,11 @@ Formatos de cada publicación, con las mismas placas:
 - **Fase 2**: historias por API y videos con material propio (si el dueño graba).
 
 ## 5. Formatos
+- **Video con voz: estándar aprobado** (dueño, 06/12/2026; referencias `reports/redes-editorial-prueba/test-reel-final.mp4`
+  y `test-reel-duelo.mp4`): Elena (Tomás 20 %), gancho con "¿"/"¡", portada solo barrio · momento, voz ≠ placa,
+  música en composé. Rige para lista, ruta, versus/duelo y foco. El **cierre** y el **perfil de voz** rotan desde
+  `content/social/voz_registro.json` (ALWAYS_ON / TESTING / ARCHIVED): `analyze-learnings.mjs` mide cada uno
+  (LEARNINGS: "Cierre de la voz" y "Perfil de voz") y los lunes `evolve-formats.mjs` gradúa (+15 %) o archiva (−30 %).
 - **Formatos creativos F01–F20** (dueño, 04/12/2026): 16 fijos (4 estrellas y 12 complementarios) y 4 de laboratorio
   por semana, con voz en off porteña opcional y efectos. Cada uno se dibuja con uno de los seis renderizadores de abajo.
   Detalle, tono y reglas: `.claude/skills/chehagamos-creative-director/SKILL.md`; radar diario:

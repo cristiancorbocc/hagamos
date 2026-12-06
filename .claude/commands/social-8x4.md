@@ -47,6 +47,10 @@ Siempre en las 4 redes. Los cupos de abajo (carruseles, videos, palancas) se aju
   visual repetido en 45 días (`visual-history.mjs`; si no hay foto libre, capa gráfica). Lo controlan `validate.mjs`
   (`voz-editorial.mjs`, `formatos-editoriales.mjs`, `visual-history.mjs`) y `src/social/editorial.test.ts`.
   `"formatoCreativo"` (F01–F20) ya no se usa.
+- **Voz evolutiva** (dueño, 06/12/2026): el video aprobado es el estándar de todos los formatos. Corré
+  `node scripts/social/voz-evolutiva.mjs <fecha>` y poné en cada pieza con voz `"voz": { "bloques", "cierre", "perfil" }`
+  como lo da (cierres y perfiles de `content/social/voz_registro.json`; si falta, `video.mjs` elige igual). No escribas
+  el cierre en `voz.bloques`. `validate.mjs` frena ids que no existen o archivados.
 - **Fotos sin créditos**: escena genérica → banco `content/social/banco/libre.json` (solo `apto`, sin crédito); lugar
   concreto → foto del sitio con su crédito. Nunca una toma de otra ciudad como si fuera Buenos Aires.
 - Leé `content/social/brief-web.md` (`node scripts/social/brief-web.mjs`), el informe de `redes-datos`,

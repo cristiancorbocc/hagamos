@@ -240,13 +240,27 @@ const GanchoVersus: React.FC<{ g: Guion; look: Look }> = ({ g, look }) => {
           VS
         </div>
       ) : null}
-      <div style={{ position: 'absolute', left: 0, right: 0, top: 160, display: 'flex', flexDirection: 'column', alignItems: 'center' }}>
-        {g.gancho.lineas.map((l, k) => (
-          <Golpe key={l} desde={golpe(3 + k, bpm)}>
-            <div style={{ color: PAPER, fontWeight: 800, fontSize: entra(l, 110), letterSpacing: -2, textShadow: sombraTexto, whiteSpace: 'nowrap' }}>{l}</div>
-          </Golpe>
-        ))}
-      </div>
+      {vozManda(g) ? (
+        // Con voz, la frase del gancho la dice la voz y la muestra el karaoke: acá va solo la etiqueta barrio · momento,
+        // debajo del VS para no chocar con los subtítulos de arriba (dueño, 06/12/2026: nada dos veces en pantalla).
+        g.gancho.etiqueta ? (
+          <div style={{ position: 'absolute', left: 0, right: 0, top: 1110, display: 'flex', justifyContent: 'center' }}>
+            <Golpe desde={0}>
+              <div style={{ backgroundColor: pal.acento, color: pal.tintaAcento, fontWeight: 800, fontSize: entra(g.gancho.etiqueta, 72, 900), letterSpacing: 5, textTransform: 'uppercase', padding: '8px 32px', borderRadius: 16, transform: 'rotate(-3deg)' }}>
+                {g.gancho.etiqueta}
+              </div>
+            </Golpe>
+          </div>
+        ) : null
+      ) : (
+        <div style={{ position: 'absolute', left: 0, right: 0, top: 160, display: 'flex', flexDirection: 'column', alignItems: 'center' }}>
+          {g.gancho.lineas.map((l, k) => (
+            <Golpe key={l} desde={golpe(3 + k, bpm)}>
+              <div style={{ color: PAPER, fontWeight: 800, fontSize: entra(l, 110), letterSpacing: -2, textShadow: sombraTexto, whiteSpace: 'nowrap' }}>{l}</div>
+            </Golpe>
+          ))}
+        </div>
+      )}
     </AbsoluteFill>
   );
 };
@@ -264,7 +278,8 @@ const Duelo: React.FC<{ g: Guion; look: Look; golpes: number }> = ({ g, look, go
         <div key={p.nombre} style={{ position: 'absolute', left: 0, right: 0, top: k * 960, height: 960, overflow: 'hidden' }}>
           {p.fotos.length ? <FotoViva foto={p.fotos.at(-1)!} dur={golpe(golpes, bpm)} beat={beat} /> : <AbsoluteFill style={{ backgroundColor: k === 0 ? INK : '#2a1a14' }} />}
           <AbsoluteFill style={{ backgroundColor: turno === k ? 'rgba(0,0,0,0.15)' : 'rgba(0,0,0,0.55)' }} />
-          <div style={{ position: 'absolute', left: 70, top: k === 0 ? 260 : 560, display: 'flex', alignItems: 'center', gap: 34 }}>
+          {/* Con voz, A baja para no quedar debajo del karaoke (zona de subtítulos arriba). */}
+          <div style={{ position: 'absolute', left: 70, top: k === 0 ? (vozManda(g) ? 520 : 260) : 560, display: 'flex', alignItems: 'center', gap: 34 }}>
             <div
               style={{
                 width: 170,

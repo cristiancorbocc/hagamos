@@ -11,6 +11,7 @@
 //   node scripts/social/analyze-learnings.mjs [--hoy AAAA-MM-DD]
 import { existsSync, readdirSync, readFileSync, writeFileSync } from 'node:fs';
 import { REGISTRO, guardarRegistro, leerRegistro } from './formatos-editoriales.mjs';
+import { REGISTRO_VOZ, actualizarRegistroVoz, guardarRegistroVoz, leerRegistroVoz } from './voz-evolutiva.mjs';
 import { matchTikTok } from './tablero.mjs';
 import { matchByTime } from './postmortem.mjs';
 
@@ -80,7 +81,10 @@ export function observaciones({ hoy = new Date(), cola = COLA, pub = PUB, datos 
       const fbId = p.facebook?.id;
       const b = fbId ? fb.find((x) => String(x.id).endsWith(fbId) || (x.url ?? '').includes(fbId)) : null;
       if (!i && !t && !y && !b) return null;
-      const seg = leer(`public/redes/v/${stem}.calidad.json`, {}).seconds ?? null;
+      const cal = leer(`public/redes/v/${stem}.calidad.json`, {});
+      const seg = cal.seconds ?? null;
+      // Voz evolutiva (06/12/2026): qué cierre y qué perfil de voz llevó (la pieza o el sello del video).
+      const conVoz = Boolean(post.voz || cal.voz);
       const guardados = n(i?.insights?.saved);
       const compartidos = n(i?.insights?.shares) + n(t?.share_count) + n(b?.shares);
       const comentarios = n(i?.comments_count) + n(t?.comment_count) + n(y?.commentCount) + n(b?.comments);
@@ -90,7 +94,7 @@ export function observaciones({ hoy = new Date(), cola = COLA, pub = PUB, datos 
       return {
         stem,
         gancho: ganchoDe(post),
-        dims: { formato: formatoDe(post), gancho: tipoDeGancho(ganchoDe(post)), barrio: barrioDe(post), duracion: franjaDuracion(seg), horario: post.publishAt ?? '?' },
+        dims: { formato: formatoDe(post), gancho: tipoDeGancho(ganchoDe(post)), barrio: barrioDe(post), duracion: franjaDuracion(seg), horario: post.publishAt ?? '?', cierre: conVoz ? (post.voz?.cierre ?? cal.vozCierre ?? '(sin dato)') : '(sin voz)', perfil: conVoz ? (post.voz?.perfil ?? cal.vozPerfil ?? '(sin dato)') : '(sin voz)' },
         guardados,
         compartidos,
         comentarios,
@@ -135,7 +139,7 @@ export function actualizarRegistro(reg, obs, hoy) {
   return reg;
 }
 
-const DIMS = { formato: 'Formato', gancho: 'Tipo de gancho', barrio: 'Barrio', duracion: 'Duración', horario: 'Horario' };
+const DIMS = { formato: 'Formato', gancho: 'Tipo de gancho', barrio: 'Barrio', duracion: 'Duración', horario: 'Horario', cierre: 'Cierre de la voz', perfil: 'Perfil de voz' };
 
 /** LEARNINGS.md (máximo 80 líneas). */
 export function learningsMd(obs, hoy = new Date().toISOString().slice(0, 10), reg = existsSync(REGISTRO) ? leerRegistro() : { formatos: [] }) {
@@ -154,6 +158,12 @@ export function learningsMd(obs, hoy = new Date().toISOString().slice(0, 10), re
     if (fuera.length) {
       M.push('', '## Hipótesis descartadas (no repetir)');
       for (const f of fuera.slice(-6)) M.push(`- ${f.id}: ${f.motivo_archivo ?? 'archivado'}`);
+    }
+    // Voz evolutiva: cierres y perfiles vivos con su score (content/social/voz_registro.json).
+    if (existsSync(REGISTRO_VOZ)) {
+      const rv = leerRegistroVoz();
+      M.push('', '## Voz: cierres y perfiles (content/social/voz_registro.json)');
+      for (const x of [...rv.cierres, ...rv.perfiles].filter((y) => y.estado !== 'ARCHIVED')) M.push(`- ${rv.cierres.includes(x) ? 'cierre' : 'perfil'} ${x.id} · ${x.estado} · pruebas ${x.pruebas_realizadas} · score ${x.score_promedio ?? 'sin dato'}`);
     }
     return M;
   };
@@ -202,6 +212,7 @@ export function escribirLearnings({ hoy = new Date(), salida = SALIDA, registro 
   const reg = existsSync(registro) ? actualizarRegistro(leerRegistro(registro), obs, fecha) : { formatos: [] };
   if (!dryRun) {
     if (existsSync(registro)) guardarRegistro(reg, registro);
+    if (existsSync(REGISTRO_VOZ)) guardarRegistroVoz(actualizarRegistroVoz(leerRegistroVoz(), obs, fecha));
     writeFileSync(salida, learningsMd(obs, fecha, reg));
   }
   return obs;

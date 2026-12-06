@@ -21,8 +21,13 @@ ffmpeg -hide_banner -i video.mp4 -af ebur128=peak=true -f null -   # mirá "I:" 
 Aceptable: I entre -15 y -13 LUFS, Peak ≤ -1 dBFS.
 
 ## Videos con voz (Remotion, dueño 06/12/2026)
-- Voz edge-tts es-AR a +5 % por bloques (`scripts/social/voz.mjs`): silencios de 0,6/0,5/0,55 s y cierre fijo
-  "Para innovar en tus planes, chehagamos punto com.". Deja `.mp3`, `.palabras.json` y `.bloques.json`.
+- Voz edge-tts es-AR a +5 % por bloques (`scripts/social/voz.mjs`): silencios de 0,5/0,55 s y cierre rotativo
+  (`content/social/voz_registro.json`, elige `voz-evolutiva.mjs`; el aprobado es "Para innovar en tus planes,
+  chehagamos punto com."). Deja `.mp3`, `.palabras.json` y `.bloques.json`.
+- Voz humanizada (06/12/2026): el perfil del registro (aprobada / charla / entusiasta) fija la prosodia de cada parte y
+  `segmentosDe(bloques, { perfil, semilla })` suma una micro-variación frase a frase reproducible por pieza (ritmo ±1–3 %,
+  tono ±1–2 Hz salvo el gancho, pausas ±40–80 ms, siempre 0,45–0,65 s entre partes y 0,28–0,42 s entre frases).
+  El sello `.calidad.json` guarda `vozCierre` y `vozPerfil`; `analyze-learnings.mjs` los mide.
 - Mezcla en composé (`remotion/scripts/render.mjs` → `mezclaDe`, 06/12/2026): mide voz y música en LUFS y fija
   niveles relativos a la voz: arranque (primeros 2,5 s) −4 dB, con la música entrando de golpe en el cuadro 0 más un
   acento (`pop`) y un whoosh sutil, mientras habla −15 dB, pausas −5 dB, cierre −8 dB,

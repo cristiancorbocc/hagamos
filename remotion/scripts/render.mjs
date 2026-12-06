@@ -41,7 +41,14 @@ export function coordsDelSitio(file = path.join(REMOTION, '..', 'src/places/coor
  * de cada parada (mini-mapa) y la voz con marcas por palabra (subtítulos activos). `voz`: base de voz.mjs
  * (<base>.mp3 + <base>.palabras.json) o null.
  */
-export function completarGuion(g, datos = {}, { voz = null, coords = coordsDelSitio() } = {}) {
+export function completarGuion(g, datos = {}, { voz = null, coords = coordsDelSitio(), cierre = null } = {}) {
+  // Cierre rotativo (dueño, 06/12/2026): la placa final dice lo mismo que la voz, desde content/social/voz_registro.json.
+  const idCierre = cierre ?? datos.voz?.cierre ?? null;
+  const regVoz = path.join(REMOTION, '..', 'content/social/voz_registro.json');
+  if (idCierre && existsSync(regVoz)) {
+    const c = JSON.parse(readFileSync(regVoz, 'utf8')).cierres?.find((x) => x.id === idCierre);
+    if (c?.lineas?.length === 2) g.cierre = { ...(g.cierre ?? { sitio: 'chehagamos.com' }), lineas: [...c.lineas] };
+  }
   if (!g.formato && datos.formatoEditorial) g.formato = datos.formatoEditorial;
   // Formatos nuevos del motor evolutivo: la etiqueta sale del registro vivo (content/social/formatos_activos.json).
   const registro = path.join(REMOTION, '..', 'content/social/formatos_activos.json');
@@ -78,9 +85,9 @@ export function mezclaDe(lufsVoz, lufsMusica, db = MEZCLA_DB) {
   return Object.fromEntries(Object.entries(db).map(([k, v]) => [k, lin(v)]));
 }
 
-export async function renderizar(json, salida, { musicaId = null, musicaArchivo = null, voz = null, crf = 21, log = console.log } = {}) {
+export async function renderizar(json, salida, { musicaId = null, musicaArchivo = null, voz = null, cierre = null, crf = 21, log = console.log } = {}) {
   const datos = JSON.parse(readFileSync(json, 'utf8'));
-  const g = completarGuion(structuredClone(datos.remotion ?? datos), datos, { voz });
+  const g = completarGuion(structuredClone(datos.remotion ?? datos), datos, { voz, cierre });
   await prepararFotos(g, { log });
   const segundosVoz = g.voz?.bloques?.length ? g.voz.bloques.at(-1).hasta + 2 : 0;
   await prepararMusica(g, { id: musicaId ?? g.musica?.id, archivo: musicaArchivo, minimo: segundosVoz });
@@ -124,7 +131,7 @@ export async function renderizar(json, salida, { musicaId = null, musicaArchivo 
 
 if (process.argv[1]?.endsWith('render.mjs')) {
   const [json, salida] = process.argv.slice(2);
-  if (!json || !salida) throw new Error('Uso: node remotion/scripts/render.mjs <guion o publicación.json> <salida.mp4> [--musica-id id --musica-archivo f.mp3] [--voz .cache/voz/<stem>] [--crf 21]');
-  const r = await renderizar(json, salida, { musicaId: arg('--musica-id'), musicaArchivo: arg('--musica-archivo'), voz: arg('--voz'), crf: Number(arg('--crf') ?? 21), log: (m) => console.error(m) });
+  if (!json || !salida) throw new Error('Uso: node remotion/scripts/render.mjs <guion o publicación.json> <salida.mp4> [--musica-id id --musica-archivo f.mp3] [--voz .cache/voz/<stem>] [--cierre <id>] [--crf 21]');
+  const r = await renderizar(json, salida, { musicaId: arg('--musica-id'), musicaArchivo: arg('--musica-archivo'), voz: arg('--voz'), cierre: arg('--cierre'), crf: Number(arg('--crf') ?? 21), log: (m) => console.error(m) });
   console.log(JSON.stringify(r));
 }

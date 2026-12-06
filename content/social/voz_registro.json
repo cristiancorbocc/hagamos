@@ -1,0 +1,95 @@
+{
+  "_que_es": "Registro vivo de la voz de los videos (dueño, 06/12/2026: 'me encantó el cierre, no quiero que sea siempre el mismo; que vayas aprendiendo lo que funciona e iterándolo, humanizando mucho más la voz'). Cierres y perfiles de voz con estado ALWAYS_ON / TESTING / ARCHIVED, como content/social/formatos_activos.json. Lo usa scripts/social/voz-evolutiva.mjs; analyze-learnings.mjs carga pruebas y score; evolve-formats.mjs gradúa o archiva los lunes.",
+  "actualizado": "2026-12-06",
+  "cierres": [
+    {
+      "id": "innovar",
+      "texto": "Para innovar en tus planes, *chehagamos punto com*.",
+      "lineas": ["Para innovar", "en tus planes"],
+      "estado": "ALWAYS_ON",
+      "pruebas_realizadas": 0,
+      "score_promedio": null,
+      "origen": "aprobado por el dueño en la referencia final (06/12/2026: 'me encantó el cierre')"
+    },
+    {
+      "id": "no-sea-lo-mismo",
+      "texto": "Para que el finde no sea lo mismo, *chehagamos punto com*.",
+      "lineas": ["Que el finde", "no sea lo mismo"],
+      "estado": "TESTING",
+      "pruebas_realizadas": 0,
+      "score_promedio": null,
+      "origen": "variante del 06/12/2026: retoma el gancho de cortar la rutina"
+    },
+    {
+      "id": "te-tiramos",
+      "texto": "El próximo plan te lo tiramos en *chehagamos punto com*.",
+      "lineas": ["El próximo plan", "te lo tiramos"],
+      "estado": "TESTING",
+      "pruebas_realizadas": 0,
+      "score_promedio": null,
+      "origen": "variante del 06/12/2026: el tono de la web ('te tiro tres planes al toque')"
+    },
+    {
+      "id": "sin-vueltas",
+      "texto": "Más planes así, sin vueltas, en *chehagamos punto com*.",
+      "lineas": ["Más planes así,", "sin vueltas"],
+      "estado": "TESTING",
+      "pruebas_realizadas": 0,
+      "score_promedio": null,
+      "origen": "variante del 06/12/2026: 'sin registrarte, sin vueltas' de la portada del sitio"
+    },
+    {
+      "id": "mandaselo",
+      "texto": "Guardalo, mandáselo al grupo y seguí en *chehagamos punto com*.",
+      "lineas": ["Guardalo y", "mandáselo al grupo"],
+      "estado": "TESTING",
+      "pruebas_realizadas": 0,
+      "score_promedio": null,
+      "origen": "variante del 06/12/2026: pide guardado y compartido, lo que más pesa en el índice"
+    }
+  ],
+  "perfiles": [
+    {
+      "id": "aprobada",
+      "descripcion": "La prosodia de la referencia final aprobada: gancho de un tirón con energía, paradas tranquilas, cierre firme.",
+      "prosodia": {
+        "gancho": { "rate": "+9%", "pitch": "+6Hz", "volume": "+10%" },
+        "parada": { "rate": "+5%", "pitch": "+0Hz", "volume": "+0%" },
+        "cierre": { "rate": "+3%", "pitch": "+2Hz", "volume": "+0%" }
+      },
+      "variacion": { "rate": 1, "pitch": 1, "pausa": 0.04 },
+      "estado": "ALWAYS_ON",
+      "pruebas_realizadas": 0,
+      "score_promedio": null,
+      "origen": "aprobada por el dueño el 06/12/2026; con una variación mínima frase a frase para que no suene calcada"
+    },
+    {
+      "id": "charla",
+      "descripcion": "Como si se lo contaras a un amigo: un poco más lenta en las paradas, más subidas y bajadas, pausas que cambian.",
+      "prosodia": {
+        "gancho": { "rate": "+8%", "pitch": "+5Hz", "volume": "+8%" },
+        "parada": { "rate": "+2%", "pitch": "+1Hz", "volume": "+0%" },
+        "cierre": { "rate": "+1%", "pitch": "+2Hz", "volume": "+0%" }
+      },
+      "variacion": { "rate": 3, "pitch": 2, "pausa": 0.08 },
+      "estado": "TESTING",
+      "pruebas_realizadas": 0,
+      "score_promedio": null,
+      "origen": "06/12/2026: humanizar la voz (más variación frase a frase)"
+    },
+    {
+      "id": "entusiasta",
+      "descripcion": "Más arriba toda la pieza: paradas con más ritmo y brillo, para planes de noche o de finde.",
+      "prosodia": {
+        "gancho": { "rate": "+10%", "pitch": "+7Hz", "volume": "+12%" },
+        "parada": { "rate": "+7%", "pitch": "+2Hz", "volume": "+4%" },
+        "cierre": { "rate": "+4%", "pitch": "+3Hz", "volume": "+4%" }
+      },
+      "variacion": { "rate": 2, "pitch": 2, "pausa": 0.05 },
+      "estado": "TESTING",
+      "pruebas_realizadas": 0,
+      "score_promedio": null,
+      "origen": "06/12/2026: probar si más energía sostiene la retención"
+    }
+  ]
+}

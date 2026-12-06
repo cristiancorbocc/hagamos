@@ -16,7 +16,8 @@ import { queueStems } from './validate.mjs';
 import { LOCAL, chooseMusic, musicHistory } from './musica.mjs';
 import { LOUDNORM, mixAudio, sfxCues } from './audio-mix.mjs';
 import { SFX } from './sfx.mjs';
-import { bloquesDe, conCierre, generarVoz, generarVozBloques, quienPara } from './voz.mjs';
+import { bloquesDe, conCierre, generarVoz, generarVozBloques, ORDEN_TURNOS, quienPara } from './voz.mjs';
+import { vozDePieza } from './voz-evolutiva.mjs';
 import { elegirPistaPropia, vibraDe } from './musica-propia.mjs';
 import { historial, remotionProblems } from './variedad.mjs';
 
@@ -271,7 +272,10 @@ export function makeVideo(date, root = 'public', music = undefined) {
   const nuevo = ESTILO_NUEVO_APROBADO || date.startsWith('ejemplo-');
   const quien = nuevo && post?.voz ? quienPara(post, date) : null;
   // Voz respirada (dueño, 06/12/2026): un bloque por idea, pausas de 450 a 650 ms y el cierre a chehagamos.com.
-  const vo = quien ? (generarVozBloques(conCierre(bloquesDe(post)), quien, `.cache/voz/${date}`) ?? (post.voz.texto ? generarVoz(post.voz.texto, quien, `.cache/voz/${date}`) : null)) : null;
+  // Voz evolutiva (dueño, 06/12/2026): el cierre rota y el perfil de voz (prosodia + micro-variación frase a frase)
+  // sale del registro vivo content/social/voz_registro.json, que aprende con las métricas.
+  const vozElegida = quien ? vozDePieza(post, date, { orden: ORDEN_TURNOS, leerPieza: (s) => (existsSync(`content/social/cola/${s}.json`) ? JSON.parse(readFileSync(`content/social/cola/${s}.json`, 'utf8')) : null) }) : null;
+  const vo = quien ? (generarVozBloques(conCierre(bloquesDe(post), vozElegida.cierre.texto), quien, `.cache/voz/${date}`, { perfil: vozElegida.perfil, semilla: date }) ?? (post.voz.texto ? generarVoz(post.voz.texto, quien, `.cache/voz/${date}`) : null)) : null;
   if (vo) writeFileSync(`${root}/redes/v/${date}.vtt`, readFileSync(vo.vtt));
   const mix = { voice: vo?.mp3 ?? null, sfx: (nuevo && post?.sfx) || vo ? SFX : null };
   const animDir = `${base}/animado`;
@@ -290,7 +294,7 @@ export function makeVideo(date, root = 'public', music = undefined) {
       if (propia) tema = propia;
     }
     // Voz con marcas por palabra (voz.mjs): Remotion la mezcla, baja la música y dibuja los subtítulos activos.
-    const conVoz = vo?.palabras?.length ? ['--voz', `.cache/voz/${date}`] : [];
+    const conVoz = vo?.palabras?.length ? ['--voz', `.cache/voz/${date}`, '--cierre', vozElegida.cierre.id] : [];
     const salida = execFileSync('node', ['remotion/scripts/render.mjs', queue, out, '--musica-id', tema.id, '--musica-archivo', tema.file, ...conVoz], {
       encoding: 'utf8',
       stdio: ['ignore', 'pipe', 'inherit'],
@@ -324,6 +328,7 @@ export function makeVideo(date, root = 'public', music = undefined) {
     ...probe(out),
     music: remotion ? remotion.musica.id : track ? chosen.id : null,
     voz: vo ? vo.voz : null,
+    ...(vo && vozElegida ? { vozCierre: vozElegida.cierre.id, vozPerfil: vozElegida.perfil.id } : {}),
     sfx: Boolean(mix.sfx) || Boolean(remotion),
     ...(remotion ? { remotion: { plantilla: remotion.plantilla, look: remotion.look, fotos: remotion.fotos, bpm: remotion.musica.bpm } } : {}),
     at: new Date().toISOString(),

@@ -113,8 +113,28 @@ export function bloquesDe(post) {
   const bs = Array.isArray(v.bloques) ? v.bloques : (String(v.texto ?? '').match(/[^.!?]+[.!?]*/g) ?? []);
   return bs.map((b) => b.trim()).filter((b) => b && !esCierre(b));
 }
-/** Los bloques con el cierre fijo al final. */
-export const conCierre = (bloques) => [...bloques.filter((b) => !esCierre(b)), CIERRE_VOZ];
+/**
+ * Los bloques con el cierre al final. Desde el 06/12/2026 el cierre rota (dueño: "no quiero que sea siempre el mismo"):
+ * lo elige voz-evolutiva.mjs desde content/social/voz_registro.json; sin elección va el aprobado (CIERRE_VOZ).
+ */
+export const conCierre = (bloques, cierre = CIERRE_VOZ) => [...bloques.filter((b) => !esCierre(b)), cierre || CIERRE_VOZ];
+
+/** Perfil por defecto (sin registro): la prosodia aprobada tal cual. El registro vivo suma la variación frase a frase. */
+export const PERFIL_APROBADO = { id: 'aprobada', prosodia: PROSODIA, variacion: { rate: 0, pitch: 0, pausa: 0 } };
+
+/** Azar reproducible por pieza (FNV + mulberry32) para la micro-variación: la misma pieza siempre suena igual. */
+function azarDe(semilla) {
+  let a = Math.floor(sorteo(`humano/${semilla}`) * 2 ** 32) | 0;
+  return () => {
+    a = (a + 0x6d2b79f5) | 0;
+    let t = Math.imul(a ^ (a >>> 15), 1 | a);
+    t = (t + Math.imul(t ^ (t >>> 7), 61 | t)) ^ t;
+    return ((t ^ (t >>> 14)) >>> 0) / 4294967296;
+  };
+}
+/** Entero al azar entre -m y +m. */
+const jitter = (rnd, m) => (m ? Math.round((rnd() * 2 - 1) * m) : 0);
+const entre = (x, lo, hi) => Math.min(hi, Math.max(lo, x));
 
 /** Silencio que se oye después del bloque i (de n, cierre incluido); el último no lleva. */
 export function pausaTras(i, n) {
@@ -132,25 +152,38 @@ const sumar = (base, extra, unidad) => {
 /**
  * Segmentos a sintetizar: una frase por segmento, con su prosodia y el silencio que va después (350 ms entre frases
  * del mismo bloque, PAUSAS entre bloques). bloques: textos con el cierre incluido; *palabra* marca el énfasis.
+ * Voz humanizada (06/12/2026): `perfil` (del registro vivo) cambia la prosodia de cada parte y suma una micro-variación
+ * frase a frase reproducible por `semilla` (ritmo ± variacion.rate %, tono ± variacion.pitch Hz, pausas ±
+ * variacion.pausa s), como habla una persona: ninguna frase sale calcada a la anterior. El gancho no varía de tono
+ * (su golpe es el aprobado) y las pausas quedan siempre entre 0,45 y 0,65 s entre bloques y 0,28 y 0,42 s entre frases.
  */
-export function segmentosDe(bloques) {
+export function segmentosDe(bloques, { perfil = PERFIL_APROBADO, semilla = '' } = {}) {
   const n = bloques.length;
   const out = [];
+  const pros = perfil?.prosodia ?? PROSODIA;
+  const v = perfil?.variacion ?? { rate: 0, pitch: 0, pausa: 0 };
+  const rnd = azarDe(`${perfil?.id ?? 'aprobada'}/${semilla}`);
   bloques.forEach((b, i) => {
     // El gancho va entero en un solo segmento (sin el silencio de 350 ms entre sus frases): sale de un tirón.
     const frasesB = i === 0 && n > 1 ? [String(b).trim()] : (String(b).match(/[^.?!…]+[.?!…]*/g)?.map((x) => x.trim()).filter((x) => /\p{L}/u.test(x)) ?? []);
     frasesB.forEach((f, k) => {
-      const base = PROSODIA[parteDe(i, n)];
+      const parte = parteDe(i, n);
+      const base = pros[parte] ?? PROSODIA[parte];
       // El gancho ya tiene su energía propia: el énfasis no se suma ahí.
       const enfasis = i > 0 && /\*[^*]+\*/.test(f);
+      const dr = jitter(rnd, v.rate);
+      const dp = parte === 'gancho' ? 0 : jitter(rnd, v.pitch);
+      const dpausa = (rnd() * 2 - 1) * (v.pausa ?? 0);
+      const pausaBase = k < frasesB.length - 1 ? PAUSAS.frase : pausaTras(i, n);
+      const pausa = pausaBase === 0 ? 0 : k < frasesB.length - 1 ? entre(pausaBase + dpausa, 0.28, 0.42) : entre(pausaBase + dpausa, 0.45, 0.65);
       out.push({
         texto: hablado(f),
         bloque: i,
         enfasis,
-        rate: base.rate,
-        pitch: enfasis ? sumar(base.pitch, ENFASIS.pitch, 'Hz') : base.pitch,
-        volume: enfasis ? sumar(base.volume, ENFASIS.volume, '%') : base.volume,
-        pausa: k < frasesB.length - 1 ? PAUSAS.frase : pausaTras(i, n),
+        rate: sumar(base.rate, dr, '%'),
+        pitch: sumar(base.pitch, dp + (enfasis ? ENFASIS.pitch : 0), 'Hz'),
+        volume: enfasis ? sumar(base.volume, ENFASIS.volume, '%') : sumar(base.volume, 0, '%'),
+        pausa: Math.round(pausa * 1000) / 1000,
       });
     });
   });
@@ -159,11 +192,11 @@ export function segmentosDe(bloques) {
 
 const escaparXml = (t) => t.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
 /** El guion como SSML (W3C): prosodia por parte, énfasis moderado en *palabras clave* y pausas explícitas. */
-export function ssmlDe(bloques, voz = VOCES[VOZ_PRINCIPAL]) {
+export function ssmlDe(bloques, voz = VOCES[VOZ_PRINCIPAL], perfil = PERFIL_APROBADO) {
   const n = bloques.length;
   const cuerpo = bloques
     .map((b, i) => {
-      const pr = PROSODIA[parteDe(i, n)];
+      const pr = perfil?.prosodia?.[parteDe(i, n)] ?? PROSODIA[parteDe(i, n)];
       const frasesB = String(b).match(/[^.?!…]+[.?!…]*/g)?.map((x) => x.trim()).filter((x) => /\p{L}/u.test(x)) ?? [];
       const txt = frasesB.map((f) => escaparXml(f).replace(/\*([^*]+)\*/g, '<emphasis level="moderate">$1</emphasis>')).join(i === 0 ? ' ' : `<break time="${PAUSAS.frase * 1000}ms"/>`);
       const pausa = pausaTras(i, n);
@@ -206,7 +239,7 @@ export function vozRespiradaProblems(post, partes = null) {
   const v = post.voz;
   if (!Array.isArray(v.bloques)) return ['voz.bloques: un bloque por idea (gancho, una oración por parada); el cierre a chehagamos.com lo suma el robot'];
   const bs = v.bloques.map((b) => String(b).trim());
-  if (bs.some(esCierre)) e.push('voz.bloques: no escribas el cierre, lo suma el robot ("Para innovar en tus planes, chehagamos punto com.")');
+  if (bs.some(esCierre)) e.push('voz.bloques: no escribas el cierre, lo suma el robot (rota desde content/social/voz_registro.json)');
   const [gancho, ...resto] = bs;
   // Golpe inicial (dueño, 06/12/2026): el gancho abre con pregunta o exclamación para que la voz levante la
   // entonación desde la primera sílaba; nada de afirmación plana.
@@ -239,13 +272,13 @@ export function duracionAudio(file, bin = ffmpegBin()) {
  * Deja <base>.mp3, .palabras.json, .bloques.json, .srt y .vtt. Devuelve { mp3, srt, vtt, palabras, bloques, seconds,
  * voz } o null si edge-tts o ffmpeg fallan (el video sale igual, con música sola).
  */
-export function generarVozBloques(bloques, quien, base, { run = execFileSync, bin = ffmpegBin(), dur = duracionAudio } = {}) {
+export function generarVozBloques(bloques, quien, base, { run = execFileSync, bin = ffmpegBin(), dur = duracionAudio, perfil = PERFIL_APROBADO, semilla = base } = {}) {
   mkdirSync(base.replace(/\/[^/]+$/, ''), { recursive: true });
   const voz = VOCES[quien] ?? VOCES.elena;
   const partes = [];
-  writeFileSync(`${base}.ssml`, ssmlDe(bloques, voz));
+  writeFileSync(`${base}.ssml`, ssmlDe(bloques, voz, perfil));
   try {
-    segmentosDe(bloques).forEach((sg, i) => {
+    segmentosDe(bloques, { perfil, semilla }).forEach((sg, i) => {
       run(PYTHON, ['scripts/social/voz_palabras.py', voz, sg.rate, `${base}-s${i}`, sg.texto, sg.pitch, sg.volume], { stdio: ['ignore', 'ignore', 'inherit'] });
       partes.push({ mp3: `${base}-s${i}.mp3`, palabras: JSON.parse(readFileSync(`${base}-s${i}.palabras.json`, 'utf8')), dur: dur(`${base}-s${i}.mp3`, bin), bloque: sg.bloque, pausa: sg.pausa });
     });

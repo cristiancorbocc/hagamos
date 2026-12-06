@@ -4,6 +4,7 @@
 //   node scripts/social/marca-check.mjs [archivo.json | AAAA-MM-DD[-N]]   → checklist ✓/✗ (sale con 1 si algo falla)
 import { existsSync, readdirSync, readFileSync } from 'node:fs';
 import { CIERRE_VOZ, hablado, vozRespiradaProblems } from './voz.mjs';
+import { cierrePorId, cierreProblems, leerRegistroVoz, perfilPorId } from './voz-evolutiva.mjs';
 import { ganchoProblems, textoProblems } from './voz-editorial.mjs';
 import { factualProblems, vozVsPlacaProblems } from './guion-verificado.mjs';
 import { postalesProblems } from './anti-turista.mjs';
@@ -71,7 +72,12 @@ export function checkGuion(post) {
   const post2 = postalesProblems(post);
   add(!post2.length, 'Para porteños (sin postales)', post2.join('; ') || 'lugares de barrio');
   add(!/\$|\bpesos\b/i.test(voz + JSON.stringify(post.remotion ?? {})), 'Sin precios', 'a lo sumo GRATIS');
-  add(true, 'Cierre a la web', hablado(CIERRE_VOZ));
+  // Cierre rotativo (06/12/2026): el que pide la pieza, del registro vivo; sin pedido, el aprobado.
+  const reg = leerRegistroVoz();
+  const cierre = post?.voz?.cierre ? cierrePorId(post.voz.cierre, reg) : { id: 'innovar', texto: CIERRE_VOZ, lineas: ['Para innovar', 'en tus planes'] };
+  const pc = cierreProblems(cierre);
+  add(!pc.length, 'Cierre a la web (rotativo)', pc.length ? pc.join('; ') : `${cierre.id}: ${hablado(cierre.texto)}`);
+  if (post?.voz?.perfil) add(true, 'Perfil de voz', `${perfilPorId(post.voz.perfil, reg).id}: ${perfilPorId(post.voz.perfil, reg).descripcion ?? ''}`);
   return r;
 }
 

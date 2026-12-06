@@ -710,3 +710,14 @@ Pedido del dueño: más profundidad en la investigación de planes y escapadas a
   A/B), gancho que arranca con "¿"/"¡" y sale de un tirón (+9 %, +6 Hz, +10 % de volumen, 500 ms hasta la parada 1),
   acento y whoosh con la música entrando de golpe en el cuadro 0, y portada solo con la etiqueta barrio · momento.
 - `ESTILO_NUEVO_APROBADO = true`: la voz sale en la cola desde la tanda del 08/12 (ninguna pieza ya armada trae voz).
+## Redes: voz evolutiva y cierre rotativo (06/12/2026, noche)
+- El dueño: "ese es el estándar que estoy buscando… no quiero que [el cierre] sea siempre el mismo… que vayas
+  aprendiendo lo que funciona e iterándolo, humanizando mucho más la voz". El video aprobado es el estándar de todos
+  los formatos (lista, ruta, versus/duelo, foco).
+- Registro vivo `content/social/voz_registro.json` (mismo ciclo que los formatos): cierres y perfiles de voz
+  ALWAYS_ON / TESTING / ARCHIVED. Arranca con el cierre aprobado ("innovar") fijo y 4 en prueba; perfiles "aprobada"
+  (fijo), "charla" y "entusiasta". Elección por pieza reproducible: cierre 60 % explotación / 40 % prueba sin repetir
+  el del turno anterior; perfil 70/30. Lunes: +15 % sobre el promedio con 3 pruebas gradúa, −30 % con 5 archiva.
+- Humanizar sin SSML propio (edge-tts gratis no lo acepta): prosodia por perfil + micro-variación frase a frase de
+  ritmo (±1–3 %), tono (±1–2 Hz, el gancho no) y pausas (±40–80 ms dentro de 0,45–0,65 s / 0,28–0,42 s). Lo demás
+  sale del guion: muletillas porteñas ("mirá", "ojo"), oraciones de largo alternado y una pregunta retórica.

@@ -12,6 +12,7 @@
 //   node scripts/social/evolve-formats.mjs [--dry-run] [--hoy AAAA-MM-DD]
 //   node scripts/social/evolve-formats.mjs --agregar formato.json [--dry-run]
 import { existsSync, readFileSync, writeFileSync } from 'node:fs';
+import { evolucionarVoz, guardarRegistroVoz, leerRegistroVoz, REGISTRO_VOZ, registroVozProblems } from './voz-evolutiva.mjs';
 import { ESTADOS, PALANCAS, PLANTILLAS, PRUEBAS_PARA_DECIDIR, REGISTRO, guardarRegistro, leerRegistro } from './formatos-editoriales.mjs';
 import { textoProblems } from './voz-editorial.mjs';
 
@@ -189,12 +190,20 @@ if (process.argv[1]?.endsWith('evolve-formats.mjs')) {
   for (const f of reg.formatos) console.log(`- ${f.id.padEnd(18)} ${f.estado.padEnd(9)} pruebas ${f.pruebas_realizadas} · score ${f.score_promedio ?? 'sin dato'}`);
   console.log(cambios.length ? cambios.map((c) => `→ ${c.id}: ${c.de} → ${c.a} (${c.motivo})`).join('\n') : '→ Sin cambios de estado (ningún formato en prueba llegó a 3 pruebas medidas).');
   console.log(pedir ? `→ Quedan ${enPrueba} en TESTING: ${dry ? 'se dejaría' : 'queda'} el pedido de I+D en ${PEDIDO}.` : `→ ${enPrueba} formatos en TESTING: no hace falta uno nuevo.`);
+  // Voz evolutiva (06/12/2026): cierres y perfiles de voz con la misma vara (+15 % gradúa, −30 % archiva).
+  const regVoz = existsSync(REGISTRO_VOZ) ? leerRegistroVoz() : null;
+  const cambiosVoz = regVoz ? evolucionarVoz(regVoz, promedio, hoy) : [];
+  if (regVoz) {
+    console.log(cambiosVoz.length ? cambiosVoz.map((c) => `→ voz: ${c}`).join('\n') : '→ Voz: sin cambios de estado en cierres ni perfiles.');
+    problemas.push(...registroVozProblems(regVoz));
+  }
   if (problemas.length) {
     console.error(problemas.map((x) => `- ${x}`).join('\n'));
     process.exit(1);
   }
   if (!dry) {
     guardarRegistro(reg);
+    if (regVoz) guardarRegistroVoz(regVoz);
     if (cambios.some((c) => c.a === 'ARCHIVED')) {
       const { escribirLearnings } = await import('./analyze-learnings.mjs');
       escribirLearnings({ hoy: new Date(`${hoy}T12:00:00-03:00`) });
