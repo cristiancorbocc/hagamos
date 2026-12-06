@@ -1,0 +1,119 @@
+{
+  "date": "2026-12-06",
+  "publishAt": "15:30",
+  "pillar": "Plan para hoy",
+  "estilo": "foto",
+  "link": "https://www.chehagamos.com/agenda/hoy",
+  "sources": [
+    "content/curated-events.json#cur-corrientes-24hs-diciembre-2026",
+    "content/curated-events.json#cur-don-olimpio-parque-centenario",
+    "content/curated-events.json#cur-recorridos-publicos-museo-moderno-2026",
+    "content/curated-events.json#cur-ccr-ano-2000-carrera-mortal",
+    "content/curated-events.json#cur-danza-contemporanea-aprendizajes-san-martin-2026",
+    "content/curated-events.json#cur-biarritz-semana-cine-lugones-2026"
+  ],
+  "experimento": {
+    "hipotesis": "Un carrusel con el número de la fecha (6/12, 6 planes) y el dato de que casi todos terminan hoy se guarda y se manda más que una lista de lugares.",
+    "cambio": "Juego con la fecha: 6/12 con 6 planes gratis del domingo, con el \"último día\" como urgencia, a las 15:30"
+  },
+  "slides": [
+    {
+      "kind": "cover",
+      "title": "6/12: 6 planes gratis para hoy",
+      "subtitle": "Guardalo: casi todos terminan hoy",
+      "photo": "/fotos/pool/sala-san-martin-04.webp",
+      "credit": "Foto: Roblespepe / Wikimedia Commons (CC BY-SA 4.0). Mural de Juan Batlle Planas"
+    },
+    {
+      "kind": "item",
+      "title": "Recorridos en el Museo Moderno",
+      "lines": [
+        "San Telmo: visitas participativas por las exposiciones del año.",
+        "Sin inscripción. Hoy es el último día."
+      ],
+      "photo": "/lugares/museo-moderno.webp",
+      "credit": "Foto: Gobierno de la Ciudad de Buenos Aires / Wikimedia Commons (CC BY 2.5 ar)"
+    },
+    {
+      "kind": "item",
+      "title": "Danza contemporánea en el San Martín",
+      "lines": [
+        "Muestra de fin de año del taller del teatro, en el hall Alfredo Alcón.",
+        "Dura una hora. Hoy es el último día."
+      ],
+      "photo": "/fotos/pool/sala-san-martin-02.webp",
+      "credit": "Foto: Elsapucai / Wikimedia Commons (dominio público)"
+    },
+    {
+      "kind": "item",
+      "title": "Cine en el Centro Cultural Recoleta",
+      "lines": [
+        "Año 2000: carrera mortal, película de culto del ciclo Rutas salvajes.",
+        "Sin cargo, sujeto a capacidad."
+      ],
+      "photo": "/lugares/centro-cultural-recoleta.webp",
+      "credit": "Foto: Autor desconocido / Wikimedia Commons (CC BY 2.5 ar)"
+    },
+    {
+      "kind": "item",
+      "title": "Festival de Biarritz en la sala Lugones",
+      "lines": [
+        "Tres largometrajes y tres cortos de cine latinoamericano.",
+        "Entrada gratuita. Hoy es el último día."
+      ],
+      "photo": "/fotos/pool/sala-san-martin-01.webp",
+      "credit": "Foto: Elsapucai / Wikimedia Commons (dominio público)"
+    },
+    {
+      "kind": "item",
+      "title": "Don Olimpio, 10 años",
+      "lines": [
+        "Folklore contemporáneo gratis en el anfiteatro del Parque Centenario.",
+        "Se suspende si llueve."
+      ],
+      "photo": "/lugares/parque-centenario.webp",
+      "credit": "Foto: Galio / Wikimedia Commons (CC BY-SA 3.0)"
+    },
+    {
+      "kind": "item",
+      "title": "Corrientes 24 hs",
+      "lines": [
+        "Noche de la avenida peatonal: DJ, folklore, tango y cine al aire libre.",
+        "Entre Callao y Cerrito. Solo hoy."
+      ],
+      "photo": "/fotos/pool/danza-02.webp",
+      "credit": "Foto: virginiainnocenti / Wikimedia Commons (CC BY 2.0)"
+    },
+    {
+      "kind": "closing",
+      "title": "¿A cuál vas?",
+      "subtitle": "Mandáselo a quien venga. Los horarios, en chehagamos.com"
+    }
+  ],
+  "instagram": {
+    "format": "reel",
+    "caption": "6/12: 6 planes gratis para hoy domingo en Buenos Aires, y casi todos terminan hoy.\n\n🖼️ Recorridos en el Museo Moderno, San Telmo\n💃 Danza contemporánea en el Teatro San Martín\n🎬 Año 2000: carrera mortal, en el cine del Centro Cultural Recoleta\n🌎 Festival de Biarritz en la sala Lugones\n🎶 Don Olimpio, 10 años, en el anfiteatro del Parque Centenario\n🌃 Corrientes 24 hs: la avenida peatonal con música y tango\n\n¿A cuál vas? Guardalo y mandáselo a quien venga.\n\nLos horarios de cada uno, en chehagamos.com (link en la bio).\n\n#buenosaires #planesgratis #quehacerenbuenosaires #domingo",
+    "alt": [
+      "Mural de mosaicos de colores en el hall del Teatro San Martín, con el título: 6/12, 6 planes gratis para hoy.",
+      "Fachada de ladrillo del Museo de Arte Moderno, en San Telmo.",
+      "Hall del Teatro San Martín, donde es la muestra de danza contemporánea.",
+      "Edificio del Centro Cultural Recoleta, sede del cine.",
+      "Pasillo con fotografías en la sala del Teatro San Martín, sede del ciclo de cine.",
+      "Lago del Parque Centenario, con patos en la orilla.",
+      "Bailarines de tango sobre un escenario, para Corrientes 24 hs.",
+      "Cierre: ¿a cuál vas? Los horarios, en chehagamos.com."
+    ]
+  },
+  "tiktok": {
+    "format": "photo",
+    "title": "Guardalo: 6 planes gratis para hoy domingo 6/12 en Buenos Aires",
+    "caption": "6/12, 6 planes gratis: Museo Moderno, danza en el San Martín, cine en el Recoleta, Biarritz, Don Olimpio y Corrientes 24 hs. ¿A cuál vas? Guardalo. Más en chehagamos.com #buenosaires #planesgratis #quehacerenbuenosaires"
+  },
+  "youtube": {
+    "title": "Planes gratis en Buenos Aires para hoy domingo 6 de diciembre #Shorts",
+    "description": "Seis planes gratis del domingo 6 de diciembre de 2026 en Buenos Aires: recorridos en el Museo Moderno, danza contemporánea en el Teatro San Martín, cine en el Centro Cultural Recoleta, el Festival de Biarritz, Don Olimpio en el Parque Centenario y Corrientes 24 hs. Agenda completa: https://www.chehagamos.com/agenda/hoy\n\n#buenosaires #planesgratis"
+  },
+  "facebook": {
+    "text": "6/12: 6 planes gratis para hoy domingo en Buenos Aires, y casi todos terminan hoy.\n\n🖼️ Recorridos en el Museo Moderno\n💃 Danza contemporánea en el Teatro San Martín\n🎬 Cine en el Centro Cultural Recoleta\n🌎 Festival de Biarritz en la sala Lugones\n🎶 Don Olimpio en el Parque Centenario\n🌃 Corrientes 24 hs\n\n¿A cuál vas? Los horarios de cada uno: https://www.chehagamos.com/agenda/hoy"
+  }
+}

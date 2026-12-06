@@ -1,0 +1,47 @@
+{
+  "fotos": [
+    {
+      "photo": "/fotos/pool/sala-san-martin-04.webp",
+      "source": "2288×1712",
+      "upscale": 1.12,
+      "mode": "sangre"
+    },
+    {
+      "photo": "/lugares/museo-moderno.webp",
+      "source": "3840×2560",
+      "upscale": 0.75,
+      "mode": "sangre"
+    },
+    {
+      "photo": "/fotos/pool/sala-san-martin-02.webp",
+      "source": "2048×1536",
+      "upscale": 0.53,
+      "mode": "enmarcada"
+    },
+    {
+      "photo": "/lugares/centro-cultural-recoleta.webp",
+      "source": "1138×640",
+      "upscale": 0.95,
+      "mode": "enmarcada"
+    },
+    {
+      "photo": "/fotos/pool/sala-san-martin-01.webp",
+      "source": "2048×1536",
+      "upscale": 0.53,
+      "mode": "enmarcada"
+    },
+    {
+      "photo": "/lugares/parque-centenario.webp",
+      "source": "1280×960",
+      "upscale": 0.84,
+      "mode": "enmarcada"
+    },
+    {
+      "photo": "/fotos/pool/danza-02.webp",
+      "source": "1600×1067",
+      "upscale": 0.68,
+      "mode": "enmarcada"
+    }
+  ],
+  "maxUpscale": 1.15
+}
