@@ -1,19 +1,30 @@
 {
-  "fetchedAt": "2026-12-06T14:04:09.686Z",
+  "fetchedAt": "2026-12-06T15:30:48.646Z",
   "warning": "sin comentarios: GET https://www.googleapis.com/youtube/v3/commentThreads?part=snippet,replies&maxResults=50&textFormat=plainText&videoId=aLEh1yHYPA8 → Request had insufficient ",
   "account": {
     "viewCount": "3242",
     "subscriberCount": "3",
     "hiddenSubscriberCount": false,
-    "videoCount": "16"
+    "videoCount": "17"
   },
   "videos": [
+    {
+      "id": "5tfYl-OXnRo",
+      "title": "3 mercados de Buenos Aires para un sábado a la mañana #Shorts",
+      "publishedAt": "2026-12-06T14:04:29Z",
+      "privacy": "public",
+      "viewCount": "122",
+      "likeCount": "1",
+      "dislikeCount": "0",
+      "favoriteCount": "0",
+      "commentCount": "0"
+    },
     {
       "id": "UDBGu98YAtI",
       "title": "4 cafés notables de Buenos Aires para el sábado #Shorts",
       "publishedAt": "2026-12-06T13:44:11Z",
       "privacy": "public",
-      "viewCount": "14",
+      "viewCount": "18",
       "likeCount": "0",
       "dislikeCount": "0",
       "favoriteCount": "0",

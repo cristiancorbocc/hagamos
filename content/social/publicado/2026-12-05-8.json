@@ -21,5 +21,13 @@
     "url": "https://www.facebook.com/reel/1698636344954108",
     "format": "reel",
     "at": "2026-12-05T23:31:08.638Z"
+  },
+  "youtube": {
+    "id": "IV20nzmzp5Q",
+    "url": "https://www.youtube.com/shorts/IV20nzmzp5Q",
+    "privacy": "public",
+    "requested": "public",
+    "locked": false,
+    "at": "2026-12-06T15:30:47.251Z"
   }
 }
