@@ -131,3 +131,12 @@ describe('Threads: repetidos, modos y credenciales', () => {
     expect(goesToThreads({ ...post, threads: { skip: true } })).toBe(false);
   });
 });
+
+describe('Threads: sin recuperar turnos viejos', () => {
+  it('sale hasta 60 min tarde, no más', async () => {
+    // @ts-expect-error módulo .mjs sin tipos
+    const { threadsATiempo } = await import('../../scripts/social/publish.mjs');
+    expect(threadsATiempo({ publishAt: '18:30' }, { time: '19:30' })).toBe(true);
+    expect(threadsATiempo({ publishAt: '15:30' }, { time: '20:27' })).toBe(false);
+  });
+});

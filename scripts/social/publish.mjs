@@ -50,6 +50,15 @@ export function nowBA(d = new Date()) {
  * cae dentro de este margen publica. Así sale entre las 19:20 y las 19:30, no a las 19:45. */
 export const EARLY_MIN = 10;
 
+/** Threads no recupera turnos viejos: solo hasta THREADS_TARDE_MIN después de la hora pedida (así el primer turno con
+ * credenciales no larga de golpe todas las piezas del día, y nunca sale un "para hoy" tarde). */
+export const THREADS_TARDE_MIN = 60;
+export function threadsATiempo(post, now) {
+  const [h, m] = post.publishAt.split(':').map(Number);
+  const [nh, nm] = now.time.split(':').map(Number);
+  return nh * 60 + nm - (h * 60 + m) <= THREADS_TARDE_MIN;
+}
+
 /** ¿Toca publicar? Desde EARLY_MIN minutos antes de la hora pedida (con 6 h de margen por si un turno falló) y si todavía no salió. */
 export function isDue(post, published, now) {
   if (post.date !== now.date || published) return false;
@@ -691,7 +700,7 @@ export async function main() {
     }
     // Threads: texto porteño + link al plan, con la regla de 4 h y sin repetir (threads.mjs). En la prueba muestra el
     // payload aunque no haya credenciales; en serio, sin credenciales se saltea y las otras redes siguen igual.
-    if (goesToThreads(post) && isDue(post, published.threads, now) && (DRY || thReady())) {
+    if (goesToThreads(post) && isDue(post, published.threads, now) && threadsATiempo(post, now) && (DRY || thReady())) {
       const nowMs = Date.now();
       const prep = prepararThreads(post, { stem, nowMs, hoy: now.date, agenda: (thAgenda ??= leerAgenda()), historial: leerHistorial(), mode: thMode(), hayVideo: existsSync(videoFile), videoUrl });
       if (DRY) log(`[prueba] ${mostrarPrueba(prep, now)}`);
