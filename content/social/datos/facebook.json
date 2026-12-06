@@ -1,10 +1,19 @@
 {
-  "fetchedAt": "2026-12-06T15:30:48.292Z",
+  "fetchedAt": "2026-12-06T15:43:49.419Z",
   "account": {
     "followers": 1,
     "likes": 1
   },
   "posts": [
+    {
+      "id": "1483709388158492_122104591005566504",
+      "createdAt": "2026-12-06T15:30:57+0000",
+      "url": "https://www.facebook.com/reel/1630348038287866/",
+      "text": "Domingo por el oeste de Buenos Aires: 3 planes para el que vive acá.\n\n🎻 Feria de Mataderos: comidas regionales, artesanías y folclore en la calle\n🏎️ Museo del",
+      "reactions": 0,
+      "comments": 0,
+      "shares": 0
+    },
     {
       "id": "1483709388158492_122104487295566504",
       "createdAt": "2026-12-06T13:40:22+0000",
@@ -172,15 +181,6 @@
       "createdAt": "2026-12-04T01:13:41+0000",
       "url": "https://www.facebook.com/reel/1045430461910045/",
       "text": "¿Cuántos lugares de Buenos Aires reconocés de muy cerca? Contá cuántos sacaste. Todos, en chehagamos.com #BuenosAires\n\nTodo el plan: https://www.chehagamos.com/",
-      "reactions": 0,
-      "comments": 0,
-      "shares": 0
-    },
-    {
-      "id": "1483709388158492_122102167059566504",
-      "createdAt": "2026-12-03T22:44:51+0000",
-      "url": "https://www.facebook.com/reel/1903117954438424/",
-      "text": "Plan para hoy, gratis y a pie: ver caer el sol sobre los diques de Puerto Madero 🌇\n\nCruzá el Puente de la Mujer, caminá los docks junto al agua y, para el find",
       "reactions": 0,
       "comments": 0,
       "shares": 0

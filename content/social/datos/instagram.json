@@ -1,12 +1,28 @@
 {
-  "fetchedAt": "2026-12-06T15:28:47.135Z",
+  "fetchedAt": "2026-12-06T15:43:44.848Z",
   "account": {
     "id": "17841440453287173",
-    "followers_count": 6,
+    "followers_count": 7,
     "follows_count": 2,
-    "media_count": 25
+    "media_count": 26
   },
   "media": [
+    {
+      "id": "18348400516277828",
+      "caption": "Domingo por el oeste de Buenos Aires: 3 planes para el que vive acá.\n\n🎻 Feria de Mataderos: comidas regionales, artesanías y folclore en la calle (y al lado, e",
+      "comments_count": 0,
+      "like_count": 0,
+      "media_type": "VIDEO",
+      "permalink": "https://www.instagram.com/reel/DgnLWrgi05o/",
+      "timestamp": "2026-12-06T15:29:24+0000",
+      "insights": {
+        "reach": 0,
+        "views": 0,
+        "saved": 0,
+        "shares": 0,
+        "total_interactions": 0
+      }
+    },
     {
       "id": "17995239561073202",
       "caption": "Domingo de museos en Buenos Aires: 3 casas que no son las de siempre.\n\n🏛️ Museo Fernández Blanco, Retiro: platería colonial y arte hispanoamericano en el Palac",
@@ -16,8 +32,8 @@
       "permalink": "https://www.instagram.com/reel/Dgm-rxehz_a/",
       "timestamp": "2026-12-06T13:38:44+0000",
       "insights": {
-        "reach": 26,
-        "views": 43,
+        "reach": 39,
+        "views": 48,
         "saved": 0,
         "shares": 0,
         "total_interactions": 0
@@ -32,7 +48,7 @@
       "permalink": "https://www.instagram.com/reel/Dgm-ciQh8Rc/",
       "timestamp": "2026-12-06T13:36:49+0000",
       "insights": {
-        "reach": 2,
+        "reach": 3,
         "views": 3,
         "saved": 0,
         "shares": 0,
@@ -96,7 +112,7 @@
       "permalink": "https://www.instagram.com/reel/DglI4TTBAZK/",
       "timestamp": "2026-12-05T20:29:21+0000",
       "insights": {
-        "reach": 5,
+        "reach": 6,
         "views": 8,
         "saved": 0,
         "shares": 0,
@@ -208,8 +224,8 @@
       "permalink": "https://www.instagram.com/reel/Dgi9nWUhDmM/",
       "timestamp": "2026-12-05T00:12:25+0000",
       "insights": {
-        "reach": 65,
-        "views": 75,
+        "reach": 66,
+        "views": 76,
         "saved": 1,
         "shares": 0,
         "total_interactions": 1
@@ -257,7 +273,7 @@
       "timestamp": "2026-12-04T15:38:38+0000",
       "insights": {
         "reach": 53,
-        "views": 61,
+        "views": 62,
         "saved": 0,
         "shares": 0,
         "total_interactions": 0
@@ -272,7 +288,7 @@
       "permalink": "https://www.instagram.com/reel/DghnNdRhVJm/",
       "timestamp": "2026-12-04T11:37:26+0000",
       "insights": {
-        "reach": 67,
+        "reach": 68,
         "views": 91,
         "saved": 1,
         "shares": 0,
@@ -288,7 +304,7 @@
       "permalink": "https://www.instagram.com/reel/Dggfs_hMqh0/",
       "timestamp": "2026-12-04T01:12:32+0000",
       "insights": {
-        "reach": 116,
+        "reach": 117,
         "views": 140,
         "saved": 0,
         "shares": 0,
@@ -309,22 +325,6 @@
         "saved": 0,
         "shares": 0,
         "total_interactions": 3
-      }
-    },
-    {
-      "id": "17995964442073000",
-      "caption": "Qué hacer en Buenos Aires este finde (4 al 6 de diciembre): 5 planes, los gratis primero.\n\n🍝 Festival de Cocina Italiana: sáb y dom, 12 a 23 h, Hipódromo de Pa",
-      "comments_count": 0,
-      "like_count": 4,
-      "media_type": "VIDEO",
-      "permalink": "https://www.instagram.com/reel/DggOe3chY75/",
-      "timestamp": "2026-12-03T22:42:06+0000",
-      "insights": {
-        "reach": 171,
-        "views": 211,
-        "saved": 1,
-        "shares": 0,
-        "total_interactions": 5
       }
     }
   ]
