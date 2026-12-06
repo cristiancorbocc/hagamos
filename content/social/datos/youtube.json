@@ -1,19 +1,30 @@
 {
-  "fetchedAt": "2026-12-06T13:43:54.372Z",
+  "fetchedAt": "2026-12-06T14:04:09.686Z",
   "warning": "sin comentarios: GET https://www.googleapis.com/youtube/v3/commentThreads?part=snippet,replies&maxResults=50&textFormat=plainText&videoId=aLEh1yHYPA8 → Request had insufficient ",
   "account": {
     "viewCount": "3242",
     "subscriberCount": "3",
     "hiddenSubscriberCount": false,
-    "videoCount": "15"
+    "videoCount": "16"
   },
   "videos": [
+    {
+      "id": "UDBGu98YAtI",
+      "title": "4 cafés notables de Buenos Aires para el sábado #Shorts",
+      "publishedAt": "2026-12-06T13:44:11Z",
+      "privacy": "public",
+      "viewCount": "14",
+      "likeCount": "0",
+      "dislikeCount": "0",
+      "favoriteCount": "0",
+      "commentCount": "0"
+    },
     {
       "id": "sHc8T63dgJw",
       "title": "Qué hacer hoy sábado 5 de diciembre en Buenos Aires #Shorts",
       "publishedAt": "2026-12-06T13:40:33Z",
       "privacy": "public",
-      "viewCount": "0",
+      "viewCount": "9",
       "likeCount": "0",
       "dislikeCount": "0",
       "favoriteCount": "0",
