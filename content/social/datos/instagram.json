@@ -1,9 +1,9 @@
 {
-  "fetchedAt": "2026-12-06T18:43:36.057Z",
+  "fetchedAt": "2026-12-06T18:52:16.690Z",
   "account": {
     "id": "17841440453287173",
-    "followers_count": 6,
-    "follows_count": 1,
+    "followers_count": 7,
+    "follows_count": 2,
     "media_count": 27
   },
   "media": [
@@ -16,7 +16,7 @@
       "permalink": "https://www.instagram.com/reel/Dgnf9JeBlP2/",
       "timestamp": "2026-12-06T18:29:28+0000",
       "insights": {
-        "reach": 0,
+        "reach": 1,
         "views": 2,
         "saved": 0,
         "shares": 0,
@@ -32,8 +32,8 @@
       "permalink": "https://www.instagram.com/reel/DgnLWrgi05o/",
       "timestamp": "2026-12-06T15:29:24+0000",
       "insights": {
-        "reach": 52,
-        "views": 61,
+        "reach": 55,
+        "views": 63,
         "saved": 0,
         "shares": 0,
         "total_interactions": 2
@@ -48,7 +48,7 @@
       "permalink": "https://www.instagram.com/reel/Dgm-rxehz_a/",
       "timestamp": "2026-12-06T13:38:44+0000",
       "insights": {
-        "reach": 59,
+        "reach": 61,
         "views": 64,
         "saved": 0,
         "shares": 0,
@@ -139,7 +139,7 @@
       "id": "18383674663243127",
       "caption": "Hoy sábado 5/12, 3 planes para esta tarde en Buenos Aires:\n\n🕓 16 h: recorrido público en el Museo Moderno (San Telmo), gratis y sin inscripción\n🎸 18 h: Sonido",
       "comments_count": 0,
-      "like_count": 1,
+      "like_count": 2,
       "media_type": "VIDEO",
       "permalink": "https://www.instagram.com/reel/Dgk7JBiAVrN/",
       "timestamp": "2026-12-05T18:29:18+0000",
@@ -148,7 +148,7 @@
         "views": 128,
         "saved": 1,
         "shares": 1,
-        "total_interactions": 3
+        "total_interactions": 4
       }
     },
     {
@@ -171,7 +171,7 @@
       "id": "18399753682166033",
       "caption": "3 mercados de Buenos Aires para esta mañana de sábado:\n\n🪑 Mercado de Pulgas, Colegiales: un galpón con muebles antiguos y objetos raros\n🧀 Mercado del Progreso",
       "comments_count": 0,
-      "like_count": 0,
+      "like_count": 1,
       "media_type": "VIDEO",
       "permalink": "https://www.instagram.com/reel/DgkY0bXNIqJ/",
       "timestamp": "2026-12-05T13:29:21+0000",
@@ -180,7 +180,7 @@
         "views": 117,
         "saved": 1,
         "shares": 0,
-        "total_interactions": 1
+        "total_interactions": 2
       }
     },
     {
