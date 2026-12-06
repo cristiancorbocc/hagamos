@@ -123,7 +123,7 @@ Node local en Windows: `C:\Users\ACER\.local\node`.
 ## Seguridad
 
 - Cero API keys, tokens o contraseñas en código, docs, commits ni historial. Los secretos viven solo en GitHub →
-  Settings → Secrets (redes, incluido `THREADS_USER_ID`/`THREADS_ACCESS_TOKEN`, GA, `FIRECRAWL_API_KEY`) y en `.env`/`.env.local` (ignorados; plantilla en `.env.example`).
+  Settings → Secrets (redes, incluido `THREADS_ACCESS_TOKEN`, GA, `FIRECRAWL_API_KEY`) y en `.env`/`.env.local` (ignorados; plantilla en `.env.example`).
   Nunca pedirlos por chat. Clave nueva → nombre vacío en `.env.example` + patrón en `gate.mjs` (skill `security-audit`).
 - El repo es **público**: todo lo que se commitea se ve. `npm run seguridad` busca secretos en git, `dist/` y
   workflows; `-- --historial` recorre todo el historial. Auditoría completa: skill `security-audit`.

@@ -30,7 +30,7 @@ turnos y publica lo que esté en la cola con el sello de calidad. Se arma primer
 | 02/01/2027 (4 semanas) | 6 | 08:00, 12:30, 15:30, 18:30, 20:30, 22:00 |
 | 30/01/2027 (siempre) | 4 | 08:00, 12:30, 18:30, 20:30 |
 
-Siempre en las 4 redes. Los cupos de abajo (carruseles, videos, palancas) se ajustan en proporción.
+Siempre en las 4 redes (y en Threads como texto con link, automático desde la misma pieza). Los cupos de abajo (carruseles, videos, palancas) se ajustan en proporción.
 
 ## 2. Plan del día (una pieza por turno)
 - **Si `content/social/equipo/pizarron.md` tiene un "PLAN APROBADO POR EL DUEÑO" para la fecha, manda sobre todo lo de abajo**: se respetan sus temas, turnos, formatos y links tal cual. El radar y el equipo solo eligen los lugares de cada lista, la plantilla, el look y el empaquetado.

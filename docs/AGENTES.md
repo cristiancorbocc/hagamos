@@ -62,7 +62,7 @@ Tres áreas, un responsable por tarea. Si dos agentes podrían hacer lo mismo, m
 | | `redes-produccion` | Dentro del SMM | Guion, datos con fuente, B-roll | Diseño y publicación |
 | | `redes-diseno` | Dentro del SMM | Cuadro fijo (placas) | Ritmo y audio |
 | | `redes-edicion` | Dentro del SMM | Versión animada, ritmo, audio | Textos |
-| | `redes-empaquetado` | Dentro del SMM | Feedback diario y empaquetado de las 4 redes | Producción y diseño |
+| | `redes-empaquetado` | Dentro del SMM | Feedback diario y empaquetado de las 4 redes, más el texto de Threads (`threads.*`, opcional) | Producción y diseño |
 | **Producto (web)** | Rutina "mejora diaria" | Nube, 09:00 | Lugares, fotos, UX, blog, código nuevo | Agenda y redes |
 | | `curador-agenda` | Nube, 08:00 | `content/curated-events.json` (agenda investigada) | Código |
 | | `curador-escapadas` | Nube, 12:00 | `src/escapadas/escapadas.ts` (sección Escapadas) | El resto del código |
