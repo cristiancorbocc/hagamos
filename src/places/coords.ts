@@ -249,4 +249,8 @@ export const PLACE_COORDS: Readonly<Record<string, readonly [number, number]>> =
   'versalles-esperando-la-carroza': [-34.62852, -58.51907],
   'nueva-pompeya': [-34.65184, -58.41716],
   'barrio-rawson': [-34.59655, -58.4862],
+  'museo-del-automovil': [-34.6206, -58.52594],
+  'gino-torta-de-ricota': [-34.61283, -58.47106],
+  'el-faro': [-34.58483, -58.48851],
+  'estacion-constitucion': [-34.62912, -58.3792],
 };

@@ -22,6 +22,8 @@ los candidatos, en las tablas de abajo. Ningún dato sale de Google Maps. Las co
   se sumaron **8 páginas de barrio nuevas** (/barrios/…). La guía queda en 238 lugares.
 - **Segunda tanda (mismo día, pedido del dueño: "todavía veo pocos planes en el oeste y el sur")**: 10 lugares más
   y 4 páginas de barrio. La guía queda en **248 lugares** y los barrios en cero bajan de 15 a **5** (ver sección 3b).
+- **Tercera tanda (mismo día: "sí, seguí")**: 4 lugares más y la página de Parque Chas. La guía queda en **252
+  lugares** y solo **2 barrios** siguen en cero: Villa Lugano y Vélez Sarsfield (ver sección 3c).
 
 ## 2. Matriz barrio × tipo (antes y después)
 
@@ -98,10 +100,18 @@ Flores. Cada una arma su ItemList y sus preguntas frecuentes, y entra sola en el
 Todos tienen foto real de Commons, revisada a mano, salvo El Bodegón de Villa Luro (placa de marca). Páginas de barrio
 nuevas: Parque Patricios, Liniers, La Paternal y Saavedra. La introducción de Barracas suma el Circuito Cultural.
 
-**Barrios que siguen en cero** (5): Constitución, Villa General Mitre, Villa Real, Vélez Sarsfield y Villa Lugano. En las
-fuentes oficiales y en los medios no apareció ningún plan estable y verificable para ellos. Pistas para la próxima
-tanda: el mural del Guernica y el bodegón Gino en Villa General Mitre (según la Ciudad), Plaza Constitución y la
-historia de su estación, y la oferta de los clubes de barrio de Lugano y Vélez Sarsfield.
+## 3c. Tercera tanda: los barrios que quedaban en cero (verificada el 05/12/2026)
+
+| Lugar | Barrio | Tipo | Por qué vale | Fuente |
+| --- | --- | --- | --- | --- |
+| Museo del Automóvil | Villa Real (0 → 1) | Museo | Autos de época y coches de Fangio y Gálvez | [Turismo BA](https://turismo.buenosaires.gob.ar/es/otros-establecimientos/museo-del-autom%C3%B3vil) |
+| Gino | Villa General Mitre (0 → 1) | Pizzería | La torta de ricota más famosa de la ciudad, desde 1943; Sitio de Interés Cultural | [Canal 26 21/12/2025](https://www.canal26.com/general/2025/12/21/su-receta-es-un-misterio-cuanto-cuesta-la-torta-de-ricota-de-gino-la-mejor-de-toda-caba/) |
+| Estación y Plaza Constitución | Constitución (0 → 1) | Paseo (gratis) | El hall monumental de la gran estación del sur | [Turismo BA](https://turismo.buenosaires.gob.ar/es/atractivo/constitucion) |
+| El Faro | Parque Chas (1 → 2) | Bodegón | Almacén de 1931, Bar Notable desde 2010, con ciclo de tango desde 2007 | [Canal 26 01/12/2026](https://www.canal26.com/turismo/2026/12/01/nacio-como-almacen-en-1931-funcionaba-las-24-horas-y-en-2007-recupero-su-esplendor-hoy-es-un-bodegon-de-caba-con-milanesas-gigantes-y-tango-en-vivo/) |
+
+**Siguen en cero (2):** Villa Lugano y Vélez Sarsfield. Para Lugano, la Ciudad tiene una página del Parque Natural Lago
+Lugano, pero hoy no se puede leer (da error 403) y ningún medio confirma visitas abiertas. Para Vélez Sarsfield solo
+aparecen plazas de barrio renovadas; el club Vélez y su estadio quedan en Liniers. Cuando haya una fuente, se suman.
 
 ## 4. Candidatos priorizados (falta verificarlos o les falta un dato)
 

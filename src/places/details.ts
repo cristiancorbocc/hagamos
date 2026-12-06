@@ -1208,6 +1208,26 @@ export const PLACE_DETAILS: Readonly<Record<string, PlaceDetail>> = {
     tip: 'Es un barrio residencial: caminalo en silencio y buscá la placa en la casa donde vivió Cortázar, sobre la calle que hoy lleva su nombre.',
     source: 'https://www.canal26.com/turismo/2026/05/25/el-barrio-secreto-de-buenos-aires-donde-vivio-julio-cortazar-casitas-inglesas-gatos-guardianes-y-un-encanto-unico/',
   },
+  'museo-del-automovil': {
+    about: 'Es un museo de Villa Real, en Irigoyen 2265, inaugurado en el año 2000. Reúne autos de época y otros que pertenecieron a pilotos como Juan Manuel Fangio y Oscar Gálvez, con un espacio dedicado a Gálvez y escenas que recrean talleres mecánicos y estaciones de servicio de otras épocas.',
+    tip: 'Abre sobre todo los fines de semana: confirmá días en la fuente antes de ir. Un plan ideal para ir con chicos fierreros.',
+    source: 'https://turismo.buenosaires.gob.ar/es/otros-establecimientos/museo-del-autom%C3%B3vil',
+  },
+  'gino-torta-de-ricota': {
+    about: 'Abrió en 1943 sobre Juan B. Justo, en Villa General Mitre, como pizzería, lechería y heladería. Su torta de ricota, de receta guardada, es la más famosa de la ciudad: hacen cientos por semana. En 2022 la Legislatura porteña declaró el local Sitio de Interés Cultural.',
+    tip: 'Llevate una torta entera: es el regalo perfecto para caer de visita a una casa.',
+    source: 'https://www.canal26.com/general/2025/12/21/su-receta-es-un-misterio-cuanto-cuesta-la-torta-de-ricota-de-gino-la-mejor-de-toda-caba/',
+  },
+  'el-faro': {
+    about: 'Nació en 1931 como almacén de ramos generales en la esquina de Constituyentes y La Pampa, donde se cruzan Parque Chas, Villa Urquiza, Villa Pueyrredón y Agronomía. Hoy es bodegón y Bar Notable desde 2010. Desde 2007 tiene el ciclo de tango El tango vuelve al barrio.',
+    tip: 'Andá una noche de tango en vivo y pedí pastas o una milanesa para compartir. Confirmá la fecha del ciclo en sus redes.',
+    source: 'https://www.canal26.com/turismo/2026/12/01/nacio-como-almacen-en-1931-funcionaba-las-24-horas-y-en-2007-recupero-su-esplendor-hoy-es-un-bodegon-de-caba-con-milanesas-gigantes-y-tango-en-vivo/',
+  },
+  'estacion-constitucion': {
+    about: 'Es la terminal del tren Roca y la puerta de entrada al sur del conurbano. El edificio actual empezó a construirse en 1925 y tiene un hall enorme con aire de palacio. Enfrente está Plaza Constitución, abierta al público en 1892, que le dio nombre al barrio.',
+    tip: 'Entrá al hall aunque no viajes y mirá para arriba. Es una zona de mucho movimiento: andá de día y con tus cosas cerca.',
+    source: 'https://turismo.buenosaires.gob.ar/es/atractivo/constitucion',
+  },
 };
 
 /** Introducción de cada barrio con página propia (/barrios/<slug>): los que tienen dos o más lugares en la guía. */
@@ -1252,6 +1272,8 @@ export const BARRIO_INTROS: Readonly<Record<string, string>> = {
     'Liniers es la puerta oeste de la ciudad: el barrio boliviano sobre José León Suárez, con salteñas y productos andinos, y El Ferroviario, la parrilla gigante al lado de la cancha de Vélez.',
   'La Paternal':
     'La Paternal es tierra de Maradona: La Casa de D10S, a metros de la cancha de Argentinos Juniors, y planes de barrio como los flippers de Pinbar10.',
+  'Parque Chas':
+    'Parque Chas es el barrio laberinto: calles en círculo con nombres de ciudades europeas y, en su borde, El Faro, el bodegón y Bar Notable con tango en vivo.',
   Saavedra:
     'Saavedra es el norte verde de la ciudad: el Parque Saavedra, con juegos y pasto, y el Parque Sarmiento, el gran polideportivo con pista de atletismo, bicisenda y pileta.',
 };
