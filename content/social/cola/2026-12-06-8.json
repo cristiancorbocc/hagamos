@@ -1,0 +1,119 @@
+{
+  "date": "2026-12-06",
+  "publishAt": "20:30",
+  "pillar": "Salir",
+  "estilo": "noche",
+  "link": "https://www.chehagamos.com/lugares/tipo/coctelerias",
+  "sources": [
+    "src/places/places.ts#acuario-bar",
+    "src/places/places.ts#uptown",
+    "src/places/places.ts#victor-audio-bar",
+    "src/places/places.ts#la-fuerza",
+    "src/places/places.ts#tres-monos"
+  ],
+  "experimento": {
+    "hipotesis": "Un video para el que trabaja de lunes a viernes, publicado el domingo a la noche, con cierre \"guardalo para el lunes\", se guarda más que los planes de finde.",
+    "cambio": "Tema after office (bares para después del laburo) publicado el domingo a la noche, con las paradas como puerta que se abre, a las 20:30"
+  },
+  "slides": [
+    {
+      "kind": "cover",
+      "title": "5 bares para el after office del lunes",
+      "subtitle": "Guardalo para la semana",
+      "photo": "/fotos/libres/px-227113-friends-toast-bar.jpg"
+    },
+    {
+      "kind": "closing",
+      "title": "Guardalo para el lunes",
+      "subtitle": "Todas las coctelerías en chehagamos.com"
+    }
+  ],
+  "remotion": {
+    "plantilla": "lista",
+    "look": {
+      "paleta": "noche",
+      "titulo": "sticker",
+      "transicion": "barrido"
+    },
+    "gancho": {
+      "etiqueta": "After office del lunes",
+      "lineas": [
+        "5 bares para",
+        "el after office"
+      ],
+      "remate": [
+        "¿A cuál vas",
+        "con tu equipo?"
+      ],
+      "fotos": [
+        {
+          "id": "pexels-14506153",
+          "foco": "50% 50%"
+        },
+        {
+          "id": "pexels-22690642",
+          "foco": "50% 50%"
+        }
+      ]
+    },
+    "paradas": [
+      {
+        "antes": "Highballs y vinos en Retiro:",
+        "nombre": "Acuario Bar",
+        "barrio": "Retiro",
+        "fotos": []
+      },
+      {
+        "antes": "Entrás por una boca de subte:",
+        "nombre": "Uptown & The Bronx",
+        "barrio": "Palermo",
+        "fotos": []
+      },
+      {
+        "antes": "Un bar pensado para escuchar:",
+        "nombre": "Victor Audio Bar",
+        "barrio": "Palermo",
+        "fotos": []
+      },
+      {
+        "antes": "Vermut propio y picada:",
+        "nombre": "La Fuerza",
+        "barrio": "Chacarita",
+        "fotos": []
+      },
+      {
+        "antes": "Tragos con ingredientes locales:",
+        "nombre": "Tres Monos",
+        "barrio": "Palermo",
+        "fotos": []
+      }
+    ],
+    "cierre": {
+      "lineas": [
+        "Guardalo",
+        "para el lunes"
+      ],
+      "sitio": "chehagamos.com"
+    }
+  },
+  "instagram": {
+    "format": "reel",
+    "caption": "5 bares de Buenos Aires para el after office del lunes:\n\n🥃 Acuario Bar, Retiro: highballs y vinos de Mendoza\n🚇 Uptown & The Bronx, Palermo: se entra por una boca de subte\n🎧 Victor Audio Bar, Palermo: un bar pensado para escuchar\n🍷 La Fuerza, Chacarita: vermut propio y picada\n🍸 Tres Monos, Palermo: tragos con ingredientes argentinos\n\n¿A cuál vas con tu equipo? Guardalo para el lunes.\n\nTodas las coctelerías en chehagamos.com (link en la bio).\n\n#buenosaires #afteroffice #coctelería #quehacerenbuenosaires",
+    "alt": [
+      "Bartender decorando un trago con una flor sobre una barra de mármol, con el título: 5 bares para el after office del lunes.",
+      "Cierre: guardalo para el lunes. Todas las coctelerías en chehagamos.com."
+    ]
+  },
+  "tiktok": {
+    "format": "video",
+    "title": "5 bares en Buenos Aires para el after office del lunes",
+    "caption": "After office del lunes: Acuario Bar, Uptown & The Bronx, Victor Audio Bar, La Fuerza y Tres Monos. ¿A cuál vas con tu equipo? Guardalo. Más en chehagamos.com #buenosaires #afteroffice #quehacerenbuenosaires"
+  },
+  "youtube": {
+    "title": "5 bares para el after office en Buenos Aires #Shorts",
+    "description": "Cinco bares para el after office en Buenos Aires: Acuario Bar (Retiro), Uptown & The Bronx, Victor Audio Bar y Tres Monos (Palermo) y La Fuerza (Chacarita). Todas las coctelerías: https://www.chehagamos.com/lugares/tipo/coctelerias\n\n#buenosaires #afteroffice"
+  },
+  "facebook": {
+    "text": "5 bares de Buenos Aires para el after office del lunes:\n\n🥃 Acuario Bar, Retiro\n🚇 Uptown & The Bronx, Palermo (se entra por una boca de subte)\n🎧 Victor Audio Bar, Palermo\n🍷 La Fuerza, Chacarita\n🍸 Tres Monos, Palermo\n\n¿A cuál vas con tu equipo? Todas las coctelerías: https://www.chehagamos.com/lugares/tipo/coctelerias"
+  }
+}
