@@ -11,6 +11,9 @@
 - Repetidos: misma URL de plan → 7 días sin volver (como los lugares en `variedad.mjs`); páginas de lista
   (`/agenda/hoy`, `/lugares/tipo/…`) → no se repite el mismo texto.
 - No había un `refresh-tokens.yml`: la renovación vive en `publish.mjs` + `redes.yml` como la de Instagram.
+- Threads no recupera turnos atrasados (máx. 60 min tarde): el primer turno con secretos iba a largar 5 piezas juntas.
+- Web (revisión UX): las redes del pie pasan de una lista de 4 renglones con el usuario repetido a una fila de 5 botones
+  (ícono + nombre, ≥44 px; en celular grilla de 5) y "@chehagamos" una sola vez en el título. Threads también en `sameAs`.
 
 ## SEO/GEO diario con estándar máximo (06/12/2026, noche)
 

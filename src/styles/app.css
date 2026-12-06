@@ -389,9 +389,20 @@ a:hover {
   font-weight: 600;
 }
 
-.footer-social__handle {
-  color: var(--ink-muted);
-  font-weight: 400;
+/* Celular: una sola fila de 5, ícono arriba y nombre abajo (cada botón de 44 px o más). */
+@media (max-width: 599px) {
+  .footer-social__links {
+    display: grid;
+    grid-template-columns: repeat(5, 1fr);
+    width: 100%;
+    gap: var(--s1);
+  }
+  .footer-inner .footer-social__link {
+    flex-direction: column;
+    justify-content: center;
+    gap: 2px;
+    font-size: .75rem;
+  }
 }
 
 /* ---------- Tipografía de página ---------- */

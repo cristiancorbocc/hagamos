@@ -150,14 +150,12 @@ export function Layout({ children }: { children: ReactNode }) {
       <footer className="site-footer">
         <div className="container footer-inner">
           <nav className="footer-social" aria-label="Nuestras redes">
-            <span className="footer-social__label">Seguinos: un plan nuevo todos los días</span>
+            <span className="footer-social__label">Seguinos en @chehagamos: un plan nuevo todos los días</span>
             <span className="footer-social__links">
               {SOCIAL_PROFILES.map((s) => (
-                <a key={s.name} className="footer-social__link" href={s.url} target="_blank" rel="me noopener noreferrer">
+                <a key={s.name} className="footer-social__link" href={s.url} target="_blank" rel="me noopener noreferrer" title={`${s.name}: ${s.handle}`}>
                   <SocialIcon name={s.name} />
-                  <span>
-                    {s.name} <span className="footer-social__handle">{s.handle}</span>
-                  </span>
+                  <span>{s.name}</span>
                 </a>
               ))}
             </span>
@@ -197,6 +195,13 @@ function SocialIcon({ name }: { name: string }) {
     return (
       <svg {...common} fill="currentColor">
         <path d="M13.5 21v-7.5h2.5l.4-3h-2.9V8.6c0-.9.3-1.5 1.5-1.5h1.6V4.4c-.3 0-1.2-.1-2.3-.1-2.3 0-3.8 1.4-3.8 3.9v2.3H8v3h2.5V21h3z" />
+      </svg>
+    );
+  if (name === 'Threads')
+    return (
+      <svg {...common} fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round">
+        <circle cx="12" cy="12" r="4" />
+        <path d="M16 8v5a3 3 0 0 0 6 0v-1a10 10 0 1 0-3.9 7.9" />
       </svg>
     );
   if (name === 'YouTube')

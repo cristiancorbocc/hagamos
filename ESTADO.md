@@ -53,7 +53,10 @@ Horas de Buenos Aires (UTC−3).
   los patrones de secretos de `gate.mjs` + links solo a chehagamos.com, sin "app", precios ni marketing.
   `THREADS_MODE=text|video` (video solo si existe el .mp4). Token renovado cada 7 días (`th_refresh_token`) y guardado
   por `redes.yml` con `GH_SECRETS_TOKEN`. Sin secretos se saltea limpio. Prueba:
-  `node scripts/social/threads.mjs dry-run [stem] --ahora AAAA-MM-DDTHH:MM`.
+  `node scripts/social/threads.mjs dry-run [stem] --ahora AAAA-MM-DDTHH:MM`. El dueño creó el perfil de la marca
+  (threads.com/@chehagamos), habilitó la API en la App de Meta y cargó los secretos el 06/12 a la noche; Threads solo
+  publica la pieza de su turno (hasta 60 min tarde, nunca lo atrasado del día). En la web: Threads en el pie y en
+  `sameAs`; las redes pasaron a una fila de 5 botones de 44 px (ícono + nombre, "@chehagamos" una sola vez).
 - 06/12 (noche): **auditoría y mejora UX/UI mobile-first** (skill `impeccable`): "← Volver" y el botón Atrás
   vuelven a la lista **con los filtros** (`?zona=`, `?gratis=`, `?fecha=`, `?q=`) **y al mismo lugar del scroll**
   (`BackLink` y `takeRestoreY` en `src/router.tsx`); filtro de Escapadas en la URL (`?tipo=dia`); agenda sin
@@ -102,8 +105,7 @@ Horas de Buenos Aires (UTC−3).
 
 ## Pendiente
 
-- 👤 Dueño: activar Threads (docs/REDES_CONEXION.md → "Threads"): caso de uso de Threads en la App de Meta,
-  token largo y los secretos `THREADS_USER_ID` y `THREADS_ACCESS_TOKEN`. Hasta entonces el robot lo saltea.
+- Threads: confirmar el primer post real (turno 20:30 del 06/12) en `content/social/publicado/2026-12-06-8.json`.
 - La regla de 4 h existe solo en Threads: la misma pieza de agenda de las 15:30 del 06/12 salió en las otras redes con
   eventos que empezaban en 35 min. Decidir si se aplica a las cinco redes.
 - 👤 Dueño (UX): ¿sacamos la etiqueta chica arriba del título de la portada ("Planes en Buenos Aires")? `impeccable`

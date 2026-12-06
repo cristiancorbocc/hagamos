@@ -12,6 +12,9 @@ description: Use when designing or changing what visitors see on chehagamos.com:
 - Botones de al menos 44 px de alto para tocar. Menús que se abren en el flujo (no flotando fuera de la pantalla).
 - Números que dan confianza (contadores), siempre con su link.
 - Nada de "app" en los textos.
+- Redes (06/12/2026): en el pie, una fila de botones (ícono + nombre, ≥44 px; grilla de 5 en el celular), el usuario
+  "@chehagamos" una sola vez en el título. Una red nueva se suma solo en `SOCIAL_PROFILES` (`src/config/site.ts`) y su
+  ícono en `SocialIcon` (Layout.tsx): sale sola en el pie y en `sameAs`.
 - Filtros siempre en la URL (`replaceState`) y "← Volver" con `BackLink` (`src/router.tsx`): la persona vuelve a la
   lista con sus filtros y al mismo lugar del scroll (06/12/2026).
 - Nunca una pantalla vacía: sin resultados, decir por qué, "Limpiar filtros" en un toque y planes alternativos.
