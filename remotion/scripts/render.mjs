@@ -93,8 +93,11 @@ export async function renderizar(json, salida, { musicaId = null, musicaArchivo 
   await prepararMusica(g, { id: musicaId ?? g.musica?.id, archivo: musicaArchivo, minimo: segundosVoz });
   if (g.voz?.bloques?.length) g.mezcla = mezclaDe(lufsDe(path.join(REMOTION, 'public', g.voz.archivo)), lufsDe(path.join(REMOTION, 'public', 'musica', `${g.musica.id}.mp3`))) ?? undefined;
   prepararFijos();
-  const { bundle } = await import('@remotion/bundler');
-  const { renderMedia, selectComposition } = await import('@remotion/renderer');
+  // Import dinámico con nombre en variable y @vite-ignore: los tests (vitest) importan este archivo por `mezclaDe` y
+  // en CI no están las dependencias de remotion/; así Vite no intenta resolverlas (06/12/2026).
+  const [bundler, renderer] = ['@remotion/bundler', '@remotion/renderer'];
+  const { bundle } = await import(/* @vite-ignore */ bundler);
+  const { renderMedia, selectComposition } = await import(/* @vite-ignore */ renderer);
   const serveUrl = await bundle({ entryPoint: path.join(REMOTION, 'src/index.ts'), rootDir: REMOTION, publicDir: path.join(REMOTION, 'public') });
   const inputProps = { g };
   const composition = await selectComposition({ serveUrl, id: 'Cola', inputProps });
