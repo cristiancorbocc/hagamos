@@ -26,6 +26,7 @@ Horas de Buenos Aires (UTC−3).
 
 ## Cambios recientes (lo último arriba)
 
+- 06/12: limpieza aprobada por el dueño: borradas copias viejas de skills, prompts, plantillas, propuestas descartadas y scripts sin uso (incluido Pollinations); paquete v1.4 movido a `docs/paquete-v1.4/` y roadmaps a `docs/archivo/`. Falta actualizar `ba-visual-director` (menciona `generate_image.py`).
 - 06/12: reorganización: `CLAUDE.md` corto con protocolo de auto-memoria, este `ESTADO.md`,
   `DIAGNOSTICO_ARQUITECTURA.md`, 11 skills externas (marketingskills + social-media-skills, solo texto, MIT),
   `.agents/brand-profile.md`, `.agents/product-marketing.md` y skill propia `web-dev`.
@@ -37,7 +38,6 @@ Horas de Buenos Aires (UTC−3).
 ## Pendiente
 
 - Mover a `.claude/skills/` y commitear: las 11 skills externas (ya están en `.claude/skills/`, sin commitear) y `web-dev` (en `.agents/skills/web-dev/`). Esta sesión no puede escribir en `.claude/`.
-- 👤 Dueño: aprobar el borrado de archivos muertos (lista en `DIAGNOSTICO_ARQUITECTURA.md` §6).
 - 👤 Dueño: decidir si las redes muestran precio y horario. Pedido del 06/12 ("precio real, GRATIS si es libre,
   horario/tip"), pero la base hoy no guarda precios (decisión 03/12) y `validate.mjs`/`variedad.mjs` frenan precios.
   Mientras tanto: GRATIS cuando es libre; precio/horario solo si están en la base, si no "confirmalo en la fuente".

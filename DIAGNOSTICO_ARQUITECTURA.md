@@ -22,7 +22,7 @@ infra/reloj-redes/   Worker de Cloudflare que dispara redes.yml a horario
 .claude/        agents (10), commands (2), skills (37 propias o adaptadas + 11 externas nuevas)
 .agents/        contexto de marca para skills externas
 docs/           18 documentos (principios, playbooks, planes)
-00_…15_*.md     paquete original v1.4 (especificación inicial, 10/11/2026)
+docs/paquete-v1.4/   paquete original (especificación inicial, 10/11/2026); docs/archivo/ roadmaps viejos
 ```
 
 ## 2. Workflows de GitHub Actions
@@ -89,20 +89,14 @@ reportes, deploy de Cloudflare en cada push, CI.
 - Cualquier gasto, cuenta nueva, dominio o cambio de permisos.
 - Mover las 11 skills externas y `web-dev` dentro de `.claude/skills/` al repo (ver `ESTADO.md`).
 
-## 6. Archivos muertos o de más (para aprobar antes de borrar)
+## 6. Limpieza (aprobada por el dueño y hecha el 06/12/2026)
 
-En git:
-- `skills/` (8 skills viejas del paquete original; 7 están desactualizadas frente a `.claude/skills/`, 1 es igual).
-- `prompts/` (5 prompts de hitos del armado inicial, ya cumplidos).
-- `PROMPT_PARA_CLAUDE.md`, `DECISIONS_TEMPLATE.md`, `package.json.template`, `README_DRIVE.md` (del paquete inicial).
-- `DECISIONES_PENDIENTES.md`, `ROADMAP_CABA.md`, `ROADMAP_IMPLEMENTACION.md` (noviembre; reemplazados por `ESTADO.md`
-  y `docs/EMPRESA.md`) → mejor mover a `docs/archivo/` que borrar.
-- `00_…15_*.md` (paquete v1.4): no borrar; mover a `docs/paquete-v1.4/` para limpiar la raíz.
-- `docs/PROPUESTA_TOP_PIZZERIAS.md` (Top 20 descartado por el dueño) y `docs/PROPUESTA_SKILLS_AGENTES.md` (ya aplicada).
-- `scripts/generate_image.py` y `scripts/visual/descarga-pollinations.mjs` (IA de Pollinations; gratis inutilizable).
-- Scripts sin referencias (generadores de una sola vez; confirmar antes): `scripts/brand-assets.mjs`,
-  `scripts/build-family-plans.mjs`, `scripts/mapa-tarjeta.mjs`.
-
-Fuera de git (ignorados, se pueden borrar sin riesgo): `tmp-banner-zonas.png`, `tmp-social-sheet.png`,
-`tmp-semanal.eml`, `tmp-semanal.html`, `tmp-formatos/`, `tmp-pool-sheets/`, `importer-report.json`,
-`tsconfig.tsbuildinfo`, `qa-capturas/`, `.cache/`.
+- Borrados: `skills/` (copias viejas), `prompts/`, `PROMPT_PARA_CLAUDE.md`, `DECISIONS_TEMPLATE.md`,
+  `package.json.template`, `README_DRIVE.md`, `docs/PROPUESTA_TOP_PIZZERIAS.md`, `docs/PROPUESTA_SKILLS_AGENTES.md`,
+  `scripts/generate_image.py`, `scripts/visual/descarga-pollinations.mjs`, `scripts/brand-assets.mjs`,
+  `scripts/build-family-plans.mjs`, `scripts/mapa-tarjeta.mjs` y los temporales ignorados (`tmp-*`, `qa-capturas/`…).
+  Todo sigue en el historial de git si hace falta recuperarlo.
+- Movidos: paquete v1.4 (`00_…15_*.md`, `VERSION_Y_PRECEDENCIA.md`) → `docs/paquete-v1.4/`;
+  `DECISIONES_PENDIENTES.md`, `ROADMAP_CABA.md`, `ROADMAP_IMPLEMENTACION.md` → `docs/archivo/`.
+- Falta (no se puede desde una sesión compartida): la skill `ba-visual-director` todavía menciona `generate_image.py`
+  y `hagamos-infra`/`hagamos-agent-ops` mencionan archivos del paquete con su ruta vieja.

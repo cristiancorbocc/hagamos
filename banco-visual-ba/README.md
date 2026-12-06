@@ -5,7 +5,7 @@ Imágenes estilizadas y clips B-roll propios para TikTok, Instagram, YouTube y F
 
 Cada pieza dice su `origen`:
 - `foto-libre`: foto real de Pexels o Wikimedia Commons, con licencia y autor. Es la opción por defecto.
-- `ia-pollinations`: imagen generada con `scripts/generate_image.py`. El dueño la aprobó el 04/12/2026 solo para este
+- `ia-pollinations`: imagen generada con Pollinations (script retirado el 06/12/2026: el plan gratis no servía). El dueño la aprobó el 04/12/2026 solo para este
   banco; el sitio y la cola de redes siguen sin IA, salvo que el dueño decida otra cosa.
 
 | Carpeta | Lienzo | Para |

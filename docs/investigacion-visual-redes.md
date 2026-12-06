@@ -7,7 +7,7 @@ Lo usan diseño (`redes-diseno`), edición (`redes-edicion`) y los scripts de `s
 orígenes y cada pieza dice el suyo en `catalogo.json`:
 - `"origen": "foto-libre"`: foto real de Pexels o Wikimedia Commons (Openverse para buscar), con licencia y autor.
   **Es la opción por defecto** y la única cuando la pieza muestra un lugar real.
-- `"origen": "ia-pollinations"`: imagen generada con `scripts/generate_image.py`. Nunca se presenta como un lugar real.
+- `"origen": "ia-pollinations"`: imagen generada con Pollinations (script retirado el 06/12/2026: el plan gratis no servía). Nunca se presenta como un lugar real.
 
 Esto vale **solo para este banco**. El sitio y la cola de redes siguen sin IA (`zero-attribution-image-pipeline`,
 `calidad.mjs`, `docs/PRINCIPIOS.md`). Usar estas imágenes ahí lo decide el dueño aparte.
