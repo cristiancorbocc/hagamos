@@ -54,7 +54,7 @@ para sumar o sacar actividades.
    - `description`: una o dos frases propias, concretas, que digan qué es y para quién. Sin adjetivos de folleto ni textos copiados.
    - Si el evento ya está en `events.json`, no lo dupliques.
 6. **Variedad que sorprende:** además de lo clásico, buscá lo que no está en el radar, como ciclos de jazz, peñas, ferias de diseño, catas, clases abiertas, stand-up, cine al aire libre o fiestas temáticas. Repartilo en todos los barrios, no solo en Palermo y el Centro.
-7. **Quality Gate:** `node scripts/import-events.ts --solo-curaduria` (ver abajo): descarta solo lo que no pasa y lo anota en `content/curaduria/descartes.md`. Después `npx vitest run src/events` en verde. Si algo falla, corregilo o sacá esa actividad.
+7. **Quality Gate:** `node scripts/import-events.ts --solo-curaduria` (ver abajo): descarta solo lo grave (terminado, repetido, fuente caída, sin hora de inicio o a más de 4 h) y lo anota en `content/curaduria/descartes.md`; lo demás se publica y sale como aviso en el resumen: completalo. Después `npx vitest run src/events` en verde. Si algo falla, corregilo o sacá esa actividad.
 8. **Bitácora:** sumá a `content/agenda/bitacora.md` una sección con la fecha de hoy:
    - cuántas actividades sumaste, re-verificaste y sacaste;
    - la cobertura por barrio y categoría y el hueco más grande;

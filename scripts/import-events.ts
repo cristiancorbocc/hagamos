@@ -1,8 +1,8 @@
 // Importación diaria de la agenda + Quality Gate de la curaduría (dueño, 06/12/2026: autonomía total de publicación).
 // 1. Recorre SOLO las fuentes habilitadas en src/events/sources.ts (licencia abierta o permiso escrito) → content/events.json.
 // 2. Pasa la agenda curada (content/curated-events.json) y las Escapadas (src/escapadas/escapadas.ts) por las 6
-//    validaciones de src/events/qualityGate.ts y src/escapadas/qualityGate.ts. Lo que no pasa se descarta solo y queda
-//    anotado en content/curaduria/descartes.md: nada espera aprobación humana.
+//    validaciones de src/events/qualityGate.ts y src/escapadas/qualityGate.ts. Solo se descarta lo grave (terminado, repetido, fuente caída, sin hora de inicio o a más de 4 h)
+//    y queda en content/curaduria/descartes.md; lo demás se publica con aviso. Nada espera aprobación humana.
 // Uso:
 //   npm run import:agenda                       todo, escribe los archivos (lo corre agenda-diaria.yml a las 03:30)
 //   node scripts/import-events.ts --dry-run     igual, pero no escribe nada: muestra qué publicaría y qué descartaría
@@ -301,7 +301,7 @@ async function main(): Promise<void> {
     if (cur.descartados.length + esc.descartadas.length > 0) {
       mkdirSync(dirname(descartesFile), { recursive: true });
       if (!existsSync(descartesFile))
-        writeFileSync(descartesFile, '# Descartes automáticos del Quality Gate\n\nLo que no pasó alguna de las 6 validaciones (src/events/qualityGate.ts). Lo último arriba.\n\n');
+        writeFileSync(descartesFile, '# Descartes automáticos del Quality Gate\n\nLo que salió por una falla grave (terminado, repetido, fuente caída, sin hora de inicio o a más de 4 h; src/events/qualityGate.ts). Lo que solo tiene avisos se publica igual. Lo último arriba.\n\n');
       const [titulo, ...resto] = readFileSync(descartesFile, 'utf8').split('\n\n');
       writeFileSync(descartesFile, [titulo, resto.shift(), bitacoraDescartes(today, cur, esc).trimEnd(), ...resto].join('\n\n'));
     }

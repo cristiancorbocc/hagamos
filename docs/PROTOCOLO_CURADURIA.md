@@ -42,8 +42,10 @@ se rellena con algo dudoso.
 
 ## Filtro anti-alucinación
 Regla del dueño (06/12/2026): "no quiero descartar ninguna actividad o plan disponible". Lo único innegociable es
-que exista y siga disponible según una fuente abierta hoy (punto 1). Los puntos 2 y 3 se completan siempre que la
-fuente los dé; si no los da, el plan entra igual ("confirmá en la fuente") y el Quality Gate lo deja con un aviso.
+que exista y siga disponible según una fuente abierta hoy (punto 1) y, en la agenda, que tenga hora de inicio (dueño,
+06/12 noche). El resto de los puntos 2 y 3 se completa siempre que la fuente lo dé; si no, el plan entra igual
+("confirmá en la fuente") y el Quality Gate lo deja con un aviso. En el sitio, lo no re-verificado en 14 días se sigue
+viendo con "Confirmá fecha y horario en la fuente" hasta que termine.
 1. **URL fuente verificada**: abierta con WebFetch/curl hoy, y que diga lo que escribimos. Que responda 200 no
    alcanza: hay dominios oficiales vencidos que hoy muestran spam (el 06/12 pasó con `elculturalsanmartin.org`,
    `gualeguaychuturismo.com` y `usinadelarte.org`). Leer el texto y confirmar que habla del lugar.

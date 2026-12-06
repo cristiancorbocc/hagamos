@@ -11,7 +11,7 @@ sube arriba de todo lo que necesita al dueño (las líneas con 👤).
 |---|---|---|---|---|
 | 01:00 | Curador de la agenda (`curador-agenda`) | Nube | Suma 20 a 40 actividades verificadas y re-verifica las viejas; publica solo si pasa el Quality Gate | `content/curated-events.json`, `content/agenda/bitacora.md` |
 | 01:00 | Curador de Escapadas (`curador-escapadas`) | Nube | Suma 1 a 3 escapadas verificadas por día y re-verifica las viejas (la sección es acumulativa) | `src/escapadas/escapadas.ts`, `content/escapadas/bitacora.md` |
-| 03:30 | Robot de agenda + Quality Gate | GitHub Actions (`agenda-diaria.yml`) | Importa fuentes abiertas, pasa la agenda curada y las Escapadas por las 6 validaciones, descarta lo que no pasa, build, deploy e IndexNow | `content/events.json`, `content/curaduria/descartes.md` |
+| 03:30 | Robot de agenda + Quality Gate | GitHub Actions (`agenda-diaria.yml`) | Importa fuentes abiertas, pasa la agenda curada y las Escapadas por las 6 validaciones; descarta solo lo grave (terminado, repetido, fuente caída, sin hora de inicio o a más de 4 h) y publica el resto con aviso; build, deploy e IndexNow | `content/events.json`, `content/curaduria/descartes.md` |
 | 06:00 | Social media manager + equipo de redes | Nube | Instagram, Facebook, TikTok y YouTube Shorts: arma las 8 publicaciones del día (08:00, 10:30, 12:30, 15:30, 17:30, 18:30, 20:30 y 22:00) con su equipo (`/social-8x4`) | `content/social/` |
 | 06:00 | Robot guardián | GitHub Actions (`guardian.yml`) | Recorre todo www.chehagamos.com: páginas, links, imágenes, fuentes | `content/guardian/latest.json` y `reporte.md` |
 | 06:30 | Agente guardián (`guardian-sitio`) | Nube | Arregla lo que encontró el robot y hace un control por día | `content/guardian/bitacora.md` |
