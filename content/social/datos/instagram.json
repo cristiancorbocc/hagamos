@@ -1,12 +1,28 @@
 {
-  "fetchedAt": "2026-12-06T00:58:04.476Z",
+  "fetchedAt": "2026-12-06T13:34:19.530Z",
   "account": {
     "id": "17841440453287173",
     "followers_count": 6,
     "follows_count": 2,
-    "media_count": 22
+    "media_count": 23
   },
   "media": [
+    {
+      "id": "18121448225098338",
+      "caption": "Tango en un bar de San Telmo para este sábado a la noche:\n\n🎻 Bar Sur, San Telmo: bar notable abierto desde 1967, con show de tango en una sala chica\n💃 Podés s",
+      "comments_count": 0,
+      "like_count": 0,
+      "media_type": "VIDEO",
+      "permalink": "https://www.instagram.com/reel/DglntLzCpik/",
+      "timestamp": "2026-12-06T00:58:40+0000",
+      "insights": {
+        "reach": 100,
+        "views": 114,
+        "saved": 0,
+        "shares": 0,
+        "total_interactions": 0
+      }
+    },
     {
       "id": "18212517427369851",
       "caption": "5/12: las 5 pizzerías más buscadas en Google en 2026 en la Ciudad de Buenos Aires (Google Trends, del 1/1 al 4/12):\n\n1️⃣ Güerrín, San Nicolás: porción de muzza ",
@@ -16,8 +32,8 @@
       "permalink": "https://www.instagram.com/reel/DgldepVzXBC/",
       "timestamp": "2026-12-05T23:29:20+0000",
       "insights": {
-        "reach": 8,
-        "views": 20,
+        "reach": 92,
+        "views": 110,
         "saved": 0,
         "shares": 0,
         "total_interactions": 1
@@ -32,8 +48,8 @@
       "permalink": "https://www.instagram.com/reel/DglPvTYToFw/",
       "timestamp": "2026-12-05T21:29:06+0000",
       "insights": {
-        "reach": 17,
-        "views": 22,
+        "reach": 49,
+        "views": 56,
         "saved": 0,
         "shares": 0,
         "total_interactions": 0
@@ -48,8 +64,8 @@
       "permalink": "https://www.instagram.com/reel/DglI4TTBAZK/",
       "timestamp": "2026-12-05T20:29:21+0000",
       "insights": {
-        "reach": 0,
-        "views": 1,
+        "reach": 3,
+        "views": 3,
         "saved": 0,
         "shares": 0,
         "total_interactions": 0
@@ -64,11 +80,11 @@
       "permalink": "https://www.instagram.com/reel/Dgk7JBiAVrN/",
       "timestamp": "2026-12-05T18:29:18+0000",
       "insights": {
-        "reach": 45,
-        "views": 69,
+        "reach": 97,
+        "views": 124,
         "saved": 1,
-        "shares": 0,
-        "total_interactions": 3
+        "shares": 1,
+        "total_interactions": 4
       }
     },
     {
@@ -80,8 +96,8 @@
       "permalink": "https://www.instagram.com/reel/DgkmjevKZPS/",
       "timestamp": "2026-12-05T15:29:22+0000",
       "insights": {
-        "reach": 3,
-        "views": 7,
+        "reach": 7,
+        "views": 11,
         "saved": 0,
         "shares": 0,
         "total_interactions": 0
@@ -128,8 +144,8 @@
       "permalink": "https://www.instagram.com/reel/DgjJNzOBhiB/",
       "timestamp": "2026-12-05T01:53:44+0000",
       "insights": {
-        "reach": 103,
-        "views": 117,
+        "reach": 104,
+        "views": 119,
         "saved": 1,
         "shares": 0,
         "total_interactions": 2
@@ -272,11 +288,11 @@
       "permalink": "https://www.instagram.com/reel/DggOe3chY75/",
       "timestamp": "2026-12-03T22:42:06+0000",
       "insights": {
-        "reach": 164,
-        "views": 199,
-        "saved": 2,
+        "reach": 169,
+        "views": 208,
+        "saved": 1,
         "shares": 0,
-        "total_interactions": 6
+        "total_interactions": 5
       }
     },
     {
@@ -299,32 +315,16 @@
       "id": "18120248935832712",
       "caption": "Un domingo en San Telmo, en tres paradas: la feria de Defensa, el Mercado y el cierre en Parque Lezama. ¿Con quién lo hacés? Guardalo para el domingo. El plan c",
       "comments_count": 0,
-      "like_count": 3,
+      "like_count": 4,
       "media_type": "VIDEO",
       "permalink": "https://www.instagram.com/reel/DgfqHLUsA4p/",
       "timestamp": "2026-12-03T17:24:20+0000",
       "insights": {
-        "reach": 129,
-        "views": 152,
+        "reach": 130,
+        "views": 153,
         "saved": 0,
         "shares": 0,
-        "total_interactions": 3
-      }
-    },
-    {
-      "id": "18100949963648367",
-      "caption": "Miércoles, 22 h en Buenos Aires. ¿Qué plan te pinta?\n\n🍷 Cenar tarde, como corresponde: Bar El Federal, un bodegón en un edificio del siglo XIX en San Telmo.\n💃",
-      "comments_count": 0,
-      "like_count": 1,
-      "media_type": "VIDEO",
-      "permalink": "https://www.instagram.com/reel/Dgd5oFMqgfz/",
-      "timestamp": "2026-12-03T01:01:19+0000",
-      "insights": {
-        "reach": 4,
-        "views": 5,
-        "saved": 0,
-        "shares": 0,
-        "total_interactions": 1
+        "total_interactions": 5
       }
     }
   ]

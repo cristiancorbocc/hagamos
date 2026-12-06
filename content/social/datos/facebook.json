@@ -1,10 +1,28 @@
 {
-  "fetchedAt": "2026-12-06T00:59:57.046Z",
+  "fetchedAt": "2026-12-06T13:40:04.689Z",
   "account": {
     "followers": 1,
     "likes": 1
   },
   "posts": [
+    {
+      "id": "1483709388158492_122104486005566504",
+      "createdAt": "2026-12-06T13:38:26+0000",
+      "url": "https://www.facebook.com/reel/2136078320361303/",
+      "text": "5 cafés de especialidad en Buenos Aires para el desayuno de este domingo:\n\n☕ Negro Cueva de Café, San Nicolás\n🫘 Cuervo Café, Palermo\n🥐 Ninina, Palermo\n🍰 Rita",
+      "reactions": 0,
+      "comments": 0,
+      "shares": 0
+    },
+    {
+      "id": "1483709388158492_122103990747566504",
+      "createdAt": "2026-12-06T01:00:10+0000",
+      "url": "https://www.facebook.com/reel/4275856472569387/",
+      "text": "Tango en un bar de San Telmo para este sábado a la noche:\n\n🎻 Bar Sur, San Telmo: bar notable abierto desde 1967, con show de tango en una sala chica y opción d",
+      "reactions": 0,
+      "comments": 0,
+      "shares": 0
+    },
     {
       "id": "1483709388158492_122103946257566504",
       "createdAt": "2026-12-05T23:31:24+0000",
@@ -163,24 +181,6 @@
       "createdAt": "2026-12-03T22:43:22+0000",
       "url": "https://www.facebook.com/reel/1513763420857004/",
       "text": "Qué hacer en Buenos Aires este finde (4 al 6 de diciembre): 5 planes, los gratis primero.\n\n🍝 Festival de Cocina Italiana: sáb y dom, 12 a 23 h, Hipódromo de Pa",
-      "reactions": 0,
-      "comments": 0,
-      "shares": 0
-    },
-    {
-      "id": "1483709388158492_122102112921566504",
-      "createdAt": "2026-12-03T20:59:37+0000",
-      "url": "https://www.facebook.com/122101960371566504/posts/122102112921566504",
-      "text": "Qué hacer en Buenos Aires según tu gusto: jazz, colores, tranquilidad o competir. ¿Cuál es el tuyo? Guardalo para el finde y mandáselo a quien siempre dice \"hag",
-      "reactions": 0,
-      "comments": 0,
-      "shares": 0
-    },
-    {
-      "id": "1483709388158492_122101971123566504",
-      "createdAt": "2026-12-03T17:25:39+0000",
-      "url": "https://www.facebook.com/reel/1480168677394140/",
-      "text": "Un domingo en San Telmo, a pie y en tres paradas: la feria de antigüedades de la calle Defensa, el Mercado de San Telmo (hierro del siglo XIX y comida) y el cie",
       "reactions": 0,
       "comments": 0,
       "shares": 0
