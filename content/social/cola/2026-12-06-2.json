@@ -1,0 +1,108 @@
+{
+  "date": "2026-12-06",
+  "publishAt": "17:30",
+  "pillar": "Salir",
+  "estilo": "foto",
+  "link": "https://www.chehagamos.com/lugares/nueva-pompeya",
+  "sources": [
+    "src/places/places.ts#paseo-de-la-historieta",
+    "src/places/places.ts#nueva-pompeya",
+    "src/places/places.ts#galpon-catalinas-sur",
+    "src/places/places.ts#circuito-cultural-barracas",
+    "src/places/places.ts#usina-del-arte",
+    "src/places/places.ts#parque-de-los-patricios"
+  ],
+  "experimento": {
+    "hipotesis": "Un carrusel de planes por zona (el sur) para el que vive acá, con un dato para elegir en cada placa, se guarda más que los planes sueltos.",
+    "cambio": "Planes por zona (el sur) con cierre que pide mandarlo al grupo del domingo, a las 17:30"
+  },
+  "slides": [
+    {
+      "kind": "cover",
+      "title": "Domingo en el sur: 5 planes de barrio",
+      "subtitle": "Guardalo y elegí",
+      "photo": "/lugares/paseo-de-la-historieta.webp",
+      "credit": "Foto: Lucien Semenovitch / Wikimedia Commons (CC BY-SA 4.0)"
+    },
+    {
+      "kind": "item",
+      "title": "Nueva Pompeya",
+      "lines": [
+        "El barrio que Homero Manzi llamó barrio de tango.",
+        "Santuario neogótico, Puente Alsina y esquinas de bar."
+      ],
+      "photo": "/lugares/nueva-pompeya.webp",
+      "credit": "Foto: Roberto Fiadone / Wikimedia Commons (CC BY-SA 4.0)"
+    },
+    {
+      "kind": "item",
+      "title": "Galpón de Catalinas Sur",
+      "lines": [
+        "La Boca: teatro comunitario con decenas de vecinos en escena.",
+        "Humor, títeres y orquesta propia en un galpón pintado."
+      ],
+      "photo": "/lugares/galpon-catalinas-sur.webp",
+      "credit": "Foto: Vlasta x / Wikimedia Commons (CC BY-SA 4.0)"
+    },
+    {
+      "kind": "item",
+      "title": "Circuito Cultural Barracas",
+      "lines": [
+        "Más de sesenta vecinos hacen El casamiento de Anita y Mirko.",
+        "Una obra que es una fiesta."
+      ],
+      "photo": "/lugares/circuito-cultural-barracas.webp",
+      "credit": "Foto: Jlocatelli / Wikimedia Commons (CC BY-SA 4.0)"
+    },
+    {
+      "kind": "item",
+      "title": "Usina del Arte",
+      "lines": [
+        "La Boca: una ex usina eléctrica con conciertos y muestras.",
+        "También tiene actividades para chicos."
+      ],
+      "photo": "/lugares/usina-del-arte.webp",
+      "credit": "Foto: Autor desconocido / Wikimedia Commons (CC BY 2.5 ar)"
+    },
+    {
+      "kind": "item",
+      "title": "Parque de los Patricios",
+      "lines": [
+        "Diseñado por Carlos Thays sobre los antiguos corrales del sur.",
+        "A pasos de la cancha de Huracán."
+      ],
+      "photo": "/lugares/parque-de-los-patricios.webp",
+      "credit": "Foto: Nicolasrnphoto / Wikimedia Commons (CC BY 3.0)"
+    },
+    {
+      "kind": "closing",
+      "title": "¿Cuál elegís?",
+      "subtitle": "Mandáselo al grupo del domingo. Más planes del sur en chehagamos.com"
+    }
+  ],
+  "instagram": {
+    "format": "reel",
+    "caption": "Domingo en el sur de Buenos Aires: 5 planes de barrio para el que vive acá.\n\n🎻 Nueva Pompeya: el barrio de tango de Homero Manzi\n🎭 Galpón de Catalinas Sur, La Boca: teatro comunitario con orquesta propia\n💍 Circuito Cultural Barracas: El casamiento de Anita y Mirko\n🏭 Usina del Arte, La Boca: conciertos y muestras en una ex usina\n🌳 Parque de los Patricios: un parque de Thays a pasos de la cancha de Huracán\n\n¿Cuál elegís? Guardalo y mandáselo al grupo del domingo.\n\nMás planes del sur en chehagamos.com (link en la bio).\n\n#buenosaires #zonasur #quehacerenbuenosaires #domingo",
+    "alt": [
+      "Esquina de San Telmo con una de las estatuas del Paseo de la Historieta, con el título: Domingo en el sur, 5 planes de barrio.",
+      "Torre del santuario neogótico de Nueva Pompeya, el barrio del tango.",
+      "Frente del Galpón de Catalinas Sur, en La Boca, sede de un teatro comunitario.",
+      "Circuito Cultural Barracas, teatro comunitario del barrio.",
+      "Fachada de la Usina del Arte, en La Boca.",
+      "Parque de los Patricios, diseñado por Carlos Thays.",
+      "Cierre: ¿cuál elegís? Más planes del sur en chehagamos.com."
+    ]
+  },
+  "tiktok": {
+    "format": "photo",
+    "title": "Guardalo: 5 planes en el sur de Buenos Aires para un domingo",
+    "caption": "Domingo en el sur: Nueva Pompeya, Galpón de Catalinas Sur, Circuito Cultural Barracas, Usina del Arte y Parque de los Patricios. ¿Cuál elegís? Guardalo. Más en chehagamos.com #buenosaires #zonasur #quehacerenbuenosaires"
+  },
+  "youtube": {
+    "title": "Qué hacer en el sur de Buenos Aires: 5 planes de barrio #Shorts",
+    "description": "Cinco planes en el sur de Buenos Aires: Nueva Pompeya, el Galpón de Catalinas Sur (La Boca), el Circuito Cultural Barracas, la Usina del Arte y el Parque de los Patricios. Más planes: https://www.chehagamos.com/lugares/nueva-pompeya\n\n#buenosaires #zonasur"
+  },
+  "facebook": {
+    "text": "Domingo en el sur de Buenos Aires: 5 planes de barrio para el que vive acá.\n\n🎻 Nueva Pompeya, el barrio de tango\n🎭 Galpón de Catalinas Sur, La Boca\n💍 Circuito Cultural Barracas\n🏭 Usina del Arte, La Boca\n🌳 Parque de los Patricios\n\n¿Cuál elegís? Más planes del sur: https://www.chehagamos.com/lugares/nueva-pompeya"
+  }
+}

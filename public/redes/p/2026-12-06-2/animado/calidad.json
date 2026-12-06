@@ -1,0 +1,41 @@
+{
+  "fotos": [
+    {
+      "photo": "/lugares/paseo-de-la-historieta.webp",
+      "source": "2710×3895",
+      "upscale": 0.49,
+      "mode": "sangre"
+    },
+    {
+      "photo": "/lugares/nueva-pompeya.webp",
+      "source": "3150×2614",
+      "upscale": 0.73,
+      "mode": "sangre"
+    },
+    {
+      "photo": "/lugares/galpon-catalinas-sur.webp",
+      "source": "3840×2880",
+      "upscale": 0.67,
+      "mode": "sangre"
+    },
+    {
+      "photo": "/lugares/circuito-cultural-barracas.webp",
+      "source": "1024×768",
+      "upscale": 1.05,
+      "mode": "enmarcada"
+    },
+    {
+      "photo": "/lugares/usina-del-arte.webp",
+      "source": "2362×1575",
+      "upscale": 0.46,
+      "mode": "enmarcada"
+    },
+    {
+      "photo": "/lugares/parque-de-los-patricios.webp",
+      "source": "3008×2000",
+      "upscale": 0.96,
+      "mode": "sangre"
+    }
+  ],
+  "maxUpscale": 1.15
+}
