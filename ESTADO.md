@@ -30,6 +30,10 @@ Horas de Buenos Aires (UTC−3).
 
 ## Cambios recientes (lo último arriba)
 
+- 07/12 noche (dueño: la voz tiene que decir lo mismo que la pantalla): fuera el "Evitá" tachado en videos con voz;
+  `evitar` con consejo se frena; el carrusel que sale como video en TikTok lleva voz y cada placa dura su bloque. After
+  office del 09/12 con voz. Piso de bitrate 200 kb/s. 👤 Pendiente: decidir posición de los subtítulos.
+
 - 07/12 noche: Chatterbox probado en la pieza de las 08:00 del 08/12 → al dueño **no le gustó**; con Elena sí. Decisión:
   **Elena en el 70 % de las piezas, el 30 % rota** entre Tomás, Chatterbox y Chatterbox con timbre de Elena, y se
   mide (`voces` en `voz_registro.json`, sello `vozLocutor`). `voces.yml` genera solo las piezas de Chatterbox.

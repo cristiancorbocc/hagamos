@@ -129,9 +129,10 @@ const Fotos: React.FC<{ fotos: Foto[]; dur: number; beat: number; look: Look }> 
 
 /**
  * Una parada: fotos (o, sin foto libre en 45 días, la tarjeta editorial con mini-mapa), barrio, hora sugerida,
- * "antes", el nombre grande, el porqué y qué evitar.
+ * "antes", el nombre grande, el porqué y qué evitar. Con voz no va el "Evitá" tachado (dueño, 07/12/2026: se
+ * contradecía con la locución, que decía "Llevá mate y una lona" mientras la placa lo tachaba).
  */
-const BloqueParada: React.FC<{ p: Parada; bpm: number; dur: number; look: Look; n?: number; paradas?: Parada[]; ruta?: boolean }> = ({ p, bpm, dur, look, n = 1, paradas, ruta = false }) => {
+const BloqueParada: React.FC<{ p: Parada; bpm: number; dur: number; look: Look; n?: number; paradas?: Parada[]; ruta?: boolean; conVoz?: boolean }> = ({ p, bpm, dur, look, n = 1, paradas, ruta = false, conVoz = false }) => {
   const beat = golpe(1, bpm);
   const pal = PALETAS[look.paleta];
   return (
@@ -176,7 +177,7 @@ const BloqueParada: React.FC<{ p: Parada; bpm: number; dur: number; look: Look; 
             <div style={{ color: PAPER, fontWeight: 700, fontSize: 46, lineHeight: 1.18, textShadow: sombraTexto, maxWidth: 860, display: '-webkit-box', WebkitLineClamp: 3, WebkitBoxOrient: 'vertical', overflow: 'hidden' }}>{p.porque}</div>
           </Golpe>
         ) : null}
-        {p.evitar ? (
+        {p.evitar && !conVoz ? (
           <div style={{ marginTop: 22 }}>
             <Evitar texto={p.evitar} desde={golpe(3.5, bpm)} />
           </div>
@@ -411,7 +412,7 @@ export const Video: React.FC<{ g: Guion }> = ({ g }) => {
       {esLista
         ? g.paradas.map((p, i) => (
             <Sequence key={p.nombre} from={desde(`parada${i}`)} durationInFrames={largo(`parada${i}`)} name={p.nombre}>
-              <BloqueParada p={p} bpm={bpm} dur={largo(`parada${i}`)} look={look} n={i + 1} paradas={g.paradas} ruta={plantilla === 'ruta'} />
+              <BloqueParada p={p} bpm={bpm} dur={largo(`parada${i}`)} look={look} n={i + 1} paradas={g.paradas} ruta={plantilla === 'ruta'} conVoz={Boolean(voz)} />
             </Sequence>
           ))
         : null}
@@ -420,7 +421,7 @@ export const Video: React.FC<{ g: Guion }> = ({ g }) => {
         <>
           {(['a', 'b'] as const).map((k, i) => (
             <Sequence key={k} from={desde(k)} durationInFrames={largo(k)} name={g.paradas[i].nombre}>
-              <BloqueParada p={g.paradas[i]} bpm={bpm} dur={largo(k)} look={look} />
+              <BloqueParada p={g.paradas[i]} bpm={bpm} dur={largo(k)} look={look} conVoz={Boolean(voz)} />
             </Sequence>
           ))}
           <Sequence from={desde('duelo')} durationInFrames={largo('duelo')} name="Duelo">

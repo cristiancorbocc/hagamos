@@ -210,9 +210,24 @@ export function partesConVoz(g) {
  * Ningún video sin voz en off (dueño, 07/12/2026): hasta el 07/12 ningún reel publicado la llevaba porque la cola no
  * escribía "voz". Desde GOLPE_DESDE toda pieza de video (Remotion o reel) trae voz.bloques con golpe + promesa.
  */
+/**
+ * "evitar" es lo que hay que esquivar (se dibuja "Evitá" + tachado). Dueño, 07/12/2026: en la pieza de las 15:30 decía
+ * "Llevá mate y una lona" tachado mientras la voz lo recomendaba. Un consejo ("Llevá…", "Confirmá…") va en "porque".
+ */
+const CONSEJO = /^(llev[aá]|confirm[aá]|reserv[aá]|and[aá]|ped[ií]|lleg[aá]|prob[aá]|mir[aá]|combin[aá]|busc[aá]|arranc[aá]|segu[ií]|cerr[aá]|ven[ií]|sum[aá]|eleg[ií]|traé|tra[eé]|us[aá]|aprovech[aá])(?=[\s,.:;]|$)/i;
+export function evitarProblems(p) {
+  if ((p.date ?? '') < GOLPE_DESDE) return [];
+  const xs = [...(p.remotion?.paradas ?? []).map((x) => [x.nombre, x.evitar]), ...(p.slides ?? []).map((x) => [x.title, x.evitar])];
+  return xs.filter(([, ev]) => ev && CONSEJO.test(String(ev).trim())).map(([n, ev]) => `"${n}": evitar "${ev}" es un consejo y en pantalla sale tachado ("Evitá ~${ev}~"), lo contrario de lo que dice la voz. Escribí qué esquivar ("Ir sin reserva") o pasalo a "porque"`);
+}
+
+/** Placas con voz: un bloque para la portada y uno por placa de ítem (el cierre lo suma el robot). */
+export const partesConVozPlacas = (slides) => slides.filter((x) => x.kind !== 'closing').length;
+
 export function vozObligatoriaProblems(p) {
   if ((p.date ?? '') < GOLPE_DESDE || p.borrado) return [];
-  const esVideo = Boolean(p.remotion) || p.instagram?.format === 'reel';
+  // Dueño, 07/12/2026: también el video de TikTok que sale de un carrusel de placas lleva locución.
+  const esVideo = Boolean(p.remotion) || p.instagram?.format === 'reel' || p.tiktok?.format === 'video';
   return esVideo && !p.voz ? ['video sin voz en off: poné "voz": { "bloques": [golpe + promesa, una oración por parada] } (estándar aprobado; el cierre lo suma el robot)'] : [];
 }
 
@@ -224,7 +239,8 @@ export function editorialProblems(p, ctx = {}) {
     ...motorProblems(p),
     ...postalesProblems(p),
     ...vozObligatoriaProblems(p),
-    ...(p.remotion ? vozRespiradaProblems(p, partesConVoz(p.remotion)) : []),
+    ...evitarProblems(p),
+    ...(p.remotion ? vozRespiradaProblems(p, partesConVoz(p.remotion)) : p.voz && p.slides ? vozRespiradaProblems(p, partesConVozPlacas(p.slides)) : []),
     ...vozElegidaProblems(p.voz),
     ...factualProblems(p),
     ...vozVsPlacaProblems(p),

@@ -12,8 +12,10 @@ export const VIDEO_QUALITY = 'v2-crf18';
 /**
  * Piso de bitrate (bits/s) solo para detectar un video roto. La calidad la garantiza la codificación (CRF 18 = QP
  * promedio 8 a 15, casi sin pérdida): fotos con zoom suave cambian poco entre cuadros y pesan ~1,3 Mb/s aun nítidas.
+ * Las placas gráficas sin foto (fondo liso + texto) pesan ~300 kb/s con la misma calidad (07/12/2026, after office
+ * del 09/12); un video roto (negro o congelado) queda muy por debajo.
  */
-export const MIN_BITRATE = 400_000;
+export const MIN_BITRATE = 200_000;
 
 const read = (f) => {
   try {

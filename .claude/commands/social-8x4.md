@@ -57,6 +57,9 @@ Siempre en las 4 redes (y en Threads como texto con link, automático desde la m
   Después de escribir la cola: `node scripts/social/validate.mjs <fecha> --armonizar` y `node scripts/social/render.mjs <stem>`
   (dibuja placas y la portada oficial `portada.jpg`, que va como cover del reel, primer cuadro del video y miniatura
   de YouTube). Guía: `docs/IDENTIDAD_PERFILES_REDES.md`.
+- **Voz y pantalla dicen lo mismo** (dueño, 07/12/2026): `evitar` = qué esquivar ("Ir sin reserva"), nunca un consejo
+  ("Llevá…": va en `porque`). Con voz el video no muestra el "Evitá" tachado. El carrusel que sale como video en TikTok
+  también lleva `voz.bloques` (portada + una por placa).
 - **Quién habla** (dueño, 07/12/2026): Elena en el 70 % y el 30 % rota entre Tomás y Chatterbox (registro
   `voces` de `content/social/voz_registro.json`; mirá `node scripts/social/voz-evolutiva.mjs <fecha>`). Las de
   Chatterbox las prepara `voces.yml` (~10 a 25 min por pieza): escribí la cola temprano. Si no llega, sale Elena.

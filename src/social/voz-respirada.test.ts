@@ -232,3 +232,52 @@ describe('guion verificado y marca', () => {
     expect(filas.filter((x: { ok: boolean }) => !x.ok)).toEqual([]);
   });
 });
+
+// Dueño, 07/12/2026: "Sí, sumale voz" (el video de TikTok de un carrusel salía sin locución).
+// @ts-expect-error módulo JS de scripts sin tipos
+import { partesConVozPlacas, vozObligatoriaProblems as vozObligatoria } from '../../scripts/social/validate.mjs';
+// @ts-expect-error módulo JS de scripts sin tipos
+import { segundosConVoz } from '../../scripts/social/video.mjs';
+
+describe('carrusel que sale como video en TikTok', () => {
+  const slides = [{ kind: 'cover' }, { kind: 'item' }, { kind: 'item' }, { kind: 'closing' }];
+  it('sin voz no pasa; con voz sí', () => {
+    const p = { date: '2026-12-09', instagram: { format: 'carousel' }, tiktok: { format: 'video' }, slides };
+    expect(vozObligatoria(p)).toHaveLength(1);
+    expect(vozObligatoria({ ...p, voz: { bloques: ['x'] } })).toEqual([]);
+    expect(vozObligatoria({ ...p, tiktok: { format: 'photo' } })).toEqual([]);
+    expect(partesConVozPlacas(slides)).toBe(3);
+  });
+  it('cada placa dura lo que su bloque de voz', () => {
+    const b = [{ desde: 0, hasta: 3 }, { desde: 3.4, hasta: 6 }, { desde: 6.3, hasta: 7 }, { desde: 7.5, hasta: 10 }];
+    expect(segundosConVoz(4, b)).toEqual([3.4, 2.9, 2, 3.1]);
+    expect(segundosConVoz(5, b)).toBeNull();
+    expect(segundosConVoz(4, undefined)).toBeNull();
+  });
+});
+
+// @ts-expect-error módulo JS de scripts sin tipos
+import { segmentsFrom } from '../../scripts/social/video.mjs';
+describe('placas animadas con voz', () => {
+  it('la línea de tiempo de cada placa coincide con su bloque de voz', () => {
+    const files = ['01-0.jpg', '01-1.jpg', '02-0.jpg', '02-1.jpg', '02-2.jpg', '03-0.jpg'];
+    const segs = segmentsFrom(files, [{}, {}, {}], [4, 5, 3]);
+    // Con fundidos de 0,4 s entre placas y 0,18 s entre pasos, el total visible es 4 + 5 + 3 = 12 s.
+    let t = 0;
+    for (let i = 1; i < segs.length; i++) t += segs[i - 1].seconds - (segs[i].slide !== segs[i - 1].slide ? 0.4 : 0.18);
+    expect(t + segs.at(-1).seconds).toBeCloseTo(12, 1);
+  });
+});
+
+// @ts-expect-error módulo JS de scripts sin tipos
+import { evitarProblems } from '../../scripts/social/validate.mjs';
+describe('"evitar" no puede ser un consejo (sale tachado)', () => {
+  it('frena "Llevá mate y una lona" y deja pasar "Ir sin reserva"', () => {
+    const p = (evitar: string) => ({ date: '2026-12-08', remotion: { paradas: [{ nombre: 'Paseo de la Costa', evitar }] } });
+    expect(evitarProblems(p('Llevá mate y una lona'))).toHaveLength(1);
+    expect(evitarProblems(p('Confirmá el clima antes de ir'))).toHaveLength(1);
+    expect(evitarProblems(p('Ir sin reserva'))).toEqual([]);
+    expect(evitarProblems(p('Ir sin mate ni algo para picnic'))).toEqual([]);
+    expect(evitarProblems({ date: '2026-12-09', slides: [{ title: 'Uptown', evitar: 'Reservá antes' }] })).toHaveLength(1);
+  });
+});

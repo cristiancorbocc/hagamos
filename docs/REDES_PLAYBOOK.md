@@ -206,3 +206,13 @@ Detalle completo en `docs/IDENTIDAD_PERFILES_REDES.md`. Lo mínimo para producir
 - Para que todo salga con Chatterbox, la cola tiene que estar escrita con ~1 h de anticipación por pieza (cada pieza
   tarda ~10 a 25 min en el robot). Las de 08:00 y 10:30, la noche anterior.
 - Subtítulos: Chatterbox no da tiempos por palabra; `palabrasAprox` los reparte según el largo de cada palabra.
+
+## 14. Lo que se ve dice lo mismo que la voz (07/12/2026, dueño)
+
+- "Es importante que la voz en off haga sentido con lo que colocás en el contenido visual": en la pieza de las 15:30 la
+  placa tachaba "Llevá mate y una lona" ("Evitá") mientras la voz lo recomendaba. Desde ahora, con voz, el video de
+  Remotion **no dibuja la línea "Evitá" tachada** (Video.tsx). Y `evitar` es solo lo que hay que esquivar ("Ir sin
+  reserva"); un consejo ("Llevá…", "Confirmá…") va en `porque`: `validate.mjs` (evitarProblems) lo frena desde el 08/12.
+- Todo video lleva locución, también el de TikTok que sale de un carrusel (`tiktok.format: "video"`): un bloque para la
+  portada y uno por placa; cada placa dura lo que su bloque de voz (`segundosConVoz`, modo clásico y animado).
+- Piso de bitrate 200 kb/s (antes 400): las placas gráficas sin foto pesan ~300 kb/s con la misma calidad.

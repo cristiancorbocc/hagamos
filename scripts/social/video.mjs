@@ -61,6 +61,19 @@ export function slideSeconds(slide) {
   return Math.round(Math.min(6, Math.max(2.5, s)) * 10) / 10;
 }
 
+/**
+ * Placas con voz (dueño, 07/12/2026: todo video lleva locución): cada placa dura lo que su bloque de voz (portada =
+ * golpe + promesa, una placa por parada, la de cierre con el cierre hablado). Si no coinciden, null y queda el tiempo
+ * de lectura. Mínimo 2 s por placa; la última suma 0,6 s de aire.
+ */
+export function segundosConVoz(n, bloques) {
+  if (!Array.isArray(bloques) || bloques.length !== n || n < 2) return null;
+  return bloques.map((b, i) => {
+    const fin = i < n - 1 ? bloques[i + 1].desde : b.hasta + 0.6;
+    return Math.round(Math.max(2, fin - b.desde) * 100) / 100;
+  });
+}
+
 /** Audio: la música recortada al largo del video, con fundido de entrada y de salida; o silencio. */
 // Volumen estándar (-14 LUFS), ducking de música bajo la voz y efectos: scripts/social/audio-mix.mjs.
 export { LOUDNORM };
@@ -223,7 +236,7 @@ export function animatedSeconds(slide, steps = 1) {
 }
 
 /** Segmentos del modo animado a partir de los cuadros NN-K.jpg y de la duración de cada placa. */
-export function segmentsFrom(files, slides) {
+export function segmentsFrom(files, slides, porPlaca = null) {
   const bySlide = new Map();
   for (const f of files) {
     const m = f.match(/(\d\d)-(\d)\.jpg$/);
@@ -232,9 +245,12 @@ export function segmentsFrom(files, slides) {
     bySlide.set(i, [...(bySlide.get(i) ?? []), f].sort());
   }
   const out = [];
-  for (const i of [...bySlide.keys()].sort((a, b) => a - b)) {
+  const orden = [...bySlide.keys()].sort((a, b) => a - b);
+  for (const i of orden) {
     const steps = bySlide.get(i);
-    const secs = stepSeconds(steps.length, animatedSeconds(slides[i], steps.length));
+    // Con voz: la placa queda en pantalla lo que dura su bloque (se suman los fundidos, que se pisan entre cuadros).
+    const conVoz = porPlaca?.[i] != null ? porPlaca[i] + (steps.length - 1) * STEP_FADE + (i === orden.at(-1) ? 0 : FADE) : null;
+    const secs = stepSeconds(steps.length, conVoz ?? animatedSeconds(slides[i], steps.length));
     steps.forEach((file, k) => out.push({ file, seconds: secs[k], slide: i }));
   }
   return out;
@@ -318,13 +334,13 @@ export function makeVideo(date, root = 'public', music = undefined) {
   } else if (existsSync(animDir)) {
     const files = readdirSync(animDir).filter((f) => /^\d\d-\d\.jpg$/.test(f)).sort().map((f) => `${animDir}/${f}`);
     if (files.length < 2) throw new Error(`Faltan cuadros en ${animDir}`);
-    args = animatedArgs(segmentsFrom(files, slides), out, { transitions: TRANSITIONS[post?.estilo] ?? TRANSITIONS.naranja, music: track, ...mix });
+    args = animatedArgs(segmentsFrom(files, slides, segundosConVoz(new Set(files.map((f) => f.match(/(\d\d)-\d\.jpg$/)[1])).size, vo?.bloques)), out, { transitions: TRANSITIONS[post?.estilo] ?? TRANSITIONS.naranja, music: track, ...mix });
   } else {
     // Clásico: cuadros sin logo (p/<nombre>/video/) si existen; si no, las placas comunes.
     const dir = existsSync(`${base}/video`) ? `${base}/video` : base;
     const images = readdirSync(dir).filter((f) => f.endsWith('.jpg')).sort().map((f) => `${dir}/${f}`);
     if (images.length < 2) throw new Error(`Faltan placas en ${dir}`);
-    args = videoArgs(images, out, images.map((_, i) => slideSeconds(slides[i])), track, mix);
+    args = videoArgs(images, out, segundosConVoz(images.length, vo?.bloques) ?? images.map((_, i) => slideSeconds(slides[i])), track, mix);
   }
   if (args) execFileSync('ffmpeg', args, { stdio: ['ignore', 'ignore', 'inherit'] });
   // Portada oficial como primer cuadro (dueño, 06/12/2026: armonía del perfil): TikTok, Shorts y los Reels de Facebook
