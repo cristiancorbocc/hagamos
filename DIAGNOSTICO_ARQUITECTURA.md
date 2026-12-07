@@ -1,104 +1,155 @@
-# Diagnóstico de arquitectura — Che, hagamos (06/12/2026)
+# Diagnóstico de arquitectura — Che, hagamos (actualizado 06/12/2026, 21:30)
 
 Archivo puente: foto corta de cómo está armado todo, qué cuesta y qué depende de una persona. Detalle en `CLAUDE.md`,
-`ESTADO.md` y `docs/AGENTES.md`.
+`ESTADO.md` y `docs/AGENTES.md`. La sección 7 resume todo lo implementado el 06/12/2026.
 
 ## 1. Estructura
 
 ```
 src/            sitio (React 19 + Vite + TS strict, router propio, prerender SSR)
-  pages/ components/ events/ places/ escapadas/ blog/ photos/ seo/ domain/ storage/ weather/ visit/ family/
+  pages/ components/ events/ places/ planes/ escapadas/ blog/ photos/ seo/ domain/ storage/ weather/ visit/ family/
 functions/      _middleware.ts de Cloudflare Pages (cabeceras, redirecciones)
-content/        datos y bitácoras (agenda curada, events.json, social/ cola-publicado-datos, seo/, guardian/)
+content/        datos y bitácoras (agenda curada, events.json, feriados-ar.json, curaduria/, social/ cola-publicado-
+                datos-borrar, seo/, guardian/ con visual.json y flujos.json, ux/)
 context/        motor de crecimiento (roadmap, foto del día)
-scripts/        45 scripts: prerender, fotos, controles, reportes, indexnow, guardian
-  social/       29 scripts de redes (render, video, música, voz, validación, publicación, tablero)
+scripts/        37 scripts: prerender, fotos, controles (check-seo, qa-visual, qa-flujos), reportes, indexnow, guardian,
+                firecrawl-scrape
+  social/       44 scripts de redes (render, video, música, voz SSML y evolutiva, contexto-temporal, seleccionar,
+                validación, threads, publicación, motor de formatos, tablero)
   visual/       banco visual en Python
   security/     gate.mjs   lib/ descargas seguras, GA, formatos
-remotion/       plantillas de video
+remotion/       plantillas de video (licencia gratis con equipo ≤3)
 banco-visual-ba/ banco-musical/   catálogos (binarios fuera de git)
 public/         estáticos: fotos, placas y videos de redes, marca, íconos
 infra/reloj-redes/   Worker de Cloudflare que dispara redes.yml a horario
-.claude/        agents (10), commands (2), skills (37 propias o adaptadas + 11 externas nuevas)
+.claude/        agents (11, sumó guardian-ux), commands (2), skills (49 carpetas: propias, adaptadas y 11 externas
+                versionadas, entre ellas impeccable y watch)
 .agents/        contexto de marca para skills externas
-docs/           18 documentos (principios, playbooks, planes)
+docs/           19 documentos (principios, playbooks, planes; nuevos: UX_UI.md, SEO_GEO.md, PROTOCOLO_CURADURIA.md)
 docs/paquete-v1.4/   paquete original (especificación inicial, 10/11/2026); docs/archivo/ roadmaps viejos
 ```
 
 ## 2. Workflows de GitHub Actions
 
-Consumo medido el 05–06/12 (96 corridas en ~30 h, minutos de reloj; GitHub cobra cada job redondeado hacia arriba).
-Todos usan `ubuntu-latest` (el runner más barato). El repo es público desde el 06/12: **minutos ilimitados y gratis**.
+El repo es público desde el 06/12: **minutos ilimitados y gratis**. Todos usan `ubuntu-latest`. Consumo de antes del
+recorte medido el 05–06/12 (96 corridas en ~30 h); el estimado de después, con los cambios del 06/12 (§4).
 
-| Workflow | Qué hace | Cuándo (UTC) | Consumo estimado |
+| Workflow | Qué hace | Cuándo (UTC) | Consumo estimado hoy |
 |---|---|---|---|
-| `ci.yml` | lint, typecheck, tests, build, idioma, ortografía, JSON-LD, seguridad, Playwright, Lighthouse | cada push a main y PR | **~85 min/día** (27 corridas × ~4 min) |
-| `buscadores.yml` | IndexNow; espera 4 min a Cloudflare con `sleep 240` | cada push + 13:30 | **~60 min/día** (27 × ~3 min, casi todo espera) |
-| `redes.yml` | arma video del día (ffmpeg/Remotion), publica en 4 redes, baja métricas | 32 cron/día + Worker (16 dispatch) + push de video | **~55 min/día** (1–2 min si no hay nada; 5–15 con video) |
-| `agenda-diaria.yml` (ex `agenda-semanal.yml`, 06/12) | importa agenda, Quality Gate de la curaduría, build e IndexNow | diario 06:30, lun 21:00 | ~5 min/día |
-| `guardian.yml` | recorre producción + capturas | 09:00 | ~5–10 min/día |
+| `ci.yml` | lint, typecheck, tests, build, idioma, ortografía, JSON-LD, SEO técnico, seguridad, Playwright (+ `qa:flujos`), Lighthouse | push a main y PR, salvo commits de solo `content/**` o `*.md` | ~30–40 min/día (antes ~85) |
+| `buscadores.yml` | IndexNow | solo diario 13:30 (ya no en cada push) | ~3 min/día (antes ~60) |
+| `redes.yml` | arma video (ffmpeg/Remotion), publica en **5 redes** (IG, FB, TikTok, YouTube, Threads), procesa bajas, baja métricas | 8 cron de respaldo/día + Worker + push de video | ~45 min/día |
+| `agenda-diaria.yml` | importa agenda, Quality Gate de curaduría y Escapadas, build garantizado (publica aunque no haya cambios), IndexNow | diario 06:30, lun 21:00 | ~5 min/día |
+| `guardian.yml` | recorre producción + capturas + recorridos de UX | 09:00 | ~5–10 min/día |
 | `analytics-diario.yml` | baja GA4 | 07:30 | ~1 min/día |
 | `reporte-diario.yml` | reporte del día | 11:00 | ~1 min/día |
 | `reporte-semanal.yml` / `semanal.yml` | reportes del lunes | lun 11:30 / 12:00 | ~2 min/semana |
 | `banco-libre.yml` | fotos/videos sin crédito (Pexels/Pixabay) | lun 07:17 | hasta 40 min/semana |
 | `remotion-prueba.yml`, `videos-banco.yml` | pruebas manuales | solo a mano | 0 si no se usan |
 
-**Total ≈ 200 min/día ≈ 6.000 min/mes.** El plan gratis de repo privado trae 2.000: por eso se agotó el 05/12.
+**Total: de ≈ 6.000 min/mes a ≈ 1.500 min/mes.** Todos los workflows con `permissions` mínimos (Actions en "Read" por
+defecto desde el 06/12, hecho por el dueño). `GH_SECRETS_TOKEN` pasó a fine-grained.
 
 ## 3. Stack por área
 
 | Área | Qué se usa hoy |
 |---|---|
-| Búsqueda de datos ("scraping") | No hay scrapers: los agentes de la nube leen fuentes con WebFetch/WebSearch y respetan robots.txt. `import-events.ts` transforma la agenda curada. Nominatim + OSRM para km/minutos de escapadas. API de Wikimedia Commons para fotos. |
-| Imágenes del sitio | Commons (CC0/PD primero; CC BY/BY-SA con ©) → `sharp` → WebP 640×400 < 80 KB. Sin foto: placa de marca dibujada por código. Nunca IA. |
-| Imágenes/videos de redes | Placas con `sharp` (`render.mjs`), video con **ffmpeg** y **Remotion**; B-roll de Pexels/Pixabay/Commons (`broll.mjs`, `banco-libre.mjs`); banco visual en Python (`ba_visual.py`, Pillow). Pollinations (IA) solo aprobado para el banco visual y hoy inutilizable gratis. |
-| Música | Propia: `compose_track.py` (síntesis numpy/scipy) y MusicGen local (CC BY-NC aceptado por el dueño). Normalización −14 LUFS con ffmpeg. |
-| Voz / TTS | `edge-tts` (voces de Edge, gratis) en `voz.mjs`; si falla, video con música sola. |
-| Publicación | `publish.mjs` con API oficiales: Instagram Graph, Facebook Graph, TikTok Content Posting, YouTube Data. Tokens en GitHub Secrets, renovados por el workflow. Freno: `content/social/PAUSA` o `SOCIAL_PAUSED`. |
-| Medición | GA4 (`analytics-diario.yml`, `ga-report.mjs`), Search Console por el analista, métricas de redes en `content/social/datos/`. |
+| Búsqueda de datos | Sin scrapers propios: los curadores de la nube leen fuentes con WebFetch/WebSearch y respetan robots.txt. **Plan B nuevo (06/12): Firecrawl** (`firecrawl-scrape.mjs`, `FIRECRAWL_API_KEY` en local, GitHub y nube) para páginas con JavaScript. Nominatim + OSRM para km/minutos de escapadas. Commons para fotos. |
+| Curaduría | Protocolo en 4 capas (`docs/PROTOCOLO_CURADURIA.md`): fuentes semilla, verificación, Quality Gate (`src/events/qualityGate.ts`, también para Escapadas en `src/escapadas/qualityGate.ts`) y publicación sin aprobación. |
+| Imágenes del sitio | Commons (CC0/PD primero; CC BY/BY-SA con ©) → `sharp` → WebP 640×400 < 80 KB. Sin foto: placa de marca (y mini placa en las tarjetas de portada). Nunca IA. |
+| Imágenes/videos de redes | Placas con `sharp`, video con **ffmpeg** y **Remotion** (zona segura de 420 px), capa gráfica de marca, subtítulos por palabra; B-roll de Pexels/Pixabay/Commons; 45 días sin repetir visuales (`visual-history.mjs`). Pollinations eliminado del repo. |
+| Música | Propia: `compose_track.py` (síntesis) y MusicGen local; mezcla en composé, −14 LUFS con ffmpeg. |
+| Voz / TTS | `edge-tts` (Elena por defecto) con **prosodia SSML** (énfasis y pausas), cierres y perfiles que rotan y aprenden con métricas (`voz-evolutiva.mjs`, `voz_registro.json`). Si falla, música sola. |
+| Contexto calendario | `content/feriados-ar.json` (2026–2027) + `contexto-temporal.mjs` (día ART, feriado, víspera, finde XL, after office, clima por hora) + `seleccionar.mjs` (candidatos por turno, `--simular`). `validate.mjs` frena lo que no cuadra con el calendario real. |
+| Publicación | `publish.mjs` (Instagram Graph, Facebook Graph, TikTok, YouTube Data) + `threads.mjs` (Threads, texto + link, solo `THREADS_ACCESS_TOKEN`). Regla de 4 h en las 5 redes; cola de bajas `content/social/borrar.json`. Freno: `content/social/PAUSA` o `SOCIAL_PAUSED`. |
+| Medición | GA4 (`analytics-diario.yml`, `ga-report.mjs`; eventos nuevos `whatsapp_barra`/`barra`), Search Console por el analista, métricas de redes en `content/social/datos/`, motor 70/20/10 (`evolve-formats.mjs`, lunes). |
+| QA | `npm run check` (incluye `check-seo.mjs`), `qa:visual` (72/72 el 06/12), `qa:flujos` (8 recorridos en el celular), `security/gate.mjs`. |
 
-## 4. Cómo bajar el consumo de Actions
+## 4. Consumo de Actions (aplicado el 06/12/2026)
 
-**Aplicado el 06/12/2026:** puntos 1, 2 (con `paths-ignore` de `content/**` y `**/*.md`; Lighthouse y Playwright siguen en cada push de código) y 3.
+1. ✅ `buscadores.yml` sin disparo por push: solo el diario. Ahorro ~1.800 min/mes.
+2. ✅ `ci.yml` con `paths-ignore` de `content/**` y `**/*.md`. Ahorro ~1.500–2.000 min/mes. Contracara: la agenda
+   curada no pasa el CI en GitHub; los curadores corren `npm run check` antes de pushear y Cloudflare frena si el build falla.
+3. ✅ `redes.yml` de 32 a 8 cron por día (respaldo del Worker). Ahorro ~300 min/mes.
+4. Pendiente chico: `[skip ci]` en todos los robots que commitean (redes ya lo usa).
+5. Artefactos y caché de npm: ya estaban bien.
 
-Con el repo público ya no hay costo; esto importa solo si se vuelve a privado o para no gastar de más.
-
-1. **`buscadores.yml`: sacar el disparo por push** y dejar solo el diario (o el diario + uno a las 2 h del último push).
-   Hoy cada commit de un robot espera 4 minutos sin hacer nada. Ahorro: ~1.800 min/mes.
-2. **`ci.yml`: no correr en commits que solo tocan datos del robot.** `paths-ignore` para `content/social/**`,
-   `content/**/bitacora.md`, `content/guardian/**`, `content/analytics/**`, `*.md`; Lighthouse y Playwright solo en PR
-   y una vez por día. Ahorro: ~1.500–2.000 min/mes.
-3. **`redes.yml`: con el Worker andando, bajar de 32 a 8 cron por día** (uno de respaldo por turno). Ahorro: ~300 min/mes.
-4. Los robots que commitean (redes, agenda, reportes) ya usan `[skip ci]` en parte: usarlo en todos.
-5. Artefactos: ya están bien (solo si falla, 3 días de retención). Caché de npm ya activa.
-
-Resultado estimado: de ~6.000 a ~1.500–2.000 min/mes, dentro del plan gratis privado.
-
-**Auditoría del 06/12/2026 (repo público): historial completo sin secretos.** Además se revisó que no haya secretos en el historial (`npm run seguridad`, lo
-hace en cada CI), que ningún workflow use `pull_request_target` (no hay), que los secretos solo vayan en
-`secrets.*` (sí) y que `content/` no tenga datos personales (los reportes de GA son agregados).
+**Seguridad del repo público (06/12):** historial completo sin secretos (`npm run seguridad -- --historial`), ningún
+workflow con `pull_request_target`, secretos solo en `secrets.*`, `content/` sin datos personales.
 
 ## 5. Qué corre solo y qué necesita a una persona
 
-**100% solo:** curadores (agenda y escapadas), mejora diaria (lugares, fotos, diseño, blog, propuestas), analista
-SEO/GEO, guardián (robot + agente), armado y publicación de redes en 8 turnos, renovación de tokens, IndexNow,
-reportes, deploy de Cloudflare en cada push, CI.
+**100% solo:** curadores (agenda y escapadas, publican sin aprobación si pasan el Quality Gate), agenda diaria 03:30
+ART, mejora diaria, analista SEO/GEO (quick wins, `/planes`, auditoría técnica; publica solo), guardián del sitio
+(robot + agente), **guardián de UX/UI** (07:15 ART), armado y publicación de redes en 8 turnos y 5 redes con contexto
+calendario, bajas de publicaciones por cola, voz y formatos que evolucionan con métricas, renovación de tokens,
+IndexNow, reportes, deploy de Cloudflare en cada push, CI.
 
 **Necesita al dueño:**
-- Aprobar propuestas del motor de crecimiento ("Aprobado el #N") y los planes nuevos (quedan en borrador).
-- Cargar o renovar secretos y cuentas (redes, GA, Search Console), si un token vence sin `GH_SECRETS_TOKEN`.
+- Aprobar propuestas del motor de crecimiento ("Aprobado el #N"). Los planes nuevos **ya no** esperan aprobación.
+- Cargar o renovar secretos y cuentas; cualquier gasto, cuenta nueva, dominio o cambio de permisos.
+- Borrar a mano lo que la API no deja borrar (TikTok; Instagram si rechaza el DELETE).
 - Fotos propias del celular cuando no hay foto libre; responder comentarios delicados.
-- Cualquier gasto, cuenta nueva, dominio o cambio de permisos.
-- Mover `web-dev` a `.claude/skills/` y arreglar referencias en skills (ver `ESTADO.md`).
+- Decisiones abiertas en `ESTADO.md` (etiqueta de la portada, feriados 2027 sin decreto).
 
 ## 6. Limpieza (aprobada por el dueño y hecha el 06/12/2026)
 
 - Borrados: `skills/` (copias viejas), `prompts/`, `PROMPT_PARA_CLAUDE.md`, `DECISIONS_TEMPLATE.md`,
-  `package.json.template`, `README_DRIVE.md`, `docs/PROPUESTA_TOP_PIZZERIAS.md`, `docs/PROPUESTA_SKILLS_AGENTES.md`,
-  `scripts/generate_image.py`, `scripts/visual/descarga-pollinations.mjs`, `scripts/brand-assets.mjs`,
-  `scripts/build-family-plans.mjs`, `scripts/mapa-tarjeta.mjs` y los temporales ignorados (`tmp-*`, `qa-capturas/`…).
-  Todo sigue en el historial de git si hace falta recuperarlo.
-- Movidos: paquete v1.4 (`00_…15_*.md`, `VERSION_Y_PRECEDENCIA.md`) → `docs/paquete-v1.4/`;
-  `DECISIONES_PENDIENTES.md`, `ROADMAP_CABA.md`, `ROADMAP_IMPLEMENTACION.md` → `docs/archivo/`.
-- Falta (no se puede desde una sesión compartida): la skill `ba-visual-director` todavía menciona `generate_image.py`
-  y `hagamos-infra`/`hagamos-agent-ops` mencionan archivos del paquete con su ruta vieja.
+  `package.json.template`, `README_DRIVE.md`, dos propuestas viejas de `docs/`, `scripts/generate_image.py`,
+  `scripts/visual/descarga-pollinations.mjs`, `scripts/brand-assets.mjs`, `scripts/build-family-plans.mjs`,
+  `scripts/mapa-tarjeta.mjs` y temporales. Todo sigue en el historial de git.
+- Movidos: paquete v1.4 → `docs/paquete-v1.4/`; roadmaps y decisiones pendientes viejas → `docs/archivo/`.
+- Resuelto después: `web-dev` ya está en `.claude/skills/`; `hagamos-infra` y `hagamos-agent-ops` apuntan a las rutas
+  nuevas; `ba-visual-director` ya aclara que `generate_image.py` no existe más.
+
+## 7. Implementado el 06/12/2026 (por área)
+
+**Organización y seguridad**
+- `CLAUDE.md` corto con protocolo de auto-memoria, `ESTADO.md`, este diagnóstico y `.agents/` (contexto de marca).
+- Limpieza (§6), Actions al mínimo (§4), 11 skills externas versionadas (incluye `impeccable` y `watch`).
+- Auditoría de secretos de todo el historial; `GH_SECRETS_TOKEN` fine-grained; Firecrawl conectado como plan B.
+- CI arreglado: estaba rojo desde la mañana porque los tests intentaban resolver `@remotion/*` (import dinámico con `@vite-ignore`).
+
+**Curaduría y contenido**
+- Curaduría 100% autónoma con Quality Gate y agenda diaria a las 03:30 ART; protocolo en 4 capas con escapadas validadas por OSRM.
+- Regla del dueño: **nunca descartar un plan disponible**. Solo sale lo terminado, repetido, con fuente caída, sin
+  hora de inicio o a más de 4 h; costo, dirección y barrio dejan de descartar; lo no re-verificado en 14 días se ve
+  con "Confirmá fecha y horario en la fuente".
+- Agenda: +15 actividades (Bebop, Colón, Konex, Cooperación) y +3 de curaduría; escapadas: **26** en total (5 en la
+  curaduría de la mañana y 8 a la tarde: La Plata, San Isidro, Escobar, Monte, Mercedes, Baradero, Punta Indio, Victoria); 3 lugares nuevos y revisión de 5
+  (Manzana de las Luces sin túneles).
+
+**SEO / GEO**
+- SEO/GEO diario con estándar máximo: `check-seo.mjs` en el check, cero páginas huérfanas, `docs/SEO_GEO.md`.
+- 37 landings `/planes/<barrio>-<intención>`, fechas reales en hoy/finde/gratis, `llms.txt` ampliado, "Combinar con
+  algo cerca", build diario garantizado y medición de quick wins.
+- Threads en el pie y en `sameAs`.
+
+**UX/UI**
+- Agente `guardian-ux` (rutina 07:15 ART), `npm run qa:flujos` (8 recorridos en CI y en el robot), `docs/UX_UI.md`.
+- Barra fija en el celular en las fichas ("Mandar al grupo" y "Cómo llegar"), "← Volver" con filtros y scroll,
+  filtros en la URL, estados vacíos con alternativas, contraste AA, redes en una fila de 5 botones.
+- Portada: tarjetas de "Esta semana" parejas, con mini placa de marca si no hay foto.
+
+**Redes**
+- Nivel editorial: 6 formatos rotativos, voz adulta, 45 días sin repetir visuales, capa gráfica, subtítulos por palabra y LEARNINGS.
+- Motor de formatos evolutivo 70/20/10 con registro vivo, graduación semanal e I+D de formatos nuevos.
+- **Plantilla de video aprobada** por el dueño: Elena con prosodia SSML, gancho con "¿"/"¡", portada solo con barrio ·
+  momento, música en composé, cierre a la web, guion verificado contra el sitio, regla anti-turista. **Voz evolutiva**
+  (cierres y perfiles que rotan y aprenden).
+- **Threads como 5.ª red** (texto + link, cuenta del token vía `/me`, sin recuperar turnos viejos); primer post 06/12 20:43.
+- **Regla de 4 h** en las 5 redes: no sale nada que empiece en menos de 4 h, sea hoy sin hora o haya terminado.
+- **Motor de Contexto Calendario y Realidad Porteña**: feriados, vísperas, finde XL, after office solo en día hábil,
+  apertura confirmada en feriado y lluvia; piezas del lunes 7/12 rehechas.
+- **Cola de bajas** (`borrar.json`): se borró el after office del domingo 6/12 en IG, FB y Threads y pasó al
+  miércoles 9/12 18:30.
+- Robot guardián con reintentos ante los 429 de Cloudflare.
+
+## 8. Riesgos y deuda abierta
+
+- Lo que la API no deja borrar (TikTok, y quizás Instagram) depende del dueño.
+- Velocidad en el celular: TBT 400–730 ms en local; `/lugares` manda más de 260 tarjetas en el HTML inicial.
+- 47 de 267 lugares sin `source` (32 sin fecha de verificación): no se les afirman atributos en redes.
+- Banco visual corto con el bloqueo de 45 días (63 fotos de Pexels y 14 del banco libre usables al 08/12).
+- Las métricas de redes no traen retención por API; el motor evolutivo no baja solo un ALWAYS_ON que rinde mal.
+- GA4 cuenta localhost y bots. Feriados 2027 con 4 trasladables sin decreto (`confirmado: false`).

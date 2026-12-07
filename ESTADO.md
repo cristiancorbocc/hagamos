@@ -29,6 +29,9 @@ Horas de Buenos Aires (UTC−3).
 
 ## Cambios recientes (lo último arriba)
 
+- 06/12 (21:30): `DIAGNOSTICO_ARQUITECTURA.md` actualizado con todo lo del día (Actions ~1.500 min/mes, 5 redes,
+  contexto calendario, guardián UX, Firecrawl, nueva §7 "Implementado el 06/12" y §8 de riesgos).
+
 - 06/12 (noche, dueño: "Sí, borralo y cambialo… para publicarlo el miércoles"): **baja del after office del domingo**
   con la cola `content/social/borrar.json` (IG, FB y Threads; `publish.mjs` la procesa en cada turno, 3 intentos, sin
   frenar el turno; lo borrado va a `borrados.json`). La pieza vieja lleva `"borrado"` y no entra al top 5 de YouTube.
@@ -93,7 +96,6 @@ Horas de Buenos Aires (UTC−3).
   cuando haya 3-4 semanas de datos. El score inicial de duelo (3) y mapa-barrio (2) es un proxy de formatos viejos.
 - Ojo con el CI: los cambios en `content/**` (agenda curada) ya no pasan el control completo en GitHub; los curadores corren `npm run check` antes de pushear y Cloudflare frena si el build falla.
 - GA4 cuenta pruebas de localhost y bots: falta excluirlos.
-- Falta actualizar la skill `ba-visual-director` (menciona `generate_image.py`, borrado en la limpieza del 06/12).
 - Barrios sin gastronomía: Agronomía, Constitución, La Paternal, Parque Avellaneda, Versalles, Villa Real,
   Villa Riachuelo, Villa Soldati (`docs/ANALISIS_PLANES_BARRIOS.md`).
 
