@@ -21,7 +21,7 @@ import { postCredits, withPlayedMusic } from './musica.mjs';
 import { youtubeText } from './captions.mjs';
 import { qualityProblems } from './calidad.mjs';
 import { registrar as registrarVisuales } from './visual-history.mjs';
-import { anotarHistorial, goesToThreads, leerAgenda, vigencia, leerHistorial, mostrarPrueba, prepararThreads, publicarThreads, thMode, thReady, thRefreshIfOld } from './threads.mjs';
+import { anotarHistorial, goesToThreads, leerAgenda, vigencia, leerHistorial, mostrarPrueba, prepararThreads, publicarThreads, thBorrar, thMode, thReady, thRefreshIfOld } from './threads.mjs';
 
 const SITE = 'https://www.chehagamos.com';
 /** Base de la API de Instagram según el tipo de token (EAA… = Facebook Graph; IGAA… = Instagram Graph). */
@@ -495,7 +495,7 @@ export function rankForYoutube(date, { stems, readPost, readPub, hasVideo, datos
   return stems
     .filter((s) => s === date || new RegExp(`^${date}-[0-9]+$`).test(s))
     .map((stem) => ({ stem, post: readPost(stem), pub: readPub(stem) }))
-    .filter(({ stem, post, pub }) => post && goesToYoutube(post) && hasVideo(stem) && !pub.youtube?.id && Boolean(pub.instagram?.id || pub.facebook?.id || pub.tiktok?.publish_id))
+    .filter(({ stem, post, pub }) => post && !post.borrado && goesToYoutube(post) && hasVideo(stem) && !pub.youtube?.id && Boolean(pub.instagram?.id || pub.facebook?.id || pub.tiktok?.publish_id))
     .map(({ stem, post, pub }) => ({ stem, titulo: norm(ytMetadata(post).snippet.title), ...engagementOf(post, pub, datos) }))
     .sort((a, b) => b.interacciones - a.interacciones || b.vistas - a.vistas || a.stem.localeCompare(b.stem))
     // Nunca dos videos iguales en el canal (dueño, 05/12/2026): fuera lo que ya tiene un título igual en YouTube o en
@@ -811,6 +811,37 @@ export async function main() {
       }
     }
     writeJson(FB_DELETE, left);
+    writeJson('content/social/borrados.json', done);
+  }
+
+  // Bajas en Instagram, Threads y Facebook: SOLO por pedido del dueño (06/12/2026: el after office del domingo víspera
+  // de finde XL). content/social/borrar.json = [{ red, id, stem, motivo }]. Lo borrado pasa a borrados.json; lo que la
+  // API rechaza se reintenta en los 2 turnos siguientes y después queda anotado con el error (no frena el turno).
+  const BORRAR = 'content/social/borrar.json';
+  const pendientes = readJson(BORRAR, []);
+  if (pendientes.length && !DRY) {
+    const done = readJson('content/social/borrados.json', []);
+    const left = [];
+    for (const b of pendientes) {
+      const at = new Date().toISOString();
+      try {
+        if (b.red === 'instagram' && igReady()) await ig(`/${b.id}`, { method: 'DELETE' });
+        else if (b.red === 'threads' && thReady()) await thBorrar(b.id);
+        else if (b.red === 'facebook' && fbReady()) await api(`${FB}/${b.id}`, { method: 'DELETE', token: (fbTok ??= await fbPageToken()) });
+        else {
+          left.push(b);
+          continue;
+        }
+        done.push({ network: b.red, id: b.id, stem: b.stem, motivo: b.motivo, at });
+        report.push(`${b.red}: borrado ${b.id} (${b.stem ?? ''})`);
+      } catch (e) {
+        const intentos = (b.intentos ?? 0) + 1;
+        if (intentos < 3) left.push({ ...b, intentos, error: metaReason(e) });
+        else done.push({ network: b.red, id: b.id, stem: b.stem, motivo: b.motivo, at, noBorrado: metaReason(e) });
+        report.push(`${b.red}: no se pudo borrar ${b.id} (intento ${intentos}): ${metaReason(e)}`);
+      }
+    }
+    writeJson(BORRAR, left);
     writeJson('content/social/borrados.json', done);
   }
 

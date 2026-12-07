@@ -324,3 +324,13 @@ if (process.argv[1]?.endsWith('threads.mjs')) {
   }
   console.log(`Credenciales: ${thReady() ? 'cargadas' : 'sin THREADS_ACCESS_TOKEN (en el robot se saltea limpio)'} · modo ${thMode()} · prueba: no se llamó a ninguna API.`);
 }
+
+/** Borra un post propio (DELETE /{threads-media-id}; permiso threads_delete). Solo por pedido del dueño (borrar.json). */
+export async function thBorrar(id, env = process.env) {
+  const url = new URL(`${TH}/${encodeURIComponent(id)}`);
+  url.searchParams.set('access_token', env.THREADS_ACCESS_TOKEN);
+  const res = await fetch(url, { method: 'DELETE' });
+  const data = await res.json().catch(() => ({}));
+  if (!res.ok || data.error || data.success === false) throw new Error(`Threads DELETE /${id} → ${data.error?.message ?? res.status}`);
+  return data;
+}
