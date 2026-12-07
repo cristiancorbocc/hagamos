@@ -1,12 +1,28 @@
 {
-  "fetchedAt": "2026-12-07T13:28:50.792Z",
+  "fetchedAt": "2026-12-07T13:43:54.100Z",
   "account": {
     "id": "17841440453287173",
     "followers_count": 9,
     "follows_count": 2,
-    "media_count": 32
+    "media_count": 33
   },
   "media": [
+    {
+      "id": "18110286743569263",
+      "caption": "Lunes largo en el centro de Buenos Aires: 3 clásicos para hacer a pie.\n\n☕ Café Tortoni: el café notable más famoso, sobre la Avenida de Mayo (donde hoy hay Navi",
+      "comments_count": 0,
+      "like_count": 1,
+      "media_type": "VIDEO",
+      "permalink": "https://www.instagram.com/reel/DgpiaxogaPL/",
+      "timestamp": "2026-12-07T13:29:26+0000",
+      "insights": {
+        "reach": 0,
+        "views": 1,
+        "saved": 0,
+        "shares": 0,
+        "total_interactions": 2
+      }
+    },
     {
       "id": "18092946752711856",
       "caption": "Lunes largo con chicos en Buenos Aires: 3 planes (y el martes también es feriado).\n\n🦖 Museo de Ciencias Naturales, Caballito: dinosaurios, minerales y animales",
@@ -16,8 +32,8 @@
       "permalink": "https://www.instagram.com/reel/DgpSTRCqdCc/",
       "timestamp": "2026-12-07T11:08:36+0000",
       "insights": {
-        "reach": 45,
-        "views": 52,
+        "reach": 48,
+        "views": 53,
         "saved": 0,
         "shares": 0,
         "total_interactions": 0
@@ -144,7 +160,7 @@
       "permalink": "https://www.instagram.com/reel/Dgm-ciQh8Rc/",
       "timestamp": "2026-12-06T13:36:49+0000",
       "insights": {
-        "reach": 56,
+        "reach": 57,
         "views": 58,
         "saved": 0,
         "shares": 0,
@@ -309,22 +325,6 @@
         "saved": 2,
         "shares": 0,
         "total_interactions": 5
-      }
-    },
-    {
-      "id": "17915750262592146",
-      "caption": "Guardalo para el finde largo: 3 planes gratis para sábado, domingo y lunes en Buenos Aires.\n\n🔭 Observación por telescopio en el Planetario, sábado y domingo a ",
-      "comments_count": 0,
-      "like_count": 0,
-      "media_type": "VIDEO",
-      "permalink": "https://www.instagram.com/reel/Dgi9nWUhDmM/",
-      "timestamp": "2026-12-05T00:12:25+0000",
-      "insights": {
-        "reach": 66,
-        "views": 76,
-        "saved": 1,
-        "shares": 0,
-        "total_interactions": 1
       }
     }
   ]
