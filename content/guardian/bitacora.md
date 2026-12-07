@@ -3,6 +3,14 @@
 Lo más nuevo arriba. Cada entrada: qué se arregló, qué quedó pendiente y por qué. Lo que necesita al dueño empieza con "👤 Para el dueño:".
 
 
+## Guardián (2026-12-07) — lunes (nube)
+- Reporte del robot: `latest.json` sigue siendo del 05/12 (no subió uno nuevo a las 6:00); lo de los 429 no se pudo confirmar. Sin cambios en el robot.
+- Causa probable de que la agenda no se actualice: el workflow `agenda-diaria` falló hoy (08:14 UTC) en "Verificar (pruebas y build)"; el check fallaba por ortografía en textos de redes (zonanorte, cerrás, probás, #planesdehoy, #lunesdenoche, #planesdistintos). Sumadas 6 palabras a `.cspell/palabras.txt` sin tocar content/social/; `npm run check` en verde. `events.json` tiene 92 vigentes pero `fetchedAt` del 04/12: confirmar mañana que el importador vuelva a correr.
+- Volátiles: el más viejo es del 02/12 (5 días); nada que re-verificar. Fotos: 28/267 lugares sin foto propia (van con referencia).
+- `qa:visual` y `seguridad --prod` no corridos (sin red/Chromium en la sesión).
+- 👤 Para el dueño: el ortografía del check frena el importador cada vez que redes suma palabras nuevas; conviene que redes agregue sus hashtags a `.cspell/palabras.txt`, o que el check excluya `content/social/`.
+
+
 ## Guardián (2026-12-06) — domingo (nube)
 - Reporte del robot (05/12): 672 páginas, 536 "problemas": 368 páginas, 2 links y 164 imágenes con status 429 (Cloudflare frenó al robot por pedir muy rápido; no son páginas rotas) + 1 título largo (prez-jazz-club, ya arreglado ayer). Arreglo: `scripts/guardian.mjs` ahora reintenta los 429 con espera y baja la concurrencia de 6/8 a 3. Se confirma mañana con el reporte de las 6:00.
 - Fuentes: xulsolar ya reemplazada ayer; Virasoro no se repite en el reporte nuevo que haya (mirar mañana).
