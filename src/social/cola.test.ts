@@ -8,7 +8,7 @@ import { matchRoute } from '../router';
 // @ts-expect-error módulo JS de scripts sin tipos
 import { queueStems, validatePost, validateReply } from '../../scripts/social/validate.mjs';
 // @ts-expect-error módulo JS de scripts sin tipos
-import { YT_DAILY, backlogPaths, rankForYoutube, facebookLink, fbText, goesToFacebook, goesToYoutube, igBase, isDue, metaReason, ytLeft, ytMetadata, ytQuotaDay } from '../../scripts/social/publish.mjs';
+import { YT_DAILY, YT_TURNOS, backlogPaths, paraYoutubeHoy, rankForYoutube, ytTurnosVencidos, facebookLink, fbText, goesToFacebook, goesToYoutube, igBase, isDue, metaReason, ytLeft, ytMetadata, ytQuotaDay } from '../../scripts/social/publish.mjs';
 
 const DIR = 'content/social/cola';
 const files = existsSync(DIR) ? readdirSync(DIR).filter((f) => f.endsWith('.json')) : [];
@@ -296,6 +296,26 @@ describe('YouTube Shorts', () => {
 });
 
 describe('Fila de YouTube', () => {
+  it('sube la pieza DEL DÍA, la más reciente ya publicada, nunca una de ayer (dueño, 07/12/2026)', () => {
+    const versus = JSON.parse(readFileSync('content/social/ejemplos/versus.json', 'utf8'));
+    const hora: Record<string, string> = { '2026-12-07': '12:30', '2026-12-07-5': '10:30', '2026-12-07-2': '17:30', '2026-12-06-4': '22:00' };
+    const stems = Object.keys(hora);
+    const pubs: Record<string, object> = Object.fromEntries(stems.map((st) => [st, { instagram: { id: st } }]));
+    const base = { stems, readPost: (st: string) => ({ ...versus, date: st.slice(0, 10), publishAt: hora[st] }), readPub: (st: string) => pubs[st], hasVideo: () => true };
+    expect(paraYoutubeHoy('2026-12-07', base)).toEqual({ stem: '2026-12-07-2' });
+    // Ya subida o sin publicar en otra red: pasa a la siguiente más reciente.
+    pubs['2026-12-07-2'] = { instagram: { id: 'x' }, youtube: { id: 'y' } };
+    expect(paraYoutubeHoy('2026-12-07', base)).toEqual({ stem: '2026-12-07' });
+    // Si ninguna del día está vigente (regla de 4 h), no sube nada; jamás la de ayer.
+    expect(paraYoutubeHoy('2026-12-07', { ...base, vigente: () => false })).toBeNull();
+    expect(paraYoutubeHoy('2026-12-08', base)).toBeNull();
+  });
+  it('5 turnos de YouTube por día; el que falla se recupera en el siguiente', () => {
+    expect(YT_TURNOS).toHaveLength(YT_DAILY);
+    expect(ytTurnosVencidos('08:00')).toBe(0);
+    expect(ytTurnosVencidos('12:30')).toBe(2);
+    expect(ytTurnosVencidos('22:00')).toBe(5);
+  });
   it('sube a YouTube las 5 de ayer con más interacción en Instagram, Facebook y TikTok', () => {
     const versus = JSON.parse(readFileSync('content/social/ejemplos/versus.json', 'utf8'));
     const caption = 'Siete planes para el finde en Buenos Aires que no te podés perder este sábado';

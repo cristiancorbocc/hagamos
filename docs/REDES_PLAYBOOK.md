@@ -75,7 +75,7 @@ Formatos de cada publicación, con las mismas placas:
   - **Carrusel** (`instagram.format: "carousel"`, `tiktok.format: "photo"`): junta guardados; ideal para listas ("5 planes del finde").
   - **Video vertical** (`instagram.format: "reel"`, `tiktok.format: "video"`): las placas con zoom suave y fundidos, ~3 s cada una. Llega a más gente nueva; ideal para un lugar o una experiencia.
   - Punto de partida: video 4 días por semana y carrusel 3 (jueves, finde, siempre carrusel). Se ajusta con datos.
-  - Turnos: **ocho por día** desde el 04/12/2026 a las 12:30 (dueño, rutina `/social-8x4`): 08:00, 10:30, 12:30, 15:30, 17:30, 18:30, 20:30 y 22:00 (hora de Buenos Aires), las ocho en Instagram, TikTok, YouTube Shorts y Facebook, y en Threads como texto con link al plan desde el 06/12/2026 (`threads.mjs`: regla de 4 h y sin repetir la misma URL en 7 días). Antes: cuatro (08:00, 12:30, 17:30 y 21:30). En YouTube no salen todas: las 5 publicaciones de ayer con más interacción en Instagram, Facebook y TikTok suben a YouTube hoy, una por turno desde las 06:00 (`content/social/youtube-elegidas.json`; dueño, 05/12/2026: no se pide más cuota). Se mide qué turno rinde más.
+- **YouTube con contexto** (dueño, 07/12/2026): sube la pieza **del día**, la más reciente ya publicada en las otras redes, en 5 turnos (`YT_TURNOS`: 10:30, 12:30, 17:30, 18:30 y 20:30; un turno que falla se recupera en el siguiente). Nunca una pieza de otro día: su texto habla de otro momento ("este finde", "mañana"). Reemplaza el top 5 de ayer del 05/12.
 - El video sale sin música (por API no se pueden usar los audios de moda): el gancho tiene que funcionar en silencio, con texto grande en la primera placa.
 - Jueves: siempre "el finde". **Jueves 17:30: serie fija "El finde en 30 segundos"** (desde el 04/12/2026, #3 del motor de crecimiento): los 3 planes gratis del finde que trae el brief (sección "El finde en 30 segundos"), en video, con cierre y link a `/agenda/este-finde` (UTM `utm_campaign=finde`). Son los mismos que muestra la vista previa de esa página al mandarla por WhatsApp. Se evalúa a los 3 jueves en `postmortem.md`: si no supera el promedio de su red, se cambia. Lunes: "experiencia distinta" o "gratis en la semana". Martes: una en inglés para turistas (/en).
 - **Fase 2**: historias por API y videos con material propio (si el dueño graba).
@@ -179,5 +179,4 @@ Detalle completo en `docs/IDENTIDAD_PERFILES_REDES.md`. Lo mínimo para producir
   Remotion, placas, estilo, música). Si la pieza cambia o suma voz después de armado el video, `needsVideo` lo rehace
   en el próximo turno. Antes de publicar, `publish.mjs` espera que el sitio sirva el video con el **mismo tamaño** que el
   archivo nuevo (`sirveLaVersion`): con el mismo nombre, el viejo ya respondía 200 y las redes se llevaban ese.
-- **YouTube** recibe un día después las 5 piezas con más interacción del día anterior (decisión del dueño, 05/12), una
-  por turno, en el canal "Che, Hagamos" (@CheHagamos), pestaña Shorts. Lo de hoy aparece mañana.
+- **YouTube** (canal "Che, Hagamos", @CheHagamos, pestaña Shorts) recibe la pieza del día en 5 turnos (ver arriba).

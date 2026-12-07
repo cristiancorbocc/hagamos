@@ -534,6 +534,24 @@ async function ytUpload(post, videoFile, token) {
  * Son las 5 de ayer con más interacción en las otras redes (rankForYoutube). */
 export const YT_DAILY = 5;
 export const YT_PICKS = 'content/social/youtube-elegidas.json';
+/** Turnos en que YouTube recibe la pieza del día (dueño, 07/12/2026): 5, los de más público. */
+export const YT_TURNOS = ['10:30', '12:30', '17:30', '18:30', '20:30'];
+/** Cuántas subidas ya tendrían que haber salido a esta hora (un turno que falló se recupera en el siguiente). */
+export const ytTurnosVencidos = (hora) => YT_TURNOS.filter((t) => hora >= t).length;
+/**
+ * La pieza de HOY para YouTube: ya publicada en otra red, con video, sin subir, vigente (regla de 4 h) y la más
+ * reciente primero (la del turno). Nunca una de otro día: su texto habla de otro momento ("este finde", "mañana").
+ */
+export function paraYoutubeHoy(date, { stems, readPost, readPub, hasVideo, vigente = () => true }) {
+  return (
+    stems
+      .filter((st) => st === date || new RegExp(`^${date}-[0-9]+$`).test(st))
+      .map((stem) => ({ stem, post: readPost(stem), pub: readPub(stem) ?? {} }))
+      .filter(({ stem, post, pub }) => post && post.date === date && !post.borrado && goesToYoutube(post) && hasVideo(stem) && !pub.youtube?.id && Boolean(pub.instagram?.id || pub.facebook?.id || pub.tiktok?.publish_id) && vigente(post))
+      .sort((a, b) => String(b.post.publishAt ?? '').localeCompare(String(a.post.publishAt ?? '')))
+      .map(({ stem }) => ({ stem }))[0] ?? null
+  );
+}
 /** La cuota de YouTube se renueva a la medianoche del Pacífico (05:00 de Buenos Aires), no a la de Buenos Aires. */
 export const ytQuotaDay = (d = new Date()) => new Intl.DateTimeFormat('en-CA', { timeZone: 'America/Los_Angeles' }).format(d);
 export function ytLeft(state, date) {
@@ -872,37 +890,20 @@ export async function main() {
       }
     }
   }
-  // YouTube: las 5 de ayer con más interacción en Instagram, Facebook y TikTok, una por turno. Se eligen en el primer
-  // turno después de las 06:00 (la cuota se renueva a las 05:00) y lo que no sube en el día no pasa al siguiente.
-  let picks = readJson(YT_PICKS, null);
-  if (picks?.fecha !== now.date && now.time >= '06:00') {
-    const ayer = nowBA(new Date(Date.now() - 86400e3)).date;
-    const pubDir = 'content/social/publicado';
-    const elegidas = rankForYoutube(ayer, {
-      stems: existsSync(pubDir) ? readdirSync(pubDir).filter((f) => f.endsWith('.json')).map((f) => f.slice(0, -5)) : [],
-      readPost: (s) => (existsSync(`content/social/cola/${s}.json`) ? JSON.parse(readFileSync(`content/social/cola/${s}.json`, 'utf8')) : null),
-      readPub: (s) => readJson(`${pubDir}/${s}.json`, {}),
-      hasVideo: (s) => existsSync(`public/redes/v/${s}.mp4`),
-      datos: Object.fromEntries(['instagram', 'facebook', 'tiktok', 'youtube'].map((n) => [n, readJson(`content/social/datos/${n}.json`, {})])),
-    });
-    picks = { fecha: now.date, deDia: ayer, elegidas: elegidas.map((e) => ({ ...e, subida: null })) };
-    if (!DRY) writeJson(YT_PICKS, picks);
-    report.push(`YouTube: elegidas de ${ayer} → ${elegidas.map((e) => `${e.stem} (${e.interacciones})`).join(', ') || 'ninguna'}`);
-  }
-  // Regla de 4 h también en YouTube: lo de ayer con un evento que ya empezó o termina no sube; pasa a la siguiente.
-  let next = null;
-  for (const e of picks?.fecha === now.date ? picks.elegidas.filter((x) => !x.subida) : []) {
-    const pf = backlogPaths(e.stem).post;
-    const vig = existsSync(pf) ? vigencia(JSON.parse(readFileSync(pf, 'utf8')), (thAgenda ??= leerAgenda()), Date.now(), now.date) : { ok: true };
-    if (vig.ok) {
-      next = e;
-      break;
-    }
-    e.subida = `omitido (4 h): ${vig.chequeos.filter((c) => !c.ok).map((c) => c.motivo).join(' · ').slice(0, 200)}`;
-    report.push(`YouTube: ${e.stem} no sube por la regla de 4 h`);
-    if (!DRY) writeJson(YT_PICKS, picks);
-  }
-  if (next && ytReady() && !state.ytLocked && ytLeft(state, ytQuotaDay()) > 0) {
+  // YouTube con contexto (dueño, 07/12/2026: "estamos saliendo con un contenido de 'el próximo finde' y mañana ya
+  // termina el finde"): sube la pieza DEL DÍA, la más fresca ya publicada en las otras redes, en los turnos de
+  // YT_TURNOS (la cuota gratis alcanza para 5). Si un turno no pudo, el siguiente se pone al día. Nada de días anteriores.
+  const pubDirYt = 'content/social/publicado';
+  const next = ytLeft(state, ytQuotaDay()) > 0 && state.ytDay.count < ytTurnosVencidos(now.time)
+    ? paraYoutubeHoy(now.date, {
+        stems: existsSync(pubDirYt) ? readdirSync(pubDirYt).filter((f) => f.endsWith('.json')).map((f) => f.slice(0, -5)) : [],
+        readPost: (st) => (existsSync(`content/social/cola/${st}.json`) ? JSON.parse(readFileSync(`content/social/cola/${st}.json`, 'utf8')) : null),
+        readPub: (st) => readJson(`${pubDirYt}/${st}.json`, {}),
+        hasVideo: (st) => existsSync(`public/redes/v/${st}.mp4`),
+        vigente: (post) => vigencia(post, (thAgenda ??= leerAgenda()), Date.now(), now.date).ok,
+      })
+    : null;
+  if (next && ytReady() && !state.ytLocked) {
     const { post: postFile, video } = backlogPaths(next.stem);
     const post = withPlayedMusic(JSON.parse(readFileSync(postFile, 'utf8')), next.stem);
     if (DRY) log(`[prueba] subiría a YouTube "${ytMetadata(post).snippet.title}"`);
@@ -918,9 +919,7 @@ export async function main() {
         state.ytLocked = up.locked;
         const pubPath = `content/social/publicado/${next.stem}.json`;
         writeJson(pubPath, { ...readJson(pubPath, {}), youtube: up });
-        next.subida = up.url;
-        writeJson(YT_PICKS, picks);
-        report.push(`YouTube: ${up.url} (${next.stem}, ${next.interacciones} interacciones ayer)${up.locked ? ' quedó privado: falta la auditoría' : ''}`);
+        report.push(`YouTube: ${up.url} (${next.stem}, del día)${up.locked ? ' quedó privado: falta la auditoría' : ''}`);
       } catch (e) {
         failures.push(`YouTube (${next.stem}): ${e.message}`);
       }

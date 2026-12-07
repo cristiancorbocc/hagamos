@@ -126,7 +126,7 @@ Siempre en las 4 redes (y en Threads como texto con link, automático desde la m
    saltea ninguno.
 
 ## 4. Límites que hay que saber
-- **YouTube**: la cuota gratis alcanza para 5 subidas por día, así que YouTube no recibe todo: las 5 publicaciones de ayer con más interacción en Instagram, Facebook y TikTok suben a YouTube hoy, una por turno desde las 06:00 (`content/social/youtube-elegidas.json`; dueño, 05/12/2026: no se pide más cuota). Por eso el gancho de cada pieza se juega en las otras tres redes.
+- **YouTube con contexto** (dueño, 07/12/2026): sube la pieza **del día**, la más reciente ya publicada en las otras redes, en 5 turnos (`YT_TURNOS`: 10:30, 12:30, 17:30, 18:30 y 20:30; un turno que falla se recupera en el siguiente). Nunca una pieza de otro día: su texto habla de otro momento ("este finde", "mañana"). Reemplaza el top 5 de ayer del 05/12.
 - **TikTok**: llega a la bandeja; el dueño toca Publicar (hasta que TikTok apruebe la publicación directa).
 
 $ARGUMENTS

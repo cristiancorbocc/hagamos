@@ -32,16 +32,12 @@ Horas de Buenos Aires (UTC−3).
 
 - 07/12 (dueño: "Avanzá con todo"): **6.ª tanda de UI**: mapa nuevo (agrupado, Cerca mío, hoja, lista sincronizada),
   búsqueda con intención, próximas funciones, mandar lista, destacado de la semana. Detalle en `DECISIONS.md`.
-- 07/12 tarde (dueño: "¿por qué no salió ningún contenido así?"): **los videos no se rearmaban**. El robot arma el video
-  una sola vez; si la pieza cambiaba (o sumaba voz) después, salía el viejo, y con el mismo nombre el sitio ya servía el
-  viejo. Ahora el sello lleva la huella del guion (`needsVideo` rehace) y `publish.mjs` espera el tamaño nuevo. Las 4
-  piezas de video que quedaban hoy (15:30, 18:30, 20:30, 22:00) tienen voz con golpe y dúo y se rearman solas.
-  YouTube anda: 23 Shorts públicos en @CheHagamos, 4 hoy; sube un día después (top 5 de ayer, decisión del 05/12).
-- 07/12 (dueño, benchmark de 3 reels: "que la voz en off no sea chata"): **golpe + promesa, dúo y voz obligatoria**.
-  El gancho abre con un golpe de 2 a 5 palabras que la voz dice solo (+18 Hz, +14 %, 250 ms de aire), gigante en
-  pantalla desde el cuadro 0 (`gancho.etiqueta`); `voz.duo` lo tira Tomás y responde Elena. Hallazgo: **ningún reel
-  publicado hasta el 07/12 llevaba voz** (la cola no escribía `"voz"`); desde el 08/12 `validate.mjs` frena todo video
-  sin voz. 2026-12-08-3 ya tiene voz con golpe y dúo (prueba en `reports/redes-golpe/`, no se sube).
+- 07/12 (dueño: benchmark de reels, "¿por qué no salió ningún contenido así?", "YouTube tiene que tener contexto"):
+  **voz con golpe + promesa y dúo** (golpe de 2 a 5 palabras, solo y gigante desde el cuadro 0; `voz.duo`); **ningún
+  video sin voz** desde el 08/12 (hasta el 07/12 ninguno la llevaba). **Videos que se rearman** si la pieza cambia
+  (huella `guion`) y `publish.mjs` espera el tamaño nuevo. Desde las 15:30 del 07/12 los videos salen con el estándar
+  nuevo. **YouTube sube la pieza del día** en 5 turnos (`YT_TURNOS`), nunca la de ayer (antes: top 5 de ayer con
+  "el próximo finde" viejo). Hoy ya iban 4 de 5 subidas: queda 1 (20:30). Detalle: `DECISIONS.md`, playbook §12.
 - 07/12 (dueño: "avancemos con Pinterest… probemos reel de prueba… aprobados todos los planes… responder en todas
   las redes"): **Pinterest** listo y apagado hasta tener claves (`pinterest.mjs`, 4 pines 2:3 por día de lugares y
   guías, tableros por tema, UTM; `pinterest-auth.mjs` para el dueño). **Reels de prueba** en Instagram: 1 por día (el

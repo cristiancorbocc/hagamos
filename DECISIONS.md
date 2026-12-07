@@ -1,5 +1,12 @@
 # DECISIONS — MVP local HAGAMOS (2026-11-10)
 
+## Redes: YouTube con contexto del día y estándar nuevo desde ya (07/12/2026, tarde, dueño)
+- "Necesito que YouTube tenga contexto, estamos saliendo con un contenido de 'el próximo finde' y mañana ya termina el
+  finde": se deja el top 5 de ayer (05/12). YouTube sube la pieza del día, ya validada con el contexto calendario, en 5
+  turnos fijos (`YT_TURNOS`), la más reciente primero; nunca una de otro día. Cuota: la misma (5 por día, sin pedir más).
+- "Quiero que publiquemos con las nuevas reglas a partir de ahora": las piezas de video que quedaban el 07/12 salen
+  con Remotion, voz, golpe y dúo; los videos se rearman solos si la pieza cambia (huella `guion`).
+
 ## 6.ª tanda: mapa nuevo, búsqueda con intención y destacado (07/12/2026, dueño: "Avanzá con todo")
 
 - Mapa: agrupado propio por grilla de píxeles (`clusterPins`, sin dependencia nueva), hoja en React (`MapSheet`) en
