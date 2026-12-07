@@ -1,5 +1,5 @@
 {
-  "fetchedAt": "2026-12-07T15:43:50.937Z",
+  "fetchedAt": "2026-12-07T16:59:01.995Z",
   "account": {
     "id": "17841440453287173",
     "followers_count": 9,
@@ -11,32 +11,32 @@
       "id": "17916800298591121",
       "caption": "Lunes no laborable y mañana feriado: 4 paseos del oeste de Buenos Aires para hacer hoy sin auto.\n\n⛪ Plaza Flores y la Basílica, en Flores\n🍜 Barrio Coreano, sob",
       "comments_count": 0,
-      "like_count": 0,
+      "like_count": 1,
       "media_type": "VIDEO",
       "permalink": "https://www.instagram.com/reel/DgpwKBcBdJV/",
       "timestamp": "2026-12-07T15:29:30+0000",
       "insights": {
-        "reach": 0,
-        "views": 1,
+        "reach": 23,
+        "views": 32,
         "saved": 0,
         "shares": 0,
-        "total_interactions": 0
+        "total_interactions": 1
       }
     },
     {
       "id": "18110286743569263",
       "caption": "Lunes largo en el centro de Buenos Aires: 3 clásicos para hacer a pie.\n\n☕ Café Tortoni: el café notable más famoso, sobre la Avenida de Mayo (donde hoy hay Navi",
       "comments_count": 0,
-      "like_count": 1,
+      "like_count": 2,
       "media_type": "VIDEO",
       "permalink": "https://www.instagram.com/reel/DgpiaxogaPL/",
       "timestamp": "2026-12-07T13:29:26+0000",
       "insights": {
-        "reach": 21,
-        "views": 21,
+        "reach": 39,
+        "views": 56,
         "saved": 0,
         "shares": 0,
-        "total_interactions": 2
+        "total_interactions": 3
       }
     },
     {
@@ -48,8 +48,8 @@
       "permalink": "https://www.instagram.com/reel/DgpSTRCqdCc/",
       "timestamp": "2026-12-07T11:08:36+0000",
       "insights": {
-        "reach": 54,
-        "views": 57,
+        "reach": 55,
+        "views": 58,
         "saved": 0,
         "shares": 0,
         "total_interactions": 0
@@ -96,8 +96,8 @@
       "permalink": "https://www.instagram.com/reel/Dgn08NaB8ZN/",
       "timestamp": "2026-12-06T21:32:52+0000",
       "insights": {
-        "reach": 121,
-        "views": 140,
+        "reach": 123,
+        "views": 142,
         "saved": 0,
         "shares": 0,
         "total_interactions": 4
@@ -112,8 +112,8 @@
       "permalink": "https://www.instagram.com/reel/Dgntrm3hYvH/",
       "timestamp": "2026-12-06T20:29:25+0000",
       "insights": {
-        "reach": 73,
-        "views": 81,
+        "reach": 74,
+        "views": 83,
         "saved": 0,
         "shares": 0,
         "total_interactions": 0
@@ -128,7 +128,7 @@
       "permalink": "https://www.instagram.com/reel/Dgnf9JeBlP2/",
       "timestamp": "2026-12-06T18:29:28+0000",
       "insights": {
-        "reach": 102,
+        "reach": 103,
         "views": 113,
         "saved": 0,
         "shares": 0,
@@ -144,8 +144,8 @@
       "permalink": "https://www.instagram.com/reel/DgnLWrgi05o/",
       "timestamp": "2026-12-06T15:29:24+0000",
       "insights": {
-        "reach": 89,
-        "views": 96,
+        "reach": 90,
+        "views": 97,
         "saved": 0,
         "shares": 0,
         "total_interactions": 2
@@ -160,8 +160,8 @@
       "permalink": "https://www.instagram.com/reel/Dgm-rxehz_a/",
       "timestamp": "2026-12-06T13:38:44+0000",
       "insights": {
-        "reach": 73,
-        "views": 77,
+        "reach": 74,
+        "views": 78,
         "saved": 0,
         "shares": 0,
         "total_interactions": 0
@@ -224,7 +224,7 @@
       "permalink": "https://www.instagram.com/reel/DglPvTYToFw/",
       "timestamp": "2026-12-05T21:29:06+0000",
       "insights": {
-        "reach": 53,
+        "reach": 54,
         "views": 61,
         "saved": 0,
         "shares": 0,
@@ -256,7 +256,7 @@
       "permalink": "https://www.instagram.com/reel/Dgk7JBiAVrN/",
       "timestamp": "2026-12-05T18:29:18+0000",
       "insights": {
-        "reach": 104,
+        "reach": 105,
         "views": 131,
         "saved": 1,
         "shares": 1,
