@@ -85,10 +85,8 @@ Horas de Buenos Aires (UTC−3).
   after office del domingo borrado (cola `borrar.json`) y pasado al miércoles 09/12 18:30.
 
 ## Pendiente
-- 👤 Dueño (Analytics, 5 min): Administrar → Definiciones personalizadas → crear dimensiones de evento `content_type`,
-  `when`, `momento`, `where`, `tipo`, `free`, `abierto`, `item_id` y `label`. Sin eso el evento `filtro` llega pero no
-  se puede ver qué filtro se tocó. A las 2–3 semanas, revisar qué queda a la vista (07/12: 2 usos de filtros en 30 días).
-
+- Analytics: 9 dimensiones de evento dadas de alta por el dueño el 07/12 (`content_type`, `when`, `momento`, `where`,
+  `tipo`, `free`, `abierto`, `item_id`, `label`). Revisar el evento `filtro` el 28/12 y decidir qué queda a la vista.
 - 👤 Dueño (voz propia): Chatterbox probado el 07/12 en esta compu (CPU 8 núcleos): anda en español y clona desde
   ~9 s de referencia, pero tarda ~25 veces lo que dura el audio (un reel de 22 s ≈ 9 min; en Actions sería más). No
   entra en el turno: habría que generar la voz la noche anterior. Comparación en `reports/chatterbox/` (no se sube).
