@@ -4,6 +4,40 @@ Lo escribe la skill `daily-product-growth-engine` (comando `/mejora-diaria` y ru
 nuevo va arriba. Estados: **Propuesta** → **Aprobado (fecha)** → **Hecho (fecha, commit)** → resultado a los 7 días.
 Para aprobar alcanza con decir "Aprobado el #N".
 
+## 2026-12-07 (lunes; el martes 8 feriado y el miércoles 9 llueve 92 %)
+
+Foto del día: 453 sesiones en diciembre (76 por día; 34 de Google, 102 de redes), 164 de 199 actividades sin foto, la ficha en inglés del Teatro Colón con 33 entradas y la guía de piletas con 264 impresiones en posición 8,3.
+
+### #10 · Foto de referencia en las 164 actividades sin foto
+- **Frente:** UX y retención
+- **Qué es:** que cada tarjeta de la agenda sin foto propia muestre una foto de referencia de su categoría ("Foto ilustrativa") en lugar de la placa de marca, sin repetir en la misma pantalla, como ya hacen los lugares.
+- **Por qué mueve la aguja:** hoy 164 de 199 actividades (82 %) se ven con la placa; la regla del sitio es que el 100 % tenga foto real.
+- **Qué archivos toca:** `src/photos/referencia.ts`, `scripts/photo-pool.json` (bancos por categoría), `src/events/` donde se elige la foto, tests de `eventPhoto`.
+- **Impacto esperado:** exploración: no hay dato propio de clics por tipo de tarjeta; se mide con clics por tarjeta antes y después.
+- **Esfuerzo:** mediano. **Riesgo:** fotos repetidas o poco relacionadas; se mira la hoja de contacto de cada banco.
+- **Plan técnico:** 1. Listar categorías sin banco. 2. Sumar bancos con Commons libre. 3. Mirar cada foto. 4. Tests de no repetición y check.
+- **Estado:** Propuesta
+
+### #11 · Ficha en inglés del Teatro Colón: FAQ y enlaces para el turista
+- **Frente:** SEO/GEO
+- **Qué es:** reforzar `/en/places/teatro-colon` con respuesta directa de 40 a 60 palabras, FAQ ("Can I visit without a show?") y enlaces a otras fichas y guías en inglés.
+- **Por qué mueve la aguja:** es la 4.ª entrada del sitio (33 sesiones, casi igual que la agenda) y viene del turista que busca en inglés.
+- **Qué archivos toca:** `src/pages/` de fichas en inglés, `src/places/details.ts` (texto), tests de SEO.
+- **Impacto esperado:** 33 sesiones de entrada este mes; se mide en Analytics a los 14 días.
+- **Esfuerzo:** chico. **Riesgo:** datos de visitas viejos; solo se agrega lo verificado en la fuente oficial.
+- **Plan técnico:** 1. Verificar la fuente. 2. FAQ y respuesta directa. 3. Enlaces internos. 4. Tests y check.
+- **Estado:** Propuesta
+
+### #12 · Aterrizaje para quien llega desde un video: "Lo que viste en el video"
+- **Frente:** marketing y viralidad
+- **Qué es:** una página corta (`/video`) a la que apunta el cierre de cada video con los lugares o planes del día, con el parámetro de la red para medir cada canal.
+- **Por qué mueve la aguja:** las redes traen 102 de 453 sesiones (22 %), tres veces las de Google (34), pero llegan a la portada genérica.
+- **Qué archivos toca:** `src/pages/` (página nueva), `src/analytics/`, `scripts/social/` (enlace del cierre), `docs/ANALYTICS_EVENTOS.md`.
+- **Impacto esperado:** 102 sesiones de redes este mes; se mide el rebote de esas sesiones antes y después. No toca la cola de redes: solo el destino.
+- **Esfuerzo:** mediano. **Riesgo:** tocar `scripts/social/`, que es del Social Media Manager; se coordina por la bitácora.
+- **Plan técnico:** 1. Página con datos del día. 2. Parámetro por red sin datos personales. 3. Evento de Analytics. 4. Tests, celular y modo oscuro.
+- **Estado:** Propuesta
+
 ## 2026-12-06 (domingo; el miércoles 9 llueve 87 %)
 
 Foto del día: 100 actividades en 3 días, 343 sesiones en diciembre (86 por día; 10 de Google), 31 °C hoy y 87 % de lluvia el miércoles, 108 lugares sin foto y la guía de piletas con 33 impresiones en posición 8.

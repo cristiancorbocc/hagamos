@@ -47,6 +47,7 @@ export const PLACE_DETAILS: Readonly<Record<string, PlaceDetail>> = {
   'museo-casa-gardel': {
     about: 'La casa donde vivió Carlos Gardel con su madre, en el barrio del Abasto, convertida en museo. Recrea los ambientes de época y cuenta la vida del cantante, entre fileteado porteño y objetos personales.',
     tip: 'Caminá después por el pasaje Carlos Gardel y la esquina del Abasto, donde está su estatua.',
+    source: 'https://buenosaires.gob.ar/museocasacarlosgardel',
   },
   konex: {
     about: 'Una ex fábrica de aceite en el Abasto convertida en centro cultural, con salas, patios y una programación de música, teatro y danza. Es conocida por los shows de percusión de La Bomba de Tiempo.',
@@ -71,6 +72,7 @@ export const PLACE_DETAILS: Readonly<Record<string, PlaceDetail>> = {
   'jardin-botanico': {
     about: 'El Jardín Botánico Carlos Thays reúne miles de especies de plantas de todo el mundo, esculturas e invernaderos históricos en plena Palermo. Es un lugar fresco y tranquilo para caminar a la sombra.',
     tip: 'Es una buena parada en un día de calor; los invernaderos de hierro y vidrio son de lo más fotogénico.',
+    source: 'https://turismo.buenosaires.gob.ar/es/otros-establecimientos/jard%C3%ADn-bot%C3%A1nico',
   },
   'palermo-soho': {
     about: 'La zona alrededor de Plaza Serrano, en Palermo, es el centro del diseño, los bares y la vida nocturna porteña. Calles empedradas, casas bajas, murales y tiendas de diseño independiente se recorren a pie sin rumbo fijo.',
@@ -93,8 +95,9 @@ export const PLACE_DETAILS: Readonly<Record<string, PlaceDetail>> = {
     tip: 'La colección permanente es enorme: elegí dos o tres salas antes de entrar para no cansarte.',
   },
   floralis: {
-    about: 'Una flor gigante de acero diseñada por Eduardo Catalano en la Plaza de las Naciones Unidas, en Recoleta. Fue pensada para abrirse de día y cerrarse de noche, y es una de las imágenes más reconocibles de la ciudad.',
+    about: 'Una flor gigante de acero diseñada por Eduardo Catalano en la Plaza de las Naciones Unidas, en Recoleta. Fue pensada para abrirse de día y cerrarse de noche (el mecanismo estuvo apagado entre 2010 y 2015), y es una de las imágenes más reconocibles de la ciudad.',
     tip: 'Al atardecer la luz es la mejor para las fotos; alrededor hay parque para sentarse.',
+    source: 'https://es.wikipedia.org/wiki/Floralis_Gen%C3%A9rica',
   },
   'centro-cultural-recoleta': {
     about: 'Un centro cultural en un antiguo convento junto al Cementerio de la Recoleta, con muestras, música, talleres y actividades para jóvenes. Sus patios y terrazas también son un buen lugar para hacer una pausa.',
@@ -111,6 +114,7 @@ export const PLACE_DETAILS: Readonly<Record<string, PlaceDetail>> = {
   'museo-larreta': {
     about: 'El Museo de Arte Español Enrique Larreta ocupa una casona de Belgrano con una colección de arte y objetos españoles. Su jardín andaluz, con fuentes y caminos, es uno de los rincones más tranquilos del barrio.',
     tip: 'Aunque no seas de museos, el jardín solo ya vale la visita.',
+    source: 'https://buenosaires.gob.ar/cultura/museos/museolarreta',
   },
   'parque-memoria': {
     about: 'Un espacio de memoria a orillas del río, en Núñez, dedicado a las víctimas del terrorismo de Estado. Incluye un monumento con miles de nombres, esculturas y una sala de exposiciones.',
@@ -128,10 +132,12 @@ export const PLACE_DETAILS: Readonly<Record<string, PlaceDetail>> = {
   'feria-san-telmo': {
     about: 'Los domingos, la calle Defensa y la Plaza Dorrego se llenan de puestos de antigüedades, artesanías, músicos y bailarines de tango. Es el paseo de domingo por excelencia en la parte más antigua de la ciudad.',
     tip: 'Llegá temprano: a media tarde se llena. Terminá en el Parque Lezama o en el Mercado de San Telmo.',
+    source: 'https://turismo.buenosaires.gob.ar/es/atractivo/feria-de-san-telmo',
   },
   'mercado-san-telmo': {
     about: 'Un mercado con estructura de hierro de fines del siglo XIX, donde conviven puestos de verdura y antigüedades de toda la vida con lugares para comer y tomar algo. Es una parada clave para recorrer San Telmo.',
     tip: 'Es ideal para almorzar en medio del recorrido por San Telmo, sobre todo un domingo de feria.',
+    source: 'https://turismo.buenosaires.gob.ar/es/atractivo/mercado-de-san-telmo',
   },
   'usina-del-arte': {
     about: 'Una antigua usina eléctrica de La Boca convertida en centro cultural, con una sala sinfónica de gran acústica. Tiene conciertos, muestras y actividades para chicos, muchas veces gratuitas.',
@@ -167,15 +173,18 @@ export const PLACE_DETAILS: Readonly<Record<string, PlaceDetail>> = {
   },
   'museo-ciencias-naturales': {
     about: 'El Museo Argentino de Ciencias Naturales Bernardino Rivadavia, frente al Parque Centenario, tiene esqueletos de dinosaurios, fósiles, minerales y animales de todo el país. Es uno de los planes favoritos para ir con chicos.',
-    tip: 'La sala de dinosaurios es la que más disfrutan los chicos: empezá por ahí.',
+    tip: 'Ideal con chicos: consultá en el sitio oficial qué muestras y salas están abiertas antes de ir.',
+    source: 'https://turismo.buenosaires.gob.ar/en/otros-establecimientos/bernardino-rivadavia-natural-science-museum',
   },
   'mercado-progreso': {
-    about: 'Un mercado tradicional de Caballito, en un edificio histórico, con puestos de frutas, carnes, quesos y comida. Es el mercado de barrio de toda la vida, con algunos lugares nuevos para comer.',
+    about: 'Un mercado tradicional de Caballito, inaugurado en 1889 en un edificio histórico, con puestos de frutas, carnes, quesos y comida. Es el mercado de barrio de toda la vida, con algunos lugares nuevos para comer.',
     tip: 'Es un buen refugio para un día de lluvia: se recorre bajo techo y se come rico.',
+    source: 'https://turismo.buenosaires.gob.ar/es/atractivo/mercado-del-progreso',
   },
   'homero-manzi': {
     about: 'La esquina de San Juan y Boedo, inmortalizada por Homero Manzi en el tango “Sur”, con su bar notable y su historia tanguera. Es el corazón del barrio de Boedo.',
-    tip: 'Sentate en el bar con calma: el lugar se disfruta más que se recorre.',
+    tip: 'Sentate en el bar con calma: el lugar se disfruta más que se recorre. Confirmá en la fuente que siga abierto antes de ir.',
+    source: 'https://turismo.buenosaires.gob.ar/es/gastronomico/esquina-homero-manzi',
   },
   'plaza-flores': {
     about: 'La plaza principal del barrio de Flores, con la Basílica de San José de Flores enfrente. Es el centro de un barrio con mucha historia y una de las zonas comerciales más activas de la ciudad.',
@@ -200,6 +209,7 @@ export const PLACE_DETAILS: Readonly<Record<string, PlaceDetail>> = {
   'la-plata': {
     about: 'La capital de la provincia de Buenos Aires, a una hora de la ciudad, es una ciudad planificada con diagonales. Su catedral neogótica y el Museo de La Plata, con una gran colección de ciencias naturales, son los imperdibles.',
     tip: 'El Museo de La Plata es una gran salida con chicos; confirmá días de apertura antes de viajar.',
+    source: 'https://www.timeout.com/es/buenos-aires/que-hacer/mejores-planes-la-plata',
   },
   colonia: {
     about: 'Colonia del Sacramento, en Uruguay, se visita en el día cruzando el Río de la Plata en ferry desde Buenos Aires. Su barrio histórico, Patrimonio de la Humanidad, tiene calles empedradas, un faro y casas coloniales.',
@@ -1303,6 +1313,46 @@ export const PLACE_DETAILS: Readonly<Record<string, PlaceDetail>> = {
     about: 'Un bar de esquina en Nueva Pompeya, el barrio que el tango hizo famoso. La guía oficial de turismo de la Ciudad lo recomienda por su buen café y su carta de comida cuidada.',
     tip: 'Combinalo con una visita al Santuario de Nueva Pompeya y una caminata por el barrio.',
     source: 'https://turismo.buenosaires.gob.ar/es/gastronomico/el-buz%C3%B3n',
+  },
+  'harrison': {
+    about: 'Un bar escondido detrás del restaurante Nicky, en Malabia al 1700, que recrea la Ley Seca de los años 20 en Estados Unidos. Se entra por una puerta que no tiene cartel de bar.',
+    tip: 'Reservá antes y preguntá en la puerta del restaurante cómo se entra.',
+    source: 'https://www.timeout.com/es/buenos-aires/bares-ocultos-speakeasy-visit-bue-harrison-la-uat-floreria-atlantico',
+  },
+  'la-uat': {
+    about: 'Se esconde detrás de una panchería de Palermo y toma su estética de las boîtes de los años 70 y 80. Tiene karaoke y un clima de fiesta entre amigos.',
+    tip: 'Es un plan para ir en grupo: el karaoke es parte de la noche.',
+    source: 'https://www.timeout.com/es/buenos-aires/bares-ocultos-speakeasy-visit-bue-harrison-la-uat-floreria-atlantico',
+  },
+  'franks-bar': {
+    about: 'Fue el primer bar secreto de la ciudad y sigue con la ambientación de la Chicago de los años 20. Para entrar hay que conocer una clave que cambia y se pasa por sus redes.',
+    tip: 'Seguí sus redes para la clave de entrada antes de ir.',
+    source: 'https://www.timeout.com/es/buenos-aires/bares-ocultos-speakeasy-visit-bue-harrison-la-uat-floreria-atlantico',
+  },
+  'victoria-brown': {
+    about: 'Un bar de ambientación victoriana, con la estética de la era posterior a la Revolución Industrial y una barra de mármol iluminada como centro del salón.',
+    tip: 'Sentate en la barra: es lo mejor del lugar.',
+    source: 'https://www.timeout.com/es/buenos-aires/bares-ocultos-speakeasy-visit-bue-harrison-la-uat-floreria-atlantico',
+  },
+  'the-hole': {
+    about: 'Un bar temático ambientado en Alcatraz: el personal va de guardia o de recluso y hasta hay mesas en celdas. Es uno de los bares con más personalidad de Palermo.',
+    tip: 'Es mejor para ir en grupo; consultá en la fuente cómo reservar.',
+    source: 'https://www.timeout.com/es/buenos-aires/bares-ocultos-speakeasy-visit-bue-harrison-la-uat-floreria-atlantico',
+  },
+  'al-fondo-bar': {
+    about: 'Un bar oculto de Núñez, ubicado al fondo del restaurante Piedra Pasillo. Una escalera lleva a un espacio minimalista: un buen plan de noche lejos del circuito de Palermo.',
+    tip: 'Entrá por el restaurante y preguntá por el bar.',
+    source: 'https://www.timeout.com/es/buenos-aires/bares-ocultos-speakeasy-visit-bue-harrison-la-uat-floreria-atlantico',
+  },
+  'la-cana-vermuteria': {
+    about: 'Una vermutería de barrio especializada en vermut blanco, que solo sirve vermut de elaboración propia, acompañado con tapas españolas como croquetas y tortilla. Suma un plan de aperitivo a Villa del Parque.',
+    tip: 'Pedí el vermut con tapas: es el aperitivo de barrio por excelencia.',
+    source: 'https://www.timeout.com/es/buenos-aires/mejores-vermut-buenos-aires-los-galgos-la-fuerza-sifon-vecinda',
+  },
+  'los-bohemios': {
+    about: 'El bodegón del Club Atlético Atlanta, en el entorno del estadio de Villa Crespo, fue declarado Sitio de Interés Cultural por la Legislatura porteña. Tiene porciones abundantes, cocina casera, paredes con fotos y camisetas y es conocido por sus milanesas gigantes.',
+    tip: 'Llevá hambre y andá en grupo para compartir. Confirmá la dirección exacta y la reserva en la fuente.',
+    source: 'https://www.canal26.com/historia/2026/08/08/de-la-tribuna-a-la-mesa-de-villa-crespo-la-historia-del-bodegon-bohemio-que-ya-es-cultura-portena/',
   },
 };
 

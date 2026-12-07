@@ -829,3 +829,10 @@ Pedido del dueño: más profundidad en la investigación de planes y escapadas a
 - Reemplazo de esa noche: pieza fuera de grilla `2026-12-06-9` (finde XL; hoy Las Cuartetas, lunes Parque Chas y Barrio
   Rawson, paseos públicos que no dependen de que algo abra en el no laborable). Sale con el turno de las 22:00.
 
+
+## Mejora diaria (07/12/2026)
+- **Revisión rotativa (lote 1, 10 lugares, `verified` = 07/12):** Feria de San Telmo, Floralis, Esquina Homero Manzi, Jardín Botánico, La Plata, Mercado del Progreso, Mercado de San Telmo, Casa Gardel, Museo de Ciencias Naturales y Museo Larreta, todos con `source` oficial (turismo.buenosaires.gob.ar o la nota citada). Cambios: Mercado del Progreso "inaugurado en 1889"; Floralis aclara que el mecanismo estuvo apagado 2010 a 2015; Homero Manzi con aviso de confirmar apertura (nota de mayo 2026 sobre riesgo de cierre, sin confirmación); Ciencias Naturales sin la afirmación de la "sala de dinosaurios" (no verificada). Quedan 22 ítems sin revisar; mañana sigue el lote.
+- **Sumados 8 lugares** (Time Out 25/08/2025 y 18/03/2026, Canal 26 08/08/2026): Harrison, La Uat, Frank's, Victoria Brown y The Hole (Palermo), Al Fondo Bar (Núñez), La Caña Vermutería (Villa del Parque) y Los Bohemios (Villa Crespo). Lugares: 267 → 275 (10x: 275 de 750). Sin foto propia (placa de marca, `photo: false`): falta el pase de fotos libres. **No llegué a los 10 a 15 diarios**: paintball y otras experiencias no tienen fuente reciente confirmable; quedan como candidatos.
+- **No se hizo hoy:** artículos del blog (prioridades #4 y #5 de Navidad/Año Nuevo siguen pendientes), mejora de UX y fotos; no hay propuestas "Aprobado". Es el hueco de mañana.
+- **Propuestas nuevas (arriba en `context/product-roadmap-log.md`):** #10 Foto de referencia en las 164 actividades sin foto · #11 Ficha en inglés del Teatro Colón: FAQ y enlaces · #12 Aterrizaje "Lo que viste en el video".
+- 👤 Para el dueño: elegir propuesta (Aprobado el #N).

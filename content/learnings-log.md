@@ -50,3 +50,4 @@ Formato: `- AAAA-MM-DD · agente · aprendizaje (dato que lo respalda) → qué 
   Ecoparque (con entrada y días fijos) no abre un lunes no laborable y Prohibido No Tocar cierra los lunes: siempre
   fuente de apertura (`abreFeriado`).
 
+- 07/12/2026 · revisión rotativa lote 1 (10 lugares): verificados en turismo.buenosaires.gob.ar y fuentes oficiales; Esquina Homero Manzi tuvo nota de mayo 2026 sobre riesgo de cierre por juicio laboral, sin confirmación de cierre: queda con aviso.
