@@ -1,0 +1,66 @@
+{
+  "origin": "https://www.chehagamos.com",
+  "fecha": "2026-12-07T10:08:43.242Z",
+  "results": [
+    {
+      "id": "volver-con-filtros",
+      "nombre": "Volver de una ficha trae los filtros y el lugar de la lista",
+      "ok": true
+    },
+    {
+      "id": "agenda-sin-resultados",
+      "nombre": "Una búsqueda sin resultados ofrece planes, no una pantalla vacía",
+      "ok": true
+    },
+    {
+      "id": "lugares-limpiar",
+      "nombre": "Lugares: \"Limpiar filtros\" en un toque",
+      "ok": true
+    },
+    {
+      "id": "escapadas-filtro",
+      "nombre": "Escapadas: el filtro sobrevive a entrar y volver",
+      "ok": true
+    },
+    {
+      "id": "ficha-acciones",
+      "nombre": "Ficha de actividad: acciones en orden",
+      "ok": true
+    },
+    {
+      "id": "barra-fija",
+      "nombre": "Barra fija del celular en las fichas",
+      "ok": true
+    },
+    {
+      "id": "barra-fija-compu",
+      "nombre": "La barra fija no sale en la compu",
+      "ok": true
+    },
+    {
+      "id": "fotos-sin-repetir",
+      "nombre": "Grillas 100% con foto, sin placas y sin una foto repetida en la misma pantalla",
+      "ok": true
+    },
+    {
+      "id": "lugares-de-a-24",
+      "nombre": "Lugares: arranca con 24 tarjetas y \"Mostrar más\" suma de a 24 (TBT en el celular)",
+      "ok": true
+    },
+    {
+      "id": "escapadas-sin-auto",
+      "nombre": "Escapadas: \"Sin auto\" deja solo las que tienen tren, micro o bondi",
+      "ok": true
+    },
+    {
+      "id": "mi-salida",
+      "nombre": "Mi salida: sumar paradas, el acceso no tapa pestañas ni barra fija, panel y link para votar",
+      "ok": true
+    },
+    {
+      "id": "objetivos-tactiles",
+      "nombre": "Nada tocable de menos de 24 px en el celular",
+      "ok": true
+    }
+  ]
+}
