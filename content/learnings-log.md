@@ -16,6 +16,7 @@ Identidad de marca (leer antes de escribir o diseñar): `docs/PRINCIPIOS.md`, `d
 Formato: `- AAAA-MM-DD · agente · aprendizaje (dato que lo respalda) → qué hacer distinto`
 
 ## Diciembre 2026
+- 2026-12-06 · ingeniería · El CI estuvo rojo todo el día con `npm test` verde en las compus: un test importaba un script que hace `import('@remotion/bundler')` y en CI no está `remotion/node_modules` (en un clon limpio falla igual) → un test que pasa local puede fallar en CI por archivos fuera de git; ante un CI rojo, reproducir en un clon limpio (`git clone . <tmp> && npm ci && npm test`), y los imports opcionales en scripts van con `/* @vite-ignore */`.
 - 2026-12-04 · ingeniería · Commons empezó a servir las fotos en alta desde `thumb.wikimedia.org` (antes `upload.wikimedia.org`) y el filtro de descargas las frenaba: el render decía "foto chica" con fotos de 4288 px → host sumado a `scripts/lib/media-safety.mjs` con test. Si una foto de Commons aparece "chica", mirá primero si la descarga falló.
 - 2026-12-04 · ingeniería · GitHub larga tarde las corridas programadas (la de las 12:30 no corrió hasta que se disparó a mano a las 12:35) → si un turno no salió 10 minutos después de su hora, dispararlo a mano (`workflow_dispatch` de redes.yml).
 - 2026-12-04 · ingeniería · La música de los videos salía a -24 LUFS, 10 dB por debajo del estándar de las redes (medido con ebur128) → desde hoy pasa por loudnorm a -14 LUFS (`scripts/social/video.mjs`, skill `local-audio-engineer`). Todo cambio de audio se mide antes de subir.

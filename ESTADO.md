@@ -39,6 +39,9 @@ Horas de Buenos Aires (UTC−3).
   en el robot de las 06:00 → `content/guardian/flujos.json`). Sistema documentado en `docs/UX_UI.md`; bitácora
   `content/ux/bitacora.md`. La revisión de diseño sale de la mejora diaria y del guardián del sitio. QA con puerto
   libre al azar (otra `vite preview` abierta respondía con un sitio viejo).
+  Rutina en la nube `trig_01HVHxKLDDiFHBTuCGz282xc` (10:15 UTC); el paso 5b de la mejora diaria ahora solo revisa
+  lo que construye ese día. **CI arreglado**: estaba rojo desde la mañana porque `voz-respirada.test.ts` importa
+  `remotion/scripts/render.mjs` y Vite quería resolver `@remotion/*` (no se instala en CI); ahora import con `@vite-ignore`.
 - 06/12 (noche, dueño: "Sí, agregala"): **barra fija en el celular** en las fichas de actividad, lugar y escapada
   (`src/components/QuickActions.tsx`): "Mandar al grupo" y "Cómo llegar" arriba de las pestañas, solo cuando el botón
   de WhatsApp de la ficha no se ve entero; en la compu no aparece. Se mide aparte en GA4 (`share` con
