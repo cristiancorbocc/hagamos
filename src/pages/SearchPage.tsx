@@ -1,4 +1,4 @@
-import { useEffect, useId, useState } from 'react';
+import { useEffect, useId, useState, useSyncExternalStore } from 'react';
 import { trackEvent } from '../analytics/analytics';
 import { postPath, visiblePosts } from '../blog/posts';
 import { PageHeading } from '../components/PageHeading';
@@ -22,6 +22,34 @@ const matches = (q: string, ...fields: Array<string | undefined>) => {
   const hay = norm(fields.filter(Boolean).join(' '));
   return words.length > 0 && words.every((w) => hay.includes(w));
 };
+
+/** Búsquedas recientes: solo en este dispositivo (localStorage), nunca se mandan a ningún lado. */
+const RECENT_KEY = 'hagamos:busquedas';
+const rawRecent = () => {
+  try {
+    return window.localStorage.getItem(RECENT_KEY) ?? '[]';
+  } catch {
+    return '[]';
+  }
+};
+const recentListeners = new Set<() => void>();
+const subscribeRecent = (fn: () => void) => {
+  recentListeners.add(fn);
+  return () => recentListeners.delete(fn);
+};
+export function parseRecent(raw: string): string[] {
+  try {
+    const v: unknown = JSON.parse(raw);
+    return Array.isArray(v) ? v.filter((x): x is string => typeof x === 'string' && x.length <= 60).slice(0, 5) : [];
+  } catch {
+    return [];
+  }
+}
+export function pushRecent(list: string[], q: string): string[] {
+  const t = q.trim().slice(0, 60);
+  return [t, ...list.filter((x) => norm(x) !== norm(t))].slice(0, 5);
+}
+const SUGERIDAS = ['Gratis', 'Palermo', 'Museo', 'Tango', 'Stand-up', 'Picnic', 'Feria', 'San Telmo'];
 
 interface Group {
   title: string;
@@ -69,6 +97,17 @@ export function SearchPage() {
   const today = todayInBuenosAires();
   const groups = q.trim().length > 1 ? searchSite(q, catalog, today) : [];
   const total = groups.reduce((n, g) => n + g.items.length, 0);
+  // En el HTML pre-armado no hay recientes; el navegador los lee de este dispositivo al hidratar (sin desfase).
+  const recent = parseRecent(useSyncExternalStore(subscribeRecent, rawRecent, () => '[]'));
+  const saveRecent = (next: string[]) => {
+    try {
+      if (next.length) window.localStorage.setItem(RECENT_KEY, JSON.stringify(next));
+      else window.localStorage.removeItem(RECENT_KEY);
+    } catch {
+      /* sin almacenamiento: no pasa nada */
+    }
+    recentListeners.forEach((fn) => fn());
+  };
 
   useEffect(() => {
     if (typeof window === 'undefined' || window.location.pathname !== '/buscar') return;
@@ -76,7 +115,10 @@ export function SearchPage() {
     window.history.replaceState(window.history.state, '', next);
     // Medición: solo si hubo resultados o no (nunca el texto buscado). Una vez por búsqueda, al dejar de escribir.
     if (q.trim().length < 2) return;
-    const t = setTimeout(() => trackEvent(total > 0 ? 'site_search' : 'no_results', { content_type: 'search', results: total }), 1200);
+    const t = setTimeout(() => {
+      trackEvent(total > 0 ? 'site_search' : 'no_results', { content_type: 'search', results: total });
+      if (total > 0) saveRecent(pushRecent(parseRecent(rawRecent()), q));
+    }, 1200);
     return () => clearTimeout(t);
   }, [q, total]);
 
@@ -135,10 +177,37 @@ export function SearchPage() {
         ))}
       </PhotoScope>
       {q.trim().length < 2 && (
-        <p className="lead lead--small">
-          Por ejemplo: <Link to="/buscar?q=palermo">Palermo</Link>, <Link to="/buscar?q=museo">museo</Link>,{' '}
-          <Link to="/buscar?q=tango">tango</Link> o <Link to="/buscar?q=picnic">picnic</Link>.
-        </p>
+        <>
+          {recent.length > 0 && (
+            <section className="detail-section" aria-labelledby="busquedas-recientes">
+              <h2 id="busquedas-recientes" className="section-title">
+                Buscaste hace poco
+              </h2>
+              <div className="when-links">
+                {recent.map((r) => (
+                  <button key={r} type="button" className="btn btn--chip" onClick={() => setQ(r)}>
+                    {r}
+                  </button>
+                ))}
+                <button type="button" className="link-button" onClick={() => saveRecent([])}>
+                  Borrar
+                </button>
+              </div>
+            </section>
+          )}
+          <section className="detail-section" aria-labelledby="busquedas-sugeridas">
+            <h2 id="busquedas-sugeridas" className="section-title">
+              Probá con
+            </h2>
+            <div className="when-links">
+              {SUGERIDAS.map((s) => (
+                <button key={s} type="button" className="btn btn--chip" onClick={() => setQ(s)}>
+                  {s}
+                </button>
+              ))}
+            </div>
+          </section>
+        </>
       )}
     </div>
   );

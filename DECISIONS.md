@@ -1,5 +1,16 @@
 # DECISIONS — MVP local HAGAMOS (2026-11-10)
 
+## Diseño editorial y páginas cortas (07/12/2026, dueño: "Avanza… páginas no tan largas… valorar el espacio")
+
+- Naranja solo para acciones y estados activos; links y fechas en tinta (subrayado naranja). Títulos de sección
+  1,375/1,625 rem en 800; tarjetas 1,1875 rem en 750; borde fino y radio 18 px; mismo filtro de color en todas las fotos.
+- Agenda: filtro "Tarde / Noche" (`momentosDe` en `src/events/times.ts`: tarde 12–19:59, noche 20+; sin hora en la
+  fuente no entra cuando el filtro está puesto; nunca se adivina). "Ver las N" al final de cada fila del celular.
+- Guardar avisa "Guardado en tu lista" con Deshacer; búsquedas recientes solo en `localStorage` (5, nunca se mandan).
+- Páginas cortas: en el celular lugares y escapadas son tarjetas horizontales; un barrio muestra 12 tarjetas y el resto
+  como índice por tipo en `<details>` (los links siguen en el HTML); el mes y el blog, en filas; "Cerca de" con
+  miniaturas; la portada sin "Cómo funciona" (queda en el pie). Mapa chico en la ficha: no (Leaflet pesa ~40 kB).
+
 ## UI del celular, 3.ª tanda (07/12/2026, dueño: "Aprobado todo")
 
 - Portada sin la imagen del chat en el celular (fuente de 1×1: no se baja); "Explorá" como fila deslizable.

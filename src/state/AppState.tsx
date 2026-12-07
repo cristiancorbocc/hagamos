@@ -277,7 +277,14 @@ export function AppStateProvider({
       if (isBookmarked(guestRef.current, kind, id)) return;
       commitGuest((d) => withBookmark(d, kind, id, now()));
       trackEvent('save_plan', { content_type: kind === 'evento' ? 'event' : 'place', item_id: id });
-      announce(`Listo, quedó en Guardadas (${persistNote}).`);
+      // Con Deshacer (07/12/2026): un toque de más en la lista no obliga a ir a Guardadas a sacarlo.
+      announce(`Guardado en tu lista (${persistNote}).`, {
+        label: 'Deshacer',
+        run: () => {
+          commitGuest((d) => withoutBookmark(d, kind, id));
+          announce('Listo, lo sacamos.');
+        },
+      });
     },
     [commitGuest, now, announce, persistNote],
   );

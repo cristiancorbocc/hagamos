@@ -89,7 +89,7 @@ export function MonthPage({ ym, events = AGENDA_EVENTS, now }: { ym: string; eve
               Ver todo lo gratis
             </Link>
           </div>
-          <ul className="city-list">
+          <ul className="city-list city-list--row">
             {free.map((e) => (
               <li key={e.id}>
                 <EventLink e={e} today={today} />
@@ -111,7 +111,7 @@ export function MonthPage({ ym, events = AGENDA_EVENTS, now }: { ym: string; eve
                 Ver {g.events.length}
               </Link>
             </div>
-            <ul className="city-list">
+            <ul className="city-list city-list--row">
               {g.events.slice(0, PER_CATEGORY).map((e) => (
                 <li key={e.id}>
                   <EventLink e={e} today={today} />

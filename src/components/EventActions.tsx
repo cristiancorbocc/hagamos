@@ -9,7 +9,7 @@ import { SumarASalida } from './SumarASalida';
 /**
  * Acciones de una actividad. `compact` (tarjeta de la lista, dueño 07/12/2026): una sola fila con “+ Sumar a mi
  * salida” y dos íconos (mandar por WhatsApp y guardar); la fuente y las entradas quedan en la ficha, a un toque.
- * Completa (página propia): mandar al grupo, cómo llegar (Google Maps), fuente oficial, guardar y agendar.
+ * Completa (página propia): mandar al grupo, agendar, cómo llegar (Google Maps), fuente oficial y guardar.
  */
 export function EventActions({ event: e, compact = false }: { event: AgendaEvent; compact?: boolean }) {
   const announce = useAnnounce();
@@ -51,25 +51,7 @@ export function EventActions({ event: e, compact = false }: { event: AgendaEvent
   return (
     <div className="card-actions event-actions">
       {whatsapp}
-      <a className="btn btn--secondary" href={mapsUrl(e)} target="_blank" rel="noopener noreferrer" data-ev="directions_click" data-ev-type="event" data-ev-id={e.id}>
-        Cómo llegar
-        <span className="visually-hidden">
-          : {title} en Google Maps
-          {external}
-        </span>
-      </a>
-      {sourceLink('btn btn--secondary')}
-      {e.ticketUrl && (
-        <a className="btn btn--quiet" href={e.sourceUrl} target="_blank" rel="noopener noreferrer" data-ev="ticket_click" data-ev-type="event" data-ev-id={e.id} data-ev-label="fuente">
-          Ver fuente oficial
-          <span className="visually-hidden">
-            : {title}
-            {external}
-          </span>
-        </a>
-      )}
-      <BookmarkToggle kind="evento" id={e.id} title={title} />
-      <SumarASalida kind="evento" id={e.id} title={title} />
+      {/* Agendar al lado de mandar al grupo (07/12/2026): son las dos cosas que se hacen al decidir ir. */}
       {canAddToCalendar(e) && (
         <details className="cal-menu">
           <summary className="btn btn--secondary">
@@ -99,6 +81,25 @@ export function EventActions({ event: e, compact = false }: { event: AgendaEvent
           </div>
         </details>
       )}
+      <a className="btn btn--secondary" href={mapsUrl(e)} target="_blank" rel="noopener noreferrer" data-ev="directions_click" data-ev-type="event" data-ev-id={e.id}>
+        Cómo llegar
+        <span className="visually-hidden">
+          : {title} en Google Maps
+          {external}
+        </span>
+      </a>
+      {sourceLink('btn btn--secondary')}
+      {e.ticketUrl && (
+        <a className="btn btn--quiet" href={e.sourceUrl} target="_blank" rel="noopener noreferrer" data-ev="ticket_click" data-ev-type="event" data-ev-id={e.id} data-ev-label="fuente">
+          Ver fuente oficial
+          <span className="visually-hidden">
+            : {title}
+            {external}
+          </span>
+        </a>
+      )}
+      <BookmarkToggle kind="evento" id={e.id} title={title} />
+      <SumarASalida kind="evento" id={e.id} title={title} />
     </div>
   );
 }

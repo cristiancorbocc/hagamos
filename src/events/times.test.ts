@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest';
 import { AGENDA_EVENTS } from './agenda';
-import { scheduleSegments, startDateTime, timeLabel, timeOn } from './times';
+import { momentosDe, scheduleSegments, startDateTime, timeLabel, timeOn } from './times';
 
 const on = (schedule: string, iso: string) => {
   const info = timeOn({ schedule }, iso);
@@ -72,5 +72,20 @@ describe('orden de las funciones', () => {
     const info = timeOn({ schedule: 'Sábado 14, a las 19, 20, 21, 22, 23 y 00 h. Domingo 15, a las 17:30 h.' }, '2026-11-14');
     expect(timeLabel(info!)).toBe('19, 20, 21, 22, 23 y 0 h');
     expect(timeLabel(timeOn({ schedule: 'Sábado 14, a las 19, 20, 21, 22, 23 y 00 h. Domingo 15, a las 17:30 h.' }, '2026-11-15')!)).toBe('17:30 h');
+  });
+});
+
+describe('momentosDe (filtro Tarde / Noche)', () => {
+  const dia = '2026-12-10';
+  it('una función a las 20 es de noche; a las 17, de tarde', () => {
+    expect(momentosDe({ schedule: 'Jueves, 20 h' }, dia)).toEqual(['noche']);
+    expect(momentosDe({ schedule: '17 horas' }, dia)).toEqual(['tarde']);
+  });
+  it('un horario que cruza las 20 cuenta para los dos', () => {
+    expect(momentosDe({ schedule: 'de 14 a 22 h' }, dia).sort()).toEqual(['noche', 'tarde']);
+    expect(momentosDe({ schedule: 'de 10 a 18 h' }, dia)).toEqual(['tarde']);
+  });
+  it('sin hora publicada no se adivina', () => {
+    expect(momentosDe({ schedule: 'Sábado y domingo' }, dia)).toEqual([]);
   });
 });

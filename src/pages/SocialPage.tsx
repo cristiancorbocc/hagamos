@@ -1,3 +1,4 @@
+import './SocialPage.css';
 import { useEffect, useMemo, useRef, useState } from 'react';
 import { PageHeading } from '../components/PageHeading';
 import { AGENDA_EVENTS } from '../events/agenda';

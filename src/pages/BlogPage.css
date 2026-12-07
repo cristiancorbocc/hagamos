@@ -1,0 +1,119 @@
+/* Estilos propios de la página (07/12/2026): salieron de app.css para dejar lugar en el CSS de la primera visita. */
+.blog-post {
+  max-width: var(--max-width-text, 44rem);
+  margin-inline: auto;
+}
+
+.blog-post > p,
+.blog-post > h2,
+.blog-post > ul:not(.card-list) {
+  max-width: var(--max-width-text, 44rem);
+}
+
+.blog-post > h2 {
+  margin-top: var(--s6);
+}
+
+
+.blog-cta {
+  margin: var(--s4) 0 var(--s5);
+}
+
+@media (min-width: 768px) {
+  .blog-post .card-list {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (min-width: 1024px) {
+  .main > .blog-post {
+    max-width: 52rem;
+  }
+}
+
+.blog-filters {
+  margin: var(--s4) 0 var(--s2);
+}
+
+.blog-toc {
+  margin: var(--s4) 0 var(--s5);
+  padding: var(--s4) var(--s5);
+  border-radius: var(--r-card);
+  background: var(--surface);
+  border: 1px solid var(--border);
+}
+
+.blog-post > .blog-toc .blog-toc-title {
+  margin: 0 0 var(--s2);
+  font-size: 1rem;
+}
+
+.blog-toc ol {
+  margin: 0;
+  padding-left: 1.25rem;
+  display: grid;
+  gap: var(--s1);
+}
+
+.blog-toc a {
+  display: inline-block;
+  min-height: 28px;
+}
+
+.blog-post h2 {
+  scroll-margin-top: 5rem;
+}
+
+.blog-related {
+  margin-top: var(--s7, 3rem);
+}
+
+.blog-sources {
+  margin-top: var(--s5);
+  font-size: 0.875rem;
+  color: var(--ink-muted);
+}
+
+.blog-sources h2 {
+  font-size: 1rem;
+}
+
+.blog-sources ul {
+  padding-left: 1.2em;
+}
+
+/* Celular (dueño, 07/12/2026: páginas cortas): el índice del blog en filas con foto chica, unas 4 pantallas. */
+@media (max-width: 767px) {
+  .blog-list .photo-card {
+    display: grid;
+    grid-template-columns: 5.5rem 1fr;
+    align-items: start;
+    column-gap: var(--s3);
+    padding: var(--s3);
+  }
+
+  .blog-list .card-photo {
+    grid-row: 1 / span 2;
+    margin: 0;
+    aspect-ratio: 1;
+    border-radius: 12px;
+  }
+
+  .blog-list .card-top {
+    display: none;
+  }
+
+  .blog-list .card-title {
+    margin: 0;
+    font-size: 1.0625rem;
+  }
+
+  .blog-list .card-hook {
+    display: -webkit-box;
+    -webkit-line-clamp: 2;
+    -webkit-box-orient: vertical;
+    overflow: hidden;
+    margin: var(--s1) 0 0;
+    font-size: 0.875rem;
+  }
+}

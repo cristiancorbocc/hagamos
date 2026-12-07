@@ -5,6 +5,7 @@ import { BookmarkToggle } from '../components/BookmarkToggle';
 import { PedirFoto } from '../components/PedirFoto';
 import { PageHeading } from '../components/PageHeading';
 import { PlaceCard, PlacePhoto } from '../components/PlaceCard';
+import { PlanThumb } from '../components/PlanThumb';
 import { QuickActions } from '../components/QuickActions';
 import { SumarASalida } from '../components/SumarASalida';
 import { HorarioLugar } from '../components/HorarioLugar';
@@ -15,6 +16,7 @@ import { todayInBuenosAires } from '../events/importer';
 import { barrioOf, barrioSlug } from '../events/zones';
 import { BARRIO_INTROS, PLACE_DETAILS } from '../places/details';
 import { PLACES, PLACES_PATH, barrioPath, placeMapUrl, placePath, type Place } from '../places/places';
+import { placeImage } from '../places/paths';
 import { TYPE_PAGES, placesOfType, typeFaq, typeGroup, typePageBySlug, typePageOf, typePath, type TypePage } from '../places/typePages';
 import { CombineNearby } from '../components/CombineNearby';
 import { nearbyCombos, placeCoords } from '../places/nearby';
@@ -244,10 +246,16 @@ function PlaceDetail({ place: p }: { place: Place }) {
       {near.length > 0 && (
         <section className="detail-section" aria-labelledby="cerca">
           <h2 id="cerca">Cerca de {p.name}</h2>
-          <ul className="card-list">
+          {/* Filas con miniatura (07/12/2026): lo de al lado se compara de un vistazo, sin tres tarjetas grandes. */}
+          <ul className="city-list">
             {near.map((x) => (
               <li key={x.id}>
-                <PlaceCard place={x} />
+                <Link to={placePath(x.id)} className="city-item">
+                  <PlanThumb id={x.id} clave={x.kind} own={placeImage(x)} />
+                  <span className="city-when">{x.kind}</span>
+                  <span className="city-title">{x.name}</span>
+                  <span className="city-where">{x.barrio}</span>
+                </Link>
               </li>
             ))}
           </ul>
@@ -301,6 +309,34 @@ function PlanLinks({ barrio }: { barrio: string }) {
   );
 }
 
+const BARRIO_CARDS = 12;
+
+/** El resto de los lugares de un barrio, por tipo, en una lista plegable. */
+function MasLugares({ places }: { places: Place[] }) {
+  const byKind = new Map<string, Place[]>();
+  for (const p of places) byKind.set(p.kind, [...(byKind.get(p.kind) ?? []), p]);
+  const kinds = [...byKind].sort((x, y) => y[1].length - x[1].length || x[0].localeCompare(y[0], 'es'));
+  return (
+    <details className="mas-lugares">
+      <summary className="btn btn--secondary">Ver {places.length} lugares más, por tipo</summary>
+      {kinds.map(([kind, list]) => (
+        <div key={kind}>
+          <h3>
+            {kind} <span className="section-count">{list.length}</span>
+          </h3>
+          <ul className="link-list">
+            {list.map((p) => (
+              <li key={p.id}>
+                <Link to={placePath(p.id)}>{p.name}</Link>
+              </li>
+            ))}
+          </ul>
+        </div>
+      ))}
+    </details>
+  );
+}
+
 function BarrioPage({ barrio }: { barrio: string }) {
   const places = PLACES.filter((p) => p.barrio === barrio);
   const guides = guidesAbout((post) => postText(post).includes(barrio) || post.title.includes(barrio));
@@ -312,12 +348,15 @@ function BarrioPage({ barrio }: { barrio: string }) {
       <section className="detail-section" aria-labelledby="lugares-barrio">
         <h2 id="lugares-barrio">Lugares para ir en {barrio}</h2>
         <ul className="card-list">
-          {places.map((p, i) => (
+          {places.slice(0, BARRIO_CARDS).map((p, i) => (
             <li key={p.id}>
               <PlaceCard place={p} priority={i === 0} />
             </li>
           ))}
         </ul>
+        {/* Páginas cortas (dueño, 07/12/2026): las primeras con tarjeta; el resto, un índice por tipo plegado (los links
+            siguen en el HTML para buscadores e IAs). */}
+        {places.length > BARRIO_CARDS && <MasLugares places={places.slice(BARRIO_CARDS)} />}
       </section>
       <AgendaList barrio={barrio} />
       <PlanLinks barrio={barrio} />

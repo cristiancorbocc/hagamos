@@ -44,7 +44,7 @@ actualización: 06/12/2026.
 11. **Prohibido** (criterio de `impeccable`): etiquetas chicas nuevas arriba de los títulos, barras de color a un
     costado de una caja redondeada, texto con degradé, emojis como íconos, sombras duras sin desenfoque, tarjetas
     dentro de tarjetas.
-12. **Listas largas**: nunca más de 24 tarjetas en el HTML inicial; el resto con "Mostrar más" (de a 24) y un índice
+12. **Listas largas** (y páginas cortas: lo que no suma, afuera): nunca más de 24 tarjetas en el HTML inicial; el resto con "Mostrar más" (de a 24) y un índice
     de links sin fotos para que todo siga enlazado. Filtros con `useTransition` (el chip responde ya).
 13. **Mi salida**: el acceso flotante (`.salida-fab`) aparece solo con paradas, a la derecha, arriba de las pestañas y
     arriba de la barra fija cuando está; el panel es un `<dialog>` (hoja desde abajo en el celular) que se baja
@@ -88,6 +88,10 @@ Si se suma una página o un flujo nuevo al sitio, se suma a `scripts/qa-visual.m
 mismo cambio.
 
 ## Decisiones (lo último arriba)
+- 07/12/2026 (dueño, "páginas no tan largas, valorar el espacio"): ninguna lista termina en una pared. En el celular,
+  tarjetas horizontales (lugares, escapadas, blog), filas deslizables (agenda, mes, guías de la portada), índices de
+  links al pie en dos filas que se deslizan y listas largas plegadas en `<details>`. Naranja solo en acciones y estados
+  activos. Filtro Tarde/Noche, Guardar con Deshacer, búsquedas recientes, volver arriba y clima sin parpadeo.
 - 07/12/2026 (dueño, "Aprobado todo", 3.ª tanda): en el celular la portada no muestra la imagen del chat (ni la baja);
   en la agenda los días quedan pegados arriba al bajar y cada categoría es una fila que se desliza (84 % de ancho,
   con imán); "Explorá" en fila; ficha de lugar con datos rápidos (entrada, horario, con chicos) y acciones antes del

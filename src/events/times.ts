@@ -105,3 +105,29 @@ export function eventTimeLine(e: Pick<AgendaEvent, 'schedule' | 'start' | 'end'>
   if (e.start === e.end) return label;
   return `${day === today ? 'Hoy' : formatDay(day)}: ${label}`;
 }
+
+export type Momento = 'tarde' | 'noche';
+const hour = (t: string) => Number(t.slice(0, 2));
+/**
+ * Momento del día de una actividad ese día (dueño, 07/12/2026: filtro “Tarde / Noche” de la agenda). Tarde: empieza
+ * entre las 12 y las 19:59; noche: a las 20 o más (o pasada la medianoche). Un horario de apertura (“de 14 a 22 h”)
+ * cuenta para los dos si los cruza. Sin hora en la fuente, ninguno: no se adivina.
+ */
+export function momentosDe(e: Pick<AgendaEvent, 'schedule'>, day: string): Momento[] {
+  const info = timeOn(e, day);
+  if (!info) return [];
+  const out = new Set<Momento>();
+  if (info.kind === 'times') {
+    for (const t of info.times) {
+      const h = hour(t);
+      if (h >= 12 && h < 20) out.add('tarde');
+      if (h >= 20 || h < 5) out.add('noche');
+    }
+  } else {
+    const from = hour(info.from);
+    const to = hour(info.to) || 24;
+    if (from < 20 && to > 12) out.add('tarde');
+    if (to > 20 || to < from) out.add('noche');
+  }
+  return [...out];
+}

@@ -12,6 +12,9 @@ export function HomeWeather() {
   // En el HTML pre-armado sale “lindo día”: el navegador lo ajusta enseguida (mismo largo, la página no salta).
   const [kind, setKind] = useState<ClimaKind>('lindo');
   const [line, setLine] = useState<string | null>(null);
+  // Mientras llega el pronóstico, la sugerencia se ve apagada (esqueleto) en vez de mostrar un “lindo día” que después
+  // cambia (07/12/2026). Misma caja: la página no salta. Si tarda o falla, queda la sugerencia del mes.
+  const [ready, setReady] = useState(false);
   // Si la persona eligió a mano, el pronóstico que llega después no se lo pisa.
   const touched = useRef(false);
 
@@ -25,20 +28,25 @@ export function HomeWeather() {
     } catch {
       store = null;
     }
+    const giveUp = window.setTimeout(() => setReady(true), 2500);
     void loadClima(window.fetch.bind(window), store).then((c) => {
-      if (!alive || !c) return;
+      if (!alive) return;
+      window.clearTimeout(giveUp);
+      setReady(true);
+      if (!c) return;
       setLine(climaLine(c));
       if (!touched.current) setKind(classify(c));
     });
     return () => {
       alive = false;
+      window.clearTimeout(giveUp);
     };
   }, []);
 
   const pick = CLIMA_PICKS[kind];
 
   return (
-    <section className="home-city home-weather" aria-labelledby="weather-title">
+    <section className={ready ? 'home-city home-weather' : 'home-city home-weather is-loading'} aria-labelledby="weather-title" aria-busy={!ready}>
       <div className="section-head">
         <h2 id="weather-title" className="section-title">
           El plan según el clima
@@ -48,7 +56,7 @@ export function HomeWeather() {
         </Link>
       </div>
       <p className="weather-line" aria-live="polite">
-        {line ?? '¿Cómo está el día? Elegí y te paso planes.'}
+        {line ?? (ready ? '¿Cómo está el día? Elegí y te paso planes.' : 'Mirando el pronóstico de hoy…')}
       </p>
       <div className="when-links" role="group" aria-label="¿Cómo está el día?">
         {CLIMA_KINDS.map((k) => (
@@ -62,6 +70,7 @@ export function HomeWeather() {
             data-ev-label={k}
             onClick={() => {
               touched.current = true;
+              setReady(true);
               setKind(k);
             }}
           >

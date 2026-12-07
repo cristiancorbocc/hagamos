@@ -242,26 +242,7 @@ export function HomePage() {
         <Guides />
       </Suspense>
 
-      <section className="home-how" aria-labelledby="how-title">
-        <h2 id="how-title" className="section-title">
-          Cómo funciona
-        </h2>
-        <ol className="how-list">
-          <li>
-            <strong>Elegí con quién salís.</strong> Si querés, afinás tiempo y presupuesto.
-          </li>
-          <li>
-            <strong>Te tiramos hasta tres planes</strong> con duración y costo a la vista.
-          </li>
-          <li>
-            <strong>Lo mandás al grupo</strong>, lo guardás para después o pedís otros.
-          </li>
-        </ol>
-        <p>
-          <Link to="/como-funciona">Más sobre cómo elegimos y qué se guarda</Link>
-        </p>
-      </section>
-
+      {/* “Cómo funciona” salió de la portada (07/12/2026: solo lo que suma); vive en el pie y en /como-funciona. */}
       <InstallApp />
     </div>
   );

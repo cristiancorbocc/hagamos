@@ -35,7 +35,7 @@ import {
 import { CATEGORY_INFO, categoryPath, groupByCategory, presentCategories } from '../events/categories';
 import { SOURCE_LICENSE, SOURCE_NAME, SOURCE_URL, todayInBuenosAires, type AgendaEvent, type Category } from '../events/importer';
 import { ZONE_SLUG, matchesSearch, zoneFromSlug, type Landing } from '../events/landings';
-import { eventTimeLine } from '../events/times';
+import { eventTimeLine, momentosDe, type Momento } from '../events/times';
 import { ZONES, barrioOf, barrioSlug, zoneOf, zoneOfBarrio, type Zone } from '../events/zones';
 import { contactLink } from '../config/site';
 import { ssrComponents } from '../ssrComponents';
@@ -130,6 +130,11 @@ export function AgendaPage({ events = AGENDA_EVENTS, now, fixedCategory, landing
   const pickedBarrio = zone.startsWith('b:') ? zone.slice(2) : null;
   const inWhere = (e: AgendaEvent, where: string = zone) =>
     where === 'all' || (where.startsWith('b:') ? barrioOf(e) === where.slice(2) : zoneOf(e) === where);
+  // Momento del día (07/12/2026): solo actividades con hora publicada por la fuente.
+  const [momento, setMomento] = useState<Momento | 'all'>(() => {
+    const m = urlParams().get('momento');
+    return m === 'tarde' || m === 'noche' ? m : 'all';
+  });
   const [query, setQuery] = useState(() => urlParams().get('q') ?? '');
   const [searchOpen, setSearchOpen] = useState(() => (urlParams().get('q') ?? '') !== '');
   const searchRef = useRef<HTMLInputElement>(null);
@@ -146,9 +151,10 @@ export function AgendaPage({ events = AGENDA_EVENTS, now, fixedCategory, landing
     if (onlyFree !== (landing?.free === true)) params.set('gratis', onlyFree ? '1' : '0');
     if (pickedBarrio) params.set('barrio', barrioSlug(pickedBarrio));
     else if (zone !== (landing?.zone ?? 'all')) params.set('zona', zone === 'all' ? 'todas' : ZONE_SLUG[zone as Zone]);
+    if (momento !== 'all') params.set('momento', momento);
     if (searching) params.set('q', query.trim());
     window.history.replaceState(window.history.state, '', `${window.location.pathname}?${params}`);
-  }, [when, onlyFree, zone, pickedBarrio, query, searching, landing]);
+  }, [when, onlyFree, zone, pickedBarrio, query, searching, landing, momento]);
 
   // El día elegido siempre queda a la vista en la tira (que se desplaza de costado en el celular).
   const stripRef = useRef<HTMLDivElement>(null);
@@ -176,15 +182,18 @@ export function AgendaPage({ events = AGENDA_EVENTS, now, fixedCategory, landing
   const days = calendarDays(scoped, today);
   // Buscar un nombre mira los 90 días: quien busca “Godot” quiere saber cuándo hay, no si hay hoy.
   const range: When = searching ? 'all' : when;
+  const dayOf = (e: AgendaEvent) => (searching ? null : when === 'today' ? today : isPreset(when) ? null : when) ?? nextDate(e, today);
+  const inMomento = (e: AgendaEvent, m: Momento | 'all' = momento) => m === 'all' || momentosDe(e, dayOf(e)).includes(m);
   const inRange = filterEvents(scoped, range, today).filter((e) => matchesSearch(e, query));
   const visible = sortByNext(
-    inRange.filter((e) => (!onlyFree || e.free === true) && inWhere(e)),
+    inRange.filter((e) => (!onlyFree || e.free === true) && inWhere(e) && inMomento(e)),
     today,
   );
+  const momentoCount = (m: Momento) => inRange.filter((e) => (!onlyFree || e.free === true) && inWhere(e) && inMomento(e, m)).length;
   // Si el día o el finde elegido quedó vacío, se ofrece el próximo día con actividades (con los mismos filtros).
   const nextOpen =
     visible.length === 0 && !searching
-      ? nextDayWithEvents(scoped, when, today, (e) => (!onlyFree || e.free === true) && inWhere(e) && matchesSearch(e, query))
+      ? nextDayWithEvents(scoped, when, today, (e) => (!onlyFree || e.free === true) && inWhere(e) && matchesSearch(e, query) && (momento === 'all' || momentosDe(e, e.start).includes(momento)))
       : null;
   // Sin resultados: en lugar de una pantalla vacía, lo próximo que hay (primero respetando “gratis”, después todo).
   const alternatives = (() => {
@@ -208,7 +217,7 @@ export function AgendaPage({ events = AGENDA_EVENTS, now, fixedCategory, landing
 
   const sourceNames = [...new Set(events.map((e) => `${e.sourceName} (${e.sourceLicense})`))];
   const updated = lastUpdated(events);
-  const narrowed = onlyFree || zone !== 'all' || searching;
+  const narrowed = onlyFree || zone !== 'all' || searching || momento !== 'all';
   const summary = landing ? landingSummary(landing, events, today) : null;
   const title = landing?.title ??(fixedCategory ? `${CATEGORY_INFO[fixedCategory].label} en Buenos Aires` : 'Agenda en Buenos Aires');
   // “Hoy” y el primer día de la tira son lo mismo: se marcan juntos.
@@ -218,7 +227,7 @@ export function AgendaPage({ events = AGENDA_EVENTS, now, fixedCategory, landing
 
   // Medición (solo con permiso): qué filtros se usan y cuándo una búsqueda queda vacía. Nunca el texto buscado.
   // Espera un segundo para contar una sola vez a quien toca varios filtros seguidos o escribe.
-  const filterKey = `${String(when)}|${onlyFree}|${zone}|${searching}`;
+  const filterKey = `${String(when)}|${onlyFree}|${zone}|${searching}|${momento}`;
   const lastTracked = useRef(filterKey);
   useEffect(() => {
     if (filterKey === lastTracked.current) return;
@@ -231,17 +240,19 @@ export function AgendaPage({ events = AGENDA_EVENTS, now, fixedCategory, landing
         where: zone.startsWith('b:') ? 'barrio' : zone,
         category: fixedCategory ?? 'todas',
         search: searching,
+        momento,
         results: visible.length,
       };
       trackEvent(visible.length > 0 ? 'agenda_filter' : 'no_results', params);
     }, 1000);
     return () => clearTimeout(t);
-  }, [filterKey, when, onlyFree, zone, fixedCategory, searching, visible.length]);
+  }, [filterKey, when, onlyFree, zone, fixedCategory, searching, visible.length, momento]);
 
   const clearAll = () => {
     setWhen('all');
     setOnlyFree(false);
     setZone('all');
+    setMomento('all');
     setQuery('');
     setSearchOpen(false);
   };
@@ -256,6 +267,7 @@ export function AgendaPage({ events = AGENDA_EVENTS, now, fixedCategory, landing
   const clearFilters = () => {
     setOnlyFree(false);
     setZone('all');
+    setMomento('all');
     setQuery('');
     setSearchOpen(false);
   };
@@ -426,6 +438,19 @@ export function AgendaPage({ events = AGENDA_EVENTS, now, fixedCategory, landing
                 </select>
               </label>
             )}
+            {/* Tarde / Noche (07/12/2026): solo cuenta lo que tiene hora publicada en la fuente. */}
+            <label className={momento === 'all' ? 'select-pill' : 'select-pill select-pill--on'}>
+              <span className="visually-hidden">Momento del día</span>
+              <select value={momento} onChange={(ev) => setMomento(ev.target.value as Momento | 'all')}>
+                <option value="all">A cualquier hora</option>
+                <option value="tarde" disabled={momento !== 'tarde' && momentoCount('tarde') === 0}>
+                  De tarde · {momentoCount('tarde')}
+                </option>
+                <option value="noche" disabled={momento !== 'noche' && momentoCount('noche') === 0}>
+                  De noche · {momentoCount('noche')}
+                </option>
+              </select>
+            </label>
             <button
               type="button"
               role="switch"
@@ -529,6 +554,14 @@ export function AgendaPage({ events = AGENDA_EVENTS, now, fixedCategory, landing
                         <EventCard event={e} today={today} day={cardDay(e)} headingLevel={3} />
                       </li>
                     ))}
+                    {/* Al final de la fila que se desliza (celular): seguir a la categoría sin volver arriba (07/12/2026). */}
+                    {list.length > SECTION_PREVIEW && (
+                      <li className="row-more" aria-hidden="true">
+                        <Link to={categoryPath(category)} onClick={carry(categoryPath(category))} tabIndex={-1}>
+                          Ver las {list.length} →
+                        </Link>
+                      </li>
+                    )}
                   </ul>
                 </section>
               );

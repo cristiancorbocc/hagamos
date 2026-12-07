@@ -5,6 +5,7 @@ import { Link, useRouter } from '../router';
 import { useAppState } from '../state/AppState';
 import { Wordmark } from './Wordmark';
 import { ToastRegion } from './ToastRegion';
+import { VolverArriba } from './VolverArriba';
 import { MiSalidaAcceso } from './MiSalidaAcceso';
 
 // En el celular, la navegación es una barra de pestañas fija abajo (al alcance del pulgar). Seis pestañas como máximo
@@ -181,6 +182,7 @@ export function Layout({ children }: { children: ReactNode }) {
           </p>
         </div>
       </footer>
+      <VolverArriba />
       <ToastRegion />
       <ConsentBar />
     </div>

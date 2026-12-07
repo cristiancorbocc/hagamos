@@ -30,14 +30,15 @@ Horas de Buenos Aires (UTC−3).
 
 ## Cambios recientes (lo último arriba)
 
-- 07/12 (dueño: "Aprobado todo"): **UI del celular, 3.ª tanda**. Portada sin la imagen del chat en el celular,
-  días fijos al bajar en la agenda y categorías en filas deslizables, "Explorá" en fila, ficha de lugar con datos
-  rápidos y acciones arriba, /buscar con miniaturas y clima "puede llover más tarde". Ver `DECISIONS.md`.
-
-- 07/12 (dueño: "todo aprobado"): **UI del celular**. Fechas cortas y desde hoy, tarjeta de agenda compacta (íconos;
-  fuente y entradas en la ficha), portada con los planes de la semana arriba y "Elegí por mí" sin repetir con quién,
-  pestañas que se esconden con la barra fija de la ficha, un solo buscador en la agenda y la pestaña "Ideas" (antes
-  "Planes"). Detalle en `DECISIONS.md` y `docs/UX_UI.md`.
+- 07/12 (dueño: "Avanza con las mejoras del diseño… páginas no tan largas"): **diseño editorial, 4.ª tanda de UI y
+  páginas cortas**. Naranja solo en acciones; títulos de sección 22/26 px; fotos con el mismo tono; tarjetas con
+  borde fino. Agenda: filtro Tarde/Noche (`?momento=`), tarjeta "Ver las N" al final de cada fila, de a 3 en la compu.
+  Guardar con "Deshacer"; /buscar con recientes (solo en el dispositivo) y sugerencias; "Agendar" al lado de "Mandar
+  al grupo"; Guardadas por Hoy / Este finde / Más adelante; botón "volver arriba"; clima sin el falso "lindo día".
+  Páginas cortas en el celular: lugares y escapadas en tarjeta horizontal, barrio con 12 tarjetas + índice plegado,
+  mes y blog en filas, "Cerca de" con miniaturas, portada sin "Cómo funciona". Palermo 39 → 7 pantallas, escapadas
+  18 → ~8, blog 10,7 → 3,9, pizzerías 11 → 6. CSS: reglas muertas fuera (10,6 kB de 11).
+- 07/12: **UI del celular**, 1.ª y 2.ª tanda (fechas cortas, tarjeta compacta, pestaña "Ideas"): `DECISIONS.md`.
 - 07/12 (dueño: "crear mi cuenta de X y automatizar como Threads"): **robot de X listo y apagado** hasta tener las
   claves (`scripts/social/x.mjs` desde `publish.mjs`, `redes.yml`). Texto primero como Threads, regla de 4 h, sin
   repetir 7 días, contexto calendario en `validate.mjs`. API de X pago por uso: sin link por defecto (USD 0,015/post),
@@ -51,17 +52,8 @@ Horas de Buenos Aires (UTC−3).
 
 - **07/12/2026 · Mejora diaria:** revisión rotativa lote 1 (10 lugares con fuente oficial y `verified` 07/12); +8 lugares verificados (bares ocultos de Palermo y Núñez, vermutería de Villa del Parque, bodegón Los Bohemios): 275 lugares; 3 propuestas nuevas (#10 a #12) esperan "Aprobado". Pendiente: blog (guías de Navidad/Año Nuevo, prioridades #4 y #5), fotos de los 8 nuevos (hoy con placa), UX del día. Próximo paso: lote 2 de la revisión y más lugares con fuente (experiencias como paintball sin fuente reciente).
 
-- 07/12 (dueño: "avancemos" con las recomendaciones 2 a 5): **tercera ola**. 14 páginas **/hoy/<barrio>** (barrios
-  con 6+ lugares ubicados: 3 salidas de 2 paradas mañana/tarde/noche + una sin gastar, agenda del día, FAQ, imagen
-  propia por barrio en `/og/hoy-*.png`; se indexa si salen 2+ salidas); **/salida-armada?p=** (itinerario completo
-  para pasar por WhatsApp, noindex, imagen fija); **horarios confirmados** en la ficha (tabla + "Abierto ahora"),
-  FAQ, `openingHoursSpecification`, `/api` y `llms.txt` (6 cargados: MALBA, Museo Evita, Jardín Japonés, Pasión
-  Boquense, visitas del Colón, Parque de la Memoria); el decisor no propone lo que la fuente da cerrado;
-  **"Volver a tu salida"** en la portada; el sitio **hidrata** (`hydrateRoot`) en vez de rehacer la página
-  (18 páginas sin desfase, visitante nuevo y con salida guardada). GA4/Meta: todo WhatsApp (incluidos `votar_whatsapp`,
-  `whatsapp_barra`, `salida_whatsapp`) cuenta como `compartir_whatsapp`. Arreglo: links rotos de la agenda entre las 0
-  y las 03:30 (regla única `vigente()`). Recomendación 1 (canal/calendario semanal) descartada por ahora: el dueño no
-  quiere mandar comunicaciones todavía.
+- 07/12 (dueño: "avancemos"): **tercera ola**: 14 páginas /hoy/<barrio>, /salida-armada, horarios confirmados (6)
+  con "Abierto ahora", "Volver a tu salida", hidratación y todo WhatsApp como `compartir_whatsapp`. `DECISIONS.md`.
 - 07/12 (dueño: "el listado de todas las escapadas de un vistazo no genera valor"): **chau tabla "Todas las
   escapadas, de un vistazo"** en `/escapadas`; la agenda solo lista planes con función de hoy en adelante
   (`setAgendaData`). `DIAGNOSTICO_ARQUITECTURA.md` al día con el cierre del 06/12.

@@ -1,3 +1,4 @@
+import './BlogPage.css';
 import { MissionCard } from '../components/MissionCard';
 import { NotFoundPage } from './NotFoundPage';
 import { PageHeading } from '../components/PageHeading';
@@ -372,7 +373,7 @@ function BlogIndex({ tag }: { tag?: BlogTag }) {
       <p className="filter-result" role="status">
         {posts.length} {posts.length === 1 ? 'guía' : 'guías'}
       </p>
-      <ul className="card-list">
+      <ul className="card-list blog-list">
         {posts.map((p) => (
           <li key={p.slug}>
             <PostCard post={p} />

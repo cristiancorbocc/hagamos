@@ -1,3 +1,4 @@
+import './BlogPage.css';
 import { useEffect } from 'react';
 import { PlacePhoto } from '../components/PlaceCard';
 import { PageHeading } from '../components/PageHeading';

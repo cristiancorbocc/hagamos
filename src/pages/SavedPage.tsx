@@ -7,7 +7,7 @@ import { PageHeading } from '../components/PageHeading';
 import { ideaPath } from '../domain/share';
 import { Link } from '../router';
 import { useAppState } from '../state/AppState';
-import { AGENDA_EVENTS, agendaPath, displayTitle, formatDates } from '../events/agenda';
+import { AGENDA_EVENTS, agendaPath, displayTitle, filterEvents, formatDates } from '../events/agenda';
 import { todayInBuenosAires } from '../events/importer';
 import { PLACES } from '../places/places';
 import { placePath } from '../places/paths';
@@ -30,6 +30,14 @@ export function SavedPage() {
   const today = todayInBuenosAires(new Date());
   const finde = miFinde(guest, AGENDA_EVENTS, PLACES, today);
   const hayFinde = finde.proximas.length + finde.lugares.length + finde.pasadas.length > 0;
+  // Por cuándo (07/12/2026): lo de hoy arriba, después el finde y lo que viene. Cada actividad, en un solo grupo.
+  const hoy = new Set(filterEvents(finde.proximas, 'today', today).map((e) => e.id));
+  const fin = new Set(filterEvents(finde.proximas, 'weekend', today).map((e) => e.id));
+  const grupos = [
+    { titulo: 'Hoy', lista: finde.proximas.filter((e) => hoy.has(e.id)) },
+    { titulo: 'Este finde', lista: finde.proximas.filter((e) => !hoy.has(e.id) && fin.has(e.id)) },
+    { titulo: 'Más adelante', lista: finde.proximas.filter((e) => !hoy.has(e.id) && !fin.has(e.id)) },
+  ].filter((g) => g.lista.length > 0);
   const [active, setActive] = useState<ItemStatus>('saved');
   const tabRefs = useRef<Array<HTMLButtonElement | null>>([]);
 
@@ -64,11 +72,11 @@ export function SavedPage() {
           </p>
         ) : (
           <>
-            {finde.proximas.length > 0 && (
-              <>
-                <h3>De la agenda</h3>
+            {grupos.map((g) => (
+              <div key={g.titulo}>
+                <h3>{g.titulo}</h3>
                 <ul className="mi-finde-list">
-                  {finde.proximas.map((e) => (
+                  {g.lista.map((e) => (
                     <li key={e.id}>
                       <Link to={agendaPath(e.id)}>
                         {displayTitle(e.title)}
@@ -83,8 +91,8 @@ export function SavedPage() {
                     </li>
                   ))}
                 </ul>
-              </>
-            )}
+              </div>
+            ))}
             {finde.lugares.length > 0 && (
               <>
                 <h3>Lugares</h3>

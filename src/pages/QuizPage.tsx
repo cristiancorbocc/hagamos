@@ -1,3 +1,4 @@
+import './QuizPage.css';
 import { useState } from 'react';
 import { PageHeading } from '../components/PageHeading';
 import { SITE_URL } from '../config/site';

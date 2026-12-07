@@ -1,0 +1,6 @@
+/* Estilos propios de la página (07/12/2026): salieron de app.css para dejar lugar en el CSS de la primera visita. */
+.quiz-q {
+  border: 0;
+  margin: var(--s4) 0 0;
+  padding: 0;
+}

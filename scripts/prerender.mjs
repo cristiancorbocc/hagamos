@@ -28,6 +28,10 @@ const PAGE_CSS = [
   ['/hoy/', SALIDA_CSS],
   ['/salida-armada', SALIDA_CSS],
   ['/votar', SALIDA_CSS],
+  // Blog, páginas en inglés y test: su CSS salió de app.css (07/12/2026) y va en su HTML para no saltar.
+  ['/blog', bySelector('.blog-toc')],
+  ['/en', bySelector('.blog-toc')],
+  ['/que-plan-va-con-vos', bySelector('.quiz-')],
 ];
 const withPageCss = (html, path) => {
   const css = PAGE_CSS.find(([prefix, file]) => file && (path === prefix || path.startsWith(prefix.endsWith('/') ? prefix : `${prefix}/`)))?.[1];
