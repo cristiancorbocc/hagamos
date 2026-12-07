@@ -100,7 +100,7 @@
     ]
   },
   "tiktok": {
-    "format": "photo",
+    "format": "video",
     "title": "Guardalo: 3 planes para hoy lunes 7/12 en Buenos Aires",
     "caption": "Hoy: Milonga de campeones (gratis), Luthería en la Usina del Arte (gratis, último día) y Navidad en la Avenida de Mayo (gratis). ¿Cuál es tu plan? Guardalo. Más en chehagamos.com #buenosaires #planesdehoy #quehacerenbuenosaires"
   },
@@ -117,5 +117,89 @@
     "posicion": 4,
     "total": 6,
     "rol": "sigue"
+  },
+  "remotion": {
+    "plantilla": "lista",
+    "look": {
+      "paleta": "sol",
+      "titulo": "sticker",
+      "transicion": "barrido"
+    },
+    "gancho": {
+      "etiqueta": "¿Feriado y sin plan?",
+      "lineas": [
+        "3 planes con fecha",
+        "para hoy"
+      ],
+      "remate": [
+        "¿Cuál",
+        "elegís?"
+      ],
+      "fotos": []
+    },
+    "paradas": [
+      {
+        "antes": "Clase y milonga con DJ:",
+        "nombre": "Milonga de campeones",
+        "barrio": "Monserrat",
+        "fecha": "2026-12-07",
+        "fotos": [
+          {
+            "id": "pena-casa-de-la-cultura",
+            "foco": "50% 50%"
+          }
+        ],
+        "porque": "Gratis, en la Casa de la Cultura",
+        "lugar": "pena-casa-de-la-cultura",
+        "abreFeriado": "https://casadelaculturaba.org/actividad/milonga-de-campeones/"
+      },
+      {
+        "antes": "Instrumentos hechos a mano:",
+        "nombre": "Lutería en la Usina",
+        "barrio": "La Boca",
+        "fecha": "2026-12-07",
+        "fotos": [
+          {
+            "id": "usina-del-arte",
+            "foco": "50% 50%"
+          }
+        ],
+        "porque": "Gratis. Hoy es el último día",
+        "lugar": "usina-del-arte",
+        "abreFeriado": "https://usinadelarte.ar/actividad/lutheria-en-buenos-aires-25o-edicion-en-la-usina-del-arte/"
+      },
+      {
+        "antes": "Clima de fiestas en",
+        "nombre": "Avenida de Mayo",
+        "barrio": "Monserrat",
+        "fecha": "2026-12-07",
+        "fotos": [
+          {
+            "id": "palacio-barolo",
+            "foco": "50% 50%"
+          }
+        ],
+        "porque": "Gratis. Solo hoy, lunes 7",
+        "lugar": "palacio-barolo",
+        "abreFeriado": "https://buenosaires.gob.ar/noticias/los-imperdibles-para-disfrutar-el-fin-de-semana-largo-en-la-ciudad-0"
+      }
+    ],
+    "cierre": {
+      "lineas": [
+        "Mandáselo",
+        "a quien salga"
+      ],
+      "sitio": "chehagamos.com"
+    }
+  },
+  "voz": {
+    "quien": "elena",
+    "duo": true,
+    "bloques": [
+      "¡¿Feriado y sin plan?! Tres planes gratis para esta tarde.",
+      "Clase y milonga con DJ en la *Casa de la Cultura*.",
+      "Lutería en la *Usina del Arte*: hoy es el último día.",
+      "Y la *Avenida de Mayo*, con clima de fiestas."
+    ]
   }
 }
