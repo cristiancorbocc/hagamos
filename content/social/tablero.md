@@ -1,13 +1,13 @@
 # Tablero de redes
 
-Lo arma el robot en cada turno (scripts/social/tablero.mjs); datos del 2026-12-07 15:28 UTC. Tasa = (likes + comentarios + guardados + compartidos) / alcance en Instagram, y (likes + comentarios + compartidos) / vistas en TikTok. TikTok aparece cuando el dueño ya publicó desde la bandeja.
+Lo arma el robot en cada turno (scripts/social/tablero.mjs); datos del 2026-12-07 15:43 UTC. Tasa = (likes + comentarios + guardados + compartidos) / alcance en Instagram, y (likes + comentarios + compartidos) / vistas en TikTok. TikTok aparece cuando el dueño ya publicó desde la bandeja.
 
 | Publicación | Gancho | Cambio probado | IG alcance | IG guard. / comp. / coment. | IG tasa | TT vistas | TT likes / comp. / coment. | TT tasa |
 |---|---|---|---|---|---|---|---|---|
-| 2026-12-07 12:30 | Oeste porteño: 4 paseos para hoy | Tema nuevo: paseos del oeste porteño (Flores, Versalles, Devoto) en carrusel de TikTok con un dato útil por placa, a las 12:30 | – | – | – | – | – | – |
-| 2026-12-07 10:30 | Lunes largo en el centro: 3 clásicos | Paseo de 3 clásicos del centro con el dato de hoy (Navidad en la Avenida de Mayo), a las 10:30 | 19 | 0 / 0 / 0 | 5.3 % | – | – | – |
+| 2026-12-07 12:30 | Oeste porteño: 4 paseos para hoy | Tema nuevo: paseos del oeste porteño (Flores, Versalles, Devoto) en carrusel de TikTok con un dato útil por placa, a las 12:30 | 0 | 0 / 0 / 0 | – | – | – | – |
+| 2026-12-07 10:30 | Lunes largo en el centro: 3 clásicos | Paseo de 3 clásicos del centro con el dato de hoy (Navidad en la Avenida de Mayo), a las 10:30 | 21 | 0 / 0 / 0 | 4.8 % | – | – | – |
 | 2026-12-07 08:00 | Lunes largo con chicos: 3 planes | Tema nuevo (planes con chicos) con un dato para elegir en cada placa y cierre que pide mandarlo al grupo de la familia, a las 08:00 (06/12 noche: rehecho con el motor de contexto calendario: solo lugares que abren el lunes 7 no laborable; sin Ecoparque, Prohibido No Tocar ni Temaikèn, sin apertura confirmada) | 54 | 0 / 0 / 0 | 0.0 % | 1 | 0 / 0 / 0 | 0.0 % |
-| 2026-12-06 22:00 | Salí sin ir a un bar: 4 planes para la semana | Tema nuevo (salir sin ir a un bar) con dato para elegir en cada placa y cierre que pide guardar para la semana, a las 22:00 | 121 | 0 / 0 / 0 | 0.8 % | 206 | 1 / 1 / 0 | 1.0 % |
+| 2026-12-06 22:00 | Salí sin ir a un bar: 4 planes para la semana | Tema nuevo (salir sin ir a un bar) con dato para elegir en cada placa y cierre que pide guardar para la semana, a las 22:00 | 122 | 0 / 0 / 0 | 0.8 % | 206 | 1 / 1 / 0 | 1.0 % |
 | 2026-12-06 21:45 | ¿Domingo a la noche y te quedan dos días libres? | Reemplazo del after office borrado: ángulo del motor de contexto calendario, plan de hoy a la noche y paseo libre para el lunes no laborable. | 92 | 0 / 0 / 0 | 0.0 % | – | – | – |
 | 2026-12-06 20:30 | 5 bares para el after office del lunes (borrada) | Tema after office (bares para después del laburo) publicado el domingo a la noche, con las paradas como puerta que se abre, a las 20:30 | – | – | – | – | – | – |
 | 2026-12-06 18:30 | POV: el próximo finde te escapás de la Ciudad sin irte lejos | Formato POV con tema escapadas (cerca de la Ciudad) y cierre que pide mandarlo a con quién vas, a las 18:30 | 121 | 0 / 0 / 0 | 3.3 % | – | – | – |
@@ -25,7 +25,7 @@ Lo arma el robot en cada turno (scripts/social/tablero.mjs); datos del 2026-12-0
 | 2026-12-05 10:30 | Guardalo: 3 mercados para esta mañana de sábado | Carrusel de 5 placas con un dato para decidir (qué hay y cuándo conviene ir) en TikTok, a las 10:30 | 105 | 1 / 0 / 0 | 1.9 % | – | – | – |
 | 2026-12-05 08:00 | 4 cafés notables para el desayuno de este sábado | Gancho por situación ("Desayuno de sábado") con cuatro cafés notables, uno por placa, en el turno de las 08:00 | 115 | 1 / 0 / 0 | 5.2 % | 162 | 3 / 0 / 0 | 1.9 % |
 | 2026-12-04 23:00 | 5 bares escondidos en Buenos Aires | Primer video pensado para locales y sin fotos de los lugares: cada bar es una puerta que se abre | 104 | 1 / 0 / 0 | 1.9 % | – | – | – |
-| 2026-12-04 21:20 | 4 planes que parecen de viaje y son gratis | Primer video armado con Remotion y fotos de Pexels (vuelta después de la pausa) | 97 | 2 / 0 / 0 | 4.1 % | – | – | – |
+| 2026-12-04 21:20 | 4 planes que parecen de viaje y son gratis | Primer video armado con Remotion y fotos de Pexels (vuelta después de la pausa) | – | – | – | – | – | – |
 | 2026-12-04 20:30 | Guardalo: 3 planes gratis para el finde largo | Llamado a guardar en la portada y planes repartidos en los días del finde largo | – | – | – | – | – | – |
 | 2026-12-04 18:30 | Con este calor, ¿cuántos reconocés? | Portada con foto de verano en lugar de portada de solo texto, mismo formato adivina | – | – | – | – | – | – |
 | 2026-12-04 17:30 | El Teatro Colón llegó 16 años tarde | Serie “La historia detrás de…” en video (paseo), con una foto por dato y cierre que invita a la ficha del lugar | – | – | – | – | – | – |
