@@ -34,6 +34,7 @@ resuelve en el sitio. Va en dos líneas, sin "app" y sin precios.
 | TikTok | Che, hagamos | Qué hacer hoy en BA, curado y verificado. / Planes y escapadas en chehagamos.com | `https://www.chehagamos.com/?utm_source=tiktok&utm_medium=bio` |
 | YouTube | Che, hagamos | Qué hacer hoy en Buenos Aires, curado y verificado. / Planes por barrio, gratis y escapadas: chehagamos.com | Link del canal: `https://www.chehagamos.com/?utm_source=youtube&utm_medium=canal` |
 | Facebook | Che, hagamos | Qué hacer hoy en Buenos Aires, curado y verificado. / Planes por barrio, gratis y escapadas en chehagamos.com | Sitio web de la página: `https://www.chehagamos.com/?utm_source=facebook&utm_medium=pagina` |
+| Pinterest | Che, hagamos · Qué hacer en Buenos Aires | Qué hacer en Buenos Aires, curado y verificado: lugares, planes gratis, cafés notables, escapadas y guías por barrio. Cada pin te lleva a la ficha con cómo llegar. | `https://www.chehagamos.com` (el sitio reclamado; sin UTM: los pines ya llevan el suyo) |
 | Threads | (toma el de Instagram) | Bitácora diaria de planes en Buenos Aires. / Lo que mostramos en video, en texto y con link: chehagamos.com | `https://www.chehagamos.com/?utm_source=threads&utm_medium=bio` |
 
 Límites: la bio de Instagram y de Threads llega a 150 caracteres y la de TikTok a 80; las de arriba entran.
