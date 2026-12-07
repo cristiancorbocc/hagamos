@@ -782,3 +782,15 @@ Pedido del dueño: más profundidad en la investigación de planes y escapadas a
   del turno, porque el sitio y los robots no usan IA. Rige desde el 07/12 para no romper la cola ya publicada.
 - `seleccionar.mjs` no existía: la selección estaba repartida entre radar, grilla y `anti-turista --lugares`. Ahora es
   el paso que inyecta el contexto (y su `"contexto"` es obligatorio en la pieza desde el 08/12).
+
+## Redes: baja del after office del 06/12 y reemplazo (06/12/2026, noche)
+- Dueño: "Sí, borralo y cambialo por otro contenido. Cambiá el día en el contenido para publicarlo el miércoles" y
+  "Ahora armá algo para reemplazar la pieza".
+- Bajas por API con una cola genérica (`content/social/borrar.json`, IG + FB + Threads) en lugar de sumar una lista por
+  red; reintento acotado (3 turnos) para que un permiso faltante no deje todos los turnos en rojo. TikTok no tiene
+  borrado por API: queda del lado del dueño.
+- El after office no se re-publicó tal cual: los 5 bares no tienen foto libre y desde el 08/12 rige el estándar
+  editorial, así que pasó al miércoles 9/12 18:30 como mapa táctico con capa gráfica (mismos bares, mismos datos).
+- Reemplazo de esa noche: pieza fuera de grilla `2026-12-06-9` (finde XL; hoy Las Cuartetas, lunes Parque Chas y Barrio
+  Rawson, paseos públicos que no dependen de que algo abra en el no laborable). Sale con el turno de las 22:00.
+

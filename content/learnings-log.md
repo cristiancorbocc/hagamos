@@ -40,3 +40,12 @@ Formato: `- AAAA-MM-DD · agente · aprendizaje (dato que lo respalda) → qué 
 - Verificados y con `verified` de hoy: MALBA (abierto, cine y muestras hasta marzo 2027), Konex, Jardín Japonés, Mercado de Pulgas (plaza nueva en obra al lado) y Manzana de las Luces (la ficha oficial dice túneles cerrados por restauración: se sacó la promesa de túneles del texto y del "why").
 - Sin fecha nueva (no se pudo confirmar en fuente): Feria de San Telmo (la ficha oficial no da días), Floralis, Jardín Botánico (la ficha dio 404), Catedral y Museo de La Plata.
 - Esquina Homero Manzi: sigue abierta según notas de mayo-julio 2026, pero corre riesgo de cierre por un juicio laboral; revisar de nuevo en la próxima vuelta antes de recomendarla.
+
+## 2026-12-06 · Redes: el calendario manda
+- Un "after office del lunes" salió el domingo víspera de un finde XL (lunes no laborable + martes feriado). Ningún
+  control miraba el calendario real. Ahora `contexto-temporal.mjs` + `validate.mjs` lo frenan y el robot puede dar de
+  baja piezas por pedido del dueño (`borrar.json`).
+- En feriados y días no laborables, lo único que no hace falta confirmar son los paseos y parques públicos gratis. El
+  Ecoparque (con entrada y días fijos) no abre un lunes no laborable y Prohibido No Tocar cierra los lunes: siempre
+  fuente de apertura (`abreFeriado`).
+

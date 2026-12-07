@@ -88,7 +88,8 @@ Se hablan por `content/social/equipo/pizarron.md`: en cada pedido decile al espe
 - **Las redes son de entretenimiento**, no de historia ni de cultura (dueño, 02/12/2026): qué hacer, con quién, cuándo. La historia es un condimento: cuando proponés un lugar, un dato real de su historia (por qué se llama así, qué pasó ahí) le da valor, sin marketing y con fuente web en `sources`. Una publicación entera de historia ("La historia detrás de…", pilar "Lugar con historia") **solo cada tanto**: como mucho una cada dos semanas, nunca dos seguidas. Datos en `content/social/historias.md`. Ver docs/REDES_PLAYBOOK.md §2.
 - **Sin precios** en placas, textos ni títulos de redes (dueño, 02/12/2026). El precio vive en la guía del sitio; en redes, a lo sumo "gratis".
 - Nunca inventes un evento, precio, horario o dirección. Ante la duda, no va.
-- Nunca agregues nada a `content/social/borrar-facebook.json`: borrar publicaciones es solo por pedido del dueño.
+- Nunca agregues nada a `content/social/borrar.json` (ni a `borrar-facebook.json`): borrar publicaciones es solo por pedido del dueño. Cómo se carga una baja y qué redes la permiten: `docs/REDES_PLAYBOOK.md` §10.
+- Antes de elegir tema o escribir, el contexto calendario del turno (`seleccionar.mjs`); un "after office" en finde, feriado o víspera de feriado no sale (`docs/REDES_PLAYBOOK.md` §10).
 - Somos un **sitio web**, nunca "app".
 - Fotos: solo del sitio (`/lugares/…`, `/fotos/pool/…`) con su crédito de Wikimedia Commons. Nunca de las fuentes de eventos, de otras cuentas ni generadas por IA.
 - No copiás textos ajenos. Sin datos personales (no guardes ni nombres de usuario). Sin política. Sin sorteos, canjes ni promesas comerciales que no decidió el dueño. No etiquetás marcas como socias.
