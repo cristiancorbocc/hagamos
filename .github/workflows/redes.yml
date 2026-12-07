@@ -5,6 +5,7 @@
 #   IG_TOKEN, IG_USER_ID, TIKTOK_CLIENT_KEY, TIKTOK_CLIENT_SECRET, TIKTOK_REFRESH_TOKEN,
 #   FB_PAGE_ID, FB_TOKEN (página de Facebook), YT_CLIENT_ID, YT_CLIENT_SECRET, YT_REFRESH_TOKEN (YouTube Shorts; variable opcional YT_PRIVACY),
 #   THREADS_ACCESS_TOKEN (Threads, texto con link; publica en la cuenta del token; variable opcional THREADS_MODE: text | video),
+#   X_API_KEY, X_API_SECRET, X_ACCESS_TOKEN, X_ACCESS_SECRET (X, texto primero; pago por uso: variables opcionales X_LINK y X_TOPE_USD),
 #   GH_SECRETS_TOKEN (opcional: para guardar solo los tokens renovados). Variables opcionales: TIKTOK_MODE (bandeja | directo), TIKTOK_PRIVACY.
 # Sin secretos no publica nada. FRENO DE MANO: crear content/social/PAUSA o la variable SOCIAL_PAUSED=true.
 name: Redes
@@ -128,6 +129,12 @@ jobs:
           YT_PRIVACY: ${{ vars.YT_PRIVACY }}
           THREADS_ACCESS_TOKEN: ${{ secrets.THREADS_ACCESS_TOKEN }}
           THREADS_MODE: ${{ vars.THREADS_MODE }}
+          X_API_KEY: ${{ secrets.X_API_KEY }}
+          X_API_SECRET: ${{ secrets.X_API_SECRET }}
+          X_ACCESS_TOKEN: ${{ secrets.X_ACCESS_TOKEN }}
+          X_ACCESS_SECRET: ${{ secrets.X_ACCESS_SECRET }}
+          X_LINK: ${{ vars.X_LINK }}
+          X_TOPE_USD: ${{ vars.X_TOPE_USD }}
           SOCIAL_PAUSED: ${{ vars.SOCIAL_PAUSED }}
         run: node scripts/social/publish.mjs run
       - name: Tablero de resultados

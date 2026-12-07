@@ -225,7 +225,7 @@ export function textosDe(post) {
     else if (Array.isArray(v)) v.forEach((x) => juntar(x, k));
     else if (v && typeof v === 'object') for (const [kk, vv] of Object.entries(v)) juntar(vv, kk);
   };
-  for (const k of ['slides', 'remotion', 'voz', 'instagram', 'tiktok', 'youtube', 'facebook', 'threads']) juntar(post?.[k], k);
+  for (const k of ['slides', 'remotion', 'voz', 'instagram', 'tiktok', 'youtube', 'facebook', 'threads', 'x']) juntar(post?.[k], k);
   return out.join('\n').replace(/\*/g, '');
 }
 

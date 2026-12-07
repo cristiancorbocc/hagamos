@@ -12,6 +12,13 @@
 - **Agenda**: un solo buscador (el propio); la lupa de la cabecera no sale en /agenda.
 - **Menú**: "Planes" → **"Ideas"** (sugerencias según con quién salís; la Agenda es todo lo que hay por fecha).
 
+## X como 6.ª red, texto primero como Threads (07/12/2026, pedido del dueño)
+
+- Mismo motor que Threads (`scripts/social/x.mjs`): la pieza de la cola de cada turno, regla de 4 h, contexto
+  calendario y sin repetir el plan en 7 días. OAuth 1.0a (4 claves que no vencen: nada que renovar ni guardar).
+- La API de X es pago por uso (USD 0,015 por post, USD 0,20 con link; docs.x.com, 07/12/2026). Por defecto sin link
+  en el texto ("link del perfil") y tope de gasto mensual `X_TOPE_USD` = 5. Prender X y cargar crédito lo decide el dueño.
+
 ## Monetización: afiliados y patrocinios identificados, página de contacto (07/12/2026, dueño)
 
 - **Principio cambiado** (dueño: "Cambia el principio de sin publicidad"): sigue sin publicidad de terceros (AdSense,

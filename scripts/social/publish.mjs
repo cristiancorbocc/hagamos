@@ -14,6 +14,8 @@
 //     Instagram o TikTok se sube también como Short). YT_PRIVACY: public (por defecto), unlisted o private.
 //   THREADS_ACCESS_TOKEN → Threads (publica en la cuenta del token, /me) (texto primero con link al plan; threads.mjs). THREADS_MODE: text
 //     (por defecto) o video. Sin credenciales se saltea limpio. El token vence a los 60 días y se renueva solo cada 7.
+//   X_API_KEY, X_API_SECRET, X_ACCESS_TOKEN, X_ACCESS_SECRET → X (ex Twitter; x.mjs): texto primero como Threads. Pago por
+//     uso: X_LINK = perfil (por defecto, sin link) o post; X_TOPE_USD = tope de gasto del mes (por defecto 5).
 //   SOCIAL_PAUSED=true o el archivo content/social/PAUSA → no publica ni responde (freno de mano).
 import { existsSync, mkdirSync, readdirSync, readFileSync, writeFileSync } from 'node:fs';
 import { queueStems, validatePost, validateReply } from './validate.mjs';
@@ -23,6 +25,7 @@ import { FEED_DESDE, SERIES, anotarSecuencia, hiloDe, serieDe } from './feed-arm
 import { qualityProblems } from './calidad.mjs';
 import { registrar as registrarVisuales } from './visual-history.mjs';
 import { anotarHistorial, goesToThreads, leerAgenda, vigencia, leerHistorial, mostrarPrueba, prepararThreads, publicarThreads, thBorrar, thMode, thReady, thRefreshIfOld } from './threads.mjs';
+import * as X from './x.mjs';
 
 const SITE = 'https://www.chehagamos.com';
 /** Base de la API de Instagram según el tipo de token (EAA… = Facebook Graph; IGAA… = Instagram Graph). */
@@ -661,6 +664,7 @@ export async function main() {
     const fresh = await thRefreshIfOld(state).catch((e) => (report.push(`Aviso: ${e.message}`), null));
     if (fresh) writeFileSync(process.env.RUNNER_TEMP ? `${process.env.RUNNER_TEMP}/th_token` : '.th_token.tmp', fresh, { mode: 0o600 });
   } else if (!thReady()) report.push('Threads: sin credenciales (no se publica)');
+  if (!X.xReady()) report.push('X: sin credenciales (no se publica)');
   let thAgenda = null;
 
   // 2) ¿Toca publicar hoy?
@@ -696,7 +700,7 @@ export async function main() {
         if (DRY) log(`[prueba] ${stem} no sale por la regla de 4 h: ${motivo}`);
         else {
           const omitido = { omitido: `4 h: ${motivo}`, at: new Date().toISOString() };
-          for (const n of [...Object.keys(goes).filter((k) => goes[k]), 'threads']) if (!published[n]) published[n] = omitido;
+          for (const n of [...Object.keys(goes).filter((k) => goes[k]), 'threads', 'x']) if (!published[n]) published[n] = omitido;
           writeJson(pubPath, published);
         }
         report.push(`${stem} no sale (regla de 4 h): ${motivo}`);
@@ -794,6 +798,24 @@ export async function main() {
           report.push(`Threads publicado: ${published.threads.permalink ?? published.threads.id}`);
         } catch (e) {
           failures.push(`Threads: ${metaReason(e)}`);
+        }
+      }
+    }
+    // X (07/12/2026): mismo texto primero que Threads, sin link por defecto (cuesta 13 veces más) y con tope de gasto
+    // del mes. Sin las cuatro claves se saltea; en la prueba muestra el payload igual.
+    if (X.goesToX(post) && isDue(post, published.x, now) && threadsATiempo(post, now) && (DRY || X.xReady())) {
+      const prep = X.prepararX(post, { stem, nowMs: Date.now(), hoy: now.date, agenda: (thAgenda ??= leerAgenda()), historial: X.leerHistorial() });
+      if (DRY) log(`[prueba] ${X.mostrarPrueba(prep, now)}`);
+      else if (!prep.sale) {
+        published.x = { omitido: prep.motivos.join(' · ').slice(0, 400), at: new Date().toISOString() };
+        report.push(`X: ${stem} no sale (${prep.motivos[0]})`);
+      } else {
+        try {
+          published.x = await X.publicarX(prep);
+          X.anotarHistorial({ clave: prep.clave, stem, id: published.x.id, costo: prep.costo, at: published.x.at });
+          report.push(`X publicado: ${published.x.url}`);
+        } catch (e) {
+          failures.push(`X: ${String(e.message).slice(0, 200)}`);
         }
       }
     }
@@ -903,6 +925,7 @@ export async function main() {
       try {
         if (b.red === 'instagram' && igReady()) await ig(`/${b.id}`, { method: 'DELETE' });
         else if (b.red === 'threads' && thReady()) await thBorrar(b.id);
+        else if (b.red === 'x' && X.xReady()) await X.xBorrar(b.id);
         else if (b.red === 'facebook' && fbReady()) await api(`${FB}/${b.id}`, { method: 'DELETE', token: (fbTok ??= await fbPageToken()) });
         else {
           left.push(b);

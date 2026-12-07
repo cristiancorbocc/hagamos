@@ -128,6 +128,34 @@ El robot renueva el token cada 7 días (`th_refresh_token`) y lo guarda solo con
 secretos, Threads se saltea y las otras redes siguen igual. Prueba sin publicar:
 `node scripts/social/threads.mjs dry-run [<fecha-o-stem>] [--ahora AAAA-MM-DDTHH:MM]`.
 
+## X, ex Twitter (unos 20 minutos, una sola vez; 6.ª red desde el 07/12/2026)
+
+Igual que Threads: en cada turno sale un post corto en voz porteña con la misma pieza de la cola, la regla de 4 h, el
+contexto calendario y sin repetir el plan en 7 días (`scripts/social/x.mjs`, desde `publish.mjs`).
+
+**Ojo, cuesta plata.** Desde 2026 la API de X es pago por uso (docs.x.com/x-api/getting-started/pricing, leído el
+07/12/2026): **USD 0,015 por post sin link** y **USD 0,20 por post con link**. Por eso el robot sale por defecto
+**sin link** ("el plan completo, en el link del perfil"): 8 posts por día ≈ USD 3,60 por mes. Con link en cada post
+serían ≈ USD 48 por mes. Tope de gasto del mes: variable `X_TOPE_USD` (por defecto 5); al llegar, X se saltea hasta el
+mes siguiente y las otras redes siguen.
+
+1. **La cuenta (la creás vos):** x.com → Crear cuenta con el email de la marca. Usuario `@chehagamos` (si no está,
+   `@chehagamosba`). Nombre, foto, bio y link: los mismos de `docs/IDENTIDAD_PERFILES_REDES.md` §1 (bio de X: hasta
+   160 caracteres). Activá la verificación en dos pasos.
+2. **La App de desarrollador:** con esa cuenta, entrá a console.x.com → crear un proyecto y una App. En **User
+   authentication settings** elegí permisos **Read and write** (tipo "Web App, Automated App or Bot"; la callback
+   puede ser `https://www.chehagamos.com`).
+3. **Crédito:** en la consola cargá una tarjeta y comprá crédito (X regala USD 20 con la primera compra). Sin crédito
+   la API rechaza el post. Es un gasto: lo decidís vos.
+4. **Claves:** en la App → **Keys and tokens**: copiá **API Key** y **API Key Secret**, y generá **Access Token and
+   Secret** (tienen que decir "Read and Write"; si dicen "Read", regeneralos después del paso 2).
+5. **GitHub → Settings → Secrets and variables → Actions** → cargá `X_API_KEY`, `X_API_SECRET`, `X_ACCESS_TOKEN` y
+   `X_ACCESS_SECRET`. No vencen: no hay nada que renovar. Opcional, en **Variables**: `X_LINK` = `perfil` (por
+   defecto) o `post` (link en cada post, 13 veces más caro) y `X_TOPE_USD` (tope del mes en dólares).
+
+Sin las cuatro claves, X se saltea y las otras redes siguen igual. Prueba sin publicar:
+`node scripts/social/x.mjs dry-run [<fecha-o-stem>] [--ahora AAAA-MM-DDTHH:MM]`.
+
 ## YouTube Shorts (unos 20 minutos, una sola vez)
 Desde el 03/12/2026 el robot sube solo, en el mismo turno, cada video que sale en Instagram o TikTok, y baja los números del canal a `content/social/datos/youtube.json`. Usa la API oficial de YouTube (gratis: 10.000 unidades por día; cada subida cuesta 1.600, así que entran las 4 diarias).
 

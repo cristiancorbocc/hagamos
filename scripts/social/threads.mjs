@@ -56,11 +56,11 @@ export function sanitize(text = '') {
     .trim();
 }
 
-const limpio = (s = '') => sanitize(s).replace(/\s*\(link en la bio\)/gi, '').replace(/\s*(Más|Todas?|Todos)[^.]*chehagamos\.com\.?/gi, '').trim();
-const conPunto = (s) => (/[.!?…:]$/.test(s) ? s : `${s}.`);
+export const limpio = (s = '') => sanitize(s).replace(/\s*\(link en la bio\)/gi, '').replace(/\s*(Más|Todas?|Todos)[^.]*chehagamos\.com\.?/gi, '').trim();
+export const conPunto = (s) => (/[.!?…:]$/.test(s) ? s : `${s}.`);
 
 /** Líneas de planes: las placas de cada plan; si el video no tiene placas de plan, las líneas con emoji del texto de IG. */
-function lineasDePlanes(post) {
+export function lineasDePlanes(post) {
   const items = (post.slides ?? []).filter((s) => s.kind === 'item' && s.title);
   if (items.length >= 2) return items.map((s) => `• ${limpio(s.title)}${s.lines?.[0] ? `. ${conPunto(limpio(s.lines[0]))}` : ''}`);
   const cap = post.instagram?.caption ?? post.tiktok?.caption ?? '';

@@ -15,6 +15,7 @@ import { vozEditorialProblems } from './voz-editorial.mjs';
 import { factualProblems, vozVsPlacaProblems } from './guion-verificado.mjs';
 import { repetidosProblems, todosLosUsos } from './visual-history.mjs';
 import { baEpoch, leerAgenda, threadsProblems, threadsText, vigencia } from './threads.mjs';
+import { xLinkMode, xProblems, xText } from './x.mjs';
 import { calendarioProblems } from './contexto-temporal.mjs';
 import { FEED_DESDE, guardiaArmonia, hiloProblems, portadaProblems } from './feed-armonia.mjs';
 
@@ -99,13 +100,15 @@ export function validatePost(p, ctx = {}) {
   }
   // Threads (06/12/2026): texto propio opcional ("threads": { text | gancho | cierre | evento | skip }); si no, se arma solo.
   if (p.threads && !p.threads.skip && /^https:\/\/www\.chehagamos\.com\//.test(p.link ?? '')) e.push(...threadsProblems(threadsText(p)).map((x) => `threads: ${x}`));
+  // X (07/12/2026): texto propio opcional ("x": { text | gancho | cierre | skip }); si no, se arma solo.
+  if (p.x && !p.x.skip && /^https:\/\/www\.chehagamos\.com\//.test(p.link ?? '')) e.push(...xProblems(xText(p, xLinkMode()), xLinkMode()).map((x) => `x: ${x}`));
   // Contexto calendario y realidad porteña (dueño, 06/12/2026): nada de after office un domingo ni feriado, ni "mañana
   // se labura" en víspera de feriado, lugares que abran el feriado y nada al aire libre con lluvia a esa hora. Revisa
   // placas, video, voz y los copys de las cinco redes (Threads incluido, aunque lo arme el robot).
   if (/^\d{4}-\d{2}-\d{2}$/.test(p.date ?? '')) {
     let extraTexto = '';
     try {
-      extraTexto = p.threads?.skip ? '' : threadsText(p);
+      extraTexto = [p.threads?.skip ? '' : threadsText(p), p.x?.skip ? '' : xText(p)].filter(Boolean).join('\n\n');
     } catch {
       extraTexto = '';
     }
