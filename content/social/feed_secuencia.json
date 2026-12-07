@@ -140,7 +140,7 @@
    "barrio": null,
    "serie": "finde-en-caba",
    "estado": "publicada",
-   "at": "2026-12-07T14:53:33.116Z"
+   "at": "2026-12-07T15:30:27.535Z"
   },
   {
    "stem": "2026-12-07-5",
@@ -154,7 +154,21 @@
    "barrio": null,
    "serie": "finde-en-caba",
    "estado": "publicada",
-   "at": "2026-12-07T14:53:33.127Z"
+   "at": "2026-12-07T15:30:27.547Z"
+  },
+  {
+   "stem": "2026-12-07",
+   "date": "2026-12-07",
+   "publishAt": "12:30",
+   "familia": "C",
+   "variante": "contraste-noche",
+   "dominante": "noche",
+   "densidad": "media",
+   "encuadre": "dividido",
+   "barrio": null,
+   "serie": "finde-en-caba",
+   "estado": "publicada",
+   "at": "2026-12-07T15:30:27.526Z"
   },
   {
    "stem": "2026-12-07-6",

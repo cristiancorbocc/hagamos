@@ -1,0 +1,32 @@
+{
+  "instagram": {
+    "id": "17916800298591121",
+    "permalink": "https://www.instagram.com/reel/DgpwKBcBdJV/",
+    "at": "2026-12-07T15:29:37.728Z"
+  },
+  "stories": {
+    "ids": [
+      "18138312629489421"
+    ],
+    "at": "2026-12-07T15:30:07.569Z"
+  },
+  "tiktok": {
+    "publish_id": "p_inbox_url~v2.7716584654735804417",
+    "mode": "bandeja",
+    "format": "photo",
+    "at": "2026-12-07T15:30:09.122Z"
+  },
+  "facebook": {
+    "id": "1200488549048690",
+    "url": "https://www.facebook.com/reel/1200488549048690",
+    "format": "reel",
+    "at": "2026-12-07T15:30:18.099Z"
+  },
+  "threads": {
+    "id": "17916465201478332",
+    "permalink": "https://www.threads.com/@chehagamos/post/DgpwTz8lglU",
+    "mode": "text",
+    "clave": "url:/lugares/barrio-coreano",
+    "at": "2026-12-07T15:30:27.525Z"
+  }
+}
