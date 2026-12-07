@@ -1,0 +1,29 @@
+{
+  "fotos": [
+    {
+      "photo": "/fotos/pool/danza-01.webp",
+      "source": "3840×2547",
+      "upscale": 0.53,
+      "mode": "sangre"
+    },
+    {
+      "photo": "/fotos/pool/danza-03.webp",
+      "source": "2592×1944",
+      "upscale": 0.69,
+      "mode": "sangre"
+    },
+    {
+      "photo": "/lugares/usina-del-arte.webp",
+      "source": "2362×1575",
+      "upscale": 0.86,
+      "mode": "sangre"
+    },
+    {
+      "photo": "/lugares/palacio-barolo.webp",
+      "source": "3840×5120",
+      "upscale": 0.28,
+      "mode": "sangre"
+    }
+  ],
+  "maxUpscale": 1.15
+}
