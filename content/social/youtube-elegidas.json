@@ -1,59 +1,59 @@
 {
-  "fecha": "2026-12-06",
-  "deDia": "2026-12-05",
+  "fecha": "2026-12-07",
+  "deDia": "2026-12-06",
   "elegidas": [
     {
-      "stem": "2026-12-05-6",
-      "interacciones": 10,
-      "vistas": 401,
+      "stem": "2026-12-06-7",
+      "interacciones": 4,
+      "vistas": 140,
+      "redes": [
+        "instagram",
+        "facebook"
+      ],
+      "subida": "https://www.youtube.com/shorts/JBF4uqUkxUs"
+    },
+    {
+      "stem": "2026-12-06-4",
+      "interacciones": 3,
+      "vistas": 285,
       "redes": [
         "instagram",
         "facebook",
         "tiktok"
       ],
-      "subida": "https://www.youtube.com/shorts/sHc8T63dgJw"
+      "subida": null
     },
     {
-      "stem": "2026-12-05-3",
-      "interacciones": 10,
-      "vistas": 286,
+      "stem": "2026-12-06-5",
+      "interacciones": 3,
+      "vistas": 258,
       "redes": [
         "instagram",
         "facebook",
         "tiktok"
       ],
-      "subida": "https://www.youtube.com/shorts/UDBGu98YAtI"
+      "subida": null
     },
     {
-      "stem": "2026-12-05-5",
+      "stem": "2026-12-06",
       "interacciones": 2,
-      "vistas": 117,
+      "vistas": 92,
       "redes": [
         "instagram",
         "facebook"
       ],
-      "subida": "https://www.youtube.com/shorts/5tfYl-OXnRo"
+      "subida": null
     },
     {
-      "stem": "2026-12-05-8",
+      "stem": "2026-12-06-6",
       "interacciones": 1,
-      "vistas": 110,
-      "redes": [
-        "instagram",
-        "facebook"
-      ],
-      "subida": "https://www.youtube.com/shorts/IV20nzmzp5Q"
-    },
-    {
-      "stem": "2026-12-05-7",
-      "interacciones": 0,
-      "vistas": 199,
+      "vistas": 285,
       "redes": [
         "instagram",
         "facebook",
         "tiktok"
       ],
-      "subida": "https://www.youtube.com/shorts/lO3UxDPr7V0"
+      "subida": null
     }
   ]
 }

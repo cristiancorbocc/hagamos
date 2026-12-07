@@ -1,0 +1,32 @@
+{
+  "instagram": {
+    "id": "18092946752711856",
+    "permalink": "https://www.instagram.com/reel/DgpSTRCqdCc/",
+    "at": "2026-12-07T11:08:40.506Z"
+  },
+  "stories": {
+    "ids": [
+      "17903788839610060"
+    ],
+    "at": "2026-12-07T11:09:18.497Z"
+  },
+  "tiktok": {
+    "publish_id": "p_inbox_url~v2.7716517435762886664",
+    "mode": "bandeja",
+    "format": "photo",
+    "at": "2026-12-07T11:09:19.649Z"
+  },
+  "facebook": {
+    "id": "1858982095248004",
+    "url": "https://www.facebook.com/reel/1858982095248004",
+    "format": "reel",
+    "at": "2026-12-07T11:09:29.247Z"
+  },
+  "threads": {
+    "id": "17996171514118950",
+    "permalink": "https://www.threads.com/@chehagamos/post/DgpSdjHG0Ho",
+    "mode": "text",
+    "clave": "url:/lugares/museo-ciencias-naturales",
+    "at": "2026-12-07T11:09:40.566Z"
+  }
+}
