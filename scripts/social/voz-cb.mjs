@@ -22,12 +22,15 @@ export const VOZ_CB = 'chatterbox';
 
 const huella = (x) => createHash('sha256').update(JSON.stringify(x)).digest('hex').slice(0, 20);
 
-/** Segmentos de Chatterbox de una pieza (los mismos cortes, pausas y cierre que la voz de edge-tts). */
-export function segmentosCb(post, cierre, { refDuo = CB_REF_DUO } = {}) {
+/**
+ * Segmentos de Chatterbox de una pieza (los mismos cortes, pausas y cierre que la voz de edge-tts). `ref`: timbre de
+ * toda la pieza (null = voz base); en el dúo el golpe va con la otra (refDuo si la pieza es de voz base, base si no).
+ */
+export function segmentosCb(post, cierre, { refDuo = CB_REF_DUO, ref: refPieza = null } = {}) {
   if (!post?.voz) return [];
   const bloques = conCierre(bloquesDe(post), cierre);
   return segmentosDe(bloques, { golpe: true, duo: post.voz.duo === true ? 'duo' : null }).map((sg) => {
-    const ref = sg.quien === 'duo' && existsSync(refDuo) ? refDuo : null;
+    const ref = sg.quien === 'duo' ? (refPieza ? null : existsSync(refDuo) ? refDuo : null) : refPieza;
     const exaggeration = CB_EXPRESION[sg.parte] ?? 0.6;
     return { id: huella([CB_MODELO, sg.texto, exaggeration, ref]), texto: sg.texto, exaggeration, ref, bloque: sg.bloque, pausa: sg.pausa, parte: sg.parte };
   });
@@ -72,10 +75,10 @@ export function generarVozCb(segs, base, { dir = CB_DIR, run, bin } = {}) {
   return unirYGuardar(partes, base, VOZ_CB, { ...(run ? { run } : {}), ...(bin ? { bin } : {}) });
 }
 
-/** Cierre elegido para la pieza (el mismo que usa video.mjs, para que la huella coincida). */
-export function cierreDe(post, stem) {
+/** Cierre y voz elegidos para la pieza (los mismos que usa video.mjs, para que la huella coincida). */
+export function vozElegidaDe(post, stem) {
   const leerPieza = (s) => (existsSync(`content/social/cola/${s}.json`) ? JSON.parse(readFileSync(`content/social/cola/${s}.json`, 'utf8')) : null);
-  return vozDePieza(post, stem, { orden: ORDEN_TURNOS, leerPieza }).cierre.texto;
+  return vozDePieza(post, stem, { orden: ORDEN_TURNOS, leerPieza });
 }
 
 /** Borra de la caché lo que tiene más de `dias` días (la caché de Actions no es infinita). */
@@ -107,9 +110,15 @@ if (process.argv[1]?.endsWith('voz-cb.mjs')) {
     for (const stem of queueStems(archivos, fecha).sort((a, b) => String(leer(a).publishAt ?? '').localeCompare(String(leer(b).publishAt ?? '')))) {
       const post = JSON.parse(readFileSync(`${cola}/${stem}.json`, 'utf8'));
       if (!post.voz || post.borrado) continue;
-      const segs = segmentosCb(post, cierreDe(post, stem));
+      // Solo las piezas a las que la rotación 70/30 les tocó una voz de Chatterbox (dueño, 07/12/2026).
+      const v = vozElegidaDe(post, stem);
+      if (v.locutor?.motor !== 'chatterbox') {
+        console.log(`${stem}: voz ${v.locutor?.id ?? 'elena'} (edge-tts, se hace en el turno)`);
+        continue;
+      }
+      const segs = segmentosCb(post, v.cierre.texto, { ref: v.locutor.ref ?? null });
       const faltan = segs.filter((s) => !existsSync(`${dir}/${s.id}.json`));
-      console.log(`${stem}: ${segs.length} segmentos, faltan ${faltan.length}`);
+      console.log(`${stem}: voz ${v.locutor.id}, ${segs.length} segmentos, faltan ${faltan.length}`);
       pedido.push(...faltan.map(({ id, texto, exaggeration, ref }) => ({ id, texto, exaggeration, ref })));
     }
   }

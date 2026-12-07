@@ -30,9 +30,9 @@ Horas de Buenos Aires (UTC−3).
 
 ## Cambios recientes (lo último arriba)
 
-- 07/12 noche (dueño: "me gusta mucho más Chatterbox"): **voz de Chatterbox desde el 08/12**. Robot nuevo
-  `voces.yml` (cuando cambia la cola + 06:17/10:17/18:17) genera las voces de hoy y mañana a la caché de Actions;
-  `video.mjs` las usa si están completas, si no edge-tts; rearma si llegan después. Playbook §13.
+- 07/12 noche: Chatterbox probado en la pieza de las 08:00 del 08/12 → al dueño **no le gustó**; con Elena sí. Decisión:
+  **Elena en el 70 % de las piezas, el 30 % rota** entre Tomás, Chatterbox y Chatterbox con timbre de Elena, y se
+  mide (`voces` en `voz_registro.json`, sello `vozLocutor`). `voces.yml` genera solo las piezas de Chatterbox.
 
 - 07/12 (dueño: galería aprobada, "considerá referencias en caso de ser necesario"): **galería de 3 fotos en la ficha
   de cada lugar** (`PlaceGallery.tsx`): 156 fotos exactas nuevas de Commons en 85 fichas, todas miradas

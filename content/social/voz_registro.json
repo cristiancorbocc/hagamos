@@ -1,5 +1,5 @@
 {
-  "_que_es": "Registro vivo de la voz de los videos (dueño, 06/12/2026: 'me encantó el cierre, no quiero que sea siempre el mismo; que vayas aprendiendo lo que funciona e iterándolo, humanizando mucho más la voz'). Cierres y perfiles de voz con estado ALWAYS_ON / TESTING / ARCHIVED, como content/social/formatos_activos.json. Lo usa scripts/social/voz-evolutiva.mjs; analyze-learnings.mjs carga pruebas y score; evolve-formats.mjs gradúa o archiva los lunes.",
+  "_que_es": "Registro vivo de la voz de los videos (dueño, 06/12/2026: 'me encantó el cierre, no quiero que sea siempre el mismo; que vayas aprendiendo lo que funciona e iterándolo, humanizando mucho más la voz'). Cierres y perfiles de voz con estado ALWAYS_ON / TESTING / ARCHIVED, como content/social/formatos_activos.json. Lo usa scripts/social/voz-evolutiva.mjs; analyze-learnings.mjs carga pruebas y score; evolve-formats.mjs gradúa o archiva los lunes. \"voces\": quién habla (Elena fija al 70 %, el 30 % rota entre las de prueba; dueño 07/12/2026).",
   "actualizado": "2026-12-07",
   "cierres": [
     {
@@ -153,6 +153,49 @@
       "pruebas_realizadas": 0,
       "score_promedio": null,
       "origen": "06/12/2026: probar si más energía sostiene la retención"
+    }
+  ],
+  "voces": [
+    {
+      "id": "elena",
+      "descripcion": "Elena (edge-tts, es-AR), la voz aprobada: sale en el 70 % de las piezas siempre y nunca se archiva.",
+      "motor": "edge",
+      "lider": "elena",
+      "fija": true,
+      "estado": "ALWAYS_ON",
+      "pruebas_realizadas": 0,
+      "score_promedio": null,
+      "origen": "dueño 07/12/2026: \"Siempre Elena primero 70%, luego 30% rotando con otras voces\""
+    },
+    {
+      "id": "tomas",
+      "descripcion": "Tomás (edge-tts, es-AR) lleva la voz; en el dúo, Elena tira el golpe.",
+      "motor": "edge",
+      "lider": "tomas",
+      "estado": "TESTING",
+      "pruebas_realizadas": 0,
+      "score_promedio": null,
+      "origen": "rotación de prueba 07/12/2026"
+    },
+    {
+      "id": "chatterbox",
+      "descripcion": "Chatterbox, voz base (más expresiva). En la primera pieza de prueba al dueño no le gustó: la miden los números.",
+      "motor": "chatterbox",
+      "ref": null,
+      "estado": "TESTING",
+      "pruebas_realizadas": 0,
+      "score_promedio": null,
+      "origen": "rotación de prueba 07/12/2026"
+    },
+    {
+      "id": "chatterbox-elena",
+      "descripcion": "Chatterbox imitando el timbre de Elena (referencia sintética de edge-tts, no una persona).",
+      "motor": "chatterbox",
+      "ref": "scripts/social/voz-ref/duo.wav",
+      "estado": "TESTING",
+      "pruebas_realizadas": 0,
+      "score_promedio": null,
+      "origen": "rotación de prueba 07/12/2026"
     }
   ]
 }

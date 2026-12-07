@@ -33,6 +33,12 @@
 - Celular: fila deslizable con imán (se asoma la siguiente); compu: grilla de 3. 640×400 con width/height y lazy.
   CSS en `PlaceGallery.css` (app.css está al límite de 11 kB) y en el HTML pre-armado de `/lugares/*`.
 
+## Redes: Elena primero (70 %) y 30 % rotando con otras voces, medido (07/12/2026, noche, dueño)
+- Escuchó la pieza de las 08:00 del 08/12 con Chatterbox ("No me gustó") y con Elena. "Siempre Elena primero 70%, luego
+  30% rotando con otras voces. Vayamos viendo qué funciona mejor". Reemplaza a la decisión de abajo (Chatterbox principal).
+- Elena fija y nunca se archiva; Tomás, Chatterbox base y Chatterbox con timbre de Elena rotan en el 30 % y se gradúan o
+  archivan con la misma vara que cierres y perfiles.
+
 ## Redes: Chatterbox como voz principal, preparada antes del turno (07/12/2026, noche, dueño)
 - "Me gusta mucho más Chatterbox. Más argentino porteño, fluido, puede tener expresiones… ¿Se puede implementar para
   mañana?". Sí, con un robot aparte: tarda ~25× el audio en CPU y no entra en el turno. Licencia MIT, gratis, sin

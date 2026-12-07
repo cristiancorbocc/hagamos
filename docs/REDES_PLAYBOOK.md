@@ -186,10 +186,17 @@ Detalle completo en `docs/IDENTIDAD_PERFILES_REDES.md`. Lo mínimo para producir
 
 ## 13. Voz de Chatterbox preparada antes del turno (07/12/2026)
 
-- Dueño: "Me gusta mucho más Chatterbox. Más argentino porteño, fluido, puede tener expresiones". Es la voz principal
-  desde el 08/12; edge-tts queda de respaldo.
-- Como tarda ~25 veces lo que dura el audio, **no corre en el turno**. `.github/workflows/voces.yml` corre cuando cambia
-  la cola (y 06:17, 10:17 y 18:17 de respaldo): `node scripts/social/voz-cb.mjs <hoy> <mañana>` arma el pedido con los
+- **Quién habla (dueño, 07/12/2026, después de escuchar la misma pieza con las dos voces): "Siempre Elena primero
+  70%, luego 30% rotando con otras voces. Vayamos viendo qué funciona mejor".** `content/social/voz_registro.json` →
+  `voces`: `elena` (edge-tts, fija, nunca se archiva) y de prueba `tomas`, `chatterbox` (base) y `chatterbox-elena`
+  (Chatterbox con la referencia de Elena). `elegirLocutor` (voz-evolutiva.mjs) sortea por pieza, reproducible, sin
+  repetir la prueba del turno anterior; la pieza puede fijarla con `"voz": { "locutor": "<id>" }`. El sello guarda
+  `vozLocutor` (la que salió de verdad), analyze-learnings la mide y evolve-formats gradúa o archiva las de prueba
+  (+15 % / −30 %), igual que cierres y perfiles. `node scripts/social/voz-evolutiva.mjs <fecha>` muestra la voz de
+  cada turno.
+- Chatterbox tarda ~25 veces lo que dura el audio, así que **no corre en el turno**: `.github/workflows/voces.yml`
+  corre cuando cambia la cola (y 06:17, 10:17 y 18:17 de respaldo) y genera solo las piezas que la rotación le dio a
+  Chatterbox: `node scripts/social/voz-cb.mjs <hoy> <mañana>` arma el pedido con los
   mismos cortes que la voz de siempre (`segmentosCb`: golpe a 0,9 de expresividad, gancho 0,7, resto 0,6; dúo = golpe
   con la referencia sintética `scripts/social/voz-ref/duo.wav`) y `voz_chatterbox.py` genera lo que falta, por horario.
 - Los audios viven en la caché de Actions (`.cache/voz-cb`, clave `voz-cb-<run>`), nunca en git. `redes.yml` los

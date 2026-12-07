@@ -13,6 +13,9 @@ import { existsSync, readFileSync, writeFileSync } from 'node:fs';
 export const REGISTRO_VOZ = 'content/social/voz_registro.json';
 export const REPARTO_CIERRE = { explotacion: 0.6, prueba: 0.4 };
 export const REPARTO_PERFIL = { explotacion: 0.7, prueba: 0.3 };
+/** Quién habla (dueño, 07/12/2026): "Siempre Elena primero 70%, luego 30% rotando con otras voces". */
+export const REPARTO_LOCUTOR = { fija: 0.7, prueba: 0.3 };
+export const MOTORES_VOZ = ['edge', 'chatterbox'];
 export const GRADUA = 1.15;
 export const ARCHIVA = 0.7;
 export const PRUEBAS_GRADUAR = 3;
@@ -58,6 +61,27 @@ export function elegirVoz(stem, { reg = leerRegistroVoz(), anterior = null } = {
   return { cierre: cierre.id, perfil: perfil.id };
 }
 
+/**
+ * Voz (locutor) de una pieza: la fija (Elena) en el 70 %; en el 30 % rota entre las demás vivas, con más chance para
+ * las menos probadas (las graduadas pesan por score) y sin repetir la prueba del turno anterior.
+ */
+export function elegirLocutor(stem, { reg = leerRegistroVoz(), anterior = null } = {}) {
+  const vivas = (reg.voces ?? []).filter((x) => x.estado !== 'ARCHIVED');
+  const fija = vivas.find((x) => x.fija) ?? vivas[0];
+  if (!fija) return null;
+  const rnd = azarVoz(`locutor/${stem}`);
+  if (rnd() < REPARTO_LOCUTOR.fija) return fija;
+  let otras = vivas.filter((x) => x !== fija);
+  if (otras.length > 1 && anterior) otras = otras.filter((x) => x.id !== anterior);
+  if (!otras.length) return fija;
+  const peso = (x) => (x.estado === 'ALWAYS_ON' ? Math.max(1, x.score_promedio ?? 1) : 1 / (1 + (x.pruebas_realizadas ?? 0)));
+  let k = rnd() * otras.reduce((a, x) => a + peso(x), 0);
+  for (const x of otras) if ((k -= peso(x)) <= 0) return x;
+  return otras.at(-1);
+}
+
+export const locutorPorId = (id, reg = leerRegistroVoz()) => (reg.voces ?? []).find((x) => x.id === id) ?? null;
+
 /** Turno anterior del día (por ORDEN_TURNOS de voz.mjs) o null si es el primero. stem: AAAA-MM-DD[-N]. */
 export function turnoAnterior(stem, orden) {
   const m = String(stem).match(/^(\d{4}-\d\d-\d\d)(-\d+)?$/);
@@ -77,7 +101,10 @@ export function vozDePieza(post, stem, { reg = leerRegistroVoz(), orden = [], le
   const auto = elegirVoz(stem, { reg, anterior });
   const cierre = cierrePorId(post?.voz?.cierre ?? auto.cierre, reg);
   const perfil = perfilPorId(post?.voz?.perfil ?? auto.perfil, reg);
-  return { cierre, perfil };
+  // Voz: la que pide la pieza ("locutor", o "quien" de edge-tts) o la rotación 70/30.
+  const pedida = post?.voz?.locutor ? locutorPorId(post.voz.locutor, reg) : post?.voz?.quien ? (reg.voces ?? []).find((x) => x.motor === 'edge' && x.lider === post.voz.quien) : null;
+  const locutor = pedida ?? elegirLocutor(stem, { reg, anterior: prev ? (pp?.voz?.locutor ?? elegirLocutor(prev, { reg })?.id ?? null) : null });
+  return { cierre, perfil, locutor };
 }
 
 export const cierrePorId =(id, reg = leerRegistroVoz()) => reg.cierres.find((c) => c.id === id) ?? reg.cierres.find((c) => c.estado === 'ALWAYS_ON') ?? reg.cierres[0];
@@ -122,6 +149,18 @@ export function registroVozProblems(reg) {
     else if (new Set(ids(xs)).size !== xs.length) e.push(`${k}: ids repetidos`);
     else if (!xs.some((x) => x.estado === 'ALWAYS_ON')) e.push(`${k}: tiene que haber al menos uno ALWAYS_ON`);
   }
+  if (reg.voces !== undefined) {
+    const vs = Array.isArray(reg.voces) ? reg.voces : [];
+    if (!vs.length) e.push('voces: vacío');
+    if (new Set(vs.map((x) => x.id)).size !== vs.length) e.push('voces: ids repetidos');
+    if (vs.filter((x) => x.fija).length !== 1) e.push('voces: tiene que haber exactamente una fija (Elena)');
+    for (const v of vs) {
+      if (!MOTORES_VOZ.includes(v.motor)) e.push(`voz ${v.id}: motor ${MOTORES_VOZ.join(' o ')}`);
+      if (v.motor === 'edge' && !['elena', 'tomas'].includes(v.lider)) e.push(`voz ${v.id}: lider elena o tomas`);
+      if (v.fija && (v.motor !== 'edge' || v.estado === 'ARCHIVED')) e.push(`voz ${v.id}: la fija es de edge-tts y no se archiva`);
+      if (v.ref && !existsSync(v.ref)) e.push(`voz ${v.id}: no existe la referencia ${v.ref}`);
+    }
+  }
   for (const c of reg.cierres ?? []) e.push(...cierreProblems(c));
   for (const p of reg.perfiles ?? []) e.push(...perfilProblems(p));
   return e;
@@ -131,7 +170,7 @@ export function registroVozProblems(reg) {
 export function vozElegidaProblems(voz, reg = existsSync(REGISTRO_VOZ) ? leerRegistroVoz() : null) {
   if (!voz || !reg) return [];
   const e = [];
-  for (const [k, lista] of [['cierre', reg.cierres], ['perfil', reg.perfiles]]) {
+  for (const [k, lista] of [['cierre', reg.cierres], ['perfil', reg.perfiles], ['locutor', reg.voces ?? []]]) {
     if (voz[k] === undefined) continue;
     const x = lista.find((y) => y.id === voz[k]);
     if (!x) e.push(`voz.${k} "${voz[k]}" no está en ${REGISTRO_VOZ} (${lista.filter((y) => y.estado !== 'ARCHIVED').map((y) => y.id).join(', ')})`);
@@ -142,7 +181,7 @@ export function vozElegidaProblems(voz, reg = existsSync(REGISTRO_VOZ) ? leerReg
 
 /** Pruebas y score de cada cierre y perfil, desde las observaciones de analyze-learnings (no cambia estados). */
 export function actualizarRegistroVoz(reg, obs, hoy) {
-  for (const [lista, dim] of [[reg.cierres, 'cierre'], [reg.perfiles, 'perfil']]) {
+  for (const [lista, dim] of [[reg.cierres, 'cierre'], [reg.perfiles, 'perfil'], [reg.voces ?? [], 'locutor']]) {
     for (const x of lista) {
       const xs = obs.filter((o) => o.dims[dim] === x.id);
       x.pruebas_realizadas = xs.length;
@@ -159,8 +198,8 @@ export function actualizarRegistroVoz(reg, obs, hoy) {
  */
 export function evolucionarVoz(reg, promedio, hoy) {
   const cambios = [];
-  for (const [nombre, lista] of [['cierre', reg.cierres], ['perfil', reg.perfiles]]) {
-    for (const x of lista.filter((y) => y.estado === 'TESTING')) {
+  for (const [nombre, lista] of [['cierre', reg.cierres], ['perfil', reg.perfiles], ['voz', reg.voces ?? []]]) {
+    for (const x of lista.filter((y) => y.estado === 'TESTING' && !y.fija)) {
       const s = x.score_promedio ?? 0;
       if (promedio > 0 && (x.pruebas_realizadas ?? 0) >= PRUEBAS_GRADUAR && s >= promedio * GRADUA) {
         x.estado = 'ALWAYS_ON';
@@ -185,11 +224,14 @@ if (process.argv[1]?.endsWith('voz-evolutiva.mjs')) {
   }
   const date = process.argv[2] ?? new Date(Date.now() - 3 * 3600e3).toISOString().slice(0, 10);
   const { ORDEN_TURNOS } = await import('./voz.mjs');
-  console.log(`# Voz de cada turno ${date} (cierre 60/40, perfil 70/30; poné "voz": { "cierre", "perfil" } en la pieza)\n`);
+  console.log(`# Voz de cada turno ${date} (cierre 60/40, perfil 70/30, voz Elena 70 % + 30 % rotando; poné "voz": { "cierre", "perfil", "locutor" } en la pieza)\n`);
   let anterior = null;
+  let antLoc = null;
   for (const s of ORDEN_TURNOS) {
     const v = elegirVoz(`${date}${s}`, { reg, anterior });
+    const loc = elegirLocutor(`${date}${s}`, { reg, anterior: antLoc });
     anterior = v.cierre;
-    console.log(`- ${date}${s}: cierre ${v.cierre} ("${cierrePorId(v.cierre, reg).texto.replace(/\*/g, '')}") · perfil ${v.perfil}`);
+    antLoc = loc?.id ?? null;
+    console.log(`- ${date}${s}: voz ${loc?.id ?? 'elena'} · cierre ${v.cierre} ("${cierrePorId(v.cierre, reg).texto.replace(/\*/g, '')}") · perfil ${v.perfil}`);
   }
 }

@@ -94,7 +94,7 @@ export function observaciones({ hoy = new Date(), cola = COLA, pub = PUB, datos 
       return {
         stem,
         gancho: ganchoDe(post),
-        dims: { formato: formatoDe(post), gancho: tipoDeGancho(ganchoDe(post)), barrio: barrioDe(post), duracion: franjaDuracion(seg), horario: post.publishAt ?? '?', cierre: conVoz ? (post.voz?.cierre ?? cal.vozCierre ?? '(sin dato)') : '(sin voz)', perfil: conVoz ? (post.voz?.perfil ?? cal.vozPerfil ?? '(sin dato)') : '(sin voz)' },
+        dims: { formato: formatoDe(post), gancho: tipoDeGancho(ganchoDe(post)), barrio: barrioDe(post), duracion: franjaDuracion(seg), horario: post.publishAt ?? '?', cierre: conVoz ? (post.voz?.cierre ?? cal.vozCierre ?? '(sin dato)') : '(sin voz)', perfil: conVoz ? (post.voz?.perfil ?? cal.vozPerfil ?? '(sin dato)') : '(sin voz)', locutor: conVoz ? (cal.vozLocutor ?? post.voz?.locutor ?? '(sin dato)') : '(sin voz)' },
         guardados,
         compartidos,
         comentarios,
@@ -139,7 +139,7 @@ export function actualizarRegistro(reg, obs, hoy) {
   return reg;
 }
 
-const DIMS = { formato: 'Formato', gancho: 'Tipo de gancho', barrio: 'Barrio', duracion: 'Duración', horario: 'Horario', cierre: 'Cierre de la voz', perfil: 'Perfil de voz' };
+const DIMS = { formato: 'Formato', gancho: 'Tipo de gancho', barrio: 'Barrio', duracion: 'Duración', horario: 'Horario', cierre: 'Cierre de la voz', perfil: 'Perfil de voz', locutor: 'Voz (quién habla)' };
 
 /** LEARNINGS.md (máximo 80 líneas). */
 export function learningsMd(obs, hoy = new Date().toISOString().slice(0, 10), reg = existsSync(REGISTRO) ? leerRegistro() : { formatos: [] }) {
@@ -163,7 +163,7 @@ export function learningsMd(obs, hoy = new Date().toISOString().slice(0, 10), re
     if (existsSync(REGISTRO_VOZ)) {
       const rv = leerRegistroVoz();
       M.push('', '## Voz: cierres y perfiles (content/social/voz_registro.json)');
-      for (const x of [...rv.cierres, ...rv.perfiles].filter((y) => y.estado !== 'ARCHIVED')) M.push(`- ${rv.cierres.includes(x) ? 'cierre' : 'perfil'} ${x.id} · ${x.estado} · pruebas ${x.pruebas_realizadas} · score ${x.score_promedio ?? 'sin dato'}`);
+      for (const x of [...rv.cierres, ...rv.perfiles, ...(rv.voces ?? [])].filter((y) => y.estado !== 'ARCHIVED')) M.push(`- ${rv.cierres.includes(x) ? 'cierre' : rv.perfiles.includes(x) ? 'perfil' : 'voz'} ${x.id} · ${x.estado} · pruebas ${x.pruebas_realizadas} · score ${x.score_promedio ?? 'sin dato'}`);
     }
     return M;
   };

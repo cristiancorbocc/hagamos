@@ -272,16 +272,18 @@ export function makeVideo(date, root = 'public', music = undefined) {
   // Voz en off porteña (opcional, "voz" en la publicación) y efectos (pop + whoosh) si la publicación los pide.
   // Candado (dueño, 04/12/2026): el estilo nuevo no sale hasta que lo apruebe; mientras tanto solo los ejemplos lo usan.
   const nuevo = ESTILO_NUEVO_APROBADO || date.startsWith('ejemplo-');
-  const quien = nuevo && post?.voz ? quienPara(post, date) : null;
   // Voz respirada (dueño, 06/12/2026): un bloque por idea, pausas de 450 a 650 ms y el cierre a chehagamos.com.
   // Voz evolutiva (dueño, 06/12/2026): el cierre rota y el perfil de voz (prosodia + micro-variación frase a frase)
   // sale del registro vivo content/social/voz_registro.json, que aprende con las métricas.
-  const vozElegida = quien ? vozDePieza(post, date, { orden: ORDEN_TURNOS, leerPieza: (s) => (existsSync(`content/social/cola/${s}.json`) ? JSON.parse(readFileSync(`content/social/cola/${s}.json`, 'utf8')) : null) }) : null;
-  // Chatterbox primero (dueño, 07/12/2026): si el robot de voces ya dejó todos los segmentos de esta pieza en la caché,
-  // se usa esa voz; si no, edge-tts como siempre.
-  const segsCb = quien ? segmentosCb(post, vozElegida.cierre.texto) : [];
-  const voCb = quien ? generarVozCb(segsCb, `.cache/voz/${date}`) : null;
+  const vozElegida = nuevo && post?.voz ? vozDePieza(post, date, { orden: ORDEN_TURNOS, leerPieza: (s) => (existsSync(`content/social/cola/${s}.json`) ? JSON.parse(readFileSync(`content/social/cola/${s}.json`, 'utf8')) : null) }) : null;
+  // Quién habla (dueño, 07/12/2026): "Siempre Elena primero 70%, luego 30% rotando con otras voces". Las de Chatterbox
+  // salen de la caché que deja el robot de voces; si la pieza no está completa, va Elena (ningún turno sin voz).
+  const loc = vozElegida?.locutor ?? null;
+  const segsCb = loc?.motor === 'chatterbox' ? segmentosCb(post, vozElegida.cierre.texto, { ref: loc.ref ?? null }) : [];
+  const voCb = segsCb.length ? generarVozCb(segsCb, `.cache/voz/${date}`) : null;
+  const quien = vozElegida ? (loc ? (loc.motor === 'edge' ? loc.lider : 'elena') : quienPara(post, date)) : null;
   const vo = voCb ?? (quien ? (generarVozBloques(conCierre(bloquesDe(post), vozElegida.cierre.texto), quien, `.cache/voz/${date}`, { perfil: vozElegida.perfil, semilla: date, golpe: true, duo: post.voz.duo === true }) ?? (post.voz.texto ? generarVoz(post.voz.texto, quien, `.cache/voz/${date}`) : null)) : null);
+  const locutorUsado = vo ? (voCb ? loc.id : loc?.motor === 'edge' ? loc.id : quien) : null;
   if (vo) writeFileSync(`${root}/redes/v/${date}.vtt`, readFileSync(vo.vtt));
   const mix = { voice: vo?.mp3 ?? null, sfx: (nuevo && post?.sfx) || vo ? SFX : null };
   const animDir = `${base}/animado`;
@@ -348,6 +350,7 @@ export function makeVideo(date, root = 'public', music = undefined) {
     music: remotion ? remotion.musica.id : track ? chosen.id : null,
     voz: vo ? vo.voz : null,
     motorVoz: vo ? (voCb ? 'chatterbox' : 'edge') : null,
+    vozLocutor: locutorUsado,
     ...(vo && vozElegida ? { vozCierre: vozElegida.cierre.id, vozPerfil: vozElegida.perfil.id } : {}),
     sfx: Boolean(mix.sfx) || Boolean(remotion),
     portada: conPortada ? PORTADA_SEG : 0,
@@ -429,7 +432,9 @@ export function cbListaDePieza(post, stem, dir = CB_DIR) {
   if (!post?.voz || !existsSync(dir)) return false;
   try {
     const leerPieza = (s) => (existsSync(`content/social/cola/${s}.json`) ? JSON.parse(readFileSync(`content/social/cola/${s}.json`, 'utf8')) : null);
-    return cbLista(segmentosCb(post, vozDePieza(post, stem, { orden: ORDEN_TURNOS, leerPieza }).cierre.texto), dir);
+    const v = vozDePieza(post, stem, { orden: ORDEN_TURNOS, leerPieza });
+    if (v.locutor?.motor !== 'chatterbox') return false;
+    return cbLista(segmentosCb(post, v.cierre.texto, { ref: v.locutor.ref ?? null }), dir);
   } catch {
     return false;
   }

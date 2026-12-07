@@ -57,9 +57,9 @@ Siempre en las 4 redes (y en Threads como texto con link, automático desde la m
   Después de escribir la cola: `node scripts/social/validate.mjs <fecha> --armonizar` y `node scripts/social/render.mjs <stem>`
   (dibuja placas y la portada oficial `portada.jpg`, que va como cover del reel, primer cuadro del video y miniatura
   de YouTube). Guía: `docs/IDENTIDAD_PERFILES_REDES.md`.
-- **Voz de Chatterbox** (dueño, 07/12/2026): el robot `voces.yml` genera la voz cuando cambia la cola y tarda ~10 a
-  25 min por pieza. Escribí y subí la cola temprano y en orden de horario; dejá además las piezas de 08:00 y 10:30 del
-  día siguiente. Lo que no llega a tiempo sale con edge-tts (playbook §13).
+- **Quién habla** (dueño, 07/12/2026): Elena en el 70 % y el 30 % rota entre Tomás y Chatterbox (registro
+  `voces` de `content/social/voz_registro.json`; mirá `node scripts/social/voz-evolutiva.mjs <fecha>`). Las de
+  Chatterbox las prepara `voces.yml` (~10 a 25 min por pieza): escribí la cola temprano. Si no llega, sale Elena.
 - **Voz obligatoria con golpe** (dueño, 07/12/2026): todo reel lleva `"voz"` (si falta, `validate.mjs` lo frena). El
   gancho es golpe (2 a 5 palabras, reacción con ¿ o ¡) + promesa; el golpe va también en `gancho.etiqueta`, sin "¡!".
   `"voz.duo": true` para que la otra voz tire el golpe. Una parada con dato curioso con fuente. Criterio en
