@@ -1,23 +1,32 @@
 import { useEffect, useMemo, useRef, useState } from 'react';
-import type { CircleMarker, Map as LeafletMap } from 'leaflet';
+import type { CircleMarker, LatLngBounds, Map as LeafletMap, Marker } from 'leaflet';
 import 'leaflet/dist/leaflet.css';
 import './MapPage.css';
+import { AbiertoAhora } from '../components/AbiertoAhora';
+import { BookmarkToggle } from '../components/BookmarkToggle';
 import { PageHeading } from '../components/PageHeading';
-import { AGENDA_EVENTS, agendaPath, displayTitle, filterEvents, formatDates } from '../events/agenda';
+import { PhotoScope } from '../components/PhotoScope';
+import { PlanThumb } from '../components/PlanThumb';
+import { AGENDA_EVENTS, agendaPath, displayTitle, filterEvents, formatDates, nextDate } from '../events/agenda';
 import { todayInBuenosAires, type AgendaEvent } from '../events/importer';
+import { momentosDe, type Momento } from '../events/times';
 import { VENUE_COORDS, venueKey } from '../events/venueCoords';
 import { zoneOf, ZONES, type Zone } from '../events/zones';
 import { PLACE_COORDS } from '../places/coords';
+import { abiertoAhora, ahoraEnBA, esFeriado } from '../places/horarios';
 import { PLACES, type Place, PLACE_GROUPS, filterFromQuery, groupOf, type PlaceGroup } from '../places/places';
-import { placeMapUrl, placePath, placePhotoSrc } from '../places/paths';
-import { Link, useRouter } from '../router';
+import { placeImage, placeMapUrl, placePath } from '../places/paths';
+import { Link } from '../router';
+import { useAnnounce } from '../state/AppState';
 import { ESCAPADAS, escapadaPath, tiempoLabel, type Escapada } from '../escapadas/escapadas';
 import { fotoEscapada, gancho } from '../escapadas/foto';
 
-// Mapa interactivo (dueño, 03/12/2026: "la UX del mapa es malísima"): se acerca con dos dedos o la rueda, se arrastra,
-// va a pantalla completa y cada punto abre un pop up con la info. Base de OpenStreetMap (Leaflet); sin pedir ubicación.
+// Mapa interactivo (dueño, 03/12/2026: "la UX del mapa es malísima"; 07/12/2026: "avanzá con todo"). Una fila de
+// capas que es también la leyenda, filtros plegados, puntos agrupados que se abren al acercarse, "Cerca mío" (la
+// ubicación queda en el navegador: no se guarda ni se manda), una hoja con la ficha al tocar un punto y, abajo, la
+// lista de lo que se ve en el mapa. Base de OpenStreetMap (Leaflet) en tonos neutros.
 
-type Layer = 'todo' | 'lugares' | 'agenda';
+type Kind = 'place' | 'escapada' | 'venue';
 type ZoneChip = Zone | 'Escapadas' | 'all';
 
 export interface PlacePin {
@@ -28,7 +37,7 @@ export interface PlacePin {
   zone: string;
   place: Place;
 }
-/** Una sala con todo lo que pasa ahí esta semana (varias actividades en el mismo punto van en un solo pop up). */
+/** Una sala con todo lo que pasa ahí esta semana (varias actividades en el mismo punto van juntas). */
 export interface VenuePin {
   kind: 'venue';
   key: string;
@@ -81,31 +90,22 @@ export function venuePins(events: AgendaEvent[]): VenuePin[] {
   return [...by.values()];
 }
 
-const esc = (s: string) => s.replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' })[c]!);
-
-/** Contenido del pop up (HTML escapado; los links internos los maneja el router). */
-export function popupHtml(pin: Pin, today: string): string {
-  if (pin.kind === 'escapada') {
-    const e = pin.escapada;
-    const src = fotoEscapada(e);
-    const photo = src ? `<img src="${src}" alt="" width="640" height="400">` : '';
-    const href = escapadaPath(e.slug);
-    return `<div class="map-pop">${photo}<p class="map-pop__kind">Escapada · ${esc(tiempoLabel(e.minutos))} en auto · ${e.km} km</p><a class="map-pop__title" href="${href}" data-ev="map_pick" data-ev-type="escapada" data-ev-id="${esc(e.slug)}">${esc(e.nombre)}</a><p>${esc(gancho(e))}</p><p class="map-pop__actions"><a href="${href}">Ver la escapada</a></p></div>`;
+/**
+ * Agrupa los puntos que caen a menos de `cell` píxeles entre sí (grilla en coordenadas de pantalla del zoom actual).
+ * Sin librerías: 400 puntos se agrupan en menos de un milisegundo.
+ */
+export function clusterPins<T extends { lat: number; lng: number }>(pins: readonly T[], project: (lat: number, lng: number) => { x: number; y: number }, cell = 52): T[][] {
+  const by = new Map<string, T[]>();
+  for (const p of pins) {
+    const { x, y } = project(p.lat, p.lng);
+    const k = `${Math.floor(x / cell)},${Math.floor(y / cell)}`;
+    by.set(k, [...(by.get(k) ?? []), p]);
   }
-  if (pin.kind === 'place') {
-    const p = pin.place;
-    const photo = p.photo !== false ? `<img src="${placePhotoSrc(p.id)}" alt="" width="640" height="400">` : '';
-    return `<div class="map-pop">${photo}<p class="map-pop__kind">${esc(p.kind)} · ${esc(p.barrio)}${p.free ? ' · Gratis' : ''}</p><a class="map-pop__title" href="${placePath(p.id)}" data-ev="map_pick" data-ev-type="place" data-ev-id="${esc(p.id)}">${esc(p.name)}</a><p>${esc(p.why)}</p><p class="map-pop__actions"><a href="${placePath(p.id)}">Ver el lugar</a> · <a href="${esc(placeMapUrl(p))}" target="_blank" rel="noopener noreferrer" data-ev="directions_click" data-ev-type="place" data-ev-id="${esc(p.id)}">Cómo llegar</a></p></div>`;
-  }
-  const shown = pin.events.slice(0, 4);
-  const rest = pin.events.length - shown.length;
-  const items = shown
-    .map((e) => `<li><span class="map-pop__kind">${esc(formatDates(e, today))}${e.free === true ? ' · Gratis' : ''}</span><a href="${agendaPath(e.id)}" data-ev="map_pick" data-ev-type="event" data-ev-id="${esc(e.id)}">${esc(displayTitle(e.title))}</a></li>`)
-    .join('');
-  const more = rest > 0 ? `<p class="map-pop__actions"><a href="/agenda">Y ${rest} más en la agenda</a></p>` : '';
-  const count = pin.events.length === 1 ? 'Esta semana' : `${pin.events.length} actividades esta semana`;
-  return `<div class="map-pop"><p class="map-pop__kind">${count}</p><p class="map-pop__title">${esc(pin.venue)}</p><ul>${items}</ul>${more}</div>`;
+  return [...by.values()];
 }
+
+const esc = (s: string) => s.replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' })[c]!);
+const pinName = (p: Pin) => (p.kind === 'place' ? p.place.name : p.kind === 'escapada' ? `Escapada: ${p.escapada.nombre}` : p.venue);
 
 // Encuadre inicial: la ciudad, de Núñez a La Boca y de Liniers al río (los lugares de las afueras quedan a un zoom).
 const CIUDAD: [[number, number], [number, number]] = [
@@ -120,36 +120,138 @@ const STYLE = {
   escapada: { radius: 10, color: '#1d1d1b', weight: 2.5, fillColor: '#ffc21a', fillOpacity: 1 },
 };
 
-/** /mapa: lugares para ir cualquier día y lo que pasa esta semana, en un mapa que se mueve. */
+/** La ficha que sube desde abajo al tocar un punto (antes, un globito chico de Leaflet con HTML armado a mano). */
+export function MapSheet({ pin, today, onClose }: { pin: Pin; today: string; onClose: () => void }) {
+  const external = ' (se abre en otra pestaña)';
+  let body;
+  if (pin.kind === 'place') {
+    const p = pin.place;
+    const img = placeImage(p);
+    body = (
+      <>
+        {img && <img className="map-sheet__img" src={img.src} alt="" width={640} height={400} />}
+        <p className="map-sheet__kind">
+          {p.kind} · {p.barrio}
+          {p.free ? ' · Gratis' : ''} <AbiertoAhora id={p.id} />
+        </p>
+        <h2 className="map-sheet__title">
+          <Link to={placePath(p.id)} data-ev="map_pick" data-ev-type="place" data-ev-id={p.id}>
+            {p.name}
+          </Link>
+        </h2>
+        <p className="map-sheet__text">{p.why}</p>
+        <div className="map-sheet__actions">
+          <Link to={placePath(p.id)} className="btn btn--primary btn--small">
+            Ver el lugar
+          </Link>
+          <a className="btn btn--secondary btn--small" href={placeMapUrl(p)} target="_blank" rel="noopener noreferrer" data-ev="directions_click" data-ev-type="place" data-ev-id={p.id}>
+            Cómo llegar<span className="visually-hidden">{external}</span>
+          </a>
+          <BookmarkToggle kind="lugar" id={p.id} title={p.name} icon />
+        </div>
+      </>
+    );
+  } else if (pin.kind === 'escapada') {
+    const e = pin.escapada;
+    const src = fotoEscapada(e);
+    body = (
+      <>
+        {src && <img className="map-sheet__img" src={src} alt="" width={640} height={400} />}
+        <p className="map-sheet__kind">
+          Escapada · {tiempoLabel(e.minutos)} en auto · {e.km} km
+        </p>
+        <h2 className="map-sheet__title">
+          <Link to={escapadaPath(e.slug)} data-ev="map_pick" data-ev-type="escapada" data-ev-id={e.slug}>
+            {e.nombre}
+          </Link>
+        </h2>
+        <p className="map-sheet__text">{gancho(e)}</p>
+        <div className="map-sheet__actions">
+          <Link to={escapadaPath(e.slug)} className="btn btn--primary btn--small">
+            Ver la escapada
+          </Link>
+        </div>
+      </>
+    );
+  } else {
+    const shown = pin.events.slice(0, 4);
+    const rest = pin.events.length - shown.length;
+    body = (
+      <>
+        <p className="map-sheet__kind">{pin.events.length === 1 ? 'Esta semana' : `${pin.events.length} actividades esta semana`}</p>
+        <h2 className="map-sheet__title">{pin.venue}</h2>
+        <ul className="map-sheet__list">
+          {shown.map((e) => (
+            <li key={e.id}>
+              <Link to={agendaPath(e.id)} data-ev="map_pick" data-ev-type="event" data-ev-id={e.id}>
+                {displayTitle(e.title)}
+              </Link>
+              <span>
+                {formatDates(e, today)}
+                {e.free === true ? ' · Gratis' : ''}
+              </span>
+            </li>
+          ))}
+        </ul>
+        {rest > 0 && (
+          <p className="map-sheet__actions">
+            <Link to="/agenda">Y {rest} más en la agenda</Link>
+          </p>
+        )}
+      </>
+    );
+  }
+  return (
+    <section className="map-sheet" aria-label={pinName(pin)}>
+      <button type="button" className="map-sheet__close" onClick={onClose}>
+        <span aria-hidden="true">×</span>
+        <span className="visually-hidden">Cerrar la ficha</span>
+      </button>
+      {body}
+    </section>
+  );
+}
+
+/** /mapa: lugares para ir cualquier día, escapadas y lo que pasa esta semana, en un mapa que se mueve. */
 export function MapPage({ now }: { now?: Date }) {
   const today = todayInBuenosAires(now ?? new Date());
-  const { navigate } = useRouter();
-  // ?capa=agenda (desde la Agenda) abre directo lo que pasa esta semana.
-  const [layer, setLayer] = useState<Layer>(() => (typeof window !== 'undefined' && new URLSearchParams(window.location.search).get('capa') === 'agenda' ? 'agenda' : 'todo'));
+  const announce = useAnnounce();
+  const search = typeof window === 'undefined' ? '' : window.location.search;
+  // ?capa=agenda (desde la Agenda) abre directo lo que pasa esta semana; ?tipo= (desde Lugares) abre ya filtrado.
+  const capaAgenda = new URLSearchParams(search).get('capa') === 'agenda';
+  const initial = filterFromQuery(search);
+  const [show, setShow] = useState<Record<Kind, boolean>>({ place: !capaAgenda, escapada: !capaAgenda, venue: true });
   const [zone, setZone] = useState<ZoneChip>('all');
-  // ?tipo= (desde Lugares o las páginas por tipo) abre el mapa ya filtrado.
-  const initial = typeof window === 'undefined' ? 'all' : filterFromQuery(window.location.search);
   const [group, setGroup] = useState<PlaceGroup | 'all'>(initial === 'chicos' || initial === 'gratis' ? 'all' : initial);
   const [onlyFree, setOnlyFree] = useState(initial === 'gratis');
   const [kids, setKids] = useState(initial === 'chicos');
+  const [abierto, setAbierto] = useState<Date | null>(null);
+  const [momento, setMomento] = useState<Momento | 'all'>('all');
+  const [filtersOpen, setFiltersOpen] = useState(initial !== 'all');
   const [full, setFull] = useState(false);
+  const [selected, setSelected] = useState<Pin | null>(null);
+  const [inView, setInView] = useState<string[] | null>(null);
   const box = useRef<HTMLDivElement>(null);
   const map = useRef<LeafletMap | null>(null);
-  const markers = useRef<CircleMarker[]>([]);
+  const markers = useRef<Array<CircleMarker | Marker>>([]);
+  const ring = useRef<CircleMarker | null>(null);
+  const me = useRef<CircleMarker | null>(null);
   const [ready, setReady] = useState(false);
+  const [zoom, setZoom] = useState(0);
 
   const places = useMemo(() => placePins(), []);
   const venues = useMemo(() => venuePins(filterEvents(AGENDA_EVENTS, 'week', today)), [today]);
   const escapadas = useMemo(() => escapadaPins(), []);
+  const feriado = abierto ? esFeriado(ahoraEnBA(abierto).fecha) : false;
 
-  const pins: Pin[] = [
-    ...(layer === 'agenda' ? [] : places.filter((p) => (!onlyFree || p.place.free) && (!kids || p.place.kids) && (group === 'all' || groupOf(p.place.kind) === group))),
-    ...(layer === 'agenda' || onlyFree || group !== 'all' ? [] : escapadas.filter((p) => !kids || p.escapada.chicos)),
-    ...(layer === 'lugares' || kids || group !== 'all' ? [] : venues.flatMap((v) => (onlyFree ? (v.events.some((e) => e.free === true) ? [{ ...v, events: v.events.filter((e) => e.free === true) }] : []) : [v]))),
-  ];
-  const nPlaces = pins.filter((p) => p.kind === 'place').length;
-  const nEscapadas = pins.filter((p) => p.kind === 'escapada').length;
-  const nEvents = pins.reduce((n, p) => n + (p.kind === 'venue' ? p.events.length : 0), 0);
+  const placeOk = (p: Place) => (!onlyFree || p.free) && (!kids || p.kids) && (group === 'all' || groupOf(p.kind) === group) && (!abierto || abiertoAhora(p.id, abierto, feriado) === true);
+  const eventOk = (e: AgendaEvent) => (!onlyFree || e.free === true) && (momento === 'all' || momentosDe(e, nextDate(e, today)).includes(momento));
+  const placeList = places.filter((p) => placeOk(p.place));
+  const escapadaList = onlyFree || group !== 'all' || abierto || momento !== 'all' ? [] : escapadas.filter((p) => !kids || p.escapada.chicos);
+  const venueList = kids || group !== 'all' || abierto ? [] : venues.flatMap((v) => (v.events.some(eventOk) ? [{ ...v, events: v.events.filter(eventOk) }] : []));
+  const nEvents = venueList.reduce((n, p) => n + p.events.length, 0);
+  const pins: Pin[] = [...(show.place ? placeList : []), ...(show.escapada ? escapadaList : []), ...(show.venue ? venueList : [])];
+  const nFilters = [group !== 'all', onlyFree, kids, Boolean(abierto), momento !== 'all', zone !== 'all'].filter(Boolean).length;
 
   // Crear el mapa (solo en el navegador).
   useEffect(() => {
@@ -163,7 +265,9 @@ export function MapPage({ now }: { now?: Date }) {
       }).addTo(m);
       m.attributionControl.setPrefix(false);
       m.fitBounds(CIUDAD);
+      m.on('zoomend', () => setZoom(m.getZoom()));
       map.current = m;
+      setZoom(m.getZoom());
       setReady(true);
     });
     return () => {
@@ -173,23 +277,70 @@ export function MapPage({ now }: { now?: Date }) {
     };
   }, []);
 
-  // Marcas: se rehacen cuando cambian los filtros.
+  // Marcas: se rehacen cuando cambian los filtros o el zoom. Los puntos cercanos van juntos en un círculo con el número.
   const pinKey = pins.map((p) => `${p.key}:${p.kind === 'venue' ? p.events.length : 0}`).join('|');
   useEffect(() => {
     const m = map.current;
     if (!ready || !m) return;
     void import('leaflet').then((L) => {
       for (const mk of markers.current) mk.remove();
-      markers.current = pins.map((p) =>
-        L.circleMarker([p.lat, p.lng], { ...STYLE[p.kind], className: `map-dot map-dot--${p.kind}` })
-          .bindPopup(popupHtml(p, today), { maxWidth: 280, minWidth: 220, autoPanPadding: [16, 16] })
-          // Leaflet mete el texto del tooltip como HTML: se escapa (el nombre de la sala viene de fuentes externas).
-          .bindTooltip(esc(p.kind === 'place' ? p.place.name : p.kind === 'escapada' ? `Escapada: ${p.escapada.nombre}` : p.venue), { direction: 'top', offset: [0, -8] })
-          .addTo(m),
-      );
+      const z = m.getZoom();
+      const groups = z >= 16 ? pins.map((p) => [p]) : clusterPins(pins, (lat, lng) => m.project([lat, lng], z));
+      markers.current = groups.map((g) => {
+        if (g.length === 1) {
+          const p = g[0]!;
+          return (
+            L.circleMarker([p.lat, p.lng], { ...STYLE[p.kind], className: `map-dot map-dot--${p.kind}` })
+              .on('click', () => setSelected(p))
+              // Leaflet mete el texto del tooltip como HTML: se escapa (el nombre de la sala viene de fuentes externas).
+              .bindTooltip(esc(pinName(p)), { direction: 'top', offset: [0, -8] })
+              .addTo(m)
+          );
+        }
+        const lead = (['place', 'venue', 'escapada'] as const).reduce((a, k) => (g.filter((p) => p.kind === k).length > g.filter((p) => p.kind === a).length ? k : a), 'place' as Kind);
+        const bounds = L.latLngBounds(g.map((p) => [p.lat, p.lng] as [number, number]));
+        // Solo un número dentro del ícono: nada de texto de afuera.
+        const size = g.length < 10 ? 34 : g.length < 50 ? 40 : 46;
+        return L.marker(bounds.getCenter(), {
+          icon: L.divIcon({ className: `map-cluster map-cluster--${lead}`, html: `<span>${g.length}</span>`, iconSize: [size, size] }),
+          keyboard: true,
+          title: `${g.length} lugares juntos: tocá para acercarte`,
+        })
+          .on('click', () => m.flyToBounds(bounds.pad(0.3), { maxZoom: 17, duration: 0.5 }))
+          .addTo(m);
+      });
     });
     // eslint-disable-next-line react-hooks/exhaustive-deps -- pinKey resume pins
-  }, [ready, pinKey, today]);
+  }, [ready, pinKey, zoom]);
+
+  // Lo que se ve en el mapa: para la lista de abajo. Se actualiza al soltar el mapa.
+  useEffect(() => {
+    const m = map.current;
+    if (!ready || !m) return;
+    const update = () => {
+      const b: LatLngBounds = m.getBounds();
+      setInView(pins.filter((p) => b.contains([p.lat, p.lng])).map((p) => p.key));
+    };
+    update();
+    m.on('moveend', update);
+    return () => {
+      m.off('moveend', update);
+    };
+    // eslint-disable-next-line react-hooks/exhaustive-deps -- pinKey resume pins
+  }, [ready, pinKey]);
+
+  // El punto elegido queda marcado con un anillo y el mapa lo centra.
+  useEffect(() => {
+    const m = map.current;
+    if (!ready || !m) return;
+    void import('leaflet').then((L) => {
+      ring.current?.remove();
+      ring.current = null;
+      if (!selected) return;
+      ring.current = L.circleMarker([selected.lat, selected.lng], { radius: 15, color: '#ff4f1f', weight: 3, fill: false, interactive: false, className: 'map-ring' }).addTo(m);
+      m.panTo([selected.lat, selected.lng], { animate: true });
+    });
+  }, [selected, ready]);
 
   // Zona: el mapa vuela hasta ella.
   useEffect(() => {
@@ -202,7 +353,7 @@ export function MapPage({ now }: { now?: Date }) {
     });
   }, [zone, ready, places, escapadas]);
 
-  // Pantalla completa: el mapa ocupa todo, sin scroll atrás; Esc sale.
+  // Pantalla completa: el mapa ocupa todo, sin scroll atrás; Esc sale (o cierra la ficha primero).
   useEffect(() => {
     document.documentElement.classList.toggle('map-lock', full);
     setTimeout(() => map.current?.invalidateSize(), 50);
@@ -215,83 +366,134 @@ export function MapPage({ now }: { now?: Date }) {
     };
   }, [full]);
 
-  // Los links internos del pop up van por el router (sin recargar la página). Enter sobre un link también dispara click.
+  // "Cerca mío": pide la ubicación una vez, solo al tocar el botón. No se guarda ni se manda a ningún lado.
+  const cercaMio = () => {
+    if (!('geolocation' in navigator)) return announce('Este navegador no comparte la ubicación. Elegí una zona.');
+    navigator.geolocation.getCurrentPosition(
+      ({ coords }) => {
+        const m = map.current;
+        if (!m) return;
+        void import('leaflet').then((L) => {
+          me.current?.remove();
+          me.current = L.circleMarker([coords.latitude, coords.longitude], { radius: 9, color: '#fff', weight: 3, fillColor: '#2563eb', fillOpacity: 1, interactive: false, className: 'map-me' }).addTo(m);
+          m.flyTo([coords.latitude, coords.longitude], 15, { duration: 0.6 });
+        });
+      },
+      () => announce('No pudimos ver dónde estás. Revisá el permiso de ubicación o elegí una zona.'),
+      { enableHighAccuracy: false, timeout: 10000, maximumAge: 60000 },
+    );
+  };
+
   const wrap = useRef<HTMLDivElement>(null);
-  useEffect(() => {
-    const el = wrap.current;
-    if (!el) return;
-    const onClick = (e: MouseEvent) => {
-      const a = e.target instanceof Element ? e.target.closest('a') : null;
-      const href = a?.getAttribute('href');
-      if (a && href?.startsWith('/') && !a.target) {
-        e.preventDefault();
-        setFull(false);
-        navigate(href);
-      }
-    };
-    el.addEventListener('click', onClick);
-    return () => el.removeEventListener('click', onClick);
-  }, [navigate]);
+  const pick = (p: Pin) => {
+    setSelected(p);
+    wrap.current?.scrollIntoView({ block: 'nearest', behavior: 'smooth' });
+  };
 
   const chip = (on: boolean, label: string, onPress: () => void) => (
     <button type="button" className="btn btn--chip" aria-pressed={on} onClick={onPress}>
       {label}
     </button>
   );
+  const layerChip = (k: Kind, label: string, n: number) => (
+    <button type="button" className="btn btn--chip map-layer" aria-pressed={show[k]} onClick={() => setShow((s) => ({ ...s, [k]: !s[k] }))}>
+      <i className={`map-key map-key--${k}`} aria-hidden="true" />
+      {label}
+      <span className="chip-count">{n}</span>
+    </button>
+  );
+
+  const visible = inView ? pins.filter((p) => inView.includes(p.key)) : pins;
+  const listed = visible.slice(0, 12);
 
   return (
     <div className="places map-page">
       <PageHeading title="Mapa de planes en Buenos Aires" />
-      <p className="lead lead--small">Tocá un punto para ver qué es y cómo llegar. Acercate con dos dedos o con la rueda del mouse.</p>
 
-      <div className="quick-audience chip-row" role="group" aria-label="Qué mostrar">
-        {chip(layer === 'todo', 'Todo', () => setLayer('todo'))}
-        {chip(layer === 'lugares', 'Lugares', () => setLayer('lugares'))}
-        {chip(layer === 'agenda', 'Esta semana', () => (setLayer('agenda'), setKids(false), setGroup('all')))}
-        {chip(onlyFree, 'Gratis', () => setOnlyFree((v) => !v))}
-        {layer !== 'agenda' && chip(kids, 'Con chicos', () => setKids((v) => !v))}
+      {/* Capas = leyenda: cada color se prende y se apaga. Los filtros finos van plegados. */}
+      <div className="quick-audience chip-row map-layers" role="group" aria-label="Qué mostrar">
+        <button type="button" className="btn btn--chip" aria-expanded={filtersOpen} aria-controls="map-filtros" onClick={() => setFiltersOpen((v) => !v)}>
+          Filtros{nFilters > 0 ? ` · ${nFilters}` : ''}
+        </button>
+        {layerChip('place', 'Lugares', placeList.length)}
+        {layerChip('venue', 'Esta semana', nEvents)}
+        {layerChip('escapada', 'Escapadas', escapadaList.length)}
       </div>
-      {layer !== 'agenda' && (
+      <div id="map-filtros" className="map-filters" hidden={!filtersOpen}>
+        <div className="quick-audience chip-row" role="group" aria-label="Cómo">
+          {chip(onlyFree, 'Gratis', () => setOnlyFree((v) => !v))}
+          {chip(kids, 'Con chicos', () => setKids((v) => !v))}
+          {chip(Boolean(abierto), 'Abierto ahora', () => setAbierto((v) => (v ? null : (now ?? new Date()))))}
+          {chip(momento === 'tarde', 'De tarde', () => setMomento((v) => (v === 'tarde' ? 'all' : 'tarde')))}
+          {chip(momento === 'noche', 'De noche', () => setMomento((v) => (v === 'noche' ? 'all' : 'noche')))}
+        </div>
         <div className="quick-audience chip-row" role="group" aria-label="Tipo de lugar">
           {chip(group === 'all', 'Todos los tipos', () => setGroup('all'))}
           {PLACE_GROUPS.map((g) => (
             <span key={g.id}>{chip(group === g.id, g.label, () => setGroup(g.id))}</span>
           ))}
         </div>
-      )}
-      <div className="quick-audience chip-row" role="group" aria-label="Zona">
-        {chip(zone === 'all', 'Toda la ciudad', () => setZone('all'))}
-        {ZONES.map((z) => (
-          <span key={z}>{chip(zone === z, ZONE_LABEL[z], () => setZone(z))}</span>
-        ))}
-        {chip(zone === 'Escapadas', 'Escapadas', () => setZone('Escapadas'))}
+        <div className="quick-audience chip-row" role="group" aria-label="Zona">
+          {chip(zone === 'all', 'Toda la ciudad', () => setZone('all'))}
+          {ZONES.map((z) => (
+            <span key={z}>{chip(zone === z, ZONE_LABEL[z], () => setZone(z))}</span>
+          ))}
+          {chip(zone === 'Escapadas', 'Escapadas', () => setZone('Escapadas'))}
+        </div>
+        {abierto && <p className="section-hint">“Abierto ahora” muestra solo lugares con horario confirmado en su fuente y calles para recorrer de 8 a 21.</p>}
       </div>
 
       <div ref={wrap} className={`map-wrap${full ? ' is-full' : ''}`}>
-        <div ref={box} className="map-canvas" role="region" aria-label={`Mapa: ${nPlaces} lugares, ${nEscapadas} escapadas y ${nEvents} actividades de esta semana`} />
+        <div
+          ref={box}
+          className="map-canvas"
+          role="region"
+          aria-label={`Mapa: ${show.place ? placeList.length : 0} lugares, ${show.escapada ? escapadaList.length : 0} escapadas y ${show.venue ? nEvents : 0} actividades de esta semana`}
+        />
         <button type="button" className="btn btn--secondary map-full-btn" onClick={() => setFull((v) => !v)} aria-pressed={full}>
           {full ? 'Cerrar' : 'Pantalla completa'}
         </button>
-        <p className="map-legend" aria-hidden="true">
-          {layer !== 'agenda' && (
-            <span>
-              <i className="map-key map-key--place" /> {nPlaces} lugares
-            </span>
-          )}
-          {nEscapadas > 0 && (
-            <span>
-              <i className="map-key map-key--escapada" /> {nEscapadas} escapadas
-            </span>
-          )}
-          {layer !== 'lugares' && !kids && group === 'all' && (
-            <span>
-              <i className="map-key map-key--venue" /> {nEvents} actividades esta semana
-            </span>
-          )}
-        </p>
+        <button type="button" className="map-me-btn" onClick={cercaMio} data-ev="filter" data-ev-id="cerca_mio">
+          <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" aria-hidden="true" focusable="false">
+            <circle cx="12" cy="12" r="4" />
+            <path d="M12 2v3M12 19v3M2 12h3M19 12h3" />
+          </svg>
+          Cerca mío
+        </button>
+        {selected && <MapSheet pin={selected} today={today} onClose={() => setSelected(null)} />}
       </div>
 
-      {/* Para lectores de pantalla y teclado: lo mismo que el mapa, como links. */}
+      {/* Lo que se ve en el mapa, como lista: se toca y el mapa lo marca. También sirve sin mapa (teclado y lectores). */}
+      <section className="map-list" aria-labelledby="map-list-title">
+        <h2 id="map-list-title" className="section-title">
+          En esta parte del mapa <span className="section-count">{visible.length}</span>
+        </h2>
+        {visible.length === 0 ? (
+          <p>No hay nada con esos filtros en esta parte del mapa. Alejate o sacá algún filtro.</p>
+        ) : (
+          <PhotoScope key={listed.map((p) => p.key).join('|')}>
+            <ul className="city-list">
+              {listed.map((p) => (
+                <li key={p.key}>
+                  <button type="button" className="city-item map-list__item" aria-pressed={selected?.key === p.key} onClick={() => pick(p)}>
+                    {p.kind === 'place' ? (
+                      <PlanThumb id={p.place.id} clave={p.place.kind} own={placeImage(p.place)} />
+                    ) : (
+                      <i className={`map-key map-key--${p.kind} map-list__dot`} aria-hidden="true" />
+                    )}
+                    <span className="city-when">{p.kind === 'place' ? p.place.kind : p.kind === 'escapada' ? `Escapada · ${tiempoLabel(p.escapada.minutos)}` : p.events.length === 1 ? 'Esta semana' : `${p.events.length} actividades`}</span>
+                    <span className="city-title">{p.kind === 'place' ? p.place.name : p.kind === 'escapada' ? p.escapada.nombre : p.venue}</span>
+                    <span className="city-where">{p.kind === 'place' ? p.place.barrio : p.kind === 'escapada' ? p.escapada.partido : displayTitle(p.events[0]!.title)}</span>
+                  </button>
+                </li>
+              ))}
+            </ul>
+            {visible.length > listed.length && <p className="section-hint">Acercá el mapa para ver los otros {visible.length - listed.length}.</p>}
+          </PhotoScope>
+        )}
+      </section>
+
+      {/* Para lectores de pantalla y buscadores: todo lo del mapa, como links. */}
       <ul className="visually-hidden">
         {pins.map((p) =>
           p.kind === 'place' ? (

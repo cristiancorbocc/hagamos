@@ -5,7 +5,7 @@ import { existsSync, statSync } from 'node:fs';
 import { EscapadasPage, comoLlegarUrl, escapadaWhatsapp, fotoEscapada, pasaFiltro, vecinas } from '../pages/EscapadasPage';
 import { ESCAPADA_PHOTOS } from './photos';
 import { fotoIlustrativa } from './foto';
-import { escapadaPins, popupHtml } from '../pages/MapPage';
+import { escapadaPins, MapSheet } from '../pages/MapPage';
 import { PLACES } from '../places/places';
 import { seoPages } from '../seo/meta';
 import { ESCAPADAS, escapadaFaq, tiempoLabel } from './escapadas';
@@ -103,9 +103,13 @@ describe('escapadas', () => {
     const pins = escapadaPins();
     expect(pins).toHaveLength(ESCAPADAS.length);
     const lobos = pins.find((p) => p.escapada.slug === 'lobos')!;
-    const html = popupHtml(lobos, '2026-12-05');
-    expect(html).toContain('Escapada ·');
-    expect(html).toContain('href="/escapadas/lobos"');
+    const { container } = render(
+      <RouterProvider>
+        <MapSheet pin={lobos} today="2026-12-05" onClose={() => undefined} />
+      </RouterProvider>,
+    );
+    expect(container.textContent).toContain('Escapada ·');
+    expect(container.querySelector('a[href="/escapadas/lobos"]')).not.toBeNull();
   });
 
   it('la foto que no es del lugar se avisa como ilustrativa', () => {

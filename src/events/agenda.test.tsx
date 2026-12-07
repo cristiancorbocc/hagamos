@@ -3,7 +3,7 @@ import userEvent from '@testing-library/user-event';
 import { afterEach, describe, expect, it } from 'vitest';
 import { AgendaPage } from '../pages/AgendaPage';
 import { RouterProvider } from '../router';
-import { calendarDays, filterEvents, nextDayWithEvents, filterRange, formatDates, formatDayList, mapsUrl, parseWhen, whenQuery, whenRange } from './agenda';
+import { calendarDays, filterEvents, nextDayWithEvents, filterRange, formatDates, formatDayList, mapsUrl, parseWhen, proximasFunciones, whenQuery, whenRange } from './agenda';
 import type { AgendaEvent } from './importer';
 
 const base: Omit<AgendaEvent, 'id' | 'title' | 'start' | 'end'> = {
@@ -223,5 +223,14 @@ describe('próximo día con actividades', () => {
     expect(nextDayWithEvents(events, '2026-12-10', '2026-12-04')).toEqual({ iso: '2026-12-12', count: 1 });
     expect(nextDayWithEvents(events, 'today', '2026-12-04', (e) => e.free === true)).toEqual({ iso: '2026-12-10', count: 1 });
     expect(nextDayWithEvents(events, '2026-12-12', '2026-12-04')).toBeNull();
+  });
+});
+
+describe('proximasFunciones', () => {
+  it('lista los próximos días de la semana con función, hasta el final', () => {
+    const ev = { ...base, id: 'x', title: 'X', start: '2026-12-01', end: '2026-12-20' } as AgendaEvent;
+    expect(proximasFunciones({ ...ev, weekdays: [4, 5] }, '2026-12-07', 3)).toEqual(['2026-12-10', '2026-12-11', '2026-12-17']);
+    expect(proximasFunciones({ ...ev, days: ['2026-12-01', '2026-12-09'] }, '2026-12-07')).toEqual(['2026-12-09']);
+    expect(proximasFunciones(ev, '2026-12-07')).toEqual([]);
   });
 });

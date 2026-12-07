@@ -139,6 +139,10 @@ export function HomePage() {
             <Link to="/agenda/hoy" className="btn btn--chip">
               Hoy
             </Link>
+            {/* Hoy a la noche (07/12/2026): la agenda de hoy con el filtro “De noche” ya puesto. */}
+            <Link to="/agenda?cuando=hoy&momento=noche" className="btn btn--chip">
+              Hoy a la noche
+            </Link>
             <Link to={`/agenda?fecha=${addDays(today, 1)}`} className="btn btn--chip">
               Mañana
             </Link>

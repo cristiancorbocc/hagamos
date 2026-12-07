@@ -30,12 +30,13 @@ Horas de Buenos Aires (UTC−3).
 
 ## Cambios recientes (lo último arriba)
 
+- 07/12 (dueño: "Avanzá con todo"): **6.ª tanda de UI**: mapa nuevo (agrupado, Cerca mío, hoja, lista sincronizada),
+  búsqueda con intención, próximas funciones, mandar lista, destacado de la semana. Detalle en `DECISIONS.md`.
 - 07/12 tarde (dueño: "¿por qué no salió ningún contenido así?"): **los videos no se rearmaban**. El robot arma el video
   una sola vez; si la pieza cambiaba (o sumaba voz) después, salía el viejo, y con el mismo nombre el sitio ya servía el
   viejo. Ahora el sello lleva la huella del guion (`needsVideo` rehace) y `publish.mjs` espera el tamaño nuevo. Las 4
   piezas de video que quedaban hoy (15:30, 18:30, 20:30, 22:00) tienen voz con golpe y dúo y se rearman solas.
   YouTube anda: 23 Shorts públicos en @CheHagamos, 4 hoy; sube un día después (top 5 de ayer, decisión del 05/12).
-
 - 07/12 (dueño, benchmark de 3 reels: "que la voz en off no sea chata"): **golpe + promesa, dúo y voz obligatoria**.
   El gancho abre con un golpe de 2 a 5 palabras que la voz dice solo (+18 Hz, +14 %, 250 ms de aire), gigante en
   pantalla desde el cuadro 0 (`gancho.etiqueta`); `voz.duo` lo tira Tomás y responde Elena. Hallazgo: **ningún reel
@@ -47,12 +48,6 @@ Horas de Buenos Aires (UTC−3).
   de exploración sin fecha), comparación en `content/social/reels-prueba.md`. **Respuestas** también en Facebook,
   YouTube y Threads (antes solo Instagram; Threads baja sus comentarios a `datos/threads.json`). Plan de vistas
   aprobado y pasado al SMM y al director creativo.
-- 07/12 (dueño: "UI 1, 2, 3… 5 aprobado; diseño todo aprobado"): **5.ª tanda**. "Abierto ahora" también como etiqueta en
-  las tarjetas de lugar (solo con horario confirmado); agenda con "Seguir donde estabas" (zona, Gratis y momento, solo
-  en el dispositivo, nunca se aplica solo); escapada con "Agendar el día" (ida 9 h y vuelta 18 h sugeridas); placas
-  con ícono de categoría; franja blanca de filtros en Lugares y Escapadas; portada en compu con "Esta semana" y el
-  clima lado a lado. No se hizo: deslizar para guardar (choca con las filas deslizables) ni días vacíos tachados
-  (siempre hay algo). Pendiente: galería de 2–3 fotos por lugar (pide bajar y mirar fotos de Commons).
 - 07/12: **diseño editorial y páginas cortas** (naranja solo en acciones, Tarde/Noche, Guardar con Deshacer, tarjetas
   horizontales; Palermo 39 → 7 pantallas). `DECISIONS.md`.
 - 07/12: **UI del celular**, 1.ª y 2.ª tanda (fechas cortas, tarjeta compacta, pestaña "Ideas"): `DECISIONS.md`.

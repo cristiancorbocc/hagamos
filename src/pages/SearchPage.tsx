@@ -3,7 +3,8 @@ import { trackEvent } from '../analytics/analytics';
 import { postPath, visiblePosts } from '../blog/posts';
 import { PageHeading } from '../components/PageHeading';
 import { ideaPath } from '../domain/share';
-import { AGENDA_EVENTS, agendaPath, displayTitle, filterEvents, formatDates, sortByNext } from '../events/agenda';
+import { AGENDA_EVENTS, agendaPath, displayTitle, filterEvents, formatDates, occursBetween, sortByNext, whenRange } from '../events/agenda';
+import { momentosDe } from '../events/times';
 import { todayInBuenosAires } from '../events/importer';
 import { PLACES, placePath } from '../places/places';
 import { placeImage } from '../places/paths';
@@ -56,24 +57,63 @@ interface Group {
   items: Array<{ to: string; label: string; meta: string; thumb?: { id: string; clave: string; own: CardImage | null } }>;
 }
 
+/**
+ * Palabras que son filtros, no texto (dueño, 07/12/2026): “teatro gratis”, “museos con chicos”, “jazz hoy”,
+ * “bares a la noche”. Se sacan de la búsqueda y se aplican como filtro; además se ofrece el atajo a la agenda.
+ */
+const INTENT: Array<{ re: RegExp; key: 'gratis' | 'chicos' | 'hoy' | 'finde' | 'noche' }> = [
+  { re: /\bgratis\b|\bgratuit[oa]s?\b|\bsin pagar\b/, key: 'gratis' },
+  { re: /\bcon (los |las )?(chicos|niñ[oa]s|nenes|hijos)\b|\bpara (chicos|niñ[oa]s)\b|\ben familia\b/, key: 'chicos' },
+  { re: /\b(fin de semana|finde)\b/, key: 'finde' },
+  { re: /\b(a la |de |esta )?noche\b/, key: 'noche' },
+  { re: /\bhoy\b/, key: 'hoy' },
+];
+export function parseIntent(q: string) {
+  let rest = q.toLowerCase();
+  const on = new Set<(typeof INTENT)[number]['key']>();
+  for (const i of INTENT) {
+    if (i.re.test(rest)) {
+      on.add(i.key);
+      rest = rest.replace(i.re, ' ');
+    }
+  }
+  return { rest: rest.replace(/\s+/g, ' ').trim(), on };
+}
+export const ATAJOS: Record<string, { to: string; label: string }> = {
+  gratis: { to: '/agenda/gratis', label: 'Todo lo gratis de la agenda' },
+  chicos: { to: '/familia', label: 'Planes con chicos' },
+  hoy: { to: '/agenda/hoy', label: 'Todo lo de hoy' },
+  finde: { to: '/agenda/este-finde', label: 'Todo lo de este finde' },
+  noche: { to: '/agenda?cuando=hoy&momento=noche', label: 'Hoy a la noche' },
+};
+
 /** Busca en lugares, guías, planes y la agenda de los próximos 90 días. */
-export function searchSite(q: string, missions: ReadonlyArray<{ id: string; title: string; hook: string; published: boolean }>, today: string): Group[] {
-  const places = PLACES.filter((p) => matches(q, p.name, p.barrio, p.kind, p.why, p.zone)).map((p) => ({
+export function searchSite(raw: string, missions: ReadonlyArray<{ id: string; title: string; hook: string; published: boolean }>, today: string): Group[] {
+  const { rest, on } = parseIntent(raw);
+  // Solo filtros (“gratis hoy”): se busca todo lo que cumple. Con texto: el texto y los filtros.
+  const q = rest.length > 1 ? rest : on.size ? '__todo__' : raw;
+  const all = q === '__todo__';
+  const hit = (...f: Array<string | undefined>) => all || matches(q, ...f);
+  const placeOk = (p: (typeof PLACES)[number]) => (!on.has('gratis') || p.free) && (!on.has('chicos') || p.kids) && !on.has('hoy') && !on.has('finde') && !on.has('noche');
+  const [from, to] = on.has('hoy') || on.has('noche') ? [today, today] : on.has('finde') ? whenRange('weekend', today) : [today, '9999'];
+  const eventOk = (e: (typeof AGENDA_EVENTS)[number]) =>
+    (!on.has('gratis') || e.free === true) && (!on.has('chicos') || e.category === 'Infantil') && occursBetween(e, from, to) && (!on.has('noche') || momentosDe(e, today).includes('noche'));
+  const places = PLACES.filter((p) => placeOk(p) && hit(p.name, p.barrio, p.kind, p.why, p.zone)).map((p) => ({
     to: placePath(p.id),
     label: p.name,
     meta: `${p.kind} · ${p.barrio}`,
     thumb: { id: p.id, clave: p.kind, own: placeImage(p) },
   }));
-  const guides = visiblePosts(false).filter((p) => matches(q, p.title, p.description, p.query)).map((p) => ({
+  const guides = (on.size ? [] : visiblePosts(false).filter((p) => matches(q, p.title, p.description, p.query))).map((p) => ({
     to: postPath(p.slug),
     label: p.title,
     meta: 'Guía',
   }));
   const plans = missions
-    .filter((m) => m.published && matches(q, m.title, m.hook))
+    .filter((m) => m.published && !on.size && matches(q, m.title, m.hook))
     .map((m) => ({ to: ideaPath(m.id), label: m.title, meta: 'Plan' }));
   const events = sortByNext(
-    filterEvents(AGENDA_EVENTS, 'all', today).filter((e) => matches(q, e.title, e.venue, e.barrio, e.category, e.description)),
+    filterEvents(AGENDA_EVENTS, 'all', today).filter((e) => eventOk(e) && hit(e.title, e.venue, e.barrio, e.category, e.description)),
     today,
   ).map((e) => ({
     to: agendaPath(e.id),
@@ -142,6 +182,15 @@ export function SearchPage() {
       {q.trim().length > 1 && (
         <p className="filter-result" role="status">
           {total === 0 ? 'No encontramos nada con esas palabras. Probá con menos palabras o con un barrio.' : `${total} resultados`}
+        </p>
+      )}
+      {q.trim().length > 1 && parseIntent(q).on.size > 0 && (
+        <p className="when-links">
+          {[...parseIntent(q).on].map((k) => (
+            <Link key={k} to={ATAJOS[k]!.to} className="btn btn--chip" data-ev="site_search" data-ev-label={`atajo_${k}`}>
+              {ATAJOS[k]!.label} →
+            </Link>
+          ))}
         </p>
       )}
       {/* Lugares y agenda con miniatura (dueño, 07/12/2026): se reconocen de un vistazo. Fotos sin repetir por búsqueda. */}

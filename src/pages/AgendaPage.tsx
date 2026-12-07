@@ -54,6 +54,32 @@ function emptyLabel(when: When): string {
 const onAgendaUrl = () => typeof window !== 'undefined' && window.location.pathname.startsWith('/agenda');
 const urlParams = () => new URLSearchParams(onAgendaUrl() ? window.location.search : '');
 
+/**
+ * Destacado de la semana (dueño, 07/12/2026): una foto grande arriba de la agenda sin filtros. Solo una actividad con
+ * foto propia de su sala (nunca ilustrativa), la más próxima de la semana.
+ */
+function Destacado({ events, today }: { events: readonly AgendaEvent[]; today: string }) {
+  const e = sortByNext(filterEvents(events, 'week', today), today).find((x) => {
+    const p = eventPhoto(x, AGENDA_EVENTS);
+    return p && !p.illustrative;
+  });
+  const photo = useCardImage(e?.id ?? 'destacado', e?.category ?? 'Otros', e ? eventPhoto(e, AGENDA_EVENTS) : null);
+  if (!e || !photo || photo.illustrative) return null;
+  return (
+    <Link to={agendaPath(e.id)} className="photo-tile agenda-destacado" data-ev="select_content" data-ev-type="event" data-ev-id={e.id} data-ev-label="destacado">
+      <img src={photo.src} alt="" width={640} height={400} loading="lazy" decoding="async" />
+      <span className="photo-tile-text">
+        <span className="agenda-destacado__kicker">Destacado de la semana</span>
+        <strong>{displayTitle(e.title)}</strong>
+        <span>
+          {formatDates(e, today)}
+          {e.venue ? ` · ${e.venue}` : ''}
+        </span>
+      </span>
+    </Link>
+  );
+}
+
 function EventCard({
   event: e,
   today,
@@ -548,6 +574,9 @@ export function AgendaPage({ events = AGENDA_EVENTS, now, fixedCategory, landing
 
           {/* Cada combinación de filtros es una pantalla nueva: sus fotos de referencia no se repiten entre sí. */}
           <PhotoScope key={`${filterKey}|${query}`}>
+          {/* Al cambiar de día o de filtro, la lista aparece con un fundido corto (sin movimiento si se pidió). */}
+          <div className="agenda-results">
+          {!fixedCategory && !landing && !narrowed && visible.length > 3 && <Destacado events={scoped} today={today} />}
           {visible.length === 0 ? (
             <div className="empty-results">
               <div className="notice notice--info">
@@ -626,6 +655,7 @@ export function AgendaPage({ events = AGENDA_EVENTS, now, fixedCategory, landing
               );
             })
           )}
+          </div>
           </PhotoScope>
         </>
       )}

@@ -1,7 +1,7 @@
 import { describe, expect, it } from 'vitest';
 import { fireEvent, render, screen } from '@testing-library/react';
 import { matchRoute, RouterProvider } from '../router';
-import { eventCoords, MapPage, placePins, popupHtml, venuePins } from '../pages/MapPage';
+import { clusterPins, eventCoords, MapPage, MapSheet, placePins, venuePins } from '../pages/MapPage';
 import { AGENDA_EVENTS } from '../events/agenda';
 import { VENUE_COORDS, venueKey } from '../events/venueCoords';
 import { PLACE_COORDS } from './coords';
@@ -51,8 +51,17 @@ describe('mapa', () => {
     expect(screen.getByRole('heading', { level: 1 })).toHaveTextContent('Mapa de planes en Buenos Aires');
     expect(screen.getByRole('region', { name: /Mapa: \d+ lugares, \d+ escapadas y \d+ actividades/ })).toBeInTheDocument();
     expect(screen.getByRole('link', { name: 'Caminito' })).toBeInTheDocument();
-    fireEvent.click(screen.getByRole('button', { name: 'Lugares' }));
-    expect(screen.getByRole('button', { name: 'Lugares' })).toHaveAttribute('aria-pressed', 'true');
+    // Capas = leyenda: “Lugares” arranca prendida y se apaga con un toque.
+    const lugares = screen.getByRole('button', { name: /^Lugares\s*\d+$/ });
+    expect(lugares).toHaveAttribute('aria-pressed', 'true');
+    fireEvent.click(lugares);
+    expect(lugares).toHaveAttribute('aria-pressed', 'false');
+    expect(screen.getByRole('region', { name: /Mapa: 0 lugares/ })).toBeInTheDocument();
+    // Los filtros finos están plegados.
+    const filtros = screen.getByRole('button', { name: 'Filtros' });
+    expect(filtros).toHaveAttribute('aria-expanded', 'false');
+    fireEvent.click(filtros);
+    expect(screen.getByRole('button', { name: 'De noche' })).toBeInTheDocument();
     fireEvent.click(screen.getByRole('button', { name: 'Pantalla completa' }));
     expect(document.documentElement).toHaveClass('map-lock');
     fireEvent.click(screen.getByRole('button', { name: 'Cerrar' }));
@@ -68,19 +77,35 @@ describe('mapa', () => {
     );
     const n = PLACES.filter((p) => groupOf(p.kind) === 'comer' && PLACE_COORDS[p.id]).length;
     expect(screen.getByRole('region', { name: `Mapa: ${n} lugares, 0 escapadas y 0 actividades de esta semana` })).toBeInTheDocument();
+    // Con un filtro que llega en la dirección, el panel de filtros arranca abierto.
     expect(screen.getByRole('button', { name: 'Comer' })).toHaveAttribute('aria-pressed', 'true');
     fireEvent.click(screen.getByRole('button', { name: 'Todos los tipos' }));
     expect(screen.getByRole('region', { name: /Mapa: \d+ lugares, \d+ escapadas y [1-9]\d* actividades/ })).toBeInTheDocument();
     window.history.replaceState({}, '', '/');
   });
 
-  it('el pop up de un lugar trae foto, cómo llegar y texto escapado', () => {
+  it('la ficha de un lugar trae cómo llegar, guardar y el texto tal cual (sin HTML)', () => {
     const caminito = placePins().find((p) => p.place.id === 'caminito')!;
-    const html = popupHtml(caminito, '2026-12-03');
-    expect(html).toContain('Cómo llegar');
-    expect(html).toContain('data-ev="map_pick"');
     const raro = { ...caminito, place: { ...caminito.place, name: '<b>x</b> & "y"' } };
-    expect(popupHtml(raro, '2026-12-03')).toContain('&lt;b&gt;x&lt;/b&gt; &amp; &quot;y&quot;');
+    render(
+      <RouterProvider>
+        <MapSheet pin={raro} today="2026-12-03" onClose={() => undefined} />
+      </RouterProvider>,
+    );
+    expect(screen.getByRole('link', { name: /Cómo llegar/ })).toHaveAttribute('target', '_blank');
+    expect(screen.getByRole('heading', { level: 2 })).toHaveTextContent('<b>x</b> & "y"');
+    expect(screen.getByRole('link', { name: '<b>x</b> & "y"' })).toHaveAttribute('data-ev', 'map_pick');
+    expect(screen.getByRole('button', { name: 'Cerrar la ficha' })).toBeInTheDocument();
+  });
+
+  it('los puntos cercanos se agrupan y los lejanos no', () => {
+    const pts = [
+      { lat: 0, lng: 0 },
+      { lat: 0, lng: 10 },
+      { lat: 0, lng: 200 },
+    ];
+    const groups = clusterPins(pts, (lat, lng) => ({ x: lng, y: lat }));
+    expect(groups.map((g) => g.length).sort()).toEqual([1, 2]);
   });
 
   it('las actividades sin coordenadas usan las de su sala y van agrupadas por punto', () => {
@@ -93,7 +118,12 @@ describe('mapa', () => {
     const pins = venuePins([a, b, c]);
     expect(pins).toHaveLength(1);
     expect(pins[0]!.events.map((e) => e.id)).toEqual(['a', 'b']);
-    expect(popupHtml(pins[0]!, '2026-12-03')).toContain('2 actividades esta semana');
+    render(
+      <RouterProvider>
+        <MapSheet pin={pins[0]!} today="2026-12-03" onClose={() => undefined} />
+      </RouterProvider>,
+    );
+    expect(screen.getByText('2 actividades esta semana')).toBeInTheDocument();
   });
 
   it('las salas con coordenadas caen en el área metropolitana', () => {

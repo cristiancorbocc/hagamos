@@ -8,6 +8,7 @@ import { ideaPath } from '../domain/share';
 import { Link } from '../router';
 import { useAppState } from '../state/AppState';
 import { AGENDA_EVENTS, agendaPath, displayTitle, filterEvents, formatDates } from '../events/agenda';
+import { SITE_URL } from '../config/site';
 import { todayInBuenosAires } from '../events/importer';
 import { PLACES } from '../places/places';
 import { placePath } from '../places/paths';
@@ -38,6 +39,12 @@ export function SavedPage() {
     { titulo: 'Este finde', lista: finde.proximas.filter((e) => !hoy.has(e.id) && fin.has(e.id)) },
     { titulo: 'Más adelante', lista: finde.proximas.filter((e) => !hoy.has(e.id) && !fin.has(e.id)) },
   ].filter((g) => g.lista.length > 0);
+  // Mandar la lista al grupo (07/12/2026): lo que viene y los lugares, con su link, en un solo mensaje.
+  const lineas = [
+    ...finde.proximas.slice(0, 8).map((e) => `• ${displayTitle(e.title)} (${formatDates(e, today)}): ${SITE_URL}${agendaPath(e.id)}`),
+    ...finde.lugares.slice(0, 6).map((p) => `• ${p.name}, ${p.barrio}: ${SITE_URL}${placePath(p.id)}`),
+  ];
+  const listaUrl = lineas.length ? `https://wa.me/?text=${encodeURIComponent(`Che, ¿hacemos algo de esto?\n${lineas.join('\n')}`)}` : null;
   const [active, setActive] = useState<ItemStatus>('saved');
   const tabRefs = useRef<Array<HTMLButtonElement | null>>([]);
 
@@ -72,6 +79,13 @@ export function SavedPage() {
           </p>
         ) : (
           <>
+            {listaUrl && (
+              <p className="saved-share">
+                <a className="btn btn--primary" href={listaUrl} target="_blank" rel="noopener noreferrer" data-ev="share" data-ev-type="list" data-ev-label="whatsapp_lista">
+                  Mandar mi lista al grupo<span className="visually-hidden"> por WhatsApp (se abre en otra pestaña)</span>
+                </a>
+              </p>
+            )}
             {grupos.map((g) => (
               <div key={g.titulo}>
                 <h3>{g.titulo}</h3>

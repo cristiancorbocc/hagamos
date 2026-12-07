@@ -4160,3 +4160,63 @@ html:has(.quick-actions:not([hidden])) .to-top {
     grid-template-columns: 1fr;
   }
 }
+
+/* Próximas funciones en la ficha: fechas en píldoras chicas. */
+.funciones {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin: 4px 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+.funciones li {
+  padding: 3px 10px;
+  border-radius: 999px;
+  background: var(--surface-muted);
+  font-size: 0.875rem;
+}
+
+/* Destacado de la semana: una foto grande con el título encima. */
+.agenda-destacado {
+  display: block;
+  margin: var(--s4) 0 var(--s2);
+  border-radius: var(--r-card);
+  overflow: hidden;
+}
+
+.agenda-destacado img {
+  aspect-ratio: 16 / 9;
+}
+
+.agenda-destacado strong {
+  font-size: 1.375rem;
+}
+
+.agenda-destacado__kicker {
+  font-size: 0.75rem;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .agenda-results {
+    animation: aparecer 220ms var(--ease);
+  }
+}
+
+@keyframes aparecer {
+  from {
+    opacity: 0.2;
+  }
+}
+
+/* Títulos de página un punto más compactos en el celular. */
+@media (max-width: 767px) {
+  h1 {
+    font-size: 1.875rem;
+    line-height: 1.08;
+  }
+}

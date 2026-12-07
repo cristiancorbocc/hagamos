@@ -1,5 +1,16 @@
 # DECISIONS — MVP local HAGAMOS (2026-11-10)
 
+## 6.ª tanda: mapa nuevo, búsqueda con intención y destacado (07/12/2026, dueño: "Avanzá con todo")
+
+- Mapa: agrupado propio por grilla de píxeles (`clusterPins`, sin dependencia nueva), hoja en React (`MapSheet`) en
+  lugar del pop up HTML de Leaflet (menos HTML crudo), mapa base gris con filtro CSS (invertido en oscuro), lista
+  sincronizada con lo que se ve y filtros plegados.
+- "Cerca mío": `Permissions-Policy: geolocation=(self)` (antes `()`); la posición se usa solo para centrar el mapa,
+  no se guarda ni se manda a ningún lado.
+- Búsqueda: "hoy", "gratis", "con chicos", "finde" y "noche" se leen como filtros y suman atajos a sus páginas.
+- "Hoy a la noche" es un chip fijo (no aparece solo después de las 18) para que el HTML pre-armado sea el mismo.
+- Destacado de la semana: la actividad más próxima con foto propia; si no hay, no se muestra.
+
 ## Redes: golpe + promesa, dúo de voces y ningún video sin voz (07/12/2026, dueño)
 - Benchmark de 3 reels que pasó el dueño ("que la voz en off no sea chata sino que traiga cierta exclamación"): abren
   con 2 a 5 palabras de reacción en pantalla y en voz desde el segundo 0, con mucho más movimiento de tono que Elena.

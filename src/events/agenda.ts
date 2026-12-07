@@ -322,3 +322,17 @@ export function mapsUrl(e: Pick<AgendaEvent, 'lat' | 'lng' | 'address' | 'venue'
  * o a una categoría tiene que pasar por acá (07/12/2026: entre las 0 y la importación de las 03:30 quedaban links rotos).
  */
 export const vigente = (e: AgendaEvent, today: string) => inWindow(e, today) && occursBetween(e, today, e.end);
+
+/**
+ * Próximas funciones (dueño, 07/12/2026: “Otras funciones” en la ficha): hasta `max` fechas desde hoy de lo que va en
+ * días sueltos o en días de la semana. Lo que va todos los días de corrido no lleva lista (ya dice “hasta el …”).
+ */
+export function proximasFunciones(e: AgendaEvent, today: string, max = 6): string[] {
+  if (e.days) return e.days.filter((d) => d >= today).slice(0, max);
+  if (!e.weekdays) return [];
+  const out: string[] = [];
+  for (let d = e.start > today ? e.start : today; d <= e.end && out.length < max; d = addDays(d, 1)) {
+    if (e.weekdays.includes(fromIso(d).getUTCDay())) out.push(d);
+  }
+  return out;
+}

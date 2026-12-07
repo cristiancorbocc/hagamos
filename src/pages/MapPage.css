@@ -6,7 +6,7 @@
 
 .map-canvas {
   height: min(72vh, 720px);
-  min-height: 420px;
+  min-height: 380px;
   border-radius: var(--r-card);
   border: 1px solid var(--border);
   background: #f2efe9;
@@ -45,29 +45,6 @@ html.map-lock body {
   top: max(10px, env(safe-area-inset-top));
 }
 
-.map-legend {
-  position: absolute;
-  left: 10px;
-  bottom: 22px;
-  z-index: 1000;
-  display: flex;
-  flex-wrap: wrap;
-  gap: 4px 12px;
-  margin: 0;
-  padding: 6px 10px;
-  border-radius: 999px;
-  background: rgb(255 255 255 / 0.92);
-  box-shadow: 0 1px 6px rgb(0 0 0 / 0.15);
-  font-size: 0.8125rem;
-  font-weight: 600;
-  color: #1d1d1b;
-  pointer-events: none;
-}
-
-.map-wrap.is-full .map-legend {
-  bottom: max(22px, calc(env(safe-area-inset-bottom) + 12px));
-}
-
 .map-key {
   display: inline-block;
   width: 12px;
@@ -101,111 +78,237 @@ html.map-lock body {
   stroke-width: 4;
 }
 
-/* Pop up */
-.map-canvas .leaflet-popup-content-wrapper {
-  border-radius: 14px;
-  padding: 0;
-  overflow: hidden;
-}
-
-.map-canvas .leaflet-popup-content {
-  margin: 0;
-  width: auto;
-  font: inherit;
-  line-height: 1.4;
-}
-
-.map-pop {
-  padding: 12px 14px 12px;
-  font-size: 0.875rem;
-  color: #1d1d1b;
-}
-
-.map-pop img {
-  display: block;
-  width: calc(100% + 28px);
-  max-width: none;
-  height: 120px;
-  margin: -12px -14px 10px;
-  object-fit: cover;
-}
-
-.map-pop p {
-  margin: 0 0 6px;
-}
-
-.map-pop__kind {
-  display: block;
-  font-size: 0.75rem;
-  font-weight: 600;
-  color: #5c5c58;
-  text-transform: none;
-}
-
-.map-pop__title {
-  display: block;
-  margin: 2px 0 6px;
-  font-size: 1.0625rem;
-  font-weight: 800;
-  line-height: 1.25;
-  color: #1d1d1b;
-}
-
-.map-canvas .map-pop a {
-  color: #c2360c;
-  font-weight: 700;
-}
-
-.map-canvas .map-pop a.map-pop__title {
-  color: #1d1d1b;
-  text-decoration: none;
-}
-
-.map-pop ul {
-  margin: 0 0 6px;
-  padding: 0;
-  list-style: none;
-}
-
-.map-pop li {
-  padding: 6px 0;
-  border-top: 1px solid #ecebe6;
-}
-
-.map-pop li a {
-  display: block;
-}
-
-.map-pop__actions {
-  margin-top: 8px;
-}
-
-.map-canvas .leaflet-popup-close-button {
-  z-index: 1;
-  width: 28px;
-  height: 28px;
-  margin: 6px;
-  border-radius: 50%;
-  background: rgb(255 255 255 / 0.9);
-  font-size: 20px;
-  line-height: 28px;
-}
-
 .map-canvas .leaflet-tooltip {
   font: inherit;
   font-size: 0.8125rem;
   font-weight: 600;
 }
 
-@media (max-width: 480px) {
-  .map-canvas {
-    min-height: 360px;
-    height: 66vh;
+/* Fondo neutro (07/12/2026): las mismas teselas de OpenStreetMap en grises, así resaltan los puntos de la marca.
+   En modo oscuro, el mapa también es oscuro. Sin otro proveedor ni costo. */
+.map-canvas .leaflet-tile-pane {
+  filter: grayscale(0.9) contrast(0.92) brightness(1.04);
+}
+
+@media (prefers-color-scheme: dark) {
+  .map-canvas,
+  .map-wrap.is-full {
+    background: #1b1b1d;
+  }
+
+  .map-canvas .leaflet-tile-pane {
+    filter: grayscale(1) invert(0.9) contrast(0.9) brightness(0.95);
   }
 }
 
-/* En el celular los filtros van en una sola fila que se desliza, para que el mapa quede a la vista. */
+/* Capas = leyenda: el punto de color en el chip. */
+.map-layer .map-key {
+  margin-right: 2px;
+}
+
+.map-filters {
+  margin-bottom: var(--s2);
+}
+
+/* Grupos: un círculo con el número; el color es el de lo que más hay adentro. */
+.map-cluster {
+  display: grid;
+  place-items: center;
+  border: 3px solid #fff;
+  border-radius: 50%;
+  background: #ff4f1f;
+  color: #121212;
+  font-weight: 800;
+  font-size: 0.875rem;
+  box-shadow: 0 2px 8px rgb(0 0 0 / 0.25);
+  cursor: pointer;
+}
+
+.map-cluster--venue {
+  background: #1d1d1b;
+  color: #fff;
+}
+
+.map-cluster--escapada {
+  background: #ffc21a;
+  border-color: #1d1d1b;
+}
+
+/* Cerca mío: abajo a la derecha del mapa. */
+.map-me-btn {
+  position: absolute;
+  right: 10px;
+  bottom: 24px;
+  z-index: 1000;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  min-height: 44px;
+  padding: 0 14px;
+  border: 1px solid var(--border);
+  border-radius: 999px;
+  background: var(--surface);
+  color: var(--ink);
+  font: inherit;
+  font-weight: 700;
+  box-shadow: 0 2px 8px rgb(0 0 0 / 0.18);
+  cursor: pointer;
+}
+
+.map-wrap.is-full .map-me-btn {
+  bottom: max(24px, calc(env(safe-area-inset-bottom) + 12px));
+}
+
+/* La ficha que sube desde abajo, encima del mapa. */
+.map-sheet {
+  position: absolute;
+  left: 8px;
+  right: 8px;
+  bottom: 8px;
+  z-index: 1001;
+  max-height: 70%;
+  overflow: auto;
+  padding: var(--s3) var(--s4) var(--s4);
+  border-radius: var(--r-card);
+  background: var(--surface);
+  color: var(--ink);
+  box-shadow: 0 8px 28px rgb(0 0 0 / 0.28);
+}
+
+@media (min-width: 768px) {
+  .map-sheet {
+    left: auto;
+    right: 12px;
+    top: 64px;
+    bottom: auto;
+    width: 340px;
+    max-height: calc(100% - 76px);
+  }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .map-sheet {
+    animation: map-sheet-in 200ms var(--ease);
+  }
+}
+
+@keyframes map-sheet-in {
+  from {
+    opacity: 0;
+    transform: translateY(16px);
+  }
+}
+
+.map-sheet__img {
+  display: block;
+  width: calc(100% + 2 * var(--s4));
+  max-width: none;
+  height: 140px;
+  margin: calc(-1 * var(--s3)) calc(-1 * var(--s4)) var(--s3);
+  object-fit: cover;
+}
+
+.map-sheet__close {
+  position: absolute;
+  top: 8px;
+  right: 8px;
+  z-index: 1;
+  display: grid;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  border: 0;
+  border-radius: 50%;
+  background: rgb(18 18 18 / 0.6);
+  color: #fff;
+  font-size: 1.5rem;
+  line-height: 1;
+  cursor: pointer;
+}
+
+.map-sheet__kind {
+  margin: 0;
+  color: var(--ink-muted);
+  font-size: 0.8125rem;
+  font-weight: 600;
+}
+
+.map-sheet__title {
+  margin: 4px 0 6px;
+  padding-right: 44px;
+  font-size: 1.1875rem;
+  line-height: 1.2;
+}
+
+.map-sheet__title a {
+  color: var(--ink);
+  text-decoration: none;
+}
+
+.map-sheet__text {
+  margin: 0 0 var(--s3);
+  font-size: 0.9375rem;
+}
+
+.map-sheet__actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--s2);
+  margin: 0;
+}
+
+.map-sheet__list {
+  margin: 0 0 var(--s2);
+  padding: 0;
+  list-style: none;
+}
+
+.map-sheet__list li {
+  display: grid;
+  padding: 8px 0;
+  border-top: 1px solid var(--border);
+}
+
+.map-sheet__list a {
+  font-weight: 700;
+}
+
+.map-sheet__list span {
+  color: var(--ink-muted);
+  font-size: 0.8125rem;
+}
+
+/* Lista de lo que se ve en el mapa. */
+.map-list {
+  margin-top: var(--s5);
+}
+
+.map-list__item {
+  width: 100%;
+  border: 0;
+  font: inherit;
+  text-align: left;
+  cursor: pointer;
+}
+
+.map-list__item[aria-pressed='true'] {
+  box-shadow: inset 0 0 0 2px var(--brand);
+}
+
+.map-list__dot {
+  grid-row: 1 / span 3;
+  align-self: center;
+  width: 20px;
+  height: 20px;
+  margin: 0 18px;
+}
+
 @media (max-width: 767px) {
+  .map-canvas {
+    height: calc(100svh - 300px);
+  }
+
   .map-page .chip-row {
     margin-block: var(--s2);
   }

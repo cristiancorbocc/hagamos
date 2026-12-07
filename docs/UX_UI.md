@@ -88,6 +88,10 @@ Si se suma una página o un flujo nuevo al sitio, se suma a `scripts/qa-visual.m
 mismo cambio.
 
 ## Decisiones (lo último arriba)
+- 07/12/2026 (dueño, 6.ª tanda): el mapa es un solo patrón: puntos agrupados, hoja abajo al tocar (React, nunca
+  HTML crudo de Leaflet), lista "En esta parte del mapa" sincronizada y filtros plegados detrás de "Filtros · n". La
+  ubicación ("Cerca mío") se pide solo al tocar y nunca se guarda. Movimiento solo con `prefers-reduced-motion:
+  no-preference`. El destacado de la agenda usa solo foto propia de la sala, nunca ilustrativa.
 - 07/12/2026 (dueño, 5.ª tanda): un gesto, una acción (no se desliza para guardar porque las filas ya se deslizan);
   lo que depende de la hora o del dispositivo ("Abierto ahora", "Seguir donde estabas", recientes) se calcula en el
   navegador con `useSyncExternalStore` y no está en el HTML pre-armado (sin desfase al hidratar); una franja `.band`

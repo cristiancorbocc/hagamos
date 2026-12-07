@@ -8,8 +8,8 @@ import { eventPhoto } from '../photos/eventPhoto';
 import { useCardImage } from '../components/PhotoScope';
 import { PageHeading } from '../components/PageHeading';
 import { eventSummary } from '../events/eventSummary';
-import { AGENDA_EVENTS, displayTitle, eventWhatsappUrl, formatDates, mapsUrl, needsReconfirm, nextDate } from '../events/agenda';
-import { eventTimeLine } from '../events/times';
+import { AGENDA_EVENTS, displayTitle, eventWhatsappUrl, formatDates, formatDay, mapsUrl, needsReconfirm, nextDate, proximasFunciones } from '../events/agenda';
+import { eventTimeLine, timeLabel, timeOn } from '../events/times';
 import { todayInBuenosAires, type AgendaEvent } from '../events/importer';
 import { zoneOf } from '../events/zones';
 import { BackLink, Link } from '../router';
@@ -43,6 +43,7 @@ export function EventDetailPage({ id, events = AGENDA_EVENTS, now }: { id: strin
   const zone = zoneOf(e);
   const nextTime = eventTimeLine(e, nextDate(e, today), today);
   const summary = eventSummary(e, today);
+  const funciones = proximasFunciones(e, today);
   return (
     <article className="detail">
       <p className="detail-back">
@@ -73,6 +74,24 @@ export function EventDetailPage({ id, events = AGENDA_EVENTS, now }: { id: strin
             )}
           </dd>
         </div>
+        {funciones.length > 1 && (
+          <div>
+            <dt>Próximas funciones</dt>
+            <dd>
+              <ul className="funciones">
+                {funciones.map((d) => {
+                  const t = timeOn(e, d);
+                  return (
+                    <li key={d}>
+                      {formatDay(d)}
+                      {t ? ` · ${timeLabel(t)}` : ''}
+                    </li>
+                  );
+                })}
+              </ul>
+            </dd>
+          </div>
+        )}
         {(e.venue || e.address) && (
           <div>
             <dt>Dónde</dt>
