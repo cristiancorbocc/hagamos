@@ -50,7 +50,7 @@ Dueño: "el perfil completo es nuestra vidriera editorial … no debe parecer un
   la miniatura de YouTube.
 - **Hilo del día:** series Finde en CABA / Radar de Barrio / Sin Auto. Cada pieza retoma la anterior de su serie y la
   última cierra con la primera; Threads es la bitácora. Todo sale de la cola, nunca se inventa.
-- Rige desde la tanda del 08/12 (`FEED_DESDE`). Foto de perfil, bio, destacadas y banners: archivos listos, los carga
+- Rige desde el 07/12 (`FEED_DESDE`; el dueño la adelantó un día el 07/12: "movelo a hoy"). Foto de perfil, bio, destacadas y banners: archivos listos, los carga
   el dueño (cambio de cuenta). Guía: `docs/IDENTIDAD_PERFILES_REDES.md`.
 
 ## 100% de planes con foto real: exacta o de referencia, sin repetir en la pantalla (06/12/2026, dueño)

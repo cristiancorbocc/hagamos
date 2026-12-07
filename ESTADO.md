@@ -54,7 +54,7 @@ Horas de Buenos Aires (UTC−3).
   `content/social/feed_secuencia.json`, portada oficial (`portada.mjs`; `remotion/src/grilla.ts`) como cover del reel,
   primer cuadro del video y miniatura de YouTube; hilo del día (Finde en CABA / Radar de Barrio / Sin Auto) y Threads
   como bitácora. Assets de perfil en `public/marca/perfil/`, guía `docs/IDENTIDAD_PERFILES_REDES.md`. Simulación de 8
-  turnos del 08/12: 0 quiebres (`seleccionar.mjs --simular 2026-12-08`). Rige desde la tanda del 08/12. El robot
+  turnos del 08/12: 0 quiebres (`seleccionar.mjs --simular 2026-12-08`). Rige desde el 07/12 (dueño: "movelo a hoy"). El robot
   crea y llena las listas de YouTube por serie. Equipo de redes al día (playbook §11, agentes, skill de calidad; 07/12).
 - 06/12 (noche, dueño: "100% de planes con referencia fotográfica"): **toda tarjeta y ficha con foto real**. Exacta
   (lugar, sala o escapada) o de referencia de su categoría con "Foto ilustrativa" (pie discreto abajo), sin repetir
@@ -91,7 +91,8 @@ Horas de Buenos Aires (UTC−3).
 
 - 👤 Dueño (perfil, una vez): subir `public/marca/perfil/avatar.png` como foto de perfil en las 5 redes, copiar las
   bios de `docs/IDENTIDAD_PERFILES_REDES.md` §1, crear las 4 destacadas de Instagram con sus portadas, los banners de
-  YouTube y Facebook. Las 3 listas de YouTube las crea y llena el robot solo (06/12, dueño).
+  YouTube y Facebook. Las 3 listas de YouTube las crea y llena el robot solo (06/12, dueño). Guardia y portada oficial
+  corren también en el robot de redes en cada turno, sin tokens (07/12, dueño: "sumalo").
 - 08/12: primera corrida con portada antepuesta en Actions (ffmpeg de Ubuntu): mirar que el video del 08/12 arranque
   con la portada y que el reel de IG tome `cover_url`. Si YouTube rechaza `thumbnails.set` (canal sin verificar), queda
   el aviso en el reporte.

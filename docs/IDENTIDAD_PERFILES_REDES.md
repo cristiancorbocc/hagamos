@@ -80,6 +80,11 @@ importar dónde corte la fila.
    igual que `"contexto"`.
 3. **Guardia de armonía:**
    - `render.mjs` la corre antes de dibujar y `validate.mjs <fecha> --armonizar` antes de validar;
+   - **el robot de redes la corre solo en cada turno** (`redes.yml`, paso "Portadas del día", desde el 07/12/2026):
+     `feed-armonia.mjs --pendientes hoy` mira sin instalar nada si a alguna pieza del día le falta la portada o rompe
+     la grilla; si es así, `portada.mjs hoy` la pone en regla (si cambia el estilo de un carrusel, vuelve a dibujar las
+     placas con `render.mjs`) antes de armar el video. Si algo falla, sale con portada tipográfica y aviso: el turno
+     nunca se frena. No gasta tokens;
    - mira la secuencia real del perfil: lo publicado en `content/social/feed_secuencia.json` y lo planificado en la cola;
    - si la pieza rompe la regla, **re-estiliza la portada** (y, en un carrusel, el `estilo` de las placas, porque la
      primera placa es la portada en la grilla). Nunca frena una pieza por esto.
@@ -145,4 +150,5 @@ el Studio. La que publica el robot la dibuja `portada.mjs` con sharp.
 - `node scripts/social/portada.mjs <stem>`: guardia + portada de una pieza. `--hoja <stem>…` arma la hoja del perfil.
 
 Historia: el 06/12 la secuencia real del perfil tenía 22 quiebres en 35 piezas (casi todo familia A, foto con texto).
-La guardia rige desde la tanda del 08/12 (`FEED_DESDE`); lo ya armado hasta el 07/12 no se toca.
+La guardia rige desde el 07/12 (`FEED_DESDE`; el dueño la adelantó un día: "movelo a hoy"). Ese día el robot
+re-estilizó en cascada las piezas que faltaban salir y la grilla quedó A B C A B C A B; lo anterior no se toca.

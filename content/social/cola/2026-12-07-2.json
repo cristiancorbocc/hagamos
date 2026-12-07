@@ -1,114 +1,121 @@
 {
- "date": "2026-12-07",
- "publishAt": "17:30",
- "pillar": "Plan para hoy",
- "estilo": "foto",
- "link": "https://www.chehagamos.com/agenda/tba-1y37pqt",
- "sources": [
-  "content/events.json#tba-1y37pqt",
-  "content/events.json#tba-qhcs1v",
-  "content/curated-events.json#cur-navidad-avenida-de-mayo-2026",
-  "https://casadelaculturaba.org/actividad/milonga-de-campeones/",
-  "https://usinadelarte.ar/actividad/lutheria-en-buenos-aires-25o-edicion-en-la-usina-del-arte/",
-  "https://buenosaires.gob.ar/noticias/los-imperdibles-para-disfrutar-el-fin-de-semana-largo-en-la-ciudad-0"
- ],
- "contexto": {
-  "dia_semana": "lunes",
-  "franja": "tarde",
-  "es_feriado": true,
-  "vispera_feriado": true,
-  "finde_largo": true,
-  "finde_xl": true,
-  "dias_libres_restantes": 1,
-  "after_office_ok": false,
-  "clima_caba": {
-   "hora": "17:00",
-   "temp": 25.1,
-   "lluvia": 10,
-   "tormenta": false,
-   "resumen": null
+  "date": "2026-12-07",
+  "publishAt": "17:30",
+  "pillar": "Plan para hoy",
+  "estilo": "naranja",
+  "link": "https://www.chehagamos.com/agenda/tba-1y37pqt",
+  "sources": [
+    "content/events.json#tba-1y37pqt",
+    "content/events.json#tba-qhcs1v",
+    "content/curated-events.json#cur-navidad-avenida-de-mayo-2026",
+    "https://casadelaculturaba.org/actividad/milonga-de-campeones/",
+    "https://usinadelarte.ar/actividad/lutheria-en-buenos-aires-25o-edicion-en-la-usina-del-arte/",
+    "https://buenosaires.gob.ar/noticias/los-imperdibles-para-disfrutar-el-fin-de-semana-largo-en-la-ciudad-0"
+  ],
+  "contexto": {
+    "dia_semana": "lunes",
+    "franja": "tarde",
+    "es_feriado": true,
+    "vispera_feriado": true,
+    "finde_largo": true,
+    "finde_xl": true,
+    "dias_libres_restantes": 1,
+    "after_office_ok": false,
+    "clima_caba": {
+      "hora": "17:00",
+      "temp": 25.1,
+      "lluvia": 10,
+      "tormenta": false,
+      "resumen": null
+    },
+    "mood_calendario": "finde-xl",
+    "angulo": "Finde XL (sábado 5/12 al martes 8/12): todavía quedan 1 día libre (martes). Planes para exprimirlos en Baires o una escapada; hoy también es día libre.",
+    "serie": "finde-en-caba"
   },
-  "mood_calendario": "finde-xl",
-  "angulo": "Finde XL (sábado 5/12 al martes 8/12): todavía quedan 1 día libre (martes). Planes para exprimirlos en Baires o una escapada; hoy también es día libre.",
-  "serie": "finde-en-caba"
- },
- "portada": {
-  "familia": "A",
-  "variante": "foto-velo"
- },
- "experimento": {
-  "hipotesis": "Un carrusel de planes con fecha de hoy (milonga, luthería, planetario) con el \"último día\" como urgencia se guarda y se manda más que un paseo sin fecha.",
-  "cambio": "Carrusel de agenda del día con tango en la portada y el dato \"hoy\" en cada placa, a las 17:30"
- },
- "slides": [
-  {
-   "kind": "cover",
-   "title": "Hoy a la tarde-noche: 3 planes con fecha",
-   "subtitle": "Tango, luthería y Navidad",
-   "photo": "/fotos/pool/danza-01.webp",
-   "credit": "Foto: Manticora87 / Wikimedia Commons (CC BY-SA 4.0)"
+  "portada": {
+    "familia": "B",
+    "variante": "tipo-naranja"
   },
-  {
-   "kind": "item",
-   "title": "Milonga de campeones",
-   "lines": [
-    "Casa de la Cultura, en Monserrat: clase, milonga con DJ y exhibición.",
-    "Gratis. Hoy es lunes de milonga."
-   ],
-   "abreFeriado": "https://casadelaculturaba.org/actividad/milonga-de-campeones/",
-   "photo": "/fotos/pool/danza-03.webp",
-   "credit": "Foto: Gianluca Miscione / Wikimedia Commons (CC BY-SA 4.0)"
+  "experimento": {
+    "hipotesis": "Un carrusel de planes con fecha de hoy (milonga, luthería, planetario) con el \"último día\" como urgencia se guarda y se manda más que un paseo sin fecha.",
+    "cambio": "Carrusel de agenda del día con tango en la portada y el dato \"hoy\" en cada placa, a las 17:30"
   },
-  {
-   "kind": "item",
-   "title": "Luthería en Buenos Aires",
-   "lines": [
-    "Usina del Arte, La Boca: instrumentos hechos a mano, charlas y microconciertos.",
-    "Gratis. Hoy es el último día."
-   ],
-   "abreFeriado": "https://usinadelarte.ar/actividad/lutheria-en-buenos-aires-25o-edicion-en-la-usina-del-arte/",
-   "photo": "/lugares/usina-del-arte.webp",
-   "credit": "Foto: Autor desconocido / Wikimedia Commons (CC BY 2.5 ar)"
+  "slides": [
+    {
+      "kind": "cover",
+      "title": "Hoy a la tarde-noche: 3 planes con fecha",
+      "subtitle": "Tango, luthería y Navidad",
+      "photo": "/fotos/pool/danza-01.webp",
+      "credit": "Foto: Manticora87 / Wikimedia Commons (CC BY-SA 4.0)"
+    },
+    {
+      "kind": "item",
+      "title": "Milonga de campeones",
+      "lines": [
+        "Casa de la Cultura, en Monserrat: clase, milonga con DJ y exhibición.",
+        "Gratis. Hoy es lunes de milonga."
+      ],
+      "abreFeriado": "https://casadelaculturaba.org/actividad/milonga-de-campeones/",
+      "photo": "/fotos/pool/danza-03.webp",
+      "credit": "Foto: Gianluca Miscione / Wikimedia Commons (CC BY-SA 4.0)"
+    },
+    {
+      "kind": "item",
+      "title": "Luthería en Buenos Aires",
+      "lines": [
+        "Usina del Arte, La Boca: instrumentos hechos a mano, charlas y microconciertos.",
+        "Gratis. Hoy es el último día."
+      ],
+      "abreFeriado": "https://usinadelarte.ar/actividad/lutheria-en-buenos-aires-25o-edicion-en-la-usina-del-arte/",
+      "photo": "/lugares/usina-del-arte.webp",
+      "credit": "Foto: Autor desconocido / Wikimedia Commons (CC BY 2.5 ar)"
+    },
+    {
+      "kind": "item",
+      "title": "Navidad en la Avenida de Mayo",
+      "lines": [
+        "Monserrat: la avenida con clima de fiestas.",
+        "Gratis. Solo hoy, lunes 7."
+      ],
+      "abreFeriado": "https://buenosaires.gob.ar/noticias/los-imperdibles-para-disfrutar-el-fin-de-semana-largo-en-la-ciudad-0",
+      "lugar": "palacio-barolo",
+      "photo": "/lugares/palacio-barolo.webp",
+      "credit": "Foto: Eugenio Hansen, OFS / Wikimedia Commons (CC BY-SA 4.0)"
+    },
+    {
+      "kind": "closing",
+      "title": "¿Cuál es tu plan?",
+      "subtitle": "Mandáselo a quien salga hoy. Más en chehagamos.com"
+    }
+  ],
+  "instagram": {
+    "format": "reel",
+    "caption": "Hoy, lunes no laborable, 3 planes con fecha en Buenos Aires:\n\n💃 Milonga de campeones, en la Casa de la Cultura (Monserrat): clase, milonga con DJ y exhibición. Gratis\n🎻 Luthería en Buenos Aires, en la Usina del Arte (La Boca): hoy es el último día. Gratis\n🎄 Navidad en la Avenida de Mayo (Monserrat): solo hoy. Gratis\n\nConfirmá los horarios en la fuente antes de salir. ¿Cuál es tu plan? Guardalo y mandáselo a quien salga hoy.\n\nMás en chehagamos.com (link en la bio).\n\n#buenosaires #planesdehoy #tango #quehacerenbuenosaires",
+    "alt": [
+      "Pareja bailando tango frente al Obelisco de noche, con el título: Hoy a la tarde-noche, 3 planes con fecha.",
+      "Pies de bailarines de tango sobre un piso naranja.",
+      "Fachada de la Usina del Arte, en La Boca.",
+      "Palacio Barolo, sobre la Avenida de Mayo.",
+      "Cierre: ¿cuál es tu plan? Más en chehagamos.com."
+    ]
   },
-  {
-   "kind": "item",
-   "title": "Navidad en la Avenida de Mayo",
-   "lines": [
-    "Monserrat: la avenida con clima de fiestas.",
-    "Gratis. Solo hoy, lunes 7."
-   ],
-   "abreFeriado": "https://buenosaires.gob.ar/noticias/los-imperdibles-para-disfrutar-el-fin-de-semana-largo-en-la-ciudad-0",
-   "lugar": "palacio-barolo",
-   "photo": "/lugares/palacio-barolo.webp",
-   "credit": "Foto: Eugenio Hansen, OFS / Wikimedia Commons (CC BY-SA 4.0)"
+  "tiktok": {
+    "format": "photo",
+    "title": "Guardalo: 3 planes para hoy lunes 7/12 en Buenos Aires",
+    "caption": "Hoy: Milonga de campeones (gratis), Luthería en la Usina del Arte (gratis, último día) y Navidad en la Avenida de Mayo (gratis). ¿Cuál es tu plan? Guardalo. Más en chehagamos.com #buenosaires #planesdehoy #quehacerenbuenosaires"
   },
-  {
-   "kind": "closing",
-   "title": "¿Cuál es tu plan?",
-   "subtitle": "Mandáselo a quien salga hoy. Más en chehagamos.com"
+  "youtube": {
+    "title": "Qué hacer hoy en Buenos Aires: milonga gratis, luthería y Navidad #Shorts",
+    "description": "Tres planes de agenda en Buenos Aires: la Milonga de campeones en la Casa de la Cultura, la Luthería en la Usina del Arte y Navidad en la Avenida de Mayo. Más: https://www.chehagamos.com/agenda/tba-1y37pqt\n\n#buenosaires #planesdehoy"
+  },
+  "facebook": {
+    "text": "Hoy, lunes no laborable, 3 planes con fecha en Buenos Aires: la Milonga de campeones en la Casa de la Cultura (gratis), la Luthería en la Usina del Arte (gratis, último día) y Navidad en la Avenida de Mayo. ¿Cuál es tu plan? Más: https://www.chehagamos.com/agenda/tba-1y37pqt"
+  },
+  "hilo": {
+    "serie": "finde-en-caba",
+    "nombre": "Finde en CABA",
+    "posicion": 4,
+    "total": 6,
+    "rol": "sigue"
   }
- ],
- "instagram": {
-  "format": "reel",
-  "caption": "Hoy, lunes no laborable, 3 planes con fecha en Buenos Aires:\n\n💃 Milonga de campeones, en la Casa de la Cultura (Monserrat): clase, milonga con DJ y exhibición. Gratis\n🎻 Luthería en Buenos Aires, en la Usina del Arte (La Boca): hoy es el último día. Gratis\n🎄 Navidad en la Avenida de Mayo (Monserrat): solo hoy. Gratis\n\nConfirmá los horarios en la fuente antes de salir. ¿Cuál es tu plan? Guardalo y mandáselo a quien salga hoy.\n\nMás en chehagamos.com (link en la bio).\n\n#buenosaires #planesdehoy #tango #quehacerenbuenosaires",
-  "alt": [
-   "Pareja bailando tango frente al Obelisco de noche, con el título: Hoy a la tarde-noche, 3 planes con fecha.",
-   "Pies de bailarines de tango sobre un piso naranja.",
-   "Fachada de la Usina del Arte, en La Boca.",
-   "Palacio Barolo, sobre la Avenida de Mayo.",
-   "Cierre: ¿cuál es tu plan? Más en chehagamos.com."
-  ]
- },
- "tiktok": {
-  "format": "photo",
-  "title": "Guardalo: 3 planes para hoy lunes 7/12 en Buenos Aires",
-  "caption": "Hoy: Milonga de campeones (gratis), Luthería en la Usina del Arte (gratis, último día) y Navidad en la Avenida de Mayo (gratis). ¿Cuál es tu plan? Guardalo. Más en chehagamos.com #buenosaires #planesdehoy #quehacerenbuenosaires"
- },
- "youtube": {
-  "title": "Qué hacer hoy en Buenos Aires: milonga gratis, luthería y Navidad #Shorts",
-  "description": "Tres planes de agenda en Buenos Aires: la Milonga de campeones en la Casa de la Cultura, la Luthería en la Usina del Arte y Navidad en la Avenida de Mayo. Más: https://www.chehagamos.com/agenda/tba-1y37pqt\n\n#buenosaires #planesdehoy"
- },
- "facebook": {
-  "text": "Hoy, lunes no laborable, 3 planes con fecha en Buenos Aires: la Milonga de campeones en la Casa de la Cultura (gratis), la Luthería en la Usina del Arte (gratis, último día) y Navidad en la Avenida de Mayo. ¿Cuál es tu plan? Más: https://www.chehagamos.com/agenda/tba-1y37pqt"
- }
 }

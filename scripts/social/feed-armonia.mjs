@@ -17,7 +17,7 @@ import { existsSync, readdirSync, readFileSync, writeFileSync } from 'node:fs';
 import { contextoTemporal, serieDelTurno } from './contexto-temporal.mjs';
 
 /** Desde esta fecha la guardia completa "portada" e "hilo" en cada pieza (la cola ya armada no se toca). */
-export const FEED_DESDE = '2026-12-08';
+export const FEED_DESDE = '2026-12-07'; // dueño 07/12: "movelo a hoy" (era el 08/12)
 export const SECUENCIA = 'content/social/feed_secuencia.json';
 const COLA = 'content/social/cola';
 const QUEUE = /^(\d{4}-\d{2}-\d{2})(-[2-9])?\.json$/;
@@ -339,7 +339,40 @@ export function quiebres(secuencia) {
 /** Una fila del perfil en texto: A B C A … */
 export const filaTexto = (secuencia) => secuencia.map((e) => `${e.familia}`).join(' ');
 
-if (process.argv[1]?.endsWith('feed-armonia.mjs')) {
+/**
+ * Piezas del día que el robot de redes (GitHub Actions) tiene que poner en regla antes de armar el video y publicar
+ * (dueño, 07/12/2026: "sumalo"): sin portada oficial, o que la guardia re-estilizaría. No mira lo ya publicado ni lo
+ * bajado. rehacerPlacas: carrusel cuyo estilo de placas cambia (hay que volver a dibujarlas con render.mjs).
+ * No usa sharp: sirve para decidir si hace falta instalar dependencias.
+ */
+export function portadasPendientes(dia, { root = 'public', dir = COLA, publicados = 'content/social/publicado', secuencia, cola } = {}) {
+  if (!existsSync(dir) || dia < FEED_DESDE) return [];
+  const stems = readdirSync(dir)
+    .map((f) => f.match(/^(\d{4}-\d{2}-\d{2})(-\d)?\.json$/))
+    .filter((m) => m && m[1] === dia)
+    .map((m) => m[0].slice(0, -5))
+    .sort();
+  const out = [];
+  for (const stem of stems) {
+    if (existsSync(`${publicados}/${stem}.json`)) continue;
+    const post = JSON.parse(readFileSync(`${dir}/${stem}.json`, 'utf8'));
+    if (post.borrado || (post.date ?? '') < FEED_DESDE) continue;
+    // El hilo no cuenta: publish.mjs lo recalcula al publicar. Solo portada y estilo de placas cambian lo que se ve.
+    const cambios = guardiaArmonia(post, stem, { root, ...(secuencia ? { secuencia } : {}), ...(cola ? { cola } : {}) }).cambios.filter((c) => /^(portada|estilo de placas)/.test(c));
+    const falta = !existsSync(`${root}/redes/p/${stem}/portada.jpg`);
+    if (!falta && !cambios.length) continue;
+    out.push({ stem, hora: post.publishAt ?? '', motivo: falta ? 'sin portada' : 'guardia', cambios, rehacerPlacas: cambios.some((c) => c.startsWith('estilo de placas')) });
+  }
+  // En orden de horario: así se arregla primero lo que sale antes (y lo que depende de eso, después).
+  return out.sort((a, b) => a.hora.localeCompare(b.hora));
+}
+
+if (process.argv[1]?.endsWith('feed-armonia.mjs') && process.argv[2] === '--pendientes') {
+  // node scripts/social/feed-armonia.mjs --pendientes hoy|AAAA-MM-DD → "si" o "no" (lo usa redes.yml).
+  const arg = process.argv[3] ?? 'hoy';
+  const dia = arg === 'hoy' ? new Date(Date.now() - 3 * 3600e3).toISOString().slice(0, 10) : arg;
+  console.log(portadasPendientes(dia).length ? 'si' : 'no');
+} else if (process.argv[1]?.endsWith('feed-armonia.mjs')) {
   const fecha = process.argv[2] ?? new Date(Date.now() - 3 * 3600e3).toISOString().slice(0, 10);
   const desde = secuenciaFeed().filter((e) => e.date >= fecha);
   console.log(`# Secuencia del feed desde ${fecha} (${desde.length} piezas)\n`);

@@ -35,7 +35,7 @@ con 60 % o más de lluvia a esa hora. Una parada puede decir `"fecha"` (el día 
 frena por contexto, se reescribe la pieza con el ángulo del turno: nunca se publica igual.
 
 ## Armonía de feed y hilo del día
-**Armonía de feed y coherencia de perfil (dueño, 06/12/2026; desde la tanda del 08/12).** El perfil es la vidriera:
+**Armonía de feed y coherencia de perfil (dueño, 06/12/2026; rige desde el 07/12).** El perfil es la vidriera:
 cada pieza lleva la `"portada"` que da `seleccionar.mjs` (familia A foto limpia, B placa tipográfica, C contraste) y
 nunca repite familia con la anterior ni layout/color con las 2 anteriores. Si igual choca, la guardia
 (`feed-armonia.mjs`, en `render.mjs` y `validate.mjs --armonizar`) re-estiliza la portada sola; no se fuerza nada a

@@ -121,7 +121,7 @@ describe('guardia de armonía', () => {
     expect(armoniaProblems(perfilVisual(post), secuencia)).toEqual([]);
     const viejo = carrusel('2026-12-06', '10:30', 'naranja');
     expect(guardiaArmonia(viejo, '2026-12-06-5', { secuencia, cola }).cambios).toEqual([]);
-    expect(FEED_DESDE).toBe('2026-12-08');
+    expect(FEED_DESDE).toBe('2026-12-07');
   });
 
   it('una pieza armónica se queda como está (la guardia no cambia por cambiar)', () => {
@@ -261,5 +261,38 @@ describe('listas de YouTube por serie', () => {
     expect(serieYoutube({ hilo: { serie: 'radar-de-barrio' } })).toBe('radar-de-barrio');
     expect(serieYoutube({ formatoEditorial: 'micro-itinerario', date: '2026-12-09', publishAt: '12:30' })).toBe('sin-auto');
     expect(serieYoutube({ date: '2026-12-12', publishAt: '12:30' })).toBe('finde-en-caba');
+  });
+});
+
+describe('portadas en el robot de redes (redes.yml)', () => {
+  it('pide portada para lo que no la tiene o rompe la grilla, y no toca lo ya publicado', async () => {
+    const { mkdtempSync, mkdirSync, writeFileSync } = await import('node:fs');
+    const { tmpdir } = await import('node:os');
+    const { join } = await import('node:path');
+    // @ts-expect-error módulo .mjs sin tipos
+    const { portadasPendientes } = await import('../../scripts/social/feed-armonia.mjs');
+    const base = mkdtempSync(join(tmpdir(), 'portadas-'));
+    const dir = join(base, 'cola');
+    const publicados = join(base, 'publicado');
+    const root = join(base, 'public');
+    mkdirSync(dir);
+    mkdirSync(publicados);
+    const piezas: Record<string, Post> = {
+      '2026-12-08': carrusel('2026-12-08', '08:00', 'papel', { portada: { familia: 'B', variante: 'tipo-papel' } }),
+      '2026-12-08-2': carrusel('2026-12-08', '10:30', 'papel', { portada: { familia: 'B', variante: 'tipo-papel' } }),
+      '2026-12-08-3': carrusel('2026-12-08', '12:30', 'noche', { portada: { familia: 'C', variante: 'contraste-noche' } }),
+    };
+    for (const [stem, post] of Object.entries(piezas)) writeFileSync(join(dir, `${stem}.json`), JSON.stringify(post));
+    // La primera ya salió; la tercera ya tiene portada y es armónica.
+    writeFileSync(join(publicados, '2026-12-08.json'), '{}');
+    mkdirSync(join(root, 'redes/p/2026-12-08-3'), { recursive: true });
+    writeFileSync(join(root, 'redes/p/2026-12-08-3/portada.jpg'), 'x');
+    const secuencia = [entrada('2026-12-08', '08:00', 'tipo-papel')];
+    const cola = Object.entries(piezas).map(([stem, post]) => ({ stem, post }));
+    const pend = portadasPendientes('2026-12-08', { root, dir, publicados, secuencia, cola });
+    expect(pend.map((p: { stem: string }) => p.stem)).toEqual(['2026-12-08-2']);
+    // Repite B con la anterior: la guardia cambia el estilo del carrusel, así que hay que volver a dibujar las placas.
+    expect(pend[0]).toMatchObject({ motivo: 'sin portada', rehacerPlacas: true });
+    expect(portadasPendientes('2026-12-07', { root, dir, publicados, secuencia, cola })).toEqual([]);
   });
 });

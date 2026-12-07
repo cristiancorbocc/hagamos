@@ -152,7 +152,8 @@ Detalle completo en `docs/IDENTIDAD_PERFILES_REDES.md`. Lo mínimo para producir
   noche). Ninguna pieza repite familia con la anterior ni layout o color con las 2 anteriores. `seleccionar.mjs
   <fecha>` da la `"portada"` de cada turno: se copia en la pieza igual que `"contexto"`.
 - **La guardia re-estiliza, no frena:** `render.mjs` y `validate.mjs <fecha> --armonizar` cambian la portada (y el
-  `estilo` del carrusel) si la pieza rompe la grilla. Lo publicado queda en `content/social/feed_secuencia.json`.
+  `estilo` del carrusel) si la pieza rompe la grilla. El robot de redes lo repite solo en cada turno, antes del video
+  (`redes.yml`, sin tokens). Lo publicado queda en `content/social/feed_secuencia.json`.
 - **Portada oficial** (`portada.mjs`, la dibuja `render.mjs`): `public/redes/p/<stem>/portada.jpg`. Es el primer
   cuadro de todo video (0,2 s), el `cover_url` del reel de Instagram, el cuadro de tapa de TikTok y la miniatura de
   YouTube. `portada.gancho` (6 palabras como máximo) si el gancho entero no entra.

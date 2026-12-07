@@ -13,12 +13,13 @@
 //
 //   node scripts/social/portada.mjs <AAAA-MM-DD[-N]>        → aplica la guardia y dibuja public/redes/p/<stem>/portada.jpg
 //   node scripts/social/portada.mjs --hoja <AAAA-MM-DD> [...] → hoja del perfil (grilla 3×N, recorte 3:4) en reports/
+import { execFileSync } from 'node:child_process';
 import { existsSync, mkdirSync, readFileSync, writeFileSync } from 'node:fs';
 import sharp from 'sharp';
 import { archivoTtf } from './fonts.mjs';
 import { photoCover } from './fotos-hd.mjs';
 import { BRAND, INK, PAPER, SUN, wordmarkSvg } from './render.mjs';
-import { FAMILIAS, SERIES, VARIANTES, anotarSecuencia, fotoDePortada, guardiaArmonia, perfilVisual } from './feed-armonia.mjs';
+import { FAMILIAS, FEED_DESDE, SERIES, VARIANTES, anotarSecuencia, fotoDePortada, guardiaArmonia, perfilVisual, portadasPendientes } from './feed-armonia.mjs';
 
 export const GRILLA = { w: 1080, h: 1920, x: 80, ancho: 800, arriba: 420, abajo: 1360, pie: 1440, recorte34: { arriba: 240, abajo: 1680 } };
 /** Acento para texto sobre papel (--accent de la web: el naranja puro no llega a AA en letra chica sobre papel). */
@@ -159,7 +160,7 @@ export async function hacerPortada(stem, { root = 'public', escribir = true } = 
   const file = archivoPortada(stem, root);
   mkdirSync(file.replace(/\/[^/]+$/, ''), { recursive: true });
   writeFileSync(file, buf);
-  if (escribir && (post.date ?? '') >= '2026-12-08') anotarSecuencia(post, stem, 'planificada', { root });
+  if (escribir && (post.date ?? '') >= FEED_DESDE) anotarSecuencia(post, stem, 'planificada', { root });
   return { file, cambios, post };
 }
 
@@ -188,14 +189,55 @@ export async function hojaPerfil(archivos, out) {
 
 export { FAMILIAS, SERIES, VARIANTES };
 
+/**
+ * Lo que corre el robot de redes en cada turno (redes.yml, antes del video): guardia + portada oficial de las piezas
+ * del día que les falta. Si la guardia cambia el estilo de un carrusel, vuelve a dibujar las placas con render.mjs;
+ * si eso falla, deja la pieza como estaba y dibuja su portada sin re-estilizar (nunca frena el turno).
+ */
+export async function portadasDelDia(dia) {
+  const hechos = [];
+  const intentos = new Map();
+  // De a una y en orden de horario: re-estilizar una pieza puede dejar repetida la siguiente (cascada), así que se
+  // vuelve a mirar el día después de cada arreglo. Cada pieza se toca 2 veces como máximo (sin vueltas infinitas).
+  for (let vuelta = 0; vuelta < 24; vuelta++) {
+    const p = portadasPendientes(dia).find((x) => (intentos.get(x.stem) ?? 0) < 2);
+    if (!p) break;
+    intentos.set(p.stem, (intentos.get(p.stem) ?? 0) + 1);
+    try {
+      if (p.rehacerPlacas) {
+        execFileSync(process.execPath, ['scripts/social/render.mjs', p.stem], { stdio: 'inherit' });
+        hechos.push(`${p.stem}: placas y portada de nuevo (${p.cambios.join(' · ')})`);
+      } else {
+        const r = await hacerPortada(p.stem);
+        hechos.push(`${p.stem}: ${p.motivo}${r.cambios.length ? ` → ${r.cambios.join(' · ')}` : ''}`);
+      }
+    } catch (e) {
+      try {
+        const post = JSON.parse(readFileSync(`content/social/cola/${p.stem}.json`, 'utf8'));
+        const file = archivoPortada(p.stem);
+        mkdirSync(file.replace(/\/[^/]+$/, ''), { recursive: true });
+        writeFileSync(file, await portadaBuffer({ ...post, _sinFoto: true }));
+        hechos.push(`${p.stem}: ⚠ sin re-estilizar (${String(e.message).slice(0, 120)}); portada tipográfica`);
+      } catch (e2) {
+        hechos.push(`${p.stem}: ⚠ sin portada (${String(e2.message).slice(0, 120)}); el video sale sin ella`);
+      }
+    }
+  }
+  return hechos;
+}
+
 if (process.argv[1]?.endsWith('portada.mjs')) {
   const arg = process.argv[2];
-  if (/^\d{4}-\d{2}-\d{2}(-[2-9])?$/.test(arg ?? '')) {
+  if (arg === 'hoy' || (/^\d{4}-\d{2}-\d{2}$/.test(arg ?? '') && process.argv.includes('--dia'))) {
+    const dia = arg === 'hoy' ? new Date(Date.now() - 3 * 3600e3).toISOString().slice(0, 10) : arg;
+    const hechos = await portadasDelDia(dia);
+    console.log(hechos.length ? hechos.join('\n') : `${dia}: portadas al día`);
+  } else if (/^\d{4}-\d{2}-\d{2}(-[2-9])?$/.test(arg ?? '')) {
     const r = await hacerPortada(arg);
     console.log(`${r.file}${r.cambios.length ? `\n  guardia: ${r.cambios.join(' · ')}` : ''}`);
   } else if (arg === '--hoja') {
     const stems = process.argv.slice(3);
     const files = stems.map((s) => archivoPortada(s)).filter((f) => existsSync(f));
     console.log(await hojaPerfil(files, `reports/feed-armonia/hoja-${stems[0] ?? 'perfil'}.jpg`));
-  } else throw new Error('Uso: node scripts/social/portada.mjs <AAAA-MM-DD[-N]> | --hoja <stem> [<stem>...]');
+  } else throw new Error('Uso: node scripts/social/portada.mjs <AAAA-MM-DD[-N]> | hoy | <AAAA-MM-DD> --dia | --hoja <stem> [<stem>...]');
 }

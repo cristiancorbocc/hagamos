@@ -40,7 +40,7 @@ recorte medido el 05–06/12 (96 corridas en ~30 h); el estimado de después, co
 |---|---|---|---|
 | `ci.yml` | lint, typecheck, tests, build, idioma, ortografía, JSON-LD, SEO técnico, seguridad, Playwright (+ `qa:flujos`), Lighthouse | push a main y PR, salvo commits de solo `content/**` o `*.md` | ~30–40 min/día (antes ~85) |
 | `buscadores.yml` | IndexNow | solo diario 13:30 (ya no en cada push) | ~3 min/día (antes ~60) |
-| `redes.yml` | arma video (ffmpeg/Remotion), publica en **5 redes** (IG, FB, TikTok, YouTube, Threads), procesa bajas, baja métricas | 8 cron de respaldo/día + Worker + push de video | ~45 min/día |
+| `redes.yml` | portadas del día y guardia de armonía (solo si falta algo), arma video (ffmpeg/Remotion), publica en **5 redes** (IG, FB, TikTok, YouTube, Threads), procesa bajas, baja métricas | 8 cron de respaldo/día + Worker + push de video | ~45 min/día |
 | `agenda-diaria.yml` | importa agenda, Quality Gate de curaduría y Escapadas, build garantizado (publica aunque no haya cambios), IndexNow | diario 06:30, lun 21:00 | ~5 min/día |
 | `guardian.yml` | recorre producción + capturas + recorridos de UX | 09:00 | ~5–10 min/día |
 | `analytics-diario.yml` | baja GA4 | 07:30 | ~1 min/día |
