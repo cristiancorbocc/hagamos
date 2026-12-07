@@ -138,9 +138,9 @@
    "densidad": "baja",
    "encuadre": "foto-plena",
    "barrio": null,
-   "serie": null,
+   "serie": "finde-en-caba",
    "estado": "publicada",
-   "at": "2026-12-07T13:43:54.110Z"
+   "at": "2026-12-07T14:53:33.116Z"
   },
   {
    "stem": "2026-12-07-5",
@@ -152,23 +152,9 @@
    "densidad": "baja",
    "encuadre": "foto-plena",
    "barrio": null,
-   "serie": null,
-   "estado": "publicada",
-   "at": "2026-12-07T13:43:54.123Z"
-  },
-  {
-   "stem": "2026-12-07-5",
-   "date": "2026-12-07",
-   "publishAt": "10:30",
-   "familia": "B",
-   "variante": "tipo-papel",
-   "dominante": "papel",
-   "densidad": "alta",
-   "encuadre": "tipografico",
-   "barrio": null,
    "serie": "finde-en-caba",
-   "estado": "planificada",
-   "at": "2026-12-07T13:30:26.996Z"
+   "estado": "publicada",
+   "at": "2026-12-07T14:53:33.127Z"
   },
   {
    "stem": "2026-12-07-6",
