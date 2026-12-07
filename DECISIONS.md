@@ -1,5 +1,18 @@
 # DECISIONS — MVP local HAGAMOS (2026-11-10)
 
+## 5.ª tanda de UI y diseño (07/12/2026, dueño: "1, 2, 3… 5 aprobado; diseño todo aprobado")
+
+- "Abierto ahora" en la tarjeta de lugar: se calcula en el navegador (no en el HTML pre-armado) y solo con horario
+  confirmado en la fuente.
+- "Seguir donde estabas" en /agenda: guarda zona o barrio, Gratis y Tarde/Noche (no fechas ni búsquedas) en
+  `localStorage`; se ofrece como chip, nunca se aplica solo.
+- Escapadas: "Agendar el día" con fecha a elegir (por defecto el próximo sábado), salida 9 h y vuelta 18 h + viaje,
+  dichas como sugeridas (`src/escapadas/calendario.ts`).
+- Descartado: deslizar la tarjeta para guardar (el mismo gesto ya desliza las filas de la agenda) y tachar días sin
+  planes (el dueño: siempre hay algo).
+- Diseño: placas con el ícono de su categoría; `.band` (franja blanca de borde a borde) para los filtros de Lugares y
+  Escapadas; en compu ≥1100 px la portada pone "Esta semana" y "El plan según el clima" lado a lado.
+
 ## Diseño editorial y páginas cortas (07/12/2026, dueño: "Avanza… páginas no tan largas… valorar el espacio")
 
 - Naranja solo para acciones y estados activos; links y fechas en tinta (subrayado naranja). Títulos de sección

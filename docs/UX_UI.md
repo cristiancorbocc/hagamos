@@ -88,6 +88,10 @@ Si se suma una página o un flujo nuevo al sitio, se suma a `scripts/qa-visual.m
 mismo cambio.
 
 ## Decisiones (lo último arriba)
+- 07/12/2026 (dueño, 5.ª tanda): un gesto, una acción (no se desliza para guardar porque las filas ya se deslizan);
+  lo que depende de la hora o del dispositivo ("Abierto ahora", "Seguir donde estabas", recientes) se calcula en el
+  navegador con `useSyncExternalStore` y no está en el HTML pre-armado (sin desfase al hidratar); una franja `.band`
+  por página para los filtros.
 - 07/12/2026 (dueño, "páginas no tan largas, valorar el espacio"): ninguna lista termina en una pared. En el celular,
   tarjetas horizontales (lugares, escapadas, blog), filas deslizables (agenda, mes, guías de la portada), índices de
   links al pie en dos filas que se deslizan y listas largas plegadas en `<details>`. Naranja solo en acciones y estados

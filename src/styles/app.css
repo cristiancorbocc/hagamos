@@ -2142,6 +2142,12 @@ a.btn--chip {
   box-shadow: inset 0 0 0 1px var(--border-strong);
 }
 
+.badge--open {
+  background: transparent;
+  color: var(--success);
+  box-shadow: inset 0 0 0 1px currentColor;
+}
+
 .event-time {
   font-weight: 600;
   color: var(--accent);
@@ -3937,12 +3943,17 @@ html:has(.toast--visible) .salida-fab {
 }
 
 /* Una franja por página: en la portada, los planes de la semana sobre blanco de borde a borde. */
+.band,
 .home-city:not(.home-weather) {
   margin-top: var(--s5);
   padding-block: var(--s5);
   background: var(--surface);
   box-shadow: 0 0 0 100vmax var(--surface);
   clip-path: inset(0 -100vmax);
+}
+
+.band + * {
+  margin-top: var(--s5);
 }
 
 .home-city:not(.home-weather) .city-item {
@@ -4105,5 +4116,47 @@ html:has(.quick-actions:not([hidden])) .to-top {
 
   .agenda .agenda-section .card-list > li:nth-child(n + 4) {
     display: none;
+  }
+}
+
+/* Placas: el ícono de la categoría arriba a la derecha, grande y en el color de la letra. */
+.brand-placa .category-glyph {
+  position: absolute;
+  top: var(--s3);
+  right: var(--s3);
+  color: var(--placa-fg);
+}
+
+.brand-placa .category-glyph svg {
+  width: 2.5rem;
+  height: 2.5rem;
+}
+
+/* Compu grande (dueño, 07/12/2026): “Esta semana” y “El plan según el clima” lado a lado, sobre la misma franja
+   blanca; el resto ocupa las dos columnas. En el celular no cambia nada (mismo orden del HTML). */
+@media (min-width: 1100px) {
+  .home {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    grid-auto-flow: dense;
+    column-gap: var(--s6);
+  }
+
+  .home > * {
+    grid-column: 1 / -1;
+  }
+
+  .home > .home-city {
+    grid-column: auto;
+  }
+
+  .home > .home-weather {
+    position: relative;
+    margin-top: var(--s5);
+    padding-block: var(--s5);
+  }
+
+  .home > .home-city .city-list {
+    grid-template-columns: 1fr;
   }
 }

@@ -30,14 +30,14 @@ Horas de Buenos Aires (UTC−3).
 
 ## Cambios recientes (lo último arriba)
 
-- 07/12 (dueño: "Avanza con las mejoras del diseño… páginas no tan largas"): **diseño editorial, 4.ª tanda de UI y
-  páginas cortas**. Naranja solo en acciones; títulos de sección 22/26 px; fotos con el mismo tono; tarjetas con
-  borde fino. Agenda: filtro Tarde/Noche (`?momento=`), tarjeta "Ver las N" al final de cada fila, de a 3 en la compu.
-  Guardar con "Deshacer"; /buscar con recientes (solo en el dispositivo) y sugerencias; "Agendar" al lado de "Mandar
-  al grupo"; Guardadas por Hoy / Este finde / Más adelante; botón "volver arriba"; clima sin el falso "lindo día".
-  Páginas cortas en el celular: lugares y escapadas en tarjeta horizontal, barrio con 12 tarjetas + índice plegado,
-  mes y blog en filas, "Cerca de" con miniaturas, portada sin "Cómo funciona". Palermo 39 → 7 pantallas, escapadas
-  18 → ~8, blog 10,7 → 3,9, pizzerías 11 → 6. CSS: reglas muertas fuera (10,6 kB de 11).
+- 07/12 (dueño: "UI 1, 2, 3… 5 aprobado; diseño todo aprobado"): **5.ª tanda**. "Abierto ahora" también como etiqueta en
+  las tarjetas de lugar (solo con horario confirmado); agenda con "Seguir donde estabas" (zona, Gratis y momento, solo
+  en el dispositivo, nunca se aplica solo); escapada con "Agendar el día" (ida 9 h y vuelta 18 h sugeridas); placas
+  con ícono de categoría; franja blanca de filtros en Lugares y Escapadas; portada en compu con "Esta semana" y el
+  clima lado a lado. No se hizo: deslizar para guardar (choca con las filas deslizables) ni días vacíos tachados
+  (siempre hay algo). Pendiente: galería de 2–3 fotos por lugar (pide bajar y mirar fotos de Commons).
+- 07/12: **diseño editorial y páginas cortas** (naranja solo en acciones, Tarde/Noche, Guardar con Deshacer, tarjetas
+  horizontales; Palermo 39 → 7 pantallas). `DECISIONS.md`.
 - 07/12: **UI del celular**, 1.ª y 2.ª tanda (fechas cortas, tarjeta compacta, pestaña "Ideas"): `DECISIONS.md`.
 - 07/12 (dueño): **plan de vistas por red** en `docs/PLAN_VISTAS_REDES.md` (reglas comunes, una sección por red,
   Pinterest como red nueva gratis y cuándo usar reels de prueba: hoy no, desde ~1.000 seguidores). **X descartada**

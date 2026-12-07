@@ -133,34 +133,37 @@ export function PlacesPage({ now }: { now?: Date } = {}) {
         </Link>
       </p>
 
-      <div className="quick-audience chip-row" role="group" aria-label="Qué buscás">
-        <button type="button" className="btn btn--chip" aria-pressed={tipo === 'all'} onClick={() => setTipo('all')}>
-          Todo
-        </button>
-        {FILTER_CHIPS.map((f) => (
-          <button key={f.id} type="button" className="btn btn--chip" aria-pressed={tipo === f.id} onClick={() => setTipo(f.id)}>
-            {f.label}
+      {/* Franja de la página (07/12/2026): los filtros sobre blanco, separados de la lista. */}
+      <div className="band">
+        <div className="quick-audience chip-row" role="group" aria-label="Qué buscás">
+          <button type="button" className="btn btn--chip" aria-pressed={tipo === 'all'} onClick={() => setTipo('all')}>
+            Todo
           </button>
-        ))}
-      </div>
-      <div className="quick-audience chip-row" role="group" aria-label="Zona">
-        <button type="button" className="btn btn--chip" aria-pressed={zone === 'all'} onClick={() => setZone('all')}>
-          Todas
-        </button>
-        {PLACE_ZONES.map((z) => (
-          <button key={z} type="button" className="btn btn--chip" aria-pressed={zone === z} onClick={() => setZone(z)}>
-            {ZONE_TITLE[z]}
+          {FILTER_CHIPS.map((f) => (
+            <button key={f.id} type="button" className="btn btn--chip" aria-pressed={tipo === f.id} onClick={() => setTipo(f.id)}>
+              {f.label}
+            </button>
+          ))}
+        </div>
+        <div className="quick-audience chip-row" role="group" aria-label="Zona">
+          <button type="button" className="btn btn--chip" aria-pressed={zone === 'all'} onClick={() => setZone('all')}>
+            Todas
           </button>
-        ))}
+          {PLACE_ZONES.map((z) => (
+            <button key={z} type="button" className="btn btn--chip" aria-pressed={zone === z} onClick={() => setZone(z)}>
+              {ZONE_TITLE[z]}
+            </button>
+          ))}
+        </div>
+        <p className="abierto-ahora">
+          <button type="button" role="switch" aria-checked={abierto} className="switch-pill" onClick={() => setAbierto(!abierto)} data-ev="filter" data-ev-id="abierto_ahora">
+            <span className="switch-track" aria-hidden="true">
+              <span className="switch-thumb" />
+            </span>
+            Abierto ahora
+          </button>
+        </p>
       </div>
-      <p className="abierto-ahora">
-        <button type="button" role="switch" aria-checked={abierto} className="switch-pill" onClick={() => setAbierto(!abierto)} data-ev="filter" data-ev-id="abierto_ahora">
-          <span className="switch-track" aria-hidden="true">
-            <span className="switch-thumb" />
-          </span>
-          Abierto ahora
-        </button>
-      </p>
 
       <div className="filter-result">
         <p className="results-summary" role="status" aria-busy={pending}>

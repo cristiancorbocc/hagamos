@@ -1,4 +1,5 @@
-import { placaTone, placaVariant } from '../photos/placa';
+import { placaIcon, placaTone, placaVariant } from '../photos/placa';
+import { CategoryIcon } from './CategoryIcon';
 
 /** Pie de las placas de marca (red de seguridad cuando no hay foto real ni de referencia). */
 export const PLACA_NOTA = 'Sin foto todavía';
@@ -11,6 +12,7 @@ export const PLACA_NOTA = 'Sin foto todavía';
 export function BrandPlaca({ kind, where, seed = '' }: { kind: string; where?: string; seed?: string }) {
   return (
     <div className={`card-photo brand-placa brand-placa--${placaTone(kind)} brand-placa--v${placaVariant(seed)}`} aria-hidden="true">
+      <CategoryIcon category={placaIcon(kind)} bare />
       <span className="brand-placa__kind">{kind}</span>
       {where && <span className="brand-placa__where">{where}</span>}
       {/* Misma etiqueta y lugar que "Foto ilustrativa": toda tarjeta sin foto real se marca igual (UX §5, 06/12/2026). */}

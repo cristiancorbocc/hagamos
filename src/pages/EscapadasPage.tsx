@@ -27,7 +27,9 @@ import { BackLink, Link } from '../router';
 import { NotFoundPage } from './NotFoundPage';
 import { useCardImage } from '../components/PhotoScope';
 import { SumarASalida } from '../components/SumarASalida';
+import { AgendarEscapada } from '../components/AgendarEscapada';
 import { PLACA_NOTA } from '../components/BrandPlaca';
+import { CategoryIcon } from '../components/CategoryIcon';
 
 type Filtro = 'todas' | Duracion | 'agua' | 'sin-auto';
 
@@ -102,6 +104,7 @@ function Tarjeta({ e, titulo = 'h2' }: { e: Escapada; titulo?: 'h2' | 'h3' }) {
           <img src={img.src} alt="" width={640} height={400} loading="lazy" decoding="async" />
         ) : (
           <span className={`brand-placa brand-placa--${PLACA_TONOS[ESCAPADAS.indexOf(e) % PLACA_TONOS.length]} escapada-card__placa`} aria-hidden="true">
+            <CategoryIcon category="Paseo" bare />
             <span className="brand-placa__kind">{e.nombre}</span>
             <span className="brand-placa__where">{e.partido}</span>
             <b className="ilustrativa placa-nota">{PLACA_NOTA}</b>
@@ -134,7 +137,7 @@ function Detail({ e }: { e: Escapada }) {
   const img = useEscapadaImage(e);
   const foto = img?.src;
   const propia = Boolean(fotoEscapada(e));
-  const actionsRef = useRef<HTMLParagraphElement>(null);
+  const actionsRef = useRef<HTMLDivElement>(null);
   return (
     <article className="places escapada">
       <p className="escapada-volver">
@@ -177,7 +180,7 @@ function Detail({ e }: { e: Escapada }) {
           <dd>{e.duracion.map((d) => DURACION_LABEL[d].replace('Para el ', '')).join(' · ')}</dd>
         </div>
       </dl>
-      <p className="hero-more" ref={actionsRef}>
+      <div className="hero-more" ref={actionsRef}>
         <a
           className="btn btn--primary"
           href={`https://wa.me/?text=${encodeURIComponent(escapadaWhatsapp(e))}`}
@@ -193,8 +196,9 @@ function Detail({ e }: { e: Escapada }) {
         <a className="btn btn--secondary" href={comoLlegarUrl(e)} target="_blank" rel="noopener noreferrer" data-ev="directions_click" data-ev-type="escapada" data-ev-id={e.slug}>
           Cómo llegar<span className="visually-hidden"> (se abre en otra pestaña)</span>
         </a>{' '}
-        <SumarASalida kind="escapada" id={e.slug} title={e.nombre} />
-      </p>
+        <SumarASalida kind="escapada" id={e.slug} title={e.nombre} />{' '}
+        <AgendarEscapada e={e} />
+      </div>
       <QuickActions watch={actionsRef} whatsappHref={`https://wa.me/?text=${encodeURIComponent(escapadaWhatsapp(e))}`} mapsHref={comoLlegarUrl(e)} title={e.nombre} type="escapada" id={e.slug} />
       <h2 className="section-title">Qué hacer en {e.nombre}</h2>
       <ol className="escapada-actividades">
@@ -289,16 +293,18 @@ export function EscapadasPage({ slug }: { slug?: string }) {
         En resumen: la más cerca es {escapadasPorDistancia()[0]!.nombre} ({tiempoLabel(escapadasPorDistancia()[0]!.minutos)} en auto); {ESCAPADAS.filter((x) => x.duracion.includes('dia')).length} sirven para ir y volver en el día, {ESCAPADAS.filter((x) => x.agua).length} tienen laguna o río y{' '}
         {ESCAPADAS.filter((x) => x.chicos).length} van bien con chicos. Distancia y tiempo son por ruta desde el Obelisco, sin tránsito.
       </p>
-      <div className="button-row chip-row escapada-filtros" role="group" aria-label="Filtrar escapadas">
-        {FILTROS.map((f) => (
-          <button key={f.id} type="button" className="day day--preset" aria-pressed={filtro === f.id} onClick={() => setFiltro(f.id)}>
-            {f.label} <span className="escapada-filtros__n">{ESCAPADAS.filter((e) => pasaFiltro(e, f.id)).length}</span>
-          </button>
-        ))}
+      <div className="band">
+        <div className="button-row chip-row escapada-filtros" role="group" aria-label="Filtrar escapadas">
+          {FILTROS.map((f) => (
+            <button key={f.id} type="button" className="day day--preset" aria-pressed={filtro === f.id} onClick={() => setFiltro(f.id)}>
+              {f.label} <span className="escapada-filtros__n">{ESCAPADAS.filter((e) => pasaFiltro(e, f.id)).length}</span>
+            </button>
+          ))}
+        </div>
+        <p className="escapada-resultado" aria-live="polite">
+          {lista.length === 1 ? '1 escapada' : `${lista.length} escapadas`}, de la más cerca a la más lejos
+        </p>
       </div>
-      <p className="escapada-resultado" aria-live="polite">
-        {lista.length === 1 ? '1 escapada' : `${lista.length} escapadas`}, de la más cerca a la más lejos
-      </p>
       {filtro === 'sin-auto' && (
         <p className="escapada-filtro-nota">
           Las que tienen tren, micro, colectivo o lancha según lo que verificamos en su fuente. Frecuencias y horarios cambian: confirmalos antes de salir.

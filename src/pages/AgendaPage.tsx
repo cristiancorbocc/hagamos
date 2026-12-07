@@ -1,4 +1,4 @@
-import { Fragment, Suspense, lazy, useEffect, useRef, useState, type MouseEvent } from 'react';
+import { Fragment, Suspense, lazy, useEffect, useRef, useState, useSyncExternalStore, type MouseEvent } from 'react';
 import { landingSummary } from '../events/landingSummary';
 import { ShareGuide } from '../components/ShareGuide';
 import { CalendarSubscribe } from '../components/CalendarSubscribe';
@@ -108,6 +108,36 @@ interface AgendaPageProps {
 const LazyNearby = lazy(() => import('./AgendaNearby').then((m) => ({ default: m.AgendaNearby })));
 const LazyHoyLinks = lazy(() => import('../components/HoyBarriosLinks').then((m) => ({ default: m.HoyBarriosLinks })));
 
+/**
+ * “Seguir donde estabas” (dueño, 07/12/2026): la zona o el barrio, Gratis y el momento del día de la última visita a
+ * /agenda, solo en este dispositivo. No las fechas (vencen) ni lo buscado. Nunca se aplican solos: se ofrecen.
+ */
+const ULTIMOS_KEY = 'hagamos:agenda-filtros';
+interface Ultimos {
+  zone: string;
+  free: boolean;
+  momento: Momento | 'all';
+  label: string;
+}
+const leerUltimosRaw = () => {
+  try {
+    return window.localStorage.getItem(ULTIMOS_KEY) ?? '';
+  } catch {
+    return '';
+  }
+};
+const sinSuscripcion = () => () => {};
+function parseUltimos(raw: string): Ultimos | null {
+  try {
+    const v = JSON.parse(raw) as Partial<Ultimos>;
+    if (typeof v.zone !== 'string' || typeof v.free !== 'boolean' || typeof v.label !== 'string' || v.label.length > 80) return null;
+    if (v.momento !== 'all' && v.momento !== 'tarde' && v.momento !== 'noche') return null;
+    return v as Ultimos;
+  } catch {
+    return null;
+  }
+}
+
 export function AgendaPage({ events = AGENDA_EVENTS, now, fixedCategory, landing }: AgendaPageProps) {
   const today = todayInBuenosAires(now ?? new Date());
   const scoped = fixedCategory ? events.filter((e) => e.category === fixedCategory) : events;
@@ -154,7 +184,15 @@ export function AgendaPage({ events = AGENDA_EVENTS, now, fixedCategory, landing
     if (momento !== 'all') params.set('momento', momento);
     if (searching) params.set('q', query.trim());
     window.history.replaceState(window.history.state, '', `${window.location.pathname}?${params}`);
-  }, [when, onlyFree, zone, pickedBarrio, query, searching, landing, momento]);
+    if (!fixedCategory && !landing && (zone !== 'all' || onlyFree || momento !== 'all')) {
+      const label = [pickedBarrio ?? (zone === 'all' ? null : zone), onlyFree ? 'Gratis' : null, momento === 'all' ? null : `De ${momento}`].filter(Boolean).join(' · ');
+      try {
+        window.localStorage.setItem(ULTIMOS_KEY, JSON.stringify({ zone, free: onlyFree, momento, label }));
+      } catch {
+        /* sin almacenamiento: no pasa nada */
+      }
+    }
+  }, [when, onlyFree, zone, pickedBarrio, query, searching, landing, momento, fixedCategory]);
 
   // El día elegido siempre queda a la vista en la tira (que se desplaza de costado en el celular).
   const stripRef = useRef<HTMLDivElement>(null);
@@ -218,6 +256,10 @@ export function AgendaPage({ events = AGENDA_EVENTS, now, fixedCategory, landing
   const sourceNames = [...new Set(events.map((e) => `${e.sourceName} (${e.sourceLicense})`))];
   const updated = lastUpdated(events);
   const narrowed = onlyFree || zone !== 'all' || searching || momento !== 'all';
+  const ultimosRaw = useSyncExternalStore(sinSuscripcion, leerUltimosRaw, () => '');
+  const guardados = !fixedCategory && !landing && !narrowed && ultimosRaw ? parseUltimos(ultimosRaw) : null;
+  const zonaValida = (z: string) => z === 'all' || zones.includes(z as Zone) || (z.startsWith('b:') && zones.some((x) => barriosOf(x).includes(z.slice(2))));
+  const ultimos = guardados && zonaValida(guardados.zone) ? guardados : null;
   const summary = landing ? landingSummary(landing, events, today) : null;
   const title = landing?.title ??(fixedCategory ? `${CATEGORY_INFO[fixedCategory].label} en Buenos Aires` : 'Agenda en Buenos Aires');
   // “Hoy” y el primer día de la tira son lo mismo: se marcan juntos.
@@ -412,6 +454,23 @@ export function AgendaPage({ events = AGENDA_EVENTS, now, fixedCategory, landing
             </nav>
           )}
 
+          {ultimos && (
+            <p className="seguir">
+              <button
+                type="button"
+                className="btn btn--chip"
+                data-ev="filter"
+                data-ev-id="seguir_donde_estabas"
+                onClick={() => {
+                  setZone(ultimos.zone);
+                  setOnlyFree(ultimos.free);
+                  setMomento(ultimos.momento);
+                }}
+              >
+                ↺ Seguir donde estabas: {ultimos.label}
+              </button>
+            </p>
+          )}
           {/* 3 · Dónde y cuánto: un selector y un interruptor, junto al resultado. */}
           <div className="filter-bar">
             {zones.length > 1 && (

@@ -1,6 +1,7 @@
 import type { Place } from '../places/places';
 import { placeImage, placeMapUrl, placePath } from '../places/paths';
 import { Link } from '../router';
+import { AbiertoAhora } from './AbiertoAhora';
 import { BookmarkToggle } from './BookmarkToggle';
 import { BrandPlaca } from './BrandPlaca';
 import { CardPhoto } from './CardPhoto';
@@ -29,6 +30,7 @@ export function PlaceCard({ place: p, headingLevel = 3, why, en = false, priorit
         <span className="badge badge--category">{p.kind}</span>
         {p.free && <span className="badge badge--free">{en ? 'Free' : 'Gratis'}</span>}
         {p.kids && <span className="badge badge--ticket">{en ? 'Kid-friendly' : 'Con chicos'}</span>}
+        {!en && <AbiertoAhora id={p.id} />}
       </div>
       <Heading id={`pl-${p.id}`} className="card-title">
         <Link to={placePath(p.id)} className="card-link">
