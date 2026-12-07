@@ -48,9 +48,7 @@ Horas de Buenos Aires (UTC−3).
   de exploración sin fecha), comparación en `content/social/reels-prueba.md`. **Respuestas** también en Facebook,
   YouTube y Threads (antes solo Instagram; Threads baja sus comentarios a `datos/threads.json`). Plan de vistas
   aprobado y pasado al SMM y al director creativo.
-- 07/12: **diseño editorial y páginas cortas** (naranja solo en acciones, Tarde/Noche, Guardar con Deshacer, tarjetas
-  horizontales; Palermo 39 → 7 pantallas). `DECISIONS.md`.
-- 07/12: **UI del celular**, 1.ª y 2.ª tanda (fechas cortas, tarjeta compacta, pestaña "Ideas"): `DECISIONS.md`.
+- 07/12: **UI del celular**, tandas 1 a 5 (diseño editorial, páginas cortas, tarjetas horizontales): `DECISIONS.md`.
 - 07/12 (dueño): **plan de vistas por red** en `docs/PLAN_VISTAS_REDES.md` (reglas comunes, una sección por red,
   Pinterest como red nueva gratis y cuándo usar reels de prueba: hoy no, desde ~1.000 seguidores). **X descartada**
   (dueño: "olvidate de Twitter"; su API cobra cada post): `scripts/social/x.mjs` queda en el repo, apagado sin claves.
@@ -63,11 +61,7 @@ Horas de Buenos Aires (UTC−3).
 
 - **07/12/2026 · Mejora diaria:** revisión rotativa lote 1 (10 lugares con fuente oficial y `verified` 07/12); +8 lugares verificados (bares ocultos de Palermo y Núñez, vermutería de Villa del Parque, bodegón Los Bohemios): 275 lugares; 3 propuestas nuevas (#10 a #12) esperan "Aprobado". Pendiente: blog (guías de Navidad/Año Nuevo, prioridades #4 y #5), fotos de los 8 nuevos (hoy con placa), UX del día. Próximo paso: lote 2 de la revisión y más lugares con fuente (experiencias como paintball sin fuente reciente).
 
-- 07/12 (dueño: "avancemos"): **tercera ola**: 14 páginas /hoy/<barrio>, /salida-armada, horarios confirmados (6)
-  con "Abierto ahora", "Volver a tu salida", hidratación y todo WhatsApp como `compartir_whatsapp`. `DECISIONS.md`.
-- 07/12 (dueño: "el listado de todas las escapadas de un vistazo no genera valor"): **chau tabla "Todas las
-  escapadas, de un vistazo"** en `/escapadas`; la agenda solo lista planes con función de hoy en adelante
-  (`setAgendaData`). `DIAGNOSTICO_ARQUITECTURA.md` al día con el cierre del 06/12.
+- 07/12: **tercera ola** (/hoy/<barrio>, /salida-armada, Abierto ahora) y chau tabla de escapadas: `DECISIONS.md`.
 - 06/12 (resumen; detalle en `DECISIONS.md`): segunda ola del sitio (/lugares de a 24, Mi salida, /votar, Elegí por
   mí, Abierto ahora, Sin auto; Lighthouse celular 88–95, CLS 0); 100% de tarjetas con foto real (exacta o de
   referencia sin repetir en pantalla, bancos `ref-*`); guardián de UX/UI (07:15) + `qa:flujos` y barra fija en
