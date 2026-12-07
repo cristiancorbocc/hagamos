@@ -379,6 +379,14 @@ function BlogIndex({ tag }: { tag?: BlogTag }) {
           </li>
         ))}
       </ul>
+      {tag && (
+        <p className="lead lead--small">
+          ¿Preferís ver qué hay para hacer ahora? Mirá la <Link to="/agenda/hoy">agenda de hoy</Link>, los planes de{' '}
+          <Link to="/agenda/este-finde">este finde</Link>, los <Link to="/agenda/gratis">planes gratis</Link> o armá tu plan en{' '}
+          <Link to="/arma-tu-salida">Armá tu salida</Link>. Cada guía de {BLOG_TAGS[tag].label.toLowerCase()} se verifica contra la fuente
+          oficial de cada lugar y muestra la fecha de la última revisión.
+        </p>
+      )}
     </div>
   );
 }

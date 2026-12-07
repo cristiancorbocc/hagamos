@@ -1,6 +1,6 @@
-# Auditoría técnica de SEO (2026-12-06)
+# Auditoría técnica de SEO (2026-12-07)
 
-Generada por `node scripts/check-seo.mjs --reporte` sobre el build. 782 páginas indexables, 779 en el sitemap. Errores: 0. Avisos: 3.
+Generada por `node scripts/check-seo.mjs --reporte` sobre el build. 756 páginas indexables, 753 en el sitemap. Errores: 0. Avisos: 3.
 Los errores frenan `npm run check`; los avisos los trabaja el analista SEO/GEO (los más visitados primero).
 
 ## Errores (0)

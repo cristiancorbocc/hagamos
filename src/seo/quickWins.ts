@@ -18,6 +18,8 @@ export const PLACE_SEO_TITLES: Readonly<Record<string, readonly string[]>> = {
   'la-catedral-club': ['La Catedral Club: milonga y clases de tango en Almagro', 'La Catedral Club, milonga en Almagro'],
   // "centro cultural recoleta buenos aires" (52), "centro recoleta" (41,5)
   'centro-cultural-recoleta': ['Centro Cultural Recoleta: muestras, agenda y cómo llegar', 'Centro Cultural Recoleta'],
+  // "bocanada san telmo" (8), "bocanada bar san telmo" (10) — 07/12/2026
+  bocanada: ['Bocanada San Telmo: bar con terraza, cócteles y cómo llegar', 'Bocanada: bar con terraza en San Telmo'],
   // "la biela buenos aires" (59)
   'la-biela': ['La Biela, el café de Recoleta: historia y cómo llegar', 'La Biela, café de Recoleta'],
 };
