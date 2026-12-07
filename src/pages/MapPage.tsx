@@ -7,7 +7,7 @@ import { BookmarkToggle } from '../components/BookmarkToggle';
 import { PageHeading } from '../components/PageHeading';
 import { PhotoScope } from '../components/PhotoScope';
 import { PlanThumb } from '../components/PlanThumb';
-import { AGENDA_EVENTS, agendaPath, displayTitle, filterEvents, formatDates, nextDate } from '../events/agenda';
+import { AGENDA_EVENTS, agendaPath, displayTitle, filterEvents, formatDates, isPreset, nextDate, occursBetween, parseWhen } from '../events/agenda';
 import { todayInBuenosAires, type AgendaEvent } from '../events/importer';
 import { momentosDe, type Momento } from '../events/times';
 import { VENUE_COORDS, venueKey } from '../events/venueCoords';
@@ -121,7 +121,7 @@ const STYLE = {
 };
 
 /** La ficha que sube desde abajo al tocar un punto (antes, un globito chico de Leaflet con HTML armado a mano). */
-export function MapSheet({ pin, today, onClose }: { pin: Pin; today: string; onClose: () => void }) {
+export function MapSheet({ pin, today, onClose, periodo = 'esta semana' }: { pin: Pin; today: string; onClose: () => void; periodo?: string }) {
   const external = ' (se abre en otra pestaña)';
   let body;
   if (pin.kind === 'place') {
@@ -178,7 +178,7 @@ export function MapSheet({ pin, today, onClose }: { pin: Pin; today: string; onC
     const rest = pin.events.length - shown.length;
     body = (
       <>
-        <p className="map-sheet__kind">{pin.events.length === 1 ? 'Esta semana' : `${pin.events.length} actividades esta semana`}</p>
+        <p className="map-sheet__kind">{pin.events.length === 1 ? periodo.charAt(0).toUpperCase() + periodo.slice(1) : `${pin.events.length} actividades ${periodo}`}</p>
         <h2 className="map-sheet__title">{pin.venue}</h2>
         <ul className="map-sheet__list">
           {shown.map((e) => (
@@ -220,6 +220,10 @@ export function MapPage({ now }: { now?: Date }) {
   // ?capa=agenda (desde la Agenda) abre directo lo que pasa esta semana; ?tipo= (desde Lugares) abre ya filtrado.
   const capaAgenda = new URLSearchParams(search).get('capa') === 'agenda';
   const initial = filterFromQuery(search);
+  // Mapa del día (07/12/2026): ?capa=agenda&fecha=AAAA-MM-DD (desde la tira de la Agenda) muestra solo ese día.
+  const pedido = capaAgenda ? parseWhen(search, today) : null;
+  const dia = pedido && !isPreset(pedido) ? pedido : null;
+  const periodo = !dia ? 'esta semana' : dia === today ? 'hoy' : 'ese día';
   const [show, setShow] = useState<Record<Kind, boolean>>({ place: !capaAgenda, escapada: !capaAgenda, venue: true });
   const [zone, setZone] = useState<ZoneChip>('all');
   const [group, setGroup] = useState<PlaceGroup | 'all'>(initial === 'chicos' || initial === 'gratis' ? 'all' : initial);
@@ -240,12 +244,15 @@ export function MapPage({ now }: { now?: Date }) {
   const [zoom, setZoom] = useState(0);
 
   const places = useMemo(() => placePins(), []);
-  const venues = useMemo(() => venuePins(filterEvents(AGENDA_EVENTS, 'week', today)), [today]);
+  const venues = useMemo(
+    () => venuePins(dia ? AGENDA_EVENTS.filter((e) => occursBetween(e, dia, dia)) : filterEvents(AGENDA_EVENTS, 'week', today)),
+    [dia, today],
+  );
   const escapadas = useMemo(() => escapadaPins(), []);
   const feriado = abierto ? esFeriado(ahoraEnBA(abierto).fecha) : false;
 
   const placeOk = (p: Place) => (!onlyFree || p.free) && (!kids || p.kids) && (group === 'all' || groupOf(p.kind) === group) && (!abierto || abiertoAhora(p.id, abierto, feriado) === true);
-  const eventOk = (e: AgendaEvent) => (!onlyFree || e.free === true) && (momento === 'all' || momentosDe(e, nextDate(e, today)).includes(momento));
+  const eventOk = (e: AgendaEvent) => (!onlyFree || e.free === true) && (momento === 'all' || momentosDe(e, dia ?? nextDate(e, today)).includes(momento));
   const placeList = places.filter((p) => placeOk(p.place));
   const escapadaList = onlyFree || group !== 'all' || abierto || momento !== 'all' ? [] : escapadas.filter((p) => !kids || p.escapada.chicos);
   const venueList = kids || group !== 'all' || abierto ? [] : venues.flatMap((v) => (v.events.some(eventOk) ? [{ ...v, events: v.events.filter(eventOk) }] : []));
@@ -416,7 +423,7 @@ export function MapPage({ now }: { now?: Date }) {
           Filtros{nFilters > 0 ? ` · ${nFilters}` : ''}
         </button>
         {layerChip('place', 'Lugares', placeList.length)}
-        {layerChip('venue', 'Esta semana', nEvents)}
+        {layerChip('venue', dia ? (dia === today ? 'Hoy' : 'Ese día') : 'Esta semana', nEvents)}
         {layerChip('escapada', 'Escapadas', escapadaList.length)}
       </div>
       <div id="map-filtros" className="map-filters" hidden={!filtersOpen}>
@@ -448,7 +455,7 @@ export function MapPage({ now }: { now?: Date }) {
           ref={box}
           className="map-canvas"
           role="region"
-          aria-label={`Mapa: ${show.place ? placeList.length : 0} lugares, ${show.escapada ? escapadaList.length : 0} escapadas y ${show.venue ? nEvents : 0} actividades de esta semana`}
+          aria-label={`Mapa: ${show.place ? placeList.length : 0} lugares, ${show.escapada ? escapadaList.length : 0} escapadas y ${show.venue ? nEvents : 0} actividades de ${periodo}`}
         />
         <button type="button" className="btn btn--secondary map-full-btn" onClick={() => setFull((v) => !v)} aria-pressed={full}>
           {full ? 'Cerrar' : 'Pantalla completa'}
@@ -460,7 +467,7 @@ export function MapPage({ now }: { now?: Date }) {
           </svg>
           Cerca mío
         </button>
-        {selected && <MapSheet pin={selected} today={today} onClose={() => setSelected(null)} />}
+        {selected && <MapSheet pin={selected} today={today} periodo={periodo} onClose={() => setSelected(null)} />}
       </div>
 
       {/* Lo que se ve en el mapa, como lista: se toca y el mapa lo marca. También sirve sin mapa (teclado y lectores). */}
@@ -481,7 +488,7 @@ export function MapPage({ now }: { now?: Date }) {
                     ) : (
                       <i className={`map-key map-key--${p.kind} map-list__dot`} aria-hidden="true" />
                     )}
-                    <span className="city-when">{p.kind === 'place' ? p.place.kind : p.kind === 'escapada' ? `Escapada · ${tiempoLabel(p.escapada.minutos)}` : p.events.length === 1 ? 'Esta semana' : `${p.events.length} actividades`}</span>
+                    <span className="city-when">{p.kind === 'place' ? p.place.kind : p.kind === 'escapada' ? `Escapada · ${tiempoLabel(p.escapada.minutos)}` : p.events.length === 1 ? periodo.charAt(0).toUpperCase() + periodo.slice(1) : `${p.events.length} actividades`}</span>
                     <span className="city-title">{p.kind === 'place' ? p.place.name : p.kind === 'escapada' ? p.escapada.nombre : p.venue}</span>
                     <span className="city-where">{p.kind === 'place' ? p.place.barrio : p.kind === 'escapada' ? p.escapada.partido : displayTitle(p.events[0]!.title)}</span>
                   </button>

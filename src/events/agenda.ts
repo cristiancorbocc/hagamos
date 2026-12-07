@@ -161,6 +161,8 @@ export interface CalendarDay {
   day: string;
   /** Actividades con función ese día. */
   count: number;
+  /** Cuántas de esas son gratis (punto en la tira, 07/12/2026). */
+  free: number;
 }
 
 /** Tira de días del calendario: desde hoy, `length` días, con cuántas actividades hay cada día. */
@@ -171,7 +173,10 @@ export function calendarDays(events: readonly AgendaEvent[], today: string, leng
       iso,
       weekday: WEEKDAY_SHORT[fromIso(iso).getUTCDay()]!,
       day: String(fromIso(iso).getUTCDate()),
-      count: events.filter((e) => occursBetween(e, iso, iso)).length,
+      ...(() => {
+        const dia = events.filter((e) => occursBetween(e, iso, iso));
+        return { count: dia.length, free: dia.filter((e) => e.free === true).length };
+      })(),
     };
   });
 }

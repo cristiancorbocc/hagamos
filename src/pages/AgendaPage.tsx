@@ -58,11 +58,16 @@ const urlParams = () => new URLSearchParams(onAgendaUrl() ? window.location.sear
  * Destacado de la semana (dueño, 07/12/2026): una foto grande arriba de la agenda sin filtros. Solo una actividad con
  * foto propia de su sala (nunca ilustrativa), la más próxima de la semana.
  */
-function Destacado({ events, today }: { events: readonly AgendaEvent[]; today: string }) {
-  const e = sortByNext(filterEvents(events, 'week', today), today).find((x) => {
-    const p = eventPhoto(x, AGENDA_EVENTS);
-    return p && !p.illustrative;
-  });
+export function pickDestacado(events: readonly AgendaEvent[], today: string): AgendaEvent | null {
+  return (
+    sortByNext(filterEvents(events, 'week', today), today).find((x) => {
+      const p = eventPhoto(x, AGENDA_EVENTS);
+      return p && !p.illustrative;
+    }) ?? null
+  );
+}
+
+function Destacado({ event: e, today }: { event: AgendaEvent | null; today: string }) {
   const photo = useCardImage(e?.id ?? 'destacado', e?.category ?? 'Otros', e ? eventPhoto(e, AGENDA_EVENTS) : null);
   if (!e || !photo || photo.illustrative) return null;
   return (
@@ -290,6 +295,9 @@ export function AgendaPage({ events = AGENDA_EVENTS, now, fixedCategory, landing
   const title = landing?.title ??(fixedCategory ? `${CATEGORY_INFO[fixedCategory].label} en Buenos Aires` : 'Agenda en Buenos Aires');
   // “Hoy” y el primer día de la tira son lo mismo: se marcan juntos.
   const selectedDay = searching ? null : when === 'today' ? today : isPreset(when) ? null : when;
+  const destacado = !fixedCategory && !landing && !narrowed && visible.length > 3 ? pickDestacado(scoped, today) : null;
+  // Mapa del día (07/12/2026): con un día elegido, el botón abre el mapa con lo de ese día solo.
+  const mapaHref = selectedDay ? `/mapa?capa=agenda&fecha=${selectedDay}` : '/mapa?capa=agenda';
   const inStrip = selectedDay !== null && days.some((d) => d.iso === selectedDay);
   const cardDay = (e: AgendaEvent) => selectedDay ?? nextDate(e, today);
 
@@ -373,8 +381,8 @@ export function AgendaPage({ events = AGENDA_EVENTS, now, fixedCategory, landing
       </div>
       {summary && <p className="lead agenda-summary">{summary.text}</p>}
       <p className="map-cta">
-        <Link to="/mapa?capa=agenda" className="btn btn--secondary" data-ev="explore" data-ev-id="mapa" data-ev-label="agenda">
-          Ver la agenda en el mapa
+        <Link to={mapaHref} className="btn btn--secondary" data-ev="explore" data-ev-id="mapa" data-ev-label={selectedDay ? 'agenda_dia' : 'agenda'}>
+          {selectedDay === today ? 'Ver lo de hoy en el mapa' : selectedDay ? 'Ver ese día en el mapa' : 'Ver la agenda en el mapa'}
         </Link>
       </p>
       {summary && landing && <ShareGuide path={landing.path} title={landing.seoTitle} />}
@@ -434,11 +442,12 @@ export function AgendaPage({ events = AGENDA_EVENTS, now, fixedCategory, landing
                 type="button"
                 className={d.count === 0 ? 'day day--empty' : 'day'}
                 aria-pressed={selectedDay === d.iso}
-                aria-label={`${i === 0 ? 'Hoy, ' : ''}${formatLongDay(d.iso)}: ${d.count === 1 ? '1 actividad' : `${d.count} actividades`}`}
+                aria-label={`${i === 0 ? 'Hoy, ' : ''}${formatLongDay(d.iso)}: ${d.count === 1 ? '1 actividad' : `${d.count} actividades`}${d.free > 0 && !onlyFree ? `, ${d.free} gratis` : ''}`}
                 onClick={() => setWhen(i === 0 ? 'today' : d.iso)}
               >
                 <span className="day-name">{i === 0 ? 'hoy' : d.weekday}</span>
                 <span className="day-number">{d.day}</span>
+                {d.free > 0 && !onlyFree && <span className="day-free" aria-hidden="true" />}
               </button>
             ))}
             <label className={selectedDay && !inStrip ? 'day-other day-other--on' : 'day-other'}>
@@ -576,7 +585,7 @@ export function AgendaPage({ events = AGENDA_EVENTS, now, fixedCategory, landing
           <PhotoScope key={`${filterKey}|${query}`}>
           {/* Al cambiar de día o de filtro, la lista aparece con un fundido corto (sin movimiento si se pidió). */}
           <div className="agenda-results">
-          {!fixedCategory && !landing && !narrowed && visible.length > 3 && <Destacado events={scoped} today={today} />}
+          {destacado && <Destacado event={destacado} today={today} />}
           {visible.length === 0 ? (
             <div className="empty-results">
               <div className="notice notice--info">
@@ -621,7 +630,8 @@ export function AgendaPage({ events = AGENDA_EVENTS, now, fixedCategory, landing
             </ul>
           ) : (
             // Agenda general: separada en secciones por categoría.
-            groupByCategory(visible).map(({ category, events: list }) => {
+            // El destacado ya está arriba: no se repite en su categoría.
+            groupByCategory(destacado ? visible.filter((e) => e.id !== destacado.id) : visible).map(({ category, events: list }) => {
               const headingId = `cat-${CATEGORY_INFO[category].slug}`;
               return (
                 <section key={category} className="agenda-section" aria-labelledby={headingId}>
@@ -693,17 +703,20 @@ export function AgendaPage({ events = AGENDA_EVENTS, now, fixedCategory, landing
           : fixedCategory
             ? `Todo lo que hay de ${CATEGORY_INFO[fixedCategory].label.toLowerCase()} en la ciudad para los próximos 90 días. `
             : 'Teatro, música, cine, ferias y más en la ciudad, para los próximos 90 días. '}
-        Fuentes:{' '}
-        {sourceNames.length > 0 ? (
-          sourceNames.join('; ')
-        ) : (
-          <>
-            <a href={SOURCE_URL}>{SOURCE_NAME}</a> ({SOURCE_LICENSE})
-          </>
-        )}
-        .{updated ? ` Actualizado el ${formatDay(updated)}.` : ''} Se actualiza sola todos los días. Antes
-        de ir, confirmá días, horarios y precios en la fuente.
+        {updated ? `Actualizado el ${formatDay(updated)}. ` : ''}Se actualiza sola todos los días. Antes de ir, confirmá
+        días, horarios y precios en la fuente.
       </p>
+      {/* Fuentes plegadas (07/12/2026): eran una pared de ~40 líneas al pie en el celular. Siguen en el HTML. */}
+      {sourceNames.length > 0 ? (
+        <details className="agenda-sources">
+          <summary>Fuentes ({sourceNames.length})</summary>
+          <p className="agenda-source">{sourceNames.join('; ')}.</p>
+        </details>
+      ) : (
+        <p className="agenda-source">
+          Fuente: <a href={SOURCE_URL}>{SOURCE_NAME}</a> ({SOURCE_LICENSE}).
+        </p>
+      )}
       <p className="agenda-source">
         ¿Organizás algo en la ciudad? <a href={contactLink('Quiero sumar mi evento')} data-ev="contact_click" data-ev-label="sumar_evento">Sumá tu evento</a>.
       </p>

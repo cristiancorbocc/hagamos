@@ -4220,3 +4220,34 @@ html:has(.quick-actions:not([hidden])) .to-top {
     line-height: 1.08;
   }
 }
+
+/* Punto amarillo en la tira: ese día hay algo gratis. */
+.day {
+  position: relative;
+}
+
+.day-free {
+  position: absolute;
+  top: 5px;
+  right: 5px;
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: var(--sun);
+  box-shadow: 0 0 0 1.5px var(--surface);
+}
+
+.agenda-sources {
+  margin-top: var(--s2);
+  font-size: 0.875rem;
+  color: var(--ink-muted);
+}
+
+.agenda-sources summary {
+  cursor: pointer;
+  padding: 12px 0;
+}
+
+.agenda-sources .agenda-source {
+  margin-top: 0;
+}

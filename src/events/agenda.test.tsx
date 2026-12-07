@@ -136,7 +136,8 @@ describe('agenda con varias fuentes', () => {
     );
     // Las entradas están en la ficha; la tarjeta lo avisa con la etiqueta “Con entrada”.
     expect(screen.getByText('Con entrada')).toBeInTheDocument();
-    expect(screen.getByText(/Fuentes: .*Complejo Teatral de Buenos Aires/)).toBeInTheDocument();
+    expect(screen.getByText(/^Fuentes \(\d+\)$/)).toBeInTheDocument();
+    expect(screen.getByText(/Complejo Teatral de Buenos Aires.*\.$/)).toBeInTheDocument();
     await user.click(screen.getByRole('button', { name: 'Todo' }));
     const cats = screen.getByRole('navigation', { name: 'Categorías' });
     expect(within(cats).getByRole('link', { name: 'Música en vivo' })).toHaveAttribute('href', '/agenda/categoria/musica');
@@ -157,7 +158,8 @@ describe('calendario: elegir el día', () => {
   it('la tira muestra 14 días desde hoy con cuántas actividades hay', () => {
     const days = calendarDays(EVENTS, TODAY);
     expect(days).toHaveLength(14);
-    expect(days[0]).toEqual({ iso: TODAY, weekday: 'mar', day: '10', count: 1 });
+    expect(days[0]).toMatchObject({ iso: TODAY, weekday: 'mar', day: '10', count: 1 });
+    expect(days.every((d) => d.free <= d.count)).toBe(true);
     expect(days.find((d) => d.iso === '2026-11-12')?.count).toBe(1); // “puntual” no tiene función el 12
     expect(days.find((d) => d.iso === '2026-11-15')?.count).toBe(0);
   });

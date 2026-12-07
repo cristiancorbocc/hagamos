@@ -1,5 +1,14 @@
 # DECISIONS — MVP local HAGAMOS (2026-11-10)
 
+## 7.ª tanda de UI (07/12/2026, dueño: "Sí, avanzá")
+
+- Fuentes al pie de la agenda plegadas en "Fuentes (n)" (siguen en el HTML para buscadores); el destacado de la
+  semana no se repite en su categoría.
+- Tira de días: punto amarillo si ese día hay algo gratis (y "n gratis" para lectores de pantalla).
+- Mapa del día: con un día elegido, el botón de la agenda abre `/mapa?capa=agenda&fecha=…` solo con ese día.
+- Búsqueda: hasta 5 sugerencias que se completan con un toque (barrios, tipos de lugar, intenciones).
+- "Qué hay cerca" no hizo falta: las fichas de lugar y de actividad ya tienen "Combinar con algo cerca" (≤15 min a pie).
+
 ## Galería de fotos en la ficha de cada lugar (07/12/2026, dueño)
 - Aprobada por el dueño en la 5.ª tanda; aviso del 07/12: "no tenemos tantas, considerá referencias en caso de ser
   necesario".

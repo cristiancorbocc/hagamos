@@ -79,6 +79,29 @@ export function parseIntent(q: string) {
   }
   return { rest: rest.replace(/\s+/g, ' ').trim(), on };
 }
+/**
+ * Sugerencias mientras escribís (07/12/2026): barrios, tipos de lugar e intenciones. Se completan con un toque y
+ * ahorran tipear en el celular. Solo palabras que existen en el sitio.
+ */
+const SUGERENCIAS: readonly string[] = [
+  ...new Set([
+    'gratis hoy',
+    'hoy a la noche',
+    'con chicos',
+    'este finde gratis',
+    ...PLACES.map((p) => p.barrio),
+    ...PLACES.map((p) => p.kind),
+  ]),
+];
+
+export function sugerencias(q: string, max = 5): string[] {
+  const t = norm(q.trim());
+  if (t.length < 2) return [];
+  const empieza = SUGERENCIAS.filter((x) => norm(x).startsWith(t) && norm(x) !== t);
+  const contiene = SUGERENCIAS.filter((x) => !norm(x).startsWith(t) && norm(x).includes(t));
+  return [...empieza, ...contiene].slice(0, max);
+}
+
 export const ATAJOS: Record<string, { to: string; label: string }> = {
   gratis: { to: '/agenda/gratis', label: 'Todo lo gratis de la agenda' },
   chicos: { to: '/familia', label: 'Planes con chicos' },
@@ -179,6 +202,15 @@ export function SearchPage() {
           enterKeyHint="search"
         />
       </form>
+      {sugerencias(q).length > 0 && (
+        <p className="when-links search-sug" aria-label="Sugerencias">
+          {sugerencias(q).map((x) => (
+            <button key={x} type="button" className="btn btn--chip" onClick={() => setQ(x)} data-ev="site_search" data-ev-label="sugerencia">
+              {x}
+            </button>
+          ))}
+        </p>
+      )}
       {q.trim().length > 1 && (
         <p className="filter-result" role="status">
           {total === 0 ? 'No encontramos nada con esas palabras. Probá con menos palabras o con un barrio.' : `${total} resultados`}

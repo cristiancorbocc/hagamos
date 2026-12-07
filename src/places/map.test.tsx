@@ -124,6 +124,13 @@ describe('mapa', () => {
       </RouterProvider>,
     );
     expect(screen.getByText('2 actividades esta semana')).toBeInTheDocument();
+    // Mapa del día: la hoja dice "hoy" en lugar de "esta semana".
+    render(
+      <RouterProvider>
+        <MapSheet pin={pins[0]!} today="2026-12-03" periodo="hoy" onClose={() => undefined} />
+      </RouterProvider>,
+    );
+    expect(screen.getByText('2 actividades hoy')).toBeInTheDocument();
   });
 
   it('las salas con coordenadas caen en el área metropolitana', () => {

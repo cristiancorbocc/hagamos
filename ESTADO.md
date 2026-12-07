@@ -33,8 +33,9 @@ Horas de Buenos Aires (UTC−3).
 - 07/12 (dueño: galería aprobada, "considerá referencias en caso de ser necesario"): **galería de 3 fotos en la ficha
   de cada lugar** (`PlaceGallery.tsx`): 156 fotos exactas nuevas de Commons en 85 fichas, todas miradas
   (`place-photos.mjs --galeria` → `src/places/gallery.ts`); el resto, referencias con "Foto ilustrativa" sin repetir.
-- 07/12 (dueño: "Avanzá con todo"): **6.ª tanda de UI**: mapa nuevo (agrupado, Cerca mío, hoja, lista sincronizada),
-  búsqueda con intención, próximas funciones, mandar lista, destacado de la semana. Detalle en `DECISIONS.md`.
+- 07/12 (dueño: "Avanzá con todo" / "Sí, avanzá"): **6.ª y 7.ª tanda de UI**: mapa nuevo (agrupado, Cerca mío, hoja,
+  lista sincronizada) y mapa del día desde la tira, búsqueda con intención y sugerencias, destacado de la semana sin
+  repetirse, punto amarillo de "gratis" en la tira, fuentes de la agenda plegadas. Detalle en `DECISIONS.md`.
 - 07/12 (dueño: benchmark de reels, "¿por qué no salió ningún contenido así?", "YouTube tiene que tener contexto"):
   **voz con golpe + promesa y dúo** (golpe de 2 a 5 palabras, solo y gigante desde el cuadro 0; `voz.duo`); **ningún
   video sin voz** desde el 08/12 (hasta el 07/12 ninguno la llevaba). **Videos que se rearman** si la pieza cambia

@@ -41,3 +41,13 @@ describe('búsqueda con filtros en palabras', () => {
     expect(parseIntent('bares a la noche').rest).toBe('bares');
   });
 });
+
+describe('sugerencias al escribir', () => {
+  it('completa barrios e intenciones, sin repetir lo ya escrito', async () => {
+    const { sugerencias } = await import('./SearchPage');
+    expect(sugerencias('pale')).toContain('Palermo');
+    expect(sugerencias('grat')[0]).toBe('gratis hoy');
+    expect(sugerencias('p')).toEqual([]);
+    expect(sugerencias('Palermo')).not.toContain('Palermo');
+  });
+});
