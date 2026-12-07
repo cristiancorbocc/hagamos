@@ -14,6 +14,20 @@ export function PhotoScope({ children }: { children: ReactNode }) {
 }
 
 /**
+ * `n` fotos de referencia de una categoría para una galería (la ficha de un lugar): ninguna repite otra foto de la
+ * pantalla. Se piden en el mismo orden en el pre-render y en el navegador, así que salen las mismas.
+ */
+export function useReferencias(id: string, clave: string, n: number): CardImage[] {
+  const scope = useContext(ScopeContext) ?? crearAsignador();
+  const out: CardImage[] = [];
+  for (let i = 0; i < n; i++) {
+    const img = scope.tomar(`${id}-${i}`, clave);
+    if (img) out.push(img);
+  }
+  return out;
+}
+
+/**
  * Imagen de una tarjeta o ficha: la foto exacta si la hay; si no, una de referencia de su categoría (`clave`: tipo de
  * actividad o de lugar) que no esté usada en la misma pantalla.
  */

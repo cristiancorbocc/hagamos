@@ -8,6 +8,7 @@ import { Link } from '../router';
 import { PlaceCard } from '../components/PlaceCard';
 import { PHOTO_CREDITS_ID, PLACES, PLACE_GROUPS, PLACE_ZONES, filterFromQuery, matchesFilter, placesIn, type Place, type PlaceFilter, type PlaceZone } from '../places/places';
 import { PLACE_PHOTOS } from '../places/photos';
+import { PLACE_GALLERY } from '../places/gallery';
 import { POOL_CREDITS } from '../photos/poolCredits';
 import { postBySlug, postLang } from '../blog/posts';
 import { BarrioLinks, PlaceOrBarrio, TypeLinks } from './PlaceDetailPages';
@@ -355,6 +356,17 @@ export function PhotoCreditsPage() {
               </li>
             );
           })}
+        </ul>
+        <h3>Más fotos de los lugares (galería de cada ficha)</h3>
+        <ul>
+          {PLACES.flatMap((p) =>
+            (PLACE_GALLERY[p.id] ?? []).map((ph, i) => (
+              <li key={ph.src}>
+                {p.name} (foto {i + 2}): <a href={ph.page}>{ph.author}</a>,{' '}
+                {ph.licenseUrl ? <a href={ph.licenseUrl}>{ph.license}</a> : ph.license}
+              </li>
+            )),
+          )}
         </ul>
         <h3>Escapadas</h3>
         <ul>

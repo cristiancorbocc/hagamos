@@ -2,57 +2,139 @@
  {
   "id": "plaza-de-mayo",
   "name": "Plaza de Mayo y Casa Rosada",
-  "file": "Casa Rosada (Pink House).jpg"
+  "file": "Casa Rosada (Pink House).jpg",
+  "extra": [
+   {
+    "file": "2011.10.17.091510 Casa Rosada Buenos Aires.jpg"
+   },
+   {
+    "file": "2018-10-19 Plaza de Mayo, Buenos Aires, Argentina (Martin Rulsch) 01.jpg"
+   }
+  ]
  },
  {
   "id": "teatro-colon",
   "name": "Teatro Colón",
-  "file": "Fachada del Teatro Colón en Buenos Aires, Argentina.jpg"
+  "file": "Fachada del Teatro Colón en Buenos Aires, Argentina.jpg",
+  "extra": [
+   {
+    "file": "SPIRIT OF ART.jpg"
+   }
+  ]
  },
  {
   "id": "palacio-barolo",
   "name": "Palacio Barolo",
-  "file": "Palacio Barolo 10.jpg"
+  "file": "Palacio Barolo 10.jpg",
+  "extra": [
+   {
+    "file": "Divino Barolo II.jpg"
+   },
+   {
+    "file": "Divino Barolo III.jpg"
+   }
+  ]
  },
  {
   "id": "reserva-costanera-sur",
   "name": "Reserva Ecológica Costanera Sur",
-  "file": "Reserva ecológica de Buenos Aires.jpg"
+  "file": "Reserva ecológica de Buenos Aires.jpg",
+  "extra": [
+   {
+    "file": "J34 582 Costanera Sur, Río de la Plata.jpg"
+   },
+   {
+    "file": "J37 613 Laguna de los Coipos.jpg"
+   }
+  ]
  },
  {
   "id": "puerto-madero",
   "name": "Diques de Puerto Madero y Puente de la Mujer",
-  "file": "Puente de la mujer, Buenos Aires (32008).jpg"
+  "file": "Puente de la mujer, Buenos Aires (32008).jpg",
+  "extra": [
+   {
+    "file": "2011.10.17.151426 Puente de la Mujer Puerto Madero Buenos Aires.jpg"
+   },
+   {
+    "file": "2011.10.17.162313 Puente de la Mujer Puerto Madero Buenos Aires.jpg"
+   }
+  ]
  },
  {
   "id": "manzana-de-las-luces",
   "name": "Manzana de las Luces",
-  "file": "Manzana de las luces fachada.jpg"
+  "file": "Manzana de las luces fachada.jpg",
+  "extra": [
+   {
+    "file": "2011.10.16.171602 Manzana de las Luces Buenos Aires.jpg"
+   },
+   {
+    "file": "2011.10.16.171900 Manzana de las Luces Buenos Aires.jpg"
+   }
+  ]
  },
  {
   "id": "cafe-tortoni",
   "name": "Café Tortoni",
-  "file": "Café Tortoni.JPG"
+  "file": "Café Tortoni.JPG",
+  "extra": [
+   {
+    "file": "DefPuebloCABA - Café Tortoni Bar Notable.jpg"
+   },
+   {
+    "file": "Frente del Café Tortoni.jpg"
+   }
+  ]
  },
  {
   "id": "plaza-san-martin",
   "name": "Plaza San Martín",
-  "file": "Plaza San Martín - Buenos Aires.jpg"
+  "file": "Plaza San Martín - Buenos Aires.jpg",
+  "extra": [
+   {
+    "file": "Buenos Aires San Martin Park.JPG"
+   },
+   {
+    "file": "J31 592 Plaza San Martín.jpg"
+   }
+  ]
  },
  {
   "id": "museo-casa-gardel",
   "name": "Museo Casa Carlos Gardel",
-  "file": "Museo Carlos Gardel, Buenos Aires.jpg"
+  "file": "Museo Carlos Gardel, Buenos Aires.jpg",
+  "extra": [
+   {
+    "file": "Museo Casa Carlos Gardel.jpg"
+   },
+   {
+    "file": "ID 337 Casa-Museo de Carlos Gardel Interior 5321.jpg"
+   }
+  ]
  },
  {
   "id": "konex",
   "name": "Ciudad Cultural Konex",
-  "file": "Ciudad Cultural Konex.jpg"
+  "file": "Ciudad Cultural Konex.jpg",
+  "extra": [
+   {
+    "file": "Ciudad Cultural Konex durante la Media Party Buenos Aires 2025.jpg"
+   }
+  ]
  },
  {
   "id": "jardin-japones",
   "name": "Jardín Japonés",
-  "file": "Jardín Japonés de Buenos Aires 01.jpg"
+  "file": "Jardín Japonés de Buenos Aires 01.jpg",
+  "extra": [
+   {
+    "file": "Japanese Garden, Buenos Aires, Argentina, 15th. Jan 2011 - Flickr - PhillipC.jpg"
+   },
+   {
+    "file": "CABA - Palermo - Jardín Japonés.jpg"
+   }
+  ]
  },
  {
   "id": "rosedal",
@@ -62,7 +144,12 @@
  {
   "id": "planetario",
   "name": "Planetario Galileo Galilei",
-  "file": "Planetario de Buenos Aires 3.jpg"
+  "file": "Planetario de Buenos Aires 3.jpg",
+  "extra": [
+   {
+    "file": "Galileo Galilei planetárium. Fortepan 85102.jpg"
+   }
+  ]
  },
  {
   "id": "malba",
@@ -72,32 +159,77 @@
  {
   "id": "jardin-botanico",
   "name": "Jardín Botánico Carlos Thays",
-  "file": "2019 Buenos Aires - Invernadero del Jardín Botánico.jpg"
+  "file": "2019 Buenos Aires - Invernadero del Jardín Botánico.jpg",
+  "extra": [
+   {
+    "file": "2019 Buenos Aires - Jardín Botánico.jpg"
+   },
+   {
+    "file": "Buenos Aires Botanical Gardens, 15th. Jan. 2011 - Flickr - PhillipC (1).jpg"
+   }
+  ]
  },
  {
   "id": "palermo-soho",
   "name": "Plaza Serrano y Palermo Soho",
-  "file": "Buenos Aires - Plazoleta Julio Cortazar.jpg"
+  "file": "Buenos Aires - Plazoleta Julio Cortazar.jpg",
+  "extra": [
+   {
+    "file": "Artesanos - plaza serrano - palermo soho - panoramio (3).jpg"
+   }
+  ]
  },
  {
   "id": "cementerio-chacarita",
   "name": "Cementerio de la Chacarita",
-  "file": "Cementerio de La Chacarita 01.JPG"
+  "file": "Cementerio de La Chacarita 01.JPG",
+  "extra": [
+   {
+    "file": "Cementerio de La Chacarita 02.JPG"
+   },
+   {
+    "file": "Cementerio de La Chacarita 06.JPG"
+   }
+  ]
  },
  {
   "id": "mercado-de-pulgas",
   "name": "Mercado de Pulgas",
-  "file": "Mercado de las Pulgas Colegiales.jpg"
+  "file": "Mercado de las Pulgas Colegiales.jpg",
+  "extra": [
+   {
+    "file": "DefPuebloCABA - Mercado de las Pulgas (3).jpg"
+   },
+   {
+    "file": "DefPuebloCABA - Mercado de las Pulgas (2).jpg"
+   }
+  ]
  },
  {
   "id": "cementerio-recoleta",
   "name": "Cementerio de la Recoleta",
-  "file": "Cementerio de la Recoleta.jpg"
+  "file": "Cementerio de la Recoleta.jpg",
+  "extra": [
+   {
+    "file": "RB 20191102 Recoleta-41.jpg"
+   },
+   {
+    "file": "La Recoleta Cemetery (5459977184).jpg"
+   }
+  ]
  },
  {
   "id": "bellas-artes",
   "name": "Museo Nacional de Bellas Artes",
-  "file": "MNBA fachada.jpg"
+  "file": "MNBA fachada.jpg",
+  "extra": [
+   {
+    "file": "Museo Nacional de Bellas Artes (5459497909).jpg"
+   },
+   {
+    "file": "2018-10-19 Recoleta, Buenos Aires, Argentina (Martin Rulsch) 14.jpg"
+   }
+  ]
  },
  {
   "id": "floralis",
@@ -108,7 +240,15 @@
  {
   "id": "centro-cultural-recoleta",
   "name": "Centro Cultural Recoleta",
-  "file": "Centro cultural recoleta 01.jpg"
+  "file": "Centro cultural recoleta 01.jpg",
+  "extra": [
+   {
+    "file": "CCRecoleta001.JPG"
+   },
+   {
+    "file": "Convento de los Recoletos Franciscanos.jpg"
+   }
+  ]
  },
  {
   "id": "barrio-chino",
@@ -118,47 +258,113 @@
  {
   "id": "barrancas-belgrano",
   "name": "Barrancas de Belgrano",
-  "file": "Barrancas de Belgrano faroles.jpg"
+  "file": "Barrancas de Belgrano faroles.jpg",
+  "extra": [
+   {
+    "file": "Pabellon Barracas.JPG"
+   }
+  ]
  },
  {
   "id": "museo-larreta",
   "name": "Museo de Arte Español Enrique Larreta",
-  "file": "Museo de Arte Español Enrique Larreta esquina.jpg"
+  "file": "Museo de Arte Español Enrique Larreta esquina.jpg",
+  "extra": [
+   {
+    "file": "MuseoLarreta2.jpg"
+   },
+   {
+    "file": "Museo de Arte Español Enrique Larreta 03.jpg"
+   }
+  ]
  },
  {
   "id": "parque-memoria",
   "name": "Parque de la Memoria",
-  "file": "Parque de la Memoria, Buenos Aires - 1.JPG"
+  "file": "Parque de la Memoria, Buenos Aires - 1.JPG",
+  "extra": [
+   {
+    "file": "Atardecer en el Parque de la memoria.jpg"
+   },
+   {
+    "file": "Mural gris plomo nunca mas.jpg"
+   }
+  ]
  },
  {
   "id": "parque-saavedra",
   "name": "Parque Saavedra",
-  "file": "DefPuebloCABA - Barrio Parque Saavedra (1).jpg"
+  "file": "DefPuebloCABA - Barrio Parque Saavedra (1).jpg",
+  "extra": [
+   {
+    "file": "Parque Saavedra 02.jpg"
+   },
+   {
+    "file": "Parque Saavedra 05.jpg"
+   }
+  ]
  },
  {
   "id": "caminito",
   "name": "Caminito",
-  "file": "El caminito2 - Buenos Aires - Argentina.jpg"
+  "file": "El caminito2 - Buenos Aires - Argentina.jpg",
+  "extra": [
+   {
+    "file": "2018-10-19 La Boca, Buenos Aires, Argentina (Martin Rulsch) 21.jpg"
+   },
+   {
+    "file": "2018-10-19 La Boca, Buenos Aires, Argentina (Martin Rulsch) 17.jpg"
+   }
+  ]
  },
  {
   "id": "feria-san-telmo",
   "name": "Feria de San Telmo",
-  "file": "Buenos Aires - Plaza Dorrego - 20061204b.jpg"
+  "file": "Buenos Aires - Plaza Dorrego - 20061204b.jpg",
+  "extra": [
+   {
+    "file": "San Telmo, Buenos Aires, Argentina, Jan. 2011 - Flickr - PhillipC.jpg"
+   },
+   {
+    "file": "Buenos Aires kamienica Defensa 1098.jpg"
+   }
+  ]
  },
  {
   "id": "mercado-san-telmo",
   "name": "Mercado de San Telmo",
-  "file": "Mercado San Telmo.JPG"
+  "file": "Mercado San Telmo.JPG",
+  "extra": [
+   {
+    "file": "San Telmo Market (5423590996).jpg"
+   },
+   {
+    "file": "San Telmo Market (5422977253).jpg"
+   }
+  ]
  },
  {
   "id": "usina-del-arte",
   "name": "Usina del Arte",
-  "file": "Usina del arte buenosaires.jpg"
+  "file": "Usina del arte buenosaires.jpg",
+  "extra": [
+   {
+    "file": "Buenos Aires Fabryka Sztuki 1.jpg"
+   },
+   {
+    "file": "Usina del Arte.jpg"
+   }
+  ]
  },
  {
   "id": "proa",
   "name": "Fundación Proa",
-  "file": "Fachada del edificio de Fundación Proa, La Boca.jpg"
+  "file": "Fachada del edificio de Fundación Proa, La Boca.jpg",
+  "extra": [
+   {
+    "file": "CasaPROA-LaBoca.jpg"
+   }
+  ]
  },
  {
   "id": "quinquela",
@@ -168,12 +374,28 @@
  {
   "id": "pasaje-lanin",
   "name": "Pasaje Lanín",
-  "file": "Pasaje Lanín, Barracas 07.jpg"
+  "file": "Pasaje Lanín, Barracas 07.jpg",
+  "extra": [
+   {
+    "file": "Pasaje Lanín, Barracas 05.jpg"
+   },
+   {
+    "file": "Calle Lanín, Buenos Aires 03.jpg"
+   }
+  ]
  },
  {
   "id": "parque-lezama",
   "name": "Parque Lezama",
-  "file": "Parque Lezama 2019.jpg"
+  "file": "Parque Lezama 2019.jpg",
+  "extra": [
+   {
+    "file": "Parque Lezama - 297.JPG"
+   },
+   {
+    "file": "Parque Lezama, escalera, grutesco.jpg"
+   }
+  ]
  },
  {
   "id": "museo-pasion-boquense",
@@ -188,27 +410,64 @@
  {
   "id": "parque-centenario",
   "name": "Parque Centenario",
-  "file": "Buenos Aires - Caballito - Parque Centenario.jpg"
+  "file": "Buenos Aires - Caballito - Parque Centenario.jpg",
+  "extra": [
+   {
+    "file": "Fuente Parque Centenario, Buenos Aires 02.jpg"
+   },
+   {
+    "file": "Laguna y fuente Parque Centenario, Buenos Aires.jpg"
+   }
+  ]
  },
  {
   "id": "museo-ciencias-naturales",
   "name": "Museo Argentino de Ciencias Naturales",
-  "file": "MACN24021402.JPG"
+  "file": "MACN24021402.JPG",
+  "extra": [
+   {
+    "file": "MACNBR001.JPG"
+   },
+   {
+    "file": "MACNBR039.JPG"
+   }
+  ]
  },
  {
   "id": "mercado-progreso",
   "name": "Mercado del Progreso",
-  "file": "Mercado del Progreso..JPG"
+  "file": "Mercado del Progreso..JPG",
+  "extra": [
+   {
+    "file": "Mercado del Progreso - Interior 2.JPG"
+   }
+  ]
  },
  {
   "id": "homero-manzi",
   "name": "Esquina Homero Manzi",
-  "file": "DefPuebloCABA - Esquina Homero Manzi Boedo.jpg"
+  "file": "DefPuebloCABA - Esquina Homero Manzi Boedo.jpg",
+  "extra": [
+   {
+    "file": "Esquina San Juan y Boedo.jpg"
+   },
+   {
+    "file": "Bar Esquina Homero Manzi.jpg"
+   }
+  ]
  },
  {
   "id": "plaza-flores",
   "name": "Plaza Flores y Basílica de San José de Flores",
-  "file": "Basílica de San José de Flores vista desde la plaza 2.JPG"
+  "file": "Basílica de San José de Flores vista desde la plaza 2.JPG",
+  "extra": [
+   {
+    "file": "San José de Flores (39690414084).jpg"
+   },
+   {
+    "file": "Cúpula de la Basílica de San José de Flores.jpg"
+   }
+  ]
  },
  {
   "id": "parque-avellaneda",
@@ -218,12 +477,28 @@
  {
   "id": "plaza-arenales",
   "name": "Plaza Arenales",
-  "file": "Plaza Arenales.JPG"
+  "file": "Plaza Arenales.JPG",
+  "extra": [
+   {
+    "file": "Estatua Arenales.JPG"
+   },
+   {
+    "file": "Plaza Arenales 1.jpg"
+   }
+  ]
  },
  {
   "id": "tigre",
   "name": "Delta de Tigre",
-  "file": "Lanchas colectivo y catamaranes en río Tigre.JPG"
+  "file": "Lanchas colectivo y catamaranes en río Tigre.JPG",
+  "extra": [
+   {
+    "file": "J34 895 Río Tigre.jpg"
+   },
+   {
+    "file": "El Jilguero.jpg"
+   }
+  ]
  },
  {
   "id": "san-isidro",
@@ -233,7 +508,12 @@
  {
   "id": "la-plata",
   "name": "Catedral y Museo de La Plata",
-  "file": "Catedral de La Plata 1 - panoramio.jpg"
+  "file": "Catedral de La Plata 1 - panoramio.jpg",
+  "extra": [
+   {
+    "file": "CATEDRAL - LA PLATA-221.jpg"
+   }
+  ]
  },
  {
   "id": "colonia",
@@ -298,7 +578,15 @@
  {
   "id": "temaiken",
   "name": "Temaikèn",
-  "file": "Temaiken2.jpg"
+  "file": "Temaiken2.jpg",
+  "extra": [
+   {
+    "file": "Lugar de las aves. Bioparque Temaiken.jpg"
+   },
+   {
+    "file": "Paisaje - Temaiken.jpg"
+   }
+  ]
  },
  {
   "id": "tecnopolis",
@@ -308,27 +596,64 @@
  {
   "id": "ecoparque",
   "name": "Ecoparque de Buenos Aires",
-  "file": "Ecoparque - Zoológico de Buenos Aires 01.jpg"
+  "file": "Ecoparque - Zoológico de Buenos Aires 01.jpg",
+  "extra": [
+   {
+    "file": "Cabra Amaltea con Jupiter pequeño, André-César Vermare.jpg"
+   },
+   {
+    "file": "Ecoparque - Zoológico de Buenos Aires 07.jpg"
+   }
+  ]
  },
  {
   "id": "parque-de-la-costa",
   "name": "Parque de la Costa",
-  "file": "Montañas rusas en el Parque de la Costa 2.jpg"
+  "file": "Montañas rusas en el Parque de la Costa 2.jpg",
+  "extra": [
+   {
+    "file": "Montañas rusas en el Parque de la Costa.jpg"
+   }
+  ]
  },
  {
   "id": "guerrin",
   "name": "Güerrín",
-  "file": "Fachada de la tradicional pizzería Pizzería Güerrín sobre la Avenida Corrientes, en la Ciudad de Buenos Aires.jpg"
+  "file": "Fachada de la tradicional pizzería Pizzería Güerrín sobre la Avenida Corrientes, en la Ciudad de Buenos Aires.jpg",
+  "extra": [
+   {
+    "file": "Guerrin pizza fugazza queso.jpg"
+   },
+   {
+    "file": "Guerrin segundo piso.jpg"
+   }
+  ]
  },
  {
   "id": "el-cuartito",
   "name": "El Cuartito",
-  "file": "Pizzería El Cuartito 04.jpg"
+  "file": "Pizzería El Cuartito 04.jpg",
+  "extra": [
+   {
+    "file": "Pizzas en El Cuartito 02.jpg"
+   },
+   {
+    "file": "Fugazzetta pizza served at \"El Cuartito\" Pizzería (Buenos Aires, Argentina).jpg"
+   }
+  ]
  },
  {
   "id": "las-cuartetas",
   "name": "Las Cuartetas",
-  "file": "Las cuartetas.JPG"
+  "file": "Las cuartetas.JPG",
+  "extra": [
+   {
+    "file": "Pizza-grande-las-cuartetas.jpg"
+   },
+   {
+    "file": "Porcion-de-pizza-las-cuartetas.jpg"
+   }
+  ]
  },
  {
   "id": "banchero",
@@ -353,62 +678,155 @@
  {
   "id": "bar-oviedo",
   "name": "Bar Oviedo",
-  "file": "Bar Oviedo Mataderos 06.JPG"
+  "file": "Bar Oviedo Mataderos 06.JPG",
+  "extra": [
+   {
+    "file": "Bar Oviedo Mataderos 01.JPG"
+   }
+  ]
  },
  {
   "id": "museo-evita",
   "name": "Museo Evita",
-  "file": "Museo lafinur 2298 004 ex.jpg"
+  "file": "Museo lafinur 2298 004 ex.jpg",
+  "extra": [
+   {
+    "file": "Museo Evita patio andaluz.jpg"
+   },
+   {
+    "file": "Interior del Museo Evita.jpg"
+   }
+  ]
  },
  {
   "id": "coleccion-fortabat",
   "name": "Colección Amalia Lacroze de Fortabat",
-  "file": "Fortabat Museum at Puerto Madero.jpg"
+  "file": "Fortabat Museum at Puerto Madero.jpg",
+  "extra": [
+   {
+    "file": "Colección de Arte Amalia Lacroze de Fortabat.jpg"
+   },
+   {
+    "file": "Fortabat Museum2.jpg"
+   }
+  ]
  },
  {
   "id": "museo-moderno",
   "name": "Museo de Arte Moderno de Buenos Aires",
-  "file": "MAMBA, San Telmo.jpg"
+  "file": "MAMBA, San Telmo.jpg",
+  "extra": [
+   {
+    "file": "Museo de Arte Moderno de Buenos Aires.jpg"
+   },
+   {
+    "file": "Ampliación MAMBA 2018 (03).jpg"
+   }
+  ]
  },
  {
   "id": "museo-xul-solar",
   "name": "Museo Xul Solar",
-  "file": "Museo Xul Solar interior.jpg"
+  "file": "Museo Xul Solar interior.jpg",
+  "extra": [
+   {
+    "file": "Museo Xul Solar fachada.jpg"
+   },
+   {
+    "file": "Casa Museo Xul Solar.jpg"
+   }
+  ]
  },
  {
   "id": "museo-arte-decorativo",
   "name": "Museo Nacional de Arte Decorativo",
-  "file": "Museo de Arte Decorativo.jpg"
+  "file": "Museo de Arte Decorativo.jpg",
+  "extra": [
+   {
+    "file": "MNAD004.JPG"
+   },
+   {
+    "file": "MNAD005.JPG"
+   }
+  ]
  },
  {
   "id": "museo-fernandez-blanco",
   "name": "Museo Fernández Blanco",
-  "file": "Museo fernandez blacno foto jordan 01.jpg"
+  "file": "Museo fernandez blacno foto jordan 01.jpg",
+  "extra": [
+   {
+    "file": "Palacio Noel (fachada).JPG"
+   },
+   {
+    "file": "Museo fernandez blacno foto jordan 02.jpg"
+   }
+  ]
  },
  {
   "id": "ateneo-grand-splendid",
   "name": "El Ateneo Grand Splendid",
-  "file": "Buenos Aires ksiegarnia El Ateneo 1.jpg"
+  "file": "Buenos Aires ksiegarnia El Ateneo 1.jpg",
+  "extra": [
+   {
+    "file": "ElAteneo.jpg"
+   },
+   {
+    "file": "Buenos Aires ksiegarnia El Ateneo 2.jpg"
+   }
+  ]
  },
  {
   "id": "museo-de-la-inmigracion",
   "name": "Museo de la Inmigración (MUNTREF)",
-  "file": "Vista externa del ex Hotel de Inmigrantes, Buenos Aires.jpg"
+  "file": "Vista externa del ex Hotel de Inmigrantes, Buenos Aires.jpg",
+  "extra": [
+   {
+    "file": "Buenos Aires - Museo Hotel de Inmigrantes 01.JPG"
+   },
+   {
+    "file": "Buenos Aires - Museo Hotel de Inmigrantes 04.JPG"
+   }
+  ]
  },
  {
   "id": "museo-historico-nacional",
   "name": "Museo Histórico Nacional",
-  "file": "Frente del Museo Histórico Nacional.jpg"
+  "file": "Frente del Museo Histórico Nacional.jpg",
+  "extra": [
+   {
+    "file": "MHN002.JPG"
+   },
+   {
+    "file": "MHN003.JPG"
+   }
+  ]
  },
  {
   "id": "museo-sivori",
   "name": "Museo Sívori",
-  "file": "Museo sivori gcba.jpg"
+  "file": "Museo sivori gcba.jpg",
+  "extra": [
+   {
+    "file": "Palermo, Buenos Aires (5463061438).jpg"
+   },
+   {
+    "file": "Museo sivori interior 01.jpg"
+   }
+  ]
  },
  {
   "id": "biblioteca-nacional",
   "name": "Biblioteca Nacional Mariano Moreno",
-  "file": "Biblioteca Nacional de la República Argentina, Buenos Aires, Argentina-21Feb2011.jpg"
+  "file": "Biblioteca Nacional de la República Argentina, Buenos Aires, Argentina-21Feb2011.jpg",
+  "extra": [
+   {
+    "file": "Cornisa.jpg"
+   },
+   {
+    "file": "Biblioteca nacional exterior.jpg"
+   }
+  ]
  },
  {
   "id": "prohibido-no-tocar",
@@ -423,12 +841,28 @@
  {
   "id": "republica-de-los-ninos",
   "name": "República de los Niños",
-  "file": "Desde el lago una mirada hacia el castillo.JPG"
+  "file": "Desde el lago una mirada hacia el castillo.JPG",
+  "extra": [
+   {
+    "file": "La República de los Niños 19 avión.jpg"
+   },
+   {
+    "file": "HijitusRepu.JPG"
+   }
+  ]
  },
  {
   "id": "isla-martin-garcia",
   "name": "Isla Martín García",
-  "file": "Isla Martín García 01.jpg"
+  "file": "Isla Martín García 01.jpg",
+  "extra": [
+   {
+    "file": "Isla Martín García 03.jpg"
+   },
+   {
+    "file": "Isla Martín García, Barrio Chino 05.jpg"
+   }
+  ]
  },
  {
   "id": "san-antonio-de-areco",
@@ -438,67 +872,168 @@
  {
   "id": "lujan",
   "name": "Basílica y museos de Luján",
-  "file": "Basilica Lujan.JPG"
+  "file": "Basilica Lujan.JPG",
+  "extra": [
+   {
+    "file": "Basílica de Luján - vista desde atras 02.JPG"
+   },
+   {
+    "file": "Basílica Luján desde Plaza Belgrano.jpg"
+   }
+  ]
  },
  {
   "id": "museo-de-arte-tigre",
   "name": "Museo de Arte Tigre",
-  "file": "Museo de arte de Tigre.JPG"
+  "file": "Museo de arte de Tigre.JPG",
+  "extra": [
+   {
+    "file": "La Pasarela De La Terraza Del Muse Del Arte De Tigre (197332687).jpeg"
+   },
+   {
+    "file": "Canales del Delta de Tigre 02.jpg"
+   }
+  ]
  },
  {
   "id": "villa-ocampo",
   "name": "Villa Ocampo",
-  "file": "Villa Ocampo.jpg"
+  "file": "Villa Ocampo.jpg",
+  "extra": [
+   {
+    "file": "Villa Ocampo San Isidro 18.JPG"
+   },
+   {
+    "file": "Villa Ocampo San Isidro 37.JPG"
+   }
+  ]
  },
  {
   "id": "chascomus",
   "name": "Laguna de Chascomús",
-  "file": "Costanera de Chascomús.jpg"
+  "file": "Costanera de Chascomús.jpg",
+  "extra": [
+   {
+    "file": "Bird in Buenos Aires Sunset - panoramio.jpg"
+   },
+   {
+    "file": "Chascomús, Buenos Aires Province, Argentina - panoramio (31).jpg"
+   }
+  ]
  },
  {
   "id": "paseo-de-la-costa-vicente-lopez",
   "name": "Paseo de la Costa de Vicente López",
-  "file": "Paseo de la Costa de Vicente López.jpg"
+  "file": "Paseo de la Costa de Vicente López.jpg",
+  "extra": [
+   {
+    "file": "Cartel en la costanera de Vicente López.jpg"
+   },
+   {
+    "file": "Costanera Vicente López.jpg"
+   }
+  ]
  },
  {
   "id": "feria-plaza-francia",
   "name": "Feria Artesanal de Plaza Francia",
-  "file": "Buenos Aires - Recoleta - Plaza Intendente Alvear.jpg"
+  "file": "Buenos Aires - Recoleta - Plaza Intendente Alvear.jpg",
+  "extra": [
+   {
+    "file": "Plaza Intendente Alvear2.jpg"
+   },
+   {
+    "file": "Plaza Intendente Alvear4.jpg"
+   }
+  ]
  },
  {
   "id": "museo-arte-popular",
   "name": "Museo de Arte Popular José Hernández",
-  "file": "Vista del frente del MAP - Museo de Arte Popular José Hernández.jpg"
+  "file": "Vista del frente del MAP - Museo de Arte Popular José Hernández.jpg",
+  "extra": [
+   {
+    "file": "Vista del jardín del museo.jpg"
+   },
+   {
+    "file": "Salón central. Muestra \"Ponchos del Bicentenario\".jpg"
+   }
+  ]
  },
  {
   "id": "museo-del-cine",
   "name": "Museo del Cine Pablo Ducrós Hicken",
-  "file": "Museo del Cine, Buenos Aires.jpg"
+  "file": "Museo del Cine, Buenos Aires.jpg",
+  "extra": [
+   {
+    "file": "Museo del Cine argentino 01.jpg"
+   },
+   {
+    "file": "Museo del Cine argentino 06.jpg"
+   }
+  ]
  },
  {
   "id": "museo-perlotti",
   "name": "Museo de Esculturas Luis Perlotti",
-  "file": "Museo de Esculturas Luis Perlotti, Buenos Aires 18.jpg"
+  "file": "Museo de Esculturas Luis Perlotti, Buenos Aires 18.jpg",
+  "extra": [
+   {
+    "file": "Museo de Esculturas Luis Perlotti, Buenos Aires 19.jpg"
+   },
+   {
+    "file": "Museo de Esculturas Luis Perlotti, Buenos Aires 08.jpg"
+   }
+  ]
  },
  {
   "id": "la-trastienda",
   "name": "La Trastienda Club",
-  "file": "Beatsteaks in Buenos Aires - La Trastienda.jpg"
+  "file": "Beatsteaks in Buenos Aires - La Trastienda.jpg",
+  "extra": [
+   {
+    "file": "Taura en vivo en La Trastienda.jpg"
+   }
+  ]
  },
  {
   "id": "teatro-vorterix",
   "name": "Teatro Vorterix",
-  "file": "Teatro Vorterix fachada.jpg"
+  "file": "Teatro Vorterix fachada.jpg",
+  "extra": [
+   {
+    "file": "Presentación Piedra que late 05.jpg"
+   },
+   {
+    "file": "Presentación Piedra que late 06.jpg"
+   }
+  ]
  },
  {
   "id": "paseo-la-plaza",
   "name": "Paseo La Plaza",
-  "file": "Paseo La Plaza - panoramio.jpg"
+  "file": "Paseo La Plaza - panoramio.jpg",
+  "extra": [
+   {
+    "file": "Buenos Aires - Paseo La Plaza 2.jpg"
+   },
+   {
+    "file": "Sala Pablo Picaso - Paseo La Plaza (1).jpg"
+   }
+  ]
  },
  {
   "id": "pena-casa-de-la-cultura",
   "name": "Peña de la Casa de la Cultura",
-  "file": "Fachada del Diario La Prensa.jpg"
+  "file": "Fachada del Diario La Prensa.jpg",
+  "extra": [
+   {
+    "file": "Buenos Aires Argentina (5269193185).jpg"
+   },
+   {
+    "file": "Avenida de Mayo estatua La Prensa.jpg"
+   }
+  ]
  },
  {
   "id": "el-beso",
@@ -518,12 +1053,28 @@
  {
   "id": "el-viejo-almacen",
   "name": "El Viejo Almacén",
-  "file": "San Telmo, El Viejo Almacén.jpg"
+  "file": "San Telmo, El Viejo Almacén.jpg",
+  "extra": [
+   {
+    "file": "Bar Viejo Almacén.jpg"
+   },
+   {
+    "file": "SpectacleAlmacén 02.jpg"
+   }
+  ]
  },
  {
   "id": "confiteria-la-ideal",
   "name": "Confitería La Ideal",
-  "file": "Confitería La Ideal 01.jpg"
+  "file": "Confitería La Ideal 01.jpg",
+  "extra": [
+   {
+    "file": "Confitería La Ideal 05.jpg"
+   },
+   {
+    "file": "Confitería La Ideal 04.jpg"
+   }
+  ]
  },
  {
   "id": "36-billares",
@@ -1087,11 +1638,27 @@
  },
  {
   "id": "museo-sitio-esma",
-  "file": "Espacio Memoria y DDHH - Ex Casino de Oficiales 1.JPG"
+  "file": "Espacio Memoria y DDHH - Ex Casino de Oficiales 1.JPG",
+  "extra": [
+   {
+    "file": "Editaton para la memoria (17).JPG"
+   },
+   {
+    "file": "Editaton para la memoria (18).JPG"
+   }
+  ]
  },
  {
   "id": "parque-chas",
-  "file": "Parque Chas 01.JPG"
+  "file": "Parque Chas 01.JPG",
+  "extra": [
+   {
+    "file": "Centro Parque Chas.jpg"
+   },
+   {
+    "file": "Parque Chas 05.JPG"
+   }
+  ]
  },
  {
   "id": "galpon-catalinas-sur",
@@ -1103,7 +1670,15 @@
  },
  {
   "id": "parque-sarmiento",
-  "file": "Parque sarmiento saavedra entrada.jpg"
+  "file": "Parque sarmiento saavedra entrada.jpg",
+  "extra": [
+   {
+    "file": "Parque sarmiento arboleda interior.jpg"
+   },
+   {
+    "file": "Parque sarmiento entrada con pista.jpg"
+   }
+  ]
  },
  {
   "id": "el-banderin",
@@ -1115,11 +1690,24 @@
  },
  {
   "id": "barrio-coreano",
-  "file": "Barrio Coreano de Buenos Aires 06.jpg"
+  "file": "Barrio Coreano de Buenos Aires 06.jpg",
+  "extra": [
+   {
+    "file": "Barrio Coreano de Buenos Aires 05.jpg"
+   },
+   {
+    "file": "Barrio Coreano de Buenos Aires 04.jpg"
+   }
+  ]
  },
  {
   "id": "centro-cultural-25-de-mayo",
-  "file": "Complejo Cultural Teatro 25 de Mayo Villa Urquiza.jpg"
+  "file": "Complejo Cultural Teatro 25 de Mayo Villa Urquiza.jpg",
+  "extra": [
+   {
+    "file": "Complejo Cultural Teatro 25 de Mayo Villa Urquiza, II.jpg"
+   }
+  ]
  },
  {
   "id": "parque-de-la-ciudad",
@@ -1127,11 +1715,27 @@
  },
  {
   "id": "parque-chacabuco",
-  "file": "Parque Chacabuco, Buenos Aires, diciembre de 2017 04.jpg"
+  "file": "Parque Chacabuco, Buenos Aires, diciembre de 2017 04.jpg",
+  "extra": [
+   {
+    "file": "Iglesia Medalla Milagrosa.JPG"
+   },
+   {
+    "file": "Fuente Chacabuco, Parque Chacabuco, Buenos Aires.jpg"
+   }
+  ]
  },
  {
   "id": "parque-de-los-patricios",
-  "file": "ParqueDeLosPatricios-1.jpg"
+  "file": "ParqueDeLosPatricios-1.jpg",
+  "extra": [
+   {
+    "file": "DefPuebloCABA - Barrio Parque de los Patricios (7).jpg"
+   },
+   {
+    "file": "DefPuebloCABA - Barrio Parque de los Patricios (2).jpg"
+   }
+  ]
  },
  {
   "id": "circuito-cultural-barracas",
@@ -1139,7 +1743,12 @@
  },
  {
   "id": "el-tokio",
-  "file": "Bar notable \"El Tokio\" 01.jpg"
+  "file": "Bar notable \"El Tokio\" 01.jpg",
+  "extra": [
+   {
+    "file": "Bar notable \"El Tokio\" 02.jpg"
+   }
+  ]
  },
  {
   "id": "versalles-esperando-la-carroza",
@@ -1147,11 +1756,24 @@
  },
  {
   "id": "nueva-pompeya",
-  "file": "Santuario Nuestra Señora del Rosario de Pompeya, Buenos Aires 01.jpg"
+  "file": "Santuario Nuestra Señora del Rosario de Pompeya, Buenos Aires 01.jpg",
+  "extra": [
+   {
+    "file": "Santuario Nuestra Señora del Rosario de Pompeya, Buenos Aires 02.jpg"
+   },
+   {
+    "file": "Iglesia Santuario Nuestra Señora del Rosario de Pompeya, Buenos Aires 2.jpg"
+   }
+  ]
  },
  {
   "id": "barrio-rawson",
-  "file": "Barrio Rawson 03.jpg"
+  "file": "Barrio Rawson 03.jpg",
+  "extra": [
+   {
+    "file": "Barrio Rawson 02.jpg"
+   }
+  ]
  },
  {
   "id": "lacade",
@@ -1159,7 +1781,15 @@
  },
  {
   "id": "museo-del-automovil",
-  "file": "Museo del Automovil, Villa Real, Buenos Aires.jpg"
+  "file": "Museo del Automovil, Villa Real, Buenos Aires.jpg",
+  "extra": [
+   {
+    "file": "Museo del Automóvil, (Villa Real) 01.jpg"
+   },
+   {
+    "file": "Museo del Automóvil, (Villa Real) 07.jpg"
+   }
+  ]
  },
  {
   "id": "estacion-constitucion",
@@ -1167,7 +1797,15 @@
  },
  {
   "id": "cafe-de-garcia",
-  "file": "Café de García 16.jpg"
+  "file": "Café de García 16.jpg",
+  "extra": [
+   {
+    "file": "Café de García 14.jpg"
+   },
+   {
+    "file": "Café de García 11.jpg"
+   }
+  ]
  },
  {
   "id": "raices-saavedra",

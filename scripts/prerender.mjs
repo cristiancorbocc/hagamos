@@ -32,6 +32,8 @@ const PAGE_CSS = [
   ['/blog', bySelector('.blog-toc')],
   ['/en', bySelector('.blog-toc')],
   ['/que-plan-va-con-vos', bySelector('.quiz-')],
+  // Galería de la ficha de cada lugar (07/12/2026): su CSS va en el HTML para que la fila no salte al llegar.
+  ['/lugares/', bySelector('.place-gallery-list')],
 ];
 const withPageCss = (html, path) => {
   const css = PAGE_CSS.find(([prefix, file]) => file && (path === prefix || path.startsWith(prefix.endsWith('/') ? prefix : `${prefix}/`)))?.[1];

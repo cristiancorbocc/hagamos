@@ -1,5 +1,18 @@
 # DECISIONS — MVP local HAGAMOS (2026-11-10)
 
+## Galería de fotos en la ficha de cada lugar (07/12/2026, dueño)
+- Aprobada por el dueño en la 5.ª tanda; aviso del 07/12: "no tenemos tantas, considerá referencias en caso de ser
+  necesario".
+- Decidido: 3 fotos debajo del consejo. Primero las exactas extra de Commons (hasta 2, distintas de la principal y de
+  toda otra foto de lugar); si faltan, referencias de su categoría (`useReferencias` en `PhotoScope`), siempre con
+  "Foto ilustrativa" y alt "(no es …)", sin repetir en la pantalla. Un lugar con principal ilustrativa nunca lleva
+  extras "exactas".
+- Fuente: `scripts/place-photos.mjs --galeria` lee `extra` de `place-photos.json` (todo por `media-safety.mjs`).
+  Se miraron 92 lugares con candidatas: 85 quedaron con 1 o 2 (156 fotos); se descartaron por gente en primer plano,
+  borde blanco, foto dudosa del lugar o categoría equivocada (MALBA, Barrio Chino, Floralis, Areco, Tecnópolis).
+- Celular: fila deslizable con imán (se asoma la siguiente); compu: grilla de 3. 640×400 con width/height y lazy.
+  CSS en `PlaceGallery.css` (app.css está al límite de 11 kB) y en el HTML pre-armado de `/lugares/*`.
+
 ## Redes: YouTube con contexto del día y estándar nuevo desde ya (07/12/2026, tarde, dueño)
 - "Necesito que YouTube tenga contexto, estamos saliendo con un contenido de 'el próximo finde' y mañana ya termina el
   finde": se deja el top 5 de ayer (05/12). YouTube sube la pieza del día, ya validada con el contexto calendario, en 5

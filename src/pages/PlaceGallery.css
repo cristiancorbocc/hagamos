@@ -1,0 +1,49 @@
+/* Galería de la ficha de un lugar (07/12/2026). Fuera de app.css por el presupuesto de 11 kB. */
+
+/* Celular: fila deslizable con imán; se asoma la foto siguiente para invitar a deslizar. */
+.place-gallery-list {
+  display: flex;
+  gap: var(--s3);
+  margin: var(--s3) 0 0;
+  padding: 0 0 var(--s2);
+  list-style: none;
+  overflow-x: auto;
+  scroll-snap-type: x mandatory;
+  overscroll-behavior-x: contain;
+  scrollbar-width: thin;
+}
+
+.place-gallery-list > li {
+  flex: 0 0 82%;
+  margin: 0;
+  scroll-snap-align: start;
+}
+
+/* La foto de tarjeta trae márgenes negativos para pegarse al borde; acá va suelta y redondeada. */
+.place-gallery .card-photo {
+  margin: 0;
+  border-radius: var(--r-card);
+}
+
+.place-gallery-nota {
+  margin: var(--s2) 0 0;
+  color: var(--text-muted);
+  font-size: 0.875rem;
+}
+
+/* Compu: grilla de tres, sin deslizar. */
+@media (min-width: 768px) {
+  .place-gallery-list {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    overflow: visible;
+    scroll-snap-type: none;
+    padding: 0;
+  }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .place-gallery-list {
+    scroll-behavior: smooth;
+  }
+}

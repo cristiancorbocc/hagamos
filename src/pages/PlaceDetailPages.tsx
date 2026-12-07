@@ -24,6 +24,7 @@ import { INTENCIONES, PLANES_PATH, planPath, planSets } from '../planes/planes';
 import { Link } from '../router';
 import { hoyPath, tieneHoy } from '../hoy/paths';
 import { NotFoundPage } from './NotFoundPage';
+import { PlaceGallery } from './PlaceGallery';
 
 const VERIFIED_FMT = new Intl.DateTimeFormat('es-AR', { day: 'numeric', month: 'long', year: 'numeric', timeZone: 'UTC' });
 const verifiedLabel = (iso: string) => VERIFIED_FMT.format(new Date(`${iso}T00:00:00Z`));
@@ -227,6 +228,8 @@ function PlaceDetail({ place: p }: { place: Place }) {
           <strong>Consejo:</strong> {d.tip}
         </p>
       )}
+      {/* Galería de 2 o 3 fotos (dueño, 07/12/2026): exactas de Commons; si faltan, de referencia con "Foto ilustrativa". */}
+      <PlaceGallery place={p} />
       <QuickActions watch={actionsRef} whatsappHref={`https://wa.me/?text=${encodeURIComponent(placeWhatsappText(p))}`} mapsHref={placeMapUrl(p)} title={p.name} type="place" id={p.id} />
       <p className="agenda-source">
         {p.verified && d?.source && (
