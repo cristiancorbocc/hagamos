@@ -5,6 +5,8 @@ import { PLACES } from '../places/places';
 import { PLACE_PHOTOS } from '../places/photos';
 import { eventPhoto } from './eventPhoto';
 import { POOL_CREDITS } from './poolCredits';
+import { POOL_INDEX } from './poolIndex';
+import { FAMILY_POOLS } from './referencia';
 
 /** Licencias que no exigen mostrar crédito: dominio público y CC0 (Pixabay y Pexels tampoco lo exigen). */
 export const noAttribution = (license: string): boolean => /^(cc0|public domain|pd\b|pixabay|pexels)/i.test(license.trim());
@@ -16,6 +18,8 @@ export interface PhotoCoverage {
   places: { total: number; withoutPhoto: string[]; byLicense: Record<string, number>; needsCredit: string[] };
   events: { total: number; withoutPhoto: string[]; illustrative: number; real: number };
   pool: { total: number; byLicense: Record<string, number> };
+  /** Fotos de referencia disponibles por familia (bancos ref-* y de tipo de actividad). */
+  referencias: Record<string, number>;
 }
 
 const count = (acc: Record<string, number>, k: string) => ((acc[k] = (acc[k] ?? 0) + 1), acc);
@@ -45,5 +49,6 @@ export function photoCoverage(events: ReadonlyArray<AgendaEvent>): PhotoCoverage
     places: { total: PLACES.length, withoutPhoto, byLicense, needsCredit },
     events: ev,
     pool: { total: Object.keys(POOL_CREDITS).length, byLicense: pool },
+    referencias: Object.fromEntries(Object.entries(FAMILY_POOLS).map(([f, pools]) => [f, pools.reduce((n, p) => n + (POOL_INDEX[p]?.length ?? 0), 0)])),
   };
 }

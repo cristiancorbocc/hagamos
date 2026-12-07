@@ -1,11 +1,10 @@
 import { useEffect } from 'react';
-import { BrandPlaca } from '../components/BrandPlaca';
-import { CardPhoto } from '../components/CardPhoto';
+import { PlacePhoto } from '../components/PlaceCard';
 import { PageHeading } from '../components/PageHeading';
 import { CONTACT_EMAIL } from '../config/site';
 import { Breadcrumbs } from '../components/Breadcrumbs';
 import { EN_KIND, EN_PLACES, EN_PLACE_IDS, EN_PLACES_PATH, EN_SECTIONS, enPlacePath } from '../places/en';
-import { PLACES, placeMapUrl, placePath, placePhotoSrc, type Place } from '../places/places';
+import { PLACES, placeMapUrl, placePath, type Place } from '../places/places';
 import { Link } from '../router';
 import { postPath, visiblePosts } from '../blog/posts';
 
@@ -97,7 +96,7 @@ function EnPlaceCard({ p, priority = false }: { p: Place; priority?: boolean }) 
   const en = EN_PLACES[p.id]!;
   return (
     <article className="card place-card" aria-labelledby={`en-${p.id}`}>
-      {p.photo !== false ? <CardPhoto en src={placePhotoSrc(p.id)} illustrative={p.photoIllustrative} alt={p.photoIllustrative ? `Illustrative photo (not ${p.name})` : `${p.name}, ${p.barrio}`} priority={priority} /> : <BrandPlaca kind={p.kind} where={p.barrio} seed={p.id} />}
+      <PlacePhoto en place={p} priority={priority} />
       <div className="card-top">
         <span className="badge badge--category">{EN_KIND[p.kind]}</span>
         {p.free && <span className="badge badge--free">Free</span>}
@@ -185,7 +184,7 @@ function EnPlaceDetail({ id }: { id: string }) {
         {p.barrio}
         {p.zone === 'Escapadas' ? '' : ', Buenos Aires'}
       </p>
-      <div className="detail-photo">{p.photo !== false ? <CardPhoto en src={placePhotoSrc(p.id)} illustrative={p.photoIllustrative} alt={p.photoIllustrative ? `Illustrative photo (not ${p.name})` : `${p.name}, ${p.barrio}`} priority /> : <BrandPlaca kind={p.kind} where={p.barrio} seed={p.id} />}</div>
+      <div className="detail-photo"><PlacePhoto en place={p} priority /></div>
       <p className="lead">{en.why}</p>
       <p>{en.about}</p>
       <p className="tip">
@@ -293,7 +292,7 @@ export function EnglishPage() {
           return (
             <li key={id}>
               <article className="card place-card" aria-labelledby={`en-${id}`}>
-                <CardPhoto en src={placePhotoSrc(id)} illustrative={p.photoIllustrative} alt={p.photoIllustrative ? `Illustrative photo (not ${p.name})` : `${p.name}, ${p.barrio}`} />
+                <PlacePhoto en place={p} />
                 <h3 id={`en-${id}`} className="card-title">
                   <Link to={EN_PLACES[id] ? enPlacePath(id) : placePath(id)} className="card-link">
                     {p.name}

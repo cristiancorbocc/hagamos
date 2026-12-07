@@ -3,8 +3,9 @@ import { PageHeading } from '../components/PageHeading';
 import { SITE_URL } from '../config/site';
 import { QUESTIONS, QUIZ_PATH, quizResult, resultById, type Answers, type QuizResult } from '../domain/quiz';
 import { PLACES } from '../places/places';
-import { placePath, placePhotoSrc } from '../places/paths';
+import { placeImage, placePath } from '../places/paths';
 import { Link } from '../router';
+import { PlanThumb } from '../components/PlanThumb';
 
 function shareUrl(r: QuizResult, source: string) {
   const u = new URL(`${SITE_URL}${QUIZ_PATH}`);
@@ -53,7 +54,7 @@ export function QuizPage() {
           {places.map((p) => (
             <li key={p.id}>
               <Link to={placePath(p.id)} className="city-item" data-ev="quiz" data-ev-type="place" data-ev-id={p.id} data-ev-label={result.id}>
-                {p.photo !== false && <img className="city-thumb" src={placePhotoSrc(p.id)} alt="" width={160} height={100} loading="lazy" decoding="async" />}
+                <PlanThumb id={p.id} clave={p.kind} own={placeImage(p)} />
                 <span className="city-when">{p.kind}</span>
                 <span className="city-title">{p.name}</span>
                 <span className="city-where">{p.barrio}</span>

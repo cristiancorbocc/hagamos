@@ -5,6 +5,7 @@ import { todayInBuenosAires, type AgendaEvent } from '../events/importer';
 import { fechasCercanas } from '../events/fechas';
 import { monthEvents, monthName, monthPath, monthsFor, monthSummary } from '../events/month';
 import { eventPhoto } from '../photos/eventPhoto';
+import { PlanThumb } from '../components/PlanThumb';
 import { Link } from '../router';
 import { NotFoundPage } from './NotFoundPage';
 
@@ -12,10 +13,9 @@ import { NotFoundPage } from './NotFoundPage';
 const PER_CATEGORY = 4;
 
 function EventLink({ e, today }: { e: AgendaEvent; today: string }) {
-  const photo = eventPhoto(e, AGENDA_EVENTS);
   return (
     <Link to={agendaPath(e.id)} className="city-item">
-      {photo && <img className="city-thumb" src={photo.src} alt="" width={160} height={100} loading="lazy" decoding="async" />}
+      <PlanThumb id={e.id} clave={e.category} own={eventPhoto(e, AGENDA_EVENTS)} />
       <span className="city-when">{formatDates(e, today)}</span>
       <span className="city-title">{displayTitle(e.title)}</span>
       <span className="city-where">

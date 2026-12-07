@@ -12,3 +12,6 @@ export function placeMapUrl(p: { name: string; barrio: string; zone: string; map
   const q = p.mapQuery ? `${p.mapQuery}${p.mapQuery.includes(',') ? '' : where}` : `${p.name}, ${p.barrio}${where}`;
   return `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(q)}`;
 }
+
+/** Foto exacta de un lugar (la suya o una ilustrativa propia); null si no tiene: va una de referencia (`useCardImage`). */
+export const placeImage = (p: { id: string; photo?: false; photoIllustrative?: true }) => (p.photo !== false ? { src: placePhotoSrc(p.id), illustrative: Boolean(p.photoIllustrative) } : null);

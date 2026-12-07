@@ -7,7 +7,8 @@
 //   4. Escapadas: el filtro queda en la dirección y sobrevive a entrar y volver.
 //   5. Ficha de actividad: acciones en orden (Mandar al grupo → Cómo llegar → Ver fuente oficial).
 //   6. Barra fija del celular: aparece lejos de los botones, se esconde cerca y nunca sale en la compu.
-//   7. Nada tocable de menos de 24 px en el celular (WCAG 2.5.8).
+//   7. Grillas 100% con foto (exacta o de referencia), sin placas ni fotos repetidas en la misma pantalla.
+//   8. Nada tocable de menos de 24 px en el celular (WCAG 2.5.8).
 // Uso: npm run build && npm run qa:flujos   (o QA_BASE=https://www.chehagamos.com npm run qa:flujos)
 /* global document, window, location -- partes que corren dentro del navegador (page.evaluate) */
 import { spawn } from 'node:child_process';
@@ -173,6 +174,28 @@ const FLUJOS = [
       await scrollTo(page, await page.evaluate(() => document.body.scrollHeight - 1200));
       await wait(500);
       check(!(await page.locator('.quick-actions').isVisible()), 'la barra fija aparece en la compu');
+    },
+  },
+  {
+    id: 'fotos-sin-repetir',
+    nombre: 'Grillas 100% con foto, sin placas y sin una foto repetida en la misma pantalla',
+    async run(page, origin) {
+      // Las vistas más cargadas: la categoría con más actividades, la agenda general, todos los lugares, escapadas,
+      // la portada, un barrio y la página en inglés (dueño, 06/12/2026).
+      for (const path of ['/agenda/categoria/musica', '/agenda/categoria/teatro', '/agenda?cuando=todo', '/lugares', '/escapadas', '/', '/barrios/palermo', '/en']) {
+        await open(page, origin, path);
+        await page.evaluate(() => window.scrollTo({ top: document.body.scrollHeight, behavior: 'instant' }));
+        await wait(300);
+        const r = await page.evaluate(() => {
+          const imgs = [...document.querySelectorAll('main .card-photo img, main .city-thumb, main .escapada-card__media img')].map((i) => i.getAttribute('src'));
+          const placas = document.querySelectorAll('main .brand-placa').length;
+          const dup = imgs.filter((s, i) => imgs.indexOf(s) !== i);
+          return { n: imgs.length, placas, dup: [...new Set(dup)].slice(0, 3) };
+        });
+        check(r.n > 0, `${path}: no hay fotos en la grilla`);
+        check(r.placas === 0, `${path}: ${r.placas} tarjetas con placa en lugar de foto`);
+        check(r.dup.length === 0, `${path}: foto repetida en la misma pantalla (${r.dup.join(', ')})`);
+      }
     },
   },
   {

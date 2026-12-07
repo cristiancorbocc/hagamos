@@ -37,7 +37,7 @@ El guardián del sitio (`guardian-sitio`) cuida que nada esté roto (links, SEO,
    dimensiones de `impeccable` audit (accesibilidad, rendimiento, tema claro/oscuro, adaptación al tamaño,
    integridad). Buscá: los 3 datos clave de cada tarjeta (barrio, GRATIS si corresponde, cuándo) a la vista; estados
    hover, foco, activo, cargando y vacío; textos cortados o encimados; tarjetas desparejas; huecos sin foto (va la
-   placa de marca); botones de menos de 44 px; contraste; filtros que no se ven activos o que no se pueden limpiar en
+   foto de referencia de su categoría); botones de menos de 44 px; contraste; filtros que no se ven activos o que no se pueden limpiar en
    un toque; algo que se pierde al volver.
 3. **Arreglá** lo más visible primero (como máximo 3 cambios por día, enteros y bien), cada uno con su test
    (unitario en `src/` o un recorrido nuevo en `scripts/qa-flujos.mjs` si es un flujo). Si sumás una página o un
@@ -62,7 +62,7 @@ El guardián del sitio (`guardian-sitio`) cuida que nada esté roto (links, SEO,
 - Nunca una pantalla vacía: decir por qué, "Limpiar filtros" en un toque y alternativas.
 - Ficha: acciones apenas después de los datos clave, en orden Mandar al grupo → Cómo llegar → Fuente oficial; en el
   celular, `QuickActions` cuando no se ven.
-- Fotos 640×400 (16:10) o placa de marca en la misma caja: CLS 0.
+- Fotos 640×400 (16:10): la exacta o una de referencia de su categoría, sin repetir en la pantalla; CLS 0.
 - Sin precios ni horarios garantizados en tarjetas; "GRATIS" solo si la fuente lo dice.
 - Prohibido en el diseño (impeccable): etiquetas chicas arriba de los títulos nuevas, barras de color a un costado de
   una caja redondeada, texto con degradé, emojis como íconos, sombras duras sin desenfoque.

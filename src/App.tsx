@@ -13,6 +13,7 @@ import { IdeasPage } from './pages/IdeasPage';
 import { NotFoundPage } from './pages/NotFoundPage';
 import { MonthPage } from './pages/MonthPage';
 import { RouterProvider, matchRoute, takeRestoreY, useRouter } from './router';
+import { PhotoScope } from './components/PhotoScope';
 import { ssrComponents } from './ssrComponents';
 import { AppStateProvider, useAppState, type AppStateProviderProps } from './state/AppState';
 
@@ -62,6 +63,15 @@ function Routes() {
     document.querySelector<HTMLElement>('[data-page-heading]')?.focus();
   }, [path, dismissToast]);
 
+  // Cada ruta es una pantalla con su propio reparto de fotos de referencia (sin repetir dentro de la vista).
+  return (
+    <PhotoScope key={path}>
+      <RoutePage route={route} />
+    </PhotoScope>
+  );
+}
+
+function RoutePage({ route }: { route: ReturnType<typeof matchRoute> }) {
   switch (route.name) {
     case 'home':
       return <HomePage />;

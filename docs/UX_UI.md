@@ -23,7 +23,9 @@ actualización: 06/12/2026.
    con los filtros y **el mismo lugar del scroll** (`takeRestoreY`); si se entró directo, va a la lista.
 6. **Nunca una pantalla vacía**: decir por qué, ofrecer el próximo día con actividades, "Ver todo"/"Limpiar filtros"
    y **alternativas** ("Para no quedarte sin plan", 4 actividades próximas).
-7. **Tarjetas**: foto 640×400 (16:10) o placa de marca en la misma caja (CLS 0); arriba los badges (categoría,
+7. **Tarjetas**: siempre una foto real 640×400 (16:10, CLS 0): la exacta del lugar, la sala o la escapada o, si no
+   hay, una de **referencia de su categoría** con el pie "Foto ilustrativa" (abajo a la izquierda, chico, al lado del
+   ©), **nunca repetida en la misma pantalla** (`useCardImage` + `PhotoScope`); arriba los badges (categoría,
    GRATIS solo si la fuente lo dice, "Con entrada", "Con chicos"); título; **cuándo** en color de acento; dónde
    (sala · barrio). Sin precios ni horarios garantizados. Toda la tarjeta lleva a la ficha.
 8. **Ficha**: datos clave (días y horarios, dónde, precio según la fuente) y enseguida las acciones, en este orden:
@@ -43,7 +45,9 @@ actualización: 06/12/2026.
 | Componente | Para qué |
 |---|---|
 | `PlaceCard`, `EventCard` (en `AgendaPage`), `MissionCard` | Tarjetas de lugar, actividad e idea |
-| `CardPhoto`, `BrandPlaca` | Foto con © chico o placa de marca, misma caja |
+| `CardPhoto`, `PlacePhoto`, `PlanThumb` | Foto con © chico y "Foto ilustrativa" si es de referencia; miniaturas de listas |
+| `PhotoScope`, `useCardImage` (`src/photos/referencia.ts`) | Foto exacta o de referencia, sin repetir en la pantalla |
+| `BrandPlaca` | Solo red de seguridad si un banco se agotara |
 | `EventActions` (`compact` en listas) | Acciones de la actividad en el orden de la regla 8 |
 | `QuickActions` | Barra fija del celular en las fichas |
 | `BackLink` (`router.tsx`) | "← Volver" con filtros y scroll |
@@ -56,7 +60,7 @@ actualización: 06/12/2026.
 |---|---|---|---|
 | `npm run check` | Lint, tipos, tests (incluye `contrast.test.ts`, `volver.test.tsx`, `QuickActions.test.tsx`), build, peso | Cada push (CI) | Frena |
 | `npm run qa:visual` | 18 páginas × celular/compu × claro/oscuro: desbordes, consola, axe (contraste y más) | CI y robot 6:00 en producción (`content/guardian/visual.json`) | Frena en CI; avisa en producción |
-| `npm run qa:flujos` | 8 recorridos: volver con filtros y scroll, sin resultados con alternativas, limpiar filtros, filtro de escapadas, orden de acciones, barra fija (celular y compu), objetivos táctiles | CI y robot 6:00 en producción (`content/guardian/flujos.json`) | Frena en CI; avisa en producción |
+| `npm run qa:flujos` | 9 recorridos: volver con filtros y scroll, sin resultados con alternativas, limpiar filtros, filtro de escapadas, orden de acciones, barra fija (celular y compu), grillas 100% con foto sin repetir, objetivos táctiles | CI y robot 6:00 en producción (`content/guardian/flujos.json`) | Frena en CI; avisa en producción |
 | Lighthouse (`lighthouserc.json`) | 6 páginas en celular | Cada push (CI) | Frena bajo 95 en a11y/SEO/buenas prácticas; avisa bajo 85 en velocidad |
 | Agente `guardian-ux` | Revisión a ojo de una superficie por día, puntaje /20, arreglos con test | Rutina diaria en la nube, 07:15 | Bitácora `content/ux/bitacora.md` |
 
@@ -64,6 +68,8 @@ Si se suma una página o un flujo nuevo al sitio, se suma a `scripts/qa-visual.m
 mismo cambio.
 
 ## Decisiones (lo último arriba)
+- 06/12/2026: 100% de tarjetas y fichas con foto real (dueño): exacta o de referencia por categoría sin repetir en
+  la pantalla; 68 fotos nuevas en 5 bancos `ref-*`; "Foto ilustrativa" pasa a un pie discreto abajo.
 - 06/12/2026: barra fija del celular en las fichas (dueño: "Sí, agregala"). Se mide aparte en GA4
   (`share` con `label=whatsapp_barra`, `directions_click` con `label=barra`).
 - 06/12/2026: auditoría inicial 16/20; volver con filtros y scroll, estados vacíos con alternativas, orden de acciones

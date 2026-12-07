@@ -562,6 +562,135 @@
    ],
    "count": 1,
    "illustrative": true
+  },
+  "ref-museos": {
+   "illustrative": true,
+   "queries": [
+    "museum gallery interior paintings",
+    "art exhibition gallery visitors",
+    "sala de exposiciones museo",
+    "Museo Nacional de Bellas Artes sala",
+    "museum hall sculptures",
+    "contemporary art gallery white walls"
+   ],
+   "count": 12,
+   "exclude": [
+    "Morning, Interior - Luce.jpeg",
+    "Hampisch Interior of a gallery of paintings.jpg",
+    "Cornelis de Baellieur - Interior of a Collector's Gallery of Paintings and Objets d'Art - WGA01146.jpg"
+   ]
+  },
+  "ref-escena": {
+   "illustrative": true,
+   "queries": [
+    "tango show Buenos Aires escenario",
+    "milonga Buenos Aires bailarines",
+    "concierto Teatro Colón orquesta",
+    "recital banda rock escenario luces",
+    "jazz trio piano contrabajo",
+    "folklore peña guitarra Argentina",
+    "teatro escenario butacas",
+    "sala de cine butacas",
+    "live music small venue band stage",
+    "jazz club musicians"
+   ],
+   "count": 13,
+   "exclude": [
+    "DFC 5590 Live band lights up the night in Pattaya - singers and musicians perform on stage at a packed venue in Nong Pla Lai Chon Buri.jpg",
+    "CONTENDER MUSIC MINISTRY.jpg",
+    "LAKE playing at The Hideout in Chicago, Illinois, USA (2025-04-20).jpg",
+    "DZ6 0996 Friends music and a night to remember - celebrating together on the dance floor as the band plays on.jpg",
+    "DZ3 0996 A bassist performs on stage at Mahasarakham University event in Pattaya Thailand 2020.jpg",
+    "Tivoli (4234979964).jpg",
+    "Colored Musicians Club, Buffalo, New York - 20191001.jpg",
+    "Mike Armando performing at Somethin Jazz Club, N.Y.C,.jpg",
+    "Radio WWOZ studio October 2018 - Smoking Time Jazz Club 2.jpg",
+    "Radio WWOZ studio October 2018 - Smoking Time Jazz Club 3.jpg",
+    "Jazz Club La Zorra Y El Cuervo2.jpg",
+    "Jazz Club La Zorra Y El Cuervo3.jpg",
+    "Metairie Jazz Club Jam Sept 2018.jpg",
+    "Metairie Jazz Club Jam Sept 2018 2.jpg",
+    "New Orleans Jazz Club Jam - Sax Section Chorus - 2003.jpg",
+    "Juliana Awada en el concierto del festival Únicos (05).jpg",
+    "Juliana Awada en el concierto del festival Únicos (07).jpg",
+    "Juliana Awada en el concierto del festival Únicos (04).jpg",
+    "San Javier Jazz Festival 2024 -BILLCHARLAPTRIO-AuditorioInvierno 3 julio 11.jpg",
+    "San Javier Jazz Festival 2024 -BILLCHARLAPTRIO-AuditorioInvierno 3 julio 08.jpg",
+    "San Javier Jazz Festival 2024 -BILLCHARLAPTRIO-AuditorioInvierno 3 julio 15.jpg",
+    "San Javier Jazz Festival 2024 -BILLCHARLAPTRIO-AuditorioInvierno 3 julio 01.jpg"
+   ]
+  },
+  "ref-gastronomia": {
+   "illustrative": true,
+   "queries": [
+    "café Buenos Aires mesas",
+    "medialunas café con leche",
+    "bar notable Buenos Aires",
+    "cocktail bar counter bartender",
+    "bodegón Buenos Aires",
+    "pizza Buenos Aires",
+    "empanadas argentinas",
+    "asado parrilla Argentina",
+    "wine glasses restaurant",
+    "coffee shop interior cafe tables",
+    "latte art coffee cup"
+   ],
+   "count": 16,
+   "exclude": [
+    "Camembert, Chicken & Bacon Flat Grill, The Coffee Club Carousel WA, 2026 (02).jpg",
+    "StPhilipCCsSugarCookie.jpg",
+    "Deichman Bjørvika, Oslo - 53131863644.jpg",
+    "Deichman Bjørvika, Oslo - 53132138058.jpg",
+    "Deichman Bjørvika, Oslo - 53132067120.jpg",
+    "Deichman Bjørvika, Oslo - 53132133753.jpg",
+    "Deichman Bjørvika, Oslo - 53131656461.jpg",
+    "Deichman Bjørvika, Oslo - 53132065215.jpg",
+    "Deichman Bjørvika, Oslo - 53132137568.jpg",
+    "Café con leche y medialunas en un Café Martínez.jpg",
+    "Bar La Academia.jpg"
+   ]
+  },
+  "ref-aire-libre": {
+   "illustrative": true,
+   "queries": [
+    "plaza Buenos Aires árboles",
+    "Parque Tres de Febrero",
+    "feria artesanal Buenos Aires",
+    "Feria de Mataderos",
+    "jacarandá Buenos Aires",
+    "Reserva Ecológica Costanera Sur",
+    "Bosques de Palermo",
+    "outdoor market stalls crafts"
+   ],
+   "count": 13,
+   "exclude": [
+    "Buenos Aires Subte station Peru.jpg",
+    "Plaza de Lorea. El estanque (Junior, 1876).jpg",
+    "Prilidiano Pueyrredon - Bosque de Palermo - Google Art Project.jpg",
+    "Parque Tres de Febrero (1916).jpg",
+    "Parque Tres de Febrero during the 2018 YOG 02.jpg",
+    "Parque Tres de Febrero at the 2018 Summer Youth Olympics 20.jpg"
+   ]
+  },
+  "ref-escapadas": {
+   "illustrative": true,
+   "queries": [
+    "laguna provincia de Buenos Aires",
+    "campo pampa Argentina",
+    "pueblo rural provincia de Buenos Aires",
+    "Delta del Paraná",
+    "estancia provincia de Buenos Aires",
+    "sierras de Tandil",
+    "San Antonio de Areco"
+   ],
+   "count": 14,
+   "exclude": [
+    "Reserva Natural Integral y Mixta Laguna de Rocha, Esteban Echeverría - Provincia de Buenos Aires.jpg",
+    "Garza en la Reserva Natural Integral y Mixta Laguna de Rocha, Esteban Echeverría - Provincia de Buenos Aires.jpg",
+    "Laguna Chis Chis (Buenos Aires).jpg",
+    "Laguna del Monte 02.jpg",
+    "Ruta Fortín Olavarría - Trenque Lauquen 34 laguna asoman viejas ramas de árboles muertos.JPG"
+   ]
   }
  }
 }

@@ -170,14 +170,15 @@
 /* Cuando la foto no es del lugar sino de algo parecido, se avisa arriba a la izquierda. */
 .escapada-card__ilustrativa {
   position: absolute;
-  left: var(--s2);
-  top: var(--s2);
-  padding: 2px 8px;
-  border-radius: 999px;
-  background: rgb(255 247 242 / 90%);
-  color: #121212;
-  font-size: 0.75rem;
-  font-weight: 700;
+  right: var(--s2);
+  bottom: var(--s2);
+  padding: 3px 7px;
+  border-radius: 6px;
+  background: rgb(0 0 0 / 60%);
+  color: #fff;
+  font-size: 0.6875rem;
+  font-weight: 500;
+  line-height: 1.2;
 }
 
 /* ---------- Ficha ---------- */
@@ -288,4 +289,10 @@
 
 .escapada-faq p {
   margin: 0;
+}
+
+/* En la ficha, el © ocupa la esquina derecha: el pie va a la izquierda. */
+.escapada-hero .escapada-card__ilustrativa {
+  right: auto;
+  left: var(--s2);
 }

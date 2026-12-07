@@ -23,6 +23,7 @@ import { PLACES } from '../places/places';
 import { placePath } from '../places/paths';
 import { BackLink, Link } from '../router';
 import { NotFoundPage } from './NotFoundPage';
+import { useCardImage } from '../components/PhotoScope';
 
 type Filtro = 'todas' | Duracion | 'agua';
 
@@ -59,6 +60,12 @@ export const vecinas = (e: Escapada, n = 3) => ESCAPADAS.filter((x) => x.slug !=
 
 const PLACA_TONOS = ['amarillo', 'carbon', 'crema'] as const;
 
+/** Foto de la escapada (la suya o la de un lugar de ahí); si no hay, una de referencia de campo, laguna o pueblo. */
+function useEscapadaImage(e: Escapada) {
+  const own = fotoEscapada(e);
+  return useCardImage(e.slug, 'Escapada', own ? { src: own, illustrative: fotoIlustrativa(e) } : null);
+}
+
 const idealPara = (e: Escapada) => e.duracion.map((d) => DURACION_LABEL[d].replace('Para el ', '')).join(', ');
 
 /** Tabla comparativa con datos duros (distancia y tiempo por ruta desde el Obelisco, OpenStreetMap). Sin precios ni horarios. */
@@ -79,20 +86,20 @@ const fecha = (iso: string) => new Date(`${iso}T12:00:00-03:00`).toLocaleDateStr
 const host = (url: string) => new URL(url).hostname.replace(/^www\./, '');
 
 function Tarjeta({ e, titulo = 'h2' }: { e: Escapada; titulo?: 'h2' | 'h3' }) {
-  const src = fotoEscapada(e);
+  const img = useEscapadaImage(e);
   const Titulo = titulo;
   return (
     <li className="escapada-card">
       <div className="escapada-card__media">
-        {src ? (
-          <img src={src} alt="" width={640} height={400} loading="lazy" decoding="async" />
+        {img ? (
+          <img src={img.src} alt="" width={640} height={400} loading="lazy" decoding="async" />
         ) : (
           <span className={`brand-placa brand-placa--${PLACA_TONOS[ESCAPADAS.indexOf(e) % PLACA_TONOS.length]} escapada-card__placa`} aria-hidden="true">
             <span className="brand-placa__kind">{e.nombre}</span>
             <span className="brand-placa__where">{e.partido}</span>
           </span>
         )}
-        {fotoIlustrativa(e) && <span className="escapada-card__ilustrativa">Foto ilustrativa</span>}
+        {img?.illustrative && <span className="escapada-card__ilustrativa">Foto ilustrativa</span>}
         <span className="escapada-card__tiempo">{tiempoLabel(e.minutos)} en auto</span>
       </div>
       <div className="escapada-card__body">
@@ -115,7 +122,9 @@ function Tarjeta({ e, titulo = 'h2' }: { e: Escapada; titulo?: 'h2' | 'h3' }) {
 
 function Detail({ e }: { e: Escapada }) {
   const lugares = (e.lugares ?? []).flatMap((id) => PLACES.filter((p) => p.id === id));
-  const foto = fotoEscapada(e);
+  const img = useEscapadaImage(e);
+  const foto = img?.src;
+  const propia = Boolean(fotoEscapada(e));
   const actionsRef = useRef<HTMLParagraphElement>(null);
   return (
     <article className="places escapada">
@@ -129,21 +138,21 @@ function Detail({ e }: { e: Escapada }) {
         <div className="escapada-hero">
           <img
             src={foto}
-            alt={fotoIlustrativa(e) ? `Foto ilustrativa: un pueblo medieval de piedra parecido a ${e.nombre}` : `Vista de ${e.nombre}`}
+            alt={!propia ? `Foto ilustrativa (no es ${e.nombre})` : fotoIlustrativa(e) ? `Foto ilustrativa: un pueblo medieval de piedra parecido a ${e.nombre}` : `Vista de ${e.nombre}`}
             width={640}
             height={400}
             fetchPriority="high"
             decoding="async"
           />
-          {fotoIlustrativa(e) && <span className="escapada-card__ilustrativa">Foto ilustrativa</span>}
-          <a className="photo-credit" href={PHOTO_CREDITS_HREF} title={fotoIlustrativa(e) ? 'Foto ilustrativa · Wikimedia Commons' : 'Foto: Wikimedia Commons'}>
+          {img?.illustrative && <span className="escapada-card__ilustrativa">Foto ilustrativa</span>}
+          <a className="photo-credit" href={PHOTO_CREDITS_HREF} title={img?.illustrative ? 'Foto ilustrativa · Wikimedia Commons' : 'Foto: Wikimedia Commons'}>
             <span aria-hidden="true">©</span>
-            <span className="visually-hidden">{fotoIlustrativa(e) ? 'Foto ilustrativa' : 'Foto'}: Wikimedia Commons (ver autor y licencia)</span>
+            <span className="visually-hidden">{img?.illustrative ? 'Foto ilustrativa' : 'Foto'}: Wikimedia Commons (ver autor y licencia)</span>
           </a>
         </div>
       )}
-      {foto && fotoIlustrativa(e) && <p className="escapada-hero__nota">No encontramos una foto libre de {e.nombre}: la de arriba es un pueblo medieval de piedra parecido, para que te hagas una idea.</p>}
-      {(!foto || fotoIlustrativa(e)) && <PedirFoto nombre={e.nombre} />}
+      {propia && fotoIlustrativa(e) && <p className="escapada-hero__nota">No encontramos una foto libre de {e.nombre}: la de arriba es un pueblo medieval de piedra parecido, para que te hagas una idea.</p>}
+      {(!propia || fotoIlustrativa(e)) && <PedirFoto nombre={e.nombre} />}
       <p className="lead lead--small">{e.lead}</p>
       <dl className="escapada-datos">
         <div>

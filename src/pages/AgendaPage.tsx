@@ -39,6 +39,7 @@ import { ZONES, barrioOf, barrioSlug, zoneOf, zoneOfBarrio, type Zone } from '..
 import { contactLink } from '../config/site';
 import { ssrComponents } from '../ssrComponents';
 import { Link, useRouter } from '../router';
+import { PhotoScope, useCardImage } from '../components/PhotoScope';
 
 /** Cuántas actividades se muestran por sección antes de “Ver las N”. */
 export const SECTION_PREVIEW = 4;
@@ -66,10 +67,10 @@ function EventCard({
 }) {
   const Heading = headingLevel === 2 ? 'h2' : 'h3';
   const time = eventTimeLine(e, day, today);
-  const photo = eventPhoto(e, AGENDA_EVENTS);
+  const photo = useCardImage(e.id, e.category, eventPhoto(e, AGENDA_EVENTS));
   return (
     <article className="card event-card" aria-labelledby={`ev-${e.id}`}>
-      {/* Cada actividad con su foto, nunca repetida; si no hay, la placa de marca. */}
+      {/* Foto de la sala o, si no hay, una de referencia de su tipo sin repetir en la pantalla; la placa solo si se agotaran. */}
       {photo ? <CardPhoto src={photo.src} illustrative={photo.illustrative} alt={photo.illustrative ? '' : (e.venue ?? '')} /> : <BrandPlaca kind={e.category} where={e.barrio ?? e.venue} seed={e.id} />}
       <div className="card-top">
         <CategoryIcon category={e.category} />
@@ -457,6 +458,8 @@ export function AgendaPage({ events = AGENDA_EVENTS, now, fixedCategory, landing
             </div>
           </div>
 
+          {/* Cada combinación de filtros es una pantalla nueva: sus fotos de referencia no se repiten entre sí. */}
+          <PhotoScope key={`${filterKey}|${query}`}>
           {visible.length === 0 ? (
             <div className="empty-results">
               <div className="notice notice--info">
@@ -527,6 +530,7 @@ export function AgendaPage({ events = AGENDA_EVENTS, now, fixedCategory, landing
               );
             })
           )}
+          </PhotoScope>
         </>
       )}
 

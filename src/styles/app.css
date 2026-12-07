@@ -3195,14 +3195,19 @@ h3,
 }
 
 /* Etiqueta de foto de referencia: chica, arriba a la izquierda, legible sobre cualquier foto (claro y oscuro). */
+/* "Foto ilustrativa": un pie discreto abajo, al lado del ©; no compite con el título (dueño, 06/12/2026). */
 .ilustrativa {
   position: absolute;
-  inset: 8px auto auto 8px;
-  padding: 2px 8px;
-  border-radius: 9px;
-  background: #fff7f2e6;
-  color: #121212;
-  font-size: 0.75rem;
+  left: 6px;
+  bottom: 6px;
+  padding: 3px 7px;
+  border-radius: 6px;
+  background: rgb(0 0 0 / 60%);
+  color: #fff;
+  font-size: 0.6875rem;
+  font-weight: 500;
+  line-height: 1.2;
+  letter-spacing: 0.01em;
 }
 
 /* Crédito casi imperceptible: un © de 24 px (lo mínimo tocable) que lleva a autor y licencia. */

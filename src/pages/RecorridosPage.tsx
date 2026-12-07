@@ -3,10 +3,11 @@ import { guideShareUrl } from '../components/ShareGuide';
 import { PLACE_COORDS } from '../places/coords';
 import { MAP_H, MAP_W, frame, toMap } from '../places/mapGeo';
 import { PLACES, type Place } from '../places/places';
-import { placePath, placePhotoSrc } from '../places/paths';
+import { placeImage, placePath } from '../places/paths';
 import { RECORRIDOS, RECORRIDOS_PATH, recorridoBySlug, recorridoPath, type Recorrido } from '../places/recorridos';
 import { Link } from '../router';
 import { NotFoundPage } from './NotFoundPage';
+import { PlanThumb } from '../components/PlanThumb';
 
 const placeOf = (id: string) => PLACES.find((p) => p.id === id) as Place;
 
@@ -94,7 +95,7 @@ function Detail({ r }: { r: Recorrido }) {
           const p = placeOf(s.place);
           return (
             <li key={s.place} className="city-item">
-              {p.photo !== false && <img className="city-thumb" src={placePhotoSrc(p.id)} alt="" width={160} height={100} loading="lazy" decoding="async" />}
+              <PlanThumb id={p.id} clave={p.kind} own={placeImage(p)} />
               <span className="city-when">
                 {i + 1}. {s.when}
               </span>
@@ -138,7 +139,7 @@ export function RecorridosPage({ slug }: { slug?: string }) {
           return (
             <li key={r.slug}>
               <Link to={recorridoPath(r.slug)} className="city-item">
-                {first.photo !== false && <img className="city-thumb" src={placePhotoSrc(first.id)} alt="" width={160} height={100} loading="lazy" decoding="async" />}
+                <PlanThumb id={first.id} clave={first.kind} own={placeImage(first)} />
                 <span className="city-when">{r.length}</span>
                 <span className="city-title">{r.title}</span>
                 <span className="city-where">{r.stops.map((s) => placeOf(s.place).name).join(' · ')}</span>

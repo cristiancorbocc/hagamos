@@ -1,5 +1,24 @@
 # DECISIONS — MVP local HAGAMOS (2026-11-10)
 
+## 100% de planes con foto real: exacta o de referencia, sin repetir en la pantalla (06/12/2026, dueño)
+
+Dueño: "Objetivo: 100% de Planes con Referencia Fotográfica (Cero Placas Vacías y Cero Repetición)".
+- **Jerarquía:** 1) foto exacta del lugar, de la escapada o de la sala real del evento (bancos `sala-*`), única en
+  todo el sitio; 2) si no hay, una foto real de referencia de su familia (museos, escena, gastronomía, aire libre,
+  escapadas) con el pie "Foto ilustrativa"; 3) la placa de marca queda solo como red de seguridad.
+- **Sin repetir por pantalla:** `src/photos/referencia.ts` (familias, orden por hash estable) + `PhotoScope` (un
+  reparto por ruta y por combinación de filtros de la agenda) + `useCardImage`. Las de referencia nunca se cruzan con
+  las exactas, así que no puede haber dos iguales en la misma vista. Cambia la regla de 02/12 ("cada foto una sola vez
+  en toda la agenda"): ahora vale para las exactas; las de tipo de actividad pasan a ser de referencia por pantalla.
+- **Catálogo:** 68 fotos nuevas de Commons en `public/fotos/pool/ref-*` (museos 12, escena 13, gastronomía 16, aire
+  libre 13, escapadas 14), 640×400 y < 80 KB, revisadas una por una (afuera: pinturas, archivo, carteles y marcas,
+  personas posando, fachadas de locales reales, series repetidas). Se quedaron en `public/fotos/pool/` y no en
+  `public/fotos/referencias/` para usar el mismo pipeline de licencias, créditos y descargas seguras.
+- Límite conocido: una búsqueda que traiga más de ~225 actividades juntas podría agotar los bancos; ahí, antes que
+  repetir, sigue por otra familia y en último caso la placa.
+- Controles: `referencia.test.ts` (familias, 8+ por familia, vistas reales sin huecos ni repetidas) y el flujo
+  `fotos-sin-repetir` de `qa:flujos` (8 pantallas: ninguna placa, ninguna foto repetida).
+
 ## Guardián de UX/UI y flujos automáticos (06/12/2026, noche, pedido del dueño)
 
 Dueño: "Documentá todo lo que sea necesario, si hay que automatizar, avancemos. Si tenés que crear un agente que sea

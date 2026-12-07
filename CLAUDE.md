@@ -110,8 +110,11 @@ Node local en Windows: `C:\Users\ACER\.local\node`.
   sale de `seleccionar.mjs` y `validate.mjs` frena after office en finde/feriado, "mañana se labura" en víspera de
   feriado, lugares sin apertura confirmada el feriado y aire libre con lluvia. Cierre y perfil de voz rotan y aprenden con métricas
   (`content/social/voz_registro.json`, `voz-evolutiva.mjs`; dueño 06/12). Criterio en `chehagamos-creative-director`.
-- **Fotos:** nunca IA en el sitio, nunca Google Maps ni Unsplash, nunca repetidas, siempre mirarlas antes de publicar.
-  Commons (CC0/PD primero; CC BY/BY-SA con © chico) o placa de marca. Pipeline: `zero-attribution-image-pipeline`.
+- **Fotos:** nunca IA en el sitio, nunca Google Maps ni Unsplash, siempre mirarlas antes de publicar. Commons
+  (CC0/PD primero; CC BY/BY-SA con © chico). 100% de las tarjetas y fichas con foto real (dueño, 06/12/2026): la
+  exacta del lugar/sala/escapada (única en el sitio) o una de **referencia de su categoría** ("Foto ilustrativa"),
+  sin repetir en la misma pantalla (`src/photos/referencia.ts`, bancos `ref-*`). La placa es solo red de seguridad.
+  Pipeline: `zero-attribution-image-pipeline`.
 - **Contenido:** SEO/GEO/AEO primero y best-in-class (`docs/PLAN_BLOG.md`). Ante la duda, menos y mejor.
   Los artículos del blog se publican solos si pasan `src/blog/quality.test.ts` y el check. La curaduría de planes y
   escapadas es 100% autónoma (06/12/2026) con el Quality Gate (`src/events/qualityGate.ts`, a diario 03:30 ART).

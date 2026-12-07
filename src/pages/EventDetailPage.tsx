@@ -5,6 +5,7 @@ import { QuickActions } from '../components/QuickActions';
 import { BrandPlaca } from '../components/BrandPlaca';
 import { CardPhoto } from '../components/CardPhoto';
 import { eventPhoto } from '../photos/eventPhoto';
+import { useCardImage } from '../components/PhotoScope';
 import { PageHeading } from '../components/PageHeading';
 import { eventSummary } from '../events/eventSummary';
 import { AGENDA_EVENTS, displayTitle, eventWhatsappUrl, formatDates, mapsUrl, needsReconfirm, nextDate } from '../events/agenda';
@@ -23,6 +24,8 @@ export function EventDetailPage({ id, events = AGENDA_EVENTS, now }: { id: strin
   const today = todayInBuenosAires(now ?? new Date());
   const e = events.find((x) => x.id === id);
   const actionsRef = useRef<HTMLDivElement>(null);
+  // Foto de la sala o una de referencia de su tipo (antes del `return` de abajo: es un hook).
+  const photo = useCardImage(id, e?.category ?? 'Otros', e ? eventPhoto(e, AGENDA_EVENTS) : null);
 
   if (!e || e.end < today) {
     return (
@@ -38,7 +41,6 @@ export function EventDetailPage({ id, events = AGENDA_EVENTS, now }: { id: strin
 
   const Nearby = ssrComponents.EventNearby ?? LazyEventNearby;
   const zone = zoneOf(e);
-  const photo = eventPhoto(e, AGENDA_EVENTS);
   const nextTime = eventTimeLine(e, nextDate(e, today), today);
   const summary = eventSummary(e, today);
   return (

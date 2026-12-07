@@ -13,18 +13,12 @@ const ev = (id: string, category: string, venue = '', start = '2026-12-10') => (
 describe('fotos de la agenda: relacionadas y nunca repetidas', () => {
   const index = { 'sala-teatro-colon': ['01'], teatro: ['01', '02'], musica: [] };
 
-  it('primero la sala real, después el tipo de actividad (ilustrativa), y sin repetir', () => {
+  it('foto exacta solo de la sala real, sin repetir; el resto va con foto de referencia', () => {
     const map = allocateEventPhotos([ev('a', 'Teatro', 'Teatro Colón'), ev('b', 'Teatro', 'Teatro Colón'), ev('c', 'Teatro')], index);
     expect(map.get('a')).toEqual({ src: poolSrc('sala-teatro-colon', '01'), illustrative: false });
-    expect(map.get('b')).toEqual({ src: poolSrc('teatro', '01'), illustrative: true });
-    expect(map.get('c')).toEqual({ src: poolSrc('teatro', '02'), illustrative: true });
-  });
-
-  it('si se acaban las fotos, la actividad queda sin foto (antes que repetir)', () => {
-    const map = allocateEventPhotos([ev('x', 'Música'), ev('y', 'Teatro'), ev('z', 'Teatro'), ev('w', 'Teatro')], index);
-    expect(map.has('x')).toBe(false);
-    // Tres de teatro y dos fotos: una queda sin foto.
-    expect(['w', 'y', 'z'].filter((id) => map.has(id))).toHaveLength(2);
+    // La sala tiene una sola foto: la segunda función y la de una sala sin banco no tienen foto exacta.
+    expect(map.has('b')).toBe(false);
+    expect(map.has('c')).toBe(false);
   });
 
   it('con la agenda real: cada foto existe y ninguna se repite', () => {

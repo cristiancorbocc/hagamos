@@ -1,7 +1,8 @@
 import { useEffect, useRef, useState } from 'react';
-import { placePath, placePhotoSrc } from '../places/paths';
+import { placeImage, placePath } from '../places/paths';
 import { Link } from '../router';
 import { CLIMA_KINDS, CLIMA_PICKS, classify, climaLine, loadClima, seasonGuess, type ClimaKind } from '../weather/clima';
+import { PlanThumb } from '../components/PlanThumb';
 
 /**
  * Portada: el plan según el clima de hoy. Arranca con lo típico del mes y, si llega el pronóstico, se ajusta solo.
@@ -75,7 +76,7 @@ export function HomeWeather() {
         {pick.places.map((p) => (
           <li key={p.id}>
             <Link to={placePath(p.id)} className="city-item" data-ev="weather_pick" data-ev-type="place" data-ev-id={p.id} data-ev-label={kind}>
-              <img className="city-thumb" src={placePhotoSrc(p.id)} alt="" width={160} height={100} loading="lazy" decoding="async" />
+              <PlanThumb id={p.id} clave={p.kind} own={placeImage(p)} />
               <span className="city-when">{p.kind}</span>
               <span className="city-title">{p.name}</span>
               <span className="city-where">{p.barrio}</span>

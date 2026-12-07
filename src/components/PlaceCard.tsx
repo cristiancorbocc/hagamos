@@ -1,9 +1,21 @@
 import type { Place } from '../places/places';
-import { placeMapUrl, placePath, placePhotoSrc } from '../places/paths';
+import { placeImage, placeMapUrl, placePath } from '../places/paths';
 import { Link } from '../router';
 import { BookmarkToggle } from './BookmarkToggle';
 import { BrandPlaca } from './BrandPlaca';
 import { CardPhoto } from './CardPhoto';
+import { useCardImage } from './PhotoScope';
+
+/**
+ * Foto de un lugar: la suya; si no tiene, una de referencia de su tipo que no esté usada en la misma pantalla, con
+ * "Foto ilustrativa" (dueño, 06/12/2026). La placa de marca queda solo si se agotara el banco.
+ */
+export function PlacePhoto({ place: p, priority = false, en = false }: { place: Pick<Place, 'id' | 'name' | 'barrio' | 'kind' | 'photo' | 'photoIllustrative'>; priority?: boolean; en?: boolean }) {
+  const img = useCardImage(p.id, p.kind, placeImage(p));
+  if (!img) return <BrandPlaca kind={p.kind} where={p.barrio} seed={p.id} />;
+  const alt = img.illustrative ? (en ? `Illustrative photo (not ${p.name})` : `Foto ilustrativa (no es ${p.name})`) : `${p.name}, ${p.barrio}`;
+  return <CardPhoto src={img.src} illustrative={img.illustrative} alt={alt} priority={priority} en={en} />;
+}
 
 /** Un lugar recomendado: qué es, dónde queda y cómo llegar. Sin horarios ni precios (cambian). */
 /** `priority`: es la primera tarjeta que se ve al abrir la página (su foto se carga ya, no en diferido). */
@@ -11,7 +23,7 @@ export function PlaceCard({ place: p, headingLevel = 3, why, en = false, priorit
   const Heading = headingLevel === 2 ? 'h2' : 'h3';
   return (
     <article className="card place-card" aria-labelledby={`pl-${p.id}`}>
-      {p.photo !== false ? <CardPhoto src={placePhotoSrc(p.id)} illustrative={p.photoIllustrative} alt={p.photoIllustrative ? (en ? `Illustrative photo (not ${p.name})` : `Foto ilustrativa (no es ${p.name})`) : `${p.name}, ${p.barrio}`} priority={priority} en={en} /> : <BrandPlaca kind={p.kind} where={p.barrio} seed={p.id} />}
+      <PlacePhoto place={p} priority={priority} en={en} />
       <div className="card-top">
         <span className="badge badge--category">{p.kind}</span>
         {p.free && <span className="badge badge--free">{en ? 'Free' : 'Gratis'}</span>}

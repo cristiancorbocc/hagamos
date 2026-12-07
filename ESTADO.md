@@ -29,6 +29,10 @@ Horas de Buenos Aires (UTC−3).
 
 ## Cambios recientes (lo último arriba)
 
+- 06/12 (noche, dueño: "100% de planes con referencia fotográfica"): **toda tarjeta y ficha con foto real**. Exacta
+  (lugar, sala o escapada) o de referencia de su categoría con "Foto ilustrativa" (pie discreto abajo), sin repetir
+  en la misma pantalla (`src/photos/referencia.ts`, `PhotoScope`). 68 fotos nuevas en `public/fotos/pool/ref-*`.
+  Antes: 95 de 266 actividades y 28 de 267 lugares con placa; ahora 0 (flujo `fotos-sin-repetir` de `qa:flujos`).
 - 06/12 (21:30): `DIAGNOSTICO_ARQUITECTURA.md` actualizado con todo lo del día (Actions ~1.500 min/mes, 5 redes,
   contexto calendario, guardián UX, Firecrawl, nueva §7 "Implementado el 06/12" y §8 de riesgos).
 
@@ -53,7 +57,7 @@ Horas de Buenos Aires (UTC−3).
   feriado (`abreFeriado` con fuente; parques/paseos públicos gratis pasan) y aire libre con ≥60 % de lluvia; desde el
   08/12 cada pieza lleva `"contexto"`. Las 2 piezas del lunes 7 se rehicieron (sin Ecoparque, Prohibido No Tocar ni
   Temaikèn; Tortoni y Recoleta con fuente de apertura). Simulación: `reports/contexto-prueba/`.
-- 06/12 (noche): **guardián de UX/UI** (`guardian-ux`, 07:15) + `npm run qa:flujos` (8 recorridos con Playwright;
+- 06/12 (noche): **guardián de UX/UI** (`guardian-ux`, 07:15) + `npm run qa:flujos` (9 recorridos con Playwright;
   `content/guardian/flujos.json`), sistema en `docs/UX_UI.md`. **Barra fija en el celular** en las fichas ("Mandar al
   grupo" y "Cómo llegar", GA4 `whatsapp_barra`/`barra`). Auditoría UX mobile-first: "← Volver" con filtros y scroll,
   filtros en la URL, contraste AA, QA visual 72/72.

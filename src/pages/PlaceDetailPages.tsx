@@ -2,18 +2,16 @@ import { useRef } from 'react';
 import { BLOG_TAGS, postPath, postText, visiblePosts, type Post } from '../blog/posts';
 import { Breadcrumbs } from '../components/Breadcrumbs';
 import { BookmarkToggle } from '../components/BookmarkToggle';
-import { BrandPlaca } from '../components/BrandPlaca';
-import { CardPhoto } from '../components/CardPhoto';
 import { PedirFoto } from '../components/PedirFoto';
 import { PageHeading } from '../components/PageHeading';
-import { PlaceCard } from '../components/PlaceCard';
+import { PlaceCard, PlacePhoto } from '../components/PlaceCard';
 import { QuickActions } from '../components/QuickActions';
 import { guideShareUrl } from '../components/ShareGuide';
 import { AGENDA_EVENTS, agendaPath, displayTitle, filterEvents, formatDates, sortByNext } from '../events/agenda';
 import { todayInBuenosAires } from '../events/importer';
 import { barrioOf, barrioSlug } from '../events/zones';
 import { BARRIO_INTROS, PLACE_DETAILS } from '../places/details';
-import { PLACES, PLACES_PATH, barrioPath, placeMapUrl, placePath, placePhotoSrc, type Place } from '../places/places';
+import { PLACES, PLACES_PATH, barrioPath, placeMapUrl, placePath, type Place } from '../places/places';
 import { TYPE_PAGES, placesOfType, typeFaq, typeGroup, typePageBySlug, typePageOf, typePath, type TypePage } from '../places/typePages';
 import { CombineNearby } from '../components/CombineNearby';
 import { nearbyCombos, placeCoords } from '../places/nearby';
@@ -160,7 +158,7 @@ function PlaceDetail({ place: p }: { place: Place }) {
         {hasBarrioPage ? <Link to={barrioPath(barrioSlug(p.barrio))}>{p.barrio}</Link> : p.barrio} · {p.zone}
       </p>
       <div className="detail-photo">
-        {p.photo !== false ? <CardPhoto src={placePhotoSrc(p.id)} illustrative={p.photoIllustrative} alt={p.photoIllustrative ? `Foto ilustrativa (no es ${p.name})` : `${p.name}, ${p.barrio}`} priority /> : <BrandPlaca kind={p.kind} where={p.barrio} seed={p.id} />}
+        <PlacePhoto place={p} priority />
       </div>
       {(p.photo === false || p.photoIllustrative) && <PedirFoto nombre={p.name} />}
       <p className="lead">{p.why}</p>

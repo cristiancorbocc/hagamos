@@ -2,6 +2,7 @@
 // Wikimedia Commons con licencia libre. Ninguna se repite con las de lugares ni entre sí.
 // Uso: node scripts/photo-pool.mjs            → completa los bancos de scripts/photo-pool.json hasta su `count`
 //      node scripts/photo-pool.mjs --sheet    → además arma hojas de contacto en ./tmp-pool-sheets para revisarlas
+//      node scripts/photo-pool.mjs --solo=ref- --sheet → solo los bancos que empiezan con "ref-" (y sus hojas)
 // Para sacar una foto mala: borrá public/fotos/pool/<archivo>.webp, sumá su nombre de Commons a `exclude` del banco
 // y corré de nuevo (repone otra). Genera src/photos/poolIndex.ts (liviano) y src/photos/poolCredits.ts (créditos).
 import { safeDownload } from './lib/media-safety.mjs';
@@ -47,7 +48,9 @@ async function candidates(query) {
     });
 }
 
+const SOLO = process.argv.find((a) => a.startsWith('--solo='))?.slice(7);
 for (const [pool, cfg] of Object.entries(CFG.pools)) {
+  if (SOLO && !pool.startsWith(SOLO)) continue;
   const have = Object.keys(credits).filter((k) => k.startsWith(`${pool}-`) && fs.existsSync(`${OUT}/${k}.webp`)).length;
   let n = have;
   const exclude = new Set(cfg.exclude ?? []);
@@ -100,8 +103,9 @@ export const POOL_CREDITS: Readonly<Record<string, { file: string; author: strin
 
 if (process.argv.includes('--sheet')) {
   fs.mkdirSync('tmp-pool-sheets', { recursive: true });
-  for (let s = 0; s * 30 < ids.length; s++) {
-    const part = ids.slice(s * 30, s * 30 + 30);
+  const sheetIds = SOLO ? ids.filter((k) => k.startsWith(SOLO)) : ids;
+  for (let s = 0; s * 30 < sheetIds.length; s++) {
+    const part = sheetIds.slice(s * 30, s * 30 + 30);
     const comps = [];
     for (const [i, id] of part.entries()) {
       const x = (i % 6) * 260;

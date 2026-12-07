@@ -1,6 +1,6 @@
 ---
 name: zero-attribution-image-pipeline
-description: Use when a Che, hagamos place, agenda item or plan has no photo, or when a photo depends on a license that requires visible credit (CC BY, CC BY-SA). Audits coverage, searches free no-attribution banks (Pixabay, Pexels), falls back to a brand editorial placard drawn by code, and outputs 640x400 WebP under 80 KB.
+description: Use when a Che, hagamos place, agenda item or plan has no photo, or when a photo depends on a license that requires visible credit (CC BY, CC BY-SA). Audits coverage, searches free no-attribution banks (Pixabay, Pexels), falls back to a category reference photo (never repeated on the same screen), and outputs 640x400 WebP under 80 KB.
 ---
 
 # Fotos sin crédito obligatorio
@@ -22,8 +22,17 @@ crédito. Se fusiona con las reglas de fotos de `hagamos-lugares` (manda sobre e
 ## Las reglas de siempre (no se negocian)
 - **Nada generado por IA**, nada de Google Maps, nada de fotos de las fuentes (sitios de los lugares).
 - **Una foto de banco casi nunca muestra ESE lugar.** Si no es el lugar exacto, se marca "Foto ilustrativa" (es
-  verdad, no es crédito: se mantiene). Para un lugar concreto, mejor la placa editorial que una foto de otro bar.
-- **Nunca se repite una foto** en una misma página ni entre tarjetas vecinas.
+  verdad, no es crédito: se mantiene).
+- **Jerarquía (dueño, 06/12/2026: "100% de planes con referencia fotográfica, cero placas vacías y cero
+  repetición"):** 1) foto exacta del lugar, la sala o la escapada (única en todo el sitio); 2) si no hay, una foto
+  real de **referencia de su categoría** (museos, escena, gastronomía, aire libre, escapadas: bancos `ref-*` y de tipo
+  de actividad en `public/fotos/pool`), marcada "Foto ilustrativa"; 3) la placa queda solo como red de seguridad.
+  Lo hace `src/photos/referencia.ts` con `useCardImage` (`PhotoScope`: un reparto por pantalla).
+- **Nunca se repite una foto en una misma pantalla** (lo controla `qa:flujos`, flujo `fotos-sin-repetir`). Las
+  exactas, además, no se repiten en todo el sitio. Las de referencia nunca se cruzan con las exactas.
+- **Bancos de referencia:** al sumar o reponer, `node scripts/photo-pool.mjs --solo=ref- --sheet` y mirar cada foto
+  en `tmp-pool-sheets/`: afuera pinturas, fotos de archivo, carteles con texto o marcas, personas reconocibles posando,
+  fachadas de un local real y series casi iguales. Cada familia con 8 o más fotos propias (`referencia.test.ts`).
 - **Se mira cada foto** antes de usarla (entera, no la miniatura).
 
 ## Pasos
@@ -32,7 +41,7 @@ crédito. Se fusiona con las reglas de fotos de `hagamos-lugares` (manda sobre e
 2. **Nivel 1, banco sin atribución**: `node scripts/fotos-libres.mjs "<lugar o tema> Buenos Aires" --id <lugar> --bajar`
    → `tmp-fotos/<id>-N.webp` (640×400, < 80 KB, sin metadatos) y `tmp-fotos/<id>.json` con fuente, autor y página.
    Claves: `PIXABAY_API_KEY` (secreto de GitHub ya cargado) y `PEXELS_API_KEY` (cuenta gratis: la crea el dueño).
-3. **Nivel 2, placa editorial**: si no hay foto real que sirva,
+3. **Nivel 2, referencia de su categoría** (automática, ver arriba). La placa editorial queda para redes y OG:
    `node scripts/fotos-placa.mjs <id> "<nombre>" "<barrio>" "<tipo>" --salida public/fotos/placas`.
    Dibujada con código con los colores y la tipografía de la marca: es nuestra, no lleva crédito y no es IA.
 4. **Publicar**: la foto elegida va a `public/lugares/<id>.webp` (o al banco), su registro de licencia a
