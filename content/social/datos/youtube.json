@@ -1,19 +1,30 @@
 {
-  "fetchedAt": "2026-12-07T11:13:56.251Z",
+  "fetchedAt": "2026-12-07T12:28:32.453Z",
   "warning": "sin comentarios: GET https://www.googleapis.com/youtube/v3/commentThreads?part=snippet,replies&maxResults=50&textFormat=plainText&videoId=aLEh1yHYPA8 → Request had insufficient ",
   "account": {
     "viewCount": "5239",
     "subscriberCount": "4",
     "hiddenSubscriberCount": false,
-    "videoCount": "20"
+    "videoCount": "21"
   },
   "videos": [
+    {
+      "id": "6W_haI9HlgQ",
+      "title": "Qué hacer en Buenos Aires sin ir a un bar: 4 planes #Shorts",
+      "publishedAt": "2026-12-07T11:14:19Z",
+      "privacy": "public",
+      "viewCount": "1",
+      "likeCount": "0",
+      "dislikeCount": "0",
+      "favoriteCount": "0",
+      "commentCount": "0"
+    },
     {
       "id": "JBF4uqUkxUs",
       "title": "Escapadas cerca de Buenos Aires para el finde: 4 ideas #Shorts",
       "publishedAt": "2026-12-07T11:10:04Z",
       "privacy": "public",
-      "viewCount": "0",
+      "viewCount": "42",
       "likeCount": "0",
       "dislikeCount": "0",
       "favoriteCount": "0",
@@ -212,17 +223,6 @@
       "publishedAt": "2026-12-03T14:07:42Z",
       "privacy": "public",
       "viewCount": "237",
-      "likeCount": "0",
-      "dislikeCount": "0",
-      "favoriteCount": "0",
-      "commentCount": "0"
-    },
-    {
-      "id": "wGDlK1tZzvQ",
-      "title": "¿Tigre o Jardín Japonés? #Shorts",
-      "publishedAt": "2026-12-03T14:07:33Z",
-      "privacy": "public",
-      "viewCount": "161",
       "likeCount": "0",
       "dislikeCount": "0",
       "favoriteCount": "0",
