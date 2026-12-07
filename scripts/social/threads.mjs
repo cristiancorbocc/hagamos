@@ -185,22 +185,40 @@ export function proximoDia(e, day) {
 }
 
 /**
+ * Día del que habla la pieza (dueño, 07/12/2026: "Mañana también es feriado" se frenó porque se juzgó la función de
+ * HOY). "diaDelPlan" explícito manda; si no, una pieza que dice "mañana" (no "a la mañana") habla del día siguiente.
+ */
+export function diaDelPlan(post, hoy) {
+  if (/^\d{4}-\d{2}-\d{2}$/.test(post?.diaDelPlan ?? '')) return post.diaDelPlan;
+  const texto = [post?.remotion?.gancho?.etiqueta, ...(post?.remotion?.gancho?.lineas ?? []), post?.voz?.bloques?.[0], post?.slides?.[0]?.title, String(post?.instagram?.caption ?? '').split('\n')[0]].filter(Boolean).join(' · ');
+  const manana = /(?<!(?:^|[^\p{L}])(?:la|esta|de|por|a|pasado)\s)(?<!\p{L})mañana(?!\p{L})/iu.test(texto);
+  return manana ? new Date(Date.parse(`${hoy}T12:00:00Z`) + 864e5).toISOString().slice(0, 10) : hoy;
+}
+
+/**
  * Regla dura (dueño, 06/12/2026): inicio del evento − ahora ≥ 4 h, en hora de Buenos Aires.
- * - Si hay función HOY se juzga la de hoy (el post habla de hoy): la función más temprana (o la apertura, si es un
- *   horario "de 14 a 20 h") tiene que empezar en 4 h o más; sin hora clara → no sale.
- * - Si no hay función hoy, la próxima: sin hora se toma el comienzo del día (conservador).
+ * - Se juzga la función del día del que habla la pieza (`dia`, por defecto hoy; ver diaDelPlan) o la siguiente.
+ * - Hora puntual: la más temprana tiene que empezar en 4 h o más. Sin hora clara y es hoy → no sale.
+ * - Horario de apertura ("de 14 a 20 h", muestras y paseos): sale si abre en 4 h o más, o si ya abrió y quedan 4 h o
+ *   más antes del cierre (07/12/2026: una muestra abierta no "empezó" para el que lee).
  * - Terminado → no sale.
  */
-export function chequeoHorario(e, nowMs, hoy) {
-  const day = ocurreEl(e, hoy) ? hoy : proximoDia(e, hoy);
+export function chequeoHorario(e, nowMs, hoy, dia = hoy) {
+  const base = dia > hoy ? dia : hoy;
+  const day = ocurreEl(e, base) ? base : proximoDia(e, base);
   if (!day) return { ok: false, motivo: `"${e.title}" ya terminó` };
   const hora = horaDelEvento(e.schedule);
   if (!hora && day === hoy) return { ok: false, motivo: `"${e.title}" es hoy y la fuente no da la hora: no se puede asegurar 4 h de anticipación` };
   const inicio = baEpoch(day, !hora ? '00:00' : hora.kind === 'range' ? hora.from : hora.times[0]);
   const faltan = Math.round((inicio - nowMs) / 60000);
-  const que = 'empieza';
-  if (faltan < MIN_ANTICIPACION_MIN) return { ok: false, motivo: `"${e.title}" ${que} en ${faltan} min (mínimo ${MIN_ANTICIPACION_MIN})`, dia: day, faltan };
-  return { ok: true, dia: day, faltan, que };
+  if (faltan >= MIN_ANTICIPACION_MIN) return { ok: true, dia: day, faltan, que: 'empieza' };
+  if (hora?.kind === 'range') {
+    const fin = baEpoch(day, hora.to) + (hora.to <= hora.from ? 864e5 : 0);
+    const cierra = Math.round((fin - nowMs) / 60000);
+    if (cierra >= MIN_ANTICIPACION_MIN) return { ok: true, dia: day, faltan: cierra, que: 'cierra' };
+    return { ok: false, motivo: `"${e.title}" cierra en ${cierra} min (mínimo ${MIN_ANTICIPACION_MIN} de horario abierto)`, dia: day, faltan: cierra };
+  }
+  return { ok: false, motivo: `"${e.title}" empieza en ${faltan} min (mínimo ${MIN_ANTICIPACION_MIN})`, dia: day, faltan };
 }
 
 /** Eventos de la agenda que nombra la publicación: link /agenda/<id>, sources "content/…events.json#id" o threads.evento. */
@@ -227,7 +245,8 @@ export function leerAgenda() {
 /** Vigencia de toda la publicación: si UN evento no llega a las 4 h (o no está en la agenda), no sale en Threads. */
 export function vigencia(post, agenda, nowMs, hoy) {
   const eventos = eventosDelPost(post, agenda);
-  const chequeos = eventos.map((e) => (e.faltante ? { ok: false, motivo: `"${e.id}" no está en la agenda (¿vencido?)` } : { id: e.id, ...chequeoHorario(e, nowMs, hoy) }));
+  const dia = diaDelPlan(post, hoy);
+  const chequeos = eventos.map((e) => (e.faltante ? { ok: false, motivo: `"${e.id}" no está en la agenda (¿vencido?)` } : { id: e.id, ...chequeoHorario(e, nowMs, hoy, dia) }));
   return { ok: chequeos.every((c) => c.ok), eventos: eventos.length, chequeos };
 }
 

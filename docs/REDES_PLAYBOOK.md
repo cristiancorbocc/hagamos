@@ -216,3 +216,14 @@ Detalle completo en `docs/IDENTIDAD_PERFILES_REDES.md`. Lo mínimo para producir
 - Todo video lleva locución, también el de TikTok que sale de un carrusel (`tiktok.format: "video"`): un bloque para la
   portada y uno por placa; cada placa dura lo que su bloque de voz (`segundosConVoz`, modo clásico y animado).
 - Piso de bitrate 200 kb/s (antes 400): las placas gráficas sin foto pesan ~300 kb/s con la misma calidad.
+
+## 15. Regla de 4 h: el día del plan y los horarios de apertura (07/12/2026)
+
+- Dueño: "¿Por qué no salió nada en redes luego de 4 h?". La regla frenó la de 17:30 (milonga 37 min después: bien
+  frenada, mal planificada), la de 18:30 ("Mañana también es feriado": se juzgó la función de HOY, error) y la de
+  20:30 (shows a las 20:00: mal planificada).
+- Arreglo en `threads.mjs`: `diaDelPlan` (campo `"diaDelPlan": "AAAA-MM-DD"` o una pieza que dice "mañana") → se juzga
+  la función de ese día. Horario de apertura ("de 10 a 20 h"): sale si abre en 4 h o más, o si ya abrió y quedan 4 h o
+  más antes del cierre. Hora puntual: sin cambios (empieza en 4 h o más).
+- `validate.mjs` ya simula la regla a la hora del turno desde el 08/12: una pieza que no llega no entra en la cola.
+  Planes "para esta noche" van en turnos de la tarde, nunca a la misma hora del show.

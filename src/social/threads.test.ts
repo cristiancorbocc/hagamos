@@ -152,3 +152,23 @@ describe('Regla de 4 h en la cola (las cinco redes)', () => {
     expect(validatePost({ ...pieza, publishAt: '12:30' }, { agenda: [ev] }).join(' ')).not.toMatch(/regla de 4 h/);
   });
 });
+
+// Dueño, 07/12/2026: "¿Por qué no salió nada en redes luego de 4 h?". La pieza "Mañana también es feriado" se frenó
+// porque se juzgó la función de HOY, y una muestra abierta "de 14 a 20 h" contaba como empezada.
+// @ts-expect-error módulo JS de scripts sin tipos
+import { diaDelPlan } from '../../scripts/social/threads.mjs';
+describe('regla de 4 h: día del plan y horario de apertura', () => {
+  it('una pieza que habla de mañana se juzga con la función de mañana', () => {
+    expect(diaDelPlan({ instagram: { caption: 'Mañana martes es feriado: 3 planes' } }, '2026-12-07')).toBe('2026-12-08');
+    expect(diaDelPlan({ instagram: { caption: 'Un plan para la mañana' } }, '2026-12-07')).toBe('2026-12-07');
+    expect(diaDelPlan({ diaDelPlan: '2026-12-09', instagram: { caption: 'Hoy' } }, '2026-12-07')).toBe('2026-12-09');
+    const e = evento({ schedule: 'Todos los días, 10 h', days: undefined, start: '2026-12-01', end: '2026-12-20' });
+    expect(chequeoHorario(e, baEpoch('2026-12-07', '22:00'), '2026-12-07').ok).toBe(false);
+    expect(chequeoHorario(e, baEpoch('2026-12-07', '22:00'), '2026-12-07', '2026-12-08').ok).toBe(true);
+  });
+  it('una muestra abierta sale si quedan 4 h antes del cierre', () => {
+    const m = evento({ schedule: 'Todos los días, de 10 a 20 h', days: undefined, start: '2026-12-01', end: '2026-12-20' });
+    expect(chequeoHorario(m, baEpoch('2026-12-07', '12:00'), '2026-12-07')).toMatchObject({ ok: true, que: 'cierra' });
+    expect(chequeoHorario(m, baEpoch('2026-12-07', '17:30'), '2026-12-07').ok).toBe(false);
+  });
+});
