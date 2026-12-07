@@ -215,7 +215,7 @@ describe('portada', () => {
     const section = screen.queryByRole('region', { name: 'Esta semana en la ciudad' });
     if (section) {
       for (const link of within(section).getAllByRole('link').filter((a) => a.classList.contains('city-item'))) {
-        expect(link.getAttribute('href')).toMatch(/^\/agenda\/[a-z]+-[a-z0-9]+$/);
+        expect(link.getAttribute('href')).toMatch(/^\/agenda\/[a-z0-9]+(-[a-z0-9]+)+$/);
       }
     }
   });

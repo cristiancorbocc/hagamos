@@ -25,7 +25,7 @@ acá corre solo: **no se le pregunta nada al dueño sobre SEO ni GEO** (solo pla
 | Planes por barrio | `src/planes/planes.ts`, `src/pages/PlanesPage.tsx` | `/planes/<barrio>-<gratis\|lluvia\|con-chicos\|de-noche>` solo con **4+ planes reales** (`MIN_PLANES`, nunca bajarlo). Índice `/planes`, links desde cada barrio y `/lugares` |
 | Página del mes | `src/pages/MonthPage.tsx` | Enlaza **todas** las actividades del mes y sus fechas especiales (nada huérfano) |
 | Actividades publicadas | `CURRENT_EVENTS` en `src/entry-server.tsx` | Solo vigentes y con alguna función por delante |
-| Tablas comparativas | `src/components/DataTable.tsx`, `src/blog/glance.ts`, `EscapadasPage.tsx` | Datos duros sin precio ni horario; guías sin tabla propia muestran "De un vistazo" |
+| Tablas comparativas | `src/components/DataTable.tsx`, `src/blog/glance.ts`, `EscapadasPage.tsx` (ficha: vecinas) | Datos duros sin precio ni horario; guías sin tabla propia muestran "De un vistazo" |
 | GEO para IAs | `llmsTxt` en `meta.ts` → `dist/llms.txt`; `src/seo/markdown.ts` → `/blog/*.md`, `/llms-full.txt`; `/api/*.json` | Se generan en cada build (no van en `public/`) |
 | Compartir y retención | `placeWhatsappText`, `eventWhatsappText`, `src/components/CombineNearby.tsx`, `src/places/nearby.ts` | WhatsApp con nombre, barrio, GRATIS o "confirmalo", horario de la fuente y link con UTM; 1-2 lugares a ≤15 min a pie |
 

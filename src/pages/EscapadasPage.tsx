@@ -309,8 +309,6 @@ export function EscapadasPage({ slug }: { slug?: string }) {
           <Tarjeta key={e.slug} e={e} />
         ))}
       </ul>
-      <h2 className="section-title">Todas las escapadas, de un vistazo</h2>
-      <Comparativa lista={escapadasPorDistancia()} caption="Escapadas cerca de Buenos Aires: distancia, tiempo en auto y para qué sirve cada una" />
       <h2 className="section-title">Preguntas frecuentes</h2>
       {ESCAPADAS_FAQ.map((f) => (
         <section key={f.q} className="escapada-faq">

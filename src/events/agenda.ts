@@ -40,7 +40,10 @@ export const needsReconfirm = (e: Pick<AgendaEvent, 'id' | 'fetchedAt'>, today: 
 export let AGENDA_EVENTS: readonly AgendaEvent[] = [];
 
 export function setAgendaData(raw: readonly unknown[], curated: readonly unknown[], today: string = todayInBuenosAires()): void {
-  AGENDA_EVENTS = dedupeEvents([...valid([...raw]), ...freshCurated(valid([...curated]), today)]);
+  // Solo lo que tiene alguna función de hoy en adelante, el mismo criterio que las páginas que se generan
+  // (CURRENT_EVENTS en entry-server): una obra de jueves a domingo que termina el martes ya no se lista el lunes
+  // (07/12/2026: Familia y la barra de categorías linkeaban a fichas que el build ya no generaba).
+  AGENDA_EVENTS = dedupeEvents([...valid([...raw]), ...freshCurated(valid([...curated]), today)]).filter((e) => occursBetween(e, today, e.end));
 }
 
 /** Último día en que se actualizó la agenda (para mostrar “actualizado el…”). */

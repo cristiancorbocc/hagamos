@@ -29,6 +29,11 @@ Horas de Buenos Aires (UTC−3).
 
 ## Cambios recientes (lo último arriba)
 
+- 07/12 (dueño: "el listado de todas las escapadas de un vistazo no genera valor"): **chau tabla "Todas las
+  escapadas, de un vistazo"** en `/escapadas` (las tarjetas y filtros ya lo dicen). La ficha conserva su comparativa
+  con las vecinas. De paso: la agenda solo lista planes con alguna función de hoy en adelante (`setAgendaData`), igual
+  que las fichas que se generan: Familia y la barra de categorías linkeaban a fichas que ya no existían.
+
 - 07/12: `DIAGNOSTICO_ARQUITECTURA.md` al día con el cierre del 06/12 (fotos 100% reales, listas de YouTube por
   serie, pieza de reemplazo del after office, QA 80/80 y 12 flujos).
 
