@@ -42,7 +42,7 @@ export function openDataFiles(missions: readonly Mission[], events: readonly Age
   const lugares = {
     name: `Lugares para ir en Buenos Aires · ${SITE_NAME}`,
     updated,
-    note: `${NOTE} Fotos de Wikimedia Commons (créditos en ${abs(`${PLACES_PATH}#creditos-fotos`)}).`,
+    note: `${NOTE} Fotos de Wikimedia Commons (créditos en ${abs('/creditos-fotos')}).`,
     items: PLACES.map((p) => ({
       id: p.id,
       name: p.name,

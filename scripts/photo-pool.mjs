@@ -96,7 +96,7 @@ export const REAL_POOLS: readonly string[] = ${JSON.stringify(Object.entries(CFG
 );
 fs.writeFileSync(
   'src/photos/poolCredits.ts',
-  `// Generado por scripts/photo-pool.mjs. Créditos del banco de fotos (se muestran en /lugares). No editar a mano.
+  `// Generado por scripts/photo-pool.mjs. Créditos del banco de fotos (se muestran en /creditos-fotos). No editar a mano.
 export const POOL_CREDITS: Readonly<Record<string, { file: string; author: string; license: string; licenseUrl: string; page: string }>> = ${JSON.stringify(credits, null, 1)};
 `,
 );

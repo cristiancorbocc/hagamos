@@ -17,7 +17,7 @@ actualización: 06/12/2026.
    `qa:flujos`).
 3. **Filtros**: en una fila que se desliza en el celular; el activo se ve (fondo naranja y ✓ o `aria-pressed`);
    cuántos resultados quedan, a la vista; **"Limpiar filtros" en un toque** cuando hay alguno puesto.
-4. **Filtros en la dirección** (`?cuando=`, `?fecha=`, `?gratis=`, `?zona=`, `?barrio=`, `?q=`, `?tipo=`) con
+4. **Filtros en la dirección** (`?cuando=`, `?fecha=`, `?gratis=`, `?zona=`, `?barrio=`, `?q=`, `?tipo=`, `?abierto=1`) con
    `history.replaceState`: se comparten y sobreviven a entrar a una ficha y volver.
 5. **Volver**: "← Volver" con `BackLink` (`src/router.tsx`). Si se llegó desde el sitio, vuelve atrás en el historial
    con los filtros y **el mismo lugar del scroll** (`takeRestoreY`); si se entró directo, va a la lista.
@@ -27,10 +27,12 @@ actualización: 06/12/2026.
    hay, una de **referencia de su categoría** con el pie "Foto ilustrativa" (abajo a la izquierda, chico, al lado del
    ©), **nunca repetida en la misma pantalla** (`useCardImage` + `PhotoScope`); arriba los badges (categoría,
    GRATIS solo si la fuente lo dice, "Con entrada", "Con chicos"); título; **cuándo** en color de acento; dónde
-   (sala · barrio). Sin precios ni horarios garantizados. Toda la tarjeta lleva a la ficha.
+   (sala · barrio). Sin precios ni horarios garantizados. Toda la tarjeta lleva a la ficha. Si alguna vez sale la
+   placa de marca, lleva el pie **"Sin foto todavía"** arriba a la izquierda, con el mismo estilo que "Foto ilustrativa".
+   Acciones de la tarjeta: Cómo llegar · Guardar · **+ Sumar a mi salida**.
 8. **Ficha**: datos clave (días y horarios, dónde, precio según la fuente) y enseguida las acciones, en este orden:
    **Mandar al grupo por WhatsApp → Cómo llegar (Google Maps) → Ver fuente oficial** (o Entradas) → Guardar →
-   Agendar. En el celular, la **barra fija** `QuickActions` (Mandar al grupo + Cómo llegar) aparece arriba de las
+   Agendar · **+ Sumar a mi salida**. En el celular, la **barra fija** `QuickActions` (Mandar al grupo + Cómo llegar) aparece arriba de las
    pestañas solo cuando esos botones no se ven; en la compu no existe.
 9. **Estados**: hover, foco visible (anillo `--focus`), activo (`scale(0.98)`), deshabilitado, cargando (texto
    "Cargando…", nunca un hueco) y vacío. Movimiento corto (180–220 ms) y apagado con `prefers-reduced-motion`.
@@ -38,7 +40,12 @@ actualización: 06/12/2026.
 11. **Prohibido** (criterio de `impeccable`): etiquetas chicas nuevas arriba de los títulos, barras de color a un
     costado de una caja redondeada, texto con degradé, emojis como íconos, sombras duras sin desenfoque, tarjetas
     dentro de tarjetas.
-12. **Presupuesto**: JS inicial ≤150 kB, CSS ≤11 kB gzip (`npm run size`). Lighthouse en celular: accesibilidad,
+12. **Listas largas**: nunca más de 24 tarjetas en el HTML inicial; el resto con "Mostrar más" (de a 24) y un índice
+    de links sin fotos para que todo siga enlazado. Filtros con `useTransition` (el chip responde ya).
+13. **Mi salida**: el acceso flotante (`.salida-fab`) aparece solo con paradas, a la derecha, arriba de las pestañas y
+    arriba de la barra fija cuando está; el panel es un `<dialog>` (hoja desde abajo en el celular) que se baja
+    recién al abrirlo. Máximo 5 paradas; a votar van 2 a 4.
+14. **Presupuesto**: JS inicial ≤150 kB, CSS ≤11 kB gzip (`npm run size`). Lighthouse en celular: accesibilidad,
     buenas prácticas y SEO ≥95 (frena), velocidad ≥85 (avisa).
 
 ## Componentes (reusar antes de crear)
@@ -50,6 +57,9 @@ actualización: 06/12/2026.
 | `BrandPlaca` | Solo red de seguridad si un banco se agotara |
 | `EventActions` (`compact` en listas) | Acciones de la actividad en el orden de la regla 8 |
 | `QuickActions` | Barra fija del celular en las fichas |
+| `SumarASalida`, `MiSalidaAcceso`, `MiSalidaPanel` (`src/salida/`) | "+ Sumar a mi salida", acceso flotante y panel con caminata y votación |
+| `ElegiPorMi` | "Elegí por mí": 2 paradas cercanas para hoy (portada y /planes) |
+| `VotarPage` | /votar?p=…: "¿Cuál hacemos?" con "Voto por esta" por WhatsApp |
 | `BackLink` (`router.tsx`) | "← Volver" con filtros y scroll |
 | `Breadcrumbs`, `PageHeading` | Migas y h1 con foco al navegar |
 | `ScrollRail`, chips `.btn--chip` con `aria-pressed`, `.select-pill`, `.switch-pill` | Filtros |
@@ -60,7 +70,7 @@ actualización: 06/12/2026.
 |---|---|---|---|
 | `npm run check` | Lint, tipos, tests (incluye `contrast.test.ts`, `volver.test.tsx`, `QuickActions.test.tsx`), build, peso | Cada push (CI) | Frena |
 | `npm run qa:visual` | 18 páginas × celular/compu × claro/oscuro: desbordes, consola, axe (contraste y más) | CI y robot 6:00 en producción (`content/guardian/visual.json`) | Frena en CI; avisa en producción |
-| `npm run qa:flujos` | 9 recorridos: volver con filtros y scroll, sin resultados con alternativas, limpiar filtros, filtro de escapadas, orden de acciones, barra fija (celular y compu), grillas 100% con foto sin repetir, objetivos táctiles | CI y robot 6:00 en producción (`content/guardian/flujos.json`) | Frena en CI; avisa en producción |
+| `npm run qa:flujos` | 12 recorridos (06/12 noche: lugares de a 24 + Abierto ahora, escapadas sin auto, Mi salida → votar): volver con filtros y scroll, sin resultados con alternativas, limpiar filtros, filtro de escapadas, orden de acciones, barra fija (celular y compu), grillas 100% con foto sin repetir, objetivos táctiles | CI y robot 6:00 en producción (`content/guardian/flujos.json`) | Frena en CI; avisa en producción |
 | Lighthouse (`lighthouserc.json`) | 6 páginas en celular | Cada push (CI) | Frena bajo 95 en a11y/SEO/buenas prácticas; avisa bajo 85 en velocidad |
 | Agente `guardian-ux` | Revisión a ojo de una superficie por día, puntaje /20, arreglos con test | Rutina diaria en la nube, 07:15 | Bitácora `content/ux/bitacora.md` |
 
@@ -68,6 +78,8 @@ Si se suma una página o un flujo nuevo al sitio, se suma a `scripts/qa-visual.m
 mismo cambio.
 
 ## Decisiones (lo último arriba)
+- 06/12/2026 (noche, dueño): segunda ola. /lugares de a 24 (TBT), Mi salida + votar por WhatsApp sin backend,
+  Elegí por mí, "Abierto ahora" (solo horarios confirmados y calles), "Sin auto" en escapadas, pie de las placas.
 - 06/12/2026: 100% de tarjetas y fichas con foto real (dueño): exacta o de referencia por categoría sin repetir en
   la pantalla; 68 fotos nuevas en 5 bancos `ref-*`; "Foto ilustrativa" pasa a un pie discreto abajo.
 - 06/12/2026: barra fija del celular en las fichas (dueño: "Sí, agregala"). Se mide aparte en GA4

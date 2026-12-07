@@ -1,5 +1,6 @@
 import { Breadcrumbs } from '../components/Breadcrumbs';
 import { DataTable } from '../components/DataTable';
+import { ElegiPorMi } from '../components/ElegiPorMi';
 import { PageHeading } from '../components/PageHeading';
 import { PlaceCard } from '../components/PlaceCard';
 import { AGENDA_EVENTS, agendaPath, displayTitle, formatDates } from '../events/agenda';
@@ -54,6 +55,7 @@ function PlanDetail({ set: s, all }: { set: PlanSet; all: PlanSet[] }) {
           ]}
         />
       )}
+      <ElegiPorMi key={`${s.barrio}-${s.intencion}`} barrio={s.barrio} gratis={s.intencion === 'gratis'} lluvia={s.intencion === 'lluvia'} audience={s.intencion === 'con-chicos' ? 'family' : 'any'} />
       {s.places.length > 0 && (
         <section className="detail-section" aria-labelledby="planes-lugares">
           <h2 id="planes-lugares">Lugares para ir en {s.barrio}</h2>
@@ -139,6 +141,7 @@ function PlanesIndex({ all }: { all: PlanSet[] }) {
         Qué hacer gratis, si llueve, con chicos o de noche en {barrios.length} barrios de Buenos Aires, armado con los lugares de nuestra guía y la agenda vigente. Solo
         publicamos la combinación que tiene al menos cuatro planes.
       </p>
+      <ElegiPorMi />
       <DataTable
         caption="Planes por barrio y tipo de salida"
         head={['Barrio', ...INTENCION_IDS.map((i) => INTENCIONES[i].label)]}

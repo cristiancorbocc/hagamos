@@ -4,6 +4,7 @@ import { canAddToCalendar, downloadIcs, googleCalendarUrl, icsDataUrl, icsFileNa
 import type { AgendaEvent } from '../events/importer';
 import { useAnnounce } from '../state/AppState';
 import { BookmarkToggle } from './BookmarkToggle';
+import { SumarASalida } from './SumarASalida';
 
 /**
  * Acciones de una actividad. `compact` (lista): la fuente y WhatsApp.
@@ -37,6 +38,7 @@ export function EventActions({ event: e, compact = false }: { event: AgendaEvent
         {sourceLink('btn btn--secondary btn--small')}
         {whatsapp}
         <BookmarkToggle kind="evento" id={e.id} title={title} small />
+        <SumarASalida kind="evento" id={e.id} title={title} small />
       </div>
     );
   return (
@@ -60,6 +62,7 @@ export function EventActions({ event: e, compact = false }: { event: AgendaEvent
         </a>
       )}
       <BookmarkToggle kind="evento" id={e.id} title={title} />
+      <SumarASalida kind="evento" id={e.id} title={title} />
       {canAddToCalendar(e) && (
         <details className="cal-menu">
           <summary className="btn btn--secondary">

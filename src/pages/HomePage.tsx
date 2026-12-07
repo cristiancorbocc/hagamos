@@ -28,6 +28,8 @@ const AUDIENCE_ICON: Record<Audience, string> = {
 };
 
 // Últimas guías del blog: se bajan aparte, sin sumar peso a la primera visita.
+// "Elegí por mí": necesita lugares y agenda; se baja aparte para no sumar peso a la primera visita.
+const LazyDecisor = lazy(() => import('../components/ElegiPorMi').then((m) => ({ default: m.ElegiPorMi })));
 const LazyGuides = lazy(() => import('./HomeGuides').then((m) => ({ default: m.HomeGuides })));
 
 export function HomePage() {
@@ -55,6 +57,7 @@ export function HomePage() {
   };
 
   const Guides = ssrComponents.Guides ?? LazyGuides;
+  const Decisor = ssrComponents.ElegiPorMi ?? LazyDecisor;
   return (
     <div className="home">
       <section className="hero">
@@ -141,6 +144,9 @@ export function HomePage() {
       <ExploreTiles today={today} where="portada" />
 
       <HomeWeather />
+      <Suspense fallback={null}>
+        <Decisor />
+      </Suspense>
 
       {cityPicks.length > 0 && (
         <section className="home-city" aria-labelledby="city-title">

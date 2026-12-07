@@ -1,6 +1,8 @@
 // Direcciones y links de lugares, sin la lista completa (que se carga aparte): lo usa la primera visita.
 export const placePhotoSrc = (id: string) => `/lugares/${id}.webp`;
 export const PHOTO_CREDITS_ID = 'creditos-fotos';
+/** Página de créditos de fotos (antes al pie de /lugares; ver PhotoCreditsPage). */
+export const PHOTO_CREDITS_PATH = '/creditos-fotos';
 export const PLACES_PATH = '/lugares';
 /** Página propia de un lugar y de un barrio. */
 export const placePath = (id: string) => `${PLACES_PATH}/${id}`;

@@ -4039,3 +4039,119 @@ h3,
   flex: 1;
   justify-content: flex-start;
 }
+
+/* ---------- Mi salida, /lugares de a 24, Elegí por mí (06/12/2026) ---------- */
+.placa-nota {
+  top: 6px;
+  bottom: auto;
+  font-family: var(--font-ui);
+}
+
+.sumar-salida[aria-pressed='true'] {
+  color: var(--accent);
+  font-weight: 600;
+}
+
+.salida-fab {
+  position: fixed;
+  right: var(--s4);
+  bottom: calc(var(--s4) + env(safe-area-inset-bottom));
+  z-index: 13;
+  display: inline-flex;
+  align-items: center;
+  gap: var(--s2);
+  min-height: 48px;
+  padding: 0 var(--s4);
+  border: 0;
+  border-radius: 999px;
+  background: var(--ink);
+  color: var(--paper);
+  font: inherit;
+  font-weight: 700;
+  box-shadow: 0 6px 20px rgb(0 0 0 / 22%);
+  cursor: pointer;
+  animation: quick-in 200ms cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.salida-fab svg {
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 2;
+}
+
+.salida-fab__n {
+  min-width: 24px;
+  padding: 1px 7px;
+  border-radius: 999px;
+  background: var(--brand);
+  color: var(--on-brand);
+  font-size: 0.8125rem;
+  text-align: center;
+}
+
+/* Con un aviso abajo, el acceso sube arriba de él (el aviso de "Sumaste…" no lo tapa). */
+html:has(.toast--visible) .salida-fab {
+  bottom: calc(var(--s4) + env(safe-area-inset-bottom) + var(--toast-h, 8.5rem));
+}
+
+.salida-fab:focus-visible {
+  outline: none;
+  box-shadow: var(--focus);
+}
+
+@media (max-width: 767px) {
+  .salida-fab {
+    bottom: calc(var(--tabbar-h) + env(safe-area-inset-bottom) + var(--s3));
+  }
+
+  /* Con la barra fija de la ficha a la vista, el acceso sube arriba de ella: nunca la tapa. */
+  html:has(.quick-actions:not([hidden])) .salida-fab {
+    bottom: calc(var(--tabbar-h) + env(safe-area-inset-bottom) + 4.5rem);
+  }
+
+  html:has(.toast--visible) .salida-fab {
+    bottom: calc(var(--tabbar-h) + env(safe-area-inset-bottom) + var(--toast-h, 8.5rem));
+  }
+}
+
+.load-more {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: var(--s2);
+  margin: var(--s5) 0;
+}
+
+.all-places {
+  margin: var(--s5) 0;
+  font-size: 0.875rem;
+  color: var(--ink-muted);
+}
+
+.all-places summary {
+  min-height: 44px;
+  display: flex;
+  align-items: center;
+  font-weight: 600;
+  color: var(--ink);
+  cursor: pointer;
+}
+
+.abierto-ahora {
+  margin: var(--s3) 0 0;
+}
+
+.decisor {
+  margin: var(--s6) 0;
+}
+
+.decisor__fila {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--s2);
+  margin-top: var(--s3);
+}
+
+.decisor__accion {
+  margin: var(--s4) 0 0;
+}

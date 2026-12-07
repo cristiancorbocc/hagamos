@@ -17,7 +17,11 @@ Checklist completo en `docs/AGENTES.md` → "Al sumar un lugar". Resumen:
    lugares merece su lista.
 7. **Inglés**: si está en `en.ts`, actualizar la traducción cuando cambie la ficha; si sale del sitio, sale de ahí.
 8. **Volátiles** (comer, beber, salir, juegos, clases): se re-verifican; a los 45 días sin verificar salen.
-9. `npm run check` + `npm run qa:visual`.
+9. **Horarios para "Abierto ahora"** (dueño, 06/12/2026): solo en `src/places/horarios.ts` (`PLACE_HOURS`), copiados de
+   la fuente oficial, con `fuente` y `verificado`; vencen a los 45 días. Feriados: `feriados: 'abre'` solo si la
+   fuente lo dice. Nunca se muestran en la tarjeta. Calles/barrios para caminar van en `PASEO_CALLEJERO` (no plazas
+   ni parques enrejados). Meta: sumar 10 por día empezando por museos y lugares con más visitas.
+10. `npm run check` + `npm run qa:visual`.
 
 Fuentes que sirven: sitio oficial, redes oficiales del lugar, Ciudad de Buenos Aires (Bares Notables), medios
 confiables. Nunca reseñas copiadas ni datos de Google Maps guardados.

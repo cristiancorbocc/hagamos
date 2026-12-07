@@ -1,5 +1,19 @@
 # DECISIONS — MVP local HAGAMOS (2026-11-10)
 
+## Segunda ola: velocidad móvil, Mi salida, votar por WhatsApp y Elegí por mí (06/12/2026, noche, dueño)
+
+- **/lugares de a 24** (deuda §8): 24 tarjetas en el HTML inicial repartidas entre las zonas (primero las que tienen
+  foto propia), "Mostrar más" de a 24, filtros con `useTransition` y un índice liviano de las 267 fichas (solo links)
+  para no perder enlazado interno.
+- **Mi salida**: hasta 5 paradas (lugares, actividades, escapadas) en `localStorage` (`hagamos:salida`, solo tipo e
+  id), acceso flotante que nunca tapa pestañas ni barra fija, panel con minutos a pie (línea recta × 1,3) y recorrido
+  en Google Maps. El .ics/Google Calendar de cada actividad ya existía (04/12): no se duplicó.
+- **/votar?p=l-…,e-…,x-…**: 2 a 4 opciones sin backend; el voto vuelve al chat de WhatsApp. noindex, fuera del sitemap.
+- **Elegí por mí** (portada y /planes): 2 paradas a ≤20 min a pie según con quién, gratis, barrio, clima y hora; de día
+  no propone bares; una actividad entra como "hoy" solo con horario de hoy en la fuente.
+- **Abierto ahora** sin inventar: solo horarios confirmados con fuente (`horarios.ts`, vacío al arrancar) y calles
+  para caminar de 8 a 21. **Sin auto** en escapadas: leído de "Cómo llegar". Placas con el pie "Sin foto todavía".
+
 ## Armonía de feed y coherencia de perfil (06/12/2026, noche, pedido del dueño)
 
 Dueño: "el perfil completo es nuestra vidriera editorial … no debe parecer una ensalada de contenido".

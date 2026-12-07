@@ -146,6 +146,8 @@ export type Route =
   | { name: 'planes'; slug?: string }
   | { name: 'visit' }
   | { name: 'salida' }
+  | { name: 'votar' }
+  | { name: 'creditos' }
   | { name: 'places'; id?: string; barrio?: string; tipo?: string }
   | { name: 'blog'; slug?: string; tag?: string }
   | { name: 'search' }
@@ -164,6 +166,8 @@ export function matchRoute(path: string): Route {
   if (clean === '/familia') return { name: 'family' };
   if (clean === '/de-visita') return { name: 'visit' };
   if (clean === '/arma-tu-salida') return { name: 'salida' };
+  if (clean === '/votar') return { name: 'votar' };
+  if (clean === '/creditos-fotos') return { name: 'creditos' };
   if (clean === '/buscar') return { name: 'search' };
   if (clean === '/mapa') return { name: 'map' };
   if (clean === '/que-plan-va-con-vos') return { name: 'quiz' };

@@ -49,6 +49,8 @@ function pages() {
     '/escapadas',
     '/escapadas/chascomus',
     '/arma-tu-salida',
+    '/votar?p=l-teatro-colon,l-palacio-barolo,l-caminito',
+    '/creditos-fotos',
     '/que-plan-va-con-vos',
     '/blog',
     ...(post ? [`/blog/${post}`] : []),

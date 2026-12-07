@@ -4,7 +4,7 @@
 // (src/photos/referencia.ts y `useCardImage`, dueño 06/12/2026). Nunca fotos de las fuentes de la agenda (derechos
 // no claros) ni generadas por IA.
 import type { AgendaEvent } from '../events/importer';
-import { PHOTO_CREDITS_ID } from '../places/paths';
+import { PHOTO_CREDITS_ID, PHOTO_CREDITS_PATH } from '../places/paths';
 import { POOL_INDEX, REAL_POOLS } from './poolIndex';
 
 export interface EventPhoto {
@@ -67,4 +67,4 @@ export function eventPhoto(e: Pick<AgendaEvent, 'id'>, all: ReadonlyArray<Pick<A
   return cache.map.get(e.id) ?? null;
 }
 
-export const PHOTO_CREDITS_HREF = `/lugares#${PHOTO_CREDITS_ID}`;
+export const PHOTO_CREDITS_HREF = `${PHOTO_CREDITS_PATH}#${PHOTO_CREDITS_ID}`;

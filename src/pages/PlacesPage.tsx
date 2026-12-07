@@ -1,10 +1,13 @@
-import { useEffect, useState } from 'react';
+import { useEffect, useMemo, useState, useTransition } from 'react';
+import FERIADOS from '../../content/feriados-ar.json';
+import { abiertoAhora, ahoraEnBA, conHorarioConocido, PASEO_CALLEJERO } from '../places/horarios';
+import { PHOTO_CREDITS_PATH, placePath } from '../places/paths';
 import { ESCAPADAS } from '../escapadas/escapadas';
 import { ESCAPADA_PHOTOS } from '../escapadas/photos';
 import { PageHeading } from '../components/PageHeading';
 import { Link } from '../router';
 import { PlaceCard } from '../components/PlaceCard';
-import { PHOTO_CREDITS_ID, PLACES, PLACE_GROUPS, PLACE_ZONES, filterFromQuery, matchesFilter, placesIn, type PlaceFilter, type PlaceZone } from '../places/places';
+import { PHOTO_CREDITS_ID, PLACES, PLACE_GROUPS, PLACE_ZONES, filterFromQuery, matchesFilter, placesIn, type Place, type PlaceFilter, type PlaceZone } from '../places/places';
 import { PLACE_PHOTOS } from '../places/photos';
 import { POOL_CREDITS } from '../photos/poolCredits';
 import { postBySlug, postLang } from '../blog/posts';
@@ -33,26 +36,91 @@ export const FILTER_CHIPS: readonly { id: PlaceFilter; label: string }[] = [...P
 
 const slug = (z: PlaceZone) => z.toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g, '').replace(/\s+/g, '-');
 
+/** Tarjetas en el HTML inicial y en cada "Mostrar más" (deuda §8: con las 260 de una, el celular tardaba 400–730 ms en responder). */
+export const PAGE_SIZE = 24;
+
+/** Primero los que tienen foto propia del lugar (la grilla que se ve al abrir es la más linda); después, en el orden curado. */
+export const prioritized = (list: readonly Place[]) => [...list.filter((p) => hasOwnPhoto(p)), ...list.filter((p) => !hasOwnPhoto(p))];
+const hasOwnPhoto = (p: Place) => Boolean(PLACE_PHOTOS[p.id]) && p.photo !== false && !p.photoIllustrative;
+
+/**
+ * Cuántas tarjetas mostrar de cada zona con un presupuesto total: reparte parejo y lo que una zona chica no usa pasa
+ * a las otras (así las primeras 24 tienen de todas las zonas, no 24 del Centro).
+ */
+export function shareBudget(sizes: readonly number[], budget: number): number[] {
+  const out = sizes.map(() => 0);
+  let left = budget;
+  while (left > 0) {
+    const open = sizes.map((n, i) => (out[i]! < n ? i : -1)).filter((i) => i >= 0);
+    if (!open.length) break;
+    const each = Math.max(1, Math.floor(left / open.length));
+    for (const i of open) {
+      if (left <= 0) break;
+      const add = Math.min(each, sizes[i]! - out[i]!, left);
+      out[i]! += add;
+      left -= add;
+    }
+  }
+  return out;
+}
+
+const esFeriado = (fecha: string) => (FERIADOS.dias as ReadonlyArray<{ fecha: string }>).some((d) => d.fecha === fecha);
+
 /** Guía de lugares para ir cuando quieras, por zona. */
-export function PlacesPage() {
-  const [zone, setZone] = useState<PlaceZone | 'all'>(() => {
+export function PlacesPage({ now }: { now?: Date } = {}) {
+  const [zone, setZoneNow] = useState<PlaceZone | 'all'>(() => {
     if (typeof window === 'undefined') return 'all';
     const z = new URLSearchParams(window.location.search).get('zona');
     return PLACE_ZONES.find((x) => slug(x) === z) ?? 'all';
   });
-  const [tipo, setTipo] = useState<PlaceFilter>(() => (typeof window === 'undefined' ? 'all' : filterFromQuery(window.location.search)));
+  const [tipo, setTipoNow] = useState<PlaceFilter>(() => (typeof window === 'undefined' ? 'all' : filterFromQuery(window.location.search)));
+  const [abierto, setAbiertoNow] = useState(() => typeof window !== 'undefined' && new URLSearchParams(window.location.search).get('abierto') === '1');
+  const [visible, setVisible] = useState(PAGE_SIZE);
+  // Filtrar no bloquea el toque: el chip cambia ya y la lista se rehace en segundo plano (React lo puede interrumpir).
+  const [pending, startTransition] = useTransition();
+  const change = (fn: () => void) =>
+    startTransition(() => {
+      fn();
+      setVisible(PAGE_SIZE);
+    });
+  const setZone = (z: PlaceZone | 'all') => change(() => setZoneNow(z));
+  const setTipo = (t: PlaceFilter) => change(() => setTipoNow(t));
 
   useEffect(() => {
     if (typeof window === 'undefined' || !window.location.pathname.startsWith('/lugares')) return;
     const q = new URLSearchParams();
     if (zone !== 'all') q.set('zona', slug(zone));
     if (tipo !== 'all') q.set('tipo', tipo);
+    if (abierto) q.set('abierto', '1');
     const query = q.toString() ? `?${q.toString()}` : '';
     if (window.location.search !== query) window.history.replaceState(window.history.state, '', `/lugares${query}`);
-  }, [zone, tipo]);
+  }, [zone, tipo, abierto]);
+
+  // "Abierto ahora": la hora se toma al prenderlo (en el HTML pre-armado está apagado, así no hay desfase al hidratar).
+  const [moment, setMoment] = useState<Date | null>(() => (abierto ? (now ?? new Date()) : null));
+  const setAbierto = (on: boolean) =>
+    change(() => {
+      setAbiertoNow(on);
+      setMoment(on ? (now ?? new Date()) : null);
+    });
+  const [fallbackNow] = useState(() => now ?? new Date());
+  const at = moment ?? fallbackNow;
+  const feriado = esFeriado(ahoraEnBA(at).fecha);
 
   const zones = zone === 'all' ? PLACE_ZONES : [zone];
-  const total = zones.reduce((n, z) => n + placesIn({ zone: z }).filter((p) => matchesFilter(p, tipo)).length, 0);
+  const lists = useMemo(
+    () => (zone === 'all' ? PLACE_ZONES : [zone]).map((z) => prioritized(placesIn({ zone: z }).filter((p) => matchesFilter(p, tipo) && (!abierto || abiertoAhora(p.id, at, feriado) === true)))),
+    [zone, tipo, abierto, at, feriado],
+  );
+  const total = lists.reduce((n, l) => n + l.length, 0);
+  const shown = shareBudget(
+    lists.map((l) => l.length),
+    visible,
+  );
+  const shownTotal = shown.reduce((a, b) => a + b, 0);
+  const conocidos = conHorarioConocido(PLACES.map((p) => p.id).filter((id) => !PASEO_CALLEJERO.includes(id)), at);
+  // La primera tarjeta visible carga su foto ya (no en diferido): es la que se ve al abrir.
+  const firstZone = shown.findIndex((n) => n > 0);
 
   return (
     <div className="places">
@@ -87,36 +155,66 @@ export function PlacesPage() {
           </button>
         ))}
       </div>
+      <p className="abierto-ahora">
+        <button type="button" role="switch" aria-checked={abierto} className="switch-pill" onClick={() => setAbierto(!abierto)} data-ev="filter" data-ev-id="abierto_ahora">
+          <span className="switch-track" aria-hidden="true">
+            <span className="switch-thumb" />
+          </span>
+          Abierto ahora
+        </button>
+      </p>
 
       <div className="filter-result">
-        <p className="results-summary" role="status">
+        <p className="results-summary" role="status" aria-busy={pending}>
           {total === 1 ? '1 lugar' : `${total} lugares`}
           {total === 0 && ' con esos filtros'}
+          {abierto && total > 0 && ' abiertos ahora'}
         </p>
-        {(zone !== 'all' || tipo !== 'all') && (
+        {(zone !== 'all' || tipo !== 'all' || abierto) && (
           <button
             type="button"
             className="link-button"
-            onClick={() => {
-              setZone('all');
-              setTipo('all');
-            }}
+            onClick={() =>
+              change(() => {
+                setZoneNow('all');
+                setTipoNow('all');
+                setAbiertoNow(false);
+              })
+            }
           >
             Limpiar filtros
           </button>
         )}
       </div>
+      {abierto && (
+        <p className="section-hint abierto-nota">
+          Solo entran los lugares con horario confirmado en su fuente oficial ({conocidos === 0 ? 'los estamos cargando de a poco' : `${conocidos} por ahora`}) y las calles y
+          barrios para recorrer a pie, de 8 a 21. Igual, confirmalo en la fuente antes de ir.
+        </p>
+      )}
       {total === 0 && (
         <div className="notice notice--info">
-          <p>No hay lugares de ese tipo en {zone === 'all' ? 'la guía' : ZONE_TITLE[zone]}. Probá en toda la ciudad:</p>
-          <button type="button" className="btn btn--secondary btn--small" onClick={() => setZone('all')}>
-            Ver en todas las zonas
-          </button>
+          {abierto ? (
+            <>
+              <p>No tenemos lugares con horario confirmado abiertos a esta hora con esos filtros. Sacá “Abierto ahora” para ver todos.</p>
+              <button type="button" className="btn btn--secondary btn--small" onClick={() => setAbierto(false)}>
+                Ver todos los lugares
+              </button>
+            </>
+          ) : (
+            <>
+              <p>No hay lugares de ese tipo en {zone === 'all' ? 'la guía' : ZONE_TITLE[zone]}. Probá en toda la ciudad:</p>
+              <button type="button" className="btn btn--secondary btn--small" onClick={() => setZone('all')}>
+                Ver en todas las zonas
+              </button>
+            </>
+          )}
         </div>
       )}
 
       {zones.map((z, zi) => {
-        const list = placesIn({ zone: z }).filter((p) => matchesFilter(p, tipo));
+        const list = lists[zi]!;
+        const n = shown[zi]!;
         if (!list.length) return null;
         const id = `lugares-${slug(z)}`;
         return (
@@ -125,64 +223,44 @@ export function PlacesPage() {
               <h2 id={id} className="section-title">
                 {ZONE_TITLE[z]} <span className="section-count">{list.length}</span>
               </h2>
+              {zone === 'all' && n < list.length && (
+                <button type="button" className="section-link link-button" onClick={() => setZone(z)}>
+                  Ver los {list.length}
+                  <span className="visually-hidden"> de {ZONE_TITLE[z]}</span>
+                </button>
+              )}
             </div>
             <p className="section-hint">{ZONE_HINT[z]}</p>
             <ul className="card-list">
-              {list.map((p, i) => (
+              {list.slice(0, n).map((p, i) => (
                 <li key={p.id}>
-                  <PlaceCard place={p} priority={zi === 0 && i === 0} />
+                  <PlaceCard place={p} priority={zi === firstZone && i === 0} />
                 </li>
               ))}
             </ul>
           </section>
         );
       })}
+      {shownTotal < total && (
+        <div className="load-more">
+          <p className="results-summary">
+            Viendo {shownTotal} de {total}
+          </p>
+          <button type="button" className="btn btn--secondary" onClick={() => startTransition(() => setVisible((v) => v + PAGE_SIZE))} data-ev="load_more" data-ev-label="lugares">
+            Mostrar más lugares
+          </button>
+        </div>
+      )}
+
+      <AllPlacesIndex />
 
       <p className="agenda-source">
         Lugares elegidos por Che, hagamos. No publicamos horarios ni precios porque cambian seguido: antes de ir, confirmá en
-        el sitio oficial de cada lugar.
+        el sitio oficial de cada lugar. Fotos de Wikimedia Commons: <Link to={PHOTO_CREDITS_PATH}>autores y licencias</Link>.
       </p>
       <TypeLinks />
       <BarrioLinks />
 
-      <section className="photo-credits" id={PHOTO_CREDITS_ID} aria-labelledby="creditos-titulo">
-        <h2 id="creditos-titulo">Créditos de las fotos</h2>
-        <p>Todas las fotos son de Wikimedia Commons, con licencias libres. Gracias a sus autores.</p>
-        <ul>
-          {PLACES.map((p) => {
-            const ph = PLACE_PHOTOS[p.id];
-            if (!ph) return null;
-            return (
-              <li key={p.id}>
-                {p.name}: <a href={ph.page}>{ph.author}</a>,{' '}
-                {ph.licenseUrl ? <a href={ph.licenseUrl}>{ph.license}</a> : ph.license}
-              </li>
-            );
-          })}
-        </ul>
-        <h3>Escapadas</h3>
-        <ul>
-          {ESCAPADAS.map((e) => {
-            const ph = ESCAPADA_PHOTOS[e.slug];
-            if (!ph) return null;
-            return (
-              <li key={e.slug}>
-                {e.nombre}: <a href={ph.page}>{ph.author}</a>,{' '}
-                {ph.licenseUrl ? <a href={ph.licenseUrl}>{ph.license}</a> : ph.license}
-              </li>
-            );
-          })}
-        </ul>
-        <h3>Otras fotos del sitio (agenda, guías e inicio)</h3>
-        <ul>
-          {Object.entries(POOL_CREDITS).map(([id, ph]) => (
-            <li key={ph.file}>
-              {poolLabel(id)}: <a href={ph.page}>{ph.author}</a>,{' '}
-              {ph.licenseUrl ? <a href={ph.licenseUrl}>{ph.license}</a> : ph.license}
-            </li>
-          ))}
-        </ul>
-      </section>
     </div>
   );
 }
@@ -224,6 +302,84 @@ export function poolLabel(id: string): string {
     POOL_NAMES[pool] ??
     (post ? (postLang(post) === 'es' ? `Guía: ${post.title}` : 'Guía para visitantes (en inglés)') : /^(home|hero)-/.test(pool) ? 'Inicio' : 'Otras');
   return n ? `${name}, foto ${n}` : name;
+}
+
+/**
+ * Índice liviano de todos los lugares (solo links, sin fotos): /lugares sigue enlazando a las 267 fichas aunque las
+ * tarjetas se carguen de a 24 (enlazado interno y rastreo intactos).
+ */
+function AllPlacesIndex() {
+  return (
+    <details className="all-places">
+      <summary>Todos los lugares de la guía, por zona</summary>
+      {PLACE_ZONES.map((z) => (
+        <p key={z}>
+          <b>{ZONE_TITLE[z]}:</b>{' '}
+          {placesIn({ zone: z }).map((p, i) => (
+            <span key={p.id}>
+              {i > 0 && ' · '}
+              <Link to={placePath(p.id)}>{p.name}</Link>
+            </span>
+          ))}
+        </p>
+      ))}
+    </details>
+  );
+}
+
+/**
+ * /creditos-fotos: autor y licencia de cada foto del sitio (el © chico de cada foto lleva acá). Vivía al pie de
+ * /lugares y era dos tercios de su HTML (4.500 nodos que el celular dibujaba en cada visita): página propia desde el
+ * 06/12/2026 (deuda §8, TBT).
+ */
+export function PhotoCreditsPage() {
+  return (
+    <div className="places">
+      <PageHeading title="Créditos de las fotos" />
+      <p className="lead lead--small">
+        Las fotos de Che, hagamos son de Wikimedia Commons, con licencias libres. Acá están el autor y la licencia de cada una. Volver a los{' '}
+        <Link to="/lugares">lugares</Link>.
+      </p>
+      <section className="photo-credits" id={PHOTO_CREDITS_ID} aria-labelledby="creditos-titulo">
+        <h2 id="creditos-titulo">Lugares, escapadas y agenda</h2>
+        <p>Todas las fotos son de Wikimedia Commons, con licencias libres. Gracias a sus autores.</p>
+        <ul>
+          {PLACES.map((p) => {
+            const ph = PLACE_PHOTOS[p.id];
+            if (!ph) return null;
+            return (
+              <li key={p.id}>
+                {p.name}: <a href={ph.page}>{ph.author}</a>,{' '}
+                {ph.licenseUrl ? <a href={ph.licenseUrl}>{ph.license}</a> : ph.license}
+              </li>
+            );
+          })}
+        </ul>
+        <h3>Escapadas</h3>
+        <ul>
+          {ESCAPADAS.map((e) => {
+            const ph = ESCAPADA_PHOTOS[e.slug];
+            if (!ph) return null;
+            return (
+              <li key={e.slug}>
+                {e.nombre}: <a href={ph.page}>{ph.author}</a>,{' '}
+                {ph.licenseUrl ? <a href={ph.licenseUrl}>{ph.license}</a> : ph.license}
+              </li>
+            );
+          })}
+        </ul>
+        <h3>Otras fotos del sitio (agenda, guías e inicio)</h3>
+        <ul>
+          {Object.entries(POOL_CREDITS).map(([id, ph]) => (
+            <li key={ph.file}>
+              {poolLabel(id)}: <a href={ph.page}>{ph.author}</a>,{' '}
+              {ph.licenseUrl ? <a href={ph.licenseUrl}>{ph.license}</a> : ph.license}
+            </li>
+          ))}
+        </ul>
+      </section>
+    </div>
+  );
 }
 
 /** /lugares, /lugares/:id, /lugares/tipo/:slug y /barrios/:slug (todo en el mismo archivo que se baja aparte). */

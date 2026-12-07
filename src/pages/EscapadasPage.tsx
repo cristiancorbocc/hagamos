@@ -13,9 +13,11 @@ import {
   escapadaFaq,
   escapadaPath,
   escapadasPorDistancia,
+  sinAuto,
   tiempoLabel,
   type Duracion,
   type Escapada,
+  type Transporte,
 } from '../escapadas/escapadas';
 import { fotoEscapada, fotoIlustrativa, gancho } from '../escapadas/foto';
 import { PHOTO_CREDITS_HREF } from '../photos/eventPhoto';
@@ -24,8 +26,10 @@ import { placePath } from '../places/paths';
 import { BackLink, Link } from '../router';
 import { NotFoundPage } from './NotFoundPage';
 import { useCardImage } from '../components/PhotoScope';
+import { SumarASalida } from '../components/SumarASalida';
+import { PLACA_NOTA } from '../components/BrandPlaca';
 
-type Filtro = 'todas' | Duracion | 'agua';
+type Filtro = 'todas' | Duracion | 'agua' | 'sin-auto';
 
 const FILTROS: readonly { id: Filtro; label: string }[] = [
   { id: 'todas', label: 'Todas' },
@@ -33,9 +37,12 @@ const FILTROS: readonly { id: Filtro; label: string }[] = [
   { id: 'finde', label: 'Para el finde' },
   { id: 'finde-largo', label: 'Finde largo' },
   { id: 'agua', label: 'Con laguna o río' },
+  { id: 'sin-auto', label: 'Sin auto (tren, micro o bondi)' },
 ];
 
-export const pasaFiltro = (e: Escapada, f: Filtro) => (f === 'todas' ? true : f === 'agua' ? Boolean(e.agua) : e.duracion.includes(f));
+export const pasaFiltro = (e: Escapada, f: Filtro) => (f === 'todas' ? true : f === 'agua' ? Boolean(e.agua) : f === 'sin-auto' ? sinAuto(e).length > 0 : e.duracion.includes(f));
+
+const TRANSPORTE: Record<Transporte, string> = { tren: 'En tren', micro: 'En micro', colectivo: 'En colectivo', lancha: 'En lancha' };
 
 /** Cómo llegar en auto desde donde esté la persona (Google Maps decide el origen). */
 export const comoLlegarUrl = (e: Escapada) => {
@@ -52,7 +59,7 @@ export const escapadaWhatsapp = (e: Escapada) =>
 export { fotoDe, fotoEscapada } from '../escapadas/foto';
 
 const ETIQUETA: Record<Duracion, string> = { dia: 'Día', finde: 'Finde', 'finde-largo': 'Finde largo' };
-const etiquetas = (e: Escapada) => [...e.duracion.map((d) => ETIQUETA[d]), ...(e.agua ? [e.agua === 'laguna' ? 'Laguna' : 'Río'] : [])];
+const etiquetas = (e: Escapada) => [...e.duracion.map((d) => ETIQUETA[d]), ...(e.agua ? [e.agua === 'laguna' ? 'Laguna' : 'Río'] : []), ...sinAuto(e).slice(0, 1).map((t) => TRANSPORTE[t])];
 
 /** Distancia aproximada en línea recta entre dos escapadas (para sugerir las vecinas). */
 const lejania = (a: Escapada, b: Escapada) => Math.hypot(a.coords[0] - b.coords[0], (a.coords[1] - b.coords[1]) * Math.cos((a.coords[0] * Math.PI) / 180));
@@ -97,6 +104,7 @@ function Tarjeta({ e, titulo = 'h2' }: { e: Escapada; titulo?: 'h2' | 'h3' }) {
           <span className={`brand-placa brand-placa--${PLACA_TONOS[ESCAPADAS.indexOf(e) % PLACA_TONOS.length]} escapada-card__placa`} aria-hidden="true">
             <span className="brand-placa__kind">{e.nombre}</span>
             <span className="brand-placa__where">{e.partido}</span>
+            <b className="ilustrativa placa-nota">{PLACA_NOTA}</b>
           </span>
         )}
         {img?.illustrative && <span className="escapada-card__ilustrativa">Foto ilustrativa</span>}
@@ -115,6 +123,7 @@ function Tarjeta({ e, titulo = 'h2' }: { e: Escapada; titulo?: 'h2' | 'h3' }) {
           ))}
           <li>{e.km} km</li>
         </ul>
+        <SumarASalida kind="escapada" id={e.slug} title={e.nombre} small />
       </div>
     </li>
   );
@@ -183,7 +192,8 @@ function Detail({ e }: { e: Escapada }) {
         </a>{' '}
         <a className="btn btn--secondary" href={comoLlegarUrl(e)} target="_blank" rel="noopener noreferrer" data-ev="directions_click" data-ev-type="escapada" data-ev-id={e.slug}>
           Cómo llegar<span className="visually-hidden"> (se abre en otra pestaña)</span>
-        </a>
+        </a>{' '}
+        <SumarASalida kind="escapada" id={e.slug} title={e.nombre} />
       </p>
       <QuickActions watch={actionsRef} whatsappHref={`https://wa.me/?text=${encodeURIComponent(escapadaWhatsapp(e))}`} mapsHref={comoLlegarUrl(e)} title={e.nombre} type="escapada" id={e.slug} />
       <h2 className="section-title">Qué hacer en {e.nombre}</h2>
@@ -289,6 +299,11 @@ export function EscapadasPage({ slug }: { slug?: string }) {
       <p className="escapada-resultado" aria-live="polite">
         {lista.length === 1 ? '1 escapada' : `${lista.length} escapadas`}, de la más cerca a la más lejos
       </p>
+      {filtro === 'sin-auto' && (
+        <p className="escapada-filtro-nota">
+          Las que tienen tren, micro, colectivo o lancha según lo que verificamos en su fuente. Frecuencias y horarios cambian: confirmalos antes de salir.
+        </p>
+      )}
       <ul className="escapada-grid">
         {lista.map((e) => (
           <Tarjeta key={e.slug} e={e} />

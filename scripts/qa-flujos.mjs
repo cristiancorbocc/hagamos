@@ -199,6 +199,70 @@ const FLUJOS = [
     },
   },
   {
+    id: 'lugares-de-a-24',
+    nombre: 'Lugares: arranca con 24 tarjetas y "Mostrar más" suma de a 24 (TBT en el celular)',
+    async run(page, origin) {
+      await open(page, origin, '/lugares');
+      const cards = page.locator('main .place-card');
+      check((await cards.count()) === 24, `/lugares arranca con ${await cards.count()} tarjetas y no con 24`);
+      const links = await page.locator('main .all-places a').count();
+      check(links >= 260, `el índice de todos los lugares tiene ${links} links`);
+      await page.getByRole('button', { name: 'Mostrar más lugares' }).click();
+      await wait(400);
+      check((await cards.count()) === 48, `después de "Mostrar más" hay ${await cards.count()} tarjetas y no 48`);
+      await page.getByRole('switch', { name: 'Abierto ahora' }).click();
+      await wait(300);
+      check((await here(page)).includes('abierto=1'), '"Abierto ahora" no quedó en la dirección');
+    },
+  },
+  {
+    id: 'escapadas-sin-auto',
+    nombre: 'Escapadas: "Sin auto" deja solo las que tienen tren, micro o bondi',
+    async run(page, origin) {
+      await open(page, origin, '/escapadas');
+      await page.locator('.escapada-filtros button', { hasText: 'Sin auto' }).click();
+      await wait(200);
+      check((await here(page)) === '/escapadas?tipo=sin-auto', `el filtro no quedó en la dirección (${await here(page)})`);
+      check((await page.locator('.escapada-card').count()) > 0, 'sin escapadas con transporte público');
+    },
+  },
+  {
+    id: 'mi-salida',
+    nombre: 'Mi salida: sumar paradas, el acceso no tapa pestañas ni barra fija, panel y link para votar',
+    async run(page, origin) {
+      await open(page, origin, '/lugares');
+      const sumar = page.locator('main .place-card .sumar-salida');
+      await sumar.nth(0).click();
+      await sumar.nth(1).click();
+      const fab = page.locator('.salida-fab');
+      await fab.waitFor({ timeout: 5_000 });
+      check((await fab.textContent()).includes('2'), 'el acceso no muestra las 2 paradas');
+      const box = await fab.boundingBox();
+      const nav = await page.locator('.site-header nav').boundingBox();
+      check(box && nav && box.y + box.height <= nav.y + 1, 'el acceso de "Mi salida" tapa las pestañas');
+      await fab.click();
+      const panel = page.locator('dialog.salida-panel');
+      await panel.waitFor({ timeout: 5_000 });
+      check((await panel.locator('.salida-lista > li').count()) === 2, 'el panel no muestra las 2 paradas');
+      const votar = await panel.getByRole('link', { name: /Mandar a votar/ }).getAttribute('href');
+      check(decodeURIComponent(votar ?? '').includes('/votar?p=l-'), `el link para votar no trae las opciones (${votar})`);
+      await panel.getByRole('link', { name: 'Ver cómo le llega al grupo' }).click();
+      await page.waitForURL(/\/votar\?p=/, { timeout: 10_000 });
+      await wait(400);
+      check((await page.getByRole('link', { name: /Voto por esta/ }).count()) === 2, '/votar no muestra las 2 opciones');
+      // En una ficha con la barra fija a la vista, el acceso queda arriba de ella.
+      await open(page, origin, '/lugares/teatro-colon');
+      await scrollTo(page, await page.evaluate(() => document.body.scrollHeight - 1200));
+      await wait(600);
+      const bar = page.locator('.quick-actions');
+      if (await bar.isVisible()) {
+        const b = await bar.boundingBox();
+        const f = await fab.boundingBox();
+        check(b && f && f.y + f.height <= b.y + 1, 'el acceso de "Mi salida" tapa la barra fija de la ficha');
+      }
+    },
+  },
+  {
     id: 'objetivos-tactiles',
     nombre: 'Nada tocable de menos de 24 px en el celular',
     async run(page, origin) {

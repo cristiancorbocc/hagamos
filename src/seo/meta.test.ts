@@ -98,6 +98,8 @@ describe('páginas y metadatos', () => {
       ...PLAN_PAGES,
       ['/idea/idea-x', 'idea/idea-x.html'],
       ['/guardadas', 'guardadas.html'],
+      ['/creditos-fotos', 'creditos-fotos.html'],
+      ['/votar', 'votar.html'],
       ['/quienes-somos', 'quienes-somos.html'],
       ['/privacidad', 'privacidad.html'],
       ['/terminos', 'terminos.html'],

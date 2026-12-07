@@ -5,6 +5,7 @@ import { Link, useRouter } from '../router';
 import { useAppState } from '../state/AppState';
 import { Wordmark } from './Wordmark';
 import { ToastRegion } from './ToastRegion';
+import { MiSalidaAcceso } from './MiSalidaAcceso';
 
 // En el celular, la navegación es una barra de pestañas fija abajo (al alcance del pulgar). Seis pestañas como máximo
 // (Escapadas entró el 05/12/2026 por pedido del dueño).
@@ -146,6 +147,7 @@ export function Layout({ children }: { children: ReactNode }) {
       <main id="contenido" className="container main" tabIndex={-1}>
         {children}
       </main>
+      <MiSalidaAcceso />
 
       <footer className="site-footer">
         <div className="container footer-inner">

@@ -5,6 +5,7 @@ import { BookmarkToggle } from './BookmarkToggle';
 import { BrandPlaca } from './BrandPlaca';
 import { CardPhoto } from './CardPhoto';
 import { useCardImage } from './PhotoScope';
+import { SumarASalida } from './SumarASalida';
 
 /**
  * Foto de un lugar: la suya; si no tiene, una de referencia de su tipo que no esté usada en la misma pantalla, con
@@ -41,6 +42,7 @@ export function PlaceCard({ place: p, headingLevel = 3, why, en = false, priorit
           {en ? 'Directions' : 'Cómo llegar'}<span className="visually-hidden">: {p.name} {en ? '(opens in a new tab)' : '(se abre en otra pestaña)'}</span>
         </a>
         {!en && <BookmarkToggle kind="lugar" id={p.id} title={p.name} small />}
+        {!en && <SumarASalida kind="lugar" id={p.id} title={p.name} small />}
       </div>
     </article>
   );

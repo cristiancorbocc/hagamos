@@ -5,7 +5,8 @@ import { afterEach, describe, expect, it } from 'vitest';
 import type { AgendaEvent } from '../events/importer';
 import { barrioOf, barrioSlug, zoneOfBarrio } from '../events/zones';
 import { AgendaPage } from '../pages/AgendaPage';
-import { PlacesPage } from '../pages/PlacesPage';
+import { PAGE_SIZE, PhotoCreditsPage, PlacesPage, shareBudget } from '../pages/PlacesPage';
+import { PASEO_CALLEJERO } from './horarios';
 import { RouterProvider, matchRoute } from '../router';
 import { seoPages } from '../seo/meta';
 import { PLACES_COUNT } from './count';
@@ -117,9 +118,19 @@ describe('página de lugares', () => {
       </RouterProvider>,
     );
     expect(screen.getByRole('heading', { level: 1 })).toHaveTextContent('Lugares para ir en Buenos Aires');
-    expect(screen.getAllByRole('article')).toHaveLength(PLACES.length);
+    // Deuda §8 (TBT en el celular): arranca con 24 tarjetas, de todas las zonas, y el resto con "Mostrar más".
+    expect(screen.getAllByRole('article')).toHaveLength(PAGE_SIZE);
+    for (const z of ['Centro', 'Zona Norte', 'Zona Sur', 'Zona Oeste']) expect(screen.getByRole('heading', { level: 2, name: new RegExp(z) })).toBeInTheDocument();
+    expect(screen.getByText(`Viendo ${PAGE_SIZE} de ${PLACES.length}`)).toBeInTheDocument();
+    // Las 267 fichas siguen enlazadas desde /lugares (índice liviano, sin fotos).
+    for (const p of PLACES) expect(document.querySelector(`.all-places a[href="/lugares/${p.id}"]`)).not.toBeNull();
+    await user.click(screen.getByRole('button', { name: 'Mostrar más lugares' }));
+    expect(screen.getAllByRole('article')).toHaveLength(PAGE_SIZE * 2);
     await user.click(screen.getByRole('button', { name: 'Zona Oeste' }));
-    expect(screen.getAllByRole('article')).toHaveLength(placesIn({ zone: 'Oeste' }).length);
+    const oeste = placesIn({ zone: 'Oeste' }).length;
+    expect(screen.getAllByRole('article')).toHaveLength(Math.min(oeste, PAGE_SIZE));
+    while (screen.queryByRole('button', { name: 'Mostrar más lugares' })) await user.click(screen.getByRole('button', { name: 'Mostrar más lugares' }));
+    expect(screen.getAllByRole('article')).toHaveLength(oeste);
     expect(window.location.search).toBe('?zona=oeste');
     const card = screen.getByRole('article', { name: 'Feria de Mataderos' });
     expect(within(card).getByRole('link', { name: /Cómo llegar/ })).toHaveAttribute('target', '_blank');
@@ -136,15 +147,56 @@ describe('página de lugares', () => {
     const tipos = screen.getByRole('group', { name: 'Qué buscás' });
     await user.click(within(tipos).getByRole('button', { name: 'Comer' }));
     const comer = PLACES.filter((p) => groupOf(p.kind) === 'comer');
-    expect(screen.getAllByRole('article')).toHaveLength(comer.length);
+    expect(screen.getAllByRole('article')).toHaveLength(Math.min(comer.length, PAGE_SIZE));
     expect(screen.getByRole('status')).toHaveTextContent(`${comer.length} lugares`);
     await user.click(screen.getByRole('button', { name: 'Zona Sur' }));
-    expect(screen.getAllByRole('article')).toHaveLength(comer.filter((p) => p.zone === 'Sur').length);
+    expect(screen.getAllByRole('article')).toHaveLength(Math.min(PAGE_SIZE, comer.filter((p) => p.zone === 'Sur').length));
     expect(window.location.search).toBe('?zona=sur&tipo=comer');
     await user.click(within(tipos).getByRole('button', { name: 'Gratis' }));
     for (const a of screen.queryAllByRole('article')) expect(PLACES.find((p) => p.name === a.getAttribute('aria-label') || a.textContent?.includes(p.name))?.free).toBe(true);
     expect(filterFromQuery('?tipo=noche')).toBe('noche');
     expect(filterFromQuery('?tipo=<script>')).toBe('all');
+  });
+
+  it('los créditos de fotos viven en /creditos-fotos, no al pie de /lugares', () => {
+    expect(matchRoute('/creditos-fotos')).toEqual({ name: 'creditos' });
+    const { unmount } = render(
+      <RouterProvider>
+        <PlacesPage />
+      </RouterProvider>,
+    );
+    expect(document.getElementById('creditos-fotos')).toBeNull();
+    unmount();
+    render(
+      <RouterProvider>
+        <PhotoCreditsPage />
+      </RouterProvider>,
+    );
+    expect(screen.getByRole('heading', { level: 1 })).toHaveTextContent('Créditos de las fotos');
+    expect(document.getElementById('creditos-fotos')).not.toBeNull();
+  });
+
+  it('reparte las primeras tarjetas entre las zonas', () => {
+    expect(shareBudget([100, 100, 100, 100, 100, 100], 24)).toEqual([4, 4, 4, 4, 4, 4]);
+    expect(shareBudget([2, 100, 100], 24)).toEqual([2, 11, 11]);
+    expect(shareBudget([3, 4], 24)).toEqual([3, 4]);
+  });
+
+  it('"Abierto ahora": solo horarios confirmados y calles, con aviso', async () => {
+    const user = userEvent.setup();
+    window.history.replaceState({}, '', '/lugares');
+    // Martes 08/12/2026, 15 h en Buenos Aires.
+    render(
+      <RouterProvider>
+        <PlacesPage now={new Date('2026-12-08T18:00:00Z')} />
+      </RouterProvider>,
+    );
+    await user.click(screen.getByRole('switch', { name: 'Abierto ahora' }));
+    expect(window.location.search).toBe('?abierto=1');
+    const names = screen.getAllByRole('article').map((a) => a.textContent ?? '');
+    expect(names.length).toBeGreaterThan(0);
+    for (const n of names) expect(PLACES.some((p) => PASEO_CALLEJERO.includes(p.id) && n.includes(p.name))).toBe(true);
+    expect(screen.getByText(/horario confirmado en su fuente oficial/)).toBeInTheDocument();
   });
 
   it('cada grupo tiene lugares y todo lugar cae en un grupo', () => {

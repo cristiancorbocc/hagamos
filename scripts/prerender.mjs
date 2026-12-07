@@ -1,7 +1,7 @@
 // Post-build: escribe en dist/ el HTML pre-renderizado de cada página pública, más
 // sitemap.xml, robots.txt, llms.txt y _headers. Uso: `node scripts/prerender.mjs` (lo corre `npm run build`).
 
-import { mkdirSync, readFileSync, rmSync, writeFileSync } from 'node:fs';
+import { mkdirSync, readFileSync, readdirSync, rmSync, writeFileSync } from 'node:fs';
 import { dirname, join } from 'node:path';
 import { fileURLToPath, pathToFileURL } from 'node:url';
 
@@ -12,9 +12,23 @@ const ssrDir = join(root, 'dist-ssr');
 const server = await import(pathToFileURL(join(ssrDir, 'entry-server.js')).href);
 const template = readFileSync(join(dist, 'index.html'), 'utf8');
 
+// CSS propio de las páginas que se bajan aparte: va en el HTML pre-armado para que la primera pintura ya tenga su
+// diseño (sin él, /escapadas se veía sin estilo y saltaba al llegar el CSS: CLS 0,1; medido el 06/12/2026).
+const assets = readdirSync(join(dist, 'assets'));
+const PAGE_CSS = [
+  ['/escapadas', 'EscapadasPage-'],
+  ['/mapa', 'MapPage-'],
+  ['/guardadas', 'SavedPage-'],
+].map(([prefix, chunk]) => [prefix, assets.find((a) => a.startsWith(chunk) && a.endsWith('.css'))]);
+const withPageCss = (html, path) => {
+  const css = PAGE_CSS.find(([prefix, file]) => file && (path === prefix || path.startsWith(`${prefix}/`)))?.[1];
+  return css ? html.replace('</head>', `<link rel="stylesheet" crossorigin href="/assets/${css}">
+</head>`) : html;
+};
+
 const pages = server.seoPages(server.AVAILABLE_MISSIONS, server.CURRENT_EVENTS);
 for (const page of pages) {
-  const html = server.renderDocument(template, page, server.renderPage(page.path));
+  const html = withPageCss(server.renderDocument(template, page, server.renderPage(page.path)), page.path);
   const target = join(dist, page.file);
   mkdirSync(dirname(target), { recursive: true });
   writeFileSync(target, html);

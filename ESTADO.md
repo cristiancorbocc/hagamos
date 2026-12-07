@@ -29,6 +29,16 @@ Horas de Buenos Aires (UTC−3).
 
 ## Cambios recientes (lo último arriba)
 
+- 06/12 (noche, dueño: "segunda ola"): **velocidad móvil, Mi salida, votar y Elegí por mí**. `/lugares` arranca con
+  24 tarjetas (de todas las zonas) + "Mostrar más" + índice liviano de las 267 fichas; créditos de fotos a
+  `/creditos-fotos`; el trozo de la ruta se precarga antes de montar (`src/preloadRoute.ts`: chau "Cargando…" y salto
+  del pie) y el CSS de /escapadas, /mapa y /guardadas va en el HTML. Lighthouse celular local en `/lugares`: TBT
+  ~300–970 → **121–202 ms (mediana 133)**, CLS 0,605 → **0**, rendimiento 45–65 → **88–95**; `/escapadas` CLS 0,605 → 0.
+  **Mi salida** (5 paradas en el navegador, panel con minutos a pie y recorrido en Maps), **/votar** ("¿Cuál hacemos?"
+  por WhatsApp, sin backend), **Elegí por mí** (portada y /planes), **Abierto ahora** (solo horarios confirmados +
+  calles), **Sin auto** en escapadas y pie "Sin foto todavía" en placas. El .ics ya existía. `qa:flujos` 12/12,
+  `qa:visual` 80/80.
+
 - 06/12 (22:45, dueño: "el perfil completo es nuestra vidriera editorial"): **armonía de feed y coherencia de
   perfil**. Familias de portada A/B/C alternadas (grilla 3×N), guardia que re-estiliza en vez de frenar
   (`feed-armonia.mjs`; `render.mjs` y `validate.mjs <fecha> --armonizar`), secuencia en
@@ -92,9 +102,10 @@ Horas de Buenos Aires (UTC−3).
 - Feriados 2027: falta el decreto de días no laborables turísticos y confirmar los 4 trasladables (`confirmado: false`).
 - 👤 Dueño (UX): ¿sacamos la etiqueta chica arriba del título de la portada ("Planes en Buenos Aires")? `impeccable`
   la marca como recurso a evitar.
-- Velocidad (Lighthouse celular): TBT 400–730 ms en local; mirar el número de CI. Si queda bajo 85, el candidato es
-  `/lugares` (más de 260 tarjetas en el HTML inicial). La captura completa de `/lugares` pasa los 30 s de `qa-visual`
-  en máquinas lentas.
+- **"Abierto ahora" arranca solo con calles y barrios** (`PASEO_CALLEJERO`, 11): `PLACE_HOURS` está vacío porque no
+  hay horarios verificados en la base. El curador tiene que cargar ~10 por día con fuente (skill `hagamos-lugares`).
+- Mirar el Lighthouse del CI después del deploy (local: /lugares 88–95, /agenda 88, /escapadas 90) y en GA4 los
+  eventos nuevos `salida_toggle`, `salida_open`, `share` con `label=votar_whatsapp`, `vote`, `decisor`.
 - Ningún plan disponible se descarta (dueño, 06/12 noche): el Quality Gate solo saca lo terminado, repetido, con fuente caída, sin hora de inicio o a más de 4 h; el resto sale con aviso y el curador lo completa.
 - Muchas fichas de lugares no tienen `source` (47 de 267; 32 tampoco tienen fecha de verificación): a esas 32 no se
   les pueden afirmar atributos en redes hasta verificarlas. La foto del Parque Saavedra en Commons es del "Barrio Parque Saavedra": revisar que muestre el parque.
@@ -104,7 +115,6 @@ Horas de Buenos Aires (UTC−3).
   para que la regla "ninguna parada sin foto" no achique demasiado los recorridos.
 - Banco visual: con 45 días de bloqueo quedan 63 fotos de Pexels y 14 del banco libre usables al 08/12; el resto sale
   con capa gráfica. Sumar fotos atmosféricas (`banco-libre.yml` ya busca por categoría) o fotos propias del dueño.
-- Las métricas de redes no traen retención por API: el índice de LEARNINGS la cuenta en 0 hasta que haya dato.
 - Motor evolutivo: un ALWAYS_ON que rinde mal no baja solo (el pedido solo pidió graduar/archivar TESTING); revisar
   cuando haya 3-4 semanas de datos. El score inicial de duelo (3) y mapa-barrio (2) es un proxy de formatos viejos.
 - Ojo con el CI: los cambios en `content/**` (agenda curada) ya no pasan el control completo en GitHub; los curadores corren `npm run check` antes de pushear y Cloudflare frena si el build falla.

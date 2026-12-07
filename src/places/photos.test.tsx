@@ -33,7 +33,7 @@ describe('fotos de lugares', () => {
     expect(img).toHaveAttribute('loading', 'lazy');
     expect(img).toHaveAttribute('width', '640');
     expect(img).toHaveAttribute('height', '400');
-    expect(screen.getByRole('link', { name: /Foto: Wikimedia Commons/ })).toHaveAttribute('href', `/lugares#${PHOTO_CREDITS_ID}`);
+    expect(screen.getByRole('link', { name: /Foto: Wikimedia Commons/ })).toHaveAttribute('href', `/creditos-fotos#${PHOTO_CREDITS_ID}`);
   });
 
   it('una foto de referencia se avisa a la vista y no se hace pasar por el lugar', () => {

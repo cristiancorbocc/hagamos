@@ -42,6 +42,22 @@ export interface Escapada {
   verified: string;
 }
 
+export type Transporte = 'tren' | 'micro' | 'colectivo' | 'lancha';
+
+/**
+ * Cómo se llega sin auto, leído de "Cómo llegar" (lo verificado en la fuente): tren, micro, colectivo o lancha.
+ * Vacío si el texto no nombra transporte público (esa escapada no entra al filtro "Sin auto").
+ */
+export function sinAuto(e: Pick<Escapada, 'llegar'>): Transporte[] {
+  const t = e.llegar.toLowerCase();
+  const out: Transporte[] = [];
+  if (/\btren(es)?\b|línea (mitre|roca|sarmiento|san martín|belgrano|urquiza)/.test(t)) out.push('tren');
+  if (/\bmicros?\b/.test(t)) out.push('micro');
+  if (/\bcolectivos?\b|\bbondi/.test(t)) out.push('colectivo');
+  if (/\blanchas?\b/.test(t)) out.push('lancha');
+  return out;
+}
+
 export const ESCAPADAS_PATH = '/escapadas';
 export const escapadaPath = (slug: string) => `${ESCAPADAS_PATH}/${slug}`;
 

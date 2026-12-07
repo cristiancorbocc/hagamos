@@ -6,6 +6,7 @@ import { PedirFoto } from '../components/PedirFoto';
 import { PageHeading } from '../components/PageHeading';
 import { PlaceCard, PlacePhoto } from '../components/PlaceCard';
 import { QuickActions } from '../components/QuickActions';
+import { SumarASalida } from '../components/SumarASalida';
 import { guideShareUrl } from '../components/ShareGuide';
 import { AGENDA_EVENTS, agendaPath, displayTitle, filterEvents, formatDates, sortByNext } from '../events/agenda';
 import { todayInBuenosAires } from '../events/importer';
@@ -185,6 +186,7 @@ function PlaceDetail({ place: p }: { place: Place }) {
           Cómo llegar<span className="visually-hidden"> (se abre en otra pestaña)</span>
         </a>
         <BookmarkToggle kind="lugar" id={p.id} title={p.name} />
+        <SumarASalida kind="lugar" id={p.id} title={p.name} />
       </p>
       <QuickActions watch={actionsRef} whatsappHref={`https://wa.me/?text=${encodeURIComponent(placeWhatsappText(p))}`} mapsHref={placeMapUrl(p)} title={p.name} type="place" id={p.id} />
       <p className="agenda-source">

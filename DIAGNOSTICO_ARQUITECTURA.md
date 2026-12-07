@@ -1,4 +1,4 @@
-# Diagnóstico de arquitectura — Che, hagamos (actualizado 06/12/2026, 22:45)
+# Diagnóstico de arquitectura — Che, hagamos (actualizado 06/12/2026, 23:00)
 
 Archivo puente: foto corta de cómo está armado todo, qué cuesta y qué depende de una persona. Detalle en `CLAUDE.md`,
 `ESTADO.md` y `docs/AGENTES.md`. La sección 7 resume todo lo implementado el 06/12/2026.
@@ -153,10 +153,21 @@ IndexNow, reportes, deploy de Cloudflare en cada push, CI.
   assets de perfil en `public/marca/perfil/` y guía en `docs/IDENTIDAD_PERFILES_REDES.md`. Simulación de 8 turnos:
   `seleccionar.mjs --simular <fecha>`.
 
+**Segunda ola (06/12, noche)**
+- `/lugares` de a 24 + índice liviano; créditos de fotos en `/creditos-fotos`; `src/preloadRoute.ts` (el sitio monta con
+  `createRoot`, no hidrata: sin precarga, las páginas diferidas pintaban "Cargando…" y el pie saltaba, CLS 0,605);
+  CSS de páginas diferidas en el HTML pre-armado (`prerender.mjs`). Lighthouse celular local en `/lugares`: TBT
+  mediana 133 ms (antes 300–970), CLS 0, rendimiento 88–95.
+- `src/salida/`: Mi salida (`localStorage` `hagamos:salida`), `/votar?p=` sin backend (noindex), Elegí por mí;
+  `src/places/horarios.ts` (Abierto ahora con horarios confirmados); `sinAuto()` en escapadas.
+
 ## 8. Riesgos y deuda abierta
 
 - Lo que la API no deja borrar (TikTok, y quizás Instagram) depende del dueño.
-- Velocidad en el celular: TBT 400–730 ms en local; `/lugares` manda más de 260 tarjetas en el HTML inicial.
+- ~~Velocidad en el celular: TBT 400–730 ms en `/lugares`~~ resuelto el 06/12 (mediana 133 ms local). Queda: el sitio
+  monta de cero en vez de hidratar (cada visita dibuja la página dos veces); pasar a `hydrateRoot` exige sacar los
+  desfases de estado leído de la URL.
+- "Abierto ahora" depende de cargar horarios confirmados (`PLACE_HOURS` arranca vacío).
 - 47 de 267 lugares sin `source` (32 sin fecha de verificación): no se les afirman atributos en redes.
 - Banco visual corto con el bloqueo de 45 días (63 fotos de Pexels y 14 del banco libre usables al 08/12).
 - Las métricas de redes no traen retención por API; el motor evolutivo no baja solo un ALWAYS_ON que rinde mal.

@@ -27,6 +27,6 @@ describe('placa de marca (lo que no tiene foto)', () => {
     const html = renderToStaticMarkup(<CardPhoto src="/x.webp" />);
     expect(html).toMatch(/<span aria-hidden="true">©<\/span>/);
     expect(html).toContain('Foto: Wikimedia Commons (ver autor y licencia)');
-    expect(html).toContain('href="/lugares#');
+    expect(html).toContain('href="/creditos-fotos#');
   });
 });

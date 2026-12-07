@@ -340,7 +340,7 @@ export function EnglishPage() {
         ))}
       </dl>
       <p className="agenda-source">
-        Photos from Wikimedia Commons (credits on the <Link to="/lugares">Places</Link> page). Questions or corrections:{' '}
+        Photos from Wikimedia Commons (credits on the <Link to="/creditos-fotos">photo credits</Link> page). Questions or corrections:{' '}
         <a href={`mailto:${CONTACT_EMAIL}`}>{CONTACT_EMAIL}</a>.
       </p>
     </article>

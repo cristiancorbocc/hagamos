@@ -37,6 +37,8 @@ const LazyRecorridos = lazy(() => import('./pages/RecorridosPage').then((m) => (
 const LazyEscapadas = lazy(() => import('./pages/EscapadasPage').then((m) => ({ default: m.EscapadasPage })));
 const LazyPlanes = lazy(() => import('./pages/PlanesPage').then((m) => ({ default: m.PlanesPage })));
 const LazyQuiz = lazy(() => import('./pages/QuizPage').then((m) => ({ default: m.QuizPage })));
+const LazyCredits = lazy(() => import('./pages/PlacesPage').then((m) => ({ default: m.PhotoCreditsPage })));
+const LazyVotar = lazy(() => import('./pages/VotarPage').then((m) => ({ default: m.VotarPage })));
 const LazyBlog = lazy(() => import('./pages/BlogPage').then((m) => ({ default: m.BlogRoute })));
 
 function Routes() {
@@ -192,6 +194,22 @@ function RoutePage({ route }: { route: ReturnType<typeof matchRoute> }) {
     }
     case 'salida': {
       const P = ssrComponents.Salida ?? LazySalida;
+      return (
+        <Suspense fallback={<p role="status">Cargando…</p>}>
+          <P />
+        </Suspense>
+      );
+    }
+    case 'creditos': {
+      const P = ssrComponents.Credits ?? LazyCredits;
+      return (
+        <Suspense fallback={<p role="status">Cargando…</p>}>
+          <P />
+        </Suspense>
+      );
+    }
+    case 'votar': {
+      const P = ssrComponents.Votar ?? LazyVotar;
       return (
         <Suspense fallback={<p role="status">Cargando…</p>}>
           <P />
