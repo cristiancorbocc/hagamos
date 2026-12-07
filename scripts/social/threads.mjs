@@ -343,6 +343,36 @@ if (process.argv[1]?.endsWith('threads.mjs')) {
   console.log(`Credenciales: ${thReady() ? 'cargadas' : 'sin THREADS_ACCESS_TOKEN (en el robot se saltea limpio)'} · modo ${thMode()} · prueba: no se llamó a ninguna API.`);
 }
 
+// ---------- Comentarios (respuestas a nuestros posts) ----------
+/**
+ * Comentarios de los posts de los últimos `dias` (permiso threads_read_replies). Sin nombres de usuario: no guardamos
+ * datos personales. `respondidos` = ids que ya contestamos (de respuestas.json).
+ */
+export async function thSync({ historial = leerHistorial(), respondidos = new Set(), dias = 14, env = process.env } = {}) {
+  const token = env.THREADS_ACCESS_TOKEN;
+  const corte = Date.now() - dias * 864e5;
+  const posts = [];
+  for (const h of historial.filter((x) => x.id && Date.parse(x.at) >= corte)) {
+    try {
+      const { data = [] } = await th(`/${h.id}/replies`, { form: { fields: 'id,text,timestamp,is_reply_owned_by_me' }, token });
+      const ajenos = data.filter((r) => !r.is_reply_owned_by_me && r.text);
+      posts.push({ id: h.id, stem: h.stem, commentList: ajenos.map((r) => ({ id: r.id, text: r.text, timestamp: r.timestamp, answered: respondidos.has(r.id) })) });
+    } catch (e) {
+      posts.push({ id: h.id, stem: h.stem, error: String(e.message).slice(0, 120) });
+    }
+  }
+  return { fetchedAt: new Date().toISOString(), posts };
+}
+
+/** Responde un comentario (permiso threads_manage_replies): contenedor de texto con reply_to_id → publicar. */
+export async function thResponder(commentId, text, { env = process.env, sleep = (ms) => new Promise((r) => setTimeout(r, ms)) } = {}) {
+  const token = env.THREADS_ACCESS_TOKEN;
+  const { id: creation } = await th(`/${TH_CUENTA}/threads`, { method: 'POST', form: { media_type: 'TEXT', text, reply_to_id: commentId }, token });
+  await sleep(3000);
+  const { id } = await th(`/${TH_CUENTA}/threads_publish`, { method: 'POST', form: { creation_id: creation }, token });
+  return id;
+}
+
 /** Borra un post propio (DELETE /{threads-media-id}; permiso threads_delete). Solo por pedido del dueño (borrar.json). */
 export async function thBorrar(id, env = process.env) {
   const url = new URL(`${TH}/${encodeURIComponent(id)}`);

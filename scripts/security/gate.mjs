@@ -25,6 +25,7 @@ export const SECRET_PATTERNS = [
   ['Token de TikTok', /\bact\.[A-Za-z0-9]{30,}/],
   ['Clave de Firecrawl', /\bfc-[a-f0-9]{32}\b/],
   ['Token de acceso de X', /\b\d{6,20}-[A-Za-z0-9]{35,50}\b/],
+  ['Token de Pinterest', /\bpin[ar][._][A-Za-z0-9._-]{30,}/],
 ];
 
 /**

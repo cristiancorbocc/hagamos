@@ -83,7 +83,7 @@ inventado); `validate.mjs` revisa los cinco copys, Threads incluido aunque lo ar
   `sources` `content/…events.json#id` o de `threads.evento`. La misma URL no vuelve en 7 días
   (`content/social/threads-historial.json`). `threads.skip: true` la deja afuera.
 
-## 3. Comentarios (Instagram, Facebook, YouTube)
+## 3. Comentarios (Instagram, Facebook, YouTube y Threads; TikTok y Pinterest no tienen API para responder)
 Las respuestas las escribe el SMM; vos las revisás en `content/social/respuestas.json`: con el dato concreto, sin
 repetir frases, y nunca en los casos que van a `para-el-dueno.md` (quejas serias, prensa, propuestas comerciales,
 temas legales, pedidos de datos, agresiones o política).

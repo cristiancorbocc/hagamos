@@ -239,7 +239,7 @@ export function editorialProblems(p, ctx = {}) {
 
 export function validateReply(r) {
   const e = [];
-  if (!['instagram', 'facebook', 'youtube'].includes(r.platform)) e.push('se responde por API en Instagram, Facebook y YouTube (TikTok no lo permite)');
+  if (!['instagram', 'facebook', 'youtube', 'threads'].includes(r.platform)) e.push('se responde por API en Instagram, Facebook, YouTube y Threads (TikTok y Pinterest no lo permiten)');
   if (!r.commentId) e.push('falta commentId');
   if (!r.text || r.text.length > 300) e.push('respuesta entre 1 y 300 caracteres');
   if (APP.test(r.text ?? '')) e.push('dice “app”');

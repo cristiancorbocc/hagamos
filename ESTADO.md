@@ -35,6 +35,12 @@ Horas de Buenos Aires (UTC−3).
   pantalla desde el cuadro 0 (`gancho.etiqueta`); `voz.duo` lo tira Tomás y responde Elena. Hallazgo: **ningún reel
   publicado hasta el 07/12 llevaba voz** (la cola no escribía `"voz"`); desde el 08/12 `validate.mjs` frena todo video
   sin voz. 2026-12-08-3 ya tiene voz con golpe y dúo (prueba en `reports/redes-golpe/`, no se sube).
+- 07/12 (dueño: "avancemos con Pinterest… probemos reel de prueba… aprobados todos los planes… responder en todas
+  las redes"): **Pinterest** listo y apagado hasta tener claves (`pinterest.mjs`, 4 pines 2:3 por día de lugares y
+  guías, tableros por tema, UTM; `pinterest-auth.mjs` para el dueño). **Reels de prueba** en Instagram: 1 por día (el
+  de exploración sin fecha), comparación en `content/social/reels-prueba.md`. **Respuestas** también en Facebook,
+  YouTube y Threads (antes solo Instagram; Threads baja sus comentarios a `datos/threads.json`). Plan de vistas
+  aprobado y pasado al SMM y al director creativo.
 - 07/12 (dueño: "UI 1, 2, 3… 5 aprobado; diseño todo aprobado"): **5.ª tanda**. "Abierto ahora" también como etiqueta en
   las tarjetas de lugar (solo con horario confirmado); agenda con "Seguir donde estabas" (zona, Gratis y momento, solo
   en el dispositivo, nunca se aplica solo); escapada con "Agendar el día" (ida 9 h y vuelta 18 h sugeridas); placas
@@ -76,6 +82,13 @@ Horas de Buenos Aires (UTC−3).
 - 👤 Dueño (voz propia, opcional): grabar 1 a 2 minutos con el celular (tranquilo + exclamando) para probar un clon
   con Chatterbox (MIT, gratis, local). La grabación nunca va al repo público (`docs/REDES_PLAYBOOK.md`). Falta medir si
   corre en el CPU de Actions a tiempo. 08/12: escuchar los primeros reels con golpe y mirar retención a 3 s.
+- 👤 Dueño (Pinterest): cuenta de empresa, reclamar el sitio (pasar el código de la etiqueta), App con Redirect URI
+  `http://localhost:8085/`, correr `pinterest-auth.mjs`, cargar los 3 secretos + variable `PINTEREST_SANDBOX=true` y
+  pedir el acceso estándar con un video (`docs/REDES_CONEXION.md` § Pinterest).
+- 👤 Dueño (comentarios): permisos para responder: `pages_manage_engagement` en Facebook, re-correr
+  `youtube-auth.mjs` (el token actual no lee comentarios) y `threads_read_replies` + `threads_manage_replies` en Threads
+  (`docs/REDES_CONEXION.md` § Permisos). TikTok y Pinterest no tienen API para responder.
+- 14/12 (lunes): primera lectura de `content/social/reels-prueba.md` (hacen falta 5 reels de cada lado).
 - 👤 Dueño (perfil, una vez): subir `public/marca/perfil/avatar.png` como foto de perfil en las 5 redes, copiar las
   bios de `docs/IDENTIDAD_PERFILES_REDES.md` §1, crear las 4 destacadas de Instagram con sus portadas, los banners de
   YouTube y Facebook. Las 3 listas de YouTube las crea y llena el robot solo (06/12, dueño). Guardia y portada oficial

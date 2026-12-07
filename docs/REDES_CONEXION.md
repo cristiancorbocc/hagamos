@@ -128,33 +128,44 @@ El robot renueva el token cada 7 días (`th_refresh_token`) y lo guarda solo con
 secretos, Threads se saltea y las otras redes siguen igual. Prueba sin publicar:
 `node scripts/social/threads.mjs dry-run [<fecha-o-stem>] [--ahora AAAA-MM-DDTHH:MM]`.
 
-## X, ex Twitter (unos 20 minutos, una sola vez; 6.ª red desde el 07/12/2026)
+## Pinterest (unos 30 minutos, más la revisión de Pinterest; 6.ª red desde el 07/12/2026)
 
-Igual que Threads: en cada turno sale un post corto en voz porteña con la misma pieza de la cola, la regla de 4 h, el
-contexto calendario y sin repetir el plan en 7 días (`scripts/social/x.mjs`, desde `publish.mjs`).
+Gratis: la API de Pinterest no cobra. El robot (`scripts/social/pinterest.mjs`, en cada turno de `redes.yml`) publica
+**4 pines por día** entre las 9 y las 23, separados 2 h 30 como mínimo: lugares con su foto real en alta y guías del
+blog, en imágenes verticales 2:3 (1000×1500), cada uno con link medido a su ficha, título y descripción con las
+palabras que la gente busca, texto alternativo y un tablero por tema (los crea solo). El mismo link no vuelve en 60 días.
 
-**Ojo, cuesta plata.** Desde 2026 la API de X es pago por uso (docs.x.com/x-api/getting-started/pricing, leído el
-07/12/2026): **USD 0,015 por post sin link** y **USD 0,20 por post con link**. Por eso el robot sale por defecto
-**sin link** ("el plan completo, en el link del perfil"): 8 posts por día ≈ USD 3,60 por mes. Con link en cada post
-serían ≈ USD 48 por mes. Tope de gasto del mes: variable `X_TOPE_USD` (por defecto 5); al llegar, X se saltea hasta el
-mes siguiente y las otras redes siguen.
+1. **Cuenta de empresa (la creás vos):** pinterest.com/business/create con el email de la marca. Nombre
+   `Che, hagamos · Qué hacer en Buenos Aires`, usuario `chehagamos`, foto `public/marca/perfil/avatar.png`, sitio
+   `https://www.chehagamos.com`. Activá la verificación en dos pasos.
+2. **Reclamar el sitio:** en la cuenta → Configuración → **Cuentas reclamadas → Sitio web**, elegí "Agregar etiqueta
+   HTML" y pasame el código de la etiqueta (no es secreto): lo pongo en el sitio y tocás Verificar. Con el sitio
+   reclamado, los pines muestran la marca y Pinterest da estadísticas de todo lo que se guarda desde chehagamos.com.
+3. **La App:** developers.pinterest.com → My apps → **Connect app** (con la misma cuenta). Nombre "Che hagamos",
+   sitio `https://www.chehagamos.com`, uso "publicar pines de nuestro sitio en nuestra cuenta". En la App, **Redirect
+   URIs**: `http://localhost:8085/` (exacto).
+4. **El permiso (5 minutos):** en tu compu, `node scripts/social/pinterest-auth.mjs`. Pide el App ID y el App secret,
+   abre Pinterest, tocás "Dar acceso" y te deja el `PINTEREST_REFRESH_TOKEN` copiado (no se muestra).
+5. **GitHub → Settings → Secrets and variables → Actions:** `PINTEREST_APP_ID`, `PINTEREST_APP_SECRET` y
+   `PINTEREST_REFRESH_TOKEN`. En **Variables**: `PINTEREST_SANDBOX` = `true` (la App arranca en acceso de prueba).
+6. **Acceso estándar (gratis):** con la App en prueba, los pines solo los ve la cuenta. En la App → **Upgrade access →
+   Standard**: Pinterest pide un video corto que muestre la conexión y un pin creado. Lo grabás mientras corrés el
+   paso 4 y `node scripts/social/pinterest.mjs dry-run` (o lo armamos juntos). Cuando lo aprueben (suele tardar unos
+   días), borrá la variable `PINTEREST_SANDBOX` y los pines pasan a ser públicos.
 
-1. **La cuenta (la creás vos):** x.com → Crear cuenta con el email de la marca. Usuario `@chehagamos` (si no está,
-   `@chehagamosba`). Nombre, foto, bio y link: los mismos de `docs/IDENTIDAD_PERFILES_REDES.md` §1 (bio de X: hasta
-   160 caracteres). Activá la verificación en dos pasos.
-2. **La App de desarrollador:** con esa cuenta, entrá a console.x.com → crear un proyecto y una App. En **User
-   authentication settings** elegí permisos **Read and write** (tipo "Web App, Automated App or Bot"; la callback
-   puede ser `https://www.chehagamos.com`).
-3. **Crédito:** en la consola cargá una tarjeta y comprá crédito (X regala USD 20 con la primera compra). Sin crédito
-   la API rechaza el post. Es un gasto: lo decidís vos.
-4. **Claves:** en la App → **Keys and tokens**: copiá **API Key** y **API Key Secret**, y generá **Access Token and
-   Secret** (tienen que decir "Read and Write"; si dicen "Read", regeneralos después del paso 2).
-5. **GitHub → Settings → Secrets and variables → Actions** → cargá `X_API_KEY`, `X_API_SECRET`, `X_ACCESS_TOKEN` y
-   `X_ACCESS_SECRET`. No vencen: no hay nada que renovar. Opcional, en **Variables**: `X_LINK` = `perfil` (por
-   defecto) o `post` (link en cada post, 13 veces más caro) y `X_TOPE_USD` (tope del mes en dólares).
+Prueba sin publicar: `node scripts/social/pinterest.mjs dry-run --n 4` (deja los JPG y los textos en una carpeta
+temporal). Opcional: `PINTEREST_POR_DIA` (1 a 10). Pinterest no tiene API para responder comentarios.
 
-Sin las cuatro claves, X se saltea y las otras redes siguen igual. Prueba sin publicar:
-`node scripts/social/x.mjs dry-run [<fecha-o-stem>] [--ahora AAAA-MM-DDTHH:MM]`.
+## Permisos para responder comentarios (07/12/2026)
+
+El robot contesta en Instagram, Facebook, YouTube y Threads lo que escribe el Social Media Manager en
+`content/social/respuestas.json`. TikTok y Pinterest no tienen API para responder (lo que haga falta ahí va a
+`content/social/para-el-dueno.md`). Si una red responde "permiso" en `respuestas.json`, falta esto:
+- **Facebook:** el token de la página tiene que tener `pages_manage_engagement` (y `pages_read_user_content` para leer).
+- **YouTube:** volvé a correr `node scripts/social/youtube-auth.mjs` (ya pide `youtube.force-ssl`) y reemplazá
+  `YT_REFRESH_TOKEN`: el token actual no deja leer ni contestar comentarios.
+- **Threads:** en el caso de uso de Threads de la App de Meta sumá `threads_read_replies` y `threads_manage_replies`,
+  generá el token de nuevo y reemplazá `THREADS_ACCESS_TOKEN`.
 
 ## YouTube Shorts (unos 20 minutos, una sola vez)
 Desde el 03/12/2026 el robot sube solo, en el mismo turno, cada video que sale en Instagram o TikTok, y baja los números del canal a `content/social/datos/youtube.json`. Usa la API oficial de YouTube (gratis: 10.000 unidades por día; cada subida cuesta 1.600, así que entran las 4 diarias).

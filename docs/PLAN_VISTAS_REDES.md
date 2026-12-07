@@ -1,4 +1,4 @@
-# Plan de vistas por red (07/12/2026, pedido del dueño)
+# Plan de vistas por red (07/12/2026, aprobado por el dueño: "Aprobados todos los planes")
 
 Objetivo: más vistas y, sobre todo, más visitas al sitio (meta de diciembre: 100.000 sesiones). Base: tablero e
 informe de datos del 07/12 (`content/social/tablero.md`, `content/social/datos/informe.md`). Las cuentas tienen
@@ -76,18 +76,23 @@ tarde"), duración de 15 a 25 s y un barrio concreto. Perdedores: adivina, paseo
 - 🤖 **Responder** los comentarios en el día (con la cola de respuestas, como en Instagram).
 - Métrica: visitas desde Threads (UTM `threads`). Primera lectura el lunes 14/12.
 
-## Pinterest (red nueva recomendada, gratis y automatizable)
+## Pinterest (6.ª red desde el 07/12/2026, dueño: "avancemos con Pinterest")
 
 **Por qué:** su API es gratis y no cobra por post; cada pin lleva un link clickeable al sitio; los pines duran meses
-(no días) y Google los indexa. Encaja con lo que no vence: lugares, escapadas y guías del blog. La usan sobre todo
-mujeres de 25 a 45 que planifican salidas y turistas que arman el viaje.
+(no días) y Google los indexa. Encaja con lo que no vence: lugares, escapadas y guías del blog.
 
-- 🤖 Un robot (como `threads.mjs`) que publique de 3 a 5 pines por día en imágenes verticales 2:3 con las placas que ya
-  hacemos, en tableros por tema ("Planes gratis en Buenos Aires", "Escapadas a menos de 4 h", "Cafés notables"…).
-- 👤 Crear la cuenta de empresa de Pinterest con el email de la marca y la App en developers.pinterest.com. La App
-  arranca en acceso de **prueba**, donde los pines son visibles solo para uno: hay que pedir el acceso **estándar**
-  (gratis) con un video de demostración, que armamos nosotros.
-- Métrica: clics al sitio desde Pinterest (UTM `pinterest`).
+Buenas prácticas que el robot (`scripts/social/pinterest.mjs`) ya cumple:
+- 🤖 **Vertical 2:3 (1000×1500)**, la foto real del lugar en alta arriba (nunca estirada) y el panel de marca abajo con
+  tipo, barrio, nombre y una bajada; "GRATIS" cuando corresponde; guías como placa tipográfica con "Leé la guía".
+- 🤖 **Pines frescos y constantes:** 4 por día, repartidos entre las 9 y las 23; el mismo link no vuelve en 60 días.
+- 🤖 **SEO de Pinterest:** título "Nombre: tipo en Barrio, Buenos Aires", descripción con "Qué hacer en …" en las
+  primeras palabras, texto alternativo y **tableros con nombre de búsqueda** ("Museos y cultura en Buenos Aires",
+  "Cafés notables y bares clásicos de Buenos Aires"…), uno por tema, variados en el día.
+- 🤖 **Link exacto** a la ficha o guía con UTM `pinterest` (se mide en GA4).
+- 👤 Cuenta de empresa, sitio reclamado y App con acceso estándar: pasos en `docs/REDES_CONEXION.md` § Pinterest.
+- Próximo: pines de escapadas (cuando tengan créditos de foto en un archivo que el robot pueda leer) y "pines de idea"
+  de temporada (Navidad, verano) 45 días antes, que es cuando Pinterest empieza a mostrarlos.
+- Métrica: clics al sitio desde Pinterest (GA4) y guardados. Meta a 30 días: 1.000 impresiones por día.
 
 Segunda opción gratis: **Bluesky** (API gratis y simple), pero en Argentina tiene muy poca gente. No vale el esfuerzo
 todavía.
@@ -100,7 +105,14 @@ Qué son: reels que Instagram muestra **solo a gente que no te sigue**. No apare
 rinden, pasan al perfil (a mano o solo, con `graduation_strategy` = `SS_PERFORMANCE`). La API ya lo permite
 (`trial_params` al crear el reel).
 
-**Hoy no conviene.** Con 8 seguidores, casi todo el alcance ya viene de gente que no nos sigue, así que el reel de
+**En prueba desde el 07/12/2026 (dueño: "probemos… capaz tenemos una grata sorpresa").** Un reel por día (el del
+10 % de exploración, sin fecha) sale como prueba con `SS_PERFORMANCE`; no va a historias. Cada turno el robot compara
+prueba contra normales en `content/social/reels-prueba.md` (alcance, vistas, guardados, compartidos) y concluye
+recién con 5 de cada lado: si la prueba llega 1,2 veces más lejos, sube a 2 por día; si llega menos, se vuelve a
+reels normales. Si Instagram la rechaza (permiso o seguidores), sale como reel normal y reintenta a los 7 días.
+`IG_PRUEBA=off` la apaga.
+
+Antes de probar pensábamos que no convenía: con 8 seguidores, casi todo el alcance ya viene de gente que no nos sigue, así que el reel de
 prueba no suma nada y además no queda en el perfil. Según una sola fuente sin confirmar, hacen falta 200 seguidores en
 una cuenta profesional para tenerlos.
 
@@ -114,5 +126,3 @@ una cuenta profesional para tenerlos.
 - Piezas del hilo del día (armonía de feed): tienen que quedar en el perfil.
 - Lo que ya ganó: va directo a todos.
 
-🤖 Cuando la cuenta pase los 1.000 seguidores, el robot suma `trial_params` al 10 % de exploración (prueba automática
-con `SS_PERFORMANCE`).

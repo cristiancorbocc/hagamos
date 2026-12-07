@@ -6,6 +6,8 @@
 #   FB_PAGE_ID, FB_TOKEN (página de Facebook), YT_CLIENT_ID, YT_CLIENT_SECRET, YT_REFRESH_TOKEN (YouTube Shorts; variable opcional YT_PRIVACY),
 #   THREADS_ACCESS_TOKEN (Threads, texto con link; publica en la cuenta del token; variable opcional THREADS_MODE: text | video),
 #   X_API_KEY, X_API_SECRET, X_ACCESS_TOKEN, X_ACCESS_SECRET (X, texto primero; pago por uso: variables opcionales X_LINK y X_TOPE_USD),
+#   PINTEREST_APP_ID, PINTEREST_APP_SECRET, PINTEREST_REFRESH_TOKEN (Pinterest, pines de lugares y guías; variables
+#   opcionales PINTEREST_SANDBOX=true mientras la App tenga acceso de prueba y PINTEREST_POR_DIA),
 #   GH_SECRETS_TOKEN (opcional: para guardar solo los tokens renovados). Variables opcionales: TIKTOK_MODE (bandeja | directo), TIKTOK_PRIVACY.
 # Sin secretos no publica nada. FRENO DE MANO: crear content/social/PAUSA o la variable SOCIAL_PAUSED=true.
 name: Redes
@@ -135,11 +137,25 @@ jobs:
           X_ACCESS_SECRET: ${{ secrets.X_ACCESS_SECRET }}
           X_LINK: ${{ vars.X_LINK }}
           X_TOPE_USD: ${{ vars.X_TOPE_USD }}
+          IG_PRUEBA: ${{ vars.IG_PRUEBA }}
           SOCIAL_PAUSED: ${{ vars.SOCIAL_PAUSED }}
         run: node scripts/social/publish.mjs run
+      - name: Pinterest (un pin si toca)
+        if: github.event_name != 'push'
+        continue-on-error: true
+        env:
+          PINTEREST_APP_ID: ${{ secrets.PINTEREST_APP_ID }}
+          PINTEREST_APP_SECRET: ${{ secrets.PINTEREST_APP_SECRET }}
+          PINTEREST_REFRESH_TOKEN: ${{ secrets.PINTEREST_REFRESH_TOKEN }}
+          PINTEREST_SANDBOX: ${{ vars.PINTEREST_SANDBOX }}
+          PINTEREST_POR_DIA: ${{ vars.PINTEREST_POR_DIA }}
+          SOCIAL_PAUSED: ${{ vars.SOCIAL_PAUSED }}
+        run: node scripts/social/pinterest.mjs run
       - name: Tablero de resultados
         if: always() && github.event_name != 'push'
-        run: node scripts/social/tablero.mjs
+        run: |
+          node scripts/social/tablero.mjs
+          node scripts/social/reels-prueba.mjs > /dev/null
       - name: Guardar tokens renovados
         if: always()
         env:
@@ -157,7 +173,11 @@ jobs:
             if [ -n "$GH_TOKEN" ]; then gh secret set THREADS_ACCESS_TOKEN < "$RUNNER_TEMP/th_token" && echo "Token de Threads renovado y guardado.";
             else echo "::warning::Token de Threads renovado pero sin GH_SECRETS_TOKEN para guardarlo: vence en 60 días."; fi
           fi
-          rm -f "$RUNNER_TEMP/ig_token" "$RUNNER_TEMP/tt_refresh" "$RUNNER_TEMP/th_token"
+          if [ -s "$RUNNER_TEMP/pin_refresh" ]; then
+            if [ -n "$GH_TOKEN" ]; then gh secret set PINTEREST_REFRESH_TOKEN < "$RUNNER_TEMP/pin_refresh" && echo "Token de Pinterest guardado.";
+            else echo "::warning::Pinterest entregó un token nuevo y no se pudo guardar (falta GH_SECRETS_TOKEN)."; fi
+          fi
+          rm -f "$RUNNER_TEMP/ig_token" "$RUNNER_TEMP/tt_refresh" "$RUNNER_TEMP/th_token" "$RUNNER_TEMP/pin_refresh"
       - name: Guardar lo publicado y los datos
         if: always()
         run: |

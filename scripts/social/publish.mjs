@@ -24,8 +24,9 @@ import { youtubeText } from './captions.mjs';
 import { FEED_DESDE, SERIES, anotarSecuencia, hiloDe, serieDe } from './feed-armonia.mjs';
 import { qualityProblems } from './calidad.mjs';
 import { registrar as registrarVisuales } from './visual-history.mjs';
-import { anotarHistorial, goesToThreads, leerAgenda, vigencia, leerHistorial, mostrarPrueba, prepararThreads, publicarThreads, thBorrar, thMode, thReady, thRefreshIfOld } from './threads.mjs';
+import { anotarHistorial, goesToThreads, leerAgenda, vigencia, leerHistorial, mostrarPrueba, prepararThreads, publicarThreads, thBorrar, thMode, thReady, thRefreshIfOld, thResponder, thSync } from './threads.mjs';
 import * as X from './x.mjs';
+import { TRIAL_PARAMS, esPrueba, idsDePrueba, rechazoDePrueba } from './reels-prueba.mjs';
 
 const SITE = 'https://www.chehagamos.com';
 /** Base de la API de Instagram según el tipo de token (EAA… = Facebook Graph; IGAA… = Instagram Graph). */
@@ -93,14 +94,15 @@ async function api(url, { method = 'GET', token, form, json } = {}) {
 const igReady = () => Boolean(env.IG_TOKEN && env.IG_USER_ID);
 const ig = (path, opts = {}) => api(`${IG}${path}`, { token: env.IG_TOKEN, ...opts });
 
-async function igPublish(post, images, videoUrl, coverUrl = null) {
+async function igPublish(post, images, videoUrl, coverUrl = null, { prueba = false } = {}) {
   // Los reels llevan música de licencia libre: la licencia pide el crédito en el texto.
   const music = postCredits(post, post.instagram.format === 'reel');
   const caption = music ? `${post.instagram.caption}\n\n${music}` : post.instagram.caption;
   let container;
   if (post.instagram.format === 'reel') {
     // Reel: Instagram baja el video desde el sitio (la API con inicio de sesión de Instagram solo acepta URL pública).
-    container = await ig(`/${env.IG_USER_ID}/media`, { method: 'POST', form: { media_type: 'REELS', video_url: videoUrl, caption, share_to_feed: 'true', ...(coverUrl ? { cover_url: coverUrl } : { thumb_offset: '800' }) } });
+    // Reel de prueba (reels-prueba.mjs): solo para gente que no sigue la cuenta; pasa al perfil si rinde.
+    container = await ig(`/${env.IG_USER_ID}/media`, { method: 'POST', form: { media_type: 'REELS', video_url: videoUrl, caption, share_to_feed: 'true', ...(coverUrl ? { cover_url: coverUrl } : { thumb_offset: '800' }), ...(prueba ? { trial_params: TRIAL_PARAMS } : {}) } });
   } else if (images.length > 1) {
     const children = [];
     for (const [i, url] of images.entries()) {
@@ -116,7 +118,7 @@ async function igPublish(post, images, videoUrl, coverUrl = null) {
   }
   const id = await igFinish(container.id);
   const { permalink } = await ig(`/${id}?fields=permalink`);
-  return { id, permalink, at: new Date().toISOString() };
+  return { id, permalink, at: new Date().toISOString(), ...(prueba ? { prueba: true } : {}) };
 }
 
 /** Espera a que Instagram procese el contenedor (los videos tardan hasta ~6 minutos) y lo publica. */
@@ -165,6 +167,21 @@ async function igSync() {
       }));
     }
     m.caption = m.caption?.slice(0, 160);
+  }
+  // Los reels de prueba no siempre aparecen en la lista del perfil: se piden por id para poder compararlos.
+  const vistos = new Set(media.map((m) => m.id));
+  for (const id of idsDePrueba()) {
+    if (vistos.has(id)) {
+      media.find((m) => m.id === id).prueba = true;
+      continue;
+    }
+    try {
+      const m = await ig(`/${id}?fields=id,media_type,timestamp,permalink,like_count,comments_count`);
+      const { data } = await ig(`/${id}/insights?metric=reach,views,saved,shares,total_interactions`);
+      media.push({ ...m, prueba: true, insights: Object.fromEntries(data.map((x) => [x.name, x.values?.[0]?.value ?? x.total_value?.value ?? null])) });
+    } catch {
+      /* borrado o sin permiso: queda fuera de la comparación */
+    }
   }
   return { fetchedAt: new Date().toISOString(), account, media };
 }
@@ -722,15 +739,26 @@ export async function main() {
       else {
         try {
           await waitForUrls(reel ? [videoUrl, ...(coverUrl ? [coverUrl] : [])] : images);
-          published.instagram = await igPublish(post, images, videoUrl, reel ? coverUrl : null);
-          report.push(`Instagram publicado: ${published.instagram.permalink}`);
+          const pruebasHoy = readdirSync('content/social/publicado').filter((f) => f.startsWith(now.date)).filter((f) => readJson(`content/social/publicado/${f}`, {}).instagram?.prueba).length;
+          const prueba = esPrueba(post, { eventos: vigencia(post, (thAgenda ??= leerAgenda()), Date.now(), now.date).eventos, pruebasHoy, state });
+          try {
+            published.instagram = await igPublish(post, images, videoUrl, reel ? coverUrl : null, { prueba });
+          } catch (e) {
+            // Si Instagram no acepta la prueba (permiso o seguidores), sale como reel normal y no se reintenta en 7 días.
+            if (!prueba || !rechazoDePrueba(e.message)) throw e;
+            state.igPruebaRechazadaAt = new Date().toISOString();
+            report.push(`Instagram no aceptó el reel de prueba (${String(e.message).slice(0, 120)}): sale normal`);
+            published.instagram = await igPublish(post, images, videoUrl, reel ? coverUrl : null);
+          }
+          report.push(`Instagram publicado${published.instagram.prueba ? ' (reel de prueba)' : ''}: ${published.instagram.permalink}`);
         } catch (e) {
           failures.push(`Instagram: ${e.message}`);
         }
       }
     }
     // Historias: después de la publicación del feed, con el mismo material (placas verticales o el video del reel).
-    if (post.instagram && published.instagram?.id && !published.stories && igReady()) {
+    // El reel de prueba no va a historias: lo verían los seguidores y se ensucia la comparación.
+    if (post.instagram && published.instagram?.id && !published.instagram.prueba && !published.stories && igReady()) {
       const reel = post.instagram.format === 'reel';
       const dir = `public/redes/p/${stem}/historia`;
       const urls = reel ? [videoUrl] : existsSync(dir) ? readdirSync(dir).filter((f) => f.endsWith('.jpg')).sort().map((f) => `${SITE}/redes/p/${stem}/historia/${f}`) : [];
@@ -954,6 +982,50 @@ export async function main() {
       report.push(`Aviso: ${e.message}`);
     }
   } else if (!ytReady()) report.push('YouTube: sin credenciales (no se sube)');
+
+  // Threads: comentarios de los posts de las últimas 2 semanas (para que el equipo los conteste).
+  if (thReady() && !DRY) {
+    try {
+      const respondidos = new Set(readJson('content/social/respuestas.json', []).filter((r) => r.platform === 'threads' && r.status === 'enviada').map((r) => r.commentId));
+      writeJson('content/social/datos/threads.json', await thSync({ respondidos }));
+    } catch (e) {
+      report.push(`Aviso: Threads sin comentarios (${String(e.message).slice(0, 120)})`);
+    }
+  }
+
+  // Respuestas en Facebook, YouTube y Threads (Instagram ya respondió arriba). Las escribe el Social Media Manager en
+  // content/social/respuestas.json; acá pasan el mismo control y se mandan. TikTok y Pinterest no tienen API para esto.
+  {
+    const repliesPath = 'content/social/respuestas.json';
+    const replies = readJson(repliesPath, []);
+    const listo = { facebook: fbReady(), youtube: ytReady(), threads: thReady() };
+    const enviadas = { facebook: 0, youtube: 0, threads: 0 };
+    for (const r of replies.filter((x) => listo[x.platform] && x.status === 'pendiente').slice(0, 30)) {
+      const problems = validateReply(r);
+      if (problems.length) {
+        r.status = 'rechazada';
+        r.problems = problems;
+        continue;
+      }
+      if (DRY) {
+        log(`[prueba] respondería en ${r.platform} ${r.commentId}: ${r.text}`);
+        continue;
+      }
+      try {
+        if (r.platform === 'facebook') await api(`${FB}/${r.commentId}/comments`, { method: 'POST', form: { message: r.text }, token: (fbTok ??= await fbPageToken()) });
+        else if (r.platform === 'youtube') await api(`${YT}/youtube/v3/comments?part=snippet`, { method: 'POST', json: { snippet: { parentId: r.commentId, textOriginal: r.text } }, token: (ytTok ??= await ytToken()) });
+        else await thResponder(r.commentId, r.text);
+        r.status = 'enviada';
+        r.sentAt = new Date().toISOString();
+        enviadas[r.platform]++;
+      } catch (e) {
+        r.status = 'error';
+        r.error = String(e.message).slice(0, 160);
+      }
+    }
+    if (!DRY) writeJson(repliesPath, replies);
+    for (const [red, n] of Object.entries(enviadas)) if (n) report.push(`${red}: ${n} respuestas enviadas`);
+  }
 
   if (!DRY) writeJson(statePath, state);
   log(report.join('\n'));

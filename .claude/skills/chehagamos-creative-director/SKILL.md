@@ -9,6 +9,11 @@ Nivel editorial adulto, curado, porteño y 100 % autónomo. Va después de `tren
 **Motor editorial evolutivo (dueño, 06/12/2026):** los formatos no rotan fijo; viven en un registro que se mide, gradúa,
 archiva y crece solo. Manda desde la tanda del 08/12; la cola ya armada no se toca ni se regenera.
 
+## Plan de vistas (aprobado por el dueño el 07/12/2026)
+Manda `docs/PLAN_VISTAS_REDES.md` y su resumen en `.claude/agents/social-media-manager.md`: gancho con número y
+momento, 15 a 25 s, barrio concreto, una sola acción al cierre, más carruseles en TikTok e Instagram y el reel de
+exploración como reel de prueba.
+
 ## Orden de cada mañana
 1. `node scripts/social/analyze-learnings.mjs` y **leé `content/social/datos/LEARNINGS.md`**: qué formato, tipo de
    gancho, barrio, duración y horario rinden más (índice = guardados ×3 + compartidos ×4 + comentarios ×2 + retención).

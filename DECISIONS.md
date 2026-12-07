@@ -56,6 +56,15 @@
 - **Agenda**: un solo buscador (el propio); la lupa de la cabecera no sale en /agenda.
 - **Menú**: "Planes" → **"Ideas"** (sugerencias según con quién salís; la Agenda es todo lo que hay por fecha).
 
+## Pinterest, reels de prueba, respuestas en todas las redes y plan de vistas aprobado (07/12/2026, dueño)
+
+- Pinterest como 6.ª red: 4 pines 2:3 por día (lugares con foto real en alta y guías), tableros por tema, UTM, sin
+  repetir link en 60 días. API gratis; arranca en sandbox hasta que Pinterest apruebe el acceso estándar.
+- Reels de prueba: 1 por día (exploración, sin fecha, sin historia) con `SS_PERFORMANCE`; se concluye con 5 de cada
+  lado (≥1,2 veces el alcance → 2 por día; ≤0,8 → se vuelve a normales).
+- Respuestas por API en Instagram, Facebook, YouTube y Threads; TikTok y Pinterest no lo permiten.
+- `docs/PLAN_VISTAS_REDES.md` aprobado entero: manda para el SMM y el director creativo.
+
 ## X descartada; Pinterest recomendada y reels de prueba más adelante (07/12/2026, dueño)
 
 - X: "olvidate de Twitter". La API cobra cada post y automatizar su web va contra sus reglas. El robot queda apagado.
