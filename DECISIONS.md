@@ -1,5 +1,17 @@
 # DECISIONS — MVP local HAGAMOS (2026-11-10)
 
+## Mejoras de UI en el celular (07/12/2026, dueño: "Todo aprobado")
+
+- **Fechas**: `formatDayList` resume las funciones desde hoy (semanal, días seguidos, 2 o "y N fechas más"). Antes una
+  obra mostraba seis días, dos ya pasados, en tres renglones.
+- **Tarjeta de agenda**: sin ícono de categoría repetido y con una fila de acciones (+ Sumar a mi salida, íconos de
+  WhatsApp y Guardar). "Ver en la fuente" y "Entradas" quedan en la ficha. Entran unas 2,5 tarjetas por pantalla (antes 1,5).
+- **Portada**: "¿Con quién salís?" en 2×2 y enseguida los planes de la semana (antes en la 4.ª pantalla); fechas en
+  una fila que se desliza; las otras formas de elegir y "Elegí por mí" (sin los chips de con quién) van debajo.
+- **Fichas**: con la barra fija a la vista se esconden las pestañas (16 % de la pantalla de vuelta).
+- **Agenda**: un solo buscador (el propio); la lupa de la cabecera no sale en /agenda.
+- **Menú**: "Planes" → **"Ideas"** (sugerencias según con quién salís; la Agenda es todo lo que hay por fecha).
+
 ## Monetización: afiliados y patrocinios identificados, página de contacto (07/12/2026, dueño)
 
 - **Principio cambiado** (dueño: "Cambia el principio de sin publicidad"): sigue sin publicidad de terceros (AdSense,

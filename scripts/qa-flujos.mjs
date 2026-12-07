@@ -156,9 +156,13 @@ const FLUJOS = [
         await scrollTo(page, await page.evaluate(() => document.body.scrollHeight - 1600));
         await wait(500);
         check(await bar.isVisible(), `${path}: la barra no aparece lejos de los botones`);
+        // Desde el 07/12/2026 la barra va al borde de abajo y las pestañas se esconden mientras está a la vista.
+        await wait(300);
         const box = await bar.boundingBox();
+        const vh = page.viewportSize().height;
         const nav = await page.locator('.site-header nav').boundingBox();
-        check(box && nav && box.y + box.height <= nav.y + 1, `${path}: la barra queda encima de las pestañas`);
+        check(box && box.y + box.height >= vh - 40 && box.y + box.height <= vh + 1, `${path}: la barra no queda pegada abajo`);
+        check(nav && nav.y >= vh - 2, `${path}: las pestañas siguen a la vista con la barra fija`);
         await page.locator(main).first().evaluate((el) => el.scrollIntoView({ block: 'center', behavior: 'instant' }));
         await wait(500);
         check(!(await bar.isVisible()), `${path}: la barra sigue a la vista con los botones de la ficha en pantalla`);

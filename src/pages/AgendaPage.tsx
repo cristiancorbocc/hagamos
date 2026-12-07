@@ -74,7 +74,7 @@ function EventCard({
       {/* Foto de la sala o, si no hay, una de referencia de su tipo sin repetir en la pantalla; la placa solo si se agotaran. */}
       {photo ? <CardPhoto src={photo.src} illustrative={photo.illustrative} alt={photo.illustrative ? '' : (e.venue ?? '')} /> : <BrandPlaca kind={e.category} where={e.barrio ?? e.venue} seed={e.id} />}
       <div className="card-top">
-        <CategoryIcon category={e.category} />
+        {/* Con foto arriba, el ícono de categoría sobraba: alcanza la etiqueta (tarjeta más baja, 07/12/2026). */}
         <span className="badge badge--category">{e.category}</span>
         {e.free === true && <span className="badge badge--free">Gratis</span>}
         {e.free !== true && e.ticketUrl && <span className="badge badge--ticket">Con entrada</span>}

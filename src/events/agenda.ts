@@ -204,6 +204,40 @@ export function formatWeekdays(weekdays: number[]): string {
   return names.length === 1 ? names[0]! : `${names.slice(0, -1).join(', ')} y ${names[names.length - 1]}`;
 }
 
+const MONTH_LONG = ['enero', 'febrero', 'marzo', 'abril', 'mayo', 'junio', 'julio', 'agosto', 'septiembre', 'octubre', 'noviembre', 'diciembre'];
+const WEEKDAY_PLURAL = ['domingos', 'lunes', 'martes', 'miércoles', 'jueves', 'viernes', 'sábados'];
+
+/**
+ * Lista de funciones en una línea corta (dueño, 07/12/2026: “sáb 5 · dom 6 · lun 7 · mar 8…” ocupaba tres renglones
+ * y mostraba días pasados). Solo cuenta desde hoy:
+ *   - semanal (cada 7 días): “Todos los lunes de diciembre” o “Todos los lunes hasta el lun, 11 ene”;
+ *   - días seguidos: “Hasta el jue, 10 dic” (si ya empezó) o “Del vie, 11 dic al dom, 13 dic”;
+ *   - uno o dos: “sáb, 12 dic y dom, 13 dic”; más: “sáb, 12 dic, dom, 20 dic y 3 fechas más”.
+ */
+export function formatDayList(all: readonly string[], today?: string): string {
+  const ahead = today ? all.filter((d) => d >= today) : [...all];
+  const days = ahead.length ? ahead : [all[all.length - 1]!];
+  const first = days[0]!;
+  const last = days[days.length - 1]!;
+  if (days.length === 1) return formatDay(first);
+  const step = (k: number) => days.every((d, i) => i === 0 || d === addDays(days[i - 1]!, k));
+  if (days.length >= 3 && step(7)) {
+    const wd = WEEKDAY_PLURAL[fromIso(first).getUTCDay()]!;
+    const m = fromIso(last).getUTCMonth();
+    // “de diciembre” solo si la serie cubre el mes desde hoy: no hay otro igual antes (por delante) ni después.
+    const prev = addDays(first, -7);
+    const fromStart = fromIso(prev).getUTCMonth() !== m || (today !== undefined && prev < today);
+    const wholeMonth = fromIso(first).getUTCMonth() === m && fromIso(addDays(last, 7)).getUTCMonth() !== m && fromStart;
+    return wholeMonth ? `Todos los ${wd} de ${MONTH_LONG[m]}` : `Todos los ${wd} hasta el ${formatDay(last)}`;
+  }
+  if (days.length >= 3 && step(1)) {
+    const started = all[0]! < first || (today !== undefined && first <= today);
+    return started ? `Hasta el ${formatDay(last)}` : `Del ${formatDay(first)} al ${formatDay(last)}`;
+  }
+  if (days.length === 2) return `${formatDay(first)} y ${formatDay(last)}`;
+  return `${formatDay(first)}, ${formatDay(days[1]!)} y ${days.length - 2} ${days.length - 2 === 1 ? 'fecha' : 'fechas'} más`;
+}
+
 /**
  * “sáb 31 oct”, “mié 28 oct y jue 29 oct”, “Del vie 30 oct al dom 1 nov”, “Hasta el sáb 28 nov”
  * (si ya empezó) o “En cartelera · jue, vie, sáb y dom”.
@@ -213,11 +247,7 @@ export function formatDates(
   today?: string,
 ): string {
   if (e.recurring) return e.weekdays ? `En cartelera · ${formatWeekdays(e.weekdays)}` : 'En cartelera';
-  if (e.days && e.days.length > 1) {
-    // “vie, 13 nov, sáb, 14 nov y dom, 15 nov” se lee mal: con tres o más días, coma entre días y “y” al final.
-    const days = e.days.map(formatDay);
-    return `${days.slice(0, -1).join(' · ')} y ${days[days.length - 1]}`;
-  }
+  if (e.days && e.days.length > 1) return formatDayList(e.days, today);
   if (e.start === e.end) return formatDay(e.start);
   if (today && e.start < today && e.end > today) return `Hasta el ${formatDay(e.end)}`;
   return `Del ${formatDay(e.start)} al ${formatDay(e.end)}`;

@@ -112,27 +112,6 @@ export function HomePage() {
           </div>
         </div>
 
-        {/* Otras formas de arrancar: tarjetas a la vista, no links escondidos (dueño, 03/12/2026). */}
-        <ul className="hero-actions" aria-label="Otras formas de armar el plan">
-          <li>
-            <Link to="/arma-tu-salida" className="hero-action">
-              <span className="hero-action__title">Armá tu salida completa</span>
-              <span className="hero-action__hint">La salida entera en una zona, según cuándo y con quién</span>
-            </Link>
-          </li>
-          <li>
-            <Link to="/ideas" className="hero-action" onClick={() => setPhase('selector')}>
-              <span className="hero-action__title">Elegí tiempo y presupuesto</span>
-              <span className="hero-action__hint">Cuántas horas tenés y cuánto querés gastar</span>
-            </Link>
-          </li>
-          <li>
-            <Link to="/que-plan-va-con-vos" className="hero-action">
-              <span className="hero-action__title">¿Qué plan va con vos?</span>
-              <span className="hero-action__hint">Cuatro preguntas y un plan a tu medida</span>
-            </Link>
-          </li>
-        </ul>
         <VolverASalida />
         {savedCount > 0 && (
           <p className="hero-saved">
@@ -143,13 +122,7 @@ export function HomePage() {
         )}
       </section>
 
-      <ExploreTiles today={today} where="portada" />
-
-      <HomeWeather />
-      <Suspense fallback={null}>
-        <Decisor />
-      </Suspense>
-
+      {/* Planes reales lo antes posible (dueño, 07/12/2026: antes aparecían en la cuarta pantalla del celular). */}
       {cityPicks.length > 0 && (
         <section className="home-city" aria-labelledby="city-title">
           <div className="section-head">
@@ -160,7 +133,7 @@ export function HomePage() {
               Ver todo<span className="visually-hidden"> en la agenda</span>
             </Link>
           </div>
-          <nav className="when-links" aria-label="¿Cuándo querés salir?">
+          <nav className="when-links chip-row" aria-label="¿Cuándo querés salir?">
             <Link to="/agenda/hoy" className="btn btn--chip">
               Hoy
             </Link>
@@ -202,6 +175,39 @@ export function HomePage() {
           </ul>
         </section>
       )}
+
+      {/* Más formas de arrancar (dueño, 07/12/2026): debajo de los planes reales y junto a “Elegí por mí”, que ya no
+          repite la pregunta de con quién salís (la portada la hace una sola vez, arriba). */}
+      <section className="home-more" aria-label="Más formas de elegir">
+        {/* Otras formas de arrancar: tarjetas a la vista, no links escondidos (dueño, 03/12/2026). */}
+        <ul className="hero-actions" aria-label="Otras formas de armar el plan">
+          <li>
+            <Link to="/arma-tu-salida" className="hero-action">
+              <span className="hero-action__title">Armá tu salida completa</span>
+              <span className="hero-action__hint">La salida entera en una zona, según cuándo y con quién</span>
+            </Link>
+          </li>
+          <li>
+            <Link to="/ideas" className="hero-action" onClick={() => setPhase('selector')}>
+              <span className="hero-action__title">Elegí tiempo y presupuesto</span>
+              <span className="hero-action__hint">Cuántas horas tenés y cuánto querés gastar</span>
+            </Link>
+          </li>
+          <li>
+            <Link to="/que-plan-va-con-vos" className="hero-action">
+              <span className="hero-action__title">¿Qué plan va con vos?</span>
+              <span className="hero-action__hint">Cuatro preguntas y un plan a tu medida</span>
+            </Link>
+          </li>
+        </ul>
+        <Suspense fallback={null}>
+          <Decisor sinPublico />
+        </Suspense>
+      </section>
+
+      <ExploreTiles today={today} where="portada" />
+
+      <HomeWeather />
 
       <div className="home-tiles">
         <Link to="/familia" className="family-banner photo-tile">

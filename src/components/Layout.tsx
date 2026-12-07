@@ -18,7 +18,9 @@ const NAV: Array<{ to: string; label: string; icon: ReactNode }> = [
   },
   {
     to: '/ideas',
-    label: 'Planes',
+    // “Ideas” y no “Planes” (dueño, 07/12/2026): al lado de “Agenda” no se entendía la diferencia. Acá te sugerimos
+    // planes según con quién salís; en la agenda está todo lo que hay, por fecha.
+    label: 'Ideas',
     icon: <path d="M12 3.5 14.3 9l5.7.5-4.3 3.8 1.3 5.7L12 16l-5 3 1.3-5.7L4 9.5 9.7 9z" />,
   },
   {
@@ -77,12 +79,15 @@ export function Layout({ children }: { children: ReactNode }) {
               EN
             </Link>
           )}
-          <Link to="/buscar" className="header-search" aria-label="Buscar en el sitio">
-            <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" aria-hidden="true" focusable="false">
-              <circle cx="11" cy="11" r="6.5" />
-              <path d="m16 16 4.5 4.5" />
-            </svg>
-          </Link>
+          {/* En la agenda hay un buscador propio al lado del título: uno solo a la vista (dueño, 07/12/2026). */}
+          {!path.startsWith('/agenda') && (
+            <Link to="/buscar" className="header-search" aria-label="Buscar en el sitio">
+              <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" aria-hidden="true" focusable="false">
+                <circle cx="11" cy="11" r="6.5" />
+                <path d="m16 16 4.5 4.5" />
+              </svg>
+            </Link>
+          )}
           <nav aria-label="Principal">
             <ul className="nav-list">
               {NAV.map((item) => {

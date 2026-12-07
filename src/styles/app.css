@@ -1761,9 +1761,9 @@ dd .event-reconfirm {
     position: fixed;
     left: 0;
     right: 0;
-    bottom: calc(var(--tabbar-h) + env(safe-area-inset-bottom));
-    z-index: 14;
-    padding: var(--s2) var(--s4);
+    bottom: 0;
+    z-index: 16;
+    padding: var(--s2) var(--s4) calc(var(--s2) + env(safe-area-inset-bottom));
     background: color-mix(in srgb, var(--paper) 94%, transparent);
     backdrop-filter: saturate(180%) blur(16px);
     -webkit-backdrop-filter: saturate(180%) blur(16px);
@@ -1777,6 +1777,16 @@ dd .event-reconfirm {
 
   .shell:has(.quick-actions:not([hidden])) {
     padding-bottom: calc(var(--tabbar-h) + env(safe-area-inset-bottom) + 4rem);
+  }
+
+  /* Con la barra de la ficha a la vista, las pestañas se van: vuelven al subir (dueño, 07/12/2026: entre las dos
+     se comían el 16 % de la pantalla). */
+  .site-header nav {
+    transition: transform var(--motion) var(--ease);
+  }
+
+  .shell:has(.quick-actions:not([hidden])) .site-header nav {
+    transform: translateY(100%);
   }
 
   html:has(.quick-actions:not([hidden])) {
@@ -4106,7 +4116,7 @@ html:has(.toast--visible) .salida-fab {
 
   /* Con la barra fija de la ficha a la vista, el acceso sube arriba de ella: nunca la tapa. */
   html:has(.quick-actions:not([hidden])) .salida-fab {
-    bottom: calc(var(--tabbar-h) + env(safe-area-inset-bottom) + 4.5rem);
+    bottom: calc(env(safe-area-inset-bottom) + 4.5rem);
   }
 
   html:has(.toast--visible) .salida-fab {
@@ -4154,4 +4164,80 @@ html:has(.toast--visible) .salida-fab {
 
 .decisor__accion {
   margin: var(--s4) 0 0;
+}
+
+/* ---------- Tarjeta de agenda compacta (dueño, 07/12/2026): el doble de planes por pantalla ---------- */
+.card-actions--row {
+  flex-wrap: nowrap;
+  align-items: center;
+  gap: var(--s1);
+  margin-top: var(--s2);
+}
+
+.card-actions--row .sumar-salida {
+  margin-right: auto;
+  padding-left: 0;
+}
+
+.icon-btn {
+  display: inline-grid;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  border: 0;
+  border-radius: 50%;
+  background: none;
+  color: var(--accent);
+  cursor: pointer;
+}
+
+.icon-btn:hover {
+  background: var(--brand-tint);
+}
+
+.event-card .card-title {
+  font-size: 1.1875rem;
+  margin-bottom: var(--s1);
+}
+
+.event-card .event-where {
+  margin-bottom: 0;
+}
+
+.event-card:has(.card-actions--row) {
+  padding-bottom: var(--s2);
+}
+
+/* ---------- Portada más corta (dueño, 07/12/2026): públicos de a dos, fechas en una fila ---------- */
+@media (max-width: 767px) {
+  .who-options {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .who-option {
+    min-height: 64px;
+    padding: var(--s2) var(--s3);
+    gap: var(--s2);
+  }
+
+  .who-option::after {
+    display: none;
+  }
+
+  .who-icon {
+    width: 36px;
+    height: 36px;
+  }
+
+  .who-title {
+    font-size: 1rem;
+  }
+
+  .when-links.chip-row {
+    flex-wrap: nowrap;
+  }
+}
+
+.home-more {
+  margin-top: var(--s6);
 }

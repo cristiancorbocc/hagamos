@@ -7,7 +7,8 @@ import { BookmarkToggle } from './BookmarkToggle';
 import { SumarASalida } from './SumarASalida';
 
 /**
- * Acciones de una actividad. `compact` (lista): la fuente y WhatsApp.
+ * Acciones de una actividad. `compact` (tarjeta de la lista, dueño 07/12/2026): una sola fila con “+ Sumar a mi
+ * salida” y dos íconos (mandar por WhatsApp y guardar); la fuente y las entradas quedan en la ficha, a un toque.
  * Completa (página propia): mandar al grupo, cómo llegar (Google Maps), fuente oficial, guardar y agendar.
  */
 export function EventActions({ event: e, compact = false }: { event: AgendaEvent; compact?: boolean }) {
@@ -16,7 +17,7 @@ export function EventActions({ event: e, compact = false }: { event: AgendaEvent
   const external = ' (se abre en otra pestaña)';
   const sourceLink = (className: string) => (
     <a className={className} href={e.ticketUrl ?? e.sourceUrl} target="_blank" rel="noopener noreferrer" data-ev="ticket_click" data-ev-type="event" data-ev-id={e.id} data-ev-label={e.category}>
-      {e.ticketUrl ? 'Entradas' : compact ? 'Ver en la fuente' : 'Ver fuente oficial'}
+      {e.ticketUrl ? 'Entradas' : 'Ver fuente oficial'}
       <span className="visually-hidden">
         : {title}
         {external}
@@ -24,21 +25,27 @@ export function EventActions({ event: e, compact = false }: { event: AgendaEvent
     </a>
   );
   const whatsapp = (
-    <a className={compact ? 'btn btn--secondary btn--small' : 'btn btn--primary'} href={eventWhatsappUrl(e)} target="_blank" rel="noopener noreferrer" data-ev="share" data-ev-type="event" data-ev-id={e.id} data-ev-label="whatsapp">
-      {compact ? 'WhatsApp' : 'Mandar al grupo por WhatsApp'}
+    <a className="btn btn--primary" href={eventWhatsappUrl(e)} target="_blank" rel="noopener noreferrer" data-ev="share" data-ev-type="event" data-ev-id={e.id} data-ev-label="whatsapp">
+      Mandar al grupo por WhatsApp
       <span className="visually-hidden">
         : mandar “{title}”{external}
       </span>
     </a>
   );
-  // Lista: la fuente y WhatsApp. Página propia: mandar al grupo primero, después cómo llegar y la fuente.
+  // Página propia: mandar al grupo primero, después cómo llegar y la fuente.
   if (compact)
     return (
-      <div className="card-actions">
-        {sourceLink('btn btn--secondary btn--small')}
-        {whatsapp}
-        <BookmarkToggle kind="evento" id={e.id} title={title} small />
+      <div className="card-actions card-actions--row">
         <SumarASalida kind="evento" id={e.id} title={title} small />
+        <a className="icon-btn" href={eventWhatsappUrl(e)} target="_blank" rel="noopener noreferrer" data-ev="share" data-ev-type="event" data-ev-id={e.id} data-ev-label="whatsapp">
+          <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true" focusable="false">
+            <path d="M21 3 10 14M21 3l-7 18-4-7-7-4z" />
+          </svg>
+          <span className="visually-hidden">
+            Mandar por WhatsApp: “{title}”{external}
+          </span>
+        </a>
+        <BookmarkToggle kind="evento" id={e.id} title={title} icon />
       </div>
     );
   return (

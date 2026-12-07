@@ -3,7 +3,7 @@ import userEvent from '@testing-library/user-event';
 import { afterEach, describe, expect, it } from 'vitest';
 import { AgendaPage } from '../pages/AgendaPage';
 import { RouterProvider } from '../router';
-import { calendarDays, filterEvents, nextDayWithEvents, filterRange, formatDates, mapsUrl, parseWhen, whenQuery, whenRange } from './agenda';
+import { calendarDays, filterEvents, nextDayWithEvents, filterRange, formatDates, formatDayList, mapsUrl, parseWhen, whenQuery, whenRange } from './agenda';
 import type { AgendaEvent } from './importer';
 
 const base: Omit<AgendaEvent, 'id' | 'title' | 'start' | 'end'> = {
@@ -63,6 +63,19 @@ describe('filtros de la agenda', () => {
     expect(formatDates(ev('c', '2026-10-28', '2026-10-29', { days: ['2026-10-28', '2026-10-29'] }))).toMatch(/ y /);
   });
 
+  it('fechas cortas y sin días pasados (dueño, 07/12/2026)', () => {
+    const lunes = ['2026-12-07', '2026-12-14', '2026-12-21', '2026-12-28'];
+    expect(formatDayList(lunes, '2026-12-07')).toBe('Todos los lunes de diciembre');
+    expect(formatDayList(['2026-12-14', '2026-12-21', '2026-12-28'], '2026-12-01')).toMatch(/^Todos los lunes hasta el lun.*28 dic/);
+    expect(formatDayList([...lunes, '2027-01-04'], '2026-12-07')).toMatch(/^Todos los lunes hasta el lun.*4 ene/);
+    const seguidos = ['2026-12-05', '2026-12-06', '2026-12-07', '2026-12-08', '2026-12-09', '2026-12-10'];
+    expect(formatDayList(seguidos, '2026-12-07')).toMatch(/^Hasta el jue.*10 dic$/);
+    expect(formatDayList(seguidos, '2026-12-01')).toMatch(/^Del sáb.*5 dic al jue.*10 dic$/);
+    expect(formatDayList(['2026-12-05', '2026-12-12', '2026-12-13'], '2026-12-07')).toMatch(/^sáb.*12 dic y dom.*13 dic$/);
+    expect(formatDayList(['2026-12-08', '2026-12-12', '2026-12-13', '2026-12-20'], '2026-12-07')).toMatch(/y 2 fechas más$/);
+    expect(formatDayList(['2026-12-01', '2026-12-03'], '2026-12-07')).toMatch(/jue.*3 dic/);
+  });
+
   it('mapas: coordenadas si hay, si no dirección en CABA', () => {
     expect(mapsUrl({ lat: -34.6, lng: -58.3, address: 'x', venue: 'y' })).toContain('-34.6%2C-58.3');
     expect(decodeURIComponent(mapsUrl({ lat: null, lng: null, address: 'Av. Caffarena 1', venue: 'Usina' }))).toContain(
@@ -100,10 +113,9 @@ describe('página Agenda', () => {
     const cards = screen.getAllByRole('article');
     expect(cards).toHaveLength(1);
     expect(within(cards[0]!).getByText('Gratis')).toBeInTheDocument();
-    expect(within(cards[0]!).getByRole('link', { name: /Ver en la fuente/ })).toHaveAttribute(
-      'href',
-      'https://turismo.buenosaires.gob.ar/es/article/x',
-    );
+    // Tarjeta compacta (07/12/2026): la fuente vive en la ficha; en la tarjeta, mandar y guardar con íconos.
+    expect(within(cards[0]!).queryByRole('link', { name: /fuente/i })).toBeNull();
+    expect(within(cards[0]!).getByRole('link', { name: /Mandar por WhatsApp/ })).toHaveAttribute('href', expect.stringContaining('https://wa.me/'));
     await user.click(screen.getByRole('button', { name: /^Hoy, / }));
     // Hoy no hay nada gratis: el filtro avisa (0) y no deja llegar a una lista vacía.
     expect(screen.getByRole('switch', { name: 'Solo gratis' })).toBeDisabled();
@@ -122,7 +134,8 @@ describe('agenda con varias fuentes', () => {
         <AgendaPage events={events} now={new Date('2026-11-10T15:00:00Z')} />
       </RouterProvider>,
     );
-    expect(screen.getByRole('link', { name: /^Entradas/ })).toHaveAttribute('href', 'https://www.ticketek.com.ar/obra');
+    // Las entradas están en la ficha; la tarjeta lo avisa con la etiqueta “Con entrada”.
+    expect(screen.getByText('Con entrada')).toBeInTheDocument();
     expect(screen.getByText(/Fuentes: .*Complejo Teatral de Buenos Aires/)).toBeInTheDocument();
     await user.click(screen.getByRole('button', { name: 'Todo' }));
     const cats = screen.getByRole('navigation', { name: 'Categorías' });

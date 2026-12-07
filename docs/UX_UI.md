@@ -27,13 +27,17 @@ actualización: 06/12/2026.
    hay, una de **referencia de su categoría** con el pie "Foto ilustrativa" (abajo a la izquierda, chico, al lado del
    ©), **nunca repetida en la misma pantalla** (`useCardImage` + `PhotoScope`); arriba los badges (categoría,
    GRATIS solo si la fuente lo dice, "Con entrada", "Con chicos"); título; **cuándo** en color de acento; dónde
-   (sala · barrio). Sin precios ni horarios garantizados. Toda la tarjeta lleva a la ficha. Si alguna vez sale la
+   (sala · barrio). **Cuándo corto y desde hoy** (`formatDayList`): "Todos los lunes de diciembre", "Hasta el jue, 10
+   dic", "sáb, 12 dic, dom, 20 dic y 3 fechas más"; nunca días pasados ni tres renglones de fechas. Sin precios ni
+   horarios garantizados. Toda la tarjeta lleva a la ficha. Si alguna vez sale la
    placa de marca, lleva el pie **"Sin foto todavía"** arriba a la izquierda, con el mismo estilo que "Foto ilustrativa".
-   Acciones de la tarjeta: Cómo llegar · Guardar · **+ Sumar a mi salida**.
+   Acciones de la tarjeta (lugares): Cómo llegar · Guardar · **+ Sumar a mi salida**. **Agenda (07/12/2026)**: una sola
+   fila, "+ Sumar a mi salida" como texto y dos íconos de 44 px (mandar por WhatsApp, guardar); la fuente y las
+   entradas, en la ficha. Una sola acción principal por bloque; las demás, texto o ícono.
 8. **Ficha**: datos clave (días y horarios, dónde, precio según la fuente) y enseguida las acciones, en este orden:
    **Mandar al grupo por WhatsApp → Cómo llegar (Google Maps) → Ver fuente oficial** (o Entradas) → Guardar →
-   Agendar · **+ Sumar a mi salida**. En el celular, la **barra fija** `QuickActions` (Mandar al grupo + Cómo llegar) aparece arriba de las
-   pestañas solo cuando esos botones no se ven; en la compu no existe.
+   Agendar · **+ Sumar a mi salida**. En el celular, la **barra fija** `QuickActions` (Mandar al grupo + Cómo llegar) aparece pegada abajo solo
+   cuando esos botones no se ven y **las pestañas se esconden mientras tanto** (vuelven al subir); en la compu no existe.
 9. **Estados**: hover, foco visible (anillo `--focus`), activo (`scale(0.98)`), deshabilitado, cargando (texto
    "Cargando…", nunca un hueco) y vacío. Movimiento corto (180–220 ms) y apagado con `prefers-reduced-motion`.
 10. **Textos de la interfaz**: voseo, verbos que dicen la acción ("Mandar al grupo", "Limpiar filtros"); nunca "app".
@@ -84,6 +88,10 @@ Si se suma una página o un flujo nuevo al sitio, se suma a `scripts/qa-visual.m
 mismo cambio.
 
 ## Decisiones (lo último arriba)
+- 07/12/2026 (dueño, "todo aprobado"): fechas cortas desde hoy; tarjeta de agenda compacta (íconos, fuente en la
+  ficha); portada con los planes de la semana justo después de "¿Con quién salís?" (2×2 en el celular), fechas en una
+  fila y "Elegí por mí" sin repetir con quién; pestañas escondidas con la barra fija; un solo buscador en la agenda;
+  la pestaña "Planes" pasa a llamarse **"Ideas"**.
 - 07/12/2026 (dueño: "avancemos"): /hoy/<barrio> con franjas, /salida-armada para pasar por WhatsApp, horario
   confirmado en la ficha, "Volver a tu salida" en la portada e hidratación (`qa:flujos` revisa que no se rehaga).
 - 06/12/2026 (noche, dueño): segunda ola. /lugares de a 24 (TBT), Mi salida + votar por WhatsApp sin backend,

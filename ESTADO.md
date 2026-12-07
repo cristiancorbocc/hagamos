@@ -30,6 +30,10 @@ Horas de Buenos Aires (UTC−3).
 
 ## Cambios recientes (lo último arriba)
 
+- 07/12 (dueño: "todo aprobado"): **UI del celular**. Fechas cortas y desde hoy, tarjeta de agenda compacta (íconos;
+  fuente y entradas en la ficha), portada con los planes de la semana arriba y "Elegí por mí" sin repetir con quién,
+  pestañas que se esconden con la barra fija de la ficha, un solo buscador en la agenda y la pestaña "Ideas" (antes
+  "Planes"). Detalle en `DECISIONS.md` y `docs/UX_UI.md`.
 - 07/12 (dueño): **monetización**. Principio cambiado: sin publicidad de terceros, pero afiliados y patrocinios
   sí, siempre marcados (`docs/PRINCIPIOS.md`, `DECISIONS.md`). Programas investigados en `docs/AFILIADOS.md`
   (Civitatis, GetYourGuide, Viator, Booking, Mercado Libre). Nueva **/contacto** con el email existente y "Contacto"
@@ -53,41 +57,15 @@ Horas de Buenos Aires (UTC−3).
 - 07/12 (dueño: "el listado de todas las escapadas de un vistazo no genera valor"): **chau tabla "Todas las
   escapadas, de un vistazo"** en `/escapadas`; la agenda solo lista planes con función de hoy en adelante
   (`setAgendaData`). `DIAGNOSTICO_ARQUITECTURA.md` al día con el cierre del 06/12.
-- 06/12 (noche, "segunda ola"): `/lugares` de a 24 (TBT mediana 133 ms, CLS 0), precarga de la ruta, Mi salida,
-  /votar, Elegí por mí, Abierto ahora, Sin auto en escapadas, pie "Sin foto todavía".
-
-- 06/12 (22:45, dueño: "el perfil completo es nuestra vidriera editorial"): **armonía de feed y coherencia de
-  perfil**. Familias de portada A/B/C alternadas (grilla 3×N), guardia que re-estiliza en vez de frenar
-  (`feed-armonia.mjs`; `render.mjs` y `validate.mjs <fecha> --armonizar`), secuencia en
-  `content/social/feed_secuencia.json`, portada oficial (`portada.mjs`; `remotion/src/grilla.ts`) como cover del reel,
-  primer cuadro del video y miniatura de YouTube; hilo del día (Finde en CABA / Radar de Barrio / Sin Auto) y Threads
-  como bitácora. Assets de perfil en `public/marca/perfil/`, guía `docs/IDENTIDAD_PERFILES_REDES.md`. Simulación de 8
-  turnos del 08/12: 0 quiebres (`seleccionar.mjs --simular 2026-12-08`). Rige desde el 07/12 (dueño: "movelo a hoy"). El robot
-  crea y llena las listas de YouTube por serie. Equipo de redes al día (playbook §11, agentes, skill de calidad; 07/12).
-- 06/12 (noche, dueño: "100% de planes con referencia fotográfica"): **toda tarjeta y ficha con foto real**. Exacta
-  (lugar, sala o escapada) o de referencia de su categoría con "Foto ilustrativa" (pie discreto abajo), sin repetir
-  en la misma pantalla (`src/photos/referencia.ts`, `PhotoScope`). 68 fotos nuevas en `public/fotos/pool/ref-*`.
-  Antes: 95 de 266 actividades y 28 de 267 lugares con placa; ahora 0 (flujo `fotos-sin-repetir` de `qa:flujos`).
-- 06/12 (noche): **baja del after office del domingo** con la cola `content/social/borrar.json` (IG, FB, Threads;
-  lo borrado va a `borrados.json`); el after office pasó al miércoles 09/12 18:30 (`2026-12-09-7`).
-- 06/12 (noche): **regla de 4 h en las cinco redes** (dueño: "Sí, aplicala"): una pieza con un evento que empieza en
-  menos de 4 h (hora de Buenos Aires), es hoy sin hora o terminó no sale en ninguna red (queda anotada como
-  `omitido` en `publicado/`); YouTube saltea lo de ayer que ya no llega y sube la siguiente. Al armar la cola
-  (`validate.mjs`, desde la tanda del 08/12) se frena antes: cada evento tiene que empezar 4 h después del turno.
-- 06/12 (noche): **Motor de Contexto Calendario y Realidad Porteña**: `content/feriados-ar.json` +
-  `contexto-temporal.mjs` + `seleccionar.mjs` (`--simular <pieza>`); `validate.mjs` frena after office fuera de día
-  hábil, vísperas mal dichas, lugares sin apertura confirmada en feriado y aire libre con lluvia (detalle en
-  `docs/REDES_PLAYBOOK.md` y DECISIONS).
-- 06/12 (noche): **guardián de UX/UI** (`guardian-ux`, 07:15) + `npm run qa:flujos` (9 recorridos con Playwright;
-  `content/guardian/flujos.json`), sistema en `docs/UX_UI.md`. **Barra fija en el celular** en las fichas ("Mandar al
-  grupo" y "Cómo llegar", GA4 `whatsapp_barra`/`barra`). Auditoría UX mobile-first: "← Volver" con filtros y scroll,
-  filtros en la URL, contraste AA, QA visual 72/72.
-- 06/12 (noche): **redes**: plantilla de video APROBADA (`ESTILO_NUEVO_APROBADO = true` desde el 08/12; referencia
-  `reports/redes-editorial-prueba/test-reel-final.mp4`) y **voz evolutiva** (`voz_registro.json`: cierres y perfiles
-  que rotan y aprenden; estándar en todos los formatos, duelo de prueba `test-reel-duelo.mp4`). **Threads como 5.ª red**
-  (`threads.mjs`: texto + link medido, regla de 4 h, sin repetir URL en 7 días; primer post 06/12 20:43). **Motor de
-  formatos 70/20/10** (`formatos_activos.json`, `evolve-formats.mjs` los lunes). Redes editoriales desde el 08/12
-  (voz adulta, 45 días sin repetir visuales, LEARNINGS).
+- 06/12 (resumen; detalle en `DECISIONS.md`): segunda ola del sitio (/lugares de a 24, Mi salida, /votar, Elegí por
+  mí, Abierto ahora, Sin auto; Lighthouse celular 88–95, CLS 0); 100% de tarjetas con foto real (exacta o de
+  referencia sin repetir en pantalla, bancos `ref-*`); guardián de UX/UI (07:15) + `qa:flujos` y barra fija en
+  fichas; SEO/GEO diario y 37 landings `/planes`; curaduría autónoma con Quality Gate; seguridad al día.
+- 06/12 (redes; detalle en `DECISIONS.md` y `docs/REDES_PLAYBOOK.md`): plantilla de video aprobada y voz evolutiva;
+  Threads como 5.ª red; motor de formatos 70/20/10; regla de 4 h en las cinco redes; Motor de Contexto Calendario
+  (`contexto-temporal.mjs`, `seleccionar.mjs`, `validate.mjs` frena after office fuera de día hábil, feriados y
+  lluvia); armonía de feed (portadas A/B/C, `feed-armonia.mjs`, hilos por serie, listas de YouTube por el robot);
+  after office del domingo borrado (cola `borrar.json`) y pasado al miércoles 09/12 18:30.
 
 ## Pendiente
 

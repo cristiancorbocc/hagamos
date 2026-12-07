@@ -15,7 +15,7 @@ const CON_QUIEN: Record<Audience, string> = { couple: 'Pareja', friends: 'Amigos
  * "Elegí por mí" (dueño, 06/12/2026): un toque y arma una salida de 2 paradas cercanas con los filtros puestos
  * (con quién, gratis, barrio) y el clima de hoy. En /planes arranca con el barrio y la intención de la página.
  */
-export function ElegiPorMi({ barrio: barrioInicial = null, gratis: gratisInicial = false, audience: audienceInicial = 'any', lluvia = false }: { barrio?: string | null; gratis?: boolean; audience?: Audience | 'any'; lluvia?: boolean }) {
+export function ElegiPorMi({ barrio: barrioInicial = null, gratis: gratisInicial = false, audience: audienceInicial = 'any', lluvia = false, sinPublico = false }: { barrio?: string | null; gratis?: boolean; audience?: Audience | 'any'; lluvia?: boolean; sinPublico?: boolean }) {
   const announce = useAnnounce();
   const [audience, setAudience] = useState<Audience | 'any'>(audienceInicial);
   const [gratis, setGratis] = useState(gratisInicial);
@@ -52,16 +52,19 @@ export function ElegiPorMi({ barrio: barrioInicial = null, gratis: gratisInicial
         ¿No te decidís? Elegimos por vos
       </h2>
       <p className="section-hint">Dos paradas cerca una de la otra, pensadas para hoy. Ajustá lo que quieras y tocá el botón.</p>
-      <div className="quick-audience chip-row" role="group" aria-label="Con quién salís">
-        <button type="button" className="btn btn--chip" aria-pressed={audience === 'any'} onClick={() => setAudience('any')}>
-          Con quien sea
-        </button>
-        {AUDIENCES.map((a) => (
-          <button key={a} type="button" className="btn btn--chip" aria-pressed={audience === a} onClick={() => setAudience(a)}>
-            {CON_QUIEN[a]}
+      {/* En la portada (`sinPublico`) no se repite “con quién”: ya lo preguntan las tarjetas de arriba (07/12/2026). */}
+      {!sinPublico && (
+        <div className="quick-audience chip-row" role="group" aria-label="Con quién salís">
+          <button type="button" className="btn btn--chip" aria-pressed={audience === 'any'} onClick={() => setAudience('any')}>
+            Con quien sea
           </button>
-        ))}
-      </div>
+          {AUDIENCES.map((a) => (
+            <button key={a} type="button" className="btn btn--chip" aria-pressed={audience === a} onClick={() => setAudience(a)}>
+              {CON_QUIEN[a]}
+            </button>
+          ))}
+        </div>
+      )}
       <div className="decisor__fila">
         <button type="button" role="switch" aria-checked={gratis} className="switch-pill" onClick={() => setGratis(!gratis)}>
           <span className="switch-track" aria-hidden="true">
