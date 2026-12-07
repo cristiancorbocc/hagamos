@@ -37,6 +37,10 @@ jobs:
       - run: npm run typecheck
       - run: npm test
       - run: npm run build
+      # Peso del JS, CSS, HTML y fuente: el mismo límite que `npm run check`.
+      - run: npm run size
+      # SEO técnico: links rotos, títulos, canónicas y sitemap (07/12/2026: estaba solo en el check local).
+      - run: npm run seo
       - run: npm run idioma
       # Ortografía en español: frena con palabras mal escritas (los nombres propios solo avisan).
       - run: npm run ortografia
