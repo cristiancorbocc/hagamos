@@ -1,0 +1,11 @@
+{
+  "fotos": [
+    {
+      "photo": "/lugares/paseo-de-la-costa-vicente-lopez.webp",
+      "source": "3840×2411",
+      "upscale": 0.56,
+      "mode": "sangre"
+    }
+  ],
+  "maxUpscale": 1.15
+}

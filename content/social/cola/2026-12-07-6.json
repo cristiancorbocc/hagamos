@@ -1,0 +1,144 @@
+{
+ "date": "2026-12-07",
+ "publishAt": "15:30",
+ "pillar": "Plan para hoy",
+ "estilo": "foto",
+ "link": "https://www.chehagamos.com/lugares/paseo-de-la-costa-vicente-lopez",
+ "sources": [
+  "src/places/places.ts#barrancas-belgrano",
+  "src/places/places.ts#parque-saavedra",
+  "src/places/places.ts#paseo-de-la-costa-vicente-lopez",
+  "src/places/details.ts#barrancas-belgrano",
+  "src/places/details.ts#parque-saavedra",
+  "src/places/details.ts#paseo-de-la-costa-vicente-lopez"
+ ],
+ "contexto": {
+  "dia_semana": "lunes",
+  "franja": "tarde",
+  "es_feriado": true,
+  "vispera_feriado": true,
+  "finde_largo": true,
+  "finde_xl": true,
+  "dias_libres_restantes": 1,
+  "after_office_ok": false,
+  "clima_caba": {
+   "hora": "15:00",
+   "temp": 26.5,
+   "lluvia": 2,
+   "tormenta": false,
+   "resumen": null
+  },
+  "mood_calendario": "finde-xl",
+  "angulo": "Finde XL (sábado 5/12 al martes 8/12): todavía quedan 1 día libre (martes). Planes para exprimirlos en Baires o una escapada; hoy también es día libre.",
+  "serie": "finde-en-caba"
+ },
+ "portada": {
+  "familia": "B",
+  "variante": "tipo-naranja"
+ },
+ "experimento": {
+  "hipotesis": "Una ruta de 3 paradas con mini-mapa para el norte (el que vive en Belgrano, Saavedra o Vicente López) se manda y se guarda más que una lista de lugares sueltos.",
+  "cambio": "Plantilla ruta (3 paradas con mini-mapa y sin fotos de las paradas) para la zona norte, con gancho de tarde de feriado y cierre \"mandáselo\", a las 15:30"
+ },
+ "slides": [
+  {
+   "kind": "cover",
+   "title": "Norte sin auto: 3 paradas para esta tarde",
+   "subtitle": "Guardalo para el feriado",
+   "lugar": "paseo-de-la-costa-vicente-lopez",
+   "photo": "/lugares/paseo-de-la-costa-vicente-lopez.webp",
+   "credit": "Foto: Lombardia1 / Wikimedia Commons (CC BY-SA 4.0)"
+  },
+  {
+   "kind": "closing",
+   "title": "Mandáselo al que vive al norte",
+   "subtitle": "Más rutas en chehagamos.com"
+  }
+ ],
+ "remotion": {
+  "plantilla": "ruta",
+  "look": {
+   "paleta": "papel",
+   "titulo": "bloque",
+   "transicion": "zoom"
+  },
+  "gasto": "gratis",
+  "gancho": {
+   "etiqueta": "Norte sin auto",
+   "lineas": [
+    "3 paradas al norte",
+    "para esta tarde"
+   ],
+   "remate": [
+    "¿Con cuál",
+    "arrancás?"
+   ],
+   "fotos": [
+    {
+     "id": "pexels-9588988",
+     "foco": "50% 50%"
+    },
+    {
+     "id": "pexels-13246779",
+     "foco": "50% 50%"
+    }
+   ]
+  },
+  "paradas": [
+   {
+    "antes": "Parque en desnivel con glorieta:",
+    "nombre": "Barrancas de Belgrano",
+    "barrio": "Belgrano",
+    "lugar": "barrancas-belgrano",
+    "fotos": [],
+    "porque": "Árboles añosos y senderos, a metros del Barrio Chino",
+    "evitar": "Confirmá el clima antes de ir"
+   },
+   {
+    "antes": "Pasto y calesita renovada en",
+    "nombre": "Parque Saavedra",
+    "barrio": "Saavedra",
+    "lugar": "parque-saavedra",
+    "fotos": [],
+    "porque": "El parque de barrio de la zona norte",
+    "evitar": "Confirmá el clima antes de ir"
+   },
+   {
+    "antes": "Costa, muelle y faro en",
+    "nombre": "Paseo de la Costa",
+    "barrio": "Vicente López",
+    "lugar": "paseo-de-la-costa-vicente-lopez",
+    "fotos": [],
+    "porque": "Kilómetros de costa sobre el río, con bicisenda y faro",
+    "evitar": "Llevá mate y una lona"
+   }
+  ],
+  "cierre": {
+   "lineas": [
+    "Mandáselo",
+    "al del norte"
+   ],
+   "sitio": "chehagamos.com"
+  }
+ },
+ "instagram": {
+  "format": "reel",
+  "caption": "Norte sin auto: 3 paradas para esta tarde de feriado.\n\n🌳 Barrancas de Belgrano: parque en desnivel con glorieta, a metros del Barrio Chino\n🎠 Parque Saavedra: pasto y calesita renovada\n🌊 Paseo de la Costa, en Vicente López: kilómetros de costa con bicisenda, muelle y faro\n\nConfirmá el clima antes de salir. ¿Con cuál arrancás? Guardalo y mandáselo a quien viva al norte.\n\nMás rutas en chehagamos.com (link en la bio).\n\n#buenosaires #zonanorte #quehacerenbuenosaires #findelargo",
+  "alt": [
+   "Paseo costero de Vicente López, con el título: Norte sin auto, 3 paradas para esta tarde.",
+   "Cierre: mandáselo al que vive al norte. Más rutas en chehagamos.com."
+  ]
+ },
+ "tiktok": {
+  "format": "video",
+  "title": "Qué hacer hoy en el norte de Buenos Aires: 3 paradas sin auto",
+  "caption": "Norte sin auto: Barrancas de Belgrano, Parque Saavedra y el Paseo de la Costa de Vicente López. ¿Con cuál arrancás? Guardalo. Más en chehagamos.com #buenosaires #zonanorte #quehacerenbuenosaires"
+ },
+ "youtube": {
+  "title": "Qué hacer en el norte de Buenos Aires: Belgrano, Saavedra y Vicente López #Shorts",
+  "description": "Tres paradas del norte de Buenos Aires: las Barrancas de Belgrano, el Parque Saavedra y el Paseo de la Costa de Vicente López. Más: https://www.chehagamos.com/lugares/paseo-de-la-costa-vicente-lopez\n\n#buenosaires #zonanorte"
+ },
+ "facebook": {
+  "text": "Esta tarde de lunes no laborable, 3 paradas al norte de Buenos Aires: las Barrancas de Belgrano, el Parque Saavedra y el Paseo de la Costa de Vicente López. Confirmá el clima antes de salir. ¿Con cuál arrancás? Mandáselo a quien viva por ahí. Más: https://www.chehagamos.com/lugares/paseo-de-la-costa-vicente-lopez"
+ }
+}
