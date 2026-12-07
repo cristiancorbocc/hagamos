@@ -169,13 +169,21 @@ IndexNow, reportes, deploy de Cloudflare en cada push, CI.
 - `src/salida/`: Mi salida (`localStorage` `hagamos:salida`), `/votar?p=` sin backend (noindex), Elegí por mí;
   `src/places/horarios.ts` (Abierto ahora con horarios confirmados); `sinAuto()` en escapadas.
 
+**Tercera ola (07/12)**
+- `src/hoy/` (`paths.ts`, `hoy.ts`, `og.ts`): /hoy/<barrio> con el decisor por franjas; imágenes 1200×630 por barrio
+  y de /salida-armada y /votar con `scripts/og-finde.mjs` (`ogListaPng`) en cada build.
+- `/salida-armada?p=` (`SalidaArmadaPage`, `salida/compartir.ts`), `Itinerario` compartido.
+- Horarios confirmados: `horarioDe`, `horarioFilas`, `openingHoursLd` en `places/horarios.ts`; ficha
+  (`HorarioLugar`), JSON-LD, `/api/lugares.json` y `llms.txt`.
+- `main.tsx` hidrata con `hydrateRoot` (cae a rehacer si no coincide, con marca para QA).
+- `vigente()` (`events/agenda.ts`): una sola regla para "la actividad tiene página hoy" (build, categorías, familia).
+
 ## 8. Riesgos y deuda abierta
 
 - Lo que la API no deja borrar (TikTok, y quizás Instagram) depende del dueño.
-- ~~Velocidad en el celular: TBT 400–730 ms en `/lugares`~~ resuelto el 06/12 (mediana 133 ms local). Queda: el sitio
-  monta de cero en vez de hidratar (cada visita dibuja la página dos veces); pasar a `hydrateRoot` exige sacar los
-  desfases de estado leído de la URL.
-- "Abierto ahora" depende de cargar horarios confirmados (`PLACE_HOURS` arranca vacío).
+- ~~Velocidad en el celular~~ resuelto el 06/12; ~~montar de cero~~ el sitio hidrata desde el 07/12. Queda: entre
+  las 0 y la importación de las 03:30 la fecha del HTML es la de ayer y esas visitas rehacen la página.
+- Horarios confirmados: solo 6; buenosaires.gob.ar bloquea la lectura automática (403).
 - 47 de 267 lugares sin `source` (32 sin fecha de verificación): no se les afirman atributos en redes.
 - Banco visual corto con el bloqueo de 45 días (63 fotos de Pexels y 14 del banco libre usables al 08/12).
 - Las métricas de redes no traen retención por API; el motor evolutivo no baja solo un ALWAYS_ON que rinde mal.

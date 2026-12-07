@@ -5,6 +5,7 @@ import { legLabel, legs, resolveStop, routeUrl, WALK_LIMIT_MIN, type ResolvedSto
 import { useMiSalida } from '../salida/useMiSalida';
 import { Link } from '../router';
 import { SITE_URL } from '../config/site';
+import { salidaWhatsappText } from '../salida/compartir';
 
 const Chevron = ({ up }: { up?: boolean }) => (
   <svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true" focusable="false">
@@ -124,6 +125,19 @@ export function MiSalidaPanel({ onClose }: { onClose: () => void }) {
             </a>
           ) : (
             <p className="salida-panel__hint">Sumá al menos dos opciones para mandarlas a votar al grupo.</p>
+          )}
+          {resolved.length > 0 && (
+            <a
+              className="btn btn--secondary"
+              href={`https://wa.me/?text=${encodeURIComponent(salidaWhatsappText(resolved, SITE_URL))}`}
+              target="_blank"
+              rel="noopener noreferrer"
+              data-ev="share"
+              data-ev-type="salida"
+              data-ev-label="salida_whatsapp"
+            >
+              Pasar la salida armada por WhatsApp<span className="visually-hidden"> (se abre en otra pestaña)</span>
+            </a>
           )}
           {resolved.length > VOTO_MAX && <p className="salida-panel__hint">A votar van las primeras {VOTO_MAX}: ordenalas con las flechas.</p>}
           {ruta && (

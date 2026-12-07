@@ -25,6 +25,9 @@ import { AgendaNearby } from './pages/AgendaNearby';
 import { EventNearby } from './pages/EventNearby';
 import { PlanesPage } from './pages/PlanesPage';
 import { VotarPage } from './pages/VotarPage';
+import { SalidaArmadaPage } from './pages/SalidaArmadaPage';
+import { HoyPage } from './pages/HoyPage';
+import { HoyBarriosLinks } from './components/HoyBarriosLinks';
 import { ElegiPorMi } from './components/ElegiPorMi';
 import { ssrComponents } from './ssrComponents';
 
@@ -42,6 +45,9 @@ ssrComponents.Nearby = AgendaNearby;
 ssrComponents.EventNearby = EventNearby;
 ssrComponents.Planes = PlanesPage;
 ssrComponents.Votar = VotarPage;
+ssrComponents.SalidaArmada = SalidaArmadaPage;
+ssrComponents.Hoy = HoyPage;
+ssrComponents.HoyLinks = HoyBarriosLinks;
 ssrComponents.Credits = PhotoCreditsPage;
 ssrComponents.ElegiPorMi = ElegiPorMi;
 ssrComponents.Map = MapPage;
@@ -49,9 +55,9 @@ ssrComponents.Quiz = QuizPage;
 ssrComponents.Recorridos = RecorridosPage;
 ssrComponents.Escapadas = EscapadasPage;
 import { AVAILABLE_MISSIONS } from './content/catalog';
-import { AGENDA_EVENTS, occursBetween, whenRange } from './events/agenda';
+import { AGENDA_EVENTS, vigente, whenRange } from './events/agenda';
 import './events/agendaData';
-import { addDays, inWindow, todayInBuenosAires } from './events/importer';
+import { addDays, todayInBuenosAires } from './events/importer';
 import { WEEKEND_FEED_PATH, weekendFeed } from './events/calendar';
 import { SITE_URL } from './config/site';
 import { PLACES } from './places/places';
@@ -70,7 +76,7 @@ export function renderPage(path: string): string {
 
 /** Solo actividades vigentes el día del build: Google no debe recibir eventos terminados. */
 // Y con alguna función por delante: una obra de sábados que termina el martes ya no tiene fecha útil.
-export const CURRENT_EVENTS = AGENDA_EVENTS.filter((e) => inWindow(e, todayInBuenosAires()) && occursBetween(e, todayInBuenosAires(), e.end));
+export const CURRENT_EVENTS = AGENDA_EVENTS.filter((e) => vigente(e, todayInBuenosAires()));
 
 /** Calendario para suscribirse: planes gratis del próximo finde (ruta → contenido .ics). */
 export function weekendFeedFile(): [string, string] {
@@ -81,6 +87,7 @@ export function weekendFeedFile(): [string, string] {
 }
 
 export { findeOg } from './events/findeOg';
+export { hoyOgFiles } from './hoy/og';
 export { LANDING_ALIASES } from './events/landings';
 export { todayInBuenosAires };
 export { AGENDA_EVENTS, AVAILABLE_MISSIONS, PLACES, POSTS, photoCoverage, headersFile, llmsTxt, markdownFiles, openDataFiles, renderDocument, robotsTxt, securityTxt, seoPages, sitemapXml };

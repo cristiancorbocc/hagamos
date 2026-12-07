@@ -1,6 +1,7 @@
 import { ExploreTiles } from '../components/ExploreTiles';
 import { InstallApp } from '../components/InstallApp';
 import { HomeWeather } from './HomeWeather';
+import { VolverASalida } from '../components/VolverASalida';
 import { lazy, Suspense } from 'react';
 import { ssrComponents } from '../ssrComponents';
 import { PHOTO_CREDITS_HREF, eventPhoto, poolSrc } from '../photos/eventPhoto';
@@ -132,6 +133,7 @@ export function HomePage() {
             </Link>
           </li>
         </ul>
+        <VolverASalida />
         {savedCount > 0 && (
           <p className="hero-saved">
             <Link to="/guardadas">

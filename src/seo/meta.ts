@@ -40,6 +40,10 @@ import { FAQ } from './faq';
 import { PLACE_SEO_TITLES } from './quickWins';
 import { INTENCIONES, MIN_PLANES, PLANES_PATH, planCount, planFaq, planPath, planSets } from '../planes/planes';
 import { postCover } from '../photos/covers';
+import { fechaHoy, hoyEn, hoyFaq, hoyOgPath } from '../hoy/hoy';
+import { SALIDA_ARMADA_OG, VOTAR_OG } from '../hoy/og';
+import { HOY_BARRIOS, hoyPath } from '../hoy/paths';
+import { PLACE_HOURS, horarioDe, horarioFilas, openingHoursLd } from '../places/horarios';
 
 import type { Organization, Thing, WithContext } from 'schema-dts';
 
@@ -164,6 +168,8 @@ function placeDetailPages(): PageMeta[] {
           isAccessibleForFree: p.free === true,
           address: { '@type': 'PostalAddress', addressLocality: p.zone === 'Escapadas' ? p.barrio : `${p.barrio}, Buenos Aires`, addressCountry: p.barrio === 'Colonia' ? 'UY' : 'AR' },
           ...(p.kids ? { touristType: 'Familias con chicos' } : {}),
+          // Solo horarios confirmados en la fuente oficial y vigentes (src/places/horarios.ts).
+          ...(horarioDe(p.id) ? { openingHoursSpecification: openingHoursLd(horarioDe(p.id)!) } : {}),
         },
         faqLd(placeFaq(p).map((i) => ({ question: i.q, answer: i.a }))),
         crumbsLd([['Lugares', PLACES_PATH], [p.name, placePath(p.id)]]),
@@ -631,6 +637,49 @@ function planPages(events: readonly AgendaEvent[], today: string): PageMeta[] {
   ];
 }
 
+/**
+ * /hoy/<barrio> (06/12/2026): qué hacer hoy en los barrios con 6 lugares ubicados o más. Se indexa solo si ese día
+ * salen al menos 2 salidas armadas (si no, la página existe pero no compite en buscadores).
+ */
+function hoyPages(events: readonly AgendaEvent[], today: string): PageMeta[] {
+  return HOY_BARRIOS.map<PageMeta>((barrio) => {
+    const h = hoyEn(barrio, events, today);
+    const path = hoyPath(barrio);
+    const title = `Qué hacer hoy en ${barrio}`;
+    const items = h.franjas.flatMap((f) => f.d.stops).map((s) => ({ url: absoluteUrl(s.path), name: s.title }));
+    const fuerte = h.franjas.length >= 2;
+    const salidas = h.franjas.filter((f) => f.franja.id !== 'gratis').map((f) => f.franja.titulo.toLowerCase());
+    return {
+      path,
+      file: `${path.slice(1)}.html`,
+      title: seoTitle([`${title}: ${h.franjas.length} salidas armadas para el ${fechaHoy(today)}`, `${title}: ${h.franjas.length} salidas armadas`, title], SITE_NAME),
+      description: clip(
+        `${title} (${fechaHoy(today)}): ${h.franjas.length} salidas de dos paradas a menos de 20 minutos a pie${salidas.length ? ` (${salidas.join(', ')}${h.franjas.some((f) => f.franja.gratis) ? ' y sin gastar' : ''})` : ''}, más la agenda del día en ${barrio}. Se arma de nuevo todos los días.`,
+      ),
+      type: 'website' as const,
+      image: { path: hoyOgPath(barrioSlug(barrio)), alt: `Qué hacer hoy en ${barrio}: las salidas del día` },
+      jsonLd: [
+        {
+          '@context': 'https://schema.org',
+          '@type': 'CollectionPage',
+          name: title,
+          url: absoluteUrl(path),
+          inLanguage: 'es-AR',
+          dateModified: today,
+          about: { '@type': 'Place', name: `${barrio}, Buenos Aires` },
+          mainEntity: { '@type': 'ItemList', numberOfItems: items.length, itemListElement: items.map((x, i) => ({ '@type': 'ListItem', position: i + 1, url: x.url, name: x.name })) },
+        },
+        faqLd(hoyFaq(h).map((f) => ({ question: f.q, answer: f.a }))),
+        crumbsLd([
+          ['Qué hacer hoy', '/agenda/hoy'],
+          [title, path],
+        ]),
+      ],
+      ...(fuerte ? { listed: true } : { listed: false, noindex: true }),
+    };
+  });
+}
+
 /** Qué hacer en el mes actual y en el siguiente (/agenda/diciembre-2026), si hay actividades. */
 function monthPages(events: readonly AgendaEvent[], today: string): PageMeta[] {
   return monthsFor(today).flatMap<PageMeta>((ym) => {
@@ -764,6 +813,7 @@ export function seoPages(
     ...landingPages(events, today),
     ...monthPages(events, today),
     ...planPages(events, today),
+    ...hoyPages(events, today),
     ...presentCategories(events).map<PageMeta>((c) => {
       const list = events.filter((e) => e.category === c);
       return {
@@ -831,6 +881,18 @@ export function seoPages(
       title: seoTitle('¿Cuál hacemos?', SITE_NAME),
       description: 'Las opciones que te mandaron para salir en Buenos Aires: mirá cuál te tienta y votá en el chat del grupo.',
       type: 'website',
+      image: { path: VOTAR_OG, alt: '¿Cuál hacemos? Opciones para votar en el chat del grupo' },
+      jsonLd: [],
+      listed: false,
+      noindex: true,
+    },
+    {
+      path: '/salida-armada',
+      file: 'salida-armada.html',
+      title: seoTitle('Te armaron una salida', SITE_NAME),
+      description: 'Una salida en Buenos Aires con las paradas en orden, los minutos a pie entre una y otra y el recorrido en el mapa. Sumala a la tuya o pasala.',
+      type: 'website',
+      image: { path: SALIDA_ARMADA_OG, alt: 'Te armaron una salida: paradas en orden con el recorrido a pie' },
       jsonLd: [],
       listed: false,
       noindex: true,
@@ -1176,6 +1238,29 @@ export function llmsTxt(missions: readonly Mission[], events: readonly AgendaEve
           '',
         ]
       : []),
+    ...(Object.keys(PLACE_HOURS).some((id) => horarioDe(id))
+      ? [
+          '## Horarios confirmados en la fuente oficial',
+          '',
+          'Copiados de la página oficial de cada lugar, con fecha de lectura; vencen a los 45 días. Pueden cambiar: confirmar antes de ir.',
+          '',
+          Object.keys(PLACE_HOURS)
+            .flatMap((id) => {
+              const h = horarioDe(id);
+              const p = PLACES.find((x) => x.id === id);
+              if (!h || !p) return [];
+              return [`- [${p.name}](${absoluteUrl(placePath(id))})${h.que ? ` (${h.que.toLowerCase()})` : ''}: ${horarioFilas(h).map((f) => `${f.dias.toLowerCase()} ${f.horas.toLowerCase()}`).join('; ')}. Fuente: ${h.fuente} (leída ${h.verificado}).`];
+            })
+            .join('\n'),
+          '',
+        ]
+      : []),
+    '## Qué hacer hoy, barrio por barrio',
+    '',
+    `Se arma de nuevo cada día con la fecha de Buenos Aires: tres salidas de dos paradas (mañana, tarde y noche) a menos de 20 minutos a pie, una sin gastar y la agenda del día del barrio. Sin horarios garantizados: confirmar en la fuente de cada plan.`,
+    '',
+    HOY_BARRIOS.map((b) => `- [Qué hacer hoy en ${b}](${absoluteUrl(hoyPath(b))})`).join('\n'),
+    '',
     '## Barrios',
     '',
     Object.keys(BARRIO_INTROS)

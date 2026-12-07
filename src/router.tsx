@@ -147,6 +147,8 @@ export type Route =
   | { name: 'visit' }
   | { name: 'salida' }
   | { name: 'votar' }
+  | { name: 'salida-armada' }
+  | { name: 'hoy'; slug: string }
   | { name: 'creditos' }
   | { name: 'places'; id?: string; barrio?: string; tipo?: string }
   | { name: 'blog'; slug?: string; tag?: string }
@@ -167,6 +169,9 @@ export function matchRoute(path: string): Route {
   if (clean === '/de-visita') return { name: 'visit' };
   if (clean === '/arma-tu-salida') return { name: 'salida' };
   if (clean === '/votar') return { name: 'votar' };
+  if (clean === '/salida-armada') return { name: 'salida-armada' };
+  const hoy = /^\/hoy\/([a-z0-9-]+)$/.exec(clean);
+  if (hoy?.[1]) return { name: 'hoy', slug: hoy[1] };
   if (clean === '/creditos-fotos') return { name: 'creditos' };
   if (clean === '/buscar') return { name: 'search' };
   if (clean === '/mapa') return { name: 'map' };

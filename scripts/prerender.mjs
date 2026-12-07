@@ -15,13 +15,22 @@ const template = readFileSync(join(dist, 'index.html'), 'utf8');
 // CSS propio de las páginas que se bajan aparte: va en el HTML pre-armado para que la primera pintura ya tenga su
 // diseño (sin él, /escapadas se veía sin estilo y saltaba al llegar el CSS: CLS 0,1; medido el 06/12/2026).
 const assets = readdirSync(join(dist, 'assets'));
+const cssFiles = assets.filter((a) => a.endsWith('.css'));
+const byName = (chunk) => cssFiles.find((a) => a.startsWith(chunk));
+// MiSalida.css viaja en el trozo que Vite elija (hoy "resolve-"): se busca por un selector propio, no por el nombre.
+const bySelector = (selector) => cssFiles.find((a) => readFileSync(join(dist, 'assets', a), 'utf8').includes(selector));
+const SALIDA_CSS = bySelector('.hoy-franja');
 const PAGE_CSS = [
-  ['/escapadas', 'EscapadasPage-'],
-  ['/mapa', 'MapPage-'],
-  ['/guardadas', 'SavedPage-'],
-].map(([prefix, chunk]) => [prefix, assets.find((a) => a.startsWith(chunk) && a.endsWith('.css'))]);
+  ['/escapadas', byName('EscapadasPage-')],
+  ['/mapa', byName('MapPage-')],
+  ['/guardadas', byName('SavedPage-')],
+  // /hoy/<barrio>, /salida-armada y /votar (07/12/2026: sin esto /hoy/palermo saltaba, CLS 0,27).
+  ['/hoy/', SALIDA_CSS],
+  ['/salida-armada', SALIDA_CSS],
+  ['/votar', SALIDA_CSS],
+];
 const withPageCss = (html, path) => {
-  const css = PAGE_CSS.find(([prefix, file]) => file && (path === prefix || path.startsWith(`${prefix}/`)))?.[1];
+  const css = PAGE_CSS.find(([prefix, file]) => file && (path === prefix || path.startsWith(prefix.endsWith('/') ? prefix : `${prefix}/`)))?.[1];
   return css ? html.replace('</head>', `<link rel="stylesheet" crossorigin href="/assets/${css}">
 </head>`) : html;
 };
@@ -50,6 +59,18 @@ try {
 } catch (error) {
   console.warn(`og-finde: no se pudo dibujar (${error.message}); va la imagen general`);
   writeFileSync(join(dist, 'og', 'este-finde.png'), readFileSync(join(dist, 'og.png')));
+}
+// Vistas previas de /hoy/<barrio> (las salidas del día), /salida-armada y /votar. Si una falla, va la general.
+{
+  const { ogListaPng } = await import('./og-finde.mjs');
+  for (const [path, data] of server.hoyOgFiles(server.CURRENT_EVENTS, server.todayInBuenosAires())) {
+    try {
+      writeFileSync(join(dist, path.slice(1)), ogListaPng(data));
+    } catch (error) {
+      console.warn(`og ${path}: no se pudo dibujar (${error.message}); va la imagen general`);
+      writeFileSync(join(dist, path.slice(1)), readFileSync(join(dist, 'og.png')));
+    }
+  }
 }
 writeFileSync(join(dist, 'sitemap.xml'), server.sitemapXml(pages, today));
 writeFileSync(join(dist, 'robots.txt'), server.robotsTxt());

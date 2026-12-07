@@ -22,6 +22,12 @@ Código: src/analytics/analytics.ts (`trackEvent` y los atributos `data-ev` en l
 | `weather_pick` | Bloque "El plan según el clima" de la portada | content_type (chip, place, guide), item_id (lugar), label (calor, lluvia, lindo, frio) | |
 | `explore` | Tarjetas "Explorá Buenos Aires" (portada, Planes, Agenda, Lugares) | item_id (mapa, recorridos, test, mes), label (portada, planes, agenda, lugares) | |
 | `map_pick` | Link dentro de un pop-up del mapa (/mapa) | item_id (lugar o actividad), type (place o event) | |
+| `salida_toggle` | "+ Sumar a mi salida" (06/12/2026) | content_type (lugar/evento/escapada), item_id | |
+| `salida_open` | Abrió el panel "Mi salida" | label (cantidad de paradas) | |
+| `vote` | "Voto por esta" en /votar | content_type, item_id | sí |
+| `decisor`, `decisor_sumar`, `decisor_otra` | "Elegí por mí": pidió, sumó las dos, pidió otra | label (barrio o cualquiera) | |
+| `filter` | Interruptor "Abierto ahora" en /lugares | item_id (abierto_ahora) | |
+| `load_more` | "Mostrar más lugares" | label (lugares) | |
 
 ## Lo que tiene que hacer el dueño en GA (una vez, 5 minutos)
 
@@ -54,7 +60,7 @@ La regla está en `conversionDe` de `src/analytics/analytics.ts`; el píxel, en 
 
 | Conversión | Cuándo | Parámetros |
 |---|---|---|
-| `compartir_whatsapp` | `share` con `label = whatsapp` (botones de WhatsApp de planes, lugares, actividades, guías, test y recorridos) | `content_type`, `item_id` |
+| `compartir_whatsapp` | `share` con un `label` que contiene `whatsapp` (botones de planes, lugares, actividades, guías, test y recorridos; `whatsapp_barra` de la barra fija y `votar_whatsapp` de Mi salida, desde 06/12/2026) | `content_type`, `item_id` |
 | `guardar` | `save_plan` (plan, lugar o actividad a Guardadas) | `content_type`, `item_id` |
 | `agregar_pantalla_inicio` | `install_app` (aceptó el acceso directo) | — |
 

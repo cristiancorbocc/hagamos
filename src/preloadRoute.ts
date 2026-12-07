@@ -49,8 +49,18 @@ export async function preloadRoute(path: string): Promise<void> {
     case 'votar':
       ssrComponents.Votar = (await import('./pages/VotarPage')).VotarPage;
       return;
-    case 'agenda':
+    case 'salida-armada':
+      ssrComponents.SalidaArmada = (await import('./pages/SalidaArmadaPage')).SalidaArmadaPage;
+      return;
+    case 'hoy':
+      ssrComponents.Hoy = (await import('./pages/HoyPage')).HoyPage;
+      return;
     case 'landing':
+      // La agenda de hoy lleva además los links a "Qué hacer hoy" por barrio.
+      if (route.path === '/agenda/hoy' || route.path === '/hoy') ssrComponents.HoyLinks = (await import('./components/HoyBarriosLinks')).HoyBarriosLinks;
+      ssrComponents.Nearby = (await import('./pages/AgendaNearby')).AgendaNearby;
+      return;
+    case 'agenda':
     case 'category':
       ssrComponents.Nearby = (await import('./pages/AgendaNearby')).AgendaNearby;
       return;

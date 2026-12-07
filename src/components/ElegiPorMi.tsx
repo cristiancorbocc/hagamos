@@ -2,7 +2,7 @@ import { useState } from 'react';
 import './MiSalida.css';
 import type { Audience } from '../domain/types';
 import { decidir, decisorBarrios, type Decision } from '../salida/decisor';
-import { writeSalida, readSalida, sameStop, SALIDA_MAX } from '../salida/miSalida';
+import { addStops, SALIDA_MAX } from '../salida/miSalida';
 import { Link } from '../router';
 import { useAnnounce } from '../state/AppState';
 import { classify, loadClima, type ClimaKind } from '../weather/clima';
@@ -41,11 +41,9 @@ export function ElegiPorMi({ barrio: barrioInicial = null, gratis: gratisInicial
   };
 
   const sumarLasDos = (d: Decision) => {
-    const now = readSalida();
-    const nuevas = d.stops.map((s) => s.stop).filter((s) => !now.some((o) => sameStop(o, s)));
-    const next = [...now, ...nuevas].slice(0, SALIDA_MAX);
-    if (writeSalida(next)) announce(next.length < now.length + nuevas.length ? `Tu salida llegó a ${SALIDA_MAX} paradas: sumamos las que entraron.` : 'Sumamos las dos paradas a tu salida.');
-    else announce('Tu navegador no nos deja guardar la salida (¿modo incógnito?).');
+    const r = addStops(d.stops.map((s) => s.stop));
+    if (!r) announce('Tu navegador no nos deja guardar la salida (¿modo incógnito?).');
+    else announce(r.faltaron ? `Tu salida llegó a ${SALIDA_MAX} paradas: sumamos las que entraron.` : 'Sumamos las dos paradas a tu salida.');
   };
 
   return (

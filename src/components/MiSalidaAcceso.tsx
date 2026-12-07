@@ -1,4 +1,5 @@
-import { Suspense, lazy, useRef, useState } from 'react';
+import { Suspense, lazy, useEffect, useRef, useState } from 'react';
+import { ABRIR_SALIDA } from '../salida/miSalida';
 import { useMiSalida } from '../salida/useMiSalida';
 
 const LazyPanel = lazy(() => import('./MiSalidaPanel').then((m) => ({ default: m.MiSalidaPanel })));
@@ -12,6 +13,12 @@ export function MiSalidaAcceso() {
   const stops = useMiSalida();
   const [open, setOpen] = useState(false);
   const opener = useRef<HTMLButtonElement>(null);
+  // "Seguir con tu salida" de la portada (y cualquier otro botón) abre el mismo panel.
+  useEffect(() => {
+    const abrir = () => setOpen(true);
+    window.addEventListener(ABRIR_SALIDA, abrir);
+    return () => window.removeEventListener(ABRIR_SALIDA, abrir);
+  }, []);
   if (!stops.length && !open) return null;
   return (
     <>

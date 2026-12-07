@@ -39,6 +39,8 @@ const LazyPlanes = lazy(() => import('./pages/PlanesPage').then((m) => ({ defaul
 const LazyQuiz = lazy(() => import('./pages/QuizPage').then((m) => ({ default: m.QuizPage })));
 const LazyCredits = lazy(() => import('./pages/PlacesPage').then((m) => ({ default: m.PhotoCreditsPage })));
 const LazyVotar = lazy(() => import('./pages/VotarPage').then((m) => ({ default: m.VotarPage })));
+const LazySalidaArmada = lazy(() => import('./pages/SalidaArmadaPage').then((m) => ({ default: m.SalidaArmadaPage })));
+const LazyHoy = lazy(() => import('./pages/HoyPage').then((m) => ({ default: m.HoyPage })));
 const LazyBlog = lazy(() => import('./pages/BlogPage').then((m) => ({ default: m.BlogRoute })));
 
 function Routes() {
@@ -213,6 +215,22 @@ function RoutePage({ route }: { route: ReturnType<typeof matchRoute> }) {
       return (
         <Suspense fallback={<p role="status">Cargando…</p>}>
           <P />
+        </Suspense>
+      );
+    }
+    case 'salida-armada': {
+      const P = ssrComponents.SalidaArmada ?? LazySalidaArmada;
+      return (
+        <Suspense fallback={<p role="status">Cargando…</p>}>
+          <P />
+        </Suspense>
+      );
+    }
+    case 'hoy': {
+      const P = ssrComponents.Hoy ?? LazyHoy;
+      return (
+        <Suspense fallback={<p role="status">Cargando…</p>}>
+          <P key={route.slug} slug={route.slug} />
         </Suspense>
       );
     }

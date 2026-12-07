@@ -7,6 +7,8 @@ import { PageHeading } from '../components/PageHeading';
 import { PlaceCard, PlacePhoto } from '../components/PlaceCard';
 import { QuickActions } from '../components/QuickActions';
 import { SumarASalida } from '../components/SumarASalida';
+import { HorarioLugar } from '../components/HorarioLugar';
+import { horarioDe, horarioFilas } from '../places/horarios';
 import { guideShareUrl } from '../components/ShareGuide';
 import { AGENDA_EVENTS, agendaPath, displayTitle, filterEvents, formatDates, sortByNext } from '../events/agenda';
 import { todayInBuenosAires } from '../events/importer';
@@ -18,6 +20,7 @@ import { CombineNearby } from '../components/CombineNearby';
 import { nearbyCombos, placeCoords } from '../places/nearby';
 import { INTENCIONES, PLANES_PATH, planPath, planSets } from '../planes/planes';
 import { Link } from '../router';
+import { hoyPath, tieneHoy } from '../hoy/paths';
 import { NotFoundPage } from './NotFoundPage';
 
 const VERIFIED_FMT = new Intl.DateTimeFormat('es-AR', { day: 'numeric', month: 'long', year: 'numeric', timeZone: 'UTC' });
@@ -112,6 +115,22 @@ export function placeFaq(p: Place): Array<{ q: string; a: string }> {
         : 'Depende de la actividad o del día. No publicamos precios porque cambian: confirmalo en el sitio oficial antes de ir.',
     },
     ...(p.kids ? [{ q: `¿Se puede ir con chicos a ${p.name}?`, a: 'Sí: es uno de los lugares de nuestra guía pensados también para ir con chicos.' }] : []),
+    ...horarioFaq(p),
+  ];
+}
+
+/** Pregunta de horario solo con horario confirmado y vigente (respuesta directa para buscadores y asistentes). */
+function horarioFaq(p: Place): Array<{ q: string; a: string }> {
+  const h = horarioDe(p.id);
+  if (!h) return [];
+  const filas = horarioFilas(h)
+    .map((f) => `${f.dias.toLowerCase()}, ${f.horas === 'Cerrado' ? 'cerrado' : f.horas}`)
+    .join('; ');
+  return [
+    {
+      q: `¿Qué horario tiene ${p.name}?`,
+      a: `Según su fuente oficial, leída el ${verifiedLabel(h.verificado)}${h.que ? ` (${h.que.toLowerCase()})` : ''}: ${filas}.${h.feriados === 'abre' ? ' Abre los feriados.' : ''} Puede cambiar: confirmalo en la fuente antes de ir.`,
+    },
   ];
 }
 
@@ -188,6 +207,7 @@ function PlaceDetail({ place: p }: { place: Place }) {
         <BookmarkToggle kind="lugar" id={p.id} title={p.name} />
         <SumarASalida kind="lugar" id={p.id} title={p.name} />
       </p>
+      <HorarioLugar id={p.id} />
       <QuickActions watch={actionsRef} whatsappHref={`https://wa.me/?text=${encodeURIComponent(placeWhatsappText(p))}`} mapsHref={placeMapUrl(p)} title={p.name} type="place" id={p.id} />
       <p className="agenda-source">
         {p.verified && d?.source && (
@@ -237,13 +257,21 @@ export function barrioFaq(barrio: string): Array<{ q: string; a: string }> {
 /** Atajos a /planes/<barrio>-<intención> (solo los que existen en este build). */
 function PlanLinks({ barrio }: { barrio: string }) {
   const sets = planSets(AGENDA_EVENTS).filter((s) => s.barrio === barrio);
-  if (sets.length === 0) return null;
+  const hoy = tieneHoy(barrio);
+  if (sets.length === 0 && !hoy) return null;
   return (
     <nav className="barrio-links" aria-labelledby="planes-barrio">
       <h2 id="planes-barrio" className="section-title">
         Planes en {barrio} según el día
       </h2>
       <ul className="chip-row">
+        {hoy && (
+          <li>
+            <Link to={hoyPath(barrio)} className="btn btn--chip">
+              Qué hacer hoy en {barrio}
+            </Link>
+          </li>
+        )}
         {sets.map((s) => (
           <li key={s.intencion}>
             <Link to={planPath(barrio, s.intencion)} className="btn btn--chip">

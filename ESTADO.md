@@ -31,23 +31,22 @@ Horas de Buenos Aires (UTC−3).
 
 - **07/12/2026 · Mejora diaria:** revisión rotativa lote 1 (10 lugares con fuente oficial y `verified` 07/12); +8 lugares verificados (bares ocultos de Palermo y Núñez, vermutería de Villa del Parque, bodegón Los Bohemios): 275 lugares; 3 propuestas nuevas (#10 a #12) esperan "Aprobado". Pendiente: blog (guías de Navidad/Año Nuevo, prioridades #4 y #5), fotos de los 8 nuevos (hoy con placa), UX del día. Próximo paso: lote 2 de la revisión y más lugares con fuente (experiencias como paintball sin fuente reciente).
 
+- 07/12 (dueño: "avancemos" con las recomendaciones 2 a 5): **tercera ola**. 14 páginas **/hoy/<barrio>** (barrios
+  con 6+ lugares ubicados: 3 salidas de 2 paradas mañana/tarde/noche + una sin gastar, agenda del día, FAQ, imagen
+  propia por barrio en `/og/hoy-*.png`; se indexa si salen 2+ salidas); **/salida-armada?p=** (itinerario completo
+  para pasar por WhatsApp, noindex, imagen fija); **horarios confirmados** en la ficha (tabla + "Abierto ahora"),
+  FAQ, `openingHoursSpecification`, `/api` y `llms.txt` (6 cargados: MALBA, Museo Evita, Jardín Japonés, Pasión
+  Boquense, visitas del Colón, Parque de la Memoria); el decisor no propone lo que la fuente da cerrado;
+  **"Volver a tu salida"** en la portada; el sitio **hidrata** (`hydrateRoot`) en vez de rehacer la página
+  (18 páginas sin desfase, visitante nuevo y con salida guardada). GA4/Meta: todo WhatsApp (incluidos `votar_whatsapp`,
+  `whatsapp_barra`, `salida_whatsapp`) cuenta como `compartir_whatsapp`. Arreglo: links rotos de la agenda entre las 0
+  y las 03:30 (regla única `vigente()`). Recomendación 1 (canal/calendario semanal) descartada por ahora: el dueño no
+  quiere mandar comunicaciones todavía.
 - 07/12 (dueño: "el listado de todas las escapadas de un vistazo no genera valor"): **chau tabla "Todas las
-  escapadas, de un vistazo"** en `/escapadas` (las tarjetas y filtros ya lo dicen). La ficha conserva su comparativa
-  con las vecinas. De paso: la agenda solo lista planes con alguna función de hoy en adelante (`setAgendaData`), igual
-  que las fichas que se generan: Familia y la barra de categorías linkeaban a fichas que ya no existían.
-
-- 07/12: `DIAGNOSTICO_ARQUITECTURA.md` al día con el cierre del 06/12 (fotos 100% reales, listas de YouTube por
-  serie, pieza de reemplazo del after office, QA 80/80 y 12 flujos).
-
-- 06/12 (noche, dueño: "segunda ola"): **velocidad móvil, Mi salida, votar y Elegí por mí**. `/lugares` arranca con
-  24 tarjetas (de todas las zonas) + "Mostrar más" + índice liviano de las 267 fichas; créditos de fotos a
-  `/creditos-fotos`; el trozo de la ruta se precarga antes de montar (`src/preloadRoute.ts`: chau "Cargando…" y salto
-  del pie) y el CSS de /escapadas, /mapa y /guardadas va en el HTML. Lighthouse celular local en `/lugares`: TBT
-  ~300–970 → **121–202 ms (mediana 133)**, CLS 0,605 → **0**, rendimiento 45–65 → **88–95**; `/escapadas` CLS 0,605 → 0.
-  **Mi salida** (5 paradas en el navegador, panel con minutos a pie y recorrido en Maps), **/votar** ("¿Cuál hacemos?"
-  por WhatsApp, sin backend), **Elegí por mí** (portada y /planes), **Abierto ahora** (solo horarios confirmados +
-  calles), **Sin auto** en escapadas y pie "Sin foto todavía" en placas. El .ics ya existía. `qa:flujos` 12/12,
-  `qa:visual` 80/80.
+  escapadas, de un vistazo"** en `/escapadas`; la agenda solo lista planes con función de hoy en adelante
+  (`setAgendaData`). `DIAGNOSTICO_ARQUITECTURA.md` al día con el cierre del 06/12.
+- 06/12 (noche, "segunda ola"): `/lugares` de a 24 (TBT mediana 133 ms, CLS 0), precarga de la ruta, Mi salida,
+  /votar, Elegí por mí, Abierto ahora, Sin auto en escapadas, pie "Sin foto todavía".
 
 - 06/12 (22:45, dueño: "el perfil completo es nuestra vidriera editorial"): **armonía de feed y coherencia de
   perfil**. Familias de portada A/B/C alternadas (grilla 3×N), guardia que re-estiliza en vez de frenar
@@ -61,27 +60,16 @@ Horas de Buenos Aires (UTC−3).
   (lugar, sala o escapada) o de referencia de su categoría con "Foto ilustrativa" (pie discreto abajo), sin repetir
   en la misma pantalla (`src/photos/referencia.ts`, `PhotoScope`). 68 fotos nuevas en `public/fotos/pool/ref-*`.
   Antes: 95 de 266 actividades y 28 de 267 lugares con placa; ahora 0 (flujo `fotos-sin-repetir` de `qa:flujos`).
-- 06/12 (noche, dueño: "Sí, borralo y cambialo… para publicarlo el miércoles"): **baja del after office del domingo**
-  con la cola `content/social/borrar.json` (IG, FB y Threads; `publish.mjs` la procesa en cada turno, 3 intentos, sin
-  frenar el turno; lo borrado va a `borrados.json`). La pieza vieja lleva `"borrado"` y no entra al top 5 de YouTube.
-  El after office pasó al **miércoles 09/12 18:30** (`2026-12-09-7`): mapa táctico con los mismos 5 bares y capa gráfica
-  (no tienen foto libre), contexto "semana" con after office habilitado.
-  Reemplazo para esta noche: `2026-12-06-9` (horario del dueño 21:45, sale con el turno de las 22:00): finde XL, hoy
-  Las Cuartetas y el lunes Parque Chas y Barrio Rawson (paseos públicos, abiertos el no laborable).
+- 06/12 (noche): **baja del after office del domingo** con la cola `content/social/borrar.json` (IG, FB, Threads;
+  lo borrado va a `borrados.json`); el after office pasó al miércoles 09/12 18:30 (`2026-12-09-7`).
 - 06/12 (noche): **regla de 4 h en las cinco redes** (dueño: "Sí, aplicala"): una pieza con un evento que empieza en
   menos de 4 h (hora de Buenos Aires), es hoy sin hora o terminó no sale en ninguna red (queda anotada como
   `omitido` en `publicado/`); YouTube saltea lo de ayer que ya no llega y sube la siguiente. Al armar la cola
   (`validate.mjs`, desde la tanda del 08/12) se frena antes: cada evento tiene que empezar 4 h después del turno.
-- 06/12 (noche): **Motor de Contexto Calendario y Realidad Porteña** (dueño, tras el "after office del lunes"
-  publicado el domingo 6, víspera del lunes 7 no laborable y el martes 8 feriado). `content/feriados-ar.json` (2026 y
-  2027, Ley 27.399; trasladables 2027 sin decreto con `confirmado: false`) + `contexto-temporal.mjs` (día real ART,
-  franja, feriado, víspera, finde largo/XL, días libres, after office, clima CABA por hora, `mood_calendario` y ángulo)
-  + `seleccionar.mjs` (contexto por turno + candidatos filtrados; `--simular <pieza>` = dry-run de las 5 redes). El
-  radar guarda `<fecha>.clima.json`. `validate.mjs` (también al publicar) frena desde el 07/12: after office fuera de
-  día hábil, "mañana se labura" en víspera de feriado, "finde largo" inventado, lugares sin apertura confirmada en
-  feriado (`abreFeriado` con fuente; parques/paseos públicos gratis pasan) y aire libre con ≥60 % de lluvia; desde el
-  08/12 cada pieza lleva `"contexto"`. Las 2 piezas del lunes 7 se rehicieron (sin Ecoparque, Prohibido No Tocar ni
-  Temaikèn; Tortoni y Recoleta con fuente de apertura). Simulación: `reports/contexto-prueba/`.
+- 06/12 (noche): **Motor de Contexto Calendario y Realidad Porteña**: `content/feriados-ar.json` +
+  `contexto-temporal.mjs` + `seleccionar.mjs` (`--simular <pieza>`); `validate.mjs` frena after office fuera de día
+  hábil, vísperas mal dichas, lugares sin apertura confirmada en feriado y aire libre con lluvia (detalle en
+  `docs/REDES_PLAYBOOK.md` y DECISIONS).
 - 06/12 (noche): **guardián de UX/UI** (`guardian-ux`, 07:15) + `npm run qa:flujos` (9 recorridos con Playwright;
   `content/guardian/flujos.json`), sistema en `docs/UX_UI.md`. **Barra fija en el celular** en las fichas ("Mandar al
   grupo" y "Cómo llegar", GA4 `whatsapp_barra`/`barra`). Auditoría UX mobile-first: "← Volver" con filtros y scroll,
@@ -113,10 +101,12 @@ Horas de Buenos Aires (UTC−3).
 - Feriados 2027: falta el decreto de días no laborables turísticos y confirmar los 4 trasladables (`confirmado: false`).
 - 👤 Dueño (UX): ¿sacamos la etiqueta chica arriba del título de la portada ("Planes en Buenos Aires")? `impeccable`
   la marca como recurso a evitar.
-- **"Abierto ahora" arranca solo con calles y barrios** (`PASEO_CALLEJERO`, 11): `PLACE_HOURS` está vacío porque no
-  hay horarios verificados en la base. El curador tiene que cargar ~10 por día con fuente (skill `hagamos-lugares`).
-- Mirar el Lighthouse del CI después del deploy (local: /lugares 88–95, /agenda 88, /escapadas 90) y en GA4 los
-  eventos nuevos `salida_toggle`, `salida_open`, `share` con `label=votar_whatsapp`, `vote`, `decisor`.
+- **Horarios**: 6 confirmados (07/12). Las páginas de buenosaires.gob.ar (Bellas Artes, Larreta, Casa Gardel,
+  Botánico, Reserva, Planetario, Manzana de las Luces) dan 403 a robots y al navegador integrado: cargarlos a mano.
+  Curador: ~10 por día (skill `hagamos-lugares`). Vencen a los 45 días (primera tanda: 21/01/2027).
+- Mirar el Lighthouse del CI tras el deploy (local 07/12: portada 96 y TBT 93 ms con hidratación; /hoy/palermo 84–85,
+  TBT 436–517 ms, CLS 0: candidato a aliviar, el trozo de la página carga fotos, decisor y agenda) y en GA4 `salida_*`,
+  `vote`, `decisor*`, `share` con `salida_whatsapp`.
 - Ningún plan disponible se descarta (dueño, 06/12 noche): el Quality Gate solo saca lo terminado, repetido, con fuente caída, sin hora de inicio o a más de 4 h; el resto sale con aviso y el curador lo completa.
 - Muchas fichas de lugares no tienen `source` (47 de 267; 32 tampoco tienen fecha de verificación): a esas 32 no se
   les pueden afirmar atributos en redes hasta verificarlas. La foto del Parque Saavedra en Commons es del "Barrio Parque Saavedra": revisar que muestre el parque.

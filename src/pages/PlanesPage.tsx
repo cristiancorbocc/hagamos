@@ -10,6 +10,7 @@ import { BARRIO_INTROS } from '../places/details';
 import { barrioPath, placePath } from '../places/paths';
 import { INTENCIONES, INTENCION_IDS, PLANES_PATH, planCount, planFaq, planFromSlug, planPath, planSet, planSets, type PlanSet } from '../planes/planes';
 import { Link } from '../router';
+import { hoyPath, tieneHoy } from '../hoy/paths';
 import { NotFoundPage } from './NotFoundPage';
 
 function Faq({ items }: { items: Array<{ q: string; a: string }> }) {
@@ -91,6 +92,12 @@ function PlanDetail({ set: s, all }: { set: PlanSet; all: PlanSet[] }) {
           <>
             {' '}
             <Link to={barrioPath(barrioSlug(s.barrio))}>Todo sobre {s.barrio}</Link>.
+          </>
+        )}
+        {tieneHoy(s.barrio) && (
+          <>
+            {' '}
+            <Link to={hoyPath(s.barrio)}>Qué hacer hoy en {s.barrio}</Link>.
           </>
         )}
       </p>

@@ -9,7 +9,7 @@ Sitio estático: React 19 + Vite + TypeScript strict, prerenderizado. Sin backen
 
 ## Flujo de una página
 
-1. `src/main.tsx` hidrata; `src/entry-server.tsx` renderiza en el build (SSR).
+1. `src/main.tsx` precarga la ruta (`preloadRoute.ts`) y **hidrata** con `hydrateRoot` (si no coincide, rehace y marca `data-hidratacion`); `src/entry-server.tsx` renderiza en el build (SSR).
 2. `scripts/prerender.mjs` recorre todas las rutas → `dist/<ruta>/index.html` con `<title>`, meta, JSON-LD
    (`src/seo/`), más `sitemap.xml`, `llms.txt`, `llms-full.txt` y `/api/*.json`.
 3. Router propio, sin librerías: `src/router.tsx` (`matchRoute(path)` → `{ name, ... }`, `Link`, `useRouter`).
@@ -22,7 +22,7 @@ Sitio estático: React 19 + Vite + TypeScript strict, prerenderizado. Sin backen
 
 | Módulo | Qué | Claves |
 |---|---|---|
-| `src/events/agenda.ts` | Agenda | `AGENDA_EVENTS`, `filterEvents(events, when, today)`, `highlights`, `formatDates`, `agendaPath`, `parseWhen` (`?cuando=`, `?fecha=AAAA-MM-DD`) |
+| `src/events/agenda.ts` | Agenda | `AGENDA_EVENTS`, `vigente` (¿tiene página hoy? usarla en todo link a una actividad o categoría), `filterEvents(events, when, today)`, `highlights`, `formatDates`, `agendaPath`, `parseWhen` (`?cuando=`, `?fecha=AAAA-MM-DD`) |
 | `src/events/fechas.ts`, `month.ts` | Fechas especiales y páginas por mes | `fechasCercanas`, `monthPath` |
 | `src/events/importer.ts` | Fecha de hoy en BA | `todayInBuenosAires`, `addDays` |
 | `src/places/places.ts` | Lugares | `PLACES`, `PlaceKind`, `VOLATILE_KINDS` (se re-verifican seguido) |
@@ -32,7 +32,9 @@ Sitio estático: React 19 + Vite + TypeScript strict, prerenderizado. Sin backen
 | `src/blog/articulos/*.ts` | Guías | pasan `src/blog/quality.test.ts` |
 | `src/family`, `src/visit`, `src/weather` | Familia por edad, "de visita", clima | — |
 | `src/storage/` | "Guardadas" y "Mi finde" en localStorage | nunca datos personales |
-| `src/salida/` | "Mi salida" (5 paradas, `hagamos:salida`), /votar sin backend, "Elegí por mí" | `toggleStop`, `encodeVoto`/`decodeVoto`, `resolveStop`, `legs`, `decidir` |
+| `src/salida/` | "Mi salida" (5 paradas, `hagamos:salida`), /votar y /salida-armada sin backend, "Elegí por mí" | `toggleStop`, `addStops`, `encodeVoto`/`decodeVoto`, `salidaArmadaPath`, `resolveStop`, `legs`, `decidir` (`hasta` = ventana de la franja) |
+| `src/hoy/` | /hoy/<barrio> (barrios con 6+ lugares) e imágenes para compartir | `HOY_BARRIOS`, `hoyEn`, `hoyFaq`, `hoyOgFiles` |
+| `src/places/horarios.ts` | Horarios confirmados (ficha, JSON-LD, /api, llms.txt, "Abierto ahora", decisor) | `PLACE_HOURS`, `abiertoAhora`, `horarioDe`, `horarioFilas`, `openingHoursLd`, `esFeriado` |
 | `src/places/horarios.ts` | "Abierto ahora": solo horarios confirmados con fuente y calles | `abiertoAhora`, `PLACE_HOURS`, `PASEO_CALLEJERO` |
 | `src/domain/` | Tipos, etiquetas (`AUDIENCE_LABEL`) y recomendador determinístico | `SURPRISE_PREFERENCES` |
 

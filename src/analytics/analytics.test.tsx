@@ -182,6 +182,9 @@ describe('píxel de Meta y conversiones del dueño', () => {
       ['trackCustom', 'agregar_pantalla_inicio', {}],
     ]);
     expect(conversionDe('ticket_click', {})).toBeNull();
+    expect(conversionDe('share', { label: 'votar_whatsapp' })).toBe('compartir_whatsapp');
+    expect(conversionDe('share', { label: 'whatsapp_barra' })).toBe('compartir_whatsapp');
+    expect(conversionDe('share', { label: 'copiar' })).toBeNull();
   });
 });
 

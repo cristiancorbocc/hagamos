@@ -21,6 +21,9 @@ Checklist completo en `docs/AGENTES.md` → "Al sumar un lugar". Resumen:
    la fuente oficial, con `fuente` y `verificado`; vencen a los 45 días. Feriados: `feriados: 'abre'` solo si la
    fuente lo dice. Nunca se muestran en la tarjeta. Calles/barrios para caminar van en `PASEO_CALLEJERO` (no plazas
    ni parques enrejados). Meta: sumar 10 por día empezando por museos y lugares con más visitas.
+   Desde el 07/12 se ven en la ficha (tabla + "Abierto ahora"), en el JSON-LD, `/api` y `llms.txt`, y el decisor no
+   propone lo cerrado: copiar la franja exacta (`que` si es solo una parte: "Visitas guiadas"; `nota` si la fuente
+   avisa cambios). buenosaires.gob.ar da 403 a robots: esos se cargan a mano desde un navegador.
 10. `npm run check` + `npm run qa:visual`.
 
 Fuentes que sirven: sitio oficial, redes oficiales del lugar, Ciudad de Buenos Aires (Bares Notables), medios

@@ -45,7 +45,9 @@ actualización: 06/12/2026.
 13. **Mi salida**: el acceso flotante (`.salida-fab`) aparece solo con paradas, a la derecha, arriba de las pestañas y
     arriba de la barra fija cuando está; el panel es un `<dialog>` (hoja desde abajo en el celular) que se baja
     recién al abrirlo. Máximo 5 paradas; a votar van 2 a 4.
-14. **Presupuesto**: JS inicial ≤150 kB, CSS ≤11 kB gzip (`npm run size`). Lighthouse en celular: accesibilidad,
+14. **Horarios**: solo en la ficha y tal cual la fuente (tabla con días agrupados, link y fecha de lectura, "puede
+    cambiar"); el estado "Abierto ahora / Cerrado ahora" se calcula en el navegador. Nunca en tarjetas.
+15. **Presupuesto**: JS inicial ≤150 kB, CSS ≤11 kB gzip (`npm run size`). Lighthouse en celular: accesibilidad,
     buenas prácticas y SEO ≥95 (frena), velocidad ≥85 (avisa).
 
 ## Componentes (reusar antes de crear)
@@ -60,6 +62,10 @@ actualización: 06/12/2026.
 | `SumarASalida`, `MiSalidaAcceso`, `MiSalidaPanel` (`src/salida/`) | "+ Sumar a mi salida", acceso flotante y panel con caminata y votación |
 | `ElegiPorMi` | "Elegí por mí": 2 paradas cercanas para hoy (portada y /planes) |
 | `VotarPage` | /votar?p=…: "¿Cuál hacemos?" con "Voto por esta" por WhatsApp |
+| `Itinerario` | Paradas en orden con foto chica y minutos a pie (/hoy/<barrio>, /salida-armada) |
+| `HoyPage`, `HoyBarriosLinks` | "Qué hacer hoy en <barrio>" y los links desde /agenda/hoy |
+| `HorarioLugar` | Horario confirmado en la ficha (tabla + "Abierto ahora", fuente y fecha) |
+| `VolverASalida` | "Tenés una salida armada… Seguir / Empezar otra" en la portada |
 | `BackLink` (`router.tsx`) | "← Volver" con filtros y scroll |
 | `Breadcrumbs`, `PageHeading` | Migas y h1 con foco al navegar |
 | `ScrollRail`, chips `.btn--chip` con `aria-pressed`, `.select-pill`, `.switch-pill` | Filtros |
@@ -70,7 +76,7 @@ actualización: 06/12/2026.
 |---|---|---|---|
 | `npm run check` | Lint, tipos, tests (incluye `contrast.test.ts`, `volver.test.tsx`, `QuickActions.test.tsx`), build, peso | Cada push (CI) | Frena |
 | `npm run qa:visual` | 18 páginas × celular/compu × claro/oscuro: desbordes, consola, axe (contraste y más) | CI y robot 6:00 en producción (`content/guardian/visual.json`) | Frena en CI; avisa en producción |
-| `npm run qa:flujos` | 12 recorridos (06/12 noche: lugares de a 24 + Abierto ahora, escapadas sin auto, Mi salida → votar): volver con filtros y scroll, sin resultados con alternativas, limpiar filtros, filtro de escapadas, orden de acciones, barra fija (celular y compu), grillas 100% con foto sin repetir, objetivos táctiles | CI y robot 6:00 en producción (`content/guardian/flujos.json`) | Frena en CI; avisa en producción |
+| `npm run qa:flujos` | 14 recorridos (07/12: hidratación sin rehacer en 9 páginas, /hoy → salida armada → volver a tu salida; 06/12: lugares de a 24 + Abierto ahora, escapadas sin auto, Mi salida → votar): volver con filtros y scroll, sin resultados con alternativas, limpiar filtros, filtro de escapadas, orden de acciones, barra fija (celular y compu), grillas 100% con foto sin repetir, objetivos táctiles | CI y robot 6:00 en producción (`content/guardian/flujos.json`) | Frena en CI; avisa en producción |
 | Lighthouse (`lighthouserc.json`) | 6 páginas en celular | Cada push (CI) | Frena bajo 95 en a11y/SEO/buenas prácticas; avisa bajo 85 en velocidad |
 | Agente `guardian-ux` | Revisión a ojo de una superficie por día, puntaje /20, arreglos con test | Rutina diaria en la nube, 07:15 | Bitácora `content/ux/bitacora.md` |
 
@@ -78,6 +84,8 @@ Si se suma una página o un flujo nuevo al sitio, se suma a `scripts/qa-visual.m
 mismo cambio.
 
 ## Decisiones (lo último arriba)
+- 07/12/2026 (dueño: "avancemos"): /hoy/<barrio> con franjas, /salida-armada para pasar por WhatsApp, horario
+  confirmado en la ficha, "Volver a tu salida" en la portada e hidratación (`qa:flujos` revisa que no se rehaga).
 - 06/12/2026 (noche, dueño): segunda ola. /lugares de a 24 (TBT), Mi salida + votar por WhatsApp sin backend,
   Elegí por mí, "Abierto ahora" (solo horarios confirmados y calles), "Sin auto" en escapadas, pie de las placas.
 - 06/12/2026: 100% de tarjetas y fichas con foto real (dueño): exacta o de referencia por categoría sin repetir en

@@ -122,7 +122,9 @@ export type EventParams = Record<string, string | number | boolean | undefined>;
  * evento de siempre (share, save_plan, install_app), así los informes viejos no se cortan.
  */
 export function conversionDe(name: EventName, params: EventParams): Conversion | null {
-  if (name === 'share' && params.label === 'whatsapp') return 'compartir_whatsapp';
+  // Todo WhatsApp cuenta: el botón de cada ficha ("whatsapp"), el de la barra fija ("whatsapp_barra") y el de mandar a
+  // votar desde Mi salida ("votar_whatsapp", 06/12/2026).
+  if (name === 'share' && typeof params.label === 'string' && params.label.includes('whatsapp')) return 'compartir_whatsapp';
   if (name === 'save_plan') return 'guardar';
   if (name === 'install_app') return 'agregar_pantalla_inicio';
   return null;

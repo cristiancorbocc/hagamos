@@ -24,7 +24,15 @@ const path = (text, x, y, size, fill) => `<path fill="${fill}" d="${textPath(tex
 /** SVG de la imagen. `data` = findeOg(): { label, picks: [{ title, venue }] }. */
 export function ogFindeSvg({ label, picks }) {
   const rows = picks.length > 0 ? picks : [{ title: 'Toda la agenda del finde', venue: 'Teatro, música, ferias y paseos' }];
-  const top = picks.length > 0 ? 'Este finde, gratis' : 'Qué hacer este finde';
+  return ogListaSvg({ top: picks.length > 0 ? 'Este finde, gratis' : 'Qué hacer este finde', label, picks: rows });
+}
+
+/**
+ * La misma placa para otras páginas (06/12/2026): /hoy/<barrio>, /salida-armada y /votar. `data` = { top, label,
+ * picks: [{ title, venue }] } (hasta 3 filas), de src/hoy/og.ts.
+ */
+export function ogListaSvg({ top, label, picks }) {
+  const rows = picks.slice(0, 3);
   const items = rows
     .map((p, i) => {
       const y = 310 + i * 92;
@@ -46,4 +54,5 @@ export function ogFindeSvg({ label, picks }) {
 </svg>`;
 }
 
+export const ogListaPng = (data) => new Resvg(ogListaSvg(data), { fitTo: { mode: 'width', value: 1200 } }).render().asPng();
 export const ogFindePng = (data) => new Resvg(ogFindeSvg(data), { fitTo: { mode: 'width', value: 1200 } }).render().asPng();

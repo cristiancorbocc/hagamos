@@ -11,7 +11,7 @@ import { VENUE_COORDS, venueKey } from '../events/venueCoords';
 import type { Audience } from '../domain/types';
 import { INTENCIONES } from '../planes/planes';
 import { PLACE_COORDS } from '../places/coords';
-import { ahoraEnBA } from '../places/horarios';
+import { abiertoAhora, ahoraEnBA, esFeriado } from '../places/horarios';
 import { distanceKm, walkMinutes, type LatLng } from '../places/nearby';
 import { PLACES, groupOf, type Place, type PlaceGroup } from '../places/places';
 import type { ClimaKind } from '../weather/clima';
@@ -26,6 +26,8 @@ export interface DecisorInput {
   clima: ClimaKind | null;
   now: Date;
   seed: number;
+  /** Solo actividades que empiezan antes de esta hora ("14:00"): las franjas de /hoy/<barrio> no mezclan la noche con la mañana. */
+  hasta?: string;
 }
 
 export interface Decision {
@@ -36,6 +38,8 @@ export interface Decision {
 
 /** Hasta esta caminata entre las dos paradas (lo mismo que "Combinar con algo cerca", con algo de margen). */
 const MAX_MIN = 20;
+/** A menos de esto (en línea recta) es el mismo lugar: "Viva Frida" en el MALBA + el MALBA. */
+const MISMO_LUGAR_KM = 0.15;
 
 const VERBO: Record<PlaceGroup, string> = {
   comer: 'comer algo',
@@ -64,8 +68,10 @@ export function decisorBarrios(): string[] {
     .sort((a, b) => a.localeCompare(b, 'es'));
 }
 
-function placeOk(p: Place, i: DecisorInput, hora: string): boolean {
+function placeOk(p: Place, i: DecisorInput, hora: string, feriado: boolean): boolean {
   if (p.zone === 'Escapadas' || !PLACE_COORDS[p.id]) return false;
+  // Con horario confirmado en la fuente: si a esa hora está cerrado, no se propone.
+  if (abiertoAhora(p.id, i.now, feriado) === false) return false;
   if (i.gratis && !p.free) return false;
   if (i.audience === 'family' && !p.kids) return false;
   if (i.clima === 'lluvia' && !INTENCIONES.lluvia.place(p)) return false;
@@ -78,11 +84,11 @@ function placeOk(p: Place, i: DecisorInput, hora: string): boolean {
 }
 
 /** Hora de hoy de una actividad que todavía se alcanza ("21 h"); null si no hay hora o ya pasó. */
-function stillToday(e: AgendaEvent, today: string, hora: string): string | null {
+function stillToday(e: AgendaEvent, today: string, hora: string, hasta?: string): string | null {
   const info = timeOn(e, today);
   if (!info) return null;
-  if (info.kind === 'range') return info.to > hora ? timeLabel(info) : null;
-  const left = info.times.filter((t) => t >= hora);
+  if (info.kind === 'range') return info.to > hora && (!hasta || info.from < hasta) ? timeLabel(info) : null;
+  const left = info.times.filter((t) => t >= hora && (!hasta || t < hasta));
   return left.length ? timeLabel({ kind: 'times', times: left }) : null;
 }
 
@@ -106,13 +112,14 @@ interface Anchor {
 /** Arma la salida; null si con esos filtros no hay dos paradas cerca (la interfaz propone aflojar un filtro). */
 export function decidir(i: DecisorInput, events: readonly AgendaEvent[] = AGENDA_EVENTS): Decision | null {
   const today = todayInBuenosAires(i.now);
-  const { hhmm } = ahoraEnBA(i.now);
-  const places = PLACES.filter((p) => placeOk(p, i, hhmm));
+  const { hhmm, fecha } = ahoraEnBA(i.now);
+  const feriado = esFeriado(fecha);
+  const places = PLACES.filter((p) => placeOk(p, i, hhmm, feriado));
   const anchors: Anchor[] = [
     // Primero lo que pasa hoy: es lo que hace que "hoy" valga la pena.
     ...filterEvents(events, 'today', today)
       .filter((e) => eventOk(e, i) && sameBarrio(e.barrio, i.barrio))
-      .map((e) => ({ e, time: stillToday(e, today, hhmm) }))
+      .map((e) => ({ e, time: stillToday(e, today, hhmm, i.hasta) }))
       .filter((x) => x.time)
       .sort((a, b) => hash(`${a.e.id}${today}`) - hash(`${b.e.id}${today}`))
       .map(({ e, time }) => ({ stop: { k: 'evento' as const, id: e.id }, coords: eventCoords(e)!, group: null, time })),
@@ -127,7 +134,10 @@ export function decidir(i: DecisorInput, events: readonly AgendaEvent[] = AGENDA
     // Mejor si la segunda parada es de otro tipo (un museo y un café, no dos museos); si no hay, del mismo.
     const all = places
       .filter((p) => p.id !== a.stop.id)
-      .map((p) => ({ p, minutes: walkMinutes(distanceKm(a.coords, PLACE_COORDS[p.id]!)) }))
+      .map((p) => ({ p, km: distanceKm(a.coords, PLACE_COORDS[p.id]!) }))
+      // Una actividad y la sala donde pasa son la misma salida: la segunda parada tiene que ser otro lugar.
+      .filter((x) => a.stop.k !== 'evento' || x.km >= MISMO_LUGAR_KM)
+      .map(({ p, km }) => ({ p, minutes: walkMinutes(km) }))
       .filter((x) => x.minutes <= MAX_MIN)
       .sort((x, y) => x.minutes - y.minutes || x.p.id.localeCompare(y.p.id));
     const otros = all.filter((x) => groupOf(x.p.kind) !== a.group);

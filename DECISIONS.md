@@ -1,5 +1,23 @@
 # DECISIONS — MVP local HAGAMOS (2026-11-10)
 
+## Tercera ola: /hoy por barrio, salida armada, horarios confirmados e hidratación (07/12/2026, dueño: "avancemos")
+
+- La recomendación 1 (canal de WhatsApp / calendario semanal) **queda afuera**: el dueño no quiere mandar
+  comunicaciones todavía.
+- **/hoy/<barrio>** solo en barrios con 6+ lugares ubicados (14): menos sería contenido flaco. Franjas con ventana
+  (una actividad de la noche no entra a la mañana). Se indexa solo si ese día salen 2+ salidas.
+- **/salida-armada?p=** es noindex (cada link es de una persona); la versión indexable son las páginas /hoy.
+- **Horarios**: se muestran en la ficha tal cual la fuente, con link y fecha ("puede cambiar: confirmalo"); nunca en
+  tarjetas ni redes. Feriado sin dato en la fuente = "no sabemos".
+- **Hidratación** (`hydrateRoot`): si algo no coincide, React rehace la parte como antes y marca
+  `data-hidratacion="recuperada"` (lo revisa `qa:flujos`).
+- Píxel de Meta y GA4: ya estaban en todas las páginas (desde el `Layout`); se corrigió que los WhatsApp de la barra
+  fija y de Mi salida no contaban como conversión.
+- **Actividad vigente = una sola regla** (`vigente()` en `src/events/agenda.ts`: dentro de la ventana y con alguna
+  función por delante). La usan el build (`CURRENT_EVENTS`), las pestañas de categorías y "Para chicos en la ciudad".
+  Antes, entre las 0 y la importación de las 03:30, quedaban links a actividades y categorías sin página (el control
+  de SEO frenaba el deploy).
+
 ## Segunda ola: velocidad móvil, Mi salida, votar por WhatsApp y Elegí por mí (06/12/2026, noche, dueño)
 
 - **/lugares de a 24** (deuda §8): 24 tarjetas en el HTML inicial repartidas entre las zonas (primero las que tienen

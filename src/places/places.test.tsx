@@ -6,7 +6,7 @@ import type { AgendaEvent } from '../events/importer';
 import { barrioOf, barrioSlug, zoneOfBarrio } from '../events/zones';
 import { AgendaPage } from '../pages/AgendaPage';
 import { PAGE_SIZE, PhotoCreditsPage, PlacesPage, shareBudget } from '../pages/PlacesPage';
-import { PASEO_CALLEJERO } from './horarios';
+import { abiertoAhora, PASEO_CALLEJERO } from './horarios';
 import { RouterProvider, matchRoute } from '../router';
 import { seoPages } from '../seo/meta';
 import { PLACES_COUNT } from './count';
@@ -185,17 +185,21 @@ describe('página de lugares', () => {
   it('"Abierto ahora": solo horarios confirmados y calles, con aviso', async () => {
     const user = userEvent.setup();
     window.history.replaceState({}, '', '/lugares');
-    // Martes 08/12/2026, 15 h en Buenos Aires.
+    // Martes 15/12/2026, 15 h en Buenos Aires.
+    const at = new Date('2026-12-15T18:00:00Z');
     render(
       <RouterProvider>
-        <PlacesPage now={new Date('2026-12-08T18:00:00Z')} />
+        <PlacesPage now={at} />
       </RouterProvider>,
     );
     await user.click(screen.getByRole('switch', { name: 'Abierto ahora' }));
     expect(window.location.search).toBe('?abierto=1');
     const names = screen.getAllByRole('article').map((a) => a.textContent ?? '');
     expect(names.length).toBeGreaterThan(0);
-    for (const n of names) expect(PLACES.some((p) => PASEO_CALLEJERO.includes(p.id) && n.includes(p.name))).toBe(true);
+    // Solo calles o lugares que según su fuente están abiertos a esa hora (el MALBA cierra los martes).
+    for (const n of names) expect(PLACES.some((p) => (PASEO_CALLEJERO.includes(p.id) || abiertoAhora(p.id, at) === true) && n.includes(p.name))).toBe(true);
+    expect(names.some((n) => n.includes('MALBA'))).toBe(false);
+    expect(names.some((n) => n.includes('Jardín Japonés'))).toBe(true);
     expect(screen.getByText(/horario confirmado en su fuente oficial/)).toBeInTheDocument();
   });
 

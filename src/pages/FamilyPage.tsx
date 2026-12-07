@@ -3,7 +3,7 @@ import { PageHeading } from '../components/PageHeading';
 import { AGE_BANDS } from '../domain/labels';
 import { SURPRISE_PREFERENCES } from '../domain/recommender';
 import type { AgeBand } from '../domain/types';
-import { AGENDA_EVENTS, agendaPath, displayTitle, formatDates, sortByNext } from '../events/agenda';
+import { AGENDA_EVENTS, agendaPath, displayTitle, formatDates, sortByNext, vigente } from '../events/agenda';
 import { categoryPath } from '../events/categories';
 import { todayInBuenosAires, type AgendaEvent } from '../events/importer';
 import { AGE_INFO, FAMILY_FAQ, FAMILY_PATH, agePath, familyPlans } from '../family/family';
@@ -26,7 +26,7 @@ export function FamilyPage({ age, events = AGENDA_EVENTS, now }: FamilyPageProps
   const { navigate } = useRouter();
   const today = todayInBuenosAires(now ?? new Date());
   const kidsEvents = sortByNext(
-    events.filter((e) => e.category === 'Infantil' && e.end >= today),
+    events.filter((e) => e.category === 'Infantil' && vigente(e, today)),
     today,
   );
 

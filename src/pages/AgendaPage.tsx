@@ -28,6 +28,7 @@ import {
   nextDate,
   parseWhen,
   sortByNext,
+  vigente,
   whenQuery,
   type When,
 } from '../events/agenda';
@@ -105,6 +106,7 @@ interface AgendaPageProps {
 
 // “Lugares para ir en …” (trae la lista de lugares): se baja aparte, solo cuando se elige una zona.
 const LazyNearby = lazy(() => import('./AgendaNearby').then((m) => ({ default: m.AgendaNearby })));
+const LazyHoyLinks = lazy(() => import('../components/HoyBarriosLinks').then((m) => ({ default: m.HoyBarriosLinks })));
 
 export function AgendaPage({ events = AGENDA_EVENTS, now, fixedCategory, landing }: AgendaPageProps) {
   const today = todayInBuenosAires(now ?? new Date());
@@ -168,7 +170,8 @@ export function AgendaPage({ events = AGENDA_EVENTS, now, fixedCategory, landing
     navigate(`${path}?${whenQuery(when)}`);
   };
 
-  const categories = presentCategories(events);
+  // Solo categorías con página propia hoy (mismo criterio que el build).
+  const categories = presentCategories(events.filter((e) => vigente(e, today)));
   const zones = ZONES.filter((z) => scoped.some((e) => zoneOf(e) === z));
   const days = calendarDays(scoped, today);
   // Buscar un nombre mira los 90 días: quien busca “Godot” quiere saber cuándo hay, no si hay hoy.
@@ -248,6 +251,7 @@ export function AgendaPage({ events = AGENDA_EVENTS, now, fixedCategory, landing
   const pickedZone = (pickedBarrio ? zoneOfBarrio(pickedBarrio) : zone === 'all' ? null : (zone as Zone)) ?? null;
   const whereLabel = pickedBarrio ?? (pickedZone ? pickedZone : '');
   const Nearby = ssrComponents.Nearby ?? LazyNearby;
+  const HoyLinks = ssrComponents.HoyLinks ?? LazyHoyLinks;
 
   const clearFilters = () => {
     setOnlyFree(false);
@@ -537,6 +541,13 @@ export function AgendaPage({ events = AGENDA_EVENTS, now, fixedCategory, landing
       {pickedZone && (
         <Suspense fallback={null}>
           <Nearby zone={pickedZone} barrio={pickedBarrio} label={whereLabel} />
+        </Suspense>
+      )}
+
+      {/* "Qué hacer hoy" barrio por barrio (06/12/2026): solo en la agenda de hoy, sin filtro de zona. */}
+      {landing?.when === 'today' && !landing.zone && !landing.free && (
+        <Suspense fallback={null}>
+          <HoyLinks />
         </Suspense>
       )}
 

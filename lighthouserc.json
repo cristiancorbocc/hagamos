@@ -8,6 +8,7 @@
         "http://localhost/lugares.html",
         "http://localhost/lugares/tipo/pizzerias.html",
         "http://localhost/lugares/teatro-colon.html",
+        "http://localhost/hoy/palermo.html",
         "http://localhost/en/places/teatro-colon.html"
       ],
       "numberOfRuns": 1,

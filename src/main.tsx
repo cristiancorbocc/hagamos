@@ -1,5 +1,5 @@
 import { StrictMode } from 'react';
-import { createRoot } from 'react-dom/client';
+import { createRoot, hydrateRoot } from 'react-dom/client';
 import { App } from './App';
 import { listenForInstallPrompt, registerServiceWorker } from './pwa';
 import { reloadOnce } from './staleChunk';
@@ -21,10 +21,23 @@ if (root) {
   // monta cuando llega. Mientras tanto se ve el HTML pre-renderizado, que ya trae todo el contenido.
   // La página de esta ruta, si se baja aparte, también se trae antes de montar (sin "Cargando…" ni salto: ver preloadRoute).
   void Promise.allSettled([import('./events/agendaData'), preloadRoute(window.location.pathname)]).finally(() => {
-    createRoot(root).render(
+    const app = (
       <StrictMode>
         <App />
-      </StrictMode>,
+      </StrictMode>
     );
+    // Hidratación (07/12/2026, recomendación 5): React reusa el HTML pre-armado en vez de rehacerlo, así el celular
+    // trabaja menos al abrir. Si algo no coincide (lo guardado en este navegador, una fecha que cambió desde el build),
+    // React arma esa parte de cero como antes: la página se ve igual y queda la marca para qa-flujos.
+    if (root.hasChildNodes()) {
+      hydrateRoot(root, app, {
+        onRecoverableError: (error) => {
+          document.documentElement.dataset.hidratacion = 'recuperada';
+          if (import.meta.env.DEV) console.warn('Hidratación recuperada:', error);
+        },
+      });
+    } else {
+      createRoot(root).render(app);
+    }
   });
 }

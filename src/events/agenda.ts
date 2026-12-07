@@ -2,7 +2,7 @@
 // content/curated-events.json (agenda investigada y verificada), y filtros por momento.
 
 import { SITE_URL } from '../config/site';
-import { addDays, decodeEntities, dedupeEvents, fromIso, todayInBuenosAires, validateEvent, type AgendaEvent } from './importer';
+import { addDays, decodeEntities, dedupeEvents, fromIso, inWindow, todayInBuenosAires, validateEvent, type AgendaEvent } from './importer';
 
 export type AgendaFilter = 'today' | 'weekend' | 'week' | 'all';
 /** Cuándo: un atajo (hoy, finde, 7 días, todo) o un día puntual elegido en el calendario (AAAA-MM-DD). */
@@ -285,3 +285,10 @@ export function mapsUrl(e: Pick<AgendaEvent, 'lat' | 'lng' | 'address' | 'venue'
   const q = e.lat !== null && e.lng !== null ? `${e.lat},${e.lng}` : `${e.venue} ${e.address}, Ciudad de Buenos Aires`;
   return `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(q)}`;
 }
+
+/**
+ * ¿Tiene página propia hoy? Dentro de la ventana y con alguna función por delante (una obra de sábados que termina el
+ * martes ya no). Es el mismo criterio que usa el build para generar las páginas de la agenda: todo link a una actividad
+ * o a una categoría tiene que pasar por acá (07/12/2026: entre las 0 y la importación de las 03:30 quedaban links rotos).
+ */
+export const vigente = (e: AgendaEvent, today: string) => inWindow(e, today) && occursBetween(e, today, e.end);

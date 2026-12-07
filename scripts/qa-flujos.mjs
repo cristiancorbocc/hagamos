@@ -263,6 +263,37 @@ const FLUJOS = [
     },
   },
   {
+    id: 'hidratacion',
+    nombre: 'El navegador reusa el HTML pre-armado (sin rehacer la página) en las páginas principales',
+    async run(page, origin) {
+      const rehechas = [];
+      for (const path of ['/', '/agenda', '/agenda/hoy', '/lugares', '/lugares/malba', '/hoy/palermo', '/escapadas', '/planes', '/blog']) {
+        await open(page, origin, path);
+        if (await page.evaluate(() => document.documentElement.dataset.hidratacion === 'recuperada')) rehechas.push(path);
+      }
+      check(rehechas.length === 0, `el HTML pre-armado no coincide y React rehace: ${rehechas.join(', ')}`);
+    },
+  },
+  {
+    id: 'hoy-y-salida-armada',
+    nombre: 'Qué hacer hoy en un barrio: franjas, sumar a mi salida y la salida armada que llega por WhatsApp',
+    async run(page, origin) {
+      await open(page, origin, '/hoy/palermo');
+      const franjas = page.locator('.hoy-franja');
+      check((await franjas.count()) >= 2, '/hoy/palermo tiene menos de 2 salidas');
+      const wa = await franjas.nth(0).getByRole('link', { name: /Mandar por WhatsApp/ }).getAttribute('href');
+      const link = /https:\/\/www\.chehagamos\.com(\/salida-armada\?p=[^&\s]+)/.exec(decodeURIComponent(wa ?? ''));
+      check(link, `el WhatsApp no trae el link de la salida armada (${wa})`);
+      await franjas.nth(0).getByRole('button', { name: 'Sumar a mi salida' }).click();
+      await page.locator('.salida-fab').waitFor({ timeout: 5_000 });
+      check((await page.locator('.salida-fab').textContent()).includes('2'), 'no se sumaron las dos paradas');
+      await open(page, origin, link[1]);
+      check((await page.locator('.salida-armada .salida-lista > li').count()) === 2, 'la salida armada no muestra las 2 paradas');
+      await open(page, origin, '/');
+      check((await page.getByRole('button', { name: 'Seguir con tu salida' }).count()) === 1, 'la portada no ofrece volver a la salida');
+    },
+  },
+  {
     id: 'objetivos-tactiles',
     nombre: 'Nada tocable de menos de 24 px en el celular',
     async run(page, origin) {

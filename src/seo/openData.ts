@@ -9,6 +9,7 @@ import type { Mission } from '../domain/types';
 import { agendaPath, displayTitle } from '../events/agenda';
 import type { AgendaEvent } from '../events/importer';
 import { PLACE_DETAILS } from '../places/details';
+import { horarioDe, openingHoursLd } from '../places/horarios';
 import { PLACES, PLACES_PATH, placeMapUrl, placePhotoSrc } from '../places/places';
 
 export const OPEN_DATA_PATH = '/api';
@@ -56,6 +57,8 @@ export function openDataFiles(missions: readonly Mission[], events: readonly Age
       directions: placeMapUrl(p),
       photo: p.photo === false || p.photoIllustrative ? null : abs(placePhotoSrc(p.id)),
       ...(p.verified ? { verified: p.verified, verifiedWith: PLACE_DETAILS[p.id]?.source } : {}),
+      // Horario solo si está confirmado en la fuente oficial y vigente (formato schema.org, con fuente y fecha).
+      ...(horarioDe(p.id) ? { openingHours: { specification: openingHoursLd(horarioDe(p.id)!), source: horarioDe(p.id)!.fuente, checked: horarioDe(p.id)!.verificado, ...(horarioDe(p.id)!.que ? { scope: horarioDe(p.id)!.que } : {}) } } : {}),
     })),
   };
   const planes = {

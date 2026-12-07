@@ -1,6 +1,5 @@
 import { useEffect, useMemo, useState, useTransition } from 'react';
-import FERIADOS from '../../content/feriados-ar.json';
-import { abiertoAhora, ahoraEnBA, conHorarioConocido, PASEO_CALLEJERO } from '../places/horarios';
+import { abiertoAhora, ahoraEnBA, conHorarioConocido, esFeriado, PASEO_CALLEJERO } from '../places/horarios';
 import { PHOTO_CREDITS_PATH, placePath } from '../places/paths';
 import { ESCAPADAS } from '../escapadas/escapadas';
 import { ESCAPADA_PHOTOS } from '../escapadas/photos';
@@ -64,7 +63,6 @@ export function shareBudget(sizes: readonly number[], budget: number): number[] 
   return out;
 }
 
-const esFeriado = (fecha: string) => (FERIADOS.dias as ReadonlyArray<{ fecha: string }>).some((d) => d.fecha === fecha);
 
 /** Guía de lugares para ir cuando quieras, por zona. */
 export function PlacesPage({ now }: { now?: Date } = {}) {
