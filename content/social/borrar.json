@@ -1,6 +1,34 @@
 [
-  { "red": "instagram", "id": "18091823966303550", "stem": "2026-12-06-8", "motivo": "dueño 06/12: after office del lunes publicado el domingo víspera de finde XL (lunes 7 no laborable, martes 8 feriado)" },
-  { "red": "instagram", "id": "18118576586028153", "stem": "2026-12-06-8", "motivo": "historia de la misma pieza" },
-  { "red": "facebook", "id": "1468784441446568", "stem": "2026-12-06-8", "motivo": "dueño 06/12: after office del lunes publicado el domingo víspera de finde XL" },
-  { "red": "threads", "id": "18122316719091999", "stem": "2026-12-06-8", "motivo": "dueño 06/12: after office del lunes publicado el domingo víspera de finde XL" }
+  {
+    "red": "instagram",
+    "id": "18091823966303550",
+    "stem": "2026-12-06-8",
+    "motivo": "dueño 06/12: after office del lunes publicado el domingo víspera de finde XL (lunes 7 no laborable, martes 8 feriado)",
+    "intentos": 1,
+    "error": "Unsupported delete request. Object with ID '18091823966303550' does not exist, cannot be loaded due to missing permissions, or does not support this operation. Please read the Graph API documentation "
+  },
+  {
+    "red": "instagram",
+    "id": "18118576586028153",
+    "stem": "2026-12-06-8",
+    "motivo": "historia de la misma pieza",
+    "intentos": 1,
+    "error": "Unsupported delete request. Object with ID '18118576586028153' does not exist, cannot be loaded due to missing permissions, or does not support this operation. Please read the Graph API documentation "
+  },
+  {
+    "red": "facebook",
+    "id": "1468784441446568",
+    "stem": "2026-12-06-8",
+    "motivo": "dueño 06/12: after office del lunes publicado el domingo víspera de finde XL",
+    "intentos": 1,
+    "error": "Unsupported delete request. Object with ID '1468784441446568' does not exist, cannot be loaded due to missing permissions, or does not support this operation. Please read the Graph API documentation a"
+  },
+  {
+    "red": "threads",
+    "id": "18122316719091999",
+    "stem": "2026-12-06-8",
+    "motivo": "dueño 06/12: after office del lunes publicado el domingo víspera de finde XL",
+    "intentos": 1,
+    "error": "Application does not have permission for this action"
+  }
 ]
