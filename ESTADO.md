@@ -29,6 +29,11 @@ Horas de Buenos Aires (UTC−3).
 
 ## Cambios recientes (lo último arriba)
 
+- 06/12 (noche, dueño: "Sí, borralo y cambialo… para publicarlo el miércoles"): **baja del after office del domingo**
+  con la cola `content/social/borrar.json` (IG, FB y Threads; `publish.mjs` la procesa en cada turno, 3 intentos, sin
+  frenar el turno; lo borrado va a `borrados.json`). La pieza vieja lleva `"borrado"` y no entra al top 5 de YouTube.
+  El after office pasó al **miércoles 09/12 18:30** (`2026-12-09-7`): mapa táctico con los mismos 5 bares y capa gráfica
+  (no tienen foto libre), contexto "semana" con after office habilitado.
 - 06/12 (noche): **regla de 4 h en las cinco redes** (dueño: "Sí, aplicala"): una pieza con un evento que empieza en
   menos de 4 h (hora de Buenos Aires), es hoy sin hora o terminó no sale en ninguna red (queda anotada como
   `omitido` en `publicado/`); YouTube saltea lo de ayer que ya no llega y sube la siguiente. Al armar la cola
@@ -62,8 +67,9 @@ Horas de Buenos Aires (UTC−3).
 
 ## Pendiente
 
-- 👤 Dueño: la pieza "5 bares para el after office del lunes" (06/12 20:30) ya salió en IG, FB, TikTok, YouTube y
-  Threads. ¿La borramos de las redes? (borrar es irreversible: no lo hago sin tu OK).
+- 07/12: mirar en `content/social/borrados.json` que el robot de las 22:00 del 06/12 haya borrado el after office en
+  IG (reel + historia), FB y Threads. Si Instagram rechaza el DELETE (API nueva de dic. 2025), queda con `noBorrado`
+  y hay que borrarlo a mano. 👤 TikTok fue a la bandeja de borradores: si lo publicaste a mano, borralo desde la app de TikTok.
 - Feriados 2027: falta el decreto de días no laborables turísticos y confirmar los 4 trasladables (`confirmado: false`).
 - 👤 Dueño (UX): ¿sacamos la etiqueta chica arriba del título de la portada ("Planes en Buenos Aires")? `impeccable`
   la marca como recurso a evitar.

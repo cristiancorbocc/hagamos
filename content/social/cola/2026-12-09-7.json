@@ -1,0 +1,129 @@
+{
+  "date": "2026-12-09",
+  "publishAt": "18:30",
+  "pillar": "Salir",
+  "formatoEditorial": "mapa-barrio",
+  "motor": {
+    "modo": "explotacion"
+  },
+  "barrio": "Palermo",
+  "estilo": "noche",
+  "link": "https://www.chehagamos.com/lugares/tipo/coctelerias",
+  "sources": [
+    "src/places/details.ts#acuario-bar",
+    "src/places/details.ts#uptown",
+    "src/places/details.ts#victor-audio-bar",
+    "src/places/details.ts#la-fuerza",
+    "src/places/details.ts#tres-monos"
+  ],
+  "experimento": {
+    "hipotesis": "El after office publicado el mismo día hábil, a la salida del trabajo, se guarda y se comparte más que publicado el domingo.",
+    "cambio": "Mismo after office del domingo 06/12 (borrado por caer en víspera de finde XL), movido al miércoles 09/12 a las 18:30 como mapa táctico."
+  },
+  "slides": [
+    {
+      "kind": "cover",
+      "title": "¿Otra vez el bar de siempre? Cortá el miércoles acá",
+      "subtitle": "5 barras para el after office de hoy"
+    },
+    {
+      "kind": "item",
+      "title": "Acuario Bar",
+      "lines": [
+        "Edificio Bonet, Paraguay y Suipacha.",
+        "Vinos argentinos, aperitivos y highballs."
+      ],
+      "grafico": true,
+      "lugar": "acuario-bar",
+      "barrio": "Retiro"
+    },
+    {
+      "kind": "item",
+      "title": "Uptown & The Bronx",
+      "lines": [
+        "Se entra por una boca de subte.",
+        "Reservá antes: suele haber espera."
+      ],
+      "grafico": true,
+      "lugar": "uptown",
+      "barrio": "Palermo",
+      "evitar": "Ir sin reserva"
+    },
+    {
+      "kind": "item",
+      "title": "Victor Audio Bar",
+      "lines": [
+        "Bar de escucha: la música manda.",
+        "Para charlar bajo, no para gritar."
+      ],
+      "grafico": true,
+      "lugar": "victor-audio-bar",
+      "barrio": "Palermo"
+    },
+    {
+      "kind": "item",
+      "title": "La Fuerza",
+      "lines": [
+        "Vermut propio con uvas de Mendoza.",
+        "Pedilo con soda y algo para picar."
+      ],
+      "grafico": true,
+      "lugar": "la-fuerza",
+      "barrio": "Chacarita"
+    },
+    {
+      "kind": "item",
+      "title": "Tres Monos",
+      "lines": [
+        "Barra chica con destilados argentinos.",
+        "Llegá temprano: se llena rápido."
+      ],
+      "grafico": true,
+      "lugar": "tres-monos",
+      "barrio": "Palermo"
+    },
+    {
+      "kind": "closing",
+      "title": "Guardalo para la salida del laburo",
+      "subtitle": "Todas las coctelerías en chehagamos.com"
+    }
+  ],
+  "instagram": {
+    "format": "carousel",
+    "caption": "¿Otra vez el bar de siempre? Cortá el miércoles con cinco barras para el after office.\n\nAcuario Bar (Retiro): vinos argentinos, aperitivos y highballs en el Edificio Bonet.\nUptown & The Bronx (Palermo): se entra por una boca de subte; reservá antes.\nVictor Audio Bar (Palermo): bar de escucha, para charlar bajo.\nLa Fuerza (Chacarita): vermut propio con uvas de Mendoza.\nTres Monos (Palermo): destilados argentinos; llegá temprano.\n\n¿A cuál vas hoy? Guardalo. Todas las coctelerías en chehagamos.com (link en la bio).\n\n#buenosaires #afteroffice",
+    "alt": [
+      "Portada: ¿otra vez el bar de siempre? Cortá el miércoles acá.",
+      "Acuario Bar, Retiro.",
+      "Uptown & The Bronx, Palermo.",
+      "Victor Audio Bar, Palermo.",
+      "La Fuerza, Chacarita.",
+      "Tres Monos, Palermo.",
+      "Cierre: todas las coctelerías en chehagamos.com."
+    ]
+  },
+  "tiktok": {
+    "format": "video",
+    "title": "After office del miércoles: 5 barras en Buenos Aires",
+    "caption": "Acuario Bar, Uptown & The Bronx, Victor Audio Bar, La Fuerza y Tres Monos. ¿A cuál vas hoy? Más en chehagamos.com #buenosaires #afteroffice"
+  },
+  "youtube": {
+    "title": "After office del miércoles: 5 barras en Buenos Aires #Shorts",
+    "description": "Acuario Bar (Retiro), Uptown & The Bronx, Victor Audio Bar y Tres Monos (Palermo) y La Fuerza (Chacarita). Todas las coctelerías: https://www.chehagamos.com/lugares/tipo/coctelerias\n\n#buenosaires #afteroffice"
+  },
+  "facebook": {
+    "text": "¿Otra vez el bar de siempre? Cortá el miércoles con cinco barras para el after office.\n\nAcuario Bar (Retiro), Uptown & The Bronx (Palermo), Victor Audio Bar (Palermo), La Fuerza (Chacarita) y Tres Monos (Palermo).\n\n¿A cuál vas hoy? Todas las coctelerías: https://www.chehagamos.com/lugares/tipo/coctelerias"
+  },
+  "contexto": {
+    "dia_semana": "miércoles",
+    "franja": "tarde",
+    "es_feriado": false,
+    "vispera_feriado": false,
+    "finde_largo": false,
+    "finde_xl": false,
+    "dias_libres_restantes": 0,
+    "after_office_ok": true,
+    "clima_caba": null,
+    "mood_calendario": "semana",
+    "angulo": "Día hábil: planes cortos después del trabajo (after office desde las 18) o algo distinto para cortar la semana."
+  }
+}
