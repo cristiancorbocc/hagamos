@@ -1,0 +1,139 @@
+{
+ "date": "2026-12-07",
+ "publishAt": "18:30",
+ "pillar": "Plan para mañana",
+ "estilo": "noche",
+ "link": "https://www.chehagamos.com/agenda/tba-kjfp2c",
+ "sources": [
+  "content/events.json#tba-kjfp2c",
+  "content/events.json#tba-1sfzhlm",
+  "content/events.json#tba-1thay0d",
+  "https://turismo.buenosaires.gob.ar/es/otros-establecimientos/tranvia-historico-de-caballito?QHS2026",
+  "https://turismo.buenosaires.gob.ar/es/article/visita-guiada-recoleta-de-los-or%C3%ADgenes-la-aristocracia?QHS2026",
+  "https://www.laruralticket.com.ar/event/hotwheels"
+ ],
+ "contexto": {
+  "dia_semana": "lunes",
+  "franja": "tarde",
+  "es_feriado": true,
+  "vispera_feriado": true,
+  "finde_largo": true,
+  "finde_xl": true,
+  "dias_libres_restantes": 1,
+  "after_office_ok": false,
+  "clima_caba": {
+   "hora": "18:00",
+   "temp": 24.3,
+   "lluvia": 12,
+   "tormenta": false,
+   "resumen": null
+  },
+  "mood_calendario": "finde-xl",
+  "angulo": "Finde XL (sábado 5/12 al martes 8/12): todavía quedan 1 día libre (martes). Planes para exprimirlos en Baires o una escapada; hoy también es día libre.",
+  "serie": "finde-en-caba"
+ },
+ "portada": {
+  "familia": "C",
+  "variante": "contraste-noche"
+ },
+ "experimento": {
+  "hipotesis": "Un video con 3 planes para el feriado de mañana, publicado la noche anterior cuando se decide, se guarda más que un plan para hoy.",
+  "cambio": "Plantilla lista con paradas como puerta que se abre (sin fotos) para el martes feriado, con cierre \"guardalo para mañana\", a las 18:30"
+ },
+ "slides": [
+  {
+   "kind": "cover",
+   "title": "Mañana es feriado: 3 planes",
+   "subtitle": "Guardalo para el martes",
+   "photo": "/lugares/jardin-botanico.webp",
+   "credit": "Foto: Felipe Restrepo Acosta / Wikimedia Commons (CC BY-SA 4.0)"
+  },
+  {
+   "kind": "closing",
+   "title": "Guardalo para mañana",
+   "subtitle": "Más planes en chehagamos.com"
+  }
+ ],
+ "remotion": {
+  "plantilla": "lista",
+  "look": {
+   "paleta": "noche",
+   "titulo": "contorno",
+   "transicion": "flash"
+  },
+  "gancho": {
+   "etiqueta": "Martes feriado",
+   "lineas": [
+    "3 planes para",
+    "mañana feriado"
+   ],
+   "remate": [
+    "¿Cuál se",
+    "anota?"
+   ],
+   "fotos": [
+    {
+     "id": "pexels-33583570",
+     "foco": "50% 50%"
+    },
+    {
+     "id": "pexels-7858371",
+     "foco": "50% 50%"
+    }
+   ]
+  },
+  "paradas": [
+   {
+    "antes": "Un viaje en el tiempo en",
+    "nombre": "Tranvía histórico",
+    "barrio": "Caballito",
+    "fecha": "2026-12-08",
+    "abreFeriado": "https://turismo.buenosaires.gob.ar/es/otros-establecimientos/tranvia-historico-de-caballito?QHS2026",
+    "fotos": []
+   },
+   {
+    "antes": "Visita guiada desde La Biela:",
+    "nombre": "Recoleta a pie",
+    "barrio": "Recoleta",
+    "fecha": "2026-12-08",
+    "abreFeriado": "https://turismo.buenosaires.gob.ar/es/article/visita-guiada-recoleta-de-los-or%C3%ADgenes-la-aristocracia?QHS2026",
+    "fotos": []
+   },
+   {
+    "antes": "Último día en La Rural:",
+    "nombre": "Hot Wheels City",
+    "barrio": "Palermo",
+    "fecha": "2026-12-08",
+    "abreFeriado": "https://www.laruralticket.com.ar/event/hotwheels",
+    "fotos": []
+   }
+  ],
+  "cierre": {
+   "lineas": [
+    "Guardalo",
+    "para mañana"
+   ],
+   "sitio": "chehagamos.com"
+  }
+ },
+ "instagram": {
+  "format": "reel",
+  "caption": "Mañana martes es feriado: 3 planes con fecha en Buenos Aires.\n\n🚋 Tranvía histórico, en Caballito: recorrés el barrio a bordo de un tranvía de época (se suspende por lluvia)\n🚶 Visita guiada por Recoleta, desde La Biela: de los orígenes del barrio al cementerio\n🏎️ Hot Wheels City Experience, en La Rural (Palermo): mañana es el último día\n\nConfirmá días y horarios en la fuente. ¿Cuál se anota? Guardalo para mañana y mandáselo al grupo.\n\nMás planes en chehagamos.com (link en la bio).\n\n#buenosaires #feriado #quehacerenbuenosaires #planes",
+  "alt": [
+   "Invernadero del Jardín Botánico, con el título: Mañana es feriado, 3 planes.",
+   "Cierre: guardalo para mañana. Más planes en chehagamos.com."
+  ]
+ },
+ "tiktok": {
+  "format": "video",
+  "title": "3 planes para el feriado de mañana martes en Buenos Aires",
+  "caption": "Mañana es feriado: Tranvía histórico en Caballito, visita guiada por Recoleta y Hot Wheels City (último día). ¿Cuál se anota? Guardalo. Más en chehagamos.com #buenosaires #feriado #quehacerenbuenosaires"
+ },
+ "youtube": {
+  "title": "Qué hacer el feriado del 8 de diciembre en Buenos Aires: 3 planes #Shorts",
+  "description": "Tres planes para el feriado del martes 8 de diciembre en Buenos Aires: el Tranvía histórico de Caballito, la visita guiada por Recoleta desde La Biela y Hot Wheels City Experience en La Rural. Más: https://www.chehagamos.com/agenda/tba-kjfp2c\n\n#buenosaires #feriado"
+ },
+ "facebook": {
+  "text": "Mañana martes es feriado: 3 planes con fecha en Buenos Aires. El Tranvía histórico de Caballito, la visita guiada por Recoleta desde La Biela y Hot Wheels City Experience en La Rural (último día). Confirmá días y horarios en la fuente. ¿Cuál se anota? Más: https://www.chehagamos.com/agenda/tba-kjfp2c"
+ }
+}
