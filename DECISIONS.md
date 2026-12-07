@@ -746,3 +746,20 @@ Pedido del dueño: más profundidad en la investigación de planes y escapadas a
 - Humanizar sin SSML propio (edge-tts gratis no lo acepta): prosodia por perfil + micro-variación frase a frase de
   ritmo (±1–3 %), tono (±1–2 Hz, el gancho no) y pausas (±40–80 ms dentro de 0,45–0,65 s / 0,28–0,42 s). Lo demás
   sale del guion: muletillas porteñas ("mirá", "ojo"), oraciones de largo alternado y una pregunta retórica.
+## Redes: Motor de Contexto Calendario y Realidad Porteña (06/12/2026, noche)
+- Disparador: el domingo 6/12 a las 20:30 salió "5 bares para el after office del lunes" cuando el lunes 7 era día no
+  laborable (puente) y el martes 8 feriado (finde XL de 4 días). Pedido del dueño: chequeo obligatorio de calendario
+  argentino y clima antes de elegir o escribir cualquier pieza, en las cinco redes.
+- Calendario local `content/feriados-ar.json` (Ley 27.399). Los días no laborables con fines turísticos cuentan como
+  libres para redes (el sector privado decide, pero el público vive un finde largo). 2027: inamovibles confirmados;
+  los trasladables, calculados con la regla de la ley y marcados `confirmado: false` hasta el decreto.
+- After office: solo lunes a viernes hábiles y si ni ese día ni el siguiente son feriado (literal del dueño; por eso la
+  víspera de un feriado tampoco lleva after office).
+- Feriado: si no está confirmado que un lugar abre, se descarta. Pasan sin fuente solo los parques, paseos y miradores
+  públicos y gratis (un parque con entrada y días fijos, como el Ecoparque, necesita fuente). El sitio no guarda
+  horarios (regla de la casa), así que la confirmación va por pieza: `"abreFeriado": "<url>"`.
+- El "gate" pedido es `scripts/social/validate.mjs` (el de redes; `scripts/security/gate.mjs` es el de seguridad).
+  Bloquea al validar y al publicar (`publish.mjs`); "regenerar" lo hace la rutina de redes reescribiendo con el ángulo
+  del turno, porque el sitio y los robots no usan IA. Rige desde el 07/12 para no romper la cola ya publicada.
+- `seleccionar.mjs` no existía: la selección estaba repartida entre radar, grilla y `anti-turista --lugares`. Ahora es
+  el paso que inyecta el contexto (y su `"contexto"` es obligatorio en la pieza desde el 08/12).

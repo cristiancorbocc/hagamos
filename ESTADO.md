@@ -33,92 +33,38 @@ Horas de Buenos Aires (UTC−3).
   menos de 4 h (hora de Buenos Aires), es hoy sin hora o terminó no sale en ninguna red (queda anotada como
   `omitido` en `publicado/`); YouTube saltea lo de ayer que ya no llega y sube la siguiente. Al armar la cola
   (`validate.mjs`, desde la tanda del 08/12) se frena antes: cada evento tiene que empezar 4 h después del turno.
-
-- 06/12 (noche, dueño: "si hay que automatizar, avancemos"): **guardián de UX/UI** (`.claude/agents/guardian-ux.md`,
-  rutina diaria 07:15) + **`npm run qa:flujos`** (8 recorridos de UX con Playwright; frena en CI y corre en producción
-  en el robot de las 06:00 → `content/guardian/flujos.json`). Sistema documentado en `docs/UX_UI.md`; bitácora
-  `content/ux/bitacora.md`. La revisión de diseño sale de la mejora diaria y del guardián del sitio. QA con puerto
-  libre al azar (otra `vite preview` abierta respondía con un sitio viejo).
-  Rutina en la nube `trig_01HVHxKLDDiFHBTuCGz282xc` (10:15 UTC); el paso 5b de la mejora diaria ahora solo revisa
-  lo que construye ese día. **CI arreglado**: estaba rojo desde la mañana porque `voz-respirada.test.ts` importa
-  `remotion/scripts/render.mjs` y Vite quería resolver `@remotion/*` (no se instala en CI); ahora import con `@vite-ignore`.
-- 06/12 (noche, dueño: "Sí, agregala"): **barra fija en el celular** en las fichas de actividad, lugar y escapada
-  (`src/components/QuickActions.tsx`): "Mandar al grupo" y "Cómo llegar" arriba de las pestañas, solo cuando el botón
-  de WhatsApp de la ficha no se ve entero; en la compu no aparece. Se mide aparte en GA4 (`share` con
-  `label=whatsapp_barra`, `directions_click` con `label=barra`).
-- 06/12 (noche): **voz evolutiva** (dueño: "ese es el estándar… no quiero que el cierre sea siempre el mismo; que
-  vayas aprendiendo e iterando, humanizando la voz"). `content/social/voz_registro.json` + `voz-evolutiva.mjs`: 5
-  cierres (el aprobado "innovar" ALWAYS_ON + 4 en prueba) y 3 perfiles de voz (aprobada, charla, entusiasta) con
-  micro-variación frase a frase de ritmo, tono y pausas. `video.mjs` elige por pieza (sin repetir el cierre del turno
-  anterior), la placa final dice lo mismo que la voz, el sello guarda `vozCierre`/`vozPerfil`; `analyze-learnings`
-  los mide y los lunes `evolve-formats` gradúa o archiva. El estándar rige para todos los formatos (prueba de duelo:
-  `reports/redes-editorial-prueba/test-reel-duelo.mp4`). Versus con voz: portada solo etiqueta y la A del duelo
-  ya no queda debajo del karaoke.
-- 06/12 (noche): **plantilla de video APROBADA** (`ESTILO_NUEVO_APROBADO = true`, rige desde la tanda del 08/12):
-  Elena principal (Tomás 20 % por sorteo fijo), gancho con "¿"/"¡" de un tirón a +9 %/+6 Hz/+10 %, golpe en el
-  cuadro 0, portada solo etiqueta barrio · momento, Remotion con los tokens de la web (`marca-check.mjs`), voz ≠ placa,
-  cada atributo verificado en la ficha (`guion-verificado.mjs`), prosodia por frase y música en composé, voz respirada
-  por bloques, anti-turista y ninguna parada sin foto. Referencia: `reports/redes-editorial-prueba/test-reel-final.mp4`.
-- 06/12 (noche): **Threads como 5.ª red, texto primero** (`scripts/social/threads.mjs`, llamado desde `publish.mjs`
-  en los 8 turnos): gancho + hasta 3 planes + cierre con link medido (`utm_source=threads`), ≤480 caracteres; texto
-  propio opcional en la cola (`threads.text|gancho|cierre|evento|skip`). Regla dura de **4 h** (hora de Buenos Aires:
-  si un evento de la agenda nombrado en la publicación empieza en menos de 4 h, es hoy sin hora o terminó, no sale en
-  Threads), **sin repetir** la misma URL en 7 días (`content/social/threads-historial.json`), texto controlado con
-  los patrones de secretos de `gate.mjs` + links solo a chehagamos.com, sin "app", precios ni marketing.
-  `THREADS_MODE=text|video` (video solo si existe el .mp4). Token renovado cada 7 días (`th_refresh_token`) y guardado
-  por `redes.yml` con `GH_SECRETS_TOKEN`. Sin secretos se saltea limpio. Prueba:
-  `node scripts/social/threads.mjs dry-run [stem] --ahora AAAA-MM-DDTHH:MM`. El dueño creó el perfil de la marca
-  (threads.com/@chehagamos), habilitó la API en la App de Meta y cargó los secretos el 06/12 a la noche; Threads solo
-  publica la pieza de su turno (hasta 60 min tarde, nunca lo atrasado del día). **Primer post real: 06/12 20:43** (threads.com/@chehagamos/post/DgoD-FIILIw). Publica en `/me`: `THREADS_USER_ID` ya no se usa. En la web: Threads en el pie y en
-  `sameAs`; las redes pasaron a una fila de 5 botones de 44 px (ícono + nombre, "@chehagamos" una sola vez).
-- 06/12 (noche): **auditoría y mejora UX/UI mobile-first** (skill `impeccable`): "← Volver" y el botón Atrás
-  vuelven a la lista **con los filtros** (`?zona=`, `?gratis=`, `?fecha=`, `?q=`) **y al mismo lugar del scroll**
-  (`BackLink` y `takeRestoreY` en `src/router.tsx`); filtro de Escapadas en la URL (`?tipo=dia`); agenda sin
-  resultados con "Para no quedarte sin plan" (4 actividades próximas); Lugares con "Limpiar filtros" en un toque;
-  ficha de actividad con las acciones apenas después de los datos (WhatsApp → Cómo llegar → Ver fuente oficial →
-  Guardar → Agendar); "cuándo" de las tarjetas en acento; token `--surface-muted` (el fondo de foto era gris claro en
-  modo oscuro); avisos con tinte en lugar de barra lateral; contraste AA en el número del filtro activo de Escapadas.
-  Texto falso corregido en 9 lugares: la agenda se actualiza todos los días (no "lunes, miércoles y viernes").
-  Test nuevo `src/test/volver.test.tsx`. QA visual 72/72; Lighthouse local: a11y, buenas prácticas y SEO 100, CLS 0,
-  velocidad 65–82 en esta compu (avisa bajo 85, no frena).
-- 06/12 (noche): SEO/GEO diario con estándar máximo: analista SEO/GEO todos los días (antes cada 48 h); `scripts/check-seo.mjs` en `npm run check` (título, descripción, canonical, un h1, duplicados, links rotos, sitemap; avisos de huérfanas y contenido corto en `content/seo/auditoria.md`); 52 páginas huérfanas → 0 (el mes enlaza todas sus actividades y fechas especiales, /ideas enlaza todas las ideas); fuera del build las actividades sin funciones por delante. Todo el sistema documentado en `docs/SEO_GEO.md`.
-- 06/12: **seguridad, Firecrawl, impeccable y watch** (detalle en `DECISIONS.md`): historial (433 commits) y
-  workflows sin secretos ni riesgos; `buscadores.yml` → `contents: read`; `gate.mjs` frena workflows sin permisos y
-  claves de Firecrawl (`--historial` recorre git). El dueño dejó Actions en "Read" y `GH_SECRETS_TOKEN` fine-grained.
-  Firecrawl (API REST, sin MCP) como plan B de los curadores, con la clave en `.env.local`, GitHub y entorno Default.
-  `impeccable` solo texto. `watch`: revisión manual de videos **locales** (no baja links), nunca en workflows.
-- 06/12: tráfico orgánico y retención: 37 landings `/planes/<barrio>-<intención>` (gratis, lluvia, con chicos, de noche; solo con 4+ planes) + índice `/planes`; fecha real en título y h1 de hoy/finde/gratis y atajos `/hoy`, `/finde`, `/gratis`; 10 quick wins de Search Console (títulos de actividades "en Sala: fechas y horarios", 8 lugares, 3 guías; detalle en `content/seo/prioridades.md`); `llms.txt` con agenda del finde, planes, barrios y escapadas; tablas comparativas en escapadas y "De un vistazo" en 12 guías; botón "Mandar al grupo por WhatsApp" con nombre, barrio, precio/GRATIS, horario y link; "Combinar con algo cerca" (≤15 min a pie) en lugares y actividades.
-- 06/12: la prueba de curaduría pasó al sitio: 3 actividades en la agenda (Proa "Industria", Lamisovski Trío y
-  "El prisionero de Zenda" en el Recoleta), 5 escapadas nuevas (Ciervo de los Pantanos, Gualeguaychú y su carnaval,
-  Rosario, Colón, Morea y la Fiesta del Lechón; ya son 18) y 3 lugares (Smart Plaza Parque Patricios, Patio de los
-  Lecheros, Museo Saavedra). Los eventos de fuera de la Ciudad van como actividad de su escapada, sin tocar el formato.
-  El test de escapadas ahora acepta hasta la latitud de Colón (-32). Fotos de Commons revisadas a mano: Morea queda
-  con placa (la única "Morea" de Commons era Moreda de Aller, en España).
-- 06/12 (noche): **8 escapadas nuevas, ya son 26**: La Plata, San Isidro, Escobar (Temaikèn + Jardín Japonés), Monte, Mercedes, Baradero, Punta Indio y Victoria (E. R.). Todas pasan el gate con Nominatim + OSRM; fotos de Commons revisadas. Punta Indio y Victoria solo con medios 2026 (sitio oficial caído): re-verificar.
-- 06/12: **curaduría 100% autónoma**: planes y escapadas se publican solos si pasan el Quality Gate (fuente activa, sin vencer, con hora de inicio, ≤4 h con Nominatim + OSRM, sin duplicados); solo se descarta lo grave y el resto sale con aviso (ver 06/12 noche). `agenda-semanal.yml` → `agenda-diaria.yml` a las 03:30 ART. Motor de crecimiento, gastos, permisos y credenciales siguen con aprobación del dueño.
-- 06/12 (noche): **motor de formatos evolutivo 70/20/10** en lugar de la rotación fija de 6. Registro vivo
-  `content/social/formatos_activos.json` (ALWAYS_ON: duelo, mapa-barrio, micro-itinerario; TESTING: anti-plan, zoom,
-  clima; 0 pruebas). La grilla (`formatos-editoriales.mjs`) da formato y modo por turno: 70 % explotación por score,
-  20 % iteración de un parámetro, 10 % exploración de formatos en prueba (máx. 3 pruebas). `analyze-learnings.mjs`
-  carga pruebas/score y el índice promedio en LEARNINGS.md; `evolve-formats.mjs` (lunes, semanal.yml) gradúa con +15 %
-  sobre el promedio, archiva con motivo y, si quedan menos de 2 en prueba, deja `content/social/formatos-pedido-id.md`
-  para que la rutina de redes de Claude haga I+D con WebSearch y cargue 1 formato nuevo (`--agregar`). Manda desde la
-  tanda del 08/12; la cola armada hasta el 07/12 no se tocó.
-- 06/12: curaduría en 4 capas (`docs/PROTOCOLO_CURADURIA.md`): fuentes semilla en `content/fuentes-curaduria.json`
-  (51), barrios rotativos, nicho, escapadas validadas con `scripts/escapada-ruta.mjs` (OSRM, más de 240 min afuera;
-  bandas día/finde), cuota 40/40/20, filtro de 4 datos (fuente, ubicación y viaje, días/horario; el costo no es requisito)
-  y deduplicación. Ya están en `curador-agenda` y `curador-escapadas`. Prueba en borrador:
-  `content/curaduria/prueba-2026-12-06.md` (los 10 planes pasan, más el Museo Saavedra; Tandil, Mar de Ajó y
-  El Palmar quedan afuera por OSRM). Dominios "oficiales" tomados por spam: San Martín, Gualeguaychú turismo, Usina.
-- 06/12: **redes a nivel editorial** (desde el 08/12): manual de voz en `.agents/brand-profile.md` + `voz-editorial.mjs`,
-  ningún visual repetido en 45 días (`visual_history.json`), capa gráfica propia en Remotion y placas, plantilla
-  `ruta`, B-roll atmosférico y loop `analyze-learnings.mjs` → `content/social/datos/LEARNINGS.md`.
-- 06/12: Actions al mínimo: `buscadores.yml` solo diario (sin push ni espera de 4 min), `ci.yml` ignora `content/**` y `*.md`, `redes.yml` de 32 a 8 cron (uno de respaldo por turno, 23 min después; el Worker dispara a horario). Estimado: de ~6.000 a ~1.500 min/mes.
-- 06/12: limpieza aprobada por el dueño: borradas copias viejas de skills, prompts, plantillas, propuestas descartadas y scripts sin uso (incluido Pollinations); paquete v1.4 movido a `docs/paquete-v1.4/` y roadmaps a `docs/archivo/`. Falta actualizar `ba-visual-director` (menciona `generate_image.py`).
-- 06/12: 12 lugares nuevos (speakeasies, bodegones, restaurantes por barrio) y 5 páginas de barrio nuevas.
+- 06/12 (noche): **Motor de Contexto Calendario y Realidad Porteña** (dueño, tras el "after office del lunes"
+  publicado el domingo 6, víspera del lunes 7 no laborable y el martes 8 feriado). `content/feriados-ar.json` (2026 y
+  2027, Ley 27.399; trasladables 2027 sin decreto con `confirmado: false`) + `contexto-temporal.mjs` (día real ART,
+  franja, feriado, víspera, finde largo/XL, días libres, after office, clima CABA por hora, `mood_calendario` y ángulo)
+  + `seleccionar.mjs` (contexto por turno + candidatos filtrados; `--simular <pieza>` = dry-run de las 5 redes). El
+  radar guarda `<fecha>.clima.json`. `validate.mjs` (también al publicar) frena desde el 07/12: after office fuera de
+  día hábil, "mañana se labura" en víspera de feriado, "finde largo" inventado, lugares sin apertura confirmada en
+  feriado (`abreFeriado` con fuente; parques/paseos públicos gratis pasan) y aire libre con ≥60 % de lluvia; desde el
+  08/12 cada pieza lleva `"contexto"`. Las 2 piezas del lunes 7 se rehicieron (sin Ecoparque, Prohibido No Tocar ni
+  Temaikèn; Tortoni y Recoleta con fuente de apertura). Simulación: `reports/contexto-prueba/`.
+- 06/12 (noche): **guardián de UX/UI** (`guardian-ux`, 07:15) + `npm run qa:flujos` (8 recorridos con Playwright;
+  `content/guardian/flujos.json`), sistema en `docs/UX_UI.md`. **Barra fija en el celular** en las fichas ("Mandar al
+  grupo" y "Cómo llegar", GA4 `whatsapp_barra`/`barra`). Auditoría UX mobile-first: "← Volver" con filtros y scroll,
+  filtros en la URL, contraste AA, QA visual 72/72.
+- 06/12 (noche): **redes**: plantilla de video APROBADA (`ESTILO_NUEVO_APROBADO = true` desde el 08/12; referencia
+  `reports/redes-editorial-prueba/test-reel-final.mp4`) y **voz evolutiva** (`voz_registro.json`: cierres y perfiles
+  que rotan y aprenden; estándar en todos los formatos, duelo de prueba `test-reel-duelo.mp4`). **Threads como 5.ª red**
+  (`threads.mjs`: texto + link medido, regla de 4 h, sin repetir URL en 7 días; primer post 06/12 20:43). **Motor de
+  formatos 70/20/10** (`formatos_activos.json`, `evolve-formats.mjs` los lunes). Redes editoriales desde el 08/12
+  (voz adulta, 45 días sin repetir visuales, LEARNINGS).
+- 06/12: **SEO/GEO diario** (`check-seo.mjs` en el check, 0 huérfanas, `docs/SEO_GEO.md`), 37 landings `/planes`,
+  fecha real en hoy/finde/gratis, `llms.txt` ampliado, "Combinar con algo cerca".
+- 06/12: **curaduría 100% autónoma** con Quality Gate (solo se descarta lo grave; el resto sale con aviso), protocolo
+  en 4 capas (`docs/PROTOCOLO_CURADURIA.md`), 26 escapadas, agenda diaria 03:30.
+- 06/12: seguridad (historial y workflows sin secretos, Firecrawl como plan B), Actions al mínimo (~1.500 min/mes),
+  limpieza de archivos viejos, 12 lugares y 5 páginas de barrio nuevas.
 
 ## Pendiente
 
+- 👤 Dueño: la pieza "5 bares para el after office del lunes" (06/12 20:30) ya salió en IG, FB, TikTok, YouTube y
+  Threads. ¿La borramos de las redes? (borrar es irreversible: no lo hago sin tu OK).
+- Feriados 2027: falta el decreto de días no laborables turísticos y confirmar los 4 trasladables (`confirmado: false`).
 - 👤 Dueño (UX): ¿sacamos la etiqueta chica arriba del título de la portada ("Planes en Buenos Aires")? `impeccable`
   la marca como recurso a evitar.
 - Velocidad (Lighthouse celular): TBT 400–730 ms en local; mirar el número de CI. Si queda bajo 85, el candidato es
@@ -148,8 +94,9 @@ Horas de Buenos Aires (UTC−3).
 ## Próximos pasos
 
 1. 07/12: primera corrida de los curadores (01:00) y de `agenda-diaria.yml` (03:30): mirar `content/curaduria/descartes.md` (se esperan 8 duplicados y 4 vencidos) y que haya habido deploy.
-2. 07/12 06:00: la rutina de redes arma las piezas del 08/12 con la grilla 70/20/10 (`formatoEditorial` + `motor`);
-   mirar que pasen `validate.mjs` (si algo frena, el turno no sale) y que LEARNINGS.md se lea antes de escribir.
+2. 07/12 06:00: la rutina de redes arma las piezas del 08/12 (martes feriado, finde XL) con la grilla 70/20/10 y el
+   `"contexto"` de `seleccionar.mjs`; mirar que pasen `validate.mjs` (si algo frena, el turno no sale) y que los
+   lugares tengan apertura confirmada el feriado.
    Lunes 14/12: primera corrida de `evolve-formats.mjs` (difícil que ya gradúe: hacen falta 3 pruebas medidas a 48 h).
 3. Primera corrida de los curadores a la 01:00 y de la revisión de diseño (07/12): mirar sus bitácoras y que
    informen la cuota 40/40/20 y los minutos OSRM.

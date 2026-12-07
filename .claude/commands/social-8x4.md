@@ -47,6 +47,11 @@ Siempre en las 4 redes (y en Threads como texto con link, automático desde la m
   visual repetido en 45 días (`visual-history.mjs`; si no hay foto libre, capa gráfica). Lo controlan `validate.mjs`
   (`voz-editorial.mjs`, `formatos-editoriales.mjs`, `visual-history.mjs`) y `src/social/editorial.test.ts`.
   `"formatoCreativo"` (F01–F20) ya no se usa.
+- **Contexto calendario y realidad porteña** (dueño, 06/12/2026, después del "after office del lunes" publicado un
+  domingo víspera de finde XL): después del radar, `node scripts/social/seleccionar.mjs <fecha>` y en cada pieza
+  `"contexto"` del turno; hook, guion y los copys de las 5 redes se escriben desde su ángulo. Si `validate.mjs` frena
+  por "contexto:", se reescribe (otro ángulo u otro lugar con apertura confirmada), nunca se fuerza. Regla completa en
+  la skill `chehagamos-creative-director` ("Contexto calendario").
 - **Voz evolutiva** (dueño, 06/12/2026): el video aprobado es el estándar de todos los formatos. Corré
   `node scripts/social/voz-evolutiva.mjs <fecha>` y poné en cada pieza con voz `"voz": { "bloques", "cierre", "perfil" }`
   como lo da (cierres y perfiles de `content/social/voz_registro.json`; si falta, `video.mjs` elige igual). No escribas

@@ -6,13 +6,14 @@
 import { existsSync, mkdirSync, readFileSync, writeFileSync } from 'node:fs';
 import { COMPLEMENTARIOS, CUPOS, ESTRELLAS } from './formatos-creativos.mjs';
 import { EDITORIAL_DESDE, FORMATOS_EDITORIALES, grillaEditorial } from './formatos-editoriales.mjs';
+import { contextoMd, contextoTemporal, leerFeriados } from './contexto-temporal.mjs';
 
 export const RADAR_DIR = 'content/social/radar';
 export const TURNOS = { 8: ['08:00', '10:30', '12:30', '15:30', '17:30', '18:30', '20:30', '22:00'], 6: ['08:00', '12:30', '15:30', '18:30', '20:30', '22:00'], 4: ['08:00', '12:30', '18:30', '20:30'] };
 /** Orden de roles por turno: dos estrellas nunca seguidas y el laboratorio en un horario de mucho público. */
 const ROLES = { 8: ['E', 'C', 'E', 'C', 'E', 'L', 'E', 'C'], 6: ['E', 'C', 'E', 'L', 'E', 'C'], 4: ['E', 'C', 'L', 'E'] };
 
-/** Feriados nacionales de fecha fija (los puentes y trasladables se confirman con WebSearch en el radar). */
+/** Feriados de fecha fija (referencia vieja): el calendario completo, con puentes y no laborables, es content/feriados-ar.json. */
 export const FERIADOS_FIJOS = { '12-08': 'Inmaculada Concepción', '12-25': 'Navidad', '01-01': 'Año Nuevo', '03-24': 'Día de la Memoria', '04-02': 'Malvinas', '05-01': 'Día del Trabajador', '05-25': 'Revolución de Mayo', '07-09': 'Independencia' };
 
 export const radarUrl = () =>
@@ -35,6 +36,16 @@ export function resumenClima(data, now) {
     lluviaDesde: lluvia.length ? h.time[lluvia[0]].slice(11, 16) : null,
     horasLluvia: lluvia.length,
   };
+}
+
+/** Clima por hora de un día (lo guarda el radar en <fecha>.clima.json; lo leen contexto-temporal y validate). */
+export function climaPorHora(data, date) {
+  const h = data.hourly;
+  const horas = h.time
+    .map((t, i) => ({ t, i }))
+    .filter(({ t }) => t.startsWith(date))
+    .map(({ t, i }) => ({ hora: t.slice(11, 16), temp: h.temperature_2m[i], lluvia: h.precipitation_probability[i] ?? 0, tormenta: h.weather_code[i] >= 95 }));
+  return { fecha: date, fuente: 'Open-Meteo', horas };
 }
 
 export function tipoDeDia(clima) {
@@ -76,7 +87,7 @@ export function grilla(date, señales, n = 8) {
   });
 }
 
-export function radarMd({ date, clima, tipo, feriado, eventos, plan }) {
+export function radarMd({ date, clima, tipo, feriado, eventos, plan, climaHoras = null }) {
   const ev = eventos.slice(0, 10).map((e) => `- ${e.title} — ${e.barrio ?? e.venue}${e.free ? ' (gratis)' : ''} · fuente: ${e.sourceUrl}`);
   return `# Radar del ${date}
 
@@ -88,8 +99,14 @@ export function radarMd({ date, clima, tipo, feriado, eventos, plan }) {
 - Lluvia: ${clima.lluviaDesde ? `probable desde las ${clima.lluviaDesde} (${clima.horasLluvia} h con 50 % o más)` : 'no se espera'}.
 - Tipo de día: **${tipo}**.
 
-## Feriado
-${feriado ? `- Hoy es feriado: ${feriado}.` : '- No es feriado nacional de fecha fija (confirmar puentes con WebSearch).'}
+## Contexto calendario (obligatorio antes de elegir tema, lugares o escribir: content/feriados-ar.json)
+${feriado ? `- Hoy es feriado o no laborable: ${feriado}.` : '- Hoy no es feriado ni día no laborable.'}
+${contextoMd(contextoTemporal({ fecha: date, hora: '12:00', clima: climaHoras }))}
+
+| Turno | Franja | Mood | After office | Clima a esa hora |
+|---|---|---|---|---|
+${plan.map((p) => contextoTemporal({ fecha: date, hora: p.hora, clima: climaHoras })).map((c) => `| ${c.hora} | ${c.franja} | ${c.mood_calendario} | ${c.after_office_ok ? 'sí' : 'no'} | ${c.clima_caba ? `${c.clima_caba.temp} °C, lluvia ${c.clima_caba.lluvia} %${c.clima_caba.tormenta ? ', tormenta' : ''}` : 'sin dato'} |`).join('\n')}
+> Puentes o trasladables con confirmado=false: verificalos con WebSearch en argentina.gob.ar antes de afirmarlos.
 
 ## Agenda verificada del sitio para hoy (${eventos.length})
 ${ev.join('\n') || '- Nada cargado para hoy.'}
@@ -119,15 +136,18 @@ if (process.argv[1]?.endsWith('radar.mjs')) {
   const res = await fetch(radarUrl());
   if (!res.ok) throw new Error(`Open-Meteo respondió ${res.status}`);
   const now = date === nowBA.toISOString().slice(0, 10) ? `${date}T${nowBA.toISOString().slice(11, 13)}:00` : `${date}T06:00`;
-  const clima = resumenClima(await res.json(), now);
+  const data = await res.json();
+  const clima = resumenClima(data, now);
+  const climaHoras = climaPorHora(data, date);
   const tipo = tipoDeDia(clima);
-  const feriado = FERIADOS_FIJOS[date.slice(5)] ?? null;
+  const feriado = leerFeriados()[date]?.nombre ?? null;
   const events = existsSync('content/curated-events.json') ? JSON.parse(readFileSync('content/curated-events.json', 'utf8')) : [];
   const eventos = eventosDelDia(events, date);
   const dow = new Date(`${date}T12:00:00Z`).getUTCDay();
   const plan = grilla(date, { tipo, feriado, dow, gratis: eventos.filter((e) => e.free).length }, n);
   mkdirSync(RADAR_DIR, { recursive: true });
   const out = `${RADAR_DIR}/${date}.md`;
-  writeFileSync(out, radarMd({ date, clima, tipo, feriado, eventos, plan }));
+  if (climaHoras.horas.length) writeFileSync(`${RADAR_DIR}/${date}.clima.json`, `${JSON.stringify(climaHoras, null, 2)}\n`);
+  writeFileSync(out, radarMd({ date, clima, tipo, feriado, eventos, plan, climaHoras }));
   console.log(`${out}: ${tipo}, ${eventos.length} actividades, ${plan.map((p) => p.formato).join(' · ')}`);
 }

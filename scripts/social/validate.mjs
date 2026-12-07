@@ -15,6 +15,7 @@ import { vozEditorialProblems } from './voz-editorial.mjs';
 import { factualProblems, vozVsPlacaProblems } from './guion-verificado.mjs';
 import { repetidosProblems, todosLosUsos } from './visual-history.mjs';
 import { baEpoch, leerAgenda, threadsProblems, threadsText, vigencia } from './threads.mjs';
+import { calendarioProblems } from './contexto-temporal.mjs';
 
 const APP = /\bapps?\b/i; // somos un sitio web, nunca “app”
 // Turnos (hora de Buenos Aires); coinciden con las corridas del robot (redes.yml). Hasta el 03/12/2026 eran 10:00, 12:30,
@@ -97,6 +98,18 @@ export function validatePost(p, ctx = {}) {
   }
   // Threads (06/12/2026): texto propio opcional ("threads": { text | gancho | cierre | evento | skip }); si no, se arma solo.
   if (p.threads && !p.threads.skip && /^https:\/\/www\.chehagamos\.com\//.test(p.link ?? '')) e.push(...threadsProblems(threadsText(p)).map((x) => `threads: ${x}`));
+  // Contexto calendario y realidad porteña (dueño, 06/12/2026): nada de after office un domingo ni feriado, ni "mañana
+  // se labura" en víspera de feriado, lugares que abran el feriado y nada al aire libre con lluvia a esa hora. Revisa
+  // placas, video, voz y los copys de las cinco redes (Threads incluido, aunque lo arme el robot).
+  if (/^\d{4}-\d{2}-\d{2}$/.test(p.date ?? '')) {
+    let extraTexto = '';
+    try {
+      extraTexto = p.threads?.skip ? '' : threadsText(p);
+    } catch {
+      extraTexto = '';
+    }
+    e.push(...calendarioProblems(p, { ...(ctx.calendario ?? {}), extraTexto }));
+  }
   // Video de Remotion (dueño, 04/12/2026): el guion va en "remotion"; la variedad entre días la revisa video.mjs.
   if (p.remotion) {
     e.push(...estructuraProblems(p.remotion, { post: p }).map((x) => `remotion: ${x}`));

@@ -81,6 +81,7 @@ número 1 del mundo para Buenos Aires (best-in-class). HAGAMOS es nombre de trab
 | `scripts/social/threads.mjs` | Threads texto primero: copy ≤480, regla de 4 h, sin repetir, `dry-run` con el payload |
 | `scripts/social/video.mjs`, `render.mjs`, `sheet.mjs` | Video (ffmpeg/Remotion), placas y hoja de cuadros |
 | `scripts/social/validate.mjs`, `variedad.mjs`, `calidad.mjs` | Controles de cada publicación |
+| `scripts/social/seleccionar.mjs`, `contexto-temporal.mjs` | Contexto calendario de cada turno (feriados de `content/feriados-ar.json`, finde XL, after office, clima) y candidatos; `--simular <pieza>` |
 | `scripts/compose_track.py` | Música propia por síntesis (sin samples) |
 | `scripts/lib/media-safety.mjs` | Toda descarga de fotos/videos pasa por acá |
 
@@ -105,7 +106,9 @@ Node local en Windows: `C:\Users\ACER\.local\node`.
   precios en tarjetas ni redes ("confirmalo en la fuente"); a lo sumo "GRATIS".
 - **Video de redes:** plantilla aprobada por el dueño el 06/12/2026 (`ESTILO_NUEVO_APROBADO = true`): voz de Elena
   con prosodia SSML, gancho con "¿"/"¡", portada solo con barrio · momento, música en composé, cierre a la web.
-  Es el estándar de todos los formatos. Cierre y perfil de voz rotan y aprenden con métricas
+  Es el estándar de todos los formatos. **Contexto calendario obligatorio en las 5 redes** (dueño 06/12): cada pieza
+  sale de `seleccionar.mjs` y `validate.mjs` frena after office en finde/feriado, "mañana se labura" en víspera de
+  feriado, lugares sin apertura confirmada el feriado y aire libre con lluvia. Cierre y perfil de voz rotan y aprenden con métricas
   (`content/social/voz_registro.json`, `voz-evolutiva.mjs`; dueño 06/12). Criterio en `chehagamos-creative-director`.
 - **Fotos:** nunca IA en el sitio, nunca Google Maps ni Unsplash, nunca repetidas, siempre mirarlas antes de publicar.
   Commons (CC0/PD primero; CC BY/BY-SA con © chico) o placa de marca. Pipeline: `zero-attribution-image-pipeline`.

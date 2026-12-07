@@ -26,7 +26,10 @@ abajo su sección propia, con sus reglas y su número a mirar. Cada red es disti
 
 ## 2. Empaquetar cada publicación (las cuatro del día van a las cuatro redes)
 Orden fijo: **`humanizer-editor`** → **`social-seo-packager`** → la sección de cada red → `npx vitest run src/social`
-en verde. Nunca saltear una red (`youtube.skip` y `facebook.skip` no pasan el control).
+en verde. **Antes de escribir cualquier copy (IG, FB, TikTok, YouTube y Threads), leé el `"contexto"` de la pieza**
+(lo pone `node scripts/social/seleccionar.mjs <fecha>`): día real, feriado, víspera, finde XL y clima. Ningún copy
+puede contradecirlo (after office en finde o feriado, "mañana se labura" en víspera de feriado, "finde largo"
+inventado); `validate.mjs` revisa los cinco copys, Threads incluido aunque lo arme el robot. Nunca saltear una red (`youtube.skip` y `facebook.skip` no pasan el control).
 
 ### Instagram — premia lo que se guarda y se manda por privado
 - `reel`. Las primeras palabras de `instagram.caption` repiten el gancho de la placa 1.

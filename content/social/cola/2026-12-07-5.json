@@ -32,7 +32,8 @@
         "Sobre la Avenida de Mayo, donde hoy hay Navidad gratis."
       ],
       "photo": "/lugares/cafe-tortoni.webp",
-      "credit": "Foto: Ferchulandia05 / Wikimedia Commons (CC BY-SA 3.0)"
+      "credit": "Foto: Ferchulandia05 / Wikimedia Commons (CC BY-SA 3.0)",
+      "abreFeriado": "https://turismo.buenosaires.gob.ar/es/gastronomico/cafe-tortoni"
     },
     {
       "kind": "item",
@@ -52,7 +53,8 @@
         "Con la tumba de Evita."
       ],
       "photo": "/lugares/cementerio-recoleta.webp",
-      "credit": "Foto: Sking / Wikimedia Commons (CC BY-SA 3.0)"
+      "credit": "Foto: Sking / Wikimedia Commons (CC BY-SA 3.0)",
+      "abreFeriado": "https://buenosaires.gob.ar/gobierno/gestion-comunal/cementerios-de-la-ciudad/cementerio-de-la-recoleta"
     },
     {
       "kind": "closing",

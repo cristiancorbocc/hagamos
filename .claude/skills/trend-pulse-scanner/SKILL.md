@@ -16,7 +16,10 @@ Sale `content/social/radar/<fecha>.md` con:
 - **Clima** de Open-Meteo (gratis, sin clave, el mismo del sitio): ahora, mínima y máxima de las próximas 12 h y
   desde qué hora llueve. Tipo de día: lluvia, calor, frío o lindo.
 - **Agenda verificada del sitio** para hoy (`content/curated-events.json`), con barrio, si es gratis y fuente.
-- **Feriado** nacional de fecha fija. Los puentes y trasladables se confirman con WebSearch.
+- **Contexto calendario** (06/12/2026): feriados y días no laborables de `content/feriados-ar.json` (puentes y
+  trasladables incluidos; los `confirmado: false` se verifican con WebSearch en argentina.gob.ar) y una tabla por turno
+  con franja, `mood_calendario`, after office sí/no y clima a esa hora. Además guarda `<fecha>.clima.json` (clima por
+  hora de CABA), que usan `seleccionar.mjs` y `validate.mjs` para no recomendar aire libre con lluvia.
 - **Grilla propuesta**: cupos 50/35/15, sin formato repetido en turnos seguidos. La lluvia sube F09, el calor F06 y
   F09, el finde y los feriados F12 y F10, y muchos gratis F06.
 

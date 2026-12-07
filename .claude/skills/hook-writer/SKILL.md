@@ -23,6 +23,10 @@ license: MIT
 > pantalla ni voz (solo **GRATIS**). Antes de escribir, leé `content/social/datos/LEARNINGS.md`. Cada pieza es uno de
 > los formatos del motor evolutivo 70/20/10 (`chehagamos-creative-director`, `content/social/formatos_activos.json`). Publica el robot (`scripts/social/publish.mjs`):
 > nada de WoopSocial ni generadores de imágenes con IA. El control automático es `node scripts/social/voz-editorial.mjs`.
+> **Contexto calendario (06/12/2026):** el gancho sale del `contexto` del turno (`node scripts/social/seleccionar.mjs
+> <fecha>`): día real, feriado, víspera, finde XL, clima. Domingo víspera de feriado = vibra de sábado ("todavía te
+> quedan dos días libres"); domingo común = plan tranquilo o la semana que viene. Nunca "after office" fuera de un
+> día hábil ni "mañana se labura" si mañana es libre: `validate.mjs` lo frena.
 > Palancas permitidas: brecha de curiosidad, contraste o aversión a la pérdida, en los primeros 2 segundos y siempre
 > cumplidas por la pieza. Gancho en pantalla: hasta 24 caracteres por renglón. Prohibido arrancar igual que un gancho
 > de los últimos 14 días (`variedad.mjs`) y los arranques gastados ("POV:", "3 planes que", "Cosas que").

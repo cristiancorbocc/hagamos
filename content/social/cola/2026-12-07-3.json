@@ -3,35 +3,23 @@
   "publishAt": "08:00",
   "pillar": "Plan para hoy",
   "estilo": "foto",
-  "link": "https://www.chehagamos.com/lugares/ecoparque",
+  "link": "https://www.chehagamos.com/lugares/museo-ciencias-naturales",
   "sources": [
-    "src/places/places.ts#ecoparque",
     "src/places/places.ts#museo-ciencias-naturales",
-    "src/places/places.ts#prohibido-no-tocar",
+    "src/places/places.ts#parque-centenario",
     "src/places/places.ts#parque-de-la-ciudad",
-    "src/places/places.ts#temaiken"
+    "https://www.conicet.gov.ar/?p=11363",
+    "content/feriados-ar.json#2026-12-07"
   ],
   "experimento": {
     "hipotesis": "Un carrusel de planes con chicos para el lunes largo, publicado a la mañana cuando se decide el día, se guarda y se manda más que un plan genérico.",
-    "cambio": "Tema nuevo (planes con chicos) con un dato para elegir en cada placa y cierre que pide mandarlo al grupo de la familia, a las 08:00"
+    "cambio": "Tema nuevo (planes con chicos) con un dato para elegir en cada placa y cierre que pide mandarlo al grupo de la familia, a las 08:00 (06/12 noche: rehecho con el motor de contexto calendario: solo lugares que abren el lunes 7 no laborable; sin Ecoparque, Prohibido No Tocar ni Temaikèn, sin apertura confirmada)"
   },
   "slides": [
     {
       "kind": "cover",
-      "title": "Lunes largo con chicos: 4 planes",
-      "subtitle": "Y un bioparque a una hora",
-      "photo": "/lugares/temaiken.webp",
-      "credit": "Foto: Mel 23 / Wikimedia Commons (CC BY-SA 4.0)"
-    },
-    {
-      "kind": "item",
-      "title": "Ecoparque de Buenos Aires",
-      "lines": [
-        "El antiguo zoológico de Palermo, hoy un parque de conservación.",
-        "Con recorridos y actividades para chicos."
-      ],
-      "photo": "/lugares/ecoparque.webp",
-      "credit": "Foto: Roberto Fiadone / Wikimedia Commons (CC BY-SA 4.0)"
+      "title": "Lunes largo con chicos: 3 planes",
+      "subtitle": "Y el martes también es feriado"
     },
     {
       "kind": "item",
@@ -41,17 +29,18 @@
         "El museo de ciencias para ir con chicos."
       ],
       "photo": "/lugares/museo-ciencias-naturales.webp",
-      "credit": "Foto: Erico Valadares / Wikimedia Commons (CC BY-SA 3.0)"
+      "credit": "Foto: Erico Valadares / Wikimedia Commons (CC BY-SA 3.0)",
+      "abreFeriado": "https://www.conicet.gov.ar/?p=11363"
     },
     {
       "kind": "item",
-      "title": "Prohibido No Tocar",
+      "title": "Parque Centenario",
       "lines": [
-        "Recoleta: el museo donde lo obligatorio es tocar.",
-        "Experimentos y juegos para aprender ciencia."
+        "Enfrente del museo: lago y anfiteatro.",
+        "Un clásico de las familias de Caballito."
       ],
-      "photo": "/lugares/prohibido-no-tocar.webp",
-      "credit": "Foto: Gobierno de la Ciudad de Buenos Aires / Wikimedia Commons (CC BY 2.0)"
+      "photo": "/lugares/parque-centenario.webp",
+      "credit": "Foto: Galio / Wikimedia Commons (CC BY-SA 3.0)"
     },
     {
       "kind": "item",
@@ -71,26 +60,25 @@
   ],
   "instagram": {
     "format": "reel",
-    "caption": "Lunes largo con chicos en Buenos Aires: 4 planes (y un bioparque a una hora).\n\n🦁 Ecoparque, Palermo: el antiguo zoológico, hoy parque de conservación\n🦖 Museo de Ciencias Naturales, Caballito: dinosaurios, minerales y animales\n🧪 Prohibido No Tocar, Recoleta: el museo donde lo obligatorio es tocar\n🚀 Parque de la Ciudad, Villa Soldati: un parque enorme al pie de la Torre Espacial\n🐘 Temaikèn, en Escobar: el bioparque, a una hora de la ciudad\n\n¿Cuál elegís? Guardalo y mandáselo al grupo de la familia.\n\nMás planes con chicos en chehagamos.com (link en la bio).\n\n#buenosaires #conchicos #quehacerenbuenosaires #findelargo",
+    "caption": "Lunes largo con chicos en Buenos Aires: 3 planes (y el martes también es feriado).\n\n🦖 Museo de Ciencias Naturales, Caballito: dinosaurios, minerales y animales\n🌳 Parque Centenario, enfrente: lago y anfiteatro para seguir al aire libre\n🚀 Parque de la Ciudad, Villa Soldati: un parque enorme al pie de la Torre Espacial, con entrada libre\n\nConfirmá horarios en la fuente antes de salir. ¿Cuál elegís? Guardalo y mandáselo al grupo de la familia.\n\nMás planes con chicos en chehagamos.com (link en la bio).\n\n#buenosaires #conchicos #quehacerenbuenosaires #findelargo",
     "alt": [
-      "Laguna con aves y vegetación en Temaikèn, el bioparque de Escobar, con el título: Lunes largo con chicos, 4 planes.",
-      "Palmera y vegetación en el Ecoparque de Buenos Aires, el antiguo zoológico de Palermo.",
+      "Placa de Che, hagamos con el título: Lunes largo con chicos, 3 planes.",
       "Museo Argentino de Ciencias Naturales, en Caballito.",
-      "Un chico mira un experimento con líquido verde en Prohibido No Tocar.",
+      "Lago y árboles del Parque Centenario, en Caballito.",
       "Pasto y árboles en el Parque de la Ciudad, con la Torre Espacial al fondo.",
       "Cierre: ¿cuál elegís? Más planes con chicos en chehagamos.com."
     ]
   },
   "tiktok": {
     "format": "photo",
-    "title": "Guardalo: 4 planes con chicos en Buenos Aires para el lunes largo",
-    "caption": "Lunes largo con chicos: Ecoparque, Museo de Ciencias Naturales, Prohibido No Tocar y Parque de la Ciudad. ¿Cuál elegís? Guardalo. Más en chehagamos.com #buenosaires #conchicos #quehacerenbuenosaires"
+    "title": "Guardalo: 3 planes con chicos para el lunes largo en Buenos Aires",
+    "caption": "Lunes largo con chicos: Museo de Ciencias Naturales, Parque Centenario y Parque de la Ciudad. Y el martes también es feriado. ¿Cuál elegís? Más en chehagamos.com #buenosaires #conchicos #findelargo"
   },
   "youtube": {
-    "title": "Qué hacer con chicos en Buenos Aires: 4 planes #Shorts",
-    "description": "Cuatro planes con chicos en Buenos Aires: el Ecoparque, el Museo de Ciencias Naturales, Prohibido No Tocar y el Parque de la Ciudad. Más: https://www.chehagamos.com/lugares/ecoparque\n\n#buenosaires #conchicos"
+    "title": "Lunes largo con chicos en Buenos Aires: 3 planes #Shorts",
+    "description": "Tres planes con chicos para el lunes largo: el Museo de Ciencias Naturales, el Parque Centenario y el Parque de la Ciudad. Más: https://www.chehagamos.com/lugares/museo-ciencias-naturales\n\n#buenosaires #conchicos"
   },
   "facebook": {
-    "text": "Lunes largo con chicos en Buenos Aires: 4 planes.\n\n🦁 Ecoparque, Palermo\n🦖 Museo de Ciencias Naturales, Caballito\n🧪 Prohibido No Tocar, Recoleta\n🚀 Parque de la Ciudad, Villa Soldati\n\n¿Cuál elegís? Más planes con chicos: https://www.chehagamos.com/lugares/ecoparque"
+    "text": "Lunes largo con chicos en Buenos Aires: 3 planes (y el martes también es feriado).\n\n🦖 Museo de Ciencias Naturales, Caballito\n🌳 Parque Centenario, enfrente\n🚀 Parque de la Ciudad, Villa Soldati\n\n¿Cuál elegís? Más planes con chicos: https://www.chehagamos.com/lugares/museo-ciencias-naturales"
   }
 }

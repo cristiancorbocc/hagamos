@@ -13,12 +13,26 @@ archiva y crece solo. Manda desde la tanda del 08/12; la cola ya armada no se to
 1. `node scripts/social/analyze-learnings.mjs` y **leé `content/social/datos/LEARNINGS.md`**: qué formato, tipo de
    gancho, barrio, duración y horario rinden más (índice = guardados ×3 + compartidos ×4 + comentarios ×2 + retención).
    Cada pieza lo aplica o lo contradice a propósito (y lo dice en `experimento`).
-2. `node scripts/social/radar.mjs` (clima real, agenda, feriado) → grilla editorial del día.
+2. `node scripts/social/radar.mjs` (clima real por hora, agenda, feriados y contexto de cada turno) → grilla del día.
+2b. `node scripts/social/seleccionar.mjs <fecha>` → **contexto calendario de cada turno** (copiá `"contexto"` en la
+   pieza) y candidatos filtrados por feriado, clima y franja. Regla completa abajo, en "Contexto calendario".
 3. Si `content/social/formatos-pedido-id.md` dice **estado: PENDIENTE**: I+D (abajo) antes de seguir.
 4. `node scripts/social/formatos-editoriales.mjs <fecha>` → la grilla 70/20/10 (formato + modo por turno), fotos usables y
    el resumen de LEARNINGS. Cada pieza copia de la grilla `"formatoEditorial"` y `"motor": { "modo", "iteracion"? }`.
 5. Escribís cada pieza con el manual de voz (`.agents/brand-profile.md`) y la pasás por
    `node scripts/social/voz-editorial.mjs <stem>` y `node scripts/social/validate.mjs`.
+
+## Contexto calendario
+**Contexto calendario y realidad porteña (dueño, 06/12/2026; obligatorio en las 5 redes).** Antes de elegir tema,
+lugares o escribir: `node scripts/social/seleccionar.mjs <fecha>` (contexto_temporal de cada turno: día real en Buenos
+Aires, franja, feriado, víspera, finde largo/XL, días libres que quedan, after office sí/no, clima CABA a esa hora,
+`mood_calendario` y ángulo + candidatos ya filtrados). Copiá su `"contexto"` en la pieza y escribí desde ese ángulo.
+Reglas duras (las frena `validate.mjs`, también al publicar): after office solo lunes a viernes hábiles y si ni ese
+día ni el siguiente son feriado; nada de "mañana se labura" si mañana es libre; "finde largo/feriado" solo si existe
+(`content/feriados-ar.json`); en feriado o día no laborable, cada lugar que no sea parque/paseo/mirador público y
+gratis lleva `"abreFeriado": "<url de la fuente>"` (si no está confirmado que abre, se cambia); nada al aire libre
+con 60 % o más de lluvia a esa hora. Una parada puede decir `"fecha"` (el día al que apunta). Si `validate.mjs`
+frena por contexto, se reescribe la pieza con el ángulo del turno: nunca se publica igual.
 
 ## Registro vivo: `content/social/formatos_activos.json`
 Cada formato: `id`, `nombre`, `hipotesis`, `estructura_guion`, `plantilla_remotion` (lista, versus, foco, ruta o placas),
