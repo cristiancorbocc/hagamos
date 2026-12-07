@@ -16,7 +16,7 @@ import { queueStems } from './validate.mjs';
 import { LOCAL, chooseMusic, musicHistory } from './musica.mjs';
 import { LOUDNORM, mixAudio, sfxCues } from './audio-mix.mjs';
 import { SFX } from './sfx.mjs';
-import { bloquesDe, conCierre, generarVoz, generarVozBloques, ORDEN_TURNOS, quienPara } from './voz.mjs';
+import { bloquesDe, conCierre, generarVoz, generarVozBloques, GOLPE_DESDE, ORDEN_TURNOS, quienPara } from './voz.mjs';
 import { vozDePieza } from './voz-evolutiva.mjs';
 import { elegirPistaPropia, vibraDe } from './musica-propia.mjs';
 import { historial, remotionProblems } from './variedad.mjs';
@@ -275,7 +275,7 @@ export function makeVideo(date, root = 'public', music = undefined) {
   // Voz evolutiva (dueño, 06/12/2026): el cierre rota y el perfil de voz (prosodia + micro-variación frase a frase)
   // sale del registro vivo content/social/voz_registro.json, que aprende con las métricas.
   const vozElegida = quien ? vozDePieza(post, date, { orden: ORDEN_TURNOS, leerPieza: (s) => (existsSync(`content/social/cola/${s}.json`) ? JSON.parse(readFileSync(`content/social/cola/${s}.json`, 'utf8')) : null) }) : null;
-  const vo = quien ? (generarVozBloques(conCierre(bloquesDe(post), vozElegida.cierre.texto), quien, `.cache/voz/${date}`, { perfil: vozElegida.perfil, semilla: date }) ?? (post.voz.texto ? generarVoz(post.voz.texto, quien, `.cache/voz/${date}`) : null)) : null;
+  const vo = quien ? (generarVozBloques(conCierre(bloquesDe(post), vozElegida.cierre.texto), quien, `.cache/voz/${date}`, { perfil: vozElegida.perfil, semilla: date, golpe: (post.date ?? date) >= GOLPE_DESDE, duo: post.voz.duo === true }) ?? (post.voz.texto ? generarVoz(post.voz.texto, quien, `.cache/voz/${date}`) : null)) : null;
   if (vo) writeFileSync(`${root}/redes/v/${date}.vtt`, readFileSync(vo.vtt));
   const mix = { voice: vo?.mp3 ?? null, sfx: (nuevo && post?.sfx) || vo ? SFX : null };
   const animDir = `${base}/animado`;

@@ -57,6 +57,10 @@ Siempre en las 4 redes (y en Threads como texto con link, automático desde la m
   Después de escribir la cola: `node scripts/social/validate.mjs <fecha> --armonizar` y `node scripts/social/render.mjs <stem>`
   (dibuja placas y la portada oficial `portada.jpg`, que va como cover del reel, primer cuadro del video y miniatura
   de YouTube). Guía: `docs/IDENTIDAD_PERFILES_REDES.md`.
+- **Voz obligatoria con golpe** (dueño, 07/12/2026): todo reel lleva `"voz"` (si falta, `validate.mjs` lo frena). El
+  gancho es golpe (2 a 5 palabras, reacción con ¿ o ¡) + promesa; el golpe va también en `gancho.etiqueta`, sin "¡!".
+  `"voz.duo": true` para que la otra voz tire el golpe. Una parada con dato curioso con fuente. Criterio en
+  `chehagamos-creative-director`.
 - **Voz evolutiva** (dueño, 06/12/2026): el video aprobado es el estándar de todos los formatos. Corré
   `node scripts/social/voz-evolutiva.mjs <fecha>` y poné en cada pieza con voz `"voz": { "bloques", "cierre", "perfil" }`
   como lo da (cierres y perfiles de `content/social/voz_registro.json`; si falta, `video.mjs` elige igual). No escribas

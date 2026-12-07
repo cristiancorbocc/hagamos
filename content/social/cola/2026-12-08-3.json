@@ -62,7 +62,7 @@
       "transicion": "flash"
     },
     "gancho": {
-      "etiqueta": "Último día del finde",
+      "etiqueta": "¿Último día del finde?",
       "lineas": [
         "Cortá la rutina:",
         "si hoy te quedás",
@@ -152,5 +152,15 @@
     "posicion": 1,
     "total": 1,
     "rol": "abre"
+  },
+  "voz": {
+    "quien": "elena",
+    "duo": true,
+    "bloques": [
+      "¡¿Último día del finde?! Elegí uno de estos tres y salí.",
+      "Primera opción: *San Isidro*, para caminar sin apuro.",
+      "Segunda: *Parque Avellaneda*, para tirarte en el pasto con mate.",
+      "La *República de los Niños* es de 1951. Una ciudad a escala de chicos, y se llega en tren."
+    ]
   }
 }

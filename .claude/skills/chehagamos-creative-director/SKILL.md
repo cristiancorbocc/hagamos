@@ -77,7 +77,15 @@ Arranque (06/12): ALWAYS_ON `duelo`, `mapa-barrio`, `micro-itinerario`; TESTING 
 - Editor porteño de 35, observacional y directo. Cada parada: **por qué** (`porque`, ≤ 70) y, si es cierto, **qué
   evitar** (`evitar`, ≤ 42): la fila de las 20, el combo para turistas, la mesa sobre la avenida.
 - Tono: "un amigo que te tira la posta", igual que la web. Cero agencia de turismo, cero locutor de TV.
-- Gancho (0 a 3 s, 8 a 14 palabras): tensión + ganas de salir, cortar la rutina o inspiración, con energía que sube.
+- **Golpe + promesa** (dueño, 07/12/2026, benchmark de reels: "que la voz en off no sea chata sino que traiga cierta
+  exclamación en los primeros segundos"; desde la tanda del 08/12): la primera oración del gancho es un **golpe de 2 a
+  5 palabras**, una reacción y no una descripción ("¡¿Último día del finde?!", "¿Un martes así?", "Pará, pará."), que la
+  voz dice sola, más aguda y fuerte, con 250 ms de aire; después la promesa ("Elegí uno de estos tres y salí."). Gancho
+  completo de 6 a 14 palabras. El golpe va también en pantalla, gigante desde el cuadro 0, en `gancho.etiqueta` (sin
+  "¡!": en pantalla nunca; en la voz, una exclamación suave por pieza). **Dúo:** `"voz.duo": true` hace que el golpe lo
+  diga la otra voz (Tomás si habla Elena) y la principal responda. **Dato curioso** (dueño: "siempre suma, sobre todo en
+  lugares conocidos"): una parada por pieza lleva un dato con fuente en la ficha ("es de 1951"), nunca inventado.
+- Gancho (0 a 3 s): tensión + ganas de salir, cortar la rutina o inspiración, con energía que sube.
   **Arranca siempre con "¿" o "¡"** para que la voz levante desde la primera sílaba ("¿Otro finde haciendo exactamente
   lo mismo? Cortá por Saavedra con este plan."); nunca una afirmación plana. Nunca un título descriptivo ("San Telmo de 5 a 9")
   ni una lista de atributos ("Saavedra tiene lago, bicisenda y bodegón"); lo frena `ganchoProblems`.
@@ -129,8 +137,10 @@ Arranque (06/12): ALWAYS_ON `duelo`, `mapa-barrio`, `micro-itinerario`; TESTING 
   de una parada y 550 ms entre partes. Se sintetiza frase por frase (edge-tts gratis no acepta
   SSML propio). Cada
   escena cambia cuando termina la pausa de la voz anterior y la placa final entra con el cierre.
-- Portada (0–3 s): solo la etiqueta del barrio y el momento (`gancho.etiqueta`, "Saavedra · finde"); la frase del
-  gancho la dice la voz y la muestra el karaoke, nunca dos veces en pantalla.
+- Portada del video (0–3 s): desde el 08/12 `gancho.etiqueta` es el golpe (gigante, desde el cuadro 0); la promesa la
+  dice la voz y la muestra el karaoke. La portada oficial de la grilla (`portada.jpg`) sigue con barrio · momento.
+- **Ningún video sin voz** (dueño, 07/12/2026): hasta el 07/12 ningún reel publicado la llevaba porque la cola no
+  escribía `"voz"`. Desde el 08/12 `validate.mjs` (`vozObligatoriaProblems`) frena todo reel o pieza de Remotion sin voz.
 - Música en composé (`volumenMusica`): arranca de golpe en el cuadro 0 con acento y whoosh; los primeros 2,5 s arriba, unos 15 dB debajo de la voz
   mientras habla, sube en las pausas de 550 ms y remata con el cierre (más un golpe seco cuando entra la placa final).
 - `ESTILO_NUEVO_APROBADO = true` desde el 06/12/2026 (referencia: `test-reel-final.mp4`; duelo de prueba con cierre

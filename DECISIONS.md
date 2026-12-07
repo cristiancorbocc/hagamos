@@ -1,5 +1,15 @@
 # DECISIONS — MVP local HAGAMOS (2026-11-10)
 
+## Redes: golpe + promesa, dúo de voces y ningún video sin voz (07/12/2026, dueño)
+- Benchmark de 3 reels que pasó el dueño ("que la voz en off no sea chata sino que traiga cierta exclamación"): abren
+  con 2 a 5 palabras de reacción en pantalla y en voz desde el segundo 0, con mucho más movimiento de tono que Elena.
+- Decidido (dueño: "1. Ok. 2. Si… 3. Puede funcionar, ok. 4. Perfecto"): gancho = golpe (2 a 5 palabras, solo, más
+  agudo y fuerte) + promesa; dato curioso con fuente en una parada ("siempre suma, sobre todo en lugares conocidos");
+  `voz.duo` (la otra voz tira el golpe); control que frena todo video sin voz desde el 08/12. En pantalla sigue sin "¡!".
+- Hallazgo: hasta el 07/12 ningún reel publicado llevaba voz (la cola nunca escribió `"voz"`).
+- Voz propia (punto 5): posible con Chatterbox (MIT, gratis, local, control de expresividad). Falta la grabación del
+  dueño y medir si corre en el CPU de Actions. La muestra de voz no se sube al repo público.
+
 ## 5.ª tanda de UI y diseño (07/12/2026, dueño: "1, 2, 3… 5 aprobado; diseño todo aprobado")
 
 - "Abierto ahora" en la tarjeta de lugar: se calcula en el navegador (no en el HTML pre-armado) y solo con horario

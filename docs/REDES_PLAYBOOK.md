@@ -163,3 +163,15 @@ Detalle completo en `docs/IDENTIDAD_PERFILES_REDES.md`. Lo mínimo para producir
 - **YouTube:** cada video va solo a la lista de su serie (el robot crea la lista si falta).
 - **Prueba:** `node scripts/social/seleccionar.mjs --simular <fecha>` arma 8 portadas y la hoja del perfil en
   `reports/feed-armonia/<fecha>/` (no va al repo).
+
+## 12. Golpe + promesa, dúo y voz obligatoria (07/12/2026)
+
+- Todo reel lleva voz en off (`validate.mjs` → `vozObligatoriaProblems`, desde el 08/12). Hasta el 07/12 ninguno la llevaba.
+- Gancho = golpe (primera oración, 2 a 5 palabras, reacción con ¿ o ¡) + promesa. `voz.mjs` dice el golpe solo
+  (`PROSODIA.golpe`: +14 %, +18 Hz, +20 % de volumen; 250 ms de aire). En pantalla, el golpe es `gancho.etiqueta`,
+  gigante desde el cuadro 0 y sin "¡!" (en la voz, una exclamación suave por pieza).
+- `"voz": { "bloques": [...], "duo": true }`: el golpe lo dice la otra voz (Tomás si habla Elena) y la principal responde.
+- Dato curioso con fuente en una parada por pieza (año, récord, origen), nunca inventado: `factualProblems` frena
+  atributos de fichas sin fuente.
+- Voz propia del dueño (si la graba): clon local con Chatterbox (MIT). La muestra de voz es un dato sensible: nunca en
+  el repo (es público); iría como secreto de GitHub (≤ 48 KB: un clip de ~10 s en Opus) o se generaría fuera del robot.

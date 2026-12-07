@@ -9,7 +9,7 @@ import { formatoCreativoProblems } from './formatos-creativos.mjs';
 import { estructuraProblems } from './variedad.mjs';
 import { EDITORIAL_DESDE, formatoEditorialProblems, motorProblems, rotacionProblems } from './formatos-editoriales.mjs';
 import { postalesProblems } from './anti-turista.mjs';
-import { vozRespiradaProblems } from './voz.mjs';
+import { GOLPE_DESDE, vozRespiradaProblems } from './voz.mjs';
 import { vozElegidaProblems } from './voz-evolutiva.mjs';
 import { vozEditorialProblems } from './voz-editorial.mjs';
 import { factualProblems, vozVsPlacaProblems } from './guion-verificado.mjs';
@@ -206,6 +206,16 @@ export function partesConVoz(g) {
   return 1 + (g.paradas ?? []).length;
 }
 
+/**
+ * Ningún video sin voz en off (dueño, 07/12/2026): hasta el 07/12 ningún reel publicado la llevaba porque la cola no
+ * escribía "voz". Desde GOLPE_DESDE toda pieza de video (Remotion o reel) trae voz.bloques con golpe + promesa.
+ */
+export function vozObligatoriaProblems(p) {
+  if ((p.date ?? '') < GOLPE_DESDE || p.borrado) return [];
+  const esVideo = Boolean(p.remotion) || p.instagram?.format === 'reel';
+  return esVideo && !p.voz ? ['video sin voz en off: poné "voz": { "bloques": [golpe + promesa, una oración por parada] } (estándar aprobado; el cierre lo suma el robot)'] : [];
+}
+
 /** Formato editorial, modo del motor, orden, voz y repetición visual. `ctx.stem` = nombre en la cola; ctx.cola / ctx.usos para tests. */
 export function editorialProblems(p, ctx = {}) {
   const stem = ctx.stem ?? `${p.date}${SLOT_STEM[p.publishAt] ?? ''}`;
@@ -213,6 +223,7 @@ export function editorialProblems(p, ctx = {}) {
     ...formatoEditorialProblems(p, ctx.registro),
     ...motorProblems(p),
     ...postalesProblems(p),
+    ...vozObligatoriaProblems(p),
     ...(p.remotion ? vozRespiradaProblems(p, partesConVoz(p.remotion)) : []),
     ...vozElegidaProblems(p.voz),
     ...factualProblems(p),

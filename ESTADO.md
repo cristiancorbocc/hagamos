@@ -30,6 +30,11 @@ Horas de Buenos Aires (UTC−3).
 
 ## Cambios recientes (lo último arriba)
 
+- 07/12 (dueño, benchmark de 3 reels: "que la voz en off no sea chata"): **golpe + promesa, dúo y voz obligatoria**.
+  El gancho abre con un golpe de 2 a 5 palabras que la voz dice solo (+18 Hz, +14 %, 250 ms de aire), gigante en
+  pantalla desde el cuadro 0 (`gancho.etiqueta`); `voz.duo` lo tira Tomás y responde Elena. Hallazgo: **ningún reel
+  publicado hasta el 07/12 llevaba voz** (la cola no escribía `"voz"`); desde el 08/12 `validate.mjs` frena todo video
+  sin voz. 2026-12-08-3 ya tiene voz con golpe y dúo (prueba en `reports/redes-golpe/`, no se sube).
 - 07/12 (dueño: "UI 1, 2, 3… 5 aprobado; diseño todo aprobado"): **5.ª tanda**. "Abierto ahora" también como etiqueta en
   las tarjetas de lugar (solo con horario confirmado); agenda con "Seguir donde estabas" (zona, Gratis y momento, solo
   en el dispositivo, nunca se aplica solo); escapada con "Agendar el día" (ida 9 h y vuelta 18 h sugeridas); placas
@@ -68,6 +73,9 @@ Horas de Buenos Aires (UTC−3).
 
 ## Pendiente
 
+- 👤 Dueño (voz propia, opcional): grabar 1 a 2 minutos con el celular (tranquilo + exclamando) para probar un clon
+  con Chatterbox (MIT, gratis, local). La grabación nunca va al repo público (`docs/REDES_PLAYBOOK.md`). Falta medir si
+  corre en el CPU de Actions a tiempo. 08/12: escuchar los primeros reels con golpe y mirar retención a 3 s.
 - 👤 Dueño (perfil, una vez): subir `public/marca/perfil/avatar.png` como foto de perfil en las 5 redes, copiar las
   bios de `docs/IDENTIDAD_PERFILES_REDES.md` §1, crear las 4 destacadas de Instagram con sus portadas, los banners de
   YouTube y Facebook. Las 3 listas de YouTube las crea y llena el robot solo (06/12, dueño). Guardia y portada oficial
@@ -90,8 +98,6 @@ Horas de Buenos Aires (UTC−3).
 - Ningún plan disponible se descarta (dueño, 06/12 noche): el Quality Gate solo saca lo terminado, repetido, con fuente caída, sin hora de inicio o a más de 4 h; el resto sale con aviso y el curador lo completa.
 - Muchas fichas de lugares no tienen `source` (47 de 267; 32 tampoco tienen fecha de verificación): a esas 32 no se
   les pueden afirmar atributos en redes hasta verificarlas. La foto del Parque Saavedra en Commons es del "Barrio Parque Saavedra": revisar que muestre el parque.
-- `watch` sobre la v2 (otra sesión) marcó detalles chicos que siguen en la v3: "Para innovar" entra por el borde
-  izquierdo en la animación del cierre y en el mini-mapa el 3 tapa al 2.
 - Solo 48 lugares de porteños tienen foto real libre (Commons no ilustrativa); sumar fotos reales de lugares de barrio
   para que la regla "ninguna parada sin foto" no achique demasiado los recorridos.
 - Banco visual: con 45 días de bloqueo quedan 63 fotos de Pexels y 14 del banco libre usables al 08/12; el resto sale
@@ -100,8 +106,6 @@ Horas de Buenos Aires (UTC−3).
   cuando haya 3-4 semanas de datos. El score inicial de duelo (3) y mapa-barrio (2) es un proxy de formatos viejos.
 - Ojo con el CI: los cambios en `content/**` (agenda curada) ya no pasan el control completo en GitHub; los curadores corren `npm run check` antes de pushear y Cloudflare frena si el build falla.
 - GA4 cuenta pruebas de localhost y bots: falta excluirlos.
-- Barrios sin gastronomía: Agronomía, Constitución, La Paternal, Parque Avellaneda, Versalles, Villa Real,
-  Villa Riachuelo, Villa Soldati (`docs/ANALISIS_PLANES_BARRIOS.md`).
 
 ## Próximos pasos
 
@@ -110,7 +114,5 @@ Horas de Buenos Aires (UTC−3).
    `"contexto"` de `seleccionar.mjs`; mirar que pasen `validate.mjs` (si algo frena, el turno no sale) y que los
    lugares tengan apertura confirmada el feriado.
    Lunes 14/12: primera corrida de `evolve-formats.mjs` (difícil que ya gradúe: hacen falta 3 pruebas medidas a 48 h).
-3. Primera corrida de los curadores a la 01:00 y de la revisión de diseño (07/12): mirar sus bitácoras y que
-   informen la cuota 40/40/20 y los minutos OSRM.
 4. Mirar que los 8 turnos de redes de mañana salgan a horario con el Worker y el respaldo nuevo.
 5. Seguir sumando 10–15 lugares por día hasta la meta 10x (750).

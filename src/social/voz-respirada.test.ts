@@ -2,7 +2,7 @@
 // (dueño, 06/12/2026, después de ver el video de prueba "San Telmo de 5 a 9").
 import { describe, expect, it } from 'vitest';
 // @ts-expect-error módulo JS de scripts sin tipos
-import { CIERRE_VOZ, PAUSAS, RITMO, bloquesDe, conCierre, hablado, pausaTras, segmentosDe, ssmlDe, unirBloques, vozRespiradaProblems } from '../../scripts/social/voz.mjs';
+import { CIERRE_VOZ, PAUSAS, PROSODIA, RITMO, bloquesDe, otraVoz, conCierre, hablado, pausaTras, segmentosDe, ssmlDe, unirBloques, vozRespiradaProblems } from '../../scripts/social/voz.mjs';
 // @ts-expect-error módulo JS de scripts sin tipos
 import { ganchoProblems } from '../../scripts/social/voz-editorial.mjs';
 // @ts-expect-error módulo JS de scripts sin tipos
@@ -15,6 +15,8 @@ import { mezclaDe } from '../../remotion/scripts/render.mjs';
 import { factualProblems, vozVsPlacaProblems } from '../../scripts/social/guion-verificado.mjs';
 // @ts-expect-error módulo JS de scripts sin tipos
 import { checkEstetica } from '../../scripts/social/marca-check.mjs';
+// @ts-expect-error módulo JS de scripts sin tipos
+import { vozObligatoriaProblems } from '../../scripts/social/validate.mjs';
 import { ajustar, duracion, FPS, tramos, volumenMusica, type Guion } from '../../remotion/src/marca';
 
 const w = (texto: string, t0: number, paso = 0.3) => texto.split(' ').map((x, i) => ({ w: x, t0: t0 + i * paso, t1: t0 + i * paso + 0.25 }));
@@ -26,6 +28,37 @@ const V3 = [
   'Después, mate y pasto bajo los árboles, con *calesita* incluida.',
   'Y cerrás comiendo *como en casa*. En la vieja proveeduría de la esquina.',
 ];
+
+// Gancho en dos partes (dueño, 07/12/2026): golpe corto que la voz dice solo + promesa.
+const V4 = ['¡¿Otra vez lo mismo?! Cortá por *Saavedra* con este plan.', ...V3.slice(1)];
+
+describe('golpe + promesa y dúo (07/12/2026)', () => {
+  it('desde el 08/12 el gancho abre con un golpe de 2 a 5 palabras y una promesa', () => {
+    const post = { date: '2026-12-08', voz: { bloques: V4 } };
+    expect(vozRespiradaProblems(post, 4)).toEqual([]);
+    expect(vozRespiradaProblems({ ...post, voz: { bloques: V3 } }, 4).join(' ')).toMatch(/golpe.*de 2 a 5 palabras/);
+    expect(vozRespiradaProblems({ ...post, voz: { bloques: ['¿Otro finde igual en casa con la misma rutina de siempre?', ...V3.slice(1)] } }, 4).join(' ')).toMatch(/golpe \+ promesa/);
+  });
+
+  it('el golpe sale solo, más agudo y fuerte, con 250 ms de aire; con dúo lo dice la otra voz', () => {
+    const bl = conCierre(V4);
+    const sg = segmentosDe(bl, { golpe: true, duo: otraVoz('elena') });
+    expect(sg[0]).toMatchObject({ texto: '¡¿Otra vez lo mismo?!', quien: 'tomas', pitch: PROSODIA.golpe.pitch, pausa: PAUSAS.golpe });
+    expect(sg[1]).toMatchObject({ texto: 'Cortá por Saavedra con este plan.', bloque: 0, pitch: PROSODIA.gancho.pitch });
+    expect(sg[1].quien).toBeUndefined();
+    // Sin golpe, el gancho va entero en un solo segmento (piezas viejas).
+    expect(segmentosDe(bl)[0].texto).toBe(hablado(V4[0]));
+    expect(otraVoz('tomas')).toBe('elena');
+  });
+
+  it('ningún video sin voz en off desde el 08/12', () => {
+    const reel = { date: '2026-12-08', instagram: { format: 'reel' } };
+    expect(vozObligatoriaProblems(reel).join(' ')).toMatch(/video sin voz/);
+    expect(vozObligatoriaProblems({ ...reel, voz: { bloques: V4 } })).toEqual([]);
+    expect(vozObligatoriaProblems({ date: '2026-12-08', instagram: { format: 'carousel' } })).toEqual([]);
+    expect(vozObligatoriaProblems({ ...reel, date: '2026-12-07' })).toEqual([]);
+  });
+});
 
 describe('voz respirada', () => {
   it('habla casi a velocidad natural y cierra siempre con la web', () => {
@@ -54,12 +87,12 @@ describe('voz respirada', () => {
   });
 
   it('pide un bloque por parte, una oración por parada y 18 a 24 segundos de texto', () => {
-    const post = { date: '2026-12-08', voz: { bloques: V3 } };
+    const post = { date: '2026-12-08', voz: { bloques: V4 } };
     expect(vozRespiradaProblems(post, 4)).toEqual([]);
     expect(vozRespiradaProblems(post, 5).join(' ')).toMatch(/tiene que haber 5/);
     expect(vozRespiradaProblems({ ...post, voz: { bloques: [...V3.slice(0, 3), 'Cerrá en Raíces. Pedí la tortilla. Y el flan.'] } }, 4).join(' ')).toMatch(/máximo 2 oraciones/);
     expect(vozRespiradaProblems({ ...post, voz: { bloques: [...V3.slice(0, 3), 'Y cerrás la noche comiendo como en casa en una vieja proveeduría de esquina.'] } }, 4).join(' ')).toMatch(/oración de 14 palabras/);
-    expect(vozRespiradaProblems({ ...post, voz: { bloques: ['Mirá esto.', ...V3.slice(1)] } }, 4).join(' ')).toMatch(/de 8 a 14 palabras/);
+    expect(vozRespiradaProblems({ ...post, voz: { bloques: ['Mirá esto.', ...V3.slice(1)] } }, 4).join(' ')).toMatch(/de 6 a 14 palabras/);
     // Golpe inicial: el gancho arranca con pregunta o exclamación, nunca con una afirmación plana.
     expect(vozRespiradaProblems({ ...post, voz: { bloques: ['Otro finde igual que siempre, cortá la rutina en Saavedra.', ...V3.slice(1)] } }, 4).join(' ')).toMatch(/arrancá con/);
     expect(vozRespiradaProblems({ date: '2026-12-08', voz: { texto: 'Todo junto.' } }).join(' ')).toMatch(/bloques/);

@@ -22,6 +22,9 @@ export const RITMO = '+5%';
 export const PROSODIA = {
   // Boom de arranque (dueño, 06/12/2026): el gancho sale de un tirón, con más energía, sin pausas adentro.
   gancho: { rate: '+9%', pitch: '+6Hz', volume: '+10%' },
+  // Golpe (dueño, 07/12/2026, benchmark de reels: "que traiga cierta exclamación en los primeros segundos"): la
+  // primera oración del gancho, de 2 a 5 palabras, sale sola, más aguda, rápida y fuerte, y después la promesa.
+  golpe: { rate: '+14%', pitch: '+18Hz', volume: '+20%' },
   parada: { rate: RITMO, pitch: '+0Hz', volume: '+0%' },
   cierre: { rate: '+3%', pitch: '+2Hz', volume: '+0%' },
 };
@@ -32,7 +35,7 @@ export const VOZ_AB = ['tomas', 'elena'];
 /** Cierre obligatorio de todo video con voz (dueño, 06/12/2026), escrito como se pronuncia; *…* = énfasis. */
 export const CIERRE_VOZ = 'Para innovar en tus planes, *chehagamos punto com*.';
 /** Silencio que se oye (s): 500 ms después del gancho, entre paradas y antes del cierre; 350 ms entre frases. */
-export const PAUSAS = { gancho: 0.5, parada: 0.55, cierre: 0.55, frase: 0.35 };
+export const PAUSAS = { gancho: 0.5, parada: 0.55, cierre: 0.55, frase: 0.35, golpe: 0.25 };
 /** Aire que se deja antes de la primera palabra y después de la última de cada bloque (s). */
 export const ENTRADA = 0.03;
 export const COLA = 0.12;
@@ -43,6 +46,17 @@ export const MIN_PALABRAS_GANCHO = 8;
 export const MAX_PALABRAS_GANCHO = 14;
 export const MAX_PALABRAS_ORACION = 12;
 export const MAX_ORACIONES_PARADA = 2;
+/**
+ * Gancho en dos partes (dueño, 07/12/2026): desde esta fecha el gancho es "golpe + promesa". El golpe es la primera
+ * oración (2 a 5 palabras, con ¿ o ¡: una reacción, no una descripción) y va dicho solo; con "voz.duo": true lo dice
+ * la otra voz (Tomás si habla Elena) y la principal responde. Las piezas de video de la cola llevan voz siempre.
+ */
+export const GOLPE_DESDE = '2026-12-08';
+export const MIN_PALABRAS_GOLPE = 2;
+export const MAX_PALABRAS_GOLPE = 5;
+export const MIN_PALABRAS_GANCHO_GOLPE = 6;
+/** La otra voz del dúo. */
+export const otraVoz = (quien) => (quien === 'tomas' ? 'elena' : 'tomas');
 /** Python: en Windows el de python.org se llama python; en Actions (Linux), python3. */
 export const PYTHON = process.env.PYTHON ?? (process.platform === 'win32' ? 'python' : 'python3');
 export const MAX_TEXTO = 260;
@@ -157,7 +171,7 @@ const sumar = (base, extra, unidad) => {
  * variacion.pausa s), como habla una persona: ninguna frase sale calcada a la anterior. El gancho no varía de tono
  * (su golpe es el aprobado) y las pausas quedan siempre entre 0,45 y 0,65 s entre bloques y 0,28 y 0,42 s entre frases.
  */
-export function segmentosDe(bloques, { perfil = PERFIL_APROBADO, semilla = '' } = {}) {
+export function segmentosDe(bloques, { perfil = PERFIL_APROBADO, semilla = '', golpe = false, duo = null } = {}) {
   const n = bloques.length;
   const out = [];
   const pros = perfil?.prosodia ?? PROSODIA;
@@ -165,18 +179,22 @@ export function segmentosDe(bloques, { perfil = PERFIL_APROBADO, semilla = '' } 
   const rnd = azarDe(`${perfil?.id ?? 'aprobada'}/${semilla}`);
   bloques.forEach((b, i) => {
     // El gancho va entero en un solo segmento (sin el silencio de 350 ms entre sus frases): sale de un tirón.
-    const frasesB = i === 0 && n > 1 ? [String(b).trim()] : (String(b).match(/[^.?!…]+[.?!…]*/g)?.map((x) => x.trim()).filter((x) => /\p{L}/u.test(x)) ?? []);
+    // Con golpe (07/12/2026): el gancho se parte en golpe (primera oración, sola) y promesa (el resto, de un tirón).
+    const todas = String(b).match(/[^.?!…]+[.?!…]*/g)?.map((x) => x.trim()).filter((x) => /\p{L}/u.test(x)) ?? [];
+    const conGolpe = golpe && i === 0 && n > 1 && todas.length > 1;
+    const frasesB = conGolpe ? [todas[0], todas.slice(1).join(' ')] : i === 0 && n > 1 ? [String(b).trim()] : todas;
     frasesB.forEach((f, k) => {
-      const parte = parteDe(i, n);
+      const parte = conGolpe && k === 0 ? 'golpe' : parteDe(i, n);
       const base = pros[parte] ?? PROSODIA[parte];
       // El gancho ya tiene su energía propia: el énfasis no se suma ahí.
       const enfasis = i > 0 && /\*[^*]+\*/.test(f);
       const dr = jitter(rnd, v.rate);
-      const dp = parte === 'gancho' ? 0 : jitter(rnd, v.pitch);
+      const dp = parte === 'gancho' || parte === 'golpe' ? 0 : jitter(rnd, v.pitch);
       const dpausa = (rnd() * 2 - 1) * (v.pausa ?? 0);
       const pausaBase = k < frasesB.length - 1 ? PAUSAS.frase : pausaTras(i, n);
-      const pausa = pausaBase === 0 ? 0 : k < frasesB.length - 1 ? entre(pausaBase + dpausa, 0.28, 0.42) : entre(pausaBase + dpausa, 0.45, 0.65);
+      const pausa = parte === 'golpe' ? PAUSAS.golpe : pausaBase === 0 ? 0 : k < frasesB.length - 1 ? entre(pausaBase + dpausa, 0.28, 0.42) : entre(pausaBase + dpausa, 0.45, 0.65);
       out.push({
+        ...(parte === 'golpe' && duo ? { quien: duo } : {}),
         texto: hablado(f),
         bloque: i,
         enfasis,
@@ -241,11 +259,21 @@ export function vozRespiradaProblems(post, partes = null) {
   const bs = v.bloques.map((b) => String(b).trim());
   if (bs.some(esCierre)) e.push('voz.bloques: no escribas el cierre, lo suma el robot (rota desde content/social/voz_registro.json)');
   const [gancho, ...resto] = bs;
+  const conGolpe = (post.date ?? '') >= GOLPE_DESDE;
+  if (conGolpe) {
+    // Golpe + promesa (dueño, 07/12/2026): la primera oración es una reacción corta que la voz dice sola.
+    const [g1, ...promesa] = oracionesDe(gancho);
+    const ng1 = palabrasDe(g1).length;
+    if (!promesa.length) e.push('voz.bloques[0] (gancho): golpe + promesa en dos oraciones ("¡¿Otra vez lo mismo?! Te armo la tarde en Saavedra.")');
+    else if (ng1 < MIN_PALABRAS_GOLPE || ng1 > MAX_PALABRAS_GOLPE) e.push(`voz.bloques[0] (golpe): la primera oración va de ${MIN_PALABRAS_GOLPE} a ${MAX_PALABRAS_GOLPE} palabras (tiene ${ng1}: "${g1}")`);
+    if (v.duo !== undefined && typeof v.duo !== 'boolean') e.push('voz.duo: true o false');
+  }
   // Golpe inicial (dueño, 06/12/2026): el gancho abre con pregunta o exclamación para que la voz levante la
   // entonación desde la primera sílaba; nada de afirmación plana.
   if (gancho && !/^[¿¡]/.test(hablado(gancho))) e.push('voz.bloques[0] (gancho): arrancá con "¿" o "¡" para que la voz levante desde la primera sílaba');
   const ng = palabrasDe(hablado(gancho)).length;
-  if (ng < MIN_PALABRAS_GANCHO || ng > MAX_PALABRAS_GANCHO) e.push(`voz.bloques[0] (gancho): de ${MIN_PALABRAS_GANCHO} a ${MAX_PALABRAS_GANCHO} palabras (tiene ${ng})`);
+  const minG = conGolpe ? MIN_PALABRAS_GANCHO_GOLPE : MIN_PALABRAS_GANCHO;
+  if (ng < minG || ng > MAX_PALABRAS_GANCHO) e.push(`voz.bloques[0] (gancho): de ${minG} a ${MAX_PALABRAS_GANCHO} palabras (tiene ${ng})`);
   bs.forEach((b, i) => {
     const os = oracionesDe(b);
     const larga = os.find((o) => palabrasDe(o).length > MAX_PALABRAS_ORACION);
@@ -272,14 +300,14 @@ export function duracionAudio(file, bin = ffmpegBin()) {
  * Deja <base>.mp3, .palabras.json, .bloques.json, .srt y .vtt. Devuelve { mp3, srt, vtt, palabras, bloques, seconds,
  * voz } o null si edge-tts o ffmpeg fallan (el video sale igual, con música sola).
  */
-export function generarVozBloques(bloques, quien, base, { run = execFileSync, bin = ffmpegBin(), dur = duracionAudio, perfil = PERFIL_APROBADO, semilla = base } = {}) {
+export function generarVozBloques(bloques, quien, base, { run = execFileSync, bin = ffmpegBin(), dur = duracionAudio, perfil = PERFIL_APROBADO, semilla = base, golpe = false, duo = false } = {}) {
   mkdirSync(base.replace(/\/[^/]+$/, ''), { recursive: true });
   const voz = VOCES[quien] ?? VOCES.elena;
   const partes = [];
   writeFileSync(`${base}.ssml`, ssmlDe(bloques, voz, perfil));
   try {
-    segmentosDe(bloques, { perfil, semilla }).forEach((sg, i) => {
-      run(PYTHON, ['scripts/social/voz_palabras.py', voz, sg.rate, `${base}-s${i}`, sg.texto, sg.pitch, sg.volume], { stdio: ['ignore', 'ignore', 'inherit'] });
+    segmentosDe(bloques, { perfil, semilla, golpe, duo: duo ? otraVoz(quien) : null }).forEach((sg, i) => {
+      run(PYTHON, ['scripts/social/voz_palabras.py', sg.quien ? VOCES[sg.quien] : voz, sg.rate, `${base}-s${i}`, sg.texto, sg.pitch, sg.volume], { stdio: ['ignore', 'ignore', 'inherit'] });
       partes.push({ mp3: `${base}-s${i}.mp3`, palabras: JSON.parse(readFileSync(`${base}-s${i}.palabras.json`, 'utf8')), dur: dur(`${base}-s${i}.mp3`, bin), bloque: sg.bloque, pausa: sg.pausa });
     });
   } catch (err) {

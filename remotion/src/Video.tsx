@@ -43,8 +43,10 @@ const Gancho: React.FC<{ g: Guion; look: Look; fotos: Foto[] }> = ({ g, look, fo
         )}
         <AbsoluteFill style={{ backgroundColor: pal.velo }} />
         <AbsoluteFill style={{ justifyContent: 'center', alignItems: 'center', fontFamily: FUENTE }}>
-          <Golpe desde={0}>
-            <div style={{ backgroundColor: pal.acento, color: pal.tintaAcento, fontWeight: 800, fontSize: entra(g.gancho.etiqueta, 96, 1100), letterSpacing: 6, textTransform: 'uppercase', padding: '10px 40px', borderRadius: 18, transform: 'rotate(-4deg)' }}>
+          {/* Golpe gigante desde el cuadro 0 (dueño, 07/12/2026, benchmark de reels): la etiqueta es el golpe que dice la
+              voz, en dos renglones si hace falta, y ya está entrando en el primer cuadro (desde -3). */}
+          <Golpe desde={-3}>
+            <div style={{ backgroundColor: pal.acento, color: pal.tintaAcento, fontWeight: 800, fontSize: Math.min(150, Math.floor(1700 / Math.max(1, Math.ceil(g.gancho.etiqueta.length / 2)))), lineHeight: 1, letterSpacing: 4, textTransform: 'uppercase', textAlign: 'center', maxWidth: 900, padding: '18px 44px', borderRadius: 22, transform: 'rotate(-4deg)' }}>
               {g.gancho.etiqueta}
             </div>
           </Golpe>
