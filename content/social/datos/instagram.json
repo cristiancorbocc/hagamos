@@ -1,12 +1,28 @@
 {
-  "fetchedAt": "2026-12-07T18:28:57.874Z",
+  "fetchedAt": "2026-12-07T18:44:15.377Z",
   "account": {
     "id": "17841440453287173",
     "followers_count": 9,
     "follows_count": 2,
-    "media_count": 34
+    "media_count": 35
   },
   "media": [
+    {
+      "id": "18156602983545750",
+      "caption": "Norte sin auto: 3 paradas para esta tarde de feriado.\n\n🌳 Barrancas de Belgrano: parque en desnivel con glorieta, a metros del Barrio Chino\n🎠 Parque Saavedra: ",
+      "comments_count": 0,
+      "like_count": 0,
+      "media_type": "VIDEO",
+      "permalink": "https://www.instagram.com/reel/DgqEw-ipR9q/",
+      "timestamp": "2026-12-07T18:29:33+0000",
+      "insights": {
+        "reach": 0,
+        "views": 0,
+        "saved": 0,
+        "shares": 0,
+        "total_interactions": 0
+      }
+    },
     {
       "id": "17916800298591121",
       "caption": "Lunes no laborable y mañana feriado: 4 paseos del oeste de Buenos Aires para hacer hoy sin auto.\n\n⛪ Plaza Flores y la Basílica, en Flores\n🍜 Barrio Coreano, sob",
@@ -16,8 +32,8 @@
       "permalink": "https://www.instagram.com/reel/DgpwKBcBdJV/",
       "timestamp": "2026-12-07T15:29:30+0000",
       "insights": {
-        "reach": 40,
-        "views": 48,
+        "reach": 43,
+        "views": 52,
         "saved": 0,
         "shares": 0,
         "total_interactions": 1
@@ -33,7 +49,7 @@
       "timestamp": "2026-12-07T13:29:26+0000",
       "insights": {
         "reach": 73,
-        "views": 77,
+        "views": 78,
         "saved": 0,
         "shares": 0,
         "total_interactions": 3
@@ -113,7 +129,7 @@
       "timestamp": "2026-12-06T20:29:25+0000",
       "insights": {
         "reach": 74,
-        "views": 84,
+        "views": 85,
         "saved": 0,
         "shares": 0,
         "total_interactions": 0
@@ -289,7 +305,7 @@
       "timestamp": "2026-12-05T13:29:21+0000",
       "insights": {
         "reach": 105,
-        "views": 118,
+        "views": 119,
         "saved": 1,
         "shares": 0,
         "total_interactions": 2
@@ -309,22 +325,6 @@
         "saved": 1,
         "shares": 0,
         "total_interactions": 7
-      }
-    },
-    {
-      "id": "18009221340008136",
-      "caption": "5 bares escondidos en Buenos Aires para este viernes:\n\n🚪 Puerta Uno, Belgrano: detrás de una puerta negra, uno de los primeros bares ocultos de la ciudad\n🧊 SE",
-      "comments_count": 0,
-      "like_count": 1,
-      "media_type": "VIDEO",
-      "permalink": "https://www.instagram.com/reel/DgjJNzOBhiB/",
-      "timestamp": "2026-12-05T01:53:44+0000",
-      "insights": {
-        "reach": 104,
-        "views": 120,
-        "saved": 1,
-        "shares": 0,
-        "total_interactions": 2
       }
     }
   ]

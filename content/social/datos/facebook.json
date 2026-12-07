@@ -1,10 +1,19 @@
 {
-  "fetchedAt": "2026-12-07T18:31:22.313Z",
+  "fetchedAt": "2026-12-07T18:44:18.348Z",
   "account": {
     "followers": 1,
     "likes": 1
   },
   "posts": [
+    {
+      "id": "1483709388158492_122105731305566504",
+      "createdAt": "2026-12-07T18:31:27+0000",
+      "url": "https://www.facebook.com/reel/1170682805501019/",
+      "text": "Esta tarde de lunes no laborable, 3 paradas al norte de Buenos Aires: las Barrancas de Belgrano, el Parque Saavedra y el Paseo de la Costa de Vicente López. Con",
+      "reactions": 0,
+      "comments": 0,
+      "shares": 0
+    },
     {
       "id": "1483709388158492_122105589273566504",
       "createdAt": "2026-12-07T15:30:39+0000",
@@ -172,15 +181,6 @@
       "createdAt": "2026-12-05T11:10:13+0000",
       "url": "https://www.facebook.com/reel/1143960625066892/",
       "text": "4 cafés notables de Buenos Aires para el desayuno de este sábado:\n\n🏛️ Confitería La Ideal, San Nicolás: de 1912, con cúpula de vitrales\n🥪 Café Margot, Boedo: ",
-      "reactions": 0,
-      "comments": 0,
-      "shares": 0
-    },
-    {
-      "id": "1483709388158492_122103105069566504",
-      "createdAt": "2026-12-05T01:54:50+0000",
-      "url": "https://www.facebook.com/reel/1484935770408620/",
-      "text": "5 bares escondidos en Buenos Aires para este viernes:\n\n🚪 Puerta Uno, Belgrano: detrás de una puerta negra\n🧊 SESH Bar, Palermo: se entra por las heladeras de u",
       "reactions": 0,
       "comments": 0,
       "shares": 0
