@@ -297,7 +297,8 @@ export function AgendaPage({ events = AGENDA_EVENTS, now, fixedCategory, landing
   const selectedDay = searching ? null : when === 'today' ? today : isPreset(when) ? null : when;
   const destacado = !fixedCategory && !landing && !narrowed && visible.length > 3 ? pickDestacado(scoped, today) : null;
   // Mapa del día (07/12/2026): con un día elegido, el botón abre el mapa con lo de ese día solo.
-  const mapaHref = selectedDay ? `/mapa?capa=agenda&fecha=${selectedDay}` : '/mapa?capa=agenda';
+  // Con "De noche" o "Gratis" puestos, el mapa abre igual (07/12/2026: "Hoy a la noche" → mapa de esta noche).
+  const mapaHref = `/mapa?capa=agenda${selectedDay ? `&fecha=${selectedDay}` : ''}${momento !== 'all' ? `&momento=${momento}` : ''}${onlyFree ? '&gratis=1' : ''}`;
   const inStrip = selectedDay !== null && days.some((d) => d.iso === selectedDay);
   const cardDay = (e: AgendaEvent) => selectedDay ?? nextDate(e, today);
 

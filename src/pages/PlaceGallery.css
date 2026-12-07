@@ -47,3 +47,115 @@
     scroll-behavior: smooth;
   }
 }
+
+/* Tocar una foto la abre en grande: el botón cubre la foto (el © de la esquina queda encima, se puede tocar). */
+.place-gallery-list > li {
+  position: relative;
+}
+
+.place-gallery-zoom {
+  position: absolute;
+  inset: 0;
+  border: 0;
+  border-radius: var(--r-card);
+  background: transparent;
+  cursor: zoom-in;
+}
+
+.place-gallery .photo-credit {
+  z-index: 1;
+}
+
+/* A pantalla completa: fondo negro, la foto entera (sin recortar) y una fila que se desliza con imán. */
+.gallery-full {
+  width: 100vw;
+  max-width: none;
+  height: 100dvh;
+  max-height: none;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  background: #000;
+  color: #fff;
+}
+
+.gallery-full::backdrop {
+  background: rgb(0 0 0 / 0.9);
+}
+
+.gallery-full__tira {
+  display: flex;
+  height: 100%;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  overflow-x: auto;
+  scroll-snap-type: x mandatory;
+  overscroll-behavior: contain;
+  scrollbar-width: none;
+}
+
+.gallery-full__tira > li {
+  position: relative;
+  flex: 0 0 100%;
+  display: grid;
+  place-items: center;
+  scroll-snap-align: center;
+}
+
+.gallery-full__tira img {
+  width: 100%;
+  height: auto;
+  max-height: 100%;
+  object-fit: contain;
+}
+
+.gallery-full__cuenta {
+  position: absolute;
+  bottom: max(var(--s4), env(safe-area-inset-bottom));
+  left: 50%;
+  margin: 0;
+  transform: translateX(-50%);
+  font-size: 0.875rem;
+}
+
+.gallery-full__cerrar,
+.gallery-full__nav {
+  position: absolute;
+  display: grid;
+  place-items: center;
+  width: 48px;
+  height: 48px;
+  border: 0;
+  border-radius: 50%;
+  background: rgb(0 0 0 / 0.55);
+  color: #fff;
+  font-size: 2rem;
+  line-height: 1;
+  cursor: pointer;
+}
+
+.gallery-full__cerrar {
+  top: max(var(--s3), env(safe-area-inset-top));
+  right: var(--s3);
+}
+
+.gallery-full__nav {
+  top: 50%;
+  transform: translateY(-50%);
+}
+
+.gallery-full__nav--prev {
+  left: var(--s2);
+}
+
+.gallery-full__nav--next {
+  right: var(--s2);
+}
+
+/* En el celular se desliza con el dedo: las flechas sobran. */
+@media (hover: none) {
+  .gallery-full__nav {
+    display: none;
+  }
+}

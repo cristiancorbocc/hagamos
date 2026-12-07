@@ -1,5 +1,16 @@
 # DECISIONS — MVP local HAGAMOS (2026-11-10)
 
+## 8.ª tanda de UI (07/12/2026, dueño: "Sí, avanzá")
+
+- Galería a pantalla completa: `<dialog>` nativo (Esc cierra, foco adentro), se desliza con el dedo y en compu tiene
+  flechas. Las fotos grandes se montan solo al abrir (no se bajan de más ni duplican fotos en la página).
+- Portada: "Últimos días" (`ultimosDias`): lo que ya está en cartel y termina en ≤7 días, sin recurrentes ni las de un
+  solo día, sin repetir lo de "Esta semana".
+- Mapa: los filtros viven en el link (`?capa`, `fecha`, `tipo`, `zona`, `gratis`, `chicos`, `momento`, leídos contra
+  listas cerradas; `replaceState`, sin sumar pasos al historial) y "Compartir este mapa" lo manda por WhatsApp. Desde
+  la agenda con "De noche" o "Gratis", el mapa abre igual ("Hoy a la noche" → mapa de esta noche).
+- Fichas de lugar, barrio y tipo: dos preguntas frecuentes a la vista y el resto plegado (siguen en el HTML y el JSON-LD).
+
 ## 7.ª tanda de UI (07/12/2026, dueño: "Sí, avanzá")
 
 - Fuentes al pie de la agenda plegadas en "Fuentes (n)" (siguen en el HTML para buscadores); el destacado de la

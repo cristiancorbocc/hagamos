@@ -4243,9 +4243,14 @@ html:has(.quick-actions:not([hidden])) .to-top {
   color: var(--ink-muted);
 }
 
-.agenda-sources summary {
+.agenda-sources summary,
+.faq-mas summary {
   cursor: pointer;
   padding: 12px 0;
+}
+
+.faq-mas {
+  margin-top: var(--s2);
 }
 
 .agenda-sources .agenda-source {

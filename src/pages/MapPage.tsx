@@ -16,6 +16,7 @@ import { PLACE_COORDS } from '../places/coords';
 import { abiertoAhora, ahoraEnBA, esFeriado } from '../places/horarios';
 import { PLACES, type Place, PLACE_GROUPS, filterFromQuery, groupOf, type PlaceGroup } from '../places/places';
 import { placeImage, placeMapUrl, placePath } from '../places/paths';
+import { SITE_URL } from '../config/site';
 import { Link } from '../router';
 import { useAnnounce } from '../state/AppState';
 import { ESCAPADAS, escapadaPath, tiempoLabel, type Escapada } from '../escapadas/escapadas';
@@ -60,6 +61,41 @@ export type Pin = PlacePin | VenuePin | EscapadaPin;
 
 export const escapadaPins = (): EscapadaPin[] =>
   ESCAPADAS.map((e) => ({ kind: 'escapada' as const, key: `e:${e.slug}`, lat: e.coords[0], lng: e.coords[1], zone: 'Escapadas', escapada: e }));
+
+/** Zona en el link del mapa (?zona=palermo): una lista cerrada, nunca el texto tal cual. */
+const ZONE_SLUG: Record<Zone | 'Escapadas', string> = { Centro: 'centro', 'Palermo y Chacarita': 'palermo', Norte: 'norte', Sur: 'sur', Oeste: 'oeste', Escapadas: 'escapadas' };
+
+export interface MapaFiltros {
+  soloAgenda: boolean;
+  zone: ZoneChip;
+  group: PlaceGroup | 'all';
+  onlyFree: boolean;
+  kids: boolean;
+  momento: Momento | 'all';
+  dia: string | null;
+}
+
+/** Los filtros del mapa en el link (07/12/2026): se comparte "gratis de noche en Palermo" tal cual se ve. */
+export function mapaQuery(f: MapaFiltros): string {
+  const q = new URLSearchParams();
+  if (f.soloAgenda) q.set('capa', 'agenda');
+  if (f.dia) q.set('fecha', f.dia);
+  if (f.group !== 'all') q.set('tipo', f.group);
+  if (f.zone !== 'all') q.set('zona', ZONE_SLUG[f.zone]);
+  if (f.onlyFree) q.set('gratis', '1');
+  if (f.kids) q.set('chicos', '1');
+  if (f.momento !== 'all') q.set('momento', f.momento);
+  const s = q.toString();
+  return s ? `?${s}` : '';
+}
+
+/** Lee la zona y el momento del link contra listas cerradas (un valor desconocido = sin filtro). */
+export function leerMapaQuery(search: string): { zone: ZoneChip; momento: Momento | 'all'; gratis: boolean; chicos: boolean } {
+  const q = new URLSearchParams(search);
+  const z = (Object.keys(ZONE_SLUG) as Array<Zone | 'Escapadas'>).find((k) => ZONE_SLUG[k] === q.get('zona'));
+  const m = q.get('momento');
+  return { zone: z ?? 'all', momento: m === 'tarde' || m === 'noche' ? m : 'all', gratis: q.get('gratis') === '1', chicos: q.get('chicos') === '1' };
+}
 
 const ZONE_LABEL: Record<Zone, string> = { Centro: 'Centro', 'Palermo y Chacarita': 'Palermo', Norte: 'Norte', Sur: 'Sur', Oeste: 'Oeste' };
 
@@ -220,18 +256,19 @@ export function MapPage({ now }: { now?: Date }) {
   // ?capa=agenda (desde la Agenda) abre directo lo que pasa esta semana; ?tipo= (desde Lugares) abre ya filtrado.
   const capaAgenda = new URLSearchParams(search).get('capa') === 'agenda';
   const initial = filterFromQuery(search);
+  const desdeLink = leerMapaQuery(search);
   // Mapa del día (07/12/2026): ?capa=agenda&fecha=AAAA-MM-DD (desde la tira de la Agenda) muestra solo ese día.
   const pedido = capaAgenda ? parseWhen(search, today) : null;
   const dia = pedido && !isPreset(pedido) ? pedido : null;
   const periodo = !dia ? 'esta semana' : dia === today ? 'hoy' : 'ese día';
   const [show, setShow] = useState<Record<Kind, boolean>>({ place: !capaAgenda, escapada: !capaAgenda, venue: true });
-  const [zone, setZone] = useState<ZoneChip>('all');
+  const [zone, setZone] = useState<ZoneChip>(desdeLink.zone);
   const [group, setGroup] = useState<PlaceGroup | 'all'>(initial === 'chicos' || initial === 'gratis' ? 'all' : initial);
-  const [onlyFree, setOnlyFree] = useState(initial === 'gratis');
-  const [kids, setKids] = useState(initial === 'chicos');
+  const [onlyFree, setOnlyFree] = useState(initial === 'gratis' || desdeLink.gratis);
+  const [kids, setKids] = useState(initial === 'chicos' || desdeLink.chicos);
   const [abierto, setAbierto] = useState<Date | null>(null);
-  const [momento, setMomento] = useState<Momento | 'all'>('all');
-  const [filtersOpen, setFiltersOpen] = useState(initial !== 'all');
+  const [momento, setMomento] = useState<Momento | 'all'>(desdeLink.momento);
+  const [filtersOpen, setFiltersOpen] = useState(initial !== 'all' || desdeLink.zone !== 'all' || desdeLink.gratis || desdeLink.chicos || desdeLink.momento !== 'all');
   const [full, setFull] = useState(false);
   const [selected, setSelected] = useState<Pin | null>(null);
   const [inView, setInView] = useState<string[] | null>(null);
@@ -410,6 +447,12 @@ export function MapPage({ now }: { now?: Date }) {
     </button>
   );
 
+  const query = mapaQuery({ soloAgenda: !show.place && !show.escapada && show.venue, zone, group, onlyFree, kids, momento, dia });
+  // El link sigue a los filtros (sin sumar pasos al historial): copiar la dirección o volver atrás conserva el mapa.
+  useEffect(() => {
+    if (window.location.search !== query) window.history.replaceState(window.history.state, '', `${window.location.pathname}${query}${window.location.hash}`);
+  }, [query]);
+  const shareHref = `https://wa.me/?text=${encodeURIComponent(`Mirá este mapa de planes: ${SITE_URL}/mapa${query}`)}`;
   const visible = inView ? pins.filter((p) => inView.includes(p.key)) : pins;
   const listed = visible.slice(0, 12);
 
@@ -469,6 +512,12 @@ export function MapPage({ now }: { now?: Date }) {
         </button>
         {selected && <MapSheet pin={selected} today={today} periodo={periodo} onClose={() => setSelected(null)} />}
       </div>
+
+      <p className="map-share">
+        <a className="btn btn--quiet btn--small" href={shareHref} target="_blank" rel="noopener noreferrer" data-ev="share" data-ev-type="map" data-ev-label="whatsapp_mapa">
+          Compartir este mapa<span className="visually-hidden"> por WhatsApp (se abre en otra pestaña)</span>
+        </a>
+      </p>
 
       {/* Lo que se ve en el mapa, como lista: se toca y el mapa lo marca. También sirve sin mapa (teclado y lectores). */}
       <section className="map-list" aria-labelledby="map-list-title">

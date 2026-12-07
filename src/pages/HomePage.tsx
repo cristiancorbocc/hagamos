@@ -9,7 +9,7 @@ import { PlanThumb } from '../components/PlanThumb';
 import { PageHeading } from '../components/PageHeading';
 import { AUDIENCE_HINT, AUDIENCE_LABEL } from '../domain/labels';
 import { SURPRISE_PREFERENCES } from '../domain/recommender';
-import { AGENDA_EVENTS, agendaPath, displayTitle, filterEvents, formatDates, highlights } from '../events/agenda';
+import { AGENDA_EVENTS, agendaPath, displayTitle, filterEvents, formatDates, formatDay, highlights, ultimosDias } from '../events/agenda';
 import { PLACES_COUNT } from '../places/count';
 import { addDays, todayInBuenosAires } from '../events/importer';
 import { MONTHS, monthPath } from '../events/month';
@@ -39,6 +39,7 @@ export function HomePage() {
   const savedCount = Object.keys(guest.items).length;
   const today = todayInBuenosAires(new Date());
   const cityPicks = highlights(AGENDA_EVENTS, today);
+  const ultimos = ultimosDias(AGENDA_EVENTS, today, 4, new Set(cityPicks.map((e) => e.id)));
   // Contador (dueño, 03/12/2026: "mostrar números siempre es indicio de confianza"): todo real, contado de lo publicado.
   // La próxima fecha especial (feriado, Navidad…) si toca en las próximas dos semanas.
   const fecha = fechasCercanas(today, 14)[0];
@@ -170,6 +171,30 @@ export function HomePage() {
                 <Link to={agendaPath(e.id)} className="city-item">
                   <PlanThumb id={e.id} clave={e.category} own={eventPhoto(e, AGENDA_EVENTS)} />
                   <span className="city-when">{formatDates(e, today)}</span>
+                  <span className="city-title">{displayTitle(e.title)}</span>
+                  <span className="city-where">
+                    {e.category}
+                    {e.venue ? ` · ${e.venue}` : ''}
+                  </span>
+                </Link>
+              </li>
+            ))}
+          </ul>
+        </section>
+      )}
+
+      {/* Últimos días (07/12/2026): lo que termina esta semana, lo que más apura. */}
+      {ultimos.length > 0 && (
+        <section className="home-city home-ultimos" aria-labelledby="ultimos-title">
+          <h2 id="ultimos-title" className="section-title">
+            Últimos días
+          </h2>
+          <ul className="city-list">
+            {ultimos.map((e) => (
+              <li key={e.id}>
+                <Link to={agendaPath(e.id)} className="city-item">
+                  <PlanThumb id={e.id} clave={e.category} own={eventPhoto(e, AGENDA_EVENTS)} />
+                  <span className="city-when">{e.end === today ? 'Termina hoy' : `Hasta el ${formatDay(e.end)}`}</span>
                   <span className="city-title">{displayTitle(e.title)}</span>
                   <span className="city-where">
                     {e.category}

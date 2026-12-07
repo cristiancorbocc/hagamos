@@ -143,3 +143,14 @@ describe('mapa', () => {
     expect(venueKey('Usina del Arte / Sala Sinfónica')).toBe('Usina del Arte');
   });
 });
+
+describe('filtros del mapa en el link (07/12/2026)', () => {
+  it('ida y vuelta con listas cerradas', async () => {
+    const { mapaQuery, leerMapaQuery } = await import('../pages/MapPage');
+    const q = mapaQuery({ soloAgenda: true, zone: 'Palermo y Chacarita', group: 'all', onlyFree: true, kids: false, momento: 'noche', dia: '2026-12-07' });
+    expect(q).toBe('?capa=agenda&fecha=2026-12-07&zona=palermo&gratis=1&momento=noche');
+    expect(leerMapaQuery(q)).toEqual({ zone: 'Palermo y Chacarita', momento: 'noche', gratis: true, chicos: false });
+    expect(leerMapaQuery('?zona=<script>&momento=madrugada')).toEqual({ zone: 'all', momento: 'all', gratis: false, chicos: false });
+    expect(mapaQuery({ soloAgenda: false, zone: 'all', group: 'all', onlyFree: false, kids: false, momento: 'all', dia: null })).toBe('');
+  });
+});

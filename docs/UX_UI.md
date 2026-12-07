@@ -88,7 +88,9 @@ Si se suma una página o un flujo nuevo al sitio, se suma a `scripts/qa-visual.m
 mismo cambio.
 
 ## Decisiones (lo último arriba)
-- 07/12/2026 (dueño, 7.ª tanda): los textos largos de fuentes van plegados en `<details>`; las sugerencias de
+- 07/12/2026 (dueño, 8.ª tanda): fotos en grande con `<dialog>` nativo, nunca un visor de terceros; los filtros
+  de una pantalla que se comparte van en el link con valores de lista cerrada; preguntas frecuentes: dos a la vista.
+ los textos largos de fuentes van plegados en `<details>`; las sugerencias de
   búsqueda son chips que completan el campo (nunca navegan solas); un mismo plan no aparece dos veces en una pantalla.
 - 07/12/2026 (dueño, 6.ª tanda): el mapa es un solo patrón: puntos agrupados, hoja abajo al tocar (React, nunca
   HTML crudo de Leaflet), lista "En esta parte del mapa" sincronizada y filtros plegados detrás de "Filtros · n". La

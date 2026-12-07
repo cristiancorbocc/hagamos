@@ -236,3 +236,15 @@ describe('proximasFunciones', () => {
     expect(proximasFunciones(ev, '2026-12-07')).toEqual([]);
   });
 });
+
+describe('ultimosDias', () => {
+  it('lo que ya está en cartel y termina en 7 días, lo que se va antes primero', async () => {
+    const { ultimosDias } = await import('./agenda');
+    const base = EVENTS[0]!;
+    const ev = (id: string, start: string, end: string, recurring = false) => ({ ...base, id, start, end, days: undefined, recurring });
+    const hoy = '2026-11-10';
+    const lista = [ev('a', '2026-11-01', '2026-11-15'), ev('b', '2026-11-01', '2026-11-11'), ev('c', '2026-11-10', '2026-11-12'), ev('d', '2026-11-01', '2026-11-30'), ev('e', '2026-11-01', '2026-11-12', true)];
+    expect(ultimosDias(lista, hoy).map((e) => e.id)).toEqual(['b', 'a']);
+    expect(ultimosDias(lista, hoy, 4, new Set(['b'])).map((e) => e.id)).toEqual(['a']);
+  });
+});

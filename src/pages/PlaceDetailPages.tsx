@@ -91,18 +91,34 @@ function GuidesList({ posts }: { posts: Post[] }) {
   );
 }
 
+const FAQ_VISIBLES = 2;
+
 function Faq({ items }: { items: Array<{ q: string; a: string }> }) {
   return (
     <section className="detail-section" aria-labelledby="faq-lugar">
       <h2 id="faq-lugar">Preguntas frecuentes</h2>
+      {/* Páginas más cortas (07/12/2026): a la vista las dos primeras; el resto, plegado (sigue en el HTML y en el JSON-LD). */}
       <dl className="faq">
-        {items.map((i) => (
+        {items.slice(0, FAQ_VISIBLES).map((i) => (
           <div key={i.q} className="faq-item">
             <dt>{i.q}</dt>
             <dd>{i.a}</dd>
           </div>
         ))}
       </dl>
+      {items.length > FAQ_VISIBLES && (
+        <details className="faq-mas">
+          <summary>Ver {items.length - FAQ_VISIBLES === 1 ? '1 pregunta más' : `${items.length - FAQ_VISIBLES} preguntas más`}</summary>
+          <dl className="faq">
+            {items.slice(FAQ_VISIBLES).map((i) => (
+              <div key={i.q} className="faq-item">
+                <dt>{i.q}</dt>
+                <dd>{i.a}</dd>
+              </div>
+            ))}
+          </dl>
+        </details>
+      )}
     </section>
   );
 }

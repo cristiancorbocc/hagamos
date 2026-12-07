@@ -341,3 +341,15 @@ export function proximasFunciones(e: AgendaEvent, today: string, max = 6): strin
   }
   return out;
 }
+
+/**
+ * Últimos días (07/12/2026): lo que ya está en cartel y termina en los próximos 7 días, lo que se va antes primero.
+ * Sin las recurrentes (no tienen fin real) ni las de un solo día (no "terminan": son ese día).
+ */
+export function ultimosDias(events: readonly AgendaEvent[], today: string, max = 4, excluir: ReadonlySet<string> = new Set()): AgendaEvent[] {
+  const hasta = addDays(today, 6);
+  return events
+    .filter((e) => !e.recurring && !excluir.has(e.id) && e.start < today && e.end >= today && e.end <= hasta)
+    .sort((a, b) => a.end.localeCompare(b.end) || a.title.localeCompare(b.title))
+    .slice(0, max);
+}

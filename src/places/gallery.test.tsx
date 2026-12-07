@@ -1,5 +1,5 @@
 import { existsSync, statSync } from 'node:fs';
-import { render, screen, within } from '@testing-library/react';
+import { fireEvent, render, screen, within } from '@testing-library/react';
 import { describe, expect, it } from 'vitest';
 import { App } from '../App';
 import { ALL_MISSIONS } from '../content/catalog';
@@ -69,5 +69,17 @@ describe('galería de la ficha de un lugar (dueño, 07/12/2026)', () => {
       expect(new Set(srcs).size, id).toBe(srcs.length);
       unmount();
     }
+  });
+});
+
+describe('galería a pantalla completa (07/12/2026)', () => {
+  it('tocar una foto abre las fotos en grande y "Cerrar" las cierra', () => {
+    renderAt('/lugares/plaza-de-mayo');
+    const dialog = document.querySelector('dialog.gallery-full') as HTMLDialogElement;
+    expect(dialog.open).toBe(false);
+    fireEvent.click(within(galeria()).getByRole('button', { name: 'Ver la foto 2 en grande' }));
+    expect(dialog.hasAttribute('open')).toBe(true);
+    expect(within(dialog).getByText(/2 de 3/)).toBeInTheDocument();
+    expect(within(dialog).getByRole('button', { name: 'Cerrar las fotos' })).toBeInTheDocument();
   });
 });
