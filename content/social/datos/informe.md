@@ -1,106 +1,48 @@
-# Informe de datos de redes, 2026-12-04
+# Informe de datos de redes, 2026-12-07 (lunes)
 
-Fuentes: instagram.json, tiktok.json y facebook.json (bajados el 04/12 02:17 UTC; TikTok 01:13 UTC), youtube.json (02:17 UTC), tablero.md, `content/analytics/latest.json` (generado el 04/12 08:45 UTC, datos hasta el 03/12). La cuenta tiene muy pocos seguidores (Instagram 2, TikTok 3, YouTube 3, Facebook 1), así que todo es **exploración**: ninguna cifra alcanza para concluir.
+Fuentes: tiktok.json (bajado 07/12 01:02 UTC), instagram.json (02:33 UTC), youtube.json (02:33 UTC), facebook.json, LEARNINGS.md (07/12), `content/analytics/latest.json` (generado 05/12, **datos del sitio solo hasta el 04/12**), publicado/. Cuentas con 4 a 8 seguidores: todo es **exploración**, ninguna cifra alcanza para concluir.
 
 Fuentes con problemas:
-- YouTube: sin comentarios (la API da "insufficient permissions"). Solo hay vistas y likes.
-- `noResults` viene vacío: no hay ideas de contenido por búsquedas sin resultado.
-- Las publicaciones de la cola/publicado no guardan el experimento en `publicado/`. Los cambios probados salen del tablero y de `cola/`.
-- Hoy sale a las 08:00 el versus Jardín Botánico vs Feria Plaza Francia. Todavía no tiene datos.
+- YouTube sin comentarios (permiso insuficiente en la API).
+- El sitio no trae datos del 05 y 06/12: no se puede medir el efecto del finde largo.
+- `noResults` trae una sola búsqueda (`/buscar`, 2 eventos) sin texto: no hay ideas de contenido por ese lado.
+- Retención: ninguna red la entrega (0 de 14 publicaciones). El índice de LEARNINGS usa solo guardados, compartidos y comentarios.
+- Mapeo TikTok a cola: TikTok no devuelve el id de la cola. Crucé por hora de subida a la bandeja contra la hora de `publicado/` (aproximado, ver método abajo).
 
-## 1. Ganadores y perdedores de hace 48 h (publicaciones del 02/12)
+## 1. Marcador de la semana: carrusel (photo) contra video en TikTok
 
-Promedios de referencia. TikTok, 6 videos: 292 vistas, 6,7 likes. TikTok, solo los 3 con 48 h: 473 vistas, 11,3 likes. Instagram, 8 publicaciones: alcance 4,4, 0 guardados, 0 compartidos. YouTube, 5 shorts: 147 vistas, 0,4 likes.
+Método: cada video de TikTok se asignó a la publicación de `publicado/` más cercana en hora. Solo cuentan los cruces con diferencia de 30 minutos o menos y sin ambigüedad (descarté 3 dudosos: 12-06 21:41, 12-05 12:37 y 12-05 22:06 como carrusel dudoso).
 
-| Publicación (02/12) | Cambio probado | TikTok vistas / likes / comentarios | Instagram alcance / guard. / comp. | Veredicto |
+| Formato | n | Vistas (promedio) | Likes (promedio) | Detalle de vistas |
 |---|---|---|---|---|
-| 12:30 "5 planes que no son un museo" | referencia (lista) | 496 / 23 / 0 (4 compartidos) | 3 / 0 / 0 | **Ganó en likes**: 23 contra 11,3 del promedio con 48 h. Es la mejor de las 6 en interacción (5,4 %). |
-| 19:15 "Cuánto calor hace" | tema clima, con pregunta para comentar | 570 / 8 / 0 | 5 / 0 / 0 | **Ganó en vistas** (570), perdió en likes (8). Pidió comentarios y no hubo ninguno. |
-| 22:00 "¿Qué plan te pinta?" | serie nueva, video estilo noche con bossa | 352 / 3 / 0 | 4 / 0 / 0 | **Perdió**: 352 vistas contra 473 y 3 likes contra 11,3. |
+| Carrusel (photo) | 4 | **293** | **4,0** | 515, 313, 167, 176 |
+| Video | 8 | **119** | **0,6** | 67, 105, 132, 96, 147, 135, 144, 122 |
 
-El 02/12 no tiene visitas al sitio identificables por red. La única red que llega etiquetada es Facebook, y ese día no se publicó ahí (ver sección 4).
+- El carrusel rinde unas 2,5 veces más en vistas y 6 veces más en likes. Con 48 h cumplidas hay solo 2 carruseles (515 y 313 vistas) contra 5 videos (96 a 147).
+- Comentarios 1 (en el carrusel del 04/12 18:44) y compartidos 0 en todo. Guardados: TikTok no los entrega.
+- Ojo: el video "Salí sin ir a un bar" del 03/12 22:56 (538 vistas, 12 likes) es el mejor de toda la cuenta y es un video; no entra en el cruce limpio porque su hora cae en otra pieza. Por eso la ventaja del carrusel es pista, no ley. n=4 contra n=8.
+- LEARNINGS (índice de la cuenta 1, n=14): remotion-lista 4,5 (n=2) arriba; adivina y paseo 0 (n=3 cada uno); versus 0 (n=1). **Pocos datos** en todos.
 
-Resultados más recientes (todavía sin 48 h, son preliminares):
-- 03/12 17:30 "Si te gusta X, andá a Y": TikTok 213 vistas y 4 likes (1,9 %). Está por debajo del promedio y de la lista de referencia (496 vistas, 5,4 %).
-- 03/12 14:15 San Telmo (fotos originales en alta): TikTok 92 vistas y 2 likes; Instagram 2 de alcance.
-- 03/12 19:30 Puerto Madero al atardecer: TikTok 31 vistas y 0 likes; Instagram 4 de alcance.
-- 03/12 19:30 "5 planes del finde": Instagram 15 de alcance. Es la mejor publicación de Instagram, aunque con 0 guardados y 0 compartidos.
-- 03/12 21:30 adivina: Instagram 1 de alcance.
+## 2. Por formato, horario y tema (con n=3 o más)
 
-## 2. Por formato, horario y tema
+- Formato: placas/carrusel (n=5 en LEARNINGS) índice 1; adivina 0 y paseo 0. Lista con n=2 todavía no alcanza.
+- Horario (TikTok, vistas): 18:44 a 18:57 UTC dio 515, 313 y 167 (3 datos, todos carrusel, promedio 332); el resto de franjas tiene menos de 3 datos. El horario va mezclado con el formato: no se separan.
+- Tema: listas de planes gratis del día ("hoy viernes", "sábado 5/12", "6/12") son lo mejor (515, 313, 167 vistas). Paseos de barrio y adivina, lo peor (0 de índice). Cada tema tiene 3 o menos.
+- Voz (cierre y perfil): 0 pruebas con dato en `voz_registro.json`. Sin datos.
 
-Con menos de 3 publicaciones medidas no se concluye. Se marca **pocos datos**.
+## 3. Instagram, YouTube y sitio
 
-**Por formato** (TikTok vistas y likes; alcance de Instagram)
+- Instagram (20 reels en `instagram.json`, ninguno carrusel): alcance 7 a 119, promedio 77. Los 5 con guardados son del 05/12 temprano (guardados 1 a 2 cada uno, 6 en total); desde el 05/12 13:29 casi no hay guardados. Compartidos: 1 en total (12-05 18:29). Los reels de las 15:29 y 20:29 tuvieron alcance 7 y 12: las franjas 15:30 y 20:30 del 05/12 se hundieron.
+- YouTube: 3.259 vistas en 19 videos (4 suscriptores). El short de sábado a la noche en grupo (06/12) lleva 271 vistas.
+- **Sitio (hasta el 04/12):** 343 sesiones en el mes contra meta de 100.000 (0,3 %), ritmo de 7 días 86 por día, proyección 2.665, **no llega**. Social orgánico: 42 sesiones, todas de **Facebook**, 37 con interacción (88 %). Instagram, TikTok y YouTube: **0 sesiones identificadas** (los links no llevan utm de esas redes). Pico del 04/12: 265 sesiones, casi todas "Direct", sin causa clara.
+- Páginas de llegada desde Facebook que retienen (04/12): `/lugares/tipo/coctelerias` 11 sesiones, 7 con interacción; `/blog/que-hacer-el-fin-de-semana-largo...` 8 sesiones, 7 con interacción; `/agenda/gratis` 3 de 3. Pocos segundos de permanencia (2 a 4).
 
-| Formato | Publicaciones | TikTok | Instagram | YouTube | Lectura |
-|---|---|---|---|---|---|
-| Lista o carrusel de planes (5 planes, finde, "si te gusta", calor, noche) | 5 | 496/23, 570/8, 352/3, 213/4, sin dato | 3, 5, 4, 15, 1 (promedio 5,6) | – | Es lo que mejor rinde en TikTok (promedio 408 vistas, 9,5 likes con 4 datos). Es la única con n≥3. |
-| Paseo | 3 (San Telmo 12:30, San Telmo 14:15, Puerto Madero) | 92/2 y 31/0 (promedio 62 vistas) | 2 y 4 (el de 12:30 sin dato) | 282 y 2 vistas (San Telmo) | **Pocos datos.** Va bajo en TikTok. |
-| Adivina | 1 | sin dato | 1 | 255 vistas, 2 likes, 1 comentario | **Pocos datos.** Es el único comentario de YouTube de toda la semana. |
-| Versus | 0 propias en el tablero; 1 short en YouTube ("¿Tigre o Jardín Japonés?") | sin dato | sin dato | 186 vistas, 0 likes | **Pocos datos.** Hoy 08:00 es la primera medición propia. |
-| Placas | 0 medidas | – | – | – | Sin datos. |
+## 4. Tres decisiones para hoy
 
-**Por horario** (TikTok vistas, según la hora de la cola)
+1. **Más carruseles en TikTok en el horario 18:30 a 19:00**: 293 vistas contra 119 del video (n=4 contra n=8). Hoy y mañana (feriado) 2 carruseles por día, uno 18:30, y el resto video; revisar el viernes con n=8.
+2. **Pasar a los links de TikTok, Instagram y YouTube un utm propio** (pedido a producción): hoy 0 sesiones se les atribuyen frente a las 42 de Facebook. Sin eso no hay vara de "visitas que se quedan".
+3. **Mandar los posts a `/lugares/tipo/...` y `/blog/` del finde**, que retienen mejor desde Facebook (7 de 11 y 7 de 8 con interacción). Bajar paseos de barrio sin plan concreto (índice 0, n=3).
 
-| Horario | Datos | Lectura |
-|---|---|---|
-| 12:30 | 496 vistas (una publicación con dato) | pocos datos |
-| 14:15 | 92 | pocos datos |
-| 17:30 | 213 | pocos datos |
-| 19:15 a 19:30 | 570 y 31 | pocos datos; los dos extremos |
-| 22:00 | 352 | pocos datos |
+## 5. Marcador de experimentos (lunes)
 
-Ningún horario tiene 3 publicaciones. Además, el tema y el formato cambian junto con el horario, así que no se puede separar el efecto de la hora.
-
-**Por tema.** Las listas generales de planes ganan (5 planes: 496 vistas; calor: 570). Barrio y atardecer van abajo (92 y 31 vistas), pero tienen horas de vida por debajo de las 48 h. Cada tema tiene menos de 3 publicaciones: **pocos datos**.
-
-**Por red** (con las 48 h cumplidas o casi): YouTube promedia 147 vistas por short, y Instagram 4,4 de alcance por publicación. En YouTube los 5 shorts de una misma tanda (subidos el 03/12 14:07 UTC, con 3 de ellos en el mismo minuto) tienen 186, 255 y 282 vistas. Esa tanda no sirve para medir horarios.
-
-## 3. Tres decisiones para hoy
-
-1. **Mantener el versus de las 08:00 de hoy como prueba, sin sacar conclusiones.** El único antecedente es el short "¿Tigre o Jardín Japonés?" (186 vistas en YouTube). Se mide a 48 h con alcance, comentarios y visitas a `/agenda/gratis`. Si queda por debajo de 213 vistas en TikTok (lo que sacó "Si te gusta…"), se vuelve a la lista.
-2. **El paseo de las 17:30 (Teatro Colón) es el tercer dato de paseo.** Hasta ahora promedia 62 vistas en TikTok, con 2 datos. Si a las 48 h queda por debajo de 100 vistas, se baja el paseo en TikTok (regla de "pierde dos veces") y se prueba la "historia" en formato lista. En YouTube el paseo San Telmo hizo 282 vistas, así que ahí se mantiene.
-3. **Pedir el etiquetado de los links de Instagram, TikTok y YouTube (`utm_source` y `utm_campaign`).** TikTok sumó 1.754 vistas en total y el sitio no identifica ni una visita de TikTok, Instagram ni YouTube. Sin eso no se puede medir "visitas que se quedan" por publicación. Es una propuesta para producción y el jefe; no se tocó nada.
-
-Regla 70/30: 70 % de lo ganado (lista de planes, tema general) y 30 % de pruebas nuevas (versus, historia).
-
-## 4. Visitas al sitio
-
-- **Ritmo contra la meta (diciembre).** Meta: 100.000 sesiones. Van **84 en 3 días (0,1 %)**: 17, 25 y 42 por día. Proyección del mes: 868. Hacen falta 3.569 por día los 28 días que quedan. **No va en camino.** Por canal: Direct 64, Organic Social 13, Unassigned 6, Organic Search 1.
-- **Por red (últimos 28 días).** Solo aparece **Facebook: 13 sesiones, 11 con interacción (85 %), 26 páginas vistas**. Instagram, TikTok y YouTube figuran en 0. Es un problema de etiquetado, no de audiencia: los links de la bio y de las descripciones no llegan con `utm_source`.
-- **Facebook por día.** 02/12: 3 sesiones, todas con interacción, 21 s promedio, entrada por `/`. 03/12: 10 sesiones, 8 con interacción.
-- **Cruce por publicación (03/12).** Las 5 sesiones con campaña `pagina` (todas con interacción) llegaron a: `/recorridos/puerto-madero-y-costanera-sur` (2), `/arma-tu-salida` (1, 3 páginas por sesión y 31 s: la que más se quedó), `/barrios/san-telmo` (1), `/lugares` (1). El link del post de Puerto Madero y el de San Telmo coinciden con esas páginas. Las 5 sesiones sin campaña llegaron a `/lugares` (3) y `/agenda/este-finde` (2, una con interacción). Como Facebook no tiene visitas por hora, el cruce es por día y por página, no por publicación exacta. Las reacciones, comentarios y compartidos de Facebook son 0 en las 6 publicaciones.
-- **Lo que se quedó:** 11 de 13 sesiones de Facebook con interacción, 2 páginas por sesión. Es el dato más sólido, con una base minúscula.
-
-## 5. El sitio como destino
-
-Páginas de llegada (28 días, con la base chica):
-
-| Página | Sesiones | Interacción |
-|---|---|---|
-| `/` | 61 | 85 % |
-| `/lugares` | 4 | 75 % |
-| `/arma-tu-salida` | 3 | 100 % |
-| `/agenda/este-finde` | 2 | 50 % |
-| `/mapa` | 2 | 50 % |
-| `/recorridos/puerto-madero-y-costanera-sur` | 2 | 100 % |
-| `/lugares/tres-monos` | 1 | 0 % |
-
-- Retienen mejor `/arma-tu-salida` y el recorrido de Puerto Madero (100 %). `/agenda/este-finde` y `/mapa` retienen la mitad. Todo con 2 a 3 sesiones: **pocos datos**, pero alcanza para seguir mandando posts a `/arma-tu-salida` y a recorridos.
-- Eventos: `generate_plans` 4 (1 usuario), `agenda_filter` 2, `blog_read_50` 1. La gente que entra juega con el armado de salidas.
-- `noResults`: vacío, no hay ideas de contenido por esta vía.
-
-## 6. Marcador de la semana
-
-Hoy es viernes: no corresponde marcador (se hace los lunes). Estado parcial para la retro:
-
-| Experimento | Resultado |
-|---|---|
-| 02/12 12:30 lista "5 planes" | ganó (referencia: 496 vistas, 23 likes) |
-| 02/12 19:15 clima | ganó en vistas, perdió en likes |
-| 02/12 22:00 serie "¿Qué plan te pinta?" | perdió (352 vistas, 3 likes) |
-| 03/12 serie "Si te gusta X…" | sin 48 h; preliminar: perdió contra la lista (213 vistas, 1,9 %) |
-| 03/12 paseo San Telmo y atardecer | sin 48 h; preliminar: bajo (92 y 31 vistas) |
-| 03/12 adivina 21:30 | sin datos suficientes |
-| 04/12 versus 08:00, paseo Teatro Colón 17:30 | sin datos |
+Sin campo `experimento` cerrado en `publicado/` (no se guarda). Lo que se puede decir con los datos: lista de planes gratis del día gana (515, 313, 167 vistas); adivina y paseo pierden (índice 0); versus sin datos suficientes (n=1). Vara del lunes: índice 1; un formato se gradúa con 1,15 o más y n=3 o más: ninguno lo cumple todavía.

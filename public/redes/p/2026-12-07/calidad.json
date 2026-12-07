@@ -1,0 +1,29 @@
+{
+  "fotos": [
+    {
+      "photo": "/lugares/plaza-flores.webp",
+      "source": "1920×2560",
+      "upscale": 0.56,
+      "mode": "sangre"
+    },
+    {
+      "photo": "/lugares/barrio-coreano.webp",
+      "source": "3840×2880",
+      "upscale": 0.47,
+      "mode": "sangre"
+    },
+    {
+      "photo": "/lugares/versalles-esperando-la-carroza.webp",
+      "source": "2048×1536",
+      "upscale": 0.88,
+      "mode": "sangre"
+    },
+    {
+      "photo": "/lugares/plaza-arenales.webp",
+      "source": "1600×1200",
+      "upscale": 1.13,
+      "mode": "sangre"
+    }
+  ],
+  "maxUpscale": 1.15
+}

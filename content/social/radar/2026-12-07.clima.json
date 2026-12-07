@@ -1,0 +1,150 @@
+{
+  "fecha": "2026-12-07",
+  "fuente": "Open-Meteo",
+  "horas": [
+    {
+      "hora": "00:00",
+      "temp": 23.9,
+      "lluvia": 24,
+      "tormenta": false
+    },
+    {
+      "hora": "01:00",
+      "temp": 23.6,
+      "lluvia": 18,
+      "tormenta": false
+    },
+    {
+      "hora": "02:00",
+      "temp": 23.5,
+      "lluvia": 10,
+      "tormenta": false
+    },
+    {
+      "hora": "03:00",
+      "temp": 23.4,
+      "lluvia": 4,
+      "tormenta": false
+    },
+    {
+      "hora": "04:00",
+      "temp": 22.9,
+      "lluvia": 1,
+      "tormenta": false
+    },
+    {
+      "hora": "05:00",
+      "temp": 22.6,
+      "lluvia": 0,
+      "tormenta": false
+    },
+    {
+      "hora": "06:00",
+      "temp": 22.6,
+      "lluvia": 0,
+      "tormenta": false
+    },
+    {
+      "hora": "07:00",
+      "temp": 23.2,
+      "lluvia": 0,
+      "tormenta": false
+    },
+    {
+      "hora": "08:00",
+      "temp": 24.7,
+      "lluvia": 0,
+      "tormenta": false
+    },
+    {
+      "hora": "09:00",
+      "temp": 26.5,
+      "lluvia": 0,
+      "tormenta": false
+    },
+    {
+      "hora": "10:00",
+      "temp": 28.3,
+      "lluvia": 0,
+      "tormenta": false
+    },
+    {
+      "hora": "11:00",
+      "temp": 29.9,
+      "lluvia": 0,
+      "tormenta": false
+    },
+    {
+      "hora": "12:00",
+      "temp": 31.1,
+      "lluvia": 0,
+      "tormenta": false
+    },
+    {
+      "hora": "13:00",
+      "temp": 31.8,
+      "lluvia": 0,
+      "tormenta": false
+    },
+    {
+      "hora": "14:00",
+      "temp": 31.4,
+      "lluvia": 1,
+      "tormenta": false
+    },
+    {
+      "hora": "15:00",
+      "temp": 26.5,
+      "lluvia": 2,
+      "tormenta": false
+    },
+    {
+      "hora": "16:00",
+      "temp": 25.5,
+      "lluvia": 6,
+      "tormenta": false
+    },
+    {
+      "hora": "17:00",
+      "temp": 25.1,
+      "lluvia": 10,
+      "tormenta": false
+    },
+    {
+      "hora": "18:00",
+      "temp": 24.3,
+      "lluvia": 12,
+      "tormenta": false
+    },
+    {
+      "hora": "19:00",
+      "temp": 23.2,
+      "lluvia": 9,
+      "tormenta": false
+    },
+    {
+      "hora": "20:00",
+      "temp": 22.3,
+      "lluvia": 4,
+      "tormenta": false
+    },
+    {
+      "hora": "21:00",
+      "temp": 21.9,
+      "lluvia": 0,
+      "tormenta": false
+    },
+    {
+      "hora": "22:00",
+      "temp": 21.5,
+      "lluvia": 0,
+      "tormenta": false
+    },
+    {
+      "hora": "23:00",
+      "temp": 21.4,
+      "lluvia": 0,
+      "tormenta": false
+    }
+  ]
+}

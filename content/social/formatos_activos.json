@@ -1,6 +1,6 @@
 {
   "_que_es": "Registro vivo de formatos editoriales de redes (motor evolutivo 70/20/10, dueño 06/12/2026). Lo lee scripts/social/formatos-editoriales.mjs (selector y validación), lo actualiza analyze-learnings.mjs (pruebas y score) y evolve-formats.mjs (graduación, archivo y formatos nuevos). Estados: ALWAYS_ON, TESTING, ARCHIVED. plantilla_remotion: lista, versus, foco, ruta o placas (carrusel). familia_visual: A (foto limpia), B (placa tipográfica) o C (contraste): la familia de portada que le sale natural (armonía de feed, feed-armonia.mjs).",
-  "actualizado": "2026-12-06",
+  "actualizado": "2026-12-07",
   "formatos": [
     {
       "id": "duelo",

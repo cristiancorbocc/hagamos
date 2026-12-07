@@ -149,3 +149,14 @@ Sitio destino: retienen mejor `/arma-tu-salida` y el recorrido de Puerto Madero 
 - Límite: el banco de Pexels no tiene fotos de los lugares de hoy, así que no hubo `versus` ni `foco` (variedad.mjs no deja una tercera lista seguida); se usaron paseo y pov con fotos del sitio. Las fotos de `/escapadas/` miden 640×400 y el control de nitidez las frena: pedido a ingeniería, sumarlas al índice de fotos en alta.
 - Descartado: heladerías (3 de 4 tienen foto ilustrativa) y un POV de barrios del oeste (fotos apagadas, no llegaba a la vara de producto).
 - Respuestas a comentarios: 0 (no hay comentarios en los datos).
+
+**redes-empaquetado — Feedback por red 2026-12-07 (todo exploración, cuentas de 1 a 3 seguidores):**
+- Instagram: plan del día 130 vistas/5 interacciones (+64 %) vs "¿Bodegón o parrilla?" 11 (-86 %). Cambio: caption abre con día y situación, cierra con "mandáselo".
+- TikTok: "3 planes para esta tarde" 313 vistas (+24 %) vs tango 122 (-52 %). Cambio: placa 1 con día + número de planes.
+- YouTube: "arranca el finde largo y esto es gratis" 996 (+245 %) vs adivina 78 (-73 %). Cambio: título con situación del momento + gratis, sin juego.
+- Facebook: 0 interacciones en 13 publicaciones. Cambio: primera línea plan + día + barrio y pregunta simple; medir contra 0.
+
+**redes-datos (2026-12-07, lunes):** 3 hallazgos con número, todo exploración.
+- TikTok, carrusel contra video: 293 vistas y 4,0 likes (n=4) contra 119 vistas y 0,6 likes (n=8). Propuesta: 2 carruseles al día, uno 18:30. Marcador completo en `datos/informe.md`.
+- Sitio: Facebook trae las 42 sesiones sociales (88 % con interacción); TikTok, Instagram y YouTube 0 identificadas porque los links no llevan utm. Pedido a producción.
+- Meta del mes: 343 sesiones de 100.000 hasta el 04/12, proyección 2.665. Los datos del 05 y 06/12 no están en el archivo.

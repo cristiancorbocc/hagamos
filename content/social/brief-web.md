@@ -1,28 +1,28 @@
-# Brief del sitio para redes (2026-12-06)
+# Brief del sitio para redes (2026-12-07)
 
 Generado por `node scripts/social/brief-web.mjs` (skill `web-to-social-sync`). Lo lee el Social Media Manager al
 armar el plan del día. Son ideas con datos del sitio y su link exacto: el plan lo decide el SMM con los datos de redes.
 Sin precios ni horarios en redes; cada dato va con su fuente en `sources`.
 
 ## Gratis en los próximos 3 días (6)
-- **Semana del Festival de Biarritz en Buenos Aires** · Teatro San Martín · Sala Leopoldo Lugones (San Nicolás) · hasta el 2026-12-06 · gratis → https://www.chehagamos.com/agenda/cur-biarritz-semana-cine-lugones-2026 · fuente: Complejo Teatral de Buenos Aires
-- **Cine bajo las estrellas en el Parque de la Memoria** · Parque de la Memoria (Belgrano) · hasta el 2026-12-06 · gratis → https://www.chehagamos.com/agenda/cur-cine-bajo-las-estrellas-parque-memoria-2026 · fuente: Gobierno de la Ciudad de Buenos Aires
-- **Corrientes 24 hs** · Avenida Corrientes entre Callao y Cerrito (San Nicolás) · hasta el 2026-12-06 · gratis → https://www.chehagamos.com/agenda/cur-corrientes-24hs-diciembre-2026 · fuente: Gobierno de la Ciudad de Buenos Aires
-- **Danza contemporánea. Aprendizajes en acción** · Teatro San Martín · Hall Alfredo Alcón (San Nicolás) · hasta el 2026-12-06 · gratis → https://www.chehagamos.com/agenda/cur-danza-contemporanea-aprendizajes-san-martin-2026 · fuente: Complejo Teatral de Buenos Aires
-- **Don Olimpio celebra 10 años** · Anfiteatro del Parque Centenario (Caballito) · hasta el 2026-12-06 · gratis → https://www.chehagamos.com/agenda/cur-don-olimpio-parque-centenario · fuente: Gobierno de la Ciudad de Buenos Aires
-- **Recorridos públicos en el Museo Moderno** · Museo de Arte Moderno de Buenos Aires (San Telmo) · hasta el 2026-12-06 · gratis → https://www.chehagamos.com/agenda/cur-recorridos-publicos-museo-moderno-2026 · fuente: Gobierno de la Ciudad de Buenos Aires
+- **Navidad en la Avenida de Mayo** · Avenida de Mayo (Monserrat) · hasta el 2026-12-07 · gratis → https://www.chehagamos.com/agenda/cur-navidad-avenida-de-mayo-2026 · fuente: Gobierno de la Ciudad de Buenos Aires
+- **Luthería en Buenos Aires** · Usina del Arte (La Boca) · hasta el 2026-12-07 · gratis → https://www.chehagamos.com/agenda/tba-qhcs1v · fuente: Turismo BA (Ente de Turismo de la Ciudad de Buenos Aires)
+- **Visita guiada | Recoleta, de los orígenes a la aristocracia** · La Biela (Recoleta) · hasta el 2026-12-08 · gratis → https://www.chehagamos.com/agenda/tba-1sfzhlm · fuente: Turismo BA (Ente de Turismo de la Ciudad de Buenos Aires)
+- **Hot Wheels City Experience** · La Rural (Palermo) · hasta el 2026-12-08 · gratis → https://www.chehagamos.com/agenda/tba-1thay0d · fuente: Turismo BA (Ente de Turismo de la Ciudad de Buenos Aires)
+- **Milonga de campeones** · Casa de la Cultura (Monserrat) · hasta el 2026-12-08 · gratis → https://www.chehagamos.com/agenda/tba-1y37pqt · fuente: Turismo BA (Ente de Turismo de la Ciudad de Buenos Aires)
+- **Visita guiada | Plaza de Mayo** · Plazoleta Héroes de Malvinas (San Nicolás) · hasta el 2026-12-08 · gratis → https://www.chehagamos.com/agenda/tba-t86yxa · fuente: Turismo BA (Ente de Turismo de la Ciudad de Buenos Aires)
 
-## Últimos días: terminan antes del 2026-12-09 (4)
-- **Semana del Festival de Biarritz en Buenos Aires** · Teatro San Martín · Sala Leopoldo Lugones (San Nicolás) · hasta el 2026-12-06 · gratis → https://www.chehagamos.com/agenda/cur-biarritz-semana-cine-lugones-2026 · fuente: Complejo Teatral de Buenos Aires
-- **Cine bajo las estrellas en el Parque de la Memoria** · Parque de la Memoria (Belgrano) · hasta el 2026-12-06 · gratis → https://www.chehagamos.com/agenda/cur-cine-bajo-las-estrellas-parque-memoria-2026 · fuente: Gobierno de la Ciudad de Buenos Aires
-- **Corrientes 24 hs** · Avenida Corrientes entre Callao y Cerrito (San Nicolás) · hasta el 2026-12-06 · gratis → https://www.chehagamos.com/agenda/cur-corrientes-24hs-diciembre-2026 · fuente: Gobierno de la Ciudad de Buenos Aires
-- **Danza contemporánea. Aprendizajes en acción** · Teatro San Martín · Hall Alfredo Alcón (San Nicolás) · hasta el 2026-12-06 · gratis → https://www.chehagamos.com/agenda/cur-danza-contemporanea-aprendizajes-san-martin-2026 · fuente: Complejo Teatral de Buenos Aires
+## Últimos días: terminan antes del 2026-12-10 (4)
+- **Navidad en la Avenida de Mayo** · Avenida de Mayo (Monserrat) · hasta el 2026-12-07 · gratis → https://www.chehagamos.com/agenda/cur-navidad-avenida-de-mayo-2026 · fuente: Gobierno de la Ciudad de Buenos Aires
+- **Luthería en Buenos Aires** · Usina del Arte (La Boca) · hasta el 2026-12-07 · gratis → https://www.chehagamos.com/agenda/tba-qhcs1v · fuente: Turismo BA (Ente de Turismo de la Ciudad de Buenos Aires)
+- **Visita guiada | Recoleta, de los orígenes a la aristocracia** · La Biela (Recoleta) · hasta el 2026-12-08 · gratis → https://www.chehagamos.com/agenda/tba-1sfzhlm · fuente: Turismo BA (Ente de Turismo de la Ciudad de Buenos Aires)
+- **Hot Wheels City Experience** · La Rural (Palermo) · hasta el 2026-12-08 · gratis → https://www.chehagamos.com/agenda/tba-1thay0d · fuente: Turismo BA (Ente de Turismo de la Ciudad de Buenos Aires)
 
 ## El finde en 30 segundos (serie de los jueves a las 17:30)
-Los gratis del domingo 6 de diciembre, los mismos que muestra la vista previa de https://www.chehagamos.com/agenda/este-finde al mandarla por WhatsApp:
-- **Año 2000: carrera mortal (ciclo Rutas salvajes)** · Cine del Centro Cultural Recoleta → https://www.chehagamos.com/agenda/cur-ccr-ano-2000-carrera-mortal
-- **Cine bajo las estrellas en el Parque de la Memoria** · Parque de la Memoria → https://www.chehagamos.com/agenda/cur-cine-bajo-las-estrellas-parque-memoria-2026
-- **Corrientes 24 h.** ·  → https://www.chehagamos.com/agenda/tba-xwtlhs
+Los gratis del sábado 12 y domingo 13 de diciembre, los mismos que muestra la vista previa de https://www.chehagamos.com/agenda/este-finde al mandarla por WhatsApp:
+- **Casal de Catalunya: visita guiada al edificio modernista** · Casal de Catalunya → https://www.chehagamos.com/agenda/cur-visita-casal-de-catalunya-2026
+- **Casco Histórico en clave futbolera** · Av. Belgrano y Av. 9 de Julio → https://www.chehagamos.com/agenda/cur-recorrido-futbol-casco-historico-2026
+- **El prisionero de Zenda** · Cine del Centro Cultural Recoleta → https://www.chehagamos.com/agenda/cur-ccr-el-prisionero-de-zenda
 - Cierre y link de la pieza: https://www.chehagamos.com/agenda/este-finde (con UTM `utm_campaign=finde`).
 
 ## Guía más nueva del blog

@@ -31,3 +31,11 @@ Qué funcionó, qué no y qué cambiamos (con números). Lo actualiza el Social 
 ## 2026-12-06
 - Hoy se probó (exploración, sin datos): paseo del oeste (12:30), carrusel con el número del día (6/12, 6 planes, 15:30), carrusel del sur (17:30), POV de escapadas (18:30), lista after office (20:30), carrusel sin bar (22:00). Medir en TikTok contra 496 vistas (lista de referencia).
 - Aprendido: en un carrusel la portada no puede repetir foto de un ítem (validate lo frena); en `paseo` el video abre con la foto del primer ítem. Para ver si una foto del sitio llega: `node` con `photoFit` de fotos-hd.mjs antes de armar.
+
+## 2026-12-07 (tablero diario, todo exploración: cuentas de 1 a 3 seguidores, menos de 3 por tipo)
+- Instagram: mejor "Hoy sábado 5/12: 3 planes para esta tarde" (130 vistas, 5 interacciones, +64 %); peor "¿Bodegón o parrilla?" (11 vistas, -86 %). Cambio de hoy: abrir el caption con el día y la situación ("Hoy lunes...") y cerrar con "mandáselo", como las de plan del día y cafés (128 vistas, 8 interacciones).
+- TikTok: mejor "3 planes para esta tarde" y "4 cervecerías" (313 vistas, +24 %); peor "Tango en San Telmo" (122, -52 %). Cambio de hoy: en la placa 1 va el día de hoy más el número de planes ("Hoy lunes: 3 planes"), no un tema suelto.
+- YouTube: mejor "Hoy arranca el finde largo y esto es gratis" (996 vistas, +245 %); peor adivina "¿Cuántos sacás de 3?" (78, -73 %). Cambio de hoy: títulos con la situación del momento más "gratis" y la búsqueda adelante, sin preguntas de juego.
+- Facebook: 0 interacciones en las 13 publicaciones; no hay ganador y el promedio no sirve de vara. Cambio de hoy: primera línea con plan, día y barrio, y una pregunta simple de cierre ("¿Con quién vas?"); medir contra 0.
+
+- 07/12/2026 (redes-datos): en TikTok el carrusel promedia 293 vistas y 4,0 likes (n=4) contra 119 y 0,6 del video (n=8). Pista, no ley: cruce aproximado por hora y cuentas de 8 seguidores.
