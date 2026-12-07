@@ -1,7 +1,7 @@
 // Metadatos por página, datos estructurados (schema.org) y archivos para buscadores.
 // Funciones puras: las usa el prerender del build y los tests.
 
-import { CONTACT_EMAIL, GOOGLE_SITE_VERIFICATION, INDEXING_ENABLED, SITE_DESCRIPTION, SITE_NAME, SITE_URL, SOCIAL_PROFILES } from '../config/site';
+import { CONTACT_EMAIL, GOOGLE_SITE_VERIFICATION, INDEXING_ENABLED, PINTEREST_DOMAIN_VERIFY, SITE_DESCRIPTION, SITE_NAME, SITE_URL, SOCIAL_PROFILES } from '../config/site';
 import { AUDIENCE_LABEL, costLabel, minutesLabel } from '../domain/labels';
 import { audiencesOf } from '../domain/recommender';
 import { ideaPath } from '../domain/share';
@@ -1096,6 +1096,7 @@ export function headTags(page: PageMeta, indexing = INDEXING_ENABLED): string {
     `<meta name="description" content="${escapeAttr(page.description)}" />`,
     `<meta name="robots" content="${robotsContent(indexing && !page.noindex)}" />`,
     ...(GOOGLE_SITE_VERIFICATION ? [`<meta name="google-site-verification" content="${escapeAttr(GOOGLE_SITE_VERIFICATION)}" />`] : []),
+    ...(PINTEREST_DOMAIN_VERIFY ? [`<meta name="p:domain_verify" content="${escapeAttr(PINTEREST_DOMAIN_VERIFY)}" />`] : []),
     ...(page.noindex ? [] : [`<link rel="canonical" href="${url}" />`]),
     ...Object.entries(page.alternates ?? {}).map(([lang, path]) => `<link rel="alternate" hreflang="${lang}" href="${absoluteUrl(path)}" />`),
     ...(page.markdown ? [`<link rel="alternate" type="text/markdown" href="${absoluteUrl(page.markdown)}" />`] : []),

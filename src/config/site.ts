@@ -36,6 +36,9 @@ export const INDEXING_ENABLED = true;
 /** Código de Google Search Console (método “etiqueta HTML”). Vacío = no se agrega la etiqueta. */
 export const GOOGLE_SITE_VERIFICATION = '';
 
+/** Código para reclamar el sitio en Pinterest (método “etiqueta HTML”, 07/12/2026). Público por diseño. Vacío = sin etiqueta. */
+export const PINTEREST_DOMAIN_VERIFY = '10765329035d29538e2ff8e9f24927ad';
+
 /** Clave de IndexNow (Bing, Yandex, Seznam…): avisa al instante cuando hay páginas nuevas. Es pública por diseño. */
 export const INDEXNOW_KEY = '4d3730fa0c98384c24f9d7cd83683be8';
 
