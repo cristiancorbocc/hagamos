@@ -37,6 +37,8 @@ Horas de Buenos Aires (UTC−3).
   frenar el turno; lo borrado va a `borrados.json`). La pieza vieja lleva `"borrado"` y no entra al top 5 de YouTube.
   El after office pasó al **miércoles 09/12 18:30** (`2026-12-09-7`): mapa táctico con los mismos 5 bares y capa gráfica
   (no tienen foto libre), contexto "semana" con after office habilitado.
+  Reemplazo para esta noche: `2026-12-06-9` (horario del dueño 21:45, sale con el turno de las 22:00): finde XL, hoy
+  Las Cuartetas y el lunes Parque Chas y Barrio Rawson (paseos públicos, abiertos el no laborable).
 - 06/12 (noche): **regla de 4 h en las cinco redes** (dueño: "Sí, aplicala"): una pieza con un evento que empieza en
   menos de 4 h (hora de Buenos Aires), es hoy sin hora o terminó no sale en ninguna red (queda anotada como
   `omitido` en `publicado/`); YouTube saltea lo de ayer que ya no llega y sube la siguiente. Al armar la cola
