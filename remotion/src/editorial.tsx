@@ -239,14 +239,15 @@ export function frasesDe(palabras: Palabra[], max = 4) {
  * Subtítulos activos sincronizados con la voz: la frase que suena, con la palabra actual resaltada. Zona segura 9:16:
  * arriba (debajo del recorrido, a 330 px), lejos de la interfaz de TikTok/Reels de abajo y del costado derecho.
  */
-export const Subtitulos: React.FC<{ palabras: Palabra[]; acento?: string }> = ({ palabras, acento = BRAND }) => {
+export const Subtitulos: React.FC<{ palabras: Palabra[]; acento?: string; abajo?: boolean }> = ({ palabras, acento = BRAND, abajo = false }) => {
   const frame = useCurrentFrame();
   const t = frame / FPS;
   const frases = frasesDe(palabras);
   const f = frases.find((ws) => t >= ws[0].t0 - 0.05 && t <= ws[ws.length - 1].t1 + 0.25);
   if (!f) return null;
   return (
-    <div style={{ position: 'absolute', top: 330, left: 80, right: 140, display: 'flex', justifyContent: 'center' }}>
+    // Abajo (prueba del 07/12): justo encima de la franja de botones de TikTok/Reels (420 px), donde se buscan los subtítulos.
+    <div style={{ position: 'absolute', ...(abajo ? { bottom: 440 } : { top: 330 }), left: 80, right: 140, display: 'flex', justifyContent: 'center' }}>
       {/* Palabras separadas por un espacio real y un hueco fijo: nunca se pegan ("casi nadie", no "casinadie"). La palabra
           activa cambia de color y se subraya, sin agrandarse (agrandar la montaba sobre la de al lado). */}
       <div style={{ backgroundColor: 'rgba(18,18,18,0.82)', borderRadius: 16, padding: '14px 30px', fontFamily: FUENTE, fontWeight: 800, fontSize: 56, lineHeight: 1.2, color: PAPER, display: 'flex', flexWrap: 'wrap', justifyContent: 'center', columnGap: 18, rowGap: 4, maxWidth: 820 }}>

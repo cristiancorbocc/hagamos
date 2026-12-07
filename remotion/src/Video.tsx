@@ -154,7 +154,8 @@ const BloqueParada: React.FC<{ p: Parada; bpm: number; dur: number; look: Look; 
           <MiniMapa paradas={paradas} actual={paradas.indexOf(p)} tamaño={300} />
         </div>
       ) : null}
-      <AbsoluteFill style={{ justifyContent: 'flex-end', padding: '0 150px 440px 90px' }}>
+      {/* Con subtítulos abajo, la tarjeta del lugar sube para dejarles la franja de encima de los botones. */}
+      <AbsoluteFill style={{ justifyContent: 'flex-end', padding: `0 150px ${conVoz && look.subtitulos === 'abajo' ? 640 : 440}px 90px` }}>
         <div style={{ marginBottom: 36, display: 'flex', gap: 18, alignItems: 'center' }}>
           {p.hora ? <BadgeHora hora={p.hora} desde={golpe(1, bpm)} /> : null}
           <Barrio desde={golpe(1.5, bpm)} nombre={p.barrio} paleta={pal} />
@@ -440,7 +441,8 @@ export const Video: React.FC<{ g: Guion }> = ({ g }) => {
         <Cierre g={g} look={look} />
       </Sequence>
       <Grano />
-      {voz ? <Subtitulos palabras={voz.palabras} /> : null}
+      {/* Abajo, en el cierre se ocultan: tapaban "chehagamos.com" y la placa ya lo dice (nada dos veces en pantalla). */}
+      {voz && !(look.subtitulos === 'abajo' && frame >= desde('cierre')) ? <Subtitulos palabras={voz.palabras} abajo={look.subtitulos === 'abajo'} /> : null}
       <Audio
         src={staticFile(`musica/${g.musica.id}.mp3`)}
         trimBefore={Math.round(g.musica.desde * FPS)}
