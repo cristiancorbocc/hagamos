@@ -1,5 +1,5 @@
 {
-  "actualizado": "2026-12-04",
+  "actualizado": "2026-12-07",
   "fuente": "Pixabay",
   "medios": [
     {
@@ -1769,6 +1769,762 @@
       "fotoSize": "1920×1080",
       "revisado": "2026-12-04",
       "apto": false
+    },
+    {
+      "id": "px-28860-bar-counter-night-close-up",
+      "q": "bar counter night close up",
+      "tags": "night, city, beautiful wallpaper, city lights, lights, blurry, blur, background, backdrop, colorful, traffic, cars, red, close up, macro, detail, outside, bokeh, circles, road, midnight, black, cinematic, dark",
+      "page": "https://pixabay.com/videos/id-28860/",
+      "vertical": false,
+      "video": {
+        "url": "https://cdn.pixabay.com/video/2019/11/08/28860-372055467_small.mp4",
+        "width": 1920,
+        "height": 1080,
+        "seconds": 14
+      },
+      "foto": "/fotos/libres/px-28860-bar-counter-night-close-up.jpg",
+      "licencia": "Pixabay (sin atribución)",
+      "lugar": null,
+      "categoria": "vibra",
+      "fotoSize": "1920×1080"
+    },
+    {
+      "id": "px-24342-bar-counter-night-close-up",
+      "q": "bar counter night close up",
+      "tags": "garden snail, snail, gastropod, animal, close up, macro, speed, slow, dark, wood, wet, rain, night",
+      "page": "https://pixabay.com/videos/id-24342/",
+      "vertical": false,
+      "video": {
+        "url": "https://cdn.pixabay.com/video/2019/06/11/24342-341474175_small.mp4",
+        "width": 1920,
+        "height": 1080,
+        "seconds": 39
+      },
+      "foto": "/fotos/libres/px-24342-bar-counter-night-close-up.jpg",
+      "licencia": "Pixabay (sin atribución)",
+      "lugar": null,
+      "categoria": "vibra",
+      "fotoSize": "1920×1080"
+    },
+    {
+      "id": "px-212057-bar-counter-night-close-up",
+      "q": "bar counter night close up",
+      "tags": "sea, moonlight, night, water, reflection, seascape, surface, ocean, liquid, shiny, glittering, sparkling, close-up, water surface, darkness, mysterious, shine, sparkle, moonrise, moonshine, night light",
+      "page": "https://pixabay.com/videos/id-212057/",
+      "vertical": false,
+      "video": {
+        "url": "https://cdn.pixabay.com/video/2024/05/15/212057_large.mp4",
+        "width": 1920,
+        "height": 1080,
+        "seconds": 30
+      },
+      "foto": "/fotos/libres/px-212057-bar-counter-night-close-up.jpg",
+      "licencia": "Pixabay (sin atribución)",
+      "lugar": null,
+      "categoria": "vibra",
+      "fotoSize": "1920×1080"
+    },
+    {
+      "id": "px-27051-dance-floor-lights-blur",
+      "q": "dance floor lights blur",
+      "tags": "abstract, lights, bokeh, background, night, blur, traffic, cars, beautiful wallpaper, headlight, brightness, color, colour, light, movement, shiny, tissue",
+      "page": "https://pixabay.com/videos/id-27051/",
+      "vertical": false,
+      "video": {
+        "url": "https://cdn.pixabay.com/video/2019/09/19/27051-361798634_small.mp4",
+        "width": 1920,
+        "height": 1080,
+        "seconds": 59
+      },
+      "foto": "/fotos/libres/px-27051-dance-floor-lights-blur.jpg",
+      "licencia": "Pixabay (sin atribución)",
+      "lugar": null,
+      "categoria": "vibra",
+      "fotoSize": "1920×1080"
+    },
+    {
+      "id": "px-15493-dance-floor-lights-blur",
+      "q": "dance floor lights blur",
+      "tags": "bokeh, street, light, city, night, nightlife, round, effect, dark, glow, blur, illuminated, shine, colorful, color",
+      "page": "https://pixabay.com/videos/id-15493/",
+      "vertical": false,
+      "video": {
+        "url": "https://cdn.pixabay.com/video/2018/04/09/15493-264715953_large.mp4",
+        "width": 1920,
+        "height": 1080,
+        "seconds": 29
+      },
+      "foto": "/fotos/libres/px-15493-dance-floor-lights-blur.jpg",
+      "licencia": "Pixabay (sin atribución)",
+      "lugar": null,
+      "categoria": "vibra",
+      "fotoSize": "1920×1080"
+    },
+    {
+      "id": "px-35277-dance-floor-lights-blur",
+      "q": "dance floor lights blur",
+      "tags": "driving, night, highway, windshield, road, car, acceleration, travel, blur, city, dark, transportation, moving, traffic, interstate, urban, street, motion, las vegas, asphalt, lights",
+      "page": "https://pixabay.com/videos/id-35277/",
+      "vertical": false,
+      "video": {
+        "url": "https://cdn.pixabay.com/video/2020/04/08/35277-407130773_large.mp4",
+        "width": 1920,
+        "height": 1080,
+        "seconds": 20
+      },
+      "foto": "/fotos/libres/px-35277-dance-floor-lights-blur.jpg",
+      "licencia": "Pixabay (sin atribución)",
+      "lugar": null,
+      "categoria": "vibra",
+      "fotoSize": "1920×1080"
+    },
+    {
+      "id": "px-21116-street-musician-hands-guitar",
+      "q": "street musician hands guitar",
+      "tags": "seoul, street, night, neon, traffic, lights, road, cars, vehicles, people, movement, live wallpaper",
+      "page": "https://pixabay.com/videos/id-21116/",
+      "vertical": false,
+      "video": {
+        "url": "https://cdn.pixabay.com/video/2019/02/01/21116-315137080_medium.mp4",
+        "width": 1920,
+        "height": 1080,
+        "seconds": 7
+      },
+      "foto": "/fotos/libres/px-21116-street-musician-hands-guitar.jpg",
+      "licencia": "Pixabay (sin atribución)",
+      "lugar": null,
+      "categoria": "vibra",
+      "fotoSize": "1920×1080"
+    },
+    {
+      "id": "px-21118-street-musician-hands-guitar",
+      "q": "street musician hands guitar",
+      "tags": "seoul, traffic, cars, city, speed, lights, south korea, night, outdoor, street, live wallpaper",
+      "page": "https://pixabay.com/videos/id-21118/",
+      "vertical": false,
+      "video": {
+        "url": "https://cdn.pixabay.com/video/2019/02/01/21118-315137091_medium.mp4",
+        "width": 1920,
+        "height": 1080,
+        "seconds": 6
+      },
+      "foto": "/fotos/libres/px-21118-street-musician-hands-guitar.jpg",
+      "licencia": "Pixabay (sin atribución)",
+      "lugar": null,
+      "categoria": "vibra",
+      "fotoSize": "1920×1080"
+    },
+    {
+      "id": "px-152798-street-musician-hands-guitar",
+      "q": "street musician hands guitar",
+      "tags": "couple, lovers, hands, love, street, walking",
+      "page": "https://pixabay.com/videos/id-152798/",
+      "vertical": false,
+      "video": {
+        "url": "https://cdn.pixabay.com/video/2023/03/01/152798-803733100_large.mp4",
+        "width": 1920,
+        "height": 1080,
+        "seconds": 27
+      },
+      "foto": "/fotos/libres/px-152798-street-musician-hands-guitar.jpg",
+      "licencia": "Pixabay (sin atribución)",
+      "lugar": null,
+      "categoria": "vibra",
+      "fotoSize": "1920×1080"
+    },
+    {
+      "id": "px-86746-tango-shoes-dancing-floor",
+      "q": "tango shoes dancing floor",
+      "tags": "rain, sidewalk, storm, floor, tiles, thunderstorm, wet, street, city, scenic, urban",
+      "page": "https://pixabay.com/videos/id-86746/",
+      "vertical": false,
+      "video": {
+        "url": "https://cdn.pixabay.com/video/2021/08/29/86746-594416971_small.mp4",
+        "width": 1920,
+        "height": 1080,
+        "seconds": 20
+      },
+      "foto": "/fotos/libres/px-86746-tango-shoes-dancing-floor.jpg",
+      "licencia": "Pixabay (sin atribución)",
+      "lugar": null,
+      "categoria": "vibra",
+      "fotoSize": "1920×1080"
+    },
+    {
+      "id": "px-92778-tango-shoes-dancing-floor",
+      "q": "tango shoes dancing floor",
+      "tags": "dancer, dance, dancing, street, palms, tropical, perspective, disco, club, music, rhythm, celebration, party, happy, people, loop, infinite",
+      "page": "https://pixabay.com/videos/id-92778/",
+      "vertical": false,
+      "video": {
+        "url": "https://cdn.pixabay.com/video/2021/10/21/92778-637690716_small.mp4",
+        "width": 1920,
+        "height": 1080,
+        "seconds": 26
+      },
+      "foto": "/fotos/libres/px-92778-tango-shoes-dancing-floor.jpg",
+      "licencia": "Pixabay (sin atribución)",
+      "lugar": null,
+      "categoria": "vibra",
+      "fotoSize": "1920×1080"
+    },
+    {
+      "id": "px-7713-tango-shoes-dancing-floor",
+      "q": "tango shoes dancing floor",
+      "tags": "walking, pedestrians, legs, feet, shoes, city, urban, people, street, walk, downtown, life, busy",
+      "page": "https://pixabay.com/videos/id-7713/",
+      "vertical": false,
+      "video": {
+        "url": "https://cdn.pixabay.com/video/2017/02/07/7713-203079893_large.mp4",
+        "width": 1920,
+        "height": 1080,
+        "seconds": 20
+      },
+      "foto": "/fotos/libres/px-7713-tango-shoes-dancing-floor.jpg",
+      "licencia": "Pixabay (sin atribución)",
+      "lugar": null,
+      "categoria": "vibra",
+      "fotoSize": "1920×1080"
+    },
+    {
+      "id": "px-275-crowd-silhouette-concert-lights",
+      "q": "crowd silhouette concert lights",
+      "tags": "ghost, hands, silhouette, shadows, light effect, blur, ghostly, haunted, soul, people, fun, waving, fingers, spooky, spooking",
+      "page": "https://pixabay.com/videos/id-275/",
+      "vertical": false,
+      "video": {
+        "url": "https://cdn.pixabay.com/video/2015/08/10/275-135878279_large.mp4",
+        "width": 1920,
+        "height": 1080,
+        "seconds": 22
+      },
+      "foto": "/fotos/libres/px-275-crowd-silhouette-concert-lights.jpg",
+      "licencia": "Pixabay (sin atribución)",
+      "lugar": null,
+      "categoria": "vibra",
+      "fotoSize": "1888×1062"
+    },
+    {
+      "id": "px-206272-crowd-silhouette-concert-lights",
+      "q": "crowd silhouette concert lights",
+      "tags": "beach, sunset, sky, sea, dusk, ocean, sun, twilight, horizon, water, silhouette, seascape, scenic, boat, clouds, orange, nature",
+      "page": "https://pixabay.com/videos/id-206272/",
+      "vertical": false,
+      "video": {
+        "url": "https://cdn.pixabay.com/video/2024/03/30/206272_small.mp4",
+        "width": 1920,
+        "height": 1080,
+        "seconds": 35
+      },
+      "foto": "/fotos/libres/px-206272-crowd-silhouette-concert-lights.jpg",
+      "licencia": "Pixabay (sin atribución)",
+      "lugar": null,
+      "categoria": "vibra",
+      "fotoSize": "1920×1080"
+    },
+    {
+      "id": "px-24146-crowd-silhouette-concert-lights",
+      "q": "crowd silhouette concert lights",
+      "tags": "sunset, landscape, sky, nature, light, silhouette, summer, brilliant, clouds, city, building",
+      "page": "https://pixabay.com/videos/id-24146/",
+      "vertical": false,
+      "video": {
+        "url": "https://cdn.pixabay.com/video/2019/06/03/24146-340670653_large.mp4",
+        "width": 1920,
+        "height": 1080,
+        "seconds": 28
+      },
+      "foto": "/fotos/libres/px-24146-crowd-silhouette-concert-lights.jpg",
+      "licencia": "Pixabay (sin atribución)",
+      "lugar": null,
+      "categoria": "vibra",
+      "fotoSize": "1920×1080"
+    },
+    {
+      "id": "px-1694-people-walking-street-night-blur",
+      "q": "people walking street night blur",
+      "tags": "street, walking, crowd, people, urban, city, blurred, walking people, women, motion, life, travel, traffic, downtown, pedestrian, unrecognizable, urban city, bokeh, business, group, busy, blur, urban street, men, crowded, town, person, day, city street, rush, road, walk, scene, sidewalk, outdoors, lifestyle",
+      "page": "https://pixabay.com/videos/id-1694/",
+      "vertical": false,
+      "video": {
+        "url": "https://cdn.pixabay.com/video/2015/12/18/1694-149530466_large.mp4",
+        "width": 1920,
+        "height": 1080,
+        "seconds": 20
+      },
+      "foto": "/fotos/libres/px-1694-people-walking-street-night-blur.jpg",
+      "licencia": "Pixabay (sin atribución)",
+      "lugar": null,
+      "categoria": "vibra",
+      "fotoSize": "1920×1080"
+    },
+    {
+      "id": "px-8250-people-walking-street-night-blur",
+      "q": "people walking street night blur",
+      "tags": "city, blur, people, pedestrians, busy, bokeh, blurred, urban, motion, defocused, life, street",
+      "page": "https://pixabay.com/videos/id-8250/",
+      "vertical": false,
+      "video": {
+        "url": "https://cdn.pixabay.com/video/2017/03/08/8250-207598576_large.mp4",
+        "width": 1920,
+        "height": 1080,
+        "seconds": 17
+      },
+      "foto": "/fotos/libres/px-8250-people-walking-street-night-blur.jpg",
+      "licencia": "Pixabay (sin atribución)",
+      "lugar": null,
+      "categoria": "vibra",
+      "fotoSize": "1920×1080"
+    },
+    {
+      "id": "px-1005-people-walking-street-night-blur",
+      "q": "people walking street night blur",
+      "tags": "sidewalk, people, city, street, urban, blur, bokeh, motion, outdoors, crowd, walking, cityscape, scene, women, road, cars, driving, downtown",
+      "page": "https://pixabay.com/videos/id-1005/",
+      "vertical": false,
+      "video": {
+        "url": "https://cdn.pixabay.com/video/2015/10/16/1005-142621169_large.mp4",
+        "width": 1920,
+        "height": 1080,
+        "seconds": 15
+      },
+      "foto": "/fotos/libres/px-1005-people-walking-street-night-blur.jpg",
+      "licencia": "Pixabay (sin atribución)",
+      "lugar": null,
+      "categoria": "vibra",
+      "fotoSize": "1920×1080"
+    },
+    {
+      "id": "px-310576-golden-hour-city-street",
+      "q": "golden hour city street",
+      "tags": "sunrise, golden hour, puddle, reflection, wet asphalt, low angle, suburban street, calm morning, soft ripples, gentle breeze, slow movement, cinematic, atmospheric, tranquil, road surface, backlight, warm light, clouds drift, minimal motion, bokeh highlights, nature in city, stillness, meditative, travel scenery, peaceful",
+      "page": "https://pixabay.com/videos/id-310576/",
+      "vertical": false,
+      "video": {
+        "url": "https://cdn.pixabay.com/video/2025/10/17/310576_medium.mp4",
+        "width": 2566,
+        "height": 1439,
+        "seconds": 17
+      },
+      "foto": "/fotos/libres/px-310576-golden-hour-city-street.jpg",
+      "licencia": "Pixabay (sin atribución)",
+      "lugar": null,
+      "categoria": "luz",
+      "fotoSize": "2566×1440"
+    },
+    {
+      "id": "px-202864-golden-hour-city-street",
+      "q": "golden hour city street",
+      "tags": "lake, sunset, reflection, golden, calm, peaceful, sky, ripples, waves, orange, calming, sun, light, dusk, evening, golden hour, landscape",
+      "page": "https://pixabay.com/videos/id-202864/",
+      "vertical": false,
+      "video": {
+        "url": "https://cdn.pixabay.com/video/2024/03/04/202864-919288629_small.mp4",
+        "width": 1920,
+        "height": 1080,
+        "seconds": 21
+      },
+      "foto": "/fotos/libres/px-202864-golden-hour-city-street.jpg",
+      "licencia": "Pixabay (sin atribución)",
+      "lugar": null,
+      "categoria": "luz",
+      "fotoSize": "1920×1080"
+    },
+    {
+      "id": "px-342602-golden-hour-city-street",
+      "q": "golden hour city street",
+      "tags": "night, city, urban, building, cityscape, skyline, street, traffic, light, old, town, village, summer, people, fast, boat, yatch, water, ocean, nature, landscape, sunset, golden, hour, sea",
+      "page": "https://pixabay.com/videos/id-342602/",
+      "vertical": false,
+      "video": {
+        "url": "https://cdn.pixabay.com/video/2026/03/26/342602_small.mp4",
+        "width": 1920,
+        "height": 1080,
+        "seconds": 16
+      },
+      "foto": "/fotos/libres/px-342602-golden-hour-city-street.jpg",
+      "licencia": "Pixabay (sin atribución)",
+      "lugar": null,
+      "categoria": "luz",
+      "fotoSize": "1920×1080"
+    },
+    {
+      "id": "px-16224-neon-sign-night-rain",
+      "q": "neon sign night rain",
+      "tags": "background, sample, flooded, rain, beautiful wallpaper, textures, wallpaper, glass, weeping, water, design, blur, drops, night lights, a drop, water drops, warmly, macro, lights, air, city, night, night city",
+      "page": "https://pixabay.com/videos/id-16224/",
+      "vertical": false,
+      "video": {
+        "url": "https://cdn.pixabay.com/video/2018/05/15/16224-270577444_small.mp4",
+        "width": 1920,
+        "height": 1080,
+        "seconds": 15
+      },
+      "foto": "/fotos/libres/px-16224-neon-sign-night-rain.jpg",
+      "licencia": "Pixabay (sin atribución)",
+      "lugar": null,
+      "categoria": "luz",
+      "fotoSize": "1920×1080"
+    },
+    {
+      "id": "px-216724-neon-sign-night-rain",
+      "q": "neon sign night rain",
+      "tags": "bridge, river, sunset, architecture, landscape, city, night, dawn, dusk, water, flying, cars, neon, sunrise, horizon, nature",
+      "page": "https://pixabay.com/videos/id-216724/",
+      "vertical": false,
+      "video": {
+        "url": "https://cdn.pixabay.com/video/2024/06/14/216724_small.mp4",
+        "width": 1920,
+        "height": 1080,
+        "seconds": 32
+      },
+      "foto": "/fotos/libres/px-216724-neon-sign-night-rain.jpg",
+      "licencia": "Pixabay (sin atribución)",
+      "lugar": null,
+      "categoria": "luz",
+      "fotoSize": "1920×1080"
+    },
+    {
+      "id": "px-5277-neon-sign-night-rain",
+      "q": "neon sign night rain",
+      "tags": "rainy day, rain, night, summer, colorful, reflection, wet, water, weather, city, road, asphalt, puddles, street",
+      "page": "https://pixabay.com/videos/id-5277/",
+      "vertical": false,
+      "video": {
+        "url": "https://cdn.pixabay.com/video/2016/09/14/5277-182817495_large.mp4",
+        "width": 1920,
+        "height": 1080,
+        "seconds": 12
+      },
+      "foto": "/fotos/libres/px-5277-neon-sign-night-rain.jpg",
+      "licencia": "Pixabay (sin atribución)",
+      "lugar": null,
+      "categoria": "luz",
+      "fotoSize": "1920×1080"
+    },
+    {
+      "id": "px-2325-window-light-cafe-table",
+      "q": "window light cafe table",
+      "tags": "lights, bokeh, light effects, multicoloured, lichtspiel, points, lines, to dye, light reflections, effect, blue, yellow, red, light circles, reflection, front window, reflex",
+      "page": "https://pixabay.com/videos/id-2325/",
+      "vertical": false,
+      "video": {
+        "url": "https://cdn.pixabay.com/video/2016/02/29/2325-157269830_large.mp4",
+        "width": 1920,
+        "height": 1080,
+        "seconds": 12
+      },
+      "foto": "/fotos/libres/px-2325-window-light-cafe-table.jpg",
+      "licencia": "Pixabay (sin atribución)",
+      "lugar": null,
+      "categoria": "luz",
+      "fotoSize": "1920×1080"
+    },
+    {
+      "id": "px-8389-window-light-cafe-table",
+      "q": "window light cafe table",
+      "tags": "candle, macro, burn, tea light, wooden table",
+      "page": "https://pixabay.com/videos/id-8389/",
+      "vertical": false,
+      "video": {
+        "url": "https://cdn.pixabay.com/video/2017/03/15/8389-208562373_large.mp4",
+        "width": 1920,
+        "height": 1080,
+        "seconds": 53
+      },
+      "foto": "/fotos/libres/px-8389-window-light-cafe-table.jpg",
+      "licencia": "Pixabay (sin atribución)",
+      "lugar": null,
+      "categoria": "luz",
+      "fotoSize": "1920×1080"
+    },
+    {
+      "id": "px-189290-window-light-cafe-table",
+      "q": "window light cafe table",
+      "tags": "raindrop, drops, rain, window, window glass, wet, glass",
+      "page": "https://pixabay.com/videos/id-189290/",
+      "vertical": false,
+      "video": {
+        "url": "https://cdn.pixabay.com/video/2023/11/16/189290-885321799_small.mp4",
+        "width": 1920,
+        "height": 1080,
+        "seconds": 27
+      },
+      "foto": "/fotos/libres/px-189290-window-light-cafe-table.jpg",
+      "licencia": "Pixabay (sin atribución)",
+      "lugar": null,
+      "categoria": "luz",
+      "fotoSize": "1920×1080"
+    },
+    {
+      "id": "px-384849-sunset-through-trees-park",
+      "q": "sunset through trees park",
+      "tags": "sunset, sun, sunspots, astronomy, silhouette, trees, clouds, evening sky, orange, nature, dusk, forest, dramatic, horizon, solar disk, 4k, space",
+      "page": "https://pixabay.com/videos/id-384849/",
+      "vertical": false,
+      "video": {
+        "url": "https://cdn.pixabay.com/video/2026/10/24/384849_small.mp4",
+        "width": 1920,
+        "height": 1080,
+        "seconds": 21
+      },
+      "foto": "/fotos/libres/px-384849-sunset-through-trees-park.jpg",
+      "licencia": "Pixabay (sin atribución)",
+      "lugar": null,
+      "categoria": "luz",
+      "fotoSize": "1920×1080"
+    },
+    {
+      "id": "px-82687-sunset-through-trees-park",
+      "q": "sunset through trees park",
+      "tags": "flowers, grass, trees, forest, alpes, dolomites, alpine, mountains, nature, landscape, panorama, national park, woods, scenic, reflection, sunrise, sunset, italy",
+      "page": "https://pixabay.com/videos/id-82687/",
+      "vertical": false,
+      "video": {
+        "url": "https://cdn.pixabay.com/video/2021/07/25/82687-580974641_small.mp4",
+        "width": 1920,
+        "height": 1080,
+        "seconds": 23
+      },
+      "foto": "/fotos/libres/px-82687-sunset-through-trees-park.jpg",
+      "licencia": "Pixabay (sin atribución)",
+      "lugar": null,
+      "categoria": "luz",
+      "fotoSize": "1920×1080"
+    },
+    {
+      "id": "px-4878-sunset-through-trees-park",
+      "q": "sunset through trees park",
+      "tags": "book, reading, leaf through, pages, hands, literature, education, to read",
+      "page": "https://pixabay.com/videos/id-4878/",
+      "vertical": false,
+      "video": {
+        "url": "https://cdn.pixabay.com/video/2016/09/02/4878-181170845_large.mp4",
+        "width": 1920,
+        "height": 1080,
+        "seconds": 11
+      },
+      "foto": "/fotos/libres/px-4878-sunset-through-trees-park.jpg",
+      "licencia": "Pixabay (sin atribución)",
+      "lugar": null,
+      "categoria": "luz",
+      "fotoSize": "1920×1080"
+    },
+    {
+      "id": "px-287386-street-lamp-dusk",
+      "q": "street lamp dusk",
+      "tags": "buildings, skyscrapers, tower, london, night, city, skyline, cityscape, urban, downtown, view, architecture, sky, lights, sunset, light, business, dusk, bangkok, aerial, street, panorama, travel",
+      "page": "https://pixabay.com/videos/id-287386/",
+      "vertical": false,
+      "video": {
+        "url": "https://cdn.pixabay.com/video/2025/06/23/287386_small.mp4",
+        "width": 1920,
+        "height": 1080,
+        "seconds": 8
+      },
+      "foto": "/fotos/libres/px-287386-street-lamp-dusk.jpg",
+      "licencia": "Pixabay (sin atribución)",
+      "lugar": null,
+      "categoria": "luz",
+      "fotoSize": "1920×1080"
+    },
+    {
+      "id": "px-2818-street-lamp-dusk",
+      "q": "street lamp dusk",
+      "tags": "lava lamp, light, lamp, silver, glass, liquid, retro, seventies, lavalamp, illumination, vintage, fluid, decoration, bubble, decor, home, colorful, blob, bright, orange, sixties, illuminated, hippie, calming, cool, 1960s, decorate, style, hippy, psychadelic, moving, motion, slow, movement",
+      "page": "https://pixabay.com/videos/id-2818/",
+      "vertical": false,
+      "video": {
+        "url": "https://cdn.pixabay.com/video/2016/04/16/2818-163160472_large.mp4",
+        "width": 1920,
+        "height": 1080,
+        "seconds": 20
+      },
+      "foto": "/fotos/libres/px-2818-street-lamp-dusk.jpg",
+      "licencia": "Pixabay (sin atribución)",
+      "lugar": null,
+      "categoria": "luz",
+      "fotoSize": "1920×1080"
+    },
+    {
+      "id": "px-90453-street-lamp-dusk",
+      "q": "street lamp dusk",
+      "tags": "snowfall, lamp, snow, winter, night, cold, light",
+      "page": "https://pixabay.com/videos/id-90453/",
+      "vertical": false,
+      "video": {
+        "url": "https://cdn.pixabay.com/video/2021/10/01/90453-626004965_large.mp4",
+        "width": 1920,
+        "height": 1080,
+        "seconds": 27
+      },
+      "foto": "/fotos/libres/px-90453-street-lamp-dusk.jpg",
+      "licencia": "Pixabay (sin atribución)",
+      "lugar": null,
+      "categoria": "luz",
+      "fotoSize": "1920×1080"
+    },
+    {
+      "id": "px-93480-candle-light-restaurant-table",
+      "q": "candle light restaurant table",
+      "tags": "candle, flame, bokeh, burning candle, candlelight, light, cozy, christmas, holidays, atmosphere, moody, christmas decorations, christmas lights, christmas decor, holiday decor, warm aesthetic, christmas tree, many candles, meditation mood, 4k, blowing, turn of candle",
+      "page": "https://pixabay.com/videos/id-93480/",
+      "vertical": false,
+      "video": {
+        "url": "https://cdn.pixabay.com/video/2021/10/27/93480-640562082_small.mp4",
+        "width": 1920,
+        "height": 1080,
+        "seconds": 60
+      },
+      "foto": "/fotos/libres/px-93480-candle-light-restaurant-table.jpg",
+      "licencia": "Pixabay (sin atribución)",
+      "lugar": null,
+      "categoria": "luz",
+      "fotoSize": "1920×1080"
+    },
+    {
+      "id": "px-6410-candle-light-restaurant-table",
+      "q": "candle light restaurant table",
+      "tags": "glass, restaurant, table setting, beautiful wallpaper, table, dinner, food, drink, lunch, bar, bokeh, blur, background",
+      "page": "https://pixabay.com/videos/id-6410/",
+      "vertical": false,
+      "video": {
+        "url": "https://cdn.pixabay.com/video/2016/11/15/6410-191719118_large.mp4",
+        "width": 1920,
+        "height": 1080,
+        "seconds": 23
+      },
+      "foto": "/fotos/libres/px-6410-candle-light-restaurant-table.jpg",
+      "licencia": "Pixabay (sin atribución)",
+      "lugar": null,
+      "categoria": "luz",
+      "fotoSize": "1920×1080"
+    },
+    {
+      "id": "px-8388-candle-light-restaurant-table",
+      "q": "candle light restaurant table",
+      "tags": "candle, macro, lighting, burn, tea light",
+      "page": "https://pixabay.com/videos/id-8388/",
+      "vertical": false,
+      "video": {
+        "url": "https://cdn.pixabay.com/video/2017/03/15/8388-208562364_large.mp4",
+        "width": 1920,
+        "height": 1080,
+        "seconds": 31
+      },
+      "foto": "/fotos/libres/px-8388-candle-light-restaurant-table.jpg",
+      "licencia": "Pixabay (sin atribución)",
+      "lugar": null,
+      "categoria": "luz",
+      "fotoSize": "1920×1080"
+    },
+    {
+      "id": "px-215607-cobblestone-street-close-up",
+      "q": "cobblestone street close up",
+      "tags": "raindrops, rain, droplets, evening, lights, splash, water, wet, liquid, pavement, street, bokeh, texture, close up",
+      "page": "https://pixabay.com/videos/id-215607/",
+      "vertical": false,
+      "video": {
+        "url": "https://cdn.pixabay.com/video/2024/06/06/215607_large.mp4",
+        "width": 1920,
+        "height": 1080,
+        "seconds": 26
+      },
+      "foto": "/fotos/libres/px-215607-cobblestone-street-close-up.jpg",
+      "licencia": "Pixabay (sin atribución)",
+      "lugar": null,
+      "categoria": "textura",
+      "fotoSize": "1920×1080"
+    },
+    {
+      "id": "px-215563-cobblestone-street-close-up",
+      "q": "cobblestone street close up",
+      "tags": "rain, raindrops, water, wet, liquid, droplets, close up, texture, bokeh, blury, flow, pavement, street",
+      "page": "https://pixabay.com/videos/id-215563/",
+      "vertical": false,
+      "video": {
+        "url": "https://cdn.pixabay.com/video/2024/06/06/215563_large.mp4",
+        "width": 1920,
+        "height": 1080,
+        "seconds": 17
+      },
+      "foto": "/fotos/libres/px-215563-cobblestone-street-close-up.jpg",
+      "licencia": "Pixabay (sin atribución)",
+      "lugar": null,
+      "categoria": "textura",
+      "fotoSize": "1920×1080"
+    },
+    {
+      "id": "px-26493-cobblestone-street-close-up",
+      "q": "cobblestone street close up",
+      "tags": "colours, pattern, texture, abstract, macro, close-up",
+      "page": "https://pixabay.com/videos/id-26493/",
+      "vertical": false,
+      "video": {
+        "url": "https://cdn.pixabay.com/video/2019/09/03/26493-360248645_large.mp4",
+        "width": 1920,
+        "height": 1080,
+        "seconds": 74
+      },
+      "foto": "/fotos/libres/px-26493-cobblestone-street-close-up.jpg",
+      "licencia": "Pixabay (sin atribución)",
+      "lugar": null,
+      "categoria": "textura",
+      "fotoSize": "1920×1080"
+    },
+    {
+      "id": "px-20072-old-wooden-door-detail",
+      "q": "old wooden door detail",
+      "tags": "abstract, background, ink, that, tissue, beautiful, cloudy, pattern, macro, detail, art, great, smoke, flow, drains, beautiful wallpaper, down, colors, paint, acrylic, blue, live wallpaper",
+      "page": "https://pixabay.com/videos/id-20072/",
+      "vertical": false,
+      "video": {
+        "url": "https://cdn.pixabay.com/video/2018/12/17/20072-307163785_small.mp4",
+        "width": 1920,
+        "height": 1080,
+        "seconds": 28
+      },
+      "foto": "/fotos/libres/px-20072-old-wooden-door-detail.jpg",
+      "licencia": "Pixabay (sin atribución)",
+      "lugar": null,
+      "categoria": "textura",
+      "fotoSize": "1920×1080"
+    },
+    {
+      "id": "px-65390-old-wooden-door-detail",
+      "q": "old wooden door detail",
+      "tags": "record, record player, vinyl, turntable, retro, spinning, disco, playing, equipment, play, old, live wallpaper",
+      "page": "https://pixabay.com/videos/id-65390/",
+      "vertical": false,
+      "video": {
+        "url": "https://cdn.pixabay.com/video/2021/02/16/65390-514139029_small.mp4",
+        "width": 1920,
+        "height": 1080,
+        "seconds": 18
+      },
+      "foto": "/fotos/libres/px-65390-old-wooden-door-detail.jpg",
+      "licencia": "Pixabay (sin atribución)",
+      "lugar": null,
+      "categoria": "textura",
+      "fotoSize": "1920×1080"
+    },
+    {
+      "id": "px-298643-old-wooden-door-detail",
+      "q": "old wooden door detail",
+      "tags": "landscape, five story pagoda, buddhist temple, sunset, cloud, old capital kyoto, japan",
+      "page": "https://pixabay.com/videos/id-298643/",
+      "vertical": true,
+      "video": {
+        "url": "https://cdn.pixabay.com/video/2025/08/20/298643_small.mp4",
+        "width": 1080,
+        "height": 1920,
+        "seconds": 20
+      },
+      "foto": "/fotos/libres/px-298643-old-wooden-door-detail.jpg",
+      "licencia": "Pixabay (sin atribución)",
+      "lugar": null,
+      "categoria": "textura",
+      "fotoSize": "1080×1920"
     }
   ],
   "nota": "apto = alguien miró el cuadro y muestra una escena genérica real (tema). lugar = null siempre: ninguna toma de Pixabay se presenta como un lugar de Buenos Aires."
