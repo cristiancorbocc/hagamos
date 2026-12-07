@@ -1,0 +1,27 @@
+{
+  "version": "v2-crf18",
+  "width": 1080,
+  "height": 1920,
+  "bitrate": 2205435,
+  "seconds": 16.2,
+  "music": "pinball-spring",
+  "voz": null,
+  "sfx": true,
+  "portada": 0.2,
+  "remotion": {
+    "plantilla": "lista",
+    "look": {
+      "paleta": "noche",
+      "titulo": "contorno",
+      "transicion": "flash"
+    },
+    "fotos": [
+      "pexels-33583570",
+      "pexels-7858371"
+    ],
+    "bpm": 116
+  },
+  "at": "2026-12-07T11:03:40.832Z",
+  "ok": true,
+  "problems": []
+}
