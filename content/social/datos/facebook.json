@@ -1,10 +1,19 @@
 {
-  "fetchedAt": "2026-12-07T11:09:43.904Z",
+  "fetchedAt": "2026-12-07T11:13:55.897Z",
   "account": {
     "followers": 1,
     "likes": 1
   },
   "posts": [
+    {
+      "id": "1483709388158492_122105373669566504",
+      "createdAt": "2026-12-07T11:09:45+0000",
+      "url": "https://www.facebook.com/reel/1858982095248004/",
+      "text": "Lunes largo con chicos en Buenos Aires: 3 planes (y el martes también es feriado).\n\n🦖 Museo de Ciencias Naturales, Caballito\n🌳 Parque Centenario, enfrente\n🚀 ",
+      "reactions": 0,
+      "comments": 0,
+      "shares": 0
+    },
     {
       "id": "1483709388158492_122104940271566504",
       "createdAt": "2026-12-07T01:02:45+0000",
@@ -172,15 +181,6 @@
       "createdAt": "2026-12-05T00:14:08+0000",
       "url": "https://www.facebook.com/reel/1209008058235495/",
       "text": "Guardalo para el finde largo: 3 planes gratis en Buenos Aires.\n\n🔭 Observación por telescopio en el Planetario, sábado y domingo a la noche (si está nublado, no",
-      "reactions": 0,
-      "comments": 0,
-      "shares": 0
-    },
-    {
-      "id": "1483709388158492_122102999421566504",
-      "createdAt": "2026-12-04T21:31:14+0000",
-      "url": "https://www.facebook.com/reel/30088565087394686/",
-      "text": "Con este calor, un juego: tres lugares verdes de Buenos Aires vistos de muy cerca. Un estanque con carpas y puentes, miles de rosales junto a un lago y lagunas ",
       "reactions": 0,
       "comments": 0,
       "shares": 0

@@ -28,5 +28,14 @@
     "mode": "text",
     "clave": "url:/lugares/pena-casa-de-la-cultura",
     "at": "2026-12-07T01:13:59.044Z"
+  },
+  "youtube": {
+    "id": "6W_haI9HlgQ",
+    "url": "https://www.youtube.com/shorts/6W_haI9HlgQ",
+    "privacy": "public",
+    "requested": "public",
+    "locked": false,
+    "at": "2026-12-07T11:13:54.270Z",
+    "lista": null
   }
 }

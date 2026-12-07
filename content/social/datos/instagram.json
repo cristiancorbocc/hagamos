@@ -1,12 +1,28 @@
 {
-  "fetchedAt": "2026-12-07T11:05:59.120Z",
+  "fetchedAt": "2026-12-07T11:13:52.356Z",
   "account": {
     "id": "17841440453287173",
     "followers_count": 8,
     "follows_count": 2,
-    "media_count": 31
+    "media_count": 32
   },
   "media": [
+    {
+      "id": "18092946752711856",
+      "caption": "Lunes largo con chicos en Buenos Aires: 3 planes (y el martes también es feriado).\n\n🦖 Museo de Ciencias Naturales, Caballito: dinosaurios, minerales y animales",
+      "comments_count": 0,
+      "like_count": 0,
+      "media_type": "VIDEO",
+      "permalink": "https://www.instagram.com/reel/DgpSTRCqdCc/",
+      "timestamp": "2026-12-07T11:08:36+0000",
+      "insights": {
+        "reach": 0,
+        "views": 0,
+        "saved": 0,
+        "shares": 0,
+        "total_interactions": 0
+      }
+    },
     {
       "id": "17960126952294052",
       "caption": "¿Domingo a la noche y te quedan dos días libres? Finde XL: el lunes 7 no se labura y el martes 8 es feriado.\n\n🍕 Esta noche: Las Cuartetas, pizza al molde alta ",
@@ -113,7 +129,7 @@
       "timestamp": "2026-12-06T13:38:44+0000",
       "insights": {
         "reach": 70,
-        "views": 74,
+        "views": 75,
         "saved": 0,
         "shares": 0,
         "total_interactions": 0
@@ -309,22 +325,6 @@
         "saved": 1,
         "shares": 0,
         "total_interactions": 1
-      }
-    },
-    {
-      "id": "18609564106065995",
-      "caption": "Historia del Teatro Colón: iba a abrir en 1892, para los 400 años de la llegada de Colón a América. Abrió el 25 de mayo de 1908.\n\n🏛️ Antes hubo otro Colón, fre",
-      "comments_count": 0,
-      "like_count": 0,
-      "media_type": "VIDEO",
-      "permalink": "https://www.instagram.com/reel/DgikFaOhpvC/",
-      "timestamp": "2026-12-04T20:29:20+0000",
-      "insights": {
-        "reach": 36,
-        "views": 36,
-        "saved": 0,
-        "shares": 0,
-        "total_interactions": 0
       }
     }
   ]

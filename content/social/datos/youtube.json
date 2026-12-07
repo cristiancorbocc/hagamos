@@ -1,13 +1,24 @@
 {
-  "fetchedAt": "2026-12-07T11:09:44.253Z",
+  "fetchedAt": "2026-12-07T11:13:56.251Z",
   "warning": "sin comentarios: GET https://www.googleapis.com/youtube/v3/commentThreads?part=snippet,replies&maxResults=50&textFormat=plainText&videoId=aLEh1yHYPA8 → Request had insufficient ",
   "account": {
-    "viewCount": "3259",
+    "viewCount": "5239",
     "subscriberCount": "4",
     "hiddenSubscriberCount": false,
-    "videoCount": "19"
+    "videoCount": "20"
   },
   "videos": [
+    {
+      "id": "JBF4uqUkxUs",
+      "title": "Escapadas cerca de Buenos Aires para el finde: 4 ideas #Shorts",
+      "publishedAt": "2026-12-07T11:10:04Z",
+      "privacy": "public",
+      "viewCount": "0",
+      "likeCount": "0",
+      "dislikeCount": "0",
+      "favoriteCount": "0",
+      "commentCount": "0"
+    },
     {
       "id": "lO3UxDPr7V0",
       "title": "Salir en grupo un sábado a la noche en Buenos Aires #Shorts",
