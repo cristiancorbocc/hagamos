@@ -1,0 +1,11 @@
+{
+  "fotos": [
+    {
+      "photo": "/lugares/puerto-madero.webp",
+      "source": "1555×1037",
+      "upscale": 0.69,
+      "mode": "enmarcada"
+    }
+  ],
+  "maxUpscale": 1.15
+}

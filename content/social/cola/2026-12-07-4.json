@@ -1,0 +1,139 @@
+{
+ "date": "2026-12-07",
+ "publishAt": "22:00",
+ "pillar": "Plan para mañana",
+ "estilo": "noche",
+ "link": "https://www.chehagamos.com/agenda/tba-19xrp73",
+ "sources": [
+  "content/events.json#tba-19xrp73",
+  "content/events.json#tba-cx7mqr",
+  "content/events.json#tba-1pno92t",
+  "https://turismo.buenosaires.gob.ar/es/article/colon-fabrica?QHS2026",
+  "https://www.mundogea.com.ar/sitio2023/",
+  "https://www.sturlaviajes.tur.ar/paquete.php?p=320#"
+ ],
+ "contexto": {
+  "dia_semana": "lunes",
+  "franja": "noche",
+  "es_feriado": true,
+  "vispera_feriado": true,
+  "finde_largo": true,
+  "finde_xl": true,
+  "dias_libres_restantes": 1,
+  "after_office_ok": false,
+  "clima_caba": {
+   "hora": "22:00",
+   "temp": 21.5,
+   "lluvia": 0,
+   "tormenta": false,
+   "resumen": null
+  },
+  "mood_calendario": "finde-xl",
+  "angulo": "Finde XL (sábado 5/12 al martes 8/12): todavía quedan 1 día libre (martes). Planes para exprimirlos en Baires o una escapada; hoy también es día libre.",
+  "serie": "finde-en-caba"
+ },
+ "portada": {
+  "familia": "A",
+  "variante": "foto-velo"
+ },
+ "experimento": {
+  "hipotesis": "Planes distintos (talleres de teatro, simuladores y paseo en barco) para el feriado de mañana, publicados a la noche cuando se decide, se mandan más que los clásicos.",
+  "cambio": "Tema \"algo distinto\" (3 experiencias que nadie espera de una guía) para el martes feriado, plantilla lista con puertas, a las 22:00"
+ },
+ "slides": [
+  {
+   "kind": "cover",
+   "title": "Mañana feriado: 3 salidas distintas",
+   "subtitle": "Talleres, simuladores y barco",
+   "photo": "/lugares/puerto-madero.webp",
+   "credit": "Foto: Carlos Adampol Galindo / Wikimedia Commons (CC BY-SA 2.0)"
+  },
+  {
+   "kind": "closing",
+   "title": "Guardalo para mañana",
+   "subtitle": "Más planes en chehagamos.com"
+  }
+ ],
+ "remotion": {
+  "plantilla": "lista",
+  "look": {
+   "paleta": "sol",
+   "titulo": "sticker",
+   "transicion": "zoom"
+  },
+  "gancho": {
+   "etiqueta": "Algo distinto",
+   "lineas": [
+    "3 salidas distintas",
+    "para el feriado"
+   ],
+   "remate": [
+    "¿Cuál probás",
+    "mañana?"
+   ],
+   "fotos": [
+    {
+     "id": "pexels-20897619",
+     "foco": "50% 50%"
+    },
+    {
+     "id": "pexels-13539998",
+     "foco": "50% 50%"
+    }
+   ]
+  },
+  "paradas": [
+   {
+    "antes": "Los talleres del Colón en",
+    "nombre": "Colón Fábrica",
+    "barrio": "La Boca",
+    "fecha": "2026-12-08",
+    "abreFeriado": "https://turismo.buenosaires.gob.ar/es/article/colon-fabrica?QHS2026",
+    "fotos": []
+   },
+   {
+    "antes": "Realidad virtual y Cine 4D en",
+    "nombre": "Mundo GEA",
+    "barrio": "Palermo",
+    "fecha": "2026-12-08",
+    "abreFeriado": "https://www.mundogea.com.ar/sitio2023/",
+    "fotos": []
+   },
+   {
+    "antes": "Del Riachuelo a Puerto Madero en",
+    "nombre": "un paseo en barco",
+    "barrio": "La Boca",
+    "fecha": "2026-12-08",
+    "abreFeriado": "https://www.sturlaviajes.tur.ar/paquete.php?p=320#",
+    "fotos": []
+   }
+  ],
+  "cierre": {
+   "lineas": [
+    "Mandáselo",
+    "al grupo"
+   ],
+   "sitio": "chehagamos.com"
+  }
+ },
+ "instagram": {
+  "format": "reel",
+  "caption": "Mañana martes es feriado: 3 salidas distintas en Buenos Aires.\n\n🎭 Colón Fábrica, en La Boca: los talleres del Teatro Colón, con escenografías, trajes y efectos, en visita guiada\n🕶️ Mundo GEA, en Palermo: realidad virtual, simuladores y Cine 4D\n⛵ Navegación por el Riachuelo, desde La Boca: pasás debajo del Puente Transbordador y llegás hasta Puerto Madero\n\nConfirmá días, horarios y entradas en la fuente. ¿Cuál probás mañana? Guardalo y mandáselo al grupo.\n\nMás en chehagamos.com (link en la bio).\n\n#buenosaires #feriado #quehacerenbuenosaires #planesdistintos",
+  "alt": [
+   "Puente de la Mujer, en Puerto Madero, con el título: Mañana feriado, 3 salidas distintas.",
+   "Cierre: guardalo para mañana. Más planes en chehagamos.com."
+  ]
+ },
+ "tiktok": {
+  "format": "video",
+  "title": "3 planes distintos para el feriado de mañana en Buenos Aires",
+  "caption": "Mañana es feriado: Colón Fábrica, Mundo GEA y un paseo en barco por el Riachuelo. ¿Cuál probás? Guardalo. Más en chehagamos.com #buenosaires #feriado #quehacerenbuenosaires"
+ },
+ "youtube": {
+  "title": "Planes distintos en Buenos Aires: Colón Fábrica, Mundo GEA y paseo en barco #Shorts",
+  "description": "Tres salidas distintas en Buenos Aires: la visita guiada a los talleres del Teatro Colón (Colón Fábrica), Mundo GEA en Palermo y la navegación por el Riachuelo. Más: https://www.chehagamos.com/agenda/tba-19xrp73\n\n#buenosaires #planesdistintos"
+ },
+ "facebook": {
+  "text": "Mañana martes es feriado: 3 salidas distintas en Buenos Aires. Colón Fábrica (visita guiada a los talleres del Teatro Colón, en La Boca), Mundo GEA (realidad virtual y Cine 4D, en Palermo) y la navegación por el Riachuelo hasta Puerto Madero. Confirmá días, horarios y entradas en la fuente. ¿Cuál probás? Más: https://www.chehagamos.com/agenda/tba-19xrp73"
+ }
+}
