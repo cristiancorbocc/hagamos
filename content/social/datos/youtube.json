@@ -1,20 +1,31 @@
 {
-  "fetchedAt": "2026-12-07T12:28:32.453Z",
+  "fetchedAt": "2026-12-07T13:30:45.326Z",
   "warning": "sin comentarios: GET https://www.googleapis.com/youtube/v3/commentThreads?part=snippet,replies&maxResults=50&textFormat=plainText&videoId=aLEh1yHYPA8 → Request had insufficient ",
   "account": {
     "viewCount": "5239",
     "subscriberCount": "4",
     "hiddenSubscriberCount": false,
-    "videoCount": "21"
+    "videoCount": "22"
   },
   "videos": [
+    {
+      "id": "N91fNcAUTpk",
+      "title": "3 museos-casa de Buenos Aires para un domingo #Shorts",
+      "publishedAt": "2026-12-07T12:28:51Z",
+      "privacy": "public",
+      "viewCount": "0",
+      "likeCount": "0",
+      "dislikeCount": "0",
+      "favoriteCount": "0",
+      "commentCount": "0"
+    },
     {
       "id": "6W_haI9HlgQ",
       "title": "Qué hacer en Buenos Aires sin ir a un bar: 4 planes #Shorts",
       "publishedAt": "2026-12-07T11:14:19Z",
       "privacy": "public",
-      "viewCount": "1",
-      "likeCount": "0",
+      "viewCount": "111",
+      "likeCount": "1",
       "dislikeCount": "0",
       "favoriteCount": "0",
       "commentCount": "0"
@@ -24,7 +35,7 @@
       "title": "Escapadas cerca de Buenos Aires para el finde: 4 ideas #Shorts",
       "publishedAt": "2026-12-07T11:10:04Z",
       "privacy": "public",
-      "viewCount": "42",
+      "viewCount": "151",
       "likeCount": "0",
       "dislikeCount": "0",
       "favoriteCount": "0",
@@ -46,7 +57,7 @@
       "title": "Las 5 pizzerías más buscadas en Google en Buenos Aires, 2026 #Shorts",
       "publishedAt": "2026-12-06T15:31:11Z",
       "privacy": "public",
-      "viewCount": "107",
+      "viewCount": "108",
       "likeCount": "0",
       "dislikeCount": "0",
       "favoriteCount": "0",
@@ -101,7 +112,7 @@
       "title": "Qué hacer gratis el finde largo de diciembre en Buenos Aires #Shorts",
       "publishedAt": "2026-12-05T11:31:10Z",
       "privacy": "public",
-      "viewCount": "173",
+      "viewCount": "175",
       "likeCount": "1",
       "dislikeCount": "0",
       "favoriteCount": "0",
@@ -216,17 +227,6 @@
       "dislikeCount": "0",
       "favoriteCount": "0",
       "commentCount": "1"
-    },
-    {
-      "id": "jBdD-fLp3ZY",
-      "title": "Un domingo en San Telmo #Shorts",
-      "publishedAt": "2026-12-03T14:07:42Z",
-      "privacy": "public",
-      "viewCount": "237",
-      "likeCount": "0",
-      "dislikeCount": "0",
-      "favoriteCount": "0",
-      "commentCount": "0"
     }
   ]
 }

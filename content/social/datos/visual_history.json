@@ -737,6 +737,26 @@
    "clave": "sitio:parque-de-la-ciudad",
    "stem": "2026-12-07-3",
    "date": "2026-12-07"
+  },
+  {
+   "clave": "sitio:plaza-de-mayo",
+   "stem": "2026-12-07-5",
+   "date": "2026-12-07"
+  },
+  {
+   "clave": "sitio:cafe-tortoni",
+   "stem": "2026-12-07-5",
+   "date": "2026-12-07"
+  },
+  {
+   "clave": "sitio:plaza-san-martin",
+   "stem": "2026-12-07-5",
+   "date": "2026-12-07"
+  },
+  {
+   "clave": "sitio:cementerio-recoleta",
+   "stem": "2026-12-07-5",
+   "date": "2026-12-07"
   }
  ]
 }
