@@ -195,6 +195,7 @@ export function segmentosDe(bloques, { perfil = PERFIL_APROBADO, semilla = '', g
       const pausa = parte === 'golpe' ? PAUSAS.golpe : pausaBase === 0 ? 0 : k < frasesB.length - 1 ? entre(pausaBase + dpausa, 0.28, 0.42) : entre(pausaBase + dpausa, 0.45, 0.65);
       out.push({
         ...(parte === 'golpe' && duo ? { quien: duo } : {}),
+        parte,
         texto: hablado(f),
         bloque: i,
         enfasis,
@@ -315,6 +316,11 @@ export function generarVozBloques(bloques, quien, base, { run = execFileSync, bi
     return null;
   }
   if (partes.some((p) => !p.palabras.length)) return null;
+  return unirYGuardar(partes, base, voz, { run, bin });
+}
+
+/** Une los audios de cada segmento con sus pausas y deja <base>.mp3, .palabras.json, .bloques.json, .srt y .vtt. */
+export function unirYGuardar(partes, base, voz, { run = execFileSync, bin = ffmpegBin() } = {}) {
   const u = unirBloques(partes);
   const filtro = u.recortes.map((r, i) => `[${i}:a]atrim=start=${r.desde}:end=${r.hasta},asetpts=PTS-STARTPTS${r.relleno ? `,apad=pad_dur=${r.relleno}` : ''}[b${i}]`);
   filtro.push(`${u.recortes.map((_, i) => `[b${i}]`).join('')}concat=n=${u.recortes.length}:v=0:a=1[voz]`);

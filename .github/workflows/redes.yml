@@ -88,6 +88,14 @@ jobs:
           git commit -m "Redes: portadas del día"
           git pull --rebase origin main
           git push
+      # Voces de Chatterbox que dejó el robot de voces (voces.yml) en la caché; si falta una, ese video va con edge-tts.
+      - name: Voces de Chatterbox (caché)
+        if: github.event_name != 'push'
+        uses: actions/cache/restore@v4
+        with:
+          path: .cache/voz-cb
+          key: voz-cb-turno-${{ github.run_id }}
+          restore-keys: voz-cb-
       # Si la publicación de hoy pide video (reel / TikTok en video), se arma y se sube al sitio antes del turno.
       - name: Preparar video del día
         if: github.event_name != 'push'

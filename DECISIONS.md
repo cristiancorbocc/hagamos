@@ -33,6 +33,14 @@
 - Celular: fila deslizable con imán (se asoma la siguiente); compu: grilla de 3. 640×400 con width/height y lazy.
   CSS en `PlaceGallery.css` (app.css está al límite de 11 kB) y en el HTML pre-armado de `/lugares/*`.
 
+## Redes: Chatterbox como voz principal, preparada antes del turno (07/12/2026, noche, dueño)
+- "Me gusta mucho más Chatterbox. Más argentino porteño, fluido, puede tener expresiones… ¿Se puede implementar para
+  mañana?". Sí, con un robot aparte: tarda ~25× el audio en CPU y no entra en el turno. Licencia MIT, gratis, sin
+  cuenta; el modelo (~3 GB) y los audios viven en la caché de Actions, no en git (repo público).
+- Respaldo: edge-tts si la voz no llegó, está incompleta o se trabó. Nunca un turno sin voz.
+- Voz base de Chatterbox para todo; en el dúo, el golpe imita una referencia sintética (Elena de edge-tts), no a una
+  persona. La voz del dueño queda para cuando grabe su muestra (nunca en el repo).
+
 ## Redes: YouTube con contexto del día y estándar nuevo desde ya (07/12/2026, tarde, dueño)
 - "Necesito que YouTube tenga contexto, estamos saliendo con un contenido de 'el próximo finde' y mañana ya termina el
   finde": se deja el top 5 de ayer (05/12). YouTube sube la pieza del día, ya validada con el contexto calendario, en 5

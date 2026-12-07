@@ -1,0 +1,3 @@
+# Voz de Chatterbox (scripts/social/voz_chatterbox.py, robot .github/workflows/voces.yml). Versiones fijas.
+# torch y torchaudio 2.6.0 se instalan antes desde el índice de CPU de PyTorch.
+chatterbox-tts==0.1.7

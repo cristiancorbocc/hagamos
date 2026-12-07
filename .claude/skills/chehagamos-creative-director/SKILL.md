@@ -144,6 +144,9 @@ Arranque (06/12): ALWAYS_ON `duelo`, `mapa-barrio`, `micro-itinerario`; TESTING 
   escena cambia cuando termina la pausa de la voz anterior y la placa final entra con el cierre.
 - Portada del video (0–3 s): desde el 08/12 `gancho.etiqueta` es el golpe (gigante, desde el cuadro 0); la promesa la
   dice la voz y la muestra el karaoke. La portada oficial de la grilla (`portada.jpg`) sigue con barrio · momento.
+- **Voz de Chatterbox** (dueño, 07/12/2026: "más argentino porteño, fluido"): es la principal desde el 08/12 y se
+  prepara antes del turno (`voces.yml`, playbook §13). Escribí la cola con tiempo: las piezas de 08:00 y 10:30 la
+  noche anterior; el resto, al menos 1 h antes. Si no llega, sale con edge-tts.
 - **Ningún video sin voz** (dueño, 07/12/2026): hasta el 07/12 ningún reel publicado la llevaba porque la cola no
   escribía `"voz"`. Desde el 08/12 `validate.mjs` (`vozObligatoriaProblems`) frena todo reel o pieza de Remotion sin voz.
 - Música en composé (`volumenMusica`): arranca de golpe en el cuadro 0 con acento y whoosh; los primeros 2,5 s arriba, unos 15 dB debajo de la voz

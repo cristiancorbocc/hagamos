@@ -183,3 +183,19 @@ Detalle completo en `docs/IDENTIDAD_PERFILES_REDES.md`. Lo mínimo para producir
 - Chatterbox (prueba del 07/12/2026, CPU de 8 núcleos): español OK, clona con ~9 s de referencia, control
   `exaggeration` (0,5 a 0,9); el golpe de la voz base se mueve ~13 semitonos contra ~6 de edge-tts. Lento: ~25× tiempo
   real (carga del modelo 64 s). Si se adopta, la voz se genera fuera del turno (la noche anterior) y se cachea.
+
+## 13. Voz de Chatterbox preparada antes del turno (07/12/2026)
+
+- Dueño: "Me gusta mucho más Chatterbox. Más argentino porteño, fluido, puede tener expresiones". Es la voz principal
+  desde el 08/12; edge-tts queda de respaldo.
+- Como tarda ~25 veces lo que dura el audio, **no corre en el turno**. `.github/workflows/voces.yml` corre cuando cambia
+  la cola (y 06:17, 10:17 y 18:17 de respaldo): `node scripts/social/voz-cb.mjs <hoy> <mañana>` arma el pedido con los
+  mismos cortes que la voz de siempre (`segmentosCb`: golpe a 0,9 de expresividad, gancho 0,7, resto 0,6; dúo = golpe
+  con la referencia sintética `scripts/social/voz-ref/duo.wav`) y `voz_chatterbox.py` genera lo que falta, por horario.
+- Los audios viven en la caché de Actions (`.cache/voz-cb`, clave `voz-cb-<run>`), nunca en git. `redes.yml` los
+  restaura; `video.mjs` usa Chatterbox si están **todos** los segmentos con el mismo texto (huella) y si ninguno se
+  trabó (dura más de 3 veces lo esperable); si no, edge-tts. El sello anota `motorVoz` y, si un video salió con
+  edge-tts y después llega la voz de Chatterbox, se rearma en el turno siguiente.
+- Para que todo salga con Chatterbox, la cola tiene que estar escrita con ~1 h de anticipación por pieza (cada pieza
+  tarda ~10 a 25 min en el robot). Las de 08:00 y 10:30, la noche anterior.
+- Subtítulos: Chatterbox no da tiempos por palabra; `palabrasAprox` los reparte según el largo de cada palabra.
