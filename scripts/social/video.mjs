@@ -10,13 +10,14 @@
 //   node scripts/social/video.mjs AAAA-MM-DD   → public/redes/v/AAAA-MM-DD.mp4
 // Los videos de más de 10 días se borran (ya se publicaron; no tiene sentido servirlos).
 import { execFileSync } from 'node:child_process';
+import { createHash } from 'node:crypto';
 import { existsSync, mkdirSync, readFileSync, readdirSync, renameSync, rmSync, statSync, writeFileSync } from 'node:fs';
 import { VIDEO_QUALITY, videoProblems } from './calidad.mjs';
 import { queueStems } from './validate.mjs';
 import { LOCAL, chooseMusic, musicHistory } from './musica.mjs';
 import { LOUDNORM, mixAudio, sfxCues } from './audio-mix.mjs';
 import { SFX } from './sfx.mjs';
-import { bloquesDe, conCierre, generarVoz, generarVozBloques, GOLPE_DESDE, ORDEN_TURNOS, quienPara } from './voz.mjs';
+import { bloquesDe, conCierre, generarVoz, generarVozBloques, ORDEN_TURNOS, quienPara } from './voz.mjs';
 import { vozDePieza } from './voz-evolutiva.mjs';
 import { elegirPistaPropia, vibraDe } from './musica-propia.mjs';
 import { historial, remotionProblems } from './variedad.mjs';
@@ -275,7 +276,7 @@ export function makeVideo(date, root = 'public', music = undefined) {
   // Voz evolutiva (dueño, 06/12/2026): el cierre rota y el perfil de voz (prosodia + micro-variación frase a frase)
   // sale del registro vivo content/social/voz_registro.json, que aprende con las métricas.
   const vozElegida = quien ? vozDePieza(post, date, { orden: ORDEN_TURNOS, leerPieza: (s) => (existsSync(`content/social/cola/${s}.json`) ? JSON.parse(readFileSync(`content/social/cola/${s}.json`, 'utf8')) : null) }) : null;
-  const vo = quien ? (generarVozBloques(conCierre(bloquesDe(post), vozElegida.cierre.texto), quien, `.cache/voz/${date}`, { perfil: vozElegida.perfil, semilla: date, golpe: (post.date ?? date) >= GOLPE_DESDE, duo: post.voz.duo === true }) ?? (post.voz.texto ? generarVoz(post.voz.texto, quien, `.cache/voz/${date}`) : null)) : null;
+  const vo = quien ? (generarVozBloques(conCierre(bloquesDe(post), vozElegida.cierre.texto), quien, `.cache/voz/${date}`, { perfil: vozElegida.perfil, semilla: date, golpe: true, duo: post.voz.duo === true }) ?? (post.voz.texto ? generarVoz(post.voz.texto, quien, `.cache/voz/${date}`) : null)) : null;
   if (vo) writeFileSync(`${root}/redes/v/${date}.vtt`, readFileSync(vo.vtt));
   const mix = { voice: vo?.mp3 ?? null, sfx: (nuevo && post?.sfx) || vo ? SFX : null };
   const animDir = `${base}/animado`;
@@ -336,6 +337,7 @@ export function makeVideo(date, root = 'public', music = undefined) {
   if (mb > 24) throw new Error(`El video pesa ${mb.toFixed(1)} MB (máximo 24)`);
   // Sello de calidad: medido con ffprobe (tamaño, bitrate, duración). publish.mjs no publica un video sin sello.
   const stamp = {
+    guion: guionDe(post),
     version: VIDEO_QUALITY,
     ...probe(out),
     music: remotion ? remotion.musica.id : track ? chosen.id : null,
@@ -405,6 +407,17 @@ export function pruneVideos(today, days = 10, root = 'public/redes/v') {
 }
 
 /** ¿La publicación de esta fecha pide video y todavía no está hecho? */
+/**
+ * Huella de lo que se ve y se oye en el video (voz, guion de Remotion, placas, estilo, música). Dueño, 07/12/2026:
+ * los videos del día se armaban una sola vez; si la pieza cambiaba después (por ejemplo, sumaba la voz), salía el
+ * video viejo. Con la huella en el sello, el robot lo vuelve a armar en el turno.
+ */
+export const guionDe = (post) =>
+  createHash('sha256')
+    .update(JSON.stringify([post?.voz ?? null, post?.remotion ?? null, post?.slides ?? null, post?.estilo ?? null, post?.music ?? null]))
+    .digest('hex')
+    .slice(0, 16);
+
 export function needsVideo(post, root = 'public', stem = post.date) {
   // stem = nombre en la cola (fecha o fecha-2). El mismo video sirve para el reel, la historia y TikTok.
   // También si el video es de antes del control de calidad o de otra codificación: se rehace.
@@ -412,7 +425,11 @@ export function needsVideo(post, root = 'public', stem = post.date) {
   if (!wants) return false;
   if (!existsSync(`${root}/redes/v/${stem}.mp4`)) return true;
   try {
-    return JSON.parse(readFileSync(`${root}/redes/v/${stem}.calidad.json`, 'utf8')).version !== VIDEO_QUALITY;
+    const sello = JSON.parse(readFileSync(`${root}/redes/v/${stem}.calidad.json`, 'utf8'));
+    if (sello.version !== VIDEO_QUALITY) return true;
+    // La pieza pide voz y el video salió sin voz, o el guion cambió desde que se armó: se rehace.
+    if (post.voz && !sello.voz) return true;
+    return Boolean(sello.guion) && sello.guion !== guionDe(post);
   } catch {
     return true;
   }

@@ -113,6 +113,7 @@ Se hablan por `content/social/equipo/pizarron.md`: en cada pedido decile al espe
 
 ## Skills por etapa (04/12/2026)
 El orden de cada publicación (ver "Tu día", pasos 3 y 4) es fijo:
+0. **Voz en off en todo reel** (dueño, 07/12/2026: hasta ese día ningún reel publicado la llevaba): `"voz": { "bloques" }` con golpe + promesa (skill `chehagamos-creative-director`); sin voz, `validate.mjs` frena el turno.
 0. Vos corrés **`analyze-learnings.mjs`** (leés `LEARNINGS.md`), **`trend-pulse-scanner`** (radar del día) y **`chehagamos-creative-director`** (grilla 70/20/10 del registro vivo de formatos, voz y visuales) antes de pedir nada a producción.
 1. `redes-datos` corre **`analytics-postmortem`** y te trae qué ganó (también por `formatoCreativo`, para `context/format-evolution-log.md`); vos leés además el brief del sitio (**`web-to-social-sync`**: `node scripts/social/brief-web.mjs` → `content/social/brief-web.md`).
 2. `redes-produccion` arma el guion y lo pasa por **`viral-retention-critic`** y **`humanizer-editor`** antes de entregarlo (y, si hace falta, busca B-roll con **`dynamic-media-fetcher`**).

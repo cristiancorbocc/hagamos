@@ -59,3 +59,8 @@ Formato: `- AAAA-MM-DD · agente · aprendizaje (dato que lo respalda) → qué 
   a mano con autocorrelación sobre el audio (aproximado: la música de fondo ensucia).
 - Narrativa: golpe → contraste con un dato concreto → cómo se resuelve → prueba → llamado a la web. Dos voces que se
   turnan dan energía. Ojo: la pieza 2026-12-06-9 salió sin voz (`voz` no estaba en la cola).
+
+## 2026-12-07 · Redes: un archivo con el mismo nombre no es el mismo archivo
+- El video del día se armaba una vez y no se rehacía si la pieza cambiaba: ningún reel salió con voz aunque la
+  plantilla estaba aprobada. Ahora el sello guarda la huella del guion. Lección general: cuando un robot regenera un
+  archivo público con el mismo nombre, verificar la versión (tamaño o huella), no solo que responda 200.

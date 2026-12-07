@@ -7,7 +7,9 @@ import { MIN_BITRATE, VIDEO_QUALITY, qualityProblems, videoProblems } from '../.
 // @ts-expect-error módulo .mjs sin tipos
 import { MAX_UPSCALE, MOTION_ZOOM, commonsIndex, photoId, upscaleFor } from '../../scripts/social/fotos-hd.mjs';
 // @ts-expect-error módulo .mjs sin tipos
-import { needsVideo } from '../../scripts/social/video.mjs';
+import { guionDe, needsVideo } from '../../scripts/social/video.mjs';
+// @ts-expect-error módulo .mjs sin tipos
+import { sirveLaVersion } from '../../scripts/social/publish.mjs';
 
 const okVideo = { version: VIDEO_QUALITY, width: 1080, height: 1920, bitrate: MIN_BITRATE * 2 };
 
@@ -63,5 +65,23 @@ describe('Control de calidad antes de publicar', () => {
     writeFileSync(join(root, 'redes/v/d.mp4'), '');
     expect(needsVideo(reel, root, 'd')).toBe(true);
     expect(needsVideo(reel, fixture(), 'd')).toBe(false);
+  });
+  it('si la pieza sumó voz o cambió el guion después de armar el video, se rearma (dueño, 07/12/2026)', () => {
+    const conVoz = { ...reel, voz: { bloques: ['¿Lunes libre? Tres planes.'] } };
+    // Video armado sin voz y la pieza ahora pide voz.
+    expect(needsVideo(conVoz, fixture({ video: { ...okVideo, voz: null } }), 'd')).toBe(true);
+    // Video con la huella de este guion: no se toca; con la huella de otro guion: se rearma.
+    expect(needsVideo(conVoz, fixture({ video: { ...okVideo, voz: 'es-AR-ElenaNeural', guion: guionDe(conVoz) } }), 'd')).toBe(false);
+    expect(needsVideo(conVoz, fixture({ video: { ...okVideo, voz: 'es-AR-ElenaNeural', guion: guionDe(reel) } }), 'd')).toBe(true);
+    // Sellos viejos sin huella y sin voz pedida: no se rearman (no se rehacen videos ya publicados).
+    expect(needsVideo(reel, fixture({ video: { ...okVideo, voz: null } }), 'd')).toBe(false);
+  });
+  it('antes de publicar espera que el sitio sirva el video nuevo, no el viejo con el mismo nombre', () => {
+    const r = (len: string | null, ok = true) => ({ ok, headers: { get: () => len } });
+    expect(sirveLaVersion(r('5000'), 5000)).toBe(true);
+    expect(sirveLaVersion(r('4000'), 5000)).toBe(false);
+    expect(sirveLaVersion(r(null), 5000)).toBe(true);
+    expect(sirveLaVersion(r('5000', false), 5000)).toBe(false);
+    expect(sirveLaVersion(r('1'), undefined)).toBe(true);
   });
 });

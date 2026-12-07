@@ -30,6 +30,12 @@ Horas de Buenos Aires (UTC−3).
 
 ## Cambios recientes (lo último arriba)
 
+- 07/12 tarde (dueño: "¿por qué no salió ningún contenido así?"): **los videos no se rearmaban**. El robot arma el video
+  una sola vez; si la pieza cambiaba (o sumaba voz) después, salía el viejo, y con el mismo nombre el sitio ya servía el
+  viejo. Ahora el sello lleva la huella del guion (`needsVideo` rehace) y `publish.mjs` espera el tamaño nuevo. Las 4
+  piezas de video que quedaban hoy (15:30, 18:30, 20:30, 22:00) tienen voz con golpe y dúo y se rearman solas.
+  YouTube anda: 23 Shorts públicos en @CheHagamos, 4 hoy; sube un día después (top 5 de ayer, decisión del 05/12).
+
 - 07/12 (dueño, benchmark de 3 reels: "que la voz en off no sea chata"): **golpe + promesa, dúo y voz obligatoria**.
   El gancho abre con un golpe de 2 a 5 palabras que la voz dice solo (+18 Hz, +14 %, 250 ms de aire), gigante en
   pantalla desde el cuadro 0 (`gancho.etiqueta`); `voz.duo` lo tira Tomás y responde Elena. Hallazgo: **ningún reel

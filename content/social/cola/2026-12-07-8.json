@@ -62,7 +62,7 @@
       "transicion": "barrido"
     },
     "gancho": {
-      "etiqueta": "Lunes de noche",
+      "etiqueta": "¿Lunes y en vivo?",
       "lineas": [
         "3 planes en vivo",
         "para esta noche"
@@ -156,5 +156,15 @@
       "publishAt": "15:30",
       "barrio": "Belgrano"
     }
+  },
+  "voz": {
+    "quien": "elena",
+    "duo": true,
+    "bloques": [
+      "¡¿Lunes y en vivo?! Tres planes para esta noche.",
+      "Tambores en el Konex con *La Bomba de Tiempo*.",
+      "Teatro sobre Corrientes: *Las cosas maravillosas*.",
+      "O swing y jazz de orquesta con la *Bebop Big Band*."
+    ]
   }
 }

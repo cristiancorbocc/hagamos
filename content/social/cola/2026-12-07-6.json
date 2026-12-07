@@ -64,7 +64,7 @@
     },
     "gasto": "gratis",
     "gancho": {
-      "etiqueta": "Norte sin auto",
+      "etiqueta": "¿Lunes libre y sin auto?",
       "lineas": [
         "3 paradas al norte",
         "para esta tarde"
@@ -147,5 +147,15 @@
     "posicion": 1,
     "total": 2,
     "rol": "abre"
+  },
+  "voz": {
+    "quien": "elena",
+    "duo": true,
+    "bloques": [
+      "¿Lunes libre y sin auto? Tres paradas al norte para esta tarde.",
+      "Arrancá en *Barrancas de Belgrano*, con la glorieta y árboles añosos.",
+      "Seguí por *Parque Saavedra*: pasto y calesita renovada.",
+      "Y cerrá frente al río en *Vicente López*. Llevá mate y una lona."
+    ]
   }
 }

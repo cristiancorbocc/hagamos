@@ -175,3 +175,9 @@ Detalle completo en `docs/IDENTIDAD_PERFILES_REDES.md`. Lo mínimo para producir
   atributos de fichas sin fuente.
 - Voz propia del dueño (si la graba): clon local con Chatterbox (MIT). La muestra de voz es un dato sensible: nunca en
   el repo (es público); iría como secreto de GitHub (≤ 48 KB: un clip de ~10 s en Opus) o se generaría fuera del robot.
+- **Videos que se rearman solos** (07/12/2026): el sello `<stem>.calidad.json` guarda la huella `guion` (voz, guion de
+  Remotion, placas, estilo, música). Si la pieza cambia o suma voz después de armado el video, `needsVideo` lo rehace
+  en el próximo turno. Antes de publicar, `publish.mjs` espera que el sitio sirva el video con el **mismo tamaño** que el
+  archivo nuevo (`sirveLaVersion`): con el mismo nombre, el viejo ya respondía 200 y las redes se llevaban ese.
+- **YouTube** recibe un día después las 5 piezas con más interacción del día anterior (decisión del dueño, 05/12), una
+  por turno, en el canal "Che, Hagamos" (@CheHagamos), pestaña Shorts. Lo de hoy aparece mañana.

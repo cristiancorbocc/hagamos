@@ -17,7 +17,7 @@
 //   X_API_KEY, X_API_SECRET, X_ACCESS_TOKEN, X_ACCESS_SECRET → X (ex Twitter; x.mjs): texto primero como Threads. Pago por
 //     uso: X_LINK = perfil (por defecto, sin link) o post; X_TOPE_USD = tope de gasto del mes (por defecto 5).
 //   SOCIAL_PAUSED=true o el archivo content/social/PAUSA → no publica ni responde (freno de mano).
-import { existsSync, mkdirSync, readdirSync, readFileSync, writeFileSync } from 'node:fs';
+import { existsSync, mkdirSync, readdirSync, readFileSync, statSync, writeFileSync } from 'node:fs';
 import { queueStems, validatePost, validateReply } from './validate.mjs';
 import { postCredits, withPlayedMusic } from './musica.mjs';
 import { youtubeText } from './captions.mjs';
@@ -621,9 +621,15 @@ async function ytSync(token) {
 }
 
 // ---------- Turno ----------
-async function waitForUrls(urls) {
+/**
+ * Espera a que el sitio sirva las URLs. Para el video compara además el tamaño con el archivo local (dueño, 07/12/2026):
+ * si el video se rearmó con el mismo nombre (por ejemplo, para sumarle la voz), el viejo ya responde 200 y la red se
+ * llevaba ese. `tamaños`: { url: bytes }.
+ */
+export const sirveLaVersion = (r, esperado) => r.ok && (!esperado || !r.headers.get('content-length') || Number(r.headers.get('content-length')) === esperado);
+async function waitForUrls(urls, tamaños = {}) {
   for (let i = 0; i < 30; i++) {
-    const ok = await Promise.all(urls.map((u) => fetch(u, { method: 'HEAD' }).then((r) => r.ok, () => false)));
+    const ok = await Promise.all(urls.map((u) => fetch(u, { method: 'HEAD', cache: 'no-store' }).then((r) => sirveLaVersion(r, tamaños[u]), () => false)));
     if (ok.every(Boolean)) return;
     await sleep(20000);
   }
@@ -733,12 +739,13 @@ export async function main() {
     const images = post.slides.map((_, i) => `${SITE}/redes/p/${stem}/${String(i + 1).padStart(2, '0')}.jpg`);
     const videoUrl = `${SITE}/redes/v/${stem}.mp4`;
     const videoFile = `public/redes/v/${stem}.mp4`;
+    const tamVideo = existsSync(videoFile) ? { [videoUrl]: statSync(videoFile).size } : {};
     if (post.instagram && !post.instagram.manual && isDue(post, published.instagram, now) && igReady()) {
       const reel = post.instagram.format === 'reel';
       if (DRY) log(`[prueba] publicaría en Instagram ${reel ? 'un reel' : `${images.length} placas`}`);
       else {
         try {
-          await waitForUrls(reel ? [videoUrl, ...(coverUrl ? [coverUrl] : [])] : images);
+          await waitForUrls(reel ? [videoUrl, ...(coverUrl ? [coverUrl] : [])] : images, tamVideo);
           const pruebasHoy = readdirSync('content/social/publicado').filter((f) => f.startsWith(now.date)).filter((f) => readJson(`content/social/publicado/${f}`, {}).instagram?.prueba).length;
           const prueba = esPrueba(post, { eventos: vigencia(post, (thAgenda ??= leerAgenda()), Date.now(), now.date).eventos, pruebasHoy, state });
           try {
@@ -785,7 +792,7 @@ export async function main() {
           if (tok.refresh_token && tok.refresh_token !== env.TIKTOK_REFRESH_TOKEN)
             writeFileSync(process.env.RUNNER_TEMP ? `${process.env.RUNNER_TEMP}/tt_refresh` : '.tt_refresh.tmp', tok.refresh_token, { mode: 0o600 });
           if (video && !existsSync(videoFile)) throw new Error('falta el video del día');
-          await waitForUrls(video ? [videoUrl] : images);
+          await waitForUrls(video ? [videoUrl] : images, tamVideo);
           published.tiktok = await ttPublish(post, images, tok.access_token, videoFile, videoUrl);
           writeJson('content/social/datos/tiktok.json', await ttSync(tok.access_token));
           report.push(`TikTok enviado (${published.tiktok.mode === 'bandeja' ? 'a la bandeja: falta tocar Publicar en TikTok' : published.tiktok.privacy})`);
@@ -801,7 +808,7 @@ export async function main() {
       else {
         try {
           if (video && !existsSync(videoFile)) throw new Error('falta el video del día');
-          await waitForUrls(video ? [videoUrl] : images);
+          await waitForUrls(video ? [videoUrl] : images, tamVideo);
           published.facebook = await fbPublish(post, images, videoUrl, (fbTok ??= await fbPageToken()));
           report.push(`Facebook publicado: ${published.facebook.url}`);
         } catch (e) {
@@ -820,7 +827,7 @@ export async function main() {
         report.push(`Threads: ${stem} no sale (${prep.motivos[0]})`);
       } else {
         try {
-          if (prep.payload.media_type === 'VIDEO') await waitForUrls([videoUrl]);
+          if (prep.payload.media_type === 'VIDEO') await waitForUrls([videoUrl], tamVideo);
           published.threads = await publicarThreads(prep);
           anotarHistorial({ clave: prep.clave, stem, id: published.threads.id, at: published.threads.at });
           report.push(`Threads publicado: ${published.threads.permalink ?? published.threads.id}`);

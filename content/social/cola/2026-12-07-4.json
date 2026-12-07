@@ -62,7 +62,7 @@
       "transicion": "zoom"
     },
     "gancho": {
-      "etiqueta": "Algo distinto",
+      "etiqueta": "¿Otra vez el mismo plan?",
       "lineas": [
         "3 salidas distintas",
         "para el feriado"
@@ -142,5 +142,15 @@
     "posicion": 6,
     "total": 6,
     "rol": "cierra"
+  },
+  "voz": {
+    "quien": "elena",
+    "duo": true,
+    "bloques": [
+      "¿Otra vez el mismo plan? Tres salidas distintas para mañana feriado.",
+      "Conocé los talleres del Colón en *Colón Fábrica*, en La Boca.",
+      "Probá realidad virtual y cine 4D en *Mundo GEA*.",
+      "O navegá del Riachuelo a Puerto Madero en *barco*."
+    ]
   }
 }
