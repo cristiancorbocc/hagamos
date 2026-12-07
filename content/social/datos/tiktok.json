@@ -1,91 +1,101 @@
 {
-  "fetchedAt": "2026-12-07T15:30:10.210Z",
+  "fetchedAt": "2026-12-07T18:31:02.275Z",
   "account": {
     "follower_count": 8,
     "following_count": 1,
-    "likes_count": 96,
-    "video_count": 29
+    "likes_count": 97,
+    "video_count": 30
   },
   "videos": [
     {
+      "create_time": 1796658618,
+      "id": "7716589959141985554",
+      "like_count": 1,
+      "share_count": 0,
+      "share_url": "https://www.tiktok.com/@chehagamos/video/7716589959141985554?utm_campaign=tt4d_open_api&utm_source=sbawzbu12vucr4utmb",
+      "title": "Lunes no laborable: Plaza Flores, Barrio Coreano, Versalles (Esperando la carroza) y Plaza Arenales. ¿Cuál es tu barrio? Guardalo. Más en chehagamos.com #buenosaires #oeste #quehacerenbuenosaires",
+      "view_count": 43,
+      "comment_count": 0
+    },
+    {
+      "share_url": "https://www.tiktok.com/@chehagamos/video/7716554689831013650?utm_campaign=tt4d_open_api&utm_source=sbawzbu12vucr4utmb",
+      "title": "",
+      "view_count": 54,
       "comment_count": 0,
       "create_time": 1796650401,
       "id": "7716554689831013650",
       "like_count": 1,
-      "share_count": 0,
-      "share_url": "https://www.tiktok.com/@chehagamos/video/7716554689831013650?utm_campaign=tt4d_open_api&utm_source=sbawzbu12vucr4utmb",
-      "title": "",
-      "view_count": 11
+      "share_count": 0
     },
     {
-      "view_count": 1,
-      "comment_count": 0,
-      "create_time": 1796649217,
-      "id": "7716549585224682770",
       "like_count": 0,
       "share_count": 0,
       "share_url": "https://www.tiktok.com/@chehagamos/video/7716549585224682770?utm_campaign=tt4d_open_api&utm_source=sbawzbu12vucr4utmb",
-      "title": "Lunes largo con chicos: Museo de Ciencias Naturales, Parque Centenario y Parque de la Ciudad. Y el martes también es feriado. ¿Cuál elegís? Más en chehagamos.com #buenosaires #conchicos #findelargo"
+      "title": "Lunes largo con chicos: Museo de Ciencias Naturales, Parque Centenario y Parque de la Ciudad. Y el martes también es feriado. ¿Cuál elegís? Más en chehagamos.com #buenosaires #conchicos #findelargo",
+      "view_count": 8,
+      "comment_count": 0,
+      "create_time": 1796649217,
+      "id": "7716549585224682770"
     },
     {
-      "like_count": 0,
       "share_count": 0,
       "share_url": "https://www.tiktok.com/@chehagamos/video/7716410658937474322?utm_campaign=tt4d_open_api&utm_source=sbawzbu12vucr4utmb",
       "title": "",
-      "view_count": 89,
+      "view_count": 96,
       "comment_count": 0,
       "create_time": 1796616876,
-      "id": "7716410658937474322"
+      "id": "7716410658937474322",
+      "like_count": 0
     },
     {
+      "comment_count": 0,
+      "create_time": 1796616854,
       "id": "7716410555048807687",
       "like_count": 1,
       "share_count": 1,
       "share_url": "https://www.tiktok.com/@chehagamos/video/7716410555048807687?utm_campaign=tt4d_open_api&utm_source=sbawzbu12vucr4utmb",
       "title": "Salí sin ir a un bar: Peña de la Casa de la Cultura, Konex, Planetario y Observatorio de Amigos de la Astronomía. ¿Cuál elegís? Guardalo. Más en chehagamos.com #buenosaires #quehacerenbuenosaires #planesdenoche",
-      "view_count": 206,
-      "comment_count": 0,
-      "create_time": 1796616854
+      "view_count": 237
     },
     {
-      "view_count": 133,
-      "comment_count": 0,
-      "create_time": 1796593272,
-      "id": "7716309259566255368",
       "like_count": 0,
       "share_count": 0,
       "share_url": "https://www.tiktok.com/@chehagamos/video/7716309259566255368?utm_campaign=tt4d_open_api&utm_source=sbawzbu12vucr4utmb",
-      "title": ""
+      "title": "",
+      "view_count": 133,
+      "comment_count": 0,
+      "create_time": 1796593272,
+      "id": "7716309259566255368"
     },
     {
+      "title": "Domingo en el sur: Nueva Pompeya, Galpón de Catalinas Sur, Circuito Cultural Barracas, Usina del Arte y Parque de los Patricios. ¿Cuál elegís? Guardalo. Más en chehagamos.com #buenosaires #zonasur #quehacerenbuenosaires",
+      "view_count": 181,
+      "comment_count": 0,
+      "create_time": 1796592319,
       "id": "7716305155364310280",
       "like_count": 2,
       "share_count": 0,
-      "share_url": "https://www.tiktok.com/@chehagamos/video/7716305155364310280?utm_campaign=tt4d_open_api&utm_source=sbawzbu12vucr4utmb",
-      "title": "Domingo en el sur: Nueva Pompeya, Galpón de Catalinas Sur, Circuito Cultural Barracas, Usina del Arte y Parque de los Patricios. ¿Cuál elegís? Guardalo. Más en chehagamos.com #buenosaires #zonasur #quehacerenbuenosaires",
-      "view_count": 164,
-      "comment_count": 0,
-      "create_time": 1796592319
+      "share_url": "https://www.tiktok.com/@chehagamos/video/7716305155364310280?utm_campaign=tt4d_open_api&utm_source=sbawzbu12vucr4utmb"
     },
     {
+      "create_time": 1796582804,
+      "id": "7716264344484465938",
       "like_count": 1,
       "share_count": 0,
       "share_url": "https://www.tiktok.com/@chehagamos/video/7716264344484465938?utm_campaign=tt4d_open_api&utm_source=sbawzbu12vucr4utmb",
       "title": "6/12, 6 planes gratis: Museo Moderno, danza en el San Martín, cine en el Recoleta, Biarritz, Don Olimpio y Corrientes 24 hs. ¿A cuál vas? Guardalo. Más en chehagamos.com #buenosaires #planesgratis #quehacerenbuenosaires",
-      "view_count": 184,
-      "comment_count": 0,
-      "create_time": 1796582804,
-      "id": "7716264344484465938"
+      "view_count": 190,
+      "comment_count": 0
     },
     {
-      "comment_count": 0,
-      "create_time": 1796571647,
       "id": "7716216432828222727",
       "like_count": 1,
       "share_count": 0,
       "share_url": "https://www.tiktok.com/@chehagamos/video/7716216432828222727?utm_campaign=tt4d_open_api&utm_source=sbawzbu12vucr4utmb",
       "title": "",
-      "view_count": 152
+      "view_count": 152,
+      "comment_count": 0,
+      "create_time": 1796571647
     },
     {
       "id": "7716187280548891922",
@@ -98,114 +108,104 @@
       "create_time": 1796564858
     },
     {
-      "view_count": 86,
       "comment_count": 0,
       "create_time": 1796564333,
       "id": "7716185022708960520",
       "like_count": 0,
       "share_count": 0,
       "share_url": "https://www.tiktok.com/@chehagamos/video/7716185022708960520?utm_campaign=tt4d_open_api&utm_source=sbawzbu12vucr4utmb",
-      "title": ""
+      "title": "",
+      "view_count": 86
     },
     {
-      "view_count": 133,
-      "comment_count": 0,
-      "create_time": 1796520604,
       "id": "7715997199607401735",
       "like_count": 1,
       "share_count": 0,
       "share_url": "https://www.tiktok.com/@chehagamos/video/7715997199607401735?utm_campaign=tt4d_open_api&utm_source=sbawzbu12vucr4utmb",
-      "title": ""
+      "title": "",
+      "view_count": 133,
+      "comment_count": 0,
+      "create_time": 1796520604
     },
     {
-      "title": "",
-      "view_count": 11,
       "comment_count": 0,
       "create_time": 1796513937,
       "id": "7715968564594855176",
       "like_count": 2,
       "share_count": 0,
-      "share_url": "https://www.tiktok.com/@chehagamos/video/7715968564594855176?utm_campaign=tt4d_open_api&utm_source=sbawzbu12vucr4utmb"
+      "share_url": "https://www.tiktok.com/@chehagamos/video/7715968564594855176?utm_campaign=tt4d_open_api&utm_source=sbawzbu12vucr4utmb",
+      "title": "",
+      "view_count": 11
     },
     {
-      "view_count": 133,
       "comment_count": 0,
       "create_time": 1796513867,
       "id": "7715968270800637191",
       "like_count": 1,
       "share_count": 0,
       "share_url": "https://www.tiktok.com/@chehagamos/video/7715968270800637191?utm_campaign=tt4d_open_api&utm_source=sbawzbu12vucr4utmb",
-      "title": ""
+      "title": "",
+      "view_count": 133
     },
     {
-      "view_count": 153,
-      "comment_count": 0,
       "create_time": 1796508410,
       "id": "7715944796153580818",
       "like_count": 0,
       "share_count": 0,
       "share_url": "https://www.tiktok.com/@chehagamos/video/7715944796153580818?utm_campaign=tt4d_open_api&utm_source=sbawzbu12vucr4utmb",
-      "title": "Sábado a la noche en Buenos Aires: stand-up en Paseo La Plaza, recitales en La Trastienda y Teatro Vorterix, y a las 19 h mujeres del rock y blues en la Casa de la Cultura. ¿Cuál elige el grupo? Mandáselo. Más en chehagamos.com #buenosaires #standup #recitales"
+      "title": "Sábado a la noche en Buenos Aires: stand-up en Paseo La Plaza, recitales en La Trastienda y Teatro Vorterix, y a las 19 h mujeres del rock y blues en la Casa de la Cultura. ¿Cuál elige el grupo? Mandáselo. Más en chehagamos.com #buenosaires #standup #recitales",
+      "view_count": 153,
+      "comment_count": 0
     },
     {
-      "view_count": 319,
-      "comment_count": 0,
-      "create_time": 1796497054,
-      "id": "7715896033414270216",
       "like_count": 6,
       "share_count": 0,
       "share_url": "https://www.tiktok.com/@chehagamos/video/7715896033414270216?utm_campaign=tt4d_open_api&utm_source=sbawzbu12vucr4utmb",
-      "title": "Qué hacer hoy sábado 5/12 en Buenos Aires: recorrido en el Museo Moderno (16 h), Sonido Konex (18 h) y cine bajo las estrellas (19 h). ¿Cuál te pinta? Guardalo. Más en chehagamos.com #buenosaires #quehacerhoy #agenda"
+      "title": "Qué hacer hoy sábado 5/12 en Buenos Aires: recorrido en el Museo Moderno (16 h), Sonido Konex (18 h) y cine bajo las estrellas (19 h). ¿Cuál te pinta? Guardalo. Más en chehagamos.com #buenosaires #quehacerhoy #agenda",
+      "view_count": 319,
+      "comment_count": 0,
+      "create_time": 1796497054,
+      "id": "7715896033414270216"
     },
     {
-      "title": "Desayuno de sábado en Buenos Aires: Confitería La Ideal, Café Margot, Bar Oviedo y Esquina Homero Manzi. ¿Cuál va primero? Guardalo. Más en chehagamos.com #buenosaires #cafesdebuenosaires #barnotable",
-      "view_count": 162,
-      "comment_count": 0,
-      "create_time": 1796474249,
       "id": "7715798106331286792",
       "like_count": 3,
       "share_count": 0,
-      "share_url": "https://www.tiktok.com/@chehagamos/video/7715798106331286792?utm_campaign=tt4d_open_api&utm_source=sbawzbu12vucr4utmb"
+      "share_url": "https://www.tiktok.com/@chehagamos/video/7715798106331286792?utm_campaign=tt4d_open_api&utm_source=sbawzbu12vucr4utmb",
+      "title": "Desayuno de sábado en Buenos Aires: Confitería La Ideal, Café Margot, Bar Oviedo y Esquina Homero Manzi. ¿Cuál va primero? Guardalo. Más en chehagamos.com #buenosaires #cafesdebuenosaires #barnotable",
+      "view_count": 162,
+      "comment_count": 0,
+      "create_time": 1796474249
     },
     {
+      "share_count": 0,
+      "share_url": "https://www.tiktok.com/@chehagamos/video/7715664329760312584?utm_campaign=tt4d_open_api&utm_source=sbawzbu12vucr4utmb",
       "title": "",
       "view_count": 127,
       "comment_count": 0,
       "create_time": 1796443104,
       "id": "7715664329760312584",
-      "like_count": 1,
-      "share_count": 0,
-      "share_url": "https://www.tiktok.com/@chehagamos/video/7715664329760312584?utm_campaign=tt4d_open_api&utm_source=sbawzbu12vucr4utmb"
+      "like_count": 1
     },
     {
+      "view_count": 97,
+      "comment_count": 0,
       "create_time": 1796430396,
       "id": "7715609727815732532",
       "like_count": 1,
       "share_count": 0,
       "share_url": "https://www.tiktok.com/@chehagamos/video/7715609727815732532?utm_campaign=tt4d_open_api&utm_source=sbawzbu12vucr4utmb",
-      "title": "",
-      "view_count": 97,
-      "comment_count": 0
+      "title": ""
     },
     {
-      "create_time": 1796416674,
-      "id": "7715550831310802183",
-      "like_count": 2,
       "share_count": 0,
       "share_url": "https://www.tiktok.com/@chehagamos/video/7715550831310802183?utm_campaign=tt4d_open_api&utm_source=sbawzbu12vucr4utmb",
       "title": "",
       "view_count": 147,
-      "comment_count": 0
-    },
-    {
-      "id": "7715521491860720903",
-      "like_count": 6,
-      "share_count": 0,
-      "share_url": "https://www.tiktok.com/@chehagamos/video/7715521491860720903?utm_campaign=tt4d_open_api&utm_source=sbawzbu12vucr4utmb",
-      "title": "Planes gratis para hoy viernes en Buenos Aires: tango en Parque Centenario, Feliz Palermo edición Navidad y danza japonesa en la Usina del Arte. ¿Cuál elegís? Toda la agenda en chehagamos.com #buenosaires #findelargo #planesgratis #quehacerenbuenosaires",
-      "view_count": 517,
-      "comment_count": 1,
-      "create_time": 1796409843
+      "comment_count": 0,
+      "create_time": 1796416674,
+      "id": "7715550831310802183",
+      "like_count": 2
     }
   ]
 }

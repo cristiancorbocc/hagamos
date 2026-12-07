@@ -1,18 +1,19 @@
 # Tablero de redes
 
-Lo arma el robot en cada turno (scripts/social/tablero.mjs); datos del 2026-12-07 16:59 UTC. Tasa = (likes + comentarios + guardados + compartidos) / alcance en Instagram, y (likes + comentarios + compartidos) / vistas en TikTok. TikTok aparece cuando el dueño ya publicó desde la bandeja.
+Lo arma el robot en cada turno (scripts/social/tablero.mjs); datos del 2026-12-07 18:28 UTC. Tasa = (likes + comentarios + guardados + compartidos) / alcance en Instagram, y (likes + comentarios + compartidos) / vistas en TikTok. TikTok aparece cuando el dueño ya publicó desde la bandeja.
 
 | Publicación | Gancho | Cambio probado | IG alcance | IG guard. / comp. / coment. | IG tasa | TT vistas | TT likes / comp. / coment. | TT tasa |
 |---|---|---|---|---|---|---|---|---|
-| 2026-12-07 12:30 | Oeste porteño: 4 paseos para hoy | Tema nuevo: paseos del oeste porteño (Flores, Versalles, Devoto) en carrusel de TikTok con un dato útil por placa, a las 12:30 | 23 | 0 / 0 / 0 | 4.3 % | – | – | – |
-| 2026-12-07 10:30 | Lunes largo en el centro: 3 clásicos | Paseo de 3 clásicos del centro con el dato de hoy (Navidad en la Avenida de Mayo), a las 10:30 | 39 | 0 / 0 / 0 | 5.1 % | – | – | – |
-| 2026-12-07 08:00 | Lunes largo con chicos: 3 planes | Tema nuevo (planes con chicos) con un dato para elegir en cada placa y cierre que pide mandarlo al grupo de la familia, a las 08:00 (06/12 noche: rehecho con el motor de contexto calendario: solo lugares que abren el lunes 7 no laborable; sin Ecoparque, Prohibido No Tocar ni Temaikèn, sin apertura confirmada) | 55 | 0 / 0 / 0 | 0.0 % | 1 | 0 / 0 / 0 | 0.0 % |
-| 2026-12-06 22:00 | Salí sin ir a un bar: 4 planes para la semana | Tema nuevo (salir sin ir a un bar) con dato para elegir en cada placa y cierre que pide guardar para la semana, a las 22:00 | 122 | 0 / 0 / 0 | 0.8 % | 206 | 1 / 1 / 0 | 1.0 % |
+| 2026-12-07 15:30 | Norte sin auto: 3 paradas para esta tarde | Plantilla ruta (3 paradas con mini-mapa y sin fotos de las paradas) para la zona norte, con gancho de tarde de feriado y cierre "mandáselo", a las 15:30 | – | – | – | – | – | – |
+| 2026-12-07 12:30 | Oeste porteño: 4 paseos para hoy | Tema nuevo: paseos del oeste porteño (Flores, Versalles, Devoto) en carrusel de TikTok con un dato útil por placa, a las 12:30 | 40 | 0 / 0 / 0 | 2.5 % | 43 | 1 / 0 / 0 | 2.3 % |
+| 2026-12-07 10:30 | Lunes largo en el centro: 3 clásicos | Paseo de 3 clásicos del centro con el dato de hoy (Navidad en la Avenida de Mayo), a las 10:30 | 73 | 0 / 0 / 0 | 2.7 % | – | – | – |
+| 2026-12-07 08:00 | Lunes largo con chicos: 3 planes | Tema nuevo (planes con chicos) con un dato para elegir en cada placa y cierre que pide mandarlo al grupo de la familia, a las 08:00 (06/12 noche: rehecho con el motor de contexto calendario: solo lugares que abren el lunes 7 no laborable; sin Ecoparque, Prohibido No Tocar ni Temaikèn, sin apertura confirmada) | 55 | 0 / 0 / 0 | 0.0 % | 8 | 0 / 0 / 0 | 0.0 % |
+| 2026-12-06 22:00 | Salí sin ir a un bar: 4 planes para la semana | Tema nuevo (salir sin ir a un bar) con dato para elegir en cada placa y cierre que pide guardar para la semana, a las 22:00 | 122 | 0 / 0 / 0 | 0.8 % | 237 | 1 / 1 / 0 | 0.8 % |
 | 2026-12-06 21:45 | ¿Domingo a la noche y te quedan dos días libres? | Reemplazo del after office borrado: ángulo del motor de contexto calendario, plan de hoy a la noche y paseo libre para el lunes no laborable. | 92 | 0 / 0 / 0 | 0.0 % | – | – | – |
 | 2026-12-06 20:30 | 5 bares para el after office del lunes (borrada) | Tema after office (bares para después del laburo) publicado el domingo a la noche, con las paradas como puerta que se abre, a las 20:30 | – | – | – | – | – | – |
 | 2026-12-06 18:30 | POV: el próximo finde te escapás de la Ciudad sin irte lejos | Formato POV con tema escapadas (cerca de la Ciudad) y cierre que pide mandarlo a con quién vas, a las 18:30 | 123 | 0 / 0 / 0 | 3.3 % | – | – | – |
-| 2026-12-06 17:30 | Domingo en el sur: 5 planes de barrio | Planes por zona (el sur) con cierre que pide mandarlo al grupo del domingo, a las 17:30 | 74 | 0 / 0 / 0 | 0.0 % | 164 | 2 / 0 / 0 | 1.2 % |
-| 2026-12-06 15:30 | 6/12: 6 planes gratis para hoy | Juego con la fecha: 6/12 con 6 planes gratis del domingo, con el "último día" como urgencia, a las 15:30 | 103 | 0 / 0 / 0 | 0.0 % | 184 | 1 / 0 / 0 | 0.5 % |
+| 2026-12-06 17:30 | Domingo en el sur: 5 planes de barrio | Planes por zona (el sur) con cierre que pide mandarlo al grupo del domingo, a las 17:30 | 74 | 0 / 0 / 0 | 0.0 % | 181 | 2 / 0 / 0 | 1.1 % |
+| 2026-12-06 15:30 | 6/12: 6 planes gratis para hoy | Juego con la fecha: 6/12 con 6 planes gratis del domingo, con el "último día" como urgencia, a las 15:30 | 103 | 0 / 0 / 0 | 0.0 % | 190 | 1 / 0 / 0 | 0.5 % |
 | 2026-12-06 12:30 | Domingo por el oeste: 3 planes | Tema nuevo (el oeste, Mataderos) con paseo de fotos reales y cierre que pide guardar, a las 12:30 | 90 | 0 / 0 / 0 | 2.2 % | – | – | – |
 | 2026-12-06 10:30 | Domingo de museos: 3 casas que no son las de siempre | Carrusel de museos que son casas, con un dato para elegir en cada placa, a las 10:30 | 74 | 0 / 0 / 0 | 0.0 % | 188 | 4 / 0 / 0 | 2.1 % |
 | 2026-12-06 08:00 | 5 cafés de especialidad para el domingo | Gancho por situación (desayuno de domingo) con cinco cafés y zona repartida (centro, Palermo, norte), a las 08:00 | 57 | 0 / 0 / 0 | 0.0 % | – | – | – |
@@ -29,7 +30,7 @@ Lo arma el robot en cada turno (scripts/social/tablero.mjs); datos del 2026-12-0
 | 2026-12-04 20:30 | Guardalo: 3 planes gratis para el finde largo | Llamado a guardar en la portada y planes repartidos en los días del finde largo | – | – | – | – | – | – |
 | 2026-12-04 18:30 | Con este calor, ¿cuántos reconocés? | Portada con foto de verano en lugar de portada de solo texto, mismo formato adivina | – | – | – | – | – | – |
 | 2026-12-04 17:30 | El Teatro Colón llegó 16 años tarde | Serie “La historia detrás de…” en video (paseo), con una foto por dato y cierre que invita a la ficha del lugar | – | – | – | – | – | – |
-| 2026-12-04 15:30 | Hoy arranca el finde largo y esto es gratis | Gancho de urgencia (solo hoy) en el turno nuevo de las 15:30 | – | – | – | 517 | 6 / 0 / 1 | 1.4 % |
+| 2026-12-04 15:30 | Hoy arranca el finde largo y esto es gratis | Gancho de urgencia (solo hoy) en el turno nuevo de las 15:30 | – | – | – | – | – | – |
 | 2026-12-04 12:30 | ¿Cuántos sacás de 3? | Formato adivina con tres íconos de Buenos Aires y cierre que lleva al mapa | – | – | – | – | – | – |
 | 2026-12-04 08:00 | Finde sin gastar: ¿cuál elegís? | Formato versus con dos planes gratis y turno de las 08:00 | – | – | – | – | – | – |
 | 2026-12-03 21:30 | ¿Cuántos sacás de 3? | formato adivina | – | – | – | – | – | – |
