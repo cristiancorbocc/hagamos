@@ -226,6 +226,27 @@ export function ssmlDe(bloques, voz = VOCES[VOZ_PRINCIPAL], perfil = PERFIL_APRO
 }
 
 /**
+ * Subtítulos bien escritos (dueño, 07/12/2026: "en el subtítulo corregí redacción y coherencia"): edge-tts devuelve las
+ * palabras sin signos ("Último día del finde"); se les devuelve la forma del guion ("¿Último", "finde?!", "opción:",
+ * "Isidro,") emparejando en orden por letras. Lo que no empareja queda como lo dijo la voz.
+ */
+const letras = (w) => String(w).normalize('NFD').replace(/[̀-ͯ]/g, '').toLowerCase().replace(/[^\p{L}\p{N}]/gu, '');
+export function puntuar(palabras, texto) {
+  const tokens = hablado(texto).trim().split(/\s+/).filter(Boolean);
+  let k = 0;
+  return palabras.map((p) => {
+    const w = letras(p.w);
+    for (let j = k; j < Math.min(tokens.length, k + 4); j++) {
+      if (letras(tokens[j]) === w) {
+        k = j + 1;
+        return { ...p, w: tokens[j] };
+      }
+    }
+    return p;
+  });
+}
+
+/**
  * Une los bloques: recorta cada uno de su primera a su última palabra (con ENTRADA y COLA de aire) y suma el silencio
  * justo para que la pausa que se oye sea la de PAUSAS. partes: [{ palabras, dur }] (tiempos de cada bloque suelto).
  * Devuelve { recortes: [{ desde, hasta, relleno }], palabras (con el tiempo final), bloques: [{ desde, hasta }], seconds }.
@@ -309,7 +330,7 @@ export function generarVozBloques(bloques, quien, base, { run = execFileSync, bi
   try {
     segmentosDe(bloques, { perfil, semilla, golpe, duo: duo ? otraVoz(quien) : null }).forEach((sg, i) => {
       run(PYTHON, ['scripts/social/voz_palabras.py', sg.quien ? VOCES[sg.quien] : voz, sg.rate, `${base}-s${i}`, sg.texto, sg.pitch, sg.volume], { stdio: ['ignore', 'ignore', 'inherit'] });
-      partes.push({ mp3: `${base}-s${i}.mp3`, palabras: JSON.parse(readFileSync(`${base}-s${i}.palabras.json`, 'utf8')), dur: dur(`${base}-s${i}.mp3`, bin), bloque: sg.bloque, pausa: sg.pausa });
+      partes.push({ mp3: `${base}-s${i}.mp3`, palabras: puntuar(JSON.parse(readFileSync(`${base}-s${i}.palabras.json`, 'utf8')), sg.texto), dur: dur(`${base}-s${i}.mp3`, bin), bloque: sg.bloque, pausa: sg.pausa });
     });
   } catch (err) {
     console.warn(`Sin voz (edge-tts: ${err.message.split('\n')[0]}); el video sale con música sola.`);

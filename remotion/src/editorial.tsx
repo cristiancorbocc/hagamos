@@ -116,7 +116,7 @@ export const MiniMapa: React.FC<{ paradas: Parada[]; actual?: number; tamaño?: 
   };
   const pts = con.map((x) => ({ ...x, xy: xy(x.p.coords!) }));
   const traza = interpolate(frame, [0, 30], [0, 1], clamp);
-  const largo = pts.slice(1).reduce((s, q, k) => s + Math.hypot(q.xy[0] - pts[k].xy[0], q.xy[1] - pts[k].xy[1]), 0);
+  const largo = pts.slice(1).reduce((s, q, k) => s + Math.hypot(q.xy[0] - pts[k]!.xy[0], q.xy[1] - pts[k]!.xy[1]), 0);
   const pulso = 1 + 0.18 * Math.abs(Math.sin(frame / 6));
   return (
     <svg width={tamaño} height={tamaño} viewBox={`0 0 ${tamaño} ${tamaño}`} style={{ borderRadius: 18, boxShadow: '0 14px 40px rgba(0,0,0,0.35)' }} aria-hidden>
@@ -203,7 +203,13 @@ export const Evitar: React.FC<{ texto: string; desde: number }> = ({ texto, desd
   );
 };
 
-/** Frases de hasta 4 palabras (o cortadas por una pausa): mismo criterio que scripts/social/voz.mjs. */
+/** Palabras que no cierran un renglón: "para tirarte en el" / "de chicos y se" se leían cortadas (dueño, 07/12/2026). */
+const DEBIL = /^[¿¡]?(el|la|los|las|un|una|unos|unas|de|del|al|a|en|y|e|o|u|que|se|para|con|por|sin|su|sus|mi|tu|lo|le|les|me|te|nos|muy|más|tan)$/i;
+
+/**
+ * Frases de hasta 4 palabras, cortadas en los signos del guion (. , ; : ? !) o en una pausa de la voz. Nunca terminan
+ * en artículo, preposición o conjunción (se estira hasta 6) ni dejan una palabra sola al final de la oración.
+ */
 export function frasesDe(palabras: Palabra[], max = 4) {
   const out: Palabra[][] = [];
   let cur: Palabra[] = [];
@@ -220,30 +226,34 @@ export function frasesDe(palabras: Palabra[], max = 4) {
       return x;
     });
   });
-  for (const p of sueltas) {
-    if (cur.length && p.t0 - cur[cur.length - 1].t1 > 0.3) {
+  const cierra = (w: string) => /[.,;:?!…]$/.test(w);
+  sueltas.forEach((p, i) => {
+    if (cur.length && p.t0 - cur[cur.length - 1]!.t1 > 0.3) {
       out.push(cur);
       cur = [];
     }
     cur.push(p);
-    if (cur.length >= max || /[.,;:?]$/.test(p.w)) {
+    const sig = sueltas[i + 1];
+    // Si lo que queda de la oración es una sola palabra, va en este renglón ("de 1951." no queda huérfano).
+    const huerfana = sig && cierra(sig.w) && !cierra(p.w) && cur.length < max + 2;
+    if (cierra(p.w) || (cur.length >= max && !huerfana && (!DEBIL.test(p.w) || cur.length >= max + 2))) {
       out.push(cur);
       cur = [];
     }
-  }
+  });
   if (cur.length) out.push(cur);
   return out;
 }
 
 /**
  * Subtítulos activos sincronizados con la voz: la frase que suena, con la palabra actual resaltada. Zona segura 9:16:
- * arriba (debajo del recorrido, a 330 px), lejos de la interfaz de TikTok/Reels de abajo y del costado derecho.
+ * abajo (estándar desde el 07/12/2026: justo encima de los 420 px de botones) o arriba (a 330 px), lejos de la interfaz de TikTok/Reels de abajo y del costado derecho.
  */
 export const Subtitulos: React.FC<{ palabras: Palabra[]; acento?: string; abajo?: boolean }> = ({ palabras, acento = BRAND, abajo = false }) => {
   const frame = useCurrentFrame();
   const t = frame / FPS;
   const frases = frasesDe(palabras);
-  const f = frases.find((ws) => t >= ws[0].t0 - 0.05 && t <= ws[ws.length - 1].t1 + 0.25);
+  const f = frases.find((ws) => t >= ws[0]!.t0 - 0.05 && t <= ws[ws.length - 1]!.t1 + 0.25);
   if (!f) return null;
   return (
     // Abajo (prueba del 07/12): justo encima de la franja de botones de TikTok/Reels (420 px), donde se buscan los subtítulos.

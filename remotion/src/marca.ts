@@ -34,7 +34,7 @@ export const PALETAS = {
 } as const;
 
 export type Paleta = (typeof PALETAS)[keyof typeof PALETAS];
-/** subtitulos: 'arriba' (plantilla aprobada 06/12) o 'abajo' (prueba pedida por el dueño el 07/12/2026). */
+/** subtitulos: 'abajo' es el estándar (dueño, 07/12/2026: encima de la franja de botones); 'arriba' solo si se pide. */
 export type Look = { paleta: keyof typeof PALETAS; titulo: 'bloque' | 'contorno' | 'sticker'; transicion: 'flash' | 'barrido' | 'zoom'; subtitulos?: 'arriba' | 'abajo' };
 export const LOOK_BASE: Look = { paleta: 'naranja', titulo: 'bloque', transicion: 'flash' };
 

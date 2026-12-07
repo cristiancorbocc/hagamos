@@ -227,3 +227,19 @@ Detalle completo en `docs/IDENTIDAD_PERFILES_REDES.md`. Lo mínimo para producir
   más antes del cierre. Hora puntual: sin cambios (empieza en 4 h o más).
 - `validate.mjs` ya simula la regla a la hora del turno desde el 08/12: una pieza que no llega no entra en la cola.
   Planes "para esta noche" van en turnos de la tarde, nunca a la misma hora del show.
+
+## 16. Subtítulos: abajo, bien escritos y coherentes (ALWAYS ON, 07/12/2026, dueño)
+
+- Dueño comparó la misma pieza con subtítulos arriba y abajo: "Sí. En el subtítulo corregí redacción y coherencia.
+  Luego, documentá todo para que quede como always on". Estándar de todo video con voz:
+  1. **Posición:** abajo, justo encima de la franja de botones de TikTok/Reels (440 px desde abajo). La tarjeta del
+     lugar y el dato de "foco" suben (640 px) para no pisarse. En el cierre no hay subtítulos: la placa ya dice
+     chehagamos.com. `look.subtitulos: "arriba"` existe solo para una prueba puntual.
+  2. **Redacción:** los subtítulos llevan los signos del guion ("¡¿Último día del finde?!", "Primera opción:",
+     "Isidro,"): `puntuar` (voz.mjs) se los devuelve a lo que dice edge-tts; Chatterbox ya parte del texto.
+  3. **Renglones:** hasta 4 palabras, cortados en los signos o en una pausa; nunca terminan en artículo, preposición o
+     conjunción (el, de, y, se, para…: se estira hasta 6) ni dejan una palabra sola al final ("es de 1951.").
+     `frasesDe` (remotion/src/editorial.tsx), test en `src/social/subtitulos.test.ts`.
+  4. **Coherencia:** lo que se ve dice lo mismo que la voz (§14): sin "Evitá" tachado con voz y "evitar" nunca es un
+     consejo.
+- Para el guionista: escribí `voz.bloques` con puntuación real (comas, dos puntos, ¿? ¡!), porque es la que se lee.

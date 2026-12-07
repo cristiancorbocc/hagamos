@@ -30,9 +30,15 @@ Horas de Buenos Aires (UTC−3).
 
 ## Cambios recientes (lo último arriba)
 
+- 07/12 noche: **no salió nada de 17:30 a 20:30** → la regla de 4 h frenó 3 piezas: 2 mal planificadas (shows que
+  empezaban antes o al rato del turno) y 1 por error de la regla ("Mañana también es feriado" juzgada con la función de
+  hoy). Arreglado: se juzga el día del plan y las muestras abiertas hasta su cierre; la de 22:00 sale. La validación
+  ya frena desde el 08/12 las piezas que no llegan. **Subtítulos ALWAYS ON:** abajo, con la puntuación del guion y sin
+  cortar en "el/de/y" (playbook §16).
+
 - 07/12 noche (dueño: la voz tiene que decir lo mismo que la pantalla): fuera el "Evitá" tachado en videos con voz;
   `evitar` con consejo se frena; el carrusel que sale como video en TikTok lleva voz y cada placa dura su bloque. After
-  office del 09/12 con voz. Piso de bitrate 200 kb/s. 👤 Pendiente: decidir posición de los subtítulos.
+  office del 09/12 con voz. Piso de bitrate 200 kb/s.
 
 - 07/12 noche: Chatterbox probado en la pieza de las 08:00 del 08/12 → al dueño **no le gustó**; con Elena sí. Decisión:
   **Elena en el 70 % de las piezas, el 30 % rota** entre Tomás, Chatterbox y Chatterbox con timbre de Elena, y se

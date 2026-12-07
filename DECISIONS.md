@@ -53,6 +53,11 @@
 - Celular: fila deslizable con imán (se asoma la siguiente); compu: grilla de 3. 640×400 con width/height y lazy.
   CSS en `PlaceGallery.css` (app.css está al límite de 11 kB) y en el HTML pre-armado de `/lugares/*`.
 
+## Redes: subtítulos abajo, bien escritos y coherentes con la voz, ALWAYS ON (07/12/2026, noche, dueño)
+- Comparó arriba vs. abajo: "Sí. En el subtítulo corregí redacción y coherencia. Luego, documentá todo para que quede
+  como always on". Abajo (encima de los botones), con la puntuación del guion, renglones que no cortan en artículos ni
+  preposiciones, sin subtítulos en el cierre y sin nada en pantalla que contradiga a la voz. Playbook §14 y §16.
+
 ## Redes: Elena primero (70 %) y 30 % rotando con otras voces, medido (07/12/2026, noche, dueño)
 - Escuchó la pieza de las 08:00 del 08/12 con Chatterbox ("No me gustó") y con Elena. "Siempre Elena primero 70%, luego
   30% rotando con otras voces. Vayamos viendo qué funciona mejor". Reemplaza a la decisión de abajo (Chatterbox principal).

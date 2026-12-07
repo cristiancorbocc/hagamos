@@ -132,6 +132,9 @@ const Fotos: React.FC<{ fotos: Foto[]; dur: number; beat: number; look: Look }> 
  * "antes", el nombre grande, el porqué y qué evitar. Con voz no va el "Evitá" tachado (dueño, 07/12/2026: se
  * contradecía con la locución, que decía "Llevá mate y una lona" mientras la placa lo tachaba).
  */
+/** Subtítulos abajo, estándar desde el 07/12/2026 (dueño); "arriba" queda solo si la pieza lo pide. */
+const subsAbajo = (look: Look) => look.subtitulos !== 'arriba';
+
 const BloqueParada: React.FC<{ p: Parada; bpm: number; dur: number; look: Look; n?: number; paradas?: Parada[]; ruta?: boolean; conVoz?: boolean }> = ({ p, bpm, dur, look, n = 1, paradas, ruta = false, conVoz = false }) => {
   const beat = golpe(1, bpm);
   const pal = PALETAS[look.paleta];
@@ -155,7 +158,7 @@ const BloqueParada: React.FC<{ p: Parada; bpm: number; dur: number; look: Look; 
         </div>
       ) : null}
       {/* Con subtítulos abajo, la tarjeta del lugar sube para dejarles la franja de encima de los botones. */}
-      <AbsoluteFill style={{ justifyContent: 'flex-end', padding: `0 150px ${conVoz && look.subtitulos === 'abajo' ? 640 : 440}px 90px` }}>
+      <AbsoluteFill style={{ justifyContent: 'flex-end', padding: `0 150px ${conVoz && subsAbajo(look) ? 640 : 440}px 90px` }}>
         <div style={{ marginBottom: 36, display: 'flex', gap: 18, alignItems: 'center' }}>
           {p.hora ? <BadgeHora hora={p.hora} desde={golpe(1, bpm)} /> : null}
           <Barrio desde={golpe(1.5, bpm)} nombre={p.barrio} paleta={pal} />
@@ -335,7 +338,8 @@ const Dato: React.FC<{ g: Guion; look: Look; i: number; dur: number }> = ({ g, l
       <div style={{ position: 'absolute', top: 210, left: 90 }}>
         <Barrio desde={0} nombre={p.nombre} paleta={pal} />
       </div>
-      <AbsoluteFill style={{ justifyContent: 'flex-end', padding: '0 90px 360px' }}>
+      {/* Con subtítulos abajo, el dato sube para dejarles su franja. */}
+      <AbsoluteFill style={{ justifyContent: 'flex-end', padding: `0 90px ${g.voz?.palabras.length && subsAbajo(look) ? 640 : 360}px` }}>
         <Golpe desde={0} style={{ marginBottom: 24 }}>
           <Titulo desde={0} beat={beat} texto={String(i + 1).padStart(2, '0')} tamaño={200} look={look} />
         </Golpe>
@@ -442,7 +446,7 @@ export const Video: React.FC<{ g: Guion }> = ({ g }) => {
       </Sequence>
       <Grano />
       {/* Abajo, en el cierre se ocultan: tapaban "chehagamos.com" y la placa ya lo dice (nada dos veces en pantalla). */}
-      {voz && !(look.subtitulos === 'abajo' && frame >= desde('cierre')) ? <Subtitulos palabras={voz.palabras} abajo={look.subtitulos === 'abajo'} /> : null}
+      {voz && !(subsAbajo(look) && frame >= desde('cierre')) ? <Subtitulos palabras={voz.palabras} abajo={subsAbajo(look)} /> : null}
       <Audio
         src={staticFile(`musica/${g.musica.id}.mp3`)}
         trimBefore={Math.round(g.musica.desde * FPS)}
