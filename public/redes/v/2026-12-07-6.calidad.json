@@ -1,11 +1,14 @@
 {
+  "guion": "036f33347216a705",
   "version": "v2-crf18",
   "width": 1080,
   "height": 1920,
-  "bitrate": 1646801,
-  "seconds": 25.9,
-  "music": "spazzmatica-polka",
-  "voz": null,
+  "bitrate": 1729397,
+  "seconds": 21.2,
+  "music": "afro-groove-reels-100",
+  "voz": "es-AR-ElenaNeural",
+  "vozCierre": "no-sea-lo-mismo",
+  "vozPerfil": "aprobada",
   "sfx": true,
   "portada": 0.2,
   "remotion": {
@@ -19,9 +22,9 @@
       "pexels-9588988",
       "pexels-13246779"
     ],
-    "bpm": 71.5
+    "bpm": 99.55
   },
-  "at": "2026-12-07T11:02:13.545Z",
+  "at": "2026-12-07T16:52:26.173Z",
   "ok": true,
   "problems": []
 }

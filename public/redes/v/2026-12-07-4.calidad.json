@@ -1,11 +1,14 @@
 {
+  "guion": "a62b37b70c39afdc",
   "version": "v2-crf18",
   "width": 1080,
   "height": 1920,
-  "bitrate": 2390826,
-  "seconds": 15.5,
-  "music": "fluffing-a-duck",
-  "voz": null,
+  "bitrate": 2300898,
+  "seconds": 19.5,
+  "music": "cama-lofi-voz-82",
+  "voz": "es-AR-ElenaNeural",
+  "vozCierre": "no-sea-lo-mismo",
+  "vozPerfil": "charla",
   "sfx": true,
   "portada": 0.2,
   "remotion": {
@@ -19,9 +22,9 @@
       "pexels-20897619",
       "pexels-13539998"
     ],
-    "bpm": 121.95
+    "bpm": 137.4
   },
-  "at": "2026-12-07T11:05:42.872Z",
+  "at": "2026-12-07T16:58:31.503Z",
   "ok": true,
   "problems": []
 }

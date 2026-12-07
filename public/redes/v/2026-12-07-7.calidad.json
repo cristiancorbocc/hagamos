@@ -1,11 +1,14 @@
 {
+  "guion": "c94e8af11a308756",
   "version": "v2-crf18",
   "width": 1080,
   "height": 1920,
-  "bitrate": 2205435,
-  "seconds": 16.2,
-  "music": "pinball-spring",
-  "voz": null,
+  "bitrate": 1959336,
+  "seconds": 21,
+  "music": "cama-lofi-voz-82",
+  "voz": "es-AR-ElenaNeural",
+  "vozCierre": "sin-vueltas",
+  "vozPerfil": "charla",
   "sfx": true,
   "portada": 0.2,
   "remotion": {
@@ -19,9 +22,9 @@
       "pexels-33583570",
       "pexels-7858371"
     ],
-    "bpm": 116
+    "bpm": 137.4
   },
-  "at": "2026-12-07T11:03:40.832Z",
+  "at": "2026-12-07T16:55:45.571Z",
   "ok": true,
   "problems": []
 }

@@ -1,11 +1,14 @@
 {
+  "guion": "ffc2993ece936635",
   "version": "v2-crf18",
   "width": 1080,
   "height": 1920,
-  "bitrate": 2001918,
-  "seconds": 16,
-  "music": "quirky-dog",
-  "voz": null,
+  "bitrate": 1912192,
+  "seconds": 17.1,
+  "music": "groove-house-tiktok-122",
+  "voz": "es-AR-ElenaNeural",
+  "vozCierre": "innovar",
+  "vozPerfil": "aprobada",
   "sfx": true,
   "portada": 0.2,
   "remotion": {
@@ -19,9 +22,9 @@
       "pexels-33476541",
       "pexels-33112815"
     ],
-    "bpm": 118
+    "bpm": 122.5
   },
-  "at": "2026-12-07T11:04:41.414Z",
+  "at": "2026-12-07T16:57:02.690Z",
   "ok": true,
   "problems": []
 }

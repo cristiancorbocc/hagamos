@@ -1,14 +1,31 @@
 {
+  "guion": "837a17f09cc4a420",
   "version": "v2-crf18",
   "width": 1080,
   "height": 1920,
-  "bitrate": 1381645,
-  "seconds": 20.1,
-  "music": "happy-happy-game-show",
-  "voz": null,
-  "sfx": false,
+  "bitrate": 4122385,
+  "seconds": 18.2,
+  "music": "neosoul-urbano-reels-88",
+  "voz": "es-AR-ElenaNeural",
+  "vozCierre": "innovar",
+  "vozPerfil": "aprobada",
+  "sfx": true,
   "portada": 0.2,
-  "at": "2026-12-07T11:02:38.388Z",
+  "remotion": {
+    "plantilla": "lista",
+    "look": {
+      "paleta": "sol",
+      "titulo": "sticker",
+      "transicion": "barrido"
+    },
+    "fotos": [
+      "pena-casa-de-la-cultura",
+      "usina-del-arte",
+      "palacio-barolo"
+    ],
+    "bpm": 88.5
+  },
+  "at": "2026-12-07T16:54:14.800Z",
   "ok": true,
   "problems": []
 }
