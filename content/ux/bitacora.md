@@ -3,6 +3,20 @@
 Lo último arriba. Cada entrada: "Guardián UX (fecha) · superficie", puntaje /20 (impeccable audit), qué se arregló,
 qué quedó y líneas "👤 Para el dueño:" si algo lo necesita. Rol: `.claude/agents/guardian-ux.md`. Sistema: `docs/UX_UI.md`.
 
+## Guardián UX (07/12/2026) · portada (lunes)
+
+Puntaje 18/20: accesibilidad 4, rendimiento 3, tema claro/oscuro 4, adaptación 4, integridad 3.
+
+- Local: `npm run build`, `qa:flujos` (12 recorridos) en verde. `qa:visual`: 4 avisos, todos el mismo: el pedido de clima a
+  open-meteo devolvió 429 desde el entorno de la nube (límite de pedidos externo, no un bug del sitio; la portada
+  cae bien al estado sin clima).
+- Portada mirada en celular claro y oscuro: se entiende en 3 s (título, tres contadores con link a agenda/mapa, "¿Con quién
+  salís?" con cuatro opciones). Sin textos cortados ni tarjetas desparejas. Sin arreglos hoy: nada visible lo justificaba.
+- Velocidad: no se pudo medir Lighthouse (sin CI ni red a Lighthouse CI en este entorno); queda para la próxima corrida con CI.
+- `content/guardian/visual.json` no existe en el repo (el robot de las 6:00 no lo dejó); solo estaba `flujos.json`.
+  Para el guardián del sitio.
+- 👤 Para el dueño: el robot de las 6:00 no está dejando `visual.json`; conviene revisar ese workflow.
+
 ## Auditoría inicial (06/12/2026) · todo el sitio
 
 Puntaje 16/20 (bueno): accesibilidad 4, rendimiento 2, tema 4, adaptación 3, integridad 3.
