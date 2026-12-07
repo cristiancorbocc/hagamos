@@ -73,9 +73,10 @@ Horas de Buenos Aires (UTC−3).
 
 ## Pendiente
 
-- 👤 Dueño (voz propia, opcional): grabar 1 a 2 minutos con el celular (tranquilo + exclamando) para probar un clon
-  con Chatterbox (MIT, gratis, local). La grabación nunca va al repo público (`docs/REDES_PLAYBOOK.md`). Falta medir si
-  corre en el CPU de Actions a tiempo. 08/12: escuchar los primeros reels con golpe y mirar retención a 3 s.
+- 👤 Dueño (voz propia): Chatterbox probado el 07/12 en esta compu (CPU 8 núcleos): anda en español y clona desde
+  ~9 s de referencia, pero tarda ~25 veces lo que dura el audio (un reel de 22 s ≈ 9 min; en Actions sería más). No
+  entra en el turno: habría que generar la voz la noche anterior. Comparación en `reports/chatterbox/` (no se sube).
+  Falta: que el dueño escuche y, si gusta, grabe 1 a 2 minutos (la muestra nunca va al repo público).
 - 👤 Dueño (Pinterest): cuenta de empresa lista, etiqueta del sitio publicada y App creada (ID 1651097, uso personal, "Sí, mío"); 07/12: Trial pendiente (Pinterest bloquea la configuración hasta aprobarlo). Al aprobarse: Redirect URI
   `http://localhost:8085/`, correr `pinterest-auth.mjs`, cargar los 3 secretos + variable `PINTEREST_SANDBOX=true` y
   pedir el acceso estándar con un video (`docs/REDES_CONEXION.md` § Pinterest).

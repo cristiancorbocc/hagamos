@@ -180,3 +180,6 @@ Detalle completo en `docs/IDENTIDAD_PERFILES_REDES.md`. Lo mínimo para producir
   en el próximo turno. Antes de publicar, `publish.mjs` espera que el sitio sirva el video con el **mismo tamaño** que el
   archivo nuevo (`sirveLaVersion`): con el mismo nombre, el viejo ya respondía 200 y las redes se llevaban ese.
 - **YouTube** (canal "Che, Hagamos", @CheHagamos, pestaña Shorts) recibe la pieza del día en 5 turnos (ver arriba).
+- Chatterbox (prueba del 07/12/2026, CPU de 8 núcleos): español OK, clona con ~9 s de referencia, control
+  `exaggeration` (0,5 a 0,9); el golpe de la voz base se mueve ~13 semitonos contra ~6 de edge-tts. Lento: ~25× tiempo
+  real (carga del modelo 64 s). Si se adopta, la voz se genera fuera del turno (la noche anterior) y se cachea.
