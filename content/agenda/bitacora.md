@@ -74,3 +74,13 @@ Lo más nuevo arriba. Cada entrada: cuántas actividades se sumaron, re-verifica
 - **Hueco más grande:** barrios del sur y oeste, ferias, gastronomía y stand-up; casi todo lo verificable viene de salas con sitio abierto en Palermo y el Centro.
 - **Idea:** pedir que el entorno habilite entradas.cckonex.org, estadioobras.com.ar y teatrosanmartin.com.ar, y buscar el sitemap de linda para recorrer fichas con fecha y gratuidad.
 - 👤 Para el dueño: habilitar teatrosanmartin.com.ar y entradas.cckonex.org en la red del entorno (docs/AGENTES.md).
+
+## 2026-12-07 — nube
+- **Sumadas: 8** (re-verificadas: 20 de Bebop, abiertas hoy en bebopclub.com.ar; sacadas: 9 terminadas el 06/12 sin citas en redes, más las que descartó el Quality Gate). Por debajo de las 20 por la regla de oro: solo se suma lo que se pudo abrir.
+- **Barrios:** Palermo 8 (Bebop Club: Secches, Marta te amo, Back to Black, #BRAZIL, Coltrane Sound, Burin/De Urquiza, Blues Brothers x Choco Mike, Karayekov en enero). Gratis: 0.
+- **Fuentes que funcionaron:** bebopclub.com.ar (programación completa hasta febrero, fichas en ticketera.bebopclub.com.ar), cafevinilo.com.ar, timbre4.com, buenosaires.gob.ar/noticias (colecta de juguetes: solidaria, no se sumó).
+- **No sirvieron:** teatrocolon.org.ar (pantalla de verificación), linda.buenosaires.gob.ar/eventos ("Cargando eventos"), cckonex.org (503), teatrocervantes.gob.ar (sin respuesta), feriademataderos.com.ar y teatropicadero.com.ar (503), alternativateatral.com (sin cartelera), palermo.com.ar (sin agenda), buenosaires.gob.ar/navidad-en-la-ciudad (404).
+- **Cuota 40/40/20:** 8/0/0. Barrio de la rueda: ninguno (las fuentes de barrio no abrieron).
+- **Hueco más grande:** ferias, stand-up, gastronomía, barrios del sur y oeste.
+- **Idea:** pedir al Firecrawl/entorno acceso a linda.buenosaires.gob.ar y teatrocolon.org.ar para cubrir fichas que cargan por JavaScript.
+- 👤 Para el dueño: habilitar el acceso del entorno a teatrocolon.org.ar, cckonex.org y feriademataderos.com.ar (docs/AGENTES.md).

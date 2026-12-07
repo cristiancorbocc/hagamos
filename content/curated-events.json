@@ -219,7 +219,7 @@
     "sourceUrl": "https://www.bebopclub.com.ar/",
     "sourceName": "Bebop Club",
     "sourceLicense": "Verificado por Che, hagamos en la fuente oficial",
-    "fetchedAt": "2026-12-03",
+    "fetchedAt": "2026-12-07",
     "ticketUrl": "https://ticketera.bebopclub.com.ar/evento/09cd3b6f-d080-40dc-932c-373e456ad700"
   },
   {
@@ -244,7 +244,7 @@
     "sourceUrl": "https://www.bebopclub.com.ar/",
     "sourceName": "Bebop Club",
     "sourceLicense": "Verificado por Che, hagamos en la fuente oficial",
-    "fetchedAt": "2026-12-03",
+    "fetchedAt": "2026-12-07",
     "ticketUrl": "https://ticketera.bebopclub.com.ar/evento/aa7bf0df-00f6-4c17-87e7-107c6065cf17"
   },
   {
@@ -407,25 +407,6 @@
     "fetchedAt": "2026-12-03"
   },
   {
-    "id": "cur-don-olimpio-parque-centenario",
-    "title": "Don Olimpio celebra 10 años",
-    "description": "Recital gratis al aire libre de la banda de folklore contemporáneo, que festeja sus diez años. Entrada libre hasta llenar el anfiteatro; se suspende si llueve.",
-    "category": "Música",
-    "venue": "Anfiteatro del Parque Centenario",
-    "address": "Leopoldo Marechal y Av. Lillo",
-    "barrio": "Caballito",
-    "lat": null,
-    "lng": null,
-    "free": true,
-    "start": "2026-12-06",
-    "end": "2026-12-06",
-    "schedule": "Domingo 6 de diciembre a las 20.",
-    "sourceUrl": "https://buenosaires.gob.ar/noticias/don-olimpio-celebra-10-anos-de-trayectoria-musical",
-    "sourceName": "Gobierno de la Ciudad de Buenos Aires",
-    "sourceLicense": "Verificado por Che, hagamos en la fuente oficial",
-    "fetchedAt": "2026-12-03"
-  },
-  {
     "id": "cur-concierto-de-navidad-floralis-2026",
     "title": "Concierto de Navidad en la Floralis",
     "description": "Dos noches gratis al aire libre con música de cámara, foodtrucks, luces, árbol y Papá Noel. Cierra cada noche una versión de El cascanueces con jóvenes del Colón y del San Martín.",
@@ -547,28 +528,6 @@
     ],
     "schedule": "Sábados 5 y 12 de diciembre a las 20.",
     "sourceUrl": "https://www.centrocultural.coop/eventos/la-forma-sonambula",
-    "sourceName": "Centro Cultural de la Cooperación Floreal Gorini",
-    "sourceLicense": "Verificado por Che, hagamos en la fuente oficial",
-    "fetchedAt": "2026-12-03"
-  },
-  {
-    "id": "cur-los-mareados-se-reencuentran-cooperacion",
-    "title": "Los Mareados se reencuentran",
-    "description": "Propuesta teatral y musical que recrea el Buenos Aires de principios del siglo XX alrededor del encuentro de Cobián y Cadícamo, con tango, baile y anécdotas.",
-    "category": "Música",
-    "venue": "Centro Cultural de la Cooperación, sala Osvaldo Pugliese",
-    "address": "Av. Corrientes 1543",
-    "barrio": "San Nicolás",
-    "lat": null,
-    "lng": null,
-    "free": null,
-    "start": "2026-12-06",
-    "end": "2026-12-06",
-    "days": [
-      "2026-12-06"
-    ],
-    "schedule": "Domingo 6 de diciembre a las 21.",
-    "sourceUrl": "https://www.centrocultural.coop/eventos/los-mareados-se-reencuentran",
     "sourceName": "Centro Cultural de la Cooperación Floreal Gorini",
     "sourceLicense": "Verificado por Che, hagamos en la fuente oficial",
     "fetchedAt": "2026-12-03"
@@ -822,71 +781,6 @@
     "fetchedAt": "2026-12-03"
   },
   {
-    "id": "cur-diego-torres-movistar-arena-2026",
-    "title": "Diego Torres: Mi Norte & mi Sur",
-    "description": "Show en el que el cantautor reinterpreta su obra a lo largo de distintas generaciones.",
-    "category": "Música",
-    "venue": "Movistar Arena",
-    "address": "Humboldt 450",
-    "barrio": "Villa Crespo",
-    "lat": null,
-    "lng": null,
-    "free": null,
-    "start": "2026-12-06",
-    "end": "2026-12-06",
-    "days": [
-      "2026-12-06"
-    ],
-    "schedule": "Domingo 6 de diciembre a las 21.",
-    "sourceUrl": "https://linda.buenosaires.gob.ar/eventos/diego-torres",
-    "sourceName": "Gobierno de la Ciudad de Buenos Aires",
-    "sourceLicense": "Verificado por Che, hagamos en la fuente oficial",
-    "fetchedAt": "2026-12-03"
-  },
-  {
-    "id": "cur-argentina-throwdown-2026",
-    "title": "Argentina ThrowDown 2026",
-    "description": "Quinta edición de esta competencia oficial de CrossFit, con finales presenciales de tres días y atletas de la región.",
-    "category": "Deporte",
-    "venue": "Parque Olímpico de la Ciudad",
-    "address": "Av. Cnel. Roca 5252",
-    "barrio": "Villa Soldati",
-    "lat": null,
-    "lng": null,
-    "free": null,
-    "start": "2026-12-04",
-    "end": "2026-12-06",
-    "days": [
-      "2026-12-04",
-      "2026-12-05",
-      "2026-12-06"
-    ],
-    "schedule": "Viernes 4 al domingo 6 de diciembre a las 20.",
-    "sourceUrl": "https://linda.buenosaires.gob.ar/eventos/argentina-throwdown-2026",
-    "sourceName": "Gobierno de la Ciudad de Buenos Aires",
-    "sourceLicense": "Verificado por Che, hagamos en la fuente oficial",
-    "fetchedAt": "2026-12-03"
-  },
-  {
-    "id": "cur-viva-frida-malba",
-    "title": "Viva Frida",
-    "description": "Muestra con objetos personales de Frida Kahlo, como trajes, joyas, corsés y fotografías, junto a pinturas de la Colección Malba-Costantini. Una mirada sobre cómo construyó su identidad con la ropa.",
-    "category": "Exposición",
-    "venue": "MALBA",
-    "address": "Av. Pres. Figueroa Alcorta 3415",
-    "barrio": "Palermo",
-    "lat": null,
-    "lng": null,
-    "free": null,
-    "start": "2026-12-03",
-    "end": "2027-03-15",
-    "schedule": "Varias fechas hasta el 15 de marzo de 2027, sin funciones los martes; la mayoría a las 12 (algunas a las 11, como el 9 y el 16 de diciembre). Confirmá el día en la fuente.",
-    "sourceUrl": "https://linda.buenosaires.gob.ar/eventos/viva-frida",
-    "sourceName": "Gobierno de la Ciudad de Buenos Aires",
-    "sourceLicense": "Verificado por Che, hagamos en la fuente oficial",
-    "fetchedAt": "2026-12-03"
-  },
-  {
     "id": "cur-slayer-reign-in-blood-movistar-arena",
     "title": "Slayer: 40 años de Reign in Blood",
     "description": "El grupo de thrash metal toca completo su disco Reign in Blood por los 40 años, en su única fecha argentina de este formato. Para fans del metal.",
@@ -1063,73 +957,6 @@
     "fetchedAt": "2026-12-03"
   },
   {
-    "id": "cur-red-bull-rodando-buenos-aires-2026",
-    "title": "Red Bull Rodando con Daniel Dhers",
-    "description": "Bicicleteada de 7,5 km desde Chacarita hasta el Parque Sarmiento, más una competencia de BMX Street en el Parque Urbano. Plan para ciclistas, familias y fans de las disciplinas urbanas.",
-    "category": "Deporte",
-    "venue": "Parque Los Andes",
-    "address": "Av. Corrientes y Av. Dorrego",
-    "barrio": "Chacarita",
-    "lat": -34.5946,
-    "lng": -58.4506,
-    "free": null,
-    "start": "2026-12-06",
-    "end": "2026-12-06",
-    "days": [
-      "2026-12-06"
-    ],
-    "schedule": "Domingo 6 de diciembre; la rodada sale a las 15.30 h del Parque Los Andes.",
-    "sourceUrl": "https://buenosaires.gob.ar/noticias/los-imperdibles-para-disfrutar-el-fin-de-semana-largo-en-la-ciudad-0",
-    "sourceName": "Gobierno de la Ciudad de Buenos Aires",
-    "sourceLicense": "Verificado por Che, hagamos en la fuente oficial",
-    "fetchedAt": "2026-12-03"
-  },
-  {
-    "id": "cur-corrientes-24hs-diciembre-2026",
-    "title": "Corrientes 24 hs",
-    "description": "Una noche de la avenida Corrientes peatonal entre Callao y Cerrito: DJ de vinilos con rock nacional, folklore con Malevo, tango con Rojo Tango, cine al aire libre y cierre de Fer Palacio. Los comercios adheridos ofrecen descuentos.",
-    "category": "Paseo",
-    "venue": "Avenida Corrientes entre Callao y Cerrito",
-    "address": "Av. Corrientes, entre Callao y Cerrito",
-    "barrio": "San Nicolás",
-    "lat": -34.6038,
-    "lng": -58.387,
-    "free": true,
-    "start": "2026-12-06",
-    "end": "2026-12-06",
-    "days": [
-      "2026-12-06"
-    ],
-    "schedule": "Domingo 6 de diciembre de 20 a 2: DJ 20.30, Malevo 22, Rojo Tango 23.25, Fer Palacio 0.50. Entrada libre y gratuita.",
-    "sourceUrl": "https://buenosaires.gob.ar/descubrir/corrientes-24-hs",
-    "sourceName": "Gobierno de la Ciudad de Buenos Aires",
-    "sourceLicense": "Verificado por Che, hagamos en la fuente oficial",
-    "fetchedAt": "2026-12-03"
-  },
-  {
-    "id": "cur-cine-bajo-las-estrellas-parque-memoria-2026",
-    "title": "Cine bajo las estrellas en el Parque de la Memoria",
-    "description": "Cine al aire libre frente al Río de la Plata: el sábado Teatro de guerra, de Lola Arias, y el domingo El silencio es un cuerpo que cae, de Agustina Comedi. Se suspende si llueve.",
-    "category": "Cine",
-    "venue": "Parque de la Memoria",
-    "address": "Av. Costanera Rafael Obligado 6745",
-    "barrio": "Belgrano",
-    "lat": -34.5435,
-    "lng": -58.4608,
-    "free": true,
-    "start": "2026-12-05",
-    "end": "2026-12-06",
-    "days": [
-      "2026-12-05",
-      "2026-12-06"
-    ],
-    "schedule": "Sábado 5 y domingo 6 de diciembre a las 19 h. Entrada libre y gratuita.",
-    "sourceUrl": "https://buenosaires.gob.ar/descubrir/cine-bajo-las-estrellas-1",
-    "sourceName": "Gobierno de la Ciudad de Buenos Aires",
-    "sourceLicense": "Verificado por Che, hagamos en la fuente oficial",
-    "fetchedAt": "2026-12-03"
-  },
-  {
     "id": "cur-visita-villa-devoto-plaza-arenales-2026",
     "title": "Espacios emblemáticos de Villa Devoto",
     "description": "Caminata guiada de unos 90 minutos por las casas bajas y calles arboladas del barrio, desde Plaza Arenales hasta Habana y Segurola. Requiere inscripción previa.",
@@ -1235,55 +1062,6 @@
     ],
     "schedule": "Viernes 18 de diciembre a las 10 h. Gratis.",
     "sourceUrl": "https://buenosaires.gob.ar/descubrir/recorrido-tematico-rock-en-el-casco-historico",
-    "sourceName": "Gobierno de la Ciudad de Buenos Aires",
-    "sourceLicense": "Verificado por Che, hagamos en la fuente oficial",
-    "fetchedAt": "2026-12-03"
-  },
-  {
-    "id": "cur-recorridos-publicos-museo-moderno-2026",
-    "title": "Recorridos públicos en el Museo Moderno",
-    "description": "Visitas participativas con el equipo de Educación del museo por las exposiciones del año. Sin inscripción previa.",
-    "category": "Paseo",
-    "venue": "Museo de Arte Moderno de Buenos Aires",
-    "address": "Av. San Juan 350",
-    "barrio": "San Telmo",
-    "lat": -34.62207,
-    "lng": -58.37074,
-    "free": true,
-    "start": "2026-12-03",
-    "end": "2026-12-06",
-    "days": [
-      "2026-12-03",
-      "2026-12-04",
-      "2026-12-05",
-      "2026-12-06"
-    ],
-    "schedule": "Jueves 3 a domingo 6 de diciembre a las 16 h. Gratis y sin inscripción.",
-    "sourceUrl": "https://buenosaires.gob.ar/descubrir/recorridos-publicos-en-el-moderno",
-    "sourceName": "Gobierno de la Ciudad de Buenos Aires",
-    "sourceLicense": "Verificado por Che, hagamos en la fuente oficial",
-    "fetchedAt": "2026-12-03"
-  },
-  {
-    "id": "cur-usina-entre-el-sonido-y-el-tiempo-2026",
-    "title": "Entre el sonido y el tiempo: visita guiada a la Usina del Arte",
-    "description": "Recorrido por el antiguo Palacio de la Luz para ver cómo conviven su pasado fabril, la restauración y el sonido. Cupo limitado, solo mayores de 18.",
-    "category": "Paseo",
-    "venue": "Usina del Arte",
-    "address": "Agustín R. Caffarena 1",
-    "barrio": "La Boca",
-    "lat": -34.62892,
-    "lng": -58.3564,
-    "free": true,
-    "start": "2026-12-04",
-    "end": "2026-12-06",
-    "days": [
-      "2026-12-04",
-      "2026-12-05",
-      "2026-12-06"
-    ],
-    "schedule": "Viernes 4, sábado 5 y domingo 6 de diciembre, varias funciones desde las 14 h. Gratis.",
-    "sourceUrl": "https://buenosaires.gob.ar/descubrir/entre-el-sonido-y-el-tiempo",
     "sourceName": "Gobierno de la Ciudad de Buenos Aires",
     "sourceLicense": "Verificado por Che, hagamos en la fuente oficial",
     "fetchedAt": "2026-12-03"
@@ -1574,29 +1352,6 @@
     ],
     "schedule": "Sábados 5 y 12 y domingos 6 y 13 de diciembre a las 16 h.",
     "sourceUrl": "https://buenosaires.gob.ar/descubrir/veo-veo-experiencia-inmersiva-para-infancias-en-el-planetario",
-    "sourceName": "Gobierno de la Ciudad de Buenos Aires",
-    "sourceLicense": "Verificado por Che, hagamos en la fuente oficial",
-    "fetchedAt": "2026-12-03"
-  },
-  {
-    "id": "cur-planetario-alerta-espacial-2026",
-    "title": "Alerta espacial: noticias bajo la lupa",
-    "description": "Función para chicos y adolescentes que revisa titulares sobre asteroides, alineaciones y agujeros negros para aprender a distinguir noticias reales de exageradas.",
-    "category": "Infantil",
-    "venue": "Planetario Galileo Galilei",
-    "address": "Av. Sarmiento s/n",
-    "barrio": "Palermo",
-    "lat": -34.57978,
-    "lng": -58.41957,
-    "free": null,
-    "start": "2026-12-05",
-    "end": "2026-12-06",
-    "days": [
-      "2026-12-05",
-      "2026-12-06"
-    ],
-    "schedule": "Sábado 5 a las 14.30 h; domingo 6 a las 14.30 h y a las 19 h.",
-    "sourceUrl": "https://buenosaires.gob.ar/descubrir/alerta-espacial-noticias-bajo-la-lupa",
     "sourceName": "Gobierno de la Ciudad de Buenos Aires",
     "sourceLicense": "Verificado por Che, hagamos en la fuente oficial",
     "fetchedAt": "2026-12-03"
@@ -2259,29 +2014,6 @@
     "ticketUrl": "https://venti.live/evento/fiesta-rose-en-humboldt-niceto-club-18-a-os"
   },
   {
-    "id": "cur-fiesta-expreso-kingston-niceto-2026",
-    "title": "Fiesta Expreso Kingston",
-    "description": "Fiesta en Niceto Bar, el domingo de fin de semana largo.",
-    "category": "Fiesta",
-    "venue": "Niceto Club",
-    "address": "Niceto Vega 5510",
-    "barrio": "Palermo",
-    "lat": -34.58741,
-    "lng": -58.43891,
-    "free": null,
-    "start": "2026-12-06",
-    "end": "2026-12-06",
-    "days": [
-      "2026-12-06"
-    ],
-    "schedule": "Domingo 6 de diciembre a las 23 h.",
-    "sourceUrl": "https://www.nicetoclub.com/agenda",
-    "sourceName": "Niceto Club",
-    "sourceLicense": "Verificado por Che, hagamos en la fuente oficial",
-    "fetchedAt": "2026-12-03",
-    "ticketUrl": "https://venti.live/evento/fiesta-expreso-kingston-en-niceto-bar"
-  },
-  {
     "id": "cur-final-de-fiesta-atca-niceto-2026",
     "title": "Final de fiesta (del ATCA)",
     "description": "Fiesta de cierre en Niceto Bar.",
@@ -2397,26 +2129,6 @@
     "ticketUrl": "https://entradas.cckonex.org/event/la-rolinga-stone"
   },
   {
-    "id": "cur-sol-feige-classics-deluxe-bebop-2026",
-    "title": "Sol Feige: Classics Deluxe, 10 años en Bebop",
-    "description": "Sol Feige celebra diez años en el club con clásicos de soul y R&B de Sade, Michael Jackson, Amy Winehouse y Stevie Wonder, con banda de músicos locales.",
-    "category": "Música",
-    "venue": "Bebop Club",
-    "address": "Uriarte 1658",
-    "barrio": "Palermo",
-    "lat": null,
-    "lng": null,
-    "free": null,
-    "start": "2026-12-06",
-    "end": "2026-12-06",
-    "schedule": "Domingo 6 de diciembre, funciones a las 20 y a las 22.30 h.",
-    "sourceUrl": "https://ticketera.bebopclub.com.ar/evento/f9bde290-5327-4019-8039-41d8a0787ec9",
-    "sourceName": "Bebop Club",
-    "sourceLicense": "Verificado por Che, hagamos en la fuente oficial",
-    "fetchedAt": "2026-12-04",
-    "ticketUrl": "https://ticketera.bebopclub.com.ar/evento/f9bde290-5327-4019-8039-41d8a0787ec9"
-  },
-  {
     "id": "cur-woody-allen-night-bebop-2026",
     "title": "Woody Allen Night, con Paris Jazz Club",
     "description": "El jazz de las películas de Woody Allen en vivo, con escenas de cine, visuales y monólogos humorísticos.",
@@ -2433,7 +2145,7 @@
     "sourceUrl": "https://ticketera.bebopclub.com.ar/evento/42861fa9-6cc2-4414-bdd6-5e20ea6b27a4",
     "sourceName": "Bebop Club",
     "sourceLicense": "Verificado por Che, hagamos en la fuente oficial",
-    "fetchedAt": "2026-12-04",
+    "fetchedAt": "2026-12-07",
     "ticketUrl": "https://ticketera.bebopclub.com.ar/evento/42861fa9-6cc2-4414-bdd6-5e20ea6b27a4"
   },
   {
@@ -2453,7 +2165,7 @@
     "sourceUrl": "https://ticketera.bebopclub.com.ar/evento/64b30a23-fe63-4610-bd45-c9205e6ff2cd",
     "sourceName": "Bebop Club",
     "sourceLicense": "Verificado por Che, hagamos en la fuente oficial",
-    "fetchedAt": "2026-12-04",
+    "fetchedAt": "2026-12-07",
     "ticketUrl": "https://ticketera.bebopclub.com.ar/evento/64b30a23-fe63-4610-bd45-c9205e6ff2cd"
   },
   {
@@ -2503,7 +2215,7 @@
     "sourceUrl": "https://ticketera.bebopclub.com.ar/evento/7029e92a-a0a4-4761-806e-d6fa23bb5e4c",
     "sourceName": "Bebop Club",
     "sourceLicense": "Verificado por Che, hagamos en la fuente oficial",
-    "fetchedAt": "2026-12-04",
+    "fetchedAt": "2026-12-07",
     "ticketUrl": "https://ticketera.bebopclub.com.ar/evento/7029e92a-a0a4-4761-806e-d6fa23bb5e4c"
   },
   {
@@ -2523,7 +2235,7 @@
     "sourceUrl": "https://ticketera.bebopclub.com.ar/evento/1545fdc9-acc1-44e5-92ec-9be03c3c9333",
     "sourceName": "Bebop Club",
     "sourceLicense": "Verificado por Che, hagamos en la fuente oficial",
-    "fetchedAt": "2026-12-04",
+    "fetchedAt": "2026-12-07",
     "ticketUrl": "https://ticketera.bebopclub.com.ar/evento/1545fdc9-acc1-44e5-92ec-9be03c3c9333"
   },
   {
@@ -2543,7 +2255,7 @@
     "sourceUrl": "https://ticketera.bebopclub.com.ar/evento/c6136f7f-8759-443d-8dd9-f83a7dbaee7a",
     "sourceName": "Bebop Club",
     "sourceLicense": "Verificado por Che, hagamos en la fuente oficial",
-    "fetchedAt": "2026-12-04",
+    "fetchedAt": "2026-12-07",
     "ticketUrl": "https://ticketera.bebopclub.com.ar/evento/c6136f7f-8759-443d-8dd9-f83a7dbaee7a"
   },
   {
@@ -2567,7 +2279,7 @@
     "sourceUrl": "https://ticketera.bebopclub.com.ar/evento/a30cb231-d7e3-489e-81bc-04d0a1bc813e",
     "sourceName": "Bebop Club",
     "sourceLicense": "Verificado por Che, hagamos en la fuente oficial",
-    "fetchedAt": "2026-12-04",
+    "fetchedAt": "2026-12-07",
     "ticketUrl": "https://ticketera.bebopclub.com.ar/evento/a30cb231-d7e3-489e-81bc-04d0a1bc813e"
   },
   {
@@ -2587,7 +2299,7 @@
     "sourceUrl": "https://ticketera.bebopclub.com.ar/evento/a0f47330-cab5-46cd-987e-a99ab1336304",
     "sourceName": "Bebop Club",
     "sourceLicense": "Verificado por Che, hagamos en la fuente oficial",
-    "fetchedAt": "2026-12-04",
+    "fetchedAt": "2026-12-07",
     "ticketUrl": "https://ticketera.bebopclub.com.ar/evento/a0f47330-cab5-46cd-987e-a99ab1336304"
   },
   {
@@ -2607,7 +2319,7 @@
     "sourceUrl": "https://ticketera.bebopclub.com.ar/evento/6a8444cb-0f1b-4a36-827c-f84e6b9a91a1",
     "sourceName": "Bebop Club",
     "sourceLicense": "Verificado por Che, hagamos en la fuente oficial",
-    "fetchedAt": "2026-12-04",
+    "fetchedAt": "2026-12-07",
     "ticketUrl": "https://ticketera.bebopclub.com.ar/evento/6a8444cb-0f1b-4a36-827c-f84e6b9a91a1"
   },
   {
@@ -2627,7 +2339,7 @@
     "sourceUrl": "https://ticketera.bebopclub.com.ar/evento/b5c4c63a-f2b1-413e-8fac-a061db13fce6",
     "sourceName": "Bebop Club",
     "sourceLicense": "Verificado por Che, hagamos en la fuente oficial",
-    "fetchedAt": "2026-12-04",
+    "fetchedAt": "2026-12-07",
     "ticketUrl": "https://ticketera.bebopclub.com.ar/evento/b5c4c63a-f2b1-413e-8fac-a061db13fce6"
   },
   {
@@ -2647,7 +2359,7 @@
     "sourceUrl": "https://ticketera.bebopclub.com.ar/evento/90c24015-eb56-4d76-a0ec-b4c612583750",
     "sourceName": "Bebop Club",
     "sourceLicense": "Verificado por Che, hagamos en la fuente oficial",
-    "fetchedAt": "2026-12-04",
+    "fetchedAt": "2026-12-07",
     "ticketUrl": "https://ticketera.bebopclub.com.ar/evento/90c24015-eb56-4d76-a0ec-b4c612583750"
   },
   {
@@ -2754,25 +2466,6 @@
     "fetchedAt": "2026-12-04"
   },
   {
-    "id": "cur-mafalda-inmersiva-ccr-2026",
-    "title": "Mafalda Inmersiva",
-    "description": "Recorrido de unos 60 minutos por 13 salas con escenografías, proyecciones 360° y música original basadas en Mafalda, de Quino. Para ir en familia o con amigos.",
-    "category": "Exposición",
-    "venue": "Centro Cultural Recoleta",
-    "address": "Junín 1930",
-    "barrio": "Recoleta",
-    "lat": -34.5874,
-    "lng": -58.3925,
-    "free": null,
-    "start": "2026-12-05",
-    "end": "2027-02-28",
-    "schedule": "De martes a viernes de 12 a 21 h; sábados, domingos y feriados de 11 a 21 h. Último ingreso a las 20 h. La realidad virtual de la sala 14 tiene entrada aparte.",
-    "sourceUrl": "https://linda.buenosaires.gob.ar/eventos/mafalda-inmersiva",
-    "sourceName": "Centro Cultural Recoleta (Ciudad de Buenos Aires)",
-    "sourceLicense": "Verificado por Che, hagamos en la fuente oficial",
-    "fetchedAt": "2026-12-05"
-  },
-  {
     "id": "cur-abierto-argentino-polo-palermo-2026",
     "title": "133° Abierto Argentino de Polo",
     "description": "Fase de Palermo del torneo de polo con ocho equipos, en el Campo Argentino de Polo. Quedan fechas el sábado 5, el domingo 6 y la final del sábado 12.",
@@ -2793,29 +2486,6 @@
     "schedule": "Sábado 5, domingo 6 y sábado 12 de diciembre; la ficha de la Ciudad indica las 14 h. Confirmá el horario en la boletería porque el calendario cambió.",
     "sourceUrl": "https://linda.buenosaires.gob.ar/eventos/133deg-abierto-argentino-de-polo",
     "sourceName": "Agenda de la Ciudad de Buenos Aires",
-    "sourceLicense": "Verificado por Che, hagamos en la fuente oficial",
-    "fetchedAt": "2026-12-05"
-  },
-  {
-    "id": "cur-biarritz-semana-cine-lugones-2026",
-    "title": "Semana del Festival de Biarritz en Buenos Aires",
-    "description": "Tres largometrajes y tres cortos de México, Brasil, Chile y Argentina que pasaron por el Festival Biarritz Amérique Latine. Entrada gratuita.",
-    "category": "Cine",
-    "venue": "Teatro San Martín · Sala Leopoldo Lugones",
-    "address": "Av. Corrientes 1530",
-    "barrio": "San Nicolás",
-    "lat": -34.6039,
-    "lng": -58.3866,
-    "free": true,
-    "start": "2026-12-05",
-    "end": "2026-12-06",
-    "days": [
-      "2026-12-05",
-      "2026-12-06"
-    ],
-    "schedule": "Sábado 5 a las 17 h y a las 20 h; domingo 6 a las 20 h. Las entradas se retiran en la boletería desde dos horas antes.",
-    "sourceUrl": "https://complejoteatral.gob.ar/produccion/semana-del-festival-de-biarritz-en-buenos-aires/",
-    "sourceName": "Complejo Teatral de Buenos Aires",
     "sourceLicense": "Verificado por Che, hagamos en la fuente oficial",
     "fetchedAt": "2026-12-05"
   },
@@ -2895,30 +2565,6 @@
     "fetchedAt": "2026-12-05"
   },
   {
-    "id": "cur-danza-contemporanea-aprendizajes-san-martin-2026",
-    "title": "Danza contemporánea. Aprendizajes en acción",
-    "description": "Muestra de fin de año del Taller de Danza Contemporánea del San Martín: piezas breves de una hora en total, con coreografías de Laura Roatta, Ramiro Soñez y Jimena Visetti. Entrada gratuita.",
-    "category": "Danza",
-    "venue": "Teatro San Martín · Hall Alfredo Alcón",
-    "address": "Av. Corrientes 1530",
-    "barrio": "San Nicolás",
-    "lat": -34.6039,
-    "lng": -58.3866,
-    "free": true,
-    "start": "2026-12-04",
-    "end": "2026-12-06",
-    "days": [
-      "2026-12-04",
-      "2026-12-05",
-      "2026-12-06"
-    ],
-    "schedule": "Viernes 4 y sábado 5 a las 18 h; domingo 6 a las 16:30 h. Dura 60 minutos.",
-    "sourceUrl": "https://complejoteatral.gob.ar/produccion/danza-contemporanea-aprendizajes-en-accion-2/",
-    "sourceName": "Complejo Teatral de Buenos Aires",
-    "sourceLicense": "Verificado por Che, hagamos en la fuente oficial",
-    "fetchedAt": "2026-12-05"
-  },
-  {
     "id": "cur-titeres-y-objetos-graduacion-regio-2026",
     "title": "Graduación 2026: teatro de títeres y objetos",
     "description": "Obras cortas de los egresados del Taller-Escuela de Titiriteros Ariel Bufano, su primera presentación pública. Entrada gratuita hasta agotar la sala.",
@@ -2950,29 +2596,6 @@
     "lng": null,
     "free": null,
     "days": [
-      "2026-12-06"
-    ],
-    "end": "2026-12-06",
-    "venue": "Bebop Club",
-    "address": "Uriarte 1658",
-    "barrio": "Palermo",
-    "sourceUrl": "https://www.bebopclub.com.ar/",
-    "sourceName": "Bebop Club",
-    "category": "Música",
-    "id": "cur-tributo-norah-jones-bebop-2026",
-    "title": "Tributo a Norah Jones, con Soledad Presas",
-    "description": "Soledad Presas y su banda completa repasan las canciones de Norah Jones en un brunch-show de domingo al mediodía, en el club de jazz de Palermo Soho.",
-    "start": "2026-12-06",
-    "schedule": "Domingo 6 de diciembre a las 13 h.",
-    "ticketUrl": "https://ticketera.bebopclub.com.ar/evento/33dc6c56-025f-4616-ab70-cffdaff8ed8c",
-    "sourceLicense": "Verificado por Che, hagamos en la fuente oficial",
-    "fetchedAt": "2026-12-06"
-  },
-  {
-    "lat": null,
-    "lng": null,
-    "free": null,
-    "days": [
       "2026-12-09"
     ],
     "end": "2026-12-09",
@@ -2989,7 +2612,7 @@
     "schedule": "Miércoles 9 de diciembre a las 20 h.",
     "ticketUrl": "https://ticketera.bebopclub.com.ar/evento/61856310-9936-45a1-b0ac-8b02d618597e",
     "sourceLicense": "Verificado por Che, hagamos en la fuente oficial",
-    "fetchedAt": "2026-12-06"
+    "fetchedAt": "2026-12-07"
   },
   {
     "lat": null,
@@ -3012,7 +2635,7 @@
     "schedule": "Viernes 11 de diciembre a las 20 y a las 22.30 h.",
     "ticketUrl": "https://ticketera.bebopclub.com.ar/evento/2d04ff6d-59d1-4368-a1a8-23434f6b0882",
     "sourceLicense": "Verificado por Che, hagamos en la fuente oficial",
-    "fetchedAt": "2026-12-06"
+    "fetchedAt": "2026-12-07"
   },
   {
     "lat": null,
@@ -3035,7 +2658,7 @@
     "schedule": "Domingo 13 de diciembre a las 13 h.",
     "ticketUrl": "https://ticketera.bebopclub.com.ar/evento/8ed00efa-57f6-4c06-93e2-46046f29f4b6",
     "sourceLicense": "Verificado por Che, hagamos en la fuente oficial",
-    "fetchedAt": "2026-12-06"
+    "fetchedAt": "2026-12-07"
   },
   {
     "lat": null,
@@ -3058,7 +2681,7 @@
     "schedule": "Miércoles 16 de diciembre a las 20 h.",
     "ticketUrl": "https://ticketera.bebopclub.com.ar/evento/cd2849c0-4c48-4d23-8659-63d65f19e088",
     "sourceLicense": "Verificado por Che, hagamos en la fuente oficial",
-    "fetchedAt": "2026-12-06"
+    "fetchedAt": "2026-12-07"
   },
   {
     "lat": null,
@@ -3081,7 +2704,7 @@
     "schedule": "Sábado 19 de diciembre a las 20 y a las 22.30 h.",
     "ticketUrl": "https://ticketera.bebopclub.com.ar/evento/5c459cb5-11b5-4d9e-91fc-93f6ead961d1",
     "sourceLicense": "Verificado por Che, hagamos en la fuente oficial",
-    "fetchedAt": "2026-12-06"
+    "fetchedAt": "2026-12-07"
   },
   {
     "lat": null,
@@ -3104,7 +2727,7 @@
     "schedule": "Domingo 20 de diciembre a las 19 h.",
     "ticketUrl": "https://ticketera.bebopclub.com.ar/evento/e8951adb-ca15-4fd9-8a55-802af96d602e",
     "sourceLicense": "Verificado por Che, hagamos en la fuente oficial",
-    "fetchedAt": "2026-12-06"
+    "fetchedAt": "2026-12-07"
   },
   {
     "lat": null,
@@ -3127,7 +2750,7 @@
     "schedule": "Viernes 25 de diciembre a las 20 h.",
     "ticketUrl": "https://ticketera.bebopclub.com.ar/evento/d9dc7a93-aaef-4143-8387-560f27998003",
     "sourceLicense": "Verificado por Che, hagamos en la fuente oficial",
-    "fetchedAt": "2026-12-06"
+    "fetchedAt": "2026-12-07"
   },
   {
     "lat": null,
@@ -3286,93 +2909,6 @@
     "fetchedAt": "2026-12-06"
   },
   {
-    "id": "cur-orquesta-del-tango-anfiteatro-centenario-2026",
-    "title": "Orquesta del Tango de Buenos Aires con Marconi y Cuacci",
-    "description": "Concierto al aire libre con las dos batutas titulares de la orquesta: cada maestro dirige un tramo, y el segundo incluye arreglos de Marconi sobre Bardi y Maffia. Entrada por orden de llegada; sirve para una noche de tango sin gastar.",
-    "category": "Música",
-    "venue": "Anfiteatro del Parque Centenario",
-    "address": "Av. Leopoldo Marechal 832",
-    "barrio": "Caballito",
-    "lat": -34.6066,
-    "lng": -58.4357,
-    "free": true,
-    "start": "2026-12-04",
-    "end": "2026-12-04",
-    "days": [
-      "2026-12-04"
-    ],
-    "schedule": "Viernes 4 de diciembre a las 20 h. Entrada gratuita por orden de llegada hasta completar el anfiteatro.",
-    "sourceUrl": "https://buenosaires.gob.ar/noticias/los-imperdibles-para-disfrutar-el-fin-de-semana-largo-en-la-ciudad-0",
-    "sourceName": "Gobierno de la Ciudad de Buenos Aires",
-    "sourceLicense": "Verificado por Che, hagamos en la fuente oficial",
-    "fetchedAt": "2026-12-03"
-  },
-  {
-    "id": "cur-sonido-konex-buenos-vampiros",
-    "title": "Sonido Konex: Buenos Vampiros, Nina Suárez y Tomates en Verano",
-    "description": "Tarde de bandas nuevas de la escena porteña en el patio del Konex, con Buenos Vampiros, Nina Suárez y Tomates en Verano en la misma fecha.",
-    "category": "Música",
-    "venue": "Ciudad Cultural Konex",
-    "address": "Sarmiento 3131",
-    "barrio": "Balvanera",
-    "lat": null,
-    "lng": null,
-    "free": null,
-    "start": "2026-12-05",
-    "end": "2026-12-05",
-    "schedule": "Sábado 5 de diciembre a las 18. Patio.",
-    "sourceUrl": "https://www.cckonex.org/",
-    "sourceName": "Ciudad Cultural Konex",
-    "sourceLicense": "Verificado por Che, hagamos en la fuente oficial",
-    "fetchedAt": "2026-12-03",
-    "ticketUrl": "https://entradas.cckonex.org/event/sonido-konex-buenos-vampiros-nina-surez-tomates-en-verano"
-  },
-  {
-    "id": "cur-mujeres-rock-blues-casa-de-la-cultura-2026",
-    "title": "Mujeres del rock y blues argentinas",
-    "description": "Darinka Tejera y Silvana Smaldoni recorren canciones de Mihanovich, Carballo, Cantilo, Puyó y Morelo, además de temas propios.",
-    "category": "Música",
-    "venue": "Casa de la Cultura",
-    "address": "Av. de Mayo 575",
-    "barrio": "Monserrat",
-    "lat": -34.6082,
-    "lng": -58.37443,
-    "free": true,
-    "start": "2026-12-05",
-    "end": "2026-12-05",
-    "days": [
-      "2026-12-05"
-    ],
-    "schedule": "Sábado 5 de diciembre a las 19 h. Entrada gratuita.",
-    "sourceUrl": "https://buenosaires.gob.ar/descubrir/mujeres-del-rock-y-blues-argentinas-darinka-y-sil-smaldoni",
-    "sourceName": "Gobierno de la Ciudad de Buenos Aires",
-    "sourceLicense": "Verificado por Che, hagamos en la fuente oficial",
-    "fetchedAt": "2026-12-03"
-  },
-  {
-    "id": "cur-feliz-palermo-navidad-2026",
-    "title": "Feliz Palermo, edición Navidad",
-    "description": "Más de 100 marcas y locales de Palermo Soho con descuentos, lanzamientos, música y propuestas gastronómicas para resolver los regalos de fin de año. Se hace aunque llueva.",
-    "category": "Feria",
-    "venue": "Palermo Soho (Godoy Cruz, Paraguay, Julián Álvarez y Niceto Vega)",
-    "address": "Godoy Cruz y Paraguay",
-    "barrio": "Palermo",
-    "lat": -34.5875,
-    "lng": -58.4275,
-    "free": true,
-    "start": "2026-12-04",
-    "end": "2026-12-05",
-    "days": [
-      "2026-12-04",
-      "2026-12-05"
-    ],
-    "schedule": "Viernes 4 de 17 a 20 h y sábado 5 de 11 a 20 h; los horarios varían según cada local. Participación libre y gratuita.",
-    "sourceUrl": "https://buenosaires.gob.ar/descubrir/feliz-palermo-edicion-navidad",
-    "sourceName": "Gobierno de la Ciudad de Buenos Aires",
-    "sourceLicense": "Verificado por Che, hagamos en la fuente oficial",
-    "fetchedAt": "2026-12-03"
-  },
-  {
     "id": "cur-industria-proa-2026",
     "title": "Industria",
     "description": "Muestra sobre la creación industrial con fotografía, cine, video, diseño e instalaciones inmersivas sobre siderurgia, construcción y energía. Buena excusa para cruzar a La Boca un día de semana.",
@@ -3443,5 +2979,654 @@
     "sourceName": "Centro Cultural Recoleta",
     "sourceLicense": "Verificado por Che, hagamos en la fuente oficial",
     "fetchedAt": "2026-12-06"
+  },
+  {
+    "lat": null,
+    "lng": null,
+    "free": null,
+    "venue": "Bebop Club",
+    "address": "Uriarte 1658",
+    "barrio": "Palermo",
+    "sourceUrl": "https://www.bebopclub.com.ar/",
+    "sourceName": "Bebop Club",
+    "category": "Música",
+    "sourceLicense": "Verificado por Che, hagamos en la fuente oficial",
+    "fetchedAt": "2026-12-07",
+    "id": "cur-secches-ellas-por-ellas-bebop-2026",
+    "title": "Secches: Ellas por ellas en Bebop",
+    "description": "Ciclo de los martes a la noche en Bebop con una invitada distinta cada semana: An Espil el 22 y Lucy Patané el 29 de diciembre.",
+    "days": [
+      "2026-12-22",
+      "2026-12-29"
+    ],
+    "start": "2026-12-22",
+    "end": "2026-12-29",
+    "schedule": "Martes 22 y 29 de diciembre a las 22.30 h.",
+    "ticketUrl": "https://ticketera.bebopclub.com.ar/evento/589a6c83-035b-402c-9d3d-841b2587f9b4"
+  },
+  {
+    "lat": null,
+    "lng": null,
+    "free": null,
+    "venue": "Bebop Club",
+    "address": "Uriarte 1658",
+    "barrio": "Palermo",
+    "sourceUrl": "https://www.bebopclub.com.ar/",
+    "sourceName": "Bebop Club",
+    "category": "Música",
+    "sourceLicense": "Verificado por Che, hagamos en la fuente oficial",
+    "fetchedAt": "2026-12-07",
+    "id": "cur-marta-te-amo-bebop-2026",
+    "title": "Marta te amo en Bebop",
+    "description": "Show en la víspera de Nochebuena en el club de jazz de Palermo, para salir a escuchar música en vivo el 23.",
+    "days": [
+      "2026-12-23"
+    ],
+    "start": "2026-12-23",
+    "end": "2026-12-23",
+    "schedule": "Miércoles 23 de diciembre a las 20 h.",
+    "ticketUrl": "https://ticketera.bebopclub.com.ar/evento/0650eb7b-a21c-4f79-897a-20ce19820ca5"
+  },
+  {
+    "lat": null,
+    "lng": null,
+    "free": null,
+    "venue": "Bebop Club",
+    "address": "Uriarte 1658",
+    "barrio": "Palermo",
+    "sourceUrl": "https://www.bebopclub.com.ar/",
+    "sourceName": "Bebop Club",
+    "category": "Música",
+    "sourceLicense": "Verificado por Che, hagamos en la fuente oficial",
+    "fetchedAt": "2026-12-07",
+    "id": "cur-back-to-black-20-anos-bebop-2026",
+    "title": "Back to Black 20 años Vol II en Bebop",
+    "description": "Show que recuerda los 20 años del disco Back to Black, en la noche de Navidad en Palermo.",
+    "days": [
+      "2026-12-25"
+    ],
+    "start": "2026-12-25",
+    "end": "2026-12-25",
+    "schedule": "Viernes 25 de diciembre a las 22.30 h.",
+    "ticketUrl": "https://ticketera.bebopclub.com.ar/evento/c239ce02-35bd-420d-9dea-3d6f5c791d20"
+  },
+  {
+    "lat": null,
+    "lng": null,
+    "free": null,
+    "venue": "Bebop Club",
+    "address": "Uriarte 1658",
+    "barrio": "Palermo",
+    "sourceUrl": "https://www.bebopclub.com.ar/",
+    "sourceName": "Bebop Club",
+    "category": "Música",
+    "sourceLicense": "Verificado por Che, hagamos en la fuente oficial",
+    "fetchedAt": "2026-12-07",
+    "id": "cur-brazil-buraschi-bebop-2026",
+    "title": "#BRAZIL, Iván Buraschi 4tet en Bebop",
+    "description": "Cuarteto de Iván Buraschi con música brasilera, en horario de mediodía de domingo.",
+    "days": [
+      "2026-12-27"
+    ],
+    "start": "2026-12-27",
+    "end": "2026-12-27",
+    "schedule": "Domingo 27 de diciembre a las 13 h.",
+    "ticketUrl": "https://ticketera.bebopclub.com.ar/evento/58836775-a234-490a-922b-66896376fb71"
+  },
+  {
+    "lat": null,
+    "lng": null,
+    "free": null,
+    "venue": "Bebop Club",
+    "address": "Uriarte 1658",
+    "barrio": "Palermo",
+    "sourceUrl": "https://www.bebopclub.com.ar/",
+    "sourceName": "Bebop Club",
+    "category": "Música",
+    "sourceLicense": "Verificado por Che, hagamos en la fuente oficial",
+    "fetchedAt": "2026-12-07",
+    "id": "cur-coltrane-sound-bebop-2026",
+    "title": "Coltrane Sound en Bebop",
+    "description": "Noche dedicada al repertorio de John Coltrane en el club de jazz de Uriarte.",
+    "days": [
+      "2026-12-29"
+    ],
+    "start": "2026-12-29",
+    "end": "2026-12-29",
+    "schedule": "Martes 29 de diciembre a las 20 h.",
+    "ticketUrl": "https://ticketera.bebopclub.com.ar/evento/d30b6ee5-a835-4073-bb15-cafba87f7c67"
+  },
+  {
+    "lat": null,
+    "lng": null,
+    "free": null,
+    "venue": "Bebop Club",
+    "address": "Uriarte 1658",
+    "barrio": "Palermo",
+    "sourceUrl": "https://www.bebopclub.com.ar/",
+    "sourceName": "Bebop Club",
+    "category": "Música",
+    "sourceLicense": "Verificado por Che, hagamos en la fuente oficial",
+    "fetchedAt": "2026-12-07",
+    "id": "cur-burin-de-urquiza-giunta-bebop-2026",
+    "title": "Burin / De Urquiza – Giunta – De Urquiza en Bebop",
+    "description": "Función de jazz con formación en trío en Bebop, el miércoles previo a Fin de Año.",
+    "days": [
+      "2026-12-30"
+    ],
+    "start": "2026-12-30",
+    "end": "2026-12-30",
+    "schedule": "Miércoles 30 de diciembre a las 20 h.",
+    "ticketUrl": "https://ticketera.bebopclub.com.ar/evento/13c9a4a1-067c-470e-a03c-96ad564d3f24"
+  },
+  {
+    "lat": null,
+    "lng": null,
+    "free": null,
+    "venue": "Bebop Club",
+    "address": "Uriarte 1658",
+    "barrio": "Palermo",
+    "sourceUrl": "https://www.bebopclub.com.ar/",
+    "sourceName": "Bebop Club",
+    "category": "Música",
+    "sourceLicense": "Verificado por Che, hagamos en la fuente oficial",
+    "fetchedAt": "2026-12-07",
+    "id": "cur-blues-brothers-choco-mike-bebop-2027",
+    "title": "The Blues Brothers x Choco Mike en Bebop",
+    "description": "Show de blues y soul para arrancar el año nuevo en Palermo.",
+    "days": [
+      "2027-01-01"
+    ],
+    "start": "2027-01-01",
+    "end": "2027-01-01",
+    "schedule": "Viernes 1 de enero a las 22.30 h.",
+    "ticketUrl": "https://ticketera.bebopclub.com.ar/evento/c11ed231-5750-4643-a115-9120b625a466"
+  },
+  {
+    "lat": null,
+    "lng": null,
+    "free": null,
+    "venue": "Bebop Club",
+    "address": "Uriarte 1658",
+    "barrio": "Palermo",
+    "sourceUrl": "https://www.bebopclub.com.ar/",
+    "sourceName": "Bebop Club",
+    "category": "Música",
+    "sourceLicense": "Verificado por Che, hagamos en la fuente oficial",
+    "fetchedAt": "2026-12-07",
+    "id": "cur-elizabeth-karayekov-big-band-bebop-enero-2027",
+    "title": "Elizabeth Karayekov Big Band en Bebop (enero)",
+    "description": "Segunda tanda de la big band de Elizabeth Karayekov en Bebop, con dos funciones el mismo día.",
+    "days": [
+      "2027-01-02"
+    ],
+    "start": "2027-01-02",
+    "end": "2027-01-02",
+    "schedule": "Sábado 2 de enero a las 20 y a las 22.30 h.",
+    "ticketUrl": "https://ticketera.bebopclub.com.ar/evento/061a08b8-0018-44ad-aab9-68ab3cb873b3"
+  },
+  {
+    "id": "cur-corrientes-24hs-diciembre-2026",
+    "title": "Corrientes 24 hs",
+    "description": "Una noche de la avenida Corrientes peatonal entre Callao y Cerrito: DJ de vinilos con rock nacional, folklore con Malevo, tango con Rojo Tango, cine al aire libre y cierre de Fer Palacio. Los comercios adheridos ofrecen descuentos.",
+    "category": "Paseo",
+    "venue": "Avenida Corrientes entre Callao y Cerrito",
+    "address": "Av. Corrientes, entre Callao y Cerrito",
+    "barrio": "San Nicolás",
+    "lat": -34.6038,
+    "lng": -58.387,
+    "free": true,
+    "start": "2026-12-06",
+    "end": "2026-12-06",
+    "days": [
+      "2026-12-06"
+    ],
+    "schedule": "Domingo 6 de diciembre de 20 a 2: DJ 20.30, Malevo 22, Rojo Tango 23.25, Fer Palacio 0.50. Entrada libre y gratuita.",
+    "sourceUrl": "https://buenosaires.gob.ar/descubrir/corrientes-24-hs",
+    "sourceName": "Gobierno de la Ciudad de Buenos Aires",
+    "sourceLicense": "Verificado por Che, hagamos en la fuente oficial",
+    "fetchedAt": "2026-12-03"
+  },
+  {
+    "id": "cur-recorridos-publicos-museo-moderno-2026",
+    "title": "Recorridos públicos en el Museo Moderno",
+    "description": "Visitas participativas con el equipo de Educación del museo por las exposiciones del año. Sin inscripción previa.",
+    "category": "Paseo",
+    "venue": "Museo de Arte Moderno de Buenos Aires",
+    "address": "Av. San Juan 350",
+    "barrio": "San Telmo",
+    "lat": -34.62207,
+    "lng": -58.37074,
+    "free": true,
+    "start": "2026-12-03",
+    "end": "2026-12-06",
+    "days": [
+      "2026-12-03",
+      "2026-12-04",
+      "2026-12-05",
+      "2026-12-06"
+    ],
+    "schedule": "Jueves 3 a domingo 6 de diciembre a las 16 h. Gratis y sin inscripción.",
+    "sourceUrl": "https://buenosaires.gob.ar/descubrir/recorridos-publicos-en-el-moderno",
+    "sourceName": "Gobierno de la Ciudad de Buenos Aires",
+    "sourceLicense": "Verificado por Che, hagamos en la fuente oficial",
+    "fetchedAt": "2026-12-03"
+  },
+  {
+    "id": "cur-orquesta-del-tango-anfiteatro-centenario-2026",
+    "title": "Orquesta del Tango de Buenos Aires con Marconi y Cuacci",
+    "description": "Concierto al aire libre con las dos batutas titulares de la orquesta: cada maestro dirige un tramo, y el segundo incluye arreglos de Marconi sobre Bardi y Maffia. Entrada por orden de llegada; sirve para una noche de tango sin gastar.",
+    "category": "Música",
+    "venue": "Anfiteatro del Parque Centenario",
+    "address": "Av. Leopoldo Marechal 832",
+    "barrio": "Caballito",
+    "lat": -34.6066,
+    "lng": -58.4357,
+    "free": true,
+    "start": "2026-12-04",
+    "end": "2026-12-04",
+    "days": [
+      "2026-12-04"
+    ],
+    "schedule": "Viernes 4 de diciembre a las 20 h. Entrada gratuita por orden de llegada hasta completar el anfiteatro.",
+    "sourceUrl": "https://buenosaires.gob.ar/noticias/los-imperdibles-para-disfrutar-el-fin-de-semana-largo-en-la-ciudad-0",
+    "sourceName": "Gobierno de la Ciudad de Buenos Aires",
+    "sourceLicense": "Verificado por Che, hagamos en la fuente oficial",
+    "fetchedAt": "2026-12-03"
+  },
+  {
+    "id": "cur-mujeres-rock-blues-casa-de-la-cultura-2026",
+    "title": "Mujeres del rock y blues argentinas",
+    "description": "Darinka Tejera y Silvana Smaldoni recorren canciones de Mihanovich, Carballo, Cantilo, Puyó y Morelo, además de temas propios.",
+    "category": "Música",
+    "venue": "Casa de la Cultura",
+    "address": "Av. de Mayo 575",
+    "barrio": "Monserrat",
+    "lat": -34.6082,
+    "lng": -58.37443,
+    "free": true,
+    "start": "2026-12-05",
+    "end": "2026-12-05",
+    "days": [
+      "2026-12-05"
+    ],
+    "schedule": "Sábado 5 de diciembre a las 19 h. Entrada gratuita.",
+    "sourceUrl": "https://buenosaires.gob.ar/descubrir/mujeres-del-rock-y-blues-argentinas-darinka-y-sil-smaldoni",
+    "sourceName": "Gobierno de la Ciudad de Buenos Aires",
+    "sourceLicense": "Verificado por Che, hagamos en la fuente oficial",
+    "fetchedAt": "2026-12-03"
+  },
+  {
+    "id": "cur-don-olimpio-parque-centenario",
+    "title": "Don Olimpio celebra 10 años",
+    "description": "Recital gratis al aire libre de la banda de folklore contemporáneo, que festeja sus diez años. Entrada libre hasta llenar el anfiteatro; se suspende si llueve.",
+    "category": "Música",
+    "venue": "Anfiteatro del Parque Centenario",
+    "address": "Leopoldo Marechal y Av. Lillo",
+    "barrio": "Caballito",
+    "lat": null,
+    "lng": null,
+    "free": true,
+    "start": "2026-12-06",
+    "end": "2026-12-06",
+    "schedule": "Domingo 6 de diciembre a las 20.",
+    "sourceUrl": "https://buenosaires.gob.ar/noticias/don-olimpio-celebra-10-anos-de-trayectoria-musical",
+    "sourceName": "Gobierno de la Ciudad de Buenos Aires",
+    "sourceLicense": "Verificado por Che, hagamos en la fuente oficial",
+    "fetchedAt": "2026-12-03"
+  },
+  {
+    "id": "cur-los-mareados-se-reencuentran-cooperacion",
+    "title": "Los Mareados se reencuentran",
+    "description": "Propuesta teatral y musical que recrea el Buenos Aires de principios del siglo XX alrededor del encuentro de Cobián y Cadícamo, con tango, baile y anécdotas.",
+    "category": "Música",
+    "venue": "Centro Cultural de la Cooperación, sala Osvaldo Pugliese",
+    "address": "Av. Corrientes 1543",
+    "barrio": "San Nicolás",
+    "lat": null,
+    "lng": null,
+    "free": null,
+    "start": "2026-12-06",
+    "end": "2026-12-06",
+    "days": [
+      "2026-12-06"
+    ],
+    "schedule": "Domingo 6 de diciembre a las 21.",
+    "sourceUrl": "https://www.centrocultural.coop/eventos/los-mareados-se-reencuentran",
+    "sourceName": "Centro Cultural de la Cooperación Floreal Gorini",
+    "sourceLicense": "Verificado por Che, hagamos en la fuente oficial",
+    "fetchedAt": "2026-12-03"
+  },
+  {
+    "id": "cur-diego-torres-movistar-arena-2026",
+    "title": "Diego Torres: Mi Norte & mi Sur",
+    "description": "Show en el que el cantautor reinterpreta su obra a lo largo de distintas generaciones.",
+    "category": "Música",
+    "venue": "Movistar Arena",
+    "address": "Humboldt 450",
+    "barrio": "Villa Crespo",
+    "lat": null,
+    "lng": null,
+    "free": null,
+    "start": "2026-12-06",
+    "end": "2026-12-06",
+    "days": [
+      "2026-12-06"
+    ],
+    "schedule": "Domingo 6 de diciembre a las 21.",
+    "sourceUrl": "https://linda.buenosaires.gob.ar/eventos/diego-torres",
+    "sourceName": "Gobierno de la Ciudad de Buenos Aires",
+    "sourceLicense": "Verificado por Che, hagamos en la fuente oficial",
+    "fetchedAt": "2026-12-03"
+  },
+  {
+    "id": "cur-argentina-throwdown-2026",
+    "title": "Argentina ThrowDown 2026",
+    "description": "Quinta edición de esta competencia oficial de CrossFit, con finales presenciales de tres días y atletas de la región.",
+    "category": "Deporte",
+    "venue": "Parque Olímpico de la Ciudad",
+    "address": "Av. Cnel. Roca 5252",
+    "barrio": "Villa Soldati",
+    "lat": null,
+    "lng": null,
+    "free": null,
+    "start": "2026-12-04",
+    "end": "2026-12-06",
+    "days": [
+      "2026-12-04",
+      "2026-12-05",
+      "2026-12-06"
+    ],
+    "schedule": "Viernes 4 al domingo 6 de diciembre a las 20.",
+    "sourceUrl": "https://linda.buenosaires.gob.ar/eventos/argentina-throwdown-2026",
+    "sourceName": "Gobierno de la Ciudad de Buenos Aires",
+    "sourceLicense": "Verificado por Che, hagamos en la fuente oficial",
+    "fetchedAt": "2026-12-03"
+  },
+  {
+    "id": "cur-viva-frida-malba",
+    "title": "Viva Frida",
+    "description": "Muestra con objetos personales de Frida Kahlo, como trajes, joyas, corsés y fotografías, junto a pinturas de la Colección Malba-Costantini. Una mirada sobre cómo construyó su identidad con la ropa.",
+    "category": "Exposición",
+    "venue": "MALBA",
+    "address": "Av. Pres. Figueroa Alcorta 3415",
+    "barrio": "Palermo",
+    "lat": null,
+    "lng": null,
+    "free": null,
+    "start": "2026-12-03",
+    "end": "2027-03-15",
+    "schedule": "Varias fechas hasta el 15 de marzo de 2027, sin funciones los martes; la mayoría a las 12 (algunas a las 11, como el 9 y el 16 de diciembre). Confirmá el día en la fuente.",
+    "sourceUrl": "https://linda.buenosaires.gob.ar/eventos/viva-frida",
+    "sourceName": "Gobierno de la Ciudad de Buenos Aires",
+    "sourceLicense": "Verificado por Che, hagamos en la fuente oficial",
+    "fetchedAt": "2026-12-03"
+  },
+  {
+    "id": "cur-red-bull-rodando-buenos-aires-2026",
+    "title": "Red Bull Rodando con Daniel Dhers",
+    "description": "Bicicleteada de 7,5 km desde Chacarita hasta el Parque Sarmiento, más una competencia de BMX Street en el Parque Urbano. Plan para ciclistas, familias y fans de las disciplinas urbanas.",
+    "category": "Deporte",
+    "venue": "Parque Los Andes",
+    "address": "Av. Corrientes y Av. Dorrego",
+    "barrio": "Chacarita",
+    "lat": -34.5946,
+    "lng": -58.4506,
+    "free": null,
+    "start": "2026-12-06",
+    "end": "2026-12-06",
+    "days": [
+      "2026-12-06"
+    ],
+    "schedule": "Domingo 6 de diciembre; la rodada sale a las 15.30 h del Parque Los Andes.",
+    "sourceUrl": "https://buenosaires.gob.ar/noticias/los-imperdibles-para-disfrutar-el-fin-de-semana-largo-en-la-ciudad-0",
+    "sourceName": "Gobierno de la Ciudad de Buenos Aires",
+    "sourceLicense": "Verificado por Che, hagamos en la fuente oficial",
+    "fetchedAt": "2026-12-03"
+  },
+  {
+    "id": "cur-cine-bajo-las-estrellas-parque-memoria-2026",
+    "title": "Cine bajo las estrellas en el Parque de la Memoria",
+    "description": "Cine al aire libre frente al Río de la Plata: el sábado Teatro de guerra, de Lola Arias, y el domingo El silencio es un cuerpo que cae, de Agustina Comedi. Se suspende si llueve.",
+    "category": "Cine",
+    "venue": "Parque de la Memoria",
+    "address": "Av. Costanera Rafael Obligado 6745",
+    "barrio": "Belgrano",
+    "lat": -34.5435,
+    "lng": -58.4608,
+    "free": true,
+    "start": "2026-12-05",
+    "end": "2026-12-06",
+    "days": [
+      "2026-12-05",
+      "2026-12-06"
+    ],
+    "schedule": "Sábado 5 y domingo 6 de diciembre a las 19 h. Entrada libre y gratuita.",
+    "sourceUrl": "https://buenosaires.gob.ar/descubrir/cine-bajo-las-estrellas-1",
+    "sourceName": "Gobierno de la Ciudad de Buenos Aires",
+    "sourceLicense": "Verificado por Che, hagamos en la fuente oficial",
+    "fetchedAt": "2026-12-03"
+  },
+  {
+    "id": "cur-usina-entre-el-sonido-y-el-tiempo-2026",
+    "title": "Entre el sonido y el tiempo: visita guiada a la Usina del Arte",
+    "description": "Recorrido por el antiguo Palacio de la Luz para ver cómo conviven su pasado fabril, la restauración y el sonido. Cupo limitado, solo mayores de 18.",
+    "category": "Paseo",
+    "venue": "Usina del Arte",
+    "address": "Agustín R. Caffarena 1",
+    "barrio": "La Boca",
+    "lat": -34.62892,
+    "lng": -58.3564,
+    "free": true,
+    "start": "2026-12-04",
+    "end": "2026-12-06",
+    "days": [
+      "2026-12-04",
+      "2026-12-05",
+      "2026-12-06"
+    ],
+    "schedule": "Viernes 4, sábado 5 y domingo 6 de diciembre, varias funciones desde las 14 h. Gratis.",
+    "sourceUrl": "https://buenosaires.gob.ar/descubrir/entre-el-sonido-y-el-tiempo",
+    "sourceName": "Gobierno de la Ciudad de Buenos Aires",
+    "sourceLicense": "Verificado por Che, hagamos en la fuente oficial",
+    "fetchedAt": "2026-12-03"
+  },
+  {
+    "id": "cur-planetario-alerta-espacial-2026",
+    "title": "Alerta espacial: noticias bajo la lupa",
+    "description": "Función para chicos y adolescentes que revisa titulares sobre asteroides, alineaciones y agujeros negros para aprender a distinguir noticias reales de exageradas.",
+    "category": "Infantil",
+    "venue": "Planetario Galileo Galilei",
+    "address": "Av. Sarmiento s/n",
+    "barrio": "Palermo",
+    "lat": -34.57978,
+    "lng": -58.41957,
+    "free": null,
+    "start": "2026-12-05",
+    "end": "2026-12-06",
+    "days": [
+      "2026-12-05",
+      "2026-12-06"
+    ],
+    "schedule": "Sábado 5 a las 14.30 h; domingo 6 a las 14.30 h y a las 19 h.",
+    "sourceUrl": "https://buenosaires.gob.ar/descubrir/alerta-espacial-noticias-bajo-la-lupa",
+    "sourceName": "Gobierno de la Ciudad de Buenos Aires",
+    "sourceLicense": "Verificado por Che, hagamos en la fuente oficial",
+    "fetchedAt": "2026-12-03"
+  },
+  {
+    "id": "cur-fiesta-expreso-kingston-niceto-2026",
+    "title": "Fiesta Expreso Kingston",
+    "description": "Fiesta en Niceto Bar, el domingo de fin de semana largo.",
+    "category": "Fiesta",
+    "venue": "Niceto Club",
+    "address": "Niceto Vega 5510",
+    "barrio": "Palermo",
+    "lat": -34.58741,
+    "lng": -58.43891,
+    "free": null,
+    "start": "2026-12-06",
+    "end": "2026-12-06",
+    "days": [
+      "2026-12-06"
+    ],
+    "schedule": "Domingo 6 de diciembre a las 23 h.",
+    "sourceUrl": "https://www.nicetoclub.com/agenda",
+    "sourceName": "Niceto Club",
+    "sourceLicense": "Verificado por Che, hagamos en la fuente oficial",
+    "fetchedAt": "2026-12-03",
+    "ticketUrl": "https://venti.live/evento/fiesta-expreso-kingston-en-niceto-bar"
+  },
+  {
+    "id": "cur-sol-feige-classics-deluxe-bebop-2026",
+    "title": "Sol Feige: Classics Deluxe, 10 años en Bebop",
+    "description": "Sol Feige celebra diez años en el club con clásicos de soul y R&B de Sade, Michael Jackson, Amy Winehouse y Stevie Wonder, con banda de músicos locales.",
+    "category": "Música",
+    "venue": "Bebop Club",
+    "address": "Uriarte 1658",
+    "barrio": "Palermo",
+    "lat": null,
+    "lng": null,
+    "free": null,
+    "start": "2026-12-06",
+    "end": "2026-12-06",
+    "schedule": "Domingo 6 de diciembre, funciones a las 20 y a las 22.30 h.",
+    "sourceUrl": "https://ticketera.bebopclub.com.ar/evento/f9bde290-5327-4019-8039-41d8a0787ec9",
+    "sourceName": "Bebop Club",
+    "sourceLicense": "Verificado por Che, hagamos en la fuente oficial",
+    "fetchedAt": "2026-12-04",
+    "ticketUrl": "https://ticketera.bebopclub.com.ar/evento/f9bde290-5327-4019-8039-41d8a0787ec9"
+  },
+  {
+    "id": "cur-mafalda-inmersiva-ccr-2026",
+    "title": "Mafalda Inmersiva",
+    "description": "Recorrido de unos 60 minutos por 13 salas con escenografías, proyecciones 360° y música original basadas en Mafalda, de Quino. Para ir en familia o con amigos.",
+    "category": "Exposición",
+    "venue": "Centro Cultural Recoleta",
+    "address": "Junín 1930",
+    "barrio": "Recoleta",
+    "lat": -34.5874,
+    "lng": -58.3925,
+    "free": null,
+    "start": "2026-12-05",
+    "end": "2027-02-28",
+    "schedule": "De martes a viernes de 12 a 21 h; sábados, domingos y feriados de 11 a 21 h. Último ingreso a las 20 h. La realidad virtual de la sala 14 tiene entrada aparte.",
+    "sourceUrl": "https://linda.buenosaires.gob.ar/eventos/mafalda-inmersiva",
+    "sourceName": "Centro Cultural Recoleta (Ciudad de Buenos Aires)",
+    "sourceLicense": "Verificado por Che, hagamos en la fuente oficial",
+    "fetchedAt": "2026-12-05"
+  },
+  {
+    "id": "cur-biarritz-semana-cine-lugones-2026",
+    "title": "Semana del Festival de Biarritz en Buenos Aires",
+    "description": "Tres largometrajes y tres cortos de México, Brasil, Chile y Argentina que pasaron por el Festival Biarritz Amérique Latine. Entrada gratuita.",
+    "category": "Cine",
+    "venue": "Teatro San Martín · Sala Leopoldo Lugones",
+    "address": "Av. Corrientes 1530",
+    "barrio": "San Nicolás",
+    "lat": -34.6039,
+    "lng": -58.3866,
+    "free": true,
+    "start": "2026-12-05",
+    "end": "2026-12-06",
+    "days": [
+      "2026-12-05",
+      "2026-12-06"
+    ],
+    "schedule": "Sábado 5 a las 17 h y a las 20 h; domingo 6 a las 20 h. Las entradas se retiran en la boletería desde dos horas antes.",
+    "sourceUrl": "https://complejoteatral.gob.ar/produccion/semana-del-festival-de-biarritz-en-buenos-aires/",
+    "sourceName": "Complejo Teatral de Buenos Aires",
+    "sourceLicense": "Verificado por Che, hagamos en la fuente oficial",
+    "fetchedAt": "2026-12-05"
+  },
+  {
+    "id": "cur-danza-contemporanea-aprendizajes-san-martin-2026",
+    "title": "Danza contemporánea. Aprendizajes en acción",
+    "description": "Muestra de fin de año del Taller de Danza Contemporánea del San Martín: piezas breves de una hora en total, con coreografías de Laura Roatta, Ramiro Soñez y Jimena Visetti. Entrada gratuita.",
+    "category": "Danza",
+    "venue": "Teatro San Martín · Hall Alfredo Alcón",
+    "address": "Av. Corrientes 1530",
+    "barrio": "San Nicolás",
+    "lat": -34.6039,
+    "lng": -58.3866,
+    "free": true,
+    "start": "2026-12-04",
+    "end": "2026-12-06",
+    "days": [
+      "2026-12-04",
+      "2026-12-05",
+      "2026-12-06"
+    ],
+    "schedule": "Viernes 4 y sábado 5 a las 18 h; domingo 6 a las 16:30 h. Dura 60 minutos.",
+    "sourceUrl": "https://complejoteatral.gob.ar/produccion/danza-contemporanea-aprendizajes-en-accion-2/",
+    "sourceName": "Complejo Teatral de Buenos Aires",
+    "sourceLicense": "Verificado por Che, hagamos en la fuente oficial",
+    "fetchedAt": "2026-12-05"
+  },
+  {
+    "lat": null,
+    "lng": null,
+    "free": null,
+    "days": [
+      "2026-12-06"
+    ],
+    "end": "2026-12-06",
+    "venue": "Bebop Club",
+    "address": "Uriarte 1658",
+    "barrio": "Palermo",
+    "sourceUrl": "https://www.bebopclub.com.ar/",
+    "sourceName": "Bebop Club",
+    "category": "Música",
+    "id": "cur-tributo-norah-jones-bebop-2026",
+    "title": "Tributo a Norah Jones, con Soledad Presas",
+    "description": "Soledad Presas y su banda completa repasan las canciones de Norah Jones en un brunch-show de domingo al mediodía, en el club de jazz de Palermo Soho.",
+    "start": "2026-12-06",
+    "schedule": "Domingo 6 de diciembre a las 13 h.",
+    "ticketUrl": "https://ticketera.bebopclub.com.ar/evento/33dc6c56-025f-4616-ab70-cffdaff8ed8c",
+    "sourceLicense": "Verificado por Che, hagamos en la fuente oficial",
+    "fetchedAt": "2026-12-06"
+  },
+  {
+    "id": "cur-sonido-konex-buenos-vampiros",
+    "title": "Sonido Konex: Buenos Vampiros, Nina Suárez y Tomates en Verano",
+    "description": "Tarde de bandas nuevas de la escena porteña en el patio del Konex, con Buenos Vampiros, Nina Suárez y Tomates en Verano en la misma fecha.",
+    "category": "Música",
+    "venue": "Ciudad Cultural Konex",
+    "address": "Sarmiento 3131",
+    "barrio": "Balvanera",
+    "lat": null,
+    "lng": null,
+    "free": null,
+    "start": "2026-12-05",
+    "end": "2026-12-05",
+    "schedule": "Sábado 5 de diciembre a las 18. Patio.",
+    "sourceUrl": "https://www.cckonex.org/",
+    "sourceName": "Ciudad Cultural Konex",
+    "sourceLicense": "Verificado por Che, hagamos en la fuente oficial",
+    "fetchedAt": "2026-12-03",
+    "ticketUrl": "https://entradas.cckonex.org/event/sonido-konex-buenos-vampiros-nina-surez-tomates-en-verano"
+  },
+  {
+    "id": "cur-feliz-palermo-navidad-2026",
+    "title": "Feliz Palermo, edición Navidad",
+    "description": "Más de 100 marcas y locales de Palermo Soho con descuentos, lanzamientos, música y propuestas gastronómicas para resolver los regalos de fin de año. Se hace aunque llueva.",
+    "category": "Feria",
+    "venue": "Palermo Soho (Godoy Cruz, Paraguay, Julián Álvarez y Niceto Vega)",
+    "address": "Godoy Cruz y Paraguay",
+    "barrio": "Palermo",
+    "lat": -34.5875,
+    "lng": -58.4275,
+    "free": true,
+    "start": "2026-12-04",
+    "end": "2026-12-05",
+    "days": [
+      "2026-12-04",
+      "2026-12-05"
+    ],
+    "schedule": "Viernes 4 de 17 a 20 h y sábado 5 de 11 a 20 h; los horarios varían según cada local. Participación libre y gratuita.",
+    "sourceUrl": "https://buenosaires.gob.ar/descubrir/feliz-palermo-edicion-navidad",
+    "sourceName": "Gobierno de la Ciudad de Buenos Aires",
+    "sourceLicense": "Verificado por Che, hagamos en la fuente oficial",
+    "fetchedAt": "2026-12-03"
   }
 ]
