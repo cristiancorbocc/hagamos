@@ -1,5 +1,17 @@
 # DECISIONS — MVP local HAGAMOS (2026-11-10)
 
+## Monetización: afiliados y patrocinios identificados, página de contacto (07/12/2026, dueño)
+
+- **Principio cambiado** (dueño: "Cambia el principio de sin publicidad"): sigue sin publicidad de terceros (AdSense,
+  banners), pero se permiten **links de afiliado marcados "Link de afiliado" y lugares "Patrocinado"**, sin cambiar el
+  orden de las recomendaciones ni saltear filtros. Texto en `docs/PRINCIPIOS.md` y en /quienes-somos ("Independencia").
+- **Orden del modelo:** afiliados de alta intención ahora → Destacados para salas (B2B) → licencia Concierge
+  (QR/widget para anfitriones y hoteles). Sin suscripción ni cobros al usuario. Programas en `docs/AFILIADOS.md`.
+- **/contacto** con el email existente (`CONTACT_EMAIL`): un motivo por asunto (dato mal, evento, lugar, propuesta
+  comercial, prensa), `ContactPage` en JSON-LD, "Contacto" en el pie en lugar del "Escribinos" con mailto.
+- Pendiente del dueño: alta en cada programa (cuentas y términos), contador antes del primer cobro. La política de
+  privacidad se actualiza cuando se active el primer link de afiliado (cookies del programa en su sitio, no en el nuestro).
+
 ## Tercera ola: /hoy por barrio, salida armada, horarios confirmados e hidratación (07/12/2026, dueño: "avancemos")
 
 - La recomendación 1 (canal de WhatsApp / calendario semanal) **queda afuera**: el dueño no quiere mandar

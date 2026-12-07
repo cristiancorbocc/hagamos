@@ -15,7 +15,8 @@ manda este, y después CLAUDE.md. Cada decisión nueva del dueño se suma acá, 
 
 ## Meta
 - **100.000 visitas en diciembre de 2026**, solo con canales orgánicos (dueño, 02/12/2026). El ritmo está en `content/analytics/latest.json` → `goal`. Se decide con datos: primero lo que más visitas trae.
-- Nada pago: sin publicidad ni herramientas pagas, y no se compra nada sin autorización del dueño.
+- Sin publicidad de terceros (nada de AdSense ni banners) ni herramientas pagas, y no se compra nada sin autorización del dueño.
+- **Afiliados y patrocinios, sí, siempre identificados** (dueño, 07/12/2026): un link de afiliado (experiencias, alojamiento, entradas) lleva la marca "Link de afiliado" y un lugar que paga dice "Patrocinado". Nunca cambian el orden de lo que recomendamos ni saltean los filtros (gratis, día, barrio, con quién). La recomendación manda; la plata va al costado. Activar cada programa (cuentas, términos, cobros) lo hace el dueño.
 - El plan para llegar está en `docs/PLAN_TRAFICO.md` (03/12/2026): agenda verificada diaria, búsquedas de temporada y chicas, compartir por WhatsApp, TikTok + Shorts. Todos los agentes lo siguen.
 
 ## Calidad (best-in-class)

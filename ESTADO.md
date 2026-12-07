@@ -29,6 +29,11 @@ Horas de Buenos Aires (UTC−3).
 
 ## Cambios recientes (lo último arriba)
 
+- 07/12 (dueño): **monetización**. Principio cambiado: sin publicidad de terceros, pero afiliados y patrocinios
+  sí, siempre marcados (`docs/PRINCIPIOS.md`, `DECISIONS.md`). Programas investigados en `docs/AFILIADOS.md`
+  (Civitatis, GetYourGuide, Viator, Booking, Mercado Libre). Nueva **/contacto** con el email existente y "Contacto"
+  en el pie. Pendiente del dueño: alta en los programas; conectar Gmail y definir para qué es la base de datos.
+
 - **07/12/2026 · Mejora diaria:** revisión rotativa lote 1 (10 lugares con fuente oficial y `verified` 07/12); +8 lugares verificados (bares ocultos de Palermo y Núñez, vermutería de Villa del Parque, bodegón Los Bohemios): 275 lugares; 3 propuestas nuevas (#10 a #12) esperan "Aprobado". Pendiente: blog (guías de Navidad/Año Nuevo, prioridades #4 y #5), fotos de los 8 nuevos (hoy con placa), UX del día. Próximo paso: lote 2 de la revisión y más lugares con fuente (experiencias como paintball sin fuente reciente).
 
 - 07/12 (dueño: "avancemos" con las recomendaciones 2 a 5): **tercera ola**. 14 páginas **/hoy/<barrio>** (barrios
@@ -80,12 +85,6 @@ Horas de Buenos Aires (UTC−3).
   (`threads.mjs`: texto + link medido, regla de 4 h, sin repetir URL en 7 días; primer post 06/12 20:43). **Motor de
   formatos 70/20/10** (`formatos_activos.json`, `evolve-formats.mjs` los lunes). Redes editoriales desde el 08/12
   (voz adulta, 45 días sin repetir visuales, LEARNINGS).
-- 06/12: **SEO/GEO diario** (`check-seo.mjs` en el check, 0 huérfanas, `docs/SEO_GEO.md`), 37 landings `/planes`,
-  fecha real en hoy/finde/gratis, `llms.txt` ampliado, "Combinar con algo cerca".
-- 06/12: **curaduría 100% autónoma** con Quality Gate (solo se descarta lo grave; el resto sale con aviso), protocolo
-  en 4 capas (`docs/PROTOCOLO_CURADURIA.md`), 26 escapadas, agenda diaria 03:30.
-- 06/12: seguridad (historial y workflows sin secretos, Firecrawl como plan B), Actions al mínimo (~1.500 min/mes),
-  limpieza de archivos viejos, 12 lugares y 5 páginas de barrio nuevas.
 
 ## Pendiente
 

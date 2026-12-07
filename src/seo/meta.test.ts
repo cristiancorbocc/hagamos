@@ -108,6 +108,7 @@ describe('páginas y metadatos', () => {
       ['/quienes-somos', 'quienes-somos.html'],
       ['/privacidad', 'privacidad.html'],
       ['/terminos', 'terminos.html'],
+      ['/contacto', 'contacto.html'],
       ['/fotosbuenosaires', 'fotosbuenosaires.html'],
       ['/en', 'en.html'],
       ['/arma-tu-salida', 'arma-tu-salida.html'],
@@ -171,7 +172,7 @@ describe('archivos para buscadores', () => {
   it('sitemap con todas las páginas listadas', () => {
     const xml = sitemapXml(seoPages([mission]), '2026-11-10');
     expect(xml).toContain(`<loc>${SITE_URL}/idea/idea-x</loc>`);
-    expect(xml.match(/<url>/g)).toHaveLength(8 + POSTS.filter((p) => p.status === 'published').length + TAGS_USED.length + PLACE_PAGES.length + 8 + RECORRIDOS.length + 1 + ESCAPADAS.length + PLAN_PAGES.length + HOY_PAGES.length);
+    expect(xml.match(/<url>/g)).toHaveLength(8 + POSTS.filter((p) => p.status === 'published').length + TAGS_USED.length + PLACE_PAGES.length + 9 + RECORRIDOS.length + 1 + ESCAPADAS.length + PLAN_PAGES.length + HOY_PAGES.length);
   });
 
   it('llms.txt enumera las ideas con enlace', () => {

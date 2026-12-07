@@ -22,6 +22,10 @@ export const LEGAL_PAGES = {
     title: 'Términos de uso',
     description: 'Las reglas de uso de Che, hagamos: información orientativa, fuentes, links externos, derechos sobre los contenidos y contacto.',
   },
+  contacto: {
+    title: 'Contacto',
+    description: 'Cómo escribirle a Che, hagamos: datos mal, sumar tu evento o tu lugar, prensa y propuestas comerciales. Un solo email y respondemos rápido.',
+  },
   fotosbuenosaires: {
     title: 'Mandanos tus fotos de Buenos Aires',
     description: 'Si sacás fotos de Buenos Aires, mandanos las tuyas: no hace falta que sean artísticas. Qué fotos buscamos, cómo mandarlas, el crédito con tu Instagram y tu portfolio, y los términos, en lenguaje claro.',
@@ -67,8 +71,9 @@ function AboutUs() {
       </ul>
       <h2>Independencia</h2>
       <p>
-        Nadie paga por aparecer en nuestras recomendaciones. Para sostener el sitio podemos mostrar publicidad; si alguna
-        vez hay contenido patrocinado, va a estar marcado como tal.
+        Nadie paga por aparecer en nuestras recomendaciones. Para sostener el sitio podemos usar links de afiliado (si
+        reservás o comprás desde ahí, nos llevamos una comisión y a vos no te cuesta más) y lugares patrocinados. Los dos
+        van siempre marcados y nunca cambian el orden de lo que recomendamos.
       </p>
       <h2>Errores y sugerencias</h2>
       <p>
@@ -343,14 +348,57 @@ function Photographers() {
   );
 }
 
+/** Motivos de contacto: cada uno abre el mail con su asunto, así se ordenan solos en la bandeja. */
+export const CONTACT_TOPICS = [
+  { asunto: 'Dato para corregir', titulo: 'Viste un dato mal', texto: 'Un horario, una dirección o una actividad que ya terminó. Mandanos el link y lo corregimos rápido.' },
+  { asunto: 'Quiero sumar mi evento', titulo: 'Organizás algo', texto: 'Recitales, obras, ferias, fiestas o talleres. Contanos qué es, cuándo y dónde, con el link a la fuente oficial.' },
+  { asunto: 'Quiero sumar mi lugar', titulo: 'Tenés un lugar', texto: 'Un bar, una sala, un espacio o una escapada cerca de la Ciudad. Lo revisamos con fuentes abiertas antes de sumarlo.' },
+  { asunto: 'Propuesta comercial', titulo: 'Propuestas comerciales', texto: 'Patrocinios, alianzas o programas de afiliados. Todo lo pago se marca como tal y no cambia lo que recomendamos.' },
+  { asunto: 'Prensa', titulo: 'Prensa', texto: 'Notas, entrevistas o datos sobre qué se hace en Buenos Aires.' },
+] as const;
+
+function Contact() {
+  return (
+    <>
+      <p className="lead">
+        Escribinos a <Mail />. Es la única vía de contacto: no hay formulario ni cuenta. Elegí el motivo y el mail se abre
+        con el asunto listo.
+      </p>
+      <ul>
+        {CONTACT_TOPICS.map((t) => (
+          <li key={t.asunto}>
+            <strong>
+              <a href={contactLink(t.asunto)} data-ev="contact_click" data-ev-label={t.asunto}>
+                {t.titulo}
+              </a>
+            </strong>
+            : {t.texto}
+          </li>
+        ))}
+      </ul>
+      <h2>Fotos</h2>
+      <p>
+        Si sacás fotos de Buenos Aires, mirá <Link to="/fotosbuenosaires">Mandanos tus fotos</Link>: ahí están las
+        condiciones y cómo mandarlas.
+      </p>
+      <h2>Qué hacemos con tu mail</h2>
+      <p>
+        Lo usamos solo para responderte. No lo sumamos a listas ni te mandamos novedades. Más detalle en{' '}
+        <Link to="/privacidad">Privacidad</Link>.
+      </p>
+    </>
+  );
+}
+
 const BODY: Record<LegalSlug, () => ReactNode> = {
   'quienes-somos': AboutUs,
   privacidad: Privacy,
   terminos: Terms,
+  contacto: Contact,
   fotosbuenosaires: Photographers,
 };
 
-/** /quienes-somos, /privacidad, /terminos y /fotosbuenosaires. Se cargan aparte. */
+/** /quienes-somos, /privacidad, /terminos, /contacto y /fotosbuenosaires. Se cargan aparte. */
 export function LegalPage({ page }: { page: string }) {
   if (!isLegalSlug(page)) return <NotFoundPage />;
   const Body = BODY[page];

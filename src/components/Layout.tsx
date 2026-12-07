@@ -1,5 +1,5 @@
 import type { ReactNode } from 'react';
-import { contactLink, SOCIAL_PROFILES } from '../config/site';
+import { SOCIAL_PROFILES } from '../config/site';
 import { ConsentBar } from './ConsentBar';
 import { Link, useRouter } from '../router';
 import { useAppState } from '../state/AppState';
@@ -172,7 +172,7 @@ export function Layout({ children }: { children: ReactNode }) {
           <p>
             <Link to="/como-funciona">Cómo funciona y qué se guarda</Link> · <Link to="/familia">En familia</Link> · <Link to="/de-visita">De visita</Link> · <Link to="/lugares">Lugares</Link> · <Link to="/mapa">Mapa</Link> · <Link to="/recorridos">Recorridos</Link> · <Link to="/escapadas">Escapadas</Link> · <Link to="/que-plan-va-con-vos">¿Qué plan va con vos?</Link> · <Link to="/blog">Blog</Link> · <Link to="/quienes-somos">Quiénes somos</Link> ·{' '}
             <Link to="/fotosbuenosaires">Mandanos tus fotos</Link> · <Link to="/privacidad">Privacidad</Link> · <Link to="/terminos">Términos</Link> · <Link to="/en" lang="en">In English</Link> ·{' '}
-            <a href={contactLink('Comentario sobre Che, hagamos')}>Escribinos</a>
+            <Link to="/contacto">Contacto</Link>
           </p>
         </div>
       </footer>

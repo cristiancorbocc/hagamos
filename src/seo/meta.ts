@@ -912,7 +912,7 @@ export function seoPages(
               url: absoluteUrl(`/${slug}`),
               mainEntity: organizationLd(),
             }
-          : { '@context': 'https://schema.org', '@type': 'WebPage', name: LEGAL_PAGES[slug].title, url: absoluteUrl(`/${slug}`) },
+          : { '@context': 'https://schema.org', '@type': slug === 'contacto' ? 'ContactPage' : 'WebPage', name: LEGAL_PAGES[slug].title, url: absoluteUrl(`/${slug}`) },
         crumbsLd([[LEGAL_PAGES[slug].title, `/${slug}`]]),
       ],
       listed: true,
