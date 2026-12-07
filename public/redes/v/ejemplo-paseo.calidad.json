@@ -1,14 +1,16 @@
 {
+  "guion": "3b8ae7097231dde5",
   "version": "v2-crf18",
   "width": 1080,
   "height": 1920,
-  "bitrate": 4115314,
+  "bitrate": 4109196,
   "seconds": 17,
   "music": "bossa-antigua",
   "voz": null,
+  "motorVoz": null,
   "sfx": false,
   "portada": 0,
-  "at": "2026-12-07T16:13:42.030Z",
+  "at": "2026-12-07T18:17:47.702Z",
   "ok": true,
   "problems": []
 }
