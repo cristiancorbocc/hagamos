@@ -1,5 +1,15 @@
 # DECISIONS — MVP local HAGAMOS (2026-11-10)
 
+## UI del celular, 3.ª tanda (07/12/2026, dueño: "Aprobado todo")
+
+- Portada sin la imagen del chat en el celular (fuente de 1×1: no se baja); "Explorá" como fila deslizable.
+- Agenda: tira de días `position: sticky` al bajar; cada categoría, una fila horizontal con imán (todas las
+  categorías en 2–3 pantallas). En la compu, sin cambios.
+- Ficha de lugar: datos rápidos (entrada, horario confirmado o "confirmalo", con chicos) y acciones antes del texto.
+- /buscar: lugares y agenda con miniatura (foto exacta o de referencia sin repetir por búsqueda).
+- Clima: si ahora no llueve, "puede llover más tarde (N %)".
+- CSS: nueve definiciones repetidas de `.who-*` consolidadas en una (CSS 10,7 kB de 11).
+
 ## Mejoras de UI en el celular (07/12/2026, dueño: "Todo aprobado")
 
 - **Fechas**: `formatDayList` resume las funciones desde hoy (semanal, días seguidos, 2 o "y N fechas más"). Antes una

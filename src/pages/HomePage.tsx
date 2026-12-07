@@ -79,6 +79,8 @@ export function HomePage() {
           </div>
           {/* Imagen de marca: un chat de grupo (scripts/hero-image.mjs). En el celular, una franja más baja. */}
           <picture className="hero-art">
+            {/* En el celular no se muestra ni se baja (dueño, 07/12/2026: empujaba los planes una pantalla más abajo). */}
+            <source media="(max-width: 767px)" srcSet="data:image/gif;base64,R0lGODlhAQABAAAAACH5BAEKAAEALAAAAAABAAEAAAICTAEAOw==" width={1} height={1} />
             <source media="(min-width: 768px)" srcSet="/marca/hero-ancho.webp" width={1120} height={700} />
             <img
               src="/marca/hero-franja.webp"

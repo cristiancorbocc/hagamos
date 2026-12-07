@@ -30,6 +30,10 @@ Horas de Buenos Aires (UTC−3).
 
 ## Cambios recientes (lo último arriba)
 
+- 07/12 (dueño: "Aprobado todo"): **UI del celular, 3.ª tanda**. Portada sin la imagen del chat en el celular,
+  días fijos al bajar en la agenda y categorías en filas deslizables, "Explorá" en fila, ficha de lugar con datos
+  rápidos y acciones arriba, /buscar con miniaturas y clima "puede llover más tarde". Ver `DECISIONS.md`.
+
 - 07/12 (dueño: "todo aprobado"): **UI del celular**. Fechas cortas y desde hoy, tarjeta de agenda compacta (íconos;
   fuente y entradas en la ficha), portada con los planes de la semana arriba y "Elegí por mí" sin repetir con quién,
   pestañas que se esconden con la barra fija de la ficha, un solo buscador en la agenda y la pestaña "Ideas" (antes

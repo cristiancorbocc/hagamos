@@ -88,6 +88,11 @@ Si se suma una página o un flujo nuevo al sitio, se suma a `scripts/qa-visual.m
 mismo cambio.
 
 ## Decisiones (lo último arriba)
+- 07/12/2026 (dueño, "Aprobado todo", 3.ª tanda): en el celular la portada no muestra la imagen del chat (ni la baja);
+  en la agenda los días quedan pegados arriba al bajar y cada categoría es una fila que se desliza (84 % de ancho,
+  con imán); "Explorá" en fila; ficha de lugar con datos rápidos (entrada, horario, con chicos) y acciones antes del
+  texto largo; /buscar con miniaturas (lugares y agenda); clima: "puede llover más tarde (71 %)" si ahora no llueve.
+  CSS: las nueve definiciones de "¿Con quién salís?" quedaron en una.
 - 07/12/2026 (dueño, "todo aprobado"): fechas cortas desde hoy; tarjeta de agenda compacta (íconos, fuente en la
   ficha); portada con los planes de la semana justo después de "¿Con quién salís?" (2×2 en el celular), fechas en una
   fila y "Elegí por mí" sin repetir con quién; pestañas escondidas con la barra fija; un solo buscador en la agenda;

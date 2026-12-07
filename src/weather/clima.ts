@@ -53,8 +53,11 @@ export function describe(code: number): string {
 }
 
 /** Una línea para la portada: “Ahora en Buenos Aires: 27°, despejado. Máxima de 31°.” */
-export const climaLine = (c: Clima) =>
-  `Ahora en Buenos Aires: ${Math.round(c.temp)}°, ${describe(c.code)}. Máxima de ${Math.round(c.max)}°${c.rainProb >= 30 ? `, ${Math.round(c.rainProb)} % de probabilidad de lluvia` : ''}.`;
+// Si ahora no llueve pero puede llover, se dice así (dueño, 07/12/2026: “29°, despejado” al lado de “Lluvia” chocaba).
+const rainNote = (c: Clima) =>
+  c.rainProb < 30 ? '' : RAIN(c.code) ? `, ${Math.round(c.rainProb)} % de probabilidad de lluvia` : `; puede llover más tarde (${Math.round(c.rainProb)} %)`;
+
+export const climaLine = (c: Clima) => `Ahora en Buenos Aires: ${Math.round(c.temp)}°, ${describe(c.code)}. Máxima de ${Math.round(c.max)}°${rainNote(c)}.`;
 
 /** Lee la respuesta de Open-Meteo; null si falta algo (nunca muestra datos a medias). */
 export function parseClima(json: unknown): Clima | null {

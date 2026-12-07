@@ -182,12 +182,23 @@ function PlaceDetail({ place: p }: { place: Place }) {
       </div>
       {(p.photo === false || p.photoIllustrative) && <PedirFoto nombre={p.name} />}
       <p className="lead">{p.why}</p>
-      {d && <p>{d.about}</p>}
-      {d && (
-        <p className="tip">
-          <strong>Consejo:</strong> {d.tip}
-        </p>
-      )}
+      {/* Datos rápidos y acciones antes del texto largo, como en la ficha de una actividad (dueño, 07/12/2026). */}
+      <dl className="event-facts">
+        <div>
+          <dt>Entrada</dt>
+          <dd>{p.free ? 'Gratis: espacio público sin entrada' : 'Confirmá precio en el sitio oficial'}</dd>
+        </div>
+        <div>
+          <dt>Horario</dt>
+          <dd>{horarioDe(p.id) ? <a href="#horario-titulo">Confirmado en la fuente: ver abajo</a> : 'Confirmalo en el sitio oficial antes de ir'}</dd>
+        </div>
+        {p.kids && (
+          <div>
+            <dt>Con chicos</dt>
+            <dd>Va bien para ir con chicos</dd>
+          </div>
+        )}
+      </dl>
       <p className="card-actions" ref={actionsRef}>
         <a
           className="btn btn--primary"
@@ -208,6 +219,12 @@ function PlaceDetail({ place: p }: { place: Place }) {
         <SumarASalida kind="lugar" id={p.id} title={p.name} />
       </p>
       <HorarioLugar id={p.id} />
+      {d && <p>{d.about}</p>}
+      {d && (
+        <p className="tip">
+          <strong>Consejo:</strong> {d.tip}
+        </p>
+      )}
       <QuickActions watch={actionsRef} whatsappHref={`https://wa.me/?text=${encodeURIComponent(placeWhatsappText(p))}`} mapsHref={placeMapUrl(p)} title={p.name} type="place" id={p.id} />
       <p className="agenda-source">
         {p.verified && d?.source && (

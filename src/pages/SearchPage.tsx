@@ -6,6 +6,11 @@ import { ideaPath } from '../domain/share';
 import { AGENDA_EVENTS, agendaPath, displayTitle, filterEvents, formatDates, sortByNext } from '../events/agenda';
 import { todayInBuenosAires } from '../events/importer';
 import { PLACES, placePath } from '../places/places';
+import { placeImage } from '../places/paths';
+import { eventPhoto } from '../photos/eventPhoto';
+import type { CardImage } from '../photos/referencia';
+import { PhotoScope } from '../components/PhotoScope';
+import { PlanThumb } from '../components/PlanThumb';
 import { Link } from '../router';
 import { useAppState } from '../state/AppState';
 
@@ -20,7 +25,7 @@ const matches = (q: string, ...fields: Array<string | undefined>) => {
 
 interface Group {
   title: string;
-  items: Array<{ to: string; label: string; meta: string }>;
+  items: Array<{ to: string; label: string; meta: string; thumb?: { id: string; clave: string; own: CardImage | null } }>;
 }
 
 /** Busca en lugares, guías, planes y la agenda de los próximos 90 días. */
@@ -29,6 +34,7 @@ export function searchSite(q: string, missions: ReadonlyArray<{ id: string; titl
     to: placePath(p.id),
     label: p.name,
     meta: `${p.kind} · ${p.barrio}`,
+    thumb: { id: p.id, clave: p.kind, own: placeImage(p) },
   }));
   const guides = visiblePosts(false).filter((p) => matches(q, p.title, p.description, p.query)).map((p) => ({
     to: postPath(p.slug),
@@ -41,7 +47,12 @@ export function searchSite(q: string, missions: ReadonlyArray<{ id: string; titl
   const events = sortByNext(
     filterEvents(AGENDA_EVENTS, 'all', today).filter((e) => matches(q, e.title, e.venue, e.barrio, e.category, e.description)),
     today,
-  ).map((e) => ({ to: agendaPath(e.id), label: displayTitle(e.title), meta: `${formatDates(e, today)}${e.venue ? ` · ${e.venue}` : ''}` }));
+  ).map((e) => ({
+    to: agendaPath(e.id),
+    label: displayTitle(e.title),
+    meta: `${formatDates(e, today)}${e.venue ? ` · ${e.venue}` : ''}`,
+    thumb: { id: e.id, clave: e.category, own: eventPhoto(e, AGENDA_EVENTS) },
+  }));
   return [
     { title: 'Lugares', items: places },
     { title: 'Guías', items: guides },
@@ -91,21 +102,38 @@ export function SearchPage() {
           {total === 0 ? 'No encontramos nada con esas palabras. Probá con menos palabras o con un barrio.' : `${total} resultados`}
         </p>
       )}
-      {groups.map((g) => (
-        <section key={g.title} className="detail-section" aria-labelledby={`res-${g.title}`}>
-          <h2 id={`res-${g.title}`} className="section-title">
-            {g.title} <span className="section-count">{g.items.length}</span>
-          </h2>
-          <ul className="link-list">
-            {g.items.slice(0, 12).map((i) => (
-              <li key={i.to}>
-                <Link to={i.to}>{i.label}</Link>
-                <span className="link-list-meta"> · {i.meta}</span>
-              </li>
-            ))}
-          </ul>
-        </section>
-      ))}
+      {/* Lugares y agenda con miniatura (dueño, 07/12/2026): se reconocen de un vistazo. Fotos sin repetir por búsqueda. */}
+      <PhotoScope key={q.trim()}>
+        {groups.map((g) => (
+          <section key={g.title} className="detail-section" aria-labelledby={`res-${g.title}`}>
+            <h2 id={`res-${g.title}`} className="section-title">
+              {g.title} <span className="section-count">{g.items.length}</span>
+            </h2>
+            {g.items[0]?.thumb ? (
+              <ul className="city-list">
+                {g.items.slice(0, 12).map((i) => (
+                  <li key={i.to}>
+                    <Link to={i.to} className="city-item">
+                      <PlanThumb id={i.thumb!.id} clave={i.thumb!.clave} own={i.thumb!.own} />
+                      <span className="city-title">{i.label}</span>
+                      <span className="city-where">{i.meta}</span>
+                    </Link>
+                  </li>
+                ))}
+              </ul>
+            ) : (
+              <ul className="link-list">
+                {g.items.slice(0, 12).map((i) => (
+                  <li key={i.to}>
+                    <Link to={i.to}>{i.label}</Link>
+                    <span className="link-list-meta"> · {i.meta}</span>
+                  </li>
+                ))}
+              </ul>
+            )}
+          </section>
+        ))}
+      </PhotoScope>
       {q.trim().length < 2 && (
         <p className="lead lead--small">
           Por ejemplo: <Link to="/buscar?q=palermo">Palermo</Link>, <Link to="/buscar?q=museo">museo</Link>,{' '}

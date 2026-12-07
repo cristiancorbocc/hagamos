@@ -34,6 +34,7 @@ describe('clima: planes según el clima de hoy', () => {
     expect(c).toEqual({ temp: 27.4, code: 0, max: 31.2, min: 19, rainProb: 10 });
     expect(climaLine(c)).toBe('Ahora en Buenos Aires: 27°, despejado. Máxima de 31°.');
     expect(climaLine({ ...c, code: 61, rainProb: 80 })).toContain('80 % de probabilidad de lluvia');
+    expect(climaLine({ ...c, code: 0, rainProb: 71 })).toContain('despejado. Máxima de 31°; puede llover más tarde (71 %)');
     expect(parseClima({ current: {} })).toBeNull();
     expect(parseClima(null)).toBeNull();
   });

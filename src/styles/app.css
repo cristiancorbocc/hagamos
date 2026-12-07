@@ -1195,74 +1195,8 @@ html:has(.toast--visible) {
 
 /* ---------- Inicio de un toque ---------- */
 
-.who {
-  margin: var(--s5) 0 var(--s3);
-}
-
-.who-label {
-  font-weight: 600;
-  font-size: 1.125rem;
-  margin-bottom: var(--s3);
-}
-
-.who-options {
-  display: grid;
-  gap: var(--s3);
-}
-
-.who-option {
-  display: flex;
-  align-items: baseline;
-  justify-content: space-between;
-  gap: var(--s3);
-  min-height: 60px;
-  padding: var(--s3) var(--s5);
-  border-radius: var(--r-card);
-  border: 0;
-  background: var(--brand);
-  color: var(--on-brand);
-  font: inherit;
-  text-align: left;
-  cursor: pointer;
-  transition:
-    background-color var(--motion) var(--ease),
-    transform var(--motion) var(--ease);
-}
-
-.who-option:hover {
-  background: var(--brand-pressed);
-}
-
-.who-option:active {
-  transform: scale(0.98);
-}
-
-.who-option::after {
-  content: "→";
-  font-weight: 700;
-  font-size: 1.25rem;
-}
-
 .btn:active {
   transform: scale(0.97);
-}
-
-.who-option:focus-visible {
-  outline: none;
-  box-shadow: var(--focus);
-}
-
-.who-title {
-  font-family: var(--font-display);
-  font-size: 1.25rem;
-  font-weight: 800;
-  letter-spacing: -0.02em;
-  flex: 1;
-}
-
-.who-hint {
-  font-size: 0.9375rem;
-  opacity: 0.9;
 }
 
 .hero-more {
@@ -1390,16 +1324,6 @@ html:has(.toast--visible) {
 
   .choice-options {
     grid-template-columns: 1fr 1fr;
-  }
-
-  .who-options {
-    grid-template-columns: repeat(3, 1fr);
-  }
-
-  .who-option {
-    flex-direction: column;
-    align-items: flex-start;
-    min-height: 88px;
   }
 
   .selector-nav {
@@ -1824,21 +1748,6 @@ dd .event-reconfirm {
     margin-bottom: var(--s3);
   }
 
-  .who {
-    margin-top: var(--s3);
-  }
-
-  .who-label {
-    margin-bottom: var(--s2);
-  }
-
-  .who-options {
-    gap: var(--s2);
-  }
-
-  .who-option {
-    min-height: 54px;
-  }
 }
 
 /* ---------- Página de actividad ---------- */
@@ -2189,23 +2098,6 @@ a.btn--chip {
   font-weight: 600;
 }
 
-.who-options {
-  grid-template-columns: 1fr 1fr;
-}
-
-.who-option {
-  flex-direction: column;
-  align-items: flex-start;
-  justify-content: center;
-  gap: 2px;
-}
-
-@media (min-width: 768px) {
-  .who-options {
-    grid-template-columns: repeat(4, 1fr);
-  }
-}
-
 .when-links {
   display: flex;
   flex-wrap: wrap;
@@ -2500,16 +2392,6 @@ h3,
 }
 
 /* En escritorio, con cuatro opciones en fila, “Con amigos” entra en un renglón. */
-@media (min-width: 768px) {
-  .who-option {
-    padding-inline: var(--s4);
-  }
-
-  .who-title {
-    white-space: nowrap;
-  }
-}
-
 /* ============================================================
    Barra de filtros de la agenda (rediseño 2026-11-14)
    Tres renglones que nunca se parten, cada uno con su forma:
@@ -2960,86 +2842,6 @@ h3,
 
 /* --- Portada: públicos como tarjetas blancas con ícono (el naranja ya no se repite cuatro veces) --- */
 
-.who-option {
-  display: flex;
-  align-items: center;
-  gap: var(--s3);
-  min-height: 72px;
-  padding: var(--s3) var(--s4);
-  background: var(--surface);
-  color: var(--ink);
-  border: 1px solid var(--border);
-  box-shadow: var(--shadow-card);
-  transition: transform var(--motion) var(--ease), border-color var(--motion) var(--ease), box-shadow var(--motion) var(--ease);
-}
-
-.who-option:hover {
-  background: var(--surface);
-  border-color: var(--accent);
-  transform: translateY(-2px);
-}
-
-.who-option:active {
-  transform: scale(0.98);
-}
-
-.who-option::after {
-  content: '→';
-  margin-left: auto;
-  display: grid;
-  place-items: center;
-  flex: 0 0 auto;
-  width: 32px;
-  height: 32px;
-  border-radius: 50%;
-  background: var(--brand);
-  color: var(--on-brand);
-  font-size: 1rem;
-  font-weight: 700;
-}
-
-.who-icon {
-  display: grid;
-  place-items: center;
-  flex: 0 0 auto;
-  width: 44px;
-  height: 44px;
-  border-radius: 12px;
-  background: var(--brand-tint);
-  color: var(--accent-strong);
-}
-
-.who-text {
-  display: grid;
-  gap: 2px;
-  min-width: 0;
-}
-
-.who-title {
-  font-size: 1.125rem;
-  white-space: nowrap;
-}
-
-.who-hint {
-  opacity: 1;
-  color: var(--ink-muted);
-  font-size: 0.875rem;
-}
-
-@media (min-width: 768px) {
-  .who-option {
-    flex-direction: row;
-    align-items: center;
-    min-height: 88px;
-  }
-}
-
-@media (min-width: 1024px) {
-  .who-options {
-    grid-template-columns: repeat(4, minmax(0, 1fr));
-  }
-}
-
 /* --- Portada: los dos accesos (familia y visita) lado a lado --- */
 
 .home-tiles {
@@ -3067,16 +2869,6 @@ h3,
   }
 }
 
-@media (prefers-reduced-motion: reduce) {
-  .who-option {
-    transition: none;
-  }
-
-  .who-option:hover {
-    transform: none;
-  }
-}
-
 /* Zonas: de a dos, así cuatro zonas no dejan una sola en la última fila. */
 @media (min-width: 1100px) {
   .city-list--pairs {
@@ -3084,40 +2876,6 @@ h3,
   }
 }
 
-/* Públicos: filas compactas (ícono · texto · flecha) en cualquier ancho. */
-.who-options {
-  grid-template-columns: 1fr;
-}
-
-.who-option {
-  flex-direction: row;
-  align-items: center;
-  justify-content: flex-start;
-  text-align: left;
-  min-height: 68px;
-}
-
-.who-option .who-text {
-  justify-items: start;
-}
-
-@media (min-width: 600px) {
-  .who-options {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-  }
-}
-
-@media (min-width: 768px) {
-  .who-option {
-    min-height: 80px;
-  }
-}
-
-@media (min-width: 1024px) {
-  .who-options {
-    grid-template-columns: repeat(4, minmax(0, 1fr));
-  }
-}
 
 /* ---------- Lugares ---------- */
 
@@ -4210,34 +3968,186 @@ html:has(.toast--visible) .salida-fab {
 
 /* ---------- Portada más corta (dueño, 07/12/2026): públicos de a dos, fechas en una fila ---------- */
 @media (max-width: 767px) {
-  .who-options {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-  }
-
-  .who-option {
-    min-height: 64px;
-    padding: var(--s2) var(--s3);
-    gap: var(--s2);
-  }
-
-  .who-option::after {
-    display: none;
-  }
-
-  .who-icon {
-    width: 36px;
-    height: 36px;
-  }
-
-  .who-title {
-    font-size: 1rem;
-  }
-
   .when-links.chip-row {
     flex-wrap: nowrap;
   }
 }
 
+/* ¿Con quién salís? (portada y quiz): una sola definición (07/12/2026; antes había nueve que se pisaban). */
+.who {
+  margin: var(--s5) 0 var(--s3);
+}
+
+.who-label {
+  font-weight: 600;
+  font-size: 1.125rem;
+  margin-bottom: var(--s2);
+}
+
+.who-options {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: var(--s2);
+}
+
+.who-option {
+  display: flex;
+  align-items: center;
+  gap: var(--s2);
+  min-height: 64px;
+  padding: var(--s2) var(--s3);
+  border: 1px solid var(--border);
+  border-radius: var(--r-card);
+  background: var(--surface);
+  box-shadow: var(--shadow-card);
+  color: var(--ink);
+  font: inherit;
+  text-align: left;
+  cursor: pointer;
+  transition: transform var(--motion) var(--ease), border-color var(--motion) var(--ease);
+}
+
+.who-option:hover {
+  border-color: var(--accent);
+  transform: translateY(-2px);
+}
+
+.who-option:active {
+  transform: scale(0.98);
+}
+
+.who-option:focus-visible {
+  outline: none;
+  box-shadow: var(--focus);
+}
+
+.who-icon {
+  display: grid;
+  place-items: center;
+  flex: none;
+  width: 36px;
+  height: 36px;
+  border-radius: 10px;
+  background: var(--brand-tint);
+  color: var(--accent-strong);
+}
+
+.who-text {
+  display: grid;
+  gap: 2px;
+  min-width: 0;
+}
+
+.who-title {
+  font-family: var(--font-display);
+  font-size: 1rem;
+  font-weight: 800;
+  letter-spacing: -0.02em;
+}
+
+.who .who-title {
+  white-space: nowrap;
+}
+
+.who-hint {
+  color: var(--ink-muted);
+  font-size: 0.875rem;
+}
+
+@media (min-width: 768px) {
+  .who-option {
+    min-height: 80px;
+    padding: var(--s3) var(--s4);
+    gap: var(--s3);
+  }
+
+  .who-option::after {
+    content: '→';
+    display: grid;
+    place-items: center;
+    flex: none;
+    width: 32px;
+    height: 32px;
+    margin-left: auto;
+    border-radius: 50%;
+    background: var(--brand);
+    color: var(--on-brand);
+    font-weight: 700;
+  }
+
+  .who-icon {
+    width: 44px;
+    height: 44px;
+  }
+
+  .who-title {
+    font-size: 1.125rem;
+  }
+}
+
+@media (min-width: 1024px) {
+  .who-options {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .who-option,
+  .who-option:hover {
+    transition: none;
+    transform: none;
+  }
+}
+
 .home-more {
   margin-top: var(--s6);
+}
+
+/* ---------- Tercera tanda de UI en el celular (dueño, 07/12/2026: "Aprobado todo") ---------- */
+@media (max-width: 767px) {
+  /* La imagen del chat no se ve (ni se baja): los planes suben una pantalla. */
+  .hero-art {
+    display: none;
+  }
+
+  /* Los días quedan pegados arriba al recorrer la agenda: se cambia de día sin volver al principio. */
+  .agenda .day-rail {
+    position: sticky;
+    top: 0;
+    z-index: 12;
+    padding-block: var(--s2);
+    background: var(--paper);
+    box-shadow: -16px 0 var(--paper), 16px 0 var(--paper), 0 6px 8px -8px rgb(0 0 0 / 35%);
+  }
+
+  /* Cada categoría, una fila que se desliza: todas las categorías en dos o tres pantallas. */
+  .agenda-section .card-list,
+  .explore-grid {
+    grid-template-columns: none;
+    grid-auto-flow: column;
+    grid-auto-columns: 84%;
+    overflow-x: auto;
+    scroll-snap-type: x mandatory;
+    scrollbar-width: none;
+    margin-inline: calc(-1 * var(--s4));
+    padding-inline: var(--s4);
+    scroll-padding-inline: var(--s4);
+  }
+
+  .explore-grid {
+    grid-auto-columns: 42%;
+  }
+
+  .explore-grid .photo-tile-text strong {
+    font-size: 1rem;
+  }
+
+  .agenda-section .card-list > li,
+  .explore-grid > li {
+    scroll-snap-align: start;
+  }
+
+  .agenda-section .card-list > li > .card {
+    height: 100%;
+  }
 }
