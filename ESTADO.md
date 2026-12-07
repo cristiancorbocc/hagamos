@@ -1,7 +1,7 @@
 # ESTADO — Che, hagamos
 
 Foto viva del proyecto. Se actualiza al final de cada tarea (protocolo de auto-memoria en `CLAUDE.md`).
-Máximo ~120 líneas: reemplazar lo viejo, no apilar. Última actualización: **06/12/2026** (22:45).
+Máximo ~120 líneas: reemplazar lo viejo, no apilar. Última actualización: **07/12/2026**.
 
 ## Corre solo (100% automático)
 
@@ -28,6 +28,9 @@ Horas de Buenos Aires (UTC−3).
 | Cada push a main | CI completo + deploy de Cloudflare Pages | `ci.yml` + Cloudflare | — |
 
 ## Cambios recientes (lo último arriba)
+
+- 07/12: `DIAGNOSTICO_ARQUITECTURA.md` al día con el cierre del 06/12 (fotos 100% reales, listas de YouTube por
+  serie, pieza de reemplazo del after office, QA 80/80 y 12 flujos).
 
 - 06/12 (noche, dueño: "segunda ola"): **velocidad móvil, Mi salida, votar y Elegí por mí**. `/lugares` arranca con
   24 tarjetas (de todas las zonas) + "Mostrar más" + índice liviano de las 267 fichas; créditos de fotos a

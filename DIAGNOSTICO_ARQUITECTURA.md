@@ -1,21 +1,22 @@
-# Diagnóstico de arquitectura — Che, hagamos (actualizado 06/12/2026, 23:00)
+# Diagnóstico de arquitectura — Che, hagamos (actualizado 07/12/2026)
 
 Archivo puente: foto corta de cómo está armado todo, qué cuesta y qué depende de una persona. Detalle en `CLAUDE.md`,
-`ESTADO.md` y `docs/AGENTES.md`. La sección 7 resume todo lo implementado el 06/12/2026.
+`ESTADO.md` y `docs/AGENTES.md`. La sección 7 resume todo lo implementado el 06/12/2026 (hasta el cierre de la noche).
+El 07/12 por ahora solo corrieron los robots (video del día y turnos de redes): sin cambios de arquitectura.
 
 ## 1. Estructura
 
 ```
 src/            sitio (React 19 + Vite + TS strict, router propio, prerender SSR)
-  pages/ components/ events/ places/ planes/ escapadas/ blog/ photos/ seo/ domain/ storage/ weather/ visit/ family/
+  pages/ components/ events/ places/ planes/ salida/ escapadas/ blog/ photos/ seo/ domain/ storage/ weather/ visit/ family/
 functions/      _middleware.ts de Cloudflare Pages (cabeceras, redirecciones)
 content/        datos y bitácoras (agenda curada, events.json, feriados-ar.json, curaduria/, social/ cola-publicado-
                 datos-borrar, seo/, guardian/ con visual.json y flujos.json, ux/)
 context/        motor de crecimiento (roadmap, foto del día)
 scripts/        37 scripts: prerender, fotos, controles (check-seo, qa-visual, qa-flujos), reportes, indexnow, guardian,
                 firecrawl-scrape
-  social/       44 scripts de redes (render, video, música, voz SSML y evolutiva, contexto-temporal, seleccionar,
-                validación, threads, publicación, motor de formatos, tablero)
+  social/       47 scripts de redes (render, video, música, voz SSML y evolutiva, contexto-temporal, seleccionar,
+                validación, threads, publicación, motor de formatos, armonía de feed, portada, tablero)
   visual/       banco visual en Python
   security/     gate.mjs   lib/ descargas seguras, GA, formatos
 remotion/       plantillas de video (licencia gratis con equipo ≤3)
@@ -25,7 +26,8 @@ infra/reloj-redes/   Worker de Cloudflare que dispara redes.yml a horario
 .claude/        agents (11, sumó guardian-ux), commands (2), skills (49 carpetas: propias, adaptadas y 11 externas
                 versionadas, entre ellas impeccable y watch)
 .agents/        contexto de marca para skills externas
-docs/           19 documentos (principios, playbooks, planes; nuevos: UX_UI.md, SEO_GEO.md, PROTOCOLO_CURADURIA.md)
+docs/           20 documentos (principios, playbooks, planes; nuevos el 06/12: UX_UI.md, SEO_GEO.md,
+                PROTOCOLO_CURADURIA.md, IDENTIDAD_PERFILES_REDES.md)
 docs/paquete-v1.4/   paquete original (especificación inicial, 10/11/2026); docs/archivo/ roadmaps viejos
 ```
 
@@ -56,14 +58,14 @@ defecto desde el 06/12, hecho por el dueño). `GH_SECRETS_TOKEN` pasó a fine-gr
 |---|---|
 | Búsqueda de datos | Sin scrapers propios: los curadores de la nube leen fuentes con WebFetch/WebSearch y respetan robots.txt. **Plan B nuevo (06/12): Firecrawl** (`firecrawl-scrape.mjs`, `FIRECRAWL_API_KEY` en local, GitHub y nube) para páginas con JavaScript. Nominatim + OSRM para km/minutos de escapadas. Commons para fotos. |
 | Curaduría | Protocolo en 4 capas (`docs/PROTOCOLO_CURADURIA.md`): fuentes semilla, verificación, Quality Gate (`src/events/qualityGate.ts`, también para Escapadas en `src/escapadas/qualityGate.ts`) y publicación sin aprobación. |
-| Imágenes del sitio | Commons (CC0/PD primero; CC BY/BY-SA con ©) → `sharp` → WebP 640×400 < 80 KB. Sin foto: placa de marca (y mini placa en las tarjetas de portada). Nunca IA. |
+| Imágenes del sitio | **100% foto real** (06/12): exacta del lugar o de referencia por categoría (5 bancos `ref-*`, 68 fotos de Commons revisadas una por una; `src/photos/referencia.ts`), nunca repetida en la misma pantalla y sin mezclar exactas con referencias; "Foto ilustrativa" como pie discreto. Commons (CC0/PD primero; CC BY/BY-SA con ©, créditos en `/creditos-fotos`) → `sharp` → WebP 640×400 < 80 KB. La placa de marca queda solo como red de seguridad. Nunca IA. |
 | Imágenes/videos de redes | Placas con `sharp`, video con **ffmpeg** y **Remotion** (zona segura de 420 px), capa gráfica de marca, subtítulos por palabra; B-roll de Pexels/Pixabay/Commons; 45 días sin repetir visuales (`visual-history.mjs`). Pollinations eliminado del repo. |
 | Música | Propia: `compose_track.py` (síntesis) y MusicGen local; mezcla en composé, −14 LUFS con ffmpeg. |
 | Voz / TTS | `edge-tts` (Elena por defecto) con **prosodia SSML** (énfasis y pausas), cierres y perfiles que rotan y aprenden con métricas (`voz-evolutiva.mjs`, `voz_registro.json`). Si falla, música sola. |
 | Contexto calendario | `content/feriados-ar.json` (2026–2027) + `contexto-temporal.mjs` (día ART, feriado, víspera, finde XL, after office, clima por hora) + `seleccionar.mjs` (candidatos por turno, `--simular`). `validate.mjs` frena lo que no cuadra con el calendario real. |
 | Publicación | `publish.mjs` (Instagram Graph, Facebook Graph, TikTok, YouTube Data) + `threads.mjs` (Threads, texto + link, solo `THREADS_ACCESS_TOKEN`). Regla de 4 h en las 5 redes; cola de bajas `content/social/borrar.json`. Freno: `content/social/PAUSA` o `SOCIAL_PAUSED`. |
 | Medición | GA4 (`analytics-diario.yml`, `ga-report.mjs`; eventos nuevos `whatsapp_barra`/`barra`), Search Console por el analista, métricas de redes en `content/social/datos/`, motor 70/20/10 (`evolve-formats.mjs`, lunes). |
-| QA | `npm run check` (incluye `check-seo.mjs`), `qa:visual` (72/72 el 06/12), `qa:flujos` (8 recorridos en el celular), `security/gate.mjs`. |
+| QA | `npm run check` (incluye `check-seo.mjs`), `qa:visual` (80/80 el 06/12), `qa:flujos` (12 recorridos en el celular, incluido fotos-sin-repetir), `security/gate.mjs`. |
 
 ## 4. Consumo de Actions (aplicado el 06/12/2026)
 
@@ -129,7 +131,9 @@ IndexNow, reportes, deploy de Cloudflare en cada push, CI.
 - Agente `guardian-ux` (rutina 07:15 ART), `npm run qa:flujos` (8 recorridos en CI y en el robot), `docs/UX_UI.md`.
 - Barra fija en el celular en las fichas ("Mandar al grupo" y "Cómo llegar"), "← Volver" con filtros y scroll,
   filtros en la URL, estados vacíos con alternativas, contraste AA, redes en una fila de 5 botones.
-- Portada: tarjetas de "Esta semana" parejas, con mini placa de marca si no hay foto.
+- Portada: tarjetas de "Esta semana" parejas.
+- **Fotos 100% reales** en tarjetas y fichas (exacta o de referencia por categoría, sin repetir en pantalla): 68 fotos
+  nuevas de Commons en 5 bancos de referencia y flujo `fotos-sin-repetir` en `qa:flujos`.
 
 **Redes**
 - Nivel editorial: 6 formatos rotativos, voz adulta, 45 días sin repetir visuales, capa gráfica, subtítulos por palabra y LEARNINGS.
@@ -143,6 +147,10 @@ IndexNow, reportes, deploy de Cloudflare en cada push, CI.
   apertura confirmada en feriado y lluvia; piezas del lunes 7/12 rehechas.
 - **Cola de bajas** (`borrar.json`): se borró el after office del domingo 6/12 en IG, FB y Threads y pasó al
   miércoles 9/12 18:30.
+- Pieza de reemplazo del after office borrado (finde XL: Las Cuartetas el domingo; Parque Chas y Barrio Rawson el
+  lunes), salió en el turno de las 22:00.
+- **Listas de YouTube por serie**: el robot crea (o encuentra) Finde en CABA, Radar de Barrio y Sin Auto y suma cada
+  video a la de su serie (`listaYoutube` en `publish.mjs`; 50 unidades de cuota la primera vez, 1 después).
 - Robot guardián con reintentos ante los 429 de Cloudflare.
 - **Armonía de feed y coherencia de perfil** (22:45): familias de portada A (foto limpia) / B (placa tipográfica) / C
   (contraste) que se alternan en la grilla 3×N; guardia que re-estiliza la portada si repite familia, layout o color
