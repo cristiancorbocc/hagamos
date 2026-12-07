@@ -49,3 +49,13 @@ Fuentes: welcomeargentina.com/navarro dio 404; las notas de canal26 y lanacion a
 
 Candidatas: San Isidro, Escobar y Temaikèn, Azcuénaga, Villa Ruiz, Mercedes, San Andrés de Giles, Gualeguaychú, Baradero,
 Zárate, Magdalena y Punta Indio, Ranchos, Monte, Roque Pérez, Brandsen.
+
+## 2026-12-07
+
+Sumada: Dolores y su parque termal (217 km, 153 min OSRM, banda `finde`; Nominatim -36.31536, -57.67554). Fuente abierta: dolores.gob.ar/turismo (Parque Termal, fiestas, plazas, museos; sin horarios ni precios).
+
+Re-verificadas: Pilar (pilaradiario: reserva abre todos los días 9 a puesta del sol, aves y caminatas gratis; la fuente no menciona senderos, se sacó del texto) y Luján (el ámbito abre pero solo confirma la Basílica; NO confirma Complejo Udaondo, costanera ni botes; lujan.gob.ar/turismo da 404 y argentina.gob.ar museo 404). Luján queda con `verified` 04/12 y pendiente: buscar fuente que confirme el museo y la costanera, o suavizar.
+
+Fuentes: dolores.gob.ar abre bien; ramallo.gob.ar/turismo abre pero dice "muy pronto" (sin contenido); turismo.gba.gob.ar dio 503.
+
+Candidatas: Ramallo (218 km, 141 min; falta fuente con contenido), Magdalena, Ranchos, Roque Pérez, Brandsen, Zárate.
