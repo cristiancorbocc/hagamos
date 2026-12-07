@@ -16,6 +16,10 @@
 
 ## Armonía de feed y coherencia de perfil (06/12/2026, noche, pedido del dueño)
 
+- **Listas de YouTube automáticas** (dueño: "que las haga YouTube"): el robot crea las listas Finde en CABA, Radar de
+  Barrio y Sin Auto si faltan (públicas) y suma cada video a la de su serie. Cuota: +51 unidades por video. Las
+  destacadas de Instagram siguen a mano: la API de Meta no las permite.
+
 Dueño: "el perfil completo es nuestra vidriera editorial … no debe parecer una ensalada de contenido".
 - **Tres familias de portada** que se alternan: A foto limpia, B placa tipográfica (papel y naranja se turnan),
   C contraste. Ninguna pieza repite familia o densidad con la anterior, ni encuadre, layout o color dominante con las

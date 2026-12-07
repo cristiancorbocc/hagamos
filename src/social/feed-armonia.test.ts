@@ -246,3 +246,20 @@ describe('portada en el video y en el perfil', () => {
     expect(readFileSync('docs/IDENTIDAD_PERFILES_REDES.md', 'utf8')).toMatch(/chehagamos\.com/);
   });
 });
+
+describe('listas de YouTube por serie', () => {
+  it('cada serie del hilo tiene su lista con descripción y link al sitio, y cada video va a la de su serie', async () => {
+    // @ts-expect-error módulo .mjs sin tipos
+    const { listaYoutube, serieYoutube } = await import('../../scripts/social/publish.mjs');
+    for (const serie of ['finde-en-caba', 'radar-de-barrio', 'sin-auto']) {
+      const l = listaYoutube(serie);
+      expect(l?.titulo).toBeTruthy();
+      expect(l?.descripcion).toMatch(/chehagamos\.com/);
+      expect(l?.descripcion).not.toMatch(/\bapp\b|\$/i);
+    }
+    expect(listaYoutube('otra')).toBeNull();
+    expect(serieYoutube({ hilo: { serie: 'radar-de-barrio' } })).toBe('radar-de-barrio');
+    expect(serieYoutube({ formatoEditorial: 'micro-itinerario', date: '2026-12-09', publishAt: '12:30' })).toBe('sin-auto');
+    expect(serieYoutube({ date: '2026-12-12', publishAt: '12:30' })).toBe('finde-en-caba');
+  });
+});

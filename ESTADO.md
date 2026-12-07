@@ -92,7 +92,7 @@ Horas de Buenos Aires (UTC−3).
 
 - 👤 Dueño (perfil, una vez): subir `public/marca/perfil/avatar.png` como foto de perfil en las 5 redes, copiar las
   bios de `docs/IDENTIDAD_PERFILES_REDES.md` §1, crear las 4 destacadas de Instagram con sus portadas, los banners de
-  YouTube y Facebook, y las 3 listas de YouTube (Finde en CABA, Radar de Barrio, Sin Auto).
+  YouTube y Facebook. Las 3 listas de YouTube las crea y llena el robot solo (06/12, dueño).
 - 08/12: primera corrida con portada antepuesta en Actions (ffmpeg de Ubuntu): mirar que el video del 08/12 arranque
   con la portada y que el reel de IG tome `cover_url`. Si YouTube rechaza `thumbnails.set` (canal sin verificar), queda
   el aviso en el reporte.

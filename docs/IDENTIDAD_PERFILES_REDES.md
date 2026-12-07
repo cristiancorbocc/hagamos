@@ -52,7 +52,9 @@ Van en este orden, con el mismo fondo noche y el filete naranja de la grilla:
 Por la API no se pueden armar destacadas: el robot publica las historias y el dueño las suma a la destacada que
 corresponde (👤 una vez por semana, 2 minutos).
 
-En YouTube, el equivalente son 3 listas: **Finde en CABA**, **Radar de Barrio** y **Sin Auto** (👤 crearlas una vez).
+En YouTube, el equivalente son 3 listas: **Finde en CABA**, **Radar de Barrio** y **Sin Auto**. Las crea y llena el
+robot (dueño, 06/12/2026: "que las haga YouTube"): `publish.mjs` busca la lista de la serie en el canal, la crea
+pública si falta y suma cada video subido a la suya. Si falla, el video queda publicado igual y sale el aviso.
 
 ## 2. Grilla 3×N: familias de portada
 

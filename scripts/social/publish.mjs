@@ -19,7 +19,7 @@ import { existsSync, mkdirSync, readdirSync, readFileSync, writeFileSync } from 
 import { queueStems, validatePost, validateReply } from './validate.mjs';
 import { postCredits, withPlayedMusic } from './musica.mjs';
 import { youtubeText } from './captions.mjs';
-import { FEED_DESDE, anotarSecuencia, hiloDe } from './feed-armonia.mjs';
+import { FEED_DESDE, SERIES, anotarSecuencia, hiloDe, serieDe } from './feed-armonia.mjs';
 import { qualityProblems } from './calidad.mjs';
 import { registrar as registrarVisuales } from './visual-history.mjs';
 import { anotarHistorial, goesToThreads, leerAgenda, vigencia, leerHistorial, mostrarPrueba, prepararThreads, publicarThreads, thBorrar, thMode, thReady, thRefreshIfOld } from './threads.mjs';
@@ -447,6 +447,44 @@ async function ytThumbnail(videoId, file, token) {
   }
 }
 
+/** Listas de YouTube, una por serie del hilo del día (dueño, 06/12/2026: "que las haga YouTube"): el robot las crea si
+ *  faltan y suma cada video a la de su serie. */
+const DESCRIPCION_LISTA = {
+  'finde-en-caba': 'Planes para el finde y los feriados en Buenos Aires, curados y verificados. Más en chehagamos.com',
+  'radar-de-barrio': 'Un barrio de Buenos Aires por vez: qué hacer cerca, curado y verificado. Más en chehagamos.com',
+  'sin-auto': 'Recorridos a pie por los barrios de Buenos Aires, sin auto. Más en chehagamos.com',
+};
+/** Título y descripción de la lista de una serie (null si la serie no existe). */
+export function listaYoutube(serie) {
+  return SERIES[serie] ? { titulo: SERIES[serie], descripcion: DESCRIPCION_LISTA[serie] } : null;
+}
+/** Serie de la pieza para YouTube: la del hilo, si ya se calculó; si no, la de la pieza. */
+export const serieYoutube = (post) => post.hilo?.serie ?? serieDe(post);
+
+/** Id de la lista de la serie: la busca en el canal (1 unidad) y, si no está, la crea pública (50 unidades). */
+async function ytLista(serie, token) {
+  const lista = listaYoutube(serie);
+  if (!lista) return null;
+  const { items = [] } = await api(`${YT}/youtube/v3/playlists?part=snippet&mine=true&maxResults=50`, { token });
+  const ya = items.find((it) => it.snippet?.title === lista.titulo);
+  if (ya) return ya.id;
+  const nueva = await api(`${YT}/youtube/v3/playlists?part=snippet,status`, {
+    method: 'POST',
+    token,
+    json: { snippet: { title: lista.titulo, description: lista.descripcion, defaultLanguage: 'es-419' }, status: { privacyStatus: 'public' } },
+  });
+  return nueva.id;
+}
+
+/** Suma el video a la lista de su serie (50 unidades). Devuelve el título de la lista. */
+async function ytSumarALista(post, videoId, token) {
+  const serie = serieYoutube(post);
+  const playlistId = await ytLista(serie, token);
+  if (!playlistId) return null;
+  await api(`${YT}/youtube/v3/playlistItems?part=snippet`, { method: 'POST', token, json: { snippet: { playlistId, resourceId: { kind: 'youtube#video', videoId } } } });
+  return SERIES[serie];
+}
+
 /** Subida reanudable (2 pedidos): primero los datos, después el archivo entero. Cuesta 1600 de las 10.000 unidades diarias. */
 async function ytUpload(post, videoFile, token) {
   const bytes = readFileSync(videoFile);
@@ -471,7 +509,8 @@ async function ytUpload(post, videoFile, token) {
   return { id: data.id, url: `https://www.youtube.com/shorts/${data.id}`, privacy, requested, locked: privacy !== requested, at: new Date().toISOString() };
 }
 
-/** Subidas por día: la cuota gratis es de 10.000 unidades y cada video cuesta 1.600; 5 deja margen para los datos.
+/** Subidas por día: la cuota gratis es de 10.000 unidades y cada video cuesta 1.600 (+50 la miniatura y +51 la lista);
+ * 5 deja margen para los datos.
  * Son las 5 de ayer con más interacción en las otras redes (rankForYoutube). */
 export const YT_DAILY = 5;
 export const YT_PICKS = 'content/social/youtube-elegidas.json';
@@ -816,6 +855,8 @@ export async function main() {
         // Miniatura oficial (la portada de la grilla maestra). Pide canal verificado: si YouTube la rechaza, sigue igual.
         const portadaYt = `public/redes/p/${next.stem}/portada.jpg`;
         if (existsSync(portadaYt)) up.portada = await ytThumbnail(up.id, portadaYt, ytTok).then(() => true).catch((e) => (report.push(`YouTube: miniatura no aplicada (${e.message})`), false));
+        // Lista de su serie (Finde en CABA, Radar de Barrio o Sin Auto). Si falla, el video ya está publicado igual.
+        up.lista = await ytSumarALista(post, up.id, ytTok).catch((e) => (report.push(`YouTube: no se sumó a la lista (${e.message})`), null));
         state.ytDay.count++;
         state.ytLocked = up.locked;
         const pubPath = `content/social/publicado/${next.stem}.json`;
