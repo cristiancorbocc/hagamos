@@ -1,5 +1,5 @@
 {
-  "fetchedAt": "2026-12-07T01:13:47.888Z",
+  "fetchedAt": "2026-12-07T02:33:17.254Z",
   "account": {
     "id": "17841440453287173",
     "followers_count": 8,
@@ -16,8 +16,8 @@
       "permalink": "https://www.instagram.com/reel/DgoM2kJSMKa/",
       "timestamp": "2026-12-07T01:01:33+0000",
       "insights": {
-        "reach": 0,
-        "views": 0,
+        "reach": 55,
+        "views": 77,
         "saved": 0,
         "shares": 0,
         "total_interactions": 0
@@ -27,16 +27,16 @@
       "id": "17905164960608899",
       "caption": "Salí sin ir a un bar: 4 planes de Buenos Aires para esta semana.\n\n💃 Peña de la Casa de la Cultura, Monserrat: folklore gratis, con clase de pasos y música en v",
       "comments_count": 0,
-      "like_count": 0,
+      "like_count": 1,
       "media_type": "VIDEO",
       "permalink": "https://www.instagram.com/reel/DgoMmE_pdfy/",
       "timestamp": "2026-12-07T00:59:32+0000",
       "insights": {
-        "reach": 0,
-        "views": 0,
+        "reach": 119,
+        "views": 131,
         "saved": 0,
         "shares": 0,
-        "total_interactions": 0
+        "total_interactions": 1
       }
     },
     {
@@ -64,8 +64,8 @@
       "permalink": "https://www.instagram.com/reel/Dgntrm3hYvH/",
       "timestamp": "2026-12-06T20:29:25+0000",
       "insights": {
-        "reach": 58,
-        "views": 65,
+        "reach": 63,
+        "views": 72,
         "saved": 0,
         "shares": 0,
         "total_interactions": 0
@@ -80,7 +80,7 @@
       "permalink": "https://www.instagram.com/reel/Dgnf9JeBlP2/",
       "timestamp": "2026-12-06T18:29:28+0000",
       "insights": {
-        "reach": 101,
+        "reach": 102,
         "views": 112,
         "saved": 0,
         "shares": 0,
@@ -96,8 +96,8 @@
       "permalink": "https://www.instagram.com/reel/DgnLWrgi05o/",
       "timestamp": "2026-12-06T15:29:24+0000",
       "insights": {
-        "reach": 77,
-        "views": 84,
+        "reach": 80,
+        "views": 86,
         "saved": 0,
         "shares": 0,
         "total_interactions": 2
@@ -112,8 +112,8 @@
       "permalink": "https://www.instagram.com/reel/Dgm-rxehz_a/",
       "timestamp": "2026-12-06T13:38:44+0000",
       "insights": {
-        "reach": 65,
-        "views": 68,
+        "reach": 66,
+        "views": 69,
         "saved": 0,
         "shares": 0,
         "total_interactions": 0
@@ -128,8 +128,8 @@
       "permalink": "https://www.instagram.com/reel/Dgm-ciQh8Rc/",
       "timestamp": "2026-12-06T13:36:49+0000",
       "insights": {
-        "reach": 13,
-        "views": 16,
+        "reach": 43,
+        "views": 44,
         "saved": 0,
         "shares": 0,
         "total_interactions": 0
@@ -160,7 +160,7 @@
       "permalink": "https://www.instagram.com/reel/DgldepVzXBC/",
       "timestamp": "2026-12-05T23:29:20+0000",
       "insights": {
-        "reach": 101,
+        "reach": 102,
         "views": 119,
         "saved": 0,
         "shares": 0,

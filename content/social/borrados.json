@@ -3,5 +3,37 @@
     "network": "facebook",
     "id": "1691361412564911",
     "at": "2026-12-03T17:09:01.895Z"
+  },
+  {
+    "network": "instagram",
+    "id": "18091823966303550",
+    "stem": "2026-12-06-8",
+    "motivo": "dueño 06/12: after office del lunes publicado el domingo víspera de finde XL (lunes 7 no laborable, martes 8 feriado)",
+    "at": "2026-12-07T02:33:17.286Z",
+    "noBorrado": "Unsupported delete request. Object with ID '18091823966303550' does not exist, cannot be loaded due to missing permissions, or does not support this operation. Please read the Graph API documentation "
+  },
+  {
+    "network": "instagram",
+    "id": "18118576586028153",
+    "stem": "2026-12-06-8",
+    "motivo": "historia de la misma pieza",
+    "at": "2026-12-07T02:33:17.452Z",
+    "noBorrado": "Unsupported delete request. Object with ID '18118576586028153' does not exist, cannot be loaded due to missing permissions, or does not support this operation. Please read the Graph API documentation "
+  },
+  {
+    "network": "facebook",
+    "id": "1468784441446568",
+    "stem": "2026-12-06-8",
+    "motivo": "dueño 06/12: after office del lunes publicado el domingo víspera de finde XL",
+    "at": "2026-12-07T02:33:18.281Z",
+    "noBorrado": "Unsupported delete request. Object with ID '1468784441446568' does not exist, cannot be loaded due to missing permissions, or does not support this operation. Please read the Graph API documentation a"
+  },
+  {
+    "network": "threads",
+    "id": "18122316719091999",
+    "stem": "2026-12-06-8",
+    "motivo": "dueño 06/12: after office del lunes publicado el domingo víspera de finde XL",
+    "at": "2026-12-07T02:33:18.907Z",
+    "noBorrado": "Application does not have permission for this action"
   }
 ]
