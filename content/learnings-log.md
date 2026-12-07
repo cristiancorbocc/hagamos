@@ -51,3 +51,11 @@ Formato: `- AAAA-MM-DD · agente · aprendizaje (dato que lo respalda) → qué 
   fuente de apertura (`abreFeriado`).
 
 - 07/12/2026 · revisión rotativa lote 1 (10 lugares): verificados en turismo.buenosaires.gob.ar y fuentes oficiales; Esquina Homero Manzi tuvo nota de mayo 2026 sobre riesgo de cierre por juicio laboral, sin confirmación de cierre: queda con aviso.
+
+## 2026-12-07 · Redes: benchmark de ganchos (3 reels de referencia del dueño, skill `watch`)
+- Ellos abren con un golpe de 2 a 5 palabras en pantalla y en voz desde el segundo 0 ("reacción" o contradicción), y
+  recién después la promesa. Nuestro gancho de voz pide 8 a 14 palabras en un solo bloque: llega tarde.
+- Su voz humana se mueve ~15-19 semitonos en los primeros 3 s; Elena (edge-tts, reel aprobado) se mueve ~8. Medido
+  a mano con autocorrelación sobre el audio (aproximado: la música de fondo ensucia).
+- Narrativa: golpe → contraste con un dato concreto → cómo se resuelve → prueba → llamado a la web. Dos voces que se
+  turnan dan energía. Ojo: la pieza 2026-12-06-9 salió sin voz (`voz` no estaba en la cola).
