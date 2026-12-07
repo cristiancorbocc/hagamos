@@ -28,5 +28,15 @@
     "mode": "text",
     "clave": "url:/lugares/paseo-de-la-costa-vicente-lopez",
     "at": "2026-12-07T18:31:21.308Z"
+  },
+  "youtube": {
+    "id": "K_CCaYVfA-Y",
+    "url": "https://www.youtube.com/shorts/K_CCaYVfA-Y",
+    "privacy": "public",
+    "requested": "public",
+    "locked": false,
+    "at": "2026-12-07T23:43:56.795Z",
+    "portada": false,
+    "lista": null
   }
 }
