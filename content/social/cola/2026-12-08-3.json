@@ -1,0 +1,156 @@
+{
+  "date": "2026-12-08",
+  "publishAt": "08:00",
+  "pillar": "Plan para hoy",
+  "estilo": "foto",
+  "link": "https://www.chehagamos.com/lugares/san-isidro",
+  "barrio": "San Isidro",
+  "formatoEditorial": "anti-plan",
+  "motor": {
+    "modo": "exploracion"
+  },
+  "sources": [
+    "src/places/places.ts#san-isidro",
+    "src/places/places.ts#parque-avellaneda",
+    "src/places/places.ts#republica-de-los-ninos",
+    "src/places/details.ts#republica-de-los-ninos",
+    "src/places/details.ts#parque-avellaneda",
+    "src/places/details.ts#republica-de-los-ninos"
+  ],
+  "contexto": {
+    "dia_semana": "martes",
+    "franja": "mañana",
+    "es_feriado": true,
+    "vispera_feriado": false,
+    "finde_largo": true,
+    "finde_xl": true,
+    "dias_libres_restantes": 0,
+    "after_office_ok": false,
+    "clima_caba": null,
+    "mood_calendario": "finde-xl",
+    "angulo": "Último día del finde XL: mañana se vuelve a trabajar. Plan tranquilo, de día y cerca, para cerrar el finde sin trasnochar.",
+    "serie": "finde-en-caba"
+  },
+  "portada": {
+    "familia": "C",
+    "variante": "contraste-noche"
+  },
+  "experimento": {
+    "hipotesis": "Un anti-plan para el último día del finde XL (qué evitar y tres salidas de día) engancha más que una lista de lugares sin criterio.",
+    "cambio": "Formato anti-plan en exploración: gancho de pérdida (\"si hoy te quedás en casa, perdiste\") y un \"evitar\" por parada, a las 08:00"
+  },
+  "slides": [
+    {
+      "kind": "cover",
+      "title": "Si hoy te quedás en casa, perdiste",
+      "subtitle": "3 salidas de día para cerrar el finde XL",
+      "photo": "/lugares/san-isidro.webp",
+      "credit": "Foto: Carolina Martello / Wikimedia Commons (CC BY-SA 4.0)"
+    },
+    {
+      "kind": "closing",
+      "title": "Escapate a uno de estos",
+      "subtitle": "Más salidas en chehagamos.com"
+    }
+  ],
+  "remotion": {
+    "plantilla": "lista",
+    "formato": "anti-plan",
+    "look": {
+      "paleta": "naranja",
+      "titulo": "bloque",
+      "transicion": "flash"
+    },
+    "gancho": {
+      "etiqueta": "Último día del finde",
+      "lineas": [
+        "Cortá la rutina:",
+        "si hoy te quedás",
+        "en casa, perdiste"
+      ],
+      "remate": [
+        "Escapate a uno",
+        "de estos tres"
+      ],
+      "fotos": []
+    },
+    "paradas": [
+      {
+        "antes": "Catedral neogótica y casonas:",
+        "nombre": "Casco de San Isidro",
+        "barrio": "San Isidro",
+        "lugar": "san-isidro",
+        "fotos": [
+          {
+            "id": "san-isidro",
+            "foco": "50% 50%"
+          }
+        ],
+        "porque": "Un casco del norte",
+        "evitar": "Ir sin mirar el clima"
+      },
+      {
+        "antes": "Casona histórica y mucho verde:",
+        "nombre": "Parque Avellaneda",
+        "barrio": "Parque Avellaneda",
+        "lugar": "parque-avellaneda",
+        "fotos": [
+          {
+            "id": "parque-avellaneda",
+            "foco": "50% 50%"
+          }
+        ],
+        "porque": "Un parque grande del oeste",
+        "evitar": "Ir sin mirar el clima"
+      },
+      {
+        "antes": "Una ciudad a escala de chicos:",
+        "nombre": "República de los Niños",
+        "barrio": "Gonnet",
+        "lugar": "republica-de-los-ninos",
+        "fotos": [
+          {
+            "id": "republica-de-los-ninos",
+            "foco": "50% 50%"
+          }
+        ],
+        "porque": "Lago y mucho verde, en tren",
+        "evitar": "Ir sin mate ni algo para picnic"
+      }
+    ],
+    "cierre": {
+      "lineas": [
+        "Mandáselo",
+        "a tu grupo"
+      ],
+      "sitio": "chehagamos.com"
+    }
+  },
+  "instagram": {
+    "format": "reel",
+    "caption": "Si hoy, último día del finde XL, te quedás en casa, perdiste. 3 salidas de día para cerrar sin trasnochar:\n\nCasco de San Isidro: catedral neogótica y casonas\nParque Avellaneda: casona y mucho verde\nRepública de los Niños: una ciudad a escala de los chicos, con lago\n\nConfirmá en la fuente qué abre hoy. Guardalo y mandáselo al grupo.\n\nMás en chehagamos.com (link en la bio).\n\n#buenosaires #feriado #findelargo #quehacerenbuenosaires",
+    "alt": [
+      "Catedral de San Isidro, con el título: Si hoy te quedás en casa, perdiste.",
+      "Cierre: escapate a uno de estos. Más salidas en chehagamos.com."
+    ]
+  },
+  "tiktok": {
+    "format": "video",
+    "title": "Qué hacer hoy feriado 8/12 cerca de Buenos Aires: 3 salidas de día",
+    "caption": "Último día del finde XL: Casco de San Isidro, Parque Avellaneda y República de los Niños. Si te quedás en casa, perdiste. Guardalo. Más en chehagamos.com #buenosaires #feriado #quehacerenbuenosaires"
+  },
+  "youtube": {
+    "title": "Qué hacer el feriado del 8 de diciembre cerca de Buenos Aires: 3 salidas #Shorts",
+    "description": "Tres salidas de día para el feriado del 8 de diciembre: el casco histórico de San Isidro, el Parque Avellaneda y la República de los Niños. Más: https://www.chehagamos.com/lugares/san-isidro\n\n#buenosaires #feriado"
+  },
+  "facebook": {
+    "text": "Último día del finde XL: si hoy te quedás en casa, perdiste. 3 salidas de día: el casco histórico de San Isidro, el Parque Avellaneda y la República de los Niños. Confirmá en la fuente qué abre hoy. Mandáselo al grupo. Más: https://www.chehagamos.com/lugares/san-isidro"
+  },
+  "hilo": {
+    "serie": "finde-en-caba",
+    "nombre": "Finde en CABA",
+    "posicion": 1,
+    "total": 1,
+    "rol": "abre"
+  }
+}
