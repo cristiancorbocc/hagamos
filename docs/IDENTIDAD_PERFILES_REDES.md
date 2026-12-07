@@ -1,0 +1,146 @@
+# Identidad de perfiles y armonía de feed — Che, hagamos
+
+Decisión del dueño, 06/12/2026: "el perfil completo es nuestra vidriera editorial". Quien entra a `@chehagamos` en
+Instagram, TikTok, YouTube, Facebook o Threads tiene que ver **una sola marca**:
+
+- una grilla armónica, no una "ensalada de contenido";
+- piezas que se hablan entre sí, no planes sueltos.
+
+Esta guía es la referencia para las 5 redes. El código está en `scripts/social/feed-armonia.mjs`, `portada.mjs` y
+`perfil-assets.mjs`, y lo controla `src/social/feed-armonia.test.ts`.
+
+## 1. Lo que ve la gente al entrar al perfil (👤 lo carga el dueño, una sola vez)
+
+Cambiar foto, bio, link, destacadas o banners es un cambio de cuenta: lo hace el dueño desde cada red. Los archivos
+están listos en `public/marca/perfil/`:
+
+| Archivo | Para qué |
+|---|---|
+| `avatar.png` (1080×1080) | Foto de perfil **única** en las 5 redes: el globo de diálogo del sitio, tinta sobre naranja |
+| `destacada-*.png` (1080×1920) | Portadas de las historias destacadas de Instagram (y de Facebook, si se usan) |
+| `banner-youtube.png` (2560×1440) | Banner del canal; todo el contenido queda dentro de la zona segura de 1546×423 |
+| `banner-facebook.png` (1640×624) | Portada de la página; todo el contenido queda en la franja central que se ve en el celular |
+
+Si hay que regenerarlos (por ejemplo, cambia la marca): `node scripts/social/perfil-assets.mjs`.
+
+### Nombre, bio y link
+
+La promesa es la misma en todas las redes: **qué hacer hoy en Buenos Aires, curado y verificado**, y la salida se
+resuelve en el sitio. Va en dos líneas, sin "app" y sin precios.
+
+| Red | Nombre visible | Bio (2 líneas) | Link |
+|---|---|---|---|
+| Instagram | Che, hagamos · Qué hacer en BA | Qué hacer hoy en Buenos Aires, curado y verificado. / Planes por barrio, gratis y escapadas → chehagamos.com | `https://www.chehagamos.com/?utm_source=instagram&utm_medium=bio` |
+| TikTok | Che, hagamos | Qué hacer hoy en BA, curado y verificado. / Planes y escapadas en chehagamos.com | `https://www.chehagamos.com/?utm_source=tiktok&utm_medium=bio` |
+| YouTube | Che, hagamos | Qué hacer hoy en Buenos Aires, curado y verificado. / Planes por barrio, gratis y escapadas: chehagamos.com | Link del canal: `https://www.chehagamos.com/?utm_source=youtube&utm_medium=canal` |
+| Facebook | Che, hagamos | Qué hacer hoy en Buenos Aires, curado y verificado. / Planes por barrio, gratis y escapadas en chehagamos.com | Sitio web de la página: `https://www.chehagamos.com/?utm_source=facebook&utm_medium=pagina` |
+| Threads | (toma el de Instagram) | Bitácora diaria de planes en Buenos Aires. / Lo que mostramos en video, en texto y con link: chehagamos.com | `https://www.chehagamos.com/?utm_source=threads&utm_medium=bio` |
+
+Límites: la bio de Instagram y de Threads llega a 150 caracteres y la de TikTok a 80; las de arriba entran.
+
+### Historias destacadas
+
+Van en este orden, con el mismo fondo noche y el filete naranja de la grilla:
+
+| Destacada | Portada | Qué se guarda |
+|---|---|---|
+| Hoy / Finde | `destacada-hoy-finde.png` ("Hoy") | Las historias de la semana en curso (se renueva cada lunes) |
+| Gratis | `destacada-gratis.png` ("Gratis") | Planes que la fuente marca como gratis |
+| Escapadas | `destacada-escapadas.png` ("4 h") | Escapadas a 4 h en auto como máximo, la misma regla que `/escapadas` |
+| Barrios | `destacada-barrios.png` ("48") | Las series Radar de Barrio y Sin Auto (los 48 barrios de la Ciudad) |
+
+Por la API no se pueden armar destacadas: el robot publica las historias y el dueño las suma a la destacada que
+corresponde (👤 una vez por semana, 2 minutos).
+
+En YouTube, el equivalente son 3 listas: **Finde en CABA**, **Radar de Barrio** y **Sin Auto** (👤 crearlas una vez).
+
+## 2. Grilla 3×N: familias de portada
+
+Cada pieza sale con una de tres familias visuales (`feed-armonia.mjs`):
+
+| Familia | Qué es | Densidad | Encuadre | Variantes (color dominante) |
+|---|---|---|---|---|
+| **A · Foto limpia** | La foto o el video manda; texto abajo, sobre un velo noche | baja | foto a sangre | `foto-velo` (foto) |
+| **B · Placa tipográfica** | Curaduría de marca sobre la paleta base; gancho grande | alta | tipográfico | `tipo-papel` (papel) y `tipo-naranja` (naranja), que se turnan |
+| **C · Plan de contraste** | Escapada, agenda o duelo: foto arriba y bloque noche con badge sol | media | dividido | `contraste-noche` (noche) |
+
+### Regla de la grilla
+
+Ninguna pieza repite con la anterior la familia ni la densidad. Con las 2 anteriores tampoco repite encuadre, layout
+(variante) ni color dominante. El resultado: **en cualquier fila de 3 del perfil hay una A, una B y una C**, sin
+importar dónde corte la fila.
+
+### Cómo se cumple sola
+
+1. `formatos-editoriales.mjs` (grilla 70/20/10) le baja el peso a los formatos de la familia de los 2 turnos
+   anteriores. Cada formato del registro declara `familia_visual`.
+2. `seleccionar.mjs <fecha>` da por turno la `"portada"` planificada (familia y variante), que se copia en la pieza
+   igual que `"contexto"`.
+3. **Guardia de armonía:**
+   - `render.mjs` la corre antes de dibujar y `validate.mjs <fecha> --armonizar` antes de validar;
+   - mira la secuencia real del perfil: lo publicado en `content/social/feed_secuencia.json` y lo planificado en la cola;
+   - si la pieza rompe la regla, **re-estiliza la portada** (y, en un carrusel, el `estilo` de las placas, porque la
+     primera placa es la portada en la grilla). Nunca frena una pieza por esto.
+4. `publish.mjs` anota cada pieza publicada en `feed_secuencia.json`, así la armonía sigue entre días distintos.
+5. `evolve-formats.mjs` (los lunes) informa el reparto A/B/C de la semana y los quiebres. Si una familia quedó por
+   debajo del 20 %, el próximo formato de I+D va con esa `familia_visual`.
+
+## 3. Portada oficial: una grilla maestra para todo
+
+`portada.mjs` dibuja `public/redes/p/<stem>/portada.jpg` (1080×1920) con la misma grilla para todas las familias:
+
+- **Zona de texto:** entre y=420 e y=1360, y entre x=80 y x=880. Entra a la vez en la zona universal 9:16 de TikTok,
+  Reels y Shorts (arriba 290, abajo 560, izquierda 80, derecha 200) y en el recorte 3:4 de la grilla del perfil de
+  Instagram (y=240 a 1680).
+- **Línea de base común:** el gancho termina siempre en y=1360, en las tres familias, así la grilla queda alineada al
+  scrollear.
+- **Jerarquía:**
+  - etiqueta `BARRIO · MOMENTO` en Archivo 800 versalitas;
+  - gancho corto (6 palabras como máximo si se escribe `portada.gancho`; si no, la primera frase del gancho);
+  - pie fijo en y=1440: el logo a la izquierda y la serie a la derecha.
+- **Solo colores de marca:** naranja, noche, papel y sol (el sol solo en el badge de la familia C).
+
+Dónde se usa la portada:
+
+| Red | Cómo |
+|---|---|
+| Instagram (reel) | `cover_url` de la API |
+| Video (TikTok, Shorts, Reels de Facebook) | `video.mjs` la pone como **primer cuadro** del video (0,2 s; audio y subtítulos se corren lo mismo): ningún video arranca en un cuadro crudo |
+| TikTok (directo) | `video_cover_timestamp_ms` apunta a ese cuadro |
+| YouTube | `thumbnails.set` con la misma portada. Pide el canal verificado: si YouTube la rechaza, el video sale igual y queda el aviso |
+| Carrusel | La primera placa (`render.mjs`) usa el `estilo` de la familia: foto → A, papel/naranja → B, noche → C |
+
+En Remotion está la misma grilla: `remotion/src/grilla.ts` y la composición `Portada` (still), para previsualizar en
+el Studio. La que publica el robot la dibuja `portada.mjs` con sharp.
+
+## 4. Hilo narrativo: que los contenidos se hablen entre sí
+
+- **Series del día** (`contexto-temporal.mjs` → `"serie"` en el contexto):
+  - **Finde en CABA:** sábado, domingo, feriado, y viernes o víspera de feriado desde las 17:30;
+  - **Radar de Barrio:** días hábiles;
+  - **Sin Auto:** recorridos a pie de un barrio (micro-itinerario).
+- **Hilo** (`hiloDe`, calculado desde la cola, nunca inventado):
+  - cada pieza tiene una posición en su serie del día (`Finde en CABA · 3/5`) y un rol (abre, sigue o cierra);
+  - sigue: retoma la anterior de su serie ("Más temprano pasamos por Saavedra. Seguimos.");
+  - cierra: retoma la que abrió el día ("Para cerrar el plan que te pasamos hoy temprano en Saavedra:");
+  - la serie también sale en el pie de la portada.
+- **Threads = bitácora:**
+  - cada post arranca con la serie y la posición, y con la retoma real;
+  - lo arma `threadsText` desde la misma pieza que va en video a IG, TikTok y YouTube;
+  - el remate va siempre al sitio;
+  - al publicar, el hilo se recalcula: si algo de la mañana se bajó, no se lo nombra.
+- **En los copys de IG, TikTok, YouTube y Facebook:** el guionista puede retomar con `retomaTexto()`. `validate.mjs`
+  frena un copy que diga "lo de más temprano" si esa pieza no existe o es de otro barrio (verdad primero).
+
+## 5. Simulación y control
+
+- `node scripts/social/seleccionar.mjs --simular <AAAA-MM-DD>`:
+  - simula 8 turnos seguidos con el plan de portadas e hilo y dibuja las 8 portadas con lugares candidatos;
+  - deja la hoja del perfil (grilla 3×N, recorte 3:4, lo más nuevo arriba a la izquierda) en
+    `reports/feed-armonia/<fecha>/` (no va al repo);
+  - sale con error si algún turno rompe la armonía.
+- `node scripts/social/feed-armonia.mjs <AAAA-MM-DD>`: la secuencia real del feed desde esa fecha y sus quiebres.
+- `node scripts/social/portada.mjs <stem>`: guardia + portada de una pieza. `--hoja <stem>…` arma la hoja del perfil.
+
+Historia: el 06/12 la secuencia real del perfil tenía 22 quiebres en 35 piezas (casi todo familia A, foto con texto).
+La guardia rige desde la tanda del 08/12 (`FEED_DESDE`); lo ya armado hasta el 07/12 no se toca.

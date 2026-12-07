@@ -82,6 +82,7 @@ número 1 del mundo para Buenos Aires (best-in-class). HAGAMOS es nombre de trab
 | `scripts/social/video.mjs`, `render.mjs`, `sheet.mjs` | Video (ffmpeg/Remotion), placas y hoja de cuadros |
 | `scripts/social/validate.mjs`, `variedad.mjs`, `calidad.mjs` | Controles de cada publicación |
 | `scripts/social/seleccionar.mjs`, `contexto-temporal.mjs` | Contexto calendario de cada turno (feriados de `content/feriados-ar.json`, finde XL, after office, clima) y candidatos; `--simular <pieza>` |
+| `scripts/social/feed-armonia.mjs`, `portada.mjs` | Armonía de feed: familias de portada A/B/C, guardia, hilo del día y portada oficial; `seleccionar.mjs --simular <fecha>` simula 8 turnos |
 | `scripts/compose_track.py` | Música propia por síntesis (sin samples) |
 | `scripts/lib/media-safety.mjs` | Toda descarga de fotos/videos pasa por acá |
 
@@ -144,7 +145,7 @@ Node local en Windows: `C:\Users\ACER\.local\node`.
 | Principios y marca (manda sobre todo) | `docs/PRINCIPIOS.md`, skill `hagamos-brand`, `.agents/brand-profile.md` |
 | Contenido, lugares y blog | skills `hagamos-content`, `hagamos-lugares`, `geo-aeo-architect`; `docs/PLAN_BLOG.md`, `docs/FUENTES.md` |
 | SEO / GEO (corre solo, diario) | `docs/SEO_GEO.md`; skills `hagamos-seo-geo`, `seo-audit`, `schema`, `ai-seo`; `content/seo/prioridades.md` |
-| Redes | `docs/REDES_PLAYBOOK.md`, `.claude/commands/social-8x4.md`, skill `hagamos-redes-calidad` |
+| Redes | `docs/REDES_PLAYBOOK.md`, `.claude/commands/social-8x4.md`, skill `hagamos-redes-calidad`; perfil y armonía de feed: `docs/IDENTIDAD_PERFILES_REDES.md` |
 | UX/UI y código | `docs/UX_UI.md` (agente `guardian-ux`), skills `hagamos-ux-ui`, `web-dev`, `hagamos-engineering`, `hagamos-qa`; `impeccable` solo para mejoras visuales |
 | Agentes, rutinas y horarios | `docs/AGENTES.md`, `ESTADO.md` |
 | Motor de crecimiento | skill `daily-product-growth-engine` (`/mejora-diaria`), `context/product-roadmap-log.md` |

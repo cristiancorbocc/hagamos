@@ -47,7 +47,7 @@ export async function text(str, { size, weight = 800, color = INK, width = W - P
   }
 }
 
-function wordmarkSvg(width, { ink, accent }) {
+export function wordmarkSvg(width, { ink, accent }) {
   const scale = width / WM.w;
   return Buffer.from(
     `<svg xmlns="http://www.w3.org/2000/svg" width="${Math.round(width)}" height="${Math.round(WM.h * scale)}" viewBox="0 0 ${WM.w} ${WM.h}"><path fill="${accent}" d="${WM.che}"/><path fill="${ink}" d="${WM.rest}"/></svg>`,
@@ -324,9 +324,22 @@ async function cli() {
   // AAAA-MM-DD (publicación principal) o AAAA-MM-DD-N (las otras del día).
   const stem = process.argv[2];
   if (!/^\d{4}-\d{2}-\d{2}(-[2-9])?$/.test(stem ?? '')) throw new Error('Uso: node scripts/social/render.mjs AAAA-MM-DD[-N]');
-  const post = JSON.parse(readFileSync(`content/social/cola/${stem}.json`, 'utf8'));
+  // Armonía de feed (dueño, 06/12/2026): antes de dibujar, la guardia mira las publicaciones anteriores del perfil y
+  // re-estiliza la portada (y el estilo de las placas) si repetiría familia, layout o color; deja la portada oficial
+  // public/redes/p/<stem>/portada.jpg (feed-armonia.mjs + portada.mjs).
+  const { guardiaArmonia } = await import('./feed-armonia.mjs');
+  const guardia = guardiaArmonia(JSON.parse(readFileSync(`content/social/cola/${stem}.json`, 'utf8')), stem);
+  if (guardia.cambios.length) {
+    writeFileSync(`content/social/cola/${stem}.json`, `${JSON.stringify(guardia.post, null, 2)}
+`);
+    console.log(`guardia de armonía: ${guardia.cambios.join(' · ')}`);
+  }
+  const post = guardia.post;
   const estilo = post.estilo ?? 'naranja';
   const files = await renderSlides(stem, post.slides, 'public/redes/p', { estilo });
+  // La portada va después de las placas (renderSlides vacía la carpeta).
+  const { hacerPortada } = await import('./portada.mjs');
+  files.push((await hacerPortada(stem)).file);
   // Historias de Instagram solo para las que van a Instagram en carrusel (si es reel, la historia es el mismo video).
   if (post.instagram && post.instagram.format !== 'reel') files.push(...(await renderStories(stem, post.slides)));
   // Cuadros del video animado (reel, historia y TikTok en video): verticales 9:16, sin logo, uno por paso.

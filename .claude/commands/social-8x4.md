@@ -52,6 +52,11 @@ Siempre en las 4 redes (y en Threads como texto con link, automático desde la m
   `"contexto"` del turno; hook, guion y los copys de las 5 redes se escriben desde su ángulo. Si `validate.mjs` frena
   por "contexto:", se reescribe (otro ángulo u otro lugar con apertura confirmada), nunca se fuerza. Regla completa en
   la skill `chehagamos-creative-director` ("Contexto calendario").
+- **Armonía de feed e hilo del día** (dueño, 06/12/2026; desde la tanda del 08/12): de `seleccionar.mjs` se copia
+  también `"portada"` (familia A/B/C y variante) en cada pieza; el hilo del día (serie, retomas) lo completa la guardia.
+  Después de escribir la cola: `node scripts/social/validate.mjs <fecha> --armonizar` y `node scripts/social/render.mjs <stem>`
+  (dibuja placas y la portada oficial `portada.jpg`, que va como cover del reel, primer cuadro del video y miniatura
+  de YouTube). Guía: `docs/IDENTIDAD_PERFILES_REDES.md`.
 - **Voz evolutiva** (dueño, 06/12/2026): el video aprobado es el estándar de todos los formatos. Corré
   `node scripts/social/voz-evolutiva.mjs <fecha>` y poné en cada pieza con voz `"voz": { "bloques", "cierre", "perfil" }`
   como lo da (cierres y perfiles de `content/social/voz_registro.json`; si falta, `video.mjs` elige igual). No escribas

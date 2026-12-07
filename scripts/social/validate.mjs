@@ -16,6 +16,7 @@ import { factualProblems, vozVsPlacaProblems } from './guion-verificado.mjs';
 import { repetidosProblems, todosLosUsos } from './visual-history.mjs';
 import { baEpoch, leerAgenda, threadsProblems, threadsText, vigencia } from './threads.mjs';
 import { calendarioProblems } from './contexto-temporal.mjs';
+import { FEED_DESDE, guardiaArmonia, hiloProblems, portadaProblems } from './feed-armonia.mjs';
 
 const APP = /\bapps?\b/i; // somos un sitio web, nunca “app”
 // Turnos (hora de Buenos Aires); coinciden con las corridas del robot (redes.yml). Hasta el 03/12/2026 eran 10:00, 12:30,
@@ -182,6 +183,12 @@ export function validatePost(p, ctx = {}) {
     if (APP.test(`${p.tiktok.title} ${p.tiktok.caption}`)) e.push('TikTok dice “app”');
     if ((p.tiktok.caption?.match(HASHTAG) ?? []).length > 5) e.push('más de 5 hashtags en TikTok');
   }
+  // Armonía de feed (dueño, 06/12/2026): la secuencia la arregla la guardia (re-estiliza la portada, no frena); acá solo
+  // se frena una "portada" mal armada y un copy que retoma "lo de más temprano" cuando eso no existe (verdad primero).
+  if ((p.date ?? '') >= FEED_DESDE) {
+    e.push(...portadaProblems(p));
+    e.push(...hiloProblems(p, ctx.stem ?? `${p.date}${SLOT_STEM[p.publishAt] ?? ''}`, ctx.colaCompleta));
+  }
   // Nivel editorial (dueño, 06/12/2026): formatos del registro vivo (motor 70/20/10), manual de voz y ningún visual
   // repetido en 45 días.
   if ((p.date ?? '') >= EDITORIAL_DESDE) e.push(...editorialProblems(p, ctx));
@@ -226,4 +233,32 @@ export function validateReply(r) {
   if (links.some((l) => !l.startsWith('https://www.chehagamos.com'))) e.push('solo links a chehagamos.com');
   if (/@\w/.test(r.text ?? '')) e.push('sin menciones a usuarios');
   return e;
+}
+
+// node scripts/social/validate.mjs <AAAA-MM-DD> [--armonizar]
+//   valida la cola del día; con --armonizar, antes pasa la guardia de armonía de feed y guarda lo que re-estilizó
+//   (después hay que volver a correr render.mjs de esa pieza para redibujar placas y portada).
+if (process.argv[1]?.endsWith('validate.mjs')) {
+  const { readdirSync, writeFileSync } = await import('node:fs');
+  const fecha = process.argv[2];
+  if (!/^\d{4}-\d{2}-\d{2}$/.test(fecha ?? '')) throw new Error('Uso: node scripts/social/validate.mjs <AAAA-MM-DD> [--armonizar]');
+  const dir = 'content/social/cola';
+  const stems = queueStems(readdirSync(dir), fecha).sort((a, b) => (JSON.parse(readFileSync(`${dir}/${a}.json`, 'utf8')).publishAt ?? '').localeCompare(JSON.parse(readFileSync(`${dir}/${b}.json`, 'utf8')).publishAt ?? ''));
+  let mal = 0;
+  for (const stem of stems) {
+    let post = JSON.parse(readFileSync(`${dir}/${stem}.json`, 'utf8'));
+    if (post.borrado) continue;
+    if (process.argv.includes('--armonizar')) {
+      const g = guardiaArmonia(post, stem);
+      if (g.cambios.length) {
+        writeFileSync(`${dir}/${stem}.json`, `${JSON.stringify(g.post, null, 2)}\n`);
+        console.log(`~ ${stem}: guardia de armonía: ${g.cambios.join(' · ')} (redibujar: node scripts/social/render.mjs ${stem})`);
+      }
+      post = g.post;
+    }
+    const e = validatePost(post, { stem });
+    if (e.length) mal++;
+    console.log(e.length ? [`✗ ${stem}`, ...e.map((x) => `  - ${x}`)].join('\n') : `✓ ${stem}`);
+  }
+  process.exit(mal ? 1 : 0);
 }

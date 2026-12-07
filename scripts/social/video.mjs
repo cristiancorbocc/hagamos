@@ -10,7 +10,7 @@
 //   node scripts/social/video.mjs AAAA-MM-DD   → public/redes/v/AAAA-MM-DD.mp4
 // Los videos de más de 10 días se borran (ya se publicaron; no tiene sentido servirlos).
 import { execFileSync } from 'node:child_process';
-import { existsSync, mkdirSync, readFileSync, readdirSync, rmSync, statSync, writeFileSync } from 'node:fs';
+import { existsSync, mkdirSync, readFileSync, readdirSync, renameSync, rmSync, statSync, writeFileSync } from 'node:fs';
 import { VIDEO_QUALITY, videoProblems } from './calidad.mjs';
 import { queueStems } from './validate.mjs';
 import { LOCAL, chooseMusic, musicHistory } from './musica.mjs';
@@ -319,6 +319,18 @@ export function makeVideo(date, root = 'public', music = undefined) {
     args = videoArgs(images, out, images.map((_, i) => slideSeconds(slides[i])), track, mix);
   }
   if (args) execFileSync('ffmpeg', args, { stdio: ['ignore', 'ignore', 'inherit'] });
+  // Portada oficial como primer cuadro (dueño, 06/12/2026: armonía del perfil): TikTok, Shorts y los Reels de Facebook
+  // toman la miniatura del arranque del video; así nunca arranca en un cuadro crudo. La dibuja render.mjs (portada.mjs).
+  const portada = `${base}/portada.jpg`;
+  const conPortada = existsSync(portada) && !date.startsWith('ejemplo-');
+  if (conPortada) {
+    const tmp = out.replace(/\.mp4$/, '.sin-portada.mp4');
+    rmSync(tmp, { force: true });
+    renameSync(out, tmp);
+    execFileSync('ffmpeg', portadaArgs(tmp, portada, out, { audio: tieneAudio(tmp) }), { stdio: ['ignore', 'ignore', 'inherit'] });
+    rmSync(tmp, { force: true });
+    if (existsSync(`${root}/redes/v/${date}.vtt`)) writeFileSync(`${root}/redes/v/${date}.vtt`, correrVtt(readFileSync(`${root}/redes/v/${date}.vtt`, 'utf8'), PORTADA_SEG));
+  }
   const mb = statSync(out).size / 1e6;
   // Cloudflare Pages no sirve archivos de más de 25 MiB.
   if (mb > 24) throw new Error(`El video pesa ${mb.toFixed(1)} MB (máximo 24)`);
@@ -330,6 +342,7 @@ export function makeVideo(date, root = 'public', music = undefined) {
     voz: vo ? vo.voz : null,
     ...(vo && vozElegida ? { vozCierre: vozElegida.cierre.id, vozPerfil: vozElegida.perfil.id } : {}),
     sfx: Boolean(mix.sfx) || Boolean(remotion),
+    portada: conPortada ? PORTADA_SEG : 0,
     ...(remotion ? { remotion: { plantilla: remotion.plantilla, look: remotion.look, fotos: remotion.fotos, bpm: remotion.musica.bpm } } : {}),
     at: new Date().toISOString(),
   };
@@ -342,6 +355,38 @@ export function makeVideo(date, root = 'public', music = undefined) {
   writeFileSync(out.replace(/\.mp4$/, '.calidad.json'), `${JSON.stringify({ ...stamp, ok: !problems.length, problems }, null, 2)}\n`);
   if (problems.length) throw new Error(`El video no pasa el control de calidad: ${problems.join('; ')}`);
   return out;
+}
+
+/** Segundos que dura la portada al principio del video (6 cuadros: se ve como miniatura, no como escena). */
+export const PORTADA_SEG = 0.2;
+
+/** Antepone la portada (1080×1920) al video y corre el audio lo mismo, sin cortar nada. */
+export function portadaArgs(video, portada, out, { audio = true } = {}) {
+  const ms = Math.round(PORTADA_SEG * 1000);
+  const v = `[0:v]scale=1080:1920:force_original_aspect_ratio=increase,crop=1080:1920,setsar=1,fps=${FPS},format=yuv420p[c];[1:v]scale=1080:1920,setsar=1,fps=${FPS},format=yuv420p[v];[c][v]concat=n=2:v=1:a=0[vo]`;
+  const a = audio ? `;[1:a]adelay=${ms}:all=1[ao]` : '';
+  return ['-y', '-loop', '1', '-framerate', String(FPS), '-t', String(PORTADA_SEG), '-i', portada, '-i', video, '-filter_complex', v + a, '-map', '[vo]', ...(audio ? ['-map', '[ao]'] : []), ...encode(out)];
+}
+
+/** ¿El video tiene pista de audio? */
+export function tieneAudio(file) {
+  try {
+    return execFileSync('ffprobe', ['-v', 'error', '-select_streams', 'a', '-show_entries', 'stream=index', '-of', 'csv=p=0', file], { encoding: 'utf8' }).trim().length > 0;
+  } catch {
+    return false;
+  }
+}
+
+/** Corre los tiempos de un .vtt (subtítulos de la voz) para que sigan en sincronía después de la portada. */
+export function correrVtt(vtt, seg) {
+  const t = (x) => {
+    const [h, m, s] = x.split(':');
+    const total = Math.max(0, Number(h) * 3600 + Number(m) * 60 + Number(s) + seg);
+    const hh = String(Math.floor(total / 3600)).padStart(2, '0');
+    const mm = String(Math.floor((total % 3600) / 60)).padStart(2, '0');
+    return `${hh}:${mm}:${(total % 60).toFixed(3).padStart(6, '0')}`;
+  };
+  return vtt.replace(/(\d{2}:\d{2}:\d{2}\.\d{3}) --> (\d{2}:\d{2}:\d{2}\.\d{3})/g, (_, a, b) => `${t(a)} --> ${t(b)}`);
 }
 
 /** Mide un video con ffprobe: ancho, alto, bitrate (bits/s) y duración (s). */

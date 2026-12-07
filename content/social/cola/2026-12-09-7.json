@@ -125,5 +125,16 @@
     "clima_caba": null,
     "mood_calendario": "semana",
     "angulo": "Día hábil: planes cortos después del trabajo (after office desde las 18) o algo distinto para cortar la semana."
+  },
+  "portada": {
+    "familia": "C",
+    "variante": "contraste-noche"
+  },
+  "hilo": {
+    "serie": "radar-de-barrio",
+    "nombre": "Radar de Barrio",
+    "posicion": 1,
+    "total": 1,
+    "rol": "abre"
   }
 }

@@ -1,5 +1,5 @@
 {
-  "_que_es": "Registro vivo de formatos editoriales de redes (motor evolutivo 70/20/10, dueño 06/12/2026). Lo lee scripts/social/formatos-editoriales.mjs (selector y validación), lo actualiza analyze-learnings.mjs (pruebas y score) y evolve-formats.mjs (graduación, archivo y formatos nuevos). Estados: ALWAYS_ON, TESTING, ARCHIVED. plantilla_remotion: lista, versus, foco, ruta o placas (carrusel).",
+  "_que_es": "Registro vivo de formatos editoriales de redes (motor evolutivo 70/20/10, dueño 06/12/2026). Lo lee scripts/social/formatos-editoriales.mjs (selector y validación), lo actualiza analyze-learnings.mjs (pruebas y score) y evolve-formats.mjs (graduación, archivo y formatos nuevos). Estados: ALWAYS_ON, TESTING, ARCHIVED. plantilla_remotion: lista, versus, foco, ruta o placas (carrusel). familia_visual: A (foto limpia), B (placa tipográfica) o C (contraste): la familia de portada que le sale natural (armonía de feed, feed-armonia.mjs).",
   "actualizado": "2026-12-06",
   "formatos": [
     {
@@ -14,6 +14,7 @@
       ],
       "pieza": "reel",
       "gancho": "contraste",
+      "familia_visual": "C",
       "ejemplo": "Mismo sábado, dos ciudades: Mataderos o Palermo.",
       "requisitos": {
         "barrio": false,
@@ -47,6 +48,7 @@
       ],
       "pieza": "carrusel",
       "gancho": "aversión a la pérdida",
+      "familia_visual": "B",
       "ejemplo": "Chacarita en 6 paradas. Guardalo antes de ir y no termines en la cuadra equivocada.",
       "requisitos": {
         "barrio": true,
@@ -81,6 +83,7 @@
       ],
       "pieza": "reel",
       "gancho": "brecha de curiosidad",
+      "familia_visual": "A",
       "ejemplo": "San Telmo de 17 a 22, en el orden que nadie hace.",
       "requisitos": {
         "barrio": true,
@@ -116,6 +119,7 @@
       ],
       "pieza": "reel",
       "gancho": "aversión a la pérdida",
+      "familia_visual": "B",
       "ejemplo": "Si vas a Caminito un domingo a las 15, perdiste. Tres esquinas de La Boca sin la fila.",
       "requisitos": {
         "barrio": true
@@ -146,6 +150,7 @@
       ],
       "pieza": "reel",
       "gancho": "brecha de curiosidad",
+      "familia_visual": "A",
       "ejemplo": "El Palacio Barolo tiene un faro. Casi nadie sube a la hora en que vale la pena.",
       "requisitos": {
         "barrio": true,
@@ -182,6 +187,7 @@
       ],
       "pieza": "reel",
       "gancho": "aversión a la pérdida",
+      "familia_visual": "B",
       "ejemplo": "34 °C a las 16. Tres lugares con sombra o aire de verdad, sin pagar entrada.",
       "requisitos": {
         "barrio": false

@@ -1,5 +1,22 @@
 # DECISIONS — MVP local HAGAMOS (2026-11-10)
 
+## Armonía de feed y coherencia de perfil (06/12/2026, noche, pedido del dueño)
+
+Dueño: "el perfil completo es nuestra vidriera editorial … no debe parecer una ensalada de contenido".
+- **Tres familias de portada** que se alternan: A foto limpia, B placa tipográfica (papel y naranja se turnan),
+  C contraste. Ninguna pieza repite familia o densidad con la anterior, ni encuadre, layout o color dominante con las
+  2 anteriores: en cualquier fila de 3 del perfil hay una de cada.
+- **La guardia corrige, no frena:** si una pieza rompería la secuencia, se re-estiliza su portada (y el estilo de las
+  placas en un carrusel). Lo único que frena es una portada mal armada o un copy que retoma "lo de más temprano"
+  cuando eso no existe o es de otro barrio (verdad primero).
+- **Una grilla maestra** de portada para las 5 redes: texto entre y=420 e y=1360, gancho con la misma línea de base,
+  `barrio · momento`, pie con logo y serie. La portada es la `cover_url` del reel, el primer cuadro del video (0,2 s) y
+  la miniatura de YouTube.
+- **Hilo del día:** series Finde en CABA / Radar de Barrio / Sin Auto. Cada pieza retoma la anterior de su serie y la
+  última cierra con la primera; Threads es la bitácora. Todo sale de la cola, nunca se inventa.
+- Rige desde la tanda del 08/12 (`FEED_DESDE`). Foto de perfil, bio, destacadas y banners: archivos listos, los carga
+  el dueño (cambio de cuenta). Guía: `docs/IDENTIDAD_PERFILES_REDES.md`.
+
 ## 100% de planes con foto real: exacta o de referencia, sin repetir en la pantalla (06/12/2026, dueño)
 
 Dueño: "Objetivo: 100% de Planes con Referencia Fotográfica (Cero Placas Vacías y Cero Repetición)".

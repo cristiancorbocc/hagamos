@@ -15,6 +15,21 @@ import { existsSync, readFileSync, writeFileSync } from 'node:fs';
 import { evolucionarVoz, guardarRegistroVoz, leerRegistroVoz, REGISTRO_VOZ, registroVozProblems } from './voz-evolutiva.mjs';
 import { ESTADOS, PALANCAS, PLANTILLAS, PRUEBAS_PARA_DECIDIR, REGISTRO, guardarRegistro, leerRegistro } from './formatos-editoriales.mjs';
 import { textoProblems } from './voz-editorial.mjs';
+import { FAMILIAS, familiaDeFormato, quiebres, secuenciaFeed } from './feed-armonia.mjs';
+
+/**
+ * Armonía de feed de la semana (dueño, 06/12/2026): cuántas piezas publicadas repitieron familia, layout o color con
+ * las anteriores y qué familia faltó. Si una familia queda por debajo del 20 %, el I+D tiene que proponer formatos de
+ * esa familia (la grilla la necesita para alternar sin que la guardia re-estilice todo).
+ */
+export function armoniaSemanal(hoy, secuencia = secuenciaFeed()) {
+  const desde = new Date(Date.parse(`${hoy}T12:00:00Z`) - 7 * 864e5).toISOString().slice(0, 10);
+  const semana = secuencia.filter((e) => e.date >= desde && e.date < hoy);
+  const reparto = Object.fromEntries(Object.keys(FAMILIAS).map((f) => [f, semana.filter((e) => e.familia === f).length]));
+  const q = quiebres(semana).length;
+  const falta = semana.length ? Object.entries(reparto).filter(([, n]) => n / semana.length < 0.2).map(([f]) => f) : [];
+  return { piezas: semana.length, reparto, quiebres: q, falta };
+}
 
 export const PEDIDO = 'content/social/formatos-pedido-id.md';
 export const MINIMO_EN_PRUEBA = 2;
@@ -90,6 +105,7 @@ ${reg.formatos.filter((f) => f.estado !== 'ARCHIVED').map((f) => `- ${f.id} (${f
   "plantilla_remotion": "lista | versus | foco | ruta | placas",
   "pieza": "reel | carrusel",
   "gancho": "${PALANCAS.join(' | ')}",
+  "familia_visual": "A | B | C (A foto limpia, B placa tipográfica, C contraste: elegí la que menos sale en el feed)",
   "ejemplo": "Una línea de gancho en la voz de la marca",
   "requisitos": { "barrio": true },
   "fuentes": ["https://… (fecha)"]
@@ -107,6 +123,7 @@ export function formatoNuevoProblems(f, reg) {
   if (!PLANTILLAS.includes(f.plantilla_remotion)) e.push(`plantilla_remotion tiene que ser una existente: ${PLANTILLAS.join(', ')}`);
   if (f.render && !Array.isArray(f.render)) e.push('render es una lista');
   if (f.gancho && !PALANCAS.includes(f.gancho)) e.push(`gancho: ${PALANCAS.join(', ')}`);
+  if (f.familia_visual !== undefined && !FAMILIAS[f.familia_visual]) e.push('familia_visual: A, B o C (armonía de feed)');
   if (!['reel', 'carrusel'].includes(f.pieza ?? 'reel')) e.push('pieza: reel o carrusel');
   if (f.plantilla_remotion === 'placas' && (f.pieza ?? 'reel') !== 'carrusel') e.push('plantilla placas = pieza carrusel');
   for (const k of ['nombre', 'ejemplo']) e.push(...textoProblems(f[k] ?? '', { pantalla: true }).map((x) => `${k}: ${x}`));
@@ -125,6 +142,7 @@ export function agregarFormato(reg, f, hoy) {
     ...(f.render ? { render: f.render } : {}),
     pieza: f.pieza ?? (f.plantilla_remotion === 'placas' ? 'carrusel' : 'reel'),
     gancho: f.gancho ?? PALANCAS[0],
+    familia_visual: FAMILIAS[f.familia_visual] ? f.familia_visual : familiaDeFormato(f),
     ejemplo: f.ejemplo,
     requisitos: f.requisitos ?? {},
     estado: 'TESTING',
@@ -150,6 +168,7 @@ export function registroProblems(reg) {
     ids.add(f.id);
     if (!ESTADOS.includes(f.estado)) e.push(`${f.id}: estado ${f.estado}`);
     if (!PLANTILLAS.includes(f.plantilla_remotion)) e.push(`${f.id}: plantilla ${f.plantilla_remotion}`);
+    if (f.familia_visual !== undefined && !FAMILIAS[f.familia_visual]) e.push(`${f.id}: familia_visual A, B o C`);
     if (!Number.isInteger(f.pruebas_realizadas) || f.pruebas_realizadas < 0) e.push(`${f.id}: pruebas_realizadas entero ≥ 0`);
     if (f.score_promedio != null && typeof f.score_promedio !== 'number') e.push(`${f.id}: score_promedio número o null`);
     for (const k of ['nombre', 'hipotesis', 'estructura_guion']) if (!f[k]) e.push(`${f.id}: falta ${k}`);
@@ -190,6 +209,8 @@ if (process.argv[1]?.endsWith('evolve-formats.mjs')) {
   for (const f of reg.formatos) console.log(`- ${f.id.padEnd(18)} ${f.estado.padEnd(9)} pruebas ${f.pruebas_realizadas} · score ${f.score_promedio ?? 'sin dato'}`);
   console.log(cambios.length ? cambios.map((c) => `→ ${c.id}: ${c.de} → ${c.a} (${c.motivo})`).join('\n') : '→ Sin cambios de estado (ningún formato en prueba llegó a 3 pruebas medidas).');
   console.log(pedir ? `→ Quedan ${enPrueba} en TESTING: ${dry ? 'se dejaría' : 'queda'} el pedido de I+D en ${PEDIDO}.` : `→ ${enPrueba} formatos en TESTING: no hace falta uno nuevo.`);
+  const arm = armoniaSemanal(hoy);
+  console.log(`→ Armonía de feed (7 días): ${arm.piezas} piezas · A ${arm.reparto.A} · B ${arm.reparto.B} · C ${arm.reparto.C} · quiebres ${arm.quiebres}${arm.falta.length ? ` · falta familia ${arm.falta.join(', ')}: el próximo formato de I+D va con familia_visual ${arm.falta[0]}` : ''}`);
   // Voz evolutiva (06/12/2026): cierres y perfiles de voz con la misma vara (+15 % gradúa, −30 % archiva).
   const regVoz = existsSync(REGISTRO_VOZ) ? leerRegistroVoz() : null;
   const cambiosVoz = regVoz ? evolucionarVoz(regVoz, promedio, hoy) : [];

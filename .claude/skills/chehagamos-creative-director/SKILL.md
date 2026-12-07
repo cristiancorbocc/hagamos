@@ -34,8 +34,18 @@ gratis lleva `"abreFeriado": "<url de la fuente>"` (si no está confirmado que a
 con 60 % o más de lluvia a esa hora. Una parada puede decir `"fecha"` (el día al que apunta). Si `validate.mjs`
 frena por contexto, se reescribe la pieza con el ángulo del turno: nunca se publica igual.
 
+## Armonía de feed y hilo del día
+**Armonía de feed y coherencia de perfil (dueño, 06/12/2026; desde la tanda del 08/12).** El perfil es la vidriera:
+cada pieza lleva la `"portada"` que da `seleccionar.mjs` (familia A foto limpia, B placa tipográfica, C contraste) y
+nunca repite familia con la anterior ni layout/color con las 2 anteriores. Si igual choca, la guardia
+(`feed-armonia.mjs`, en `render.mjs` y `validate.mjs --armonizar`) re-estiliza la portada sola; no se fuerza nada a
+mano. Gancho de portada (`portada.gancho`): 6 palabras como máximo; etiqueta `barrio · momento`. Las piezas del día
+forman un hilo (serie Finde en CABA / Radar de Barrio / Sin Auto): si el copy retoma lo de más temprano, usá
+`retomaTexto()` con el barrio real de esa pieza (validate.mjs frena una retoma falsa); Threads arma la bitácora solo.
+Guía completa: `docs/IDENTIDAD_PERFILES_REDES.md`.
+
 ## Registro vivo: `content/social/formatos_activos.json`
-Cada formato: `id`, `nombre`, `hipotesis`, `estructura_guion`, `plantilla_remotion` (lista, versus, foco, ruta o placas),
+Cada formato: `id`, `nombre`, `hipotesis`, `estructura_guion`, `plantilla_remotion` (lista, versus, foco, ruta o placas), `familia_visual` (A, B o C),
 `estado` (ALWAYS_ON, TESTING, ARCHIVED), `pruebas_realizadas`, `score_promedio` (+ `render`, `requisitos`, `historial`).
 Arranque (06/12): ALWAYS_ON `duelo`, `mapa-barrio`, `micro-itinerario`; TESTING `anti-plan`, `zoom`, `clima`.
 `analyze-learnings.mjs` actualiza pruebas y score (publicaciones con 48 h y datos); los estados solo los cambia

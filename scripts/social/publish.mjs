@@ -19,6 +19,7 @@ import { existsSync, mkdirSync, readdirSync, readFileSync, writeFileSync } from 
 import { queueStems, validatePost, validateReply } from './validate.mjs';
 import { postCredits, withPlayedMusic } from './musica.mjs';
 import { youtubeText } from './captions.mjs';
+import { FEED_DESDE, anotarSecuencia, hiloDe } from './feed-armonia.mjs';
 import { qualityProblems } from './calidad.mjs';
 import { registrar as registrarVisuales } from './visual-history.mjs';
 import { anotarHistorial, goesToThreads, leerAgenda, vigencia, leerHistorial, mostrarPrueba, prepararThreads, publicarThreads, thBorrar, thMode, thReady, thRefreshIfOld } from './threads.mjs';
@@ -89,14 +90,14 @@ async function api(url, { method = 'GET', token, form, json } = {}) {
 const igReady = () => Boolean(env.IG_TOKEN && env.IG_USER_ID);
 const ig = (path, opts = {}) => api(`${IG}${path}`, { token: env.IG_TOKEN, ...opts });
 
-async function igPublish(post, images, videoUrl) {
+async function igPublish(post, images, videoUrl, coverUrl = null) {
   // Los reels llevan música de licencia libre: la licencia pide el crédito en el texto.
   const music = postCredits(post, post.instagram.format === 'reel');
   const caption = music ? `${post.instagram.caption}\n\n${music}` : post.instagram.caption;
   let container;
   if (post.instagram.format === 'reel') {
     // Reel: Instagram baja el video desde el sitio (la API con inicio de sesión de Instagram solo acepta URL pública).
-    container = await ig(`/${env.IG_USER_ID}/media`, { method: 'POST', form: { media_type: 'REELS', video_url: videoUrl, caption, share_to_feed: 'true', thumb_offset: '800' } });
+    container = await ig(`/${env.IG_USER_ID}/media`, { method: 'POST', form: { media_type: 'REELS', video_url: videoUrl, caption, share_to_feed: 'true', ...(coverUrl ? { cover_url: coverUrl } : { thumb_offset: '800' }) } });
   } else if (images.length > 1) {
     const children = [];
     for (const [i, url] of images.entries()) {
@@ -207,6 +208,16 @@ async function ttToken() {
  * precargarlo por API). Por eso el video se arma para entenderse solo: el dueño lo publica tal cual (si quiere sumar
  * texto, lo tiene en www.chehagamos.com/redes/p/textos).
  */
+/** Cuadro de portada para TikTok: si el video arranca con la portada oficial (sello "portada"), ese cuadro. */
+export function coverMs(videoFile) {
+  try {
+    const sello = JSON.parse(readFileSync(videoFile.replace(/\.mp4$/, '.calidad.json'), 'utf8'));
+    return sello.portada > 0 ? Math.round((sello.portada * 1000) / 2) : 500;
+  } catch {
+    return 500;
+  }
+}
+
 async function ttPublish(post, images, token, videoFile, videoUrl) {
   const mode = env.TIKTOK_MODE === 'directo' ? 'directo' : 'bandeja';
   if (mode === 'bandeja' && post.tiktok.format === 'video') {
@@ -243,7 +254,7 @@ async function ttPublish(post, images, token, videoFile, videoUrl) {
       method: 'POST',
       token,
       json: {
-        post_info: { title: post.tiktok.caption, privacy_level: privacy, disable_comment: false, disable_duet: false, disable_stitch: false, video_cover_timestamp_ms: 500 },
+        post_info: { title: post.tiktok.caption, privacy_level: privacy, disable_comment: false, disable_duet: false, disable_stitch: false, video_cover_timestamp_ms: coverMs(videoFile) },
         source_info: { source: 'FILE_UPLOAD', video_size: bytes.length, chunk_size: bytes.length, total_chunk_count: 1 },
       },
     });
@@ -425,6 +436,15 @@ async function ytToken() {
   const data = await res.json();
   if (!data.access_token) throw new Error(`Google no renovó el acceso a YouTube: ${data.error_description ?? data.error ?? res.status}`);
   return data.access_token;
+}
+
+/** Miniatura del video (thumbnails.set, 50 unidades de cuota). */
+async function ytThumbnail(videoId, file, token) {
+  const res = await fetch(`${YT}/upload/youtube/v3/thumbnails/set?videoId=${encodeURIComponent(videoId)}`, { method: 'POST', headers: { Authorization: `Bearer ${token}`, 'Content-Type': 'image/jpeg' }, body: readFileSync(file) });
+  if (!res.ok) {
+    const err = await res.json().catch(() => ({}));
+    throw new Error(err.error?.message ?? String(res.status));
+  }
 }
 
 /** Subida reanudable (2 pedidos): primero los datos, después el archivo entero. Cuesta 1600 de las 10.000 unidades diarias. */
@@ -646,6 +666,10 @@ export async function main() {
     }
     // El crédito de la música sale del tema que suena en el video (sello), no de lo que pedía la cola.
     const post = withPlayedMusic(queued, stem);
+    // Hilo del día recalculado desde la cola al publicar (si algo de la mañana se bajó, la bitácora no lo nombra).
+    if ((post.date ?? '') >= FEED_DESDE) post.hilo = hiloDe(post, stem);
+    const portadaFile = `public/redes/p/${stem}/portada.jpg`;
+    const coverUrl = existsSync(portadaFile) ? `${SITE}/redes/p/${stem}/portada.jpg` : null;
     const images = post.slides.map((_, i) => `${SITE}/redes/p/${stem}/${String(i + 1).padStart(2, '0')}.jpg`);
     const videoUrl = `${SITE}/redes/v/${stem}.mp4`;
     const videoFile = `public/redes/v/${stem}.mp4`;
@@ -654,8 +678,8 @@ export async function main() {
       if (DRY) log(`[prueba] publicaría en Instagram ${reel ? 'un reel' : `${images.length} placas`}`);
       else {
         try {
-          await waitForUrls(reel ? [videoUrl] : images);
-          published.instagram = await igPublish(post, images, videoUrl);
+          await waitForUrls(reel ? [videoUrl, ...(coverUrl ? [coverUrl] : [])] : images);
+          published.instagram = await igPublish(post, images, videoUrl, reel ? coverUrl : null);
           report.push(`Instagram publicado: ${published.instagram.permalink}`);
         } catch (e) {
           failures.push(`Instagram: ${e.message}`);
@@ -736,6 +760,14 @@ export async function main() {
     }
     if (!DRY && Object.keys(published).length) {
       writeJson(pubPath, published);
+      // Secuencia del perfil (armonía de feed): lo que salió queda fijo para la guardia de los turnos que siguen.
+      if (published.instagram?.id || published.facebook?.id || published.tiktok?.publish_id) {
+        try {
+          anotarSecuencia(post, stem, 'publicada');
+        } catch (err) {
+          report.push(`Secuencia del feed sin actualizar: ${err.message}`);
+        }
+      }
       // Historial visual: lo que salió no vuelve en 45 días (visual-history.mjs).
       try {
         registrarVisuales(queued, stem, { hoy: now.date });
@@ -781,6 +813,9 @@ export async function main() {
     else {
       try {
         const up = await ytUpload(post, video, (ytTok ??= await ytToken()));
+        // Miniatura oficial (la portada de la grilla maestra). Pide canal verificado: si YouTube la rechaza, sigue igual.
+        const portadaYt = `public/redes/p/${next.stem}/portada.jpg`;
+        if (existsSync(portadaYt)) up.portada = await ytThumbnail(up.id, portadaYt, ytTok).then(() => true).catch((e) => (report.push(`YouTube: miniatura no aplicada (${e.message})`), false));
         state.ytDay.count++;
         state.ytLocked = up.locked;
         const pubPath = `content/social/publicado/${next.stem}.json`;

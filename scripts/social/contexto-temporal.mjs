@@ -146,7 +146,19 @@ export function contextoTemporal({ fecha, hora = '12:00', feriados = leerFeriado
     mood_calendario,
     angulo,
     prohibido,
+    serie: serieDelTurno({ laborable: hoy.laborable, hora, dia_semana: hoy.dia_semana, vispera_feriado: manana.es_feriado }),
   };
+}
+
+/**
+ * Serie narrativa del turno (dueño, 06/12/2026: "que los contenidos se hablen entre sí"): día libre, viernes o víspera
+ * de feriado desde las 17:30 → "finde-en-caba"; el resto de los días hábiles → "radar-de-barrio". Las rutas a pie
+ * ("sin-auto") las marca el formato, no el calendario (scripts/social/feed-armonia.mjs).
+ */
+export function serieDelTurno(c) {
+  if (!c.laborable) return 'finde-en-caba';
+  if ((c.hora ?? '12:00') >= '17:30' && (c.dia_semana === 'viernes' || c.vispera_feriado)) return 'finde-en-caba';
+  return 'radar-de-barrio';
 }
 
 /** Clima que guardó el radar para ese día (content/social/radar/<fecha>.clima.json) o null. */
@@ -311,6 +323,7 @@ export function contextoMd(c) {
     `- Finde largo: ${si(c.finde_largo)}${c.finde_xl ? ' (XL)' : ''}${c.bloque_libre ? ` · bloque libre ${c.bloque_libre.desde} a ${c.bloque_libre.hasta} (${c.bloque_libre.dias} días)` : ''} · días libres que quedan: ${c.dias_libres_restantes} · after office: ${c.after_office_ok ? 'sí' : 'NO'}`,
     `- Clima CABA a esa hora: ${c.clima_caba ? `${c.clima_caba.temp ?? '?'} °C, lluvia ${c.clima_caba.lluvia ?? '?'} %${c.clima_caba.tormenta ? ', tormenta' : ''}` : 'sin pronóstico guardado (correr radar.mjs)'}`,
     `- Ángulo: ${c.angulo}`,
+    `- Serie del día: ${c.serie === 'finde-en-caba' ? 'Finde en CABA' : 'Radar de Barrio'} (rutas a pie: Sin Auto). Las piezas del día se retoman entre sí (hilo en feed-armonia.mjs).`,
     c.prohibido.length ? `- Prohibido hoy: ${c.prohibido.join('; ')}` : '- Sin conceptos prohibidos por calendario.',
   ].join('\n');
 }

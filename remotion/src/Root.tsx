@@ -5,6 +5,8 @@ import gratis from '../guiones/gratis.json';
 import pov from '../guiones/pov.json';
 import { FPS, H, W, duracion, type Guion } from './marca';
 import { Video } from './Video';
+import { GRILLA } from './grilla';
+import { Portada, type PortadaProps } from './Portada';
 
 // Archivo (OFL), la fuente de la marca; la copia scripts/preparar.mjs a public/fuentes.
 for (const weight of ['700', '800']) {
@@ -29,5 +31,15 @@ export const RemotionRoot: React.FC = () => (
         defaultProps={{ g }}
       />
     ))}
+    {/* Portada oficial (still): la misma grilla maestra que scripts/social/portada.mjs. */}
+    <Composition
+      id="Portada"
+      component={Portada}
+      durationInFrames={1}
+      fps={FPS}
+      width={GRILLA.w}
+      height={GRILLA.h}
+      defaultProps={{ variante: 'tipo-papel', etiqueta: 'Villa Crespo · sábado', gancho: 'Villa Crespo en 5 paradas', serie: 'Finde en CABA' } satisfies PortadaProps}
+    />
   </>
 );

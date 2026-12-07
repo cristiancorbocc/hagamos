@@ -1,4 +1,4 @@
-# Diagnóstico de arquitectura — Che, hagamos (actualizado 06/12/2026, 21:30)
+# Diagnóstico de arquitectura — Che, hagamos (actualizado 06/12/2026, 22:45)
 
 Archivo puente: foto corta de cómo está armado todo, qué cuesta y qué depende de una persona. Detalle en `CLAUDE.md`,
 `ESTADO.md` y `docs/AGENTES.md`. La sección 7 resume todo lo implementado el 06/12/2026.
@@ -144,6 +144,14 @@ IndexNow, reportes, deploy de Cloudflare en cada push, CI.
 - **Cola de bajas** (`borrar.json`): se borró el after office del domingo 6/12 en IG, FB y Threads y pasó al
   miércoles 9/12 18:30.
 - Robot guardián con reintentos ante los 429 de Cloudflare.
+- **Armonía de feed y coherencia de perfil** (22:45): familias de portada A (foto limpia) / B (placa tipográfica) / C
+  (contraste) que se alternan en la grilla 3×N; guardia que re-estiliza la portada si repite familia, layout o color
+  (`feed-armonia.mjs`, en `render.mjs` y `validate.mjs --armonizar`); secuencia persistida en
+  `content/social/feed_secuencia.json`; **portada oficial** con una grilla maestra (`portada.mjs` con sharp,
+  `remotion/src/grilla.ts` + composición `Portada`) que va como `cover_url` del reel, primer cuadro del video (0,2 s) y
+  miniatura de YouTube; **hilo del día** (series Finde en CABA, Radar de Barrio y Sin Auto) y Threads como bitácora;
+  assets de perfil en `public/marca/perfil/` y guía en `docs/IDENTIDAD_PERFILES_REDES.md`. Simulación de 8 turnos:
+  `seleccionar.mjs --simular <fecha>`.
 
 ## 8. Riesgos y deuda abierta
 
@@ -152,4 +160,7 @@ IndexNow, reportes, deploy de Cloudflare en cada push, CI.
 - 47 de 267 lugares sin `source` (32 sin fecha de verificación): no se les afirman atributos en redes.
 - Banco visual corto con el bloqueo de 45 días (63 fotos de Pexels y 14 del banco libre usables al 08/12).
 - Las métricas de redes no traen retención por API; el motor evolutivo no baja solo un ALWAYS_ON que rinde mal.
+- La miniatura de YouTube por API pide el canal verificado (si no, queda el aviso y sale igual). Las destacadas,
+  bios y banners los carga el dueño a mano. La portada antepuesta solo se probó con el ffmpeg de Remotion (le faltan
+  filtros); la prueba completa es la primera corrida en Actions (Ubuntu) desde el 08/12.
 - GA4 cuenta localhost y bots. Feriados 2027 con 4 trasladables sin decreto (`confirmado: false`).

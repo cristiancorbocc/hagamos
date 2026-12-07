@@ -1,7 +1,7 @@
 # ESTADO — Che, hagamos
 
 Foto viva del proyecto. Se actualiza al final de cada tarea (protocolo de auto-memoria en `CLAUDE.md`).
-Máximo ~120 líneas: reemplazar lo viejo, no apilar. Última actualización: **06/12/2026**.
+Máximo ~120 líneas: reemplazar lo viejo, no apilar. Última actualización: **06/12/2026** (22:45).
 
 ## Corre solo (100% automático)
 
@@ -29,13 +29,17 @@ Horas de Buenos Aires (UTC−3).
 
 ## Cambios recientes (lo último arriba)
 
+- 06/12 (22:45, dueño: "el perfil completo es nuestra vidriera editorial"): **armonía de feed y coherencia de
+  perfil**. Familias de portada A/B/C alternadas (grilla 3×N), guardia que re-estiliza en vez de frenar
+  (`feed-armonia.mjs`; `render.mjs` y `validate.mjs <fecha> --armonizar`), secuencia en
+  `content/social/feed_secuencia.json`, portada oficial (`portada.mjs`; `remotion/src/grilla.ts`) como cover del reel,
+  primer cuadro del video y miniatura de YouTube; hilo del día (Finde en CABA / Radar de Barrio / Sin Auto) y Threads
+  como bitácora. Assets de perfil en `public/marca/perfil/`, guía `docs/IDENTIDAD_PERFILES_REDES.md`. Simulación de 8
+  turnos del 08/12: 0 quiebres (`seleccionar.mjs --simular 2026-12-08`). Rige desde la tanda del 08/12.
 - 06/12 (noche, dueño: "100% de planes con referencia fotográfica"): **toda tarjeta y ficha con foto real**. Exacta
   (lugar, sala o escapada) o de referencia de su categoría con "Foto ilustrativa" (pie discreto abajo), sin repetir
   en la misma pantalla (`src/photos/referencia.ts`, `PhotoScope`). 68 fotos nuevas en `public/fotos/pool/ref-*`.
   Antes: 95 de 266 actividades y 28 de 267 lugares con placa; ahora 0 (flujo `fotos-sin-repetir` de `qa:flujos`).
-- 06/12 (21:30): `DIAGNOSTICO_ARQUITECTURA.md` actualizado con todo lo del día (Actions ~1.500 min/mes, 5 redes,
-  contexto calendario, guardián UX, Firecrawl, nueva §7 "Implementado el 06/12" y §8 de riesgos).
-
 - 06/12 (noche, dueño: "Sí, borralo y cambialo… para publicarlo el miércoles"): **baja del after office del domingo**
   con la cola `content/social/borrar.json` (IG, FB y Threads; `publish.mjs` la procesa en cada turno, 3 intentos, sin
   frenar el turno; lo borrado va a `borrados.json`). La pieza vieja lleva `"borrado"` y no entra al top 5 de YouTube.
@@ -76,6 +80,12 @@ Horas de Buenos Aires (UTC−3).
 
 ## Pendiente
 
+- 👤 Dueño (perfil, una vez): subir `public/marca/perfil/avatar.png` como foto de perfil en las 5 redes, copiar las
+  bios de `docs/IDENTIDAD_PERFILES_REDES.md` §1, crear las 4 destacadas de Instagram con sus portadas, los banners de
+  YouTube y Facebook, y las 3 listas de YouTube (Finde en CABA, Radar de Barrio, Sin Auto).
+- 08/12: primera corrida con portada antepuesta en Actions (ffmpeg de Ubuntu): mirar que el video del 08/12 arranque
+  con la portada y que el reel de IG tome `cover_url`. Si YouTube rechaza `thumbnails.set` (canal sin verificar), queda
+  el aviso en el reporte.
 - 07/12: mirar en `content/social/borrados.json` que el robot de las 22:00 del 06/12 haya borrado el after office en
   IG (reel + historia), FB y Threads. Si Instagram rechaza el DELETE (API nueva de dic. 2025), queda con `noBorrado`
   y hay que borrarlo a mano. 👤 TikTok fue a la bandeja de borradores: si lo publicaste a mano, borralo desde la app de TikTok.
@@ -85,16 +95,13 @@ Horas de Buenos Aires (UTC−3).
 - Velocidad (Lighthouse celular): TBT 400–730 ms en local; mirar el número de CI. Si queda bajo 85, el candidato es
   `/lugares` (más de 260 tarjetas en el HTML inicial). La captura completa de `/lugares` pasa los 30 s de `qa-visual`
   en máquinas lentas.
-- 06/12 noche: **ningún plan disponible se descarta** (dueño: "no quiero descartar ninguna actividad o plan disponible"). El Quality Gate solo saca lo terminado, repetido, con fuente caída (404/410), sin hora de inicio (dueño, 06/12 noche) o a más de 4 h; sin altura, barrio raro, verificación vieja o fuente que bloquea robots → se publica con aviso (23 hoy, en el resumen de la corrida de las 03:30) y el curador lo completa. Costo: optativo, mejor si está (`free`/`pago`, nunca el monto). Desde las 22 h tampoco se esconde lo no re-verificado en 14 días: se ve con "Confirmá fecha y horario en la fuente" (dueño: "Sí, que se vean").
+- Ningún plan disponible se descarta (dueño, 06/12 noche): el Quality Gate solo saca lo terminado, repetido, con fuente caída, sin hora de inicio o a más de 4 h; el resto sale con aviso y el curador lo completa.
 - Muchas fichas de lugares no tienen `source` (47 de 267; 32 tampoco tienen fecha de verificación): a esas 32 no se
   les pueden afirmar atributos en redes hasta verificarlas. La foto del Parque Saavedra en Commons es del "Barrio Parque Saavedra": revisar que muestre el parque.
 - `watch` sobre la v2 (otra sesión) marcó detalles chicos que siguen en la v3: "Para innovar" entra por el borde
   izquierdo en la animación del cierre y en el mini-mapa el 3 tapa al 2.
 - Solo 48 lugares de porteños tienen foto real libre (Commons no ilustrativa); sumar fotos reales de lugares de barrio
   para que la regla "ninguna parada sin foto" no achique demasiado los recorridos.
-- Precios: resuelto el 06/12 ("no me interesan los costos"): ni el sitio ni las redes muestran precio; GRATIS cuando
-  la fuente lo dice. Horario solo si está en la base; si no, "confirmalo en la fuente".
-- Anti-repetición: visuales ya en 45 días (`visual_history.json`); lugares siguen en 7 días (`variedad.mjs`).
 - Banco visual: con 45 días de bloqueo quedan 63 fotos de Pexels y 14 del banco libre usables al 08/12; el resto sale
   con capa gráfica. Sumar fotos atmosféricas (`banco-libre.yml` ya busca por categoría) o fotos propias del dueño.
 - Las métricas de redes no traen retención por API: el índice de LEARNINGS la cuenta en 0 hasta que haya dato.

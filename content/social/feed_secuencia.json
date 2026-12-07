@@ -1,0 +1,20 @@
+{
+ "_nota": "Secuencia visual del perfil (familias A/B/C de portada). La escribe scripts/social/feed-armonia.mjs (guardia al dibujar) y publish.mjs (al publicar). Docs: docs/IDENTIDAD_PERFILES_REDES.md.",
+ "actualizado": "2026-12-07",
+ "entradas": [
+  {
+   "stem": "2026-12-09-7",
+   "date": "2026-12-09",
+   "publishAt": "18:30",
+   "familia": "C",
+   "variante": "contraste-noche",
+   "dominante": "noche",
+   "densidad": "media",
+   "encuadre": "dividido",
+   "barrio": "Palermo",
+   "serie": "radar-de-barrio",
+   "estado": "planificada",
+   "at": "2026-12-07T01:25:27.610Z"
+  }
+ ]
+}

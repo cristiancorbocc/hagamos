@@ -10,6 +10,7 @@
 //
 //   node scripts/social/formatos-editoriales.mjs 2026-12-08 [--turnos 8]   → grilla 70/20/10 + aprendizajes + fotos libres
 import { existsSync, readdirSync, readFileSync, writeFileSync } from 'node:fs';
+import { familiaDeFormato, perfilVisual } from './feed-armonia.mjs';
 
 /** Desde esta fecha los formatos, la voz editorial y el bloqueo visual de 45 días son obligatorios. */
 export const EDITORIAL_DESDE = '2026-12-08';
@@ -174,6 +175,13 @@ export function grillaEditorial(date, n = 8, { reg = leerRegistro(), cola = cola
   const usos = (id) => otrosDias.filter((x) => x.post.formatoEditorial === id).length;
   const asignados = {};
   let previo = cola.filter((x) => `${x.post.date}` < date && x.post.formatoEditorial).at(-1)?.post.formatoEditorial ?? null;
+  // Conciencia de secuencia de feed (dueño, 06/12/2026): un formato de la misma familia visual que el turno anterior
+  // (A foto limpia, B placa tipográfica, C contraste) pesa un tercio, así la grilla del perfil alterna sola. La guardia
+  // de feed-armonia.mjs re-estiliza la portada si igual se repite.
+  // Se miran las 2 últimas (la guardia compara encuadre, layout y color con las 2 anteriores).
+  const recientes = cola.filter((x) => `${x.post.date}` < date).slice(-2).map((x) => perfilVisual(x.post).familia);
+  const castigo = (f) => (recientes.includes(familiaDeFormato(f)) ? (recientes.at(-1) === familiaDeFormato(f) ? 1 / 4 : 1 / 2) : 1);
+  const pesoSecuencia = (f) => peso(f) * castigo(f);
   const grilla = [];
   for (const hora of turnos) {
     const r = rnd();
@@ -188,8 +196,8 @@ export function grillaEditorial(date, n = 8, { reg = leerRegistro(), cola = cola
       if (!candidatos.length) candidatos = prueba.filter((f) => f.id !== previo);
     }
     if (!candidatos.length) candidatos = reg.formatos.filter((f) => f.estado !== 'ARCHIVED');
-    const f = modo === 'exploracion' ? elegirPonderado(candidatos, () => 1, rnd) : elegirPonderado(candidatos, peso, rnd);
-    const item = { hora, formato: f.id, modo };
+    const f = modo === 'exploracion' ? elegirPonderado(candidatos, castigo, rnd) : elegirPonderado(candidatos, pesoSecuencia, rnd);
+    const item = { hora, formato: f.id, modo, familia: familiaDeFormato(f) };
     if (modo === 'iteracion') {
       const parametro = PARAMETROS_ITERACION[Math.floor(rnd() * PARAMETROS_ITERACION.length)];
       const barrios = [...new Set(cola.filter((x) => x.post.formatoEditorial === f.id && x.post.barrio).map((x) => x.post.barrio))].slice(-3);
@@ -204,6 +212,8 @@ export function grillaEditorial(date, n = 8, { reg = leerRegistro(), cola = cola
     }
     asignados[f.id] = (asignados[f.id] ?? 0) + 1;
     previo = f.id;
+    recientes.push(item.familia);
+    if (recientes.length > 2) recientes.shift();
     grilla.push(item);
   }
   return grilla;
@@ -230,7 +240,7 @@ if (process.argv[1]?.endsWith('formatos-editoriales.mjs')) {
   for (const p of grillaEditorial(date, n, { reg })) {
     const x = f[p.formato];
     const extra = p.iteracion ? ` · varía ${p.iteracion.parametro}: ${p.iteracion.valor}` : '';
-    console.log(`- ${p.hora}  ${p.modo.padEnd(11)} ${p.formato.padEnd(16)} ${x.estado.padEnd(9)} ${x.pieza ?? ''} · ${x.plantilla_remotion}. ${x.estructura_guion}${extra}`);
+    console.log(`- ${p.hora}  ${p.modo.padEnd(11)} ${p.formato.padEnd(16)} ${p.familia} ${x.estado.padEnd(9)} ${x.pieza ?? ''} · ${x.plantilla_remotion}. ${x.estructura_guion}${extra}`);
   }
   console.log('\nEn cada pieza: "formatoEditorial" y "motor": { "modo", "iteracion"? } tal cual la grilla.');
   console.log(`\n## Formatos (${REGISTRO})`);

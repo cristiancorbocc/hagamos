@@ -11,6 +11,7 @@
 import { existsSync, mkdirSync, readFileSync, readdirSync, writeFileSync } from 'node:fs';
 import { createHash } from 'node:crypto';
 import { findSecrets } from '../security/gate.mjs';
+import { cabeceraHilo, retomaTexto } from './feed-armonia.mjs';
 
 export const TH = 'https://graph.threads.net/v1.0';
 export const MAX_CHARS = 480; // Threads permite 500: margen para que nunca corte.
@@ -77,8 +78,15 @@ function lineasDePlanes(post) {
  */
 export function threadsText(post) {
   const link = threadsLink(post.link);
+  // Bitácora del día (feed-armonia.mjs, dueño 06/12/2026): "Finde en CABA · 3/5" y, si retoma, la frase con el barrio
+  // real de la pieza de más temprano. Sale del hilo que la guardia calcula desde la cola: nunca inventa una conexión.
+  const cabecera = cabeceraBitacora(post.hilo);
   const propio = post.threads?.text && sanitize(post.threads.text);
-  if (propio) return propio.includes('chehagamos.com') ? propio : `${propio}\n\n${link}`;
+  if (propio) {
+    const conLink = propio.includes('chehagamos.com') ? propio : `${propio}\n\n${link}`;
+    const conCabecera = cabecera && !conLink.includes(cabecera.split('\n')[0]) ? `${cabecera}\n\n${conLink}` : conLink;
+    return conCabecera.length <= MAX_CHARS ? conCabecera : conLink;
+  }
   const cover = (post.slides ?? []).find((s) => s.kind === 'cover');
   const closing = (post.slides ?? []).find((s) => s.kind === 'closing');
   const gancho = limpio(post.threads?.gancho ?? cover?.title ?? post.pillar ?? '');
@@ -91,11 +99,21 @@ export function threadsText(post) {
       const body = planes.slice(0, n).map((l) => (corta ? l.split('. ')[0] : l));
       const resto = planes.length - n;
       if (resto > 0 && n > 0) body.push(`Y ${resto} más en el link.`);
-      const text = sanitize([gancho, body.join('\n'), cierre].filter(Boolean).join('\n\n'));
-      if (text.length <= MAX_CHARS) return text;
+      for (const cab of cabecera ? [cabecera, cabecera.split('\n')[0]] : [null]) {
+        const text = sanitize([cab, gancho, body.join('\n'), cierre].filter(Boolean).join('\n\n'));
+        if (text.length <= MAX_CHARS) return text;
+      }
     }
   }
   return sanitize(`${gancho}\n\n${cierre}`).slice(0, MAX_CHARS);
+}
+
+/** Encabezado de la bitácora de Threads: serie y posición, y cómo retoma (o que sigue más tarde). */
+export function cabeceraBitacora(hilo) {
+  const cab = cabeceraHilo(hilo);
+  if (!cab) return null;
+  const retoma = retomaTexto(hilo) ?? (hilo.rol === 'abre' && hilo.total > 1 ? `Arranca ${hilo.nombre} de hoy: más tarde sigue.` : null);
+  return [cab, retoma].filter(Boolean).join('\n');
 }
 
 /** Controles del texto antes de mandarlo (mismos patrones de secretos que scripts/security/gate.mjs). */
