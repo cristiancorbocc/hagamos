@@ -4159,6 +4159,15 @@ html:has(.quick-actions:not([hidden])) .to-top {
   .home > .home-city .city-list {
     grid-template-columns: 1fr;
   }
+
+  /* "Últimos días" va solo: ancho completo y en dos columnas (si no, dejaba la mitad izquierda vacía). */
+  .home > .home-ultimos {
+    grid-column: 1 / -1;
+  }
+
+  .home > .home-ultimos .city-list {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
 }
 
 /* Próximas funciones en la ficha: fechas en píldoras chicas. */
@@ -4255,4 +4264,16 @@ html:has(.quick-actions:not([hidden])) .to-top {
 
 .agenda-sources .agenda-source {
   margin-top: 0;
+}
+
+/* Compu: "Últimos días" de a dos (4 planes, sin huecos) y el destacado más bajo (no ocupa toda la pantalla). */
+@media (min-width: 768px) {
+  .agenda-ultimos .city-list {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .agenda-destacado img {
+    max-height: 340px;
+    object-fit: cover;
+  }
 }

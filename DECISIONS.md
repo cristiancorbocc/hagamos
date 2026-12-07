@@ -1,5 +1,12 @@
 # DECISIONS — MVP local HAGAMOS (2026-11-10)
 
+## 9.ª tanda de UI (07/12/2026, dueño: "todos menos 4 aprobados"; el 4, galería en escapadas, no: faltan fotos)
+
+- Mapa: la zona ahora filtra puntos y números (antes solo movía el mapa y "Lugares 275" confundía).
+- Hoja de una sala con varias funciones: "Ver las N en la agenda" abre la agenda buscando esa sala (`?q=`).
+- Agenda con "Todo": franja "Últimos días" arriba (no se repite abajo). Junto al número de resultados, los filtros
+  puestos ("· Sur · Gratis") y "Limpiar filtros (n)".
+
 ## 8.ª tanda de UI (07/12/2026, dueño: "Sí, avanzá")
 
 - Galería a pantalla completa: `<dialog>` nativo (Esc cierra, foco adentro), se desliza con el dedo y en compu tiene

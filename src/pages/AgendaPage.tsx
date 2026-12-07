@@ -20,6 +20,7 @@ import {
   nextDayWithEvents,
   formatDates,
   formatDay,
+  ultimosDias,
   formatLongDay,
   isPreset,
   lastSelectableDay,
@@ -41,6 +42,7 @@ import { contactLink } from '../config/site';
 import { ssrComponents } from '../ssrComponents';
 import { Link, useRouter } from '../router';
 import { PhotoScope, useCardImage } from '../components/PhotoScope';
+import { PlanThumb } from '../components/PlanThumb';
 
 /** Cuántas actividades se muestran por sección antes de “Ver las N”. */
 export const SECTION_PREVIEW = 4;
@@ -295,6 +297,12 @@ export function AgendaPage({ events = AGENDA_EVENTS, now, fixedCategory, landing
   const title = landing?.title ??(fixedCategory ? `${CATEGORY_INFO[fixedCategory].label} en Buenos Aires` : 'Agenda en Buenos Aires');
   // “Hoy” y el primer día de la tira son lo mismo: se marcan juntos.
   const selectedDay = searching ? null : when === 'today' ? today : isPreset(when) ? null : when;
+  // Qué filtros están puestos, a la vista junto al número (07/12/2026): se ve de un golpe por qué hay menos.
+  const aplicados = [zone === 'all' ? null : (pickedBarrio ?? zone), onlyFree ? 'Gratis' : null, momento === 'all' ? null : `De ${momento}`].filter(
+    (x): x is string => Boolean(x),
+  );
+  // "Últimos días" arriba de la agenda con "Todo" (07/12/2026); no se repiten abajo.
+  const terminan = !fixedCategory && !landing && !narrowed && when === 'all' ? ultimosDias(scoped, today, 4) : [];
   const destacado = !fixedCategory && !landing && !narrowed && visible.length > 3 ? pickDestacado(scoped, today) : null;
   // Mapa del día (07/12/2026): con un día elegido, el botón abre el mapa con lo de ese día solo.
   // Con "De noche" o "Gratis" puestos, el mapa abre igual (07/12/2026: "Hoy a la noche" → mapa de esta noche).
@@ -573,10 +581,11 @@ export function AgendaPage({ events = AGENDA_EVENTS, now, fixedCategory, landing
                     : when === 'weekend'
                       ? ' · este finde'
                       : ''}
+                {aplicados.length > 0 && <strong className="results-filtros"> · {aplicados.join(' · ')}</strong>}
               </p>
               {narrowed && (
                 <button type="button" className="link-button" onClick={clearFilters}>
-                  Limpiar filtros
+                  Limpiar filtros{aplicados.length > 1 ? ` (${aplicados.length})` : ''}
                 </button>
               )}
             </div>
@@ -587,6 +596,28 @@ export function AgendaPage({ events = AGENDA_EVENTS, now, fixedCategory, landing
           {/* Al cambiar de día o de filtro, la lista aparece con un fundido corto (sin movimiento si se pidió). */}
           <div className="agenda-results">
           {destacado && <Destacado event={destacado} today={today} />}
+          {terminan.length > 0 && visible.length > 0 && (
+            <section className="agenda-section agenda-ultimos" aria-labelledby="agenda-ultimos">
+              <h2 id="agenda-ultimos" className="section-title">
+                Últimos días
+              </h2>
+              <ul className="city-list">
+                {terminan.map((e) => (
+                  <li key={e.id}>
+                    <Link to={agendaPath(e.id)} className="city-item" data-ev="select_content" data-ev-type="event" data-ev-id={e.id} data-ev-label="ultimos_dias">
+                      <PlanThumb id={e.id} clave={e.category} own={eventPhoto(e, AGENDA_EVENTS)} />
+                      <span className="city-when">{e.end === today ? 'Termina hoy' : `Hasta el ${formatDay(e.end)}`}</span>
+                      <span className="city-title">{displayTitle(e.title)}</span>
+                      <span className="city-where">
+                        {e.category}
+                        {e.venue ? ` · ${e.venue}` : ''}
+                      </span>
+                    </Link>
+                  </li>
+                ))}
+              </ul>
+            </section>
+          )}
           {visible.length === 0 ? (
             <div className="empty-results">
               <div className="notice notice--info">
@@ -632,7 +663,7 @@ export function AgendaPage({ events = AGENDA_EVENTS, now, fixedCategory, landing
           ) : (
             // Agenda general: separada en secciones por categoría.
             // El destacado ya está arriba: no se repite en su categoría.
-            groupByCategory(destacado ? visible.filter((e) => e.id !== destacado.id) : visible).map(({ category, events: list }) => {
+            groupByCategory(visible.filter((e) => e.id !== destacado?.id && !terminan.some((u) => u.id === e.id))).map(({ category, events: list }) => {
               const headingId = `cat-${CATEGORY_INFO[category].slug}`;
               return (
                 <section key={category} className="agenda-section" aria-labelledby={headingId}>

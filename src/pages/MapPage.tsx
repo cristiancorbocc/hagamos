@@ -229,9 +229,12 @@ export function MapSheet({ pin, today, onClose, periodo = 'esta semana' }: { pin
             </li>
           ))}
         </ul>
-        {rest > 0 && (
+        {/* De la sala a la agenda (07/12/2026): la agenda abre buscando esta sala, con todas sus funciones. */}
+        {pin.events.length > 1 && (
           <p className="map-sheet__actions">
-            <Link to="/agenda">Y {rest} más en la agenda</Link>
+            <Link to={`/agenda?q=${encodeURIComponent(pin.venue)}`} className="btn btn--secondary btn--small" data-ev="explore" data-ev-id="mapa_sala">
+              {rest > 0 ? `Ver las ${pin.events.length} en la agenda` : 'Ver en la agenda'}
+            </Link>
           </p>
         )}
       </>
@@ -290,9 +293,11 @@ export function MapPage({ now }: { now?: Date }) {
 
   const placeOk = (p: Place) => (!onlyFree || p.free) && (!kids || p.kids) && (group === 'all' || groupOf(p.kind) === group) && (!abierto || abiertoAhora(p.id, abierto, feriado) === true);
   const eventOk = (e: AgendaEvent) => (!onlyFree || e.free === true) && (momento === 'all' || momentosDe(e, dia ?? nextDate(e, today)).includes(momento));
-  const placeList = places.filter((p) => placeOk(p.place));
-  const escapadaList = onlyFree || group !== 'all' || abierto || momento !== 'all' ? [] : escapadas.filter((p) => !kids || p.escapada.chicos);
-  const venueList = kids || group !== 'all' || abierto ? [] : venues.flatMap((v) => (v.events.some(eventOk) ? [{ ...v, events: v.events.filter(eventOk) }] : []));
+  // La zona también filtra (07/12/2026): con "Palermo" puesto, los números y los puntos son solo de Palermo.
+  const enZona = (p: Pin) => zone === 'all' || p.zone === zone;
+  const placeList = places.filter((p) => enZona(p) && placeOk(p.place));
+  const escapadaList = onlyFree || group !== 'all' || abierto || momento !== 'all' ? [] : escapadas.filter((p) => enZona(p) && (!kids || p.escapada.chicos));
+  const venueList = kids || group !== 'all' || abierto ? [] : venues.filter(enZona).flatMap((v) => (v.events.some(eventOk) ? [{ ...v, events: v.events.filter(eventOk) }] : []));
   const nEvents = venueList.reduce((n, p) => n + p.events.length, 0);
   const pins: Pin[] = [...(show.place ? placeList : []), ...(show.escapada ? escapadaList : []), ...(show.venue ? venueList : [])];
   const nFilters = [group !== 'all', onlyFree, kids, Boolean(abierto), momento !== 'all', zone !== 'all'].filter(Boolean).length;

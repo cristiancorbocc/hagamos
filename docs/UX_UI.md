@@ -88,6 +88,9 @@ Si se suma una página o un flujo nuevo al sitio, se suma a `scripts/qa-visual.m
 mismo cambio.
 
 ## Decisiones (lo último arriba)
+- 07/12/2026 (dueño, "en desktop hay un campo vacío blanco"): toda sección nueva de la portada se mira en compu a
+  1100, 1440 y 1547 px; en la grilla de dos columnas una sección sola va a ancho completo, y una lista de 4 va de a 2
+  (nunca 3 + 1 huérfano).
 - 07/12/2026 (dueño, 8.ª tanda): fotos en grande con `<dialog>` nativo, nunca un visor de terceros; los filtros
   de una pantalla que se comparte van en el link con valores de lista cerrada; preguntas frecuentes: dos a la vista.
  los textos largos de fuentes van plegados en `<details>`; las sugerencias de

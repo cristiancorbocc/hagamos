@@ -135,7 +135,8 @@ describe('búsqueda y tarjetas', () => {
     // Los filtros del link quedan puestos y a la vista en la barra.
     expect(screen.getByRole('switch', { name: 'Solo gratis' })).toBeChecked();
     expect(screen.getByRole('combobox', { name: 'Zona' })).toHaveValue('Sur');
-    expect(screen.getByRole('button', { name: 'Limpiar filtros' })).toBeInTheDocument();
+    expect(screen.getByRole('button', { name: 'Limpiar filtros (2)' })).toBeInTheDocument();
+    expect(screen.getByRole('status')).toHaveTextContent(/· Sur · Gratis/);
   });
 
   it('la tarjeta muestra hora, “Con entrada” y los filtros dicen cuántas quedan', async () => {

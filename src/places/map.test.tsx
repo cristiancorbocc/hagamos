@@ -154,3 +154,18 @@ describe('filtros del mapa en el link (07/12/2026)', () => {
     expect(mapaQuery({ soloAgenda: false, zone: 'all', group: 'all', onlyFree: false, kids: false, momento: 'all', dia: null })).toBe('');
   });
 });
+
+describe('la zona filtra el mapa (07/12/2026)', () => {
+  it('con ?zona=palermo los números son solo de Palermo', () => {
+    window.history.replaceState({}, '', '/mapa?zona=palermo');
+    render(
+      <RouterProvider>
+        <MapPage now={new Date('2026-12-03T15:00:00Z')} />
+      </RouterProvider>,
+    );
+    const n = Number(screen.getByRole('button', { name: /^Lugares\s*\d+$/ }).textContent!.replace(/\D/g, ''));
+    expect(n).toBeGreaterThan(0);
+    expect(n).toBe(PLACES.filter((p) => p.zone === 'Palermo y Chacarita' && PLACE_COORDS[p.id]).length);
+    window.history.replaceState({}, '', '/');
+  });
+});
