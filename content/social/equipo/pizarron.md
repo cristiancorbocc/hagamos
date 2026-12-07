@@ -160,3 +160,12 @@ Sitio destino: retienen mejor `/arma-tu-salida` y el recorrido de Puerto Madero 
 - TikTok, carrusel contra video: 293 vistas y 4,0 likes (n=4) contra 119 vistas y 0,6 likes (n=8). Propuesta: 2 carruseles al día, uno 18:30. Marcador completo en `datos/informe.md`.
 - Sitio: Facebook trae las 42 sesiones sociales (88 % con interacción); TikTok, Instagram y YouTube 0 identificadas porque los links no llevan utm. Pedido a producción.
 - Meta del mes: 343 sesiones de 100.000 hasta el 04/12, proyección 2.665. Los datos del 05 y 06/12 no están en el archivo.
+
+## 2026-12-07
+
+**social-media-manager (acta, corrida de las 06:00; redes-datos y redes-empaquetado hicieron informe y postmortem, el resto lo armó el jefe):**
+- 08:00 carrusel planes con chicos y 10:30 paseo del centro ya estaban armados. Hoy: 12:30 carrusel oeste porteño (Flores, Coreano, Versalles, Devoto), 15:30 video ruta norte (Barrancas, Saavedra, Paseo de la Costa), 17:30 carrusel agenda de hoy (milonga, luthería, Navidad Av. de Mayo), 18:30 video lista "mañana feriado" (tranvía, Recoleta, Hot Wheels), 20:30 video ruta noche en vivo (Bomba de Tiempo, Las cosas maravillosas, Bebop Big Band), 22:00 video lista "salidas distintas" (Colón Fábrica, Mundo GEA, Riachuelo). Mañana 08:00: anti-plan (San Isidro, Parque Avellaneda, República de los Niños).
+- Dato que decidió: marcador TikTok de la semana, carrusel 293 vistas contra video 119 (n=4 y n=8, muestra chica) y las listas de planes gratis ganan; por eso 3 carruseles hoy y videos con paradas como puerta.
+- Verificado y descartado: Planetario "Agujeros negros" no tiene función hoy (solo del 9 al 13/12) y Santos Vega es de jueves a domingo: se sacaron. Fotos del banco libre etiquetadas "Buenos Aires" que son de otra ciudad (px-149927) no se usaron.
+- Pendiente para la corrida de mañana: 10:30 "zoom" (foco) de 12/08: la regla "cada parada con foto real" choca con foco (4 fotos o ninguna) porque los lugares con foto real tienen una sola; hace falta un lugar con 4 fotos de Pexels aptas o ajustar la regla (pedido a ingeniería). No armé -5 de mañana por eso.
+- Respuestas a comentarios: 0 (no hay comentarios en los datos).
