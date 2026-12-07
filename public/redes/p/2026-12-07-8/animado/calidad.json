@@ -1,0 +1,11 @@
+{
+  "fotos": [
+    {
+      "photo": "/lugares/konex.webp",
+      "source": "3840×2908",
+      "upscale": 0.66,
+      "mode": "sangre"
+    }
+  ],
+  "maxUpscale": 1.15
+}

@@ -1,0 +1,148 @@
+{
+ "date": "2026-12-07",
+ "publishAt": "20:30",
+ "pillar": "Salir",
+ "estilo": "noche",
+ "link": "https://www.chehagamos.com/agenda/tba-brjr4g",
+ "sources": [
+  "content/events.json#tba-brjr4g",
+  "content/events.json#tba-1mxacnm",
+  "content/curated-events.json#cur-bebop-big-band-lunes-diciembre",
+  "https://www.cckonex.org/espectaculo/la-bomba-de-tiempo/",
+  "https://www.plateanet.com/obra/23776?obra=LAS-COSAS-MARAVILLOSAS&paso=inicio",
+  "https://www.bebopclub.com.ar/"
+ ],
+ "contexto": {
+  "dia_semana": "lunes",
+  "franja": "noche",
+  "es_feriado": true,
+  "vispera_feriado": true,
+  "finde_largo": true,
+  "finde_xl": true,
+  "dias_libres_restantes": 1,
+  "after_office_ok": false,
+  "clima_caba": {
+   "hora": "20:00",
+   "temp": 22.3,
+   "lluvia": 4,
+   "tormenta": false,
+   "resumen": null
+  },
+  "mood_calendario": "finde-xl",
+  "angulo": "Finde XL (sábado 5/12 al martes 8/12): todavía quedan 1 día libre (martes). Planes para exprimirlos en Baires o una escapada; hoy también es día libre.",
+  "serie": "finde-en-caba"
+ },
+ "portada": {
+  "familia": "B",
+  "variante": "tipo-papel"
+ },
+ "experimento": {
+  "hipotesis": "Una ruta nocturna de 3 paradas con mini-mapa para el lunes feriado a la noche (tambores, teatro y jazz) se guarda y se manda más que una lista sin mapa.",
+  "cambio": "Plantilla ruta con coordenadas de la agenda, tema noche de lunes con propuestas en vivo, a las 20:30"
+ },
+ "slides": [
+  {
+   "kind": "cover",
+   "title": "Lunes feriado de noche: 3 planes en vivo",
+   "subtitle": "Tambores, teatro y jazz",
+   "photo": "/lugares/konex.webp",
+   "credit": "Foto: Ctangir / Wikimedia Commons (CC BY-SA 4.0)"
+  },
+  {
+   "kind": "closing",
+   "title": "Guardalo para esta noche",
+   "subtitle": "Más planes en chehagamos.com"
+  }
+ ],
+ "remotion": {
+  "plantilla": "ruta",
+  "look": {
+   "paleta": "naranja",
+   "titulo": "bloque",
+   "transicion": "barrido"
+  },
+  "gancho": {
+   "etiqueta": "Lunes de noche",
+   "lineas": [
+    "3 planes en vivo",
+    "para esta noche"
+   ],
+   "remate": [
+    "¿Con cuál",
+    "cerrás el finde?"
+   ],
+   "fotos": [
+    {
+     "id": "pexels-33476541",
+     "foco": "50% 50%"
+    },
+    {
+     "id": "pexels-33112815",
+     "foco": "50% 50%"
+    }
+   ]
+  },
+  "paradas": [
+   {
+    "antes": "Tambores en el Konex:",
+    "nombre": "La Bomba de Tiempo",
+    "barrio": "Balvanera",
+    "coords": [
+     -34.6065695,
+     -58.4105342
+    ],
+    "fotos": [],
+    "abreFeriado": "https://www.cckonex.org/espectaculo/la-bomba-de-tiempo/"
+   },
+   {
+    "antes": "Teatro en Corrientes:",
+    "nombre": "Las cosas maravillosas",
+    "barrio": "San Nicolás",
+    "coords": [
+     -34.6037357,
+     -58.3848672
+    ],
+    "fotos": [],
+    "abreFeriado": "https://www.plateanet.com/obra/23776?obra=LAS-COSAS-MARAVILLOSAS&paso=inicio"
+   },
+   {
+    "antes": "Swing y jazz de orquesta:",
+    "nombre": "Bebop Big Band",
+    "barrio": "Palermo",
+    "coords": [
+     -34.5870101,
+     -58.4315697
+    ],
+    "fotos": [],
+    "abreFeriado": "https://www.bebopclub.com.ar/"
+   }
+  ],
+  "cierre": {
+   "lineas": [
+    "Guardalo",
+    "para esta noche"
+   ],
+   "sitio": "chehagamos.com"
+  }
+ },
+ "instagram": {
+  "format": "reel",
+  "caption": "Lunes no laborable a la noche: 3 planes en vivo en Buenos Aires.\n\n🥁 La Bomba de Tiempo, en el Konex (Balvanera): tambores en el patio, solo para mayores de 18\n🎭 Las cosas maravillosas, en el Multiteatro Comafi (Corrientes): unipersonal con Natalie Pérez\n🎷 Bebop Big Band, en Palermo Soho: swing y jazz de orquesta, todos los lunes de diciembre\n\nConfirmá horarios y entradas en la fuente. ¿Con cuál cerrás el finde largo? Guardalo y mandáselo al grupo.\n\nMás en chehagamos.com (link en la bio).\n\n#buenosaires #lunesdenoche #quehacerenbuenosaires #findelargo",
+  "alt": [
+   "Ciudad Cultural Konex, con el título: Lunes feriado de noche, 3 planes en vivo.",
+   "Cierre: guardalo para esta noche. Más planes en chehagamos.com."
+  ]
+ },
+ "tiktok": {
+  "format": "video",
+  "title": "Qué hacer esta noche en Buenos Aires: 3 planes en vivo",
+  "caption": "Lunes de noche: La Bomba de Tiempo en el Konex, Las cosas maravillosas en Corrientes y Bebop Big Band en Palermo. ¿Con cuál cerrás el finde? Guardalo. Más en chehagamos.com #buenosaires #lunesdenoche #quehacerenbuenosaires"
+ },
+ "youtube": {
+  "title": "Qué hacer un lunes de noche en Buenos Aires: tambores, teatro y jazz #Shorts",
+  "description": "Tres planes en vivo para un lunes de noche en Buenos Aires: La Bomba de Tiempo en el Konex, Las cosas maravillosas en el Multiteatro Comafi y Bebop Big Band en Palermo. Más: https://www.chehagamos.com/agenda/tba-brjr4g\n\n#buenosaires #lunesdenoche"
+ },
+ "facebook": {
+  "text": "Lunes no laborable a la noche: 3 planes en vivo en Buenos Aires. La Bomba de Tiempo en el Konex (solo +18), Las cosas maravillosas en Corrientes y Bebop Big Band en Palermo Soho. Confirmá horarios y entradas en la fuente. ¿Con cuál cerrás el finde largo? Más: https://www.chehagamos.com/agenda/tba-brjr4g"
+ }
+}
