@@ -33,6 +33,13 @@
 - **Agenda**: un solo buscador (el propio); la lupa de la cabecera no sale en /agenda.
 - **Menú**: "Planes" → **"Ideas"** (sugerencias según con quién salís; la Agenda es todo lo que hay por fecha).
 
+## X descartada; Pinterest recomendada y reels de prueba más adelante (07/12/2026, dueño)
+
+- X: "olvidate de Twitter". La API cobra cada post y automatizar su web va contra sus reglas. El robot queda apagado.
+- Red nueva recomendada: Pinterest (API gratis, link por pin, pines que duran meses). Falta el sí del dueño y que cree
+  la cuenta. Plan completo por red en `docs/PLAN_VISTAS_REDES.md`.
+- Reels de prueba de Instagram: no con 8 seguidores; desde ~1.000, para el 10 % de exploración.
+
 ## X como 6.ª red, texto primero como Threads (07/12/2026, pedido del dueño)
 
 - Mismo motor que Threads (`scripts/social/x.mjs`): la pieza de la cola de cada turno, regla de 4 h, contexto

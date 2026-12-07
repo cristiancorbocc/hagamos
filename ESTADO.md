@@ -39,10 +39,9 @@ Horas de Buenos Aires (UTC−3).
   mes y blog en filas, "Cerca de" con miniaturas, portada sin "Cómo funciona". Palermo 39 → 7 pantallas, escapadas
   18 → ~8, blog 10,7 → 3,9, pizzerías 11 → 6. CSS: reglas muertas fuera (10,6 kB de 11).
 - 07/12: **UI del celular**, 1.ª y 2.ª tanda (fechas cortas, tarjeta compacta, pestaña "Ideas"): `DECISIONS.md`.
-- 07/12 (dueño: "crear mi cuenta de X y automatizar como Threads"): **robot de X listo y apagado** hasta tener las
-  claves (`scripts/social/x.mjs` desde `publish.mjs`, `redes.yml`). Texto primero como Threads, regla de 4 h, sin
-  repetir 7 días, contexto calendario en `validate.mjs`. API de X pago por uso: sin link por defecto (USD 0,015/post),
-  tope `X_TOPE_USD` = 5 por mes. Pasos en `docs/REDES_CONEXION.md` § X.
+- 07/12 (dueño): **plan de vistas por red** en `docs/PLAN_VISTAS_REDES.md` (reglas comunes, una sección por red,
+  Pinterest como red nueva gratis y cuándo usar reels de prueba: hoy no, desde ~1.000 seguidores). **X descartada**
+  (dueño: "olvidate de Twitter"; su API cobra cada post): `scripts/social/x.mjs` queda en el repo, apagado sin claves.
 - 07/12 (dueño): **monetización**. Principio cambiado: sin publicidad de terceros, pero afiliados y patrocinios
   sí, siempre marcados (`docs/PRINCIPIOS.md`, `DECISIONS.md`). Programas investigados en `docs/AFILIADOS.md`
   (Civitatis, GetYourGuide, Viator, Booking, Mercado Libre). Nueva **/contacto** con el email existente y "Contacto"
@@ -69,9 +68,6 @@ Horas de Buenos Aires (UTC−3).
 
 ## Pendiente
 
-- 👤 Dueño (X): crear la cuenta, la App en console.x.com con "Read and write", cargar crédito (gasto: lo decide el
-  dueño; con el modo sin link ≈ USD 3,60/mes) y las 4 claves `X_*` en GitHub Secrets (`docs/REDES_CONEXION.md` § X).
-  Decidir si va con link en cada post (`X_LINK=post`, ≈ USD 48/mes) o sin link (por defecto).
 - 👤 Dueño (perfil, una vez): subir `public/marca/perfil/avatar.png` como foto de perfil en las 5 redes, copiar las
   bios de `docs/IDENTIDAD_PERFILES_REDES.md` §1, crear las 4 destacadas de Instagram con sus portadas, los banners de
   YouTube y Facebook. Las 3 listas de YouTube las crea y llena el robot solo (06/12, dueño). Guardia y portada oficial
