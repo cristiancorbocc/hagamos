@@ -1,0 +1,23 @@
+{
+  "fotos": [
+    {
+      "photo": "/lugares/las-cuartetas.webp",
+      "source": "2048×3072",
+      "upscale": 0.53,
+      "mode": "sangre"
+    },
+    {
+      "photo": "/lugares/parque-chas.webp",
+      "source": "3568×2454",
+      "upscale": 0.55,
+      "mode": "sangre"
+    },
+    {
+      "photo": "/lugares/barrio-rawson.webp",
+      "source": "3840×2560",
+      "upscale": 0.53,
+      "mode": "sangre"
+    }
+  ],
+  "maxUpscale": 1.15
+}

@@ -1,0 +1,108 @@
+{
+  "date": "2026-12-06",
+  "publishAt": "21:45",
+  "horarioDelDueno": true,
+  "pillar": "Plan para hoy",
+  "estilo": "foto",
+  "link": "https://www.chehagamos.com/lugares/parque-chas",
+  "sources": [
+    "src/places/details.ts#las-cuartetas",
+    "src/places/details.ts#parque-chas",
+    "src/places/details.ts#barrio-rawson",
+    "content/feriados-ar.json#2026-12-07"
+  ],
+  "experimento": {
+    "hipotesis": "Una pieza que nombra el finde XL (quedan lunes y martes libres) se guarda más que un plan genérico de domingo.",
+    "cambio": "Reemplazo del after office borrado: ángulo del motor de contexto calendario, plan de hoy a la noche y paseo libre para el lunes no laborable."
+  },
+  "slides": [
+    {
+      "kind": "cover",
+      "title": "¿Domingo a la noche y te quedan dos días libres?",
+      "subtitle": "Finde XL: hoy tiene vibra de sábado"
+    },
+    {
+      "kind": "item",
+      "fecha": "2026-12-06",
+      "title": "Las Cuartetas",
+      "lines": [
+        "Esta noche: pizza al molde alta, sobre Corrientes.",
+        "Pedí la súper muzzarella o la fugazzeta rellena."
+      ],
+      "photo": "/lugares/las-cuartetas.webp",
+      "credit": "Foto: Aleposta / Wikimedia Commons (CC BY-SA 4.0)"
+    },
+    {
+      "kind": "item",
+      "fecha": "2026-12-07",
+      "title": "Parque Chas",
+      "lines": [
+        "Mañana lunes: el barrio de calles en círculo.",
+        "Bajá en De los Incas y caminalo sin mapa."
+      ],
+      "photo": "/lugares/parque-chas.webp",
+      "credit": "Foto: Roberto Fiadone / Wikimedia Commons (CC BY-SA 4.0)"
+    },
+    {
+      "kind": "item",
+      "fecha": "2026-12-07",
+      "title": "Barrio Rawson",
+      "lines": [
+        "Al lado, en Agronomía: casitas de los años treinta.",
+        "Ahí vivió Cortázar. Caminalo en silencio."
+      ],
+      "photo": "/lugares/barrio-rawson.webp",
+      "credit": "Foto: Roberto Fiadone / Wikimedia Commons (CC BY-SA 4.0)"
+    },
+    {
+      "kind": "closing",
+      "title": "Y el martes también es feriado",
+      "subtitle": "Guardalo. Más planes en chehagamos.com"
+    }
+  ],
+  "instagram": {
+    "format": "reel",
+    "caption": "¿Domingo a la noche y te quedan dos días libres? Finde XL: el lunes 7 no se labura y el martes 8 es feriado.\n\n🍕 Esta noche: Las Cuartetas, pizza al molde alta sobre Corrientes\nMañana lunes: perdete en Parque Chas, el barrio de calles en círculo (bajá en De los Incas y caminalo sin mapa)\nY al lado, el Barrio Rawson, en Agronomía: casitas de los años treinta donde vivió Cortázar\n\nConfirmá horarios en la fuente antes de salir. Guardalo y mandáselo a quien todavía no tiene plan.\n\nMás en chehagamos.com (link en la bio)\n\n#buenosaires #findelargo",
+    "alt": [
+      "Placa con el título: ¿Domingo a la noche y te quedan dos días libres?",
+      "Pizzería Las Cuartetas sobre la avenida Corrientes.",
+      "Calle curva de Parque Chas.",
+      "Casitas del Barrio Rawson, en Agronomía.",
+      "Cierre: y el martes también es feriado. Más planes en chehagamos.com."
+    ]
+  },
+  "tiktok": {
+    "format": "video",
+    "title": "Finde XL: te quedan dos días libres en Buenos Aires",
+    "caption": "Hoy pizza en Las Cuartetas; mañana lunes, perderse en Parque Chas y el Barrio Rawson. El martes también es feriado. Más en chehagamos.com #buenosaires #findelargo"
+  },
+  "youtube": {
+    "title": "Finde XL en Buenos Aires: qué hacer hoy y el lunes #Shorts",
+    "description": "Domingo a la noche con vibra de sábado y el lunes libre: Las Cuartetas, Parque Chas y el Barrio Rawson. Más: https://www.chehagamos.com/lugares/parque-chas"
+  },
+  "facebook": {
+    "text": "¿Domingo a la noche y te quedan dos días libres? Finde XL: el lunes 7 no se labura y el martes 8 es feriado.\n\nHoy: Las Cuartetas, pizza al molde sobre Corrientes.\nMañana: Parque Chas, el barrio de calles en círculo, y al lado el Barrio Rawson, donde vivió Cortázar.\n\nMás planes: https://www.chehagamos.com/lugares/parque-chas"
+  },
+  "threads": {
+    "gancho": "¿Domingo a la noche y te quedan dos días libres? Finde XL: el lunes 7 no se labura y el martes 8 es feriado."
+  },
+  "contexto": {
+    "dia_semana": "domingo",
+    "franja": "noche",
+    "es_feriado": false,
+    "vispera_feriado": true,
+    "finde_largo": true,
+    "finde_xl": true,
+    "dias_libres_restantes": 2,
+    "after_office_ok": false,
+    "clima_caba": {
+      "hora": "21:00",
+      "temp": 27.2,
+      "lluvia": 8,
+      "tormenta": false,
+      "resumen": null
+    },
+    "mood_calendario": "finde-xl",
+    "angulo": "Finde XL (sábado 5/12 al martes 8/12): todavía quedan 2 días libres (lunes y martes). Planes para exprimirlos en Baires o una escapada; esta noche tiene vibra de sábado."
+  }
+}
