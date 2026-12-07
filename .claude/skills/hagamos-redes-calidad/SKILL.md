@@ -14,6 +14,10 @@ Leé `docs/REDES_PLAYBOOK.md`, `docs/EQUIPO_REDES.md` y `.claude/agents/social-m
   de su turno (hora de Buenos Aires); si no, `validate.mjs` frena la cola y `publish.mjs` no la publica en ninguna red.
 - **Threads (5.ª, desde 06/12/2026)**: texto primero con link al plan (`threads.mjs`, ≤480). No sale si un evento
   nombrado empieza en menos de 4 h (hora de Buenos Aires) o si la misma URL salió en 7 días. Prueba: `threads.mjs dry-run`.
+- **Armonía de feed (06/12/2026)**: portada de familia A, B o C sin repetir con las anteriores; la guardia la
+  re-estiliza sola (`validate.mjs <fecha> --armonizar`). Toda pieza sale con su portada oficial
+  (`public/redes/p/<stem>/portada.jpg`): es el primer cuadro del video y la miniatura. Ver
+  `docs/IDENTIDAD_PERFILES_REDES.md`.
 - **A tiempo**: los turnos 08:00, 12:30, 17:30 y 21:30 (Buenos Aires); el robot arranca antes.
 - **Calidad visual**: fotos HD de Commons (nunca pixeladas ni de otro lugar), texto dentro de las zonas seguras,
   revisar los frames en tamaño completo antes de dar el OK (`scripts/social/sheet.mjs`).

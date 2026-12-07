@@ -146,3 +146,19 @@ Solo fotos del sitio (Commons, con crédito) o placas propias. Nunca fotos de la
 - **Pieza fuera de grilla** (reemplazo de último momento): archivo `<fecha>-9.json` con `"horarioDelDueno": true` y la hora pedida; el robot la publica en la primera corrida desde 10 min antes hasta 6 h después (si la hora ya pasó, sale con el turno siguiente, junto con la pieza de ese turno). Primer caso: `2026-12-06-9`, el reemplazo del after office del domingo 6/12.
 - **Mover una pieza de día**: no se edita la vieja (queda como registro): se arma una nueva para el turno nuevo con su `contexto`, y si la fecha nueva es del 08/12 en adelante, con el estándar editorial (formato de la grilla, paradas con foto real o carrusel con capa gráfica, gancho con tensión, ≤2 emojis por texto, visuales sin repetir en 45 días). Ejemplo: el after office pasó a `2026-12-09-7` como mapa táctico.
 
+## 11. Armonía de feed, portada oficial e hilo del día (06/12/2026)
+Detalle completo en `docs/IDENTIDAD_PERFILES_REDES.md`. Lo mínimo para producir:
+- **Familias de portada:** A (foto limpia), B (placa tipográfica, papel o naranja) y C (contraste: foto arriba y bloque
+  noche). Ninguna pieza repite familia con la anterior ni layout o color con las 2 anteriores. `seleccionar.mjs
+  <fecha>` da la `"portada"` de cada turno: se copia en la pieza igual que `"contexto"`.
+- **La guardia re-estiliza, no frena:** `render.mjs` y `validate.mjs <fecha> --armonizar` cambian la portada (y el
+  `estilo` del carrusel) si la pieza rompe la grilla. Lo publicado queda en `content/social/feed_secuencia.json`.
+- **Portada oficial** (`portada.mjs`, la dibuja `render.mjs`): `public/redes/p/<stem>/portada.jpg`. Es el primer
+  cuadro de todo video (0,2 s), el `cover_url` del reel de Instagram, el cuadro de tapa de TikTok y la miniatura de
+  YouTube. `portada.gancho` (6 palabras como máximo) si el gancho entero no entra.
+- **Hilo del día:** series Finde en CABA, Radar de Barrio y Sin Auto. Cada pieza retoma la anterior de su serie con
+  `retomaTexto()`; solo se nombra lo que de verdad salió (`validate.mjs` frena un "más temprano" falso). Threads es
+  la bitácora (serie y posición arriba del texto).
+- **YouTube:** cada video va solo a la lista de su serie (el robot crea la lista si falta).
+- **Prueba:** `node scripts/social/seleccionar.mjs --simular <fecha>` arma 8 portadas y la hoja del perfil en
+  `reports/feed-armonia/<fecha>/` (no va al repo).

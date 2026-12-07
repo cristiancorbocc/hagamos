@@ -53,7 +53,8 @@ Horas de Buenos Aires (UTC−3).
   `content/social/feed_secuencia.json`, portada oficial (`portada.mjs`; `remotion/src/grilla.ts`) como cover del reel,
   primer cuadro del video y miniatura de YouTube; hilo del día (Finde en CABA / Radar de Barrio / Sin Auto) y Threads
   como bitácora. Assets de perfil en `public/marca/perfil/`, guía `docs/IDENTIDAD_PERFILES_REDES.md`. Simulación de 8
-  turnos del 08/12: 0 quiebres (`seleccionar.mjs --simular 2026-12-08`). Rige desde la tanda del 08/12.
+  turnos del 08/12: 0 quiebres (`seleccionar.mjs --simular 2026-12-08`). Rige desde la tanda del 08/12. El robot
+  crea y llena las listas de YouTube por serie. Equipo de redes al día (playbook §11, agentes, skill de calidad; 07/12).
 - 06/12 (noche, dueño: "100% de planes con referencia fotográfica"): **toda tarjeta y ficha con foto real**. Exacta
   (lugar, sala o escapada) o de referencia de su categoría con "Foto ilustrativa" (pie discreto abajo), sin repetir
   en la misma pantalla (`src/photos/referencia.ts`, `PhotoScope`). 68 fotos nuevas en `public/fotos/pool/ref-*`.

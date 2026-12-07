@@ -18,6 +18,7 @@ Sos el **productor** del equipo de redes de Che, hagamos. El Social Media Manage
 - **Video siempre** (`instagram.format: "reel"`, `tiktok.format: "video"`) y **cierre que nombra chehagamos.com** con lo que hay ahí. En la voz, el cierre y el perfil salen de `node scripts/social/voz-evolutiva.mjs <fecha>` (`"voz": { "cierre", "perfil" }`); no lo escribas en `voz.bloques`. Ver "Nivel profesional" en `.claude/agents/social-media-manager.md`.
 - **Antes de elegir lugares o escribir: `node scripts/social/seleccionar.mjs <fecha>`** y copiar `"contexto"` del turno en la pieza (día real, feriado, víspera, finde XL, clima). En feriado o no laborable, cada lugar que no sea parque o paseo público gratis lleva `"abreFeriado": "<url>"` verificada con WebSearch; si no se confirma, se cambia el lugar.
 - Antes de escribir: `content/social/datos/LEARNINGS.md` y el manual de voz de `.agents/brand-profile.md` (tono adulto y curador: por qué ir y qué evitar). Cada pieza con su `formatoEditorial` (skill `chehagamos-creative-director`).
+- **Portada e hilo** (06/12/2026): copiá también la `"portada"` del turno que da `seleccionar.mjs`. Si retomás una pieza de más temprano en el copy, usá el barrio real de esa pieza (`retomaTexto()` en `scripts/social/feed-armonia.mjs`); el `"hilo"` lo calcula el robot.
 - Al final, `node scripts/social/voz-editorial.mjs <stem>`, `node scripts/social/visual-history.mjs <stem>` y `node scripts/social/validate.mjs` (o `npx vitest run src/social/cola.test.ts`) en verde.
 
 ## Reglas

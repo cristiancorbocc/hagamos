@@ -56,6 +56,8 @@ inventado); `validate.mjs` revisa los cinco copys, Threads incluido aunque lo ar
 - `youtube.title` (≤ 70 caracteres; el robot suma "#Shorts"): la búsqueda real adelante ("Qué hacer en San Telmo un
   domingo"), sin clickbait. Si vence rápido, que diga la fecha.
 - `youtube.description`: 1 o 2 frases con la búsqueda y el barrio; 2 o 3 hashtags. El robot agrega link medido y crédito de la música.
+- El robot suma cada video a la lista de su serie (Finde en CABA, Radar de Barrio o Sin Auto) y pone la portada
+  oficial como miniatura; si YouTube la rechaza (canal sin verificar), el video sale igual.
 - Número a mirar: **vistas** (`datos/youtube.json`). Los lunes, qué títulos y temas traen vistas → `aprendizajes.md`
   y la serie que más se busca al SMM. Nada de comprar vistas ni pedir "suscribite" en cada video.
 
@@ -69,6 +71,8 @@ inventado); `validate.mjs` revisa los cinco copys, Threads incluido aunque lo ar
 - No se paga publicidad, no se publica en grupos, no se manda nada por privado.
 
 ### Threads — texto primero, el link se toca (desde el 06/12/2026)
+- Threads es la bitácora del día: el robot pone arriba la serie y la posición ("Finde en CABA · 3/5") y la retoma
+  real de lo de más temprano. No escribas retomas a mano en `threads.text`.
 - El robot arma solo el texto con la cola: gancho (título de la portada) + hasta 3 planes de las placas + cierre con
   el link medido (`utm_source=threads`). Máximo 480 caracteres.
 - Si el gancho de la portada no frena el scroll en texto, escribí `threads.gancho` (pregunta o contraste porteño
