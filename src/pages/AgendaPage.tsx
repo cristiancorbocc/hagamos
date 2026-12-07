@@ -43,6 +43,7 @@ import { ssrComponents } from '../ssrComponents';
 import { Link, useRouter } from '../router';
 import { PhotoScope, useCardImage } from '../components/PhotoScope';
 import { PlanThumb } from '../components/PlanThumb';
+import { FiltroGrupo, FiltrosPanel } from '../components/FiltrosPanel';
 
 /** Cuántas actividades se muestran por sección antes de “Ver las N”. */
 export const SECTION_PREVIEW = 4;
@@ -328,7 +329,7 @@ export function AgendaPage({ events = AGENDA_EVENTS, now, fixedCategory, landing
         momento,
         results: visible.length,
       };
-      trackEvent(visible.length > 0 ? 'agenda_filter' : 'no_results', params);
+      trackEvent(visible.length > 0 ? 'filtro' : 'no_results', params);
     }, 1000);
     return () => clearTimeout(t);
   }, [filterKey, when, onlyFree, zone, fixedCategory, searching, visible.length, momento]);
@@ -515,45 +516,59 @@ export function AgendaPage({ events = AGENDA_EVENTS, now, fixedCategory, landing
               </button>
             </p>
           )}
-          {/* 3 · Dónde y cuánto: un selector y un interruptor, junto al resultado. */}
+          {/* 3 · Dónde y cuándo del día: en el panel de filtros (patrón único, 07/12/2026); "Gratis", a la vista. */}
           <div className="filter-bar">
-            {zones.length > 1 && (
-              <label className={zone === 'all' ? 'select-pill' : 'select-pill select-pill--on'}>
-                <span className="visually-hidden">Zona</span>
-                <select value={zone} onChange={(ev) => setZone(ev.target.value)}>
-                  <option value="all">Toda la ciudad</option>
-                  {zones.map((z) => {
-                    const barrios = barriosOf(z);
-                    return (
-                      <optgroup key={z} label={`Zona ${z}`}>
-                        <option value={z} disabled={zone !== z && whereCount(z) === 0}>
-                          {z} · {whereCount(z)}
-                        </option>
-                        {barrios.length > 1 &&
-                          barrios.map((b) => (
-                            <option key={b} value={`b:${b}`} disabled={zone !== `b:${b}` && whereCount(`b:${b}`) === 0}>
-                              {b} · {whereCount(`b:${b}`)}
+            <FiltrosPanel
+              activos={(zone !== 'all' ? 1 : 0) + (momento !== 'all' ? 1 : 0)}
+              resultados={visible.length}
+              unidad={visible.length === 1 ? 'actividad' : 'actividades'}
+              onLimpiar={() => {
+                setZone('all');
+                setMomento('all');
+              }}
+            >
+              <FiltroGrupo titulo="Zona o barrio">
+                {zones.length > 1 && (
+                  <label className={zone === 'all' ? 'select-pill' : 'select-pill select-pill--on'}>
+                    <span className="visually-hidden">Zona</span>
+                    <select value={zone} onChange={(ev) => setZone(ev.target.value)}>
+                      <option value="all">Toda la ciudad</option>
+                      {zones.map((z) => {
+                        const barrios = barriosOf(z);
+                        return (
+                          <optgroup key={z} label={`Zona ${z}`}>
+                            <option value={z} disabled={zone !== z && whereCount(z) === 0}>
+                              {z} · {whereCount(z)}
                             </option>
-                          ))}
-                      </optgroup>
-                    );
-                  })}
-                </select>
-              </label>
-            )}
-            {/* Tarde / Noche (07/12/2026): solo cuenta lo que tiene hora publicada en la fuente. */}
-            <label className={momento === 'all' ? 'select-pill' : 'select-pill select-pill--on'}>
-              <span className="visually-hidden">Momento del día</span>
-              <select value={momento} onChange={(ev) => setMomento(ev.target.value as Momento | 'all')}>
-                <option value="all">A cualquier hora</option>
-                <option value="tarde" disabled={momento !== 'tarde' && momentoCount('tarde') === 0}>
-                  De tarde · {momentoCount('tarde')}
-                </option>
-                <option value="noche" disabled={momento !== 'noche' && momentoCount('noche') === 0}>
-                  De noche · {momentoCount('noche')}
-                </option>
-              </select>
-            </label>
+                            {barrios.length > 1 &&
+                              barrios.map((b) => (
+                                <option key={b} value={`b:${b}`} disabled={zone !== `b:${b}` && whereCount(`b:${b}`) === 0}>
+                                  {b} · {whereCount(`b:${b}`)}
+                                </option>
+                              ))}
+                          </optgroup>
+                        );
+                      })}
+                    </select>
+                  </label>
+                )}
+              </FiltroGrupo>
+              <FiltroGrupo titulo="Momento del día">
+                {/* Tarde / Noche (07/12/2026): solo cuenta lo que tiene hora publicada en la fuente. */}
+                <label className={momento === 'all' ? 'select-pill' : 'select-pill select-pill--on'}>
+                  <span className="visually-hidden">Momento del día</span>
+                  <select value={momento} onChange={(ev) => setMomento(ev.target.value as Momento | 'all')}>
+                    <option value="all">A cualquier hora</option>
+                    <option value="tarde" disabled={momento !== 'tarde' && momentoCount('tarde') === 0}>
+                      De tarde · {momentoCount('tarde')}
+                    </option>
+                    <option value="noche" disabled={momento !== 'noche' && momentoCount('noche') === 0}>
+                      De noche · {momentoCount('noche')}
+                    </option>
+                  </select>
+                </label>
+              </FiltroGrupo>
+            </FiltrosPanel>
             <button
               type="button"
               role="switch"

@@ -17,6 +17,8 @@ import { abiertoAhora, ahoraEnBA, esFeriado } from '../places/horarios';
 import { PLACES, type Place, PLACE_GROUPS, filterFromQuery, groupOf, type PlaceGroup } from '../places/places';
 import { placeImage, placeMapUrl, placePath } from '../places/paths';
 import { SITE_URL } from '../config/site';
+import { FiltroGrupo, FiltrosPanel } from '../components/FiltrosPanel';
+import { useMedirFiltros } from '../analytics/useMedirFiltros';
 import { Link } from '../router';
 import { useAnnounce } from '../state/AppState';
 import { ESCAPADAS, escapadaPath, tiempoLabel, type Escapada } from '../escapadas/escapadas';
@@ -271,7 +273,6 @@ export function MapPage({ now }: { now?: Date }) {
   const [kids, setKids] = useState(initial === 'chicos' || desdeLink.chicos);
   const [abierto, setAbierto] = useState<Date | null>(null);
   const [momento, setMomento] = useState<Momento | 'all'>(desdeLink.momento);
-  const [filtersOpen, setFiltersOpen] = useState(initial !== 'all' || desdeLink.zone !== 'all' || desdeLink.gratis || desdeLink.chicos || desdeLink.momento !== 'all');
   const [full, setFull] = useState(false);
   const [selected, setSelected] = useState<Pin | null>(null);
   const [inView, setInView] = useState<string[] | null>(null);
@@ -300,7 +301,9 @@ export function MapPage({ now }: { now?: Date }) {
   const venueList = kids || group !== 'all' || abierto ? [] : venues.filter(enZona).flatMap((v) => (v.events.some(eventOk) ? [{ ...v, events: v.events.filter(eventOk) }] : []));
   const nEvents = venueList.reduce((n, p) => n + p.events.length, 0);
   const pins: Pin[] = [...(show.place ? placeList : []), ...(show.escapada ? escapadaList : []), ...(show.venue ? venueList : [])];
-  const nFilters = [group !== 'all', onlyFree, kids, Boolean(abierto), momento !== 'all', zone !== 'all'].filter(Boolean).length;
+  // "Gratis" va a la vista; el resto, en el panel de filtros (patrón único, 07/12/2026).
+  useMedirFiltros('mapa', { capas: (Object.keys(show) as Kind[]).filter((k) => show[k]).join('+') || 'ninguna', tipo: group, where: zone, free: onlyFree, kids, abierto: Boolean(abierto), momento, when: dia ?? 'semana' }, pins.length);
+  const nFilters = [group !== 'all', kids, Boolean(abierto), momento !== 'all', zone !== 'all'].filter(Boolean).length;
 
   // Crear el mapa (solo en el navegador).
   useEffect(() => {
@@ -467,37 +470,44 @@ export function MapPage({ now }: { now?: Date }) {
 
       {/* Capas = leyenda: cada color se prende y se apaga. Los filtros finos van plegados. */}
       <div className="quick-audience chip-row map-layers" role="group" aria-label="Qué mostrar">
-        <button type="button" className="btn btn--chip" aria-expanded={filtersOpen} aria-controls="map-filtros" onClick={() => setFiltersOpen((v) => !v)}>
-          Filtros{nFilters > 0 ? ` · ${nFilters}` : ''}
-        </button>
+        <FiltrosPanel
+          activos={nFilters}
+          resultados={pins.length}
+          unidad={pins.length === 1 ? 'punto en el mapa' : 'puntos en el mapa'}
+          onLimpiar={() => {
+            setGroup('all');
+            setKids(false);
+            setAbierto(null);
+            setMomento('all');
+            setZone('all');
+          }}
+        >
+          <FiltroGrupo titulo="Cuándo">
+            {chip(Boolean(abierto), 'Abierto ahora', () => setAbierto((v) => (v ? null : (now ?? new Date()))))}
+            {chip(momento === 'tarde', 'De tarde', () => setMomento((v) => (v === 'tarde' ? 'all' : 'tarde')))}
+            {chip(momento === 'noche', 'De noche', () => setMomento((v) => (v === 'noche' ? 'all' : 'noche')))}
+          </FiltroGrupo>
+          <FiltroGrupo titulo="Con quién">{chip(kids, 'Con chicos', () => setKids((v) => !v))}</FiltroGrupo>
+          <FiltroGrupo titulo="Tipo de lugar">
+            {chip(group === 'all', 'Todos los tipos', () => setGroup('all'))}
+            {PLACE_GROUPS.map((g) => (
+              <span key={g.id}>{chip(group === g.id, g.label, () => setGroup(g.id))}</span>
+            ))}
+          </FiltroGrupo>
+          <FiltroGrupo titulo="Zona">
+            {chip(zone === 'all', 'Toda la ciudad', () => setZone('all'))}
+            {ZONES.map((z) => (
+              <span key={z}>{chip(zone === z, ZONE_LABEL[z], () => setZone(z))}</span>
+            ))}
+            {chip(zone === 'Escapadas', 'Escapadas', () => setZone('Escapadas'))}
+          </FiltroGrupo>
+          {abierto && <p className="section-hint">“Abierto ahora” muestra solo lugares con horario confirmado en su fuente y calles para recorrer de 8 a 21.</p>}
+        </FiltrosPanel>
+        {chip(onlyFree, 'Gratis', () => setOnlyFree((v) => !v))}
         {layerChip('place', 'Lugares', placeList.length)}
         {layerChip('venue', dia ? (dia === today ? 'Hoy' : 'Ese día') : 'Esta semana', nEvents)}
         {layerChip('escapada', 'Escapadas', escapadaList.length)}
       </div>
-      <div id="map-filtros" className="map-filters" hidden={!filtersOpen}>
-        <div className="quick-audience chip-row" role="group" aria-label="Cómo">
-          {chip(onlyFree, 'Gratis', () => setOnlyFree((v) => !v))}
-          {chip(kids, 'Con chicos', () => setKids((v) => !v))}
-          {chip(Boolean(abierto), 'Abierto ahora', () => setAbierto((v) => (v ? null : (now ?? new Date()))))}
-          {chip(momento === 'tarde', 'De tarde', () => setMomento((v) => (v === 'tarde' ? 'all' : 'tarde')))}
-          {chip(momento === 'noche', 'De noche', () => setMomento((v) => (v === 'noche' ? 'all' : 'noche')))}
-        </div>
-        <div className="quick-audience chip-row" role="group" aria-label="Tipo de lugar">
-          {chip(group === 'all', 'Todos los tipos', () => setGroup('all'))}
-          {PLACE_GROUPS.map((g) => (
-            <span key={g.id}>{chip(group === g.id, g.label, () => setGroup(g.id))}</span>
-          ))}
-        </div>
-        <div className="quick-audience chip-row" role="group" aria-label="Zona">
-          {chip(zone === 'all', 'Toda la ciudad', () => setZone('all'))}
-          {ZONES.map((z) => (
-            <span key={z}>{chip(zone === z, ZONE_LABEL[z], () => setZone(z))}</span>
-          ))}
-          {chip(zone === 'Escapadas', 'Escapadas', () => setZone('Escapadas'))}
-        </div>
-        {abierto && <p className="section-hint">“Abierto ahora” muestra solo lugares con horario confirmado en su fuente y calles para recorrer de 8 a 21.</p>}
-      </div>
-
       <div ref={wrap} className={`map-wrap${full ? ' is-full' : ''}`}>
         <div
           ref={box}
@@ -508,7 +518,7 @@ export function MapPage({ now }: { now?: Date }) {
         <button type="button" className="btn btn--secondary map-full-btn" onClick={() => setFull((v) => !v)} aria-pressed={full}>
           {full ? 'Cerrar' : 'Pantalla completa'}
         </button>
-        <button type="button" className="map-me-btn" onClick={cercaMio} data-ev="filter" data-ev-id="cerca_mio">
+        <button type="button" className="map-me-btn" onClick={cercaMio} data-ev="filtro" data-ev-type="mapa" data-ev-id="cerca_mio">
           <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" aria-hidden="true" focusable="false">
             <circle cx="12" cy="12" r="4" />
             <path d="M12 2v3M12 19v3M2 12h3M19 12h3" />

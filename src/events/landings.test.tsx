@@ -1,4 +1,4 @@
-import { render, screen, within } from '@testing-library/react';
+import { fireEvent, render, screen, within } from '@testing-library/react';
 import { looseAll } from '../test/ld';
 import userEvent from '@testing-library/user-event';
 import { afterEach, describe, expect, it } from 'vitest';
@@ -134,6 +134,7 @@ describe('búsqueda y tarjetas', () => {
     expect(screen.getAllByRole('article').filter((a) => a.classList.contains('event-card'))).toHaveLength(1);
     // Los filtros del link quedan puestos y a la vista en la barra.
     expect(screen.getByRole('switch', { name: 'Solo gratis' })).toBeChecked();
+    fireEvent.click(screen.getByRole('button', { name: /^Filtros/ })); // zona y momento viven en el panel de filtros
     expect(screen.getByRole('combobox', { name: 'Zona' })).toHaveValue('Sur');
     expect(screen.getByRole('button', { name: 'Limpiar filtros (2)' })).toBeInTheDocument();
     expect(screen.getByRole('status')).toHaveTextContent(/· Sur · Gratis/);
@@ -148,6 +149,7 @@ describe('búsqueda y tarjetas', () => {
     expect(within(screen.getByRole('article', { name: 'Obra con entrada' })).getByText('Con entrada')).toBeInTheDocument();
     expect(within(screen.getByRole('article', { name: 'Muestra de diciembre' })).getByText(/de 10 a 18 h/)).toBeInTheDocument();
     expect(screen.getByRole('switch', { name: 'Solo gratis' })).toHaveTextContent('Gratis1');
+    await user.click(screen.getByRole('button', { name: /^Filtros/ })); // zona y momento viven en el panel de filtros
     const zona = screen.getByRole('combobox', { name: 'Zona' });
     expect(within(zona).getByRole('option', { name: 'Norte · 1' })).toBeEnabled();
     await user.selectOptions(zona, 'Norte');

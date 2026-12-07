@@ -100,7 +100,8 @@ export type EventName =
   | 'ticket_click' // fue a entradas o a la fuente de una actividad (clave)
   | 'add_to_calendar' // agendó una actividad (clave)
   | 'directions_click' // tocó Cómo llegar (clave)
-  | 'agenda_filter' // usó un filtro de la agenda
+  | 'agenda_filter' // (hasta el 07/12/2026) usó un filtro de la agenda; desde entonces, 'filtro'
+  | 'filtro' // cambió un filtro en agenda, lugares, mapa o escapadas (content_type = página; when, momento, where, tipo, free, abierto, results)
   | 'blog_cta' // desde un artículo, fue a otra parte del sitio
   | 'blog_read_50' // leyó la mitad de una guía (item_id = guía, label = temas)
   | 'blog_read_100' // llegó al final de una guía

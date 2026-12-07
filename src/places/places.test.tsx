@@ -1,4 +1,4 @@
-import { render, screen, within } from '@testing-library/react';
+import { fireEvent, render, screen, within } from '@testing-library/react';
 import { looseAll } from '../test/ld';
 import userEvent from '@testing-library/user-event';
 import { afterEach, describe, expect, it } from 'vitest';
@@ -82,6 +82,7 @@ describe('barrios en la agenda', () => {
   it('el selector agrupa por zona y deja elegir un barrio', async () => {
     const user = userEvent.setup();
     renderAgenda();
+    await user.click(screen.getByRole('button', { name: /^Filtros/ })); // zona y barrio viven en el panel de filtros
     const where = screen.getByRole('combobox', { name: 'Zona' });
     const centro = within(where).getByRole('group', { name: 'Zona Centro' });
     expect(within(centro).getAllByRole('option').map((o) => o.textContent)).toEqual(['Centro · 3', 'San Nicolás · 2', 'Balvanera · 1']);
@@ -94,6 +95,7 @@ describe('barrios en la agenda', () => {
 
   it('abre en el barrio del link y recomienda lugares de ahí', () => {
     renderAgenda('/agenda?cuando=todo&barrio=san-nicolas');
+    fireEvent.click(screen.getByRole('button', { name: /^Filtros/ })); // zona y barrio viven en el panel de filtros
     expect(screen.getByRole('combobox', { name: 'Zona' })).toHaveValue('b:San Nicolás');
     expect(screen.getAllByRole('article', { name: /^[abcd]$/ })).toHaveLength(2);
     const nearby = screen.getByRole('region', { name: 'Lugares para ir en San Nicolás' });
@@ -126,6 +128,7 @@ describe('página de lugares', () => {
     for (const p of PLACES) expect(document.querySelector(`.all-places a[href="/lugares/${p.id}"]`)).not.toBeNull();
     await user.click(screen.getByRole('button', { name: 'Mostrar más lugares' }));
     expect(screen.getAllByRole('article')).toHaveLength(PAGE_SIZE * 2);
+    await user.click(screen.getByRole('button', { name: /^Filtros/ })); // zona y barrio viven en el panel de filtros
     await user.click(screen.getByRole('button', { name: 'Zona Oeste' }));
     const oeste = placesIn({ zone: 'Oeste' }).length;
     expect(screen.getAllByRole('article')).toHaveLength(Math.min(oeste, PAGE_SIZE));
@@ -149,6 +152,7 @@ describe('página de lugares', () => {
     const comer = PLACES.filter((p) => groupOf(p.kind) === 'comer');
     expect(screen.getAllByRole('article')).toHaveLength(Math.min(comer.length, PAGE_SIZE));
     expect(screen.getByRole('status')).toHaveTextContent(`${comer.length} lugares`);
+    await user.click(screen.getByRole('button', { name: /^Filtros/ })); // zona y barrio viven en el panel de filtros
     await user.click(screen.getByRole('button', { name: 'Zona Sur' }));
     expect(screen.getAllByRole('article')).toHaveLength(Math.min(PAGE_SIZE, comer.filter((p) => p.zone === 'Sur').length));
     expect(window.location.search).toBe('?zona=sur&tipo=comer');

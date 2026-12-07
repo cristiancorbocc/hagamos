@@ -3634,6 +3634,9 @@ html:has(.toast--visible) .salida-fab {
 }
 
 .abierto-ahora {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--s2);
   margin: var(--s3) 0 0;
 }
 

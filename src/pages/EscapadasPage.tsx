@@ -1,4 +1,5 @@
 import { useEffect, useRef, useState } from 'react';
+import { useMedirFiltros } from '../analytics/useMedirFiltros';
 import './EscapadasPage.css';
 import { DataTable } from '../components/DataTable';
 import { PageHeading } from '../components/PageHeading';
@@ -278,6 +279,7 @@ export function EscapadasPage({ slug }: { slug?: string }) {
     const query = filtro === 'todas' ? '' : `?tipo=${filtro}`;
     if (window.location.search !== query) window.history.replaceState(window.history.state, '', `${ESCAPADAS_PATH}${query}`);
   }, [filtro, slug]);
+  useMedirFiltros('escapadas', { tipo: filtro }, ESCAPADAS.filter((e) => pasaFiltro(e, filtro)).length);
   if (slug) {
     const e = escapadaBySlug(slug);
     return e ? <Detail e={e} /> : <NotFoundPage />;

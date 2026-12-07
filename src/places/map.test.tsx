@@ -57,9 +57,11 @@ describe('mapa', () => {
     fireEvent.click(lugares);
     expect(lugares).toHaveAttribute('aria-pressed', 'false');
     expect(screen.getByRole('region', { name: /Mapa: 0 lugares/ })).toBeInTheDocument();
-    // Los filtros finos están plegados.
+    // Los filtros finos están en el panel de filtros (patrón único); "Gratis" queda a la vista.
+    expect(screen.getByRole('button', { name: 'Gratis' })).toBeInTheDocument();
+    expect(screen.queryByRole('button', { name: 'De noche' })).not.toBeInTheDocument();
     const filtros = screen.getByRole('button', { name: 'Filtros' });
-    expect(filtros).toHaveAttribute('aria-expanded', 'false');
+    expect(filtros).toHaveAttribute('aria-haspopup', 'dialog');
     fireEvent.click(filtros);
     expect(screen.getByRole('button', { name: 'De noche' })).toBeInTheDocument();
     fireEvent.click(screen.getByRole('button', { name: 'Pantalla completa' }));
@@ -77,7 +79,8 @@ describe('mapa', () => {
     );
     const n = PLACES.filter((p) => groupOf(p.kind) === 'comer' && PLACE_COORDS[p.id]).length;
     expect(screen.getByRole('region', { name: `Mapa: ${n} lugares, 0 escapadas y 0 actividades de esta semana` })).toBeInTheDocument();
-    // Con un filtro que llega en la dirección, el panel de filtros arranca abierto.
+    // El filtro que llega en la dirección se cuenta en el botón y está marcado adentro del panel.
+    fireEvent.click(screen.getByRole('button', { name: 'Filtros · 1' }));
     expect(screen.getByRole('button', { name: 'Comer' })).toHaveAttribute('aria-pressed', 'true');
     fireEvent.click(screen.getByRole('button', { name: 'Todos los tipos' }));
     expect(screen.getByRole('region', { name: /Mapa: \d+ lugares, \d+ escapadas y [1-9]\d* actividades/ })).toBeInTheDocument();

@@ -1,6 +1,6 @@
 import { useEffect, useMemo, useState, useTransition } from 'react';
 import { abiertoAhora, ahoraEnBA, conHorarioConocido, esFeriado, PASEO_CALLEJERO } from '../places/horarios';
-import { PHOTO_CREDITS_PATH, placePath } from '../places/paths';
+import { PHOTO_CREDITS_PATH, barrioPath, placePath } from '../places/paths';
 import { ESCAPADAS } from '../escapadas/escapadas';
 import { ESCAPADA_PHOTOS } from '../escapadas/photos';
 import { PageHeading } from '../components/PageHeading';
@@ -11,7 +11,10 @@ import { PLACE_PHOTOS } from '../places/photos';
 import { PLACE_GALLERY } from '../places/gallery';
 import { POOL_CREDITS } from '../photos/poolCredits';
 import { postBySlug, postLang } from '../blog/posts';
-import { BarrioLinks, PlaceOrBarrio, TypeLinks } from './PlaceDetailPages';
+import { BARRIOS_WITH_PAGE, BarrioLinks, PlaceOrBarrio, TypeLinks } from './PlaceDetailPages';
+import { FiltroGrupo, FiltrosPanel } from '../components/FiltrosPanel';
+import { useMedirFiltros } from '../analytics/useMedirFiltros';
+import { barrioSlug } from '../events/zones';
 
 const ZONE_TITLE: Record<PlaceZone, string> = {
   Centro: 'Centro',
@@ -30,6 +33,10 @@ const ZONE_HINT: Record<PlaceZone, string> = {
   Oeste: 'Caballito, Boedo, Flores, Mataderos y Villa Devoto.',
   Escapadas: 'Fuera de la ciudad, para ir y volver en el día.',
 };
+
+/** Barrios con página propia de una zona (o de todas), en el orden de la lista. */
+const barriosDe = (zone: PlaceZone | 'all') =>
+  BARRIOS_WITH_PAGE.filter((b) => PLACES.some((p) => p.barrio === b && p.zone !== 'Escapadas' && (zone === 'all' || p.zone === zone)));
 
 /** Chips de tipo: los grupos y dos atajos. */
 export const FILTER_CHIPS: readonly { id: PlaceFilter; label: string }[] = [...PLACE_GROUPS, { id: 'chicos', label: 'Con chicos' }, { id: 'gratis', label: 'Gratis' }];
@@ -117,6 +124,7 @@ export function PlacesPage({ now }: { now?: Date } = {}) {
     visible,
   );
   const shownTotal = shown.reduce((a, b) => a + b, 0);
+  useMedirFiltros('lugares', { tipo, where: zone, abierto }, total);
   const conocidos = conHorarioConocido(PLACES.map((p) => p.id).filter((id) => !PASEO_CALLEJERO.includes(id)), at);
   // La primera tarjeta visible carga su foto ya (no en diferido): es la que se ve al abrir.
   const firstZone = shown.findIndex((n) => n > 0);
@@ -146,24 +154,35 @@ export function PlacesPage({ now }: { now?: Date } = {}) {
             </button>
           ))}
         </div>
-        <div className="quick-audience chip-row" role="group" aria-label="Zona">
-          <button type="button" className="btn btn--chip" aria-pressed={zone === 'all'} onClick={() => setZone('all')}>
-            Todas
-          </button>
-          {PLACE_ZONES.map((z) => (
-            <button key={z} type="button" className="btn btn--chip" aria-pressed={zone === z} onClick={() => setZone(z)}>
-              {ZONE_TITLE[z]}
-            </button>
-          ))}
-        </div>
-        <p className="abierto-ahora">
-          <button type="button" role="switch" aria-checked={abierto} className="switch-pill" onClick={() => setAbierto(!abierto)} data-ev="filter" data-ev-id="abierto_ahora">
+        {/* Patrón único (07/12/2026): el tipo a la vista; zona y barrio, en el panel de filtros. */}
+        <div className="abierto-ahora">
+          <FiltrosPanel activos={zone !== 'all' ? 1 : 0} resultados={total} unidad={total === 1 ? 'lugar' : 'lugares'} onLimpiar={() => setZone('all')}>
+            <FiltroGrupo titulo="Zona">
+              <button type="button" className="btn btn--chip" aria-pressed={zone === 'all'} onClick={() => setZone('all')}>
+                Todas
+              </button>
+              {PLACE_ZONES.map((z) => (
+                <button key={z} type="button" className="btn btn--chip" aria-pressed={zone === z} onClick={() => setZone(z)}>
+                  {ZONE_TITLE[z]}
+                </button>
+              ))}
+            </FiltroGrupo>
+            {/* Barrios con página propia: links (cada uno es una página que Google encuentra), de la zona elegida. */}
+            <FiltroGrupo titulo={zone === 'all' ? 'O un barrio' : `Barrios de ${ZONE_TITLE[zone]}`}>
+              {barriosDe(zone).map((b) => (
+                <Link key={b} to={barrioPath(barrioSlug(b))} className="btn btn--chip" data-ev="filtro" data-ev-type="lugares" data-ev-id="barrio" data-ev-label={b}>
+                  {b}
+                </Link>
+              ))}
+            </FiltroGrupo>
+          </FiltrosPanel>
+          <button type="button" role="switch" aria-checked={abierto} className="switch-pill" onClick={() => setAbierto(!abierto)} data-ev="filtro" data-ev-type="lugares" data-ev-id="abierto_ahora">
             <span className="switch-track" aria-hidden="true">
               <span className="switch-thumb" />
             </span>
             Abierto ahora
           </button>
-        </p>
+        </div>
       </div>
 
       <div className="filter-result">

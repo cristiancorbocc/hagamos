@@ -1,5 +1,18 @@
 # DECISIONS — MVP local HAGAMOS (2026-11-10)
 
+## Patrón único de filtros y medición (07/12/2026, dueño: "Sí, avanzá")
+
+- Analytics (30 días al 07/12): 412 personas; filtros de la agenda usados 2 veces; la gente llega por Google a páginas
+  que ya son un filtro (/lugares/tipo/pizzerias 72 vistas, feriado 8/12 24). Pocos datos: se decide por criterio y se mide.
+- Patrón: a la vista el "qué" (tipos o categorías), el "cuándo" de la agenda y un interruptor (Gratis en agenda y mapa,
+  Abierto ahora en lugares); lo demás en "Filtros · n", un `<dialog>` nativo (`src/components/FiltrosPanel.tsx`) que en
+  el celular sube desde abajo y en la compu se abre a la derecha, con "Limpiar (n)" y "Ver N resultados". Su CSS va
+  aparte (app.css está en 11,0/11 kB) y se baja apenas carga la página; el panel arranca cerrado, así que nada salta.
+- Lugares: zona en el panel y barrios como links a su página (`/barrios/…`), que Google indexa. Escapadas queda igual
+  (una sola dimensión de 6 opciones: no necesita panel).
+- Medición: evento `filtro` (`src/analytics/useMedirFiltros.ts`) con `content_type` = página y cómo quedaron los filtros;
+  `no_results` si no queda nada. Reemplaza a `agenda_filter`. Falta que el dueño dé de alta las dimensiones en GA4.
+
 ## 9.ª tanda de UI (07/12/2026, dueño: "todos menos 4 aprobados"; el 4, galería en escapadas, no: faltan fotos)
 
 - Mapa: la zona ahora filtra puntos y números (antes solo movía el mapa y "Lugares 275" confundía).

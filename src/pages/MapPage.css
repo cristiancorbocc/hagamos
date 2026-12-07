@@ -106,10 +106,6 @@ html.map-lock body {
   margin-right: 2px;
 }
 
-.map-filters {
-  margin-bottom: var(--s2);
-}
-
 /* Grupos: un círculo con el número; el color es el de lo que más hay adentro. */
 .map-cluster {
   display: grid;

@@ -88,6 +88,8 @@ Si se suma una página o un flujo nuevo al sitio, se suma a `scripts/qa-visual.m
 mismo cambio.
 
 ## Decisiones (lo último arriba)
+- 07/12/2026 (dueño, patrón único de filtros): toda página con filtros usa `FiltrosPanel` ("Filtros · n"): a la vista
+  solo el qué, el cuándo y un interruptor; el resto en el panel. Cada cambio manda `filtro` con `useMedirFiltros`.
 - 07/12/2026 (dueño, "en desktop hay un campo vacío blanco"): toda sección nueva de la portada se mira en compu a
   1100, 1440 y 1547 px; en la grilla de dos columnas una sección sola va a ancho completo, y una lista de 4 va de a 2
   (nunca 3 + 1 huérfano).

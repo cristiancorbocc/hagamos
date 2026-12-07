@@ -41,10 +41,9 @@ Horas de Buenos Aires (UTC−3).
 - 07/12 (dueño: galería aprobada, "considerá referencias en caso de ser necesario"): **galería de 3 fotos en la ficha
   de cada lugar** (`PlaceGallery.tsx`): 156 fotos exactas nuevas de Commons en 85 fichas, todas miradas
   (`place-photos.mjs --galeria` → `src/places/gallery.ts`); el resto, referencias con "Foto ilustrativa" sin repetir.
-- 07/12 (dueño: "Avanzá con todo" / "Sí, avanzá"): **6.ª a 9.ª tanda de UI**: mapa nuevo (agrupado, Cerca mío, hoja,
-  lista sincronizada, mapa del día, filtros en el link y "Compartir este mapa"), búsqueda con intención y sugerencias,
-  destacado de la semana, punto de "gratis" en la tira, fuentes y preguntas plegadas, galería a pantalla completa,
-  "Últimos días" en la portada y la agenda, zona que filtra el mapa, sala → agenda, filtros a la vista. Detalle en `DECISIONS.md`.
+- 07/12 (dueño: "Avanzá con todo" / "Sí, avanzá"): **tandas 1 a 10 de UI** (detalle en `DECISIONS.md`): mapa nuevo, búsqueda con intención,
+  destacado y "Últimos días", galería a pantalla completa y **patrón único de filtros** (`FiltrosPanel`: agenda, lugares
+  y mapa; a la vista solo lo más usado, el resto en "Filtros · n") con evento `filtro` igual en las 4 páginas.
 - 07/12 (dueño: benchmark de reels, "¿por qué no salió ningún contenido así?", "YouTube tiene que tener contexto"):
   **voz con golpe + promesa y dúo** (golpe de 2 a 5 palabras, solo y gigante desde el cuadro 0; `voz.duo`); **ningún
   video sin voz** desde el 08/12 (hasta el 07/12 ninguno la llevaba). **Videos que se rearman** si la pieza cambia
@@ -57,7 +56,6 @@ Horas de Buenos Aires (UTC−3).
   de exploración sin fecha), comparación en `content/social/reels-prueba.md`. **Respuestas** también en Facebook,
   YouTube y Threads (antes solo Instagram; Threads baja sus comentarios a `datos/threads.json`). Plan de vistas
   aprobado y pasado al SMM y al director creativo.
-- 07/12: **UI del celular**, tandas 1 a 5 (diseño editorial, páginas cortas, tarjetas horizontales): `DECISIONS.md`.
 - 07/12 (dueño): **plan de vistas por red** en `docs/PLAN_VISTAS_REDES.md` (reglas comunes, una sección por red,
   Pinterest como red nueva gratis y cuándo usar reels de prueba: hoy no, desde ~1.000 seguidores). **X descartada**
   (dueño: "olvidate de Twitter"; su API cobra cada post): `scripts/social/x.mjs` queda en el repo, apagado sin claves.
@@ -70,7 +68,6 @@ Horas de Buenos Aires (UTC−3).
 
 - **07/12/2026 · Mejora diaria:** revisión rotativa lote 1 (10 lugares con fuente oficial y `verified` 07/12); +8 lugares verificados (bares ocultos de Palermo y Núñez, vermutería de Villa del Parque, bodegón Los Bohemios): 275 lugares; 3 propuestas nuevas (#10 a #12) esperan "Aprobado". Pendiente: blog (guías de Navidad/Año Nuevo, prioridades #4 y #5), fotos de los 8 nuevos (hoy con placa), UX del día. Próximo paso: lote 2 de la revisión y más lugares con fuente (experiencias como paintball sin fuente reciente).
 
-- 07/12: **tercera ola** (/hoy/<barrio>, /salida-armada, Abierto ahora) y chau tabla de escapadas: `DECISIONS.md`.
 - 06/12 (resumen; detalle en `DECISIONS.md`): segunda ola del sitio (/lugares de a 24, Mi salida, /votar, Elegí por
   mí, Abierto ahora, Sin auto; Lighthouse celular 88–95, CLS 0); 100% de tarjetas con foto real (exacta o de
   referencia sin repetir en pantalla, bancos `ref-*`); guardián de UX/UI (07:15) + `qa:flujos` y barra fija en
@@ -82,6 +79,9 @@ Horas de Buenos Aires (UTC−3).
   after office del domingo borrado (cola `borrar.json`) y pasado al miércoles 09/12 18:30.
 
 ## Pendiente
+- 👤 Dueño (Analytics, 5 min): Administrar → Definiciones personalizadas → crear dimensiones de evento `content_type`,
+  `when`, `momento`, `where`, `tipo`, `free`, `abierto`, `item_id` y `label`. Sin eso el evento `filtro` llega pero no
+  se puede ver qué filtro se tocó. A las 2–3 semanas, revisar qué queda a la vista (07/12: 2 usos de filtros en 30 días).
 
 - 👤 Dueño (voz propia): Chatterbox probado el 07/12 en esta compu (CPU 8 núcleos): anda en español y clona desde
   ~9 s de referencia, pero tarda ~25 veces lo que dura el audio (un reel de 22 s ≈ 9 min; en Actions sería más). No

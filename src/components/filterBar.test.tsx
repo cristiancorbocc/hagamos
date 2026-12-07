@@ -1,4 +1,4 @@
-import { render, screen, within } from '@testing-library/react';
+import { fireEvent, render, screen, within } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
 import { afterEach, describe, expect, it } from 'vitest';
 import type { AgendaEvent } from '../events/importer';
@@ -47,6 +47,7 @@ describe('barra de filtros de la agenda', () => {
     expect(within(cats).getAllByRole('link').map((l) => l.textContent)).toEqual(['Todas', 'Teatro', 'Música en vivo', 'Cine']);
     expect(within(cats).getByRole('link', { name: 'Todas' })).toHaveAttribute('aria-current', 'page');
     // 3 · Dónde y cuánto: un selector y un interruptor.
+    fireEvent.click(screen.getByRole('button', { name: /^Filtros/ })); // zona y momento viven en el panel de filtros
     const zona = screen.getByRole('combobox', { name: 'Zona' });
     expect(within(zona).getAllByRole('option').map((o) => o.textContent)).toEqual(['Toda la ciudad', 'Centro · 1', 'Palermo y Chacarita · 1', 'Sur · 1']);
     expect(screen.getByRole('switch', { name: 'Solo gratis' })).not.toBeChecked();
@@ -60,6 +61,7 @@ describe('barra de filtros de la agenda', () => {
     expect(screen.getByRole('switch', { name: 'Solo gratis' })).toBeChecked();
     expect(screen.getAllByRole('article').filter((a) => a.classList.contains('event-card'))).toHaveLength(1);
     // Con “gratis” puesto, las zonas sin nada gratis no se pueden elegir.
+    await user.click(screen.getByRole('button', { name: /^Filtros/ })); // zona y momento viven en el panel de filtros
     expect(within(screen.getByRole('combobox', { name: 'Zona' })).getByRole('option', { name: 'Centro · 0' })).toBeDisabled();
     await user.click(screen.getByRole('button', { name: 'Limpiar filtros' }));
     expect(screen.getAllByRole('article').filter((a) => a.classList.contains('event-card'))).toHaveLength(3);
