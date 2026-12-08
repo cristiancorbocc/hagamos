@@ -18,6 +18,11 @@ import {
   masCercanos,
   nuevaPartida,
   pistas,
+  pistasFinal,
+  tiposPistas,
+  tiposPistasFinal,
+  leerVistos,
+  sumarVistos,
   preguntaBarrio,
   puntajes,
   puntosAnio,
@@ -184,5 +189,47 @@ describe('historial y partida', () => {
     expect(leerPartida(JSON.stringify(p), 1000 + 13 * 3600 * 1000)).toBeNull();
     expect(leerPartida('{roto', 2000)).toBeNull();
     expect(leerPartida(null)).toBeNull();
+  });
+
+  it('las pistas cambian de partida en partida y siguen el orden de dificultad', () => {
+    const f = famoso('charly-garcia');
+    const juegos = new Set<string>();
+    for (let v = 1; v <= 60; v++) {
+      const t = tiposPistas(f, v);
+      juegos.add(t.join());
+      expect(new Set(t).size).toBe(5);
+      expect(t[2]).toBe('oficio');
+      expect(t.includes('mes') && t.includes('semestre')).toBe(false);
+      expect(pistas(f, v)).toHaveLength(5);
+      expect(tiposPistasFinal(f, v).slice(1)).toEqual(['oficio', 'iniciales']);
+    }
+    expect(juegos.size).toBeGreaterThan(8);
+    // "Lo mío es…" solo para música, actuación y deporte.
+    for (let v = 1; v <= 30; v++) expect(tiposPistas(famoso('manuel-belgrano'), v)).not.toContain('mundo');
+    // Sin barrio confirmado, nunca la pista de barrio.
+    for (let v = 1; v <= 30; v++) expect(tiposPistas(famoso('gustavo-cerati'), v)).not.toContain('barrio');
+    // Partidas guardadas antes del cambio (sin variante): las pistas fijas de siempre.
+    expect(pistasFinal(f)).toEqual([pistas(f)[0], pistas(f)[2], pistas(f)[4]]);
+  });
+
+  it('partida tras partida salen famosos nuevos hasta agotar la lista', () => {
+    const equipos = [
+      { nombre: 'A', color: 'naranja' as const },
+      { nombre: 'B', color: 'azul' as const },
+      { nombre: 'C', color: 'verde' as const },
+    ];
+    let vistos: string[] = [];
+    const salieron: string[] = [];
+    for (let k = 0; k < 6; k++) {
+      const plan = armarPlan({ equipos, preguntas: 3, semilla: 100 + k }, vistos);
+      const prota = [...plan.r2, ...plan.r4, ...plan.r6].map((q) => q.famoso);
+      // Mientras queden famosos sin salir, ninguno se repite entre partidas.
+      if (salieron.length + prota.length <= FAMOSOS.length) for (const id of prota) expect(salieron).not.toContain(id);
+      salieron.push(...prota, ...plan.r1.map((q) => q.famoso));
+      vistos = sumarVistos(vistos, plan);
+    }
+    expect(new Set(vistos).size).toBe(vistos.length);
+    expect(leerVistos(JSON.stringify(['charly-garcia', 'no-existe', 3]))).toEqual(['charly-garcia']);
+    expect(leerVistos('{roto')).toEqual([]);
   });
 });

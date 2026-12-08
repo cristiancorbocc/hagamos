@@ -77,7 +77,10 @@ de llms.txt. Código: `src/juegos/` (datos y motor, con tests) y `src/pages/Famo
 
 **Cómo juega el anfitrión para que sea justo para todos** (lo que muestra el video explicativo):
 
-1. **El juego sortea** todas las preguntas al empezar; el anfitrión no elige famosos ni orden.
+1. **El juego sortea** todas las preguntas al empezar; el anfitrión no elige famosos ni orden. **Cambia partida tras
+   partida** (dueño, 08/12/2026): el navegador recuerda qué famosos ya salieron y el sorteo usa primero los que nunca
+   salieron; recién cuando se agotan los 147 vuelven los que salieron hace más tiempo. Las pistas de "¿Quién soy?" y
+   de la final también se sortean cada vez.
 2. **Mismas reglas para todos:** misma cantidad de preguntas por equipo, mismo reloj, el turno rota solo.
 3. **El anfitrión no necesita saber las respuestas:** lee en voz alta y toca lo que dijo el equipo (el barrio, el
    famoso, el año que anotaron). El juego decide si está bien y suma. En "¿Quién soy?" **nadie dice nombres en voz
@@ -228,8 +231,10 @@ En el marcador de **cada** pausa entre rondas hay un botón **Editar puntos**:
 | Falla antes de plantarse | pierde la cadena de ese turno (0) |
 | Llega al tope de 8 | **+4** extra |
 
-**Ronda 4 · ¿Quién soy?** (en papel, todos a la vez; dueño, 08/12/2026) Aparecen hasta 5 pistas de a una (barrio,
-década, oficio, un logro, iniciales), cada una con su reloj. El equipo que se anima escribe el nombre, anota el número
+**Ronda 4 · ¿Quién soy?** (en papel, todos a la vez; dueño, 08/12/2026) Aparecen hasta 5 pistas de a una, de la más
+difícil a la más fácil, cada una con su reloj. Se sortean en cada partida: dos difíciles (década, mes, mitad del año o
+"lo mío es la música / la actuación / el deporte"; o el barrio si tiene fuente), siempre el oficio en el medio, y dos
+fáciles (año, primera letra del nombre o iniciales). Todas salen de datos verificados. El equipo que se anima escribe el nombre, anota el número
 de pista y da vuelta el papel: ya no lo cambia. El anfitrión toca ese equipo (queda "✓ pista 2"). Cuando se acaba el
 reloj, lápices abajo y sale la pista siguiente para los que no escribieron. Después de la pista 5, o cuando escribieron
 todos, aparece el famoso, se dan vuelta los papeles y el anfitrión marca quién lo escribió. Vale el apellido o el
@@ -257,7 +262,8 @@ Sin comodín "Segunda oportunidad": con papel no hace falta (se sacó el 08/12/2
   08/12/2026). La apuesta se anota en papel boca abajo; cuando están todos, la pantalla cuenta **3, 2, 1** y todos dan
   vuelta el papel **a la vez**, así nadie apuesta mirando al otro. El anfitrión las carga (el sitio no deja pasar una
   apuesta mayor que los puntos del equipo) y recién ahí sale la pregunta.
-- Pregunta final: un "¿Quién soy?" con 3 pistas juntas, todos responden en papel.
+- Pregunta final: un "¿Quién soy?" con 3 pistas juntas, todos responden en papel. Siempre oficio e iniciales (con todo
+  en juego tiene que poder acertarse) y una tercera sorteada: década, mes y década, o barrio.
 - Acierta: **+ apuesta**. Falla: **− apuesta** (sin bajar de 0).
 
 **Desempate:** "¿En qué año nació…?": el más cercano gana.

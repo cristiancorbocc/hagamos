@@ -1,5 +1,5 @@
 import './JuegosPage.css';
-import { useEffect, useMemo, useRef, useState, type ReactNode } from 'react';
+import { createContext, useContext, useEffect, useMemo, useRef, useState, useSyncExternalStore, type ReactNode } from 'react';
 import { PageHeading } from '../components/PageHeading';
 import { trackEvent } from '../analytics/analytics';
 import { type Famoso } from '../juegos/famosos';
@@ -9,6 +9,10 @@ import {
   NOMBRES_SUGERIDOS,
   RONDAS,
   STORAGE_KEY,
+  VISTOS_KEY,
+  leerVistos,
+  sumarVistos,
+  pistasFinal,
   alternarAnulada,
   anio,
   anotarVarias,
@@ -202,6 +206,8 @@ function semillaNueva(): number {
   return a[0] || Math.floor(Math.random() * 2 ** 31);
 }
 
+const nadaQueEscuchar = () => () => {};
+
 function Armado({ inicial, guardada, onEmpezar, onRetomar, onDescartar }: { inicial?: Equipo[]; guardada: Partida | null; onEmpezar: (c: { equipos: Equipo[]; preguntas: CantidadPreguntas; tiempo: Tiempo }) => void; onRetomar: () => void; onDescartar: () => void }) {
   const [equipos, setEquipos] = useState<Equipo[]>(
     inicial ?? [
@@ -211,6 +217,8 @@ function Armado({ inicial, guardada, onEmpezar, onRetomar, onDescartar }: { inic
   );
   const [preguntas, setPreguntas] = useState<CantidadPreguntas>(3);
   const [tiempo, setTiempo] = useState<Tiempo>(60);
+  // Hasta que el juego termina de cargar, los controles quedan desactivados: un toque antes de eso se perdería.
+  const listo = useSyncExternalStore(nadaQueEscuchar, () => true, () => false);
   const minutos = duracionEstimada(equipos.length, preguntas, tiempo);
   const vacios = equipos.some((e) => !e.nombre.trim());
   const repetidos = new Set(equipos.map((e) => e.nombre.trim().toLowerCase())).size < equipos.length;
@@ -236,10 +244,10 @@ function Armado({ inicial, guardada, onEmpezar, onRetomar, onDescartar }: { inic
             {guardada.config.equipos.map((e, i) => `${e.nombre} ${puntajes(guardada)[i]}`).join(' · ')}
           </p>
           <div className="juego-acciones">
-            <button type="button" className="btn btn--primary" onClick={onRetomar}>
+            <button type="button" className="btn btn--primary" disabled={!listo} onClick={onRetomar}>
               Seguir la partida
             </button>
-            <button type="button" className="btn btn--secondary" onClick={onDescartar}>
+            <button type="button" className="btn btn--secondary" disabled={!listo} onClick={onDescartar}>
               Empezar otra
             </button>
           </div>
@@ -253,7 +261,7 @@ function Armado({ inicial, guardada, onEmpezar, onRetomar, onDescartar }: { inic
           if (!vacios && !repetidos) onEmpezar({ equipos: equipos.map((e) => ({ ...e, nombre: e.nombre.trim() })), preguntas, tiempo });
         }}
       >
-        <fieldset>
+        <fieldset disabled={!listo}>
           <legend className="section-title">1. Equipos (de 2 a 4)</legend>
           {equipos.map((e, i) => (
             <div className={`juego-equipo juego-c-${e.color}`} key={i}>
@@ -294,7 +302,7 @@ function Armado({ inicial, guardada, onEmpezar, onRetomar, onDescartar }: { inic
           )}
         </fieldset>
 
-        <fieldset>
+        <fieldset disabled={!listo}>
           <legend className="section-title">2. Preguntas por equipo en cada ronda</legend>
           <p className="juego-nota">Todos los equipos juegan la misma cantidad.</p>
           <div className="juego-opciones-fila">
@@ -307,7 +315,7 @@ function Armado({ inicial, guardada, onEmpezar, onRetomar, onDescartar }: { inic
           </div>
         </fieldset>
 
-        <fieldset>
+        <fieldset disabled={!listo}>
           <legend className="section-title">3. Tiempo para responder</legend>
           <p className="juego-nota">El mismo para todos, toda la partida.</p>
           <div className="juego-opciones-fila">
@@ -333,7 +341,7 @@ function Armado({ inicial, guardada, onEmpezar, onRetomar, onDescartar }: { inic
           </p>
         )}
         {repetidos && <p className="juego-aviso">Dos equipos tienen el mismo nombre: cambien uno para no confundir los puntos.</p>}
-        <button type="submit" className="btn btn--primary juego-grande" disabled={vacios || repetidos}>
+        <button type="submit" className="btn btn--primary juego-grande" disabled={!listo || vacios || repetidos}>
           Seguir
         </button>
       </form>
@@ -391,6 +399,16 @@ function IntroRonda({ ronda, onEmpezar }: { ronda: number; onEmpezar: () => void
 
 // ───────────────────────── Ronda 1 y 5: por turno con rebote ─────────────────────────
 
+/** Las rondas con rebote avisan qué equipo está respondiendo, para resaltarlo en el marcador. */
+const TurnoVivo = createContext<(equipo: number | null) => void>(() => {});
+function useAvisarTurno(equipo: number) {
+  const avisar = useContext(TurnoVivo);
+  useEffect(() => {
+    avisar(equipo);
+    return () => avisar(null);
+  }, [avisar, equipo]);
+}
+
 function RondaBarrio({ p, i, onFin }: { p: Partida; i: number; onFin: (r: Resolucion) => void }) {
   const q = p.plan.r1[i]!;
   const f = famoso(q.famoso);
@@ -401,6 +419,7 @@ function RondaBarrio({ p, i, onFin }: { p: Partida; i: number; onFin: (r: Resolu
   const [jugadas, setJugadas] = useState<Nueva[]>([]);
   const responde = estado === 'rebote' ? (q.equipo + 1) % T : q.equipo;
   const equipo = p.config.equipos[responde]!;
+  useAvisarTurno(responde);
   const fallar = (extra: Nueva[] = [], opcion?: string) => {
     const js = [...jugadas, ...extra];
     if (estado === 'turno' && T > 1) {
@@ -475,6 +494,7 @@ function RondaIntruso({ p, i, onFin }: { p: Partida; i: number; onFin: (r: Resol
   const [jugadas, setJugadas] = useState<Nueva[]>([]);
   const responde = estado === 'rebote' ? (q.equipo + 1) % T : q.equipo;
   const equipo = p.config.equipos[responde]!;
+  useAvisarTurno(responde);
   const opcionesBarrio = useMemo(() => mezclar([q.barrio, ...mezclar(BARRIOS.filter((b) => b !== q.barrio), rng(p.config.semilla + 50 + i)).slice(0, 3)], rng(p.config.semilla + 90 + i)), [q, p.config.semilla, i]);
   const fallar = (extra: Nueva[] = [], opcion?: string) => {
     setJugadas((js) => [...js, ...extra]);
@@ -779,7 +799,7 @@ function RondaCadena({ p, i, onFin }: { p: Partida; i: number; onFin: (r: Resolu
  */
 function RondaQuien({ p, i, onFin }: { p: Partida; i: number; onFin: (r: Resolucion) => void }) {
   const f = famoso(p.plan.r4[i]!.famoso);
-  const ps = pistas(f);
+  const ps = pistas(f, p.plan.r4[i]!.variante);
   const eqs = p.config.equipos;
   const cada = segundosPorPista(p.config.tiempo);
   const [n, setN] = useState(1);
@@ -964,9 +984,9 @@ function RondaFinal({ p, onFin }: { p: Partida; onFin: (r: Resolucion) => void }
         ))}
       </ul>
       <ol className="juego-pistas">
-        {/* Década, oficio e iniciales: con todos los puntos en juego, la final tiene que poder acertarse. */}
-        {[0, 2, 4].map((k) => (
-          <li key={k}>{pistas(f)[k]}</li>
+        {/* Siempre oficio e iniciales: con todos los puntos en juego, la final tiene que poder acertarse. */}
+        {pistasFinal(f, p.plan.r6[0]?.variante).map((t) => (
+          <li key={t}>{t}</li>
         ))}
       </ol>
       {estado === 'escribir' && (
@@ -1218,9 +1238,9 @@ function etiquetaFase(p: Partida): string {
   return 'Antes de empezar';
 }
 
-function Marcador({ p }: { p: Partida }) {
+function Marcador({ p, turnoVivo }: { p: Partida; turnoVivo: number | null }) {
   const t = puntajes(p);
-  const turno = turnoActual(p);
+  const turno = turnoVivo ?? turnoActual(p);
   return (
     <div className="juego-marcador" aria-label="Marcador">
       <div className="juego-marcador-equipos">
@@ -1276,6 +1296,7 @@ function Menu({ onTerminar }: { onTerminar: () => void }) {
 /** /juegos/famoso-por-barrio (escondida hasta el lanzamiento: sin links, noindex, fuera del sitemap). */
 export function FamosoPorBarrioPage() {
   const [partida, setPartida] = useState<Partida | null>(null);
+  const [turnoVivo, setTurnoVivo] = useState<number | null>(null);
   // Partida guardada en este navegador (para retomar). En el pre-render no hay navegador: null.
   const [guardada, setGuardada] = useState<Partida | null>(() => {
     if (typeof window === 'undefined') return null;
@@ -1344,7 +1365,19 @@ export function FamosoPorBarrioPage() {
     pasar(p);
   };
   const empezar = (c: { equipos: Equipo[]; preguntas: CantidadPreguntas; tiempo: Tiempo }) => {
-    const p = nuevaPartida({ ...c, semilla: semillaNueva() });
+    // Cada partida evita los famosos que ya salieron en este navegador (rotan las 147 antes de repetir).
+    let vistos: string[] = [];
+    try {
+      vistos = leerVistos(window.localStorage.getItem(VISTOS_KEY));
+    } catch {
+      /* sin localStorage: sorteo sin memoria */
+    }
+    const p = nuevaPartida({ ...c, semilla: semillaNueva() }, Date.now(), vistos);
+    try {
+      window.localStorage.setItem(VISTOS_KEY, JSON.stringify(sumarVistos(vistos, p.plan)));
+    } catch {
+      /* sin lugar: sigue igual */
+    }
     track('inicio', p);
     setGuardada(null);
     setPartida(p);
@@ -1428,9 +1461,9 @@ export function FamosoPorBarrioPage() {
     <div className="juego">
       <PageHeading title="Famoso por barrio" className="visually-hidden" />
       <div ref={arriba} tabIndex={-1} className="juego-arriba">
-        <Marcador p={partida} />
+        <Marcador p={partida} turnoVivo={turnoVivo} />
       </div>
-      {pantalla}
+      <TurnoVivo.Provider value={setTurnoVivo}>{pantalla}</TurnoVivo.Provider>
       {f.tipo !== 'fin' && (
         <Menu
           onTerminar={() => {

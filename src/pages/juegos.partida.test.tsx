@@ -4,11 +4,12 @@
  * sin pantallas sin salida, con el marcador igual a la suma del historial.
  * JUEGOS_QA=todas corre las 27 combinaciones de equipos × preguntas × reloj con varias semillas.
  */
+import { appendFileSync } from 'node:fs';
 import { afterEach, describe, expect, it, vi } from 'vitest';
 import { act, cleanup, fireEvent, render } from '@testing-library/react';
 import { RouterProvider } from '../router';
 import { FamosoPorBarrioPage } from './FamosoPorBarrioPage';
-import { STORAGE_KEY } from '../juegos/famosoPorBarrio';
+import { STORAGE_KEY, leerPartida, puntajes, segundosPorPista } from '../juegos/famosoPorBarrio';
 
 /** Botones que el robot toca poco: no hacen avanzar, pero tienen que poder usarse sin romper nada. */
 const RUIDO = /^(Corregir lo que tocó el anfitrión|Falta: usó el celular|Sí, falta|No|Comodín 50 y 50|Editar puntos|Ver historial y anular una jugada|Ocultar historial|Anular|Recuperar|Cancelar|Sumar \d|Restar \d|Guardar ajuste)/;
@@ -44,6 +45,8 @@ function jugar(equipos: number, preguntas: 2 | 3 | 4, tiempo: 30 | 60 | 90, semi
   fireEvent.click(boton('Seguir'));
 
   const vistas = new Set<string>();
+  /** Reloj más alto visto en cada ronda (tiene que arrancar en el tiempo elegido). */
+  const relojMax = new Map<number, number>();
   let quietos = 0;
   let pasos = 0;
   let ultima = '';
@@ -51,6 +54,7 @@ function jugar(equipos: number, preguntas: 2 | 3 | 4, tiempo: 30 | 60 | 90, semi
     const main = document.body;
     vistas.add((main.querySelector('.juego-marcador-fase')?.textContent ?? '').replace(/ · \d+ de \d+$/, ''));
     if (/¡Ganó|¡Empate en el primer puesto!/.test(main.querySelector('h2')?.textContent ?? '')) break;
+    controlar(relojMax, tiempo);
     // Campos: años de 4 cifras y apuestas válidas (lo que diga el máximo, o 0).
     for (const input of main.querySelectorAll<HTMLInputElement>('input[inputmode="numeric"]')) {
       if (input.value !== '') continue;
@@ -85,6 +89,18 @@ function jugar(equipos: number, preguntas: 2 | 3 | 4, tiempo: 30 | 60 | 90, semi
     if (quietos > 400) throw new Error(`Trabado en: ${main.querySelector('.juego-marcador')?.textContent} / ${main.querySelector('h2')?.textContent} / botones: ${botones.map(nombre).join(', ')}`);
   }
   const titulo = document.querySelector('h2')?.textContent ?? '';
+  // Podio: ordenado de mayor a menor y el ganador anunciado es el primero.
+  const podio = [...document.querySelectorAll('.juego-podio li')].map((li) => ({ nombre: li.querySelector('.juego-chip-nombre')?.textContent ?? '', puntos: Number(li.querySelector('.juego-chip-puntos')?.textContent) }));
+  expect(podio).toHaveLength(equipos);
+  if (process.env.JUEGOS_QA_LOG) appendFileSync(process.env.JUEGOS_QA_LOG, `PODIO ${equipos} ${preguntas} ${tiempo} ${semilla} ${podio.map((x) => x.nombre).join('>')} ${podio.map((x) => x.puntos).join('/')}
+`);
+  for (let k = 1; k < podio.length; k++) expect(podio[k - 1]!.puntos).toBeGreaterThanOrEqual(podio[k]!.puntos);
+  if (/¡Ganó/.test(titulo)) {
+    expect(titulo).toContain(podio[0]!.nombre);
+  }
+  // Cada reloj arrancó en el tiempo elegido (en "¿Quién soy?", el tiempo por pista).
+  for (const [ronda, max] of relojMax) expect(max, `reloj de la ronda ${ronda}`).toBe(ronda === 4 ? segundosPorPista(tiempo) : tiempo);
+  for (const ronda of [1, 2, 4, 5]) expect(relojMax.has(ronda), `vio el reloj de la ronda ${ronda}`).toBe(true);
   expect(titulo, `no llegó al final (semilla ${semilla}) en ${pasos} pasos: ${document.querySelector('.juego-marcador')?.textContent}`).toMatch(/¡Ganó|¡Empate/);
   // Al final se borra la partida guardada; el marcador mostrado sale del historial.
   expect(window.localStorage.getItem(STORAGE_KEY)).toBeNull();
@@ -93,6 +109,24 @@ function jugar(equipos: number, preguntas: 2 | 3 | 4, tiempo: 30 | 60 | 90, semi
   for (let n = 1; n <= 5; n++) expect(vistas.has(`Pausa después de la ronda ${n}`)).toBe(true);
   expect(vistas.has('Ronda 6 de 6 · Apuestas')).toBe(true);
   return pasos;
+}
+
+/** En cada paso: el marcador es la suma del historial guardado, nadie baja de 0 y ningún reloj pasa del tiempo elegido. */
+function controlar(relojMax: Map<number, number>, tiempo: number) {
+  const guardada = leerPartida(window.localStorage.getItem(STORAGE_KEY));
+  const chips = [...document.querySelectorAll('.juego-marcador .juego-chip-puntos')].map((x) => Number(x.textContent));
+  if (guardada && chips.length) {
+    expect(chips, 'marcador = suma del historial').toEqual(puntajes(guardada));
+    for (const c of chips) expect(c).toBeGreaterThanOrEqual(0);
+  }
+  const fase = document.querySelector('.juego-marcador-fase')?.textContent ?? '';
+  const ronda = Number(/^Ronda (\d) de 6/.exec(fase)?.[1] ?? 0);
+  for (const reloj of document.querySelectorAll('[role="timer"][aria-label^="Quedan"]')) {
+    const n = Number(/Quedan (\d+)/.exec(reloj.getAttribute('aria-label') ?? '')?.[1]);
+    expect(n).toBeGreaterThanOrEqual(0);
+    expect(n).toBeLessThanOrEqual(tiempo);
+    if (ronda) relojMax.set(ronda, Math.max(relojMax.get(ronda) ?? 0, n));
+  }
 }
 
 const TODAS = process.env.JUEGOS_QA === 'todas';
@@ -106,7 +140,11 @@ const combos: [number, 2 | 3 | 4, 30 | 60 | 90][] = TODAS
 const semillas = TODAS ? [1, 2, 3, 4, 5] : [7];
 
 describe('QA de jugabilidad: partidas completas sin trabas', () => {
+  const errores = vi.spyOn(console, 'error');
   afterEach(() => {
+    // Ni un error de React (claves repetidas, actualizaciones sobre componentes desmontados, etc.).
+    expect(errores.mock.calls.map((c) => String(c[0]).slice(0, 200))).toEqual([]);
+    errores.mockClear();
     cleanup();
     vi.useRealTimers();
   });

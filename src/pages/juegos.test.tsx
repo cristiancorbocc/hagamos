@@ -33,6 +33,8 @@ describe('Juegos (escondidos)', () => {
     );
     expect(html).toContain('juego-c-naranja');
     expect(html).not.toMatch(/ style="/);
+    // Antes de cargar el juego los controles del armado están desactivados (un toque se perdería).
+    expect(html).toMatch(/<fieldset disabled=""/);
   });
 
   it('/juegos tiene una sola opción', () => {
@@ -192,5 +194,49 @@ describe('Juegos (escondidos)', () => {
     expect(screen.getByRole('button', { name: 'Restar 5 a Rojos' })).toHaveProperty('disabled', true);
     expect(screen.getByRole('button', { name: 'Restar 1 a Rojos' })).toHaveProperty('disabled', false);
     expect(screen.getByRole('button', { name: 'Restar 1 a Azules' })).toHaveProperty('disabled', true);
+  });
+
+  it('desempate: gana el año más cercano y el podio lo muestra primero', () => {
+    const p = retomarEn({ tipo: 'desempate', intento: 0 }, (x) => anotar(anotar(x, { ronda: 6, equipo: 0, puntos: 20, motivo: 'test', tipo: 'juego' }), { ronda: 6, equipo: 1, puntos: 20, motivo: 'test', tipo: 'juego' }));
+    const real = anio(famoso(p.plan.desempate[0]!));
+    fireEvent.change(screen.getByLabelText(/Año que anotó Rojos/), { target: { value: String(real + 1) } });
+    fireEvent.change(screen.getByLabelText(/Año que anotó Azules/), { target: { value: String(real + 9) } });
+    fireEvent.click(screen.getByRole('button', { name: 'Ver el año real' }));
+    expect(screen.getByText(/Gana Rojos/)).toBeTruthy();
+    fireEvent.click(screen.getByRole('button', { name: 'Siguiente' }));
+    expect(screen.getByRole('heading', { level: 2 }).textContent).toBe('¡Ganó Rojos!');
+    expect(document.querySelector('.juego-podio li')?.textContent).toContain('21');
+    expect(window.localStorage.getItem(STORAGE_KEY)).toBeNull();
+  });
+
+  it('desempate: si siguen iguales hay otra pregunta y después de 3 comparten el primer puesto', () => {
+    const p = retomarEn({ tipo: 'desempate', intento: 0 }, (x) => anotar(anotar(x, { ronda: 6, equipo: 0, puntos: 7, motivo: 'test', tipo: 'juego' }), { ronda: 6, equipo: 1, puntos: 7, motivo: 'test', tipo: 'juego' }));
+    for (let k = 0; k < 3; k++) {
+      const real = anio(famoso(p.plan.desempate[k]!));
+      expect(screen.getByRole('heading', { level: 2 }).textContent).toContain(famoso(p.plan.desempate[k]!).nombre);
+      // Mismo año los dos (o ninguno anotó): siguen empatados.
+      if (k < 2) {
+        fireEvent.change(screen.getByLabelText(/Año que anotó Rojos/), { target: { value: String(real - 3) } });
+        fireEvent.change(screen.getByLabelText(/Año que anotó Azules/), { target: { value: String(real + 3) } });
+      }
+      fireEvent.click(screen.getByRole('button', { name: 'Ver el año real' }));
+      expect(screen.getByText(/Siguen empatados/)).toBeTruthy();
+      fireEvent.click(screen.getByRole('button', { name: 'Siguiente' }));
+    }
+    expect(screen.getByRole('heading', { level: 2 }).textContent).toBe('¡Empate en el primer puesto!');
+  });
+
+  it('rebote: el marcador resalta al equipo que está respondiendo', () => {
+    vi.useFakeTimers();
+    const p = retomarEn({ tipo: 'pregunta', ronda: 1, i: 0 });
+    const q = p.plan.r1[0]!;
+    const nombres = p.config.equipos.map((e) => e.nombre);
+    const turno = () => document.querySelector('.juego-marcador .juego-chip--turno .juego-chip-nombre')?.textContent;
+    expect(turno()).toBe(nombres[q.equipo]);
+    act(() => {
+      vi.advanceTimersByTime(61_000);
+    });
+    expect(screen.getByText(/Rebota a/)).toBeTruthy();
+    expect(turno()).toBe(nombres[(q.equipo + 1) % 2]);
   });
 });

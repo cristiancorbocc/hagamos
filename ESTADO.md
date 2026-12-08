@@ -44,8 +44,11 @@ Horas de Buenos Aires (UTC−3).
   preguntas, reloj), pausa solo entre rondas, "¿Quién soy?" **en papel** todos a la vez (nadie escribe en pantalla),
   final con **apuesta hasta lo ganado** dada vuelta a la cuenta de 3, pantalla siempre encendida. **147 famosos**
   tras el doble chequeo en Wikipedia es/en/pt (salen 3; 32 barrios con 2 fuentes, 27 con 1; `context/famosos-150.md`).
+  **Dinámico** (dueño 08/12): cada partida usa primero los famosos que no salieron en ese navegador
+  (`hagamos:juego:famoso:vistos`) y sortea las pistas de "¿Quién soy?" y la final.
   QA: robot que juega 135 partidas por la pantalla sin trabarse (`JUEGOS_QA=todas npx vitest run
-  src/pages/juegos.partida.test.tsx`) + prueba a mano en celular/tablet, claro/oscuro. Video v2 en `reports/juegos/`.
+  src/pages/juegos.partida.test.tsx`) + prueba a mano en celular/tablet, claro/oscuro. Video v3 en `reports/juegos/` (apertura "Che, hagamos presenta" y
+  cama musical tipo juego hecha con MusicGen local).
   👤 Pendiente: año con botones, modo tele y modo presentador (`context/juegos-interaccion.md`), reemplazos de los 3
   que salieron, fecha de lanzamiento. Caricaturas: versión 2.
 - 08/12: **Ideas** con foto en toda tarjeta (4 bancos `ref-casa-*`, 56 fotos de Commons miradas; equipos con la foto

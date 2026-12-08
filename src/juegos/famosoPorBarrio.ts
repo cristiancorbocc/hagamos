@@ -75,6 +75,8 @@ export interface Cadena {
 export interface PreguntaQuien {
   tipo: 'quien';
   famoso: string;
+  /** Sorteo de las pistas (cambian de partida en partida). Sin dato: las pistas fijas de la primera versión. */
+  variante?: number;
 }
 export interface PreguntaIntruso {
   tipo: 'intruso';
@@ -86,6 +88,7 @@ export interface PreguntaIntruso {
 export interface PreguntaFinal {
   tipo: 'final';
   famoso: string;
+  variante?: number;
 }
 export type Pregunta = PreguntaBarrio | PreguntaAnio | Cadena | PreguntaQuien | PreguntaIntruso | PreguntaFinal;
 
@@ -138,16 +141,94 @@ export function iniciales(nombre: string): string {
     .join(' ');
 }
 
+const MUNDO: Partial<Record<Famoso['categoria'], string>> = { musica: 'la música', actuacion: 'la actuación', deporte: 'el deporte' };
+const decadaDe = (f: Famoso) => Math.floor(anio(f) / 10) * 10;
+/** Todas las pistas posibles de un famoso. Todas salen de datos verificados (fecha, barrio, oficio, nombre). */
+function pistaTexto(f: Famoso, tipo: string): string {
+  switch (tipo) {
+    case 'decada':
+      return `Nací en la década de ${decadaDe(f)}.`;
+    case 'mes':
+      return `Nací en ${MESES[mes(f) - 1]}.`;
+    case 'semestre':
+      return mes(f) <= 6 ? 'Nací en la primera mitad del año, entre enero y junio.' : 'Nací en la segunda mitad del año, entre julio y diciembre.';
+    case 'mundo':
+      return `Lo mío es ${MUNDO[f.categoria]}.`;
+    case 'barrio':
+      return `${YO[f.vinculo ?? 'nacio']} en ${barrioTexto(f)}.`;
+    case 'oficio':
+      return `Mi oficio: ${f.disciplina}.`;
+    case 'anio':
+      return `Nací en ${anio(f)}.`;
+    case 'letra':
+      return `Mi nombre empieza con ${f.nombre[0]!.toUpperCase()}.`;
+    case 'mes-decada':
+      return `Nací en ${MESES[mes(f) - 1]}, en la década de ${decadaDe(f)}.`;
+    default:
+      return `Mis iniciales: ${iniciales(f.nombre)}`;
+  }
+}
+const tieneBarrio = (f: Famoso) => Boolean(f.barrio && CON_BARRIO.includes(f));
+
+/** Qué pistas tocan en "¿Quién soy?" (5, de la más difícil a la más fácil). Cambian con la variante. */
+export function tiposPistas(f: Famoso, variante?: number): string[] {
+  if (variante === undefined) return ['decada', tieneBarrio(f) ? 'barrio' : 'mes', 'oficio', 'anio', 'iniciales'];
+  const r = rng(variante);
+  const dificiles = mezclar(['decada', 'mes', 'semestre', ...(MUNDO[f.categoria] ? ['mundo'] : [])], r);
+  const primera = dificiles[0]!;
+  // Mes y semestre juntos no suman nada: la segunda difícil es otra.
+  const otra = dificiles.find((t) => t !== primera && !(['mes', 'semestre'].includes(t) && ['mes', 'semestre'].includes(primera)))!;
+  const segunda = tieneBarrio(f) && r() < 0.6 ? 'barrio' : otra;
+  const faciles = [['anio', 'letra'], ['anio', 'iniciales'], ['letra', 'iniciales']][Math.floor(r() * 3)]!;
+  return [primera, segunda, 'oficio', ...faciles];
+}
 /** Las 5 pistas de "¿Quién soy?", de la más difícil a la más fácil. */
-export function pistas(f: Famoso): string[] {
-  const decada = Math.floor(anio(f) / 10) * 10;
+export const pistas = (f: Famoso, variante?: number) => tiposPistas(f, variante).map((t) => pistaTexto(f, t));
+
+/** Las 3 pistas de la pregunta final: con todos los puntos en juego tiene que poder acertarse (siempre oficio e iniciales). */
+export function tiposPistasFinal(f: Famoso, variante?: number): string[] {
+  if (variante === undefined) return ['decada', 'oficio', 'iniciales'];
+  const r = rng(variante);
+  const primeras = ['decada', 'mes-decada', ...(tieneBarrio(f) ? ['barrio'] : [])];
+  return [primeras[Math.floor(r() * primeras.length)]!, 'oficio', 'iniciales'];
+}
+export const pistasFinal = (f: Famoso, variante?: number) => tiposPistasFinal(f, variante).map((t) => pistaTexto(f, t));
+
+// ───────────────────────── Memoria entre partidas ─────────────────────────
+
+/**
+ * Famosos que ya salieron en este navegador, del más viejo al más nuevo (dueño, 08/12/2026: "que cambie partida
+ * tras partida"). El sorteo usa primero los que nunca salieron y, cuando se acaban, los que salieron hace más tiempo.
+ */
+export const VISTOS_KEY = 'hagamos:juego:famoso:vistos';
+export function leerVistos(raw: string | null): string[] {
+  try {
+    const v: unknown = raw ? JSON.parse(raw) : [];
+    return Array.isArray(v) ? v.filter((x): x is string => typeof x === 'string' && POR_ID.has(x)) : [];
+  } catch {
+    return [];
+  }
+}
+/** Protagonistas de un plan (lo que la mesa ve como pregunta). */
+export function protagonistas(plan: Plan): string[] {
   return [
-    `Nací en la década de ${decada}.`,
-    f.barrio && CON_BARRIO.includes(f) ? `${YO[f.vinculo ?? 'nacio']} en ${barrioTexto(f)}.` : `Nací en ${MESES[mes(f) - 1]}.`,
-    `Mi oficio: ${f.disciplina}.`,
-    `Nací en ${anio(f)}.`,
-    `Mis iniciales: ${iniciales(f.nombre)}`,
+    ...plan.r1.map((q) => q.famoso),
+    ...plan.r2.map((q) => q.famoso),
+    ...plan.r4.map((q) => q.famoso),
+    ...plan.r5.flatMap((q) => q.opciones),
+    ...plan.r6.map((q) => q.famoso),
   ];
+}
+export function sumarVistos(vistos: readonly string[], plan: Plan): string[] {
+  const nuevos = new Set(protagonistas(plan));
+  return [...vistos.filter((id) => !nuevos.has(id)), ...nuevos].slice(-FAMOSOS.length);
+}
+/** Ordena para el sorteo: los que nunca salieron (mezclados) y después los vistos, del más viejo al más nuevo. */
+function priorizar(lista: readonly Famoso[], vistos: readonly string[], r: () => number): Famoso[] {
+  const edad = new Map(vistos.map((id, k) => [id, k]));
+  const nunca = mezclar(lista.filter((f) => !edad.has(f.id)), r);
+  const ya = lista.filter((f) => edad.has(f.id)).sort((a, b) => edad.get(a.id)! - edad.get(b.id)!);
+  return [...nunca, ...ya];
 }
 
 // ───────────────────────── Sorteo ─────────────────────────
@@ -177,13 +258,14 @@ export const cadenasPorEquipo = (p: CantidadPreguntas) => (p === 4 ? 2 : 1);
 export const PARES_POR_CADENA = 8;
 
 /** Sorteo completo. Ningún famoso se repite como protagonista (rondas 1, 2, 4, 6 y desempate). */
-export function armarPlan(config: Pick<Config, 'equipos' | 'preguntas' | 'semilla'>): Plan {
+export function armarPlan(config: Pick<Config, 'equipos' | 'preguntas' | 'semilla'>, vistos: readonly string[] = []): Plan {
   const r = rng(config.semilla);
   const T = config.equipos.length;
   const P = config.preguntas;
   const usados = new Set<string>();
   const tomar = (lista: readonly Famoso[], n: number) => {
-    const out = mezclar(lista.filter((f) => !usados.has(f.id)), r).slice(0, n);
+    // Primero los que no salieron en partidas anteriores; el orden final se vuelve a mezclar.
+    const out = mezclar(priorizar(lista.filter((f) => !usados.has(f.id)), vistos, r).slice(0, n), r);
     if (out.length < n) throw new Error('No alcanzan los famosos para esta partida');
     out.forEach((f) => usados.add(f.id));
     return out;
@@ -194,8 +276,9 @@ export function armarPlan(config: Pick<Config, 'equipos' | 'preguntas' | 'semill
     return { tipo: 'barrio', famoso: f.id, correcta: f.barrio!, opciones: mezclar([f.barrio!, ...otros], r), equipo: i % T };
   });
   const r2 = tomar(FAMOSOS, P).map<PreguntaAnio>((f) => ({ tipo: 'anio', famoso: f.id }));
-  const r4 = tomar(FAMOSOS, 2 * P).map<PreguntaQuien>((f) => ({ tipo: 'quien', famoso: f.id }));
-  const r6 = tomar(FAMOSOS, 1).map<PreguntaFinal>((f) => ({ tipo: 'final', famoso: f.id }));
+  const variante = () => Math.floor(r() * 2 ** 31);
+  const r4 = tomar(FAMOSOS, 2 * P).map<PreguntaQuien>((f) => ({ tipo: 'quien', famoso: f.id, variante: variante() }));
+  const r6 = tomar(FAMOSOS, 1).map<PreguntaFinal>((f) => ({ tipo: 'final', famoso: f.id, variante: variante() }));
   const desempate = tomar(FAMOSOS, 3).map((f) => f.id);
 
   // Ronda 3: pares con años distintos (nunca el mismo año: evita discusiones por meses o días).
@@ -224,14 +307,14 @@ export function armarPlan(config: Pick<Config, 'equipos' | 'preguntas' | 'semill
     const barrio = barrios[i % barrios.length]!;
     let trio: Famoso[] = [];
     for (let intento = 0; intento < 20; intento++) {
-      trio = mezclar(CON_BARRIO.filter((f) => f.barrio === barrio), r).slice(0, 3);
+      trio = (intento === 0 ? priorizar(CON_BARRIO.filter((f) => f.barrio === barrio), vistos, r) : mezclar(CON_BARRIO.filter((f) => f.barrio === barrio), r)).slice(0, 3);
       const clave = trio.map((f) => f.id).sort().join('|');
       if (!triosUsados.has(clave)) {
         triosUsados.add(clave);
         break;
       }
     }
-    const intruso = mezclar(CON_BARRIO.filter((f) => f.barrio !== barrio), r)[0]!;
+    const intruso = priorizar(CON_BARRIO.filter((f) => f.barrio !== barrio), vistos, r)[0]!;
     r5.push({ tipo: 'intruso', barrio, intruso: intruso.id, opciones: mezclar([...trio.map((f) => f.id), intruso.id], r), equipo: i % T });
   }
 
@@ -285,10 +368,10 @@ export function reemplazarPregunta(plan: Plan, ronda: number, i: number, semilla
     if (f) copia.r2[i] = { tipo: 'anio', famoso: f.id };
   } else if (ronda === 4) {
     const f = libre(FAMOSOS);
-    if (f) copia.r4[i] = { tipo: 'quien', famoso: f.id };
+    if (f) copia.r4[i] = { tipo: 'quien', famoso: f.id, variante: Math.floor(r() * 2 ** 31) };
   } else if (ronda === 6) {
     const f = libre(FAMOSOS);
-    if (f) copia.r6[i] = { tipo: 'final', famoso: f.id };
+    if (f) copia.r6[i] = { tipo: 'final', famoso: f.id, variante: Math.floor(r() * 2 ** 31) };
   } else if (ronda === 3) {
     const q = copia.r3[i]!;
     copia.r3[i] = { ...q, pares: mezclar(q.pares, r) };
@@ -407,12 +490,12 @@ export interface Partida {
   actualizada: number;
 }
 
-export function nuevaPartida(config: Config, ahora = Date.now()): Partida {
+export function nuevaPartida(config: Config, ahora = Date.now(), vistos: readonly string[] = []): Partida {
   const T = config.equipos.length;
   return {
     v: 1,
     config,
-    plan: armarPlan(config),
+    plan: armarPlan(config, vistos),
     fase: { tipo: 'antes' },
     historial: [],
     comodines: { mitad: Array(T).fill(true) },
