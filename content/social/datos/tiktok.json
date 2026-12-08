@@ -1,34 +1,44 @@
 {
-  "fetchedAt": "2026-12-08T00:59:29.757Z",
+  "fetchedAt": "2026-12-08T11:05:54.491Z",
   "account": {
+    "follower_count": 9,
     "following_count": 1,
-    "likes_count": 101,
-    "video_count": 31,
-    "follower_count": 9
+    "likes_count": 104,
+    "video_count": 32
   },
   "videos": [
     {
-      "id": "7716682845774728455",
-      "like_count": 2,
+      "create_time": 1796691726,
+      "id": "7716732156071939335",
+      "like_count": 1,
+      "share_count": 0,
+      "share_url": "https://www.tiktok.com/@chehagamos/video/7716732156071939335?utm_campaign=tt4d_open_api&utm_source=sbawzbu12vucr4utmb",
+      "title": "",
+      "view_count": 79,
+      "comment_count": 0
+    },
+    {
+      "like_count": 3,
       "share_count": 0,
       "share_url": "https://www.tiktok.com/@chehagamos/video/7716682845774728455?utm_campaign=tt4d_open_api&utm_source=sbawzbu12vucr4utmb",
       "title": "",
-      "view_count": 43,
+      "view_count": 96,
       "comment_count": 0,
-      "create_time": 1796680247
+      "create_time": 1796680247,
+      "id": "7716682845774728455"
     },
     {
-      "view_count": 152,
-      "comment_count": 0,
-      "create_time": 1796658618,
       "id": "7716589959141985554",
-      "like_count": 1,
+      "like_count": 2,
       "share_count": 0,
       "share_url": "https://www.tiktok.com/@chehagamos/video/7716589959141985554?utm_campaign=tt4d_open_api&utm_source=sbawzbu12vucr4utmb",
-      "title": "Lunes no laborable: Plaza Flores, Barrio Coreano, Versalles (Esperando la carroza) y Plaza Arenales. ¿Cuál es tu barrio? Guardalo. Más en chehagamos.com #buenosaires #oeste #quehacerenbuenosaires"
+      "title": "Lunes no laborable: Plaza Flores, Barrio Coreano, Versalles (Esperando la carroza) y Plaza Arenales. ¿Cuál es tu barrio? Guardalo. Más en chehagamos.com #buenosaires #oeste #quehacerenbuenosaires",
+      "view_count": 187,
+      "comment_count": 0,
+      "create_time": 1796658618
     },
     {
-      "view_count": 145,
+      "view_count": 146,
       "comment_count": 0,
       "create_time": 1796650401,
       "id": "7716554689831013650",
@@ -38,24 +48,24 @@
       "title": ""
     },
     {
-      "title": "Lunes largo con chicos: Museo de Ciencias Naturales, Parque Centenario y Parque de la Ciudad. Y el martes también es feriado. ¿Cuál elegís? Más en chehagamos.com #buenosaires #conchicos #findelargo",
-      "view_count": 17,
+      "view_count": 27,
       "comment_count": 0,
       "create_time": 1796649217,
       "id": "7716549585224682770",
       "like_count": 0,
       "share_count": 0,
-      "share_url": "https://www.tiktok.com/@chehagamos/video/7716549585224682770?utm_campaign=tt4d_open_api&utm_source=sbawzbu12vucr4utmb"
+      "share_url": "https://www.tiktok.com/@chehagamos/video/7716549585224682770?utm_campaign=tt4d_open_api&utm_source=sbawzbu12vucr4utmb",
+      "title": "Lunes largo con chicos: Museo de Ciencias Naturales, Parque Centenario y Parque de la Ciudad. Y el martes también es feriado. ¿Cuál elegís? Más en chehagamos.com #buenosaires #conchicos #findelargo"
     },
     {
+      "share_url": "https://www.tiktok.com/@chehagamos/video/7716410658937474322?utm_campaign=tt4d_open_api&utm_source=sbawzbu12vucr4utmb",
+      "title": "",
+      "view_count": 154,
       "comment_count": 0,
       "create_time": 1796616876,
       "id": "7716410658937474322",
       "like_count": 0,
-      "share_count": 0,
-      "share_url": "https://www.tiktok.com/@chehagamos/video/7716410658937474322?utm_campaign=tt4d_open_api&utm_source=sbawzbu12vucr4utmb",
-      "title": "",
-      "view_count": 154
+      "share_count": 0
     },
     {
       "comment_count": 0,
@@ -65,147 +75,137 @@
       "share_count": 1,
       "share_url": "https://www.tiktok.com/@chehagamos/video/7716410555048807687?utm_campaign=tt4d_open_api&utm_source=sbawzbu12vucr4utmb",
       "title": "Salí sin ir a un bar: Peña de la Casa de la Cultura, Konex, Planetario y Observatorio de Amigos de la Astronomía. ¿Cuál elegís? Guardalo. Más en chehagamos.com #buenosaires #quehacerenbuenosaires #planesdenoche",
-      "view_count": 274
+      "view_count": 301
     },
     {
+      "view_count": 133,
       "comment_count": 0,
       "create_time": 1796593272,
       "id": "7716309259566255368",
       "like_count": 0,
       "share_count": 0,
       "share_url": "https://www.tiktok.com/@chehagamos/video/7716309259566255368?utm_campaign=tt4d_open_api&utm_source=sbawzbu12vucr4utmb",
-      "title": "",
-      "view_count": 133
+      "title": ""
     },
     {
-      "title": "Domingo en el sur: Nueva Pompeya, Galpón de Catalinas Sur, Circuito Cultural Barracas, Usina del Arte y Parque de los Patricios. ¿Cuál elegís? Guardalo. Más en chehagamos.com #buenosaires #zonasur #quehacerenbuenosaires",
-      "view_count": 204,
-      "comment_count": 0,
-      "create_time": 1796592319,
       "id": "7716305155364310280",
       "like_count": 2,
       "share_count": 0,
-      "share_url": "https://www.tiktok.com/@chehagamos/video/7716305155364310280?utm_campaign=tt4d_open_api&utm_source=sbawzbu12vucr4utmb"
+      "share_url": "https://www.tiktok.com/@chehagamos/video/7716305155364310280?utm_campaign=tt4d_open_api&utm_source=sbawzbu12vucr4utmb",
+      "title": "Domingo en el sur: Nueva Pompeya, Galpón de Catalinas Sur, Circuito Cultural Barracas, Usina del Arte y Parque de los Patricios. ¿Cuál elegís? Guardalo. Más en chehagamos.com #buenosaires #zonasur #quehacerenbuenosaires",
+      "view_count": 204,
+      "comment_count": 0,
+      "create_time": 1796592319
     },
     {
-      "comment_count": 0,
-      "create_time": 1796582804,
       "id": "7716264344484465938",
       "like_count": 2,
       "share_count": 0,
       "share_url": "https://www.tiktok.com/@chehagamos/video/7716264344484465938?utm_campaign=tt4d_open_api&utm_source=sbawzbu12vucr4utmb",
       "title": "6/12, 6 planes gratis: Museo Moderno, danza en el San Martín, cine en el Recoleta, Biarritz, Don Olimpio y Corrientes 24 hs. ¿A cuál vas? Guardalo. Más en chehagamos.com #buenosaires #planesgratis #quehacerenbuenosaires",
-      "view_count": 202
+      "view_count": 204,
+      "comment_count": 0,
+      "create_time": 1796582804
     },
     {
-      "view_count": 152,
-      "comment_count": 0,
-      "create_time": 1796571647,
-      "id": "7716216432828222727",
       "like_count": 1,
       "share_count": 0,
       "share_url": "https://www.tiktok.com/@chehagamos/video/7716216432828222727?utm_campaign=tt4d_open_api&utm_source=sbawzbu12vucr4utmb",
-      "title": ""
+      "title": "",
+      "view_count": 152,
+      "comment_count": 0,
+      "create_time": 1796571647,
+      "id": "7716216432828222727"
     },
     {
-      "share_count": 0,
-      "share_url": "https://www.tiktok.com/@chehagamos/video/7716187280548891922?utm_campaign=tt4d_open_api&utm_source=sbawzbu12vucr4utmb",
       "title": "Domingo de museos en Buenos Aires: Museo Fernández Blanco, Museo Xul Solar y Museo Casa Carlos Gardel. ¿Cuál elegís? Guardalo. Más en chehagamos.com #buenosaires #museos #quehacerenbuenosaires",
       "view_count": 188,
       "comment_count": 0,
       "create_time": 1796564858,
       "id": "7716187280548891922",
-      "like_count": 4
+      "like_count": 4,
+      "share_count": 0,
+      "share_url": "https://www.tiktok.com/@chehagamos/video/7716187280548891922?utm_campaign=tt4d_open_api&utm_source=sbawzbu12vucr4utmb"
     },
     {
-      "like_count": 0,
-      "share_count": 0,
-      "share_url": "https://www.tiktok.com/@chehagamos/video/7716185022708960520?utm_campaign=tt4d_open_api&utm_source=sbawzbu12vucr4utmb",
-      "title": "",
       "view_count": 86,
       "comment_count": 0,
       "create_time": 1796564333,
-      "id": "7716185022708960520"
+      "id": "7716185022708960520",
+      "like_count": 0,
+      "share_count": 0,
+      "share_url": "https://www.tiktok.com/@chehagamos/video/7716185022708960520?utm_campaign=tt4d_open_api&utm_source=sbawzbu12vucr4utmb",
+      "title": ""
     },
     {
+      "comment_count": 0,
       "create_time": 1796520604,
       "id": "7715997199607401735",
       "like_count": 1,
       "share_count": 0,
       "share_url": "https://www.tiktok.com/@chehagamos/video/7715997199607401735?utm_campaign=tt4d_open_api&utm_source=sbawzbu12vucr4utmb",
       "title": "",
-      "view_count": 133,
-      "comment_count": 0
+      "view_count": 133
     },
     {
+      "like_count": 2,
+      "share_count": 0,
       "share_url": "https://www.tiktok.com/@chehagamos/video/7715968564594855176?utm_campaign=tt4d_open_api&utm_source=sbawzbu12vucr4utmb",
       "title": "",
       "view_count": 11,
       "comment_count": 0,
       "create_time": 1796513937,
-      "id": "7715968564594855176",
-      "like_count": 2,
-      "share_count": 0
+      "id": "7715968564594855176"
     },
     {
+      "share_count": 0,
+      "share_url": "https://www.tiktok.com/@chehagamos/video/7715968270800637191?utm_campaign=tt4d_open_api&utm_source=sbawzbu12vucr4utmb",
+      "title": "",
       "view_count": 133,
       "comment_count": 0,
       "create_time": 1796513867,
       "id": "7715968270800637191",
-      "like_count": 1,
-      "share_count": 0,
-      "share_url": "https://www.tiktok.com/@chehagamos/video/7715968270800637191?utm_campaign=tt4d_open_api&utm_source=sbawzbu12vucr4utmb",
-      "title": ""
+      "like_count": 1
     },
     {
+      "create_time": 1796508410,
+      "id": "7715944796153580818",
+      "like_count": 0,
       "share_count": 0,
       "share_url": "https://www.tiktok.com/@chehagamos/video/7715944796153580818?utm_campaign=tt4d_open_api&utm_source=sbawzbu12vucr4utmb",
       "title": "Sábado a la noche en Buenos Aires: stand-up en Paseo La Plaza, recitales en La Trastienda y Teatro Vorterix, y a las 19 h mujeres del rock y blues en la Casa de la Cultura. ¿Cuál elige el grupo? Mandáselo. Más en chehagamos.com #buenosaires #standup #recitales",
       "view_count": 156,
-      "comment_count": 0,
-      "create_time": 1796508410,
-      "id": "7715944796153580818",
-      "like_count": 0
+      "comment_count": 0
     },
     {
+      "view_count": 321,
+      "comment_count": 0,
+      "create_time": 1796497054,
       "id": "7715896033414270216",
       "like_count": 6,
       "share_count": 0,
       "share_url": "https://www.tiktok.com/@chehagamos/video/7715896033414270216?utm_campaign=tt4d_open_api&utm_source=sbawzbu12vucr4utmb",
-      "title": "Qué hacer hoy sábado 5/12 en Buenos Aires: recorrido en el Museo Moderno (16 h), Sonido Konex (18 h) y cine bajo las estrellas (19 h). ¿Cuál te pinta? Guardalo. Más en chehagamos.com #buenosaires #quehacerhoy #agenda",
-      "view_count": 320,
-      "comment_count": 0,
-      "create_time": 1796497054
+      "title": "Qué hacer hoy sábado 5/12 en Buenos Aires: recorrido en el Museo Moderno (16 h), Sonido Konex (18 h) y cine bajo las estrellas (19 h). ¿Cuál te pinta? Guardalo. Más en chehagamos.com #buenosaires #quehacerhoy #agenda"
     },
     {
-      "view_count": 162,
       "comment_count": 0,
       "create_time": 1796474249,
       "id": "7715798106331286792",
       "like_count": 3,
       "share_count": 0,
       "share_url": "https://www.tiktok.com/@chehagamos/video/7715798106331286792?utm_campaign=tt4d_open_api&utm_source=sbawzbu12vucr4utmb",
-      "title": "Desayuno de sábado en Buenos Aires: Confitería La Ideal, Café Margot, Bar Oviedo y Esquina Homero Manzi. ¿Cuál va primero? Guardalo. Más en chehagamos.com #buenosaires #cafesdebuenosaires #barnotable"
+      "title": "Desayuno de sábado en Buenos Aires: Confitería La Ideal, Café Margot, Bar Oviedo y Esquina Homero Manzi. ¿Cuál va primero? Guardalo. Más en chehagamos.com #buenosaires #cafesdebuenosaires #barnotable",
+      "view_count": 162
     },
     {
+      "like_count": 1,
       "share_count": 0,
       "share_url": "https://www.tiktok.com/@chehagamos/video/7715664329760312584?utm_campaign=tt4d_open_api&utm_source=sbawzbu12vucr4utmb",
       "title": "",
-      "view_count": 128,
+      "view_count": 130,
       "comment_count": 0,
       "create_time": 1796443104,
-      "id": "7715664329760312584",
-      "like_count": 1
-    },
-    {
-      "comment_count": 0,
-      "create_time": 1796430396,
-      "id": "7715609727815732532",
-      "like_count": 1,
-      "share_count": 0,
-      "share_url": "https://www.tiktok.com/@chehagamos/video/7715609727815732532?utm_campaign=tt4d_open_api&utm_source=sbawzbu12vucr4utmb",
-      "title": "",
-      "view_count": 97
+      "id": "7715664329760312584"
     }
   ]
 }

@@ -1,7 +1,7 @@
 {
  "_nota": "Visuales usados en redes (fotos, clips, URLs). No se repiten en 45 días: scripts/social/visual-history.mjs.",
  "bloqueoDias": 45,
- "actualizado": "2026-12-07",
+ "actualizado": "2026-12-08",
  "usos": [
   {
    "clave": "sitio:kartodromo-villa-riachuelo",
@@ -862,6 +862,21 @@
    "clave": "pexels:33112815",
    "stem": "2026-12-07-8",
    "date": "2026-12-07"
+  },
+  {
+   "clave": "sitio:san-isidro",
+   "stem": "2026-12-08-3",
+   "date": "2026-12-08"
+  },
+  {
+   "clave": "sitio:parque-avellaneda",
+   "stem": "2026-12-08-3",
+   "date": "2026-12-08"
+  },
+  {
+   "clave": "sitio:republica-de-los-ninos",
+   "stem": "2026-12-08-3",
+   "date": "2026-12-08"
   }
  ]
 }

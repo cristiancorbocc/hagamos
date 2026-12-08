@@ -1,0 +1,31 @@
+{
+  "tiktok": {
+    "publish_id": "v_inbox_url~v2.7716887687512213511",
+    "mode": "bandeja",
+    "format": "video",
+    "at": "2026-12-08T11:05:53.683Z"
+  },
+  "facebook": {
+    "id": "2359611081527664",
+    "url": "https://www.facebook.com/reel/2359611081527664",
+    "format": "reel",
+    "at": "2026-12-08T11:06:05.044Z"
+  },
+  "threads": {
+    "id": "18027729662715514",
+    "permalink": "https://www.threads.com/@chehagamos/post/Dgr23f3G9ms",
+    "mode": "text",
+    "clave": "url:/lugares/san-isidro",
+    "at": "2026-12-08T11:06:15.086Z"
+  },
+  "youtube": {
+    "id": "IileckKPG7M",
+    "url": "https://www.youtube.com/shorts/IileckKPG7M",
+    "privacy": "public",
+    "requested": "public",
+    "locked": false,
+    "at": "2026-12-08T11:06:18.059Z",
+    "portada": false,
+    "lista": null
+  }
+}

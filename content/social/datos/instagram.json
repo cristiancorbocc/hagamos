@@ -1,5 +1,5 @@
 {
-  "fetchedAt": "2026-12-08T02:33:29.048Z",
+  "fetchedAt": "2026-12-08T11:03:58.879Z",
   "account": {
     "id": "17841440453287173",
     "followers_count": 9,
@@ -11,16 +11,16 @@
       "id": "18119243798164938",
       "caption": "Mañana martes es feriado: 3 salidas distintas en Buenos Aires.\n\n🎭 Colón Fábrica, en La Boca: los talleres del Teatro Colón, con escenografías, trajes y efectos",
       "comments_count": 0,
-      "like_count": 0,
+      "like_count": 1,
       "media_type": "VIDEO",
       "permalink": "https://www.instagram.com/reel/DgqxTzzBR9g/",
       "timestamp": "2026-12-08T00:58:39+0000",
       "insights": {
-        "reach": 15,
-        "views": 20,
+        "reach": 64,
+        "views": 69,
         "saved": 0,
         "shares": 0,
-        "total_interactions": 0
+        "total_interactions": 1
       }
     },
     {
@@ -32,8 +32,8 @@
       "permalink": "https://www.instagram.com/reel/DgqEw-ipR9q/",
       "timestamp": "2026-12-07T18:29:33+0000",
       "insights": {
-        "reach": 30,
-        "views": 33,
+        "reach": 34,
+        "views": 44,
         "saved": 0,
         "shares": 0,
         "total_interactions": 0
@@ -48,8 +48,8 @@
       "permalink": "https://www.instagram.com/reel/DgpwKBcBdJV/",
       "timestamp": "2026-12-07T15:29:30+0000",
       "insights": {
-        "reach": 70,
-        "views": 83,
+        "reach": 78,
+        "views": 89,
         "saved": 0,
         "shares": 0,
         "total_interactions": 1
@@ -80,8 +80,8 @@
       "permalink": "https://www.instagram.com/reel/DgpSTRCqdCc/",
       "timestamp": "2026-12-07T11:08:36+0000",
       "insights": {
-        "reach": 58,
-        "views": 60,
+        "reach": 60,
+        "views": 62,
         "saved": 0,
         "shares": 0,
         "total_interactions": 0
@@ -320,7 +320,7 @@
       "permalink": "https://www.instagram.com/reel/DgkY0bXNIqJ/",
       "timestamp": "2026-12-05T13:29:21+0000",
       "insights": {
-        "reach": 106,
+        "reach": 107,
         "views": 119,
         "saved": 1,
         "shares": 0,
