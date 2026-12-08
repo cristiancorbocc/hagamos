@@ -43,7 +43,8 @@ Horas de Buenos Aires (UTC−3).
 - 07/12 noche: **propuesta de sección de juegos** (`context/propuesta-juegos.md`, sin código): `/juegos` con desafío del
   día, ¿De qué barrio es? y ¿Más cerca o más lejos? primero; todo con datos verificados, sin cuenta. 👤 Espera "Aprobado".
 - 07/12 noche: **propuesta de Juegos porteños v2** (`context/propuesta-juegos.md`, sin código; dueño: 4 juegos de 40 min
-  o más, 2 a 4 equipos, puntaje automático con corrección, best-in-class): Sombrero, Trivia, Tutti Frutti y La Ruta,
+  o más, 2 a 4 equipos, puntaje automático con corrección, best-in-class): Sombrero, **Famoso por barrio** (idea del
+  dueño: 100 famosos y su barrio; cultura general, nada de nicho), Tutti Frutti y La Ruta,
   con informe de `guardian-ux`, skill `hagamos-juegos` a crear e impacto en tráfico. 👤 Espera "Aprobado" y la decisión del modo celulares.
 - 07/12 noche: **propuesta de cuentas de usuario** en `context/propuesta-cuentas-registro.md` (sin código). Recomendación:
   no registrar todavía (76 sesiones/día); Fase 0 sin cuenta (perfil local, listas múltiples, Plan B por clima, trivia

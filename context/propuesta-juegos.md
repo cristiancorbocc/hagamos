@@ -1,6 +1,7 @@
-# Propuesta: "Juegos porteños" (v2, 07/12/2026)
+# Propuesta: "Juegos porteños" (v3, 07/12/2026)
 
-Estado: **propuesta, espera "Aprobado" del dueño**. Sin código. Reemplaza la v1 del mismo día (juegos cortos).
+Estado: **propuesta, espera "Aprobado" del dueño**. Sin código. Reemplaza la v1 (juegos cortos) y la v2 (trivia
+de lugares) del mismo día.
 
 Pedido del dueño (07/12, noche): **4 juegos**, cada uno de **al menos 40 minutos**, para **2 a 4 equipos**,
 **anotación automática de puntos con capacidad de corregir**, estándar **best-in-class** ("calidad Apple": lo mejor
@@ -8,9 +9,13 @@ del mercado o no sale). Consultado el agente de UX/UI (`guardian-ux`): su inform
 
 ## 1. Principios (lo que hace que sea lo mejor del mercado)
 
-- **Propios de Buenos Aires.** Ningún juego de fiesta del mercado sabe de qué barrio es El Federal ni cuánto tarda
-  uno en llegar a Areco. Nosotros sí, con datos verificados: 275 lugares en 61 barrios, 29 escapadas con minutos
-  reales en auto, coordenadas, fotos exactas de Commons. Es el diferencial que nadie puede copiar rápido.
+- **Cultura general porteña, no conocimiento de nicho (dueño, 07/12).** "La gente no tiene tanto conocimiento sobre
+  los barrios porteños": las preguntas parten de lo que cualquiera conoce (famosos, fútbol, música, comida, postales
+  de la ciudad) y **el barrio es la respuesta, no la pregunta**. Nada de bares notables, restaurantes ni datos que
+  solo sabe un guía de turismo. Prueba de cada pregunta: ¿la puede contestar, o al menos arriesgar, alguien de 18 y
+  alguien de 65 que no viven en la Ciudad?
+- **Propios de Buenos Aires.** El remate de cada respuesta es nuestro: "Nació en Boedo → qué hacer en Boedo hoy".
+  Los datos del sitio (275 lugares, 61 barrios, 29 escapadas) quedan detrás, para llevar del juego a un plan.
 - **Verdad.** Toda pregunta sale de una ficha con fuente; nada inventado ni generado por IA; sin horarios ni precios.
   Fotos solo **exactas** (nunca las "ilustrativas"). Si una ficha cambia, el juego cambia solo en el próximo build.
 - **Cero fricción.** Sin cuenta, sin descarga, sin publicidad. De la página a la primera pregunta en menos de 60 s.
@@ -40,29 +45,56 @@ del mercado o no sale). Consultado el agente de UX/UI (`guardian-ux`): su inform
 
 ## 3. Los 4 juegos
 
-### 3.1 La Gran Trivia Porteña (45-55 min · 2-4 equipos)
+### 3.1 Famoso por barrio (45-55 min · 2-4 equipos) · idea del dueño
 
-Trivia por rondas temáticas, cada una con su mecánica, para que no sea "pregunta, respuesta" durante 40 minutos.
+Trivia con **100 famosos muy famosos ligados a un barrio porteño**: el famoso lo conoce todo el mundo; lo que se
+juega es descubrir de qué barrio es. Cada respuesta cierra con el barrio en el mapa y "qué hacer hoy en ese barrio".
 
-| Ronda | Mecánica | Datos |
+| Ronda | Mecánica | Por qué es divertida |
 |---|---|---|
-| 1. ¿De qué barrio es? | Turnos, 4 opciones; si falla, rebote al siguiente equipo por la mitad | Lugares y barrios |
-| 2. Bares y cafés notables | Verdadero o falso sobre la ficha, todos responden a la vez | "Por qué" de cada ficha, con fuente |
-| 3. ¿Más cerca o más lejos? | Cadena: seguís sumando mientras aciertes, te plantás o perdés lo de la ronda | Minutos en auto de las escapadas |
-| 4. Adiviná el lugar | La foto se va abriendo; cuanto antes, más puntos | Fotos exactas de Commons |
-| 5. ¿Dónde queda? | Se marca en el mapa; puntos por cercanía | Coordenadas |
-| 6. Final con apuestas | Cada equipo apuesta parte de sus puntos antes de la última pregunta | Mezcla |
+| 1. ¿De qué barrio es? | Foto + nombre, 4 barrios para elegir; si falla, rebote al siguiente equipo por la mitad | La sorpresa ("¿en serio es de ahí?") |
+| 2. ¿En qué año nació? | Cada equipo dice un año; puntos por cercanía (exacto 10, ±2 años 6, ±5 años 3) | Siempre se puede arriesgar: nadie queda en cero |
+| 3. ¿Quién nació primero? | Dos famosos en pantalla, se elige uno; cadena mientras aciertes, o te plantás | Rápida, discute toda la mesa |
+| 4. ¿Quién soy? | 5 pistas que se van mostrando (barrio, década, oficio, un dato); cuanto antes acertás, más puntos | La más tensa de la noche |
+| 5. Del mismo barrio | 4 famosos, uno no es del mismo barrio que los otros: ¿cuál? | Une famosos que nadie relacionaba |
+| 6. Final con apuestas | Cada equipo apuesta parte de sus puntos antes de la última pregunta | Puede dar vuelta el marcador |
 
-Comodines: "50 y 50", "Doble" (duplica una respuesta), "Robo" (contesta la pregunta de otro equipo).
-Puntaje automático: el anfitrión toca la opción que dijo el equipo (o el equipo toca en su celular) y el sitio suma.
+- **El mes de nacimiento**, que proponía el dueño, va como **pregunta bonus** (+5) y no como ronda: es casi azar y
+  sola baja el ritmo. El año, en cambio, funciona muy bien con puntos por cercanía.
+- Comodines: "50 y 50", "Doble", "Pista extra" (en "¿Quién soy?").
+- Una partida usa unas 45 preguntas; 100 famosos dan más de 400 combinaciones, alcanzan para muchas partidas sin
+  repetir.
 
+**El dato tiene que ser verdad (el punto más delicado)**
+- "Nació en el barrio" muchas veces no es lo que la gente cree: muchos ídolos asociados a Buenos Aires nacieron en
+  el conurbano o en el interior (Maradona, por ejemplo, nació en Lanús), otros nacieron en un hospital de un barrio y
+  se criaron en otro, y en algunos el lugar de nacimiento está en discusión (el caso de Gardel).
+- Por eso cada famoso lleva **qué tipo de vínculo tiene con el barrio**, verificado con fuente y escrito sin
+  exagerar: "nació en", "se crió en" o "vivió en". La pregunta se adapta ("¿En qué barrio se crió…?"). Si no hay
+  fuente sólida, el famoso no entra.
+- Cada ficha: nombre, barrio, tipo de vínculo, fecha de nacimiento, oficio, 1 o 2 datos para las pistas, **2 fuentes**
+  (Wikidata y una biografía o nota de un medio confiable) y fecha de verificación. Archivo `src/juegos/famosos.ts`.
+- **Quiénes son "muy famosos"** se decide con un criterio objetivo, no a gusto: cantidad de idiomas en los que tiene
+  artículo en Wikipedia (Wikidata) y visitas a su página. Mezcla obligatoria de rubros (música, fútbol y deporte,
+  literatura, cine y tele, humor, ciencia, historia), de épocas y de **mujeres y varones**, para que jueguen los de 18
+  y los de 65.
+- El curador arma la lista con este criterio y se la muestra al dueño antes de publicar: es la base de todo el juego.
+
+**Las fotos de los famosos**
+- Solo fotos de Commons con licencia libre, miradas una por una, con su crédito. Nunca IA, Google ni redes.
+- **Derecho a la imagen:** en Argentina usar la foto de una persona tiene reglas propias (Ley 11.723, art. 31), y el
+  sitio tiene afiliados, así que no es un uso puramente cultural. Para no correr riesgos: foto solo con fines de
+  juego y cultura, nunca en publicidad ni en redes para promocionar el sitio, nunca dando a entender que el famoso nos
+  respalda, y **consultar con un abogado antes de lanzar**. Si un famoso no tiene foto libre, va con su nombre y una
+  placa tipográfica (el juego no depende de la foto).
 ### 3.2 Tutti Frutti Porteño (40-50 min · 2-4 equipos)
 
-El juego de siempre con categorías de acá: barrio, bar o café notable, comida porteña, escapada, calle o avenida,
-tango o músico, algo que se hace un domingo. 8 a 10 letras, 3 minutos cada una.
+El juego de siempre con categorías de cultura general argentina y porteña, que cualquiera puede llenar: famoso
+argentino, club de fútbol, comida o bebida, canción o banda nacional, lugar famoso de Buenos Aires, barrio porteño,
+algo que hay en un asado, palabra del lunfardo. 8 a 10 letras, 3 minutos cada una.
 
 - **El voto de los otros equipos manda** (un toque por palabra). Cuando la categoría está en nuestros datos
-  (barrios, lugares, escapadas), el sitio muestra una ayuda: "✓ figura como barrio de la Ciudad" con link a la ficha.
+  (barrios, famosos del juego, clubes, lugares), el sitio muestra una ayuda: "✓ figura como barrio de la Ciudad" con link.
   Es una sugerencia, no un veredicto: si la lista decidiera sola, cada letra terminaría en discusión (criterio de UX).
 - Puntaje automático: 10 única, 5 repetida, 0 vacía o rechazada; el sitio detecta las repetidas entre equipos.
 - Con una sola pantalla, cada equipo escribe en papel y el anfitrión marca en una grilla por categoría (única,
@@ -71,13 +103,13 @@ tango o músico, algo que se hace un domingo. 8 a 10 letras, 3 minutos cada una.
 
 ### 3.3 El Sombrero Porteño (45-60 min · 2-4 equipos)
 
-Adivinanzas por equipos en 3 fases con **el mismo mazo** de 40 cartas (lugares, comidas, personajes y cosas de la
-ciudad): fase 1 se describe con palabras, fase 2 con una sola palabra, fase 3 con mímica. Turnos de 60 s.
+Adivinanzas por equipos en 3 fases con **el mismo mazo** de 40 cartas de cultura popular (los 100 famosos,
+comidas, postales que todos conocen como el Obelisco o Caminito, frases y cosas de la vida porteña): fase 1 se describe con palabras, fase 2 con una sola palabra, fase 3 con mímica. Turnos de 60 s.
 
 - Quien describe ve la carta en su celular (o en la compu, de espaldas a su equipo); toca "¡Acertó!" o "Paso" y
   el sitio suma, pasa de carta y cambia de turno solo.
 - Corrección: al terminar cada turno, resumen de las cartas acertadas para que el otro equipo pueda objetar una.
-- Las cartas salen de una lista curada y revisada (nombres de lugares del sitio y cosas de la cultura porteña), sin datos que puedan quedar viejos.
+- Las cartas salen de una lista curada y revisada, de cultura general (nada de bares ni restaurantes de nicho).
 
 ### 3.4 La Ruta Porteña (45-60 min · 2-4 equipos) · el que solo podemos hacer nosotros
 
@@ -233,7 +265,8 @@ desde La Ruta y anfitriones que vuelven.
 1. **Base común** (una vez, sirve para los 4): motor de puntaje con historial y corrección, equipos, retomar,
    reloj, modo tele, final con podio, `/juegos` y la skill `hagamos-juegos`.
 2. **El Sombrero Porteño**: el más probado y el motor más simple; valida la base con gente real.
-3. **La Gran Trivia Porteña**: la primera que usa nuestros datos (~120 preguntas al lanzar, meta 500).
+3. **Famoso por barrio**: antes, el curador arma y verifica los 100 famosos con fuentes y fotos, el dueño aprueba
+   la lista y se consulta lo del derecho a la imagen.
 4. **Tutti Frutti Porteño**.
 5. **La Ruta Porteña**: el diferencial, con su motor de reglas sobre los datos del sitio.
 6. **Modo celulares con código de sala**: el que multiplica el tráfico (sección 6), con aprobación aparte.
