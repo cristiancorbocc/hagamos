@@ -31,16 +31,16 @@ del mercado o no sale). Consultado el agente de UX/UI (`guardian-ux`): su inform
 
 | Tema | Regla |
 |---|---|
-| Equipos | 2 a 4, con nombre y color (colores distinguibles también para daltónicos, con forma o ícono además del color) |
-| Duración | **Mínimo 40 minutos** con cualquier cantidad de equipos. Se elige al armar: **Normal (≈ 40-45 min)** o **Larga (≈ 60 min)**; no hay partida corta. El juego calcula rondas y turnos según los equipos (con 2 hay más turnos por equipo) y muestra la duración estimada |
+| Equipos | 2 a 4, con nombre y color elegidos al armar la partida (colores distinguibles también para daltónicos, con forma o ícono además del color) |
+| Duración | Se apunta a 40 minutos o más. En Famoso por barrio la mesa elige **2, 3 o 4 preguntas por equipo en cada ronda**, iguales para todos (dueño, 08/12); el armado muestra la duración estimada y avisa si queda en menos de 40 min. Los otros juegos eligen cartas, letras o desafíos |
 | Puntaje | **Automático** desde un registro de jugadas: cada punto es una línea ("Ronda 3 · Los del jueves · +10 · acertó") y el marcador es la suma |
 | Corrección | Deshacer la última jugada (un toque, con aviso de 5 s para arrepentirse), editar cualquier jugada del historial, ajuste manual "±" con motivo, todo visible para todos: cada corrección queda marcada como corregida, nunca se borra en silencio |
 | Desempate | Pregunta de desempate automática (la más cercana gana) |
 | Comodines | 1 o 2 por equipo según el juego, con efecto explicado en pantalla |
-| Reloj | Se elige al armar: **30 s, 60 s, 90 s o sin reloj** (dueño, 07/12); +15 s a la pregunta actual; aviso suave a los 10 s |
+| Reloj | Se elige al armar: **30 s, 60 s (recomendado) o 90 s** (dueño, 08/12); queda fijo toda la partida; aviso suave a los 10 s |
 | Reglas | Explicadas en menos de 30 s con una ronda de ejemplo animada; reglas completas a un toque durante la partida |
-| Pausas | Pausa automática al terminar cada ronda (espera "Seguimos") y botón ⏸ siempre visible (dueño, 07/12) |
-| Editar puntos | Botón "Editar puntos" en el marcador entre rondas, en los 4 juegos (dueño, 07/12) |
+| Pausas | **Solo entre rondas** (dueño, 08/12): al terminar cada ronda el juego espera "Seguimos"; durante la ronda el reloj no se detiene. Se avisa en la pantalla "Antes de empezar" |
+| Editar puntos | Botón "Editar puntos" en cada pausa entre rondas, en los 4 juegos (dueño, 07/12 y 08/12) |
 | Retomar | La partida se guarda en el navegador en cada jugada; "Seguir la partida" al volver |
 | Repetición | Bancos grandes para no repetir preguntas ni cartas en 10 partidas seguidas en el mismo navegador |
 | Final | Ceremonia de podio, estadísticas de la partida ("mejor racha", "ronda más peleada"), tarjeta para compartir y los lugares de la partida |
@@ -52,7 +52,7 @@ coincide, manda ese archivo.
 
 ### 3.1 Famoso por barrio (45-55 min · 2-4 equipos) · idea del dueño
 
-Trivia con **100 famosos muy famosos ligados a un barrio porteño**: el famoso lo conoce todo el mundo; lo que se
+Trivia con **150 famosos muy famosos nacidos en la Ciudad**: el famoso lo conoce todo el mundo; lo que se
 juega es descubrir de qué barrio es. Cada respuesta cierra con el barrio en el mapa y "qué hacer hoy en ese barrio".
 
 | Ronda | Mecánica | Por qué es divertida |
@@ -67,7 +67,7 @@ juega es descubrir de qué barrio es. Cada respuesta cierra con el barrio en el 
 - **El mes de nacimiento**, que proponía el dueño, va como **pregunta bonus** (+5) y no como ronda: es casi azar y
   sola baja el ritmo. El año, en cambio, funciona muy bien con puntos por cercanía.
 - Comodines: "50 y 50" y "Segunda oportunidad" (en "¿Quién soy?").
-- Una partida usa unas 45 preguntas; 100 famosos dan más de 400 combinaciones, alcanzan para muchas partidas sin
+- Una partida usa entre 25 y 70 preguntas; 150 famosos dan más de 400 combinaciones, alcanzan para muchas partidas sin
   repetir.
 
 **El dato tiene que ser verdad (el punto más delicado)**
@@ -88,8 +88,8 @@ juega es descubrir de qué barrio es. Cada respuesta cierra con el barrio en el 
 **La cara de los famosos (dueño, 07/12: caricaturas)**
 - Las fotos quedan descartadas para este juego. Se lanza con una placa tipográfica de marca por famoso y se suman
   caricaturas dibujadas por una persona (nunca IA) cuando el dueño apruebe el encargo. Derecho a la imagen (CCyC
-  art. 53), tono y detalle en `context/famosos-100.md`. Consultar con un abogado antes de lanzar.
-- La lista de los 100 y cómo se eligió: `context/famosos-100.md`.
+  art. 53), tono y detalle en `context/famosos-150.md`. Consultar con un abogado antes de lanzar.
+- La lista de los 150 y cómo se verificó: `context/famosos-150.md`.
 
 ### 3.2 Tutti Frutti Porteño (40-50 min · 2-4 equipos)
 
@@ -107,7 +107,7 @@ algo que hay en un asado, palabra del lunfardo. 8 a 10 letras, 3 minutos cada un
 
 ### 3.3 El Sombrero Porteño (45-60 min · 2-4 equipos)
 
-Adivinanzas por equipos en 3 fases con **el mismo mazo** de 40 cartas de cultura popular (los 100 famosos,
+Adivinanzas por equipos en 3 fases con **el mismo mazo** de 40 cartas de cultura popular (los 150 famosos,
 comidas, postales que todos conocen como el Obelisco o Caminito, frases y cosas de la vida porteña): fase 1 se describe con palabras, fase 2 con una sola palabra, fase 3 con mímica. Turnos de 60 s.
 
 - Quien describe ve la carta en su celular (o en la compu, de espaldas a su equipo); toca "¡Acertó!" o "Paso" y
@@ -174,8 +174,9 @@ pestaña; 3 sonidos cortos propios con silencio grande (apagados por defecto en 
 movimiento reducido; una línea de ayuda para mandar la pantalla a la tele.
 
 **Accesibilidad**
-Colores de equipo aptos para daltonismo (azul, naranja, violeta, verde azulado) siempre con forma y nombre; reloj que
-se apaga o se alarga (+15 s) y se anuncia cada 15 s (no cada segundo); todo con teclado y foco visible; texto
+Colores de equipo aptos para daltonismo (azul, naranja, violeta, verde azulado) siempre con forma y nombre; reloj
+con opción larga (90 s, igual para todos los equipos: el tiempo es parte del juego) que se anuncia cada 15 s (no
+cada segundo); todo con teclado y foco visible; texto
 alternativo en las fotos y alternativa por texto en "Adiviná el lugar"; pantallas de equipos y puntaje usables con el pulgar.
 
 **Técnica y rendimiento**
@@ -269,7 +270,7 @@ desde La Ruta y anfitriones que vuelven.
 1. **Base común** (una vez, sirve para los 4): motor de puntaje con historial y corrección, equipos, retomar,
    reloj, modo tele, final con podio, `/juegos` y la skill `hagamos-juegos`.
 2. **El Sombrero Porteño**: el más probado y el motor más simple; valida la base con gente real.
-3. **Famoso por barrio**: antes, el curador arma y verifica los 100 famosos con fuentes y fotos, el dueño aprueba
+3. **Famoso por barrio**: antes, el curador completa la segunda fuente de los barrios de los 150 famosos, el dueño aprueba
    la lista y se consulta lo del derecho a la imagen.
 4. **Tutti Frutti Porteño**.
 5. **La Ruta Porteña**: el diferencial, con su motor de reglas sobre los datos del sitio.

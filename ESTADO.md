@@ -175,9 +175,12 @@ Horas de Buenos Aires (UTC−3).
   o más, 2 a 4 equipos, puntaje automático con corrección, best-in-class): Sombrero, **Famoso por barrio** (idea del
   dueño: 100 famosos y su barrio; cultura general, nada de nicho), Tutti Frutti y La Ruta,
   con informe de `guardian-ux`, skill `hagamos-juegos` a crear e impacto en tráfico; reglas, pantallas y puntos de los 4 en `context/juegos-reglas.md`;
-  08/12: preguntas por equipo según cantidad de equipos, reloj 30/60/90 s o sin reloj, pausa entre rondas, editar
-  puntos entre rondas, lista de 100 famosos nacidos en la Ciudad (`context/famosos-100.md`, a verificar con 2 fuentes)
-  y placa tipográfica en vez de fotos (caricaturas si se aprueba el encargo). 👤 Espera "Aprobado" de la lista.
+  08/12 (dueño): armado de la partida con equipos (nombre y color), 2/3/4 preguntas por equipo iguales para todos,
+  reloj 30/60/90 s (60 recomendado), **pausa solo entre rondas** avisada antes de empezar y editar puntos en cada
+  pausa; lista v2 de **150 famosos** con disciplina (`context/famosos-150.md`): nacimiento en la Ciudad y mes/año
+  cruzados en Wikidata + Wikipedia, 16 cambiados por pedido, 10 fuera por datos dudosos, 50 sumados; barrio en 64
+  (16 con 2 fuentes). Caricaturas parecidas sin burla, dibujadas por una persona. 👤 Espera "Aprobado" de la lista
+  y decisión sobre cotizar ilustradores. Próximo: segunda fuente de los 48 barrios con una sola.
 - 07/12 noche: **propuesta de cuentas de usuario** en `context/propuesta-cuentas-registro.md` (sin código). Recomendación:
   no registrar todavía (76 sesiones/día); Fase 0 sin cuenta (perfil local, listas múltiples, Plan B por clima, trivia
   en casa, pase por link/QR) y cuentas con Google + Cloudflare D1 recién al pasar el umbral. 👤 Espera decisión del dueño.
