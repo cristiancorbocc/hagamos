@@ -88,6 +88,19 @@ Si se suma una página o un flujo nuevo al sitio, se suma a `scripts/qa-visual.m
 mismo cambio.
 
 ## Decisiones (lo último arriba)
+- 08/12/2026 (dueño): Ideas. Subsecciones **A tu medida · Planes caseros · Planes empresariales · Planes familiares ·
+  ¿Qué plan va con vos?** (`src/ideas/secciones.ts`; las rutas no cambian). Las pestañas (`IdeasTabs`) van en TODA
+  pantalla de Ideas, también en los resultados de A tu medida y en el resultado del test. Toda tarjeta de idea lleva
+  foto: `MissionCard` con `claveDeIdea()` (casa → bancos `ref-casa-*`; afuera → su familia) y las de equipos con la
+  foto exacta del primer lugar donde se hacen. Una tarjeta con foto de borde a borde lleva la clase `photo-card`
+  (define `--card-px`; sin ella, el margen de la foto se anula y el título queda pegado).
+- 08/12/2026 (dueño: "no queda claro que son varias preguntas"): todo flujo de varios pasos muestra **dónde estás y
+  cuánto falta** (barra por tramos + "Pregunta N de M"), lo ya elegido como chips para volver a ese paso, "← Anterior"
+  y un cambio suave entre pasos (sin animación con movimiento reducido). El foco pasa al paso nuevo. Modelo:
+  `QuizPage.tsx`.
+- 08/12/2026 (dueño): guías con dos llamados. Uno temprano, "Chusmeá más planes para vos" (→ /ideas), justo después
+  de la respuesta directa y antes del índice (primera o segunda pantalla del celular, sin tapar la lectura), y otro al
+  final, la caja "¿Y ahora qué hacemos?" (portada + Armá tu salida). Ambos se miden como `blog_cta`.
 - 07/12/2026 (dueño): secciones con subsecciones = desplegable en el menú de la compu + pestañas con subrayado
   (`IdeasTabs`) arriba de cada página; las pestañas nunca con el estilo de los chips de filtro. Portada: sin banners
   grandes con foto; los accesos van en "Más formas de buscar" (tarjetas con ícono, estilo "¿Con quién salís?").

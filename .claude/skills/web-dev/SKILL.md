@@ -52,12 +52,19 @@ Sitio estático: React 19 + Vite + TypeScript strict, prerenderizado. Sin backen
 
 `Layout` (cabecera/pie), `PlaceCard`, `CardPhoto` (foto o placa), `BrandPlaca` (placa de marca sin foto),
 `ExploreTiles`, `ScrollRail`, `SaveToggle`/`BookmarkToggle`, `ShareButton`/`WhatsAppButton`, `CalendarSubscribe`,
-`Breadcrumbs`, `PageHeading`, `ConsentBar`, `ErrorBoundary`, `ToastRegion`.
+`Breadcrumbs`, `PageHeading`, `ConsentBar`, `ErrorBoundary`, `ToastRegion`, `MissionCard` (idea con foto),
+`IdeasTabs` (pestañas de Ideas: van en toda pantalla de Ideas; nombres en `src/ideas/secciones.ts`).
+
+Presupuesto: JS de entrada en 149,6 de 150 kB (08/12/2026): todo lo nuevo que no se usa en la primera pantalla va
+con `lazy()` o en el trozo de su página.
 
 ## Fotos
 
 - `src/photos/eventPhoto.ts`: elige foto por evento/lugar sin repetir en todo el sitio (test `eventPhoto.test.ts`).
-- Sin foto → placa de marca (`placaTone`, `placaVariant` en `src/photos/placa.ts`), nunca un hueco.
+- `src/photos/referencia.ts` + `PhotoScope`/`useCardImage`: foto de referencia por categoría sin repetir en la
+  pantalla; `claveDeIdea()` da la clave de una idea (casa → bancos `ref-casa-*`). Toda tarjeta con foto lleva la clase
+  `photo-card` (define `--card-px`, sin ella la foto pierde los márgenes).
+- Sin foto (solo si se agota un banco) → placa de marca (`placaTone`, `placaVariant` en `src/photos/placa.ts`), nunca un hueco.
 - Fotos nuevas solo con `scripts/place-photos.mjs` / `photo-pool.mjs` (pasan por `scripts/lib/media-safety.mjs`).
 
 ## Estilos

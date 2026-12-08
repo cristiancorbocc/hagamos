@@ -58,13 +58,13 @@ defecto desde el 06/12, hecho por el dueño). `GH_SECRETS_TOKEN` pasó a fine-gr
 |---|---|
 | Búsqueda de datos | Sin scrapers propios: los curadores de la nube leen fuentes con WebFetch/WebSearch y respetan robots.txt. **Plan B nuevo (06/12): Firecrawl** (`firecrawl-scrape.mjs`, `FIRECRAWL_API_KEY` en local, GitHub y nube) para páginas con JavaScript. Nominatim + OSRM para km/minutos de escapadas. Commons para fotos. |
 | Curaduría | Protocolo en 4 capas (`docs/PROTOCOLO_CURADURIA.md`): fuentes semilla, verificación, Quality Gate (`src/events/qualityGate.ts`, también para Escapadas en `src/escapadas/qualityGate.ts`) y publicación sin aprobación. |
-| Imágenes del sitio | **100% foto real** (06/12): exacta del lugar o de referencia por categoría (5 bancos `ref-*`, 68 fotos de Commons revisadas una por una; `src/photos/referencia.ts`), nunca repetida en la misma pantalla y sin mezclar exactas con referencias; "Foto ilustrativa" como pie discreto. Commons (CC0/PD primero; CC BY/BY-SA con ©, créditos en `/creditos-fotos`) → `sharp` → WebP 640×400 < 80 KB. La placa de marca queda solo como red de seguridad. Nunca IA. |
+| Imágenes del sitio | **100% foto real** (06/12): exacta del lugar o de referencia por categoría (9 bancos `ref-*`: 5 por categoría con 68 fotos y 4 de casa para las ideas con 56, del 08/12; todas de Commons revisadas una por una; `src/photos/referencia.ts`, `claveDeIdea()`), nunca repetida en la misma pantalla y sin mezclar exactas con referencias; "Foto ilustrativa" como pie discreto. Commons (CC0/PD primero; CC BY/BY-SA con ©, créditos en `/creditos-fotos`) → `sharp` → WebP 640×400 < 80 KB. La placa de marca queda solo como red de seguridad. Nunca IA. |
 | Imágenes/videos de redes | Placas con `sharp`, video con **ffmpeg** y **Remotion** (zona segura de 420 px), capa gráfica de marca, subtítulos por palabra; B-roll de Pexels/Pixabay/Commons; 45 días sin repetir visuales (`visual-history.mjs`). Pollinations eliminado del repo. |
 | Música | Propia: `compose_track.py` (síntesis) y MusicGen local; mezcla en composé, −14 LUFS con ffmpeg. |
 | Voz / TTS | `edge-tts` (Elena por defecto) con **prosodia SSML** (énfasis y pausas), cierres y perfiles que rotan y aprenden con métricas (`voz-evolutiva.mjs`, `voz_registro.json`). Si falla, música sola. |
 | Contexto calendario | `content/feriados-ar.json` (2026–2027) + `contexto-temporal.mjs` (día ART, feriado, víspera, finde XL, after office, clima por hora) + `seleccionar.mjs` (candidatos por turno, `--simular`). `validate.mjs` frena lo que no cuadra con el calendario real. |
 | Publicación | `publish.mjs` (Instagram Graph, Facebook Graph, TikTok, YouTube Data) + `threads.mjs` (Threads, texto + link, solo `THREADS_ACCESS_TOKEN`). Regla de 4 h en las 5 redes; cola de bajas `content/social/borrar.json`. Freno: `content/social/PAUSA` o `SOCIAL_PAUSED`. |
-| Medición | GA4 (`analytics-diario.yml`, `ga-report.mjs`; eventos nuevos `whatsapp_barra`/`barra`), Search Console por el analista, métricas de redes en `content/social/datos/`, motor 70/20/10 (`evolve-formats.mjs`, lunes). |
+| Medición | GA4 (`analytics-diario.yml`, `ga-report.mjs` con `channelsArgentina` y `social.byNetworkArgentina` para separar personas de robots; eventos `whatsapp_barra`/`barra`, `blog_cta` arriba/portada/salida), Search Console por el analista, métricas de redes en `content/social/datos/`, motor 70/20/10 (`evolve-formats.mjs`, lunes). |
 | QA | `npm run check` (incluye `check-seo.mjs`), `qa:visual` (80/80 el 06/12), `qa:flujos` (12 recorridos en el celular, incluido fotos-sin-repetir), `security/gate.mjs`. |
 
 ## 4. Consumo de Actions (aplicado el 06/12/2026)
@@ -190,4 +190,7 @@ IndexNow, reportes, deploy de Cloudflare en cada push, CI.
 - La miniatura de YouTube por API pide el canal verificado (si no, queda el aviso y sale igual). Las destacadas,
   bios y banners los carga el dueño a mano. La portada antepuesta solo se probó con el ffmpeg de Remotion (le faltan
   filtros); la prueba completa es la primera corrida en Actions (Ubuntu) desde el 08/12.
-- GA4 cuenta localhost y bots. Feriados 2027 con 4 trasladables sin decreto (`confirmado: false`).
+- GA4: localhost, Lighthouse y el lector de links de Meta ya no se miden (`esVisitaReal`, 08/12) y la entrada cuenta
+  una sola vez; queda contar robots que imiten a una persona (leer `channelsArgentina` para la gente). Opcional del
+  dueño: filtro de datos en GA Admin. JS de entrada en 149,6 de 150 kB (08/12): lo próximo va en un trozo aparte.
+- Feriados 2027 con 4 trasladables sin decreto (`confirmado: false`).

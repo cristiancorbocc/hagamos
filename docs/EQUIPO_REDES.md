@@ -54,7 +54,8 @@ Pedido del dueño (03/12/2026): Che, hagamos es "el Apple del entretenimiento" y
 
 **En el sitio**, de `content/analytics/latest.json`:
 - `social.rows`: visitas por día, red, campaña (`historia`, `shorts`) y página de llegada. Se cruzan con el `link` y la fecha de cada publicación para saber **qué post trajo gente**. También muestran si esa gente se quedó (`engagedSessions`, `pagesPerSession`, `avgSeconds`).
-- `social.byNetwork`: qué red trae más visitas de calidad.
+- `social.byNetwork`: visitas totales por red. **Ojo (08/12/2026):** casi todo es el lector de links de Meta al publicar.
+- `social.byNetworkArgentina` y `channelsArgentina`: las personas. Para hablar de cuánto se queda la gente, usar estos.
 - `goal`: el ritmo contra la meta del mes. Es la vara de todo.
 - `landings` y `pages`: qué páginas funcionan mejor como destino (las que retienen merecen más posts).
 - `events`: qué hace la gente en el sitio (compartir, cómo llegar, guardar).

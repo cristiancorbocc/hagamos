@@ -11,6 +11,11 @@ proyección del mes 2.420 contra 100.000; hacen falta 4.144 por día. Search Con
 Lo que más muestra: guía de piletas (264 impr., pos. 8,3, 8 clics, CTR 3 %), guía del finde largo (58 impr., pos. 8,7, 1 clic)
 y fichas de agenda (muchas en pos. 6 a 12, 0 clics: Comic-Con 77 impr., ya terminó). `/agenda/hoy` pos. 30, `/agenda` pos. 46.
 
+**Señal de Analytics (14 días hasta el 08/12, leída por el dueño):** de unas 75 entradas desde Google, **42 fueron a
+`/agenda/feriado-8-de-diciembre`** (1 min 40 s de promedio) y 12 a la guía de piletas (casi 4 min). Lo que crece es lo
+atado a una **fecha concreta** y a la **temporada**: priorizar las páginas de las próximas fechas (Navidad, Año Nuevo,
+findes de enero, vacaciones) con días antes, y más guías de verano.
+
 **GEO (WebSearch hoy):** para "qué hacer este finde en Buenos Aires" aparecen Meteored (una nota por fin de semana con fechas
 en la URL), Turismo BA, Time Out, Forbes Argentina e iProfesional. A chehagamos.com no lo encuentra el buscador y ninguna IA nos cita.
 Lo que tienen y nos falta: un título con las fechas exactas del finde (ej. "del 12 al 14 de diciembre") y frescura semanal.

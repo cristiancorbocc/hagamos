@@ -2128,20 +2128,6 @@ export const POOL_CREDITS: Readonly<Record<string, { file: string; author: strin
   "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
   "page": "https://commons.wikimedia.org/wiki/File:Museo_Jos%C3%A9_Hern%C3%A1ndez_en_Laguna_de_los_Padres.jpg"
  },
- "ref-casa-juegos-01": {
-  "file": "Family playing a board game (1).jpg",
-  "author": "Bill Branson (Photographer)",
-  "license": "Public domain",
-  "licenseUrl": "",
-  "page": "https://commons.wikimedia.org/wiki/File:Family_playing_a_board_game_(1).jpg"
- },
- "ref-casa-juegos-02": {
-  "file": "Family playing a board game (3).jpg",
-  "author": "Bill Branson (Photographer)",
-  "license": "Public domain",
-  "licenseUrl": "",
-  "page": "https://commons.wikimedia.org/wiki/File:Family_playing_a_board_game_(3).jpg"
- },
  "ref-casa-juegos-03": {
   "file": "Carcassonne Miples.jpg",
   "author": "Júlio Reis (User:Tintazul)",
@@ -2162,13 +2148,6 @@ export const POOL_CREDITS: Readonly<Record<string, { file: string; author: strin
   "license": "CC BY-SA 4.0",
   "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
   "page": "https://commons.wikimedia.org/wiki/File:Playing_board_game_-_Play_773_1710173686272.jpg"
- },
- "ref-casa-juegos-06": {
-  "file": "Family playing a board.jpg",
-  "author": "Bill Branson (Photographer)",
-  "license": "Public domain",
-  "licenseUrl": "",
-  "page": "https://commons.wikimedia.org/wiki/File:Family_playing_a_board.jpg"
  },
  "ref-casa-juegos-07": {
   "file": "Family playing games inside a camper van on holiday.jpg",
@@ -2492,13 +2471,6 @@ export const POOL_CREDITS: Readonly<Record<string, { file: string; author: strin
   "licenseUrl": "http://creativecommons.org/licenses/by-sa/3.0/",
   "page": "https://commons.wikimedia.org/wiki/File:Mate_04.jpg"
  },
- "ref-casa-charla-08": {
-  "file": "Family eating meal.jpg",
-  "author": "National Cancer Institute",
-  "license": "Public domain",
-  "licenseUrl": "",
-  "page": "https://commons.wikimedia.org/wiki/File:Family_eating_meal.jpg"
- },
  "ref-casa-charla-10": {
   "file": "Dinner setting 02 - Hay-McKinney Mansion (46478394531).jpg",
   "author": "Tim Evanson from Cleveland Heights, Ohio, USA",
@@ -2519,13 +2491,6 @@ export const POOL_CREDITS: Readonly<Record<string, { file: string; author: strin
   "license": "CC BY-SA 3.0",
   "licenseUrl": "http://creativecommons.org/licenses/by-sa/3.0/",
   "page": "https://commons.wikimedia.org/wiki/File:Mate_08.jpg"
- },
- "ref-casa-charla-13": {
-  "file": "The author Cemsid Bender..jpg",
-  "author": "Sefirmelk",
-  "license": "CC BY-SA 3.0",
-  "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0",
-  "page": "https://commons.wikimedia.org/wiki/File:The_author_Cemsid_Bender..jpg"
  },
  "ref-casa-charla-14": {
   "file": "Зелник со спанаќ и урда.jpg",

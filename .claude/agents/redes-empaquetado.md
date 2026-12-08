@@ -67,7 +67,7 @@ inventado); `validate.mjs` revisa los cinco copys, Threads incluido aunque lo ar
   El link va en el texto (el robot lo pone y mide con `utm_source=facebook`); nunca "link en la bio".
 - Revisá placas y video como los ve alguien en un celular común: si algo se ve pixelado, cortado o chico, pedilo corregido.
 - Números a mirar: **interacciones** (`datos/facebook.json`; si dice `warning` o `error`, puede faltar un permiso de
-  Meta del dueño) y **visitas que se quedan** (`content/analytics/latest.json` → `social.byNetwork`).
+  Meta del dueño) y **visitas que se quedan** (`content/analytics/latest.json` → `social.byNetworkArgentina`: personas; `social.byNetwork` incluye al lector de links de Meta).
 - No se paga publicidad, no se publica en grupos, no se manda nada por privado.
 
 ### Threads — texto primero, el link se toca (desde el 06/12/2026)

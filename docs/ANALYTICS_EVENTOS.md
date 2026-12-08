@@ -15,7 +15,7 @@ Código: src/analytics/analytics.ts (`trackEvent` y los atributos `data-ev` en l
 | `add_to_calendar` | Agendar una actividad (label: `ics` = calendario del celular, `google` = Google Calendar) | item_id, label | sí |
 | `directions_click` | Cómo llegar (lugar o actividad) | content_type (place/event), item_id | sí |
 | `agenda_filter` | usó filtros de la agenda (1 por segundo como máximo) | when, free, where, category, search (sí/no), results | |
-| `blog_cta` | desde un artículo fue a otra parte del sitio (tipo `portada` o `salida`: el bloque "¿Y ahora qué hacemos?" al final de cada guía) | label (a dónde) | |
+| `blog_cta` | desde un artículo fue a otra parte del sitio (tipo `arriba`: "Chusmeá más planes para vos" después de la respuesta; `portada` o `salida`: la caja "¿Y ahora qué hacemos?" del final; `post`: un botón propio del artículo) | label (a dónde) | |
 | `install_app` | instaló la app | | |
 | `contact_click` | "Sumá tu evento" | label | |
 | `quiz` | Test "¿Qué plan va con vos?" | content_type (answer, place, next), label (pregunta:respuesta o resultado) | |

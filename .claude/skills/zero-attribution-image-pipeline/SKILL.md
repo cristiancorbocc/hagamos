@@ -25,7 +25,8 @@ crédito. Se fusiona con las reglas de fotos de `hagamos-lugares` (manda sobre e
   verdad, no es crédito: se mantiene).
 - **Jerarquía (dueño, 06/12/2026: "100% de planes con referencia fotográfica, cero placas vacías y cero
   repetición"):** 1) foto exacta del lugar, la sala o la escapada (única en todo el sitio); 2) si no hay, una foto
-  real de **referencia de su categoría** (museos, escena, gastronomía, aire libre, escapadas: bancos `ref-*` y de tipo
+  real de **referencia de su categoría** (museos, escena, gastronomía, aire libre, escapadas y, desde el 08/12/2026,
+  casa: `ref-casa-juegos`, `-cocina`, `-crear`, `-charla` para las ideas de Planes caseros; bancos `ref-*` y de tipo
   de actividad en `public/fotos/pool`), marcada "Foto ilustrativa"; 3) la placa queda solo como red de seguridad.
   Lo hace `src/photos/referencia.ts` con `useCardImage` (`PhotoScope`: un reparto por pantalla).
 - **Nunca se repite una foto en una misma pantalla** (lo controla `qa:flujos`, flujo `fotos-sin-repetir`). Las
@@ -33,6 +34,9 @@ crédito. Se fusiona con las reglas de fotos de `hagamos-lugares` (manda sobre e
 - **Bancos de referencia:** al sumar o reponer, `node scripts/photo-pool.mjs --solo=ref- --sheet` y mirar cada foto
   en `tmp-pool-sheets/`: afuera pinturas, fotos de archivo, carteles con texto o marcas, personas reconocibles posando,
   fachadas de un local real y series casi iguales. Cada familia con 8 o más fotos propias (`referencia.test.ts`).
+  El `count` de cada banco en `scripts/photo-pool.json` queda igual a las fotos revisadas: si es mayor, la próxima
+  corrida baja fotos nuevas sin mirar. Lo descartado va a `exclude` para que no vuelva. Commons es flojo para escenas
+  de casa: buscar objetos y manos (juegos de mesa, masa y palote, acuarelas, mate y termo) más que gente.
 - **Se mira cada foto** antes de usarla (entera, no la miniatura).
 
 ## Pasos

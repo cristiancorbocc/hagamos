@@ -65,6 +65,8 @@ Reglas de cada artículo (las controla quality.test.ts):
   barrios, temporada, bajo-techo). Ordenan el blog, arman /blog/tema/<tema> y permiten medir qué contenido gusta.
 - Al menos 350 palabras de texto propio, 3 subtítulos, un bloque con lugares o planes reales del sitio, un botón a otra parte del sitio y 2 a 5 preguntas frecuentes.
 - Arranca con un párrafo que responde la pregunta en 2 o 3 frases. Eso es lo que citan los asistentes de IA (AEO/GEO).
+- Los dos llamados al resto del sitio los pone la plantilla, no el artículo (08/12/2026): "Chusmeá más planes para
+  vos" después del primer párrafo y "¿Y ahora qué hacemos?" al final (portada + Armá tu salida; en inglés, /en).
 - Precios y horarios concretos solo con `verified` (fecha AAAA-MM-DD) y `sources` (nombre + URL de cada fuente, que se
   muestran al final): vencen a los 60 días (blog.test). Sin eso, nada de horarios ni precios. Nada que no se pueda
   sostener. Solo lugares que existen en src/places/places.ts.
@@ -102,7 +104,8 @@ pedirlo (pasa a `status: 'draft'`). Si un artículo no llega a la vara, la rutin
 ## Cómo se mide
 
 Con el reporte diario de Analytics (content/analytics/latest.json): visitas por artículo, tiempo de lectura (engagement),
-clics del artículo al resto del sitio (evento `blog_cta`) y qué artículos llevan a "Cómo llegar" o "Entradas".
+clics del artículo al resto del sitio (evento `blog_cta`: tipo `arriba`, `portada`, `salida` o `post` para los botones
+propios del artículo) y qué artículos llevan a "Cómo llegar" o "Entradas".
 Cuando se active la indexación, sumar Search Console para ver búsquedas y posiciones.
 Cada lunes la rutina mira qué artículos funcionan y mejora los que no (título, primer párrafo, preguntas).
 

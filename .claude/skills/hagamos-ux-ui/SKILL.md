@@ -20,17 +20,20 @@ Sistema completo (reglas, componentes, controles y decisiones): `docs/UX_UI.md`.
   ícono en `SocialIcon` (Layout.tsx): sale sola en el pie y en `sameAs`.
 - Filtros siempre en la URL (`replaceState`) y "← Volver" con `BackLink` (`src/router.tsx`): la persona vuelve a la
   lista con sus filtros y al mismo lugar del scroll (06/12/2026).
+- Flujos de varios pasos (test, armado): barra por tramos + "Paso N de M", lo elegido como chips para volver,
+  "← Anterior" y foco al paso nuevo (modelo `QuizPage.tsx`; dueño, 08/12/2026).
+- Guías: dos llamados al resto del sitio, uno temprano después de la respuesta directa y otro al final (08/12/2026).
 - Nunca una pantalla vacía: sin resultados, decir por qué, "Limpiar filtros" en un toque y planes alternativos.
 - Ficha: acciones apenas después de los datos clave, en orden Mandar al grupo → Cómo llegar → Fuente oficial. En el
   celular, `QuickActions` (barra fija arriba de las pestañas) cuando esos botones no se ven (dueño, 06/12/2026).
 
 ## Componentes que ya existen (reusar antes de crear)
 `PlaceCard` (con `priority`), `CardPhoto`, `Breadcrumbs` (`en` para inglés), `PageHeading`, chips `.btn--chip` con
-`aria-pressed`, `.card-list`, `.detail-section`, FAQ (`dl.faq`), `EventActions` (Agendar con menú).
+`aria-pressed`, `MissionCard` e `IdeasTabs`, `.card-list`, `.detail-section`, FAQ (`dl.faq`), `EventActions` (Agendar con menú).
 
 ## Revisión
 `npm run qa:visual` y mirar las capturas. Si algo se ve mal en un tamaño, arreglarlo en el CSS del componente, no con
-excepciones por página. Presupuesto de CSS: 10 kB gzip.
+excepciones por página. Presupuesto de CSS de entrada: 11 kB gzip (lleno al 08/12/2026: lo nuevo va a `fichas.css` o al CSS de su página).
 
 ## Skills externos útiles
 Si están instalados: el plugin `frontend-design` (dirección visual) y el plugin Design de Anthropic (`design-critique`,

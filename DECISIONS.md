@@ -14,7 +14,7 @@
   familia" → **Planes familiares** (pestañas, migas, accesos de la portada). Las rutas no cambian.
 - Las pestañas de Ideas también arriba de los resultados de "A tu medida" y del resultado del test.
 - Toda tarjeta de idea lleva foto (regla del 100 %): las de casa salen de cuatro bancos nuevos de Commons revisados a
-  mano (`ref-casa-juegos`, `-cocina`, `-crear`, `-charla`: 61 fotos; `claveDeIdea()` en `src/photos/referencia.ts`);
+  mano (`ref-casa-juegos`, `-cocina`, `-crear`, `-charla`: 56 fotos, sin personas posando; `claveDeIdea()` en `src/photos/referencia.ts`);
   las de afuera, de su familia; las de equipos, la foto exacta del primer lugar donde se hacen. Sin repetir en pantalla.
   El `count` de cada banco quedó igual a lo revisado: subirlo baja fotos nuevas que hay que mirar antes.
 - Test "¿Qué plan va con vos?" (dueño: "no queda claro que son varias preguntas"): barra por tramos con "Pregunta N
