@@ -1,7 +1,7 @@
 # Plan de gastronomía: guía de cafés, bares, pizzerías y restaurantes
 
-Propuesta del 08/12/2026 a partir del pedido del dueño ("el porteño ya recorrió lo emblemático y busca otras
-opciones"). Estado: **propuesta, falta el OK del dueño en los puntos marcados con 👤**.
+Plan del 08/12/2026 a partir del pedido del dueño ("el porteño ya recorrió lo emblemático y busca otras
+opciones"). Estado: **aprobado; el umbral se chequea con la Places API en su franja gratis (dueño, 08/12/2026).**
 
 ## 1. Dónde estamos (08/12/2026)
 
@@ -30,12 +30,10 @@ El chequeo de Maps se usa **solo como umbral**: se guarda "pasó el umbral el AA
 cantidad ni reseñas (regla de `hagamos-lugares`). Se re-chequea con la verificación de cada 45 días; si baja del
 umbral, sale.
 
-👤 **Cómo chequear el umbral** (decisión del dueño):
-- **A (recomendada): Google Places API**, campos `rating` y `userRatingCount`. El volumen nuestro (cientos de
-  consultas por mes) entra en la franja gratuita mensual, pero exige una cuenta de Google Cloud con facturación →
-  necesita OK explícito del dueño (cuenta y medio de pago son suyos). Automático y auditable.
-- **B: a mano**, Claude mira la ficha pública de cada candidato en el navegador, de a lotes chicos, y anota solo
-  pasa/no pasa. Gratis, más lento (~30 por día), sin automatizar.
+**Cómo se chequea (dueño, 08/12/2026):** Places API (Text Search), 30 por día y a costo cero: el robot corta en 30
+por día y 950 por mes (la franja gratis de Text Search Enterprise es de 1.000 por mes), y la clave lleva además una
+cuota diaria de 30 en la consola de Google. Script `scripts/gastronomia-umbral.mjs`, lógica y tests en
+`scripts/lib/umbral-gastro.mjs` / `src/places/umbralGastro.test.ts`.
 
 ## 3. Estructura: pilar × sello × especialidad
 
@@ -111,6 +109,8 @@ Los `kind` actuales se mantienen (no se rompe nada); el pilar se deriva del `kin
 
 ## 6. Ritmo
 
+- Umbral: robot diario `gastronomia-umbral.yml` (05:00 ART, 30 por día, tope 950/mes, costo cero) con la
+  Places API; empieza por los barrios con menos planes (dueño, 08/12/2026). Ver `docs/AGENTES.md` → Gastronomía.
 - Fase 1 (esta semana): campos nuevos + sello a los ~115 actuales + 40 lugares nuevos priorizando especialidades
   sin cobertura (vermuterías, napolitanas, colectividades, panaderías, cantinas).
 - Fase 2: 10 por día hasta llegar a ~300 de comer y beber, siempre con el filtro de entrada.

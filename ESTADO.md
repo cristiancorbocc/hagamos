@@ -16,6 +16,7 @@ Horas de Buenos Aires (UTC−3).
 | 06:00 | Social Media Manager + equipo (arma la cola del día) | Rutina nube `trig_01UVC7AjynJQFc7zD8p43qXM` | `content/social/cola/` |
 | 06:00 | Robot guardián (recorre producción) | Actions `guardian.yml` | `content/guardian/` (+ `visual.json`, `flujos.json`) |
 | 06:30 | Agente guardián (arregla lo roto) | Rutina nube `trig_01FbqQKzyR4YvgwYDAL3GqXv` | `content/guardian/bitacora.md` |
+| 05:00 | Umbral de gastronomía: 30 lugares/día contra Maps (≥4★, ≥100), costo cero | Actions `gastronomia-umbral.yml` (necesita `GOOGLE_PLACES_API_KEY`) | `content/gastronomia/` |
 | 07:15 | Guardián de UX/UI (`guardian-ux`): revisión visual y flujos de producción, una superficie por día, arreglos con test | Rutina nube (ver `docs/AGENTES.md`) | `content/ux/bitacora.md` |
 | 08:00 | Reporte diario | Actions `reporte-diario.yml` | `content/` |
 | 08:30 | Contactos comerciales: lee el Gmail del proyecto (solo lectura), suma los nuevos a la planilla privada de Drive e informa | Tarea programada **local** de la app de escritorio (`che-hagamos-contactos-comerciales`; corre solo con la compu prendida y la app abierta) | Planilla "Che, hagamos — Contactos comerciales" (Drive del dueño, nunca el repo) |
@@ -31,7 +32,7 @@ Horas de Buenos Aires (UTC−3).
 
 ## Cambios recientes (lo último arriba)
 
-- **08/12 · Gastronomía (dueño):** filtro de entrada para comer y beber: ≥4,0★ y ≥100 puntuaciones en Google Maps + ≥2 años + fuente. Plan pilar × sello × especialidad en `docs/PLAN_GASTRONOMIA.md`.
+- **08/12 · Gastronomía:** filtro de entrada para comer y beber: ≥4,0★ y ≥100 puntuaciones en Google Maps + ≥2 años + fuente (dueño). Plan pilar × sello × especialidad aprobado (`docs/PLAN_GASTRONOMIA.md`). Robot `gastronomia-umbral.yml` (05:00, 30/día, tope 950/mes, costo cero) del barrio con menos planes al de más; la mejora diaria saca lo que no pasa, publica lo que pasa y mantiene ≥30 candidatos (`content/gastronomia/`). 18 candidatos iniciales.
 - 08/12 (dueño): **propuestas de difusión por mail** a diario a las 9 (`docs/PROPUESTAS_DIFUSION.md`): la rutina manda sola los mails (tono corporativo, firma "ClaudiA" con logo; el sitio también dice ClaudiA donde decía Claude); al validarse y publicarse, le manda al remitente el link a su actividad para que confirme y lo invita a mandar más. Primera: Daphnia Press / Galería Nora Fisch (cierre de "Corporum Solidorum", jue 10/12 18 h): la actividad de cierre no figura en ninguna página pública → pedido enviado el 08/12.
 - 08/12, redes (dueño): **12 formatos** (6 nuevos en prueba), tope 2 por formato por día, 6+ distintos por día y 10+
   por semana; **vigencia de 7 días** (`vigencia7.mjs`) y **sello humano** (`sello-humano.mjs`: sin muletillas,
@@ -79,7 +80,7 @@ Horas de Buenos Aires (UTC−3).
 
 ## Pendiente
 
-- 👤 Gastronomía: el dueño eligió 4,0★/100 puntuaciones/2 años (08/12, reemplaza el 4,3★/500/10 años de la sesión de River). Falta crear la clave de Places API (cuota 30/día) como secreto `GOOGLE_PLACES_API_KEY`.
+- 👤 Gastronomía: el dueño eligió 4,0★/100 puntuaciones/2 años (08/12; reemplaza el 4,3★/500/10 años de la sesión de River). Falta crear la clave de Places API (Google Cloud, cuota 30/día, alerta de presupuesto) como secreto `GOOGLE_PLACES_API_KEY`; sin ella el robot de las 05:00 no consulta.
 
 - Mediados de diciembre: reservas de redes para feriados (24, 25 y 31/12, 1/1) con `abreFeriado` de fuentes publicadas.
 - Analytics: 9 dimensiones de evento dadas de alta por el dueño el 07/12 (`content_type`, `when`, `momento`, `where`,

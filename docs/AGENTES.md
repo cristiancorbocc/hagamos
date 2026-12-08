@@ -15,6 +15,7 @@ sube arriba de todo lo que necesita al dueño (las líneas con 👤).
 | 06:00 | Social media manager + equipo de redes | Nube | Instagram, Facebook, TikTok y YouTube Shorts: arma las 8 publicaciones del día (08:00, 10:30, 12:30, 15:30, 17:30, 18:30, 20:30 y 22:00) con su equipo (`/social-8x4`) | `content/social/` |
 | 06:00 | Robot guardián | GitHub Actions (`guardian.yml`) | Recorre todo www.chehagamos.com: páginas, links, imágenes, fuentes | `content/guardian/latest.json` y `reporte.md` |
 | 06:30 | Agente guardián (`guardian-sitio`) | Nube | Arregla lo que encontró el robot y hace un control por día | `content/guardian/bitacora.md` |
+| 05:00 | Robot del umbral de gastronomía | GitHub Actions (`gastronomia-umbral.yml`) | Chequea 30 lugares de comer y beber por día en Google Maps con la Places API (≥ 4,0★ y ≥ 100 puntuaciones), del barrio con menos planes al de más; tope duro de 950 por mes (costo cero). Sin `GOOGLE_PLACES_API_KEY` no consulta | `content/gastronomia/umbral.json`, `relevamiento.md` |
 | 07:15 | Guardián de UX/UI (`guardian-ux`) | Nube | Lee la revisión visual y los flujos de UX del robot de las 06:00, revisa a fondo una superficie por día (celular y compu, claro y oscuro), puntúa /20 y arregla hasta 3 cosas con test (ver `docs/UX_UI.md`) | `content/ux/bitacora.md` |
 | 08:30 | Contactos comerciales | Tarea **local** de la app de escritorio (`che-hagamos-contactos-comerciales`) | Lee el Gmail del proyecto (solo lectura) y suma los contactos comerciales nuevos a la planilla privada de Drive | Planilla "Che, hagamos — Contactos comerciales" (Drive del dueño) |
 | 09:00 | Propuestas de difusión | Tarea **local** de la app de escritorio (`che-hagamos-propuestas-difusion`) | Lee el Gmail del proyecto, detecta lo que la gente quiere difundir y revisa los 3 requisitos (imagen, propuesta clara, fuente pública). Si cumple, lo publica en la agenda curada y le manda al remitente el link a su actividad; si falta algo, le pide por mail foto, nombre, horario y link. Mails formales firmados por **ClaudiA** con logo (ver `docs/PROPUESTAS_DIFUSION.md`) | Agenda curada; registro privado en la carpeta de la tarea (nunca el repo) |
@@ -129,7 +130,19 @@ Un lugar nuevo no está terminado hasta que:
 5. Se miró en el celular y en modo oscuro. El sitemap, llms.txt, la página del lugar y su JSON-LD se arman solos con el build.
 6. Si su tipo tiene lista (`src/places/typePages.ts`, /lugares/tipo/…), entra solo; jazz va por id (sumalo a `ids`). Cuando un tipo sin lista llega a 5 lugares (peñas, stand-up, terrazas), se le arma la suya con intro propia. El grupo del filtro (comer, noche, cultura, aire libre, actividades) sale del tipo (`groupOf`); un tipo nuevo tiene que estar ahí o el typecheck falla.
 7. Si el lugar tiene ficha en inglés (`src/places/en.ts`, /en/places/…) y cambia su ficha en español, se actualiza la traducción (sin agregar datos). Si un lugar sale del sitio, sale también de `en.ts` (el test lo exige).
+8. **Comer y beber (dueño, 08/12/2026):** antes de publicarlo pasó el umbral de Google Maps (≥ 4,0★ y ≥ 100
+   puntuaciones): figura como `pasa` en `content/gastronomia/umbral.json`. Lugar nuevo de comer o beber = primero
+   candidato en `content/gastronomia/candidatos.json` (id, nombre, barrio, pilar, especialidad, sello, fuente).
 La investigación cruda de cada tanda queda en `content/research/`.
+
+## Gastronomía: relevamiento diario (dueño, 08/12/2026)
+La mejora diaria, todos los días, con `content/gastronomia/relevamiento.md` (lo deja el robot de las 05:00):
+1. Lo que **está en el sitio y no pasa** (o está cerrado) sale ese día (de `places.ts`, `details.ts`, `coords.ts`,
+   `photos.ts`, `en.ts` y `count.ts`). Lo **no encontrado** se revisa (nombre o `consulta`) antes de sacarlo.
+2. Los candidatos que **pasan** se publican con ficha completa (fuente abierta, ≥ 2 años abierto, foto, coordenadas).
+3. Mantiene **≥ 30 candidatos sin chequear** en `candidatos.json`, investigados en fuentes abiertas (medios, Turismo
+   BA, Bares Notables), empezando por los barrios del final de la tabla "Avance por barrio" (menos planes) y por
+   las especialidades sin cobertura de `docs/PLAN_GASTRONOMIA.md`. Nunca nombres sin fuente.
 
 ## Revisión always-on (04/12/2026)
 El dueño pidió que la optimización del sitio y la revisión a detalle de todos los planes sea permanente ("no debe
