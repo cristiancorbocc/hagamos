@@ -67,7 +67,7 @@ Mejía), Gustavo Santaolalla (Ciudad Jardín), Alfredo Alcón (Ciudadela), Luis 
 Antonio Rattín (Tigre). En discusión, también afuera: Mario Pergolini y Graciela Borges (Wikidata y Wikipedia no
 coinciden). Si el dueño quiere sumar ídolos del conurbano, va en un juego hermano ("Famoso del Gran Buenos Aires").
 
-## Caricaturas parecidas, sin burla (dueño, 08/12)
+## Caricaturas parecidas, sin burla (dueño, 08/12: van en la **segunda versión** del juego)
 
 **Opinión: sí, y es lo que más suma al juego.** Una caricatura parecida le da a cada ficha una cara que se reconoce
 antes de leer el nombre, hace que "¿Quién soy?" tenga revelación y le da al juego un estilo propio que nadie más
@@ -85,7 +85,7 @@ tiene. Cómo hacerla bien:
    lanzar; las caricaturas no se usan para promocionar el sitio en redes.
 4. **Figuras sensibles** (el Papa, Estela de Carlotto, Pérez Esquivel, próceres): retrato respetuoso, nunca
    exagerado.
-5. **Mientras tanto:** se lanza con la placa tipográfica de marca (nombre, disciplina y década) y las caricaturas
+5. **Versión 1 (dueño, 08/12):** se lanza con la placa tipográfica de marca (nombre, disciplina y década) y las caricaturas
    entran cuando estén aprobadas, sin cambiar las reglas.
 
 ## La lista

@@ -18,7 +18,7 @@ llega después y no cambia las reglas, solo quién toca los botones.
 |---|---|---|---|
 | C1 | **Portada del juego** (`/juegos/<juego>`, indexable) | Nombre, una frase, "45 min · 2 a 4 equipos · gratis", botón **Jugar**, reglas en texto, preguntas frecuentes | Se lee en 10 s |
 | C2 | **Armar la partida** (dueño, 08/12) | 1) **Equipos:** 2 a 4, cada uno con **nombre** (sugerido y editable) y **color** (8 colores de marca, cada uno con su forma ● ▲ ■ ◆ para daltónicos; dos equipos no pueden tener el mismo). 2) **Cuántas preguntas por equipo en cada ronda:** 2, 3 o 4 (Famoso por barrio; los otros juegos eligen cartas, letras o desafíos). 3) **Tiempo para responder:** 30 s, **60 s (recomendado)** o 90 s. 4) **Duración estimada** que se actualiza al cambiar cualquier opción. Sonido y modo tele. Botón **Seguir** | Con los valores por defecto (2 equipos, 3 preguntas, 60 s) se arranca en menos de 30 s. Si la combinación dura menos de 40 min, aviso amable con un toque para subir preguntas |
-| C2b | **Antes de empezar** (obligatoria, dueño 08/12) | Resumen de lo elegido y un recuadro bien visible: **"La pausa es solo entre rondas. Durante una ronda el reloj no se detiene. Entre ronda y ronda pueden parar todo lo que quieran y corregir los puntos."** Botón **Entendido, empezamos** | No se puede saltear: es el acuerdo de la mesa antes de jugar. Se lee en 10 s |
+| C2b | **Antes de empezar** (obligatoria, dueño 08/12) | Resumen de lo elegido y un recuadro bien visible: **"La pausa es solo entre rondas. Durante una ronda el reloj no se detiene. Entre ronda y ronda pueden parar todo lo que quieran y corregir los puntos."** y otro igual de visible: **"Celulares guardados: no se pueden usar para nada durante la partida, ni para buscar una foto. El equipo que lo use pierde esa pregunta."** Botón **Entendido, empezamos** | No se puede saltear: es el acuerdo de la mesa antes de jugar. Se lee en 10 s |
 | C3 | **Reglas en 3 pasos** | 3 tarjetas ilustradas con un ejemplo cada una; **Saltear** siempre visible | Las reglas completas quedan en el menú durante la partida |
 | C4 | **Inicio de ronda** | Número y nombre de la ronda, la mecánica en una línea, cuántos puntos vale, botón **Empezar ronda** | Ningún reloj corre sin tocar "Empezar" |
 | C5 | **Pantalla de juego** | La propia de cada juego (Parte B) | Barra de marcador fija arriba |
@@ -145,6 +145,16 @@ aviso suave. No hay "sin reloj" ni "+15 s": el tiempo es igual para todos de pri
   "Entendido, empezamos". Las reglas del menú lo repiten.
 - **Si se corta** (se apaga la pantalla, se cierra la pestaña, se corta la luz): la pregunta en curso se anula sin
   puntos y, al volver, el mismo equipo recibe otra pregunta nueva. La partida sigue donde estaba.
+
+### Celulares: prohibidos durante la partida (dueño, 08/12)
+
+- **No se puede usar el celular para nada**: ni para buscar el dato, ni la foto, ni "para ver una cosa". Se juega
+  con lo que cada uno sabe.
+- Se dice en la pantalla "Antes de empezar" y se repite en las reglas del menú.
+- Si un equipo lo usa, el anfitrión toca **Falta** (o la quita en la pausa con Editar puntos): esa pregunta vale 0
+  para ese equipo y queda anotado en el historial con el motivo "usó el celular".
+- Por eso el juego no tiene modo "un celular por equipo" en esta versión: todo pasa en una sola pantalla que ve
+  toda la mesa.
 
 ### Editar los puntos en cada pausa (dueño, 07/12 y 08/12)
 
