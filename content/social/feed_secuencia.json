@@ -398,15 +398,15 @@
    "stem": "2026-12-09-2",
    "date": "2026-12-09",
    "publishAt": "17:30",
-   "familia": "A",
-   "variante": "foto-velo",
-   "dominante": "foto",
-   "densidad": "baja",
-   "encuadre": "foto-plena",
-   "barrio": "Almagro",
+   "familia": "B",
+   "variante": "tipo-naranja",
+   "dominante": "naranja",
+   "densidad": "alta",
+   "encuadre": "tipografico",
+   "barrio": "Belgrano",
    "serie": "radar-de-barrio",
    "estado": "planificada",
-   "at": "2026-12-08T09:12:15.161Z"
+   "at": "2026-12-08T20:14:55.109Z"
   },
   {
    "stem": "2026-12-09-7",

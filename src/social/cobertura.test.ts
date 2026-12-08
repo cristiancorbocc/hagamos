@@ -27,7 +27,7 @@ describe('Cola con 24 h de anticipación (dueño, 07/12/2026)', () => {
   it('una pieza sin placas dibujadas no cuenta como lista (08/12/2026: el turno de las 15:30 no salió)', () => {
     const p = { date: '2026-12-10', publishAt: '10:30', slides: [{ kind: 'cover' }] };
     const falta = faltantes(t('2026-12-10T09:00'), { horas: 2, leer: (s: string) => (s === '2026-12-10-5' ? p : null), validar: () => [], placas: () => false });
-    expect(falta[0].problema).toContain('sin placas');
+    expect(falta[0].problema).toContain('placas faltantes');
     expect(faltantes(t('2026-12-10T09:00'), { horas: 2, leer: () => p, validar: () => [], placas: () => true })).toHaveLength(0);
   });
   it('lista las piezas de hoy y mañana sin placas, incluso las de un turno que ya pasó', () => {

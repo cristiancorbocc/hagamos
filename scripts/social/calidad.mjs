@@ -5,7 +5,8 @@
 // - video: public/redes/v/<nombre>.calidad.json (lo escribe video.mjs después de medir el video con ffprobe).
 // Ninguna foto puede estirarse más de MAX_UPSCALE. El video tiene que ser 1080×1920, de la
 // versión de codificación actual. Si algo falla, publish.mjs NO publica y lo deja anotado en el turno.
-import { readFileSync } from 'node:fs';
+import { createHash } from 'node:crypto';
+import { existsSync, readFileSync, readdirSync } from 'node:fs';
 
 /** Versión de la codificación del video: si cambia, los videos viejos se rehacen antes de publicarse. */
 export const VIDEO_QUALITY = 'v2-crf18';
@@ -27,6 +28,27 @@ const read = (f) => {
 
 export const wantsVideo = (post) => post.instagram?.format === 'reel' || post.tiktok?.format === 'video';
 
+/**
+ * Huella de lo que se dibuja en las placas (texto de cada placa y estilo). render.mjs la anota en el sello
+ * (p/<nombre>/calidad.json). El 08/12/2026 una pieza de mañana se reescribió de 2 a 5 placas, nadie las volvió a
+ * dibujar y el video salía de 7 s con la voz cortada.
+ */
+export const guionPlacas = (slides = [], estilo = 'naranja') =>
+  createHash('sha256')
+    .update(JSON.stringify([slides, estilo ?? 'naranja']))
+    .digest('hex')
+    .slice(0, 16);
+
+/** ¿Las placas dibujadas corresponden al guion actual de la pieza? Sin huella (sellos viejos): cuenta las placas. */
+export function placasAlDia(stem, post, root = 'public') {
+  if (!post?.slides?.length) return true;
+  const dir = `${root}/redes/p/${stem}`;
+  if (!existsSync(`${dir}/01.jpg`)) return false;
+  const sello = read(`${dir}/calidad.json`);
+  if (sello?.guion) return sello.guion === guionPlacas(post.slides, post.estilo);
+  return readdirSync(dir).filter((f) => /^\d\d\.jpg$/.test(f)).length === post.slides.length;
+}
+
 /** Lo que mide video.mjs de un video armado. */
 export function videoProblems(v) {
   if (!v) return ['el video no tiene sello de calidad (armado antes del control): hay que rehacerlo'];
@@ -34,6 +56,8 @@ export function videoProblems(v) {
   if (v.version !== VIDEO_QUALITY) out.push(`el video es de una codificación vieja (${v.version ?? 'sin versión'})`);
   if (v.width !== 1080 || v.height !== 1920) out.push(`el video mide ${v.width}×${v.height} (tiene que ser 1080×1920)`);
   if (!(v.bitrate >= MIN_BITRATE)) out.push(`el video está comprimido de más (${Math.round((v.bitrate ?? 0) / 1000)} kb/s)`);
+  // En forma (dueño, 08/12/2026): un video con la voz cortada no sale.
+  if (v.vozCortada) out.push('la voz no entra entera en el video');
   return out;
 }
 
@@ -44,6 +68,7 @@ export function qualityProblems(stem, post, root = 'public') {
   const placas = read(`${root}/redes/p/${stem}/calidad.json`);
   if (!placas) out.push('las placas no tienen sello de calidad (dibujadas antes del control): volver a correr render.mjs');
   else stamps.push(placas);
+  if (placas && !placasAlDia(stem, post, root)) out.push('las placas no coinciden con el guion actual: volver a correr render.mjs');
   // Cuadros verticales del video animado (placas que se arman de a una línea).
   const animado = read(`${root}/redes/p/${stem}/animado/calidad.json`);
   if (animado) stamps.push(animado);

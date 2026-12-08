@@ -487,6 +487,8 @@ export function needsVideo(post, root = 'public', stem = post.date) {
     if (sello.version !== VIDEO_QUALITY) return true;
     // Dueño, 08/12/2026: música de videojuego. Lo armado con un tema que quedó afuera se rehace con música propia.
     if (temaFuera(sello.music)) return true;
+    // Voz cortada (placas viejas o pocas): se rehace; si sigue cortada, calidad.mjs no la deja salir.
+    if (sello.vozCortada) return true;
     // La pieza pide voz y el video salió sin voz, o el guion cambió desde que se armó: se rehace.
     if (post.voz && !sello.voz) return true;
     // Salió con edge-tts y ahora está lista la voz de Chatterbox: se rearma con la voz nueva.

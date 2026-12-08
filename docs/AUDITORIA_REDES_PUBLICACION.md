@@ -40,6 +40,9 @@ Fuentes: `content/social/publicado/*.json` (hora real de cada red contra la pedi
 | 5 | 08/12: 5 turnos sin escribir a la mañana | Avisos "cola a menos de 24 h sin pieza" a las 07:57, 10:28 y 10:42 | Feriado: pocos lugares abiertos, reservas de lugares cerrados | Cubierto a mano el 08/12; reservas para feriados y aviso en `cobertura.mjs` |
 | 6 | **08/12 15:30: no salió en ninguna red** | Corridas de 15:28 y 15:42 fallaron en "Armar y publicar el video"; "Publicar" salteado | Las 5 piezas escritas a mano (#5) se subieron sin placas; el video no se pudo armar y el paso cortaba el turno | **Resuelto el 08/12** |
 | 7 | Cierres de turno con error a las 22:00 (06 y 07/12) | Paso "Publicar" en rojo, pero las piezas salieron | No confirmada: los registros detallados piden iniciar sesión en GitHub | Abierto: revisar con el registro de la corrida |
+| 8 | Placas viejas después de reescribir una pieza | 09/12 17:30: guion de 5 placas, 2 dibujadas; video de 6,9 s con 20,9 s de voz. Lo detectó el robot nuevo al adelantar el video, 21 h antes | Nadie volvió a correr `render.mjs` después de reescribir | **Resuelto el 08/12**: huella del guion en el sello de las placas |
+| 9 | Un video con la voz cortada pasaba el control | El sello decía `vozCortada: true` y `ok: true` | `videoProblems` no miraba la voz | **Resuelto el 08/12**: no sale y se rearma |
+| 10 | Una historia de Instagram con error al publicar | 08/12 15:30 (salió 16:58): `media_publish → The requested resource does not exist` en `stories` | Sin confirmar (falla de la API de Meta con esa historia) | Abierto: mirar si se repite |
 
 ## Qué cambió el 08/12
 
@@ -54,8 +57,15 @@ Fuentes: `content/social/publicado/*.json` (hora real de cada red contra la pedi
 | Pushes del robot con 3 reintentos y `--autostash` | `redes.yml` | Turnos cortados por choque con otra subida |
 | El orquestador marca atrasos de más de 5 min (más de 30 es grave) | `scripts/lib/orquestador.mjs`, `TOLERANCIA_TARDE_MIN` | Que un atraso pase sin verse |
 | Ranking con el número grande que coincide con el puesto | `render.mjs`, campo `"numero"` en la placa | Podio "3." con "01" al lado |
+| Las placas llevan la huella del guion; placas viejas = faltantes (el robot las redibuja y no se publican) | `calidad.mjs` `guionPlacas` / `placasAlDia`, `render.mjs`, `cobertura.mjs` | #8 |
+| Un video con la voz cortada no pasa el control y se rearma | `calidad.mjs` `videoProblems`, `video.mjs` `needsVideo` | #9 |
 
-Tests: `src/social/cobertura.test.ts`, `src/social/video-turno.test.ts`, `src/content/orquestador.test.ts`.
+Tests: `src/social/cobertura.test.ts`, `src/social/video-turno.test.ts`, `src/social/placas-al-dia.test.ts`,
+`src/content/orquestador.test.ts`.
+
+**Primera prueba en vivo (08/12, 16:53):** la corrida de respaldo con el robot nuevo armó el video del turno, publicó la
+pieza de las 15:30 a las 16:58 (Instagram, Facebook, YouTube y bandeja de TikTok; Threads no, por la regla de 60 min) y,
+al adelantar videos, encontró el #8.
 
 ## Reglas que quedan (también en `docs/REDES_PLAYBOOK.md` §25)
 
@@ -68,4 +78,4 @@ Tests: `src/social/cobertura.test.ts`, `src/social/video-turno.test.ts`, `src/co
 - Puntualidad por turno: comparar `at` de cada red en `content/social/publicado/<stem>.json` con `publishAt` de la cola.
 - Corridas: `https://api.github.com/repos/cristiancorbocc/hagamos/actions/workflows/redes.yml/runs` (pasos en
   `/runs/<id>/jobs`, avisos en el `check_run_url` + `/annotations`). Los registros completos piden iniciar sesión.
-- Placas: `node scripts/social/cobertura.mjs --sin-placas` (vacío = todo bien).
+- Placas: `node scripts/social/cobertura.mjs --sin-placas` (vacío = todo bien: ninguna falta ni está desactualizada).

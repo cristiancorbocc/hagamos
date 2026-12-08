@@ -64,7 +64,8 @@ if (process.argv[1]?.endsWith('check-idioma.mjs')) {
     pages++;
     const page = f.split(sep).slice(1).join('/');
     for (const t of titles) if (html.includes(t.replace(/&/g, '&amp;')) || html.includes(t)) problems.push(`${page}: lista la guía en inglés "${t}"`);
-    for (const line of visibleLines(html)) if (looksEnglish(names.reduce((l, n) => l.split(n).join(' '), line))) problems.push(`${page}: texto en inglés: "${line.slice(0, 100)}"`);
+    // Créditos de música ("Música: «tema», autor, licencia"): el nombre del tema va como se llama, aunque sea en inglés.
+    for (const line of visibleLines(html)) if (!/^Música:/.test(line.trim()) && looksEnglish(names.reduce((l, n) => l.split(n).join(' '), line))) problems.push(`${page}: texto en inglés: "${line.slice(0, 100)}"`);
   }
   if (problems.length) {
     console.error(`Idioma: ${problems.length} problema(s) en páginas en español:\n- ${[...new Set(problems)].slice(0, 40).join('\n- ')}`);

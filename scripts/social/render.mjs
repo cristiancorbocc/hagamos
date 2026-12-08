@@ -5,6 +5,7 @@
 // (public/redes/p/<fecha>/animado/NN-K.jpg). Borra las carpetas de más de 21 días para no acumular imágenes.
 import { existsSync, mkdirSync, readFileSync, readdirSync, rmSync, writeFileSync } from 'node:fs';
 import { MAX_UPSCALE, photoCover } from './fotos-hd.mjs';
+import { guionPlacas } from './calidad.mjs';
 import sharp from 'sharp';
 import { archivoTtf } from './fonts.mjs';
 
@@ -272,7 +273,7 @@ export async function renderSlides(date, slides, outRoot = 'public/redes/p', { s
       }
     }
     // Sello de calidad: cada foto con su tamaño real y cuánto se estiró. Sin sello, publish.mjs no publica.
-    writeFileSync(`${dir}/calidad.json`, `${JSON.stringify({ fotos: dedupe(QUALITY), maxUpscale: MAX_UPSCALE }, null, 2)}\n`);
+    writeFileSync(`${dir}/calidad.json`, `${JSON.stringify({ fotos: dedupe(QUALITY), maxUpscale: MAX_UPSCALE, guion: guionPlacas(slides, estilo) }, null, 2)}\n`);
   } finally {
     MARK = true;
     T = THEMES.naranja;

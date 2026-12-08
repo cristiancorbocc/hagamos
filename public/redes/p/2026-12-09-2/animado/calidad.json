@@ -1,11 +1,5 @@
 {
-  "fotos": [
-    {
-      "photo": "/lugares/el-banderin.webp",
-      "source": "1200×489",
-      "upscale": 0.9,
-      "mode": "enmarcada"
-    }
-  ],
-  "maxUpscale": 1.15
+  "fotos": [],
+  "maxUpscale": 1.15,
+  "guion": "602a781b436f20d2"
 }

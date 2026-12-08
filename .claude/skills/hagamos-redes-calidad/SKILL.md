@@ -9,7 +9,7 @@ Leé `docs/REDES_PLAYBOOK.md`, `docs/EQUIPO_REDES.md` y `.claude/agents/social-m
 
 ## Reglas
 - **En hora y en forma (dueño, 08/12/2026)**: ninguna pieza entra a la cola sin `render.mjs <stem>` y sus placas
-  miradas (`cobertura.mjs --sin-placas` vacío). Un turno sale entre 10 min antes y 5 min después; nada del robot puede
+  miradas (`cobertura.mjs --sin-placas` vacío; también después de reescribir una pieza). Video con voz cortada no sale. Un turno sale entre 10 min antes y 5 min después; nada del robot puede
   bloquear "Publicar". Auditoría y causas: `docs/AUDITORIA_REDES_PUBLICACION.md`.
 - **Las 4 redes siempre**: cada publicación va a Instagram, TikTok, YouTube Shorts y Facebook; si son placas, se
   convierten en video para las redes de video. `validate.mjs` rechaza saltear redes.

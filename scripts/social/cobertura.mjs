@@ -9,6 +9,7 @@
 //   node scripts/social/cobertura.mjs [--horas 24] [--estricto]   → --estricto sale con error si falta algo
 //   node scripts/social/cobertura.mjs --sin-placas                → piezas de hoy y mañana sin placas dibujadas (una por línea)
 import { existsSync, readFileSync, readdirSync, writeFileSync } from 'node:fs';
+import { placasAlDia } from './calidad.mjs';
 import { leerFeriados } from './contexto-temporal.mjs';
 import { leerReservas, piezaDeReserva } from './reemplazo.mjs';
 import { SLOT_STEM, slotsFor, validatePost } from './validate.mjs';
@@ -49,16 +50,16 @@ export function faltantes(nowMs, { horas = ANTICIPACION_HORAS, leer, validar = v
       if (p.date !== t.fecha || p.publishAt !== t.hora) return { ...t, problema: `la pieza dice ${p.date} ${p.publishAt}` };
       const e = validar(p, { stem: t.stem });
       if (e.length) return { ...t, problema: `no valida: ${e.slice(0, 2).join(' · ')}${e.length > 2 ? ` (+${e.length - 2})` : ''}` };
-      return placas && p.slides?.length && !placas(t.stem) ? { ...t, problema: 'sin placas (falta render.mjs)' } : null;
+      return placas && p.slides?.length && !placas(t.stem, p) ? { ...t, problema: 'placas faltantes o desactualizadas (falta render.mjs)' } : null;
     })
     .filter(Boolean);
 }
 
-/** ¿La pieza tiene sus placas dibujadas? Sin 01.jpg no hay carrusel ni video, y el turno no sale. */
-export const tienePlacas = (stem, root = 'public/redes/p') => existsSync(`${root}/${stem}/01.jpg`);
+/** ¿La pieza tiene sus placas dibujadas y al día con el guion? Si no, no hay carrusel ni video, y el turno no sale. */
+export const tienePlacas = (stem, post) => placasAlDia(stem, post);
 
 /**
- * Piezas de hoy y mañana (Buenos Aires) con placas en el guion pero sin dibujar. El 08/12/2026 cinco piezas llegaron a la
+ * Piezas de hoy y mañana (Buenos Aires) con placas en el guion sin dibujar o desactualizadas. El 08/12/2026 cinco piezas llegaron a la
  * cola sin placas: el video del turno de las 15:30 no se pudo armar y ese turno no salió en ninguna red. El robot
  * (redes.yml, "Dibujar placas que faltan") las dibuja antes de armar el video.
  */
@@ -69,7 +70,7 @@ export function sinPlacas(nowMs, { stems, leer, placas = tienePlacas } = {}) {
     .filter((s) => dias.has(s.slice(0, 10)))
     .filter((s) => {
       const p = leer(s);
-      return p && !p.borrado && p.slides?.length && !placas(s);
+      return p && !p.borrado && p.slides?.length && !placas(s, p);
     })
     .sort();
 }

@@ -57,6 +57,7 @@ Horas de Buenos Aires (UTC−3).
   Las 15:30 no salió (5 piezas sin placas rompieron el video y el paso cortaba el turno) y las 08:00 salía 6-15 min
   tarde (armaba los 8 videos antes de publicar). Ahora: el robot dibuja placas que falten, arma solo el video del turno,
   publica aunque falle un paso previo, adelanta los videos después y reintenta pushes; orquestador: >5 min = aviso.
+  Placas con huella del guion (las viejas se redibujan) y video con voz cortada bloqueado. Las 15:30 salió 16:58.
 
 - 08/12 (dueño): **recorridos a pie en inglés**: `/en/walks` y los 7 recorridos (`src/places/walksEn.ts`), con mapa,
   WhatsApp, hreflang con `/recorridos`, TouristTrip en inglés, llms.txt y links desde /en y el pie.
@@ -108,7 +109,8 @@ Horas de Buenos Aires (UTC−3).
 
 - Redes en hora (08/12): confirmar en vivo el robot nuevo en el turno de las 08:00 del 09/12 (debe salir entre 07:50 y
   08:05) y que "Adelantar videos" deje listos los de mañana; ver por qué el paso "Publicar" cerró en rojo a las 22:00
-  del 06 y 07/12 (hace falta el registro de la corrida, con sesión en GitHub).
+  del 06 y 07/12 y la historia de IG con error de las 15:30 (hacen falta los registros, con sesión en GitHub);
+  confirmar que el robot rearme el video de mañana 17:30 (2026-12-09-2) sin voz cortada.
 - Inglés para turistas (check 08/12): faltan en inglés ~237 lugares, 7 guías, escapadas, barrios y una agenda
   "What's on". JS en 149,7 de 150 kB: lo próximo que sume al paquete principal necesita liberar peso antes.
 - 👤 Gastronomía: confirmar el corte. Exigente (4,3★/500/10 años, informado por la sesión de River) o amplio (4★/100/2 años, pedido en la sesión de gastronomía). Hasta entonces no se saca ni se publica nada por el umbral.
