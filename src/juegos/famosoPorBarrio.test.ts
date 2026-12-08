@@ -24,7 +24,9 @@ import {
   puntosApuesta,
   puntosCadena,
   puntosPistas,
+  puntosQuien,
   retomar,
+  topeApuesta,
   type CantidadPreguntas,
   type Config,
 } from './famosoPorBarrio';
@@ -124,8 +126,13 @@ describe('puntos', () => {
     expect(puntosCadena(3)).toBe(6);
     expect(puntosCadena(8)).toBe(20);
     expect([1, 2, 3, 4, 5].map(puntosPistas)).toEqual([10, 8, 6, 4, 2]);
+    expect(puntosQuien(2, true)).toBe(8);
+    expect(puntosQuien(2, false)).toBe(0);
+    expect(puntosQuien(null, true)).toBe(0);
     expect(puntosApuesta(50, true, 30)).toBe(30);
-    expect(puntosApuesta(8, true, 4)).toBe(8);
+    expect(puntosApuesta(8, true, 4)).toBe(4);
+    expect(puntosApuesta(10, true, 0)).toBe(0);
+    expect(topeApuesta(37)).toBe(37);
     expect(puntosApuesta(20, false, 12)).toBe(-12);
   });
   it('desempate: gana el más cercano; si empatan, otra pregunta', () => {

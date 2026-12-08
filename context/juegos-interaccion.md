@@ -1,8 +1,12 @@
 # Famoso por barrio: cómo se juega con las manos (celular, tablet, tele)
 
 Pedido del dueño (08/12/2026): "¿cómo ponen el nombre en ¿Quién soy?, cómo se cliquea y cómo interactúan los
-equipos en cada ronda, con celular, tablet o televisor?". Estado: **propuesta para aprobar**. Nada de esto está
-programado todavía, salvo lo que dice "hoy".
+equipos en cada ronda, con celular, tablet o televisor?".
+
+**Estado (08/12/2026):** programado "¿Quién soy?" en papel (el dueño preguntó si el anfitrión tenía que escribir
+"Zanetti": no, nadie escribe en la pantalla; el papel se compara con el nombre que aparece al final) y la final con
+apuesta hasta lo ganado, en papel, dada vuelta por todos a la vez a la cuenta de 3. Lo demás de este documento
+(año con botones, confirmación de 2 s, pantalla encendida, modo tele, modo presentador) sigue para aprobar.
 
 ## Punto de partida (restricciones)
 

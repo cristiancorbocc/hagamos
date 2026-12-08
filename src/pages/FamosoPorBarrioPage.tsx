@@ -2,7 +2,7 @@ import './JuegosPage.css';
 import { useEffect, useMemo, useRef, useState, type ReactNode } from 'react';
 import { PageHeading } from '../components/PageHeading';
 import { trackEvent } from '../analytics/analytics';
-import { FAMOSOS, type Famoso } from '../juegos/famosos';
+import { type Famoso } from '../juegos/famosos';
 import {
   BARRIOS,
   COLORES,
@@ -34,6 +34,7 @@ import {
   puntosApuesta,
   puntosCadena,
   puntosPistas,
+  puntosQuien,
   retomar,
   rng,
   segundosPorPista,
@@ -52,7 +53,7 @@ type Nueva = Omit<Jugada, 'n'>;
 /** Lo que entrega cada pregunta al resolverse: jugadas y, si se usó, un comodín. */
 interface Resolucion {
   jugadas: Nueva[];
-  comodin?: { tipo: 'mitad' | 'segunda'; equipo: number };
+  comodin?: { tipo: 'mitad'; equipo: number };
 }
 
 const color = (id: ColorId) => COLORES.find((c) => c.id === id) ?? COLORES[0];
@@ -376,7 +377,8 @@ function IntroRonda({ ronda, onEmpezar }: { ronda: number; onEmpezar: () => void
       <p>{r.como}</p>
       <p className="juego-valor">{r.puntos}</p>
       {ronda === 1 && <p className="juego-nota">Comodín de cada equipo: "50 y 50" (una vez en la partida).</p>}
-      {ronda === 4 && <p className="juego-nota">Comodín de cada equipo: "Segunda oportunidad" (una vez en la partida).</p>}
+      {ronda === 4 && <p className="juego-nota juego-regla-fuerte">Cada equipo tiene papel y lápiz. Nadie dice nombres en voz alta: se escriben.</p>}
+      {ronda === 6 && <p className="juego-nota juego-regla-fuerte">Las apuestas se escriben en papel y se dan vuelta todas juntas, a la cuenta de 3.</p>}
       <p className="juego-nota">Desde que tocan Empezar, el reloj no se detiene hasta el final de la ronda.</p>
       <button type="button" className="btn btn--primary juego-grande" onClick={onEmpezar}>
         Empezar ronda
@@ -751,134 +753,108 @@ function RondaCadena({ p, i, onFin }: { p: Partida; i: number; onFin: (r: Resolu
 
 // ───────────────────────── Ronda 4: ¿Quién soy? ─────────────────────────
 
-/** Para que el anfitrión no tenga que saber la respuesta: marca qué nombre dijeron y el juego decide. */
-function opcionesNombre(f: Famoso, semilla: number): Famoso[] {
-  const r = rng(semilla);
-  // Los más cercanos en edad y del mismo rubro: así la lista no delata la respuesta por la década.
-  const misma = mezclar(
-    FAMOSOS.filter((x) => x.id !== f.id && x.categoria === f.categoria),
-    r,
-  )
-    .sort((x, y) => Math.abs(anio(x) - anio(f)) - Math.abs(anio(y) - anio(f)))
-    .slice(0, 5);
-  return [f, ...misma].sort((x, y) => x.nombre.localeCompare(y.nombre, 'es'));
-}
-
-function QueDijeron({ f, semilla, onElegir, onCancelar }: { f: Famoso; semilla: number; onElegir: (ok: boolean) => void; onCancelar: () => void }) {
-  const ops = useMemo(() => opcionesNombre(f, semilla), [f, semilla]);
-  return (
-    <div className="juego-dijeron">
-      <p>
-        <strong>¿Qué nombre dijeron?</strong> El anfitrión toca el que escuchó.
-      </p>
-      <div className="juego-grilla">
-        {ops.map((x) => (
-          <button key={x.id} type="button" className="btn btn--secondary juego-opcion" onClick={() => onElegir(x.id === f.id)}>
-            {x.nombre}
-          </button>
-        ))}
-        <button type="button" className="btn btn--secondary juego-opcion" onClick={() => onElegir(false)}>
-          Otro nombre
-        </button>
-      </div>
-      <button type="button" className="btn btn--chip" onClick={onCancelar}>
-        Me equivoqué de equipo
-      </button>
-    </div>
-  );
-}
-
+/**
+ * Todos a la vez y en papel (dueño, 08/12/2026): el anfitrión no escribe nombres ni necesita saber la respuesta.
+ * Solo marca en qué pista dio vuelta el papel cada equipo; al final aparece el famoso y marca quién lo escribió.
+ */
 function RondaQuien({ p, i, onFin }: { p: Partida; i: number; onFin: (r: Resolucion) => void }) {
   const f = famoso(p.plan.r4[i]!.famoso);
   const ps = pistas(f);
   const eqs = p.config.equipos;
   const cada = segundosPorPista(p.config.tiempo);
   const [n, setN] = useState(1);
-  const [bloqueados, setBloqueados] = useState<number[]>([]);
-  const [respondiendo, setRespondiendo] = useState<number | null>(null);
-  const [jugadas, setJugadas] = useState<Nueva[]>([]);
-  const [segunda, setSegunda] = useState<number | null>(null);
-  const [terminado, setListo] = useState(false);
-  // Si todos los equipos ya respondieron mal, se termina solo.
-  const listo = terminado || bloqueados.length >= eqs.length;
-  const corre = !listo && respondiendo === null;
-  const resta = useReloj(cada, `${i}-${n}`, corre, () => (n < 5 ? setN(n + 1) : setListo(true)));
+  const [estado, setEstado] = useState<'pista' | 'tiempo' | 'revelar' | 'listo'>('pista');
+  const [escritos, setEscritos] = useState<(number | null)[]>(eqs.map(() => null));
+  const [aciertos, setAciertos] = useState<boolean[]>(eqs.map(() => false));
+  const [faltas, setFaltas] = useState<boolean[]>(eqs.map(() => false));
+  const resta = useReloj(cada, `${i}-${n}`, estado === 'pista', () => setEstado('tiempo'));
+  const todos = escritos.every((x) => x !== null);
+  const jugando = estado === 'pista' || estado === 'tiempo';
+  const marcar = (k: number) => setEscritos((xs) => xs.map((x, j) => (j !== k ? x : x === n ? null : (x ?? n))));
+  const seguir = () => {
+    if (n < 5 && !todos) {
+      setN(n + 1);
+      setEstado('pista');
+    } else setEstado('revelar');
+  };
+  const jugadas: Nueva[] = [];
+  eqs.forEach((_, k) => {
+    const x = escritos[k] ?? null;
+    if (faltas[k]) jugadas.push({ ronda: 4, equipo: k, puntos: 0, motivo: 'falta: usó el celular', tipo: 'falta' });
+    else if (x !== null && aciertos[k]) jugadas.push({ ronda: 4, equipo: k, puntos: puntosQuien(x, true), motivo: `escribió ${f.nombre} en la pista ${x}`, tipo: 'juego' });
+  });
 
   return (
     <div className="juego-pantalla">
       <h2 className="juego-pregunta">¿Quién soy?</h2>
-      <p className="juego-valor">Ahora vale {puntosPistas(n)} puntos</p>
+      {jugando && <p className="juego-valor">Escribirlo ahora vale {puntosPistas(n)} puntos</p>}
       <ol className="juego-pistas">
-        {ps.slice(0, listo ? 5 : n).map((x, k) => (
+        {ps.slice(0, jugando ? n : 5).map((x, k) => (
           <li key={k}>{x}</li>
         ))}
       </ol>
-      {!listo && (
+      {jugando && (
         <>
-          {respondiendo === null ? (
+          {estado === 'pista' ? (
             <>
               <Reloj resta={resta} total={cada} />
-              <p>{n < 5 ? 'Próxima pista cuando termine el reloj.' : 'Última pista.'} ¿Qué equipo gritó primero?</p>
-              <div className="juego-grilla">
-                {eqs.map((e, k) => (
-                  <button key={k} type="button" className="btn btn--secondary juego-opcion" disabled={bloqueados.includes(k)} onClick={() => setRespondiendo(k)}>
-                    <Chip equipo={e} />
-                    {bloqueados.includes(k) ? ' (ya respondió)' : ''}
-                  </button>
-                ))}
-              </div>
-              {bloqueados.some((k) => p.comodines.segunda[k] && segunda === null) && (
-                <div className="juego-acciones juego-acciones--chicas">
-                  {bloqueados
-                    .filter((k) => p.comodines.segunda[k] && segunda === null)
-                    .map((k) => (
-                      <button
-                        key={k}
-                        type="button"
-                        className="btn btn--chip"
-                        onClick={() => {
-                          setSegunda(k);
-                          setBloqueados((b) => b.filter((x) => x !== k));
-                        }}
-                      >
-                        {eqs[k]!.nombre}: usar Segunda oportunidad
-                      </button>
-                    ))}
-                </div>
-              )}
-              <button type="button" className="btn btn--chip" onClick={() => setListo(true)}>
-                Nadie lo sabe
-              </button>
+              <p>El que se anima escribe el nombre, anota "pista {n}" y da vuelta el papel. Tocá su equipo.</p>
             </>
           ) : (
-            <QueDijeron
-              f={f}
-              semilla={p.config.semilla + 400 + i}
-              onCancelar={() => setRespondiendo(null)}
-              onElegir={(ok) => {
-                const k = respondiendo;
-                setRespondiendo(null);
-                if (ok) {
-                  setJugadas((js) => [...js, { ronda: 4, equipo: k, puntos: puntosPistas(n), motivo: `adivinó con ${n} pista${n > 1 ? 's' : ''}`, tipo: 'juego' }]);
-                  setListo(true);
-                } else setBloqueados((b) => [...b, k]);
-              }}
-            />
+            <p className="juego-regla-fuerte">¡Tiempo! Lápices abajo. ¿Quién dio vuelta el papel en la pista {n}?</p>
           )}
+          <div className="juego-grilla">
+            {eqs.map((e, k) => {
+              const x = escritos[k] ?? null;
+              return (
+                <button key={k} type="button" className="btn btn--secondary juego-opcion" aria-pressed={x !== null} disabled={x !== null && x !== n} onClick={() => marcar(k)}>
+                  <Chip equipo={e} /> {x === null ? 'dio vuelta el papel' : `✓ pista ${x}`}
+                </button>
+              );
+            })}
+          </div>
+          <div className="juego-acciones">
+            {(estado === 'tiempo' || todos) && (
+              <button type="button" className="btn btn--primary juego-grande" onClick={seguir}>
+                {n < 5 && !todos ? `Pista ${n + 1}` : 'Ver quién es'}
+              </button>
+            )}
+          </div>
         </>
       )}
-      {listo && (
-        <Resultado
-          titulo={`Era ${f.nombre} (${f.disciplina})`}
-          fuente={fuenteTexto(f, Boolean(f.barrio))}
-          onCorregir={() => {
-            setJugadas([]);
-            setBloqueados([]);
-            setSegunda(null);
-            setListo(false);
-          }}
-          onSeguir={() => onFin({ jugadas, comodin: segunda !== null ? { tipo: 'segunda', equipo: segunda } : undefined })}
-        >
+      {estado === 'revelar' && (
+        <>
+          <p className="juego-revela">
+            Era <strong>{f.nombre}</strong> ({f.disciplina}).
+          </p>
+          <p>Den vuelta los papeles. Vale el apellido o el nombre artístico si se entiende quién es; si hay duda, decide el resto de la mesa.</p>
+          <div className="juego-numeros">
+            {eqs.map((e, k) => {
+              const x = escritos[k] ?? null;
+              return (
+                <div key={k} className="juego-numero-fila">
+                  <Chip equipo={e} />
+                  {x === null ? (
+                    <span>no escribió</span>
+                  ) : (
+                    <label className="juego-check">
+                      <input type="checkbox" disabled={faltas[k]} checked={aciertos[k]} onChange={(ev) => setAciertos((xs) => xs.map((y, j) => (j === k ? ev.target.checked : y)))} /> Escribió {f.nombre} (pista {x}: {puntosPistas(x)} puntos)
+                    </label>
+                  )}
+                  <label className="juego-check">
+                    <input type="checkbox" checked={faltas[k]} onChange={(ev) => setFaltas((xs) => xs.map((y, j) => (j === k ? ev.target.checked : y)))} /> Falta (celular)
+                  </label>
+                </div>
+              );
+            })}
+          </div>
+          <button type="button" className="btn btn--primary" onClick={() => setEstado('listo')}>
+            Ver puntos
+          </button>
+        </>
+      )}
+      {estado === 'listo' && (
+        <Resultado titulo={`Era ${f.nombre} (${f.disciplina})`} fuente={fuenteTexto(f, Boolean(f.barrio))} onCorregir={() => setEstado('revelar')} onSeguir={() => onFin({ jugadas })}>
           <ListaPuntos p={p} jugadas={jugadas} />
         </Resultado>
       )}
@@ -888,23 +864,55 @@ function RondaQuien({ p, i, onFin }: { p: Partida; i: number; onFin: (r: Resoluc
 
 // ───────────────────────── Ronda 6: final con apuestas ─────────────────────────
 
-function Apuestas({ p, onListo }: { p: Partida; onListo: () => void }) {
+/** Apuestas en papel, hasta lo ganado; se dan vuelta todas juntas a la cuenta de 3 (dueño, 08/12/2026). */
+function Apuestas({ p, onListo }: { p: Partida; onListo: (apuestas: number[]) => void }) {
   const t = puntajes(p);
+  const eqs = p.config.equipos;
+  const [estado, setEstado] = useState<'escribir' | 'cuenta' | 'cargar'>('escribir');
+  const [apuestas, setApuestas] = useState<string[]>(eqs.map((_, k) => (topeApuesta(t[k]!) === 0 ? '0' : '')));
+  const cuenta = useReloj(3, 'cuenta', estado === 'cuenta', () => setEstado('cargar'));
+  const valida = apuestas.every((a, k) => a !== '' && Number(a) <= topeApuesta(t[k]!));
   return (
     <div className="juego-pantalla">
       <p className="eyebrow">Ronda 6 de 6</p>
-      <h2 className="juego-titulo">Apuestas cerradas 🔒</h2>
-      <p>Cada equipo anota en un papel cuánto apuesta y lo deja boca abajo. Nadie lo dice. Se cargan recién cuando aparezca la respuesta.</p>
-      <ul className="juego-lista">
-        {p.config.equipos.map((e, k) => (
-          <li key={k}>
-            <Chip equipo={e} puntos={t[k]} /> puede apostar de 0 a {topeApuesta(t[k]!)}
-          </li>
-        ))}
-      </ul>
-      <button type="button" className="btn btn--primary juego-grande" onClick={onListo}>
-        Ya apostaron todos
-      </button>
+      <h2 className="juego-titulo">Apuestas</h2>
+      {estado === 'escribir' && (
+        <>
+          <p>Cada equipo anota en un papel cuánto apuesta y lo deja boca abajo. Nadie lo dice. Se puede apostar como máximo lo que ganó hasta ahora.</p>
+          <ul className="juego-lista">
+            {eqs.map((e, k) => (
+              <li key={k}>
+                <Chip equipo={e} puntos={t[k]} /> {topeApuesta(t[k]!) === 0 ? 'no tiene puntos para apostar' : `puede apostar de 0 a ${topeApuesta(t[k]!)}`}
+              </li>
+            ))}
+          </ul>
+          <button type="button" className="btn btn--primary juego-grande" onClick={() => setEstado('cuenta')}>
+            Todos los papeles boca abajo
+          </button>
+        </>
+      )}
+      {estado === 'cuenta' && (
+        <p className="juego-cuenta" role="timer" aria-live="assertive">
+          {cuenta > 0 ? cuenta : '¡Ya!'}
+          <span>Todos dan vuelta el papel a la vez</span>
+        </p>
+      )}
+      {estado === 'cargar' && (
+        <>
+          <p className="juego-regla-fuerte">¡Papeles arriba! El anfitrión carga lo que apostó cada equipo. Ya nadie puede cambiar su apuesta.</p>
+          <div className="juego-numeros">
+            {eqs.map((e, k) => (
+              <div key={k} className="juego-numero-fila">
+                <NumeroEquipo equipo={e} etiqueta={`Apuesta de ${e.nombre}`} valor={apuestas[k]!} max={topeApuesta(t[k]!)} onCambio={(v) => setApuestas((xs) => xs.map((x, j) => (j === k ? v : x)))} />
+                {apuestas[k] !== '' && Number(apuestas[k]) > topeApuesta(t[k]!) && <span className="juego-aviso">Máximo {topeApuesta(t[k]!)}: tiene {t[k]} puntos</span>}
+              </div>
+            ))}
+          </div>
+          <button type="button" className="btn btn--primary juego-grande" disabled={!valida} onClick={() => onListo(apuestas.map(Number))}>
+            A la pregunta final
+          </button>
+        </>
+      )}
     </div>
   );
 }
@@ -913,13 +921,12 @@ function RondaFinal({ p, onFin }: { p: Partida; onFin: (r: Resolucion) => void }
   const f = famoso(p.plan.r6[0]!.famoso);
   const eqs = p.config.equipos;
   const t = puntajes(p);
+  const apuestas = eqs.map((_, k) => p.apuestas?.[k] ?? 0);
   const [estado, setEstado] = useState<'escribir' | 'revelar' | 'listo'>('escribir');
-  const [apuestas, setApuestas] = useState<string[]>(eqs.map(() => ''));
   const [aciertos, setAciertos] = useState<boolean[]>(eqs.map(() => false));
   const resta = useReloj(p.config.tiempo, 'final', estado === 'escribir', () => setEstado('revelar'));
-  const valida = apuestas.every((a, k) => a !== '' && Number(a) <= topeApuesta(t[k]!));
   const jugadas: Nueva[] = eqs.map((_, k) => {
-    const a = Number(apuestas[k] || 0);
+    const a = apuestas[k]!;
     const pts = puntosApuesta(a, aciertos[k]!, t[k]!);
     return { ronda: 6, equipo: k, puntos: pts, motivo: `${aciertos[k] ? 'acertó' : 'falló'} y apostó ${a}`, tipo: 'juego' };
   });
@@ -927,6 +934,13 @@ function RondaFinal({ p, onFin }: { p: Partida; onFin: (r: Resolucion) => void }
   return (
     <div className="juego-pantalla">
       <h2 className="juego-pregunta">Pregunta final: ¿quién soy?</h2>
+      <ul className="juego-lista">
+        {eqs.map((e, k) => (
+          <li key={k}>
+            <Chip equipo={e} puntos={t[k]} /> apostó {apuestas[k]}
+          </li>
+        ))}
+      </ul>
       <ol className="juego-pistas">
         {pistas(f)
           .slice(0, 3)
@@ -936,7 +950,7 @@ function RondaFinal({ p, onFin }: { p: Partida; onFin: (r: Resolucion) => void }
       </ol>
       {estado === 'escribir' && (
         <>
-          <p>Cada equipo escribe el nombre en el papel de la apuesta.</p>
+          <p>Cada equipo escribe el nombre en un papel y lo da vuelta. Nadie lo dice en voz alta.</p>
           <Reloj resta={resta} total={p.config.tiempo} />
           <button type="button" className="btn btn--secondary" onClick={() => setEstado('revelar')}>
             Ya escribieron todos
@@ -948,19 +962,15 @@ function RondaFinal({ p, onFin }: { p: Partida; onFin: (r: Resolucion) => void }
           <p className="juego-revela">
             Era <strong>{f.nombre}</strong> ({f.disciplina}).
           </p>
-          <p>Den vuelta los papeles. El anfitrión carga cada apuesta y marca si escribieron el nombre.</p>
+          <p>Den vuelta los papeles. Marcá quién escribió el nombre (vale el apellido o el nombre artístico).</p>
           <div className="juego-numeros">
             {eqs.map((e, k) => (
-              <div key={k} className="juego-numero-fila">
-                <NumeroEquipo equipo={e} etiqueta={`Apuesta de ${e.nombre}`} valor={apuestas[k]!} max={topeApuesta(t[k]!)} onCambio={(v) => setApuestas((xs) => xs.map((x, j) => (j === k ? v : x)))} />
-                <label className="juego-check">
-                  <input type="checkbox" checked={aciertos[k]} onChange={(ev) => setAciertos((xs) => xs.map((x, j) => (j === k ? ev.target.checked : x)))} /> Escribió {f.nombre}
-                </label>
-                {apuestas[k] !== '' && Number(apuestas[k]) > topeApuesta(t[k]!) && <span className="juego-aviso">Máximo {topeApuesta(t[k]!)}</span>}
-              </div>
+              <label key={k} className="juego-check">
+                <input type="checkbox" checked={aciertos[k]} onChange={(ev) => setAciertos((xs) => xs.map((x, j) => (j === k ? ev.target.checked : x)))} /> <Chip equipo={e} /> escribió {f.nombre}
+              </label>
             ))}
           </div>
-          <button type="button" className="btn btn--primary" disabled={!valida} onClick={() => setEstado('listo')}>
+          <button type="button" className="btn btn--primary" onClick={() => setEstado('listo')}>
             Ver cómo quedan
           </button>
         </>
@@ -1336,7 +1346,7 @@ export function FamosoPorBarrioPage() {
       pantalla = <Pausa p={partida} ronda={f.ronda} onCambio={setPartida} onSeguir={() => pasar(partida)} />;
       break;
     case 'apuestas':
-      pantalla = <Apuestas p={partida} onListo={() => pasar(partida)} />;
+      pantalla = <Apuestas p={partida} onListo={(apuestas) => pasar({ ...partida, apuestas })} />;
       break;
     case 'desempate':
       pantalla = (

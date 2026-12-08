@@ -80,10 +80,12 @@ de llms.txt. Código: `src/juegos/` (datos y motor, con tests) y `src/pages/Famo
 1. **El juego sortea** todas las preguntas al empezar; el anfitrión no elige famosos ni orden.
 2. **Mismas reglas para todos:** misma cantidad de preguntas por equipo, mismo reloj, el turno rota solo.
 3. **El anfitrión no necesita saber las respuestas:** lee en voz alta y toca lo que dijo el equipo (el barrio, el
-   famoso, el año que anotaron). El juego decide si está bien y suma. En "¿Quién soy?" toca qué nombre escuchó entre
-   6 opciones de la misma edad y rubro (más "Otro nombre"), así puede jugar en un equipo sin ventaja.
+   famoso, el año que anotaron). El juego decide si está bien y suma. En "¿Quién soy?" **nadie dice nombres en voz
+   alta ni el anfitrión escribe nada**: los equipos escriben en papel y el anfitrión solo marca en qué pista dio vuelta
+   el papel cada equipo; al final aparece el famoso y marca quién lo escribió (dueño, 08/12/2026).
 4. **Papeles en las rondas de todos a la vez:** el año y la respuesta final se anotan en papel antes de verlos en
-   pantalla; las **apuestas van en papel boca abajo** y se cargan recién cuando aparece la respuesta.
+   pantalla; las **apuestas van en papel boca abajo** y, a la cuenta de 3 que hace la pantalla, **se dan vuelta todas
+   juntas** para que nadie especule con la apuesta del otro (dueño, 08/12/2026).
 5. **Una sola pantalla a la vista de todos.** Antes de tocar Siguiente se puede "Corregir lo que tocó el anfitrión".
    En la pausa: **Editar puntos** (−5 −1 +1 +5 con motivo) y **Anular** una jugada; todo queda en el historial,
    tachado, nunca se borra. El final dice cuántas correcciones hubo.
@@ -115,7 +117,7 @@ qué barrio es, cuándo nació y quién es por pistas.
 | 1. ¿De qué barrio es? | Nombre del famoso (y su retrato, ver `context/famosos-150.md`), 4 barrios | Por turno |
 | 2. ¿En qué año nació? | Cada equipo anota un año; después, bonus del mes | Todos a la vez |
 | 3. ¿Quién nació primero? | Dos famosos; cadena hasta plantarse o errar | Por turno |
-| 4. ¿Quién soy? | Pistas de a una; responde el primero que grita | Todos a la vez |
+| 4. ¿Quién soy? | Pistas de a una; cada equipo escribe el nombre en papel cuando se anima | Todos a la vez |
 | 5. Del mismo barrio | 4 famosos: ¿cuál no es del mismo barrio? | Por turno |
 | 6. Final con apuestas | Apuesta secreta y una última pregunta | Todos a la vez |
 
@@ -226,17 +228,22 @@ En el marcador de **cada** pausa entre rondas hay un botón **Editar puntos**:
 | Falla antes de plantarse | pierde la cadena de ese turno (0) |
 | Llega al tope de 8 | **+4** extra |
 
-**Ronda 4 · ¿Quién soy?** Aparecen hasta 5 pistas de a una (barrio, década, oficio, un logro, iniciales). Cualquier
-equipo grita; el anfitrión toca el equipo que respondió primero y si acertó.
-| Respondió con | Puntos |
+**Ronda 4 · ¿Quién soy?** (en papel, todos a la vez; dueño, 08/12/2026) Aparecen hasta 5 pistas de a una (barrio,
+década, oficio, un logro, iniciales), cada una con su reloj. El equipo que se anima escribe el nombre, anota el número
+de pista y da vuelta el papel: ya no lo cambia. El anfitrión toca ese equipo (queda "✓ pista 2"). Cuando se acaba el
+reloj, lápices abajo y sale la pista siguiente para los que no escribieron. Después de la pista 5, o cuando escribieron
+todos, aparece el famoso, se dan vuelta los papeles y el anfitrión marca quién lo escribió. Vale el apellido o el
+nombre artístico si se entiende quién es; si hay duda, decide el resto de la mesa. Nadie dice nombres en voz alta.
+| Escribió en la pista | Puntos |
 |---|---|
 | 1 pista | **+10** |
 | 2 pistas | **+8** |
 | 3 pistas | **+6** |
 | 4 pistas | **+4** |
 | 5 pistas | **+2** |
-| Respuesta equivocada | 0, y ese equipo no puede volver a responder ese famoso |
-| Comodín "Segunda oportunidad" (1 por partida): después de errar, el equipo puede volver a responder ese famoso | según la pista en que acierte |
+| Nombre equivocado o no escribió | 0 |
+
+Sin comodín "Segunda oportunidad": con papel no hace falta (se sacó el 08/12/2026).
 
 **Ronda 5 · Del mismo barrio** Cuatro famosos: tres son del mismo barrio y uno no.
 | Qué pasa | Puntos |
@@ -246,8 +253,10 @@ equipo grita; el anfitrión toca el equipo que respondió primero y si acertó.
 | Falla: rebote al siguiente con las 3 opciones que quedan | **+5** |
 
 **Ronda 6 · Final con apuestas**
-- Cada equipo apuesta entre 0 y todos sus puntos (si tiene menos de 10, puede apostar hasta 10). Las apuestas se
-  anotan en papel y el anfitrión las carga sin mostrarlas (pantalla de "apuestas cerradas").
+- Cada equipo apuesta **como máximo los puntos que ganó hasta ese momento** (con 0 puntos no apuesta; dueño,
+  08/12/2026). La apuesta se anota en papel boca abajo; cuando están todos, la pantalla cuenta **3, 2, 1** y todos dan
+  vuelta el papel **a la vez**, así nadie apuesta mirando al otro. El anfitrión las carga (el sitio no deja pasar una
+  apuesta mayor que los puntos del equipo) y recién ahí sale la pregunta.
 - Pregunta final: un "¿Quién soy?" con 3 pistas juntas, todos responden en papel.
 - Acierta: **+ apuesta**. Falla: **− apuesta** (sin bajar de 0).
 

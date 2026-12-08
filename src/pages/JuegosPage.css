@@ -419,3 +419,17 @@
 .juego-c-rosa { --equipo: #d6407f; }
 .juego-c-celeste { --equipo: #1c9bd6; }
 .juego-c-gris { --equipo: #6b6b70; }
+.juego-cuenta {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  font-size: 6rem;
+  font-weight: 900;
+  line-height: 1;
+  margin: var(--s4) 0;
+}
+.juego-cuenta span {
+  font-size: 1.25rem;
+  font-weight: 700;
+  margin-top: var(--s3);
+}

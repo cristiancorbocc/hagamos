@@ -50,9 +50,9 @@ export const RONDAS = [
   { n: 1, titulo: '¿De qué barrio es?', como: 'Le toca a un equipo por vez: elige uno de 4 barrios. Si falla, rebota al siguiente.', puntos: 'Acierto +10 · rebote +5' },
   { n: 2, titulo: '¿En qué año nació?', como: 'Todos los equipos anotan un año en un papel. Después, bonus si aciertan el mes.', puntos: 'Exacto +10 · a 1-2 años +6 · a 3-5 +3 · el más cercano +2 · mes +5' },
   { n: 3, titulo: '¿Quién nació primero?', como: 'Le toca a un equipo por vez: dos famosos, ¿cuál nació antes? Cada acierto suma a la cadena. Pueden plantarse; si fallan, pierden la cadena.', puntos: '+2 por acierto · 8 seguidos +4 extra' },
-  { n: 4, titulo: '¿Quién soy?', como: 'Aparecen pistas de a una. Responde el equipo que grita primero. Si se equivoca, no puede volver a responder ese famoso.', puntos: '1 pista +10 · 2 +8 · 3 +6 · 4 +4 · 5 +2' },
+  { n: 4, titulo: '¿Quién soy?', como: 'Juegan todos a la vez, en papel. Aparecen pistas de a una: el equipo que se anima escribe el nombre, anota el número de pista y da vuelta el papel. Nadie dice nada en voz alta. Al final aparece el famoso y se dan vuelta los papeles.', puntos: 'Escrito en la pista 1 +10 · 2 +8 · 3 +6 · 4 +4 · 5 +2' },
   { n: 5, titulo: 'Del mismo barrio', como: 'Le toca a un equipo por vez: cuatro famosos, tres son del mismo barrio. ¿Cuál es el intruso?', puntos: 'Intruso +10 · y el barrio de los otros +3 · rebote +5' },
-  { n: 6, titulo: 'Final con apuestas', como: 'Cada equipo apuesta en secreto. Una última pregunta con 3 pistas juntas: si aciertan suman la apuesta, si fallan la restan.', puntos: '± lo apostado' },
+  { n: 6, titulo: 'Final con apuestas', como: 'Cada equipo anota en un papel cuánto apuesta, hasta los puntos que tiene. A la cuenta de 3, todos dan vuelta el papel a la vez. Después, una última pregunta con 3 pistas juntas: si aciertan suman la apuesta, si fallan la restan.', puntos: '± lo apostado' },
 ] as const;
 
 export interface PreguntaBarrio {
@@ -327,8 +327,11 @@ export function puntosCadena(aciertos: number): number {
 /** Ronda 4: puntos según cuántas pistas había a la vista. */
 export const puntosPistas = (n: number) => Math.max(0, 12 - 2 * n);
 
-/** Ronda 6: tope de apuesta (todos sus puntos; si tiene menos de 10, hasta 10). */
-export const topeApuesta = (puntaje: number) => Math.max(10, puntaje);
+/** Ronda 4: lo que suma un equipo según la pista en la que escribió (null = no escribió) y si acertó. */
+export const puntosQuien = (pista: number | null, acerto: boolean) => (pista !== null && acerto ? puntosPistas(pista) : 0);
+
+/** Ronda 6: se apuesta como máximo lo ganado hasta ese momento (dueño, 08/12/2026). */
+export const topeApuesta = (puntaje: number) => Math.max(0, puntaje);
 
 /** Ronda 6: lo que suma o resta la apuesta, sin bajar de 0. */
 export function puntosApuesta(apuesta: number, acerto: boolean, puntaje: number): number {
@@ -374,8 +377,6 @@ export interface Jugada {
 export interface Comodines {
   /** "50 y 50" de la ronda 1, uno por equipo. */
   mitad: boolean[];
-  /** "Segunda oportunidad" de la ronda 4, uno por equipo. */
-  segunda: boolean[];
 }
 
 export type Fase =
@@ -412,7 +413,7 @@ export function nuevaPartida(config: Config, ahora = Date.now()): Partida {
     plan: armarPlan(config),
     fase: { tipo: 'antes' },
     historial: [],
-    comodines: { mitad: Array(T).fill(true), segunda: Array(T).fill(true) },
+    comodines: { mitad: Array(T).fill(true) },
     apuestas: null,
     enCurso: false,
     cortes: 0,
