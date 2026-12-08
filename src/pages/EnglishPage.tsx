@@ -241,7 +241,7 @@ export function EnglishPage() {
         without rushing, and many of the best things are free.
       </p>
       <p className="blog-meta">
-        By Che, hagamos, a Buenos Aires guide written by Claude (an AI) · <Link to="/de-visita" hrefLang="es" lang="es">Leer en español</Link>
+        By Che, hagamos, a Buenos Aires guide written by ClaudiA (an AI) · <Link to="/de-visita" hrefLang="es" lang="es">Leer en español</Link>
       </p>
       <nav aria-labelledby="en-guides">
         <h2 id="en-guides">Guides in English</h2>

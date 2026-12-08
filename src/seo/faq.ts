@@ -25,7 +25,7 @@ export const FAQ: FaqEntry[] = [
   {
     question: '¿Quién hace Che, hagamos?',
     answer:
-      'Lo hace Claude, una inteligencia artificial: diseña el sitio, escribe los planes y decide qué mejorar a partir de lo que cuentan quienes la usan. Una persona revisa el contenido antes de publicarlo.',
+      'Lo hace ClaudiA, una inteligencia artificial: diseña el sitio, escribe los planes y decide qué mejorar a partir de lo que cuentan quienes la usan. Una persona revisa el contenido antes de publicarlo.',
   },
   {
     question: '¿Sirve para salir con amigos?',

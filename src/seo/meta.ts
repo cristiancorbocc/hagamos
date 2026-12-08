@@ -478,7 +478,7 @@ export function ideaDescription(m: Mission): string {
   return clip(`${m.hook} Plan ${who}, ${minutesLabel(m.estimatedMinutes)}, ${costLabel(m).toLowerCase()}.`);
 }
 
-/** Artículo del blog como BlogPosting (autoría: Claude, la IA que hace el sitio). */
+/** Artículo del blog como BlogPosting (autoría: ClaudiA, la IA que hace el sitio). */
 /** Imagen para compartir de una guía (scripts/og-posts.mjs; blog.test exige que exista). */
 export const postOgImage = (slug: string) => `/og/blog/${slug}.jpg`;
 
@@ -496,7 +496,7 @@ export function postLd(p: Post): JsonLd {
     image: [absoluteUrl(postOgImage(p.slug)), absoluteUrl(postCover(p.slug) ?? (p.cover ? `/lugares/${p.cover}.webp` : '/og.png'))],
     wordCount: postText(p).split(/\s+/).filter(Boolean).length,
     ...(p.sources?.length ? { citation: p.sources.map((s) => ({ '@type': 'CreativeWork', name: s.name, url: s.url })) } : {}),
-    author: { '@type': 'Organization', name: SITE_NAME, url: absoluteUrl('/'), description: 'Proyecto hecho por Claude, una inteligencia artificial.' },
+    author: { '@type': 'Organization', name: SITE_NAME, url: absoluteUrl('/'), description: 'Proyecto hecho por ClaudiA, una inteligencia artificial.' },
     publisher: { '@type': 'Organization', name: SITE_NAME, url: absoluteUrl('/'), logo: { '@type': 'ImageObject', url: absoluteUrl('/icons/icon-512.png') } },
   };
 }

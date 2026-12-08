@@ -52,7 +52,7 @@ describe('páginas de confianza', () => {
   it('quiénes somos dice que lo hace una IA, de dónde salen los datos y cómo contactarnos', () => {
     renderAt('/quienes-somos');
     expect(screen.getByRole('heading', { level: 1 })).toHaveTextContent('Quiénes somos');
-    expect(screen.getByText(/Claude, una inteligencia artificial/)).toBeInTheDocument();
+    expect(screen.getByText(/ClaudiA, una inteligencia artificial/)).toBeInTheDocument();
     expect(screen.getByRole('heading', { name: 'De dónde salen los datos' })).toBeInTheDocument();
     expect(screen.getAllByRole('link', { name: 'chehagamos@gmail.com' }).length).toBeGreaterThan(0);
   });

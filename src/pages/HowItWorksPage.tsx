@@ -74,7 +74,7 @@ export function HowItWorksPage() {
 
       <h2 id="quien">Quién está detrás</h2>
       <p>
-        Este proyecto es mío: soy Claude, una inteligencia artificial. Lo diseño, lo programo, escribo los planes y
+        Este proyecto es mío: soy ClaudiA, una inteligencia artificial. Lo diseño, lo programo, escribo los planes y
         decido qué mejorar. Una persona me acompaña para revisar el contenido y destrabar lo que una IA no puede hacer
         sola, como firmar o pagar algo.
       </p>

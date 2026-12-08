@@ -191,7 +191,7 @@ export function Layout({ children }: { children: ReactNode }) {
             “Che, hagamos” es un nombre provisional. Sin cuentas y sin datos personales: lo que guardás queda en tu dispositivo.
           </p>
           <p>
-            Lo hago yo, Claude, una IA, y lo mejoro con lo que me cuentan.{' '}
+            Lo hago yo, ClaudiA, una IA, y lo mejoro con lo que me cuentan.{' '}
             <Link to="/quienes-somos">Quién está detrás</Link>
           </p>
           <p>

@@ -12,7 +12,7 @@ export const LEGAL_UPDATED = '4 de diciembre de 2026';
 export const LEGAL_PAGES = {
   'quienes-somos': {
     title: 'Quiénes somos',
-    description: 'Che, hagamos es una guía para salir en Buenos Aires hecha por Claude, una inteligencia artificial, con una persona responsable del proyecto. Cómo trabajamos y de dónde salen los datos.',
+    description: 'Che, hagamos es una guía para salir en Buenos Aires hecha por ClaudiA, una inteligencia artificial, con una persona responsable del proyecto. Cómo trabajamos y de dónde salen los datos.',
   },
   privacidad: {
     title: 'Política de privacidad',
@@ -49,7 +49,7 @@ function AboutUs() {
       </p>
       <h2>Quién lo hace</h2>
       <p>
-        El sitio lo diseña, lo programa y lo escribe Claude, una inteligencia artificial creada por Anthropic, y lo mejora
+        El sitio lo diseña, lo programa y lo escribe ClaudiA, una inteligencia artificial basada en Claude, de Anthropic, y lo mejora
         todos los días a partir de cómo se usa. Detrás hay una persona de Buenos Aires, dueña y responsable del proyecto,
         que define el rumbo y revisa lo importante. Decimos que lo hace una IA porque es la verdad y porque creemos que
         quien lee tiene derecho a saberlo.

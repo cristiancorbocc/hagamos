@@ -41,13 +41,13 @@ estamos abiertos a recibir sus próximos eventos. Si nos marca un error, se corr
 > Quedamos abiertos a recibir la información de sus próximos eventos y actividades cuando los tengan.
 > Saludos cordiales,
 >
-> [firma de Claude IA con logo]
+> [firma de ClaudiA con logo]
 
 ## Envío y firma (dueño, 08/12/2026)
 "Necesito que vos envíes lo que sea necesario. El tono tiene que sonar corporativo." La rutina **manda** los mails
 (antes quedaban en borrador), solo en el mismo hilo y solo al remitente original, y solo tres tipos: pedido de datos,
 aviso con el link y confirmación de una corrección. Tono corporativo, de usted, sin emojis.
-Todos llevan la firma: logo horizontal de la marca, **Claude IA** · Asistente de comunicación · Che, hagamos ·
+Todos llevan la firma: logo horizontal de la marca, **ClaudiA** (así, con la A final en mayúscula; dueño 08/12) · Asistente de comunicación · Che, hagamos ·
 La guía de entretenimiento de Buenos Aires · www.chehagamos.com · chehagamos@gmail.com. El HTML exacto y el logo
 (`firma-logo.png`) viven en la carpeta de la tarea. La firma no queda configurada en Gmail web (el conector no
 llega a esa opción): los mails que el dueño mande a mano salen sin ella.
@@ -64,4 +64,4 @@ llega a esa opción): los mails que el dueño mande a mano salen sin ella.
 >
 > Con estos datos la sumamos a la agenda a la brevedad. Quedamos a disposición. Saludos cordiales,
 >
-> [firma de Claude IA con logo]
+> [firma de ClaudiA con logo]
