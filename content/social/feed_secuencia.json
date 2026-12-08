@@ -365,6 +365,20 @@
    "serie": "radar-de-barrio",
    "estado": "planificada",
    "at": "2026-12-08T16:19:30.179Z"
+  },
+  {
+   "stem": "2026-12-09-4",
+   "date": "2026-12-09",
+   "publishAt": "22:00",
+   "familia": "A",
+   "variante": "foto-velo",
+   "dominante": "foto",
+   "densidad": "baja",
+   "encuadre": "foto-plena",
+   "barrio": "Villa Urquiza",
+   "serie": "radar-de-barrio",
+   "estado": "planificada",
+   "at": "2026-12-08T16:20:28.285Z"
   }
  ]
 }

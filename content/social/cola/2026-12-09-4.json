@@ -1,0 +1,151 @@
+{
+  "date": "2026-12-09",
+  "publishAt": "22:00",
+  "pillar": "Plan para hoy",
+  "estilo": "noche",
+  "link": "https://www.chehagamos.com/lugares/tipo/milongas",
+  "barrio": "Villa Urquiza",
+  "formatoEditorial": "porteno-vs-turista",
+  "motor": {
+    "modo": "exploracion"
+  },
+  "sources": [
+    "src/places/places.ts#el-beso",
+    "src/places/details.ts#el-beso",
+    "src/places/places.ts#club-sunderland",
+    "src/places/details.ts#club-sunderland"
+  ],
+  "contexto": {
+    "dia_semana": "miércoles",
+    "franja": "noche",
+    "es_feriado": false,
+    "vispera_feriado": false,
+    "finde_largo": false,
+    "finde_xl": false,
+    "dias_libres_restantes": 0,
+    "after_office_ok": true,
+    "clima_caba": null,
+    "mood_calendario": "semana",
+    "angulo": "Día hábil: planes cortos después del trabajo (after office desde las 18) o algo distinto para cortar la semana.",
+    "serie": "radar-de-barrio"
+  },
+  "portada": {
+    "familia": "A",
+    "variante": "foto-velo"
+  },
+  "experimento": {
+    "hipotesis": "Un contraste de identidad (tango de salón del centro contra milonga de club de barrio) se comenta más que una lista de milongas.",
+    "cambio": "Formato porteño-vs-turista en exploración: dos milongas con gancho de identidad y pregunta final (¿cuál sos vos?), a las 22:00"
+  },
+  "slides": [
+    {
+      "kind": "cover",
+      "title": "Tango de salón o milonga de club de barrio",
+      "subtitle": "El Beso o Club Sunderland",
+      "photo": "/lugares/club-sunderland.webp",
+      "credit": "Foto: Jorge Royan / Wikimedia Commons (CC BY-SA 3.0)"
+    },
+    {
+      "kind": "closing",
+      "title": "¿Cuál sos vos?",
+      "subtitle": "Más milongas en chehagamos.com"
+    }
+  ],
+  "remotion": {
+    "plantilla": "versus",
+    "formato": "porteno-vs-turista",
+    "look": {
+      "paleta": "sol",
+      "titulo": "bloque",
+      "transicion": "flash"
+    },
+    "gancho": {
+      "etiqueta": "Salón o club de barrio",
+      "lineas": [
+        "Tango de salón",
+        "o de club de barrio"
+      ],
+      "remate": []
+    },
+    "paradas": [
+      {
+        "antes": "El salón clásico del centro:",
+        "nombre": "El Beso",
+        "barrio": "Balvanera",
+        "lugar": "el-beso",
+        "fotos": [
+          {
+            "id": "el-beso",
+            "foco": "50% 50%"
+          }
+        ]
+      },
+      {
+        "antes": "El club de barrio, a lo porteño:",
+        "nombre": "Club Sunderland",
+        "barrio": "Villa Urquiza",
+        "lugar": "club-sunderland",
+        "fotos": [
+          {
+            "id": "club-sunderland",
+            "foco": "50% 50%"
+          }
+        ]
+      }
+    ],
+    "duelo": {
+      "pregunta": "¿Cuál sos vos?"
+    },
+    "cierre": {
+      "lineas": [
+        "Contanos",
+        "cuál sos vos"
+      ],
+      "sitio": "chehagamos.com"
+    }
+  },
+  "instagram": {
+    "format": "reel",
+    "caption": "¿Cuál sos vos? Dos formas de bailar tango en Buenos Aires.\n\nEl Beso: un salón chico y tradicional sobre la calle Riobamba, con códigos clásicos\nClub Sunderland: el club de barrio de Villa Urquiza donde bailan los porteños de toda la vida\n\nMirá qué milonga hay cada día y confirmá en la fuente. Contanos cuál elegís.\n\nMás milongas en chehagamos.com (link en la bio).\n\n#buenosaires #tango #milonga #quehacerenbuenosaires",
+    "alt": [
+      "Club Sunderland, con el título: tango de salón o milonga de club de barrio.",
+      "Cierre: ¿cuál sos vos? Más milongas en chehagamos.com."
+    ]
+  },
+  "tiktok": {
+    "format": "video",
+    "title": "El Beso o Club Sunderland: ¿cuál sos vos?",
+    "caption": "Un salón clásico del centro o un club de barrio: dos formas de bailar tango. Contanos cuál sos vos. Más en chehagamos.com #buenosaires #tango #milonga"
+  },
+  "youtube": {
+    "title": "El Beso o Club Sunderland: 2 milongas de Buenos Aires #Shorts",
+    "description": "Dos milongas para elegir: El Beso, salón tradicional del centro, y Club Sunderland, club de barrio en Villa Urquiza. Más milongas: https://www.chehagamos.com/lugares/tipo/milongas\n\n#buenosaires #tango"
+  },
+  "facebook": {
+    "text": "¿Cuál sos vos? El Beso, un salón chico y tradicional del centro, o Club Sunderland, el club de barrio de Villa Urquiza. Confirmá qué milonga hay cada día en la fuente. Más milongas: https://www.chehagamos.com/lugares/tipo/milongas"
+  },
+  "voz": {
+    "quien": "tomas",
+    "duo": true,
+    "cierre": "mandaselo",
+    "perfil": "aprobada",
+    "bloques": [
+      "¡Dos milongas, dos mundos! Pero solo uno te toca.",
+      "*El Beso*: un salón chico sobre Riobamba, con códigos clásicos.",
+      "*Sunderland*: club de barrio, con habitués que bailan muy bien.",
+      "¿Cuál sos vos? Dejá tu letra."
+    ]
+  },
+  "hilo": {
+    "serie": "radar-de-barrio",
+    "nombre": "Radar de Barrio",
+    "posicion": 7,
+    "total": 7,
+    "rol": "cierra",
+    "ancla": {
+      "stem": "2026-12-09-3",
+      "publishAt": "08:00",
+      "barrio": "Recoleta"
+    }
+  }
+}
