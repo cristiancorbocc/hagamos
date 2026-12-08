@@ -1,18 +1,29 @@
 {
-  "fetchedAt": "2026-12-08T15:31:12.787Z",
+  "fetchedAt": "2026-12-08T15:43:37.080Z",
   "account": {
     "viewCount": "6215",
     "subscriberCount": "5",
     "hiddenSubscriberCount": false,
-    "videoCount": "29"
+    "videoCount": "30"
   },
   "videos": [
+    {
+      "id": "LZFCme6R5rw",
+      "title": "El Teatro Colón por dentro: la sala y el Salón Dorado en Buenos Aires #Shorts",
+      "publishedAt": "2026-12-08T15:31:37Z",
+      "privacy": "public",
+      "viewCount": "0",
+      "likeCount": "0",
+      "dislikeCount": "0",
+      "favoriteCount": "0",
+      "commentCount": "0"
+    },
     {
       "id": "IH5IphQsGmI",
       "title": "4 parques grandes de Buenos Aires para el feriado #Shorts",
       "publishedAt": "2026-12-08T13:30:24Z",
       "privacy": "public",
-      "viewCount": "7",
+      "viewCount": "0",
       "likeCount": "0",
       "dislikeCount": "0",
       "favoriteCount": "0",
@@ -89,7 +100,7 @@
       "title": "3 museos-casa de Buenos Aires para un domingo #Shorts",
       "publishedAt": "2026-12-07T12:28:51Z",
       "privacy": "public",
-      "viewCount": "220",
+      "viewCount": "218",
       "likeCount": "0",
       "dislikeCount": "0",
       "favoriteCount": "0",
@@ -111,7 +122,7 @@
       "title": "Escapadas cerca de Buenos Aires para el finde: 4 ideas #Shorts",
       "publishedAt": "2026-12-07T11:10:04Z",
       "privacy": "public",
-      "viewCount": "253",
+      "viewCount": "252",
       "likeCount": "0",
       "dislikeCount": "0",
       "favoriteCount": "0",
@@ -144,7 +155,7 @@
       "title": "3 mercados de Buenos Aires para un sábado a la mañana #Shorts",
       "publishedAt": "2026-12-06T14:04:29Z",
       "privacy": "public",
-      "viewCount": "1003",
+      "viewCount": "927",
       "likeCount": "4",
       "dislikeCount": "0",
       "favoriteCount": "0",
@@ -155,7 +166,7 @@
       "title": "4 cafés notables de Buenos Aires para el sábado #Shorts",
       "publishedAt": "2026-12-06T13:44:11Z",
       "privacy": "public",
-      "viewCount": "621",
+      "viewCount": "618",
       "likeCount": "0",
       "dislikeCount": "0",
       "favoriteCount": "0",
@@ -212,17 +223,6 @@
       "privacy": "public",
       "viewCount": "136",
       "likeCount": "0",
-      "dislikeCount": "0",
-      "favoriteCount": "0",
-      "commentCount": "0"
-    },
-    {
-      "id": "dQvTPRVHqMw",
-      "title": "Historia del Teatro Colón: por qué tardó 16 años en abrir #Shorts",
-      "publishedAt": "2026-12-04T20:30:46Z",
-      "privacy": "public",
-      "viewCount": "328",
-      "likeCount": "4",
       "dislikeCount": "0",
       "favoriteCount": "0",
       "commentCount": "0"
