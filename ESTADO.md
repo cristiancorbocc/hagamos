@@ -34,14 +34,16 @@ Horas de Buenos Aires (UTC−3).
   calendario y color por categoría, "Empieza pronto", tinte en fotos de referencia, fichas con datos de un vistazo +
   mini mapa propio + dos columnas, transición tarjeta → ficha y embudo (`select_content`). CSS en `src/styles/fichas.css`.
 
-- 07/12 noche (dueño: "si algo está mal planificado, reemplazalo; siempre mantener la hora"): **reemplazo en el
-  mismo horario** (`reemplazo.mjs` en cada turno de `redes.yml`): la pieza que no llega a la regla de 4 h se cambia por
-  una del banco `content/social/reserva/` (4 reservas: 3 duelos y 1 anti-plan), la original queda en
-  `content/social/reemplazadas/`. 21:05: 6 h sin publicar (17:30, 18:30 y 20:30 omitidas por la regla de 4 h antes del
-  arreglo) → la pieza de las 22:00 pasó al turno de 20:30 para salir en la próxima corrida. **Pendiente:** reservas que
-  validen en feriados: ninguna de las 4 sirve (hoy 07/12 es puente); los museos de la Ciudad cierran martes, 25/12 y
-  1/1; El Cuartito cierra los lunes; los paseos gratis ya salieron en 45 días o son postales. Buscar horarios de feriado
-  publicados (mediados de diciembre) y cargarlos como `abreFeriado`.
+- 07/12 noche (dueño: "no quiero que se atrase ningún contenido", YouTube con las 5 primeras, análisis, reels de
+  prueba): turno sin pieza → entra una reserva desde 30 min antes; **YouTube sube las 5 primeras salidas del día**
+  (08:00 a 17:30, en orden, con recuperación); rutina con reglas del análisis (≥2 carruseles por día, gancho con
+  momento concreto) y **1 reel de prueba por día** marcado (hasta hoy salieron 0 de prueba y 20 normales).
+
+- 07/12 noche (dueño: "si algo está mal planificado, reemplazalo; siempre mantener la hora"): `reemplazo.mjs` en
+  cada turno cambia la pieza que no llega a la regla de 4 h por una del banco `content/social/reserva/` (4: 3 duelos y
+  1 anti-plan); la original queda en `content/social/reemplazadas/`. 21:05: 6 h sin publicar; adelantar la de las 22:00 la
+  frenaba la variedad de video (3 listas seguidas): sale a las 22:00. **Pendiente:** reservas para feriados (ninguna valida: museos cierran martes, 25/12 y 1/1;
+  El Cuartito los lunes); buscar a mediados de diciembre los horarios de feriado publicados (`abreFeriado`).
 
 - 07/12 noche: la regla de 4 h frenó 17:30 a 20:30 (2 piezas mal planificadas y 1 error de la regla, ya arreglado:
   se juzga el día del plan y las muestras hasta su cierre). **Subtítulos ALWAYS ON** abajo y bien puntuados (§16);

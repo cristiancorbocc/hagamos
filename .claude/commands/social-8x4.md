@@ -57,6 +57,17 @@ Siempre en las 4 redes (y en Threads como texto con link, automático desde la m
   Después de escribir la cola: `node scripts/social/validate.mjs <fecha> --armonizar` y `node scripts/social/render.mjs <stem>`
   (dibuja placas y la portada oficial `portada.jpg`, que va como cover del reel, primer cuadro del video y miniatura
   de YouTube). Guía: `docs/IDENTIDAD_PERFILES_REDES.md`.
+- **Lo que funciona (análisis del 07/12 noche, revisar el lunes 14/12 con `analyze-learnings.mjs` y `redes-datos`):**
+  los carruseles de placas rinden unas 2,5 veces más vistas que el video en TikTok (293 contra 119 de promedio, n=4
+  contra 8) y tienen el índice más alto en LEARNINGS (1,6, n=8); los ganchos que afirman un momento concreto ("Hoy
+  sábado: 3 planes para esta tarde") son los 3 mejores; las listas y duelos de Remotion sin momento concreto quedaron en
+  0. Mientras no haya más datos: **al menos 2 carruseles por día** (mapa-barrio u otro con `instagram.format`
+  "carousel" y `tiktok.format` "photo"), uno en el turno de 15:30; gancho con momento concreto siempre que la pieza
+  tenga fecha. Muestra chica (cuentas con pocos seguidores): es pista, no ley; el motor 70/20/10 sigue mandando.
+- **Reel de prueba de Instagram, 1 por día** (dueño, 07/12/2026: "probemos"): marcá `"instagram": { "prueba": true }`
+  en UN reel atemporal del día (sin eventos con fecha; nunca el de las 08:00, que habla de hoy). Si no marcás ninguno,
+  el robot usa el de exploración sin eventos. Comparación los lunes en `content/social/reels-prueba.md` (hacen falta 5
+  de cada lado).
 - **Reemplazo en el mismo horario** (dueño, 07/12/2026): si una pieza no llega a la regla de 4 h, el robot pone en su
   lugar una del banco `content/social/reserva/` a la misma hora (playbook §17). Mantené **4 o más reservas** atemporales
   de formatos distintos (foto exacta, sin "hoy/mañana" ni eventos); si el robot avisó que quedan menos, escribí más.
@@ -137,7 +148,7 @@ Siempre en las 4 redes (y en Threads como texto con link, automático desde la m
    saltea ninguno.
 
 ## 4. Límites que hay que saber
-- **YouTube con contexto** (dueño, 07/12/2026): sube la pieza **del día**, la más reciente ya publicada en las otras redes, en 5 turnos (`YT_TURNOS`: 10:30, 12:30, 17:30, 18:30 y 20:30; un turno que falla se recupera en el siguiente). Nunca una pieza de otro día: su texto habla de otro momento ("este finde", "mañana"). Reemplaza el top 5 de ayer del 05/12.
+- **YouTube con contexto** (dueño, 07/12/2026): sube **las 5 primeras salidas del día** (dueño, 07/12 noche; `YT_TURNOS`: 08:00, 10:30, 12:30, 15:30 y 17:30), en orden y ya publicadas en las otras redes; una que se atrasó sale en el turno siguiente y, si alguna no se puede, la más reciente del resto del día, para no quedar con menos de 5. Nunca una pieza de otro día: su texto habla de otro momento ("este finde", "mañana"). Reemplaza el top 5 de ayer del 05/12.
 - **TikTok**: llega a la bandeja; el dueño toca Publicar (hasta que TikTok apruebe la publicación directa).
 
 $ARGUMENTS

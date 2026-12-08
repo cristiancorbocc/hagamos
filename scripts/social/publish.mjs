@@ -534,13 +534,14 @@ async function ytUpload(post, videoFile, token) {
  * Son las 5 de ayer con más interacción en las otras redes (rankForYoutube). */
 export const YT_DAILY = 5;
 export const YT_PICKS = 'content/social/youtube-elegidas.json';
-/** Turnos en que YouTube recibe la pieza del día (dueño, 07/12/2026): 5, los de más público. */
-export const YT_TURNOS = ['10:30', '12:30', '17:30', '18:30', '20:30'];
+/** Turnos en que YouTube recibe la pieza del día: las 5 primeras salidas (dueño, 07/12/2026 noche: "no quiero que
+ * YouTube se quede sin publicar las 5 primeras salidas del día"). */
+export const YT_TURNOS = ['08:00', '10:30', '12:30', '15:30', '17:30'];
 /** Cuántas subidas ya tendrían que haber salido a esta hora (un turno que falló se recupera en el siguiente). */
 export const ytTurnosVencidos = (hora) => YT_TURNOS.filter((t) => hora >= t).length;
 /**
- * La pieza de HOY para YouTube: ya publicada en otra red, con video, sin subir, vigente (regla de 4 h) y la más
- * reciente primero (la del turno). Nunca una de otro día: su texto habla de otro momento ("este finde", "mañana").
+ * La pieza de HOY para YouTube: ya publicada en otra red, con video, sin subir y vigente (regla de 4 h): las de los 5
+ * primeros turnos en orden y, si falta alguna, la más reciente del resto. Nunca una de otro día: su texto habla de otro momento ("este finde", "mañana").
  */
 export function paraYoutubeHoy(date, { stems, readPost, readPub, hasVideo, vigente = () => true }) {
   return (
@@ -548,7 +549,15 @@ export function paraYoutubeHoy(date, { stems, readPost, readPub, hasVideo, vigen
       .filter((st) => st === date || new RegExp(`^${date}-[0-9]+$`).test(st))
       .map((stem) => ({ stem, post: readPost(stem), pub: readPub(stem) ?? {} }))
       .filter(({ stem, post, pub }) => post && post.date === date && !post.borrado && goesToYoutube(post) && hasVideo(stem) && !pub.youtube?.id && Boolean(pub.instagram?.id || pub.facebook?.id || pub.tiktok?.publish_id) && vigente(post))
-      .sort((a, b) => String(b.post.publishAt ?? '').localeCompare(String(a.post.publishAt ?? '')))
+      // Primero las de los turnos de YouTube, en orden (si una se atrasó, sale antes que la siguiente); si alguna de esas
+      // no se puede (no salió o ya no está vigente), la más reciente del resto del día para no quedar con menos de 5.
+      .sort((a, b) => {
+        const ta = YT_TURNOS.includes(a.post.publishAt) ? 0 : 1;
+        const tb = YT_TURNOS.includes(b.post.publishAt) ? 0 : 1;
+        if (ta !== tb) return ta - tb;
+        const orden = String(a.post.publishAt ?? '').localeCompare(String(b.post.publishAt ?? ''));
+        return ta === 0 ? orden : -orden;
+      })
       .map(({ stem }) => ({ stem }))[0] ?? null
   );
 }

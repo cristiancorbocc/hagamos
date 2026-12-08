@@ -2,7 +2,7 @@
 // mantener la hora de publicación."
 import { describe, expect, it } from 'vitest';
 // @ts-expect-error módulo JS de scripts sin tipos
-import { elegirReserva, motivoReemplazo, piezaDeReserva, reservasDisponibles } from '../../scripts/social/reemplazo.mjs';
+import { elegirReserva, motivoReemplazo, piezaDeReserva, reservasDisponibles, turnosVacios } from '../../scripts/social/reemplazo.mjs';
 
 const agenda = [{ id: 'show', title: 'Show', days: ['2026-12-10'], schedule: 'Jueves 10, 20 h' }];
 const original = { date: '2026-12-10', publishAt: '20:30', link: 'https://www.chehagamos.com/agenda/show', sources: ['content/events.json#show'], voz: { bloques: ['¡¿Jueves y en vivo?! Tres shows.'] } };
@@ -28,5 +28,13 @@ describe('reemplazo en el mismo horario', () => {
     const validar = (p: { reemplazo: { reserva: string } }) => (p.reemplazo.reserva === 'a' ? ['repite formato'] : []);
     expect(elegirReserva(original, '2026-12-10-8', { reservas, usadas: [], validar }).reserva.id).toBe('b');
     expect(elegirReserva(original, '2026-12-10-8', { reservas, usadas: [], validar: () => ['x'] })).toBeNull();
+  });
+  it('un turno sin pieza recibe reserva desde 30 min antes y hasta 6 h después (dueño: ningún turno vacío)', () => {
+    const todos = ['2026-12-10-3', '2026-12-10-5', '2026-12-10', '2026-12-10-6', '2026-12-10-2', '2026-12-10-7', '2026-12-10-8', '2026-12-10-4'];
+    expect(turnosVacios('2026-12-10', todos, '12:00')).toEqual([]);
+    expect(turnosVacios('2026-12-10', [], '07:29')).toEqual([]);
+    expect(turnosVacios('2026-12-10', [], '07:30')).toEqual([{ hora: '08:00', stem: '2026-12-10-3' }]);
+    expect(turnosVacios('2026-12-10', ['2026-12-10-3'], '10:15').map((x: { hora: string }) => x.hora)).toEqual(['10:30']);
+    expect(turnosVacios('2026-12-10', [], '14:30').map((x: { hora: string }) => x.hora)).toEqual(['10:30', '12:30']);
   });
 });

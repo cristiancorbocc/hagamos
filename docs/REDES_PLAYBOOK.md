@@ -75,7 +75,7 @@ Formatos de cada publicación, con las mismas placas:
   - **Carrusel** (`instagram.format: "carousel"`, `tiktok.format: "photo"`): junta guardados; ideal para listas ("5 planes del finde").
   - **Video vertical** (`instagram.format: "reel"`, `tiktok.format: "video"`): las placas con zoom suave y fundidos, ~3 s cada una. Llega a más gente nueva; ideal para un lugar o una experiencia.
   - Punto de partida: video 4 días por semana y carrusel 3 (jueves, finde, siempre carrusel). Se ajusta con datos.
-- **YouTube con contexto** (dueño, 07/12/2026): sube la pieza **del día**, la más reciente ya publicada en las otras redes, en 5 turnos (`YT_TURNOS`: 10:30, 12:30, 17:30, 18:30 y 20:30; un turno que falla se recupera en el siguiente). Nunca una pieza de otro día: su texto habla de otro momento ("este finde", "mañana"). Reemplaza el top 5 de ayer del 05/12.
+- **YouTube con contexto** (dueño, 07/12/2026): sube **las 5 primeras salidas del día** (dueño, 07/12 noche; `YT_TURNOS`: 08:00, 10:30, 12:30, 15:30 y 17:30), en orden y ya publicadas en las otras redes; una que se atrasó sale en el turno siguiente y, si alguna no se puede, la más reciente del resto del día, para no quedar con menos de 5. Nunca una pieza de otro día: su texto habla de otro momento ("este finde", "mañana"). Reemplaza el top 5 de ayer del 05/12.
 - El video sale sin música (por API no se pueden usar los audios de moda): el gancho tiene que funcionar en silencio, con texto grande en la primera placa.
 - Jueves: siempre "el finde". **Jueves 17:30: serie fija "El finde en 30 segundos"** (desde el 04/12/2026, #3 del motor de crecimiento): los 3 planes gratis del finde que trae el brief (sección "El finde en 30 segundos"), en video, con cierre y link a `/agenda/este-finde` (UTM `utm_campaign=finde`). Son los mismos que muestra la vista previa de esa página al mandarla por WhatsApp. Se evalúa a los 3 jueves en `postmortem.md`: si no supera el promedio de su red, se cambia. Lunes: "experiencia distinta" o "gratis en la semana". Martes: una en inglés para turistas (/en).
 - **Fase 2**: historias por API y videos con material propio (si el dueño graba).
@@ -258,5 +258,8 @@ Detalle completo en `docs/IDENTIDAD_PERFILES_REDES.md`. Lo mínimo para producir
   lo de una pieza de la cola menos `date`/`publishAt`/`contexto` y un campo `"reserva"` (para qué sirve). Mínimo 4
   disponibles y de formatos distintos (si la anterior es un duelo, un duelo no entra); por debajo, el robot avisa.
   Probalas con `node scripts/social/reemplazo.mjs <fecha> --prueba`.
+- **Turno sin pieza** (la rutina de las 06:00 no la escribió o se atrasó): desde 30 minutos antes del turno entra una
+  reserva igual, con la misma hora (`turnosVacios`). Una pieza que `publish.mjs` ya dio por omitida no se reemplaza
+  (no la reintenta: se gastaría una reserva en vano).
 - Hueco conocido: en feriados (24, 25 y 31/12, 1/1) los bares y pizzerías del banco no tienen apertura confirmada y no
   validan; hace falta una reserva al aire libre o con `"abreFeriado": "<url>"` en cada parada.

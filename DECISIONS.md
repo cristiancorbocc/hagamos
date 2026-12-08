@@ -22,6 +22,10 @@
   publicación." Un turno nunca queda vacío: si la pieza no llega a la regla de 4 h, entra una pieza atemporal del banco
   `content/social/reserva/` (validada para ese turno, sin repetir en 45 días) a la misma hora. La original se guarda en
   `content/social/reemplazadas/`. Detalle en `docs/REDES_PLAYBOOK.md` §17.
+- Mismo día, noche: "No quiero que se atrase ningún contenido" → un turno sin pieza también recibe reserva. "Tampoco
+  quiero que YouTube se quede sin publicar las 5 primeras salidas del día" → `YT_TURNOS` = 08:00, 10:30, 12:30, 15:30
+  y 17:30 (antes 10:30, 12:30, 17:30, 18:30 y 20:30). Análisis: carruseles 2,5 veces más vistas en TikTok → al menos 2
+  por día hasta revisar el 14/12. Reels de prueba: 1 por día, marcado por la rutina.
 
 ## Patrón único de filtros y medición (07/12/2026, dueño: "Sí, avanzá")
 

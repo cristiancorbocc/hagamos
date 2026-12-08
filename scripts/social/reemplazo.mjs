@@ -11,7 +11,7 @@
 import { existsSync, mkdirSync, readFileSync, readdirSync, writeFileSync } from 'node:fs';
 import { contextoTemporal } from './contexto-temporal.mjs';
 import { baEpoch, leerAgenda, vigencia } from './threads.mjs';
-import { queueStems, validatePost } from './validate.mjs';
+import { SLOT_STEM, queueStems, validatePost } from './validate.mjs';
 
 export const RESERVA = 'content/social/reserva';
 export const USADAS = `${RESERVA}/usadas.json`;
@@ -64,6 +64,21 @@ export function elegirReserva(original, stem, { reservas, usadas, validar = vali
   return null;
 }
 
+/** Minutos antes de un turno en que, si su pieza no existe (la rutina no la escribió), entra una reserva. */
+export const AVISO_TURNO_VACIO_MIN = 30;
+
+/**
+ * Turnos de hoy sin pieza en la cola que ya vencieron o vencen en AVISO_TURNO_VACIO_MIN minutos (y no más de 6 h
+ * atrás, lo que publish.mjs todavía recupera). `ahora` = HH:MM de Buenos Aires.
+ */
+export function turnosVacios(dia, existentes, ahora) {
+  const min = (h) => Number(h.slice(0, 2)) * 60 + Number(h.slice(3, 5));
+  return Object.entries(SLOT_STEM)
+    .filter(([hora]) => min(hora) - min(ahora) <= AVISO_TURNO_VACIO_MIN && min(ahora) - min(hora) <= 360)
+    .map(([hora, suf]) => ({ hora, stem: `${dia}${suf}` }))
+    .filter(({ stem }) => !existentes.includes(stem));
+}
+
 export const leerReservas = (dir = RESERVA) =>
   existsSync(dir)
     ? readdirSync(dir)
@@ -80,6 +95,27 @@ if (process.argv[1]?.endsWith('reemplazo.mjs')) {
   const reservas = leerReservas();
   const usadas = leer(USADAS, []);
   const hechos = [];
+  // Turno sin pieza (la rutina no la escribió): entra una reserva igual, para no perder la hora.
+  const ahoraBA = new Date(Date.now() - 3 * 3600e3).toISOString().slice(11, 16);
+  const hoyBA = new Date(Date.now() - 3 * 3600e3).toISOString().slice(0, 10);
+  if (dia === hoyBA) {
+    for (const { hora, stem } of turnosVacios(dia, queueStems(readdirSync(cola), dia), ahoraBA)) {
+      if (yaResuelta(stem)) continue;
+      const vacio = { date: dia, publishAt: hora, voz: { bloques: ['(turno sin pieza: la rutina no la escribió)'] } };
+      const elegido = elegirReserva(vacio, stem, { reservas, usadas });
+      if (!elegido) {
+        console.error(`::error::el turno de las ${hora} (${stem}) no tiene pieza y ninguna reserva valida: escribí más en ${RESERVA}/`);
+        continue;
+      }
+      console.error(`${stem} (${hora}): turno sin pieza → reserva ${elegido.reserva.id}`);
+      if (!prueba) {
+        writeFileSync(`${cola}/${stem}.json`, `${JSON.stringify(elegido.pieza, null, 2)}\n`);
+        usadas.push({ id: elegido.reserva.id, dia, stem });
+        writeFileSync(USADAS, `${JSON.stringify(usadas, null, 2)}\n`);
+      }
+      hechos.push(stem);
+    }
+  }
   for (const stem of queueStems(readdirSync(cola), dia)) {
     const post = leer(`${cola}/${stem}.json`, null);
     if (!post || post.reemplazo || yaResuelta(stem)) continue;

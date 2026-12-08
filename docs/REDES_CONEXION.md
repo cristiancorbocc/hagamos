@@ -197,7 +197,7 @@ node scripts/social/youtube-auth.mjs
 ```
 Pegá el ID y el Secreto cuando los pida. Se abre Google: elegí la cuenta del canal y aceptá. Si dice "Google no verificó esta app", tocá **Configuración avanzada → Ir a Che hagamos**, porque es tu propio proyecto. La llave queda copiada: cargala como secreto `YT_REFRESH_TOKEN`.
 
-**YouTube con contexto** (dueño, 07/12/2026): sube la pieza **del día**, la más reciente ya publicada en las otras redes, en 5 turnos (`YT_TURNOS`: 10:30, 12:30, 17:30, 18:30 y 20:30; un turno que falla se recupera en el siguiente). Nunca una pieza de otro día: su texto habla de otro momento ("este finde", "mañana"). Reemplaza el top 5 de ayer del 05/12.
+**YouTube con contexto** (dueño, 07/12/2026): sube **las 5 primeras salidas del día** (dueño, 07/12 noche; `YT_TURNOS`: 08:00, 10:30, 12:30, 15:30 y 17:30), en orden y ya publicadas en las otras redes; una que se atrasó sale en el turno siguiente y, si alguna no se puede, la más reciente del resto del día, para no quedar con menos de 5. Nunca una pieza de otro día: su texto habla de otro momento ("este finde", "mañana"). Reemplaza el top 5 de ayer del 05/12.
 
 **6. Auditoría de YouTube (solo si hace falta; formulario de 10 minutos, la respuesta tarda días o semanas).** La regla de YouTube es que, sin auditoría, lo subido por API puede quedar **privado y bloqueado**.
 

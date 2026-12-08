@@ -296,24 +296,30 @@ describe('YouTube Shorts', () => {
 });
 
 describe('Fila de YouTube', () => {
-  it('sube la pieza DEL DÍA, la más reciente ya publicada, nunca una de ayer (dueño, 07/12/2026)', () => {
+  it('sube las 5 primeras salidas DEL DÍA en orden y nunca una de ayer (dueño, 07/12/2026)', () => {
     const versus = JSON.parse(readFileSync('content/social/ejemplos/versus.json', 'utf8'));
-    const hora: Record<string, string> = { '2026-12-07': '12:30', '2026-12-07-5': '10:30', '2026-12-07-2': '17:30', '2026-12-06-4': '22:00' };
+    const hora: Record<string, string> = { '2026-12-07': '12:30', '2026-12-07-5': '10:30', '2026-12-07-2': '17:30', '2026-12-07-7': '18:30', '2026-12-06-4': '22:00' };
     const stems = Object.keys(hora);
     const pubs: Record<string, object> = Object.fromEntries(stems.map((st) => [st, { instagram: { id: st } }]));
     const base = { stems, readPost: (st: string) => ({ ...versus, date: st.slice(0, 10), publishAt: hora[st] }), readPub: (st: string) => pubs[st], hasVideo: () => true };
-    expect(paraYoutubeHoy('2026-12-07', base)).toEqual({ stem: '2026-12-07-2' });
-    // Ya subida o sin publicar en otra red: pasa a la siguiente más reciente.
-    pubs['2026-12-07-2'] = { instagram: { id: 'x' }, youtube: { id: 'y' } };
+    // La atrasada de las 10:30 sale antes que las siguientes de los 5 primeros turnos.
+    expect(paraYoutubeHoy('2026-12-07', base)).toEqual({ stem: '2026-12-07-5' });
+    pubs['2026-12-07-5'] = { instagram: { id: 'x' }, youtube: { id: 'y' } };
     expect(paraYoutubeHoy('2026-12-07', base)).toEqual({ stem: '2026-12-07' });
+    pubs['2026-12-07'] = { instagram: { id: 'x' }, youtube: { id: 'y' } };
+    pubs['2026-12-07-2'] = { instagram: { id: 'x' }, youtube: { id: 'y' } };
+    // Sin ninguna de los 5 primeros turnos disponible: la más reciente del resto (para no quedar con menos de 5).
+    expect(paraYoutubeHoy('2026-12-07', base)).toEqual({ stem: '2026-12-07-7' });
     // Si ninguna del día está vigente (regla de 4 h), no sube nada; jamás la de ayer.
     expect(paraYoutubeHoy('2026-12-07', { ...base, vigente: () => false })).toBeNull();
     expect(paraYoutubeHoy('2026-12-08', base)).toBeNull();
   });
   it('5 turnos de YouTube por día; el que falla se recupera en el siguiente', () => {
     expect(YT_TURNOS).toHaveLength(YT_DAILY);
-    expect(ytTurnosVencidos('08:00')).toBe(0);
-    expect(ytTurnosVencidos('12:30')).toBe(2);
+    expect(ytTurnosVencidos('07:59')).toBe(0);
+    expect(ytTurnosVencidos('08:00')).toBe(1);
+    expect(ytTurnosVencidos('12:30')).toBe(3);
+    expect(ytTurnosVencidos('17:30')).toBe(5);
     expect(ytTurnosVencidos('22:00')).toBe(5);
   });
   it('sube a YouTube las 5 de ayer con más interacción en Instagram, Facebook y TikTok', () => {
