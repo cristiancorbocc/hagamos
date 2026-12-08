@@ -1,0 +1,129 @@
+{
+  "date": "2026-12-08",
+  "publishAt": "18:30",
+  "pillar": "Salir",
+  "formatoEditorial": "como-hacer",
+  "motor": {
+    "modo": "exploracion"
+  },
+  "barrio": "San Telmo",
+  "estilo": "papel",
+  "link": "https://www.chehagamos.com/lugares/parque-lezama",
+  "sources": [
+    "src/places/details.ts#parque-lezama",
+    "src/places/details.ts#pasaje-lanin",
+    "src/places/details.ts#parque-de-los-patricios"
+  ],
+  "experimento": {
+    "hipotesis": "Un recorrido del sur en orden y a pie, con el error que te ahorrás, se guarda para el próximo día libre.",
+    "cambio": "\"Cómo Hacerlo Bien\" del sur: Parque Lezama, Pasaje Lanín y Parque de los Patricios, en placas."
+  },
+  "slides": [
+    {
+      "kind": "cover",
+      "title": "El sur en orden, sin apuro",
+      "subtitle": "Lezama, Lanín y Patricios en 3 pasos"
+    },
+    {
+      "kind": "item",
+      "title": "Parque Lezama",
+      "lines": [
+        "Parque histórico en barranca.",
+        "Según la tradición, ahí se fundó la ciudad."
+      ],
+      "grafico": true,
+      "lugar": "parque-lezama",
+      "barrio": "San Telmo"
+    },
+    {
+      "kind": "item",
+      "title": "Pasaje Lanín",
+      "lines": [
+        "Una cuadra entera de mosaicos.",
+        "Gratis y siempre abierta."
+      ],
+      "grafico": true,
+      "lugar": "pasaje-lanin",
+      "barrio": "Barracas",
+      "evitar": "Ir solo a Lanín: es una parada corta"
+    },
+    {
+      "kind": "item",
+      "title": "Parque de los Patricios",
+      "lines": [
+        "Diseñado por Carlos Thays.",
+        "A pasos de la cancha de Huracán."
+      ],
+      "grafico": true,
+      "lugar": "parque-de-los-patricios",
+      "barrio": "Parque Patricios"
+    },
+    {
+      "kind": "closing",
+      "title": "Guardalo para cuando vayas",
+      "subtitle": "Más paseos del sur en chehagamos.com"
+    }
+  ],
+  "instagram": {
+    "format": "carousel",
+    "caption": "El sur en tres pasos, en este orden.\n\n1. Parque Lezama: barranca, árboles enormes y esculturas. Según la tradición, en esa zona se fundó por primera vez la ciudad.\n2. Pasaje Lanín, en Barracas: una cuadra con las fachadas cubiertas de mosaicos de Marino Santa María. Es corta: no vayas solo por eso.\n3. Parque de los Patricios: diseñado por Carlos Thays sobre los antiguos corrales del sur, a pasos de la cancha de Huracán.\n\nGuardalo para cuando vayas. Más paseos en chehagamos.com (link en la bio).\n\n#buenosaires #santelmo #barracas #quehacerenbuenosaires",
+    "alt": [
+      "Portada: El sur en orden, sin apuro.",
+      "Parque Lezama.",
+      "Pasaje Lanín.",
+      "Parque de los Patricios.",
+      "Cierre: Más paseos del sur en chehagamos.com."
+    ]
+  },
+  "tiktok": {
+    "format": "video",
+    "title": "Cómo hacer el sur en orden: Lezama, Lanín y Patricios",
+    "caption": "Parque Lezama, Pasaje Lanín y Parque de los Patricios, en orden. Guardalo para cuando vayas. Más en chehagamos.com #buenosaires #santelmo #barracas #parquepatricios"
+  },
+  "youtube": {
+    "title": "El sur de Buenos Aires en orden: Lezama, Lanín y Patricios #Shorts",
+    "description": "Parque Lezama, el Pasaje Lanín de Barracas y el Parque de los Patricios, en ese orden. Más: https://www.chehagamos.com/lugares/parque-lezama\n\n#buenosaires"
+  },
+  "facebook": {
+    "text": "El sur en orden: el Parque Lezama, el Pasaje Lanín en Barracas (es corto: sumalo, no vayas solo por eso) y el Parque de los Patricios, obra de Carlos Thays. Más: https://www.chehagamos.com/lugares/parque-lezama"
+  },
+  "contexto": {
+    "dia_semana": "martes",
+    "franja": "tarde",
+    "es_feriado": true,
+    "vispera_feriado": false,
+    "finde_largo": true,
+    "finde_xl": true,
+    "dias_libres_restantes": 0,
+    "after_office_ok": false,
+    "clima_caba": null,
+    "mood_calendario": "finde-xl",
+    "angulo": "Último día del finde XL: mañana se vuelve a trabajar. Plan tranquilo, de día y cerca, para cerrar el finde sin trasnochar.",
+    "serie": "finde-en-caba"
+  },
+  "portada": {
+    "familia": "B",
+    "variante": "tipo-papel"
+  },
+  "voz": {
+    "duo": true,
+    "bloques": [
+      "¡El sur tiene su orden! Tres paradas: de Lezama a Patricios.",
+      "Primero, sombra y esculturas en el *Parque Lezama*.",
+      "Después, *Lanín*: la obra de Marino Santa María.",
+      "Y cerrá en *Patricios*, el barrio del Globo."
+    ]
+  },
+  "hilo": {
+    "serie": "finde-en-caba",
+    "nombre": "Finde en CABA",
+    "posicion": 5,
+    "total": 7,
+    "rol": "sigue",
+    "ancla": {
+      "stem": "2026-12-08-2",
+      "publishAt": "17:30",
+      "barrio": "Parque Chas"
+    }
+  }
+}

@@ -1,0 +1,128 @@
+{
+  "date": "2026-12-08",
+  "publishAt": "20:30",
+  "pillar": "Salir",
+  "formatoEditorial": "segun-con-quien",
+  "motor": {
+    "modo": "exploracion"
+  },
+  "barrio": "Palermo",
+  "estilo": "noche",
+  "link": "https://www.chehagamos.com/lugares/rosedal",
+  "sources": [
+    "src/places/details.ts#rosedal",
+    "src/places/details.ts#palermo-soho",
+    "src/places/details.ts#jardin-botanico"
+  ],
+  "experimento": {
+    "hipotesis": "El mismo barrio contado según con quién vas se comparte con esa persona (envíos) más que una lista.",
+    "cambio": "Primer \"Según Con Quién Vas\": Palermo en pareja, con amigos y solo."
+  },
+  "slides": [
+    {
+      "kind": "cover",
+      "title": "Palermo según con quién vas",
+      "subtitle": "Pareja, amigos o solo"
+    },
+    {
+      "kind": "item",
+      "title": "Rosedal",
+      "lines": [
+        "Para ir en pareja.",
+        "Lagos, botes y miles de rosas."
+      ],
+      "grafico": true,
+      "lugar": "rosedal",
+      "barrio": "Palermo"
+    },
+    {
+      "kind": "item",
+      "title": "Plaza Serrano",
+      "lines": [
+        "Para ir con amigos.",
+        "Empedrado, murales y bares."
+      ],
+      "grafico": true,
+      "lugar": "palermo-soho",
+      "barrio": "Palermo"
+    },
+    {
+      "kind": "item",
+      "title": "Jardín Botánico",
+      "lines": [
+        "Para ir solo.",
+        "Senderos a la sombra."
+      ],
+      "grafico": true,
+      "lugar": "jardin-botanico",
+      "barrio": "Palermo"
+    },
+    {
+      "kind": "closing",
+      "title": "Mandáselo a quien va con vos",
+      "subtitle": "Más de Palermo en chehagamos.com"
+    }
+  ],
+  "instagram": {
+    "format": "carousel",
+    "caption": "Palermo, según con quién vas.\n\nEn pareja: el Rosedal, con lagos, botes y miles de rosas.\nCon amigos: Plaza Serrano y Palermo Soho, empedrado, murales y bares.\nSolo: el Jardín Botánico, con senderos a la sombra e invernaderos.\n\nConfirmá días y horarios en la fuente. Mandáselo a quien va con vos. Más en chehagamos.com (link en la bio).\n\n#buenosaires #palermo #quehacerenbuenosaires",
+    "alt": [
+      "Portada: Palermo según con quién vas.",
+      "Rosedal.",
+      "Plaza Serrano.",
+      "Jardín Botánico.",
+      "Cierre: Más de Palermo en chehagamos.com."
+    ]
+  },
+  "tiktok": {
+    "format": "video",
+    "title": "Palermo según con quién vas",
+    "caption": "Rosedal, Plaza Serrano y Jardín Botánico. Mandáselo a quien va con vos. Más en chehagamos.com #buenosaires #palermo"
+  },
+  "youtube": {
+    "title": "Palermo según con quién vas #Shorts",
+    "description": "En pareja, el Rosedal; con amigos, Plaza Serrano; solo, el Jardín Botánico. Más: https://www.chehagamos.com/lugares/rosedal\n\n#buenosaires"
+  },
+  "facebook": {
+    "text": "Palermo según con quién vas: el Rosedal en pareja, Plaza Serrano con amigos y el Jardín Botánico si vas solo. Confirmá días y horarios en la fuente. Más: https://www.chehagamos.com/lugares/rosedal"
+  },
+  "contexto": {
+    "dia_semana": "martes",
+    "franja": "noche",
+    "es_feriado": true,
+    "vispera_feriado": false,
+    "finde_largo": true,
+    "finde_xl": true,
+    "dias_libres_restantes": 0,
+    "after_office_ok": false,
+    "clima_caba": null,
+    "mood_calendario": "finde-xl",
+    "angulo": "Último día del finde XL: mañana se vuelve a trabajar. Plan tranquilo, de día y cerca, para cerrar el finde sin trasnochar.",
+    "serie": "finde-en-caba"
+  },
+  "portada": {
+    "familia": "C",
+    "variante": "contraste-noche"
+  },
+  "voz": {
+    "duo": true,
+    "bloques": [
+      "¿Con quién vas? Palermo tiene un rincón para cada uno.",
+      "De a dos, una vuelta en bote por el *Rosedal*.",
+      "Con la banda, una ronda en *Plaza Serrano*.",
+      "Y si vas solo, un banco a la sombra en el *Botánico*."
+    ]
+  },
+  "hilo": {
+    "serie": "finde-en-caba",
+    "nombre": "Finde en CABA",
+    "posicion": 6,
+    "total": 7,
+    "rol": "sigue",
+    "ancla": {
+      "stem": "2026-12-08-7",
+      "publishAt": "18:30",
+      "barrio": "San Telmo"
+    }
+  }
+}

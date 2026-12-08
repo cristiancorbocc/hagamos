@@ -117,12 +117,12 @@
     "serie": "finde-en-caba",
     "nombre": "Finde en CABA",
     "posicion": 4,
-    "total": 4,
-    "rol": "cierra",
+    "total": 7,
+    "rol": "sigue",
     "ancla": {
-      "stem": "2026-12-08-3",
-      "publishAt": "08:00",
-      "barrio": "San Isidro"
+      "stem": "2026-12-08",
+      "publishAt": "12:30",
+      "barrio": "San Nicolás"
     }
   }
 }

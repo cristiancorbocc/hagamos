@@ -1,0 +1,131 @@
+{
+  "date": "2026-12-08",
+  "publishAt": "22:00",
+  "pillar": "Salir",
+  "formatoEditorial": "clima",
+  "motor": {
+    "modo": "exploracion"
+  },
+  "barrio": "Núñez",
+  "estilo": "naranja",
+  "link": "https://www.chehagamos.com/lugares/reserva-costanera-sur",
+  "sources": [
+    "src/places/details.ts#reserva-costanera-sur",
+    "src/places/details.ts#parque-de-los-ninos",
+    "src/places/details.ts#paseo-de-la-costa-vicente-lopez"
+  ],
+  "experimento": {
+    "hipotesis": "Una pieza de clima escrita como condición (si pasa los 30 °C) sirve toda la semana de calor y se guarda.",
+    "cambio": "Clima como condición: tres lugares con río para los días de más de 30 °C."
+  },
+  "clima": {
+    "tipo": "calor"
+  },
+  "slides": [
+    {
+      "kind": "cover",
+      "title": "Si pasa los 30 °C: tres lugares con río",
+      "subtitle": "Aire, sombra y costa"
+    },
+    {
+      "kind": "item",
+      "title": "Reserva Costanera Sur",
+      "lines": [
+        "Senderos entre lagunas y pastizales.",
+        "A pocas cuadras de los rascacielos."
+      ],
+      "grafico": true,
+      "lugar": "reserva-costanera-sur",
+      "barrio": "Puerto Madero"
+    },
+    {
+      "kind": "item",
+      "title": "Parque de los Niños",
+      "lines": [
+        "Frente al río, con bicisenda.",
+        "En el límite con Vicente López."
+      ],
+      "grafico": true,
+      "lugar": "parque-de-los-ninos",
+      "barrio": "Núñez"
+    },
+    {
+      "kind": "item",
+      "title": "Paseo de la Costa",
+      "lines": [
+        "Kilómetros de costa con faro.",
+        "Para pasar el día al aire libre."
+      ],
+      "grafico": true,
+      "lugar": "paseo-de-la-costa-vicente-lopez",
+      "barrio": "Vicente López"
+    },
+    {
+      "kind": "closing",
+      "title": "Guardalo para el próximo día de calor",
+      "subtitle": "Más planes al aire libre en chehagamos.com"
+    }
+  ],
+  "instagram": {
+    "format": "carousel",
+    "caption": "Si pasa los 30 °C, buscá el río.\n\nReserva Ecológica Costanera Sur: senderos entre lagunas y pastizales, a pocas cuadras de los rascacielos.\nParque de los Niños (Núñez): frente al río, con juegos, bicisenda y paseo costero.\nPaseo de la Costa de Vicente López: kilómetros de costa con muelle, faro y canchas.\n\nLlevá agua y gorra. Guardalo para el próximo día de calor. Más en chehagamos.com (link en la bio).\n\n#buenosaires #calor #quehacerenbuenosaires",
+    "alt": [
+      "Portada: Si pasa los 30 °C: tres lugares con río.",
+      "Reserva Costanera Sur.",
+      "Parque de los Niños.",
+      "Paseo de la Costa.",
+      "Cierre: Más planes al aire libre en chehagamos.com."
+    ]
+  },
+  "tiktok": {
+    "format": "video",
+    "title": "Si pasa los 30 °C: tres lugares con río en Buenos Aires",
+    "caption": "Reserva Costanera Sur, Parque de los Niños y Paseo de la Costa. Guardalo para el próximo día de calor. Más en chehagamos.com #buenosaires #calor"
+  },
+  "youtube": {
+    "title": "Calor en Buenos Aires: 3 lugares con río #Shorts",
+    "description": "Para los días de más de 30 °C: la Reserva Ecológica Costanera Sur, el Parque de los Niños y el Paseo de la Costa de Vicente López. Más: https://www.chehagamos.com/lugares/reserva-costanera-sur\n\n#buenosaires"
+  },
+  "facebook": {
+    "text": "Si pasa los 30 °C, buscá el río: la Reserva Ecológica Costanera Sur, el Parque de los Niños en Núñez y el Paseo de la Costa de Vicente López. Llevá agua y gorra. Más: https://www.chehagamos.com/lugares/reserva-costanera-sur"
+  },
+  "contexto": {
+    "dia_semana": "martes",
+    "franja": "noche",
+    "es_feriado": true,
+    "vispera_feriado": false,
+    "finde_largo": true,
+    "finde_xl": true,
+    "dias_libres_restantes": 0,
+    "after_office_ok": false,
+    "clima_caba": null,
+    "mood_calendario": "finde-xl",
+    "angulo": "Último día del finde XL: mañana se vuelve a trabajar. Plan tranquilo, de día y cerca, para cerrar el finde sin trasnochar.",
+    "serie": "finde-en-caba"
+  },
+  "portada": {
+    "familia": "B",
+    "variante": "tipo-naranja"
+  },
+  "voz": {
+    "duo": true,
+    "bloques": [
+      "¿Treinta grados y sin aire? Tres lugares con río.",
+      "La *Reserva Costanera Sur*, un respiro verde junto al centro.",
+      "El *Parque de los Niños*, para pedalear mirando el agua.",
+      "Y el *Paseo de la Costa*, hasta que baje el sol."
+    ]
+  },
+  "hilo": {
+    "serie": "finde-en-caba",
+    "nombre": "Finde en CABA",
+    "posicion": 7,
+    "total": 7,
+    "rol": "cierra",
+    "ancla": {
+      "stem": "2026-12-08-3",
+      "publishAt": "08:00",
+      "barrio": "San Isidro"
+    }
+  }
+}
