@@ -395,6 +395,28 @@
     "Central Park (22800419364).jpg"
    ]
   },
+  "home-casa": {
+   "queries": [
+    "people playing board game"
+   ],
+   "count": 1,
+   "exclude": [
+    "Family playing games inside a camper van on holiday.jpg"
+   ]
+  },
+  "home-equipos": {
+   "queries": [
+    "Kayaking on the Tigre"
+   ],
+   "count": 1,
+   "exclude": [
+    "Greystone bowling alley (8690512327).jpg",
+    "SLNSW 447159 A group of eighteen men in bowling whites City Bowling Club.jpg",
+    "Alex Puccio - Battle in the Bubble 2010 - Boulder, Colorado.jpg",
+    "Human foosball (38022944426).jpg",
+    "Jeunes jouant au BabyFoot.jpg"
+   ]
+  },
   "hero-rosedal": {
    "queries": [
     "Rosedal de Palermo",

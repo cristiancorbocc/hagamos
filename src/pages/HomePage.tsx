@@ -263,6 +263,23 @@ export function HomePage() {
           </span>
         </Link>
       </div>
+      {/* Colecciones de Ideas a la vista (dueño, 07/12/2026: "no los veo en la home"). */}
+      <div className="home-tiles home-tiles--dos">
+        <Link to="/ideas/en-casa" className="family-banner visit-banner photo-tile" data-ev="explore" data-ev-id="en-casa" data-ev-label="portada">
+          <img src={poolSrc('home-casa', '01')} alt="" width={640} height={400} loading="lazy" decoding="async" />
+          <span className="photo-tile-text">
+            <strong>Planes para hacer en casa</strong>
+            <span>Misterios, juegos, catas a ciegas, cocina y planes con chicos, para no salir y pasarla bien igual.</span>
+          </span>
+        </Link>
+        <Link to="/ideas/equipos" className="family-banner visit-banner photo-tile" data-ev="explore" data-ev-id="equipos" data-ev-label="portada">
+          <img src={poolSrc('home-equipos', '01')} alt="" width={640} height={400} loading="lazy" decoding="async" />
+          <span className="photo-tile-text">
+            <strong>Team building con el equipo</strong>
+            <span>Competir, moverse, crear o festejar con compañeros de trabajo, en la oficina o afuera.</span>
+          </span>
+        </Link>
+      </div>
       <p className="photo-note">
         <a href={PHOTO_CREDITS_HREF}>Fotos: Wikimedia Commons</a>
       </p>

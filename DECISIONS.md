@@ -23,6 +23,9 @@
   Las ideas de casa viven en `src/content/missions_casa_claude.json` y viajan en un trozo de JS aparte
   (`catalogCasa.ts` + `catalogExtra.ts`), cargado antes de montar en paralelo con la agenda: así el JS de entrada
   sigue bajo 150 kB. Ideas nuevas del catálogo van a ese archivo (o a uno nuevo con el mismo mecanismo).
+- Portada (dueño: "no los veo en la home"): dos tarjetas con foto debajo de En familia / De visita / Lugares
+  (`home-tiles--dos`, medidas con `explore` en-casa / equipos). Fotos de Commons miradas una por una: juego de mesa
+  (CC0) y grupo con kayaks en Tigre (CC BY); se descartaron bowling vacío, cadetes militares y una deportista sola.
 
 ## Tanda 11 de diseño: tarjetas, fichas y embudo (07/12/2026, dueño: todo "ok" salvo "Verificado no")
 

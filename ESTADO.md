@@ -42,7 +42,8 @@ Horas de Buenos Aires (UTC−3).
   `cobertura.mjs` avisa en cada turno qué falta de las próximas 24 h (`content/social/cobertura.md`; playbook §19).
 
 - 07/12 noche: **colecciones de Ideas** (`/ideas/en-casa`: 68 ideas, 37 nuevas en `missions_casa_claude.json`, en
-  su propio trozo de JS; `/ideas/equipos`: 46 ideas de team building para todo el año, con lugares verificados) y
+  su propio trozo de JS; `/ideas/equipos`: 46 ideas de team building para todo el año, con lugares verificados;
+  las dos con tarjeta con foto en la portada) y
   **tanda 11 de diseño** (calendario en tarjetas, "Empieza pronto",
   fichas a dos columnas con mini mapa, transición tarjeta → ficha, embudo con `select_content`). Arreglado el deploy
   roto desde 4f77be1 (un test importaba Remotion). Detalle en `DECISIONS.md`.

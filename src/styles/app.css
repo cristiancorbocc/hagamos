@@ -2631,6 +2631,10 @@ h3,
   margin-top: var(--s6);
 }
 
+.home-tiles--dos {
+  margin-top: var(--s3);
+}
+
 .home-tiles .family-banner {
   margin-top: 0;
 }
@@ -2673,6 +2677,9 @@ h3,
 @media (min-width: 1024px) {
   .home-tiles {
     grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+  .home-tiles--dos {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
   }
 }
 
