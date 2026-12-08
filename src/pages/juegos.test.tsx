@@ -4,6 +4,7 @@ import { renderToString } from 'react-dom/server';
 import { matchRoute, RouterProvider } from '../router';
 import { FamosoPorBarrioPage } from './FamosoPorBarrioPage';
 import { JuegosPage } from './JuegosPage';
+import { ExploreTiles } from '../components/ExploreTiles';
 import { MESES, STORAGE_KEY, anio, anotar, famoso, leerPartida, mes, nuevaPartida, type Fase, type Partida } from '../juegos/famosoPorBarrio';
 
 const pagina = () =>
@@ -13,7 +14,7 @@ const pagina = () =>
     </RouterProvider>,
   );
 
-describe('Juegos (escondidos)', () => {
+describe('Juegos', () => {
   beforeEach(() => window.localStorage.clear());
   afterEach(() => {
     cleanup();
@@ -35,6 +36,15 @@ describe('Juegos (escondidos)', () => {
     expect(html).not.toMatch(/ style="/);
     // Antes de cargar el juego los controles del armado están desactivados (un toque se perdería).
     expect(html).toMatch(/<fieldset disabled=""/);
+  });
+
+  it('la portada lleva a /juegos desde "Explorá Buenos Aires", primera baldosa', () => {
+    render(
+      <RouterProvider>
+        <ExploreTiles today="2026-12-08" where="portada" />
+      </RouterProvider>,
+    );
+    expect(screen.getAllByRole('link')[0]!.getAttribute('href')).toBe('/juegos');
   });
 
   it('/juegos tiene una sola opción', () => {

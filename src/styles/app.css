@@ -3357,7 +3357,7 @@ h3,
 }
 @media (min-width: 1024px) {
   .explore-grid {
-    grid-template-columns: repeat(4, minmax(0, 1fr));
+    grid-template-columns: repeat(5, minmax(0, 1fr));
   }
 }
 /* Los títulos de las baldosas de una misma fila, a la misma altura (dueño, 08/12/2026: "todo tiene que estar

@@ -4,13 +4,15 @@ import { placePhotoSrc } from '../places/paths';
 import { Link } from '../router';
 
 /**
- * “Explorá Buenos Aires”: las cuatro herramientas (desde el 05/12/2026, Escapadas en lugar del test, que sigue arriba en la portada) que nadie más tiene, a la vista (dueño, 03/12/2026: “están como
+ * “Explorá Buenos Aires”: las herramientas (Juegos desde el 08/12/2026; desde el 05/12/2026, Escapadas en lugar del test, que sigue arriba en la portada) que nadie más tiene, a la vista (dueño, 03/12/2026: “están como
  * escondidas, el mapa sigo sin encontrarlo”). El mes rota solo: la última semana ya muestra el mes que viene.
  */
 export function ExploreTiles({ today, where, title = 'Explorá Buenos Aires' }: { today: string; where: string; title?: string }) {
   const ym = Number(today.slice(8, 10)) >= 25 ? addDays(`${today.slice(0, 7)}-28`, 7).slice(0, 7) : today.slice(0, 7);
   const month = monthName(ym).split(' ')[0];
   const tiles = [
+    // Juegos, primero mientras es lo nuevo (dueño, 08/12/2026: "no veo la sección juegos en la home").
+    { id: 'juegos', to: '/juegos', img: '/juegos/juegos-baldosa.webp', title: 'Juegos porteños', text: 'Nuevo: Famoso por barrio, para jugar en grupo con una sola pantalla.' },
     { id: 'mapa', to: '/mapa', img: '/mapa/tarjeta.webp', title: 'Todo en el mapa', text: 'Lugares y lo que pasa esta semana, por zona. Tocá un punto y listo.' },
     { id: 'recorridos', to: '/recorridos', img: placePhotoSrc('caminito'), title: 'Recorridos a pie', text: 'Días armados por barrio, parada por parada, para mandar al grupo.' },
     { id: 'escapadas', to: '/escapadas', img: placePhotoSrc('tigre'), title: 'Escapadas', text: 'Pueblos, lagunas y el Delta a menos de 4 horas, para el día o el finde.' },
