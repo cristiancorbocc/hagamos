@@ -1,8 +1,8 @@
-# Cobertura de la cola (2026-12-08 13:24 de Buenos Aires)
+# Cobertura de la cola (2026-12-08 13:55 de Buenos Aires)
 
-> Lo escribe `node scripts/social/cobertura.mjs`. Regla del dueño (07/12/2026): todo turno de las próximas 48 h tiene su pieza lista y validada.
+> Lo escribe `node scripts/social/cobertura.mjs`. Regla del dueño (07/12/2026): todo turno de las próximas 24 h tiene su pieza lista y validada.
 
-**Faltan 5 de 16 turnos.** Escribilos primero, el que sale antes primero:
+**Faltan 5 de 8 turnos.** Escribilos primero, el que sale antes primero:
 
 | Turno | Archivo | Problema |
 |---|---|---|

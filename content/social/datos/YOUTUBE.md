@@ -23,7 +23,7 @@
 |---|---|---|---|
 | placas | 7 | 395 | 1.1 |
 | adivina | 1 (poco) | 307 | 0 |
-| pov | 1 (poco) | 252 | 0 |
+| pov | 1 (poco) | 253 | 0 |
 | remotion-lista | 3 | 122 | 0.3 |
 | paseo | 1 (poco) | 103 | 1 |
 
@@ -31,7 +31,7 @@
 | Valor | n | Vistas prom. | Likes prom. |
 |---|---|---|---|
 | 15 a 25 s | 12 | 295 | 0.8 |
-| menos de 15 s | 1 (poco) | 252 | 0 |
+| menos de 15 s | 1 (poco) | 253 | 0 |
 
 ## Cómo arranca el título
 | Valor | n | Vistas prom. | Likes prom. |
