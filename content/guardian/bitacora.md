@@ -2,6 +2,12 @@
 
 Lo más nuevo arriba. Cada entrada: qué se arregló, qué quedó pendiente y por qué. Lo que necesita al dueño empieza con "👤 Para el dueño:".
 
+## Guardián (2026-12-08) — martes (nube)
+- Reporte del robot (07/12): 744 páginas, 0 problemas; 2 fuentes sin responder (centroculturalrecoleta.org, ERR_SSL_WRONG_VERSION_NUMBER, 2 eventos de la agenda): se miran solo si se repite.
+- `agenda-diaria` volvió a fallar hoy (07:54 UTC) en "Verificar (pruebas y build)": otra vez ortografía de /redes/p/textos (palermo, laboca, guardalo, chacarita, laburo). Sumadas a `.cspell/palabras.txt`; `npm run check` en verde. `events.json` sigue con `fetchedAt` del 04/12 (118 ítems): confirmar mañana que el importador corra.
+- Volátiles: ninguno pasa de 25 días. Martes (alt de fotos nuevas), `qa:visual` y `seguridad --prod` no corridos (sin Chromium/red).
+- 👤 Para el dueño: el importador de agenda lleva 4 días frenado por el control de ortografía de los textos de redes. Conviene que `check-ortografia.mjs` no frene por /redes/p/textos (o que redes sume sus palabras antes de publicar).
+
 
 ## Guardián (2026-12-07) — lunes (nube)
 - Reporte del robot: `latest.json` sigue siendo del 05/12 (no subió uno nuevo a las 6:00); lo de los 429 no se pudo confirmar. Sin cambios en el robot.
