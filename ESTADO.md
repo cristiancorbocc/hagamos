@@ -31,6 +31,7 @@ Horas de Buenos Aires (UTC−3).
 
 ## Cambios recientes (lo último arriba)
 
+- **08/12 · Gastronomía (dueño):** filtro de entrada para comer y beber: ≥4,0★ y ≥100 puntuaciones en Google Maps + ≥2 años + fuente. Plan pilar × sello × especialidad en `docs/PLAN_GASTRONOMIA.md`.
 - 08/12 (dueño): **propuestas de difusión por mail** a diario a las 9 (`docs/PROPUESTAS_DIFUSION.md`): la rutina manda sola los mails (tono corporativo, firma "ClaudiA" con logo; el sitio también dice ClaudiA donde decía Claude); al validarse y publicarse, le manda al remitente el link a su actividad para que confirme y lo invita a mandar más. Primera: Daphnia Press / Galería Nora Fisch (cierre de "Corporum Solidorum", jue 10/12 18 h): la actividad de cierre no figura en ninguna página pública → pedido enviado el 08/12.
 - 08/12, redes (dueño): **12 formatos** (6 nuevos en prueba), tope 2 por formato por día, 6+ distintos por día y 10+
   por semana; **vigencia de 7 días** (`vigencia7.mjs`) y **sello humano** (`sello-humano.mjs`: sin muletillas,
@@ -78,7 +79,7 @@ Horas de Buenos Aires (UTC−3).
 
 ## Pendiente
 
-- 👤 Gastronomía: dos umbrales propuestos el 08/12 (4,0★/100/2 años en `docs/PLAN_GASTRONOMIA.md`; 4,3★/500/10 años en la sesión de River). Falta que el dueño elija uno; ya pasaron el más exigente 15 candidatos (ver DECISIONS, River).
+- 👤 Gastronomía: el dueño eligió 4,0★/100 puntuaciones/2 años (08/12, reemplaza el 4,3★/500/10 años de la sesión de River). Falta crear la clave de Places API (cuota 30/día) como secreto `GOOGLE_PLACES_API_KEY`.
 
 - Mediados de diciembre: reservas de redes para feriados (24, 25 y 31/12, 1/1) con `abreFeriado` de fuentes publicadas.
 - Analytics: 9 dimensiones de evento dadas de alta por el dueño el 07/12 (`content_type`, `when`, `momento`, `where`,

@@ -31,3 +31,7 @@ Checklist completo en `docs/AGENTES.md` → "Al sumar un lugar". Resumen:
 
 Fuentes que sirven: sitio oficial, redes oficiales del lugar, Ciudad de Buenos Aires (Bares Notables), medios
 confiables. Nunca reseñas copiadas ni datos de Google Maps guardados.
+
+**Comer y beber (dueño, 08/12/2026):** solo entra si tiene **≥ 4,0 estrellas y ≥ 100 puntuaciones en Google Maps**,
+≥ 2 años abierto y fuente abierta reciente. El umbral se anota como fecha de chequeo, nunca la nota ni la cantidad.
+Estructura pilar × sello × especialidad y prioridad "joya de barrio" para el porteño: `docs/PLAN_GASTRONOMIA.md`.
