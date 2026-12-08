@@ -345,3 +345,8 @@ Desde ahora:
   Navidad y Año Nuevo;
 - `cobertura.mjs` lista los feriados de los próximos 30 días y avisa si alguno tiene menos de 2 reservas que validan;
 - las reservas viejas no abren con muletillas (sello humano, §22).
+
+## 24. Actividades solo web (08/12/2026, dueño)
+"No lo publiques en redes sociales. Sólo agregalo a la web." Las actividades con `"redes": false` en la agenda (hoy:
+las propuestas que llegan por mail, ver `docs/PROPUESTAS_DIFUSION.md`) no salen en ninguna red. El radar no las
+ofrece y `validate.mjs` frena la pieza que las usa como fuente o las nombra (`soloWebProblems`).

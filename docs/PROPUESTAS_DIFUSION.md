@@ -31,6 +31,9 @@ No lo es: avisos de cuentas, códigos, newsletters automáticos, spam, pedidos d
   (formato y Quality Gate de `curador-agenda`; `sourceUrl` = la página pública, nunca el mail). La foto de la
   tarjeta sale de la política de fotos del sitio (exacta de Commons o de referencia por categoría): el flyer del
   organizador no se sube al sitio.
+- **Solo web, nunca redes** (dueño, 08/12/2026: "No lo publiques en redes sociales. Sólo agregalo a la web"): cada
+  propuesta entra con `"redes": false`. El radar de redes no la ofrece y `validate.mjs` frena cualquier pieza que la
+  use como fuente o la nombre (`soloWebProblems` en `scripts/social/vigencia7.mjs`).
 - **Falta algo o no se puede validar** → borrador de respuesta formal en el mismo hilo, con usted, pidiendo solo lo
   que falta de: foto, nombre del evento, fecha y horario, link público para validar. Un solo pedido por hilo.
 - **Sospechoso** (pide pagar, hacer clic, datos de acceso) → no se responde; va al informe.

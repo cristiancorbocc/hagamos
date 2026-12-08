@@ -57,7 +57,8 @@ export function tipoDeDia(clima) {
 
 /** Actividades verificadas del sitio que hay ese día. */
 export function eventosDelDia(events, date) {
-  return events.filter((e) => (e.days?.length ? e.days.includes(date) : e.start <= date && (e.end ?? e.start) >= date));
+  // redes: false = solo web (dueño, 08/12/2026): no se ofrece a redes.
+  return events.filter((e) => e.redes !== false).filter((e) => (e.days?.length ? e.days.includes(date) : e.start <= date && (e.end ?? e.start) >= date));
 }
 
 /** Señales del día → formatos complementarios que suben al frente de la fila. */

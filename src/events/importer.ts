@@ -39,6 +39,8 @@ export interface AgendaEvent {
   recurring?: boolean;
   /** Días de la semana con función (0 = domingo), si la fuente los indica. */
   weekdays?: number[];
+  /** false = solo web: no se publica en redes (dueño, 08/12/2026; p. ej. propuestas que llegan por mail). */
+  redes?: false;
 }
 
 export interface RawTurismoItem {

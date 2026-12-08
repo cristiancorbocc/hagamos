@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest';
 // @ts-expect-error módulo JS de scripts sin tipos
-import { fechasDelTexto, vigencia7Problems } from '../../scripts/social/vigencia7.mjs';
+import { fechasDelTexto, soloWebProblems, vigencia7Problems } from '../../scripts/social/vigencia7.mjs';
 // @ts-expect-error módulo JS de scripts sin tipos
 import { variedadDiaProblems } from '../../scripts/social/formatos-editoriales.mjs';
 
@@ -30,6 +30,21 @@ describe('Vigencia de 7 días (dueño, 08/12/2026)', () => {
   it('rige desde la próxima publicación al pedido (08/12 15:30), no antes', () => {
     expect(vigencia7Problems({ ...pieza('Hoy sábado'), date: '2026-12-08', publishAt: '12:30' })).toEqual([]);
     expect(vigencia7Problems({ ...pieza('Hoy sábado'), date: '2026-12-08', publishAt: '15:30' })).not.toEqual([]);
+  });
+});
+
+describe('Solo web (dueño, 08/12/2026)', () => {
+  const agenda = [
+    { id: 'solo', title: 'Corporum Solidorum: cierre', redes: false, days: ['2026-12-20'] },
+    { id: 'libre', title: 'Feria de diseño', days: ['2026-12-20'] },
+  ];
+  it('frena la pieza que usa o nombra una actividad con redes: false', () => {
+    expect(soloWebProblems(pieza('3 planes', { sources: ['content/curated-events.json#solo'] }), { agenda }).join(' ')).toMatch(/solo web/);
+    expect(soloWebProblems(pieza('Corporum Solidorum en San Telmo'), { agenda }).join(' ')).toMatch(/solo web/);
+  });
+  it('deja pasar el resto', () => {
+    expect(soloWebProblems(pieza('3 planes', { sources: ['content/curated-events.json#libre'] }), { agenda })).toEqual([]);
+    expect(soloWebProblems(pieza('Feria de diseño en Palermo'), { agenda })).toEqual([]);
   });
 });
 

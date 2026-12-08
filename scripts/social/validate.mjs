@@ -9,7 +9,7 @@ import { formatoCreativoProblems } from './formatos-creativos.mjs';
 import { estructuraProblems } from './variedad.mjs';
 import { EDITORIAL_DESDE, formatoEditorialProblems, motorProblems, rotacionProblems, variedadDiaProblems } from './formatos-editoriales.mjs';
 import { selloHumanoProblems } from './sello-humano.mjs';
-import { vigencia7Problems } from './vigencia7.mjs';
+import { soloWebProblems, vigencia7Problems } from './vigencia7.mjs';
 import { postalesProblems } from './anti-turista.mjs';
 import { GOLPE_DESDE, vozRespiradaProblems } from './voz.mjs';
 import { vozElegidaProblems } from './voz-evolutiva.mjs';
@@ -104,6 +104,8 @@ export function validatePost(p, ctx = {}) {
   if (p.threads && !p.threads.skip && /^https:\/\/www\.chehagamos\.com\//.test(p.link ?? '')) e.push(...threadsProblems(threadsText(p)).map((x) => `threads: ${x}`));
   // X (07/12/2026): texto propio opcional ("x": { text | gancho | cierre | skip }); si no, se arma solo.
   if (p.x && !p.x.skip && /^https:\/\/www\.chehagamos\.com\//.test(p.link ?? '')) e.push(...xProblems(xText(p, xLinkMode()), xLinkMode()).map((x) => `x: ${x}`));
+  // Solo web (dueño, 08/12/2026): las actividades con redes: false no salen en ninguna red.
+  e.push(...soloWebProblems(p, { agenda: ctx.agenda ?? (agendaCache ??= leerAgenda()) }));
   // Contexto calendario y realidad porteña (dueño, 06/12/2026): nada de after office un domingo ni feriado, ni "mañana
   // se labura" en víspera de feriado, lugares que abran el feriado y nada al aire libre con lluvia a esa hora. Revisa
   // placas, video, voz y los copys de las cinco redes (Threads incluido, aunque lo arme el robot).

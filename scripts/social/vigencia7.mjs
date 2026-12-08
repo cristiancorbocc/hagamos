@@ -54,6 +54,26 @@ export function fechasDelTexto(texto, fecha) {
   return out;
 }
 
+/**
+ * Actividades "solo web" (dueño, 08/12/2026: "No lo publiques en redes sociales. Sólo agregalo a la web"): las que
+ * tienen `redes: false` en la agenda (p. ej. propuestas que llegan por mail) no salen en ninguna red, ni como fuente
+ * de la pieza ni nombradas en sus textos. Rige siempre, sin fecha de inicio.
+ */
+export function soloWebProblems(post, { agenda = [] } = {}) {
+  const e = [];
+  const soloWeb = agenda.filter((ev) => ev && ev.redes === false);
+  if (!soloWeb.length) return e;
+  const ids = new Set((post.sources ?? []).map((x) => String(x).split('#')[1]).filter(Boolean));
+  if (/^https:\/\//.test(post.link ?? '')) for (const ev of eventosDelPost(post, soloWeb)) if (!ev.faltante) ids.add(ev.id);
+  const texto = textosDe(post).toLowerCase();
+  for (const ev of soloWeb) {
+    const clave = (ev.title ?? '').split(':')[0].trim().toLowerCase();
+    if (ids.has(ev.id) || (clave.length >= 8 && texto.includes(clave)))
+      e.push(`solo web: "${ev.title}" está marcada redes: false (dueño, 08/12/2026); va en la web, no en redes`);
+  }
+  return e;
+}
+
 /** Problemas de vigencia de una pieza (vacío = le sirve a quien la vea hasta 7 días después). */
 export function vigencia7Problems(post, { agenda = [] } = {}) {
   if (!rigeDesde(post, VIGENCIA7_DESDE)) return [];
