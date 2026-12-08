@@ -24,7 +24,7 @@ Horas de Buenos Aires (UTC−3).
 | 09:00 | Mejora diaria: lugares (todas las categorías, todos los barrios), fotos, revisión de diseño UX/UI, blog, 3 propuestas | Rutina nube `trig_01N918exM2aYCrsZiMxYGNNM` | `DECISIONS.md`, `context/product-roadmap-log.md` |
 | 10:00 diario | Analista SEO/GEO: auditoría técnica (`check-seo.mjs --reporte`), quick wins, `/planes`, GEO; mejora y publica solo | Rutina nube `trig_0198rWHC3DmnDLxdpXJL9WSo` | `content/seo/prioridades.md`, `content/seo/auditoria.md` |
 | Cada build (mín. 03:30 diario) | Landings `/planes/<barrio>-<intención>` (4+ planes), fecha real en hoy/finde/gratis, `llms.txt`, sitemap | `agenda-diaria.yml` (publica aunque no haya cambios) | `dist/` |
-| 11:30 y 23:30 | **Orquestador / COO**: parte con semáforo (`scripts/orquestador.mjs`), despacha y verifica, control de calidad del día, una mejora medible, 👤 para el dueño | Rutinas nube (ver `docs/AGENTES.md`) | `content/orquestador/` |
+| 11:30 y 23:30 | **Orquestador / COO**: parte con semáforo (`scripts/orquestador.mjs`), despacha y verifica, control de calidad del día, una mejora medible, 👤 para el dueño | Rutinas nube `trig_01QtiEXT7aiEsLT9WwvieiR6` y `trig_01KdVxuxq7giM4YksDwSk6fT` | `content/orquestador/` |
 | 10:30 | Avisar a buscadores (IndexNow) | Actions `buscadores.yml` | — |
 | 08:00, 10:30, 12:30, 15:30, 17:30, 18:30, 20:30, 22:00 | Publicar en IG, FB, TikTok, YouTube y Threads (Threads: texto + link, solo la pieza de su turno) | Actions `redes.yml` (cron + Worker `infra/reloj-redes`) | `content/social/publicado/`, `datos/` |
 | Lunes 18:00 | Segunda pasada de la agenda (Turismo BA publica su semana tarde) | Actions `agenda-diaria.yml` | `content/events.json` |
@@ -37,9 +37,17 @@ Horas de Buenos Aires (UTC−3).
   a todos los agentes y robots, despacha cada problema a su responsable y verifica, mira una cosa a fondo por día, empuja
   una mejora medible (`content/orquestador/mejoras.md`) y le deja al dueño máximo 3 "👤 Che, falta X" con propuesta
   (`pendientes-dueno.md`). Parte: `node scripts/orquestador.mjs` → `content/orquestador/parte.md`. GA4 suma `traffic`:
-  Google, Bing, IAs, redes y directo, 7 días contra los 7 anteriores, con rebote y permanencia. Primer parte (08/12
-  16:23): 🔴 importador de agenda sin publicar desde el 04/12, turno de redes de las 15:30 sin salir (ya arreglado, abajo), 12:30
-  salió 3 h tarde, informe de datos de redes de 34 h, `visual.json` sin generarse, curadores sin bitácora desde el 04 y 06/12.
+  Google, Bing, IAs, redes y directo, 7 días contra los 7 anteriores, con rebote y permanencia. Rutinas: `trig_01QtiEXT7aiEsLT9WwvieiR6` (11:30, Opus) y
+  `trig_01KdVxuxq7giM4YksDwSk6fT` (23:30, Sonnet). Primera corrida (08/12 17:15, `content/orquestador/bitacora.md`):
+  agenda destrabada (frenada del 05 al 08/12 por `cola.test.ts` sobre piezas ya publicadas; importador corrido),
+  `qa-visual.mjs` arreglado para producción (no generaba `visual.json`), informe de redes despachado y `social-8x4.md`
+  vuelve a llamar a `redes-datos`.
+- 08/12 (dueño: "¿por qué no salió lo de las 15:30?"): **el turno de las 15:30 no salió en ninguna red**. Las 5
+  piezas escritas a mano para el feriado (15:30, 17:30, 18:30, 20:30, 22:00) se subieron sin placas (faltó
+  `render.mjs`); el video de las 15:30 no se pudo armar y, como ese paso cortaba todo el turno, no se publicó nada
+  (dos corridas fallidas, 15:28 y 15:42). Arreglado: placas dibujadas y revisadas (podio con 03-02-01 vía `"numero"` en
+  la placa; "30 °C" sin cortar). Blindaje: el robot dibuja solo las placas que faltan (`cobertura.mjs --sin-placas` +
+  paso nuevo en `redes.yml`), la cobertura ya no da OK a una pieza sin placas y un video roto no frena a los demás.
 - 08/12 (dueño: "en tiempo y en forma, sin retrasos"): **auditoría de redes** (`docs/AUDITORIA_REDES_PUBLICACION.md`).
   Las 15:30 no salió (5 piezas sin placas rompieron el video y el paso cortaba el turno) y las 08:00 salía 6-15 min
   tarde (armaba los 8 videos antes de publicar). Ahora: el robot dibuja placas que falten, arma solo el video del turno,
@@ -148,7 +156,7 @@ Horas de Buenos Aires (UTC−3).
 
 ## Próximos pasos
 
-0. El orquestador atiende los rojos de su primer parte (agenda frenada, turno 15:30, informe de redes, `visual.json`).
+0. 09/12 11:30: el orquestador verifica agenda en verde, `visual.json`, informe de redes y `traffic` en GA4.
 1. 09/12 en adelante: en GA, `blog_cta` (arriba contra final) y el test (cuántos llegan al resultado) con la medición
    ya limpia; comparar las sesiones desde Argentina contra la semana anterior.
 2. SEO: páginas de Navidad, Año Nuevo y findes de enero listas con días de anticipación (lo que hoy trae Google).

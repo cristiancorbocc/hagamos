@@ -176,3 +176,8 @@ Sitio destino: retienen mejor `/arma-tu-salida` y el recorrido de Puerto Madero 
 - **Sin pieza: los 5 turnos de hoy martes 08/12 (15:30, 17:30, 18:30, 20:30, 22:00).** Hoy es feriado: `validate.mjs` solo deja parques, paseos y miradores gratis (o paradas con `abreFeriado` y fuente), y ya salieron o están bloqueados por la regla de 45 días de fotos Saavedra, Barrancas, Avellaneda, Rosedal, Jardín Botánico, Floralis y Centenario. Los foco (zoom/historia) piden 4 fotos distintas del lugar y los paseos del sitio tienen una sola. No se forzó ninguna pieza.
 - Hueco para el dueño o el curador: reservas al aire libre y fotos distintas para feriados (24, 25 y 31/12, 1/1); playbook §17 ya lo marca.
 - Faltan los turnos 10/12 a partir de las 15:30 (rutina de las 06:00 del 09/12).
+
+**redes-datos (2026-12-08, martes):** 3 hallazgos con número, todo exploración.
+- Piezas del 06/12: "6/12: 6 planes gratis" ganó en las 3 redes (IG 113 +29 %, TikTok 211 +22 %, YouTube 292 +73 %); "Domingo de museos" perdió en las 3 (IG 58 -34 %, TikTok 86 -50 %, YouTube 110 -35 %). Decisión: repetir plan gratis con fecha/número a las 15:30; no repetir museos ni cafés.
+- 08:00 promedia 86 vistas en TikTok (-51 %, n=1) y las dos últimas del turno rindieron 86 y 35: probar el gancho de pérdida y decidir a las 48 h.
+- Sitio: `byNetworkArgentina` trae 1 sesión de Threads y 0 del resto; el sitio recibe 3 de 166 sesiones argentinas desde redes (2 %). No se puede decir qué pieza trae gente (links sin utm).

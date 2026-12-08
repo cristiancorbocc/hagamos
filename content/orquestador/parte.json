@@ -1,7 +1,7 @@
 {
-  "generadoEn": "2026-12-08T19:45:55.287Z",
+  "generadoEn": "2026-12-08T20:10:43.393Z",
   "fecha": "2026-12-08",
-  "hora": "16:45",
+  "hora": "17:10",
   "general": "🔴",
   "senales": [
     {
@@ -17,16 +17,16 @@
       "area": "Contenido",
       "nombre": "Curador de la agenda (01:00)",
       "arregla": "curador-agenda",
-      "estado": "🟡",
-      "nota": "corre, pero la bitácora quedó en 2026-12-04"
+      "estado": "🟢",
+      "nota": "al día"
     },
     {
       "id": "curador-escapadas",
       "area": "Contenido",
       "nombre": "Curador de Escapadas (01:00)",
       "arregla": "curador-escapadas",
-      "estado": "🟡",
-      "nota": "corre, pero la bitácora quedó en 2026-12-06"
+      "estado": "🟢",
+      "nota": "al día"
     },
     {
       "id": "mejora-diaria",
@@ -132,7 +132,7 @@
   },
   "produccion": {
     "estado": "🟢",
-    "nota": "www.chehagamos.com responde (6 páginas clave, la más lenta 492 ms)"
+    "nota": "www.chehagamos.com responde (6 páginas clave, la más lenta 277 ms)"
   },
   "kpi": {
     "estado": "🟡",
@@ -164,7 +164,7 @@
     ]
   },
   "pedidos": [
-    "No abrieron:** entradas.cckonex.org (fichas 403), atrapalo.com (pide JavaScript, error), lastrastienda.com, teatroflores.com.ar, cck.gob.ar, teatrosanmartin.com.ar, hipodromodepalermo.bet.ar (no resuelven DNS en la nube), estadioobras.com.ar y feriademataderos.com.ar (503), buenosaires.gob.ar/navidad-en-la-ciudad (404), linda.buenosaires.gob.ar/eventos/<slug> (los slugs adivinados dan 404). 👤 Para el dueño: habilitar en el entorno de la nube los dominios lastrastienda.com, teatroflores.com.ar, hipodromodepalermo.bet.ar y cck.gob.ar (docs/AGENTES.md). _(content/agenda/bitacora.md)_",
+    "👤 Para el dueño: habilitar entradas.cckonex.org y buenosaires.gob.ar/usinadelarte en la red del entorno (docs/AGENTES.md). _(content/agenda/bitacora.md)_",
     "👤 Para el dueño: el importador de agenda lleva 4 días frenado por el control de ortografía de los textos de redes. Conviene que `check-ortografia.mjs` no frene por /redes/p/textos (o que redes sume sus palabras antes de publicar). _(content/guardian/bitacora.md)_",
     "👤 Para el dueño: el robot de las 6:00 sigue sin dejar `visual.json`; conviene revisar ese workflow. _(content/ux/bitacora.md)_"
   ],

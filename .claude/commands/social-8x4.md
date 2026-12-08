@@ -40,6 +40,10 @@ Siempre en las 4 redes (y en Threads como texto con link, automático desde la m
 - **Primero lo que falta en las próximas 24 h:** `node scripts/social/cobertura.mjs` (también lo corre el robot en cada
   turno y lo deja en `content/social/cobertura.md`). Si marca turnos de hoy o de mañana sin pieza o que no validan,
   esos van antes que nada.
+- **Datos primero, en la corrida de las 06:00** (orquestador, 08/12/2026: desde el cambio a 24 h el informe dejó de
+  escribirse): antes de escribir la primera pieza, llamá a `redes-datos` (herramienta Agent) para que deje
+  `content/social/datos/informe.md` con fecha de hoy; las piezas de mañana se deciden con ese informe. El parte del
+  orquestador marca rojo si el informe tiene más de 30 h.
 - Nunca se pisa una pieza que ya está en la cola o que ya salió; la de las 14:00 solo completa lo que falta.
 - Lo que depende del momento (clima, agenda del día) se escribe igual con un día de anticipación: usá
   `seleccionar.mjs <mañana>` y la agenda verificada de esa fecha; la regla de 4 h y el contexto calendario los simula

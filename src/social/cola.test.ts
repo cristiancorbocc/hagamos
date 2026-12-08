@@ -28,11 +28,18 @@ function linkExists(url: string): boolean {
   return true;
 }
 
+// Lo que ya salió (o es de un día pasado) se controla en su forma, pero no que su actividad siga en la agenda: el
+// Quality Gate saca a diario lo terminado y eso no es un error de la pieza. Antes, ese chequeo sobre piezas viejas
+// frenó el robot de la agenda del 05 al 08/12/2026 (lo encontró el orquestador). Lo que todavía no salió, sí.
+const hoyBA = new Date(Date.now() - 3 * 3600e3).toISOString().slice(0, 10);
+const yaSalio = (f: string) => f.slice(0, 10) < hoyBA || existsSync(`content/social/publicado/${f}`);
+
 describe('cola de redes', () => {
   it.each(files)('%s pasa el control', (f) => {
     const post = JSON.parse(readFileSync(`${DIR}/${f}`, 'utf8'));
     expect(post.date).toBe(f.slice(0, 10));
     expect(validatePost(post)).toEqual([]);
+    if (yaSalio(f)) return;
     expect(linkExists(post.link), post.link).toBe(true);
     for (const s of post.slides) if (s.photo) expect(existsSync(`public${s.photo}`), s.photo).toBe(true);
     for (const src of post.sources as string[]) {

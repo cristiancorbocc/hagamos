@@ -10,7 +10,7 @@
 /* global document, window, axe -- partes que corren dentro del navegador (page.evaluate) */
 import { spawn } from 'node:child_process';
 import { createServer } from 'node:net';
-import { mkdirSync, readFileSync, readdirSync, writeFileSync } from 'node:fs';
+import { existsSync, mkdirSync, readFileSync, readdirSync, writeFileSync } from 'node:fs';
 import { createRequire } from 'node:module';
 import { chromium } from 'playwright';
 
@@ -29,8 +29,10 @@ const PORT = await new Promise((resolve, reject) => {
 
 /** Páginas clave: una de cada plantilla (si cambia una plantilla, se ve acá). */
 function pages() {
+  // En producción (QA_BASE, robot de las 06:00) no hay dist/: sin esto el script se caía antes de escribir
+  // reporte.json y content/guardian/visual.json nunca se generó (lo encontró el orquestador, 08/12/2026).
   const firstHtml = (dir, skip = /^$/) =>
-    readdirSync(`dist/${dir}`)
+    (existsSync(`dist/${dir}`) ? readdirSync(`dist/${dir}`) : [])
       .filter((f) => f.endsWith('.html') && !skip.test(f))
       .sort()[0]
       ?.replace(/\.html$/, '');
@@ -97,7 +99,9 @@ async function main() {
   try {
     for (const vp of VIEWPORTS) {
       for (const scheme of SCHEMES) {
-        const ctx = await browser.newContext({ viewport: { width: vp.width, height: vp.height }, isMobile: vp.isMobile, hasTouch: vp.hasTouch, deviceScaleFactor: vp.deviceScaleFactor, colorScheme: scheme, locale: 'es-AR', timezoneId: 'America/Argentina/Buenos_Aires' });
+        const ctx = await browser.newContext({ viewport: { width: vp.width, height: vp.height }, isMobile: vp.isMobile, hasTouch: vp.hasTouch, deviceScaleFactor: vp.deviceScaleFactor, colorScheme: scheme, locale: 'es-AR', timezoneId: 'America/Argentina/Buenos_Aires',
+          // Solo el navegador de pruebas: la CSP de producción (bien) frena el axe que inyectamos para medir accesibilidad.
+          bypassCSP: Boolean(base) });
         // Sin mapas de afuera ni analítica en la revisión: más rápida y sin depender de terceros.
         await ctx.route(/tile\.openstreetmap\.org|googletagmanager|google-analytics/, (r) => r.abort());
         const dir = `${OUT}/${vp.name}-${scheme === 'dark' ? 'oscuro' : 'claro'}`;

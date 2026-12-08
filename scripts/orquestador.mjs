@@ -77,6 +77,27 @@ try {
 } catch (e) {
   cobertura = { estado: ROJO, nota: `no se pudo revisar la cola (${e.message.slice(0, 120)})` };
 }
+// Piezas que todavía no salieron y apuntan a una actividad que ya no está en la agenda (el Quality Gate saca lo
+// terminado a diario): frenan el robot de la agenda (src/social/cola.test.ts) y llevarían a una página que no existe.
+{
+  const ids = new Set(
+    ['content/events.json', 'content/curated-events.json'].flatMap((f) => {
+      const j = leerJson(f);
+      return (Array.isArray(j) ? j : (j?.events ?? [])).map((e) => e.id);
+    }),
+  );
+  const huerfanas = [];
+  for (const f of existsSync('content/social/cola') ? readdirSync('content/social/cola') : []) {
+    if (!f.endsWith('.json') || f.slice(0, 10) < hoy || existsSync(`content/social/publicado/${f}`)) continue;
+    const p = leerJson(`content/social/cola/${f}`);
+    const malas = (p?.sources ?? []).filter((s) => /^content\/(curated-)?events\.json#/.test(s) && !ids.has(s.split('#')[1]));
+    if (malas.length) huerfanas.push(`cola/${f} → ${malas.map((s) => s.split('#')[1]).join(', ')}`);
+  }
+  if (huerfanas.length) {
+    cobertura.estado = ROJO;
+    cobertura.nota += ` Piezas que apuntan a actividades que ya no están en la agenda (cambiarlas): ${huerfanas.join('; ')}.`;
+  }
+}
 
 // 3) Producción
 let produccion = { estado: VERDE, nota: 'sin revisar (--sin-red)' };

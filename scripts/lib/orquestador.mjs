@@ -31,15 +31,32 @@ export const SENALES = [
   { id: 'redes-cola', area: 'Redes', nombre: 'Rutina de redes (cola del día siguiente)', rutas: ['content/social/cola'], horas: 30, arregla: 'social-media-manager' },
 ];
 
-/** Primera fecha que aparece en el primer encabezado "## " de una bitácora (dd/mm/aaaa o aaaa-mm-dd) → 'aaaa-mm-dd'. */
-export function fechaBitacora(texto = '') {
-  const h = texto.split('\n').find((l) => /^##\s/.test(l));
-  if (!h) return null;
-  const iso = /(\d{4})-(\d{2})-(\d{2})/.exec(h);
+const fechaDe = (linea) => {
+  const iso = /(\d{4})-(\d{2})-(\d{2})/.exec(linea);
   if (iso) return `${iso[1]}-${iso[2]}-${iso[3]}`;
-  const dmy = /(\d{1,2})\/(\d{1,2})\/(\d{4})/.exec(h);
+  const dmy = /(\d{1,2})\/(\d{1,2})\/(\d{4})/.exec(linea);
   return dmy ? `${dmy[3]}-${dmy[2].padStart(2, '0')}-${dmy[1].padStart(2, '0')}` : null;
+};
+
+/**
+ * Entrada más reciente de una bitácora: el encabezado "## " con la fecha más nueva (dd/mm/aaaa o aaaa-mm-dd), esté
+ * arriba o abajo (los curadores agregan al final; el resto, arriba). → { fecha, lineas } o null.
+ */
+export function ultimaEntrada(texto = '') {
+  const lineas = texto.split('\n');
+  let mejor = null;
+  lineas.forEach((l, i) => {
+    if (!/^##\s/.test(l)) return;
+    const fecha = fechaDe(l);
+    if (fecha && (!mejor || fecha > mejor.fecha)) mejor = { fecha, desde: i };
+  });
+  if (!mejor) return null;
+  const hasta = lineas.findIndex((l, i) => i > mejor.desde && /^##\s/.test(l));
+  return { fecha: mejor.fecha, lineas: lineas.slice(mejor.desde + 1, hasta < 0 ? undefined : hasta) };
 }
+
+/** Fecha de la entrada más reciente de una bitácora → 'aaaa-mm-dd'. */
+export const fechaBitacora = (texto = '') => ultimaEntrada(texto)?.fecha ?? null;
 
 const diasEntre = (a, b) => Math.round((Date.parse(`${b}T12:00:00Z`) - Date.parse(`${a}T12:00:00Z`)) / 864e5);
 
@@ -173,19 +190,14 @@ export function evaluarGuardian(g) {
 }
 
 /**
- * Líneas "👤" de la última entrada de cada bitácora (del primer "## " al siguiente): lo que hoy necesita al dueño.
+ * Líneas "👤" de la entrada más reciente de cada bitácora: lo que hoy necesita al dueño.
  * Las entradas viejas ya las vio el parte de su día; las explicaciones de la convención (con comillas) no cuentan.
  */
 export function pedidosAlDueno(textos) {
   const out = [];
-  for (const [archivo, texto] of Object.entries(textos)) {
-    const lineas = texto.split('\n');
-    const desde = lineas.findIndex((l) => /^##\s/.test(l));
-    if (desde < 0) continue;
-    const hasta = lineas.findIndex((l, i) => i > desde && /^##\s/.test(l));
-    for (const l of lineas.slice(desde + 1, hasta < 0 ? undefined : hasta))
+  for (const [archivo, texto] of Object.entries(textos))
+    for (const l of ultimaEntrada(texto)?.lineas ?? [])
       if (l.includes('👤') && !/["“]👤/.test(l)) out.push(`${l.replace(/^[\s>*-]+/, '').trim()} _(${archivo})_`);
-  }
   return [...new Set(out)];
 }
 

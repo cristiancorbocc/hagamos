@@ -39,3 +39,8 @@ Qué funcionó, qué no y qué cambiamos (con números). Lo actualiza el Social 
 - Facebook: 0 interacciones en las 13 publicaciones; no hay ganador y el promedio no sirve de vara. Cambio de hoy: primera línea con plan, día y barrio, y una pregunta simple de cierre ("¿Con quién vas?"); medir contra 0.
 
 - 07/12/2026 (redes-datos): en TikTok el carrusel promedia 293 vistas y 4,0 likes (n=4) contra 119 y 0,6 del video (n=8). Pista, no ley: cruce aproximado por hora y cuentas de 8 seguidores.
+
+## 2026-12-08 (redes-datos, exploración, n=1 por tema)
+- "6/12: 6 planes gratis para hoy" (15:30) ganó en las 3 redes: IG 113 vistas (+29 %), TikTok 211 (+22 %), YouTube 292 (+73 %). "Domingo de museos: 3 casas" perdió en las 3 (58, 86 y 110; -34 %, -50 %, -35 %).
+- POV de escapadas (18:30): IG 144 vistas y 4 interacciones (+64 %).
+- El 08:00 promedia 86 vistas en TikTok (-51 %, n=1). Las redes traen 2 % de las sesiones argentinas del sitio (3 de 166).

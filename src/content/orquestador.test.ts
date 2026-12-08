@@ -39,6 +39,8 @@ describe('parte del orquestador', () => {
     expect(fechaBitacora('# B\n\n## Guardián UX (08/12/2026) · agenda')).toBe('2026-12-08');
     expect(fechaBitacora('# B\n## 2026-12-04 — rutina')).toBe('2026-12-04');
     expect(fechaBitacora('# B sin entradas')).toBeNull();
+    // Los curadores agregan al final: manda la fecha más nueva, no la primera.
+    expect(fechaBitacora('# B\n## 2026-12-04 — nube\n## 2026-12-08 — nube')).toBe('2026-12-08');
   });
 
   it('rojo si un robot no corrió, amarillo si corre sin bitácora al día', () => {
@@ -113,10 +115,10 @@ describe('parte del orquestador', () => {
     const texto = [
       '# Bitácora',
       'Lo que necesita al dueño empieza con "👤 Para el dueño:".',
-      '## 08/12/2026',
-      '- 👤 Para el dueño: decidir el corte de gastronomía.',
       '## 07/12/2026',
       '- 👤 Para el dueño: algo viejo.',
+      '## 08/12/2026',
+      '- 👤 Para el dueño: decidir el corte de gastronomía.',
     ].join('\n');
     expect(pedidosAlDueno({ 'b.md': texto })).toEqual(['👤 Para el dueño: decidir el corte de gastronomía. _(b.md)_']);
   });
