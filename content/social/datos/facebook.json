@@ -1,10 +1,19 @@
 {
-  "fetchedAt": "2026-12-08T21:31:56.993Z",
+  "fetchedAt": "2026-12-08T21:42:31.071Z",
   "account": {
     "followers": 1,
     "likes": 1
   },
   "posts": [
+    {
+      "id": "1483709388158492_122106902787566504",
+      "createdAt": "2026-12-08T21:31:56+0000",
+      "url": "https://www.facebook.com/reel/1631013851568372/",
+      "text": "El sur en orden: el Parque Lezama, el Pasaje Lanín en Barracas (es corto: sumalo, no vayas solo por eso) y el santuario de Nueva Pompeya. Más: https://www.cheha",
+      "reactions": 0,
+      "comments": 0,
+      "shares": 0
+    },
     {
       "id": "1483709388158492_122106863739566504",
       "createdAt": "2026-12-08T20:34:09+0000",
@@ -172,15 +181,6 @@
       "createdAt": "2026-12-06T01:00:10+0000",
       "url": "https://www.facebook.com/reel/4275856472569387/",
       "text": "Tango en un bar de San Telmo para este sábado a la noche:\n\n🎻 Bar Sur, San Telmo: bar notable abierto desde 1967, con show de tango en una sala chica y opción d",
-      "reactions": 0,
-      "comments": 0,
-      "shares": 0
-    },
-    {
-      "id": "1483709388158492_122103946257566504",
-      "createdAt": "2026-12-05T23:31:24+0000",
-      "url": "https://www.facebook.com/reel/1698636344954108/",
-      "text": "5/12: las 5 pizzerías más buscadas en Google en 2026 en la Ciudad de Buenos Aires (Google Trends, del 1/1 al 4/12):\n\n1️⃣ Güerrín, San Nicolás\n2️⃣ El Cuartito, R",
       "reactions": 0,
       "comments": 0,
       "shares": 0

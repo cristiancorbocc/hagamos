@@ -1,12 +1,28 @@
 {
-  "fetchedAt": "2026-12-08T21:29:22.685Z",
+  "fetchedAt": "2026-12-08T21:42:29.060Z",
   "account": {
     "id": "17841440453287173",
     "followers_count": 11,
     "follows_count": 2,
-    "media_count": 41
+    "media_count": 42
   },
   "media": [
+    {
+      "id": "17979692706186777",
+      "caption": "El sur en tres pasos, en este orden.\n\n1. Parque Lezama: barranca, árboles enormes y esculturas. Según la tradición, en esa zona se fundó por primera vez la ciud",
+      "comments_count": 0,
+      "like_count": 0,
+      "media_type": "CAROUSEL_ALBUM",
+      "permalink": "https://www.instagram.com/p/Dgs-PH4lYls/",
+      "timestamp": "2026-12-08T21:29:58+0000",
+      "insights": {
+        "reach": 0,
+        "views": 0,
+        "saved": 0,
+        "shares": 0,
+        "total_interactions": 0
+      }
+    },
     {
       "id": "18154171834602806",
       "caption": "Tres leyendas porteñas: ¿mito o verdad?\n\nParque Chas: un barrio de calles en círculo, con nombres de ciudades europeas. Alejandro Dolina lo volvió leyenda.\nBarr",
@@ -48,7 +64,7 @@
       "permalink": "https://www.instagram.com/reel/DgsVAvQBXfg/",
       "timestamp": "2026-12-08T15:30:01+0000",
       "insights": {
-        "reach": 25,
+        "reach": 27,
         "views": 32,
         "saved": 0,
         "shares": 0,
@@ -309,22 +325,6 @@
         "saved": 0,
         "shares": 0,
         "total_interactions": 1
-      }
-    },
-    {
-      "id": "18212517427369851",
-      "caption": "5/12: las 5 pizzerías más buscadas en Google en 2026 en la Ciudad de Buenos Aires (Google Trends, del 1/1 al 4/12):\n\n1️⃣ Güerrín, San Nicolás: porción de muzza ",
-      "comments_count": 0,
-      "like_count": 2,
-      "media_type": "VIDEO",
-      "permalink": "https://www.instagram.com/reel/DgldepVzXBC/",
-      "timestamp": "2026-12-05T23:29:20+0000",
-      "insights": {
-        "reach": 103,
-        "views": 120,
-        "saved": 0,
-        "shares": 0,
-        "total_interactions": 2
       }
     }
   ]

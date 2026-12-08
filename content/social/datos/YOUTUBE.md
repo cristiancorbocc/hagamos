@@ -6,7 +6,7 @@
 
 ## Reglas para el próximo guion (lo que YouTube premia)
 - Cómo arranca el título: más **número + categoría ("3 mercados…")** (616 vistas, n=3); menos **"Qué hacer…"** (205, n=4).
-- Momento en el título: más **con momento** (384 vistas, n=7); menos **sin momento** (236, n=4).
+- Momento en el título: más **con momento** (383 vistas, n=7); menos **sin momento** (236, n=4).
 
 ## Los 5 Shorts con más vistas
 | Vistas | Likes | Render | Duración | Título |
@@ -22,7 +22,7 @@
 |---|---|---|---|
 | placas | 7 | 408 | 1.1 |
 | adivina | 1 (poco) | 307 | 0 |
-| pov | 1 (poco) | 253 | 0 |
+| pov | 1 (poco) | 251 | 0 |
 | remotion-lista | 1 (poco) | 107 | 0 |
 | paseo | 1 (poco) | 103 | 1 |
 
@@ -30,7 +30,7 @@
 | Valor | n | Vistas prom. | Likes prom. |
 |---|---|---|---|
 | 15 a 25 s | 10 | 338 | 0.9 |
-| menos de 15 s | 1 (poco) | 253 | 0 |
+| menos de 15 s | 1 (poco) | 251 | 0 |
 
 ## Cómo arranca el título
 | Valor | n | Vistas prom. | Likes prom. |
@@ -43,7 +43,7 @@
 ## Momento en el título
 | Valor | n | Vistas prom. | Likes prom. |
 |---|---|---|---|
-| con momento | 7 | 384 | 0.9 |
+| con momento | 7 | 383 | 0.9 |
 | sin momento | 4 | 236 | 0.8 |
 
 ## Voz en off
