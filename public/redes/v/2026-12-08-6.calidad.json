@@ -1,0 +1,19 @@
+{
+  "guion": "670d565688a4c7f4",
+  "version": "v2-crf18",
+  "width": 1080,
+  "height": 1920,
+  "bitrate": 254452,
+  "seconds": 21.2,
+  "music": "neosoul-urbano-reels-88",
+  "voz": "es-AR-ElenaNeural",
+  "motorVoz": "edge",
+  "vozLocutor": "elena",
+  "vozCierre": "te-tiramos",
+  "vozPerfil": "aprobada",
+  "sfx": true,
+  "portada": 0.2,
+  "at": "2026-12-08T20:29:31.480Z",
+  "ok": true,
+  "problems": []
+}
