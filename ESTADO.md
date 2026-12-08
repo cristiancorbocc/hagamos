@@ -40,7 +40,8 @@ Horas de Buenos Aires (UTC−3).
   buscar a mediados de diciembre los horarios de feriado publicados (`abreFeriado`).
   **Cola con 24 h de anticipación** (dueño): la rutina corre 06:00 y 14:00 y escribe el día siguiente completo;
   `cobertura.mjs` avisa en cada turno qué falta de las próximas 24 h (`content/social/cobertura.md`; playbook §19).
-
+- 07/12 noche: **propuesta de sección de juegos** (`context/propuesta-juegos.md`, sin código): `/juegos` con desafío del
+  día, ¿De qué barrio es? y ¿Más cerca o más lejos? primero; todo con datos verificados, sin cuenta. 👤 Espera "Aprobado".
 - 07/12 noche: **propuesta de cuentas de usuario** en `context/propuesta-cuentas-registro.md` (sin código). Recomendación:
   no registrar todavía (76 sesiones/día); Fase 0 sin cuenta (perfil local, listas múltiples, Plan B por clima, trivia
   en casa, pase por link/QR) y cuentas con Google + Cloudflare D1 recién al pasar el umbral. 👤 Espera decisión del dueño.
