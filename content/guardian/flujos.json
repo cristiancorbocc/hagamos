@@ -1,6 +1,6 @@
 {
   "origin": "https://www.chehagamos.com",
-  "fecha": "2026-12-07T10:08:43.242Z",
+  "fecha": "2026-12-08T10:03:17.732Z",
   "results": [
     {
       "id": "volver-con-filtros",
@@ -55,6 +55,16 @@
     {
       "id": "mi-salida",
       "nombre": "Mi salida: sumar paradas, el acceso no tapa pestañas ni barra fija, panel y link para votar",
+      "ok": true
+    },
+    {
+      "id": "hidratacion",
+      "nombre": "El navegador reusa el HTML pre-armado (sin rehacer la página) en las páginas principales",
+      "ok": true
+    },
+    {
+      "id": "hoy-y-salida-armada",
+      "nombre": "Qué hacer hoy en un barrio: franjas, sumar a mi salida y la salida armada que llega por WhatsApp",
       "ok": true
     },
     {

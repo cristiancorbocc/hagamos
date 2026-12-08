@@ -1,6 +1,11 @@
-# Guardián del sitio — 2026-12-07
+# Guardián del sitio — 2026-12-08
 
-✅ Todo en orden: 744 páginas revisadas en 180 s.
+⚠️ 1 problemas en 800 páginas (revisadas en 226 s).
+
+## Fuentes externas caídas (re-verificar o sacar) (1)
+
+- agenda cur-biarritz-semana-cine-lugones-2026: https://complejoteatral.gob.ar/produccion/semana-del-festival-de-biarritz-en-buenos-aires/ → 404
+
 
 ## Fuentes que no respondieron hoy (si se repite, re-verificar) (2)
 

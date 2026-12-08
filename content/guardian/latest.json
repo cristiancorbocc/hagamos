@@ -1,12 +1,18 @@
 {
- "generatedAt": "2026-12-07T10:07:40.224Z",
+ "generatedAt": "2026-12-08T10:01:52.961Z",
  "base": "https://www.chehagamos.com",
- "pages": 744,
- "seconds": 180,
+ "pages": 800,
+ "seconds": 226,
  "pageProblems": [],
  "brokenLinks": [],
  "brokenImages": [],
- "deadSources": [],
+ "deadSources": [
+  {
+   "url": "https://complejoteatral.gob.ar/produccion/semana-del-festival-de-biarritz-en-buenos-aires/",
+   "what": "agenda cur-biarritz-semana-cine-lugones-2026",
+   "status": 404
+  }
+ ],
  "unreachableSources": [
   {
    "url": "https://www.centroculturalrecoleta.org/agenda/ciclos/canciones-al-atardecer",
