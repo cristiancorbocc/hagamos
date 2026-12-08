@@ -41,6 +41,8 @@
 - `?equipo=1` marca un navegador como del equipo (traffic_type=internal + sin píxel); `?equipo=0` lo desmarca.
 - `ga-report.mjs` y la meta cuentan solo `www.chehagamos.com` sin pantallas ni ciudades de robots; `bruto28` queda
   para comparar y `engagedSessions` es el número principal.
+- Configuración de GA hecha por el dueño el mismo día (tabla en la sección 2 de la auditoría). Sin filtro de
+  "condiciones personalizadas": borraría datos para siempre; los robots por ciudad o pantalla los saca el reporte.
 
 ## Redes: nunca un turno vacío en feriado (08/12/2026, dueño)
 

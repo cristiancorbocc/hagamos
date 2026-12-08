@@ -34,39 +34,32 @@ tenía). Los únicos filtros de datos que existen son "tráfico interno" (por IP
 desarrolladores". Su filtro de bots conocidos viene prendido y no se puede tocar, y como se ve arriba, no alcanza.
 Por eso el plan combina tres capas: **configuración de GA + código del sitio + filtro en nuestros reportes**.
 
-## 2. Lo que tenés que hacer vos en GA (≈15 minutos, una vez)
+## 2. Configuración de GA (hecha por el dueño el 08/12/2026)
 
-La cuenta de Claude es de solo lectura: estos cambios los tiene que hacer alguien con rol Editor o Administrador.
+La cuenta de servicio de Claude es de solo lectura: estos cambios los hizo el dueño en la consola. Verificado por la
+API el 08/12 lo que la API deja leer (✅); el resto se confirma en la consola o con la prueba de Tiempo real.
 
-1. **Cortar la página doble y la fuga de búsquedas** (lo más urgente).
-   Admin → Recopilación y modificación de datos → Flujos de datos → Hagamos → Medición mejorada (el engranaje):
-   - Páginas vistas → "Mostrar configuración avanzada" → **destildar "Cambios en la página según los eventos del
-     historial del navegador"**.
-   - **Apagar "Búsqueda en el sitio"** (mandaría lo que la persona escribe; `site_search` ya lo medimos sin el texto).
-   - **Apagar "Interacciones con formularios"** (solo suma ruido: `form_start`).
-   - Dejar prendidos desplazamientos, clics salientes, descargas y video.
-2. **Definir tu tráfico interno por IP.**
-   Flujos de datos → Hagamos → Configurar los ajustes de la etiqueta → Mostrar más → **Definir el tráfico interno** →
-   Crear: nombre "Dueño", `traffic_type` = `internal`, regla "La dirección IP es igual a" tu IP.
-   - Tu IP la ves en GA mismo ("Buscar mi dirección IP") o en whatismyip. **Cargá también la IPv6** (muchos
-     proveedores de Argentina dan las dos): para IPv6 usá "comienza con" y los primeros 4 bloques.
-   - Limitación honesta: si tu proveedor te cambia la IP, o estás con datos del celular, la regla deja de cubrirte.
-     Por eso existe el punto 3 de la sección siguiente (marca por dispositivo), que no depende de la IP.
-3. **Prender el filtro.** Admin → Recopilación y modificación de datos → Filtros de datos → "Internal Traffic" →
-   está en **Prueba**: dejalo un día así, mirá en Informes → Tiempo real que tus visitas aparezcan marcadas, y pasalo
-   a **Activo**. Hacé lo mismo con "Developer Traffic" (tráfico de desarrolladores). **No es retroactivo**: lo de
-   antes queda sucio, lo que sigue sale limpio. Activo descarta los datos para siempre (no se recuperan).
-4. **Retención de datos**: Admin → Recopilación y modificación de datos → Retención de datos → **14 meses**.
-5. **Eventos clave**: Admin → Visualización de datos → Eventos clave → sumar `ticket_click`, `directions_click`,
-   `add_to_calendar`, `guardar` y `agregar_pantalla_inicio`. Si querés, borrá `purchase` (no vendemos nada).
-6. **URL del flujo**: en el flujo de datos, cambiar `https://hagamos.pages.dev` por `https://www.chehagamos.com`.
-7. **Un informe "Personas reales" para mirar en la web de GA** (mientras se acumulan datos limpios):
-   Informes → cualquier informe → "Agregar comparación" → Nombre de host = `www.chehagamos.com` **y** País =
-   Argentina. Para la vista de todo el mundo, excluir las ciudades de centros de datos (Prineville, Forest City,
-   Altoona, Luleå, Boardman, Des Moines, Boydton, Council Bluffs, Ashburn, Fort Worth, San Antonio, Phoenix, Flint Hill,
-   Moses Lake, Cheyenne, Dublin).
+| # | Qué | Dónde | Estado |
+|---|---|---|---|
+| 1 | Medición mejorada: **apagado** "Cambios en la página según el historial del navegador" (vista doble y `?q=` en GA), "Búsqueda en el sitio" e "Interacciones con formularios". Prendidos: desplazamientos, clics salientes, descargas, video | GA → Administrar → Flujos de datos → Hagamos → Medición mejorada (engranaje) | ✅ API |
+| 2 | URL del flujo: `https://www.chehagamos.com` | Mismo flujo | ✅ API |
+| 3 | Regla de tráfico interno "Dueño" (`traffic_type = internal`): IPv4 del dueño con "es igual a" (+ IPv6 con `::/64` si la tiene) | **Tag Manager** (la etiqueta de Google se migró al contenedor `GTM-5D7ZVNKB`): Configuración → etiqueta de Google → Definir el tráfico interno. Ya no está en "Configurar los ajustes de la etiqueta" de GA | Hecho (la API no lo muestra) |
+| 4 | Filtros de datos **activos**: "Internal Traffic" (excluir `traffic_type = internal`), "Tráfico de desarrolladores" (excluir) y "Tráfico de nombre de host web" (**incluir solo** `www.chehagamos.com`, coincide exactamente) | GA → Administrar → Recopilación y modificación de datos → Filtros de datos | Hecho (la API no lo muestra) |
+| 5 | Retención de datos de eventos: 14 meses | GA → Administrar → Retención de datos | ✅ API |
+| 6 | Dispositivos del dueño marcados con `?equipo=1` (compu, celular y los navegadores internos de Instagram y Facebook) | Cada navegador; se confirma en "Cómo funciona" | Hecho por el dueño |
+| 7 | Eventos clave: `compartir_whatsapp`, `save_plan`, `ticket_click`, `directions_click`, `add_to_calendar`, `guardar`, `agregar_pantalla_inicio` (+ `purchase` de fábrica) | GA → Administrar → Eventos clave, con "Crear con código" (nunca "Crear sin código": duplica desde `page_view`) | ✅ API |
 
-## 3. Lo que hace Claude en el código (hecho el 08/12/2026, salvo 3 y 5)
+Notas para la próxima vez:
+- **No usar el filtro de "condiciones personalizadas"** para ciudades o pantallas de robots: borra datos para siempre
+  y puede llevarse personas reales. Eso lo hace `ga-report.mjs` sin borrar nada.
+- Los filtros **no son retroactivos**: lo anterior al 08/12 por la tarde sigue sucio en la web de GA. Para comparar,
+  usar `content/analytics/latest.json` (filtra también hacia atrás).
+- Prueba rápida de que el filtro interno funciona: abrir el sitio desde un dispositivo marcado y mirar GA → Tiempo
+  real: no tiene que aparecer.
+- En Tag Manager no hace falta crear etiquetas ni tocar "Enviar".
+- El tráfico de Measurement Protocol no pasa por el filtro de nombre de host: no lo usamos.
+
+## 3. Lo que hace el código (hecho el 08/12/2026, salvo 5)
 
 1. **Marca "equipo" por dispositivo** (resuelve tus visitas aunque cambie la IP, y las de Claude):
    abrir una vez `https://www.chehagamos.com/?equipo=1` en cada navegador/celular tuyo deja guardada la marca;
@@ -82,8 +75,7 @@ La cuenta de Claude es de solo lectura: estos cambios los tiene que hacer alguie
    sin tocar la pantalla: GA mismo lo marca como "sin interacción" (su umbral es 10 s), así que el número principal no
    pierde nada. El origen (red social, `utm`, `fbclid`) se conserva.
 3. **Página vista una sola vez**: el sitio manda una sola vista por página (con prueba automática, también cuando GA
-   carga tarde). La vista doble que agrega GA por su cuenta **solo se corta con la casilla del punto 2.1**: desde el
-   código no hay forma soportada de apagarla.
+   carga tarde). La vista doble que agregaba GA por su cuenta se cortó con la casilla del punto 2.1 (hecho).
 4. **Reporte diario y meta con números limpios**: `ga-report.mjs` y la meta cuentan solo `www.chehagamos.com`, sin
    pantallas de robot (2000×2000, 412×823, 800×600) ni ciudades de centros de datos, y además publican
    **"sesiones con interacción"** como número principal. `latest.json` trae los dos (bruto y limpio) para ver la

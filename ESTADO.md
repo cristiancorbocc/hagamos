@@ -126,11 +126,10 @@ Horas de Buenos Aires (UTC−3).
 - Motor evolutivo: un ALWAYS_ON que rinde mal no baja solo (el pedido solo pidió graduar/archivar TESTING); revisar
   cuando haya 3-4 semanas de datos. El score inicial de duelo (3) y mapa-barrio (2) es un proxy de formatos viejos.
 - Ojo con el CI: los cambios en `content/**` (agenda curada) ya no pasan el control completo en GitHub; los curadores corren `npm run check` antes de pushear y Cloudflare frena si el build falla.
-- GA4 (auditoría 08/12, `docs/AUDITORIA_ANALYTICS.md`): de 541 sesiones en 28 días, 160 eran personas. Ya se mide
-  solo al interactuar, `?equipo=1` marca dispositivos del equipo y el reporte/meta cuentan solo personas
-  (`bruto28` para comparar). 👤 Dueño: los pasos de la sección 2 (casilla de historial que duplica vistas y manda
-  `?q=`, IP interna + filtro "Internal Traffic" activo, retención 14 meses, eventos clave) y abrir
-  `www.chehagamos.com/?equipo=1` en cada celular y compu suya.
+- GA4 limpio desde el 08/12 por la tarde (`docs/AUDITORIA_ANALYTICS.md`): antes, de 541 sesiones en 28 días, 160 eran
+  personas. Se mide con la primera señal de una persona o a los 8 s a la vista; `?equipo=1` marca dispositivos del
+  equipo; el dueño ya configuró GA (casilla de historial apagada, IP interna en Tag Manager, 3 filtros activos,
+  retención 14 meses, 7 eventos clave). Mirar "sesiones con interacción" y `latest.json` (filtra hacia atrás).
 
 ## Próximos pasos
 
