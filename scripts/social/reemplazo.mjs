@@ -22,10 +22,8 @@ export const DIAS_SIN_REPETIR_RESERVA = 45;
 export const MINIMO_RESERVAS = 4;
 
 const leer = (f, def) => (existsSync(f) ? JSON.parse(readFileSync(f, 'utf8')) : def);
-const yaSalio = (stem) => {
-  const p = leer(`content/social/publicado/${stem}.json`, {});
-  return Object.values(p).some((v) => v && typeof v === 'object' && !v.omitido);
-};
+// Ya resuelta: salió o publish.mjs ya la dio por omitida (no la reintenta: reemplazarla gastaría una reserva en vano).
+const yaResuelta = (stem) => existsSync(`content/social/publicado/${stem}.json`);
 
 /** ¿La pieza no llega a la regla de 4 h a la hora de su turno? Devuelve el motivo o null. */
 export function motivoReemplazo(post, agenda) {
@@ -84,7 +82,7 @@ if (process.argv[1]?.endsWith('reemplazo.mjs')) {
   const hechos = [];
   for (const stem of queueStems(readdirSync(cola), dia)) {
     const post = leer(`${cola}/${stem}.json`, null);
-    if (!post || post.reemplazo || yaSalio(stem)) continue;
+    if (!post || post.reemplazo || yaResuelta(stem)) continue;
     const motivo = motivoReemplazo(post, agenda);
     if (!motivo) continue;
     const elegido = elegirReserva(post, stem, { reservas, usadas });
