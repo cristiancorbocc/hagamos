@@ -11,6 +11,7 @@ import { AGENDA_EVENTS, agendaPath, displayTitle, filterEvents, formatDates, isP
 import { todayInBuenosAires, type AgendaEvent } from '../events/importer';
 import { momentosDe, type Momento } from '../events/times';
 import { VENUE_COORDS, venueKey } from '../events/venueCoords';
+import { MAPA_ZONA_SLUG } from '../components/MiniMapa';
 import { zoneOf, ZONES, type Zone } from '../events/zones';
 import { PLACE_COORDS } from '../places/coords';
 import { abiertoAhora, ahoraEnBA, esFeriado } from '../places/horarios';
@@ -65,7 +66,7 @@ export const escapadaPins = (): EscapadaPin[] =>
   ESCAPADAS.map((e) => ({ kind: 'escapada' as const, key: `e:${e.slug}`, lat: e.coords[0], lng: e.coords[1], zone: 'Escapadas', escapada: e }));
 
 /** Zona en el link del mapa (?zona=palermo): una lista cerrada, nunca el texto tal cual. */
-const ZONE_SLUG: Record<Zone | 'Escapadas', string> = { Centro: 'centro', 'Palermo y Chacarita': 'palermo', Norte: 'norte', Sur: 'sur', Oeste: 'oeste', Escapadas: 'escapadas' };
+const ZONE_SLUG = MAPA_ZONA_SLUG;
 
 export interface MapaFiltros {
   soloAgenda: boolean;

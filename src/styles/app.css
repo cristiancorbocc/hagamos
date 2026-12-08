@@ -1674,41 +1674,11 @@ dd .event-reconfirm {
 
 /* ---------- Página de actividad ---------- */
 
-.event-when-lead {
-  font-weight: 700;
-  color: var(--ink);
-}
 
-.event-facts {
-  display: grid;
-  gap: var(--s3);
-  margin: var(--s5) 0;
-  padding: var(--s4);
-  border-radius: var(--r-card);
-  background: var(--surface);
-  border: 1px solid var(--border);
-}
 
-.event-facts dt {
-  font-size: 0.8125rem;
-  font-weight: 700;
-  text-transform: uppercase;
-  letter-spacing: 0.04em;
-  color: var(--ink-muted);
-}
 
-.event-facts dd {
-  margin: 2px 0 0;
-}
 
-.event-card .card-title a {
-  color: var(--ink);
-  text-decoration: none;
-}
 
-.event-card .card-title a:hover {
-  text-decoration: underline;
-}
 
 /* Filtros de la agenda: una fila por filtro con scroll horizontal (patrón iOS), sin desbordar la página. */
 .chip-row {
@@ -3293,9 +3263,6 @@ h3,
 .share-guide {
   margin: var(--s3) 0;
 }
-.event-summary {
-  margin: var(--s4) 0;
-}
 .calendar-subscribe {
   font-size: 0.875rem;
   color: var(--ink-muted);
@@ -3925,6 +3892,10 @@ html:has(.toast--visible) .salida-fab {
 .escapada-card__media img {
   filter: saturate(0.9) contrast(1.05);
 }
+/* Fotos de referencia con un tinte cálido propio (07/12/2026): se distinguen de un vistazo de la foto real. */
+.card-photo:has(.ilustrativa) img {
+  filter: grayscale(0.6) sepia(0.35) contrast(1.05);
+}
 
 /* Baldosas con foto: el texto va sobre la foto, con degradé (más atractivas y la mitad de alto). */
 .photo-tile,
@@ -3938,7 +3909,8 @@ html:has(.toast--visible) .salida-fab {
   position: absolute;
   inset: auto 0 0;
   padding: var(--s6) var(--s4) var(--s3);
-  background: linear-gradient(transparent, rgb(0 0 0 / 82%));
+  background: linear-gradient(rgb(0 0 0 / 0%), rgb(0 0 0 / 62%) 35%, rgb(0 0 0 / 88%));
+  text-shadow: 0 1px 3px rgb(0 0 0 / 70%);
 }
 
 .photo-tile img {
@@ -4174,21 +4146,7 @@ html:has(.quick-actions:not([hidden])) .to-top {
 }
 
 /* Próximas funciones en la ficha: fechas en píldoras chicas. */
-.funciones {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 6px;
-  margin: 4px 0 0;
-  padding: 0;
-  list-style: none;
-}
 
-.funciones li {
-  padding: 3px 10px;
-  border-radius: 999px;
-  background: var(--surface-muted);
-  font-size: 0.875rem;
-}
 
 /* Destacado de la semana: una foto grande con el título encima. */
 .agenda-destacado {

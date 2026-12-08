@@ -114,6 +114,7 @@ export type EventName =
   | 'quiz' // usó el test “¿Qué plan va con vos?” (label = respuesta o resultado; nunca datos personales)
   | 'weather_pick' // usó el bloque del clima de la portada (label = tipo de día; type = chip, place o guide)
   | 'explore' // tocó una tarjeta de “Explorá Buenos Aires” (item_id = mapa, recorridos, escapadas, test o mes; label = dónde estaba)
+  | 'select_content' // abrió una ficha desde una tarjeta (paso 2 del embudo; type = event o place, label = de dónde)
   | 'map_pick'; // abrió una ficha desde un pop-up del mapa (item_id = lugar o actividad; type = place o event)
 
 export type EventParams = Record<string, string | number | boolean | undefined>;

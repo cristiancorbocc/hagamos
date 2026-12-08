@@ -44,6 +44,8 @@ import { Link, useRouter } from '../router';
 import { PhotoScope, useCardImage } from '../components/PhotoScope';
 import { PlanThumb } from '../components/PlanThumb';
 import { FiltroGrupo, FiltrosPanel } from '../components/FiltrosPanel';
+import { FechaCal } from '../components/FechaCal';
+import { empiezanPronto, faltanLabel, type Pronto } from '../events/pronto';
 
 /** Cuántas actividades se muestran por sección antes de “Ver las N”. */
 export const SECTION_PREVIEW = 4;
@@ -104,7 +106,9 @@ function EventCard({
   const time = eventTimeLine(e, day, today);
   const photo = useCardImage(e.id, e.category, eventPhoto(e, AGENDA_EVENTS));
   return (
-    <article className="card event-card" aria-labelledby={`ev-${e.id}`}>
+    <article className="card event-card" data-cat={e.category} aria-labelledby={`ev-${e.id}`}>
+      {/* Fecha tipo calendario (dueño, 07/12/2026): se escanea de un vistazo; el texto completo sigue abajo. */}
+      <FechaCal iso={day} today={today} />
       {/* Foto de la sala o, si no hay, una de referencia de su tipo sin repetir en la pantalla; la placa solo si se agotaran. */}
       {photo ? <CardPhoto src={photo.src} illustrative={photo.illustrative} alt={photo.illustrative ? '' : (e.venue ?? '')} /> : <BrandPlaca kind={e.category} where={e.barrio ?? e.venue} seed={e.id} />}
       <div className="card-top">
@@ -114,7 +118,7 @@ function EventCard({
         {e.free !== true && e.ticketUrl && <span className="badge badge--ticket">Con entrada</span>}
       </div>
       <Heading id={`ev-${e.id}`} className="card-title">
-        <Link to={agendaPath(e.id)} className="card-link">
+        <Link to={agendaPath(e.id)} className="card-link" data-ev="select_content" data-ev-type="event" data-ev-id={e.id} data-ev-label="tarjeta">
           {displayTitle(e.title)}
         </Link>
       </Heading>
@@ -126,6 +130,48 @@ function EventCard({
       {needsReconfirm(e, today) && <p className="event-reconfirm">Confirmá fecha y horario en la fuente antes de ir.</p>}
       <EventActions event={e} compact />
     </article>
+  );
+}
+
+/**
+ * "Empieza pronto" (dueño, 07/12/2026): con "Hoy", lo que arranca en las próximas 3 horas, por hora de inicio.
+ * La hora la sabe solo el navegador: en el HTML va el lugar reservado (misma altura, no salta) y se llena al cargar.
+ */
+const cadaMedioMinuto = (cb: () => void) => {
+  const id = window.setInterval(cb, 30_000);
+  return () => window.clearInterval(id);
+};
+const minutoActual = () => Math.floor(Date.now() / 60_000);
+const sinHora = () => null;
+
+function EmpiezaPronto({ events, today, now: fixedNow }: { events: readonly AgendaEvent[]; today: string; now?: Date }) {
+  // En el HTML (y al hidratar) no hay hora: null. Después, el minuto actual, que se actualiza solo.
+  const minuto = useSyncExternalStore(cadaMedioMinuto, minutoActual, sinHora);
+  const now = minuto === null ? null : (fixedNow ?? new Date(minuto * 60_000));
+  const lista: Pronto[] = now ? empiezanPronto(events, today, now) : [];
+  return (
+    <section className="agenda-section pronto" aria-labelledby="agenda-pronto">
+      <h2 id="agenda-pronto" className="section-title">
+        Empieza pronto
+      </h2>
+      {now && lista.length === 0 ? (
+        <p className="pronto-vacio">Nada más arranca en las próximas 3 horas con hora publicada. Abajo, todo lo de hoy.</p>
+      ) : (
+        <ol className="pronto-list" aria-busy={now ? undefined : true}>
+          {lista.map(({ event: e, hora, faltan }) => (
+            <li key={e.id} data-cat={e.category}>
+              <Link to={agendaPath(e.id)} className="pronto-item" data-ev="select_content" data-ev-type="event" data-ev-id={e.id} data-ev-label="empieza_pronto">
+                <span className="pronto-cuando">
+                  <strong>{faltanLabel(faltan)}</strong> · {hora}
+                </span>
+                <span className="pronto-titulo">{displayTitle(e.title)}</span>
+                {e.venue && <span className="pronto-donde">{e.venue}</span>}
+              </Link>
+            </li>
+          ))}
+        </ol>
+      )}
+    </section>
   );
 }
 
@@ -611,6 +657,7 @@ export function AgendaPage({ events = AGENDA_EVENTS, now, fixedCategory, landing
           {/* Al cambiar de día o de filtro, la lista aparece con un fundido corto (sin movimiento si se pidió). */}
           <div className="agenda-results">
           {destacado && <Destacado event={destacado} today={today} />}
+          {selectedDay === today && !searching && visible.length > 0 && <EmpiezaPronto events={visible} today={today} now={now} />}
           {terminan.length > 0 && visible.length > 0 && (
             <section className="agenda-section agenda-ultimos" aria-labelledby="agenda-ultimos">
               <h2 id="agenda-ultimos" className="section-title">

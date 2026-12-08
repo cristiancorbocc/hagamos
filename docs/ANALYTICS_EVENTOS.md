@@ -21,6 +21,7 @@ Código: src/analytics/analytics.ts (`trackEvent` y los atributos `data-ev` en l
 | `quiz` | Test "¿Qué plan va con vos?" | content_type (answer, place, next), label (pregunta:respuesta o resultado) | |
 | `weather_pick` | Bloque "El plan según el clima" de la portada | content_type (chip, place, guide), item_id (lugar), label (calor, lluvia, lindo, frio) | |
 | `explore` | Tarjetas "Explorá Buenos Aires" (portada, Planes, Agenda, Lugares) | item_id (mapa, recorridos, test, mes), label (portada, planes, agenda, lugares) | |
+| `select_content` | Abrió una ficha desde una tarjeta (agenda, lugares, destacado, últimos días, empieza pronto; 07/12/2026) | content_type (event/place), item_id, label (tarjeta, destacado, ultimos_dias, empieza_pronto) | |
 | `map_pick` | Link dentro de un pop-up del mapa (/mapa) | item_id (lugar o actividad), type (place o event) | |
 | `salida_toggle` | "+ Sumar a mi salida" (06/12/2026) | content_type (lugar/evento/escapada), item_id | |
 | `salida_open` | Abrió el panel "Mi salida" | label (cantidad de paradas) | |
@@ -36,6 +37,13 @@ Código: src/analytics/analytics.ts (`trackEvent` y los atributos `data-ev` en l
    (Los eventos aparecen en GA unas horas después de que alguien los dispara por primera vez.)
 2. **Dimensiones personalizadas** (para ver qué plan o qué lugar funciona): Admin → Definiciones personalizadas →
    Crear dimensión personalizada, alcance "Evento", con estos parámetros: `item_id`, `content_type`, `label`, `audience`, `when`, `where`.
+
+## Embudo (07/12/2026)
+
+Entra (`session_start`) → abre una ficha (`select_content` o `map_pick`) → acción clave (`directions_click`,
+`ticket_click`, `share`). Se lee con un informe de embudo de la API (o Explorar → Embudo en GA), por dispositivo.
+Primera lectura (30 días al 07/12): 441 personas entraron; el paso 2 no se medía (las tarjetas no tenían `data-ev`):
+se arregló ese día. Próxima lectura con datos: 28/12/2026, junto con la revisión de filtros.
 
 ## Contenido del blog (desde el 01/12/2026)
 

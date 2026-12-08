@@ -1,4 +1,4 @@
-import type { ReactNode } from 'react';
+import { useEffect, type ReactNode } from 'react';
 import { SOCIAL_PROFILES } from '../config/site';
 import { ConsentBar } from './ConsentBar';
 import { Link, useRouter } from '../router';
@@ -51,6 +51,11 @@ export function Layout({ children }: { children: ReactNode }) {
   const { includesDrafts, catalog, guest, storageHealth, recoveredNotice, dismissRecoveredNotice, toast } =
     useAppState();
   const count = Object.keys(guest.items).length;
+  // Diseño de tarjetas de la agenda y de las fichas (07/12/2026): fuera de app.css por el presupuesto de 11 kB. En el
+  // HTML de /agenda y /lugares ya viene enlazado (prerender); acá se trae para la navegación dentro del sitio.
+  useEffect(() => {
+    void import('../styles/fichas.css');
+  }, []);
 
   return (
     // El marco (menú, pie, avisos) está en español en todas las páginas; las páginas en inglés marcan su contenido

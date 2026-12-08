@@ -1,5 +1,21 @@
 # DECISIONS — MVP local HAGAMOS (2026-11-10)
 
+## Tanda 11 de diseño: tarjetas, fichas y embudo (07/12/2026, dueño: todo "ok" salvo "Verificado no")
+
+- Baldosas con texto sobre foto: degradé más oscuro desde arriba del texto y sombra en las letras ("no es legible la
+  letra blanca en web").
+- Tarjetas de la agenda: fecha tipo calendario (HOY o día de la semana + número) y color suave por categoría solo en
+  un punto y en el borde del calendario; el naranja sigue siendo de las acciones.
+- "Empieza pronto" con "Hoy": funciones con hora publicada que arrancan en las próximas 3 h. La hora la sabe el
+  navegador: el HTML trae el lugar reservado con la misma altura (no salta).
+- Fotos de referencia con tinte cálido para distinguirlas de la foto real.
+- Fichas (actividad y lugar): datos de un vistazo sin deducir de más ("Al aire libre" solo en parques y paseos), mini
+  mapa con mosaicos propios del mapa base (sin servicios de terceros, © OpenStreetMap) y dos columnas en la compu con
+  la caja de datos y acciones fija a la derecha.
+- Transición tarjeta → ficha con View Transitions nativo; sin soporte o con "reducir movimiento", navegación normal.
+- "Verificado hace N días" en tarjetas: descartado por el dueño.
+- Embudo: las tarjetas no mandaban `select_content` (el paso 2 daba 0): ahora sí. Se lee el 28/12.
+
 ## Redes: reemplazo en el mismo horario (07/12/2026, dueño)
 
 - "Cuando algo está mal planificado, hay que reemplazarlo con otro contenido. Siempre hay que mantener la hora de

@@ -13,6 +13,9 @@ import { eventTimeLine, timeLabel, timeOn } from '../events/times';
 import { todayInBuenosAires, type AgendaEvent } from '../events/importer';
 import { zoneOf } from '../events/zones';
 import { BackLink, Link } from '../router';
+import { DatosRapidos, type Dato } from '../components/DatosRapidos';
+import { MiniMapa, mapaZonaHref } from '../components/MiniMapa';
+import { VENUE_COORDS, venueKey } from '../events/venueCoords';
 
 /** "2026-11-20" → "20/11". */
 const formatShort = (iso: string) => `${iso.slice(8, 10)}/${iso.slice(5, 7)}`;
@@ -44,26 +47,39 @@ export function EventDetailPage({ id, events = AGENDA_EVENTS, now }: { id: strin
   const nextTime = eventTimeLine(e, nextDate(e, today), today);
   const summary = eventSummary(e, today);
   const funciones = proximasFunciones(e, today);
+  const coords = e.lat !== null && e.lng !== null ? ([e.lat, e.lng] as const) : e.venue ? (VENUE_COORDS[venueKey(e.venue)] ?? null) : null;
+  const datos: Dato[] = [
+    { icono: 'tipo', texto: e.category },
+    ...(e.free === true ? [{ icono: 'gratis' as const, texto: 'Gratis' }] : e.ticketUrl ? [{ icono: 'entrada' as const, texto: 'Con entrada' }] : []),
+    ...(e.barrio || zone ? [{ icono: 'lugar' as const, texto: (e.barrio ?? zone)! }] : []),
+    ...(e.category === 'Infantil' ? [{ icono: 'chicos' as const, texto: 'Para chicos' }] : []),
+  ];
   return (
-    <article className="detail">
+    <article className="detail ficha">
       <p className="detail-back">
         <BackLink fallback="/agenda" accept={(p) => !p.startsWith(`/agenda/${id}`)}>
           ← Volver
         </BackLink>
       </p>
-      <div className="card-top">
+      <div className="card-top" data-cat={e.category}>
         <span className="badge badge--category">{e.category}</span>
         {e.free === true && <span className="badge badge--free">Gratis</span>}
       </div>
       <PageHeading title={displayTitle(e.title)} className="detail-title" />
+      {/* Fichas a dos columnas en la compu (dueño, 07/12/2026): a la derecha, fija, la caja con fecha, lugar y acciones. */}
+      <div className="ficha-grid">
+      <div className="ficha-main">
       <div className="detail-photo">
         {photo ? <CardPhoto src={photo.src} illustrative={photo.illustrative} alt={photo.illustrative ? '' : (e.venue ?? '')} priority /> : <BrandPlaca kind={e.category} where={e.barrio ?? e.venue} seed={e.id} />}
       </div>
+      <DatosRapidos datos={datos} />
       <p className="lead event-when-lead">
         {formatDates(e, today)}
         {nextTime && ` · ${nextTime}`}
       </p>
+      </div>
 
+      <aside className="ficha-caja" aria-label="Cuándo, dónde y acciones">
       <dl className="event-facts">
         <div>
           <dt>Días y horarios</dt>
@@ -118,6 +134,12 @@ export function EventDetailPage({ id, events = AGENDA_EVENTS, now }: { id: strin
       <div ref={actionsRef}>
         <EventActions event={e} />
       </div>
+      {coords && (
+        <MiniMapa lat={coords[0]} lng={coords[1]} nombre={e.venue ?? displayTitle(e.title)} comoLlegar={mapsUrl(e)} mapaHref={mapaZonaHref(zone)} evType="event" evId={e.id} />
+      )}
+      </aside>
+
+      <div className="ficha-resto">
       <QuickActions watch={actionsRef} whatsappHref={eventWhatsappUrl(e)} mapsHref={mapsUrl(e)} title={displayTitle(e.title)} type="event" id={e.id} />
 
       <p className="event-summary">{summary.text}</p>
@@ -143,6 +165,8 @@ export function EventDetailPage({ id, events = AGENDA_EVENTS, now }: { id: strin
         Fuente: <a href={e.sourceUrl}>{e.sourceName}</a> ({e.sourceLicense}). Antes de ir, confirmá días, horarios y
         precios en la fuente.
       </p>
+      </div>
+      </div>
     </article>
   );
 }

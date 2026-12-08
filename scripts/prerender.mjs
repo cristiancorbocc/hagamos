@@ -20,6 +20,7 @@ const byName = (chunk) => cssFiles.find((a) => a.startsWith(chunk));
 // MiSalida.css viaja en el trozo que Vite elija (hoy "resolve-"): se busca por un selector propio, no por el nombre.
 const bySelector = (selector) => cssFiles.find((a) => readFileSync(join(dist, 'assets', a), 'utf8').includes(selector));
 const SALIDA_CSS = bySelector('.hoy-franja');
+const FICHAS_CSS = bySelector('.cal-block');
 const PAGE_CSS = [
   ['/escapadas', byName('EscapadasPage-')],
   ['/mapa', byName('MapPage-')],
@@ -34,10 +35,14 @@ const PAGE_CSS = [
   ['/que-plan-va-con-vos', bySelector('.quiz-')],
   // Galería de la ficha de cada lugar (07/12/2026): su CSS va en el HTML para que la fila no salte al llegar.
   ['/lugares/', bySelector('.place-gallery-list')],
+  // Tarjetas de la agenda y fichas (07/12/2026): fecha tipo calendario, "Empieza pronto", fichas a dos columnas.
+  ['/agenda', FICHAS_CSS],
+  ['/lugares/', FICHAS_CSS],
 ];
 const withPageCss = (html, path) => {
-  const css = PAGE_CSS.find(([prefix, file]) => file && (path === prefix || path.startsWith(prefix.endsWith('/') ? prefix : `${prefix}/`)))?.[1];
-  return css ? html.replace('</head>', `<link rel="stylesheet" crossorigin href="/assets/${css}">
+  // Todas las hojas que le tocan a la ruta (una página puede llevar dos: la galería y las fichas).
+  const css = [...new Set(PAGE_CSS.filter(([prefix, file]) => file && (path === prefix || path.startsWith(prefix.endsWith('/') ? prefix : `${prefix}/`))).map(([, file]) => file))];
+  return css.length > 0 ? html.replace('</head>', `${css.map((f) => `<link rel="stylesheet" crossorigin href="/assets/${f}">`).join('\n')}
 </head>`) : html;
 };
 

@@ -12,6 +12,7 @@ import {
   type MouseEvent,
   type ReactNode,
 } from 'react';
+import { flushSync } from 'react-dom';
 import { FECHA_PATHS } from './events/fechas';
 import { LANDINGS, LANDING_ALIASES } from './events/landings';
 import { monthFromSlug } from './events/month';
@@ -34,6 +35,30 @@ export function takeRestoreY(): number | null {
   const y = restoreY;
   restoreY = null;
   return y;
+}
+
+/**
+ * Transición entre páginas (dueño, 07/12/2026): con View Transitions (nativo del navegador, sin librerías) la foto de
+ * la tarjeta tocada "viaja" hasta la foto de la ficha. Sin soporte o con "reducir movimiento", navega como siempre.
+ */
+type ConTransicion = Document & { startViewTransition?: (cb: () => void) => unknown };
+function conTransicion(cambio: () => void) {
+  const doc = typeof document === 'undefined' ? null : (document as ConTransicion);
+  const quieto = typeof window !== 'undefined' && window.matchMedia?.('(prefers-reduced-motion: reduce)').matches;
+  if (!doc?.startViewTransition || quieto) {
+    cambio();
+    return;
+  }
+  doc.startViewTransition(() => flushSync(cambio));
+}
+
+/** Marca la foto de la tarjeta tocada como la que viaja (una sola por vez; se limpia la anterior). */
+export function marcarFotoQueViaja(link: HTMLElement) {
+  if (typeof document === 'undefined') return;
+  document.querySelectorAll<HTMLElement>('.vt-foto').forEach((el) => el.classList.remove('vt-foto'));
+  const tarjeta = link.closest('.card, .photo-tile, .city-item, .place-card');
+  const foto = (tarjeta ?? link).querySelector<HTMLElement>('.card-photo img, .city-thumb, img');
+  foto?.classList.add('vt-foto');
 }
 
 function currentPath(): string {
@@ -61,9 +86,11 @@ export function RouterProvider({ children, initialPath }: { children: ReactNode;
     const from = `${currentPath()}${window.location.search}`;
     if (to === from) return;
     window.history.replaceState({ ...(window.history.state as object | null), y: window.scrollY }, '');
-    window.history.pushState({}, '', to);
-    setPrevious(from);
-    setPath(currentPath());
+    conTransicion(() => {
+      window.history.pushState({}, '', to);
+      setPrevious(from);
+      setPath(currentPath());
+    });
   }, []);
 
   const value = useMemo(() => ({ path, previous, navigate }), [path, previous, navigate]);
@@ -92,6 +119,7 @@ export function Link({ to, onClick, children, ...rest }: LinkProps) {
     )
       return;
     event.preventDefault();
+    marcarFotoQueViaja(event.currentTarget);
     navigate(to);
   };
   return (

@@ -248,3 +248,22 @@ describe('ultimosDias', () => {
     expect(ultimosDias(lista, hoy, 4, new Set(['b'])).map((e) => e.id)).toEqual(['a']);
   });
 });
+
+describe('Empieza pronto y fecha tipo calendario (07/12/2026)', () => {
+  it('con "Hoy", lo que arranca en las próximas 3 horas, por hora; cada tarjeta con su fecha', () => {
+    // Martes 10/11/2026, 12:00 en Buenos Aires.
+    render(
+      <RouterProvider initialPath="/agenda">
+        <AgendaPage
+          events={[ev('a-las-14', TODAY, TODAY, { schedule: 'Martes, 14 h.' }), ev('a-las-13', TODAY, TODAY, { schedule: 'Martes, 13 h.' }), ev('a-la-noche', TODAY, TODAY, { schedule: 'Martes, 21 h.' })]}
+          now={new Date('2026-11-10T15:00:00Z')}
+        />
+      </RouterProvider>,
+    );
+    const pronto = screen.getByRole('region', { name: 'Empieza pronto' });
+    const links = within(pronto).getAllByRole('link');
+    expect(links.map((l) => l.textContent)).toEqual(['En 1 h · 13:00a-las-13Usina del Arte', 'En 2 h · 14:00a-las-14Usina del Arte']);
+    expect(document.querySelectorAll('.event-card .cal-block').length).toBe(3);
+    expect(document.querySelector('.event-card .cal-block')?.textContent).toBe('HOY10');
+  });
+});

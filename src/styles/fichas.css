@@ -1,0 +1,374 @@
+/*
+ * Tarjetas de la agenda y fichas (dueño, 07/12/2026). Fuera de app.css por el presupuesto de 11 kB: va enlazada en el
+ * HTML de /agenda y /lugares/ (prerender) y Layout la trae para la navegación dentro del sitio.
+ */
+
+/* Color suave por categoría: solo en un punto y en el borde del calendario (el naranja sigue siendo de las acciones). */
+[data-cat] {
+  --cat: #8a8a8a;
+}
+[data-cat='Teatro'] {
+  --cat: #9b4dca;
+}
+[data-cat='Música'] {
+  --cat: #2f72d6;
+}
+[data-cat='Cine'] {
+  --cat: #5157c4;
+}
+[data-cat='Danza'] {
+  --cat: #c8458a;
+}
+[data-cat='Fiesta'] {
+  --cat: #e0567e;
+}
+[data-cat='Infantil'] {
+  --cat: #1b9e8f;
+}
+[data-cat='Exposición'] {
+  --cat: #7c9a2c;
+}
+[data-cat='Feria'] {
+  --cat: #a0774a;
+}
+[data-cat='Gastronomía'] {
+  --cat: #c94a4a;
+}
+[data-cat='Deporte'] {
+  --cat: #2e9457;
+}
+[data-cat='Paseo'] {
+  --cat: #3a9c78;
+}
+
+[data-cat] .badge--category::before,
+.pronto-cuando::before {
+  content: '';
+  display: inline-block;
+  width: 8px;
+  height: 8px;
+  margin-right: 6px;
+  border-radius: 50%;
+  background: var(--cat);
+  vertical-align: 0.05em;
+}
+
+/* Fecha tipo calendario arriba a la izquierda de la tarjeta. */
+.cal-block {
+  position: absolute;
+  top: 10px;
+  left: 10px;
+  z-index: 2;
+  display: grid;
+  justify-items: center;
+  min-width: 48px;
+  padding: 4px 6px 5px;
+  border-top: 4px solid var(--cat);
+  border-radius: 10px;
+  background: var(--surface);
+  color: var(--ink);
+  box-shadow: 0 2px 8px rgb(0 0 0 / 22%);
+  line-height: 1;
+  pointer-events: none;
+}
+.cal-block small {
+  font-size: 0.6875rem;
+  font-weight: 800;
+  letter-spacing: 0.06em;
+  color: var(--ink-muted);
+}
+.cal-block b {
+  margin-top: 3px;
+  font-family: var(--font-display);
+  font-size: 1.375rem;
+  font-weight: 800;
+  letter-spacing: -0.02em;
+}
+
+/* "Empieza pronto": una fila que se desliza, con altura fija (el HTML llega vacío y se llena sin mover nada). */
+.pronto {
+  margin-top: var(--s5);
+}
+.pronto-list,
+.pronto-vacio {
+  min-height: 96px;
+}
+.pronto-list {
+  display: flex;
+  gap: var(--s3);
+  margin: var(--s3) calc(-1 * var(--s4)) 0;
+  padding: 0 var(--s4) var(--s2);
+  list-style: none;
+  overflow-x: auto;
+  scroll-snap-type: x proximity;
+  scroll-padding-inline: var(--s4);
+  scrollbar-width: thin;
+}
+.pronto-list > li {
+  flex: 0 0 min(78%, 17rem);
+  margin: 0;
+  scroll-snap-align: start;
+}
+.pronto-list[aria-busy='true'] {
+  margin-inline: 0;
+  border-radius: var(--r-card);
+  background: var(--surface);
+}
+.pronto-item {
+  display: grid;
+  gap: 3px;
+  height: 88px;
+  padding: var(--s3) var(--s4);
+  border: 1px solid var(--border);
+  border-radius: var(--r-card);
+  background: var(--surface);
+  color: var(--ink);
+  text-decoration: none;
+}
+.pronto-item:hover {
+  border-color: var(--border-strong);
+}
+.pronto-item:focus-visible {
+  outline: none;
+  box-shadow: var(--focus);
+}
+.pronto-cuando {
+  font-size: 0.875rem;
+  color: var(--ink-muted);
+}
+.pronto-cuando strong {
+  color: var(--ink);
+}
+.pronto-titulo {
+  overflow: hidden;
+  font-weight: 750;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+}
+.pronto-donde {
+  overflow: hidden;
+  font-size: 0.875rem;
+  color: var(--ink-muted);
+  white-space: nowrap;
+  text-overflow: ellipsis;
+}
+.pronto-vacio {
+  margin: var(--s3) 0 0;
+  color: var(--ink-muted);
+}
+@media (min-width: 768px) {
+  .pronto-list {
+    margin-inline: 0;
+    padding-inline: 0;
+  }
+}
+
+/* Datos de un vistazo: una fila de íconos debajo de la foto. */
+.datos-rapidos {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--s2);
+  margin: 0 0 var(--s4);
+  padding: 0;
+  list-style: none;
+}
+.datos-rapidos li {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  min-height: 36px;
+  padding: 6px 12px;
+  border: 1px solid var(--border);
+  border-radius: 999px;
+  background: var(--surface);
+  font-size: 0.9375rem;
+}
+.datos-rapidos svg {
+  flex: none;
+  color: var(--ink-muted);
+}
+
+/* Mini mapa: el mismo mapa base de /mapa, en gris, con el punto de la marca. */
+.mini-mapa {
+  margin: var(--s4) 0 var(--s5);
+}
+.mini-mapa__marco {
+  overflow: hidden;
+  aspect-ratio: 5 / 3;
+  border: 1px solid var(--border);
+  border-radius: var(--r-card);
+  background: var(--surface-muted);
+}
+.mini-mapa__marco a,
+.mini-mapa svg {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+.mini-mapa__marco a:focus-visible {
+  outline: none;
+  box-shadow: inset var(--focus);
+}
+.mini-mapa__base {
+  filter: grayscale(1) contrast(0.95) brightness(1.04);
+}
+.mini-mapa__halo {
+  fill: var(--accent);
+  opacity: 0.22;
+}
+.mini-mapa__punto {
+  fill: var(--accent);
+  stroke: #fff;
+  stroke-width: 2.5;
+}
+.mini-mapa figcaption {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: var(--s1) var(--s3);
+  margin-top: var(--s2);
+  font-size: 0.875rem;
+}
+.mini-mapa figcaption a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+}
+.mini-mapa small {
+  color: var(--ink-muted);
+  font-size: 0.75rem;
+}
+@media (prefers-color-scheme: dark) {
+  .mini-mapa__base {
+    filter: grayscale(1) invert(0.9) contrast(0.9);
+  }
+}
+
+/* Fichas a dos columnas en la compu: a la derecha, fija, la caja con fecha, lugar y acciones. */
+@media (min-width: 1024px) {
+  .main > .detail.ficha,
+  .main > .place-detail.ficha {
+    max-width: 68rem;
+  }
+  .ficha-grid {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) 21rem;
+    column-gap: var(--s7);
+    align-items: start;
+  }
+  .ficha-main,
+  .ficha-resto {
+    grid-column: 1;
+  }
+  .ficha-caja {
+    position: sticky;
+    top: var(--s5);
+    grid-column: 2;
+    grid-row: 1 / span 2;
+    max-height: calc(100vh - 2 * var(--s5));
+    overflow-y: auto;
+    overscroll-behavior: contain;
+    scrollbar-width: thin;
+  }
+  .ficha-caja .event-facts {
+    margin-top: var(--s3);
+  }
+  /* Acciones en dos columnas: la principal (WhatsApp) y los links sueltos ocupan todo el ancho. */
+  .ficha-caja .card-actions {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: var(--s2);
+  }
+  .ficha-caja .card-actions > .btn--primary,
+  .ficha-caja .card-actions > .sumar-salida,
+  .ficha-caja .card-actions > :not(.btn, details) {
+    grid-column: 1 / -1;
+  }
+  .ficha-caja .card-actions > .btn,
+  .ficha-caja .cal-menu > summary {
+    width: 100%;
+    justify-content: center;
+  }
+  .ficha .detail-photo {
+    margin-top: var(--s4);
+  }
+}
+
+/* Transición tarjeta → ficha: la foto tocada viaja hasta la foto de la ficha (solo navegadores con soporte). */
+.vt-foto,
+:root:not(:has(.vt-foto)) .detail-photo img {
+  view-transition-name: foto-ficha;
+}
+::view-transition-group(foto-ficha) {
+  animation-duration: 320ms;
+  animation-timing-function: cubic-bezier(0.2, 0, 0, 1);
+}
+::view-transition-old(root),
+::view-transition-new(root) {
+  animation-duration: 180ms;
+}
+@media (prefers-reduced-motion: reduce) {
+  ::view-transition-group(*),
+  ::view-transition-old(*),
+  ::view-transition-new(*) {
+    animation: none;
+  }
+}
+
+/* Datos de la ficha y tarjetas de la agenda: salieron de app.css (07/12/2026) para hacer lugar. */
+.event-facts {
+  display: grid;
+  gap: var(--s3);
+  margin: var(--s5) 0;
+  padding: var(--s4);
+  border-radius: var(--r-card);
+  background: var(--surface);
+  border: 1px solid var(--border);
+}
+
+.event-facts dt {
+  font-size: 0.8125rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  color: var(--ink-muted);
+}
+
+.event-facts dd {
+  margin: 2px 0 0;
+}
+
+.event-card .card-title a {
+  color: var(--ink);
+  text-decoration: none;
+}
+
+.event-card .card-title a:hover {
+  text-decoration: underline;
+}
+
+.funciones {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin: 4px 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+.funciones li {
+  padding: 3px 10px;
+  border-radius: 999px;
+  background: var(--surface-muted);
+  font-size: 0.875rem;
+}
+
+.event-summary {
+  margin: var(--s4) 0;
+}
+
+.event-when-lead {
+  font-weight: 700;
+  color: var(--ink);
+}

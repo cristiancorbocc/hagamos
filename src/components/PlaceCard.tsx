@@ -33,7 +33,7 @@ export function PlaceCard({ place: p, headingLevel = 3, why, en = false, priorit
         {!en && <AbiertoAhora id={p.id} />}
       </div>
       <Heading id={`pl-${p.id}`} className="card-title">
-        <Link to={placePath(p.id)} className="card-link">
+        <Link to={placePath(p.id)} className="card-link" data-ev="select_content" data-ev-type="place" data-ev-id={p.id} data-ev-label="tarjeta">
           {p.name}
         </Link>
       </Heading>

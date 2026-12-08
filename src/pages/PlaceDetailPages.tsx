@@ -25,6 +25,23 @@ import { Link } from '../router';
 import { hoyPath, tieneHoy } from '../hoy/paths';
 import { NotFoundPage } from './NotFoundPage';
 import { PlaceGallery } from './PlaceGallery';
+import { DatosRapidos, type Dato } from '../components/DatosRapidos';
+import { MiniMapa, mapaZonaHref } from '../components/MiniMapa';
+
+/** Solo tipos que son al aire libre siempre (no se deduce de más: un mercado o un parque temático pueden ser techados). */
+const AIRE_LIBRE = new Set<Place['kind']>(['Parque', 'Paseo']);
+
+/** Datos de un vistazo de un lugar, con lo que ya está en la guía. */
+export function datosLugar(p: Place): Dato[] {
+  return [
+    { icono: 'tipo', texto: p.kind },
+    ...(p.free ? [{ icono: 'gratis' as const, texto: 'Gratis' }] : []),
+    ...(AIRE_LIBRE.has(p.kind) ? [{ icono: 'aire' as const, texto: 'Al aire libre' }] : []),
+    ...(p.kids ? [{ icono: 'chicos' as const, texto: 'Con chicos' }] : []),
+    ...(horarioDe(p.id) ? [{ icono: 'hora' as const, texto: 'Horario verificado' }] : []),
+    { icono: 'lugar', texto: p.barrio },
+  ];
+}
 
 const VERIFIED_FMT = new Intl.DateTimeFormat('es-AR', { day: 'numeric', month: 'long', year: 'numeric', timeZone: 'UTC' });
 const verifiedLabel = (iso: string) => VERIFIED_FMT.format(new Date(`${iso}T00:00:00Z`));
@@ -184,8 +201,9 @@ function PlaceDetail({ place: p }: { place: Place }) {
     return [...same, ...zone].slice(0, 3);
   })();
   const guides = guidesAbout((post) => post.blocks.some((b) => b.type === 'places' && b.ids.includes(p.id)) || postText(post).includes(p.name));
+  const coords = placeCoords(p.id);
   return (
-    <article className="place-detail">
+    <article className="place-detail ficha">
       <Breadcrumbs trail={[['Lugares', PLACES_PATH], [p.zone, `${PLACES_PATH}?zona=${zoneSlug(p.zone)}`], [p.name, placePath(p.id)]]} />
       <div className="card-top">
         <span className="badge badge--category">{p.kind}</span>
@@ -196,12 +214,18 @@ function PlaceDetail({ place: p }: { place: Place }) {
       <p className="event-where">
         {hasBarrioPage ? <Link to={barrioPath(barrioSlug(p.barrio))}>{p.barrio}</Link> : p.barrio} · {p.zone}
       </p>
+      {/* Fichas a dos columnas en la compu (dueño, 07/12/2026): a la derecha, fija, la caja con datos y acciones. */}
+      <div className="ficha-grid">
+      <div className="ficha-main">
       <div className="detail-photo">
         <PlacePhoto place={p} priority />
       </div>
       {(p.photo === false || p.photoIllustrative) && <PedirFoto nombre={p.name} />}
+      <DatosRapidos datos={datosLugar(p)} />
       <p className="lead">{p.why}</p>
+      </div>
       {/* Datos rápidos y acciones antes del texto largo, como en la ficha de una actividad (dueño, 07/12/2026). */}
+      <aside className="ficha-caja" aria-label="Datos y acciones">
       <dl className="event-facts">
         <div>
           <dt>Entrada</dt>
@@ -237,6 +261,9 @@ function PlaceDetail({ place: p }: { place: Place }) {
         <BookmarkToggle kind="lugar" id={p.id} title={p.name} />
         <SumarASalida kind="lugar" id={p.id} title={p.name} />
       </p>
+      {coords && <MiniMapa lat={coords[0]} lng={coords[1]} nombre={p.name} comoLlegar={placeMapUrl(p)} mapaHref={mapaZonaHref(p.zone)} evType="place" evId={p.id} />}
+      </aside>
+      <div className="ficha-resto">
       <HorarioLugar id={p.id} />
       {d && <p>{d.about}</p>}
       {d && (
@@ -282,6 +309,8 @@ function PlaceDetail({ place: p }: { place: Place }) {
       )}
       <GuidesList posts={guides} />
       <Faq items={placeFaq(p)} />
+      </div>
+      </div>
     </article>
   );
 }

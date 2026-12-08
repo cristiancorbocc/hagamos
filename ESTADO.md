@@ -30,6 +30,10 @@ Horas de Buenos Aires (UTC−3).
 
 ## Cambios recientes (lo último arriba)
 
+- 07/12 noche: **tanda 11 de diseño** (todo aprobado salvo "Verificado hace N días"): Explorá legible, fecha tipo
+  calendario y color por categoría, "Empieza pronto", tinte en fotos de referencia, fichas con datos de un vistazo +
+  mini mapa propio + dos columnas, transición tarjeta → ficha y embudo (`select_content`). CSS en `src/styles/fichas.css`.
+
 - 07/12 noche (dueño: "si algo está mal planificado, reemplazalo; siempre mantener la hora"): **reemplazo en el
   mismo horario** (`reemplazo.mjs` en cada turno de `redes.yml`): la pieza que no llega a la regla de 4 h se cambia por
   una del banco `content/social/reserva/` (4 reservas: 3 duelos y 1 anti-plan), la original queda en
@@ -46,9 +50,7 @@ Horas de Buenos Aires (UTC−3).
 - 07/12 (dueño: galería aprobada, "considerá referencias en caso de ser necesario"): **galería de 3 fotos en la ficha
   de cada lugar** (`PlaceGallery.tsx`): 156 fotos exactas nuevas de Commons en 85 fichas, todas miradas
   (`place-photos.mjs --galeria` → `src/places/gallery.ts`); el resto, referencias con "Foto ilustrativa" sin repetir.
-- 07/12 (dueño: "Avanzá con todo" / "Sí, avanzá"): **tandas 1 a 10 de UI** (detalle en `DECISIONS.md`): mapa nuevo, búsqueda con intención,
-  destacado y "Últimos días", galería a pantalla completa y **patrón único de filtros** (`FiltrosPanel`: agenda, lugares
-  y mapa; a la vista solo lo más usado, el resto en "Filtros · n") con evento `filtro` igual en las 4 páginas.
+- 07/12: **tandas 1 a 10 de UI** (mapa, búsqueda, destacado, galería, patrón único de filtros con evento `filtro`); detalle en `DECISIONS.md`.
 - 07/12 (resto; detalle en `DECISIONS.md`): voz con golpe + promesa y dúo, ningún video sin voz desde el 08/12,
   YouTube sube la pieza del día (5 turnos); Pinterest listo y apagado hasta tener claves; reels de prueba en Instagram
   (1 por día); respuestas en Facebook, YouTube y Threads; plan de vistas por red (`docs/PLAN_VISTAS_REDES.md`); X
@@ -69,7 +71,8 @@ Horas de Buenos Aires (UTC−3).
 
 ## Pendiente
 - Analytics: 9 dimensiones de evento dadas de alta por el dueño el 07/12 (`content_type`, `when`, `momento`, `where`,
-  `tipo`, `free`, `abierto`, `item_id`, `label`). Revisar el evento `filtro` el 28/12 y decidir qué queda a la vista.
+  `tipo`, `free`, `abierto`, `item_id`, `label`). Revisar el evento `filtro` y el embudo (entra → `select_content` →
+  Cómo llegar/entradas/WhatsApp) el 28/12 y decidir qué queda a la vista.
 - 👤 Dueño (voz propia): Chatterbox probado el 07/12 en esta compu (CPU 8 núcleos): anda en español y clona desde
   ~9 s de referencia, pero tarda ~25 veces lo que dura el audio (un reel de 22 s ≈ 9 min; en Actions sería más). No
   entra en el turno: habría que generar la voz la noche anterior. Comparación en `reports/chatterbox/` (no se sube).

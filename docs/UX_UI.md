@@ -88,6 +88,9 @@ Si se suma una página o un flujo nuevo al sitio, se suma a `scripts/qa-visual.m
 mismo cambio.
 
 ## Decisiones (lo último arriba)
+- 07/12/2026 (dueño, tanda 11): texto blanco sobre foto siempre con degradé desde arriba del texto + sombra; diseño
+  nuevo de tarjetas y fichas en `src/styles/fichas.css` (app.css está en el límite); fichas a dos columnas ≥1024 px
+  (`ficha-grid`/`ficha-caja`); mini mapa = `MiniMapa` (mosaicos propios); datos de un vistazo = `DatosRapidos`.
 - 07/12/2026 (dueño, patrón único de filtros): toda página con filtros usa `FiltrosPanel` ("Filtros · n"): a la vista
   solo el qué, el cuándo y un interruptor; el resto en el panel. Cada cambio manda `filtro` con `useMedirFiltros`.
 - 07/12/2026 (dueño, "en desktop hay un campo vacío blanco"): toda sección nueva de la portada se mira en compu a
