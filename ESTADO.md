@@ -41,6 +41,9 @@ Horas de Buenos Aires (UTC−3).
   **Cola con 24 h de anticipación** (dueño): la rutina corre 06:00 y 14:00 y escribe el día siguiente completo;
   `cobertura.mjs` avisa en cada turno qué falta de las próximas 24 h (`content/social/cobertura.md`; playbook §19).
 
+- 07/12 noche: **propuesta de cuentas de usuario** en `context/propuesta-cuentas-registro.md` (sin código). Recomendación:
+  no registrar todavía (76 sesiones/día); Fase 0 sin cuenta (perfil local, listas múltiples, Plan B por clima, trivia
+  en casa, pase por link/QR) y cuentas con Google + Cloudflare D1 recién al pasar el umbral. 👤 Espera decisión del dueño.
 - 07/12 noche: **colecciones de Ideas** (`/ideas/en-casa`: 68 ideas, 37 nuevas en `missions_casa_claude.json`, en
   su propio trozo de JS; `/ideas/equipos`: 46 ideas de team building para todo el año, con lugares verificados).
   Ideas tiene subsecciones: desplegable en el menú de la compu y pestañas arriba de cada página (A tu medida, En casa,
