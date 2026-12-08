@@ -30,15 +30,10 @@ Horas de Buenos Aires (UTC−3).
 
 ## Cambios recientes (lo último arriba)
 
-- 07/12 noche (dueño: "Sí, arrancá"): **colecciones de Ideas**: `/ideas/en-casa` (31 ideas del catálogo, por público:
-  pareja, amigos, grupo, con chicos; adentro por tipo) y `/ideas/equipos` (16 ideas de team building y fin de año por
-  objetivo y tamaño, con lugares ya verificados de la guía, sin precios). Accesos en Ideas, pie y clima (lluvia/calor).
-  Además: arreglado el deploy roto desde 4f77be1 (test que importaba Remotion).
-
-- 07/12 noche: **tanda 11 de diseño** (todo aprobado salvo "Verificado hace N días"): Explorá legible, fecha tipo
-  calendario y color por categoría, "Empieza pronto", tinte en fotos de referencia, fichas con datos de un vistazo +
-  mini mapa propio + dos columnas, transición tarjeta → ficha y embudo (`select_content`). CSS en `src/styles/fichas.css`.
-
+- 07/12 noche: **colecciones de Ideas** (`/ideas/en-casa` por público y tipo; `/ideas/equipos`, 16 ideas de team
+  building y fin de año con lugares verificados) y **tanda 11 de diseño** (calendario en tarjetas, "Empieza pronto",
+  fichas a dos columnas con mini mapa, transición tarjeta → ficha, embudo con `select_content`). Arreglado el deploy
+  roto desde 4f77be1 (un test importaba Remotion). Detalle en `DECISIONS.md`.
 - 07/12 noche (dueño: "no quiero que se atrase ningún contenido", YouTube con las 5 primeras, análisis, reels de
   prueba): turno sin pieza → entra una reserva desde 30 min antes; **YouTube sube TODAS las piezas en su turno**
   (causa raíz: tope viejo de 5 por día por una cuota que ya no existe así; `videos.insert` tiene 100 por día); rutina con reglas del análisis (≥2 carruseles por día, gancho con
