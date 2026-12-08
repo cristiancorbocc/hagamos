@@ -1,0 +1,146 @@
+{
+  "date": "2026-12-10",
+  "publishAt": "10:30",
+  "pillar": "Plan para hoy",
+  "estilo": "foto",
+  "link": "https://www.chehagamos.com/lugares/tipo/museos",
+  "barrio": "San Telmo",
+  "formatoEditorial": "duelo",
+  "motor": {
+    "modo": "explotacion"
+  },
+  "sources": [
+    "src/places/places.ts#museo-historico-nacional",
+    "src/places/details.ts#museo-historico-nacional",
+    "src/places/places.ts#museo-de-la-inmigracion",
+    "src/places/details.ts#museo-de-la-inmigracion"
+  ],
+  "contexto": {
+    "dia_semana": "jueves",
+    "franja": "mañana",
+    "es_feriado": false,
+    "vispera_feriado": false,
+    "finde_largo": false,
+    "finde_xl": false,
+    "dias_libres_restantes": 0,
+    "after_office_ok": true,
+    "clima_caba": null,
+    "mood_calendario": "semana",
+    "angulo": "Día hábil: planes cortos después del trabajo (after office desde las 18) o algo distinto para cortar la semana.",
+    "serie": "radar-de-barrio"
+  },
+  "portada": {
+    "familia": "C",
+    "variante": "contraste-noche"
+  },
+  "experimento": {
+    "hipotesis": "Un duelo entre la historia del país y la historia de la llegada de los abuelos se comenta más que un duelo entre dos museos parecidos.",
+    "cambio": "Duelo Museo Histórico Nacional contra Museo de la Inmigración con gancho de identidad (historia propia o nacional), a las 10:30"
+  },
+  "slides": [
+    {
+      "kind": "cover",
+      "title": "¿Historia propia o nacional? Dos museos",
+      "subtitle": "Histórico Nacional o de la Inmigración",
+      "photo": "/lugares/museo-historico-nacional.webp",
+      "credit": "Foto: Ministerio de Cultura de la Nación / Wikimedia Commons (CC BY-SA 2.0)"
+    },
+    {
+      "kind": "closing",
+      "title": "Comentá A o B",
+      "subtitle": "Todos los museos en chehagamos.com"
+    }
+  ],
+  "remotion": {
+    "plantilla": "versus",
+    "formato": "duelo",
+    "look": {
+      "paleta": "naranja",
+      "titulo": "sticker",
+      "transicion": "zoom"
+    },
+    "gancho": {
+      "etiqueta": "Dos relatos",
+      "lineas": [
+        "Historia propia",
+        "o historia nacional"
+      ],
+      "remate": []
+    },
+    "paradas": [
+      {
+        "antes": "El país, desde la colonia:",
+        "nombre": "Museo Histórico Nacional",
+        "barrio": "San Telmo",
+        "lugar": "museo-historico-nacional",
+        "fotos": [
+          {
+            "id": "museo-historico-nacional",
+            "foco": "50% 50%"
+          }
+        ]
+      },
+      {
+        "antes": "La llegada de los abuelos:",
+        "nombre": "Museo de la Inmigración",
+        "barrio": "Retiro",
+        "lugar": "museo-de-la-inmigracion",
+        "fotos": [
+          {
+            "id": "museo-de-la-inmigracion",
+            "foco": "50% 50%"
+          }
+        ]
+      }
+    ],
+    "duelo": {
+      "pregunta": "¿A o B?"
+    },
+    "cierre": {
+      "lineas": [
+        "Comentá",
+        "tu elegido"
+      ],
+      "sitio": "chehagamos.com"
+    }
+  },
+  "instagram": {
+    "format": "reel",
+    "caption": "¿Historia propia o nacional? Dos museos para elegir.\n\nMuseo Histórico Nacional: el museo de historia más importante del país, con objetos, pinturas y documentos desde la época colonial hasta el siglo XX, en San Telmo\nMuseo de la Inmigración: funciona donde se alojaban los inmigrantes recién llegados al puerto y cuenta cómo fue ese viaje y esa llegada, en Retiro\n\nConfirmá días y horarios en la fuente. Contanos cuál elegís.\n\nTodos los museos en chehagamos.com (link en la bio).\n\n#buenosaires #museos #historia #quehacerenbuenosaires",
+    "alt": [
+      "Museo Histórico Nacional, con el título: historia propia o nacional, dos museos.",
+      "Cierre: comentá A o B. Todos los museos en chehagamos.com."
+    ]
+  },
+  "tiktok": {
+    "format": "video",
+    "title": "Museo Histórico Nacional o de la Inmigración: ¿cuál elegís?",
+    "caption": "Historia propia o nacional: dos museos para elegir. Contanos cuál elegís. Más en chehagamos.com #buenosaires #museos #historia"
+  },
+  "youtube": {
+    "title": "Museo Histórico Nacional o de la Inmigración: 2 museos #Shorts",
+    "description": "Dos museos para elegir: el Museo Histórico Nacional, en San Telmo, y el Museo de la Inmigración, en Retiro. Todos los museos: https://www.chehagamos.com/lugares/tipo/museos\n\n#buenosaires #museos"
+  },
+  "facebook": {
+    "text": "¿Historia propia o nacional? El Museo Histórico Nacional, en San Telmo, cuenta el país desde la colonia; el Museo de la Inmigración, en Retiro, cuenta cómo llegaron los inmigrantes al puerto. Confirmá días y horarios en la fuente. Todos los museos: https://www.chehagamos.com/lugares/tipo/museos"
+  },
+  "voz": {
+    "quien": "elena",
+    "duo": true,
+    "cierre": "innovar",
+    "perfil": "aprobada",
+    "bloques": [
+      "¿Historia propia o nacional? Dos museos, dos relatos.",
+      "El *Histórico Nacional* guarda objetos, pinturas y documentos desde la colonia.",
+      "El de la *Inmigración*: ahí se alojaban los recién llegados.",
+      "¿Cuál elegís? Dejá tu letra."
+    ]
+  },
+  "hilo": {
+    "serie": "radar-de-barrio",
+    "nombre": "Radar de Barrio",
+    "posicion": 1,
+    "total": 1,
+    "rol": "abre"
+  }
+}
