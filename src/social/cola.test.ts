@@ -8,7 +8,7 @@ import { matchRoute } from '../router';
 // @ts-expect-error módulo JS de scripts sin tipos
 import { queueStems, validatePost, validateReply } from '../../scripts/social/validate.mjs';
 // @ts-expect-error módulo JS de scripts sin tipos
-import { YT_DAILY, YT_TURNOS, backlogPaths, paraYoutubeHoy, rankForYoutube, ytTurnosVencidos, facebookLink, fbText, goesToFacebook, goesToYoutube, igBase, isDue, metaReason, ytLeft, ytMetadata, ytQuotaDay } from '../../scripts/social/publish.mjs';
+import { YT_DAILY, YT_POR_CORRIDA, esCuotaYoutube, paraYoutubeHoy, pendientesYoutubeHoy, facebookLink, fbText, goesToFacebook, goesToYoutube, igBase, isDue, metaReason, ytLeft, ytMetadata, ytQuotaDay } from '../../scripts/social/publish.mjs';
 
 const DIR = 'content/social/cola';
 const files = existsSync(DIR) ? readdirSync(DIR).filter((f) => f.endsWith('.json')) : [];
@@ -296,68 +296,28 @@ describe('YouTube Shorts', () => {
 });
 
 describe('Fila de YouTube', () => {
-  it('sube las 5 primeras salidas DEL DÍA en orden y nunca una de ayer (dueño, 07/12/2026)', () => {
+  it('YouTube recibe TODAS las piezas del día, en orden de turno, y nunca una de ayer (dueño, 07/12/2026 noche)', () => {
     const versus = JSON.parse(readFileSync('content/social/ejemplos/versus.json', 'utf8'));
     const hora: Record<string, string> = { '2026-12-07': '12:30', '2026-12-07-5': '10:30', '2026-12-07-2': '17:30', '2026-12-07-7': '18:30', '2026-12-06-4': '22:00' };
     const stems = Object.keys(hora);
     const pubs: Record<string, object> = Object.fromEntries(stems.map((st) => [st, { instagram: { id: st } }]));
     const base = { stems, readPost: (st: string) => ({ ...versus, date: st.slice(0, 10), publishAt: hora[st] }), readPub: (st: string) => pubs[st], hasVideo: () => true };
-    // La atrasada de las 10:30 sale antes que las siguientes de los 5 primeros turnos.
+    expect(pendientesYoutubeHoy('2026-12-07', base).map((x: { stem: string }) => x.stem)).toEqual(['2026-12-07-5', '2026-12-07', '2026-12-07-2', '2026-12-07-7']);
     expect(paraYoutubeHoy('2026-12-07', base)).toEqual({ stem: '2026-12-07-5' });
+    // Ya subida o sin publicar en otra red: no entra.
     pubs['2026-12-07-5'] = { instagram: { id: 'x' }, youtube: { id: 'y' } };
-    expect(paraYoutubeHoy('2026-12-07', base)).toEqual({ stem: '2026-12-07' });
-    pubs['2026-12-07'] = { instagram: { id: 'x' }, youtube: { id: 'y' } };
-    pubs['2026-12-07-2'] = { instagram: { id: 'x' }, youtube: { id: 'y' } };
-    // Sin ninguna de los 5 primeros turnos disponible: la más reciente del resto (para no quedar con menos de 5).
-    expect(paraYoutubeHoy('2026-12-07', base)).toEqual({ stem: '2026-12-07-7' });
+    pubs['2026-12-07-2'] = {};
+    expect(pendientesYoutubeHoy('2026-12-07', base).map((x: { stem: string }) => x.stem)).toEqual(['2026-12-07', '2026-12-07-7']);
     // Si ninguna del día está vigente (regla de 4 h), no sube nada; jamás la de ayer.
     expect(paraYoutubeHoy('2026-12-07', { ...base, vigente: () => false })).toBeNull();
     expect(paraYoutubeHoy('2026-12-08', base)).toBeNull();
   });
-  it('5 turnos de YouTube por día; el que falla se recupera en el siguiente', () => {
-    expect(YT_TURNOS).toHaveLength(YT_DAILY);
-    expect(ytTurnosVencidos('07:59')).toBe(0);
-    expect(ytTurnosVencidos('08:00')).toBe(1);
-    expect(ytTurnosVencidos('12:30')).toBe(3);
-    expect(ytTurnosVencidos('17:30')).toBe(5);
-    expect(ytTurnosVencidos('22:00')).toBe(5);
-  });
-  it('sube a YouTube las 5 de ayer con más interacción en Instagram, Facebook y TikTok', () => {
-    const versus = JSON.parse(readFileSync('content/social/ejemplos/versus.json', 'utf8'));
-    const caption = 'Siete planes para el finde en Buenos Aires que no te podés perder este sábado';
-    const stems = ['2026-12-04', '2026-12-04-2', '2026-12-04-3', '2026-12-04-4', '2026-12-04-5', '2026-12-04-6', '2026-12-04-7', '2026-12-03', 'ejemplo-versus'];
-    const pubs: Record<string, object> = Object.fromEntries(stems.map((s, i) => [s, { instagram: { id: `ig${i}` }, facebook: { id: `fb${i}` } }]));
-    pubs['2026-12-04-7'] = { ...pubs['2026-12-04-7'], youtube: { id: 'ya' } };
-    const datos = {
-      instagram: { media: stems.map((_, i) => ({ id: `ig${i}`, insights: { total_interactions: i, views: 10 } })) },
-      facebook: { posts: [{ url: 'https://www.facebook.com/reel/fb0', reactions: 50 }] },
-      tiktok: { videos: [{ title: `${caption} #buenosaires`, like_count: 30, view_count: 900 }] },
-    };
-    const top = rankForYoutube('2026-12-04', {
-      stems,
-      readPost: (s: string) => ({ ...versus, youtube: { title: `Plan ${s}` }, ...(s === '2026-12-04-2' ? { tiktok: { ...versus.tiktok, caption } } : {}) }),
-      readPub: (s: string) => pubs[s],
-      hasVideo: (s: string) => s !== '2026-12-04-6',
-      datos,
-    });
-    // Solo las de ese día, con video y que no estén ya en YouTube; primero la que más interacción sumó entre redes.
-    expect(top.map((t: { stem: string }) => t.stem)).toEqual(['2026-12-04', '2026-12-04-2', '2026-12-04-5', '2026-12-04-4', '2026-12-04-3']);
-    expect(top).toHaveLength(YT_DAILY);
-    expect(top[0]).toMatchObject({ interacciones: 50, redes: ['instagram', 'facebook'] });
-    expect(top[1]).toMatchObject({ interacciones: 31, vistas: 910, redes: ['instagram', 'tiktok'] });
-    // Un título que ya está en el canal no se vuelve a subir.
-    const yaSubido = rankForYoutube('2026-12-04', {
-      stems,
-      readPost: () => versus,
-      readPub: (s: string) => pubs[s],
-      hasVideo: () => true,
-      datos: { ...datos, youtube: { videos: [{ title: ytMetadata(versus).snippet.title }] } },
-    });
-    expect(yaSubido).toEqual([]);
-    // Y dos publicaciones con el mismo título no suben las dos.
-    const mismas = rankForYoutube('2026-12-04', { stems, readPost: () => versus, readPub: (s: string) => pubs[s], hasVideo: () => true, datos });
-    expect(mismas).toHaveLength(1);
-    expect(backlogPaths('2026-12-04-2').video).toBe('public/redes/v/2026-12-04-2.mp4');
+  it('el tope diario alcanza para las 8 del día (videos.insert tiene su propio cupo de 100) y se corta solo por cuota', () => {
+    expect(YT_DAILY).toBeGreaterThanOrEqual(8);
+    expect(YT_POR_CORRIDA).toBeGreaterThanOrEqual(2);
+    expect(esCuotaYoutube('The request cannot be completed because you have exceeded your quota.')).toBe(true);
+    expect(esCuotaYoutube('uploadLimitExceeded')).toBe(true);
+    expect(esCuotaYoutube('invalid_grant')).toBe(false);
   });
   it('cuenta la cuota por día y saca "(link en la bio)" de la descripción', () => {
     const state: { ytDay?: { date: string; count: number } } = {};

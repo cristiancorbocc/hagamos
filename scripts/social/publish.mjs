@@ -529,38 +529,30 @@ async function ytUpload(post, videoFile, token) {
   return { id: data.id, url: `https://www.youtube.com/shorts/${data.id}`, privacy, requested, locked: privacy !== requested, at: new Date().toISOString() };
 }
 
-/** Subidas por día: la cuota gratis es de 10.000 unidades y cada video cuesta 1.600 (+50 la miniatura y +51 la lista);
- * 5 deja margen para los datos.
- * Son las 5 de ayer con más interacción en las otras redes (rankForYoutube). */
-export const YT_DAILY = 5;
-export const YT_PICKS = 'content/social/youtube-elegidas.json';
-/** Turnos en que YouTube recibe la pieza del día: las 5 primeras salidas (dueño, 07/12/2026 noche: "no quiero que
- * YouTube se quede sin publicar las 5 primeras salidas del día"). */
-export const YT_TURNOS = ['08:00', '10:30', '12:30', '15:30', '17:30'];
-/** Cuántas subidas ya tendrían que haber salido a esta hora (un turno que falló se recupera en el siguiente). */
-export const ytTurnosVencidos = (hora) => YT_TURNOS.filter((t) => hora >= t).length;
+/** Tope de subidas por día. Causa raíz de "en YouTube no sale" (dueño, 07/12/2026 noche): el código creía que cada
+ * subida costaba 1.600 unidades de las 10.000 diarias y se frenaba en 5 (primero las de ayer, después 5 turnos), así
+ * que 3 de cada 8 piezas nunca llegaban y el resto salía 10 a 27 h tarde. Google hoy le da a videos.insert su propio
+ * cupo: 100 subidas por día a 1 unidad cada una (developers.google.com/youtube/v3/determine_quota_cost); miniatura y
+ * lista (50 + 50) salen de las 10.000. 12 cubre las 8 piezas del día con margen y deja de sobra la cuota de datos. */
+export const YT_DAILY = 12;
+/** Subidas por corrida (cada una tarda): la del turno y, si alguna quedó atrás, hasta 2 más para ponerse al día. */
+export const YT_POR_CORRIDA = 3;
 /**
- * La pieza de HOY para YouTube: ya publicada en otra red, con video, sin subir y vigente (regla de 4 h): las de los 5
- * primeros turnos en orden y, si falta alguna, la más reciente del resto. Nunca una de otro día: su texto habla de otro momento ("este finde", "mañana").
+ * Las piezas de HOY para YouTube, en orden de turno: ya publicadas en otra red, con video, sin subir y vigentes (regla
+ * de 4 h). Cada pieza va a YouTube en el mismo turno que a las otras redes; nunca una de otro día (su texto habla de
+ * otro momento: "este finde", "mañana").
  */
-export function paraYoutubeHoy(date, { stems, readPost, readPub, hasVideo, vigente = () => true }) {
-  return (
-    stems
-      .filter((st) => st === date || new RegExp(`^${date}-[0-9]+$`).test(st))
-      .map((stem) => ({ stem, post: readPost(stem), pub: readPub(stem) ?? {} }))
-      .filter(({ stem, post, pub }) => post && post.date === date && !post.borrado && goesToYoutube(post) && hasVideo(stem) && !pub.youtube?.id && Boolean(pub.instagram?.id || pub.facebook?.id || pub.tiktok?.publish_id) && vigente(post))
-      // Primero las de los turnos de YouTube, en orden (si una se atrasó, sale antes que la siguiente); si alguna de esas
-      // no se puede (no salió o ya no está vigente), la más reciente del resto del día para no quedar con menos de 5.
-      .sort((a, b) => {
-        const ta = YT_TURNOS.includes(a.post.publishAt) ? 0 : 1;
-        const tb = YT_TURNOS.includes(b.post.publishAt) ? 0 : 1;
-        if (ta !== tb) return ta - tb;
-        const orden = String(a.post.publishAt ?? '').localeCompare(String(b.post.publishAt ?? ''));
-        return ta === 0 ? orden : -orden;
-      })
-      .map(({ stem }) => ({ stem }))[0] ?? null
-  );
+export function pendientesYoutubeHoy(date, { stems, readPost, readPub, hasVideo, vigente = () => true }) {
+  return stems
+    .filter((st) => st === date || new RegExp(`^${date}-[0-9]+$`).test(st))
+    .map((stem) => ({ stem, post: readPost(stem), pub: readPub(stem) ?? {} }))
+    .filter(({ stem, post, pub }) => post && post.date === date && !post.borrado && goesToYoutube(post) && hasVideo(stem) && !pub.youtube?.id && Boolean(pub.instagram?.id || pub.facebook?.id || pub.tiktok?.publish_id) && vigente(post))
+    .sort((a, b) => String(a.post.publishAt ?? '').localeCompare(String(b.post.publishAt ?? '')))
+    .map(({ stem }) => ({ stem }));
 }
+export const paraYoutubeHoy = (date, opts) => pendientesYoutubeHoy(date, opts)[0] ?? null;
+/** ¿YouTube cortó por cuota? Entonces no se insiste en esta corrida (se reintenta en la próxima). */
+export const esCuotaYoutube = (msg = '') => /quota|uploadLimitExceeded|rateLimitExceeded/i.test(msg);
 /** La cuota de YouTube se renueva a la medianoche del Pacífico (05:00 de Buenos Aires), no a la de Buenos Aires. */
 export const ytQuotaDay = (d = new Date()) => new Intl.DateTimeFormat('en-CA', { timeZone: 'America/Los_Angeles' }).format(d);
 export function ytLeft(state, date) {
@@ -574,8 +566,7 @@ export function backlogPaths(stem) {
   return { post: m ? `content/social/ejemplos/${m[1]}.json` : `content/social/cola/${stem}.json`, video: `public/redes/v/${stem}.mp4` };
 }
 
-// YouTube con las que más enganchan (dueño, 05/12/2026): no se pide más cuota. Instagram, Facebook y TikTok dicen
-// cuáles fueron las 5 publicaciones con más interacción de ayer, y esas suben a YouTube hoy, una por turno.
+// Interacción en Instagram, Facebook y TikTok (para los informes de métricas).
 const norm = (s = '') => String(s).toLowerCase().normalize('NFD').replace(/[^a-z0-9]+/g, ' ').trim();
 const sum = (...n) => n.reduce((a, b) => a + (Number(b) || 0), 0);
 
@@ -595,21 +586,6 @@ export function engagementOf(post, pub, datos) {
   return { interacciones, vistas, redes: [ig && 'instagram', fb && 'facebook', tt && 'tiktok'].filter(Boolean) };
 }
 
-/** Las publicaciones con video de un día, ordenadas por interacción (y vistas para desempatar); las primeras YT_DAILY. */
-export function rankForYoutube(date, { stems, readPost, readPub, hasVideo, datos }) {
-  const enCanal = new Set((datos.youtube?.videos ?? []).map((v) => norm(v.title)));
-  return stems
-    .filter((s) => s === date || new RegExp(`^${date}-[0-9]+$`).test(s))
-    .map((stem) => ({ stem, post: readPost(stem), pub: readPub(stem) }))
-    .filter(({ stem, post, pub }) => post && !post.borrado && goesToYoutube(post) && hasVideo(stem) && !pub.youtube?.id && Boolean(pub.instagram?.id || pub.facebook?.id || pub.tiktok?.publish_id))
-    .map(({ stem, post, pub }) => ({ stem, titulo: norm(ytMetadata(post).snippet.title), ...engagementOf(post, pub, datos) }))
-    .sort((a, b) => b.interacciones - a.interacciones || b.vistas - a.vistas || a.stem.localeCompare(b.stem))
-    // Nunca dos videos iguales en el canal (dueño, 05/12/2026): fuera lo que ya tiene un título igual en YouTube o en
-    // la misma tanda.
-    .filter((e, i, all) => !enCanal.has(e.titulo) && all.findIndex((x) => x.titulo === e.titulo) === i)
-    .slice(0, YT_DAILY)
-    .map((e) => ({ stem: e.stem, interacciones: e.interacciones, vistas: e.vistas, redes: e.redes }));
-}
 
 /** Datos para el agente: suscriptores, vistas y los últimos 20 Shorts con sus números (sin datos de personas). */
 async function ytSync(token) {
@@ -899,41 +875,47 @@ export async function main() {
       }
     }
   }
-  // YouTube con contexto (dueño, 07/12/2026: "estamos saliendo con un contenido de 'el próximo finde' y mañana ya
-  // termina el finde"): sube la pieza DEL DÍA, la más fresca ya publicada en las otras redes, en los turnos de
-  // YT_TURNOS (la cuota gratis alcanza para 5). Si un turno no pudo, el siguiente se pone al día. Nada de días anteriores.
+  // YouTube igual que las otras redes (dueño, 07/12/2026 noche: "¿por qué nunca salen en YouTube?"): cada pieza del día
+  // sube en su mismo turno, en orden; si alguna quedó atrás (falla, video que tardó), se recupera en la corrida siguiente.
   const pubDirYt = 'content/social/publicado';
-  const next = ytLeft(state, ytQuotaDay()) > 0 && state.ytDay.count < ytTurnosVencidos(now.time)
-    ? paraYoutubeHoy(now.date, {
+  const pendientesYt = ytLeft(state, ytQuotaDay()) > 0
+    ? pendientesYoutubeHoy(now.date, {
         stems: existsSync(pubDirYt) ? readdirSync(pubDirYt).filter((f) => f.endsWith('.json')).map((f) => f.slice(0, -5)) : [],
         readPost: (st) => (existsSync(`content/social/cola/${st}.json`) ? JSON.parse(readFileSync(`content/social/cola/${st}.json`, 'utf8')) : null),
         readPub: (st) => readJson(`${pubDirYt}/${st}.json`, {}),
         hasVideo: (st) => existsSync(`public/redes/v/${st}.mp4`),
         vigente: (post) => vigencia(post, (thAgenda ??= leerAgenda()), Date.now(), now.date).ok,
-      })
-    : null;
-  if (next && ytReady() && !state.ytLocked) {
-    const { post: postFile, video } = backlogPaths(next.stem);
-    const post = withPlayedMusic(JSON.parse(readFileSync(postFile, 'utf8')), next.stem);
-    if (DRY) log(`[prueba] subiría a YouTube "${ytMetadata(post).snippet.title}"`);
-    else {
-      try {
-        const up = await ytUpload(post, video, (ytTok ??= await ytToken()));
-        // Miniatura oficial (la portada de la grilla maestra). Pide canal verificado: si YouTube la rechaza, sigue igual.
-        const portadaYt = `public/redes/p/${next.stem}/portada.jpg`;
-        if (existsSync(portadaYt)) up.portada = await ytThumbnail(up.id, portadaYt, ytTok).then(() => true).catch((e) => (report.push(`YouTube: miniatura no aplicada (${e.message})`), false));
-        // Lista de su serie (Finde en CABA, Radar de Barrio o Sin Auto). Si falla, el video ya está publicado igual.
-        up.lista = await ytSumarALista(post, up.id, ytTok).catch((e) => (report.push(`YouTube: no se sumó a la lista (${e.message})`), null));
-        state.ytDay.count++;
-        state.ytLocked = up.locked;
-        const pubPath = `content/social/publicado/${next.stem}.json`;
-        writeJson(pubPath, { ...readJson(pubPath, {}), youtube: up });
-        report.push(`YouTube: ${up.url} (${next.stem}, del día)${up.locked ? ' quedó privado: falta la auditoría' : ''}`);
-      } catch (e) {
-        failures.push(`YouTube (${next.stem}): ${e.message}`);
+      }).slice(0, Math.min(YT_POR_CORRIDA, ytLeft(state, ytQuotaDay())))
+    : [];
+  if (pendientesYt.length && !ytReady()) report.push('YouTube: faltan las credenciales (YT_CLIENT_ID, YT_CLIENT_SECRET, YT_REFRESH_TOKEN)');
+  else if (pendientesYt.length && state.ytLocked) report.push('YouTube: esperando la auditoría');
+  else if (pendientesYt.length) {
+    for (const { stem } of pendientesYt) {
+      const { post: postFile, video } = backlogPaths(stem);
+      const post = withPlayedMusic(JSON.parse(readFileSync(postFile, 'utf8')), stem);
+      if (DRY) log(`[prueba] subiría a YouTube "${ytMetadata(post).snippet.title}"`);
+      else {
+        try {
+          const up = await ytUpload(post, video, (ytTok ??= await ytToken()));
+          // Miniatura oficial (la portada de la grilla maestra). Pide canal verificado: si YouTube la rechaza, sigue igual.
+          const portadaYt = `public/redes/p/${stem}/portada.jpg`;
+          if (existsSync(portadaYt)) up.portada = await ytThumbnail(up.id, portadaYt, ytTok).then(() => true).catch((e) => (report.push(`YouTube: miniatura no aplicada (${e.message})`), false));
+          // Lista de su serie (Finde en CABA, Radar de Barrio o Sin Auto). Si falla, el video ya está publicado igual.
+          up.lista = await ytSumarALista(post, up.id, ytTok).catch((e) => (report.push(`YouTube: no se sumó a la lista (${e.message})`), null));
+          state.ytDay.count++;
+          state.ytLocked = up.locked;
+          if (up.locked) report.push('YouTube: lo subido queda privado hasta la auditoría; no se suben más en esta corrida');
+          const pubPath = `content/social/publicado/${stem}.json`;
+          writeJson(pubPath, { ...readJson(pubPath, {}), youtube: up });
+          report.push(`YouTube: ${up.url} (${stem}, del día)${up.locked ? ' quedó privado: falta la auditoría' : ''}`);
+          if (up.locked) break;
+        } catch (e) {
+          failures.push(`YouTube (${stem}): ${e.message}`);
+          if (esCuotaYoutube(e.message)) break;
+        }
       }
     }
-  } else if (next && state.ytLocked) report.push('YouTube: esperando la auditoría');
+  } else if (ytLeft(state, ytQuotaDay()) <= 0) report.push(`YouTube: tope diario de ${YT_DAILY} subidas alcanzado`);
 
   // Bajas de Facebook: SOLO por pedido del dueño. Lista de ids en content/social/borrar-facebook.json; cada id
   // borrado sale de la lista y queda anotado en content/social/borrados.json.

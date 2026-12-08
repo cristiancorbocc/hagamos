@@ -227,7 +227,8 @@ export const partesConVozPlacas = (slides) => slides.filter((x) => x.kind !== 'c
 export function vozObligatoriaProblems(p) {
   if ((p.date ?? '') < GOLPE_DESDE || p.borrado) return [];
   // Dueño, 07/12/2026: también el video de TikTok que sale de un carrusel de placas lleva locución.
-  const esVideo = Boolean(p.remotion) || p.instagram?.format === 'reel' || p.tiktok?.format === 'video';
+  // Y el carrusel que va a YouTube (sale como video del carrusel, dueño 07/12/2026 noche).
+  const esVideo = Boolean(p.remotion) || p.instagram?.format === 'reel' || p.tiktok?.format === 'video' || Boolean(p.youtube && !p.youtube.skip);
   return esVideo && !p.voz ? ['video sin voz en off: poné "voz": { "bloques": [golpe + promesa, una oración por parada] } (estándar aprobado; el cierre lo suma el robot)'] : [];
 }
 

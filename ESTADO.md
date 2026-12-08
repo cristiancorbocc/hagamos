@@ -35,8 +35,8 @@ Horas de Buenos Aires (UTC−3).
   mini mapa propio + dos columnas, transición tarjeta → ficha y embudo (`select_content`). CSS en `src/styles/fichas.css`.
 
 - 07/12 noche (dueño: "no quiero que se atrase ningún contenido", YouTube con las 5 primeras, análisis, reels de
-  prueba): turno sin pieza → entra una reserva desde 30 min antes; **YouTube sube las 5 primeras salidas del día**
-  (08:00 a 17:30, en orden, con recuperación); rutina con reglas del análisis (≥2 carruseles por día, gancho con
+  prueba): turno sin pieza → entra una reserva desde 30 min antes; **YouTube sube TODAS las piezas en su turno**
+  (causa raíz: tope viejo de 5 por día por una cuota que ya no existe así; `videos.insert` tiene 100 por día); rutina con reglas del análisis (≥2 carruseles por día, gancho con
   momento concreto) y **1 reel de prueba por día** marcado (hasta hoy salieron 0 de prueba y 20 normales).
 
 - 07/12 noche (dueño: "si algo está mal planificado, reemplazalo; siempre mantener la hora"): `reemplazo.mjs` en

@@ -459,7 +459,8 @@ export function cbListaDePieza(post, stem, dir = CB_DIR) {
 export function needsVideo(post, root = 'public', stem = post.date) {
   // stem = nombre en la cola (fecha o fecha-2). El mismo video sirve para el reel, la historia y TikTok.
   // También si el video es de antes del control de calidad o de otra codificación: se rehace.
-  const wants = post.instagram?.format === 'reel' || post.tiktok?.format === 'video';
+  // Un carrusel también lleva video si va a YouTube (dueño, 07/12/2026: "en todas las redes"): Shorts es solo video.
+  const wants = post.instagram?.format === 'reel' || post.tiktok?.format === 'video' || Boolean(post.youtube && !post.youtube.skip);
   if (!wants) return false;
   if (!existsSync(`${root}/redes/v/${stem}.mp4`)) return true;
   try {
