@@ -128,7 +128,7 @@
     "serie": "radar-de-barrio",
     "nombre": "Radar de Barrio",
     "posicion": 1,
-    "total": 3,
+    "total": 4,
     "rol": "abre"
   },
   "voz": {

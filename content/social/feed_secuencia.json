@@ -280,7 +280,7 @@
    "barrio": "Palermo",
    "serie": "radar-de-barrio",
    "estado": "planificada",
-   "at": "2026-12-08T09:08:16.345Z"
+   "at": "2026-12-08T09:09:24.669Z"
   },
   {
    "stem": "2026-12-09-5",
@@ -294,7 +294,7 @@
    "barrio": "La Boca",
    "serie": "sin-auto",
    "estado": "planificada",
-   "at": "2026-12-08T09:07:25.908Z"
+   "at": "2026-12-08T09:09:27.731Z"
   },
   {
    "stem": "2026-12-09",
@@ -308,7 +308,21 @@
    "barrio": "Palermo",
    "serie": "radar-de-barrio",
    "estado": "planificada",
-   "at": "2026-12-08T09:08:21.244Z"
+   "at": "2026-12-08T09:09:30.011Z"
+  },
+  {
+   "stem": "2026-12-09-6",
+   "date": "2026-12-09",
+   "publishAt": "15:30",
+   "familia": "C",
+   "variante": "contraste-noche",
+   "dominante": "noche",
+   "densidad": "media",
+   "encuadre": "dividido",
+   "barrio": "Chacarita",
+   "serie": "radar-de-barrio",
+   "estado": "planificada",
+   "at": "2026-12-08T09:09:33.859Z"
   },
   {
    "stem": "2026-12-09-7",
@@ -322,7 +336,7 @@
    "barrio": "Palermo",
    "serie": "radar-de-barrio",
    "estado": "planificada",
-   "at": "2026-12-08T09:08:24.902Z"
+   "at": "2026-12-08T09:09:40.641Z"
   }
  ]
 }

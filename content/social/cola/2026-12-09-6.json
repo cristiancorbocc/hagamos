@@ -1,0 +1,158 @@
+{
+  "date": "2026-12-09",
+  "publishAt": "15:30",
+  "pillar": "Plan para hoy",
+  "formatoEditorial": "mapa-barrio",
+  "motor": {
+    "modo": "explotacion"
+  },
+  "barrio": "Chacarita",
+  "estilo": "noche",
+  "link": "https://www.chehagamos.com/lugares/tipo/bodegones",
+  "sources": [
+    "src/places/details.ts#cementerio-chacarita",
+    "src/places/details.ts#albamonte",
+    "src/places/details.ts#el-imperio",
+    "src/places/details.ts#scannapieco",
+    "src/places/details.ts#bar-de-rodney"
+  ],
+  "experimento": {
+    "hipotesis": "Un mapa de un solo barrio con cinco paradas para un miércoles de tarde, publicado a las 15:30, se guarda más que una lista de lugares sueltos.",
+    "cambio": "Mapa de Chacarita con portada de pérdida (no termines en la cuadra equivocada) y cierre \"guardalo\", a las 15:30"
+  },
+  "slides": [
+    {
+      "kind": "cover",
+      "title": "Chacarita: no termines en la cuadra equivocada",
+      "subtitle": "5 paradas para esta tarde"
+    },
+    {
+      "kind": "item",
+      "title": "Cementerio de la Chacarita",
+      "lines": [
+        "El más grande de la ciudad.",
+        "Ahí descansa Carlos Gardel."
+      ],
+      "grafico": true,
+      "lugar": "cementerio-chacarita",
+      "barrio": "Chacarita"
+    },
+    {
+      "kind": "item",
+      "title": "Albamonte",
+      "lines": [
+        "Casa de comidas italiana sobre Corrientes.",
+        "Las pastas caseras mandan."
+      ],
+      "grafico": true,
+      "lugar": "albamonte",
+      "barrio": "Chacarita"
+    },
+    {
+      "kind": "item",
+      "title": "El Imperio de la Pizza",
+      "lines": [
+        "Frente a la estación Lacroze.",
+        "Fugazzeta con muzzarella y provenzal."
+      ],
+      "grafico": true,
+      "lugar": "el-imperio",
+      "barrio": "Chacarita"
+    },
+    {
+      "kind": "item",
+      "title": "Scannapieco",
+      "lines": [
+        "Helado artesanal frente al Mercado de Pulgas.",
+        "El dulce de leche es el sabor estrella."
+      ],
+      "grafico": true,
+      "lugar": "scannapieco",
+      "barrio": "Chacarita"
+    },
+    {
+      "kind": "item",
+      "title": "Bar de Rodney",
+      "lines": [
+        "Arrancó como almacén en los años treinta.",
+        "Interés Cultural de la Ciudad desde 2013."
+      ],
+      "grafico": true,
+      "lugar": "bar-de-rodney",
+      "barrio": "Chacarita",
+      "evitar": "Ir sin confirmar horarios"
+    },
+    {
+      "kind": "closing",
+      "title": "Guardalo antes de ir",
+      "subtitle": "Más bodegones y bares en chehagamos.com"
+    }
+  ],
+  "instagram": {
+    "format": "carousel",
+    "caption": "Chacarita no es solo el cementerio. Cinco paradas para armar la tarde del miércoles sin terminar en la cuadra equivocada.\n\nCementerio de la Chacarita: el más grande de la ciudad, donde descansa Gardel\nAlbamonte: casa de comidas italiana sobre Corrientes, con pastas caseras\nEl Imperio de la Pizza: fugazzeta frente a la estación Lacroze\nScannapieco: helado artesanal frente al Mercado de Pulgas\nBar de Rodney: un almacén de los años treinta, hoy bar notable\n\nConfirmá días y horarios en la fuente. Guardalo antes de ir. Más en chehagamos.com (link en la bio).\n\n#buenosaires #chacarita #quehacerenbuenosaires",
+    "alt": [
+      "Portada: Chacarita, no termines en la cuadra equivocada.",
+      "Cementerio de la Chacarita.",
+      "Albamonte, casa de comidas italiana.",
+      "El Imperio de la Pizza, frente a la estación Lacroze.",
+      "Scannapieco, heladería frente al Mercado de Pulgas.",
+      "Bar de Rodney, bar notable de Chacarita.",
+      "Cierre: más bodegones y bares en chehagamos.com."
+    ]
+  },
+  "tiktok": {
+    "format": "video",
+    "title": "5 paradas en Chacarita para esta tarde: guardalo",
+    "caption": "Guardalo: Cementerio de la Chacarita, Albamonte, El Imperio, Scannapieco y Bar de Rodney. Más en chehagamos.com #buenosaires #chacarita #quehacerenbuenosaires"
+  },
+  "youtube": {
+    "title": "5 paradas en Chacarita para una tarde de miércoles #Shorts",
+    "description": "Cinco paradas de Chacarita: el cementerio, Albamonte, El Imperio, Scannapieco y el Bar de Rodney. Más bodegones: https://www.chehagamos.com/lugares/tipo/bodegones\n\n#buenosaires #chacarita"
+  },
+  "facebook": {
+    "text": "Chacarita, cinco paradas para la tarde del miércoles: el Cementerio de la Chacarita, Albamonte, El Imperio de la Pizza, Scannapieco y el Bar de Rodney. Confirmá días y horarios en la fuente. Guardalo antes de ir. Más: https://www.chehagamos.com/lugares/tipo/bodegones"
+  },
+  "contexto": {
+    "dia_semana": "miércoles",
+    "franja": "tarde",
+    "es_feriado": false,
+    "vispera_feriado": false,
+    "finde_largo": false,
+    "finde_xl": false,
+    "dias_libres_restantes": 0,
+    "after_office_ok": true,
+    "clima_caba": null,
+    "mood_calendario": "semana",
+    "angulo": "Día hábil: planes cortos después del trabajo (after office desde las 18) o algo distinto para cortar la semana.",
+    "serie": "radar-de-barrio"
+  },
+  "portada": {
+    "familia": "C",
+    "variante": "contraste-noche"
+  },
+  "hilo": {
+    "serie": "radar-de-barrio",
+    "nombre": "Radar de Barrio",
+    "posicion": 3,
+    "total": 4,
+    "rol": "sigue",
+    "ancla": {
+      "stem": "2026-12-09",
+      "publishAt": "12:30",
+      "barrio": "Palermo"
+    }
+  },
+  "voz": {
+    "quien": "elena",
+    "duo": true,
+    "bloques": [
+      "¿Chacarita es solo cementerio? Cortá la rutina: cinco paradas.",
+      "El *Cementerio de la Chacarita*, donde descansa Gardel.",
+      "*Albamonte*: pastas caseras sobre Corrientes.",
+      "Una fugazzeta en *El Imperio*.",
+      "Helado en *Scannapieco*, frente a las pulgas.",
+      "Y el *Bar de Rodney*, un almacén de los treinta."
+    ]
+  }
+}
