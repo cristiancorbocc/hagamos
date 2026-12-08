@@ -126,7 +126,7 @@ export const verbo = (f: Famoso) => (f.vinculo ? VERBO[f.vinculo] : 'nació');
 export const preguntaBarrio = (f: Famoso) => `¿En qué barrio ${verbo(f)} ${f.nombre}?`;
 export const barrioTexto = (f: Famoso) => (f.zona ? `${f.barrio} (${f.zona})` : f.barrio ?? '');
 export const fuenteTexto = (f: Famoso, barrio = false) =>
-  barrio && f.fuentesBarrio === 1 ? 'Fuente: Wikipedia o Wikidata (revisado el 08/12/2026)' : 'Fuentes: Wikipedia y Wikidata (revisado el 08/12/2026)';
+  barrio && f.fuentesBarrio === 1 ? 'Fuente: Wikipedia o Wikidata (revisado el 08/12/2026)' : 'Fuentes: Wikipedia en dos idiomas y Wikidata (revisado el 08/12/2026)';
 
 /** Iniciales: "Gustavo Cerati" → "G. C." */
 export function iniciales(nombre: string): string {

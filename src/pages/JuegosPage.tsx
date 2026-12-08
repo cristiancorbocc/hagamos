@@ -14,7 +14,7 @@ export function JuegosPage() {
         <li>
           <Link to={FAMOSO_PATH} className="juegos-tarjeta">
             <span className="juegos-tarjeta-titulo">Famoso por barrio</span>
-            <span>150 famosos nacidos en la Ciudad: ¿de qué barrio son, cuándo nacieron, quién es por las pistas?</span>
+            <span>147 famosos nacidos en la Ciudad: ¿de qué barrio son, cuándo nacieron, quién es por las pistas?</span>
             <span className="juego-nota">De 2 a 4 equipos · unos 40 a 60 minutos · celulares guardados</span>
           </Link>
         </li>

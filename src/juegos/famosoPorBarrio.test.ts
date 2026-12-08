@@ -35,9 +35,9 @@ const equipos = (n: number) => Array.from({ length: n }, (_, i) => ({ nombre: `E
 const config = (T: number, P: CantidadPreguntas, semilla = 1): Config => ({ equipos: equipos(T), preguntas: P, tiempo: 60, semilla });
 
 describe('datos de los famosos', () => {
-  it('son 150, sin ids repetidos, con fecha válida y Wikidata', () => {
-    expect(FAMOSOS).toHaveLength(150);
-    expect(new Set(FAMOSOS.map((f) => f.id)).size).toBe(150);
+  it('son 147 (150 aprobados menos 3 con datos que no coinciden), sin ids repetidos, con fecha válida y Wikidata', () => {
+    expect(FAMOSOS).toHaveLength(147);
+    expect(new Set(FAMOSOS.map((f) => f.id)).size).toBe(147);
     for (const f of FAMOSOS) {
       expect(f.nacio).toMatch(/^\d{4}-\d{2}-\d{2}$/);
       expect(f.wikidata).toMatch(/^Q\d+$/);
@@ -52,7 +52,7 @@ describe('datos de los famosos', () => {
     expect(BARRIOS_DE_TRES.length).toBeGreaterThanOrEqual(8);
   });
   it('la pregunta de barrio usa el vínculo verificado', () => {
-    expect(preguntaBarrio(famoso('gustavo-cerati'))).toBe('¿En qué barrio se crió Gustavo Cerati?');
+    expect(preguntaBarrio(famoso('charly-garcia'))).toBe('¿En qué barrio se crió Charly García?');
     expect(preguntaBarrio(famoso('trueno'))).toBe('¿En qué barrio nació Trueno?');
   });
   it('pistas e iniciales', () => {

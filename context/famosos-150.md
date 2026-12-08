@@ -1,4 +1,4 @@
-# Famoso por barrio: los 150 famosos (v2, propuesta para aprobar, 08/12/2026)
+# Famoso por barrio: los 150 famosos (aprobada el 08/12/2026; 147 tras el doble chequeo)
 
 Lista del juego **Famoso por barrio** (`context/juegos-reglas.md`). Pedidos del dueño: "los famosos tienen que ser
 realmente porteños muy famosos" (07/12) y, el 08/12: cambiar 16 nombres por otros más famosos, sumar 50
@@ -22,6 +22,28 @@ jugar, no quiero disturbios entre los participantes".
    fuente ("Fuente: Wikipedia y Wikidata, revisado el 08/12/2026") para cortar cualquier discusión.
 5. **Fuera a propósito:** políticos en actividad, figuras de gobiernos de facto y personas con causas judiciales
    resonantes (por ejemplo, Pity Álvarez). El juego une la mesa, no la divide.
+
+## Doble chequeo con Wikipedia en tres idiomas (08/12/2026, después de aprobar)
+
+Pedido del dueño: "vos hacés todos los doble check de la data con la que los equipos van a jugar, podés usar
+Wikipedia". Se bajó el artículo de cada famoso en Wikipedia en español, inglés y portugués (desde los enlaces de
+Wikidata) y se cruzó fecha, lugar de nacimiento y barrio.
+
+- **Salen 3 (quedan 147):** María Martha Serra Lima (1944 en español, 1942 en inglés), Leandro N. Alem (1842 contra
+  1841) e Isabel Macedo (la Wikipedia en inglés dice que nació en San Salvador de Jujuy). No se reemplazan sin el
+  OK del dueño.
+- **Pierden el barrio (fuentes que se contradicen o ninguna que lo diga):** Gustavo Cerati (en español nació en
+  Palermo Chico, en inglés en Barracas; ninguna dice que se crió en Barracas), Emilia Attias y Javier Saviola.
+  Siguen en el juego sin pregunta de barrio.
+- **Barrio con 2 fuentes (dos Wikipedias coinciden, ninguna contradice): 32.** Cambia el verbo en 7: Spinetta
+  (se crió en Núñez), Peretti (se crió en Constitución), Niní Marshall (vivió en Caballito), Justo Suárez (vivió en
+  Mataderos), Rodrigo de la Serna (se crió), Nicole Neumann (vivió) y José Manuel Moreno (se crió en La Boca).
+- **Barrio con 1 fuente: 27** (entre ellos Ciro, Dillom y Marzolini, que bajan de 2 a 1). Siguen en las rondas de
+  barrio con la fuente a la vista. Si solo jugaran los de 2 fuentes, quedarían 3 barrios con 3 famosos (La Boca,
+  Palermo, Belgrano) y la ronda 5 necesita 8: la regla del punto 4 queda para cuando el curador consiga las
+  segundas fuentes.
+- Sin cambios en las fechas de los demás: mes y año coinciden en las tres Wikipedias y Wikidata (las diferencias de
+  un día o de parientes no cuentan).
 
 ## Los cambios de esta versión
 
@@ -94,7 +116,7 @@ tiene. Cómo hacerla bien:
 
 | # | Famoso (disciplina) | Nació | Barrio y vínculo | Fuentes del barrio | Wikidata | Estado | Nota |
 |---|---|---|---|---|---|---|---|
-| 1 | Gustavo Cerati (músico, Soda Stereo) | 11/08/1959 | Barracas (se crió) | 2 (Wikidata + Wikipedia) | Q533284 | sigue | Nació en un sanatorio de Palermo; la familia vivía en Barracas |
+| 1 | Gustavo Cerati (músico, Soda Stereo) | 11/08/1959 | — (las fuentes se contradicen) | — | Q533284 | sigue | Nació en un sanatorio de Palermo; la familia vivía en Barracas |
 | 2 | Charly García (músico) | 23/10/1951 | Caballito (se crió) | 2 (Wikidata + Wikipedia) | Q467940 | sigue |  |
 | 3 | Luis Alberto Spinetta (músico) | 23/01/1950 | Núñez (nació) | 1 (Wikipedia) | Q957627 | sigue |  |
 | 4 | Andrés Calamaro (músico) | 22/08/1961 | — | — | Q523995 | sigue |  |
@@ -127,7 +149,7 @@ tiene. Cómo hacerla bien:
 | 31 | Celeste Carballo (cantante de rock) | 21/09/1956 | — | — | Q5760112 | nuevo |  |
 | 32 | Víctor Heredia (cantautor) | 24/01/1947 | Monserrat (nació) | 1 (Wikipedia) | Q513668 | nuevo |  |
 | 33 | Luis Aguilé (cantante) | 24/02/1936 | — | — | Q2187957 | nuevo |  |
-| 34 | María Martha Serra Lima (cantante) | 19/12/1944 | — | — | Q6782081 | nuevo |  |
+| 34 | ~~María Martha Serra Lima (cantante)~~ | — | — | — | Q6782081 | sale 08/12 | Año distinto según la Wikipedia |
 | 35 | Alberto Castillo (cantor de tango) | 07/12/1914 | Parque Avellaneda (nació) | 1 (Wikipedia) | Q441365 | nuevo |  |
 | 36 | Ciro Martínez (músico, Los Piojos) | 11/01/1968 | Villa del Parque (nació) | 2 (Wikidata + Wikipedia) | Q4760174 | nuevo |  |
 | 37 | Juanse (músico, Ratones Paranoicos) | 03/06/1962 | Villa Devoto (se crió) | 1 (Wikipedia) | Q5954056 | nuevo |  |
@@ -176,7 +198,7 @@ tiene. Cómo hacerla bien:
 | 75 | Arturo Puig (actor) | 17/11/1944 | — | — | Q4801782 | nuevo |  |
 | 76 | Gerardo Romano (actor) | 06/07/1946 | — | — | Q5550305 | nuevo |  |
 | 77 | Florencia Bertotti (actriz, Floricienta) | 15/03/1983 | — | — | Q526112 | nuevo |  |
-| 78 | Isabel Macedo (actriz) | 02/08/1975 | Palermo (vivió de chica) | 1 (Wikipedia) | Q690918 | nuevo |  |
+| 78 | ~~Isabel Macedo (actriz)~~ | — | — | — | Q690918 | sale 08/12 | Lugar de nacimiento distinto según la Wikipedia |
 | 79 | Romina Yan (actriz, Chiquititas) | 05/09/1974 | — | — | Q2539961 | nuevo |  |
 | 80 | Celeste Cid (actriz) | 19/01/1984 | San Cristóbal (se crió) | 2 (Wikidata + Wikipedia) | Q750614 | nuevo | Wikidata la da nacida ahí; Wikipedia dice que creció ahí |
 | 81 | Araceli González (actriz) | 19/06/1967 | Villa Lugano (nació) | 1 (Wikipedia) | Q2675069 | nuevo |  |
@@ -187,7 +209,7 @@ tiene. Cómo hacerla bien:
 | 86 | Nicole Neumann (modelo y conductora) | 31/10/1980 | Belgrano (vivió de chica) | 1 (Wikipedia) | Q5814410 | nuevo |  |
 | 87 | Dolores Fonzi (actriz) | 19/07/1978 | — | — | Q929860 | nuevo |  |
 | 88 | Julieta Díaz (actriz) | 09/09/1977 | — | — | Q586715 | nuevo |  |
-| 89 | Emilia Attias (actriz) | 20/03/1987 | Belgrano (nació) | 1 (Wikidata) | Q129615 | nuevo |  |
+| 89 | Emilia Attias (actriz) | 20/03/1987 | — (sin apoyo en Wikipedia) | — | Q129615 | nuevo |  |
 | 90 | Luciano Castro (actor) | 16/03/1975 | Villa del Parque (nació) | 1 (Wikipedia) | Q2617654 | nuevo |  |
 | 91 | Andrea del Boca (actriz) | 18/10/1965 | — | — | Q287873 | reemplazo |  |
 | 92 | Juana Viale (actriz y conductora) | 15/04/1982 | — | — | Q9016209 | nuevo |  |
@@ -203,7 +225,7 @@ tiene. Cómo hacerla bien:
 |---|---|---|---|---|---|---|---|
 | 98 | Alfredo Di Stéfano (futbolista) | 04/07/1926 | Barracas (nació) | 1 (Wikipedia) | Q164546 | sigue |  |
 | 99 | Diego Simeone (futbolista y DT) | 28/04/1970 | San Nicolás (se crió) | 1 (Wikipedia) | Q258115 | sigue |  |
-| 100 | Javier Saviola (futbolista) | 11/12/1981 | Belgrano (nació) | 1 (Wikidata) | Q186071 | sigue |  |
+| 100 | Javier Saviola (futbolista) | 11/12/1981 | — (sin apoyo en Wikipedia) | — | Q186071 | sigue |  |
 | 101 | Ángel Labruna (futbolista y DT) | 28/09/1918 | Palermo (nació) | 1 (Wikipedia) | Q251721 | sigue |  |
 | 102 | Carlos Bianchi (futbolista y DT) | 26/04/1949 | — | — | Q449873 | sigue |  |
 | 103 | Juan Pablo Sorín (futbolista) | 05/05/1976 | — | — | Q220746 | sigue |  |
@@ -255,7 +277,7 @@ tiene. Cómo hacerla bien:
 | 144 | Bernardino Rivadavia (primer presidente) | 20/05/1780 | — | — | Q188891 | reemplazo |  |
 | 145 | Manuel Dorrego (gobernador de Buenos Aires) | 11/06/1787 | — | — | Q2562334 | reemplazo |  |
 | 146 | Juan Martín de Pueyrredón (director supremo) | 18/12/1777 | — | — | Q303615 | reemplazo |  |
-| 147 | Leandro N. Alem (político, fundador de la UCR) | 11/03/1842 | Balvanera (nació) | 1 (Wikipedia) | Q2621980 | reemplazo |  |
+| 147 | ~~Leandro N. Alem (político, fundador de la UCR)~~ | — | — | — | Q2621980 | sale 08/12 | Año distinto según la Wikipedia |
 | 148 | Mariquita Sánchez de Thompson (patriota, en su casa se cantó el Himno) | 01/11/1786 | — | — | Q6553420 | reemplazo |  |
 | 149 | Jorge Newbery (pionero de la aviación) | 28/05/1875 | — | — | Q2632411 | reemplazo |  |
 | 150 | Adrián Paenza (matemático y periodista) | 09/05/1949 | — | — | Q8189869 | nuevo |  |
