@@ -21,6 +21,7 @@ import { existsSync, mkdirSync, readdirSync, readFileSync, statSync, writeFileSy
 import { queueStems, validatePost, validateReply } from './validate.mjs';
 import { postCredits, withPlayedMusic } from './musica.mjs';
 import { youtubeText } from './captions.mjs';
+import { SPECS, ganchoAparte, recortarHashtags } from './buenas-practicas.mjs';
 import { FEED_DESDE, SERIES, anotarSecuencia, hiloDe, serieDe } from './feed-armonia.mjs';
 import { qualityProblems } from './calidad.mjs';
 import { registrar as registrarVisuales } from './visual-history.mjs';
@@ -333,7 +334,9 @@ export const facebookLink = (link) => {
 
 /** Texto del post de Facebook: el de Instagram sin "link en la bio" (acá el link se clica) más el link medido. */
 export function fbText(post) {
-  const base = (post.facebook?.text ?? post.instagram?.caption ?? post.tiktok?.caption ?? '').replace(/\s*\(link en la bio\)/gi, '').trim();
+  // Buenas prácticas (08/12/2026): en Facebook rinden hasta 3 hashtags; los de más (los de Instagram) se sacan.
+  // Y el gancho (primera oración) va en su propio renglón para que se lea antes del "Ver más".
+  const base = ganchoAparte(recortarHashtags((post.facebook?.text ?? post.instagram?.caption ?? post.tiktok?.caption ?? '').replace(/\s*\(link en la bio\)/gi, ''), SPECS.facebook.hashtags[1]), SPECS.facebook.visible);
   const music = postCredits(post, post.instagram?.format === 'reel');
   return [base, post.link ? `Todo el plan: ${facebookLink(post.link)}` : '', music ?? ''].filter(Boolean).join('\n\n');
 }

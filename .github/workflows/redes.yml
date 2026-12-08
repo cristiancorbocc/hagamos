@@ -211,7 +211,8 @@ jobs:
           if [ "$(node scripts/social/video.mjs hoy --remotion)$(node scripts/social/video.mjs manana --remotion)" != "nono" ] && [ ! -d remotion/node_modules ]; then npm ci --prefix remotion --no-audit --no-fund; fi
           command -v ffmpeg > /dev/null || (sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg > /dev/null)
           pip install -q edge-tts || echo "::warning::sin edge-tts: los videos con voz salen con música sola"
-          for s in $(node scripts/social/cobertura.mjs --sin-placas); do node scripts/social/render.mjs "$s" || true; done
+          # Placas que faltan y, sin apuro, las dibujadas con el diseño anterior de zonas seguras (solo lo no publicado).
+          for s in $(node scripts/social/cobertura.mjs --sin-placas) $(node scripts/social/cobertura.mjs --zonas-viejas); do node scripts/social/render.mjs "$s" || true; done
           [ "$hoy" = "si" ] && node scripts/social/video.mjs hoy
           [ "$man" = "si" ] && node scripts/social/video.mjs manana
           if [ -z "$(git status --porcelain -- public/redes)" ]; then exit 0; fi

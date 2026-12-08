@@ -2,6 +2,7 @@
 import React from 'react';
 import { AbsoluteFill, Img, interpolate, spring, staticFile, useCurrentFrame, useVideoConfig } from 'remotion';
 import { BRAND, FPS, INK, PAPER, PALETAS, SUN, type Foto, type Look, type Paleta } from './marca';
+import { ZONA } from './zonas';
 
 const clamp = { extrapolateLeft: 'clamp', extrapolateRight: 'clamp' } as const;
 
@@ -194,12 +195,13 @@ export const Barrio: React.FC<{ desde: number; nombre: string; paleta?: Paleta }
 export const Recorrido: React.FC<{ total: number; actual: number; progreso: number }> = ({ total, actual, progreso }) => {
   const frame = useCurrentFrame();
   const { width } = useVideoConfig();
-  const ancho = width - 260;
+  // Zonas seguras (08/12/2026): dentro de la zona universal (antes en y=230, bajo las pestañas de TikTok y la búsqueda de Shorts).
+  const ancho = Math.min(width - 260, ZONA.ancho - 60);
   const paso = ancho / (total - 1);
   const lleno = Math.min(ancho, paso * (actual + progreso));
   const pulso = 1 + 0.25 * Math.abs(Math.sin(frame / 5));
   return (
-    <div style={{ position: 'absolute', top: 230, left: 130, width: ancho, height: 60, fontFamily: 'Archivo, sans-serif' }}>
+    <div style={{ position: 'absolute', top: ZONA.arriba, left: ZONA.izq + 30, width: ancho, height: 60, fontFamily: 'Archivo, sans-serif' }}>
       <div style={{ position: 'absolute', top: 27, left: 0, width: ancho, height: 6, backgroundColor: 'rgba(255,247,242,0.35)', borderRadius: 3 }} />
       <div style={{ position: 'absolute', top: 27, left: 0, width: lleno, height: 6, backgroundColor: SUN, borderRadius: 3 }} />
       {Array.from({ length: total }, (_, i) => {

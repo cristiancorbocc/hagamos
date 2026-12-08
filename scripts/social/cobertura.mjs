@@ -10,6 +10,7 @@
 //   node scripts/social/cobertura.mjs --sin-placas                → piezas de hoy y mañana sin placas dibujadas (una por línea)
 import { existsSync, readFileSync, readdirSync, writeFileSync } from 'node:fs';
 import { placasAlDia } from './calidad.mjs';
+import { ZONAS_VERSION, yaPublicada } from './zonas-seguras.mjs';
 import { leerFeriados } from './contexto-temporal.mjs';
 import { leerReservas, piezaDeReserva } from './reemplazo.mjs';
 import { SLOT_STEM, slotsFor, validatePost } from './validate.mjs';
@@ -75,6 +76,24 @@ export function sinPlacas(nowMs, { stems, leer, placas = tienePlacas } = {}) {
     .sort();
 }
 
+/** Sello de placas con otra versión de zonas (o sin versión), sin publicar todavía. */
+export const placasZonasViejas = (stem, root = 'public') => {
+  try {
+    return JSON.parse(readFileSync(`${root}/redes/p/${stem}/calidad.json`, 'utf8')).zonas !== ZONAS_VERSION;
+  } catch {
+    return false;
+  }
+};
+
+export function zonasViejas(nowMs, { stems, leer, vieja = placasZonasViejas, publicada = yaPublicada } = {}) {
+  const hoy = enBA(nowMs).fecha;
+  const dias = new Set([hoy, sumarDia(hoy, 1)]);
+  return stems.filter((s) => dias.has(s.slice(0, 10)) && !publicada(s)).filter((s) => {
+    const p = leer(s);
+    return p && !p.borrado && p.slides?.length && vieja(s);
+  }).sort();
+}
+
 /**
  * Feriados (dueño, 08/12/2026: "¿por qué no teníamos contenido hoy?"). El 08/12 la rutina no pudo escribir 5 turnos
  * (en feriado solo valen parques, paseos y miradores o lugares con "abreFeriado") y las 4 reservas eran museos, bares y
@@ -117,6 +136,13 @@ if (process.argv[1]?.endsWith('cobertura.mjs')) {
   const horas = i > 0 ? Number(process.argv[i + 1]) : ANTICIPACION_HORAS;
   const now = Date.now();
   const leer = (stem) => (existsSync(`content/social/cola/${stem}.json`) ? JSON.parse(readFileSync(`content/social/cola/${stem}.json`, 'utf8')) : null);
+  // Zonas seguras (08/12/2026): piezas de hoy y mañana sin publicar con placas del diseño anterior. Las redibuja el
+  // paso "Adelantar" (después de publicar), nunca el turno: lo viejo sale igual en hora.
+  if (process.argv.includes('--zonas-viejas')) {
+    const stems = readdirSync('content/social/cola').filter((f) => /^d{4}-d{2}-d{2}(-d)?.json$/.test(f)).map((f) => f.slice(0, -5));
+    for (const s of zonasViejas(now, { stems, leer })) console.log(s);
+    process.exit(0);
+  }
   if (process.argv.includes('--sin-placas')) {
     const stems = readdirSync('content/social/cola').filter((f) => /^\d{4}-\d{2}-\d{2}(-\d)?\.json$/.test(f)).map((f) => f.slice(0, -5));
     for (const s of sinPlacas(now, { stems, leer })) console.log(s);

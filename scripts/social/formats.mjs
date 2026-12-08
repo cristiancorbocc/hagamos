@@ -11,15 +11,18 @@ import { mkdirSync, readdirSync, rmSync, writeFileSync } from 'node:fs';
 import sharp from 'sharp';
 import { MAX_UPSCALE, MOTION_ZOOM, photoCover } from './fotos-hd.mjs';
 import { planSegments } from './formatPlan.mjs';
-import { BRAND, CREDITOS_EN_PANTALLA, INK, PAPER, SUN, renderSlides, rect, stepsOf, text } from './render.mjs';
+import { BRAND, CREDITOS_EN_PANTALLA, INK, PAPER, SUN, renderSlides, rect, revisarZona, stepsOf, text } from './render.mjs';
+import { zona } from './zonas-seguras.mjs';
 
 export const VW = 1080;
 export const VH = 1920;
 const PAD = 80;
-// Zona segura (TikTok, Reels, Shorts): texto entre y=250 y y=1480, y 140 px libres a la derecha.
-const SAFE_TOP = 260;
-const SAFE_BOTTOM = 1480;
-const TEXT_W = VW - PAD - 140;
+// Zona segura universal (zonas-seguras.json): texto entre y=290 y y=1360, de x=80 a x=880 (200 px libres a la derecha).
+const ZV = zona('vertical');
+const SAFE_TOP = ZV.y;
+const SAFE_BOTTOM = ZV.y2;
+const TEXT_W = ZV.x2 - PAD;
+let FUERA = [];
 
 const gradient = (from, to) =>
   Buffer.from(
@@ -97,10 +100,11 @@ export async function overlayPng(ov) {
     layers.push({ input: p.box, left: PAD, top: SAFE_BOTTOM - p.h }, { input: p.t.input, left: PAD + 24, top: SAFE_BOTTOM - p.h + 14 });
   } else if (ov.type === 'versus') {
     const half = VH / 2;
-    const q = await text(ov.question, { size: 76, color: PAPER, width: VW - 2 * PAD, maxH: 230, align: 'center' });
+    const q = await text(ov.question, { size: 76, color: PAPER, width: TEXT_W, maxH: 230, align: 'center' });
     const bandH = q.height + 60;
     layers.push({ input: await rect(VW, bandH, INK).png().toBuffer(), left: 0, top: Math.round(half - bandH / 2) });
-    layers.push({ input: q.input, left: Math.round((VW - q.width) / 2), top: Math.round(half - q.height / 2) });
+    // Centrada en la zona segura (no en el lienzo): a la altura del medio están los botones de la derecha.
+    layers.push({ input: q.input, left: Math.round(ZV.x + (ZV.w - q.width) / 2), top: Math.round(half - q.height / 2) });
     const a = await pill(`A · ${ov.a}`, { bg: BRAND, size: 50 });
     const b = await pill(`B · ${ov.b}`, { bg: SUN, color: INK, size: 50 });
     layers.push({ input: a.box, left: PAD, top: SAFE_TOP + 10 }, { input: a.t.input, left: PAD + 24, top: SAFE_TOP + 24 });
@@ -110,6 +114,7 @@ export async function overlayPng(ov) {
     if (credits[0]) layers.push(...(await creditLayer(`A: ${credits[0]}`, Math.round(half - bandH / 2) - 40)));
     if (credits[1]) layers.push(...(await creditLayer(`B: ${credits[1]}`, bTop + b.h + 16)));
   }
+  FUERA.push(...revisarZona(VH, layers, ov.type));
   return sharp({ create: { width: VW, height: VH, channels: 4, background: { r: 0, g: 0, b: 0, alpha: 0 } } })
     .composite(layers)
     .png()
@@ -156,6 +161,7 @@ export async function renderFormat(stem, post, root = 'public/redes/p') {
   }
   const segments = [];
   const quality = [];
+  FUERA = [];
   for (const [i, s] of plan.entries()) {
     const nn = String(i + 1).padStart(2, '0');
     writeFileSync(`${dir}/${nn}-fondo.jpg`, await backgroundJpg(s.bg, frames, MOTION_ZOOM[s.motion] ?? 1, quality));
@@ -167,7 +173,7 @@ export async function renderFormat(stem, post, root = 'public/redes/p') {
     segments.push(seg);
   }
   // Sello de calidad: cada foto con su tamaño real y cuánto se estiró. Sin sello, publish.mjs no publica el video.
-  writeFileSync(`${dir}/manifest.json`, `${JSON.stringify({ formato: post.formato, segments, calidad: { fotos: quality, maxUpscale: MAX_UPSCALE } }, null, 2)}\n`);
+  writeFileSync(`${dir}/manifest.json`, `${JSON.stringify({ formato: post.formato, segments, calidad: { fotos: quality, maxUpscale: MAX_UPSCALE }, zonaSegura: [...new Set(FUERA)] }, null, 2)}\n`);
   return segments.map((s) => s.bg);
 }
 

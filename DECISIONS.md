@@ -8,6 +8,17 @@
   sin "alegre"/"misterio"; un video ya armado con esos temas se rehace. YouTube: lo que el dueño pide bajar queda
   privado (reversible), no se borra. Pendiente: más pistas propias para no repetir.
 
+## Zonas seguras y buenas prácticas de cada red (08/12/2026, dueño)
+- Dueño: "necesito que el contenido en redes considere las zonas seguras y tome las buenas prácticas de cada medio".
+- Hallazgo: la zona universal ya estaba investigada (arriba 290, abajo 560, derecha 200 px), pero render, formatos y
+  Remotion usaban números propios más flojos (abajo 420/440, derecha 140). En las placas animadas el número grande y el
+  mini-mapa caían en la franja que tapan usuario y texto; los subtítulos quedaban bajo el título y el canal de Shorts.
+- Decisión: una sola fuente (`scripts/social/zonas-seguras.json`) para placas, formatos, video y Remotion; cada texto se
+  mide al dibujar (`zonaSegura` en el sello) y un test exige cero afuera. Copy por red en `buenas-practicas.mjs`:
+  auto lo seguro (título de Shorts por palabra, 3 hashtags y gancho aparte en Facebook), aviso lo editorial, freno solo
+  el video fuera de 3 a 90 s. Lo ya dibujado se rehace sin apuro y nunca en el turno (no retrasa). Detalle:
+  `docs/REDES_BUENAS_PRACTICAS.md`.
+
 ## Redes en hora y en forma (08/12/2026, dueño)
 - Dueño: "quiero que salga en tiempo y en forma… no podemos tener este tipo de errores". El turno de las 15:30 no salió
   (piezas sin placas rompieron el video y el paso cortaba el turno) y el de las 08:00 salía tarde a diario.

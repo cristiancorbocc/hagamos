@@ -6,6 +6,7 @@
 import { existsSync, readFileSync, readdirSync, writeFileSync } from 'node:fs';
 import { QUEUE_FILE } from './validate.mjs';
 import { postCredits, withPlayedMusic } from './musica.mjs';
+import { cortarPorPalabra } from './buenas-practicas.mjs';
 
 const esc = (s) => String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
 const DAYS = ['domingo', 'lunes', 'martes', 'miércoles', 'jueves', 'viernes', 'sábado'];
@@ -34,7 +35,8 @@ export function youtubeText(post) {
   if (!isVideo) return null;
   const base = post.youtube?.title ?? post.tiktok?.title ?? post.slides?.[0]?.title ?? 'Che, hagamos';
   // El #Shorts va una sola vez, aunque el título propio ya lo traiga.
-  const title = `${base.replace(/\s*#shorts/gi, '').slice(0, 88).trim()} #Shorts`;
+  // Buenas prácticas (08/12/2026): el título se corta por palabra (nunca "Recol #Shorts") y entra en los 100 de YouTube.
+  const title = `${cortarPorPalabra(base.replace(/\s*#shorts/gi, ''), 100 - ' #Shorts'.length)} #Shorts`;
   // En YouTube el link va en la misma descripción: "(link en la bio)" no aplica.
   const body = (post.youtube?.description ?? post.instagram?.caption ?? post.tiktok?.caption ?? '').replace(/\s*\(link en la bio\)/gi, '');
   const description = [body, post.link ? `Todo el plan: ${youtubeLink(post.link)}` : '', postCredits(post) ?? '']

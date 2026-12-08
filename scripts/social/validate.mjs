@@ -2,6 +2,7 @@
 // El control profundo (que cada link y cada dato exista en el sitio) está en src/social/cola.test.ts.
 
 import { existsSync, readFileSync } from 'node:fs';
+import { avisosBuenasPracticas } from './buenas-practicas.mjs';
 import { formatoErrors } from './formatPlan.mjs';
 import { trackById } from './musica.mjs';
 import { vozProblems } from './voz.mjs';
@@ -298,6 +299,8 @@ if (process.argv[1]?.endsWith('validate.mjs')) {
     const e = validatePost(post, { stem });
     if (e.length) mal++;
     console.log(e.length ? [`✗ ${stem}`, ...e.map((x) => `  - ${x}`)].join('\n') : `✓ ${stem}`);
+    // Buenas prácticas de cada red (08/12/2026): avisos para corregir al producir; no frenan la publicación.
+    for (const a of avisosBuenasPracticas(post)) console.log(`  ⚠ ${a}`);
   }
   process.exit(mal ? 1 : 0);
 }

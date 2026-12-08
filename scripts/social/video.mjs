@@ -22,6 +22,7 @@ import { vozDePieza } from './voz-evolutiva.mjs';
 import { CB_DIR, cbLista, generarVozCb, segmentosCb } from './voz-cb.mjs';
 import { elegirPistaPropia, pistasGroove, vibraDe } from './musica-propia.mjs';
 import { historial, remotionProblems } from './variedad.mjs';
+import { ZONAS_VERSION, yaPublicada, zona } from './zonas-seguras.mjs';
 
 const SECONDS = 3.2;
 const FADE = 0.4;
@@ -42,13 +43,12 @@ export const TRANSITIONS = {
 };
 
 /**
- * Zona segura común a TikTok, Reels e historias:
- * - arriba, unos 240 px (encabezado y, en la grilla del perfil de Instagram, el recorte 3:4 del reel);
- * - abajo, unos 420 px (texto, música y caja de respuesta);
- * - a la derecha, unos 140 px (botones).
- * En el modo clásico la placa se achica a 880×1100 y va en y=250; en el animado, render.mjs ya respeta la zona.
+ * Zona segura universal 9:16 (zonas-seguras.json, la intersección de TikTok, Reels, Shorts, Reels de Facebook e
+ * historias): arriba 290 px, abajo 560 px, izquierda 80 px y derecha 200 px. En el modo clásico la placa 4:5 se achica
+ * para entrar en esa franja (840×1050, de y=290 a y=1340); en el animado, render.mjs ya dibuja dentro de la zona.
  */
-export const FG = { w: 880, h: 1100, x: 60, y: 250 };
+const ZV = zona('vertical');
+export const FG = { w: 840, h: 1050, x: ZV.x, y: ZV.y };
 
 /**
  * Cuánto dura cada placa en pantalla. El video se entiende SIN texto en la publicación ni sonido: todo lo dice la
@@ -383,6 +383,7 @@ export function makeVideo(date, root = 'public', music = undefined) {
   const stamp = {
     guion: guionDe(post),
     version: VIDEO_QUALITY,
+    zonas: ZONAS_VERSION,
     ...probe(out),
     music: remotion ? remotion.musica.id : track ? chosen.id : null,
     voz: vo ? vo.voz : null,
@@ -487,7 +488,7 @@ export function enTurno(post, now = Date.now()) {
   return diff <= TURNO_ADELANTE_MIN && diff >= -360;
 }
 
-export function needsVideo(post, root = 'public', stem = post.date) {
+export function needsVideo(post, root = 'public', stem = post.date, { mejoras = true } = {}) {
   // stem = nombre en la cola (fecha o fecha-2). El mismo video sirve para el reel, la historia y TikTok.
   // También si el video es de antes del control de calidad o de otra codificación: se rehace.
   // Un carrusel también lleva video si va a YouTube (dueño, 07/12/2026: "en todas las redes"): Shorts es solo video.
@@ -497,6 +498,9 @@ export function needsVideo(post, root = 'public', stem = post.date) {
   try {
     const sello = JSON.parse(readFileSync(`${root}/redes/v/${stem}.calidad.json`, 'utf8'));
     if (sello.version !== VIDEO_QUALITY) return true;
+    // Zonas seguras (dueño, 08/12/2026): lo armado con el diseño anterior se rehace, pero solo "sin apuro" (paso
+    // Adelantar, mejoras = true) y si todavía no salió. En el turno (--turno) no: el video viejo sale igual en hora.
+    if (mejoras && sello.zonas !== ZONAS_VERSION && !yaPublicada(stem)) return true;
     // Dueño, 08/12/2026: música de videojuego. Lo armado con un tema que quedó afuera se rehace con música propia.
     if (temaFuera(sello.music)) return true;
     // Y lo armado con el catálogo CC BY (respaldo) se rehace con la música propia si el banco tiene pistas.
@@ -531,7 +535,7 @@ if (process.argv[1]?.endsWith('video.mjs')) {
   // después de publicar (paso "Adelantar videos"): el 08/12/2026 el turno de las 08:00 salía 6 a 15 minutos tarde
   // porque la primera corrida del día armaba los 8 videos antes de publicar.
   const soloTurno = process.argv.includes('--turno');
-  const pending = (date.length > 10 ? [date] : queueStems(existsSync(dir) ? readdirSync(dir) : [], day).filter((s) => needsVideo(leer(s), 'public', s))).filter(
+  const pending = (date.length > 10 ? [date] : queueStems(existsSync(dir) ? readdirSync(dir) : [], day).filter((s) => needsVideo(leer(s), 'public', s, { mejoras: !soloTurno }))).filter(
     (s) => !soloTurno || enTurno(leer(s)),
   );
   // Por orden de horario: si no alcanza el tiempo, sale primero lo que se publica antes.

@@ -7,6 +7,7 @@ import { AbsoluteFill, interpolate, Sequence, spring, staticFile, useCurrentFram
 import { FPS, INK, LOOK_BASE, PALETAS, PAPER, ajustar, duracion, golpe, inicios, tramos, volumenMusica, vozManda, type Foto, type Guion, type Look, type Parada } from './marca';
 import { Barrio, Corte, FotoViva, Golpe, latido, Logo, Recorrido, Resaltado, Sombra, Titulo } from './piezas';
 import { BadgeClima, BadgeGasto, BadgeHora, Evitar, Grano, Kicker, MiniMapa, Subtitulos, TarjetaEditorial, Tratamiento } from './editorial';
+import { SUBS, ZONA } from './zonas';
 
 /** Nombre de revista de cada formato editorial (etiqueta arriba del gancho). */
 const FORMATO: Record<string, string> = { 'anti-plan': 'El Anti-Plan', 'micro-itinerario': 'Micro-Itinerario', duelo: 'El Duelo', zoom: 'Zoom', 'mapa-barrio': 'Mapa de barrio', clima: 'Según el clima', ranking: 'El Ranking', historia: 'La historia detrás', 'segun-con-quien': 'Según con quién vas', 'como-hacer': 'Cómo hacerlo bien', 'porteno-vs-turista': 'Porteño vs. turista', 'mito-verdad': '¿Mito o verdad?' };
@@ -15,7 +16,12 @@ const FUENTE = 'Archivo, sans-serif';
 const sombraTexto = '0 6px 28px rgba(0,0,0,0.55)';
 const clamp = { extrapolateLeft: 'clamp', extrapolateRight: 'clamp' } as const;
 /** Tamaño de letra para que un renglón entre en el ancho (sin cortar palabras). */
-const entra = (texto: string, max: number, ancho = 1500) => Math.min(max, Math.floor(ancho / Math.max(1, texto.length)));
+// Zonas seguras (08/12/2026): el texto va de x=90 a x=ZONA.x2 (790 px, antes 900): los anchos de "entra" se escalan.
+const ANCHO_TEXTO = ZONA.x2 - 90;
+const ESCALA = ANCHO_TEXTO / 900;
+const entra = (texto: string, max: number, ancho = 1500) => Math.min(max, Math.floor((ancho * ESCALA) / Math.max(1, texto.length)));
+/** Centrado dentro de la zona (no del lienzo): a la derecha están los botones de cada red. */
+const centroZona = { paddingLeft: ZONA.izq, paddingRight: ZONA.der } as const;
 const FACTOR_LOOK = { bloque: 1.08, contorno: 1.14, sticker: 1.3 } as const;
 
 /** Gancho: montaje (una foto por golpe), etiqueta, frase y remate. */
@@ -42,11 +48,11 @@ const Gancho: React.FC<{ g: Guion; look: Look; fotos: Foto[] }> = ({ g, look, fo
           <AbsoluteFill style={{ backgroundColor: INK }} />
         )}
         <AbsoluteFill style={{ backgroundColor: pal.velo }} />
-        <AbsoluteFill style={{ justifyContent: 'center', alignItems: 'center', fontFamily: FUENTE }}>
+        <AbsoluteFill style={{ justifyContent: 'center', alignItems: 'center', fontFamily: FUENTE, ...centroZona }}>
           {/* Golpe gigante desde el cuadro 0 (dueño, 07/12/2026, benchmark de reels): la etiqueta es el golpe que dice la
               voz, en dos renglones si hace falta, y ya está entrando en el primer cuadro (desde -3). */}
           <Golpe desde={-3}>
-            <div style={{ backgroundColor: pal.acento, color: pal.tintaAcento, fontWeight: 800, fontSize: Math.min(150, Math.floor(1700 / Math.max(1, Math.ceil(g.gancho.etiqueta.length / 2)))), lineHeight: 1, letterSpacing: 4, textTransform: 'uppercase', textAlign: 'center', maxWidth: 900, padding: '18px 44px', borderRadius: 22, transform: 'rotate(-4deg)' }}>
+            <div style={{ backgroundColor: pal.acento, color: pal.tintaAcento, fontWeight: 800, fontSize: Math.min(150, Math.floor((1700 * ESCALA) / Math.max(1, Math.ceil(g.gancho.etiqueta.length / 2))), Math.floor((ZONA.ancho - 178) / (0.74 * Math.max(1, ...g.gancho.etiqueta.split(/\s+/).map((w) => w.length))))), lineHeight: 1, letterSpacing: 4, textTransform: 'uppercase', textAlign: 'center', maxWidth: ZONA.ancho - 90, padding: '18px 44px', borderRadius: 22, transform: 'rotate(-4deg)' }}>
               {g.gancho.etiqueta}
             </div>
           </Golpe>
@@ -72,7 +78,7 @@ const Gancho: React.FC<{ g: Guion; look: Look; fotos: Foto[] }> = ({ g, look, fo
         </AbsoluteFill>
       )}
       <AbsoluteFill style={{ backgroundColor: pal.velo }} />
-      <AbsoluteFill style={{ justifyContent: 'center', alignItems: 'flex-start', padding: '0 90px', fontFamily: FUENTE }}>
+      <AbsoluteFill style={{ justifyContent: 'center', alignItems: 'flex-start', padding: `${ZONA.arriba}px ${ZONA.der}px ${ZONA.abajo}px 90px`, fontFamily: FUENTE }}>
         {g.formato && (FORMATO[g.formato] ?? g.formatoNombre) ? (
           <div style={{ marginBottom: 30 }}>
             <Kicker texto={FORMATO[g.formato] ?? g.formatoNombre ?? ''} />
@@ -153,22 +159,22 @@ const BloqueParada: React.FC<{ p: Parada; bpm: number; dur: number; look: Look; 
         </>
       )}
       {ruta && p.fotos.length && paradas?.some((x) => x.coords) ? (
-        <div style={{ position: 'absolute', right: 150, top: 520 }}>
+        <div style={{ position: 'absolute', right: ZONA.der, top: 520 }}>
           <MiniMapa paradas={paradas} actual={paradas.indexOf(p)} tamaño={300} />
         </div>
       ) : null}
       {/* Con subtítulos abajo, la tarjeta del lugar sube para dejarles la franja de encima de los botones. */}
-      <AbsoluteFill style={{ justifyContent: 'flex-end', padding: `0 150px ${conVoz && subsAbajo(look) ? 640 : 440}px 90px` }}>
+      <AbsoluteFill style={{ justifyContent: 'flex-end', padding: `0 ${ZONA.der}px ${conVoz && subsAbajo(look) ? SUBS.escenaConSubs : SUBS.escena}px 90px` }}>
         <div style={{ marginBottom: 36, display: 'flex', gap: 18, alignItems: 'center' }}>
           {p.hora ? <BadgeHora hora={p.hora} desde={golpe(1, bpm)} /> : null}
           <Barrio desde={golpe(1.5, bpm)} nombre={p.barrio} paleta={pal} />
         </div>
         <Golpe desde={golpe(0.5, bpm)}>
-          <div style={{ color: PAPER, fontWeight: 700, fontSize: ajustar(p.antes, 64, 880, 0.95).tamaño, textShadow: sombraTexto, marginBottom: 10, whiteSpace: 'nowrap' }}>{p.antes}</div>
+          <div style={{ color: PAPER, fontWeight: 700, fontSize: ajustar(p.antes, 64, ANCHO_TEXTO, 0.95).tamaño, textShadow: sombraTexto, marginBottom: 10, maxWidth: ANCHO_TEXTO }}>{p.antes}</div>
         </Golpe>
         <Golpe desde={golpe(1, bpm)}>
           {(() => {
-            const a = ajustar(p.nombre, 160, 880, FACTOR_LOOK[look.titulo]);
+            const a = ajustar(p.nombre, 160, ANCHO_TEXTO, FACTOR_LOOK[look.titulo]);
             return a.lineas.map((l) => (
               <div key={l} style={{ fontWeight: 800, letterSpacing: -4, lineHeight: 1.08, whiteSpace: 'nowrap', marginBottom: 8 }}>
                 <Titulo desde={golpe(1, bpm)} beat={beat} texto={l} tamaño={a.tamaño} look={look} />
@@ -178,7 +184,7 @@ const BloqueParada: React.FC<{ p: Parada; bpm: number; dur: number; look: Look; 
         </Golpe>
         {p.porque ? (
           <Golpe desde={golpe(2.5, bpm)} style={{ marginTop: 18 }}>
-            <div style={{ color: PAPER, fontWeight: 700, fontSize: 46, lineHeight: 1.18, textShadow: sombraTexto, maxWidth: 860, display: '-webkit-box', WebkitLineClamp: 3, WebkitBoxOrient: 'vertical', overflow: 'hidden' }}>{p.porque}</div>
+            <div style={{ color: PAPER, fontWeight: 700, fontSize: 46, lineHeight: 1.18, textShadow: sombraTexto, maxWidth: ANCHO_TEXTO, display: '-webkit-box', WebkitLineClamp: 3, WebkitBoxOrient: 'vertical', overflow: 'hidden' }}>{p.porque}</div>
           </Golpe>
         ) : null}
         {p.evitar && !conVoz ? (
@@ -211,9 +217,10 @@ const GanchoVersus: React.FC<{ g: Guion; look: Look }> = ({ g, look }) => {
         )}
         <Corte look={look} />
         <AbsoluteFill style={{ backgroundColor: pal.velo }} />
-        <div style={{ position: 'absolute', left: 70, [k === 0 ? 'top' : 'bottom']: k === 0 ? 640 : 130, fontFamily: FUENTE }}>
+        {/* Zonas seguras: A abajo de su mitad (y≈640) y B justo debajo del VS (y≈1085), lejos de la franja de abajo. */}
+        <div style={{ position: 'absolute', left: 90, top: k === 0 ? 640 : 125, fontFamily: FUENTE }}>
           <Golpe desde={0}>
-            <Titulo desde={0} beat={beat} texto={p.nombre} tamaño={entra(p.nombre, 140, 1250)} look={look} />
+            <Titulo desde={0} beat={beat} texto={p.nombre} tamaño={entra(p.nombre, k === 0 ? 140 : 90, 1250)} look={look} />
           </Golpe>
         </div>
       </div>
@@ -251,7 +258,7 @@ const GanchoVersus: React.FC<{ g: Guion; look: Look }> = ({ g, look }) => {
         // Con voz, la frase del gancho la dice la voz y la muestra el karaoke: acá va solo la etiqueta barrio · momento,
         // debajo del VS para no chocar con los subtítulos de arriba (dueño, 06/12/2026: nada dos veces en pantalla).
         g.gancho.etiqueta ? (
-          <div style={{ position: 'absolute', left: 0, right: 0, top: 1110, display: 'flex', justifyContent: 'center' }}>
+          <div style={{ position: 'absolute', left: ZONA.izq, right: ZONA.der, top: 420, display: 'flex', justifyContent: 'center' }}>
             <Golpe desde={0}>
               <div style={{ backgroundColor: pal.acento, color: pal.tintaAcento, fontWeight: 800, fontSize: entra(g.gancho.etiqueta, 72, 900), letterSpacing: 5, textTransform: 'uppercase', padding: '8px 32px', borderRadius: 16, transform: 'rotate(-3deg)' }}>
                 {g.gancho.etiqueta}
@@ -260,7 +267,7 @@ const GanchoVersus: React.FC<{ g: Guion; look: Look }> = ({ g, look }) => {
           </div>
         ) : null
       ) : (
-        <div style={{ position: 'absolute', left: 0, right: 0, top: 160, display: 'flex', flexDirection: 'column', alignItems: 'center' }}>
+        <div style={{ position: 'absolute', left: ZONA.izq, right: ZONA.der, top: ZONA.arriba, display: 'flex', flexDirection: 'column', alignItems: 'center' }}>
           {g.gancho.lineas.map((l, k) => (
             <Golpe key={l} desde={golpe(3 + k, bpm)}>
               <div style={{ color: PAPER, fontWeight: 800, fontSize: entra(l, 110), letterSpacing: -2, textShadow: sombraTexto, whiteSpace: 'nowrap' }}>{l}</div>
@@ -286,11 +293,12 @@ const Duelo: React.FC<{ g: Guion; look: Look; golpes: number }> = ({ g, look, go
           {p.fotos.length ? <FotoViva foto={p.fotos.at(-1)!} dur={golpe(golpes, bpm)} beat={beat} /> : <AbsoluteFill style={{ backgroundColor: k === 0 ? INK : '#2a1a14' }} />}
           <AbsoluteFill style={{ backgroundColor: turno === k ? 'rgba(0,0,0,0.15)' : 'rgba(0,0,0,0.55)' }} />
           {/* Con voz, A baja para no quedar debajo del karaoke (zona de subtítulos arriba). */}
-          <div style={{ position: 'absolute', left: 70, top: k === 0 ? (vozManda(g) ? 520 : 260) : 560, display: 'flex', alignItems: 'center', gap: 34 }}>
+          {/* Zonas seguras: B arriba de su mitad (y≈1050), no en la franja de abajo (antes y=1520). */}
+          <div style={{ position: 'absolute', left: 90, top: k === 0 ? (vozManda(g) ? 520 : ZONA.arriba) : 90, display: 'flex', alignItems: 'center', gap: 28 }}>
             <div
               style={{
-                width: 170,
-                height: 170,
+                width: k === 0 ? 170 : 140,
+                height: k === 0 ? 170 : 140,
                 borderRadius: 85,
                 backgroundColor: k === 0 ? pal.acento : pal.remate,
                 color: k === 0 ? pal.tintaAcento : pal.tintaRemate,
@@ -305,12 +313,12 @@ const Duelo: React.FC<{ g: Guion; look: Look; golpes: number }> = ({ g, look, go
             >
               {k === 0 ? 'A' : 'B'}
             </div>
-            <div style={{ color: PAPER, fontSize: entra(p.nombre, 96, 1100), fontWeight: 800, letterSpacing: -2, textShadow: sombraTexto, whiteSpace: 'nowrap' }}>{p.nombre}</div>
+            <div style={{ color: PAPER, fontSize: entra(p.nombre, k === 0 ? 96 : 80, 1100), fontWeight: 800, letterSpacing: -2, textShadow: sombraTexto, whiteSpace: 'nowrap' }}>{p.nombre}</div>
           </div>
         </div>
       ))}
       <Corte look={look} />
-      <AbsoluteFill style={{ justifyContent: 'center', alignItems: 'center' }}>
+      <AbsoluteFill style={{ justifyContent: 'center', alignItems: 'center', ...centroZona }}>
         <Golpe desde={golpe(0.5, bpm)}>
           <div style={{ backgroundColor: PAPER, color: INK, fontWeight: 800, fontSize: entra(g.duelo?.pregunta ?? '', 120, 1300), padding: '14px 40px', borderRadius: 20, transform: 'rotate(-2deg)', boxShadow: '0 12px 40px rgba(0,0,0,0.45)', whiteSpace: 'nowrap' }}>
             {g.duelo?.pregunta}
@@ -335,15 +343,15 @@ const Dato: React.FC<{ g: Guion; look: Look; i: number; dur: number }> = ({ g, l
     <AbsoluteFill style={{ fontFamily: FUENTE }}>
       {foto ? <Fotos fotos={[foto]} dur={dur} beat={beat} look={look} /> : <TarjetaEditorial p={{ ...p, porque: undefined }} n={i + 1} pal={pal} oscuro />}
       <Sombra fuerza={0.9} />
-      <div style={{ position: 'absolute', top: 210, left: 90 }}>
+      <div style={{ position: 'absolute', top: ZONA.arriba, left: 90 }}>
         <Barrio desde={0} nombre={p.nombre} paleta={pal} />
       </div>
       {/* Con subtítulos abajo, el dato sube para dejarles su franja. */}
-      <AbsoluteFill style={{ justifyContent: 'flex-end', padding: `0 90px ${g.voz?.palabras.length && subsAbajo(look) ? 640 : 360}px` }}>
+      <AbsoluteFill style={{ justifyContent: 'flex-end', padding: `0 ${ZONA.der}px ${g.voz?.palabras.length && subsAbajo(look) ? SUBS.escenaConSubs : SUBS.escena}px 90px` }}>
         <Golpe desde={0} style={{ marginBottom: 24 }}>
           <Titulo desde={0} beat={beat} texto={String(i + 1).padStart(2, '0')} tamaño={200} look={look} />
         </Golpe>
-        <div style={{ color: PAPER, fontSize: texto.length > 34 ? 72 : 84, fontWeight: 800, lineHeight: 1.05, letterSpacing: -2, textShadow: sombraTexto, transform: `translateY(${sube}px)`, opacity: frame >= golpe(0.5, bpm) ? 1 : 0, maxWidth: 900 }}>
+        <div style={{ color: PAPER, fontSize: texto.length > 34 ? 72 : 84, fontWeight: 800, lineHeight: 1.05, letterSpacing: -2, textShadow: sombraTexto, transform: `translateY(${sube}px)`, opacity: frame >= golpe(0.5, bpm) ? 1 : 0, maxWidth: ANCHO_TEXTO }}>
           {texto}
         </div>
       </AbsoluteFill>
@@ -366,7 +374,7 @@ const Cierre: React.FC<{ g: Guion; look: Look }> = ({ g, look }) => {
   return (
     <AbsoluteFill style={{ fontFamily: FUENTE }}>
       <AbsoluteFill style={{ backgroundColor: pal.cierre, transform: `translateY(${(1 - sube) * 100}%)` }} />
-      <AbsoluteFill style={{ justifyContent: 'center', padding: '0 90px', transform: `scale(${pulso})`, transformOrigin: '20% 50%' }}>
+      <AbsoluteFill style={{ justifyContent: 'center', padding: `0 ${ZONA.der}px 0 90px`, transform: `scale(${pulso})`, transformOrigin: '20% 50%' }}>
         {g.cierre.lineas.map((l, k) => (
           <Golpe key={l} desde={golpe(0.5 + k, bpm)}>
             <div style={{ color: k === 0 ? pal.cierre1 : pal.cierre2, fontWeight: 800, fontSize: entra(l, 140, 1600), lineHeight: 1.02, letterSpacing: -4, whiteSpace: 'nowrap' }}>{l}</div>
@@ -378,7 +386,7 @@ const Cierre: React.FC<{ g: Guion; look: Look }> = ({ g, look }) => {
           </svg>
         </div>
       </AbsoluteFill>
-      <AbsoluteFill style={{ justifyContent: 'flex-end', alignItems: 'center', paddingBottom: 460 }}>
+      <AbsoluteFill style={{ justifyContent: 'flex-end', alignItems: 'center', paddingBottom: SUBS.escena, ...centroZona }}>
         <Golpe desde={marca} style={{ scale: String(pulso) }}>
           <Logo sitio={g.cierre.sitio} tinta={pal.logo} globo={pal.globo} puntos={pal.puntos} />
         </Golpe>

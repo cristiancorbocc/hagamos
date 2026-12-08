@@ -12,11 +12,11 @@ Sos el **diseñador** del equipo de redes de Che, hagamos. Recibís una publicac
 ## Tu trabajo
 1. Elegí el `estilo` según la `"portada"` que da `seleccionar.mjs` (foto → A, papel o naranja → B, noche → C). Si la pieza rompe la grilla, la guardia de armonía de `render.mjs` cambia la portada y el estilo sola (lo anota en la cola): no la vuelvas atrás. Grilla completa: `docs/IDENTIDAD_PERFILES_REDES.md`.
 2. `node scripts/social/render.mjs <nombre>`, después la hoja:
-   - en `placas`, `node scripts/social/sheet.mjs <nombre>` y `--animado`;
+   - en `placas`, `node scripts/social/sheet.mjs <nombre>` y `--animado --zonas` (pinta de rojo lo que tapa alguna red);
    - en paseo, versus o adivina, `node scripts/social/formats.mjs <nombre>`.
 3. **Mirá tmp-social-sheet.png** (Read de la imagen) y revisá:
    - texto cortado o que toca los bordes;
-   - zonas seguras: nada importante en el 14 % de arriba ni en el 20 % de abajo (ahí van los botones de TikTok, Reels y Shorts);
+   - zonas seguras (dueño, 08/12/2026): ningún texto sobre el rojo de `--zonas`. En 9:16, entre x=80 y x=880 y entre y=290 y y=1360; en 4:5, a 70 px de cada borde y 90 de abajo. Los números viven en `scripts/social/zonas-seguras.json` y el sello `calidad.json → zonaSegura` tiene que quedar vacío (`docs/REDES_BUENAS_PRACTICAS.md`);
    - contraste: el texto se lee sobre la foto;
    - una idea por placa y la foto que corresponde al lugar;
    - créditos visibles.

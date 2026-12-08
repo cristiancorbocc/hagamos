@@ -1,0 +1,78 @@
+# Zonas seguras y buenas prácticas por red
+
+Pedido del dueño (08/12/2026): "que el contenido en redes considere las zonas seguras y tome las buenas prácticas de
+cada medio para publicar". Este doc dice qué se cumple, dónde está en el código y cómo se controla. La investigación
+con las fuentes de cada número está en `docs/investigacion-visual-redes.md` §2.
+
+## 1. Zonas seguras: una sola fuente
+
+`scripts/social/zonas-seguras.json` es la única fuente de los números. La leen:
+- `render.mjs`: placas 4:5 y cuadros 9:16;
+- `formats.mjs`: paseo, versus, adivina, cuenta y pov;
+- `video.mjs`: placa achicada del modo clásico;
+- Remotion, a través de `remotion/src/zonas.ts`: subtítulos, gancho, paradas, versus, duelo, dato, cierre y recorrido.
+
+Antes cada archivo tenía sus propios números (abajo 420 o 440 px, derecha 140 px). Con eso, el título y el canal de
+Shorts tapaban los subtítulos y el número grande de las placas animadas.
+
+| Lienzo | Red | Arriba | Abajo | Izq. | Der. |
+|---|---|---|---|---|---|
+| 9:16 (1080×1920) | TikTok | 150 | 480 | 60 | 140 |
+| | Instagram Reels | 220 | 420 | 60 | 140 |
+| | Facebook Reels | 220 | 480 | 60 | 140 |
+| | YouTube Shorts | 290 | 560 | 60 | 192 |
+| | Historias (IG y FB) | 250 | 340 | 60 | 60 |
+| | **Universal (la que usamos)** | **290** | **560** | **80** | **200** |
+| 4:5 (1080×1350) | Feed y carrusel, recorte 3:4 de la grilla (34 px por lado) | 70 | 90 | 70 | 70 |
+
+La universal es la más estricta de todas: un texto adentro no lo tapa ninguna red. El test lo comprueba
+(`universalProblemas`).
+
+- **9:16:** todo texto entre x=80 y x=880, y entre y=290 y y=1360.
+- **Subtítulos de la voz:** apoyados en y=1360 (`bottom: 580`). El texto de cada escena sube por encima de ellos
+  (`escenaConSubs`).
+- **Portada oficial** (`portada.mjs`, grilla de Remotion): el gancho va entre y=420 y y=1360. El pie con el logo
+  (y=1440) es solo para la miniatura de la grilla.
+- **Reel pago:** si un día se promociona uno, se usa la zona de anuncios de Meta (abajo 672 px). No está automatizado
+  porque hoy no hay pauta.
+
+### Cómo se controla
+
+1. **Medición al dibujar.** `render.mjs` y `formats.mjs` miden cada texto y cada logo cuando arman la placa. Lo que cae
+   fuera de la zona queda en el sello (`calidad.json → zonaSegura`) y en un `::warning::` del robot.
+2. **Test.** `src/social/zonas-seguras.test.ts` dibuja placas reales (portada, plan con capa gráfica, plan sin foto y
+   cierre) en tres estilos, en 4:5 y 9:16, y exige `zonaSegura` vacío. También verifica que Remotion lea los mismos
+   números.
+3. **Revisión a ojo.** `node scripts/social/sheet.mjs <pieza> --animado --zonas` pinta de rojo lo que tapa alguna
+   red. Ningún texto puede quedar sobre el rojo.
+4. **Versión del diseño.** `"version"` del JSON. Placas y videos guardan la versión con la que se dibujaron. Si cambia,
+   el paso **Adelantar** de `redes.yml` redibuja las placas (`cobertura.mjs --zonas-viejas`) y rearma los videos de hoy
+   y mañana que todavía no salieron, sin apuro. En el turno nunca se rehace nada por esto: el video anterior sale igual
+   en hora. Para un cambio de zonas, subí `version`.
+
+## 2. Buenas prácticas por red
+
+`scripts/social/buenas-practicas.mjs` (`SPECS`) aplica estas reglas de tres maneras:
+- **Auto:** se corrige solo al publicar.
+- **Aviso:** sale como "⚠" en `validate.mjs`. Se corrige al producir y no frena la publicación.
+- **Freno:** `calidad.mjs` no deja publicar.
+
+| Red | Formato | Texto | Cómo se cumple |
+|---|---|---|---|
+| Instagram | Reel 9:16 de 3 a 90 s; carrusel 4:5 | Caption ≤ 2.200. El gancho en el primer renglón: antes del "más" se ven unos 125 caracteres. De 3 a 5 hashtags específicos. Texto alternativo por placa | ≤ 2.200 y ≤ 5 hashtags: ya eran control. Gancho ≤ 125 y ≥ 3 hashtags: aviso |
+| TikTok | Video 9:16 de 3 a 90 s, sin marca de agua; carrusel de fotos | Caption ≤ 2.200 (título de foto ≤ 90). Palabra clave al principio (se ven unos 150 caracteres). De 3 a 5 hashtags (su buscador interno los usa) | Primer renglón ≤ 150 y ≥ 3 hashtags: aviso |
+| YouTube Shorts | 9:16 hasta 180 s | Título ≤ 100 con `#Shorts`. En el feed y la búsqueda se ven unos 70 caracteres. Descripción con el link medido | Título cortado por palabra, nunca a mitad: auto. Título ≤ 70: aviso |
+| Facebook | Reel 9:16 de 3 a 90 s (límite de la API) | Antes del "Ver más" se ven unos 125 caracteres. De 1 a 3 hashtags | Primera oración en su propio renglón y máximo 3 hashtags: auto. Aviso solo si no hay un punto antes de los 125 |
+| Threads | Texto primero + link | ≤ 500 (usamos ≤ 480); 1 etiqueta de tema | `threads.mjs` |
+| Pinterest | 2:3 (1000×1500) | Título ≤ 100, descripción ≤ 500 | `pinterest.mjs` |
+| Las 5 de video | 1080×1920 | Duración de 3 a 90 s, lo que aceptan todas a la vez | `calidad.mjs` frena el video fuera de rango |
+
+Lo que ya estaba antes y sigue igual:
+- Gancho en el primer segundo y subtítulos siempre abajo (`golpe-voz`).
+- Sin logo ni marca de agua de otra red.
+- Música propia.
+- Portada elegida (`thumb_offset` y `cover_url`).
+- Contexto calendario.
+- Regla de 4 h.
+
+Fuentes de cada número: `docs/investigacion-visual-redes.md` §2 y §7.

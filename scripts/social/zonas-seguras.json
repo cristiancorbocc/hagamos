@@ -1,0 +1,27 @@
+{
+  "_": "Zonas seguras de Che, hagamos: única fuente para render.mjs, formats.mjs, video.mjs, portada y Remotion (remotion/src/zonas.ts). Márgenes en px del lienzo completo: arriba, abajo, izq, der. Fuentes y detalle: docs/investigacion-visual-redes.md §2 y docs/REDES_BUENAS_PRACTICAS.md. Dueño, 08/12/2026: todo el contenido respeta las zonas seguras de cada red.",
+  "version": "2026-12-08",
+  "vertical": {
+    "lienzo": { "w": 1080, "h": 1920 },
+    "redes": {
+      "tiktok": { "arriba": 150, "abajo": 480, "izq": 60, "der": 140 },
+      "instagram_reels": { "arriba": 220, "abajo": 420, "izq": 60, "der": 140 },
+      "facebook_reels": { "arriba": 220, "abajo": 480, "izq": 60, "der": 140 },
+      "youtube_shorts": { "arriba": 290, "abajo": 560, "izq": 60, "der": 192 },
+      "historias": { "arriba": 250, "abajo": 340, "izq": 60, "der": 60 }
+    },
+    "universal": { "arriba": 290, "abajo": 560, "izq": 80, "der": 200 }
+  },
+  "feed": {
+    "lienzo": { "w": 1080, "h": 1350 },
+    "_": "Carrusel 4:5 de Instagram y Facebook; la grilla del perfil lo recorta a 3:4 (34 px por lado).",
+    "universal": { "arriba": 70, "abajo": 90, "izq": 70, "der": 70 }
+  },
+  "subtitulos": {
+    "_": "Subtítulos de la voz en el video vertical: justo encima de la franja de abajo de la zona universal; el texto de la escena sube por encima de ellos.",
+    "abajo": 580,
+    "arriba": 330,
+    "alto": 170,
+    "aire": 30
+  }
+}

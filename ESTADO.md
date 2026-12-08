@@ -33,6 +33,14 @@ Horas de Buenos Aires (UTC−3).
 
 ## Cambios recientes (lo último arriba)
 
+- 08/12 (dueño: "zonas seguras y buenas prácticas de cada medio"): **una sola zona segura** para todo
+  (`scripts/social/zonas-seguras.json`, la más estricta de las 5 redes: 9:16 x 80–880, y 290–1360). Placas, formatos,
+  video y Remotion la usan; cada texto se mide al dibujar y un test exige cero afuera. Arreglado: número y mapa de las
+  placas animadas en la franja de abajo, subtítulos bajo el título de Shorts, textos bajo los botones. Copy por red
+  (`buenas-practicas.mjs`): título de Shorts por palabra, Facebook con 3 hashtags y gancho aparte, avisos "⚠" en
+  `validate.mjs`, video fuera de 3–90 s frenado. Lo de hoy y mañana se redibuja solo en "Adelantar" (nunca en el
+  turno). Doc: `docs/REDES_BUENAS_PRACTICAS.md`.
+
 - 08/12 (dueño: "la música suena horrible, parece un videojuego de los 90"): las placas sonaban con temas chiptune y
   de dibujito del catálogo CC BY (Faster Does It, Spazzmatica Polka, Fluffing a Duck). Ahora **todo video usa la música
   propia de `banco-musical/`** por vibra; el catálogo CC BY es respaldo sin moods "alegre"/"misterio" y lo ya armado
@@ -112,6 +120,8 @@ Horas de Buenos Aires (UTC−3).
   08:05) y que "Adelantar videos" deje listos los de mañana; ver por qué el paso "Publicar" cerró en rojo a las 22:00
   del 06 y 07/12 y la historia de IG con error de las 15:30 (hacen falta los registros, con sesión en GitHub);
   confirmar que el robot rearme el video de mañana 17:30 (2026-12-09-2) sin voz cortada.
+- Zonas seguras (08/12): confirmar en la próxima corrida que "Adelantar" redibuje las placas y los videos de hoy y
+  mañana (`cobertura.mjs --zonas-viejas` vacío al final del día) y mirar un Short con subtítulos en el celular.
 - Inglés para turistas (check 08/12): faltan en inglés ~237 lugares, 7 guías, escapadas, barrios y una agenda
   "What's on". JS en 149,7 de 150 kB: lo próximo que sume al paquete principal necesita liberar peso antes.
 - 👤 Gastronomía: confirmar el corte. Exigente (4,3★/500/10 años, informado por la sesión de River) o amplio (4★/100/2 años, pedido en la sesión de gastronomía). Hasta entonces no se saca ni se publica nada por el umbral.

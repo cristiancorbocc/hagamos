@@ -58,6 +58,8 @@ export function videoProblems(v) {
   if (!(v.bitrate >= MIN_BITRATE)) out.push(`el video está comprimido de más (${Math.round((v.bitrate ?? 0) / 1000)} kb/s)`);
   // En forma (dueño, 08/12/2026): un video con la voz cortada no sale.
   if (v.vozCortada) out.push('la voz no entra entera en el video');
+  // Buenas prácticas (08/12/2026): lo que aceptan las cinco redes de video a la vez (Reels de Facebook por API: 3 a 90 s).
+  if (typeof v.seconds === 'number' && (v.seconds < 3 || v.seconds > 90)) out.push(`el video dura ${v.seconds} s; las cinco redes lo aceptan entre 3 y 90 s`);
   return out;
 }
 

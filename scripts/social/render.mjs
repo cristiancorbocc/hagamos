@@ -8,6 +8,7 @@ import { MAX_UPSCALE, photoCover } from './fotos-hd.mjs';
 import { guionPlacas } from './calidad.mjs';
 import sharp from 'sharp';
 import { archivoTtf } from './fonts.mjs';
+import { ZONAS_VERSION, fueraDeZona, zonaDeAlto } from './zonas-seguras.mjs';
 
 export const W = 1080;
 export const H = 1350;
@@ -44,15 +45,37 @@ export async function text(str, { size, weight = 800, color = INK, width = W - P
       },
     });
     const { data, info } = await img.png().toBuffer({ resolveWithObject: true });
-    if (info.height <= maxH || s <= 24) return { input: data, height: info.height, width: info.width };
+    if (info.height <= maxH || s <= 24) {
+      MEDIDAS.set(data, { w: info.width, h: info.height, nombre: String(str).slice(0, 28) });
+      return { input: data, height: info.height, width: info.width };
+    }
   }
 }
 
 export function wordmarkSvg(width, { ink, accent }) {
   const scale = width / WM.w;
-  return Buffer.from(
+  const buf = Buffer.from(
     `<svg xmlns="http://www.w3.org/2000/svg" width="${Math.round(width)}" height="${Math.round(WM.h * scale)}" viewBox="0 0 ${WM.w} ${WM.h}"><path fill="${accent}" d="${WM.che}"/><path fill="${ink}" d="${WM.rest}"/></svg>`,
   );
+  MEDIDAS.set(buf, { w: Math.round(width), h: Math.round(WM.h * scale), nombre: 'logo' });
+  return buf;
+}
+
+/**
+ * Zonas seguras (dueño, 08/12/2026): cada texto y el logo se miden al componer la placa. Lo que cae fuera de la zona
+ * universal (scripts/social/zonas-seguras.json) queda anotado en el sello (calidad.json → zonaSegura) y lo frena el
+ * test de zonas (src/social/zonas-seguras.test.ts). MEDIDAS guarda el tamaño de cada capa de texto o de logo.
+ */
+const MEDIDAS = new WeakMap();
+let FUERA = [];
+/** Textos y logos de unas capas que caen fuera de la zona universal del lienzo de alto h. */
+export function revisarZona(h, layers, nombre = '') {
+  const cajas = layers.filter((l) => MEDIDAS.has(l.input)).map((l) => ({ ...MEDIDAS.get(l.input), x: l.left, y: l.top }));
+  return fueraDeZona(cajas, zonaDeAlto(h)).map((p) => (nombre ? `${nombre} · ${p}` : p));
+}
+export function lienzo(h, fondo, layers, nombre = '') {
+  FUERA.push(...revisarZona(h, layers, nombre));
+  return rect(W, h, fondo).composite(layers);
 }
 
 // Logo de la marca en las placas. En los cuadros de video va apagado: TikTok pide contenido sin logos ni marcas de agua.
@@ -78,16 +101,20 @@ export const THEMES = {
 export const STYLES = Object.keys(THEMES);
 let T = THEMES.naranja;
 const centerTop = (blockH) => Math.round(L.safeTop + (L.bottom - L.safeTop - blockH) * 0.42);
+/** Logo chico (300 px) abajo a la derecha, dentro de la zona: en 4:5 quedan 90 px libres abajo (etiquetas de Instagram). */
+const logoTop = () => L.h - 92 - Math.round((WM.h * 300) / WM.w);
 const isDark = (hex) => [INK, BRAND, NIGHT].includes(hex);
 const markColors = (bg) => (isDark(bg) ? { ink: PAPER, accent: bg === BRAND ? SUN : BRAND } : { ink: INK, accent: BRAND });
 
 /**
- * Medidas según el lienzo: 1080×1350 (placas 4:5 de carrusel y TikTok) o 1080×1920 (cuadros del video, nativos 9:16,
- * con todo el texto dentro de la zona segura: entre y=250 y y=1480, y 140 px libres a la derecha).
+ * Medidas según el lienzo: 1080×1350 (placas 4:5 de carrusel y TikTok) o 1080×1920 (cuadros del video, nativos 9:16).
+ * Todo el texto va dentro de la zona universal de zonas-seguras.json: en 9:16, entre y=290 y y=1360, de x=80 a x=880
+ * (lo que no tapan TikTok, Reels, Shorts, Reels de Facebook ni historias); en 4:5, a 70 px de cada borde y 90 de abajo.
  */
+const ZV = zonaDeAlto(1920);
 const layout = (h) =>
   h > 1500
-    ? { h, bar: 400, coverTop: 470, itemTop: 560, photoH: 980, bottom: 1480, width: W - PAD - 140, titleSize: 112, coverSize: 128, creditTop: 300, body: 50, safeTop: 250, vertical: true }
+    ? { h, bar: 400, coverTop: 470, itemTop: 560, photoH: 980, bottom: ZV.y2, width: ZV.x2 - PAD, titleSize: 112, coverSize: 128, creditTop: 300, body: 50, safeTop: ZV.y, vertical: true }
     : { h, bar: 220, coverTop: 300, itemTop: 300, photoH: 720, bottom: h - 150, width: W - PAD * 2, titleSize: 96, coverSize: 112, creditTop: 60, body: 46, safeTop: 0, vertical: false };
 let L = layout(H);
 
@@ -108,8 +135,8 @@ async function cover(slide, step = Infinity) {
     y += t.height + 40;
     if (sub && step >= 1) layers.push({ input: (await text(slide.subtitle, { size: L.vertical ? 56 : 48, weight: 600, color: SUN, maxH: 220, width: L.width })).input, left: PAD, top: y });
     if (slide.credit) layers.push(...(await creditBand(slide.credit, L.creditTop + 40)));
-    layers.push(...mark({ input: wordmarkSvg(300, { ink: PAPER, accent: BRAND }), left: W - PAD - 300, top: L.h - 110 }));
-    return rect(W, L.h, INK).composite(layers);
+    layers.push(...mark({ input: wordmarkSvg(300, { ink: PAPER, accent: BRAND }), left: W - PAD - 300, top: logoTop() }));
+    return lienzo(L.h, INK, layers, 'portada');
   }
   const top = L.vertical ? centerTop(18 + 60 + title.height + (sub ? sub.height + 48 : 0)) + 78 : L.coverTop;
   layers.push({ input: title.input, left: PAD, top });
@@ -117,7 +144,7 @@ async function cover(slide, step = Infinity) {
   // Pastilla (el “sol” de la marca) arriba del título.
   layers.push({ input: await rect(120, 18, T.bar).png().toBuffer(), left: PAD, top: L.vertical ? top - 78 : L.bar });
   layers.push(...mark({ input: wordmarkSvg(460, markColors(T.cover)), left: PAD, top: L.h - 170 }));
-  return rect(W, L.h, T.cover).composite(layers);
+  return lienzo(L.h, T.cover, layers, 'portada');
 }
 
 // Sin créditos en pantalla (dueño, 04/12/2026): van en el texto de la publicación (musica.mjs, postCredits).
@@ -167,8 +194,8 @@ async function item(slide, n, total, step = Infinity) {
     y += title.height + 28;
     if (lines.length) layers.push({ input: (await bodyText(lines, PAPER, 320)).input, left: PAD, top: y });
     if (slide.credit) layers.push(...(await creditBand(slide.credit, L.creditTop + 40)));
-    layers.push(...mark({ input: wordmarkSvg(300, { ink: PAPER, accent: BRAND }), left: W - PAD - 300, top: L.h - 110 }));
-    return rect(W, L.h, INK).composite(layers);
+    layers.push(...mark({ input: wordmarkSvg(300, { ink: PAPER, accent: BRAND }), left: W - PAD - 300, top: logoTop() }));
+    return lienzo(L.h, INK, layers, `placa ${n}`);
   }
   let y;
   if (photoFile) {
@@ -180,7 +207,8 @@ async function item(slide, n, total, step = Infinity) {
   const title = await text(slide.title, { size: photoFile ? (L.vertical ? 84 : 76) : L.titleSize, color: T.ink, maxH: photoFile ? 260 : 420, width: L.width });
   if (!photoFile) {
     const full = slide.lines?.length ? await bodyText(slide.lines, T.ink, 400) : null;
-    y = L.vertical ? centerTop(badge.height + 20 + title.height + (full ? full.height + 28 : 0)) : L.itemTop;
+    // Con capa gráfica en 9:16 el texto va arriba y el número con el mapa abajo, los dos dentro de la zona segura.
+    y = L.vertical ? (slide.grafico ? L.safeTop + 60 : centerTop(badge.height + 20 + title.height + (full ? full.height + 28 : 0))) : L.itemTop;
   }
   layers.push({ input: badge.input, left: PAD, top: y });
   y += badge.height + 20;
@@ -191,8 +219,8 @@ async function item(slide, n, total, step = Infinity) {
   // Capa gráfica (06/12/2026): placa sin foto libre en 45 días → número grande de revista, filete y mini-mapa
   // esquemático del lugar (coordenadas de src/places/coords.ts), en vez de una placa de solo texto.
   if (!photoFile && slide.grafico) layers.push(...(await capaGrafica(slide, n)));
-  layers.push(...mark({ input: wordmarkSvg(300, markColors(T.item)), left: W - PAD - 300, top: L.h - 110 }));
-  return rect(W, L.h, T.item).composite(layers);
+  layers.push(...mark({ input: wordmarkSvg(300, markColors(T.item)), left: W - PAD - 300, top: logoTop() }));
+  return lienzo(L.h, T.item, layers, `placa ${n}`);
 }
 
 let COORDS = null;
@@ -221,12 +249,16 @@ export function miniMapaSvg(lado, { ink, accent, fondo }) {
 async function capaGrafica(slide, n) {
   const out = [];
   // "numero" en la placa: el número grande que se ve (un ranking va de la tercera a la primera: 03, 02, 01).
-  const num = await text(String(slide.numero ?? n).padStart(2, '0'), { size: L.vertical ? 420 : 340, weight: 800, color: T.accent, maxH: 480 });
-  out.push({ input: num.input, left: PAD - 10, top: L.h - 140 - num.height });
-  out.push({ input: Buffer.from(`<svg xmlns="http://www.w3.org/2000/svg" width="${W - PAD * 2}" height="6"><rect width="100%" height="6" fill="${T.ink}"/></svg>`), left: PAD, top: L.h - 160 - num.height });
+  // Zonas seguras (08/12/2026): en 9:16 el número y el mapa apoyan en el borde de abajo de la zona (y=1360), no en la
+  // franja que tapan el usuario y el texto de cada red; en 4:5 quedan encima del logo.
+  const base = L.vertical ? L.bottom : logoTop() - 30;
+  const ancho = L.vertical ? L.width : W - PAD * 2;
+  const num = await text(String(slide.numero ?? n).padStart(2, '0'), { size: L.vertical ? 340 : 320, weight: 800, color: T.accent, maxH: 420 });
+  out.push({ input: num.input, left: PAD, top: base - num.height });
+  out.push({ input: Buffer.from(`<svg xmlns="http://www.w3.org/2000/svg" width="${ancho}" height="6"><rect width="100%" height="6" fill="${T.ink}"/></svg>`), left: PAD, top: base - 20 - num.height });
   if (slide.lugar && coordsLugar(slide.lugar)) {
-    const lado = L.vertical ? 360 : 300;
-    out.push({ input: miniMapaSvg(lado, { ink: T.ink, accent: BRAND, fondo: T.item === INK ? '#1e1e1e' : '#f3e9e1' }), left: W - PAD - lado, top: L.h - 140 - lado });
+    const lado = L.vertical ? 300 : 280;
+    out.push({ input: miniMapaSvg(lado, { ink: T.ink, accent: BRAND, fondo: T.item === INK ? '#1e1e1e' : '#f3e9e1' }), left: PAD + ancho - lado, top: base - lado });
   }
   return out;
 }
@@ -239,7 +271,7 @@ async function closing(slide, step = Infinity) {
   layers.push({ input: t.input, left: PAD, top });
   if (step >= 1) layers.push({ input: s.input, left: PAD, top: top + t.height + 48 });
   layers.push(...mark({ input: wordmarkSvg(520, markColors(T.close)), left: PAD, top: L.h - 190 }));
-  return rect(W, L.h, T.close).composite(layers);
+  return lienzo(L.h, T.close, layers, 'cierre');
 }
 
 /** Cuántos cuadros lleva cada placa en el video animado. */
@@ -260,6 +292,7 @@ export async function renderSlides(date, slides, outRoot = 'public/redes/p', { s
   let k = 0;
   const out = [];
   QUALITY = [];
+  FUERA = [];
   try {
     for (const [i, slide] of slides.entries()) {
       const n = slide.kind === 'item' ? ++k : 0;
@@ -273,7 +306,8 @@ export async function renderSlides(date, slides, outRoot = 'public/redes/p', { s
       }
     }
     // Sello de calidad: cada foto con su tamaño real y cuánto se estiró. Sin sello, publish.mjs no publica.
-    writeFileSync(`${dir}/calidad.json`, `${JSON.stringify({ fotos: dedupe(QUALITY), maxUpscale: MAX_UPSCALE, guion: guionPlacas(slides, estilo) }, null, 2)}\n`);
+    writeFileSync(`${dir}/calidad.json`, `${JSON.stringify({ fotos: dedupe(QUALITY), maxUpscale: MAX_UPSCALE, guion: guionPlacas(slides, estilo), zonas: ZONAS_VERSION, zonaSegura: [...new Set(FUERA)] }, null, 2)}\n`);
+    for (const p of new Set(FUERA)) console.warn(`::warning::${date}${sub ? `/${sub}` : ''}: fuera de la zona segura: ${p}`);
   } finally {
     MARK = true;
     T = THEMES.naranja;

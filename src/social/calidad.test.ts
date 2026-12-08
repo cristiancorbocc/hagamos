@@ -10,8 +10,10 @@ import { MAX_UPSCALE, MOTION_ZOOM, commonsIndex, photoId, upscaleFor } from '../
 import { guionDe, needsVideo } from '../../scripts/social/video.mjs';
 // @ts-expect-error módulo .mjs sin tipos
 import { sirveLaVersion } from '../../scripts/social/publish.mjs';
+// @ts-expect-error módulo .mjs sin tipos
+import { ZONAS_VERSION } from '../../scripts/social/zonas-seguras.mjs';
 
-const okVideo = { version: VIDEO_QUALITY, width: 1080, height: 1920, bitrate: MIN_BITRATE * 2 };
+const okVideo = { version: VIDEO_QUALITY, zonas: ZONAS_VERSION, width: 1080, height: 1920, bitrate: MIN_BITRATE * 2 };
 
 function fixture({ fotos = [{ photo: '/lugares/x.webp', source: '3840×2560', upscale: 0.8 }], video = okVideo as object | null, placas = true } = {}) {
   const root = mkdtempSync(join(tmpdir(), 'calidad-'));

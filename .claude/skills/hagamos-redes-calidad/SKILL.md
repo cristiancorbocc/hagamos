@@ -31,6 +31,10 @@ Leé `docs/REDES_PLAYBOOK.md`, `docs/EQUIPO_REDES.md` y `.claude/agents/social-m
 - **A tiempo**: los turnos 08:00, 12:30, 17:30 y 21:30 (Buenos Aires); el robot arranca antes.
 - **Calidad visual**: fotos HD de Commons (nunca pixeladas ni de otro lugar), texto dentro de las zonas seguras,
   revisar los frames en tamaño completo antes de dar el OK (`scripts/social/sheet.mjs`).
+- **Zonas seguras y buenas prácticas por red** (dueño, 08/12/2026): zona universal de `scripts/social/zonas-seguras.json`
+  (9:16: x 80–880, y 290–1360) en placas, formatos y Remotion; `calidad.json → zonaSegura` vacío y
+  `sheet.mjs <pieza> --animado --zonas` sin texto sobre el rojo. Los avisos "⚠" de `validate.mjs` (gancho de IG ≤ 125,
+  3 a 5 hashtags, título de Shorts ≤ 70) se corrigen al producir. Detalle: `docs/REDES_BUENAS_PRACTICAS.md`.
 - **Sin precios**, sin política, sin sorteos, sin mensajes privados.
 - Entretenimiento primero; historia como mucho una cada 14 días.
 - Música propia de `banco-musical/` (desde 08/12/2026; nunca chiptune ni de videojuego), respaldo con licencia y crédito; video filmado de Pixabay con crédito.
