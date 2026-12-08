@@ -69,6 +69,38 @@ juega cientos de partidas con tiempos realistas y ajusta las estimaciones.
 
 ---
 
+## Versión escondida de Famoso por barrio (programada el 08/12/2026)
+
+Pedido del dueño (08/12): "desarrollá el juego en una pestaña Juegos con una sola opción, escondida hasta que lo
+lancemos". Está en `/juegos` y `/juegos/famoso-por-barrio`: sin links desde el sitio, `noindex`, fuera del sitemap y
+de llms.txt. Código: `src/juegos/` (datos y motor, con tests) y `src/pages/FamosoPorBarrioPage.tsx`.
+
+**Cómo juega el anfitrión para que sea justo para todos** (lo que muestra el video explicativo):
+
+1. **El juego sortea** todas las preguntas al empezar; el anfitrión no elige famosos ni orden.
+2. **Mismas reglas para todos:** misma cantidad de preguntas por equipo, mismo reloj, el turno rota solo.
+3. **El anfitrión no necesita saber las respuestas:** lee en voz alta y toca lo que dijo el equipo (el barrio, el
+   famoso, el año que anotaron). El juego decide si está bien y suma. En "¿Quién soy?" toca qué nombre escuchó entre
+   6 opciones de la misma edad y rubro (más "Otro nombre"), así puede jugar en un equipo sin ventaja.
+4. **Papeles en las rondas de todos a la vez:** el año y la respuesta final se anotan en papel antes de verlos en
+   pantalla; las **apuestas van en papel boca abajo** y se cargan recién cuando aparece la respuesta.
+5. **Una sola pantalla a la vista de todos.** Antes de tocar Siguiente se puede "Corregir lo que tocó el anfitrión".
+   En la pausa: **Editar puntos** (−5 −1 +1 +5 con motivo) y **Anular** una jugada; todo queda en el historial,
+   tachado, nunca se borra. El final dice cuántas correcciones hubo.
+6. **Falta: usó el celular** en cada pregunta: esa pregunta vale 0 para ese equipo y queda anotado.
+7. **Pausa solo entre rondas** y celulares guardados, avisado en "Antes de empezar".
+
+**Diferencias con el borrador de arriba (decididas al programar):**
+
+- Corrección: "Corregir" antes de Siguiente + Editar puntos y Anular en la pausa (en lugar de editar cualquier
+  jugada en cualquier momento): así nadie cambia puntos durante la ronda.
+- Ningún famoso se repite como **protagonista** (rondas 1, 2, 4, 6 y desempate). En "¿Quién nació primero?" y "Del
+  mismo barrio" pueden volver a aparecer, porque no alcanzan para partidas largas de 4 equipos.
+- Rondas de barrio: en la versión escondida usan los 64 barrios con fuente (16 con dos fuentes) y muestran la fuente
+  al responder. **Antes del lanzamiento oficial** el curador completa la segunda fuente de los 48 que tienen una.
+- Desempate: hasta 3 preguntas de año; si siguen iguales, comparten el primer puesto.
+- Si la partida se corta con una pregunta en pantalla, al volver se anula y el mismo equipo recibe otra.
+
 ## Parte B. Los 4 juegos
 
 ## 1. Famoso por barrio (≈ 30 a 80 min según equipos y preguntas; recomendado ≈ 42 a 63 min)

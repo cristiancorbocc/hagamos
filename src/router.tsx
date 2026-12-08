@@ -170,6 +170,7 @@ export type Route =
   | { name: 'month'; ym: string }
   | { name: 'map' }
   | { name: 'quiz' }
+  | { name: 'juegos'; juego?: 'famoso-por-barrio' }
   | { name: 'recorridos'; slug?: string }
   | { name: 'escapadas'; slug?: string }
   | { name: 'planes'; slug?: string }
@@ -210,6 +211,9 @@ export function matchRoute(path: string): Route {
   if (clean === '/buscar') return { name: 'search' };
   if (clean === '/mapa') return { name: 'map' };
   if (clean === '/que-plan-va-con-vos') return { name: 'quiz' };
+  // Juegos (08/12/2026): escondidos hasta el lanzamiento (sin links, noindex, fuera del sitemap).
+  if (clean === '/juegos') return { name: 'juegos' };
+  if (clean === '/juegos/famoso-por-barrio') return { name: 'juegos', juego: 'famoso-por-barrio' };
   if (clean === '/recorridos') return { name: 'recorridos' };
   const recorrido = /^\/recorridos\/([a-z0-9-]+)$/.exec(clean);
   if (recorrido?.[1]) return { name: 'recorridos', slug: recorrido[1] };

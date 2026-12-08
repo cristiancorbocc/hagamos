@@ -921,6 +921,27 @@ export function seoPages(
       listed: false,
       noindex: true,
     },
+    // Juegos (08/12/2026): escondidos hasta que el dueño los lance (noindex, fuera del sitemap y de llms.txt).
+    {
+      path: '/juegos',
+      file: 'juegos.html',
+      title: seoTitle('Juegos', SITE_NAME),
+      description: 'Juegos de cultura porteña para jugar en grupo, gratis, en una sola pantalla.',
+      type: 'website',
+      jsonLd: [],
+      listed: false,
+      noindex: true,
+    },
+    {
+      path: '/juegos/famoso-por-barrio',
+      file: 'juegos/famoso-por-barrio.html',
+      title: seoTitle('Famoso por barrio', SITE_NAME),
+      description: '150 famosos nacidos en la Ciudad de Buenos Aires: ¿de qué barrio son, cuándo nacieron, quién es por las pistas? De 2 a 4 equipos.',
+      type: 'website',
+      jsonLd: [],
+      listed: false,
+      noindex: true,
+    },
     {
       path: '/creditos-fotos',
       file: 'creditos-fotos.html',

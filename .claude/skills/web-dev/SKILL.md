@@ -36,6 +36,7 @@ Sitio estático: React 19 + Vite + TypeScript strict, prerenderizado. Sin backen
 | `src/hoy/` | /hoy/<barrio> (barrios con 6+ lugares) e imágenes para compartir | `HOY_BARRIOS`, `hoyEn`, `hoyFaq`, `hoyOgFiles` |
 | `src/places/horarios.ts` | Horarios confirmados (ficha, JSON-LD, /api, llms.txt, "Abierto ahora", decisor) | `PLACE_HOURS`, `abiertoAhora`, `horarioDe`, `horarioFilas`, `openingHoursLd`, `esFeriado` |
 | `src/places/horarios.ts` | "Abierto ahora": solo horarios confirmados con fuente y calles | `abiertoAhora`, `PLACE_HOURS`, `PASEO_CALLEJERO` |
+| `src/juegos/` | Juegos (08/12/2026, escondidos: sin links, noindex): Famoso por barrio | `FAMOSOS` (150, fuentes en `context/famosos-150.md`), motor puro con semilla en `famosoPorBarrio.ts` (`armarPlan`, `puntajes`, `avanzar`, `retomar`); página `FamosoPorBarrioPage.tsx`, partida en `hagamos:juego:famoso` |
 | `src/domain/` | Tipos, etiquetas (`AUDIENCE_LABEL`) y recomendador determinístico | `SURPRISE_PREFERENCES` |
 
 ## Filtros

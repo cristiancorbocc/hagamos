@@ -1,0 +1,1392 @@
+import './JuegosPage.css';
+import { useEffect, useMemo, useRef, useState, type CSSProperties, type ReactNode } from 'react';
+import { PageHeading } from '../components/PageHeading';
+import { trackEvent } from '../analytics/analytics';
+import { FAMOSOS, type Famoso } from '../juegos/famosos';
+import {
+  BARRIOS,
+  COLORES,
+  NOMBRES_SUGERIDOS,
+  RONDAS,
+  STORAGE_KEY,
+  alternarAnulada,
+  anio,
+  anotarVarias,
+  avanzar,
+  barrioTexto,
+  correcciones,
+  duracionEstimada,
+  famoso,
+  fuenteTexto,
+  ganadorDesempate,
+  leerPartida,
+  masCercanos,
+  mezclar,
+  MESES,
+  mes,
+  nuevaPartida,
+  pistas,
+  preguntaBarrio,
+  primeros,
+  puntajes,
+  puntajesRonda,
+  puntosAnio,
+  puntosApuesta,
+  puntosCadena,
+  puntosPistas,
+  retomar,
+  rng,
+  segundosPorPista,
+  topeApuesta,
+  verbo,
+  PARES_POR_CADENA,
+  type CantidadPreguntas,
+  type ColorId,
+  type Equipo,
+  type Jugada,
+  type Partida,
+  type Tiempo,
+} from '../juegos/famosoPorBarrio';
+
+type Nueva = Omit<Jugada, 'n'>;
+/** Lo que entrega cada pregunta al resolverse: jugadas y, si se usó, un comodín. */
+interface Resolucion {
+  jugadas: Nueva[];
+  comodin?: { tipo: 'mitad' | 'segunda'; equipo: number };
+}
+
+const color = (id: ColorId) => COLORES.find((c) => c.id === id) ?? COLORES[0];
+const track = (label: string, p?: Partida) =>
+  trackEvent('juego', { item_id: 'famoso-por-barrio', label, equipos: p?.config.equipos.length, preguntas: p?.config.preguntas, tiempo: p?.config.tiempo });
+
+// ───────────────────────── Piezas chicas ─────────────────────────
+
+function Chip({ equipo, puntos, turno }: { equipo: Equipo; puntos?: number; turno?: boolean }) {
+  const c = color(equipo.color);
+  return (
+    <span className={`juego-chip${turno ? ' juego-chip--turno' : ''}`} style={{ '--equipo': c.hex } as CSSProperties}>
+      <span aria-hidden="true" className="juego-forma">
+        {c.forma}
+      </span>
+      <span className="juego-chip-nombre">{equipo.nombre}</span>
+      {puntos !== undefined && <strong className="juego-chip-puntos">{puntos}</strong>}
+      {turno && <span className="visually-hidden"> (les toca)</span>}
+    </span>
+  );
+}
+
+/** Cuenta regresiva. `clave` reinicia; `activo=false` la congela (pregunta respondida). */
+function useReloj(total: number, clave: string, activo: boolean, alTerminar: () => void): number {
+  // Al cambiar de pregunta (clave), el reloj vuelve a empezar: se ajusta durante el render, sin efecto.
+  const [reloj, setReloj] = useState({ clave, resta: total });
+  if (reloj.clave !== clave) setReloj({ clave, resta: total });
+  const fin = useRef(0);
+  const ultima = useRef<string | null>(null);
+  const congelado = useRef<number | null>(null);
+  const cb = useRef(alTerminar);
+  useEffect(() => {
+    cb.current = alTerminar;
+  });
+  useEffect(() => {
+    if (!activo) return;
+    if (ultima.current !== clave) {
+      ultima.current = clave;
+      fin.current = Date.now() + total * 1000;
+    } else if (congelado.current !== null) {
+      // Se había congelado (el anfitrión estaba marcando una respuesta): sigue desde donde quedó.
+      fin.current = Date.now() + congelado.current;
+    }
+    congelado.current = null;
+    const id = window.setInterval(() => {
+      const r = Math.max(0, Math.ceil((fin.current - Date.now()) / 1000));
+      setReloj({ clave, resta: r });
+      if (r === 0) {
+        window.clearInterval(id);
+        cb.current();
+      }
+    }, 250);
+    return () => {
+      window.clearInterval(id);
+      congelado.current = Math.max(0, fin.current - Date.now());
+    };
+  }, [activo, clave, total]);
+  return reloj.clave === clave ? reloj.resta : total;
+}
+
+function Reloj({ resta, total }: { resta: number; total: number }) {
+  const m = Math.floor(resta / 60);
+  const s = String(resta % 60).padStart(2, '0');
+  return (
+    <div className={`juego-reloj${resta <= 10 ? ' juego-reloj--poco' : ''}`} role="timer" aria-label={`Quedan ${resta} segundos`}>
+      <span aria-hidden="true">⏱ {m}:{s}</span>
+      <span className="juego-reloj-barra" aria-hidden="true">
+        <span style={{ width: `${(resta / total) * 100}%` }} />
+      </span>
+      <span className="visually-hidden" aria-live="polite">
+        {resta === 10 ? 'Quedan 10 segundos' : resta === 0 ? 'Se acabó el tiempo' : ''}
+      </span>
+    </div>
+  );
+}
+
+function Placa({ f, chica }: { f: Famoso; chica?: boolean }) {
+  return (
+    <div className={`juego-placa${chica ? ' juego-placa--chica' : ''}`}>
+      <span className="juego-placa-nombre">{f.nombre}</span>
+      <span className="juego-placa-dato">({f.disciplina})</span>
+    </div>
+  );
+}
+
+function Resultado({ titulo, children, fuente, onCorregir, onSeguir }: { titulo: string; children?: ReactNode; fuente: string; onCorregir: () => void; onSeguir: () => void }) {
+  const ref = useRef<HTMLDivElement>(null);
+  useEffect(() => ref.current?.focus(), []);
+  return (
+    <div className="juego-resultado" tabIndex={-1} ref={ref} role="status">
+      <p className="juego-resultado-titulo">{titulo}</p>
+      {children}
+      <p className="juego-fuente">{fuente}</p>
+      <div className="juego-acciones">
+        <button type="button" className="btn btn--secondary" onClick={onCorregir}>
+          Corregir lo que tocó el anfitrión
+        </button>
+        <button type="button" className="btn btn--primary" onClick={onSeguir}>
+          Siguiente
+        </button>
+      </div>
+      <p className="juego-nota">Los puntos entran al marcador al tocar Siguiente.</p>
+    </div>
+  );
+}
+
+function ListaPuntos({ p, jugadas }: { p: Partida; jugadas: Nueva[] }) {
+  const reales = jugadas.filter((j) => j.puntos !== 0 || j.tipo === 'falta');
+  if (reales.length === 0) return <p>Nadie suma en esta pregunta.</p>;
+  return (
+    <ul className="juego-puntos">
+      {reales.map((j, k) => (
+        <li key={k}>
+          <Chip equipo={p.config.equipos[j.equipo]!} /> <strong>{j.puntos > 0 ? `+${j.puntos}` : j.puntos}</strong> {j.motivo}
+        </li>
+      ))}
+    </ul>
+  );
+}
+
+/** "Falta: usó el celular" para el equipo indicado (regla del dueño, 08/12). */
+function BotonFalta({ onFalta, nombre }: { onFalta: () => void; nombre: string }) {
+  const [seguro, setSeguro] = useState(false);
+  return seguro ? (
+    <span className="juego-falta">
+      ¿{nombre} usó el celular?{' '}
+      <button type="button" className="btn btn--secondary" onClick={onFalta}>
+        Sí, falta
+      </button>{' '}
+      <button type="button" className="btn btn--secondary" onClick={() => setSeguro(false)}>
+        No
+      </button>
+    </span>
+  ) : (
+    <button type="button" className="btn btn--chip juego-falta-btn" onClick={() => setSeguro(true)}>
+      Falta: usó el celular
+    </button>
+  );
+}
+
+// ───────────────────────── Armar la partida ─────────────────────────
+
+function semillaNueva(): number {
+  const a = new Uint32Array(1);
+  globalThis.crypto?.getRandomValues?.(a);
+  return a[0] || Math.floor(Math.random() * 2 ** 31);
+}
+
+function Armado({ inicial, guardada, onEmpezar, onRetomar, onDescartar }: { inicial?: Equipo[]; guardada: Partida | null; onEmpezar: (c: { equipos: Equipo[]; preguntas: CantidadPreguntas; tiempo: Tiempo }) => void; onRetomar: () => void; onDescartar: () => void }) {
+  const [equipos, setEquipos] = useState<Equipo[]>(
+    inicial ?? [
+      { nombre: NOMBRES_SUGERIDOS[0]!, color: 'naranja' },
+      { nombre: NOMBRES_SUGERIDOS[1]!, color: 'azul' },
+    ],
+  );
+  const [preguntas, setPreguntas] = useState<CantidadPreguntas>(3);
+  const [tiempo, setTiempo] = useState<Tiempo>(60);
+  const minutos = duracionEstimada(equipos.length, preguntas, tiempo);
+  const vacios = equipos.some((e) => !e.nombre.trim());
+
+  const cambiar = (i: number, e: Partial<Equipo>) => setEquipos((xs) => xs.map((x, k) => (k === i ? { ...x, ...e } : x)));
+  const sumar = () => {
+    const libre = COLORES.find((c) => !equipos.some((e) => e.color === c.id))!;
+    setEquipos((xs) => [...xs, { nombre: NOMBRES_SUGERIDOS[xs.length] ?? `Equipo ${xs.length + 1}`, color: libre.id }]);
+  };
+
+  return (
+    <div className="juego">
+      <p className="eyebrow">Juegos · para jugar en grupo</p>
+      <PageHeading title="Famoso por barrio" />
+      <p className="lead lead--small">
+        150 famosos nacidos en la Ciudad de Buenos Aires. ¿De qué barrio son? ¿Cuándo nacieron? ¿Quién es por las pistas? De 2 a 4 equipos, en una sola pantalla que ve toda la mesa.
+      </p>
+
+      {guardada && (
+        <div className="juego-retomar">
+          <p>
+            <strong>¿Seguimos la partida?</strong>{' '}
+            {guardada.config.equipos.map((e, i) => `${e.nombre} ${puntajes(guardada)[i]}`).join(' · ')}
+          </p>
+          <div className="juego-acciones">
+            <button type="button" className="btn btn--primary" onClick={onRetomar}>
+              Seguir la partida
+            </button>
+            <button type="button" className="btn btn--secondary" onClick={onDescartar}>
+              Empezar otra
+            </button>
+          </div>
+        </div>
+      )}
+
+      <form
+        className="juego-armado"
+        onSubmit={(ev) => {
+          ev.preventDefault();
+          if (!vacios) onEmpezar({ equipos: equipos.map((e) => ({ ...e, nombre: e.nombre.trim() })), preguntas, tiempo });
+        }}
+      >
+        <fieldset>
+          <legend className="section-title">1. Equipos (de 2 a 4)</legend>
+          {equipos.map((e, i) => (
+            <div className="juego-equipo" key={i} style={{ '--equipo': color(e.color).hex } as CSSProperties}>
+              <label className="juego-campo">
+                <span>Nombre del equipo {i + 1}</span>
+                <input value={e.nombre} maxLength={24} required onChange={(ev) => cambiar(i, { nombre: ev.target.value })} />
+              </label>
+              <div className="juego-colores" role="radiogroup" aria-label={`Color del equipo ${i + 1}`}>
+                {COLORES.map((c) => {
+                  const ocupado = equipos.some((x, k) => k !== i && x.color === c.id);
+                  return (
+                    <button
+                      type="button"
+                      key={c.id}
+                      role="radio"
+                      aria-checked={e.color === c.id}
+                      aria-label={`${c.nombre}${ocupado ? ' (lo tiene otro equipo)' : ''}`}
+                      disabled={ocupado}
+                      className="juego-color"
+                      style={{ '--c': c.hex } as CSSProperties}
+                      onClick={() => cambiar(i, { color: c.id })}
+                    >
+                      <span aria-hidden="true">{c.forma}</span>
+                    </button>
+                  );
+                })}
+              </div>
+              {equipos.length > 2 && (
+                <button type="button" className="btn btn--chip" onClick={() => setEquipos((xs) => xs.filter((_, k) => k !== i))}>
+                  Sacar equipo
+                </button>
+              )}
+            </div>
+          ))}
+          {equipos.length < 4 && (
+            <button type="button" className="btn btn--secondary" onClick={sumar}>
+              Sumar un equipo
+            </button>
+          )}
+        </fieldset>
+
+        <fieldset>
+          <legend className="section-title">2. Preguntas por equipo en cada ronda</legend>
+          <p className="juego-nota">Todos los equipos juegan la misma cantidad.</p>
+          <div className="juego-opciones-fila">
+            {([2, 3, 4] as const).map((n) => (
+              <button type="button" key={n} className="btn btn--chip" aria-pressed={preguntas === n} onClick={() => setPreguntas(n)}>
+                {n}
+                {n === 3 ? ' (recomendado)' : ''}
+              </button>
+            ))}
+          </div>
+        </fieldset>
+
+        <fieldset>
+          <legend className="section-title">3. Tiempo para responder</legend>
+          <p className="juego-nota">El mismo para todos, toda la partida.</p>
+          <div className="juego-opciones-fila">
+            {([30, 60, 90] as const).map((t) => (
+              <button type="button" key={t} className="btn btn--chip" aria-pressed={tiempo === t} onClick={() => setTiempo(t)}>
+                {t} segundos{t === 60 ? ' (recomendado)' : ''}
+              </button>
+            ))}
+          </div>
+        </fieldset>
+
+        <p className="juego-duracion" aria-live="polite">
+          Dura unos <strong>{minutos} minutos</strong>.
+        </p>
+        {minutos < 40 && (
+          <p className="juego-aviso">
+            Esta partida dura menos de 40 minutos.{' '}
+            {preguntas < 4 && (
+              <button type="button" className="btn btn--chip" onClick={() => setPreguntas((preguntas + 1) as CantidadPreguntas)}>
+                Subir a {preguntas + 1} preguntas
+              </button>
+            )}
+          </p>
+        )}
+        <button type="submit" className="btn btn--primary juego-grande" disabled={vacios}>
+          Seguir
+        </button>
+      </form>
+    </div>
+  );
+}
+
+// ───────────────────────── Antes de empezar ─────────────────────────
+
+function AntesDeEmpezar({ p, onListo }: { p: Partida; onListo: () => void }) {
+  return (
+    <div className="juego-pantalla">
+      <h2 className="juego-titulo">Antes de empezar</h2>
+      <p>
+        {p.config.equipos.length} equipos · {p.config.preguntas} preguntas por equipo en cada ronda · {p.config.tiempo} segundos para responder · unos{' '}
+        {duracionEstimada(p.config.equipos.length, p.config.preguntas, p.config.tiempo)} minutos.
+      </p>
+      <div className="juego-regla-fuerte">
+        <strong>La pausa es solo entre rondas.</strong> Durante una ronda el reloj no se detiene. Entre ronda y ronda pueden parar todo lo que quieran y corregir los puntos.
+      </div>
+      <div className="juego-regla-fuerte">
+        <strong>Celulares guardados.</strong> No se pueden usar para nada durante la partida, ni para buscar una foto. El equipo que lo use pierde esa pregunta.
+      </div>
+      <h3 className="juego-subtitulo">Cómo juega el anfitrión</h3>
+      <ul className="juego-lista">
+        <li>El juego sortea los famosos y cuenta el tiempo. El anfitrión no elige nada.</li>
+        <li>El anfitrión lee en voz alta y toca lo que dijo cada equipo. No necesita saber las respuestas: el juego decide y suma.</li>
+        <li>Todo pasa en esta pantalla, a la vista de todos. Si toca mal, se corrige con la mesa mirando y queda anotado.</li>
+      </ul>
+      <button type="button" className="btn btn--primary juego-grande" onClick={onListo}>
+        Entendido, empezamos
+      </button>
+    </div>
+  );
+}
+
+function IntroRonda({ ronda, onEmpezar }: { ronda: number; onEmpezar: () => void }) {
+  const r = RONDAS[ronda - 1]!;
+  return (
+    <div className="juego-pantalla">
+      <p className="eyebrow">Ronda {ronda} de 6</p>
+      <h2 className="juego-titulo">{r.titulo}</h2>
+      <p>{r.como}</p>
+      <p className="juego-valor">{r.puntos}</p>
+      {ronda === 1 && <p className="juego-nota">Comodín de cada equipo: "50 y 50" (una vez en la partida).</p>}
+      {ronda === 4 && <p className="juego-nota">Comodín de cada equipo: "Segunda oportunidad" (una vez en la partida).</p>}
+      <p className="juego-nota">Desde que tocan Empezar, el reloj no se detiene hasta el final de la ronda.</p>
+      <button type="button" className="btn btn--primary juego-grande" onClick={onEmpezar}>
+        Empezar ronda
+      </button>
+    </div>
+  );
+}
+
+// ───────────────────────── Ronda 1 y 5: por turno con rebote ─────────────────────────
+
+function RondaBarrio({ p, i, onFin }: { p: Partida; i: number; onFin: (r: Resolucion) => void }) {
+  const q = p.plan.r1[i]!;
+  const f = famoso(q.famoso);
+  const T = p.config.equipos.length;
+  const [estado, setEstado] = useState<'turno' | 'rebote' | 'listo'>('turno');
+  const [tachadas, setTachadas] = useState<string[]>([]);
+  const [mitad, setMitad] = useState(false);
+  const [jugadas, setJugadas] = useState<Nueva[]>([]);
+  const responde = estado === 'rebote' ? (q.equipo + 1) % T : q.equipo;
+  const equipo = p.config.equipos[responde]!;
+  const fallar = (extra: Nueva[] = [], opcion?: string) => {
+    const js = [...jugadas, ...extra];
+    if (estado === 'turno' && T > 1) {
+      setJugadas(js);
+      setTachadas((t) => (opcion ? [...t, opcion] : t));
+      setEstado('rebote');
+    } else {
+      setJugadas(js);
+      setEstado('listo');
+    }
+  };
+  const resta = useReloj(p.config.tiempo, `${i}-${estado}`, estado !== 'listo', () => fallar());
+  const elegir = (o: string) => {
+    if (o === q.correcta) {
+      setJugadas([...jugadas, { ronda: 1, equipo: responde, puntos: estado === 'turno' ? 10 : 5, motivo: estado === 'turno' ? `acertó: ${o}` : `rebote: ${o}`, tipo: 'juego' }]);
+      setEstado('listo');
+    } else fallar([], o);
+  };
+  const ocultas = useMemo(() => (mitad ? mezclar(q.opciones.filter((o) => o !== q.correcta), rng(p.config.semilla + i)).slice(0, 2) : []), [mitad, q, p.config.semilla, i]);
+  const corregir = () => {
+    setEstado('turno');
+    setTachadas([]);
+    setJugadas([]);
+  };
+
+  return (
+    <div className="juego-pantalla">
+      <Placa f={f} />
+      <h2 className="juego-pregunta">{preguntaBarrio(f)}</h2>
+      {estado !== 'listo' ? (
+        <>
+          <p className="juego-turno">
+            {estado === 'rebote' ? 'Rebota a: ' : 'Les toca: '}
+            <Chip equipo={equipo} turno />
+          </p>
+          <Reloj resta={resta} total={p.config.tiempo} />
+          <div className="juego-grilla">
+            {q.opciones.map((o) => (
+              <button key={o} type="button" className="btn btn--secondary juego-opcion" disabled={tachadas.includes(o) || ocultas.includes(o)} onClick={() => elegir(o)}>
+                {o}
+              </button>
+            ))}
+          </div>
+          <div className="juego-acciones juego-acciones--chicas">
+            {estado === 'turno' && p.comodines.mitad[responde] && !mitad && (
+              <button type="button" className="btn btn--chip" onClick={() => setMitad(true)}>
+                Comodín 50 y 50
+              </button>
+            )}
+            <BotonFalta nombre={equipo.nombre} onFalta={() => fallar([{ ronda: 1, equipo: responde, puntos: 0, motivo: 'falta: usó el celular', tipo: 'falta' }])} />
+          </div>
+        </>
+      ) : (
+        <Resultado
+          titulo={`${f.nombre} ${verbo(f)} en ${barrioTexto(f)}`}
+          fuente={fuenteTexto(f, true)}
+          onCorregir={corregir}
+          onSeguir={() => onFin({ jugadas, comodin: mitad ? { tipo: 'mitad', equipo: q.equipo } : undefined })}
+        >
+          <ListaPuntos p={p} jugadas={jugadas} />
+        </Resultado>
+      )}
+    </div>
+  );
+}
+
+function RondaIntruso({ p, i, onFin }: { p: Partida; i: number; onFin: (r: Resolucion) => void }) {
+  const q = p.plan.r5[i]!;
+  const T = p.config.equipos.length;
+  const [estado, setEstado] = useState<'turno' | 'rebote' | 'barrio' | 'listo'>('turno');
+  const [tachadas, setTachadas] = useState<string[]>([]);
+  const [jugadas, setJugadas] = useState<Nueva[]>([]);
+  const responde = estado === 'rebote' ? (q.equipo + 1) % T : q.equipo;
+  const equipo = p.config.equipos[responde]!;
+  const opcionesBarrio = useMemo(() => mezclar([q.barrio, ...mezclar(BARRIOS.filter((b) => b !== q.barrio), rng(p.config.semilla + 50 + i)).slice(0, 3)], rng(p.config.semilla + 90 + i)), [q, p.config.semilla, i]);
+  const fallar = (extra: Nueva[] = [], opcion?: string) => {
+    setJugadas((js) => [...js, ...extra]);
+    if (estado === 'turno' && T > 1) {
+      setTachadas((t) => (opcion ? [...t, opcion] : t));
+      setEstado('rebote');
+    } else setEstado('listo');
+  };
+  const resta = useReloj(p.config.tiempo, `${i}-${estado}`, estado === 'turno' || estado === 'rebote', () => fallar());
+  const elegir = (id: string) => {
+    if (id !== q.intruso) return fallar([], id);
+    if (estado === 'turno') {
+      setJugadas((js) => [...js, { ronda: 5, equipo: responde, puntos: 10, motivo: `encontró el intruso: ${famoso(id).nombre}`, tipo: 'juego' }]);
+      setEstado('barrio');
+    } else {
+      setJugadas((js) => [...js, { ronda: 5, equipo: responde, puntos: 5, motivo: `rebote: ${famoso(id).nombre}`, tipo: 'juego' }]);
+      setEstado('listo');
+    }
+  };
+  const intruso = famoso(q.intruso);
+  const otros = q.opciones.filter((o) => o !== q.intruso).map(famoso);
+
+  return (
+    <div className="juego-pantalla">
+      <h2 className="juego-pregunta">{estado === 'barrio' ? '¡Bien! Bonus: ¿de qué barrio son los otros tres?' : 'Tres son del mismo barrio. ¿Cuál es el intruso?'}</h2>
+      {(estado === 'turno' || estado === 'rebote') && (
+        <>
+          <p className="juego-turno">
+            {estado === 'rebote' ? 'Rebota a: ' : 'Les toca: '}
+            <Chip equipo={equipo} turno />
+          </p>
+          <Reloj resta={resta} total={p.config.tiempo} />
+          <div className="juego-grilla">
+            {q.opciones.map((id) => (
+              <button key={id} type="button" className="btn btn--secondary juego-opcion" disabled={tachadas.includes(id)} onClick={() => elegir(id)}>
+                <Placa f={famoso(id)} chica />
+              </button>
+            ))}
+          </div>
+          <div className="juego-acciones juego-acciones--chicas">
+            <BotonFalta nombre={equipo.nombre} onFalta={() => fallar([{ ronda: 5, equipo: responde, puntos: 0, motivo: 'falta: usó el celular', tipo: 'falta' }])} />
+          </div>
+        </>
+      )}
+      {estado === 'barrio' && (
+        <div className="juego-grilla">
+          {opcionesBarrio.map((b) => (
+            <button
+              key={b}
+              type="button"
+              className="btn btn--secondary juego-opcion"
+              onClick={() => {
+                if (b === q.barrio) setJugadas((js) => [...js, { ronda: 5, equipo: q.equipo, puntos: 3, motivo: `bonus: ${b}`, tipo: 'juego' }]);
+                setEstado('listo');
+              }}
+            >
+              {b}
+            </button>
+          ))}
+        </div>
+      )}
+      {estado === 'listo' && (
+        <Resultado
+          titulo={`El intruso era ${intruso.nombre} (${barrioTexto(intruso)}). Los otros tres son de ${q.barrio}.`}
+          fuente={fuenteTexto(intruso, true)}
+          onCorregir={() => {
+            setEstado('turno');
+            setTachadas([]);
+            setJugadas([]);
+          }}
+          onSeguir={() => onFin({ jugadas })}
+        >
+          <ul className="juego-lista">
+            {otros.map((f) => (
+              <li key={f.id}>
+                {f.nombre}: {verbo(f)} en {barrioTexto(f)}
+              </li>
+            ))}
+          </ul>
+          <ListaPuntos p={p} jugadas={jugadas} />
+        </Resultado>
+      )}
+    </div>
+  );
+}
+
+// ───────────────────────── Ronda 2: año ─────────────────────────
+
+function NumeroEquipo({ equipo, valor, onCambio, etiqueta, max }: { equipo: Equipo; valor: string; onCambio: (v: string) => void; etiqueta: string; max?: number }) {
+  return (
+    <label className="juego-numero">
+      <Chip equipo={equipo} />
+      <span className="visually-hidden">{etiqueta}</span>
+      <input inputMode="numeric" pattern="[0-9]*" maxLength={max ? String(max).length + 1 : 4} value={valor} onChange={(e) => onCambio(e.target.value.replace(/\D/g, ''))} />
+    </label>
+  );
+}
+
+function RondaAnio({ p, i, onFin }: { p: Partida; i: number; onFin: (r: Resolucion) => void }) {
+  const f = famoso(p.plan.r2[i]!.famoso);
+  const real = anio(f);
+  const eqs = p.config.equipos;
+  const [estado, setEstado] = useState<'escribir' | 'cargar' | 'mes' | 'listo'>('escribir');
+  const [anios, setAnios] = useState<string[]>(eqs.map(() => ''));
+  const [faltas, setFaltas] = useState<boolean[]>(eqs.map(() => false));
+  const [mesOk, setMesOk] = useState<boolean[]>(eqs.map(() => false));
+  const resta = useReloj(p.config.tiempo, `${i}`, estado === 'escribir', () => setEstado('cargar'));
+  const nums = anios.map((a, k) => (faltas[k] || a.length !== 4 ? null : Number(a)));
+  const jugadas = (): Nueva[] => {
+    const out: Nueva[] = [];
+    const cerca = masCercanos(nums, real);
+    eqs.forEach((_, k) => {
+      if (faltas[k]) out.push({ ronda: 2, equipo: k, puntos: 0, motivo: 'falta: usó el celular', tipo: 'falta' });
+      const n = nums[k];
+      if (n !== null && n !== undefined) {
+        const pts = puntosAnio(n, real);
+        if (pts) out.push({ ronda: 2, equipo: k, puntos: pts, motivo: `anotó ${n} (era ${real})`, tipo: 'juego' });
+      }
+      if (cerca.includes(k)) out.push({ ronda: 2, equipo: k, puntos: 2, motivo: 'el más cercano', tipo: 'juego' });
+      if (mesOk[k] && !faltas[k]) out.push({ ronda: 2, equipo: k, puntos: 5, motivo: `acertó el mes (${MESES[mes(f) - 1]})`, tipo: 'juego' });
+    });
+    return out;
+  };
+
+  return (
+    <div className="juego-pantalla">
+      <Placa f={f} />
+      <h2 className="juego-pregunta">¿En qué año nació {f.nombre}?</h2>
+      {estado === 'escribir' && (
+        <>
+          <p>Todos los equipos anotan un año en un papel, sin mostrarlo.</p>
+          <Reloj resta={resta} total={p.config.tiempo} />
+          <button type="button" className="btn btn--secondary" onClick={() => setEstado('cargar')}>
+            Ya anotaron todos
+          </button>
+        </>
+      )}
+      {estado === 'cargar' && (
+        <>
+          <p>Papeles arriba: el anfitrión carga lo que anotó cada equipo.</p>
+          <div className="juego-numeros">
+            {eqs.map((e, k) => (
+              <div key={k} className="juego-numero-fila">
+                <NumeroEquipo equipo={e} etiqueta={`Año que anotó ${e.nombre}`} valor={anios[k]!} onCambio={(v) => setAnios((xs) => xs.map((x, j) => (j === k ? v : x)))} />
+                <label className="juego-check">
+                  <input type="checkbox" checked={faltas[k]} onChange={(ev) => setFaltas((xs) => xs.map((x, j) => (j === k ? ev.target.checked : x)))} /> Falta (celular)
+                </label>
+              </div>
+            ))}
+          </div>
+          <button type="button" className="btn btn--primary" onClick={() => setEstado('mes')}>
+            Ver el año real
+          </button>
+        </>
+      )}
+      {estado === 'mes' && (
+        <>
+          <p className="juego-revela">
+            Nació en <strong>{real}</strong>.
+          </p>
+          <p>Bonus: ahora cada equipo dice un mes en voz alta. Marcá a los que acertaron.</p>
+          <div className="juego-numeros">
+            {eqs.map((e, k) => (
+              <label key={k} className="juego-check">
+                <input type="checkbox" disabled={faltas[k]} checked={mesOk[k]} onChange={(ev) => setMesOk((xs) => xs.map((x, j) => (j === k ? ev.target.checked : x)))} /> <Chip equipo={e} /> dijo {MESES[mes(f) - 1]}
+              </label>
+            ))}
+          </div>
+          <button type="button" className="btn btn--primary" onClick={() => setEstado('listo')}>
+            Listo
+          </button>
+        </>
+      )}
+      {estado === 'listo' && (
+        <Resultado titulo={`${f.nombre} nació en ${MESES[mes(f) - 1]} de ${real}`} fuente={fuenteTexto(f)} onCorregir={() => setEstado('cargar')} onSeguir={() => onFin({ jugadas: jugadas() })}>
+          <ListaPuntos p={p} jugadas={jugadas()} />
+        </Resultado>
+      )}
+    </div>
+  );
+}
+
+// ───────────────────────── Ronda 3: cadena ─────────────────────────
+
+function RondaCadena({ p, i, onFin }: { p: Partida; i: number; onFin: (r: Resolucion) => void }) {
+  const q = p.plan.r3[i]!;
+  const equipo = p.config.equipos[q.equipo]!;
+  const [k, setK] = useState(0);
+  const [aciertos, setAciertos] = useState(0);
+  const [estado, setEstado] = useState<'eligiendo' | 'bien' | 'mal' | 'plantado' | 'completa'>('eligiendo');
+  const [falta, setFalta] = useState(false);
+  const par = q.pares[k]!;
+  const [a, b] = [famoso(par[0]), famoso(par[1])];
+  const antes = anio(a) < anio(b) ? a : b;
+  const resta = useReloj(p.config.tiempo, `${i}-${k}`, estado === 'eligiendo', () => setEstado('mal'));
+  const elegir = (f: Famoso) => {
+    if (f.id !== antes.id) return setEstado('mal');
+    const n = aciertos + 1;
+    setAciertos(n);
+    setEstado(n >= PARES_POR_CADENA ? 'completa' : 'bien');
+  };
+  const fin = estado === 'mal' || estado === 'plantado' || estado === 'completa';
+  const puntos = estado === 'mal' ? 0 : puntosCadena(aciertos);
+  const jugadas: Nueva[] = falta
+    ? [{ ronda: 3, equipo: q.equipo, puntos: 0, motivo: 'falta: usó el celular (pierde la cadena)', tipo: 'falta' }]
+    : puntos
+      ? [{ ronda: 3, equipo: q.equipo, puntos, motivo: `cadena de ${aciertos}${estado === 'completa' ? ' (completa, +4)' : ''}`, tipo: 'juego' }]
+      : [];
+
+  return (
+    <div className="juego-pantalla">
+      <p className="juego-turno">
+        Les toca: <Chip equipo={equipo} turno /> · Cadena: <strong>{puntosCadena(aciertos)} puntos</strong> ({aciertos} de {PARES_POR_CADENA})
+      </p>
+      <h2 className="juego-pregunta">¿Quién nació primero?</h2>
+      {estado === 'eligiendo' && (
+        <>
+          <Reloj resta={resta} total={p.config.tiempo} />
+          <div className="juego-par">
+            {[a, b].map((f) => (
+              <button key={f.id} type="button" className="btn btn--secondary juego-opcion" onClick={() => elegir(f)}>
+                <Placa f={f} chica />
+              </button>
+            ))}
+          </div>
+          <div className="juego-acciones juego-acciones--chicas">
+            <BotonFalta
+              nombre={equipo.nombre}
+              onFalta={() => {
+                setFalta(true);
+                setEstado('mal');
+              }}
+            />
+          </div>
+        </>
+      )}
+      {estado === 'bien' && (
+        <div className="juego-resultado" role="status">
+          <p className="juego-resultado-titulo">
+            ¡Bien! {a.nombre} nació en {anio(a)} y {b.nombre} en {anio(b)}.
+          </p>
+          <p>¿Siguen arriesgando o se plantan con {puntosCadena(aciertos)} puntos? Si fallan el próximo, pierden la cadena.</p>
+          <div className="juego-acciones">
+            <button type="button" className="btn btn--secondary" onClick={() => setEstado('plantado')}>
+              Nos plantamos
+            </button>
+            <button
+              type="button"
+              className="btn btn--primary"
+              onClick={() => {
+                setK(k + 1);
+                setEstado('eligiendo');
+              }}
+            >
+              Seguimos
+            </button>
+          </div>
+        </div>
+      )}
+      {fin && (
+        <Resultado
+          titulo={estado === 'mal' ? (falta ? 'Falta: pierden la cadena.' : `No: ${antes.nombre} nació antes (${anio(a)} y ${anio(b)}). Pierden la cadena.`) : estado === 'completa' ? '¡Cadena completa!' : `Se plantaron con ${aciertos} aciertos.`}
+          fuente={fuenteTexto(a)}
+          onCorregir={() => {
+            setK(0);
+            setAciertos(0);
+            setFalta(false);
+            setEstado('eligiendo');
+          }}
+          onSeguir={() => onFin({ jugadas })}
+        >
+          <ListaPuntos p={p} jugadas={jugadas} />
+        </Resultado>
+      )}
+    </div>
+  );
+}
+
+// ───────────────────────── Ronda 4: ¿Quién soy? ─────────────────────────
+
+/** Para que el anfitrión no tenga que saber la respuesta: marca qué nombre dijeron y el juego decide. */
+function opcionesNombre(f: Famoso, semilla: number): Famoso[] {
+  const r = rng(semilla);
+  // Los más cercanos en edad y del mismo rubro: así la lista no delata la respuesta por la década.
+  const misma = mezclar(
+    FAMOSOS.filter((x) => x.id !== f.id && x.categoria === f.categoria),
+    r,
+  )
+    .sort((x, y) => Math.abs(anio(x) - anio(f)) - Math.abs(anio(y) - anio(f)))
+    .slice(0, 5);
+  return [f, ...misma].sort((x, y) => x.nombre.localeCompare(y.nombre, 'es'));
+}
+
+function QueDijeron({ f, semilla, onElegir, onCancelar }: { f: Famoso; semilla: number; onElegir: (ok: boolean) => void; onCancelar: () => void }) {
+  const ops = useMemo(() => opcionesNombre(f, semilla), [f, semilla]);
+  return (
+    <div className="juego-dijeron">
+      <p>
+        <strong>¿Qué nombre dijeron?</strong> El anfitrión toca el que escuchó.
+      </p>
+      <div className="juego-grilla">
+        {ops.map((x) => (
+          <button key={x.id} type="button" className="btn btn--secondary juego-opcion" onClick={() => onElegir(x.id === f.id)}>
+            {x.nombre}
+          </button>
+        ))}
+        <button type="button" className="btn btn--secondary juego-opcion" onClick={() => onElegir(false)}>
+          Otro nombre
+        </button>
+      </div>
+      <button type="button" className="btn btn--chip" onClick={onCancelar}>
+        Me equivoqué de equipo
+      </button>
+    </div>
+  );
+}
+
+function RondaQuien({ p, i, onFin }: { p: Partida; i: number; onFin: (r: Resolucion) => void }) {
+  const f = famoso(p.plan.r4[i]!.famoso);
+  const ps = pistas(f);
+  const eqs = p.config.equipos;
+  const cada = segundosPorPista(p.config.tiempo);
+  const [n, setN] = useState(1);
+  const [bloqueados, setBloqueados] = useState<number[]>([]);
+  const [respondiendo, setRespondiendo] = useState<number | null>(null);
+  const [jugadas, setJugadas] = useState<Nueva[]>([]);
+  const [segunda, setSegunda] = useState<number | null>(null);
+  const [terminado, setListo] = useState(false);
+  // Si todos los equipos ya respondieron mal, se termina solo.
+  const listo = terminado || bloqueados.length >= eqs.length;
+  const corre = !listo && respondiendo === null;
+  const resta = useReloj(cada, `${i}-${n}`, corre, () => (n < 5 ? setN(n + 1) : setListo(true)));
+
+  return (
+    <div className="juego-pantalla">
+      <h2 className="juego-pregunta">¿Quién soy?</h2>
+      <p className="juego-valor">Ahora vale {puntosPistas(n)} puntos</p>
+      <ol className="juego-pistas">
+        {ps.slice(0, listo ? 5 : n).map((x, k) => (
+          <li key={k}>{x}</li>
+        ))}
+      </ol>
+      {!listo && (
+        <>
+          {respondiendo === null ? (
+            <>
+              <Reloj resta={resta} total={cada} />
+              <p>{n < 5 ? 'Próxima pista cuando termine el reloj.' : 'Última pista.'} ¿Qué equipo gritó primero?</p>
+              <div className="juego-grilla">
+                {eqs.map((e, k) => (
+                  <button key={k} type="button" className="btn btn--secondary juego-opcion" disabled={bloqueados.includes(k)} onClick={() => setRespondiendo(k)}>
+                    <Chip equipo={e} />
+                    {bloqueados.includes(k) ? ' (ya respondió)' : ''}
+                  </button>
+                ))}
+              </div>
+              {bloqueados.some((k) => p.comodines.segunda[k] && segunda === null) && (
+                <div className="juego-acciones juego-acciones--chicas">
+                  {bloqueados
+                    .filter((k) => p.comodines.segunda[k] && segunda === null)
+                    .map((k) => (
+                      <button
+                        key={k}
+                        type="button"
+                        className="btn btn--chip"
+                        onClick={() => {
+                          setSegunda(k);
+                          setBloqueados((b) => b.filter((x) => x !== k));
+                        }}
+                      >
+                        {eqs[k]!.nombre}: usar Segunda oportunidad
+                      </button>
+                    ))}
+                </div>
+              )}
+              <button type="button" className="btn btn--chip" onClick={() => setListo(true)}>
+                Nadie lo sabe
+              </button>
+            </>
+          ) : (
+            <QueDijeron
+              f={f}
+              semilla={p.config.semilla + 400 + i}
+              onCancelar={() => setRespondiendo(null)}
+              onElegir={(ok) => {
+                const k = respondiendo;
+                setRespondiendo(null);
+                if (ok) {
+                  setJugadas((js) => [...js, { ronda: 4, equipo: k, puntos: puntosPistas(n), motivo: `adivinó con ${n} pista${n > 1 ? 's' : ''}`, tipo: 'juego' }]);
+                  setListo(true);
+                } else setBloqueados((b) => [...b, k]);
+              }}
+            />
+          )}
+        </>
+      )}
+      {listo && (
+        <Resultado
+          titulo={`Era ${f.nombre} (${f.disciplina})`}
+          fuente={fuenteTexto(f, Boolean(f.barrio))}
+          onCorregir={() => {
+            setJugadas([]);
+            setBloqueados([]);
+            setSegunda(null);
+            setListo(false);
+          }}
+          onSeguir={() => onFin({ jugadas, comodin: segunda !== null ? { tipo: 'segunda', equipo: segunda } : undefined })}
+        >
+          <ListaPuntos p={p} jugadas={jugadas} />
+        </Resultado>
+      )}
+    </div>
+  );
+}
+
+// ───────────────────────── Ronda 6: final con apuestas ─────────────────────────
+
+function Apuestas({ p, onListo }: { p: Partida; onListo: () => void }) {
+  const t = puntajes(p);
+  return (
+    <div className="juego-pantalla">
+      <p className="eyebrow">Ronda 6 de 6</p>
+      <h2 className="juego-titulo">Apuestas cerradas 🔒</h2>
+      <p>Cada equipo anota en un papel cuánto apuesta y lo deja boca abajo. Nadie lo dice. Se cargan recién cuando aparezca la respuesta.</p>
+      <ul className="juego-lista">
+        {p.config.equipos.map((e, k) => (
+          <li key={k}>
+            <Chip equipo={e} puntos={t[k]} /> puede apostar de 0 a {topeApuesta(t[k]!)}
+          </li>
+        ))}
+      </ul>
+      <button type="button" className="btn btn--primary juego-grande" onClick={onListo}>
+        Ya apostaron todos
+      </button>
+    </div>
+  );
+}
+
+function RondaFinal({ p, onFin }: { p: Partida; onFin: (r: Resolucion) => void }) {
+  const f = famoso(p.plan.r6[0]!.famoso);
+  const eqs = p.config.equipos;
+  const t = puntajes(p);
+  const [estado, setEstado] = useState<'escribir' | 'revelar' | 'listo'>('escribir');
+  const [apuestas, setApuestas] = useState<string[]>(eqs.map(() => ''));
+  const [aciertos, setAciertos] = useState<boolean[]>(eqs.map(() => false));
+  const resta = useReloj(p.config.tiempo, 'final', estado === 'escribir', () => setEstado('revelar'));
+  const valida = apuestas.every((a, k) => a !== '' && Number(a) <= topeApuesta(t[k]!));
+  const jugadas: Nueva[] = eqs.map((_, k) => {
+    const a = Number(apuestas[k] || 0);
+    const pts = puntosApuesta(a, aciertos[k]!, t[k]!);
+    return { ronda: 6, equipo: k, puntos: pts, motivo: `${aciertos[k] ? 'acertó' : 'falló'} y apostó ${a}`, tipo: 'juego' };
+  });
+
+  return (
+    <div className="juego-pantalla">
+      <h2 className="juego-pregunta">Pregunta final: ¿quién soy?</h2>
+      <ol className="juego-pistas">
+        {pistas(f)
+          .slice(0, 3)
+          .map((x, k) => (
+            <li key={k}>{x}</li>
+          ))}
+      </ol>
+      {estado === 'escribir' && (
+        <>
+          <p>Cada equipo escribe el nombre en el papel de la apuesta.</p>
+          <Reloj resta={resta} total={p.config.tiempo} />
+          <button type="button" className="btn btn--secondary" onClick={() => setEstado('revelar')}>
+            Ya escribieron todos
+          </button>
+        </>
+      )}
+      {estado === 'revelar' && (
+        <>
+          <p className="juego-revela">
+            Era <strong>{f.nombre}</strong> ({f.disciplina}).
+          </p>
+          <p>Den vuelta los papeles. El anfitrión carga cada apuesta y marca si escribieron el nombre.</p>
+          <div className="juego-numeros">
+            {eqs.map((e, k) => (
+              <div key={k} className="juego-numero-fila">
+                <NumeroEquipo equipo={e} etiqueta={`Apuesta de ${e.nombre}`} valor={apuestas[k]!} max={topeApuesta(t[k]!)} onCambio={(v) => setApuestas((xs) => xs.map((x, j) => (j === k ? v : x)))} />
+                <label className="juego-check">
+                  <input type="checkbox" checked={aciertos[k]} onChange={(ev) => setAciertos((xs) => xs.map((x, j) => (j === k ? ev.target.checked : x)))} /> Escribió {f.nombre}
+                </label>
+                {apuestas[k] !== '' && Number(apuestas[k]) > topeApuesta(t[k]!) && <span className="juego-aviso">Máximo {topeApuesta(t[k]!)}</span>}
+              </div>
+            ))}
+          </div>
+          <button type="button" className="btn btn--primary" disabled={!valida} onClick={() => setEstado('listo')}>
+            Ver cómo quedan
+          </button>
+        </>
+      )}
+      {estado === 'listo' && (
+        <Resultado titulo="Apuestas resueltas" fuente={fuenteTexto(f)} onCorregir={() => setEstado('revelar')} onSeguir={() => onFin({ jugadas })}>
+          <ListaPuntos p={p} jugadas={jugadas} />
+        </Resultado>
+      )}
+    </div>
+  );
+}
+
+function Desempate({ p, intento, onFin }: { p: Partida; intento: number; onFin: (r: Resolucion | null) => void }) {
+  const empatados = primeros(p);
+  const id = p.plan.desempate[intento];
+  const [anios, setAnios] = useState<string[]>(p.config.equipos.map(() => ''));
+  const [estado, setEstado] = useState<'cargar' | 'listo'>('cargar');
+  if (!id) {
+    return (
+      <div className="juego-pantalla">
+        <h2 className="juego-titulo">¡Empate final!</h2>
+        <p>Después de 3 preguntas de desempate siguen iguales: comparten el primer puesto.</p>
+        <button type="button" className="btn btn--primary" onClick={() => onFin(null)}>
+          Ver el final
+        </button>
+      </div>
+    );
+  }
+  const f = famoso(id);
+  const real = anio(f);
+  const g = ganadorDesempate(
+    empatados.map((e) => ({ equipo: e, anio: anios[e]!.length === 4 ? Number(anios[e]) : null })),
+    real,
+  );
+  return (
+    <div className="juego-pantalla">
+      <p className="eyebrow">Desempate</p>
+      <h2 className="juego-pregunta">¿En qué año nació {f.nombre}?</h2>
+      <p>Solo juegan los equipos empatados. Anotan en un papel; gana el más cercano.</p>
+      {estado === 'cargar' ? (
+        <>
+          <div className="juego-numeros">
+            {empatados.map((e) => (
+              <NumeroEquipo key={e} equipo={p.config.equipos[e]!} etiqueta={`Año que anotó ${p.config.equipos[e]!.nombre}`} valor={anios[e]!} onCambio={(v) => setAnios((xs) => xs.map((x, j) => (j === e ? v : x)))} />
+            ))}
+          </div>
+          <button type="button" className="btn btn--primary" onClick={() => setEstado('listo')}>
+            Ver el año real
+          </button>
+        </>
+      ) : (
+        <Resultado
+          titulo={`Nació en ${real}. ${g === null ? 'Siguen empatados: otra pregunta.' : `Gana ${p.config.equipos[g]!.nombre}.`}`}
+          fuente={fuenteTexto(f)}
+          onCorregir={() => setEstado('cargar')}
+          onSeguir={() => onFin(g === null ? null : { jugadas: [{ ronda: null, equipo: g, puntos: 1, motivo: 'ganó el desempate', tipo: 'desempate' }] })}
+        />
+      )}
+    </div>
+  );
+}
+
+// ───────────────────────── Pausa entre rondas ─────────────────────────
+
+const MOTIVOS = ['Error del anfitrión', 'Falta', 'Usó el celular', 'Regalo de la mesa'];
+
+function Historial({ p, onAlternar }: { p: Partida; onAlternar?: (n: number) => void }) {
+  if (p.historial.length === 0) return <p>Todavía no hay jugadas.</p>;
+  return (
+    <ol className="juego-historial" reversed>
+      {[...p.historial].reverse().map((j) => (
+        <li key={j.n} className={j.anulada ? 'juego-anulada' : undefined}>
+          <span>
+            {j.ronda ? `Ronda ${j.ronda} · ` : ''}
+            {p.config.equipos[j.equipo]!.nombre} · {j.puntos > 0 ? `+${j.puntos}` : j.puntos} · {j.motivo}
+            {j.tipo === 'ajuste' ? ' (ajuste)' : ''}
+            {j.anulada ? ' (anulada)' : ''}
+          </span>
+          {onAlternar && j.tipo !== 'corte' && (
+            <button type="button" className="btn btn--chip" onClick={() => onAlternar(j.n)}>
+              {j.anulada ? 'Recuperar' : 'Anular'}
+            </button>
+          )}
+        </li>
+      ))}
+    </ol>
+  );
+}
+
+function Pausa({ p, ronda, onCambio, onSeguir }: { p: Partida; ronda: number; onCambio: (p: Partida) => void; onSeguir: () => void }) {
+  const t = puntajes(p);
+  const r = puntajesRonda(p, ronda);
+  const orden = p.config.equipos.map((_, k) => k).sort((a, b) => t[b]! - t[a]!);
+  const [editar, setEditar] = useState(false);
+  const [verHistorial, setVerHistorial] = useState(false);
+  const [deltas, setDeltas] = useState<number[]>(p.config.equipos.map(() => 0));
+  const [motivo, setMotivo] = useState(MOTIVOS[0]!);
+  const guardar = () => {
+    const js: Nueva[] = deltas.flatMap((d, k) => (d ? [{ ronda, equipo: k, puntos: d, motivo: `ajuste entre rondas: ${motivo.toLowerCase()}`, tipo: 'ajuste' as const }] : []));
+    onCambio(anotarVarias(p, js));
+    setDeltas(deltas.map(() => 0));
+    setEditar(false);
+  };
+  return (
+    <div className="juego-pantalla">
+      <p className="eyebrow">Pausa · terminó la ronda {ronda} de 6</p>
+      <h2 className="juego-titulo">Así van</h2>
+      <ol className="juego-tabla">
+        {orden.map((k) => (
+          <li key={k}>
+            <Chip equipo={p.config.equipos[k]!} puntos={t[k]} /> <span className="juego-nota">+{r[k]} en esta ronda</span>
+          </li>
+        ))}
+      </ol>
+      <p className="juego-nota">Pueden parar todo lo que quieran: el juego espera. Lo que viene: ronda {ronda + 1}, {RONDAS[ronda]!.titulo}</p>
+
+      {editar ? (
+        <div className="juego-editar">
+          <h3 className="juego-subtitulo">Editar puntos</h3>
+          {p.config.equipos.map((e, k) => (
+            <div key={k} className="juego-editar-fila">
+              <Chip equipo={e} puntos={Math.max(0, t[k]! + deltas[k]!)} />
+              {[-5, -1, 1, 5].map((d) => (
+                <button key={d} type="button" className="btn btn--chip" aria-label={`${d > 0 ? 'Sumar' : 'Restar'} ${Math.abs(d)} a ${e.nombre}`} onClick={() => setDeltas((xs) => xs.map((x, j) => (j === k ? x + d : x)))}>
+                  {d > 0 ? `+${d}` : `−${-d}`}
+                </button>
+              ))}
+              {deltas[k] !== 0 && <strong>{deltas[k]! > 0 ? `+${deltas[k]}` : deltas[k]}</strong>}
+            </div>
+          ))}
+          <label className="juego-campo">
+            <span>Motivo (queda en el historial)</span>
+            <select value={motivo} onChange={(e) => setMotivo(e.target.value)}>
+              {MOTIVOS.map((m) => (
+                <option key={m}>{m}</option>
+              ))}
+            </select>
+          </label>
+          <div className="juego-acciones">
+            <button type="button" className="btn btn--secondary" onClick={() => setEditar(false)}>
+              Cancelar
+            </button>
+            <button type="button" className="btn btn--primary" disabled={deltas.every((d) => d === 0)} onClick={guardar}>
+              Guardar ajuste
+            </button>
+          </div>
+        </div>
+      ) : (
+        <div className="juego-acciones">
+          <button type="button" className="btn btn--secondary" onClick={() => setEditar(true)}>
+            Editar puntos
+          </button>
+          <button type="button" className="btn btn--secondary" aria-expanded={verHistorial} onClick={() => setVerHistorial((v) => !v)}>
+            {verHistorial ? 'Ocultar historial' : 'Ver historial y anular una jugada'}
+          </button>
+        </div>
+      )}
+      {verHistorial && <Historial p={p} onAlternar={(n) => onCambio(alternarAnulada(p, n))} />}
+      <button type="button" className="btn btn--primary juego-grande" onClick={onSeguir}>
+        Seguimos
+      </button>
+    </div>
+  );
+}
+
+function Final({ p, onOtra, onNueva }: { p: Partida; onOtra: () => void; onNueva: () => void }) {
+  const t = puntajes(p);
+  const orden = p.config.equipos.map((_, k) => k).sort((a, b) => t[b]! - t[a]!);
+  const gan = primeros(p);
+  const [ver, setVer] = useState(false);
+  return (
+    <div className="juego-pantalla">
+      <p className="eyebrow">Final</p>
+      <h2 className="juego-titulo">{gan.length === 1 ? `¡Ganó ${p.config.equipos[gan[0]!]!.nombre}!` : '¡Empate en el primer puesto!'}</h2>
+      <ol className="juego-tabla juego-podio">
+        {orden.map((k) => (
+          <li key={k}>
+            <Chip equipo={p.config.equipos[k]!} puntos={t[k]} />
+          </li>
+        ))}
+      </ol>
+      <p className="juego-nota">
+        {p.historial.filter((j) => j.tipo === 'juego').length} jugadas · {correcciones(p)} correcciones a la vista de todos.
+      </p>
+      <div className="juego-acciones">
+        <button type="button" className="btn btn--primary" onClick={onOtra}>
+          Jugar otra vez (mismos equipos)
+        </button>
+        <button type="button" className="btn btn--secondary" onClick={onNueva}>
+          Armar otra partida
+        </button>
+        <button type="button" className="btn btn--secondary" aria-expanded={ver} onClick={() => setVer((v) => !v)}>
+          Ver todas las jugadas
+        </button>
+      </div>
+      {ver && <Historial p={p} />}
+    </div>
+  );
+}
+
+// ───────────────────────── Marcador y menú ─────────────────────────
+
+function turnoActual(p: Partida): number | null {
+  const f = p.fase;
+  if (f.tipo !== 'pregunta') return null;
+  if (f.ronda === 1) return p.plan.r1[f.i]?.equipo ?? null;
+  if (f.ronda === 3) return p.plan.r3[f.i]?.equipo ?? null;
+  if (f.ronda === 5) return p.plan.r5[f.i]?.equipo ?? null;
+  return null;
+}
+
+function etiquetaFase(p: Partida): string {
+  const f = p.fase;
+  if (f.tipo === 'pregunta') {
+    const total = [p.plan.r1, p.plan.r2, p.plan.r3, p.plan.r4, p.plan.r5, p.plan.r6][f.ronda - 1]!.length;
+    return `Ronda ${f.ronda} de 6 · ${RONDAS[f.ronda - 1]!.titulo} · ${f.i + 1} de ${total}`;
+  }
+  if (f.tipo === 'intro') return `Ronda ${f.ronda} de 6`;
+  if (f.tipo === 'pausa') return `Pausa después de la ronda ${f.ronda}`;
+  if (f.tipo === 'apuestas') return 'Ronda 6 de 6 · Apuestas';
+  if (f.tipo === 'desempate') return 'Desempate';
+  if (f.tipo === 'fin') return 'Final';
+  return 'Antes de empezar';
+}
+
+function Marcador({ p }: { p: Partida }) {
+  const t = puntajes(p);
+  const turno = turnoActual(p);
+  return (
+    <div className="juego-marcador" aria-label="Marcador">
+      <div className="juego-marcador-equipos">
+        {p.config.equipos.map((e, k) => (
+          <Chip key={k} equipo={e} puntos={t[k]} turno={turno === k} />
+        ))}
+      </div>
+      <p className="juego-marcador-fase">{etiquetaFase(p)}</p>
+    </div>
+  );
+}
+
+function Menu({ onTerminar }: { onTerminar: () => void }) {
+  const [seguro, setSeguro] = useState(false);
+  return (
+    <details className="juego-menu">
+      <summary>Reglas y opciones</summary>
+      <ul className="juego-lista">
+        <li>La pausa es solo entre rondas. Este menú no detiene el reloj.</li>
+        <li>Celulares guardados: no se usan ni para buscar una foto. Quien lo use pierde esa pregunta.</li>
+        <li>El juego sortea los famosos y suma los puntos. El anfitrión toca lo que dijo cada equipo.</li>
+        <li>Los puntos se corrigen en la pausa (Editar puntos) y todo queda en el historial.</li>
+        {RONDAS.map((r) => (
+          <li key={r.n}>
+            <strong>
+              Ronda {r.n}. {r.titulo}:
+            </strong>{' '}
+            {r.como} ({r.puntos})
+          </li>
+        ))}
+      </ul>
+      {seguro ? (
+        <p>
+          ¿Terminar la partida? Se pierde el marcador.{' '}
+          <button type="button" className="btn btn--secondary" onClick={onTerminar}>
+            Sí, terminar
+          </button>{' '}
+          <button type="button" className="btn btn--secondary" onClick={() => setSeguro(false)}>
+            No
+          </button>
+        </p>
+      ) : (
+        <button type="button" className="btn btn--chip" onClick={() => setSeguro(true)}>
+          Terminar partida
+        </button>
+      )}
+    </details>
+  );
+}
+
+// ───────────────────────── Página ─────────────────────────
+
+/** /juegos/famoso-por-barrio (escondida hasta el lanzamiento: sin links, noindex, fuera del sitemap). */
+export function FamosoPorBarrioPage() {
+  const [partida, setPartida] = useState<Partida | null>(null);
+  // Partida guardada en este navegador (para retomar). En el pre-render no hay navegador: null.
+  const [guardada, setGuardada] = useState<Partida | null>(() => {
+    if (typeof window === 'undefined') return null;
+    try {
+      return leerPartida(window.localStorage.getItem(STORAGE_KEY));
+    } catch {
+      return null;
+    }
+  });
+  const [equiposPrevios, setEquiposPrevios] = useState<Equipo[] | undefined>();
+  const arriba = useRef<HTMLDivElement>(null);
+
+  useEffect(() => {
+    if (!partida) return;
+    try {
+      if (partida.fase.tipo === 'fin') window.localStorage.removeItem(STORAGE_KEY);
+      else window.localStorage.setItem(STORAGE_KEY, JSON.stringify(partida));
+    } catch {
+      /* lleno o bloqueado */
+    }
+  }, [partida]);
+  // Cada pantalla nueva arranca arriba, con el foco en el marcador (anuncia el cambio).
+  const clave = partida ? JSON.stringify(partida.fase) : '';
+  useEffect(() => {
+    if (!partida) return;
+    arriba.current?.scrollIntoView?.({ block: 'start' });
+    arriba.current?.focus();
+  }, [clave]); // eslint-disable-line react-hooks/exhaustive-deps
+
+  const pasar = (p: Partida) => {
+    const q = avanzar(p);
+    if (q.fase.tipo === 'pausa') track(`ronda_${q.fase.ronda}`, q);
+    if (q.fase.tipo === 'fin') track('fin', q);
+    setPartida(q);
+  };
+  const resolver = (r: Resolucion) => {
+    let p = anotarVarias(partida!, r.jugadas);
+    if (r.comodin) p = { ...p, comodines: { ...p.comodines, [r.comodin.tipo]: p.comodines[r.comodin.tipo].map((x, k) => (k === r.comodin!.equipo ? false : x)) } };
+    pasar(p);
+  };
+  const empezar = (c: { equipos: Equipo[]; preguntas: CantidadPreguntas; tiempo: Tiempo }) => {
+    const p = nuevaPartida({ ...c, semilla: semillaNueva() });
+    track('inicio', p);
+    setGuardada(null);
+    setPartida(p);
+  };
+
+  if (!partida) {
+    return (
+      <Armado
+        inicial={equiposPrevios}
+        guardada={guardada}
+        onEmpezar={empezar}
+        onRetomar={() => {
+          const p = retomar(guardada!);
+          const cortada = p !== guardada;
+          setPartida(cortada ? anotarVarias(p, [{ ronda: p.fase.tipo === 'pregunta' ? p.fase.ronda : null, equipo: 0, puntos: 0, motivo: 'se cortó con una pregunta en pantalla: se anuló y salió otra', tipo: 'corte' }]) : p);
+          setGuardada(null);
+        }}
+        onDescartar={() => {
+          try {
+            window.localStorage.removeItem(STORAGE_KEY);
+          } catch {
+            /* nada */
+          }
+          setGuardada(null);
+        }}
+      />
+    );
+  }
+
+  const f = partida.fase;
+  let pantalla: ReactNode;
+  switch (f.tipo) {
+    case 'antes':
+      pantalla = <AntesDeEmpezar p={partida} onListo={() => pasar(partida)} />;
+      break;
+    case 'intro':
+      pantalla = <IntroRonda ronda={f.ronda} onEmpezar={() => pasar(partida)} />;
+      break;
+    case 'pregunta': {
+      const props = { p: partida, i: f.i, onFin: resolver };
+      const k = `${f.ronda}-${f.i}-${partida.cortes}`;
+      pantalla =
+        f.ronda === 1 ? <RondaBarrio key={k} {...props} /> : f.ronda === 2 ? <RondaAnio key={k} {...props} /> : f.ronda === 3 ? <RondaCadena key={k} {...props} /> : f.ronda === 4 ? <RondaQuien key={k} {...props} /> : f.ronda === 5 ? <RondaIntruso key={k} {...props} /> : <RondaFinal key={k} p={partida} onFin={resolver} />;
+      break;
+    }
+    case 'pausa':
+      pantalla = <Pausa p={partida} ronda={f.ronda} onCambio={setPartida} onSeguir={() => pasar(partida)} />;
+      break;
+    case 'apuestas':
+      pantalla = <Apuestas p={partida} onListo={() => pasar(partida)} />;
+      break;
+    case 'desempate':
+      pantalla = (
+        <Desempate
+          key={f.intento}
+          p={partida}
+          intento={f.intento}
+          onFin={(r) => {
+            if (r) return resolver(r);
+            if (partida.plan.desempate[f.intento + 1]) setPartida({ ...partida, fase: { tipo: 'desempate', intento: f.intento + 1 } });
+            else pasar(partida);
+          }}
+        />
+      );
+      break;
+    case 'fin':
+      pantalla = (
+        <Final
+          p={partida}
+          onOtra={() => empezar({ equipos: partida.config.equipos, preguntas: partida.config.preguntas, tiempo: partida.config.tiempo })}
+          onNueva={() => {
+            setEquiposPrevios(partida.config.equipos);
+            setPartida(null);
+          }}
+        />
+      );
+      break;
+  }
+
+  return (
+    <div className="juego">
+      <PageHeading title="Famoso por barrio" className="visually-hidden" />
+      <div ref={arriba} tabIndex={-1} className="juego-arriba">
+        <Marcador p={partida} />
+      </div>
+      {pantalla}
+      {f.tipo !== 'fin' && (
+        <Menu
+          onTerminar={() => {
+            try {
+              window.localStorage.removeItem(STORAGE_KEY);
+            } catch {
+              /* nada */
+            }
+            setEquiposPrevios(partida.config.equipos);
+            setPartida(null);
+          }}
+        />
+      )}
+    </div>
+  );
+}

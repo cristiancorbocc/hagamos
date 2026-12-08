@@ -1,0 +1,181 @@
+import { describe, expect, it } from 'vitest';
+import { FAMOSOS } from './famosos';
+import {
+  BARRIOS_DE_TRES,
+  CON_BARRIO,
+  PARES_POR_CADENA,
+  alternarAnulada,
+  anio,
+  anotar,
+  armarPlan,
+  avanzar,
+  cadenasPorEquipo,
+  duracionEstimada,
+  famoso,
+  ganadorDesempate,
+  iniciales,
+  leerPartida,
+  masCercanos,
+  nuevaPartida,
+  pistas,
+  preguntaBarrio,
+  puntajes,
+  puntosAnio,
+  puntosApuesta,
+  puntosCadena,
+  puntosPistas,
+  retomar,
+  type CantidadPreguntas,
+  type Config,
+} from './famosoPorBarrio';
+
+const equipos = (n: number) => Array.from({ length: n }, (_, i) => ({ nombre: `E${i}`, color: 'naranja' as const }));
+const config = (T: number, P: CantidadPreguntas, semilla = 1): Config => ({ equipos: equipos(T), preguntas: P, tiempo: 60, semilla });
+
+describe('datos de los famosos', () => {
+  it('son 150, sin ids repetidos, con fecha válida y Wikidata', () => {
+    expect(FAMOSOS).toHaveLength(150);
+    expect(new Set(FAMOSOS.map((f) => f.id)).size).toBe(150);
+    for (const f of FAMOSOS) {
+      expect(f.nacio).toMatch(/^\d{4}-\d{2}-\d{2}$/);
+      expect(f.wikidata).toMatch(/^Q\d+$/);
+      expect(f.disciplina.length).toBeGreaterThan(2);
+      if (f.barrio) {
+        expect(f.vinculo).toBeDefined();
+        expect([1, 2]).toContain(f.fuentesBarrio);
+      }
+    }
+  });
+  it('alcanzan para "Del mismo barrio"', () => {
+    expect(BARRIOS_DE_TRES.length).toBeGreaterThanOrEqual(8);
+  });
+  it('la pregunta de barrio usa el vínculo verificado', () => {
+    expect(preguntaBarrio(famoso('gustavo-cerati'))).toBe('¿En qué barrio se crió Gustavo Cerati?');
+    expect(preguntaBarrio(famoso('trueno'))).toBe('¿En qué barrio nació Trueno?');
+  });
+  it('pistas e iniciales', () => {
+    expect(iniciales('Luis Alberto Spinetta')).toBe('L. A. S.');
+    const p = pistas(famoso('gustavo-cerati'));
+    expect(p).toHaveLength(5);
+    expect(p[0]).toContain('1950');
+    expect(p[3]).toContain('1959');
+  });
+});
+
+describe('sorteo de la partida', () => {
+  for (const T of [2, 3, 4])
+    for (const P of [2, 3, 4] as const)
+      it(`${T} equipos, ${P} preguntas: misma cantidad para todos y sin repetir protagonistas`, () => {
+        for (const semilla of [1, 2, 3, 99, 12345]) {
+          const plan = armarPlan(config(T, P, semilla));
+          expect(plan.r1).toHaveLength(T * P);
+          expect(plan.r5).toHaveLength(T * P);
+          expect(plan.r2).toHaveLength(P);
+          expect(plan.r4).toHaveLength(2 * P);
+          expect(plan.r3).toHaveLength(T * cadenasPorEquipo(P));
+          for (let e = 0; e < T; e++) {
+            expect(plan.r1.filter((q) => q.equipo === e)).toHaveLength(P);
+            expect(plan.r5.filter((q) => q.equipo === e)).toHaveLength(P);
+            expect(plan.r3.filter((q) => q.equipo === e)).toHaveLength(cadenasPorEquipo(P));
+          }
+          const prot = [...plan.r1.map((q) => q.famoso), ...plan.r2.map((q) => q.famoso), ...plan.r4.map((q) => q.famoso), ...plan.r6.map((q) => q.famoso), ...plan.desempate];
+          expect(new Set(prot).size).toBe(prot.length);
+          for (const q of plan.r1) {
+            expect(new Set(q.opciones).size).toBe(4);
+            expect(q.opciones).toContain(q.correcta);
+            expect(famoso(q.famoso).barrio).toBe(q.correcta);
+          }
+          for (const c of plan.r3) {
+            expect(c.pares).toHaveLength(PARES_POR_CADENA);
+            for (const [a, b] of c.pares) expect(anio(famoso(a))).not.toBe(anio(famoso(b)));
+          }
+          for (const q of plan.r5) {
+            expect(new Set(q.opciones).size).toBe(4);
+            const otros = q.opciones.filter((o) => o !== q.intruso);
+            expect(otros.every((o) => famoso(o).barrio === q.barrio)).toBe(true);
+            expect(famoso(q.intruso).barrio).not.toBe(q.barrio);
+          }
+        }
+      });
+
+  it('la misma semilla da la misma partida', () => {
+    expect(armarPlan(config(3, 3, 7))).toEqual(armarPlan(config(3, 3, 7)));
+  });
+  it('las rondas de barrio solo usan famosos con barrio', () => {
+    const ids = new Set(CON_BARRIO.map((f) => f.id));
+    const plan = armarPlan(config(4, 4));
+    expect(plan.r1.every((q) => ids.has(q.famoso))).toBe(true);
+  });
+});
+
+describe('puntos', () => {
+  it('año por cercanía', () => {
+    expect(puntosAnio(1959, 1959)).toBe(10);
+    expect(puntosAnio(1957, 1959)).toBe(6);
+    expect(puntosAnio(1964, 1959)).toBe(3);
+    expect(puntosAnio(1965, 1959)).toBe(0);
+  });
+  it('+2 al más cercano solo si nadie lo clavó; empate = los dos', () => {
+    expect(masCercanos([1950, 1959], 1959)).toEqual([]);
+    expect(masCercanos([1950, 1968, null], 1959)).toEqual([0, 1]);
+    expect(masCercanos([1950, 1957], 1959)).toEqual([1]);
+  });
+  it('cadena, pistas y apuestas', () => {
+    expect(puntosCadena(3)).toBe(6);
+    expect(puntosCadena(8)).toBe(20);
+    expect([1, 2, 3, 4, 5].map(puntosPistas)).toEqual([10, 8, 6, 4, 2]);
+    expect(puntosApuesta(50, true, 30)).toBe(30);
+    expect(puntosApuesta(8, true, 4)).toBe(8);
+    expect(puntosApuesta(20, false, 12)).toBe(-12);
+  });
+  it('desempate: gana el más cercano; si empatan, otra pregunta', () => {
+    expect(ganadorDesempate([{ equipo: 0, anio: 1950 }, { equipo: 2, anio: 1955 }], 1956)).toBe(2);
+    expect(ganadorDesempate([{ equipo: 0, anio: 1950 }, { equipo: 2, anio: 1962 }], 1956)).toBeNull();
+  });
+  it('duración estimada (tabla de las reglas)', () => {
+    expect(duracionEstimada(2, 2, 60)).toBe(31);
+    expect(duracionEstimada(2, 3, 60)).toBe(42);
+    expect(duracionEstimada(4, 4, 60)).toBe(81);
+    expect(duracionEstimada(2, 3, 30)).toBeLessThan(duracionEstimada(2, 3, 90));
+  });
+});
+
+describe('historial y partida', () => {
+  it('el marcador es la suma del historial; anular no borra', () => {
+    let p = nuevaPartida(config(2, 3));
+    p = anotar(p, { ronda: 1, equipo: 0, puntos: 10, motivo: 'acertó', tipo: 'juego' });
+    p = anotar(p, { ronda: 1, equipo: 1, puntos: 5, motivo: 'rebote', tipo: 'juego' });
+    expect(puntajes(p)).toEqual([10, 5]);
+    p = alternarAnulada(p, 1);
+    expect(puntajes(p)).toEqual([0, 5]);
+    expect(p.historial).toHaveLength(2);
+    expect(p.historial[0]!.anulada).toBe(true);
+  });
+  it('recorre las rondas con pausa entre cada una', () => {
+    let p = nuevaPartida(config(2, 2));
+    const fases: string[] = [];
+    for (let k = 0; k < 200 && p.fase.tipo !== 'fin'; k++) {
+      p = avanzar(p);
+      fases.push(p.fase.tipo === 'pausa' ? `pausa${p.fase.ronda}` : p.fase.tipo);
+    }
+    expect(fases.filter((f) => f.startsWith('pausa'))).toEqual(['pausa1', 'pausa2', 'pausa3', 'pausa4', 'pausa5']);
+    expect(fases).toContain('apuestas');
+    // Todos empatados en 0: hay desempate antes del fin.
+    expect(fases.at(-2)).toBe('desempate');
+  });
+  it('si se corta con una pregunta en pantalla, se sortea otra para el mismo equipo', () => {
+    let p = avanzar(avanzar(nuevaPartida(config(2, 3))));
+    expect(p.fase).toEqual({ tipo: 'pregunta', ronda: 1, i: 0 });
+    const antes = p.plan.r1[0]!;
+    p = retomar(p);
+    expect(p.plan.r1[0]!.famoso).not.toBe(antes.famoso);
+    expect(p.plan.r1[0]!.equipo).toBe(antes.equipo);
+  });
+  it('lee solo partidas válidas y no vencidas', () => {
+    const p = nuevaPartida(config(2, 3), 1000);
+    expect(leerPartida(JSON.stringify(p), 2000)).not.toBeNull();
+    expect(leerPartida(JSON.stringify(p), 1000 + 13 * 3600 * 1000)).toBeNull();
+    expect(leerPartida('{roto', 2000)).toBeNull();
+    expect(leerPartida(null)).toBeNull();
+  });
+});

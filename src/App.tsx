@@ -40,6 +40,9 @@ const LazyEnCasa = lazy(() => import('./pages/ColeccionesPage').then((m) => ({ d
 const LazyEquipos = lazy(() => import('./pages/ColeccionesPage').then((m) => ({ default: m.EquiposPage })));
 const LazyPlanes = lazy(() => import('./pages/PlanesPage').then((m) => ({ default: m.PlanesPage })));
 const LazyQuiz = lazy(() => import('./pages/QuizPage').then((m) => ({ default: m.QuizPage })));
+// Juegos (08/12/2026, escondidos hasta el lanzamiento): se bajan solo al abrirlos.
+const LazyJuegos = lazy(() => import('./pages/JuegosPage').then((m) => ({ default: m.JuegosPage })));
+const LazyFamoso = lazy(() => import('./pages/FamosoPorBarrioPage').then((m) => ({ default: m.FamosoPorBarrioPage })));
 const LazyCredits = lazy(() => import('./pages/PlacesPage').then((m) => ({ default: m.PhotoCreditsPage })));
 const LazyVotar = lazy(() => import('./pages/VotarPage').then((m) => ({ default: m.VotarPage })));
 const LazySalidaArmada = lazy(() => import('./pages/SalidaArmadaPage').then((m) => ({ default: m.SalidaArmadaPage })));
@@ -167,6 +170,14 @@ function RoutePage({ route }: { route: ReturnType<typeof matchRoute> }) {
     }
     case 'quiz': {
       const P = ssrComponents.Quiz ?? LazyQuiz;
+      return (
+        <Suspense fallback={<p role="status">Cargando…</p>}>
+          <P />
+        </Suspense>
+      );
+    }
+    case 'juegos': {
+      const P = route.juego ? (ssrComponents.FamosoPorBarrio ?? LazyFamoso) : (ssrComponents.Juegos ?? LazyJuegos);
       return (
         <Suspense fallback={<p role="status">Cargando…</p>}>
           <P />

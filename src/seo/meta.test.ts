@@ -106,6 +106,8 @@ describe('páginas y metadatos', () => {
       ...HOY_PAGES,
       ['/idea/idea-x', 'idea/idea-x.html'],
       ['/guardadas', 'guardadas.html'],
+      ['/juegos', 'juegos.html'],
+      ['/juegos/famoso-por-barrio', 'juegos/famoso-por-barrio.html'],
       ['/creditos-fotos', 'creditos-fotos.html'],
       ['/votar', 'votar.html'],
       ['/salida-armada', 'salida-armada.html'],
