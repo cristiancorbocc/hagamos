@@ -1,5 +1,13 @@
 # DECISIONS — MVP local HAGAMOS (2026-11-10)
 
+## Gastronomía: umbral y relevamiento diario (08/12/2026, dueño)
+- Umbral elegido por el dueño: **≥ 4,0★ y ≥ 100 puntuaciones en Google Maps**, ≥ 2 años abierto y fuente abierta.
+  Reemplaza al 4,3★/500/10 años propuesto en la sesión de River (los que pasaron ese, pasan este).
+- Chequeo con la Places API, pero **a costo cero** ("no quiero que me cobren nada"): robot `gastronomia-umbral.yml`
+  a las 05:00, 30 por día, tope duro de 950 por mes (franja gratis 1.000); empieza por los barrios con menos planes.
+  Relevamiento completo en ~1 mes. Falta que el dueño cree la clave `GOOGLE_PLACES_API_KEY`.
+- Estructura pilar × sello (emblemático / joya de barrio / nueva escuela) × especialidad: `docs/PLAN_GASTRONOMIA.md`.
+
 ## Lanzamiento de Juegos (08/12/2026, dueño: "lanzar oficialmente la sección de juegos")
 - `/juegos` y `/juegos/famoso-por-barrio` pasan a ser indexables, entran al sitemap y a Ideas (pestaña "Juegos").
 - Página con dos tarjetas: Famoso por barrio y "Próximamente" (un juego nuevo, sin link).
