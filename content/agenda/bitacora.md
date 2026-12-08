@@ -74,3 +74,14 @@ Lo más nuevo arriba. Cada entrada: cuántas actividades se sumaron, re-verifica
 - **Hueco más grande:** barrios del sur y oeste, ferias, gastronomía y stand-up; casi todo lo verificable viene de salas con sitio abierto en Palermo y el Centro.
 - **Idea:** pedir que el entorno habilite entradas.cckonex.org, estadioobras.com.ar y teatrosanmartin.com.ar, y buscar el sitemap de linda para recorrer fichas con fecha y gratuidad.
 - 👤 Para el dueño: habilitar teatrosanmartin.com.ar y entradas.cckonex.org en la red del entorno (docs/AGENTES.md).
+
+## 2026-12-08 — nube
+- **Sumadas: 7** (re-verificadas: 0, porque nada tenía `fetchedAt` de 10 días o más; sacadas: 11 terminadas antes del 08/12 que ninguna publicación de redes cita; se dejaron las que la cola de redes todavía cita). Todas abiertas con WebFetch en su ficha oficial el 08/12, sin precios. Quedó por debajo de las 20: las fuentes con sitio abierto ya estaban casi enteras cargadas (Colón, Konex, Cervantes, Café Vinilo, Bebop, Complejo Teatral).
+- **Barrios:** Palermo 5 (Bebop Club), San Nicolás 1 (Trío Luminar en el Salón Dorado del Colón), La Boca 1 (muestra gratis de la Escuela de Oficios Teatrales en el Teatro de la Ribera). **Gratis: 1.**
+- **Cuota 40/40/20:** 3/4/0 aprox. Barrios de la rueda tocados: Palermo; el sur (La Boca) sumó uno.
+- **Fuentes que funcionaron:** teatrocolon.org.ar (calendario y fichas), bebopclub.com.ar y ticketera.bebopclub.com.ar, cafevinilo.com.ar, cckonex.org (home), complejoteatral.gob.ar (home y fichas), teatrocervantes.gob.ar, buenosaires.gob.ar/noticias.
+- **No sirvieron:** entradas.cckonex.org (403: Dancing Mood y Los Totora quedaron afuera), buenosaires.gob.ar/usinadelarte/agenda-diciembre-0 (403), feriademataderos.com.ar (503), teatroregio.com.ar (DNS), atrapalo (carga por JavaScript), linda.buenosaires.gob.ar/agenda (JavaScript), malba.org.ar/agenda (sin fechas en la home).
+- **Descartadas:** Secches "Ellas por ellas" (solo se abrió la ficha del 08/12, que es hoy), stand-up (ninguna fecha de diciembre verificable en página oficial), ferias de barrio (ninguna fuente oficial abierta con fecha).
+- **Hueco más grande:** stand-up, ferias y mercados, gastronomía y barrios del sur y oeste (Mataderos, Barracas, Boedo, Villa Urquiza).
+- **Idea:** buscar las fichas de MALBA (Viva Frida, Belkis Ayón) para sumar muestras largas, y probar las fichas de Paseo La Plaza para stand-up.
+- 👤 Para el dueño: habilitar entradas.cckonex.org y buenosaires.gob.ar/usinadelarte en la red del entorno (docs/AGENTES.md).
