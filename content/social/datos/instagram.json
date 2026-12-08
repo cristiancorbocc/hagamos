@@ -1,12 +1,28 @@
 {
-  "fetchedAt": "2026-12-08T11:13:55.486Z",
+  "fetchedAt": "2026-12-08T12:26:35.780Z",
   "account": {
     "id": "17841440453287173",
     "followers_count": 9,
     "follows_count": 2,
-    "media_count": 36
+    "media_count": 37
   },
   "media": [
+    {
+      "id": "18027391580712108",
+      "caption": "Si hoy, último día del finde XL, te quedás en casa, perdiste. 3 salidas de día para cerrar sin trasnochar:\n\nCasco de San Isidro: catedral neogótica y casonas\nPa",
+      "comments_count": 0,
+      "like_count": 0,
+      "media_type": "VIDEO",
+      "permalink": "https://www.instagram.com/reel/Dgr3xzcCFq9/",
+      "timestamp": "2026-12-08T11:14:32+0000",
+      "insights": {
+        "reach": 39,
+        "views": 48,
+        "saved": 0,
+        "shares": 0,
+        "total_interactions": 0
+      }
+    },
     {
       "id": "18119243798164938",
       "caption": "Mañana martes es feriado: 3 salidas distintas en Buenos Aires.\n\n🎭 Colón Fábrica, en La Boca: los talleres del Teatro Colón, con escenografías, trajes y efectos",
@@ -16,8 +32,8 @@
       "permalink": "https://www.instagram.com/reel/DgqxTzzBR9g/",
       "timestamp": "2026-12-08T00:58:39+0000",
       "insights": {
-        "reach": 64,
-        "views": 69,
+        "reach": 66,
+        "views": 73,
         "saved": 0,
         "shares": 0,
         "total_interactions": 1
@@ -32,8 +48,8 @@
       "permalink": "https://www.instagram.com/reel/DgqEw-ipR9q/",
       "timestamp": "2026-12-07T18:29:33+0000",
       "insights": {
-        "reach": 38,
-        "views": 45,
+        "reach": 46,
+        "views": 54,
         "saved": 0,
         "shares": 0,
         "total_interactions": 0
@@ -48,8 +64,8 @@
       "permalink": "https://www.instagram.com/reel/DgpwKBcBdJV/",
       "timestamp": "2026-12-07T15:29:30+0000",
       "insights": {
-        "reach": 78,
-        "views": 89,
+        "reach": 81,
+        "views": 93,
         "saved": 0,
         "shares": 0,
         "total_interactions": 1
@@ -80,7 +96,7 @@
       "permalink": "https://www.instagram.com/reel/DgpSTRCqdCc/",
       "timestamp": "2026-12-07T11:08:36+0000",
       "insights": {
-        "reach": 60,
+        "reach": 61,
         "views": 63,
         "saved": 0,
         "shares": 0,
@@ -309,22 +325,6 @@
         "saved": 0,
         "shares": 0,
         "total_interactions": 0
-      }
-    },
-    {
-      "id": "18399753682166033",
-      "caption": "3 mercados de Buenos Aires para esta mañana de sábado:\n\n🪑 Mercado de Pulgas, Colegiales: un galpón con muebles antiguos y objetos raros\n🧀 Mercado del Progreso",
-      "comments_count": 0,
-      "like_count": 1,
-      "media_type": "VIDEO",
-      "permalink": "https://www.instagram.com/reel/DgkY0bXNIqJ/",
-      "timestamp": "2026-12-05T13:29:21+0000",
-      "insights": {
-        "reach": 107,
-        "views": 119,
-        "saved": 1,
-        "shares": 0,
-        "total_interactions": 2
       }
     }
   ]
