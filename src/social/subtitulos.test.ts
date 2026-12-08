@@ -1,7 +1,7 @@
 // Dueño, 07/12/2026: "En el subtítulo corregí redacción y coherencia" (salían "para tirarte en el", "de chicos y se",
 // "Último día del finde" sin signos).
 import { describe, expect, it } from 'vitest';
-import { frasesDe } from '../../remotion/src/editorial';
+import { frasesDe } from '../../remotion/src/frases';
 // @ts-expect-error módulo JS de scripts sin tipos
 import { puntuar } from '../../scripts/social/voz.mjs';
 

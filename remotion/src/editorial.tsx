@@ -5,7 +5,10 @@
 // Además <Subtitulos/>: frase activa con la palabra que suena resaltada, dentro de la zona segura 9:16.
 import React from 'react';
 import { AbsoluteFill, interpolate, random, spring, useCurrentFrame } from 'remotion';
+import { frasesDe } from './frases';
 import { BRAND, FPS, INK, PAPER, SUN, type Gasto, type Palabra, type Paleta, type Parada } from './marca';
+
+export { frasesDe };
 
 const FUENTE = 'Archivo, sans-serif';
 const clamp = { extrapolateLeft: 'clamp', extrapolateRight: 'clamp' } as const;
@@ -204,47 +207,6 @@ export const Evitar: React.FC<{ texto: string; desde: number }> = ({ texto, desd
 };
 
 /** Palabras que no cierran un renglón: "para tirarte en el" / "de chicos y se" se leían cortadas (dueño, 07/12/2026). */
-const DEBIL = /^[¿¡]?(el|la|los|las|un|una|unos|unas|de|del|al|a|en|y|e|o|u|que|se|para|con|por|sin|su|sus|mi|tu|lo|le|les|me|te|nos|muy|más|tan)$/i;
-
-/**
- * Frases de hasta 4 palabras, cortadas en los signos del guion (. , ; : ? !) o en una pausa de la voz. Nunca terminan
- * en artículo, preposición o conjunción (se estira hasta 6) ni dejan una palabra sola al final de la oración.
- */
-export function frasesDe(palabras: Palabra[], max = 4) {
-  const out: Palabra[][] = [];
-  let cur: Palabra[] = [];
-  // Una marca con dos palabras ("casi nadie") se separa en dos, repartiendo el tiempo por letras.
-  const sueltas = palabras.flatMap((p) => {
-    const ws = p.w.trim().split(/\s+/).filter(Boolean);
-    if (ws.length < 2) return [p];
-    const n = ws.reduce((s, w) => s + w.length, 0);
-    let t = p.t0;
-    return ws.map((w) => {
-      const t1 = t + ((p.t1 - p.t0) * w.length) / n;
-      const x = { w, t0: t, t1 };
-      t = t1;
-      return x;
-    });
-  });
-  const cierra = (w: string) => /[.,;:?!…]$/.test(w);
-  sueltas.forEach((p, i) => {
-    if (cur.length && p.t0 - cur[cur.length - 1]!.t1 > 0.3) {
-      out.push(cur);
-      cur = [];
-    }
-    cur.push(p);
-    const sig = sueltas[i + 1];
-    // Si lo que queda de la oración es una sola palabra, va en este renglón ("de 1951." no queda huérfano).
-    const huerfana = sig && cierra(sig.w) && !cierra(p.w) && cur.length < max + 2;
-    if (cierra(p.w) || (cur.length >= max && !huerfana && (!DEBIL.test(p.w) || cur.length >= max + 2))) {
-      out.push(cur);
-      cur = [];
-    }
-  });
-  if (cur.length) out.push(cur);
-  return out;
-}
-
 /**
  * Subtítulos activos sincronizados con la voz: la frase que suena, con la palabra actual resaltada. Zona segura 9:16:
  * abajo (estándar desde el 07/12/2026: justo encima de los 420 px de botones) o arriba (a 330 px), lejos de la interfaz de TikTok/Reels de abajo y del costado derecho.
