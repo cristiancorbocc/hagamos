@@ -33,7 +33,10 @@ Horas de Buenos Aires (UTC−3).
 - 08/12: **Juegos porteños** (`context/propuesta-juegos.md`, `context/juegos-reglas.md`): Famoso por barrio con
   armado de partida (equipos con nombre y color, 2/3/4 preguntas por equipo iguales para todos, reloj 30/60/90 s),
   **pausa solo entre rondas** y editar puntos en cada pausa; **150 famosos** verificados (`context/famosos-150.md`,
-  Wikidata + Wikipedia). 👤 Caricaturas: segunda versión.
+  Wikidata + Wikipedia). **Jugable y escondido** en `/juegos/famoso-por-barrio` (noindex, sin links ni sitemap;
+  código `src/juegos/`). Video explicativo v2 en `reports/juegos/` (no va a git). 👤 Pendiente: aprobar la
+  interacción por ronda y dispositivo (`context/juegos-interaccion.md`: "¿Quién soy?" en papel, todos a la vez),
+  segunda fuente de barrio para 48 famosos antes del lanzamiento, fecha de lanzamiento. Caricaturas: versión 2.
 - 07/12 noche: **propuesta de cuentas de usuario** en `context/propuesta-cuentas-registro.md` (sin código). Recomendación:
   no registrar todavía; Fase 0 sin cuenta y cuentas con Google + Cloudflare D1 al pasar el umbral. 👤 Espera decisión.
 - 07/12 noche, redes (dueño): **ningún turno vacío** (`reemplazo.mjs`: la pieza que no llega a la regla de 4 h o el
