@@ -1,12 +1,28 @@
 {
-  "fetchedAt": "2026-12-08T13:28:48.678Z",
+  "fetchedAt": "2026-12-08T13:43:46.345Z",
   "account": {
     "id": "17841440453287173",
     "followers_count": 10,
     "follows_count": 2,
-    "media_count": 37
+    "media_count": 38
   },
   "media": [
+    {
+      "id": "18113959688223340",
+      "caption": "Cortá la rutina: 4 parques grandes para este feriado.\n\nParque Chacabuco: uno de los espacios verdes más grandes de la ciudad, con natatorio, anfiteatro y pista ",
+      "comments_count": 0,
+      "like_count": 0,
+      "media_type": "CAROUSEL_ALBUM",
+      "permalink": "https://www.instagram.com/p/DgsHPl0DMzR/",
+      "timestamp": "2026-12-08T13:29:14+0000",
+      "insights": {
+        "reach": 0,
+        "views": 2,
+        "saved": 0,
+        "shares": 0,
+        "total_interactions": 0
+      }
+    },
     {
       "id": "18027391580712108",
       "caption": "Si hoy, último día del finde XL, te quedás en casa, perdiste. 3 salidas de día para cerrar sin trasnochar:\n\nCasco de San Isidro: catedral neogótica y casonas\nPa",
@@ -16,8 +32,8 @@
       "permalink": "https://www.instagram.com/reel/Dgr3xzcCFq9/",
       "timestamp": "2026-12-08T11:14:32+0000",
       "insights": {
-        "reach": 54,
-        "views": 61,
+        "reach": 56,
+        "views": 62,
         "saved": 0,
         "shares": 0,
         "total_interactions": 0
@@ -48,7 +64,7 @@
       "permalink": "https://www.instagram.com/reel/DgqEw-ipR9q/",
       "timestamp": "2026-12-07T18:29:33+0000",
       "insights": {
-        "reach": 46,
+        "reach": 47,
         "views": 55,
         "saved": 0,
         "shares": 0,
@@ -80,7 +96,7 @@
       "permalink": "https://www.instagram.com/reel/DgpiaxogaPL/",
       "timestamp": "2026-12-07T13:29:26+0000",
       "insights": {
-        "reach": 99,
+        "reach": 101,
         "views": 112,
         "saved": 0,
         "shares": 0,
@@ -112,7 +128,7 @@
       "permalink": "https://www.instagram.com/reel/DgoM2kJSMKa/",
       "timestamp": "2026-12-07T01:01:33+0000",
       "insights": {
-        "reach": 92,
+        "reach": 93,
         "views": 109,
         "saved": 0,
         "shares": 0,
@@ -309,22 +325,6 @@
         "saved": 1,
         "shares": 1,
         "total_interactions": 4
-      }
-    },
-    {
-      "id": "18001329252058232",
-      "caption": "¿Bodegón o parrilla para el almuerzo de este sábado?\n\nA) Bodegón: milanesas gigantes, manteles a cuadros y porciones para compartir (El Globito, El Tábano)\nB) P",
-      "comments_count": 0,
-      "like_count": 0,
-      "media_type": "VIDEO",
-      "permalink": "https://www.instagram.com/reel/DgkmjevKZPS/",
-      "timestamp": "2026-12-05T15:29:22+0000",
-      "insights": {
-        "reach": 7,
-        "views": 11,
-        "saved": 0,
-        "shares": 0,
-        "total_interactions": 0
       }
     }
   ]
