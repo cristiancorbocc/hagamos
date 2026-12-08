@@ -5,7 +5,7 @@ import { PHOTO_CREDITS_HREF } from '../photos/eventPhoto';
  * y carga diferida salvo que sea la foto principal de la pantalla (`priority`).
  */
 /** `alt`: qué muestra la foto (para lectores de pantalla y Google Imágenes). Vacío si solo acompaña un título que ya lo dice. */
-export function CardPhoto({ src, illustrative = false, priority = false, alt = '', en = false }: { src: string; illustrative?: boolean; priority?: boolean; alt?: string; en?: boolean }) {
+export function CardPhoto({ src, illustrative = false, priority = false, alt = '', en = false, credito }: { src: string; illustrative?: boolean; priority?: boolean; alt?: string; en?: boolean; credito?: string }) {
   return (
     <div className="card-photo">
       <img
@@ -23,7 +23,14 @@ export function CardPhoto({ src, illustrative = false, priority = false, alt = '
           {en ? 'Illustrative photo' : 'Foto ilustrativa'}
         </b>
       )}
-      {/* Crédito casi imperceptible (dueño, 04/12/2026): un © chico que lleva a autor y licencia de cada foto. */}
+      {/* Imagen del organizador (dueño, 08/12/2026): se le acredita a él, no a Commons. */}
+      {credito ? (
+        <span className="photo-credit" title={credito}>
+          <span aria-hidden="true">©</span>
+          <span className="visually-hidden">{credito}</span>
+        </span>
+      ) : (
+      /* Crédito casi imperceptible (dueño, 04/12/2026): un © chico que lleva a autor y licencia de cada foto. */
       <a
         className="photo-credit"
         href={PHOTO_CREDITS_HREF}
@@ -34,6 +41,7 @@ export function CardPhoto({ src, illustrative = false, priority = false, alt = '
           {en ? (illustrative ? 'Illustrative photo' : 'Photo') : illustrative ? 'Foto ilustrativa' : 'Foto'}: Wikimedia Commons{en ? ' (see author and license)' : ' (ver autor y licencia)'}
         </span>
       </a>
+      )}
     </div>
   );
 }

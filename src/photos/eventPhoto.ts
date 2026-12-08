@@ -12,6 +12,8 @@ export interface EventPhoto {
   src: string;
   /** true = foto del tipo de actividad, no de la sala. */
   illustrative: boolean;
+  /** Imagen del organizador (no es de Commons): "Imagen: <organizador>". */
+  credito?: string;
 }
 
 const norm = (s: string) => s.toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g, '');
@@ -29,6 +31,9 @@ const VENUE_POOLS: ReadonlyArray<readonly [RegExp, string]> = [
   [/movistar arena/, 'sala-movistar'],
 ];
 
+/** Lo que el reparto de fotos necesita de cada actividad. */
+type FotoInput = Pick<AgendaEvent, 'id' | 'venue' | 'category' | 'start' | 'foto'> & { sourceName?: string };
+
 const venuePool = (venue: string) => VENUE_POOLS.find(([re]) => re.test(norm(venue)))?.[1];
 
 /**
@@ -36,7 +41,7 @@ const venuePool = (venue: string) => VENUE_POOLS.find(([re]) => re.test(norm(ven
  * primera foto libre de su sala. Determinístico: misma agenda, mismas fotos.
  */
 export function allocateEventPhotos(
-  events: ReadonlyArray<Pick<AgendaEvent, 'id' | 'venue' | 'category' | 'start' | 'foto'>>,
+  events: ReadonlyArray<FotoInput>,
   index: Readonly<Record<string, readonly string[]>> = POOL_INDEX,
 ): Map<string, EventPhoto> {
   const used = new Set<string>();
@@ -54,7 +59,7 @@ export function allocateEventPhotos(
   const sorted = [...events].sort((a, b) => a.start.localeCompare(b.start) || a.id.localeCompare(b.id));
   for (const e of sorted) {
     if (e.foto) {
-      out.set(e.id, { src: e.foto, illustrative: false });
+      out.set(e.id, { src: e.foto, illustrative: false, credito: `Imagen: ${e.sourceName || 'el organizador'}` });
       continue;
     }
     const vp = venuePool(e.venue ?? '');
@@ -67,7 +72,7 @@ export function allocateEventPhotos(
 let cache: { events: readonly unknown[]; map: Map<string, EventPhoto> } | null = null;
 
 /** Foto exacta (de la sala) de una actividad; null si no tiene: entonces va una de referencia (`useCardImage`). */
-export function eventPhoto(e: Pick<AgendaEvent, 'id'>, all: ReadonlyArray<Pick<AgendaEvent, 'id' | 'venue' | 'category' | 'start' | 'foto'>>): EventPhoto | null {
+export function eventPhoto(e: Pick<AgendaEvent, 'id'>, all: ReadonlyArray<FotoInput>): EventPhoto | null {
   if (!cache || cache.events !== all) cache = { events: all, map: allocateEventPhotos(all) };
   return cache.map.get(e.id) ?? null;
 }

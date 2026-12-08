@@ -16,6 +16,8 @@ export interface CardImage {
   src: string;
   /** true = foto de referencia (no es el lugar exacto): se avisa con "Foto ilustrativa". */
   illustrative: boolean;
+  /** Imagen que no es de Commons (la que manda el organizador): a quién se le acredita. */
+  credito?: string;
 }
 
 export type Familia = 'museos' | 'escena' | 'gastronomia' | 'aire-libre' | 'escapadas' | 'casa' | 'otros';

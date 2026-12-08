@@ -70,7 +70,7 @@ export function EventDetailPage({ id, events = AGENDA_EVENTS, now }: { id: strin
       <div className="ficha-grid">
       <div className="ficha-main">
       <div className="detail-photo">
-        {photo ? <CardPhoto src={photo.src} illustrative={photo.illustrative} alt={photo.illustrative ? '' : (e.venue ?? '')} priority /> : <BrandPlaca kind={e.category} where={e.barrio ?? e.venue} seed={e.id} />}
+        {photo ? <CardPhoto src={photo.src} illustrative={photo.illustrative} alt={photo.illustrative ? '' : (e.venue ?? '')} credito={photo.credito} priority /> : <BrandPlaca kind={e.category} where={e.barrio ?? e.venue} seed={e.id} />}
       </div>
       <DatosRapidos datos={datos} />
       <p className="lead event-when-lead">

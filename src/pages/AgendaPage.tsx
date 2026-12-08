@@ -110,7 +110,7 @@ function EventCard({
       {/* Fecha tipo calendario (dueño, 07/12/2026): se escanea de un vistazo; el texto completo sigue abajo. */}
       <FechaCal iso={day} today={today} />
       {/* Foto de la sala o, si no hay, una de referencia de su tipo sin repetir en la pantalla; la placa solo si se agotaran. */}
-      {photo ? <CardPhoto src={photo.src} illustrative={photo.illustrative} alt={photo.illustrative ? '' : (e.venue ?? '')} /> : <BrandPlaca kind={e.category} where={e.barrio ?? e.venue} seed={e.id} />}
+      {photo ? <CardPhoto src={photo.src} illustrative={photo.illustrative} alt={photo.illustrative ? '' : (e.venue ?? '')} credito={photo.credito} /> : <BrandPlaca kind={e.category} where={e.barrio ?? e.venue} seed={e.id} />}
       <div className="card-top">
         {/* Con foto arriba, el ícono de categoría sobraba: alcanza la etiqueta (tarjeta más baja, 07/12/2026). */}
         <span className="badge badge--category">{e.category}</span>

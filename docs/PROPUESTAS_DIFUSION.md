@@ -28,9 +28,10 @@ No lo es: avisos de cuentas, códigos, newsletters automáticos, spam, pedidos d
 
 ## Qué hace la rutina
 - **Cumple los tres y la fuente pública confirma el evento** → entra a la agenda curada como cualquier plan
-  (formato y Quality Gate de `curador-agenda`; `sourceUrl` = la página pública, nunca el mail). La foto de la
-  tarjeta sale de la política de fotos del sitio (exacta de Commons o de referencia por categoría): el flyer del
-  organizador no se sube al sitio.
+  (formato y Quality Gate de `curador-agenda`; `sourceUrl` = la página pública, nunca el mail). Si el
+  organizador manda una imagen y pide usarla, va en el campo `foto` (`/fotos/agenda/<id>.webp`, 640×400, sin
+  metadatos, recortada sin cortar textos y mirada antes de publicar; dueño, 08/12/2026). Si no, la tarjeta lleva la
+  foto de la política del sitio (de sala en Commons o de referencia por categoría).
 - **Solo web, nunca redes** (dueño, 08/12/2026: "No lo publiques en redes sociales. Sólo agregalo a la web"): cada
   propuesta entra con `"redes": false`. Rige para **todo lo que llegue por mail**, salvo pedido expreso del dueño para
   una actividad puntual (dueño, 08/12: "salvo pedido expreso de mi parte"); solo entonces se le saca la marca. El radar de redes no la ofrece y `validate.mjs` frena cualquier pieza que la
@@ -42,16 +43,14 @@ No lo es: avisos de cuentas, códigos, newsletters automáticos, spam, pedidos d
 ## Cierre del círculo (dueño, 08/12/2026)
 Cuando la persona manda lo que faltaba y validamos la información, la actividad se publica y se le responde en el
 mismo hilo con el **link a su actividad** (`https://www.chehagamos.com/agenda/<id>`, solo después de comprobar que
-la página carga con el deploy hecho), para que confirme que levantamos bien lo que nos mandó, y diciéndole que
-estamos abiertos a recibir sus próximos eventos. Si nos marca un error, se corrige en la próxima corrida.
+la página carga con el deploy hecho) y diciéndole que estamos abiertos a recibir sus próximos eventos. **Solo se
+confirma: nunca se pide que la revisen ni feedback** (dueño, 08/12/2026). Si igual escriben con un cambio (precio,
+imagen, dato), se corrige y se responde solo "Confirmado." con la firma.
 
 > Estimado/a [nombre o equipo]:
 >
 > Muchas gracias por la información. Ya publicamos [evento] en la agenda de Che, hagamos:
 > [link a la actividad]
->
-> Le pedimos que la revise y nos confirme que los datos son correctos; si hay algo para ajustar, respóndanos este
-> mismo correo y lo corregimos.
 >
 > Quedamos abiertos a recibir la información de sus próximos eventos y actividades cuando los tengan.
 > Saludos cordiales,
