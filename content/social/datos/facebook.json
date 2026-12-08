@@ -1,10 +1,19 @@
 {
-  "fetchedAt": "2026-12-08T20:34:06.110Z",
+  "fetchedAt": "2026-12-08T20:44:03.778Z",
   "account": {
     "followers": 1,
     "likes": 1
   },
   "posts": [
+    {
+      "id": "1483709388158492_122106863739566504",
+      "createdAt": "2026-12-08T20:34:09+0000",
+      "url": "https://www.facebook.com/reel/1964654782539378/",
+      "text": "Tres leyendas porteñas, ¿mito o verdad? Parque Chas y sus calles en círculo, el Barrio Rawson donde vivió Cortázar y la casa de Mamá Cora en Versalles. Las tres",
+      "reactions": 0,
+      "comments": 0,
+      "shares": 0
+    },
     {
       "id": "1483709388158492_122106836361566504",
       "createdAt": "2026-12-08T20:00:02+0000",
@@ -172,15 +181,6 @@
       "createdAt": "2026-12-05T23:31:24+0000",
       "url": "https://www.facebook.com/reel/1698636344954108/",
       "text": "5/12: las 5 pizzerías más buscadas en Google en 2026 en la Ciudad de Buenos Aires (Google Trends, del 1/1 al 4/12):\n\n1️⃣ Güerrín, San Nicolás\n2️⃣ El Cuartito, R",
-      "reactions": 0,
-      "comments": 0,
-      "shares": 0
-    },
-    {
-      "id": "1483709388158492_122103871353566504",
-      "createdAt": "2026-12-05T21:30:16+0000",
-      "url": "https://www.facebook.com/reel/2120666711916808/",
-      "text": "Sábado a la noche en grupo en Buenos Aires: stand-up o recital.\n\n😂 Paseo La Plaza, Corrientes: la mayor cantidad de funciones de stand-up de la ciudad (los sáb",
       "reactions": 0,
       "comments": 0,
       "shares": 0

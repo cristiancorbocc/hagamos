@@ -1,12 +1,28 @@
 {
-  "fetchedAt": "2026-12-08T20:30:07.200Z",
+  "fetchedAt": "2026-12-08T20:44:00.734Z",
   "account": {
     "id": "17841440453287173",
     "followers_count": 10,
     "follows_count": 2,
-    "media_count": 40
+    "media_count": 41
   },
   "media": [
+    {
+      "id": "18154171834602806",
+      "caption": "Tres leyendas porteñas: ¿mito o verdad?\n\nParque Chas: un barrio de calles en círculo, con nombres de ciudades europeas. Alejandro Dolina lo volvió leyenda.\nBarr",
+      "comments_count": 0,
+      "like_count": 0,
+      "media_type": "CAROUSEL_ALBUM",
+      "permalink": "https://www.instagram.com/p/Dgs3c1_leTV/",
+      "timestamp": "2026-12-08T20:30:29+0000",
+      "insights": {
+        "reach": 0,
+        "views": 0,
+        "saved": 0,
+        "shares": 0,
+        "total_interactions": 0
+      }
+    },
     {
       "id": "18123670967006854",
       "caption": "Nuestro podio para tirarse en el pasto, de la tercera a la primera.\n\n3. Parque Saavedra: parque de barrio amplio, con juegos y pasto para una tarde tranquila.\n2",
@@ -16,7 +32,7 @@
       "permalink": "https://www.instagram.com/p/DgszwHZDF2u/",
       "timestamp": "2026-12-08T19:58:10+0000",
       "insights": {
-        "reach": 0,
+        "reach": 1,
         "views": 1,
         "saved": 0,
         "shares": 0,
@@ -33,7 +49,7 @@
       "timestamp": "2026-12-08T15:30:01+0000",
       "insights": {
         "reach": 22,
-        "views": 28,
+        "views": 29,
         "saved": 0,
         "shares": 0,
         "total_interactions": 0
@@ -80,8 +96,8 @@
       "permalink": "https://www.instagram.com/reel/DgqxTzzBR9g/",
       "timestamp": "2026-12-08T00:58:39+0000",
       "insights": {
-        "reach": 91,
-        "views": 108,
+        "reach": 94,
+        "views": 109,
         "saved": 0,
         "shares": 0,
         "total_interactions": 1
@@ -309,22 +325,6 @@
         "saved": 0,
         "shares": 0,
         "total_interactions": 2
-      }
-    },
-    {
-      "id": "18010564454790655",
-      "caption": "Sábado a la noche en grupo en Buenos Aires: stand-up o recital.\n\n😂 Paseo La Plaza, Corrientes: la mayor cantidad de funciones de stand-up de la ciudad (los sáb",
-      "comments_count": 0,
-      "like_count": 0,
-      "media_type": "VIDEO",
-      "permalink": "https://www.instagram.com/reel/DglPvTYToFw/",
-      "timestamp": "2026-12-05T21:29:06+0000",
-      "insights": {
-        "reach": 54,
-        "views": 61,
-        "saved": 0,
-        "shares": 0,
-        "total_interactions": 0
       }
     }
   ]

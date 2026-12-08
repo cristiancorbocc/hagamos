@@ -1,15 +1,15 @@
 # Tablero de redes
 
-Lo arma el robot en cada turno (scripts/social/tablero.mjs); datos del 2026-12-08 20:30 UTC. Tasa = (likes + comentarios + guardados + compartidos) / alcance en Instagram, y (likes + comentarios + compartidos) / vistas en TikTok. TikTok aparece cuando el dueño ya publicó desde la bandeja.
+Lo arma el robot en cada turno (scripts/social/tablero.mjs); datos del 2026-12-08 20:44 UTC. Tasa = (likes + comentarios + guardados + compartidos) / alcance en Instagram, y (likes + comentarios + compartidos) / vistas en TikTok. TikTok aparece cuando el dueño ya publicó desde la bandeja.
 
 | Publicación | Gancho | Cambio probado | IG alcance | IG guard. / comp. / coment. | IG tasa | TT vistas | TT likes / comp. / coment. | TT tasa |
 |---|---|---|---|---|---|---|---|---|
-| 2026-12-08 17:30 | Tres leyendas de barrio: ¿mito o verdad? | Primer "¿Mito o Verdad?": Parque Chas, Barrio Rawson y Versalles, en placas. | – | – | – | – | – | – |
-| 2026-12-08 15:30 | Podio para tirarse en el pasto | Primer "El Ranking": podio de lugares para tirarse en el pasto, en placas. | 0 | 0 / 0 / 0 | – | – | – | – |
+| 2026-12-08 17:30 | Tres leyendas de barrio: ¿mito o verdad? | Primer "¿Mito o Verdad?": Parque Chas, Barrio Rawson y Versalles, en placas. | 0 | 0 / 0 / 0 | – | – | – | – |
+| 2026-12-08 15:30 | Podio para tirarse en el pasto | Primer "El Ranking": podio de lugares para tirarse en el pasto, en placas. | 1 | 0 / 0 / 0 | 0.0 % | – | – | – |
 | 2026-12-08 12:30 | Mirá por dentro uno de los grandes de la ópera | Formato zoom en exploración (plantilla foco: un lugar, cuatro fotos reales, tres datos) con gancho de curiosidad y dato del día, a las 12:30 | 22 | 0 / 0 / 0 | 0.0 % | – | – | – |
 | 2026-12-08 10:30 | Cortá la rutina: 4 parques grandes para hoy | Mapa-barrio de cuatro parques del sur y el oeste, con portada de pérdida ("no te quedes en el parque de siempre") y cierre "guardalo", a las 10:30 | 3 | 0 / 0 / 0 | 0.0 % | – | – | – |
 | 2026-12-08 08:00 | Si hoy te quedás en casa, perdiste | Formato anti-plan en exploración: gancho de pérdida ("si hoy te quedás en casa, perdiste") y un "evitar" por parada, a las 08:00 | 64 | 0 / 0 / 0 | 0.0 % | – | – | – |
-| 2026-12-07 22:00 | Mañana feriado: 3 salidas distintas | Tema "algo distinto" (3 experiencias que nadie espera de una guía) para el martes feriado, plantilla lista con puertas, a las 22:00 | 91 | 0 / 0 / 0 | 1.1 % | – | – | – |
+| 2026-12-07 22:00 | Mañana feriado: 3 salidas distintas | Tema "algo distinto" (3 experiencias que nadie espera de una guía) para el martes feriado, plantilla lista con puertas, a las 22:00 | 94 | 0 / 0 / 0 | 1.1 % | – | – | – |
 | 2026-12-07 20:30 | Lunes feriado de noche: 3 planes en vivo | Plantilla ruta con coordenadas de la agenda, tema noche de lunes con propuestas en vivo, a las 20:30 | – | – | – | – | – | – |
 | 2026-12-07 18:30 | Mañana es feriado: 3 planes | Plantilla lista con paradas como puerta que se abre (sin fotos) para el martes feriado, con cierre "guardalo para mañana", a las 18:30 | – | – | – | – | – | – |
 | 2026-12-07 17:30 | Hoy a la tarde-noche: 3 planes con fecha | Carrusel de agenda del día con tango en la portada y el dato "hoy" en cada placa, a las 17:30 | – | – | – | – | – | – |
@@ -28,7 +28,7 @@ Lo arma el robot en cada turno (scripts/social/tablero.mjs); datos del 2026-12-0
 | 2026-12-06 08:00 | 5 cafés de especialidad para el domingo | Gancho por situación (desayuno de domingo) con cinco cafés y zona repartida (centro, Palermo, norte), a las 08:00 | 57 | 0 / 0 / 0 | 0.0 % | – | – | – |
 | 2026-12-05 22:00 | Tango en un bar de San Telmo | Video foco de un solo lugar (Bar Sur) con tres datos en pantalla, a las 22:00 | 101 | 0 / 0 / 0 | 1.0 % | 156 | 0 / 0 / 0 | 0.0 % |
 | 2026-12-05 20:30 | 5/12: las 5 pizzerías más buscadas en Google en 2026 | Ranking con dato de Google Trends y juego con la fecha (5/12: 5 pizzerías), a las 20:30 | 103 | 0 / 0 / 0 | 1.9 % | – | – | – |
-| 2026-12-05 18:30 | Sábado a la noche en grupo: stand-up o recital | Carrusel de salas para salir en grupo, con cierre que pide mandarlo al chat, a las 18:30 | 54 | 0 / 0 / 0 | 0.0 % | 156 | 0 / 0 / 0 | 0.0 % |
+| 2026-12-05 18:30 | Sábado a la noche en grupo: stand-up o recital | Carrusel de salas para salir en grupo, con cierre que pide mandarlo al chat, a las 18:30 | – | – | – | 156 | 0 / 0 / 0 | 0.0 % |
 | 2026-12-05 17:30 | 4 cervecerías por zona en Buenos Aires | Lista por zona con una cervecería de cada una, en el turno de las 17:30 | – | – | – | – | – | – |
 | 2026-12-05 15:30 | Hoy sábado 5/12: 3 planes para esta tarde | Carrusel de agenda del día con la hora en cada placa, a las 15:30 | – | – | – | – | – | – |
 | 2026-12-05 12:30 | ¿Bodegón o parrilla? | Versus de categorías (bodegón o parrilla) con pregunta de almuerzo, a las 12:30 | – | – | – | – | – | – |
