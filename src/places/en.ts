@@ -209,6 +209,13 @@ export const EN_PLACES: Record<string, EnPlace & { section: EnSection }> = {
       'La Bombonera is the stadium of Boca Juniors, one of the most famous in the world for its shape and its atmosphere. The club museum tells its story and usually includes stadium tours.',
     tip: 'On match days the area changes completely: for the visit, pick a day without football and check the official website.',
   },
+  'estadio-monumental-river': {
+    section: 'Museums',
+    why: 'River Plate’s stadium, the largest in South America, with the club museum and a tour that ends on the pitch.',
+    about:
+      'El Monumental has been River Plate’s home since 1938 and, after its latest renovation, is the largest stadium in South America; the 1978 World Cup final was played here. The River Museum covers about 3,500 square meters of club history, trophies, historic shirts and an immersive cinema, and the guided stadium tour ends with a walk onto the pitch through the tunnel.',
+    tip: 'Pick a day without a match or concert, when the stadium tour can change.',
+  },
   'cafe-tortoni': {
     section: 'Historic cafés',
     why: 'The city’s most famous historic café, on Avenida de Mayo.',

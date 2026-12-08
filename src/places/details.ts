@@ -170,6 +170,16 @@ export const PLACE_DETAILS: Readonly<Record<string, PlaceDetail>> = {
     tip: 'Los días de partido la zona cambia por completo: para la visita, elegí un día sin fútbol y confirmá en el sitio oficial.',
     source: 'https://turismo.buenosaires.gob.ar/es/atractivo/museo-de-la-pasion-boquense',
   },
+  'estadio-monumental-river': {
+    about: 'El Monumental es la cancha de River Plate desde 1938 y, después de las últimas reformas, el estadio más grande de Sudamérica; ahí se jugó la final del Mundial 78. El Museo River ocupa unos 3.500 metros cuadrados: la historia del club por épocas, la sala de trofeos, camisetas históricas, el túnel River Infinito, un sector de la Libertadores 2018 y un cine inmersivo. La visita guiada al estadio termina con la salida al campo de juego por el túnel.',
+    tip: 'Elegí un día sin partido ni recital, que la visita al estadio cambia. Llegá con tiempo para el museo y cerrá con algo en el Bodegón 1901, que está en el mismo estadio.',
+    source: 'https://turismo.buenosaires.gob.ar/es/otros-establecimientos/museo-river',
+  },
+  'bodegon-1901': {
+    about: 'River abrió en febrero de 2026 su propio bodegón dentro del Monumental, debajo de la tribuna Belgrano, con ventanales hacia el campo y una explanada al aire libre para más de 240 personas. La carta es de bodegón: milanesas, carnes, pastas, empanadas, tortilla y postres, con vinos, cervezas y tragos.',
+    tip: 'Se entra por la avenida Udaondo, frente al Parque de la Innovación. Reservá por su Instagram (@bodegon1901): los días de partido o recital no abre al público.',
+    source: 'https://www.cronista.com/clase/break/como-es-el-nuevo-restaurante-con-vistas-panoramicas-al-campo-de-juego-del-estadio-monumental',
+  },
   'feria-mataderos': {
     about: 'Una feria criolla en Mataderos con artesanías, comida típica, música folclórica y, a veces, destrezas gauchas. Es la forma de conocer el lado más tradicional de la ciudad sin salir de ella.',
     tip: 'Funciona según la temporada y el día: confirmá antes de ir. Andá con hambre de empanadas y locro.',
@@ -1417,7 +1427,7 @@ export const BARRIO_INTROS: Readonly<Record<string, string>> = {
   'Villa Urquiza':
     'Villa Urquiza es un barrio de casas bajas y vida de vereda: el Centro Cultural 25 de Mayo sobre Triunvirato, la milonga del Club Sunderland, parrillas y bares con terraza.',
   'Núñez':
-    'Núñez está junto al río: el Museo Sitio de Memoria ESMA, Patrimonio Mundial, el Parque de los Niños sobre la costanera y bares y juegos para salir en el norte.',
+    'Núñez es el barrio de River Plate y está junto al río: el Monumental con el Museo River, el Museo Sitio de Memoria ESMA, Patrimonio Mundial, el Parque de los Niños sobre la costanera y bares y juegos para salir en el norte.',
   'Villa Crespo':
     'Villa Crespo es el barrio que está de moda sin dejar de ser de barrio: el Café San Bernardo, el Mercat, la pista de swing de Swing City, milongas, el Centro Cultural Matienzo, el Bar 878 sin cartel y la estrella Michelin de Trescha.',
   Flores:

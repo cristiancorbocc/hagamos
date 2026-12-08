@@ -57,7 +57,7 @@ const post: Post = {
     { type: 'h2', text: '¿Qué hacer en Recoleta y Belgrano?' },
     {
       type: 'p',
-      text: 'Recoleta es la zona de los palacios y del arte. El Cementerio de la Recoleta, con la tumba de Evita, se recorre como un museo al aire libre; al lado están el Centro Cultural Recoleta y, a pocas cuadras, el Museo Nacional de Bellas Artes y la Floralis Genérica. Más al norte, Belgrano mezcla las Barrancas, el Museo Larreta y el Barrio Chino, que vale la pena para comer algo distinto.',
+      text: 'Recoleta es la zona de los palacios y del arte. El Cementerio de la Recoleta, con la tumba de Evita, se recorre como un museo al aire libre; al lado están el Centro Cultural Recoleta y, a pocas cuadras, el Museo Nacional de Bellas Artes y la Floralis Genérica. Más al norte, Belgrano mezcla las Barrancas, el Museo Larreta y el Barrio Chino, que vale la pena para comer algo distinto, y en el límite con Núñez está el Monumental de River, con el Museo River y la visita guiada al estadio.',
     },
     { type: 'placesWhere', zone: 'Norte', limit: 6 },
     { type: 'h2', text: '¿Qué tiene Palermo para un día entero?' },

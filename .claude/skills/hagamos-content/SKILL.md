@@ -33,3 +33,6 @@ Leé `docs/PRINCIPIOS.md` (Verdad) y `docs/PLAN_BLOG.md` ("Estándar best-in-cla
 ## Fotos
 Solo Wikimedia Commons con licencia libre y crédito, o propias del sitio. Nunca de Google Maps, de las fuentes de
 eventos ni generadas por IA. Nunca una foto de otro lugar. Sin repetir.
+
+## Fútbol
+Donde se recomiende Boca o La Bombonera, River y el Monumental (Museo River, tour, Bodegón 1901) aparecen con la misma fuerza (dueño, 08/12/2026). Guía: `/blog/visitar-river-plate-museo-y-monumental`.

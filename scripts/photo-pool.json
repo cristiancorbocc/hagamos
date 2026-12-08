@@ -541,6 +541,18 @@
    ],
    "count": 1
   },
+  "blog-visitar-river-plate-museo-y-monumental": {
+   "queries": [
+    "Estadio Mâs Monumental Noviembre 2025",
+    "Estadio Monumental River Plate"
+   ],
+   "exclude": [
+    "Estadio Mâs Monumental (Noviembre de 2025) - (2).jpg",
+    "Estadio Mâs Monumental, interior (Noviembre de 2025) - (1).jpg",
+    "Estadio mas monumental.jpg"
+   ],
+   "count": 1
+  },
   "historia-colon": {
    "queries": [
     "Teatro Colón cúpula de la sala",

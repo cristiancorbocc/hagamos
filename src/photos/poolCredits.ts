@@ -2519,5 +2519,12 @@ export const POOL_CREDITS: Readonly<Record<string, { file: string; author: strin
   "license": "CC BY-SA 4.0",
   "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
   "page": "https://commons.wikimedia.org/wiki/File:Special_foods_%26_cuisines_in_Chongqing_-_Family_Dinner_3rd.jpg"
+ },
+ "blog-visitar-river-plate-museo-y-monumental-01": {
+  "file": "Estadio Mâs Monumental (Noviembre de 2025) - (1).jpg",
+  "author": "Just a Man",
+  "license": "CC BY 4.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by/4.0",
+  "page": "https://commons.wikimedia.org/wiki/File:Estadio_M%C3%A2s_Monumental_(Noviembre_de_2025)_-_(1).jpg"
  }
 };

@@ -113,6 +113,20 @@ export const RECORRIDOS: readonly Recorrido[] = [
     ],
     tips: ['El tren Mitre y el subte D llegan a la zona.', 'Confirmá el horario del museo en su sitio oficial.'],
   },
+  {
+    slug: 'river-plate-y-nunez',
+    title: 'Un día de River en Núñez',
+    lead: 'El plan para futboleros y curiosos: el Museo River y la visita guiada al Monumental, el estadio más grande de Sudamérica, almuerzo en el bodegón del club con vista a la cancha, tarde frente al río y un bar notable del barrio para cerrar.',
+    length: 'Un día entero, con el museo y el tour sin apuro',
+    bestDay: 'Un día sin partido ni recital en el estadio',
+    stops: [
+      { place: 'estadio-monumental-river', when: 'Mañana', tip: 'Entrá por la avenida Figueroa Alcorta: primero el museo, con los trofeos y las camisetas históricas, y después la visita guiada que termina en el campo de juego.' },
+      { place: 'bodegon-1901', when: 'Mediodía', tip: 'Sin salir del estadio, almorzá en el bodegón de River, debajo de la tribuna Belgrano. Conviene reservar.' },
+      { place: 'parque-de-los-ninos', when: 'Tarde', tip: 'Seguí hacia el río: un parque grande con costanera y bicisenda para bajar el almuerzo.' },
+      { place: 'la-escuela-nunez', when: 'Noche', tip: 'Cerrá en La Escuela, bar notable de Núñez, donde van los vecinos.' },
+    ],
+    tips: ['Los días de partido o recital la zona se llena y la visita al estadio cambia: elegí otro día.', 'Confirmá horarios del museo y del tour en el sitio oficial de River antes de ir.'],
+  },
 ];
 
 export const recorridoBySlug = (slug: string) => RECORRIDOS.find((r) => r.slug === slug) ?? null;

@@ -37,6 +37,8 @@ export const PLACE_COORDS: Readonly<Record<string, readonly [number, number]>> =
   'pasaje-lanin': [-34.6378, -58.3807],
   'parque-lezama': [-34.62712, -58.36928],
   'museo-pasion-boquense': [-34.63552, -58.36492],
+  'estadio-monumental-river': [-34.5453, -58.4498],
+  'bodegon-1901': [-34.5469, -58.4489],
   'feria-mataderos': [-34.66246, -58.50003],
   'parque-centenario': [-34.60652, -58.43557],
   'museo-ciencias-naturales': [-34.605, -58.4382],

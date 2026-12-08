@@ -53,7 +53,7 @@ const post: Post = {
     { type: 'h2', text: 'Day 2: La Boca and Puerto Madero' },
     {
       type: 'p',
-      text: 'Go to La Boca in the morning. Walk Caminito, the street of colorful tin houses with tango on the sidewalk, then visit Fundación Proa for contemporary art by the Vuelta de Rocha, or the Museo Benito Quinquela Martín, the port painter’s house. Football fans can visit La Bombonera and the Boca Juniors museum. Stay around these streets and go during the day.',
+      text: 'Go to La Boca in the morning. Walk Caminito, the street of colorful tin houses with tango on the sidewalk, then visit Fundación Proa for contemporary art by the Vuelta de Rocha, or the Museo Benito Quinquela Martín, the port painter’s house. Football fans can visit La Bombonera and the Boca Juniors museum, and save another morning for River Plate’s Monumental in Núñez, the largest stadium in South America, with its museum and a tour that ends on the pitch. Stay around these streets and go during the day.',
     },
     {
       type: 'p',

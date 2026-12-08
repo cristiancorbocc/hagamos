@@ -403,6 +403,24 @@
   "file": "La Bombonera 2.jpg"
  },
  {
+  "id": "estadio-monumental-river",
+  "name": "El Monumental y el Museo River",
+  "file": "Estadio mas monumental.jpg",
+  "extra": [
+   {
+    "file": "Estadio Mâs Monumental (Noviembre de 2025) - (2).jpg"
+   },
+   {
+    "file": "Estadio Mâs Monumental, interior (Noviembre de 2025) - (1).jpg"
+   }
+  ]
+ },
+ {
+  "id": "bodegon-1901",
+  "name": "Bodegón 1901",
+  "file": "Milanesa napolitana con papas fritas rodajas de tomate y orégano.jpg"
+ },
+ {
   "id": "feria-mataderos",
   "name": "Feria de Mataderos",
   "file": "Feria de Mataderos, Buenos Aires, Argentina (4188164021).jpg"
