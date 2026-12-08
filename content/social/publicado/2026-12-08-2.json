@@ -1,0 +1,42 @@
+{
+  "instagram": {
+    "id": "18154171834602806",
+    "permalink": "https://www.instagram.com/p/Dgs3c1_leTV/",
+    "at": "2026-12-08T20:30:34.457Z"
+  },
+  "stories": {
+    "ids": [
+      "18136556029836324",
+      "18023272274969708",
+      "18618154144065614",
+      "18130803211904803"
+    ],
+    "at": "2026-12-08T20:31:21.858Z"
+  },
+  "tiktok": {
+    "publish_id": "v_inbox_url~v2.7717033640361854994",
+    "mode": "bandeja",
+    "format": "video",
+    "at": "2026-12-08T20:32:27.304Z"
+  },
+  "facebook": {
+    "id": "1964654782539378",
+    "url": "https://www.facebook.com/reel/1964654782539378",
+    "format": "reel",
+    "at": "2026-12-08T20:33:58.370Z"
+  },
+  "threads": {
+    "omitido": "repetido: ya salió 2026-12-06-9 (2026-12-07)",
+    "at": "2026-12-08T20:33:58.372Z"
+  },
+  "youtube": {
+    "id": "vnw-rZPhNvg",
+    "url": "https://www.youtube.com/shorts/vnw-rZPhNvg",
+    "privacy": "public",
+    "requested": "public",
+    "locked": false,
+    "at": "2026-12-08T20:34:04.362Z",
+    "portada": false,
+    "lista": null
+  }
+}

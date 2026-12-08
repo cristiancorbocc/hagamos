@@ -31,5 +31,21 @@
     "format": "video",
     "at": "2026-12-08T20:22:12.330Z",
     "motivo": "música de videojuego; el dueño no lo publicó desde la bandeja"
+  },
+  "tiktok": {
+    "publish_id": "v_inbox_url~v2.7717033813330839559",
+    "mode": "bandeja",
+    "format": "video",
+    "at": "2026-12-08T20:33:59.445Z"
+  },
+  "youtube": {
+    "id": "ck-Z11WD9oA",
+    "url": "https://www.youtube.com/shorts/ck-Z11WD9oA",
+    "privacy": "public",
+    "requested": "public",
+    "locked": false,
+    "at": "2026-12-08T20:34:02.494Z",
+    "portada": false,
+    "lista": null
   }
 }

@@ -1,18 +1,29 @@
 {
-  "fetchedAt": "2026-12-08T19:59:51.562Z",
+  "fetchedAt": "2026-12-08T20:34:06.508Z",
   "account": {
     "viewCount": "6687",
     "subscriberCount": "7",
     "hiddenSubscriberCount": false,
-    "videoCount": "30"
+    "videoCount": "31"
   },
   "videos": [
+    {
+      "id": "BaL24Ls9tVY",
+      "title": "Podio de parques de Buenos Aires para tirarse en el pasto #Shorts",
+      "publishedAt": "2026-12-08T20:00:18Z",
+      "privacy": "public",
+      "viewCount": "2",
+      "likeCount": "0",
+      "dislikeCount": "0",
+      "favoriteCount": "0",
+      "commentCount": "0"
+    },
     {
       "id": "LZFCme6R5rw",
       "title": "El Teatro Colón por dentro: la sala y el Salón Dorado en Buenos Aires #Shorts",
       "publishedAt": "2026-12-08T15:31:37Z",
       "privacy": "public",
-      "viewCount": "76",
+      "viewCount": "72",
       "likeCount": "0",
       "dislikeCount": "0",
       "favoriteCount": "0",
@@ -34,7 +45,7 @@
       "title": "Qué hacer el feriado del 8 de diciembre cerca de Buenos Aires: 3 salidas #Shorts",
       "publishedAt": "2026-12-08T11:06:35Z",
       "privacy": "public",
-      "viewCount": "8",
+      "viewCount": "7",
       "likeCount": "0",
       "dislikeCount": "0",
       "favoriteCount": "0",
@@ -56,7 +67,7 @@
       "title": "Lunes largo con chicos en Buenos Aires: 3 planes #Shorts",
       "publishedAt": "2026-12-08T01:18:05Z",
       "privacy": "public",
-      "viewCount": "65",
+      "viewCount": "66",
       "likeCount": "0",
       "dislikeCount": "0",
       "favoriteCount": "0",
@@ -144,7 +155,7 @@
       "title": "Las 5 pizzerías más buscadas en Google en Buenos Aires, 2026 #Shorts",
       "publishedAt": "2026-12-06T15:31:11Z",
       "privacy": "public",
-      "viewCount": "106",
+      "viewCount": "107",
       "likeCount": "0",
       "dislikeCount": "0",
       "favoriteCount": "0",
@@ -155,7 +166,7 @@
       "title": "3 mercados de Buenos Aires para un sábado a la mañana #Shorts",
       "publishedAt": "2026-12-06T14:04:29Z",
       "privacy": "public",
-      "viewCount": "1003",
+      "viewCount": "1008",
       "likeCount": "4",
       "dislikeCount": "0",
       "favoriteCount": "0",
@@ -212,17 +223,6 @@
       "privacy": "public",
       "viewCount": "125",
       "likeCount": "1",
-      "dislikeCount": "0",
-      "favoriteCount": "0",
-      "commentCount": "0"
-    },
-    {
-      "id": "U5VzbWq833A",
-      "title": "5 bares escondidos en Buenos Aires (speakeasy) #Shorts",
-      "publishedAt": "2026-12-05T11:10:19Z",
-      "privacy": "public",
-      "viewCount": "136",
-      "likeCount": "0",
       "dislikeCount": "0",
       "favoriteCount": "0",
       "commentCount": "0"
