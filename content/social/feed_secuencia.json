@@ -283,18 +283,32 @@
    "at": "2026-12-08T09:05:57.527Z"
   },
   {
-   "stem": "2026-12-09-7",
+   "stem": "2026-12-09-5",
    "date": "2026-12-09",
-   "publishAt": "18:30",
+   "publishAt": "10:30",
    "familia": "C",
    "variante": "contraste-noche",
    "dominante": "noche",
    "densidad": "media",
    "encuadre": "dividido",
+   "barrio": "La Boca",
+   "serie": "sin-auto",
+   "estado": "planificada",
+   "at": "2026-12-08T09:07:25.908Z"
+  },
+  {
+   "stem": "2026-12-09-7",
+   "date": "2026-12-09",
+   "publishAt": "18:30",
+   "familia": "B",
+   "variante": "tipo-papel",
+   "dominante": "papel",
+   "densidad": "alta",
+   "encuadre": "tipografico",
    "barrio": "Palermo",
    "serie": "radar-de-barrio",
    "estado": "planificada",
-   "at": "2026-12-07T01:25:27.610Z"
+   "at": "2026-12-08T09:07:28.439Z"
   }
  ]
 }

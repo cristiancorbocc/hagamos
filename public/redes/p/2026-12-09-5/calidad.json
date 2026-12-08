@@ -1,0 +1,11 @@
+{
+  "fotos": [
+    {
+      "photo": "/lugares/museo-del-cine.webp",
+      "source": "3840×2575",
+      "upscale": 0.52,
+      "mode": "sangre"
+    }
+  ],
+  "maxUpscale": 1.15
+}

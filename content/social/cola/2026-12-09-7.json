@@ -7,7 +7,7 @@
     "modo": "explotacion"
   },
   "barrio": "Palermo",
-  "estilo": "noche",
+  "estilo": "papel",
   "link": "https://www.chehagamos.com/lugares/tipo/coctelerias",
   "sources": [
     "src/places/details.ts#acuario-bar",
@@ -127,8 +127,8 @@
     "angulo": "Día hábil: planes cortos después del trabajo (after office desde las 18) o algo distinto para cortar la semana."
   },
   "portada": {
-    "familia": "C",
-    "variante": "contraste-noche"
+    "familia": "B",
+    "variante": "tipo-papel"
   },
   "hilo": {
     "serie": "radar-de-barrio",
