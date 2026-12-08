@@ -285,3 +285,29 @@ Detalle completo en `docs/IDENTIDAD_PERFILES_REDES.md`. Lo mínimo para producir
   primero que escribe la rutina (`--horas 48` mira hoy y mañana).
 - El reemplazo del §17 sigue como red de seguridad para lo que cambia el mismo día (lluvia, cierre, evento caído).
 
+## 20. Variedad de formatos: 12 variantes (08/12/2026, dueño)
+
+- "No quiero que todo el contenido se haga de la misma manera… por lo menos entre 10 y 12 variantes". Mantener la
+  línea (voz, marca, plantilla aprobada) y cambiar la **estructura** del contenido.
+- Registro (`content/social/formatos_activos.json`), 12 formatos: duelo, mapa-barrio, micro-itinerario (fijos);
+  anti-plan, zoom, clima y 6 nuevos en prueba, elegidos con lo que funciona en formato corto y con nuestros números:
+  **ranking** (cuenta regresiva del 3 al 1), **historia** (relato con voz: el Colón fue de lo más visto en paseo),
+  **segun-con-quien** (el mismo barrio por compañía: se le manda a quien va), **como-hacer** (paso a paso que se
+  guarda), **porteno-vs-turista** (humor de identidad, lo que más se comparte entre locales) y **mito-verdad**
+  (veredicto pendiente: retiene hasta la respuesta).
+- Reglas (desde las piezas del 10/12): un formato como mucho 2 veces por día, como mucho 2 formatos repetidos (6 o más
+  distintos de 8 turnos) y 10 o más distintos por semana. La grilla lo reparte (`grillaEditorial`) y `validate.mjs`
+  frena el tercero del día. Si el lunes se archivan formatos y quedan menos de 10 activos, `evolve-formats.mjs` pide
+  uno nuevo (I+D).
+
+## 21. Vigencia de 7 días (08/12/2026, dueño)
+
+- "El video sigue en circulación… que haga sentido con el contexto por lo menos 7 días". TikTok sigue sumando vistas
+  durante semanas y un Short de YouTube tiene una vida media de unos 10 días.
+- `scripts/social/vigencia7.mjs` (en `validate.mjs`, desde las piezas del 10/12) frena "hoy", "esta noche", "mañana",
+  "este finde", "este sábado", "finde largo", "último día" y fechas que vencen antes de 7 días. Eventos: solo si tienen
+  funciones 7 días después de publicada la pieza (lo puntual vive en la web). Pasa: "un sábado a la tarde", "para el
+  finde", "los domingos", "si llueve", "qué hacer hoy en chehagamos.com" (la web siempre está al día).
+- El formato clima pasa a clima como condición ("si pasa los 30 °C"). Se da de baja "el número del día" (la fecha en
+  pantalla vence). El hilo del día dice "antes" en lugar de "hoy temprano".
+

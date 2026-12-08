@@ -56,7 +56,12 @@ Siempre en las 4 redes (y en Threads como texto con link, automático desde la m
   la cola ya armada no se toca): la grilla da por turno formato y modo (explotación, iteración con un parámetro
   cambiado o exploración de un formato en prueba) según `content/social/formatos_activos.json`; cada pieza lleva
   `"formatoEditorial"` y `"motor": { "modo", "iteracion"? }` tal cual la grilla, nunca el mismo formato en turnos
-  seguidos. **Si `content/social/formatos-pedido-id.md` dice "estado: PENDIENTE"**, antes de la grilla: WebSearch de
+  seguidos. **Variedad** (dueño, 08/12/2026: "no quiero que todo el contenido se haga de la misma manera; entre 10 y 12
+  variantes"): 12 formatos en el registro (duelo, mapa-barrio, micro-itinerario, anti-plan, zoom, clima, ranking,
+  historia, segun-con-quien, como-hacer, porteno-vs-turista, mito-verdad), **ninguno más de 2 veces por día, 6 o más
+  distintos por día y 10 o más por semana** (la grilla ya lo reparte; `validate.mjs` frena el tercero del día). Mismo
+  tono y marca, distinta estructura: cada formato tiene su `estructura_guion` y hay que respetarla (no convertir todo
+  en "3 lugares para…"). **Si `content/social/formatos-pedido-id.md` dice "estado: PENDIENTE"**, antes de la grilla: WebSearch de
   formatos que hoy retienen en cuentas culturales/urbanas, cruzar con LEARNINGS, diseñar 1 formato con una plantilla
   existente y cargarlo con `node scripts/social/evolve-formats.mjs --agregar <json>`. Voz adulta y curadora (`.agents/brand-profile.md`), ningún
   visual repetido en 45 días (`visual-history.mjs`; si no hay foto libre, capa gráfica). Lo controlan `validate.mjs`
@@ -74,11 +79,18 @@ Siempre en las 4 redes (y en Threads como texto con link, automático desde la m
   de YouTube). Guía: `docs/IDENTIDAD_PERFILES_REDES.md`.
 - **Lo que funciona (análisis del 07/12 noche, revisar el lunes 14/12 con `analyze-learnings.mjs` y `redes-datos`):**
   los carruseles de placas rinden unas 2,5 veces más vistas que el video en TikTok (293 contra 119 de promedio, n=4
-  contra 8) y tienen el índice más alto en LEARNINGS (1,6, n=8); los ganchos que afirman un momento concreto ("Hoy
-  sábado: 3 planes para esta tarde") son los 3 mejores; las listas y duelos de Remotion sin momento concreto quedaron en
-  0. Mientras no haya más datos: **al menos 2 carruseles por día** (mapa-barrio u otro con `instagram.format`
-  "carousel" y `tiktok.format` "photo"), uno en el turno de 15:30; gancho con momento concreto siempre que la pieza
-  tenga fecha. Muestra chica (cuentas con pocos seguidores): es pista, no ley; el motor 70/20/10 sigue mandando.
+  contra 8) y tienen el índice más alto en LEARNINGS (1,6, n=8); los ganchos que afirman un momento son los 3 mejores;
+  las listas y duelos de Remotion sin momento quedaron en 0. Mientras no haya más datos: **al menos 2 carruseles por
+  día** (mapa-barrio u otro con `instagram.format` "carousel" y `tiktok.format` "photo"), uno en el turno de 15:30;
+  gancho con **momento genérico** ("para un sábado a la tarde", "un domingo de lluvia"), nunca con la fecha (ver
+  vigencia de 7 días). Muestra chica: es pista, no ley; el motor y la variedad siguen mandando.
+- **Vigencia de 7 días** (dueño, 08/12/2026: "el video sigue en circulación y capaz alguien lo ve el viernes, cuando el
+  fin de semana ya cerró"; desde las piezas del 10/12, `vigencia7.mjs` lo frena en `validate.mjs`): cada pieza tiene
+  que tener sentido para quien la vea hasta 7 días después. Nada de "hoy", "esta noche", "mañana", "este finde",
+  "este sábado", "finde largo", "último día" ni fechas que vencen antes de una semana; en su lugar, el momento genérico
+  ("un sábado a la tarde", "para el finde", "los domingos", "si llueve", "si pasa los 30 °C"). Eventos solo si siguen
+  con funciones 7 días después (ferias de todas las semanas, muestras hasta fin de mes, cartelera estable): un recital
+  de un día vive en la web, no en redes. Se permite "qué hacer hoy en chehagamos.com" (la web siempre está al día).
 - **YouTube, edición y título según sus números** (dueño, 07/12/2026: "mejorar la edición de video para YouTube según
   lo que funciona"; `YOUTUBE.md`): al 07/12 (15 Shorts con 24 h) los videos de **placas** (fotos reales con texto,
   15 a 25 s) promedian 460 vistas contra 122 de las listas de Remotion; los títulos que arrancan con **número +
@@ -87,7 +99,7 @@ Siempre en las 4 redes (y en Threads como texto con link, automático desde la m
   pieza tiene fecha), hasta 70 caracteres más " #Shorts"; duración 15 a 25 s; de las 8 piezas del día, al menos la
   mitad en placas. Cada pieza va a YouTube en su turno (las 8). Revisar las reglas cada día con `YOUTUBE.md`.
 - **Reel de prueba de Instagram, 1 por día** (dueño, 07/12/2026: "probemos"): marcá `"instagram": { "prueba": true }`
-  en UN reel atemporal del día (sin eventos con fecha; nunca el de las 08:00, que habla de hoy). Si no marcás ninguno,
+  en UN reel del día (todas son atemporales desde el 10/12). Si no marcás ninguno,
   el robot usa el de exploración sin eventos. Comparación los lunes en `content/social/reels-prueba.md` (hacen falta 5
   de cada lado).
 - **Reemplazo en el mismo horario** (dueño, 07/12/2026): si una pieza no llega a la regla de 4 h, el robot pone en su
@@ -137,20 +149,20 @@ Siempre en las 4 redes (y en Threads como texto con link, automático desde la m
   - Para mirarlo antes: `node remotion/scripts/render.mjs content/social/cola/<stem>.json tmp-remotion.mp4`, y de ahí
     sacá cuadros sueltos.
 - **Para el que vive acá** (dueño, 04/12/2026: "pienses más en el local de Buenos Aires y alrededores y no tanto en el
-  turista"): el público de redes es el porteño y el del conurbano que busca qué hacer hoy o el finde. Temas que van:
+  turista"): el público de redes es el porteño y el del conurbano que busca qué hacer (un día de semana, el finde). Temas que van:
   speakeasies y bares escondidos, pizzerías, parrillas, bodegones, birra, after office, recitales, fiestas, ferias,
   stand-up, planes por zona (norte, sur, oeste). Postal turística (Caminito, Obelisco, Casa Rosada, Colón como "visita")
   solo de vez en cuando. Rankings con números ("las 5 parrillas con más de 1000 reseñas en Google Maps", "las pizzerías
   más buscadas en Google Trends 2026") valen si cada número está verificado, con fecha y fuente, y el lugar está en el
   sitio; si no, primero se suma al sitio (`hagamos-lugares`) y después va a redes.
 - **Números que la gente quiere** (dueño, 04/12/2026: "a las personas les gustan los datos", "es divertido usar números… jugar con los números del día"):
-  - **El número del día**: al menos una pieza por día juega con la fecha ("5/12: 5 pizzerías", "6/12: 6 planes"). La cantidad de lugares coincide con el día del mes cuando el número entra en un video (hasta 8); si no, con otra cifra del día.
+  - ~~El número del día~~ (dado de baja el 08/12/2026: la fecha en pantalla vence; choca con la vigencia de 7 días). Los números van igual, sin fecha: "5 pizzerías al molde", "3 de 1000 reseñas".
   - **Rankings con datos**: Google Trends de la Ciudad (los temas de Google, que suman todas las formas de escribir el nombre, comparados de a 5 con un ancla y con el promedio del período) o Google Maps (puntaje y cantidad de reseñas: solo los números, nunca sus fotos ni textos de reseñas). Cada ranking se guarda primero en `content/research/rankings/<fecha>-<tema>.json` con método, links y fecha, y se vuelve a medir el día que sale. Todos los lugares del ranking tienen que estar en el sitio: si falta alguno, primero se suma (`hagamos-lugares`).
 - **Algo nuevo cada tanto** (dueño, 04/12/2026: el karting "tuvo mucho engagement… es algo nuevo, novedoso"): por semana, al menos 2 piezas de algo que nadie espera de una guía (karting, escape rooms, simuladores, tiro con arco, kayak, parapente, clases raras, lugares nuevos que sumó el curador). Se toman de lo último que entró al sitio.
 - **Temas, lugares y fotos**: ninguno se repite en el día ni en los últimos 14 días (`content/social/publicado/`).
-- **Por horario**: mañana (08:00, 10:30) para decidir el día; mediodía (12:30) juego o dato; tarde (15:30, 17:30)
-  planes de hoy y esta noche; noche (18:30, 20:30, 22:00) para guardar, mandar al grupo y el finde. Jueves 17:30:
-  "El finde en 30 segundos".
+- **Por horario** (el momento del que habla la pieza, genérico): mañana (08:00, 10:30) planes de mañana o de día;
+  mediodía (12:30) juego o dato (mito-verdad, ranking); tarde (15:30, 17:30) planes de tarde y de noche; noche (18:30,
+  20:30, 22:00) para guardar, mandar al grupo y el finde. Jueves 17:30: "Para el finde" (planes que sirven cualquier finde).
 - Datos **solo del sitio**, cada uno en `sources`. Sin precios. Horarios y duraciones solo en el sitio.
 - **Música**: no la elijas. El robot pone un tema del catálogo que no sonó en los últimos 7 días
   (`scripts/social/musica.mjs`). Sin campo `"music"` en la cola, salvo `"ninguna"` o un tema puntual del catálogo.

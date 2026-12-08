@@ -30,6 +30,11 @@ Horas de Buenos Aires (UTC−3).
 
 ## Cambios recientes (lo último arriba)
 
+- 08/12, redes (dueño): **12 formatos** (6 nuevos en prueba: ranking, historia, según con quién, cómo hacerlo,
+  porteño vs. turista, mito o verdad); tope de 2 por formato por día, 6+ distintos por día y 10+ por semana.
+  **Vigencia de 7 días**: nada de "hoy/mañana/este finde" ni eventos que terminan antes de una semana
+  (`vigencia7.mjs`). Las dos reglas corren desde las piezas del 10/12 (playbook §20 y §21).
+
 - 08/12 (mejora diaria): revisión rotativa lote 2 (10 lugares con `verified` 08/12), +4 bares notables con foto real (279 lugares), propuestas #13 a #15 esperando "Aprobado"; detalle en `DECISIONS.md`.
 - 08/12: **SEO/GEO de las páginas nuevas** (`/hoy/<barrio>` con la fecha en el título, `/ideas/en-casa` por público con cantidad, `/ideas/equipos` con tabla "de un vistazo") y **textos enteros en todo el sitio**: ~560 descripciones y 16 títulos cortados a mitad de palabra → corte en frase o palabra entera (`clip`, `escapadaSeoTitles`); `npm run seo` avisa los cortados. Detalle en `docs/SEO_GEO.md`.
 - 08/12 (SEO diario 10:00): test `/que-plan-va-con-vos` con texto de los 7 resultados (cortas: 0); títulos de Hormiga Negra y Peñón del Águila; pendiente: 262 descripciones cortadas de la agenda, Navidad en inglés, medir quick wins desde el 20/12.
@@ -65,6 +70,8 @@ Horas de Buenos Aires (UTC−3).
 
 
 ## Pendiente
+
+- Mediados de diciembre: reservas de redes para feriados (24, 25 y 31/12, 1/1) con `abreFeriado` de fuentes publicadas.
 - Analytics: 9 dimensiones de evento dadas de alta por el dueño el 07/12 (`content_type`, `when`, `momento`, `where`,
   `tipo`, `free`, `abierto`, `item_id`, `label`). Revisar el evento `filtro` y el embudo (entra → `select_content` →
   Cómo llegar/entradas/WhatsApp) el 28/12 y decidir qué queda a la vista.

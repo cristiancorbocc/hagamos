@@ -64,8 +64,17 @@ Arranque (06/12): ALWAYS_ON `duelo`, `mapa-barrio`, `micro-itinerario`; TESTING 
   un ALWAYS_ON con un solo parámetro cambiado (barrio que no usó, turno donde no suele ir u otra palanca de gancho).
 - **10 % exploración** (`"modo": "exploracion"`): un TESTING con menos de 3 pruebas (cuenta también lo que ya está en cola).
 - Nunca el mismo formato en dos turnos seguidos (también 22:00 → 08:00). Lo frena `validate.mjs`, igual que el modo.
+- **Variedad (dueño, 08/12/2026)**: 12 formatos (6 nuevos en prueba: ranking, historia, segun-con-quien, como-hacer,
+  porteno-vs-turista, mito-verdad). Desde el 10/12: tope de 2 por formato por día, como mucho 2 formatos repetidos (6+
+  distintos de 8) y 10+ distintos por semana. Cuando los fijos llegan al tope, el turno pasa a un formato en prueba (el
+  menos usado), aunque ya tenga 3 pruebas: en la práctica queda ~50/15/35. Siempre 10 activos o más: si el lunes
+  archiva y quedan menos, `evolve-formats.mjs` deja el pedido de I+D.
+- **Vigencia de 7 días (dueño, 08/12/2026)**: cada pieza le sirve a quien la vea una semana después
+  (`vigencia7.mjs`): momento genérico, nunca "hoy/mañana/este finde" ni fechas que vencen; eventos solo con funciones
+  7 días después.
 - Reglas propias que siguen valiendo: micro-itinerario (3 paradas, HH:MM creciente, mismo barrio, gasto en nivel),
-  anti-plan (al menos un `evitar`), duelo (`duelo.pregunta`), clima (dato real del radar), carrusel en placas.
+  anti-plan (al menos un `evitar`), duelo (`duelo.pregunta`), clima (desde el 10/12 el clima como condición:
+  `"clima": { "tipo" }`, "si pasa los 30 °C"; sin el dato de hoy), carrusel en placas.
 
 ## Lunes: graduación y descarte (`evolve-formats.mjs`, en semanal.yml después de analyze-learnings)
 - TESTING con 3 pruebas o más: score ≥ promedio de la cuenta (LEARNINGS.md) × 1,15 → ALWAYS_ON; si no → ARCHIVED, con

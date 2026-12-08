@@ -1,5 +1,5 @@
 {
-  "_que_es": "Registro vivo de formatos editoriales de redes (motor evolutivo 70/20/10, dueño 06/12/2026). Lo lee scripts/social/formatos-editoriales.mjs (selector y validación), lo actualiza analyze-learnings.mjs (pruebas y score) y evolve-formats.mjs (graduación, archivo y formatos nuevos). Estados: ALWAYS_ON, TESTING, ARCHIVED. plantilla_remotion: lista, versus, foco, ruta o placas (carrusel). familia_visual: A (foto limpia), B (placa tipográfica) o C (contraste): la familia de portada que le sale natural (armonía de feed, feed-armonia.mjs).",
+  "_que_es": "Registro vivo de formatos editoriales de redes (motor evolutivo 70/20/10, dueño 06/12/2026). Lo lee scripts/social/formatos-editoriales.mjs (selector y validación), lo actualiza analyze-learnings.mjs (pruebas y score) y evolve-formats.mjs (graduación, archivo y formatos nuevos). Estados: ALWAYS_ON, TESTING, ARCHIVED. plantilla_remotion: lista, versus, foco, ruta o placas (carrusel). familia_visual: A (foto limpia), B (placa tipográfica) o C (contraste): la familia de portada que le sale natural (armonía de feed, feed-armonia.mjs). Variedad (dueño, 08/12/2026): 12 formatos, tope de 2 por formato por día y 10 o más formatos distintos por semana.",
   "actualizado": "2026-12-08",
   "formatos": [
     {
@@ -176,9 +176,9 @@
     },
     {
       "id": "clima",
-      "nombre": "Reactivo al Clima",
-      "hipotesis": "Planes filtrados por el clima real de hoy son útiles en el momento y se comparten el mismo día.",
-      "estructura_guion": "Gancho con el dato del clima (34 °C a las 16) → 3 planes que lo resuelven con por qué → cierre.",
+      "nombre": "Según el Clima",
+      "hipotesis": "Planes para un tipo de día (calor, lluvia, frío) sirven cualquier día que se repita ese clima: la pieza sigue útil semanas después.",
+      "estructura_guion": "Gancho con la condición, no con la fecha (si pasa los 30 °C, si llueve el sábado) → 3 planes que lo resuelven con por qué → cierre.",
       "plantilla_remotion": "lista",
       "render": [
         "remotion:lista",
@@ -188,7 +188,7 @@
       "pieza": "reel",
       "gancho": "aversión a la pérdida",
       "familia_visual": "B",
-      "ejemplo": "34 °C a las 16. Tres lugares con sombra o aire de verdad, sin pagar entrada.",
+      "ejemplo": "Si pasa los 30 °C: tres lugares con sombra o aire de verdad, sin pagar entrada.",
       "requisitos": {
         "barrio": false
       },
@@ -203,6 +203,218 @@
           "fecha": "2026-12-06",
           "estado": "TESTING",
           "motivo": "pieza vieja de calor con índice 0 (138 vistas)"
+        },
+        {
+          "fecha": "2026-12-08",
+          "estado": "TESTING",
+          "motivo": "dueño 08/12: vigencia de 7 días; pasa de clima de hoy a clima como condición"
+        }
+      ]
+    },
+    {
+      "id": "ranking",
+      "nombre": "El Ranking",
+      "hipotesis": "Una cuenta regresiva (del 3 al 1, el mejor al final) retiene hasta el último segundo y la discusión del orden trae comentarios.",
+      "estructura_guion": "Afirmación con criterio (las 3 mejores X para Y, de la tercera a la primera) → 3 → 2 → 1, cada una con por qué → pregunta: ¿cuál pondrías primera?",
+      "plantilla_remotion": "lista",
+      "render": [
+        "remotion:lista",
+        "placas"
+      ],
+      "pieza": "reel",
+      "gancho": "brecha de curiosidad",
+      "familia_visual": "B",
+      "ejemplo": "Las 3 mejores medialunas de Almagro, de la tercera a la primera.",
+      "requisitos": {
+        "barrio": false,
+        "paradas": [
+          3,
+          5
+        ]
+      },
+      "estado": "TESTING",
+      "pruebas_realizadas": 0,
+      "score_promedio": null,
+      "score_origen": "a medir",
+      "creado": "2026-12-08",
+      "origen": "dueño 08/12: entre 10 y 12 variantes de contenido",
+      "historial": [
+        {
+          "fecha": "2026-12-08",
+          "estado": "TESTING",
+          "motivo": "variedad pedida por el dueño (10 a 12 variantes)"
+        }
+      ]
+    },
+    {
+      "id": "historia",
+      "nombre": "La Historia Detrás",
+      "hipotesis": "Un dato histórico real contado como relato con voz retiene más que una lista y le da a la marca autoridad de guía.",
+      "estructura_guion": "Dato que sorprende → qué pasó, en 2 golpes → qué queda hoy para ver → cuándo conviene ir.",
+      "plantilla_remotion": "foco",
+      "render": [
+        "remotion:foco",
+        "paseo"
+      ],
+      "pieza": "reel",
+      "gancho": "brecha de curiosidad",
+      "familia_visual": "A",
+      "ejemplo": "El Teatro Colón llegó 16 años tarde. Lo que se ve hoy de esa demora.",
+      "requisitos": {
+        "barrio": true,
+        "paradas": [
+          1,
+          1
+        ],
+        "datos": 3
+      },
+      "estado": "TESTING",
+      "pruebas_realizadas": 0,
+      "score_promedio": null,
+      "score_origen": "a medir",
+      "creado": "2026-12-08",
+      "origen": "dueño 08/12: entre 10 y 12 variantes de contenido",
+      "historial": [
+        {
+          "fecha": "2026-12-08",
+          "estado": "TESTING",
+          "motivo": "variedad pedida por el dueño (10 a 12 variantes)"
+        }
+      ]
+    },
+    {
+      "id": "segun-con-quien",
+      "nombre": "Según Con Quién Vas",
+      "hipotesis": "El mismo barrio resuelto por compañía (pareja, amigos, chicos, solo) se le manda a la persona con la que vas: multiplica compartidos.",
+      "estructura_guion": "Gancho: el mismo barrio cambia según con quién vas → en pareja → con amigos → con chicos o solo, un lugar por compañía con por qué → cierre: mandáselo a quien va con vos.",
+      "plantilla_remotion": "lista",
+      "render": [
+        "remotion:lista",
+        "placas"
+      ],
+      "pieza": "reel",
+      "gancho": "contraste",
+      "familia_visual": "C",
+      "ejemplo": "Palermo según con quién vas: pareja, amigos o con los chicos.",
+      "requisitos": {
+        "barrio": true,
+        "paradas": [
+          3,
+          4
+        ]
+      },
+      "estado": "TESTING",
+      "pruebas_realizadas": 0,
+      "score_promedio": null,
+      "score_origen": "a medir",
+      "creado": "2026-12-08",
+      "origen": "dueño 08/12: entre 10 y 12 variantes de contenido",
+      "historial": [
+        {
+          "fecha": "2026-12-08",
+          "estado": "TESTING",
+          "motivo": "variedad pedida por el dueño (10 a 12 variantes)"
+        }
+      ]
+    },
+    {
+      "id": "como-hacer",
+      "nombre": "Cómo Hacerlo Bien",
+      "hipotesis": "Un paso a paso concreto (cómo recorrer, cómo llegar, cómo aprovechar) es contenido de consulta: se guarda para el día que vas.",
+      "estructura_guion": "Gancho: cómo hacer X sin Y → paso 1 → paso 2 → paso 3 (cada uno con un detalle concreto) → el error típico que te ahorrás → guardalo para cuando vayas.",
+      "plantilla_remotion": "lista",
+      "render": [
+        "remotion:lista",
+        "placas"
+      ],
+      "pieza": "reel",
+      "gancho": "aversión a la pérdida",
+      "familia_visual": "B",
+      "ejemplo": "Cómo recorrer la Feria de Mataderos sin perderte lo mejor, en 3 pasos.",
+      "requisitos": {
+        "barrio": false,
+        "paradas": [
+          3,
+          4
+        ]
+      },
+      "estado": "TESTING",
+      "pruebas_realizadas": 0,
+      "score_promedio": null,
+      "score_origen": "a medir",
+      "creado": "2026-12-08",
+      "origen": "dueño 08/12: entre 10 y 12 variantes de contenido",
+      "historial": [
+        {
+          "fecha": "2026-12-08",
+          "estado": "TESTING",
+          "motivo": "variedad pedida por el dueño (10 a 12 variantes)"
+        }
+      ]
+    },
+    {
+      "id": "porteno-vs-turista",
+      "nombre": "Porteño vs. Turista",
+      "hipotesis": "El humor de identidad (lo que hace el turista y lo que hace el porteño) es lo que más se comparte entre locales y suma comentarios de “soy yo”.",
+      "estructura_guion": "Gancho de identidad (el turista hace X, el porteño hace Y) → 2 o 3 contrastes con humor y un dato real cada uno → pregunta: ¿cuál sos vos?",
+      "plantilla_remotion": "versus",
+      "render": [
+        "remotion:versus",
+        "versus"
+      ],
+      "pieza": "reel",
+      "gancho": "contraste",
+      "familia_visual": "C",
+      "ejemplo": "El turista hace fila en Caminito. El porteño se va a la Vuelta de Rocha.",
+      "requisitos": {
+        "barrio": false
+      },
+      "estado": "TESTING",
+      "pruebas_realizadas": 0,
+      "score_promedio": null,
+      "score_origen": "a medir",
+      "creado": "2026-12-08",
+      "origen": "dueño 08/12: entre 10 y 12 variantes de contenido",
+      "historial": [
+        {
+          "fecha": "2026-12-08",
+          "estado": "TESTING",
+          "motivo": "variedad pedida por el dueño (10 a 12 variantes)"
+        }
+      ]
+    },
+    {
+      "id": "mito-verdad",
+      "nombre": "¿Mito o Verdad?",
+      "hipotesis": "Un veredicto pendiente (mito, verdad o a medias) retiene hasta la respuesta y abre la conversación en comentarios.",
+      "estructura_guion": "Gancho: lo que todos creen de X → 3 creencias, cada una con veredicto (mito, verdad o a medias) y el dato con fuente que lo prueba → cierre: ¿cuál sabías?",
+      "plantilla_remotion": "lista",
+      "render": [
+        "remotion:lista",
+        "placas"
+      ],
+      "pieza": "reel",
+      "gancho": "brecha de curiosidad",
+      "familia_visual": "B",
+      "ejemplo": "«En Buenos Aires no hay dónde meterse al agua»: mito a medias. Tres creencias porteñas con el dato.",
+      "requisitos": {
+        "barrio": false,
+        "paradas": [
+          3,
+          3
+        ]
+      },
+      "estado": "TESTING",
+      "pruebas_realizadas": 0,
+      "score_promedio": null,
+      "score_origen": "a medir",
+      "creado": "2026-12-08",
+      "origen": "dueño 08/12: entre 10 y 12 variantes de contenido",
+      "historial": [
+        {
+          "fecha": "2026-12-08",
+          "estado": "TESTING",
+          "motivo": "variedad pedida por el dueño (10 a 12 variantes)"
         }
       ]
     }

@@ -248,15 +248,15 @@ export function hiloDe(post, stem, cola = colaCompleta()) {
 /** Frase para retomar la línea del día (para el copy de IG/TikTok/YouTube y la bitácora de Threads). */
 export function retomaTexto(hilo) {
   if (!hilo?.ancla) return null;
-  const temprano = hilo.ancla.publishAt < '13:00' ? 'hoy temprano' : 'hoy más temprano';
-  return hilo.rol === 'cierra' ? `Para cerrar el plan que te pasamos ${temprano} en ${hilo.ancla.barrio}:` : `Más temprano pasamos por ${hilo.ancla.barrio}. Seguimos.`;
+  // Vigencia de 7 días (dueño, 08/12/2026): sin "hoy", así el copy se entiende aunque lo vean días después.
+  return hilo.rol === 'cierra' ? `Para cerrar el plan que te pasamos antes en ${hilo.ancla.barrio}:` : `Antes pasamos por ${hilo.ancla.barrio}. Seguimos.`;
 }
 
 /** Encabezado de bitácora para Threads ("Finde en CABA · 3/5"). */
 export const cabeceraHilo = (hilo) => (hilo?.nombre ? (hilo.total > 1 ? `${hilo.nombre} · ${hilo.posicion}/${hilo.total}` : hilo.nombre) : null);
 
 /** Frases que prometen una continuidad: solo valen si el hilo tiene ancla y el barrio coincide. */
-const RETOMA = /(te pasamos|te contamos|te mostramos) (hoy )?(temprano|m[aá]s temprano|a la ma[ñn]ana)|lo de (hoy )?(temprano|m[aá]s temprano|esta ma[ñn]ana)|m[aá]s temprano pasamos por/i;
+const RETOMA = /(te pasamos|te contamos|te mostramos) (hoy )?(temprano|m[aá]s temprano|a la ma[ñn]ana|antes)|lo de (hoy )?(temprano|m[aá]s temprano|esta ma[ñn]ana)|(?:m[aá]s temprano|antes) pasamos por/i;
 
 /** Verdad del hilo: si el copy retoma algo de más temprano, tiene que existir y ser del barrio que dice. */
 export function hiloProblems(post, stem, cola = colaCompleta()) {

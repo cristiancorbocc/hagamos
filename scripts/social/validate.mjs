@@ -7,7 +7,8 @@ import { trackById } from './musica.mjs';
 import { vozProblems } from './voz.mjs';
 import { formatoCreativoProblems } from './formatos-creativos.mjs';
 import { estructuraProblems } from './variedad.mjs';
-import { EDITORIAL_DESDE, formatoEditorialProblems, motorProblems, rotacionProblems } from './formatos-editoriales.mjs';
+import { EDITORIAL_DESDE, formatoEditorialProblems, motorProblems, rotacionProblems, variedadDiaProblems } from './formatos-editoriales.mjs';
+import { vigencia7Problems } from './vigencia7.mjs';
 import { postalesProblems } from './anti-turista.mjs';
 import { GOLPE_DESDE, vozRespiradaProblems } from './voz.mjs';
 import { vozElegidaProblems } from './voz-evolutiva.mjs';
@@ -113,6 +114,8 @@ export function validatePost(p, ctx = {}) {
       extraTexto = '';
     }
     e.push(...calendarioProblems(p, { ...(ctx.calendario ?? {}), extraTexto }));
+    // Vigencia de 7 días (dueño, 08/12/2026): la pieza le sirve a quien la vea una semana después.
+    e.push(...vigencia7Problems(p, { agenda: ctx.agenda ?? (agendaCache ??= leerAgenda()) }));
   }
   // Video de Remotion (dueño, 04/12/2026): el guion va en "remotion"; la variedad entre días la revisa video.mjs.
   if (p.remotion) {
@@ -250,6 +253,7 @@ export function editorialProblems(p, ctx = {}) {
     ...(p.remotion?.paradas ?? []).filter((x) => !x.fotos?.length).map((x) => `parada "${x.nombre}" sin foto: en el video cada parada lleva foto real; cambiá el lugar por otro con foto (anti-turista.mjs --lugares)`),
     ...vozEditorialProblems(p),
     ...rotacionProblems(p, stem, ctx.cola),
+    ...variedadDiaProblems(p, stem, ctx.cola),
     ...repetidosProblems(p, stem, ctx.usos ?? todosLosUsos()),
   ];
 }

@@ -9,7 +9,7 @@ import { Barrio, Corte, FotoViva, Golpe, latido, Logo, Recorrido, Resaltado, Som
 import { BadgeClima, BadgeGasto, BadgeHora, Evitar, Grano, Kicker, MiniMapa, Subtitulos, TarjetaEditorial, Tratamiento } from './editorial';
 
 /** Nombre de revista de cada formato editorial (etiqueta arriba del gancho). */
-const FORMATO: Record<string, string> = { 'anti-plan': 'El Anti-Plan', 'micro-itinerario': 'Micro-Itinerario', duelo: 'El Duelo', zoom: 'Zoom', 'mapa-barrio': 'Mapa de barrio', clima: 'Según el clima' };
+const FORMATO: Record<string, string> = { 'anti-plan': 'El Anti-Plan', 'micro-itinerario': 'Micro-Itinerario', duelo: 'El Duelo', zoom: 'Zoom', 'mapa-barrio': 'Mapa de barrio', clima: 'Según el clima', ranking: 'El Ranking', historia: 'La historia detrás', 'segun-con-quien': 'Según con quién vas', 'como-hacer': 'Cómo hacerlo bien', 'porteno-vs-turista': 'Porteño vs. turista', 'mito-verdad': '¿Mito o verdad?' };
 
 const FUENTE = 'Archivo, sans-serif';
 const sombraTexto = '0 6px 28px rgba(0,0,0,0.55)';

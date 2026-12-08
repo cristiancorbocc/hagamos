@@ -28,6 +28,16 @@ export const MODOS = ['explotacion', 'iteracion', 'exploracion'];
 export const REPARTO = { explotacion: 0.7, iteracion: 0.2, exploracion: 0.1 };
 export const PARAMETROS_ITERACION = ['barrio', 'horario', 'gancho'];
 export const PALANCAS = ['brecha de curiosidad', 'contraste', 'aversión a la pérdida'];
+/**
+ * Variedad (dueño, 08/12/2026): "no quiero que todo el contenido se haga de la misma manera; por lo menos entre 10 y 12
+ * variantes". Desde VARIEDAD_DESDE ningún formato sale más de MAX_POR_DIA veces en un día (validate.mjs lo frena) y la
+ * grilla apunta a MIN_FORMATOS_SEMANA formatos distintos en 7 días (la exploración elige primero el menos usado).
+ */
+export const VARIEDAD_DESDE = '2026-12-10';
+export const MAX_POR_DIA = 2;
+export const MIN_FORMATOS_SEMANA = 10;
+/** Formatos que pueden salir 2 veces el mismo día (el resto, una): con 8 turnos quedan 6 formatos distintos o más. */
+export const MAX_DOBLES_DIA = 2;
 /** Pruebas medidas (48 h con datos) que necesita un formato TESTING antes de que el lunes lo gradúe o lo archive. */
 export const PRUEBAS_PARA_DECIDIR = 3;
 
@@ -96,7 +106,10 @@ export function formatoEditorialProblems(post, reg = leerRegistro()) {
     if (new Set(paradas.map((p) => p.barrio)).size > 1) e.push('micro-itinerario: las 3 paradas en el mismo barrio');
   }
   if (id === 'duelo' && g && !g.duelo?.pregunta) e.push('duelo: falta duelo.pregunta');
-  if (id === 'clima') {
+  if (id === 'clima' && (post.date ?? '') >= VARIEDAD_DESDE) {
+    // Vigencia de 7 días (dueño, 08/12/2026): el clima va como condición ("si pasa los 30 °C"), no como el dato de hoy.
+    if (!CLIMAS.includes(post.clima?.tipo)) e.push(`clima: falta "clima": { tipo: ${CLIMAS.join('|')} } (la condición de la pieza: "si llueve", "si pasa los 30 °C")`);
+  } else if (id === 'clima') {
     const c = post.clima;
     if (!c || !CLIMAS.includes(c.tipo) || typeof c.temp !== 'number') e.push(`clima: falta "clima": { tipo: ${CLIMAS.join('|')}, temp: °C, fuente: "content/social/radar/<fecha>.md" } (dato real del radar)`);
     else if (!/^content\/social\/radar\/\d{4}-\d{2}-\d{2}\.md$/.test(c.fuente ?? '')) e.push('clima.fuente: el radar del día (content/social/radar/<fecha>.md)');
@@ -133,6 +146,20 @@ export function rotacionProblems(post, stem, cola = colaOrdenada()) {
   const clave = `${post.date} ${post.publishAt}`;
   const previo = cola.filter((x) => `${x.post.date} ${x.post.publishAt}` < clave && x.stem !== stem && x.post.formatoEditorial).at(-1);
   return previo && previo.post.formatoEditorial === id ? [`mismo formato editorial que el turno anterior (${previo.stem}: ${id})`] : [];
+}
+
+/** Variedad del día: el mismo formato no más de MAX_POR_DIA veces en una fecha (desde VARIEDAD_DESDE). */
+export function variedadDiaProblems(post, stem, cola = colaOrdenada()) {
+  const id = post.formatoEditorial;
+  if (!id || (post.date ?? '') < VARIEDAD_DESDE) return [];
+  const otros = cola.filter((x) => x.post.date === post.date && x.stem !== stem && x.post.formatoEditorial === id);
+  return otros.length >= MAX_POR_DIA ? [`variedad: "${id}" ya sale ${otros.length} veces el ${post.date} (${otros.map((x) => x.stem).join(', ')}); tope ${MAX_POR_DIA} por día: elegí otro de los ${MIN_FORMATOS_SEMANA}+ formatos`] : [];
+}
+
+/** Formatos distintos usados en los 7 días que terminan en `date` (para el aviso de variedad semanal). */
+export function formatosSemana(date, cola = colaOrdenada()) {
+  const desde = new Date(Date.parse(`${date}T12:00:00Z`) - 6 * 864e5).toISOString().slice(0, 10);
+  return [...new Set(cola.filter((x) => x.post.date >= desde && x.post.date <= date && x.post.formatoEditorial).map((x) => x.post.formatoEditorial))];
 }
 
 /** Azar reproducible por fecha (la misma fecha da la misma grilla, en la rutina y en los tests). */
@@ -183,20 +210,35 @@ export function grillaEditorial(date, n = 8, { reg = leerRegistro(), cola = cola
   const castigo = (f) => (recientes.includes(familiaDeFormato(f)) ? (recientes.at(-1) === familiaDeFormato(f) ? 1 / 4 : 1 / 2) : 1);
   const pesoSecuencia = (f) => peso(f) * castigo(f);
   const grilla = [];
+  // Variedad (08/12/2026): tope de MAX_POR_DIA por formato en el día (contando lo que ya está en la cola de esa fecha).
+  const delDia = (id) => cola.filter((x) => x.post.date === date && x.post.formatoEditorial === id).length + (asignados[id] ?? 0);
+  // Y como mucho MAX_DOBLES_DIA formatos repiten en el día: 8 turnos = 6 formatos distintos o más.
+  const dobles = () => new Set([...cola.filter((x) => x.post.date === date).map((x) => x.post.formatoEditorial), ...Object.keys(asignados)].filter((id) => id && delDia(id) >= 2)).size;
+  const cabe = (f) => date < VARIEDAD_DESDE || (delDia(f.id) < MAX_POR_DIA && (delDia(f.id) === 0 || dobles() < MAX_DOBLES_DIA));
+  const menosUsado = (f) => castigo(f) / (1 + usos(f.id) + (asignados[f.id] ?? 0));
+  // Un formato que ya salió hoy pesa un cuarto: el segundo uso queda para cuando no hay otro mejor.
+  const pesoDia = (f) => (date >= VARIEDAD_DESDE && delDia(f.id) ? pesoSecuencia(f) / 4 : pesoSecuencia(f));
   for (const hora of turnos) {
     const r = rnd();
     let modo = r < REPARTO.explotacion ? 'explotacion' : r < REPARTO.explotacion + REPARTO.iteracion ? 'iteracion' : 'exploracion';
     let candidatos = [];
     if (modo === 'exploracion') {
-      candidatos = prueba.filter((f) => f.id !== previo && Math.max(f.pruebas_realizadas ?? 0, usos(f.id)) + (asignados[f.id] ?? 0) < PRUEBAS_PARA_DECIDIR);
+      // Desde VARIEDAD_DESDE un formato en prueba sigue saliendo después de sus 3 pruebas (hasta que el lunes lo gradúe o
+      // lo archive): la variedad no espera. Se elige primero el menos usado.
+      candidatos = prueba.filter((f) => f.id !== previo && cabe(f) && (date >= VARIEDAD_DESDE || Math.max(f.pruebas_realizadas ?? 0, usos(f.id)) + (asignados[f.id] ?? 0) < PRUEBAS_PARA_DECIDIR));
       if (!candidatos.length) modo = 'explotacion';
     }
     if (modo !== 'exploracion') {
-      candidatos = fijos.filter((f) => f.id !== previo);
-      if (!candidatos.length) candidatos = prueba.filter((f) => f.id !== previo);
+      candidatos = fijos.filter((f) => f.id !== previo && cabe(f));
+      if (!candidatos.length) {
+        // Los fijos ya llegaron al tope del día: el turno pasa a probar un formato nuevo (más variedad, no menos).
+        candidatos = prueba.filter((f) => f.id !== previo && cabe(f));
+        if (candidatos.length) modo = 'exploracion';
+      }
     }
-    if (!candidatos.length) candidatos = reg.formatos.filter((f) => f.estado !== 'ARCHIVED');
-    const f = modo === 'exploracion' ? elegirPonderado(candidatos, castigo, rnd) : elegirPonderado(candidatos, pesoSecuencia, rnd);
+    if (!candidatos.length) candidatos = reg.formatos.filter((f) => f.estado !== 'ARCHIVED' && f.id !== previo && cabe(f));
+    if (!candidatos.length) candidatos = reg.formatos.filter((f) => f.estado !== 'ARCHIVED' && f.id !== previo);
+    const f = modo === 'exploracion' ? elegirPonderado(candidatos, menosUsado, rnd) : elegirPonderado(candidatos, pesoDia, rnd);
     const item = { hora, formato: f.id, modo, familia: familiaDeFormato(f) };
     if (modo === 'iteracion') {
       const parametro = PARAMETROS_ITERACION[Math.floor(rnd() * PARAMETROS_ITERACION.length)];
@@ -244,6 +286,9 @@ if (process.argv[1]?.endsWith('formatos-editoriales.mjs')) {
   }
   console.log('\nEn cada pieza: "formatoEditorial" y "motor": { "modo", "iteracion"? } tal cual la grilla.');
   console.log(`\n## Formatos (${REGISTRO})`);
+  const semana = formatosSemana(date);
+  console.log(`
+## Variedad: ${semana.length} formatos distintos en los 7 días a ${date} (meta ${MIN_FORMATOS_SEMANA} o más; tope ${MAX_POR_DIA} por formato por día)`);
   for (const x of reg.formatos) console.log(`- ${x.id} · ${x.estado} · pruebas ${x.pruebas_realizadas} · score ${x.score_promedio ?? 'sin dato'}`);
   console.log(`\n## Fotos usables hoy (sin repetir en 45 días)\n- Pexels: ${lib.pexels.length} · banco libre: ${lib.libre.length}. Si no alcanza: capa gráfica (parada sin fotos / grafico: true).`);
   console.log(`\n## Leé antes de escribir (content/social/datos/LEARNINGS.md)\n${resumenAprendizajes().join('\n')}`);

@@ -1,5 +1,13 @@
 # DECISIONS — MVP local HAGAMOS (2026-11-10)
 
+## Redes: 12 formatos y vigencia de 7 días (08/12/2026, dueño)
+
+- Variedad: "entre 10 y 12 variantes", sin perder la línea. 6 formatos nuevos con plantillas existentes; tope de 2
+  por formato por día y 10+ distintos por semana. El reparto 70/20/10 queda en ~50/15/35 mientras haya formatos en
+  prueba: la variedad manda sobre la explotación.
+- Vigencia: toda pieza tiene que servir 7 días. Se pierde el gancho "Hoy sábado" (de lo que mejor rindió): se
+  reemplaza por el momento genérico ("un sábado a la tarde"), que en YouTube también rinde (título con momento).
+
 ## Mejora diaria (08/12/2026)
 - **Revisión rotativa (lote 2, 10 lugares, fuente oficial de Turismo BA abierta con WebFetch; `verified` 08/12 y `source` en cada ficha):** La Bombonera y su museo (dirección Brandsen 805; sin cambios de texto), Palacio Barolo (confirma visitas guiadas y el faro; sin cambios), Plaza Serrano y Palermo Soho (fuente: feria de la Plaza Julio Cortázar), Parque Avellaneda, Parque Lezama, Planetario (la fuente dice "completamente renovado"; horarios no confirmados, quedan "confirmalo en la fuente"), Pasaje Lanín y Plaza Arenales (confirmados por búsqueda; la ficha de Turismo BA de Arenales no abrió y se usó buenosaires.gob.ar). Cambios de texto: Parque de la Memoria (la fuente no habla de "sala de exposiciones": ahora dice centro de información y sala PAyS; esculturas del concurso de 1999) y Parque Centenario (lago con muelle mirador y anfiteatro Eva Perón). Pendiente: el barrio de Parque de la Memoria figura como Belgrano en la lista y Núñez en el texto; no lo toqué sin fuente.
 - **Lugares nuevos: 4 de 10-15 (por debajo de la meta):** Bar Británico (San Telmo), Bar de Cao (San Cristóbal), Bar El Estaño 1880 (La Boca) y Bar La Academia (San Nicolás), todos con ficha de Turismo BA y foto real de Commons (CC BY-SA/CC BY; las miré en hoja de contacto). Descarté Bar Palacio (Chacarita) y La Buena Medida (La Boca): la única foto libre era de otra ciudad (Medellín) o repetía a Bar de Cao. Candidatos sin sumar: Sótanos del Seminario (sin confirmación 2026), Club Sahores y Comedor GEVP (fuente de 2025 o anterior), Palacio Ducó (visitas ocasionales). El Buzón ya estaba. Total: 279 lugares. Avance hacia 10x (750): 37 %.

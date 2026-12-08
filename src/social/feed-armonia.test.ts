@@ -177,7 +177,7 @@ describe('hilo narrativo', () => {
     expect(h1.ancla).toBeUndefined();
     expect(h2).toMatchObject({ rol: 'sigue', ancla: { barrio: 'Saavedra' } });
     expect(h3).toMatchObject({ rol: 'cierra', ancla: { barrio: 'Saavedra', stem: '2026-12-08-3' } });
-    expect(retomaTexto(h3)).toBe('Para cerrar el plan que te pasamos hoy temprano en Saavedra:');
+    expect(retomaTexto(h3)).toBe('Para cerrar el plan que te pasamos antes en Saavedra:');
     expect(cabeceraHilo(h2)).toBe('Finde en CABA · 2/3');
     const ruta = hiloDe(pieza('15:30', 'Caballito', { formatoEditorial: 'micro-itinerario' }), '2026-12-08-6', cola);
     expect(ruta.serie).toBe('sin-auto');
@@ -200,7 +200,7 @@ describe('hilo narrativo', () => {
     expect(hiloProblems(falso, '2026-12-08', cola).join(' ')).toMatch(/no nombra Saavedra/);
     const sinAncla = pieza('08:00', 'Saavedra', { instagram: { caption: 'Lo de hoy temprano sigue acá' } });
     expect(hiloProblems(sinAncla, '2026-12-08-3', cola).join(' ')).toMatch(/no hay pieza anterior/);
-    const bien = pieza('12:30', 'Boedo', { instagram: { caption: 'Para cerrar el plan que te pasamos hoy temprano en Saavedra: Boedo.' } });
+    const bien = pieza('12:30', 'Boedo', { instagram: { caption: 'Para cerrar el plan que te pasamos antes en Saavedra: Boedo.' } });
     expect(hiloProblems(bien, '2026-12-08', cola)).toEqual([]);
   });
 
@@ -219,7 +219,7 @@ describe('hilo narrativo', () => {
       hilo: { serie: 'finde-en-caba', nombre: 'Finde en CABA', posicion: 3, total: 3, rol: 'cierra', ancla: { stem: '2026-12-08-3', publishAt: '08:00', barrio: 'Saavedra' } },
     };
     const t = threadsText(post);
-    expect(t.startsWith('Finde en CABA · 3/3\nPara cerrar el plan que te pasamos hoy temprano en Saavedra:')).toBe(true);
+    expect(t.startsWith('Finde en CABA · 3/3\nPara cerrar el plan que te pasamos antes en Saavedra:')).toBe(true);
     expect(t.length).toBeLessThanOrEqual(MAX_CHARS);
     expect(threadsProblems(t)).toEqual([]);
     const sinHilo: Record<string, unknown> = { ...post };

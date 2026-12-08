@@ -112,7 +112,7 @@ export function threadsText(post) {
 export function cabeceraBitacora(hilo) {
   const cab = cabeceraHilo(hilo);
   if (!cab) return null;
-  const retoma = retomaTexto(hilo) ?? (hilo.rol === 'abre' && hilo.total > 1 ? `Arranca ${hilo.nombre} de hoy: más tarde sigue.` : null);
+  const retoma = retomaTexto(hilo) ?? (hilo.rol === 'abre' && hilo.total > 1 ? `Arranca ${hilo.nombre}: sigue en este hilo.` : null);
   return [cab, retoma].filter(Boolean).join('\n');
 }
 
