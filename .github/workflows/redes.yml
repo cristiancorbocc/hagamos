@@ -88,6 +88,22 @@ jobs:
           git commit -m "Redes: reemplazo en el mismo horario ($(echo $stems | tr '\n' ' ')) [skip ci]"
           git pull --rebase origin main
           git push
+      # Placas que faltan (08/12/2026: el turno de las 15:30 no salió en ninguna red porque 5 piezas del día llegaron a
+      # la cola sin sus placas y el video no se pudo armar). Toda pieza de hoy o mañana sin 01.jpg se dibuja acá.
+      - name: Dibujar placas que faltan
+        if: github.event_name != 'push'
+        run: |
+          stems=$(node scripts/social/cobertura.mjs --sin-placas)
+          if [ -z "$stems" ]; then echo "Placas al día."; exit 0; fi
+          npm ci --no-audit --no-fund
+          for s in $stems; do node scripts/social/render.mjs "$s" || echo "::error::$s: no se pudieron dibujar las placas"; done
+          if [ -z "$(git status --porcelain -- public/redes/p)" ]; then exit 0; fi
+          git config user.name "hagamos-redes-bot"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add public/redes/p
+          git commit -m "Redes: placas que faltaban ($(echo $stems | tr '\n' ' '))"
+          git pull --rebase origin main
+          git push
       # Armonía de feed (dueño, 07/12/2026): guardia + portada oficial de las piezas del día que no la tienen, antes del
       # video (que la antepone como primer cuadro) y de publicar (cover de Instagram, TikTok y YouTube). Solo instala
       # dependencias si falta algo; si una pieza no se puede re-estilizar, sale con portada tipográfica y aviso.

@@ -7,7 +7,8 @@
 // una reserva a la misma hora (red de seguridad, no el plan).
 //
 //   node scripts/social/cobertura.mjs [--horas 24] [--estricto]   → --estricto sale con error si falta algo
-import { existsSync, readFileSync, writeFileSync } from 'node:fs';
+//   node scripts/social/cobertura.mjs --sin-placas                → piezas de hoy y mañana sin placas dibujadas (una por línea)
+import { existsSync, readFileSync, readdirSync, writeFileSync } from 'node:fs';
 import { leerFeriados } from './contexto-temporal.mjs';
 import { leerReservas, piezaDeReserva } from './reemplazo.mjs';
 import { SLOT_STEM, slotsFor, validatePost } from './validate.mjs';
@@ -40,16 +41,37 @@ export function turnosEnVentana(nowMs, horas = ANTICIPACION_HORAS) {
 }
 
 /** Turnos de la ventana sin pieza o con una pieza que no valida. `leer(stem)` → pieza o null. */
-export function faltantes(nowMs, { horas = ANTICIPACION_HORAS, leer, validar = validatePost } = {}) {
+export function faltantes(nowMs, { horas = ANTICIPACION_HORAS, leer, validar = validatePost, placas = null } = {}) {
   return turnosEnVentana(nowMs, horas)
     .map((t) => {
       const p = leer(t.stem);
       if (!p || p.borrado) return { ...t, problema: 'sin pieza' };
       if (p.date !== t.fecha || p.publishAt !== t.hora) return { ...t, problema: `la pieza dice ${p.date} ${p.publishAt}` };
       const e = validar(p, { stem: t.stem });
-      return e.length ? { ...t, problema: `no valida: ${e.slice(0, 2).join(' · ')}${e.length > 2 ? ` (+${e.length - 2})` : ''}` } : null;
+      if (e.length) return { ...t, problema: `no valida: ${e.slice(0, 2).join(' · ')}${e.length > 2 ? ` (+${e.length - 2})` : ''}` };
+      return placas && p.slides?.length && !placas(t.stem) ? { ...t, problema: 'sin placas (falta render.mjs)' } : null;
     })
     .filter(Boolean);
+}
+
+/** ¿La pieza tiene sus placas dibujadas? Sin 01.jpg no hay carrusel ni video, y el turno no sale. */
+export const tienePlacas = (stem, root = 'public/redes/p') => existsSync(`${root}/${stem}/01.jpg`);
+
+/**
+ * Piezas de hoy y mañana (Buenos Aires) con placas en el guion pero sin dibujar. El 08/12/2026 cinco piezas llegaron a la
+ * cola sin placas: el video del turno de las 15:30 no se pudo armar y ese turno no salió en ninguna red. El robot
+ * (redes.yml, "Dibujar placas que faltan") las dibuja antes de armar el video.
+ */
+export function sinPlacas(nowMs, { stems, leer, placas = tienePlacas } = {}) {
+  const hoy = enBA(nowMs).fecha;
+  const dias = new Set([hoy, sumarDia(hoy, 1)]);
+  return stems
+    .filter((s) => dias.has(s.slice(0, 10)))
+    .filter((s) => {
+      const p = leer(s);
+      return p && !p.borrado && p.slides?.length && !placas(s);
+    })
+    .sort();
 }
 
 /**
@@ -94,7 +116,12 @@ if (process.argv[1]?.endsWith('cobertura.mjs')) {
   const horas = i > 0 ? Number(process.argv[i + 1]) : ANTICIPACION_HORAS;
   const now = Date.now();
   const leer = (stem) => (existsSync(`content/social/cola/${stem}.json`) ? JSON.parse(readFileSync(`content/social/cola/${stem}.json`, 'utf8')) : null);
-  const falta = faltantes(now, { horas, leer });
+  if (process.argv.includes('--sin-placas')) {
+    const stems = readdirSync('content/social/cola').filter((f) => /^\d{4}-\d{2}-\d{2}(-\d)?\.json$/.test(f)).map((f) => f.slice(0, -5));
+    for (const s of sinPlacas(now, { stems, leer })) console.log(s);
+    process.exit(0);
+  }
+  const falta = faltantes(now, { horas, leer, placas: tienePlacas });
   const fer = reservasFeriados(now);
   writeFileSync(REPORTE, reporteMd(now, falta, horas, fer));
   for (const x of fer.filter((y) => y.sirven.length < MIN_RESERVAS_FERIADO)) console.log(`::warning::feriado ${x.fecha} (${x.nombre}): solo ${x.sirven.length} reservas validan; escribí reservas al aire libre o con "abreFeriado" en content/social/reserva/`);

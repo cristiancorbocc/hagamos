@@ -350,3 +350,11 @@ Desde ahora:
 "No lo publiques en redes sociales. Sólo agregalo a la web." Las actividades con `"redes": false` en la agenda (hoy:
 las propuestas que llegan por mail, ver `docs/PROPUESTAS_DIFUSION.md`) no salen en ninguna red. Todo lo que llega por mail queda así salvo pedido expreso del dueño para esa actividad. El radar no las
 ofrece y `validate.mjs` frena la pieza que las usa como fuente o las nombra (`soloWebProblems`).
+
+## 25. Ninguna pieza sin placas (08/12/2026, dueño: "¿por qué no salió lo de las 15:30?")
+
+- Toda pieza que entra a la cola entra con sus placas dibujadas (`node scripts/social/render.mjs <stem>`) y mirada.
+  `cobertura.mjs` marca "sin placas" como faltante; el robot (`redes.yml`, "Dibujar placas que faltan") dibuja las de
+  hoy y mañana que falten antes de armar el video.
+- Un video que no se puede armar no frena el turno: `video.mjs hoy` sigue con las demás y avisa con `::error::`.
+- Ranking de la tercera a la primera: cada placa lleva `"numero"` (3, 2, 1) para que el número grande coincida.

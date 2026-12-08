@@ -32,6 +32,13 @@ Horas de Buenos Aires (UTC−3).
 
 ## Cambios recientes (lo último arriba)
 
+- 08/12 (dueño: "¿por qué no salió lo de las 15:30?"): **el turno de las 15:30 no salió en ninguna red**. Las 5
+  piezas escritas a mano para el feriado (15:30, 17:30, 18:30, 20:30, 22:00) se subieron sin placas (faltó
+  `render.mjs`); el video de las 15:30 no se pudo armar y, como ese paso cortaba todo el turno, no se publicó nada
+  (dos corridas fallidas, 15:28 y 15:42). Arreglado: placas dibujadas y revisadas (podio con 03-02-01 vía `"numero"` en
+  la placa; "30 °C" sin cortar). Blindaje: el robot dibuja solo las placas que faltan (`cobertura.mjs --sin-placas` +
+  paso nuevo en `redes.yml`), la cobertura ya no da OK a una pieza sin placas y un video roto no frena a los demás.
+
 - 08/12 (dueño): **recorridos a pie en inglés**: `/en/walks` y los 7 recorridos (`src/places/walksEn.ts`), con mapa,
   WhatsApp, hreflang con `/recorridos`, TouristTrip en inglés, llms.txt y links desde /en y el pie.
 - 08/12 (dueño): **guías de barrio en inglés**: San Telmo, Palermo y Recoleta (`things-to-do-in-*`), con par

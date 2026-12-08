@@ -27,6 +27,7 @@
     {
       "kind": "item",
       "title": "3. Parque Saavedra",
+      "numero": 3,
       "lines": [
         "Parque de barrio amplio.",
         "Juegos y pasto de sobra."
@@ -38,6 +39,7 @@
     {
       "kind": "item",
       "title": "2. Barrancas de Belgrano",
+      "numero": 2,
       "lines": [
         "Parque en desnivel.",
         "Árboles añosos y una glorieta."
@@ -49,6 +51,7 @@
     {
       "kind": "item",
       "title": "1. Plaza San Martín",
+      "numero": 1,
       "lines": [
         "Barranca con árboles enormes.",
         "Vista a la Torre Monumental."

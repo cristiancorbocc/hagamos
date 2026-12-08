@@ -219,7 +219,8 @@ export function miniMapaSvg(lado, { ink, accent, fondo }) {
 
 async function capaGrafica(slide, n) {
   const out = [];
-  const num = await text(String(n).padStart(2, '0'), { size: L.vertical ? 420 : 340, weight: 800, color: T.accent, maxH: 480 });
+  // "numero" en la placa: el número grande que se ve (un ranking va de la tercera a la primera: 03, 02, 01).
+  const num = await text(String(slide.numero ?? n).padStart(2, '0'), { size: L.vertical ? 420 : 340, weight: 800, color: T.accent, maxH: 480 });
   out.push({ input: num.input, left: PAD - 10, top: L.h - 140 - num.height });
   out.push({ input: Buffer.from(`<svg xmlns="http://www.w3.org/2000/svg" width="${W - PAD * 2}" height="6"><rect width="100%" height="6" fill="${T.ink}"/></svg>`), left: PAD, top: L.h - 160 - num.height });
   if (slide.lugar && coordsLugar(slide.lugar)) {

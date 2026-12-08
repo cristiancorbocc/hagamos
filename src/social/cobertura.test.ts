@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest';
 // @ts-expect-error módulo JS de scripts sin tipos
-import { faltantes, reporteMd, turnosEnVentana } from '../../scripts/social/cobertura.mjs';
+import { faltantes, reporteMd, sinPlacas, turnosEnVentana } from '../../scripts/social/cobertura.mjs';
 
 const t = (s: string) => Date.parse(`${s}:00-03:00`);
 
@@ -23,5 +23,23 @@ describe('Cola con 24 h de anticipación (dueño, 07/12/2026)', () => {
       ['2026-12-10-6', 'la pieza dice 2026-12-10 17'],
     ]);
     expect(reporteMd(t('2026-12-10T09:00'), [], 6)).toContain('OK');
+  });
+  it('una pieza sin placas dibujadas no cuenta como lista (08/12/2026: el turno de las 15:30 no salió)', () => {
+    const p = { date: '2026-12-10', publishAt: '10:30', slides: [{ kind: 'cover' }] };
+    const falta = faltantes(t('2026-12-10T09:00'), { horas: 2, leer: (s: string) => (s === '2026-12-10-5' ? p : null), validar: () => [], placas: () => false });
+    expect(falta[0].problema).toContain('sin placas');
+    expect(faltantes(t('2026-12-10T09:00'), { horas: 2, leer: () => p, validar: () => [], placas: () => true })).toHaveLength(0);
+  });
+  it('lista las piezas de hoy y mañana sin placas, incluso las de un turno que ya pasó', () => {
+    const piezas: Record<string, object> = {
+      '2026-12-08-6': { slides: [{}] },
+      '2026-12-08-5': { slides: [{}] },
+      '2026-12-09': { slides: [{}] },
+      '2026-12-09-2': { slides: [{}], borrado: true },
+      '2026-12-07-6': { slides: [{}] },
+      '2026-12-11': { slides: [{}] },
+    };
+    const lista = sinPlacas(t('2026-12-08T15:50'), { stems: Object.keys(piezas), leer: (s: string) => piezas[s], placas: (s: string) => s === '2026-12-08-5' });
+    expect(lista).toEqual(['2026-12-08-6', '2026-12-09']);
   });
 });

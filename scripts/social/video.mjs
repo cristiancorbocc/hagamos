@@ -506,10 +506,17 @@ if (process.argv[1]?.endsWith('video.mjs')) {
       // Uno por vez: cada sello anota su tema, así el próximo video del día no lo repite.
       const queued = `${dir}/${stem}.json`;
       const post = existsSync(queued) ? JSON.parse(readFileSync(queued, 'utf8')) : null;
-      const music = await chooseMusic(post, stem);
-      const out = makeVideo(stem, 'public', music);
-      if (music) console.log(`${stem}: ${music.credit}`);
-      console.log(`${out} (${(statSync(out).size / 1e6).toFixed(1)} MB)`);
+      // Una pieza rota no frena a las demás (08/12/2026: el video de las 15:30 falló por placas faltantes y, como el
+      // paso entero cortaba, no salió nada en ninguna red). La rota queda sin sello y publish.mjs no la publica.
+      try {
+        const music = await chooseMusic(post, stem);
+        const out = makeVideo(stem, 'public', music);
+        if (music) console.log(`${stem}: ${music.credit}`);
+        console.log(`${out} (${(statSync(out).size / 1e6).toFixed(1)} MB)`);
+      } catch (e) {
+        if (date.length > 10) throw e;
+        console.log(`::error::${stem}: no se pudo armar el video: ${String(e.message ?? e).slice(0, 300)}`);
+      }
     }
     pruneVideos(day);
   }
