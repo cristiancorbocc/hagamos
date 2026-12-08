@@ -16,8 +16,22 @@ export const NO_REPEAT_DAYS = 7;
 /** Temas guardados en el repo: respaldo si incompetech no responde. */
 export const LOCAL = { 'bossa-antigua': 'content/social/musica/bossa-antigua.mp3', 'tango-de-manzana': 'content/social/musica/tango-de-manzana.mp3' };
 
-export const CATALOG = JSON.parse(readFileSync(CATALOG_FILE, 'utf8')).tracks;
-const BY_ID = new Map(CATALOG.map((t) => [t.id, t]));
+const TODOS = JSON.parse(readFileSync(CATALOG_FILE, 'utf8')).tracks;
+/**
+ * Dueño, 08/12/2026: "la música suena horrible, parece un videojuego de los años 90". Los temas "alegre" (Pixel Peeker
+ * Polka, Happy Happy Game Show, Faster Does It, Spazzmatica Polka, Fluffing a Duck…) y "misterio" (Sneaky Snitch) son
+ * chiptune o música de dibujito: no suenan nunca más. Los videos usan la música propia (musica-propia.mjs); esto es
+ * solo el respaldo. El crédito de lo que ya sonó se sigue encontrando (BY_ID usa todo el catálogo).
+ */
+export const MOODS_FUERA = ['alegre', 'misterio'];
+export const TEMAS_FUERA = ['maple-leaf-rag', 'hep-cats', 'kool-kats', 'stringed-disco', 'tiki-bar-mixer', 'electrodoodle'];
+export const CATALOG = TODOS.filter((t) => !MOODS_FUERA.includes(t.mood) && !TEMAS_FUERA.includes(t.id));
+const BY_ID = new Map(TODOS.map((t) => [t.id, t]));
+/** ¿El tema quedó afuera (videojuego o dibujito)? Un video ya armado con uno así se rehace (video.mjs, needsVideo). */
+export const temaFuera = (id) => {
+  const t = BY_ID.get(id);
+  return Boolean(t && (MOODS_FUERA.includes(t.mood) || TEMAS_FUERA.includes(t.id)));
+};
 
 export const trackUrl = (t) => `https://incompetech.com/music/royalty-free/mp3-royaltyfree/${encodeURIComponent(t.title)}.mp3`;
 export const creditOf = (t) => `Música: “${t.title}”, Kevin MacLeod (incompetech.com), CC BY 4.0`;
@@ -52,12 +66,12 @@ export function musicHistory(root = 'public/redes/v', queueDir = 'content/social
 
 /** Clima que le va al turno: noche para los de la noche, misterio para el juego de adivinar. */
 export function moodsFor(post, stem) {
-  if (post?.formato === 'adivina') return ['misterio', 'groove'];
+  if (post?.formato === 'adivina') return ['groove', 'tranqui'];
   // Remotion corta al compás: temas con pulso marcado.
-  if (post?.remotion) return ['alegre', 'groove', 'latina'];
+  if (post?.remotion) return ['groove', 'latina', 'tranqui'];
   if (/-(4|7|8)$/.test(stem)) return ['noche', 'tranqui', 'latina'];
-  if (/-(3|5)$/.test(stem)) return ['alegre', 'tranqui'];
-  return ['alegre', 'groove', 'latina'];
+  if (/-(3|5)$/.test(stem)) return ['tranqui', 'groove'];
+  return ['groove', 'tranqui', 'latina'];
 }
 
 /** Número estable a partir de un texto (desempata sin azar: el mismo día da el mismo orden). */

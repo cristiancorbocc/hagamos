@@ -24,18 +24,22 @@ const addDays = (iso: string, n: number) => new Date(Date.parse(`${iso}T12:00:00
 describe('música de los videos (ninguna repetida en la semana)', () => {
   it('el catálogo alcanza para 8 videos por día durante 7 días, con ids únicos y moods conocidos', () => {
     const tracks = CATALOG as Track[];
-    expect(tracks.length).toBeGreaterThanOrEqual(8 * NO_REPEAT_DAYS + 10);
+    // Dueño 08/12/2026 ("parece un videojuego de los 90"): el catálogo CC BY es solo respaldo de la música propia y ya
+    // no tiene temas "alegre" ni "misterio" (chiptune y dibujito). Alcanza para 4 videos por día en la semana.
+    expect(tracks.length).toBeGreaterThanOrEqual(4 * NO_REPEAT_DAYS);
+    for (const t of tracks) expect(['alegre', 'misterio'], t.id).not.toContain(t.mood);
+    for (const id of ['faster-does-it', 'spazzmatica-polka', 'fluffing-a-duck', 'pixel-peeker-polka-faster', 'happy-happy-game-show']) expect(tracks.map((t) => t.id)).not.toContain(id);
     expect(new Set(tracks.map((t) => t.id)).size).toBe(tracks.length);
     for (const t of tracks) expect(['alegre', 'groove', 'tranqui', 'noche', 'misterio', 'latina'], t.id).toContain(t.mood);
     expect(trackUrl({ title: 'Pixel Peeker Polka - faster' })).toBe('https://incompetech.com/music/royalty-free/mp3-royaltyfree/Pixel%20Peeker%20Polka%20-%20faster.mp3');
     expect(creditOf({ title: 'Carefree' })).toBe('Música: “Carefree”, Kevin MacLeod (incompetech.com), CC BY 4.0');
   });
 
-  it('simulando un mes de 8 videos por día, ningún tema vuelve antes de 7 días', () => {
+  it('simulando un mes de 4 videos por día con el respaldo, ningún tema vuelve antes de 7 días', () => {
     const history: Played[] = [];
     let day = '2026-12-05';
     for (let d = 0; d < 30; d++, day = addDays(day, 1)) {
-      for (const s of SLOTS) {
+      for (const s of SLOTS.slice(0, 4)) {
         const stem = `${day}${s}`;
         const pick = (rankTracks({ formato: d % 2 ? 'adivina' : 'placas' }, stem, history) as Track[])[0]!;
         const prev = history.filter((h) => h.music === pick.id).map((h) => h.stem.slice(0, 10)).sort().at(-1);
@@ -48,10 +52,10 @@ describe('música de los videos (ninguna repetida en la semana)', () => {
   it('prefiere el clima del turno y respeta el tema pedido si no sonó en la semana', () => {
     const noche = (rankTracks({}, '2026-12-10-8', []) as Track[])[0]!;
     expect(['noche', 'tranqui', 'latina']).toContain(noche.mood);
-    expect((rankTracks({ formato: 'adivina' }, '2026-12-10', []) as Track[])[0]!.mood).toBe('misterio');
-    expect((rankTracks({ music: 'carefree' }, '2026-12-10', []) as Track[])[0]!.id).toBe('carefree');
-    const used = [{ stem: '2026-12-07-3', music: 'carefree' }];
-    expect((rankTracks({ music: 'carefree' }, '2026-12-10', used) as Track[]).map((t) => t.id)).not.toContain('carefree');
+    expect((rankTracks({ formato: 'adivina' }, '2026-12-10', []) as Track[])[0]!.mood).toBe('groove');
+    expect((rankTracks({ music: 'cool-vibes' }, '2026-12-10', []) as Track[])[0]!.id).toBe('cool-vibes');
+    const used = [{ stem: '2026-12-07-3', music: 'cool-vibes' }];
+    expect((rankTracks({ music: 'cool-vibes' }, '2026-12-10', used) as Track[]).map((t) => t.id)).not.toContain('cool-vibes');
   });
 
   it('baja el tema elegido y, si incompetech no responde, prueba otro y al final usa uno guardado', async () => {

@@ -14,7 +14,7 @@ import { createHash } from 'node:crypto';
 import { existsSync, mkdirSync, readFileSync, readdirSync, renameSync, rmSync, statSync, writeFileSync } from 'node:fs';
 import { VIDEO_QUALITY, videoProblems } from './calidad.mjs';
 import { queueStems } from './validate.mjs';
-import { LOCAL, chooseMusic, musicHistory } from './musica.mjs';
+import { LOCAL, chooseMusic, musicHistory, temaFuera } from './musica.mjs';
 import { LOUDNORM, mixAudio, sfxCues } from './audio-mix.mjs';
 import { SFX } from './sfx.mjs';
 import { bloquesDe, conCierre, generarVoz, generarVozBloques, ORDEN_TURNOS, quienPara } from './voz.mjs';
@@ -283,7 +283,16 @@ export function makeVideo(date, root = 'public', music = undefined) {
   const queue = date.startsWith('ejemplo-') ? `content/social/ejemplos/${date.slice(8)}.json` : `content/social/cola/${date}.json`;
   const post = existsSync(queue) ? JSON.parse(readFileSync(queue, 'utf8')) : null;
   const slides = post?.slides ?? [];
-  const chosen = music === undefined ? (post?.music === 'ninguna' ? null : DEFAULT_TRACK) : music;
+  let chosen = music === undefined ? (post?.music === 'ninguna' ? null : DEFAULT_TRACK) : music;
+  // Dueño, 08/12/2026: "la música suena horrible, parece un videojuego de los 90". Las placas sonaban con temas
+  // chiptune y de dibujito del catálogo CC BY (Faster Does It, Spazzmatica Polka, Fluffing a Duck). Desde ahora TODO
+  // video (no solo Remotion) usa la música propia con groove de banco-musical/ según la vibra del plan; el catálogo
+  // CC BY queda de respaldo y sin los temas de videojuego (musica.mjs, MOODS_FUERA).
+  if (chosen && !post?.remotion) {
+    const usadas = musicHistory().slice(-8).map((h) => h.music);
+    const propia = elegirPistaPropia({ vibra: vibraDe(post), usadas });
+    if (propia) chosen = { ...propia, credit: null };
+  }
   const track = chosen && existsSync(chosen.file) ? chosen.file : null;
   // Voz en off porteña (opcional, "voz" en la publicación) y efectos (pop + whoosh) si la publicación los pide.
   // Candado (dueño, 04/12/2026): el estilo nuevo no sale hasta que lo apruebe; mientras tanto solo los ejemplos lo usan.
@@ -476,6 +485,8 @@ export function needsVideo(post, root = 'public', stem = post.date) {
   try {
     const sello = JSON.parse(readFileSync(`${root}/redes/v/${stem}.calidad.json`, 'utf8'));
     if (sello.version !== VIDEO_QUALITY) return true;
+    // Dueño, 08/12/2026: música de videojuego. Lo armado con un tema que quedó afuera se rehace con música propia.
+    if (temaFuera(sello.music)) return true;
     // La pieza pide voz y el video salió sin voz, o el guion cambió desde que se armó: se rehace.
     if (post.voz && !sello.voz) return true;
     // Salió con edge-tts y ahora está lista la voz de Chatterbox: se rearma con la voz nueva.
