@@ -1,0 +1,157 @@
+{
+  "date": "2026-12-08",
+  "publishAt": "12:30",
+  "pillar": "Plan para hoy",
+  "estilo": "noche",
+  "link": "https://www.chehagamos.com/lugares/teatro-colon",
+  "barrio": "San Nicolás",
+  "formatoEditorial": "zoom",
+  "motor": {
+    "modo": "exploracion"
+  },
+  "portada": {
+    "familia": "B",
+    "variante": "tipo-naranja"
+  },
+  "sources": [
+    "src/places/places.ts#teatro-colon",
+    "src/places/details.ts#teatro-colon",
+    "content/curated-events.json#cur-asmik-grigorian-grandes-interpretes-colon-2026",
+    "https://buenosaires.gob.ar/descubrir/grandes-interpretes-del-teatro-colon-asmik-grigorian"
+  ],
+  "experimento": {
+    "hipotesis": "Un zoom a un solo lugar con las salas por dentro y un dato del día (hoy hay recital) retiene más que una lista cuando el feriado deja tiempo para una salida cultural.",
+    "cambio": "Formato zoom en exploración (plantilla foco: un lugar, cuatro fotos reales, tres datos) con gancho de curiosidad y dato del día, a las 12:30"
+  },
+  "slides": [
+    {
+      "kind": "cover",
+      "title": "Mirá por dentro uno de los grandes de la ópera",
+      "subtitle": "Zoom al Teatro Colón"
+    },
+    {
+      "kind": "closing",
+      "title": "Guardalo para tu próxima salida",
+      "subtitle": "Más lugares en chehagamos.com"
+    }
+  ],
+  "remotion": {
+    "plantilla": "foco",
+    "formato": "zoom",
+    "look": {
+      "paleta": "noche",
+      "titulo": "contorno",
+      "transicion": "zoom"
+    },
+    "gancho": {
+      "etiqueta": "¿Una noche de ópera?",
+      "lineas": [
+        "Mirá por dentro",
+        "el Teatro Colón"
+      ],
+      "remate": [
+        "Zoom a la",
+        "sala en herradura"
+      ],
+      "fotos": []
+    },
+    "paradas": [
+      {
+        "antes": "Mirá para arriba en el",
+        "nombre": "Teatro Colón",
+        "barrio": "San Nicolás",
+        "lugar": "teatro-colon",
+        "abreFeriado": "https://buenosaires.gob.ar/descubrir/grandes-interpretes-del-teatro-colon-asmik-grigorian",
+        "postalEvento": "Recital de Asmik Grigorian hoy",
+        "fotos": [
+          {
+            "id": "pexels-33126413",
+            "foco": "50% 50%"
+          },
+          {
+            "id": "pexels-33126408",
+            "foco": "50% 50%"
+          },
+          {
+            "id": "pexels-33126369",
+            "foco": "50% 50%"
+          },
+          {
+            "id": "pexels-34995890",
+            "foco": "50% 50%"
+          }
+        ]
+      }
+    ],
+    "datos": [
+      "Ópera, ballet y conciertos en una sola sala",
+      "Hay visitas guiadas por la sala y los salones",
+      "Hoy hay recital de Asmik Grigorian"
+    ],
+    "cierre": {
+      "lineas": [
+        "Guardalo",
+        "para tu salida"
+      ],
+      "sitio": "chehagamos.com"
+    }
+  },
+  "instagram": {
+    "format": "reel",
+    "caption": "Mirá por dentro uno de los teatros de ópera más importantes del mundo: el Teatro Colón, famoso por su acústica y su sala en herradura.\n\nÓpera, ballet y conciertos en una sola sala.\nAdemás de las funciones, hay visitas guiadas para conocer la sala, los salones y la historia del edificio.\nHoy martes 8 hay recital de la soprano Asmik Grigorian, dentro del ciclo Grandes Intérpretes.\n\nConfirmá horarios y entradas en la fuente. Guardalo para tu próxima salida.\n\nMás en chehagamos.com (link en la bio).\n\n#buenosaires #teatrocolon #quehacerenbuenosaires",
+    "alt": [
+      "Sala del Teatro Colón con la araña, con el título: mirá por dentro uno de los teatros de ópera más importantes del mundo.",
+      "Cierre: guardalo para tu próxima salida. Más lugares en chehagamos.com."
+    ]
+  },
+  "tiktok": {
+    "format": "video",
+    "title": "El Teatro Colón por dentro: la sala y el Salón Dorado",
+    "caption": "Teatro Colón: ópera, ballet y conciertos, y visitas guiadas por la sala y los salones. Hoy hay recital de Asmik Grigorian. Más en chehagamos.com #buenosaires #teatrocolon #quehacerenbuenosaires"
+  },
+  "youtube": {
+    "title": "El Teatro Colón por dentro: la sala y el Salón Dorado en Buenos Aires #Shorts",
+    "description": "El Teatro Colón por dentro: su sala en herradura, el Salón Dorado y las visitas guiadas. Hoy, martes 8 de diciembre, recital de Asmik Grigorian. Más: https://www.chehagamos.com/lugares/teatro-colon\n\n#buenosaires #teatrocolon"
+  },
+  "facebook": {
+    "text": "Mirá por dentro el Teatro Colón, uno de los teatros de ópera más importantes del mundo: ópera, ballet y conciertos, y visitas guiadas por la sala y los salones. Hoy hay recital de la soprano Asmik Grigorian. Confirmá horarios y entradas en la fuente. Más: https://www.chehagamos.com/lugares/teatro-colon"
+  },
+  "voz": {
+    "quien": "elena",
+    "duo": true,
+    "cierre": "sin-vueltas",
+    "perfil": "aprobada",
+    "bloques": [
+      "¡¿Una noche de ópera?! Mirá el Colón por dentro.",
+      "Es de los más importantes del mundo para la ópera.",
+      "Tiene ópera, ballet y conciertos, y visitas guiadas.",
+      "Hoy canta la soprano *Asmik Grigorian*."
+    ]
+  },
+  "contexto": {
+    "dia_semana": "martes",
+    "franja": "tarde",
+    "es_feriado": true,
+    "vispera_feriado": false,
+    "finde_largo": true,
+    "finde_xl": true,
+    "dias_libres_restantes": 0,
+    "after_office_ok": false,
+    "clima_caba": null,
+    "mood_calendario": "finde-xl",
+    "angulo": "Último día del finde XL: mañana se vuelve a trabajar. Plan tranquilo, de día y cerca, para cerrar el finde sin trasnochar.",
+    "serie": "finde-en-caba"
+  },
+  "hilo": {
+    "serie": "finde-en-caba",
+    "nombre": "Finde en CABA",
+    "posicion": 3,
+    "total": 3,
+    "rol": "cierra",
+    "ancla": {
+      "stem": "2026-12-08-3",
+      "publishAt": "08:00",
+      "barrio": "San Isidro"
+    }
+  }
+}
