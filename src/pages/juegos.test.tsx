@@ -266,3 +266,29 @@ describe('Juegos', () => {
     expect(turno()).toBe(nombres[(q.equipo + 1) % 2]);
   });
 });
+
+describe('Juegos en el menú (dueño, 08/12/2026: "tiene que ser una sección y estar en la parte superior")', () => {
+  it('Juegos es pestaña del menú principal, ya no de Ideas; Guardadas es un ícono con nombre accesible', async () => {
+    const { Layout } = await import('../components/Layout');
+    const { IDEAS_SECCIONES } = await import('../ideas/secciones');
+    const { AppStateProvider } = await import('../state/AppState');
+    render(
+      <RouterProvider>
+        <AppStateProvider>
+          <Layout>
+            <p>x</p>
+          </Layout>
+        </AppStateProvider>
+      </RouterProvider>,
+    );
+    const nav = screen.getByRole('navigation', { name: 'Principal' });
+    const tabs = within(nav).getAllByRole('link', { name: /Inicio|Ideas|Agenda|Escapadas|Juegos|Mapa/ }).filter((a) => a.classList.contains('nav-link'));
+    expect(tabs.map((a) => a.textContent)).toEqual(['Inicio', 'Ideas', 'Agenda', 'Escapadas', 'Juegos', 'Mapa']);
+    expect(IDEAS_SECCIONES.some((s) => s.to === '/juegos')).toBe(false);
+    expect(screen.getByRole('link', { name: 'Guardadas' }).getAttribute('href')).toBe('/guardadas');
+    // El pie, en tres columnas con todos los links de antes.
+    for (const t of ['Planes', 'Explorá', 'Che, hagamos']) expect(screen.getByRole('navigation', { name: t })).toBeTruthy();
+    expect(within(screen.getByRole('navigation', { name: 'Explorá' })).getByRole('link', { name: 'Juegos' }).getAttribute('href')).toBe('/juegos');
+    cleanup();
+  });
+});

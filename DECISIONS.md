@@ -1,5 +1,12 @@
 # DECISIONS — MVP local HAGAMOS (2026-11-10)
 
+## Menú con Juegos y pie ordenado (08/12/2026, dueño + UX)
+- Dueño: "Juegos tiene que ser una sección y tiene que estar en la parte superior… capaz hay que agrupar" y "limpiá
+  el footer". Menú (compu y celular): Inicio · Ideas · Agenda · Escapadas · Juegos · Mapa; Guardadas = ícono junto a
+  la lupa. Desvío de la propuesta de UX: UX sacaba Mapa de la barra del celular; se dejó porque el dueño ya había
+  dicho que no encontraba el mapa (03/12), y salió Guardadas a la cabecera.
+- Pie: tres columnas (Planes / Explorá / Che, hagamos) y un párrafo final con Privacidad y Términos.
+
 ## Gastronomía: relevamiento diario sin API (08/12/2026, dueño)
 - Sin API ni tarjeta ("no quiero poner la tarjeta"; "dijimos que lo ibas a hacer vos"): la tarea local
   `gastronomia-umbral` (08:00) abre la ficha pública de Maps de 30 lugares por día en el navegador, empezando por los

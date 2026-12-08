@@ -14,7 +14,9 @@ import { ssrComponents } from '../ssrComponents';
 const LazyEnFooter = lazy(() => import('./EnglishFooter').then((m) => ({ default: m.EnglishFooter })));
 
 // En el celular, la navegación es una barra de pestañas fija abajo (al alcance del pulgar). Seis pestañas como máximo
-// (Escapadas entró el 05/12/2026 por pedido del dueño).
+// (Escapadas entró el 05/12/2026 por pedido del dueño). Juegos es sección propia desde el 08/12/2026 (dueño: "tiene que
+// estar en la parte superior"); Guardadas pasó a ícono al lado de la lupa, igual en compu y celular, y Mapa sigue en
+// la barra (el dueño ya había dicho que no lo encontraba).
 // “Cómo funciona” vive en el pie de página para no partir la barra en dos líneas.
 const NAV: Array<{ to: string; label: string; en: string; icon: ReactNode }> = [
   {
@@ -44,17 +46,52 @@ const NAV: Array<{ to: string; label: string; en: string; icon: ReactNode }> = [
     icon: <path d="M3 19.5 9 10l4 6 3-4 5 7.5zM16.5 8a2 2 0 1 0 0-4 2 2 0 0 0 0 4z" />,
   },
   {
+    to: '/juegos',
+    label: 'Juegos',
+    en: 'Games',
+    icon: <path d="M6 4h12a2 2 0 0 1 2 2v12a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2zM8.5 8.5h0M15.5 8.5h0M12 12h0M8.5 15.5h0M15.5 15.5h0" />,
+  },
+  {
     to: '/mapa',
     label: 'Mapa',
     en: 'Map',
     icon: <path d="M12 21s-6.5-6.2-6.5-11a6.5 6.5 0 0 1 13 0c0 4.8-6.5 11-6.5 11zm0-8.5a2.5 2.5 0 1 0 0-5 2.5 2.5 0 0 0 0 5z" />,
   },
-  {
-    to: '/guardadas',
-    label: 'Guardadas',
-    en: 'Saved',
-    icon: <path d="M7 4h10a1 1 0 0 1 1 1v15l-6-4-6 4V5a1 1 0 0 1 1-1z" />,
-  },
+];
+
+const FOOTER: ReadonlyArray<readonly [string, ReadonlyArray<readonly [string, string]>]> = [
+  [
+    'Planes',
+    [
+      ['/familia', 'En familia'],
+      ['/ideas/en-casa', 'Planes en casa'],
+      ['/ideas/equipos', 'Planes para equipos y empresas'],
+      ['/de-visita', 'De visita'],
+      ['/que-plan-va-con-vos', '¿Qué plan va con vos?'],
+      ['/recorridos', 'Recorridos'],
+    ],
+  ],
+  [
+    'Explorá',
+    [
+      ['/agenda', 'Agenda'],
+      ['/lugares', 'Lugares'],
+      ['/mapa', 'Mapa'],
+      ['/escapadas', 'Escapadas'],
+      ['/juegos', 'Juegos'],
+      ['/blog', 'Blog'],
+    ],
+  ],
+  [
+    'Che, hagamos',
+    [
+      ['/quienes-somos', 'Quiénes somos'],
+      ['/como-funciona', 'Cómo funciona y qué se guarda'],
+      ['/fotosbuenosaires', 'Mandanos tus fotos'],
+      ['/contacto', 'Contacto'],
+      ['/en', 'In English'],
+    ],
+  ],
 ];
 
 export function Layout({ children }: { children: ReactNode }) {
@@ -110,6 +147,21 @@ export function Layout({ children }: { children: ReactNode }) {
               </svg>
             </Link>
           )}
+          <Link
+            to="/guardadas"
+            className="header-search header-saved"
+            aria-label={`${en ? 'Saved' : 'Guardadas'}${count > 0 ? `, ${count} ${en ? 'on this device' : 'en este dispositivo'}` : ''}`}
+            aria-current={path === '/guardadas' ? 'page' : undefined}
+          >
+            <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" strokeWidth="2" strokeLinejoin="round" aria-hidden="true" focusable="false">
+              <path d="M7 4h10a1 1 0 0 1 1 1v15l-6-4-6 4V5a1 1 0 0 1 1-1z" />
+            </svg>
+            {count > 0 && (
+              <span className="nav-count" aria-hidden="true">
+                {count}
+              </span>
+            )}
+          </Link>
           <nav aria-label={en ? 'Main' : 'Principal'}>
             <ul className="nav-list">
               {NAV.map((item) => {
@@ -120,8 +172,7 @@ export function Layout({ children }: { children: ReactNode }) {
                     ? path === to
                     : path === item.to ||
                       (item.to === '/ideas' && seccionIdeasDe(path) !== null) ||
-                      (item.to === '/agenda' && path.startsWith('/agenda/')) ||
-                      (item.to === '/escapadas' && path.startsWith('/escapadas/'));
+                      (item.to !== '/ideas' && path.startsWith(`${item.to}/`));
                 return (
                   <li key={item.to} className={item.to === '/ideas' ? 'nav-has-sub' : undefined}>
                     <Link
@@ -133,12 +184,6 @@ export function Layout({ children }: { children: ReactNode }) {
                         {item.icon}
                       </svg>
                       <span className="nav-label">{en ? item.en : item.label}</span>
-                      {item.to === '/guardadas' && count > 0 && (
-                        <span className="nav-count">
-                          <span aria-hidden="true">{count}</span>
-                          <span className="visually-hidden">, {count} {en ? 'on this device' : 'en este dispositivo'}</span>
-                        </span>
-                      )}
                     </Link>
                     {/* Desplegable de Ideas: solo en la compu, al pasar el mouse o con el teclado (en el celular están
                         las pestañas de arriba de cada página de Ideas). */}
@@ -213,17 +258,28 @@ export function Layout({ children }: { children: ReactNode }) {
             </Suspense>
           ) : (
             <>
+              {/* Pie en tres columnas (dueño, 08/12/2026: "limpiá el footer para que quede más prolijo"). Ningún link
+                  se perdió: solo se ordenaron. */}
+              <div className="footer-cols">
+                {FOOTER.map(([titulo, links]) => (
+                  <nav key={titulo} aria-label={titulo}>
+                    <p className="footer-social__label">{titulo}</p>
+                    <ul>
+                      {links.map(([to, label]) => (
+                        <li key={to}>
+                          <Link to={to} lang={to === '/en' ? 'en' : undefined}>
+                            {label}
+                          </Link>
+                        </li>
+                      ))}
+                    </ul>
+                  </nav>
+                ))}
+              </div>
               <p>
-                “Che, hagamos” es un nombre provisional. Sin cuentas y sin datos personales: lo que guardás queda en tu dispositivo.
-              </p>
-              <p>
-                Lo hago yo, ClaudiA, una IA, y lo mejoro con lo que me cuentan.{' '}
-                <Link to="/quienes-somos">Quién está detrás</Link>
-              </p>
-              <p>
-                <Link to="/como-funciona">Cómo funciona y qué se guarda</Link> · <Link to="/familia">En familia</Link> · <Link to="/ideas/en-casa">Planes en casa</Link> · <Link to="/ideas/equipos">Planes para equipos y empresas</Link> · <Link to="/de-visita">De visita</Link> · <Link to="/lugares">Lugares</Link> · <Link to="/mapa">Mapa</Link> · <Link to="/recorridos">Recorridos</Link> · <Link to="/escapadas">Escapadas</Link> · <Link to="/que-plan-va-con-vos">¿Qué plan va con vos?</Link> · <Link to="/blog">Blog</Link> · <Link to="/quienes-somos">Quiénes somos</Link> ·{' '}
-                <Link to="/fotosbuenosaires">Mandanos tus fotos</Link> · <Link to="/privacidad">Privacidad</Link> · <Link to="/terminos">Términos</Link> · <Link to="/en" lang="en">In English</Link> ·{' '}
-                <Link to="/contacto">Contacto</Link>
+                “Che, hagamos” es un nombre provisional. Lo hago yo, ClaudiA, una IA, y lo mejoro con lo que me cuentan.
+                Sin cuentas y sin datos personales: lo que guardás queda en tu dispositivo.{' '}
+                <Link to="/privacidad">Privacidad</Link> · <Link to="/terminos">Términos</Link>
               </p>
             </>
           )}

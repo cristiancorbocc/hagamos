@@ -1,6 +1,5 @@
 import "./JuegosPage.css";
 import { PageHeading } from "../components/PageHeading";
-import { IdeasTabs } from "../components/IdeasTabs";
 import { Breadcrumbs } from "../components/Breadcrumbs";
 import { Link } from "../router";
 import { FAMOSO_PATH, FAMOSO_VIDEO } from "../juegos/famosoPorBarrio";
@@ -11,13 +10,7 @@ import { JUEGOS_FAQ } from "../juegos/faq";
 export function JuegosPage() {
   return (
     <>
-      <Breadcrumbs
-        trail={[
-          ["Ideas", "/ideas"],
-          ["Juegos", "/juegos"],
-        ]}
-      />
-      <IdeasTabs />
+      <Breadcrumbs trail={[["Juegos", "/juegos"]]} />
       <div className="juego">
         <p className="eyebrow">Para jugar en grupo, gratis</p>
         <PageHeading title="Juegos porteños" />

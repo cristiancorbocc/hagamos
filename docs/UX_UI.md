@@ -101,6 +101,11 @@ mismo cambio.
 - 08/12/2026 (dueño): guías con dos llamados. Uno temprano, "Chusmeá más planes para vos" (→ /ideas), justo después
   de la respuesta directa y antes del índice (primera o segunda pantalla del celular, sin tapar la lectura), y otro al
   final, la caja "¿Y ahora qué hacemos?" (portada + Armá tu salida). Ambos se miden como `blog_cta`.
+- 08/12/2026 (dueño: "Juegos tiene que ser una sección y estar en la parte superior"; propuesta de UX): menú y
+  barra del celular iguales, seis ítems: Inicio · Ideas · Agenda · Escapadas · Juegos · Mapa. Guardadas pasó a ícono
+  (marcador con contador) al lado de la lupa, en compu y celular. Juegos salió de las pestañas de Ideas (una sola
+  puerta). Pie en tres columnas sin JS (Planes / Explorá / Che, hagamos) + un párrafo con Privacidad y Términos;
+  ningún link se perdió. JS y CSS iniciales siguen al tope: todo lo nuevo resta antes de sumar.
 - 07/12/2026 (dueño): secciones con subsecciones = desplegable en el menú de la compu + pestañas con subrayado
   (`IdeasTabs`) arriba de cada página; las pestañas nunca con el estilo de los chips de filtro. Portada: sin banners
   grandes con foto; los accesos van en "Más formas de buscar" (tarjetas con ícono, estilo "¿Con quién salís?").

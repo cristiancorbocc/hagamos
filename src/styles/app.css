@@ -248,7 +248,7 @@ a:hover {
   flex-wrap: wrap;
   align-items: center;
   justify-content: space-between;
-  gap: var(--s2) var(--s4);
+  gap: var(--s2) var(--s1);
   padding-top: var(--s3);
   padding-bottom: var(--s3);
 }
@@ -381,6 +381,23 @@ a:hover {
   font-weight: 600;
 }
 
+.footer-cols {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(9rem, 1fr));
+  gap: var(--s4);
+}
+.footer-cols ul {
+  list-style: none;
+  padding: 0;
+}
+.header-saved {
+  position: relative;
+}
+.header-saved .nav-count {
+  position: absolute;
+  top: 0;
+  right: 0;
+}
 /* Celular: una sola fila de 5, ícono arriba y nombre abajo (cada botón de 44 px o más). */
 @media (max-width: 599px) {
   .footer-social__links {
@@ -680,9 +697,7 @@ a:hover {
 
 .card-title {
   font-family: var(--font-display);
-  font-weight: 750;
   letter-spacing: -0.02em;
-  font-size: 1.375rem;
   margin-bottom: var(--s2);
 }
 
@@ -905,10 +920,6 @@ a:hover {
   margin-top: var(--s3);
   font-size: 0.9375rem;
   color: var(--ink-muted);
-}
-
-.detail-section {
-  margin-top: var(--s6);
 }
 
 .steps {
@@ -1559,7 +1570,6 @@ dd .event-reconfirm {
   }
 
   .nav-link {
-    position: relative;
     flex-direction: column;
     justify-content: center;
     gap: 2px;
@@ -1591,14 +1601,6 @@ dd .event-reconfirm {
     stroke-width: 2.4;
   }
 
-  .nav-count {
-    position: absolute;
-    top: 6px;
-    left: calc(50% + 6px);
-    min-width: 18px;
-    height: 18px;
-    font-size: 0.6875rem;
-  }
 
   /* El contenido, el pie, el aviso flotante y la barra “Dale, mostrame” quedan por encima de las pestañas. */
   .shell {
@@ -1956,9 +1958,6 @@ a.btn--chip {
 /* ---------- En familia ---------- */
 
 .meta-item--ages {
-  background: var(--sun);
-  border-color: var(--sun);
-  color: var(--on-sun);
   font-weight: 600;
 }
 
@@ -2094,10 +2093,7 @@ a.btn--chip {
 }
 
 .chip-count {
-  margin-left: 6px;
-  font-size: 0.8125rem;
   font-weight: 600;
-  color: var(--ink-muted);
   font-variant-numeric: tabular-nums;
 }
 
@@ -2360,7 +2356,6 @@ h3,
 
 .filter-bar {
   display: flex;
-  flex-wrap: wrap;
   align-items: center;
   gap: var(--s2) var(--s3);
   margin: var(--s3) 0 var(--s2);
@@ -2377,7 +2372,6 @@ h3,
 }
 
 .filter-bar .link-button {
-  min-height: 44px;
   font-size: 0.9375rem;
   color: var(--accent);
 }
@@ -2390,7 +2384,6 @@ h3,
 .select-pill select {
   appearance: none;
   min-height: 44px;
-  max-width: 100%;
   padding: 0 40px 0 var(--s4);
   border-radius: 999px;
   border: 1px solid var(--border-strong);
@@ -3180,7 +3173,6 @@ h3,
 
 /* Tableta y compu chica: marca, menú, lupa y EN en un solo renglón (antes se partía en dos). */
 @media (min-width: 768px) and (max-width: 1023px) {
-  .header-inner { column-gap: var(--s1); }
   .nav-list { gap: 0; }
   .nav-link { padding: 0 6px; font-size: 0.875rem; }
   .wordmark-word { height: 20px; }
@@ -3221,7 +3213,7 @@ h3,
   background: var(--brand-tint);
 }
 
-.header-lang + .header-search {
+.header-lang ~ .header-search {
   margin-left: 0;
 }
 

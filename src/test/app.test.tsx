@@ -329,7 +329,7 @@ describe('accesibilidad básica', () => {
 
   it('al cambiar de ruta el foco va al título', async () => {
     const { user } = setup();
-    await user.click(screen.getByRole('link', { name: 'Agenda' }));
+    await user.click(within(screen.getByRole('navigation', { name: 'Principal' })).getByRole('link', { name: 'Agenda' }));
     expect(heading()).toHaveFocus();
   });
 });
@@ -352,7 +352,7 @@ describe('bugs corregidos (iteración 5)', () => {
     const { user } = setup({ path: '/idea/casa-arte' });
     await user.click(screen.getByRole('button', { name: /^Guardar/ }));
     expect(screen.getByRole('status')).toHaveTextContent('Para después');
-    await user.click(screen.getByRole('link', { name: 'Agenda' }));
+    await user.click(within(screen.getByRole('navigation', { name: 'Principal' })).getByRole('link', { name: 'Agenda' }));
     expect(document.querySelector('.toast-message')).toHaveTextContent('');
   });
 });

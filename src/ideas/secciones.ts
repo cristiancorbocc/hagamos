@@ -12,8 +12,7 @@ export const IDEAS_SECCIONES: readonly SeccionIdeas[] = [
   { to: '/ideas/equipos', label: 'Planes empresariales' },
   { to: '/familia', label: 'Planes familiares' },
   { to: '/que-plan-va-con-vos', label: '¿Qué plan va con vos?' },
-  // Juegos (dueño, 08/12/2026: lanzamiento oficial de la sección).
-  { to: '/juegos', label: 'Juegos' },
+  // Juegos salió de Ideas el 08/12/2026: es sección propia del menú (una sola puerta, recomendación de UX).
 ];
 
 /** La subsección de Ideas a la que pertenece una ruta (o null si no es de Ideas). La más específica gana. */
