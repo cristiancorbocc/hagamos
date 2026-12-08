@@ -60,7 +60,7 @@ const pages = files.map((file) => {
 
 const indexable = pages.filter((p) => !p.noindex && p.route !== '/404');
 const errors = [];
-const warnings = { huerfanas: [], cortas: [], descDuplicadas: [], sinAlt: [] };
+const warnings = { huerfanas: [], cortas: [], descDuplicadas: [], sinAlt: [], cortados: [] };
 
 for (const p of indexable) {
   const self = `${SITE}${p.route === '/' ? '/' : p.route}`;
@@ -73,6 +73,9 @@ for (const p of indexable) {
   else if (p.canonical !== self && !exists(p.canonical.replace(SITE, '') || '/')) errors.push(`${p.route}: canonical a una página que no existe (${p.canonical})`);
   if (p.h1 !== 1) errors.push(`${p.route}: ${p.h1} h1 (tiene que haber uno)`);
   if (p.imgsNoAlt > 0) warnings.sinAlt.push(`${p.route} (${p.imgsNoAlt})`);
+  // Cortado con "…": se lee a medias en Google; mejor un texto que entre entero.
+  if (/…$/.test(p.title ?? '')) warnings.cortados.push(`${p.route} (título)`);
+  if (/…$/.test(p.description ?? '')) warnings.cortados.push(`${p.route} (descripción)`);
 }
 
 // Títulos y descripciones únicos entre las páginas canónicas (los atajos comparten los de su página).
@@ -125,6 +128,7 @@ if (process.argv.includes('--reporte')) {
       ...section('Contenido corto', warnings.cortas, `Menos de ${MIN_WORDS} palabras en el contenido principal: sumar respuesta directa, datos o FAQ reales.`),
       ...section('Descripciones repetidas', warnings.descDuplicadas, 'Cada página necesita su propia descripción.'),
       ...section('Imágenes sin alt', warnings.sinAlt, 'Agregar texto alternativo (o alt="" si es decorativa).'),
+      ...section('Títulos o descripciones cortados con "…"', warnings.cortados, 'Escribir un texto que entre entero (título ≤70, descripción ≤160) o sumar una versión más corta a la lista de títulos.'),
     ].join('\n'),
   );
 }
@@ -134,4 +138,4 @@ if (errors.length > 0) {
   for (const e of errors.slice(0, 40)) console.error(`  - ${e}`);
   process.exit(1);
 }
-console.log(`ok seo: ${summary}; avisos: ${warnings.huerfanas.length} huérfanas, ${warnings.cortas.length} cortas, ${warnings.descDuplicadas.length} descripciones repetidas, ${warnings.sinAlt.length} con imágenes sin alt`);
+console.log(`ok seo: ${summary}; avisos: ${warnings.huerfanas.length} huérfanas, ${warnings.cortas.length} cortas, ${warnings.descDuplicadas.length} descripciones repetidas, ${warnings.sinAlt.length} con imágenes sin alt, ${warnings.cortados.length} textos cortados con "…"`);

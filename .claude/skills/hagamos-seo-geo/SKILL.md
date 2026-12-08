@@ -41,5 +41,6 @@ Mapa completo del sistema (rutinas, piezas, controles, estándar): `docs/SEO_GEO
 - Guías sin tabla propia muestran "De un vistazo" automática (`src/blog/glance.ts`) con los lugares que recomiendan.
 
 ## Control
+- Nunca un título o una descripción cortados a mitad de palabra (08/12/2026, había 560): dar títulos del más completo al más corto y usar `clip` de `meta.ts`. Toda página nueva entra al control el mismo día (dueño: "Hay nuevas páginas de la web para que sigas optimizando").
 - `npm run seo` (`scripts/check-seo.mjs`, dentro de `npm run check`): errores técnicos frenan; avisos (huérfanas, contenido corto) en `content/seo/auditoria.md` con `--reporte`. El analista los trabaja todos los días (06/12/2026, "SEO y GEO son optimizaciones diarias").
 Lighthouse SEO ≥95 en CI; `src/seo/meta.test.ts`; revisar el HTML generado de la página tocada.

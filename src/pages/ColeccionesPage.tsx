@@ -2,6 +2,7 @@ import { useState } from 'react';
 import { MissionCard } from '../components/MissionCard';
 import { PageHeading } from '../components/PageHeading';
 import { Breadcrumbs } from '../components/Breadcrumbs';
+import { DataTable } from '../components/DataTable';
 import { IdeasTabs } from '../components/IdeasTabs';
 import { EN_CASA_FAQ, EN_CASA_PATH, PUBLICOS_CASA, enCasaPath, gruposEnCasa, ideasEnCasa, type PublicoCasa } from '../ideas/enCasa';
 import { EQUIPOS_FAQ, EQUIPOS_PATH, FORMATOS, IDEAS_EQUIPOS, OBJETIVOS, OBJETIVOS_ORDEN, TAMANIOS, type IdeaEquipo, type Tamanio } from '../ideas/equipos';
@@ -181,6 +182,33 @@ export function EquiposPage() {
           </section>
         );
       })}
+      <section aria-labelledby="eq-vistazo">
+        <h2 id="eq-vistazo" className="section-title">
+          Team building de un vistazo
+        </h2>
+        <DataTable
+          caption="Ideas de team building en Buenos Aires por objetivo: cantidad, formatos, tamaños de grupo y ejemplos"
+          head={['Objetivo', 'Ideas', 'Formato', 'Grupo', 'Por ejemplo']}
+          rows={OBJETIVOS_ORDEN.map((o) => {
+            const lista = IDEAS_EQUIPOS.filter((i) => i.objetivo === o);
+            const formatos = (Object.keys(FORMATOS) as Array<keyof typeof FORMATOS>).filter((f) => lista.some((i) => i.formato === f));
+            const tamanios = (Object.keys(TAMANIOS) as Tamanio[]).filter((t) => lista.some((i) => i.tamanios.includes(t)));
+            return {
+              key: o,
+              cells: [
+                OBJETIVOS[o].titulo.replace(/^Para /, '').replace(/^./, (c) => c.toUpperCase()),
+                lista.length,
+                formatos.map((f) => FORMATOS[f]).join(', '),
+                tamanios.map((t) => TAMANIOS[t]).join(', '),
+                lista
+                  .slice(0, 2)
+                  .map((i) => i.titulo)
+                  .join(' · '),
+              ],
+            };
+          })}
+        />
+      </section>
       <p className="agenda-source">
         No publicamos precios ni condiciones para grupos porque cambian: consultá con cada lugar antes de reservar.
       </p>

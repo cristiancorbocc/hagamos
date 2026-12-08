@@ -78,6 +78,12 @@ export function seoTitle(main: string | string[], ...tail: string[]): string {
     }
   }
   const last = mains[mains.length - 1] ?? '';
+  // Antes de cortar con "…", probar un corte natural: la primera frase o lo que va antes de ":", " / ", " – " o "(".
+  for (const m of last.split(/(?<=\.)\s|:\s|,\s|\s[/–—|]\s|\s\(/)) {
+    const natural = m.replace(/[\s,.:;·–-]+$/, '');
+    if (natural.length >= 15 && titleLen(natural) <= MAX_TITLE) return natural;
+    break;
+  }
   const cut = last.slice(0, MAX_TITLE - 1);
   const space = cut.lastIndexOf(' ');
   return `${(space > 30 ? cut.slice(0, space) : cut).replace(/[\s,.:;·–-]+$/, '')}…`;
@@ -108,7 +114,22 @@ export interface PageMeta {
 
 export const absoluteUrl = (path: string) => `${SITE_URL}${path === '/' ? '/' : path}`;
 
-const clip = (text: string, max = 160) => (text.length <= max ? text : `${text.slice(0, max - 1).trimEnd()}…`);
+/**
+ * Descripción de hasta `max` caracteres. Si no entra, corta en la última frase completa (si deja 100 o más) y si no,
+ * en una palabra entera sin conectores colgando ("y", "de", "con"…) y con "…". Nunca a mitad de palabra (06/12/2026:
+ * había 560 descripciones cortadas así).
+ */
+export function clip(text: string, max = 160): string {
+  const t = text.replace(/\s+/g, ' ').trim();
+  if (t.length <= max) return t;
+  const window = t.slice(0, max);
+  const sentence = Math.max(window.lastIndexOf('. '), window.lastIndexOf('! '), window.lastIndexOf('? '), window.endsWith('.') ? max - 1 : -1);
+  if (sentence >= 100) return window.slice(0, sentence + 1);
+  const words = t.slice(0, max - 1).split(' ');
+  if (!t.slice(max - 1).startsWith(' ')) words.pop();
+  while (words.length > 1 && /^(y|o|e|u|de|del|la|el|los|las|en|con|a|al|para|por|que|sin|su|sus|un|una|entre|más)$/i.test(words[words.length - 1]!)) words.pop();
+  return `${words.join(' ').replace(/[\s,.:;·(–-]+$/, '')}…`;
+}
 
 export function websiteLd(): JsonLd {
   return {
@@ -155,7 +176,7 @@ function placeDetailPages(): PageMeta[] {
     return {
       path: placePath(p.id),
       file: `lugares/${p.id}.html`,
-      title: seoTitle([...(PLACE_SEO_TITLES[p.id] ?? []), `${p.name}: qué es, qué hacer y cómo llegar`, `${p.name}: qué hacer y cómo llegar`], SITE_NAME),
+      title: seoTitle([...(PLACE_SEO_TITLES[p.id] ?? []), `${p.name}: qué es, qué hacer y cómo llegar`, `${p.name}: qué hacer y cómo llegar`, `${p.name}: cómo llegar`, `${p.name} en ${p.barrio}`, p.name], SITE_NAME),
       description: clip(`${p.why} ${p.free ? 'Gratis.' : ''} En ${p.barrio}, Buenos Aires: consejos, qué hay cerca y cómo llegar.`.replace(/\s+/g, ' ')),
       type: 'website' as const,
       ...(EN_PLACES[p.id] ? { alternates: { 'es-AR': placePath(p.id), en: enPlacePath(p.id), 'x-default': placePath(p.id) } } : {}),
@@ -369,6 +390,18 @@ export function howToLd(m: Mission): JsonLd {
   if (m.materialsOptional.length > 0)
     ld.supply = m.materialsOptional.map((name) => ({ '@type': 'HowToSupply', name }));
   return ld;
+}
+
+/** "Escapada a Chascomús: qué hacer a 1 h 30 min de Buenos Aires", del más completo al más corto (nunca cortado). */
+export function escapadaSeoTitles(nombre: string, tiempo: string): string[] {
+  const corto = nombre.split(/:\s|,\s| y (?:su|sus|el|la|los|las) /)[0]!.trim();
+  const nombres = corto !== nombre ? [nombre, corto] : [nombre];
+  return [
+    ...nombres.map((n) => `Escapada a ${n}: qué hacer a ${tiempo} de Buenos Aires`),
+    `Escapada a ${corto}: a ${tiempo} de Buenos Aires`,
+    `Escapada a ${corto}: qué hacer`,
+    `Escapada a ${corto}`,
+  ];
 }
 
 /** Actividad de la agenda oficial como schema.org Event, con la fuente original como URL. */
@@ -654,9 +687,9 @@ function hoyPages(events: readonly AgendaEvent[], today: string): PageMeta[] {
     return {
       path,
       file: `${path.slice(1)}.html`,
-      title: seoTitle([`${title}: ${h.franjas.length} salidas armadas para el ${fechaHoy(today)}`, `${title}: ${h.franjas.length} salidas armadas`, title], SITE_NAME),
+      title: seoTitle([`${title}: ${h.franjas.length} salidas armadas para el ${fechaHoy(today)}`, `${title}: ${fechaHoy(today)}`, `${title}: ${h.franjas.length} salidas armadas`, title], SITE_NAME),
       description: clip(
-        `${title} (${fechaHoy(today)}): ${h.franjas.length} salidas de dos paradas a menos de 20 minutos a pie${salidas.length ? ` (${salidas.join(', ')}${h.franjas.some((f) => f.franja.gratis) ? ' y sin gastar' : ''})` : ''}, más la agenda del día en ${barrio}. Se arma de nuevo todos los días.`,
+        `${title}, ${fechaHoy(today)}: ${h.franjas.length} ${h.franjas.length === 1 ? 'salida' : 'salidas'} de dos paradas a menos de 20 minutos a pie${salidas.length ? ` (${salidas.join(', ')}${h.franjas.some((f) => f.franja.gratis) ? ' y sin gastar' : ''})` : ''} y la agenda del día.`,
       ),
       type: 'website' as const,
       image: { path: hoyOgPath(barrioSlug(barrio)), alt: `Qué hacer hoy en ${barrio}: las salidas del día` },
@@ -744,7 +777,7 @@ function coleccionesPages(missions: readonly Mission[]): PageMeta[] {
   const equipos: PageMeta = {
     path: EQUIPOS_PATH,
     file: 'ideas/equipos.html',
-    title: seoTitle('Team building en Buenos Aires: ideas divertidas para hacer con el equipo', SITE_NAME),
+    title: seoTitle(['Team building en Buenos Aires: ideas divertidas para hacer con el equipo', `Team building en Buenos Aires: ${IDEAS_EQUIPOS.length} ideas para el equipo`], SITE_NAME),
     description: clip(
       `${IDEAS_EQUIPOS.length} ideas de team building en Buenos Aires: escape rooms, fichines, realidad virtual, escalada, olimpíadas en el parque, dinámicas en la oficina, clases, escapadas y festejos.`,
     ),
@@ -780,8 +813,8 @@ function coleccionesPages(missions: readonly Mission[]): PageMeta[] {
       return {
         path: enCasaPath(p),
         file: `ideas/en-casa/${p.slug}.html`,
-        title: seoTitle(p.title, SITE_NAME),
-        description: clip(`${lista.length} ideas. ${p.lead}`),
+        title: seoTitle([`${p.title}: ${lista.length} ideas para no salir`, p.title], SITE_NAME),
+        description: clip(`${p.title}: ${lista.length} ideas. ${p.lead}`),
         type: 'website' as const,
         jsonLd: [planListLd(p.title, lista), crumbsLd([['Ideas', '/ideas'], ['En casa', EN_CASA_PATH], [p.label, enCasaPath(p)]])],
         listed: true,
@@ -1084,7 +1117,7 @@ export function seoPages(
     ...ESCAPADAS.map<PageMeta>((e) => ({
       path: escapadaPath(e.slug),
       file: `escapadas/${e.slug}.html`,
-      title: seoTitle(`Escapada a ${e.nombre}: qué hacer a ${tiempoLabel(e.minutos)} de Buenos Aires`, SITE_NAME),
+      title: seoTitle(escapadaSeoTitles(e.nombre, tiempoLabel(e.minutos)), SITE_NAME),
       description: clip(e.lead),
       type: 'article' as const,
       jsonLd: [

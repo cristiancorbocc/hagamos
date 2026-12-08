@@ -30,6 +30,7 @@ Horas de Buenos Aires (UTC−3).
 
 ## Cambios recientes (lo último arriba)
 
+- 08/12: **SEO/GEO de las páginas nuevas** (`/hoy/<barrio>` con la fecha en el título, `/ideas/en-casa` por público con cantidad, `/ideas/equipos` con tabla "de un vistazo") y **textos enteros en todo el sitio**: ~560 descripciones y 16 títulos cortados a mitad de palabra → corte en frase o palabra entera (`clip`, `escapadaSeoTitles`); `npm run seo` avisa los cortados. Detalle en `docs/SEO_GEO.md`.
 - 08/12: **Juegos porteños** (`context/propuesta-juegos.md`, `context/juegos-reglas.md`): Famoso por barrio con
   armado de partida (equipos con nombre y color, 2/3/4 preguntas por equipo iguales para todos, reloj 30/60/90 s),
   **pausa solo entre rondas** y editar puntos en cada pausa; **150 famosos** verificados (`context/famosos-150.md`,

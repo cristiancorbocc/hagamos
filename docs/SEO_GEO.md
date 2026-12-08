@@ -23,6 +23,8 @@ acá corre solo: **no se le pregunta nada al dueño sobre SEO ni GEO** (solo pla
 | Títulos de actividades | `eventSeoTitles` en `meta.ts` | "Obra en Sala: fechas y horarios" |
 | Hoy / finde / gratis con fecha | `datedLanding` en `src/events/landings.ts` | Fecha real en título y h1; atajos `/hoy`, `/finde`, `/gratis` (canonical a la de la agenda) |
 | Planes por barrio | `src/planes/planes.ts`, `src/pages/PlanesPage.tsx` | `/planes/<barrio>-<gratis\|lluvia\|con-chicos\|de-noche>` solo con **4+ planes reales** (`MIN_PLANES`, nunca bajarlo). Índice `/planes`, links desde cada barrio y `/lugares` |
+| Qué hacer hoy por barrio | `src/hoy/`, `src/pages/HoyPage.tsx` | `/hoy/<barrio>` (barrios con 6+ lugares ubicados): fecha real en el título, 3 salidas armadas + agenda del día + FAQ; noindex si hay menos de 2 salidas |
+| Colecciones de Ideas | `src/ideas/enCasa.ts`, `src/ideas/equipos.ts`, `src/pages/ColeccionesPage.tsx` | `/ideas/en-casa` (+ por público) y `/ideas/equipos` con tabla "de un vistazo" por objetivo y FAQ |
 | Página del mes | `src/pages/MonthPage.tsx` | Enlaza **todas** las actividades del mes y sus fechas especiales (nada huérfano) |
 | Actividades publicadas | `CURRENT_EVENTS` en `src/entry-server.tsx` | Solo vigentes y con alguna función por delante |
 | Tablas comparativas | `src/components/DataTable.tsx`, `src/blog/glance.ts`, `EscapadasPage.tsx` (ficha: vecinas) | Datos duros sin precio ni horario; guías sin tabla propia muestran "De un vistazo" |
@@ -35,6 +37,7 @@ acá corre solo: **no se le pregunta nada al dueño sobre SEO ni GEO** (solo pla
   o fuera de largo, canonical mal puesto, más o menos de un h1, títulos repetidos, links internos rotos, o páginas del
   sitemap que no existen o están en noindex. **Avisa** (no frena): páginas huérfanas, contenido corto (<150 palabras),
   descripciones repetidas, imágenes sin alt. `--reporte` escribe `content/seo/auditoria.md`.
+- Títulos y descripciones **enteros** (08/12/2026): `clip` corta en la última frase completa o en una palabra entera, nunca a mitad de palabra; `seoTitle` prueba antes un corte natural (frase, ":", ",", " / "). Cada tipo de página da una lista de títulos del más completo al más corto (`escapadaSeoTitles`, `eventSeoTitles`, lugares). Solo las actividades con nombre oficial muy largo pueden quedar con "…". `npm run seo` los avisa.
 - `npm run jsonld` (datos estructurados según las reglas de Google), `npm run size` (peso), `npm run idioma` y
   `npm run ortografia`.
 - Tests: `src/planes/planes.test.ts`, `src/seo/meta.test.ts`, `src/blog/quality.test.ts`.

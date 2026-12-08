@@ -37,6 +37,8 @@ import {
   headersFile,
   headTags,
   howToLd,
+  clip,
+  escapadaSeoTitles,
   llmsTxt,
   renderDocument,
   robotsTxt,
@@ -287,5 +289,33 @@ describe('títulos para Google', () => {
   it('ninguna página del sitio pasa de 70 caracteres de título', () => {
     const long = seoPages(ALL_MISSIONS, AGENDA_EVENTS).filter((p) => p.title.length > 70);
     expect(long.map((p) => `${p.path}: ${p.title}`)).toEqual([]);
+  });
+});
+
+describe('textos que entran enteros (08/12/2026)', () => {
+  it('clip corta en una frase completa o en una palabra entera, nunca a mitad de palabra', () => {
+    const largo = `${'Un plan para la tarde con mate y sol en el parque más lindo del barrio. '.repeat(2)}Y después una vuelta por la feria artesanal de la plaza.`;
+    const a = clip(largo);
+    expect(a.length).toBeLessThanOrEqual(160);
+    expect(a.endsWith('.')).toBe(true);
+    const sinPunto = 'palabra '.repeat(30).trim();
+    const b = clip(sinPunto);
+    expect(b.length).toBeLessThanOrEqual(160);
+    expect(b).toMatch(/palabra…$/);
+    expect(clip(`${'x'.repeat(150)} de la casa grande`)).not.toMatch(/ de…$/);
+    expect(clip('corto')).toBe('corto');
+  });
+
+  it('las escapadas tienen títulos que entran sin "…"', () => {
+    const t = seoTitle(escapadaSeoTitles('Parque Nacional Ciervo de los Pantanos', '55 minutos'), 'Che, hagamos');
+    expect(t.length).toBeLessThanOrEqual(70);
+    expect(t).not.toMatch(/…$/);
+    expect(seoTitle(escapadaSeoTitles('Escobar: Temaikèn y el Jardín Japonés', '40 minutos'), 'Che, hagamos')).not.toMatch(/…$/);
+  });
+
+  // Las actividades usan el nombre oficial de la fuente: si es muy largo y no tiene un corte natural, va con "…".
+  it('ninguna página propia indexable tiene título cortado con "…"', () => {
+    const cortados = seoPages(ALL_MISSIONS, AGENDA_EVENTS).filter((p) => !p.noindex && !p.path.startsWith('/agenda/') && p.title.endsWith('…'));
+    expect(cortados.map((p) => p.path)).toEqual([]);
   });
 });
