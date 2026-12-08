@@ -82,6 +82,7 @@ Horas de Buenos Aires (UTC−3).
   descartada; monetización con afiliados y patrocinios marcados (`docs/AFILIADOS.md`), /contacto y base privada de
   contactos comerciales en Drive. Pendiente del dueño: alta en los programas de afiliados.
 
+- **08/12/2026 · Guardián UX (agenda, 17/20):** sin arreglos; flujos (14) y a11y en verde; único aviso el 429 del clima. Pendiente: el robot de las 6:00 no deja `visual.json`. Próximo: miércoles, lugares y ficha.
 - **07/12/2026 · Mejora diaria:** revisión rotativa lote 1 (10 lugares con fuente oficial y `verified` 07/12); +8 lugares verificados (bares ocultos de Palermo y Núñez, vermutería de Villa del Parque, bodegón Los Bohemios): 275 lugares; 3 propuestas nuevas (#10 a #12) esperan "Aprobado". Pendiente: blog (guías de Navidad/Año Nuevo, prioridades #4 y #5), fotos de los 8 nuevos (hoy con placa), UX del día. Próximo paso: lote 2 de la revisión y más lugares con fuente (experiencias como paintball sin fuente reciente).
 
 - 06/12 (resumen; detalle en `DECISIONS.md`): segunda ola del sitio (/lugares de a 24, Mi salida, /votar, Elegí por

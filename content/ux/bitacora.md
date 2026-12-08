@@ -3,6 +3,15 @@
 Lo último arriba. Cada entrada: "Guardián UX (fecha) · superficie", puntaje /20 (impeccable audit), qué se arregló,
 qué quedó y líneas "👤 Para el dueño:" si algo lo necesita. Rol: `.claude/agents/guardian-ux.md`. Sistema: `docs/UX_UI.md`.
 
+## Guardián UX (08/12/2026) · agenda y filtros (martes)
+
+Puntaje 17/20: accesibilidad 4, rendimiento 3, tema claro/oscuro 4, adaptación 3, integridad 3.
+
+- Local: `npm ci`, `build`, `qa:flujos` (14 recorridos) y `src/test/a11y.test.tsx` (13 tests) en verde. `qa:visual`: 1 aviso en 92 vistas, el 429 del pedido de clima a open-meteo desde la nube (externo, la portada cae al estado sin clima).
+- Agenda mirada en celular claro y oscuro: secciones por categoría con contador, tarjetas parejas, foto de referencia con "Foto ilustrativa", barrio y cuándo a la vista, filtros con "Gratis" visible. Las capturas de página entera se vieron reducidas, así que no se pudo juzgar el detalle fino de textos. Sin arreglos hoy: nada visible lo justificaba.
+- No se midieron la compu ni el teclado a mano más allá de los tests automáticos; `visual.json` sigue sin existir en el repo (ver entrada del 07/12).
+- 👤 Para el dueño: el robot de las 6:00 sigue sin dejar `visual.json`; conviene revisar ese workflow.
+
 ## Guardián UX (07/12/2026) · portada (lunes)
 
 Puntaje 18/20: accesibilidad 4, rendimiento 3, tema claro/oscuro 4, adaptación 4, integridad 3.
