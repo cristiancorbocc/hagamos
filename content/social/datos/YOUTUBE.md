@@ -5,22 +5,22 @@
 - Muestra: 11 Shorts; promedio de la cuenta **330 vistas**. **Muestra chica: pista, no ley.**
 
 ## Reglas para el próximo guion (lo que YouTube premia)
-- Cómo arranca el título: más **número + categoría ("3 mercados…")** (616 vistas, n=3); menos **"Qué hacer…"** (205, n=4).
-- Momento en el título: más **con momento** (383 vistas, n=7); menos **sin momento** (236, n=4).
+- Cómo arranca el título: más **número + categoría ("3 mercados…")** (617 vistas, n=3); menos **"Qué hacer…"** (205, n=4).
+- Momento en el título: más **con momento** (384 vistas, n=7); menos **sin momento** (236, n=4).
 
 ## Los 5 Shorts con más vistas
 | Vistas | Likes | Render | Duración | Título |
 |---|---|---|---|---|
 | 1008 | 4 | placas | 15 a 25 s | 3 mercados de Buenos Aires para un sábado a la mañana #Shorts |
 | 623 | 0 | placas | 15 a 25 s | 4 cafés notables de Buenos Aires para el sábado #Shorts |
-| 427 | 2 | placas | 15 a 25 s | Qué hacer en Buenos Aires sin ir a un bar: 4 planes #Shorts |
+| 426 | 2 | placas | 15 a 25 s | Qué hacer en Buenos Aires sin ir a un bar: 4 planes #Shorts |
 | 307 | 0 | adivina | 15 a 25 s | ¿Reconocés estos 3 lugares verdes de Buenos Aires? #Shorts |
 | 295 | 1 | placas | 15 a 25 s | Salir en grupo un sábado a la noche en Buenos Aires #Shorts |
 
 ## Render del video
 | Valor | n | Vistas prom. | Likes prom. |
 |---|---|---|---|
-| placas | 7 | 408 | 1.1 |
+| placas | 7 | 409 | 1.1 |
 | adivina | 1 (poco) | 307 | 0 |
 | pov | 1 (poco) | 251 | 0 |
 | remotion-lista | 1 (poco) | 107 | 0 |
@@ -35,7 +35,7 @@
 ## Cómo arranca el título
 | Valor | n | Vistas prom. | Likes prom. |
 |---|---|---|---|
-| número + categoría ("3 mercados…") | 3 | 616 | 1.3 |
+| número + categoría ("3 mercados…") | 3 | 617 | 1.3 |
 | pregunta | 1 (poco) | 307 | 0 |
 | otro | 3 | 218 | 0.3 |
 | "Qué hacer…" | 4 | 205 | 1 |
@@ -43,7 +43,7 @@
 ## Momento en el título
 | Valor | n | Vistas prom. | Likes prom. |
 |---|---|---|---|
-| con momento | 7 | 383 | 0.9 |
+| con momento | 7 | 384 | 0.9 |
 | sin momento | 4 | 236 | 0.8 |
 
 ## Voz en off
