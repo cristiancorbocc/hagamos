@@ -19,6 +19,29 @@
   margin: var(--s4) 0 var(--s5);
 }
 
+/* Llamado a la portada al final de cada guía (08/12/2026). */
+.blog-home-cta {
+  margin: var(--s5) 0;
+  padding: var(--s5);
+  border-radius: var(--r-card);
+  background: var(--surface);
+  border: 1px solid var(--border);
+}
+.blog-post > .blog-home-cta > h2 {
+  margin: 0 0 var(--s2);
+}
+.blog-home-cta > p {
+  margin: 0;
+}
+.blog-home-cta__actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--s2);
+}
+.blog-home-cta > .blog-home-cta__actions {
+  margin-top: var(--s4);
+}
+
 @media (min-width: 768px) {
   .blog-post .card-list {
     grid-template-columns: repeat(2, minmax(0, 1fr));

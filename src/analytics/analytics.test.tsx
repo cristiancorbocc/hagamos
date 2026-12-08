@@ -1,6 +1,6 @@
 import { fireEvent, render, screen } from '@testing-library/react';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
-import { CONSENT_KEY, esVisitaReal, loadAnalytics, readConsent, resetAnalyticsForTests, saveConsent, trackPageview } from './analytics';
+import { CONSENT_KEY, esVisitaReal, loadAnalytics, readConsent, resetAnalyticsForTests, saveConsent, trackPageview, urlSinBusqueda } from './analytics';
 
 const store = () => {
   const m = new Map<string, string>();
@@ -35,10 +35,15 @@ describe('medición con permiso', () => {
     const script = document.head.querySelector<HTMLScriptElement>('script[src*="googletagmanager"]');
     expect(script?.src).toBe('https://www.googletagmanager.com/gtag/js?id=G-TEST123');
     const config = w.dataLayer.map((a) => Array.from(a as ArrayLike<unknown>)).find((a) => a[0] === 'config');
-    expect(config?.[2]).toMatchObject({ send_page_view: false, allow_google_signals: false, allow_ad_personalization_signals: false });
+    expect(config?.[2]).toMatchObject({ allow_google_signals: false, allow_ad_personalization_signals: false });
+    expect(config?.[2]).not.toHaveProperty('send_page_view');
+    const pvs = () => w.dataLayer.map((a) => Array.from(a as ArrayLike<unknown>)).filter((a) => a[1] === 'page_view');
+    // La página de entrada la cuenta `config`: el primer aviso no manda otra (antes cada entrada contaba doble).
+    trackPageview('/', 'Inicio', w);
+    expect(pvs()).toHaveLength(0);
     trackPageview('/agenda', 'Agenda', w);
-    const pv = w.dataLayer.map((a) => Array.from(a as ArrayLike<unknown>)).find((a) => a[1] === 'page_view');
-    expect(pv?.[2]).toMatchObject({ page_path: '/agenda', page_title: 'Agenda' });
+    expect(pvs()).toHaveLength(1);
+    expect(pvs()[0]?.[2]).toMatchObject({ page_path: '/agenda', page_title: 'Agenda' });
   });
 
   it('sin ID configurado no hay aviso ni carga', async () => {
@@ -188,6 +193,14 @@ describe('píxel de Meta y conversiones del dueño', () => {
   });
 });
 
+describe('urlSinBusqueda', () => {
+  it('deja utm y fbclid (de qué red vino) y saca lo que la persona escribió', () => {
+    expect(urlSinBusqueda({ href: 'https://www.chehagamos.com/buscar?q=mi%20casa&utm_source=ig#x' })).toBe('https://www.chehagamos.com/buscar?utm_source=ig');
+    expect(urlSinBusqueda({ href: 'https://www.chehagamos.com/lugares/cafe-tortoni?fbclid=abc' })).toBe('https://www.chehagamos.com/lugares/cafe-tortoni?fbclid=abc');
+    expect(urlSinBusqueda(undefined)).toBeUndefined();
+  });
+});
+
 describe('esVisitaReal', () => {
   const ua = 'Mozilla/5.0 (Linux; Android 14) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0 Mobile Safari/537.36';
   it('mide solo personas en el sitio publicado, no las pruebas automáticas', () => {
@@ -196,5 +209,13 @@ describe('esVisitaReal', () => {
     expect(esVisitaReal({ hostname: 'www.chehagamos.com' }, { userAgent: ua, webdriver: true })).toBe(false);
     expect(esVisitaReal({ hostname: 'www.chehagamos.com' }, { userAgent: `${ua} Chrome-Lighthouse`, webdriver: false })).toBe(false);
     expect(esVisitaReal({ hostname: 'www.chehagamos.com' }, { userAgent: ua.replace('Chrome/', 'HeadlessChrome/'), webdriver: false })).toBe(false);
+  });
+
+  it('no cuenta al lector de links de Meta (sale a la vez que cada publicación)', () => {
+    const p = { hostname: 'www.chehagamos.com' };
+    expect(esVisitaReal(p, { userAgent: 'facebookexternalhit/1.1', webdriver: false })).toBe(false);
+    expect(esVisitaReal(p, { userAgent: 'meta-externalagent/1.1', webdriver: false })).toBe(false);
+    expect(esVisitaReal(p, { userAgent: ua, webdriver: false }, { width: 2000, height: 2000 })).toBe(false);
+    expect(esVisitaReal(p, { userAgent: ua, webdriver: false }, { width: 412, height: 915 })).toBe(true);
   });
 });

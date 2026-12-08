@@ -15,6 +15,7 @@ Sos el **analista de datos sociales** del equipo de Che, hagamos. Decidís con n
 - `content/analytics/latest.json`, los **números del sitio**:
   - `social.rows`: visitas por día, red, campaña y página de llegada. Cruzalas con el `link` y la fecha de cada publicación (`content/social/cola/` y `publicado/`) para saber **qué post trajo gente** y si se quedó (`engagedSessions`, `pagesPerSession`, `avgSeconds`).
   - `social.byNetwork`: visitas totales por red.
+  - `social.byNetworkArgentina` y `channelsArgentina`: **las personas** (08/12/2026). Casi todo lo que `social.rows` muestra al minuto de cada publicación (EE. UU., Irlanda, Suecia, 5 s) es el lector de links de Meta, no gente: para hablar de cuánto se queda la gente que viene de redes, usá estos dos.
   - `goal`: el ritmo contra la meta del mes.
   - `landings` y `pages`: qué destinos retienen mejor.
   - `events`: qué hace la gente en el sitio.

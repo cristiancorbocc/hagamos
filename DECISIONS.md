@@ -1,5 +1,17 @@
 # DECISIONS — MVP local HAGAMOS (2026-11-10)
 
+## Guías con llamado a la portada y medición sin robots (08/12/2026, dueño)
+- Dueño: "todas las guías tengan un botón que redirija a la home". Al final de cada guía, después de compartir: caja
+  "¿Y ahora qué hacemos?" con "Ver qué hacer hoy" (portada) y "Armá tu salida"; en inglés, "See what's on today" →
+  /en. Se mide como `blog_cta` (tipo `portada` o `salida`).
+- Dueño: "las sesiones de social duran menos de 10 s, ¿es el navegador de las redes?". No: en 14 días, 130 de 132
+  sesiones de "Organic Social" eran el lector de links de Meta (centros de datos de EE. UU., Irlanda y Suecia, 0 s de
+  uso, en el minuto en que salía cada publicación; pantalla 2000×2000 o Android 10 en inglés). Las 2 personas de
+  Argentina que llegaron de redes se quedaron 5 min en promedio, más que orgánico. El problema real es que casi nadie
+  pasa de la red al sitio. Cambios: `esVisitaReal()` ya no mide al lector de Meta (agente y pantalla 2000×2000);
+  la página de entrada contaba doble (GA la mandaba sola y el sitio otra vez): ahora la manda el `config` de GA y el
+  sitio solo las siguientes; `ga-report.mjs` suma `channelsArgentina` y `social.byNetworkArgentina` (personas).
+
 ## Redes: cola con 24 h de anticipación (07/12/2026, dueño)
 
 - "Al menos tenemos que tener todo el contenido a publicar 24 hs antes." La rutina de la nube pasa de escribir el

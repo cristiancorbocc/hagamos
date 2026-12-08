@@ -6,7 +6,7 @@ Código: src/analytics/analytics.ts (`trackEvent` y los atributos `data-ev` en l
 
 | Evento | Cuándo | Parámetros | ¿Clave? |
 |---|---|---|---|
-| `page_view` | cada página | page_path, page_title | |
+| `page_view` | cada página (la de entrada la manda el `config` de GA con su URL completa sin `?q=`; las siguientes, el sitio: una sola por página desde el 08/12/2026) | page_path, page_title | |
 | `generate_plans` | pidió planes en Ideas y hubo resultados | audience, ages, duration, budget, setting, results, recycled | sí |
 | `no_results` | una búsqueda de planes o de agenda quedó vacía | content_type (plan/agenda) y los filtros | (señal de UX) |
 | `save_plan` | guardó un plan, una actividad de la agenda o un lugar ("Mi finde", desde el 04/12/2026) | content_type (plan/event/place), item_id | sí |
@@ -15,7 +15,7 @@ Código: src/analytics/analytics.ts (`trackEvent` y los atributos `data-ev` en l
 | `add_to_calendar` | Agendar una actividad (label: `ics` = calendario del celular, `google` = Google Calendar) | item_id, label | sí |
 | `directions_click` | Cómo llegar (lugar o actividad) | content_type (place/event), item_id | sí |
 | `agenda_filter` | usó filtros de la agenda (1 por segundo como máximo) | when, free, where, category, search (sí/no), results | |
-| `blog_cta` | desde un artículo fue a otra parte del sitio | label (a dónde) | |
+| `blog_cta` | desde un artículo fue a otra parte del sitio (tipo `portada` o `salida`: el bloque "¿Y ahora qué hacemos?" al final de cada guía) | label (a dónde) | |
 | `install_app` | instaló la app | | |
 | `contact_click` | "Sumá tu evento" | label | |
 | `quiz` | Test "¿Qué plan va con vos?" | content_type (answer, place, next), label (pregunta:respuesta o resultado) | |
@@ -80,3 +80,10 @@ Lo que hace el dueño en las consolas (no se puede desde el código):
 - **Meta** → Administrador de eventos → píxel 4028152460655128: crear tres **conversiones personalizadas** con
   regla "evento personalizado = compartir_whatsapp / guardar / agregar_pantalla_inicio" y, si se quiere, verificar el
   dominio chehagamos.com en la configuración del negocio.
+
+## Robots que no se miden (08/12/2026)
+
+`esVisitaReal()` no carga Analytics ni el píxel fuera del dominio, con el navegador manejado por un programa, con
+Lighthouse/PageSpeed, con el lector de links de Meta (`facebookexternalhit`, `meta-externalagent`, `Facebot`) ni con
+pantalla de 2000×2000 (la firma del lector de Meta que abre cada publicación desde sus centros de datos). En
+`latest.json`, `channelsArgentina` y `social.byNetworkArgentina` muestran solo a las personas.

@@ -31,6 +31,7 @@ import { ShareGuide } from '../components/ShareGuide';
 import { Link } from '../router';
 import { withGlance } from '../blog/glance';
 import { useAppState } from '../state/AppState';
+import { SALIDA_PATH } from '../events/salidaPage';
 
 const DATE_FMT = new Intl.DateTimeFormat('es-AR', { day: 'numeric', month: 'long', year: 'numeric', timeZone: 'UTC' });
 const DATE_FMT_EN = new Intl.DateTimeFormat('en-US', { day: 'numeric', month: 'long', year: 'numeric', timeZone: 'UTC' });
@@ -41,6 +42,33 @@ const UI = {
   es: { faq: 'Preguntas frecuentes', toc: 'En esta guía', sources: 'Fuentes', related: 'Seguí leyendo', by: 'Por Claude (IA)', read: 'min de lectura', verified: 'Precios y horarios verificados el' },
   en: { faq: 'Frequently asked questions', toc: 'In this guide', sources: 'Sources', related: 'Keep reading', by: 'By Claude (AI)', read: 'min read', verified: 'Prices and times checked on' },
 };
+/**
+ * Llamado a la portada al final de toda guía (dueño, 08/12/2026): quien termina de leer sigue recorriendo el sitio.
+ * Se mide como `blog_cta` con tipo `portada` (o `salida`).
+ */
+function HomeCta({ en = false }: { en?: boolean }) {
+  return (
+    <aside className="blog-home-cta" aria-labelledby="home-cta-title">
+      <h2 id="home-cta-title">{en ? 'So, what are we doing?' : '¿Y ahora qué hacemos?'}</h2>
+      <p>
+        {en
+          ? 'Our home page has what’s on today and this week in Buenos Aires, with the weather and plans for every mood.'
+          : 'En la portada tenés lo que pasa hoy y esta semana en Buenos Aires, con el clima y planes para cada momento.'}
+      </p>
+      <p className="blog-home-cta__actions">
+        <Link to={en ? '/en' : '/'} className="btn btn--primary" data-ev="blog_cta" data-ev-type="portada" data-ev-label={en ? '/en' : '/'}>
+          {en ? 'See what’s on today' : 'Ver qué hacer hoy'}
+        </Link>
+        {!en && (
+          <Link to={SALIDA_PATH} className="btn btn--secondary" data-ev="blog_cta" data-ev-type="salida" data-ev-label={SALIDA_PATH}>
+            Armá tu salida
+          </Link>
+        )}
+      </p>
+    </aside>
+  );
+}
+
 /** Minutos de lectura (unas 200 palabras por minuto, más las tarjetas). */
 const readingMinutes = (p: Post) => Math.max(2, Math.round(postText(p).split(/\s+/).length / 200) + 1);
 
@@ -299,6 +327,7 @@ function PostView({ post: raw }: { post: Post }) {
       )}
       <div ref={end} data-read="100" aria-hidden="true" />
       <ShareGuide path={postPath(post.slug)} title={post.title} en={en} />
+      <HomeCta en={en} />
       {post.sources && post.sources.length > 0 && (
         <section className="blog-sources" aria-labelledby="sources-title">
           <h2 id="sources-title">{t.sources}</h2>

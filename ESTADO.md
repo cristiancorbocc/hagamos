@@ -50,6 +50,9 @@ Horas de Buenos Aires (UTC−3).
   **Cola con 24 h de anticipación** (dueño): la rutina corre 06:00 y 14:00 y escribe el día siguiente completo;
   `cobertura.mjs` avisa en cada turno qué falta de las próximas 24 h (`content/social/cobertura.md`; playbook §19).
 
+- 08/12: **guías con "¿Y ahora qué hacemos?"** (botón a la portada y a Armá tu salida, `blog_cta`) y **medición sin
+  robots**: el 98 % de las sesiones de redes era el lector de links de Meta; ya no se mide, la entrada ya no cuenta
+  doble y `latest.json` trae `channelsArgentina` / `social.byNetworkArgentina` (personas). Detalle en `DECISIONS.md`.
 - 07/12 noche: **colecciones de Ideas** (`/ideas/en-casa`: 68 ideas, 37 nuevas en `missions_casa_claude.json`, en
   su propio trozo de JS; `/ideas/equipos`: 46 ideas de team building para todo el año, con lugares verificados).
   Ideas tiene subsecciones: desplegable en el menú de la compu y pestañas arriba de cada página (A tu medida, En casa,

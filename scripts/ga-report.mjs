@@ -156,6 +156,37 @@ const social = {
   })),
 };
 
+// Personas vs. robots (08/12/2026): casi todas las sesiones de "redes" eran el lector de links de Meta (centros de datos
+// de EE. UU., Irlanda y Suecia, 5 s, el minuto en que sale cada publicación) y bajaban el promedio a menos de 10 s.
+// Desde Argentina = el público del sitio; ahí se lee cuánto se queda la gente de verdad por canal.
+const DESDE_AR = { filter: { fieldName: 'country', stringFilter: { value: 'Argentina' } } };
+const channelsArgentina = await report(token, {
+  dateRanges: range(28),
+  dimensions: [{ name: 'sessionDefaultChannelGroup' }],
+  metrics: ['sessions', 'engagementRate', 'averageSessionDuration', 'screenPageViews'].map((name) => ({ name })),
+  dimensionFilter: DESDE_AR,
+  ...top(10, 'sessions'),
+}).catch((e) => (console.log(`::warning::Canales desde Argentina no disponibles: ${e.message}`), []));
+const socialArgentina = await report(token, {
+  dateRanges: range(28),
+  dimensions: [{ name: 'sessionSource' }],
+  metrics: ['sessions', 'engagedSessions', 'averageSessionDuration', 'screenPageViews'].map((name) => ({ name })),
+  dimensionFilter: { andGroup: { expressions: [DESDE_AR, { filter: { fieldName: 'sessionSource', stringFilter: { matchType: 'FULL_REGEXP', value: SOCIAL_SOURCES } } }] } },
+  limit: 50,
+}).catch(() => []);
+social.byNetworkArgentina = {};
+for (const r of socialArgentina) {
+  const n = (social.byNetworkArgentina[network(r.sessionSource)] ??= { sessions: 0, engagedSessions: 0, screenPageViews: 0, seconds: 0 });
+  n.sessions += r.sessions;
+  n.engagedSessions += r.engagedSessions;
+  n.screenPageViews += r.screenPageViews;
+  n.seconds += r.averageSessionDuration * r.sessions;
+}
+for (const n of Object.values(social.byNetworkArgentina)) {
+  n.avgSeconds = n.sessions ? Math.round(n.seconds / n.sessions) : 0;
+  delete n.seconds;
+}
+
 // Search Console: con qué búsquedas aparecemos en Google, en qué posición y cuántos clics. Si la cuenta de servicio
 // todavía no tiene permiso en Search Console, se avisa y el resto del reporte sigue igual.
 const GSC_SITE = 'sc-domain:chehagamos.com';
@@ -254,7 +285,9 @@ const out = {
   events,
   devices,
   channels,
-  // Visitas que llegan de cada red social (por día, campaña y página de llegada).
+  // Los mismos canales, solo desde Argentina: sin el lector de links de Meta ni robots de centros de datos.
+  channelsArgentina,
+  // Visitas que llegan de cada red social (por día, campaña y página de llegada; byNetworkArgentina = personas).
   social,
   noResults,
   // Contenido: guías (vistas, % que llega a la mitad y al final, clics) y temas (vistas por guía, % que termina).

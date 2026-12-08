@@ -22,11 +22,16 @@ const PROD_HOSTS = new Set(['www.chehagamos.com', 'chehagamos.com']);
 export function esVisitaReal(
   loc: Pick<Location, 'hostname'> | undefined = typeof location === 'undefined' ? undefined : location,
   nav: Pick<Navigator, 'userAgent' | 'webdriver'> | undefined = typeof navigator === 'undefined' ? undefined : navigator,
+  scr: Pick<Screen, 'width' | 'height'> | undefined = typeof screen === 'undefined' ? undefined : screen,
 ): boolean {
   if (!loc || !nav) return false;
   if (!PROD_HOSTS.has(loc.hostname)) return false;
   if (nav.webdriver) return false;
-  return !/Chrome-Lighthouse|HeadlessChrome|PageSpeed/i.test(nav.userAgent);
+  // Pantalla de 2000×2000: la firma del lector de Meta (69 sesiones de "redes" en 14 días, todas desde centros de
+  // datos de EE. UU., Irlanda y Suecia, en el minuto en que salía cada publicación). Ninguna pantalla real mide eso.
+  if (scr && scr.width === 2000 && scr.height === 2000) return false;
+  // Lectores de links de Meta (08/12/2026): cuando una publicación sale, Meta abre el link desde sus centros de datos.
+  return !/Chrome-Lighthouse|HeadlessChrome|PageSpeed|facebookexternalhit|facebookcatalog|meta-externalagent|meta-externalfetcher|Facebot/i.test(nav.userAgent);
 }
 
 type Gtag = (...args: unknown[]) => void;
@@ -73,7 +78,11 @@ export function loadAnalytics(id = GA_MEASUREMENT_ID, w: Window & AnalyticsWindo
   gtag('consent', 'default', { ...noAds, analytics_storage: 'denied', region: STRICT_REGIONS });
   gtag('consent', 'default', { ...noAds, analytics_storage: 'granted' });
   gtag('js', new Date());
-  gtag('config', id, { send_page_view: false, allow_google_signals: false, allow_ad_personalization_signals: false });
+  // La primera página la manda el propio `config` (08/12/2026): GA la mandaba igual aunque dijera send_page_view:false
+  // y cada entrada contaba doble. Va con la URL de entrada (utm, fbclid: así sabe de qué red vino), sin la búsqueda.
+  const entrada = urlSinBusqueda(w.location);
+  gtag('config', id, { ...(entrada ? { page_location: entrada } : {}), allow_google_signals: false, allow_ad_personalization_signals: false });
+  firstSent = false;
   const script = document.createElement('script');
   script.async = true;
   script.src = `https://www.googletagmanager.com/gtag/js?id=${encodeURIComponent(id)}`;
@@ -81,10 +90,30 @@ export function loadAnalytics(id = GA_MEASUREMENT_ID, w: Window & AnalyticsWindo
   return true;
 }
 
-/** Una página vista. Solo la ruta, sin la búsqueda (?q=) para no mandar lo que la persona escribió. */
+/** La URL de entrada sin lo que la persona escribió (?q=); el resto (utm_*, fbclid, gclid) queda para el origen. */
+export function urlSinBusqueda(loc: Pick<Location, 'href'> | undefined): string | undefined {
+  if (!loc?.href) return undefined;
+  try {
+    const u = new URL(loc.href);
+    u.searchParams.delete('q');
+    u.hash = '';
+    return u.toString();
+  } catch {
+    return undefined;
+  }
+}
+
+/** ¿Ya se contó la página de entrada? La cuenta el `config` de GA; acá se saltea para no contarla dos veces. */
+let firstSent = false;
+
+/**
+ * Una página vista. Solo la ruta, sin la búsqueda (?q=) para no mandar lo que la persona escribió. La de entrada ya
+ * la mandó `config` (ver loadAnalytics): acá se cuentan las que siguen, al navegar dentro del sitio.
+ */
 export function trackPageview(path: string, title: string, w: AnalyticsWindow = window as AnalyticsWindow): void {
   if (!loaded || !w.gtag) return;
-  w.gtag('event', 'page_view', { page_path: path, page_title: title, page_location: `${window.location.origin}${path}` });
+  if (firstSent) w.gtag('event', 'page_view', { page_path: path, page_title: title, page_location: `${window.location.origin}${path}` });
+  firstSent = true;
   metaPageview();
 }
 
@@ -176,4 +205,5 @@ export function installClickTracking(doc: Document = document): void {
 /** Para tests. */
 export function resetAnalyticsForTests(): void {
   loaded = false;
+  firstSent = false;
 }
