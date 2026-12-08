@@ -20,17 +20,20 @@ import { useAppState } from '../state/AppState';
 
 const AUDIENCES: Audience[] = ['couple', 'friends', 'group', 'family'];
 
-/** Un trazo por público (24×24), con la misma línea que los íconos de categoría. */
-/** Accesos compactos de la portada (sin fotos). Íconos de trazo, como los de "¿Con quién salís?". */
+/**
+ * Accesos compactos de la portada (sin fotos). Íconos de trazo, como los de "¿Con quién salís?". Seis: dos filas
+ * parejas de a tres en la compu y tres de a dos en el celular. "¿Qué plan va con vos?" vive en las pestañas de Ideas.
+ */
 const MAS_FORMAS: ReadonlyArray<{ id: string; to: string; titulo: string; hint: string; icon: string }> = [
+  { id: 'salida', to: '/arma-tu-salida', titulo: 'Armá tu salida', hint: 'Todo en una zona', icon: 'M6 19a2 2 0 1 0 0-4 2 2 0 0 0 0 4zM18 9a2 2 0 1 0 0-4 2 2 0 0 0 0 4zM8 17h7a3 3 0 0 0 0-6H9a3 3 0 0 1 0-6h7' },
   { id: 'familia', to: '/familia', titulo: 'Con chicos', hint: 'Planes por edad', icon: 'M8 7a2.5 2.5 0 1 0 0-5 2.5 2.5 0 0 0 0 5zM17 10a2 2 0 1 0 0-4 2 2 0 0 0 0 4zM3 21v-4a5 5 0 0 1 10 0v4M13.5 21v-3a3.5 3.5 0 0 1 7 0v3' },
-  { id: 'visita', to: '/de-visita', titulo: 'De visita', hint: 'Si no conocés la ciudad', icon: 'M12 21s-7-6.2-7-11.5a7 7 0 0 1 14 0C19 14.8 12 21 12 21zM12 12a2.5 2.5 0 1 0 0-5 2.5 2.5 0 0 0 0 5z' },
-  { id: 'lugares', to: '/lugares', titulo: 'Lugares', hint: 'Barrio por barrio', icon: 'M3 21h18M4 10h16M12 3l8 5H4zM6 10v9M10 10v9M14 10v9M18 10v9' },
   { id: 'en-casa', to: '/ideas/en-casa', titulo: 'En casa', hint: 'Para no salir', icon: 'M4 11.5 12 5l8 6.5V20a1 1 0 0 1-1 1h-4.5v-6h-5v6H5a1 1 0 0 1-1-1z' },
   { id: 'equipos', to: '/ideas/equipos', titulo: 'Con el equipo', hint: 'Team building', icon: 'M4 8h16v11H4zM9 8V5h6v3M4 13h16' },
-  { id: 'test', to: '/que-plan-va-con-vos', titulo: '¿Qué plan va con vos?', hint: 'Cuatro preguntas', icon: 'M9.5 9a2.5 2.5 0 1 1 3.5 2.3c-.6.3-1 .9-1 1.6V14M12 17.5v.5M12 21a9 9 0 1 0 0-18 9 9 0 0 0 0 18z' },
+  { id: 'lugares', to: '/lugares', titulo: 'Lugares', hint: 'Barrio por barrio', icon: 'M3 21h18M4 10h16M12 3l8 5H4zM6 10v9M10 10v9M14 10v9M18 10v9' },
+  { id: 'visita', to: '/de-visita', titulo: 'De visita', hint: 'Si no conocés', icon: 'M12 21s-7-6.2-7-11.5a7 7 0 0 1 14 0C19 14.8 12 21 12 21zM12 12a2.5 2.5 0 1 0 0-5 2.5 2.5 0 0 0 0 5z' },
 ];
 
+/** Un trazo por público (24×24), con la misma línea que los íconos de categoría. */
 const AUDIENCE_ICON: Record<Audience, string> = {
   couple: 'M12 20s-7-4.4-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 10c0 5.6-7 10-7 10z',
   friends: 'M8 11a3 3 0 1 0 0-6 3 3 0 0 0 0 6zM16 11a3 3 0 1 0 0-6 3 3 0 0 0 0 6zM2.5 20a5.5 5.5 0 0 1 11 0M10.5 20a5.5 5.5 0 0 1 11 0',
@@ -220,27 +223,21 @@ export function HomePage() {
       {/* Más formas de arrancar (dueño, 07/12/2026): debajo de los planes reales y junto a “Elegí por mí”, que ya no
           repite la pregunta de con quién salís (la portada la hace una sola vez, arriba). */}
       <section className="home-more" aria-label="Más formas de elegir">
-        {/* Otras formas de arrancar: tarjetas a la vista, no links escondidos (dueño, 03/12/2026). */}
-        <ul className="hero-actions" aria-label="Otras formas de armar el plan">
-          <li>
-            <Link to="/arma-tu-salida" className="hero-action">
-              <span className="hero-action__title">Armá tu salida completa</span>
-              <span className="hero-action__hint">La salida entera en una zona, según cuándo y con quién</span>
-            </Link>
-          </li>
-        </ul>
         <Suspense fallback={null}>
           <Decisor sinPublico />
         </Suspense>
       </section>
 
       <ExploreTiles today={today} where="portada" />
+      <p className="photo-note">
+        <a href={PHOTO_CREDITS_HREF}>Fotos: Wikimedia Commons</a>
+      </p>
 
       <HomeWeather />
 
       {/* Más formas de buscar (dueño, 07/12/2026: "cargaste la home de fotos, no queda bien"): accesos compactos con
           ícono, del mismo estilo que "¿Con quién salís?", en lugar de cinco banners con foto. */}
-      <section className="home-city mas-formas" aria-labelledby="mas-formas-title">
+      <section className="mas-formas" aria-labelledby="mas-formas-title">
         <h2 id="mas-formas-title" className="section-title">
           Más formas de buscar
         </h2>
@@ -260,9 +257,6 @@ export function HomePage() {
           ))}
         </div>
       </section>
-      <p className="photo-note">
-        <a href={PHOTO_CREDITS_HREF}>Fotos: Wikimedia Commons</a>
-      </p>
 
       <Suspense fallback={null}>
         <Guides />

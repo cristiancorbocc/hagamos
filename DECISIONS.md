@@ -27,10 +27,16 @@
   dentro de Ideas"; aprobó la propuesta): Ideas tiene cinco subsecciones (`src/ideas/secciones.ts`): en la compu, un
   desplegable en el menú (hover y teclado); en el celular, pestañas con subrayado arriba de cada página, distintas de
   los chips de filtro, y la activa se desliza a la vista. La portada perdió los cinco banners con foto (1.340 px en el
-  celular): ahora un bloque "Más formas de buscar" de seis accesos con ícono, sin fotos (Con chicos, De visita,
-  Lugares, En casa, Con el equipo, ¿Qué plan va con vos?), y "Elegí tiempo y presupuesto" salió (repetía Ideas).
+  celular): ahora un bloque "Más formas de buscar" de seis accesos con ícono, sin fotos (Armá tu salida, Con chicos,
+  En casa, Con el equipo, Lugares, De visita), y "Elegí tiempo y presupuesto" salió (repetía Ideas).
   Portada en el celular: de 5.750 a 4.600 px y de 23 a 18 fotos. Regla: nada de banners grandes con foto nuevos en la
   portada; un acceso nuevo entra en "Más formas de buscar".
+- 08/12/2026 (dueño: "la web no está correcta, sale rota, chequeá bien"): "Más formas" se veía rota en la compu porque
+  usaba la clase `home-city` (media columna de la grilla ≥1100 px) con cuatro tarjetas con flecha. Ahora tiene clase
+  propia (`mas-formas`), dos filas de tres en la compu. Además: "Esta semana" y "Últimos días" en una sola franja,
+  listas de tres sin huérfano entre 768 y 1099 px, "Ver todo" sin cortarse en el celular, menú de 768 a 1023 px en un
+  solo renglón (antes la lupa y EN bajaban) y aire bajo las pestañas de Ideas. Revisado en 375/768/1024/1280/1440,
+  claro y oscuro.
 
 ## Tanda 11 de diseño: tarjetas, fichas y embudo (07/12/2026, dueño: todo "ok" salvo "Verificado no")
 

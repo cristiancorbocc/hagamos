@@ -377,6 +377,7 @@
 .ideas-tabs {
   display: flex;
   gap: var(--s4);
+  margin-bottom: var(--s5);
   border-bottom: 1px solid var(--border);
 }
 

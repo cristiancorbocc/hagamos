@@ -1,7 +1,7 @@
 # ESTADO — Che, hagamos
 
 Foto viva del proyecto. Se actualiza al final de cada tarea (protocolo de auto-memoria en `CLAUDE.md`).
-Máximo ~120 líneas: reemplazar lo viejo, no apilar. Última actualización: **07/12/2026**.
+Máximo ~120 líneas: reemplazar lo viejo, no apilar. Última actualización: **08/12/2026**.
 
 ## Corre solo (100% automático)
 
@@ -44,7 +44,8 @@ Horas de Buenos Aires (UTC−3).
 - 07/12 noche: **colecciones de Ideas** (`/ideas/en-casa`: 68 ideas, 37 nuevas en `missions_casa_claude.json`, en
   su propio trozo de JS; `/ideas/equipos`: 46 ideas de team building para todo el año, con lugares verificados).
   Ideas tiene subsecciones: desplegable en el menú de la compu y pestañas arriba de cada página (A tu medida, En casa,
-  Con el equipo, En familia, ¿Qué plan va con vos?). Portada sin banners con foto: "Más formas de buscar" compacto. Y
+  Con el equipo, En familia, ¿Qué plan va con vos?). Portada sin banners con foto: "Más formas de buscar" compacto
+  (08/12: arreglada en la compu, donde se veía rota; encabezado de tableta en un renglón). Y
   **tanda 11 de diseño** (calendario en tarjetas, "Empieza pronto",
   fichas a dos columnas con mini mapa, transición tarjeta → ficha, embudo con `select_content`). Arreglado el deploy
   roto desde 4f77be1 (un test importaba Remotion). Detalle en `DECISIONS.md`.

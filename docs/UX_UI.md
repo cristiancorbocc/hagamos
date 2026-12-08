@@ -91,6 +91,9 @@ mismo cambio.
 - 07/12/2026 (dueño): secciones con subsecciones = desplegable en el menú de la compu + pestañas con subrayado
   (`IdeasTabs`) arriba de cada página; las pestañas nunca con el estilo de los chips de filtro. Portada: sin banners
   grandes con foto; los accesos van en "Más formas de buscar" (tarjetas con ícono, estilo "¿Con quién salís?").
+- 08/12/2026 (dueño: "sale rota, chequeá bien"): nunca reusar clases de layout (`home-city`, etc.) para una sección
+  nueva: cada sección con su clase. Ningún cambio visual se da por hecho sin capturas en 375, 768, 1024, 1280 y
+  1440 px, claro y oscuro (el encabezado en un solo renglón incluido).
 - 07/12/2026 (dueño, tanda 11): texto blanco sobre foto siempre con degradé desde arriba del texto + sombra; diseño
   nuevo de tarjetas y fichas en `src/styles/fichas.css` (app.css está en el límite); fichas a dos columnas ≥1024 px
   (`ficha-grid`/`ficha-caja`); mini mapa = `MiniMapa` (mosaicos propios); datos de un vistazo = `DatosRapidos`.

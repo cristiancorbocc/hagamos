@@ -1382,6 +1382,29 @@ dd .event-reconfirm {
   align-items: center;
   min-height: 44px;
   font-weight: 600;
+  white-space: nowrap;
+}
+
+/* "Esta semana" y "Últimos días": una sola franja blanca, sin la rayita gris entre las dos. */
+.home-city:not(.home-weather) + .home-ultimos {
+  margin-top: 0;
+}
+
+/* Tablet y compu chica: las listas de tres de la portada van de a tres (en dos columnas la tercera quedaba sola). */
+@media (min-width: 768px) and (max-width: 1099px) {
+  .home .card-list:has(> :nth-child(3):last-child) {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+
+  .home .city-list:has(> :nth-child(3):last-child) {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (min-width: 900px) and (max-width: 1099px) {
+  .home .city-list:has(> :nth-child(3):last-child) {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
 }
 
 .city-list {
@@ -3157,6 +3180,14 @@ h3,
   }
 }
 
+/* Tableta y compu chica: marca, menú, lupa y EN en un solo renglón (antes se partía en dos). */
+@media (min-width: 768px) and (max-width: 1023px) {
+  .header-inner { column-gap: var(--s1); }
+  .nav-list { gap: 0; }
+  .nav-link { padding: 0 6px; font-size: 0.875rem; }
+  .wordmark-word { height: 20px; }
+}
+
 /* ---------- Páginas de confianza ---------- */
 
 .legal {
@@ -3374,60 +3405,6 @@ h3,
   border-color: var(--brand);
 }
 
-.hero-actions {
-  display: grid;
-  gap: var(--s3);
-  margin: var(--s4) 0 0;
-  padding: 0;
-  list-style: none;
-}
-
-.hero-action {
-  display: flex;
-  flex-direction: column;
-  gap: 2px;
-  position: relative;
-  min-height: 64px;
-  padding: var(--s3) 52px var(--s3) var(--s4);
-  border-radius: var(--r-card);
-  border: 2px solid var(--brand);
-  background: var(--brand-tint);
-  color: var(--ink);
-  text-decoration: none;
-}
-
-.hero-action::after {
-  content: "→";
-  position: absolute;
-  right: var(--s4);
-  top: 50%;
-  transform: translateY(-50%);
-  font-weight: 700;
-  font-size: 1.25rem;
-  color: var(--accent);
-}
-
-.hero-action:hover {
-  background: var(--surface);
-}
-
-.hero-action__title {
-  font-family: var(--font-display);
-  font-size: 1.0625rem;
-  font-weight: 800;
-}
-
-.hero-action__hint {
-  font-size: 0.875rem;
-  color: var(--ink-muted);
-}
-
-@media (min-width: 1024px) {
-  .hero-actions {
-    grid-template-columns: repeat(3, 1fr);
-  }
-}
-
 /* Contador en el celular: tres columnas iguales, número arriba y texto abajo (no pastillas que se cortan). */
 @media (max-width: 1023px) {
   .hero-stats {
@@ -3454,16 +3431,6 @@ h3,
     font-size: 1.375rem;
     line-height: 1.1;
   }
-}
-
-/* Las tres tarjetas de "otras formas" con el mismo alto y el texto arriba, alineadas entre sí. */
-.hero-actions > li {
-  display: flex;
-}
-
-.hero-action {
-  flex: 1;
-  justify-content: flex-start;
 }
 
 /* ---------- Mi salida, /lugares de a 24, Elegí por mí (06/12/2026) ---------- */
@@ -3768,8 +3735,16 @@ a.who-option {
   }
 }
 
-.home-more {
+.home-more,
+.mas-formas {
   margin-top: var(--s6);
+}
+
+/* Más formas de buscar: seis accesos, de a tres en la compu (dos filas parejas). */
+@media (min-width: 1024px) {
+  .mas-formas .who-options {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
 }
 
 /* ---------- Tercera tanda de UI en el celular (dueño, 07/12/2026: "Aprobado todo") ---------- */
