@@ -1,0 +1,131 @@
+import { describe, expect, it } from 'vitest';
+// @ts-expect-error módulo JS de scripts sin tipos
+import { agruparFuentes, fuenteDe } from '../../scripts/lib/fuentes-trafico.mjs';
+// @ts-expect-error módulo JS de scripts sin tipos
+import { AMARILLO, ROJO, SENALES, VERDE, armarParte, evaluarGuardian, evaluarSenal, evaluarTurnos, fechaBitacora, kpis, pedidosAlDueno } from '../../scripts/lib/orquestador.mjs';
+
+describe('fuentes de tráfico', () => {
+  it('separa Google, Bing, IAs, redes y directo', () => {
+    expect(fuenteDe('google')).toBe('google');
+    expect(fuenteDe('www.google.com.ar')).toBe('google');
+    expect(fuenteDe('bing')).toBe('bing');
+    expect(fuenteDe('copilot.microsoft.com')).toBe('ias');
+    expect(fuenteDe('chatgpt.com')).toBe('ias');
+    expect(fuenteDe('perplexity.ai')).toBe('ias');
+    expect(fuenteDe('gemini.google.com')).toBe('ias');
+    expect(fuenteDe('l.instagram.com')).toBe('redes');
+    expect(fuenteDe('m.facebook.com')).toBe('redes');
+    expect(fuenteDe('duckduckgo')).toBe('otros-buscadores');
+    expect(fuenteDe('(direct)')).toBe('directo');
+    expect(fuenteDe('lanacion.com.ar')).toBe('otros');
+  });
+
+  it('suma sesiones, permanencia y rebote ponderado', () => {
+    const g = agruparFuentes([
+      { sessionSource: 'google', sessions: 10, engagedSessions: 8, userEngagementDuration: 600, bounceRate: 0.2 },
+      { sessionSource: 'www.google.com', sessions: 10, engagedSessions: 6, userEngagementDuration: 400, bounceRate: 0.4 },
+    ]);
+    expect(g.google).toEqual({ sessions: 20, engagedSessions: 14, secondsPerSession: 50, bouncePct: 30 });
+    expect(g.bing.sessions).toBe(0);
+    expect(g.bing.bouncePct).toBeNull();
+  });
+});
+
+describe('parte del orquestador', () => {
+  const hoy = '2026-12-08';
+  const senal = (id: string) => SENALES.find((s: { id: string }) => s.id === id)!;
+
+  it('lee la fecha de la última entrada de una bitácora', () => {
+    expect(fechaBitacora('# B\n\n## Guardián UX (08/12/2026) · agenda')).toBe('2026-12-08');
+    expect(fechaBitacora('# B\n## 2026-12-04 — rutina')).toBe('2026-12-04');
+    expect(fechaBitacora('# B sin entradas')).toBeNull();
+  });
+
+  it('rojo si un robot no corrió, amarillo si corre sin bitácora al día', () => {
+    expect(evaluarSenal(senal('agenda-robot'), { edadHoras: 102, hoy }).estado).toBe(ROJO);
+    expect(evaluarSenal(senal('agenda-robot'), { edadHoras: 5, hoy }).estado).toBe(VERDE);
+    const cur = evaluarSenal(senal('curador-agenda'), { edadHoras: 5, fechaBit: '2026-12-04', hoy });
+    expect(cur.estado).toBe(AMARILLO);
+    expect(cur.nota).toContain('2026-12-04');
+    // Sin rutas propias, la bitácora vieja es rojo: es la única prueba de que corrió.
+    expect(evaluarSenal(senal('seo'), { fechaBit: '2026-12-05', hoy }).estado).toBe(ROJO);
+    expect(evaluarSenal(senal('seo'), { fechaBit: '2026-12-07', hoy }).estado).toBe(VERDE);
+  });
+
+  it('marca los turnos que no salieron, las redes que faltan y lo que salió tarde', () => {
+    const at = (h: string) => `${hoy}T${h}:00.000Z`;
+    const todas = (h: string) => Object.fromEntries(['instagram', 'facebook', 'tiktok', 'youtube', 'threads'].map((k) => [k, { at: at(h) }]));
+    const turnos = [
+      { fecha: hoy, hora: '08:00', stem: `${hoy}-3` },
+      { fecha: hoy, hora: '10:30', stem: `${hoy}-5` },
+      { fecha: hoy, hora: '12:30', stem: hoy },
+      { fecha: hoy, hora: '15:30', stem: `${hoy}-6` },
+      { fecha: hoy, hora: '17:30', stem: `${hoy}-2` },
+    ];
+    const pub: Record<string, object> = {
+      [`${hoy}-3`]: todas('11:01'),
+      [`${hoy}-5`]: { ...todas('13:31'), threads: { error: 'x' } },
+      [hoy]: todas('18:30'),
+    };
+    const r = evaluarTurnos(turnos, (s: string) => pub[s] ?? null, '16:00');
+    expect(r.vencidos).toBe(4);
+    expect(r.estado).toBe(ROJO);
+    expect(r.problemas.map((p: { hora: string; falta: string }) => `${p.hora} ${p.falta}`)).toEqual(['10:30 falta en threads', '12:30 salió 180 min tarde', '15:30 no salió en ninguna red']);
+    expect(evaluarTurnos(turnos.slice(0, 1), (s: string) => pub[s] ?? null, '16:00').estado).toBe(VERDE);
+  });
+
+  it('números: tendencia, meta y tráfico por fuente', () => {
+    const latest = {
+      generatedAt: new Date().toISOString(),
+      last7: { sessions: 120, engagedSessions: 100, engagementRate: 0.83, averageSessionDuration: 90 },
+      goal: { sessions: 500, target: 100000, pct: 0.5, pace7: 70, neededPerDay: 4000, projection: 2000, onTrack: false },
+      traffic: {
+        last7: { google: { sessions: 10, secondsPerSession: 80, bouncePct: 20 }, ias: { sessions: 3, secondsPerSession: 120, bouncePct: 10 } },
+        prev7: { google: { sessions: 40 }, ias: { sessions: 1 } },
+      },
+      searchConsole: {},
+    };
+    const k = kpis(latest, { last7: { sessions: 100, engagedSessions: 80, averageSessionDuration: 100 } });
+    expect(k.filas.find(([n]: [string, string]) => n.startsWith('Sesiones (7'))![1]).toContain('▲ 20 %');
+    expect(k.filas.some(([n, v]: [string, string]) => n.includes('Google') && v.includes('▼ 75 %'))).toBe(true);
+    expect(k.alertas.some((a: string) => a.includes('Google cayó 75 %'))).toBe(true);
+    expect(k.estado).toBe(AMARILLO);
+    expect(kpis(null).estado).toBe(ROJO);
+  });
+
+  it('robot guardián: links o imágenes rotas son rojo', () => {
+    expect(evaluarGuardian({ pages: 300, brokenLinks: [], brokenImages: [], pageProblems: [], deadSources: [], slow: [] }).estado).toBe(VERDE);
+    expect(evaluarGuardian({ pages: 300, deadSources: [{}] }).estado).toBe(AMARILLO);
+    expect(evaluarGuardian({ pages: 300, brokenLinks: [{}] }).estado).toBe(ROJO);
+  });
+
+  it('pedidos al dueño: solo la última entrada y sin la explicación de la convención', () => {
+    const texto = [
+      '# Bitácora',
+      'Lo que necesita al dueño empieza con "👤 Para el dueño:".',
+      '## 08/12/2026',
+      '- 👤 Para el dueño: decidir el corte de gastronomía.',
+      '## 07/12/2026',
+      '- 👤 Para el dueño: algo viejo.',
+    ].join('\n');
+    expect(pedidosAlDueno({ 'b.md': texto })).toEqual(['👤 Para el dueño: decidir el corte de gastronomía. _(b.md)_']);
+  });
+
+  it('el parte junta todo con el peor estado arriba', () => {
+    const { general, md } = armarParte({
+      fecha: hoy,
+      hora: '16:00',
+      senales: [evaluarSenal(senal('agenda-robot'), { edadHoras: 102, hoy })],
+      turnos: { estado: VERDE, vencidos: 3, problemas: [] },
+      cobertura: { estado: VERDE, nota: 'ok' },
+      feriados: [],
+      guardian: { estado: VERDE, nota: 'ok' },
+      kpi: { estado: VERDE, filas: [], alertas: [] },
+      produccion: { estado: VERDE, nota: 'ok' },
+      pedidos: [],
+    });
+    expect(general).toBe(ROJO);
+    expect(md).toContain('sin correr hace 102 h');
+    expect(md).toContain('Para charlar con el dueño');
+  });
+});

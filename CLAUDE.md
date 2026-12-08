@@ -68,6 +68,7 @@ número 1 del mundo para Buenos Aires (best-in-class). HAGAMOS es nombre de trab
 | `scripts/fotos-cobertura.mjs` | Cuántas fichas no tienen foto |
 | `scripts/revision-rotativa.mjs` | Lote diario de 10 ítems a re-verificar (`content/producto/revision.md`) |
 | `scripts/growth-snapshot.mjs` | Foto del día para el motor de crecimiento |
+| `scripts/orquestador.mjs` | Parte del orquestador: semáforo de robots, agentes, redes, producción y números → `content/orquestador/parte.md` |
 | `scripts/guardian.mjs` | Recorre producción: links, imágenes, SEO, "app" |
 | `scripts/indexnow.mjs` | Avisa URLs a Bing/Yandex |
 | `scripts/ga-report.mjs`, `reporte-diario.mjs`, `reporte-semanal.mjs`, `semanal.mjs` | Reportes y resumen del lunes |
@@ -147,7 +148,7 @@ Node local en Windows: `C:\Users\ACER\.local\node`.
 | SEO / GEO (corre solo, diario) | `docs/SEO_GEO.md`; skills `hagamos-seo-geo`, `seo-audit`, `schema`, `ai-seo`; `content/seo/prioridades.md` |
 | Redes | `docs/REDES_PLAYBOOK.md`, `.claude/commands/social-8x4.md`, skill `hagamos-redes-calidad`; perfil y armonía de feed: `docs/IDENTIDAD_PERFILES_REDES.md` |
 | UX/UI y código | `docs/UX_UI.md` (agente `guardian-ux`), skills `hagamos-ux-ui`, `web-dev`, `hagamos-engineering`, `hagamos-qa`; `impeccable` solo para mejoras visuales |
-| Agentes, rutinas y horarios | `docs/AGENTES.md`, `ESTADO.md` |
+| Agentes, rutinas y horarios | `docs/AGENTES.md`, `ESTADO.md`; coordina todo el `orquestador` (COO, `/orquestar`, `content/orquestador/`) |
 | Motor de crecimiento | skill `daily-product-growth-engine` (`/mejora-diaria`), `context/product-roadmap-log.md` |
 | Decisiones con fecha | `DECISIONS.md` (lo último arriba de cada tema) |
 | Arquitectura y costos | `DIAGNOSTICO_ARQUITECTURA.md` |

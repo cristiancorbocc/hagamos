@@ -9,6 +9,7 @@
 // Sin dependencias: firma el token con node:crypto.
 import { createSign } from 'node:crypto';
 import { mkdirSync, readFileSync, readdirSync, writeFileSync } from 'node:fs';
+import { agruparFuentes } from './lib/fuentes-trafico.mjs';
 import { GOAL, pacing } from './lib/goal.mjs';
 
 const PROPERTY = process.env.GA_PROPERTY_ID?.trim();
@@ -217,6 +218,15 @@ for (const n of Object.values(social.byNetworkArgentina)) {
   delete n.seconds;
 }
 
+// Fuentes por nombre (dueño, 08/12/2026): Google, Bing, IAs, redes y directo, esta semana contra la anterior, con
+// rebote y segundos de interacción por sesión. Lo lee el orquestador (scripts/orquestador.mjs).
+const FUENTE_METRICAS = ['sessions', 'engagedSessions', 'userEngagementDuration', 'bounceRate'].map((name) => ({ name }));
+const fuentes = (startDate, endDate) =>
+  report(token, { dateRanges: [{ startDate, endDate }], dimensions: [{ name: 'sessionSource' }], metrics: FUENTE_METRICAS, limit: 300 })
+    .then(agruparFuentes)
+    .catch((e) => (console.log(`::warning::Fuentes de tráfico no disponibles: ${e.message}`), null));
+const traffic = { last7: await fuentes('7daysAgo', 'yesterday'), prev7: await fuentes('14daysAgo', '8daysAgo') };
+
 // Search Console: con qué búsquedas aparecemos en Google, en qué posición y cuántos clics. Si la cuenta de servicio
 // todavía no tiene permiso en Search Console, se avisa y el resto del reporte sigue igual.
 const GSC_SITE = 'sc-domain:chehagamos.com';
@@ -319,6 +329,8 @@ const out = {
   channels,
   // Los mismos canales, solo desde Argentina: sin el lector de links de Meta ni robots de centros de datos.
   channelsArgentina,
+  // Google, Bing, otros buscadores, IAs, redes, directo y otros: últimos 7 días contra los 7 anteriores.
+  traffic,
   // Visitas que llegan de cada red social (por día, campaña y página de llegada; byNetworkArgentina = personas).
   social,
   noResults,

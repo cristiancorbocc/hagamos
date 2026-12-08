@@ -1,0 +1,233 @@
+// Lógica del parte del orquestador (COO de Che, hagamos; dueño, 08/12/2026). Funciones puras: el script
+// scripts/orquestador.mjs junta los datos (git, archivos, producción) y acá se decide el semáforo de cada área.
+// Tests: src/content/orquestador.test.ts.
+import { FUENTES, NOMBRE_FUENTE } from './fuentes-trafico.mjs';
+
+export const VERDE = '🟢';
+export const AMARILLO = '🟡';
+export const ROJO = '🔴';
+const PESO = { [VERDE]: 0, [AMARILLO]: 1, [ROJO]: 2 };
+export const peor = (...xs) => xs.reduce((a, b) => (PESO[b] > PESO[a] ? b : a), VERDE);
+
+/**
+ * Cada robot o agente y dónde deja su huella. `rutas`: un commit reciente en cualquiera = corrió.
+ * `todas`: cada ruta tiene que estar fresca (se mide la más vieja).
+ * `bitacora`: archivo cuyo primer "## " tiene la fecha de la última corrida (si quedó vieja, corre pero no cuenta).
+ * `horas`: edad máxima del último rastro antes de pasar a rojo.
+ * `arregla`: quién se ocupa si falla (lo despacha el orquestador).
+ */
+export const SENALES = [
+  { id: 'agenda-robot', area: 'Contenido', nombre: 'Robot de agenda + Quality Gate (03:30)', rutas: ['content/events.json'], horas: 30, arregla: 'guardian-sitio (workflow agenda-diaria.yml)' },
+  { id: 'curador-agenda', area: 'Contenido', nombre: 'Curador de la agenda (01:00)', rutas: ['content/curated-events.json'], bitacora: 'content/agenda/bitacora.md', horas: 30, arregla: 'curador-agenda' },
+  { id: 'curador-escapadas', area: 'Contenido', nombre: 'Curador de Escapadas (01:00)', rutas: ['src/escapadas/escapadas.ts'], bitacora: 'content/escapadas/bitacora.md', horas: 30, arregla: 'curador-escapadas' },
+  { id: 'mejora-diaria', area: 'Producto', nombre: 'Mejora diaria (09:00)', rutas: ['context/product-roadmap-log.md', 'content/producto/revision.md'], horas: 30, arregla: 'rutina mejora diaria (/mejora-diaria)' },
+  { id: 'guardian-robot', area: 'Salud del sitio', nombre: 'Robot guardián (06:00)', rutas: ['content/guardian/latest.json'], horas: 30, arregla: 'guardian-sitio (workflow guardian.yml)' },
+  { id: 'guardian-sitio', area: 'Salud del sitio', nombre: 'Agente guardián (06:30)', rutas: [], bitacora: 'content/guardian/bitacora.md', horas: 30, arregla: 'guardian-sitio' },
+  { id: 'ux-robot', area: 'UX/UI', nombre: 'Revisión visual y flujos del robot (06:00)', rutas: ['content/guardian/flujos.json', 'content/guardian/visual.json'], todas: true, horas: 30, arregla: 'guardian-ux (qa:visual y qa:flujos en guardian.yml)' },
+  { id: 'guardian-ux', area: 'UX/UI', nombre: 'Guardián de UX/UI (07:15)', rutas: [], bitacora: 'content/ux/bitacora.md', horas: 30, arregla: 'guardian-ux' },
+  { id: 'seo', area: 'SEO/GEO', nombre: 'Analista SEO/GEO (10:00)', rutas: [], bitacora: 'content/seo/prioridades.md', horas: 30, arregla: 'analista-seo-geo' },
+  { id: 'analytics', area: 'Medición', nombre: 'Reporte de GA4 y Search Console (04:30)', rutas: ['content/analytics/latest.json'], horas: 30, arregla: 'workflow analytics-diario.yml (secretos GA_*)' },
+  { id: 'redes-datos', area: 'Redes', nombre: 'Informe de datos de redes (06:00)', rutas: ['content/social/datos/informe.md'], horas: 30, arregla: 'social-media-manager → redes-datos' },
+  { id: 'redes-cola', area: 'Redes', nombre: 'Rutina de redes (cola del día siguiente)', rutas: ['content/social/cola'], horas: 30, arregla: 'social-media-manager' },
+];
+
+/** Primera fecha que aparece en el primer encabezado "## " de una bitácora (dd/mm/aaaa o aaaa-mm-dd) → 'aaaa-mm-dd'. */
+export function fechaBitacora(texto = '') {
+  const h = texto.split('\n').find((l) => /^##\s/.test(l));
+  if (!h) return null;
+  const iso = /(\d{4})-(\d{2})-(\d{2})/.exec(h);
+  if (iso) return `${iso[1]}-${iso[2]}-${iso[3]}`;
+  const dmy = /(\d{1,2})\/(\d{1,2})\/(\d{4})/.exec(h);
+  return dmy ? `${dmy[3]}-${dmy[2].padStart(2, '0')}-${dmy[1].padStart(2, '0')}` : null;
+}
+
+const diasEntre = (a, b) => Math.round((Date.parse(`${b}T12:00:00Z`) - Date.parse(`${a}T12:00:00Z`)) / 864e5);
+
+/**
+ * Semáforo de una señal. `edadHoras`: horas desde el último commit en sus rutas (null = nunca o sin rutas).
+ * `fechaBit`: fecha de su bitácora; `hoy`: fecha de Buenos Aires.
+ */
+export function evaluarSenal(senal, { edadHoras = null, fechaBit = null, hoy }) {
+  const notas = [];
+  let estado = VERDE;
+  if (senal.rutas.length) {
+    if (edadHoras == null) {
+      estado = ROJO;
+      notas.push('nunca dejó rastro');
+    } else if (edadHoras > senal.horas) {
+      estado = ROJO;
+      notas.push(`sin correr hace ${Math.round(edadHoras)} h`);
+    }
+  }
+  if (senal.bitacora) {
+    const dias = fechaBit ? diasEntre(fechaBit, hoy) : null;
+    if (dias == null) {
+      estado = peor(estado, senal.rutas.length ? AMARILLO : ROJO);
+      notas.push('bitácora sin fecha');
+    } else if (dias > 1) {
+      // Sin rutas propias, la bitácora es la única prueba de que corrió.
+      estado = peor(estado, senal.rutas.length ? AMARILLO : ROJO);
+      notas.push(senal.rutas.length ? `corre, pero la bitácora quedó en ${fechaBit}` : `última corrida ${fechaBit}`);
+    }
+  }
+  return { id: senal.id, area: senal.area, nombre: senal.nombre, arregla: senal.arregla, estado, nota: notas.join(' · ') || 'al día' };
+}
+
+export const REDES = ['instagram', 'facebook', 'tiktok', 'youtube', 'threads'];
+
+/**
+ * Turnos de hoy que ya debían salir (con 20 min de margen) y en qué redes faltan.
+ * `turnos`: [{ fecha, hora, stem }]; `publicado(stem)` → objeto de content/social/publicado o null; `ahora`: 'HH:MM' de BA.
+ */
+export function evaluarTurnos(turnos, publicado, ahora) {
+  const [h, m] = ahora.split(':').map(Number);
+  const limite = h * 60 + m - 20;
+  const vencidos = turnos.filter((t) => {
+    const [th, tm] = t.hora.split(':').map(Number);
+    return th * 60 + tm <= limite;
+  });
+  const problemas = [];
+  for (const t of vencidos) {
+    const p = publicado(t.stem);
+    if (!p) {
+      problemas.push({ ...t, grave: true, falta: 'no salió en ninguna red' });
+      continue;
+    }
+    const conError = (k) => !p[k] || p[k].error;
+    const faltan = REDES.filter(conError);
+    if (faltan.length) problemas.push({ ...t, grave: faltan.length >= 3, falta: `falta en ${faltan.join(', ')}` });
+    // A horario: la primera red tiene que salir dentro de los 30 min del turno.
+    const salidas = REDES.map((k) => Date.parse(p[k]?.at ?? '')).filter(Number.isFinite);
+    if (t.fecha && salidas.length) {
+      const tarde = Math.round((Math.min(...salidas) - Date.parse(`${t.fecha}T${t.hora}:00-03:00`)) / 60e3);
+      if (tarde > 30) problemas.push({ ...t, grave: false, falta: `salió ${tarde} min tarde` });
+    }
+  }
+  const estado = problemas.some((x) => x.grave) ? ROJO : problemas.length ? AMARILLO : VERDE;
+  return { estado, vencidos: vencidos.length, problemas };
+}
+
+const pct = (a, b) => (b ? Math.round(((a - b) / b) * 100) : null);
+const flecha = (d) => (d == null ? '' : d > 0 ? ` (▲ ${d} %)` : d < 0 ? ` (▼ ${Math.abs(d)} %)` : ' (=)');
+
+/**
+ * Indicadores que el dueño pidió mirar siempre: sesiones, interacción (≈ 1 − rebote), permanencia, meta del mes y
+ * tráfico por fuente (Google, Bing, IAs, redes). `antes` = latest.json de hace 7 días (para la tendencia).
+ */
+export function kpis(latest, antes = null) {
+  if (!latest) return { estado: ROJO, filas: [], alertas: ['No hay content/analytics/latest.json: la medición está ciega.'] };
+  const l7 = latest.last7 ?? {};
+  const a7 = antes?.last7 ?? {};
+  const filas = [];
+  const alertas = [];
+  let rojo = false;
+  filas.push(['Sesiones (7 días)', `${l7.sessions ?? '—'}${flecha(pct(l7.sessions, a7.sessions))}`]);
+  filas.push(['Sesiones con interacción (7 días)', `${l7.engagedSessions ?? '—'}${flecha(pct(l7.engagedSessions, a7.engagedSessions))}`]);
+  if (l7.engagementRate != null) filas.push(['Tasa de interacción (1 − rebote)', `${Math.round(l7.engagementRate * 100)} %`]);
+  if (l7.averageSessionDuration != null) filas.push(['Permanencia promedio', `${Math.round(l7.averageSessionDuration)} s${flecha(pct(l7.averageSessionDuration, a7.averageSessionDuration))}`]);
+  const g = latest.goal;
+  if (g) {
+    filas.push(['Meta del mes', `${g.sessions} de ${g.target} (${g.pct} %) · ritmo 7 d ${g.pace7}/día · hace falta ${g.neededPerDay}/día`]);
+    if (!g.onTrack) alertas.push(`Meta del mes fuera de ritmo: proyección ${g.projection} contra ${g.target}.`);
+  }
+  const t = latest.traffic;
+  if (t?.last7) {
+    for (const f of FUENTES) {
+      const x = t.last7[f];
+      if (!x || (!x.sessions && !t.prev7?.[f]?.sessions)) continue;
+      const d = pct(x.sessions, t.prev7?.[f]?.sessions);
+      filas.push([`↳ ${NOMBRE_FUENTE[f]}`, `${x.sessions} sesiones${flecha(d)} · ${x.secondsPerSession} s · rebote ${x.bouncePct ?? '—'} %`]);
+      if (d != null && d <= -25 && (t.prev7[f].sessions ?? 0) >= 20) alertas.push(`${NOMBRE_FUENTE[f]} cayó ${Math.abs(d)} % contra la semana anterior.`);
+    }
+  } else alertas.push('Falta el tráfico por fuente (Google, Bing, IAs, redes): llega con el próximo reporte de GA4.');
+  const horas = latest.generatedAt ? (Date.now() - Date.parse(latest.generatedAt)) / 3600e3 : null;
+  if (horas != null && horas > 30) {
+    rojo = true;
+    alertas.push(`El reporte de GA4 tiene ${Math.round(horas)} h: la medición no está al día.`);
+  }
+  if (l7.engagementRate != null && l7.engagementRate < 0.6) alertas.push(`Interacción baja: ${Math.round(l7.engagementRate * 100)} % (meta ≥ 60 %).`);
+  if (!latest.searchConsole) alertas.push('Search Console no respondió: sin datos de búsquedas de Google.');
+  return { estado: rojo ? ROJO : alertas.length ? AMARILLO : VERDE, filas, alertas };
+}
+
+/** Problemas del recorrido de producción del robot guardián (content/guardian/latest.json). */
+export function evaluarGuardian(g) {
+  if (!g) return { estado: ROJO, nota: 'sin reporte del robot' };
+  const n = (k) => (Array.isArray(g[k]) ? g[k].length : 0);
+  const partes = [
+    ['páginas con problemas', n('pageProblems')],
+    ['links rotos', n('brokenLinks')],
+    ['imágenes rotas', n('brokenImages')],
+    ['fuentes caídas', n('deadSources')],
+    ['páginas lentas', n('slow')],
+  ].filter(([, c]) => c > 0);
+  const graves = n('brokenLinks') + n('brokenImages') + n('pageProblems');
+  return {
+    estado: graves > 0 ? ROJO : partes.length ? AMARILLO : VERDE,
+    nota: partes.length ? partes.map(([k, c]) => `${c} ${k}`).join(' · ') : `${g.pages ?? '?'} páginas sin problemas`,
+  };
+}
+
+/**
+ * Líneas "👤" de la última entrada de cada bitácora (del primer "## " al siguiente): lo que hoy necesita al dueño.
+ * Las entradas viejas ya las vio el parte de su día; las explicaciones de la convención (con comillas) no cuentan.
+ */
+export function pedidosAlDueno(textos) {
+  const out = [];
+  for (const [archivo, texto] of Object.entries(textos)) {
+    const lineas = texto.split('\n');
+    const desde = lineas.findIndex((l) => /^##\s/.test(l));
+    if (desde < 0) continue;
+    const hasta = lineas.findIndex((l, i) => i > desde && /^##\s/.test(l));
+    for (const l of lineas.slice(desde + 1, hasta < 0 ? undefined : hasta))
+      if (l.includes('👤') && !/["“]👤/.test(l)) out.push(`${l.replace(/^[\s>*-]+/, '').trim()} _(${archivo})_`);
+  }
+  return [...new Set(out)];
+}
+
+/** Arma content/orquestador/parte.md. */
+export function armarParte({ fecha, hora, senales, turnos, cobertura, feriados, guardian, kpi, produccion, pedidos, avisos = [] }) {
+  const general = peor(...senales.map((s) => s.estado), turnos.estado, cobertura.estado, guardian.estado, kpi.estado, produccion.estado);
+  const L = [
+    `# Parte del orquestador · ${fecha} ${hora} (Buenos Aires)`,
+    '',
+    '> Lo escribe `node scripts/orquestador.mjs`. Lo lee el orquestador (`.claude/agents/orquestador.md`), que despacha a',
+    '> cada responsable, verifica y le deja al dueño solo lo que necesita una charla o una decisión.',
+    '',
+    `**Estado general: ${general}**`,
+    '',
+    '## Redes (relojito)',
+    '',
+    `- ${turnos.estado} Turnos de hoy ya vencidos: ${turnos.vencidos}${turnos.problemas.length ? '' : ', todos salieron en las 5 redes'}.`,
+    ...turnos.problemas.map((p) => `  - ${p.hora} (\`publicado/${p.stem}.json\`): ${p.falta}`),
+    `- ${cobertura.estado} Cola de las próximas 24 h: ${cobertura.nota}`,
+    ...(feriados.length ? feriados.map((f) => `  - ${f}`) : []),
+    '',
+    '## Robots y agentes',
+    '',
+    '| | Quién | Área | Estado | Si falla, lo arregla |',
+    '|---|---|---|---|---|',
+    ...senales.map((s) => `| ${s.estado} | ${s.nombre} | ${s.area} | ${s.nota} | ${s.arregla} |`),
+    '',
+    '## Sitio en producción',
+    '',
+    `- ${produccion.estado} ${produccion.nota}`,
+    `- ${guardian.estado} Recorrido del robot guardián: ${guardian.nota}`,
+    '',
+    '## Números (medición)',
+    '',
+    `${kpi.estado} Últimos 7 días contra los 7 anteriores.`,
+    '',
+    '| Indicador | Valor |',
+    '|---|---|',
+    ...kpi.filas.map(([k, v]) => `| ${k} | ${v} |`),
+    ...(kpi.alertas.length ? ['', ...kpi.alertas.map((a) => `- ${AMARILLO} ${a}`)] : []),
+    '',
+    '## 👤 Para charlar con el dueño',
+    '',
+    ...(pedidos.length ? pedidos.map((p) => `- ${p}`) : ['- Nada pendiente que dependa del dueño.']),
+    ...(avisos.length ? ['', '## Avisos del parte', '', ...avisos.map((a) => `- ${a}`)] : []),
+    '',
+  ];
+  return { general, md: L.join('\n') };
+}

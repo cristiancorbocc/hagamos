@@ -1,0 +1,131 @@
+// Parte del orquestador (COO de Che, hagamos; dueño, 08/12/2026: "que todo sea un relojito y si falta algo me
+// dice a mí"). Junta en una sola página si cada robot y agente cumplió, si las publicaciones de hoy salieron en las
+// 5 redes, si la cola de las próximas 24 h está lista, la salud de producción y los números (rebote, permanencia,
+// Google, Bing, IAs, redes). Escribe content/orquestador/parte.md y parte.json. No arregla nada: eso lo hace el
+// agente orquestador (.claude/agents/orquestador.md) despachando a cada responsable.
+//
+//   node scripts/orquestador.mjs [--sin-red] [--estricto]   → --estricto sale con error si algo está en rojo
+import { execFileSync } from 'node:child_process';
+import { existsSync, mkdirSync, readFileSync, readdirSync, writeFileSync } from 'node:fs';
+import {
+  AMARILLO, ROJO, SENALES, VERDE, armarParte, evaluarGuardian, evaluarSenal, evaluarTurnos, fechaBitacora, kpis, pedidosAlDueno,
+} from './lib/orquestador.mjs';
+import { faltantes, reservasFeriados, MIN_RESERVAS_FERIADO } from './social/cobertura.mjs';
+import { SLOT_STEM, slotsFor } from './social/validate.mjs';
+
+const SITE = 'https://www.chehagamos.com';
+const SIN_RED = process.argv.includes('--sin-red');
+const now = Date.now();
+const ba = new Date(now - 3 * 3600e3).toISOString();
+const hoy = ba.slice(0, 10);
+const hora = ba.slice(11, 16);
+const avisos = [];
+
+const leerJson = (f) => {
+  try {
+    return JSON.parse(readFileSync(f, 'utf8'));
+  } catch {
+    return null;
+  }
+};
+const leerTexto = (f) => (existsSync(f) ? readFileSync(f, 'utf8') : '');
+const git = (...args) => execFileSync('git', args, { encoding: 'utf8', stdio: ['ignore', 'pipe', 'ignore'] }).trim();
+
+try {
+  if (git('rev-parse', '--is-shallow-repository') === 'true')
+    avisos.push(`${AMARILLO} El repo es una copia corta (shallow): las edades pueden salir falsas. Corré \`git fetch --unshallow\` y repetí.`);
+} catch {
+  avisos.push(`${AMARILLO} Sin git: no se pudo medir cuándo corrió cada agente.`);
+}
+
+/** Horas desde el último commit que tocó alguna de las rutas (null si nunca). */
+function edadHoras(rutas) {
+  if (!rutas.length) return null;
+  try {
+    const ts = Number(git('log', '-1', '--format=%ct', '--', ...rutas));
+    return ts ? (now - ts * 1000) / 3600e3 : null;
+  } catch {
+    return null;
+  }
+}
+
+// 1) Robots y agentes
+const edadDe = (s) => {
+  if (!s.todas) return edadHoras(s.rutas);
+  const edades = s.rutas.map((r) => edadHoras([r]));
+  return edades.some((e) => e == null) ? null : Math.max(...edades);
+};
+const senales = SENALES.map((s) =>
+  evaluarSenal(s, { edadHoras: edadDe(s), fechaBit: s.bitacora ? fechaBitacora(leerTexto(s.bitacora)) : null, hoy }),
+);
+
+// 2) Redes: lo que ya tenía que salir hoy y la cola de las próximas 24 h
+const turnosHoy = slotsFor(hoy).map((h) => ({ fecha: hoy, hora: h, stem: `${hoy}${SLOT_STEM[h] ?? ''}` }));
+const turnos = evaluarTurnos(turnosHoy, (stem) => leerJson(`content/social/publicado/${stem}.json`), hora);
+const leerCola = (stem) => leerJson(`content/social/cola/${stem}.json`);
+let cobertura;
+let feriados = [];
+try {
+  const falta = faltantes(now, { leer: leerCola });
+  cobertura = falta.length
+    ? { estado: falta.some((f) => Date.parse(`${f.fecha}T${f.hora}:00-03:00`) - now < 6 * 3600e3) ? ROJO : AMARILLO, nota: `faltan ${falta.length}: ${falta.map((f) => `${f.fecha} ${f.hora} (${f.problema})`).join('; ')}` }
+    : { estado: VERDE, nota: 'todos los turnos tienen pieza y validan.' };
+  feriados = reservasFeriados(now)
+    .filter((x) => x.fecha > hoy && x.sirven.length < MIN_RESERVAS_FERIADO)
+    .map((x) => `${AMARILLO} feriado ${x.fecha} (${x.nombre}): ${x.sirven.length} reservas validan, hacen falta ${MIN_RESERVAS_FERIADO}`);
+  if (feriados.length) cobertura.estado = cobertura.estado === VERDE ? AMARILLO : cobertura.estado;
+} catch (e) {
+  cobertura = { estado: ROJO, nota: `no se pudo revisar la cola (${e.message.slice(0, 120)})` };
+}
+
+// 3) Producción
+let produccion = { estado: VERDE, nota: 'sin revisar (--sin-red)' };
+if (!SIN_RED) {
+  const rutas = ['/', '/agenda', '/escapadas', '/blog', '/sitemap.xml', '/llms.txt'];
+  const malas = [];
+  let lenta = 0;
+  for (const r of rutas) {
+    const t0 = Date.now();
+    try {
+      const res = await fetch(`${SITE}${r}`, { redirect: 'follow', signal: AbortSignal.timeout(15000), headers: { 'user-agent': 'chehagamos-orquestador' } });
+      if (!res.ok) malas.push(`${r} → ${res.status}`);
+      lenta = Math.max(lenta, Date.now() - t0);
+    } catch (e) {
+      malas.push(`${r} → ${e.name === 'TimeoutError' ? 'no respondió en 15 s' : e.message}`);
+    }
+  }
+  produccion = malas.length
+    ? { estado: ROJO, nota: `www.chehagamos.com con problemas: ${malas.join(', ')}` }
+    : { estado: lenta > 3000 ? AMARILLO : VERDE, nota: `www.chehagamos.com responde (${rutas.length} páginas clave, la más lenta ${lenta} ms)` };
+}
+const guardian = evaluarGuardian(leerJson('content/guardian/latest.json'));
+
+// 4) Números: latest.json contra el de hace 7 días (o el más cercano anterior)
+const latest = leerJson('content/analytics/latest.json');
+let antes = null;
+if (existsSync('content/analytics/history')) {
+  const objetivo = new Date(Date.parse(`${hoy}T12:00:00Z`) - 7 * 864e5).toISOString().slice(0, 10);
+  const previo = readdirSync('content/analytics/history').filter((f) => f.endsWith('.json') && f.slice(0, 10) <= objetivo).sort().at(-1);
+  if (previo) antes = leerJson(`content/analytics/history/${previo}`);
+}
+const kpi = kpis(latest, antes);
+
+// 5) Lo que los agentes dejaron para el dueño
+const pedidos = pedidosAlDueno(
+  Object.fromEntries(
+    [...SENALES.map((s) => s.bitacora).filter(Boolean), 'content/social/equipo/pizarron.md', 'content/social/datos/informe.md']
+      .filter(existsSync)
+      .map((f) => [f, leerTexto(f)]),
+  ),
+);
+
+const { general, md } = armarParte({ fecha: hoy, hora, senales, turnos, cobertura, feriados, guardian, kpi, produccion, pedidos, avisos });
+mkdirSync('content/orquestador', { recursive: true });
+writeFileSync('content/orquestador/parte.md', md);
+writeFileSync(
+  'content/orquestador/parte.json',
+  `${JSON.stringify({ generadoEn: new Date(now).toISOString(), fecha: hoy, hora, general, senales, turnos, cobertura, feriados, guardian, produccion, kpi, pedidos, avisos }, null, 2)}\n`,
+);
+const rojos = senales.filter((s) => s.estado === ROJO).length + [turnos, cobertura, guardian, kpi, produccion].filter((x) => x.estado === ROJO).length;
+console.log(`Parte ${hoy} ${hora}: ${general} (${rojos} en rojo) → content/orquestador/parte.md`);
+if (rojos && process.argv.includes('--estricto')) process.exit(1);

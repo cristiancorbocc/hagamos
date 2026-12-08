@@ -1,5 +1,15 @@
 # DECISIONS — MVP local HAGAMOS (2026-11-10)
 
+## Orquestador: COO y guardián de la marca (08/12/2026, dueño)
+- Dueño: "es el Chief Operation Officer… que todo sea un relojito… y si falta algo me dice a mí, che, falta esto, y lo
+  charlamos". Un agente arriba de las tres áreas (`.claude/agents/orquestador.md`, `/orquestar`), dos corridas en la
+  nube (11:30 completa, 23:30 cierre de redes). No reemplaza a nadie: arma el parte (`scripts/orquestador.mjs`),
+  despacha a cada responsable, verifica con el mismo control, mira una cosa a fondo por día, empuja una mejora medible
+  y tiene veto de marca. Al dueño, máximo 3 pedidos por día y siempre con propuesta (`content/orquestador/pendientes-dueno.md`).
+- La medición separa Google, Bing, IAs, redes y directo (`traffic` en `content/analytics/latest.json`), con rebote y
+  permanencia por fuente, porque GA4 junta Google y Bing en "Organic Search" y las IAs en "Referral".
+- Todo agente o robot nuevo se suma a `SENALES` (`scripts/lib/orquestador.mjs`) para que el parte lo controle.
+
 ## Menú con Juegos y pie ordenado (08/12/2026, dueño + UX)
 - Dueño: "Juegos tiene que ser una sección y tiene que estar en la parte superior… capaz hay que agrupar" y "limpiá
   el footer". Menú (compu y celular): Inicio · Ideas · Agenda · Escapadas · Juegos · Mapa; Guardadas = ícono junto a

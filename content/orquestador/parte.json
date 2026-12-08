@@ -1,0 +1,172 @@
+{
+  "generadoEn": "2026-12-08T19:45:09.247Z",
+  "fecha": "2026-12-08",
+  "hora": "16:45",
+  "general": "🔴",
+  "senales": [
+    {
+      "id": "agenda-robot",
+      "area": "Contenido",
+      "nombre": "Robot de agenda + Quality Gate (03:30)",
+      "arregla": "guardian-sitio (workflow agenda-diaria.yml)",
+      "estado": "🔴",
+      "nota": "sin correr hace 103 h"
+    },
+    {
+      "id": "curador-agenda",
+      "area": "Contenido",
+      "nombre": "Curador de la agenda (01:00)",
+      "arregla": "curador-agenda",
+      "estado": "🟡",
+      "nota": "corre, pero la bitácora quedó en 2026-12-04"
+    },
+    {
+      "id": "curador-escapadas",
+      "area": "Contenido",
+      "nombre": "Curador de Escapadas (01:00)",
+      "arregla": "curador-escapadas",
+      "estado": "🟡",
+      "nota": "corre, pero la bitácora quedó en 2026-12-06"
+    },
+    {
+      "id": "mejora-diaria",
+      "area": "Producto",
+      "nombre": "Mejora diaria (09:00)",
+      "arregla": "rutina mejora diaria (/mejora-diaria)",
+      "estado": "🟢",
+      "nota": "al día"
+    },
+    {
+      "id": "guardian-robot",
+      "area": "Salud del sitio",
+      "nombre": "Robot guardián (06:00)",
+      "arregla": "guardian-sitio (workflow guardian.yml)",
+      "estado": "🟢",
+      "nota": "al día"
+    },
+    {
+      "id": "guardian-sitio",
+      "area": "Salud del sitio",
+      "nombre": "Agente guardián (06:30)",
+      "arregla": "guardian-sitio",
+      "estado": "🟢",
+      "nota": "al día"
+    },
+    {
+      "id": "ux-robot",
+      "area": "UX/UI",
+      "nombre": "Revisión visual y flujos del robot (06:00)",
+      "arregla": "guardian-ux (qa:visual y qa:flujos en guardian.yml)",
+      "estado": "🔴",
+      "nota": "nunca dejó rastro"
+    },
+    {
+      "id": "guardian-ux",
+      "area": "UX/UI",
+      "nombre": "Guardián de UX/UI (07:15)",
+      "arregla": "guardian-ux",
+      "estado": "🟢",
+      "nota": "al día"
+    },
+    {
+      "id": "seo",
+      "area": "SEO/GEO",
+      "nombre": "Analista SEO/GEO (10:00)",
+      "arregla": "analista-seo-geo",
+      "estado": "🟢",
+      "nota": "al día"
+    },
+    {
+      "id": "analytics",
+      "area": "Medición",
+      "nombre": "Reporte de GA4 y Search Console (04:30)",
+      "arregla": "workflow analytics-diario.yml (secretos GA_*)",
+      "estado": "🟢",
+      "nota": "al día"
+    },
+    {
+      "id": "redes-datos",
+      "area": "Redes",
+      "nombre": "Informe de datos de redes (06:00)",
+      "arregla": "social-media-manager → redes-datos",
+      "estado": "🔴",
+      "nota": "sin correr hace 35 h"
+    },
+    {
+      "id": "redes-cola",
+      "area": "Redes",
+      "nombre": "Rutina de redes (cola del día siguiente)",
+      "arregla": "social-media-manager",
+      "estado": "🟢",
+      "nota": "al día"
+    }
+  ],
+  "turnos": {
+    "estado": "🔴",
+    "vencidos": 4,
+    "problemas": [
+      {
+        "fecha": "2026-12-08",
+        "hora": "10:30",
+        "stem": "2026-12-08-5",
+        "grave": false,
+        "falta": "falta en threads"
+      },
+      {
+        "fecha": "2026-12-08",
+        "hora": "15:30",
+        "stem": "2026-12-08-6",
+        "grave": true,
+        "falta": "no salió en ninguna red"
+      }
+    ]
+  },
+  "cobertura": {
+    "estado": "🟢",
+    "nota": "todos los turnos tienen pieza y validan."
+  },
+  "feriados": [],
+  "guardian": {
+    "estado": "🟡",
+    "nota": "1 fuentes caídas"
+  },
+  "produccion": {
+    "estado": "🟢",
+    "nota": "www.chehagamos.com responde (6 páginas clave, la más lenta 1272 ms)"
+  },
+  "kpi": {
+    "estado": "🟡",
+    "filas": [
+      [
+        "Sesiones (7 días)",
+        "540"
+      ],
+      [
+        "Sesiones con interacción (7 días)",
+        "—"
+      ],
+      [
+        "Tasa de interacción (1 − rebote)",
+        "95 %"
+      ],
+      [
+        "Permanencia promedio",
+        "89 s"
+      ],
+      [
+        "Meta del mes",
+        "548 de 100000 (0.5 %) · ritmo 7 d 78/día · hace falta 4144/día"
+      ]
+    ],
+    "alertas": [
+      "Meta del mes fuera de ritmo: proyección 2420 contra 100000.",
+      "Falta el tráfico por fuente (Google, Bing, IAs, redes): llega con el próximo reporte de GA4."
+    ]
+  },
+  "pedidos": [
+    "No abrieron:** entradas.cckonex.org (fichas 403), atrapalo.com (pide JavaScript, error), lastrastienda.com, teatroflores.com.ar, cck.gob.ar, teatrosanmartin.com.ar, hipodromodepalermo.bet.ar (no resuelven DNS en la nube), estadioobras.com.ar y feriademataderos.com.ar (503), buenosaires.gob.ar/navidad-en-la-ciudad (404), linda.buenosaires.gob.ar/eventos/<slug> (los slugs adivinados dan 404). 👤 Para el dueño: habilitar en el entorno de la nube los dominios lastrastienda.com, teatroflores.com.ar, hipodromodepalermo.bet.ar y cck.gob.ar (docs/AGENTES.md). _(content/agenda/bitacora.md)_",
+    "👤 Para el dueño: el importador de agenda lleva 4 días frenado por el control de ortografía de los textos de redes. Conviene que `check-ortografia.mjs` no frene por /redes/p/textos (o que redes sume sus palabras antes de publicar). _(content/guardian/bitacora.md)_",
+    "👤 Para el dueño: el robot de las 6:00 sigue sin dejar `visual.json`; conviene revisar ese workflow. _(content/ux/bitacora.md)_"
+  ],
+  "avisos": []
+}

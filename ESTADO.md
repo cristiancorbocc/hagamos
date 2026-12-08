@@ -24,6 +24,7 @@ Horas de Buenos Aires (UTC−3).
 | 09:00 | Mejora diaria: lugares (todas las categorías, todos los barrios), fotos, revisión de diseño UX/UI, blog, 3 propuestas | Rutina nube `trig_01N918exM2aYCrsZiMxYGNNM` | `DECISIONS.md`, `context/product-roadmap-log.md` |
 | 10:00 diario | Analista SEO/GEO: auditoría técnica (`check-seo.mjs --reporte`), quick wins, `/planes`, GEO; mejora y publica solo | Rutina nube `trig_0198rWHC3DmnDLxdpXJL9WSo` | `content/seo/prioridades.md`, `content/seo/auditoria.md` |
 | Cada build (mín. 03:30 diario) | Landings `/planes/<barrio>-<intención>` (4+ planes), fecha real en hoy/finde/gratis, `llms.txt`, sitemap | `agenda-diaria.yml` (publica aunque no haya cambios) | `dist/` |
+| 11:30 y 23:30 | **Orquestador / COO**: parte con semáforo (`scripts/orquestador.mjs`), despacha y verifica, control de calidad del día, una mejora medible, 👤 para el dueño | Rutinas nube (ver `docs/AGENTES.md`) | `content/orquestador/` |
 | 10:30 | Avisar a buscadores (IndexNow) | Actions `buscadores.yml` | — |
 | 08:00, 10:30, 12:30, 15:30, 17:30, 18:30, 20:30, 22:00 | Publicar en IG, FB, TikTok, YouTube y Threads (Threads: texto + link, solo la pieza de su turno) | Actions `redes.yml` (cron + Worker `infra/reloj-redes`) | `content/social/publicado/`, `datos/` |
 | Lunes 18:00 | Segunda pasada de la agenda (Turismo BA publica su semana tarde) | Actions `agenda-diaria.yml` | `content/events.json` |
@@ -32,6 +33,13 @@ Horas de Buenos Aires (UTC−3).
 
 ## Cambios recientes (lo último arriba)
 
+- 08/12 (dueño): **orquestador / COO y guardián de la marca** (`.claude/agents/orquestador.md`, `/orquestar`): coordina
+  a todos los agentes y robots, despacha cada problema a su responsable y verifica, mira una cosa a fondo por día, empuja
+  una mejora medible (`content/orquestador/mejoras.md`) y le deja al dueño máximo 3 "👤 Che, falta X" con propuesta
+  (`pendientes-dueno.md`). Parte: `node scripts/orquestador.mjs` → `content/orquestador/parte.md`. GA4 suma `traffic`:
+  Google, Bing, IAs, redes y directo, 7 días contra los 7 anteriores, con rebote y permanencia. Primer parte (08/12
+  16:23): 🔴 importador de agenda sin publicar desde el 04/12, turno de redes de las 15:30 sin salir (ya arreglado, abajo), 12:30
+  salió 3 h tarde, informe de datos de redes de 34 h, `visual.json` sin generarse, curadores sin bitácora desde el 04 y 06/12.
 - 08/12 (dueño: "¿por qué no salió lo de las 15:30?"): **el turno de las 15:30 no salió en ninguna red**. Las 5
   piezas escritas a mano para el feriado (15:30, 17:30, 18:30, 20:30, 22:00) se subieron sin placas (faltó
   `render.mjs`); el video de las 15:30 no se pudo armar y, como ese paso cortaba todo el turno, no se publicó nada
@@ -63,23 +71,9 @@ Horas de Buenos Aires (UTC−3).
 - 08/12 (mejora diaria): revisión rotativa lote 2 (10 lugares con `verified` 08/12), +4 bares notables con foto real (279 lugares), propuestas #13 a #15 esperando "Aprobado"; detalle en `DECISIONS.md`.
 - 08/12: **SEO/GEO de las páginas nuevas** (`/hoy/<barrio>` con la fecha en el título, `/ideas/en-casa` por público con cantidad, `/ideas/equipos` con tabla "de un vistazo") y **textos enteros en todo el sitio**: ~560 descripciones y 16 títulos cortados a mitad de palabra → corte en frase o palabra entera (`clip`, `escapadaSeoTitles`); `npm run seo` avisa los cortados. Detalle en `docs/SEO_GEO.md`.
 - 08/12 (SEO diario 10:00): test `/que-plan-va-con-vos` con texto de los 7 resultados (cortas: 0); títulos de Hormiga Negra y Peñón del Águila; pendiente: 262 descripciones cortadas de la agenda, Navidad en inglés, medir quick wins desde el 20/12.
-- 08/12: **Juegos porteños LANZADOS** (`context/juegos-reglas.md`, DECISIONS): `/juegos` indexable, en el sitemap, como
-  sección propia del menú (Inicio · Ideas · Agenda · Escapadas · Juegos · Mapa; Guardadas = ícono; pie en 3
-  columnas) y en la portada (primera baldosa de "Explorá Buenos Aires"), con tarjeta de Famoso por barrio (etiqueta **Beta**, dueño 08/12) + "Próximamente"; el juego abre con el video de cómo se juega
-  (`public/juegos/`). Código `src/juegos/`. Armado (equipos, 2/3/4
-  preguntas, reloj), pausa solo entre rondas, "¿Quién soy?" **en papel** todos a la vez (nadie escribe en pantalla),
-  final con **apuesta hasta lo ganado** dada vuelta a la cuenta de 3, pantalla siempre encendida. **147 famosos**
-  tras el doble chequeo en Wikipedia es/en/pt (salen 3; 32 barrios con 2 fuentes, 27 con 1; `context/famosos-150.md`).
-  **Dinámico** (dueño 08/12): cada partida usa primero los famosos que no salieron en ese navegador
-  (`hagamos:juego:famoso:vistos`) y sortea las pistas de "¿Quién soy?" y la final.
-  QA para salir (08/12): `JUEGOS_QA=todas npx vitest run src/juegos src/pages/juegos` = 8.100 sorteos (27
-  combinaciones × 300 semillas, cada uno con sus 6 reemplazos por corte), 40 partidas seguidas por configuración, pistas
-  de los 147 y robot de 135 partidas que controla marcador, relojes, podio y errores de React; más 9 partidas completas
-  en navegador real (2/3/4 equipos × 30/60/90 s), celular, tablet y oscuro. Arreglado: rebote no resaltaba al equipo,
-  toques perdidos antes de que cargue, desempate sin tests.
-  cama musical tipo juego hecha con MusicGen local).
-  👤 Pendiente: segundo juego (sin registro) y desde el tercero con registro (decidir cuentas); año con botones, modo
-  tele y presentador (`context/juegos-interaccion.md`); reemplazos de los 3 famosos que salieron. Caricaturas: v2.
+- 08/12: **Juegos porteños LANZADOS** (`/juegos`, sección del menú; código `src/juegos/`; detalle y QA en `DECISIONS.md`
+  y `context/juegos-reglas.md`): 147 famosos con doble chequeo, partidas dinámicas, etiqueta **Beta** en la tarjeta (dueño 08/12), video de cómo se juega.
+  👤 Pendiente: segundo juego (sin registro) y desde el tercero con registro (decidir cuentas); modo tele y presentador.
 - 08/12: **Ideas** con foto en toda tarjeta (4 bancos `ref-casa-*`, 56 fotos de Commons miradas; equipos con la foto
   del lugar), subsecciones **A tu medida · Planes caseros · Planes empresariales · Planes familiares · ¿Qué plan va
   con vos?** con pestañas también en resultados, test con barra de progreso, guías con dos llamados ("Chusmeá más
@@ -152,6 +146,7 @@ Horas de Buenos Aires (UTC−3).
 
 ## Próximos pasos
 
+0. El orquestador atiende los rojos de su primer parte (agenda frenada, turno 15:30, informe de redes, `visual.json`).
 1. 09/12 en adelante: en GA, `blog_cta` (arriba contra final) y el test (cuántos llegan al resultado) con la medición
    ya limpia; comparar las sesiones desde Argentina contra la semana anterior.
 2. SEO: páginas de Navidad, Año Nuevo y findes de enero listas con días de anticipación (lo que hoy trae Google).
