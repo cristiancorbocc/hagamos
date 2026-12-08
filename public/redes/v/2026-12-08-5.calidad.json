@@ -1,0 +1,19 @@
+{
+  "guion": "bb3bc59084db82a9",
+  "version": "v2-crf18",
+  "width": 1080,
+  "height": 1920,
+  "bitrate": 410765,
+  "seconds": 19.1,
+  "music": "neosoul-urbano-reels-88",
+  "voz": "es-AR-ElenaNeural",
+  "motorVoz": "edge",
+  "vozLocutor": "elena",
+  "vozCierre": "innovar",
+  "vozPerfil": "entusiasta",
+  "sfx": true,
+  "portada": 0.2,
+  "at": "2026-12-08T20:34:29.712Z",
+  "ok": true,
+  "problems": []
+}

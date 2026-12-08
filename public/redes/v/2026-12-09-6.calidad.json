@@ -3,9 +3,9 @@
   "version": "v2-crf18",
   "width": 1080,
   "height": 1920,
-  "bitrate": 295484,
+  "bitrate": 295421,
   "seconds": 24.2,
-  "music": "happy-happy-game-show",
+  "music": "neosoul-urbano-reels-88",
   "voz": "es-AR-ElenaNeural",
   "motorVoz": "edge",
   "vozLocutor": "elena",
@@ -13,7 +13,7 @@
   "vozPerfil": "aprobada",
   "sfx": true,
   "portada": 0.2,
-  "at": "2026-12-08T20:08:19.805Z",
+  "at": "2026-12-08T20:34:54.911Z",
   "ok": true,
   "problems": []
 }

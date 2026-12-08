@@ -3,9 +3,9 @@
   "version": "v2-crf18",
   "width": 1080,
   "height": 1920,
-  "bitrate": 606047,
-  "seconds": 6.9,
-  "music": "pinball-spring",
+  "bitrate": 299395,
+  "seconds": 21.8,
+  "music": "neosoul-urbano-reels-88",
   "voz": "chatterbox",
   "motorVoz": "chatterbox",
   "vozLocutor": "chatterbox",
@@ -13,8 +13,7 @@
   "vozPerfil": "aprobada",
   "sfx": true,
   "portada": 0.2,
-  "at": "2026-12-08T20:08:26.399Z",
-  "vozCortada": true,
+  "at": "2026-12-08T20:35:13.027Z",
   "ok": true,
   "problems": []
 }
