@@ -31,7 +31,7 @@
 
 ## Sitio en producción
 
-- 🟢 www.chehagamos.com responde (6 páginas clave, la más lenta 1272 ms)
+- 🟢 www.chehagamos.com responde (6 páginas clave, la más lenta 492 ms)
 - 🟡 Recorrido del robot guardián: 1 fuentes caídas
 
 ## Números (medición)

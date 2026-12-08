@@ -1,5 +1,5 @@
 {
-  "generadoEn": "2026-12-08T19:45:09.247Z",
+  "generadoEn": "2026-12-08T19:45:55.287Z",
   "fecha": "2026-12-08",
   "hora": "16:45",
   "general": "🔴",
@@ -132,7 +132,7 @@
   },
   "produccion": {
     "estado": "🟢",
-    "nota": "www.chehagamos.com responde (6 páginas clave, la más lenta 1272 ms)"
+    "nota": "www.chehagamos.com responde (6 páginas clave, la más lenta 492 ms)"
   },
   "kpi": {
     "estado": "🟡",
