@@ -1,10 +1,10 @@
 {
-  "fetchedAt": "2026-12-08T20:44:04.190Z",
+  "fetchedAt": "2026-12-08T21:31:57.297Z",
   "account": {
     "viewCount": "6687",
     "subscriberCount": "7",
     "hiddenSubscriberCount": false,
-    "videoCount": "33"
+    "videoCount": "32"
   },
   "videos": [
     {
@@ -23,18 +23,7 @@
       "title": "Podio de parques de Buenos Aires para tirarse en el pasto #Shorts",
       "publishedAt": "2026-12-08T20:34:25Z",
       "privacy": "public",
-      "viewCount": "2",
-      "likeCount": "0",
-      "dislikeCount": "0",
-      "favoriteCount": "0",
-      "commentCount": "0"
-    },
-    {
-      "id": "BaL24Ls9tVY",
-      "title": "Podio de parques de Buenos Aires para tirarse en el pasto #Shorts",
-      "publishedAt": "2026-12-08T20:00:18Z",
-      "privacy": "public",
-      "viewCount": "5",
+      "viewCount": "6",
       "likeCount": "0",
       "dislikeCount": "0",
       "favoriteCount": "0",
@@ -223,6 +212,17 @@
       "privacy": "public",
       "viewCount": "307",
       "likeCount": "0",
+      "dislikeCount": "0",
+      "favoriteCount": "0",
+      "commentCount": "0"
+    },
+    {
+      "id": "1IAtl3G-3Hc",
+      "title": "Qué hacer gratis el finde largo de diciembre en Buenos Aires #Shorts",
+      "publishedAt": "2026-12-05T11:31:10Z",
+      "privacy": "public",
+      "viewCount": "179",
+      "likeCount": "1",
       "dislikeCount": "0",
       "favoriteCount": "0",
       "commentCount": "0"
