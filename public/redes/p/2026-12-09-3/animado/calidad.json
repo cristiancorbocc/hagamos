@@ -1,9 +1,9 @@
 {
   "fotos": [
     {
-      "photo": "/lugares/museo-evita.webp",
-      "source": "2256×1504",
-      "upscale": 0.48,
+      "photo": "/lugares/prohibido-no-tocar.webp",
+      "source": "1200×800",
+      "upscale": 0.9,
       "mode": "enmarcada"
     }
   ],

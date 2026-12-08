@@ -1,0 +1,146 @@
+{
+  "date": "2026-12-09",
+  "publishAt": "08:00",
+  "pillar": "Plan para hoy",
+  "estilo": "foto",
+  "link": "https://www.chehagamos.com/lugares/tipo/museos",
+  "barrio": "Recoleta",
+  "formatoEditorial": "duelo",
+  "motor": {
+    "modo": "explotacion"
+  },
+  "sources": [
+    "src/places/places.ts#bellas-artes",
+    "src/places/details.ts#bellas-artes",
+    "src/places/places.ts#prohibido-no-tocar",
+    "src/places/details.ts#prohibido-no-tocar"
+  ],
+  "contexto": {
+    "dia_semana": "miércoles",
+    "franja": "mañana",
+    "es_feriado": false,
+    "vispera_feriado": false,
+    "finde_largo": false,
+    "finde_xl": false,
+    "dias_libres_restantes": 0,
+    "after_office_ok": true,
+    "clima_caba": null,
+    "mood_calendario": "semana",
+    "angulo": "Día hábil: planes cortos después del trabajo (after office desde las 18) o algo distinto para cortar la semana.",
+    "serie": "radar-de-barrio"
+  },
+  "portada": {
+    "familia": "C",
+    "variante": "contraste-noche"
+  },
+  "experimento": {
+    "hipotesis": "Un duelo entre dos museos de Recoleta con público distinto (arte para grandes, ciencia para jugar) se comenta más que un duelo entre dos parecidos.",
+    "cambio": "Duelo Bellas Artes contra Prohibido No Tocar con gancho de contraste (mirar o tocar), a las 08:00"
+  },
+  "slides": [
+    {
+      "kind": "cover",
+      "title": "¿Mirar o tocar? Dos museos de Recoleta",
+      "subtitle": "Bellas Artes o Prohibido No Tocar",
+      "photo": "/lugares/prohibido-no-tocar.webp",
+      "credit": "Foto: Gobierno de la Ciudad de Buenos Aires / Wikimedia Commons (CC BY 2.0)"
+    },
+    {
+      "kind": "closing",
+      "title": "Comentá A o B",
+      "subtitle": "Todos los museos en chehagamos.com"
+    }
+  ],
+  "remotion": {
+    "plantilla": "versus",
+    "formato": "duelo",
+    "look": {
+      "paleta": "naranja",
+      "titulo": "sticker",
+      "transicion": "barrido"
+    },
+    "gancho": {
+      "etiqueta": "¿Mirar o tocar?",
+      "lineas": [
+        "¿Mirar o tocar?",
+        "Dos museos en Recoleta"
+      ],
+      "remate": []
+    },
+    "paradas": [
+      {
+        "antes": "Goya, Rembrandt, Monet y Van Gogh:",
+        "nombre": "Bellas Artes",
+        "barrio": "Recoleta",
+        "lugar": "bellas-artes",
+        "fotos": [
+          {
+            "id": "bellas-artes",
+            "foco": "50% 50%"
+          }
+        ]
+      },
+      {
+        "antes": "Ciencia para tocar y probar:",
+        "nombre": "Prohibido No Tocar",
+        "barrio": "Recoleta",
+        "lugar": "prohibido-no-tocar",
+        "fotos": [
+          {
+            "id": "prohibido-no-tocar",
+            "foco": "50% 50%"
+          }
+        ]
+      }
+    ],
+    "duelo": {
+      "pregunta": "¿A o B?"
+    },
+    "cierre": {
+      "lineas": [
+        "Comentá",
+        "tu elegido"
+      ],
+      "sitio": "chehagamos.com"
+    }
+  },
+  "instagram": {
+    "format": "reel",
+    "caption": "¿Mirar o tocar? Dos museos de Recoleta para elegir.\n\nBellas Artes: la colección de arte más importante del país, de Goya y Rembrandt a Monet y Van Gogh\nProhibido No Tocar: ciencia interactiva dentro del Centro Cultural Recoleta, para experimentar con fuerzas, luz y sonido\n\nConfirmá días y horarios en la fuente. Contanos cuál elegís.\n\nTodos los museos en chehagamos.com (link en la bio).\n\n#buenosaires #recoleta #museos #quehacerenbuenosaires",
+    "alt": [
+      "Museo Prohibido No Tocar, con el título: mirar o tocar, dos museos de Recoleta.",
+      "Cierre: comentá A o B. Todos los museos en chehagamos.com."
+    ]
+  },
+  "tiktok": {
+    "format": "video",
+    "title": "Bellas Artes o Prohibido No Tocar: 2 museos de Recoleta",
+    "caption": "¿Mirar o tocar? Bellas Artes o Prohibido No Tocar, los dos en Recoleta. Contanos cuál elegís. Más en chehagamos.com #buenosaires #recoleta #museos"
+  },
+  "youtube": {
+    "title": "Bellas Artes o Prohibido No Tocar: 2 museos de Recoleta #Shorts",
+    "description": "Dos museos de Recoleta para elegir: el Museo Nacional de Bellas Artes y Prohibido No Tocar, de ciencia interactiva. Todos los museos: https://www.chehagamos.com/lugares/tipo/museos\n\n#buenosaires #recoleta #museos"
+  },
+  "facebook": {
+    "text": "¿Mirar o tocar? Dos museos de Recoleta: Bellas Artes, con la colección de arte más importante del país, o Prohibido No Tocar, de ciencia interactiva. Confirmá días y horarios en la fuente. Todos los museos: https://www.chehagamos.com/lugares/tipo/museos"
+  },
+  "voz": {
+    "quien": "elena",
+    "duo": true,
+    "cierre": "sin-vueltas",
+    "perfil": "aprobada",
+    "bloques": [
+      "¿Mirar o tocar? Dos museos en Recoleta.",
+      "*Bellas Artes* guarda a Goya, Rembrandt y Van Gogh.",
+      "*Prohibido No Tocar*: probá luz y sonido como en un laboratorio.",
+      "¿Cuál elegís? Dejá tu letra."
+    ]
+  },
+  "hilo": {
+    "serie": "radar-de-barrio",
+    "nombre": "Radar de Barrio",
+    "posicion": 1,
+    "total": 5,
+    "rol": "abre"
+  }
+}
