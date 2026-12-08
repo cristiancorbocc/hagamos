@@ -1,5 +1,14 @@
 # DECISIONS — MVP local HAGAMOS (2026-11-10)
 
+## Analytics solo con personas (08/12/2026, dueño: "hacé los 3")
+
+- Auditoría con datos de la API: de 541 sesiones en 28 días, 160 eran personas (30 %); de "facebook", 3 de ~130.
+  Detalle y pasos de GA para el dueño: `docs/AUDITORIA_ANALYTICS.md`.
+- GA y el píxel se cargan con el primer toque, clic, rueda o tecla: los robots que abren y se van no cuentan.
+- `?equipo=1` marca un navegador como del equipo (traffic_type=internal + sin píxel); `?equipo=0` lo desmarca.
+- `ga-report.mjs` y la meta cuentan solo `www.chehagamos.com` sin pantallas ni ciudades de robots; `bruto28` queda
+  para comparar y `engagedSessions` es el número principal.
+
 ## Redes: 12 formatos y vigencia de 7 días (08/12/2026, dueño)
 
 - Variedad: "entre 10 y 12 variantes", sin perder la línea. 6 formatos nuevos con plantillas existentes; tope de 2

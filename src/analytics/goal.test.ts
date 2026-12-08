@@ -18,5 +18,11 @@ describe('meta de visitas del mes', () => {
     expect(g.projection).toBe(100 + 50 * 29);
     expect(g.onTrack).toBe(false);
     expect(Object.keys(g.byChannel)[0]).toBe('Organic Social');
+    expect(g.engagedSessions).toBe(0);
+  });
+
+  it('lleva también las sesiones con interacción (el número de verdad)', () => {
+    const g = pacing([{ date: '20261207', sessionDefaultChannelGroup: 'Direct', sessions: 10, engagedSessions: 7 }], '2026-12-08');
+    expect(g.engagedSessions).toBe(7);
   });
 });

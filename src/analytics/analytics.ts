@@ -8,6 +8,8 @@ import { metaConversion, metaPageview, type Conversion } from './meta';
 
 export type Consent = 'granted' | 'denied';
 export const CONSENT_KEY = 'hagamos:medicion';
+/** Dispositivos del equipo (dueño, 08/12/2026): sus visitas van marcadas como tráfico interno y GA las descarta. */
+export const EQUIPO_KEY = 'hagamos:equipo';
 
 export const analyticsEnabled = () => GA_MEASUREMENT_ID.trim() !== '';
 
@@ -57,13 +59,32 @@ export function saveConsent(store: Pick<Storage, 'setItem'> | null, consent: Con
   }
 }
 
+/**
+ * ¿Este navegador es del equipo? Abrir una vez el sitio con ?equipo=1 lo marca para siempre; ?equipo=0 lo desmarca.
+ * Marcado: GA recibe traffic_type=internal (lo descarta el filtro "Internal Traffic" de la propiedad, aunque cambie la
+ * IP) y el píxel de Meta no se carga. Así no cuentan las visitas del dueño ni las revisiones de Claude en producción.
+ */
+export function esEquipo(
+  loc: Pick<Location, 'search'> | undefined = typeof location === 'undefined' ? undefined : location,
+  store: Pick<Storage, 'getItem' | 'setItem' | 'removeItem'> | null = null,
+): boolean {
+  try {
+    const pedido = new URLSearchParams(loc?.search ?? '').get('equipo');
+    if (pedido === '1') store?.setItem(EQUIPO_KEY, '1');
+    if (pedido === '0') store?.removeItem(EQUIPO_KEY);
+    return pedido === '1' || (pedido !== '0' && store?.getItem(EQUIPO_KEY) === '1');
+  } catch {
+    return false;
+  }
+}
+
 /** Espacio Económico Europeo, Reino Unido y Suiza: ahí la medición va sin cookies. */
 export const STRICT_REGIONS = ['AT', 'BE', 'BG', 'HR', 'CY', 'CZ', 'DK', 'EE', 'FI', 'FR', 'DE', 'GR', 'HU', 'IE', 'IT', 'LV', 'LT', 'LU', 'MT', 'NL', 'PL', 'PT', 'RO', 'SK', 'SI', 'ES', 'SE', 'IS', 'LI', 'NO', 'GB', 'CH'];
 
 let loaded = false;
 
 /** Carga gtag.js una sola vez. Las páginas se mandan a mano (es una app de una sola página). */
-export function loadAnalytics(id = GA_MEASUREMENT_ID, w: Window & AnalyticsWindow = window as Window & AnalyticsWindow): boolean {
+export function loadAnalytics(id = GA_MEASUREMENT_ID, w: Window & AnalyticsWindow = window as Window & AnalyticsWindow, opciones: { equipo?: boolean } = {}): boolean {
   if (loaded || !id || typeof document === 'undefined') return false;
   loaded = true;
   w.dataLayer = w.dataLayer ?? [];
@@ -81,8 +102,15 @@ export function loadAnalytics(id = GA_MEASUREMENT_ID, w: Window & AnalyticsWindo
   // La primera página la manda el propio `config` (08/12/2026): GA la mandaba igual aunque dijera send_page_view:false
   // y cada entrada contaba doble. Va con la URL de entrada (utm, fbclid: así sabe de qué red vino), sin la búsqueda.
   const entrada = urlSinBusqueda(w.location);
-  gtag('config', id, { ...(entrada ? { page_location: entrada } : {}), allow_google_signals: false, allow_ad_personalization_signals: false });
-  firstSent = false;
+  gtag('config', id, {
+    ...(entrada ? { page_location: entrada } : {}),
+    ...(opciones.equipo ? { traffic_type: 'internal' } : {}),
+    allow_google_signals: false,
+    allow_ad_personalization_signals: false,
+  });
+  // La página que contó el config (la que está abierta al cargar, que puede no ser la de llegada si GA esperó al
+  // primer toque). '*' = sin ubicación conocida: se saltea el primer aviso, sea cual sea.
+  paginaDelConfig = w.location?.pathname ?? '*';
   const script = document.createElement('script');
   script.async = true;
   script.src = `https://www.googletagmanager.com/gtag/js?id=${encodeURIComponent(id)}`;
@@ -96,6 +124,7 @@ export function urlSinBusqueda(loc: Pick<Location, 'href'> | undefined): string 
   try {
     const u = new URL(loc.href);
     u.searchParams.delete('q');
+    u.searchParams.delete('equipo');
     u.hash = '';
     return u.toString();
   } catch {
@@ -103,8 +132,8 @@ export function urlSinBusqueda(loc: Pick<Location, 'href'> | undefined): string 
   }
 }
 
-/** ¿Ya se contó la página de entrada? La cuenta el `config` de GA; acá se saltea para no contarla dos veces. */
-let firstSent = false;
+/** La página que ya contó el `config` de GA (null = ya se consumió): acá se saltea para no contarla dos veces. */
+let paginaDelConfig: string | null = null;
 
 /**
  * Una página vista. Solo la ruta, sin la búsqueda (?q=) para no mandar lo que la persona escribió. La de entrada ya
@@ -112,8 +141,9 @@ let firstSent = false;
  */
 export function trackPageview(path: string, title: string, w: AnalyticsWindow = window as AnalyticsWindow): void {
   if (!loaded || !w.gtag) return;
-  if (firstSent) w.gtag('event', 'page_view', { page_path: path, page_title: title, page_location: `${window.location.origin}${path}` });
-  firstSent = true;
+  const yaContada = paginaDelConfig !== null && (paginaDelConfig === '*' || paginaDelConfig === path);
+  paginaDelConfig = null;
+  if (!yaContada) w.gtag('event', 'page_view', { page_path: path, page_title: title, page_location: `${window.location.origin}${path}` });
   metaPageview();
 }
 
@@ -205,5 +235,5 @@ export function installClickTracking(doc: Document = document): void {
 /** Para tests. */
 export function resetAnalyticsForTests(): void {
   loaded = false;
-  firstSent = false;
+  paginaDelConfig = null;
 }

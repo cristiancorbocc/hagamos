@@ -1,6 +1,6 @@
 import { fireEvent, render, screen } from '@testing-library/react';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
-import { CONSENT_KEY, esVisitaReal, loadAnalytics, readConsent, resetAnalyticsForTests, saveConsent, trackPageview, urlSinBusqueda } from './analytics';
+import { CONSENT_KEY, EQUIPO_KEY, esEquipo, esVisitaReal, loadAnalytics, readConsent, resetAnalyticsForTests, saveConsent, trackPageview, urlSinBusqueda } from './analytics';
 
 const store = () => {
   const m = new Map<string, string>();
@@ -59,7 +59,7 @@ describe('medición con permiso', () => {
     expect(document.head.querySelector('script[src*="googletagmanager"]')).toBeNull();
   });
 
-  it('con ID: carga GA sola, sin aviso en pantalla', async () => {
+  it('con ID: carga GA con el primer toque de la persona, sin aviso en pantalla', async () => {
     vi.doMock('../config/site', async (orig) => ({ ...(await orig<object>()), GA_MEASUREMENT_ID: 'G-TEST123' }));
     // jsdom corre en localhost: se simula la visita de una persona en www.chehagamos.com.
     vi.stubGlobal('location', { ...window.location, hostname: 'www.chehagamos.com', reload: () => {} });
@@ -72,6 +72,9 @@ describe('medición con permiso', () => {
     );
     expect(container).toBeEmptyDOMElement();
     expect(screen.queryByRole('button', { name: 'Dale' })).not.toBeInTheDocument();
+    // Un robot que abre la página y no toca nada no se mide (lectores de links de Meta, Lighthouse).
+    expect(document.head.querySelector('script[src*="googletagmanager"]')).toBeNull();
+    fireEvent.pointerDown(window);
     expect(document.head.querySelector('script[src*="googletagmanager"]')).not.toBeNull();
   });
 
@@ -105,6 +108,69 @@ describe('medición con permiso', () => {
     expect(eu!.region).toEqual(expect.arrayContaining(['ES', 'DE', 'FR', 'GB', 'CH']));
     expect(rest).toMatchObject({ analytics_storage: 'granted', ad_storage: 'denied', ad_personalization: 'denied' });
     expect(rest!.region).toBeUndefined();
+  });
+});
+
+describe('dispositivos del equipo (?equipo=1)', () => {
+  const mem = () => {
+    const m = new Map<string, string>();
+    return { getItem: (k: string) => m.get(k) ?? null, setItem: (k: string, v: string) => void m.set(k, v), removeItem: (k: string) => void m.delete(k) };
+  };
+
+  it('?equipo=1 marca el navegador para siempre y ?equipo=0 lo desmarca', () => {
+    const s = mem();
+    expect(esEquipo({ search: '' }, s)).toBe(false);
+    expect(esEquipo({ search: '?equipo=1' }, s)).toBe(true);
+    expect(s.getItem(EQUIPO_KEY)).toBe('1');
+    expect(esEquipo({ search: '?cuando=hoy' }, s)).toBe(true);
+    expect(esEquipo({ search: '?equipo=0' }, s)).toBe(false);
+    expect(esEquipo({ search: '' }, s)).toBe(false);
+  });
+
+  it('marcado: GA recibe traffic_type=internal y la URL no lleva el parámetro', () => {
+    const w = { dataLayer: [] as unknown[], location: { href: 'https://www.chehagamos.com/?equipo=1&utm_source=x', pathname: '/' } } as unknown as Window & { dataLayer: unknown[] };
+    loadAnalytics('G-TEST123', w, { equipo: true });
+    const config = w.dataLayer.map((a) => Array.from(a as ArrayLike<unknown>)).find((a) => a[0] === 'config');
+    expect(config?.[2]).toMatchObject({ traffic_type: 'internal', page_location: 'https://www.chehagamos.com/?utm_source=x' });
+  });
+
+  it('sin marca no manda traffic_type', () => {
+    const w = { dataLayer: [] as unknown[] } as unknown as Window & { dataLayer: unknown[] };
+    loadAnalytics('G-TEST123', w);
+    const config = w.dataLayer.map((a) => Array.from(a as ArrayLike<unknown>)).find((a) => a[0] === 'config');
+    expect(config?.[2]).not.toHaveProperty('traffic_type');
+  });
+
+  it('marcado: no carga el píxel de Meta', async () => {
+    vi.doMock('../config/site', async (orig) => ({ ...(await orig<object>()), GA_MEASUREMENT_ID: 'G-TEST123' }));
+    vi.stubGlobal('location', { ...window.location, hostname: 'www.chehagamos.com', search: '?equipo=1', reload: () => {} });
+    const meta = await import('./meta');
+    meta.resetMetaForTests();
+    document.head.querySelectorAll('script[src*="fbevents"]').forEach((s) => s.remove());
+    const { ConsentBar } = await import('../components/ConsentBar');
+    const { RouterProvider } = await import('../router');
+    render(
+      <RouterProvider initialPath="/">
+        <ConsentBar />
+      </RouterProvider>,
+    );
+    fireEvent.keyDown(window, { key: 'Tab' });
+    expect(document.head.querySelector('script[src*="googletagmanager"]')).not.toBeNull();
+    expect(document.head.querySelector('script[src*="fbevents"]')).toBeNull();
+    expect(localStorage.getItem(EQUIPO_KEY)).toBe('1');
+  });
+});
+
+describe('página vista una sola vez aunque GA cargue tarde', () => {
+  it('saltea solo la página que contó el config; las siguientes van una vez cada una', () => {
+    const w = { dataLayer: [] as unknown[], location: { href: 'https://www.chehagamos.com/agenda', pathname: '/agenda' } } as unknown as Window & { dataLayer: unknown[]; gtag?: (...a: unknown[]) => void };
+    loadAnalytics('G-TEST123', w);
+    const pvs = () => w.dataLayer.map((a) => Array.from(a as ArrayLike<unknown>)).filter((a) => a[1] === 'page_view');
+    trackPageview('/agenda', 'Agenda', w);
+    expect(pvs()).toHaveLength(0);
+    trackPageview('/lugares', 'Lugares', w);
+    trackPageview('/agenda', 'Agenda', w);
+    expect(pvs().map((p) => (p[2] as { page_path: string }).page_path)).toEqual(['/lugares', '/agenda']);
   });
 });
 

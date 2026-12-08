@@ -1,6 +1,7 @@
 # Eventos de Google Analytics
 
-Se mandan solo si la persona tocó "Dale" en el aviso de medición. Nunca se manda texto escrito por la persona
+Se mandan solo en www.chehagamos.com y desde el primer toque, clic, rueda o tecla de la persona (08/12/2026; los robots
+no cuentan). Los navegadores marcados con `?equipo=1` van como tráfico interno. Ver `docs/AUDITORIA_ANALYTICS.md`. Nunca se manda texto escrito por la persona
 (lo que busca), ubicación ni datos personales: solo valores cerrados (ids del catálogo, categorías, opciones de filtros).
 Código: src/analytics/analytics.ts (`trackEvent` y los atributos `data-ev` en los links).
 

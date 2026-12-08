@@ -1,5 +1,6 @@
 // Meta de visitas del mes (decisión del dueño, 02/12/2026: 100.000 visitas acumuladas en diciembre de 2026).
-// "Visita" = sesión de GA4. El reporte diario (scripts/ga-report.mjs) calcula el ritmo y lo deja en
+// "Visita" = sesión de GA4 de una persona (desde el 08/12/2026, sin pruebas ni robots: ver ga-report.mjs). Además se
+// lleva engagedSessions (sesiones con interacción), el número que el dueño mira como "de verdad". El reporte diario (scripts/ga-report.mjs) calcula el ritmo y lo deja en
 // content/analytics/latest.json → goal, para que las rutinas de Claude prioricen con datos.
 
 export const GOAL = { month: '2026-12', sessions: 100_000 };
@@ -12,6 +13,7 @@ const daysIn = (month) => new Date(Date.UTC(Number(month.slice(0, 4)), Number(mo
  */
 export function pacing(rows, today, goal = GOAL) {
   const total = rows.reduce((s, r) => s + r.sessions, 0);
+  const engaged = rows.reduce((s, r) => s + (r.engagedSessions ?? 0), 0);
   const byChannel = {};
   const byDay = {};
   for (const r of rows) {
@@ -30,6 +32,7 @@ export function pacing(rows, today, goal = GOAL) {
     month: goal.month,
     target: goal.sessions,
     sessions: total,
+    engagedSessions: engaged,
     pct: Math.round((total / goal.sessions) * 1000) / 10,
     daysElapsed: elapsed,
     daysLeft: left,

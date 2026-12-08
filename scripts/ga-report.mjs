@@ -49,7 +49,35 @@ async function accessToken() {
   return (await res.json()).access_token;
 }
 
+// Personas, no robots (auditoría del 08/12/2026, docs/AUDITORIA_ANALYTICS.md). GA4 no deja filtrar por dominio,
+// pantalla ni ciudad en su configuración, así que el filtro va en cada consulta y vale también hacia atrás:
+// - solo el dominio publicado (las pruebas en localhost sumaron 213 sesiones el 04/12);
+// - sin las pantallas de robots: 2000×2000 (lector de links de Meta), 412×823 (Lighthouse), 800×600, 1024×1024 y
+//   1920×10000 (capturas automáticas);
+// - sin las ciudades de centros de datos de Meta, Microsoft (GitHub Actions), Amazon y Google, donde no vive nuestro
+//   público y desde donde entran los lectores de links con pantallas comunes.
+export const PANTALLAS_ROBOT = ['2000x2000', '412x823', '800x600', '1024x1024', '1920x10000'];
+export const CIUDADES_CENTRO_DE_DATOS = [
+  'Prineville', 'Forest City', 'Altoona', 'Lulea', 'Dublin', 'Fort Worth', 'Springfield', // Meta
+  'Des Moines', 'Boydton', 'San Antonio', 'Phoenix', 'Flint Hill', 'Cheyenne', // Microsoft
+  'Boardman', 'Ashburn', 'Moses Lake', // Amazon
+  'Council Bluffs', 'The Dalles', // Google
+];
+const LIMPIO = [
+  { filter: { fieldName: 'hostName', stringFilter: { value: 'www.chehagamos.com' } } },
+  { notExpression: { filter: { fieldName: 'screenResolution', inListFilter: { values: PANTALLAS_ROBOT } } } },
+  { notExpression: { filter: { fieldName: 'city', inListFilter: { values: CIUDADES_CENTRO_DE_DATOS } } } },
+];
+/** Suma el filtro de personas al de la consulta (si tiene). `bruto: true` = sin filtrar, para comparar. */
+function conLimpio(body) {
+  const { bruto, ...rest } = body;
+  if (bruto) return rest;
+  const propio = rest.dimensionFilter ? [rest.dimensionFilter] : [];
+  return { ...rest, dimensionFilter: { andGroup: { expressions: [...LIMPIO, ...propio] } } };
+}
+
 async function report(token, body) {
+  body = conLimpio(body);
   const res = await fetch(`https://analyticsdata.googleapis.com/v1beta/properties/${PROPERTY}:runReport`, {
     method: 'POST',
     headers: { authorization: `Bearer ${token}`, 'content-type': 'application/json' },
@@ -72,9 +100,11 @@ const top = (n, metric) => ({ limit: n, orderBys: [{ metric: { metricName: metri
 
 const token = await accessToken();
 const BLOG_EVENTS = ['page_view', 'blog_read_50', 'blog_read_100', 'toc_click', 'blog_related', 'blog_cta', 'directions_click', 'share'];
+const TOTALES = ['activeUsers', 'sessions', 'engagedSessions', 'screenPageViews', 'engagementRate', 'averageSessionDuration'].map((name) => ({ name }));
+const [bruto28] = await report(token, { bruto: true, dateRanges: range(28), metrics: [{ name: 'sessions' }, { name: 'engagedSessions' }] });
 const [totals7, totals28, daily, pages, landings, events, devices, channels, noResults, blogEvents] = await Promise.all([
-  report(token, { dateRanges: range(7), metrics: ['activeUsers', 'sessions', 'screenPageViews', 'engagementRate', 'averageSessionDuration'].map((name) => ({ name })) }),
-  report(token, { dateRanges: range(28), metrics: ['activeUsers', 'sessions', 'screenPageViews', 'engagementRate', 'averageSessionDuration'].map((name) => ({ name })) }),
+  report(token, { dateRanges: range(7), metrics: TOTALES }),
+  report(token, { dateRanges: range(28), metrics: TOTALES }),
   report(token, { dateRanges: range(28), dimensions: [{ name: 'date' }], metrics: [{ name: 'activeUsers' }, { name: 'screenPageViews' }], orderBys: [{ dimension: { dimensionName: 'date' } }] }),
   report(token, { dateRanges: range(28), dimensions: [{ name: 'pagePath' }], metrics: ['screenPageViews', 'activeUsers', 'userEngagementDuration', 'engagementRate'].map((name) => ({ name })), ...top(60, 'screenPageViews') }),
   report(token, { dateRanges: range(28), dimensions: [{ name: 'landingPage' }], metrics: ['sessions', 'engagementRate', 'bounceRate'].map((name) => ({ name })), ...top(30, 'sessions') }),
@@ -268,7 +298,7 @@ const goalRows = today.slice(8, 10) === '01'
   : await report(token, {
       dateRanges: [{ startDate: `${GOAL.month}-01`, endDate: 'yesterday' }],
       dimensions: [{ name: 'date' }, { name: 'sessionDefaultChannelGroup' }],
-      metrics: [{ name: 'sessions' }],
+      metrics: [{ name: 'sessions' }, { name: 'engagedSessions' }],
       limit: 1000,
     });
 
@@ -276,7 +306,9 @@ const out = {
   generatedAt: new Date().toISOString(),
   // Meta: 100.000 visitas (sesiones) en el mes. neededPerDay = ritmo que falta; pace7 = promedio de los últimos 7 días.
   goal: pacing(goalRows, today),
-  note: 'Datos agregados de GA4. Rangos: hasta ayer. Sin cookies en la UE (modo de consentimiento).',
+  note: 'Datos agregados de GA4, solo personas: www.chehagamos.com sin pantallas ni ciudades de robots (docs/AUDITORIA_ANALYTICS.md). El número principal es engagedSessions (sesiones con interacción). Rangos: hasta ayer.',
+  // Lo que GA muestra sin filtrar (28 días), para ver cuánto ruido se sacó.
+  bruto28: bruto28 ? { ...bruto28, personasPct: bruto28.sessions ? Math.round(((totals28[0]?.sessions ?? 0) / bruto28.sessions) * 100) : null } : null,
   last7: totals7[0] ?? null,
   last28: totals28[0] ?? null,
   daily,
