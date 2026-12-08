@@ -17,7 +17,9 @@ exploración como reel de prueba.
 ## Orden de cada mañana
 1. `node scripts/social/analyze-learnings.mjs` y **leé `content/social/datos/LEARNINGS.md`**: qué formato, tipo de
    gancho, barrio, duración y horario rinden más (índice = guardados ×3 + compartidos ×4 + comentarios ×2 + retención).
-   Cada pieza lo aplica o lo contradice a propósito (y lo dice en `experimento`).
+   Cada pieza lo aplica o lo contradice a propósito (y lo dice en `experimento`). **YouTube aparte:** leé
+   `content/social/datos/YOUTUBE.md` (vistas de Shorts por render, duración y título; dueño 07/12/2026) y escribí
+   `youtube.title` con lo que ahí gana (al 07/12: número + categoría + "Buenos Aires" + momento; placas de 15 a 25 s).
 2. `node scripts/social/radar.mjs` (clima real por hora, agenda, feriados y contexto de cada turno) → grilla del día.
 2b. `node scripts/social/seleccionar.mjs <fecha>` → **contexto calendario de cada turno** (copiá `"contexto"` en la
    pieza) y candidatos filtrados por feriado, clima y franja. Regla completa abajo, en "Contexto calendario".

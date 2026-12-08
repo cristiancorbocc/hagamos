@@ -35,7 +35,8 @@ Siempre en las 4 redes (y en Threads como texto con link, automático desde la m
 ## 2. Plan del día (una pieza por turno)
 - **Si `content/social/equipo/pizarron.md` tiene un "PLAN APROBADO POR EL DUEÑO" para la fecha, manda sobre todo lo de abajo**: se respetan sus temas, turnos, formatos y links tal cual. El radar y el equipo solo eligen los lugares de cada lista, la plantilla, el look y el empaquetado.
 - **Primero LEARNINGS, radar y director creativo** (dueño, 06/12/2026; obligatorio desde el 08/12):
-  `node scripts/social/analyze-learnings.mjs` y leer `content/social/datos/LEARNINGS.md`; después
+  `node scripts/social/analyze-learnings.mjs` y leer `content/social/datos/LEARNINGS.md` y `content/social/datos/YOUTUBE.md`
+  (qué funciona en Shorts, lo rehace el robot en cada turno); después
   `trend-pulse-scanner` (`node scripts/social/radar.mjs` + WebSearch → `content/social/radar/<fecha>.md`) y
   `node scripts/social/formatos-editoriales.mjs <fecha>`. **Motor evolutivo 70/20/10** (06/12, desde la tanda del 08/12;
   la cola ya armada no se toca): la grilla da por turno formato y modo (explotación, iteración con un parámetro
@@ -64,6 +65,13 @@ Siempre en las 4 redes (y en Threads como texto con link, automático desde la m
   0. Mientras no haya más datos: **al menos 2 carruseles por día** (mapa-barrio u otro con `instagram.format`
   "carousel" y `tiktok.format` "photo"), uno en el turno de 15:30; gancho con momento concreto siempre que la pieza
   tenga fecha. Muestra chica (cuentas con pocos seguidores): es pista, no ley; el motor 70/20/10 sigue mandando.
+- **YouTube, edición y título según sus números** (dueño, 07/12/2026: "mejorar la edición de video para YouTube según
+  lo que funciona"; `YOUTUBE.md`): al 07/12 (15 Shorts con 24 h) los videos de **placas** (fotos reales con texto,
+  15 a 25 s) promedian 460 vistas contra 122 de las listas de Remotion; los títulos que arrancan con **número +
+  categoría** ("3 mercados de Buenos Aires para un sábado a la mañana") 443 contra 178; con **momento** en el título 387
+  contra 180. Mientras los números no cambien: `youtube.title` = número + categoría + "Buenos Aires" + momento (si la
+  pieza tiene fecha), hasta 70 caracteres más " #Shorts"; duración 15 a 25 s; de las 8 piezas del día, al menos la
+  mitad en placas. Cada pieza va a YouTube en su turno (las 8). Revisar las reglas cada día con `YOUTUBE.md`.
 - **Reel de prueba de Instagram, 1 por día** (dueño, 07/12/2026: "probemos"): marcá `"instagram": { "prueba": true }`
   en UN reel atemporal del día (sin eventos con fecha; nunca el de las 08:00, que habla de hoy). Si no marcás ninguno,
   el robot usa el de exploración sin eventos. Comparación los lunes en `content/social/reels-prueba.md` (hacen falta 5

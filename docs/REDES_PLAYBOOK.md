@@ -263,3 +263,14 @@ Detalle completo en `docs/IDENTIDAD_PERFILES_REDES.md`. Lo mínimo para producir
   (no la reintenta: se gastaría una reserva en vano).
 - Hueco conocido: en feriados (24, 25 y 31/12, 1/1) los bares y pizzerías del banco no tienen apertura confirmada y no
   validan; hace falta una reserva al aire libre o con `"abreFeriado": "<url>"` en cada parada.
+
+## 18. YouTube: las 8 piezas y edición según sus números (07/12/2026, dueño)
+
+- "Si podemos tener 8 por día, subí los 8": cada pieza va a YouTube en su mismo turno (tope 12 por día; `videos.insert`
+  tiene cupo propio de 100). El carrusel que va a YouTube también arma su video con voz.
+- "Mejorá la edición de video para YouTube según lo que funciona": `scripts/social/youtube-learnings.mjs` (corre en
+  cada turno, paso "Tablero de resultados") deja `content/social/datos/YOUTUBE.md` con vistas de Shorts de 24 h o más
+  por render, duración, tipo de título, momento y voz, y las reglas del día. Al 07/12 (15 Shorts): placas 460 vistas
+  contra 122 de las listas de Remotion; título con número + categoría 443 contra 178; con momento 387 contra 180.
+- La rutina aplica esas reglas en `youtube.title`, duración y render (`/social-8x4`); cuando cambien los números,
+  cambian las reglas. Muestra chica: pista, no ley.

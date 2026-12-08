@@ -35,7 +35,9 @@
 - Mismo día, noche: "No quiero que se atrase ningún contenido" → un turno sin pieza también recibe reserva. "Tampoco
   quiero que YouTube se quede sin publicar" y "¿por qué nunca salen en YouTube?" → causa raíz: `YT_DAILY = 5` por una
   cuota de 1.600 unidades por subida que Google ya no cobra así (`videos.insert` tiene cupo propio de 100 por día). Ahora
-  YouTube recibe cada pieza en su turno, como las otras redes (tope 12 por día, 3 por corrida, corta solo por cuota). Análisis: carruseles 2,5 veces más vistas en TikTok → al menos 2
+  YouTube recibe cada pieza en su turno, como las otras redes (tope 12 por día, 3 por corrida, corta solo por cuota).
+  Dueño: "subí los 8 por día" y edición según lo que funciona en YouTube → `YOUTUBE.md` por turno y reglas en la rutina
+  (placas de 15 a 25 s, título con número + categoría + momento) mientras los números lo sostengan. Análisis: carruseles 2,5 veces más vistas en TikTok → al menos 2
   por día hasta revisar el 14/12. Reels de prueba: 1 por día, marcado por la rutina.
 
 ## Patrón único de filtros y medición (07/12/2026, dueño: "Sí, avanzá")

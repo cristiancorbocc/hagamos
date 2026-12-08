@@ -30,21 +30,19 @@ Horas de Buenos Aires (UTC−3).
 
 ## Cambios recientes (lo último arriba)
 
+- 07/12 noche, redes (dueño): **ningún turno vacío** (`reemplazo.mjs`: la pieza que no llega a la regla de 4 h o el
+  turno sin pieza se cubre con una reserva de `content/social/reserva/`, misma hora; la original queda en
+  `reemplazadas/`). **YouTube recibe las 8 piezas en su turno** (causa raíz del faltante: tope de 5 por día por una
+  cuota que ya no se cobra así; `videos.insert` tiene 100 por día) y `YOUTUBE.md` mide qué funciona en Shorts en cada
+  turno (placas 460 vistas contra 122 de Remotion; título con número + categoría + momento; playbook §17 y §18).
+  Rutina: ≥2 carruseles por día, gancho con momento concreto y 1 reel de prueba por día (van 0 de prueba y 20 normales).
+  **Pendiente:** reservas para feriados (ninguna valida: museos cierran martes, 25/12 y 1/1; El Cuartito los lunes):
+  buscar a mediados de diciembre los horarios de feriado publicados (`abreFeriado`).
+
 - 07/12 noche: **colecciones de Ideas** (`/ideas/en-casa` por público y tipo; `/ideas/equipos`, 16 ideas de team
   building y fin de año con lugares verificados) y **tanda 11 de diseño** (calendario en tarjetas, "Empieza pronto",
   fichas a dos columnas con mini mapa, transición tarjeta → ficha, embudo con `select_content`). Arreglado el deploy
   roto desde 4f77be1 (un test importaba Remotion). Detalle en `DECISIONS.md`.
-- 07/12 noche (dueño: "no quiero que se atrase ningún contenido", YouTube con las 5 primeras, análisis, reels de
-  prueba): turno sin pieza → entra una reserva desde 30 min antes; **YouTube sube TODAS las piezas en su turno**
-  (causa raíz: tope viejo de 5 por día por una cuota que ya no existe así; `videos.insert` tiene 100 por día); rutina con reglas del análisis (≥2 carruseles por día, gancho con
-  momento concreto) y **1 reel de prueba por día** marcado (hasta hoy salieron 0 de prueba y 20 normales).
-
-- 07/12 noche (dueño: "si algo está mal planificado, reemplazalo; siempre mantener la hora"): `reemplazo.mjs` en
-  cada turno cambia la pieza que no llega a la regla de 4 h por una del banco `content/social/reserva/` (4: 3 duelos y
-  1 anti-plan); la original queda en `content/social/reemplazadas/`. 21:05: 6 h sin publicar; adelantar la de las 22:00 la
-  frenaba la variedad de video (3 listas seguidas): sale a las 22:00. **Pendiente:** reservas para feriados (ninguna valida: museos cierran martes, 25/12 y 1/1;
-  El Cuartito los lunes); buscar a mediados de diciembre los horarios de feriado publicados (`abreFeriado`).
-
 - 07/12 noche: la regla de 4 h frenó 17:30 a 20:30 (2 piezas mal planificadas y 1 error de la regla, ya arreglado:
   se juzga el día del plan y las muestras hasta su cierre). **Subtítulos ALWAYS ON** abajo y bien puntuados (§16);
   voz y pantalla dicen lo mismo (sin "Evitá" tachado con voz). Chatterbox no le gustó al dueño: **Elena 70 %**, el
@@ -54,7 +52,7 @@ Horas de Buenos Aires (UTC−3).
   (`place-photos.mjs --galeria` → `src/places/gallery.ts`); el resto, referencias con "Foto ilustrativa" sin repetir.
 - 07/12: **tandas 1 a 10 de UI** (mapa, búsqueda, destacado, galería, patrón único de filtros con evento `filtro`); detalle en `DECISIONS.md`.
 - 07/12 (resto; detalle en `DECISIONS.md`): voz con golpe + promesa y dúo, ningún video sin voz desde el 08/12,
-  YouTube sube la pieza del día (5 turnos); Pinterest listo y apagado hasta tener claves; reels de prueba en Instagram
+ Pinterest listo y apagado hasta tener claves; reels de prueba en Instagram
   (1 por día); respuestas en Facebook, YouTube y Threads; plan de vistas por red (`docs/PLAN_VISTAS_REDES.md`); X
   descartada; monetización con afiliados y patrocinios marcados (`docs/AFILIADOS.md`), /contacto y base privada de
   contactos comerciales en Drive. Pendiente del dueño: alta en los programas de afiliados.

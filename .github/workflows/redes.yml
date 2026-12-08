@@ -180,6 +180,7 @@ jobs:
         run: |
           node scripts/social/tablero.mjs
           node scripts/social/reels-prueba.mjs > /dev/null
+          node scripts/social/youtube-learnings.mjs > /dev/null
       - name: Guardar tokens renovados
         if: always()
         env:
