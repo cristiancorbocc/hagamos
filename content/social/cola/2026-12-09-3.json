@@ -1,0 +1,144 @@
+{
+  "date": "2026-12-09",
+  "publishAt": "08:00",
+  "pillar": "¿Esto o esto?",
+  "estilo": "foto",
+  "link": "https://www.chehagamos.com/lugares/tipo/museos",
+  "barrio": "Palermo",
+  "formatoEditorial": "duelo",
+  "motor": {
+    "modo": "explotacion"
+  },
+  "sources": [
+    "src/places/places.ts#museo-evita",
+    "src/places/details.ts#museo-evita",
+    "src/places/places.ts#museo-arte-decorativo",
+    "src/places/details.ts#museo-arte-decorativo"
+  ],
+  "contexto": {
+    "dia_semana": "miércoles",
+    "franja": "mañana",
+    "es_feriado": false,
+    "vispera_feriado": false,
+    "finde_largo": false,
+    "finde_xl": false,
+    "dias_libres_restantes": 0,
+    "after_office_ok": true,
+    "clima_caba": null,
+    "mood_calendario": "semana",
+    "angulo": "Día hábil: planes cortos después del trabajo (after office desde las 18) o algo distinto para cortar la semana.",
+    "serie": "radar-de-barrio"
+  },
+  "portada": {
+    "familia": "A",
+    "variante": "foto-velo"
+  },
+  "experimento": {
+    "hipotesis": "Un duelo de dos casonas de Palermo, con pregunta A o B a primera hora, junta más comentarios que una lista de museos.",
+    "cambio": "Duelo Museo Evita contra Museo de Arte Decorativo, con gancho de contraste y pregunta abierta, a las 08:00"
+  },
+  "slides": [
+    {
+      "kind": "cover",
+      "title": "¿Museo Evita o Arte Decorativo?",
+      "subtitle": "Dos casonas de Palermo para decidir tu tarde",
+      "photo": "/lugares/museo-evita.webp",
+      "credit": "Foto: Ashanterius / Wikimedia Commons (CC BY-SA 3.0)"
+    },
+    {
+      "kind": "closing",
+      "title": "Comentá A o B",
+      "subtitle": "Todos los museos en chehagamos.com"
+    }
+  ],
+  "remotion": {
+    "plantilla": "versus",
+    "formato": "duelo",
+    "look": {
+      "paleta": "papel",
+      "titulo": "bloque",
+      "transicion": "flash"
+    },
+    "gancho": {
+      "etiqueta": "Tarde de museo",
+      "lineas": [
+        "¿Evita",
+        "o Decorativo?"
+      ],
+      "remate": []
+    },
+    "paradas": [
+      {
+        "antes": "La vida de Eva en un petit hotel:",
+        "nombre": "Museo Evita",
+        "barrio": "Palermo",
+        "lugar": "museo-evita",
+        "fotos": [
+          {
+            "id": "museo-evita",
+            "foco": "50% 50%"
+          }
+        ]
+      },
+      {
+        "antes": "Un palacio de estilo francés:",
+        "nombre": "Arte Decorativo",
+        "barrio": "Palermo",
+        "lugar": "museo-arte-decorativo",
+        "fotos": [
+          {
+            "id": "museo-arte-decorativo",
+            "foco": "50% 50%"
+          }
+        ]
+      }
+    ],
+    "duelo": {
+      "pregunta": "¿A o B?"
+    },
+    "cierre": {
+      "lineas": [
+        "Comentá",
+        "tu elegido"
+      ],
+      "sitio": "chehagamos.com"
+    }
+  },
+  "instagram": {
+    "format": "reel",
+    "caption": "¿Museo Evita o Museo de Arte Decorativo? Dos casonas de Palermo para armar la tarde.\n\nA) Museo Evita: la vida de Eva Perón con vestidos, documentos y objetos personales, en un petit hotel de principios del siglo XX\nB) Museo Nacional de Arte Decorativo: el Palacio Errázuriz, con salones de época decorados en estilos europeos\n\nQueda a pocas cuadras uno del otro. Confirmá días y horarios en la fuente. Comentá A o B.\n\nTodos los museos en chehagamos.com (link en la bio).\n\n#buenosaires #museos #palermo #quehacerenbuenosaires",
+    "alt": [
+      "Fachada del Museo Evita en Palermo, con el título: ¿Museo Evita o Arte Decorativo?",
+      "Cierre: comentá A o B. Todos los museos en chehagamos.com."
+    ]
+  },
+  "tiktok": {
+    "format": "video",
+    "title": "¿Museo Evita o Arte Decorativo? Dos museos de Palermo",
+    "caption": "¿A (Museo Evita) o B (Museo de Arte Decorativo)? Dos casonas de Palermo para la tarde. Comentá una letra. Más en chehagamos.com #buenosaires #museos #palermo"
+  },
+  "youtube": {
+    "title": "2 museos de Palermo para una tarde de miércoles #Shorts",
+    "description": "Dos casonas de Palermo para armar la tarde: el Museo Evita, con la vida de Eva Perón en un petit hotel, y el Museo Nacional de Arte Decorativo, en el Palacio Errázuriz. Todos los museos: https://www.chehagamos.com/lugares/tipo/museos\n\n#buenosaires #museos"
+  },
+  "facebook": {
+    "text": "¿Museo Evita o Museo de Arte Decorativo?\n\nA) Museo Evita (Palermo): la vida de Eva Perón en un petit hotel\nB) Museo Nacional de Arte Decorativo (Palermo): el Palacio Errázuriz y sus salones de época\n\nComentá A o B. Todos los museos: https://www.chehagamos.com/lugares/tipo/museos"
+  },
+  "hilo": {
+    "serie": "radar-de-barrio",
+    "nombre": "Radar de Barrio",
+    "posicion": 1,
+    "total": 2,
+    "rol": "abre"
+  },
+  "voz": {
+    "quien": "elena",
+    "duo": true,
+    "bloques": [
+      "¿Otra vez lo mismo? Cortá la tarde con un museo.",
+      "El *Museo Evita*: la vida de Eva, en un petit hotel.",
+      "El *Museo de Arte Decorativo*: un palacio de estilo francés.",
+      "Quedan a pocas cuadras. ¿Cuál elegís?"
+    ]
+  }
+}

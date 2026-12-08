@@ -269,6 +269,20 @@
    "at": "2026-12-08T02:27:18.351Z"
   },
   {
+   "stem": "2026-12-09-3",
+   "date": "2026-12-09",
+   "publishAt": "08:00",
+   "familia": "A",
+   "variante": "foto-velo",
+   "dominante": "foto",
+   "densidad": "baja",
+   "encuadre": "foto-plena",
+   "barrio": "Palermo",
+   "serie": "radar-de-barrio",
+   "estado": "planificada",
+   "at": "2026-12-08T09:05:57.527Z"
+  },
+  {
    "stem": "2026-12-09-7",
    "date": "2026-12-09",
    "publishAt": "18:30",

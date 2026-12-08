@@ -133,9 +133,14 @@
   "hilo": {
     "serie": "radar-de-barrio",
     "nombre": "Radar de Barrio",
-    "posicion": 1,
-    "total": 1,
-    "rol": "abre"
+    "posicion": 2,
+    "total": 2,
+    "rol": "cierra",
+    "ancla": {
+      "stem": "2026-12-09-3",
+      "publishAt": "08:00",
+      "barrio": "Palermo"
+    }
   },
   "voz": {
     "duo": true,

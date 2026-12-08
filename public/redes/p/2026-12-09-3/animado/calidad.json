@@ -1,0 +1,11 @@
+{
+  "fotos": [
+    {
+      "photo": "/lugares/museo-evita.webp",
+      "source": "2256×1504",
+      "upscale": 0.48,
+      "mode": "enmarcada"
+    }
+  ],
+  "maxUpscale": 1.15
+}
