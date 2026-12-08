@@ -15,7 +15,7 @@ sube arriba de todo lo que necesita al dueño (las líneas con 👤).
 | 06:00 | Social media manager + equipo de redes | Nube | Instagram, Facebook, TikTok y YouTube Shorts: arma las 8 publicaciones del día (08:00, 10:30, 12:30, 15:30, 17:30, 18:30, 20:30 y 22:00) con su equipo (`/social-8x4`) | `content/social/` |
 | 06:00 | Robot guardián | GitHub Actions (`guardian.yml`) | Recorre todo www.chehagamos.com: páginas, links, imágenes, fuentes | `content/guardian/latest.json` y `reporte.md` |
 | 06:30 | Agente guardián (`guardian-sitio`) | Nube | Arregla lo que encontró el robot y hace un control por día | `content/guardian/bitacora.md` |
-| 05:00 | Robot del umbral de gastronomía | GitHub Actions (`gastronomia-umbral.yml`) | Chequea 30 lugares de comer y beber por día en Google Maps con la Places API (≥ 4,0★ y ≥ 100 puntuaciones), del barrio con menos planes al de más; tope duro de 950 por mes (costo cero). Sin `GOOGLE_PLACES_API_KEY` no consulta | `content/gastronomia/umbral.json`, `relevamiento.md` |
+| 08:00 | Relevamiento gastronómico | tarea programada **local** `gastronomia-umbral` (app de escritorio, 08:00; corre con la compu prendida y la app abierta) | Claude mira en el navegador la ficha pública de Maps de 30 lugares de comer y beber por día, del barrio con menos planes al de más, y anota solo el nivel (pasa-exigente 4,3★/500, pasa-amplio 4★/100, no-pasa, cerrado, no-encontrado). Sin API ni tarjeta (dueño, 08/12). Ante un CAPTCHA, para | `content/gastronomia/umbral.json`, `relevamiento.md` |
 | 07:15 | Guardián de UX/UI (`guardian-ux`) | Nube | Lee la revisión visual y los flujos de UX del robot de las 06:00, revisa a fondo una superficie por día (celular y compu, claro y oscuro), puntúa /20 y arregla hasta 3 cosas con test (ver `docs/UX_UI.md`) | `content/ux/bitacora.md` |
 | 08:30 | Contactos comerciales | Tarea **local** de la app de escritorio (`che-hagamos-contactos-comerciales`) | Lee el Gmail del proyecto (solo lectura) y suma los contactos comerciales nuevos a la planilla privada de Drive | Planilla "Che, hagamos — Contactos comerciales" (Drive del dueño) |
 | 09:00 | Propuestas de difusión | Tarea **local** de la app de escritorio (`che-hagamos-propuestas-difusion`) | Lee el Gmail del proyecto, detecta lo que la gente quiere difundir y revisa los 3 requisitos (imagen, propuesta clara, fuente pública). Si cumple, lo publica en la agenda curada y le manda al remitente el link a su actividad; si falta algo, le pide por mail foto, nombre, horario y link. Mails formales firmados por **ClaudiA** con logo (ver `docs/PROPUESTAS_DIFUSION.md`) | Agenda curada; registro privado en la carpeta de la tarea (nunca el repo) |
@@ -136,7 +136,8 @@ Un lugar nuevo no está terminado hasta que:
 La investigación cruda de cada tanda queda en `content/research/`.
 
 ## Gastronomía: relevamiento diario (dueño, 08/12/2026)
-La mejora diaria, todos los días, con `content/gastronomia/relevamiento.md` (lo deja el robot de las 05:00):
+La mejora diaria, todos los días, con `content/gastronomia/relevamiento.md` (lo deja la tarea de las 08:00):
+0. **Mientras el dueño no confirme el corte (exigente 4,3★/500/10 años o amplio 4★/100/2 años), no se saca ni se publica nada por el umbral.**
 1. Lo que **está en el sitio y no pasa** (o está cerrado) sale ese día (de `places.ts`, `details.ts`, `coords.ts`,
    `photos.ts`, `en.ts` y `count.ts`). Lo **no encontrado** se revisa (nombre o `consulta`) antes de sacarlo.
 2. Los candidatos que **pasan** se publican con ficha completa (fuente abierta, ≥ 2 años abierto, foto, coordenadas).

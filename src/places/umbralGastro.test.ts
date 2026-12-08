@@ -1,29 +1,31 @@
 import { describe, expect, it } from 'vitest';
 // @ts-expect-error módulo JS de scripts sin tipos
-import { cupoDeHoy, elegir, evaluar, mismoLugar } from '../../scripts/lib/umbral-gastro.mjs';
+import { cupoDeHoy, elegir, nivel, numero, pasa } from '../../scripts/lib/umbral-gastro.mjs';
 
-const lugar = (nombre: string, rating: number, userRatingCount: number, businessStatus = 'OPERATIONAL') => ({
-  id: 'abc', displayName: { text: nombre }, rating, userRatingCount, businessStatus,
-});
-
-describe('umbral de gastronomía (≥ 4 estrellas y ≥ 100 puntuaciones)', () => {
-  it('reconoce el mismo lugar aunque cambien tildes y palabras genéricas', () => {
-    expect(mismoLugar('Güerrín', 'Pizzería Güerrin')).toBe(true);
-    expect(mismoLugar('Los Bohemios (Club Atlanta)', 'Bodegón Los Bohemios')).toBe(true);
-    expect(mismoLugar('El Cuartito', 'Pizzería Banchero')).toBe(false);
+describe('umbral de gastronomía (chequeo propio en Maps, sin API)', () => {
+  it('lee los números como los muestra la ficha', () => {
+    expect(numero('4.5')).toBe(4.5);
+    expect(numero('4,3')).toBe(4.3);
+    expect(numero('8,503')).toBe(8503);
+    expect(numero('8.503')).toBe(8503);
+    expect(numero('120')).toBe(120);
   });
 
-  it('pasa solo con las dos condiciones', () => {
-    expect(evaluar('El Cuartito', [lugar('El Cuartito', 4.5, 20000)]).estado).toBe('pasa');
-    expect(evaluar('El Cuartito', [lugar('El Cuartito', 3.9, 20000)]).estado).toBe('no-pasa');
-    expect(evaluar('El Cuartito', [lugar('El Cuartito', 4.8, 99)]).estado).toBe('no-pasa');
-    expect(evaluar('El Cuartito', [lugar('El Cuartito', 4.0, 100)]).estado).toBe('pasa');
+  it('anota el nivel que alcanza: exigente (4,3/500), amplio (4/100) o no pasa', () => {
+    expect(nivel(4.5, 8503)).toBe('pasa-exigente');
+    expect(nivel(4.3, 500)).toBe('pasa-exigente');
+    expect(nivel(4.2, 5000)).toBe('pasa-amplio');
+    expect(nivel(4.8, 300)).toBe('pasa-amplio');
+    expect(nivel(4.0, 100)).toBe('pasa-amplio');
+    expect(nivel(3.9, 9000)).toBe('no-pasa');
+    expect(nivel(4.9, 99)).toBe('no-pasa');
   });
 
-  it('marca cerrados y no encontrados', () => {
-    expect(evaluar('El Cuartito', [lugar('El Cuartito', 4.5, 900, 'CLOSED_PERMANENTLY')]).estado).toBe('cerrado');
-    expect(evaluar('El Cuartito', [lugar('Otro bar', 4.5, 900)]).estado).toBe('no-encontrado');
-    expect(evaluar('El Cuartito', []).estado).toBe('no-encontrado');
+  it('el corte vigente decide quién pasa', () => {
+    expect(pasa('pasa-exigente', 'exigente')).toBe(true);
+    expect(pasa('pasa-amplio', 'exigente')).toBe(false);
+    expect(pasa('pasa-amplio', 'amplio')).toBe(true);
+    expect(pasa('no-pasa', 'amplio')).toBe(false);
   });
 
   it('empieza por los barrios con menos planes y después re-chequea los vencidos', () => {
@@ -39,10 +41,10 @@ describe('umbral de gastronomía (≥ 4 estrellas y ≥ 100 puntuaciones)', () =
     expect(elegir(cands, estado, planes, '2026-12-08', 1).map((c: { id: string }) => c.id)).toEqual(['b']);
   });
 
-  it('nunca pasa de 30 por día ni del tope del mes (costo cero)', () => {
-    expect(cupoDeHoy({ mes: '2026-12', consultas: 0 }, '2026-12')).toBe(30);
-    expect(cupoDeHoy({ mes: '2026-12', consultas: 940 }, '2026-12')).toBe(10);
-    expect(cupoDeHoy({ mes: '2026-12', consultas: 990 }, '2026-12')).toBe(0);
-    expect(cupoDeHoy({ mes: '2026-11', consultas: 950 }, '2026-12')).toBe(30);
+  it('nunca más de 30 por día', () => {
+    expect(cupoDeHoy({}, '2026-12-08')).toBe(30);
+    const hechos = Object.fromEntries(Array.from({ length: 25 }, (_, i) => [`x${i}`, { chequeado: '2026-12-08' }]));
+    expect(cupoDeHoy(hechos, '2026-12-08')).toBe(5);
+    expect(cupoDeHoy(hechos, '2026-12-09')).toBe(30);
   });
 });

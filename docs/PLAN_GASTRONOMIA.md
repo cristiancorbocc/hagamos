@@ -1,7 +1,7 @@
 # Plan de gastronomía: guía de cafés, bares, pizzerías y restaurantes
 
 Plan del 08/12/2026 a partir del pedido del dueño ("el porteño ya recorrió lo emblemático y busca otras
-opciones"). Estado: **aprobado; el umbral se chequea con la Places API en su franja gratis (dueño, 08/12/2026).**
+opciones"). Estado: **estructura aprobada; el umbral se chequea a mano en el navegador, sin API ni tarjeta (dueño, 08/12/2026). Corte por confirmar.**
 
 ## 1. Dónde estamos (08/12/2026)
 
@@ -30,10 +30,13 @@ El chequeo de Maps se usa **solo como umbral**: se guarda "pasó el umbral el AA
 cantidad ni reseñas (regla de `hagamos-lugares`). Se re-chequea con la verificación de cada 45 días; si baja del
 umbral, sale.
 
-**Cómo se chequea (dueño, 08/12/2026):** Places API (Text Search), 30 por día y a costo cero: el robot corta en 30
-por día y 950 por mes (la franja gratis de Text Search Enterprise es de 1.000 por mes), y la clave lleva además una
-cuota diaria de 30 en la consola de Google. Script `scripts/gastronomia-umbral.mjs`, lógica y tests en
-`scripts/lib/umbral-gastro.mjs` / `src/places/umbralGastro.test.ts`.
+**Cómo se chequea (dueño, 08/12/2026: "no quiero poner la tarjeta"):** sin API. La tarea programada local
+`gastronomia-umbral` (08:00) abre la ficha pública de Maps de 30 lugares por día y anota con
+`scripts/gastronomia-umbral.mjs --anotar` solo el nivel: `pasa-exigente` (≥ 4,3★ y ≥ 500), `pasa-amplio`
+(≥ 4★ y ≥ 100), `no-pasa`, `cerrado` o `no-encontrado`. Así sirve cualquiera de los dos cortes en juego.
+
+👤 **Corte por confirmar:** la sesión de River informó "El exigente (4,3)" (4,3★, 500, 10 años); acá el dueño había
+pedido 4★/100 (2 años). Hasta que confirme, el relevamiento sigue pero no saca ni publica nada.
 
 ## 3. Estructura: pilar × sello × especialidad
 
@@ -109,8 +112,8 @@ Los `kind` actuales se mantienen (no se rompe nada); el pilar se deriva del `kin
 
 ## 6. Ritmo
 
-- Umbral: robot diario `gastronomia-umbral.yml` (05:00 ART, 30 por día, tope 950/mes, costo cero) con la
-  Places API; empieza por los barrios con menos planes (dueño, 08/12/2026). Ver `docs/AGENTES.md` → Gastronomía.
+- Umbral: tarea local diaria `gastronomia-umbral` (08:00, 30 por día, sin costo), del barrio con menos planes
+  al de más (dueño, 08/12/2026). Ver `docs/AGENTES.md` → Gastronomía.
 - Fase 1 (esta semana): campos nuevos + sello a los ~115 actuales + 40 lugares nuevos priorizando especialidades
   sin cobertura (vermuterías, napolitanas, colectividades, panaderías, cantinas).
 - Fase 2: 10 por día hasta llegar a ~300 de comer y beber, siempre con el filtro de entrada.
