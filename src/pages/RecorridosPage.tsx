@@ -8,11 +8,12 @@ import { RECORRIDOS, RECORRIDOS_PATH, recorridoBySlug, recorridoPath, type Recor
 import { Link } from '../router';
 import { NotFoundPage } from './NotFoundPage';
 import { PlanThumb } from '../components/PlanThumb';
+import { WALK_SLUGS } from '../i18n/langSwitch';
 
 const placeOf = (id: string) => PLACES.find((p) => p.id === id) as Place;
 
 /** Camino a pie en Google Maps, parada por parada (se abre en la app o en la web de Maps). */
-export function walkingUrl(r: Recorrido): string {
+export function walkingUrl(r: Pick<Recorrido, 'stops'>): string {
   const q = (id: string) => {
     const c = PLACE_COORDS[id];
     return c ? `${c[0]},${c[1]}` : `${placeOf(id).name}, Buenos Aires`;
@@ -33,7 +34,8 @@ export function whatsappText(r: Recorrido): string {
   return `Che, ¿hacemos esto? ${r.title}\n${stops}\n${guideShareUrl(recorridoPath(r.slug), 'whatsapp')}`;
 }
 
-function RouteMap({ r }: { r: Recorrido }) {
+/** Mapa del recorrido con las paradas numeradas (también lo usan los recorridos en inglés, con `en`). */
+export function RouteMap({ r, en = false }: { r: Pick<Recorrido, 'stops'>; en?: boolean }) {
   const pts = r.stops.flatMap((s) => {
     const c = PLACE_COORDS[s.place];
     const p = c ? toMap(c[0], c[1]) : null;
@@ -44,7 +46,7 @@ function RouteMap({ r }: { r: Recorrido }) {
   const rad = Math.max(9, Math.round(box.w / 32));
   return (
     <figure className="map-figure">
-      <svg className="map-svg" viewBox={`${box.x} ${box.y} ${box.w} ${box.h}`} role="img" aria-label={`Mapa del recorrido: ${r.stops.map((s) => placeOf(s.place).name).join(', ')}`}>
+      <svg className="map-svg" viewBox={`${box.x} ${box.y} ${box.w} ${box.h}`} role="img" aria-label={`${en ? 'Walking route map' : 'Mapa del recorrido'}: ${r.stops.map((s) => placeOf(s.place).name).join(', ')}`}>
         <image href="/mapa/base.webp" x={0} y={0} width={MAP_W} height={MAP_H} />
         <polyline className="map-route" points={pts.map((p) => `${p.x},${p.y}`).join(' ')} />
         {pts.map((p, i) => (
@@ -57,7 +59,7 @@ function RouteMap({ r }: { r: Recorrido }) {
         ))}
       </svg>
       <figcaption className="map-credit">
-        Mapa: © <a href="https://www.openstreetmap.org/copyright">colaboradores de OpenStreetMap</a>
+        {en ? 'Map' : 'Mapa'}: © <a href="https://www.openstreetmap.org/copyright">{en ? 'OpenStreetMap contributors' : 'colaboradores de OpenStreetMap'}</a>
       </figcaption>
     </figure>
   );
@@ -116,6 +118,14 @@ function Detail({ r }: { r: Recorrido }) {
       <p className="agenda-source">
         No publicamos horarios ni precios porque cambian: confirmá en el sitio oficial de cada lugar. <Link to="/agenda/hoy">Qué hay hoy en la agenda</Link> ·{' '}
         <Link to={RECORRIDOS_PATH}>Otros recorridos</Link>
+        {WALK_SLUGS[r.slug] && (
+          <>
+            {' '}·{' '}
+            <Link to={`/en/walks/${WALK_SLUGS[r.slug]}`} hrefLang="en" lang="en">
+              Read in English
+            </Link>
+          </>
+        )}
       </p>
     </article>
   );

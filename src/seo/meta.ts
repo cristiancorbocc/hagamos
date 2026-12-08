@@ -41,6 +41,8 @@ import { BLOG_PATH, BLOG_TAGS, BLOG_TAG_IDS, POSTS, postLang, postPath, postText
 import { LEGAL_PAGES, type LegalSlug } from '../pages/LegalPages';
 import { EN_DESCRIPTION, EN_FAQ, EN_PATH, EN_PLACES_DESCRIPTION, EN_PLACES_TITLE, EN_TITLE, enPlaceFaq } from '../pages/EnglishPage';
 import { EN_PLACES, EN_PLACE_IDS, EN_PLACES_PATH, enPlacePath } from '../places/en';
+import { WALKS, WALKS_PATH, walkOfRecorrido, walkPath } from '../places/walksEn';
+import { WALKS_DESCRIPTION, WALKS_TITLE } from '../pages/EnWalksPage';
 import { FAQ } from './faq';
 import { PLACE_SEO_TITLES } from './quickWins';
 import { INTENCIONES, MIN_PLANES, PLANES_PATH, planCount, planFaq, planPath, planSets } from '../planes/planes';
@@ -1086,6 +1088,7 @@ export function seoPages(
     {
       path: RECORRIDOS_PATH,
       file: 'recorridos.html',
+      alternates: langAlternates(RECORRIDOS_PATH, WALKS_PATH),
       title: seoTitle(`Recorridos a pie por Buenos Aires: un día por barrio`, SITE_NAME),
       description: clip(`${RECORRIDOS.length} días armados por barrio: San Telmo y La Boca, Recoleta, Palermo, el centro histórico y más, con paradas en orden, mapa y el camino en Google Maps.`),
       type: 'website',
@@ -1104,6 +1107,7 @@ export function seoPages(
     ...RECORRIDOS.map<PageMeta>((r) => ({
       path: recorridoPath(r.slug),
       file: `recorridos/${r.slug}.html`,
+      ...(walkOfRecorrido(r.slug) ? { alternates: langAlternates(recorridoPath(r.slug), walkPath(walkOfRecorrido(r.slug)!.slug)) } : {}),
       title: seoTitle(`${r.title}: recorrido a pie`, SITE_NAME),
       description: clip(r.lead),
       type: 'website' as const,
@@ -1125,6 +1129,56 @@ export function seoPages(
           },
         },
         crumbsLd([['Recorridos', RECORRIDOS_PATH], [r.title, recorridoPath(r.slug)]]),
+      ],
+      listed: true,
+    })),
+    // Recorridos en inglés (check de turismo, 08/12/2026).
+    {
+      path: WALKS_PATH,
+      file: 'en/walks.html',
+      lang: 'en',
+      alternates: langAlternates(RECORRIDOS_PATH, WALKS_PATH),
+      title: seoTitle(WALKS_TITLE, SITE_NAME),
+      description: clip(WALKS_DESCRIPTION),
+      type: 'website',
+      jsonLd: [
+        {
+          '@context': 'https://schema.org',
+          '@type': 'ItemList',
+          name: 'Walking routes in Buenos Aires',
+          numberOfItems: WALKS.length,
+          itemListElement: WALKS.map((w, i) => ({ '@type': 'ListItem', position: i + 1, name: w.title, url: absoluteUrl(walkPath(w.slug)) })),
+        },
+        crumbsLd([['In English', EN_PATH], ['Walks', WALKS_PATH]], true),
+      ],
+      listed: true,
+    },
+    ...WALKS.map<PageMeta>((w) => ({
+      path: walkPath(w.slug),
+      file: `en/walks/${w.slug}.html`,
+      lang: 'en',
+      alternates: langAlternates(recorridoPath(w.es), walkPath(w.slug)),
+      title: seoTitle(`${w.title}: a walking route`, SITE_NAME),
+      description: clip(w.lead),
+      type: 'website' as const,
+      jsonLd: [
+        {
+          '@context': 'https://schema.org',
+          '@type': 'TouristTrip',
+          name: w.title,
+          description: w.lead,
+          inLanguage: 'en',
+          url: absoluteUrl(walkPath(w.slug)),
+          itinerary: {
+            '@type': 'ItemList',
+            itemListElement: w.stops.map((s, i) => ({
+              '@type': 'ListItem',
+              position: i + 1,
+              item: { '@type': 'TouristAttraction', name: PLACES.find((p) => p.id === s.place)?.name, url: absoluteUrl(EN_PLACES[s.place] ? enPlacePath(s.place) : `/lugares/${s.place}`) },
+            })),
+          },
+        },
+        crumbsLd([['In English', EN_PATH], ['Walks', WALKS_PATH], [w.title, walkPath(w.slug)]], true),
       ],
       listed: true,
     })),
@@ -1358,6 +1412,7 @@ export function llmsTxt(missions: readonly Mission[], events: readonly AgendaEve
     '',
     `- [Things to do in Buenos Aires](${absoluteUrl(EN_PATH)}): guide for visitors: which neighborhoods to visit, must-see places, free things to do and what is on.`,
     `- [Best places to visit in Buenos Aires](${absoluteUrl(EN_PLACES_PATH)}): ${EN_PLACE_IDS.length} places with a page each in English: sights, parks, museums, historic cafés, steakhouses, pizza, jazz, tango and day trips.`,
+    `- [Walking routes in Buenos Aires](${absoluteUrl(WALKS_PATH)}): ${WALKS.length} self-guided days by neighborhood, with stops in order and the route on the map: ${WALKS.map((w) => `[${w.title}](${absoluteUrl(walkPath(w.slug))})`).join(', ')}.`,
     ...POSTS.filter((p) => p.status === 'published' && postLang(p) === 'en')
       .sort((a, b) => (b.updated ?? b.published).localeCompare(a.updated ?? a.published))
       .map((p) => `- [${p.title}](${absoluteUrl(postPath(p.slug))}): ${p.description}${p.verified ? ` Verified on ${p.verified}.` : ''} Full text: ${absoluteUrl(`${postPath(p.slug)}.md`)}`),

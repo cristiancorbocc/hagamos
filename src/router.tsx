@@ -183,7 +183,7 @@ export type Route =
   | { name: 'places'; id?: string; barrio?: string; tipo?: string }
   | { name: 'blog'; slug?: string; tag?: string }
   | { name: 'search' }
-  | { name: 'en'; place?: string; list?: boolean }
+  | { name: 'en'; place?: string; list?: boolean; walks?: boolean; walk?: string }
   | { name: 'legal'; page: string }
   | { name: 'not-found' };
 
@@ -227,6 +227,9 @@ export function matchRoute(path: string): Route {
   if (clean === '/en/places') return { name: 'en', list: true };
   const enPlace = /^\/en\/places\/([a-z0-9-]+)$/.exec(clean);
   if (enPlace?.[1]) return { name: 'en', place: enPlace[1] };
+  if (clean === '/en/walks') return { name: 'en', walks: true };
+  const enWalk = /^\/en\/walks\/([a-z0-9-]+)$/.exec(clean);
+  if (enWalk?.[1]) return { name: 'en', walk: enWalk[1] };
   if (clean === '/quienes-somos' || clean === '/privacidad' || clean === '/terminos' || clean === '/contacto' || clean === '/fotosbuenosaires') return { name: 'legal', page: clean.slice(1) };
   if (clean === '/lugares') return { name: 'places' };
   const tipo = /^\/lugares\/tipo\/([a-z0-9-]+)$/.exec(clean);

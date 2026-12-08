@@ -8,6 +8,8 @@ import { EN_KIND, EN_PLACES, EN_PLACE_IDS, EN_PLACES_PATH, EN_SECTIONS, enPlaceP
 import { PLACES, placeMapUrl, placePath, type Place } from '../places/places';
 import { Link } from '../router';
 import { postPath, visiblePosts } from '../blog/posts';
+import { EnWalks } from './EnWalksPage';
+import { WALKS, WALKS_PATH, walkPath } from '../places/walksEn';
 
 /** Every published guide in English, newest first. */
 const EN_GUIDES = visiblePosts(false, 'en');
@@ -64,6 +66,11 @@ const MUST_SEE: Array<[id: string, text: string]> = [
   ['colonia', 'Cross the river by ferry to Uruguay’s UNESCO-listed old town. Bring your passport.'],
 ];
 
+function EnWalksRoute({ slug }: { slug?: string }) {
+  useEnglish();
+  return <EnWalks slug={slug} />;
+}
+
 /** The page is in English: tell the browser and screen readers. */
 function useEnglish() {
   useEffect(() => {
@@ -75,8 +82,9 @@ function useEnglish() {
   }, []);
 }
 
-/** /en, /en/places and /en/places/:id. */
-export function EnglishRoute({ place, list }: { place?: string; list?: boolean }) {
+/** /en, /en/places, /en/places/:id, /en/walks and /en/walks/:slug. */
+export function EnglishRoute({ place, list, walks, walk }: { place?: string; list?: boolean; walks?: boolean; walk?: string }) {
+  if (walks || walk) return <EnWalksRoute slug={walk} />;
   if (place) return <EnPlaceDetail id={place} />;
   return list ? <EnPlacesIndex /> : <EnglishPage />;
 }
@@ -285,6 +293,18 @@ export function EnglishPage() {
       <p>
         Neighborhood guides in English: <Link to={postPath('things-to-do-in-san-telmo')}>San Telmo</Link> ·{' '}
         <Link to={postPath('things-to-do-in-palermo')}>Palermo</Link> · <Link to={postPath('things-to-do-in-recoleta')}>Recoleta</Link>.
+      </p>
+
+      <h2 id="walks">Self-guided walks</h2>
+      <p>
+        {WALKS.length} days by neighborhood with the stops in order, local tips and the route on the map:{' '}
+        {WALKS.map((w, i) => (
+          <span key={w.slug}>
+            {i > 0 && ' · '}
+            <Link to={walkPath(w.slug)}>{w.title}</Link>
+          </span>
+        ))}
+        . <Link to={WALKS_PATH}>All walks</Link>
       </p>
 
       <h2 id="must-see">12 must-see places</h2>

@@ -11,6 +11,17 @@ export const EN_GUIDE_SLUGS: readonly string[] = [
   'things-to-do-in-san-telmo', 'what-to-do-in-buenos-aires-when-it-rains',
 ];
 
+/** Recorridos a pie: slug en español → slug en inglés (/en/walks). Un test controla que coincida con src/places/walksEn.ts. */
+export const WALK_SLUGS: Readonly<Record<string, string>> = {
+  'san-telmo-y-la-boca': 'san-telmo-and-la-boca',
+  recoleta: 'recoleta',
+  'palermo-verde': 'palermo-parks',
+  'centro-historico': 'historic-center',
+  'puerto-madero-y-costanera-sur': 'puerto-madero-and-costanera-sur',
+  belgrano: 'belgrano',
+  'river-plate-y-nunez': 'river-plate-and-nunez',
+};
+
 /** ¿La página está en inglés? */
 export function isEnglishPath(path: string): boolean {
   const clean = path.replace(/\/+$/, '') || '/';
@@ -28,5 +39,12 @@ export function otherLanguagePath(path: string): string {
   if (clean === '/lugares') return '/en/places';
   const enPlace = /^\/en\/places\/([a-z0-9-]+)$/.exec(clean)?.[1];
   if (enPlace) return `/lugares/${enPlace}`;
+  if (clean === '/en/walks') return '/recorridos';
+  if (clean === '/recorridos') return '/en/walks';
+  const enWalk = /^\/en\/walks\/([a-z0-9-]+)$/.exec(clean)?.[1];
+  const esWalk = enWalk ? Object.keys(WALK_SLUGS).find((es) => WALK_SLUGS[es] === enWalk) : undefined;
+  if (esWalk) return `/recorridos/${esWalk}`;
+  const recorrido = /^\/recorridos\/([a-z0-9-]+)$/.exec(clean)?.[1];
+  if (recorrido && WALK_SLUGS[recorrido]) return `/en/walks/${WALK_SLUGS[recorrido]}`;
   return isEnglishPath(clean) ? '/de-visita' : '/en';
 }

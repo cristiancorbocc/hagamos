@@ -7,6 +7,7 @@ import { makeMission } from '../test/fixtures';
 import type { AgendaEvent } from '../events/importer';
 import { BLOG_TAG_IDS, POSTS, postPath } from '../blog/posts';
 import { RECORRIDOS } from '../places/recorridos';
+import { WALKS } from '../places/walksEn';
 import { ESCAPADAS } from '../escapadas/escapadas';
 import { barrioSlug } from '../events/zones';
 import { BARRIO_INTROS } from '../places/details';
@@ -122,6 +123,8 @@ describe('páginas y metadatos', () => {
       ['/arma-tu-salida', 'arma-tu-salida.html'],
       ['/recorridos', 'recorridos.html'],
       ...RECORRIDOS.map((r) => [`/recorridos/${r.slug}`, `recorridos/${r.slug}.html`]),
+      ['/en/walks', 'en/walks.html'],
+      ...WALKS.map((w) => [`/en/walks/${w.slug}`, `en/walks/${w.slug}.html`]),
       ['/escapadas', 'escapadas.html'],
       ...ESCAPADAS.map((e) => [`/escapadas/${e.slug}`, `escapadas/${e.slug}.html`]),
       ['/que-plan-va-con-vos', 'que-plan-va-con-vos.html'],
@@ -180,7 +183,7 @@ describe('archivos para buscadores', () => {
   it('sitemap con todas las páginas listadas', () => {
     const xml = sitemapXml(seoPages([mission]), '2026-11-10');
     expect(xml).toContain(`<loc>${SITE_URL}/idea/idea-x</loc>`);
-    expect(xml.match(/<url>/g)).toHaveLength(8 + POSTS.filter((p) => p.status === 'published').length + TAGS_USED.length + PLACE_PAGES.length + 9 + RECORRIDOS.length + 1 + ESCAPADAS.length + PLAN_PAGES.length + HOY_PAGES.length + 3 + 2); // +2: /juegos y /juegos/famoso-por-barrio (lanzados el 08/12/2026)
+    expect(xml.match(/<url>/g)).toHaveLength(8 + POSTS.filter((p) => p.status === 'published').length + TAGS_USED.length + PLACE_PAGES.length + 9 + RECORRIDOS.length + 1 + (1 + WALKS.length) + ESCAPADAS.length + PLAN_PAGES.length + HOY_PAGES.length + 3 + 2); // 1 + WALKS: /en/walks y cada recorrido en inglés; +2: /juegos y /juegos/famoso-por-barrio (lanzados el 08/12/2026)
   });
 
   it('llms.txt enumera las ideas con enlace', () => {

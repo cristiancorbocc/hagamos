@@ -213,7 +213,7 @@ function RoutePage({ route }: { route: ReturnType<typeof matchRoute> }) {
       const P = ssrComponents.English ?? LazyEnglish;
       return (
         <Suspense fallback={<p role="status">Loading…</p>}>
-          <P key={route.place ?? String(route.list ?? false)} place={route.place} list={route.list} />
+          <P key={route.walk ?? route.place ?? `${route.list ?? false}-${route.walks ?? false}`} place={route.place} list={route.list} walks={route.walks} walk={route.walk} />
         </Suspense>
       );
     }
