@@ -31,13 +31,15 @@ Horas de Buenos Aires (UTC−3).
 ## Cambios recientes (lo último arriba)
 
 - 08/12: **SEO/GEO de las páginas nuevas** (`/hoy/<barrio>` con la fecha en el título, `/ideas/en-casa` por público con cantidad, `/ideas/equipos` con tabla "de un vistazo") y **textos enteros en todo el sitio**: ~560 descripciones y 16 títulos cortados a mitad de palabra → corte en frase o palabra entera (`clip`, `escapadaSeoTitles`); `npm run seo` avisa los cortados. Detalle en `docs/SEO_GEO.md`.
-- 08/12: **Juegos porteños** (`context/propuesta-juegos.md`, `context/juegos-reglas.md`): Famoso por barrio con
-  armado de partida (equipos con nombre y color, 2/3/4 preguntas por equipo iguales para todos, reloj 30/60/90 s),
-  **pausa solo entre rondas** y editar puntos en cada pausa; **150 famosos** verificados (`context/famosos-150.md`,
-  Wikidata + Wikipedia). **Jugable y escondido** en `/juegos/famoso-por-barrio` (noindex, sin links ni sitemap;
-  código `src/juegos/`). Video explicativo v2 en `reports/juegos/` (no va a git). 👤 Pendiente: aprobar la
-  interacción por ronda y dispositivo (`context/juegos-interaccion.md`: "¿Quién soy?" en papel, todos a la vez),
-  segunda fuente de barrio para 48 famosos antes del lanzamiento, fecha de lanzamiento. Caricaturas: versión 2.
+- 08/12: **Juegos porteños** (`context/juegos-reglas.md`): Famoso por barrio **jugable y escondido** en
+  `/juegos/famoso-por-barrio` (noindex, sin links ni sitemap; código `src/juegos/`). Armado (equipos, 2/3/4
+  preguntas, reloj), pausa solo entre rondas, "¿Quién soy?" **en papel** todos a la vez (nadie escribe en pantalla),
+  final con **apuesta hasta lo ganado** dada vuelta a la cuenta de 3, pantalla siempre encendida. **147 famosos**
+  tras el doble chequeo en Wikipedia es/en/pt (salen 3; 32 barrios con 2 fuentes, 27 con 1; `context/famosos-150.md`).
+  QA: robot que juega 135 partidas por la pantalla sin trabarse (`JUEGOS_QA=todas npx vitest run
+  src/pages/juegos.partida.test.tsx`) + prueba a mano en celular/tablet, claro/oscuro. Video v2 en `reports/juegos/`.
+  👤 Pendiente: año con botones, modo tele y modo presentador (`context/juegos-interaccion.md`), reemplazos de los 3
+  que salieron, fecha de lanzamiento. Caricaturas: versión 2.
 - 07/12 noche: **propuesta de cuentas de usuario** en `context/propuesta-cuentas-registro.md` (sin código). Recomendación:
   no registrar todavía; Fase 0 sin cuenta y cuentas con Google + Cloudflare D1 al pasar el umbral. 👤 Espera decisión.
 - 07/12 noche, redes (dueño): **ningún turno vacío** (`reemplazo.mjs`: la pieza que no llega a la regla de 4 h o el
