@@ -121,19 +121,23 @@ function IdeaEquipoCard({ idea }: { idea: IdeaEquipo }) {
           ))}
         </ol>
       </details>
-      {idea.lugares.length > 0 && (
-        <>
+      {/* Siempre cinco bloques (etiquetas, título, gancho, cómo, dónde): en la compu cada uno comparte fila con los de
+          las tarjetas vecinas y quedan alineados (dueño, 08/12/2026). */}
+      <div className="idea-donde">
+        {idea.lugares.length > 0 && (
+          <>
+            <p>
+              <strong>Dónde hacerlo</strong> (lugares verificados de nuestra guía):
+            </p>
+            <LugaresDeIdea ids={idea.lugares} />
+          </>
+        )}
+        {idea.extra && (
           <p>
-            <strong>Dónde hacerlo</strong> (lugares verificados de nuestra guía):
+            <Link to={idea.extra.to}>{idea.extra.texto}</Link>
           </p>
-          <LugaresDeIdea ids={idea.lugares} />
-        </>
-      )}
-      {idea.extra && (
-        <p>
-          <Link to={idea.extra.to}>{idea.extra.texto}</Link>
-        </p>
-      )}
+        )}
+      </div>
     </article>
   );
 }
@@ -167,7 +171,7 @@ export function EquiposPage() {
               {OBJETIVOS[o].titulo} <span className="section-count">{lista.length}</span>
             </h2>
             <p>{OBJETIVOS[o].bajada}</p>
-            <ul className="card-list">
+            <ul className="card-list equipos-list">
               {lista.map((i) => (
                 <li key={i.id}>
                   <IdeaEquipoCard idea={i} />

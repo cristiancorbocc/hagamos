@@ -109,6 +109,16 @@
   margin: 0;
   scroll-snap-align: start;
 }
+/* Sin nada en las próximas 3 horas: el aviso ocupa el mismo lugar reservado, como caja (antes quedaba un hueco). */
+.pronto-vacio {
+  display: flex;
+  align-items: center;
+  margin: var(--s3) 0 0;
+  padding: var(--s3) var(--s4);
+  border: 1px dashed var(--border-strong);
+  border-radius: var(--r-card);
+  color: var(--ink-muted);
+}
 .pronto-list[aria-busy='true'] {
   margin-inline: 0;
   border-radius: var(--r-card);
@@ -245,6 +255,11 @@
   }
 }
 
+/* "¿Tenés una foto?": aire antes de los datos que siguen (los chips quedaban pegados al texto). */
+.pedir-foto {
+  margin-bottom: var(--s3);
+}
+
 /* Fichas a dos columnas en la compu: a la derecha, fija, la caja con fecha, lugar y acciones. */
 @media (min-width: 1024px) {
   .main > .detail.ficha,
@@ -273,6 +288,10 @@
   }
   .ficha-caja .event-facts {
     margin-top: var(--s3);
+  }
+  /* La caja arranca a la misma altura que la foto de la izquierda (antes, 4 px más arriba). */
+  .ficha-caja > :first-child {
+    margin-top: var(--s4);
   }
   /* Acciones en dos columnas: la principal (WhatsApp) y los links sueltos ocupan todo el ancho. */
   .ficha-caja .card-actions {
@@ -436,5 +455,52 @@
   .nav-sub a:hover,
   .nav-sub a[aria-current] {
     background: var(--brand-tint);
+  }
+}
+
+/* Team building: las cinco partes de cada tarjeta (etiquetas, título, gancho, cómo armarlo, dónde) alineadas con las
+   de sus vecinas de fila (dueño, 08/12/2026: "todo tiene que estar alineado"). */
+@media (min-width: 768px) {
+  .equipos-list > li {
+    display: grid;
+    grid-row: span 5;
+    grid-template-rows: subgrid;
+    row-gap: 0;
+  }
+  .equipos-list > li > .card {
+    display: grid;
+    grid-row: 1 / -1;
+    grid-template-rows: subgrid;
+    row-gap: var(--s2);
+    align-content: start;
+  }
+  .equipos-list .card > * {
+    margin-block: 0;
+  }
+  .equipos-list .card-top {
+    align-content: start;
+  }
+  .idea-donde > :first-child {
+    margin-top: 0;
+  }
+}
+
+/* Mapa y WhatsApp en la agenda del día: lado a lado y del mismo tamaño (antes, apilados y de dos anchos). */
+.map-cta:has(+ .share-guide),
+.map-cta + .share-guide {
+  display: inline-block;
+  margin: 0 var(--s2) var(--s3) 0;
+}
+.map-cta + .share-guide .btn {
+  padding: var(--s2) var(--s4);
+  font-size: 0.9375rem;
+}
+
+/* Lugares por zona, de a tres: sin tarjetas sueltas en la última fila mientras haya "Ver los N" (dueño, 08/12/2026). */
+@media (min-width: 1024px) {
+  .places .agenda-section:has(.section-link) .card-list > li:nth-child(3n + 1):last-child,
+  .places .agenda-section:has(.section-link) .card-list > li:nth-child(3n + 1):nth-last-child(2),
+  .places .agenda-section:has(.section-link) .card-list > li:nth-child(3n + 2):last-child {
+    display: none;
   }
 }

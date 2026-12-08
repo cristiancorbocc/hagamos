@@ -37,6 +37,13 @@
   listas de tres sin huérfano entre 768 y 1099 px, "Ver todo" sin cortarse en el celular, menú de 768 a 1023 px en un
   solo renglón (antes la lupa y EN bajaban) y aire bajo las pestañas de Ideas. Revisado en 375/768/1024/1280/1440,
   claro y oscuro.
+- 08/12/2026 (dueño: "todo tiene que estar alineado, best in class"): auditoría de alineación con medición
+  automática (22 páginas × 5 anchos: filas de tarjetas, textos cortados, scroll de costado) y revisión de capturas.
+  Arreglado: tarjetas de "Esta semana" y del clima a la misma altura y con el mismo estilo (subgrid); títulos de
+  "Explorá" alineados; Escapadas con etiquetas y "Sumar" al pie y el mismo margen que lugares y agenda, más aire bajo
+  los filtros; team building con etiquetas, título, gancho, "Cómo armarlo" y "Dónde" alineados entre tarjetas; Lugares
+  sin tarjeta suelta por zona en la compu; caja de la ficha a la altura de la foto; "Empieza pronto" vacío como caja;
+  mapa y WhatsApp lado a lado en la agenda del día. Regla en `docs/UX_UI.md`.
 
 ## Tanda 11 de diseño: tarjetas, fichas y embudo (07/12/2026, dueño: todo "ok" salvo "Verificado no")
 

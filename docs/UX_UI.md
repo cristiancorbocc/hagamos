@@ -94,6 +94,12 @@ mismo cambio.
 - 08/12/2026 (dueño: "sale rota, chequeá bien"): nunca reusar clases de layout (`home-city`, etc.) para una sección
   nueva: cada sección con su clase. Ningún cambio visual se da por hecho sin capturas en 375, 768, 1024, 1280 y
   1440 px, claro y oscuro (el encabezado en un solo renglón incluido).
+- 08/12/2026 (dueño: "los rectángulos tienen que estar alineados… todo tiene que estar alineado, best in class"):
+  regla de alineación. Columnas vecinas y tarjetas de una misma fila comparten filas con `grid-template-rows:
+  subgrid` (portada: "Esta semana" y clima; "Explorá"; team building), así título, controles, lista y pie arrancan a
+  la misma altura. En cada tarjeta, lo de abajo (etiquetas, "Sumar a mi salida", acciones) va al pie con
+  `margin-top: auto`. Mismo margen interno (32 px en la compu) y mismo título en todas las tarjetas. Sin tarjetas
+  sueltas en la última fila de una vista previa con "Ver los N". Un texto de vacío ocupa su lugar reservado como caja.
 - 07/12/2026 (dueño, tanda 11): texto blanco sobre foto siempre con degradé desde arriba del texto + sombra; diseño
   nuevo de tarjetas y fichas en `src/styles/fichas.css` (app.css está en el límite); fichas a dos columnas ≥1024 px
   (`ficha-grid`/`ficha-caja`); mini mapa = `MiniMapa` (mosaicos propios); datos de un vistazo = `DatosRapidos`.

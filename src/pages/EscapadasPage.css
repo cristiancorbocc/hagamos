@@ -39,6 +39,13 @@
 }
 
 /* ---------- Tarjetas con foto ---------- */
+/* Las etiquetas y "Sumar a mi salida" van al pie de cada tarjeta: en una fila quedan todas a la misma altura
+   (dueño, 08/12/2026: "todo tiene que estar alineado"). Mismo margen interno que las tarjetas de lugares y agenda. */
+.band + .escapada-grid,
+.band + .escapada-filtro-nota {
+  margin-top: var(--s5);
+}
+
 .escapada-grid {
   list-style: none;
   margin: 0 0 var(--s5);
@@ -115,14 +122,16 @@
 
 .escapada-card__body {
   display: flex;
+  flex: 1;
   flex-direction: column;
   gap: var(--s1);
-  padding: var(--s3) var(--s4) var(--s4);
+  padding: var(--s4) var(--s6) var(--s5);
 }
 
 .escapada-card__title {
   margin: 0;
   font-size: 1.1875rem;
+  font-weight: 750;
   line-height: 1.2;
 }
 
@@ -151,8 +160,8 @@
 
 .escapada-tags {
   list-style: none;
-  margin: var(--s1) 0 0;
-  padding: 0;
+  margin: auto 0 0;
+  padding: var(--s2) 0 0;
   display: flex;
   flex-wrap: wrap;
   gap: 6px;
@@ -303,6 +312,7 @@
   z-index: 1;
   align-self: flex-start;
   margin-top: var(--s3);
+  padding-left: 0;
 }
 
 .escapada-filtro-nota {

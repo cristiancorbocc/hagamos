@@ -55,32 +55,36 @@ export function HomeWeather() {
           Ver la guía<span className="visually-hidden">: {pick.guide.label}</span>
         </Link>
       </div>
-      <p className="weather-line" aria-live="polite">
-        {line ?? (ready ? '¿Cómo está el día? Elegí y te paso planes.' : 'Mirando el pronóstico de hoy…')}
-      </p>
-      <div className="when-links" role="group" aria-label="¿Cómo está el día?">
-        {CLIMA_KINDS.map((k) => (
-          <button
-            key={k}
-            type="button"
-            className="btn btn--chip"
-            aria-pressed={k === kind}
-            data-ev="weather_pick"
-            data-ev-type="chip"
-            data-ev-label={k}
-            onClick={() => {
-              touched.current = true;
-              setReady(true);
-              setKind(k);
-            }}
-          >
-            {CLIMA_PICKS[k].chip}
-          </button>
-        ))}
+      {/* Línea, chips y bajada en un solo bloque: en la compu comparte filas (título, controles, lista, pie) con
+          "Esta semana", así las tarjetas de las dos columnas quedan a la misma altura. */}
+      <div className="weather-controls">
+        <p className="weather-line" aria-live="polite">
+          {line ?? (ready ? '¿Cómo está el día? Elegí y te paso planes.' : 'Mirando el pronóstico de hoy…')}
+        </p>
+        <div className="when-links" role="group" aria-label="¿Cómo está el día?">
+          {CLIMA_KINDS.map((k) => (
+            <button
+              key={k}
+              type="button"
+              className="btn btn--chip"
+              aria-pressed={k === kind}
+              data-ev="weather_pick"
+              data-ev-type="chip"
+              data-ev-label={k}
+              onClick={() => {
+                touched.current = true;
+                setReady(true);
+                setKind(k);
+              }}
+            >
+              {CLIMA_PICKS[k].chip}
+            </button>
+          ))}
+        </div>
+        <p className="city-where">
+          <strong>{pick.title}.</strong> {pick.text}
+        </p>
       </div>
-      <p className="city-where">
-        <strong>{pick.title}.</strong> {pick.text}
-      </p>
       <ul className="city-list">
         {pick.places.map((p) => (
           <li key={p.id}>
