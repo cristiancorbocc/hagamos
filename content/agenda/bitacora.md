@@ -85,3 +85,4 @@ Lo más nuevo arriba. Cada entrada: cuántas actividades se sumaron, re-verifica
 - **Hueco más grande:** stand-up, ferias y mercados, gastronomía y barrios del sur y oeste (Mataderos, Barracas, Boedo, Villa Urquiza).
 - **Idea:** buscar las fichas de MALBA (Viva Frida, Belkis Ayón) para sumar muestras largas, y probar las fichas de Paseo La Plaza para stand-up.
 - 👤 Para el dueño: habilitar entradas.cckonex.org y buenosaires.gob.ar/usinadelarte en la red del entorno (docs/AGENTES.md).
+- 08/12/2026: +1 por propuesta recibida por mail (Galería Nora Fisch, cierre de Corporum Solidorum), validada en el Instagram oficial de la galería.

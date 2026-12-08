@@ -3359,5 +3359,27 @@
     "sourceName": "Complejo Teatral de Buenos Aires",
     "sourceLicense": "Verificado por Che, hagamos en la fuente oficial",
     "fetchedAt": "2026-12-08"
+  },
+  {
+    "id": "cur-corporum-solidorum-cierre-nora-fisch",
+    "title": "Corporum Solidorum: collage sonoro y cierre de la muestra",
+    "description": "Alan Courtis y Gastón Pérsico arman en vivo un collage sonoro con los discos y sonidos de su muestra de fotos, collages y tapas de vinilos, y la despiden con un brindis. Es la última oportunidad de verla.",
+    "category": "Exposición",
+    "venue": "Galería Nora Fisch",
+    "address": "Av. San Juan 701",
+    "barrio": "San Telmo",
+    "lat": -34.62188,
+    "lng": -58.37577,
+    "free": null,
+    "start": "2026-12-10",
+    "end": "2026-12-10",
+    "days": [
+      "2026-12-10"
+    ],
+    "schedule": "Jueves 10 de diciembre a las 18 h puntual, en las salas del subsuelo de la galería.",
+    "sourceUrl": "https://www.instagram.com/galerianorafisch/p/DgsO4glRLzz/",
+    "sourceName": "Galería Nora Fisch",
+    "sourceLicense": "Verificado por Che, hagamos en la fuente oficial",
+    "fetchedAt": "2026-12-08"
   }
 ]
