@@ -45,6 +45,9 @@ del mercado o no sale). Consultado el agente de UX/UI (`guardian-ux`): su inform
 
 ## 3. Los 4 juegos
 
+**Reglas completas, pantallas y tabla de puntos de cada juego: `context/juegos-reglas.md`.** Si algo de acá no
+coincide, manda ese archivo.
+
 ### 3.1 Famoso por barrio (45-55 min · 2-4 equipos) · idea del dueño
 
 Trivia con **100 famosos muy famosos ligados a un barrio porteño**: el famoso lo conoce todo el mundo; lo que se
@@ -61,7 +64,7 @@ juega es descubrir de qué barrio es. Cada respuesta cierra con el barrio en el 
 
 - **El mes de nacimiento**, que proponía el dueño, va como **pregunta bonus** (+5) y no como ronda: es casi azar y
   sola baja el ritmo. El año, en cambio, funciona muy bien con puntos por cercanía.
-- Comodines: "50 y 50", "Doble", "Pista extra" (en "¿Quién soy?").
+- Comodines: "50 y 50" y "Segunda oportunidad" (en "¿Quién soy?").
 - Una partida usa unas 45 preguntas; 100 famosos dan más de 400 combinaciones, alcanzan para muchas partidas sin
   repetir.
 
