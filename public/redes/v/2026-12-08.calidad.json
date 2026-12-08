@@ -1,0 +1,34 @@
+{
+  "guion": "17a642c1174932c2",
+  "version": "v2-crf18",
+  "width": 1080,
+  "height": 1920,
+  "bitrate": 3792533,
+  "seconds": 17.8,
+  "music": "neosoul-urbano-reels-88",
+  "voz": "es-AR-ElenaNeural",
+  "motorVoz": "edge",
+  "vozLocutor": "elena",
+  "vozCierre": "sin-vueltas",
+  "vozPerfil": "aprobada",
+  "sfx": true,
+  "portada": 0.2,
+  "remotion": {
+    "plantilla": "foco",
+    "look": {
+      "paleta": "noche",
+      "titulo": "contorno",
+      "transicion": "zoom"
+    },
+    "fotos": [
+      "pexels-33126413",
+      "pexels-33126408",
+      "pexels-33126369",
+      "pexels-34995890"
+    ],
+    "bpm": 88.5
+  },
+  "at": "2026-12-08T11:03:42.469Z",
+  "ok": true,
+  "problems": []
+}

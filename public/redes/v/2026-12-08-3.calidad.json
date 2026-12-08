@@ -1,0 +1,33 @@
+{
+  "guion": "b615bee3696be25a",
+  "version": "v2-crf18",
+  "width": 1080,
+  "height": 1920,
+  "bitrate": 3773247,
+  "seconds": 24.5,
+  "music": "afro-groove-reels-100",
+  "voz": "es-AR-ElenaNeural",
+  "motorVoz": "edge",
+  "vozLocutor": "elena",
+  "vozCierre": "sin-vueltas",
+  "vozPerfil": "charla",
+  "sfx": true,
+  "portada": 0.2,
+  "remotion": {
+    "plantilla": "lista",
+    "look": {
+      "paleta": "naranja",
+      "titulo": "bloque",
+      "transicion": "flash"
+    },
+    "fotos": [
+      "san-isidro",
+      "parque-avellaneda",
+      "republica-de-los-ninos"
+    ],
+    "bpm": 99.55
+  },
+  "at": "2026-12-08T11:01:25.862Z",
+  "ok": true,
+  "problems": []
+}
