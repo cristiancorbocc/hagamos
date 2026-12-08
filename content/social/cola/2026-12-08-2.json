@@ -116,13 +116,13 @@
   "hilo": {
     "serie": "finde-en-caba",
     "nombre": "Finde en CABA",
-    "posicion": 4,
-    "total": 7,
+    "posicion": 5,
+    "total": 8,
     "rol": "sigue",
     "ancla": {
-      "stem": "2026-12-08",
-      "publishAt": "12:30",
-      "barrio": "San Nicolás"
+      "stem": "2026-12-08-6",
+      "publishAt": "15:30",
+      "barrio": "Retiro"
     }
   }
 }

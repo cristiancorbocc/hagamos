@@ -8,6 +8,8 @@
 //
 //   node scripts/social/cobertura.mjs [--horas 24] [--estricto]   → --estricto sale con error si falta algo
 import { existsSync, readFileSync, writeFileSync } from 'node:fs';
+import { leerFeriados } from './contexto-temporal.mjs';
+import { leerReservas, piezaDeReserva } from './reemplazo.mjs';
 import { SLOT_STEM, slotsFor, validatePost } from './validate.mjs';
 
 export const ANTICIPACION_HORAS = 24;
@@ -50,7 +52,28 @@ export function faltantes(nowMs, { horas = ANTICIPACION_HORAS, leer, validar = v
     .filter(Boolean);
 }
 
-export function reporteMd(nowMs, falta, horas = ANTICIPACION_HORAS) {
+/**
+ * Feriados (dueño, 08/12/2026: "¿por qué no teníamos contenido hoy?"). El 08/12 la rutina no pudo escribir 5 turnos
+ * (en feriado solo valen parques, paseos y miradores o lugares con "abreFeriado") y las 4 reservas eran museos, bares y
+ * pizzerías: ninguna validaba y el turno de las 15:30 salió vacío. Ahora, para cada feriado de los próximos
+ * DIAS_AVISO_FERIADO días, cuántas reservas validan a la tarde; menos de MIN_RESERVAS_FERIADO es aviso.
+ */
+export const DIAS_AVISO_FERIADO = 30;
+export const MIN_RESERVAS_FERIADO = 2;
+export function reservasFeriados(nowMs, { feriados = leerFeriados(), reservas = leerReservas(), validar = validatePost, dias = DIAS_AVISO_FERIADO } = {}) {
+  const hoy = enBA(nowMs).fecha;
+  const hasta = sumarDia(hoy, dias);
+  return Object.keys(feriados)
+    .filter((f) => f >= hoy && f <= hasta)
+    .sort()
+    .map((fecha) => {
+      const turno = { date: fecha, publishAt: '15:30', voz: { bloques: ['(prueba de reserva)'] } };
+      const sirven = reservas.filter((r) => !validar(piezaDeReserva(r, turno), { stem: `${fecha}-6` }).length).map((r) => r.id);
+      return { fecha, nombre: feriados[fecha].nombre, sirven };
+    });
+}
+
+export function reporteMd(nowMs, falta, horas = ANTICIPACION_HORAS, feriadosRes = []) {
   const { fecha, hora } = enBA(nowMs);
   const total = turnosEnVentana(nowMs, horas).length;
   const L = [`# Cobertura de la cola (${fecha} ${hora} de Buenos Aires)`, '', `> Lo escribe \`node scripts/social/cobertura.mjs\`. Regla del dueño (07/12/2026): todo turno de las próximas ${horas} h tiene su pieza lista y validada.`, ''];
@@ -58,6 +81,10 @@ export function reporteMd(nowMs, falta, horas = ANTICIPACION_HORAS) {
   else {
     L.push(`**Faltan ${falta.length} de ${total} turnos.** Escribilos primero, el que sale antes primero:`, '', '| Turno | Archivo | Problema |', '|---|---|---|');
     for (const f of falta) L.push(`| ${f.fecha} ${f.hora} | cola/${f.stem}.json | ${f.problema.replace(/\|/g, '/')} |`);
+  }
+  if (feriadosRes.length) {
+    L.push('', `## Reservas para feriados (próximos ${DIAS_AVISO_FERIADO} días; mínimo ${MIN_RESERVAS_FERIADO} que validen)`, '');
+    for (const x of feriadosRes) L.push(`- ${x.fecha} (${x.nombre}): ${x.sirven.length} ${x.sirven.length < MIN_RESERVAS_FERIADO ? '**FALTAN**' : 'ok'}${x.sirven.length ? ` (${x.sirven.join(', ')})` : ''}`);
   }
   return `${L.join('\n')}\n`;
 }
@@ -68,7 +95,9 @@ if (process.argv[1]?.endsWith('cobertura.mjs')) {
   const now = Date.now();
   const leer = (stem) => (existsSync(`content/social/cola/${stem}.json`) ? JSON.parse(readFileSync(`content/social/cola/${stem}.json`, 'utf8')) : null);
   const falta = faltantes(now, { horas, leer });
-  writeFileSync(REPORTE, reporteMd(now, falta, horas));
+  const fer = reservasFeriados(now);
+  writeFileSync(REPORTE, reporteMd(now, falta, horas, fer));
+  for (const x of fer.filter((y) => y.sirven.length < MIN_RESERVAS_FERIADO)) console.log(`::warning::feriado ${x.fecha} (${x.nombre}): solo ${x.sirven.length} reservas validan; escribí reservas al aire libre o con "abreFeriado" en content/social/reserva/`);
   for (const f of falta) console.log(`::warning::cola a menos de ${horas} h sin pieza lista: ${f.fecha} ${f.hora} (${f.stem}) ${f.problema}`);
   console.log(falta.length ? `Faltan ${falta.length} turnos de las próximas ${horas} h (${REPORTE}).` : `Cola completa para las próximas ${horas} h.`);
   if (falta.length && process.argv.includes('--estricto')) process.exit(1);

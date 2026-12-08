@@ -7,22 +7,22 @@
     "modo": "exploracion"
   },
   "barrio": "San Telmo",
-  "estilo": "papel",
+  "estilo": "naranja",
   "link": "https://www.chehagamos.com/lugares/parque-lezama",
   "sources": [
     "src/places/details.ts#parque-lezama",
     "src/places/details.ts#pasaje-lanin",
-    "src/places/details.ts#parque-de-los-patricios"
+    "src/places/details.ts#nueva-pompeya"
   ],
   "experimento": {
     "hipotesis": "Un recorrido del sur en orden y a pie, con el error que te ahorrás, se guarda para el próximo día libre.",
-    "cambio": "\"Cómo Hacerlo Bien\" del sur: Parque Lezama, Pasaje Lanín y Parque de los Patricios, en placas."
+    "cambio": "\"Cómo Hacerlo Bien\" del sur: Parque Lezama, Pasaje Lanín y Nueva Pompeya, en placas."
   },
   "slides": [
     {
       "kind": "cover",
       "title": "El sur en orden, sin apuro",
-      "subtitle": "Lezama, Lanín y Patricios en 3 pasos"
+      "subtitle": "Lezama, Lanín y Pompeya en 3 pasos"
     },
     {
       "kind": "item",
@@ -49,14 +49,14 @@
     },
     {
       "kind": "item",
-      "title": "Parque de los Patricios",
+      "title": "Nueva Pompeya",
       "lines": [
-        "Diseñado por Carlos Thays.",
-        "A pasos de la cancha de Huracán."
+        "Santuario neogótico en Esquiú y Sáenz.",
+        "El barrio que Manzi llamó de tango."
       ],
       "grafico": true,
-      "lugar": "parque-de-los-patricios",
-      "barrio": "Parque Patricios"
+      "lugar": "nueva-pompeya",
+      "barrio": "Nueva Pompeya"
     },
     {
       "kind": "closing",
@@ -66,26 +66,26 @@
   ],
   "instagram": {
     "format": "carousel",
-    "caption": "El sur en tres pasos, en este orden.\n\n1. Parque Lezama: barranca, árboles enormes y esculturas. Según la tradición, en esa zona se fundó por primera vez la ciudad.\n2. Pasaje Lanín, en Barracas: una cuadra con las fachadas cubiertas de mosaicos de Marino Santa María. Es corta: no vayas solo por eso.\n3. Parque de los Patricios: diseñado por Carlos Thays sobre los antiguos corrales del sur, a pasos de la cancha de Huracán.\n\nGuardalo para cuando vayas. Más paseos en chehagamos.com (link en la bio).\n\n#buenosaires #santelmo #barracas #quehacerenbuenosaires",
+    "caption": "El sur en tres pasos, en este orden.\n\n1. Parque Lezama: barranca, árboles enormes y esculturas. Según la tradición, en esa zona se fundó por primera vez la ciudad.\n2. Pasaje Lanín, en Barracas: una cuadra con las fachadas cubiertas de mosaicos de Marino Santa María. Es corta: no vayas solo por eso.\n3. Nueva Pompeya: el santuario neogótico de Esquiú y Sáenz. Escuchá Sur, de Homero Manzi, antes de ir.\n\nGuardalo para cuando vayas. Más paseos en chehagamos.com (link en la bio).\n\n#buenosaires #santelmo #barracas #quehacerenbuenosaires",
     "alt": [
       "Portada: El sur en orden, sin apuro.",
       "Parque Lezama.",
       "Pasaje Lanín.",
-      "Parque de los Patricios.",
+      "Nueva Pompeya.",
       "Cierre: Más paseos del sur en chehagamos.com."
     ]
   },
   "tiktok": {
     "format": "video",
-    "title": "Cómo hacer el sur en orden: Lezama, Lanín y Patricios",
-    "caption": "Parque Lezama, Pasaje Lanín y Parque de los Patricios, en orden. Guardalo para cuando vayas. Más en chehagamos.com #buenosaires #santelmo #barracas #parquepatricios"
+    "title": "Cómo hacer el sur en orden: Lezama, Lanín y Pompeya",
+    "caption": "Parque Lezama, Pasaje Lanín y Nueva Pompeya, en orden. Guardalo para cuando vayas. Más en chehagamos.com #buenosaires #santelmo #barracas #pompeya"
   },
   "youtube": {
-    "title": "El sur de Buenos Aires en orden: Lezama, Lanín y Patricios #Shorts",
-    "description": "Parque Lezama, el Pasaje Lanín de Barracas y el Parque de los Patricios, en ese orden. Más: https://www.chehagamos.com/lugares/parque-lezama\n\n#buenosaires"
+    "title": "El sur de Buenos Aires en orden: Lezama, Lanín y Pompeya #Shorts",
+    "description": "Parque Lezama, el Pasaje Lanín de Barracas y el santuario de Nueva Pompeya, en ese orden. Más: https://www.chehagamos.com/lugares/parque-lezama\n\n#buenosaires"
   },
   "facebook": {
-    "text": "El sur en orden: el Parque Lezama, el Pasaje Lanín en Barracas (es corto: sumalo, no vayas solo por eso) y el Parque de los Patricios, obra de Carlos Thays. Más: https://www.chehagamos.com/lugares/parque-lezama"
+    "text": "El sur en orden: el Parque Lezama, el Pasaje Lanín en Barracas (es corto: sumalo, no vayas solo por eso) y el santuario de Nueva Pompeya. Más: https://www.chehagamos.com/lugares/parque-lezama"
   },
   "contexto": {
     "dia_semana": "martes",
@@ -103,22 +103,22 @@
   },
   "portada": {
     "familia": "B",
-    "variante": "tipo-papel"
+    "variante": "tipo-naranja"
   },
   "voz": {
     "duo": true,
     "bloques": [
-      "¡El sur tiene su orden! Tres paradas: de Lezama a Patricios.",
+      "¡El sur tiene su orden! Tres paradas: de Lezama a Pompeya.",
       "Primero, sombra y esculturas en el *Parque Lezama*.",
       "Después, *Lanín*: la obra de Marino Santa María.",
-      "Y cerrá en *Patricios*, el barrio del Globo."
+      "Y cerrá en *Pompeya*, con el tango Sur en los auriculares."
     ]
   },
   "hilo": {
     "serie": "finde-en-caba",
     "nombre": "Finde en CABA",
-    "posicion": 5,
-    "total": 7,
+    "posicion": 6,
+    "total": 8,
     "rol": "sigue",
     "ancla": {
       "stem": "2026-12-08-2",

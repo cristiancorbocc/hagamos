@@ -1,0 +1,102 @@
+{
+  "reserva": "Reserva apta para feriados: paseos y parques al aire libre del sur (abren todos los días). Sin fechas ni eventos.",
+  "pillar": "Salir",
+  "estilo": "noche",
+  "link": "https://www.chehagamos.com/lugares/nueva-pompeya",
+  "formatoEditorial": "como-hacer",
+  "motor": {
+    "modo": "exploracion"
+  },
+  "barrio": "Nueva Pompeya",
+  "sources": [
+    "src/places/details.ts#estacion-constitucion",
+    "src/places/details.ts#parque-de-los-patricios",
+    "src/places/details.ts#nueva-pompeya"
+  ],
+  "experimento": {
+    "hipotesis": "Una reserva al aire libre sostiene el horario también en feriados (todo abre).",
+    "cambio": "Reserva de feriado: El sur tanguero, de día y en orden."
+  },
+  "slides": [
+    {
+      "kind": "cover",
+      "title": "El sur tanguero, de día y en orden",
+      "subtitle": "Constitución, Patricios y Pompeya"
+    },
+    {
+      "kind": "item",
+      "title": "Estación Constitución",
+      "lines": [
+        "Entrá al hall y mirá para arriba.",
+        "Mejor de día: hay mucho movimiento."
+      ],
+      "grafico": true,
+      "lugar": "estacion-constitucion",
+      "barrio": "Constitución",
+      "evitar": "Ir de noche"
+    },
+    {
+      "kind": "item",
+      "title": "Parque de los Patricios",
+      "lines": [
+        "Diseño de Carlos Thays.",
+        "Sobre los antiguos corrales del sur."
+      ],
+      "grafico": true,
+      "lugar": "parque-de-los-patricios",
+      "barrio": "Parque Patricios"
+    },
+    {
+      "kind": "item",
+      "title": "Nueva Pompeya",
+      "lines": [
+        "Santuario neogótico en Esquiú y Sáenz.",
+        "El barrio que Manzi llamó de tango."
+      ],
+      "grafico": true,
+      "lugar": "nueva-pompeya",
+      "barrio": "Nueva Pompeya"
+    },
+    {
+      "kind": "closing",
+      "title": "Guardalo para un día libre",
+      "subtitle": "Más del sur en chehagamos.com"
+    }
+  ],
+  "instagram": {
+    "format": "carousel",
+    "caption": "El sur tanguero, de día y en este orden.\n\n1. Estación Constitución: entrá al hall aunque no viajes y mirá para arriba. Es zona de mucho movimiento: andá de día.\n2. Parque de los Patricios: diseñado por Carlos Thays sobre los antiguos corrales del sur.\n3. Nueva Pompeya: el santuario neogótico de Esquiú y Sáenz. Escuchá Sur, de Homero Manzi, antes de ir.\n\nGuardalo para un día libre. Más en chehagamos.com (link en la bio).\n\n#buenosaires #pompeya #parquepatricios #quehacerenbuenosaires",
+    "alt": [
+      "Portada: El sur tanguero, de día y en orden.",
+      "Estación Constitución.",
+      "Parque de los Patricios.",
+      "Nueva Pompeya.",
+      "Cierre: Más del sur en chehagamos.com."
+    ]
+  },
+  "tiktok": {
+    "format": "video",
+    "title": "El sur tanguero en orden: Constitución, Patricios y Pompeya",
+    "caption": "Hall de Constitución, Parque de los Patricios y el santuario de Pompeya. Guardalo. Más en chehagamos.com #buenosaires #pompeya"
+  },
+  "youtube": {
+    "title": "El sur tanguero de Buenos Aires en 3 paradas #Shorts",
+    "description": "El hall de la Estación Constitución, el Parque de los Patricios de Carlos Thays y el santuario de Nueva Pompeya. Más: https://www.chehagamos.com/lugares/nueva-pompeya\n\n#buenosaires"
+  },
+  "facebook": {
+    "text": "El sur tanguero, de día y en orden: el hall de Constitución, el Parque de los Patricios y el santuario de Nueva Pompeya. Más: https://www.chehagamos.com/lugares/nueva-pompeya"
+  },
+  "portada": {
+    "familia": "C",
+    "variante": "contraste-noche"
+  },
+  "voz": {
+    "duo": true,
+    "bloques": [
+      "¡Sur, paredón y después! Tres paradas: de Constitución a Pompeya.",
+      "En *Constitución*, el techo del hall te frena en seco.",
+      "Después, el verde de Thays en *Patricios*.",
+      "Y cerrá en *Pompeya*, el barrio del tango de Manzi."
+    ]
+  }
+}

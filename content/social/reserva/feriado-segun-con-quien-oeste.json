@@ -1,0 +1,101 @@
+{
+  "reserva": "Reserva apta para feriados: plazas, parques y paseos del oeste (abren todos los días). Sin fechas ni eventos.",
+  "pillar": "Salir",
+  "estilo": "naranja",
+  "link": "https://www.chehagamos.com/lugares/parque-avellaneda",
+  "formatoEditorial": "segun-con-quien",
+  "motor": {
+    "modo": "exploracion"
+  },
+  "barrio": "Flores",
+  "sources": [
+    "src/places/details.ts#plaza-flores",
+    "src/places/details.ts#parque-avellaneda",
+    "src/places/details.ts#plaza-arenales"
+  ],
+  "experimento": {
+    "hipotesis": "Una reserva al aire libre sostiene el horario también en feriados (todo abre).",
+    "cambio": "Reserva de feriado: El oeste según con quién vas."
+  },
+  "slides": [
+    {
+      "kind": "cover",
+      "title": "El oeste según con quién vas",
+      "subtitle": "Solo, con chicos o en pareja"
+    },
+    {
+      "kind": "item",
+      "title": "Plaza Flores",
+      "lines": [
+        "Para ir solo.",
+        "Basílica enfrente y casas bajas cerca."
+      ],
+      "grafico": true,
+      "lugar": "plaza-flores",
+      "barrio": "Flores"
+    },
+    {
+      "kind": "item",
+      "title": "Parque Avellaneda",
+      "lines": [
+        "Para ir con chicos.",
+        "Árboles centenarios y una casona."
+      ],
+      "grafico": true,
+      "lugar": "parque-avellaneda",
+      "barrio": "Parque Avellaneda"
+    },
+    {
+      "kind": "item",
+      "title": "Plaza Arenales",
+      "lines": [
+        "Para ir en pareja.",
+        "Casonas y calles tranquilas."
+      ],
+      "grafico": true,
+      "lugar": "plaza-arenales",
+      "barrio": "Villa Devoto"
+    },
+    {
+      "kind": "closing",
+      "title": "Mandáselo a quien va con vos",
+      "subtitle": "Más del oeste en chehagamos.com"
+    }
+  ],
+  "instagram": {
+    "format": "carousel",
+    "caption": "El oeste, según con quién vas.\n\nSolo: Plaza Flores, con la Basílica de San José de Flores enfrente; seguí caminando hacia las casas bajas de Flores Norte.\nCon chicos: Parque Avellaneda, con árboles centenarios y la casona de los Olivera; da para un picnic.\nEn pareja: Plaza Arenales, el corazón de Villa Devoto, con casonas y calles tranquilas.\n\nMandáselo a quien va con vos. Más en chehagamos.com (link en la bio).\n\n#buenosaires #flores #villadevoto #quehacerenbuenosaires",
+    "alt": [
+      "Portada: El oeste según con quién vas.",
+      "Plaza Flores.",
+      "Parque Avellaneda.",
+      "Plaza Arenales.",
+      "Cierre: Más del oeste en chehagamos.com."
+    ]
+  },
+  "tiktok": {
+    "format": "video",
+    "title": "El oeste porteño según con quién vas",
+    "caption": "Plaza Flores, Parque Avellaneda y Plaza Arenales. Mandáselo a quien va con vos. Más en chehagamos.com #buenosaires #flores #villadevoto"
+  },
+  "youtube": {
+    "title": "El oeste de Buenos Aires según con quién vas #Shorts",
+    "description": "Solo, Plaza Flores; con chicos, Parque Avellaneda; en pareja, Plaza Arenales en Villa Devoto. Más: https://www.chehagamos.com/lugares/parque-avellaneda\n\n#buenosaires"
+  },
+  "facebook": {
+    "text": "El oeste según con quién vas: Plaza Flores si vas solo, Parque Avellaneda con chicos y Plaza Arenales en Villa Devoto en pareja. Más: https://www.chehagamos.com/lugares/parque-avellaneda"
+  },
+  "portada": {
+    "familia": "B",
+    "variante": "tipo-naranja"
+  },
+  "voz": {
+    "duo": true,
+    "bloques": [
+      "¿Y si cruzás al oeste? Hay un plan para cada compañía.",
+      "Solo, una vuelta por *Plaza Flores* y su basílica.",
+      "Con los nenes, picnic en el *Parque Avellaneda*.",
+      "Y de a dos, las casonas de *Villa Devoto*."
+    ]
+  }
+}

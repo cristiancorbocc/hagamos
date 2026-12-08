@@ -6,12 +6,12 @@
   "motor": {
     "modo": "exploracion"
   },
-  "barrio": "Núñez",
-  "estilo": "naranja",
+  "barrio": "Vicente López",
+  "estilo": "papel",
   "link": "https://www.chehagamos.com/lugares/reserva-costanera-sur",
   "sources": [
     "src/places/details.ts#reserva-costanera-sur",
-    "src/places/details.ts#parque-de-los-ninos",
+    "src/places/details.ts#parque-memoria",
     "src/places/details.ts#paseo-de-la-costa-vicente-lopez"
   ],
   "experimento": {
@@ -24,8 +24,8 @@
   "slides": [
     {
       "kind": "cover",
-      "title": "Si pasa los 30 °C: tres lugares con río",
-      "subtitle": "Aire, sombra y costa"
+      "title": "Si pasa los 30 °C: buscá el río",
+      "subtitle": "Tres costas para respirar"
     },
     {
       "kind": "item",
@@ -40,14 +40,14 @@
     },
     {
       "kind": "item",
-      "title": "Parque de los Niños",
+      "title": "Parque de la Memoria",
       "lines": [
-        "Frente al río, con bicisenda.",
-        "En el límite con Vicente López."
+        "Frente al río, en Costanera Norte.",
+        "Un lugar de memoria: andá con respeto."
       ],
       "grafico": true,
-      "lugar": "parque-de-los-ninos",
-      "barrio": "Núñez"
+      "lugar": "parque-memoria",
+      "barrio": "Belgrano"
     },
     {
       "kind": "item",
@@ -68,26 +68,26 @@
   ],
   "instagram": {
     "format": "carousel",
-    "caption": "Si pasa los 30 °C, buscá el río.\n\nReserva Ecológica Costanera Sur: senderos entre lagunas y pastizales, a pocas cuadras de los rascacielos.\nParque de los Niños (Núñez): frente al río, con juegos, bicisenda y paseo costero.\nPaseo de la Costa de Vicente López: kilómetros de costa con muelle, faro y canchas.\n\nLlevá agua y gorra. Guardalo para el próximo día de calor. Más en chehagamos.com (link en la bio).\n\n#buenosaires #calor #quehacerenbuenosaires",
+    "caption": "Si pasa los 30 °C, buscá río y sombra.\n\nReserva Ecológica Costanera Sur: senderos entre lagunas y pastizales, a pocas cuadras de los rascacielos.\nParque de la Memoria (Costanera Norte): frente al río, con el monumento a las víctimas del terrorismo de Estado.\nPaseo de la Costa de Vicente López: kilómetros de costa con muelle, faro y canchas.\n\nLlevá agua y gorra. Guardalo para el próximo día de calor. Más en chehagamos.com (link en la bio).\n\n#buenosaires #calor #quehacerenbuenosaires",
     "alt": [
-      "Portada: Si pasa los 30 °C: tres lugares con río.",
+      "Portada: Si pasa los 30 °C: buscá el río.",
       "Reserva Costanera Sur.",
-      "Parque de los Niños.",
+      "Parque de la Memoria.",
       "Paseo de la Costa.",
       "Cierre: Más planes al aire libre en chehagamos.com."
     ]
   },
   "tiktok": {
     "format": "video",
-    "title": "Si pasa los 30 °C: tres lugares con río en Buenos Aires",
-    "caption": "Reserva Costanera Sur, Parque de los Niños y Paseo de la Costa. Guardalo para el próximo día de calor. Más en chehagamos.com #buenosaires #calor"
+    "title": "Si pasa los 30 °C: tres lugares para el calor en Buenos Aires",
+    "caption": "Reserva Costanera Sur, Parque de la Memoria y Paseo de la Costa. Guardalo para el próximo día de calor. Más en chehagamos.com #buenosaires #calor"
   },
   "youtube": {
-    "title": "Calor en Buenos Aires: 3 lugares con río #Shorts",
-    "description": "Para los días de más de 30 °C: la Reserva Ecológica Costanera Sur, el Parque de los Niños y el Paseo de la Costa de Vicente López. Más: https://www.chehagamos.com/lugares/reserva-costanera-sur\n\n#buenosaires"
+    "title": "Calor en Buenos Aires: 3 lugares para respirar #Shorts",
+    "description": "Para los días de más de 30 °C: la Reserva Ecológica Costanera Sur, el Parque de la Memoria y el Paseo de la Costa de Vicente López. Más: https://www.chehagamos.com/lugares/reserva-costanera-sur\n\n#buenosaires"
   },
   "facebook": {
-    "text": "Si pasa los 30 °C, buscá el río: la Reserva Ecológica Costanera Sur, el Parque de los Niños en Núñez y el Paseo de la Costa de Vicente López. Llevá agua y gorra. Más: https://www.chehagamos.com/lugares/reserva-costanera-sur"
+    "text": "Si pasa los 30 °C, buscá río y sombra: la Reserva Ecológica Costanera Sur, el Parque de la Memoria y el Paseo de la Costa de Vicente López. Llevá agua y gorra. Más: https://www.chehagamos.com/lugares/reserva-costanera-sur"
   },
   "contexto": {
     "dia_semana": "martes",
@@ -105,22 +105,22 @@
   },
   "portada": {
     "familia": "B",
-    "variante": "tipo-naranja"
+    "variante": "tipo-papel"
   },
   "voz": {
     "duo": true,
     "bloques": [
-      "¿Treinta grados y sin aire? Tres lugares con río.",
+      "¿Treinta grados y sin aire? Tres lugares para respirar.",
       "La *Reserva Costanera Sur*, un respiro verde junto al centro.",
-      "El *Parque de los Niños*, para pedalear mirando el agua.",
+      "El *Parque de la Memoria*, frente al río y en silencio.",
       "Y el *Paseo de la Costa*, hasta que baje el sol."
     ]
   },
   "hilo": {
     "serie": "finde-en-caba",
     "nombre": "Finde en CABA",
-    "posicion": 7,
-    "total": 7,
+    "posicion": 8,
+    "total": 8,
     "rol": "cierra",
     "ancla": {
       "stem": "2026-12-08-3",

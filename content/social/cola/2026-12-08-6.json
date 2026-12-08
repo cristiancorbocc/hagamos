@@ -1,0 +1,128 @@
+{
+  "date": "2026-12-08",
+  "publishAt": "15:30",
+  "pillar": "Salir",
+  "formatoEditorial": "ranking",
+  "motor": {
+    "modo": "exploracion"
+  },
+  "barrio": "Retiro",
+  "estilo": "noche",
+  "link": "https://www.chehagamos.com/lugares/plaza-san-martin",
+  "sources": [
+    "src/places/details.ts#parque-saavedra",
+    "src/places/details.ts#barrancas-belgrano",
+    "src/places/details.ts#plaza-san-martin"
+  ],
+  "experimento": {
+    "hipotesis": "Un podio con criterio propio (de la tercera a la primera) retiene hasta el final y la discusión del orden trae comentarios.",
+    "cambio": "Primer \"El Ranking\": podio de lugares para tirarse en el pasto, en placas."
+  },
+  "slides": [
+    {
+      "kind": "cover",
+      "title": "Podio para tirarse en el pasto",
+      "subtitle": "De la tercera a la primera"
+    },
+    {
+      "kind": "item",
+      "title": "3. Parque Saavedra",
+      "lines": [
+        "Parque de barrio amplio.",
+        "Juegos y pasto de sobra."
+      ],
+      "grafico": true,
+      "lugar": "parque-saavedra",
+      "barrio": "Saavedra"
+    },
+    {
+      "kind": "item",
+      "title": "2. Barrancas de Belgrano",
+      "lines": [
+        "Parque en desnivel.",
+        "Árboles añosos y una glorieta."
+      ],
+      "grafico": true,
+      "lugar": "barrancas-belgrano",
+      "barrio": "Belgrano"
+    },
+    {
+      "kind": "item",
+      "title": "1. Plaza San Martín",
+      "lines": [
+        "Barranca con árboles enormes.",
+        "Vista a la Torre Monumental."
+      ],
+      "grafico": true,
+      "lugar": "plaza-san-martin",
+      "barrio": "Retiro"
+    },
+    {
+      "kind": "closing",
+      "title": "¿Cuál pondrías primero?",
+      "subtitle": "Más parques en chehagamos.com"
+    }
+  ],
+  "instagram": {
+    "format": "carousel",
+    "caption": "Nuestro podio para tirarse en el pasto, de la tercera a la primera.\n\n3. Parque Saavedra: parque de barrio amplio, con juegos y pasto para una tarde tranquila.\n2. Barrancas de Belgrano: parque en desnivel con árboles añosos y una glorieta.\n1. Plaza San Martín: barrancas con árboles enormes, palacios alrededor y vista a la Torre Monumental.\n\n¿Cuál pondrías primero? Más parques en chehagamos.com (link en la bio).\n\n#buenosaires #parques #quehacerenbuenosaires",
+    "alt": [
+      "Portada: Podio para tirarse en el pasto.",
+      "3. Parque Saavedra.",
+      "2. Barrancas de Belgrano.",
+      "1. Plaza San Martín.",
+      "Cierre: Más parques en chehagamos.com."
+    ]
+  },
+  "tiktok": {
+    "format": "video",
+    "title": "Podio porteño para tirarse en el pasto",
+    "caption": "Parque Saavedra, Barrancas de Belgrano y Plaza San Martín. ¿Cuál pondrías primero? Más en chehagamos.com #buenosaires #parques"
+  },
+  "youtube": {
+    "title": "Podio de parques de Buenos Aires para tirarse en el pasto #Shorts",
+    "description": "Tercero, Parque Saavedra; segundo, Barrancas de Belgrano; primero, Plaza San Martín. Más: https://www.chehagamos.com/lugares/plaza-san-martin\n\n#buenosaires"
+  },
+  "facebook": {
+    "text": "Nuestro podio para tirarse en el pasto: tercero, Parque Saavedra; segundo, Barrancas de Belgrano; primero, Plaza San Martín. ¿Cuál pondrías primero? Más: https://www.chehagamos.com/lugares/plaza-san-martin"
+  },
+  "contexto": {
+    "dia_semana": "martes",
+    "franja": "tarde",
+    "es_feriado": true,
+    "vispera_feriado": false,
+    "finde_largo": true,
+    "finde_xl": true,
+    "dias_libres_restantes": 0,
+    "after_office_ok": false,
+    "clima_caba": null,
+    "mood_calendario": "finde-xl",
+    "angulo": "Último día del finde XL: mañana se vuelve a trabajar. Plan tranquilo, de día y cerca, para cerrar el finde sin trasnochar.",
+    "serie": "finde-en-caba"
+  },
+  "portada": {
+    "familia": "C",
+    "variante": "contraste-noche"
+  },
+  "voz": {
+    "duo": true,
+    "bloques": [
+      "¡Podio de pasto porteño! Tres lugares: de la tercera a la primera.",
+      "Tercero, *Saavedra*: lona, mate y nadie apurado.",
+      "Segundo, las *Barrancas de Belgrano*, en subida y bajada.",
+      "Y primera, *Plaza San Martín*: palacios alrededor y sombra de sobra."
+    ]
+  },
+  "hilo": {
+    "serie": "finde-en-caba",
+    "nombre": "Finde en CABA",
+    "posicion": 4,
+    "total": 8,
+    "rol": "sigue",
+    "ancla": {
+      "stem": "2026-12-08",
+      "publishAt": "12:30",
+      "barrio": "San Nicolás"
+    }
+  }
+}
