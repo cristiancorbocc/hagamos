@@ -44,6 +44,22 @@ describe('Juegos (escondidos)', () => {
       </RouterProvider>,
     );
     expect(screen.getAllByRole('link').filter((a) => a.getAttribute('href')?.startsWith('/juegos/'))).toHaveLength(1);
+    // La segunda tarjeta es "Próximamente" y no es un link.
+    const pronto = screen.getByText('Próximamente').closest('.juegos-tarjeta')!;
+    expect(pronto.tagName).toBe('DIV');
+    expect(screen.getByText('Preguntas frecuentes')).toBeTruthy();
+  });
+
+  it('al entrar al juego lo primero es el video de cómo se juega', () => {
+    pagina();
+    const video = document.querySelector<HTMLVideoElement>('.juego-video video')!;
+    expect(video.querySelector('source')?.getAttribute('src')).toBe('/juegos/famoso-por-barrio.mp4');
+    expect(video.getAttribute('poster')).toBe('/juegos/famoso-por-barrio-video.webp');
+    expect(video.hasAttribute('autoplay')).toBe(false);
+    expect(screen.getByRole('link', { name: 'Ya sé jugar: armar la partida' }).getAttribute('href')).toBe('#armar-partida');
+    expect(document.getElementById('armar-partida')?.tagName).toBe('FORM');
+    // El video está antes que el armado.
+    expect(video.compareDocumentPosition(document.getElementById('armar-partida')!) & Node.DOCUMENT_POSITION_FOLLOWING).toBeTruthy();
   });
 
   it('armado: equipos, preguntas, tiempo y duración; antes de empezar avisa pausa y celulares', () => {

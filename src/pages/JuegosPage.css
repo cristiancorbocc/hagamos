@@ -461,3 +461,78 @@
   opacity: 0.45;
   cursor: not-allowed;
 }
+
+/* Lanzamiento (08/12/2026): tarjetas de /juegos con portada, "Próximamente" y video del juego. */
+.juegos-lista {
+  display: grid;
+  gap: var(--s4);
+}
+@media (min-width: 48rem) {
+  .juegos-lista {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+.juegos-tarjeta {
+  height: 100%;
+  padding: 0;
+  overflow: hidden;
+}
+.juegos-tarjeta-img {
+  display: block;
+  width: 100%;
+  height: auto;
+  aspect-ratio: 16 / 9;
+  object-fit: cover;
+}
+.juegos-tarjeta-cuerpo {
+  display: flex;
+  flex-direction: column;
+  gap: var(--s2);
+  padding: var(--s5);
+}
+.juegos-tarjeta-cta {
+  margin-top: auto;
+  font-weight: 700;
+  color: var(--accent);
+}
+a.juegos-tarjeta:hover .juegos-tarjeta-cta,
+a.juegos-tarjeta:focus-visible .juegos-tarjeta-cta {
+  text-decoration: underline;
+}
+.juegos-tarjeta--pronto {
+  border-style: dashed;
+  background: transparent;
+  color: var(--ink-muted);
+  justify-content: center;
+  min-height: 12rem;
+}
+.juegos-pronto {
+  align-self: flex-start;
+  padding: var(--s1) var(--s3);
+  border-radius: 999px;
+  background: var(--sun, #ffc21a);
+  color: #121212;
+  font-weight: 700;
+  font-size: 0.875rem;
+}
+.juegos-faq dt {
+  font-weight: 700;
+  margin-top: var(--s4);
+}
+.juegos-faq dd {
+  margin: var(--s1) 0 0;
+}
+.juego-video {
+  margin: var(--s5) 0;
+}
+.juego-video-player {
+  display: block;
+  width: 100%;
+  height: auto;
+  aspect-ratio: 16 / 9;
+  border-radius: var(--r-card);
+  background: #121212;
+}
+#armar-partida {
+  scroll-margin-top: var(--s5);
+}

@@ -42,8 +42,9 @@ Horas de Buenos Aires (UTC−3).
 - 08/12 (mejora diaria): revisión rotativa lote 2 (10 lugares con `verified` 08/12), +4 bares notables con foto real (279 lugares), propuestas #13 a #15 esperando "Aprobado"; detalle en `DECISIONS.md`.
 - 08/12: **SEO/GEO de las páginas nuevas** (`/hoy/<barrio>` con la fecha en el título, `/ideas/en-casa` por público con cantidad, `/ideas/equipos` con tabla "de un vistazo") y **textos enteros en todo el sitio**: ~560 descripciones y 16 títulos cortados a mitad de palabra → corte en frase o palabra entera (`clip`, `escapadaSeoTitles`); `npm run seo` avisa los cortados. Detalle en `docs/SEO_GEO.md`.
 - 08/12 (SEO diario 10:00): test `/que-plan-va-con-vos` con texto de los 7 resultados (cortas: 0); títulos de Hormiga Negra y Peñón del Águila; pendiente: 262 descripciones cortadas de la agenda, Navidad en inglés, medir quick wins desde el 20/12.
-- 08/12: **Juegos porteños** (`context/juegos-reglas.md`): Famoso por barrio **jugable y escondido** en
-  `/juegos/famoso-por-barrio` (noindex, sin links ni sitemap; código `src/juegos/`). Armado (equipos, 2/3/4
+- 08/12: **Juegos porteños LANZADOS** (`context/juegos-reglas.md`, DECISIONS): `/juegos` indexable, en el sitemap y
+  en Ideas, con tarjeta de Famoso por barrio + "Próximamente"; el juego abre con el video de cómo se juega
+  (`public/juegos/`). Código `src/juegos/`. Armado (equipos, 2/3/4
   preguntas, reloj), pausa solo entre rondas, "¿Quién soy?" **en papel** todos a la vez (nadie escribe en pantalla),
   final con **apuesta hasta lo ganado** dada vuelta a la cuenta de 3, pantalla siempre encendida. **147 famosos**
   tras el doble chequeo en Wikipedia es/en/pt (salen 3; 32 barrios con 2 fuentes, 27 con 1; `context/famosos-150.md`).
@@ -55,8 +56,8 @@ Horas de Buenos Aires (UTC−3).
   en navegador real (2/3/4 equipos × 30/60/90 s), celular, tablet y oscuro. Arreglado: rebote no resaltaba al equipo,
   toques perdidos antes de que cargue, desempate sin tests.
   cama musical tipo juego hecha con MusicGen local).
-  👤 Pendiente: año con botones, modo tele y modo presentador (`context/juegos-interaccion.md`), reemplazos de los 3
-  que salieron, fecha de lanzamiento. Caricaturas: versión 2.
+  👤 Pendiente: segundo juego (sin registro) y desde el tercero con registro (decidir cuentas); año con botones, modo
+  tele y presentador (`context/juegos-interaccion.md`); reemplazos de los 3 famosos que salieron. Caricaturas: v2.
 - 08/12: **Ideas** con foto en toda tarjeta (4 bancos `ref-casa-*`, 56 fotos de Commons miradas; equipos con la foto
   del lugar), subsecciones **A tu medida · Planes caseros · Planes empresariales · Planes familiares · ¿Qué plan va
   con vos?** con pestañas también en resultados, test con barra de progreso, guías con dos llamados ("Chusmeá más

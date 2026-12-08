@@ -9,6 +9,7 @@ import {
   NOMBRES_SUGERIDOS,
   RONDAS,
   STORAGE_KEY,
+  FAMOSO_VIDEO,
   VISTOS_KEY,
   leerVistos,
   sumarVistos,
@@ -208,6 +209,41 @@ function semillaNueva(): number {
 
 const nadaQueEscuchar = () => () => {};
 
+/**
+ * Video introductorio (dueño, 08/12/2026): lo primero que se ve al entrar al juego. Sin reproducción automática (el
+ * navegador no deja con sonido y la explicación es la voz); los subtítulos van en la imagen.
+ */
+function VideoIntro() {
+  const visto = useRef(false);
+  return (
+    <section className="juego-video" aria-labelledby="juego-video-titulo">
+      <h2 id="juego-video-titulo" className="section-title">
+        Mirá cómo se juega <span className="juego-nota">(3 minutos)</span>
+      </h2>
+      <video
+        className="juego-video-player"
+        controls
+        playsInline
+        preload="none"
+        poster={FAMOSO_VIDEO.poster}
+        width="1280"
+        height="720"
+        onPlay={() => {
+          if (visto.current) return;
+          visto.current = true;
+          trackEvent('juego', { item_id: 'famoso-por-barrio', label: 'video' });
+        }}
+      >
+        <source src={FAMOSO_VIDEO.src} type="video/mp4" />
+        <track kind="captions" src={FAMOSO_VIDEO.subtitulos} srcLang="es" label="Español" />
+      </video>
+      <p>
+        <a href="#armar-partida">Ya sé jugar: armar la partida</a>
+      </p>
+    </section>
+  );
+}
+
 function Armado({ inicial, guardada, onEmpezar, onRetomar, onDescartar }: { inicial?: Equipo[]; guardada: Partida | null; onEmpezar: (c: { equipos: Equipo[]; preguntas: CantidadPreguntas; tiempo: Tiempo }) => void; onRetomar: () => void; onDescartar: () => void }) {
   const [equipos, setEquipos] = useState<Equipo[]>(
     inicial ?? [
@@ -237,6 +273,8 @@ function Armado({ inicial, guardada, onEmpezar, onRetomar, onDescartar }: { inic
         147 famosos nacidos en la Ciudad de Buenos Aires. ¿De qué barrio son? ¿Cuándo nacieron? ¿Quién es por las pistas? De 2 a 4 equipos, en una sola pantalla que ve toda la mesa.
       </p>
 
+      {guardada ? null : <VideoIntro />}
+
       {guardada && (
         <div className="juego-retomar">
           <p>
@@ -255,6 +293,7 @@ function Armado({ inicial, guardada, onEmpezar, onRetomar, onDescartar }: { inic
       )}
 
       <form
+        id="armar-partida"
         className="juego-armado"
         onSubmit={(ev) => {
           ev.preventDefault();

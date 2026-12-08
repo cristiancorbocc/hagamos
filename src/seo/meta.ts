@@ -13,6 +13,9 @@ import { AGE_BANDS, agesLabel } from '../domain/labels';
 import { AGE_INFO, FAMILY_FAQ, FAMILY_PATH, agePath, familyPlans } from '../family/family';
 import { EN_CASA_FAQ, EN_CASA_PATH, PUBLICOS_CASA, enCasaPath, ideasEnCasa } from '../ideas/enCasa';
 import { EQUIPOS_FAQ, EQUIPOS_PATH, IDEAS_EQUIPOS } from '../ideas/equipos';
+import { JUEGOS_FAQ } from '../juegos/faq';
+import { FAMOSOS as FAMOSOS_JUEGO } from '../juegos/famosos';
+import { FAMOSO_VIDEO } from '../juegos/famosoPorBarrio';
 import { FINDE_OG_PATH } from '../events/findeOg';
 import { FECHAS, MINIMO_ACTIVIDADES, fechaLanding, fechasCercanas } from '../events/fechas';
 import { LANDINGS, datedLanding, weekendLabel, type Landing } from '../events/landings';
@@ -954,26 +957,48 @@ export function seoPages(
       listed: false,
       noindex: true,
     },
-    // Juegos (08/12/2026): escondidos hasta que el dueño los lance (noindex, fuera del sitemap y de llms.txt).
+    // Juegos: lanzados por el dueño el 08/12/2026 (indexables, en el sitemap y en Ideas).
     {
       path: '/juegos',
       file: 'juegos.html',
-      title: seoTitle('Juegos', SITE_NAME),
-      description: 'Juegos de cultura porteña para jugar en grupo, gratis, en una sola pantalla.',
+      title: seoTitle('Juegos porteños para jugar en grupo, gratis', SITE_NAME),
+      description: `Juegos porteños para jugar en grupo en una sola pantalla. Famoso por barrio: ${FAMOSOS_JUEGO.length} famosos de la Ciudad. Gratis y sin registrarse.`,
       type: 'website',
-      jsonLd: [],
-      listed: false,
-      noindex: true,
+      jsonLd: [
+        {
+          '@context': 'https://schema.org',
+          '@type': 'CollectionPage',
+          name: 'Juegos porteños',
+          url: absoluteUrl('/juegos'),
+          inLanguage: 'es-AR',
+          hasPart: [{ '@type': 'WebPage', name: 'Famoso por barrio', url: absoluteUrl('/juegos/famoso-por-barrio') }],
+        },
+        faqLd(JUEGOS_FAQ.map((f) => ({ question: f.q, answer: f.a }))),
+        crumbsLd([['Ideas', '/ideas'], ['Juegos', '/juegos']]),
+      ],
+      listed: true,
     },
     {
       path: '/juegos/famoso-por-barrio',
       file: 'juegos/famoso-por-barrio.html',
-      title: seoTitle('Famoso por barrio', SITE_NAME),
-      description: '150 famosos nacidos en la Ciudad de Buenos Aires: ¿de qué barrio son, cuándo nacieron, quién es por las pistas? De 2 a 4 equipos.',
+      title: seoTitle('Famoso por barrio: juego de famosos porteños', SITE_NAME),
+      description: `Juego gratis de 2 a 4 equipos con ${FAMOSOS_JUEGO.length} famosos porteños: ¿de qué barrio son, cuándo nacieron, quién es por las pistas? Con video para aprender.`,
       type: 'website',
-      jsonLd: [],
-      listed: false,
-      noindex: true,
+      jsonLd: [
+        {
+          '@context': 'https://schema.org',
+          '@type': 'VideoObject',
+          name: 'Famoso por barrio: cómo se juega',
+          description: 'Explicación del juego Famoso por barrio de Che, hagamos: armado, las 6 rondas, el rol del anfitrión y la final con apuestas.',
+          thumbnailUrl: absoluteUrl(FAMOSO_VIDEO.poster),
+          contentUrl: absoluteUrl(FAMOSO_VIDEO.src),
+          uploadDate: '2026-12-08',
+          duration: FAMOSO_VIDEO.duracion,
+          inLanguage: 'es-AR',
+        },
+        crumbsLd([['Ideas', '/ideas'], ['Juegos', '/juegos'], ['Famoso por barrio', '/juegos/famoso-por-barrio']]),
+      ],
+      listed: true,
     },
     {
       path: '/creditos-fotos',

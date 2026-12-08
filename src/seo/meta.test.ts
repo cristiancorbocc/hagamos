@@ -180,7 +180,7 @@ describe('archivos para buscadores', () => {
   it('sitemap con todas las páginas listadas', () => {
     const xml = sitemapXml(seoPages([mission]), '2026-11-10');
     expect(xml).toContain(`<loc>${SITE_URL}/idea/idea-x</loc>`);
-    expect(xml.match(/<url>/g)).toHaveLength(8 + POSTS.filter((p) => p.status === 'published').length + TAGS_USED.length + PLACE_PAGES.length + 9 + RECORRIDOS.length + 1 + ESCAPADAS.length + PLAN_PAGES.length + HOY_PAGES.length + 3);
+    expect(xml.match(/<url>/g)).toHaveLength(8 + POSTS.filter((p) => p.status === 'published').length + TAGS_USED.length + PLACE_PAGES.length + 9 + RECORRIDOS.length + 1 + ESCAPADAS.length + PLAN_PAGES.length + HOY_PAGES.length + 3 + 2); // +2: /juegos y /juegos/famoso-por-barrio (lanzados el 08/12/2026)
   });
 
   it('llms.txt enumera las ideas con enlace', () => {

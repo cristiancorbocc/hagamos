@@ -1,5 +1,13 @@
 # DECISIONS — MVP local HAGAMOS (2026-11-10)
 
+## Lanzamiento de Juegos (08/12/2026, dueño: "lanzar oficialmente la sección de juegos")
+- `/juegos` y `/juegos/famoso-por-barrio` pasan a ser indexables, entran al sitemap y a Ideas (pestaña "Juegos").
+- Página con dos tarjetas: Famoso por barrio y "Próximamente" (un juego nuevo, sin link).
+- Al entrar al juego, lo primero es el video de cómo se juega (720p, 6 MB, subtítulos en la imagen y en `.vtt`;
+  sin reproducción automática), con el atajo "Ya sé jugar: armar la partida".
+- Modelo de producto: los 2 primeros juegos sin registro; desde el tercero, con registro (cuentas todavía sin decidir:
+  `context/propuesta-cuentas-registro.md`). En la página solo se dice "gratis y sin registrarse".
+
 ## River Plate: guía, plan y el doble que Boca (08/12/2026, dueño: "me gustaría que River apareciera el doble de veces que La Boca")
 
 - **Qué:** guía `/blog/visitar-river-plate-museo-y-monumental` y su versión en inglés

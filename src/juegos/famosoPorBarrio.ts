@@ -12,6 +12,15 @@ import { FAMOSOS, type Famoso, type Vinculo } from './famosos';
 export const JUEGOS_PATH = '/juegos';
 export const FAMOSO_PATH = '/juegos/famoso-por-barrio';
 export const STORAGE_KEY = 'hagamos:juego:famoso';
+/** Video introductorio (dueño, 08/12/2026: aparece al entrar al juego). 1280×720, ~6 MB, subtítulos en la imagen. */
+export const FAMOSO_VIDEO = {
+  src: '/juegos/famoso-por-barrio.mp4',
+  poster: '/juegos/famoso-por-barrio-video.webp',
+  tarjeta: '/juegos/famoso-por-barrio-tarjeta.webp',
+  /** Los subtítulos también van en la imagen; esta pista es para lectores y quien los quiera aparte. */
+  subtitulos: '/juegos/famoso-por-barrio.vtt',
+  duracion: 'PT3M44S',
+} as const;
 /** Una partida guardada vence a las 12 h. */
 export const VENCE_MS = 12 * 60 * 60 * 1000;
 
