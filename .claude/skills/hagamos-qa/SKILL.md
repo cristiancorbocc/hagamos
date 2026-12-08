@@ -39,5 +39,12 @@ URLs absolutas a https://www.chehagamos.com, fechas ISO y nada vacío. Si falla,
 SEO, accesibilidad y buenas prácticas ≥95 (falla); velocidad ≥85 (avisa). Si baja la velocidad: LCP (foto principal
 con prioridad), JS sin usar, imágenes.
 
+## Juegos (/juegos)
+Antes de lanzar o cambiar un juego (dueño, 08/12/2026: "que esté perfecto para salir"):
+`JUEGOS_QA=todas npx vitest run src/juegos src/pages/juegos` (sorteo con 27 combinaciones × 300 semillas, partidas
+seguidas con memoria, robot de 135 partidas por la pantalla) y una partida completa por cada combinación de 2/3/4
+equipos × 30/60/90 s en navegador real con tamaño de celular, más tablet y oscuro. `JUEGOS_QA_LOG=<archivo>` guarda
+los podios para medir si algún equipo tiene ventaja por el orden.
+
 ## Reportar
 Qué se probó, con qué comando y el resultado real. Nunca afirmar algo que no se corrió.

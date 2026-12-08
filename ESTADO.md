@@ -46,8 +46,11 @@ Horas de Buenos Aires (UTC−3).
   tras el doble chequeo en Wikipedia es/en/pt (salen 3; 32 barrios con 2 fuentes, 27 con 1; `context/famosos-150.md`).
   **Dinámico** (dueño 08/12): cada partida usa primero los famosos que no salieron en ese navegador
   (`hagamos:juego:famoso:vistos`) y sortea las pistas de "¿Quién soy?" y la final.
-  QA: robot que juega 135 partidas por la pantalla sin trabarse (`JUEGOS_QA=todas npx vitest run
-  src/pages/juegos.partida.test.tsx`) + prueba a mano en celular/tablet, claro/oscuro. Video v3 en `reports/juegos/` (apertura "Che, hagamos presenta" y
+  QA para salir (08/12): `JUEGOS_QA=todas npx vitest run src/juegos src/pages/juegos` = 8.100 sorteos (27
+  combinaciones × 300 semillas, cada uno con sus 6 reemplazos por corte), 40 partidas seguidas por configuración, pistas
+  de los 147 y robot de 135 partidas que controla marcador, relojes, podio y errores de React; más 9 partidas completas
+  en navegador real (2/3/4 equipos × 30/60/90 s), celular, tablet y oscuro. Arreglado: rebote no resaltaba al equipo,
+  toques perdidos antes de que cargue, desempate sin tests.
   cama musical tipo juego hecha con MusicGen local).
   👤 Pendiente: año con botones, modo tele y modo presentador (`context/juegos-interaccion.md`), reemplazos de los 3
   que salieron, fecha de lanzamiento. Caricaturas: versión 2.
