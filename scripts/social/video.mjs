@@ -14,13 +14,13 @@ import { createHash } from 'node:crypto';
 import { existsSync, mkdirSync, readFileSync, readdirSync, renameSync, rmSync, statSync, writeFileSync } from 'node:fs';
 import { VIDEO_QUALITY, videoProblems } from './calidad.mjs';
 import { queueStems } from './validate.mjs';
-import { LOCAL, chooseMusic, musicHistory, temaFuera } from './musica.mjs';
+import { LOCAL, chooseMusic, musicHistory, temaFuera, trackById } from './musica.mjs';
 import { LOUDNORM, mixAudio, sfxCues } from './audio-mix.mjs';
 import { SFX } from './sfx.mjs';
 import { bloquesDe, conCierre, generarVoz, generarVozBloques, ORDEN_TURNOS, quienPara } from './voz.mjs';
 import { vozDePieza } from './voz-evolutiva.mjs';
 import { CB_DIR, cbLista, generarVozCb, segmentosCb } from './voz-cb.mjs';
-import { elegirPistaPropia, vibraDe } from './musica-propia.mjs';
+import { elegirPistaPropia, pistasGroove, vibraDe } from './musica-propia.mjs';
 import { historial, remotionProblems } from './variedad.mjs';
 
 const SECONDS = 3.2;
@@ -275,6 +275,18 @@ export function downloadClip(url, dir = '.cache/clips') {
 export const ESTILO_NUEVO_APROBADO = true;
 
 /** Arma el video. `music` = { id, file } (de chooseMusic), null = sin música, sin dato = el tema por defecto. */
+/**
+ * Temas sonados cerca de `stem`, del más viejo al más nuevo (08/12/2026: el historial venía en orden alfabético y
+ * "las últimas 8" eran piezas de otros días; las 3 de la tarde salieron con el mismo tema). Mismo día y anterior.
+ */
+export function usadasRecientes(stem, history = musicHistory()) {
+  const dia = stem.slice(0, 10);
+  const antes = new Date(Date.parse(`${dia}T12:00:00Z`) - 864e5).toISOString().slice(0, 10);
+  const orden = (st) => `${st.slice(0, 10)}T${PUBLISH_ORDER(st)}`;
+  return history.filter((h) => h.stem !== stem && (h.stem.startsWith(dia) || h.stem.startsWith(antes))).sort((a, b) => orden(a.stem).localeCompare(orden(b.stem))).map((h) => h.music);
+}
+const PUBLISH_ORDER = (st) => String(['-3', '-5', '', '-6', '-2', '-7', '-8', '-4'].indexOf(st.slice(10))).padStart(2, '0');
+
 export function makeVideo(date, root = 'public', music = undefined) {
   const base = `${root}/redes/p/${date}`;
   mkdirSync(`${root}/redes/v`, { recursive: true });
@@ -289,7 +301,7 @@ export function makeVideo(date, root = 'public', music = undefined) {
   // video (no solo Remotion) usa la música propia con groove de banco-musical/ según la vibra del plan; el catálogo
   // CC BY queda de respaldo y sin los temas de videojuego (musica.mjs, MOODS_FUERA).
   if (chosen && !post?.remotion) {
-    const usadas = musicHistory().slice(-8).map((h) => h.music);
+    const usadas = usadasRecientes(date);
     const propia = elegirPistaPropia({ vibra: vibraDe(post), usadas });
     if (propia) chosen = { ...propia, credit: null };
   }
@@ -322,7 +334,7 @@ export function makeVideo(date, root = 'public', music = undefined) {
     let tema = chosen && existsSync(chosen.file) ? chosen : DEFAULT_TRACK;
     // Con voz: música propia con groove (banco-musical/) según la vibra del plan, sin repetir las últimas 8.
     if (vo?.bloques?.length) {
-      const usadas = musicHistory().slice(-8).map((h) => h.music);
+      const usadas = usadasRecientes(date);
       const propia = elegirPistaPropia({ vibra: vibraDe(post), usadas });
       if (propia) tema = propia;
     }
@@ -487,6 +499,8 @@ export function needsVideo(post, root = 'public', stem = post.date) {
     if (sello.version !== VIDEO_QUALITY) return true;
     // Dueño, 08/12/2026: música de videojuego. Lo armado con un tema que quedó afuera se rehace con música propia.
     if (temaFuera(sello.music)) return true;
+    // Y lo armado con el catálogo CC BY (respaldo) se rehace con la música propia si el banco tiene pistas.
+    if (trackById(sello.music) && pistasGroove().length) return true;
     // Voz cortada (placas viejas o pocas): se rehace; si sigue cortada, calidad.mjs no la deja salir.
     if (sello.vozCortada) return true;
     // La pieza pide voz y el video salió sin voz, o el guion cambió desde que se armó: se rehace.
