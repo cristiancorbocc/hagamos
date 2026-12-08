@@ -1,4 +1,5 @@
 import './JuegosPage.css';
+import { useMusica } from '../juegos/musica';
 import { createContext, useContext, useEffect, useMemo, useRef, useState, useSyncExternalStore, type ReactNode } from 'react';
 import { PageHeading } from '../components/PageHeading';
 import { trackEvent } from '../analytics/analytics';
@@ -1277,7 +1278,7 @@ function etiquetaFase(p: Partida): string {
   return 'Antes de empezar';
 }
 
-function Marcador({ p, turnoVivo }: { p: Partida; turnoVivo: number | null }) {
+function Marcador({ p, turnoVivo, musica }: { p: Partida; turnoVivo: number | null; musica: ReturnType<typeof useMusica> }) {
   const t = puntajes(p);
   const turno = turnoVivo ?? turnoActual(p);
   return (
@@ -1287,7 +1288,12 @@ function Marcador({ p, turnoVivo }: { p: Partida; turnoVivo: number | null }) {
           <Chip key={k} equipo={e} puntos={t[k]} turno={turno === k} />
         ))}
       </div>
-      <p className="juego-marcador-fase">{etiquetaFase(p)}</p>
+      <div className="juego-marcador-fila">
+        <p className="juego-marcador-fase">{etiquetaFase(p)}</p>
+        <button type="button" className="juego-musica" aria-pressed={musica.encendida} onClick={musica.alternar}>
+          {musica.encendida ? '♪ Música' : '♪ Sin música'}
+        </button>
+      </div>
     </div>
   );
 }
@@ -1360,6 +1366,8 @@ export function FamosoPorBarrioPage() {
   // Pantalla encendida mientras se juega: en el celular se apagaba mientras los equipos escriben en papel.
   // Sin permisos; si el navegador no lo tiene, no pasa nada. Al volver a la pestaña se pide de nuevo.
   const jugando = partida !== null && partida.fase.tipo !== 'fin';
+  // Música de fondo: mientras se juega, no en la pausa entre rondas ni en el podio.
+  const musica = useMusica(partida !== null && partida.fase.tipo !== 'fin' && partida.fase.tipo !== 'pausa');
   useEffect(() => {
     if (!jugando || typeof navigator === 'undefined' || !navigator.wakeLock) return;
     let lock: WakeLockSentinel | null = null;
@@ -1418,6 +1426,7 @@ export function FamosoPorBarrioPage() {
       /* sin lugar: sigue igual */
     }
     track('inicio', p);
+    musica.arrancar();
     setGuardada(null);
     setPartida(p);
   };
@@ -1430,6 +1439,7 @@ export function FamosoPorBarrioPage() {
         onEmpezar={empezar}
         onRetomar={() => {
           const p = retomar(guardada!);
+          musica.arrancar();
           const cortada = p !== guardada;
           setPartida(cortada ? anotarVarias(p, [{ ronda: p.fase.tipo === 'pregunta' ? p.fase.ronda : null, equipo: 0, puntos: 0, motivo: 'se cortó con una pregunta en pantalla: se anuló y salió otra', tipo: 'corte' }]) : p);
           setGuardada(null);
@@ -1500,7 +1510,7 @@ export function FamosoPorBarrioPage() {
     <div className="juego">
       <PageHeading title="Famoso por barrio" className="visually-hidden" />
       <div ref={arriba} tabIndex={-1} className="juego-arriba">
-        <Marcador p={partida} turnoVivo={turnoVivo} />
+        <Marcador p={partida} turnoVivo={turnoVivo} musica={musica} />
       </div>
       <TurnoVivo.Provider value={setTurnoVivo}>{pantalla}</TurnoVivo.Provider>
       {f.tipo !== 'fin' && (

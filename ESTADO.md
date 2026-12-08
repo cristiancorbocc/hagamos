@@ -77,7 +77,8 @@ Horas de Buenos Aires (UTC−3).
 - 08/12: **SEO/GEO de las páginas nuevas** (`/hoy/<barrio>` con la fecha en el título, `/ideas/en-casa` por público con cantidad, `/ideas/equipos` con tabla "de un vistazo") y **textos enteros en todo el sitio**: ~560 descripciones y 16 títulos cortados a mitad de palabra → corte en frase o palabra entera (`clip`, `escapadaSeoTitles`); `npm run seo` avisa los cortados. Detalle en `docs/SEO_GEO.md`.
 - 08/12 (SEO diario 10:00): test `/que-plan-va-con-vos` con texto de los 7 resultados (cortas: 0); títulos de Hormiga Negra y Peñón del Águila; pendiente: 262 descripciones cortadas de la agenda, Navidad en inglés, medir quick wins desde el 20/12.
 - 08/12: **Juegos porteños LANZADOS** (`/juegos`, sección del menú; código `src/juegos/`; detalle y QA en `DECISIONS.md`
-  y `context/juegos-reglas.md`): 147 famosos con doble chequeo, partidas dinámicas, etiqueta **Beta** en la tarjeta (dueño 08/12), video de cómo se juega.
+  y `context/juegos-reglas.md`): 147 famosos con doble chequeo, partidas dinámicas, etiqueta **Beta** en la tarjeta (dueño 08/12), video de cómo se juega,
+  **música de fondo** lo-fi y funk alternados (dueño 08/12; `src/juegos/musica.ts`, botón ♪ para apagarla).
   👤 Pendiente: segundo juego (sin registro) y desde el tercero con registro (decidir cuentas); modo tele y presentador.
 - 08/12: **Ideas** con foto en toda tarjeta (4 bancos `ref-casa-*`, 56 fotos de Commons miradas; equipos con la foto
   del lugar), subsecciones **A tu medida · Planes caseros · Planes empresariales · Planes familiares · ¿Qué plan va

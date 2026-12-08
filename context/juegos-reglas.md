@@ -475,3 +475,10 @@ Desafío                                       Puntuación de un recorrido
    cumplir con los lugares que hay hoy (el juego valida que cada desafío tenga al menos 6 lugares posibles).
 2. **Consulta legal** de las fotos de los famosos antes de lanzar Famoso por barrio.
 3. **Prueba real** de cada juego con gente antes de publicarlo, cronometrada (la simulación no reemplaza a una mesa).
+
+## Música de fondo (dueño, 08/12/2026)
+Pidió música "estilo Kahoot!… no invasiva pero que rompa el silencio" para los ~40 minutos. De 5 opciones eligió lo-fi
+y funk liviano: "rotarlas 1 y 1". Pistas propias (MusicGen local) en `public/juegos/musica/` (90 s cada una, -24 dBFS
+porque el iPhone no deja bajar el volumen desde la página). Arranca con el toque de Empezar/Retomar, alterna al
+terminar cada pista, para en la pausa entre rondas y en el podio. Botón "♪ Música" al lado de la ronda; apagada queda
+apagada en ese navegador (`hagamos:juego:musica`).

@@ -540,3 +540,25 @@ a.juegos-tarjeta:focus-visible .juegos-tarjeta-cta {
 #armar-partida {
   scroll-margin-top: var(--s5);
 }
+
+/* Música de fondo: prendida/apagada, al lado de la ronda. */
+.juego-marcador-fila {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--s2);
+}
+.juego-musica {
+  min-height: 44px;
+  padding: 0 var(--s3);
+  border: 1px solid var(--border);
+  border-radius: 999px;
+  background: none;
+  color: var(--ink-muted);
+  font: inherit;
+  font-size: 0.875rem;
+}
+.juego-musica[aria-pressed='true'] {
+  color: var(--accent-strong);
+  border-color: currentColor;
+}
