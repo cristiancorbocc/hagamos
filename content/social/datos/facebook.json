@@ -1,10 +1,19 @@
 {
-  "fetchedAt": "2026-12-08T23:30:15.641Z",
+  "fetchedAt": "2026-12-08T23:43:55.054Z",
   "account": {
     "followers": 1,
     "likes": 1
   },
   "posts": [
+    {
+      "id": "1483709388158492_122107017933566504",
+      "createdAt": "2026-12-08T23:30:18+0000",
+      "url": "https://www.facebook.com/reel/2122479275126805/",
+      "text": "Palermo según con quién vas: el Rosedal en pareja, Plaza Serrano con amigos y el Jardín Botánico si vas solo.\nConfirmá días y horarios en la fuente. Más: https:",
+      "reactions": 0,
+      "comments": 0,
+      "shares": 0
+    },
     {
       "id": "1483709388158492_122106902787566504",
       "createdAt": "2026-12-08T21:31:56+0000",
@@ -172,15 +181,6 @@
       "createdAt": "2026-12-06T13:38:26+0000",
       "url": "https://www.facebook.com/reel/2136078320361303/",
       "text": "5 cafés de especialidad en Buenos Aires para el desayuno de este domingo:\n\n☕ Negro Cueva de Café, San Nicolás\n🫘 Cuervo Café, Palermo\n🥐 Ninina, Palermo\n🍰 Rita",
-      "reactions": 0,
-      "comments": 0,
-      "shares": 0
-    },
-    {
-      "id": "1483709388158492_122103990747566504",
-      "createdAt": "2026-12-06T01:00:10+0000",
-      "url": "https://www.facebook.com/reel/4275856472569387/",
-      "text": "Tango en un bar de San Telmo para este sábado a la noche:\n\n🎻 Bar Sur, San Telmo: bar notable abierto desde 1967, con show de tango en una sala chica y opción d",
       "reactions": 0,
       "comments": 0,
       "shares": 0

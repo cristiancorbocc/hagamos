@@ -1,12 +1,28 @@
 {
-  "fetchedAt": "2026-12-08T23:28:54.056Z",
+  "fetchedAt": "2026-12-08T23:43:43.524Z",
   "account": {
     "id": "17841440453287173",
     "followers_count": 11,
     "follows_count": 2,
-    "media_count": 42
+    "media_count": 43
   },
   "media": [
+    {
+      "id": "18134814955702051",
+      "caption": "Palermo, según con quién vas.\n\nEn pareja: el Rosedal, con lagos, botes y miles de rosas.\nCon amigos: Plaza Serrano y Palermo Soho, empedrado, murales y bares.\nS",
+      "comments_count": 0,
+      "like_count": 0,
+      "media_type": "CAROUSEL_ALBUM",
+      "permalink": "https://www.instagram.com/p/DgtL6u5jkrb/",
+      "timestamp": "2026-12-08T23:29:20+0000",
+      "insights": {
+        "reach": 0,
+        "views": 0,
+        "saved": 0,
+        "shares": 0,
+        "total_interactions": 0
+      }
+    },
     {
       "id": "17979692706186777",
       "caption": "El sur en tres pasos, en este orden.\n\n1. Parque Lezama: barranca, árboles enormes y esculturas. Según la tradición, en esa zona se fundó por primera vez la ciud",
@@ -17,7 +33,7 @@
       "timestamp": "2026-12-08T21:29:58+0000",
       "insights": {
         "reach": 1,
-        "views": 4,
+        "views": 5,
         "saved": 0,
         "shares": 0,
         "total_interactions": 0
@@ -48,7 +64,7 @@
       "permalink": "https://www.instagram.com/p/DgszwHZDF2u/",
       "timestamp": "2026-12-08T19:58:10+0000",
       "insights": {
-        "reach": 1,
+        "reach": 2,
         "views": 3,
         "saved": 0,
         "shares": 0,
@@ -64,7 +80,7 @@
       "permalink": "https://www.instagram.com/reel/DgsVAvQBXfg/",
       "timestamp": "2026-12-08T15:30:01+0000",
       "insights": {
-        "reach": 27,
+        "reach": 28,
         "views": 33,
         "saved": 0,
         "shares": 0,
@@ -309,22 +325,6 @@
         "saved": 0,
         "shares": 0,
         "total_interactions": 0
-      }
-    },
-    {
-      "id": "18121448225098338",
-      "caption": "Tango en un bar de San Telmo para este sábado a la noche:\n\n🎻 Bar Sur, San Telmo: bar notable abierto desde 1967, con show de tango en una sala chica\n💃 Podés s",
-      "comments_count": 0,
-      "like_count": 1,
-      "media_type": "VIDEO",
-      "permalink": "https://www.instagram.com/reel/DglntLzCpik/",
-      "timestamp": "2026-12-06T00:58:40+0000",
-      "insights": {
-        "reach": 101,
-        "views": 115,
-        "saved": 0,
-        "shares": 0,
-        "total_interactions": 1
       }
     }
   ]
