@@ -310,7 +310,7 @@
   height: 44px;
   border-radius: 50%;
   border: 3px solid transparent;
-  background: var(--c);
+  background: var(--equipo);
   color: #fff;
   font-size: 1.1rem;
   cursor: pointer;
@@ -409,3 +409,13 @@
     transition: none;
   }
 }
+
+/* Colores de equipo con clases fijas: la CSP no deja estilos en línea en el HTML prerenderizado. */
+.juego-c-naranja { --equipo: #ff4a1c; }
+.juego-c-azul { --equipo: #2f6fde; }
+.juego-c-violeta { --equipo: #7b4fd6; }
+.juego-c-verde { --equipo: #0f9b7a; }
+.juego-c-amarillo { --equipo: #e0a800; }
+.juego-c-rosa { --equipo: #d6407f; }
+.juego-c-celeste { --equipo: #1c9bd6; }
+.juego-c-gris { --equipo: #6b6b70; }

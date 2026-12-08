@@ -1,5 +1,6 @@
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 import { act, cleanup, fireEvent, render, screen, within } from '@testing-library/react';
+import { renderToString } from 'react-dom/server';
 import { matchRoute, RouterProvider } from '../router';
 import { FamosoPorBarrioPage } from './FamosoPorBarrioPage';
 import { JuegosPage } from './JuegosPage';
@@ -22,6 +23,16 @@ describe('Juegos (escondidos)', () => {
   it('rutas', () => {
     expect(matchRoute('/juegos')).toEqual({ name: 'juegos' });
     expect(matchRoute('/juegos/famoso-por-barrio')).toEqual({ name: 'juegos', juego: 'famoso-por-barrio' });
+  });
+
+  it('el HTML prerenderizado no trae estilos en línea (la CSP los bloquea)', () => {
+    const html = renderToString(
+      <RouterProvider>
+        <FamosoPorBarrioPage />
+      </RouterProvider>,
+    );
+    expect(html).toContain('juego-c-naranja');
+    expect(html).not.toMatch(/ style="/);
   });
 
   it('/juegos tiene una sola opción', () => {

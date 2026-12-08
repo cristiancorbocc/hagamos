@@ -1,5 +1,5 @@
 import './JuegosPage.css';
-import { useEffect, useMemo, useRef, useState, type CSSProperties, type ReactNode } from 'react';
+import { useEffect, useMemo, useRef, useState, type ReactNode } from 'react';
 import { PageHeading } from '../components/PageHeading';
 import { trackEvent } from '../analytics/analytics';
 import { FAMOSOS, type Famoso } from '../juegos/famosos';
@@ -64,7 +64,7 @@ const track = (label: string, p?: Partida) =>
 function Chip({ equipo, puntos, turno }: { equipo: Equipo; puntos?: number; turno?: boolean }) {
   const c = color(equipo.color);
   return (
-    <span className={`juego-chip${turno ? ' juego-chip--turno' : ''}`} style={{ '--equipo': c.hex } as CSSProperties}>
+    <span className={`juego-chip juego-c-${c.id}${turno ? ' juego-chip--turno' : ''}`}>
       <span aria-hidden="true" className="juego-forma">
         {c.forma}
       </span>
@@ -254,7 +254,7 @@ function Armado({ inicial, guardada, onEmpezar, onRetomar, onDescartar }: { inic
         <fieldset>
           <legend className="section-title">1. Equipos (de 2 a 4)</legend>
           {equipos.map((e, i) => (
-            <div className="juego-equipo" key={i} style={{ '--equipo': color(e.color).hex } as CSSProperties}>
+            <div className={`juego-equipo juego-c-${e.color}`} key={i}>
               <label className="juego-campo">
                 <span>Nombre del equipo {i + 1}</span>
                 <input value={e.nombre} maxLength={24} required onChange={(ev) => cambiar(i, { nombre: ev.target.value })} />
@@ -270,8 +270,7 @@ function Armado({ inicial, guardada, onEmpezar, onRetomar, onDescartar }: { inic
                       aria-checked={e.color === c.id}
                       aria-label={`${c.nombre}${ocupado ? ' (lo tiene otro equipo)' : ''}`}
                       disabled={ocupado}
-                      className="juego-color"
-                      style={{ '--c': c.hex } as CSSProperties}
+                      className={`juego-color juego-c-${c.id}`}
                       onClick={() => cambiar(i, { color: c.id })}
                     >
                       <span aria-hidden="true">{c.forma}</span>
