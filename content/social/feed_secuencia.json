@@ -272,15 +272,15 @@
    "stem": "2026-12-09-3",
    "date": "2026-12-09",
    "publishAt": "08:00",
-   "familia": "A",
-   "variante": "foto-velo",
-   "dominante": "foto",
-   "densidad": "baja",
-   "encuadre": "foto-plena",
-   "barrio": "Palermo",
+   "familia": "C",
+   "variante": "contraste-noche",
+   "dominante": "noche",
+   "densidad": "media",
+   "encuadre": "dividido",
+   "barrio": "Recoleta",
    "serie": "radar-de-barrio",
    "estado": "planificada",
-   "at": "2026-12-08T09:11:09.428Z"
+   "at": "2026-12-08T16:17:44.424Z"
   },
   {
    "stem": "2026-12-09-5",
@@ -351,6 +351,20 @@
    "serie": "radar-de-barrio",
    "estado": "planificada",
    "at": "2026-12-08T09:12:18.093Z"
+  },
+  {
+   "stem": "2026-12-09-8",
+   "date": "2026-12-09",
+   "publishAt": "20:30",
+   "familia": "C",
+   "variante": "contraste-noche",
+   "dominante": "noche",
+   "densidad": "media",
+   "encuadre": "dividido",
+   "barrio": "San Telmo",
+   "serie": "radar-de-barrio",
+   "estado": "planificada",
+   "at": "2026-12-08T16:19:30.179Z"
   }
  ]
 }

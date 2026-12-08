@@ -1,0 +1,11 @@
+{
+  "fotos": [
+    {
+      "photo": "/lugares/bar-britanico.webp",
+      "source": "3840×2541",
+      "upscale": 0.76,
+      "mode": "sangre"
+    }
+  ],
+  "maxUpscale": 1.15
+}

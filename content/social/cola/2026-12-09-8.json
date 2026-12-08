@@ -1,0 +1,172 @@
+{
+  "date": "2026-12-09",
+  "publishAt": "20:30",
+  "pillar": "Plan para hoy",
+  "estilo": "noche",
+  "link": "https://www.chehagamos.com/lugares/tipo/bares-notables",
+  "barrio": "San Telmo",
+  "formatoEditorial": "clima",
+  "motor": {
+    "modo": "exploracion"
+  },
+  "clima": {
+    "tipo": "lluvia"
+  },
+  "sources": [
+    "src/places/places.ts#bar-britanico",
+    "src/places/details.ts#bar-britanico",
+    "src/places/places.ts#el-banderin",
+    "src/places/details.ts#el-banderin",
+    "src/places/places.ts#bar-la-academia",
+    "src/places/details.ts#bar-la-academia"
+  ],
+  "contexto": {
+    "dia_semana": "miércoles",
+    "franja": "noche",
+    "es_feriado": false,
+    "vispera_feriado": false,
+    "finde_largo": false,
+    "finde_xl": false,
+    "dias_libres_restantes": 0,
+    "after_office_ok": true,
+    "clima_caba": null,
+    "mood_calendario": "semana",
+    "angulo": "Día hábil: planes cortos después del trabajo (after office desde las 18) o algo distinto para cortar la semana.",
+    "serie": "radar-de-barrio"
+  },
+  "portada": {
+    "familia": "C",
+    "variante": "contraste-noche"
+  },
+  "experimento": {
+    "hipotesis": "Un plan resuelto por la condición (si llueve) se guarda más que una lista de bares sin criterio.",
+    "cambio": "Formato clima en exploración: gancho con la condición (si llueve) y tres bares notables con techo y mesa, a las 20:30"
+  },
+  "slides": [
+    {
+      "kind": "cover",
+      "title": "Si llueve, quedate en uno de estos 3 bares",
+      "subtitle": "Bares notables de Buenos Aires",
+      "photo": "/lugares/bar-britanico.webp",
+      "credit": "Foto: Roberto Fiadone / Wikimedia Commons (CC BY-SA 4.0)"
+    },
+    {
+      "kind": "closing",
+      "title": "Guardalo para el próximo día de lluvia",
+      "subtitle": "Más bares notables en chehagamos.com"
+    }
+  ],
+  "remotion": {
+    "plantilla": "lista",
+    "formato": "clima",
+    "look": {
+      "paleta": "noche",
+      "titulo": "contorno",
+      "transicion": "barrido"
+    },
+    "gancho": {
+      "etiqueta": "Si llueve",
+      "lineas": [
+        "Si llueve, tres",
+        "bares para quedarte"
+      ],
+      "remate": [
+        "Con techo",
+        "y buena mesa"
+      ],
+      "fotos": []
+    },
+    "paradas": [
+      {
+        "antes": "Café de esquina desde 1928:",
+        "nombre": "Bar Británico",
+        "barrio": "San Telmo",
+        "lugar": "bar-britanico",
+        "fotos": [
+          {
+            "id": "bar-britanico",
+            "foco": "50% 50%"
+          }
+        ],
+        "porque": "Roble original frente al Parque Lezama"
+      },
+      {
+        "antes": "Un museo del fútbol en la pared:",
+        "nombre": "El Banderín",
+        "barrio": "Almagro",
+        "lugar": "el-banderin",
+        "fotos": [
+          {
+            "id": "el-banderin",
+            "foco": "50% 50%"
+          }
+        ],
+        "porque": "Cientos de banderines de clubes"
+      },
+      {
+        "antes": "Casi cien años de historia:",
+        "nombre": "Bar La Academia",
+        "barrio": "San Nicolás",
+        "lugar": "bar-la-academia",
+        "fotos": [
+          {
+            "id": "bar-la-academia",
+            "foco": "50% 50%"
+          }
+        ],
+        "porque": "Pool, billar y juegos arriba"
+      }
+    ],
+    "cierre": {
+      "lineas": [
+        "Guardalo",
+        "para la lluvia"
+      ],
+      "sitio": "chehagamos.com"
+    }
+  },
+  "instagram": {
+    "format": "reel",
+    "caption": "Si llueve, tres bares notables para quedarte bajo techo.\n\nBar Británico: café de esquina abierto desde 1928, con el roble original, frente al Parque Lezama\nEl Banderín: un bar de Almagro de 1923 con cientos de banderines de clubes en las paredes\nBar La Academia: casi centenario, con pool y billar abajo y metegol, ping pong y ajedrez arriba\n\nConfirmá días y horarios en la fuente. Guardalo para el próximo día de lluvia.\n\nMás bares notables en chehagamos.com (link en la bio).\n\n#buenosaires #baresnotables #quehacerenbuenosaires",
+    "alt": [
+      "Bar Británico, con el título: si llueve, quedate en uno de estos 3 bares.",
+      "Cierre: guardalo para el próximo día de lluvia. Más bares notables en chehagamos.com."
+    ]
+  },
+  "tiktok": {
+    "format": "video",
+    "title": "Si llueve: Bar Británico, El Banderín y La Academia",
+    "caption": "Tres bares notables para un día de lluvia: Bar Británico, El Banderín y Bar La Academia. Guardalo. Más en chehagamos.com #buenosaires #baresnotables #quehacerenbuenosaires"
+  },
+  "youtube": {
+    "title": "3 bares notables de Buenos Aires para un día de lluvia #Shorts",
+    "description": "Tres bares notables bajo techo: el Bar Británico, El Banderín y el Bar La Academia. Más bares: https://www.chehagamos.com/lugares/tipo/bares-notables\n\n#buenosaires #baresnotables"
+  },
+  "facebook": {
+    "text": "Si llueve, tres bares notables para quedarte: Bar Británico (San Telmo), El Banderín (Almagro) y Bar La Academia (San Nicolás). Confirmá días y horarios en la fuente. Más bares: https://www.chehagamos.com/lugares/tipo/bares-notables"
+  },
+  "voz": {
+    "quien": "elena",
+    "duo": true,
+    "cierre": "te-tiramos",
+    "perfil": "aprobada",
+    "bloques": [
+      "¿Cae agua? Quedate en uno de estos tres.",
+      "El *Británico*, un café de esquina que abrió en 1928.",
+      "En *El Banderín*, las paredes son un museo de fútbol.",
+      "Y *La Academia*, con un piso entero para jugar entre amigos."
+    ]
+  },
+  "hilo": {
+    "serie": "radar-de-barrio",
+    "nombre": "Radar de Barrio",
+    "posicion": 6,
+    "total": 6,
+    "rol": "cierra",
+    "ancla": {
+      "stem": "2026-12-09-3",
+      "publishAt": "08:00",
+      "barrio": "Recoleta"
+    }
+  }
+}
