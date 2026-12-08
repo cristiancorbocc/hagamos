@@ -1,6 +1,6 @@
 # Tablero de redes
 
-Lo arma el robot en cada turno (scripts/social/tablero.mjs); datos del 2026-12-08 11:03 UTC. Tasa = (likes + comentarios + guardados + compartidos) / alcance en Instagram, y (likes + comentarios + compartidos) / vistas en TikTok. TikTok aparece cuando el dueño ya publicó desde la bandeja.
+Lo arma el robot en cada turno (scripts/social/tablero.mjs); datos del 2026-12-08 11:13 UTC. Tasa = (likes + comentarios + guardados + compartidos) / alcance en Instagram, y (likes + comentarios + compartidos) / vistas en TikTok. TikTok aparece cuando el dueño ya publicó desde la bandeja.
 
 | Publicación | Gancho | Cambio probado | IG alcance | IG guard. / comp. / coment. | IG tasa | TT vistas | TT likes / comp. / coment. | TT tasa |
 |---|---|---|---|---|---|---|---|---|
@@ -9,7 +9,7 @@ Lo arma el robot en cada turno (scripts/social/tablero.mjs); datos del 2026-12-0
 | 2026-12-07 20:30 | Lunes feriado de noche: 3 planes en vivo | Plantilla ruta con coordenadas de la agenda, tema noche de lunes con propuestas en vivo, a las 20:30 | – | – | – | – | – | – |
 | 2026-12-07 18:30 | Mañana es feriado: 3 planes | Plantilla lista con paradas como puerta que se abre (sin fotos) para el martes feriado, con cierre "guardalo para mañana", a las 18:30 | – | – | – | – | – | – |
 | 2026-12-07 17:30 | Hoy a la tarde-noche: 3 planes con fecha | Carrusel de agenda del día con tango en la portada y el dato "hoy" en cada placa, a las 17:30 | – | – | – | – | – | – |
-| 2026-12-07 15:30 | Norte sin auto: 3 paradas para esta tarde | Plantilla ruta (3 paradas con mini-mapa y sin fotos de las paradas) para la zona norte, con gancho de tarde de feriado y cierre "mandáselo", a las 15:30 | 34 | 0 / 0 / 0 | 0.0 % | – | – | – |
+| 2026-12-07 15:30 | Norte sin auto: 3 paradas para esta tarde | Plantilla ruta (3 paradas con mini-mapa y sin fotos de las paradas) para la zona norte, con gancho de tarde de feriado y cierre "mandáselo", a las 15:30 | 38 | 0 / 0 / 0 | 0.0 % | – | – | – |
 | 2026-12-07 12:30 | Oeste porteño: 4 paseos para hoy | Tema nuevo: paseos del oeste porteño (Flores, Versalles, Devoto) en carrusel de TikTok con un dato útil por placa, a las 12:30 | 78 | 0 / 0 / 0 | 1.3 % | 187 | 2 / 0 / 0 | 1.1 % |
 | 2026-12-07 10:30 | Lunes largo en el centro: 3 clásicos | Paseo de 3 clásicos del centro con el dato de hoy (Navidad en la Avenida de Mayo), a las 10:30 | 99 | 0 / 0 / 0 | 2.0 % | – | – | – |
 | 2026-12-07 08:00 | Lunes largo con chicos: 3 planes | Tema nuevo (planes con chicos) con un dato para elegir en cada placa y cierre que pide mandarlo al grupo de la familia, a las 08:00 (06/12 noche: rehecho con el motor de contexto calendario: solo lugares que abren el lunes 7 no laborable; sin Ecoparque, Prohibido No Tocar ni Temaikèn, sin apertura confirmada) | 60 | 0 / 0 / 0 | 0.0 % | 27 | 0 / 0 / 0 | 0.0 % |

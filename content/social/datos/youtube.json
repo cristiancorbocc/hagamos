@@ -1,12 +1,23 @@
 {
-  "fetchedAt": "2026-12-08T11:06:20.758Z",
+  "fetchedAt": "2026-12-08T11:15:22.721Z",
   "account": {
     "viewCount": "6215",
     "subscriberCount": "5",
     "hiddenSubscriberCount": false,
-    "videoCount": "27"
+    "videoCount": "28"
   },
   "videos": [
+    {
+      "id": "IileckKPG7M",
+      "title": "Qué hacer el feriado del 8 de diciembre cerca de Buenos Aires: 3 salidas #Shorts",
+      "publishedAt": "2026-12-08T11:06:35Z",
+      "privacy": "public",
+      "viewCount": "0",
+      "likeCount": "0",
+      "dislikeCount": "0",
+      "favoriteCount": "0",
+      "commentCount": "0"
+    },
     {
       "id": "ZZKIB0OCJLo",
       "title": "Planes distintos en Buenos Aires: Colón Fábrica, Mundo GEA y paseo en barco #Shorts",
@@ -212,17 +223,6 @@
       "privacy": "public",
       "viewCount": "996",
       "likeCount": "6",
-      "dislikeCount": "0",
-      "favoriteCount": "0",
-      "commentCount": "0"
-    },
-    {
-      "id": "HzLMn7biN-s",
-      "title": "Lugares icónicos de Buenos Aires en Recoleta: ¿cuántos reconocés? #Shorts",
-      "publishedAt": "2026-12-04T15:40:04Z",
-      "privacy": "public",
-      "viewCount": "78",
-      "likeCount": "0",
       "dislikeCount": "0",
       "favoriteCount": "0",
       "commentCount": "0"
