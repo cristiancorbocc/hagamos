@@ -28,5 +28,14 @@
     "mode": "text",
     "clave": "url:/lugares/museo-ciencias-naturales",
     "at": "2026-12-07T11:09:40.566Z"
+  },
+  "youtube": {
+    "id": "qUiS8i2QvAw",
+    "url": "https://www.youtube.com/shorts/qUiS8i2QvAw",
+    "privacy": "public",
+    "requested": "public",
+    "locked": false,
+    "at": "2026-12-08T01:17:42.930Z",
+    "lista": null
   }
 }

@@ -28,5 +28,15 @@
     "mode": "text",
     "clave": "url:/lugares/barrio-coreano",
     "at": "2026-12-07T15:30:27.525Z"
+  },
+  "youtube": {
+    "id": "sj7PMwKgMew",
+    "url": "https://www.youtube.com/shorts/sj7PMwKgMew",
+    "privacy": "public",
+    "requested": "public",
+    "locked": false,
+    "at": "2026-12-08T01:17:44.401Z",
+    "portada": false,
+    "lista": null
   }
 }

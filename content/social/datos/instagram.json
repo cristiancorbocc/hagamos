@@ -1,12 +1,28 @@
 {
-  "fetchedAt": "2026-12-08T00:58:01.189Z",
+  "fetchedAt": "2026-12-08T01:17:31.068Z",
   "account": {
     "id": "17841440453287173",
     "followers_count": 9,
     "follows_count": 2,
-    "media_count": 35
+    "media_count": 36
   },
   "media": [
+    {
+      "id": "18119243798164938",
+      "caption": "Mañana martes es feriado: 3 salidas distintas en Buenos Aires.\n\n🎭 Colón Fábrica, en La Boca: los talleres del Teatro Colón, con escenografías, trajes y efectos",
+      "comments_count": 0,
+      "like_count": 0,
+      "media_type": "VIDEO",
+      "permalink": "https://www.instagram.com/reel/DgqxTzzBR9g/",
+      "timestamp": "2026-12-08T00:58:39+0000",
+      "insights": {
+        "reach": 0,
+        "views": 0,
+        "saved": 0,
+        "shares": 0,
+        "total_interactions": 0
+      }
+    },
     {
       "id": "18156602983545750",
       "caption": "Norte sin auto: 3 paradas para esta tarde de feriado.\n\n🌳 Barrancas de Belgrano: parque en desnivel con glorieta, a metros del Barrio Chino\n🎠 Parque Saavedra: ",
@@ -65,7 +81,7 @@
       "timestamp": "2026-12-07T11:08:36+0000",
       "insights": {
         "reach": 57,
-        "views": 59,
+        "views": 60,
         "saved": 0,
         "shares": 0,
         "total_interactions": 0
@@ -309,22 +325,6 @@
         "saved": 1,
         "shares": 0,
         "total_interactions": 2
-      }
-    },
-    {
-      "id": "18099691649448089",
-      "caption": "4 cafés notables de Buenos Aires para el desayuno de este sábado:\n\n🏛️ Confitería La Ideal, San Nicolás: de 1912, con cúpula de vitrales\n🥪 Café Margot, Boedo: ",
-      "comments_count": 0,
-      "like_count": 5,
-      "media_type": "VIDEO",
-      "permalink": "https://www.instagram.com/reel/DgkIxXdhJhq/",
-      "timestamp": "2026-12-05T11:09:03+0000",
-      "insights": {
-        "reach": 115,
-        "views": 128,
-        "saved": 1,
-        "shares": 0,
-        "total_interactions": 7
       }
     }
   ]

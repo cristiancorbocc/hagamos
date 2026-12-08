@@ -1,10 +1,10 @@
 # Tablero de redes
 
-Lo arma el robot en cada turno (scripts/social/tablero.mjs); datos del 2026-12-08 00:58 UTC. Tasa = (likes + comentarios + guardados + compartidos) / alcance en Instagram, y (likes + comentarios + compartidos) / vistas en TikTok. TikTok aparece cuando el dueño ya publicó desde la bandeja.
+Lo arma el robot en cada turno (scripts/social/tablero.mjs); datos del 2026-12-08 01:17 UTC. Tasa = (likes + comentarios + guardados + compartidos) / alcance en Instagram, y (likes + comentarios + compartidos) / vistas en TikTok. TikTok aparece cuando el dueño ya publicó desde la bandeja.
 
 | Publicación | Gancho | Cambio probado | IG alcance | IG guard. / comp. / coment. | IG tasa | TT vistas | TT likes / comp. / coment. | TT tasa |
 |---|---|---|---|---|---|---|---|---|
-| 2026-12-07 22:00 | Mañana feriado: 3 salidas distintas | Tema "algo distinto" (3 experiencias que nadie espera de una guía) para el martes feriado, plantilla lista con puertas, a las 22:00 | – | – | – | – | – | – |
+| 2026-12-07 22:00 | Mañana feriado: 3 salidas distintas | Tema "algo distinto" (3 experiencias que nadie espera de una guía) para el martes feriado, plantilla lista con puertas, a las 22:00 | 0 | 0 / 0 / 0 | – | – | – | – |
 | 2026-12-07 20:30 | Lunes feriado de noche: 3 planes en vivo | Plantilla ruta con coordenadas de la agenda, tema noche de lunes con propuestas en vivo, a las 20:30 | – | – | – | – | – | – |
 | 2026-12-07 18:30 | Mañana es feriado: 3 planes | Plantilla lista con paradas como puerta que se abre (sin fotos) para el martes feriado, con cierre "guardalo para mañana", a las 18:30 | – | – | – | – | – | – |
 | 2026-12-07 17:30 | Hoy a la tarde-noche: 3 planes con fecha | Carrusel de agenda del día con tango en la portada y el dato "hoy" en cada placa, a las 17:30 | – | – | – | – | – | – |
@@ -28,7 +28,7 @@ Lo arma el robot en cada turno (scripts/social/tablero.mjs); datos del 2026-12-0
 | 2026-12-05 15:30 | Hoy sábado 5/12: 3 planes para esta tarde | Carrusel de agenda del día con la hora en cada placa, a las 15:30 | 106 | 1 / 1 / 0 | 3.8 % | 320 | 6 / 0 / 0 | 1.9 % |
 | 2026-12-05 12:30 | ¿Bodegón o parrilla? | Versus de categorías (bodegón o parrilla) con pregunta de almuerzo, a las 12:30 | 7 | 0 / 0 / 0 | 0.0 % | – | – | – |
 | 2026-12-05 10:30 | Guardalo: 3 mercados para esta mañana de sábado | Carrusel de 5 placas con un dato para decidir (qué hay y cuándo conviene ir) en TikTok, a las 10:30 | 106 | 1 / 0 / 0 | 1.9 % | – | – | – |
-| 2026-12-05 08:00 | 4 cafés notables para el desayuno de este sábado | Gancho por situación ("Desayuno de sábado") con cuatro cafés notables, uno por placa, en el turno de las 08:00 | 115 | 1 / 0 / 0 | 5.2 % | 162 | 3 / 0 / 0 | 1.9 % |
+| 2026-12-05 08:00 | 4 cafés notables para el desayuno de este sábado | Gancho por situación ("Desayuno de sábado") con cuatro cafés notables, uno por placa, en el turno de las 08:00 | – | – | – | 162 | 3 / 0 / 0 | 1.9 % |
 | 2026-12-04 23:00 | 5 bares escondidos en Buenos Aires | Primer video pensado para locales y sin fotos de los lugares: cada bar es una puerta que se abre | – | – | – | – | – | – |
 | 2026-12-04 21:20 | 4 planes que parecen de viaje y son gratis | Primer video armado con Remotion y fotos de Pexels (vuelta después de la pausa) | – | – | – | – | – | – |
 | 2026-12-04 20:30 | Guardalo: 3 planes gratis para el finde largo | Llamado a guardar en la portada y planes repartidos en los días del finde largo | – | – | – | – | – | – |

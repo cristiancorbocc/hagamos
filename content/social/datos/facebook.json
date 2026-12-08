@@ -1,10 +1,19 @@
 {
-  "fetchedAt": "2026-12-08T00:59:47.340Z",
+  "fetchedAt": "2026-12-08T01:17:49.700Z",
   "account": {
     "followers": 1,
     "likes": 1
   },
   "posts": [
+    {
+      "id": "1483709388158492_122106011721566504",
+      "createdAt": "2026-12-08T00:59:51+0000",
+      "url": "https://www.facebook.com/reel/1141893635344519/",
+      "text": "Mañana martes es feriado: 3 salidas distintas en Buenos Aires. Colón Fábrica (visita guiada a los talleres del Teatro Colón, en La Boca), Mundo GEA (realidad vi",
+      "reactions": 0,
+      "comments": 0,
+      "shares": 0
+    },
     {
       "id": "1483709388158492_122105731305566504",
       "createdAt": "2026-12-07T18:31:27+0000",
@@ -172,15 +181,6 @@
       "createdAt": "2026-12-05T13:30:41+0000",
       "url": "https://www.facebook.com/reel/1692163422451315/",
       "text": "3 mercados de Buenos Aires para esta mañana de sábado:\n\n🪑 Mercado de Pulgas, Colegiales: un galpón con muebles antiguos y objetos raros\n🧀 Mercado del Progreso",
-      "reactions": 0,
-      "comments": 0,
-      "shares": 0
-    },
-    {
-      "id": "1483709388158492_122103460521566504",
-      "createdAt": "2026-12-05T11:10:13+0000",
-      "url": "https://www.facebook.com/reel/1143960625066892/",
-      "text": "4 cafés notables de Buenos Aires para el desayuno de este sábado:\n\n🏛️ Confitería La Ideal, San Nicolás: de 1912, con cúpula de vitrales\n🥪 Café Margot, Boedo: ",
       "reactions": 0,
       "comments": 0,
       "shares": 0
