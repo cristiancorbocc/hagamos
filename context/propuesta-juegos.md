@@ -37,8 +37,10 @@ del mercado o no sale). Consultado el agente de UX/UI (`guardian-ux`): su inform
 | Corrección | Deshacer la última jugada (un toque, con aviso de 5 s para arrepentirse), editar cualquier jugada del historial, ajuste manual "±" con motivo, todo visible para todos: cada corrección queda marcada como corregida, nunca se borra en silencio |
 | Desempate | Pregunta de desempate automática (la más cercana gana) |
 | Comodines | 1 o 2 por equipo según el juego, con efecto explicado en pantalla |
-| Reloj | Visible y con sonido; se puede alargar (+50 %) o apagar por accesibilidad |
+| Reloj | Se elige al armar: **30 s, 60 s, 90 s o sin reloj** (dueño, 07/12); +15 s a la pregunta actual; aviso suave a los 10 s |
 | Reglas | Explicadas en menos de 30 s con una ronda de ejemplo animada; reglas completas a un toque durante la partida |
+| Pausas | Pausa automática al terminar cada ronda (espera "Seguimos") y botón ⏸ siempre visible (dueño, 07/12) |
+| Editar puntos | Botón "Editar puntos" en el marcador entre rondas, en los 4 juegos (dueño, 07/12) |
 | Retomar | La partida se guarda en el navegador en cada jugada; "Seguir la partida" al volver |
 | Repetición | Bancos grandes para no repetir preguntas ni cartas en 10 partidas seguidas en el mismo navegador |
 | Final | Ceremonia de podio, estadísticas de la partida ("mejor racha", "ronda más peleada"), tarjeta para compartir y los lugares de la partida |
@@ -83,13 +85,12 @@ juega es descubrir de qué barrio es. Cada respuesta cierra con el barrio en el 
   y los de 65.
 - El curador arma la lista con este criterio y se la muestra al dueño antes de publicar: es la base de todo el juego.
 
-**Las fotos de los famosos**
-- Solo fotos de Commons con licencia libre, miradas una por una, con su crédito. Nunca IA, Google ni redes.
-- **Derecho a la imagen:** en Argentina usar la foto de una persona tiene reglas propias (Ley 11.723, art. 31), y el
-  sitio tiene afiliados, así que no es un uso puramente cultural. Para no correr riesgos: foto solo con fines de
-  juego y cultura, nunca en publicidad ni en redes para promocionar el sitio, nunca dando a entender que el famoso nos
-  respalda, y **consultar con un abogado antes de lanzar**. Si un famoso no tiene foto libre, va con su nombre y una
-  placa tipográfica (el juego no depende de la foto).
+**La cara de los famosos (dueño, 07/12: caricaturas)**
+- Las fotos quedan descartadas para este juego. Se lanza con una placa tipográfica de marca por famoso y se suman
+  caricaturas dibujadas por una persona (nunca IA) cuando el dueño apruebe el encargo. Derecho a la imagen (CCyC
+  art. 53), tono y detalle en `context/famosos-100.md`. Consultar con un abogado antes de lanzar.
+- La lista de los 100 y cómo se eligió: `context/famosos-100.md`.
+
 ### 3.2 Tutti Frutti Porteño (40-50 min · 2-4 equipos)
 
 El juego de siempre con categorías de cultura general argentina y porteña, que cualquiera puede llenar: famoso

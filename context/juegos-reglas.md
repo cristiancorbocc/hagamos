@@ -21,9 +21,9 @@ llega después y no cambia las reglas, solo quién toca los botones.
 | C4 | **Inicio de ronda** | Número y nombre de la ronda, la mecánica en una línea, cuántos puntos vale, botón **Empezar ronda** | Ningún reloj corre sin tocar "Empezar" |
 | C5 | **Pantalla de juego** | La propia de cada juego (Parte B) | Barra de marcador fija arriba |
 | C6 | **Resultado** | Respuesta correcta, puntos que entran con animación al equipo, aviso "Deshacer" de 5 s, el dato que suma algo ("Nació en Boedo") con link al barrio | El link abre en una pestaña nueva para no cortar la partida |
-| C7 | **Marcador entre rondas** | Posiciones, cuánto sumó cada equipo en la ronda, flechas de subida o bajada, un dato de la ronda ("la ronda más peleada") | Momento de respiro: se pasa con un toque |
+| C7 | **Marcador entre rondas** (pausa automática) | Posiciones, cuánto sumó cada equipo en la ronda, flechas de subida o bajada, un dato de la ronda, botón **Editar puntos** y botón **Seguimos** | El juego espera acá: nada arranca sin tocar "Seguimos" |
 | C8 | **Historial y correcciones** | Panel que se desliza desde el marcador: todas las jugadas, editar, deshacer, ajuste manual | Ver A.3 |
-| C9 | **Menú** (pausa) | Reglas, reloj (apagar, +15 s), sonido, pantalla completa, terminar partida (se mantiene presionado) | Pausar congela el reloj |
+| C9 | **Menú** (pausa ⏸, siempre visible) | Reglas, tiempo para responder (30 s, 60 s, 90 s o sin reloj; +15 s a la pregunta actual), sonido, pantalla completa, terminar partida (se mantiene presionado) | Pausar congela el reloj y tapa la pregunta |
 | C10 | **Desempate** | Pregunta de cercanía propia de cada juego, solo para los equipos empatados en el primer puesto | Automático al terminar si hay empate |
 | C11 | **Final** | Podio animado (sin animación si el sistema pide movimiento reducido), estadísticas, tarjeta para compartir, lugares o barrios que aparecieron, **Jugar otra vez** y **Llevalo a un plan** | La tarjeta no tiene nombres de equipo salvo que el grupo quiera |
 | C12 | **Retomar** | "¿Seguimos la partida? Los del Sur 84 · Las de Boedo 77 · Ronda 4 de 6" con **Seguir** y **Empezar otra** | La partida se guarda en el navegador en cada jugada y vence a las 12 h |
@@ -50,6 +50,7 @@ El equipo de turno se resalta (borde grueso + "Les toca"). Tocar el marcador abr
 - **Editar:** se toca cualquier línea del historial y se cambia el equipo, la respuesta dada o los puntos. El juego
   recalcula y la línea queda marcada "corregida". Si la corrección cambia el resultado de una cadena o de una apuesta,
   el juego recalcula también lo que dependía de ella.
+- **Editar puntos entre rondas:** en el marcador entre rondas, −5 −1 +1 +5 por equipo (ver Famoso por barrio, "Editar los puntos entre rondas"; igual en los 4 juegos).
 - **Ajuste manual:** "± puntos" con motivo elegido ("falta", "regalo", "error del anfitrión", otro). Queda marcado "ajuste".
 - **Nada se borra en silencio:** lo corregido se ve tachado con lo nuevo al lado. Al final, el resumen dice
   "2 correcciones en la partida".
@@ -74,16 +75,65 @@ qué barrio es, cuándo nació y quién es por pistas.
 
 ### Rondas
 
-| Ronda | Cómo se juega | Quién responde | Preguntas (Normal) | Tiempo |
-|---|---|---|---|---|
-| 1. ¿De qué barrio es? | Foto y nombre del famoso, 4 barrios | Por turno | 12 en total (6, 4 o 3 por equipo) | 8 min |
-| 2. ¿En qué año nació? | Cada equipo dice un año; después, bonus del mes | Todos a la vez | 6 famosos | 9 min |
-| 3. ¿Quién nació primero? | Dos famosos; cadena hasta plantarse o errar | Por turno | 2 o 3 turnos por equipo | 8 min |
-| 4. ¿Quién soy? | Pistas de a una; responde el primero que grita | Todos a la vez | 8 famosos | 10 min |
-| 5. Del mismo barrio | 4 famosos: ¿cuál no es del mismo barrio? | Por turno | 8 en total | 7 min |
-| 6. Final con apuestas | Apuesta secreta y una última pregunta | Todos a la vez | 1 | 5 min |
+| Ronda | Cómo se juega | Quién responde |
+|---|---|---|
+| 1. ¿De qué barrio es? | Nombre del famoso (y su retrato, ver `context/famosos-100.md`), 4 barrios | Por turno |
+| 2. ¿En qué año nació? | Cada equipo anota un año; después, bonus del mes | Todos a la vez |
+| 3. ¿Quién nació primero? | Dos famosos; cadena hasta plantarse o errar | Por turno |
+| 4. ¿Quién soy? | Pistas de a una; responde el primero que grita | Todos a la vez |
+| 5. Del mismo barrio | 4 famosos: ¿cuál no es del mismo barrio? | Por turno |
+| 6. Final con apuestas | Apuesta secreta y una última pregunta | Todos a la vez |
 
-En Larga: 16 preguntas en la ronda 1, 8 en la 2, un turno más en la 3, 10 en la 4 y 12 en la 5.
+### Cuántas preguntas le tocan a cada equipo (dueño, 07/12: "¿3 cada uno o cuántos son?")
+
+Regla: **todos los equipos tienen exactamente las mismas oportunidades** en cada ronda, y la cantidad cambia con la
+cantidad de equipos para que la partida dure lo mismo (con 2 equipos cada uno juega más; con 4, cada uno juega menos
+pero la partida no se alarga). Partida Normal con 60 s para responder:
+
+| Ronda | 2 equipos | 3 equipos | 4 equipos |
+|---|---|---|---|
+| 1. ¿De qué barrio es? (por turno) | **4 por equipo** (8) | **3 por equipo** (9) | **2 por equipo** (8) |
+| 2. ¿En qué año nació? (todos) | 6 famosos | 6 famosos | 6 famosos |
+| 3. ¿Quién nació primero? (por turno) | **2 turnos por equipo** | **2 turnos por equipo** | **1 turno por equipo** |
+| 4. ¿Quién soy? (todos) | 8 famosos | 8 famosos | 8 famosos |
+| 5. Del mismo barrio (por turno) | **3 por equipo** (6) | **2 por equipo** (6) | **2 por equipo** (8) |
+| 6. Final (todos) | 1 | 1 | 1 |
+| **Duración estimada** | **≈ 47 min** | **≈ 51 min** | **≈ 51 min** |
+
+- Partida **Larga** (≈ 65 min): una pregunta más por equipo en las rondas 1 y 5, un turno más en la 3, y 8 y 10
+  famosos en las rondas 2 y 4.
+- Si se elige un reloj más corto (abajo), el juego suma preguntas para no bajar de 40 minutos; con uno más largo, resta.
+- En las rondas "todos a la vez" no hay turnos: todos los equipos juegan cada pregunta.
+- En una partida ningún famoso se repite dentro de la misma ronda.
+
+### Tiempo para responder (dueño, 07/12)
+
+Se elige al armar la partida y se puede cambiar en el menú en cualquier momento:
+
+| Opción | Rondas por turno (1, 3, 5) | Ronda 2 (anotar el año) | Ronda 4 (cada pista nueva) |
+|---|---|---|---|
+| **30 s** (ágil) | 30 s por pregunta | 30 s | una pista cada 10 s |
+| **60 s** (recomendado) | 60 s | 60 s | una pista cada 15 s |
+| **90 s** (tranquilo) | 90 s | 90 s | una pista cada 20 s |
+| **Sin reloj** | el anfitrión toca "Listo" | ídem | el anfitrión destapa las pistas |
+
+En la ronda 3 (cadena) el reloj corre por cada par de famosos. Faltando 10 s, el reloj cambia de color y suena un aviso suave.
+
+### Pausas (dueño, 07/12)
+
+- **Pausa entre rondas:** al terminar cada ronda el juego **se detiene solo** en el marcador y espera "Seguimos".
+  Nada arranca hasta que el anfitrión lo toca (para ir al baño, servir algo, discutir el marcador).
+- **Pausa en cualquier momento:** botón ⏸ siempre visible; congela el reloj y tapa la pregunta para que nadie la mire.
+- Si la pantalla se apaga o se cierra la pestaña, la partida queda en pausa y se retoma donde estaba.
+
+### Editar los puntos entre rondas (dueño, 07/12)
+
+En la pantalla de marcador entre rondas siempre hay un botón **Editar puntos**:
+
+- Cada equipo con su total y botones **−5 −1 +1 +5** (y la opción de escribir el número).
+- Motivo opcional (falta, regalo, error del anfitrión).
+- Se guarda como "ajuste entre rondas" en el historial, a la vista de todos, y se puede deshacer.
+- También se puede abrir el historial completo y corregir una jugada puntual de la ronda que terminó.
 
 ### Reglas y puntos por ronda
 
