@@ -293,7 +293,11 @@ function PostView({ post: raw }: { post: Post }) {
   const t = UI[en ? 'en' : 'es'];
   return (
     <article className="blog-post" lang={en ? 'en' : undefined}>
-      <Breadcrumbs trail={[['Blog', BLOG_PATH], [post.title, postPath(post.slug)]]} />
+      {en ? (
+        <Breadcrumbs en trail={[['In English', '/en'], [post.title, postPath(post.slug)]]} />
+      ) : (
+        <Breadcrumbs trail={[['Blog', BLOG_PATH], [post.title, postPath(post.slug)]]} />
+      )}
       {post.status === 'draft' && <span className="badge badge--draft">Borrador</span>}
       <PageHeading title={post.title} />
       {postCover(post.slug) && (

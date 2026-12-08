@@ -1,0 +1,12 @@
+// Ids de los lugares con ficha en inglés, sin sus textos (src/places/en.ts): la ficha en español los usa para el link
+// “Read in English” sin cargar las 44 traducciones. Un test (src/i18n/langSwitch.test.ts) controla que coincidan.
+/** Lugares con ficha en inglés (/en/places/:id). */
+export const EN_PLACE_SLUGS: readonly string[] = [
+  'plaza-de-mayo', 'teatro-colon', 'palacio-barolo', 'manzana-de-las-luces', 'puerto-madero', 'cementerio-recoleta',
+  'floralis', 'palermo-soho', 'caminito', 'feria-san-telmo', 'mercado-san-telmo', 'mercado-de-pulgas',
+  'feria-mataderos', 'reserva-costanera-sur', 'rosedal', 'jardin-japones', 'jardin-botanico', 'parque-lezama',
+  'bellas-artes', 'malba', 'proa', 'quinquela', 'museo-pasion-boquense', 'estadio-monumental-river', 'cafe-tortoni',
+  'la-biela', 'las-violetas', 'cafe-de-los-angelitos', 'bar-el-federal', 'don-julio', 'la-cabrera', 'la-brigada',
+  'guerrin', 'el-cuartito', 'cadore', 'floreria-atlantico', 'tres-monos', 'thelonious', 'bebop-club', 'la-viruta',
+  'salon-canning', 'pulperia-argentina', 'tigre', 'colonia',
+];

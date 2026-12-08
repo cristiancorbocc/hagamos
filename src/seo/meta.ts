@@ -182,7 +182,7 @@ function placeDetailPages(): PageMeta[] {
       title: seoTitle([...(PLACE_SEO_TITLES[p.id] ?? []), `${p.name}: qué es, qué hacer y cómo llegar`, `${p.name}: qué hacer y cómo llegar`, `${p.name}: cómo llegar`, `${p.name} en ${p.barrio}`, p.name], SITE_NAME),
       description: clip(`${p.why} ${p.free ? 'Gratis.' : ''} En ${p.barrio}, Buenos Aires: consejos, qué hay cerca y cómo llegar.`.replace(/\s+/g, ' ')),
       type: 'website' as const,
-      ...(EN_PLACES[p.id] ? { alternates: { 'es-AR': placePath(p.id), en: enPlacePath(p.id), 'x-default': placePath(p.id) } } : {}),
+      ...(EN_PLACES[p.id] ? { alternates: langAlternates(placePath(p.id), enPlacePath(p.id)) } : {}),
       jsonLd: [
         {
           '@context': 'https://schema.org',
@@ -270,7 +270,7 @@ function placeDetailPages(): PageMeta[] {
       description: clip(`${en.why} ${en.tip}`),
       type: 'website' as const,
       lang: 'en',
-      alternates: { 'es-AR': placePath(p.id), en: enPlacePath(p.id), 'x-default': placePath(p.id) },
+      alternates: langAlternates(placePath(p.id), enPlacePath(p.id)),
       jsonLd: [
         {
           '@context': 'https://schema.org',
@@ -284,7 +284,7 @@ function placeDetailPages(): PageMeta[] {
           address: { '@type': 'PostalAddress', addressLocality: where, addressCountry: p.barrio === 'Colonia' ? 'UY' : 'AR' },
         },
         faqLd(enPlaceFaq(p).map((i) => ({ question: i.q, answer: i.a }))),
-        crumbsLd([['In English', EN_PATH], ['Places', EN_PLACES_PATH], [p.name, enPlacePath(p.id)]]),
+        crumbsLd([['In English', EN_PATH], ['Places', EN_PLACES_PATH], [p.name, enPlacePath(p.id)]], true),
       ],
       listed: true,
     };
@@ -296,7 +296,7 @@ function placeDetailPages(): PageMeta[] {
     description: clip(EN_PLACES_DESCRIPTION),
     type: 'website' as const,
     lang: 'en',
-    alternates: { 'es-AR': PLACES_PATH, en: EN_PLACES_PATH, 'x-default': PLACES_PATH },
+    alternates: langAlternates(PLACES_PATH, EN_PLACES_PATH),
     jsonLd: [
       {
         '@context': 'https://schema.org',
@@ -310,7 +310,7 @@ function placeDetailPages(): PageMeta[] {
           itemListElement: enList.map((p, i) => ({ '@type': 'ListItem', position: i + 1, url: absoluteUrl(enPlacePath(p.id)), name: p.name })),
         },
       },
-      crumbsLd([['In English', EN_PATH], ['Places', EN_PLACES_PATH]]),
+      crumbsLd([['In English', EN_PATH], ['Places', EN_PLACES_PATH]], true),
     ],
     listed: true,
   };
@@ -449,11 +449,11 @@ export function eventLd(e: AgendaEvent): JsonLd {
 }
 
 /** Migas de pan: [nombre, ruta] desde el inicio hasta la página actual. */
-export function crumbsLd(trail: ReadonlyArray<readonly [string, string]>): JsonLd {
+export function crumbsLd(trail: ReadonlyArray<readonly [string, string]>, en = false): JsonLd {
   return {
     '@context': 'https://schema.org',
     '@type': 'BreadcrumbList',
-    itemListElement: [['Inicio', '/'] as const, ...trail].map(([name, path], i) => ({
+    itemListElement: [[en ? 'Home' : 'Inicio', '/'] as const, ...trail].map(([name, path], i) => ({
       '@type': 'ListItem',
       position: i + 1,
       name,
@@ -504,12 +504,19 @@ export function postLd(p: Post): JsonLd {
   };
 }
 
+/**
+ * hreflang de una página que existe en español y en inglés (check de turismo, 08/12/2026): `es-AR` y `es` (hispanohablantes
+ * de cualquier país) van a la versión en español; `x-default` (quien no habla ni español ni inglés, p. ej. turistas de
+ * Brasil) va a la versión en inglés.
+ */
+export const langAlternates = (es: string, en: string): Record<string, string> => ({ 'es-AR': es, es, en, 'x-default': en });
+
 /** hreflang de una guía que existe en los dos idiomas (solo si la otra versión está publicada). */
 function alternateOf(p: Post): Record<string, string> | null {
   const other = p.alternate ? POSTS.find((x) => x.slug === p.alternate && x.status === 'published') : null;
   if (!other) return null;
   const [es, en] = p.lang === 'en' ? [other, p] : [p, other];
-  return { 'es-AR': postPath(es.slug), en: postPath(en.slug), 'x-default': postPath(es.slug) };
+  return langAlternates(postPath(es.slug), postPath(en.slug));
 }
 
 /** /blog y un archivo por artículo publicado (los borradores no se pre-renderizan). */
@@ -553,7 +560,8 @@ function blogPages(): PageMeta[] {
         jsonLd: [
           postLd(p),
           ...(faq && faq.type === 'faq' ? [faqLd(faq.items.map((i) => ({ question: i.q, answer: i.a })))] : []),
-          crumbsLd([['Blog', BLOG_PATH], [p.title, postPath(p.slug)]]),
+          // Las guías en inglés cuelgan de /en (la portada en inglés), no del blog en español.
+          postLang(p) === 'en' ? crumbsLd([['In English', EN_PATH], [p.title, postPath(p.slug)]], true) : crumbsLd([['Blog', BLOG_PATH], [p.title, postPath(p.slug)]]),
         ],
         listed: true,
       };
@@ -876,7 +884,7 @@ export function seoPages(
       ? [
           {
             path: VISIT_PATH,
-            alternates: { 'es-AR': VISIT_PATH, en: EN_PATH, 'x-default': VISIT_PATH },
+            alternates: langAlternates(VISIT_PATH, EN_PATH),
             file: 'de-visita.html',
             title: seoTitle(`De visita en Buenos Aires: qué hacer, por zona y cómo llegar`, SITE_NAME),
             description:
@@ -1059,7 +1067,7 @@ export function seoPages(
       description: clip(EN_DESCRIPTION),
       type: 'article' as const,
       lang: 'en',
-      alternates: { 'es-AR': VISIT_PATH, en: EN_PATH, 'x-default': VISIT_PATH },
+      alternates: langAlternates(VISIT_PATH, EN_PATH),
       jsonLd: [
         { '@context': 'https://schema.org', '@type': 'Article', headline: EN_TITLE, description: EN_DESCRIPTION, inLanguage: 'en', url: absoluteUrl(EN_PATH), datePublished: EN_PUBLISHED, dateModified: EN_UPDATED, image: absoluteUrl('/lugares/caminito.webp'), author: { '@type': 'Organization', name: SITE_NAME, url: absoluteUrl('/') } },
         faqLd(EN_FAQ.map((i) => ({ question: i.q, answer: i.a }))),
@@ -1236,7 +1244,9 @@ export function headTags(page: PageMeta, indexing = INDEXING_ENABLED): string {
     ...Object.entries(page.alternates ?? {}).map(([lang, path]) => `<link rel="alternate" hreflang="${lang}" href="${absoluteUrl(path)}" />`),
     ...(page.markdown ? [`<link rel="alternate" type="text/markdown" href="${absoluteUrl(page.markdown)}" />`] : []),
     `<meta property="og:site_name" content="${SITE_NAME}" />`,
-    `<meta property="og:locale" content="es_AR" />`,
+    // Idioma de la vista previa: en_US en las páginas en inglés; si hay versión en el otro idioma, se declara como alternativa.
+    `<meta property="og:locale" content="${page.lang === 'en' ? 'en_US' : 'es_AR'}" />`,
+    ...(page.alternates?.en ? [`<meta property="og:locale:alternate" content="${page.lang === 'en' ? 'es_AR' : 'en_US'}" />`] : []),
     `<meta property="og:type" content="${page.type}" />`,
     `<meta property="og:title" content="${escapeAttr(page.title)}" />`,
     `<meta property="og:description" content="${escapeAttr(page.description)}" />`,
@@ -1303,7 +1313,7 @@ export function llmsTxt(missions: readonly Mission[], events: readonly AgendaEve
     '',
     `> ${SITE_DESCRIPTION}`,
     '',
-    'Guía de entretenimiento de Buenos Aires para residentes y turistas: agenda diaria con fuentes oficiales, guías con datos verificados, lugares y planes armados. En español rioplatense (es-AR). No requiere registro. Las recomendaciones se eligen con reglas fijas según público (pareja, amigos, grupo o familia con chicos por edad), tiempo, presupuesto, energía y lugar. Ningún plan obliga a gastar salvo que se elija presupuesto flexible.',
+    'Guía de entretenimiento de Buenos Aires para residentes y turistas: agenda diaria con fuentes oficiales, guías con datos verificados, lugares y planes armados. En español rioplatense (es-AR), con una guía para visitantes en inglés (sección "In English", abajo). No requiere registro. Las recomendaciones se eligen con reglas fijas según público (pareja, amigos, grupo o familia con chicos por edad), tiempo, presupuesto, energía y lugar. Ningún plan obliga a gastar salvo que se elija presupuesto flexible.',
     '',
     '## Qué resuelve',
     '',
@@ -1325,8 +1335,6 @@ export function llmsTxt(missions: readonly Mission[], events: readonly AgendaEve
     ...(events.length > 0
       ? [`- [De visita en Buenos Aires](${absoluteUrl(VISIT_PATH)}): guía rápida para turistas, con qué hay hoy, actividades por zona, cómo moverse y un glosario porteño.`]
       : []),
-    `- [Things to do in Buenos Aires (in English)](${absoluteUrl(EN_PATH)}): guide for visitors in English: neighborhoods, must-see places and what is on.`,
-    `- [Best places to visit in Buenos Aires (in English)](${absoluteUrl(EN_PLACES_PATH)}): ${EN_PLACE_IDS.length} places with a page each in English: sights, parks, museums, historic cafés, steakhouses, pizza, jazz, tango and day trips.`,
     `- [Lugares para ir en Buenos Aires](${absoluteUrl(PLACES_PATH)}): ${PLACES.length} lugares (museos, parques, comida, bares, música en vivo, milongas y actividades) por zona, más escapadas cerca, con cómo llegar.`,
     `- Listas por tipo: ${TYPE_PAGES.map((t) => `[${t.short}](${absoluteUrl(typePath(t.slug))}) (${placesOfType(t).length})`).join(', ')}.`,
     `- [Mapa de planes](${absoluteUrl('/mapa')}): mapa interactivo con los ${PLACES.length} lugares y las actividades de esta semana en la agenda, por zona.`,
@@ -1339,9 +1347,20 @@ export function llmsTxt(missions: readonly Mission[], events: readonly AgendaEve
     '',
     `Guías de Buenos Aires con datos verificados y sus fuentes, más nuevas primero. Cada una tiene su texto completo en Markdown (enlace .md) y están todas juntas en ${absoluteUrl('/llms-full.txt')}. Si una guía da precios u horarios, dice la fecha en que se verificaron.`,
     '',
-    ...POSTS.filter((p) => p.status === 'published')
+    ...POSTS.filter((p) => p.status === 'published' && postLang(p) === 'es')
       .sort((a, b) => (b.updated ?? b.published).localeCompare(a.updated ?? a.published))
       .map((p) => `- [${p.title}](${absoluteUrl(postPath(p.slug))}): ${p.description}${p.verified ? ` Verificada el ${p.verified}.` : ''} Texto completo: ${absoluteUrl(`${postPath(p.slug)}.md`)}`),
+    '',
+    // Para asistentes que responden en inglés (check de turismo, 08/12/2026): todo lo que hay en inglés, junto.
+    '## In English',
+    '',
+    'For visitors who read English. Same rules as the Spanish site: real, verified places, no opening hours or prices (they change; check the official website). Each guide has its full text in Markdown (.md link).',
+    '',
+    `- [Things to do in Buenos Aires](${absoluteUrl(EN_PATH)}): guide for visitors: which neighborhoods to visit, must-see places, free things to do and what is on.`,
+    `- [Best places to visit in Buenos Aires](${absoluteUrl(EN_PLACES_PATH)}): ${EN_PLACE_IDS.length} places with a page each in English: sights, parks, museums, historic cafés, steakhouses, pizza, jazz, tango and day trips.`,
+    ...POSTS.filter((p) => p.status === 'published' && postLang(p) === 'en')
+      .sort((a, b) => (b.updated ?? b.published).localeCompare(a.updated ?? a.published))
+      .map((p) => `- [${p.title}](${absoluteUrl(postPath(p.slug))}): ${p.description}${p.verified ? ` Verified on ${p.verified}.` : ''} Full text: ${absoluteUrl(`${postPath(p.slug)}.md`)}`),
     '',
     '## Datos abiertos (JSON)',
     '',

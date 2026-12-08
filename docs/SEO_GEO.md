@@ -30,6 +30,7 @@ acá corre solo: **no se le pregunta nada al dueño sobre SEO ni GEO** (solo pla
 | Tablas comparativas | `src/components/DataTable.tsx`, `src/blog/glance.ts`, `EscapadasPage.tsx` (ficha: vecinas) | Datos duros sin precio ni horario; guías sin tabla propia muestran "De un vistazo" |
 | GEO para IAs | `llmsTxt` en `meta.ts` → `dist/llms.txt`; `src/seo/markdown.ts` → `/blog/*.md`, `/llms-full.txt`; `/api/*.json` | Se generan en cada build (no van en `public/`) |
 | Compartir y retención | `placeWhatsappText`, `eventWhatsappText`, `src/components/CombineNearby.tsx`, `src/places/nearby.ts` | WhatsApp con nombre, barrio, GRATIS o "confirmalo", horario de la fuente y link con UTM; 1-2 lugares a ≤15 min a pie |
+| Inglés (turistas) | `langAlternates` en `meta.ts`; `src/i18n/langSwitch.ts`; `src/places/enIds.ts`; `src/components/EnglishFooter.tsx` | Par ES/EN: hreflang `es-AR`+`es` → español, `en`+`x-default` → inglés; `og:locale` según idioma. Guía EN nueva → sumar su slug a `EN_GUIDE_SLUGS`; ficha EN nueva → id en `enIds.ts` (un test avisa). llms.txt lista todo lo EN en "## In English" (dueño, 08/12/2026) |
 
 ## 3. Controles automáticos
 

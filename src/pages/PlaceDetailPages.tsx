@@ -16,6 +16,7 @@ import { todayInBuenosAires } from '../events/importer';
 import { barrioOf, barrioSlug } from '../events/zones';
 import { BARRIO_INTROS, PLACE_DETAILS } from '../places/details';
 import { PLACES, PLACES_PATH, barrioPath, placeMapUrl, placePath, type Place } from '../places/places';
+import { EN_PLACE_SLUGS } from '../places/enIds';
 import { placeImage } from '../places/paths';
 import { TYPE_PAGES, placesOfType, typeFaq, typeGroup, typePageBySlug, typePageOf, typePath, type TypePage } from '../places/typePages';
 import { CombineNearby } from '../components/CombineNearby';
@@ -260,6 +261,12 @@ function PlaceDetail({ place: p }: { place: Place }) {
         </a>
         <BookmarkToggle kind="lugar" id={p.id} title={p.name} />
         <SumarASalida kind="lugar" id={p.id} title={p.name} />
+        {/* Turistas (08/12/2026): la ficha en inglés, si existe, a un toque. */}
+        {EN_PLACE_SLUGS.includes(p.id) && (
+          <Link to={`/en/places/${p.id}`} className="btn btn--quiet" hrefLang="en" lang="en">
+            Read in English
+          </Link>
+        )}
       </p>
       {coords && <MiniMapa lat={coords[0]} lng={coords[1]} nombre={p.name} comoLlegar={placeMapUrl(p)} mapaHref={mapaZonaHref(p.zone)} evType="place" evId={p.id} />}
       </aside>

@@ -32,6 +32,11 @@ Horas de Buenos Aires (UTC−3).
 
 ## Cambios recientes (lo último arriba)
 
+- 08/12 (dueño): **inglés para turistas, arreglos técnicos**. hreflang `es-AR` + `es` → español, `en` y `x-default` →
+  inglés (`langAlternates` en `meta.ts`); `og:locale` según idioma + alternativa; llms.txt con sección "## In English";
+  marco (menú, pie, migas) en inglés en páginas EN (`src/i18n/langSwitch.ts`, pie diferido `EnglishFooter.tsx`); botón
+  EN/ES a la página equivalente y "Read in English" en las fichas con versión EN (`src/places/enIds.ts`). `MonthPage`
+  pasó a carga diferida para entrar en el presupuesto de 150 kB.
 - **08/12 · Gastronomía:** plan pilar × sello × especialidad (`docs/PLAN_GASTRONOMIA.md`). Sin API ni tarjeta (dueño): tarea local `gastronomia-umbral` a las 08:00 chequea 30 fichas de Maps por día en el navegador, del barrio con menos planes al de más, y anota solo el nivel. Primer lote hecho el 08/12: 30 de 149 (19 pasan el exigente, 6 solo el amplio, 1 no pasa, 3 cerrados, 1 no encontrado).
 - 08/12 (dueño): **propuestas de difusión por mail** a diario a las 9 (`docs/PROPUESTAS_DIFUSION.md`): la rutina manda sola los mails (tono corporativo, firma "ClaudiA" con logo; el sitio también dice ClaudiA donde decía Claude); al validarse y publicarse, le manda al remitente el link a su actividad para que confirme y lo invita a mandar más. Primera: Daphnia Press / Galería Nora Fisch (cierre de "Corporum Solidorum", jue 10/12 18 h): la actividad de cierre no figura en ninguna página pública → pedido enviado el 08/12.
 - 08/12, redes (dueño): **12 formatos** (6 nuevos en prueba), tope 2 por formato por día, 6+ distintos por día y 10+
@@ -83,6 +88,8 @@ Horas de Buenos Aires (UTC−3).
 
 ## Pendiente
 
+- Inglés para turistas (check 08/12): faltan en inglés ~237 lugares, 10 guías (San Telmo, Palermo y Recoleta primero),
+  los 7 recorridos, escapadas, barrios y una agenda "What's on". Siguiente tanda: contenido.
 - 👤 Gastronomía: confirmar el corte. Exigente (4,3★/500/10 años, informado por la sesión de River) o amplio (4★/100/2 años, pedido en la sesión de gastronomía). Hasta entonces no se saca ni se publica nada por el umbral.
 
 - Feriados de redes: 25/12 y 1/1 ya tienen 2 reservas al aire libre; sumar más (y con `abreFeriado`) antes del 20/12.

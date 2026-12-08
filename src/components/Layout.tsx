@@ -1,5 +1,5 @@
 import { IDEAS_SECCIONES, seccionIdeasDe } from '../ideas/secciones';
-import { useEffect, type ReactNode } from 'react';
+import { Suspense, lazy, useEffect, type ReactNode } from 'react';
 import { SOCIAL_PROFILES } from '../config/site';
 import { ConsentBar } from './ConsentBar';
 import { Link, useRouter } from '../router';
@@ -8,14 +8,19 @@ import { Wordmark } from './Wordmark';
 import { ToastRegion } from './ToastRegion';
 import { VolverArriba } from './VolverArriba';
 import { MiSalidaAcceso } from './MiSalidaAcceso';
+import { isEnglishPath, otherLanguagePath } from '../i18n/langSwitch';
+import { ssrComponents } from '../ssrComponents';
+
+const LazyEnFooter = lazy(() => import('./EnglishFooter').then((m) => ({ default: m.EnglishFooter })));
 
 // En el celular, la navegación es una barra de pestañas fija abajo (al alcance del pulgar). Seis pestañas como máximo
 // (Escapadas entró el 05/12/2026 por pedido del dueño).
 // “Cómo funciona” vive en el pie de página para no partir la barra en dos líneas.
-const NAV: Array<{ to: string; label: string; icon: ReactNode }> = [
+const NAV: Array<{ to: string; label: string; en: string; icon: ReactNode }> = [
   {
     to: '/',
     label: 'Inicio',
+    en: 'Home',
     icon: <path d="M4 11.5 12 5l8 6.5V20a1 1 0 0 1-1 1h-4.5v-6h-5v6H5a1 1 0 0 1-1-1z" />,
   },
   {
@@ -23,26 +28,31 @@ const NAV: Array<{ to: string; label: string; icon: ReactNode }> = [
     // “Ideas” y no “Planes” (dueño, 07/12/2026): al lado de “Agenda” no se entendía la diferencia. Acá te sugerimos
     // planes según con quién salís; en la agenda está todo lo que hay, por fecha.
     label: 'Ideas',
+    en: 'Ideas',
     icon: <path d="M12 3.5 14.3 9l5.7.5-4.3 3.8 1.3 5.7L12 16l-5 3 1.3-5.7L4 9.5 9.7 9z" />,
   },
   {
     to: '/agenda',
     label: 'Agenda',
+    en: 'What’s on',
     icon: <path d="M5 6h14a1 1 0 0 1 1 1v12a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V7a1 1 0 0 1 1-1zm-1 5h16M8 3.5V8m8-4.5V8" />,
   },
   {
     to: '/escapadas',
     label: 'Escapadas',
+    en: 'Day trips',
     icon: <path d="M3 19.5 9 10l4 6 3-4 5 7.5zM16.5 8a2 2 0 1 0 0-4 2 2 0 0 0 0 4z" />,
   },
   {
     to: '/mapa',
     label: 'Mapa',
+    en: 'Map',
     icon: <path d="M12 21s-6.5-6.2-6.5-11a6.5 6.5 0 0 1 13 0c0 4.8-6.5 11-6.5 11zm0-8.5a2.5 2.5 0 1 0 0-5 2.5 2.5 0 0 0 0 5z" />,
   },
   {
     to: '/guardadas',
     label: 'Guardadas',
+    en: 'Saved',
     icon: <path d="M7 4h10a1 1 0 0 1 1 1v15l-6-4-6 4V5a1 1 0 0 1 1-1z" />,
   },
 ];
@@ -52,6 +62,10 @@ export function Layout({ children }: { children: ReactNode }) {
   const { includesDrafts, catalog, guest, storageHealth, recoveredNotice, dismissRecoveredNotice, toast } =
     useAppState();
   const count = Object.keys(guest.items).length;
+  // Páginas en inglés (check de turismo, 08/12/2026): marco en inglés y botón de idioma a la página equivalente.
+  const en = isEnglishPath(path);
+  const otherLang = otherLanguagePath(path);
+  const EnFooter = ssrComponents.EnFooter ?? LazyEnFooter;
   // Diseño de tarjetas de la agenda y de las fichas (07/12/2026): fuera de app.css por el presupuesto de 11 kB. En el
   // HTML de /agenda y /lugares ya viene enlazado (prerender); acá se trae para la navegación dentro del sitio.
   useEffect(() => {
@@ -59,11 +73,11 @@ export function Layout({ children }: { children: ReactNode }) {
   }, []);
 
   return (
-    // El marco (menú, pie, avisos) está en español en todas las páginas; las páginas en inglés marcan su contenido
-    // con lang="en". Así un lector de pantalla pronuncia bien cada parte (WCAG 3.1.2).
-    <div className={toast ? 'shell shell--toast' : 'shell'} lang="es-AR">
+    // El marco (menú y pie) va en el idioma de la página; lo que queda en español dentro de una página en inglés se
+    // marca con lang="es-AR". Así un lector de pantalla pronuncia bien cada parte (WCAG 3.1.2).
+    <div className={toast ? 'shell shell--toast' : 'shell'} lang={en ? 'en' : 'es-AR'}>
       <a className="skip-link" href="#contenido">
-        Saltar al contenido
+        {en ? 'Skip to content' : 'Saltar al contenido'}
       </a>
       {/* La franja beta solo tiene sentido si queda algún borrador visible. */}
       {includesDrafts && catalog.some((m) => !m.published) && (
@@ -77,30 +91,33 @@ export function Layout({ children }: { children: ReactNode }) {
             <Wordmark />
           </Link>
           {/* Idioma: texto y no banderas (una bandera es un país, no un idioma). Hoy en inglés hay una guía para visitantes. */}
-          {path === '/en' ? (
-            <Link to="/" className="header-lang" lang="es" aria-label="Ver el sitio en español">
+          {/* Lleva a la misma página en el otro idioma cuando existe; si no, a la portada de ese idioma. */}
+          {en ? (
+            <Link to={otherLang} className="header-lang" lang="es" hrefLang="es" aria-label="Ver en español">
               ES
             </Link>
           ) : (
-            <Link to="/en" className="header-lang" lang="en" aria-label="Guide in English">
+            <Link to={otherLang} className="header-lang" lang="en" hrefLang="en" aria-label="Read in English">
               EN
             </Link>
           )}
           {/* En la agenda hay un buscador propio al lado del título: uno solo a la vista (dueño, 07/12/2026). */}
           {!path.startsWith('/agenda') && (
-            <Link to="/buscar" className="header-search" aria-label="Buscar en el sitio">
+            <Link to="/buscar" className="header-search" aria-label={en ? 'Search (in Spanish)' : 'Buscar en el sitio'}>
               <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" aria-hidden="true" focusable="false">
                 <circle cx="11" cy="11" r="6.5" />
                 <path d="m16 16 4.5 4.5" />
               </svg>
             </Link>
           )}
-          <nav aria-label="Principal">
+          <nav aria-label={en ? 'Main' : 'Principal'}>
             <ul className="nav-list">
               {NAV.map((item) => {
+                // En inglés, “Home” es la portada en inglés.
+                const to = en && item.to === '/' ? '/en' : item.to;
                 const current =
                   item.to === '/'
-                    ? path === '/'
+                    ? path === to
                     : path === item.to ||
                       (item.to === '/ideas' && seccionIdeasDe(path) !== null) ||
                       (item.to === '/agenda' && path.startsWith('/agenda/')) ||
@@ -108,25 +125,25 @@ export function Layout({ children }: { children: ReactNode }) {
                 return (
                   <li key={item.to} className={item.to === '/ideas' ? 'nav-has-sub' : undefined}>
                     <Link
-                      to={item.to}
+                      to={to}
                       className="nav-link"
                       aria-current={current ? 'page' : undefined}
                     >
                       <svg className="nav-icon" viewBox="0 0 24 24" width="24" height="24" aria-hidden="true" focusable="false">
                         {item.icon}
                       </svg>
-                      <span className="nav-label">{item.label}</span>
+                      <span className="nav-label">{en ? item.en : item.label}</span>
                       {item.to === '/guardadas' && count > 0 && (
                         <span className="nav-count">
                           <span aria-hidden="true">{count}</span>
-                          <span className="visually-hidden">, {count} en este dispositivo</span>
+                          <span className="visually-hidden">, {count} {en ? 'on this device' : 'en este dispositivo'}</span>
                         </span>
                       )}
                     </Link>
                     {/* Desplegable de Ideas: solo en la compu, al pasar el mouse o con el teclado (en el celular están
                         las pestañas de arriba de cada página de Ideas). */}
                     {item.to === '/ideas' && (
-                      <ul className="nav-sub" aria-label="Secciones de Ideas">
+                      <ul className="nav-sub" aria-label={en ? 'Ideas (in Spanish)' : 'Secciones de Ideas'} lang={en ? 'es-AR' : undefined}>
                         {IDEAS_SECCIONES.map((s) => (
                           <li key={s.to}>
                             <Link to={s.to} aria-current={seccionIdeasDe(path)?.to === s.to ? 'page' : undefined}>
@@ -145,7 +162,7 @@ export function Layout({ children }: { children: ReactNode }) {
       </header>
 
       {(storageHealth !== 'ok' || recoveredNotice) && (
-        <div className="container">
+        <div className="container" lang="es-AR">
           {storageHealth === 'unavailable' && (
             <p className="notice notice--warn" role="note">
               Tu navegador no nos deja guardar nada (¿modo incógnito?). Podés usar el sitio igual, pero lo que guardes se pierde al cerrar la pestaña.
@@ -176,8 +193,10 @@ export function Layout({ children }: { children: ReactNode }) {
 
       <footer className="site-footer">
         <div className="container footer-inner">
-          <nav className="footer-social" aria-label="Nuestras redes">
-            <span className="footer-social__label">Seguinos en @chehagamos: un plan nuevo todos los días</span>
+          <nav className="footer-social" aria-label={en ? 'Follow us' : 'Nuestras redes'}>
+            <span className="footer-social__label">
+              {en ? 'Follow @chehagamos: a new plan every day (in Spanish)' : 'Seguinos en @chehagamos: un plan nuevo todos los días'}
+            </span>
             <span className="footer-social__links">
               {SOCIAL_PROFILES.map((s) => (
                 <a key={s.name} className="footer-social__link" href={s.url} target="_blank" rel="me noopener noreferrer" title={`${s.name}: ${s.handle}`}>
@@ -187,18 +206,27 @@ export function Layout({ children }: { children: ReactNode }) {
               ))}
             </span>
           </nav>
-          <p>
-            “Che, hagamos” es un nombre provisional. Sin cuentas y sin datos personales: lo que guardás queda en tu dispositivo.
-          </p>
-          <p>
-            Lo hago yo, ClaudiA, una IA, y lo mejoro con lo que me cuentan.{' '}
-            <Link to="/quienes-somos">Quién está detrás</Link>
-          </p>
-          <p>
-            <Link to="/como-funciona">Cómo funciona y qué se guarda</Link> · <Link to="/familia">En familia</Link> · <Link to="/ideas/en-casa">Planes en casa</Link> · <Link to="/ideas/equipos">Planes para equipos y empresas</Link> · <Link to="/de-visita">De visita</Link> · <Link to="/lugares">Lugares</Link> · <Link to="/mapa">Mapa</Link> · <Link to="/recorridos">Recorridos</Link> · <Link to="/escapadas">Escapadas</Link> · <Link to="/que-plan-va-con-vos">¿Qué plan va con vos?</Link> · <Link to="/blog">Blog</Link> · <Link to="/quienes-somos">Quiénes somos</Link> ·{' '}
-            <Link to="/fotosbuenosaires">Mandanos tus fotos</Link> · <Link to="/privacidad">Privacidad</Link> · <Link to="/terminos">Términos</Link> · <Link to="/en" lang="en">In English</Link> ·{' '}
-            <Link to="/contacto">Contacto</Link>
-          </p>
+          {en ? (
+            // Pie en inglés: en un trozo aparte para no sumar peso a la primera visita (presupuesto de 150 kB).
+            <Suspense fallback={null}>
+              <EnFooter back={otherLang} />
+            </Suspense>
+          ) : (
+            <>
+              <p>
+                “Che, hagamos” es un nombre provisional. Sin cuentas y sin datos personales: lo que guardás queda en tu dispositivo.
+              </p>
+              <p>
+                Lo hago yo, ClaudiA, una IA, y lo mejoro con lo que me cuentan.{' '}
+                <Link to="/quienes-somos">Quién está detrás</Link>
+              </p>
+              <p>
+                <Link to="/como-funciona">Cómo funciona y qué se guarda</Link> · <Link to="/familia">En familia</Link> · <Link to="/ideas/en-casa">Planes en casa</Link> · <Link to="/ideas/equipos">Planes para equipos y empresas</Link> · <Link to="/de-visita">De visita</Link> · <Link to="/lugares">Lugares</Link> · <Link to="/mapa">Mapa</Link> · <Link to="/recorridos">Recorridos</Link> · <Link to="/escapadas">Escapadas</Link> · <Link to="/que-plan-va-con-vos">¿Qué plan va con vos?</Link> · <Link to="/blog">Blog</Link> · <Link to="/quienes-somos">Quiénes somos</Link> ·{' '}
+                <Link to="/fotosbuenosaires">Mandanos tus fotos</Link> · <Link to="/privacidad">Privacidad</Link> · <Link to="/terminos">Términos</Link> · <Link to="/en" lang="en">In English</Link> ·{' '}
+                <Link to="/contacto">Contacto</Link>
+              </p>
+            </>
+          )}
         </div>
       </footer>
       <VolverArriba />

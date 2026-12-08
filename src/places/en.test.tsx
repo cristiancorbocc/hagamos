@@ -46,16 +46,38 @@ describe('lugares en inglés (/en/places)', () => {
     expect(within(crumbs).getByRole('link', { name: 'Places' })).toHaveAttribute('href', '/en/places');
   });
 
+  it('en las páginas en inglés el marco va en inglés y el botón ES lleva a la misma ficha en español', async () => {
+    renderAt('/en/places/teatro-colon');
+    expect(await screen.findByRole('heading', { level: 1 })).toHaveTextContent('Teatro Colón');
+    expect(screen.getByRole('link', { name: 'Skip to content' })).toBeInTheDocument();
+    const nav = screen.getByRole('navigation', { name: 'Main' });
+    expect(within(nav).getByRole('link', { name: 'Home' })).toHaveAttribute('href', '/en');
+    expect(screen.getByRole('link', { name: 'Ver en español' })).toHaveAttribute('href', '/lugares/teatro-colon');
+    document.body.innerHTML = '';
+    renderAt('/lugares/teatro-colon');
+    // Cabecera: a la guía en inglés; cuerpo de la ficha: a la misma ficha en inglés.
+    const links = await screen.findAllByRole('link', { name: 'Read in English' });
+    expect(links.map((a) => a.getAttribute('href')).sort()).toEqual(['/en', '/en/places/teatro-colon']);
+    expect(screen.getByRole('navigation', { name: 'Principal' })).toBeInTheDocument();
+  });
+
   it('SEO: en inglés, con hreflang a la versión en español y al revés, y en llms.txt', () => {
     const pages = seoPages([], [], '2026-12-04');
     const en = pages.find((p) => p.path === enPlacePath('teatro-colon'))!;
     expect(en.lang).toBe('en');
-    expect(en.alternates).toEqual({ 'es-AR': '/lugares/teatro-colon', en: '/en/places/teatro-colon', 'x-default': '/lugares/teatro-colon' });
+    expect(en.alternates).toEqual({ 'es-AR': '/lugares/teatro-colon', es: '/lugares/teatro-colon', en: '/en/places/teatro-colon', 'x-default': '/en/places/teatro-colon' });
+    expect(headTags(en)).toContain('og:locale" content="en_US"');
+    expect(headTags(en)).toContain('og:locale:alternate" content="es_AR"');
     expect(headTags(en)).toContain('hreflang="es-AR"');
     const es = pages.find((p) => p.path === '/lugares/teatro-colon')!;
     expect(es.alternates?.en).toBe('/en/places/teatro-colon');
     expect(pages.find((p) => p.path === '/lugares/club-sunderland')!.alternates).toBeUndefined();
     expect(pages.find((p) => p.path === '/en/places')!.lang).toBe('en');
     expect(llmsTxt([], [])).toContain('/en/places');
+    // Todo lo que está en inglés va junto en su sección (asistentes que responden en inglés).
+    const inEnglish = llmsTxt([], []).split('## In English')[1]!.split('\n## ')[0]!;
+    expect(inEnglish).toContain('/en/places');
+    expect(inEnglish).toContain('/blog/tango-in-buenos-aires.md');
+    expect(inEnglish).not.toContain('/blog/que-hacer-en-san-telmo');
   });
 });

@@ -12,7 +12,6 @@ import { HomePage } from './pages/HomePage';
 import { IdeaDetailPage } from './pages/IdeaDetailPage';
 import { IdeasPage } from './pages/IdeasPage';
 import { NotFoundPage } from './pages/NotFoundPage';
-import { MonthPage } from './pages/MonthPage';
 import { RouterProvider, matchRoute, takeRestoreY, useRouter } from './router';
 import { PhotoScope } from './components/PhotoScope';
 import { ssrComponents } from './ssrComponents';
@@ -31,6 +30,8 @@ const LazySaved = lazy(() => import('./pages/SavedPage').then((m) => ({ default:
 const LazyHow = lazy(() => import('./pages/HowItWorksPage').then((m) => ({ default: m.HowItWorksPage })));
 const LazySearch = lazy(() => import('./pages/SearchPage').then((m) => ({ default: m.SearchPage })));
 const LazyLegal = lazy(() => import('./pages/LegalPages').then((m) => ({ default: m.LegalPage })));
+// Qué hacer en un mes (/agenda/<mes>-<año>): aparte desde el 08/12/2026, para dejar lugar en el presupuesto de 150 kB.
+const LazyMonth = lazy(() => import('./pages/MonthPage').then((m) => ({ default: m.MonthPage })));
 const LazyEnglish = lazy(() => import('./pages/EnglishPage').then((m) => ({ default: m.EnglishRoute })));
 // Mapa (con la lista de lugares y sus coordenadas): se baja solo al abrirlo.
 const LazyMap = lazy(() => import('./pages/MapPage').then((m) => ({ default: m.MapPage })));
@@ -184,8 +185,14 @@ function RoutePage({ route }: { route: ReturnType<typeof matchRoute> }) {
         </Suspense>
       );
     }
-    case 'month':
-      return <MonthPage key={route.ym} ym={route.ym} />;
+    case 'month': {
+      const P = ssrComponents.Month ?? LazyMonth;
+      return (
+        <Suspense fallback={<p role="status">Cargando…</p>}>
+          <P key={route.ym} ym={route.ym} />
+        </Suspense>
+      );
+    }
     case 'blog': {
       const Blog = ssrComponents.Blog ?? LazyBlog;
       return (
