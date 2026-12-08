@@ -1,20 +1,307 @@
 [
-  { "id": "el-nuevo-castells", "nombre": "El Nuevo Castells", "barrio": "Constitución", "pilar": "restaurantes", "especialidad": "bodegon", "sello": "barrio", "fuente": "https://www.cronista.com/clase/gourmet/queda-en-constitucion-y-esta-siempre-lleno-en-este-bodegon-se-puede-comer-por-menos-de-1000-por-persona" },
-  { "id": "heladeria-sandro", "nombre": "Heladería Sandro", "barrio": "Versalles", "pilar": "cafes", "especialidad": "heladeria", "sello": "barrio", "fuente": "https://www.timeout.com/es/buenos-aires/que-hacer-en-versalles-roncesvalles-acacia-negra-sandro-helados-glorieta-de-versalles" },
-  { "id": "el-parrillon-de-versalles", "nombre": "El Parrillón de Versalles", "barrio": "Versalles", "pilar": "restaurantes", "especialidad": "parrilla", "sello": "barrio", "fuente": "https://www.timeout.com/es/buenos-aires/que-hacer-en-versalles-roncesvalles-acacia-negra-sandro-helados-glorieta-de-versalles" },
-  { "id": "acacia-negra", "nombre": "Acacia Negra", "barrio": "Versalles", "pilar": "cafes", "especialidad": "cafe-de-especialidad", "sello": "barrio", "fuente": "https://www.timeout.com/es/buenos-aires/que-hacer-en-versalles-roncesvalles-acacia-negra-sandro-helados-glorieta-de-versalles" },
-  { "id": "olivera-parque-avellaneda", "nombre": "Olivera", "barrio": "Parque Avellaneda", "pilar": "restaurantes", "especialidad": "bodegon", "sello": "barrio", "consulta": "Bodegón Olivera, Parque Avellaneda, Ciudad de Buenos Aires", "fuente": "https://www.cronista.com/clase/gourmet/el-bodegon-clasico-de-parque-avellaneda-con-mas-de-100-anos-de-historia-que-tenes-que-probar" },
-  { "id": "yiyo-el-zeneize", "nombre": "Yiyo El Zeneize", "barrio": "Parque Avellaneda", "pilar": "restaurantes", "especialidad": "bodegon", "sello": "barrio", "fuente": "https://www.timeout.com/es/buenos-aires/que-hacer-parque-avellaneda-viejo-mercado-yiyo-el-zeneize-olivera" },
-  { "id": "la-barra-del-parque", "nombre": "La Barra del Parque", "barrio": "Parque Avellaneda", "pilar": "bares", "especialidad": "hamburguesas", "sello": "barrio", "fuente": "https://www.timeout.com/es/buenos-aires/que-hacer-parque-avellaneda-viejo-mercado-yiyo-el-zeneize-olivera" },
-  { "id": "de-flores-cafe", "nombre": "De Flores Café", "barrio": "Parque Avellaneda", "pilar": "cafes", "especialidad": "cafe-de-especialidad", "sello": "barrio", "fuente": "https://www.timeout.com/es/buenos-aires/que-hacer-parque-avellaneda-viejo-mercado-yiyo-el-zeneize-olivera" },
-  { "id": "mr-ho-floresta", "nombre": "Mr. Ho", "barrio": "Floresta", "pilar": "restaurantes", "especialidad": "colectividades", "sello": "barrio", "fuente": "https://www.infogastronomica.com.ar/los-mejores-restaurantes-baratos-de-cada-barrio-porteno-segun-tripadvisor/" },
-  { "id": "puchero-villa-luro", "nombre": "Puchero", "barrio": "Villa Luro", "pilar": "restaurantes", "especialidad": "cantina", "sello": "nueva-escuela", "nota": "Confirmar que tenga 2 años o más abierto antes de publicar.", "fuente": "https://www.timeout.com/es/buenos-aires/mejores-bodegones-mengano-puchero-abreboca-el-globo" },
-  { "id": "el-cedron", "nombre": "El Cedrón", "barrio": "Mataderos", "pilar": "pizzerias", "especialidad": "pizza-al-molde", "sello": "barrio", "fuente": "https://turismo.buenosaires.gob.ar/es/otros-establecimientos/el-cedr%C3%B3n" },
-  { "id": "parrilla-los-martinez", "nombre": "Parrilla Los Martínez", "barrio": "Mataderos", "pilar": "restaurantes", "especialidad": "parrilla", "sello": "barrio", "fuente": "https://www.timeout.com/es/buenos-aires/parrillitas-barrio-asado-carne" },
-  { "id": "gran-pizzeria-jose", "nombre": "Gran Pizzería José", "barrio": "Villa Devoto", "pilar": "pizzerias", "especialidad": "pizza-al-molde", "sello": "emblematico", "fuente": "https://www.timeout.com/es/buenos-aires/mejores-restaurantes-villa-devoto-betular-patisserie-avito-mecha" },
-  { "id": "el-aleman-devoto", "nombre": "El Alemán", "barrio": "Villa Devoto", "pilar": "restaurantes", "especialidad": "bodegon", "sello": "barrio", "fuente": "https://www.cronista.com/clase/gourmet/la-guia-definitiva-de-los-bodegones-en-caba-para-este-fin-de-semana-abundante-rico-y-a-buen-precio" },
-  { "id": "cafe-de-la-u", "nombre": "Café de la U", "barrio": "Villa Urquiza", "pilar": "cafes", "especialidad": "cafe-notable", "sello": "emblematico", "fuente": "https://turismo.buenosaires.gob.ar/en/article/historic-cafes" },
-  { "id": "pin-pun", "nombre": "Pin Pun", "barrio": "Almagro", "pilar": "pizzerias", "especialidad": "pizza-al-molde", "sello": "emblematico", "fuente": "https://turismo.buenosaires.gob.ar/es/gastronomico/pin-pun" },
-  { "id": "el-trebol", "nombre": "El Trébol", "barrio": "Villa Crespo", "pilar": "pizzerias", "especialidad": "pizza-al-molde", "sello": "barrio", "fuente": "https://turismo.buenosaires.gob.ar/es/gastronomico/el-trebol" },
-  { "id": "el-mazacote", "nombre": "El Mazacote", "barrio": "Palermo", "pilar": "pizzerias", "especialidad": "pizza-al-molde", "sello": "barrio", "nota": "Confirmar barrio en la fuente.", "fuente": "https://turismo.buenosaires.gob.ar/es/otros-establecimientos/el-mazacote" }
+ {
+  "id": "el-nuevo-castells",
+  "nombre": "El Nuevo Castells",
+  "barrio": "Constitución",
+  "pilar": "restaurantes",
+  "especialidad": "bodegon",
+  "sello": "barrio",
+  "fuente": "https://www.cronista.com/clase/gourmet/queda-en-constitucion-y-esta-siempre-lleno-en-este-bodegon-se-puede-comer-por-menos-de-1000-por-persona"
+ },
+ {
+  "id": "heladeria-sandro",
+  "nombre": "Heladería Sandro",
+  "barrio": "Versalles",
+  "pilar": "cafes",
+  "especialidad": "heladeria",
+  "sello": "barrio",
+  "fuente": "https://www.timeout.com/es/buenos-aires/que-hacer-en-versalles-roncesvalles-acacia-negra-sandro-helados-glorieta-de-versalles"
+ },
+ {
+  "id": "el-parrillon-de-versalles",
+  "nombre": "El Parrillón de Versalles",
+  "barrio": "Versalles",
+  "pilar": "restaurantes",
+  "especialidad": "parrilla",
+  "sello": "barrio",
+  "fuente": "https://www.timeout.com/es/buenos-aires/que-hacer-en-versalles-roncesvalles-acacia-negra-sandro-helados-glorieta-de-versalles"
+ },
+ {
+  "id": "acacia-negra",
+  "nombre": "Acacia Negra",
+  "barrio": "Versalles",
+  "pilar": "cafes",
+  "especialidad": "cafe-de-especialidad",
+  "sello": "barrio",
+  "fuente": "https://www.timeout.com/es/buenos-aires/que-hacer-en-versalles-roncesvalles-acacia-negra-sandro-helados-glorieta-de-versalles"
+ },
+ {
+  "id": "olivera-parque-avellaneda",
+  "nombre": "Olivera",
+  "barrio": "Parque Avellaneda",
+  "pilar": "restaurantes",
+  "especialidad": "bodegon",
+  "sello": "barrio",
+  "consulta": "Bodegón Olivera, Parque Avellaneda, Ciudad de Buenos Aires",
+  "fuente": "https://www.cronista.com/clase/gourmet/el-bodegon-clasico-de-parque-avellaneda-con-mas-de-100-anos-de-historia-que-tenes-que-probar"
+ },
+ {
+  "id": "yiyo-el-zeneize",
+  "nombre": "Yiyo El Zeneize",
+  "barrio": "Parque Avellaneda",
+  "pilar": "restaurantes",
+  "especialidad": "bodegon",
+  "sello": "barrio",
+  "fuente": "https://www.timeout.com/es/buenos-aires/que-hacer-parque-avellaneda-viejo-mercado-yiyo-el-zeneize-olivera"
+ },
+ {
+  "id": "la-barra-del-parque",
+  "nombre": "La Barra del Parque",
+  "barrio": "Parque Avellaneda",
+  "pilar": "bares",
+  "especialidad": "hamburguesas",
+  "sello": "barrio",
+  "fuente": "https://www.timeout.com/es/buenos-aires/que-hacer-parque-avellaneda-viejo-mercado-yiyo-el-zeneize-olivera"
+ },
+ {
+  "id": "de-flores-cafe",
+  "nombre": "De Flores Café",
+  "barrio": "Parque Avellaneda",
+  "pilar": "cafes",
+  "especialidad": "cafe-de-especialidad",
+  "sello": "barrio",
+  "fuente": "https://www.timeout.com/es/buenos-aires/que-hacer-parque-avellaneda-viejo-mercado-yiyo-el-zeneize-olivera"
+ },
+ {
+  "id": "mr-ho-floresta",
+  "nombre": "Mr. Ho",
+  "barrio": "Floresta",
+  "pilar": "restaurantes",
+  "especialidad": "colectividades",
+  "sello": "barrio",
+  "fuente": "https://www.infogastronomica.com.ar/los-mejores-restaurantes-baratos-de-cada-barrio-porteno-segun-tripadvisor/"
+ },
+ {
+  "id": "puchero-villa-luro",
+  "nombre": "Puchero",
+  "barrio": "Villa Luro",
+  "pilar": "restaurantes",
+  "especialidad": "cantina",
+  "sello": "nueva-escuela",
+  "nota": "Confirmar que tenga 2 años o más abierto antes de publicar.",
+  "fuente": "https://www.timeout.com/es/buenos-aires/mejores-bodegones-mengano-puchero-abreboca-el-globo"
+ },
+ {
+  "id": "el-cedron",
+  "nombre": "El Cedrón",
+  "barrio": "Mataderos",
+  "pilar": "pizzerias",
+  "especialidad": "pizza-al-molde",
+  "sello": "barrio",
+  "fuente": "https://turismo.buenosaires.gob.ar/es/otros-establecimientos/el-cedr%C3%B3n"
+ },
+ {
+  "id": "parrilla-los-martinez",
+  "nombre": "Parrilla Los Martínez",
+  "barrio": "Mataderos",
+  "pilar": "restaurantes",
+  "especialidad": "parrilla",
+  "sello": "barrio",
+  "fuente": "https://www.timeout.com/es/buenos-aires/parrillitas-barrio-asado-carne"
+ },
+ {
+  "id": "gran-pizzeria-jose",
+  "nombre": "Gran Pizzería José",
+  "barrio": "Villa Devoto",
+  "pilar": "pizzerias",
+  "especialidad": "pizza-al-molde",
+  "sello": "emblematico",
+  "fuente": "https://www.timeout.com/es/buenos-aires/mejores-restaurantes-villa-devoto-betular-patisserie-avito-mecha"
+ },
+ {
+  "id": "el-aleman-devoto",
+  "nombre": "El Alemán",
+  "barrio": "Villa Devoto",
+  "pilar": "restaurantes",
+  "especialidad": "bodegon",
+  "sello": "barrio",
+  "fuente": "https://www.cronista.com/clase/gourmet/la-guia-definitiva-de-los-bodegones-en-caba-para-este-fin-de-semana-abundante-rico-y-a-buen-precio"
+ },
+ {
+  "id": "cafe-de-la-u",
+  "nombre": "Café de la U",
+  "barrio": "Villa Urquiza",
+  "pilar": "cafes",
+  "especialidad": "cafe-notable",
+  "sello": "emblematico",
+  "fuente": "https://turismo.buenosaires.gob.ar/en/article/historic-cafes"
+ },
+ {
+  "id": "pin-pun",
+  "nombre": "Pin Pun",
+  "barrio": "Almagro",
+  "pilar": "pizzerias",
+  "especialidad": "pizza-al-molde",
+  "sello": "emblematico",
+  "fuente": "https://turismo.buenosaires.gob.ar/es/gastronomico/pin-pun"
+ },
+ {
+  "id": "el-trebol",
+  "nombre": "El Trébol",
+  "barrio": "Villa Crespo",
+  "pilar": "pizzerias",
+  "especialidad": "pizza-al-molde",
+  "sello": "barrio",
+  "fuente": "https://turismo.buenosaires.gob.ar/es/gastronomico/el-trebol"
+ },
+ {
+  "id": "el-mazacote",
+  "nombre": "El Mazacote",
+  "barrio": "Palermo",
+  "pilar": "pizzerias",
+  "especialidad": "pizza-al-molde",
+  "sello": "barrio",
+  "nota": "Confirmar barrio en la fuente.",
+  "fuente": "https://turismo.buenosaires.gob.ar/es/otros-establecimientos/el-mazacote"
+ },
+ {
+  "id": "la-americana",
+  "nombre": "La Americana",
+  "barrio": "San Nicolás",
+  "pilar": "pizzerias",
+  "especialidad": "pizza-al-molde",
+  "sello": "emblematico",
+  "fuente": "https://www.infogastronomica.com.ar/en-congreso-los-90-anos-de-la-pizzeria-que-empezo-como-cantina-y-se-hizo-famosa-por-sus-empanadas-y-sus-pizzas-de-hasta-1-kilo-de-mozzarella/",
+  "revision": "Revisado a mano en Maps por la sesión de River (08/12): pasa 4,3★/500."
+ },
+ {
+  "id": "siamo-nel-forno",
+  "nombre": "Siamo nel Forno",
+  "barrio": "Palermo",
+  "pilar": "pizzerias",
+  "especialidad": "pizza-napolitana",
+  "sello": "nueva-escuela",
+  "fuente": "https://www.50toppizza.it/referenza/siamo-nel-forno-2026/",
+  "revision": "Revisado a mano en Maps por la sesión de River (08/12): pasa 4,3★/500."
+ },
+ {
+  "id": "la-poesia",
+  "nombre": "La Poesía",
+  "barrio": "San Telmo",
+  "pilar": "cafes",
+  "especialidad": "cafe-notable",
+  "sello": "emblematico",
+  "fuente": "https://buenosaires.gob.ar/gcaba_historico/cafe-la-poesia",
+  "revision": "Revisado a mano en Maps por la sesión de River (08/12): pasa 4,3★/500."
+ },
+ {
+  "id": "el-gato-negro",
+  "nombre": "El Gato Negro",
+  "barrio": "San Nicolás",
+  "pilar": "cafes",
+  "especialidad": "cafe-notable",
+  "sello": "emblematico",
+  "fuente": "https://turismo.buenosaires.gob.ar/es/gastronomico/el-gato-negro-don-victoriano",
+  "revision": "Revisado a mano en Maps por la sesión de River (08/12): pasa 4,3★/500."
+ },
+ {
+  "id": "london-city",
+  "nombre": "London City",
+  "barrio": "Monserrat",
+  "pilar": "cafes",
+  "especialidad": "cafe-notable",
+  "sello": "emblematico",
+  "fuente": "https://turismo.buenosaires.gob.ar/es/gastronomico/london-city",
+  "revision": "Revisado a mano en Maps por la sesión de River (08/12): pasa 4,3★/500."
+ },
+ {
+  "id": "los-galgos",
+  "nombre": "Los Galgos",
+  "barrio": "San Nicolás",
+  "pilar": "cafes",
+  "especialidad": "cafe-notable",
+  "sello": "emblematico",
+  "fuente": "https://turismo.buenosaires.gob.ar/es/gastronomico/los-galgos",
+  "revision": "Revisado a mano en Maps por la sesión de River (08/12): pasa 4,3★/500."
+ },
+ {
+  "id": "petit-colon",
+  "nombre": "Petit Colón",
+  "barrio": "San Nicolás",
+  "pilar": "cafes",
+  "especialidad": "cafe-notable",
+  "sello": "emblematico",
+  "fuente": "https://turismo.buenosaires.gob.ar/es/gastronomico/petit-col%C3%B3n",
+  "revision": "Revisado a mano en Maps por la sesión de River (08/12): pasa 4,3★/500."
+ },
+ {
+  "id": "clasica-y-moderna",
+  "nombre": "Clásica y Moderna",
+  "barrio": "Recoleta",
+  "pilar": "cafes",
+  "especialidad": "cafe-con-libros",
+  "sello": "emblematico",
+  "nota": "Falta fuente abierta (la sesión de River lo revisó en Maps); conseguirla antes de publicar.",
+  "revision": "Revisado a mano en Maps por la sesión de River (08/12): pasa 4,3★/500."
+ },
+ {
+  "id": "celta-bar",
+  "nombre": "Celta Bar",
+  "barrio": "San Nicolás",
+  "pilar": "bares",
+  "especialidad": "bar-notable",
+  "sello": "emblematico",
+  "fuente": "https://turismo.buenosaires.gob.ar/en/article/historic-cafes",
+  "revision": "Revisado a mano en Maps por la sesión de River (08/12): pasa 4,3★/500."
+ },
+ {
+  "id": "varela-varelita",
+  "nombre": "Varela Varelita",
+  "barrio": "Palermo",
+  "pilar": "bares",
+  "especialidad": "bar-notable",
+  "sello": "emblematico",
+  "fuente": "https://turismo.buenosaires.gob.ar/es/gastronomico/varela-varelita",
+  "revision": "Revisado a mano en Maps por la sesión de River (08/12): pasa 4,3★/500."
+ },
+ {
+  "id": "el-boliche-de-roberto",
+  "nombre": "El Boliche de Roberto",
+  "barrio": "Almagro",
+  "pilar": "bares",
+  "especialidad": "bar-notable",
+  "sello": "emblematico",
+  "fuente": "https://turismo.buenosaires.gob.ar/es/gastronomico/el-boliche-de-roberto",
+  "revision": "Revisado a mano en Maps por la sesión de River (08/12): pasa 4,3★/500."
+ },
+ {
+  "id": "cantina-pierino",
+  "nombre": "Cantina Pierino",
+  "barrio": "Almagro",
+  "pilar": "restaurantes",
+  "especialidad": "cantina",
+  "sello": "emblematico",
+  "fuente": "https://turismo.buenosaires.gob.ar/es/gastronomico/pierino",
+  "revision": "Revisado a mano en Maps por la sesión de River (08/12): pasa 4,3★/500."
+ },
+ {
+  "id": "el-sanjuanino",
+  "nombre": "El Sanjuanino",
+  "barrio": "Recoleta",
+  "pilar": "restaurantes",
+  "especialidad": "empanadas",
+  "sello": "emblematico",
+  "fuente": "https://www.infogastronomica.com.ar/un-clasico-de-recoleta-el-bodegon-famoso-por-sus-empanadas-ubicado-entre-restaurantes-de-lujo-con-precios-accesibles/",
+  "revision": "Revisado a mano en Maps por la sesión de River (08/12): pasa 4,3★/500."
+ },
+ {
+  "id": "la-estancia-asador-criollo",
+  "nombre": "La Estancia Asador Criollo",
+  "barrio": "San Nicolás",
+  "pilar": "restaurantes",
+  "especialidad": "parrilla",
+  "sello": "emblematico",
+  "fuente": "https://turismo.buenosaires.gob.ar/es/otros-establecimientos/la-estancia-asador-criollo",
+  "revision": "Revisado a mano en Maps por la sesión de River (08/12): pasa 4,3★/500."
+ }
 ]
