@@ -6,6 +6,7 @@ const post: Post = {
   description:
     'Guía de Recoleta para residentes y turistas: el Cementerio, el Bellas Artes, la feria de Plaza Francia, la Floralis, cafés notables y cómo armar el recorrido.',
   published: '2026-12-03',
+  alternate: 'things-to-do-in-recoleta',
   status: 'published',
   query: 'qué hacer en recoleta',
   cover: 'cementerio-recoleta',

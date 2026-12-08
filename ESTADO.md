@@ -32,6 +32,8 @@ Horas de Buenos Aires (UTC−3).
 
 ## Cambios recientes (lo último arriba)
 
+- 08/12 (dueño): **guías de barrio en inglés**: San Telmo, Palermo y Recoleta (`things-to-do-in-*`), con par
+  hreflang a las de español, fotos de Commons revisadas, imagen para compartir y links desde /en y el pie en inglés.
 - 08/12 (dueño): **inglés para turistas, arreglos técnicos**. hreflang `es-AR` + `es` → español, `en` y `x-default` →
   inglés (`langAlternates` en `meta.ts`); `og:locale` según idioma + alternativa; llms.txt con sección "## In English";
   marco (menú, pie, migas) en inglés en páginas EN (`src/i18n/langSwitch.ts`, pie diferido `EnglishFooter.tsx`); botón
@@ -88,8 +90,8 @@ Horas de Buenos Aires (UTC−3).
 
 ## Pendiente
 
-- Inglés para turistas (check 08/12): faltan en inglés ~237 lugares, 10 guías (San Telmo, Palermo y Recoleta primero),
-  los 7 recorridos, escapadas, barrios y una agenda "What's on". Siguiente tanda: contenido.
+- Inglés para turistas (check 08/12): faltan en inglés ~237 lugares, 7 guías, los 7 recorridos, escapadas, barrios y
+  una agenda "What's on". Siguiente: recorridos a pie en inglés.
 - 👤 Gastronomía: confirmar el corte. Exigente (4,3★/500/10 años, informado por la sesión de River) o amplio (4★/100/2 años, pedido en la sesión de gastronomía). Hasta entonces no se saca ni se publica nada por el umbral.
 
 - Feriados de redes: 25/12 y 1/1 ya tienen 2 reservas al aire libre; sumar más (y con `abreFeriado`) antes del 20/12.

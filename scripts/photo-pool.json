@@ -913,6 +913,38 @@
     "Family eating meal.jpg",
     "The author Cemsid Bender..jpg"
    ]
+  },
+  "blog-things-to-do-in-san-telmo": {
+   "queries": [
+    "Defensa street San Telmo",
+    "San Telmo Buenos Aires calle",
+    "Plaza Dorrego"
+   ],
+   "count": 1
+  },
+  "blog-things-to-do-in-palermo": {
+   "queries": [
+    "Jardín Japonés de Buenos Aires puente",
+    "Planetario Galileo Galilei",
+    "Lago de Regatas Palermo",
+    "Rosedal Buenos Aires"
+   ],
+   "count": 1,
+   "exclude": [
+    "Rosedal - Palermo - Buenos Aires - Argentina - panoramio.jpg",
+    "Mauricio Macri partició de la 1ª Caminata para el Adulto Mayor (7228527740).jpg"
+   ]
+  },
+  "blog-things-to-do-in-recoleta": {
+   "queries": [
+    "Basílica de Nuestra Señora del Pilar Buenos Aires",
+    "Cementerio de la Recoleta",
+    "Plaza Francia Buenos Aires"
+   ],
+   "count": 1,
+   "exclude": [
+    "Buenos Aires Recoleta.jpg"
+   ]
   }
  }
 }

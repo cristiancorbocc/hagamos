@@ -282,6 +282,11 @@ export function EnglishPage() {
         </table>
       </div>
 
+      <p>
+        Neighborhood guides in English: <Link to={postPath('things-to-do-in-san-telmo')}>San Telmo</Link> ·{' '}
+        <Link to={postPath('things-to-do-in-palermo')}>Palermo</Link> · <Link to={postPath('things-to-do-in-recoleta')}>Recoleta</Link>.
+      </p>
+
       <h2 id="must-see">12 must-see places</h2>
       <p>
         Each place has its own page with a local tip and directions, and there are{' '}

@@ -6,6 +6,7 @@ const post: Post = {
   description:
     'Guía de Palermo para visitantes y vecinos: el Rosedal, el Jardín Japonés, el MALBA, Palermo Soho y más lugares para recorrer, con la agenda de la zona.',
   published: '2026-12-01',
+  alternate: 'things-to-do-in-palermo',
   status: 'published',
   query: 'qué hacer en palermo buenos aires',
   cover: 'jardin-japones',

@@ -6,6 +6,7 @@ const post: Post = {
   description:
     'Guía de San Telmo para residentes y turistas: la feria, el mercado, el Parque Lezama y qué hay cerca en La Boca y Barracas.',
   published: '2026-11-30',
+  alternate: 'things-to-do-in-san-telmo',
   status: 'published',
   query: 'qué hacer en san telmo',
   cover: 'feria-san-telmo',
