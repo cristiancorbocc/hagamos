@@ -3,9 +3,9 @@
   "version": "v2-crf18",
   "width": 1080,
   "height": 1920,
-  "bitrate": 224075,
+  "bitrate": 225097,
   "seconds": 20,
-  "music": "smooth-lovin",
+  "music": "afro-groove-reels-100",
   "voz": "chatterbox",
   "motorVoz": "chatterbox",
   "vozLocutor": "chatterbox",
@@ -13,7 +13,7 @@
   "vozPerfil": "aprobada",
   "sfx": true,
   "portada": 0.2,
-  "at": "2026-12-08T20:00:59.660Z",
+  "at": "2026-12-08T20:45:06.183Z",
   "ok": true,
   "problems": []
 }

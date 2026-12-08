@@ -3,9 +3,9 @@
   "version": "v2-crf18",
   "width": 1080,
   "height": 1920,
-  "bitrate": 263351,
+  "bitrate": 262718,
   "seconds": 23.6,
-  "music": "jazz-brunch",
+  "music": "neosoul-urbano-reels-88",
   "voz": "chatterbox",
   "motorVoz": "chatterbox",
   "vozLocutor": "chatterbox-elena",
@@ -13,7 +13,7 @@
   "vozPerfil": "aprobada",
   "sfx": true,
   "portada": 0.2,
-  "at": "2026-12-08T20:01:37.551Z",
+  "at": "2026-12-08T20:45:22.930Z",
   "ok": true,
   "problems": []
 }
