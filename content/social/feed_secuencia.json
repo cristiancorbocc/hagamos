@@ -1,6 +1,6 @@
 {
  "_nota": "Secuencia visual del perfil (familias A/B/C de portada). La escribe scripts/social/feed-armonia.mjs (guardia al dibujar) y publish.mjs (al publicar). Docs: docs/IDENTIDAD_PERFILES_REDES.md.",
- "actualizado": "2026-12-07",
+ "actualizado": "2026-12-08",
  "entradas": [
   {
    "stem": "2026-12-06-3",
@@ -140,7 +140,7 @@
    "barrio": null,
    "serie": "finde-en-caba",
    "estado": "publicada",
-   "at": "2026-12-07T23:43:55.071Z"
+   "at": "2026-12-08T00:45:08.079Z"
   },
   {
    "stem": "2026-12-07-5",
@@ -154,7 +154,7 @@
    "barrio": null,
    "serie": "finde-en-caba",
    "estado": "publicada",
-   "at": "2026-12-07T23:43:55.084Z"
+   "at": "2026-12-08T00:45:08.087Z"
   },
   {
    "stem": "2026-12-07",
@@ -168,7 +168,7 @@
    "barrio": null,
    "serie": "finde-en-caba",
    "estado": "publicada",
-   "at": "2026-12-07T23:43:55.058Z"
+   "at": "2026-12-08T00:45:08.071Z"
   },
   {
    "stem": "2026-12-07-6",
@@ -182,7 +182,7 @@
    "barrio": null,
    "serie": "sin-auto",
    "estado": "publicada",
-   "at": "2026-12-07T23:43:55.090Z"
+   "at": "2026-12-08T00:45:08.091Z"
   },
   {
    "stem": "2026-12-07-2",
