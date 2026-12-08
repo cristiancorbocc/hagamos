@@ -8,10 +8,12 @@ import {
   useMemo,
   useRef,
   useState,
+  useSyncExternalStore,
   type ReactNode,
 } from 'react';
 import { trackEvent } from '../analytics/analytics';
 import { AVAILABLE_MISSIONS, INCLUDE_DRAFTS } from '../content/catalog';
+import { getCatalogExtra, subscribeCatalogExtra } from '../content/catalogExtra';
 import { personalizationFrom } from '../domain/personalization';
 import { DEFAULT_PREFERENCES, MAX_RESULTS, recommend } from '../domain/recommender';
 import type { Mission, SelectorPreferences } from '../domain/types';
@@ -107,12 +109,18 @@ function defaultSession(): KeyValueStore | null {
 
 export function AppStateProvider({
   children,
-  catalog = AVAILABLE_MISSIONS,
+  catalog: catalogProp,
   includesDrafts = INCLUDE_DRAFTS,
   localStore,
   sessionStore,
   now = defaultNow,
 }: AppStateProviderProps) {
+  // Catálogo base + las ideas que viajan aparte (catalogExtra.ts), salvo que un test inyecte el suyo.
+  const extra = useSyncExternalStore(subscribeCatalogExtra, getCatalogExtra, getCatalogExtra);
+  const catalog = useMemo(
+    () => catalogProp ?? (extra.length > 0 ? [...AVAILABLE_MISSIONS, ...extra] : AVAILABLE_MISSIONS),
+    [catalogProp, extra],
+  );
   // Se resuelven una sola vez por montaje (lazy state, no refs durante el render).
   const [initial] = useState(() => {
     const local = localStore === undefined ? defaultLocal() : localStore;

@@ -6,7 +6,7 @@
 // Uso: node scripts/revision-rotativa.mjs [--por-dia 10]   → content/producto/revision.md
 import { existsSync, mkdirSync, readFileSync, writeFileSync } from 'node:fs';
 
-export const MISSION_FILES = ['content/missions_seed.json', 'src/content/missions_drafts_claude.json', 'src/content/missions_family_claude.json'];
+export const MISSION_FILES = ['content/missions_seed.json', 'src/content/missions_drafts_claude.json', 'src/content/missions_family_claude.json', 'src/content/missions_casa_claude.json'];
 
 /** Qué mirar en cada tipo (lo mismo para todos los ítems: así ninguna revisión es superficial). */
 export const CHECKLIST = {

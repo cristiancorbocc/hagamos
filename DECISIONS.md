@@ -8,7 +8,15 @@
   crear o cocinar / charlar, sin repetir ideas.
 - Equipos: ideas por objetivo (festejar, integrar, aprender, salir de la oficina), tamaño y formato. Solo apuntan a
   lugares ya verificados de la guía; nada de precios ni de "paquetes corporativos": se pide consultar con el lugar.
-  Fin de año primero (diciembre). Próximo paso posible: una página por idea y más ideas para más de 30 personas.
+  Próximo paso posible: una página por idea y más ideas para más de 30 personas.
+- Ampliación del mismo día (dueño: "el team building no debería ser por fin de año solamente… 16 es poco"; "31
+  [planes en casa] me parecen pocos. Innová"): equipos pasa a 46 ideas en siete objetivos, con el festejo al final
+  (competir y jugar, moverse, conocerse en la oficina, crear y cocinar, aprender, salir, festejar). En casa suma 37
+  ideas nuevas (misterio en el living, escape room casero, catas a ciegas, presentaciones a ciegas, corto mudo,
+  doblaje, feria de trueque, cápsula del tiempo, teatro de sombras, volcanes…) y siete secciones con atajos.
+  Las ideas de casa viven en `src/content/missions_casa_claude.json` y viajan en un trozo de JS aparte
+  (`catalogCasa.ts` + `catalogExtra.ts`), cargado antes de montar en paralelo con la agenda: así el JS de entrada
+  sigue bajo 150 kB. Ideas nuevas del catálogo van a ese archivo (o a uno nuevo con el mismo mecanismo).
 
 ## Tanda 11 de diseño: tarjetas, fichas y embudo (07/12/2026, dueño: todo "ok" salvo "Verificado no")
 

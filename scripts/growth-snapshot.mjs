@@ -78,7 +78,7 @@ if (process.argv[1]?.endsWith('growth-snapshot.mjs')) {
   const events = read('content/events.json', []);
   const cov = read('content/fotos/cobertura.json', {});
   const guardian = read('content/guardian/latest.json', {});
-  const missions = ['content/missions_seed.json', 'src/content/missions_drafts_claude.json', 'src/content/missions_family_claude.json'].flatMap((f) => read(f, []));
+  const missions = ['content/missions_seed.json', 'src/content/missions_drafts_claude.json', 'src/content/missions_family_claude.json', 'src/content/missions_casa_claude.json'].flatMap((f) => read(f, []));
   let weather = [];
   try {
     const r = await fetch('https://api.open-meteo.com/v1/forecast?latitude=-34.61&longitude=-58.38&daily=temperature_2m_max,precipitation_probability_max&timezone=America%2FArgentina%2FBuenos_Aires&forecast_days=5', { signal: AbortSignal.timeout(15000) });

@@ -57,7 +57,9 @@ ssrComponents.Map = MapPage;
 ssrComponents.Quiz = QuizPage;
 ssrComponents.Recorridos = RecorridosPage;
 ssrComponents.Escapadas = EscapadasPage;
-import { AVAILABLE_MISSIONS } from './content/catalog';
+import { AVAILABLE_MISSIONS as BASE_MISSIONS } from './content/catalog';
+import { CASA_MISSIONS } from './content/catalogCasa';
+import { setCatalogExtra } from './content/catalogExtra';
 import { AGENDA_EVENTS, vigente, whenRange } from './events/agenda';
 import './events/agendaData';
 import { addDays, todayInBuenosAires } from './events/importer';
@@ -88,6 +90,10 @@ export function weekendFeedFile(): [string, string] {
   for (let d = from; d <= to; d = addDays(d, 1)) days.push(d);
   return [WEEKEND_FEED_PATH, weekendFeed(CURRENT_EVENTS, days, SITE_URL)];
 }
+
+// Las ideas de casa viajan aparte en el navegador; acá se suman antes de renderizar (mismo catálogo que el cliente).
+setCatalogExtra(CASA_MISSIONS);
+const AVAILABLE_MISSIONS = [...BASE_MISSIONS, ...CASA_MISSIONS];
 
 export { findeOg } from './events/findeOg';
 export { hoyOgFiles } from './hoy/og';

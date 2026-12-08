@@ -2,17 +2,23 @@ import { describe, expect, it } from 'vitest';
 import { fireEvent, render, screen } from '@testing-library/react';
 import { matchRoute, RouterProvider } from '../router';
 import { AppStateProvider } from '../state/AppState';
-import { ALL_MISSIONS } from '../content/catalog';
+import { ALL_MISSIONS as BASE } from '../content/catalog';
+import { CASA_MISSIONS } from '../content/catalogCasa';
+import { setCatalogExtra } from '../content/catalogExtra';
 import { PLACES } from '../places/places';
 import { seoPages } from '../seo/meta';
 import { EnCasaPage, EquiposPage } from '../pages/ColeccionesPage';
 import { PUBLICOS_CASA, gruposEnCasa, ideasEnCasa, publicoCasaFromSlug } from './enCasa';
 import { IDEAS_EQUIPOS, OBJETIVOS_ORDEN } from './equipos';
 
+// El sitio suma las ideas de casa en un trozo aparte (catalogExtra.ts); acá se fijan como hace el servidor.
+setCatalogExtra(CASA_MISSIONS);
+const ALL_MISSIONS = [...BASE, ...CASA_MISSIONS];
+
 describe('planes en casa (07/12/2026)', () => {
   it('solo ideas que se hacen en casa, y cada una en una sola sección', () => {
     const casa = ideasEnCasa(ALL_MISSIONS);
-    expect(casa.length).toBeGreaterThanOrEqual(20);
+    expect(casa.length).toBeGreaterThanOrEqual(60);
     expect(casa.every((m) => m.setting !== 'out')).toBe(true);
     const grupos = gruposEnCasa(casa);
     const ids = grupos.flatMap((g) => g.ideas.map((m) => m.id));

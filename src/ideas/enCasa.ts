@@ -19,28 +19,28 @@ export const PUBLICOS_CASA: readonly PublicoCasa[] = [
     audience: 'couple',
     label: 'En pareja',
     title: 'Planes en casa en pareja',
-    lead: 'Para una noche o un domingo de a dos sin salir: cocinar juntos, jugar, crear algo o charlar distinto.',
+    lead: 'Para una noche o un domingo de a dos sin salir: cocinar juntos, una cata de yerbas, un spa en casa, una cápsula del tiempo o planear la próxima escapada.',
   },
   {
     slug: 'amigos',
     audience: 'friends',
     label: 'Con amigos',
     title: 'Planes en casa con amigos',
-    lead: 'Para cuando caen dos o tres amigos y no quieren salir: juegos inventados, trivia propia, karaoke o picada armada entre todos.',
+    lead: 'Para cuando caen amigos y no quieren salir: cata a ciegas, presentaciones absurdas, misterio en el living, torneo de truco o feria de trueque.',
   },
   {
     slug: 'grupo',
     audience: 'group',
     label: 'En grupo',
     title: 'Planes en casa para un grupo',
-    lead: 'Para cinco o más: juegos por equipos, desafíos de cocina y propuestas que hacen participar a todos.',
+    lead: 'Para cinco o más: escape room casero, juegos de un minuto, bingo de canciones, corto mudo y desafíos de cocina por equipos.',
   },
   {
     slug: 'con-chicos',
     audience: 'family',
     label: 'Con chicos',
     title: 'Planes en casa con chicos',
-    lead: 'Para los días de lluvia o de mucho calor: carpa en el living, títeres, búsqueda del tesoro y cine en casa, por edad.',
+    lead: 'Para los días de lluvia o de mucho calor, por edad: teatro de sombras, volcanes en la cocina, circuito de bolitas, huerta en la ventana y carpa en el living.',
   },
 ];
 
@@ -65,9 +65,12 @@ export interface GrupoCasa {
 export function gruposEnCasa(ideas: readonly Mission[]): GrupoCasa[] {
   const reglas: Array<{ id: string; titulo: string; entra: (m: Mission) => boolean }> = [
     { id: 'rapidos', titulo: 'Rápidos: media hora o menos', entra: (m) => m.estimatedMinutes <= 30 },
-    { id: 'jugar', titulo: 'Para jugar', entra: (m) => m.styles.includes('play') },
-    { id: 'crear', titulo: 'Para crear o cocinar', entra: (m) => m.styles.includes('creative') || m.styles.includes('teamwork') },
-    { id: 'charlar', titulo: 'Para charlar y bajar un cambio', entra: () => true },
+    { id: 'misterio', titulo: 'Misterios y sorpresas', entra: (m) => m.styles.includes('surprise') },
+    { id: 'jugar', titulo: 'Para jugar y competir', entra: (m) => m.styles.includes('play') },
+    { id: 'crear', titulo: 'Para crear, filmar o escribir', entra: (m) => m.styles.includes('creative') },
+    { id: 'equipo', titulo: 'Para cocinar y hacer en equipo', entra: (m) => m.styles.includes('teamwork') },
+    { id: 'charlar', titulo: 'Para charlar', entra: (m) => m.styles.includes('conversation') },
+    { id: 'tranqui', titulo: 'Para bajar un cambio', entra: () => true },
   ];
   const usados = new Set<string>();
   return reglas
@@ -83,12 +86,12 @@ export const EN_CASA_FAQ: Array<{ question: string; answer: string }> = [
   {
     question: '¿Qué hacer en casa un domingo?',
     answer:
-      'En Che, hagamos tenés ideas para hacer en casa ordenadas por con quién estás (en pareja, con amigos, en grupo o con chicos) y por tipo: para jugar, para crear o cocinar y para charlar. Cada idea trae los pasos, cuánto dura y qué hace falta.',
+      'En Che, hagamos tenés ideas para hacer en casa ordenadas por con quién estás (en pareja, con amigos, en grupo o con chicos) y por tipo: rápidos, misterios y sorpresas, para jugar, para crear, para cocinar en equipo, para charlar y para bajar un cambio. Cada idea trae los pasos, cuánto dura y qué hace falta.',
   },
   {
     question: '¿Qué hacer en casa cuando llueve?',
     answer:
-      'Todas las ideas de esta página se hacen bajo techo, así que sirven para un día de lluvia: desde una trivia armada por ustedes o una picada colaborativa hasta una carpa en el living con los chicos.',
+      'Todas las ideas de esta página se hacen bajo techo, así que sirven para un día de lluvia: desde un misterio en el living, un escape room casero o una cata a ciegas hasta teatro de sombras con los chicos.',
   },
   {
     question: '¿Hace falta gastar plata?',

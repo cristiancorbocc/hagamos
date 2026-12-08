@@ -1,0 +1,1896 @@
+[
+  {
+    "id": "casa-001",
+    "version": 1,
+    "locale": "es-AR",
+    "audience": [
+      "friends",
+      "group"
+    ],
+    "title": "Cata a ciegas de cosas de todos los días",
+    "hook": "Alfajores, papas fritas o chocolates sin etiqueta: ¿quién reconoce cuál es cuál?",
+    "steps": [
+      "Elijan una categoría y junten de tres a cinco marcas distintas de lo mismo.",
+      "Alguien que no juega las sirve en platitos numerados, sin envoltorio.",
+      "Cada uno prueba, puntúa del 1 al 10 y anota qué marca cree que es.",
+      "Destapen el resultado: casi siempre gana la que nadie esperaba."
+    ],
+    "estimatedMinutes": 45,
+    "durationBand": [
+      "short"
+    ],
+    "requiredCost": false,
+    "budgetBand": "low_optional_cost",
+    "optionalCosts": [
+      "Lo que se va a probar, si no lo tienen en casa"
+    ],
+    "setting": "home",
+    "environment": "indoors",
+    "energy": "calm",
+    "styles": [
+      "play",
+      "surprise",
+      "conversation"
+    ],
+    "prepMinutes": 15,
+    "materialsOptional": [
+      "Platitos o servilletas numeradas",
+      "Papel y lápiz para cada uno"
+    ],
+    "variants": {
+      "rain": "Es un plan de interior: la lluvia afuera lo hace todavía mejor.",
+      "lowEnergy": "Con dos marcas y una sola ronda alcanza para discutir un buen rato."
+    },
+    "safetyNotes": [],
+    "accessibilityNotes": [
+      "Pregunten antes por alergias o dietas y armen la categoría según eso."
+    ],
+    "editorialStatus": "approved",
+    "published": true,
+    "createdAt": "2026-12-07T00:00:00Z",
+    "updatedAt": "2026-12-07T00:00:00Z"
+  },
+  {
+    "id": "casa-002",
+    "version": 1,
+    "locale": "es-AR",
+    "audience": [
+      "friends",
+      "group"
+    ],
+    "title": "Presentaciones a ciegas",
+    "hook": "Cada uno presenta diapositivas que nunca vio, como si fuera el experto mundial en el tema.",
+    "steps": [
+      "Cada participante arma en secreto tres o cuatro diapositivas con fotos raras y un título absurdo.",
+      "Se mezclan: a nadie le toca la suya.",
+      "Por turnos, cada uno expone dos minutos sin haber visto antes lo que le tocó, con total seguridad.",
+      "Voten la charla más convincente y la más disparatada."
+    ],
+    "estimatedMinutes": 50,
+    "durationBand": [
+      "short"
+    ],
+    "requiredCost": false,
+    "budgetBand": "free_required",
+    "optionalCosts": [],
+    "setting": "home",
+    "environment": "indoors",
+    "energy": "active",
+    "styles": [
+      "play",
+      "creative",
+      "surprise"
+    ],
+    "prepMinutes": 20,
+    "materialsOptional": [
+      "Una compu o un televisor para proyectar"
+    ],
+    "variants": {
+      "rain": "Es un plan de interior: la lluvia afuera lo hace todavía mejor.",
+      "lowEnergy": "Usen solo una foto por persona y un minuto de charla."
+    },
+    "safetyNotes": [],
+    "accessibilityNotes": [
+      "Quien no quiera hablar en público puede ser el jurado o el que pasa las diapositivas."
+    ],
+    "editorialStatus": "approved",
+    "published": true,
+    "createdAt": "2026-12-07T00:00:00Z",
+    "updatedAt": "2026-12-07T00:00:00Z"
+  },
+  {
+    "id": "casa-003",
+    "version": 1,
+    "locale": "es-AR",
+    "audience": [
+      "friends",
+      "group"
+    ],
+    "title": "Misterio en el living",
+    "hook": "Una cena con un crimen inventado: cada invitado tiene un personaje y un secreto.",
+    "steps": [
+      "Quien organiza escribe un misterio corto: qué pasó, quién fue y una pista por personaje.",
+      "Reparte a cada invitado una tarjeta con su personaje, qué sabe y qué tiene que ocultar.",
+      "Durante la comida, cada uno interroga a los demás sin decir su secreto directamente.",
+      "Al postre, cada uno anota quién cree que fue y por qué. Se revela la verdad."
+    ],
+    "estimatedMinutes": 150,
+    "durationBand": [
+      "long"
+    ],
+    "requiredCost": false,
+    "budgetBand": "free_required",
+    "optionalCosts": [],
+    "setting": "home",
+    "environment": "indoors",
+    "energy": "mixed",
+    "styles": [
+      "play",
+      "surprise",
+      "conversation"
+    ],
+    "prepMinutes": 45,
+    "materialsOptional": [
+      "Tarjetas de papel",
+      "Algún accesorio para cada personaje"
+    ],
+    "variants": {
+      "rain": "Es un plan de interior: la lluvia afuera lo hace todavía mejor.",
+      "lowEnergy": "Háganlo en versión exprés: tres personajes y una sola ronda de preguntas."
+    },
+    "safetyNotes": [],
+    "accessibilityNotes": [
+      "Se puede hacer sentados, en una mesa o en el sillón."
+    ],
+    "editorialStatus": "approved",
+    "published": true,
+    "createdAt": "2026-12-07T00:00:00Z",
+    "updatedAt": "2026-12-07T00:00:00Z"
+  },
+  {
+    "id": "casa-004",
+    "version": 1,
+    "locale": "es-AR",
+    "audience": [
+      "couple",
+      "friends",
+      "group"
+    ],
+    "title": "Escape room casero de un equipo para el otro",
+    "hook": "Un equipo esconde pistas y candados de papel; el otro tiene cuarenta minutos para salir.",
+    "steps": [
+      "Divídanse en dos equipos: uno diseña y el otro espera afuera de la habitación.",
+      "Los diseñadores esconden cuatro o cinco pistas encadenadas: un acertijo lleva al siguiente escondite.",
+      "El equipo que juega tiene cuarenta minutos y puede pedir dos ayudas.",
+      "Después cambien de rol y comparen quién salió más rápido."
+    ],
+    "estimatedMinutes": 120,
+    "durationBand": [
+      "medium"
+    ],
+    "requiredCost": false,
+    "budgetBand": "free_required",
+    "optionalCosts": [],
+    "setting": "home",
+    "environment": "indoors",
+    "energy": "active",
+    "styles": [
+      "play",
+      "teamwork",
+      "surprise"
+    ],
+    "prepMinutes": 30,
+    "materialsOptional": [
+      "Papel, sobres y cinta",
+      "Una caja con un candado de números, si hay"
+    ],
+    "variants": {
+      "rain": "Es un plan de interior: la lluvia afuera lo hace todavía mejor.",
+      "lowEnergy": "Armen solo tres pistas y una sola vuelta."
+    },
+    "safetyNotes": [],
+    "accessibilityNotes": [
+      "Escondan las pistas a una altura que todos puedan alcanzar."
+    ],
+    "editorialStatus": "approved",
+    "published": true,
+    "createdAt": "2026-12-07T00:00:00Z",
+    "updatedAt": "2026-12-07T00:00:00Z"
+  },
+  {
+    "id": "casa-005",
+    "version": 1,
+    "locale": "es-AR",
+    "audience": [
+      "friends",
+      "group"
+    ],
+    "title": "Torneo de truco con fixture",
+    "hook": "Parejas, fixture en una hoja y final con relator: el truco como si fuera un Mundial.",
+    "steps": [
+      "Armen parejas por sorteo y dibujen el cuadro del torneo en una hoja grande.",
+      "Partidos a quince puntos para que el torneo no se haga eterno.",
+      "Un relator voluntario narra los envidos importantes como si fuera la radio.",
+      "La pareja campeona elige la música del resto de la noche."
+    ],
+    "estimatedMinutes": 150,
+    "durationBand": [
+      "long"
+    ],
+    "requiredCost": false,
+    "budgetBand": "free_required",
+    "optionalCosts": [],
+    "setting": "home",
+    "environment": "indoors",
+    "energy": "calm",
+    "styles": [
+      "play",
+      "teamwork",
+      "conversation"
+    ],
+    "prepMinutes": 5,
+    "materialsOptional": [
+      "Mazo de cartas españolas",
+      "Porotos o fósforos para contar"
+    ],
+    "variants": {
+      "rain": "Es un plan de interior: la lluvia afuera lo hace todavía mejor.",
+      "lowEnergy": "Jueguen un solo partido a treinta entre dos parejas."
+    },
+    "safetyNotes": [],
+    "accessibilityNotes": [
+      "Si alguien no sabe jugar, que haga pareja con el que más sabe y aprenda mirando."
+    ],
+    "editorialStatus": "approved",
+    "published": true,
+    "createdAt": "2026-12-07T00:00:00Z",
+    "updatedAt": "2026-12-07T00:00:00Z"
+  },
+  {
+    "id": "casa-006",
+    "version": 1,
+    "locale": "es-AR",
+    "audience": [
+      "couple",
+      "friends",
+      "group"
+    ],
+    "title": "Juegos de un minuto",
+    "hook": "Diez desafíos absurdos con cosas de la casa y un reloj que no perdona.",
+    "steps": [
+      "Preparen diez desafíos de sesenta segundos: apilar vasos, meter fideos en un sorbete, pasar una galletita de la frente a la boca sin manos.",
+      "Escríbanlos en papelitos y sorteen el orden.",
+      "Por turnos, cada uno o cada equipo intenta el desafío que salió.",
+      "Anoten los puntos en una hoja a la vista de todos."
+    ],
+    "estimatedMinutes": 45,
+    "durationBand": [
+      "short"
+    ],
+    "requiredCost": false,
+    "budgetBand": "free_required",
+    "optionalCosts": [],
+    "setting": "home",
+    "environment": "indoors",
+    "energy": "active",
+    "styles": [
+      "play",
+      "surprise"
+    ],
+    "prepMinutes": 15,
+    "materialsOptional": [
+      "Vasos plásticos",
+      "Fideos secos",
+      "Un reloj o el cronómetro del celular"
+    ],
+    "variants": {
+      "rain": "Es un plan de interior: la lluvia afuera lo hace todavía mejor.",
+      "lowEnergy": "Elijan los cinco desafíos que se hacen sentados."
+    },
+    "safetyNotes": [],
+    "accessibilityNotes": [
+      "Se puede hacer sentados, en una mesa o en el sillón."
+    ],
+    "editorialStatus": "approved",
+    "published": true,
+    "createdAt": "2026-12-07T00:00:00Z",
+    "updatedAt": "2026-12-07T00:00:00Z"
+  },
+  {
+    "id": "casa-007",
+    "version": 1,
+    "locale": "es-AR",
+    "audience": [
+      "couple",
+      "friends",
+      "group"
+    ],
+    "title": "Bingo de canciones",
+    "hook": "En vez de números salen canciones: el primero que completa una línea canta victoria.",
+    "steps": [
+      "Armen una lista de veinticinco canciones conocidas por todos.",
+      "Cada uno dibuja una grilla de tres por tres y elige nueve de la lista.",
+      "Quien conduce pasa fragmentos de quince segundos en orden aleatorio.",
+      "Gana el que completa una línea y canta el estribillo de la última que marcó."
+    ],
+    "estimatedMinutes": 50,
+    "durationBand": [
+      "short"
+    ],
+    "requiredCost": false,
+    "budgetBand": "free_required",
+    "optionalCosts": [],
+    "setting": "home",
+    "environment": "indoors",
+    "energy": "mixed",
+    "styles": [
+      "play",
+      "surprise"
+    ],
+    "prepMinutes": 20,
+    "materialsOptional": [
+      "Papel y lápiz",
+      "Parlante"
+    ],
+    "variants": {
+      "rain": "Es un plan de interior: la lluvia afuera lo hace todavía mejor.",
+      "lowEnergy": "Jueguen con grillas de dos por dos."
+    },
+    "safetyNotes": [],
+    "accessibilityNotes": [
+      "Para quien escucha poco, anoten el título en voz alta después de cada fragmento."
+    ],
+    "editorialStatus": "approved",
+    "published": true,
+    "createdAt": "2026-12-07T00:00:00Z",
+    "updatedAt": "2026-12-07T00:00:00Z"
+  },
+  {
+    "id": "casa-008",
+    "version": 1,
+    "locale": "es-AR",
+    "audience": [
+      "friends",
+      "group"
+    ],
+    "title": "Debates insólitos",
+    "hook": "Con argumentos serios: ¿la pizza fría es mejor que la caliente? ¿El mate lavado se tira?",
+    "steps": [
+      "Cada uno escribe dos preguntas absurdas en papelitos y van a una bolsa.",
+      "Se sortea un tema y dos personas: una defiende el sí y la otra el no, aunque no lo piensen.",
+      "Cada una tiene un minuto para argumentar y treinta segundos para responder.",
+      "El resto vota a mano alzada quién convenció más."
+    ],
+    "estimatedMinutes": 40,
+    "durationBand": [
+      "short"
+    ],
+    "requiredCost": false,
+    "budgetBand": "free_required",
+    "optionalCosts": [],
+    "setting": "home",
+    "environment": "indoors",
+    "energy": "calm",
+    "styles": [
+      "play",
+      "conversation"
+    ],
+    "prepMinutes": 5,
+    "materialsOptional": [
+      "Papelitos y una bolsa"
+    ],
+    "variants": {
+      "rain": "Es un plan de interior: la lluvia afuera lo hace todavía mejor.",
+      "lowEnergy": "Hagan tres debates y listo."
+    },
+    "safetyNotes": [],
+    "accessibilityNotes": [
+      "Se puede hacer sentados, en una mesa o en el sillón."
+    ],
+    "editorialStatus": "approved",
+    "published": true,
+    "createdAt": "2026-12-07T00:00:00Z",
+    "updatedAt": "2026-12-07T00:00:00Z"
+  },
+  {
+    "id": "casa-009",
+    "version": 1,
+    "locale": "es-AR",
+    "audience": [
+      "couple",
+      "friends",
+      "group"
+    ],
+    "title": "Campeonato de aviones de papel",
+    "hook": "Tres categorías: el que vuela más lejos, el que dura más en el aire y el más lindo.",
+    "steps": [
+      "Cada uno tiene tres hojas y diez minutos para diseñar sus aviones.",
+      "Marquen una línea de largada en el pasillo o el living.",
+      "Tres lanzamientos por categoría: midan con pasos y cronómetro.",
+      "Entreguen un premio inventado por categoría."
+    ],
+    "estimatedMinutes": 40,
+    "durationBand": [
+      "short"
+    ],
+    "requiredCost": false,
+    "budgetBand": "free_required",
+    "optionalCosts": [],
+    "setting": "home",
+    "environment": "indoors",
+    "energy": "active",
+    "styles": [
+      "play",
+      "creative"
+    ],
+    "prepMinutes": 5,
+    "materialsOptional": [
+      "Hojas",
+      "Cinta para marcar la largada"
+    ],
+    "variants": {
+      "rain": "Es un plan de interior: la lluvia afuera lo hace todavía mejor.",
+      "lowEnergy": "Una sola categoría: el que llega más lejos."
+    },
+    "safetyNotes": [
+      "Lancen lejos de la cara de los demás y de objetos que se puedan caer."
+    ],
+    "accessibilityNotes": [
+      "Se puede hacer sentados, en una mesa o en el sillón."
+    ],
+    "editorialStatus": "approved",
+    "published": true,
+    "createdAt": "2026-12-07T00:00:00Z",
+    "updatedAt": "2026-12-07T00:00:00Z"
+  },
+  {
+    "id": "casa-010",
+    "version": 1,
+    "locale": "es-AR",
+    "audience": [
+      "couple",
+      "friends",
+      "group"
+    ],
+    "title": "Corto mudo en una hora",
+    "hook": "Sin diálogos, con el celular y lo que haya en casa: una película muda con carteles.",
+    "steps": [
+      "Inventen una historia de tres escenas: un problema, una persecución y un final.",
+      "Escriban los carteles en hojas: van entre escena y escena.",
+      "Filmen con el celular planos cortos; exageren gestos como en el cine mudo.",
+      "Pónganle música de fondo y hagan el estreno con todo el living mirando."
+    ],
+    "estimatedMinutes": 90,
+    "durationBand": [
+      "medium"
+    ],
+    "requiredCost": false,
+    "budgetBand": "free_required",
+    "optionalCosts": [],
+    "setting": "home",
+    "environment": "indoors",
+    "energy": "active",
+    "styles": [
+      "creative",
+      "teamwork",
+      "play"
+    ],
+    "prepMinutes": 10,
+    "materialsOptional": [
+      "Celular",
+      "Hojas y un marcador grueso",
+      "Ropa o sombreros para disfrazarse"
+    ],
+    "variants": {
+      "rain": "Es un plan de interior: la lluvia afuera lo hace todavía mejor.",
+      "lowEnergy": "Filmen una sola escena de un minuto."
+    },
+    "safetyNotes": [],
+    "accessibilityNotes": [
+      "Alguien puede dirigir y filmar sin tener que actuar."
+    ],
+    "editorialStatus": "approved",
+    "published": true,
+    "createdAt": "2026-12-07T00:00:00Z",
+    "updatedAt": "2026-12-07T00:00:00Z"
+  },
+  {
+    "id": "casa-011",
+    "version": 1,
+    "locale": "es-AR",
+    "audience": [
+      "couple",
+      "friends",
+      "group"
+    ],
+    "title": "Doblaje casero",
+    "hook": "Una escena de película sin sonido y ustedes le ponen las voces, en vivo.",
+    "steps": [
+      "Elijan una escena de tres minutos de una película o serie que casi nadie se sepa de memoria.",
+      "Mírenla una vez con sonido apagado y repártanse los personajes.",
+      "Inventen el diálogo: puede tener nada que ver con la historia original.",
+      "Pasen la escena de nuevo y doblen en vivo. Si se animan, graben el audio."
+    ],
+    "estimatedMinutes": 45,
+    "durationBand": [
+      "short"
+    ],
+    "requiredCost": false,
+    "budgetBand": "free_required",
+    "optionalCosts": [],
+    "setting": "home",
+    "environment": "indoors",
+    "energy": "mixed",
+    "styles": [
+      "creative",
+      "play"
+    ],
+    "prepMinutes": 5,
+    "materialsOptional": [
+      "Televisor o compu"
+    ],
+    "variants": {
+      "rain": "Es un plan de interior: la lluvia afuera lo hace todavía mejor.",
+      "lowEnergy": "Doblen un tráiler de un minuto."
+    },
+    "safetyNotes": [],
+    "accessibilityNotes": [
+      "Se puede hacer sentados, en una mesa o en el sillón."
+    ],
+    "editorialStatus": "approved",
+    "published": true,
+    "createdAt": "2026-12-07T00:00:00Z",
+    "updatedAt": "2026-12-07T00:00:00Z"
+  },
+  {
+    "id": "casa-012",
+    "version": 1,
+    "locale": "es-AR",
+    "audience": [
+      "couple",
+      "friends"
+    ],
+    "title": "Fotos de producto con lo que hay en casa",
+    "hook": "Una taza, un limón y una lámpara: hagan fotos que parezcan de catálogo.",
+    "steps": [
+      "Cada uno elige tres objetos comunes de la casa.",
+      "Armen un fondo con una cartulina o una sábana lisa cerca de una ventana.",
+      "Saquen fotos probando luz de costado, sombras y reflejos.",
+      "Elijan la mejor de cada uno y pónganle un nombre de producto inventado."
+    ],
+    "estimatedMinutes": 60,
+    "durationBand": [
+      "short"
+    ],
+    "requiredCost": false,
+    "budgetBand": "free_required",
+    "optionalCosts": [],
+    "setting": "home",
+    "environment": "indoors",
+    "energy": "calm",
+    "styles": [
+      "creative",
+      "calm"
+    ],
+    "prepMinutes": 10,
+    "materialsOptional": [
+      "Celular",
+      "Cartulina o tela lisa",
+      "Una lámpara"
+    ],
+    "variants": {
+      "rain": "Es un plan de interior: la lluvia afuera lo hace todavía mejor.",
+      "lowEnergy": "Un solo objeto y diez fotos."
+    },
+    "safetyNotes": [],
+    "accessibilityNotes": [
+      "Se puede hacer sentados, en una mesa o en el sillón."
+    ],
+    "editorialStatus": "approved",
+    "published": true,
+    "createdAt": "2026-12-07T00:00:00Z",
+    "updatedAt": "2026-12-07T00:00:00Z"
+  },
+  {
+    "id": "casa-013",
+    "version": 1,
+    "locale": "es-AR",
+    "audience": [
+      "couple",
+      "friends",
+      "group"
+    ],
+    "title": "Revista del grupo en una noche",
+    "hook": "Una revista de cuatro páginas sobre ustedes: tapa, entrevista, horóscopo y clasificados.",
+    "steps": [
+      "Repártanse las secciones: tapa, entrevista falsa, horóscopo, clasificados y una receta.",
+      "Escriban y dibujen a mano en hojas dobladas por la mitad.",
+      "Sumen recortes de revistas viejas o fotos impresas, si hay.",
+      "Léanla en voz alta y guárdenla: dentro de un año va a ser un tesoro."
+    ],
+    "estimatedMinutes": 90,
+    "durationBand": [
+      "medium"
+    ],
+    "requiredCost": false,
+    "budgetBand": "free_required",
+    "optionalCosts": [],
+    "setting": "home",
+    "environment": "indoors",
+    "energy": "calm",
+    "styles": [
+      "creative",
+      "teamwork",
+      "conversation"
+    ],
+    "prepMinutes": 5,
+    "materialsOptional": [
+      "Hojas",
+      "Fibras",
+      "Revistas viejas",
+      "Tijera y plasticola"
+    ],
+    "variants": {
+      "rain": "Es un plan de interior: la lluvia afuera lo hace todavía mejor.",
+      "lowEnergy": "Hagan solo la tapa y el horóscopo."
+    },
+    "safetyNotes": [],
+    "accessibilityNotes": [
+      "Se puede hacer sentados, en una mesa o en el sillón."
+    ],
+    "editorialStatus": "approved",
+    "published": true,
+    "createdAt": "2026-12-07T00:00:00Z",
+    "updatedAt": "2026-12-07T00:00:00Z"
+  },
+  {
+    "id": "casa-014",
+    "version": 1,
+    "locale": "es-AR",
+    "audience": [
+      "friends",
+      "group"
+    ],
+    "title": "Micrófono abierto de living",
+    "hook": "Cinco minutos por persona para lo que quiera: un chiste, un poema, una canción o un truco.",
+    "steps": [
+      "Armen un escenario con una lámpara apuntando a una silla.",
+      "Cada uno se anota en una lista y elige qué va a hacer.",
+      "Un presentador anuncia a cada artista como si fuera un club de verdad.",
+      "Aplausos para todos, sin votación."
+    ],
+    "estimatedMinutes": 75,
+    "durationBand": [
+      "medium"
+    ],
+    "requiredCost": false,
+    "budgetBand": "free_required",
+    "optionalCosts": [],
+    "setting": "home",
+    "environment": "indoors",
+    "energy": "mixed",
+    "styles": [
+      "creative",
+      "play",
+      "conversation"
+    ],
+    "prepMinutes": 10,
+    "materialsOptional": [
+      "Una lámpara",
+      "Algo que haga de micrófono"
+    ],
+    "variants": {
+      "rain": "Es un plan de interior: la lluvia afuera lo hace todavía mejor.",
+      "lowEnergy": "Turnos de dos minutos y solo los que tengan ganas."
+    },
+    "safetyNotes": [],
+    "accessibilityNotes": [
+      "Nadie está obligado a subir: mirar también es participar."
+    ],
+    "editorialStatus": "approved",
+    "published": true,
+    "createdAt": "2026-12-07T00:00:00Z",
+    "updatedAt": "2026-12-07T00:00:00Z"
+  },
+  {
+    "id": "casa-015",
+    "version": 1,
+    "locale": "es-AR",
+    "audience": [
+      "couple",
+      "friends",
+      "group"
+    ],
+    "title": "Aprender un truco en una noche",
+    "hook": "Malabares con medias, un truco de cartas o un nudo de marinero: llegan sin saber y se van con algo.",
+    "steps": [
+      "Elijan juntos una habilidad que se aprenda en una noche: malabares con tres medias enrolladas, un truco de cartas o hacer un nudo.",
+      "Busquen un video tutorial corto y mírenlo una vez entero.",
+      "Practiquen en pares: uno intenta y el otro mira y ayuda.",
+      "Cierren con una mini función: cada uno muestra lo que logró."
+    ],
+    "estimatedMinutes": 60,
+    "durationBand": [
+      "short"
+    ],
+    "requiredCost": false,
+    "budgetBand": "free_required",
+    "optionalCosts": [],
+    "setting": "home",
+    "environment": "indoors",
+    "energy": "mixed",
+    "styles": [
+      "creative",
+      "play",
+      "teamwork"
+    ],
+    "prepMinutes": 5,
+    "materialsOptional": [
+      "Medias, un mazo de cartas o una soga, según lo que elijan"
+    ],
+    "variants": {
+      "rain": "Es un plan de interior: la lluvia afuera lo hace todavía mejor.",
+      "lowEnergy": "Un truco de cartas se aprende sentado y en veinte minutos."
+    },
+    "safetyNotes": [],
+    "accessibilityNotes": [
+      "Se puede hacer sentados, en una mesa o en el sillón."
+    ],
+    "editorialStatus": "approved",
+    "published": true,
+    "createdAt": "2026-12-07T00:00:00Z",
+    "updatedAt": "2026-12-07T00:00:00Z"
+  },
+  {
+    "id": "casa-016",
+    "version": 1,
+    "locale": "es-AR",
+    "audience": [
+      "couple",
+      "friends"
+    ],
+    "title": "Correo de papel",
+    "hook": "Una noche para escribir cartas a mano a gente que quieren y nunca se lo dicen.",
+    "steps": [
+      "Cada uno hace una lista de tres personas a las que le debe un \"gracias\".",
+      "Escriban una carta corta a mano: un recuerdo concreto y por qué importa.",
+      "Si quieren, lean una en voz alta al otro.",
+      "Decidan cómo llegan: en mano, por correo o con una foto de la carta."
+    ],
+    "estimatedMinutes": 60,
+    "durationBand": [
+      "short"
+    ],
+    "requiredCost": false,
+    "budgetBand": "low_optional_cost",
+    "optionalCosts": [
+      "Estampillas, si deciden mandarlas por correo"
+    ],
+    "setting": "home",
+    "environment": "indoors",
+    "energy": "calm",
+    "styles": [
+      "creative",
+      "calm",
+      "conversation"
+    ],
+    "prepMinutes": 5,
+    "materialsOptional": [
+      "Papel lindo o una hoja cualquiera",
+      "Lapicera",
+      "Sobres"
+    ],
+    "variants": {
+      "rain": "Es un plan de interior: la lluvia afuera lo hace todavía mejor.",
+      "lowEnergy": "Una sola carta, de cinco renglones."
+    },
+    "safetyNotes": [],
+    "accessibilityNotes": [
+      "Se puede escribir en la compu o dictar y que otro escriba."
+    ],
+    "editorialStatus": "approved",
+    "published": true,
+    "createdAt": "2026-12-07T00:00:00Z",
+    "updatedAt": "2026-12-07T00:00:00Z"
+  },
+  {
+    "id": "casa-017",
+    "version": 1,
+    "locale": "es-AR",
+    "audience": [
+      "couple",
+      "friends",
+      "group"
+    ],
+    "title": "Cena de país sorpresa",
+    "hook": "Sortean un país y la cena entera va de eso: un plato, la música y una película o un dato.",
+    "steps": [
+      "Escriban diez países en papelitos y saquen uno.",
+      "Busquen una receta simple de ese país que se pueda hacer con lo que hay o con poco.",
+      "Mientras cocinan, pongan música de ahí.",
+      "En la sobremesa, cada uno cuenta un dato que encontró sobre el país."
+    ],
+    "estimatedMinutes": 120,
+    "durationBand": [
+      "medium"
+    ],
+    "requiredCost": false,
+    "budgetBand": "low_optional_cost",
+    "optionalCosts": [
+      "Algún ingrediente que falte"
+    ],
+    "setting": "home",
+    "environment": "indoors",
+    "energy": "mixed",
+    "styles": [
+      "teamwork",
+      "surprise",
+      "creative"
+    ],
+    "prepMinutes": 10,
+    "materialsOptional": [
+      "Papelitos"
+    ],
+    "variants": {
+      "rain": "Es un plan de interior: la lluvia afuera lo hace todavía mejor.",
+      "lowEnergy": "Solo la música y un postre de ese país."
+    },
+    "safetyNotes": [
+      "Si hay cuchillos y hornallas en juego, que cocine quien está acostumbrado."
+    ],
+    "accessibilityNotes": [
+      "Se puede hacer sentados, en una mesa o en el sillón."
+    ],
+    "editorialStatus": "approved",
+    "published": true,
+    "createdAt": "2026-12-07T00:00:00Z",
+    "updatedAt": "2026-12-07T00:00:00Z"
+  },
+  {
+    "id": "casa-018",
+    "version": 1,
+    "locale": "es-AR",
+    "audience": [
+      "friends",
+      "group"
+    ],
+    "title": "Feria de trueque entre amigos",
+    "hook": "Cada uno trae ropa, libros o cosas que ya no usa y se lleva algo de los demás.",
+    "steps": [
+      "Avisen con tiempo: cada invitado trae de tres a diez cosas en buen estado.",
+      "Armen mesas o sectores por tipo: ropa, libros, cocina, varios.",
+      "Primera vuelta para mirar; segunda vuelta para elegir, de a una cosa por vez.",
+      "Lo que sobra se dona a una organización del barrio."
+    ],
+    "estimatedMinutes": 120,
+    "durationBand": [
+      "medium"
+    ],
+    "requiredCost": false,
+    "budgetBand": "free_required",
+    "optionalCosts": [],
+    "setting": "home",
+    "environment": "indoors",
+    "energy": "mixed",
+    "styles": [
+      "teamwork",
+      "conversation",
+      "surprise"
+    ],
+    "prepMinutes": 20,
+    "materialsOptional": [
+      "Mesas o una sábana en el piso",
+      "Bolsas"
+    ],
+    "variants": {
+      "rain": "Es un plan de interior: la lluvia afuera lo hace todavía mejor.",
+      "lowEnergy": "Hagan solo libros: entra en una mesa."
+    },
+    "safetyNotes": [],
+    "accessibilityNotes": [
+      "Dejen sillas cerca de las mesas para mirar sentado."
+    ],
+    "editorialStatus": "approved",
+    "published": true,
+    "createdAt": "2026-12-07T00:00:00Z",
+    "updatedAt": "2026-12-07T00:00:00Z"
+  },
+  {
+    "id": "casa-019",
+    "version": 1,
+    "locale": "es-AR",
+    "audience": [
+      "couple",
+      "friends"
+    ],
+    "title": "Cata de yerbas",
+    "hook": "Tres o cuatro yerbas, el mismo agua y la misma temperatura: ¿cuál es la de ustedes?",
+    "steps": [
+      "Junten las yerbas que tengan en casa o pidan prestadas a un vecino.",
+      "Preparen un mate de cada una con la misma cantidad y el agua a la misma temperatura.",
+      "Prueben a ciegas: uno ceba sin decir cuál es.",
+      "Anoten amargor, cuerpo y cuánto aguanta antes de lavarse. Destapen al final."
+    ],
+    "estimatedMinutes": 45,
+    "durationBand": [
+      "short"
+    ],
+    "requiredCost": false,
+    "budgetBand": "low_optional_cost",
+    "optionalCosts": [
+      "Alguna yerba nueva para comparar"
+    ],
+    "setting": "home",
+    "environment": "indoors",
+    "energy": "calm",
+    "styles": [
+      "conversation",
+      "calm",
+      "surprise"
+    ],
+    "prepMinutes": 10,
+    "materialsOptional": [
+      "Mates o vasitos",
+      "Termo",
+      "Papel para anotar"
+    ],
+    "variants": {
+      "rain": "Es un plan de interior: la lluvia afuera lo hace todavía mejor.",
+      "lowEnergy": "Con dos yerbas alcanza."
+    },
+    "safetyNotes": [],
+    "accessibilityNotes": [
+      "También se puede hacer con tés o con cafés."
+    ],
+    "editorialStatus": "approved",
+    "published": true,
+    "createdAt": "2026-12-07T00:00:00Z",
+    "updatedAt": "2026-12-07T00:00:00Z"
+  },
+  {
+    "id": "casa-020",
+    "version": 1,
+    "locale": "es-AR",
+    "audience": [
+      "couple",
+      "friends",
+      "group"
+    ],
+    "title": "Pan casero de la noche a la mañana",
+    "hook": "Amasan juntos a la tarde y desayunan pan propio: la paciencia es la mitad del plan.",
+    "steps": [
+      "Busquen una receta de pan sin amasado largo: harina, agua, sal y levadura.",
+      "Mezclen todo y dejen la masa tapada mientras hacen otra cosa.",
+      "Antes de dormir, denle forma; a la mañana, al horno.",
+      "Desayunen con el pan todavía tibio y voten si repiten."
+    ],
+    "estimatedMinutes": 150,
+    "durationBand": [
+      "long"
+    ],
+    "requiredCost": false,
+    "budgetBand": "low_optional_cost",
+    "optionalCosts": [
+      "Harina y levadura, si no hay"
+    ],
+    "setting": "home",
+    "environment": "indoors",
+    "energy": "calm",
+    "styles": [
+      "teamwork",
+      "calm",
+      "creative"
+    ],
+    "prepMinutes": 10,
+    "materialsOptional": [
+      "Bowl grande",
+      "Fuente para horno"
+    ],
+    "variants": {
+      "rain": "Es un plan de interior: la lluvia afuera lo hace todavía mejor.",
+      "lowEnergy": "Hagan pan de molde rápido, sin levar toda la noche."
+    },
+    "safetyNotes": [
+      "El horno lo maneja un adulto y con guantes."
+    ],
+    "accessibilityNotes": [
+      "Se puede hacer sentados, en una mesa o en el sillón."
+    ],
+    "editorialStatus": "approved",
+    "published": true,
+    "createdAt": "2026-12-07T00:00:00Z",
+    "updatedAt": "2026-12-07T00:00:00Z"
+  },
+  {
+    "id": "casa-021",
+    "version": 1,
+    "locale": "es-AR",
+    "audience": [
+      "friends",
+      "group"
+    ],
+    "title": "Charlas relámpago de living",
+    "hook": "Cinco minutos cada uno para contar algo que le apasiona y los demás no saben.",
+    "steps": [
+      "Cada uno elige un tema propio: un hobby, un dato raro, algo que aprendió en el trabajo.",
+      "Tienen cinco minutos y pueden usar hasta tres fotos o un objeto.",
+      "Después de cada charla, dos preguntas del público.",
+      "Cierren eligiendo qué tema les gustaría aprender en serio."
+    ],
+    "estimatedMinutes": 75,
+    "durationBand": [
+      "medium"
+    ],
+    "requiredCost": false,
+    "budgetBand": "free_required",
+    "optionalCosts": [],
+    "setting": "home",
+    "environment": "indoors",
+    "energy": "calm",
+    "styles": [
+      "conversation",
+      "creative"
+    ],
+    "prepMinutes": 15,
+    "materialsOptional": [
+      "Televisor o compu, si quieren mostrar fotos"
+    ],
+    "variants": {
+      "rain": "Es un plan de interior: la lluvia afuera lo hace todavía mejor.",
+      "lowEnergy": "Tres minutos por persona y sin fotos."
+    },
+    "safetyNotes": [],
+    "accessibilityNotes": [
+      "Se puede hacer sentados, en una mesa o en el sillón."
+    ],
+    "editorialStatus": "approved",
+    "published": true,
+    "createdAt": "2026-12-07T00:00:00Z",
+    "updatedAt": "2026-12-07T00:00:00Z"
+  },
+  {
+    "id": "casa-022",
+    "version": 1,
+    "locale": "es-AR",
+    "audience": [
+      "couple",
+      "friends",
+      "group"
+    ],
+    "title": "Noche de fotos viejas",
+    "hook": "Abran el álbum o el celular de hace diez años y cuenten la historia detrás de cada foto.",
+    "steps": [
+      "Cada uno elige diez fotos de hace años: de chico, de un viaje, de un corte de pelo dudoso.",
+      "Pásenlas en el televisor o en papel, de a una.",
+      "El dueño de la foto cuenta qué pasaba ese día; los demás preguntan.",
+      "Elijan la foto de la noche y recréenla con lo que haya."
+    ],
+    "estimatedMinutes": 75,
+    "durationBand": [
+      "medium"
+    ],
+    "requiredCost": false,
+    "budgetBand": "free_required",
+    "optionalCosts": [],
+    "setting": "home",
+    "environment": "indoors",
+    "energy": "calm",
+    "styles": [
+      "conversation",
+      "calm",
+      "play"
+    ],
+    "prepMinutes": 15,
+    "materialsOptional": [
+      "Álbumes o el celular",
+      "Televisor, si se puede conectar"
+    ],
+    "variants": {
+      "rain": "Es un plan de interior: la lluvia afuera lo hace todavía mejor.",
+      "lowEnergy": "Cinco fotos por persona alcanzan."
+    },
+    "safetyNotes": [],
+    "accessibilityNotes": [
+      "Se puede hacer sentados, en una mesa o en el sillón."
+    ],
+    "editorialStatus": "approved",
+    "published": true,
+    "createdAt": "2026-12-07T00:00:00Z",
+    "updatedAt": "2026-12-07T00:00:00Z"
+  },
+  {
+    "id": "casa-023",
+    "version": 1,
+    "locale": "es-AR",
+    "audience": [
+      "couple",
+      "friends"
+    ],
+    "title": "Cápsula del tiempo",
+    "hook": "Una caja con cartas, objetos y predicciones para abrir dentro de un año.",
+    "steps": [
+      "Cada uno escribe una carta a su yo del año que viene: cómo está, qué espera, qué le preocupa.",
+      "Sumen tres predicciones concretas y un objeto chico que represente este momento.",
+      "Cierren la caja y anoten la fecha de apertura en la tapa.",
+      "Agenden el día en el calendario para no olvidarse."
+    ],
+    "estimatedMinutes": 45,
+    "durationBand": [
+      "short"
+    ],
+    "requiredCost": false,
+    "budgetBand": "free_required",
+    "optionalCosts": [],
+    "setting": "home",
+    "environment": "indoors",
+    "energy": "calm",
+    "styles": [
+      "conversation",
+      "creative",
+      "calm"
+    ],
+    "prepMinutes": 5,
+    "materialsOptional": [
+      "Una caja o un sobre grande",
+      "Papel",
+      "Cinta"
+    ],
+    "variants": {
+      "rain": "Es un plan de interior: la lluvia afuera lo hace todavía mejor.",
+      "lowEnergy": "Solo las tres predicciones en un papel."
+    },
+    "safetyNotes": [],
+    "accessibilityNotes": [
+      "Se puede hacer sentados, en una mesa o en el sillón."
+    ],
+    "editorialStatus": "approved",
+    "published": true,
+    "createdAt": "2026-12-07T00:00:00Z",
+    "updatedAt": "2026-12-07T00:00:00Z"
+  },
+  {
+    "id": "casa-024",
+    "version": 1,
+    "locale": "es-AR",
+    "audience": [
+      "couple",
+      "friends",
+      "group"
+    ],
+    "title": "Disco entero, de punta a punta",
+    "hook": "Un álbum completo, en orden, sin saltear ni mirar el celular: como antes.",
+    "steps": [
+      "Cada uno propone un disco que lo marcó; sorteen cuál va primero.",
+      "Apaguen las pantallas y bajen un poco la luz.",
+      "Escuchen el disco entero sin hablar; cada uno anota su tema preferido.",
+      "Al terminar, quien lo eligió cuenta por qué es importante para él o ella."
+    ],
+    "estimatedMinutes": 75,
+    "durationBand": [
+      "medium"
+    ],
+    "requiredCost": false,
+    "budgetBand": "free_required",
+    "optionalCosts": [],
+    "setting": "home",
+    "environment": "indoors",
+    "energy": "calm",
+    "styles": [
+      "calm",
+      "conversation"
+    ],
+    "prepMinutes": 5,
+    "materialsOptional": [
+      "Parlante o tocadiscos"
+    ],
+    "variants": {
+      "rain": "Es un plan de interior: la lluvia afuera lo hace todavía mejor.",
+      "lowEnergy": "Escuchen solo un lado del disco."
+    },
+    "safetyNotes": [],
+    "accessibilityNotes": [
+      "Para quien escucha poco, busquen las letras y léanlas mientras suena."
+    ],
+    "editorialStatus": "approved",
+    "published": true,
+    "createdAt": "2026-12-07T00:00:00Z",
+    "updatedAt": "2026-12-07T00:00:00Z"
+  },
+  {
+    "id": "casa-025",
+    "version": 1,
+    "locale": "es-AR",
+    "audience": [
+      "couple",
+      "friends"
+    ],
+    "title": "Planear la escapada soñada (y la posible)",
+    "hook": "Dos listas en paralelo: el viaje de película y la escapada que pueden hacer este mes.",
+    "steps": [
+      "Cada uno dibuja en una hoja su viaje soñado, sin límites.",
+      "Busquen qué tiene en común con algo cerca: un río, un pueblo, una comida.",
+      "Arman juntos una escapada real de un día o un finde que tenga algo de ese sueño.",
+      "Pónganle fecha tentativa antes de irse a dormir."
+    ],
+    "estimatedMinutes": 60,
+    "durationBand": [
+      "short"
+    ],
+    "requiredCost": false,
+    "budgetBand": "free_required",
+    "optionalCosts": [],
+    "setting": "home",
+    "environment": "indoors",
+    "energy": "calm",
+    "styles": [
+      "conversation",
+      "creative",
+      "exploration"
+    ],
+    "prepMinutes": 0,
+    "materialsOptional": [
+      "Hojas",
+      "Un mapa o la compu"
+    ],
+    "variants": {
+      "rain": "Es un plan de interior: la lluvia afuera lo hace todavía mejor.",
+      "lowEnergy": "Solo la escapada posible, en diez minutos."
+    },
+    "safetyNotes": [],
+    "accessibilityNotes": [
+      "Se puede hacer sentados, en una mesa o en el sillón."
+    ],
+    "editorialStatus": "approved",
+    "published": true,
+    "createdAt": "2026-12-07T00:00:00Z",
+    "updatedAt": "2026-12-07T00:00:00Z"
+  },
+  {
+    "id": "casa-026",
+    "version": 1,
+    "locale": "es-AR",
+    "audience": [
+      "friends",
+      "group"
+    ],
+    "title": "Club de cuentos cortos",
+    "hook": "Un cuento corto por persona, leído en voz alta, y una ronda de charla después.",
+    "steps": [
+      "Cada uno trae un cuento corto que le guste, de no más de diez minutos de lectura.",
+      "Sorteen el orden y lean en voz alta, con luz baja.",
+      "Después de cada cuento, una ronda rápida: qué les quedó.",
+      "Elijan el autor que van a leer la próxima vez."
+    ],
+    "estimatedMinutes": 90,
+    "durationBand": [
+      "medium"
+    ],
+    "requiredCost": false,
+    "budgetBand": "free_required",
+    "optionalCosts": [],
+    "setting": "home",
+    "environment": "indoors",
+    "energy": "calm",
+    "styles": [
+      "conversation",
+      "calm"
+    ],
+    "prepMinutes": 10,
+    "materialsOptional": [
+      "Libros o textos impresos"
+    ],
+    "variants": {
+      "rain": "Es un plan de interior: la lluvia afuera lo hace todavía mejor.",
+      "lowEnergy": "Dos cuentos y listo."
+    },
+    "safetyNotes": [],
+    "accessibilityNotes": [
+      "Quien prefiera escuchar puede no leer: alguien lee por él o ella."
+    ],
+    "editorialStatus": "approved",
+    "published": true,
+    "createdAt": "2026-12-07T00:00:00Z",
+    "updatedAt": "2026-12-07T00:00:00Z"
+  },
+  {
+    "id": "casa-027",
+    "version": 1,
+    "locale": "es-AR",
+    "audience": [
+      "couple",
+      "friends"
+    ],
+    "title": "Spa en casa",
+    "hook": "Toallas calientes, música tranquila y turnos de masajes de manos y pies.",
+    "steps": [
+      "Preparen el ambiente: luz baja, música tranquila y toallas.",
+      "Calienten toallas húmedas en un recipiente con agua caliente, sin que quemen.",
+      "Turnos de diez minutos de masajes de manos, pies o cuello.",
+      "Cierren con un té o una infusión y sin pantallas."
+    ],
+    "estimatedMinutes": 60,
+    "durationBand": [
+      "short"
+    ],
+    "requiredCost": false,
+    "budgetBand": "free_required",
+    "optionalCosts": [],
+    "setting": "home",
+    "environment": "indoors",
+    "energy": "calm",
+    "styles": [
+      "calm"
+    ],
+    "prepMinutes": 10,
+    "materialsOptional": [
+      "Toallas",
+      "Crema o aceite",
+      "Velas o una lámpara de luz cálida"
+    ],
+    "variants": {
+      "rain": "Es un plan de interior: la lluvia afuera lo hace todavía mejor.",
+      "lowEnergy": "Solo masajes de manos, en el sillón."
+    },
+    "safetyNotes": [
+      "Prueben la temperatura de las toallas en la muñeca antes de usarlas."
+    ],
+    "accessibilityNotes": [
+      "Se puede hacer sentados, en una mesa o en el sillón."
+    ],
+    "editorialStatus": "approved",
+    "published": true,
+    "createdAt": "2026-12-07T00:00:00Z",
+    "updatedAt": "2026-12-07T00:00:00Z"
+  },
+  {
+    "id": "casa-028",
+    "version": 1,
+    "locale": "es-AR",
+    "audience": [
+      "couple",
+      "friends",
+      "group"
+    ],
+    "title": "Rompecabezas a contrarreloj",
+    "hook": "Dos equipos, dos rompecabezas iguales y un reloj: gana el que pone la última pieza.",
+    "steps": [
+      "Consigan dos rompecabezas iguales o parecidos de unas trescientas piezas.",
+      "Armen dos equipos y dos mesas.",
+      "Largan a la vez; cada diez minutos, un integrante cambia de equipo.",
+      "Gana el que termina primero; el otro equipo elige qué pedir de comer."
+    ],
+    "estimatedMinutes": 90,
+    "durationBand": [
+      "medium"
+    ],
+    "requiredCost": false,
+    "budgetBand": "low_optional_cost",
+    "optionalCosts": [
+      "Un rompecabezas, si no hay en casa"
+    ],
+    "setting": "home",
+    "environment": "indoors",
+    "energy": "calm",
+    "styles": [
+      "teamwork",
+      "play",
+      "calm"
+    ],
+    "prepMinutes": 5,
+    "materialsOptional": [
+      "Rompecabezas"
+    ],
+    "variants": {
+      "rain": "Es un plan de interior: la lluvia afuera lo hace todavía mejor.",
+      "lowEnergy": "Un solo rompecabezas entre todos, sin reloj."
+    },
+    "safetyNotes": [],
+    "accessibilityNotes": [
+      "Se puede hacer sentados, en una mesa o en el sillón."
+    ],
+    "editorialStatus": "approved",
+    "published": true,
+    "createdAt": "2026-12-07T00:00:00Z",
+    "updatedAt": "2026-12-07T00:00:00Z"
+  },
+  {
+    "id": "casa-029",
+    "version": 1,
+    "locale": "es-AR",
+    "audience": [
+      "couple",
+      "friends"
+    ],
+    "title": "Mirar la Luna desde la ventana",
+    "hook": "Con binoculares o a ojo: buscar los mares de la Luna y dibujarlos.",
+    "steps": [
+      "Fíjense en qué fase está la Luna y a qué hora sale.",
+      "Apaguen las luces de la habitación y abran la ventana o salgan al balcón.",
+      "Miren con binoculares, si hay, apoyados en algo firme.",
+      "Cada uno dibuja lo que ve y comparen los dibujos."
+    ],
+    "estimatedMinutes": 40,
+    "durationBand": [
+      "short"
+    ],
+    "requiredCost": false,
+    "budgetBand": "free_required",
+    "optionalCosts": [],
+    "setting": "home",
+    "environment": "indoors",
+    "energy": "calm",
+    "styles": [
+      "exploration",
+      "calm",
+      "creative"
+    ],
+    "prepMinutes": 5,
+    "materialsOptional": [
+      "Binoculares",
+      "Hojas y lápiz"
+    ],
+    "variants": {
+      "rain": "Con nubes, busquen fotos de la Luna de esa noche y dibujen desde la pantalla.",
+      "lowEnergy": "Cinco minutos mirando y nada más."
+    },
+    "safetyNotes": [
+      "Nunca miren el Sol con binoculares.",
+      "En el balcón, nadie se sube a sillas ni a la baranda."
+    ],
+    "accessibilityNotes": [
+      "Se puede hacer sentados, en una mesa o en el sillón."
+    ],
+    "editorialStatus": "approved",
+    "published": true,
+    "createdAt": "2026-12-07T00:00:00Z",
+    "updatedAt": "2026-12-07T00:00:00Z"
+  },
+  {
+    "id": "casa-030",
+    "version": 1,
+    "locale": "es-AR",
+    "audience": [
+      "family"
+    ],
+    "ages": [
+      "preschool",
+      "kid"
+    ],
+    "title": "Teatro de sombras",
+    "hook": "Una sábana, una linterna y figuras de cartón: los chicos cuentan la historia del otro lado.",
+    "steps": [
+      "Cuelguen una sábana clara entre dos sillas y apaguen las luces.",
+      "Recorten figuras de cartón y péguenlas a palitos.",
+      "Pongan una linterna atrás: el público mira del otro lado.",
+      "Los chicos inventan la historia; un adulto ayuda con los efectos de sonido."
+    ],
+    "estimatedMinutes": 45,
+    "durationBand": [
+      "short"
+    ],
+    "requiredCost": false,
+    "budgetBand": "free_required",
+    "optionalCosts": [],
+    "setting": "home",
+    "environment": "indoors",
+    "energy": "calm",
+    "styles": [
+      "creative",
+      "play"
+    ],
+    "prepMinutes": 15,
+    "materialsOptional": [
+      "Sábana clara",
+      "Linterna",
+      "Cartón",
+      "Palitos y cinta"
+    ],
+    "variants": {
+      "rain": "Es un plan de interior: la lluvia afuera lo hace todavía mejor.",
+      "lowEnergy": "Usen las manos en vez de figuras: perro, pájaro, conejo."
+    },
+    "safetyNotes": [
+      "La tijera la usa un adulto o se usan tijeras de punta redonda.",
+      "Las sillas que sostienen la sábana, bien firmes."
+    ],
+    "accessibilityNotes": [
+      "Las figuras se pueden mover sentados en el piso."
+    ],
+    "editorialStatus": "approved",
+    "published": true,
+    "createdAt": "2026-12-07T00:00:00Z",
+    "updatedAt": "2026-12-07T00:00:00Z"
+  },
+  {
+    "id": "casa-031",
+    "version": 1,
+    "locale": "es-AR",
+    "audience": [
+      "family"
+    ],
+    "ages": [
+      "preschool",
+      "kid"
+    ],
+    "title": "Volcanes en la cocina",
+    "hook": "Bicarbonato, vinagre y colorante: una erupción en la pileta y mil preguntas de ciencia.",
+    "steps": [
+      "Armen un volcán con un vaso dentro de una montaña de papel o masa.",
+      "Pongan dos cucharadas de bicarbonato y unas gotas de colorante adentro.",
+      "Echen un chorro de vinagre y miren la erupción.",
+      "Prueben cambiar cantidades y adivinen cuál sale más alta."
+    ],
+    "estimatedMinutes": 30,
+    "durationBand": [
+      "short"
+    ],
+    "requiredCost": false,
+    "budgetBand": "low_optional_cost",
+    "optionalCosts": [
+      "Bicarbonato o vinagre, si no hay"
+    ],
+    "setting": "home",
+    "environment": "indoors",
+    "energy": "active",
+    "styles": [
+      "exploration",
+      "play",
+      "surprise"
+    ],
+    "prepMinutes": 10,
+    "materialsOptional": [
+      "Bicarbonato",
+      "Vinagre",
+      "Un vaso",
+      "Colorante de cocina"
+    ],
+    "variants": {
+      "rain": "Es un plan de interior: la lluvia afuera lo hace todavía mejor.",
+      "lowEnergy": "Una sola erupción en un vaso, sin armar el volcán."
+    },
+    "safetyNotes": [
+      "Háganlo en la pileta o en una bandeja.",
+      "Un adulto maneja el vinagre y nadie lo prueba ni se lo acerca a los ojos."
+    ],
+    "accessibilityNotes": [
+      "Se puede hacer sentados, en una mesa o en el sillón."
+    ],
+    "editorialStatus": "approved",
+    "published": true,
+    "createdAt": "2026-12-07T00:00:00Z",
+    "updatedAt": "2026-12-07T00:00:00Z"
+  },
+  {
+    "id": "casa-032",
+    "version": 1,
+    "locale": "es-AR",
+    "audience": [
+      "family"
+    ],
+    "ages": [
+      "kid"
+    ],
+    "title": "Circuito de bolitas de cartón",
+    "hook": "Tubos de papel, cajas y cinta: una pista para que la bolita baje por toda la pared.",
+    "steps": [
+      "Junten tubos de papel higiénico, cajas y cartulina.",
+      "Peguen los tramos en una pared o en una caja grande con cinta de papel.",
+      "Prueben con una bolita o un pompón y ajusten donde se traba.",
+      "Desafío final: que tarde lo más posible en llegar abajo."
+    ],
+    "estimatedMinutes": 60,
+    "durationBand": [
+      "short"
+    ],
+    "requiredCost": false,
+    "budgetBand": "free_required",
+    "optionalCosts": [],
+    "setting": "home",
+    "environment": "indoors",
+    "energy": "mixed",
+    "styles": [
+      "creative",
+      "teamwork",
+      "play"
+    ],
+    "prepMinutes": 10,
+    "materialsOptional": [
+      "Tubos de cartón",
+      "Cinta de papel",
+      "Una bolita o pompón"
+    ],
+    "variants": {
+      "rain": "Es un plan de interior: la lluvia afuera lo hace todavía mejor.",
+      "lowEnergy": "Armen una rampa con un solo tubo y una caja."
+    },
+    "safetyNotes": [
+      "Bolitas solo si no hay chicos menores de tres años cerca.",
+      "Cinta de papel para no dañar la pintura de la pared."
+    ],
+    "accessibilityNotes": [
+      "Se puede hacer sentados, en una mesa o en el sillón."
+    ],
+    "editorialStatus": "approved",
+    "published": true,
+    "createdAt": "2026-12-07T00:00:00Z",
+    "updatedAt": "2026-12-07T00:00:00Z"
+  },
+  {
+    "id": "casa-033",
+    "version": 1,
+    "locale": "es-AR",
+    "audience": [
+      "family"
+    ],
+    "ages": [
+      "toddler",
+      "preschool"
+    ],
+    "title": "Botellas de la calma",
+    "hook": "Agua, brillantina y objetos chiquitos adentro de una botella bien cerrada para mirar y sacudir.",
+    "steps": [
+      "Llenen una botella de plástico transparente con agua y un chorrito de detergente o aceite.",
+      "Agreguen brillantina, botones grandes o mostacillas.",
+      "Cierren y peguen la tapa con cinta o pegamento.",
+      "Sacudan y miren juntos cómo todo baja despacio."
+    ],
+    "estimatedMinutes": 25,
+    "durationBand": [
+      "short"
+    ],
+    "requiredCost": false,
+    "budgetBand": "free_required",
+    "optionalCosts": [],
+    "setting": "home",
+    "environment": "indoors",
+    "energy": "calm",
+    "styles": [
+      "creative",
+      "calm",
+      "exploration"
+    ],
+    "prepMinutes": 10,
+    "materialsOptional": [
+      "Botella de plástico transparente",
+      "Brillantina",
+      "Cinta o pegamento"
+    ],
+    "variants": {
+      "rain": "Es un plan de interior: la lluvia afuera lo hace todavía mejor.",
+      "lowEnergy": "Una botella con agua y colorante alcanza."
+    },
+    "safetyNotes": [
+      "La tapa siempre pegada y la arma un adulto.",
+      "Revisen la botella antes de cada uso: si pierde, se tira."
+    ],
+    "accessibilityNotes": [
+      "Se puede hacer sentados, en una mesa o en el sillón."
+    ],
+    "editorialStatus": "approved",
+    "published": true,
+    "createdAt": "2026-12-07T00:00:00Z",
+    "updatedAt": "2026-12-07T00:00:00Z"
+  },
+  {
+    "id": "casa-034",
+    "version": 1,
+    "locale": "es-AR",
+    "audience": [
+      "family"
+    ],
+    "ages": [
+      "preschool",
+      "kid"
+    ],
+    "title": "Galletitas para regalar",
+    "hook": "Hacer galletitas con formas y regalarlas en una bolsita a un vecino o a los abuelos.",
+    "steps": [
+      "Elijan una receta simple de galletitas de manteca.",
+      "Los chicos miden, mezclan y cortan con moldes o un vaso.",
+      "Un adulto las hornea; mientras, decoren las bolsitas.",
+      "Repártanlas en persona o déjenlas con una nota."
+    ],
+    "estimatedMinutes": 90,
+    "durationBand": [
+      "medium"
+    ],
+    "requiredCost": false,
+    "budgetBand": "low_optional_cost",
+    "optionalCosts": [
+      "Ingredientes que falten"
+    ],
+    "setting": "home",
+    "environment": "indoors",
+    "energy": "mixed",
+    "styles": [
+      "creative",
+      "teamwork"
+    ],
+    "prepMinutes": 10,
+    "materialsOptional": [
+      "Bowl",
+      "Moldes o un vaso",
+      "Bolsitas o papel"
+    ],
+    "variants": {
+      "rain": "Es un plan de interior: la lluvia afuera lo hace todavía mejor.",
+      "lowEnergy": "Decoren galletitas compradas con azúcar impalpable."
+    },
+    "safetyNotes": [
+      "El horno lo maneja siempre un adulto.",
+      "Pregunten por alergias antes de regalar."
+    ],
+    "accessibilityNotes": [
+      "Se puede hacer sentados, en una mesa o en el sillón."
+    ],
+    "editorialStatus": "approved",
+    "published": true,
+    "createdAt": "2026-12-07T00:00:00Z",
+    "updatedAt": "2026-12-07T00:00:00Z"
+  },
+  {
+    "id": "casa-035",
+    "version": 1,
+    "locale": "es-AR",
+    "audience": [
+      "family"
+    ],
+    "ages": [
+      "kid"
+    ],
+    "title": "Historieta de la familia",
+    "hook": "La familia convertida en superhéroes: cada uno con su poder y un villano de la casa.",
+    "steps": [
+      "Cada integrante elige su poder: el que encuentra todo, el que nunca se cansa, la que hace reír.",
+      "Inventen un villano de la casa: el monstruo de las medias perdidas, por ejemplo.",
+      "Dibujen la historia en seis cuadros con globos de diálogo.",
+      "Péguenla en la heladera y sigan la próxima semana."
+    ],
+    "estimatedMinutes": 60,
+    "durationBand": [
+      "short"
+    ],
+    "requiredCost": false,
+    "budgetBand": "free_required",
+    "optionalCosts": [],
+    "setting": "home",
+    "environment": "indoors",
+    "energy": "calm",
+    "styles": [
+      "creative",
+      "play",
+      "teamwork"
+    ],
+    "prepMinutes": 5,
+    "materialsOptional": [
+      "Hojas",
+      "Lápices y fibras",
+      "Regla"
+    ],
+    "variants": {
+      "rain": "Es un plan de interior: la lluvia afuera lo hace todavía mejor.",
+      "lowEnergy": "Tres cuadros alcanzan."
+    },
+    "safetyNotes": [
+      "Plan tranquilo de mesa: solo tengan a mano fibras no tóxicas para los más chicos."
+    ],
+    "accessibilityNotes": [
+      "Se puede hacer sentados, en una mesa o en el sillón."
+    ],
+    "editorialStatus": "approved",
+    "published": true,
+    "createdAt": "2026-12-07T00:00:00Z",
+    "updatedAt": "2026-12-07T00:00:00Z"
+  },
+  {
+    "id": "casa-036",
+    "version": 1,
+    "locale": "es-AR",
+    "audience": [
+      "family"
+    ],
+    "ages": [
+      "preschool",
+      "kid"
+    ],
+    "title": "Huerta en la ventana",
+    "hook": "Lentejas, porotos o semillas de tomate en algodón: en pocos días ya asoma algo verde.",
+    "steps": [
+      "Pongan algodón húmedo en frascos o vasos transparentes.",
+      "Siembren lentejas o porotos contra el vidrio para ver las raíces.",
+      "Ubiquen los frascos en una ventana con luz y rieguen un poquito por día.",
+      "Armen un diario de la huerta: dibujen cuánto creció cada día."
+    ],
+    "estimatedMinutes": 30,
+    "durationBand": [
+      "short"
+    ],
+    "requiredCost": false,
+    "budgetBand": "free_required",
+    "optionalCosts": [],
+    "setting": "home",
+    "environment": "indoors",
+    "energy": "calm",
+    "styles": [
+      "exploration",
+      "calm",
+      "creative"
+    ],
+    "prepMinutes": 5,
+    "materialsOptional": [
+      "Frascos o vasos",
+      "Algodón",
+      "Lentejas o porotos"
+    ],
+    "variants": {
+      "rain": "Es un plan de interior: la lluvia afuera lo hace todavía mejor.",
+      "lowEnergy": "Un solo frasco y un dibujo."
+    },
+    "safetyNotes": [
+      "Que los más chicos no se lleven las semillas a la boca.",
+      "Usen vasos de plástico si hay chicos pequeños."
+    ],
+    "accessibilityNotes": [
+      "Se puede hacer sentados, en una mesa o en el sillón."
+    ],
+    "editorialStatus": "approved",
+    "published": true,
+    "createdAt": "2026-12-07T00:00:00Z",
+    "updatedAt": "2026-12-07T00:00:00Z"
+  },
+  {
+    "id": "casa-037",
+    "version": 1,
+    "locale": "es-AR",
+    "audience": [
+      "family"
+    ],
+    "ages": [
+      "toddler",
+      "preschool"
+    ],
+    "title": "Pintar con agua en la pared del balcón",
+    "hook": "Un balde de agua y pinceles gruesos: dibujan, se seca y vuelven a empezar.",
+    "steps": [
+      "Llenen un balde chico con agua.",
+      "Den pinceles gruesos o esponjas a los chicos.",
+      "Pinten paredes, baldosas o el piso del balcón o el patio.",
+      "Miren cómo los dibujos desaparecen al secarse y empiecen de nuevo."
+    ],
+    "estimatedMinutes": 30,
+    "durationBand": [
+      "short"
+    ],
+    "requiredCost": false,
+    "budgetBand": "free_required",
+    "optionalCosts": [],
+    "setting": "home",
+    "environment": "indoors",
+    "energy": "mixed",
+    "styles": [
+      "creative",
+      "play",
+      "calm"
+    ],
+    "prepMinutes": 5,
+    "materialsOptional": [
+      "Balde chico",
+      "Pinceles gruesos o esponjas"
+    ],
+    "variants": {
+      "rain": "Con lluvia, háganlo en la bañera vacía o sobre una pizarra.",
+      "lowEnergy": "Con una esponja y un vaso de agua también se juega."
+    },
+    "safetyNotes": [
+      "Un adulto mira todo el tiempo: con agua y chicos chicos, siempre cerca.",
+      "En el balcón, nada de sillas o banquitos cerca de la baranda."
+    ],
+    "accessibilityNotes": [
+      "Se puede hacer sentados, en una mesa o en el sillón."
+    ],
+    "editorialStatus": "approved",
+    "published": true,
+    "createdAt": "2026-12-07T00:00:00Z",
+    "updatedAt": "2026-12-07T00:00:00Z"
+  }
+]

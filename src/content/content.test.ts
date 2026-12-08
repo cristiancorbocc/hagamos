@@ -8,10 +8,12 @@ import { makePrefs } from '../test/fixtures';
 import { ALL_MISSIONS, CATALOG_ERRORS, RAW_CATALOG } from './catalog';
 import claudeDrafts from './missions_drafts_claude.json';
 import familyDrafts from './missions_family_claude.json';
+import casaDrafts from './missions_casa_claude.json';
+import { CASA_ERRORS, CASA_MISSIONS } from './catalogCasa';
 
 describe('catálogo', () => {
   it('ningún plan llama “app” al sitio (somos un sitio web)', () => {
-    for (const raw of [seedRaw, claudeDrafts, familyDrafts]) expect(JSON.stringify(raw)).not.toMatch(/\bapps?\b/i);
+    for (const raw of [seedRaw, claudeDrafts, familyDrafts, casaDrafts]) expect(JSON.stringify(raw)).not.toMatch(/\bapps?\b/i);
   });
 
   it('todas las ideas cumplen el schema', () => {
@@ -30,7 +32,7 @@ describe('catálogo', () => {
   });
 
   it("los 27 planes revisados están aprobados; los nuevos esperan revisión (published solo con approved)", () => {
-    const curated = ALL_MISSIONS.filter((m) => !m.id.startsWith("familia-"));
+    const curated = ALL_MISSIONS.filter((m) => !m.id.startsWith("familia-") && !m.id.startsWith("casa-"));
     const approved = curated.filter((m) => m.editorialStatus === "approved");
     // 21 revisados el 2026-11-11 + 6 de la mejora semanal, aprobados por el dueño el 2026-11-30.
     expect(approved).toHaveLength(27);
@@ -87,12 +89,27 @@ describe('catálogo', () => {
     for (const m of couple.missions) expect(m.id.startsWith("familia-")).toBe(false);
   });
 
+  it('planes en casa (dueño, 07/12/2026): valen solos, son de casa y los de chicos traen edades y seguridad', () => {
+    expect(CASA_ERRORS).toEqual([]);
+    // Viajan aparte, pero con el catálogo base no repiten ids ni títulos.
+    expect(validateCatalog([...RAW_CATALOG, ...casaDrafts]).errors).toEqual([]);
+    const casa = CASA_MISSIONS;
+    expect(casa).toHaveLength(casaDrafts.length);
+    expect(casa.length).toBeGreaterThanOrEqual(30);
+    for (const m of casa) {
+      expect(m.setting).toBe('home');
+      expect(m.published).toBe(true);
+      expect(m.requiredCost).toBe(false);
+      if (Array.isArray(m.audience) && m.audience.includes('family')) expect(m.safetyNotes.length).toBeGreaterThan(0);
+    }
+  });
+
   it('el archivo de borradores nuevos valida por sí solo', () => {
     expect(validateCatalog(claudeDrafts).errors).toEqual([]);
   });
 
   it('textos sin la palabra “gratis” ni montos de dinero', () => {
-    const text = JSON.stringify(RAW_CATALOG).toLowerCase();
+    const text = JSON.stringify([...RAW_CATALOG, ...casaDrafts]).toLowerCase();
     expect(text).not.toMatch(/gratis/);
     expect(text).not.toMatch(/\$\s?\d|ars\s?\d|usd/);
   });

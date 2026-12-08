@@ -71,6 +71,17 @@ export function EnCasaPage({ publico }: { publico?: PublicoCasa }) {
           </Link>
         ))}
       </nav>
+      {grupos.length > 2 && (
+        <nav aria-label="Tipos de plan" className="hero-more">
+          Ir a:{' '}
+          {grupos.map((g, i) => (
+            <span key={g.id}>
+              {i > 0 && ' · '}
+              <a href={`#casa-${g.id}`}>{g.titulo.split(':')[0]}</a>
+            </span>
+          ))}
+        </nav>
+      )}
       {grupos.map((g) => (
         <section key={g.id} className="agenda-section" aria-labelledby={`casa-${g.id}`}>
           <h2 id={`casa-${g.id}`} className="section-title">
@@ -154,10 +165,10 @@ export function EquiposPage() {
   return (
     <div className="family coleccion">
       <Breadcrumbs trail={[['Ideas', '/ideas'], ['Con el equipo', EQUIPOS_PATH]]} />
-      <PageHeading title="Team building y festejos con el equipo en Buenos Aires" />
+      <PageHeading title="Team building en Buenos Aires: ideas para hacer con el equipo" />
       <p className="lead lead--small">
-        {IDEAS_EQUIPOS.length} ideas para hacer con compañeros de trabajo, ordenadas por objetivo: festejar el fin de año, integrar al
-        equipo, aprender algo juntos o salir de la oficina. Los lugares son de nuestra guía, verificados en su fuente.
+        {IDEAS_EQUIPOS.length} ideas para hacer con compañeros de trabajo cualquier día del año: competir, moverse, conocerse en la
+        oficina, crear, aprender, salir o festejar. Los lugares son de nuestra guía, verificados en su fuente.
       </p>
       <div className="quick-audience chip-row" role="group" aria-label="Tamaño del grupo">
         {(['todos', 'chico', 'mediano', 'grande'] as const).map((t) => (

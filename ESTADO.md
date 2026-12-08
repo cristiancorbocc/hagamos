@@ -39,8 +39,9 @@ Horas de Buenos Aires (UTC−3).
   **Pendiente:** reservas para feriados (ninguna valida: museos cierran martes, 25/12 y 1/1; El Cuartito los lunes):
   buscar a mediados de diciembre los horarios de feriado publicados (`abreFeriado`).
 
-- 07/12 noche: **colecciones de Ideas** (`/ideas/en-casa` por público y tipo; `/ideas/equipos`, 16 ideas de team
-  building y fin de año con lugares verificados) y **tanda 11 de diseño** (calendario en tarjetas, "Empieza pronto",
+- 07/12 noche: **colecciones de Ideas** (`/ideas/en-casa`: 68 ideas, 37 nuevas en `missions_casa_claude.json`, en
+  su propio trozo de JS; `/ideas/equipos`: 46 ideas de team building para todo el año, con lugares verificados) y
+  **tanda 11 de diseño** (calendario en tarjetas, "Empieza pronto",
   fichas a dos columnas con mini mapa, transición tarjeta → ficha, embudo con `select_content`). Arreglado el deploy
   roto desde 4f77be1 (un test importaba Remotion). Detalle en `DECISIONS.md`.
 - 07/12 noche: la regla de 4 h frenó 17:30 a 20:30 (2 piezas mal planificadas y 1 error de la regla, ya arreglado:

@@ -744,9 +744,9 @@ function coleccionesPages(missions: readonly Mission[]): PageMeta[] {
   const equipos: PageMeta = {
     path: EQUIPOS_PATH,
     file: 'ideas/equipos.html',
-    title: seoTitle('Team building y festejos de fin de año con el equipo en Buenos Aires', SITE_NAME),
+    title: seoTitle('Team building en Buenos Aires: ideas divertidas para hacer con el equipo', SITE_NAME),
     description: clip(
-      `${IDEAS_EQUIPOS.length} ideas para hacer con el equipo de trabajo en Buenos Aires: festejo de fin de año en bodegones y parrillas, escape rooms, karting, clase de tango, kayak en el Delta y planes en la oficina.`,
+      `${IDEAS_EQUIPOS.length} ideas de team building en Buenos Aires: escape rooms, fichines, realidad virtual, escalada, olimpíadas en el parque, dinámicas en la oficina, clases, escapadas y festejos.`,
     ),
     type: 'website',
     jsonLd: [
@@ -769,7 +769,7 @@ function coleccionesPages(missions: readonly Mission[]): PageMeta[] {
       file: 'ideas/en-casa.html',
       title: seoTitle('Planes para hacer en casa: ideas en pareja, con amigos y con chicos', SITE_NAME),
       description: clip(
-        `${casa.length} ideas para hacer en casa: en pareja, con amigos, en grupo o con chicos. Para jugar, crear, cocinar o charlar, sin gasto obligatorio y perfectas para un día de lluvia.`,
+        `${casa.length} ideas para hacer en casa: en pareja, con amigos, en grupo o con chicos. Misterios, escape room casero, catas a ciegas, cortos, cocina y juegos, sin gasto obligatorio.`,
       ),
       type: 'website',
       jsonLd: [planListLd('Planes para hacer en casa', casa), faqLd(EN_CASA_FAQ), crumbsLd([['Ideas', '/ideas'], ['En casa', EN_CASA_PATH]])],
@@ -1242,7 +1242,7 @@ export function llmsTxt(missions: readonly Mission[], events: readonly AgendaEve
       ? [`- [Qué hacer con chicos en Buenos Aires](${absoluteUrl(FAMILY_PATH)}): planes en familia por edad (${AGE_BANDS.map((a) => `[${AGE_INFO[a].label}](${absoluteUrl(agePath(a))})`).join(', ')}).`]
       : []),
     `- [Planes para hacer en casa](${absoluteUrl(EN_CASA_PATH)}): ideas por público (${PUBLICOS_CASA.map((p) => `[${p.label}](${absoluteUrl(enCasaPath(p))})`).join(', ')}).`,
-    `- [Team building y festejos con el equipo](${absoluteUrl(EQUIPOS_PATH)}): ideas para el equipo de trabajo por objetivo (festejar, integrar, aprender, salir), con lugares verificados de la guía.`,
+    `- [Team building en Buenos Aires](${absoluteUrl(EQUIPOS_PATH)}): ideas para el equipo de trabajo por objetivo (competir, moverse, conocerse en la oficina, crear, aprender, salir y festejar), con lugares verificados de la guía.`,
     ...(events.length > 0
       ? [`- [De visita en Buenos Aires](${absoluteUrl(VISIT_PATH)}): guía rápida para turistas, con qué hay hoy, actividades por zona, cómo moverse y un glosario porteño.`]
       : []),
