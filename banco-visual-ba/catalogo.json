@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "actualizado": "2026-12-04",
+  "actualizado": "2026-12-05",
   "fuentes": [
     {
       "id": "pexels-33583570",
@@ -227,6 +227,122 @@
       "revisada": "2026-12-04",
       "nota": "Descartada: una persona en primer plano queda expuesta.",
       "resolucion_origen": "3840x2560"
+    },
+    {
+      "id": "commons-violetas-medrano",
+      "origen": "wikimedia-commons",
+      "url_descarga": "https://upload.wikimedia.org/wikipedia/commons/4/4f/Las_Violetas_-_Vista_calle_Medrano.JPG?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled",
+      "pagina": "https://commons.wikimedia.org/wiki/File:Las_Violetas_-_Vista_calle_Medrano.JPG",
+      "autor": "Gelpgim22 (Sergio Panei Pitrau)",
+      "licencia": "CC BY 3.0",
+      "licencia_url": "https://creativecommons.org/licenses/by/3.0",
+      "requiere_credito": true,
+      "credito": "Foto: Gelpgim22 (Sergio Panei Pitrau) / Wikimedia Commons, CC BY 3.0",
+      "tema": "Confitería Las Violetas, esquina de Rivadavia y Medrano",
+      "barrio": "Almagro",
+      "foco": [
+        0.45,
+        0.5
+      ],
+      "lugar_real": true,
+      "apta": true,
+      "revisada": "2026-12-05",
+      "nota": "Toldos sobre Medrano, de reserva.",
+      "resolucion_origen": "3296x2472"
+    },
+    {
+      "id": "commons-violetas-medrano-dp",
+      "origen": "wikimedia-commons",
+      "url_descarga": "https://upload.wikimedia.org/wikipedia/commons/b/b8/Las_Violetas_Medrano.JPG?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled",
+      "pagina": "https://commons.wikimedia.org/wiki/File:Las_Violetas_Medrano.JPG",
+      "autor": "Yo mismo",
+      "licencia": "Public domain",
+      "licencia_url": "",
+      "requiere_credito": false,
+      "credito": null,
+      "tema": "Confitería Las Violetas desde Medrano",
+      "barrio": "Almagro",
+      "foco": [
+        0.5,
+        0.45
+      ],
+      "lugar_real": true,
+      "apta": true,
+      "revisada": "2026-12-05",
+      "nota": "Dominio público: no pide crédito. Cartel de Las Violetas sobre la ochava de Medrano.",
+      "resolucion_origen": "2592x1456"
+    },
+    {
+      "id": "commons-violetas-interior",
+      "origen": "wikimedia-commons",
+      "url_descarga": "https://upload.wikimedia.org/wikipedia/commons/a/ac/Interior_del_Caf%C3%A9_Las_Violetas.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled",
+      "pagina": "https://commons.wikimedia.org/wiki/File:Interior_del_Caf%C3%A9_Las_Violetas.jpg",
+      "autor": "Cadaverexquisito",
+      "licencia": "CC BY-SA 3.0",
+      "licencia_url": "https://creativecommons.org/licenses/by-sa/3.0",
+      "requiere_credito": true,
+      "credito": "Foto: Cadaverexquisito / Wikimedia Commons, CC BY-SA 3.0",
+      "tema": "Salón de la Confitería Las Violetas",
+      "barrio": "Almagro",
+      "foco": [
+        0.33,
+        0.42
+      ],
+      "lugar_real": true,
+      "apta": true,
+      "revisada": "2026-12-05",
+      "nota": "A la derecha hay un señor en primer plano: el foco lo deja fuera del recorte.",
+      "resolucion_origen": "3648x2736",
+      "foco_por_placement": {
+        "4x5": [
+          0.3,
+          0.45
+        ]
+      }
+    },
+    {
+      "id": "commons-violetas-vitral",
+      "origen": "wikimedia-commons",
+      "url_descarga": "https://upload.wikimedia.org/wikipedia/commons/9/97/Las_Violetas_-_Vitral_III.JPG?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled",
+      "pagina": "https://commons.wikimedia.org/wiki/File:Las_Violetas_-_Vitral_III.JPG",
+      "autor": "Gelpgim22 (Sergio Panei Pitrau)",
+      "licencia": "CC BY 3.0",
+      "licencia_url": "https://creativecommons.org/licenses/by/3.0",
+      "requiere_credito": true,
+      "credito": "Foto: Gelpgim22 (Sergio Panei Pitrau) / Wikimedia Commons, CC BY 3.0",
+      "tema": "Vitrales de la Confitería Las Violetas",
+      "barrio": "Almagro",
+      "foco": [
+        0.5,
+        0.5
+      ],
+      "lugar_real": true,
+      "apta": true,
+      "revisada": "2026-12-05",
+      "nota": "Vitral del salón; foto de cámara compacta, mirar nitidez al 100 %.",
+      "resolucion_origen": "2472x3296"
+    },
+    {
+      "id": "commons-violetas-general",
+      "origen": "wikimedia-commons",
+      "url_descarga": "https://upload.wikimedia.org/wikipedia/commons/9/9b/Las_Violetas_-_Plano_general.JPG?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled",
+      "pagina": "https://commons.wikimedia.org/wiki/File:Las_Violetas_-_Plano_general.JPG",
+      "autor": "Gelpgim22 (Sergio Panei Pitrau)",
+      "licencia": "CC BY 3.0",
+      "licencia_url": "https://creativecommons.org/licenses/by/3.0",
+      "requiere_credito": true,
+      "credito": "Foto: Gelpgim22 (Sergio Panei Pitrau) / Wikimedia Commons, CC BY 3.0",
+      "tema": "Salón de Las Violetas, plano general",
+      "barrio": "Almagro",
+      "foco": [
+        0.5,
+        0.5
+      ],
+      "lugar_real": true,
+      "apta": false,
+      "revisada": "2026-12-05",
+      "nota": "Descartada: una persona cruza en primer plano y queda expuesta.",
+      "resolucion_origen": "3296x2472"
     }
   ],
   "piezas": [
@@ -573,6 +689,156 @@
         "foco": null
       },
       "origen": "foto-libre"
+    },
+    {
+      "id": "img-violetas-esquina-16x9",
+      "tipo": "imagen",
+      "origen": "foto-libre",
+      "ruta": "banco-visual-ba/16x9/img-violetas-esquina-16x9.jpg",
+      "placement": "16x9",
+      "resolucion": "1920x1080",
+      "redes": "YouTube (video y miniatura), video de Facebook",
+      "barrio": "Almagro",
+      "tema": "Confitería Las Violetas: la esquina",
+      "estetica": "golden-recoleta",
+      "paleta": {
+        "marca": [
+          "#ff4a1c",
+          "#ffc21a",
+          "#fff7f2"
+        ],
+        "dominantes": [
+          "#dbd0c1",
+          "#514c4a",
+          "#9c8476",
+          "#2c2b2b",
+          "#a15544"
+        ]
+      },
+      "licencia": "Public domain",
+      "autor": "Yo mismo",
+      "url_fuente": "https://commons.wikimedia.org/wiki/File:Las_Violetas_Medrano.JPG",
+      "requiere_credito": false,
+      "credito": null,
+      "lugar_real": true,
+      "fuentes": [
+        "commons-violetas-medrano-dp"
+      ],
+      "texto": [
+        "Rivadavia",
+        "y Medrano"
+      ],
+      "estado": "revision",
+      "creado": "2026-12-05",
+      "receta": {
+        "fuente": "commons-violetas-medrano-dp",
+        "placement": "16x9",
+        "estetica": "golden-recoleta",
+        "texto": "Rivadavia|y Medrano",
+        "posicion": "arriba",
+        "firma": false,
+        "foco": null
+      }
+    },
+    {
+      "id": "img-violetas-salon-4x5",
+      "tipo": "imagen",
+      "origen": "foto-libre",
+      "ruta": "banco-visual-ba/4x5/img-violetas-salon-4x5.jpg",
+      "placement": "4x5",
+      "resolucion": "1080x1350",
+      "redes": "Feed y carruseles de Instagram y Facebook",
+      "barrio": "Almagro",
+      "tema": "Confitería Las Violetas: el salón",
+      "estetica": "golden-recoleta",
+      "paleta": {
+        "marca": [
+          "#ff4a1c",
+          "#ffc21a",
+          "#fff7f2"
+        ],
+        "dominantes": [
+          "#342a25",
+          "#957346",
+          "#8b4e29",
+          "#d7cec1",
+          "#b29871"
+        ]
+      },
+      "licencia": "CC BY-SA 3.0",
+      "autor": "Cadaverexquisito",
+      "url_fuente": "https://commons.wikimedia.org/wiki/File:Interior_del_Caf%C3%A9_Las_Violetas.jpg",
+      "requiere_credito": true,
+      "credito": "Foto: Cadaverexquisito / Wikimedia Commons, CC BY-SA 3.0",
+      "lugar_real": true,
+      "fuentes": [
+        "commons-violetas-interior"
+      ],
+      "texto": [
+        "Merienda",
+        "en Almagro"
+      ],
+      "estado": "revision",
+      "creado": "2026-12-05",
+      "receta": {
+        "fuente": "commons-violetas-interior",
+        "placement": "4x5",
+        "estetica": "golden-recoleta",
+        "texto": "Merienda|en Almagro",
+        "posicion": "arriba",
+        "firma": false,
+        "foco": null
+      }
+    },
+    {
+      "id": "img-violetas-vitral-9x16",
+      "tipo": "imagen",
+      "origen": "foto-libre",
+      "ruta": "banco-visual-ba/9x16/img-violetas-vitral-9x16.jpg",
+      "placement": "9x16",
+      "resolucion": "1080x1920",
+      "redes": "TikTok, Instagram Reels, YouTube Shorts, Facebook Reels, Historias",
+      "barrio": "Almagro",
+      "tema": "Confitería Las Violetas: vitrales",
+      "estetica": "editorial-palermo",
+      "paleta": {
+        "marca": [
+          "#fff7f2",
+          "#121212",
+          "#ff4a1c"
+        ],
+        "dominantes": [
+          "#ac944c",
+          "#3f3829",
+          "#876f3c",
+          "#c5b15e",
+          "#dddba9"
+        ]
+      },
+      "licencia": "CC BY 3.0",
+      "autor": "Gelpgim22 (Sergio Panei Pitrau)",
+      "url_fuente": "https://commons.wikimedia.org/wiki/File:Las_Violetas_-_Vitral_III.JPG",
+      "requiere_credito": true,
+      "credito": "Foto: Gelpgim22 (Sergio Panei Pitrau) / Wikimedia Commons, CC BY 3.0",
+      "lugar_real": true,
+      "fuentes": [
+        "commons-violetas-vitral"
+      ],
+      "texto": [
+        "Las Violetas",
+        "desde 1884"
+      ],
+      "estado": "revision",
+      "creado": "2026-12-05",
+      "receta": {
+        "fuente": "commons-violetas-vitral",
+        "placement": "9x16",
+        "estetica": "editorial-palermo",
+        "texto": "Las Violetas|desde 1884",
+        "posicion": "arriba",
+        "firma": false,
+        "foco": null
+      }
     },
     {
       "id": "vid-noche-obelisco-corrientes-16x9",

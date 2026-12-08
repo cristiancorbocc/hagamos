@@ -1,0 +1,128 @@
+{
+  "date": "2026-12-08",
+  "publishAt": "17:30",
+  "pillar": "Salir",
+  "formatoEditorial": "mito-verdad",
+  "motor": {
+    "modo": "exploracion"
+  },
+  "barrio": "Parque Chas",
+  "estilo": "noche",
+  "link": "https://www.chehagamos.com/lugares/parque-chas",
+  "sources": [
+    "src/places/details.ts#parque-chas",
+    "src/places/details.ts#barrio-rawson",
+    "src/places/details.ts#versalles-esperando-la-carroza"
+  ],
+  "experimento": {
+    "hipotesis": "Tres leyendas de barrio con su veredicto (mito o verdad) generan comentarios y guardados con lugares que casi no salen en redes.",
+    "cambio": "Primer \"¿Mito o Verdad?\": Parque Chas, Barrio Rawson y Versalles, en placas."
+  },
+  "slides": [
+    {
+      "kind": "cover",
+      "title": "Tres leyendas de barrio: ¿mito o verdad?",
+      "subtitle": "Parque Chas, Agronomía y Versalles"
+    },
+    {
+      "kind": "item",
+      "title": "Parque Chas",
+      "lines": [
+        "Leyenda: el que entra no sabe por dónde sale.",
+        "Verdad: sus calles forman círculos."
+      ],
+      "grafico": true,
+      "lugar": "parque-chas",
+      "barrio": "Parque Chas"
+    },
+    {
+      "kind": "item",
+      "title": "Barrio Rawson",
+      "lines": [
+        "Leyenda: Cortázar vivió en Agronomía.",
+        "Verdad: de 1934 a 1951, en el Barrio Rawson."
+      ],
+      "grafico": true,
+      "lugar": "barrio-rawson",
+      "barrio": "Agronomía"
+    },
+    {
+      "kind": "item",
+      "title": "Versalles",
+      "lines": [
+        "Leyenda: ahí se filmó Esperando la carroza.",
+        "Verdad: la casa de Mamá Cora está en Echenagucía."
+      ],
+      "grafico": true,
+      "lugar": "versalles-esperando-la-carroza",
+      "barrio": "Versalles"
+    },
+    {
+      "kind": "closing",
+      "title": "Guardalo para tu próxima vuelta",
+      "subtitle": "Más barrios en chehagamos.com"
+    }
+  ],
+  "instagram": {
+    "format": "carousel",
+    "caption": "Tres leyendas porteñas: ¿mito o verdad?\n\nParque Chas: un barrio de calles en círculo, con nombres de ciudades europeas. Alejandro Dolina lo volvió leyenda.\nBarrio Rawson (Agronomía): Julio Cortázar vivió ahí entre 1934 y 1951.\nVersalles: la casa de Mamá Cora, la de Esperando la carroza, sigue en Echenagucía 1232.\n\nLas tres son verdad. Guardalo para tu próxima vuelta. Más barrios en chehagamos.com (link en la bio).\n\n#buenosaires #parquechas #versalles #quehacerenbuenosaires",
+    "alt": [
+      "Portada: Tres leyendas de barrio: ¿mito o verdad?.",
+      "Parque Chas.",
+      "Barrio Rawson.",
+      "Versalles.",
+      "Cierre: Más barrios en chehagamos.com."
+    ]
+  },
+  "tiktok": {
+    "format": "video",
+    "title": "¿Mito o verdad? Tres leyendas de barrio porteño",
+    "caption": "Parque Chas, el Barrio Rawson de Cortázar y la casa de Esperando la carroza. Más en chehagamos.com #buenosaires #parquechas #versalles"
+  },
+  "youtube": {
+    "title": "¿Mito o verdad? 3 leyendas de barrio en Buenos Aires #Shorts",
+    "description": "Parque Chas y sus calles en círculo, el Barrio Rawson donde vivió Cortázar y la casa de Esperando la carroza en Versalles. Más: https://www.chehagamos.com/lugares/parque-chas\n\n#buenosaires"
+  },
+  "facebook": {
+    "text": "Tres leyendas porteñas, ¿mito o verdad? Parque Chas y sus calles en círculo, el Barrio Rawson donde vivió Cortázar y la casa de Mamá Cora en Versalles. Las tres son verdad. Más: https://www.chehagamos.com/lugares/parque-chas"
+  },
+  "contexto": {
+    "dia_semana": "martes",
+    "franja": "tarde",
+    "es_feriado": true,
+    "vispera_feriado": false,
+    "finde_largo": true,
+    "finde_xl": true,
+    "dias_libres_restantes": 0,
+    "after_office_ok": false,
+    "clima_caba": null,
+    "mood_calendario": "finde-xl",
+    "angulo": "Último día del finde XL: mañana se vuelve a trabajar. Plan tranquilo, de día y cerca, para cerrar el finde sin trasnochar.",
+    "serie": "finde-en-caba"
+  },
+  "portada": {
+    "familia": "C",
+    "variante": "contraste-noche"
+  },
+  "voz": {
+    "duo": true,
+    "bloques": [
+      "¿Mito o verdad? Tres leyendas porteñas que podés caminar.",
+      "En *Parque Chas* te cruzás con Ginebra, Berna y Dublín.",
+      "*Cortázar* pasó su juventud entre casitas de techos de tejas.",
+      "Y en *Versalles* todavía se ve el frente de la película."
+    ]
+  },
+  "hilo": {
+    "serie": "finde-en-caba",
+    "nombre": "Finde en CABA",
+    "posicion": 4,
+    "total": 4,
+    "rol": "cierra",
+    "ancla": {
+      "stem": "2026-12-08-3",
+      "publishAt": "08:00",
+      "barrio": "San Isidro"
+    }
+  }
+}

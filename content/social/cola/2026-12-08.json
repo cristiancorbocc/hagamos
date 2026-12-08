@@ -146,12 +146,12 @@
     "serie": "finde-en-caba",
     "nombre": "Finde en CABA",
     "posicion": 3,
-    "total": 3,
-    "rol": "cierra",
+    "total": 4,
+    "rol": "sigue",
     "ancla": {
-      "stem": "2026-12-08-3",
-      "publishAt": "08:00",
-      "barrio": "San Isidro"
+      "stem": "2026-12-08-5",
+      "publishAt": "10:30",
+      "barrio": "Parque Patricios"
     }
   }
 }
