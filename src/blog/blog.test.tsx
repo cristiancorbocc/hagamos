@@ -59,9 +59,9 @@ describe('blog: contenido', () => {
       }
     }
     renderAt('/blog/que-hacer-con-chicos-en-buenos-aires');
-    // Cuatro listas de planes por edad + una de lugares: ninguna vacía.
+    // Cuatro listas de planes por edad, el Museo River (de 6 en adelante) y los lugares: ninguna vacía.
     const lists = document.querySelectorAll('.blog-post > .card-list');
-    expect(lists.length).toBe(5);
+    expect(lists.length).toBe(6);
     for (const l of lists) expect(l.children.length).toBeGreaterThan(0);
   });
 });

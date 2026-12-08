@@ -37,7 +37,7 @@ Horas de Buenos Aires (UTC−3).
   arranques ni cierres repetidos ni giros de IA). Rigen desde el turno del 08/12 15:30 (playbook §20 a §22). Miércoles
   09 reescrito; hoy 08 quedaban 5 turnos sin pieza: rutina de redes corrida a mano.
 - 08/12: **Firecrawl a v2** (aviso por mail: v1 se apaga el 10/12/2026 15:00 UTC con HTTP 410). `scripts/firecrawl-scrape.mjs` usa `/v2/scrape` con `maxAge: 0` (v2 trae caché de 2 días prendida; el curador necesita la página de hoy) y explica un 410. Probado en vivo con la clave: ok.
-- 08/12: **River Plate** (pedido del dueño, hincha): guía `/blog/visitar-river-plate-museo-y-monumental` (museo, tour, Bodegón 1901, cómo llegar, cerca), lugares `estadio-monumental-river` (foto real + galería) y `bodegon-1901`, recorrido `/recorridos/river-plate-y-nunez`, y River mencionado junto a Boca en "3 days" y "barrios para turistas". Criterio: River aparece con la misma frecuencia que Boca.
+- 08/12: **River Plate** (pedido del dueño, hincha): guía `/blog/visitar-river-plate-museo-y-monumental` (museo, tour, Bodegón 1901, cómo llegar, cerca), lugares `estadio-monumental-river` (foto real + galería) y `bodegon-1901`, recorrido `/recorridos/river-plate-y-nunez`, y River mencionado junto a Boca en "3 days" y "barrios para turistas". Tarde: River **el doble que Boca** (guía en inglés `/blog/river-plate-stadium-tour-and-museum`, River en lluvia ES/EN, con chicos, tabla de barrios y portada en inglés; test `river.test.ts`).
 
 - 08/12 (mejora diaria): revisión rotativa lote 2 (10 lugares con `verified` 08/12), +4 bares notables con foto real (279 lugares), propuestas #13 a #15 esperando "Aprobado"; detalle en `DECISIONS.md`.
 - 08/12: **SEO/GEO de las páginas nuevas** (`/hoy/<barrio>` con la fecha en el título, `/ideas/en-casa` por público con cantidad, `/ideas/equipos` con tabla "de un vistazo") y **textos enteros en todo el sitio**: ~560 descripciones y 16 títulos cortados a mitad de palabra → corte en frase o palabra entera (`clip`, `escapadaSeoTitles`); `npm run seo` avisa los cortados. Detalle en `docs/SEO_GEO.md`.
@@ -76,6 +76,8 @@ Horas de Buenos Aires (UTC−3).
 
 
 ## Pendiente
+
+- 👤 Gastronomía: dos umbrales propuestos el 08/12 (4,0★/100/2 años en `docs/PLAN_GASTRONOMIA.md`; 4,3★/500/10 años en la sesión de River). Falta que el dueño elija uno; ya pasaron el más exigente 15 candidatos (ver DECISIONS, River).
 
 - Mediados de diciembre: reservas de redes para feriados (24, 25 y 31/12, 1/1) con `abreFeriado` de fuentes publicadas.
 - Analytics: 9 dimensiones de evento dadas de alta por el dueño el 07/12 (`content_type`, `when`, `momento`, `where`,

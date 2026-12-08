@@ -29,6 +29,7 @@ const post: Post = {
         ['Centro', 'Primer día, historia', 'Plaza de Mayo, Teatro Colón, Palacio Barolo', 'Caminar la Avenida de Mayo'],
         ['San Telmo', 'Domingos, antigüedades', 'Feria de San Telmo, Mercado, Parque Lezama', 'La feria de la calle Defensa'],
         ['La Boca', 'Fotos, arte, fútbol', 'Caminito, Fundación Proa, La Bombonera', 'Caminito y la Vuelta de Rocha'],
+        ['Núñez', 'Fútbol y río', 'El Monumental y el Museo River, Museo Sitio ESMA', 'Parque de los Niños frente al río'],
         ['Recoleta', 'Arte y arquitectura', 'Cementerio, Bellas Artes, Floralis Genérica', 'Plaza de las Naciones Unidas'],
         ['Palermo', 'Parques, bares, diseño', 'Rosedal, Jardín Japonés, MALBA', 'Bosques de Palermo y Rosedal'],
         ['Puerto Madero', 'Atardecer, caminata', 'Puente de la Mujer, Reserva Ecológica', 'La Reserva Costanera Sur'],

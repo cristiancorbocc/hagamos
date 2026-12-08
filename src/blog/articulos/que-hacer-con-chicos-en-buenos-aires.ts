@@ -20,6 +20,8 @@ const post: Post = {
     { type: 'h2', text: 'De 3 a 6 años' },
     { type: 'plans', audience: 'family', ages: 'preschool', limit: 4 },
     { type: 'h2', text: 'De 6 años en adelante' },
+    { type: 'p', text: 'A esta edad muchos chicos ya son futboleros: el Museo River, en el Monumental, tiene trofeos, camisetas, juegos interactivos y una visita guiada que termina saliendo al campo por el túnel, como los jugadores.' },
+    { type: 'places', ids: ['estadio-monumental-river'] },
     { type: 'plans', audience: 'family', ages: 'kid', limit: 4 },
     { type: 'cta', to: '/familia', label: 'Ver todos los planes en familia' },
     { type: 'h2', text: 'Lugares para ir con chicos' },

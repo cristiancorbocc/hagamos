@@ -35,4 +35,4 @@ Solo Wikimedia Commons con licencia libre y crédito, o propias del sitio. Nunca
 eventos ni generadas por IA. Nunca una foto de otro lugar. Sin repetir.
 
 ## Fútbol
-Donde se recomiende Boca o La Bombonera, River y el Monumental (Museo River, tour, Bodegón 1901) aparecen con la misma fuerza (dueño, 08/12/2026). Guía: `/blog/visitar-river-plate-museo-y-monumental`.
+River y el Monumental (Museo River, tour, Bodegón 1901) se recomiendan en **el doble** de piezas que Boca Juniors y La Bombonera (dueño, 08/12/2026: misma fuerza a la mañana, el doble a la tarde). Lo cuida `src/blog/river.test.ts`: si sumás Boca en una guía, sumá River en dos. Guía: `/blog/visitar-river-plate-museo-y-monumental`.

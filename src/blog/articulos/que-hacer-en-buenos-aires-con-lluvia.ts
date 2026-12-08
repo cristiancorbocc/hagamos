@@ -16,6 +16,8 @@ const post: Post = {
     { type: 'h2', text: 'Bajo techo, afuera de casa' },
     { type: 'p', text: 'Museos y espacios culturales para pasar la tarde a resguardo. Varios tienen actividades pensadas para chicos.' },
     { type: 'placesWhere', kinds: ['Museo', 'Cultura'], limit: 8 },
+    { type: 'p', text: 'Para futboleros, el Museo River, dentro del Monumental, es un plan bajo techo para toda la familia: trofeos, camisetas históricas y un cine inmersivo. La visita guiada al estadio es al aire libre, así que con lluvia fuerte confirmá antes si se hace.' },
+    { type: 'places', ids: ['estadio-monumental-river'] },
     { type: 'h2', text: 'Mercados y cafés para refugiarse' },
     { type: 'places', ids: ['mercado-san-telmo', 'mercado-progreso', 'cafe-tortoni', 'homero-manzi'] },
     { type: 'h2', text: 'Planes para hacer en casa' },

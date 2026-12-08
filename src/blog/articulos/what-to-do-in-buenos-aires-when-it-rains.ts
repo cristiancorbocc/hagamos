@@ -56,10 +56,11 @@ const post: Post = {
     },
     {
       type: 'places',
-      ids: ['planetario', 'museo-ciencias-naturales', 'usina-del-arte', 'altitude-trampoline'],
+      ids: ['planetario', 'museo-ciencias-naturales', 'estadio-monumental-river', 'usina-del-arte', 'altitude-trampoline'],
       notes: {
         planetario: 'Dome shows for kids and adults in Palermo’s spaceship-shaped planetarium.',
         'museo-ciencias-naturales': 'Dinosaurs, minerals and animals: the science museum to visit with kids.',
+        'estadio-monumental-river': 'River Plate’s museum inside the Monumental: trophies, historic shirts and an immersive cinema, all indoors.',
         'usina-del-arte': 'A former power plant turned arts venue, with concerts and activities for kids.',
         'altitude-trampoline': 'A trampoline park with a climbing wall, a foam pit and a parkour zone, in Belgrano.',
       },

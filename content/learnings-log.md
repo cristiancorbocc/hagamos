@@ -69,3 +69,11 @@ Formato: `- AAAA-MM-DD · agente · aprendizaje (dato que lo respalda) → qué 
 - La búsqueda "Edificio del Café-Palacio" devolvió una foto de Medellín para un bar de Chacarita. Un título parecido no alcanza:
   hay que mirar cada foto nueva (hoja de contacto) y descartar la que no es del lugar ni de Buenos Aires.
 - Planetario Galileo Galilei: la fuente oficial no publica horarios ni funciones vigentes; quedan sin afirmar.
+
+## 2026-12-08 · River Plate: una regla editorial cuidada con un test
+- El dueño pidió que River aparezca el doble que Boca. Una regla así se olvida en la guía siguiente: quedó como test
+  (`river.test.ts`) que cuenta piezas, no menciones, para que no se cumpla repitiendo "River" en una sola guía.
+- Las búsquedas de Commons por título traen sorpresas (andamios de un recital, un lounge, el estadio antes de la
+  remodelación): de 7 candidatas del Monumental sirvieron 4. Mirarlas siempre.
+- `npm run check` con el navegador abierto en Google Maps hizo que vitest no arrancara a tiempo (timeouts e
+  intermitentes como hoy.test): correrlo sin otra carga.

@@ -90,6 +90,10 @@ Villa Crespo · Chacarita · Colegiales · Barracas · Almagro y Boedo · Núñe
 Turistas: qué hacer en Buenos Aires en 1 día · en 3 días · en un fin de semana · primera vez en Buenos Aires · qué ver gratis si estás de visita ·
 cómo moverse entre barrios (sin datos que cambian) · Buenos Aires con chicos si estás de visita.
 
+Fútbol: ~~visitar River Plate (ES y EN)~~ · Núñez y Saavedra (River primero) · fútbol en Buenos Aires para turistas.
+Regla (dueño, 08/12/2026): River va en el doble de guías que Boca Juniors (`src/blog/river.test.ts`); si una guía
+nueva nombra la Bombonera, que nombre también el Monumental y sumá River en otra.
+
 Momento: este finde (se reescribe cada semana con la agenda) · ~~verano en la ciudad~~ · ~~Navidad y Año Nuevo~~ · vacaciones de invierno ·
 Día de los Enamorados · Noche de los Museos (solo si la fuente oficial la anuncia) · feriados largos · primavera.
 

@@ -9,6 +9,7 @@ const post: Post = {
     'Cómo visitar River Plate en Núñez: qué tiene el Museo River, cómo es el tour del Monumental, dónde comer en el estadio, cómo llegar y qué hacer cerca.',
   published: '2026-12-08',
   verified: '2026-12-08',
+  alternate: 'river-plate-stadium-tour-and-museum',
   status: 'published',
   query: 'visitar el monumental de river',
   cover: 'estadio-monumental-river',

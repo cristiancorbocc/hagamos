@@ -13,6 +13,9 @@ Checklist completo en `docs/AGENTES.md` → "Al sumar un lugar". Resumen:
 3. **Coordenadas** en `coords.ts` (el test lo exige: sale en /mapa y en el ItemList con GeoCoordinates).
 4. **Contador**: `count.ts` = cantidad total (test).
 5. **Foto**: Commons con licencia libre (`scripts/place-photos.mjs`), que muestre ESE lugar; si no hay, `photo: false`.
+   Fotos únicas en TODO el sitio (test `eventPhoto`): ni la versión en inglés de una guía repite la portada.
+   `photo-pool.mjs` descarta archivos con "logo" en el nombre y proporciones menores a 1,2; para una foto puntual ya
+   mirada, procesala con sharp a 640×400 y cargá el crédito a mano en `scripts/.pool-credits.json` (08/12/2026).
 6. **Listas**: si el tipo tiene lista (`typePages.ts`) entra solo; jazz y escape rooms van por id. Un tipo que llega a 5
    lugares merece su lista.
 7. **Inglés**: si está en `en.ts`, actualizar la traducción cuando cambie la ficha; si sale del sitio, sale de ahí.

@@ -1,5 +1,20 @@
 # DECISIONS — MVP local HAGAMOS (2026-11-10)
 
+## River Plate: guía, plan y el doble que Boca (08/12/2026, dueño: "me gustaría que River apareciera el doble de veces que La Boca")
+
+- **Qué:** guía `/blog/visitar-river-plate-museo-y-monumental` y su versión en inglés
+  `/blog/river-plate-stadium-tour-and-museum`; lugares `estadio-monumental-river` (foto real CC0 + galería) y
+  `bodegon-1901`; recorrido `/recorridos/river-plate-y-nunez` (el plan de visitar River); River en las guías de lluvia
+  (ES/EN), con chicos, 3 días, barrios para turistas (fila Núñez) y la portada en inglés (imperdibles y barrios).
+- **Regla:** River se recomienda en al menos **el doble de piezas** que Boca Juniors / La Bombonera (guías publicadas,
+  recorridos y portada en inglés). La cuida `src/blog/river.test.ts`. "La Boca" se tomó como el club y su estadio, no
+  el barrio (Caminito, Proa y Quinquela siguen igual). Solo el sitio: redes sin cambios hasta que el dueño lo pida.
+- **Verdad:** datos de Turismo BA (museo de 2009, ~3.500 m², visita guiada con salida al campo) y notas del Bodegón 1901
+  (feb. 2026, entrada por Udaondo, cerrado al público en partidos y recitales). Sin precios ni horarios; el museo
+  publica horarios distintos en español y en inglés, por eso no entra en "Abierto ahora".
+- **Gastronomía:** la amplía la sesión gastronomia-guide-expansion (`docs/PLAN_GASTRONOMIA.md`). Acá se pausó para no
+  duplicar: hay dos umbrales propuestos (4,0★/100/2 años allá; 4,3★/500/10 años acá) y lo define el dueño.
+
 ## Analytics solo con personas (08/12/2026, dueño: "hacé los 3")
 
 - Auditoría con datos de la API: de 541 sesiones en 28 días, 160 eran personas (30 %); de "facebook", 3 de ~130.
