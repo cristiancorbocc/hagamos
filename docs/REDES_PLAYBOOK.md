@@ -311,3 +311,19 @@ Detalle completo en `docs/IDENTIDAD_PERFILES_REDES.md`. Lo mínimo para producir
 - El formato clima pasa a clima como condición ("si pasa los 30 °C"). Se da de baja "el número del día" (la fecha en
   pantalla vence). El hilo del día dice "antes" en lugar de "hoy temprano".
 
+## 22. Sello humano: que no se note la plantilla (08/12/2026, dueño)
+
+> "No quiero que sea repetitivo y quiero que no quede en evidencia que es una IA quien está haciendo todo."
+
+Diagnóstico: 7 de 8 ganchos del 08 y 09/12 abrían con "¿Otra vez…? Cortá la rutina" o "¡¿…?!". La causa era el
+control del gancho, que exigía esas palabras, y un ejemplo del validador que se copiaba como molde. Desde el turno del
+08/12 a las 15:30, `scripts/social/sello-humano.mjs` (en `validate.mjs`) frena:
+
+- la misma muletilla del gancho dos veces en el día o más de 2 en 7 días;
+- el mismo arranque (dos primeras palabras) en el día o en los 3 turnos anteriores;
+- más de 4 golpes con "¿" por día y más de un "¡¿…?!" (el golpe con "¿"/"¡" del 06/12 sigue: se alterna);
+- el mismo cierre dos veces en el día;
+- giros de texto generado: raya larga, "no es solo…", "en el corazón de", "descubrí", "explorá", "ideal para",
+  "sin dudas", "y lo mejor".
+
+Las reglas de variedad (§20) y vigencia (§21) también rigen desde ese turno (antes decía 10/12).

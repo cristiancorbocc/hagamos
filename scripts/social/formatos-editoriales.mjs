@@ -33,7 +33,8 @@ export const PALANCAS = ['brecha de curiosidad', 'contraste', 'aversión a la p�
  * variantes". Desde VARIEDAD_DESDE ningún formato sale más de MAX_POR_DIA veces en un día (validate.mjs lo frena) y la
  * grilla apunta a MIN_FORMATOS_SEMANA formatos distintos en 7 días (la exploración elige primero el menos usado).
  */
-export const VARIEDAD_DESDE = '2026-12-10';
+// Dueño, 08/12: "desde la próxima publicación": rige para los turnos del 08/12 desde las 15:30 (la grilla, por día).
+export const VARIEDAD_DESDE = '2026-12-08';
 export const MAX_POR_DIA = 2;
 export const MIN_FORMATOS_SEMANA = 10;
 /** Formatos que pueden salir 2 veces el mismo día (el resto, una): con 8 turnos quedan 6 formatos distintos o más. */

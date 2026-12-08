@@ -106,7 +106,8 @@ describe('gancho y anti-turista', () => {
     expect(ganchoProblems('Un domingo en San Telmo').join(' ')).toMatch(/descriptivo/);
     expect(ganchoProblems('Dejá Palermo este sábado: Saavedra tiene lago, bicisenda y bodegón.').join(' ')).toMatch(/folleto/);
     expect(ganchoProblems('Lindo plan para hoy').join(' ')).toMatch(/tensión/);
-    expect(ganchoProblems('Dejá de caer en los mismos tres bares de Palermo este sábado.').join(' ')).toMatch(/motivación/);
+    // Desde el 08/12 no se exigen palabras de motivación (volvían todos los ganchos iguales: sello-humano.mjs).
+    expect(ganchoProblems('Dejá de caer en los mismos tres bares de Palermo este sábado.')).toEqual([]);
     // Los tres ejemplos buenos del dueño pasan.
     expect(ganchoProblems('¿Otra vez dando vueltas por Palermo sin saber dónde caer? Mirá este plan.')).toEqual([]);
     expect(ganchoProblems('Si tu sábado viene igual que los últimos cuatro, cortá la rutina con esto.')).toEqual([]);

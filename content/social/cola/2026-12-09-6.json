@@ -24,7 +24,7 @@
     {
       "kind": "cover",
       "title": "Chacarita: no termines en la cuadra equivocada",
-      "subtitle": "5 paradas para esta tarde"
+      "subtitle": "5 paradas para una tarde libre"
     },
     {
       "kind": "item",
@@ -90,7 +90,7 @@
   ],
   "instagram": {
     "format": "carousel",
-    "caption": "Chacarita no es solo el cementerio. Cinco paradas para armar la tarde del miércoles sin terminar en la cuadra equivocada.\n\nCementerio de la Chacarita: el más grande de la ciudad, donde descansa Gardel\nAlbamonte: casa de comidas italiana sobre Corrientes, con pastas caseras\nEl Imperio de la Pizza: fugazzeta frente a la estación Lacroze\nScannapieco: helado artesanal frente al Mercado de Pulgas\nBar de Rodney: un almacén de los años treinta, hoy bar notable\n\nConfirmá días y horarios en la fuente. Guardalo antes de ir. Más en chehagamos.com (link en la bio).\n\n#buenosaires #chacarita #quehacerenbuenosaires",
+    "caption": "Chacarita, más allá del cementerio: cinco paradas para armar una tarde sin terminar en la cuadra equivocada.\n\nCementerio de la Chacarita: el más grande de la ciudad, donde descansa Gardel\nAlbamonte: casa de comidas italiana sobre Corrientes, con pastas caseras\nEl Imperio de la Pizza: fugazzeta frente a la estación Lacroze\nScannapieco: helado artesanal frente al Mercado de Pulgas\nBar de Rodney: un almacén de los años treinta, hoy bar notable\n\nConfirmá días y horarios en la fuente. Guardalo antes de ir. Más en chehagamos.com (link en la bio).\n\n#buenosaires #chacarita #quehacerenbuenosaires",
     "alt": [
       "Portada: Chacarita, no termines en la cuadra equivocada.",
       "Cementerio de la Chacarita.",
@@ -103,15 +103,15 @@
   },
   "tiktok": {
     "format": "video",
-    "title": "5 paradas en Chacarita para esta tarde: guardalo",
+    "title": "5 paradas en Chacarita, más allá del cementerio",
     "caption": "Guardalo: Cementerio de la Chacarita, Albamonte, El Imperio, Scannapieco y Bar de Rodney. Más en chehagamos.com #buenosaires #chacarita #quehacerenbuenosaires"
   },
   "youtube": {
-    "title": "5 paradas en Chacarita para una tarde de miércoles #Shorts",
+    "title": "5 paradas en Chacarita para una tarde libre #Shorts",
     "description": "Cinco paradas de Chacarita: el cementerio, Albamonte, El Imperio, Scannapieco y el Bar de Rodney. Más bodegones: https://www.chehagamos.com/lugares/tipo/bodegones\n\n#buenosaires #chacarita"
   },
   "facebook": {
-    "text": "Chacarita, cinco paradas para la tarde del miércoles: el Cementerio de la Chacarita, Albamonte, El Imperio de la Pizza, Scannapieco y el Bar de Rodney. Confirmá días y horarios en la fuente. Guardalo antes de ir. Más: https://www.chehagamos.com/lugares/tipo/bodegones"
+    "text": "Chacarita, cinco paradas para una tarde libre: el Cementerio de la Chacarita, Albamonte, El Imperio de la Pizza, Scannapieco y el Bar de Rodney. Confirmá días y horarios en la fuente. Guardalo antes de ir. Más: https://www.chehagamos.com/lugares/tipo/bodegones"
   },
   "contexto": {
     "dia_semana": "miércoles",
@@ -134,8 +134,8 @@
   "hilo": {
     "serie": "radar-de-barrio",
     "nombre": "Radar de Barrio",
-    "posicion": 3,
-    "total": 5,
+    "posicion": 2,
+    "total": 4,
     "rol": "sigue",
     "ancla": {
       "stem": "2026-12-09",
@@ -147,7 +147,7 @@
     "quien": "elena",
     "duo": true,
     "bloques": [
-      "¿Chacarita es solo cementerio? Cortá la rutina: cinco paradas.",
+      "¡Gardel descansa en Chacarita! Después de visitarlo, cuatro paradas a pie.",
       "El *Cementerio de la Chacarita*, donde descansa Gardel.",
       "*Albamonte*: pastas caseras sobre Corrientes.",
       "Una fugazzeta en *El Imperio*.",

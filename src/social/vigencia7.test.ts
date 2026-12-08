@@ -27,8 +27,9 @@ describe('Vigencia de 7 días (dueño, 08/12/2026)', () => {
     expect(vigencia7Problems(conEvento('recital'), { agenda }).join(' ')).toMatch(/Recital/);
     expect(vigencia7Problems(conEvento('feria'), { agenda })).toEqual([]);
   });
-  it('no toca la cola escrita antes del 10/12', () => {
-    expect(vigencia7Problems({ ...pieza('Hoy sábado'), date: '2026-12-09' })).toEqual([]);
+  it('rige desde la próxima publicación al pedido (08/12 15:30), no antes', () => {
+    expect(vigencia7Problems({ ...pieza('Hoy sábado'), date: '2026-12-08', publishAt: '12:30' })).toEqual([]);
+    expect(vigencia7Problems({ ...pieza('Hoy sábado'), date: '2026-12-08', publishAt: '15:30' })).not.toEqual([]);
   });
 });
 

@@ -7,7 +7,7 @@
     "modo": "explotacion"
   },
   "barrio": "Palermo",
-  "estilo": "naranja",
+  "estilo": "papel",
   "link": "https://www.chehagamos.com/lugares/tipo/coctelerias",
   "sources": [
     "src/places/details.ts#acuario-bar",
@@ -23,8 +23,8 @@
   "slides": [
     {
       "kind": "cover",
-      "title": "¿Otra vez el bar de siempre? Cortá el miércoles acá",
-      "subtitle": "5 barras para el after office de hoy"
+      "title": "Para salir del laburo: cinco barras que no son las de siempre",
+      "subtitle": "5 barras para un after office"
     },
     {
       "kind": "item",
@@ -90,7 +90,7 @@
   ],
   "instagram": {
     "format": "carousel",
-    "caption": "¿Otra vez el bar de siempre? Cortá el miércoles con cinco barras para el after office.\n\nAcuario Bar (Retiro): vinos argentinos, aperitivos y highballs en el Edificio Bonet.\nUptown & The Bronx (Palermo): se entra por una boca de subte; reservá antes.\nVictor Audio Bar (Palermo): bar de escucha, para charlar bajo.\nLa Fuerza (Chacarita): vermut propio con uvas de Mendoza.\nTres Monos (Palermo): destilados argentinos; llegá temprano.\n\n¿A cuál vas hoy? Guardalo. Todas las coctelerías en chehagamos.com (link en la bio).\n\n#buenosaires #afteroffice",
+    "caption": "Cinco barras para salir del laburo, lejos del bar de siempre.\n\nAcuario Bar (Retiro): vinos argentinos, aperitivos y highballs en el Edificio Bonet.\nUptown & The Bronx (Palermo): se entra por una boca de subte; reservá antes.\nVictor Audio Bar (Palermo): bar de escucha, para charlar bajo.\nLa Fuerza (Chacarita): vermut propio con uvas de Mendoza.\nTres Monos (Palermo): destilados argentinos; llegá temprano.\n\n¿A cuál vas primero? Guardalo. Todas las coctelerías en chehagamos.com (link en la bio).\n\n#buenosaires #afteroffice",
     "alt": [
       "Portada: ¿otra vez el bar de siempre? Cortá el miércoles acá.",
       "Acuario Bar, Retiro.",
@@ -103,15 +103,15 @@
   },
   "tiktok": {
     "format": "video",
-    "title": "After office del miércoles: 5 barras en Buenos Aires",
-    "caption": "Acuario Bar, Uptown & The Bronx, Victor Audio Bar, La Fuerza y Tres Monos. ¿A cuál vas hoy? Más en chehagamos.com #buenosaires #afteroffice"
+    "title": "After office: 5 barras de Buenos Aires que no son las de siempre",
+    "caption": "Acuario Bar, Uptown & The Bronx, Victor Audio Bar, La Fuerza y Tres Monos. ¿A cuál vas primero? Más en chehagamos.com #buenosaires #afteroffice"
   },
   "youtube": {
-    "title": "After office del miércoles: 5 barras en Buenos Aires #Shorts",
+    "title": "After office: 5 barras en Buenos Aires #Shorts",
     "description": "Acuario Bar (Retiro), Uptown & The Bronx, Victor Audio Bar y Tres Monos (Palermo) y La Fuerza (Chacarita). Todas las coctelerías: https://www.chehagamos.com/lugares/tipo/coctelerias\n\n#buenosaires #afteroffice"
   },
   "facebook": {
-    "text": "¿Otra vez el bar de siempre? Cortá el miércoles con cinco barras para el after office.\n\nAcuario Bar (Retiro), Uptown & The Bronx (Palermo), Victor Audio Bar (Palermo), La Fuerza (Chacarita) y Tres Monos (Palermo).\n\n¿A cuál vas hoy? Todas las coctelerías: https://www.chehagamos.com/lugares/tipo/coctelerias"
+    "text": "Cinco barras para salir del laburo, lejos del bar de siempre.\n\nAcuario Bar (Retiro), Uptown & The Bronx (Palermo), Victor Audio Bar (Palermo), La Fuerza (Chacarita) y Tres Monos (Palermo).\n\n¿A cuál vas primero? Todas las coctelerías: https://www.chehagamos.com/lugares/tipo/coctelerias"
   },
   "contexto": {
     "dia_semana": "miércoles",
@@ -128,24 +128,24 @@
   },
   "portada": {
     "familia": "B",
-    "variante": "tipo-naranja"
+    "variante": "tipo-papel"
   },
   "hilo": {
     "serie": "radar-de-barrio",
     "nombre": "Radar de Barrio",
-    "posicion": 5,
-    "total": 5,
+    "posicion": 4,
+    "total": 4,
     "rol": "cierra",
     "ancla": {
-      "stem": "2026-12-09-3",
-      "publishAt": "08:00",
+      "stem": "2026-12-09",
+      "publishAt": "12:30",
       "barrio": "Palermo"
     }
   },
   "voz": {
     "duo": true,
     "bloques": [
-      "¿Otra vez el mismo bar? Cinco barras para el miércoles.",
+      "¿Salís del laburo con sed? Cinco barras lejos del bar de siempre.",
       "*Acuario Bar*, para salir del laburo y quedarse un rato.",
       "*Uptown*: se entra por una boca de subte.",
       "*Victor Audio Bar*, entre los cincuenta mejores bares del mundo.",

@@ -49,7 +49,7 @@
     },
     {
       "kind": "closing",
-      "title": "Guardalo para esta tarde",
+      "title": "Guardalo para una tarde libre",
       "subtitle": "Más museos en chehagamos.com"
     }
   ],
@@ -58,19 +58,19 @@
     "formato": "micro-itinerario",
     "gasto": "bajo",
     "look": {
-      "paleta": "naranja",
-      "titulo": "contorno",
-      "transicion": "barrido"
+      "paleta": "papel",
+      "titulo": "bloque",
+      "transicion": "flash"
     },
     "gancho": {
-      "etiqueta": "La Boca, otra vez",
+      "etiqueta": "La Boca, en orden",
       "lineas": [
         "La Boca sin",
         "Caminito: el orden"
       ],
       "remate": [
         "Tres paradas",
-        "para esta tarde"
+        "en orden"
       ],
       "fotos": []
     },
@@ -121,26 +121,26 @@
     "cierre": {
       "lineas": [
         "Guardalo",
-        "para esta tarde"
+        "para el día libre"
       ],
       "sitio": "chehagamos.com"
     }
   },
   "instagram": {
     "format": "reel",
-    "caption": "La Boca sin Caminito: un recorrido de tres paradas, en orden.\n\n15:00 Museo del Cine: cámaras, vestuario y afiches del cine argentino\n16:15 Museo Quinquela: la casa y el taller del pintor del puerto\n17:30 Fundación Proa: centro de arte contemporáneo frente a la Vuelta de Rocha\n\nLas horas son una sugerencia de ruta, no el horario de cada lugar: confirmalo en la fuente. Guardalo para esta tarde.\n\nMás museos en chehagamos.com (link en la bio).\n\n#buenosaires #laboca #museos #quehacerenbuenosaires",
+    "caption": "La Boca sin Caminito: un recorrido de tres paradas, en orden.\n\n15:00 Museo del Cine: cámaras, vestuario y afiches del cine argentino\n16:15 Museo Quinquela: la casa y el taller del pintor del puerto\n17:30 Fundación Proa: centro de arte contemporáneo frente a la Vuelta de Rocha\n\nLas horas son una sugerencia de ruta, no el horario de cada lugar: confirmalo en la fuente. Guardalo para una tarde libre.\n\nMás museos en chehagamos.com (link en la bio).\n\n#buenosaires #laboca #museos #quehacerenbuenosaires",
     "alt": [
       "Museo del Cine en La Boca, con el título: La Boca sin Caminito, 3 paradas en orden.",
-      "Cierre: guardalo para esta tarde. Más museos en chehagamos.com."
+      "Cierre: guardalo para una tarde libre. Más museos en chehagamos.com."
     ]
   },
   "tiktok": {
     "format": "video",
     "title": "La Boca sin Caminito: 3 museos a pie en una tarde",
-    "caption": "Museo del Cine, Museo Quinquela y Fundación Proa, en orden y a pie. Guardalo para esta tarde. Más en chehagamos.com #buenosaires #laboca #museos"
+    "caption": "Museo del Cine, Museo Quinquela y Fundación Proa, en orden y a pie. Guardalo para una tarde libre. Más en chehagamos.com #buenosaires #laboca #museos"
   },
   "youtube": {
-    "title": "3 museos de La Boca para una tarde de miércoles #Shorts",
+    "title": "La Boca sin Caminito: 3 museos a pie #Shorts",
     "description": "Un recorrido en orden por La Boca, sin Caminito: Museo del Cine, Museo Quinquela y Fundación Proa. Las horas son una sugerencia de ruta. Más museos: https://www.chehagamos.com/lugares/tipo/museos\n\n#buenosaires #laboca"
   },
   "facebook": {
@@ -157,10 +157,10 @@
     "quien": "elena",
     "duo": true,
     "bloques": [
-      "¿La Boca otra vez? Cortá la rutina: hacela en este orden.",
+      "¡La Boca sin Caminito! Tres paradas, en este orden.",
       "Primero, el *Museo del Cine*: la historia de las películas de acá.",
       "Después, *Quinquela*: donde vivió y pintaba el artista del barrio.",
-      "Cerrá en *Proa*: muestras de hoy sobre la Vuelta de Rocha."
+      "Cerrá en *Proa*, frente a la Vuelta de Rocha."
     ]
   }
 }

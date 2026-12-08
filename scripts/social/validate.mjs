@@ -8,6 +8,7 @@ import { vozProblems } from './voz.mjs';
 import { formatoCreativoProblems } from './formatos-creativos.mjs';
 import { estructuraProblems } from './variedad.mjs';
 import { EDITORIAL_DESDE, formatoEditorialProblems, motorProblems, rotacionProblems, variedadDiaProblems } from './formatos-editoriales.mjs';
+import { selloHumanoProblems } from './sello-humano.mjs';
 import { vigencia7Problems } from './vigencia7.mjs';
 import { postalesProblems } from './anti-turista.mjs';
 import { GOLPE_DESDE, vozRespiradaProblems } from './voz.mjs';
@@ -254,6 +255,7 @@ export function editorialProblems(p, ctx = {}) {
     ...vozEditorialProblems(p),
     ...rotacionProblems(p, stem, ctx.cola),
     ...variedadDiaProblems(p, stem, ctx.cola),
+    ...selloHumanoProblems(p, stem, ctx.cola),
     ...repetidosProblems(p, stem, ctx.usos ?? todosLosUsos()),
   ];
 }

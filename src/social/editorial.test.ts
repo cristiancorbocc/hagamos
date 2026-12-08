@@ -42,7 +42,7 @@ describe('motor editorial evolutivo 70/20/10', () => {
       const g = grillaEditorial(dia(k), 8, { reg, cola: [] }) as { formato: string; modo: string; iteracion?: { parametro: string; valor: string } }[];
       for (let i = 1; i < g.length; i++) expect(g[i]!.formato).not.toBe(g[i - 1]!.formato);
       // Variedad (08/12): ningún formato más de 2 veces por día y al menos 6 distintos en 8 turnos.
-      if (dia(k) >= '2026-12-10') {
+      if (dia(k) >= '2026-12-08') {
         const n: Record<string, number> = {};
         for (const x of g) n[x.formato] = (n[x.formato] ?? 0) + 1;
         expect(Math.max(...Object.values(n))).toBeLessThanOrEqual(2);
@@ -80,8 +80,8 @@ describe('motor editorial evolutivo 70/20/10', () => {
     const reg = copia();
     expect(grillaEditorial('2026-12-08', 8, { reg, cola: [] })).toEqual(grillaEditorial('2026-12-08', 8, { reg, cola: [] }));
     const cola = reg.formatos.filter((f) => f.estado === 'TESTING').map((f) => f.id).flatMap((id) => [1, 2, 3].map((n) => ({ stem: `${id}${n}`, post: { date: '2026-12-08', publishAt: '08:00', formatoEditorial: id } })));
-    // Antes de la regla de variedad (10/12) la exploración respeta el tope de 3 pruebas; desde ahí sigue (la variedad no espera).
-    expect((grillaEditorial('2026-12-09', 8, { reg, cola }) as { modo: string }[]).some((x) => x.modo === 'exploracion')).toBe(false);
+    // Desde la regla de variedad (08/12) la exploración sigue después de las 3 pruebas (la variedad no espera).
+    expect((grillaEditorial('2026-12-09', 8, { reg, cola }) as { modo: string }[]).some((x) => x.modo === 'exploracion')).toBe(true);
   });
 
   it('valida el modo del motor desde la próxima tanda y deja en paz la cola vieja', () => {

@@ -69,6 +69,8 @@ Arranque (06/12): ALWAYS_ON `duelo`, `mapa-barrio`, `micro-itinerario`; TESTING 
   distintos de 8) y 10+ distintos por semana. Cuando los fijos llegan al tope, el turno pasa a un formato en prueba (el
   menos usado), aunque ya tenga 3 pruebas: en la práctica queda ~50/15/35. Siempre 10 activos o más: si el lunes
   archiva y quedan menos, `evolve-formats.mjs` deja el pedido de I+D.
+- **Sello humano (dueño, 08/12/2026)**: que no se note la plantilla ni la IA. Ganchos y cierres distintos en cada pieza
+  del día, muletillas una vez por día, sin giros de texto generado (`scripts/social/sello-humano.mjs`).
 - **Vigencia de 7 días (dueño, 08/12/2026)**: cada pieza le sirve a quien la vea una semana después
   (`vigencia7.mjs`): momento genérico, nunca "hoy/mañana/este finde" ni fechas que vencen; eventos solo con funciones
   7 días después.

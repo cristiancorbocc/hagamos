@@ -11,10 +11,12 @@
 // 3. Eventos de la agenda que no tienen función 7 días después de publicada la pieza (un recital del sábado no;
 //    una feria de todos los domingos o una muestra hasta fin de mes, sí). Lo puntual vive en la web.
 import { textosDe } from './contexto-temporal.mjs';
+import { rigeDesde } from './sello-humano.mjs';
 import { eventosDelPost, proximoDia } from './threads.mjs';
 
 export const VIGENCIA_DIAS = 7;
-export const VIGENCIA7_DESDE = '2026-12-10';
+/** Fecha y hora del primer turno con la regla (dueño, 08/12: "desde la próxima publicación"). */
+export const VIGENCIA7_DESDE = '2026-12-08T15:30';
 
 const DIAS = 'lunes|martes|mi[eé]rcoles|jueves|viernes|s[aá]bado|domingo';
 const MESES = ['enero', 'febrero', 'marzo', 'abril', 'mayo', 'junio', 'julio', 'agosto', 'septiembre', 'octubre', 'noviembre', 'diciembre'];
@@ -54,7 +56,7 @@ export function fechasDelTexto(texto, fecha) {
 
 /** Problemas de vigencia de una pieza (vacío = le sirve a quien la vea hasta 7 días después). */
 export function vigencia7Problems(post, { agenda = [] } = {}) {
-  if (!post?.date || post.date < VIGENCIA7_DESDE) return [];
+  if (!rigeDesde(post, VIGENCIA7_DESDE)) return [];
   const e = [];
   const texto = textosDe(post).replace(PERMITIDAS, '');
   for (const [re, que] of CADUCAN) {

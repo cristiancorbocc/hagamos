@@ -63,6 +63,7 @@ export const ENUMERACION_FOLLETO = /(?<![\p{L}])(?:tiene|tienen|hay|con|ofrece)\
 // Bordes de palabra con letras acentuadas (\b de JavaScript no reconoce "dejá" como palabra).
 const TENSION = /(?<![\p{L}])(?:si|no|nunca|nadie|siempre|dej[aá]|evit\p{L}*|filas?|perd\p{L}*|antes de|despu[eé]s de|sin|mientras|en vez|todos|error|te com[eé]s|cansad\p{L}*|harto|otra vez|lo mismo|mism[oa]s?|pero|ni|menos|casi nadie|otro barrio)(?![\p{L}])|[?¿:;]/iu;
 /** Motivación: ganas de salir, cortar la rutina o inspiración (verbos de acción en voseo, viaje, rutina). */
+const MOTIVACION_OBLIGATORIA = false;
 const MOTIVACION = /(?<![\p{L}])(?:rutina|igual|otra vez|cort[aá]|mir[aá]|sal[ií]|and[aá]|ven[ií]|prob[aá]|cambi[aá]|animate|dale|ganas|viaje|te fuiste|escapate|plan|sorprend\p{L}*|distint[oa]|nuev[oa])(?![\p{L}])/iu;
 export function ganchoProblems(t, { max = 14 } = {}) {
   if (!t) return [];
@@ -73,7 +74,9 @@ export function ganchoProblems(t, { max = 14 } = {}) {
   if (GANCHO_DESCRIPTIVO.some((r) => r.test(t.trim()))) e.push(`gancho descriptivo ("${t.slice(0, 40)}"): abrí con una tensión, un dato contraintuitivo o un problema real del porteño`);
   else if (ENUMERACION_FOLLETO.test(t)) e.push(`gancho de folleto ("${t.slice(0, 40)}"): no enumeres atributos; dale ganas de salir o de cortar la rutina`);
   else if (!TENSION.test(t)) e.push(`gancho sin tensión ("${t.slice(0, 40)}"): problema real, contraste o dato que no se espera`);
-  else if (!MOTIVACION.test(t)) e.push(`gancho sin motivación ("${t.slice(0, 40)}"): que dé ganas de salir, cortar la rutina o inspire ("mirá", "cortá", "otra vez", "rutina")`);
+  // Hasta el 08/12 se exigían palabras de "motivación" (otra vez, cortá, mirá, rutina): volvían todos los ganchos
+  // iguales y delataban la plantilla (sello-humano.mjs). Ahora alcanza con la tensión.
+  else if (MOTIVACION_OBLIGATORIA && !MOTIVACION.test(t)) e.push(`gancho sin motivación ("${t.slice(0, 40)}"): que dé ganas de salir, cortar la rutina o inspire ("mirá", "cortá", "otra vez", "rutina")`);
   return e;
 }
 

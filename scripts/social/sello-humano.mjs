@@ -1,0 +1,115 @@
+// Sello humano (dueño, 08/12/2026): "no quiero que sea repetitivo y quiero que no quede en evidencia que es una IA
+// quien está haciendo absolutamente todo".
+//
+// Causa raíz: el control del gancho exigía palabras de "motivación" ("otra vez", "cortá", "mirá", "rutina") y los
+// ejemplos del dueño se copiaron como plantilla. Resultado: 7 de 8 ganchos del 08 y 09/12 arrancaban con
+// "¿Otra vez…? Cortá la rutina" o "¡¿…?!". Un humano no escribe así: varía cómo abre, cómo cierra y el largo.
+//
+// Desde REGLAS_NUEVAS_DESDE (fecha y hora del turno) validate.mjs frena:
+// 1. Muletillas del gancho (MULETILLAS): cada una, una vez por día y 2 en 7 días como máximo. "¡¿" nunca.
+// 2. Arranque del gancho (dos primeras palabras) repetido el mismo día o en los 3 turnos anteriores.
+// 3. El golpe abre con "¿" o "¡" (estándar del 06/12, voz.mjs), pero alternando: hasta 4 preguntas por día y "¡¿"
+//    una sola vez por día (es el golpe más fuerte y, repetido, el que más delata la plantilla).
+// 4. El mismo cierre (último bloque de la voz) dos veces el mismo día; "¿cuál elegís?" una vez por día.
+// 5. Marcas de texto de IA (MARCAS_IA) en pantalla, voz o textos de las redes.
+import { colaOrdenada } from './formatos-editoriales.mjs';
+import { norm } from './variedad.mjs';
+
+/** Fecha y hora (Buenos Aires) del primer turno con las reglas del 08/12: la próxima publicación después del pedido. */
+export const REGLAS_NUEVAS_DESDE = '2026-12-08T15:30';
+export const rigeDesde = (post, desde = REGLAS_NUEVAS_DESDE) => Boolean(post?.date) && `${post.date}T${post.publishAt ?? '23:59'}` >= desde;
+
+/** [id, expresión]: muletillas que delatan plantilla si se repiten. */
+export const MULETILLAS = [
+  ['otra vez', /(?<!\p{L})otra vez(?!\p{L})/iu],
+  ['cortá la rutina', /(?<!\p{L})cort[aá] (?:la|con la) (?:rutina|semana|tarde)(?!\p{L})/iu],
+  ['rutina', /(?<!\p{L})rutina(?!\p{L})/iu],
+  ['mirá', /(?<!\p{L})mir[aá](?: esto| estos| estas)?(?!\p{L})/iu],
+  ['lo mismo', /(?<!\p{L})(?:lo mismo|el mismo|la misma|los mismos|las mismas)(?!\p{L})/iu],
+  ['sin plan', /(?<!\p{L})sin plan(?!\p{L})/iu],
+  ['guardalo', /(?<!\p{L})guard[aá]lo(?!\p{L})/iu],
+  ['no termines', /(?<!\p{L})no termines(?!\p{L})/iu],
+];
+export const MULETILLA_MAX_DIA = 1;
+export const MULETILLA_MAX_SEMANA = 2;
+export const MAX_PREGUNTAS_DIA = 4;
+export const MAX_DOBLE_SIGNO_DIA = 1;
+const DOBLE = /¡¿|\?!/u;
+
+/** [expresión, qué delata]: giros típicos de texto generado. */
+export const MARCAS_IA = [
+  [/—/u, 'raya larga (—): en redes se escribe con punto, coma o dos puntos'],
+  [/(?<!\p{L})no es (?:solo|s[oó]lo|s[oó]lamente|un[ao]? simple)(?!\p{L})/iu, '"no es solo…, es…"'],
+  [/(?<!\p{L})en el coraz[oó]n de(?!\p{L})/iu, '"en el corazón de"'],
+  [/(?<!\p{L})(?:descubr[ií]|explor[aá]|viv[ií] la experiencia)(?!\p{L})/iu, '"descubrí / explorá" (verbo de folleto)'],
+  [/(?<!\p{L})(?:secreto mejor guardado|viaje en el tiempo|a otro nivel|no te vas a arrepentir|te invitamos|ideal para|sin dudas?|y lo mejor|el combo perfecto|vale cada)(?!\p{L})/iu, 'frase hecha'],
+  [/(?<!\p{L})(?:¿listo|¿lista|¿listos|¿preparad[oa]s?)(?!\p{L})/iu, '"¿listo para…?"'],
+];
+
+/** El gancho que se oye (o se lee primero). */
+export const ganchoDePieza = (p) =>
+  p.voz?.bloques?.[0] ?? (p.remotion ? [...(p.remotion.gancho?.lineas ?? [])].join(' ') : p.slides?.find((s) => s.kind === 'cover')?.title) ?? '';
+/** El cierre que se oye (o la placa de cierre). */
+export const cierreDePieza = (p) => p.voz?.bloques?.at(-1) ?? p.slides?.find((s) => s.kind === 'closing')?.title ?? '';
+const textos = (p) =>
+  [
+    ...(p.voz?.bloques ?? []),
+    ...(p.slides ?? []).flatMap((s) => [s.title, s.subtitle, ...(s.lines ?? [])]),
+    ...(p.remotion ? [...(p.remotion.gancho?.lineas ?? []), ...(p.remotion.cierre?.lineas ?? [])] : []),
+    p.instagram?.caption,
+    p.tiktok?.title,
+    p.tiktok?.caption,
+    p.youtube?.title,
+    p.youtube?.description,
+    p.facebook?.text,
+    p.threads?.text,
+  ]
+    .filter((t) => typeof t === 'string')
+    .map((t) => t.replace(/\*/g, ''));
+
+const sumarDias = (fecha, n) => new Date(Date.parse(`${fecha}T12:00:00Z`) + n * 864e5).toISOString().slice(0, 10);
+const arranque = (t) => norm(t).split(' ').slice(0, 2).join(' ');
+const clave = (p) => `${p.date} ${p.publishAt}`;
+
+/** Problemas de sello humano de una pieza frente al resto de la cola (`cola`: [{ stem, post }]). */
+export function selloHumanoProblems(post, stem, cola = colaOrdenada()) {
+  if (!rigeDesde(post)) return [];
+  const e = [];
+  for (const t of textos(post)) for (const [re, que] of MARCAS_IA) if (re.test(t)) e.push(`sello humano: ${que} en "${t.slice(0, 50)}": suena a texto generado; escribilo como lo diría una persona`);
+
+  const otras = cola.filter((x) => x.stem !== stem && !x.post.borrado);
+  const delDia = otras.filter((x) => x.post.date === post.date);
+  const semana = otras.filter((x) => x.post.date > sumarDias(post.date, -7) && x.post.date <= post.date);
+  const g = ganchoDePieza(post);
+
+  for (const [id, re] of MULETILLAS) {
+    if (!re.test(g)) continue;
+    const dia = delDia.filter((x) => re.test(ganchoDePieza(x.post)));
+    const sem = semana.filter((x) => re.test(ganchoDePieza(x.post)));
+    if (dia.length >= MULETILLA_MAX_DIA) e.push(`sello humano: el gancho repite "${id}" el mismo día (${dia.map((x) => x.stem).join(', ')}); cambiá la forma de abrir`);
+    else if (sem.length >= MULETILLA_MAX_SEMANA) e.push(`sello humano: "${id}" ya abrió ${sem.length} ganchos en 7 días (${sem.map((x) => x.stem).join(', ')}); se nota la plantilla`);
+  }
+
+  const a = arranque(g);
+  if (a) {
+    const previos = otras.filter((x) => clave(x.post) < clave(post)).slice(-3);
+    const igual = [...new Set([...delDia, ...previos])].filter((x) => arranque(ganchoDePieza(x.post)) === a);
+    if (igual.length) e.push(`sello humano: el gancho arranca igual ("${a}…") que ${igual.map((x) => x.stem).join(', ')}; variá la primera palabra`);
+  }
+
+  if (DOBLE.test(g)) {
+    const dobles = delDia.filter((x) => DOBLE.test(ganchoDePieza(x.post)));
+    if (dobles.length >= MAX_DOBLE_SIGNO_DIA) e.push(`sello humano: "¡¿…?!" ya abre ${dobles.map((x) => x.stem).join(', ')} ese día; usá una pregunta o una exclamación simple`);
+  } else if (/^\s*¿/.test(g)) {
+    const preguntas = delDia.filter((x) => /^\s*¿/.test(ganchoDePieza(x.post)) && !DOBLE.test(ganchoDePieza(x.post)));
+    if (preguntas.length >= MAX_PREGUNTAS_DIA) e.push(`sello humano: ya hay ${preguntas.length} ganchos con pregunta ese día; abrí con una exclamación sobre un dato ("¡Gardel descansa en Chacarita!")`);
+  }
+
+  const c = norm(cierreDePieza(post));
+  if (c) {
+    const mismo = delDia.filter((x) => norm(cierreDePieza(x.post)) === c);
+    if (mismo.length) e.push(`sello humano: mismo cierre que ${mismo.map((x) => x.stem).join(', ')} ("${cierreDePieza(post).slice(0, 40)}"); cerrá distinto`);
+    else if (/cual elegis/.test(c) && delDia.some((x) => /cual elegis/.test(norm(cierreDePieza(x.post))))) e.push('sello humano: "¿cuál elegís?" ya cierra otra pieza ese día; usá otra pregunta o ninguna');
+  }
+  return [...new Set(e)];
+}

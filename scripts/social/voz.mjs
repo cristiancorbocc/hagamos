@@ -286,7 +286,7 @@ export function vozRespiradaProblems(post, partes = null) {
     // Golpe + promesa (dueño, 07/12/2026): la primera oración es una reacción corta que la voz dice sola.
     const [g1, ...promesa] = oracionesDe(gancho);
     const ng1 = palabrasDe(g1).length;
-    if (!promesa.length) e.push('voz.bloques[0] (gancho): golpe + promesa en dos oraciones ("¡¿Otra vez lo mismo?! Te armo la tarde en Saavedra.")');
+    if (!promesa.length) e.push('voz.bloques[0] (gancho): golpe + promesa en dos oraciones (por ejemplo "¡Gardel descansa en Chacarita! Después, cuatro paradas a pie." o "¿Pizza parado o sentado? Dos esquinas de Corrientes."; nunca el mismo molde dos veces)');
     else if (ng1 < MIN_PALABRAS_GOLPE || ng1 > MAX_PALABRAS_GOLPE) e.push(`voz.bloques[0] (golpe): la primera oración va de ${MIN_PALABRAS_GOLPE} a ${MAX_PALABRAS_GOLPE} palabras (tiene ${ng1}: "${g1}")`);
     if (v.duo !== undefined && typeof v.duo !== 'boolean') e.push('voz.duo: true o false');
   }

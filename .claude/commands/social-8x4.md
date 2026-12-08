@@ -84,8 +84,9 @@ Siempre en las 4 redes (y en Threads como texto con link, automático desde la m
   día** (mapa-barrio u otro con `instagram.format` "carousel" y `tiktok.format` "photo"), uno en el turno de 15:30;
   gancho con **momento genérico** ("para un sábado a la tarde", "un domingo de lluvia"), nunca con la fecha (ver
   vigencia de 7 días). Muestra chica: es pista, no ley; el motor y la variedad siguen mandando.
+- **Sello humano** (dueño, 08/12/2026: "no quiero que sea repetitivo y que no quede en evidencia que es una IA"; `sello-humano.mjs` en `validate.mjs` desde el turno 08/12 15:30): cada muletilla del gancho ("otra vez", "cortá la rutina", "mirá", "lo mismo", "sin plan", "guardalo", "no termines") una vez por día y 2 en 7 días; el arranque del gancho (dos primeras palabras) no se repite en el día ni en los 3 turnos anteriores; hasta 4 golpes con "¿" por día (el resto con "¡" sobre un dato: "¡Gardel descansa en Chacarita!") y "¡¿…?!" una vez por día; el cierre no se repite en el día. Nada de giros de texto generado: raya larga (—), "no es solo…", "en el corazón de", "descubrí", "explorá", "ideal para", "sin dudas", "y lo mejor". Los ejemplos de esta guía son ejemplos, no moldes: escribí como alguien de Buenos Aires que le cuenta un plan a un amigo, cada pieza distinta.
 - **Vigencia de 7 días** (dueño, 08/12/2026: "el video sigue en circulación y capaz alguien lo ve el viernes, cuando el
-  fin de semana ya cerró"; desde las piezas del 10/12, `vigencia7.mjs` lo frena en `validate.mjs`): cada pieza tiene
+  fin de semana ya cerró"; desde el turno del 08/12 a las 15:30, `vigencia7.mjs` lo frena en `validate.mjs`): cada pieza tiene
   que tener sentido para quien la vea hasta 7 días después. Nada de "hoy", "esta noche", "mañana", "este finde",
   "este sábado", "finde largo", "último día" ni fechas que vencen antes de una semana; en su lugar, el momento genérico
   ("un sábado a la tarde", "para el finde", "los domingos", "si llueve", "si pasa los 30 °C"). Eventos solo si siguen

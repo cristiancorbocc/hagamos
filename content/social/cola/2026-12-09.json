@@ -45,7 +45,7 @@
     {
       "kind": "cover",
       "title": "¿Sívori o Arte Popular?",
-      "subtitle": "Dos museos de Palermo para esta tarde",
+      "subtitle": "Dos museos de Palermo para una tarde libre",
       "photo": "/lugares/museo-sivori.webp",
       "credit": "Foto: Autor desconocido / Wikimedia Commons (CC BY 2.5 ar)"
     },
@@ -64,7 +64,7 @@
       "transicion": "zoom"
     },
     "gancho": {
-      "etiqueta": "Un museo cerca del Rosedal",
+      "etiqueta": "Palermo, dos museos",
       "lineas": [
         "¿Sívori o",
         "Arte Popular?"
@@ -110,7 +110,7 @@
   },
   "instagram": {
     "format": "reel",
-    "caption": "¿Sabías que hay un museo de arte argentino cerca del Rosedal? Dos museos de Palermo para esta tarde.\n\nA) Museo Sívori: arte argentino con colección propia y muestras que cambian, cerca del Rosedal\nB) Museo de Arte Popular José Hernández: platería gaucha, mates, tejidos y piezas de pueblos originarios\n\nConfirmá días y horarios en la fuente. Comentá A o B.\n\nTodos los museos en chehagamos.com (link en la bio).\n\n#buenosaires #museos #palermo #quehacerenbuenosaires",
+    "caption": "Junto al Rosedal, un museo de arte argentino. Sobre Libertador, uno de platería criolla.\n\nA) Museo Sívori: arte argentino con colección propia y muestras que cambian, cerca del Rosedal\nB) Museo de Arte Popular José Hernández: platería gaucha, mates, tejidos y piezas de pueblos originarios\n\nConfirmá días y horarios en la fuente. Comentá A o B.\n\nTodos los museos en chehagamos.com (link en la bio).\n\n#buenosaires #museos #palermo #quehacerenbuenosaires",
     "alt": [
       "Fachada del Museo Sívori en Palermo, con el título: ¿Sívori o Arte Popular?",
       "Cierre: comentá A o B. Todos los museos en chehagamos.com."
@@ -119,10 +119,10 @@
   "tiktok": {
     "format": "video",
     "title": "¿Museo Sívori o Arte Popular? Dos museos de Palermo",
-    "caption": "¿A (Museo Sívori) o B (Museo de Arte Popular)? Dos museos de Palermo para esta tarde. Comentá una letra. Más en chehagamos.com #buenosaires #museos #palermo"
+    "caption": "¿A (Museo Sívori) o B (Museo de Arte Popular)? Dos museos de Palermo para una tarde libre. Comentá una letra. Más en chehagamos.com #buenosaires #museos #palermo"
   },
   "youtube": {
-    "title": "2 museos de Palermo para esta tarde: Sívori o Arte Popular #Shorts",
+    "title": "Sívori o Arte Popular: 2 museos de Palermo #Shorts",
     "description": "Dos museos de Palermo: el Museo Sívori, de arte argentino y cerca del Rosedal, y el Museo de Arte Popular José Hernández, con platería gaucha, mates y tejidos. Todos los museos: https://www.chehagamos.com/lugares/tipo/museos\n\n#buenosaires #museos"
   },
   "facebook": {
@@ -131,23 +131,18 @@
   "hilo": {
     "serie": "radar-de-barrio",
     "nombre": "Radar de Barrio",
-    "posicion": 2,
-    "total": 5,
-    "rol": "sigue",
-    "ancla": {
-      "stem": "2026-12-09-3",
-      "publishAt": "08:00",
-      "barrio": "Palermo"
-    }
+    "posicion": 1,
+    "total": 4,
+    "rol": "abre"
   },
   "voz": {
     "quien": "elena",
     "duo": true,
     "bloques": [
-      "¿Un museo cerca del Rosedal? Cortá la rutina: mirá.",
+      "¿Rosedal o Libertador? Dos museos de Palermo para elegir.",
       "El *Sívori*: arte argentino en medio de los bosques.",
       "El *Museo de Arte Popular*: platería criolla, mates y tejidos.",
-      "¿Cuál elegís? Comentá A o B."
+      "¿Arte argentino o platería criolla? Dejá tu letra."
     ]
   }
 }

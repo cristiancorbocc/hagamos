@@ -32,10 +32,10 @@ Horas de Buenos Aires (UTC−3).
 ## Cambios recientes (lo último arriba)
 
 - 08/12 (dueño): **propuestas de difusión por mail** a diario a las 9 (`docs/PROPUESTAS_DIFUSION.md`): la rutina manda sola los mails (tono corporativo, firma "ClaudiA" con logo; el sitio también dice ClaudiA donde decía Claude); al validarse y publicarse, le manda al remitente el link a su actividad para que confirme y lo invita a mandar más. Primera: Daphnia Press / Galería Nora Fisch (cierre de "Corporum Solidorum", jue 10/12 18 h): la actividad de cierre no figura en ninguna página pública → pedido enviado el 08/12.
-- 08/12, redes (dueño): **12 formatos** (6 nuevos en prueba: ranking, historia, según con quién, cómo hacerlo,
-  porteño vs. turista, mito o verdad); tope de 2 por formato por día, 6+ distintos por día y 10+ por semana.
-  **Vigencia de 7 días**: nada de "hoy/mañana/este finde" ni eventos que terminan antes de una semana
-  (`vigencia7.mjs`). Las dos reglas corren desde las piezas del 10/12 (playbook §20 y §21).
+- 08/12, redes (dueño): **12 formatos** (6 nuevos en prueba), tope 2 por formato por día, 6+ distintos por día y 10+
+  por semana; **vigencia de 7 días** (`vigencia7.mjs`) y **sello humano** (`sello-humano.mjs`: sin muletillas,
+  arranques ni cierres repetidos ni giros de IA). Rigen desde el turno del 08/12 15:30 (playbook §20 a §22). Miércoles
+  09 reescrito; hoy 08 quedaban 5 turnos sin pieza: rutina de redes corrida a mano.
 - 08/12: **Firecrawl a v2** (aviso por mail: v1 se apaga el 10/12/2026 15:00 UTC con HTTP 410). `scripts/firecrawl-scrape.mjs` usa `/v2/scrape` con `maxAge: 0` (v2 trae caché de 2 días prendida; el curador necesita la página de hoy) y explica un 410. Probado en vivo con la clave: ok.
 - 08/12: **River Plate** (pedido del dueño, hincha): guía `/blog/visitar-river-plate-museo-y-monumental` (museo, tour, Bodegón 1901, cómo llegar, cerca), lugares `estadio-monumental-river` (foto real + galería) y `bodegon-1901`, recorrido `/recorridos/river-plate-y-nunez`, y River mencionado junto a Boca en "3 days" y "barrios para turistas". Criterio: River aparece con la misma frecuencia que Boca.
 
@@ -66,12 +66,8 @@ Horas de Buenos Aires (UTC−3).
   → priorizar fechas y temporada. JS de entrada en 149,6 de 150 kB: lo próximo, en un trozo aparte.
 - 08/12: portada arreglada en la compu, encabezado de tableta en un renglón y auditoría de alineación (subgrid) en 22
   páginas; regla en `docs/UX_UI.md`.
-- 07/12 noche: propuesta de cuentas de usuario (`context/propuesta-cuentas-registro.md`, sin código; 👤 espera
-  decisión). Redes: ningún turno vacío (`reemplazo.mjs` con reservas), YouTube recibe las 8 piezas, cola con 24 h de
-  anticipación (06:00 y 14:00, `cobertura.mjs`), subtítulos ALWAYS ON y Elena 70 %. **Pendiente:** reservas para
-  feriados con horarios de feriado publicados (`abreFeriado`).
-- 07/12: colecciones de Ideas (68 en casa, 46 de equipos), tandas 1 a 11 de UI, galería de 3 fotos en 85 fichas,
-  Pinterest listo y apagado, afiliados y /contacto. Detalle en `DECISIONS.md`.
+- 07/12: propuesta de cuentas de usuario (👤 espera decisión); redes sin turnos vacíos (`reemplazo.mjs`), YouTube con
+  las 8 piezas, cola con 24 h (`cobertura.mjs`); colecciones de Ideas, UI, Pinterest apagado, afiliados (`DECISIONS.md`).
 - **08/12 · Guardián UX (agenda, 17/20):** sin arreglos; flujos (14) y a11y en verde. Pendiente: el robot de las 6:00
   no deja `visual.json`. **07/12 · Mejora diaria:** revisión rotativa lote 1, +8 lugares (275), propuestas #10 a #12.
 - 06/12 (resumen; detalle en `DECISIONS.md` y `docs/REDES_PLAYBOOK.md`): segunda ola del sitio, 100 % de tarjetas

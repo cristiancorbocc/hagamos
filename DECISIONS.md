@@ -9,6 +9,13 @@
 - `ga-report.mjs` y la meta cuentan solo `www.chehagamos.com` sin pantallas ni ciudades de robots; `bruto28` queda
   para comparar y `engagedSessions` es el número principal.
 
+## Redes: sello humano y reglas desde la próxima publicación (08/12/2026, dueño)
+
+- Pedido: "¿a partir de qué publicación?… no quiero que sea repetitivo y que no quede en evidencia que es una IA".
+- Decisión: variedad, vigencia de 7 días y sello humano rigen desde el turno del 08/12 15:30. Se dejó de exigir
+  "otra vez / cortá / mirá / rutina" en el gancho (era la causa del molde) y `sello-humano.mjs` frena muletillas,
+  arranques y cierres repetidos y giros de texto generado. Se mantiene el golpe con "¿"/"¡" del 06/12, alternado.
+
 ## Redes: 12 formatos y vigencia de 7 días (08/12/2026, dueño)
 
 - Variedad: "entre 10 y 12 variantes", sin perder la línea. 6 formatos nuevos con plantillas existentes; tope de 2
