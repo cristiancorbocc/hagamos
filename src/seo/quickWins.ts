@@ -20,6 +20,9 @@ export const PLACE_SEO_TITLES: Readonly<Record<string, readonly string[]>> = {
   'centro-cultural-recoleta': ['Centro Cultural Recoleta: muestras, agenda y cómo llegar', 'Centro Cultural Recoleta'],
   // "bocanada san telmo" (8), "bocanada bar san telmo" (10) — 07/12/2026
   bocanada: ['Bocanada San Telmo: bar con terraza, cócteles y cómo llegar', 'Bocanada: bar con terraza en San Telmo'],
+  // "hormiga negra almagro" (11,3), "peñon del aguila puerto madero" (7,8) — 08/12/2026
+  'hormiga-negra-almagro': ['Hormiga Negra Almagro: cervecería propia en Lavalle, qué pedir y cómo llegar', 'Hormiga Negra en Almagro: cervecería'],
+  'penon-del-aguila-puerto-madero': ['Peñón del Águila, Puerto Madero: cervecería sobre el agua y cómo llegar', 'Peñón del Águila en Puerto Madero'],
   // "la biela buenos aires" (59)
   'la-biela': ['La Biela, el café de Recoleta: historia y cómo llegar', 'La Biela, café de Recoleta'],
 };

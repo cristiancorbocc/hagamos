@@ -3,7 +3,7 @@ import { useEffect, useRef, useState } from 'react';
 import { PageHeading } from '../components/PageHeading';
 import { IdeasTabs } from '../components/IdeasTabs';
 import { SITE_URL } from '../config/site';
-import { QUESTIONS, QUIZ_PATH, quizResult, resultById, type Answers, type QuizResult } from '../domain/quiz';
+import { QUESTIONS, QUIZ_PATH, RESULTS, quizResult, resultById, type Answers, type QuizResult } from '../domain/quiz';
 import { PLACES } from '../places/places';
 import { placeImage, placePath } from '../places/paths';
 import { Link } from '../router';
@@ -159,6 +159,23 @@ export function QuizPage() {
             Empezar de nuevo
           </button>
         </p>
+      )}
+      {step === 0 && (
+        <section aria-labelledby="quiz-posibles">
+          <h2 id="quiz-posibles" className="section-title">
+            Los {RESULTS.length} planes que puede salirte
+          </h2>
+          <ul>
+            {RESULTS.map((r) => (
+              <li key={r.id}>
+                <strong>{r.title}:</strong> {r.text}
+              </li>
+            ))}
+          </ul>
+          <p>
+            ¿Preferís buscar directo? Mirá <Link to="/agenda/hoy">qué hacer hoy en Buenos Aires</Link>, <Link to="/agenda/este-finde">los planes de este finde</Link> o <Link to="/arma-tu-salida">armá tu salida</Link>.
+          </p>
+        </section>
       )}
     </div>
   );

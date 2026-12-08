@@ -2,10 +2,10 @@
 
 La arma el agente `analista-seo-geo` (lunes y jueves) y la ejecuta la rutina diaria. Ordenada por visitas esperadas.
 
-## 2026-12-07 (lunes): primer dato real de Search Console
+## 2026-12-08 (martes): ronda diaria
 
-**Meta:** 453 sesiones en diciembre (303 directas, 102 de redes, **34 de Google**, 14 sin asignar). Ritmo de 7 días: 76 por día;
-proyección del mes 2.353 contra 100.000; harían falta 3.982 por día. No está en camino: la brecha es de dominio nuevo, no de contenido.
+**Meta:** 548 sesiones en diciembre (322 directas, 132 de redes, **77 de Google**, 17 sin asignar). Ritmo de 7 días: 78 por día;
+proyección del mes 2.420 contra 100.000; hacen falta 4.144 por día. Search Console sigue con el mismo corte (hasta el 06/12): sin datos nuevos hoy. No está en camino: la brecha es de dominio nuevo, no de contenido.
 
 **Search Console (23 días de datos):** 200 búsquedas y 200 páginas, todas con pocas impresiones. `nearTop` vacío.
 Lo que más muestra: guía de piletas (264 impr., pos. 8,3, 8 clics, CTR 3 %), guía del finde largo (58 impr., pos. 8,7, 1 clic)
@@ -24,17 +24,21 @@ Lo que tienen y nos falta: un título con las fechas exactas del finde (ej. "del
 | 5 | Probar otra variante de título en la guía de pareja (pos. 66,7) | "planes en pareja" | Cambió el 06/12; esperar 14 días (20/12) | Baja | Mejorar | En medición |
 | 6 | Guía de Navidad y Año Nuevo: subir de pos. 15 a primera página | "qué hacer en Navidad y Año Nuevo" | 12 impr., pos. 15,2: es la que más cerca está | Media | Mejorar | Pendiente |
 | 7 | Versión en inglés de Navidad/Año Nuevo con `alternate` | "Christmas in Buenos Aires" | Turistas | Media | Crear | Pendiente |
-| 8 | Último aviso de contenido corto: `/que-plan-va-con-vos` (42 palabras, es un test) | quiz | Evaluar noindex o texto útil | Sin visitas | Técnico | Pendiente |
+| 8 | Último aviso de contenido corto: `/que-plan-va-con-vos` | quiz | Texto útil con los 7 resultados posibles | Sin visitas | Técnico | Hecho (08/12) |
+| 9 | Títulos de Hormiga Negra Almagro y Peñón del Águila (nearTop, pos. 11,3 y 7,8) | "hormiga negra almagro", "peñon del aguila puerto madero" | 17 y 11 impr., 0 clics | Baja | Mejorar | Hecho (08/12), medir desde el 22/12 |
 
 ## Lo que pasó con la vez anterior
-- Quick wins del 06/12: todavía no hay 14 días de datos; no se mide. Piletas (pos. 8,3, 8 clics) y finde largo (pos. 8,7) ya rinden.
-- Tarea de huérfanas y descripciones repetidas: en 0 desde el 06/12.
+- Quick wins del 06/12: aún sin 14 días de datos (se miden desde el 20/12). Google subió de 34 a 77 sesiones en un día de feriado.
+- Huérfanas y descripciones repetidas: siguen en 0.
 
 ## Lo que cerré hoy
-- Técnica: las páginas `/blog/tema/*` tenían menos de 150 palabras; ahora tienen un bloque con enlaces a agenda de hoy, finde, gratis y Armá tu salida. Avisos de contenido corto: de 3 a 1.
-- Datos: título de Bocanada ("bocanada san telmo", pos. 8; "bocanada bar san telmo", pos. 10) en `src/seo/quickWins.ts`.
+- Técnica: el último aviso de contenido corto (`/que-plan-va-con-vos`) ya tiene un bloque con los 7 planes posibles y links a hoy, finde y Armá tu salida. Cortas: 0. Quedan 262 descripciones cortadas con "…" (agenda curada): backlog para los próximos días.
+- Datos: títulos de dos fichas de `nearTop` en `src/seo/quickWins.ts`. `npm run check` en verde.
+
+## GEO
+WebSearch para "qué hacer en Navidad y Año Nuevo 2026 en Buenos Aires": salen Time Out, Forbes Argentina, Meteored, Canal 26 y Turismo BA. No aparece chehagamos.com ni se verifica que alguna IA nos cite. Les alcanza con una lista fechada y por tipo de plan: tarea 6 y 7.
 
 ## Bitácora
-- 07/12: primer Search Console con volumen: la guía de piletas es la página que más trae (264 impr. en 23 días); las guías con fecha y tema de temporada rankean en pos. 8 a 15 aunque el dominio sea nuevo.
-- 07/12: las fichas de agenda de eventos ya terminados acumulan impresiones sin clics (Comic-Con, 77): conviene enlazarlas al evento siguiente del mismo tipo.
-- 07/12: Google trae 34 de 453 sesiones (7,5 %); el resto es directo y redes.
+- 07/12: la guía de piletas es la página que más trae (350 impr., 9 clics); las guías de temporada rankean en pos. 8 a 15 con dominio nuevo.
+- 07/12: las fichas de eventos terminados acumulan impresiones sin clics (Comic-Con, 77).
+- 08/12: Google ya trae 77 de 548 sesiones (14 %), contra 7,5 % ayer; el feriado del 8 (`/agenda/feriado-8-de-diciembre`, 109 impr., pos. 7,7, 5 clics) es lo que mejor convierte.
