@@ -1,26 +1,27 @@
 # Tablero de redes
 
-Lo arma el robot en cada turno (scripts/social/tablero.mjs); datos del 2026-12-08 16:55 UTC. Tasa = (likes + comentarios + guardados + compartidos) / alcance en Instagram, y (likes + comentarios + compartidos) / vistas en TikTok. TikTok aparece cuando el dueño ya publicó desde la bandeja.
+Lo arma el robot en cada turno (scripts/social/tablero.mjs); datos del 2026-12-08 19:57 UTC. Tasa = (likes + comentarios + guardados + compartidos) / alcance en Instagram, y (likes + comentarios + compartidos) / vistas en TikTok. TikTok aparece cuando el dueño ya publicó desde la bandeja.
 
 | Publicación | Gancho | Cambio probado | IG alcance | IG guard. / comp. / coment. | IG tasa | TT vistas | TT likes / comp. / coment. | TT tasa |
 |---|---|---|---|---|---|---|---|---|
-| 2026-12-08 12:30 | Mirá por dentro uno de los grandes de la ópera | Formato zoom en exploración (plantilla foco: un lugar, cuatro fotos reales, tres datos) con gancho de curiosidad y dato del día, a las 12:30 | 1 | 0 / 0 / 0 | 0.0 % | – | – | – |
-| 2026-12-08 10:30 | Cortá la rutina: 4 parques grandes para hoy | Mapa-barrio de cuatro parques del sur y el oeste, con portada de pérdida ("no te quedes en el parque de siempre") y cierre "guardalo", a las 10:30 | 2 | 0 / 0 / 0 | 0.0 % | – | – | – |
-| 2026-12-08 08:00 | Si hoy te quedás en casa, perdiste | Formato anti-plan en exploración: gancho de pérdida ("si hoy te quedás en casa, perdiste") y un "evitar" por parada, a las 08:00 | 60 | 0 / 0 / 0 | 0.0 % | – | – | – |
-| 2026-12-07 22:00 | Mañana feriado: 3 salidas distintas | Tema "algo distinto" (3 experiencias que nadie espera de una guía) para el martes feriado, plantilla lista con puertas, a las 22:00 | 83 | 0 / 0 / 0 | 1.2 % | – | – | – |
+| 2026-12-08 15:30 | Podio para tirarse en el pasto | Primer "El Ranking": podio de lugares para tirarse en el pasto, en placas. | – | – | – | – | – | – |
+| 2026-12-08 12:30 | Mirá por dentro uno de los grandes de la ópera | Formato zoom en exploración (plantilla foco: un lugar, cuatro fotos reales, tres datos) con gancho de curiosidad y dato del día, a las 12:30 | 22 | 0 / 0 / 0 | 0.0 % | – | – | – |
+| 2026-12-08 10:30 | Cortá la rutina: 4 parques grandes para hoy | Mapa-barrio de cuatro parques del sur y el oeste, con portada de pérdida ("no te quedes en el parque de siempre") y cierre "guardalo", a las 10:30 | 3 | 0 / 0 / 0 | 0.0 % | – | – | – |
+| 2026-12-08 08:00 | Si hoy te quedás en casa, perdiste | Formato anti-plan en exploración: gancho de pérdida ("si hoy te quedás en casa, perdiste") y un "evitar" por parada, a las 08:00 | 64 | 0 / 0 / 0 | 0.0 % | – | – | – |
+| 2026-12-07 22:00 | Mañana feriado: 3 salidas distintas | Tema "algo distinto" (3 experiencias que nadie espera de una guía) para el martes feriado, plantilla lista con puertas, a las 22:00 | 90 | 0 / 0 / 0 | 1.1 % | – | – | – |
 | 2026-12-07 20:30 | Lunes feriado de noche: 3 planes en vivo | Plantilla ruta con coordenadas de la agenda, tema noche de lunes con propuestas en vivo, a las 20:30 | – | – | – | – | – | – |
 | 2026-12-07 18:30 | Mañana es feriado: 3 planes | Plantilla lista con paradas como puerta que se abre (sin fotos) para el martes feriado, con cierre "guardalo para mañana", a las 18:30 | – | – | – | – | – | – |
 | 2026-12-07 17:30 | Hoy a la tarde-noche: 3 planes con fecha | Carrusel de agenda del día con tango en la portada y el dato "hoy" en cada placa, a las 17:30 | – | – | – | – | – | – |
 | 2026-12-07 15:30 | Norte sin auto: 3 paradas para esta tarde | Plantilla ruta (3 paradas con mini-mapa y sin fotos de las paradas) para la zona norte, con gancho de tarde de feriado y cierre "mandáselo", a las 15:30 | 47 | 0 / 0 / 0 | 0.0 % | – | – | – |
-| 2026-12-07 12:30 | Oeste porteño: 4 paseos para hoy | Tema nuevo: paseos del oeste porteño (Flores, Versalles, Devoto) en carrusel de TikTok con un dato útil por placa, a las 12:30 | 101 | 0 / 0 / 0 | 1.0 % | 194 | 2 / 0 / 0 | 1.0 % |
+| 2026-12-07 12:30 | Oeste porteño: 4 paseos para hoy | Tema nuevo: paseos del oeste porteño (Flores, Versalles, Devoto) en carrusel de TikTok con un dato útil por placa, a las 12:30 | 101 | 0 / 0 / 0 | 1.0 % | 196 | 2 / 0 / 0 | 1.0 % |
 | 2026-12-07 10:30 | Lunes largo en el centro: 3 clásicos | Paseo de 3 clásicos del centro con el dato de hoy (Navidad en la Avenida de Mayo), a las 10:30 | 101 | 0 / 0 / 0 | 2.0 % | – | – | – |
 | 2026-12-07 08:00 | Lunes largo con chicos: 3 planes | Tema nuevo (planes con chicos) con un dato para elegir en cada placa y cierre que pide mandarlo al grupo de la familia, a las 08:00 (06/12 noche: rehecho con el motor de contexto calendario: solo lugares que abren el lunes 7 no laborable; sin Ecoparque, Prohibido No Tocar ni Temaikèn, sin apertura confirmada) | 62 | 0 / 0 / 0 | 0.0 % | 35 | 0 / 0 / 0 | 0.0 % |
-| 2026-12-06 22:00 | Salí sin ir a un bar: 4 planes para la semana | Tema nuevo (salir sin ir a un bar) con dato para elegir en cada placa y cierre que pide guardar para la semana, a las 22:00 | 123 | 0 / 0 / 0 | 0.8 % | 303 | 1 / 1 / 0 | 0.7 % |
+| 2026-12-06 22:00 | Salí sin ir a un bar: 4 planes para la semana | Tema nuevo (salir sin ir a un bar) con dato para elegir en cada placa y cierre que pide guardar para la semana, a las 22:00 | 123 | 0 / 0 / 0 | 0.8 % | 304 | 1 / 1 / 0 | 0.7 % |
 | 2026-12-06 21:45 | ¿Domingo a la noche y te quedan dos días libres? | Reemplazo del after office borrado: ángulo del motor de contexto calendario, plan de hoy a la noche y paseo libre para el lunes no laborable. | 93 | 0 / 0 / 0 | 0.0 % | – | – | – |
 | 2026-12-06 20:30 | 5 bares para el after office del lunes (borrada) | Tema after office (bares para después del laburo) publicado el domingo a la noche, con las paradas como puerta que se abre, a las 20:30 | – | – | – | – | – | – |
 | 2026-12-06 18:30 | POV: el próximo finde te escapás de la Ciudad sin irte lejos | Formato POV con tema escapadas (cerca de la Ciudad) y cierre que pide mandarlo a con quién vas, a las 18:30 | 125 | 0 / 0 / 0 | 3.2 % | – | – | – |
-| 2026-12-06 17:30 | Domingo en el sur: 5 planes de barrio | Planes por zona (el sur) con cierre que pide mandarlo al grupo del domingo, a las 17:30 | 76 | 0 / 0 / 0 | 0.0 % | 205 | 2 / 0 / 0 | 1.0 % |
-| 2026-12-06 15:30 | 6/12: 6 planes gratis para hoy | Juego con la fecha: 6/12 con 6 planes gratis del domingo, con el "último día" como urgencia, a las 15:30 | 103 | 0 / 0 / 0 | 0.0 % | 211 | 2 / 0 / 0 | 0.9 % |
+| 2026-12-06 17:30 | Domingo en el sur: 5 planes de barrio | Planes por zona (el sur) con cierre que pide mandarlo al grupo del domingo, a las 17:30 | 76 | 0 / 0 / 0 | 0.0 % | 206 | 2 / 0 / 0 | 1.0 % |
+| 2026-12-06 15:30 | 6/12: 6 planes gratis para hoy | Juego con la fecha: 6/12 con 6 planes gratis del domingo, con el "último día" como urgencia, a las 15:30 | 103 | 0 / 0 / 0 | 0.0 % | 219 | 2 / 0 / 0 | 0.9 % |
 | 2026-12-06 12:30 | Domingo por el oeste: 3 planes | Tema nuevo (el oeste, Mataderos) con paseo de fotos reales y cierre que pide guardar, a las 12:30 | 90 | 0 / 0 / 0 | 2.2 % | – | – | – |
 | 2026-12-06 10:30 | Domingo de museos: 3 casas que no son las de siempre | Carrusel de museos que son casas, con un dato para elegir en cada placa, a las 10:30 | 74 | 0 / 0 / 0 | 0.0 % | 190 | 4 / 0 / 0 | 2.1 % |
 | 2026-12-06 08:00 | 5 cafés de especialidad para el domingo | Gancho por situación (desayuno de domingo) con cinco cafés y zona repartida (centro, Palermo, norte), a las 08:00 | 57 | 0 / 0 / 0 | 0.0 % | – | – | – |
@@ -28,7 +29,7 @@ Lo arma el robot en cada turno (scripts/social/tablero.mjs); datos del 2026-12-0
 | 2026-12-05 20:30 | 5/12: las 5 pizzerías más buscadas en Google en 2026 | Ranking con dato de Google Trends y juego con la fecha (5/12: 5 pizzerías), a las 20:30 | 103 | 0 / 0 / 0 | 1.9 % | – | – | – |
 | 2026-12-05 18:30 | Sábado a la noche en grupo: stand-up o recital | Carrusel de salas para salir en grupo, con cierre que pide mandarlo al chat, a las 18:30 | 54 | 0 / 0 / 0 | 0.0 % | 156 | 0 / 0 / 0 | 0.0 % |
 | 2026-12-05 17:30 | 4 cervecerías por zona en Buenos Aires | Lista por zona con una cervecería de cada una, en el turno de las 17:30 | 12 | 0 / 0 / 0 | 0.0 % | – | – | – |
-| 2026-12-05 15:30 | Hoy sábado 5/12: 3 planes para esta tarde | Carrusel de agenda del día con la hora en cada placa, a las 15:30 | – | – | – | 324 | 6 / 0 / 0 | 1.9 % |
+| 2026-12-05 15:30 | Hoy sábado 5/12: 3 planes para esta tarde | Carrusel de agenda del día con la hora en cada placa, a las 15:30 | – | – | – | – | – | – |
 | 2026-12-05 12:30 | ¿Bodegón o parrilla? | Versus de categorías (bodegón o parrilla) con pregunta de almuerzo, a las 12:30 | – | – | – | – | – | – |
 | 2026-12-05 10:30 | Guardalo: 3 mercados para esta mañana de sábado | Carrusel de 5 placas con un dato para decidir (qué hay y cuándo conviene ir) en TikTok, a las 10:30 | – | – | – | – | – | – |
 | 2026-12-05 08:00 | 4 cafés notables para el desayuno de este sábado | Gancho por situación ("Desayuno de sábado") con cuatro cafés notables, uno por placa, en el turno de las 08:00 | – | – | – | – | – | – |
