@@ -57,6 +57,9 @@ Siempre en las 4 redes (y en Threads como texto con link, automático desde la m
   Después de escribir la cola: `node scripts/social/validate.mjs <fecha> --armonizar` y `node scripts/social/render.mjs <stem>`
   (dibuja placas y la portada oficial `portada.jpg`, que va como cover del reel, primer cuadro del video y miniatura
   de YouTube). Guía: `docs/IDENTIDAD_PERFILES_REDES.md`.
+- **Reemplazo en el mismo horario** (dueño, 07/12/2026): si una pieza no llega a la regla de 4 h, el robot pone en su
+  lugar una del banco `content/social/reserva/` a la misma hora (playbook §17). Mantené **4 o más reservas** atemporales
+  de formatos distintos (foto exacta, sin "hoy/mañana" ni eventos); si el robot avisó que quedan menos, escribí más.
 - **Subtítulos ALWAYS ON** (dueño, 07/12/2026): abajo, encima de la franja de botones; llevan la puntuación de
   `voz.bloques` (escribila bien) y no cortan en "el/de/y"; en el cierre no hay subtítulos. Playbook §16.
 - **Voz y pantalla dicen lo mismo** (dueño, 07/12/2026): `evitar` = qué esquivar ("Ir sin reserva"), nunca un consejo

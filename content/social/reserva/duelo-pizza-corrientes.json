@@ -1,0 +1,112 @@
+{
+  "reserva": "Duelo atemporal de pizzerías clásicas del centro. Sin fechas ni eventos: sirve en cualquier turno.",
+  "pillar": "¿Esto o esto?",
+  "estilo": "naranja",
+  "link": "https://www.chehagamos.com/lugares/tipo/pizzerias",
+  "formatoEditorial": "duelo",
+  "motor": {
+    "modo": "explotacion"
+  },
+  "sources": [
+    "src/places/places.ts#guerrin",
+    "src/places/details.ts#guerrin",
+    "src/places/places.ts#el-cuartito",
+    "src/places/details.ts#el-cuartito"
+  ],
+  "slides": [
+    {
+      "kind": "cover",
+      "title": "¿Güerrín o El Cuartito?",
+      "subtitle": "Dos clásicos de la pizza porteña",
+      "photo": "/lugares/guerrin.webp",
+      "credit": "Foto: Horacio Cambeiro / Wikimedia Commons (CC BY-SA 4.0)"
+    },
+    {
+      "kind": "closing",
+      "title": "Comentá tu elegida",
+      "subtitle": "Todas las pizzerías en chehagamos.com"
+    }
+  ],
+  "remotion": {
+    "plantilla": "versus",
+    "formato": "duelo",
+    "look": {
+      "paleta": "naranja",
+      "titulo": "sticker",
+      "transicion": "zoom"
+    },
+    "gancho": {
+      "etiqueta": "Pizza porteña",
+      "lineas": [
+        "¿Güerrín",
+        "o El Cuartito?"
+      ],
+      "remate": []
+    },
+    "paradas": [
+      {
+        "antes": "Frente a los teatros de Corrientes:",
+        "nombre": "Güerrín",
+        "barrio": "San Nicolás",
+        "lugar": "guerrin",
+        "fotos": [
+          {
+            "id": "guerrin",
+            "foco": "50% 50%"
+          }
+        ]
+      },
+      {
+        "antes": "Mesas compartidas y barra:",
+        "nombre": "El Cuartito",
+        "barrio": "Retiro",
+        "lugar": "el-cuartito",
+        "fotos": [
+          {
+            "id": "el-cuartito",
+            "foco": "50% 50%"
+          }
+        ]
+      }
+    ],
+    "duelo": {
+      "pregunta": "¿A o B?"
+    },
+    "cierre": {
+      "lineas": [
+        "Comentá",
+        "tu elegida"
+      ],
+      "sitio": "chehagamos.com"
+    }
+  },
+  "instagram": {
+    "format": "reel",
+    "caption": "¿Güerrín o El Cuartito? Dos clásicos de la pizza porteña en el centro.\n\nA) Güerrín: frente a los teatros de Corrientes, porción de muzzarella de parado en la barra\nB) El Cuartito: el mismo local de Talcahuano, mesas compartidas y fugazzeta con fainá\n\nComentá A o B.\n\nTodas las pizzerías en chehagamos.com (link en la bio).\n\n#buenosaires #pizza #pizzaporteña #quehacerenbuenosaires",
+    "alt": [
+      "Fachada de la pizzería Güerrín sobre la avenida Corrientes, con el título: ¿Güerrín o El Cuartito?",
+      "Cierre: comentá tu elegida. Todas las pizzerías en chehagamos.com."
+    ]
+  },
+  "tiktok": {
+    "format": "video",
+    "title": "¿Güerrín o El Cuartito? Pizza porteña en Buenos Aires",
+    "caption": "¿A (Güerrín) o B (El Cuartito)? Dos clásicos de la pizza porteña en el centro de Buenos Aires. Comentá una letra. Más en chehagamos.com #buenosaires #pizza #pizzaporteña"
+  },
+  "youtube": {
+    "title": "¿Güerrín o El Cuartito? Pizza porteña en Buenos Aires #Shorts",
+    "description": "Dos clásicos de la pizza porteña: Güerrín, frente a los teatros de la avenida Corrientes, y El Cuartito, en su mismo local de Talcahuano. ¿Cuál elegís? Todas las pizzerías: https://www.chehagamos.com/lugares/tipo/pizzerias\n\n#buenosaires #pizza"
+  },
+  "facebook": {
+    "text": "¿Güerrín o El Cuartito?\n\nA) Güerrín: frente a los teatros de Corrientes, porción de muzzarella de parado en la barra\nB) El Cuartito: el mismo local de Talcahuano, mesas compartidas y fugazzeta con fainá\n\nComentá A o B. Todas las pizzerías: https://www.chehagamos.com/lugares/tipo/pizzerias"
+  },
+  "voz": {
+    "duo": true,
+    "bloques": [
+      "¿Otra vez pizza de delivery? Cortá la rutina con un clásico.",
+      "*Güerrín*: frente a los teatros, se come de parado.",
+      "*El Cuartito* sigue en su local de Talcahuano.",
+      "¿Cuál es la tuya? Comentá A o B."
+    ]
+  }
+}

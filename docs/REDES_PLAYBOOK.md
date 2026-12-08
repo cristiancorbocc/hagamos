@@ -243,3 +243,20 @@ Detalle completo en `docs/IDENTIDAD_PERFILES_REDES.md`. Lo mínimo para producir
   4. **Coherencia:** lo que se ve dice lo mismo que la voz (§14): sin "Evitá" tachado con voz y "evitar" nunca es un
      consejo.
 - Para el guionista: escribí `voz.bloques` con puntuación real (comas, dos puntos, ¿? ¡!), porque es la que se lee.
+
+## 17. Reemplazo en el mismo horario y banco de reserva (07/12/2026, dueño)
+
+- Dueño: "Cuando algo está mal planificado, hay que reemplazarlo con otro contenido. Siempre hay que mantener la hora
+  de publicación." Ningún turno queda vacío por una pieza que no llega.
+- `scripts/social/reemplazo.mjs` corre al arrancar cada turno (`redes.yml`, paso "Reemplazar piezas que no llegan"):
+  para cada pieza de HOY que no salió, simula la regla de 4 h a la hora de su turno. Si no llega, toma la primera
+  reserva de `content/social/reserva/` que pasa `validatePost` en ese turno (contexto calendario recalculado, rotación de
+  formatos, fotos sin repetir en 45 días, voz), la escribe en la cola con **la misma fecha y hora**, guarda la original
+  en `content/social/reemplazadas/<stem>.json` (con el motivo) y anota el uso en `reserva/usadas.json` (una reserva no
+  vuelve antes de 45 días). Después `render.mjs` dibuja sus placas y el video sale en el mismo turno.
+- **Banco de reserva:** piezas atemporales (lugares con foto exacta, sin "hoy", "mañana", días ni eventos), con todo
+  lo de una pieza de la cola menos `date`/`publishAt`/`contexto` y un campo `"reserva"` (para qué sirve). Mínimo 4
+  disponibles y de formatos distintos (si la anterior es un duelo, un duelo no entra); por debajo, el robot avisa.
+  Probalas con `node scripts/social/reemplazo.mjs <fecha> --prueba`.
+- Hueco conocido: en feriados (24, 25 y 31/12, 1/1) los bares y pizzerías del banco no tienen apertura confirmada y no
+  validan; hace falta una reserva al aire libre o con `"abreFeriado": "<url>"` en cada parada.

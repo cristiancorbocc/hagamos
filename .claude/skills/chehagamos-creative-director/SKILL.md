@@ -144,6 +144,9 @@ Arranque (06/12): ALWAYS_ON `duelo`, `mapa-barrio`, `micro-itinerario`; TESTING 
   escena cambia cuando termina la pausa de la voz anterior y la placa final entra con el cierre.
 - Portada del video (0–3 s): desde el 08/12 `gancho.etiqueta` es el golpe (gigante, desde el cuadro 0); la promesa la
   dice la voz y la muestra el karaoke. La portada oficial de la grilla (`portada.jpg`) sigue con barrio · momento.
+- **Reemplazo en el mismo horario** (dueño, 07/12/2026): la hora de publicación no se pierde nunca; una pieza que no
+  llega a la regla de 4 h se cambia por una del banco `content/social/reserva/` (≥4, atemporales, formatos distintos).
+  Playbook §17.
 - **Subtítulos ALWAYS ON** (dueño, 07/12/2026): abajo, con la puntuación del guion y renglones que no cortan en
   artículos ni preposiciones; la pantalla nunca contradice a la voz (sin "Evitá" tachado con voz). Playbook §14 y §16.
 - **Quién habla** (dueño, 07/12/2026: "Siempre Elena primero 70%, luego 30% rotando con otras voces. Vayamos viendo

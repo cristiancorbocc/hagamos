@@ -1,5 +1,12 @@
 # DECISIONS — MVP local HAGAMOS (2026-11-10)
 
+## Redes: reemplazo en el mismo horario (07/12/2026, dueño)
+
+- "Cuando algo está mal planificado, hay que reemplazarlo con otro contenido. Siempre hay que mantener la hora de
+  publicación." Un turno nunca queda vacío: si la pieza no llega a la regla de 4 h, entra una pieza atemporal del banco
+  `content/social/reserva/` (validada para ese turno, sin repetir en 45 días) a la misma hora. La original se guarda en
+  `content/social/reemplazadas/`. Detalle en `docs/REDES_PLAYBOOK.md` §17.
+
 ## Patrón único de filtros y medición (07/12/2026, dueño: "Sí, avanzá")
 
 - Analytics (30 días al 07/12): 412 personas; filtros de la agenda usados 2 veces; la gente llega por Google a páginas

@@ -30,47 +30,26 @@ Horas de Buenos Aires (UTC−3).
 
 ## Cambios recientes (lo último arriba)
 
-- 07/12 noche: **no salió nada de 17:30 a 20:30** → la regla de 4 h frenó 3 piezas: 2 mal planificadas (shows que
-  empezaban antes o al rato del turno) y 1 por error de la regla ("Mañana también es feriado" juzgada con la función de
-  hoy). Arreglado: se juzga el día del plan y las muestras abiertas hasta su cierre; la de 22:00 sale. La validación
-  ya frena desde el 08/12 las piezas que no llegan. **Subtítulos ALWAYS ON:** abajo, con la puntuación del guion y sin
-  cortar en "el/de/y" (playbook §16).
+- 07/12 noche (dueño: "si algo está mal planificado, reemplazalo; siempre mantener la hora"): **reemplazo en el
+  mismo horario** (`reemplazo.mjs` en cada turno de `redes.yml`): la pieza que no llega a la regla de 4 h se cambia por
+  una del banco `content/social/reserva/` (4 reservas: 3 duelos y 1 anti-plan), la original queda en
+  `content/social/reemplazadas/`. **Pendiente:** una reserva que valide en feriados (24, 25, 31/12 y 1/1).
 
-- 07/12 noche (dueño: la voz tiene que decir lo mismo que la pantalla): fuera el "Evitá" tachado en videos con voz;
-  `evitar` con consejo se frena; el carrusel que sale como video en TikTok lleva voz y cada placa dura su bloque. After
-  office del 09/12 con voz. Piso de bitrate 200 kb/s.
-
-- 07/12 noche: Chatterbox probado en la pieza de las 08:00 del 08/12 → al dueño **no le gustó**; con Elena sí. Decisión:
-  **Elena en el 70 % de las piezas, el 30 % rota** entre Tomás, Chatterbox y Chatterbox con timbre de Elena, y se
-  mide (`voces` en `voz_registro.json`, sello `vozLocutor`). `voces.yml` genera solo las piezas de Chatterbox.
-
+- 07/12 noche: la regla de 4 h frenó 17:30 a 20:30 (2 piezas mal planificadas y 1 error de la regla, ya arreglado:
+  se juzga el día del plan y las muestras hasta su cierre). **Subtítulos ALWAYS ON** abajo y bien puntuados (§16);
+  voz y pantalla dicen lo mismo (sin "Evitá" tachado con voz). Chatterbox no le gustó al dueño: **Elena 70 %**, el
+  30 % rota y se mide (`voces` en `voz_registro.json`).
 - 07/12 (dueño: galería aprobada, "considerá referencias en caso de ser necesario"): **galería de 3 fotos en la ficha
   de cada lugar** (`PlaceGallery.tsx`): 156 fotos exactas nuevas de Commons en 85 fichas, todas miradas
   (`place-photos.mjs --galeria` → `src/places/gallery.ts`); el resto, referencias con "Foto ilustrativa" sin repetir.
 - 07/12 (dueño: "Avanzá con todo" / "Sí, avanzá"): **tandas 1 a 10 de UI** (detalle en `DECISIONS.md`): mapa nuevo, búsqueda con intención,
   destacado y "Últimos días", galería a pantalla completa y **patrón único de filtros** (`FiltrosPanel`: agenda, lugares
   y mapa; a la vista solo lo más usado, el resto en "Filtros · n") con evento `filtro` igual en las 4 páginas.
-- 07/12 (dueño: benchmark de reels, "¿por qué no salió ningún contenido así?", "YouTube tiene que tener contexto"):
-  **voz con golpe + promesa y dúo** (golpe de 2 a 5 palabras, solo y gigante desde el cuadro 0; `voz.duo`); **ningún
-  video sin voz** desde el 08/12 (hasta el 07/12 ninguno la llevaba). **Videos que se rearman** si la pieza cambia
-  (huella `guion`) y `publish.mjs` espera el tamaño nuevo. Desde las 15:30 del 07/12 los videos salen con el estándar
-  nuevo. **YouTube sube la pieza del día** en 5 turnos (`YT_TURNOS`), nunca la de ayer (antes: top 5 de ayer con
-  "el próximo finde" viejo). Hoy ya iban 4 de 5 subidas: queda 1 (20:30). Detalle: `DECISIONS.md`, playbook §12.
-- 07/12 (dueño: "avancemos con Pinterest… probemos reel de prueba… aprobados todos los planes… responder en todas
-  las redes"): **Pinterest** listo y apagado hasta tener claves (`pinterest.mjs`, 4 pines 2:3 por día de lugares y
-  guías, tableros por tema, UTM; `pinterest-auth.mjs` para el dueño). **Reels de prueba** en Instagram: 1 por día (el
-  de exploración sin fecha), comparación en `content/social/reels-prueba.md`. **Respuestas** también en Facebook,
-  YouTube y Threads (antes solo Instagram; Threads baja sus comentarios a `datos/threads.json`). Plan de vistas
-  aprobado y pasado al SMM y al director creativo.
-- 07/12 (dueño): **plan de vistas por red** en `docs/PLAN_VISTAS_REDES.md` (reglas comunes, una sección por red,
-  Pinterest como red nueva gratis y cuándo usar reels de prueba: hoy no, desde ~1.000 seguidores). **X descartada**
-  (dueño: "olvidate de Twitter"; su API cobra cada post): `scripts/social/x.mjs` queda en el repo, apagado sin claves.
-- 07/12 (dueño): **monetización**. Principio cambiado: sin publicidad de terceros, pero afiliados y patrocinios
-  sí, siempre marcados (`docs/PRINCIPIOS.md`, `DECISIONS.md`). Programas investigados en `docs/AFILIADOS.md`
-  (Civitatis, GetYourGuide, Viator, Booking, Mercado Libre). Nueva **/contacto** con el email existente y "Contacto"
-  en el pie. Gmail de chehagamos@gmail.com conectado (solo lectura de hecho: nada se responde ni se manda sin OK
-  del dueño); base de **contactos comerciales** en una planilla privada de Drive (carpeta del proyecto, nunca en el
-  repo). Primera pasada 07/12: 18 hilos, 0 comerciales. Pendiente del dueño: alta en los programas de afiliados.
+- 07/12 (resto; detalle en `DECISIONS.md`): voz con golpe + promesa y dúo, ningún video sin voz desde el 08/12,
+  YouTube sube la pieza del día (5 turnos); Pinterest listo y apagado hasta tener claves; reels de prueba en Instagram
+  (1 por día); respuestas en Facebook, YouTube y Threads; plan de vistas por red (`docs/PLAN_VISTAS_REDES.md`); X
+  descartada; monetización con afiliados y patrocinios marcados (`docs/AFILIADOS.md`), /contacto y base privada de
+  contactos comerciales en Drive. Pendiente del dueño: alta en los programas de afiliados.
 
 - **07/12/2026 · Mejora diaria:** revisión rotativa lote 1 (10 lugares con fuente oficial y `verified` 07/12); +8 lugares verificados (bares ocultos de Palermo y Núñez, vermutería de Villa del Parque, bodegón Los Bohemios): 275 lugares; 3 propuestas nuevas (#10 a #12) esperan "Aprobado". Pendiente: blog (guías de Navidad/Año Nuevo, prioridades #4 y #5), fotos de los 8 nuevos (hoy con placa), UX del día. Próximo paso: lote 2 de la revisión y más lugares con fuente (experiencias como paintball sin fuente reciente).
 

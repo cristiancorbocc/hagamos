@@ -1,0 +1,112 @@
+{
+  "reserva": "Duelo atemporal de fugazzetas de barrio. Sin fechas ni eventos: sirve en cualquier turno.",
+  "pillar": "¿Esto o esto?",
+  "estilo": "naranja",
+  "link": "https://www.chehagamos.com/lugares/tipo/pizzerias",
+  "formatoEditorial": "duelo",
+  "motor": {
+    "modo": "explotacion"
+  },
+  "sources": [
+    "src/places/places.ts#banchero",
+    "src/places/details.ts#banchero",
+    "src/places/places.ts#el-imperio",
+    "src/places/details.ts#el-imperio"
+  ],
+  "slides": [
+    {
+      "kind": "cover",
+      "title": "¿Banchero o El Imperio?",
+      "subtitle": "Dos fugazzetas de barrio",
+      "photo": "/lugares/banchero.webp",
+      "credit": "Foto: Tam Barnix / Wikimedia Commons (CC BY-SA 4.0)"
+    },
+    {
+      "kind": "closing",
+      "title": "Comentá tu elegida",
+      "subtitle": "Todas las pizzerías en chehagamos.com"
+    }
+  ],
+  "remotion": {
+    "plantilla": "versus",
+    "formato": "duelo",
+    "look": {
+      "paleta": "naranja",
+      "titulo": "bloque",
+      "transicion": "flash"
+    },
+    "gancho": {
+      "etiqueta": "Fugazzeta",
+      "lineas": [
+        "¿Banchero",
+        "o El Imperio?"
+      ],
+      "remate": []
+    },
+    "paradas": [
+      {
+        "antes": "La misma esquina desde 1932:",
+        "nombre": "Banchero",
+        "barrio": "La Boca",
+        "lugar": "banchero",
+        "fotos": [
+          {
+            "id": "banchero",
+            "foco": "50% 50%"
+          }
+        ]
+      },
+      {
+        "antes": "Frente a la estación Lacroze:",
+        "nombre": "El Imperio",
+        "barrio": "Chacarita",
+        "lugar": "el-imperio",
+        "fotos": [
+          {
+            "id": "el-imperio",
+            "foco": "50% 50%"
+          }
+        ]
+      }
+    ],
+    "duelo": {
+      "pregunta": "¿A o B?"
+    },
+    "cierre": {
+      "lineas": [
+        "Comentá",
+        "tu elegida"
+      ],
+      "sitio": "chehagamos.com"
+    }
+  },
+  "instagram": {
+    "format": "reel",
+    "caption": "¿Banchero o El Imperio? Dos fugazzetas de barrio.\n\nA) Banchero (La Boca): la familia abrió en 1932 en la esquina de Almirante Brown y Suárez, que sigue funcionando\nB) El Imperio (Chacarita): frente al cementerio y la estación Lacroze, fugazzeta con mucha muzzarella y un toque de provenzal\n\nComentá A o B.\n\nTodas las pizzerías en chehagamos.com (link en la bio).\n\n#buenosaires #pizza #fugazzeta #quehacerenbuenosaires",
+    "alt": [
+      "Fachada de la pizzería Banchero en La Boca, con el título: ¿Banchero o El Imperio?",
+      "Cierre: comentá tu elegida. Todas las pizzerías en chehagamos.com."
+    ]
+  },
+  "tiktok": {
+    "format": "video",
+    "title": "¿Banchero o El Imperio? Fugazzeta en Buenos Aires",
+    "caption": "¿A (Banchero, La Boca) o B (El Imperio, Chacarita)? Dos fugazzetas de barrio. Comentá una letra. Más en chehagamos.com #buenosaires #pizza #fugazzeta"
+  },
+  "youtube": {
+    "title": "¿Banchero o El Imperio? Fugazzeta en Buenos Aires #Shorts",
+    "description": "Dos fugazzetas de barrio: Banchero, en la esquina de La Boca donde la familia abrió en 1932, y El Imperio, frente a la estación Federico Lacroze en Chacarita, con mucha muzzarella y un toque de provenzal. Todas: https://www.chehagamos.com/lugares/tipo/pizzerias\n\n#buenosaires #fugazzeta"
+  },
+  "facebook": {
+    "text": "¿Banchero o El Imperio?\n\nA) Banchero (La Boca): la misma esquina desde 1932\nB) El Imperio (Chacarita): frente a la estación Lacroze, fugazzeta con un toque de provenzal\n\nComentá A o B. Todas las pizzerías: https://www.chehagamos.com/lugares/tipo/pizzerias"
+  },
+  "voz": {
+    "duo": true,
+    "bloques": [
+      "¿Otra vez la misma pizzería? Mirá estas dos fugazzetas.",
+      "*Banchero* sigue en su esquina de La Boca desde 1932.",
+      "*El Imperio* le pone un toque de provenzal, frente a Lacroze.",
+      "¿Cuál es la tuya? Comentá A o B."
+    ]
+  }
+}

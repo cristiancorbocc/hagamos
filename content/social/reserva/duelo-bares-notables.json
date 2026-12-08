@@ -1,0 +1,112 @@
+{
+  "reserva": "Duelo atemporal de bares notables de barrio. Sin fechas ni eventos: sirve en cualquier turno.",
+  "pillar": "¿Esto o esto?",
+  "estilo": "naranja",
+  "link": "https://www.chehagamos.com/lugares/tipo/bares-notables",
+  "formatoEditorial": "duelo",
+  "motor": {
+    "modo": "explotacion"
+  },
+  "sources": [
+    "src/places/places.ts#cafe-de-garcia",
+    "src/places/details.ts#cafe-de-garcia",
+    "src/places/places.ts#el-banderin",
+    "src/places/details.ts#el-banderin"
+  ],
+  "slides": [
+    {
+      "kind": "cover",
+      "title": "¿Café de García o El Banderín?",
+      "subtitle": "Dos bares notables de barrio",
+      "photo": "/lugares/cafe-de-garcia.webp",
+      "credit": "Foto: Roberto Fiadone / Wikimedia Commons (CC BY-SA 4.0)"
+    },
+    {
+      "kind": "closing",
+      "title": "Comentá tu elegido",
+      "subtitle": "Todos los bares notables en chehagamos.com"
+    }
+  ],
+  "remotion": {
+    "plantilla": "versus",
+    "formato": "duelo",
+    "look": {
+      "paleta": "sol",
+      "titulo": "sticker",
+      "transicion": "zoom"
+    },
+    "gancho": {
+      "etiqueta": "Bares notables",
+      "lineas": [
+        "¿Café de García",
+        "o El Banderín?"
+      ],
+      "remate": []
+    },
+    "paradas": [
+      {
+        "antes": "Billar y una picada de leyenda:",
+        "nombre": "Café de García",
+        "barrio": "Villa Devoto",
+        "lugar": "cafe-de-garcia",
+        "fotos": [
+          {
+            "id": "cafe-de-garcia",
+            "foco": "50% 50%"
+          }
+        ]
+      },
+      {
+        "antes": "Cientos de banderines de fútbol:",
+        "nombre": "El Banderín",
+        "barrio": "Almagro",
+        "lugar": "el-banderin",
+        "fotos": [
+          {
+            "id": "el-banderin",
+            "foco": "50% 50%"
+          }
+        ]
+      }
+    ],
+    "duelo": {
+      "pregunta": "¿A o B?"
+    },
+    "cierre": {
+      "lineas": [
+        "Comentá",
+        "tu elegido"
+      ],
+      "sitio": "chehagamos.com"
+    }
+  },
+  "instagram": {
+    "format": "reel",
+    "caption": "¿Café de García o El Banderín? Dos bares notables de barrio, lejos del circuito de siempre.\n\nA) Café de García (Villa Devoto): de 1927, con billar y una picada de decenas de platitos\nB) El Banderín (Almagro): de 1923, con cientos de banderines de clubes en las paredes\n\nComentá A o B.\n\nTodos los bares notables en chehagamos.com (link en la bio).\n\n#buenosaires #baresnotables #cafe #quehacerenbuenosaires",
+    "alt": [
+      "Esquina del Café de García en Villa Devoto, con el título: ¿Café de García o El Banderín?",
+      "Cierre: comentá tu elegido. Todos los bares notables en chehagamos.com."
+    ]
+  },
+  "tiktok": {
+    "format": "video",
+    "title": "¿Café de García o El Banderín? Bares notables de Buenos Aires",
+    "caption": "¿A (Café de García, Villa Devoto) o B (El Banderín, Almagro)? Dos bares notables de barrio. Comentá una letra. Más en chehagamos.com #buenosaires #baresnotables"
+  },
+  "youtube": {
+    "title": "¿Café de García o El Banderín? Bares notables de Buenos Aires #Shorts",
+    "description": "Dos bares notables de barrio: el Café de García, abierto en 1927 en Villa Devoto, con billar y su picada de decenas de platitos, y El Banderín, de 1923 en Almagro, con cientos de banderines de fútbol en las paredes. Todos: https://www.chehagamos.com/lugares/tipo/bares-notables\n\n#buenosaires #baresnotables"
+  },
+  "facebook": {
+    "text": "¿Café de García o El Banderín?\n\nA) Café de García (Villa Devoto): de 1927, billar y picada de decenas de platitos\nB) El Banderín (Almagro): de 1923, cientos de banderines de clubes en las paredes\n\nComentá A o B. Todos los bares notables: https://www.chehagamos.com/lugares/tipo/bares-notables"
+  },
+  "voz": {
+    "duo": true,
+    "bloques": [
+      "¿Otra vez el mismo café? Cortá la rutina con un bar notable.",
+      "*Café de García* abrió en 1927 y su picada es leyenda.",
+      "*El Banderín* tiene cientos de banderines de fútbol en las paredes.",
+      "¿Cuál es el tuyo? Comentá A o B."
+    ]
+  }
+}

@@ -1,0 +1,133 @@
+{
+  "reserva": "Anti-plan atemporal de museos de Palermo. Sin fechas ni eventos: sirve en cualquier turno.",
+  "pillar": "Plan distinto",
+  "estilo": "foto",
+  "link": "https://www.chehagamos.com/lugares/tipo/museos",
+  "barrio": "Palermo",
+  "formatoEditorial": "anti-plan",
+  "motor": {
+    "modo": "exploracion"
+  },
+  "sources": [
+    "src/places/places.ts#museo-arte-decorativo",
+    "src/places/details.ts#museo-arte-decorativo",
+    "src/places/places.ts#museo-arte-popular",
+    "src/places/details.ts#museo-arte-popular",
+    "src/places/places.ts#museo-sivori",
+    "src/places/details.ts#museo-sivori"
+  ],
+  "slides": [
+    {
+      "kind": "cover",
+      "title": "Palermo no es solo bares",
+      "subtitle": "Tres museos a pocas cuadras",
+      "photo": "/lugares/museo-arte-decorativo.webp",
+      "credit": "Foto: Laura Valerga / Wikimedia Commons (CC BY-SA 3.0)"
+    },
+    {
+      "kind": "closing",
+      "title": "Elegí dos y armá el recorrido",
+      "subtitle": "Todos los museos en chehagamos.com"
+    }
+  ],
+  "remotion": {
+    "plantilla": "lista",
+    "formato": "anti-plan",
+    "look": {
+      "paleta": "naranja",
+      "titulo": "bloque",
+      "transicion": "flash"
+    },
+    "gancho": {
+      "etiqueta": "Palermo",
+      "lineas": [
+        "Cortá la rutina:",
+        "Palermo no es",
+        "solo bares"
+      ],
+      "remate": [
+        "Tres museos",
+        "a pocas cuadras"
+      ],
+      "fotos": []
+    },
+    "paradas": [
+      {
+        "antes": "Un palacio de principios del siglo XX:",
+        "nombre": "Museo de Arte Decorativo",
+        "barrio": "Palermo",
+        "lugar": "museo-arte-decorativo",
+        "fotos": [
+          {
+            "id": "museo-arte-decorativo",
+            "foco": "50% 50%"
+          }
+        ],
+        "porque": "Salones en estilos europeos",
+        "evitar": "Pasar por la puerta y seguir de largo"
+      },
+      {
+        "antes": "Platería gaucha, mates y tejidos:",
+        "nombre": "Museo de Arte Popular",
+        "barrio": "Palermo",
+        "lugar": "museo-arte-popular",
+        "fotos": [
+          {
+            "id": "museo-arte-popular",
+            "foco": "50% 50%"
+          }
+        ],
+        "porque": "La tradición criolla en la ciudad"
+      },
+      {
+        "antes": "Arte argentino frente al Rosedal:",
+        "nombre": "Museo Sívori",
+        "barrio": "Palermo",
+        "lugar": "museo-sivori",
+        "fotos": [
+          {
+            "id": "museo-sivori",
+            "foco": "50% 50%"
+          }
+        ],
+        "porque": "Se suma a una vuelta por los lagos"
+      }
+    ],
+    "cierre": {
+      "lineas": [
+        "Mandáselo",
+        "a tu grupo"
+      ],
+      "sitio": "chehagamos.com"
+    }
+  },
+  "instagram": {
+    "format": "reel",
+    "caption": "Palermo no es solo bares. Tres museos a pocas cuadras:\n\nMuseo de Arte Decorativo: el Palacio Errázuriz, con salones en distintos estilos europeos\nMuseo de Arte Popular José Hernández: platería gaucha, mates, tejidos y cestería\nMuseo Sívori: arte argentino frente al Rosedal\n\nConfirmá días y horarios en la fuente. Guardalo y mandáselo al grupo.\n\nMás en chehagamos.com (link en la bio).\n\n#buenosaires #palermo #museos #quehacerenbuenosaires",
+    "alt": [
+      "Fachada del Museo de Arte Decorativo en el Palacio Errázuriz, con el título: Palermo no es solo bares.",
+      "Cierre: elegí dos y armá el recorrido. Todos los museos en chehagamos.com."
+    ]
+  },
+  "tiktok": {
+    "format": "video",
+    "title": "Museos en Palermo: tres a pocas cuadras",
+    "caption": "Palermo no es solo bares: Museo de Arte Decorativo, Museo de Arte Popular y Museo Sívori, a pocas cuadras. Guardalo. Más en chehagamos.com #buenosaires #palermo #museos"
+  },
+  "youtube": {
+    "title": "Palermo no es solo bares: 3 museos a pocas cuadras #Shorts",
+    "description": "Tres museos de Palermo a pocas cuadras: el Museo de Arte Decorativo en el Palacio Errázuriz, el Museo de Arte Popular José Hernández y el Museo Sívori, frente al Rosedal. Más: https://www.chehagamos.com/lugares/tipo/museos\n\n#buenosaires #palermo"
+  },
+  "facebook": {
+    "text": "Palermo no es solo bares: tres museos a pocas cuadras. El Museo de Arte Decorativo en el Palacio Errázuriz, el Museo de Arte Popular José Hernández y el Museo Sívori, frente al Rosedal. Confirmá días y horarios en la fuente. Más: https://www.chehagamos.com/lugares/tipo/museos"
+  },
+  "voz": {
+    "duo": true,
+    "bloques": [
+      "¿Palermo es solo bares? Cortá la rutina con tres museos.",
+      "El *Museo de Arte Decorativo* ocupa el Palacio Errázuriz.",
+      "El *Museo de Arte Popular* tiene platería gaucha, mates y tejidos.",
+      "Y el *Museo Sívori*, frente al Rosedal."
+    ]
+  }
+}
