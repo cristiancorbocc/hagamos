@@ -327,3 +327,21 @@ control del gancho, que exigía esas palabras, y un ejemplo del validador que se
   "sin dudas", "y lo mejor".
 
 Las reglas de variedad (§20) y vigencia (§21) también rigen desde ese turno (antes decía 10/12).
+
+## 23. Feriados: nunca un turno vacío (08/12/2026, dueño)
+
+> "El contenido tiene que estar 24 h antes de ser publicado. ¿Por qué no teníamos contenido hoy?"
+
+Qué pasó el 08/12 (feriado de la Inmaculada Concepción): la regla de 24 h nació la noche del 07/12 y la primera corrida
+(23:13) escribió 3 de 8 turnos. Las de las 06:00 y las 14:00 no completaron los 5 que faltaban, por tres reglas a la vez:
+en feriado solo valen parques, paseos y miradores; cada foto se usa una vez cada 45 días; y no van dos carruseles del mismo
+formato seguidos. La rutina abandonó esos turnos y escribió el día siguiente. Las 4 reservas eran museos, bares y
+pizzerías: ninguna validaba en feriado, así que la red de seguridad tampoco servía. Los turnos se escribieron a mano a las 14:00.
+
+Desde ahora:
+
+- la rutina usa placas con capa gráfica y formatos distintos antes que abandonar un turno (comando `social-8x4`);
+- hay 2 reservas aptas para feriado (`feriado-como-hacer-sur`, `feriado-segun-con-quien-oeste`), que validan incluso en
+  Navidad y Año Nuevo;
+- `cobertura.mjs` lista los feriados de los próximos 30 días y avisa si alguno tiene menos de 2 reservas que validan;
+- las reservas viejas no abren con muletillas (sello humano, §22).

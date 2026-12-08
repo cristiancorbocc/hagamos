@@ -37,7 +37,10 @@ Horas de Buenos Aires (UTC−3).
 - 08/12, redes (dueño): **12 formatos** (6 nuevos en prueba), tope 2 por formato por día, 6+ distintos por día y 10+
   por semana; **vigencia de 7 días** (`vigencia7.mjs`) y **sello humano** (`sello-humano.mjs`: sin muletillas,
   arranques ni cierres repetidos ni giros de IA). Rigen desde el turno del 08/12 15:30 (playbook §20 a §22). Miércoles
-  09 reescrito; hoy 08 quedaban 5 turnos sin pieza: rutina de redes corrida a mano.
+  09 reescrito.
+- 08/12, redes: el feriado dejó 5 turnos sin escribir (pocos lugares abiertos, sin fotos libres y reservas de
+  lugares cerrados). Cubiertos a mano con placas con capa gráfica; 2 reservas aptas para feriado y aviso de feriados en
+  `cobertura.mjs` (playbook §23).
 - 08/12: **Firecrawl a v2** (aviso por mail: v1 se apaga el 10/12/2026 15:00 UTC con HTTP 410). `scripts/firecrawl-scrape.mjs` usa `/v2/scrape` con `maxAge: 0` (v2 trae caché de 2 días prendida; el curador necesita la página de hoy) y explica un 410. Probado en vivo con la clave: ok.
 - 08/12: **River Plate** (pedido del dueño, hincha): guía `/blog/visitar-river-plate-museo-y-monumental` (museo, tour, Bodegón 1901, cómo llegar, cerca), lugares `estadio-monumental-river` (foto real + galería) y `bodegon-1901`, recorrido `/recorridos/river-plate-y-nunez`, y River mencionado junto a Boca en "3 days" y "barrios para turistas". Tarde: River **el doble que Boca** (guía en inglés `/blog/river-plate-stadium-tour-and-museum`, River en lluvia ES/EN, con chicos, tabla de barrios y portada en inglés; test `river.test.ts`).
 
@@ -82,7 +85,7 @@ Horas de Buenos Aires (UTC−3).
 
 - 👤 Gastronomía: el dueño eligió 4,0★/100 puntuaciones/2 años (08/12; reemplaza el 4,3★/500/10 años de la sesión de River). Falta crear la clave de Places API (Google Cloud, cuota 30/día, alerta de presupuesto) como secreto `GOOGLE_PLACES_API_KEY`; sin ella el robot de las 05:00 no consulta.
 
-- Mediados de diciembre: reservas de redes para feriados (24, 25 y 31/12, 1/1) con `abreFeriado` de fuentes publicadas.
+- Feriados de redes: 25/12 y 1/1 ya tienen 2 reservas al aire libre; sumar más (y con `abreFeriado`) antes del 20/12.
 - Analytics: 9 dimensiones de evento dadas de alta por el dueño el 07/12 (`content_type`, `when`, `momento`, `where`,
   `tipo`, `free`, `abierto`, `item_id`, `label`). Revisar el evento `filtro` y el embudo (entra → `select_content` →
   Cómo llegar/entradas/WhatsApp) el 28/12 y decidir qué queda a la vista.

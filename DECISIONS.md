@@ -41,6 +41,14 @@
 - `ga-report.mjs` y la meta cuentan solo `www.chehagamos.com` sin pantallas ni ciudades de robots; `bruto28` queda
   para comparar y `engagedSessions` es el número principal.
 
+## Redes: nunca un turno vacío en feriado (08/12/2026, dueño)
+
+- Pedido: "el contenido tiene que estar 24 h antes, ¿por qué no teníamos contenido hoy?".
+- Causa: el feriado dejó pocos lugares válidos, la regla de fotos de 45 días los achicó más y la rutina abandonó los
+  turnos. Las reservas tampoco servían en feriado.
+- Decisión: placas con capa gráfica antes que abandonar; 2 reservas aptas para feriado; `cobertura.mjs` avisa feriados
+  con menos de 2 reservas que validan.
+
 ## Redes: sello humano y reglas desde la próxima publicación (08/12/2026, dueño)
 
 - Pedido: "¿a partir de qué publicación?… no quiero que sea repetitivo y que no quede en evidencia que es una IA".
