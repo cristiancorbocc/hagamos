@@ -16,6 +16,8 @@ sube arriba de todo lo que necesita al dueño (las líneas con 👤).
 | 06:00 | Robot guardián | GitHub Actions (`guardian.yml`) | Recorre todo www.chehagamos.com: páginas, links, imágenes, fuentes | `content/guardian/latest.json` y `reporte.md` |
 | 06:30 | Agente guardián (`guardian-sitio`) | Nube | Arregla lo que encontró el robot y hace un control por día | `content/guardian/bitacora.md` |
 | 07:15 | Guardián de UX/UI (`guardian-ux`) | Nube | Lee la revisión visual y los flujos de UX del robot de las 06:00, revisa a fondo una superficie por día (celular y compu, claro y oscuro), puntúa /20 y arregla hasta 3 cosas con test (ver `docs/UX_UI.md`) | `content/ux/bitacora.md` |
+| 08:30 | Contactos comerciales | Tarea **local** de la app de escritorio (`che-hagamos-contactos-comerciales`) | Lee el Gmail del proyecto (solo lectura) y suma los contactos comerciales nuevos a la planilla privada de Drive | Planilla "Che, hagamos — Contactos comerciales" (Drive del dueño) |
+| 09:00 | Propuestas de difusión | Tarea **local** de la app de escritorio (`che-hagamos-propuestas-difusion`) | Lee el Gmail del proyecto, detecta lo que la gente quiere difundir y revisa los 3 requisitos (imagen, propuesta clara, fuente pública). Si cumple, lo publica en la agenda curada y le manda al remitente el link a su actividad; si falta algo, le pide por mail foto, nombre, horario y link. Mails formales firmados por **ClaudiA** con logo (ver `docs/PROPUESTAS_DIFUSION.md`) | Agenda curada; registro privado en la carpeta de la tarea (nunca el repo) |
 | 09:00 | Mejora diaria | Nube | Lugares de todas las categorías y barrios, fotos, una mejora y el blog (con las prioridades del analista); revisa en celular y oscuro solo lo que construye (la revisión de diseño es del guardián de UX/UI) | `DECISIONS.md` |
 | 10:00 diario | Analista de SEO y GEO (`analista-seo-geo`) | Nube | Auditoría técnica (`check-seo.mjs`), Search Console, GEO; mejora y publica solo (ver `docs/SEO_GEO.md`) | `content/seo/prioridades.md`, `content/seo/auditoria.md` |
 | Lunes | Resumen semanal | GitHub Actions (`semanal.yml`) | Junta visitas, redes y lo de cada agente | `content/semanal/` + email |
@@ -66,6 +68,7 @@ Tres áreas, un responsable por tarea. Si dos agentes podrían hacer lo mismo, m
 | **Producto (web)** | Rutina "mejora diaria" | Nube, 09:00 | Lugares, fotos, UX, blog, código nuevo | Agenda y redes |
 | | `curador-agenda` | Nube, 08:00 | `content/curated-events.json` (agenda investigada) | Código |
 | | `curador-escapadas` | Nube, 12:00 | `src/escapadas/escapadas.ts` (sección Escapadas) | El resto del código |
+| | Tarea local "propuestas de difusión" | Local, 09:00 | Mails de quienes quieren difundir algo: validar, publicar en la agenda curada, pedir datos y avisar con el link | Código |
 | | `analista-seo-geo` | Nube, diario 10:00 | Prioridades, auditoría técnica, títulos/descripciones, enlaces internos y huérfanas de páginas existentes | Páginas nuevas (las hace la mejora diaria) |
 | | Robots de GitHub | Actions | Agenda importada y Quality Gate (diario 03:30), analytics, avisos a buscadores, resumen semanal | — |
 | **Seguridad y salud** | `guardian-sitio` (+ robot de las 06:00) | Nube, 06:30 | Lo roto en producción **y la seguridad** (control previo, cabeceras, dependencias, secretos) | Funciones nuevas |
@@ -105,6 +108,10 @@ que sirve a los demás.
 
 ## Cómo apagar o pausar un agente
 
+- Tareas locales (contactos comerciales, propuestas de difusión): app de escritorio de Claude → **Programadas** → la
+  tarea → apagar. Corren solo con la compu prendida y la app abierta; si la app estaba cerrada a la hora, corren al
+  abrirla. Para que no se frenen a pedir permisos: abrir la tarea y apretar **Ejecutar ahora** una vez para aprobar
+  Gmail, la búsqueda web y git.
 - Rutinas en la nube: https://claude.ai/code/routines → la rutina → desactivar.
 - Robots de GitHub: GitHub → Actions → el workflow → "Disable workflow".
 

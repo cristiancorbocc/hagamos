@@ -4,6 +4,17 @@ Dueño, 08/12/2026: "todos los días a la mañana, tipo 9, leé los mails que ll
 difundir la gente en el sitio". La rutina es la tarea local `che-hagamos-propuestas-difusion` (09:00 ART, Gmail de
 chehagamos@gmail.com). Los datos de contacto nunca entran al repo: el registro vive en la carpeta de la tarea.
 
+## Cómo corre (automatizado desde el 08/12/2026)
+- **Todo el circuito es automático:** leer, clasificar, validar, publicar en la agenda (worktree propio + check +
+  push), pedir lo que falta por mail, avisar con el link y corregir si el remitente marca un error. Nadie aprueba.
+- **Dónde:** tarea programada **local** de la app de escritorio de Claude (no en la nube: las rutinas de la nube no
+  llegan a Gmail). Prompt y firma en `C:\Users\ACER\.claude\scheduled-tasks\che-hagamos-propuestas-difusion\`
+  (`SKILL.md`, `firma-logo.png`, `registro.md`).
+- **Límites:** corre solo con la compu prendida y la app abierta (si estaba cerrada, corre al abrirla). La primera
+  vez conviene **Ejecutar ahora** desde Programadas para aprobar Gmail, la búsqueda web y git; si no, puede frenarse a
+  pedir permiso. Máximo 10 mails por corrida.
+- **Qué ve el dueño:** el informe de cada corrida en Programadas (publicadas, pedidos enviados, sospechosos).
+
 ## Qué es una propuesta de difusión
 Alguien (sala, galería, productora, prensa, artista, organizador) manda un evento, muestra, feria o actividad y pide
 que lo publiquemos ("agradecemos su difusión", "para la agenda", gacetillas de prensa, mails en copia oculta).
