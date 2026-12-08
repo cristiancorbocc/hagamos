@@ -274,3 +274,14 @@ Detalle completo en `docs/IDENTIDAD_PERFILES_REDES.md`. Lo mínimo para producir
   contra 122 de las listas de Remotion; título con número + categoría 443 contra 178; con momento 387 contra 180.
 - La rutina aplica esas reglas en `youtube.title`, duración y render (`/social-8x4`); cuando cambien los números,
   cambian las reglas. Muestra chica: pista, no ley.
+
+## 19. Todo con 24 h de anticipación (07/12/2026, dueño)
+
+- "Al menos tenemos que tener todo el contenido a publicar 24 hs antes." La rutina de redes ya no escribe el día de
+  hoy: corre a las 06:00 y a las 14:00 de Buenos Aires y deja **completo el día de mañana** (todos los turnos de
+  `slotsFor`). La de las 14:00 solo completa lo que falte. Nunca pisa una pieza de la cola ni una ya publicada.
+- `scripts/social/cobertura.mjs` revisa en cada turno (paso "Tablero de resultados") que cada turno de las próximas
+  24 h tenga pieza y valide; lo que falta queda en `content/social/cobertura.md` y como aviso en Actions, y es lo
+  primero que escribe la rutina (`--horas 48` mira hoy y mañana).
+- El reemplazo del §17 sigue como red de seguridad para lo que cambia el mismo día (lluvia, cierre, evento caído).
+

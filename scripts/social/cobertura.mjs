@@ -1,0 +1,75 @@
+// Cola con 24 h de anticipación (dueño, 07/12/2026: "Necesito que desarrolles el contenido con tiempo para que no haya
+// problemas. Al menos tenemos que tener todo el contenido a publicar 24 hs antes").
+//
+// En cualquier momento, cada turno de las próximas 24 h tiene que tener su pieza en content/social/cola/ y pasar
+// validatePost. Lo corre el robot en cada turno (redes.yml, aviso en Actions y content/social/cobertura.md) y la rutina
+// de redes al empezar: lo que falta es lo primero que se escribe. Si igual llega un turno sin pieza, reemplazo.mjs pone
+// una reserva a la misma hora (red de seguridad, no el plan).
+//
+//   node scripts/social/cobertura.mjs [--horas 24] [--estricto]   → --estricto sale con error si falta algo
+import { existsSync, readFileSync, writeFileSync } from 'node:fs';
+import { SLOT_STEM, slotsFor, validatePost } from './validate.mjs';
+
+export const ANTICIPACION_HORAS = 24;
+export const REPORTE = 'content/social/cobertura.md';
+
+const BA_MS = 3 * 3600e3;
+/** Fecha y hora de Buenos Aires de un instante. */
+export const enBA = (ms) => {
+  const s = new Date(ms - BA_MS).toISOString();
+  return { fecha: s.slice(0, 10), hora: s.slice(11, 16) };
+};
+const instante = (fecha, hora) => Date.parse(`${fecha}T${hora}:00-03:00`);
+const sumarDia = (fecha, n) => new Date(Date.parse(`${fecha}T12:00:00Z`) + n * 864e5).toISOString().slice(0, 10);
+
+/** Turnos (fecha, hora, stem) que salen entre ahora y ahora + horas. */
+export function turnosEnVentana(nowMs, horas = ANTICIPACION_HORAS) {
+  const hasta = nowMs + horas * 3600e3;
+  const hoy = enBA(nowMs).fecha;
+  const out = [];
+  for (let d = 0; d <= Math.ceil(horas / 24) + 1; d++) {
+    const fecha = sumarDia(hoy, d);
+    for (const hora of slotsFor(fecha)) {
+      const t = instante(fecha, hora);
+      if (t > nowMs && t <= hasta) out.push({ fecha, hora, stem: `${fecha}${SLOT_STEM[hora] ?? ''}` });
+    }
+  }
+  return out.sort((a, b) => instante(a.fecha, a.hora) - instante(b.fecha, b.hora));
+}
+
+/** Turnos de la ventana sin pieza o con una pieza que no valida. `leer(stem)` → pieza o null. */
+export function faltantes(nowMs, { horas = ANTICIPACION_HORAS, leer, validar = validatePost } = {}) {
+  return turnosEnVentana(nowMs, horas)
+    .map((t) => {
+      const p = leer(t.stem);
+      if (!p || p.borrado) return { ...t, problema: 'sin pieza' };
+      if (p.date !== t.fecha || p.publishAt !== t.hora) return { ...t, problema: `la pieza dice ${p.date} ${p.publishAt}` };
+      const e = validar(p, { stem: t.stem });
+      return e.length ? { ...t, problema: `no valida: ${e.slice(0, 2).join(' · ')}${e.length > 2 ? ` (+${e.length - 2})` : ''}` } : null;
+    })
+    .filter(Boolean);
+}
+
+export function reporteMd(nowMs, falta, horas = ANTICIPACION_HORAS) {
+  const { fecha, hora } = enBA(nowMs);
+  const total = turnosEnVentana(nowMs, horas).length;
+  const L = [`# Cobertura de la cola (${fecha} ${hora} de Buenos Aires)`, '', `> Lo escribe \`node scripts/social/cobertura.mjs\`. Regla del dueño (07/12/2026): todo turno de las próximas ${horas} h tiene su pieza lista y validada.`, ''];
+  if (!falta.length) L.push(`OK: los ${total} turnos de las próximas ${horas} h tienen pieza y validan.`);
+  else {
+    L.push(`**Faltan ${falta.length} de ${total} turnos.** Escribilos primero, el que sale antes primero:`, '', '| Turno | Archivo | Problema |', '|---|---|---|');
+    for (const f of falta) L.push(`| ${f.fecha} ${f.hora} | cola/${f.stem}.json | ${f.problema.replace(/\|/g, '/')} |`);
+  }
+  return `${L.join('\n')}\n`;
+}
+
+if (process.argv[1]?.endsWith('cobertura.mjs')) {
+  const i = process.argv.indexOf('--horas');
+  const horas = i > 0 ? Number(process.argv[i + 1]) : ANTICIPACION_HORAS;
+  const now = Date.now();
+  const leer = (stem) => (existsSync(`content/social/cola/${stem}.json`) ? JSON.parse(readFileSync(`content/social/cola/${stem}.json`, 'utf8')) : null);
+  const falta = faltantes(now, { horas, leer });
+  writeFileSync(REPORTE, reporteMd(now, falta, horas));
+  for (const f of falta) console.log(`::warning::cola a menos de ${horas} h sin pieza lista: ${f.fecha} ${f.hora} (${f.stem}) ${f.problema}`);
+  console.log(falta.length ? `Faltan ${falta.length} turnos de las próximas ${horas} h (${REPORTE}).` : `Cola completa para las próximas ${horas} h.`);
+  if (falta.length && process.argv.includes('--estricto')) process.exit(1);
+}

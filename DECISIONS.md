@@ -1,5 +1,11 @@
 # DECISIONS — MVP local HAGAMOS (2026-11-10)
 
+## Redes: cola con 24 h de anticipación (07/12/2026, dueño)
+
+- "Al menos tenemos que tener todo el contenido a publicar 24 hs antes." La rutina de la nube pasa de escribir el
+  mismo día (06:00) a escribir el día siguiente, dos corridas (06:00 y 14:00 ART). `cobertura.mjs` controla la
+  ventana de 24 h en cada turno. El reemplazo con reservas queda solo para cambios del mismo día.
+
 ## Colecciones de Ideas: en casa y con el equipo (07/12/2026, dueño: "Sí, arrancá")
 
 - Subsecciones de Ideas, no secciones del menú: la promesa sigue siendo "qué hacer en Buenos Aires". Cada una con

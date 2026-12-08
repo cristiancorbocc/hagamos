@@ -32,6 +32,20 @@ turnos y publica lo que esté en la cola con el sello de calidad. Se arma primer
 
 Siempre en las 4 redes (y en Threads como texto con link, automático desde la misma pieza). Los cupos de abajo (carruseles, videos, palancas) se ajustan en proporción.
 
+## 1 bis. Con 24 h de anticipación (dueño, 07/12/2026: "al menos tenemos que tener todo el contenido a publicar 24 hs antes")
+
+- **Se escribe el día de MAÑANA, completo.** La rutina corre a las 06:00 y a las 14:00 de Buenos Aires y arma los
+  turnos de mañana (`slotsFor(<mañana>)`), el que sale antes primero, con push después de cada pieza. Así cada pieza
+  está lista entre 18 y 40 horas antes de salir.
+- **Primero lo que falta en las próximas 24 h:** `node scripts/social/cobertura.mjs` (también lo corre el robot en cada
+  turno y lo deja en `content/social/cobertura.md`). Si marca turnos de hoy o de mañana sin pieza o que no validan,
+  esos van antes que nada.
+- Nunca se pisa una pieza que ya está en la cola o que ya salió; la de las 14:00 solo completa lo que falta.
+- Lo que depende del momento (clima, agenda del día) se escribe igual con un día de anticipación: usá
+  `seleccionar.mjs <mañana>` y la agenda verificada de esa fecha; la regla de 4 h y el contexto calendario los simula
+  `validate.mjs` a la hora de cada turno. Si a la mañana algo cambió (se suspendió un evento), el reemplazo en el mismo
+  horario lo cubre con una reserva.
+
 ## 2. Plan del día (una pieza por turno)
 - **Si `content/social/equipo/pizarron.md` tiene un "PLAN APROBADO POR EL DUEÑO" para la fecha, manda sobre todo lo de abajo**: se respetan sus temas, turnos, formatos y links tal cual. El radar y el equipo solo eligen los lugares de cada lista, la plantilla, el look y el empaquetado.
 - **Primero LEARNINGS, radar y director creativo** (dueño, 06/12/2026; obligatorio desde el 08/12):

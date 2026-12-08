@@ -38,6 +38,8 @@ Horas de Buenos Aires (UTC−3).
   Rutina: ≥2 carruseles por día, gancho con momento concreto y 1 reel de prueba por día (van 0 de prueba y 20 normales).
   **Pendiente:** reservas para feriados (ninguna valida: museos cierran martes, 25/12 y 1/1; El Cuartito los lunes):
   buscar a mediados de diciembre los horarios de feriado publicados (`abreFeriado`).
+  **Cola con 24 h de anticipación** (dueño): la rutina corre 06:00 y 14:00 y escribe el día siguiente completo;
+  `cobertura.mjs` avisa en cada turno qué falta de las próximas 24 h (`content/social/cobertura.md`; playbook §19).
 
 - 07/12 noche: **colecciones de Ideas** (`/ideas/en-casa`: 68 ideas, 37 nuevas en `missions_casa_claude.json`, en
   su propio trozo de JS; `/ideas/equipos`: 46 ideas de team building para todo el año, con lugares verificados) y

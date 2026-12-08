@@ -181,6 +181,7 @@ jobs:
           node scripts/social/tablero.mjs
           node scripts/social/reels-prueba.mjs > /dev/null
           node scripts/social/youtube-learnings.mjs > /dev/null
+          node scripts/social/cobertura.mjs
       - name: Guardar tokens renovados
         if: always()
         env:
