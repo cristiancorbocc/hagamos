@@ -1,5 +1,14 @@
 # DECISIONS — MVP local HAGAMOS (2026-11-10)
 
+## Propuestas de difusión por mail (08/12/2026, dueño)
+- Dueño: "todos los días a la mañana, tipo 9, leé los mails… tiene que tener una imagen, una propuesta clara y un
+  lugar donde validar". Tarea local diaria `che-hagamos-propuestas-difusion`; manual en `docs/PROPUESTAS_DIFUSION.md`.
+- Sin validación pública, se pide formalmente lo que falta; validada, se publica y se manda el link. La rutina envía
+  sola ("necesito que vos envíes lo que sea necesario", tono corporativo), firma **ClaudiA** con logo.
+- Todo lo que llega por mail va **solo a la web**, nunca a redes, salvo pedido expreso del dueño (`"redes": false` +
+  validador). Confirmar sin pedir feedback; una corrección se responde "Confirmado.". La imagen del organizador se usa
+  si la manda (campo `foto`, crédito propio). La IA del sitio pasa a llamarse ClaudiA en todos los textos visibles.
+
 ## Orquestador: COO y guardián de la marca (08/12/2026, dueño)
 - Dueño: "es el Chief Operation Officer… que todo sea un relojito… y si falta algo me dice a mí, che, falta esto, y lo
   charlamos". Un agente arriba de las tres áreas (`.claude/agents/orquestador.md`, `/orquestar`), dos corridas en la
