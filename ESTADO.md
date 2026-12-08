@@ -34,6 +34,7 @@ Horas de Buenos Aires (UTC−3).
   porteño vs. turista, mito o verdad); tope de 2 por formato por día, 6+ distintos por día y 10+ por semana.
   **Vigencia de 7 días**: nada de "hoy/mañana/este finde" ni eventos que terminan antes de una semana
   (`vigencia7.mjs`). Las dos reglas corren desde las piezas del 10/12 (playbook §20 y §21).
+- 08/12: **Firecrawl a v2** (aviso por mail: v1 se apaga el 10/12/2026 15:00 UTC con HTTP 410). `scripts/firecrawl-scrape.mjs` usa `/v2/scrape` con `maxAge: 0` (v2 trae caché de 2 días prendida; el curador necesita la página de hoy) y explica un 410. Probado en vivo con la clave: ok.
 
 - 08/12 (mejora diaria): revisión rotativa lote 2 (10 lugares con `verified` 08/12), +4 bares notables con foto real (279 lugares), propuestas #13 a #15 esperando "Aprobado"; detalle en `DECISIONS.md`.
 - 08/12: **SEO/GEO de las páginas nuevas** (`/hoy/<barrio>` con la fecha en el título, `/ideas/en-casa` por público con cantidad, `/ideas/equipos` con tabla "de un vistazo") y **textos enteros en todo el sitio**: ~560 descripciones y 16 títulos cortados a mitad de palabra → corte en frase o palabra entera (`clip`, `escapadaSeoTitles`); `npm run seo` avisa los cortados. Detalle en `docs/SEO_GEO.md`.

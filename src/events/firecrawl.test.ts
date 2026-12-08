@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest';
 // @ts-expect-error módulo JS de scripts sin tipos
-import { MAX_CHARS, loadKey, pickMarkdown, scrapeBody, urlProblem } from '../../scripts/firecrawl-scrape.mjs';
+import { ENDPOINT, MAX_CHARS, loadKey, pickMarkdown, scrapeBody, urlProblem } from '../../scripts/firecrawl-scrape.mjs';
 
 describe('plan B de los curadores con Firecrawl', () => {
   it('toma la clave del entorno y, si no está, no inventa una', () => {
@@ -15,8 +15,12 @@ describe('plan B de los curadores con Firecrawl', () => {
       expect(urlProblem(u), u).not.toBe('');
   });
 
-  it('pide solo el Markdown del contenido principal', () => {
-    expect(scrapeBody('https://a.com')).toEqual({ url: 'https://a.com', formats: ['markdown'], onlyMainContent: true });
+  it('usa la API v2 (v1 se apagó el 10/12/2026)', () => {
+    expect(ENDPOINT).toBe('https://api.firecrawl.dev/v2/scrape');
+  });
+
+  it('pide solo el Markdown del contenido principal, fresco y sin caché', () => {
+    expect(scrapeBody('https://a.com')).toEqual({ url: 'https://a.com', formats: ['markdown'], onlyMainContent: true, maxAge: 0 });
     expect(scrapeBody('https://a.com', 3000).waitFor).toBe(3000);
   });
 

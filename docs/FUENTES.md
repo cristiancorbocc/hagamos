@@ -33,7 +33,7 @@ Reglas de validación (las controlan los tests):
 | Resident Advisor, Bandsintown | Música | ⛔ No | Bloquean el acceso automático. |
 
 **Páginas armadas por JavaScript (06/12/2026):** si WebFetch vuelve vacío, los curadores usan
-`node scripts/firecrawl-scrape.mjs <url>` (Firecrawl `/v1/scrape`, Markdown limpio; necesita `FIRECRAWL_API_KEY`).
+`node scripts/firecrawl-scrape.mjs <url>` (Firecrawl `/v2/scrape` sin caché, Markdown limpio; necesita `FIRECRAWL_API_KEY`).
 Sirve para renderizar, no para saltar bloqueos: lo marcado ⛔ sigue afuera, y también robots.txt, login y captcha.
 
 ## Acuerdos a pedir (los gestiona el dueño)
