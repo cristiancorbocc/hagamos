@@ -33,7 +33,11 @@ Horas de Buenos Aires (UTC−3).
 - 07/12 noche (dueño: "si algo está mal planificado, reemplazalo; siempre mantener la hora"): **reemplazo en el
   mismo horario** (`reemplazo.mjs` en cada turno de `redes.yml`): la pieza que no llega a la regla de 4 h se cambia por
   una del banco `content/social/reserva/` (4 reservas: 3 duelos y 1 anti-plan), la original queda en
-  `content/social/reemplazadas/`. **Pendiente:** una reserva que valide en feriados (24, 25, 31/12 y 1/1).
+  `content/social/reemplazadas/`. 21:05: 6 h sin publicar (17:30, 18:30 y 20:30 omitidas por la regla de 4 h antes del
+  arreglo) → la pieza de las 22:00 pasó al turno de 20:30 para salir en la próxima corrida. **Pendiente:** reservas que
+  validen en feriados: ninguna de las 4 sirve (hoy 07/12 es puente); los museos de la Ciudad cierran martes, 25/12 y
+  1/1; El Cuartito cierra los lunes; los paseos gratis ya salieron en 45 días o son postales. Buscar horarios de feriado
+  publicados (mediados de diciembre) y cargarlos como `abreFeriado`.
 
 - 07/12 noche: la regla de 4 h frenó 17:30 a 20:30 (2 piezas mal planificadas y 1 error de la regla, ya arreglado:
   se juzga el día del plan y las muestras hasta su cierre). **Subtítulos ALWAYS ON** abajo y bien puntuados (§16);
