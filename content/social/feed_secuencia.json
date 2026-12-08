@@ -238,7 +238,21 @@
    "barrio": "San Isidro",
    "serie": "finde-en-caba",
    "estado": "planificada",
-   "at": "2026-12-07T09:17:26.357Z"
+   "at": "2026-12-08T02:25:00.052Z"
+  },
+  {
+   "stem": "2026-12-08-5",
+   "date": "2026-12-08",
+   "publishAt": "10:30",
+   "familia": "B",
+   "variante": "tipo-papel",
+   "dominante": "papel",
+   "densidad": "alta",
+   "encuadre": "tipografico",
+   "barrio": "Parque Patricios",
+   "serie": "finde-en-caba",
+   "estado": "planificada",
+   "at": "2026-12-08T02:24:52.388Z"
   },
   {
    "stem": "2026-12-09-7",

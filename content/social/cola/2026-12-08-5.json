@@ -1,0 +1,146 @@
+{
+  "date": "2026-12-08",
+  "publishAt": "10:30",
+  "pillar": "Plan para hoy",
+  "estilo": "foto",
+  "link": "https://www.chehagamos.com/lugares/tipo/parques",
+  "barrio": "Parque Patricios",
+  "formatoEditorial": "mapa-barrio",
+  "motor": {
+    "modo": "explotacion"
+  },
+  "sources": [
+    "src/places/details.ts#parque-chacabuco",
+    "src/places/details.ts#parque-de-los-patricios",
+    "src/places/details.ts#parque-de-la-ciudad",
+    "src/places/details.ts#parque-de-los-ninos"
+  ],
+  "experimento": {
+    "hipotesis": "Un mapa de parques de barrio con un dato verificado por parada, publicado a media mañana del feriado, se guarda más que un parque suelto.",
+    "cambio": "Mapa-barrio de cuatro parques del sur y el oeste, con portada de pérdida (\"no te quedes en el parque de siempre\") y cierre \"guardalo\", a las 10:30"
+  },
+  "slides": [
+    {
+      "kind": "cover",
+      "title": "Cortá la rutina: 4 parques grandes para hoy",
+      "subtitle": "Sur, oeste y la costa norte"
+    },
+    {
+      "kind": "item",
+      "title": "Parque Chacabuco",
+      "lines": [
+        "Uno de los espacios verdes más grandes.",
+        "Con natatorio, anfiteatro y pista de atletismo."
+      ],
+      "grafico": true,
+      "lugar": "parque-chacabuco",
+      "barrio": "Parque Chacabuco"
+    },
+    {
+      "kind": "item",
+      "title": "Parque de los Patricios",
+      "lines": [
+        "Lo diseñó Carlos Thays en el sur.",
+        "Está rodeado por el Distrito Tecnológico."
+      ],
+      "grafico": true,
+      "lugar": "parque-de-los-patricios",
+      "barrio": "Parque Patricios"
+    },
+    {
+      "kind": "item",
+      "title": "Parque de la Ciudad",
+      "lines": [
+        "Parque enorme con la Torre Espacial.",
+        "La entrada general es gratis."
+      ],
+      "grafico": true,
+      "lugar": "parque-de-la-ciudad",
+      "barrio": "Villa Soldati",
+      "evitar": "Contar con subir a la Torre Espacial"
+    },
+    {
+      "kind": "item",
+      "title": "Parque de los Niños",
+      "lines": [
+        "Un espacio verde sobre el Río de la Plata.",
+        "Con juegos, bicisendas y mesas para picnic."
+      ],
+      "grafico": true,
+      "lugar": "parque-de-los-ninos",
+      "barrio": "Núñez"
+    },
+    {
+      "kind": "closing",
+      "title": "Guardalo para tu próxima salida",
+      "subtitle": "Todos los parques en chehagamos.com"
+    }
+  ],
+  "instagram": {
+    "format": "carousel",
+    "caption": "Cortá la rutina: 4 parques grandes para este feriado.\n\nParque Chacabuco: uno de los espacios verdes más grandes de la ciudad, con natatorio, anfiteatro y pista de atletismo\nParque de los Patricios: lo diseñó Carlos Thays, rodeado por el Distrito Tecnológico\nParque de la Ciudad (Villa Soldati): parque enorme con la Torre Espacial, que sigue cerrada mientras renuevan sus ascensores; la entrada general es gratis\nParque de los Niños (Núñez): juegos, bicisendas y mesas para picnic sobre el Río de la Plata\n\nConfirmá en la fuente qué abre hoy. Guardalo para tu próxima salida.\n\nTodos los parques en chehagamos.com (link en la bio).\n\n#buenosaires #parques #feriado #quehacerenbuenosaires",
+    "alt": [
+      "Portada: cortá la rutina, 4 parques grandes para hoy.",
+      "Parque Chacabuco.",
+      "Parque de los Patricios.",
+      "Parque de la Ciudad, en Villa Soldati.",
+      "Parque de los Niños, en Núñez.",
+      "Cierre: todos los parques en chehagamos.com."
+    ]
+  },
+  "tiktok": {
+    "format": "video",
+    "title": "4 parques grandes de Buenos Aires para el feriado",
+    "caption": "Parque Chacabuco, Parque de los Patricios, Parque de la Ciudad y Parque de los Niños. Guardalo para tu próxima salida. Más en chehagamos.com #buenosaires #parques #feriado"
+  },
+  "youtube": {
+    "title": "4 parques grandes de Buenos Aires para el feriado #Shorts",
+    "description": "Cuatro parques grandes: Chacabuco, Patricios, el Parque de la Ciudad y el Parque de los Niños. Todos los parques: https://www.chehagamos.com/lugares/tipo/parques\n\n#buenosaires #parques"
+  },
+  "facebook": {
+    "text": "Cortá la rutina: 4 parques grandes para este feriado. Parque Chacabuco, Parque de los Patricios, Parque de la Ciudad y Parque de los Niños. Confirmá en la fuente qué abre hoy. Guardalo. Todos los parques: https://www.chehagamos.com/lugares/tipo/parques"
+  },
+  "voz": {
+    "quien": "elena",
+    "duo": true,
+    "cierre": "innovar",
+    "perfil": "entusiasta",
+    "bloques": [
+      "¿Otra vez el mismo parque? Cortá la rutina.",
+      "*Chacabuco* suma natatorio, anfiteatro y pista de atletismo.",
+      "*Patricios* lo diseñó Thays, en el sur.",
+      "El *Parque de la Ciudad* tiene entrada gratis.",
+      "Y el *Parque de los Niños*, sobre el río."
+    ]
+  },
+  "contexto": {
+    "dia_semana": "martes",
+    "franja": "mañana",
+    "es_feriado": true,
+    "vispera_feriado": false,
+    "finde_largo": true,
+    "finde_xl": true,
+    "dias_libres_restantes": 0,
+    "after_office_ok": false,
+    "clima_caba": null,
+    "mood_calendario": "finde-xl",
+    "angulo": "Último día del finde XL: mañana se vuelve a trabajar. Plan tranquilo, de día y cerca, para cerrar el finde sin trasnochar.",
+    "serie": "finde-en-caba"
+  },
+  "portada": {
+    "familia": "B",
+    "variante": "tipo-papel"
+  },
+  "hilo": {
+    "serie": "finde-en-caba",
+    "nombre": "Finde en CABA",
+    "posicion": 2,
+    "total": 2,
+    "rol": "cierra",
+    "ancla": {
+      "stem": "2026-12-08-3",
+      "publishAt": "08:00",
+      "barrio": "San Isidro"
+    }
+  }
+}
