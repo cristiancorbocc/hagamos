@@ -169,3 +169,10 @@ Sitio destino: retienen mejor `/arma-tu-salida` y el recorrido de Puerto Madero 
 - Verificado y descartado: Planetario "Agujeros negros" no tiene función hoy (solo del 9 al 13/12) y Santos Vega es de jueves a domingo: se sacaron. Fotos del banco libre etiquetadas "Buenos Aires" que son de otra ciudad (px-149927) no se usaron.
 - Pendiente para la corrida de mañana: 10:30 "zoom" (foco) de 12/08: la regla "cada parada con foto real" choca con foco (4 fotos o ninguna) porque los lugares con foto real tienen una sola; hace falta un lugar con 4 fotos de Pexels aptas o ajustar la regla (pedido a ingeniería). No armé -5 de mañana por eso.
 - Respuestas a comentarios: 0 (no hay comentarios en los datos).
+
+## 2026-12-08 (corrida de las 14:00)
+
+**social-media-manager (acta):** quedaron listas y validadas 2026-12-09-3 (08:00, duelo Bellas Artes / Prohibido No Tocar), 2026-12-09-8 (20:30, clima: 3 bares notables si llueve), 2026-12-09-4 (22:00, porteño-vs-turista: El Beso / Club Sunderland), 2026-12-10-3 (08:00, micro-itinerario Palermo), 2026-12-10-5 (10:30, duelo Histórico Nacional / Inmigración) y 2026-12-10 (12:30, mapa de Núñez). El miércoles 09 y las primeras 3 piezas del jueves 10 quedan completos.
+- **Sin pieza: los 5 turnos de hoy martes 08/12 (15:30, 17:30, 18:30, 20:30, 22:00).** Hoy es feriado: `validate.mjs` solo deja parques, paseos y miradores gratis (o paradas con `abreFeriado` y fuente), y ya salieron o están bloqueados por la regla de 45 días de fotos Saavedra, Barrancas, Avellaneda, Rosedal, Jardín Botánico, Floralis y Centenario. Los foco (zoom/historia) piden 4 fotos distintas del lugar y los paseos del sitio tienen una sola. No se forzó ninguna pieza.
+- Hueco para el dueño o el curador: reservas al aire libre y fotos distintas para feriados (24, 25 y 31/12, 1/1); playbook §17 ya lo marca.
+- Faltan los turnos 10/12 a partir de las 15:30 (rutina de las 06:00 del 09/12).
