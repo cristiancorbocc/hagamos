@@ -63,8 +63,9 @@ Moods: `energetico` (house, La menor, 124), `lofi-focus` (lo-fi hip hop, Fa mayo
    Cuando un video la usa, cambiá su `estado` a `usado` y anotá dónde en `usada_en`.
 
 ## Límites
-- **No conectes el banco al robot de publicación** (`scripts/social/musica.mjs`, `video.mjs`) sin avisarle al dueño: hoy
-  la música de los videos sale del catálogo de Kevin MacLeod. Sumar el banco propio es una decisión aparte.
+- El banco ya está conectado al robot: desde el 08/12/2026 (dueño: "la música suena horrible, parece un videojuego de
+  los 90") todo video usa `banco-musical/` según la vibra. Hacen falta más pistas `disponible` (lofi, neo-soul, urbano)
+  para no repetir: con 6 pistas y 8 videos por día se repiten mucho.
 - Nada de IA generativa de terceros (Suno, Udio y similares), muestras bajadas de internet ni SoundFonts con licencia
   dudosa: solo síntesis local.
 - Si una pista nueva suena mal o rara al escucharla, se borra del catálogo; no se "arregla" en la edición del video.

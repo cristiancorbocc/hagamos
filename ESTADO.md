@@ -33,6 +33,11 @@ Horas de Buenos Aires (UTC−3).
 
 ## Cambios recientes (lo último arriba)
 
+- 08/12 (dueño: "la música suena horrible, parece un videojuego de los 90"): las placas sonaban con temas chiptune y
+  de dibujito del catálogo CC BY (Faster Does It, Spazzmatica Polka, Fluffing a Duck). Ahora **todo video usa la música
+  propia de `banco-musical/`** por vibra; el catálogo CC BY es respaldo sin moods "alegre"/"misterio" y lo ya armado
+  con esos temas se rehace solo. Los Shorts de 10:30 y 15:30 del 08/12 quedan **privados** (`borrar.json` acepta
+  YouTube y deja privado, no borra) y se vuelven a subir con música nueva; TikTok de las 15:30 vuelve a la bandeja.
 - 08/12 (dueño): **orquestador / COO y guardián de la marca** (`.claude/agents/orquestador.md`, `/orquestar`): coordina
   a todos los agentes y robots, despacha cada problema a su responsable y verifica, mira una cosa a fondo por día, empuja
   una mejora medible (`content/orquestador/mejoras.md`) y le deja al dueño máximo 3 "👤 Che, falta X" con propuesta

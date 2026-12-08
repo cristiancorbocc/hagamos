@@ -33,7 +33,7 @@ Leé `docs/REDES_PLAYBOOK.md`, `docs/EQUIPO_REDES.md` y `.claude/agents/social-m
   revisar los frames en tamaño completo antes de dar el OK (`scripts/social/sheet.mjs`).
 - **Sin precios**, sin política, sin sorteos, sin mensajes privados.
 - Entretenimiento primero; historia como mucho una cada 14 días.
-- Música con licencia y crédito (Kevin MacLeod / Pixabay); video filmado de Pixabay con crédito.
+- Música propia de `banco-musical/` (desde 08/12/2026; nunca chiptune ni de videojuego), respaldo con licencia y crédito; video filmado de Pixabay con crédito.
 
 ## Herramientas
 ffmpeg (formatos paseo, versus, adivina, placas animadas: `scripts/social/video.mjs`), resvg/sharp para placas.

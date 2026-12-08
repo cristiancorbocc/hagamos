@@ -1,5 +1,13 @@
 # DECISIONS — MVP local HAGAMOS (2026-11-10)
 
+## Música de los videos: fuera la de videojuego (08/12/2026, dueño)
+- Dueño: "la música suena realmente muy mal… parece un videojuego de los años 90". Causa: los videos de placas (sin
+  Remotion) tomaban temas del catálogo CC BY de Kevin MacLeod con mood "alegre" (polkas, game show, chiptune); solo los
+  de Remotion usaban la música propia. Ya había pasado el 05/12 con la síntesis numpy.
+- Decisión: todo video usa `banco-musical/` (MusicGen, aprobado el 05/12) por vibra; el catálogo CC BY es respaldo
+  sin "alegre"/"misterio"; un video ya armado con esos temas se rehace. YouTube: lo que el dueño pide bajar queda
+  privado (reversible), no se borra. Pendiente: más pistas propias para no repetir.
+
 ## Redes en hora y en forma (08/12/2026, dueño)
 - Dueño: "quiero que salga en tiempo y en forma… no podemos tener este tipo de errores". El turno de las 15:30 no salió
   (piezas sin placas rompieron el video y el paso cortaba el turno) y el de las 08:00 salía tarde a diario.

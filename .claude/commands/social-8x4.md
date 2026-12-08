@@ -173,7 +173,7 @@ Siempre en las 4 redes (y en Threads como texto con link, automático desde la m
   20:30, 22:00) para guardar, mandar al grupo y el finde. Jueves 17:30: "Para el finde" (planes que sirven cualquier finde).
 - Datos **solo del sitio**, cada uno en `sources`. Sin precios. Horarios y duraciones solo en el sitio.
 - **Música**: no la elijas. El robot pone un tema del catálogo que no sonó en los últimos 7 días
-  (`scripts/social/musica.mjs`). Sin campo `"music"` en la cola, salvo `"ninguna"` o un tema puntual del catálogo.
+  (`scripts/social/musica.mjs`; desde el 08/12 todo video usa la música propia de `banco-musical/` y el catálogo CC BY es respaldo sin temas de videojuego). Sin campo `"music"` en la cola, salvo `"ninguna"` o un tema puntual del catálogo.
 
 ## 3. Circuito de calidad (obligatorio, en este orden)
 1. Guion → `viral-retention-critic` (gancho en el segundo 1, portada con foto, cada placa se entiende sin sonido).
