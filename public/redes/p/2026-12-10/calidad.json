@@ -1,0 +1,11 @@
+{
+  "fotos": [
+    {
+      "photo": "/lugares/estadio-monumental-river.webp",
+      "source": "3840×2160",
+      "upscale": 0.63,
+      "mode": "sangre"
+    }
+  ],
+  "maxUpscale": 1.15
+}

@@ -407,6 +407,20 @@
    "serie": "radar-de-barrio",
    "estado": "planificada",
    "at": "2026-12-08T16:22:19.459Z"
+  },
+  {
+   "stem": "2026-12-10",
+   "date": "2026-12-10",
+   "publishAt": "12:30",
+   "familia": "A",
+   "variante": "foto-velo",
+   "dominante": "foto",
+   "densidad": "baja",
+   "encuadre": "foto-plena",
+   "barrio": "Núñez",
+   "serie": "radar-de-barrio",
+   "estado": "planificada",
+   "at": "2026-12-08T16:24:00.075Z"
   }
  ]
 }

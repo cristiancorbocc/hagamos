@@ -1,0 +1,167 @@
+{
+  "date": "2026-12-10",
+  "publishAt": "12:30",
+  "pillar": "Plan para hoy",
+  "estilo": "foto",
+  "link": "https://www.chehagamos.com/lugares/estadio-monumental-river",
+  "barrio": "Núñez",
+  "formatoEditorial": "mapa-barrio",
+  "motor": {
+    "modo": "iteracion",
+    "iteracion": {
+      "parametro": "horario",
+      "valor": "el formato a las 12:30, un turno donde no suele ir"
+    }
+  },
+  "sources": [
+    "src/places/details.ts#estadio-monumental-river",
+    "src/places/details.ts#bodegon-1901",
+    "src/places/details.ts#jobs-nunez",
+    "src/places/details.ts#la-escuela-nunez",
+    "src/places/details.ts#al-fondo-bar"
+  ],
+  "contexto": {
+    "dia_semana": "jueves",
+    "franja": "tarde",
+    "es_feriado": false,
+    "vispera_feriado": false,
+    "finde_largo": false,
+    "finde_xl": false,
+    "dias_libres_restantes": 0,
+    "after_office_ok": true,
+    "clima_caba": null,
+    "mood_calendario": "semana",
+    "angulo": "Día hábil: planes cortos después del trabajo (after office desde las 18) o algo distinto para cortar la semana.",
+    "serie": "radar-de-barrio"
+  },
+  "portada": {
+    "familia": "A",
+    "variante": "foto-velo"
+  },
+  "experimento": {
+    "hipotesis": "Un mapa de un solo barrio con cinco paradas que no son la postal se guarda más que una lista de lugares sueltos, incluso publicado al mediodía.",
+    "cambio": "Mapa de Núñez más allá de la cancha, con portada de pérdida y cierre \"guardalo\", a las 12:30 (iteración: horario)"
+  },
+  "slides": [
+    {
+      "kind": "cover",
+      "title": "Núñez más allá de la cancha: no te pierdas esto",
+      "subtitle": "5 paradas para ir con amigos",
+      "photo": "/lugares/estadio-monumental-river.webp",
+      "credit": "Foto: Dibumartinez23 / Wikimedia Commons (CC0)"
+    },
+    {
+      "kind": "item",
+      "title": "El Monumental",
+      "lines": [
+        "Cancha de River desde 1938.",
+        "El estadio más grande de Sudamérica."
+      ],
+      "grafico": true,
+      "lugar": "estadio-monumental-river",
+      "barrio": "Núñez",
+      "evitar": "Ir un día de partido o recital"
+    },
+    {
+      "kind": "item",
+      "title": "Bodegón 1901",
+      "lines": [
+        "Debajo de la tribuna Belgrano.",
+        "Ventanales al campo de juego."
+      ],
+      "grafico": true,
+      "lugar": "bodegon-1901",
+      "barrio": "Núñez",
+      "evitar": "Ir sin reservar"
+    },
+    {
+      "kind": "item",
+      "title": "Jobs Núñez",
+      "lines": [
+        "Bowling, minigolf, pool y pista de autitos.",
+        "Un plan para grupos de amigos."
+      ],
+      "grafico": true,
+      "lugar": "jobs-nunez",
+      "barrio": "Núñez"
+    },
+    {
+      "kind": "item",
+      "title": "La Escuela",
+      "lines": [
+        "Bar Notable de la Ciudad desde agosto de 2026.",
+        "Sobre Manuela Pedraza y Vidal."
+      ],
+      "grafico": true,
+      "lugar": "la-escuela-nunez",
+      "barrio": "Núñez"
+    },
+    {
+      "kind": "item",
+      "title": "Al Fondo Bar",
+      "lines": [
+        "Un bar oculto al fondo de un restaurante.",
+        "Se llega por una escalera."
+      ],
+      "grafico": true,
+      "lugar": "al-fondo-bar",
+      "barrio": "Núñez"
+    },
+    {
+      "kind": "closing",
+      "title": "Guardalo y andá",
+      "subtitle": "Más bares y lugares en chehagamos.com"
+    }
+  ],
+  "instagram": {
+    "format": "carousel",
+    "caption": "Núñez más allá de la cancha: cinco paradas para armar un plan con amigos.\n\nEl Monumental: la cancha de River desde 1938, el estadio más grande de Sudamérica\nBodegón 1901: debajo de la tribuna Belgrano, con ventanales al campo\nJobs Núñez: bowling, minigolf, pool y una pista de autitos\nLa Escuela: Bar Notable de la Ciudad, sobre Manuela Pedraza y Vidal\nAl Fondo Bar: un bar oculto al fondo de un restaurante, al que se llega por una escalera\n\nLos días de partido o recital el Monumental y el bodegón no abren al público. Confirmá días y horarios en la fuente. Guardalo antes de ir.\n\nMás en chehagamos.com (link en la bio).\n\n#buenosaires #nunez #quehacerenbuenosaires",
+    "alt": [
+      "Portada: Núñez más allá de la cancha, no te pierdas esto. Foto del Estadio Monumental.",
+      "El Monumental, cancha de River.",
+      "Bodegón 1901, dentro del Monumental.",
+      "Jobs Núñez, bar de juegos con bowling.",
+      "La Escuela, Bar Notable de Núñez.",
+      "Al Fondo Bar, un bar oculto de Núñez.",
+      "Cierre: guardalo y andá. Más en chehagamos.com."
+    ]
+  },
+  "tiktok": {
+    "format": "video",
+    "title": "Núñez más allá de la cancha: 5 paradas",
+    "caption": "Monumental, Bodegón 1901, Jobs, La Escuela y Al Fondo Bar. Guardalo antes de ir. Más en chehagamos.com #buenosaires #nunez #quehacerenbuenosaires"
+  },
+  "youtube": {
+    "title": "5 paradas en Núñez más allá de la cancha #Shorts",
+    "description": "Cinco paradas de Núñez: el Monumental, Bodegón 1901, Jobs Núñez, La Escuela y Al Fondo Bar. Más: https://www.chehagamos.com/lugares/estadio-monumental-river\n\n#buenosaires #nunez"
+  },
+  "facebook": {
+    "text": "Núñez más allá de la cancha: el Monumental, Bodegón 1901, Jobs Núñez, La Escuela y Al Fondo Bar. Los días de partido o recital el estadio y el bodegón no abren al público; confirmá días y horarios en la fuente. Guardalo antes de ir. Más: https://www.chehagamos.com/lugares/estadio-monumental-river"
+  },
+  "voz": {
+    "quien": "elena",
+    "duo": true,
+    "cierre": "mandaselo",
+    "perfil": "aprobada",
+    "bloques": [
+      "¡Núñez tiene más que cancha! Cinco paradas, sin perderte.",
+      "El *Monumental*: el estadio más grande de Sudamérica.",
+      "*Bodegón 1901*, con vista al campo.",
+      "En *Jobs*, bowling y autitos.",
+      "Un trago en *La Escuela*.",
+      "Y *Al Fondo Bar*, bajando una escalera."
+    ]
+  },
+  "hilo": {
+    "serie": "radar-de-barrio",
+    "nombre": "Radar de Barrio",
+    "posicion": 2,
+    "total": 2,
+    "rol": "cierra",
+    "ancla": {
+      "stem": "2026-12-10-5",
+      "publishAt": "10:30",
+      "barrio": "San Telmo"
+    }
+  }
+}
