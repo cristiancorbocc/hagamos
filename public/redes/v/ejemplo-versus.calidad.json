@@ -3,7 +3,7 @@
   "version": "v2-crf18",
   "width": 1080,
   "height": 1920,
-  "bitrate": 4292081,
+  "bitrate": 4279503,
   "seconds": 8.7,
   "music": "bossa-antigua",
   "voz": null,
@@ -11,7 +11,7 @@
   "vozLocutor": null,
   "sfx": false,
   "portada": 0,
-  "at": "2026-12-07T23:47:55.379Z",
+  "at": "2026-12-08T01:16:30.562Z",
   "ok": true,
   "problems": []
 }

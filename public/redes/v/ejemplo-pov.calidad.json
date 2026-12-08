@@ -3,7 +3,7 @@
   "version": "v2-crf18",
   "width": 1080,
   "height": 1920,
-  "bitrate": 3634869,
+  "bitrate": 3609671,
   "seconds": 9.8,
   "music": "bossa-antigua",
   "voz": "es-AR-TomasNeural",
@@ -13,7 +13,7 @@
   "vozPerfil": "aprobada",
   "sfx": true,
   "portada": 0,
-  "at": "2026-12-07T23:47:40.789Z",
+  "at": "2026-12-08T01:16:15.883Z",
   "vozCortada": true,
   "ok": true,
   "problems": []
