@@ -1,0 +1,42 @@
+{
+  "instagram": {
+    "id": "18115023716334596",
+    "permalink": "https://www.instagram.com/reel/DgsVAvQBXfg/",
+    "at": "2026-12-08T15:30:08.560Z"
+  },
+  "stories": {
+    "ids": [
+      "17920891947493721"
+    ],
+    "at": "2026-12-08T15:30:48.994Z"
+  },
+  "tiktok": {
+    "publish_id": "v_inbox_url~v2.7716955957758281735",
+    "mode": "bandeja",
+    "format": "video",
+    "at": "2026-12-08T15:30:49.922Z"
+  },
+  "facebook": {
+    "id": "1701233071644756",
+    "url": "https://www.facebook.com/reel/1701233071644756",
+    "format": "reel",
+    "at": "2026-12-08T15:30:59.149Z"
+  },
+  "threads": {
+    "id": "18356857447267786",
+    "permalink": "https://www.threads.com/@chehagamos/post/DgsVLsulliZ",
+    "mode": "text",
+    "clave": "url:/lugares/teatro-colon",
+    "at": "2026-12-08T15:31:07.807Z"
+  },
+  "youtube": {
+    "id": "LZFCme6R5rw",
+    "url": "https://www.youtube.com/shorts/LZFCme6R5rw",
+    "privacy": "public",
+    "requested": "public",
+    "locked": false,
+    "at": "2026-12-08T15:31:09.925Z",
+    "portada": false,
+    "lista": null
+  }
+}
