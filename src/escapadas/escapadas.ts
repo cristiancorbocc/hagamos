@@ -138,7 +138,7 @@ export const ESCAPADAS: readonly Escapada[] = [
     tips: ['Las actividades de la reserva se suspenden con lluvia: mirá su agenda antes de ir.', 'Repelente en verano.'],
     coords: [-34.45709, -58.91416],
     fuentes: ['https://www.pilaradiario.com/reserva-natural-pilar-a25759', 'https://jetsmart.com/blog/que-visitar-en-pilar'],
-    verified: '2026-12-04',
+    verified: '2026-12-08',
   },
   {
     slug: 'lujan',
@@ -161,7 +161,7 @@ export const ESCAPADAS: readonly Escapada[] = [
     coords: [-34.56444, -59.12147],
     lugares: ['lujan'],
     fuentes: ['https://www.ambito.com/lifestyle/lujan/todas-las-caras-centro-religioso-historico-y-cultural-n5558199'],
-    verified: '2026-12-04',
+    verified: '2026-12-08',
   },
   {
     slug: 'carlos-keen',
@@ -671,6 +671,28 @@ export const ESCAPADAS: readonly Escapada[] = [
     coords: [-32.87496, -60.33867],
     fuentes: ['https://www.canal26.com/turismo/2026/01/14/la-ciudad-de-las-siete-colinas-el-encantador-destino-con-termas-casino-y-naturaleza-ideal-para-la-tercera-edad/'],
     verified: '2026-12-06',
+  },
+  {
+    slug: 'dolores',
+    nombre: 'Dolores',
+    partido: 'Dolores',
+    lead: 'Dolores, a unas 2 h 30 min por la Autovía 2, es una escapada de finde con termas: el Parque Termal tiene piletas de agua termal dulce y salada, y el pueblo suma historia de los Libres del Sur, el Teatro Unione y un parque con lago. Sirve para el día largo o una noche.',
+    km: 217,
+    minutos: 153,
+    duracion: ['finde'],
+    chicos: true,
+    actividades: [
+      { titulo: 'Parque Termal Dolores', texto: 'Un predio de 44 hectáreas con piletas de agua termal dulce y salada, algunas con cúpula vidriada, y una pileta recreativa. Según el municipio abre viernes, sábados, domingos y feriados: confirmalo antes de ir.' },
+      { titulo: 'Museo Provincial Libres del Sur', texto: 'En el ingreso a la ciudad, sobre la Autovía 2: un edificio de estilo colonial con sectores de historia, ciencias naturales, y agropecuario y carruajes.' },
+      { titulo: 'Parque Libres del Sur', texto: 'Recreo con lago artificial, pista aeróbica, paseo de la Virgen de los Dolores y un anfiteatro para 2000 personas.' },
+      { titulo: 'Teatro Unione y casco histórico', texto: 'Un teatro lírico italiano construido entre 1876 y 1913, la Plaza Castelli y el Monumento a los Libres del Sud, de 1859.' },
+    ],
+    comer: 'En 2026 el pueblo estrenó la Fiesta del Asado Peñero en el Parque Termal, con asado y peñas: Dolores se define como ciudad de asados y amigos. En el predio termal también hay parrilla y patio de comidas.',
+    llegar: 'En auto por la Autovía 2, la misma ruta que sigue a la costa: Dolores queda unos 210 km de Capital, según el municipio.',
+    tips: ['El parque termal no abre todos los días: consultá a la Secretaría de Turismo (02245 441925) antes de salir.', 'Para recorridos guiados del Museo o el Teatro, el municipio da teléfonos en su página de turismo.'],
+    coords: [-36.31536, -57.67554],
+    fuentes: ['https://dolores.gob.ar/turismo-dolores/', 'https://dolores.gob.ar/lugares-para-visitar-en-dolores/termal-dolores/', 'https://dolores.gob.ar/turismo/'],
+    verified: '2026-12-08',
   },
 ];
 

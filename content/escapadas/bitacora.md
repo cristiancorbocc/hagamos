@@ -49,3 +49,15 @@ Fuentes: welcomeargentina.com/navarro dio 404; las notas de canal26 y lanacion a
 
 Candidatas: San Isidro, Escobar y Temaikèn, Azcuénaga, Villa Ruiz, Mercedes, San Andrés de Giles, Gualeguaychú, Baradero,
 Zárate, Magdalena y Punta Indio, Ranchos, Monte, Roque Pérez, Brandsen.
+
+## 2026-12-08
+
+Sumada: Dolores (217 km, 153 min por OSRM; Nominatim -36.31536, -57.67554; banda `finde`). Fuentes abiertas hoy: dolores.gob.ar/turismo-dolores, /lugares-para-visitar-en-dolores/termal-dolores y /turismo (la Fiesta del Asado Peñero, 1.ª edición 2026, en el Parque Termal). El parque termal abre vie, sáb, dom y feriados según el municipio; sin precios ni horarios. Quality Gate (`--solo-curaduria`): 0 descartadas; sus cambios a `curated-events.json` y `descartes.md` (agenda) no los subí.
+
+Re-verificadas: Pilar (pilaradiario.com abre; la Reserva Natural sigue con actividades en 2026) y Luján (ámbito abre, texto parcial por suscripción; lujan.gob.ar abre pero no tiene sección de turismo). Ambas con verified 08/12.
+
+Descartada por falta de fuente: Ramallo (218 km, 141 min). ramallo.gob.ar/turismo dice "estamos preparando esta sección", sin contenido que citar.
+
+Fuentes que sirvieron: dolores.gob.ar (abre directo con curl, sin Firecrawl).
+
+Candidatas: Azcuénaga, Villa Ruiz, San Andrés de Giles, Zárate, Magdalena, Ranchos, Roque Pérez, Brandsen, Ramallo (cuando el municipio publique turismo).
