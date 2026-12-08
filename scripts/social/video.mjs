@@ -456,6 +456,16 @@ export function cbListaDePieza(post, stem, dir = CB_DIR) {
   }
 }
 
+/** Minutos hacia adelante que cubre un turno al armar videos (el Worker lo larga 3 minutos antes y otra vez 12 después). */
+export const TURNO_ADELANTE_MIN = 45;
+
+/** ¿La pieza sale en este turno? (de 6 h atrás, lo atrasado, hasta TURNO_ADELANTE_MIN minutos adelante). */
+export function enTurno(post, now = Date.now()) {
+  if (!post?.date || !post?.publishAt) return false;
+  const diff = (Date.parse(`${post.date}T${post.publishAt}:00-03:00`) - now) / 60e3;
+  return diff <= TURNO_ADELANTE_MIN && diff >= -360;
+}
+
 export function needsVideo(post, root = 'public', stem = post.date) {
   // stem = nombre en la cola (fecha o fecha-2). El mismo video sirve para el reel, la historia y TikTok.
   // También si el video es de antes del control de calidad o de otra codificación: se rehace.
@@ -477,19 +487,26 @@ export function needsVideo(post, root = 'public', stem = post.date) {
 }
 
 if (process.argv[1]?.endsWith('video.mjs')) {
-  // 'hoy' = fecha de Buenos Aires (UTC−3).
   const arg = process.argv[2];
   if (/^ejemplo-[a-z]+$/.test(arg ?? '')) {
     const out = makeVideo(arg);
     console.log(`${out} (${(statSync(out).size / 1e6).toFixed(1)} MB)`);
     process.exit(0);
   }
-  const date = arg === 'hoy' ? new Date(Date.now() - 3 * 3600e3).toISOString().slice(0, 10) : arg;
-  if (!/^\d{4}-\d{2}-\d{2}(-[2-9])?$/.test(date ?? '')) throw new Error('Uso: node scripts/social/video.mjs AAAA-MM-DD[-N]|hoy [--check]');
+  // 'hoy' y 'manana' = fechas de Buenos Aires (UTC−3).
+  const hoyBA = new Date(Date.now() - 3 * 3600e3).toISOString().slice(0, 10);
+  const date = arg === 'hoy' ? hoyBA : arg === 'manana' ? new Date(Date.parse(`${hoyBA}T12:00:00Z`) + 864e5).toISOString().slice(0, 10) : arg;
+  if (!/^\d{4}-\d{2}-\d{2}(-[2-9])?$/.test(date ?? '')) throw new Error('Uso: node scripts/social/video.mjs AAAA-MM-DD[-N]|hoy|manana [--check] [--turno]');
   const dir = 'content/social/cola';
   const day = date.slice(0, 10);
-  const pending = date.length > 10 ? [date] : queueStems(existsSync(dir) ? readdirSync(dir) : [], day).filter((s) => needsVideo(JSON.parse(readFileSync(`${dir}/${s}.json`, 'utf8')), 'public', s));
   const leer = (s) => (existsSync(`${dir}/${s}.json`) ? JSON.parse(readFileSync(`${dir}/${s}.json`, 'utf8')) : null);
+  // --turno: solo las piezas que salen en este turno (de 6 h atrás a TURNO_ADELANTE_MIN adelante). El resto se arma
+  // después de publicar (paso "Adelantar videos"): el 08/12/2026 el turno de las 08:00 salía 6 a 15 minutos tarde
+  // porque la primera corrida del día armaba los 8 videos antes de publicar.
+  const soloTurno = process.argv.includes('--turno');
+  const pending = (date.length > 10 ? [date] : queueStems(existsSync(dir) ? readdirSync(dir) : [], day).filter((s) => needsVideo(leer(s), 'public', s))).filter(
+    (s) => !soloTurno || enTurno(leer(s)),
+  );
   // Por orden de horario: si no alcanza el tiempo, sale primero lo que se publica antes.
   pending.sort((a, b) => (leer(a)?.publishAt ?? '').localeCompare(leer(b)?.publishAt ?? ''));
   if (process.argv.includes('--check')) console.log(pending.length ? 'si' : 'no');
@@ -497,6 +514,7 @@ if (process.argv[1]?.endsWith('video.mjs')) {
   else if (process.argv.includes('--remotion')) console.log(pending.some((s) => leer(s)?.remotion) ? 'si' : 'no');
   else {
     const inicio = Date.now();
+    let fallidos = 0;
     for (const stem of pending.length ? pending : [date]) {
       // Tope de 14 minutos por corrida (Remotion tarda 1 o 2 minutos por video): lo que falta sale en la próxima.
       if (Date.now() - inicio > 14 * 60e3) {
@@ -515,9 +533,11 @@ if (process.argv[1]?.endsWith('video.mjs')) {
         console.log(`${out} (${(statSync(out).size / 1e6).toFixed(1)} MB)`);
       } catch (e) {
         if (date.length > 10) throw e;
+        fallidos++;
         console.log(`::error::${stem}: no se pudo armar el video: ${String(e.message ?? e).slice(0, 300)}`);
       }
     }
     pruneVideos(day);
+    if (fallidos) console.log(`${fallidos} video(s) no se pudieron armar; el resto sigue.`);
   }
 }

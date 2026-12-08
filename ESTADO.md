@@ -46,6 +46,11 @@ Horas de Buenos Aires (UTC−3).
   (dos corridas fallidas, 15:28 y 15:42). Arreglado: placas dibujadas y revisadas (podio con 03-02-01 vía `"numero"` en
   la placa; "30 °C" sin cortar). Blindaje: el robot dibuja solo las placas que faltan (`cobertura.mjs --sin-placas` +
   paso nuevo en `redes.yml`), la cobertura ya no da OK a una pieza sin placas y un video roto no frena a los demás.
+- 08/12 (dueño: "en tiempo y en forma, sin retrasos"): auditoría 03-08/12. Fallas ya resueltas: GitHub salteaba
+  corridas (Worker desde el 05/12), Actions sin minutos el 06/12 (repo público), YouTube atrasado horas (cuota propia
+  desde el 07/12). Abiertas y arregladas hoy: el turno de las 08:00 salía 6 a 15 min tarde (armaba los 8 videos del día
+  antes de publicar) → ahora arma solo el del turno y adelanta el resto después de publicar; publicar ya no depende de
+  que los pasos previos salgan bien; pushes del robot con 3 reintentos.
 
 - 08/12 (dueño): **recorridos a pie en inglés**: `/en/walks` y los 7 recorridos (`src/places/walksEn.ts`), con mapa,
   WhatsApp, hreflang con `/recorridos`, TouristTrip en inglés, llms.txt y links desde /en y el pie.

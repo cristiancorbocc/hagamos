@@ -358,3 +358,7 @@ ofrece y `validate.mjs` frena la pieza que las usa como fuente o las nombra (`so
   hoy y mañana que falten antes de armar el video.
 - Un video que no se puede armar no frena el turno: `video.mjs hoy` sigue con las demás y avisa con `::error::`.
 - Ranking de la tercera a la primera: cada placa lleva `"numero"` (3, 2, 1) para que el número grande coincida.
+- **En hora y en forma** (dueño, 08/12/2026: "que salga en tiempo y en forma, sin ningún retraso"): el robot arma
+  antes de publicar solo el video de ESTE turno (`video.mjs hoy --turno`, ventana de 45 min) y, después de publicar,
+  adelanta los de los turnos siguientes y los de mañana ("Adelantar videos"). Publicar corre aunque falle un paso de
+  preparación (`!cancelled()`); cada push del robot reintenta 3 veces. Ningún paso previo puede dejar un turno sin salir.

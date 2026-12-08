@@ -40,7 +40,8 @@ jobs:
   turno:
     runs-on: ubuntu-latest
     # Remotion tarda 1 o 2 minutos por video; video.mjs corta a los 14 minutos y deja el resto para la próxima corrida.
-    timeout-minutes: 30
+    # 45 minutos: video del turno + publicar + adelantar los videos de los próximos turnos (16 como máximo).
+    timeout-minutes: 45
     steps:
       - uses: actions/checkout@v5
       - uses: actions/setup-node@v5
@@ -91,7 +92,7 @@ jobs:
       # Placas que faltan (08/12/2026: el turno de las 15:30 no salió en ninguna red porque 5 piezas del día llegaron a
       # la cola sin sus placas y el video no se pudo armar). Toda pieza de hoy o mañana sin 01.jpg se dibuja acá.
       - name: Dibujar placas que faltan
-        if: github.event_name != 'push'
+        if: ${{ !cancelled() && github.event_name != 'push' }}
         run: |
           stems=$(node scripts/social/cobertura.mjs --sin-placas)
           if [ -z "$stems" ]; then echo "Placas al día."; exit 0; fi
@@ -102,13 +103,12 @@ jobs:
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           git add public/redes/p
           git commit -m "Redes: placas que faltaban ($(echo $stems | tr '\n' ' '))"
-          git pull --rebase origin main
-          git push
+          for i in 1 2 3; do git pull --rebase --autostash origin main && git push && break; sleep 5; done
       # Armonía de feed (dueño, 07/12/2026): guardia + portada oficial de las piezas del día que no la tienen, antes del
       # video (que la antepone como primer cuadro) y de publicar (cover de Instagram, TikTok y YouTube). Solo instala
       # dependencias si falta algo; si una pieza no se puede re-estilizar, sale con portada tipográfica y aviso.
       - name: Portadas del día y armonía del feed
-        if: github.event_name != 'push'
+        if: ${{ !cancelled() && github.event_name != 'push' }}
         run: |
           if [ "$(node scripts/social/feed-armonia.mjs --pendientes hoy)" != "si" ]; then echo "Portadas al día."; exit 0; fi
           npm ci --no-audit --no-fund
@@ -122,39 +122,43 @@ jobs:
           git push
       # Voces de Chatterbox que dejó el robot de voces (voces.yml) en la caché; si falta una, ese video va con edge-tts.
       - name: Voces de Chatterbox (caché)
-        if: github.event_name != 'push'
+        if: ${{ !cancelled() && github.event_name != 'push' }}
         uses: actions/cache/restore@v4
         with:
           path: .cache/voz-cb
           key: voz-cb-turno-${{ github.run_id }}
           restore-keys: voz-cb-
-      # Si la publicación de hoy pide video (reel / TikTok en video), se arma y se sube al sitio antes del turno.
-      - name: Preparar video del día
-        if: github.event_name != 'push'
+      # Videos de ESTE turno (piezas que salen en los próximos 45 minutos o atrasadas): se arman antes de publicar. Los de
+      # los turnos siguientes se adelantan después de publicar ("Adelantar videos"), así ningún turno espera un render
+      # (08/12/2026: el de las 08:00 salía 6 a 15 minutos tarde porque armaba los 8 videos del día primero).
+      - name: Preparar video del turno
+        if: ${{ !cancelled() && github.event_name != 'push' }}
         id: video
         run: |
-          echo "falta=$(node scripts/social/video.mjs hoy --check)" >> "$GITHUB_OUTPUT"
-          echo "remotion=$(node scripts/social/video.mjs hoy --remotion)" >> "$GITHUB_OUTPUT"
+          echo "falta=$(node scripts/social/video.mjs hoy --check --turno)" >> "$GITHUB_OUTPUT"
+          echo "remotion=$(node scripts/social/video.mjs hoy --remotion --turno)" >> "$GITHUB_OUTPUT"
       # Videos de Remotion (bloque "remotion" en la publicación): hace falta sharp y la fuente (raíz) y Remotion con su Chrome.
       - name: Instalar Remotion
-        if: github.event_name != 'push' && steps.video.outputs.falta == 'si' && steps.video.outputs.remotion == 'si'
+        if: ${{ !cancelled() && github.event_name != 'push' && steps.video.outputs.falta == 'si' && steps.video.outputs.remotion == 'si' }}
         run: |
           npm ci --no-audit --no-fund
           npm ci --prefix remotion --no-audit --no-fund
       - name: Armar y publicar el video en el sitio
-        if: github.event_name != 'push' && steps.video.outputs.falta == 'si'
+        if: ${{ !cancelled() && github.event_name != 'push' && steps.video.outputs.falta == 'si' }}
         run: |
           sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg > /dev/null
           pip install -q edge-tts || echo "::warning::sin edge-tts: los videos con voz salen con música sola"
-          node scripts/social/video.mjs hoy
+          node scripts/social/video.mjs hoy --turno
+          if [ -z "$(git status --porcelain -- public/redes/v)" ]; then exit 0; fi
           git config user.name "hagamos-redes-bot"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           git add public/redes/v
-          git commit -m "Redes: video del día"
-          git pull --rebase origin main
-          git push
+          git commit -m "Redes: video del turno"
+          for i in 1 2 3; do git pull --rebase --autostash origin main && git push && break; sleep 5; done
+      # Publicar corre aunque un paso de preparación haya fallado (08/12/2026: un video roto dejó el turno de las 15:30
+      # sin salir en ninguna red). publish.mjs no sube un video sin sello ni placas que el sitio no sirva todavía.
       - name: Publicar, responder y bajar datos
-        if: github.event_name != 'push'
+        if: ${{ !cancelled() && github.event_name != 'push' }}
         env:
           IG_TOKEN: ${{ secrets.IG_TOKEN }}
           IG_USER_ID: ${{ secrets.IG_USER_ID }}
@@ -181,7 +185,7 @@ jobs:
           SOCIAL_PAUSED: ${{ vars.SOCIAL_PAUSED }}
         run: node scripts/social/publish.mjs run
       - name: Pinterest (un pin si toca)
-        if: github.event_name != 'push'
+        if: ${{ !cancelled() && github.event_name != 'push' }}
         continue-on-error: true
         env:
           PINTEREST_APP_ID: ${{ secrets.PINTEREST_APP_ID }}
@@ -191,6 +195,30 @@ jobs:
           PINTEREST_POR_DIA: ${{ vars.PINTEREST_POR_DIA }}
           SOCIAL_PAUSED: ${{ vars.SOCIAL_PAUSED }}
         run: node scripts/social/pinterest.mjs run
+      # Adelantar videos (después de publicar, sin apuro): los de los próximos turnos de hoy y, si sobra tiempo, los de
+      # mañana. Así cada turno encuentra su video listo y sale en hora. Una pieza que falle acá avisa con ::error:: y se
+      # reintenta en la corrida siguiente, horas antes de su turno.
+      - name: Adelantar videos de los próximos turnos
+        if: ${{ !cancelled() && github.event_name != 'push' }}
+        continue-on-error: true
+        timeout-minutes: 16
+        run: |
+          hoy=$(node scripts/social/video.mjs hoy --check)
+          man=$(node scripts/social/video.mjs manana --check)
+          if [ "$hoy" != "si" ] && [ "$man" != "si" ]; then echo "Videos al día."; exit 0; fi
+          if [ ! -d node_modules ]; then npm ci --no-audit --no-fund; fi
+          if [ "$(node scripts/social/video.mjs hoy --remotion)$(node scripts/social/video.mjs manana --remotion)" != "nono" ] && [ ! -d remotion/node_modules ]; then npm ci --prefix remotion --no-audit --no-fund; fi
+          command -v ffmpeg > /dev/null || (sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg > /dev/null)
+          pip install -q edge-tts || echo "::warning::sin edge-tts: los videos con voz salen con música sola"
+          for s in $(node scripts/social/cobertura.mjs --sin-placas); do node scripts/social/render.mjs "$s" || true; done
+          [ "$hoy" = "si" ] && node scripts/social/video.mjs hoy
+          [ "$man" = "si" ] && node scripts/social/video.mjs manana
+          if [ -z "$(git status --porcelain -- public/redes)" ]; then exit 0; fi
+          git config user.name "hagamos-redes-bot"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add public/redes
+          git commit -m "Redes: videos adelantados de los próximos turnos"
+          for i in 1 2 3; do git pull --rebase --autostash origin main && git push && break; sleep 5; done
       - name: Tablero de resultados
         if: always() && github.event_name != 'push'
         run: |
