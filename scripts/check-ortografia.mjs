@@ -38,8 +38,10 @@ for (const f of walk('dist')) {
   const lang = /<html[^>]*lang="en/.test(html) ? 'en' : 'es';
   pages[lang]++;
   const page = '/' + f.split(/[\\/]/).slice(1).join('/').replace(/(index)?\.html$/, '');
-  for (const line of visibleLines(lang === 'en' ? englishOnly(html) : html)) {
-    if (!where[lang].has(line)) where[lang].set(line, page);
+  for (const raw of visibleLines(lang === 'en' ? englishOnly(html) : html)) {
+    // Los hashtags de redes (#barriochino, #nunez) van pegados y sin tildes a propósito: no son errores.
+    const line = raw.replace(/#[\p{L}\p{N}_]+/gu, '').trim();
+    if (line && !where[lang].has(line)) where[lang].set(line, page);
   }
 }
 
