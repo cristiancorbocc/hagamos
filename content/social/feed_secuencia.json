@@ -280,7 +280,7 @@
    "barrio": "Palermo",
    "serie": "radar-de-barrio",
    "estado": "planificada",
-   "at": "2026-12-08T09:05:57.527Z"
+   "at": "2026-12-08T09:08:16.345Z"
   },
   {
    "stem": "2026-12-09-5",
@@ -297,9 +297,9 @@
    "at": "2026-12-08T09:07:25.908Z"
   },
   {
-   "stem": "2026-12-09-7",
+   "stem": "2026-12-09",
    "date": "2026-12-09",
-   "publishAt": "18:30",
+   "publishAt": "12:30",
    "familia": "B",
    "variante": "tipo-papel",
    "dominante": "papel",
@@ -308,7 +308,21 @@
    "barrio": "Palermo",
    "serie": "radar-de-barrio",
    "estado": "planificada",
-   "at": "2026-12-08T09:07:28.439Z"
+   "at": "2026-12-08T09:08:21.244Z"
+  },
+  {
+   "stem": "2026-12-09-7",
+   "date": "2026-12-09",
+   "publishAt": "18:30",
+   "familia": "B",
+   "variante": "tipo-naranja",
+   "dominante": "naranja",
+   "densidad": "alta",
+   "encuadre": "tipografico",
+   "barrio": "Palermo",
+   "serie": "radar-de-barrio",
+   "estado": "planificada",
+   "at": "2026-12-08T09:08:24.902Z"
   }
  ]
 }

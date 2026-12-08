@@ -1,0 +1,11 @@
+{
+  "fotos": [
+    {
+      "photo": "/lugares/museo-sivori.webp",
+      "source": "2126×1654",
+      "upscale": 0.51,
+      "mode": "enmarcada"
+    }
+  ],
+  "maxUpscale": 1.15
+}

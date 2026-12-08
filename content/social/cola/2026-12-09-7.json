@@ -7,7 +7,7 @@
     "modo": "explotacion"
   },
   "barrio": "Palermo",
-  "estilo": "papel",
+  "estilo": "naranja",
   "link": "https://www.chehagamos.com/lugares/tipo/coctelerias",
   "sources": [
     "src/places/details.ts#acuario-bar",
@@ -128,13 +128,13 @@
   },
   "portada": {
     "familia": "B",
-    "variante": "tipo-papel"
+    "variante": "tipo-naranja"
   },
   "hilo": {
     "serie": "radar-de-barrio",
     "nombre": "Radar de Barrio",
-    "posicion": 2,
-    "total": 2,
+    "posicion": 3,
+    "total": 3,
     "rol": "cierra",
     "ancla": {
       "stem": "2026-12-09-3",
