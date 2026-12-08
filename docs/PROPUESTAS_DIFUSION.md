@@ -24,6 +24,25 @@ No lo es: avisos de cuentas, códigos, newsletters automáticos, spam, pedidos d
   que falta de: foto, nombre del evento, fecha y horario, link público para validar. Un solo pedido por hilo.
 - **Sospechoso** (pide pagar, hacer clic, datos de acceso) → no se responde; va al informe.
 
+## Cierre del círculo (dueño, 08/12/2026)
+Cuando la persona manda lo que faltaba y validamos la información, la actividad se publica y se le responde en el
+mismo hilo con el **link a su actividad** (`https://www.chehagamos.com/agenda/<id>`, solo después de comprobar que
+la página carga con el deploy hecho), para que confirme que levantamos bien lo que nos mandó, y diciéndole que
+estamos abiertos a recibir sus próximos eventos. Si nos marca un error, se corrige en la próxima corrida.
+
+> Estimado/a [nombre o equipo]:
+>
+> Muchas gracias por la información. Ya publicamos [evento] en la agenda de Che, hagamos:
+> [link a la actividad]
+>
+> Le pedimos que la revise y nos confirme que los datos son correctos; si hay algo para ajustar, respóndanos este
+> mismo correo y lo corregimos.
+>
+> Quedamos abiertos a recibir la información de sus próximos eventos y actividades cuando los tengan.
+> Saludos cordiales,
+>
+> Equipo de Che, hagamos — www.chehagamos.com
+
 ## Envío
 Hasta que el dueño diga otra cosa, la rutina deja el pedido como **borrador** en Gmail y lo lista en el informe;
 el dueño lo manda con un clic.

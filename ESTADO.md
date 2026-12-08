@@ -31,7 +31,7 @@ Horas de Buenos Aires (UTC−3).
 
 ## Cambios recientes (lo último arriba)
 
-- 08/12 (dueño): **propuestas de difusión por mail** a diario a las 9 (`docs/PROPUESTAS_DIFUSION.md`). Primera: Daphnia Press / Galería Nora Fisch, cierre de "Corporum Solidorum" jue 10/12 18 h: la muestra figura en norafisch.com pero la actividad de cierre no → pedido formal en borrador en Gmail. 👤 Mandarlo y decidir si la rutina manda sola.
+- 08/12 (dueño): **propuestas de difusión por mail** a diario a las 9 (`docs/PROPUESTAS_DIFUSION.md`); al validarse y publicarse, se le responde con el link a su actividad para que confirme y se lo invita a mandar más eventos. Primera: Daphnia Press / Galería Nora Fisch, cierre de "Corporum Solidorum" jue 10/12 18 h: la muestra figura en norafisch.com pero la actividad de cierre no → pedido formal en borrador en Gmail. 👤 Mandarlo y decidir si la rutina manda sola.
 - 08/12, redes (dueño): **12 formatos** (6 nuevos en prueba: ranking, historia, según con quién, cómo hacerlo,
   porteño vs. turista, mito o verdad); tope de 2 por formato por día, 6+ distintos por día y 10+ por semana.
   **Vigencia de 7 días**: nada de "hoy/mañana/este finde" ni eventos que terminan antes de una semana
