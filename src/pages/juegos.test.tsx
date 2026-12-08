@@ -57,6 +57,8 @@ describe('Juegos', () => {
     // La segunda tarjeta es "Próximamente" y no es un link.
     const pronto = screen.getByText('Próximamente').closest('.juegos-tarjeta')!;
     expect(pronto.tagName).toBe('DIV');
+    // La tarjeta del juego dice que está en Beta.
+    expect(screen.getByText('Beta').closest('a')?.getAttribute('href')).toBe('/juegos/famoso-por-barrio');
     expect(screen.getByText('Preguntas frecuentes')).toBeTruthy();
   });
 

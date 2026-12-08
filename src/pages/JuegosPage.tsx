@@ -32,6 +32,8 @@ export function JuegosPage() {
                 decoding="async"
               />
               <span className="juegos-tarjeta-cuerpo">
+                {/* Beta (dueño, 08/12/2026: "poné en la tarjeta que el juego está en Beta"). */}
+                <span className="juegos-pronto juegos-beta">Beta</span>
                 <span className="juegos-tarjeta-titulo">Famoso por barrio</span>
                 <span>
                   {FAMOSOS.length} famosos nacidos en la Ciudad: ¿de qué barrio

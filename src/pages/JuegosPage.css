@@ -515,6 +515,10 @@ a.juegos-tarjeta:focus-visible .juegos-tarjeta-cta {
   font-weight: 700;
   font-size: 0.875rem;
 }
+.juegos-beta {
+  background: var(--brand-tint);
+  color: var(--accent-strong);
+}
 .juegos-faq dt {
   font-weight: 700;
   margin-top: var(--s4);

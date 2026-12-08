@@ -58,7 +58,7 @@ Horas de Buenos Aires (UTC−3).
 - 08/12 (SEO diario 10:00): test `/que-plan-va-con-vos` con texto de los 7 resultados (cortas: 0); títulos de Hormiga Negra y Peñón del Águila; pendiente: 262 descripciones cortadas de la agenda, Navidad en inglés, medir quick wins desde el 20/12.
 - 08/12: **Juegos porteños LANZADOS** (`context/juegos-reglas.md`, DECISIONS): `/juegos` indexable, en el sitemap, como
   sección propia del menú (Inicio · Ideas · Agenda · Escapadas · Juegos · Mapa; Guardadas = ícono; pie en 3
-  columnas) y en la portada (primera baldosa de "Explorá Buenos Aires"), con tarjeta de Famoso por barrio + "Próximamente"; el juego abre con el video de cómo se juega
+  columnas) y en la portada (primera baldosa de "Explorá Buenos Aires"), con tarjeta de Famoso por barrio (etiqueta **Beta**, dueño 08/12) + "Próximamente"; el juego abre con el video de cómo se juega
   (`public/juegos/`). Código `src/juegos/`. Armado (equipos, 2/3/4
   preguntas, reloj), pausa solo entre rondas, "¿Quién soy?" **en papel** todos a la vez (nadie escribe en pantalla),
   final con **apuesta hasta lo ganado** dada vuelta a la cuenta de 3, pantalla siempre encendida. **147 famosos**
