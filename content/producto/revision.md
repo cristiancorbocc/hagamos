@@ -1,6 +1,6 @@
 # Revisión rotativa del contenido
 
-Lo arma `scripts/revision-rotativa.mjs` el 2026-12-07. 344 ítems: 47 planes, 275 lugares y 22 guías. Con 10 por día, el ciclo completo es de 35 días. 22 nunca tuvieron fecha de revisión: van primero.
+Lo arma `scripts/revision-rotativa.mjs` el 2026-12-08. 385 ítems: 84 planes, 279 lugares y 22 guías. Con 10 por día, el ciclo completo es de 39 días. 12 nunca tuvieron fecha de revisión: van primero.
 
 Lo más viejo: sin fecha. Cada ítem revisado lleva la fecha de hoy y baja al final de la fila.
 
@@ -8,16 +8,16 @@ Lo más viejo: sin fecha. Cada ítem revisado lleva la fecha de hoy y baja al fi
 
 | # | Tipo | Ítem | Última revisión | Dónde se edita |
 |---|---|---|---|---|
-| 1 | lugar | [La Bombonera y su museo](https://www.chehagamos.com/lugares/museo-pasion-boquense) (`museo-pasion-boquense`) | nunca | src/places/places.ts y src/places/details.ts |
-| 2 | lugar | [Palacio Barolo](https://www.chehagamos.com/lugares/palacio-barolo) (`palacio-barolo`) | nunca | src/places/places.ts y src/places/details.ts |
-| 3 | lugar | [Plaza Serrano y Palermo Soho](https://www.chehagamos.com/lugares/palermo-soho) (`palermo-soho`) | nunca | src/places/places.ts y src/places/details.ts |
-| 4 | lugar | [Parque Avellaneda](https://www.chehagamos.com/lugares/parque-avellaneda) (`parque-avellaneda`) | nunca | src/places/places.ts y src/places/details.ts |
-| 5 | lugar | [Parque Centenario](https://www.chehagamos.com/lugares/parque-centenario) (`parque-centenario`) | nunca | src/places/places.ts y src/places/details.ts |
-| 6 | lugar | [Parque Lezama](https://www.chehagamos.com/lugares/parque-lezama) (`parque-lezama`) | nunca | src/places/places.ts y src/places/details.ts |
-| 7 | lugar | [Parque de la Memoria](https://www.chehagamos.com/lugares/parque-memoria) (`parque-memoria`) | nunca | src/places/places.ts y src/places/details.ts |
-| 8 | lugar | [Pasaje Lanín](https://www.chehagamos.com/lugares/pasaje-lanin) (`pasaje-lanin`) | nunca | src/places/places.ts y src/places/details.ts |
-| 9 | lugar | [Planetario Galileo Galilei](https://www.chehagamos.com/lugares/planetario) (`planetario`) | nunca | src/places/places.ts y src/places/details.ts |
-| 10 | lugar | [Plaza Arenales](https://www.chehagamos.com/lugares/plaza-arenales) (`plaza-arenales`) | nunca | src/places/places.ts y src/places/details.ts |
+| 1 | lugar | [Plaza de Mayo y Casa Rosada](https://www.chehagamos.com/lugares/plaza-de-mayo) (`plaza-de-mayo`) | nunca | src/places/places.ts y src/places/details.ts |
+| 2 | lugar | [Plaza Flores y Basílica de San José de Flores](https://www.chehagamos.com/lugares/plaza-flores) (`plaza-flores`) | nunca | src/places/places.ts y src/places/details.ts |
+| 3 | lugar | [Plaza San Martín](https://www.chehagamos.com/lugares/plaza-san-martin) (`plaza-san-martin`) | nunca | src/places/places.ts y src/places/details.ts |
+| 4 | lugar | [Fundación Proa](https://www.chehagamos.com/lugares/proa) (`proa`) | nunca | src/places/places.ts y src/places/details.ts |
+| 5 | lugar | [Diques de Puerto Madero y Puente de la Mujer](https://www.chehagamos.com/lugares/puerto-madero) (`puerto-madero`) | nunca | src/places/places.ts y src/places/details.ts |
+| 6 | lugar | [Museo Benito Quinquela Martín](https://www.chehagamos.com/lugares/quinquela) (`quinquela`) | nunca | src/places/places.ts y src/places/details.ts |
+| 7 | lugar | [Reserva Ecológica Costanera Sur](https://www.chehagamos.com/lugares/reserva-costanera-sur) (`reserva-costanera-sur`) | nunca | src/places/places.ts y src/places/details.ts |
+| 8 | lugar | [Rosedal y Bosques de Palermo](https://www.chehagamos.com/lugares/rosedal) (`rosedal`) | nunca | src/places/places.ts y src/places/details.ts |
+| 9 | lugar | [Casco histórico de San Isidro](https://www.chehagamos.com/lugares/san-isidro) (`san-isidro`) | nunca | src/places/places.ts y src/places/details.ts |
+| 10 | lugar | [Teatro Colón](https://www.chehagamos.com/lugares/teatro-colon) (`teatro-colon`) | nunca | src/places/places.ts y src/places/details.ts |
 
 ## Qué se revisa en cada uno
 
@@ -29,16 +29,6 @@ Nunca inventar datos: lo que no se puede verificar en la fuente se saca o se dej
 
 ## Lo que sigue (próximos 3 días)
 
-- lugar · Plaza de Mayo y Casa Rosada (nunca)
-- lugar · Plaza Flores y Basílica de San José de Flores (nunca)
-- lugar · Plaza San Martín (nunca)
-- lugar · Fundación Proa (nunca)
-- lugar · Diques de Puerto Madero y Puente de la Mujer (nunca)
-- lugar · Museo Benito Quinquela Martín (nunca)
-- lugar · Reserva Ecológica Costanera Sur (nunca)
-- lugar · Rosedal y Bosques de Palermo (nunca)
-- lugar · Casco histórico de San Isidro (nunca)
-- lugar · Teatro Colón (nunca)
 - lugar · Delta de Tigre (nunca)
 - lugar · Usina del Arte (nunca)
 - plan · Playlist de tres momentos (2026-11-11)
@@ -59,3 +49,13 @@ Nunca inventar datos: lo que no se puede verificar en la fuente se saca o se dej
 - plan · Caminata de murales (2026-11-11)
 - plan · Noche de cortos (2026-11-11)
 - plan · Mímica por equipos (2026-11-11)
+- plan · Ronda de recomendaciones (2026-11-11)
+- plan · Desafío de cocina por equipos (2026-11-11)
+- plan · Mate y juego en la plaza (2026-11-11)
+- plan · Canasta de tesoros (2026-11-13)
+- plan · Rato de piso con espejo (2026-11-13)
+- plan · Concierto en el living (2026-11-13)
+- plan · Paseo de primeras veces (2026-11-13)
+- plan · Picnic de manta en la plaza (2026-11-13)
+- plan · Circuito de almohadones (2026-11-13)
+- plan · Búsqueda de colores en el barrio (2026-11-13)

@@ -130,7 +130,7 @@ export const PLACES: readonly Place[] = [
   // ---------- Centro ----------
   { id: 'plaza-de-mayo', name: 'Plaza de Mayo y Casa Rosada', barrio: 'Monserrat', zone: 'Centro', kind: 'Paseo', why: 'El corazón histórico del país: el Cabildo, la Catedral y la Casa Rosada alrededor de una misma plaza.', free: true },
   { id: 'teatro-colon', name: 'Teatro Colón', barrio: 'San Nicolás', zone: 'Centro', kind: 'Cultura', why: 'Una de las grandes salas líricas del mundo. Además de las funciones, tiene visitas guiadas.' },
-  { id: 'palacio-barolo', name: 'Palacio Barolo', barrio: 'Balvanera', zone: 'Centro', kind: 'Mirador', why: 'Edificio inspirado en la Divina Comedia, con visitas guiadas y vista a la Avenida de Mayo desde lo alto.' },
+  { id: 'palacio-barolo', name: 'Palacio Barolo', barrio: 'Balvanera', zone: 'Centro', kind: 'Mirador', why: 'Edificio inspirado en la Divina Comedia, con visitas guiadas y vista a la Avenida de Mayo desde lo alto.', verified: '2026-12-08' },
   { id: 'reserva-costanera-sur', name: 'Reserva Ecológica Costanera Sur', barrio: 'Puerto Madero', zone: 'Centro', kind: 'Parque', why: 'Senderos entre lagunas y pastizales junto al río, a pocas cuadras de los rascacielos.', free: true, kids: true },
   { id: 'puerto-madero', name: 'Diques de Puerto Madero y Puente de la Mujer', barrio: 'Puerto Madero', zone: 'Centro', kind: 'Paseo', why: 'Caminata junto al agua entre docks de ladrillo reciclados, ideal al atardecer.', free: true },
   { id: 'manzana-de-las-luces', name: 'Manzana de las Luces', barrio: 'Monserrat', zone: 'Centro', kind: 'Museo', why: 'Conjunto de edificios coloniales de Monserrat, con la Iglesia de San Ignacio y visitas guiadas.', verified: '2026-12-06' },
@@ -142,10 +142,10 @@ export const PLACES: readonly Place[] = [
   // ---------- Palermo y Chacarita ----------
   { id: 'jardin-japones', name: 'Jardín Japonés', barrio: 'Palermo', zone: 'Palermo y Chacarita', kind: 'Parque', why: 'Estanques con carpas, puentes y un paseo tranquilo en medio de los bosques de Palermo.', kids: true, verified: '2026-12-06' },
   { id: 'rosedal', name: 'Rosedal y Bosques de Palermo', barrio: 'Palermo', zone: 'Palermo y Chacarita', kind: 'Parque', why: 'Lagos, botes, miles de rosas y el parque más grande para pasar la tarde al aire libre.', free: true, kids: true, mapQuery: 'Rosedal de Palermo' },
-  { id: 'planetario', name: 'Planetario Galileo Galilei', barrio: 'Palermo', zone: 'Palermo y Chacarita', kind: 'Museo', why: 'El edificio con forma de nave espacial, con funciones en la cúpula para grandes y chicos.', kids: true },
+  { id: 'planetario', name: 'Planetario Galileo Galilei', barrio: 'Palermo', zone: 'Palermo y Chacarita', kind: 'Museo', why: 'El edificio con forma de nave espacial, con funciones en la cúpula para grandes y chicos.', kids: true, verified: '2026-12-08' },
   { id: 'malba', name: 'MALBA', barrio: 'Palermo', zone: 'Palermo y Chacarita', kind: 'Museo', why: 'Museo de arte latinoamericano moderno y contemporáneo, con cine propio.', mapQuery: 'MALBA Museo de Arte Latinoamericano de Buenos Aires', verified: '2026-12-06' },
   { id: 'jardin-botanico', name: 'Jardín Botánico Carlos Thays', barrio: 'Palermo', zone: 'Palermo y Chacarita', kind: 'Parque', why: 'Miles de especies de plantas, invernaderos y senderos a la sombra.', free: true, kids: true, verified: '2026-12-07' },
-  { id: 'palermo-soho', name: 'Plaza Serrano y Palermo Soho', barrio: 'Palermo', zone: 'Palermo y Chacarita', kind: 'Paseo', why: 'Calles empedradas con diseño, bares y murales para caminar sin rumbo.', free: true, mapQuery: 'Plaza Serrano, Palermo' },
+  { id: 'palermo-soho', name: 'Plaza Serrano y Palermo Soho', barrio: 'Palermo', zone: 'Palermo y Chacarita', kind: 'Paseo', why: 'Calles empedradas con diseño, bares y murales para caminar sin rumbo.', free: true, mapQuery: 'Plaza Serrano, Palermo', verified: '2026-12-08' },
   { id: 'cementerio-chacarita', name: 'Cementerio de la Chacarita', barrio: 'Chacarita', zone: 'Palermo y Chacarita', kind: 'Paseo', why: 'El cementerio más grande de la ciudad, donde descansa Gardel; patrimonio y silencio.', verified: '2026-12-05' },
   { id: 'mercado-de-pulgas', name: 'Mercado de Pulgas', barrio: 'Colegiales', zone: 'Palermo y Chacarita', kind: 'Feria y mercado', why: 'Galpón lleno de muebles antiguos, objetos raros y cosas para revolver.', mapQuery: 'Mercado de Pulgas, Colegiales', verified: '2026-12-06' },
 
@@ -157,7 +157,7 @@ export const PLACES: readonly Place[] = [
   { id: 'barrio-chino', name: 'Barrio Chino', barrio: 'Belgrano', zone: 'Norte', kind: 'Feria y mercado', why: 'Pocas cuadras con almacenes asiáticos, comida callejera y su arco de entrada.', mapQuery: 'Barrio Chino, Arribeños, Belgrano', verified: '2026-12-05' },
   { id: 'barrancas-belgrano', name: 'Barrancas de Belgrano', barrio: 'Belgrano', zone: 'Norte', kind: 'Parque', why: 'Parque en desnivel con glorieta y árboles añosos, a metros del Barrio Chino.', free: true, kids: true, verified: '2026-12-05' },
   { id: 'museo-larreta', name: 'Museo de Arte Español Enrique Larreta', barrio: 'Belgrano', zone: 'Norte', kind: 'Museo', why: 'Casona con arte español y un jardín andaluz escondido.', verified: '2026-12-07' },
-  { id: 'parque-memoria', name: 'Parque de la Memoria', barrio: 'Belgrano', zone: 'Norte', kind: 'Parque', why: 'Monumento a las víctimas del terrorismo de Estado, frente al río.', free: true, mapQuery: 'Parque de la Memoria, Costanera Norte' },
+  { id: 'parque-memoria', name: 'Parque de la Memoria', barrio: 'Belgrano', zone: 'Norte', kind: 'Parque', why: 'Monumento a las víctimas del terrorismo de Estado, frente al río.', free: true, mapQuery: 'Parque de la Memoria, Costanera Norte', verified: '2026-12-08' },
   { id: 'parque-saavedra', name: 'Parque Saavedra', barrio: 'Saavedra', zone: 'Norte', kind: 'Parque', why: 'Parque de barrio amplio, con juegos y pasto para una tarde tranquila.', free: true, kids: true, verified: '2026-12-06' },
 
   // ---------- Sur ----------
@@ -167,20 +167,18 @@ export const PLACES: readonly Place[] = [
   { id: 'usina-del-arte', name: 'Usina del Arte', barrio: 'La Boca', zone: 'Sur', kind: 'Cultura', why: 'Ex usina eléctrica con conciertos, muestras y actividades para chicos.', kids: true },
   { id: 'proa', name: 'Fundación Proa', barrio: 'La Boca', zone: 'Sur', kind: 'Museo', why: 'Arte contemporáneo frente a la Vuelta de Rocha, con una terraza con vista al Riachuelo.' },
   { id: 'quinquela', name: 'Museo Benito Quinquela Martín', barrio: 'La Boca', zone: 'Sur', kind: 'Museo', why: 'La casa del pintor del puerto de La Boca, con terrazas llenas de esculturas.' },
-  { id: 'pasaje-lanin', name: 'Pasaje Lanín', barrio: 'Barracas', zone: 'Sur', kind: 'Paseo', why: 'Una cuadra entera cubierta de mosaicos de colores en las fachadas.', free: true },
-  { id: 'parque-lezama', name: 'Parque Lezama', barrio: 'San Telmo', zone: 'Sur', kind: 'Parque', why: 'Parque histórico en barranca, al lado del Museo Histórico Nacional.', free: true, kids: true },
-  { id: 'museo-pasion-boquense', name: 'La Bombonera y su museo', barrio: 'La Boca', zone: 'Sur', kind: 'Museo', why: 'El estadio de Boca Juniors y el museo del club, para futboleros.', kids: true, mapQuery: 'Museo de la Pasión Boquense' },
-
+  { id: 'pasaje-lanin', name: 'Pasaje Lanín', barrio: 'Barracas', zone: 'Sur', kind: 'Paseo', why: 'Una cuadra entera cubierta de mosaicos de colores en las fachadas.', free: true, verified: '2026-12-08' },
+  { id: 'parque-lezama', name: 'Parque Lezama', barrio: 'San Telmo', zone: 'Sur', kind: 'Parque', why: 'Parque histórico en barranca, al lado del Museo Histórico Nacional.', free: true, kids: true, verified: '2026-12-08' },
+  { id: 'museo-pasion-boquense', name: 'La Bombonera y su museo', barrio: 'La Boca', zone: 'Sur', kind: 'Museo', why: 'El estadio de Boca Juniors y el museo del club, para futboleros.', kids: true, mapQuery: 'Museo de la Pasión Boquense', verified: '2026-12-08' },
   // ---------- Oeste ----------
   { id: 'feria-mataderos', name: 'Feria de Mataderos', barrio: 'Mataderos', zone: 'Oeste', kind: 'Feria y mercado', why: 'Feria criolla con comidas regionales, artesanías y folclore en la calle. Funciona solo algunos días: consultá antes.', mapQuery: 'Feria de Mataderos, Lisandro de la Torre y Avenida de los Corrales', verified: '2026-12-05' },
-  { id: 'parque-centenario', name: 'Parque Centenario', barrio: 'Caballito', zone: 'Oeste', kind: 'Parque', why: 'Lago, anfiteatro y feria de libros alrededor; un clásico del centro geográfico de la ciudad.', free: true, kids: true },
+  { id: 'parque-centenario', name: 'Parque Centenario', barrio: 'Caballito', zone: 'Oeste', kind: 'Parque', why: 'Lago, anfiteatro y feria de libros alrededor; un clásico del centro geográfico de la ciudad.', free: true, kids: true, verified: '2026-12-08' },
   { id: 'museo-ciencias-naturales', name: 'Museo Argentino de Ciencias Naturales', barrio: 'Caballito', zone: 'Oeste', kind: 'Museo', why: 'Dinosaurios, minerales y animales: el museo de ciencias para ir con chicos.', kids: true, mapQuery: 'Museo Argentino de Ciencias Naturales Bernardino Rivadavia', verified: '2026-12-07' },
   { id: 'mercado-progreso', name: 'Mercado del Progreso', barrio: 'Caballito', zone: 'Oeste', kind: 'Feria y mercado', why: 'Mercado de barrio de más de cien años, con puestos de comida.', verified: '2026-12-07' },
   { id: 'homero-manzi', name: 'Esquina Homero Manzi', barrio: 'Boedo', zone: 'Oeste', kind: 'Café y bar', why: 'Café notable en San Juan y Boedo, la esquina que nombra el tango “Sur”.', verified: '2026-12-07' },
   { id: 'plaza-flores', name: 'Plaza Flores y Basílica de San José de Flores', barrio: 'Flores', zone: 'Oeste', kind: 'Paseo', why: 'El centro del antiguo pueblo de Flores, con su basílica y su feria de plaza.', free: true },
-  { id: 'parque-avellaneda', name: 'Parque Avellaneda', barrio: 'Parque Avellaneda', zone: 'Oeste', kind: 'Parque', why: 'Parque grande con casona histórica, árboles añosos y mucho verde para una tarde de barrio.', free: true, kids: true },
-  { id: 'plaza-arenales', name: 'Plaza Arenales', barrio: 'Villa Devoto', zone: 'Oeste', kind: 'Paseo', why: 'El corazón de Villa Devoto, con casonas, la basílica y calles tranquilas para caminar.', free: true, mapQuery: 'Plaza Arenales, Villa Devoto' },
-
+  { id: 'parque-avellaneda', name: 'Parque Avellaneda', barrio: 'Parque Avellaneda', zone: 'Oeste', kind: 'Parque', why: 'Parque grande con casona histórica, árboles añosos y mucho verde para una tarde de barrio.', free: true, kids: true, verified: '2026-12-08' },
+  { id: 'plaza-arenales', name: 'Plaza Arenales', barrio: 'Villa Devoto', zone: 'Oeste', kind: 'Paseo', why: 'El corazón de Villa Devoto, con casonas, la basílica y calles tranquilas para caminar.', free: true, mapQuery: 'Plaza Arenales, Villa Devoto', verified: '2026-12-08' },
   // ---------- Escapadas cerca ----------
   { id: 'tigre', name: 'Delta de Tigre', barrio: 'Tigre', zone: 'Escapadas', kind: 'Paseo', why: 'Ríos e islas a una hora en tren desde Retiro: lanchas, Puerto de Frutos y recreos.', kids: true, mapQuery: 'Puerto de Frutos, Tigre' },
   { id: 'san-isidro', name: 'Casco histórico de San Isidro', barrio: 'San Isidro', zone: 'Escapadas', kind: 'Paseo', why: 'Catedral neogótica, barrancas con vista al río y calles de casonas.', free: true, mapQuery: 'Catedral de San Isidro' },
@@ -420,6 +418,10 @@ export const PLACES: readonly Place[] = [
   { id: 'al-fondo-bar', name: 'Al Fondo Bar', barrio: 'Núñez', zone: 'Norte', kind: 'Coctelería', why: 'Bar oculto de Núñez al fondo de un restaurante, al que se llega por una escalera.', mapQuery: 'Al Fondo Bar, Campos Salles 2145, Núñez, Buenos Aires', photo: false, verified: '2026-12-07' },
   { id: 'la-cana-vermuteria', name: 'La Caña Vermutería', barrio: 'Villa del Parque', zone: 'Oeste', kind: 'Coctelería', why: 'Vermutería de Villa del Parque con tapas españolas, especializada en vermut blanco de elaboración propia.', mapQuery: 'La Caña Vermutería, Marcos Sastre 3301, Villa del Parque, Buenos Aires', photo: false, verified: '2026-12-07' },
   { id: 'los-bohemios', name: 'Los Bohemios (Club Atlanta)', barrio: 'Villa Crespo', zone: 'Palermo y Chacarita', kind: 'Bodegón', why: 'Bodegón del Club Atlético Atlanta, Sitio de Interés Cultural, famoso por sus milanesas gigantes y su ambiente de club.', mapQuery: 'Club Atlético Atlanta, Humboldt, Villa Crespo, Buenos Aires', photo: false, verified: '2026-12-07' },
+  { id: 'bar-britanico', name: 'Bar Británico', barrio: 'San Telmo', zone: 'Sur', kind: 'Bar notable', why: 'Café de esquina de 1928 frente al Parque Lezama, con revestimiento de roble original.', verified: '2026-12-08' },
+  { id: 'bar-de-cao', name: 'Bar de Cao', barrio: 'San Cristóbal', zone: 'Centro', kind: 'Bar notable', why: 'Café histórico de San Cristóbal, que empezó como almacén de los hermanos Cao.', verified: '2026-12-08' },
+  { id: 'bar-el-estano-1880', name: 'Bar El Estaño 1880', barrio: 'La Boca', zone: 'Sur', kind: 'Bar notable', why: 'Café y restaurante de La Boca desde 1880, con un mostrador de estaño de 3,5 metros.', verified: '2026-12-08' },
+  { id: 'bar-la-academia', name: 'Bar La Academia', barrio: 'San Nicolás', zone: 'Centro', kind: 'Bar notable', why: 'Bar notable casi centenario, con pool, billar y juegos en un piso superior.', verified: '2026-12-08' },
 ];
 
 

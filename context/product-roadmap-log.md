@@ -4,6 +4,40 @@ Lo escribe la skill `daily-product-growth-engine` (comando `/mejora-diaria` y ru
 nuevo va arriba. Estados: **Propuesta** → **Aprobado (fecha)** → **Hecho (fecha, commit)** → resultado a los 7 días.
 Para aprobar alcanza con decir "Aprobado el #N".
 
+## 2026-12-08 (martes, feriado; el miércoles 9 llueve 92 %)
+
+Foto del día: 548 sesiones en diciembre (78 por día; 77 de Google, 132 de redes), 42 entradas a `/agenda/feriado-8-de-diciembre` (109 impresiones, posición 7,7), la guía de piletas con 350 impresiones y "planes con amigos sin gastar" con 40 en posición 21,1.
+
+### #13 · Después del feriado: la página del 8 de diciembre manda al siguiente plan
+- **Frente:** UX y retención
+- **Qué es:** cuando termina una fecha especial (feriado, finde largo), su página muestra arriba "Ya pasó: lo que viene" con el enlace al finde siguiente y a lo gratis, en lugar de una lista vacía o vencida.
+- **Por qué mueve la aguja:** `/agenda/feriado-8-de-diciembre` es la 2.ª entrada del sitio (42 sesiones) y vence hoy; sin salida, esas visitas rebotan.
+- **Qué archivos toca:** `src/events/landings.ts`, `src/pages/` de fecha especial, tests de landings.
+- **Impacto esperado:** 42 sesiones de entrada; se mide con las visitas que pasan a una segunda página.
+- **Esfuerzo:** chico. **Riesgo:** que el aviso aparezca antes de tiempo; se prueba con fechas simuladas.
+- **Plan técnico:** 1. Detectar fecha vencida. 2. Bloque con enlaces. 3. Tests con fecha simulada. 4. Celular y modo oscuro.
+- **Estado:** Propuesta
+
+### #14 · Fichas de agenda vencidas: "Lo que sigue de este tipo"
+- **Frente:** SEO/GEO
+- **Qué es:** en cada ficha de una actividad ya terminada, enlazar a la próxima del mismo tipo y barrio, y mantener la ficha indexable con aviso de "terminó".
+- **Por qué mueve la aguja:** `/agenda/tba-1t1ckhb` tiene 122 impresiones (posición 10,6) y termina sin clics; recibe búsqueda pero no deja a nadie en el sitio.
+- **Qué archivos toca:** `src/pages/` de ficha de agenda, `src/events/`, tests de SEO.
+- **Impacto esperado:** 122 impresiones de esa ficha, más las de otras vencidas; se mide en Search Console a los 14 días.
+- **Esfuerzo:** mediano. **Riesgo:** enlazar a algo no vigente; solo se enlaza lo que está en la agenda curada.
+- **Plan técnico:** 1. Elegir similares por tipo y barrio. 2. Bloque y aviso. 3. JSON-LD con estado. 4. Tests y check.
+- **Estado:** Propuesta
+
+### #15 · "¿A cuál vamos?": votar entre 3 planes por WhatsApp
+- **Frente:** marketing y viralidad
+- **Qué es:** desde Mi finde, un enlace que muestra 3 planes elegidos para que el grupo responda por WhatsApp cuál prefiere; sin cuentas ni datos personales.
+- **Por qué mueve la aguja:** la guía "planes con amigos" tiene 40 impresiones en posición 21,1: hay búsqueda de salidas en grupo; las redes traen 132 de 548 sesiones.
+- **Qué archivos toca:** `src/pages/` (Mi finde), `src/analytics/`, `docs/ANALYTICS_EVENTOS.md`.
+- **Impacto esperado:** exploración; se mide con compartidos del enlace y visitas que vuelven desde WhatsApp.
+- **Esfuerzo:** mediano. **Riesgo:** parecerse a #6; se arma sobre la misma lista guardada.
+- **Plan técnico:** 1. Elegir 3 guardados. 2. Texto de WhatsApp. 3. Evento sin datos personales. 4. Tests y celular.
+- **Estado:** Propuesta
+
 ## 2026-12-07 (lunes; el martes 8 feriado y el miércoles 9 llueve 92 %)
 
 Foto del día: 453 sesiones en diciembre (76 por día; 34 de Google, 102 de redes), 164 de 199 actividades sin foto, la ficha en inglés del Teatro Colón con 33 entradas y la guía de piletas con 264 impresiones en posición 8,3.

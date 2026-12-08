@@ -64,3 +64,8 @@ Formato: `- AAAA-MM-DD · agente · aprendizaje (dato que lo respalda) → qué 
 - El video del día se armaba una vez y no se rehacía si la pieza cambiaba: ningún reel salió con voz aunque la
   plantilla estaba aprobada. Ahora el sello guarda la huella del guion. Lección general: cuando un robot regenera un
   archivo público con el mismo nombre, verificar la versión (tamaño o huella), no solo que responda 200.
+
+## 2026-12-08 · Fotos de Commons: mirar antes de subir
+- La búsqueda "Edificio del Café-Palacio" devolvió una foto de Medellín para un bar de Chacarita. Un título parecido no alcanza:
+  hay que mirar cada foto nueva (hoja de contacto) y descartar la que no es del lugar ni de Buenos Aires.
+- Planetario Galileo Galilei: la fuente oficial no publica horarios ni funciones vigentes; quedan sin afirmar.

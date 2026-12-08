@@ -23,6 +23,7 @@ export const PLACE_DETAILS: Readonly<Record<string, PlaceDetail>> = {
   'palacio-barolo': {
     about: 'Un edificio de principios del siglo XX inspirado en la Divina Comedia, con un faro en la cúpula. Las visitas guiadas suben hasta lo alto, desde donde se ve la Avenida de Mayo, el Congreso y buena parte de la ciudad.',
     tip: 'Las visitas al atardecer o de noche son las más lindas por la vista; confirmá días y modalidades en su sitio oficial.',
+    source: 'https://turismo.buenosaires.gob.ar/es/atractivo/palacio-barolo',
   },
   'reserva-costanera-sur': {
     about: 'Una reserva natural junto al Río de la Plata, a pocas cuadras de los rascacielos de Puerto Madero. Tiene senderos entre lagunas y pastizales, cientos de especies de aves y es uno de los mejores lugares para caminar o andar en bici en la ciudad.',
@@ -64,6 +65,7 @@ export const PLACE_DETAILS: Readonly<Record<string, PlaceDetail>> = {
   planetario: {
     about: 'El Planetario Galileo Galilei, con su edificio en forma de nave espacial, es un ícono de Palermo. Tiene funciones en la cúpula sobre el cielo y el universo, exposiciones y actividades para grandes y chicos.',
     tip: 'Las funciones suelen agotarse los fines de semana: conseguí entradas con anticipación en el sitio oficial.',
+    source: 'https://turismo.buenosaires.gob.ar/es/atractivo/planetario-galileo-galilei',
   },
   malba: {
     about: 'El Museo de Arte Latinoamericano de Buenos Aires reúne una de las colecciones más importantes de arte moderno y contemporáneo de la región, con obras de Frida Kahlo, Diego Rivera, Xul Solar y Antonio Berni. Tiene muestras temporarias y un cine propio.',
@@ -77,6 +79,7 @@ export const PLACE_DETAILS: Readonly<Record<string, PlaceDetail>> = {
   'palermo-soho': {
     about: 'La zona alrededor de Plaza Serrano, en Palermo, es el centro del diseño, los bares y la vida nocturna porteña. Calles empedradas, casas bajas, murales y tiendas de diseño independiente se recorren a pie sin rumbo fijo.',
     tip: 'De día es para caminar y mirar vidrieras; de noche, para salir. Los fines de semana hay ferias de diseño en la plaza.',
+    source: 'https://turismo.buenosaires.gob.ar/es/atractivo/feria-de-plaza-julio-cort%C3%A1zar',
   },
   'cementerio-chacarita': {
     about: 'El cementerio más grande de la ciudad, donde descansan Carlos Gardel y otras figuras de la cultura argentina. Sus galerías, bóvedas y esculturas lo convierten en un recorrido silencioso por la historia porteña.',
@@ -117,8 +120,9 @@ export const PLACE_DETAILS: Readonly<Record<string, PlaceDetail>> = {
     source: 'https://buenosaires.gob.ar/cultura/museos/museolarreta',
   },
   'parque-memoria': {
-    about: 'Un espacio de memoria a orillas del río, en Núñez, dedicado a las víctimas del terrorismo de Estado. Incluye un monumento con miles de nombres, esculturas y una sala de exposiciones.',
+    about: 'Un espacio de memoria a orillas del río, en Núñez, dedicado a las víctimas del terrorismo de Estado. Incluye un monumento con miles de nombres, esculturas premiadas en un concurso internacional, un centro de información y la sala PAyS (Presentes Ahora y Siempre).',
     tip: 'Es un lugar para recorrer con calma y en silencio; la vista al río acompaña la reflexión.',
+    source: 'https://turismo.buenosaires.gob.ar/es/atractivo/parque-de-la-memoria',
   },
   'parque-saavedra': {
     about: 'Un parque amplio en Saavedra, con árboles, pasto y un patio de juegos con calesita que la Ciudad renovó. Lo eligen las familias del barrio para pasar la tarde.',
@@ -154,22 +158,26 @@ export const PLACE_DETAILS: Readonly<Record<string, PlaceDetail>> = {
   'pasaje-lanin': {
     about: 'Una cuadra de Barracas donde el artista Marino Santa María cubrió las fachadas de las casas con mosaicos de colores. Es una galería de arte a cielo abierto, gratuita y siempre abierta.',
     tip: 'Es una parada corta: sumala a un recorrido por La Boca o San Telmo.',
+    source: 'https://turismo.buenosaires.gob.ar/es/atractivo/calle-lanin',
   },
   'parque-lezama': {
     about: 'Un parque histórico en barranca, en el límite entre San Telmo y La Boca, con árboles enormes, esculturas y el Museo Histórico Nacional. Según la tradición, en esa zona se fundó por primera vez la ciudad.',
     tip: 'Es el cierre ideal de un domingo en la feria de San Telmo.',
+    source: 'https://turismo.buenosaires.gob.ar/es/atractivo/parque-lezama',
   },
   'museo-pasion-boquense': {
     about: 'La Bombonera es el estadio de Boca Juniors, uno de los más famosos del mundo por su forma y su ambiente. El museo del club cuenta su historia y suele incluir recorridos por el estadio.',
     tip: 'Los días de partido la zona cambia por completo: para la visita, elegí un día sin fútbol y confirmá en el sitio oficial.',
+    source: 'https://turismo.buenosaires.gob.ar/es/atractivo/museo-de-la-pasion-boquense',
   },
   'feria-mataderos': {
     about: 'Una feria criolla en Mataderos con artesanías, comida típica, música folclórica y, a veces, destrezas gauchas. Es la forma de conocer el lado más tradicional de la ciudad sin salir de ella.',
     tip: 'Funciona según la temporada y el día: confirmá antes de ir. Andá con hambre de empanadas y locro.',
   },
   'parque-centenario': {
-    about: 'Un parque circular en el centro geográfico de la ciudad, en Caballito, con un lago, ferias de fin de semana y el Museo de Ciencias Naturales enfrente. Es un clásico de las familias del barrio.',
+    about: 'Un parque circular en el centro geográfico de la ciudad, en Caballito, con un lago con patos y un muelle mirador, el anfiteatro Eva Perón con espectáculos gratuitos, ferias de fin de semana y el Museo de Ciencias Naturales enfrente. Es un clásico de las familias del barrio.',
     tip: 'Los fines de semana hay feria de libros usados y artesanías alrededor del parque.',
+    source: 'https://turismo.buenosaires.gob.ar/es/atractivo/parque-centenario',
   },
   'museo-ciencias-naturales': {
     about: 'El Museo Argentino de Ciencias Naturales Bernardino Rivadavia, frente al Parque Centenario, tiene esqueletos de dinosaurios, fósiles, minerales y animales de todo el país. Es uno de los planes favoritos para ir con chicos.',
@@ -193,10 +201,12 @@ export const PLACE_DETAILS: Readonly<Record<string, PlaceDetail>> = {
   'parque-avellaneda': {
     about: 'Un parque grande del oeste porteño, con árboles centenarios, la casona histórica de los Olivera y actividades culturales. Es un lugar tranquilo para pasar el día al aire libre.',
     tip: 'Ideal para un picnic de fin de semana lejos de los parques más concurridos.',
+    source: 'https://turismo.buenosaires.gob.ar/es/atractivo/parque-avellaneda',
   },
   'plaza-arenales': {
     about: 'El centro del barrio de Villa Devoto, con árboles, bancos y casas señoriales alrededor. Es una muestra de la Buenos Aires residencial y tranquila del oeste.',
     tip: 'Caminá las calles alrededor de la plaza: Devoto es uno de los barrios más arbolados de la ciudad.',
+    source: 'https://buenosaires.gob.ar/plaza-arenales',
   },
   tigre: {
     about: 'El Delta del Paraná, en Tigre, es un laberinto de islas y canales a menos de una hora de la ciudad. Se recorre en lancha colectiva o en paseos en barco, y en la costa están el Puerto de Frutos y museos.',
@@ -473,6 +483,26 @@ export const PLACE_DETAILS: Readonly<Record<string, PlaceDetail>> = {
     about: 'Según la página de turismo de la Ciudad, es uno de los cinco restaurantes más antiguos de Buenos Aires: lo fundaron en 1896 dos inmigrantes españoles y es conocido por su puchero de gallina. Pasaron por sus mesas Carlos Gardel y Federico García Lorca; estuvo cerrado 34 años, reabrió en 2017 y en 2019 fue declarado Sitio de Interés Cultural.',
     tip: 'Queda sobre Callao, cerca del Congreso: combinalo con el Palacio Barolo o la Avenida de Mayo. Confirmá días, horarios y reservas en la fuente.',
     source: 'https://turismo.buenosaires.gob.ar/es/gastronomico/el-tropezon',
+  },
+  'bar-britanico': {
+    about: 'Café de esquina frente al Parque Lezama, abierto desde 1928, que conserva su revestimiento original de roble y gran parte de su decoración histórica. Funcionó antes como La Cosechera y tomó su nombre actual por la clientela anglosajona de la zona.',
+    tip: 'Va bien como cierre de un paseo por el Parque Lezama y San Telmo. Confirmá días y horarios en la fuente.',
+    source: 'https://turismo.buenosaires.gob.ar/es/gastronomico/bar-britanico',
+  },
+  'bar-de-cao': {
+    about: 'Un café con historia que empezó como almacén y despacho de bebidas de los hermanos José y Vicente Cao y reabrió en 2005 en San Cristóbal, un barrio de cafés tradicionales.',
+    tip: 'Sumalo a un recorrido por los bares notables de San Cristóbal. Confirmá días y horarios en la fuente.',
+    source: 'https://turismo.buenosaires.gob.ar/es/gastronomico/bar-de-cao',
+  },
+  'bar-el-estano-1880': {
+    about: 'Café y restaurante en la esquina de Aristóbulo del Valle e Hernandarias, activo en la zona desde 1880. Es famoso por su mostrador de estaño de 3,5 metros y por haber reunido a vecinos ilustres, como el pintor Quinquela Martín.',
+    tip: 'Queda cerca del Museo Quinquela Martín y de Caminito: combinalo con un paseo por La Boca. Confirmá días y horarios en la fuente.',
+    source: 'https://turismo.buenosaires.gob.ar/es/gastronomico/bar-el-estaño-1880',
+  },
+  'bar-la-academia': {
+    about: 'Un bar notable de casi cien años que se mudó de Callao y Corrientes a Montevideo 341 y reabrió en 2025. Tiene planta baja para comer, sala de pool y billar y un piso superior con metegol, ping pong y ajedrez.',
+    tip: 'Es un plan para ir en grupo y jugar. Confirmá días y horarios en la fuente: la página indica atención extendida solo algunos días.',
+    source: 'https://turismo.buenosaires.gob.ar/es/gastronomico/bar-la-academia',
   },
   'bar-el-colonial': {
     about: 'Es un Bar Notable de Monserrat que abrió a comienzos del siglo XX como almacén y bar, y conserva partes de ladrillo de la época colonial. Se lo conoce por el café y por los sándwiches de fiambres regionales; está a una cuadra de la Manzana de las Luces y aparece en películas argentinas como Nueve reinas.',

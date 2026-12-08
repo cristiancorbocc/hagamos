@@ -1,6 +1,6 @@
 {
   "places": {
-    "total": 267,
+    "total": 281,
     "withoutPhoto": [
       "teatro-ciego",
       "palacio-libertad",
@@ -29,7 +29,21 @@
       "anafe",
       "una-cancion-coreana",
       "club-chacabuco",
-      "el-buzon"
+      "el-buzon",
+      "harrison",
+      "la-uat",
+      "franks-bar",
+      "victoria-brown",
+      "the-hole",
+      "al-fondo-bar",
+      "la-cana-vermuteria",
+      "los-bohemios",
+      "bar-britanico",
+      "bar-de-cao",
+      "bar-el-estano-1880",
+      "bar-la-academia",
+      "bar-palacio",
+      "bar-la-buena-medida"
     ],
     "byLicense": {
       "CC BY-SA": 165,
@@ -250,7 +264,7 @@
     ]
   },
   "events": {
-    "total": 199,
+    "total": 188,
     "withoutPhoto": [
       "pl-1uarvxx",
       "pl-1vi6hg2",
@@ -267,29 +281,17 @@
       "tba-c3mj8",
       "tba-2kts6d",
       "tba-19xrp73",
-      "tba-6on4oe",
       "tba-157ph5m",
-      "tba-1eto9aq",
-      "tba-v25mh8",
       "tba-1thay0d",
       "tba-1thf661",
-      "tba-brjr4g",
-      "tba-jleq1z",
-      "tba-prccep",
-      "tba-1mxacnm",
       "tba-c0nvpc",
       "tba-ixvw79",
-      "tba-1y37pqt",
       "tba-pf0un",
       "tba-cx7mqr",
       "tba-1pno92t",
-      "tba-11zfl0z",
-      "tba-t86yxa",
       "tba-1sfzhlm",
-      "tba-19cteet",
       "ct-1rk5fg4",
       "pl-qsucxt",
-      "tba-1bwd468",
       "tba-1cob168",
       "tba-lht1sn",
       "pl-yo7ch6",
@@ -334,7 +336,6 @@
       "cur-disney-celebra-navidad-movistar-arena",
       "cur-mana-vivir-sin-aire-river-2026",
       "cur-generacion-festival-de-streamers-ba-ferial",
-      "cur-navidad-avenida-de-mayo-2026",
       "cur-visita-villa-devoto-plaza-arenales-2026",
       "cur-visita-casal-de-catalunya-2026",
       "cur-visita-museo-numismatico-bcra-2026",
@@ -377,13 +378,11 @@
       "cur-club-69-niceto-2026",
       "cur-fiesta-motel-niceto-2026",
       "cur-festival-plasma-niceto-2026",
-      "cur-fiesta-rose-humboldt-2026",
       "cur-final-de-fiesta-atca-niceto-2026",
       "cur-2h-fiesta-niceto-2026",
       "cur-bailaromorir-aftershow-humboldt-2026",
       "cur-matine-hay-plan-konex-2026",
       "cur-la-rolinga-stone-konex-2026",
-      "cur-woody-allen-night-bebop-2026",
       "cur-baptiste-herbin-minino-garay-bebop-2026",
       "cur-bebop-rb-collective-miercoles-2026",
       "cur-trio-oriental-bebop-2026",
@@ -409,23 +408,30 @@
       "cur-impertinente-senorita-orquesta-bebop-2026",
       "cur-bourbon-sweethearts-bebop-2026",
       "cur-petite-suite-filarmonica-colon-2026",
+      "cur-atardecer-teatro-colon-2026",
       "cur-voces-cruzadas-debussy-martinu-colon-2026",
       "cur-chukujam-v5-konex-2026",
       "cur-bingo-drag-binguisima-konex-2026",
       "cur-literatura-y-dictadura-cooperacion-2026",
       "cur-industria-proa-2026",
       "cur-lamisovski-trio-recoleta-2026-12-11",
-      "cur-prisionero-de-zenda-recoleta-2026-12-12"
+      "cur-prisionero-de-zenda-recoleta-2026-12-12",
+      "cur-back-to-black-20-anos-bebop",
+      "cur-marta-te-amo-bebop",
+      "cur-coltrane-sound-bebop",
+      "cur-burin-de-urquiza-giunta-bebop",
+      "cur-brazil-buraschi-bebop",
+      "cur-escuela-oficios-teatrales-muestra-ribera"
     ],
     "illustrative": 0,
-    "real": 35
+    "real": 32
   },
   "pool": {
-    "total": 304,
+    "total": 365,
     "byLicense": {
-      "CC BY-SA": 219,
-      "Sin atribución": 28,
-      "CC BY": 57
+      "CC BY-SA": 248,
+      "Sin atribución": 39,
+      "CC BY": 78
     }
   },
   "referencias": {
@@ -434,6 +440,7 @@
     "gastronomia": 23,
     "aire-libre": 48,
     "escapadas": 14,
+    "casa": 61,
     "otros": 16
   },
   "heavy": [

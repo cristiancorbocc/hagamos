@@ -17,9 +17,9 @@ Lo que tienen y nos falta: un título con las fechas exactas del finde (ej. "del
 
 | # | Tarea | Página o búsqueda | Por qué (el dato) | Visitas esperadas | Tipo | Estado |
 |---|---|---|---|---|---|---|
-| 1 | Título y h1 de `/agenda/este-finde` con las fechas exactas del finde (sábado y domingo) | "qué hacer este finde en Buenos Aires" | Meteored gana con fechas en el título; la nuestra está en pos. 17,5 | Alta | Mejorar | Pendiente |
+| 1 | Título y h1 de `/agenda/este-finde` con las fechas exactas del finde (sábado y domingo) | "qué hacer este finde en Buenos Aires" | Meteored gana con fechas en el título; la nuestra está en pos. 17,5 | Alta | Mejorar | Hecho (ya en el código y en dist/, 08/12) |
 | 2 | Que la agenda sume fichas con foco en "gratis" y barrios sur y oeste | `/agenda/gratis` (pos. 21) | 6 impr.; los listados diarios dominan | Alta | Mejorar | Pendiente (curador) |
-| 3 | Subir `/agenda/hoy` (pos. 30) y `/agenda` (pos. 46) con primer párrafo de respuesta directa | "qué hacer hoy en Buenos Aires" | 17 y 11 impr. con 0 clics | Media | Mejorar | Pendiente |
+| 3 | Subir `/agenda/hoy` (pos. 30) y `/agenda` (pos. 46) con primer párrafo de respuesta directa | "qué hacer hoy en Buenos Aires" | 17 y 11 impr. con 0 clics | Media | Mejorar | Hecho (ya en el código y en dist/, 08/12) |
 | 4 | Revisar descripción de la guía del finde largo: pasado el martes 8, apuntar a "finde" siguiente | guía del 8 de diciembre | 58 impr., CTR 1,7 %; el evento vence mañana | Media | Mejorar | Pendiente (09/12) |
 | 5 | Probar otra variante de título en la guía de pareja (pos. 66,7) | "planes en pareja" | Cambió el 06/12; esperar 14 días (20/12) | Baja | Mejorar | En medición |
 | 6 | Guía de Navidad y Año Nuevo: subir de pos. 15 a primera página | "qué hacer en Navidad y Año Nuevo" | 12 impr., pos. 15,2: es la que más cerca está | Media | Mejorar | Pendiente |
