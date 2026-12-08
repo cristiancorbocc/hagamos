@@ -1,4 +1,4 @@
-# Parte del orquestador · 2026-12-08 17:10 (Buenos Aires)
+# Parte del orquestador · 2026-12-08 17:11 (Buenos Aires)
 
 > Lo escribe `node scripts/orquestador.mjs`. Lo lee el orquestador (`.claude/agents/orquestador.md`), que despacha a
 > cada responsable, verifica y le deja al dueño solo lo que necesita una charla o una decisión.
@@ -8,6 +8,7 @@
 ## Redes (relojito)
 
 - 🔴 Turnos de hoy ya vencidos: 4.
+  - 08:00 (`publicado/2026-12-08-3.json`): salió 6 min tarde
   - 10:30 (`publicado/2026-12-08-5.json`): falta en threads
   - 15:30 (`publicado/2026-12-08-6.json`): no salió en ninguna red
 - 🟢 Cola de las próximas 24 h: todos los turnos tienen pieza y validan.
@@ -16,7 +17,7 @@
 
 | | Quién | Área | Estado | Si falla, lo arregla |
 |---|---|---|---|---|
-| 🔴 | Robot de agenda + Quality Gate (03:30) | Contenido | sin correr hace 103 h | guardian-sitio (workflow agenda-diaria.yml) |
+| 🟢 | Robot de agenda + Quality Gate (03:30) | Contenido | al día | guardian-sitio (workflow agenda-diaria.yml) |
 | 🟢 | Curador de la agenda (01:00) | Contenido | al día | curador-agenda |
 | 🟢 | Curador de Escapadas (01:00) | Contenido | al día | curador-escapadas |
 | 🟢 | Mejora diaria (09:00) | Producto | al día | rutina mejora diaria (/mejora-diaria) |
@@ -26,12 +27,12 @@
 | 🟢 | Guardián de UX/UI (07:15) | UX/UI | al día | guardian-ux |
 | 🟢 | Analista SEO/GEO (10:00) | SEO/GEO | al día | analista-seo-geo |
 | 🟢 | Reporte de GA4 y Search Console (04:30) | Medición | al día | workflow analytics-diario.yml (secretos GA_*) |
-| 🔴 | Informe de datos de redes (06:00) | Redes | sin correr hace 35 h | social-media-manager → redes-datos |
+| 🟢 | Informe de datos de redes (06:00) | Redes | al día | social-media-manager → redes-datos |
 | 🟢 | Rutina de redes (cola del día siguiente) | Redes | al día | social-media-manager |
 
 ## Sitio en producción
 
-- 🟢 www.chehagamos.com responde (6 páginas clave, la más lenta 277 ms)
+- 🟢 www.chehagamos.com responde (6 páginas clave, la más lenta 376 ms)
 - 🟡 Recorrido del robot guardián: 1 fuentes caídas
 
 ## Números (medición)

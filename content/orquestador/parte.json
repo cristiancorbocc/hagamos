@@ -1,7 +1,7 @@
 {
-  "generadoEn": "2026-12-08T20:10:43.393Z",
+  "generadoEn": "2026-12-08T20:11:37.549Z",
   "fecha": "2026-12-08",
-  "hora": "17:10",
+  "hora": "17:11",
   "general": "🔴",
   "senales": [
     {
@@ -9,8 +9,8 @@
       "area": "Contenido",
       "nombre": "Robot de agenda + Quality Gate (03:30)",
       "arregla": "guardian-sitio (workflow agenda-diaria.yml)",
-      "estado": "🔴",
-      "nota": "sin correr hace 103 h"
+      "estado": "🟢",
+      "nota": "al día"
     },
     {
       "id": "curador-agenda",
@@ -89,8 +89,8 @@
       "area": "Redes",
       "nombre": "Informe de datos de redes (06:00)",
       "arregla": "social-media-manager → redes-datos",
-      "estado": "🔴",
-      "nota": "sin correr hace 35 h"
+      "estado": "🟢",
+      "nota": "al día"
     },
     {
       "id": "redes-cola",
@@ -105,6 +105,13 @@
     "estado": "🔴",
     "vencidos": 4,
     "problemas": [
+      {
+        "fecha": "2026-12-08",
+        "hora": "08:00",
+        "stem": "2026-12-08-3",
+        "grave": false,
+        "falta": "salió 6 min tarde"
+      },
       {
         "fecha": "2026-12-08",
         "hora": "10:30",
@@ -132,7 +139,7 @@
   },
   "produccion": {
     "estado": "🟢",
-    "nota": "www.chehagamos.com responde (6 páginas clave, la más lenta 277 ms)"
+    "nota": "www.chehagamos.com responde (6 páginas clave, la más lenta 376 ms)"
   },
   "kpi": {
     "estado": "🟡",
