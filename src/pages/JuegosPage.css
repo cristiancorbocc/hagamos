@@ -433,3 +433,31 @@
   font-weight: 700;
   margin-top: var(--s3);
 }
+.juego-papeles {
+  display: flex;
+  flex-direction: column;
+  gap: var(--s2);
+  margin: var(--s3) 0;
+}
+.juego-papel {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: var(--s3);
+  width: 100%;
+  min-height: 56px;
+  height: auto;
+  white-space: normal;
+  text-align: right;
+}
+.juego-papel .juego-chip {
+  flex-shrink: 0;
+}
+.juego-papel:disabled {
+  opacity: 0.75;
+}
+.juego .btn:disabled,
+.juego-pantalla .btn:disabled {
+  opacity: 0.45;
+  cursor: not-allowed;
+}

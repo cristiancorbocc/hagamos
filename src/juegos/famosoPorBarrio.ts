@@ -48,7 +48,7 @@ export const NOMBRES_SUGERIDOS = ['Los del Sur', 'Las de Boedo', 'Los Primos', '
 
 export const RONDAS = [
   { n: 1, titulo: '¿De qué barrio es?', como: 'Le toca a un equipo por vez: elige uno de 4 barrios. Si falla, rebota al siguiente.', puntos: 'Acierto +10 · rebote +5' },
-  { n: 2, titulo: '¿En qué año nació?', como: 'Todos los equipos anotan un año en un papel. Después, bonus si aciertan el mes.', puntos: 'Exacto +10 · a 1-2 años +6 · a 3-5 +3 · el más cercano +2 · mes +5' },
+  { n: 2, titulo: '¿En qué año nació?', como: 'Todos los equipos anotan en un papel el año y el mes. Después aparece la fecha real.', puntos: 'Exacto +10 · a 1-2 años +6 · a 3-5 +3 · el más cercano +2 · mes +5' },
   { n: 3, titulo: '¿Quién nació primero?', como: 'Le toca a un equipo por vez: dos famosos, ¿cuál nació antes? Cada acierto suma a la cadena. Pueden plantarse; si fallan, pierden la cadena.', puntos: '+2 por acierto · 8 seguidos +4 extra' },
   { n: 4, titulo: '¿Quién soy?', como: 'Juegan todos a la vez, en papel. Aparecen pistas de a una: el equipo que se anima escribe el nombre, anota el número de pista y da vuelta el papel. Nadie dice nada en voz alta. Al final aparece el famoso y se dan vuelta los papeles.', puntos: 'Escrito en la pista 1 +10 · 2 +8 · 3 +6 · 4 +4 · 5 +2' },
   { n: 5, titulo: 'Del mismo barrio', como: 'Le toca a un equipo por vez: cuatro famosos, tres son del mismo barrio. ¿Cuál es el intruso?', puntos: 'Intruso +10 · y el barrio de los otros +3 · rebote +5' },
@@ -119,6 +119,8 @@ export const BARRIOS = [...new Set(CON_BARRIO.map((f) => f.barrio!))].sort((a, b
 export const BARRIOS_DE_TRES = BARRIOS.filter((b) => CON_BARRIO.filter((f) => f.barrio === b).length >= 3);
 
 const VERBO: Record<Vinculo, string> = { nacio: 'nació', 'se-crio': 'se crió', vivio: 'vivió' };
+/** Las pistas de "¿Quién soy?" van en primera persona. */
+const YO: Record<Vinculo, string> = { nacio: 'Nací', 'se-crio': 'Me crié', vivio: 'Viví' };
 export const verbo = (f: Famoso) => (f.vinculo ? VERBO[f.vinculo] : 'nació');
 /** "¿En qué barrio se crió Gustavo Cerati?" (la pregunta usa el vínculo verificado). */
 export const preguntaBarrio = (f: Famoso) => `¿En qué barrio ${verbo(f)} ${f.nombre}?`;
@@ -141,8 +143,8 @@ export function pistas(f: Famoso): string[] {
   const decada = Math.floor(anio(f) / 10) * 10;
   return [
     `Nací en la década de ${decada}.`,
-    f.barrio ? `${verbo(f)[0]!.toUpperCase()}${verbo(f).slice(1)} en ${barrioTexto(f)}.` : `Nací en ${MESES[mes(f) - 1]}.`,
-    `Me dedico o me dediqué a esto: ${f.disciplina}.`,
+    f.barrio && CON_BARRIO.includes(f) ? `${YO[f.vinculo ?? 'nacio']} en ${barrioTexto(f)}.` : `Nací en ${MESES[mes(f) - 1]}.`,
+    `Mi oficio: ${f.disciplina}.`,
     `Nací en ${anio(f)}.`,
     `Mis iniciales: ${iniciales(f.nombre)}`,
   ];
@@ -358,7 +360,7 @@ export function duracionEstimada(equipos: number, preguntas: CantidadPreguntas, 
 }
 
 /** Cada cuántos segundos aparece una pista nueva en "¿Quién soy?". */
-export const segundosPorPista = (t: Tiempo) => (t === 30 ? 10 : t === 60 ? 15 : 20);
+export const segundosPorPista = (t: Tiempo) => (t === 30 ? 15 : t === 60 ? 20 : 25);
 
 // ───────────────────────── Historial ─────────────────────────
 

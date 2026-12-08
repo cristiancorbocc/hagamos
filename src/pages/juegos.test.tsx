@@ -4,7 +4,7 @@ import { renderToString } from 'react-dom/server';
 import { matchRoute, RouterProvider } from '../router';
 import { FamosoPorBarrioPage } from './FamosoPorBarrioPage';
 import { JuegosPage } from './JuegosPage';
-import { STORAGE_KEY, anotar, famoso, leerPartida, nuevaPartida, type Fase, type Partida } from '../juegos/famosoPorBarrio';
+import { MESES, STORAGE_KEY, anio, anotar, famoso, leerPartida, mes, nuevaPartida, type Fase, type Partida } from '../juegos/famosoPorBarrio';
 
 const pagina = () =>
   render(
@@ -109,7 +109,7 @@ describe('Juegos (escondidos)', () => {
     // Pista 1: Rojos dan vuelta el papel.
     fireEvent.click(screen.getByRole('button', { name: /Rojos.*dio vuelta el papel/ }));
     act(() => {
-      vi.advanceTimersByTime(16_000);
+      vi.advanceTimersByTime(21_000);
     });
     fireEvent.click(screen.getByRole('button', { name: 'Pista 2' }));
     // Rojos ya escribió: no puede cambiar. Azules escribe en la pista 2.
@@ -131,7 +131,7 @@ describe('Juegos (escondidos)', () => {
     expect(screen.getByText(/no tiene puntos para apostar/)).toBeTruthy();
     fireEvent.click(screen.getByRole('button', { name: 'Todos los papeles boca abajo' }));
     expect(screen.getByRole('timer').textContent).toContain('3');
-    for (let k = 0; k < 5; k++)
+    for (let k = 0; k < 6; k++)
       act(() => {
         vi.advanceTimersByTime(1_000);
       });
@@ -142,5 +142,55 @@ describe('Juegos (escondidos)', () => {
     fireEvent.change(input, { target: { value: '12' } });
     fireEvent.click(screen.getByRole('button', { name: 'A la pregunta final' }));
     expect(leerPartida(window.localStorage.getItem(STORAGE_KEY))!.apuestas).toEqual([12, 0]);
+  });
+
+  it('año: el mes no aparece en pantalla hasta que los equipos lo anotaron', () => {
+    vi.useFakeTimers();
+    const p = retomarEn({ tipo: 'pregunta', ronda: 2, i: 0 });
+    const f = famoso(p.plan.r2[0]!.famoso);
+    const mesReal = MESES[mes(f) - 1]!;
+    const main = () => document.querySelector('.juego-pantalla')!.textContent!;
+    expect(main()).toContain('el año y el mes');
+    expect(main()).not.toContain(mesReal);
+    fireEvent.click(screen.getByRole('button', { name: 'Ya anotaron todos' }));
+    expect(main()).not.toContain(mesReal);
+    fireEvent.click(screen.getByRole('button', { name: 'Ver el año real' }));
+    expect(main()).toContain(mesReal);
+  });
+
+  it('cadena: corregir deshace solo el último toque, no toda la cadena', () => {
+    vi.useFakeTimers();
+    const p = retomarEn({ tipo: 'pregunta', ronda: 3, i: 0 });
+    const par = (k: number) => p.plan.r3[0]!.pares[k]!.map(famoso);
+    const tocar = (k: number, bien: boolean) => {
+      const [a, b] = par(k);
+      const antes = anio(a!) < anio(b!) ? a! : b!;
+      const otro = antes === a ? b! : a!;
+      fireEvent.click(screen.getByRole('button', { name: new RegExp((bien ? antes : otro).nombre) }));
+    };
+    tocar(0, true);
+    fireEvent.click(screen.getByRole('button', { name: 'Seguimos' }));
+    tocar(1, false);
+    expect(screen.getByText(/Pierden la cadena/)).toBeTruthy();
+    fireEvent.click(screen.getByRole('button', { name: 'Corregir lo que tocó el anfitrión' }));
+    // Sigue en el segundo par con 1 acierto.
+    expect(document.querySelector('.juego-turno')?.textContent).toContain('(1 de 8)');
+    tocar(1, true);
+    expect(document.querySelector('.juego-turno')?.textContent).toContain('(2 de 8)');
+  });
+
+  it('armado: dos equipos con el mismo nombre no pueden empezar', () => {
+    pagina();
+    fireEvent.change(screen.getByLabelText('Nombre del equipo 2'), { target: { value: 'los del sur ' } });
+    expect(screen.getByRole('button', { name: 'Seguir' })).toHaveProperty('disabled', true);
+    expect(screen.getByText(/mismo nombre/)).toBeTruthy();
+  });
+
+  it('pausa: editar puntos nunca deja a un equipo por debajo de 0', () => {
+    retomarEn({ tipo: 'pausa', ronda: 1 }, (p) => anotar(p, { ronda: 1, equipo: 0, puntos: 3, motivo: 'test', tipo: 'juego' }));
+    fireEvent.click(screen.getByRole('button', { name: 'Editar puntos' }));
+    expect(screen.getByRole('button', { name: 'Restar 5 a Rojos' })).toHaveProperty('disabled', true);
+    expect(screen.getByRole('button', { name: 'Restar 1 a Rojos' })).toHaveProperty('disabled', false);
+    expect(screen.getByRole('button', { name: 'Restar 1 a Azules' })).toHaveProperty('disabled', true);
   });
 });

@@ -213,6 +213,7 @@ function Armado({ inicial, guardada, onEmpezar, onRetomar, onDescartar }: { inic
   const [tiempo, setTiempo] = useState<Tiempo>(60);
   const minutos = duracionEstimada(equipos.length, preguntas, tiempo);
   const vacios = equipos.some((e) => !e.nombre.trim());
+  const repetidos = new Set(equipos.map((e) => e.nombre.trim().toLowerCase())).size < equipos.length;
 
   const cambiar = (i: number, e: Partial<Equipo>) => setEquipos((xs) => xs.map((x, k) => (k === i ? { ...x, ...e } : x)));
   const sumar = () => {
@@ -249,7 +250,7 @@ function Armado({ inicial, guardada, onEmpezar, onRetomar, onDescartar }: { inic
         className="juego-armado"
         onSubmit={(ev) => {
           ev.preventDefault();
-          if (!vacios) onEmpezar({ equipos: equipos.map((e) => ({ ...e, nombre: e.nombre.trim() })), preguntas, tiempo });
+          if (!vacios && !repetidos) onEmpezar({ equipos: equipos.map((e) => ({ ...e, nombre: e.nombre.trim() })), preguntas, tiempo });
         }}
       >
         <fieldset>
@@ -331,7 +332,8 @@ function Armado({ inicial, guardada, onEmpezar, onRetomar, onDescartar }: { inic
             )}
           </p>
         )}
-        <button type="submit" className="btn btn--primary juego-grande" disabled={vacios}>
+        {repetidos && <p className="juego-aviso">Dos equipos tienen el mismo nombre: cambien uno para no confundir los puntos.</p>}
+        <button type="submit" className="btn btn--primary juego-grande" disabled={vacios || repetidos}>
           Seguir
         </button>
       </form>
@@ -379,7 +381,7 @@ function IntroRonda({ ronda, onEmpezar }: { ronda: number; onEmpezar: () => void
       {ronda === 1 && <p className="juego-nota">Comodín de cada equipo: "50 y 50" (una vez en la partida).</p>}
       {ronda === 4 && <p className="juego-nota juego-regla-fuerte">Cada equipo tiene papel y lápiz. Nadie dice nombres en voz alta: se escriben.</p>}
       {ronda === 6 && <p className="juego-nota juego-regla-fuerte">Las apuestas se escriben en papel y se dan vuelta todas juntas, a la cuenta de 3.</p>}
-      <p className="juego-nota">Desde que tocan Empezar, el reloj no se detiene hasta el final de la ronda.</p>
+      <p className="juego-nota">Durante la ronda no hay pausa: cada pregunta tiene su reloj. Para parar, esperen la pausa del final de la ronda.</p>
       <button type="button" className="btn btn--primary juego-grande" onClick={onEmpezar}>
         Empezar ronda
       </button>
@@ -532,6 +534,9 @@ function RondaIntruso({ p, i, onFin }: { p: Partida; i: number; onFin: (r: Resol
               {b}
             </button>
           ))}
+          <button type="button" className="btn btn--secondary juego-opcion" onClick={() => setEstado('listo')}>
+            No lo saben
+          </button>
         </div>
       )}
       {estado === 'listo' && (
@@ -603,7 +608,7 @@ function RondaAnio({ p, i, onFin }: { p: Partida; i: number; onFin: (r: Resoluci
       <h2 className="juego-pregunta">¿En qué año nació {f.nombre}?</h2>
       {estado === 'escribir' && (
         <>
-          <p>Todos los equipos anotan un año en un papel, sin mostrarlo.</p>
+          <p>Todos los equipos anotan en un papel el año y el mes, sin mostrarlo.</p>
           <Reloj resta={resta} total={p.config.tiempo} />
           <button type="button" className="btn btn--secondary" onClick={() => setEstado('cargar')}>
             Ya anotaron todos
@@ -633,11 +638,11 @@ function RondaAnio({ p, i, onFin }: { p: Partida; i: number; onFin: (r: Resoluci
           <p className="juego-revela">
             Nació en <strong>{real}</strong>.
           </p>
-          <p>Bonus: ahora cada equipo dice un mes en voz alta. Marcá a los que acertaron.</p>
+          <p>Bonus del mes: nació en {MESES[mes(f) - 1]}. Marcá a los equipos que lo anotaron en el papel.</p>
           <div className="juego-numeros">
             {eqs.map((e, k) => (
               <label key={k} className="juego-check">
-                <input type="checkbox" disabled={faltas[k]} checked={mesOk[k]} onChange={(ev) => setMesOk((xs) => xs.map((x, j) => (j === k ? ev.target.checked : x)))} /> <Chip equipo={e} /> dijo {MESES[mes(f) - 1]}
+                <input type="checkbox" disabled={faltas[k]} checked={mesOk[k]} onChange={(ev) => setMesOk((xs) => xs.map((x, j) => (j === k ? ev.target.checked : x)))} /> <Chip equipo={e} /> anotó {MESES[mes(f) - 1]}
               </label>
             ))}
           </div>
@@ -664,10 +669,12 @@ function RondaCadena({ p, i, onFin }: { p: Partida; i: number; onFin: (r: Resolu
   const [aciertos, setAciertos] = useState(0);
   const [estado, setEstado] = useState<'eligiendo' | 'bien' | 'mal' | 'plantado' | 'completa'>('eligiendo');
   const [falta, setFalta] = useState(false);
+  // Cada corrección reinicia el reloj de ese par (si no, una corrección después de "se acabó el tiempo" volvería a 0).
+  const [vuelta, setVuelta] = useState(0);
   const par = q.pares[k]!;
   const [a, b] = [famoso(par[0]), famoso(par[1])];
   const antes = anio(a) < anio(b) ? a : b;
-  const resta = useReloj(p.config.tiempo, `${i}-${k}`, estado === 'eligiendo', () => setEstado('mal'));
+  const resta = useReloj(p.config.tiempo, `${i}-${k}-${vuelta}`, estado === 'eligiendo', () => setEstado('mal'));
   const elegir = (f: Famoso) => {
     if (f.id !== antes.id) return setEstado('mal');
     const n = aciertos + 1;
@@ -716,6 +723,17 @@ function RondaCadena({ p, i, onFin }: { p: Partida; i: number; onFin: (r: Resolu
           </p>
           <p>¿Siguen arriesgando o se plantan con {puntosCadena(aciertos)} puntos? Si fallan el próximo, pierden la cadena.</p>
           <div className="juego-acciones">
+            <button
+              type="button"
+              className="btn btn--secondary"
+              onClick={() => {
+                setAciertos(aciertos - 1);
+                setVuelta(vuelta + 1);
+                setEstado('eligiendo');
+              }}
+            >
+              Corregir lo que tocó el anfitrión
+            </button>
             <button type="button" className="btn btn--secondary" onClick={() => setEstado('plantado')}>
               Nos plantamos
             </button>
@@ -737,9 +755,11 @@ function RondaCadena({ p, i, onFin }: { p: Partida; i: number; onFin: (r: Resolu
           titulo={estado === 'mal' ? (falta ? 'Falta: pierden la cadena.' : `No: ${antes.nombre} nació antes (${anio(a)} y ${anio(b)}). Pierden la cadena.`) : estado === 'completa' ? '¡Cadena completa!' : `Se plantaron con ${aciertos} aciertos.`}
           fuente={fuenteTexto(a)}
           onCorregir={() => {
-            setK(0);
-            setAciertos(0);
+            // Deshace solo el último toque: la cadena sigue donde estaba.
+            if (estado === 'plantado') return setEstado('bien');
+            if (estado === 'completa') setAciertos(aciertos - 1);
             setFalta(false);
+            setVuelta(vuelta + 1);
             setEstado('eligiendo');
           }}
           onSeguir={() => onFin({ jugadas })}
@@ -803,12 +823,13 @@ function RondaQuien({ p, i, onFin }: { p: Partida; i: number; onFin: (r: Resoluc
           ) : (
             <p className="juego-regla-fuerte">¡Tiempo! Lápices abajo. ¿Quién dio vuelta el papel en la pista {n}?</p>
           )}
-          <div className="juego-grilla">
+          <div className="juego-papeles">
             {eqs.map((e, k) => {
               const x = escritos[k] ?? null;
               return (
-                <button key={k} type="button" className="btn btn--secondary juego-opcion" aria-pressed={x !== null} disabled={x !== null && x !== n} onClick={() => marcar(k)}>
-                  <Chip equipo={e} /> {x === null ? 'dio vuelta el papel' : `✓ pista ${x}`}
+                <button key={k} type="button" className="btn btn--secondary juego-papel" aria-pressed={x !== null} disabled={x !== null && x !== n} onClick={() => marcar(k)}>
+                  <Chip equipo={e} />
+                  <span>{x === null ? 'tocar si dio vuelta el papel' : x === n ? `pista ${x} · tocar para deshacer` : `escribió en la pista ${x}`}</span>
                 </button>
               );
             })}
@@ -870,7 +891,8 @@ function Apuestas({ p, onListo }: { p: Partida; onListo: (apuestas: number[]) =>
   const eqs = p.config.equipos;
   const [estado, setEstado] = useState<'escribir' | 'cuenta' | 'cargar'>('escribir');
   const [apuestas, setApuestas] = useState<string[]>(eqs.map((_, k) => (topeApuesta(t[k]!) === 0 ? '0' : '')));
-  const cuenta = useReloj(3, 'cuenta', estado === 'cuenta', () => setEstado('cargar'));
+  // 3, 2, 1 y "¡Ya!" un segundo cada uno; después se cargan.
+  const cuenta = useReloj(4, 'cuenta', estado === 'cuenta', () => setEstado('cargar'));
   const valida = apuestas.every((a, k) => a !== '' && Number(a) <= topeApuesta(t[k]!));
   return (
     <div className="juego-pantalla">
@@ -893,7 +915,7 @@ function Apuestas({ p, onListo }: { p: Partida; onListo: (apuestas: number[]) =>
       )}
       {estado === 'cuenta' && (
         <p className="juego-cuenta" role="timer" aria-live="assertive">
-          {cuenta > 0 ? cuenta : '¡Ya!'}
+          {cuenta > 1 ? cuenta - 1 : '¡Ya!'}
           <span>Todos dan vuelta el papel a la vez</span>
         </p>
       )}
@@ -942,11 +964,10 @@ function RondaFinal({ p, onFin }: { p: Partida; onFin: (r: Resolucion) => void }
         ))}
       </ul>
       <ol className="juego-pistas">
-        {pistas(f)
-          .slice(0, 3)
-          .map((x, k) => (
-            <li key={k}>{x}</li>
-          ))}
+        {/* Década, oficio e iniciales: con todos los puntos en juego, la final tiene que poder acertarse. */}
+        {[0, 2, 4].map((k) => (
+          <li key={k}>{pistas(f)[k]}</li>
+        ))}
       </ol>
       {estado === 'escribir' && (
         <>
@@ -1093,9 +1114,9 @@ function Pausa({ p, ronda, onCambio, onSeguir }: { p: Partida; ronda: number; on
           <h3 className="juego-subtitulo">Editar puntos</h3>
           {p.config.equipos.map((e, k) => (
             <div key={k} className="juego-editar-fila">
-              <Chip equipo={e} puntos={Math.max(0, t[k]! + deltas[k]!)} />
+              <Chip equipo={e} puntos={t[k]! + deltas[k]!} />
               {[-5, -1, 1, 5].map((d) => (
-                <button key={d} type="button" className="btn btn--chip" aria-label={`${d > 0 ? 'Sumar' : 'Restar'} ${Math.abs(d)} a ${e.nombre}`} onClick={() => setDeltas((xs) => xs.map((x, j) => (j === k ? x + d : x)))}>
+                <button key={d} type="button" className="btn btn--chip" disabled={t[k]! + deltas[k]! + d < 0} aria-label={`${d > 0 ? 'Sumar' : 'Restar'} ${Math.abs(d)} a ${e.nombre}`} onClick={() => setDeltas((xs) => xs.map((x, j) => (j === k ? x + d : x)))}>
                   {d > 0 ? `+${d}` : `−${-d}`}
                 </button>
               ))}
@@ -1276,6 +1297,33 @@ export function FamosoPorBarrioPage() {
       /* lleno o bloqueado */
     }
   }, [partida]);
+  // Pantalla encendida mientras se juega: en el celular se apagaba mientras los equipos escriben en papel.
+  // Sin permisos; si el navegador no lo tiene, no pasa nada. Al volver a la pestaña se pide de nuevo.
+  const jugando = partida !== null && partida.fase.tipo !== 'fin';
+  useEffect(() => {
+    if (!jugando || typeof navigator === 'undefined' || !navigator.wakeLock) return;
+    let lock: WakeLockSentinel | null = null;
+    let vivo = true;
+    const pedir = () => {
+      if (document.visibilityState !== 'visible') return;
+      navigator.wakeLock
+        .request('screen')
+        .then((l) => {
+          if (vivo) lock = l;
+          else void l.release();
+        })
+        .catch(() => {
+          /* batería baja o no permitido: sigue sin bloqueo */
+        });
+    };
+    pedir();
+    document.addEventListener('visibilitychange', pedir);
+    return () => {
+      vivo = false;
+      document.removeEventListener('visibilitychange', pedir);
+      void lock?.release();
+    };
+  }, [jugando]);
   // Cada pantalla nueva arranca arriba, con el foco en el marcador (anuncia el cambio).
   const clave = partida ? JSON.stringify(partida.fase) : '';
   useEffect(() => {
