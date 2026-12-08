@@ -1,0 +1,149 @@
+{
+  "date": "2026-12-09",
+  "publishAt": "17:30",
+  "pillar": "¿Esto o esto?",
+  "estilo": "foto",
+  "link": "https://www.chehagamos.com/lugares/tipo/bares-notables",
+  "barrio": "Almagro",
+  "formatoEditorial": "duelo",
+  "motor": {
+    "modo": "explotacion"
+  },
+  "sources": [
+    "src/places/places.ts#cafe-de-garcia",
+    "src/places/details.ts#cafe-de-garcia",
+    "src/places/places.ts#el-banderin",
+    "src/places/details.ts#el-banderin"
+  ],
+  "contexto": {
+    "dia_semana": "miércoles",
+    "franja": "tarde",
+    "es_feriado": false,
+    "vispera_feriado": false,
+    "finde_largo": false,
+    "finde_xl": false,
+    "dias_libres_restantes": 0,
+    "after_office_ok": true,
+    "clima_caba": null,
+    "mood_calendario": "semana",
+    "angulo": "Día hábil: planes cortos después del trabajo (after office desde las 18) o algo distinto para cortar la semana.",
+    "serie": "sin-auto"
+  },
+  "portada": {
+    "familia": "A",
+    "variante": "foto-velo"
+  },
+  "experimento": {
+    "hipotesis": "Un duelo de dos bares notables con historia, a la salida del trabajo, junta más comentarios que una lista.",
+    "cambio": "Duelo Café de García contra El Banderín, con gancho de contraste y pregunta abierta, a las 17:30"
+  },
+  "slides": [
+    {
+      "kind": "cover",
+      "title": "¿Café de García o El Banderín?",
+      "subtitle": "Dos bares notables para después del laburo",
+      "photo": "/lugares/el-banderin.webp",
+      "credit": "Foto: Autor desconocido / Wikimedia Commons (CC BY-SA 2.5)"
+    },
+    {
+      "kind": "closing",
+      "title": "Comentá A o B",
+      "subtitle": "Todos los bares notables en chehagamos.com"
+    }
+  ],
+  "remotion": {
+    "plantilla": "versus",
+    "formato": "duelo",
+    "look": {
+      "paleta": "noche",
+      "titulo": "contorno",
+      "transicion": "barrido"
+    },
+    "gancho": {
+      "etiqueta": "Después del laburo",
+      "lineas": [
+        "¿García",
+        "o El Banderín?"
+      ],
+      "remate": []
+    },
+    "paradas": [
+      {
+        "antes": "Picada y billar desde 1927:",
+        "nombre": "Café de García",
+        "barrio": "Villa Devoto",
+        "lugar": "cafe-de-garcia",
+        "fotos": [
+          {
+            "id": "cafe-de-garcia",
+            "foco": "50% 50%"
+          }
+        ]
+      },
+      {
+        "antes": "Paredes de banderines de fútbol:",
+        "nombre": "El Banderín",
+        "barrio": "Almagro",
+        "lugar": "el-banderin",
+        "fotos": [
+          {
+            "id": "el-banderin",
+            "foco": "50% 50%"
+          }
+        ]
+      }
+    ],
+    "duelo": {
+      "pregunta": "¿A o B?"
+    },
+    "cierre": {
+      "lineas": [
+        "Elegí A o B",
+        "y mandáselo"
+      ],
+      "sitio": "chehagamos.com"
+    }
+  },
+  "instagram": {
+    "format": "reel",
+    "caption": "¿Café de García o El Banderín? Dos bares notables para después del laburo.\n\nA) Café de García (Villa Devoto): abrió en 1927, tiene mesas de billar y una picada de decenas de platitos\nB) El Banderín (Almagro): abrió en 1923 como almacén y hoy tiene las paredes cubiertas de banderines de clubes de fútbol\n\nConfirmá días y horarios en la fuente. Comentá A o B.\n\nTodos los bares notables en chehagamos.com (link en la bio).\n\n#buenosaires #barnotable #afteroffice #quehacerenbuenosaires",
+    "alt": [
+      "Fachada del bar El Banderín en Almagro, con el título: ¿Café de García o El Banderín?",
+      "Cierre: comentá A o B. Todos los bares notables en chehagamos.com."
+    ]
+  },
+  "tiktok": {
+    "format": "video",
+    "title": "¿Café de García o El Banderín? Dos bares notables",
+    "caption": "¿A (Café de García, Devoto) o B (El Banderín, Almagro)? Dos bares notables para después del laburo. Comentá una letra. Más en chehagamos.com #buenosaires #barnotable"
+  },
+  "youtube": {
+    "title": "2 bares notables de Buenos Aires para después del laburo #Shorts",
+    "description": "Dos bares notables para después del trabajo: el Café de García, en Villa Devoto, abierto en 1927 y con picada y billar, y El Banderín, en Almagro, con las paredes llenas de banderines de fútbol. Todos: https://www.chehagamos.com/lugares/tipo/bares-notables\n\n#buenosaires #barnotable"
+  },
+  "facebook": {
+    "text": "¿Café de García o El Banderín?\n\nA) Café de García (Villa Devoto): desde 1927, con billar y una picada de decenas de platitos\nB) El Banderín (Almagro): desde 1923, con las paredes cubiertas de banderines de fútbol\n\nComentá A o B. Todos los bares notables: https://www.chehagamos.com/lugares/tipo/bares-notables"
+  },
+  "hilo": {
+    "serie": "radar-de-barrio",
+    "nombre": "Radar de Barrio",
+    "posicion": 4,
+    "total": 5,
+    "rol": "sigue",
+    "ancla": {
+      "stem": "2026-12-09-6",
+      "publishAt": "15:30",
+      "barrio": "Chacarita"
+    }
+  },
+  "voz": {
+    "quien": "tomas",
+    "duo": true,
+    "bloques": [
+      "¿Otra vez el mismo bar? Mirá estos dos.",
+      "*Café de García*, en Devoto: billar y una picada de leyenda.",
+      "*El Banderín*, en Almagro: paredes llenas de banderines de fútbol.",
+      "¿Cuál elegís? Comentá A o B."
+    ]
+  }
+}

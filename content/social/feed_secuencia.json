@@ -280,7 +280,7 @@
    "barrio": "Palermo",
    "serie": "radar-de-barrio",
    "estado": "planificada",
-   "at": "2026-12-08T09:09:24.669Z"
+   "at": "2026-12-08T09:11:09.428Z"
   },
   {
    "stem": "2026-12-09-5",
@@ -294,7 +294,7 @@
    "barrio": "La Boca",
    "serie": "sin-auto",
    "estado": "planificada",
-   "at": "2026-12-08T09:09:27.731Z"
+   "at": "2026-12-08T09:11:12.350Z"
   },
   {
    "stem": "2026-12-09",
@@ -308,7 +308,7 @@
    "barrio": "Palermo",
    "serie": "radar-de-barrio",
    "estado": "planificada",
-   "at": "2026-12-08T09:09:30.011Z"
+   "at": "2026-12-08T09:11:14.430Z"
   },
   {
    "stem": "2026-12-09-6",
@@ -322,7 +322,21 @@
    "barrio": "Chacarita",
    "serie": "radar-de-barrio",
    "estado": "planificada",
-   "at": "2026-12-08T09:09:33.859Z"
+   "at": "2026-12-08T09:11:55.313Z"
+  },
+  {
+   "stem": "2026-12-09-2",
+   "date": "2026-12-09",
+   "publishAt": "17:30",
+   "familia": "A",
+   "variante": "foto-velo",
+   "dominante": "foto",
+   "densidad": "baja",
+   "encuadre": "foto-plena",
+   "barrio": "Almagro",
+   "serie": "radar-de-barrio",
+   "estado": "planificada",
+   "at": "2026-12-08T09:12:15.161Z"
   },
   {
    "stem": "2026-12-09-7",
@@ -336,7 +350,7 @@
    "barrio": "Palermo",
    "serie": "radar-de-barrio",
    "estado": "planificada",
-   "at": "2026-12-08T09:09:40.641Z"
+   "at": "2026-12-08T09:12:18.093Z"
   }
  ]
 }
