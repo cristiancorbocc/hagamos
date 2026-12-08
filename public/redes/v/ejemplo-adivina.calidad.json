@@ -3,15 +3,15 @@
   "version": "v2-crf18",
   "width": 1080,
   "height": 1920,
-  "bitrate": 3668116,
+  "bitrate": 3644201,
   "seconds": 22.1,
-  "music": "bossa-antigua",
+  "music": "cama-lofi-voz-82",
   "voz": null,
   "motorVoz": null,
   "vozLocutor": null,
   "sfx": false,
   "portada": 0,
-  "at": "2026-12-08T19:53:20.324Z",
+  "at": "2026-12-08T20:23:02.510Z",
   "ok": true,
   "problems": []
 }
