@@ -8,6 +8,9 @@ description: Use when producing, reviewing or fixing Che, hagamos social posts (
 Leé `docs/REDES_PLAYBOOK.md`, `docs/EQUIPO_REDES.md` y `.claude/agents/social-media-manager.md`.
 
 ## Reglas
+- **En hora y en forma (dueño, 08/12/2026)**: ninguna pieza entra a la cola sin `render.mjs <stem>` y sus placas
+  miradas (`cobertura.mjs --sin-placas` vacío). Un turno sale entre 10 min antes y 5 min después; nada del robot puede
+  bloquear "Publicar". Auditoría y causas: `docs/AUDITORIA_REDES_PUBLICACION.md`.
 - **Las 4 redes siempre**: cada publicación va a Instagram, TikTok, YouTube Shorts y Facebook; si son placas, se
   convierten en video para las redes de video. `validate.mjs` rechaza saltear redes.
 - **Regla de 4 h (las 5 redes, 06/12/2026)**: cada evento de la agenda que nombra una pieza empieza 4 h o más después

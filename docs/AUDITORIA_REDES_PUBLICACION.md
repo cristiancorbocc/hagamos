@@ -1,0 +1,71 @@
+# Auditoría de creación y publicación de redes — 08/12/2026
+
+Pedido del dueño (08/12, 15:55): "a las 15:30 tendríamos que tener contenido publicado y no tengo nada ni en TikTok, ni
+en Instagram, ni en Facebook… quiero que salga en tiempo y en forma, sin ningún retraso".
+
+Fuentes: `content/social/publicado/*.json` (hora real de cada red contra la pedida), las corridas de
+`.github/workflows/redes.yml` en GitHub Actions (API pública: pasos y avisos de cada corrida) y la cola
+`content/social/cola/`. Nada estimado a ojo.
+
+## Resumen
+
+- Desde el 05/12 (reloj de Cloudflare) los turnos salen entre 1 min antes y 1 min después, salvo **el de las 08:00,
+  que salía tarde todos los días**.
+- El 08/12 **el turno de las 15:30 no salió en ninguna red**: una pieza sin placas rompió el armado del video y ese paso
+  cortaba el turno entero.
+- Las dos causas están corregidas y con test (ver "Qué cambió").
+
+## Cómo se publica (cadena completa)
+
+1. **Escritura** (rutina de redes en la nube, 06:00 y 14:00; `/social-8x4`): la pieza va a `content/social/cola/<stem>.json`
+   con 24 h de anticipación, y `render.mjs <stem>` dibuja placas, cuadros animados, historias y portada en
+   `public/redes/p/<stem>/`.
+2. **Reloj** (`infra/reloj-redes`, Worker de Cloudflare): dispara `redes.yml` 3 min antes y 12 min después de cada turno.
+   GitHub tiene además un respaldo propio 23 min después (suele saltearlo).
+3. **Robot** (`redes.yml`, en orden): reemplazo con reserva si una pieza no llega a la regla de 4 h → placas que falten
+   → portadas del día → **video del turno** → **Publicar** (IG, FB, TikTok, YouTube, Threads) → Pinterest →
+   **adelantar los videos de los próximos turnos y de mañana** → tablero y cobertura → guardar lo publicado.
+4. **Publicación** (`publish.mjs`): publica desde 10 min antes hasta 6 h después del horario, nunca dos veces
+   (`content/social/publicado/`), espera a que el sitio sirva placas y video, y no sube un video sin sello de calidad.
+5. **Control**: el orquestador (11:30 y 23:30) marca turnos sin salir, redes faltantes y atrasos de más de 5 min.
+
+## Incidentes del 03/12 al 08/12
+
+| # | Qué pasó | Evidencia | Causa | Estado |
+|---|---|---|---|---|
+| 1 | Turnos que no arrancaban o arrancaban tarde | 03 y 04/12: +24 a +65 min; GitHub largó 4 de 15 corridas | GitHub demora o saltea los cron | Resuelto el 05/12: Worker de Cloudflare |
+| 2 | Ninguna corrida a la madrugada del 06/12 | 7 corridas "not started… spending limit" | Actions sin minutos | Resuelto el 06/12: repo público (minutos gratis) |
+| 3 | YouTube horas tarde | hasta +1604 min (05/12) | Tope viejo de 5 por día | Resuelto el 07/12: cuota propia de `videos.insert` |
+| 4 | **08:00 tarde todos los días** | 04/12 +38, 06/12 +157 (por el #2), 07/12 +9, 08/12 +6 (IG +15) | La primera corrida del día armaba los 8 videos del día antes de publicar | **Resuelto el 08/12** |
+| 5 | 08/12: 5 turnos sin escribir a la mañana | Avisos "cola a menos de 24 h sin pieza" a las 07:57, 10:28 y 10:42 | Feriado: pocos lugares abiertos, reservas de lugares cerrados | Cubierto a mano el 08/12; reservas para feriados y aviso en `cobertura.mjs` |
+| 6 | **08/12 15:30: no salió en ninguna red** | Corridas de 15:28 y 15:42 fallaron en "Armar y publicar el video"; "Publicar" salteado | Las 5 piezas escritas a mano (#5) se subieron sin placas; el video no se pudo armar y el paso cortaba el turno | **Resuelto el 08/12** |
+| 7 | Cierres de turno con error a las 22:00 (06 y 07/12) | Paso "Publicar" en rojo, pero las piezas salieron | No confirmada: los registros detallados piden iniciar sesión en GitHub | Abierto: revisar con el registro de la corrida |
+
+## Qué cambió el 08/12
+
+| Cambio | Dónde | Evita |
+|---|---|---|
+| El robot dibuja las placas que falten de hoy y mañana | `redes.yml` "Dibujar placas que faltan", `cobertura.mjs --sin-placas` | #6 |
+| La cobertura no da OK a una pieza sin placas | `cobertura.mjs` (`faltantes` con `placas`) | #6 avisado 24 h antes |
+| Un video roto no frena a los demás | `video.mjs hoy` sigue y avisa con `::error::` | #6 |
+| "Publicar" corre aunque falle un paso de preparación | `redes.yml`, `if: !cancelled()` | #6 y cualquier falla futura de preparación |
+| Antes de publicar se arma solo el video del turno (ventana de 45 min) | `video.mjs --turno`, `enTurno` | #4 |
+| Después de publicar se adelantan los videos de los próximos turnos y de mañana | `redes.yml` "Adelantar videos" | #4 |
+| Pushes del robot con 3 reintentos y `--autostash` | `redes.yml` | Turnos cortados por choque con otra subida |
+| El orquestador marca atrasos de más de 5 min (más de 30 es grave) | `scripts/lib/orquestador.mjs`, `TOLERANCIA_TARDE_MIN` | Que un atraso pase sin verse |
+| Ranking con el número grande que coincide con el puesto | `render.mjs`, campo `"numero"` en la placa | Podio "3." con "01" al lado |
+
+Tests: `src/social/cobertura.test.ts`, `src/social/video-turno.test.ts`, `src/content/orquestador.test.ts`.
+
+## Reglas que quedan (también en `docs/REDES_PLAYBOOK.md` §25)
+
+1. Ninguna pieza entra a la cola sin `render.mjs <stem>` y sin mirar sus placas.
+2. Ningún paso del robot puede dejar un turno sin publicar: lo pesado se hace después de publicar o antes, con tiempo.
+3. Un turno sale entre 10 min antes y 5 min después de su horario. Lo mide el orquestador con `publicado/*.json`.
+
+## Cómo auditar de nuevo
+
+- Puntualidad por turno: comparar `at` de cada red en `content/social/publicado/<stem>.json` con `publishAt` de la cola.
+- Corridas: `https://api.github.com/repos/cristiancorbocc/hagamos/actions/workflows/redes.yml/runs` (pasos en
+  `/runs/<id>/jobs`, avisos en el `check_run_url` + `/annotations`). Los registros completos piden iniciar sesión.
+- Placas: `node scripts/social/cobertura.mjs --sin-placas` (vacío = todo bien).

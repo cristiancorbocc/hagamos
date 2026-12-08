@@ -1,5 +1,12 @@
 # DECISIONS — MVP local HAGAMOS (2026-11-10)
 
+## Redes en hora y en forma (08/12/2026, dueño)
+- Dueño: "quiero que salga en tiempo y en forma… no podemos tener este tipo de errores". El turno de las 15:30 no salió
+  (piezas sin placas rompieron el video y el paso cortaba el turno) y el de las 08:00 salía tarde a diario.
+- Decisión: publicar nunca depende de que salgan bien los pasos previos (`!cancelled()`); antes de publicar se arma solo
+  el video del turno y lo demás se adelanta después; el robot dibuja placas que falten; tolerancia de atraso 5 min en
+  el orquestador (más de 30 = grave). Auditoría completa: `docs/AUDITORIA_REDES_PUBLICACION.md`.
+
 ## Propuestas de difusión por mail (08/12/2026, dueño)
 - Dueño: "todos los días a la mañana, tipo 9, leé los mails… tiene que tener una imagen, una propuesta clara y un
   lugar donde validar". Tarea local diaria `che-hagamos-propuestas-difusion`; manual en `docs/PROPUESTAS_DIFUSION.md`.

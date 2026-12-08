@@ -75,6 +75,8 @@ Siempre en las 4 redes (y en Threads como texto con link, automático desde la m
 - **Armonía de feed e hilo del día** (dueño, 06/12/2026; desde la tanda del 08/12): de `seleccionar.mjs` se copia
   también `"portada"` (familia A/B/C y variante) en cada pieza; el hilo del día (serie, retomas) lo completa la guardia.
   Después de escribir la cola: `node scripts/social/validate.mjs <fecha> --armonizar` y `node scripts/social/render.mjs <stem>`
+  (**obligatorio**, también en piezas escritas a mano o de apuro: el 08/12/2026 cinco piezas subidas sin placas dejaron
+  el turno de las 15:30 sin salir; antes de commitear, `node scripts/social/cobertura.mjs --sin-placas` tiene que salir vacío)
   (dibuja placas y la portada oficial `portada.jpg`, que va como cover del reel, primer cuadro del video y miniatura
   de YouTube). Guía: `docs/IDENTIDAD_PERFILES_REDES.md`.
 - **Lo que funciona (análisis del 07/12 noche, revisar el lunes 14/12 con `analyze-learnings.mjs` y `redes-datos`):**

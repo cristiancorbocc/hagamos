@@ -40,17 +40,10 @@ Horas de Buenos Aires (UTC−3).
   Google, Bing, IAs, redes y directo, 7 días contra los 7 anteriores, con rebote y permanencia. Primer parte (08/12
   16:23): 🔴 importador de agenda sin publicar desde el 04/12, turno de redes de las 15:30 sin salir (ya arreglado, abajo), 12:30
   salió 3 h tarde, informe de datos de redes de 34 h, `visual.json` sin generarse, curadores sin bitácora desde el 04 y 06/12.
-- 08/12 (dueño: "¿por qué no salió lo de las 15:30?"): **el turno de las 15:30 no salió en ninguna red**. Las 5
-  piezas escritas a mano para el feriado (15:30, 17:30, 18:30, 20:30, 22:00) se subieron sin placas (faltó
-  `render.mjs`); el video de las 15:30 no se pudo armar y, como ese paso cortaba todo el turno, no se publicó nada
-  (dos corridas fallidas, 15:28 y 15:42). Arreglado: placas dibujadas y revisadas (podio con 03-02-01 vía `"numero"` en
-  la placa; "30 °C" sin cortar). Blindaje: el robot dibuja solo las placas que faltan (`cobertura.mjs --sin-placas` +
-  paso nuevo en `redes.yml`), la cobertura ya no da OK a una pieza sin placas y un video roto no frena a los demás.
-- 08/12 (dueño: "en tiempo y en forma, sin retrasos"): auditoría 03-08/12. Fallas ya resueltas: GitHub salteaba
-  corridas (Worker desde el 05/12), Actions sin minutos el 06/12 (repo público), YouTube atrasado horas (cuota propia
-  desde el 07/12). Abiertas y arregladas hoy: el turno de las 08:00 salía 6 a 15 min tarde (armaba los 8 videos del día
-  antes de publicar) → ahora arma solo el del turno y adelanta el resto después de publicar; publicar ya no depende de
-  que los pasos previos salgan bien; pushes del robot con 3 reintentos.
+- 08/12 (dueño: "en tiempo y en forma, sin retrasos"): **auditoría de redes** (`docs/AUDITORIA_REDES_PUBLICACION.md`).
+  Las 15:30 no salió (5 piezas sin placas rompieron el video y el paso cortaba el turno) y las 08:00 salía 6-15 min
+  tarde (armaba los 8 videos antes de publicar). Ahora: el robot dibuja placas que falten, arma solo el video del turno,
+  publica aunque falle un paso previo, adelanta los videos después y reintenta pushes; orquestador: >5 min = aviso.
 
 - 08/12 (dueño): **recorridos a pie en inglés**: `/en/walks` y los 7 recorridos (`src/places/walksEn.ts`), con mapa,
   WhatsApp, hreflang con `/recorridos`, TouristTrip en inglés, llms.txt y links desde /en y el pie.
@@ -100,6 +93,9 @@ Horas de Buenos Aires (UTC−3).
 
 ## Pendiente
 
+- Redes en hora (08/12): confirmar en vivo el robot nuevo en el turno de las 08:00 del 09/12 (debe salir entre 07:50 y
+  08:05) y que "Adelantar videos" deje listos los de mañana; ver por qué el paso "Publicar" cerró en rojo a las 22:00
+  del 06 y 07/12 (hace falta el registro de la corrida, con sesión en GitHub).
 - Inglés para turistas (check 08/12): faltan en inglés ~237 lugares, 7 guías, escapadas, barrios y una agenda
   "What's on". JS en 149,7 de 150 kB: lo próximo que sume al paquete principal necesita liberar peso antes.
 - 👤 Gastronomía: confirmar el corte. Exigente (4,3★/500/10 años, informado por la sesión de River) o amplio (4★/100/2 años, pedido en la sesión de gastronomía). Hasta entonces no se saca ni se publica nada por el umbral.

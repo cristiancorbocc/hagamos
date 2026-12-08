@@ -9,6 +9,7 @@
 #   PINTEREST_APP_ID, PINTEREST_APP_SECRET, PINTEREST_REFRESH_TOKEN (Pinterest, pines de lugares y guías; variables
 #   opcionales PINTEREST_SANDBOX=true mientras la App tenga acceso de prueba y PINTEREST_POR_DIA),
 #   GH_SECRETS_TOKEN (opcional: para guardar solo los tokens renovados). Variables opcionales: TIKTOK_MODE (bandeja | directo), TIKTOK_PRIVACY.
+# Orden de cada turno y por qué: docs/AUDITORIA_REDES_PUBLICACION.md (publicar nunca queda bloqueado por un paso previo).
 # Sin secretos no publica nada. FRENO DE MANO: crear content/social/PAUSA o la variable SOCIAL_PAUSED=true.
 name: Redes
 

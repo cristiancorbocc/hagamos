@@ -75,6 +75,9 @@ export function evaluarSenal(senal, { edadHoras = null, fechaBit = null, hoy }) 
 
 export const REDES = ['instagram', 'facebook', 'tiktok', 'youtube', 'threads'];
 
+/** Minutos de atraso tolerados para la primera red de un turno (el robot publica desde 10 min antes). */
+export const TOLERANCIA_TARDE_MIN = 5;
+
 /**
  * Turnos de hoy que ya debían salir (con 20 min de margen) y en qué redes faltan.
  * `turnos`: [{ fecha, hora, stem }]; `publicado(stem)` → objeto de content/social/publicado o null; `ahora`: 'HH:MM' de BA.
@@ -96,11 +99,12 @@ export function evaluarTurnos(turnos, publicado, ahora) {
     const conError = (k) => !p[k] || p[k].error;
     const faltan = REDES.filter(conError);
     if (faltan.length) problemas.push({ ...t, grave: faltan.length >= 3, falta: `falta en ${faltan.join(', ')}` });
-    // A horario: la primera red tiene que salir dentro de los 30 min del turno.
+    // En hora (dueño, 08/12/2026: "en tiempo y en forma, sin ningún retraso"): la primera red sale dentro de
+    // TOLERANCIA_TARDE_MIN del turno; más de 30 minutos es grave.
     const salidas = REDES.map((k) => Date.parse(p[k]?.at ?? '')).filter(Number.isFinite);
     if (t.fecha && salidas.length) {
       const tarde = Math.round((Math.min(...salidas) - Date.parse(`${t.fecha}T${t.hora}:00-03:00`)) / 60e3);
-      if (tarde > 30) problemas.push({ ...t, grave: false, falta: `salió ${tarde} min tarde` });
+      if (tarde > TOLERANCIA_TARDE_MIN) problemas.push({ ...t, grave: tarde > 30, falta: `salió ${tarde} min tarde` });
     }
   }
   const estado = problemas.some((x) => x.grave) ? ROJO : problemas.length ? AMARILLO : VERDE;

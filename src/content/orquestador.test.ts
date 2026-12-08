@@ -74,6 +74,16 @@ describe('parte del orquestador', () => {
     expect(evaluarTurnos(turnos.slice(0, 1), (s: string) => pub[s] ?? null, '16:00').estado).toBe(VERDE);
   });
 
+  it('en hora: más de 5 min tarde es aviso y más de 30 es grave (dueño, 08/12/2026)', () => {
+    const hoy = '2026-12-09';
+    const todas = (hhmm: string) => Object.fromEntries(['instagram', 'facebook', 'tiktok', 'youtube', 'threads'].map((k) => [k, { at: `${hoy}T${hhmm}:00Z` }]));
+    const turnos = [{ fecha: hoy, hora: '08:00', stem: `${hoy}-3` }];
+    const con = (hhmm: string) => evaluarTurnos(turnos, () => todas(hhmm), '12:00');
+    expect(con('11:04').estado).toBe(VERDE);
+    expect(con('11:09').estado).toBe(AMARILLO);
+    expect(con('11:45').estado).toBe(ROJO);
+  });
+
   it('números: tendencia, meta y tráfico por fuente', () => {
     const latest = {
       generatedAt: new Date().toISOString(),
