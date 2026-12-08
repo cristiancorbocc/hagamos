@@ -1,0 +1,20 @@
+{
+  "guion": "e201e2213fe44b8e",
+  "version": "v2-crf18",
+  "width": 1080,
+  "height": 1920,
+  "bitrate": 606047,
+  "seconds": 6.9,
+  "music": "pinball-spring",
+  "voz": "chatterbox",
+  "motorVoz": "chatterbox",
+  "vozLocutor": "chatterbox",
+  "vozCierre": "sin-vueltas",
+  "vozPerfil": "aprobada",
+  "sfx": true,
+  "portada": 0.2,
+  "at": "2026-12-08T20:08:26.399Z",
+  "vozCortada": true,
+  "ok": true,
+  "problems": []
+}

@@ -1,0 +1,19 @@
+{
+  "guion": "703a92fa8a180709",
+  "version": "v2-crf18",
+  "width": 1080,
+  "height": 1920,
+  "bitrate": 306482,
+  "seconds": 19.2,
+  "music": "night-on-the-docks-sax",
+  "voz": "es-AR-ElenaNeural",
+  "motorVoz": "edge",
+  "vozLocutor": "elena",
+  "vozCierre": "sin-vueltas",
+  "vozPerfil": "aprobada",
+  "sfx": true,
+  "portada": 0.2,
+  "at": "2026-12-08T20:00:42.557Z",
+  "ok": true,
+  "problems": []
+}

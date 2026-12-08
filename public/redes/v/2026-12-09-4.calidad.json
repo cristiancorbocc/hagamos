@@ -1,0 +1,32 @@
+{
+  "guion": "b5b92a2d337cfbcf",
+  "version": "v2-crf18",
+  "width": 1080,
+  "height": 1920,
+  "bitrate": 3722596,
+  "seconds": 19.1,
+  "music": "cama-lofi-voz-82",
+  "voz": "es-AR-TomasNeural",
+  "motorVoz": "edge",
+  "vozLocutor": "tomas",
+  "vozCierre": "mandaselo",
+  "vozPerfil": "aprobada",
+  "sfx": true,
+  "portada": 0.2,
+  "remotion": {
+    "plantilla": "versus",
+    "look": {
+      "paleta": "sol",
+      "titulo": "bloque",
+      "transicion": "flash"
+    },
+    "fotos": [
+      "el-beso",
+      "club-sunderland"
+    ],
+    "bpm": 137.4
+  },
+  "at": "2026-12-08T20:12:53.128Z",
+  "ok": true,
+  "problems": []
+}

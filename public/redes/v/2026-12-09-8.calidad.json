@@ -1,0 +1,33 @@
+{
+  "guion": "2f1431a2537d440a",
+  "version": "v2-crf18",
+  "width": 1080,
+  "height": 1920,
+  "bitrate": 3726019,
+  "seconds": 19,
+  "music": "cama-lofi-voz-82",
+  "voz": "es-AR-ElenaNeural",
+  "motorVoz": "edge",
+  "vozLocutor": "elena",
+  "vozCierre": "te-tiramos",
+  "vozPerfil": "aprobada",
+  "sfx": true,
+  "portada": 0.2,
+  "remotion": {
+    "plantilla": "lista",
+    "look": {
+      "paleta": "noche",
+      "titulo": "contorno",
+      "transicion": "barrido"
+    },
+    "fotos": [
+      "bar-britanico",
+      "el-banderin",
+      "bar-la-academia"
+    ],
+    "bpm": 137.4
+  },
+  "at": "2026-12-08T20:10:59.398Z",
+  "ok": true,
+  "problems": []
+}

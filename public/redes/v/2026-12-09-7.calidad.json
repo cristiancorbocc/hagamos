@@ -1,0 +1,19 @@
+{
+  "guion": "5cfc029af96b309d",
+  "version": "v2-crf18",
+  "width": 1080,
+  "height": 1920,
+  "bitrate": 278885,
+  "seconds": 24.9,
+  "music": "airport-lounge",
+  "voz": "es-AR-ElenaNeural",
+  "motorVoz": "edge",
+  "vozLocutor": "elena",
+  "vozCierre": "sin-vueltas",
+  "vozPerfil": "aprobada",
+  "sfx": true,
+  "portada": 0.2,
+  "at": "2026-12-08T20:08:55.934Z",
+  "ok": true,
+  "problems": []
+}

@@ -1,0 +1,33 @@
+{
+  "guion": "1f5446c0b3ade294",
+  "version": "v2-crf18",
+  "width": 1080,
+  "height": 1920,
+  "bitrate": 3859851,
+  "seconds": 20,
+  "music": "cama-lofi-voz-82",
+  "voz": "es-AR-ElenaNeural",
+  "motorVoz": "edge",
+  "vozLocutor": "elena",
+  "vozCierre": "innovar",
+  "vozPerfil": "aprobada",
+  "sfx": true,
+  "portada": 0.2,
+  "remotion": {
+    "plantilla": "ruta",
+    "look": {
+      "paleta": "papel",
+      "titulo": "bloque",
+      "transicion": "flash"
+    },
+    "fotos": [
+      "museo-del-cine",
+      "quinquela",
+      "proa"
+    ],
+    "bpm": 137.4
+  },
+  "at": "2026-12-08T20:05:41.014Z",
+  "ok": true,
+  "problems": []
+}

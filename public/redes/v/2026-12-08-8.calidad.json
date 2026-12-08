@@ -1,0 +1,19 @@
+{
+  "guion": "33eae83f74251936",
+  "version": "v2-crf18",
+  "width": 1080,
+  "height": 1920,
+  "bitrate": 224075,
+  "seconds": 20,
+  "music": "smooth-lovin",
+  "voz": "chatterbox",
+  "motorVoz": "chatterbox",
+  "vozLocutor": "chatterbox",
+  "vozCierre": "te-tiramos",
+  "vozPerfil": "aprobada",
+  "sfx": true,
+  "portada": 0.2,
+  "at": "2026-12-08T20:00:59.660Z",
+  "ok": true,
+  "problems": []
+}

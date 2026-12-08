@@ -1,0 +1,32 @@
+{
+  "guion": "66f0649aa9c2e477",
+  "version": "v2-crf18",
+  "width": 1080,
+  "height": 1920,
+  "bitrate": 2906827,
+  "seconds": 18.1,
+  "music": "groove-house-tiktok-122",
+  "voz": "es-AR-ElenaNeural",
+  "motorVoz": "edge",
+  "vozLocutor": "elena",
+  "vozCierre": "sin-vueltas",
+  "vozPerfil": "aprobada",
+  "sfx": true,
+  "portada": 0.2,
+  "remotion": {
+    "plantilla": "versus",
+    "look": {
+      "paleta": "naranja",
+      "titulo": "sticker",
+      "transicion": "barrido"
+    },
+    "fotos": [
+      "bellas-artes",
+      "prohibido-no-tocar"
+    ],
+    "bpm": 122.5
+  },
+  "at": "2026-12-08T20:03:28.757Z",
+  "ok": true,
+  "problems": []
+}

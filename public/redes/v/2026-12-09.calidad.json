@@ -1,0 +1,32 @@
+{
+  "guion": "7edf8a50f0bf8fac",
+  "version": "v2-crf18",
+  "width": 1080,
+  "height": 1920,
+  "bitrate": 3951559,
+  "seconds": 20.4,
+  "music": "afro-groove-reels-100",
+  "voz": "es-AR-ElenaNeural",
+  "motorVoz": "edge",
+  "vozLocutor": "elena",
+  "vozCierre": "sin-vueltas",
+  "vozPerfil": "aprobada",
+  "sfx": true,
+  "portada": 0.2,
+  "remotion": {
+    "plantilla": "versus",
+    "look": {
+      "paleta": "sol",
+      "titulo": "sticker",
+      "transicion": "zoom"
+    },
+    "fotos": [
+      "museo-sivori",
+      "museo-arte-popular"
+    ],
+    "bpm": 99.55
+  },
+  "at": "2026-12-08T20:07:48.129Z",
+  "ok": true,
+  "problems": []
+}

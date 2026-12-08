@@ -1,0 +1,19 @@
+{
+  "guion": "76ddc9b5367f863a",
+  "version": "v2-crf18",
+  "width": 1080,
+  "height": 1920,
+  "bitrate": 295484,
+  "seconds": 24.2,
+  "music": "happy-happy-game-show",
+  "voz": "es-AR-ElenaNeural",
+  "motorVoz": "edge",
+  "vozLocutor": "elena",
+  "vozCierre": "innovar",
+  "vozPerfil": "aprobada",
+  "sfx": true,
+  "portada": 0.2,
+  "at": "2026-12-08T20:08:19.805Z",
+  "ok": true,
+  "problems": []
+}
