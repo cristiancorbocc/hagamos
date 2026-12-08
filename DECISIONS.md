@@ -19,7 +19,8 @@
 
 - Auditoría con datos de la API: de 541 sesiones en 28 días, 160 eran personas (30 %); de "facebook", 3 de ~130.
   Detalle y pasos de GA para el dueño: `docs/AUDITORIA_ANALYTICS.md`.
-- GA y el píxel se cargan con el primer toque, clic, rueda o tecla: los robots que abren y se van no cuentan.
+- GA y el píxel se cargan con la primera señal de una persona (toque, clic, mouse, rueda, desplazamiento, tecla) o a
+  los 8 s con la página a la vista ("no perder ningún usuario real"): los robots se van en 3 a 5 s y no cuentan.
 - `?equipo=1` marca un navegador como del equipo (traffic_type=internal + sin píxel); `?equipo=0` lo desmarca.
 - `ga-report.mjs` y la meta cuentan solo `www.chehagamos.com` sin pantallas ni ciudades de robots; `bruto28` queda
   para comparar y `engagedSessions` es el número principal.

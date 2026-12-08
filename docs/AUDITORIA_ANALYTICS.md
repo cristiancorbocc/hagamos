@@ -75,12 +75,12 @@ La cuenta de Claude es de solo lectura: estos cambios los tiene que hacer alguie
    producción, entra siempre con esa marca (regla nueva en la skill `hagamos-qa`), y nunca más con `?v=` o `?fbclid=`
    inventados. Mientras tanto, hoy ya podés usar "Cómo funciona → Medición de visitas → Desactivar" en tus
    dispositivos: apaga GA y el píxel en ese navegador.
-2. **Contar solo a quien interactúa**: cargar GA y el píxel recién con el primer toque, desplazamiento o tecla (o
-   cuando la persona vuelve a una pestaña que tenía de fondo). Los lectores de Meta, Lighthouse y casi todos los robots
-   abren la página y se van sin tocar nada, así que no entran nunca, sin depender de listas que Meta cambia. Lo que
-   se pierde: alguien que entra y se va sin tocar ni desplazar (una visita que igual no dice nada). El origen (red
-   social, `utm`, `fbclid`) se conserva porque la URL de entrada se manda igual.
-   Es un cambio de criterio de la meta de 100k (pasa a contar personas que hicieron algo): **necesita tu OK**.
+2. **Contar personas, no robots** (hecho, ajustado el 08/12 a pedido del dueño: "no perder ningún usuario real"):
+   GA y el píxel se cargan con la primera señal de una persona (toque, clic, mover el mouse o la rueda, desplazarse,
+   tecla) **o a los 8 segundos con la página a la vista**, aunque no toque nada. Los lectores de Meta y Lighthouse se
+   van en 3 a 5 segundos sin tocar nada. Lo único que no se cuenta es alguien que abre y se va en menos de 8 segundos
+   sin tocar la pantalla: GA mismo lo marca como "sin interacción" (su umbral es 10 s), así que el número principal no
+   pierde nada. El origen (red social, `utm`, `fbclid`) se conserva.
 3. **Página vista una sola vez**: el sitio manda una sola vista por página (con prueba automática, también cuando GA
    carga tarde). La vista doble que agrega GA por su cuenta **solo se corta con la casilla del punto 2.1**: desde el
    código no hay forma soportada de apagarla.

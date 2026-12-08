@@ -1,9 +1,9 @@
 import { useEffect, useState } from 'react';
-import { analyticsEnabled, esEquipo, esVisitaReal, installClickTracking, loadAnalytics, readConsent, saveConsent, trackPageview, type Consent } from '../analytics/analytics';
+import { analyticsEnabled, esEquipo, esVisitaReal, installClickTracking, loadAnalytics, readConsent, trackPageview } from '../analytics/analytics';
 import { loadMetaPixel } from '../analytics/meta';
 import { useRouter } from '../router';
 
-const storage = () => {
+export const storage = () => {
   try {
     return typeof window === 'undefined' ? null : window.localStorage;
   } catch {
@@ -11,11 +11,17 @@ const storage = () => {
   }
 };
 
-/** Señales de una persona: tocar, hacer clic, mover la rueda o usar el teclado (desplazar con el dedo empieza con un toque). */
-const INTERACCIONES = ['pointerdown', 'touchstart', 'keydown', 'wheel'] as const;
+/** Señales de una persona: tocar o hacer clic, teclado, mover el mouse, desplazarse (con dedo o rueda). */
+const INTERACCIONES = ['pointerdown', 'keydown', 'mousemove', 'scroll'] as const;
+/**
+ * Quien lee sin tocar nada también cuenta: a los 8 segundos con la página a la vista se mide igual (08/12/2026, dueño:
+ * "no perder ningún usuario real"). Los lectores de links de Meta y Lighthouse se van en 3 a 5 segundos. El reloj se
+ * frena si la pestaña pasa a segundo plano y vuelve a empezar cuando la persona vuelve.
+ */
+export const SEGUNDOS_A_LA_VISTA = 8;
 
 /** Carga GA (y el píxel de Meta, salvo en dispositivos del equipo) y los clics medidos. */
-function cargarMedicion(equipo: boolean): void {
+export function cargarMedicion(equipo: boolean): void {
   loadAnalytics(undefined, undefined, { equipo });
   if (!equipo) loadMetaPixel();
   installClickTracking();
@@ -25,8 +31,9 @@ function cargarMedicion(equipo: boolean): void {
  * Medición de visitas (decisión del dueño, 01/12/2026): Google Analytics se carga sola, sin aviso que interrumpa,
  * salvo que la persona la haya desactivado en Cómo funciona. En la Unión Europea, Reino Unido y Suiza se cuenta sin
  * cookies (modo de consentimiento de Google, ver analytics.ts). No muestra nada en pantalla.
- * Desde el 08/12/2026 (dueño) se mide solo a quien interactúa: GA y el píxel se cargan con el primer toque, clic,
- * rueda o tecla. Los lectores de links de Meta, Lighthouse y los robots abren la página y se van sin tocar nada.
+ * Desde el 08/12/2026 (dueño) se mide a las personas, no a los robots: GA y el píxel se cargan con la primera señal de
+ * una persona (toque, clic, mouse, rueda, desplazamiento o tecla) o a los 8 segundos con la página a la vista. Los
+ * lectores de links de Meta y Lighthouse abren la página y se van en 3 a 5 segundos sin tocar nada.
  */
 export function ConsentBar() {
   const { path } = useRouter();
@@ -37,15 +44,25 @@ export function ConsentBar() {
   useEffect(() => {
     if (!on) return;
     const opts = { capture: true, passive: true } as const;
-    const alInteractuar = () => {
+    let reloj: ReturnType<typeof setTimeout> | undefined;
+    const apagar = () => {
+      clearTimeout(reloj);
+      document.removeEventListener('visibilitychange', alCambiarVista);
       for (const ev of INTERACCIONES) window.removeEventListener(ev, alInteractuar, opts);
+    };
+    const alInteractuar = () => {
+      apagar();
       cargarMedicion(equipo);
       setActiva(true);
     };
-    for (const ev of INTERACCIONES) window.addEventListener(ev, alInteractuar, opts);
-    return () => {
-      for (const ev of INTERACCIONES) window.removeEventListener(ev, alInteractuar, opts);
+    const alCambiarVista = () => {
+      clearTimeout(reloj);
+      if (document.visibilityState !== 'hidden') reloj = setTimeout(alInteractuar, SEGUNDOS_A_LA_VISTA * 1000);
     };
+    for (const ev of INTERACCIONES) window.addEventListener(ev, alInteractuar, opts);
+    document.addEventListener('visibilitychange', alCambiarVista);
+    alCambiarVista();
+    return apagar;
   }, [on, equipo]);
 
   useEffect(() => {
@@ -53,28 +70,4 @@ export function ConsentBar() {
   }, [path, activa]);
 
   return null;
-}
-
-/** En Cómo funciona: ver y cambiar la elección. */
-export function ConsentSetting() {
-  const [consent, setConsent] = useState<Consent>(() => (readConsent(storage()) === 'denied' ? 'denied' : 'granted'));
-  const [equipo] = useState(() => esEquipo(undefined, storage()));
-  if (!analyticsEnabled()) return null;
-  const toggle = () => {
-    const next: Consent = consent === 'granted' ? 'denied' : 'granted';
-    saveConsent(storage(), next);
-    setConsent(next);
-    // Apagar la medición ya cargada exige recargar la página.
-    if (next === 'denied' && typeof window !== 'undefined') window.location.reload();
-    else if (esVisitaReal()) cargarMedicion(equipo);
-  };
-  return (
-    <p>
-      Medición de visitas en este navegador: <strong>{consent === 'granted' ? 'activada' : 'desactivada'}</strong>.{' '}
-      <button type="button" className="link-button" onClick={toggle}>
-        {consent === 'granted' ? 'Desactivar' : 'Activar'}
-      </button>
-      {equipo ? ' Este navegador está marcado como del equipo: sus visitas no se cuentan.' : null}
-    </p>
-  );
 }

@@ -83,7 +83,8 @@ describe('medición con permiso', () => {
     // jsdom corre en localhost: se simula la visita de una persona en www.chehagamos.com.
     vi.stubGlobal('location', { ...window.location, hostname: 'www.chehagamos.com', reload: () => {} });
     localStorage.setItem(CONSENT_KEY, 'denied');
-    const { ConsentBar, ConsentSetting } = await import('../components/ConsentBar');
+    const { ConsentBar } = await import('../components/ConsentBar');
+    const { ConsentSetting } = await import('../components/ConsentSetting');
     const { RouterProvider } = await import('../router');
     render(
       <RouterProvider initialPath="/">
@@ -108,6 +109,29 @@ describe('medición con permiso', () => {
     expect(eu!.region).toEqual(expect.arrayContaining(['ES', 'DE', 'FR', 'GB', 'CH']));
     expect(rest).toMatchObject({ analytics_storage: 'granted', ad_storage: 'denied', ad_personalization: 'denied' });
     expect(rest!.region).toBeUndefined();
+  });
+});
+
+describe('quien lee sin tocar nada también cuenta', () => {
+  it('a los 8 segundos con la página a la vista se mide; antes, no (los robots se van en 3 a 5 s)', async () => {
+    vi.useFakeTimers();
+    try {
+      vi.doMock('../config/site', async (orig) => ({ ...(await orig<object>()), GA_MEASUREMENT_ID: 'G-TEST123' }));
+      vi.stubGlobal('location', { ...window.location, hostname: 'www.chehagamos.com', reload: () => {} });
+      const { ConsentBar } = await import('../components/ConsentBar');
+      const { RouterProvider } = await import('../router');
+      render(
+        <RouterProvider initialPath="/">
+          <ConsentBar />
+        </RouterProvider>,
+      );
+      vi.advanceTimersByTime(5000);
+      expect(document.head.querySelector('script[src*="googletagmanager"]')).toBeNull();
+      vi.advanceTimersByTime(3000);
+      expect(document.head.querySelector('script[src*="googletagmanager"]')).not.toBeNull();
+    } finally {
+      vi.useRealTimers();
+    }
   });
 });
 

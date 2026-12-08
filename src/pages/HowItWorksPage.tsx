@@ -3,7 +3,7 @@ import { PageHeading } from '../components/PageHeading';
 import { Link } from '../router';
 import { CONTACT_EMAIL, contactLink } from '../config/site';
 import { analyticsEnabled } from '../analytics/analytics';
-import { ConsentSetting } from '../components/ConsentBar';
+import { ConsentSetting } from '../components/ConsentSetting';
 import { FAQ } from '../seo/faq';
 import { useAppState } from '../state/AppState';
 
