@@ -41,6 +41,11 @@ export interface AgendaEvent {
   weekdays?: number[];
   /** false = solo web: no se publica en redes (dueño, 08/12/2026; p. ej. propuestas que llegan por mail). */
   redes?: false;
+  /**
+   * Foto enviada por el organizador para difundir su actividad (dueño, 08/12/2026: "tomá el adjunto que envían").
+   * Ruta en /fotos/agenda/<id>.webp, 640×400, sin metadatos. Gana sobre la foto de sala y la de referencia.
+   */
+  foto?: string;
 }
 
 export interface RawTurismoItem {

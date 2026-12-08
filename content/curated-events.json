@@ -3362,6 +3362,7 @@
   },
   {
     "id": "cur-corporum-solidorum-cierre-nora-fisch",
+    "foto": "/fotos/agenda/cur-corporum-solidorum-cierre-nora-fisch.webp",
     "redes": false,
     "title": "Corporum Solidorum: collage sonoro y cierre de la muestra",
     "description": "Alan Courtis y Gastón Pérsico arman en vivo un collage sonoro con los discos y sonidos de su muestra de fotos, collages y tapas de vinilos, y la despiden con un brindis. Es la última oportunidad de verla.",
@@ -3371,7 +3372,7 @@
     "barrio": "San Telmo",
     "lat": -34.62188,
     "lng": -58.37577,
-    "free": null,
+    "free": true,
     "start": "2026-12-10",
     "end": "2026-12-10",
     "days": [

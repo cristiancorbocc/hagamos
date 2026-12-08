@@ -62,3 +62,10 @@ describe('la imagen principal del inicio', () => {
     expect(src).not.toContain('public/lugares/');
   });
 });
+
+describe('foto del organizador (dueño, 08/12/2026)', () => {
+  it('gana sobre la foto de sala y no es ilustrativa', () => {
+    const ev = { id: 'x', venue: 'Teatro Colón', category: 'Música', start: '2026-12-10', foto: '/fotos/agenda/x.webp' };
+    expect(allocateEventPhotos([ev], { 'sala-teatro-colon': ['1'] }).get('x')).toEqual({ src: '/fotos/agenda/x.webp', illustrative: false });
+  });
+});

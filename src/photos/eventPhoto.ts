@@ -2,7 +2,8 @@
 // Wikimedia Commons, revisadas a mano). Cada una se usa una sola vez en toda la agenda (dueño, 02/12/2026).
 // Sin foto de la sala, la tarjeta lleva una foto de referencia de su tipo de actividad, sin repetir en la pantalla
 // (src/photos/referencia.ts y `useCardImage`, dueño 06/12/2026). Nunca fotos de las fuentes de la agenda (derechos
-// no claros) ni generadas por IA.
+// no claros) ni generadas por IA. Excepción: la imagen que el propio organizador nos manda para difundir su actividad
+// (campo `foto`, dueño 08/12/2026), que va primero.
 import type { AgendaEvent } from '../events/importer';
 import { PHOTO_CREDITS_ID, PHOTO_CREDITS_PATH } from '../places/paths';
 import { POOL_INDEX, REAL_POOLS } from './poolIndex';
@@ -35,7 +36,7 @@ const venuePool = (venue: string) => VENUE_POOLS.find(([re]) => re.test(norm(ven
  * primera foto libre de su sala. Determinístico: misma agenda, mismas fotos.
  */
 export function allocateEventPhotos(
-  events: ReadonlyArray<Pick<AgendaEvent, 'id' | 'venue' | 'category' | 'start'>>,
+  events: ReadonlyArray<Pick<AgendaEvent, 'id' | 'venue' | 'category' | 'start' | 'foto'>>,
   index: Readonly<Record<string, readonly string[]>> = POOL_INDEX,
 ): Map<string, EventPhoto> {
   const used = new Set<string>();
@@ -52,6 +53,10 @@ export function allocateEventPhotos(
   };
   const sorted = [...events].sort((a, b) => a.start.localeCompare(b.start) || a.id.localeCompare(b.id));
   for (const e of sorted) {
+    if (e.foto) {
+      out.set(e.id, { src: e.foto, illustrative: false });
+      continue;
+    }
     const vp = venuePool(e.venue ?? '');
     const real = take(vp);
     if (real) out.set(e.id, { src: real, illustrative: !REAL_POOLS.includes(vp!) });
@@ -62,7 +67,7 @@ export function allocateEventPhotos(
 let cache: { events: readonly unknown[]; map: Map<string, EventPhoto> } | null = null;
 
 /** Foto exacta (de la sala) de una actividad; null si no tiene: entonces va una de referencia (`useCardImage`). */
-export function eventPhoto(e: Pick<AgendaEvent, 'id'>, all: ReadonlyArray<Pick<AgendaEvent, 'id' | 'venue' | 'category' | 'start'>>): EventPhoto | null {
+export function eventPhoto(e: Pick<AgendaEvent, 'id'>, all: ReadonlyArray<Pick<AgendaEvent, 'id' | 'venue' | 'category' | 'start' | 'foto'>>): EventPhoto | null {
   if (!cache || cache.events !== all) cache = { events: all, map: allocateEventPhotos(all) };
   return cache.map.get(e.id) ?? null;
 }
