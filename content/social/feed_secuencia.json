@@ -379,6 +379,20 @@
    "serie": "radar-de-barrio",
    "estado": "planificada",
    "at": "2026-12-08T16:20:28.285Z"
+  },
+  {
+   "stem": "2026-12-10-3",
+   "date": "2026-12-10",
+   "publishAt": "08:00",
+   "familia": "B",
+   "variante": "tipo-naranja",
+   "dominante": "naranja",
+   "densidad": "alta",
+   "encuadre": "tipografico",
+   "barrio": "Palermo",
+   "serie": "sin-auto",
+   "estado": "planificada",
+   "at": "2026-12-08T16:21:26.987Z"
   }
  ]
 }

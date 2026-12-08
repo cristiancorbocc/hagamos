@@ -1,0 +1,172 @@
+{
+  "date": "2026-12-10",
+  "publishAt": "08:00",
+  "pillar": "Plan para hoy",
+  "estilo": "foto",
+  "link": "https://www.chehagamos.com/lugares/tipo/museos",
+  "barrio": "Palermo",
+  "formatoEditorial": "micro-itinerario",
+  "motor": {
+    "modo": "iteracion",
+    "iteracion": {
+      "parametro": "barrio",
+      "valor": "un barrio que este formato no usó (no La Boca): Palermo"
+    }
+  },
+  "sources": [
+    "src/places/places.ts#museo-evita",
+    "src/places/details.ts#museo-evita",
+    "src/places/places.ts#museo-arte-decorativo",
+    "src/places/details.ts#museo-arte-decorativo",
+    "src/places/places.ts#ecoparque",
+    "src/places/details.ts#ecoparque"
+  ],
+  "contexto": {
+    "dia_semana": "jueves",
+    "franja": "mañana",
+    "es_feriado": false,
+    "vispera_feriado": false,
+    "finde_largo": false,
+    "finde_xl": false,
+    "dias_libres_restantes": 0,
+    "after_office_ok": true,
+    "clima_caba": null,
+    "mood_calendario": "semana",
+    "angulo": "Día hábil: planes cortos después del trabajo (after office desde las 18) o algo distinto para cortar la semana.",
+    "serie": "radar-de-barrio"
+  },
+  "portada": {
+    "familia": "B",
+    "variante": "tipo-naranja"
+  },
+  "experimento": {
+    "hipotesis": "Una ruta de tres paradas en un solo barrio, con hora sugerida por parada, se guarda más que una lista suelta de lugares.",
+    "cambio": "Micro-itinerario de Palermo (Museo Evita, Arte Decorativo y Ecoparque) con gancho de curiosidad por el orden, a las 08:00; iteración: barrio nuevo"
+  },
+  "slides": [
+    {
+      "kind": "cover",
+      "title": "Palermo sin Rosedal: 3 paradas en orden",
+      "subtitle": "Evita, Arte Decorativo y Ecoparque",
+      "photo": "/lugares/museo-arte-decorativo.webp",
+      "credit": "Foto: Laura Valerga / Wikimedia Commons (CC BY-SA 3.0)"
+    },
+    {
+      "kind": "closing",
+      "title": "Guardalo para una tarde libre",
+      "subtitle": "Más museos en chehagamos.com"
+    }
+  ],
+  "remotion": {
+    "plantilla": "ruta",
+    "formato": "micro-itinerario",
+    "gasto": "bajo",
+    "look": {
+      "paleta": "papel",
+      "titulo": "contorno",
+      "transicion": "barrido"
+    },
+    "gancho": {
+      "etiqueta": "Palermo, en orden",
+      "lineas": [
+        "Palermo sin Rosedal:",
+        "el orden que sirve"
+      ],
+      "remate": [
+        "Tres paradas",
+        "en orden"
+      ],
+      "fotos": []
+    },
+    "paradas": [
+      {
+        "antes": "La vida de Eva en un petit hotel:",
+        "nombre": "Museo Evita",
+        "barrio": "Palermo",
+        "lugar": "museo-evita",
+        "hora": "11:00",
+        "fotos": [
+          {
+            "id": "museo-evita",
+            "foco": "50% 50%"
+          }
+        ],
+        "porque": "Vestidos, documentos y objetos personales"
+      },
+      {
+        "antes": "Un palacio de principios del siglo XX:",
+        "nombre": "Arte Decorativo",
+        "barrio": "Palermo",
+        "lugar": "museo-arte-decorativo",
+        "hora": "12:30",
+        "fotos": [
+          {
+            "id": "museo-arte-decorativo",
+            "foco": "50% 50%"
+          }
+        ],
+        "porque": "Salones de estilos europeos"
+      },
+      {
+        "antes": "El antiguo zoológico, hoy parque:",
+        "nombre": "Ecoparque",
+        "barrio": "Palermo",
+        "lugar": "ecoparque",
+        "hora": "14:00",
+        "fotos": [
+          {
+            "id": "ecoparque",
+            "foco": "50% 50%"
+          }
+        ],
+        "porque": "Conservación y recorridos"
+      }
+    ],
+    "cierre": {
+      "lineas": [
+        "Guardalo",
+        "para tu tarde"
+      ],
+      "sitio": "chehagamos.com"
+    }
+  },
+  "instagram": {
+    "format": "reel",
+    "caption": "Palermo sin Rosedal: un recorrido de tres paradas, en orden.\n\n11:00 Museo Evita: la vida de Eva Duarte de Perón en un petit hotel, con vestidos, documentos y objetos personales\n12:30 Museo de Arte Decorativo: el Palacio Errázuriz, con salones de estilos europeos\n14:00 Ecoparque: el antiguo zoológico, hoy parque de conservación y educación ambiental\n\nLas horas son una sugerencia de ruta, no el horario de cada lugar: confirmalo en la fuente. Guardalo para una tarde libre.\n\nMás museos en chehagamos.com (link en la bio).\n\n#buenosaires #palermo #museos #quehacerenbuenosaires",
+    "alt": [
+      "Museo de Arte Decorativo en Palermo, con el título: Palermo sin Rosedal, 3 paradas en orden.",
+      "Cierre: guardalo para una tarde libre. Más museos en chehagamos.com."
+    ]
+  },
+  "tiktok": {
+    "format": "video",
+    "title": "Palermo sin Rosedal: Museo Evita, Arte Decorativo y Ecoparque",
+    "caption": "Museo Evita, Arte Decorativo y Ecoparque, en este orden. Guardalo para una tarde libre. Más en chehagamos.com #buenosaires #palermo #museos"
+  },
+  "youtube": {
+    "title": "Palermo sin Rosedal: 3 paradas en orden #Shorts",
+    "description": "Un recorrido en orden por Palermo: Museo Evita, Museo de Arte Decorativo y Ecoparque. Las horas son una sugerencia de ruta. Más museos: https://www.chehagamos.com/lugares/tipo/museos\n\n#buenosaires #palermo"
+  },
+  "facebook": {
+    "text": "Palermo sin Rosedal: tres paradas, en orden.\n\n11:00 Museo Evita\n12:30 Museo de Arte Decorativo\n14:00 Ecoparque\n\nLas horas son una sugerencia de ruta; confirmá en la fuente cuándo abre cada uno. Más museos: https://www.chehagamos.com/lugares/tipo/museos"
+  },
+  "voz": {
+    "quien": "elena",
+    "duo": true,
+    "cierre": "sin-vueltas",
+    "perfil": "aprobada",
+    "bloques": [
+      "¡Palermo sin Rosedal! Tres paradas, en este orden.",
+      "Primero, el *Museo Evita*, en un petit hotel.",
+      "Después, *Arte Decorativo*: un palacio con salones de época.",
+      "Cerrá en el *Ecoparque*, el viejo zoológico."
+    ]
+  },
+  "hilo": {
+    "serie": "sin-auto",
+    "nombre": "Sin Auto",
+    "posicion": 1,
+    "total": 1,
+    "rol": "abre"
+  }
+}
