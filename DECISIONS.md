@@ -1,5 +1,18 @@
 # DECISIONS — MVP local HAGAMOS (2026-11-10)
 
+## Ideas con foto, nombres nuevos y test con progreso (08/12/2026, dueño)
+- Subsecciones renombradas (dueño): "En casa" → **Planes caseros**, "Con el equipo" → **Planes empresariales**, "En
+  familia" → **Planes familiares** (pestañas, migas, accesos de la portada). Las rutas no cambian.
+- Las pestañas de Ideas también arriba de los resultados de "A tu medida" y del resultado del test.
+- Toda tarjeta de idea lleva foto (regla del 100 %): las de casa salen de cuatro bancos nuevos de Commons revisados a
+  mano (`ref-casa-juegos`, `-cocina`, `-crear`, `-charla`: 61 fotos; `claveDeIdea()` en `src/photos/referencia.ts`);
+  las de afuera, de su familia; las de equipos, la foto exacta del primer lugar donde se hacen. Sin repetir en pantalla.
+  El `count` de cada banco quedó igual a lo revisado: subirlo baja fotos nuevas que hay que mirar antes.
+- Test "¿Qué plan va con vos?" (dueño: "no queda claro que son varias preguntas"): barra por tramos con "Pregunta N
+  de M", respuestas anteriores como chips para volver, "← Anterior" y cambio suave entre preguntas.
+- Guías (dueño: "queda muy abajo"): además de la caja final, un botón "Chusmeá más planes para vos" (→ /ideas,
+  `blog_cta` tipo `arriba`) justo después de la respuesta directa, antes del índice.
+
 ## Guías con llamado a la portada y medición sin robots (08/12/2026, dueño)
 - Dueño: "todas las guías tengan un botón que redirija a la home". Al final de cada guía, después de compartir: caja
   "¿Y ahora qué hacemos?" con "Ver qué hacer hoy" (portada) y "Armá tu salida"; en inglés, "See what's on today" →

@@ -19,6 +19,11 @@
   margin: var(--s4) 0 var(--s5);
 }
 
+/* Llamado temprano, después de la respuesta directa (08/12/2026). */
+.blog-top-cta {
+  margin: var(--s4) 0;
+}
+
 /* Llamado a la portada al final de cada guía (08/12/2026). */
 .blog-home-cta {
   margin: var(--s5) 0;

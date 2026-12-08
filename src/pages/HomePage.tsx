@@ -27,8 +27,8 @@ const AUDIENCES: Audience[] = ['couple', 'friends', 'group', 'family'];
 const MAS_FORMAS: ReadonlyArray<{ id: string; to: string; titulo: string; hint: string; icon: string }> = [
   { id: 'salida', to: '/arma-tu-salida', titulo: 'Armá tu salida', hint: 'Todo en una zona', icon: 'M6 19a2 2 0 1 0 0-4 2 2 0 0 0 0 4zM18 9a2 2 0 1 0 0-4 2 2 0 0 0 0 4zM8 17h7a3 3 0 0 0 0-6H9a3 3 0 0 1 0-6h7' },
   { id: 'familia', to: '/familia', titulo: 'Con chicos', hint: 'Planes por edad', icon: 'M8 7a2.5 2.5 0 1 0 0-5 2.5 2.5 0 0 0 0 5zM17 10a2 2 0 1 0 0-4 2 2 0 0 0 0 4zM3 21v-4a5 5 0 0 1 10 0v4M13.5 21v-3a3.5 3.5 0 0 1 7 0v3' },
-  { id: 'en-casa', to: '/ideas/en-casa', titulo: 'En casa', hint: 'Para no salir', icon: 'M4 11.5 12 5l8 6.5V20a1 1 0 0 1-1 1h-4.5v-6h-5v6H5a1 1 0 0 1-1-1z' },
-  { id: 'equipos', to: '/ideas/equipos', titulo: 'Con el equipo', hint: 'Team building', icon: 'M4 8h16v11H4zM9 8V5h6v3M4 13h16' },
+  { id: 'en-casa', to: '/ideas/en-casa', titulo: 'Planes caseros', hint: 'Para no salir', icon: 'M4 11.5 12 5l8 6.5V20a1 1 0 0 1-1 1h-4.5v-6h-5v6H5a1 1 0 0 1-1-1z' },
+  { id: 'equipos', to: '/ideas/equipos', titulo: 'Planes empresariales', hint: 'Team building', icon: 'M4 8h16v11H4zM9 8V5h6v3M4 13h16' },
   { id: 'lugares', to: '/lugares', titulo: 'Lugares', hint: 'Barrio por barrio', icon: 'M3 21h18M4 10h16M12 3l8 5H4zM6 10v9M10 10v9M14 10v9M18 10v9' },
   { id: 'visita', to: '/de-visita', titulo: 'De visita', hint: 'Si no conocés', icon: 'M12 21s-7-6.2-7-11.5a7 7 0 0 1 14 0C19 14.8 12 21 12 21zM12 12a2.5 2.5 0 1 0 0-5 2.5 2.5 0 0 0 0 5z' },
 ];

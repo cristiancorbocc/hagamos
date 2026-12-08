@@ -43,7 +43,7 @@ export function FamilyPage({ age, events = AGENDA_EVENTS, now }: FamilyPageProps
       {!age && <IdeasTabs />}
       {age && (
         <p className="detail-back">
-          <Link to={FAMILY_PATH}>← En familia</Link>
+          <Link to={FAMILY_PATH}>← Planes familiares</Link>
         </p>
       )}
       <PageHeading title={age ? AGE_INFO[age].title : 'Qué hacer con chicos en Buenos Aires'} />

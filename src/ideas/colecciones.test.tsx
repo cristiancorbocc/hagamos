@@ -82,9 +82,9 @@ describe('subsecciones de Ideas (07/12/2026)', () => {
   it('cada ruta de Ideas sabe en qué pestaña está', async () => {
     const { seccionIdeasDe, IDEAS_SECCIONES } = await import('./secciones');
     expect(seccionIdeasDe('/ideas')?.label).toBe('A tu medida');
-    expect(seccionIdeasDe('/ideas/en-casa/pareja')?.label).toBe('En casa');
-    expect(seccionIdeasDe('/ideas/equipos')?.label).toBe('Con el equipo');
-    expect(seccionIdeasDe('/familia/bebes')?.label).toBe('En familia');
+    expect(seccionIdeasDe('/ideas/en-casa/pareja')?.label).toBe('Planes caseros');
+    expect(seccionIdeasDe('/ideas/equipos')?.label).toBe('Planes empresariales');
+    expect(seccionIdeasDe('/familia/bebes')?.label).toBe('Planes familiares');
     expect(seccionIdeasDe('/idea/casa-001')?.label).toBe('A tu medida');
     expect(seccionIdeasDe('/agenda')).toBeNull();
     expect(seccionIdeasDe('/ideasx')).toBeNull();
@@ -99,8 +99,8 @@ describe('subsecciones de Ideas (07/12/2026)', () => {
       </RouterProvider>,
     );
     const tabs = screen.getByRole('navigation', { name: 'Secciones de Ideas' });
-    expect(within(tabs).getByRole('link', { name: 'Con el equipo' })).toHaveAttribute('aria-current', 'page');
-    expect(within(tabs).getByRole('link', { name: 'En casa' })).not.toHaveAttribute('aria-current');
+    expect(within(tabs).getByRole('link', { name: 'Planes empresariales' })).toHaveAttribute('aria-current', 'page');
+    expect(within(tabs).getByRole('link', { name: 'Planes caseros' })).not.toHaveAttribute('aria-current');
     window.history.replaceState({}, '', '/');
   });
 });

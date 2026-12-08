@@ -316,6 +316,13 @@ function PostView({ post: raw }: { post: Post }) {
       )}
       <ShareGuide path={postPath(post.slug)} title={post.title} en={en} />
       {answerFirst && <BlockView block={post.blocks[0]!} index={0} en={en} />}
+      {/* Llamado temprano (dueño, 08/12/2026: "queda muy abajo"): justo después de la respuesta directa, antes del índice,
+          entre la primera y la segunda pantalla del celular. El de abajo ("¿Y ahora qué hacemos?") sigue igual. */}
+      <p className="blog-top-cta">
+        <Link to={en ? '/en' : '/ideas'} className="btn btn--primary" data-ev="blog_cta" data-ev-type="arriba" data-ev-label={en ? '/en' : '/ideas'}>
+          {en ? 'Find more plans for you' : 'Chusmeá más planes para vos'}
+        </Link>
+      </p>
       <Toc post={post} />
       {post.blocks.map((b, i) =>
         answerFirst && i === 0 ? null : (

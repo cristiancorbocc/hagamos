@@ -6,7 +6,10 @@ import { DataTable } from '../components/DataTable';
 import { IdeasTabs } from '../components/IdeasTabs';
 import { EN_CASA_FAQ, EN_CASA_PATH, PUBLICOS_CASA, enCasaPath, gruposEnCasa, ideasEnCasa, type PublicoCasa } from '../ideas/enCasa';
 import { EQUIPOS_FAQ, EQUIPOS_PATH, FORMATOS, IDEAS_EQUIPOS, OBJETIVOS, OBJETIVOS_ORDEN, TAMANIOS, type IdeaEquipo, type Tamanio } from '../ideas/equipos';
-import { PLACES, placePath } from '../places/places';
+import { PLACES, placePath, type Place } from '../places/places';
+import { placeImage } from '../places/paths';
+import { CardPhoto } from '../components/CardPhoto';
+import { useCardImage } from '../components/PhotoScope';
 import { Link } from '../router';
 import { useAppState } from '../state/AppState';
 
@@ -35,7 +38,7 @@ export function EnCasaPage({ publico }: { publico?: PublicoCasa }) {
   const grupos = gruposEnCasa(ideas);
   return (
     <div className="family coleccion">
-      <Breadcrumbs trail={[['Ideas', '/ideas'], ['En casa', EN_CASA_PATH], ...(publico ? [[publico.label, enCasaPath(publico)] as [string, string]] : [])]} />
+      <Breadcrumbs trail={[['Ideas', '/ideas'], ['Planes caseros', EN_CASA_PATH], ...(publico ? [[publico.label, enCasaPath(publico)] as [string, string]] : [])]} />
       <IdeasTabs />
       <PageHeading title={publico ? publico.title : 'Planes para hacer en casa'} />
       <p className="lead lead--small">
@@ -103,9 +106,34 @@ function LugaresDeIdea({ ids }: { ids: readonly string[] }) {
   );
 }
 
-function IdeaEquipoCard({ idea }: { idea: IdeaEquipo }) {
+/** Clave de foto de referencia para las ideas sin lugar (las de la oficina). */
+const claveEquipo = (i: IdeaEquipo) => (i.objetivo === 'crear' ? 'ref-casa-crear' : i.objetivo === 'festejar' ? 'Gastronomía' : i.objetivo === 'jugar' || i.objetivo === 'integrar' ? 'ref-casa-juegos' : 'ref-casa-charla');
+
+/** Foto de una idea de equipo: la del primer lugar donde se hace (exacta); si no tiene lugar, una de referencia. */
+function FotoEquipo({ idea, lugar }: { idea: IdeaEquipo; lugar?: Place }) {
+  const img = useCardImage(idea.id, claveEquipo(idea), lugar ? placeImage(lugar) : null);
+  if (!img) return null;
+  return <CardPhoto src={img.src} illustrative={img.illustrative} alt={lugar && !img.illustrative ? `${lugar.name}, ${lugar.barrio}` : ''} />;
+}
+
+/** Para cada idea, el primer lugar suyo con foto que no use otra tarjeta de la pantalla (nunca dos fotos iguales). */
+function lugaresConFoto(ideas: readonly IdeaEquipo[]): Map<string, Place> {
+  const usados = new Set<string>();
+  const out = new Map<string, Place>();
+  for (const i of ideas) {
+    const lugar = i.lugares.map((id) => PLACES.find((p) => p.id === id)).find((p) => p && placeImage(p) && !usados.has(p.id));
+    if (lugar) {
+      usados.add(lugar.id);
+      out.set(i.id, lugar);
+    }
+  }
+  return out;
+}
+
+function IdeaEquipoCard({ idea, lugar }: { idea: IdeaEquipo; lugar?: Place }) {
   return (
-    <article className="card mission-card" id={idea.id} aria-labelledby={`eq-${idea.id}`}>
+    <article className="card mission-card photo-card" id={idea.id} aria-labelledby={`eq-${idea.id}`}>
+      <FotoEquipo idea={idea} lugar={lugar} />
       <div className="card-top">
         <span className="badge badge--category">{FORMATOS[idea.formato]}</span>
         <span className="badge badge--ticket">{idea.tamanios.map((t) => TAMANIOS[t]).join(' · ')}</span>
@@ -122,7 +150,7 @@ function IdeaEquipoCard({ idea }: { idea: IdeaEquipo }) {
           ))}
         </ol>
       </details>
-      {/* Siempre cinco bloques (etiquetas, título, gancho, cómo, dónde): en la compu cada uno comparte fila con los de
+      {/* Siempre seis bloques (foto, etiquetas, título, gancho, cómo, dónde): en la compu cada uno comparte fila con los de
           las tarjetas vecinas y quedan alineados (dueño, 08/12/2026). */}
       <div className="idea-donde">
         {idea.lugares.length > 0 && (
@@ -147,9 +175,10 @@ function IdeaEquipoCard({ idea }: { idea: IdeaEquipo }) {
 export function EquiposPage() {
   const [tamanio, setTamanio] = useState<Tamanio | 'todos'>('todos');
   const visibles = IDEAS_EQUIPOS.filter((i) => tamanio === 'todos' || i.tamanios.includes(tamanio));
+  const fotos = lugaresConFoto(OBJETIVOS_ORDEN.flatMap((o) => visibles.filter((i) => i.objetivo === o)));
   return (
     <div className="family coleccion">
-      <Breadcrumbs trail={[['Ideas', '/ideas'], ['Con el equipo', EQUIPOS_PATH]]} />
+      <Breadcrumbs trail={[['Ideas', '/ideas'], ['Planes empresariales', EQUIPOS_PATH]]} />
       <IdeasTabs />
       <PageHeading title="Team building en Buenos Aires: ideas para hacer con el equipo" />
       <p className="lead lead--small">
@@ -175,7 +204,7 @@ export function EquiposPage() {
             <ul className="card-list equipos-list">
               {lista.map((i) => (
                 <li key={i.id}>
-                  <IdeaEquipoCard idea={i} />
+                  <IdeaEquipoCard idea={i} lugar={fotos.get(i.id)} />
                 </li>
               ))}
             </ul>

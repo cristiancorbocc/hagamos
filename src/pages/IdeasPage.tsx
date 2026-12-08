@@ -247,6 +247,8 @@ function ResultsView() {
 
   return (
     <div className="results">
+      {/* Las pestañas de Ideas también en los resultados (dueño, 08/12/2026: "A tu medida no tiene la barra"). */}
+      <IdeasTabs />
       <PageHeading title={title} />
 
       <div className="quick-audience chip-row" role="group" aria-label="Cambiar quiénes van">

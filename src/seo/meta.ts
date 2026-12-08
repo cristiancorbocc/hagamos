@@ -753,7 +753,7 @@ function familyPages(missions: readonly Mission[]): PageMeta[] {
         `${all.length} planes para hacer en familia en Buenos Aires, separados por edad: bebés, 1 a 3, 3 a 6 y 6 años o más. Sin gasto obligatorio y con variante para días de lluvia.`,
       ),
       type: 'website',
-      jsonLd: [planListLd('Planes para hacer en familia en Buenos Aires', all), faqLd(FAMILY_FAQ), crumbsLd([['En familia', FAMILY_PATH]])],
+      jsonLd: [planListLd('Planes para hacer en familia en Buenos Aires', all), faqLd(FAMILY_FAQ), crumbsLd([['Planes familiares', FAMILY_PATH]])],
       listed: true,
     },
     ...AGE_BANDS.filter((a) => familyPlans(missions, a).length > 0).map<PageMeta>((a) => {
@@ -764,7 +764,7 @@ function familyPages(missions: readonly Mission[]): PageMeta[] {
         title: seoTitle(`${AGE_INFO[a].title} en Buenos Aires`, SITE_NAME),
         description: clip(`${plans.length} planes para ${AGE_INFO[a].label}. ${AGE_INFO[a].lead}`),
         type: 'website' as const,
-        jsonLd: [planListLd(AGE_INFO[a].title, plans), crumbsLd([['En familia', FAMILY_PATH], [AGE_INFO[a].label, agePath(a)]])],
+        jsonLd: [planListLd(AGE_INFO[a].title, plans), crumbsLd([['Planes familiares', FAMILY_PATH], [AGE_INFO[a].label, agePath(a)]])],
         listed: true,
       };
     }),
@@ -791,7 +791,7 @@ function coleccionesPages(missions: readonly Mission[]): PageMeta[] {
         itemListElement: IDEAS_EQUIPOS.map((i, n) => ({ '@type': 'ListItem', position: n + 1, name: i.titulo, url: absoluteUrl(`${EQUIPOS_PATH}#${i.id}`) })),
       },
       faqLd(EQUIPOS_FAQ),
-      crumbsLd([['Ideas', '/ideas'], ['Con el equipo', EQUIPOS_PATH]]),
+      crumbsLd([['Ideas', '/ideas'], ['Planes empresariales', EQUIPOS_PATH]]),
     ],
     listed: true,
   };
@@ -805,7 +805,7 @@ function coleccionesPages(missions: readonly Mission[]): PageMeta[] {
         `${casa.length} ideas para hacer en casa: en pareja, con amigos, en grupo o con chicos. Misterios, escape room casero, catas a ciegas, cortos, cocina y juegos, sin gasto obligatorio.`,
       ),
       type: 'website',
-      jsonLd: [planListLd('Planes para hacer en casa', casa), faqLd(EN_CASA_FAQ), crumbsLd([['Ideas', '/ideas'], ['En casa', EN_CASA_PATH]])],
+      jsonLd: [planListLd('Planes para hacer en casa', casa), faqLd(EN_CASA_FAQ), crumbsLd([['Ideas', '/ideas'], ['Planes caseros', EN_CASA_PATH]])],
       listed: true,
     },
     ...PUBLICOS_CASA.filter((p) => ideasEnCasa(missions, p.audience).length > 0).map<PageMeta>((p) => {
@@ -816,7 +816,7 @@ function coleccionesPages(missions: readonly Mission[]): PageMeta[] {
         title: seoTitle([`${p.title}: ${lista.length} ideas para no salir`, p.title], SITE_NAME),
         description: clip(`${p.title}: ${lista.length} ideas. ${p.lead}`),
         type: 'website' as const,
-        jsonLd: [planListLd(p.title, lista), crumbsLd([['Ideas', '/ideas'], ['En casa', EN_CASA_PATH], [p.label, enCasaPath(p)]])],
+        jsonLd: [planListLd(p.title, lista), crumbsLd([['Ideas', '/ideas'], ['Planes caseros', EN_CASA_PATH], [p.label, enCasaPath(p)]])],
         listed: true,
       };
     }),

@@ -2128,4 +2128,431 @@ export const POOL_CREDITS: Readonly<Record<string, { file: string; author: strin
   "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
   "page": "https://commons.wikimedia.org/wiki/File:Museo_Jos%C3%A9_Hern%C3%A1ndez_en_Laguna_de_los_Padres.jpg"
  },
+ "ref-casa-juegos-01": {
+  "file": "Family playing a board game (1).jpg",
+  "author": "Bill Branson (Photographer)",
+  "license": "Public domain",
+  "licenseUrl": "",
+  "page": "https://commons.wikimedia.org/wiki/File:Family_playing_a_board_game_(1).jpg"
+ },
+ "ref-casa-juegos-02": {
+  "file": "Family playing a board game (3).jpg",
+  "author": "Bill Branson (Photographer)",
+  "license": "Public domain",
+  "licenseUrl": "",
+  "page": "https://commons.wikimedia.org/wiki/File:Family_playing_a_board_game_(3).jpg"
+ },
+ "ref-casa-juegos-03": {
+  "file": "Carcassonne Miples.jpg",
+  "author": "Júlio Reis (User:Tintazul)",
+  "license": "CC BY-SA 2.5",
+  "licenseUrl": "https://creativecommons.org/licenses/by-sa/2.5",
+  "page": "https://commons.wikimedia.org/wiki/File:Carcassonne_Miples.jpg"
+ },
+ "ref-casa-juegos-04": {
+  "file": "Deskohraní 08-10-05 006.jpg",
+  "author": "Matěj Baťha",
+  "license": "CC BY-SA 3.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+  "page": "https://commons.wikimedia.org/wiki/File:Deskohran%C3%AD_08-10-05_006.jpg"
+ },
+ "ref-casa-juegos-05": {
+  "file": "Playing board game - Play 773 1710173686272.jpg",
+  "author": "El Pantera",
+  "license": "CC BY-SA 4.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+  "page": "https://commons.wikimedia.org/wiki/File:Playing_board_game_-_Play_773_1710173686272.jpg"
+ },
+ "ref-casa-juegos-06": {
+  "file": "Family playing a board.jpg",
+  "author": "Bill Branson (Photographer)",
+  "license": "Public domain",
+  "licenseUrl": "",
+  "page": "https://commons.wikimedia.org/wiki/File:Family_playing_a_board.jpg"
+ },
+ "ref-casa-juegos-07": {
+  "file": "Family playing games inside a camper van on holiday.jpg",
+  "author": "CruiseAmerica",
+  "license": "CC BY-SA 4.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+  "page": "https://commons.wikimedia.org/wiki/File:Family_playing_games_inside_a_camper_van_on_holiday.jpg"
+ },
+ "ref-casa-juegos-08": {
+  "file": "Saudi women playing Carrom The traditional Carrom game in the Kingdom of Saudi Arabia was an entertainment haven during the Corona pandemic.jpg",
+  "author": "Thinktech86",
+  "license": "CC BY-SA 4.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+  "page": "https://commons.wikimedia.org/wiki/File:Saudi_women_playing_Carrom_The_traditional_Carrom_game_in_the_Kingdom_of_Saudi_Arabia_was_an_entertainment_haven_during_the_Corona_pandemic.jpg"
+ },
+ "ref-casa-juegos-10": {
+  "file": "The traditional Carrom game in the Saudi Arabia was an entertainment haven during the Corona pandemic.jpg",
+  "author": "Thinktech86",
+  "license": "CC BY-SA 4.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+  "page": "https://commons.wikimedia.org/wiki/File:The_traditional_Carrom_game_in_the_Saudi_Arabia_was_an_entertainment_haven_during_the_Corona_pandemic.jpg"
+ },
+ "ref-casa-juegos-11": {
+  "file": "Mage Knight Board Game In Progress.jpg",
+  "author": "Farley Santos",
+  "license": "CC BY-SA 2.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by-sa/2.0",
+  "page": "https://commons.wikimedia.org/wiki/File:Mage_Knight_Board_Game_In_Progress.jpg"
+ },
+ "ref-casa-juegos-13": {
+  "file": "Eldrich Horror board game 2017.jpg",
+  "author": "Klapi",
+  "license": "CC BY-SA 4.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+  "page": "https://commons.wikimedia.org/wiki/File:Eldrich_Horror_board_game_2017.jpg"
+ },
+ "ref-casa-juegos-17": {
+  "file": "People playing board game during session 'Play Wikeys, the board game to discover Wikipedia' at Wikimania 2026, day 3.jpg",
+  "author": "Tohaomg",
+  "license": "CC0",
+  "licenseUrl": "http://creativecommons.org/publicdomain/zero/1.0/deed.en",
+  "page": "https://commons.wikimedia.org/wiki/File:People_playing_board_game_during_session_%27Play_Wikeys,_the_board_game_to_discover_Wikipedia%27_at_Wikimania_2026,_day_3.jpg"
+ },
+ "ref-casa-juegos-18": {
+  "file": "People starting to play board game during session 'Play Wikeys, the board game to discover Wikipedia' at Wikimania 2026, day 3.jpg",
+  "author": "Tohaomg",
+  "license": "CC0",
+  "licenseUrl": "http://creativecommons.org/publicdomain/zero/1.0/deed.en",
+  "page": "https://commons.wikimedia.org/wiki/File:People_starting_to_play_board_game_during_session_%27Play_Wikeys,_the_board_game_to_discover_Wikipedia%27_at_Wikimania_2026,_day_3.jpg"
+ },
+ "ref-casa-juegos-19": {
+  "file": "U.S. Navy Capt. plays the board game Battleship with a patient at Children’s Hospital. (30116294906).jpg",
+  "author": "Official U.S. Navy Page from United States of America Sgt. Abbey Perria/1st Mari",
+  "license": "Public domain",
+  "licenseUrl": "",
+  "page": "https://commons.wikimedia.org/wiki/File:U.S._Navy_Capt._plays_the_board_game_Battleship_with_a_patient_at_Children%E2%80%99s_Hospital._(30116294906).jpg"
+ },
+ "ref-casa-juegos-20": {
+  "file": "Puerto Rico(board game).jpg",
+  "author": "Callie Reed",
+  "license": "CC BY 2.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by/2.0",
+  "page": "https://commons.wikimedia.org/wiki/File:Puerto_Rico(board_game).jpg"
+ },
+ "ref-casa-juegos-23": {
+  "file": "Girls playing a board game.jpg",
+  "author": "Piotr Drabik from Poland",
+  "license": "CC BY 2.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by/2.0",
+  "page": "https://commons.wikimedia.org/wiki/File:Girls_playing_a_board_game.jpg"
+ },
+ "ref-casa-juegos-24": {
+  "file": "Xcom the board game at 2015 gdc.jpg",
+  "author": "Official GDC",
+  "license": "CC BY 2.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by/2.0",
+  "page": "https://commons.wikimedia.org/wiki/File:Xcom_the_board_game_at_2015_gdc.jpg"
+ },
+ "ref-casa-cocina-01": {
+  "file": "Family cooking activity with kids preparing homemade fries in a cozy kitchen setting.jpg",
+  "author": "Shixart1985",
+  "license": "CC BY 2.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by/2.0",
+  "page": "https://commons.wikimedia.org/wiki/File:Family_cooking_activity_with_kids_preparing_homemade_fries_in_a_cozy_kitchen_setting.jpg"
+ },
+ "ref-casa-cocina-02": {
+  "file": "Man chopping vegetables in a cozy kitchen cabin surrounded by friends cooking together.jpg",
+  "author": "Shixart1985",
+  "license": "CC BY 2.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by/2.0",
+  "page": "https://commons.wikimedia.org/wiki/File:Man_chopping_vegetables_in_a_cozy_kitchen_cabin_surrounded_by_friends_cooking_together.jpg"
+ },
+ "ref-casa-cocina-03": {
+  "file": "Pretzel rolls in New Orleans kitchen, 28 Sept 2024.jpg",
+  "author": "Infrogmation of New Orleans",
+  "license": "CC BY-SA 2.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by-sa/2.0",
+  "page": "https://commons.wikimedia.org/wiki/File:Pretzel_rolls_in_New_Orleans_kitchen,_28_Sept_2024.jpg"
+ },
+ "ref-casa-cocina-04": {
+  "file": "Homemade round pizza in a black oven tray 01.jpg",
+  "author": "Afifa Afrin",
+  "license": "CC BY-SA 3.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+  "page": "https://commons.wikimedia.org/wiki/File:Homemade_round_pizza_in_a_black_oven_tray_01.jpg"
+ },
+ "ref-casa-cocina-06": {
+  "file": "Adult and child whisking yellow batter together in a kitchen.jpg",
+  "author": "Shixart1985",
+  "license": "CC BY 2.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by/2.0",
+  "page": "https://commons.wikimedia.org/wiki/File:Adult_and_child_whisking_yellow_batter_together_in_a_kitchen.jpg"
+ },
+ "ref-casa-cocina-07": {
+  "file": "Rolling pin and dough in the kitchen. (49963941638).jpg",
+  "author": "Nenad Stojkovic",
+  "license": "CC BY 2.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by/2.0",
+  "page": "https://commons.wikimedia.org/wiki/File:Rolling_pin_and_dough_in_the_kitchen._(49963941638).jpg"
+ },
+ "ref-casa-cocina-08": {
+  "file": "2020-05-08 19 00 51 Dough and a rolling pin in the Franklin Farm section of Oak Hill, Fairfax County, Virginia.jpg",
+  "author": "Famartin",
+  "license": "CC BY-SA 4.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+  "page": "https://commons.wikimedia.org/wiki/File:2020-05-08_19_00_51_Dough_and_a_rolling_pin_in_the_Franklin_Farm_section_of_Oak_Hill,_Fairfax_County,_Virginia.jpg"
+ },
+ "ref-casa-cocina-09": {
+  "file": "Homemade rectangular pizza in a black oven tray 07.jpg",
+  "author": "Afifa Afrin",
+  "license": "CC BY-SA 3.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+  "page": "https://commons.wikimedia.org/wiki/File:Homemade_rectangular_pizza_in_a_black_oven_tray_07.jpg"
+ },
+ "ref-casa-cocina-10": {
+  "file": "Child's hand holding a spoon over a plate while preparing food in a kitchen.jpg",
+  "author": "Shixart1985",
+  "license": "CC BY 2.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by/2.0",
+  "page": "https://commons.wikimedia.org/wiki/File:Child%27s_hand_holding_a_spoon_over_a_plate_while_preparing_food_in_a_kitchen.jpg"
+ },
+ "ref-casa-cocina-11": {
+  "file": "Cinnamon rolls dough ready for rolling, April 2009.jpg",
+  "author": "Whitney",
+  "license": "CC BY 2.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by/2.0",
+  "page": "https://commons.wikimedia.org/wiki/File:Cinnamon_rolls_dough_ready_for_rolling,_April_2009.jpg"
+ },
+ "ref-casa-cocina-12": {
+  "file": "Rolling pin and a glass on a table with dough and flour.jpg",
+  "author": "Shixart1985",
+  "license": "CC BY 2.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by/2.0",
+  "page": "https://commons.wikimedia.org/wiki/File:Rolling_pin_and_a_glass_on_a_table_with_dough_and_flour.jpg"
+ },
+ "ref-casa-cocina-13": {
+  "file": "Cinnamon mixture spread on dough, May 2009.jpg",
+  "author": "Stacy",
+  "license": "CC BY 2.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by/2.0",
+  "page": "https://commons.wikimedia.org/wiki/File:Cinnamon_mixture_spread_on_dough,_May_2009.jpg"
+ },
+ "ref-casa-cocina-14": {
+  "file": "Dough for donuts and a rolling pin on the table.jpg",
+  "author": "Shixart1985",
+  "license": "CC BY 2.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by/2.0",
+  "page": "https://commons.wikimedia.org/wiki/File:Dough_for_donuts_and_a_rolling_pin_on_the_table.jpg"
+ },
+ "ref-casa-cocina-17": {
+  "file": "Pierogi preparation 06.JPG",
+  "author": "Kpalion",
+  "license": "CC BY-SA 3.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+  "page": "https://commons.wikimedia.org/wiki/File:Pierogi_preparation_06.JPG"
+ },
+ "ref-casa-cocina-21": {
+  "file": "Baking cookies for the holidays with children in a cozy kitchen.jpg",
+  "author": "Shixart1985",
+  "license": "CC BY 2.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by/2.0",
+  "page": "https://commons.wikimedia.org/wiki/File:Baking_cookies_for_the_holidays_with_children_in_a_cozy_kitchen.jpg"
+ },
+ "ref-casa-cocina-22": {
+  "file": "Baking cookies with family during the holiday season in a cozy kitchen.jpg",
+  "author": "Shixart1985",
+  "license": "CC BY 2.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by/2.0",
+  "page": "https://commons.wikimedia.org/wiki/File:Baking_cookies_with_family_during_the_holiday_season_in_a_cozy_kitchen.jpg"
+ },
+ "ref-casa-crear-01": {
+  "file": "Gouache.jpg",
+  "author": "Jeff Dahl",
+  "license": "CC BY-SA 3.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+  "page": "https://commons.wikimedia.org/wiki/File:Gouache.jpg"
+ },
+ "ref-casa-crear-02": {
+  "file": "A young child concentrates on painting with watercolors on paper.jpg",
+  "author": "Shixart1985",
+  "license": "CC BY 2.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by/2.0",
+  "page": "https://commons.wikimedia.org/wiki/File:A_young_child_concentrates_on_painting_with_watercolors_on_paper.jpg"
+ },
+ "ref-casa-crear-03": {
+  "file": "Jar of Paint Brushes (Unsplash).jpg",
+  "author": "Joshua Niedermayer allesistdesign",
+  "license": "CC0",
+  "licenseUrl": "http://creativecommons.org/publicdomain/zero/1.0/deed.en",
+  "page": "https://commons.wikimedia.org/wiki/File:Jar_of_Paint_Brushes_(Unsplash).jpg"
+ },
+ "ref-casa-crear-04": {
+  "file": "Crayons & Drawing.jpg",
+  "author": "Conrad 7",
+  "license": "CC0",
+  "licenseUrl": "http://creativecommons.org/publicdomain/zero/1.0/deed.en",
+  "page": "https://commons.wikimedia.org/wiki/File:Crayons_%26_Drawing.jpg"
+ },
+ "ref-casa-crear-05": {
+  "file": "Old Glass Jars full of paint colors, in background there are Paint Brushes (27368479778).jpg",
+  "author": "Cindy Shebley",
+  "license": "CC BY 2.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by/2.0",
+  "page": "https://commons.wikimedia.org/wiki/File:Old_Glass_Jars_full_of_paint_colors,_in_background_there_are_Paint_Brushes_(27368479778).jpg"
+ },
+ "ref-casa-crear-06": {
+  "file": "Crayons with colors.JPG",
+  "author": "Ks.mini",
+  "license": "CC BY-SA 3.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+  "page": "https://commons.wikimedia.org/wiki/File:Crayons_with_colors.JPG"
+ },
+ "ref-casa-crear-09": {
+  "file": "Box of crayons IMG 0009.jpg",
+  "author": "Collin Anderson",
+  "license": "CC BY 2.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by/2.0",
+  "page": "https://commons.wikimedia.org/wiki/File:Box_of_crayons_IMG_0009.jpg"
+ },
+ "ref-casa-crear-11": {
+  "file": "Crayola crayons.jpg",
+  "author": "Conrad 7",
+  "license": "CC0",
+  "licenseUrl": "http://creativecommons.org/publicdomain/zero/1.0/deed.en",
+  "page": "https://commons.wikimedia.org/wiki/File:Crayola_crayons.jpg"
+ },
+ "ref-casa-crear-12": {
+  "file": "Community Artist Antonio Savarese's pastels (f5d3e6c1-ccff-453c-afb1-3dbeff8592f7).jpg",
+  "author": "Chris Wonderly",
+  "license": "Public domain",
+  "licenseUrl": "",
+  "page": "https://commons.wikimedia.org/wiki/File:Community_Artist_Antonio_Savarese%27s_pastels_(f5d3e6c1-ccff-453c-afb1-3dbeff8592f7).jpg"
+ },
+ "ref-casa-crear-13": {
+  "file": "A child chalk writing on wall of house.jpg",
+  "author": "Bobjgalindo",
+  "license": "CC BY 4.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by/4.0",
+  "page": "https://commons.wikimedia.org/wiki/File:A_child_chalk_writing_on_wall_of_house.jpg"
+ },
+ "ref-casa-crear-14": {
+  "file": "A child chalk scribbling on gate of house.jpg",
+  "author": "Bobjgalindo",
+  "license": "CC BY 4.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by/4.0",
+  "page": "https://commons.wikimedia.org/wiki/File:A_child_chalk_scribbling_on_gate_of_house.jpg"
+ },
+ "ref-casa-crear-17": {
+  "file": "Haltern am See, Lavesum, Künstlerhof, Pastellkreide -- 2021 -- 5719.jpg",
+  "author": "Dietmar Rabich",
+  "license": "CC BY-SA 4.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+  "page": "https://commons.wikimedia.org/wiki/File:Haltern_am_See,_Lavesum,_K%C3%BCnstlerhof,_Pastellkreide_--_2021_--_5719.jpg"
+ },
+ "ref-casa-crear-19": {
+  "file": "Crayons Conté.jpg",
+  "author": "Popolon",
+  "license": "CC BY-SA 3.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+  "page": "https://commons.wikimedia.org/wiki/File:Crayons_Cont%C3%A9.jpg"
+ },
+ "ref-casa-crear-21": {
+  "file": "Child engaged in drawing activity with colorful crayons at a wooden table.jpg",
+  "author": "Shixart1985",
+  "license": "CC BY 2.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by/2.0",
+  "page": "https://commons.wikimedia.org/wiki/File:Child_engaged_in_drawing_activity_with_colorful_crayons_at_a_wooden_table.jpg"
+ },
+ "ref-casa-charla-01": {
+  "file": "Dinner Table Setup at C & J's Friendsgiving.jpg",
+  "author": "takasphoto.com",
+  "license": "CC BY-SA 2.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by-sa/2.0",
+  "page": "https://commons.wikimedia.org/wiki/File:Dinner_Table_Setup_at_C_%26_J%27s_Friendsgiving.jpg"
+ },
+ "ref-casa-charla-02": {
+  "file": "Mate gourd (calabash) and bombilla held against a European Holly (Ilex aquifolium) bush.jpg",
+  "author": "Siarhei Besarab",
+  "license": "CC BY-SA 4.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+  "page": "https://commons.wikimedia.org/wiki/File:Mate_gourd_(calabash)_and_bombilla_held_against_a_European_Holly_(Ilex_aquifolium)_bush.jpg"
+ },
+ "ref-casa-charla-04": {
+  "file": "Lagenaria siceraria Mate Gourd (carved and decorated for drinking mate) with Bombilla.jpg",
+  "author": "fabulousfabs",
+  "license": "CC BY 2.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by/2.0",
+  "page": "https://commons.wikimedia.org/wiki/File:Lagenaria_siceraria_Mate_Gourd_(carved_and_decorated_for_drinking_mate)_with_Bombilla.jpg"
+ },
+ "ref-casa-charla-06": {
+  "file": "Del amerikai yerba mate tea.jpg",
+  "author": "Lexspion",
+  "license": "CC BY-SA 4.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+  "page": "https://commons.wikimedia.org/wiki/File:Del_amerikai_yerba_mate_tea.jpg"
+ },
+ "ref-casa-charla-07": {
+  "file": "Mate 04.jpg",
+  "author": "Tano4595",
+  "license": "CC BY-SA 3.0",
+  "licenseUrl": "http://creativecommons.org/licenses/by-sa/3.0/",
+  "page": "https://commons.wikimedia.org/wiki/File:Mate_04.jpg"
+ },
+ "ref-casa-charla-08": {
+  "file": "Family eating meal.jpg",
+  "author": "National Cancer Institute",
+  "license": "Public domain",
+  "licenseUrl": "",
+  "page": "https://commons.wikimedia.org/wiki/File:Family_eating_meal.jpg"
+ },
+ "ref-casa-charla-10": {
+  "file": "Dinner setting 02 - Hay-McKinney Mansion (46478394531).jpg",
+  "author": "Tim Evanson from Cleveland Heights, Ohio, USA",
+  "license": "CC BY-SA 2.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by-sa/2.0",
+  "page": "https://commons.wikimedia.org/wiki/File:Dinner_setting_02_-_Hay-McKinney_Mansion_(46478394531).jpg"
+ },
+ "ref-casa-charla-11": {
+  "file": "French Press Yerba Mate Series - 03.jpg",
+  "author": "Infrogmation",
+  "license": "CC BY-SA 4.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+  "page": "https://commons.wikimedia.org/wiki/File:French_Press_Yerba_Mate_Series_-_03.jpg"
+ },
+ "ref-casa-charla-12": {
+  "file": "Mate 08.jpg",
+  "author": "Tano4595",
+  "license": "CC BY-SA 3.0",
+  "licenseUrl": "http://creativecommons.org/licenses/by-sa/3.0/",
+  "page": "https://commons.wikimedia.org/wiki/File:Mate_08.jpg"
+ },
+ "ref-casa-charla-13": {
+  "file": "The author Cemsid Bender..jpg",
+  "author": "Sefirmelk",
+  "license": "CC BY-SA 3.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+  "page": "https://commons.wikimedia.org/wiki/File:The_author_Cemsid_Bender..jpg"
+ },
+ "ref-casa-charla-14": {
+  "file": "Зелник со спанаќ и урда.jpg",
+  "author": "Давче",
+  "license": "CC BY-SA 4.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+  "page": "https://commons.wikimedia.org/wiki/File:%D0%97%D0%B5%D0%BB%D0%BD%D0%B8%D0%BA_%D1%81%D0%BE_%D1%81%D0%BF%D0%B0%D0%BD%D0%B0%D1%9C_%D0%B8_%D1%83%D1%80%D0%B4%D0%B0.jpg"
+ },
+ "ref-casa-charla-15": {
+  "file": "Mate 05.jpg",
+  "author": "Tano4595",
+  "license": "CC BY-SA 3.0",
+  "licenseUrl": "http://creativecommons.org/licenses/by-sa/3.0/",
+  "page": "https://commons.wikimedia.org/wiki/File:Mate_05.jpg"
+ },
+ "ref-casa-charla-19": {
+  "file": "Tazza di mate.jpg",
+  "author": "Spinoziano",
+  "license": "CC BY-SA 4.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+  "page": "https://commons.wikimedia.org/wiki/File:Tazza_di_mate.jpg"
+ },
+ "ref-casa-charla-21": {
+  "file": "Special foods & cuisines in Chongqing - Family Dinner 3rd.jpg",
+  "author": "Jason M. C., Han",
+  "license": "CC BY-SA 4.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+  "page": "https://commons.wikimedia.org/wiki/File:Special_foods_%26_cuisines_in_Chongqing_-_Family_Dinner_3rd.jpg"
+ }
 };

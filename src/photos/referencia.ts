@@ -18,7 +18,7 @@ export interface CardImage {
   illustrative: boolean;
 }
 
-export type Familia = 'museos' | 'escena' | 'gastronomia' | 'aire-libre' | 'escapadas' | 'otros';
+export type Familia = 'museos' | 'escena' | 'gastronomia' | 'aire-libre' | 'escapadas' | 'casa' | 'otros';
 
 /** Banco propio de cada tipo de actividad de la agenda (fotos del tipo, no de la sala). */
 export const CATEGORY_POOL: Record<Category, string> = {
@@ -43,6 +43,8 @@ export const FAMILY_POOLS: Record<Familia, readonly string[]> = {
   gastronomia: ['ref-gastronomia', 'gastronomia'],
   'aire-libre': ['ref-aire-libre', 'paseo', 'feria', 'deporte', 'infantil'],
   escapadas: ['ref-escapadas'],
+  // Ideas para hacer en casa (08/12/2026): juegos de mesa, cocina casera, materiales para crear, mate y sobremesa.
+  casa: ['ref-casa-juegos', 'ref-casa-cocina', 'ref-casa-crear', 'ref-casa-charla'],
   otros: ['otros'],
 };
 
@@ -53,6 +55,7 @@ const SPILL: Record<Familia, readonly Familia[]> = {
   gastronomia: ['otros', 'aire-libre', 'escena'],
   'aire-libre': ['escapadas', 'otros', 'museos'],
   escapadas: ['aire-libre', 'otros'],
+  casa: ['gastronomia', 'otros'],
   otros: ['aire-libre', 'museos', 'escena', 'gastronomia', 'escapadas'],
 };
 
@@ -61,6 +64,7 @@ const norm = (s: string) => s.toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g,
 /** Familia de un tipo de actividad o de lugar ("Música", "Bodegón", "Feria y mercado", "Escapada"…). */
 export function familiaDe(clave: string): Familia {
   const k = norm(clave);
+  if (k.startsWith('ref-casa-')) return 'casa';
   if (/escapada|pueblo|laguna|estancia|delta/.test(k)) return 'escapadas';
   if (/feria|parque|paseo|plaza|mirador|deporte|aventura|aire libre|infantil|reserva|jardin|playa|pileta/.test(k)) return 'aire-libre';
   if (/museo|exposicion|muestra|cultura|arte|galeria|historia|planetario/.test(k)) return 'museos';
@@ -81,7 +85,7 @@ const poolPath = (pool: string, n: string) => `/fotos/pool/${pool}-${n}.webp`;
 /** Fotos de referencia posibles para un plan, en orden de preferencia (sin repetidas). */
 export function candidatos(id: string, clave: string, index: Readonly<Record<string, readonly string[]>> = POOL_INDEX): string[] {
   const fam = familiaDe(clave);
-  const own = CATEGORY_POOL[clave as Category];
+  const own = CATEGORY_POOL[clave as Category] ?? (clave.startsWith('ref-casa-') ? clave : undefined);
   const pools = [own, ...FAMILY_POOLS[fam], ...SPILL[fam].flatMap((f) => FAMILY_POOLS[f])].filter((p): p is string => Boolean(p));
   const out: string[] = [];
   const seen = new Set<string>();
@@ -115,4 +119,25 @@ export function crearAsignador(index: Readonly<Record<string, readonly string[]>
       return img;
     },
   };
+}
+
+/**
+ * Clave de foto de una idea del catálogo (08/12/2026, dueño: las ideas también llevan foto). Las de casa van al banco
+ * de casa según el tipo (jugar, cocinar, crear, charlar); las de afuera, a la familia que mejor las representa.
+ */
+export function claveDeIdea(m: { title: string; setting: string; environment: string; styles: readonly string[] }): string {
+  const t = norm(m.title);
+  const enCasa = m.setting === 'home' || (m.setting === 'either' && m.environment === 'indoors');
+  if (enCasa) {
+    if (/cocin|receta|pizza|cata|postre|torta|amasar|merienda|comida|desayuno|brunch|chef|horno|galletit/.test(t)) return 'ref-casa-cocina';
+    if (m.styles.includes('play') || m.styles.includes('surprise')) return 'ref-casa-juegos';
+    if (m.styles.includes('creative')) return 'ref-casa-crear';
+    if (m.styles.includes('teamwork')) return 'ref-casa-cocina';
+    return 'ref-casa-charla';
+  }
+  if (/cocin|receta|comida|cafe|bar|merienda|picnic|helad|feria/.test(t)) return 'Gastronomía';
+  if (m.styles.includes('creative')) return 'Exposición';
+  if (m.environment === 'outdoors' || m.styles.includes('exploration')) return 'Paseo';
+  if (m.styles.includes('conversation')) return 'Gastronomía';
+  return 'Otros';
 }

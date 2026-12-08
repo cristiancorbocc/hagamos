@@ -1,9 +1,19 @@
 import { ideaPath } from '../domain/share';
+import { claveDeIdea } from '../photos/referencia';
+import { CardPhoto } from './CardPhoto';
+import { useCardImage } from './PhotoScope';
 import type { Mission } from '../domain/types';
 import { Link } from '../router';
 import { DraftBadge, MissionMeta } from './MissionMeta';
 import { SaveToggle } from './SaveToggle';
 import { WhatsAppButton } from './WhatsAppButton';
+
+/** Foto de una idea: siempre de referencia ("Foto ilustrativa"), del banco de su tipo y sin repetir en la pantalla. */
+function MissionPhoto({ mission }: { mission: Mission }) {
+  const img = useCardImage(mission.id, claveDeIdea(mission), null);
+  if (!img) return null;
+  return <CardPhoto src={img.src} illustrative={img.illustrative} alt="" />;
+}
 
 interface MissionCardProps {
   mission: Mission;
@@ -17,7 +27,8 @@ export function MissionCard({ mission, headingLevel = 2, actions = true, idPrefi
   const headingId = `t-${idPrefix}${mission.id}`;
   const Heading = headingLevel === 2 ? 'h2' : 'h3';
   return (
-    <article className="card mission-card" aria-labelledby={headingId}>
+    <article className="card mission-card photo-card" aria-labelledby={headingId}>
+      <MissionPhoto mission={mission} />
       <div className="card-top">
         <DraftBadge mission={mission} />
       </div>

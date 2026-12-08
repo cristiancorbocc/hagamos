@@ -1,5 +1,5 @@
 import './QuizPage.css';
-import { useState } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import { PageHeading } from '../components/PageHeading';
 import { IdeasTabs } from '../components/IdeasTabs';
 import { SITE_URL } from '../config/site';
@@ -27,9 +27,21 @@ export function QuizPage() {
 
   const step = QUESTIONS.findIndex((q) => !answers[q.id]);
   const q = step >= 0 ? QUESTIONS[step] : null;
+  // Al pasar de pregunta, el foco va a la nueva (se anuncia en lectores de pantalla); no al abrir la página.
+  const preguntaRef = useRef<HTMLDivElement>(null);
+  const movido = useRef(false);
+  useEffect(() => {
+    if (movido.current) preguntaRef.current?.focus({ preventScroll: false });
+  }, [step]);
+  /** Volver a la pregunta `i`: se borran esa respuesta y las siguientes. */
+  const volverA = (i: number) => {
+    movido.current = true;
+    setAnswers(Object.fromEntries(QUESTIONS.slice(0, i).map((x) => [x.id, answers[x.id]!])));
+  };
 
   const answer = (id: string) => {
     const next = { ...answers, [q!.id]: id };
+    movido.current = true;
     setAnswers(next);
     if (QUESTIONS.every((x) => next[x.id])) {
       const r = quizResult(next);
@@ -49,6 +61,7 @@ export function QuizPage() {
     const text = `Me salió “${result.title}” en el test de Che, hagamos. ¿Y a vos? ${shareUrl(result, 'whatsapp')}`;
     return (
       <div className="places quiz">
+        <IdeasTabs />
         <p className="eyebrow">{shared ? 'A alguien le salió' : 'Tu plan es'}</p>
         <PageHeading title={result.title} />
         <p className="lead lead--small">{result.text}</p>
@@ -94,12 +107,36 @@ export function QuizPage() {
     <div className="places quiz">
       <IdeasTabs />
       <PageHeading title="¿Qué plan de Buenos Aires va con vos?" />
-      <p className="lead lead--small">Cuatro preguntas y te decimos tu plan ideal en la ciudad, con lugares reales. Tus respuestas no se guardan.</p>
+      <p className="lead lead--small">{QUESTIONS.length === 4 ? 'Cuatro' : QUESTIONS.length} preguntas y te decimos tu plan ideal en la ciudad, con lugares reales. Tus respuestas no se guardan.</p>
       {q && (
+        <>
+          {/* Progreso (dueño, 08/12/2026: "no queda claro que son varias preguntas"): un tramo por pregunta, las
+              respondidas llenas; abajo, lo que ya elegiste, para volver a cualquier pregunta con un toque. */}
+          <div className="quiz-progress">
+            <p className="quiz-step" aria-live="polite">
+              Pregunta {step + 1} de {QUESTIONS.length}
+            </p>
+            <ol className="quiz-bar" aria-hidden="true">
+              {QUESTIONS.map((x, i) => (
+                <li key={x.id} className={i < step ? 'is-done' : i === step ? 'is-current' : undefined} />
+              ))}
+            </ol>
+            {step > 0 && (
+              <ul className="quiz-answers" aria-label="Lo que ya elegiste">
+                {QUESTIONS.slice(0, step).map((x, i) => (
+                  <li key={x.id}>
+                    <button type="button" className="btn btn--chip" aria-pressed="true" onClick={() => volverA(i)}>
+                      {x.options.find((o) => o.id === answers[x.id])?.label}
+                      <span className="visually-hidden">: cambiar respuesta a “{x.text}”</span>
+                    </button>
+                  </li>
+                ))}
+              </ul>
+            )}
+          </div>
+          <div key={q.id} ref={preguntaRef} tabIndex={-1} className="quiz-card">
         <fieldset className="quiz-q">
-          <legend className="section-title">
-            {q.text} <span className="section-count">{step + 1} de {QUESTIONS.length}</span>
-          </legend>
+          <legend className="section-title">{q.text}</legend>
           <div className="who-options">
             {q.options.map((o) => (
               <button key={o.id} type="button" className="who-option" onClick={() => answer(o.id)} data-ev="quiz" data-ev-type="answer" data-ev-label={`${q.id}:${o.id}`}>
@@ -110,10 +147,15 @@ export function QuizPage() {
             ))}
           </div>
         </fieldset>
+          </div>
+        </>
       )}
       {step > 0 && (
-        <p>
-          <button type="button" className="btn btn--chip" onClick={restart}>
+        <p className="quiz-nav">
+          <button type="button" className="btn btn--secondary btn--small" onClick={() => volverA(step - 1)}>
+            ← Anterior
+          </button>
+          <button type="button" className="btn btn--quiet btn--small" onClick={restart}>
             Empezar de nuevo
           </button>
         </p>

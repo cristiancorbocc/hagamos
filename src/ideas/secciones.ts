@@ -8,9 +8,9 @@ export interface SeccionIdeas {
 
 export const IDEAS_SECCIONES: readonly SeccionIdeas[] = [
   { to: '/ideas', label: 'A tu medida' },
-  { to: '/ideas/en-casa', label: 'En casa' },
-  { to: '/ideas/equipos', label: 'Con el equipo' },
-  { to: '/familia', label: 'En familia' },
+  { to: '/ideas/en-casa', label: 'Planes caseros' },
+  { to: '/ideas/equipos', label: 'Planes empresariales' },
+  { to: '/familia', label: 'Planes familiares' },
   { to: '/que-plan-va-con-vos', label: '¿Qué plan va con vos?' },
 ];
 

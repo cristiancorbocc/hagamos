@@ -53,6 +53,9 @@ Horas de Buenos Aires (UTC−3).
   **Cola con 24 h de anticipación** (dueño): la rutina corre 06:00 y 14:00 y escribe el día siguiente completo;
   `cobertura.mjs` avisa en cada turno qué falta de las próximas 24 h (`content/social/cobertura.md`; playbook §19).
 
+- 08/12: Ideas con foto en todas las tarjetas (bancos `ref-casa-*`), subsecciones **Planes caseros / empresariales /
+  familiares**, test con barra de progreso y botón "Chusmeá más planes para vos" arriba en las guías. JS de entrada
+  en 149,6 de 150 kB: lo próximo que sume JS tiene que ir en un trozo aparte.
 - 08/12: **guías con "¿Y ahora qué hacemos?"** (botón a la portada y a Armá tu salida, `blog_cta`) y **medición sin
   robots**: el 98 % de las sesiones de redes era el lector de links de Meta; ya no se mide, la entrada ya no cuenta
   doble y `latest.json` trae `channelsArgentina` / `social.byNetworkArgentina` (personas). Detalle en `DECISIONS.md`.
