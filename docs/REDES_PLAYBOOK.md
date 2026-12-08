@@ -348,5 +348,5 @@ Desde ahora:
 
 ## 24. Actividades solo web (08/12/2026, dueño)
 "No lo publiques en redes sociales. Sólo agregalo a la web." Las actividades con `"redes": false` en la agenda (hoy:
-las propuestas que llegan por mail, ver `docs/PROPUESTAS_DIFUSION.md`) no salen en ninguna red. El radar no las
+las propuestas que llegan por mail, ver `docs/PROPUESTAS_DIFUSION.md`) no salen en ninguna red. Todo lo que llega por mail queda así salvo pedido expreso del dueño para esa actividad. El radar no las
 ofrece y `validate.mjs` frena la pieza que las usa como fuente o las nombra (`soloWebProblems`).
