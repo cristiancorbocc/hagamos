@@ -1,11 +1,12 @@
 {
   "guion": "1f5446c0b3ade294",
   "version": "v2-crf18",
+  "zonas": "2026-12-08",
   "width": 1080,
   "height": 1920,
-  "bitrate": 3859851,
+  "bitrate": 3856853,
   "seconds": 20,
-  "music": "cama-lofi-voz-82",
+  "music": "groove-house-tiktok-122",
   "voz": "es-AR-ElenaNeural",
   "motorVoz": "edge",
   "vozLocutor": "elena",
@@ -25,9 +26,9 @@
       "quinquela",
       "proa"
     ],
-    "bpm": 137.4
+    "bpm": 122.5
   },
-  "at": "2026-12-08T20:05:41.014Z",
+  "at": "2026-12-08T23:33:56.232Z",
   "ok": true,
   "problems": []
 }

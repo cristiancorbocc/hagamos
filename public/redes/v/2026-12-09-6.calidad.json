@@ -1,11 +1,12 @@
 {
   "guion": "76ddc9b5367f863a",
   "version": "v2-crf18",
+  "zonas": "2026-12-08",
   "width": 1080,
   "height": 1920,
   "bitrate": 295421,
   "seconds": 24.2,
-  "music": "neosoul-urbano-reels-88",
+  "music": "groove-house-tiktok-122",
   "voz": "es-AR-ElenaNeural",
   "motorVoz": "edge",
   "vozLocutor": "elena",
@@ -13,7 +14,7 @@
   "vozPerfil": "aprobada",
   "sfx": true,
   "portada": 0.2,
-  "at": "2026-12-08T20:34:54.911Z",
+  "at": "2026-12-08T23:36:04.148Z",
   "ok": true,
   "problems": []
 }

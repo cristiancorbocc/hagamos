@@ -1,11 +1,12 @@
 {
   "guion": "2f1431a2537d440a",
   "version": "v2-crf18",
+  "zonas": "2026-12-08",
   "width": 1080,
   "height": 1920,
-  "bitrate": 3726019,
+  "bitrate": 3859967,
   "seconds": 19,
-  "music": "cama-lofi-voz-82",
+  "music": "neosoul-urbano-reels-88",
   "voz": "es-AR-ElenaNeural",
   "motorVoz": "edge",
   "vozLocutor": "elena",
@@ -25,9 +26,9 @@
       "el-banderin",
       "bar-la-academia"
     ],
-    "bpm": 137.4
+    "bpm": 88.5
   },
-  "at": "2026-12-08T20:10:59.398Z",
+  "at": "2026-12-08T23:38:17.240Z",
   "ok": true,
   "problems": []
 }

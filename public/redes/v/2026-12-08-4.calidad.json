@@ -1,9 +1,10 @@
 {
   "guion": "d2b207c38e3d8e86",
   "version": "v2-crf18",
+  "zonas": "2026-12-08",
   "width": 1080,
   "height": 1920,
-  "bitrate": 262718,
+  "bitrate": 263296,
   "seconds": 23.6,
   "music": "neosoul-urbano-reels-88",
   "voz": "chatterbox",
@@ -13,7 +14,7 @@
   "vozPerfil": "aprobada",
   "sfx": true,
   "portada": 0.2,
-  "at": "2026-12-08T20:45:22.930Z",
+  "at": "2026-12-08T23:30:54.383Z",
   "ok": true,
   "problems": []
 }

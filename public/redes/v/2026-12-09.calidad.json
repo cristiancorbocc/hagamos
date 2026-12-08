@@ -1,11 +1,12 @@
 {
   "guion": "7edf8a50f0bf8fac",
   "version": "v2-crf18",
+  "zonas": "2026-12-08",
   "width": 1080,
   "height": 1920,
-  "bitrate": 3951559,
+  "bitrate": 3900498,
   "seconds": 20.4,
-  "music": "afro-groove-reels-100",
+  "music": "groove-house-tiktok-122",
   "voz": "es-AR-ElenaNeural",
   "motorVoz": "edge",
   "vozLocutor": "elena",
@@ -24,9 +25,9 @@
       "museo-sivori",
       "museo-arte-popular"
     ],
-    "bpm": 99.55
+    "bpm": 122.4
   },
-  "at": "2026-12-08T20:07:48.129Z",
+  "at": "2026-12-08T23:35:31.655Z",
   "ok": true,
   "problems": []
 }

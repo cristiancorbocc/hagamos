@@ -1,6 +1,7 @@
 {
   "guion": "e201e2213fe44b8e",
   "version": "v2-crf18",
+  "zonas": "2026-12-08",
   "width": 1080,
   "height": 1920,
   "bitrate": 299395,
@@ -13,7 +14,7 @@
   "vozPerfil": "aprobada",
   "sfx": true,
   "portada": 0.2,
-  "at": "2026-12-08T20:35:13.027Z",
+  "at": "2026-12-08T23:36:19.537Z",
   "ok": true,
   "problems": []
 }

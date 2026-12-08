@@ -1,9 +1,10 @@
 {
   "guion": "66f0649aa9c2e477",
   "version": "v2-crf18",
+  "zonas": "2026-12-08",
   "width": 1080,
   "height": 1920,
-  "bitrate": 2906827,
+  "bitrate": 2856646,
   "seconds": 18.1,
   "music": "groove-house-tiktok-122",
   "voz": "es-AR-ElenaNeural",
@@ -26,7 +27,7 @@
     ],
     "bpm": 122.5
   },
-  "at": "2026-12-08T20:03:28.757Z",
+  "at": "2026-12-08T23:32:20.006Z",
   "ok": true,
   "problems": []
 }

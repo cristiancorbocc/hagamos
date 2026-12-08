@@ -1,9 +1,10 @@
 {
   "guion": "b5b92a2d337cfbcf",
   "version": "v2-crf18",
+  "zonas": "2026-12-08",
   "width": 1080,
   "height": 1920,
-  "bitrate": 3722596,
+  "bitrate": 3755256,
   "seconds": 19.1,
   "music": "cama-lofi-voz-82",
   "voz": "es-AR-TomasNeural",
@@ -26,7 +27,7 @@
     ],
     "bpm": 137.4
   },
-  "at": "2026-12-08T20:12:53.128Z",
+  "at": "2026-12-08T23:39:44.602Z",
   "ok": true,
   "problems": []
 }
