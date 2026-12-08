@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { fireEvent, render, screen } from '@testing-library/react';
+import { fireEvent, render, screen, within } from '@testing-library/react';
 import { matchRoute, RouterProvider } from '../router';
 import { AppStateProvider } from '../state/AppState';
 import { ALL_MISSIONS as BASE } from '../content/catalog';
@@ -75,5 +75,32 @@ describe('ideas para equipos (07/12/2026)', () => {
     fireEvent.click(screen.getByRole('button', { name: 'Más de 30 personas' }));
     expect(screen.getAllByRole('article').length).toBe(IDEAS_EQUIPOS.filter((i) => i.tamanios.includes('grande')).length);
     expect(screen.getByRole('link', { name: 'El Querandí' })).toHaveAttribute('href', '/lugares/el-querandi');
+  });
+});
+
+describe('subsecciones de Ideas (07/12/2026)', () => {
+  it('cada ruta de Ideas sabe en qué pestaña está', async () => {
+    const { seccionIdeasDe, IDEAS_SECCIONES } = await import('./secciones');
+    expect(seccionIdeasDe('/ideas')?.label).toBe('A tu medida');
+    expect(seccionIdeasDe('/ideas/en-casa/pareja')?.label).toBe('En casa');
+    expect(seccionIdeasDe('/ideas/equipos')?.label).toBe('Con el equipo');
+    expect(seccionIdeasDe('/familia/bebes')?.label).toBe('En familia');
+    expect(seccionIdeasDe('/idea/casa-001')?.label).toBe('A tu medida');
+    expect(seccionIdeasDe('/agenda')).toBeNull();
+    expect(seccionIdeasDe('/ideasx')).toBeNull();
+    for (const s of IDEAS_SECCIONES) expect(matchRoute(s.to).name).not.toBe('not-found');
+  });
+
+  it('las páginas de Ideas muestran las pestañas con la actual marcada', () => {
+    window.history.replaceState({}, '', '/ideas/equipos');
+    render(
+      <RouterProvider>
+        <EquiposPage />
+      </RouterProvider>,
+    );
+    const tabs = screen.getByRole('navigation', { name: 'Secciones de Ideas' });
+    expect(within(tabs).getByRole('link', { name: 'Con el equipo' })).toHaveAttribute('aria-current', 'page');
+    expect(within(tabs).getByRole('link', { name: 'En casa' })).not.toHaveAttribute('aria-current');
+    window.history.replaceState({}, '', '/');
   });
 });

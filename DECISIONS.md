@@ -23,9 +23,14 @@
   Las ideas de casa viven en `src/content/missions_casa_claude.json` y viajan en un trozo de JS aparte
   (`catalogCasa.ts` + `catalogExtra.ts`), cargado antes de montar en paralelo con la agenda: así el JS de entrada
   sigue bajo 150 kB. Ideas nuevas del catálogo van a ese archivo (o a uno nuevo con el mismo mecanismo).
-- Portada (dueño: "no los veo en la home"): dos tarjetas con foto debajo de En familia / De visita / Lugares
-  (`home-tiles--dos`, medidas con `explore` en-casa / equipos). Fotos de Commons miradas una por una: juego de mesa
-  (CC0) y grupo con kayaks en Tigre (CC BY); se descartaron bowling vacío, cadetes militares y una deportista sola.
+- Navegación (dueño: "cargaste la home de fotos, no queda bien… capaz tienen que ser subsección en un desplegable
+  dentro de Ideas"; aprobó la propuesta): Ideas tiene cinco subsecciones (`src/ideas/secciones.ts`): en la compu, un
+  desplegable en el menú (hover y teclado); en el celular, pestañas con subrayado arriba de cada página, distintas de
+  los chips de filtro, y la activa se desliza a la vista. La portada perdió los cinco banners con foto (1.340 px en el
+  celular): ahora un bloque "Más formas de buscar" de seis accesos con ícono, sin fotos (Con chicos, De visita,
+  Lugares, En casa, Con el equipo, ¿Qué plan va con vos?), y "Elegí tiempo y presupuesto" salió (repetía Ideas).
+  Portada en el celular: de 5.750 a 4.600 px y de 23 a 18 fotos. Regla: nada de banners grandes con foto nuevos en la
+  portada; un acceso nuevo entra en "Más formas de buscar".
 
 ## Tanda 11 de diseño: tarjetas, fichas y embudo (07/12/2026, dueño: todo "ok" salvo "Verificado no")
 

@@ -1,5 +1,6 @@
 import { MissionCard } from '../components/MissionCard';
 import { PageHeading } from '../components/PageHeading';
+import { IdeasTabs } from '../components/IdeasTabs';
 import { AGE_BANDS } from '../domain/labels';
 import { SURPRISE_PREFERENCES } from '../domain/recommender';
 import type { AgeBand } from '../domain/types';
@@ -39,6 +40,7 @@ export function FamilyPage({ age, events = AGENDA_EVENTS, now }: FamilyPageProps
 
   return (
     <div className="family">
+      {!age && <IdeasTabs />}
       {age && (
         <p className="detail-back">
           <Link to={FAMILY_PATH}>← En familia</Link>

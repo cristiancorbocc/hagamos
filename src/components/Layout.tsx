@@ -1,3 +1,4 @@
+import { IDEAS_SECCIONES, seccionIdeasDe } from '../ideas/secciones';
 import { useEffect, type ReactNode } from 'react';
 import { SOCIAL_PROFILES } from '../config/site';
 import { ConsentBar } from './ConsentBar';
@@ -101,11 +102,11 @@ export function Layout({ children }: { children: ReactNode }) {
                   item.to === '/'
                     ? path === '/'
                     : path === item.to ||
-                      (item.to === '/ideas' && path.startsWith('/idea/')) ||
+                      (item.to === '/ideas' && seccionIdeasDe(path) !== null) ||
                       (item.to === '/agenda' && path.startsWith('/agenda/')) ||
                       (item.to === '/escapadas' && path.startsWith('/escapadas/'));
                 return (
-                  <li key={item.to}>
+                  <li key={item.to} className={item.to === '/ideas' ? 'nav-has-sub' : undefined}>
                     <Link
                       to={item.to}
                       className="nav-link"
@@ -122,6 +123,19 @@ export function Layout({ children }: { children: ReactNode }) {
                         </span>
                       )}
                     </Link>
+                    {/* Desplegable de Ideas: solo en la compu, al pasar el mouse o con el teclado (en el celular están
+                        las pestañas de arriba de cada página de Ideas). */}
+                    {item.to === '/ideas' && (
+                      <ul className="nav-sub" aria-label="Secciones de Ideas">
+                        {IDEAS_SECCIONES.map((s) => (
+                          <li key={s.to}>
+                            <Link to={s.to} aria-current={seccionIdeasDe(path)?.to === s.to ? 'page' : undefined}>
+                              {s.label}
+                            </Link>
+                          </li>
+                        ))}
+                      </ul>
+                    )}
                   </li>
                 );
               })}

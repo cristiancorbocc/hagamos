@@ -372,3 +372,68 @@
   font-weight: 700;
   color: var(--ink);
 }
+
+/* Ideas: pestañas comunes (todas las páginas de Ideas) y desplegable del menú en la compu. */
+.ideas-tabs {
+  display: flex;
+  gap: var(--s4);
+  border-bottom: 1px solid var(--border);
+}
+
+.ideas-tabs .btn {
+  min-height: 44px;
+  padding: 0 2px;
+  border: 0;
+  border-bottom: 2px solid transparent;
+  border-radius: 0;
+  background: none;
+  box-shadow: none;
+  color: var(--ink-muted);
+}
+
+.ideas-tabs .btn[aria-current='page'] {
+  border-bottom-color: var(--accent);
+  background: none;
+  color: var(--ink);
+}
+
+.ideas-tabs .btn::before {
+  content: none;
+}
+
+@media (min-width: 768px) {
+  .nav-has-sub {
+    position: relative;
+  }
+
+  .nav-has-sub:hover .nav-sub,
+  .nav-has-sub:focus-within .nav-sub {
+    display: grid;
+    position: absolute;
+    top: 100%;
+    left: 0;
+    z-index: 30;
+    min-width: 14rem;
+    margin: 0;
+    padding: var(--s1);
+    list-style: none;
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: var(--r-card);
+    box-shadow: var(--shadow-card);
+  }
+
+  .nav-sub a {
+    display: block;
+    padding: var(--s2) var(--s3);
+    border-radius: 8px;
+    color: var(--ink);
+    text-decoration: none;
+    white-space: nowrap;
+  }
+
+  .nav-sub a:hover,
+  .nav-sub a[aria-current] {
+    background: var(--brand-tint);
+  }
+}

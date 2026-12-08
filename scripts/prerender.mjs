@@ -38,6 +38,10 @@ const PAGE_CSS = [
   // Tarjetas de la agenda y fichas (07/12/2026): fecha tipo calendario, "Empieza pronto", fichas a dos columnas.
   ['/agenda', FICHAS_CSS],
   ['/lugares/', FICHAS_CSS],
+  // Pestañas de Ideas (07/12/2026): van en el HTML de cada página de Ideas para no saltar al llegar.
+  ['/ideas', FICHAS_CSS],
+  ['/familia', FICHAS_CSS],
+  ['/que-plan-va-con-vos', FICHAS_CSS],
 ];
 const withPageCss = (html, path) => {
   // Todas las hojas que le tocan a la ruta (una página puede llevar dos: la galería y las fichas).

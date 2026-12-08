@@ -2132,18 +2132,6 @@ a.btn--chip {
 
 /* ---------- De visita ---------- */
 
-.visit-banner {
-  margin-top: var(--s3);
-  background: var(--surface);
-  border: 1px solid var(--border-strong);
-  color: var(--ink);
-}
-
-.visit-banner:hover {
-  color: var(--ink);
-  border-color: var(--accent);
-}
-
 .visit-list {
   display: grid;
   gap: var(--s3);
@@ -2623,28 +2611,6 @@ h3,
 
 /* --- Portada: públicos como tarjetas blancas con ícono (el naranja ya no se repite cuatro veces) --- */
 
-/* --- Portada: los dos accesos (familia y visita) lado a lado --- */
-
-.home-tiles {
-  display: grid;
-  gap: var(--s3);
-  margin-top: var(--s6);
-}
-
-.home-tiles--dos {
-  margin-top: var(--s3);
-}
-
-.home-tiles .family-banner {
-  margin-top: 0;
-}
-
-@media (min-width: 768px) {
-  .home-tiles {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-  }
-}
-
 /* --- De visita: palabras en dos columnas --- */
 
 @media (min-width: 768px) {
@@ -2671,16 +2637,6 @@ h3,
   margin: 0 0 var(--s2);
   color: var(--ink-muted);
   font-size: 0.9375rem;
-}
-
-/* Portada: tres accesos en escritorio. */
-@media (min-width: 1024px) {
-  .home-tiles {
-    grid-template-columns: repeat(3, minmax(0, 1fr));
-  }
-  .home-tiles--dos {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-  }
 }
 
 /* ---------- Blog ---------- */
@@ -3752,6 +3708,14 @@ html:has(.toast--visible) .salida-fab {
 
 .who .who-title {
   white-space: nowrap;
+}
+
+a.who-option {
+  text-decoration: none;
+}
+
+.nav-sub {
+  display: none;
 }
 
 .who-hint {

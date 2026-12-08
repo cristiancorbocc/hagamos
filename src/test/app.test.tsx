@@ -93,7 +93,7 @@ describe('flujo invitado completo', () => {
   it('selector de una pantalla → resultados → detalle → guardar → guardadas → hecha', async () => {
     const { user, local } = setup();
 
-    await user.click(screen.getByRole('link', { name: /Elegí tiempo y presupuesto/ }));
+    await user.click(within(screen.getByRole('navigation', { name: 'Principal' })).getByRole('link', { name: 'Ideas' }));
     expect(heading()).toHaveTextContent('Afinemos');
     await user.click(screen.getByRole('radio', { name: /En pareja/ }));
     await user.click(screen.getByRole('radio', { name: '30 a 60 min' }));

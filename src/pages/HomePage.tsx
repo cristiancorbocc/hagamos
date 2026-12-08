@@ -4,7 +4,7 @@ import { HomeWeather } from './HomeWeather';
 import { VolverASalida } from '../components/VolverASalida';
 import { lazy, Suspense } from 'react';
 import { ssrComponents } from '../ssrComponents';
-import { PHOTO_CREDITS_HREF, eventPhoto, poolSrc } from '../photos/eventPhoto';
+import { PHOTO_CREDITS_HREF, eventPhoto } from '../photos/eventPhoto';
 import { PlanThumb } from '../components/PlanThumb';
 import { PageHeading } from '../components/PageHeading';
 import { AUDIENCE_HINT, AUDIENCE_LABEL } from '../domain/labels';
@@ -21,6 +21,16 @@ import { useAppState } from '../state/AppState';
 const AUDIENCES: Audience[] = ['couple', 'friends', 'group', 'family'];
 
 /** Un trazo por público (24×24), con la misma línea que los íconos de categoría. */
+/** Accesos compactos de la portada (sin fotos). Íconos de trazo, como los de "¿Con quién salís?". */
+const MAS_FORMAS: ReadonlyArray<{ id: string; to: string; titulo: string; hint: string; icon: string }> = [
+  { id: 'familia', to: '/familia', titulo: 'Con chicos', hint: 'Planes por edad', icon: 'M8 7a2.5 2.5 0 1 0 0-5 2.5 2.5 0 0 0 0 5zM17 10a2 2 0 1 0 0-4 2 2 0 0 0 0 4zM3 21v-4a5 5 0 0 1 10 0v4M13.5 21v-3a3.5 3.5 0 0 1 7 0v3' },
+  { id: 'visita', to: '/de-visita', titulo: 'De visita', hint: 'Si no conocés la ciudad', icon: 'M12 21s-7-6.2-7-11.5a7 7 0 0 1 14 0C19 14.8 12 21 12 21zM12 12a2.5 2.5 0 1 0 0-5 2.5 2.5 0 0 0 0 5z' },
+  { id: 'lugares', to: '/lugares', titulo: 'Lugares', hint: 'Barrio por barrio', icon: 'M3 21h18M4 10h16M12 3l8 5H4zM6 10v9M10 10v9M14 10v9M18 10v9' },
+  { id: 'en-casa', to: '/ideas/en-casa', titulo: 'En casa', hint: 'Para no salir', icon: 'M4 11.5 12 5l8 6.5V20a1 1 0 0 1-1 1h-4.5v-6h-5v6H5a1 1 0 0 1-1-1z' },
+  { id: 'equipos', to: '/ideas/equipos', titulo: 'Con el equipo', hint: 'Team building', icon: 'M4 8h16v11H4zM9 8V5h6v3M4 13h16' },
+  { id: 'test', to: '/que-plan-va-con-vos', titulo: '¿Qué plan va con vos?', hint: 'Cuatro preguntas', icon: 'M9.5 9a2.5 2.5 0 1 1 3.5 2.3c-.6.3-1 .9-1 1.6V14M12 17.5v.5M12 21a9 9 0 1 0 0-18 9 9 0 0 0 0 18z' },
+];
+
 const AUDIENCE_ICON: Record<Audience, string> = {
   couple: 'M12 20s-7-4.4-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 10c0 5.6-7 10-7 10z',
   friends: 'M8 11a3 3 0 1 0 0-6 3 3 0 0 0 0 6zM16 11a3 3 0 1 0 0-6 3 3 0 0 0 0 6zM2.5 20a5.5 5.5 0 0 1 11 0M10.5 20a5.5 5.5 0 0 1 11 0',
@@ -34,7 +44,7 @@ const LazyDecisor = lazy(() => import('../components/ElegiPorMi').then((m) => ({
 const LazyGuides = lazy(() => import('./HomeGuides').then((m) => ({ default: m.HomeGuides })));
 
 export function HomePage() {
-  const { guest, runRecommendation, setPhase } = useAppState();
+  const { guest, runRecommendation } = useAppState();
   const { navigate } = useRouter();
   const savedCount = Object.keys(guest.items).length;
   const today = todayInBuenosAires(new Date());
@@ -218,18 +228,6 @@ export function HomePage() {
               <span className="hero-action__hint">La salida entera en una zona, según cuándo y con quién</span>
             </Link>
           </li>
-          <li>
-            <Link to="/ideas" className="hero-action" onClick={() => setPhase('selector')}>
-              <span className="hero-action__title">Elegí tiempo y presupuesto</span>
-              <span className="hero-action__hint">Cuántas horas tenés y cuánto querés gastar</span>
-            </Link>
-          </li>
-          <li>
-            <Link to="/que-plan-va-con-vos" className="hero-action">
-              <span className="hero-action__title">¿Qué plan va con vos?</span>
-              <span className="hero-action__hint">Cuatro preguntas y un plan a tu medida</span>
-            </Link>
-          </li>
         </ul>
         <Suspense fallback={null}>
           <Decisor sinPublico />
@@ -240,46 +238,28 @@ export function HomePage() {
 
       <HomeWeather />
 
-      <div className="home-tiles">
-        <Link to="/familia" className="family-banner photo-tile">
-          <img src={poolSrc('home-familia', '01')} alt="" width={640} height={400} loading="lazy" decoding="async" />
-          <span className="photo-tile-text">
-            <strong>¿Salís con chicos?</strong>
-            <span>Planes en familia separados por edad, desde bebés hasta 6 años o más.</span>
-          </span>
-        </Link>
-        <Link to="/de-visita" className="family-banner visit-banner photo-tile">
-          <img src={poolSrc('home-visita', '01')} alt="" width={640} height={400} loading="lazy" decoding="async" />
-          <span className="photo-tile-text">
-            <strong>¿Estás de visita en Baires?</strong>
-            <span>Qué hay hoy, por zona y cómo llegar, para quien no conoce la ciudad.</span>
-          </span>
-        </Link>
-        <Link to="/lugares" className="family-banner visit-banner photo-tile">
-          <img src={poolSrc('home-lugares', '01')} alt="" width={640} height={400} loading="lazy" decoding="async" />
-          <span className="photo-tile-text">
-            <strong>Lugares para ir</strong>
-            <span>Museos, parques, ferias y paseos barrio por barrio, y escapadas cerca. También en el mapa.</span>
-          </span>
-        </Link>
-      </div>
-      {/* Colecciones de Ideas a la vista (dueño, 07/12/2026: "no los veo en la home"). */}
-      <div className="home-tiles home-tiles--dos">
-        <Link to="/ideas/en-casa" className="family-banner visit-banner photo-tile" data-ev="explore" data-ev-id="en-casa" data-ev-label="portada">
-          <img src={poolSrc('home-casa', '01')} alt="" width={640} height={400} loading="lazy" decoding="async" />
-          <span className="photo-tile-text">
-            <strong>Planes para hacer en casa</strong>
-            <span>Misterios, juegos, catas a ciegas, cocina y planes con chicos, para no salir y pasarla bien igual.</span>
-          </span>
-        </Link>
-        <Link to="/ideas/equipos" className="family-banner visit-banner photo-tile" data-ev="explore" data-ev-id="equipos" data-ev-label="portada">
-          <img src={poolSrc('home-equipos', '01')} alt="" width={640} height={400} loading="lazy" decoding="async" />
-          <span className="photo-tile-text">
-            <strong>Team building con el equipo</strong>
-            <span>Competir, moverse, crear o festejar con compañeros de trabajo, en la oficina o afuera.</span>
-          </span>
-        </Link>
-      </div>
+      {/* Más formas de buscar (dueño, 07/12/2026: "cargaste la home de fotos, no queda bien"): accesos compactos con
+          ícono, del mismo estilo que "¿Con quién salís?", en lugar de cinco banners con foto. */}
+      <section className="home-city mas-formas" aria-labelledby="mas-formas-title">
+        <h2 id="mas-formas-title" className="section-title">
+          Más formas de buscar
+        </h2>
+        <div className="who-options">
+          {MAS_FORMAS.map((f) => (
+            <Link key={f.to} to={f.to} className="who-option" data-ev="explore" data-ev-id={f.id} data-ev-label="portada">
+              <span className="who-icon" aria-hidden="true">
+                <svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" strokeWidth="1.75" strokeLinecap="round" strokeLinejoin="round" focusable="false">
+                  <path d={f.icon} />
+                </svg>
+              </span>
+              <span className="who-text">
+                <span className="who-title">{f.titulo}</span>
+                <span className="who-hint">{f.hint}</span>
+              </span>
+            </Link>
+          ))}
+        </div>
+      </section>
       <p className="photo-note">
         <a href={PHOTO_CREDITS_HREF}>Fotos: Wikimedia Commons</a>
       </p>

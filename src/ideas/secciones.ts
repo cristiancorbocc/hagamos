@@ -1,0 +1,28 @@
+// Subsecciones de Ideas (dueño, 07/12/2026: "capaz tienen que ser subsección en un desplegable dentro de Ideas").
+// Las usan el desplegable del menú en la compu (Layout) y las pestañas de arriba de cada página (IdeasTabs).
+
+export interface SeccionIdeas {
+  to: string;
+  label: string;
+}
+
+export const IDEAS_SECCIONES: readonly SeccionIdeas[] = [
+  { to: '/ideas', label: 'A tu medida' },
+  { to: '/ideas/en-casa', label: 'En casa' },
+  { to: '/ideas/equipos', label: 'Con el equipo' },
+  { to: '/familia', label: 'En familia' },
+  { to: '/que-plan-va-con-vos', label: '¿Qué plan va con vos?' },
+];
+
+/** La subsección de Ideas a la que pertenece una ruta (o null si no es de Ideas). La más específica gana. */
+export function seccionIdeasDe(path: string): SeccionIdeas | null {
+  const clean = path.replace(/\/+$/, '') || '/';
+  let mejor: SeccionIdeas | null = null;
+  for (const s of IDEAS_SECCIONES) {
+    if (clean === s.to || clean.startsWith(`${s.to}/`)) {
+      if (!mejor || s.to.length > mejor.to.length) mejor = s;
+    }
+  }
+  if (!mejor && clean.startsWith('/idea/')) return IDEAS_SECCIONES[0] ?? null;
+  return mejor;
+}

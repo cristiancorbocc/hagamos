@@ -1,6 +1,7 @@
 import './QuizPage.css';
 import { useState } from 'react';
 import { PageHeading } from '../components/PageHeading';
+import { IdeasTabs } from '../components/IdeasTabs';
 import { SITE_URL } from '../config/site';
 import { QUESTIONS, QUIZ_PATH, quizResult, resultById, type Answers, type QuizResult } from '../domain/quiz';
 import { PLACES } from '../places/places';
@@ -91,6 +92,7 @@ export function QuizPage() {
 
   return (
     <div className="places quiz">
+      <IdeasTabs />
       <PageHeading title="¿Qué plan de Buenos Aires va con vos?" />
       <p className="lead lead--small">Cuatro preguntas y te decimos tu plan ideal en la ciudad, con lugares reales. Tus respuestas no se guardan.</p>
       {q && (

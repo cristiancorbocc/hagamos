@@ -88,6 +88,9 @@ Si se suma una página o un flujo nuevo al sitio, se suma a `scripts/qa-visual.m
 mismo cambio.
 
 ## Decisiones (lo último arriba)
+- 07/12/2026 (dueño): secciones con subsecciones = desplegable en el menú de la compu + pestañas con subrayado
+  (`IdeasTabs`) arriba de cada página; las pestañas nunca con el estilo de los chips de filtro. Portada: sin banners
+  grandes con foto; los accesos van en "Más formas de buscar" (tarjetas con ícono, estilo "¿Con quién salís?").
 - 07/12/2026 (dueño, tanda 11): texto blanco sobre foto siempre con degradé desde arriba del texto + sombra; diseño
   nuevo de tarjetas y fichas en `src/styles/fichas.css` (app.css está en el límite); fichas a dos columnas ≥1024 px
   (`ficha-grid`/`ficha-caja`); mini mapa = `MiniMapa` (mosaicos propios); datos de un vistazo = `DatosRapidos`.

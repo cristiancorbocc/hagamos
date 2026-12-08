@@ -2,6 +2,7 @@ import { useState } from 'react';
 import { MissionCard } from '../components/MissionCard';
 import { PageHeading } from '../components/PageHeading';
 import { Breadcrumbs } from '../components/Breadcrumbs';
+import { IdeasTabs } from '../components/IdeasTabs';
 import { EN_CASA_FAQ, EN_CASA_PATH, PUBLICOS_CASA, enCasaPath, gruposEnCasa, ideasEnCasa, type PublicoCasa } from '../ideas/enCasa';
 import { EQUIPOS_FAQ, EQUIPOS_PATH, FORMATOS, IDEAS_EQUIPOS, OBJETIVOS, OBJETIVOS_ORDEN, TAMANIOS, type IdeaEquipo, type Tamanio } from '../ideas/equipos';
 import { PLACES, placePath } from '../places/places';
@@ -26,27 +27,6 @@ function Faq({ items, id }: { items: ReadonlyArray<{ question: string; answer: s
   );
 }
 
-/** Atajos entre las colecciones de Ideas. */
-export function OtrasColecciones({ actual }: { actual?: 'casa' | 'equipos' }) {
-  const links: Array<[string, string]> = [
-    ...(actual === 'casa' ? [] : [[EN_CASA_PATH, 'Planes en casa'] as [string, string]]),
-    ...(actual === 'equipos' ? [] : [[EQUIPOS_PATH, 'Con el equipo de trabajo'] as [string, string]]),
-    ['/familia', 'En familia'],
-    ['/ideas', 'Armar ideas a medida'],
-  ];
-  return (
-    <nav className="hero-more" aria-label="Más ideas armadas">
-      Más ideas:{' '}
-      {links.map(([to, texto], i) => (
-        <span key={to}>
-          {i > 0 && ' · '}
-          <Link to={to}>{texto}</Link>
-        </span>
-      ))}
-    </nav>
-  );
-}
-
 /** /ideas/en-casa y /ideas/en-casa/<público> (dueño, 07/12/2026). */
 export function EnCasaPage({ publico }: { publico?: PublicoCasa }) {
   const { catalog } = useAppState();
@@ -55,6 +35,7 @@ export function EnCasaPage({ publico }: { publico?: PublicoCasa }) {
   return (
     <div className="family coleccion">
       <Breadcrumbs trail={[['Ideas', '/ideas'], ['En casa', EN_CASA_PATH], ...(publico ? [[publico.label, enCasaPath(publico)] as [string, string]] : [])]} />
+      <IdeasTabs />
       <PageHeading title={publico ? publico.title : 'Planes para hacer en casa'} />
       <p className="lead lead--small">
         {publico
@@ -100,7 +81,6 @@ export function EnCasaPage({ publico }: { publico?: PublicoCasa }) {
         ¿Al final dan ganas de salir? <Link to="/agenda/hoy">Mirá qué hay hoy en la ciudad</Link>.
       </p>
       {!publico && <Faq items={EN_CASA_FAQ} id="casa-faq" />}
-      <OtrasColecciones actual="casa" />
     </div>
   );
 }
@@ -165,6 +145,7 @@ export function EquiposPage() {
   return (
     <div className="family coleccion">
       <Breadcrumbs trail={[['Ideas', '/ideas'], ['Con el equipo', EQUIPOS_PATH]]} />
+      <IdeasTabs />
       <PageHeading title="Team building en Buenos Aires: ideas para hacer con el equipo" />
       <p className="lead lead--small">
         {IDEAS_EQUIPOS.length} ideas para hacer con compañeros de trabajo cualquier día del año: competir, moverse, conocerse en la
@@ -200,7 +181,6 @@ export function EquiposPage() {
         No publicamos precios ni condiciones para grupos porque cambian: consultá con cada lugar antes de reservar.
       </p>
       <Faq items={EQUIPOS_FAQ} id="equipos-faq" />
-      <OtrasColecciones actual="equipos" />
     </div>
   );
 }
