@@ -952,6 +952,9 @@ export async function main() {
         else if (b.red === 'threads' && thReady()) await thBorrar(b.id);
         else if (b.red === 'x' && X.xReady()) await X.xBorrar(b.id);
         else if (b.red === 'facebook' && fbReady()) await api(`${FB}/${b.id}`, { method: 'DELETE', token: (fbTok ??= await fbPageToken()) });
+        // YouTube (dueño, 08/12/2026: "bajá el video, la música se escucha horrible"): queda PRIVADO, no se borra
+        // (se puede volver atrás desde YouTube Studio). videos.update con part=status.
+        else if (b.red === 'youtube' && ytReady()) await api(`${YT}/youtube/v3/videos?part=status`, { method: 'PUT', token: (ytTok ??= await ytToken()), json: { id: b.id, status: { privacyStatus: 'private', selfDeclaredMadeForKids: false } } });
         else {
           left.push(b);
           continue;

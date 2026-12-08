@@ -8,26 +8,28 @@
     "error": "POST https://graph.facebook.com/v23.0/17841440453287173/media_publish → The requested resource does not exist",
     "at": "2026-12-08T19:58:56.525Z"
   },
-  "tiktok": {
-    "publish_id": "v_inbox_url~v2.7717025154244823046",
-    "mode": "bandeja",
-    "format": "video",
-    "at": "2026-12-08T19:59:38.226Z"
-  },
   "facebook": {
     "id": "1205242028500003",
     "url": "https://www.facebook.com/reel/1205242028500003",
     "format": "reel",
     "at": "2026-12-08T19:59:47.097Z"
   },
-  "youtube": {
+  "youtubeRetirado": {
     "id": "BaL24Ls9tVY",
     "url": "https://www.youtube.com/shorts/BaL24Ls9tVY",
     "privacy": "public",
     "requested": "public",
     "locked": false,
-    "at": "2026-12-08T19:59:49.487Z",
+    "at": "2026-12-08T20:22:12.330Z",
     "portada": false,
-    "lista": null
+    "lista": null,
+    "motivo": "música de videojuego (Spazzmatica Polka)"
+  },
+  "tiktokRetirado": {
+    "publish_id": "v_inbox_url~v2.7717025154244823046",
+    "mode": "bandeja",
+    "format": "video",
+    "at": "2026-12-08T20:22:12.330Z",
+    "motivo": "música de videojuego; el dueño no lo publicó desde la bandeja"
   }
 }
