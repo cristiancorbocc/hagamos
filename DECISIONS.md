@@ -1,5 +1,15 @@
 # DECISIONS — MVP local HAGAMOS (2026-11-10)
 
+## Colecciones de Ideas: en casa y con el equipo (07/12/2026, dueño: "Sí, arrancá")
+
+- Subsecciones de Ideas, no secciones del menú: la promesa sigue siendo "qué hacer en Buenos Aires". Cada una con
+  página propia para buscadores y accesos desde Ideas, el pie y el bloque del clima (lluvia o calor → "Planes en casa").
+- En casa: sale del catálogo (setting casa o "casa o afuera"); una página por público y, adentro, rápidos / jugar /
+  crear o cocinar / charlar, sin repetir ideas.
+- Equipos: ideas por objetivo (festejar, integrar, aprender, salir de la oficina), tamaño y formato. Solo apuntan a
+  lugares ya verificados de la guía; nada de precios ni de "paquetes corporativos": se pide consultar con el lugar.
+  Fin de año primero (diciembre). Próximo paso posible: una página por idea y más ideas para más de 30 personas.
+
 ## Tanda 11 de diseño: tarjetas, fichas y embudo (07/12/2026, dueño: todo "ok" salvo "Verificado no")
 
 - Baldosas con texto sobre foto: degradé más oscuro desde arriba del texto y sombra en las letras ("no es legible la

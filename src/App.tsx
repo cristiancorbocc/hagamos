@@ -5,6 +5,7 @@ import { AgendaPage } from './pages/AgendaPage';
 import { categoryFromSlug } from './events/categories';
 import { EventDetailPage } from './pages/EventDetailPage';
 import { landingFromPath } from './events/landings';
+import { publicoCasaFromSlug } from './ideas/enCasa';
 import { ageFromSlug } from './family/family';
 import { FamilyPage } from './pages/FamilyPage';
 import { HomePage } from './pages/HomePage';
@@ -35,6 +36,8 @@ const LazyEnglish = lazy(() => import('./pages/EnglishPage').then((m) => ({ defa
 const LazyMap = lazy(() => import('./pages/MapPage').then((m) => ({ default: m.MapPage })));
 const LazyRecorridos = lazy(() => import('./pages/RecorridosPage').then((m) => ({ default: m.RecorridosPage })));
 const LazyEscapadas = lazy(() => import('./pages/EscapadasPage').then((m) => ({ default: m.EscapadasPage })));
+const LazyEnCasa = lazy(() => import('./pages/ColeccionesPage').then((m) => ({ default: m.EnCasaPage })));
+const LazyEquipos = lazy(() => import('./pages/ColeccionesPage').then((m) => ({ default: m.EquiposPage })));
 const LazyPlanes = lazy(() => import('./pages/PlanesPage').then((m) => ({ default: m.PlanesPage })));
 const LazyQuiz = lazy(() => import('./pages/QuizPage').then((m) => ({ default: m.QuizPage })));
 const LazyCredits = lazy(() => import('./pages/PlacesPage').then((m) => ({ default: m.PhotoCreditsPage })));
@@ -133,6 +136,24 @@ function RoutePage({ route }: { route: ReturnType<typeof matchRoute> }) {
       return (
         <Suspense fallback={<p role="status">Cargando…</p>}>
           <P key={route.slug ?? ''} slug={route.slug} />
+        </Suspense>
+      );
+    }
+    case 'coleccion': {
+      if (route.kind === 'equipos') {
+        const E = ssrComponents.Equipos ?? LazyEquipos;
+        return (
+          <Suspense fallback={null}>
+            <E />
+          </Suspense>
+        );
+      }
+      const publico = route.slug ? publicoCasaFromSlug(route.slug) : undefined;
+      if (publico === null) return <NotFoundPage />;
+      const C = ssrComponents.EnCasa ?? LazyEnCasa;
+      return (
+        <Suspense fallback={null}>
+          <C key={route.slug ?? 'todos'} publico={publico} />
         </Suspense>
       );
     }

@@ -25,6 +25,12 @@ export async function preloadRoute(path: string): Promise<void> {
     case 'escapadas':
       ssrComponents.Escapadas = (await import('./pages/EscapadasPage')).EscapadasPage;
       return;
+    case 'coleccion': {
+      const c = await import('./pages/ColeccionesPage');
+      ssrComponents.EnCasa = c.EnCasaPage;
+      ssrComponents.Equipos = c.EquiposPage;
+      return;
+    }
     case 'planes':
       ssrComponents.Planes = (await import('./pages/PlanesPage')).PlanesPage;
       return;

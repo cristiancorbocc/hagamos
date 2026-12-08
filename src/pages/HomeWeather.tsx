@@ -95,6 +95,15 @@ export function HomeWeather() {
       </ul>
       <p className="weather-source">
         <Link to={pick.guide.to}>{pick.guide.label}</Link> · <Link to="/agenda/hoy">Qué hay hoy en la agenda</Link>
+        {/* Con lluvia o mucho calor, el plan B (07/12/2026): ideas para no salir. */}
+        {(kind === 'lluvia' || kind === 'calor') && (
+          <>
+            {' · '}
+            <Link to="/ideas/en-casa" data-ev="weather_pick" data-ev-type="guide" data-ev-label={`${kind}_en_casa`}>
+              Planes en casa
+            </Link>
+          </>
+        )}
         {line && (
           <>
             {' · '}Pronóstico: <a href="https://open-meteo.com/">Open-Meteo</a>

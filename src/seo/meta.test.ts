@@ -98,6 +98,10 @@ describe('páginas y metadatos', () => {
       ['/blog', 'blog.html'],
       ...POSTS.filter((p) => p.status === 'published').map((p) => [postPath(p.slug), `blog/${p.slug}.html`]),
       ...TAGS_USED.map((t) => [`/blog/tema/${t}`, `blog/tema/${t}.html`]),
+      // Colecciones de Ideas (07/12/2026): con la idea de prueba (en pareja), en casa general, en pareja y equipos.
+      ['/ideas/en-casa', 'ideas/en-casa.html'],
+      ['/ideas/en-casa/pareja', 'ideas/en-casa/pareja.html'],
+      ['/ideas/equipos', 'ideas/equipos.html'],
       ...PLAN_PAGES,
       ...HOY_PAGES,
       ['/idea/idea-x', 'idea/idea-x.html'],
@@ -172,7 +176,7 @@ describe('archivos para buscadores', () => {
   it('sitemap con todas las páginas listadas', () => {
     const xml = sitemapXml(seoPages([mission]), '2026-11-10');
     expect(xml).toContain(`<loc>${SITE_URL}/idea/idea-x</loc>`);
-    expect(xml.match(/<url>/g)).toHaveLength(8 + POSTS.filter((p) => p.status === 'published').length + TAGS_USED.length + PLACE_PAGES.length + 9 + RECORRIDOS.length + 1 + ESCAPADAS.length + PLAN_PAGES.length + HOY_PAGES.length);
+    expect(xml.match(/<url>/g)).toHaveLength(8 + POSTS.filter((p) => p.status === 'published').length + TAGS_USED.length + PLACE_PAGES.length + 9 + RECORRIDOS.length + 1 + ESCAPADAS.length + PLAN_PAGES.length + HOY_PAGES.length + 3);
   });
 
   it('llms.txt enumera las ideas con enlace', () => {

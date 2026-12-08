@@ -30,6 +30,11 @@ Horas de Buenos Aires (UTC−3).
 
 ## Cambios recientes (lo último arriba)
 
+- 07/12 noche (dueño: "Sí, arrancá"): **colecciones de Ideas**: `/ideas/en-casa` (31 ideas del catálogo, por público:
+  pareja, amigos, grupo, con chicos; adentro por tipo) y `/ideas/equipos` (16 ideas de team building y fin de año por
+  objetivo y tamaño, con lugares ya verificados de la guía, sin precios). Accesos en Ideas, pie y clima (lluvia/calor).
+  Además: arreglado el deploy roto desde 4f77be1 (test que importaba Remotion).
+
 - 07/12 noche: **tanda 11 de diseño** (todo aprobado salvo "Verificado hace N días"): Explorá legible, fecha tipo
   calendario y color por categoría, "Empieza pronto", tinte en fotos de referencia, fichas con datos de un vistazo +
   mini mapa propio + dos columnas, transición tarjeta → ficha y embudo (`select_content`). CSS en `src/styles/fichas.css`.

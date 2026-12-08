@@ -157,6 +157,7 @@ const LANDING_PATHS = new Set([...LANDINGS.map((l) => l.path), ...FECHA_PATHS, .
 export type Route =
   | { name: 'home' }
   | { name: 'ideas' }
+  | { name: 'coleccion'; kind: 'casa' | 'equipos'; slug?: string }
   | { name: 'idea'; id: string }
   | { name: 'saved' }
   | { name: 'how' }
@@ -189,6 +190,11 @@ export function matchRoute(path: string): Route {
   const clean = path.replace(/\/+$/, '') || '/';
   if (clean === '/') return { name: 'home' };
   if (clean === '/ideas') return { name: 'ideas' };
+  // Colecciones de Ideas (07/12/2026): planes en casa (por público) y con el equipo de trabajo.
+  if (clean === '/ideas/en-casa') return { name: 'coleccion', kind: 'casa' };
+  const enCasa = /^\/ideas\/en-casa\/([a-z0-9-]+)$/.exec(clean);
+  if (enCasa?.[1]) return { name: 'coleccion', kind: 'casa', slug: enCasa[1] };
+  if (clean === '/ideas/equipos') return { name: 'coleccion', kind: 'equipos' };
   if (clean === '/guardadas') return { name: 'saved' };
   if (clean === '/como-funciona') return { name: 'how' };
   if (clean === '/agenda') return { name: 'agenda' };

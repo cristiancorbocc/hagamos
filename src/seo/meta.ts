@@ -11,6 +11,8 @@ import { CATEGORY_INFO, categoryPath, presentCategories } from '../events/catego
 import { todayInBuenosAires, type AgendaEvent, type Category } from '../events/importer';
 import { AGE_BANDS, agesLabel } from '../domain/labels';
 import { AGE_INFO, FAMILY_FAQ, FAMILY_PATH, agePath, familyPlans } from '../family/family';
+import { EN_CASA_FAQ, EN_CASA_PATH, PUBLICOS_CASA, enCasaPath, ideasEnCasa } from '../ideas/enCasa';
+import { EQUIPOS_FAQ, EQUIPOS_PATH, IDEAS_EQUIPOS } from '../ideas/equipos';
 import { FINDE_OG_PATH } from '../events/findeOg';
 import { FECHAS, MINIMO_ACTIVIDADES, fechaLanding, fechasCercanas } from '../events/fechas';
 import { LANDINGS, datedLanding, weekendLabel, type Landing } from '../events/landings';
@@ -736,6 +738,59 @@ function familyPages(missions: readonly Mission[]): PageMeta[] {
   ];
 }
 
+/** Colecciones de Ideas (07/12/2026): planes en casa (por público) y con el equipo de trabajo. */
+function coleccionesPages(missions: readonly Mission[]): PageMeta[] {
+  const casa = ideasEnCasa(missions);
+  const equipos: PageMeta = {
+    path: EQUIPOS_PATH,
+    file: 'ideas/equipos.html',
+    title: seoTitle('Team building y festejos de fin de año con el equipo en Buenos Aires', SITE_NAME),
+    description: clip(
+      `${IDEAS_EQUIPOS.length} ideas para hacer con el equipo de trabajo en Buenos Aires: festejo de fin de año en bodegones y parrillas, escape rooms, karting, clase de tango, kayak en el Delta y planes en la oficina.`,
+    ),
+    type: 'website',
+    jsonLd: [
+      {
+        '@context': 'https://schema.org',
+        '@type': 'ItemList',
+        name: 'Ideas de team building en Buenos Aires',
+        numberOfItems: IDEAS_EQUIPOS.length,
+        itemListElement: IDEAS_EQUIPOS.map((i, n) => ({ '@type': 'ListItem', position: n + 1, name: i.titulo, url: absoluteUrl(`${EQUIPOS_PATH}#${i.id}`) })),
+      },
+      faqLd(EQUIPOS_FAQ),
+      crumbsLd([['Ideas', '/ideas'], ['Con el equipo', EQUIPOS_PATH]]),
+    ],
+    listed: true,
+  };
+  if (casa.length === 0) return [equipos];
+  return [
+    {
+      path: EN_CASA_PATH,
+      file: 'ideas/en-casa.html',
+      title: seoTitle('Planes para hacer en casa: ideas en pareja, con amigos y con chicos', SITE_NAME),
+      description: clip(
+        `${casa.length} ideas para hacer en casa: en pareja, con amigos, en grupo o con chicos. Para jugar, crear, cocinar o charlar, sin gasto obligatorio y perfectas para un día de lluvia.`,
+      ),
+      type: 'website',
+      jsonLd: [planListLd('Planes para hacer en casa', casa), faqLd(EN_CASA_FAQ), crumbsLd([['Ideas', '/ideas'], ['En casa', EN_CASA_PATH]])],
+      listed: true,
+    },
+    ...PUBLICOS_CASA.filter((p) => ideasEnCasa(missions, p.audience).length > 0).map<PageMeta>((p) => {
+      const lista = ideasEnCasa(missions, p.audience);
+      return {
+        path: enCasaPath(p),
+        file: `ideas/en-casa/${p.slug}.html`,
+        title: seoTitle(p.title, SITE_NAME),
+        description: clip(`${lista.length} ideas. ${p.lead}`),
+        type: 'website' as const,
+        jsonLd: [planListLd(p.title, lista), crumbsLd([['Ideas', '/ideas'], ['En casa', EN_CASA_PATH], [p.label, enCasaPath(p)]])],
+        listed: true,
+      };
+    }),
+    equipos,
+  ];
+}
+
 /** Páginas a pre-generar. Las rutas privadas (/guardadas) no se listan. */
 export function seoPages(
   missions: readonly Mission[],
@@ -810,6 +865,7 @@ export function seoPages(
     ...placeDetailPages(),
     ...blogPages(),
     ...familyPages(missions),
+    ...coleccionesPages(missions),
     ...landingPages(events, today),
     ...monthPages(events, today),
     ...planPages(events, today),
@@ -1185,6 +1241,8 @@ export function llmsTxt(missions: readonly Mission[], events: readonly AgendaEve
     ...(family.length > 0
       ? [`- [Qué hacer con chicos en Buenos Aires](${absoluteUrl(FAMILY_PATH)}): planes en familia por edad (${AGE_BANDS.map((a) => `[${AGE_INFO[a].label}](${absoluteUrl(agePath(a))})`).join(', ')}).`]
       : []),
+    `- [Planes para hacer en casa](${absoluteUrl(EN_CASA_PATH)}): ideas por público (${PUBLICOS_CASA.map((p) => `[${p.label}](${absoluteUrl(enCasaPath(p))})`).join(', ')}).`,
+    `- [Team building y festejos con el equipo](${absoluteUrl(EQUIPOS_PATH)}): ideas para el equipo de trabajo por objetivo (festejar, integrar, aprender, salir), con lugares verificados de la guía.`,
     ...(events.length > 0
       ? [`- [De visita en Buenos Aires](${absoluteUrl(VISIT_PATH)}): guía rápida para turistas, con qué hay hoy, actividades por zona, cómo moverse y un glosario porteño.`]
       : []),

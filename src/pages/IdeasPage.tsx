@@ -113,6 +113,18 @@ function SelectorView() {
     <div className="selector">
       <PageHeading title="Afinemos" />
       <p className="lead lead--small">Todo es opcional: si no tocás nada, igual te tiramos planes.</p>
+      {/* Ideas ya armadas (07/12/2026): en casa y con el equipo de trabajo. */}
+      <nav className="quick-audience chip-row" aria-label="Ideas armadas">
+        <Link to="/ideas/en-casa" className="btn btn--chip">
+          Planes en casa
+        </Link>
+        <Link to="/ideas/equipos" className="btn btn--chip">
+          Con el equipo de trabajo
+        </Link>
+        <Link to="/familia" className="btn btn--chip">
+          En familia
+        </Link>
+      </nav>
 
       <form onSubmit={onSubmit} className="selector-form" noValidate>
         <ChoiceGroup
