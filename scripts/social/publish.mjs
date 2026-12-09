@@ -557,6 +557,7 @@ export async function ytUpload(post, videoFile, token, stem) {
   let sinHuella = null;
   if (!init.ok && stem) {
     sinHuella = String(await ytMotivo(init));
+    if (esCuotaYoutube(sinHuella)) throw new Error(`YouTube no aceptó el pedido de subida: ${sinHuella}`);
     meta = ytMetadata(post, pedida, null);
     init = await ytPedirSubida(meta, bytes.length, token);
   }
@@ -602,8 +603,11 @@ export function decidirYoutube(post, published, now, { hayVideo = true, atrasada
   if (atrasada && atrasadasEnCorrida >= YT_POR_CORRIDA) return { sube: false, motivo: `atrasada: se pone al día en la corrida siguiente (de a ${YT_POR_CORRIDA})` };
   return { sube: true, atrasada };
 }
-/** ¿YouTube cortó por cuota? Entonces no se insiste en esta corrida (se reintenta en la próxima). */
-export const esCuotaYoutube = (msg = '') => /quota|uploadLimitExceeded|rateLimitExceeded/i.test(msg);
+/** ¿YouTube cortó por cuota o por el tope de subidas del canal? Entonces no se insiste en esta corrida (se reintenta en
+ * la próxima). El tope del canal (09/12/2026, ~10 Shorts en 24 h) llega con el mensaje "The user has exceeded the number
+ * of videos they may upload" (motivo uploadLimitExceeded). */
+export const esCuotaYoutube = (msg = '') => /quota|uploadLimitExceeded|rateLimitExceeded|exceeded the number of videos/i.test(msg);
+export const esTopeDelCanal = (msg = '') => /uploadLimitExceeded|exceeded the number of videos/i.test(msg);
 /** La cuota de YouTube se renueva a la medianoche del Pacífico (05:00 de Buenos Aires), no a la de Buenos Aires. */
 export const ytQuotaDay = (d = new Date()) => new Intl.DateTimeFormat('en-CA', { timeZone: 'America/Los_Angeles' }).format(d);
 export function ytLeft(state, date) {
@@ -997,8 +1001,9 @@ export async function main() {
     // YouTube (auditoría RED-02, 09/12/2026: 6 de 46 Shorts en hora): una red más del turno, en este mismo bucle, sin
     // esperar a que la pieza salga antes en otra red. Antes de subir mira el registro y el canal (huella o mismo título)
     // y, si ya está, no sube otro (RED-01). Lo atrasado se pone al día de a YT_POR_CORRIDA; lo que está en hora no espera.
-    const dYt = ytCortado ? null : decidirYoutube(post, published, now, { hayVideo: existsSync(videoFile), atrasadasEnCorrida: ytAtrasadas, quedanHoy: ytLeft(state, ytQuotaDay()), esperandoAuditoria: Boolean(state.ytLocked) });
-    if (dYt && !DRY && !ytReady()) report.push(`YouTube (${stem}): faltan las credenciales (YT_CLIENT_ID, YT_CLIENT_SECRET, YT_REFRESH_TOKEN)`);
+    const dYt = decidirYoutube(post, published, now, { hayVideo: existsSync(videoFile), atrasadasEnCorrida: ytAtrasadas, quedanHoy: ytLeft(state, ytQuotaDay()), esperandoAuditoria: Boolean(state.ytLocked) });
+    if (dYt?.sube && ytCortado) report.push(`YouTube (${stem}): queda para la corrida siguiente (YouTube cortó las subidas en esta)`);
+    else if (dYt && !DRY && !ytReady()) report.push(`YouTube (${stem}): faltan las credenciales (YT_CLIENT_ID, YT_CLIENT_SECRET, YT_REFRESH_TOKEN)`);
     else if (dYt && !dYt.sube) (dYt.falla ? failures : report).push(`YouTube (${stem}): ${dYt.motivo}`);
     else if (dYt?.sube) {
       if (dYt.atrasada) ytAtrasadas++;
@@ -1033,7 +1038,7 @@ export async function main() {
             writeJson(pubPath, published);
           }
         } catch (e) {
-          failures.push(`YouTube (${stem}): ${e.message}`);
+          failures.push(`YouTube (${stem}): ${e.message}${esTopeDelCanal(e.message) ? ' (tope de subidas del canal en 24 h: se reintenta en cada corrida mientras la pieza esté dentro de sus 6 h)' : ''}`);
           if (esCuotaYoutube(e.message)) ytCortado = true;
         }
       }

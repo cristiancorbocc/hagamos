@@ -5,7 +5,7 @@ import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 import { afterEach, describe, expect, it, vi } from 'vitest';
 // @ts-expect-error módulo JS de scripts sin tipos
-import { EARLY_MIN, YT_DAILY, YT_POR_CORRIDA, anotacionGithub, decidirYoutube, huellaYoutube, yaEnElCanal, youtubeSinDuplicar, ytMetadata, ytUpload } from '../../scripts/social/publish.mjs';
+import { EARLY_MIN, YT_DAILY, YT_POR_CORRIDA, anotacionGithub, decidirYoutube, esCuotaYoutube, esTopeDelCanal, huellaYoutube, yaEnElCanal, youtubeSinDuplicar, ytMetadata, ytUpload } from '../../scripts/social/publish.mjs';
 
 const versus = JSON.parse(readFileSync('content/social/ejemplos/versus.json', 'utf8'));
 const pieza = { ...versus, date: '2026-12-09', publishAt: '12:30' };
@@ -106,13 +106,17 @@ describe('YouTube: si rechaza la huella, la pieza sale igual (09/12/2026, turno 
     return f;
   };
   const rechazo = { error: { message: 'The request metadata specifies invalid video keywords.' } };
+  // Lo que respondió YouTube en las corridas de las 17:30 a las 18:53 del 09/12 (tope de subidas del canal).
+  const tope = { error: { message: 'The user has exceeded the number of videos they may upload.', errors: [{ reason: 'uploadLimitExceeded' }] } };
   /** fetch falso: los pedidos de subida responden en orden lo que dice `pedidos`; la subida y el estado, siempre bien. */
-  const youtubeFalso = (pedidos: Array<'bien' | 'rechazo'>) => {
+  const youtubeFalso = (pedidos: Array<'bien' | 'rechazo' | 'tope'>) => {
     const cuerpos: Array<{ snippet: { tags: string[] } }> = [];
     const fetch = vi.fn(async (url: string, opciones: { body?: string } = {}) => {
       if (url.includes('uploadType=resumable')) {
         cuerpos.push(JSON.parse(String(opciones.body)));
-        return pedidos.shift() === 'bien' ? new Response(null, { status: 200, headers: { location: 'https://subida.example/sesion' } }) : new Response(JSON.stringify(rechazo), { status: 400 });
+        const r = pedidos.shift();
+        if (r === 'bien') return new Response(null, { status: 200, headers: { location: 'https://subida.example/sesion' } });
+        return new Response(JSON.stringify(r === 'tope' ? tope : rechazo), { status: 400 });
       }
       if (url.startsWith('https://subida.example/')) return new Response(JSON.stringify({ id: 'NUEVO1', status: { privacyStatus: 'public' } }), { status: 200 });
       return new Response(JSON.stringify({ items: [{ status: { privacyStatus: 'public' } }] }), { status: 200 });
@@ -138,6 +142,17 @@ describe('YouTube: si rechaza la huella, la pieza sale igual (09/12/2026, turno 
     const up = await ytUpload(pieza, video(), 'token', stem);
     expect(cuerpos).toHaveLength(1);
     expect(up.sinHuella).toBeUndefined();
+  });
+
+  it('con el tope de subidas del canal no insiste sin la huella: un solo pedido y la falla corta YouTube en la corrida', async () => {
+    const { cuerpos } = youtubeFalso(['tope', 'bien']);
+    const falla = await ytUpload(pieza, video(), 'token', stem).catch((e: Error) => e.message);
+    expect(cuerpos).toHaveLength(1);
+    expect(falla).toMatch(/exceeded the number of videos/);
+    expect(esCuotaYoutube(falla)).toBe(true);
+    expect(esTopeDelCanal(falla)).toBe(true);
+    expect(esTopeDelCanal('The request cannot be completed because you have exceeded your quota.')).toBe(false);
+    expect(esCuotaYoutube('The request cannot be completed because you have exceeded your quota.')).toBe(true);
   });
 
   it('si también falla sin la huella, la falla trae los dos motivos', async () => {
