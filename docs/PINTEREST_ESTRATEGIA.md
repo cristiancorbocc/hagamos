@@ -101,6 +101,10 @@ uno por temporada activa.
   `api-sandbox.pinterest.com` (un token de producción da 401 ahí). Lo resuelve `pinBase()`; al pasar a estándar hay
   que reconectar con `PINTEREST_SANDBOX=false` para tener un token de producción.
 - **Secreto mal pegado:** algunas terminales agregan marcas invisibles al pegar; `pinterest-auth.mjs` las limpia.
+- **El paso dura 0 s y no sale ningún pin:** el robot no ve alguna clave. Desde el 09/12 lo dice en el resumen de la
+  corrida de Redes, con un aviso (`::warning::`) que nombra solo la clave que falta y no pone la corrida en rojo.
+  Tiene que estar en "Repository secrets" con ese nombre exacto: como variable, como secreto de un entorno o de
+  Dependabot el robot no la ve.
 - **Nunca grabar el escritorio entero** para un video: se vio el secreto en otra terminal. La demo se graba solo en
   el navegador (`--demo`) y se revisa cuadro por cuadro antes de mandarla.
 

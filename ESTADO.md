@@ -98,6 +98,7 @@ Horas de Buenos Aires (UTC−3).
 - Pinterest (09/12): estrategia propia (`docs/PINTEREST_ESTRATEGIA.md`, 5 pines por día); acceso estándar pedido (al
   aprobarse: `PINTEREST_SANDBOX=false` y rotar el secreto de la App). Reconectado sin "invalid grant", pero a las 17:00
   el paso siguió en 0 s y sin pines: el robot no ve alguna de las 3 claves (👤 Secrets `PINTEREST_*` y la variable).
+  Desde el 09/12 la corrida de Redes nombra en su resumen la clave que falta.
 - Agenda (09/12): Palacio Libertad y Complejo Teatral responden 403 al robot desde el 07/12 (el workflow queda en rojo, la agenda se publica igual); el parte lo marca en "fuentes abiertas sin leer". Mails a los contactos publicados por cada sala: borradores en el Gmail del proyecto (09/12), esperan el OK del dueño; Palacio Libertad tiene además un formulario de prensa (👤, pide datos personales). `/familia` pasó a carga diferida: JS inicial 149,6 kB de 150.
 - `content/social/borrados.json`: si el after office del 06/12 dice `noBorrado`, borrarlo a mano (👤 TikTok, desde la app).
 - Feriados 2027: falta el decreto de días no laborables turísticos y confirmar los 4 trasladables (`confirmado: false`).

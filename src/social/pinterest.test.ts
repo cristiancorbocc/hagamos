@@ -3,6 +3,8 @@ import {
   DIAS_MISMO_DISENO,
   DIAS_MISMO_LINK,
   ORDEN_DEL_DIA,
+  avisoSinClaves,
+  clavesFaltantes,
   creditos,
   datosTablero,
   delDia,
@@ -216,6 +218,20 @@ describe('Pinterest: ritmo y repetidos', () => {
     expect(pinBase({})).toBe('https://api.pinterest.com/v5');
     expect(porDia({})).toBe(5);
     expect(porDia({ PINTEREST_POR_DIA: '6' })).toBe(6);
+  });
+
+  it('sin alguna clave, el paso dice cuál falta (solo el nombre, nunca un valor) con un aviso en el resumen', () => {
+    expect(clavesFaltantes({})).toEqual(['PINTEREST_APP_ID', 'PINTEREST_APP_SECRET', 'PINTEREST_REFRESH_TOKEN']);
+    // En GitHub Actions un secreto que no existe llega vacío: cuenta como faltante.
+    const env = { PINTEREST_APP_ID: 'valor-id-1234', PINTEREST_APP_SECRET: '', PINTEREST_REFRESH_TOKEN: 'valor-token-5678' };
+    expect(clavesFaltantes(env)).toEqual(['PINTEREST_APP_SECRET']);
+    expect(pinReady(env)).toBe(false);
+    const aviso: string = avisoSinClaves(env);
+    expect(aviso.startsWith('::warning::')).toBe(true);
+    expect(aviso).toContain('PINTEREST_APP_SECRET');
+    expect(aviso).not.toContain('PINTEREST_APP_ID');
+    expect(aviso).not.toMatch(/valor-id-1234|valor-token-5678/);
+    expect(clavesFaltantes({ PINTEREST_APP_ID: '1', PINTEREST_APP_SECRET: '2', PINTEREST_REFRESH_TOKEN: '3' })).toEqual([]);
   });
 
   it('el control de seguridad reconoce un token de Pinterest', () => {

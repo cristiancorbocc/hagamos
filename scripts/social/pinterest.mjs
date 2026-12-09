@@ -42,7 +42,23 @@ const PRECIO = /\$\s?\d|\b\d[\d.]*\s?(pesos|ars|usd|d[oó]lares)\b/i;
 // Pinterest es para planificar: nada que caduque en el día.
 const EFIMERO = /\b(hoy|mañana|esta (noche|tarde|mañana|semana)|este finde|finde largo|fin de semana largo|ahora|lunes|martes|miércoles|jueves|viernes|sábado|domingo)\b/gi;
 
-export const pinReady = (env = process.env) => Boolean(env.PINTEREST_APP_ID && env.PINTEREST_APP_SECRET && env.PINTEREST_REFRESH_TOKEN);
+/** Las tres claves que necesita el robot (GitHub → Settings → Secrets and variables → Actions → Repository secrets). */
+export const CLAVES_PINTEREST = ['PINTEREST_APP_ID', 'PINTEREST_APP_SECRET', 'PINTEREST_REFRESH_TOKEN'];
+/**
+ * Las que el robot no ve: solo los NOMBRES, nunca los valores. Un secreto que no existe llega vacío al paso, así que
+ * vacío cuenta como faltante.
+ */
+export const clavesFaltantes = (env = process.env) => CLAVES_PINTEREST.filter((k) => !env[k]);
+export const pinReady = (env = process.env) => clavesFaltantes(env).length === 0;
+/**
+ * Aviso del paso cuando falta alguna (dueño, 09/12/2026): antes se salteaba en silencio y en verde, sin decir cuál.
+ * Sale como ::warning:: en el resumen de la corrida, sin ponerla en rojo.
+ */
+export const avisoSinClaves = (env = process.env) => {
+  const faltan = clavesFaltantes(env);
+  const la = faltan.length === 1 ? 'la' : 'las';
+  return `::warning::Pinterest no publica: el robot no ve ${faltan.join(', ')}. Carga${la} en GitHub → Settings → Secrets and variables → Actions → Repository secrets, con ese nombre exacto (como variable, como secreto de un entorno o de Dependabot no ${la} ve).`;
+};
 export const pinBase = (env = process.env) => (env.PINTEREST_SANDBOX === 'true' ? 'https://api-sandbox.pinterest.com/v5' : 'https://api.pinterest.com/v5');
 export const porDia = (env = process.env) => {
   const n = Number(env.PINTEREST_POR_DIA);
@@ -761,7 +777,7 @@ if (process.argv[1]?.endsWith('pinterest.mjs')) {
   const historial = leerHistorial();
   if (modo === 'run') {
     if (!pinReady()) {
-      console.log('Pinterest: sin credenciales (no se publica).');
+      console.log(avisoSinClaves());
       process.exit(0);
     }
     if (process.env.SOCIAL_PAUSED === 'true' || existsSync('content/social/PAUSA')) {
@@ -799,6 +815,6 @@ if (process.argv[1]?.endsWith('pinterest.mjs')) {
       console.log(`── ${p.tipo}${p.origen ? ' (del día)' : ''}${p.temporada ? ` [temporada ${p.temporada}]` : ''} · ${datosTablero(p).name}\n${f}\n${JSON.stringify({ title: p.title, description: p.description, alt_text: p.alt, link: p.link }, null, 2)}\n`);
     }
     for (const d of descartes) console.log(`(salteado) ${d}`);
-    console.log(`Credenciales: ${pinReady() ? 'cargadas' : 'faltan PINTEREST_APP_ID / PINTEREST_APP_SECRET / PINTEREST_REFRESH_TOKEN'} · ${pinBase()} · ${porDia()} por día · temporadas activas: ${temporadasActivas(Date.now()).map((t) => t.id).join(', ') || 'ninguna'} · prueba: no se llamó a la API.`);
+    console.log(`Credenciales: ${pinReady() ? 'cargadas' : `faltan ${clavesFaltantes().join(', ')}`} · ${pinBase()} · ${porDia()} por día · temporadas activas: ${temporadasActivas(Date.now()).map((t) => t.id).join(', ') || 'ninguna'} · prueba: no se llamó a la API.`);
   }
 }
