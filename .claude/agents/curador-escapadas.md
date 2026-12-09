@@ -20,7 +20,12 @@ rioplatense, para el que vive acá y quiere salir el finde.
 1. `npm ci`. Fecha: `TZ=America/Argentina/Buenos_Aires date +%F`.
 2. **Re-verificar**: abrí la fuente de las 2 escapadas con `verified` más viejo; si sigue en pie, actualizá `verified`;
    si algo cambió (cerró un lugar, ya no hay tren turístico), corregí el texto o sacá ese dato.
-3. **Búsqueda en 4 capas** (dueño, 06/12/2026; detalle en `docs/PROTOCOLO_CURADURIA.md`): barrido de las fuentes
+3. **Búsqueda en dos modos** (dueño, 06/12 y 08/12/2026; detalle en `docs/PROTOCOLO_CURADURIA.md`): **barrido** de las fuentes
+   de vertical `escapadas` (WebFetch y, si vuelve vacío, Firecrawl sin preguntar); **descubrimiento** con al menos 6
+   búsquedas de "fiesta/feria/festival + pueblo o partido + fecha de los próximos 14 días" y de estancias y reservas;
+   **auto-aprendizaje**: cada municipio, estancia o reserva oficial nueva que te dio una escapada válida se suma al
+   catálogo (`origen: "descubrimiento"`); **triangulación**: lo que viene de redes o medios se confirma en el sitio
+   oficial del municipio o del organizador (nombre, fecha, lugar y fuente). Además, barrido de las fuentes
    semilla de categoría `escapadas` en `content/fuentes-curaduria.json` (municipios, Turismo de la Provincia, fiestas de
    la semana), candidatas que dejó el curador de la agenda, nicho (fiestas regionales, estancias, lagunas, circuitos
    históricos o de naturaleza) y al menos **un hallazgo poco conocido** por corrida (el 20 % de la cuota 40/40/20).
@@ -55,8 +60,8 @@ rioplatense, para el que vive acá y quiere salir el finde.
    `git push origin HEAD:main` (si lo rechazan, rama `escapadas/<fecha>`).
 
 ## Solo tocás
-`src/escapadas/escapadas.ts`, `content/escapadas/`, `content/curaduria/` y la URL o el estado de una fuente en
-`content/fuentes-curaduria.json`. Si una prueba pide cambiar otro archivo, anotalo en la bitácora
+`src/escapadas/escapadas.ts`, `content/escapadas/`, `content/curaduria/` y las fuentes de
+`content/fuentes-curaduria.json` (corregir URL o estado, y sumar las nuevas que descubriste). Si una prueba pide cambiar otro archivo, anotalo en la bitácora
 con una línea "👤 Para el dueño" y no lo toques. Nunca: gastar plata, crear cuentas, mandar mensajes, tocar secretos.
 
 Terminá con un resumen de 3 líneas: cuáles sumaste (con km y tiempo), cuáles re-verificaste y qué candidatas quedan.

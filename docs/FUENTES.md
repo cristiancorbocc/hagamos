@@ -26,16 +26,21 @@ Reglas de validación (las controlan los tests):
 | Complejo Teatral de Buenos Aires | Oficial | ✅ Integrada | Agenda pública |
 | Palacio Libertad | Oficial | ✅ Integrada (JSON-LD) | Publica datos estructurados |
 | Teatro Colón, Teatro Cervantes, Cultura de la Nación, museos | Oficial | 🔜 Canal 2 | No publican datos estructurados; la rutina verifica sus funciones |
-| Alternativa Teatral | Privada (teatro independiente, ~3.000 obras) | 🤝 Acuerdo | Su listado no se puede leer sin recorrer página por página, y bloquean a quien lo hace. Pedir un feed. |
+| Alternativa Teatral | Privada (teatro independiente, ~3.000 obras) | ✅ Canal 2, solo fichas sueltas (08/12/2026) | Su robots.txt deja leer fichas de obra pero bloquea a quien recorre el listado. El curador llega a cada obra desde WebSearch y la verifica en la ficha o en la sala. El feed sigue siendo el acuerdo a pedir. |
 | Fever, Ticketek, AllAccess, Tuentrada, Plateanet, Movistar Arena, Luna Park, Paseo La Plaza | Boleterías y experiencias | ✅ Canal 2, barrido en cada corrida (08/12/2026) | Su robots.txt deja leer las fichas. El curador las recorre enteras y carga lo que falta, verificado función por función, con sus palabras y sin precios. El importador automático sigue sin leerlas (acuerdo pendiente). |
 | Passline | Boletería | ⛔ No | Su robots.txt bloquea las fichas (`/ticket*`). |
 | Movistar Arena, Niceto, salas | Salas | 🔜 Canal 2 | Sin datos estructurados; se verifican los shows en su web. |
-| Eventbrite, Meetup | Plataformas | ⛔ No | Su robots.txt no permite leer los listados. Solo con su API oficial y acuerdo. |
+| Eventbrite, Alpogo | Plataformas | ✅ Canal 2 (08/12/2026) | Alpogo permite leer todo con uso de referencia; Eventbrite deja leer fichas sueltas, no listados ni calendarios. |
+| Meetup | Plataforma | ⛔ No | Su robots.txt no permite leer los listados. |
 | Resident Advisor, Bandsintown | Música | ⛔ No | Bloquean el acceso automático. |
 
 **Páginas armadas por JavaScript (06/12/2026):** si WebFetch vuelve vacío, los curadores usan
 `node scripts/firecrawl-scrape.mjs <url>` (Firecrawl `/v2/scrape` sin caché, Markdown limpio; necesita `FIRECRAWL_API_KEY`).
 Sirve para renderizar, no para saltar bloqueos: lo marcado ⛔ sigue afuera, y también robots.txt, login y captcha.
+
+**Catálogo y modos de búsqueda (08/12/2026):** el detalle de cada fuente (vertical, acceso y estado) vive en
+`content/fuentes-curaduria.json`, y cómo se usa en `docs/PROTOCOLO_CURADURIA.md` (barrido, descubrimiento,
+auto-aprendizaje y triangulación).
 
 ## Acuerdos a pedir (los gestiona el dueño)
 

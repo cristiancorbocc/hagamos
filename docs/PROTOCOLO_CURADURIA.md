@@ -1,25 +1,66 @@
-# Protocolo de curaduría en 4 capas (dueño, 06/12/2026)
+# Protocolo de curaduría (dueño, 06/12/2026; dos modos y triangulación desde el 08/12/2026)
 
 Lo cumplen `curador-agenda` y `curador-escapadas` en **cada corrida, en este orden**. Objetivo: encontrar lo que nadie
 más encuentra, en toda la Ciudad y a 4 horas o menos, sin publicar nada que no sea verdad.
 
-## Capa 1 — Barrido de fuentes semilla
-- Recorrer las fuentes de `content/fuentes-curaduria.json` de tu área (agenda: todas menos `escapadas`; escapadas: la
-  categoría `escapadas` y `ferias-aire-libre` del conurbano). Prioridad: lo de esta semana y este finde.
-- Saltear las de `estado: "bloquea"` como verificación (sirven solo para ubicar). Si una URL cambió o se cayó,
-  corregirla en el JSON con la fecha en `revisado` y anotarlo en la bitácora.
+## Dos modos en cada corrida (dueño, 08/12/2026: "la guía más completa de CABA, con 100 % de veracidad")
 
-## Capa 2 — Barrios rotativos (Ciudad)
-- Búsquedas por barrio fuera de Palermo y el Centro, con **mes y año actuales** en la consulta
-  ("qué hacer en Boedo diciembre 2026"). Rueda fija de 10, tres por día, siguiendo desde donde quedó la bitácora:
-  Chacarita, Villa Crespo, Colegiales, San Telmo, Almagro, Boedo, Caballito, Belgrano, Saavedra, Parque Patricios.
-- Sumar siempre el barrio con menos actividades vigentes en el conteo de cobertura, aunque no esté en la rueda.
+Los curadores dependían de una lista acotada de fuentes y se perdían planes reales. Desde el 08/12 cada corrida hace
+**los dos modos, en este orden**, y el catálogo crece solo.
 
-## Capa 3 — Nicho y novedades
-- Ciclos temporales, pop-ups, muestras que abren esta semana, talleres de un día, clases abiertas, ferias de diseño,
-  catas, peñas, cine al aire libre y **planes gratis del finde**.
+### Modo 1 — Barrido de fuentes semilla (antes "Capa 1")
+- Recorrer `content/fuentes-curaduria.json` de tu área, ordenado por las **6 verticales** (campo `vertical`):
+  1. `ticketeras`: boleterías y carteleras comerciales (Fever, Ticketek, AllAccess, Tuentrada, Plateanet, Alpogo,
+     Eventbrite AR, Alternativa Teatral, Passline, Livepass, EntradaUno, Atrápalo);
+  2. `salas`: salas, clubes de música y centros culturales;
+  3. `agenda-publica`: agenda pública y barrial (Ciudad, museos municipales, bibliotecas, plazas, ferias oficiales);
+  4. `gastronomia`: cafés, bares, mercados, semanas temáticas y pop-ups;
+  5. `cine-libros`: cine, ferias editoriales, charlas y cultura de nicho;
+  6. `escapadas`: municipios bonaerenses, fiestas populares, estancias y reservas (solo `curador-escapadas`).
+- **Ticketeras y salas, enteras en cada corrida**: lo que venden para los próximos 14 días se cruza con las dos
+  agendas y entra todo lo que falte. Bitácora: `ticketeras: N vistas, N faltaban, N sumadas` por fuente.
+- **WebFetch primero; si vuelve vacío o sin fechas, Firecrawl automático** (`node scripts/firecrawl-scrape.mjs <url>`,
+  con `--esperar 3000` si hace falta). Pasa en casi todas las ticketeras y carteleras armadas con JavaScript. Código 2 =
+  sin clave: seguir sin esa fuente y anotarlo.
+- **Qué permite cada una (`acceso` en el JSON):** `libre` (se lee la cartelera), `fichas` (el robots.txt deja leer
+  las fichas de cada evento pero no el listado: se llega a la ficha desde WebSearch) y `solo-busqueda` (el robots.txt
+  bloquea hasta las fichas, como Passline: la ticketera solo sirve para enterarse; el plan se verifica en la página
+  del organizador o de la sala). Firecrawl renderiza, **nunca salta robots.txt, login ni captcha**.
+- Si una URL cambió o se cayó, se corrige en el JSON (`estado`, `revisado`) y se anota en la bitácora.
 
-## Capa 4 — Escapadas a 4 horas o menos (validación OSRM)
+### Modo 2 — Descubrimiento abierto por intención y fecha (antes capas 2 y 3)
+- Mínimo **12 búsquedas por corrida** con WebSearch, cruzando **barrio o zona + rubro + fecha concreta de los próximos
+  7 a 14 días** (siempre con mes y año): "ciclo de jazz Buenos Aires diciembre 2026", "feria de diseño Palermo 13 y 14
+  de diciembre 2026", "inauguración muestra museo Buenos Aires diciembre 2026", "festival gastronómico CABA diciembre
+  2026", "stand-up Villa Crespo diciembre 2026", "fiesta electrónica sábado 12 de diciembre 2026".
+- Repartirlas: 4 de rubros flojos del conteo de cobertura (el parte del orquestador los lista), 3 de la rueda de
+  barrios (Chacarita, Villa Crespo, Colegiales, San Telmo, Almagro, Boedo, Caballito, Belgrano, Saavedra, Parque
+  Patricios; tres por día), 1 del barrio con menos cobertura, 2 de nicho (pop-ups, catas, peñas, cine al aire libre,
+  clases abiertas, talleres de un día) y 2 de gratis del finde.
+- Bitácora: la lista de búsquedas hechas y cuántos planes salió de cada una.
+
+### Auto-aprendizaje del catálogo
+- Cada plan válido que sale de una **fuente oficial que no estaba en el catálogo** (sala, centro cultural, organizador,
+  ticketera, municipio) suma esa fuente a `content/fuentes-curaduria.json` con `vertical`, `acceso`, `estado`,
+  `alta` (fecha) y `origen: "descubrimiento"`. Medios, blogs, agregadores y redes **no** entran como fuente: sirven
+  para enterarse.
+- Una fuente que da 3 corridas seguidas sin planes nuevos o que se cae pasa a `estado: "dormida"` (se mira una vez
+  por semana) y se dice en la bitácora.
+
+## Verificación por triangulación (dueño, 08/12/2026)
+Se mantienen las dos reglas de oro: **nunca descartar un plan real y disponible** y **nunca publicar un dato
+inventado**. Para todo plan que aparece en una **red social** (Instagram, Facebook, TikTok, X) de un local o espacio,
+en una cartelera secundaria (medio, blog, agregador, Songkick, Bandsintown) o en una ticketera `solo-busqueda`:
+- antes del Quality Gate hay que confirmar en el **texto o el enlace oficial del organizador** (su sitio, su ficha de
+  venta o la página de la sala) estos 5 datos: **nombre del evento, fecha, hora de inicio, lugar y barrio, y la URL
+  verificable** que queda en `sourceUrl`;
+- si el único lugar donde figura es la cuenta oficial del propio espacio en una red (sin web), vale esa publicación
+  como fuente siempre que muestre los 5 datos y sea de la cuenta oficial (enlazada desde su web, verificada o la misma
+  que figura en Turismo BA); se anota `sourceName` con la cuenta;
+- con un dato que no cierra entre dos fuentes (fecha u hora distintas), manda la del organizador; si no hay
+  organizador que lo diga, el plan no entra hoy y queda en la bitácora para la próxima corrida.
+
+## Escapadas a 4 horas o menos (validación OSRM)
 - Fiestas regionales y gastronómicas, estancias, lagunas, pueblos rurales, circuitos históricos o de naturaleza.
 - **Antes de aprobar**: `node scripts/escapada-ruta.mjs "Lugar, Provincia"` (Nominatim + OSRM desde el Obelisco).
   Más de 240 minutos en auto → **descartada**, sin excepciones. Si no hay ruta, no entra hoy.
