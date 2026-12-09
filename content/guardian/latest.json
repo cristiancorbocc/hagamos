@@ -1,18 +1,12 @@
 {
- "generatedAt": "2026-12-08T10:01:52.961Z",
+ "generatedAt": "2026-12-09T10:39:14.853Z",
  "base": "https://www.chehagamos.com",
- "pages": 800,
- "seconds": 226,
+ "pages": 893,
+ "seconds": 237,
  "pageProblems": [],
  "brokenLinks": [],
  "brokenImages": [],
- "deadSources": [
-  {
-   "url": "https://complejoteatral.gob.ar/produccion/semana-del-festival-de-biarritz-en-buenos-aires/",
-   "what": "agenda cur-biarritz-semana-cine-lugones-2026",
-   "status": 404
-  }
- ],
+ "deadSources": [],
  "unreachableSources": [
   {
    "url": "https://www.centroculturalrecoleta.org/agenda/ciclos/canciones-al-atardecer",
@@ -23,6 +17,16 @@
    "url": "https://www.centroculturalrecoleta.org/agenda/ciclos/sabados-de-superaccion",
    "what": "agenda cur-prisionero-de-zenda-recoleta-2026-12-12",
    "status": "error: ERR_SSL_WRONG_VERSION_NUMBER"
+  },
+  {
+   "url": "https://www.movistararena.com.ar/show/a2156fbf-be3e-4134-9547-1602faf1b9e9",
+   "what": "agenda cur-gabriel-rolon-palabra-plena-movistar-arena",
+   "status": "error: TypeError"
+  },
+  {
+   "url": "https://www.movistararena.com.ar/show/bdaa63bc-004b-463f-9df8-3bd00fee3e23",
+   "what": "agenda cur-bom-lali-miranda-movistar-arena",
+   "status": "error: TypeError"
   }
  ],
  "slow": []

@@ -1,0 +1,27 @@
+{
+  "origin": "https://www.chehagamos.com",
+  "pages": [
+    "/",
+    "/agenda",
+    "/lugares",
+    "/lugares?tipo=comer",
+    "/lugares/tipo/pizzerias",
+    "/lugares/teatro-colon",
+    "/barrios/palermo",
+    "/mapa",
+    "/recorridos",
+    "/escapadas",
+    "/escapadas/chascomus",
+    "/arma-tu-salida",
+    "/votar?p=l-teatro-colon,l-palacio-barolo,l-caminito",
+    "/creditos-fotos",
+    "/hoy/palermo",
+    "/salida-armada?p=l-teatro-colon,l-palacio-barolo,l-caminito",
+    "/lugares/malba",
+    "/que-plan-va-con-vos",
+    "/blog",
+    "/en",
+    "/en/places/teatro-colon"
+  ],
+  "problems": []
+}
