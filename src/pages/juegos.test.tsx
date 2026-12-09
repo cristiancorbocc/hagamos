@@ -47,16 +47,15 @@ describe('Juegos', () => {
     expect(screen.getAllByRole('link')[0]!.getAttribute('href')).toBe('/juegos');
   });
 
-  it('/juegos tiene una sola opción', () => {
+  it('/juegos tiene dos juegos: Famoso por barrio y el Desafío del día', () => {
     render(
       <RouterProvider>
         <JuegosPage />
       </RouterProvider>,
     );
-    expect(screen.getAllByRole('link').filter((a) => a.getAttribute('href')?.startsWith('/juegos/'))).toHaveLength(1);
-    // La segunda tarjeta es "Próximamente" y no es un link.
-    const pronto = screen.getByText('Próximamente').closest('.juegos-tarjeta')!;
-    expect(pronto.tagName).toBe('DIV');
+    const juegos = screen.getAllByRole('link').map((a) => a.getAttribute('href')).filter((h) => h?.startsWith('/juegos/'));
+    expect(juegos).toEqual(['/juegos/famoso-por-barrio', '/juegos/desafio']);
+    expect(screen.queryByText('Próximamente')).toBeNull();
     // La tarjeta del juego dice que está en Beta.
     expect(screen.getByText('Beta').closest('a')?.getAttribute('href')).toBe('/juegos/famoso-por-barrio');
     expect(screen.getByText('Preguntas frecuentes')).toBeTruthy();

@@ -43,8 +43,10 @@ Horas de Buenos Aires (UTC−3).
 - **09/12 — Decisiones del dueño, 2.ª tanda** (`DECISIONS.md`): alarma de robots al mail de chehagamos (se prende
   cuando el mail de avisos de GitHub sea ese); reportes y búsquedas a un repo privado (plantilla lista); ninguna foto
   ilustrativa con personas reconocibles; Moria y Sofovich se quedan; #16–18 con prioridad del orquestador; guías
-  "Escrita y revisada por ClaudiA (IA)"; portada sin la etiqueta chica; "Desafío del día" aprobado; Bing Webmaster
-  dado de alta por el dueño (sitemap OK, 691 URLs).
+  "Escrita y revisada por ClaudiA (IA)"; portada sin la etiqueta chica; Bing Webmaster dado de alta (691 URLs).
+- **09/12 — Desafío del día** (`/juegos/desafio`, P2-1): 5 preguntas iguales para todos, de a uno en 2 min, sin
+  repetir famoso en 29 días, racha con 1 día de gracia, se comparte sin respuestas y cierra en "Hoy en <barrio>";
+  trozo de 5 kB. La partida en grupo anota los minutos reales por ronda (final y evento `fin`).
 - **09/12 — Agenda y redes** (ING-01, CUR-02, CON-03 y RED-17; `DECISIONS.md`): el robot de las 03:30 corre solo
   `test:agenda`; un repetido no se borra: se ve la copia que dura más. Viva Frida (cierra los martes) y Mafalda,
   re-verificadas. Evento que sale de la agenda: la pieza la frena `validate.mjs` y `reemplazo.mjs` pone una reserva.
@@ -98,8 +100,8 @@ Horas de Buenos Aires (UTC−3).
 - 👤 Repo privado `hagamos-operacion` (aprobado 09/12): el dueño lo crea, carga `GA_PROPERTY_ID` y `GA_SA_KEY`, pone
   chehagamos@gmail.com como mail de avisos de GitHub y le da acceso a Claude; después Claude muda reportes y búsquedas
   (`infra/operacion/README.md`). Rama `produccion` (ING-02): explicada el 09/12, espera el sí del dueño.
-- Aprobados el 09/12, cada uno con su sesión: fotos sin personas reconocibles (CON-01: 34 del banco y 8 de lugares)
-  y "Desafío del día" + prueba con dos mesas (juegos). 👤 GA4: desmarcar `save_plan` como evento clave.
+- Fotos sin personas reconocibles (CON-01: 34 del banco y 8 de lugares) en su sesión. 👤 Prueba real con dos mesas
+  (2×3 y 3×3, `context/juegos-reglas.md` §A.5): jugar y mandar la captura del final. 👤 GA4: desmarcar `save_plan`.
 - **Horarios**: 6 confirmados (07/12); buenosaires.gob.ar da 403 a robots (Bellas Artes, Larreta, Casa Gardel,
   Botánico, Reserva, Planetario, Manzana de las Luces): cargarlos a mano. Vencen a los 45 días (primera tanda: 21/01).
 - Lighthouse: /hoy/palermo 84–85 con TBT 436–517 ms (candidato a aliviar); portada 96 (local 07/12).

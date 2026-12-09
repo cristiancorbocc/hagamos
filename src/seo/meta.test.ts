@@ -111,6 +111,7 @@ describe('páginas y metadatos', () => {
       ['/guardadas', 'guardadas.html'],
       ['/juegos', 'juegos.html'],
       ['/juegos/famoso-por-barrio', 'juegos/famoso-por-barrio.html'],
+      ['/juegos/desafio', 'juegos/desafio.html'],
       ['/creditos-fotos', 'creditos-fotos.html'],
       ['/votar', 'votar.html'],
       ['/salida-armada', 'salida-armada.html'],
@@ -183,7 +184,7 @@ describe('archivos para buscadores', () => {
   it('sitemap con todas las páginas listadas', () => {
     const xml = sitemapXml(seoPages([mission]), '2026-11-10');
     expect(xml).toContain(`<loc>${SITE_URL}/idea/idea-x</loc>`);
-    expect(xml.match(/<url>/g)).toHaveLength(8 + POSTS.filter((p) => p.status === 'published').length + TAGS_USED.length + PLACE_PAGES.length + 9 + RECORRIDOS.length + 1 + (1 + WALKS.length) + ESCAPADAS.length + PLAN_PAGES.length + HOY_PAGES.length + 3 + 2); // 1 + WALKS: /en/walks y cada recorrido en inglés; +2: /juegos y /juegos/famoso-por-barrio (lanzados el 08/12/2026)
+    expect(xml.match(/<url>/g)).toHaveLength(8 + POSTS.filter((p) => p.status === 'published').length + TAGS_USED.length + PLACE_PAGES.length + 9 + RECORRIDOS.length + 1 + (1 + WALKS.length) + ESCAPADAS.length + PLAN_PAGES.length + HOY_PAGES.length + 3 + 3); // 1 + WALKS: /en/walks y cada recorrido en inglés; +3: /juegos y /juegos/famoso-por-barrio (08/12/2026) y /juegos/desafio (09/12/2026)
   });
 
   it('llms.txt enumera las ideas con enlace', () => {

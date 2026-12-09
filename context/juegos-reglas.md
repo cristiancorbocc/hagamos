@@ -73,6 +73,28 @@ juega cientos de partidas con tiempos realistas y ajusta las estimaciones.
 
 ---
 
+### A.5 Prueba real cronometrada con dos mesas (aprobada por el dueño el 09/12/2026; JUE-06)
+
+Dos partidas reales con familia o amigos, en una sola pantalla: **2×3** (2 equipos, 3 preguntas por equipo) y
+**3×3**, las dos a 60 s. Desde el 09/12 la partida anota sola cuándo arranca cada ronda y cuándo termina: la pantalla
+final dice "Duró N minutos. Por ronda: …" y el evento `fin` manda `minutos`. Alcanza con una captura del final.
+
+| Mesa | Personas | Estimado (`duracionEstimada`) | Real | Por ronda (1 a 6) | Diferencia |
+|---|---|---|---|---|---|
+| 2×3 a 60 s | | 42 min | | | |
+| 3×3 a 60 s | | 53 min | | | |
+
+Si la diferencia pasa del 15 %, se recalibra la fórmula con test (`famosoPorBarrio.exhaustivo.test.ts`).
+
+### A.6 Desafío del día (`/juegos/desafio`, segundo formato, 09/12/2026)
+
+De a uno, 5 preguntas iguales para todos según la fecha de Buenos Aires (cambian a las 0 h). Un famoso por pregunta,
+en una rotación fija de 5 por día: con 146 famosos no se repite ninguno en 29 días. Con barrio: ¿en qué barrio?; sin
+barrio: ¿en qué década nació? o ¿quién es? (disciplina y año). Racha diaria con 1 día de gracia por semana, guardada
+en el navegador. El resultado se comparte sin las respuestas y el final lleva a "Hoy en <barrio>" (un barrio con
+página propia, el de un famoso del día si hay). Sin sonido ni música. Código: `src/juegos/desafio.ts` y
+`src/pages/DesafioPage.tsx`; su trozo pesa 8 kB o menos (`check-size.mjs`).
+
 ## Versión escondida de Famoso por barrio (programada el 08/12/2026)
 
 Pedido del dueño (08/12): "desarrollá el juego en una pestaña Juegos con una sola opción, escondida hasta que lo

@@ -2,22 +2,22 @@ import "./JuegosPage.css";
 import { PageHeading } from "../components/PageHeading";
 import { Breadcrumbs } from "../components/Breadcrumbs";
 import { Link } from "../router";
-import { FAMOSO_PATH, FAMOSO_VIDEO } from "../juegos/famosoPorBarrio";
+import { DESAFIO_PATH, FAMOSO_PATH, FAMOSO_VIDEO } from "../juegos/famosoPorBarrio";
 import { FAMOSOS } from "../juegos/famosos";
 import { JUEGOS_FAQ } from "../juegos/faq";
 
-/** /juegos: sección de juegos para jugar en grupo (lanzada el 08/12/2026). */
+/** /juegos: sección de juegos porteños (lanzada el 08/12/2026; Desafío del día desde el 09/12/2026). */
 export function JuegosPage() {
   return (
     <>
       <Breadcrumbs trail={[["Juegos", "/juegos"]]} />
       <div className="juego">
-        <p className="eyebrow">Para jugar en grupo, gratis</p>
+        <p className="eyebrow">Gratis y sin registrarse</p>
         <PageHeading title="Juegos porteños" />
         <p className="lead lead--small">
-          Juegos de cultura porteña para jugar con amigos o en familia, en una
-          sola pantalla que ve toda la mesa. Gratis, sin registrarse y con los
-          celulares guardados.
+          Juegos de cultura porteña: Famoso por barrio, para jugar con amigos o
+          en familia en una sola pantalla que ve toda la mesa, y el Desafío del
+          día, para jugar de a uno en 2 minutos.
         </p>
         <ul className="juegos-lista">
           <li>
@@ -50,19 +50,21 @@ export function JuegosPage() {
             </Link>
           </li>
           <li>
-            <div
-              className="juegos-tarjeta juegos-tarjeta--pronto"
-              aria-label="Próximamente: un juego nuevo"
-            >
+            {/* Segundo formato (dueño, 09/12/2026: «Sí»). */}
+            <Link to={DESAFIO_PATH} className="juegos-tarjeta">
               <span className="juegos-tarjeta-cuerpo">
-                <span className="juegos-pronto">Próximamente</span>
-                <span className="juegos-tarjeta-titulo">Un juego nuevo</span>
+                <span className="juegos-pronto juegos-beta">Nuevo</span>
+                <span className="juegos-tarjeta-titulo">Desafío del día</span>
                 <span>
-                  Estamos armando el segundo juego porteño. También gratis y sin
-                  registrarse.
+                  5 preguntas de famosos porteños, las mismas para todos y nuevas
+                  cada día. ¿Cuántas acertás?
                 </span>
+                <span className="juego-nota">
+                  De a uno · 2 minutos · con racha diaria
+                </span>
+                <span className="juegos-tarjeta-cta">Jugar el desafío</span>
               </span>
-            </div>
+            </Link>
           </li>
         </ul>
         <h2 className="section-title">Preguntas frecuentes</h2>

@@ -21,6 +21,7 @@ import {
   avanzar,
   barrioTexto,
   correcciones,
+  duracionReal,
   duracionEstimada,
   famoso,
   fuenteTexto,
@@ -65,7 +66,15 @@ interface Resolucion {
 
 const color = (id: ColorId) => COLORES.find((c) => c.id === id) ?? COLORES[0];
 const track = (label: string, p?: Partida) =>
-  trackEvent('juego', { item_id: 'famoso-por-barrio', label, equipos: p?.config.equipos.length, preguntas: p?.config.preguntas, tiempo: p?.config.tiempo });
+  trackEvent('juego', {
+    item_id: 'famoso-por-barrio',
+    label,
+    equipos: p?.config.equipos.length,
+    preguntas: p?.config.preguntas,
+    tiempo: p?.config.tiempo,
+    // Al final, cuánto duró de verdad (para comparar con duracionEstimada; JUE-03 y JUE-06).
+    minutos: label === 'fin' && p ? duracionReal(p)?.total : undefined,
+  });
 
 // ───────────────────────── Piezas chicas ─────────────────────────
 
@@ -1226,6 +1235,7 @@ function Final({ p, onOtra, onNueva }: { p: Partida; onOtra: () => void; onNueva
   const t = puntajes(p);
   const orden = p.config.equipos.map((_, k) => k).sort((a, b) => t[b]! - t[a]!);
   const gan = primeros(p);
+  const d = duracionReal(p);
   const [ver, setVer] = useState(false);
   return (
     <div className="juego-pantalla">
@@ -1241,6 +1251,11 @@ function Final({ p, onOtra, onNueva }: { p: Partida; onOtra: () => void; onNueva
       <p className="juego-nota">
         {p.historial.filter((j) => j.tipo === 'juego').length} jugadas · {correcciones(p)} correcciones a la vista de todos.
       </p>
+      {d && (
+        <p className="juego-nota juego-duracion-real">
+          Duró {d.total} {d.total === 1 ? 'minuto' : 'minutos'}. Por ronda: {d.rondas.slice(0, -1).join(', ')} y {d.rondas.at(-1)}.
+        </p>
+      )}
       <div className="juego-acciones">
         <button type="button" className="btn btn--primary" onClick={onOtra}>
           Jugar otra vez (mismos equipos)

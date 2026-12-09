@@ -65,6 +65,21 @@ veces la misma pieza, y que el motor de formatos deje de archivar a ciegas. Deta
   "sin-vueltas" con 1 sola pieza con datos. Queda pendiente lo de fondo de LOOP-01: pruebas acumulativas, vistas como
   percentil por red y los scores 3 y 2 de los fijos como "sin dato".
 
+## Juegos: Desafío del día y duración real de las partidas (09/12/2026, dueño)
+
+El dueño aprobó «Sí» el Desafío del día como segundo formato y la prueba real con dos mesas (auditoría P2-1, P0-8).
+
+- **Desafío del día** (`/juegos/desafio`): 5 preguntas iguales para todos según la fecha de Buenos Aires, de a uno y
+  en 2 minutos. Rotación fija de 5 famosos por día (orden por hash del id): con 146, ninguno se repite en 29 días;
+  si la lista baja de 145, un test avisa. Racha en el navegador con 1 día de gracia por semana; sin cuentas.
+- **Compartir sin spoilers:** cuadros 🟧/⬜, aciertos y racha, con `utm_source=juego&utm_campaign=desafio-del-dia`.
+  El final lleva a "Hoy en <barrio>": la página del barrio de un famoso del día o, si ninguno tiene, una sorteada.
+- **Peso:** el trozo del Desafío tiene límite propio de 8 kB en `check-size.mjs` (hoy 4,5 kB). La entrada sigue en
+  149,7 de 150 kB: lo próximo que sume a la primera visita tiene que restar en otro lado.
+- **Prueba con dos mesas:** la partida en grupo anota cuándo arranca cada ronda y cuándo termina, y lo muestra al
+  final ("Duró N minutos. Por ronda: …"); el evento `fin` suma `minutos`. Juega el dueño con familia o amigos
+  (2×3 y 3×3) y los números van a `context/juegos-reglas.md` §A.5.
+
 ## Auditoría total: decisiones del dueño, 2.ª tanda (09/12/2026)
 
 Respuestas del dueño a las 11 definiciones pendientes (informe `docs/AUDITORIA_TOTAL_2026-12.md`, privado):

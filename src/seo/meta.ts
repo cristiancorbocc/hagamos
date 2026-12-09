@@ -16,6 +16,7 @@ import { EQUIPOS_FAQ, EQUIPOS_PATH, IDEAS_EQUIPOS } from '../ideas/equipos';
 import { JUEGOS_FAQ } from '../juegos/faq';
 import { FAMOSOS as FAMOSOS_JUEGO } from '../juegos/famosos';
 import { FAMOSO_VIDEO } from '../juegos/famosoPorBarrio';
+import { DESAFIO_FAQ, DESAFIO_PATH } from '../juegos/desafio';
 import { FINDE_OG_PATH } from '../events/findeOg';
 import { FECHAS, MINIMO_ACTIVIDADES, estadoFecha, fechaChip, fechaLanding, fechasCercanas, fechasQueSiguen } from '../events/fechas';
 import { LANDINGS, datedLanding, weekendLabel, type Landing } from '../events/landings';
@@ -987,8 +988,8 @@ export function seoPages(
     {
       path: '/juegos',
       file: 'juegos.html',
-      title: seoTitle('Juegos porteños para jugar en grupo, gratis', SITE_NAME),
-      description: `Juegos porteños para jugar en grupo en una sola pantalla. Famoso por barrio: ${FAMOSOS_JUEGO.length} famosos de la Ciudad. Gratis y sin registrarse.`,
+      title: seoTitle('Juegos porteños gratis: en grupo o de a uno', SITE_NAME),
+      description: `Juegos porteños gratis y sin registrarse: Famoso por barrio, para jugar en grupo con ${FAMOSOS_JUEGO.length} famosos de la Ciudad, y el Desafío del día.`,
       type: 'website',
       jsonLd: [
         {
@@ -997,7 +998,10 @@ export function seoPages(
           name: 'Juegos porteños',
           url: absoluteUrl('/juegos'),
           inLanguage: 'es-AR',
-          hasPart: [{ '@type': 'WebPage', name: 'Famoso por barrio', url: absoluteUrl('/juegos/famoso-por-barrio') }],
+          hasPart: [
+            { '@type': 'WebPage', name: 'Famoso por barrio', url: absoluteUrl('/juegos/famoso-por-barrio') },
+            { '@type': 'WebPage', name: 'Desafío del día', url: absoluteUrl(DESAFIO_PATH) },
+          ],
         },
         faqLd(JUEGOS_FAQ.map((f) => ({ question: f.q, answer: f.a }))),
         crumbsLd([['Juegos', '/juegos']]),
@@ -1023,6 +1027,19 @@ export function seoPages(
           inLanguage: 'es-AR',
         },
         crumbsLd([['Juegos', '/juegos'], ['Famoso por barrio', '/juegos/famoso-por-barrio']]),
+      ],
+      listed: true,
+    },
+    // Desafío del día: segundo formato de juego, aprobado por el dueño el 09/12/2026 (auditoría total P2-1).
+    {
+      path: DESAFIO_PATH,
+      file: 'juegos/desafio.html',
+      title: seoTitle('Desafío del día: famosos porteños', SITE_NAME),
+      description: 'Cinco preguntas sobre famosos nacidos en Buenos Aires, las mismas para todos y nuevas cada día. Se juega de a uno en 2 minutos, gratis y sin registrarse.',
+      type: 'website',
+      jsonLd: [
+        crumbsLd([['Juegos', '/juegos'], ['Desafío del día', DESAFIO_PATH]]),
+        faqLd(DESAFIO_FAQ.map((f) => ({ question: f.q, answer: f.a }))),
       ],
       listed: true,
     },

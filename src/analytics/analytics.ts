@@ -171,6 +171,8 @@ export type EventName =
   | 'install_app' // agregó el acceso directo a la pantalla de inicio
   | 'contact_click' // tocó un link de contacto
   | 'juego' // juegos en grupo (item_id = juego; label = inicio, ronda_N o fin; equipos, preguntas, tiempo; nunca nombres de equipo)
+  | 'desafio_inicio' // empezó el Desafío del día (item_id = desafio-del-dia; fecha)
+  | 'desafio_fin' // terminó el Desafío del día (fecha, aciertos de 0 a 5, segundos, racha; nunca las respuestas)
   | 'quiz' // usó el test “¿Qué plan va con vos?” (label = respuesta o resultado; nunca datos personales)
   | 'weather_pick' // usó el bloque del clima de la portada (label = tipo de día; type = chip, place o guide)
   | 'explore' // tocó una tarjeta de “Explorá Buenos Aires” (item_id = mapa, recorridos, escapadas, test, mes, en-casa o equipos; label = dónde estaba)

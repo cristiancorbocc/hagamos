@@ -27,4 +27,18 @@ for (const [kind, kb] of Object.entries(sizes)) {
   failed ||= over;
   console.log(`${over ? 'EXCEDIDO' : 'ok'} ${kind}: ${kb.toFixed(1)} kB (límite ${BUDGET_KB[kind]} kB)`);
 }
+// Trozos diferidos con límite propio: el Desafío del día, 8 kB o menos (auditoría total P2-1, 09/12/2026).
+const TROZOS_KB = { DesafioPage: 8 };
+for (const [nombre, limite] of Object.entries(TROZOS_KB)) {
+  const f = readdirSync(join(dist, 'assets')).find((x) => x.startsWith(`${nombre}-`) && x.endsWith('.js'));
+  if (!f) {
+    console.log(`FALTA el trozo ${nombre} en dist/assets (¿cambió de nombre? actualizá TROZOS_KB)`);
+    failed = true;
+    continue;
+  }
+  const kb = gz(join(dist, 'assets', f));
+  const over = kb > limite;
+  failed ||= over;
+  console.log(`${over ? 'EXCEDIDO' : 'ok'} trozo ${nombre}: ${kb.toFixed(1)} kB (límite ${limite} kB)`);
+}
 if (failed) process.exit(1);

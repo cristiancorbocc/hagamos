@@ -10,6 +10,7 @@ import {
   armarPlan,
   avanzar,
   cadenasPorEquipo,
+  duracionReal,
   duracionEstimada,
   famoso,
   ganadorDesempate,
@@ -244,5 +245,25 @@ describe('historial y partida', () => {
     expect(new Set(vistos).size).toBe(vistos.length);
     expect(leerVistos(JSON.stringify(['charly-garcia', 'no-existe', 3]))).toEqual(['charly-garcia']);
     expect(leerVistos('{roto')).toEqual([]);
+  });
+});
+
+describe('duración real (prueba cronometrada con dos mesas, JUE-06)', () => {
+  it('anota cuándo arranca cada ronda y cuándo termina; el final muestra los minutos', () => {
+    let p = nuevaPartida(config(2, 3), 0);
+    expect(duracionReal(p)).toBeNull();
+    let t = 0;
+    while (p.fase.tipo !== 'fin') {
+      t += 60_000;
+      p = avanzar(p, t);
+    }
+    const d = duracionReal(p)!;
+    expect(d.rondas).toHaveLength(6);
+    expect(d.rondas.every((m) => m >= 1)).toBe(true);
+    expect(d.rondas.reduce((a, b) => a + b, 0)).toBe(d.total);
+    // Sobrevive a guardarse en el navegador (las claves vuelven como texto).
+    expect(duracionReal(JSON.parse(JSON.stringify(p)))).toEqual(d);
+    // Una partida guardada antes de esto, o a medias, no muestra duración.
+    expect(duracionReal({ tiempos: { rondas: { 1: 0 }, fin: 60_000 } })).toBeNull();
   });
 });

@@ -20,6 +20,9 @@ Código: src/analytics/analytics.ts (`trackEvent` y los atributos `data-ev` en l
 | `install_app` | instaló la app | | |
 | `contact_click` | "Sumá tu evento" | label | |
 | `quiz` | Test "¿Qué plan va con vos?" | content_type (answer, place, next), label (pregunta:respuesta o resultado) | |
+| `juego` | Juegos: Famoso por barrio (inicio, ronda_N, fin, video) y el link "Hoy en <barrio>" del Desafío del día | item_id (famoso-por-barrio o desafio-del-dia), label, equipos, preguntas, tiempo; al final, `minutos` reales (09/12/2026) | |
+| `desafio_inicio` | Empezó el Desafío del día (09/12/2026) | item_id (desafio-del-dia), fecha | |
+| `desafio_fin` | Terminó el Desafío del día | item_id, fecha, aciertos (0 a 5), segundos, racha; nunca las respuestas. Compartir va como `share` con label desafio_whatsapp, desafio_compartir o desafio_copiar | |
 | `weather_pick` | Bloque "El plan según el clima" de la portada | content_type (chip, place, guide), item_id (lugar), label (calor, lluvia, lindo, frio) | |
 | `explore` | Tarjetas "Explorá Buenos Aires" (portada, Planes, Agenda, Lugares) | item_id (mapa, recorridos, test, mes), label (portada, planes, agenda, lugares) | |
 | `select_content` | Abrió una ficha desde una tarjeta (agenda, lugares, destacado, últimos días, empieza pronto; 07/12/2026) | content_type (event/place), item_id, label (tarjeta, destacado, ultimos_dias, empieza_pronto) | |

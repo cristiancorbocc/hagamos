@@ -11,6 +11,8 @@ import { FAMOSOS, type Famoso, type Vinculo } from './famosos';
 
 export const JUEGOS_PATH = '/juegos';
 export const FAMOSO_PATH = '/juegos/famoso-por-barrio';
+/** Desafío del día (src/juegos/desafio.ts); vive acá para que /juegos lo enlace sin bajar el desafío. */
+export const DESAFIO_PATH = '/juegos/desafio';
 export const STORAGE_KEY = 'hagamos:juego:famoso';
 /** Video introductorio (dueño, 08/12/2026: aparece al entrar al juego). 1280×720, ~6 MB, subtítulos en la imagen. */
 export const FAMOSO_VIDEO = {
@@ -506,6 +508,8 @@ export interface Partida {
   cortes: number;
   creada: number;
   actualizada: number;
+  /** Cuándo arrancó cada ronda y cuándo terminó la partida (ms): la duración real (prueba cronometrada, JUE-06). */
+  tiempos?: { rondas: Record<number, number>; fin?: number };
 }
 
 export function nuevaPartida(config: Config, ahora = Date.now(), vistos: readonly string[] = []): Partida {
@@ -588,9 +592,24 @@ export function siguiente(p: Partida): Fase {
   }
 }
 
-export function avanzar(p: Partida): Partida {
+export function avanzar(p: Partida, ahora = Date.now()): Partida {
   const fase = siguiente(p);
-  return { ...p, fase, enCurso: fase.tipo === 'pregunta', actualizada: Date.now() };
+  const rondas = { ...p.tiempos?.rondas };
+  if (fase.tipo === 'intro' && rondas[fase.ronda] === undefined) rondas[fase.ronda] = ahora;
+  const fin = fase.tipo === 'fin' ? ahora : p.tiempos?.fin;
+  const tiempos = fin === undefined ? { rondas } : { rondas, fin };
+  return { ...p, fase, enCurso: fase.tipo === 'pregunta', actualizada: ahora, tiempos };
+}
+
+/** Minutos reales de la partida y de cada ronda (null si le faltan tiempos, como una partida guardada antes). */
+export function duracionReal(p: Pick<Partida, 'tiempos'>): { total: number; rondas: number[] } | null {
+  const t = p.tiempos;
+  if (t?.fin === undefined) return null;
+  const inicios = RONDAS.map((_, k) => t.rondas[k + 1]);
+  if (inicios.some((x) => x === undefined)) return null;
+  const marcas = [...(inicios as number[]), t.fin];
+  const min = (ms: number) => Math.max(0, Math.round(ms / 60_000));
+  return { total: min(t.fin - marcas[0]!), rondas: marcas.slice(0, -1).map((x, k) => min(marcas[k + 1]! - x)) };
 }
 
 /** Al volver a una partida: si se cortó con una pregunta en pantalla, se anula y se sortea otra para el mismo equipo. */

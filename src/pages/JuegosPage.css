@@ -562,3 +562,78 @@ a.juegos-tarjeta:focus-visible .juegos-tarjeta-cta {
   color: var(--accent-strong);
   border-color: currentColor;
 }
+
+/* Desafío del día (/juegos/desafio, 09/12/2026) */
+.desafio-avance {
+  display: grid;
+  grid-template-columns: repeat(5, 1fr);
+  gap: var(--s1);
+  list-style: none;
+  padding: 0;
+  margin: var(--s2) 0 var(--s4);
+}
+.desafio-avance li {
+  height: 6px;
+  border-radius: 999px;
+  background: var(--border);
+}
+.desafio-avance .desafio-avance-hecho {
+  background: var(--brand);
+}
+.desafio-avance .desafio-avance-ahora {
+  background: var(--brand-tint);
+}
+.desafio-pistas {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--s2);
+  list-style: none;
+  padding: 0;
+  margin: 0 0 var(--s3);
+}
+.desafio-pistas li {
+  padding: var(--s1) var(--s3);
+  border-radius: 999px;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  font-size: 0.9375rem;
+}
+.desafio .btn[aria-disabled='true'] {
+  cursor: default;
+}
+.desafio .juego-opcion.desafio-ok {
+  opacity: 1;
+  background: var(--success);
+  border-color: var(--success);
+  color: var(--paper);
+}
+.desafio .juego-opcion.desafio-mal {
+  text-decoration: line-through;
+}
+.desafio-cuadros {
+  font-size: 1.75rem;
+  letter-spacing: 0.15em;
+  margin: 0 0 var(--s3);
+}
+.desafio-reglas {
+  padding-left: var(--s5);
+}
+.desafio-reglas li {
+  margin: var(--s2) 0;
+}
+.desafio-barrio,
+.desafio-grupo {
+  margin-top: var(--s6);
+}
+.desafio-repaso {
+  margin-top: var(--s5);
+}
+.desafio-repaso summary {
+  min-height: 44px;
+  padding: var(--s2) 0;
+  cursor: pointer;
+  font-weight: 700;
+}
+.desafio .juego-grande {
+  margin-bottom: var(--s5);
+}
