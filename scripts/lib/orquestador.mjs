@@ -28,6 +28,7 @@ export const SENALES = [
   { id: 'seo', area: 'SEO/GEO', nombre: 'Analista SEO/GEO (10:00)', rutas: [], bitacora: 'content/seo/prioridades.md', horas: 30, arregla: 'analista-seo-geo' },
   { id: 'analytics', area: 'Medición', nombre: 'Reporte de GA4 y Search Console (04:30)', rutas: ['content/analytics/latest.json'], horas: 30, arregla: 'workflow analytics-diario.yml (secretos GA_*)' },
   { id: 'redes-datos', area: 'Redes', nombre: 'Informe de datos de redes (06:00)', rutas: ['content/social/datos/informe.md'], horas: 30, arregla: 'social-media-manager → redes-datos' },
+  { id: 'pinterest', area: 'Redes', nombre: 'Robot de Pinterest (5 pines por día, 10:27 a 20:27)', rutas: ['content/social/pinterest-historial.json'], horas: 30, arregla: 'social-media-manager (scripts/social/pinterest.mjs; credenciales: docs/REDES_CONEXION.md § Pinterest)' },
   { id: 'redes-cola', area: 'Redes', nombre: 'Rutina de redes (cola del día siguiente)', rutas: ['content/social/cola'], horas: 30, arregla: 'social-media-manager' },
 ];
 

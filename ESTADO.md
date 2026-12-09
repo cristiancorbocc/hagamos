@@ -86,7 +86,7 @@ Horas de Buenos Aires (UTC−3).
 - 👤 Dueño (voz propia): Chatterbox anda en español (clona desde ~9 s) pero tarda ~25 veces el audio: habría que
   generar la voz la noche anterior. Falta que el dueño escuche `reports/chatterbox/` (no se sube) y, si gusta, grabe.
 - Pinterest (09/12): conectado en modo prueba (`PINTEREST_SANDBOX=true`) con estrategia propia
-  (`docs/PINTEREST_ESTRATEGIA.md`, 5 pines por día); pedido de **acceso estándar enviado**. Al aprobarse: reconectar
+  (`docs/PINTEREST_ESTRATEGIA.md`, 5 pines por día, look de la marca, señal `pinterest` en el parte); pedido de **acceso estándar enviado**. Al aprobarse: reconectar
   con `PINTEREST_SANDBOX=false`, borrar la variable y rotar el secreto de la App (se vio en pantalla).
 - 👤 Dueño (comentarios): permisos para responder: `pages_manage_engagement` en Facebook, re-correr
   `youtube-auth.mjs` (el token actual no lee comentarios) y `threads_read_replies` + `threads_manage_replies` en Threads

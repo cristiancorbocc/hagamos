@@ -394,3 +394,10 @@ ofrece y `validate.mjs` frena la pieza que las usa como fuente o las nombra (`so
   - Freno: un video fuera de 3 a 90 s.
 - Tabla completa: `docs/REDES_BUENAS_PRACTICAS.md`.
 
+## 27. Pinterest: estrategia propia con el look de la marca (09/12/2026, dueño)
+
+- Dueño: "No quiero que sea un copy and paste como en las otras redes… aumentando el tráfico a la web" y "tiene que
+  tener el mismo look and feel de las otras redes sociales, alineado al brand book".
+- Pinterest es un buscador para planificar: 5 pines por día que no copian la cola (del día adaptado, lista, lugar,
+  guía de temporada, escapada), cada uno con link a su página y UTM `pinterest`. Diseño con las mismas piezas que las
+  placas (`render.mjs`). Todo el detalle, la operación y los errores conocidos: `docs/PINTEREST_ESTRATEGIA.md`.

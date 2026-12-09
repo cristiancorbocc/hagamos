@@ -31,7 +31,7 @@ quedó bien y empujás la mejora**. Si un responsable falla dos veces o no exist
 | Salud y seguridad | `guardian-sitio` + robot `guardian.yml` (06:00) | Cero links/imágenes rotas, cero "app", títulos enteros, seguridad |
 | UX/UI | `guardian-ux` + `qa:visual`/`qa:flujos` | Celular primero, claro y oscuro, flujos sin trabas, accesible, rápido |
 | SEO/GEO/AEO | `analista-seo-geo` | Más tráfico de Google, Bing y las IAs; prioridades con datos |
-| Redes (5) | `social-media-manager` (jefe de `redes-*`) | los turnos del día a horario (6 desde el 10/12/2026) en IG, FB, TikTok, YouTube y Threads; cola 24 h; armonía de feed; sello humano |
+| Redes (6) | `social-media-manager` (jefe de `redes-*`) | los turnos del día a horario (6 desde el 10/12/2026) en IG, FB, TikTok, YouTube y Threads; cola 24 h; armonía de feed; sello humano. Pinterest sale solo (5 pines por día, señal `pinterest` del parte; si está en rojo: credenciales o token, `docs/PINTEREST_ESTRATEGIA.md` § Operación) |
 | Medición | robot `analytics-diario.yml` + vos | GA4 limpio (solo personas), Search Console, tráfico por fuente |
 
 Despachás con la herramienta **Agent** (`subagent_type` = el nombre del agente), con un brief corto: **qué está mal,

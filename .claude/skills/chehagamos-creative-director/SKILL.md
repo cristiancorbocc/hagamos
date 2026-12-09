@@ -14,6 +14,10 @@ Manda `docs/PLAN_VISTAS_REDES.md` y su resumen en `.claude/agents/social-media-m
 momento, 15 a 25 s, barrio concreto, una sola acción al cierre, más carruseles en TikTok e Instagram y el reel de
 exploración como reel de prueba.
 
+Pinterest no entra en tu grilla: `pinterest.mjs` arma solo sus 5 pines diarios con estrategia propia (dueño 09/12:
+"no quiero que sea un copy and paste"), tomando el tema de la cola de hoy y pasándolo a algo que perdura. Si querés
+empujar un tema o una temporada, se edita `content/social/pinterest-temporadas.json` (`docs/PINTEREST_ESTRATEGIA.md`).
+
 ## Orden de cada mañana
 1. `node scripts/social/analyze-learnings.mjs` y **leé `content/social/datos/LEARNINGS.md`**: qué formato, tipo de
    gancho, barrio, duración y horario rinden más (índice = guardados ×3 + compartidos ×4 + comentarios ×2 + retención).

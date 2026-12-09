@@ -79,6 +79,7 @@ número 1 del mundo para Buenos Aires (best-in-class). HAGAMOS es nombre de trab
 | `scripts/qa-visual.mjs` | Capturas celular/compu, claro/oscuro, axe |
 | `scripts/qa-flujos.mjs` | Recorridos de UX en el celular (volver con filtros, sin pantallas vacías, barra fija, táctiles) |
 | `scripts/social/publish.mjs` | Publica la cola en IG, FB, TikTok, YouTube y Threads (horarios fijos: 6 por día desde el 10/12/2026) |
+| `scripts/social/pinterest.mjs`, `pinterest-auth.mjs` | Pinterest con estrategia propia (5 pines por día, no copia la cola; `dry-run`) y conexión OAuth (`--demo` graba la demo en el navegador) |
 | `scripts/social/threads.mjs` | Threads texto primero: copy ≤480, regla de 4 h, sin repetir, `dry-run` con el payload |
 | `scripts/social/video.mjs`, `render.mjs`, `sheet.mjs` | Video (ffmpeg/Remotion), placas y hoja de cuadros |
 | `scripts/social/validate.mjs`, `variedad.mjs`, `calidad.mjs` | Controles de cada publicación |

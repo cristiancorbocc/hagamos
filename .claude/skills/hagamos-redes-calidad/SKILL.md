@@ -17,9 +17,10 @@ Leé `docs/REDES_PLAYBOOK.md`, `docs/EQUIPO_REDES.md` y `.claude/agents/social-m
   de su turno (hora de Buenos Aires); si no, `validate.mjs` frena la cola y `publish.mjs` no la publica en ninguna red.
 - **Threads (5.ª, desde 06/12/2026)**: texto primero con link al plan (`threads.mjs`, ≤480). No sale si un evento
   nombrado empieza en menos de 4 h (hora de Buenos Aires) o si la misma URL salió en 7 días. Prueba: `threads.mjs dry-run`.
-- **Pinterest (6.ª, desde 07/12/2026)**: `pinterest.mjs`, 4 pines 2:3 por día de lugares (foto real en alta, nunca
-  estirada) y guías; tableros por tema, UTM `pinterest`, sin repetir link en 60 días. Prueba: `pinterest.mjs dry-run`
-  y mirar los JPG antes de dar algo por bueno.
+- **Pinterest (6.ª, desde 07/12/2026; estrategia propia 09/12)**: `pinterest.mjs` NO copia la cola: 5 pines 2:3 por
+  día (del día adaptado sin "hoy", lista, lugar en 2 diseños, guía de temporada, escapada) con el look de las placas
+  (logo oficial, barrita, pastillas, paleta, Archivo), foto real en alta nunca estirada, bajadas completas o nada,
+  mismo link cada ≥21 días. Prueba: `pinterest.mjs dry-run` y mirar los JPG. Detalle: `docs/PINTEREST_ESTRATEGIA.md`.
 - **Reels de prueba (07/12/2026)**: 1 por día, el de exploración sin fecha (`reels-prueba.mjs`); no van a historias.
 - **X (descartada el 07/12/2026; el robot queda apagado)**: mismo motor que Threads (`x.mjs`, ≤270). Por defecto
   SIN link ni dominio en el texto ("link del perfil": el post con URL cuesta 13 veces más) y tope `X_TOPE_USD`.

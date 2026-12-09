@@ -77,6 +77,7 @@ Tres áreas, un responsable por tarea. Si dos agentes podrían hacer lo mismo, m
 | | `redes-diseno` | Dentro del SMM | Cuadro fijo (placas) | Ritmo y audio |
 | | `redes-edicion` | Dentro del SMM | Versión animada, ritmo, audio | Textos |
 | | `redes-empaquetado` | Dentro del SMM | Feedback diario y empaquetado de las 4 redes, más el texto de Threads (`threads.*`, opcional) | Producción y diseño |
+| | Robot de Pinterest (`pinterest.mjs`, paso de `redes.yml`) | Actions, 5 por día 10:27–20:27 | Pines propios de Pinterest (no copia la cola; `docs/PINTEREST_ESTRATEGIA.md`); señal `pinterest` en el parte del orquestador | La cola de las otras redes |
 | **Producto (web)** | Rutina "mejora diaria" | Nube, 09:00 | Lugares, fotos, UX, blog, código nuevo | Agenda y redes |
 | | `curador-agenda` | Nube, 08:00 | `content/curated-events.json` (agenda investigada) | Código |
 | | `curador-escapadas` | Nube, 12:00 | `src/escapadas/escapadas.ts` (sección Escapadas) | El resto del código |

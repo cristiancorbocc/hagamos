@@ -58,6 +58,10 @@ contestó las 8 "decisiones que chocan con la meta" y pidió arrancar por lo urg
   barrio con 3 fotos reales, lugar en 2 diseños, guía con prioridad de temporada ~60 días antes, escapada), mismo link
   cada ≥21 días, mismo diseño cada ≥60. Detalle e investigación: `docs/PINTEREST_ESTRATEGIA.md`.
 - El perfil (pinterest.com/chehagamos) se suma al pie del sitio y al `sameAs` del JSON-LD.
+- Mismo look de marca (09/12, dueño: "tiene que tener el mismo look and feel de las otras redes sociales, alineado al
+  brand book"): los pines usan las piezas de `render.mjs` (logo oficial, barrita, pastillas, paleta, Archivo).
+- Acceso estándar pedido el 09/12 con un video de la demo grabado solo en el navegador; uso declarado: publicar Pines
+  en la cuenta propia, público: la propia empresa. Al aprobarse se reconecta en producción y se rota el secreto.
 
 ## Sin hora de inicio, el plan sale igual (09/12/2026, dueño)
 

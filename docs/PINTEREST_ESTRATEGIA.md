@@ -81,8 +81,34 @@ uno por temporada activa.
 - Cada mes: qué tipo y qué tablero dan más clics salientes. El que gana sube en el orden del día y el que no
   levanta en 90 días se cambia. Una línea con fecha en este archivo.
 
+## Operación
+
+| Qué | Dónde |
+|---|---|
+| Robot (elige, dibuja y publica 1 pin si toca) | `scripts/social/pinterest.mjs run`, paso "Pinterest" de `.github/workflows/redes.yml` |
+| Probar sin publicar | `node scripts/social/pinterest.mjs dry-run --n 5 --salida <carpeta>` (JPG + textos; mirar los JPG) |
+| Conectar la cuenta (una vez, el dueño) | `node scripts/social/pinterest-auth.mjs` (secreto oculto, refresh token al portapapeles) |
+| Video para el acceso estándar | `pinterest-auth.mjs --demo`: todo en el navegador (página propia → permiso → API en vivo) |
+| Historial (qué salió, para no repetir) | `content/social/pinterest-historial.json` (120 días) |
+| Temporadas | `content/social/pinterest-temporadas.json` |
+| Tests | `src/social/pinterest.test.ts` |
+| Control diario | señal `pinterest` del parte del orquestador (`scripts/lib/orquestador.mjs`): rojo si en 30 h no salió ningún pin |
+| Credenciales | GitHub Secrets `PINTEREST_APP_ID`, `PINTEREST_APP_SECRET`, `PINTEREST_REFRESH_TOKEN` (el robot lo rota solo); variables `PINTEREST_SANDBOX` y `PINTEREST_POR_DIA` (opcional) |
+| Perfil | https://www.pinterest.com/chehagamos/ (en el pie del sitio y en el `sameAs` del JSON-LD) |
+
+**Errores conocidos (09/12/2026)**
+- **401 en el entorno de prueba:** con acceso de prueba el permiso se canjea y se renueva en
+  `api-sandbox.pinterest.com` (un token de producción da 401 ahí). Lo resuelve `pinBase()`; al pasar a estándar hay
+  que reconectar con `PINTEREST_SANDBOX=false` para tener un token de producción.
+- **Secreto mal pegado:** algunas terminales agregan marcas invisibles al pegar; `pinterest-auth.mjs` las limpia.
+- **Nunca grabar el escritorio entero** para un video: se vio el secreto en otra terminal. La demo se graba solo en
+  el navegador (`--demo`) y se revisa cuadro por cuadro antes de mandarla.
+
 ## Pendiente
 
-- Mientras la App esté en acceso de prueba (`PINTEREST_SANDBOX=true`), los pines quedan solo para la cuenta.
-  Para pedir el **acceso estándar** Pinterest pide un video corto del robot funcionando. Cuando lo aprueben, se
-  borra la variable y los pines salen públicos.
+- **Acceso estándar pedido el 09/12/2026** con el video de la demo (uso: publicar Pines en la cuenta propia;
+  público: la propia empresa). Pinterest no publica plazos (otros desarrolladores: 1 a 4 semanas). Mientras tanto
+  (`PINTEREST_SANDBOX=true`) los pines quedan en el entorno de prueba y solo los ve la cuenta.
+- Al aprobarse: reconectar con `PINTEREST_SANDBOX=false node scripts/social/pinterest-auth.mjs`, actualizar
+  `PINTEREST_REFRESH_TOKEN`, borrar la variable `PINTEREST_SANDBOX` y generar un secreto nuevo de la App (el actual
+  se vio en pantalla el 09/12) y actualizar `PINTEREST_APP_SECRET`.

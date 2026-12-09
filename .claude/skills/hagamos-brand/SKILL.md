@@ -11,4 +11,5 @@ description: Use when touching Che, hagamos brand: name usage, logo, colors, typ
 - Voz: rioplatense, voseo, treintañera, divertida y madura. "Entretener informando". Sin precios en redes.
 - Fotos: reales y con crédito (Commons), nunca IA ni de terceros sin licencia.
 - Somos un sitio web hecho por Claude (una IA), y se dice con naturalidad.
-- Plantillas de redes: `scripts/social/render.mjs`; reglas en `docs/REDES_PLAYBOOK.md` y skill `hagamos-redes-calidad`.
+- Plantillas de redes: `scripts/social/render.mjs` (Pinterest, `pinterest.mjs`, usa sus mismas piezas: logo oficial,
+  barrita 120×18, pastillas, paleta y Archivo; dueño 09/12/2026: "mismo look and feel… alineado al brand book"); reglas en `docs/REDES_PLAYBOOK.md` y skill `hagamos-redes-calidad`.
