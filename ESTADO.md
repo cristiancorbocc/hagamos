@@ -64,8 +64,8 @@ Horas de Buenos Aires (UTC−3).
   0,2 s de portada vieja. 10/12: primer día con 6 turnos. "Prueba de video" (solo en push) falla desde el 08/12 (RED-16).
 - Meta (dueño, 09/12): 10.000 en diciembre; desde enero, visitas reales del mes anterior + 20 %, calculada sola
   (`goal.mjs`). Con ~31 personas por día diciembre proyecta ~940: hace falta ~425 por día.
-- Gastronomía (09/12): curador gastronómico aprobado y creado (`trig_01RJgrsxNu6q9VZd7CPSvSKM`, 15:00, primera corrida
-  el 09/12); lo próximo: los 11 Icónicos de `candidatos.json`. La tarea local de Maps sigue pausada.
+- Gastronomía (09/12): el curador (`trig_01RJgrsxNu6q9VZd7CPSvSKM`, 15:00) corrió bien el 09/12 (+3 Icónicos en
+  producción, 3 re-verificados); lo próximo: los 8 Icónicos que faltan y los barrios sin nada. Maps sigue pausada.
 - Inglés para turistas (check 08/12): faltan en inglés ~237 lugares, 7 guías, escapadas, barrios y una agenda
   "What's on". JS en 150 de 150 kB: lo próximo que sume al paquete principal necesita liberar peso antes.
 - Feriados de redes: 25/12 y 1/1 ya tienen 2 reservas al aire libre; sumar más (y con `abreFeriado`) antes del 20/12.
