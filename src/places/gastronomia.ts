@@ -110,6 +110,9 @@ export const SELLOS_DE: Readonly<Record<string, readonly SelloDe[]>> = {
   miramar: [iconico, notable],
   'oviedo-restaurante': [iconico],
   pucara: [iconico],
+  tancat: [iconico],
+  'zum-edelweiss': [iconico],
+  'el-mirasol-de-boedo': [iconico],
   'spiagge-di-napoli': [iconico],
   // Bares Notables que en la guía son de otro tipo.
   'cafe-tortoni': [notable],

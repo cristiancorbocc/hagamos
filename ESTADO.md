@@ -34,7 +34,7 @@ Horas de Buenos Aires (UTC−3).
 ## Cambios recientes (lo último arriba)
 
 - **09/12 — Gastronomía** (dueño: "opciones más robustas con ciertos filtros"): "Comer y beber" con rubro, barrio,
-  sello y ocasión; sellos en tarjeta y ficha; +14 lugares (303); curador diario sin Maps: `docs/PLAN_GASTRONOMIA.md`.
+  sello y ocasión; sellos en tarjeta y ficha; +17 lugares (306; 142 de comer y beber; hoy Tancat, Zum Edelweiss y El Mirasol de Boedo, 3 re-verificados); próximo: Icónicos que faltan y barrios sin nada: `docs/PLAN_GASTRONOMIA.md`.
 - **09/12 — TikTok directo por la Accounts API** (`docs/TIKTOK_AUDITORIA.md`): la auditoría de Direct Post no
   corresponde (TikTok la rechaza para cuentas propias); el robot ya publica por la API de empresas con
   `TIKTOK_MODE=directo` + `TIKTOK_EMPRESA_*` (etiqueta de IA y aviso comercial; si falla, bandeja). **En pausa**: sin

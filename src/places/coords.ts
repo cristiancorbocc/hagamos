@@ -304,5 +304,8 @@ export const PLACE_COORDS: Readonly<Record<string, readonly [number, number]>> =
   'il-matterello': [-34.63288, -58.36233],
   'spiagge-di-napoli': [-34.62077, -58.41552],
   'pucara': [-34.62209, -58.42932],
+  'tancat': [-34.59748, -58.37610],
+  'zum-edelweiss': [-34.60344, -58.38369],
+  'el-mirasol-de-boedo': [-34.61280, -58.41760],
   'el-boliche-de-roberto': [-34.60705, -58.41861],
 };

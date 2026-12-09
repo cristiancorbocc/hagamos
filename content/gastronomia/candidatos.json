@@ -2,19 +2,6 @@
  "proceso": "docs/PLAN_GASTRONOMIA.md. Nada leído de Google Maps: fuentes abiertas, sellos con lista pública y coordenadas de OpenStreetMap. Lo publicado sale de esta lista.",
  "candidatos": [
   {
-   "id": "zum-edelweiss",
-   "nombre": "Zum Edelweiss",
-   "rubro": "restaurantes",
-   "barrio": "San Nicolás",
-   "direccion": "Libertad 431",
-   "sello": "iconico",
-   "fuentes": [
-    "https://turismo.buenosaires.gob.ar/es/otros-establecimientos/zum-edelweiss",
-    "https://turismo.buenosaires.gob.ar/es/categoria-general/restaurante-ic%C3%B3nico"
-   ],
-   "falta": "Una fuente independiente que confirme que sigue abierto (sitio o redes oficiales, o un medio con fecha); barrio y coordenadas con OpenStreetMap; foto exacta de Commons o de referencia."
-  },
-  {
    "id": "la-estancia-asador-criollo",
    "nombre": "La Estancia, Asador Criollo",
    "rubro": "parrillas",
@@ -23,31 +10,6 @@
    "sello": "iconico",
    "fuentes": [
     "https://turismo.buenosaires.gob.ar/es/otros-establecimientos/la-estancia-asador-criollo",
-    "https://turismo.buenosaires.gob.ar/es/categoria-general/restaurante-ic%C3%B3nico"
-   ],
-   "falta": "Una fuente independiente que confirme que sigue abierto (sitio o redes oficiales, o un medio con fecha); barrio y coordenadas con OpenStreetMap; foto exacta de Commons o de referencia."
-  },
-  {
-   "id": "el-mirasol-de-boedo",
-   "nombre": "El Mirasol de Boedo",
-   "rubro": "parrillas",
-   "direccion": "Av. Boedo 136",
-   "sello": "iconico",
-   "fuentes": [
-    "https://turismo.buenosaires.gob.ar/es/otros-establecimientos/el-mirasol-de-boedo",
-    "https://turismo.buenosaires.gob.ar/es/categoria-general/restaurante-ic%C3%B3nico"
-   ],
-   "falta": "Barrio según OpenStreetMap (la dirección queda en el límite). Una fuente independiente que confirme que sigue abierto (sitio o redes oficiales, o un medio con fecha); barrio y coordenadas con OpenStreetMap; foto exacta de Commons o de referencia."
-  },
-  {
-   "id": "tancat",
-   "nombre": "Tancat",
-   "rubro": "restaurantes",
-   "barrio": "Retiro",
-   "direccion": "Paraguay 645",
-   "sello": "iconico",
-   "fuentes": [
-    "https://turismo.buenosaires.gob.ar/es/gastronomico/tancat",
     "https://turismo.buenosaires.gob.ar/es/categoria-general/restaurante-ic%C3%B3nico"
    ],
    "falta": "Una fuente independiente que confirme que sigue abierto (sitio o redes oficiales, o un medio con fecha); barrio y coordenadas con OpenStreetMap; foto exacta de Commons o de referencia."

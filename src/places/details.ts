@@ -1500,6 +1500,21 @@ export const PLACE_DETAILS: Readonly<Record<string, PlaceDetail>> = {
     tip: 'El salón es chico y suele haber espera en la vereda: llegá temprano. Confirmá días y horarios en la fuente.',
     source: 'https://turismo.buenosaires.gob.ar/es/gastronomico/pucar%C3%A1',
   },
+  tancat: {
+    about: 'Es una tasca española en pleno centro, con la barra y las paredes rojas como sello, que ayudó a instalar la cultura de las tapas en Buenos Aires. La idea nació en 1968, cuando su fundador, Jorge Cavaliere, volvió inspirado de Madrid. La Ciudad la distinguió como Restaurante Icónico y una nota de abril de 2026 la sigue contando entre los clásicos.',
+    tip: 'Queda a pocas cuadras de la Plaza San Martín: sirve para picar algo antes de una función o después de caminar el centro. Confirmá días y horarios en la fuente.',
+    source: 'https://turismo.buenosaires.gob.ar/es/gastronomico/tancat',
+  },
+  'zum-edelweiss': {
+    about: 'Abrió en 1907 sobre la calle Cerrito y desde 1933 está en Libertad 431, a pasos del Teatro Colón y del Obelisco, con la boiserie y los reservados de madera de siempre. Es un bodegón de origen suizo-alemán que mezcla especialidades de Europa central con sabores criollos; la familia Masciarelli sigue al frente. La Ciudad lo distinguió como Restaurante Icónico.',
+    tip: 'Es el clásico para cenar antes o después de una función en el Colón o en los teatros de la zona. Confirmá días y horarios en la fuente.',
+    source: 'https://turismo.buenosaires.gob.ar/es/otros-establecimientos/zum-edelweiss',
+  },
+  'el-mirasol-de-boedo': {
+    about: 'El primer Mirasol abrió en 1967 en una vieja casona de Boedo y con los años se volvió un emblema de la parrilla porteña, con sucursales en otros puntos de la Ciudad. Está en Boedo 136, en el límite entre Boedo y Almagro, y la Ciudad lo distinguió como Restaurante Icónico. Se destaca por la buena carne y la atención.',
+    tip: 'Queda sobre la avenida Boedo: sirve para una parrilla de barrio y para seguir la noche por las esquinas del tango. Confirmá días y horarios en la fuente.',
+    source: 'https://turismo.buenosaires.gob.ar/es/otros-establecimientos/el-mirasol-de-boedo',
+  },
   'el-boliche-de-roberto': {
     about: 'Desde fines del siglo XIX, en la esquina de Bulnes y Presidente Perón funcionó un almacén con despacho de bebidas, al estilo de las viejas pulperías, que con los años se convirtió en bar. Conserva el mostrador de madera y los estantes con botellas antiguas, y en el frente tiene un mural del pintor Crespi con Gardel y una pareja de milongueros. Es Bar Notable de la Ciudad.',
     tip: 'Es un bar chico y de barrio, para una copa tranquila. Confirmá días y horarios en la fuente antes de ir.',

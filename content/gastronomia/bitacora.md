@@ -3,6 +3,15 @@
 Una entrada por corrida, lo último arriba (`## AAAA-MM-DD — curador gastronómico`). Proceso:
 `docs/PLAN_GASTRONOMIA.md`; rol: `.claude/agents/curador-gastronomico.md`. La lee el parte del orquestador.
 
+## 2026-12-09 — curador gastronómico
+
+- **Sumados (3, mejor 3 perfectos que 10 dudosos):** Tancat (Retiro, restaurante/tasca, Restaurante Icónico), Zum Edelweiss (San Nicolás, bodegón, Restaurante Icónico) y El Mirasol de Boedo (Almagro según OSM, parrilla, Restaurante Icónico). Total: 306 lugares, 142 de comer y beber. Los tres con foto de referencia (`photo: false`).
+- **Fuentes abiertas hoy:** Tancat: ficha de Turismo BA, Canal26 (20/04/2026) y La Nación (07/07/2026). Zum Edelweiss: ficha de Turismo BA, Canal26 (20/11/2026) y La Nación (07/07/2026). El Mirasol: ficha de Turismo BA y sitio oficial elmirasol.com.ar/es/local/boedo; Boedo 136 cae en Almagro en OSM. Tancat: la ficha dice que la idea nació en 1968 y Canal26 que abrió en 1980; no se afirma año de apertura.
+- **Re-verificados (fecha nueva):** Las Violetas y La Biela (ficha de Turismo BA + sitio oficial) y Café de los Angelitos (ficha + calendario de funciones de Fever hasta feb 2027; su sitio oficial no abre por verificación anti-robot). Salió: nadie.
+- **Fuentes que fallaron:** Guía Michelin responde vacío (HTTP 202), Instagram da 429, tancat.com.ar da 503 y cafedelosangelitos.com / elmirasol.com.ar (home) piden verificación. Un enlace adivinado de Turismo BA dio 404: la categoría real es `/es/categoria-general/restaurante-ic%C3%B3nico` (24, 3 páginas). Los subagentes de lectura no tienen buscador: buscar con WebSearch y recién ahí abrir.
+- **Ojo:** La Nación (07/07/2026) lista 16 Restaurantes Icónicos y Turismo BA 24; el sello sale de la categoría de Turismo BA.
+- **Candidatos para mañana (37):** Piegari (barrio según OSM, Recoleta o Retiro; falta fuente de hoy), La Estancia, Puerto Cristal, Marcelo, Sorrento, Estilo Campo, Gardiner, Happening, y los barrios sin nada: Agronomía, Constitución, Parque Avellaneda, Versalles, Villa Real, Villa Riachuelo y Villa Soldati.
+
 ## 2026-12-09 — arranque (sesión de gastronomía)
 
 - **Sumados (14):** Chiquilín (San Nicolás), El Globo (Monserrat), Miramar (San Cristóbal), Los Galgos (San Nicolás),

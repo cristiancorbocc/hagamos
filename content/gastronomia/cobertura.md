@@ -2,13 +2,13 @@
 
 Generado por `node scripts/gastronomia-cobertura.mjs`. No editar a mano. Proceso: `docs/PLAN_GASTRONOMIA.md`.
 
-**139 lugares de comer y beber** en la guía. Un lugar puede contar en dos rubros (un bar notable es café y bar).
+**142 lugares de comer y beber** en la guía. Un lugar puede contar en dos rubros (un bar notable es café y bar).
 
 | Rubro | Lugares |
 |---|---|
-| Restaurantes | 20 |
-| Parrillas | 6 |
-| Bodegones | 23 |
+| Restaurantes | 21 |
+| Parrillas | 7 |
+| Bodegones | 24 |
 | Pizzerías | 14 |
 | Cafés | 41 |
 | Bares | 64 |
@@ -18,7 +18,7 @@ Generado por `node scripts/gastronomia-cobertura.mjs`. No editar a mano. Proceso
 |---|---|
 | Guía Michelin | 15 |
 | Ranking internacional | 2 |
-| Restaurante Icónico | 13 |
+| Restaurante Icónico | 16 |
 | Bar Notable | 33 |
 
 ## Por dónde arranca la tanda de hoy
@@ -65,19 +65,19 @@ los barrios de arriba y los rubros en 0.
 | Núñez | Norte | 4 | 1 | 0 | 1 | 0 | 1 | 2 | 0 | 0 |
 | Caballito | Oeste | 5 | 1 | 0 | 0 | 1 | 2 | 2 | 1 | 0 |
 | Monserrat | Centro | 5 | 1 | 0 | 1 | 0 | 3 | 3 | 0 | 1 |
-| Retiro | Centro | 5 | 1 | 0 | 0 | 1 | 0 | 3 | 0 | 1 |
 | Villa Crespo | Palermo y Chacarita | 5 | 1 | 0 | 1 | 1 | 1 | 2 | 0 | 1 |
-| Almagro | Oeste | 6 | 0 | 0 | 1 | 0 | 4 | 5 | 0 | 2 |
 | La Boca | Sur | 6 | 1 | 0 | 1 | 1 | 3 | 3 | 0 | 0 |
+| Retiro | Centro | 6 | 2 | 0 | 0 | 1 | 0 | 3 | 0 | 0 |
+| Almagro | Oeste | 7 | 0 | 1 | 1 | 0 | 4 | 5 | 0 | 2 |
 | Recoleta | Norte | 7 | 2 | 0 | 0 | 0 | 2 | 5 | 0 | 1 |
 | Chacarita | Palermo y Chacarita | 8 | 3 | 0 | 1 | 1 | 1 | 2 | 1 | 0 |
 | San Telmo | Sur | 9 | 0 | 2 | 0 | 1 | 3 | 6 | 0 | 1 |
-| San Nicolás | Centro | 10 | 0 | 0 | 1 | 2 | 6 | 5 | 1 | 6 |
+| San Nicolás | Centro | 11 | 0 | 0 | 2 | 2 | 6 | 5 | 1 | 5 |
 | Palermo | Palermo y Chacarita | 25 | 3 | 2 | 2 | 2 | 4 | 12 | 1 | 2 |
 
 ## Candidatos
 
-40 en `content/gastronomia/candidatos.json` (13 con sello, 6 sin barrio todavía: lo da OpenStreetMap).
+37 en `content/gastronomia/candidatos.json` (10 con sello, 5 sin barrio todavía: lo da OpenStreetMap).
 
 ## Sellos por confirmar
 
