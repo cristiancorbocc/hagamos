@@ -124,6 +124,17 @@ describe('guardia de armonía', () => {
     expect(FEED_DESDE).toBe('2026-12-07');
   });
 
+  it('si ninguna variante evita la repetición, no anota "portada X → X" (la portada no queda pendiente en cada turno)', () => {
+    // Carrusel noche sin foto después de un "noche" y un "papel": toda variante repite algo y la de menos quiebres es la suya.
+    const post = carrusel('2026-12-08', '12:30', 'noche');
+    const secuencia = [entrada('2026-12-08-3', '08:00', 'contraste-noche'), entrada('2026-12-08-5', '10:30', 'tipo-papel')];
+    expect(armoniaProblems(perfilVisual(post), [secuencia[1], secuencia[0]])).not.toEqual([]);
+    const { post: out, cambios } = guardiaArmonia(post, '2026-12-08', { secuencia, cola: [{ stem: '2026-12-08', post }] });
+    expect(cambios.filter((c: string) => /^(portada|estilo de placas)/.test(c))).toEqual([]);
+    expect(out.portada.variante).toBe('contraste-noche');
+    expect(out.estilo).toBe('noche');
+  });
+
   it('una pieza armónica se queda como está (la guardia no cambia por cambiar)', () => {
     const cola = [{ stem: '2026-12-08-5', post: carrusel('2026-12-08', '10:30', 'papel') }];
     const secuencia = [entrada('2026-12-08-3', '08:00', 'contraste-noche')];

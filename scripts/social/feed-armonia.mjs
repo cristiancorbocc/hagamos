@@ -346,7 +346,9 @@ export function guardiaArmonia(post, stem, { secuencia = secuenciaFeed(), cola =
   const roto = armoniaProblems(actual, prev).length > 0 || portadaProblems(out, root).some((x) => /sin foto local/.test(x)) || (sinFoto && actual.familia === 'A');
   if (roto || !out.portada?.variante) {
     const elegida = roto ? elegirVariante(out, prev, root, { sinFoto, recientes: previas(out, stem, secuencia, 6) }) : { variante: actual.variante, perfil: actual };
-    if (roto) cambios.push(`portada ${actual.variante} → ${elegida.variante} (${armoniaProblems(actual, prev).join('; ') || 'sin foto para A'})`);
+    // Si ninguna variante evita la repetición, elegirVariante devuelve la misma: eso no es un cambio. Antes se anotaba
+    // "portada X → X" y la portada quedaba pendiente y se redibujaba igual en cada turno (09/12/2026).
+    if (roto && elegida.variante !== actual.variante) cambios.push(`portada ${actual.variante} → ${elegida.variante} (${armoniaProblems(actual, prev).join('; ') || 'sin foto para A'})`);
     out.portada = { ...(out.portada ?? {}), familia: elegida.perfil.familia, variante: elegida.variante };
     if (esCarrusel(out) && out.estilo !== VARIANTES[elegida.variante].estilo) {
       cambios.push(`estilo de placas ${out.estilo ?? 'naranja'} → ${VARIANTES[elegida.variante].estilo}`);

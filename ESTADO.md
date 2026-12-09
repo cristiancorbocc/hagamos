@@ -69,9 +69,9 @@ Horas de Buenos Aires (UTC−3).
 
 - Redes (09/12): en la corrida de las 12:30, "Adelantar" tiene que redibujar las placas sin huella o de diseño
   anterior (09-2, 09-4, 09-6, 09-8, 10 y 10-3) y rearmar sus videos; `cobertura.mjs --zonas-viejas` vacío al final
-  del día. 10/12: primer día con 6 turnos (10:30 y 17:30 no corren). Ruido conocido: la guardia de armonía reporta
-  "portada X → X" en 09-2, 09-6 y 09-7 (redibuja igual en cada turno). Sin registros todavía del "Publicar" en rojo de
-  las 22:00 del 06 y 07/12 (hace falta sesión en GitHub).
+  del día. 10/12: primer día con 6 turnos (10:30 y 17:30 no corren). Arreglado el 09/12: la guardia de armonía
+  anotaba "portada X → X" cuando ninguna variante evitaba la repetición y redibujaba esas portadas en cada turno.
+  "Prueba de video" (solo en push) falla desde el 08/12 05:28 (RED-16); no toca los turnos.
 - 👤 Meta 10.000 (09/12): ¿de diciembre o de enero? Con ~31 personas por día, diciembre pide ~425 por día.
 - Gastronomía (dueño, 09/12: "opciones más robustas con ciertos filtros"): la tarea de Maps quedó pausada (CUR-07);
   proceso nuevo con sellos abiertos y verificables, más lugares por barrio y filtros, como proyecto aparte.
