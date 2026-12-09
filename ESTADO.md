@@ -56,7 +56,8 @@ Horas de Buenos Aires (UTC−3).
   Ciudad y LINDA semanal: WebSearch trae ediciones de 2025).
 - 08/12, redes (detalle en `DECISIONS.md`, `docs/REDES_BUENAS_PRACTICAS.md`): mini-mapa real de OpenStreetMap, una
   sola zona segura, copy por red, música propia en todo video, robot "en tiempo y en forma", 12 formatos (tope 2/día).
-  👤 Pasar a privado en YouTube Studio BaL24Ls9tVY e IH5IphQsGmI (el token del robot no puede).
+  👤 En YouTube Studio, pasar a privado BaL24Ls9tVY, u7fLWf3ts6k, IH5IphQsGmI (duplica mZhnhyHi8nU) y uno del par
+  CfpR0DX7nuA / seL3P1lfeLY (el token del robot no puede; auditoría RED-01 y RED-40).
 - 08/12: **orquestador / COO** (`.claude/agents/orquestador.md`, `/orquestar`, rutinas 11:30 y 23:30); propuestas de
   difusión por mail a las 9; Firecrawl v2. Sitio: inglés para turistas (`/en`), guía y recorrido de River, Juegos
   porteños (`/juegos`, Beta), Ideas con subsecciones, medición sin robots de Meta; JS de entrada en 150 de 150 kB.
@@ -67,9 +68,9 @@ Horas de Buenos Aires (UTC−3).
 
 ## Pendiente
 
-- Redes (09/12): en la corrida de las 12:30, "Adelantar" tiene que redibujar las placas sin huella o de diseño
-  anterior (09-2, 09-4, 09-6, 09-8, 10 y 10-3) y rearmar sus videos; `cobertura.mjs --zonas-viejas` vacío al final
-  del día. 10/12: primer día con 6 turnos (10:30 y 17:30 no corren). Arreglado el 09/12: la guardia de armonía
+- Redes (09/12): desde la corrida de las 10:42 (código nuevo), "Adelantar" redibuja las placas sin huella o de
+  diseño anterior (hoy 12:30, 15:30, 17:30, 20:30 y 22:00; mañana 08:00 y 12:30) y rearma sus videos. Confirmar que la
+  de las 15:30 (Chacarita) salga con placas y video nuevos y que `cobertura.mjs --zonas-viejas` quede vacío a la noche. 10/12: primer día con 6 turnos (10:30 y 17:30 no corren). Arreglado el 09/12: la guardia de armonía
   anotaba "portada X → X" cuando ninguna variante evitaba la repetición y redibujaba esas portadas en cada turno.
   "Prueba de video" (solo en push) falla desde el 08/12 05:28 (RED-16); no toca los turnos.
 - 👤 Meta 10.000 (09/12): ¿de diciembre o de enero? Con ~31 personas por día, diciembre pide ~425 por día.
