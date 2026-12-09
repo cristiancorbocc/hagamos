@@ -1,0 +1,20 @@
+{
+  "guion": "a5ec624943841a5d",
+  "version": "v2-crf18",
+  "zonas": "2026-12-08-mapa-real",
+  "width": 1080,
+  "height": 1920,
+  "bitrate": 3519449,
+  "seconds": 18.7,
+  "music": "afro-groove-reels-100",
+  "voz": "es-AR-ElenaNeural",
+  "motorVoz": "edge",
+  "vozLocutor": "elena",
+  "vozCierre": "te-tiramos",
+  "vozPerfil": "aprobada",
+  "sfx": true,
+  "portada": 0.2,
+  "at": "2026-12-09T11:07:16.887Z",
+  "ok": true,
+  "problems": []
+}

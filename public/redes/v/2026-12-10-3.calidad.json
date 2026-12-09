@@ -1,0 +1,35 @@
+{
+  "guion": "820e458b63c38737",
+  "version": "v2-crf18",
+  "zonas": "2026-12-08-mapa-real",
+  "width": 1080,
+  "height": 1920,
+  "bitrate": 3894719,
+  "seconds": 19.7,
+  "music": "afro-groove-reels-100",
+  "voz": "es-AR-ElenaNeural",
+  "motorVoz": "edge",
+  "vozLocutor": "elena",
+  "vozCierre": "sin-vueltas",
+  "vozPerfil": "aprobada",
+  "sfx": true,
+  "portada": 0.2,
+  "remotion": {
+    "plantilla": "ruta",
+    "mapa": true,
+    "look": {
+      "paleta": "papel",
+      "titulo": "contorno",
+      "transicion": "barrido"
+    },
+    "fotos": [
+      "museo-evita",
+      "museo-arte-decorativo",
+      "ecoparque"
+    ],
+    "bpm": 99.55
+  },
+  "at": "2026-12-09T11:04:50.740Z",
+  "ok": true,
+  "problems": []
+}

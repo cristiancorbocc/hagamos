@@ -1,0 +1,20 @@
+{
+  "guion": "1bf8ecd6202e09cb",
+  "version": "v2-crf18",
+  "zonas": "2026-12-08-mapa-real",
+  "width": 1080,
+  "height": 1920,
+  "bitrate": 345225,
+  "seconds": 16.5,
+  "music": "cama-lofi-voz-82",
+  "voz": "es-AR-ElenaNeural",
+  "motorVoz": "edge",
+  "vozLocutor": "elena",
+  "vozCierre": "innovar",
+  "vozPerfil": "aprobada",
+  "sfx": true,
+  "portada": 0.2,
+  "at": "2026-12-09T11:10:17.648Z",
+  "ok": true,
+  "problems": []
+}
