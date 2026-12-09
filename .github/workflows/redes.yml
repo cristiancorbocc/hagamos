@@ -77,11 +77,9 @@ jobs:
           done
           git config user.name "hagamos-redes-bot"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add public/redes/v/prueba.mp4 public/redes/v/ejemplo-*
-          git commit -m "Redes: video de prueba"
-          # Armar el video del día deja cambios sin subir (su .mp4 renombrado y su .calidad.json): se guardan aparte.
-          git pull --rebase --autostash origin main
-          git push
+          # Armar el video del día deja cambios sin subir (su .mp4 renombrado y su .calidad.json): guardar.mjs los aparta
+          # con --autostash. Commit + rebase + push con reintentos y choques resueltos (ver el último paso).
+          node scripts/social/guardar.mjs -m "Redes: video de prueba" public/redes/v/prueba.mp4 public/redes/v/ejemplo-*
       # Reemplazo en el mismo horario (dueño, 07/12/2026: "Siempre hay que mantener la hora de publicación"): una pieza
       # de hoy que no llega a la regla de 4 h se cambia por una del banco de reserva (content/social/reserva/) antes de
       # armar placas y video; la original queda en content/social/reemplazadas/.
@@ -94,15 +92,7 @@ jobs:
           for s in $stems; do node scripts/social/render.mjs "$s"; done
           git config user.name "hagamos-redes-bot"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add content/social public/redes/p
-          git commit -m "Redes: reemplazo en el mismo horario ($(echo $stems | tr '\n' ' ')) [skip ci]"
-          for i in 1 2 3; do
-            if git pull --rebase --autostash origin main && git push; then exit 0; fi
-            git rebase --abort 2>/dev/null || true
-            sleep 5
-          done
-          echo "::error::El reemplazo no se pudo guardar en main (3 intentos)."
-          exit 1
+          node scripts/social/guardar.mjs -m "Redes: reemplazo en el mismo horario ($(echo $stems | tr '\n' ' ')) [skip ci]" content/social public/redes/p
       # Placas que faltan (08/12/2026: el turno de las 15:30 no salió en ninguna red porque 5 piezas del día llegaron a
       # la cola sin sus placas y el video no se pudo armar). Toda pieza de hoy o mañana sin 01.jpg se dibuja acá.
       - name: Dibujar placas que faltan
@@ -115,9 +105,7 @@ jobs:
           if [ -z "$(git status --porcelain -- public/redes/p)" ]; then exit 0; fi
           git config user.name "hagamos-redes-bot"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add public/redes/p
-          git commit -m "Redes: placas que faltaban ($(echo $stems | tr '\n' ' '))"
-          for i in 1 2 3; do git pull --rebase --autostash origin main && git push && break; git rebase --abort 2>/dev/null || true; sleep 5; done
+          node scripts/social/guardar.mjs -m "Redes: placas que faltaban ($(echo $stems | tr '\n' ' '))" public/redes/p || echo "::warning::Las placas quedan para el guardado del final del turno."
       # Armonía de feed (dueño, 07/12/2026): guardia + portada oficial de las piezas del día que no la tienen, antes del
       # video (que la antepone como primer cuadro) y de publicar (cover de Instagram, TikTok y YouTube). Solo instala
       # dependencias si falta algo; si una pieza no se puede re-estilizar, sale con portada tipográfica y aviso.
@@ -130,15 +118,7 @@ jobs:
           if [ -z "$(git status --porcelain -- public/redes/p content/social)" ]; then exit 0; fi
           git config user.name "hagamos-redes-bot"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add public/redes/p content/social
-          git commit -m "Redes: portadas del día"
-          for i in 1 2 3; do
-            if git pull --rebase --autostash origin main && git push; then exit 0; fi
-            git rebase --abort 2>/dev/null || true
-            sleep 5
-          done
-          echo "::error::Las portadas del día no se pudieron guardar en main (3 intentos)."
-          exit 1
+          node scripts/social/guardar.mjs -m "Redes: portadas del día" public/redes/p content/social
       # Voces de Chatterbox que dejó el robot de voces (voces.yml) en la caché; si falta una, ese video va con edge-tts.
       - name: Voces de Chatterbox (caché)
         if: ${{ !cancelled() && github.event_name != 'push' }}
@@ -171,9 +151,7 @@ jobs:
           if [ -z "$(git status --porcelain -- public/redes/v)" ]; then exit 0; fi
           git config user.name "hagamos-redes-bot"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add public/redes/v
-          git commit -m "Redes: video del turno"
-          for i in 1 2 3; do git pull --rebase --autostash origin main && git push && break; git rebase --abort 2>/dev/null || true; sleep 5; done
+          node scripts/social/guardar.mjs -m "Redes: video del turno" public/redes/v || echo "::warning::El video del turno queda para el guardado del final del turno."
       # Publicar corre aunque un paso de preparación haya fallado (08/12/2026: un video roto dejó el turno de las 15:30
       # sin salir en ninguna red). publish.mjs no sube un video sin sello ni placas que el sitio no sirva todavía.
       - name: Publicar, responder y bajar datos
@@ -252,9 +230,7 @@ jobs:
           if [ -z "$(git status --porcelain -- public/redes content/social/mapas)" ]; then echo "Videos, placas y mapas al día."; exit 0; fi
           git config user.name "hagamos-redes-bot"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add public/redes content/social/mapas
-          git commit -m "Redes: videos adelantados de los próximos turnos"
-          for i in 1 2 3; do git pull --rebase --autostash origin main && git push && break; git rebase --abort 2>/dev/null || true; sleep 5; done
+          node scripts/social/guardar.mjs -m "Redes: videos adelantados de los próximos turnos" public/redes content/social/mapas || echo "::warning::Los videos adelantados quedan para el guardado del final del turno."
       - name: Tablero de resultados
         if: always() && github.event_name != 'push'
         run: |
@@ -288,6 +264,11 @@ jobs:
             else echo "::warning::Pinterest entregó un token nuevo y no se pudo guardar (falta GH_SECRETS_TOKEN)."; fi
           fi
           rm -f "$RUNNER_TEMP/ig_token" "$RUNNER_TEMP/tt_refresh" "$RUNNER_TEMP/tt_empresa_refresh" "$RUNNER_TEMP/th_token" "$RUNNER_TEMP/pin_refresh"
+      # Guardado del turno (y de todo paso anterior que no llegó a main): scripts/social/guardar.mjs hace commit, rebase
+      # sobre el main de ahora y push, con 4 intentos. Si choca con lo que empujó otra sesión o rutina, el choque se
+      # resuelve solo: los registros de publicado se unen por red y nunca se pierden, las métricas quedan con la bajada
+      # más nueva, los otros JSON se unen por clave y en el texto que choca gana esta corrida. 09/12/2026, 12:38: la
+      # corrida 48336646105 chocó acá; abortaba el rebase y los 3 reintentos volvían a chocar igual.
       - name: Guardar lo publicado y los datos
         if: always()
         run: |
@@ -296,20 +277,6 @@ jobs:
           # Registro por red: lo que falte en main sube primero, y un registro que quedó ilegible (marcas de un choque)
           # vuelve al de main: nunca se commitea JSON roto (RED-01).
           node scripts/social/registro.mjs subir || true
-          if [ -z "$(git status --porcelain -- content/social)" ]; then
-            echo "Sin cambios."
-            exit 0
-          fi
           git config user.name "hagamos-redes-bot"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add content/social
-          git commit -m "Redes: turno $(date -u +%FT%H:%MZ) [skip ci]"
-          # 3 intentos con --autostash (RED-01): antes un choque de push dejaba el turno sin registro y la corrida
-          # siguiente volvía a publicar.
-          for i in 1 2 3; do
-            if git pull --rebase --autostash origin main && git push; then exit 0; fi
-            git rebase --abort 2>/dev/null || true
-            sleep 5
-          done
-          echo "::error::El registro del turno no se pudo guardar en main (3 intentos)."
-          exit 1
+          node scripts/social/guardar.mjs -m "Redes: turno $(date -u +%FT%H:%MZ) [skip ci]" content/social

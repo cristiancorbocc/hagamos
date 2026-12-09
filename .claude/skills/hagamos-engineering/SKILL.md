@@ -25,3 +25,6 @@ estático (`src/entry-server.tsx` + `scripts/prerender.mjs`), Cloudflare Pages p
 - Zonas que se deslizan de costado: `role="region"`, `aria-label` y `tabIndex={0}`.
 - Archivos con CRLF: editar preservando el fin de línea.
 - Antes de push: `git pull --rebase origin main` (stash si hace falta). Commits en español, con Co-Authored-By.
+- Robots que suben a main desde un workflow: `node scripts/social/guardar.mjs -m "<mensaje>" <rutas>` (4 intentos,
+  choques resueltos: publicado se une por red, métricas con la bajada más nueva, el resto gana la corrida). Nunca un
+  `git pull` + `git push` suelto: un choque los hace fallar los 3 intentos igual (09/12/2026, corrida 48336646105).

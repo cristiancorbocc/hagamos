@@ -91,6 +91,11 @@ choque con otro push, sin red) y `src/social/youtube-turno.test.ts`.
 1. Ninguna pieza entra a la cola sin `render.mjs <stem>` y sin mirar sus placas.
 2. Ningún paso del robot puede dejar un turno sin publicar: lo pesado se hace después de publicar o antes, con tiempo.
 3. Un turno sale entre 10 min antes y 5 min después de su horario. Lo mide el orquestador con `publicado/*.json`.
+4. Todo lo que el robot sube a main pasa por `scripts/social/guardar.mjs`: commit, rebase sobre el main de ese momento
+   y push, con 4 intentos. Los choques se resuelven solos: los registros de publicado se unen por red y nunca se
+   pierden; en las métricas queda la bajada más nueva; los otros JSON se unen por clave; en texto y binarios gana la
+   corrida; entre un borrado y un cambio gana el borrado (una pieza retirada no revive). 09/12 a las 12:38 (corrida
+   48336646105), el guardado final chocó y los 3 reintentos volvieron a chocar igual.
 
 ## Cómo auditar de nuevo
 

@@ -34,6 +34,7 @@ Horas de Buenos Aires (UTC−3).
 
 ## Cambios recientes (lo último arriba)
 
+- **09/12 — Redes: guardado sin choques** (`scripts/social/guardar.mjs`): 4 intentos y choques resueltos solos (publicado nunca se pierde).
 - **09/12 — Fechas de fin de año** (SEO-01, `docs/SEO_GEO.md`): 24/12, 25/12, 31/12, 1/1 y Reyes indexables desde hoy,
   con 9, 9, 10, 8 y 29 planes confirmados para ese día; enlazadas desde portada, agenda y la del 8. Métrica: `content/seo/prioridades.md`.
   El resumen de hoy, finde y fechas se baja aparte: JS inicial en 149,8 de 150 kB.
@@ -113,6 +114,7 @@ Horas de Buenos Aires (UTC−3).
 0. 10/12 ~05:30: confirmar que la corrida de las 03:30 (la primera con `test:agenda`) publicó y escribió el bloque de repetidos.
 0a. Cuando el mail de avisos de GitHub sea chehagamos@gmail.com: prender `alarma.yml` (descomentar el cron) y que el orquestador despache cada aviso.
 0b. 10/12: que la rutina de las 01:00 haga los dos modos (bitácora con "Ticketeras" y la lista de búsquedas) y ataque ferias, gastronomía y stand-up desde la agenda mensual de la Ciudad y LINDA; posible script que lea la hora de AllAccess (`startDateString`) solo.
+0c. Turnos del 09/12 a la noche y del 10/12: "Guardar lo publicado y los datos" en verde (un choque deja "Resuelto al guardar").
 1. 09/12 en adelante: en GA, `blog_cta` (arriba contra final) y el test (cuántos llegan al resultado) con la medición
    ya limpia; comparar las sesiones desde Argentina contra la semana anterior.
 2. SEO: el 1/1 tiene 8 planes, justo el mínimo (el 24/12, 9): el curador suma más para esos días. Medir Google por fecha el 26/12, 02/01 y 07/01. Faltan los findes de enero.
