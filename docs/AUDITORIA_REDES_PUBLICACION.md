@@ -100,6 +100,8 @@ choque con otro push, sin red) y `src/social/youtube-turno.test.ts`.
    pierden; en las métricas queda la bajada más nueva; los otros JSON se unen por clave; en texto y binarios gana la
    corrida; entre un borrado y un cambio gana el borrado (una pieza retirada no revive). 09/12 a las 12:38 (corrida
    48336646105), el guardado final chocó y los 3 reintentos volvieron a chocar igual.
+5. Ninguna prueba corre en la cola `redes`: lo que no publica (la prueba de video, RED-16) va en su propio workflow,
+   con su propia cola, así nunca atrasa un turno. 09/12: la prueba armaba con Remotion sin instalarlo y fallaba desde el 08/12.
 
 ## Cómo auditar de nuevo
 

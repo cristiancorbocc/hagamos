@@ -26,11 +26,9 @@ on:
     - cron: '23 11,1 * * *'
     - cron: '53 13,15,18,20,21,23 * * *'
   workflow_dispatch:
-  # Prueba del video cuando cambia su código o los ejemplos de formatos: arma public/redes/v/prueba.mp4 con las últimas
-  # placas y los videos de ejemplo (public/redes/v/ejemplo-<formato>.mp4) y los publica en el sitio.
-  push:
-    branches: [main]
-    paths: ['scripts/social/video.mjs', 'scripts/social/audio-mix.mjs', 'scripts/social/voz.mjs', 'public/redes/p/ejemplo-*/formato/**']
+  # La prueba del video cuando cambia su código o los ejemplos de formatos (public/redes/v/prueba.mp4 y ejemplo-*) corre
+  # aparte desde el 09/12/2026, en redes-prueba-video.yml (RED-16): con Remotion instalado y sin atrasar ningún turno.
+  # Por eso las condiciones "event_name != 'push'" de abajo ya no frenan nada.
 
 permissions:
   contents: write
@@ -60,26 +58,6 @@ jobs:
           cache-dependency-path: |
             package-lock.json
             remotion/package-lock.json
-      - name: Prueba de video
-        if: github.event_name == 'push'
-        run: |
-          sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg > /dev/null
-          pip install -q edge-tts || echo "::warning::sin edge-tts: los videos con voz salen con música sola"
-          last=$(ls public/redes/p | grep -E "^[0-9]{4}-[0-9]{2}-[0-9]{2}$" | sort | tail -1)
-          node scripts/social/video.mjs "$last"
-          mv "public/redes/v/$last.mp4" public/redes/v/prueba.mp4
-          # Ejemplos de los formatos nuevos (paseo, versus, adivina) + una hoja con un cuadro por segundo para revisarlos.
-          for d in public/redes/p/ejemplo-*/; do
-            stem=$(basename "$d")
-            node scripts/social/video.mjs "$stem"
-            ffmpeg -y -loglevel error -i "public/redes/v/$stem.mp4" -vf "fps=1,scale=216:-1,tile=8x2" -frames:v 1 "public/redes/v/$stem-hoja.jpg"
-            echo "$stem: $(ffmpeg -hide_banner -nostats -i "public/redes/v/$stem.mp4" -af ebur128=peak=true -f null - 2>&1 | grep -E '^\s+(I|Peak):' | tr -s ' ' | paste -sd ' ')"
-          done
-          git config user.name "hagamos-redes-bot"
-          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          # Armar el video del día deja cambios sin subir (su .mp4 renombrado y su .calidad.json): guardar.mjs los aparta
-          # con --autostash. Commit + rebase + push con reintentos y choques resueltos (ver el último paso).
-          node scripts/social/guardar.mjs -m "Redes: video de prueba" public/redes/v/prueba.mp4 public/redes/v/ejemplo-*
       # Reemplazo en el mismo horario (dueño, 07/12/2026: "Siempre hay que mantener la hora de publicación"): una pieza
       # de hoy que no llega a la regla de 4 h se cambia por una del banco de reserva (content/social/reserva/) antes de
       # armar placas y video; la original queda en content/social/reemplazadas/.

@@ -75,7 +75,7 @@ Horas de Buenos Aires (UTC−3).
 ## Pendiente
 
 - Redes (09/12): letra de la marca verificada en el CI y en el robot (1120 de 1118 px); el video de las 12:30 conserva
-  0,2 s de portada vieja. 10/12: primer día con 6 turnos. "Prueba de video" (solo en push) falla desde el 08/12 (RED-16).
+  0,2 s de portada vieja. 10/12: primer día con 6 turnos. "Prueba de video" corre aparte desde el 09/12 (`redes-prueba-video.yml`, con Remotion; RED-16).
 - Meta (dueño, 09/12): 10.000 en diciembre; desde enero, visitas reales del mes anterior + 20 %, calculada sola
   (`goal.mjs`). Con ~31 personas por día diciembre proyecta ~940: hace falta ~425 por día.
 - Gastronomía (09/12): el curador (`trig_01RJgrsxNu6q9VZd7CPSvSKM`, 15:00) corrió bien el 09/12 (+3 Icónicos en
