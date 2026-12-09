@@ -21,6 +21,8 @@ export interface Landing {
   when: When;
   /** Página de una fecha especial (feriado, Navidad…): ver fechas.ts. */
   fecha?: FechaEspecial;
+  /** La fecha especial ya pasó (AAAA-MM-DD de la última vez) y la próxima está lejos: la página deriva a lo que sigue. */
+  pasada?: string;
   free?: boolean;
   zone?: Zone;
 }
@@ -130,6 +132,9 @@ export function datedLanding(l: Landing, today: string = todayInBuenosAires()): 
 export const LANDING_ALIASES: Readonly<Record<string, string>> = { '/hoy': '/agenda/hoy', '/finde': '/agenda/este-finde', '/gratis': '/agenda/gratis' };
 
 /** Página temática por ruta; las de fechas especiales se arman con su próxima fecha (desde hoy). */
+/** Hoy, el finde (sin zona ni gratis) y las fechas especiales llevan respuesta directa y preguntas (ResumenLanding). */
+export const tieneResumen = (l: Landing) => l.fecha !== undefined || ((l.when === 'today' || l.when === 'weekend') && !l.zone && !l.free);
+
 export function landingFromPath(path: string, today: string = todayInBuenosAires()): Landing | null {
   const target = LANDING_ALIASES[path] ?? path;
   const fixed = LANDINGS.find((l) => l.path === target);

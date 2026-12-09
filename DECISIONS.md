@@ -1,5 +1,23 @@
 # DECISIONS — MVP local HAGAMOS (2026-11-10)
 
+## Fechas de fin de año: indexables desde ya y solo con planes confirmados para ese día (09/12/2026, SEO-01)
+
+Cierra SEO-01 de la auditoría total: la página del 8 de diciembre trajo 74 sesiones de Google del 06 al 08/12 (37 el día
+anterior y 33 el feriado, según GA4).
+
+- **Ventana de 45 días y 8 planes como mínimo** (`src/events/fechas.ts`): Nochebuena, Navidad, 31/12, Año Nuevo y Reyes
+  entran al sitemap y se indexan desde hoy. Una fecha lejana queda `noindex, follow`; una que ya pasó, con la próxima
+  lejos, sigue indexable sin año y lleva a las que siguen (la del 8 ya lo hace).
+- **Fechas estrictas (24, 25 y 31/12 y 1/1):** un plan cuenta ese día solo si su fuente lo confirma (`days`, un plan de
+  ese solo día o `abre`); `cierra` lo saca en cualquier fecha. Antes contaba cualquier cartelera vigente, aunque cerrara
+  ese día. Regla en `diaPermitido` (`src/events/importer.ts`) y en `docs/PROTOCOLO_CURADURIA.md`.
+- **Planes:** 14 nuevos y 5 carteleras con `abre`, leídos en la fuente oficial el 09/12 (Fever para los shows de tango y
+  BLIND; sitios de Madero Tango, La Ventana, El Querandí, Bebop, Crizia, Roux, Four Seasons, Palacio Duhau y NH).
+- **Enlaces:** "Fechas que vienen" en la portada y la agenda, la guía de fiestas del blog y una sección en `llms.txt`.
+  Métrica (sesiones de Google por fecha contra las 74 del 8): `content/seo/prioridades.md`.
+- **Peso:** la respuesta directa y las preguntas de hoy, el finde y las fechas se bajan aparte (`ResumenLanding`, precargada
+  antes de montar). El JS inicial queda en 149,8 de 150 kB; sin eso, el cambio lo llevaba a 151,8.
+
 ## Redes: nunca dos veces la misma pieza y YouTube en hora (09/12/2026, auditoría RED-01, RED-02 y LOOP-01)
 
 Pedido (plan inmediato de la auditoría, ítems 6 y 15): que el robot de redes publique en YouTube en hora y nunca dos

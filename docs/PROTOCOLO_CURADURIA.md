@@ -74,6 +74,17 @@ encontramos, publicar el día igualmente. No puede quedar afuera el plan."
    la fuente." La ficha del sitio muestra "Hora de inicio a confirmar en la fuente" y el Quality Gate lo deja como aviso
    para buscarla de nuevo en la próxima corrida. Nunca se inventa ni se estima una hora.
 
+## Fechas estrictas: Nochebuena, Navidad, 31/12 y 1/1 (09/12/2026, SEO-01)
+Esos cuatro días muchos museos, teatros y salas cierran o cambian el horario, así que el sitio no los adivina: un plan
+cuenta ese día solo si la fuente lo confirma (`diaPermitido` en `src/events/importer.ts`; lista en `src/events/fechas.ts`).
+- Lo confirma `days` con ese día, un plan de ese solo día (`start` = `end`) o, en una cartelera, `abre: ["2026-12-25"]`.
+  Si lo dice otra página que `sourceUrl`, esa URL va en `fuenteFechas`.
+- `cierra: ["2026-12-25"]` cuando la fuente dice que ese día no hay función (vale para cualquier fecha: el sitio lo saca).
+- Fever: el mapa de funciones de la ficha (`getPlanAvailabilityForPlace…"dates":{"AAAA-MM-DD":…}`) dice qué días hay
+  función. Las fechas de `expiration_iso` son de agregados, no de funciones.
+- Cada página de fecha necesita 8 planes confirmados para indexarse (`docs/SEO_GEO.md`): en diciembre, sumar cenas show,
+  restaurantes y bares que abren, recitales y paseos con fecha confirmada para esos días.
+
 ## Escapadas a 4 horas o menos (validación OSRM)
 - Fiestas regionales y gastronómicas, estancias, lagunas, pueblos rurales, circuitos históricos o de naturaleza.
 - **Antes de aprobar**: `node scripts/escapada-ruta.mjs "Lugar, Provincia"` (Nominatim + OSRM desde el Obelisco).

@@ -2,6 +2,9 @@
 // Autocontenido a propósito: lo ejecuta Node directamente (scripts/import-events.ts) y también la app/tests.
 // Regla de oro: si una fecha no se puede determinar sin ambigüedad, la actividad NO se publica.
 
+// Única dependencia: la tabla de fechas especiales (datos puros), para no adivinar Nochebuena, Navidad, el 31 y el 1/1.
+import { DIAS_ESTRICTOS } from './fechas.ts';
+
 export const SOURCE_URL = 'https://turismo.buenosaires.gob.ar/es/article/que-hacer-esta-semana';
 export const SOURCE_NAME = 'Turismo BA (Ente de Turismo de la Ciudad de Buenos Aires)';
 export const SOURCE_LICENSE = 'CC BY 2.5 AR';
@@ -39,6 +42,16 @@ export interface AgendaEvent {
   recurring?: boolean;
   /** Días de la semana con función (0 = domingo), si la fuente los indica. */
   weekdays?: number[];
+  /**
+   * Noches y feriados de fin de año (Nochebuena, Navidad, 31/12, Año Nuevo: `estricta` en fechas.ts) en que la fuente
+   * CONFIRMA que hay función o que abre. Esos días no se adivinan: lo que va de corrido o en días de la semana solo
+   * cuenta si el día está acá (o en `days`). Dueño, 09/12/2026 (SEO-01).
+   */
+  abre?: string[];
+  /** Días en que la fuente dice que cierra o no hay función (feriado, fiestas): ese día no aparece en ninguna lista. */
+  cierra?: string[];
+  /** Página donde la fuente dice lo de `abre` o `cierra`, si no es `sourceUrl` (p. ej. la de horarios del museo). */
+  fuenteFechas?: string;
   /** false = solo web: no se publica en redes (dueño, 08/12/2026; p. ej. propuestas que llegan por mail). */
   redes?: false;
   /**
@@ -435,8 +448,8 @@ export function dedupeDetallado(events: readonly AgendaEvent[]): { kept: AgendaE
 /** Una actividad aparece una sola vez aunque la fuente cambie un detalle del horario (id nuevo) o la publiquen dos fuentes. */
 export const dedupeEvents = (events: readonly AgendaEvent[]): AgendaEvent[] => dedupeDetallado(events).kept;
 
-/** ¿Hay alguna función entre `from` y `to`? (días puntuales, rango o cartelera con días de la semana). */
-export function occursBetween(e: AgendaEvent, from: string, to: string): boolean {
+/** ¿Hay función algún día del rango según sus días o su temporada? Sin mirar cierres ni las fechas especiales. */
+function ocurreEnRango(e: AgendaEvent, from: string, to: string): boolean {
   if (e.days) return e.days.some((d) => d >= from && d <= to);
   if (e.end < from || e.start > to) return false;
   if (!e.weekdays) return true;
@@ -446,6 +459,34 @@ export function occursBetween(e: AgendaEvent, from: string, to: string): boolean
     if (e.weekdays.includes(fromIso(d).getUTCDay())) return true;
   }
   return false;
+}
+
+const ESTRICTOS = /* @__PURE__ */ [...DIAS_ESTRICTOS].sort();
+
+/**
+ * ¿Ese día cuenta para el plan? (dueño, 09/12/2026: las páginas de fin de año con planes reales.) Un día que la fuente
+ * da cerrado (`cierra`) nunca. Nochebuena, Navidad, el 31/12 y Año Nuevo (DIAS_ESTRICTOS: muchos museos, teatros y salas
+ * cierran o cambian el horario) no se adivinan: cuentan solo si la fuente los confirma con días puntuales, con un plan
+ * de ese solo día o con `abre`. Lo demás, como siempre.
+ */
+export const diaPermitido = (e: AgendaEvent, d: string): boolean =>
+  !e.cierra?.includes(d) && (!DIAS_ESTRICTOS.has(d) || e.days?.includes(d) === true || (e.start === d && e.end === d) || e.abre?.includes(d) === true);
+
+/** ¿Hay alguna función entre `from` y `to`? (días puntuales, rango o cartelera con días de la semana; ver `diaPermitido`). */
+export function occursBetween(e: AgendaEvent, from: string, to: string): boolean {
+  if (!ocurreEnRango(e, from, to)) return false;
+  // Lo común (se llama miles de veces): ningún día especial en el rango.
+  const enRango = (d: string) => d >= from && d <= to;
+  if (!ESTRICTOS.some(enRango) && !e.cierra?.some(enRango)) return true;
+  // Días del rango que hay que mirar uno por uno: las fechas estrictas y los cierres del plan.
+  const especiales = [...new Set([...ESTRICTOS, ...(e.cierra ?? [])])].filter(enRango).sort();
+  let desde = from;
+  for (const d of especiales) {
+    if (d > desde && ocurreEnRango(e, desde, addDays(d, -1))) return true;
+    if (diaPermitido(e, d) && ocurreEnRango(e, d, d)) return true;
+    desde = addDays(d, 1);
+  }
+  return desde <= to && ocurreEnRango(e, desde, to);
 }
 
 /**
@@ -565,5 +606,17 @@ export function validateEvent(e: unknown): string[] {
     errors.push('ticketUrl debe ser http(s)');
   if (r.days !== undefined && !(Array.isArray(r.days) && r.days.every((d) => typeof d === 'string' && ISO_DATE.test(d))))
     errors.push('days inválido');
+  // Fechas especiales confirmadas o cerradas (09/12/2026): días AAAA-MM-DD dentro de la temporada del plan.
+  for (const k of ['abre', 'cierra'] as const) {
+    const v = r[k];
+    if (v === undefined) continue;
+    const ok =
+      Array.isArray(v) &&
+      v.length > 0 &&
+      v.every((d) => typeof d === 'string' && ISO_DATE.test(d) && (typeof r.start !== 'string' || d >= r.start) && (typeof r.end !== 'string' || d <= r.end));
+    if (!ok) errors.push(`${k} inválido (días AAAA-MM-DD entre start y end)`);
+  }
+  if (Array.isArray(r.abre) && Array.isArray(r.cierra) && r.abre.some((d) => (r.cierra as unknown[]).includes(d))) errors.push('un día no puede estar en abre y en cierra');
+  if (r.fuenteFechas !== undefined && !(typeof r.fuenteFechas === 'string' && /^https?:\/\//.test(r.fuenteFechas))) errors.push('fuenteFechas debe ser http(s)');
   return errors;
 }

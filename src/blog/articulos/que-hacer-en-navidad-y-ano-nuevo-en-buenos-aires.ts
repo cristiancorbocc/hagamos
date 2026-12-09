@@ -12,6 +12,10 @@ const post: Post = {
   tags: ['temporada'],
   blocks: [
     { type: 'p', text: 'En Navidad y Año Nuevo, lo que mejor funciona en Buenos Aires son los planes al aire libre y sin reserva: caminar junto al agua, pasar la tarde en un parque o recorrer un barrio con la ciudad más tranquila. Como en estas fechas cambian horarios y muchos lugares cierran o abren distinto, la regla de oro es confirmar en el sitio oficial antes de salir.' },
+    { type: 'h2', text: 'Qué abre en Nochebuena, Navidad, el 31 y Año Nuevo' },
+    { type: 'p', text: 'Cada una de esas fechas tiene su página en la agenda con los planes que su fuente confirma para ese día: cenas con show de tango, restaurantes y bares que abren el feriado, recitales y paseos. Si un museo o una sala no figura, no está confirmado que abra; consultá su sitio oficial antes de ir. Las páginas se actualizan todos los días y desde cada una se pasa a la fecha que sigue.' },
+    { type: 'cta', to: '/agenda/navidad', label: 'Qué abre en Navidad' },
+    { type: 'cta', to: '/agenda/ano-nuevo', label: 'Qué abre en Año Nuevo' },
     { type: 'h2', text: 'Paseos al aire libre para las fiestas' },
     { type: 'p', text: 'Con el calor de diciembre y los días largos, un paseo al atardecer es un plan seguro. Puerto Madero y la Reserva Ecológica Costanera Sur dan agua y espacio, y los parques grandes sirven para estirar la sobremesa. Son espacios abiertos, así que no dependen de una entrada, aunque conviene llevar agua y protector solar.' },
     { type: 'places', ids: ['puerto-madero', 'reserva-costanera-sur', 'rosedal', 'parque-centenario'] },
@@ -40,7 +44,7 @@ const post: Post = {
       type: 'faq',
       items: [
         { q: '¿Qué hacer en Buenos Aires en Navidad?', a: 'Lo más seguro son los paseos al aire libre: Puerto Madero, la Costanera Sur o un parque. Antes de ir a un museo o a un lugar cerrado, confirmá si abre ese día.' },
-        { q: '¿Qué abre en Año Nuevo?', a: 'Depende del lugar y cambia cada año. Por eso conviene mirar el sitio oficial de cada uno; en Che, hagamos no afirmamos horarios porque varían.' },
+        { q: '¿Qué abre en Año Nuevo?', a: 'Depende del lugar y cambia cada año. En la página de Año Nuevo de la agenda van solo los planes que su fuente confirma para el 1 de enero; para todo lo demás, mirá el sitio oficial de cada lugar antes de salir.' },
         { q: '¿Qué hacer en fiestas si estoy de visita?', a: 'Caminar el centro histórico, San Telmo o La Boca, y dejar para después lo que requiere reserva. Revisá la guía para visitantes del sitio.' },
       ],
     },

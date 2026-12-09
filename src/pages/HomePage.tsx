@@ -45,6 +45,8 @@ const AUDIENCE_ICON: Record<Audience, string> = {
 // "Elegí por mí": necesita lugares y agenda; se baja aparte para no sumar peso a la primera visita.
 const LazyDecisor = lazy(() => import('../components/ElegiPorMi').then((m) => ({ default: m.ElegiPorMi })));
 const LazyGuides = lazy(() => import('./HomeGuides').then((m) => ({ default: m.HomeGuides })));
+// Fechas que vienen (SEO-01, 09/12/2026): Nochebuena, Navidad, el 31, Año Nuevo y Reyes enlazadas desde la portada.
+const LazyFechas = lazy(() => import('../components/FechasQueVienen').then((m) => ({ default: m.FechasQueVienen })));
 
 export function HomePage() {
   const { guest, runRecommendation } = useAppState();
@@ -73,6 +75,7 @@ export function HomePage() {
 
   const Guides = ssrComponents.Guides ?? LazyGuides;
   const Decisor = ssrComponents.ElegiPorMi ?? LazyDecisor;
+  const Fechas = ssrComponents.Fechas ?? LazyFechas;
   return (
     <div className="home">
       <section className="hero">
@@ -218,6 +221,10 @@ export function HomePage() {
           </ul>
         </section>
       )}
+
+      <Suspense fallback={null}>
+        <Fechas today={today} donde="portada" />
+      </Suspense>
 
       {/* Más formas de arrancar (dueño, 07/12/2026): debajo de los planes reales y junto a “Elegí por mí”, que ya no
           repite la pregunta de con quién salís (la portada la hace una sola vez, arriba). */}

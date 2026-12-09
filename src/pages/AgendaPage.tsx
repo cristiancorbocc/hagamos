@@ -1,5 +1,4 @@
-import { Fragment, Suspense, lazy, useEffect, useRef, useState, useSyncExternalStore, type MouseEvent } from 'react';
-import { landingSummary } from '../events/landingSummary';
+import { Suspense, lazy, useEffect, useRef, useState, useSyncExternalStore, type MouseEvent } from 'react';
 import { ShareGuide } from '../components/ShareGuide';
 import { CalendarSubscribe } from '../components/CalendarSubscribe';
 import { trackEvent } from '../analytics/analytics';
@@ -35,7 +34,7 @@ import {
 } from '../events/agenda';
 import { CATEGORY_INFO, categoryPath, groupByCategory, presentCategories } from '../events/categories';
 import { SOURCE_LICENSE, SOURCE_NAME, SOURCE_URL, todayInBuenosAires, type AgendaEvent, type Category } from '../events/importer';
-import { ZONE_SLUG, matchesSearch, zoneFromSlug, type Landing } from '../events/landings';
+import { ZONE_SLUG, matchesSearch, tieneResumen, zoneFromSlug, type Landing } from '../events/landings';
 import { eventTimeLine, momentosDe, type Momento } from '../events/times';
 import { ZONES, barrioOf, barrioSlug, zoneOf, zoneOfBarrio, type Zone } from '../events/zones';
 import { contactLink } from '../config/site';
@@ -187,6 +186,9 @@ interface AgendaPageProps {
 // “Lugares para ir en …” (trae la lista de lugares): se baja aparte, solo cuando se elige una zona.
 const LazyNearby = lazy(() => import('./AgendaNearby').then((m) => ({ default: m.AgendaNearby })));
 const LazyHoyLinks = lazy(() => import('../components/HoyBarriosLinks').then((m) => ({ default: m.HoyBarriosLinks })));
+const LazyFechas = lazy(() => import('../components/FechasQueVienen').then((m) => ({ default: m.FechasQueVienen })));
+// Respuesta directa y preguntas de hoy, el finde y las fechas: se bajan aparte (presupuesto de la primera visita).
+const LazyResumen = lazy(() => import('../components/ResumenLanding').then((m) => ({ default: m.ResumenLanding })));
 
 /**
  * “Seguir donde estabas” (dueño, 07/12/2026): la zona o el barrio, Gratis y el momento del día de la última visita a
@@ -340,7 +342,8 @@ export function AgendaPage({ events = AGENDA_EVENTS, now, fixedCategory, landing
   const guardados = !fixedCategory && !landing && !narrowed && ultimosRaw ? parseUltimos(ultimosRaw) : null;
   const zonaValida = (z: string) => z === 'all' || zones.includes(z as Zone) || (z.startsWith('b:') && zones.some((x) => barriosOf(x).includes(z.slice(2))));
   const ultimos = guardados && zonaValida(guardados.zone) ? guardados : null;
-  const summary = landing ? landingSummary(landing, events, today) : null;
+  // ¿Lleva respuesta directa y preguntas? Las mismas condiciones que landingSummary y fechaSummary (ResumenLanding).
+  const conResumen = !!landing && tieneResumen(landing) && (landing.pasada !== undefined || filterEvents(events, landing.when, today).length > 0);
   const title = landing?.title ??(fixedCategory ? `${CATEGORY_INFO[fixedCategory].label} en Buenos Aires` : 'Agenda en Buenos Aires');
   // “Hoy” y el primer día de la tira son lo mismo: se marcan juntos.
   const selectedDay = searching ? null : when === 'today' ? today : isPreset(when) ? null : when;
@@ -395,6 +398,10 @@ export function AgendaPage({ events = AGENDA_EVENTS, now, fixedCategory, landing
   const whereLabel = pickedBarrio ?? (pickedZone ? pickedZone : '');
   const Nearby = ssrComponents.Nearby ?? LazyNearby;
   const HoyLinks = ssrComponents.HoyLinks ?? LazyHoyLinks;
+  const Fechas = ssrComponents.Fechas ?? LazyFechas;
+  const Resumen = ssrComponents.Resumen ?? LazyResumen;
+  // Fechas que vienen (SEO-01, 09/12/2026): fila arriba de la agenda, de hoy y del finde; en cada fecha, las otras.
+  const fechasFila = !fixedCategory && (!landing || (!landing.fecha && !landing.zone && !landing.free && (landing.when === 'today' || landing.when === 'weekend')));
 
   const clearFilters = () => {
     setOnlyFree(false);
@@ -435,14 +442,29 @@ export function AgendaPage({ events = AGENDA_EVENTS, now, fixedCategory, landing
           </button>
         )}
       </div>
-      {summary && <p className="lead agenda-summary">{summary.text}</p>}
+      {conResumen && landing && (
+        <Suspense fallback={null}>
+          <Resumen landing={landing} events={events} today={today} parte="resumen" />
+        </Suspense>
+      )}
+      {/* Una fecha que ya pasó deriva a lo que sigue, bien arriba (SEO-01: la del 8/12 manda a Navidad y Año Nuevo). */}
+      {landing?.pasada && (
+        <Suspense fallback={null}>
+          <Fechas today={today} excluir={landing.fecha?.slug} titulo="Lo que sigue" donde="fecha-pasada" />
+        </Suspense>
+      )}
+      {fechasFila && (
+        <Suspense fallback={null}>
+          <Fechas today={today} fila donde={landing ? 'agenda-atajo' : 'agenda'} />
+        </Suspense>
+      )}
       <p className="map-cta">
         <Link to={mapaHref} className="btn btn--secondary" data-ev="explore" data-ev-id="mapa" data-ev-label={selectedDay ? 'agenda_dia' : 'agenda'}>
           {selectedDay === today ? 'Ver lo de hoy en el mapa' : selectedDay ? 'Ver ese día en el mapa' : 'Ver la agenda en el mapa'}
         </Link>
       </p>
-      {summary && landing && <ShareGuide path={landing.path} title={landing.seoTitle} />}
-      {summary && landing?.when === 'weekend' && <CalendarSubscribe />}
+      {conResumen && landing && <ShareGuide path={landing.path} title={landing.seoTitle} />}
+      {conResumen && landing?.when === 'weekend' && <CalendarSubscribe />}
 
       {scoped.length === 0 ? (
         <div className="empty-state">
@@ -777,18 +799,16 @@ export function AgendaPage({ events = AGENDA_EVENTS, now, fixedCategory, landing
         </Suspense>
       )}
 
-      {summary && (
-        <section className="agenda-faq" aria-labelledby="agenda-faq-title">
-          <h2 id="agenda-faq-title">Preguntas frecuentes</h2>
-          <dl>
-            {summary.faq.map((f) => (
-              <Fragment key={f.q}>
-                <dt>{f.q}</dt>
-                <dd>{f.a}</dd>
-              </Fragment>
-            ))}
-          </dl>
-        </section>
+      {landing?.fecha && !landing.pasada && (
+        <Suspense fallback={null}>
+          <Fechas today={today} excluir={landing.fecha.slug} titulo="Otras fechas que vienen" donde="fecha" />
+        </Suspense>
+      )}
+
+      {conResumen && landing && (
+        <Suspense fallback={null}>
+          <Resumen landing={landing} events={events} today={today} parte="preguntas" />
+        </Suspense>
       )}
 
       <p className="agenda-source">

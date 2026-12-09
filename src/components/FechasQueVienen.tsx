@@ -1,0 +1,39 @@
+import { AGENDA_EVENTS, formatDay } from '../events/agenda';
+import { conDia, fechaChip, fechasCercanas, fechasQueSiguen } from '../events/fechas';
+import { Link } from '../router';
+
+/**
+ * Fechas que vienen (SEO-01, 09/12/2026: Navidad y Año Nuevo tenían un solo link interno cada una): Nochebuena,
+ * Navidad, el 31, Año Nuevo, Reyes y los feriados que tocan en los próximos 45 días, cada una a su página. En la página
+ * de una fecha, las otras ("Lo que sigue" si ya pasó). Se baja aparte para no sumar peso a la primera visita.
+ *   - fila: una línea de botones sin título (arriba de la agenda);
+ *   - bloque: con título (portada y páginas de fecha).
+ */
+export function FechasQueVienen({ today, excluir, titulo = 'Fechas que vienen', donde, fila = false }: { today: string; excluir?: string; titulo?: string; donde: string; fila?: boolean }) {
+  const items = excluir ? fechasQueSiguen(today, excluir) : fechasCercanas(today);
+  // Sin agenda cargada (o sin fechas cerca) no se muestra nada: nunca una fila vacía.
+  if (items.length === 0 || AGENDA_EVENTS.length === 0) return null;
+  const chips = items.map(({ fecha, date }) => (
+    <Link key={fecha.slug} to={`/agenda/${fecha.slug}`} className="btn btn--chip" data-ev="explore" data-ev-id={`fecha-${fecha.slug}`} data-ev-label={donde}>
+      {fechaChip(fecha)} · {conDia(fecha) ? formatDay(date).split(',')[0] : formatDay(date)}
+    </Link>
+  ));
+  if (fila)
+    return (
+      <nav className="when-links chip-row fechas-fila" aria-label={titulo}>
+        {chips}
+      </nav>
+    );
+  return (
+    <nav className="barrio-links" aria-labelledby={`fechas-${donde}`}>
+      <h2 id={`fechas-${donde}`} className="section-title">
+        {titulo}
+      </h2>
+      <ul className="chip-row">
+        {chips.map((c) => (
+          <li key={c.key}>{c}</li>
+        ))}
+      </ul>
+    </nav>
+  );
+}

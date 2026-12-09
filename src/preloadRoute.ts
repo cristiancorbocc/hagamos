@@ -4,6 +4,7 @@
 // Solución: antes de montar, se baja el trozo de la ruta actual (en paralelo con la agenda) y se registra en
 // `ssrComponents`, que App ya usa antes que el lazy. Así el primer render es la página completa.
 
+import { landingFromPath, tieneResumen } from './events/landings';
 import { matchRoute } from './router';
 import { ssrComponents } from './ssrComponents';
 
@@ -11,9 +12,10 @@ export async function preloadRoute(path: string): Promise<void> {
   const route = matchRoute(path);
   switch (route.name) {
     case 'home': {
-      const [g, d] = await Promise.all([import('./pages/HomeGuides'), import('./components/ElegiPorMi')]);
+      const [g, d, f] = await Promise.all([import('./pages/HomeGuides'), import('./components/ElegiPorMi'), import('./components/FechasQueVienen')]);
       ssrComponents.Guides = g.HomeGuides;
       ssrComponents.ElegiPorMi = d.ElegiPorMi;
+      ssrComponents.Fechas = f.FechasQueVienen;
       return;
     }
     case 'places':
@@ -61,12 +63,26 @@ export async function preloadRoute(path: string): Promise<void> {
     case 'hoy':
       ssrComponents.Hoy = (await import('./pages/HoyPage')).HoyPage;
       return;
-    case 'landing':
-      // La agenda de hoy lleva además los links a "Qué hacer hoy" por barrio.
-      if (route.path === '/agenda/hoy' || route.path === '/hoy') ssrComponents.HoyLinks = (await import('./components/HoyBarriosLinks')).HoyBarriosLinks;
-      ssrComponents.Nearby = (await import('./pages/AgendaNearby')).AgendaNearby;
+    case 'landing': {
+      // La agenda de hoy lleva además los links a "Qué hacer hoy" por barrio. Fechas que vienen (SEO-01, 09/12/2026): en
+      // las páginas de fecha, hoy y finde; hoy, el finde y las fechas, además su respuesta directa y sus preguntas.
+      const l = landingFromPath(route.path);
+      const [hoyLinks, nearby, fechas, resumen] = await Promise.all([
+        route.path === '/agenda/hoy' || route.path === '/hoy' ? import('./components/HoyBarriosLinks') : null,
+        import('./pages/AgendaNearby'),
+        import('./components/FechasQueVienen'),
+        l && tieneResumen(l) ? import('./components/ResumenLanding') : null,
+      ]);
+      if (hoyLinks) ssrComponents.HoyLinks = hoyLinks.HoyBarriosLinks;
+      ssrComponents.Nearby = nearby.AgendaNearby;
+      ssrComponents.Fechas = fechas.FechasQueVienen;
+      if (resumen) ssrComponents.Resumen = resumen.ResumenLanding;
       return;
+    }
     case 'agenda':
+      ssrComponents.Nearby = (await import('./pages/AgendaNearby')).AgendaNearby;
+      ssrComponents.Fechas = (await import('./components/FechasQueVienen')).FechasQueVienen;
+      return;
     case 'category':
       ssrComponents.Nearby = (await import('./pages/AgendaNearby')).AgendaNearby;
       return;

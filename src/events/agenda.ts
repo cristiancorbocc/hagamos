@@ -2,9 +2,9 @@
 // content/curated-events.json (agenda investigada y verificada), y filtros por momento.
 
 import { SITE_URL } from '../config/site';
-import { addDays, armarAgenda, decodeEntities, fromIso, inWindow, occursBetween, todayInBuenosAires, type AgendaEvent } from './importer';
+import { addDays, armarAgenda, decodeEntities, diaPermitido, fromIso, inWindow, occursBetween, todayInBuenosAires, type AgendaEvent } from './importer';
 
-export { occursBetween };
+export { diaPermitido, occursBetween };
 
 export type AgendaFilter = 'today' | 'weekend' | 'week' | 'all';
 /** Cuándo: un atajo (hoy, finde, 7 días, todo) o un día puntual elegido en el calendario (AAAA-MM-DD). */
@@ -51,8 +51,8 @@ export function lastUpdated(events: readonly AgendaEvent[]): string | null {
   return events.reduce<string | null>((max, e) => (max === null || e.fetchedAt > max ? e.fetchedAt : max), null);
 }
 
-/** Próxima fecha con función desde hoy (para ordenar por “lo que viene primero”). */
-export function nextDate(e: AgendaEvent, today: string): string {
+/** Próxima fecha según sus días o su temporada, sin mirar cierres ni las fechas especiales. */
+function proximoDia(e: AgendaEvent, today: string): string {
   if (e.days) return e.days.find((d) => d >= today) ?? e.days[e.days.length - 1]!;
   let d = e.start > today ? e.start : today;
   if (e.weekdays) {
@@ -61,6 +61,14 @@ export function nextDate(e: AgendaEvent, today: string): string {
     }
     return e.start > today ? e.start : today;
   }
+  return d;
+}
+
+/** Próxima fecha con función desde hoy (para ordenar por “lo que viene primero”); saltea cierres y días sin confirmar. */
+export function nextDate(e: AgendaEvent, today: string): string {
+  const d = proximoDia(e, today);
+  if (diaPermitido(e, d)) return d;
+  for (let x = addDays(d, 1), i = 0; x <= e.end && i < 31; x = addDays(x, 1), i += 1) if (occursBetween(e, x, x)) return x;
   return d;
 }
 
@@ -321,11 +329,11 @@ export const vigente = (e: AgendaEvent, today: string) => inWindow(e, today) && 
  * días sueltos o en días de la semana. Lo que va todos los días de corrido no lleva lista (ya dice “hasta el …”).
  */
 export function proximasFunciones(e: AgendaEvent, today: string, max = 6): string[] {
-  if (e.days) return e.days.filter((d) => d >= today).slice(0, max);
+  if (e.days) return e.days.filter((d) => d >= today && diaPermitido(e, d)).slice(0, max);
   if (!e.weekdays) return [];
   const out: string[] = [];
   for (let d = e.start > today ? e.start : today; d <= e.end && out.length < max; d = addDays(d, 1)) {
-    if (e.weekdays.includes(fromIso(d).getUTCDay())) out.push(d);
+    if (e.weekdays.includes(fromIso(d).getUTCDay()) && diaPermitido(e, d)) out.push(d);
   }
   return out;
 }

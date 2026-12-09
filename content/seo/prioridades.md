@@ -15,14 +15,24 @@ La guía de piletas sigue primera (391 impr., 10 clics, pos. 8,2). `noResults` e
 
 | # | Tarea | Página o búsqueda | Por qué (el dato) | Visitas esperadas | Tipo | Estado |
 |---|---|---|---|---|---|---|
-| 1 | Páginas de las fechas que vienen (Navidad, 31/12, Año Nuevo, findes de enero) con título y fechas exactas | "qué hacer el 31 de diciembre en buenos aires" (pos. 3, 1 clic) | El feriado del 8 fue lo que más trajo | Alta | Mejorar | En curso (09/12): Navidad y Año Nuevo ya llevan el día exacto en título y h1; 31/12 y diciembre 2026 ya lo tenían; hoy y finde se fechan solos. Falta Nochebuena, Reyes y findes de enero |
+| 1 | Páginas de las fechas que vienen (Navidad, 31/12, Año Nuevo, findes de enero) con título y fechas exactas | "qué hacer el 31 de diciembre en buenos aires" (pos. 3, 1 clic) | El feriado del 8 fue lo que más trajo | Alta | Mejorar | Hecho (09/12, SEO-01): Nochebuena, Navidad, 31/12, Año Nuevo y Reyes indexables desde hoy y en el sitemap, con 8+ planes que su fuente confirma para ese día; enlazadas desde la portada, la agenda, la página del 8 y la guía de fiestas. Falta: findes de enero |
 | 2 | Que la curaduría sume fichas "gratis" en barrios sur y oeste | `/agenda/gratis` (pos. 21) | Pocas impresiones, aparece | Alta | Mejorar | Pendiente (curador) |
-| 3 | Guía de Navidad y Año Nuevo a primera página | "qué hacer en Navidad y Año Nuevo" | Pos. 15,2, la más cercana | Media | Mejorar | Pendiente |
+| 3 | Guía de Navidad y Año Nuevo a primera página | "qué hacer en Navidad y Año Nuevo" | Pos. 15,2, la más cercana | Media | Mejorar | En curso (09/12): ya enlaza a las páginas de Navidad y Año Nuevo |
 | 4 | Guía del finde largo: pasada la fecha, apuntar al próximo finde | guía del 8 de diciembre | 127 impr., CTR 1,6 % | Media | Mejorar | Hecho (09/12, desde ayer) |
 | 5 | Versión en inglés de Navidad/Año Nuevo con `alternate` | "Christmas in Buenos Aires" | Turistas | Media | Crear | Pendiente |
 | 6 | Títulos de Café Plaza y Acuario Bar (nearTop, pos. 6 a 10 y 7) | "café plaza caballito", "acuario bar fotos" | 18 y 2 impr., 1 clic | Baja | Mejorar | Hecho (09/12), medir desde el 23/12 |
 | 7 | Probar otra variante de título en la guía de pareja (pos. 66,7) | "planes en pareja" | Cambió el 06/12; esperar 14 días (20/12) | Baja | Mejorar | En medición |
 | 8 | 347 textos cortados con "…" (descripciones de agenda curada) | `/agenda/ct-*` | Backlog técnico | Baja | Técnico | Pendiente, por tandas |
+
+## Métrica de las páginas de fechas (SEO-01, 09/12/2026)
+- **Qué se mide:** sesiones que llegan desde Google a cada página de fecha en los dos días previos y en su día: `/agenda/nochebuena`,
+  `/agenda/navidad`, `/agenda/fin-de-ano`, `/agenda/ano-nuevo` y `/agenda/dia-de-reyes`.
+- **Contra qué:** `/agenda/feriado-8-de-diciembre` trajo 74 sesiones de Google del 06 al 08/12: 4, 37 el día anterior y 33 el
+  feriado (GA4, consultado el 09/12; el pedido de SEO-01 hablaba de 73). Meta: cada página, 74 o más en esos tres días.
+- **Cómo:** GA4, sesiones con `sessionSource` = google y `landingPage` = la página, por `date`; Search Console, clics e
+  impresiones de esa URL. Se anota acá el 26/12 (24 y 25), el 02/01 (31 y 1/1) y el 07/01 (Reyes).
+- **Para que no caigan a noindex:** el 1/1 tiene 8 planes, justo el mínimo, y el 24/12 tiene 9: la curaduría suma más
+  para esos días.
 
 ## Lo que pasó con la vez anterior
 - Quick wins del 06/12 y del 08/12 (Hormiga Negra: 34 impr., pos. 11,4; Peñón del Águila): aún sin 14 días; se miden desde el 20/12 y el 22/12. Hormiga Negra sigue con 0 clics.

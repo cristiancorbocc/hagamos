@@ -60,6 +60,7 @@ para sumar o sacar actividades.
      - `category`: una de Teatro, Música, Cine, Danza, Fiesta, Infantil, Exposición, Feria, Gastronomía, Deporte, Paseo u Otros;
      - `barrio`: el barrio real de la Ciudad;
      - `start` y `end`; `days` si son fechas sueltas; `weekdays` y `recurring: true` si es cartelera;
+     - `abre` / `cierra`: días que la fuente confirma abiertos o cerrados (`fuenteFechas` si lo dice otra URL). Nochebuena, Navidad, el 31/12 y el 1/1 cuentan solo con `days`, un plan de ese solo día o `abre` (09/12/2026, `docs/PROTOCOLO_CURADURIA.md`);
      - `schedule`: con tus palabras, tal como lo informa la fuente;
      - `free: true` solo si la fuente dice gratis o entrada libre; si no, `null` (no saber el costo no frena la publicación);
      - `sourceUrl`: la página exacta, en https;

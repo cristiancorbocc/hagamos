@@ -36,6 +36,9 @@ Mapa completo del sistema (rutinas, piezas, controles, estándar): `docs/SEO_GEO
   intenciones: una entrada en `INTENCIONES` con filtro de datos reales, nunca texto sin datos.
 - `/agenda/hoy`, `/agenda/este-finde` y `/agenda/gratis` llevan la fecha real en título y h1 (`datedLanding`, se
   recalcula en cada build). `/hoy`, `/finde` y `/gratis` son la misma página con canonical a la de la agenda.
+- Fechas especiales (`/agenda/<fecha>`, `FECHAS`): se indexan 45 días antes con 8+ planes (`MINIMO_ACTIVIDADES`, nunca
+  bajarlo); Nochebuena, Navidad, 31/12 y 1/1 cuentan solo planes que su fuente confirma para ese día (09/12/2026, SEO-01;
+  `docs/SEO_GEO.md`).
 - Títulos de actividades: "Título en Sala: fechas y horarios" (`eventSeoTitles`). Quick wins de lugares con datos de
   Search Console en `src/seo/quickWins.ts`: revisarlos cuando haya datos nuevos.
 - Guías sin tabla propia muestran "De un vistazo" automática (`src/blog/glance.ts`) con los lugares que recomiendan.

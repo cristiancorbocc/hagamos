@@ -34,6 +34,9 @@ Horas de Buenos Aires (UTC−3).
 
 ## Cambios recientes (lo último arriba)
 
+- **09/12 — Fechas de fin de año** (SEO-01, `docs/SEO_GEO.md`): 24/12, 25/12, 31/12, 1/1 y Reyes indexables desde hoy,
+  con 9, 9, 10, 8 y 29 planes confirmados para ese día; enlazadas desde portada, agenda y la del 8. Métrica: `content/seo/prioridades.md`.
+  El resumen de hoy, finde y fechas se baja aparte: JS inicial en 149,8 de 150 kB.
 - **09/12 — Redes sin duplicados y YouTube en hora** (RED-01, RED-02, LOOP-01; `DECISIONS.md`): cada red queda en main
   apenas publica (`registro.mjs`); YouTube sale en el mismo bucle y antes de subir mira registro, huella y título en el
   canal; `evolve-formats` y `voz-evolutiva` en **solo informe** hasta 6 piezas con datos reales.
@@ -114,7 +117,7 @@ Horas de Buenos Aires (UTC−3).
 0b. 10/12: que la rutina de las 01:00 haga los dos modos (bitácora con "Ticketeras" y la lista de búsquedas) y ataque ferias, gastronomía y stand-up desde la agenda mensual de la Ciudad y LINDA; posible script que lea la hora de AllAccess (`startDateString`) solo.
 1. 09/12 en adelante: en GA, `blog_cta` (arriba contra final) y el test (cuántos llegan al resultado) con la medición
    ya limpia; comparar las sesiones desde Argentina contra la semana anterior.
-2. SEO: páginas de Navidad, Año Nuevo y findes de enero listas con días de anticipación (lo que hoy trae Google).
+2. SEO: el 1/1 tiene 8 planes, justo el mínimo (el 24/12, 9): el curador suma más para esos días. Medir Google por fecha el 26/12, 02/01 y 07/01. Faltan los findes de enero.
 3. Lunes 14/12: primera corrida de `evolve-formats.mjs` en solo informe (hoy 3 de 26 piezas tienen datos reales: leer
    lo que propone) y primera lectura de `content/social/reels-prueba.md` (5 reels de cada lado). LOOP-01 de fondo,
    pendiente: pruebas acumulativas, vistas como percentil por red y los scores 3 y 2 de los fijos como "sin dato".

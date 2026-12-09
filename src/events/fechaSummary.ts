@@ -1,0 +1,121 @@
+// Resumen de las páginas de fechas especiales (/agenda/<fecha>; SEO-01, 09/12/2026): respuesta directa, descripción
+// para buscadores y preguntas frecuentes, con la agenda verificada del día del build. Va aparte de landingSummary.ts
+// para no sumar peso a la primera visita: en el navegador lo baja solo una página de fecha (components/ResumenLanding.tsx).
+import { filterEvents, formatLongDay } from './agenda';
+import { CATEGORY_INFO } from './categories';
+import type { AgendaEvent, Category } from './importer';
+import { FERIADOS_FUENTE, conDia, diaLargo, enFecha, fechaChip, fechaConDia, fechasQueSiguen, proximaFecha, type FechaEspecial } from './fechas';
+import type { Landing } from './landings';
+import { join, label, plural, specific, type LandingSummary } from './landingSummary';
+
+const capital = (s: string) => s.charAt(0).toUpperCase() + s.slice(1);
+
+/**
+ * Fecha que ya pasó (SEO-01, 09/12/2026): la misma URL sigue sirviendo. Dice cuándo vuelve y deriva a las fechas que
+ * siguen (la del 8/12 manda a Nochebuena, Navidad, el 31, Año Nuevo y Reyes); abajo, la agenda de los próximos 7 días.
+ */
+function pasadaSummary(landing: Landing, f: FechaEspecial, events: readonly AgendaEvent[], today: string): LandingSummary | null {
+  const ultima = landing.pasada;
+  const proxima = proximaFecha(f, today);
+  if (!ultima || !proxima) return null;
+  const siguen = fechasQueSiguen(today, f.slug, 5);
+  const semana = filterEvents(events, 'week', today);
+  const yaPaso = `${capital(f.name)} de ${ultima.slice(0, 4)} ya pasó. La próxima vez es el ${diaLargo(proxima)} de ${proxima.slice(0, 4)}${f.feriado ? ' (feriado nacional)' : ''}.`;
+  const sigue = siguen.length > 0 ? ` Lo que sigue en Buenos Aires: ${join(siguen.slice(0, 3).map((x) => fechaConDia(x.fecha, x.date)))}.` : '';
+  const text = `${yaPaso}${sigue} Abajo, ${plural(semana.length, 'actividad', 'actividades')} de los próximos 7 días, con horario, lugar y enlace a la fuente oficial.`;
+  const description = `${capital(f.name)} de ${ultima.slice(0, 4)} ya pasó; vuelve el ${diaLargo(proxima)} de ${proxima.slice(0, 4)}.${siguen.length > 0 ? ` Lo que sigue: ${join(siguen.map((x) => fechaChip(x.fecha)))}.` : ''}`;
+  const faq: LandingSummary['faq'] = [
+    {
+      q: `¿Qué día cae ${f.name} ${/\d/.test(f.name) ? 'de' : 'en'} ${proxima.slice(0, 4)}?`,
+      a: `El ${diaLargo(proxima)} de ${proxima.slice(0, 4)}.${f.feriado ? ` Es feriado nacional por ${f.motivo}, según el calendario oficial (${FERIADOS_FUENTE}).` : ''} Unas semanas antes, esta página vuelve a mostrar los planes de ese día.`,
+    },
+  ];
+  if (siguen.length > 0)
+    faq.push({
+      q: '¿Qué fechas especiales vienen en Buenos Aires?',
+      a: `${join(siguen.map((x) => `${fechaChip(x.fecha)}, el ${diaLargo(x.date)} (/agenda/${x.fecha.slug})`))}. Cada página muestra los planes de ese día con su fuente oficial.`,
+    });
+  faq.push({
+    q: '¿De dónde salen estas actividades?',
+    a: 'De fuentes oficiales: Turismo BA, el Complejo Teatral de Buenos Aires y el Palacio Libertad, entre otras, y de la agenda que verificamos en la página de cada sala. Se actualiza todos los días; antes de ir, confirmá el horario en la fuente.',
+  });
+  return { text, description, faq };
+}
+
+/** Página de una fecha especial: respuesta directa arriba (qué es ese día y qué hay), para Google y las IA. */
+export function fechaSummary(landing: Landing, events: readonly AgendaEvent[], today: string): LandingSummary | null {
+  const f = landing.fecha;
+  if (!f) return null;
+  if (landing.pasada) return pasadaSummary(landing, f, events, today);
+  const day = landing.when;
+  const list = filterEvents(events, day, today);
+  if (list.length === 0) return null;
+  const year = day.slice(0, 4);
+  const fecha = `${formatLongDay(day)} de ${year}`;
+  const free = list.filter((e) => e.free === true);
+  const byCat = new Map<Category, number>();
+  for (const e of list) byCat.set(e.category as Category, (byCat.get(e.category as Category) ?? 0) + 1);
+  const cats = join(
+    [...byCat.entries()]
+      .filter(([c]) => specific(c))
+      .sort((a, b) => b[1] - a[1])
+      .slice(0, 3)
+      .map(([c, n]) => `${n} de ${(CATEGORY_INFO[c]?.label ?? c).toLowerCase()}`),
+  );
+  const what = f.feriado ? `es feriado nacional por ${f.motivo}` : `es ${f.motivo}`;
+  const Name = capital(f.name);
+  const en = enFecha(f);
+  // "El 31 de diciembre de 2026 (jueves)" y no "El 31 de diciembre (jueves 31 de diciembre de 2026)": sin repetir el día.
+  const diaSemana = formatLongDay(day).split(' ')[0];
+  const cuando = conDia(f) ? `${Name} de ${year} (${diaSemana})` : `${Name} (${fecha})`;
+  const cuandoCorto = conDia(f) ? `${Name} (${diaSemana})` : `${Name} (${formatLongDay(day)})`;
+  const cats2 = join(
+    [...byCat.entries()]
+      .filter(([c]) => specific(c))
+      .sort((a, b) => b[1] - a[1])
+      .slice(0, 2)
+      .map(([c, n]) => `${n} de ${(CATEGORY_INFO[c]?.label ?? c).toLowerCase()}`),
+  );
+  const faq: LandingSummary['faq'] = [];
+  let text: string;
+  let description: string;
+  if (f.estricta) {
+    // Noches y feriados de fin de año (09/12/2026): solo lo que la fuente confirma para ese día, y se dice así.
+    description = `${cuandoCorto} en Buenos Aires: ${plural(list.length, 'plan', 'planes')} con función confirmada por su fuente${cats2 ? `, entre ellos ${cats2}` : ''}. Solo lo que abre ese día.`;
+    const freeText = free.length > 0 ? ` ${plural(free.length, 'es gratis', 'son gratis')}: ${join(free.slice(0, 3).map(label))}.` : '';
+    text = `${cuando} ${what}. Muchos museos, teatros y salas cierran o cambian el horario, así que acá van solo los planes que su fuente confirma para ese día: ${list.length}${cats ? `, entre ellos ${cats}` : ''}.${freeText} Abajo están todos, con horario, lugar y enlace a la fuente oficial.`;
+    faq.push(
+      {
+        q: `¿Qué hacer ${en} en Buenos Aires?`,
+        a: `${plural(list.length, 'plan', 'planes')} con función confirmada por su fuente para el ${formatLongDay(day)}${cats ? `: ${cats}` : ''}. Algunos: ${join(list.slice(0, 4).map(label))}.`,
+      },
+      {
+        q: `¿Qué abre ${en} en Buenos Aires?`,
+        a: `Lo que su fuente confirma para ese día: ${join(list.slice(0, 6).map(label))}. Si un museo o una sala no está en esta página, no confirmamos que abra: consultá su página oficial antes de ir.`,
+      },
+    );
+  } else {
+    const freeText = free.length > 0 ? ` ${plural(free.length, 'es gratis', 'son gratis')}, por ejemplo ${join(free.slice(0, 3).map(label))}.` : '';
+    // Descripción armada (no el texto recortado): entra entera en 160 caracteres, sin "…".
+    description = `${cuandoCorto} en Buenos Aires: ${plural(list.length, 'actividad', 'actividades')} con fecha ese día${cats2 ? `, entre ellas ${cats2}` : ''}${free.length > 0 ? `; ${plural(free.length, 'es gratis', 'son gratis')}` : ''}.`;
+    text = `${cuando} ${what}. Ese día hay ${plural(list.length, 'actividad', 'actividades')} en la Ciudad de Buenos Aires${cats ? `, entre ellas ${cats}` : ''}.${freeText} Abajo están todas, con horario, lugar y enlace a la fuente oficial.`;
+    faq.push({
+      q: `¿Qué hacer ${en} en Buenos Aires?`,
+      a: `${plural(list.length, 'actividad', 'actividades')} con fecha ese día en la agenda verificada${cats ? `: ${cats}` : ''}. Algunas: ${join(list.slice(0, 4).map(label))}.`,
+    });
+  }
+  if (free.length > 0)
+    faq.push({ q: `¿Qué hay gratis ${en} en Buenos Aires?`, a: `${plural(free.length, 'actividad gratis', 'actividades gratis')}, entre ellas ${join(free.slice(0, 5).map(label))}.` });
+  const aviso = f.estricta
+    ? 'Muchos museos, teatros y salas cierran o cambian el horario: en esta página van solo los planes que su fuente confirma para ese día.'
+    : f.feriado
+      ? 'Muchos museos y teatros abren igual; confirmá el horario en la fuente de cada actividad.'
+      : 'Muchos lugares cambian el horario ese día; confirmá en la fuente de cada actividad.';
+  faq.push({
+    q: `¿${Name} de ${year} es feriado?`,
+    a: f.feriado
+      ? `Sí: es feriado nacional por ${f.motivo}, según el calendario oficial (${FERIADOS_FUENTE}). ${aviso}`
+      : `No es feriado nacional: es ${f.motivo}. ${aviso}`,
+  });
+  return { text, description, faq };
+}

@@ -17,9 +17,10 @@ import { JUEGOS_FAQ } from '../juegos/faq';
 import { FAMOSOS as FAMOSOS_JUEGO } from '../juegos/famosos';
 import { FAMOSO_VIDEO } from '../juegos/famosoPorBarrio';
 import { FINDE_OG_PATH } from '../events/findeOg';
-import { FECHAS, MINIMO_ACTIVIDADES, fechaLanding, fechasCercanas } from '../events/fechas';
+import { FECHAS, MINIMO_ACTIVIDADES, estadoFecha, fechaChip, fechaLanding, fechasCercanas, fechasQueSiguen } from '../events/fechas';
 import { LANDINGS, datedLanding, weekendLabel, type Landing } from '../events/landings';
 import { landingSummary } from '../events/landingSummary';
+import { fechaSummary } from '../events/fechaSummary';
 import { eventSummary } from '../events/eventSummary';
 import { eventPhoto } from '../photos/eventPhoto';
 import { startDateTime } from '../events/times';
@@ -107,6 +108,8 @@ export interface PageMeta {
   listed: boolean;
   /** Página privada o de error: siempre noindex y sin canonical. */
   noindex?: boolean;
+  /** Con noindex: "noindex, follow" (la página no se indexa pero sus links cuentan; p. ej. una fecha que todavía no toca). */
+  follow?: boolean;
   /** Idioma si no es español (p. ej. "en"). */
   lang?: string;
   /** Versiones en otros idiomas: idioma → ruta (hreflang). */
@@ -604,27 +607,40 @@ function blogPages(): PageMeta[] {
 /** Páginas temáticas de la agenda con las actividades que hoy cumplen cada filtro. */
 function landingPages(events: readonly AgendaEvent[], today: string): PageMeta[] {
   if (events.length === 0) return [];
-  // Fechas especiales (feriados, Navidad…): se listan desde 30 días antes y con agenda suficiente; si no, la página
-  // existe (la ruta es fija) pero no se indexa, para no publicar una página flaca.
-  const cercanas = new Set(fechasCercanas(today).map((x) => x.fecha.slug));
+  // Fechas especiales (feriados, Navidad…; SEO-01, 09/12/2026): se indexan desde DIAS_ANTES días antes con
+  // MINIMO_ACTIVIDADES planes o más (en las de fin de año, solo los confirmados para ese día) y, cuando ya pasaron, la
+  // misma URL sigue indexada derivando a lo que sigue. Si no, la página existe pero queda en "noindex, follow".
   const fechas = FECHAS.map((f) => fechaLanding(f, today)).filter((l): l is Landing => l !== null);
   return [...LANDINGS.map((l) => datedLanding(l, today)), ...fechas].map<PageMeta>((l) => {
     const list = filterEvents(events, l.when, today, l.free === true).filter((e) => !l.zone || zoneOf(e) === l.zone);
-    const summary = landingSummary(l, events, today);
+    const summary = l.fecha ? fechaSummary(l, events, today) : landingSummary(l, events, today);
+    const estado = l.fecha ? estadoFecha(l.fecha, today) : null;
+    const indexable = !l.fecha || ((estado === 'cercana' || estado === 'pasada') && list.length >= MINIMO_ACTIVIDADES);
+    // Fecha que ya pasó: la lista de lo que sigue (las actividades de la semana no son de esa fecha).
+    const siguenLd: JsonLd[] = l.pasada
+      ? [
+          {
+            '@context': 'https://schema.org',
+            '@type': 'ItemList',
+            name: 'Fechas especiales que siguen en Buenos Aires',
+            itemListElement: fechasQueSiguen(today, l.fecha?.slug).map((x, i) => ({ '@type': 'ListItem', position: i + 1, url: absoluteUrl(`/agenda/${x.fecha.slug}`), name: fechaChip(x.fecha) })),
+          },
+        ]
+      : [];
     return {
       path: l.path,
       file: l.file,
       // El finde con su propia vista previa (planes gratis y fecha), regenerada en cada build: scripts/og-finde.mjs.
       ...(l.when === 'weekend' && !l.zone && !l.free ? { image: { path: FINDE_OG_PATH, alt: 'Planes gratis de este fin de semana en Buenos Aires, con la fecha' } } : {}),
       title: seoTitle(l.seoTitle, SITE_NAME),
-      description: clip(summary?.text ?? l.description),
+      description: clip(summary?.description ?? summary?.text ?? l.description),
       type: 'website' as const,
       jsonLd: [
-        ...list.slice(0, 30).map(eventLd),
+        ...(l.pasada ? siguenLd : list.slice(0, 30).map(eventLd)),
         ...(summary ? [faqLd(summary.faq.map((f) => ({ question: f.q, answer: f.a })))] : []),
         crumbsLd([['Agenda', '/agenda'], [l.title, l.path]]),
       ],
-      ...(l.fecha && (!cercanas.has(l.fecha.slug) || list.length < MINIMO_ACTIVIDADES) ? { listed: false, noindex: true } : { listed: true }),
+      ...(indexable ? { listed: true } : { listed: false, noindex: true, follow: true }),
     };
   });
 }
@@ -1281,8 +1297,8 @@ const escapeText = (s: string) => s.replace(/&/g, '&amp;').replace(/</g, '&lt;')
 /** JSON dentro de <script>: evita cerrar la etiqueta desde el contenido. */
 const safeJson = (data: unknown) => JSON.stringify(data).replace(/</g, '\\u003c');
 
-export function robotsContent(indexing = INDEXING_ENABLED): string {
-  return indexing ? 'index, follow, max-snippet:-1, max-image-preview:large' : 'noindex, nofollow';
+export function robotsContent(indexing = INDEXING_ENABLED, follow = false): string {
+  return indexing ? 'index, follow, max-snippet:-1, max-image-preview:large' : follow ? 'noindex, follow' : 'noindex, nofollow';
 }
 
 /** Etiquetas <head> específicas de la página. */
@@ -1291,7 +1307,7 @@ export function headTags(page: PageMeta, indexing = INDEXING_ENABLED): string {
   return [
     `<title>${escapeText(page.title)}</title>`,
     `<meta name="description" content="${escapeAttr(page.description)}" />`,
-    `<meta name="robots" content="${robotsContent(indexing && !page.noindex)}" />`,
+    `<meta name="robots" content="${robotsContent(indexing && !page.noindex, indexing && page.follow === true)}" />`,
     ...(GOOGLE_SITE_VERIFICATION ? [`<meta name="google-site-verification" content="${escapeAttr(GOOGLE_SITE_VERIFICATION)}" />`] : []),
     ...(PINTEREST_DOMAIN_VERIFY ? [`<meta name="p:domain_verify" content="${escapeAttr(PINTEREST_DOMAIN_VERIFY)}" />`] : []),
     ...(page.noindex ? [] : [`<link rel="canonical" href="${url}" />`]),
@@ -1358,6 +1374,10 @@ export function llmsTxt(missions: readonly Mission[], events: readonly AgendaEve
   const sources = [...new Set(events.map((e) => `${e.sourceName} (${e.sourceLicense})`))].join('; ');
   const today = todayInBuenosAires();
   const weekend = filterEvents(events, 'weekend', today).slice(0, 25);
+  // Fechas especiales que se indexan hoy (SEO-01, 09/12/2026): las mismas que entran al sitemap.
+  const fechas = fechasCercanas(today)
+    .map(({ fecha, date }) => ({ fecha, n: filterEvents(events, date, today).length, l: fechaLanding(fecha, today) }))
+    .filter((x): x is typeof x & { l: Landing } => x.l !== null && x.n >= MINIMO_ACTIVIDADES);
   const planes = planSets(events, today);
   const categories = presentCategories(events)
     .map((c) => `- [${CATEGORY_INFO[c].label}](${absoluteUrl(categoryPath(c))}): ${events.filter((e) => e.category === c).length} actividades vigentes.`)
@@ -1429,6 +1449,18 @@ export function llmsTxt(missions: readonly Mission[], events: readonly AgendaEve
     '',
     ...(events.length > 0
       ? ['## Agenda por momento, precio y zona', '', LANDINGS.map((l) => datedLanding(l, today)).map((l) => `- [${l.title}](${absoluteUrl(l.path)}): ${l.description}`).join('\n'), '']
+      : []),
+    ...(fechas.length > 0
+      ? [
+          '## Fechas especiales en Buenos Aires',
+          '',
+          'Una página por fecha con los planes de ese día y la fuente oficial de cada uno. En Nochebuena, Navidad, el 31 de diciembre y Año Nuevo muchos museos, teatros y salas cierran o cambian el horario: ahí van solo los planes que su fuente confirma para ese día.',
+          '',
+          fechas
+            .map((x) => `- [${x.l.title}](${absoluteUrl(x.l.path)}): ${x.n} ${x.fecha.estricta ? 'planes con función confirmada ese día' : 'actividades ese día'}${x.fecha.feriado ? ' (feriado nacional)' : ''}.`)
+            .join('\n'),
+          '',
+        ]
       : []),
     ...(weekend.length > 0
       ? [
