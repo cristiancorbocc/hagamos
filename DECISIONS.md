@@ -70,6 +70,15 @@ veces la misma pieza, y que el motor de formatos deje de archivar a ciegas. Deta
   lo atrasado se pone al día de a 3 por corrida. Antes de subir mira el registro, la huella (etiqueta
   `chehagamos-<pieza>` en cada Short) y el mismo título en los últimos 50 videos del canal (3 unidades de cuota). Un
   título igual de otra pieza no se sube (queda omitido con el motivo). Las historias de Instagram pasan al final.
+- **YouTube tiene un tope de subidas por canal** (verificado el 09/12 a la tarde): rechaza con "The user has exceeded
+  the number of videos they may upload" (no es la cuota de la API). En las 24 h previas el canal había subido 12 Shorts
+  (2 duplicados y 3 atrasadas del 08/12): las piezas de las 17:30 y 18:30 salieron en las otras redes y en YouTube
+  esperan. Desde la 11.ª subida rechaza y sigue rechazando con 10 en la ventana: ronda las 10 por 24 h. El robot lo toma
+  como corte (no insiste en esa corrida) y lo reintenta mientras la pieza esté en sus 6 h. Con 6 turnos desde el 10/12
+  entra, siempre que no haya duplicados. Si YouTube rechaza el pedido con la huella por otro motivo, sube sin ella.
+- **El resumen y las fallas de cada turno se leen sin login**: el log de GitHub pide admin, así que `publish.mjs` los
+  deja como anotaciones de la corrida ("Resumen del turno" y "No se pudo publicar"), en una línea y con los tokens
+  tapados. Así se encontró el tope de YouTube.
 - **Motor de formatos y voz en solo informe**: `evolve-formats` y `voz-evolutiva` no gradúan ni archivan nada hasta
   6 piezas con datos reales (retención medida o alguna interacción). El lunes 14/12 iba a graduar el cierre
   "sin-vueltas" con 1 sola pieza con datos. Queda pendiente lo de fondo de LOOP-01: pruebas acumulativas, vistas como

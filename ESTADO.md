@@ -44,6 +44,8 @@ Horas de Buenos Aires (UTC−3).
   `DECISIONS.md`): cada red queda en main apenas publica (`registro.mjs`); YouTube sale en el mismo bucle y antes de
   subir mira registro, huella y título en el canal; lo que ya salió en todas sus redes no vuelve al control de cada
   turno (`controlDelTurno`); `evolve-formats` y `voz-evolutiva` en **solo informe** hasta 6 piezas con datos reales.
+  Turnos de las 17:30 y 18:30: en hora en IG, TikTok, FB, Threads e historias; YouTube frenado por el **tope de subidas
+  del canal** (~10 en 24 h). El resumen y las fallas de cada turno quedan en las anotaciones de la corrida (sin login).
 - **09/12 — Decisiones del dueño, 2.ª tanda** (`DECISIONS.md`): alarma de robots al mail de chehagamos (se prende
   cuando el mail de avisos de GitHub sea ese); reportes y búsquedas a un repo privado (plantilla lista); ninguna foto
   ilustrativa con personas reconocibles; Moria y Sofovich se quedan; #16–18 con prioridad del orquestador; guías
@@ -108,8 +110,8 @@ Horas de Buenos Aires (UTC−3).
   exactas con bandas (La Trastienda, El Viejo Almacén)
   y el Moderno repetido (galería y `sala-moderno-02`). De antes: 31 lugares sin `extra`; 48 de porteños con foto libre;
   banco visual con 63 de Pexels y 14 libres (08/12; sumar atmosféricas o fotos propias del dueño).
-- 👤 Duplicados del 09/12 a las 12:30: pasar a privado el Short `tOOdv31Kdro` en YouTube Studio y borrar el segundo
-  reel de "Sívori o Arte Popular" en Instagram (a mano) y en Facebook (a mano o con su OK, por `borrar-facebook.json`).
+- Duplicados del 09/12 a las 12:30: el reel de Facebook lo borró el robot (18:55); YouTube e Instagram, el dueño.
+  👤 `tOOdv31Kdro` todavía figuraba público en los datos del canal de las 18:55: confirmarlo en YouTube Studio.
 - Ojo con el CI: los cambios en `content/**` (agenda curada) ya no pasan el control completo en GitHub; los curadores corren `npm run check` antes de pushear y Cloudflare frena si el build falla.
 - GA4 limpio desde el 08/12 por la tarde (`docs/AUDITORIA_ANALYTICS.md`: de 541 sesiones en 28 días, 160 eran
   personas); `?equipo=1` marca dispositivos del equipo. Mirar "sesiones con interacción" y `latest.json`.
@@ -120,6 +122,8 @@ Horas de Buenos Aires (UTC−3).
 0a. Cuando el mail de avisos de GitHub sea chehagamos@gmail.com: prender `alarma.yml` (descomentar el cron) y que el orquestador despache cada aviso.
 0b. 10/12: que la rutina de las 01:00 haga los dos modos (bitácora con "Ticketeras" y la lista de búsquedas) y ataque ferias, gastronomía y stand-up desde la agenda mensual de la Ciudad y LINDA; posible script que lea la hora de AllAccess (`startDateString`) solo.
 0c. Turnos del 09/12 a la noche y del 10/12: "Guardar lo publicado y los datos" en verde (un choque deja "Resuelto al guardar").
+0d. 09/12 desde ~21:53: el tope de YouTube debería liberarse (24 h después de la tanda de anoche). Confirmar que suben
+   solas las piezas de las 17:30, 18:30 y 20:30 (6 h cada una); si siguen rechazadas, mirar las anotaciones del turno.
 1. 09/12 en adelante: en GA, `blog_cta` (arriba contra final) y el test (cuántos llegan al resultado) con la medición
    ya limpia; comparar las sesiones desde Argentina contra la semana anterior.
 2. SEO: el 1/1 tiene 8 planes, justo el mínimo (el 24/12, 9): el curador suma más para esos días. Medir Google por fecha el 26/12, 02/01 y 07/01. Faltan los findes de enero.

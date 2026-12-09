@@ -16,8 +16,12 @@ Leé `docs/REDES_PLAYBOOK.md`, `docs/EQUIPO_REDES.md` y `.claude/agents/social-m
 - **Nunca dos veces la misma pieza (09/12/2026, RED-01/RED-02)**: cada red queda en main apenas responde
   (`registro.mjs`); YouTube va en el mismo bucle del turno, sin esperar a otra red, y antes de subir mira registro,
   huella `chehagamos-<pieza>` y título en el canal. Un duplicado se previene: Instagram no deja borrar por API, el
-  token de YouTube no puede privatizar y en Facebook se borra solo a pedido del dueño (`borrar-facebook.json`).
-  Nunca se edita a mano `content/social/publicado/` para "forzar" una republicación.
+  token de YouTube no puede privatizar y en Facebook se borra solo a pedido del dueño (`borrar.json`).
+  Nunca se edita a mano `content/social/publicado/` para "forzar" una republicación. Además, cada duplicado gasta el
+  **tope de subidas del canal de YouTube** (~10 en 24 h, 09/12): pasado el tope, las piezas esperan en YouTube.
+- **Mirar un turno sin el log (09/12/2026)**: el log de GitHub pide admin. El resumen y las fallas de cada turno quedan
+  como anotaciones de la corrida ("Resumen del turno", "No se pudo publicar"), en su página pública o en la API
+  (`/check-runs/<job>/annotations`). Junto con los `at` de `content/social/publicado/<pieza>.json`, alcanza.
 - **El motor de formatos decide con datos (09/12/2026, LOOP-01)**: `evolve-formats` y `voz-evolutiva` solo informan
   hasta 6 piezas con datos reales por formato, cierre o perfil. No graduar ni archivar a mano con índices en 0.
 - **Regla de 4 h (las 5 redes, 06/12/2026)**: cada evento de la agenda que nombra una pieza empieza 4 h o más después

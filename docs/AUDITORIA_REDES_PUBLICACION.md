@@ -47,6 +47,7 @@ Fuentes: `content/social/publicado/*.json` (hora real de cada red contra la pedi
 | 10 | Una historia de Instagram con error al publicar | 08/12 15:30 (salió 16:58): `media_publish → The requested resource does not exist` en `stories` | Sin confirmar (falla de la API de Meta con esa historia) | Abierto: mirar si se repite |
 | 11 | **La misma pieza dos veces** | 08/12 22:00 en YouTube ("Calor en Buenos Aires", 01:07 y 01:14 UTC); 09/12 12:30 en IG, FB y YouTube ("Sívori o Arte Popular", 15:30 y 15:42 UTC) | El respaldo de GitHub llegó tarde y se encoló detrás del Worker; la corrida encolada arrancó con el commit del disparo, sin el registro de la primera, y su guardado final chocó | **Resuelto el 09/12** (ver abajo) |
 | 12 | YouTube casi nunca en hora | Auditoría total RED-02: 6 de 46 Shorts en hora | YouTube iba al final, en otra vuelta, y esperaba a que la pieza saliera antes en otra red | **Resuelto el 09/12** |
+| 13 | YouTube no sube las piezas de las 17:30 y 18:30 | 09/12, corridas de 17:28 a 18:53: "The user has exceeded the number of videos they may upload" (anotación "No se pudo publicar") | Tope de subidas del canal: 12 Shorts en las 24 h previas (2 duplicados del #11 y 3 atrasadas del 08/12); sigue rechazando con 10 en la ventana | El robot lo toma como corte y reintenta mientras la pieza esté en sus 6 h; con 6 turnos desde el 10/12 entra si no hay duplicados |
 
 ## Qué cambió el 08/12
 
@@ -71,7 +72,7 @@ Tests: `src/social/cobertura.test.ts`, `src/social/video-turno.test.ts`, `src/so
 pieza de las 15:30 a las 16:58 (Instagram, Facebook, YouTube y bandeja de TikTok; Threads no, por la regla de 60 min) y,
 al adelantar videos, encontró el #8.
 
-## Qué cambió el 09/12 (#11 y #12)
+## Qué cambió el 09/12 (#11, #12 y #13)
 
 | Cambio | Dónde | Evita |
 |---|---|---|
@@ -82,6 +83,9 @@ al adelantar videos, encontró el #8.
 | YouTube en el mismo bucle, después de Facebook, sin esperar a otra red; atrasadas de a 3 por corrida | `publish.mjs` (`decidirYoutube`) | #12 |
 | Antes de subir a YouTube: registro, huella `chehagamos-<pieza>` y título en los últimos 50 videos del canal | `publish.mjs` (`youtubeSinDuplicar`) | #11 en YouTube aunque se pierda el registro |
 | Historias de Instagram al final de la pieza (un video tarda hasta 6 min) | `publish.mjs` | Demoras en TikTok, Facebook y YouTube |
+| Resumen y fallas del turno como anotaciones de la corrida (una línea, tokens tapados) | `publish.mjs` (`anotacionGithub`) | Fallas sin motivo visible: el log pide admin (#13) |
+| El tope de subidas del canal corta YouTube en la corrida; la pieza queda para la siguiente | `publish.mjs` (`esCuotaYoutube`, `esTopeDelCanal`) | Insistir pieza por pieza en cada corrida (#13) |
+| Si YouTube rechaza el pedido con la huella (y no es cupo), sube sin ella y lo anota | `publish.mjs` (`ytUpload`, `sinHuella`) | Perder el Short por la etiqueta |
 
 Tests: `src/social/registro.test.ts` (repos de git de verdad: corte a mitad de turno, corrida con registro viejo,
 choque con otro push, sin red) y `src/social/youtube-turno.test.ts`.
@@ -101,5 +105,6 @@ choque con otro push, sin red) y `src/social/youtube-turno.test.ts`.
 
 - Puntualidad por turno: comparar `at` de cada red en `content/social/publicado/<stem>.json` con `publishAt` de la cola.
 - Corridas: `https://api.github.com/repos/cristiancorbocc/hagamos/actions/workflows/redes.yml/runs` (pasos en
-  `/runs/<id>/jobs`, avisos en el `check_run_url` + `/annotations`). Los registros completos piden iniciar sesión.
+  `/runs/<id>/jobs`, avisos en el `check_run_url` + `/annotations`: ahí están el "Resumen del turno" y las fallas de
+  `publish.mjs`). Los registros completos piden iniciar sesión.
 - Placas: `node scripts/social/cobertura.mjs --sin-placas` (vacío = todo bien: ninguna falta ni está desactualizada).
