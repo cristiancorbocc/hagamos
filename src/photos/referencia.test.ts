@@ -115,11 +115,12 @@ describe('fotos de referencia sin personas reconocibles (dueño, 09/12/2026; CON
     expect(conSenales).toEqual([]);
   });
 
-  it('cada foto revisada sigue en el sitio como referencia y tiene su motivo', () => {
-    const usadas = new Set(deReferencia.map(([, file]) => file));
+  it('cada foto revisada a mano tiene su motivo con fecha', () => {
+    // Una revisada que dejó de usarse no frena nada (si vuelve, la revisión sigue valiendo): así un curador que cambia
+    // una ilustrativa por la foto exacta no rompe el check.
     for (const [file, motivo] of Object.entries(FOTOS_REVISADAS)) {
-      expect(usadas.has(file), file).toBe(true);
-      expect(motivo.length, file).toBeGreaterThan(30);
+      expect(file).toMatch(/\.(jpe?g|png|webp|tiff?)$/i);
+      expect(motivo, file).toMatch(/\S.{20,}\(\d{2}\/\d{2}\/\d{4}\)\.$/);
     }
   });
 

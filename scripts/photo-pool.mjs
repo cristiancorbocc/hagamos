@@ -37,6 +37,9 @@ const clean = (s) =>
     .trim()
     .replace(/^Unknown author.*$/i, '')
     .replace(/^No machine-readable author provided\. (.+?) assumed.*$/i, '$1')
+    // «The original uploader was X at English Wikipedia.»: /creditos-fotos está en español (check de idioma).
+    .replace(/^The original uploader was (.+?) at English Wikipedia\.?.*$/i, '$1 (Wikipedia en inglés)')
+    .replace(/^The original uploader was (.+?) at (\w+) Wikipedia\.?.*$/i, '$1 (Wikipedia, $2)')
     .replace(/ \d{2}:\d{2}, .*\(UTC\)$/, '')
     .slice(0, 80) || 'Autor desconocido';
 /**

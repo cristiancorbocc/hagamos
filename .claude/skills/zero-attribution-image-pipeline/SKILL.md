@@ -37,13 +37,14 @@ crédito. Se fusiona con las reglas de fotos de `hagamos-lugares` (manda sobre e
   El `count` de cada banco en `scripts/photo-pool.json` queda igual a las fotos revisadas: si es mayor, la próxima
   corrida baja fotos nuevas sin mirar. Lo descartado va a `exclude` para que no vuelva. Commons es flojo para escenas
   de casa: buscar objetos y manos (juegos de mesa, masa y palote, acuarelas, mate y termo) más que gente.
-- **Ninguna foto ilustrativa con personas reconocibles ni artistas actuando** (dueño, 09/12/2026; CON-01: la gente
-  cree que ese artista está en el plan). Sí: salas y escenarios vacíos, instrumentos, objetos, público lejano o de
-  espaldas. Control doble: `src/photos/personas.ts` (nombres, grupos, "X en concierto", posesivos) y
+- **Ninguna foto ilustrativa con personas reconocibles ni con un artista como protagonista** (dueño, 09/12/2026;
+  CON-01: la gente cree que ese artista está en el plan). Sí: salas y escenarios vacíos o vistos desde la platea (con
+  artistas chicos e irreconocibles), instrumentos, objetos, público lejano o de espaldas. Control doble: `src/photos/personas.ts` (nombres, grupos, "X en concierto", posesivos) y
   `scripts/lib/personas-commons.mjs` (descripción, categorías y "representa a" de Commons contra Wikidata, y el aviso
   de derechos de imagen). `photo-pool.mjs` y `place-photos.mjs` descartan solos cada candidata con señales;
   `referencia.test.ts` frena el check si una foto de referencia nombra a una persona. Una dudosa que se mira entera y
-  no muestra a nadie va a `FOTOS_REVISADAS` (archivo → motivo); nunca un artista de espaldas. Búsquedas que rinden:
+  no muestra a nadie va a `FOTOS_REVISADAS` (archivo → motivo); nunca un artista en primer plano, aunque esté de
+  espaldas. Búsquedas que rinden:
   glorietas, anfiteatros vacíos, butacas, consolas, instrumentos; `maxPorConsulta` reparte las fotos entre búsquedas
   y la regla de series (mismas dos primeras palabras, también contra lo descartado) evita tandas casi iguales.
   `NO_ILUSTRATIVA` saca por nombre gente posando, pinturas, archivo anterior a 1970 y aviones.

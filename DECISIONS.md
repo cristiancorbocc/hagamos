@@ -1,5 +1,15 @@
 # DECISIONS — MVP local HAGAMOS (2026-11-10)
 
+## Fotos ilustrativas sin personas reconocibles (09/12/2026, CON-01)
+
+Dueño: «Sí» (la gente cree que el artista de la foto toca en el plan). Afuera de los bancos de referencia y de 35
+lugares toda foto con caras, nombres de artistas o grupos, o un artista como protagonista aunque esté de espaldas; en
+su lugar, salas y escenarios (a lo sumo con artistas lejanos e irreconocibles), glorietas, instrumentos y objetos de
+Commons, mirados uno por uno. Los bancos difíciles quedan más chicos (música 24, teatro 18, danza 10, fiesta 10) y
+ninguna pantalla repite foto. Control doble: `src/photos/personas.ts` y `scripts/lib/personas-commons.mjs` (Commons +
+Wikidata) en los robots de fotos, y `referencia.test.ts` frena el check; cada excepción mirada a mano va a
+`FOTOS_REVISADAS` con su motivo.
+
 ## Redes: un evento que sale de la agenda lo resuelve el turno, no el check del repo (09/12/2026, auditoría)
 
 Cierra RED-17 y el lado de redes de CUR-01, ING-01 y AUT-07 de la auditoría total, con dos reglas del dueño: "Siempre

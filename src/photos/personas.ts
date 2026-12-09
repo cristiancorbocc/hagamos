@@ -192,8 +192,9 @@ export function senalesDePersona(texto: string): string[] {
 
 /**
  * Fotos de referencia con alguna señal de persona que alguien miró entera y aprobó: archivo de Commons → motivo.
- * Solo entran fotos sin caras reconocibles ni artistas actuando (toma general con gente lejana, un objeto o un lugar con
- * nombre de persona). Un artista de espaldas igual hace creer que ese artista está en el plan: no entra.
+ * Solo entran fotos sin caras reconocibles ni un artista como protagonista (toma general con gente lejana, un escenario
+ * visto desde la platea, un objeto o un lugar con nombre de persona). Un artista en primer plano, aunque esté de
+ * espaldas, igual hace creer que ese artista está en el plan: no entra.
  */
 export const FOTOS_REVISADAS: Readonly<Record<string, string>> = {
   // Con señal en el nombre del archivo (la detecta senalesDePersona).

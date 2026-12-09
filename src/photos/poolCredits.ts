@@ -1619,7 +1619,7 @@ export const POOL_CREDITS: Readonly<Record<string, { file: string; author: strin
  },
  "ref-escena-03": {
   "file": "Double bass C extension.jpg",
-  "author": "The original uploader was Bottesini at English Wikipedia.",
+  "author": "Bottesini (Wikipedia en inglés)",
   "license": "CC BY-SA 3.0",
   "licenseUrl": "http://creativecommons.org/licenses/by-sa/3.0/",
   "page": "https://commons.wikimedia.org/wiki/File:Double_bass_C_extension.jpg"

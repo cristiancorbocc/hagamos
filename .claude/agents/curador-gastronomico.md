@@ -55,7 +55,9 @@ lugar", las skills `.claude/skills/hagamos-lugares` y `.claude/skills/hagamos-co
    - `count.ts` con la cantidad total;
    - el sello en `SELLOS_DE`, con `detalle` (distinción y edición) y `fuente` propia si la lista tiene ficha del lugar;
    - foto: entrada en `scripts/place-photos.json` y `node scripts/place-photos.mjs scripts/place-photos.json`, o
-     `photo: false`. Un "Bar notable" necesita foto propia (el test lo pide);
+     `photo: false`. Un "Bar notable" necesita foto propia (el test lo pide). Una ilustrativa nunca muestra personas
+     reconocibles (dueño, 09/12/2026): si Commons la asocia a una persona, el script no la baja y avisa con error, y
+     `referencia.test.ts` frena el check; se elige otra foto;
    - si un barrio llega a 2 lugares o más y no tiene página, su texto en `BARRIO_INTROS` (`details.ts`).
 4. **Re-verificar** los 3 lugares de comer y beber con `verified` más viejo: si siguen abiertos (fuente de hoy), fecha
    nueva; si cerraron o no se puede confirmar, salen ese día de todos lados (`places.ts`, `details.ts`, `coords.ts`,
