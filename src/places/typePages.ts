@@ -2,6 +2,7 @@
 // Pensadas para quien busca “pizzerías en Buenos Aires” en Google o le pregunta a una IA (dueño, 04/12/2026).
 // Regla: solo tipos con 5 lugares o más (si no, es una página flaca). Sin horarios ni precios: cambian seguido.
 import { PLACES, groupOf, type Place, type PlaceGroup, type PlaceKind } from './places';
+import { sellosDe, type SelloId } from './gastronomia';
 
 export interface TypePage {
   slug: string;
@@ -13,9 +14,10 @@ export interface TypePage {
   intro: string;
   /** La pregunta principal, como la buscaría alguien (“¿Dónde comer pizza en Buenos Aires?”). */
   question: string;
-  /** Qué lugares entran: los de esos tipos y, además, esos ids. */
+  /** Qué lugares entran: los de esos tipos, esos ids y los que tienen ese sello (src/places/gastronomia.ts). */
   kinds?: readonly PlaceKind[];
   ids?: readonly string[];
+  sello?: SelloId;
 }
 
 export const TYPE_PAGES: readonly TypePage[] = [
@@ -71,7 +73,8 @@ export const TYPE_PAGES: readonly TypePage[] = [
     intro:
       'Los Bares Notables son cafés y bares que la Ciudad de Buenos Aires reconoce por su historia, su arquitectura o su valor para el barrio. Son el lugar para un café con medialunas, una merienda o un vermut en un salón de otra época. Algunos son famosos y turísticos; otros, joyas de barrio lejos del centro.',
     question: '¿Qué son los Bares Notables de Buenos Aires y cuáles visitar?',
-    kinds: ['Bar notable', 'Café y bar'],
+    // Por el sello, no por el tipo (09/12/2026): entran los del catálogo oficial aunque en la guía sean bodegón o café.
+    sello: 'notable',
   },
   {
     slug: 'coctelerias',
@@ -144,12 +147,14 @@ export const typePath = (slug: string) => `/lugares/tipo/${slug}`;
 export const typePageBySlug = (slug: string) => TYPE_PAGES.find((t) => t.slug === slug) ?? null;
 
 /** Lugares de una página por tipo. */
+const entra = (t: TypePage, p: Place) => Boolean(t.kinds?.includes(p.kind) || t.ids?.includes(p.id) || (t.sello && sellosDe(p).some((s) => s.sello === t.sello)));
+
 export function placesOfType(t: TypePage): Place[] {
-  return PLACES.filter((p) => (t.kinds?.includes(p.kind) || t.ids?.includes(p.id)));
+  return PLACES.filter((p) => entra(t, p));
 }
 
 /** La página por tipo de un lugar (si tiene). */
-export const typePageOf = (p: Place) => TYPE_PAGES.find((t) => (t.kinds?.includes(p.kind) || t.ids?.includes(p.id))) ?? null;
+export const typePageOf = (p: Place) => TYPE_PAGES.find((t) => entra(t, p)) ?? null;
 
 /** Grupo del mapa para “Ver en el mapa” (todas las de una página caen en el mismo). */
 export const typeGroup = (t: TypePage): PlaceGroup => groupOf(placesOfType(t)[0]!.kind);

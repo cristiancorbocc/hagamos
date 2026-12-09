@@ -15,6 +15,7 @@ import { BARRIOS_WITH_PAGE, BarrioLinks, PlaceOrBarrio, TypeLinks } from './Plac
 import { FiltroGrupo, FiltrosPanel } from '../components/FiltrosPanel';
 import { useMedirFiltros } from '../analytics/useMedirFiltros';
 import { barrioSlug } from '../events/zones';
+import { OCASIONES, RUBROS, SELLOS, SIN_FILTRO_GASTRO, esGastronomia, gastroActivos, pasaGastro, type GastroFiltro } from '../places/gastronomia';
 
 const ZONE_TITLE: Record<PlaceZone, string> = {
   Centro: 'Centro',
@@ -40,6 +41,23 @@ const barriosDe = (zone: PlaceZone | 'all') =>
 
 /** Chips de tipo: los grupos y dos atajos. */
 export const FILTER_CHIPS: readonly { id: PlaceFilter; label: string }[] = [...PLACE_GROUPS, { id: 'chicos', label: 'Con chicos' }, { id: 'gratis', label: 'Gratis' }];
+
+/** Barrios (y su zona) con algo para comer y beber: el selector del panel y la lectura de ?barrio= salen de acá. */
+const GASTRO_BARRIOS: ReadonlyMap<string, PlaceZone> = new Map(PLACES.filter(esGastronomia).map((p) => [p.barrio, p.zone]));
+
+/** Lee rubro, barrio, sello y ocasión de la URL (solo valores conocidos: nada escrito a mano llega a la página). */
+export function gastroFromQuery(search: string): GastroFiltro {
+  const q = new URLSearchParams(search);
+  const b = q.get('barrio');
+  return {
+    rubro: RUBROS.find((r) => r.id === q.get('rubro'))?.id ?? 'all',
+    barrio: [...GASTRO_BARRIOS.keys()].find((x) => barrioSlug(x) === b) ?? 'all',
+    sello: SELLOS.find((x) => x.id === q.get('sello'))?.id ?? 'all',
+    ocasion: OCASIONES.find((o) => o.id === q.get('ocasion'))?.id ?? 'all',
+  };
+}
+
+const hayGastro = (g: GastroFiltro) => g.rubro !== 'all' || gastroActivos(g) > 0;
 
 const slug = (z: PlaceZone) => z.toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g, '').replace(/\s+/g, '-');
 
@@ -79,7 +97,13 @@ export function PlacesPage({ now }: { now?: Date } = {}) {
     const z = new URLSearchParams(window.location.search).get('zona');
     return PLACE_ZONES.find((x) => slug(x) === z) ?? 'all';
   });
-  const [tipo, setTipoNow] = useState<PlaceFilter>(() => (typeof window === 'undefined' ? 'all' : filterFromQuery(window.location.search)));
+  const [gastro, setGastroNow] = useState<GastroFiltro>(() => (typeof window === 'undefined' ? SIN_FILTRO_GASTRO : gastroFromQuery(window.location.search)));
+  const [tipo, setTipoNow] = useState<PlaceFilter>(() => {
+    if (typeof window === 'undefined') return 'all';
+    const t = filterFromQuery(window.location.search);
+    // Un link con ?rubro=pizzerias (u otro filtro de gastronomía) abre directo en "Comer y beber".
+    return t === 'all' && hayGastro(gastroFromQuery(window.location.search)) ? 'comer' : t;
+  });
   const [abierto, setAbiertoNow] = useState(() => typeof window !== 'undefined' && new URLSearchParams(window.location.search).get('abierto') === '1');
   const [visible, setVisible] = useState(PAGE_SIZE);
   // Filtrar no bloquea el toque: el chip cambia ya y la lista se rehace en segundo plano (React lo puede interrumpir).
@@ -89,18 +113,36 @@ export function PlacesPage({ now }: { now?: Date } = {}) {
       fn();
       setVisible(PAGE_SIZE);
     });
-  const setZone = (z: PlaceZone | 'all') => change(() => setZoneNow(z));
-  const setTipo = (t: PlaceFilter) => change(() => setTipoNow(t));
+  // Si el barrio elegido no es de la zona nueva, se suelta (si no, la lista quedaría vacía sin que se entienda por qué).
+  const setZone = (z: PlaceZone | 'all') =>
+    change(() => {
+      setZoneNow(z);
+      setGastroNow((g) => (g.barrio !== 'all' && z !== 'all' && GASTRO_BARRIOS.get(g.barrio) !== z ? { ...g, barrio: 'all' } : g));
+    });
+  const setTipo = (t: PlaceFilter) =>
+    change(() => {
+      setTipoNow(t);
+      if (t !== 'comer') setGastroNow(SIN_FILTRO_GASTRO);
+    });
+  // Gastronomía (dueño, 09/12/2026): con "Comer y beber" puesto aparecen el rubro a la vista y barrio, sello y ocasión en el panel.
+  const comer = tipo === 'comer';
+  const setGastro = (g: Partial<GastroFiltro>) => change(() => setGastroNow((x) => ({ ...x, ...g })));
 
   useEffect(() => {
     if (typeof window === 'undefined' || !window.location.pathname.startsWith('/lugares')) return;
     const q = new URLSearchParams();
     if (zone !== 'all') q.set('zona', slug(zone));
     if (tipo !== 'all') q.set('tipo', tipo);
+    if (tipo === 'comer') {
+      if (gastro.rubro !== 'all') q.set('rubro', gastro.rubro);
+      if (gastro.barrio !== 'all') q.set('barrio', barrioSlug(gastro.barrio));
+      if (gastro.sello !== 'all') q.set('sello', gastro.sello);
+      if (gastro.ocasion !== 'all') q.set('ocasion', gastro.ocasion);
+    }
     if (abierto) q.set('abierto', '1');
     const query = q.toString() ? `?${q.toString()}` : '';
     if (window.location.search !== query) window.history.replaceState(window.history.state, '', `/lugares${query}`);
-  }, [zone, tipo, abierto]);
+  }, [zone, tipo, gastro, abierto]);
 
   // "Abierto ahora": la hora se toma al prenderlo (en el HTML pre-armado está apagado, así no hay desfase al hidratar).
   const [moment, setMoment] = useState<Date | null>(() => (abierto ? (now ?? new Date()) : null));
@@ -115,16 +157,33 @@ export function PlacesPage({ now }: { now?: Date } = {}) {
 
   const zones = zone === 'all' ? PLACE_ZONES : [zone];
   const lists = useMemo(
-    () => (zone === 'all' ? PLACE_ZONES : [zone]).map((z) => prioritized(placesIn({ zone: z }).filter((p) => matchesFilter(p, tipo) && (!abierto || abiertoAhora(p.id, at, feriado) === true)))),
-    [zone, tipo, abierto, at, feriado],
+    () =>
+      (zone === 'all' ? PLACE_ZONES : [zone]).map((z) =>
+        prioritized(placesIn({ zone: z }).filter((p) => matchesFilter(p, tipo) && (!comer || pasaGastro(p, gastro)) && (!abierto || abiertoAhora(p.id, at, feriado) === true))),
+      ),
+    [zone, tipo, comer, gastro, abierto, at, feriado],
   );
+  // Opciones del panel de gastronomía con cuántos lugares deja cada una (sin contar su propio filtro): las que dejan cero
+  // no se muestran, así ningún toque lleva a una lista vacía.
+  const facetas = useMemo(() => {
+    if (!comer) return null;
+    const pasa = (p: Place, g: GastroFiltro) => (zone === 'all' || p.zone === zone) && pasaGastro(p, g) && (!abierto || abiertoAhora(p.id, at, feriado) === true);
+    const contar = (g: GastroFiltro) => PLACES.filter((p) => pasa(p, g)).length;
+    const barrios = new Map<string, number>();
+    for (const p of PLACES) if (pasa(p, { ...gastro, barrio: 'all' })) barrios.set(p.barrio, (barrios.get(p.barrio) ?? 0) + 1);
+    return {
+      barrios,
+      sellos: new Map(SELLOS.map((x) => [x.id, contar({ ...gastro, sello: x.id })])),
+      ocasiones: new Map(OCASIONES.map((o) => [o.id, contar({ ...gastro, ocasion: o.id })])),
+    };
+  }, [comer, zone, gastro, abierto, at, feriado]);
   const total = lists.reduce((n, l) => n + l.length, 0);
   const shown = shareBudget(
     lists.map((l) => l.length),
     visible,
   );
   const shownTotal = shown.reduce((a, b) => a + b, 0);
-  useMedirFiltros('lugares', { tipo, where: zone, abierto }, total);
+  useMedirFiltros('lugares', { tipo, where: zone, abierto, ...(comer ? { rubro: gastro.rubro, barrio: gastro.barrio, sello: gastro.sello, ocasion: gastro.ocasion } : {}) }, total);
   const conocidos = conHorarioConocido(PLACES.map((p) => p.id).filter((id) => !PASEO_CALLEJERO.includes(id)), at);
   // La primera tarjeta visible carga su foto ya (no en diferido): es la que se ve al abrir.
   const firstZone = shown.findIndex((n) => n > 0);
@@ -154,9 +213,32 @@ export function PlacesPage({ now }: { now?: Date } = {}) {
             </button>
           ))}
         </div>
+        {/* Gastronomía (09/12/2026): con "Comer y beber" puesto, el rubro también va a la vista. */}
+        {comer && (
+          <div className="quick-audience chip-row" role="group" aria-label="Rubro">
+            <button type="button" className="btn btn--chip" aria-pressed={gastro.rubro === 'all'} onClick={() => setGastro({ rubro: 'all' })}>
+              Todos
+            </button>
+            {RUBROS.map((r) => (
+              <button key={r.id} type="button" className="btn btn--chip" aria-pressed={gastro.rubro === r.id} onClick={() => setGastro({ rubro: r.id })}>
+                {r.label}
+              </button>
+            ))}
+          </div>
+        )}
         {/* Patrón único (07/12/2026): el tipo a la vista; zona y barrio, en el panel de filtros. */}
         <div className="abierto-ahora">
-          <FiltrosPanel activos={zone !== 'all' ? 1 : 0} resultados={total} unidad={total === 1 ? 'lugar' : 'lugares'} onLimpiar={() => setZone('all')}>
+          <FiltrosPanel
+            activos={(zone !== 'all' ? 1 : 0) + (comer ? gastroActivos(gastro) : 0)}
+            resultados={total}
+            unidad={total === 1 ? 'lugar' : 'lugares'}
+            onLimpiar={() =>
+              change(() => {
+                setZoneNow('all');
+                setGastroNow((g) => ({ ...SIN_FILTRO_GASTRO, rubro: g.rubro }));
+              })
+            }
+          >
             <FiltroGrupo titulo="Zona">
               <button type="button" className="btn btn--chip" aria-pressed={zone === 'all'} onClick={() => setZone('all')}>
                 Todas
@@ -167,14 +249,64 @@ export function PlacesPage({ now }: { now?: Date } = {}) {
                 </button>
               ))}
             </FiltroGrupo>
-            {/* Barrios con página propia: links (cada uno es una página que Google encuentra), de la zona elegida. */}
-            <FiltroGrupo titulo={zone === 'all' ? 'O un barrio' : `Barrios de ${ZONE_TITLE[zone]}`}>
-              {barriosDe(zone).map((b) => (
-                <Link key={b} to={barrioPath(barrioSlug(b))} className="btn btn--chip" data-ev="filtro" data-ev-type="lugares" data-ev-id="barrio" data-ev-label={b}>
-                  {b}
-                </Link>
-              ))}
-            </FiltroGrupo>
+            {comer && facetas ? (
+              <>
+                {/* Barrio, sello y ocasión filtran acá mismo; cada opción muestra cuántos lugares deja y las vacías no salen. */}
+                <FiltroGrupo titulo="Barrio">
+                  <label className={gastro.barrio === 'all' ? 'select-pill' : 'select-pill select-pill--on'}>
+                    <span className="visually-hidden">Barrio</span>
+                    <select value={gastro.barrio} onChange={(e) => setGastro({ barrio: GASTRO_BARRIOS.has(e.target.value) ? e.target.value : 'all' })}>
+                      <option value="all">Todos los barrios</option>
+                      {zones.map((z) => {
+                        const bs = [...GASTRO_BARRIOS]
+                          .filter(([b, bz]) => bz === z && ((facetas.barrios.get(b) ?? 0) > 0 || b === gastro.barrio))
+                          .map(([b]) => b)
+                          .sort((a, b) => a.localeCompare(b, 'es'));
+                        return bs.length > 0 ? (
+                          <optgroup key={z} label={ZONE_TITLE[z]}>
+                            {bs.map((b) => (
+                              <option key={b} value={b}>
+                                {`${b} · ${facetas.barrios.get(b) ?? 0}`}
+                              </option>
+                            ))}
+                          </optgroup>
+                        ) : null;
+                      })}
+                    </select>
+                  </label>
+                </FiltroGrupo>
+                <FiltroGrupo titulo="Sello">
+                  <button type="button" className="btn btn--chip" aria-pressed={gastro.sello === 'all'} onClick={() => setGastro({ sello: 'all' })}>
+                    Todos
+                  </button>
+                  {SELLOS.filter((x) => x.id === gastro.sello || (facetas.sellos.get(x.id) ?? 0) > 0).map((x) => (
+                    <button key={x.id} type="button" className="btn btn--chip" aria-pressed={gastro.sello === x.id} onClick={() => setGastro({ sello: x.id })}>
+                      {x.label}
+                    </button>
+                  ))}
+                </FiltroGrupo>
+                <p className="section-hint">Solo sellos con lista abierta y fecha: Guía Michelin 2026, 50 Top Pizza 2026 y los Bares Notables y Restaurantes Icónicos de la Ciudad.</p>
+                <FiltroGrupo titulo="Ocasión">
+                  <button type="button" className="btn btn--chip" aria-pressed={gastro.ocasion === 'all'} onClick={() => setGastro({ ocasion: 'all' })}>
+                    Todas
+                  </button>
+                  {OCASIONES.filter((o) => o.id === gastro.ocasion || (facetas.ocasiones.get(o.id) ?? 0) > 0).map((o) => (
+                    <button key={o.id} type="button" className="btn btn--chip" aria-pressed={gastro.ocasion === o.id} onClick={() => setGastro({ ocasion: o.id })}>
+                      {o.label}
+                    </button>
+                  ))}
+                </FiltroGrupo>
+              </>
+            ) : (
+              // Barrios con página propia: links (cada uno es una página que Google encuentra), de la zona elegida.
+              <FiltroGrupo titulo={zone === 'all' ? 'O un barrio' : `Barrios de ${ZONE_TITLE[zone]}`}>
+                {barriosDe(zone).map((b) => (
+                  <Link key={b} to={barrioPath(barrioSlug(b))} className="btn btn--chip" data-ev="filtro" data-ev-type="lugares" data-ev-id="barrio" data-ev-label={b}>
+                    {b}
+                  </Link>
+                ))}
+              </FiltroGrupo>
+            )}
           </FiltrosPanel>
           <button type="button" role="switch" aria-checked={abierto} className="switch-pill" onClick={() => setAbierto(!abierto)} data-ev="filtro" data-ev-type="lugares" data-ev-id="abierto_ahora">
             <span className="switch-track" aria-hidden="true">
@@ -199,6 +331,7 @@ export function PlacesPage({ now }: { now?: Date } = {}) {
               change(() => {
                 setZoneNow('all');
                 setTipoNow('all');
+                setGastroNow(SIN_FILTRO_GASTRO);
                 setAbiertoNow(false);
               })
             }
@@ -220,6 +353,22 @@ export function PlacesPage({ now }: { now?: Date } = {}) {
               <p>No tenemos lugares con horario confirmado abiertos a esta hora con esos filtros. Sacá “Abierto ahora” para ver todos.</p>
               <button type="button" className="btn btn--secondary btn--small" onClick={() => setAbierto(false)}>
                 Ver todos los lugares
+              </button>
+            </>
+          ) : comer && hayGastro(gastro) ? (
+            <>
+              <p>No hay lugares para comer y beber con esos filtros. Probá con menos:</p>
+              <button
+                type="button"
+                className="btn btn--secondary btn--small"
+                onClick={() =>
+                  change(() => {
+                    setZoneNow('all');
+                    setGastroNow(SIN_FILTRO_GASTRO);
+                  })
+                }
+              >
+                Ver todo para comer y beber
               </button>
             </>
           ) : (

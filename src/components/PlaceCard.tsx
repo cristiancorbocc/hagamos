@@ -1,4 +1,5 @@
 import type { Place } from '../places/places';
+import { selloDeTarjeta } from '../places/gastronomia';
 import { placeImage, placeMapUrl, placePath } from '../places/paths';
 import { Link } from '../router';
 import { AbiertoAhora } from './AbiertoAhora';
@@ -23,11 +24,14 @@ export function PlacePhoto({ place: p, priority = false, en = false }: { place: 
 /** `priority`: es la primera tarjeta que se ve al abrir la página (su foto se carga ya, no en diferido). */
 export function PlaceCard({ place: p, headingLevel = 3, why, en = false, priority = false }: { place: Place; headingLevel?: 2 | 3; why?: string; en?: boolean; priority?: boolean }) {
   const Heading = headingLevel === 2 ? 'h2' : 'h3';
+  // Un solo sello, el más pesado (Michelin, ranking, Icónico, Bar Notable), para que se entienda por qué está (09/12/2026).
+  const sello = en ? null : selloDeTarjeta(p);
   return (
     <article className="card place-card" aria-labelledby={`pl-${p.id}`}>
       <PlacePhoto place={p} priority={priority} en={en} />
       <div className="card-top">
         <span className="badge badge--category">{p.kind}</span>
+        {sello && <span className="badge badge--ticket">{sello}</span>}
         {p.free && <span className="badge badge--free">{en ? 'Free' : 'Gratis'}</span>}
         {p.kids && <span className="badge badge--ticket">{en ? 'Kid-friendly' : 'Con chicos'}</span>}
         {!en && <AbiertoAhora id={p.id} />}

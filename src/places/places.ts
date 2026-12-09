@@ -3,6 +3,7 @@
 // Nunca horarios ni precios: cambian seguido. “gratis” solo para espacios públicos abiertos (plazas, parques, calles).
 // Escrito por Claude el 2026-11-30 a partir de conocimiento general; ver DECISIONS.md.
 import type { Zone } from '../events/zones';
+import { GASTRO_KINDS } from './gastronomia';
 
 export * from './paths';
 
@@ -46,7 +47,7 @@ export const VOLATILE_KINDS: readonly PlaceKind[] = ['Bar notable', 'Coctelería
 export type PlaceGroup = 'comer' | 'noche' | 'cultura' | 'aire-libre' | 'actividades';
 
 export const PLACE_GROUPS: readonly { id: PlaceGroup; label: string }[] = [
-  { id: 'comer', label: 'Comer' },
+  { id: 'comer', label: 'Comer y beber' },
   { id: 'noche', label: 'Salir de noche' },
   { id: 'cultura', label: 'Cultura' },
   { id: 'aire-libre', label: 'Al aire libre' },
@@ -85,13 +86,19 @@ const GROUP_OF: Record<PlaceKind, PlaceGroup> = {
 
 export const groupOf = (k: PlaceKind): PlaceGroup => GROUP_OF[k];
 
+/**
+ * ¿Entra en el filtro de ese grupo? "Comer y beber" junta toda la gastronomía, bares incluidos (dueño, 09/12/2026):
+ * un bar notable o una coctelería está en "Comer y beber" y también en "Salir de noche". `groupOf` sigue dando uno solo.
+ */
+export const inGroup = (p: Pick<Place, 'kind'>, g: PlaceGroup): boolean => (g === 'comer' ? GASTRO_KINDS.has(p.kind) : GROUP_OF[p.kind] === g);
+
 /** Filtro de tipo de las páginas de lugares y del mapa (“Con chicos” y “Gratis” son atajos). */
 export type PlaceFilter = PlaceGroup | 'chicos' | 'gratis' | 'all';
 
 export const PLACE_FILTER_IDS: readonly PlaceFilter[] = [...PLACE_GROUPS.map((g) => g.id), 'chicos', 'gratis'];
 
 export const matchesFilter = (p: Place, f: PlaceFilter): boolean =>
-  f === 'all' ? true : f === 'chicos' ? !!p.kids : f === 'gratis' ? !!p.free : GROUP_OF[p.kind] === f;
+  f === 'all' ? true : f === 'chicos' ? !!p.kids : f === 'gratis' ? !!p.free : inGroup(p, f);
 
 /** Lee ?tipo= de la URL (solo valores conocidos). */
 export function filterFromQuery(search: string): PlaceFilter {
@@ -357,7 +364,7 @@ export const PLACES: readonly Place[] = [
   { id: 'madero-tango', name: 'Madero Tango', barrio: 'Puerto Madero', zone: 'Centro', kind: 'Música en vivo', why: 'Cena show de tango y folklore en Puerto Madero, con varias modalidades y clase de tango opcional.', mapQuery: 'Madero Tango, Alicia Moreau de Justo 2100, Puerto Madero', photoIllustrative: true, verified: '2026-12-04' },
   { id: 'confiteria-la-ideal', name: 'Confitería La Ideal', barrio: 'San Nicolás', zone: 'Centro', kind: 'Bar notable', why: 'Confitería de 1912 con cúpula de vitrales, restaurada y reabierta en 2022, en pleno microcentro.', mapQuery: 'Confitería La Ideal, Suipacha 384', verified: '2026-12-04' },
   { id: 'museo-de-los-ninos-abasto', name: 'Museo de los Niños Abasto', barrio: 'Balvanera', zone: 'Centro', kind: 'Experiencia', why: 'Una ciudad a escala de los chicos dentro del Shopping Abasto: juegan a ser bomberos, médicos o cajeros.', kids: true, mapQuery: 'Museo de los Niños, Corrientes 3247', photo: false, verified: '2026-12-04' },
-  { id: 'bar-de-rodney', name: 'Bar de Rodney', barrio: 'Chacarita', zone: 'Palermo y Chacarita', kind: 'Bar notable', why: 'Bar de Chacarita que nació en los años treinta como almacén y fue punto de encuentro de músicos del rock local; la Legislatura lo declaró de Interés Cultural.', mapQuery: 'Rodney 400, Chacarita, Buenos Aires', photoIllustrative: true, verified: '2026-12-05' },
+  { id: 'bar-de-rodney', name: 'Bar de Rodney', barrio: 'Chacarita', zone: 'Palermo y Chacarita', kind: 'Café y bar', why: 'Bar de Chacarita que nació en los años treinta como almacén y fue punto de encuentro de músicos del rock local; la Legislatura lo declaró de Interés Cultural.', mapQuery: 'Rodney 400, Chacarita, Buenos Aires', photoIllustrative: true, verified: '2026-12-05' },
   { id: 'sky-bar-pulitzer', name: 'Sky Bar del Hotel Pulitzer', barrio: 'Retiro', zone: 'Centro', kind: 'Coctelería', why: 'Bar en la terraza del piso 13 de un hotel de Retiro, con vista abierta de la ciudad y tragos de autor.', mapQuery: 'Sky Bar Hotel Pulitzer, Maipú 907, Buenos Aires', photoIllustrative: true, verified: '2026-12-05' },
   { id: 'cafe-san-bernardo', name: 'Café San Bernardo (El Sanber)', barrio: 'Villa Crespo', zone: 'Palermo y Chacarita', kind: 'Bar notable', why: 'Bar notable de Villa Crespo abierto en 1912, con salón de billares y torneos de metegol, ping pong y pool.', mapQuery: 'Café San Bernardo, Av. Corrientes 5436, Buenos Aires', photoIllustrative: true, verified: '2026-12-05' },
   { id: 'salon-pueyrredon', name: 'Salón Pueyrredón', barrio: 'Palermo', zone: 'Palermo y Chacarita', kind: 'Música en vivo', why: 'Salón de música en vivo sobre la avenida Santa Fe, con bandas de todo tipo, sobre todo punk rock, y también recitales acústicos y lecturas de poesía.', mapQuery: 'Salón Pueyrredón, Av. Santa Fe 4560, Buenos Aires', photoIllustrative: true, verified: '2026-12-05' },
@@ -432,6 +439,22 @@ export const PLACES: readonly Place[] = [
   { id: 'la-alacena-trattoria', name: 'La Alacena Trattoria', barrio: 'Palermo', zone: 'Palermo y Chacarita', kind: 'Restaurante', why: 'Trattoria italiana de Palermo con Bib Gourmand de la Guía Michelin.', mapQuery: 'La Alacena Trattoria, Gascón 1401, Palermo, Buenos Aires', photo: false, verified: '2026-12-09' },
   { id: 'mengano', name: 'Mengano', barrio: 'Palermo', zone: 'Palermo y Chacarita', kind: 'Bodegón', why: 'Bodegón moderno de Palermo con tapas y platos de estilo tradicional; Bib Gourmand de la Guía Michelin.', mapQuery: 'Mengano, José Antonio Cabrera 5172, Palermo, Buenos Aires', photo: false, verified: '2026-12-09' },
   { id: 'reliquia', name: 'Reliquia', barrio: 'Palermo', zone: 'Palermo y Chacarita', kind: 'Restaurante', why: 'Restaurante en una casona de Palermo Hollywood con Bib Gourmand de la Guía Michelin.', mapQuery: 'Reliquia, Ángel Justiniano Carranza 1601, Palermo, Buenos Aires', photo: false, verified: '2026-12-09' },
+  // Gastronomía con sello (proceso nuevo, 09/12/2026, docs/PLAN_GASTRONOMIA.md): Restaurantes Icónicos, Bares Notables,
+  // Bib Gourmand y 50 Top Pizza, con fuente abierta; barrio y coordenadas de OpenStreetMap. Nada de Google Maps.
+  { id: 'chiquilin', name: 'Chiquilín', barrio: 'San Nicolás', zone: 'Centro', kind: 'Bodegón', why: 'Bodegón de 1927 en Sarmiento y Montevideo, famoso por sus carnes a la parrilla; Restaurante Icónico de la Ciudad.', mapQuery: 'Chiquilín, Sarmiento 1599, Buenos Aires', photo: false, verified: '2026-12-09' },
+  { id: 'el-globo', name: 'El Globo', barrio: 'Monserrat', zone: 'Centro', kind: 'Restaurante', why: 'Restaurante de raíz española a una cuadra de la Avenida de Mayo, famoso por su puchero de tres carnes; Restaurante Icónico de la Ciudad.', mapQuery: 'El Globo, Hipólito Yrigoyen 1199, Buenos Aires', verified: '2026-12-09' },
+  { id: 'miramar', name: 'Miramar', barrio: 'San Cristóbal', zone: 'Centro', kind: 'Bodegón', why: 'Bodegón y rotisería de 1950 sobre la avenida San Juan, con cocina de raíz española: es Bar Notable y Restaurante Icónico.', mapQuery: 'Miramar, Av. San Juan 1999, Buenos Aires', photo: false, verified: '2026-12-09' },
+  { id: 'los-galgos', name: 'Los Galgos', barrio: 'San Nicolás', zone: 'Centro', kind: 'Bar notable', why: 'Bar notable de 1930 en la esquina de Callao y Lavalle, reabierto en 2015 con buen café y una carta de comida cuidada.', mapQuery: 'Los Galgos, Av. Callao 501, Buenos Aires', verified: '2026-12-09' },
+  { id: 'atte-pizzeria', name: 'Atte. Pizzeria Napoletana', barrio: 'Palermo', zone: 'Palermo y Chacarita', kind: 'Pizzería', why: 'Pizzería napolitana de Palermo Hollywood, puesto 14 en el ranking 50 Top Pizza Latinoamérica 2026.', mapQuery: 'Atte. Pizzeria Napoletana, El Salvador 6016, Buenos Aires', photo: false, verified: '2026-12-09' },
+  { id: 'siamo-nel-forno', name: 'Siamo nel Forno', barrio: 'Palermo', zone: 'Palermo y Chacarita', kind: 'Pizzería', why: 'Pizzería napolitana de horno a leña en Palermo, puesto 21 en el ranking 50 Top Pizza Latinoamérica 2026.', mapQuery: 'Siamo nel Forno, Costa Rica 5886, Buenos Aires', photo: false, verified: '2026-12-09' },
+  { id: 'ajo-negro', name: 'Ajo Negro', barrio: 'Chacarita', zone: 'Palermo y Chacarita', kind: 'Restaurante', why: 'Barra de tapas de pescados y mariscos argentinos sobre la avenida Córdoba, con Bib Gourmand de la Guía Michelin 2026.', mapQuery: 'Ajo Negro, Av. Córdoba 6237, Buenos Aires', photo: false, verified: '2026-12-09' },
+  { id: 'cerveceria-lopez', name: 'Cervecería López', barrio: 'Villa Ortúzar', zone: 'Norte', kind: 'Bodegón', why: 'Bodegón de 1943 de porciones abundantes, famoso por su bife de chorizo Asturias; Restaurante Icónico de la Ciudad.', mapQuery: 'Cervecería López, Av. Álvarez Thomas 2136, Buenos Aires', photo: false, verified: '2026-12-09' },
+  { id: 'oviedo-restaurante', name: 'Restaurante Oviedo', barrio: 'Recoleta', zone: 'Norte', kind: 'Restaurante', why: 'Restaurante de 1986 en Barrio Norte, de cocina española con pescados y mariscos; Restaurante Icónico de la Ciudad.', mapQuery: 'Restaurante Oviedo, Beruti 2602, Buenos Aires', photo: false, verified: '2026-12-09' },
+  { id: 'caseros', name: 'Caseros', barrio: 'Barracas', zone: 'Sur', kind: 'Restaurante', why: 'Cocina casera de recetas argentinas sobre la avenida Caseros, a pasos de San Telmo; Bib Gourmand de la Guía Michelin 2026.', mapQuery: 'Caseros, Av. Caseros 486, Buenos Aires', photo: false, verified: '2026-12-09' },
+  { id: 'il-matterello', name: 'Il Matterello', barrio: 'La Boca', zone: 'Sur', kind: 'Restaurante', why: 'Cantina italiana de pastas frescas hechas a mano en un antiguo conventillo de La Boca; Restaurante Icónico de la Ciudad.', mapQuery: 'Il Matterello, Martín Rodríguez 517, Buenos Aires', photo: false, verified: '2026-12-09' },
+  { id: 'spiagge-di-napoli', name: 'Spiagge di Napoli', barrio: 'Almagro', zone: 'Oeste', kind: 'Bodegón', why: 'Cantina italiana de la familia Ranieri sobre la avenida Independencia, con pastas caseras; Restaurante Icónico de la Ciudad.', mapQuery: 'Spiagge di Napoli, Av. Independencia 3527, Buenos Aires', photo: false, verified: '2026-12-09' },
+  { id: 'pucara', name: 'Pucará', barrio: 'Caballito', zone: 'Oeste', kind: 'Restaurante', why: 'Restaurante chico de 1960, de cocina española y gallega con pescados y mariscos; Restaurante Icónico de la Ciudad.', mapQuery: 'Pucará, Senillosa 493, Buenos Aires', photo: false, verified: '2026-12-09' },
+  { id: 'el-boliche-de-roberto', name: 'El Boliche de Roberto', barrio: 'Almagro', zone: 'Oeste', kind: 'Bar notable', why: 'Bar notable chico y de barrio en Bulnes y Perón, con mostrador de madera y botellas antiguas, en una esquina centenaria.', mapQuery: 'El Boliche de Roberto, Bulnes 331, Buenos Aires', verified: '2026-12-09' },
 ];
 
 

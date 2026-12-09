@@ -10,7 +10,7 @@ import { abiertoAhora, PASEO_CALLEJERO } from './horarios';
 import { RouterProvider, matchRoute } from '../router';
 import { seoPages } from '../seo/meta';
 import { PLACES_COUNT } from './count';
-import { PLACES, PLACE_GROUPS, PLACE_ZONES, filterFromQuery, groupOf, matchesFilter, placeMapUrl, placesIn } from './places';
+import { PLACES, PLACE_GROUPS, PLACE_ZONES, filterFromQuery, groupOf, inGroup, matchesFilter, placeMapUrl, placesIn } from './places';
 
 it('el contador de la portada sabe cuántos lugares hay', () => expect(PLACES_COUNT).toBe(PLACES.length));
 
@@ -148,8 +148,8 @@ describe('página de lugares', () => {
       </RouterProvider>,
     );
     const tipos = screen.getByRole('group', { name: 'Qué buscás' });
-    await user.click(within(tipos).getByRole('button', { name: 'Comer' }));
-    const comer = PLACES.filter((p) => groupOf(p.kind) === 'comer');
+    await user.click(within(tipos).getByRole('button', { name: 'Comer y beber' }));
+    const comer = PLACES.filter((p) => inGroup(p, 'comer'));
     expect(screen.getAllByRole('article')).toHaveLength(Math.min(comer.length, PAGE_SIZE));
     expect(screen.getByRole('status')).toHaveTextContent(`${comer.length} lugares`);
     await user.click(screen.getByRole('button', { name: /^Filtros/ })); // zona y barrio viven en el panel de filtros

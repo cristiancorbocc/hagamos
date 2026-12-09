@@ -1844,5 +1844,20 @@
  {
   "id": "bar-la-academia",
   "file": "Bar La Academia.jpg"
+ },
+ {
+  "id": "los-galgos",
+  "name": "Los Galgos",
+  "file": "Bar Los Galgos.jpg"
+ },
+ {
+  "id": "el-globo",
+  "name": "El Globo",
+  "file": "Restaurante El Globo, Buenos Aires.JPG"
+ },
+ {
+  "id": "el-boliche-de-roberto",
+  "name": "El Boliche de Roberto",
+  "file": "El Boliche de Roberto.jpg"
  }
 ]

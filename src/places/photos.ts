@@ -255,4 +255,7 @@ export const PLACE_PHOTOS: Readonly<Record<string, PlacePhoto>> = {
   "bar-de-cao": {"file":"Bar de Cao 01.jpg","author":"Roberto Fiadone","license":"CC BY-SA 4.0","licenseUrl":"https://creativecommons.org/licenses/by-sa/4.0","page":"https://commons.wikimedia.org/wiki/File:Bar_de_Cao_01.jpg"},
   "bar-el-estano-1880": {"file":"Café El Estaño 1880 La Boca 02.JPG","author":"Roberto Fiadone","license":"CC BY-SA 4.0","licenseUrl":"https://creativecommons.org/licenses/by-sa/4.0","page":"https://commons.wikimedia.org/wiki/File:Caf%C3%A9_El_Esta%C3%B1o_1880_La_Boca_02.JPG"},
   "bar-la-academia": {"file":"Bar La Academia.jpg","author":"GCBA","license":"CC BY 2.5 ar","licenseUrl":"https://creativecommons.org/licenses/by/2.5/ar/deed.en","page":"https://commons.wikimedia.org/wiki/File:Bar_La_Academia.jpg"},
+  "los-galgos": {"file":"Bar Los Galgos.jpg","author":"Roberto Fiadone","license":"CC BY-SA 4.0","licenseUrl":"https://creativecommons.org/licenses/by-sa/4.0","page":"https://commons.wikimedia.org/wiki/File:Bar_Los_Galgos.jpg"},
+  "el-boliche-de-roberto": {"file":"El Boliche de Roberto.jpg","author":"Roberto Fiadone","license":"CC BY-SA 4.0","licenseUrl":"https://creativecommons.org/licenses/by-sa/4.0","page":"https://commons.wikimedia.org/wiki/File:El_Boliche_de_Roberto.jpg"},
+  "el-globo": {"file":"Restaurante El Globo, Buenos Aires.JPG","author":"Roberto Fiadone","license":"CC BY-SA 4.0","licenseUrl":"https://creativecommons.org/licenses/by-sa/4.0","page":"https://commons.wikimedia.org/wiki/File:Restaurante_El_Globo,_Buenos_Aires.JPG"},
 };

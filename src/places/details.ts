@@ -1434,6 +1434,77 @@ export const PLACE_DETAILS: Readonly<Record<string, PlaceDetail>> = {
     tip: 'Se pide reservar con anticipación para los horarios más buscados. Confirmá en la fuente.',
     source: 'https://guide.michelin.com/en/ciudad-autonoma-de-buenos-aires/buenos-aires_777009/restaurant/reliquia',
   },
+  // Gastronomía con sello, primera tanda del proceso nuevo (09/12/2026). Fuentes: Turismo BA, Guía Michelin y 50 Top Pizza.
+  chiquilin: {
+    about: 'Nació en 1927 como Bachín, en el viejo Mercado Modelo, y ese local inspiró el tango «Chiquilín de Bachín», de Piazzolla y Ferrer. Desde 1986 está en la esquina de Sarmiento y Montevideo, con cocina de bodegón, carnes a la parrilla, pescados y una buena carta de vinos. La Ciudad lo distinguió como Restaurante Icónico.',
+    tip: 'Queda a una cuadra de la avenida Corrientes: sirve para cenar antes o después de una función de teatro. Confirmá días y horarios en la fuente.',
+    source: 'https://turismo.buenosaires.gob.ar/es/gastronomico/chiquil%C3%ADn',
+  },
+  'el-globo': {
+    about: 'Funciona en un edificio de fines del siglo XIX donde en 1902 abrió un bar con billares. El nombre se lo sugirió en 1908 el aviador Jorge Newbery, un año después de cruzar el Río de la Plata en globo. Su plato insignia es el puchero de tres carnes, y la carta suma pescados, arroces y paella.',
+    tip: 'Combinalo con una caminata por la Avenida de Mayo, entre el Cabildo y el Congreso. Confirmá días y horarios en la fuente.',
+    source: 'https://turismo.buenosaires.gob.ar/es/gastronomico/el-globo',
+  },
+  miramar: {
+    about: 'Abrió en 1950 y tomó el nombre de una rotisería de Mar del Plata muy conocida en esa época. Es bodegón y rotisería a la vez, con cocina de raíz española: picadas, tortilla de papas, guisos, mondongo y rabo de toro. La Ciudad lo reconoce como Bar Notable y como Restaurante Icónico.',
+    tip: 'Ideal para ir en grupo y pedir varios platos al centro para compartir. Confirmá días y horarios en la fuente.',
+    source: 'https://turismo.buenosaires.gob.ar/es/gastronomico/miramar',
+  },
+  'los-galgos': {
+    about: 'Abrió en 1930 como café en la esquina de Lavalle y Callao, donde antes funcionaba un local de máquinas de coser Singer, y desde 1948 lo atendió la familia Ramos. Después de un tiempo cerrado, reabrió en 2015 de la mano de Julián Díaz y Flor Capella, los creadores del bar 878. Es Bar Notable y la Legislatura porteña lo declaró Sitio de Interés Cultural.',
+    tip: 'Queda a una cuadra de la avenida Corrientes: sirve para un café de tarde o para comer algo antes del teatro. Confirmá días y horarios en la fuente.',
+    source: 'https://turismo.buenosaires.gob.ar/es/gastronomico/los-galgos',
+  },
+  'atte-pizzeria': {
+    about: 'Una pizzería de estilo napolitano en Palermo Hollywood, con masa de centro tierno y borde bien levado. Además de las pizzas tiene entradas y pastas. En 2026 quedó en el puesto 14 del ranking 50 Top Pizza Latinoamérica: es una de las dos pizzerías de la Ciudad entre las 50 mejores de la región.',
+    tip: 'Conviene reservar. Confirmá días, horarios y reservas en sus canales oficiales antes de ir.',
+    source: 'https://www.50toppizza.it/50-top-pizza-latin-america-2026-leggera-pizza-napoletana-is-the-best-pizzeria-in-latin-america-for-the-year-2026/',
+  },
+  'siamo-nel-forno': {
+    about: 'Una pizzería de estilo napolitano en Palermo Hollywood, con el horno a leña que le da el nombre. La masa es tierna y liviana, con el borde algo alto, y su pizza más conocida es la de tres quesos con nueces. También hay entradas, platos de cocina italiana y postres. En 2026 quedó en el puesto 21 del ranking 50 Top Pizza Latinoamérica.',
+    tip: 'Si no conseguís mesa, tiene pizza para llevar. Confirmá días y horarios en sus canales oficiales.',
+    source: 'https://www.50toppizza.it/referenza/siamo-nel-forno-2026/',
+  },
+  'ajo-negro': {
+    about: 'Una barra de tapas de pescados y mariscos argentinos, en un local de estilo industrial sobre la avenida Córdoba. Nació de la mano de los cocineros Gaspar Natiello y Damián Giammarino González, inspirados en las barras de tapas de Madrid. La Guía Michelin 2026 le dio un Bib Gourmand por su buena relación entre calidad y precio.',
+    tip: 'Pensalo para compartir varias tapas al centro. Las notas viejas no coinciden en los datos de contacto: confirmá días, horarios y reservas en la fuente.',
+    source: 'https://guide.michelin.com/ar/es/ciudad-autonoma-de-buenos-aires/buenos-aires_777009/restaurante/ajo-negro-mar-de-tapas',
+  },
+  'cerveceria-lopez': {
+    about: 'Un bodegón grande de Villa Ortúzar, abierto en 1943, con porciones abundantes para compartir. El plato de la casa es el bife de chorizo Asturias, con morrones, panceta y dos huevos fritos, y también es famosa su tortilla española. La Ciudad lo sumó a los Restaurantes Icónicos en 2026.',
+    tip: 'Andá con hambre y en grupo: las porciones son grandes. Confirmá días y horarios en la fuente.',
+    source: 'https://turismo.buenosaires.gob.ar/es/gastronomico/cervecer%C3%ADa-l%C3%B3pez',
+  },
+  'oviedo-restaurante': {
+    about: 'Lo fundó en 1986 Emilio Garip, que a fines de los setenta tenía una rotisería en Billinghurst y Mansilla. Es un restaurante de tradición española, especializado en pescados y mariscos, con una cava de más de 18.000 botellas. La Ciudad lo reconoce como Restaurante Icónico.',
+    tip: 'Es un buen plan para una comida especial con pescados y mariscos. Confirmá días, horarios y reservas en su sitio oficial.',
+    source: 'https://turismo.buenosaires.gob.ar/es/gastronomico/restaurante-oviedo',
+  },
+  caseros: {
+    about: 'Un restaurante de cocina tradicional y casera, con recetas argentinas, en un salón clásico con toques retro y mesas juntas. Tiene una terraza agradable y ventanales que hacen de vidriera para el pan y la pastelería de la casa. La Guía Michelin 2026 le dio un Bib Gourmand por su buena relación entre calidad y precio.',
+    tip: 'Queda cerca del Parque Lezama: combinalo con una caminata por San Telmo. Confirmá días y horarios en la fuente.',
+    source: 'https://guide.michelin.com/ar/es/ciudad-autonoma-de-buenos-aires/buenos-aires_777009/restaurante/caseros',
+  },
+  'il-matterello': {
+    about: 'Lo abrió Juan Bautista, un ex mecánico naval que a los 60 años compró un viejo conventillo de La Boca y lo convirtió en restaurante, con las recetas de su esposa Carmela, nacida en Módena. Hoy lo llevan sus hijos y sigue con pastas frescas hechas a mano, como la lasaña a la boloñesa y los tortelli. Tiene opciones sin gluten.',
+    tip: 'Combinalo con una vuelta por La Boca: Caminito y la Usina del Arte quedan a pocas cuadras. Confirmá días y horarios en la fuente.',
+    source: 'https://turismo.buenosaires.gob.ar/es/gastronomico/il-matterello',
+  },
+  'spiagge-di-napoli': {
+    about: 'Una cantina de cocina italiana de inmigrantes que fundó Giovanni Ranieri, llegado de Italia en 1926, y que hoy atienden sus nietos. Las pastas se hacen en la casa y se venden por peso, al estilo de las viejas cantinas. La Ciudad la sumó a los Restaurantes Icónicos en 2026.',
+    tip: 'Queda sobre la avenida Independencia, en el límite con Boedo: combinalo con la esquina de San Juan y Boedo. Confirmá días y horarios en la fuente.',
+    source: 'https://turismo.buenosaires.gob.ar/es/gastronomico/spiagge-di-napoli',
+  },
+  pucara: {
+    about: 'Abrió en 1960 en Caballito y sus fundadores trajeron las recetas de Galicia. Es un salón chico, especializado en pescados, mariscos y cocina española, con platos como el abadejo a la gallega y la cazuela de mariscos. La Ciudad lo sumó a los Restaurantes Icónicos en 2026.',
+    tip: 'El salón es chico y suele haber espera en la vereda: llegá temprano. Confirmá días y horarios en la fuente.',
+    source: 'https://turismo.buenosaires.gob.ar/es/gastronomico/pucar%C3%A1',
+  },
+  'el-boliche-de-roberto': {
+    about: 'Desde fines del siglo XIX, en la esquina de Bulnes y Presidente Perón funcionó un almacén con despacho de bebidas, al estilo de las viejas pulperías, que con los años se convirtió en bar. Conserva el mostrador de madera y los estantes con botellas antiguas, y en el frente tiene un mural del pintor Crespi con Gardel y una pareja de milongueros. Es Bar Notable de la Ciudad.',
+    tip: 'Es un bar chico y de barrio, para una copa tranquila. Confirmá días y horarios en la fuente antes de ir.',
+    source: 'https://turismo.buenosaires.gob.ar/es/gastronomico/el-boliche-de-roberto',
+  },
 };
 
 /** Introducción de cada barrio con página propia (/barrios/<slug>): los que tienen dos o más lugares en la guía. */

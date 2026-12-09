@@ -15,6 +15,7 @@ import { AGENDA_EVENTS, agendaPath, displayTitle, filterEvents, formatDates, sor
 import { todayInBuenosAires } from '../events/importer';
 import { barrioOf, barrioSlug } from '../events/zones';
 import { BARRIO_INTROS, PLACE_DETAILS } from '../places/details';
+import { selloDeTarjeta, selloInfo, sellosDe } from '../places/gastronomia';
 import { PLACES, PLACES_PATH, barrioPath, placeMapUrl, placePath, type Place } from '../places/places';
 import { EN_PLACE_SLUGS } from '../places/enIds';
 import { placeImage } from '../places/paths';
@@ -152,8 +153,16 @@ export function placeFaq(p: Place): Array<{ q: string; a: string }> {
         : 'Depende de la actividad o del día. No publicamos precios porque cambian: confirmalo en el sitio oficial antes de ir.',
     },
     ...(p.kids ? [{ q: `¿Se puede ir con chicos a ${p.name}?`, a: 'Sí: es uno de los lugares de nuestra guía pensados también para ir con chicos.' }] : []),
+    ...selloFaq(p),
     ...horarioFaq(p),
   ];
+}
+
+/** Sellos con lista abierta (Guía Michelin, rankings, Restaurantes Icónicos, Bares Notables): respuesta directa para buscadores y asistentes. */
+function selloFaq(p: Place): Array<{ q: string; a: string }> {
+  const s = sellosDe(p);
+  if (!s.length) return [];
+  return [{ q: `¿Qué reconocimientos tiene ${p.name}?`, a: `${s.map((x) => x.detalle).join('; ')}. Salen de listas abiertas y con fecha, y los revisamos con cada edición.` }];
 }
 
 /** Pregunta de horario solo con horario confirmado y vigente (respuesta directa para buscadores y asistentes). */
@@ -192,6 +201,8 @@ const nearbyCombosFor = (p: Place) => {
 
 function PlaceDetail({ place: p }: { place: Place }) {
   const d = PLACE_DETAILS[p.id];
+  const sellos = sellosDe(p);
+  const sello = selloDeTarjeta(p);
   const actionsRef = useRef<HTMLParagraphElement>(null);
   const hasBarrioPage = BARRIOS_WITH_PAGE.includes(p.barrio);
   const type = typePageOf(p);
@@ -208,6 +219,7 @@ function PlaceDetail({ place: p }: { place: Place }) {
       <Breadcrumbs trail={[['Lugares', PLACES_PATH], [p.zone, `${PLACES_PATH}?zona=${zoneSlug(p.zone)}`], [p.name, placePath(p.id)]]} />
       <div className="card-top">
         <span className="badge badge--category">{p.kind}</span>
+        {sello && <span className="badge badge--ticket">{sello}</span>}
         {p.free && <span className="badge badge--free">Gratis</span>}
         {p.kids && <span className="badge badge--ticket">Con chicos</span>}
       </div>
@@ -240,6 +252,23 @@ function PlaceDetail({ place: p }: { place: Place }) {
           <div>
             <dt>Con chicos</dt>
             <dd>Va bien para ir con chicos</dd>
+          </div>
+        )}
+        {/* Sellos (09/12/2026): cada uno con su lista abierta, para que se pueda chequear. */}
+        {sellos.length > 0 && (
+          <div>
+            <dt>{sellos.length === 1 ? 'Sello' : 'Sellos'}</dt>
+            <dd>
+              {sellos.map((x, i) => {
+                const fuente = x.fuente ?? selloInfo(x.sello).fuente;
+                return (
+                  <span key={x.sello}>
+                    {i > 0 && ' · '}
+                    {fuente ? <a href={fuente}>{x.detalle}</a> : x.detalle}
+                  </span>
+                );
+              })}
+            </dd>
           </div>
         )}
       </dl>

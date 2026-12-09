@@ -15,7 +15,7 @@ import { MAPA_ZONA_SLUG } from '../components/MiniMapa';
 import { zoneOf, ZONES, type Zone } from '../events/zones';
 import { PLACE_COORDS } from '../places/coords';
 import { abiertoAhora, ahoraEnBA, esFeriado } from '../places/horarios';
-import { PLACES, type Place, PLACE_GROUPS, filterFromQuery, groupOf, type PlaceGroup } from '../places/places';
+import { PLACES, type Place, PLACE_GROUPS, filterFromQuery, inGroup, type PlaceGroup } from '../places/places';
 import { placeImage, placeMapUrl, placePath } from '../places/paths';
 import { SITE_URL } from '../config/site';
 import { FiltroGrupo, FiltrosPanel } from '../components/FiltrosPanel';
@@ -293,7 +293,7 @@ export function MapPage({ now }: { now?: Date }) {
   const escapadas = useMemo(() => escapadaPins(), []);
   const feriado = abierto ? esFeriado(ahoraEnBA(abierto).fecha) : false;
 
-  const placeOk = (p: Place) => (!onlyFree || p.free) && (!kids || p.kids) && (group === 'all' || groupOf(p.kind) === group) && (!abierto || abiertoAhora(p.id, abierto, feriado) === true);
+  const placeOk = (p: Place) => (!onlyFree || p.free) && (!kids || p.kids) && (group === 'all' || inGroup(p, group)) && (!abierto || abiertoAhora(p.id, abierto, feriado) === true);
   const eventOk = (e: AgendaEvent) => (!onlyFree || e.free === true) && (momento === 'all' || momentosDe(e, dia ?? nextDate(e, today)).includes(momento));
   // La zona también filtra (07/12/2026): con "Palermo" puesto, los números y los puntos son solo de Palermo.
   const enZona = (p: Pin) => zone === 'all' || p.zone === zone;
