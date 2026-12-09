@@ -68,6 +68,8 @@ export interface SelloDe {
 
 const bib: SelloDe = { sello: 'michelin', detalle: 'Bib Gourmand, Guía Michelin 2026', corto: 'Bib Gourmand' };
 const estrella: SelloDe = { sello: 'michelin', detalle: 'Una estrella, Guía Michelin 2026', corto: 'Estrella Michelin' };
+const dosEstrellas: SelloDe = { sello: 'michelin', detalle: 'Dos estrellas, Guía Michelin 2026', corto: 'Dos estrellas Michelin' };
+const fichaMichelin = (slug: string) => `https://guide.michelin.com/ar/es/ciudad-autonoma-de-buenos-aires/buenos-aires_777009/restaurante/${slug}`;
 const recomendado: SelloDe = { sello: 'michelin', detalle: 'Recomendado, Guía Michelin 2026' };
 const iconico: SelloDe = { sello: 'iconico', detalle: 'Restaurante Icónico de Buenos Aires' };
 const notable: SelloDe = { sello: 'notable', detalle: 'Bar Notable de la Ciudad de Buenos Aires' };
@@ -78,9 +80,13 @@ const notable: SelloDe = { sello: 'notable', detalle: 'Bar Notable de la Ciudad 
  * docs/PLAN_GASTRONOMIA.md): un sello vencido se saca, no se deja.
  */
 export const SELLOS_DE: Readonly<Record<string, readonly SelloDe[]>> = {
-  // Guía Michelin Buenos Aires 2026 (ceremonia del 30/07/2026): estrellas y recomendados con nombre en la fuente, y los 11 Bib Gourmand.
+  // Guía Michelin Buenos Aires 2026 (ceremonia del 30/07/2026): las cinco con estrella (todas en la guía; dueño, 09/12/2026),
+  // recomendados con nombre en la fuente y los 11 Bib Gourmand.
+  aramburu: [{ ...dosEstrellas, fuente: fichaMichelin('aramburu') }],
   'don-julio': [estrella],
   trescha: [estrella],
+  crizia: [{ ...estrella, fuente: fichaMichelin('crizia') }],
+  han: [{ ...estrella, fuente: fichaMichelin('han') }],
   anchoita: [recomendado],
   'el-preferido-de-palermo': [recomendado],
   acido: [bib],

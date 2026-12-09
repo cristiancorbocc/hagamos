@@ -458,6 +458,10 @@ export const PLACES: readonly Place[] = [
   { id: 'zum-edelweiss', name: 'Zum Edelweiss', barrio: 'San Nicolás', zone: 'Centro', kind: 'Bodegón', why: 'Bodegón de origen suizo-alemán nacido en 1907, "el clásico del Colón"; Restaurante Icónico de la Ciudad.', mapQuery: 'Zum Edelweiss, Libertad 431, Buenos Aires', photo: false, verified: '2026-12-09' },
   { id: 'el-mirasol-de-boedo', name: 'El Mirasol de Boedo', barrio: 'Almagro', zone: 'Oeste', kind: 'Parrilla', why: 'Parrilla de barrio nacida en 1967 en una casona de Boedo, que se volvió un emblema; Restaurante Icónico de la Ciudad.', mapQuery: 'El Mirasol de Boedo, Boedo 136, Buenos Aires', photo: false, verified: '2026-12-09' },
   { id: 'el-boliche-de-roberto', name: 'El Boliche de Roberto', barrio: 'Almagro', zone: 'Oeste', kind: 'Bar notable', why: 'Bar notable chico y de barrio en Bulnes y Perón, con mostrador de madera y botellas antiguas, en una esquina centenaria.', mapQuery: 'El Boliche de Roberto, Bulnes 331, Buenos Aires', verified: '2026-12-09' },
+  // Las cinco estrellas Michelin de Buenos Aires 2026 están en la guía (dueño, 09/12/2026): faltaban estas tres.
+  { id: 'aramburu', name: 'Aramburu', barrio: 'Recoleta', zone: 'Norte', kind: 'Restaurante', why: 'El único restaurante del país con dos estrellas Michelin: el menú de degustación del chef Gonzalo Aramburu, con producto argentino.', mapQuery: 'Aramburu, Vicente López 1661, Recoleta, Buenos Aires', photo: false, verified: '2026-12-09' },
+  { id: 'crizia', name: 'Crizia', barrio: 'Palermo', zone: 'Palermo y Chacarita', kind: 'Restaurante', why: 'Cocina de autor del chef Gabriel Oggero con producto argentino de estación, de la tierra, el mar y el fuego; una estrella Michelin.', mapQuery: 'Crizia, Fitz Roy 1819, Palermo, Buenos Aires', photo: false, verified: '2026-12-09' },
+  { id: 'han', name: 'Han', barrio: 'Villa Crespo', zone: 'Palermo y Chacarita', kind: 'Restaurante', why: 'La primera alta cocina coreana del país con estrella Michelin: menús de degustación del chef Pablo Park en Villa Crespo.', mapQuery: 'Han, Vera 966, Villa Crespo, Buenos Aires', photo: false, verified: '2026-12-09' },
 ];
 
 

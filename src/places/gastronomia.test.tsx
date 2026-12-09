@@ -39,6 +39,13 @@ describe('gastronomía: datos', () => {
     expect(bib.map(([id]) => id).sort()).toEqual(['acido', 'ajo-negro', 'anafe', 'bis-bistro', 'caseros', 'chuchu', 'garabato-bistro', 'la-alacena-trattoria', 'mengano', 'mn-santa-ines', 'reliquia']);
   });
 
+  it('están las cinco estrellas Michelin 2026 de la Ciudad y la tarjeta lo dice (dueño, 09/12/2026)', () => {
+    const conEstrella = Object.entries(SELLOS_DE).filter(([, s]) => s.some((x) => /estrellas?, Guía Michelin/i.test(x.detalle)));
+    expect(conEstrella.map(([id]) => id).sort()).toEqual(['aramburu', 'crizia', 'don-julio', 'han', 'trescha']);
+    expect(selloDeTarjeta(lugar('aramburu'))).toBe('Dos estrellas Michelin');
+    for (const id of ['crizia', 'don-julio', 'han', 'trescha']) expect(selloDeTarjeta(lugar(id)), id).toBe('Estrella Michelin');
+  });
+
   it('los bares notables tienen su sello; el Bar de Rodney no está en el catálogo oficial', () => {
     for (const p of PLACES.filter((x) => x.kind === 'Bar notable')) expect(sellosDe(p).map((s) => s.sello), p.id).toContain('notable');
     expect(lugar('bar-de-rodney').kind).not.toBe('Bar notable');
@@ -209,7 +216,8 @@ describe('gastronomía: candidatos y cobertura', () => {
     expect(c.total).toBe(PLACES.filter(esGastronomia).length);
     expect(c.barrios.every((b) => b.zona !== 'Escapadas')).toBe(true);
     expect(c.barrios[0]!.total).toBeLessThanOrEqual(c.barrios.at(-1)!.total);
-    expect(c.sellos.michelin).toBe(15);
+    // Guía Michelin 2026: 5 con estrella, 2 recomendados y 11 Bib Gourmand.
+    expect(c.sellos.michelin).toBe(18);
     const md: string = coberturaMarkdown(c, RUBROS, SELLOS, { candidatos: [{ id: 'x', nombre: 'X', rubro: 'cafes', barrio: 'Barrio Nuevo', fuentes: ['https://example.com'], falta: 'todo' }], sellosPorConfirmar: [] }, '2026-12-09');
     expect(md).toContain('| Barrio Nuevo | — | 0 |');
     expect(md.indexOf('| Barrio Nuevo |')).toBeLessThan(md.indexOf(`| ${c.barrios.at(-1)!.barrio} |`));

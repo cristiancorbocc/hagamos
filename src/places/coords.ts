@@ -308,4 +308,7 @@ export const PLACE_COORDS: Readonly<Record<string, readonly [number, number]>> =
   'zum-edelweiss': [-34.60344, -58.38369],
   'el-mirasol-de-boedo': [-34.61280, -58.41760],
   'el-boliche-de-roberto': [-34.60705, -58.41861],
+  'aramburu': [-34.59168, -58.38904],
+  'crizia': [-34.58325, -58.43518],
+  'han': [-34.59498, -58.44165],
 };
