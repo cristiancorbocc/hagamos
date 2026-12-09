@@ -21,7 +21,7 @@ Manda `docs/PLAN_VISTAS_REDES.md`. Lo de todos los días:
   video horizontal de 3 a 6 minutos con lo mejor de la semana.
 - **Facebook:** link medido a la página del plan en cada post; las listas que ganan, a la tarde.
 - **Threads:** una pregunta abierta por día además de la pieza del turno.
-- **Pinterest:** sale solo (`pinterest.mjs`, lugares y guías); vos no armás nada.
+- **Pinterest:** sale solo (`pinterest.mjs`) con estrategia propia, no copia la cola: 5 pines por día (del día adaptado, lista, lugar, guía de temporada, escapada). Criterio en `docs/PINTEREST_ESTRATEGIA.md`; para sumar una temporada, `content/social/pinterest-temporadas.json`.
 - Cada lunes, el informe de datos compara contra las metas a 30 días del plan y propone el ajuste.
 
 ## Meta de diciembre 2026 (manda sobre todo lo demás)

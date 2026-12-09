@@ -86,9 +86,10 @@ Horas de Buenos Aires (UTC−3).
   ~9 s de referencia, pero tarda ~25 veces lo que dura el audio (un reel de 22 s ≈ 9 min; en Actions sería más). No
   entra en el turno: habría que generar la voz la noche anterior. Comparación en `reports/chatterbox/` (no se sube).
   Falta: que el dueño escuche y, si gusta, grabe 1 a 2 minutos (la muestra nunca va al repo público).
-- 👤 Dueño (Pinterest): cuenta de empresa lista, etiqueta del sitio publicada y App creada (ID 1651097, uso personal, "Sí, mío"); 07/12: Trial pendiente (Pinterest bloquea la configuración hasta aprobarlo). Al aprobarse: Redirect URI
-  `http://localhost:8085/`, correr `pinterest-auth.mjs`, cargar los 3 secretos + variable `PINTEREST_SANDBOX=true` y
-  pedir el acceso estándar con un video (`docs/REDES_CONEXION.md` § Pinterest).
+- Pinterest (09/12): conectado (secretos + `PINTEREST_SANDBOX=true` cargados por el dueño) y con **estrategia propia**
+  (`docs/PINTEREST_ESTRATEGIA.md`): 5 pines por día que no copian a las otras redes (del día adaptado, lista, lugar,
+  guía de temporada, escapada), temporadas en `content/social/pinterest-temporadas.json`; perfil en el pie del sitio.
+  👤 Falta: pedir el **acceso estándar** con un video corto (hasta entonces los pines solo los ve la cuenta).
 - 👤 Dueño (comentarios): permisos para responder: `pages_manage_engagement` en Facebook, re-correr
   `youtube-auth.mjs` (el token actual no lee comentarios) y `threads_read_replies` + `threads_manage_replies` en Threads
   (`docs/REDES_CONEXION.md` § Permisos). TikTok y Pinterest no tienen API para responder.

@@ -21,6 +21,7 @@ export const SOCIAL_PROFILES = [
   { name: 'YouTube', handle: '@CheHagamos', url: 'https://www.youtube.com/@CheHagamos' },
   { name: 'Facebook', handle: 'Che, Hagamos.', url: 'https://www.facebook.com/profile.php?id=61596995138508' },
   { name: 'Threads', handle: '@chehagamos', url: 'https://www.threads.com/@chehagamos' },
+  { name: 'Pinterest', handle: 'chehagamos', url: 'https://www.pinterest.com/chehagamos/' },
 ] as const;
 
 /** URL canónica: dominio propio desde el 01/12/2026 (antes hagamos.pages.dev, que ahora redirige acá). */

@@ -10,6 +10,15 @@
 - **Propuestas nuevas:** #16 "Con lluvia / Con sol" en Lugares según el clima, #17 Guía de restaurantes Bib Gourmand con mapa y barrios, #18 Mensaje de WhatsApp listo con el plan del finde.
 - 👤 Para el dueño: elegir propuesta (Aprobado el #N).
 
+## Pinterest con estrategia propia (09/12/2026, dueño)
+
+- Dueño: "Quiero que consideres las buenas prácticas de Pinterest… No quiero que sea un copy and paste como en las otras
+  redes… aumentando el tráfico a la web. Sumalo a los procesos automatizados. Cargalo como red social en nuestra web."
+- Pinterest = buscador para planificar: 5 pines por día con tipos propios (del día adaptado sin "hoy", lista de tipo o
+  barrio con 3 fotos reales, lugar en 2 diseños, guía con prioridad de temporada ~60 días antes, escapada), mismo link
+  cada ≥21 días, mismo diseño cada ≥60. Detalle e investigación: `docs/PINTEREST_ESTRATEGIA.md`.
+- El perfil (pinterest.com/chehagamos) se suma al pie del sitio y al `sameAs` del JSON-LD.
+
 ## Sin hora de inicio, el plan sale igual (09/12/2026, dueño)
 
 - Dueño: "Si las fichas no dicen hora de inicio pero dicen el día, tenemos que averiguarla ya sea en redes sociales y/o

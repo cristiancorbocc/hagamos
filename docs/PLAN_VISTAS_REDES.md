@@ -81,17 +81,10 @@ tarde"), duración de 15 a 25 s y un barrio concreto. Perdedores: adivina, paseo
 **Por qué:** su API es gratis y no cobra por post; cada pin lleva un link clickeable al sitio; los pines duran meses
 (no días) y Google los indexa. Encaja con lo que no vence: lugares, escapadas y guías del blog.
 
-Buenas prácticas que el robot (`scripts/social/pinterest.mjs`) ya cumple:
-- 🤖 **Vertical 2:3 (1000×1500)**, la foto real del lugar en alta arriba (nunca estirada) y el panel de marca abajo con
-  tipo, barrio, nombre y una bajada; "GRATIS" cuando corresponde; guías como placa tipográfica con "Leé la guía".
-- 🤖 **Pines frescos y constantes:** 4 por día, repartidos entre las 9 y las 23; el mismo link no vuelve en 60 días.
-- 🤖 **SEO de Pinterest:** título "Nombre: tipo en Barrio, Buenos Aires", descripción con "Qué hacer en …" en las
-  primeras palabras, texto alternativo y **tableros con nombre de búsqueda** ("Museos y cultura en Buenos Aires",
-  "Cafés notables y bares clásicos de Buenos Aires"…), uno por tema, variados en el día.
-- 🤖 **Link exacto** a la ficha o guía con UTM `pinterest` (se mide en GA4).
-- 👤 Cuenta de empresa, sitio reclamado y App con acceso estándar: pasos en `docs/REDES_CONEXION.md` § Pinterest.
-- Próximo: pines de escapadas (cuando tengan créditos de foto en un archivo que el robot pueda leer) y "pines de idea"
-  de temporada (Navidad, verano) 45 días antes, que es cuando Pinterest empieza a mostrarlos.
+**Estrategia propia desde el 09/12/2026** (dueño: "no quiero que sea un copy and paste"): `docs/PINTEREST_ESTRATEGIA.md`.
+Resumen: 5 pines por día (del día adaptado, lista, lugar, guía de temporada, escapada), vertical 2:3 con foto real,
+título con la búsqueda en los primeros 40 caracteres, tableros con nombre de búsqueda y uno por temporada (~60 días
+antes del pico), pines frescos (dos diseños por link), link exacto con UTM y nada que caduque en el título.
 - Métrica: clics al sitio desde Pinterest (GA4) y guardados. Meta a 30 días: 1.000 impresiones por día.
 
 Segunda opción gratis: **Bluesky** (API gratis y simple), pero en Argentina tiene muy poca gente. No vale el esfuerzo

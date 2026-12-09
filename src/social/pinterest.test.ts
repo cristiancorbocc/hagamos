@@ -1,41 +1,58 @@
 import { describe, expect, it } from 'vitest';
 import {
-  DIAS_SIN_REPETIR,
+  DIAS_MISMO_DISENO,
+  DIAS_MISMO_LINK,
+  ORDEN_DEL_DIA,
   creditos,
+  datosTablero,
+  delDia,
   elegir,
+  libre,
   lineas,
+  listas,
   pinBase,
+  pinDeEscapada,
   pinDeGuia,
+  pinDeLista,
   pinDeLugar,
   pinLink,
   pinProblems,
   pinReady,
   porDia,
+  sinEfimero,
   svgGuia,
+  svgLista,
   svgLugar,
+  svgLugarB,
   tableroDe,
+  temporadasActivas,
   tocaAhora,
   // @ts-expect-error módulo .mjs sin tipos
 } from '../../scripts/social/pinterest.mjs';
 // @ts-expect-error módulo .mjs sin tipos
 import { findSecrets } from '../../scripts/security/gate.mjs';
 
-const lugar = { id: 'quinquela', name: 'Museo Benito Quinquela Martín', kind: 'Museo', barrio: 'La Boca', description: 'La casa del pintor del puerto.', free: false, photo: 'https://www.chehagamos.com/lugares/quinquela.webp' };
-const cred = { author: 'Mauricio V. Genta', license: 'CC BY-SA 3.0' };
+/* eslint-disable @typescript-eslint/no-explicit-any */
+type Pin = Record<string, any>;
+const lugar = { id: 'quinquela', name: 'Museo Benito Quinquela Martín', kind: 'Museo', barrio: 'La Boca', description: 'La casa del pintor del puerto. Tiene terraza con esculturas.', free: false, photo: 'https://www.chehagamos.com/lugares/quinquela.webp' };
+const cred = { file: 'Q.jpg', author: 'Mauricio V. Genta', license: 'CC BY-SA 3.0' };
 const guia = { slug: 'que-hacer-en-recoleta', title: 'Qué hacer en Recoleta: cementerio, museos, feria y cafés', description: 'Guía de Recoleta.', topics: ['Barrio por barrio'], url: 'https://www.chehagamos.com/blog/que-hacer-en-recoleta' };
-// eslint-disable-next-line @typescript-eslint/no-explicit-any
-const conLink = (p: Record<string, any>): Record<string, any> => ({ ...p, link: pinLink(p.path as string) });
+const conLink = (p: Pin): Pin => ({ ...p, link: pinLink(p.path as string) });
 const ART = (d: string, h: string) => Date.UTC(+d.slice(0, 4), +d.slice(5, 7) - 1, +d.slice(8, 10), +h.slice(0, 2) + 3, +h.slice(3, 5));
+const L = (id: string, kind: string, barrio: string) => ({ ...lugar, id, name: `Lugar ${id}`, kind, barrio, photo: `https://www.chehagamos.com/lugares/${id}.webp` });
 
-describe('Pinterest: pines', () => {
-  it('lugar: link a su ficha medido, palabras de búsqueda y crédito de la foto', () => {
+describe('Pinterest: pines propios (no copia de las otras redes)', () => {
+  it('lugar: link a su ficha medido, palabras de búsqueda, crédito y dos diseños', () => {
     const p = conLink(pinDeLugar(lugar, cred));
     expect(p.link).toBe('https://www.chehagamos.com/lugares/quinquela?utm_source=pinterest&utm_medium=social&utm_campaign=pines');
     expect(p.title).toBe('Museo Benito Quinquela Martín: museo en La Boca, Buenos Aires');
-    expect(p.description).toContain('Qué hacer en La Boca');
+    expect(p.description).toMatch(/La Boca, Buenos Aires/);
     expect(p.credito).toBe('© Mauricio V. Genta · CC BY-SA 3.0');
     expect(pinProblems(p)).toEqual([]);
     expect(tableroDe(p)).toBe('museos');
+    const b = conLink(pinDeLugar(lugar, cred, 'b'));
+    expect(b.variante).toBe('b');
+    expect(svgLugarB(b)).toContain('<path');
   });
 
   it('sin crédito o sin foto exacta del lugar, no hay pin', () => {
@@ -43,13 +60,67 @@ describe('Pinterest: pines', () => {
     expect(pinDeLugar({ ...lugar, photo: 'https://www.chehagamos.com/fotos/pool/ref-museo-1.webp' }, cred)).toBeNull();
   });
 
-  it('guía: pin tipográfico al artículo, en el tablero de guías', () => {
+  it('guía: pin tipográfico; en inglés va al tablero para turistas; de temporada, a su tablero', () => {
     const p = conLink(pinDeGuia(guia));
     expect(p.titulo).toBe('Qué hacer en Recoleta');
     expect(p.bajada).toBe('cementerio, museos, feria y cafés');
     expect(tableroDe(p)).toBe('guias');
     expect(pinProblems(p)).toEqual([]);
     expect(svgGuia(p)).toContain('<svg');
+    const en = pinDeGuia({ ...guia, slug: 'tango-in-buenos-aires', title: 'Tango in Buenos Aires: where to dance and listen', url: 'https://www.chehagamos.com/blog/tango-in-buenos-aires' });
+    expect(tableroDe(en)).toBe('travel');
+    expect(en.boton).toBe('Read the guide');
+    const t = { id: 'verano', tablero: { name: 'Verano en Buenos Aires', description: 'x' } };
+    const v = pinDeGuia(guia, 'a', t);
+    expect(v.temporada).toBe('verano');
+    expect(datosTablero(v).name).toBe('Verano en Buenos Aires');
+  });
+
+  it('escapada: foto real, distancia y link a su ficha', () => {
+    const p = conLink(pinDeEscapada({ id: 'baradero', title: 'Escapada a Baradero: qué hacer a 1 h 40 min de Buenos Aires', description: 'Baradero queda a una hora y cuarenta. Tiene río.' }, cred));
+    expect(p.titulo).toBe('Baradero');
+    expect(p.title).toBe('Baradero: escapada cerca de Buenos Aires (a 1 h 40 min)');
+    expect(p.path).toBe('/escapadas/baradero');
+    expect(tableroDe(p)).toBe('escapadas');
+    expect(pinProblems(p)).toEqual([]);
+  });
+
+  it('lista: tres fotos reales, cuántos hay y link a la página de tipo o de barrio', () => {
+    const ls = ['a', 'b', 'c', 'd', 'e'].map((id) => L(id, 'Bodegón', 'Boedo'));
+    const cr = Object.fromEntries(ls.map((l) => [l.id, cred]));
+    const p = conLink(pinDeLista({ clase: 'tipo', slug: 'bodegones', label: 'Bodegones', lugares: ls, total: 5 }, cr));
+    expect(p.title).toBe('Bodegones en Buenos Aires: 5 para conocer');
+    expect(p.path).toBe('/lugares/tipo/bodegones');
+    expect(p.fotos).toHaveLength(3);
+    expect(tableroDe(p)).toBe('comer');
+    expect(svgLista(p)).toContain('<path');
+    expect(pinProblems(p)).toEqual([]);
+    const todas = listas(ls, cr, new Set(['boedo']));
+    expect(todas.map((x: Pin) => x.path)).toEqual(['/lugares/tipo/bodegones', '/barrios/boedo']);
+    expect(pinDeLista({ clase: 'tipo', slug: 'x', label: 'X', lugares: ls.slice(0, 2), total: 2 }, cr)).toBeNull();
+  });
+
+  it('"del día": el tema de la cola pasa a Pinterest como lista que perdura o como lugar, sin "hoy"', () => {
+    const ls = ['a', 'b', 'c', 'd'].map((id) => L(id, 'Museo', 'Recoleta'));
+    const cr = Object.fromEntries(ls.map((l) => [l.id, cred]));
+    const porId = new Map(ls.map((l) => [l.id, l]));
+    const lsts = listas(ls, cr, new Set(['recoleta']));
+    const post = { slides: [{ kind: 'cover', title: 'Hoy: museos en Recoleta' }, { kind: 'item', lugar: 'a' }, { kind: 'item', lugar: 'b' }] };
+    const [p] = delDia([post], porId, lsts, cr);
+    expect(p.origen).toBe('dia');
+    expect(p.tipo).toBe('lista');
+    expect(p.tema).toBe('museos en Recoleta');
+    const solo = delDia([{ slides: [{ kind: 'item', lugar: 'a' }] }], porId, [], cr);
+    expect(solo[0].tipo).toBe('lugar');
+    expect(delDia([{ slides: [{ kind: 'item', lugar: 'no-existe' }] }], porId, lsts, cr)).toEqual([]);
+  });
+
+  it('nada que caduque: Pinterest es para planificar', () => {
+    expect(sinEfimero('Este finde: 5 planes gratis')).toBe('5 planes gratis');
+    expect(sinEfimero('Qué hacer hoy en Palermo')).toBe('Qué hacer en Palermo');
+    const p = conLink(pinDeLugar(lugar, cred));
+    expect(pinProblems({ ...p, title: 'Qué hacer hoy en La Boca' }).join()).toMatch(/caduque/);
+    expect(pinProblems({ ...p, title: 'Fin de semana largo del 8 de diciembre' }).join()).toMatch(/caduque/);
   });
 
   it('frena "app", precios y links fuera del sitio', () => {
@@ -72,30 +143,59 @@ describe('Pinterest: pines', () => {
   });
 });
 
+describe('Pinterest: temporadas', () => {
+  const conf = {
+    temporadas: [
+      { id: 'navidad', desde: '10-15', hasta: '12-31', guias: [] },
+      { id: 'verano', desde: '11-01', hasta: '03-10', guias: [] },
+      { id: 'invierno', desde: '05-20', hasta: '07-31', guias: [] },
+    ],
+  };
+  it('arranca ~60 días antes del pico y cruza el año', () => {
+    expect(temporadasActivas(ART('2026-12-09', '12:00'), conf).map((t: Pin) => t.id)).toEqual(['navidad', 'verano']);
+    expect(temporadasActivas(ART('2027-02-01', '12:00'), conf).map((t: Pin) => t.id)).toEqual(['verano']);
+    expect(temporadasActivas(ART('2027-06-01', '12:00'), conf).map((t: Pin) => t.id)).toEqual(['invierno']);
+  });
+});
+
 describe('Pinterest: ritmo y repetidos', () => {
+  const ls = ['a', 'b', 'c', 'd', 'e'].map((id, i) => L(id, ['Museo', 'Parque', 'Bodegón', 'Coctelería', 'Museo'][i] as string, 'Boedo'));
+  const cr = Object.fromEntries(ls.map((l) => [l.id, cred]));
   const candidatos = [
-    ...['a', 'b', 'c', 'd', 'e'].map((id, i) => conLink({ ...pinDeLugar({ ...lugar, id, kind: ['Museo', 'Parque', 'Bodegón', 'Coctelería', 'Museo'][i] }, cred) })),
+    ...ls.map((l) => conLink({ ...pinDeLugar(l, cred), tablero: undefined })),
     conLink(pinDeGuia(guia)),
+    conLink(pinDeEscapada({ id: 'baradero', title: 'Escapada a Baradero: qué hacer a 1 h 40 min de Buenos Aires', description: 'Río.' }, cred)),
+    conLink(pinDeLista({ clase: 'barrio', slug: 'boedo', label: 'Boedo', lugares: ls, total: 5 }, cr)),
+    { ...conLink(pinDeLugar(ls[1], cred, 'b')), origen: 'dia' },
   ];
 
-  it('no repite un link en 60 días, una guía cada 4 pines y varía tableros', () => {
-    const now = ART('2026-12-08', '10:00');
-    const hist = [{ clave: '/lugares/a', at: new Date(now - 10 * 864e5).toISOString() }];
-    const out = elegir(candidatos, hist, now, 4);
-    expect(out.map((p: { path: string }) => p.path)).not.toContain('/lugares/a');
-    expect(out[3].tipo).toBe('guia');
-    expect(new Set(out.slice(0, 3).map(tableroDe)).size).toBe(3);
-    const viejo = [{ clave: '/lugares/a', at: new Date(now - (DIAS_SIN_REPETIR + 1) * 864e5).toISOString() }];
-    expect(elegir(candidatos, viejo, now, 6).map((p: { path: string }) => p.path)).toContain('/lugares/a');
+  it('sigue el orden del día: del día, lista, lugar, guía, escapada', () => {
+    const now = ART('2026-12-09', '10:30');
+    const out = elegir(candidatos, [], now, 5);
+    expect(out.map((p: Pin) => (p.origen ? 'dia' : p.tipo))).toEqual(ORDEN_DEL_DIA);
+    expect(new Set(out.map((p: Pin) => p.path)).size).toBe(5);
+  });
+
+  it('mismo link: no antes de 21 días; mismo diseño del mismo link: no antes de 60', () => {
+    const now = ART('2026-12-09', '10:30');
+    const p = candidatos[0];
+    const hace = (d: number) => new Date(now - d * 864e5).toISOString();
+    expect(libre(p, [{ clave: '/lugares/a#b', path: '/lugares/a', at: hace(10) }], now)).toBe(false);
+    expect(libre(p, [{ clave: '/lugares/a#b', path: '/lugares/a', at: hace(DIAS_MISMO_LINK + 1) }], now)).toBe(true);
+    expect(libre(p, [{ clave: '/lugares/a#a', path: '/lugares/a', at: hace(DIAS_MISMO_LINK + 1) }], now)).toBe(false);
+    expect(libre(p, [{ clave: '/lugares/a#a', path: '/lugares/a', at: hace(DIAS_MISMO_DISENO + 1) }], now)).toBe(true);
+    // Historial viejo (clave = link sin diseño) también cuenta.
+    expect(libre(p, [{ clave: '/lugares/a', at: hace(30) }], now)).toBe(false);
   });
 
   it('publica dentro de la ventana, con cupo y separado del anterior', () => {
-    expect(tocaAhora([], ART('2026-12-08', '07:00'), 4).ok).toBe(false);
-    expect(tocaAhora([], ART('2026-12-08', '10:00'), 4).ok).toBe(true);
-    const hace1h = [{ clave: 'x', at: new Date(ART('2026-12-08', '09:00')).toISOString() }];
-    expect(tocaAhora(hace1h, ART('2026-12-08', '10:00'), 4).motivo).toMatch(/hace poco/);
-    const cuatro = ['09:00', '11:40', '14:20', '17:00'].map((h) => ({ clave: h, at: new Date(ART('2026-12-08', h)).toISOString() }));
-    expect(tocaAhora(cuatro, ART('2026-12-08', '21:00'), 4).motivo).toMatch(/ya salieron/);
+    expect(tocaAhora([], ART('2026-12-08', '07:00'), 5).ok).toBe(false);
+    expect(tocaAhora([], ART('2026-12-08', '10:30'), 5).ok).toBe(true);
+    const hace1h = [{ clave: 'x', at: new Date(ART('2026-12-08', '09:30')).toISOString() }];
+    expect(tocaAhora(hace1h, ART('2026-12-08', '10:30'), 5).motivo).toMatch(/hace poco/);
+    const cinco = ['10:27', '12:27', '15:27', '17:27', '20:27'].map((h) => ({ clave: h, at: new Date(ART('2026-12-08', h)).toISOString() }));
+    expect(tocaAhora(cinco.slice(0, 4), ART('2026-12-08', '20:27'), 5).ok).toBe(true);
+    expect(tocaAhora(cinco, ART('2026-12-08', '22:30'), 5).motivo).toMatch(/ya salieron/);
   });
 
   it('credenciales, modo de prueba y cupo por entorno', () => {
@@ -103,7 +203,7 @@ describe('Pinterest: ritmo y repetidos', () => {
     expect(pinReady({ PINTEREST_APP_ID: '1', PINTEREST_APP_SECRET: '2', PINTEREST_REFRESH_TOKEN: '3' })).toBe(true);
     expect(pinBase({ PINTEREST_SANDBOX: 'true' })).toContain('api-sandbox');
     expect(pinBase({})).toBe('https://api.pinterest.com/v5');
-    expect(porDia({})).toBe(4);
+    expect(porDia({})).toBe(5);
     expect(porDia({ PINTEREST_POR_DIA: '6' })).toBe(6);
   });
 

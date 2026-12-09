@@ -34,11 +34,13 @@ export const photoId = (sitePath) => sitePath.split('/').pop().replace(/\.\w+$/,
  * Ruta local de la foto en alta (la baja una vez). Si no se encuentra en Commons, devuelve la del sitio: el control
  * de calidad la va a frenar por chica.
  */
-export async function hdPhoto(sitePath) {
+export async function hdPhoto(sitePath, { file: forzado, cacheKey } = {}) {
+  // `file` + `cacheKey`: para fotos que no están en el índice de lugares (p. ej. escapadas en Pinterest), con su
+  // archivo exacto de Commons y una clave de caché propia (el mismo id puede ser lugar y escapada con fotos distintas).
   const id = photoId(sitePath);
-  const out = `${CACHE}/${id}.jpg`;
+  const out = `${CACHE}/${cacheKey ?? id}.jpg`;
   if (existsSync(out)) return out;
-  const file = commonsIndex()[id];
+  const file = forzado ?? commonsIndex()[id];
   if (!file) return `public${sitePath}`;
   try {
     const r = await (

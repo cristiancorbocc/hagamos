@@ -1,0 +1,33 @@
+{
+  "nota": "Calendario de temporada de Pinterest (pinterest.mjs). En Pinterest la gente planifica con meses de anticipación: cada temporada se empieza a pinear ~60 días antes del pico y termina cuando pasa. Mientras está activa, sus guías tienen prioridad y pueden volver cada 14 días con un diseño nuevo. 'desde' y 'hasta' son MM-DD (se repite cada año; si desde > hasta, cruza el año). Solo guías que existen en /api/guias.json.",
+  "temporadas": [
+    {
+      "id": "navidad",
+      "desde": "10-15",
+      "hasta": "12-31",
+      "tablero": { "name": "Navidad y Año Nuevo en Buenos Aires", "description": "Qué hacer en Navidad, Año Nuevo y las fiestas en Buenos Aires: paseos, luces, planes gratis y salidas para despedir el año." },
+      "guias": ["que-hacer-en-navidad-y-ano-nuevo-en-buenos-aires", "things-to-do-in-buenos-aires-in-december"]
+    },
+    {
+      "id": "verano",
+      "desde": "11-01",
+      "hasta": "03-10",
+      "tablero": { "name": "Verano en Buenos Aires: piletas, aire libre y noches", "description": "Planes para el verano en Buenos Aires: piletas para pasar el día, qué hacer con calor, terrazas, cine al aire libre y noches largas." },
+      "guias": ["que-hacer-en-verano-en-buenos-aires", "piletas-en-buenos-aires-para-pasar-el-dia", "que-hacer-un-dia-de-calor-en-buenos-aires"]
+    },
+    {
+      "id": "enamorados",
+      "desde": "12-20",
+      "hasta": "02-14",
+      "tablero": { "name": "Planes en pareja en Buenos Aires", "description": "Citas y planes en pareja en Buenos Aires: miradores, cenas, bares escondidos, teatro y paseos para San Valentín o cualquier día." },
+      "guias": ["que-hacer-en-pareja-en-buenos-aires"]
+    },
+    {
+      "id": "vacaciones-de-invierno",
+      "desde": "05-20",
+      "hasta": "07-31",
+      "tablero": { "name": "Vacaciones de invierno en Buenos Aires con chicos", "description": "Qué hacer con chicos en Buenos Aires en las vacaciones de invierno: museos, juegos, planes bajo techo y salidas gratis." },
+      "guias": ["que-hacer-con-chicos-en-buenos-aires", "que-hacer-en-buenos-aires-con-lluvia"]
+    }
+  ]
+}
