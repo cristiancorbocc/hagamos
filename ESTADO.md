@@ -62,11 +62,10 @@ Horas de Buenos Aires (UTC−3).
 
 ## Pendiente
 
-- Redes (09/12), letra: los TTF de @fontsource traen una familia por peso y solo el 700 se llama "Archivo"; pedir
-  "Archivo ExtraBold" daba DejaVu en el robot y, según el orden de carga, títulos en Bold en todos lados. Ahora
-  `fuenteArchivo()` pide la familia exacta. Las 8 piezas sin publicar de hoy y mañana, redibujadas (12:00); el video
-  de las 12:30 conserva 0,2 s de portada vieja. Confirmar en el CI "Letra de la marca: ok" y mirar lo que dibuje el
-  robot. 10/12: primer día con 6 turnos. "Prueba de video" (solo en push) falla desde el 08/12 (RED-16).
+- Redes (09/12), letra: arreglada y verificada (CI de Ubuntu: "Letra de la marca: ok", 1120 de 1118 px). El robot
+  rearmó a las 12:31–12:38 los 7 videos pendientes con las placas nuevas; el de las 12:30 conserva 0,2 s de portada
+  vieja. Mirar la próxima portada que dibuje el robot. 10/12: primer día con 6 turnos. "Prueba de video" (solo en
+  push) falla desde el 08/12 (RED-16).
 - 👤 Meta 10.000 (09/12): ¿de diciembre o de enero? Con ~31 personas por día, diciembre pide ~425 por día.
 - 👤 Gastronomía (09/12): aprobar la rutina "Curador gastronómico" (15:00, `DECISIONS.md`) y borrar la tarea local pausada
   `gastronomia-umbral`. Mientras, la tanda la hace la mejora diaria; lo próximo: los 11 Icónicos de `candidatos.json`.
