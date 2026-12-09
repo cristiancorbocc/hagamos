@@ -6,6 +6,7 @@ import {
   creditos,
   datosTablero,
   delDia,
+  esIngles,
   elegir,
   libre,
   lineas,
@@ -18,12 +19,9 @@ import {
   pinLink,
   pinProblems,
   pinReady,
+  renderPin,
   porDia,
   sinEfimero,
-  svgGuia,
-  svgLista,
-  svgLugar,
-  svgLugarB,
   tableroDe,
   temporadasActivas,
   tocaAhora,
@@ -52,7 +50,6 @@ describe('Pinterest: pines propios (no copia de las otras redes)', () => {
     expect(tableroDe(p)).toBe('museos');
     const b = conLink(pinDeLugar(lugar, cred, 'b'));
     expect(b.variante).toBe('b');
-    expect(svgLugarB(b)).toContain('<path');
   });
 
   it('sin crédito o sin foto exacta del lugar, no hay pin', () => {
@@ -66,7 +63,6 @@ describe('Pinterest: pines propios (no copia de las otras redes)', () => {
     expect(p.bajada).toBe('cementerio, museos, feria y cafés');
     expect(tableroDe(p)).toBe('guias');
     expect(pinProblems(p)).toEqual([]);
-    expect(svgGuia(p)).toContain('<svg');
     const en = pinDeGuia({ ...guia, slug: 'tango-in-buenos-aires', title: 'Tango in Buenos Aires: where to dance and listen', url: 'https://www.chehagamos.com/blog/tango-in-buenos-aires' });
     expect(tableroDe(en)).toBe('travel');
     expect(en.boton).toBe('Read the guide');
@@ -93,7 +89,6 @@ describe('Pinterest: pines propios (no copia de las otras redes)', () => {
     expect(p.path).toBe('/lugares/tipo/bodegones');
     expect(p.fotos).toHaveLength(3);
     expect(tableroDe(p)).toBe('comer');
-    expect(svgLista(p)).toContain('<path');
     expect(pinProblems(p)).toEqual([]);
     const todas = listas(ls, cr, new Set(['boedo']));
     expect(todas.map((x: Pin) => x.path)).toEqual(['/lugares/tipo/bodegones', '/barrios/boedo']);
@@ -134,12 +129,28 @@ describe('Pinterest: pines propios (no copia de las otras redes)', () => {
     const ls = lineas('Una frase bastante larga para ver cómo se corta en varias líneas del pin', 70, 400, 2);
     expect(ls).toHaveLength(2);
     expect(ls[1].endsWith('…')).toBe(true);
-    expect(svgLugar(conLink(pinDeLugar(lugar, cred)))).toContain('<path');
   });
 
   it('lee los créditos del archivo de fotos del sitio', () => {
     const src = `export const PLACE_PHOTOS = {\n  "quinquela": {"file":"Q.jpg","author":"A","license":"CC0","licenseUrl":"","page":"p"},\n};`;
     expect(creditos(src).quinquela.author).toBe('A');
+  });
+});
+
+describe('Pinterest: look de la marca', () => {
+  it('la guía sale como placa de marca 2:3 (1000×1500) en los tres estilos', async () => {
+    const sharp = (await import('sharp')).default;
+    for (const p of [pinDeGuia(guia), pinDeGuia(guia, 'b'), pinDeGuia({ ...guia, title: 'Things to do in Recoleta: the cemetery and cafés' })]) {
+      const jpg = await renderPin(p);
+      const m = await sharp(jpg).metadata();
+      expect([m.width, m.height]).toEqual([1000, 1500]);
+    }
+  }, 60000);
+
+  it('detecta las guías en inglés aunque tengan una tilde', () => {
+    expect(esIngles('Things to do in Recoleta: the cemetery, museums, fair and cafés')).toBe(true);
+    expect(esIngles('Qué hacer en Recoleta: cementerio, museos, feria y cafés')).toBe(false);
+    expect(esIngles('Piletas en Buenos Aires para pasar el día')).toBe(false);
   });
 });
 

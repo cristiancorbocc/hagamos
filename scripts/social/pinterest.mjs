@@ -20,14 +20,13 @@ import { existsSync, mkdirSync, readFileSync, readdirSync, writeFileSync } from 
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 import sharp from 'sharp';
-import { Resvg } from '@resvg/resvg-js';
-import { textPath, textWidth } from '../lib/archivo.mjs';
+import { textWidth } from '../lib/archivo.mjs';
 import { MAX_UPSCALE, hdPhoto } from './fotos-hd.mjs';
+import { BRAND, INK, PAPER, SUN, rect, text, wordmarkSvg } from './render.mjs';
 import { findSecrets } from '../security/gate.mjs';
 
 export const W = 1000;
 export const H = 1500;
-const FOTO_H = 1040;
 export const DIAS_MISMO_DISENO = 60;
 export const DIAS_MISMO_LINK = 21;
 export const DIAS_MISMO_LINK_TEMPORADA = 14;
@@ -38,11 +37,6 @@ export const ORDEN_DEL_DIA = ['dia', 'lista', 'lugar', 'guia', 'escapada'];
 export const HISTORIAL = 'content/social/pinterest-historial.json';
 export const TEMPORADAS = 'content/social/pinterest-temporadas.json';
 const SITE = 'https://www.chehagamos.com';
-const BG = '#1D1B1A';
-const FG = '#FFF7F2';
-const BRAND = '#FF4A1C';
-const SUN = '#FFC21A';
-const GRIS = '#BDB6B0';
 const APP = /\bapps?\b/i;
 const PRECIO = /\$\s?\d|\b\d[\d.]*\s?(pesos|ars|usd|d[oó]lares)\b/i;
 // Pinterest es para planificar: nada que caduque en el día.
@@ -176,11 +170,14 @@ export function pinDeLugar(l, credito, variante = 'a') {
   };
 }
 
-const ESPANOL = /[áéíóúñ¿¡]|\b(qué|que|en|de|con|para|un|una|el|la|los|las)\b/i;
+const PAL_EN = /\b(the|to|do|in|and|of|for|where|what|when|guide|things|free|with|days?)\b/gi;
+const PAL_ES = /(^|\s)(qué|que|en|de|con|para|el|la|los|las|un|una|del|y|hacer)(?=\s|$|:|,)/gi;
+/** ¿La guía está en inglés? (más palabras comunes del inglés que del castellano en el título). */
+export const esIngles = (t) => (t.match(PAL_EN)?.length ?? 0) > (t.match(PAL_ES)?.length ?? 0);
 /** Guía del blog → pin tipográfico de marca (las guías en inglés van al tablero para turistas). */
 export function pinDeGuia(g, variante = 'a', temporada = null) {
   const path = new URL(g.url).pathname;
-  const ingles = !ESPANOL.test(g.title);
+  const ingles = esIngles(g.title);
   const [cabeza, ...resto] = g.title.split(':');
   return {
     tipo: 'guia',
@@ -365,7 +362,15 @@ export function elegir(candidatos, historial, nowMs, n) {
   return out;
 }
 
-// ---------- Imagen 2:3 ("stack your story": texto arriba o abajo, la foto al medio, la marca siempre visible) ----------
+// ---------- Imagen 2:3 con el sistema de las placas de las otras redes (dueño, 09/12/2026: "mismo look and feel…
+// alineado al brand book") ----------
+// Mismas piezas que scripts/social/render.mjs: Archivo (800 títulos, 600 bajadas), paleta BRAND/INK/PAPER/SUN, la
+// pastilla de 120×18 arriba del título, la etiqueta en pastilla sobre foto, el logo oficial “che, hagamos”
+// (src/brand/wordmark.ts) y los mismos estilos (naranja, noche, papel, foto). Pinterest suma lo suyo: vertical 2:3,
+// título que se busca bien grande y "chehagamos.com" chico al lado del logo (el link es el destino).
+const PAD = 70;
+const ANCHO = W - PAD * 2;
+
 /** Corta un texto en líneas que entren en `max` px (nunca parte palabras). */
 export function lineas(text, size, max, tope = 3) {
   const out = [];
@@ -386,130 +391,179 @@ export function lineas(text, size, max, tope = 3) {
   r[tope - 1] = `${last}…`;
   return r;
 }
-const pth = (text, x, y, size, fill) => `<path fill="${fill}" d="${textPath(text, x, y, size, -0.01).d}"/>`;
-const bloque = (ls, x, y, size, fill, lh = 1.12) => ls.map((l, i) => pth(l, x, y + i * Math.round(size * lh), size, fill)).join('');
-const svg = (body) => `<svg xmlns="http://www.w3.org/2000/svg" width="${W}" height="${H}" viewBox="0 0 ${W} ${H}">${body}</svg>`;
-const marca = (y, color = BRAND) => pth('chehagamos.com', 70, y, 34, color);
-const creditoSvg = (txt, y, fill = '#FFFFFF') => `<g opacity="0.8">${pth(txt.length > 90 ? `${txt.slice(0, 89)}…` : txt, 32, y, 15, fill)}</g>`;
-const gratisSvg = (x, y) => `<rect x="${x}" y="${y}" width="170" height="54" rx="27" fill="${SUN}"/>${pth('GRATIS', x + (170 - textWidth('GRATIS', 28)) / 2, y + 37, 28, BG)}`;
 
-/** Diseño A: foto arriba, panel de marca abajo. Sirve para lugar y escapada. */
-export function svgLugar(p) {
-  let size = 70;
-  let tl = lineas(p.titulo, size, W - 140, 2);
-  if (tl.some((l) => l.endsWith('…'))) tl = lineas(p.titulo, (size = 58), W - 140, 3);
-  return svg(`
-  <defs><linearGradient id="g" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#000" stop-opacity="0"/><stop offset="1" stop-color="#000" stop-opacity="0.55"/></linearGradient></defs>
-  <rect y="${FOTO_H - 120}" width="${W}" height="120" fill="url(#g)"/>
-  ${creditoSvg(p.credito, FOTO_H - 18)}
-  <rect y="${FOTO_H}" width="${W}" height="${H - FOTO_H}" fill="${BG}"/>
-  <rect y="${FOTO_H}" width="${W}" height="12" fill="${BRAND}"/>
-  ${pth(corta(p.kicker, 44), 70, FOTO_H + 88, 32, SUN)}
-  ${p.gratis ? gratisSvg(W - 70 - 170, FOTO_H + 50) : ''}
-  ${bloque(tl, 70, FOTO_H + 88 + 26 + size, size, FG)}
-  ${tl.length < 3 && p.bajada ? bloque(lineas(p.bajada, 30, W - 140, 2), 70, FOTO_H + 88 + 26 + size + tl.length * Math.round(size * 1.12) + 14, 30, GRIS, 1.3) : ''}
-  ${marca(H - 52)}
-  ${pth('Qué hacer en Buenos Aires', W - 70 - textWidth('Qué hacer en Buenos Aires', 26), H - 56, 26, GRIS)}`);
+const capaSvg = (w, h, body) => Buffer.from(`<svg xmlns="http://www.w3.org/2000/svg" width="${w}" height="${h}" viewBox="0 0 ${w} ${h}">${body}</svg>`);
+const barra = async (color) => (await rect(120, 18, color).png().toBuffer());
+/** Degradado oscuro de abajo hacia arriba, como `shade` de las portadas con foto. */
+const sombra = (h, desde = 0.35) =>
+  capaSvg(W, h, `<defs><linearGradient id="s" x1="0" y1="0" x2="0" y2="1"><stop offset="${desde}" stop-color="${INK}" stop-opacity="0"/><stop offset="1" stop-color="${INK}" stop-opacity="0.92"/></linearGradient></defs><rect width="${W}" height="${h}" fill="url(#s)"/>`);
+/** Etiqueta en pastilla (la de las portadas con foto: "NÚÑEZ · JUEVES"). */
+async function pastilla(txt, fondo, tinta) {
+  const t = await text(txt.toUpperCase(), { size: 26, weight: 700, color: tinta, width: ANCHO, maxH: 40 });
+  const w = t.width + 36;
+  const h = t.height + 16;
+  const base = await sharp(capaSvg(w, h, `<rect width="${w}" height="${h}" rx="8" fill="${fondo}"/>`)).composite([{ input: t.input, left: 18, top: 8 }]).png().toBuffer();
+  return { input: base, height: h, width: w };
 }
-
-const TOPE_B = 430; // diseño B: franja de texto arriba
-/** Diseño B ("pin fresco" del mismo link): título arriba sobre la marca, la foto abajo con la bajada encima. */
-export function svgLugarB(p) {
-  let size = 76;
-  let tl = lineas(p.titulo, size, W - 140, 2);
-  if (tl.some((l) => l.endsWith('…'))) tl = lineas(p.titulo, (size = 60), W - 140, 3);
-  // Una sola oración, completa: en este diseño la bajada va sobre la foto y no puede terminar en "…".
-  const primera = (p.bajada ?? '').match(/^.*?[.!?](?=\s|$)/s)?.[0] ?? '';
-  const baj = primera && lineas(primera, 30, W - 140, 2).every((l) => !l.endsWith('…')) ? lineas(primera, 30, W - 140, 2) : [];
-  return svg(`
-  <rect width="${W}" height="${TOPE_B}" fill="${BRAND}"/>
-  ${pth(corta(p.kicker, 44), 70, 92, 30, BG)}
-  ${bloque(tl, 70, 92 + 28 + size, size, FG)}
-  ${p.gratis ? gratisSvg(W - 70 - 170, 52) : ''}
-  <defs><linearGradient id="g" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#000" stop-opacity="0"/><stop offset="1" stop-color="#000" stop-opacity="0.78"/></linearGradient></defs>
-  <rect y="${H - 360}" width="${W}" height="360" fill="url(#g)"/>
-  ${bloque(baj, 70, H - 190, 30, '#FFFFFF', 1.3)}
-  ${marca(H - 64, FG)}
-  ${creditoSvg(p.credito, H - 22)}`);
+/** Pie de marca: logo oficial a la izquierda y "chehagamos.com" a la derecha (como "RADAR DE BARRIO" en las placas). */
+async function pie(y, { ink, accent, tag }) {
+  const logo = wordmarkSvg(300, { ink, accent });
+  const t = await text('chehagamos.com', { size: 28, weight: 700, color: tag, width: 400, maxH: 40 });
+  return [
+    { input: logo, left: PAD, top: y },
+    { input: t.input, left: W - PAD - t.width, top: y + 8 },
+  ];
 }
+/** La primera oración entera si entra en `max` caracteres; si no, nada (nunca una bajada cortada con "…"). */
+const primeraOracion = (s = '', max = 150) => {
+  const o = s.replace(/…$/, '').match(/^.*?[.!?](?=\s|$)/s)?.[0] ?? '';
+  return o.length <= max ? o : '';
+};
+const creditoCapa = async (txt, top, color = PAPER) => ({ input: (await text(txt.length > 90 ? `${txt.slice(0, 89)}…` : txt, { size: 20, weight: 600, color, width: ANCHO, maxH: 30 })).input, left: PAD, top });
 
-/** Pin tipográfico de guía. Variante a: fondo oscuro; b: fondo naranja (pin fresco del mismo link). */
-export function svgGuia(p) {
-  const oscuro = p.variante !== 'b';
-  const fondo = oscuro ? BG : BRAND;
-  const acento = oscuro ? BRAND : BG;
-  const tl = lineas(p.titulo, 96, W - 160, 4);
-  const yT = 420;
-  const bl = lineas(p.bajada ?? '', 40, W - 160, 4);
-  const yB = yT + tl.length * Math.round(96 * 1.08) + 60;
-  const boton = p.boton ?? 'Leé la guía';
-  return svg(`
-  <rect width="${W}" height="${H}" fill="${fondo}"/>
-  <rect width="${W}" height="18" fill="${oscuro ? BRAND : SUN}"/>
-  <circle cx="${W - 40}" cy="120" r="220" fill="${oscuro ? BRAND : SUN}"/>
-  ${pth(corta(p.kicker, 36), 80, 300, 34, oscuro ? SUN : BG)}
-  ${bloque(tl, 80, yT, 96, FG, 1.08)}
-  ${bloque(bl, 80, yB, 40, oscuro ? GRIS : '#FFE3D6', 1.3)}
-  <rect x="80" y="${H - 250}" width="380" height="88" rx="44" fill="${acento}"/>
-  ${pth(boton, 80 + (380 - textWidth(boton, 38)) / 2, H - 192, 38, FG)}
-  ${pth('chehagamos.com', 80, H - 70, 36, oscuro ? BRAND : FG)}`);
-}
-
-const LISTA_TOPE = 400;
-const LISTA_FOTOS = [
-  { x: 0, y: LISTA_TOPE, w: W, h: 520 },
-  { x: 0, y: LISTA_TOPE + 528, w: 496, h: 400 },
-  { x: 504, y: LISTA_TOPE + 528, w: 496, h: 400 },
-];
-/** Pin de lista: título arriba (palabra clave), 3 fotos reales al medio, nombres y marca abajo. */
-export function svgLista(p) {
-  const tl = lineas(p.titulo, 74, W - 140, 2);
-  const yNombres = LISTA_TOPE + 528 + 400;
-  const nombres = p.fotos.map((f, i) => `${i + 1}. ${f.nombre}`);
-  return svg(`
-  <rect width="${W}" height="${LISTA_TOPE}" fill="${BG}"/>
-  <rect width="${W}" height="12" fill="${BRAND}"/>
-  ${pth(p.kicker, 70, 90, 30, SUN)}
-  ${bloque(tl, 70, 90 + 24 + 74, 74, FG)}
-  ${pth(corta(p.bajada, 46), 70, 90 + 24 + 74 + tl.length * 83 + 8, 34, GRIS)}
-  <rect y="${LISTA_TOPE + 520}" width="${W}" height="8" fill="${BG}"/>
-  <rect x="496" y="${LISTA_TOPE + 528}" width="8" height="400" fill="${BG}"/>
-  <rect y="${yNombres}" width="${W}" height="${H - yNombres}" fill="${BG}"/>
-  ${nombres.map((t, i) => pth(corta(t, 38), 70, yNombres + 50 + i * 38, 26, FG)).join('')}
-  ${creditoSvg(p.credito, yNombres - 14)}
-  <rect x="${W - 70 - 300}" y="${yNombres + 22}" width="300" height="72" rx="36" fill="${BRAND}"/>
-  ${pth('Ver la lista', W - 70 - 300 + (300 - textWidth('Ver la lista', 32)) / 2, yNombres + 70, 32, FG)}
-  ${pth('chehagamos.com', W - 70 - textWidth('chehagamos.com', 26), yNombres + 136, 26, BRAND)}`);
-}
-
-const png = (s) => new Resvg(s, { fitTo: { mode: 'width', value: W } }).render().asPng();
 async function fotoQueEntra(p, foto, w, h, hd) {
   const src = p.commonsFile ? await hd(foto, { file: p.commonsFile, cacheKey: `esc-${p.id}` }) : await hd(foto);
   const meta = await sharp(src).metadata();
   if (Math.max(w / meta.width, h / meta.height) > MAX_UPSCALE) return null;
   return sharp(src).rotate().resize(w, h, { fit: 'cover', position: 'attention' }).toBuffer();
 }
+const jpg = (capas, fondo) => sharp({ create: { width: W, height: H, channels: 3, background: fondo } }).composite(capas).jpeg({ quality: 90, mozjpeg: true }).toBuffer();
+
+/** Diseño A (estilo foto): foto a sangre, degradado, pastilla con la etiqueta, barra naranja, título y bajada. */
+async function lugarFoto(p, foto) {
+  const titulo = await text(p.titulo, { size: 96, color: PAPER, width: ANCHO, maxH: 330 });
+  const bajTxt = primeraOracion(p.bajada, 150);
+  const baj = bajTxt ? await text(bajTxt, { size: 38, weight: 600, color: SUN, width: ANCHO, maxH: 150 }) : null;
+  const yPie = H - 120;
+  let y = yPie - 60 - (baj ? baj.height + 28 : 0) - titulo.height;
+  const tag = await pastilla(p.kicker, BRAND, INK);
+  const capas = [
+    { input: foto, left: 0, top: 0 },
+    { input: sombra(H, 0.3), left: 0, top: 0 },
+    { input: capaSvg(W, 160, `<defs><linearGradient id="t" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="${INK}" stop-opacity="0.6"/><stop offset="1" stop-color="${INK}" stop-opacity="0"/></linearGradient></defs><rect width="${W}" height="160" fill="url(#t)"/>`), left: 0, top: 0 },
+    await creditoCapa(p.credito, 36),
+    { input: tag.input, left: PAD, top: y - 60 - tag.height },
+    { input: await barra(BRAND), left: PAD, top: y - 40 },
+    { input: titulo.input, left: PAD, top: y },
+  ];
+  y += titulo.height + 28;
+  if (baj) capas.push({ input: baj.input, left: PAD, top: y });
+  if (p.gratis) {
+    const g = await pastilla('Gratis', SUN, INK);
+    capas.push({ input: g.input, left: PAD + tag.width + 14, top: yPie - 60 - (baj ? baj.height + 28 : 0) - titulo.height - 60 - g.height });
+  }
+  capas.push(...(await pie(yPie, { ink: PAPER, accent: BRAND, tag: PAPER })));
+  return jpg(capas, INK);
+}
+
+const FOTO_ARRIBA = 860;
+/** Diseño B (portada con foto arriba y panel negro, como "Historia propia o historia nacional"). */
+async function lugarPanel(p, foto) {
+  const titulo = await text(p.titulo, { size: 88, color: PAPER, width: ANCHO, maxH: 300 });
+  const bajTxt = primeraOracion(p.bajada, 150);
+  const baj = bajTxt ? await text(bajTxt, { size: 36, weight: 600, color: '#CFC8C2', width: ANCHO, maxH: 130 }) : null;
+  const tag = await pastilla(p.kicker, SUN, INK);
+  let y = FOTO_ARRIBA + 70;
+  const capas = [
+    { input: foto, left: 0, top: 0 },
+    { input: await rect(W, 12, BRAND).png().toBuffer(), left: 0, top: FOTO_ARRIBA },
+    await creditoCapa(p.credito, FOTO_ARRIBA - 36),
+    { input: tag.input, left: PAD, top: y },
+  ];
+  if (p.gratis) capas.push({ input: (await pastilla('Gratis', BRAND, INK)).input, left: PAD + tag.width + 14, top: y });
+  y += tag.height + 30;
+  capas.push({ input: titulo.input, left: PAD, top: y });
+  y += titulo.height + 22;
+  if (baj && y + baj.height < H - 150) capas.push({ input: baj.input, left: PAD, top: y });
+  capas.push(...(await pie(H - 110, { ink: PAPER, accent: BRAND, tag: '#CFC8C2' })));
+  return jpg(capas, INK);
+}
+
+/** Estilos de las placas tipográficas (los mismos de render.mjs). */
+const PALETA = {
+  naranja: { fondo: BRAND, titulo: INK, sub: INK, barra: SUN, logo: { ink: PAPER, accent: SUN }, tag: INK, boton: INK, botonTxt: PAPER },
+  noche: { fondo: INK, titulo: PAPER, sub: SUN, barra: BRAND, logo: { ink: PAPER, accent: BRAND }, tag: SUN, boton: BRAND, botonTxt: INK },
+  papel: { fondo: PAPER, titulo: BRAND, sub: INK, barra: SUN, logo: { ink: INK, accent: BRAND }, tag: INK, boton: BRAND, botonTxt: PAPER },
+};
+/** Guía: placa tipográfica como las portadas (barra, etiqueta, título enorme, bajada) más el botón a la guía. */
+async function guia(p) {
+  const pal = PALETA[p.ingles ? 'papel' : p.variante === 'b' ? 'noche' : 'naranja'];
+  const titulo = await text(p.titulo, { size: 120, color: pal.titulo, width: ANCHO, maxH: 620 });
+  const baj = p.bajada ? await text(p.bajada, { size: 44, weight: 600, color: pal.sub, width: ANCHO, maxH: 230 }) : null;
+  const kicker = await text(p.kicker, { size: 28, weight: 700, color: pal.tag, width: ANCHO, maxH: 40 });
+  const boton = await text(p.boton ?? 'Leé la guía', { size: 36, weight: 700, color: pal.botonTxt, width: ANCHO, maxH: 50 });
+  const bw = boton.width + 80;
+  const bh = boton.height + 44;
+  const bloque = 18 + 34 + kicker.height + 40 + titulo.height + (baj ? 40 + baj.height : 0) + 70 + bh;
+  let y = Math.max(200, Math.round((H - 160 - bloque) * 0.45));
+  const capas = [{ input: await barra(pal.barra), left: PAD, top: y }];
+  y += 18 + 34;
+  capas.push({ input: kicker.input, left: PAD, top: y });
+  y += kicker.height + 40;
+  capas.push({ input: titulo.input, left: PAD, top: y });
+  y += titulo.height;
+  if (baj) {
+    y += 40;
+    capas.push({ input: baj.input, left: PAD, top: y });
+    y += baj.height;
+  }
+  y += 70;
+  capas.push({ input: await sharp(capaSvg(bw, bh, `<rect width="${bw}" height="${bh}" rx="${bh / 2}" fill="${pal.boton}"/>`)).composite([{ input: boton.input, left: 40, top: 22 }]).png().toBuffer(), left: PAD, top: y });
+  capas.push(...(await pie(H - 130, { ...pal.logo, tag: pal.tag })));
+  return jpg(capas, pal.fondo);
+}
+
+const LISTA_TOPE = 420;
+const LISTA_FOTOS = [
+  { x: 0, y: LISTA_TOPE, w: W, h: 430 },
+  { x: 0, y: LISTA_TOPE + 438, w: 496, h: 330 },
+  { x: 504, y: LISTA_TOPE + 438, w: 496, h: 330 },
+];
+/** Lista: panel negro con barra, etiqueta y título; tres fotos reales; números en amarillo como las placas de planes. */
+async function lista(p, fotos) {
+  const titulo = await text(p.titulo, { size: 84, color: PAPER, width: ANCHO, maxH: 200 });
+  const kicker = await text(p.kicker, { size: 26, weight: 700, color: SUN, width: ANCHO, maxH: 40 });
+  const baj = await text(p.bajada, { size: 34, weight: 600, color: '#CFC8C2', width: ANCHO, maxH: 50 });
+  const capas = [{ input: await barra(BRAND), left: PAD, top: 70 }, { input: kicker.input, left: PAD, top: 110 }];
+  let y = 110 + kicker.height + 26;
+  capas.push({ input: titulo.input, left: PAD, top: y });
+  y += titulo.height + 16;
+  if (y + baj.height < LISTA_TOPE - 20) capas.push({ input: baj.input, left: PAD, top: y });
+  LISTA_FOTOS.forEach((c, i) => capas.push({ input: fotos[i], left: c.x, top: c.y }));
+  const yN = LISTA_TOPE + 438 + 330 + 28;
+  for (const [i, f] of p.fotos.entries()) {
+    const n = await text(String(i + 1).padStart(2, '0'), { size: 30, color: SUN, width: 60, maxH: 40 });
+    const t = await text(f.nombre, { size: 30, weight: 700, color: PAPER, width: 560, maxH: 40 });
+    capas.push({ input: n.input, left: PAD, top: yN + i * 44 }, { input: t.input, left: PAD + 56, top: yN + i * 44 });
+  }
+  const ver = await text('Ver la lista', { size: 32, weight: 700, color: INK, width: 300, maxH: 46 });
+  const bw = ver.width + 64;
+  const bh = ver.height + 36;
+  capas.push({ input: await sharp(capaSvg(bw, bh, `<rect width="${bw}" height="${bh}" rx="${bh / 2}" fill="${BRAND}"/>`)).composite([{ input: ver.input, left: 32, top: 18 }]).png().toBuffer(), left: W - PAD - bw, top: yN + 10 });
+  capas.push({ input: capaSvg(W, 44, `<rect width="${W}" height="44" fill="${INK}" fill-opacity="0.55"/>`), left: 0, top: LISTA_TOPE + 438 + 330 - 44 });
+  capas.push(await creditoCapa(p.credito, LISTA_TOPE + 438 + 330 - 34));
+  capas.push(...(await pie(H - 90, { ink: PAPER, accent: BRAND, tag: '#CFC8C2' })));
+  return jpg(capas, INK);
+}
 
 /** JPG del pin, o null si alguna foto en alta no alcanza (nunca se estira de más). */
 export async function renderPin(p, { hd = hdPhoto } = {}) {
-  const jpg = (img) => img.jpeg({ quality: 90, mozjpeg: true }).toBuffer();
-  const lienzo = () => sharp({ create: { width: W, height: H, channels: 3, background: BG } });
-  if (p.tipo === 'guia') return jpg(sharp(png(svgGuia(p))));
+  if (p.tipo === 'guia') return guia(p);
   if (p.tipo === 'lista') {
-    const capas = [];
+    const fotos = [];
     for (const [i, c] of LISTA_FOTOS.entries()) {
       const f = await fotoQueEntra(p, p.fotos[i].foto, c.w, c.h, hd);
       if (!f) return null;
-      capas.push({ input: f, top: c.y, left: c.x });
+      fotos.push(f);
     }
-    return jpg(lienzo().composite([...capas, { input: png(svgLista(p)), top: 0, left: 0 }]));
+    return lista(p, fotos);
   }
   if (p.variante === 'b') {
-    const f = await fotoQueEntra(p, p.foto, W, H - TOPE_B, hd);
-    return f ? jpg(lienzo().composite([{ input: f, top: TOPE_B, left: 0 }, { input: png(svgLugarB(p)), top: 0, left: 0 }])) : null;
+    const f = await fotoQueEntra(p, p.foto, W, FOTO_ARRIBA, hd);
+    return f ? lugarPanel(p, f) : null;
   }
-  const f = await fotoQueEntra(p, p.foto, W, FOTO_H, hd);
-  return f ? jpg(lienzo().composite([{ input: f, top: 0, left: 0 }, { input: png(svgLugar(p)), top: 0, left: 0 }])) : null;
+  const f = await fotoQueEntra(p, p.foto, W, H, hd);
+  return f ? lugarFoto(p, f) : null;
 }
 
 // ---------- Cuándo toca ----------

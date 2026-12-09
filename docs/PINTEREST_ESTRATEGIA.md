@@ -50,6 +50,13 @@ como regla.
 | 4 | **Guía** | Placa tipográfica de marca. En temporada, las guías de la temporada tienen prioridad y su tablero propio. Las guías en inglés van al tablero para turistas. | Guía del blog |
 | 5 | **Escapada** | Pueblo o paseo a ≤4 h con su foto real y la distancia. | Ficha de la escapada |
 
+**Look (dueño, 09/12/2026: "mismo look and feel de las otras redes, alineado al brand book")**: los pines usan las
+mismas piezas que las placas de `render.mjs`: Archivo (800 títulos, 600 bajadas), paleta BRAND/INK/PAPER/SUN, la
+barrita de 120×18 arriba del título, la etiqueta en pastilla sobre foto, el logo oficial "che, hagamos" abajo a la
+izquierda y "chehagamos.com" chico a la derecha. Diseños: foto a sangre (estilo foto), foto arriba + panel negro con
+franja naranja, placa tipográfica naranja / noche / papel (en inglés) para guías y lista con 3 fotos y números en
+amarillo. Las bajadas van completas o no van (nunca "…").
+
 **Reglas**
 - El mismo link no vuelve antes de **21 días** (14 si es de temporada) y el mismo diseño del mismo link, antes de
   **60 días**.
