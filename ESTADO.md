@@ -34,6 +34,7 @@ Horas de Buenos Aires (UTC−3).
 
 ## Cambios recientes (lo último arriba)
 
+- **09/12 — Check local más liviano** (`src/social/registro.test.ts`): las pruebas con git de verdad copian una semilla armada una vez y tardan la mitad (con la suite entera, la más lenta pasó de 27 a 14 s); la espera de 120 s queda explícita.
 - **09/12 — Fotos sin personas reconocibles** (CON-01; `DECISIONS.md`): bancos y 35 lugares; lo frena el test. El control
   de ortografía ya no da "ok" sin revisar en los worktrees (no hallaba cspell) y no revisa los autores de `/creditos-fotos`.
 - **09/12 — Redes: guardado sin choques** (`scripts/social/guardar.mjs`): 4 intentos y choques resueltos solos (publicado nunca se pierde); verde en las 3 corridas del turno de las 18:30.
