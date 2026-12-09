@@ -99,6 +99,7 @@ Horas de Buenos Aires (UTC−3).
 - Mirar que los videos arranquen con la portada antepuesta (Actions, desde el 08/12) y en `content/social/borrados.json`
   que el after office del 06/12 se haya borrado (si dice `noBorrado`, borrarlo a mano; 👤 TikTok, desde la app).
 - Feriados 2027: falta el decreto de días no laborables turísticos y confirmar los 4 trasladables (`confirmado: false`).
+- UX 09/12 (miércoles, lugares/barrios/ficha): 17/20, qa:visual y qa:flujos en verde, sin arreglos. `visual.json` del robot de las 6:00 sigue sin aparecer (👤 revisar ese workflow).
 - 👤 Dueño (UX): ¿sacamos la etiqueta chica arriba del título de la portada ("Planes en Buenos Aires")? `impeccable`
   la marca como recurso a evitar.
 - **Horarios**: 6 confirmados (07/12). Las páginas de buenosaires.gob.ar (Bellas Artes, Larreta, Casa Gardel,

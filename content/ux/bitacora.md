@@ -3,6 +3,16 @@
 Lo último arriba. Cada entrada: "Guardián UX (fecha) · superficie", puntaje /20 (impeccable audit), qué se arregló,
 qué quedó y líneas "👤 Para el dueño:" si algo lo necesita. Rol: `.claude/agents/guardian-ux.md`. Sistema: `docs/UX_UI.md`.
 
+## Guardián UX (09/12/2026) · lugares, barrios, tipos y ficha (miércoles)
+
+Puntaje 17/20: accesibilidad 4, rendimiento 3, tema claro/oscuro 4, adaptación 3, integridad 3.
+
+- Local: `npm ci`, `build`, `qa:visual` (92 vistas, sin avisos hoy) y `qa:flujos` (14 recorridos) en verde. `flujos.json` de producción (08/12) todo ok.
+- Mirado en celular oscuro: /lugares (zonas con "Ver los N", filtros, "Mostrar más"), barrio Palermo, ficha MALBA. Tarjetas parejas, todas con foto (referencia con "Foto ilustrativa"), barrio y GRATIS a la vista, estado de horario en la ficha, acciones en orden. La barra fija aparece encimada en las capturas de página entera por ser un artefacto de captura, no un bug (el recorrido `barra-fija` lo cubre).
+- Las capturas salen reducidas, así que no se juzgó el detalle fino de textos ni la compu. Sin arreglos hoy: nada visible lo justificaba.
+- `content/guardian/visual.json` sigue sin existir en el repo (para el guardián del sitio).
+- 👤 Para el dueño: el robot de las 6:00 sigue sin dejar `visual.json`; conviene revisar ese workflow.
+
 ## Guardián UX (08/12/2026) · agenda y filtros (martes)
 
 Puntaje 17/20: accesibilidad 4, rendimiento 3, tema claro/oscuro 4, adaptación 3, integridad 3.
