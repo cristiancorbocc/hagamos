@@ -1,12 +1,12 @@
 {
-  "guion": "b4f74352f5455cb2",
+  "guion": "b4e9abbd6891828b",
   "version": "v2-crf18",
   "zonas": "2026-12-08-mapa-real",
   "width": 1080,
   "height": 1920,
-  "bitrate": 517285,
+  "bitrate": 464314,
   "seconds": 23.1,
-  "music": "neosoul-urbano-reels-88",
+  "music": "groove-house-tiktok-122",
   "voz": "es-AR-ElenaNeural",
   "motorVoz": "edge",
   "vozLocutor": "elena",
@@ -14,7 +14,7 @@
   "vozPerfil": "aprobada",
   "sfx": true,
   "portada": 0.2,
-  "at": "2026-12-09T11:06:30.848Z",
+  "at": "2026-12-09T13:52:18.421Z",
   "ok": true,
   "problems": []
 }

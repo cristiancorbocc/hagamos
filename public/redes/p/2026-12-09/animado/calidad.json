@@ -7,5 +7,9 @@
       "mode": "enmarcada"
     }
   ],
-  "maxUpscale": 1.15
+  "maxUpscale": 1.15,
+  "guion": "e2da18dca1f46852",
+  "at": "2026-12-09T13:44:07.888Z",
+  "zonas": "2026-12-08-mapa-real",
+  "zonaSegura": []
 }

@@ -7,5 +7,9 @@
       "mode": "sangre"
     }
   ],
-  "maxUpscale": 1.15
+  "maxUpscale": 1.15,
+  "guion": "6948df3c6f6bdeaa",
+  "at": "2026-12-09T13:44:20.792Z",
+  "zonas": "2026-12-08-mapa-real",
+  "zonaSegura": []
 }

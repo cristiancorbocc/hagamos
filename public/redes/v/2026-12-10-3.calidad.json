@@ -4,9 +4,9 @@
   "zonas": "2026-12-08-mapa-real",
   "width": 1080,
   "height": 1920,
-  "bitrate": 3894719,
+  "bitrate": 3926904,
   "seconds": 19.7,
-  "music": "afro-groove-reels-100",
+  "music": "groove-house-tiktok-122",
   "voz": "es-AR-ElenaNeural",
   "motorVoz": "edge",
   "vozLocutor": "elena",
@@ -27,9 +27,9 @@
       "museo-arte-decorativo",
       "ecoparque"
     ],
-    "bpm": 99.55
+    "bpm": 122.5
   },
-  "at": "2026-12-09T11:04:50.740Z",
+  "at": "2026-12-09T13:51:54.435Z",
   "ok": true,
   "problems": []
 }
