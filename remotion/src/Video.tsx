@@ -4,7 +4,7 @@
 import React from 'react';
 import { Audio } from '@remotion/media';
 import { AbsoluteFill, interpolate, Sequence, spring, staticFile, useCurrentFrame } from 'remotion';
-import { FPS, INK, LOOK_BASE, PALETAS, PAPER, ajustar, duracion, golpe, inicios, tramos, volumenMusica, vozManda, type Foto, type Guion, type Look, type Parada } from './marca';
+import { FPS, INK, LOOK_BASE, PALETAS, PAPER, ajustar, duracion, golpe, inicios, tramos, volumenMusica, vozManda, type Foto, type Guion, type Look, type MapaReal, type Parada } from './marca';
 import { Barrio, Corte, FotoViva, Golpe, latido, Logo, Recorrido, Resaltado, Sombra, Titulo } from './piezas';
 import { BadgeClima, BadgeGasto, BadgeHora, Evitar, Grano, Kicker, MiniMapa, Subtitulos, TarjetaEditorial, Tratamiento } from './editorial';
 import { SUBS, ZONA } from './zonas';
@@ -72,7 +72,7 @@ const Gancho: React.FC<{ g: Guion; look: Look; fotos: Foto[] }> = ({ g, look, fo
         <AbsoluteFill style={{ backgroundColor: INK }}>
           {g.paradas.some((p) => p.coords) ? (
             <div style={{ position: 'absolute', right: -60, bottom: 260, opacity: 0.5, transform: 'rotate(-6deg)' }}>
-              <MiniMapa paradas={g.paradas} tamaño={620} tinta={PAPER} fondo="#1e1e1e" />
+              <MiniMapa mapa={g.mapa} paradas={g.paradas} tamaño={620} tinta={PAPER} fondo="#1e1e1e" />
             </div>
           ) : null}
         </AbsoluteFill>
@@ -141,7 +141,7 @@ const Fotos: React.FC<{ fotos: Foto[]; dur: number; beat: number; look: Look }> 
 /** Subtítulos abajo, estándar desde el 07/12/2026 (dueño); "arriba" queda solo si la pieza lo pide. */
 const subsAbajo = (look: Look) => look.subtitulos !== 'arriba';
 
-const BloqueParada: React.FC<{ p: Parada; bpm: number; dur: number; look: Look; n?: number; paradas?: Parada[]; ruta?: boolean; conVoz?: boolean }> = ({ p, bpm, dur, look, n = 1, paradas, ruta = false, conVoz = false }) => {
+const BloqueParada: React.FC<{ p: Parada; bpm: number; dur: number; look: Look; n?: number; paradas?: Parada[]; ruta?: boolean; conVoz?: boolean; mapa?: MapaReal | null }> = ({ p, bpm, dur, look, n = 1, paradas, ruta = false, conVoz = false, mapa }) => {
   const beat = golpe(1, bpm);
   const pal = PALETAS[look.paleta];
   return (
@@ -153,14 +153,14 @@ const BloqueParada: React.FC<{ p: Parada; bpm: number; dur: number; look: Look; 
         </>
       ) : (
         <>
-          <TarjetaEditorial p={{ ...p, porque: undefined }} n={n} pal={pal} paradas={paradas} oscuro={look.paleta === 'noche'} />
+          <TarjetaEditorial p={{ ...p, porque: undefined }} n={n} pal={pal} paradas={paradas} oscuro={look.paleta === 'noche'} mapa={mapa} />
           <Sombra fuerza={0.75} />
           <Corte look={look} />
         </>
       )}
       {ruta && p.fotos.length && paradas?.some((x) => x.coords) ? (
-        <div style={{ position: 'absolute', right: ZONA.der, top: 520 }}>
-          <MiniMapa paradas={paradas} actual={paradas.indexOf(p)} tamaño={300} />
+        <div style={{ position: 'absolute', right: ZONA.der, top: ZONA.arriba + 90 }}>
+          <MiniMapa mapa={mapa} paradas={paradas} actual={paradas.indexOf(p)} tamaño={300} />
         </div>
       ) : null}
       {/* Con subtítulos abajo, la tarjeta del lugar sube para dejarles la franja de encima de los botones. */}
@@ -341,7 +341,7 @@ const Dato: React.FC<{ g: Guion; look: Look; i: number; dur: number }> = ({ g, l
   const sube = interpolate(frame, [golpe(0.5, bpm), golpe(0.5, bpm) + 8], [60, 0], clamp);
   return (
     <AbsoluteFill style={{ fontFamily: FUENTE }}>
-      {foto ? <Fotos fotos={[foto]} dur={dur} beat={beat} look={look} /> : <TarjetaEditorial p={{ ...p, porque: undefined }} n={i + 1} pal={pal} oscuro />}
+      {foto ? <Fotos fotos={[foto]} dur={dur} beat={beat} look={look} /> : <TarjetaEditorial p={{ ...p, porque: undefined }} n={i + 1} pal={pal} oscuro mapa={g.mapa} paradas={g.paradas} />}
       <Sombra fuerza={0.9} />
       <div style={{ position: 'absolute', top: ZONA.arriba, left: 90 }}>
         <Barrio desde={0} nombre={p.nombre} paleta={pal} />
@@ -425,7 +425,7 @@ export const Video: React.FC<{ g: Guion }> = ({ g }) => {
       {esLista
         ? g.paradas.map((p, i) => (
             <Sequence key={p.nombre} from={desde(`parada${i}`)} durationInFrames={largo(`parada${i}`)} name={p.nombre}>
-              <BloqueParada p={p} bpm={bpm} dur={largo(`parada${i}`)} look={look} n={i + 1} paradas={g.paradas} ruta={plantilla === 'ruta'} conVoz={Boolean(voz)} />
+              <BloqueParada p={p} bpm={bpm} dur={largo(`parada${i}`)} look={look} n={i + 1} paradas={g.paradas} ruta={plantilla === 'ruta'} conVoz={Boolean(voz)} mapa={g.mapa} />
             </Sequence>
           ))
         : null}
@@ -434,7 +434,7 @@ export const Video: React.FC<{ g: Guion }> = ({ g }) => {
         <>
           {(['a', 'b'] as const).map((k, i) => (
             <Sequence key={k} from={desde(k)} durationInFrames={largo(k)} name={g.paradas[i].nombre}>
-              <BloqueParada p={g.paradas[i]} bpm={bpm} dur={largo(k)} look={look} conVoz={Boolean(voz)} />
+              <BloqueParada p={g.paradas[i]} bpm={bpm} dur={largo(k)} look={look} conVoz={Boolean(voz)} mapa={g.mapa} />
             </Sequence>
           ))}
           <Sequence from={desde('duelo')} durationInFrames={largo('duelo')} name="Duelo">

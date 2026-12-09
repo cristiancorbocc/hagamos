@@ -1,5 +1,13 @@
 # DECISIONS — MVP local HAGAMOS (2026-11-10)
 
+## Mini-mapa real en redes (08/12/2026, dueño)
+
+- Dueño: "El mini mapa que usas para el contenido en las redes sociales que sea real, no una referencia".
+- Fuente: OpenStreetMap vía Overpass (gratis, sin cuenta ni clave; licencia ODbL → "© OpenStreetMap" en el mapa).
+  Nada de Google Maps (regla de fotos/mapas del sitio). Datos en `content/social/mapas/` (en git, para no depender de la red).
+- Sin datos no se inventa: la pieza sale sin mapa y se redibuja sola antes de publicarse. Paradas a más de ~5 km entre
+  sí (`LADO_MAXIMO`): sin mapa, porque no ayuda a ubicarse.
+
 ## Música de los videos: fuera la de videojuego (08/12/2026, dueño)
 - Dueño: "la música suena realmente muy mal… parece un videojuego de los años 90". Causa: los videos de placas (sin
   Remotion) tomaban temas del catálogo CC BY de Kevin MacLeod con mood "alegre" (polkas, game show, chiptune); solo los

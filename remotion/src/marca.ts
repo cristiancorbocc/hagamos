@@ -55,7 +55,12 @@ export type Gasto = 'gratis' | 'bajo' | 'medio' | 'alto';
  * - ruta: micro-itinerario de 3 paradas con hora, mini-mapa y gasto estimado (06/12/2026).
  */
 export type Plantilla = 'lista' | 'versus' | 'foco' | 'ruta';
+/** Mapa real de OpenStreetMap (scripts/social/mapa-real.mjs): recuadro [sur, oeste, norte, este] y tramos [lat, lon]. */
+export type MapaReal = { bbox: [number, number, number, number]; vias: { k: string; p: [number, number][] }[]; verdes: [number, number][][]; agua: [number, number][][]; costa: [number, number][][]; tren: [number, number][][] };
+
 export type Guion = {
+  /** Mapa real de las paradas (lo completa remotion/scripts/render.mjs); sin él, el video va sin mapa. */
+  mapa?: MapaReal | null;
   plantilla?: Plantilla;
   look?: Look;
   /** fotos: para el montaje del gancho cuando las paradas no tienen foto (escenas generales de la ciudad). */

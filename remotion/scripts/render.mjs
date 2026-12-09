@@ -11,6 +11,7 @@ import { execFileSync, spawnSync } from 'node:child_process';
 import { copyFileSync, existsSync, mkdirSync, readFileSync, renameSync, rmSync, statSync } from 'node:fs';
 import path from 'node:path';
 import { ffmpegBin } from '../../scripts/social/tempo.mjs';
+import { asegurarMapa, mapaDeParadas, recuadro } from '../../scripts/social/mapa-real.mjs';
 import { REMOTION, prepararFijos, prepararFotos, prepararMusica } from './preparar.mjs';
 
 const arg = (k) => {
@@ -55,6 +56,8 @@ export function completarGuion(g, datos = {}, { voz = null, coords = coordsDelSi
   if (g.formato && !g.formatoNombre && existsSync(registro)) g.formatoNombre = JSON.parse(readFileSync(registro, 'utf8')).formatos?.find((f) => f.id === g.formato)?.nombre;
   if (!g.clima && datos.clima) g.clima = { tipo: datos.clima.tipo, temp: datos.clima.temp };
   for (const p of g.paradas ?? []) if (!p.coords && p.lugar && coords[p.lugar]) p.coords = coords[p.lugar];
+  // Mapa real de OpenStreetMap (dueño, 08/12/2026: "que sea real, no una referencia"); sin datos guardados, null.
+  g.mapa = mapaDeParadas(g.paradas);
   if (voz && existsSync(`${voz}.mp3`) && existsSync(`${voz}.palabras.json`)) {
     mkdirSync(path.join(REMOTION, 'public', 'voz'), { recursive: true });
     const archivo = `voz/${path.basename(voz)}.mp3`;
@@ -88,6 +91,9 @@ export function mezclaDe(lufsVoz, lufsMusica, db = MEZCLA_DB) {
 export async function renderizar(json, salida, { musicaId = null, musicaArchivo = null, voz = null, cierre = null, crf = 21, log = console.log } = {}) {
   const datos = JSON.parse(readFileSync(json, 'utf8'));
   const g = completarGuion(structuredClone(datos.remotion ?? datos), datos, { voz, cierre });
+  // Si el mapa de estas paradas no está bajado, se baja ahora (si Overpass no responde, el video va sin mapa).
+  const pts = (g.paradas ?? []).map((p) => p.coords).filter(Boolean);
+  if (!g.mapa && pts.length) g.mapa = await asegurarMapa(recuadro(pts));
   await prepararFotos(g, { log });
   const segundosVoz = g.voz?.bloques?.length ? g.voz.bloques.at(-1).hasta + 2 : 0;
   await prepararMusica(g, { id: musicaId ?? g.musica?.id, archivo: musicaArchivo, minimo: segundosVoz });
@@ -129,7 +135,7 @@ export async function renderizar(json, salida, { musicaId = null, musicaArchivo 
     renameSync(menos, salida);
     mb = statSync(salida).size / 1e6;
   }
-  return { ok: true, segundos: Math.round((composition.durationInFrames / composition.fps) * 10) / 10, mb: Math.round(mb * 10) / 10, lufsAntes: lufs, musica: g.musica, plantilla: g.plantilla ?? 'lista', look: g.look ?? null, formato: g.formato ?? null, voz: Boolean(g.voz), bloques: g.voz?.bloques ?? null, mezcla: g.mezcla ?? null, fotos: [...new Set([...(g.gancho?.fotos ?? []), ...g.paradas.flatMap((p) => p.fotos)].map((f) => f.id))] };
+  return { ok: true, segundos: Math.round((composition.durationInFrames / composition.fps) * 10) / 10, mb: Math.round(mb * 10) / 10, lufsAntes: lufs, musica: g.musica, plantilla: g.plantilla ?? 'lista', mapa: g.paradas.some((p) => p.coords) ? Boolean(g.mapa) : null, look: g.look ?? null, formato: g.formato ?? null, voz: Boolean(g.voz), bloques: g.voz?.bloques ?? null, mezcla: g.mezcla ?? null, fotos: [...new Set([...(g.gancho?.fotos ?? []), ...g.paradas.flatMap((p) => p.fotos)].map((f) => f.id))] };
 }
 
 if (process.argv[1]?.endsWith('render.mjs')) {

@@ -33,6 +33,12 @@ Horas de Buenos Aires (UTC−3).
 
 ## Cambios recientes (lo último arriba)
 
+- 08/12 (dueño: "el mini mapa… que sea real, no una referencia"): el mini-mapa de placas y videos es **el mapa real**
+  de OpenStreetMap (calles, parques, cementerios, agua, vías; "© OpenStreetMap", ODbL) con alfiler o recorrido
+  numerado. `scripts/social/mapa-real.mjs --cola` baja y guarda la geometría en `content/social/mapas/` (~25 KB por
+  lugar); los robots dibujan sin red. Sin datos, la pieza sale **sin mapa** (nunca el damero falso) y "Adelantar" la
+  redibuja cuando el mapa está. Pendiente: Overpass es lento (502 seguido); el robot baja lo que falta con tope de 4 min.
+
 - 08/12 (dueño: "zonas seguras y buenas prácticas de cada medio"): **una sola zona segura** para todo
   (`scripts/social/zonas-seguras.json`, la más estricta de las 5 redes: 9:16 x 80–880, y 290–1360). Placas, formatos,
   video y Remotion la usan; cada texto se mide al dibujar y un test exige cero afuera. Arreglado: número y mapa de las

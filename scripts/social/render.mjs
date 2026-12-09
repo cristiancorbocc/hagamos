@@ -9,6 +9,7 @@ import { guionPlacas } from './calidad.mjs';
 import sharp from 'sharp';
 import { archivoTtf } from './fonts.mjs';
 import { ZONAS_VERSION, fueraDeZona, zonaDeAlto } from './zonas-seguras.mjs';
+import { coordsLugar, mapaRealSvg } from './mapa-real.mjs';
 
 export const W = 1080;
 export const H = 1350;
@@ -223,28 +224,11 @@ async function item(slide, n, total, step = Infinity) {
   return lienzo(L.h, T.item, layers, `placa ${n}`);
 }
 
-let COORDS = null;
-/** [lat, lon] de los lugares del sitio (src/places/coords.ts). */
-export function coordsLugar(id) {
-  if (!COORDS) {
-    COORDS = {};
-    const f = 'src/places/coords.ts';
-    if (existsSync(f)) for (const [, k, la, lo] of readFileSync(f, 'utf8').matchAll(/'([a-z0-9-]+)':\s*\[(-?\d+\.\d+),\s*(-?\d+\.\d+)\]/g)) COORDS[k] = [Number(la), Number(lo)];
-  }
-  return COORDS[id] ?? null;
-}
-
-/** Mini-mapa esquemático (SVG, sin mapas de terceros): damero girado como el porteño y el alfiler del lugar. */
-export function miniMapaSvg(lado, { ink, accent, fondo }) {
-  const lineas = Array.from({ length: 16 }, (_, k) => {
-    const y = k * 40 - lado / 2;
-    return `<line x1="${-lado}" x2="${lado * 2}" y1="${y}" y2="${y}" stroke="${ink}" stroke-width="${k % 4 ? 2 : 6}"/><line y1="${-lado}" y2="${lado * 2}" x1="${y}" x2="${y}" stroke="${ink}" stroke-width="${k % 5 ? 2 : 6}"/>`;
-  }).join('');
-  const c = lado / 2;
-  return Buffer.from(
-    `<svg xmlns="http://www.w3.org/2000/svg" width="${lado}" height="${lado}"><rect width="100%" height="100%" rx="18" fill="${fondo}"/><g opacity="0.18" transform="rotate(-38 ${c} ${c})">${lineas}</g><circle cx="${c}" cy="${c}" r="70" fill="${accent}" opacity="0.18"/><path transform="translate(${c - 24} ${c - 64}) scale(2)" fill="${accent}" d="M12 0C5.4 0 0 5.2 0 11.7 0 20.4 12 32 12 32s12-11.6 12-20.3C24 5.2 18.6 0 12 0z"/><circle cx="${c}" cy="${c - 41}" r="9" fill="${fondo}"/></svg>`,
-  );
-}
+// Mini-mapa REAL (dueño, 08/12/2026: "que sea real, no una referencia"): calles, parques, agua y vías de OpenStreetMap
+// alrededor del lugar (mapa-real.mjs, datos guardados en content/social/mapas/). Sin datos, la placa va sin mapa.
+export { coordsLugar } from './mapa-real.mjs';
+/** Lugares que salieron sin mapa en la tanda (quedan en el sello y el paso Adelantar redibuja cuando el mapa está). */
+let SIN_MAPA = [];
 
 async function capaGrafica(slide, n) {
   const out = [];
@@ -256,9 +240,12 @@ async function capaGrafica(slide, n) {
   const num = await text(String(slide.numero ?? n).padStart(2, '0'), { size: L.vertical ? 340 : 320, weight: 800, color: T.accent, maxH: 420 });
   out.push({ input: num.input, left: PAD, top: base - num.height });
   out.push({ input: Buffer.from(`<svg xmlns="http://www.w3.org/2000/svg" width="${ancho}" height="6"><rect width="100%" height="6" fill="${T.ink}"/></svg>`), left: PAD, top: base - 20 - num.height });
-  if (slide.lugar && coordsLugar(slide.lugar)) {
-    const lado = L.vertical ? 300 : 280;
-    out.push({ input: miniMapaSvg(lado, { ink: T.ink, accent: BRAND, fondo: T.item === INK ? '#1e1e1e' : '#f3e9e1' }), left: PAD + ancho - lado, top: base - lado });
+  const lado = L.vertical ? 360 : 300;
+  const mapa = slide.lugar ? mapaRealSvg(slide.lugar, lado, { ink: T.ink, accent: BRAND, fondo: T.ink === PAPER ? '#2a2826' : '#f3e9e1' }) : null;
+  if (mapa) out.push({ input: mapa, left: PAD + ancho - lado, top: base - lado });
+  else if (slide.lugar && coordsLugar(slide.lugar)) {
+    SIN_MAPA.push(slide.lugar);
+    console.warn(`::warning::placa "${slide.title}": sin mapa real de ${slide.lugar} (node scripts/social/mapa-real.mjs ${slide.lugar}); se redibuja sola cuando esté`);
   }
   return out;
 }
@@ -293,6 +280,7 @@ export async function renderSlides(date, slides, outRoot = 'public/redes/p', { s
   const out = [];
   QUALITY = [];
   FUERA = [];
+  SIN_MAPA = [];
   try {
     for (const [i, slide] of slides.entries()) {
       const n = slide.kind === 'item' ? ++k : 0;
@@ -306,7 +294,7 @@ export async function renderSlides(date, slides, outRoot = 'public/redes/p', { s
       }
     }
     // Sello de calidad: cada foto con su tamaño real y cuánto se estiró. Sin sello, publish.mjs no publica.
-    writeFileSync(`${dir}/calidad.json`, `${JSON.stringify({ fotos: dedupe(QUALITY), maxUpscale: MAX_UPSCALE, guion: guionPlacas(slides, estilo), zonas: ZONAS_VERSION, zonaSegura: [...new Set(FUERA)] }, null, 2)}\n`);
+    writeFileSync(`${dir}/calidad.json`, `${JSON.stringify({ fotos: dedupe(QUALITY), maxUpscale: MAX_UPSCALE, guion: guionPlacas(slides, estilo), zonas: ZONAS_VERSION, zonaSegura: [...new Set(FUERA)], ...(SIN_MAPA.length ? { sinMapa: [...new Set(SIN_MAPA)] } : {}) }, null, 2)}\n`);
     for (const p of new Set(FUERA)) console.warn(`::warning::${date}${sub ? `/${sub}` : ''}: fuera de la zona segura: ${p}`);
   } finally {
     MARK = true;

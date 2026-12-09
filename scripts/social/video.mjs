@@ -23,6 +23,10 @@ import { CB_DIR, cbLista, generarVozCb, segmentosCb } from './voz-cb.mjs';
 import { elegirPistaPropia, pistasGroove, vibraDe } from './musica-propia.mjs';
 import { historial, remotionProblems } from './variedad.mjs';
 import { ZONAS_VERSION, yaPublicada, zona } from './zonas-seguras.mjs';
+import { coordsLugar, mapaDeParadas } from './mapa-real.mjs';
+
+/** Paradas con coordenadas (las del guion o las del lugar del sitio), para saber si su mapa real ya está bajado. */
+const conCoords = (paradas = []) => paradas.map((p) => ({ coords: p.coords ?? (p.lugar ? coordsLugar(p.lugar) : null) }));
 
 const SECONDS = 3.2;
 const FADE = 0.4;
@@ -392,7 +396,7 @@ export function makeVideo(date, root = 'public', music = undefined) {
     ...(vo && vozElegida ? { vozCierre: vozElegida.cierre.id, vozPerfil: vozElegida.perfil.id } : {}),
     sfx: Boolean(mix.sfx) || Boolean(remotion),
     portada: conPortada ? PORTADA_SEG : 0,
-    ...(remotion ? { remotion: { plantilla: remotion.plantilla, look: remotion.look, fotos: remotion.fotos, bpm: remotion.musica.bpm } } : {}),
+    ...(remotion ? { remotion: { plantilla: remotion.plantilla, mapa: remotion.mapa ?? null, look: remotion.look, fotos: remotion.fotos, bpm: remotion.musica.bpm } } : {}),
     at: new Date().toISOString(),
   };
   // La voz tiene que entrar entera en el video (unos 13 caracteres por segundo a +10 %): si no, el final se corta.
@@ -501,6 +505,8 @@ export function needsVideo(post, root = 'public', stem = post.date, { mejoras = 
     // Zonas seguras (dueño, 08/12/2026): lo armado con el diseño anterior se rehace, pero solo "sin apuro" (paso
     // Adelantar, mejoras = true) y si todavía no salió. En el turno (--turno) no: el video viejo sale igual en hora.
     if (mejoras && sello.zonas !== ZONAS_VERSION && !yaPublicada(stem)) return true;
+    // Mapa real (08/12/2026): el video salió sin mapa porque OpenStreetMap no respondió y ahora el mapa está bajado.
+    if (mejoras && sello.remotion?.mapa === false && post.remotion && mapaDeParadas(conCoords(post.remotion.paradas)) && !yaPublicada(stem)) return true;
     // Dueño, 08/12/2026: música de videojuego. Lo armado con un tema que quedó afuera se rehace con música propia.
     if (temaFuera(sello.music)) return true;
     // Y lo armado con el catálogo CC BY (respaldo) se rehace con la música propia si el banco tiene pistas.

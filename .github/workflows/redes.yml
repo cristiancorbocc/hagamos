@@ -204,21 +204,28 @@ jobs:
         continue-on-error: true
         timeout-minutes: 16
         run: |
+          # Mapas reales de OpenStreetMap que falten (mini-mapa de placas y videos; tope de 4 min, nunca antes de publicar).
+          node scripts/social/mapa-real.mjs --cola --tope 240 || true
+          # Placas que faltan y, sin apuro, las dibujadas con el diseño anterior o sin mapa real (solo lo no publicado).
+          pl="$(node scripts/social/cobertura.mjs --sin-placas) $(node scripts/social/cobertura.mjs --zonas-viejas)"
+          if [ -n "$(echo $pl)" ]; then
+            if [ ! -d node_modules ]; then npm ci --no-audit --no-fund; fi
+            for s in $pl; do node scripts/social/render.mjs "$s" || true; done
+          fi
           hoy=$(node scripts/social/video.mjs hoy --check)
           man=$(node scripts/social/video.mjs manana --check)
-          if [ "$hoy" != "si" ] && [ "$man" != "si" ]; then echo "Videos al día."; exit 0; fi
-          if [ ! -d node_modules ]; then npm ci --no-audit --no-fund; fi
-          if [ "$(node scripts/social/video.mjs hoy --remotion)$(node scripts/social/video.mjs manana --remotion)" != "nono" ] && [ ! -d remotion/node_modules ]; then npm ci --prefix remotion --no-audit --no-fund; fi
-          command -v ffmpeg > /dev/null || (sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg > /dev/null)
-          pip install -q edge-tts || echo "::warning::sin edge-tts: los videos con voz salen con música sola"
-          # Placas que faltan y, sin apuro, las dibujadas con el diseño anterior de zonas seguras (solo lo no publicado).
-          for s in $(node scripts/social/cobertura.mjs --sin-placas) $(node scripts/social/cobertura.mjs --zonas-viejas); do node scripts/social/render.mjs "$s" || true; done
-          [ "$hoy" = "si" ] && node scripts/social/video.mjs hoy
-          [ "$man" = "si" ] && node scripts/social/video.mjs manana
-          if [ -z "$(git status --porcelain -- public/redes)" ]; then exit 0; fi
+          if [ "$hoy" = "si" ] || [ "$man" = "si" ]; then
+            if [ ! -d node_modules ]; then npm ci --no-audit --no-fund; fi
+            if [ "$(node scripts/social/video.mjs hoy --remotion)$(node scripts/social/video.mjs manana --remotion)" != "nono" ] && [ ! -d remotion/node_modules ]; then npm ci --prefix remotion --no-audit --no-fund; fi
+            command -v ffmpeg > /dev/null || (sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg > /dev/null)
+            pip install -q edge-tts || echo "::warning::sin edge-tts: los videos con voz salen con música sola"
+            if [ "$hoy" = "si" ]; then node scripts/social/video.mjs hoy; fi
+            if [ "$man" = "si" ]; then node scripts/social/video.mjs manana; fi
+          fi
+          if [ -z "$(git status --porcelain -- public/redes content/social/mapas)" ]; then echo "Videos, placas y mapas al día."; exit 0; fi
           git config user.name "hagamos-redes-bot"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add public/redes
+          git add public/redes content/social/mapas
           git commit -m "Redes: videos adelantados de los próximos turnos"
           for i in 1 2 3; do git pull --rebase --autostash origin main && git push && break; sleep 5; done
       - name: Tablero de resultados

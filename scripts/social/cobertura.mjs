@@ -11,6 +11,7 @@
 import { existsSync, readFileSync, readdirSync, writeFileSync } from 'node:fs';
 import { placasAlDia } from './calidad.mjs';
 import { ZONAS_VERSION, yaPublicada } from './zonas-seguras.mjs';
+import { mapaRealSvg } from './mapa-real.mjs';
 import { leerFeriados } from './contexto-temporal.mjs';
 import { leerReservas, piezaDeReserva } from './reemplazo.mjs';
 import { SLOT_STEM, slotsFor, validatePost } from './validate.mjs';
@@ -79,7 +80,9 @@ export function sinPlacas(nowMs, { stems, leer, placas = tienePlacas } = {}) {
 /** Sello de placas con otra versión de zonas (o sin versión), sin publicar todavía. */
 export const placasZonasViejas = (stem, root = 'public') => {
   try {
-    return JSON.parse(readFileSync(`${root}/redes/p/${stem}/calidad.json`, 'utf8')).zonas !== ZONAS_VERSION;
+    const sello = JSON.parse(readFileSync(`${root}/redes/p/${stem}/calidad.json`, 'utf8'));
+    // También las que salieron sin mapa real (OpenStreetMap no respondió) y ahora el mapa ya está bajado.
+    return sello.zonas !== ZONAS_VERSION || (sello.sinMapa ?? []).some((l) => mapaRealSvg(l, 50, { ink: '#000', accent: '#000', fondo: '#fff' }));
   } catch {
     return false;
   }

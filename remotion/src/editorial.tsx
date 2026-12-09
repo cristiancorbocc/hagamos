@@ -1,12 +1,12 @@
 // Capas gráficas propias (dueño, 06/12/2026: "que no dependan solo de fotos"). Tres capas:
 // 1. foto real o B-roll atmosférico, con <Tratamiento/> (color unificado) y <Grano/>;
 // 2. badges de barrio, hora, costo y clima;
-// 3. gráfica editorial: <TarjetaEditorial/> (cuando no hay foto libre en 45 días) y <MiniMapa/> esquemático.
+// 3. gráfica editorial: <TarjetaEditorial/> (cuando no hay foto libre en 45 días) y <MiniMapa/> real (OpenStreetMap).
 // Además <Subtitulos/>: frase activa con la palabra que suena resaltada, dentro de la zona segura 9:16.
 import React from 'react';
 import { AbsoluteFill, interpolate, random, spring, useCurrentFrame } from 'remotion';
 import { frasesDe } from './frases';
-import { BRAND, FPS, INK, PAPER, SUN, type Gasto, type Palabra, type Paleta, type Parada } from './marca';
+import { BRAND, FPS, INK, PAPER, SUN, type Gasto, type MapaReal, type Palabra, type Paleta, type Parada } from './marca';
 import { SUBS, ZONA } from './zonas';
 
 export { frasesDe };
@@ -92,10 +92,13 @@ export const BadgeClima: React.FC<{ tipo: keyof typeof CLIMA; temp: number; desd
 );
 
 /**
- * Mini-mapa esquemático (sin mapas de terceros): las paradas proyectadas desde sus coordenadas reales, una cuadrícula
- * girada como el damero porteño y el recorrido en orden. `actual` resalta la parada que se está contando.
+ * Mini-mapa REAL (dueño, 08/12/2026: "que sea real, no una referencia"): calles, parques, agua y vías del tren de
+ * OpenStreetMap alrededor de las paradas (scripts/social/mapa-real.mjs), con el recorrido en orden y las paradas
+ * numeradas encima. `actual` resalta la parada que se está contando. Sin datos del mapa no se dibuja nada.
  */
-export const MiniMapa: React.FC<{ paradas: Parada[]; actual?: number; tamaño?: number; tinta?: string; fondo?: string; acento?: string }> = ({
+const TRAZO: Record<string, number> = { motorway: 7, trunk: 7, primary: 5.5, secondary: 4.5, tertiary: 3.5, residential: 2, living_street: 1.6, pedestrian: 2.2, unclassified: 1.8 };
+export const MiniMapa: React.FC<{ mapa?: MapaReal | null; paradas: Parada[]; actual?: number; tamaño?: number; tinta?: string; fondo?: string; acento?: string }> = ({
+  mapa,
   paradas,
   actual = -1,
   tamaño = 420,
@@ -105,34 +108,25 @@ export const MiniMapa: React.FC<{ paradas: Parada[]; actual?: number; tamaño?: 
 }) => {
   const frame = useCurrentFrame();
   const con = paradas.map((p, i) => ({ p, i })).filter((x) => x.p.coords);
-  if (!con.length) return null;
-  const lats = con.map((x) => x.p.coords![0]);
-  const lons = con.map((x) => x.p.coords![1]);
-  const margen = 0.0025;
-  const [la0, la1] = [Math.min(...lats) - margen, Math.max(...lats) + margen];
-  const [lo0, lo1] = [Math.min(...lons) - margen, Math.max(...lons) + margen];
-  const lado = Math.max(la1 - la0, (lo1 - lo0) * Math.cos((-34.6 * Math.PI) / 180));
-  const pad = 56;
-  const xy = (c: [number, number]) => {
-    const x = (((c[1] - (lo0 + lo1) / 2) * Math.cos((-34.6 * Math.PI) / 180)) / lado + 0.5) * (tamaño - pad * 2) + pad;
-    const y = (0.5 - (c[0] - (la0 + la1) / 2) / lado) * (tamaño - pad * 2) + pad;
-    return [x, y] as const;
-  };
+  if (!mapa || !con.length) return null;
+  const [s, w, n, e] = mapa.bbox;
+  const xy = (c: [number, number]) => [((c[1] - w) / (e - w)) * tamaño, ((n - c[0]) / (n - s)) * tamaño] as const;
+  const d = (pts: [number, number][], cerrar = false) => pts.map((c, k) => `${k ? 'L' : 'M'}${xy(c).join(' ')}`).join('') + (cerrar ? 'Z' : '');
+  const k = tamaño / 300;
   const pts = con.map((x) => ({ ...x, xy: xy(x.p.coords!) }));
   const traza = interpolate(frame, [0, 30], [0, 1], clamp);
-  const largo = pts.slice(1).reduce((s, q, k) => s + Math.hypot(q.xy[0] - pts[k]!.xy[0], q.xy[1] - pts[k]!.xy[1]), 0);
+  const largo = pts.slice(1).reduce((acc, q, i) => acc + Math.hypot(q.xy[0] - pts[i]!.xy[0], q.xy[1] - pts[i]!.xy[1]), 0);
   const pulso = 1 + 0.18 * Math.abs(Math.sin(frame / 6));
   return (
-    <svg width={tamaño} height={tamaño} viewBox={`0 0 ${tamaño} ${tamaño}`} style={{ borderRadius: 18, boxShadow: '0 14px 40px rgba(0,0,0,0.35)' }} aria-hidden>
+    <svg width={tamaño} height={tamaño} viewBox={`0 0 ${tamaño} ${tamaño}`} style={{ borderRadius: 18, boxShadow: '0 14px 40px rgba(0,0,0,0.35)', overflow: 'hidden' }} aria-hidden>
       <rect width={tamaño} height={tamaño} fill={fondo} />
-      <g transform={`rotate(-38 ${tamaño / 2} ${tamaño / 2})`} opacity={0.16}>
-        {Array.from({ length: 18 }, (_, k) => (
-          <React.Fragment key={k}>
-            <line x1={-tamaño} x2={tamaño * 2} y1={k * 44 - tamaño / 2} y2={k * 44 - tamaño / 2} stroke={tinta} strokeWidth={k % 4 ? 2 : 6} />
-            <line y1={-tamaño} y2={tamaño * 2} x1={k * 44 - tamaño / 2} x2={k * 44 - tamaño / 2} stroke={tinta} strokeWidth={k % 5 ? 2 : 6} />
-          </React.Fragment>
-        ))}
-      </g>
+      {mapa.agua.map((p, i) => <path key={`a${i}`} d={d(p, true)} fill={tinta} fillOpacity={0.14} />)}
+      {mapa.verdes.map((p, i) => <path key={`v${i}`} d={d(p, true)} fill={acento} fillOpacity={0.13} />)}
+      {mapa.costa.map((p, i) => <path key={`c${i}`} d={d(p)} fill="none" stroke={tinta} strokeOpacity={0.35} strokeWidth={2 * k} />)}
+      {mapa.tren.map((p, i) => <path key={`t${i}`} d={d(p)} fill="none" stroke={tinta} strokeOpacity={0.4} strokeWidth={1.6 * k} strokeDasharray={`${5 * k} ${4 * k}`} />)}
+      {mapa.vias.map((v, i) => (
+        <path key={`c${i}`} d={d(v.p)} fill="none" stroke={tinta} strokeOpacity={(TRAZO[v.k] ?? 2) > 3 ? 0.62 : 0.34} strokeWidth={(TRAZO[v.k] ?? 2) * k} strokeLinecap="round" strokeLinejoin="round" />
+      ))}
       {pts.length > 1 ? (
         <polyline
           points={pts.map((q) => q.xy.join(',')).join(' ')}
@@ -156,8 +150,8 @@ export const MiniMapa: React.FC<{ paradas: Parada[]; actual?: number; tamaño?: 
           </g>
         );
       })}
-      <text x={tamaño - 18} y={tamaño - 16} textAnchor="end" fontFamily={FUENTE} fontWeight={700} fontSize={18} fill={tinta} opacity={0.55}>
-        Esquema, no a escala
+      <text x={tamaño - 26} y={tamaño - 14} textAnchor="end" fontFamily={FUENTE} fontWeight={700} fontSize={14} fill={tinta} opacity={0.6}>
+        © OpenStreetMap
       </text>
     </svg>
   );
@@ -167,7 +161,7 @@ export const MiniMapa: React.FC<{ paradas: Parada[]; actual?: number; tamaño?: 
  * Tarjeta editorial a pantalla completa: la capa gráfica para una parada sin foto libre. Tipografía de revista
  * (número grande, filete, barrio y el "por qué"), papel con grano y, si hay coordenadas, el mini-mapa.
  */
-export const TarjetaEditorial: React.FC<{ p: Parada; n: number; pal: Paleta; paradas?: Parada[]; oscuro?: boolean }> = ({ p, n, pal, paradas, oscuro = false }) => {
+export const TarjetaEditorial: React.FC<{ p: Parada; n: number; pal: Paleta; paradas?: Parada[]; oscuro?: boolean; mapa?: MapaReal | null }> = ({ p, n, pal, paradas, oscuro = false, mapa }) => {
   const frame = useCurrentFrame();
   const fondo = oscuro ? INK : PAPER;
   const tinta = oscuro ? PAPER : INK;
@@ -178,7 +172,7 @@ export const TarjetaEditorial: React.FC<{ p: Parada; n: number; pal: Paleta; par
         <div style={{ fontSize: 260, fontWeight: 800, letterSpacing: -12, lineHeight: 0.8, color: pal.acento === INK && !oscuro ? BRAND : pal.acento, transform: `translateY(${(1 - entra) * 60}px)` }}>
           {String(n).padStart(2, '0')}
         </div>
-        {p.coords ? <MiniMapa paradas={paradas ?? [p]} actual={(paradas ?? [p]).indexOf(p)} tamaño={340} tinta={tinta} fondo={oscuro ? '#18181b' : '#ffffff'} acento={BRAND} /> : null}
+        {p.coords ? <MiniMapa mapa={mapa} paradas={paradas ?? [p]} actual={(paradas ?? [p]).indexOf(p)} tamaño={340} tinta={tinta} fondo={oscuro ? '#18181b' : '#ffffff'} acento={BRAND} /> : null}
       </div>
       <div style={{ position: 'absolute', top: 900, left: 90, right: ZONA.der, height: 6, backgroundColor: tinta, transform: `scaleX(${entra})`, transformOrigin: 'left' }} />
       {p.porque ? (

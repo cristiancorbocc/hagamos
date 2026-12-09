@@ -50,6 +50,13 @@ La universal es la más estricta de todas: un texto adentro no lo tapa ninguna r
    y mañana que todavía no salieron, sin apuro. En el turno nunca se rehace nada por esto: el video anterior sale igual
    en hora. Para un cambio de zonas, subí `version`.
 
+### Mini-mapa real (08/12/2026, dueño)
+
+El mapa de las placas (abajo a la derecha, dentro de la zona) y de los videos de Remotion (arriba a la derecha en la
+ruta, en las tarjetas editoriales y en el gancho sin fotos) es el **mapa real** de OpenStreetMap
+(`scripts/social/mapa-real.mjs`, datos en `content/social/mapas/`, siempre con "© OpenStreetMap"). Sin datos no hay
+mapa; nunca un esquema de referencia.
+
 ## 2. Buenas prácticas por red
 
 `scripts/social/buenas-practicas.mjs` (`SPECS`) aplica estas reglas de tres maneras:
