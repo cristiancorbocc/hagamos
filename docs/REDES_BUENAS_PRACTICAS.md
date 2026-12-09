@@ -57,6 +57,17 @@ ruta, en las tarjetas editoriales y en el gancho sin fotos) es el **mapa real** 
 (`scripts/social/mapa-real.mjs`, datos en `content/social/mapas/`, siempre con "© OpenStreetMap"). Sin datos no hay
 mapa; nunca un esquema de referencia.
 
+- **Cómo se arma:** `node scripts/social/mapa-real.mjs --cola` baja de Overpass (gratis, sin cuenta) lo que falte para las
+  piezas de hoy en adelante; `node scripts/social/mapa-real.mjs <lugar>` baja uno solo. El robot lo corre en "Adelantar"
+  con tope de 4 min (`--tope`), nunca en el turno. Las piezas que salieron sin mapa quedan anotadas (`calidad.json →
+  sinMapa`; en video, `remotion.mapa: false`) y se redibujan solas cuando el mapa está.
+- **Zoom:** el lugar al centro con unos 450 m de lado a lado (`RADIO_LUGAR`); en las rutas, todas las paradas. Más de ~5 km
+  entre paradas (`LADO_MAXIMO`) = sin mapa. Lugares enormes que tapan el cuadro llevan zoom propio en `ZOOM_LUGAR`
+  (dueño, 08/12/2026: "aleja un poco el zoom", Cementerio de la Chacarita). Si un mapa se ve como un bloque sin calles,
+  sumá el lugar ahí, bajalo con `mapa-real.mjs <lugar>` y mirá la placa.
+- **Qué mirar en la hoja:** que se lean calles alrededor del alfiler, que el "© OpenStreetMap" esté y que en video el mapa
+  no tape la cartela ni las paradas del recorrido.
+
 ## 2. Buenas prácticas por red
 
 `scripts/social/buenas-practicas.mjs` (`SPECS`) aplica estas reglas de tres maneras:

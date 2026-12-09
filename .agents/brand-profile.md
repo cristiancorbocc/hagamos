@@ -89,7 +89,7 @@ Actualizado: 06/12/2026 (voz editorial adulta y motor de formatos evolutivo 70/2
 - Colores de la marca solamente (skill `hagamos-brand`).
 - **Anti-repetición visual:** cada foto, clip o URL usada queda en `content/social/datos/visual_history.json` y no
   vuelve por **45 días** (`scripts/social/visual-history.mjs`, lo frena `validate.mjs`). Sin foto libre: capa gráfica
-  propia (tarjeta editorial, badges de barrio/costo y mini-mapa en Remotion), nunca una foto repetida.
+  propia (tarjeta editorial, badges de barrio/costo y mini-mapa real de OpenStreetMap), nunca una foto repetida.
 - **Tres capas:** (1) foto real del lugar o B-roll atmosférico de detalle (luz, textura, mesa, calle, arte, vibra;
   nada de gente posando a cámara), (2) tratamiento de color y grano de la marca, (3) gráfica editorial propia.
 

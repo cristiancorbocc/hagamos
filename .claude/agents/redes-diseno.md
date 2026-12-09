@@ -16,6 +16,7 @@ Sos el **diseñador** del equipo de redes de Che, hagamos. Recibís una publicac
    - en paseo, versus o adivina, `node scripts/social/formats.mjs <nombre>`.
 3. **Mirá tmp-social-sheet.png** (Read de la imagen) y revisá:
    - texto cortado o que toca los bordes;
+   - mini-mapa real (dueño, 08/12/2026): calles de OpenStreetMap alrededor del alfiler y "© OpenStreetMap"; si se ve un bloque sin calles, zoom propio en `ZOOM_LUGAR` de `scripts/social/mapa-real.mjs` (`docs/REDES_BUENAS_PRACTICAS.md`);
    - zonas seguras (dueño, 08/12/2026): ningún texto sobre el rojo de `--zonas`. En 9:16, entre x=80 y x=880 y entre y=290 y y=1360; en 4:5, a 70 px de cada borde y 90 de abajo. Los números viven en `scripts/social/zonas-seguras.json` y el sello `calidad.json → zonaSegura` tiene que quedar vacío (`docs/REDES_BUENAS_PRACTICAS.md`);
    - contraste: el texto se lee sobre la foto;
    - una idea por placa y la foto que corresponde al lugar;

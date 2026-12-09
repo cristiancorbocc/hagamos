@@ -53,7 +53,7 @@ Decidido el 02/12/2026 con datos de Buffer (2 M de publicaciones en Instagram y 
     - Si el dueño quiere sumar texto, lo tiene listo en www.chehagamos.com/redes/p/textos (opcional).
 - **Buenas prácticas de video (TikTok y Reels), aplicadas en scripts/social/video.mjs y render.mjs:**
   1. **Vertical 9:16, 1080×1920.**
-  2. **Zona segura (dueño, 08/12/2026):** todo texto dentro de la zona universal de `scripts/social/zonas-seguras.json`, la más estricta de las cinco redes: en 9:16, de x=80 a x=880 y de y=290 a y=1360; en 4:5, a 70 px de cada borde y 90 de abajo. La miden `render.mjs` y `formats.mjs` y la usa Remotion; detalle en `docs/REDES_BUENAS_PRACTICAS.md`.
+  2. **Zona segura (dueño, 08/12/2026):** todo texto dentro de la zona universal de `scripts/social/zonas-seguras.json`, la más estricta de las cinco redes: en 9:16, de x=80 a x=880 y de y=290 a y=1360; en 4:5, a 70 px de cada borde y 90 de abajo. La miden `render.mjs` y `formats.mjs` y la usa Remotion; detalle en `docs/REDES_BUENAS_PRACTICAS.md`. El mini-mapa es el mapa real de OpenStreetMap (`mapa-real.mjs`, dueño 08/12/2026), nunca un esquema.
   3. **Gancho en el primer segundo:** el video arranca directo en la placa 1, sin intro ni fundido de entrada. El gancho promete algo concreto ("5 planes gratis para este finde"), nunca "mirá esto".
   4. **Sin logo ni marca de agua en el video**, porque TikTok lo pide para el contenido por API. La marca está en el cierre ("chehagamos.com") y en el perfil.
   5. **Duración:** entre 15 y 35 s (5 a 7 placas). Cada placa dura lo que lleva leerla, y más corto rinde mejor porque se mira entero y se repite.

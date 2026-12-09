@@ -17,6 +17,8 @@
   Nada de Google Maps (regla de fotos/mapas del sitio). Datos en `content/social/mapas/` (en git, para no depender de la red).
 - Sin datos no se inventa: la pieza sale sin mapa y se redibuja sola antes de publicarse. Paradas a más de ~5 km entre
   sí (`LADO_MAXIMO`): sin mapa, porque no ayuda a ubicarse.
+- Mismo día, dueño ("aleja un poco el zoom y listo"): lugares enormes que tapan el cuadro llevan zoom propio
+  (`ZOOM_LUGAR` en `mapa-real.mjs`; primero, el Cementerio de la Chacarita).
 
 ## Música de los videos: fuera la de videojuego (08/12/2026, dueño)
 - Dueño: "la música suena realmente muy mal… parece un videojuego de los años 90". Causa: los videos de placas (sin
