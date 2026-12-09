@@ -200,7 +200,7 @@ export function evaluarAgenda(eventos, hoy, bitacora = '') {
   for (const e of vig) cuenta[e.category] = (cuenta[e.category] ?? 0) + 1;
   const flojos = Object.entries(MINIMOS_AGENDA).filter(([k, min]) => (cuenta[k] ?? 0) < min).map(([k, min]) => `${k} ${cuenta[k] ?? 0}/${min}`);
   const ultima = ultimaEntrada(bitacora);
-  const barrio = Boolean(ultima?.lineas?.some((l) => /(boleter[ií]as|ticketeras)\s*:/i.test(l)));
+  const barrio = Boolean(ultima?.lineas?.some((l) => /(boleter[ií]as|ticketeras)\b/i.test(l)));
   const partes = [`${cuenta.total} planes vigentes`];
   if (flojos.length) partes.push(`por debajo del mínimo: ${flojos.join(', ')}`);
   if (!barrio) partes.push('la última corrida del curador no barrió las boleterías (Fever, Ticketek, AllAccess…)');

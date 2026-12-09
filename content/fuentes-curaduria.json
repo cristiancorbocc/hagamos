@@ -612,6 +612,34 @@
       "acceso": "libre"
     },
     {
+      "id": "linda-semanal",
+      "nombre": "LINDA: agenda semanal de la Ciudad",
+      "vertical": "agenda-publica",
+      "categoria": "agenda-publica",
+      "url": "https://linda.buenosaires.gob.ar/",
+      "barrio": "Varios",
+      "tipo": "oficial",
+      "acceso": "libre",
+      "estado": "js",
+      "alta": "2026-12-09",
+      "origen": "descubrimiento",
+      "nota": "Publica un PDF por semana (edición numerada: 757 = 3 al 9/12). Buscar la edición vigente en la portada o con WebSearch \"LINDA <número> buenos aires\"; Firecrawl si la portada carga vacía."
+    },
+    {
+      "id": "ciudad-descubrir-mes",
+      "nombre": "Ciudad: qué hacer este mes (descubrir)",
+      "vertical": "agenda-publica",
+      "categoria": "agenda-publica",
+      "url": "https://buenosaires.gob.ar/descubrir/diciembre",
+      "barrio": "Varios",
+      "tipo": "oficial",
+      "acceso": "libre",
+      "estado": "ok",
+      "alta": "2026-12-09",
+      "origen": "descubrimiento",
+      "nota": "Planes gratis y de barrio del mes. La URL cambia con el mes (/descubrir/<mes>): actualizarla el día 1."
+    },
+    {
       "id": "feria-mataderos",
       "nombre": "Feria de Mataderos",
       "categoria": "agenda-publica",

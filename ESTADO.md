@@ -41,8 +41,12 @@ Horas de Buenos Aires (UTC−3).
   Corrida de boleterías del 08/12: +48 planes (Fever 31, La Trastienda 10, Tuentrada 6, AllAccess 1; agenda curada
   136 → 184). Firecrawl ahora encuentra la clave desde los worktrees. El parte del orquestador marca "Cobertura de la
   agenda" (mínimos: 300 planes, 15 fiestas, 10 ferias, 10 gastronomía, 10 stand-up). Pendiente: corrida de prueba de 7
-  días del 09/12 (`content/curaduria/prueba-2026-12-09.md`); AllAccess y Paseo La Plaza casi nunca publican hora de
-  inicio: desde el 09/12 se busca en redes y foros y, si no aparece, el plan sale igual con el día. Luna Park en receso.
+  días del 09/12 (`content/curaduria/prueba-2026-12-09.md`): +30 planes (AllAccess 20 rescatados, Ticketek 5, Paseo La
+  Plaza 3, Movistar Arena 2) y 2 fuentes descubiertas (The Roxy, Terraza de Paseo La Plaza). **Desde el 09/12, sin
+  hora de inicio el plan sale igual con el día** ("Hora a confirmar en la fuente"; dueño: "no puede quedar afuera el
+  plan"). Agenda: 258 planes vigentes (curada 210). Huecos: ferias 0, gastronomía 2, stand-up 4, fiestas 11; el modo
+  descubrimiento dio 1 plan en 13 búsquedas (WebSearch trae ediciones de 2025): por eso se sumaron la agenda mensual de
+  la Ciudad y LINDA semanal. Luna Park en receso.
 
 - 08/12, redes (detalle en `DECISIONS.md`, `docs/REDES_BUENAS_PRACTICAS.md`, `docs/AUDITORIA_REDES_PUBLICACION.md`):
   mini-mapa = mapa real de OpenStreetMap (`mapa-real.mjs`, sin datos sale sin mapa); una sola zona segura
@@ -122,7 +126,7 @@ Horas de Buenos Aires (UTC−3).
 ## Próximos pasos
 
 0. 09/12 11:30: el orquestador verifica agenda en verde, `visual.json`, informe de redes y `traffic` en GA4.
-0b. 09/12: revisar `content/curaduria/prueba-2026-12-09.md` (corrida de prueba de 7 días) y que la rutina de las 01:00 del 10/12 haga los dos modos (bitácora con "ticketeras:" y la lista de búsquedas); la "Cobertura de la agenda" del parte debería subir.
+0b. 10/12: que la rutina de las 01:00 haga los dos modos (bitácora con "Ticketeras" y la lista de búsquedas) y ataque ferias, gastronomía y stand-up desde la agenda mensual de la Ciudad y LINDA; posible script que lea la hora de AllAccess (`startDateString`) solo.
 1. 09/12 en adelante: en GA, `blog_cta` (arriba contra final) y el test (cuántos llegan al resultado) con la medición
    ya limpia; comparar las sesiones desde Argentina contra la semana anterior.
 2. SEO: páginas de Navidad, Año Nuevo y findes de enero listas con días de anticipación (lo que hoy trae Google).
