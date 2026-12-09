@@ -36,7 +36,7 @@ Sitio estático: React 19 + Vite + TypeScript strict, prerenderizado. Sin backen
 | `src/hoy/` | /hoy/<barrio> (barrios con 6+ lugares) e imágenes para compartir | `HOY_BARRIOS`, `hoyEn`, `hoyFaq`, `hoyOgFiles` |
 | `src/places/horarios.ts` | Horarios confirmados (ficha, JSON-LD, /api, llms.txt, "Abierto ahora", decisor) | `PLACE_HOURS`, `abiertoAhora`, `horarioDe`, `horarioFilas`, `openingHoursLd`, `esFeriado` |
 | `src/places/horarios.ts` | "Abierto ahora": solo horarios confirmados con fuente y calles | `abiertoAhora`, `PLACE_HOURS`, `PASEO_CALLEJERO` |
-| `src/juegos/` | Juegos (08/12/2026, escondidos: sin links, noindex): Famoso por barrio | `FAMOSOS` (150, fuentes en `context/famosos-150.md`), motor puro con semilla en `famosoPorBarrio.ts` (`armarPlan`, `puntajes`, `avanzar`, `retomar`); página `FamosoPorBarrioPage.tsx`, partida en `hagamos:juego:famoso` |
+| `src/juegos/` | Juegos (lanzados 08/12/2026: sección propia del menú, indexables, tarjeta en Beta): Famoso por barrio | `FAMOSOS` (fuentes en `context/famosos-150.md`), motor puro con semilla en `famosoPorBarrio.ts` (`armarPlan`, `puntajes`, `avanzar`, `retomar`); página `FamosoPorBarrioPage.tsx`, partida en `hagamos:juego:famoso`; música de fondo `musica.ts` (`useMusica`: lo-fi y funk alternadas, arranca con un toque, se apaga en pausa/podio, `hagamos:juego:musica`; en tests `usarFabrica`) |
 | `src/domain/` | Tipos, etiquetas (`AUDIENCE_LABEL`) y recomendador determinístico | `SURPRISE_PREFERENCES` |
 
 ## Filtros
@@ -50,7 +50,7 @@ Sitio estático: React 19 + Vite + TypeScript strict, prerenderizado. Sin backen
 
 ## Componentes clave (`src/components/`)
 
-`Layout` (cabecera/pie), `PlaceCard`, `CardPhoto` (foto o placa), `BrandPlaca` (placa de marca sin foto),
+`Layout` (cabecera/pie: `NAV` = Inicio · Ideas · Agenda · Escapadas · Juegos · Mapa, igual en compu y barra del celular; Guardadas es ícono al lado de la lupa; pie en 3 columnas desde `FOOTER`), `PlaceCard`, `CardPhoto` (foto o placa), `BrandPlaca` (placa de marca sin foto),
 `ExploreTiles`, `ScrollRail`, `SaveToggle`/`BookmarkToggle`, `ShareButton`/`WhatsAppButton`, `CalendarSubscribe`,
 `Breadcrumbs`, `PageHeading`, `ConsentBar`, `ErrorBoundary`, `ToastRegion`, `MissionCard` (idea con foto),
 `IdeasTabs` (pestañas de Ideas: van en toda pantalla de Ideas; nombres en `src/ideas/secciones.ts`).

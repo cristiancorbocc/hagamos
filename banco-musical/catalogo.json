@@ -372,6 +372,78 @@
         "segundos": 15.0
       },
       "comando": "python scripts/compose_track.py --nombre ejemplo-youtube-lofi-voz --plataforma youtube --mood lofi-focus --duracion 15 --para-voz --modelo small --tomas 1"
+    },
+    {
+      "id": "juego-quiz-cama-01",
+      "ruta": "banco-musical/youtube/juego-quiz-cama-01.mp3",
+      "ruta_wav": "banco-musical/youtube/juego-quiz-cama-01.wav",
+      "plataforma": "youtube",
+      "bpm": 116.0,
+      "tonalidad": "La menor (estimada)",
+      "duracion_s": 30.0,
+      "mood": "a medida",
+      "genero": "a medida",
+      "para_voz": true,
+      "uso": "cama del video explicativo de Famoso por barrio",
+      "estado": "en revisión",
+      "motor": "MusicGen facebook/musicgen-stereo-small (local)",
+      "prompt": "playful modern game show quiz background music, {bpm} BPM, bouncy upbeat groove, punchy light kick, crisp claps on 2 and 4, ticking sixteenth-note hi-hats, bright plucky synth arpeggios and marimba, tight bass, fun competitive party game mood, controlled low end, sparse arrangement with space for a voice-over, no lead melody, no vocals, studio mix, clean modern production, high fidelity, instrumental, trending social media background music",
+      "toma": 3,
+      "licencia": "Generada en local con MusicGen (Meta). Código MIT; pesos del modelo CC BY-NC 4.0 (no comercial). El dueño aprobó usar estas pistas en las cuentas de la marca el 05/12/2026, conociendo esa licencia",
+      "creada": "2026-12-08",
+      "objetivo_lufs": -22.0,
+      "medicion": {
+        "lufs_integrado": -22.0,
+        "pico_real_dbtp": -2.75,
+        "factor_cresta_db": 22.2,
+        "gancho_db": -1.0,
+        "bandas_pct": {
+          "sub": 3.7,
+          "graves": 72.2,
+          "medios_voz": 11.0,
+          "agudos": 11.9,
+          "aire": 1.2
+        },
+        "muestras_recortadas": 0,
+        "bpm_estimado": 123.0,
+        "pulso": 0.126,
+        "desvio_tempo_pct": 6.0,
+        "tonalidad_estimada": "La menor (estimada)",
+        "segundos": 30.0
+      },
+      "comando": "python scripts/compose_track.py --nombre juego-quiz-cama-01 --plataforma youtube --prompt \"playful modern game show quiz background music, {bpm} BPM, bouncy upbeat groove, punchy light kick, crisp claps on 2 and 4, ticking sixteenth-note hi-hats, bright plucky synth arpeggios and marimba, tight bass, fun competitive party game mood, controlled low end\" --duracion 30 --para-voz --modelo stereo-small --tomas 3"
+    },
+    {
+      "id": "juego-op3-lofi",
+      "ruta": "banco-musical/youtube/juego-op3-lofi.mp3",
+      "ruta_wav": "banco-musical/youtube/juego-op3-lofi.wav",
+      "plataforma": "sitio",
+      "duracion_s": 30.0,
+      "mood": "a medida",
+      "genero": "lo-fi",
+      "para_voz": false,
+      "uso": "música de fondo de los juegos (sitio): /juegos/musica/lofi.mp3, toma de 30 s en bucle x3 con fundidos de 3 s = 90 s, -24 dBFS RMS, 96 kbps; alterna 1 y 1 con la otra pista",
+      "estado": "en el sitio",
+      "motor": "MusicGen facebook/musicgen-stereo-small (local)",
+      "licencia": "Generada en local con MusicGen (Meta). Código MIT; pesos del modelo CC BY-NC 4.0 (no comercial). El dueño aprobó usar estas pistas en las cuentas de la marca el 05/12/2026, conociendo esa licencia",
+      "creada": "2026-12-08",
+      "aprobacion": "Dueño, 08/12/2026: 'Perfectas están ambas. Podemos rotarlas 1 y 1.'"
+    },
+    {
+      "id": "juego-op5-funk",
+      "ruta": "banco-musical/youtube/juego-op5-funk.mp3",
+      "ruta_wav": "banco-musical/youtube/juego-op5-funk.wav",
+      "plataforma": "sitio",
+      "duracion_s": 30.0,
+      "mood": "a medida",
+      "genero": "funk",
+      "para_voz": false,
+      "uso": "música de fondo de los juegos (sitio): /juegos/musica/funk.mp3, toma de 30 s en bucle x3 con fundidos de 3 s = 90 s, -24 dBFS RMS, 96 kbps; alterna 1 y 1 con la otra pista",
+      "estado": "en el sitio",
+      "motor": "MusicGen facebook/musicgen-stereo-small (local)",
+      "licencia": "Generada en local con MusicGen (Meta). Código MIT; pesos del modelo CC BY-NC 4.0 (no comercial). El dueño aprobó usar estas pistas en las cuentas de la marca el 05/12/2026, conociendo esa licencia",
+      "creada": "2026-12-08",
+      "aprobacion": "Dueño, 08/12/2026: 'Perfectas están ambas. Podemos rotarlas 1 y 1.'"
     }
   ]
 }

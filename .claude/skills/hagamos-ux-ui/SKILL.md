@@ -23,6 +23,9 @@ Sistema completo (reglas, componentes, controles y decisiones): `docs/UX_UI.md`.
 - Flujos de varios pasos (test, armado): barra por tramos + "Paso N de M", lo elegido como chips para volver,
   "← Anterior" y foco al paso nuevo (modelo `QuizPage.tsx`; dueño, 08/12/2026).
 - Guías: dos llamados al resto del sitio, uno temprano después de la respuesta directa y otro al final (08/12/2026).
+- Menú (08/12/2026): seis ítems iguales en compu y barra del celular (Inicio · Ideas · Agenda · Escapadas · Juegos ·
+  Mapa); Guardadas como ícono con contador al lado de la lupa. Una sección nueva no entra sin sacar o agrupar otra.
+  Pie: tres columnas (Planes / Explorá / Che, hagamos) en `FOOTER` (Layout.tsx) + un párrafo legal. Detalle en `docs/UX_UI.md`.
 - Nunca una pantalla vacía: sin resultados, decir por qué, "Limpiar filtros" en un toque y planes alternativos.
 - Ficha: acciones apenas después de los datos clave, en orden Mandar al grupo → Cómo llegar → Fuente oficial. En el
   celular, `QuickActions` (barra fija arriba de las pestañas) cuando esos botones no se ven (dueño, 06/12/2026).

@@ -61,6 +61,8 @@ Moods: `energetico` (house, La menor, 124), `lofi-focus` (lo-fi hip hop, Fa mayo
 5. **Catalogar**: el script actualiza `banco-musical/catalogo.json` (ID, ruta, plataforma, BPM, tonalidad, duración,
    mood, uso, estado, medición y comando). Una pista que no pasa la medición queda `en revisión`, nunca `disponible`.
    Cuando un video la usa, cambiá su `estado` a `usado` y anotá dónde en `usada_en`.
+   Música del sitio (juegos, 08/12/2026): `plataforma: "sitio"` y `estado: "en el sitio"`, así los robots de redes
+   no la toman; la copia publicada vive en `public/juegos/musica/` (en bucle, -24 dBFS RMS, 96 kbps; ver `context/juegos-reglas.md`).
 
 ## Límites
 - El banco ya está conectado al robot: desde el 08/12/2026 (dueño: "la música suena horrible, parece un videojuego de

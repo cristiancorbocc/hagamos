@@ -967,7 +967,7 @@ export function seoPages(
       listed: false,
       noindex: true,
     },
-    // Juegos: lanzados por el dueño el 08/12/2026 (indexables, en el sitemap y en Ideas).
+    // Juegos: lanzados por el dueño el 08/12/2026 (indexables, en el sitemap y en el menú principal).
     {
       path: '/juegos',
       file: 'juegos.html',
