@@ -35,6 +35,8 @@ Horas de Buenos Aires (UTC−3).
 ## Cambios recientes (lo último arriba)
 
 - **09/12 — Check local más liviano** (`src/social/registro.test.ts`): las pruebas con git de verdad copian una semilla armada una vez y tardan la mitad (con la suite entera, la más lenta pasó de 27 a 14 s); la espera de 120 s queda explícita.
+- **09/12 — Instagram: reel de prueba sin permiso** (`reels-prueba.mjs`): la primera prueba (20:30) volvió "Application does not
+  have permission" y la pieza no salió en IG; ahora ese rechazo sale como reel normal y pausa las pruebas 7 días.
 - **09/12 — Fotos sin personas reconocibles** (CON-01; `DECISIONS.md`): bancos y 35 lugares. A la noche, afuera las 4
   de Unsplash, bandas tocando en las galerías de La Trastienda y El Viejo Almacén, el Moderno repetido y 20 de bancos
   (carteles, marcas, público de frente, archivo); lo frenan `referencia.test.ts` y `fotosUnicas.test.ts`. Ortografía: ya no
@@ -129,6 +131,6 @@ Horas de Buenos Aires (UTC−3).
    ya limpia; comparar las sesiones desde Argentina contra la semana anterior.
 2. SEO: el 1/1 tiene 8 planes, justo el mínimo (el 24/12, 9): el curador suma más para esos días. Medir Google por fecha el 26/12, 02/01 y 07/01. Faltan los findes de enero.
 3. Lunes 14/12: primera corrida de `evolve-formats.mjs` en solo informe (hoy 3 de 26 piezas tienen datos reales: leer
-   lo que propone) y primera lectura de `content/social/reels-prueba.md` (5 reels de cada lado). LOOP-01 de fondo,
+   lo que propone) y primera lectura de `content/social/reels-prueba.md` (5 reels de cada lado; ojo: el 09/12 la API rechazó la prueba por permiso de la app). LOOP-01 de fondo,
    pendiente: pruebas acumulativas, vistas como percentil por red y los scores 3 y 2 de los fijos como "sin dato".
 4. Seguir sumando 10–15 lugares por día hasta la meta 10x (750).

@@ -27,6 +27,8 @@ describe('Reels de prueba: cuáles', () => {
     expect(esPrueba(reel(), { env: {}, nowMs: now, state: { igPruebaRechazadaAt: new Date(now - 2 * 864e5).toISOString() } })).toBe(false);
     expect(esPrueba(reel(), { env: {}, nowMs: now, state: { igPruebaRechazadaAt: new Date(now - 8 * 864e5).toISOString() } })).toBe(true);
     expect(rechazoDePrueba('Invalid parameter trial_params')).toBe(true);
+    // 09/12/2026, 20:30: el primer reel de prueba volvió así y la pieza no salió en Instagram (no se reintentó normal).
+    expect(rechazoDePrueba('POST https://graph.facebook.com/v23.0/***/media → Application does not have permission for this action')).toBe(true);
     expect(rechazoDePrueba('Media upload failed')).toBe(false);
   });
 });

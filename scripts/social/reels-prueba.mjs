@@ -29,8 +29,10 @@ export function esPrueba(post, { eventos = 0, pruebasHoy = 0, state = {}, nowMs 
   return post.instagram.prueba === true || post.motor?.modo === 'exploracion';
 }
 
-/** ¿El error de Instagram es por la prueba (y conviene reintentar como reel normal)? */
-export const rechazoDePrueba = (msg = '') => /trial/i.test(msg);
+/** ¿El error de Instagram es por la prueba (y conviene reintentar como reel normal)? Solo se mira cuando el pedido
+ * llevaba trial_params. 09/12/2026, 20:30: la primera prueba real volvió con "Application does not have permission for
+ * this action" (sin la palabra trial), no se reintentó como reel normal y la pieza no salió en Instagram. */
+export const rechazoDePrueba = (msg = '') => /trial|permission/i.test(msg);
 
 const prom = (xs) => (xs.length ? xs.reduce((a, b) => a + b, 0) / xs.length : null);
 const fmt = (n, d = 0) => (n === null ? '–' : n.toFixed(d).replace('.', ','));
