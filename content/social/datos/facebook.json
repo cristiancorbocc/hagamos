@@ -1,10 +1,28 @@
 {
-  "fetchedAt": "2026-12-09T15:30:09.514Z",
+  "fetchedAt": "2026-12-09T15:50:28.410Z",
   "account": {
     "followers": 1,
     "likes": 1
   },
   "posts": [
+    {
+      "id": "1483709388158492_122107708857566504",
+      "createdAt": "2026-12-09T15:41:49+0000",
+      "url": "https://www.facebook.com/reel/1865964934593621/",
+      "text": "¿Museo Sívori o Museo de Arte Popular?\n\nA) Museo Sívori (Palermo): arte argentino cerca del Rosedal\nB) Museo de Arte Popular José Hernández (Palermo): platería ",
+      "reactions": 0,
+      "comments": 0,
+      "shares": 0
+    },
+    {
+      "id": "1483709388158492_122107703781566504",
+      "createdAt": "2026-12-09T15:30:09+0000",
+      "url": "https://www.facebook.com/reel/1933200814717533/",
+      "text": "¿Museo Sívori o Museo de Arte Popular?\n\nA) Museo Sívori (Palermo): arte argentino cerca del Rosedal\nB) Museo de Arte Popular José Hernández (Palermo): platería ",
+      "reactions": 0,
+      "comments": 0,
+      "shares": 0
+    },
     {
       "id": "1483709388158492_122107615935566504",
       "createdAt": "2026-12-09T13:30:48+0000",
@@ -163,24 +181,6 @@
       "createdAt": "2026-12-06T21:34:01+0000",
       "url": "https://www.facebook.com/reel/2283599705548680/",
       "text": "POV: el próximo finde te escapás de la Ciudad sin irte lejos.\n\n🚤 Tigre y el Delta\n🌅 Laguna de Chascomús\n🐎 San Antonio de Areco\n🏝️ Isla Martín García\n\n¿Con q",
-      "reactions": 0,
-      "comments": 0,
-      "shares": 0
-    },
-    {
-      "id": "1483709388158492_122104781241566504",
-      "createdAt": "2026-12-06T20:30:41+0000",
-      "url": "https://www.facebook.com/reel/2392141901712879/",
-      "text": "Domingo en el sur de Buenos Aires: 5 planes de barrio para el que vive acá.\n\n🎻 Nueva Pompeya, el barrio de tango\n🎭 Galpón de Catalinas Sur, La Boca\n💍 Circuit",
-      "reactions": 0,
-      "comments": 0,
-      "shares": 0
-    },
-    {
-      "id": "1483709388158492_122104714281566504",
-      "createdAt": "2026-12-06T18:30:46+0000",
-      "url": "https://www.facebook.com/reel/2241798116764911/",
-      "text": "6/12: 6 planes gratis para hoy domingo en Buenos Aires, y casi todos terminan hoy.\n\n🖼️ Recorridos en el Museo Moderno\n💃 Danza contemporánea en el Teatro San M",
       "reactions": 0,
       "comments": 0,
       "shares": 0

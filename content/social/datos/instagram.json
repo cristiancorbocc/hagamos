@@ -1,12 +1,44 @@
 {
-  "fetchedAt": "2026-12-09T15:28:14.547Z",
+  "fetchedAt": "2026-12-09T15:50:25.385Z",
   "account": {
     "id": "17841440453287173",
     "followers_count": 11,
     "follows_count": 2,
-    "media_count": 46
+    "media_count": 48
   },
   "media": [
+    {
+      "id": "18230811289339472",
+      "caption": "Junto al Rosedal, un museo de arte argentino. Sobre Libertador, uno de platería criolla.\n\nA) Museo Sívori: arte argentino con colección propia y muestras que ca",
+      "comments_count": 0,
+      "like_count": 0,
+      "media_type": "VIDEO",
+      "permalink": "https://www.instagram.com/reel/Dgu6_1kgG5_/",
+      "timestamp": "2026-12-09T15:40:37+0000",
+      "insights": {
+        "reach": 0,
+        "views": 0,
+        "saved": 0,
+        "shares": 0,
+        "total_interactions": 0
+      }
+    },
+    {
+      "id": "18510854905099823",
+      "caption": "Junto al Rosedal, un museo de arte argentino. Sobre Libertador, uno de platería criolla.\n\nA) Museo Sívori: arte argentino con colección propia y muestras que ca",
+      "comments_count": 0,
+      "like_count": 0,
+      "media_type": "VIDEO",
+      "permalink": "https://www.instagram.com/reel/Dgu5rXoq07J/",
+      "timestamp": "2026-12-09T15:28:54+0000",
+      "insights": {
+        "reach": 0,
+        "views": 0,
+        "saved": 0,
+        "shares": 0,
+        "total_interactions": 0
+      }
+    },
     {
       "id": "18335760643263729",
       "caption": "La Boca sin Caminito: un recorrido de tres paradas, en orden.\n\n15:00 Museo del Cine: cámaras, vestuario y afiches del cine argentino\n16:15 Museo Quinquela: la c",
@@ -16,8 +48,8 @@
       "permalink": "https://www.instagram.com/reel/DgusCDAu9l2/",
       "timestamp": "2026-12-09T13:29:39+0000",
       "insights": {
-        "reach": 45,
-        "views": 58,
+        "reach": 55,
+        "views": 63,
         "saved": 0,
         "shares": 0,
         "total_interactions": 1
@@ -128,8 +160,8 @@
       "permalink": "https://www.instagram.com/reel/DgsVAvQBXfg/",
       "timestamp": "2026-12-08T15:30:01+0000",
       "insights": {
-        "reach": 51,
-        "views": 65,
+        "reach": 57,
+        "views": 69,
         "saved": 1,
         "shares": 0,
         "total_interactions": 2
@@ -293,38 +325,6 @@
         "saved": 0,
         "shares": 0,
         "total_interactions": 4
-      }
-    },
-    {
-      "id": "18170297479487662",
-      "caption": "Domingo en el sur de Buenos Aires: 5 planes de barrio para el que vive acá.\n\n🎻 Nueva Pompeya: el barrio de tango de Homero Manzi\n🎭 Galpón de Catalinas Sur, La",
-      "comments_count": 0,
-      "like_count": 0,
-      "media_type": "VIDEO",
-      "permalink": "https://www.instagram.com/reel/Dgntrm3hYvH/",
-      "timestamp": "2026-12-06T20:29:25+0000",
-      "insights": {
-        "reach": 76,
-        "views": 86,
-        "saved": 0,
-        "shares": 0,
-        "total_interactions": 0
-      }
-    },
-    {
-      "id": "17932936191310700",
-      "caption": "6/12: 6 planes gratis para hoy domingo en Buenos Aires, y casi todos terminan hoy.\n\n🖼️ Recorridos en el Museo Moderno, San Telmo\n💃 Danza contemporánea en el T",
-      "comments_count": 0,
-      "like_count": 0,
-      "media_type": "VIDEO",
-      "permalink": "https://www.instagram.com/reel/Dgnf9JeBlP2/",
-      "timestamp": "2026-12-06T18:29:28+0000",
-      "insights": {
-        "reach": 103,
-        "views": 113,
-        "saved": 0,
-        "shares": 0,
-        "total_interactions": 0
       }
     }
   ]

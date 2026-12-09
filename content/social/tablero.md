@@ -1,18 +1,18 @@
 # Tablero de redes
 
-Lo arma el robot en cada turno (scripts/social/tablero.mjs); datos del 2026-12-09 15:28 UTC. Tasa = (likes + comentarios + guardados + compartidos) / alcance en Instagram, y (likes + comentarios + compartidos) / vistas en TikTok. TikTok aparece cuando el dueño ya publicó desde la bandeja.
+Lo arma el robot en cada turno (scripts/social/tablero.mjs); datos del 2026-12-09 15:50 UTC. Tasa = (likes + comentarios + guardados + compartidos) / alcance en Instagram, y (likes + comentarios + compartidos) / vistas en TikTok. TikTok aparece cuando el dueño ya publicó desde la bandeja.
 
 | Publicación | Gancho | Cambio probado | IG alcance | IG guard. / comp. / coment. | IG tasa | TT vistas | TT likes / comp. / coment. | TT tasa |
 |---|---|---|---|---|---|---|---|---|
-| 2026-12-09 12:30 | ¿Sívori o Arte Popular? | Duelo Sívori contra Arte Popular con gancho de curiosidad en vez de contraste, a las 12:30 | – | – | – | – | – | – |
-| 2026-12-09 10:30 | La Boca sin Caminito: 3 paradas en orden | Micro-itinerario de La Boca sin Caminito (cine, casa de Quinquela y Proa) con gancho de curiosidad por el orden, a las 10:30 | 45 | 0 / 0 / 0 | 2.2 % | – | – | – |
+| 2026-12-09 12:30 | ¿Sívori o Arte Popular? | Duelo Sívori contra Arte Popular con gancho de curiosidad en vez de contraste, a las 12:30 | 0 | 0 / 0 / 0 | – | – | – | – |
+| 2026-12-09 10:30 | La Boca sin Caminito: 3 paradas en orden | Micro-itinerario de La Boca sin Caminito (cine, casa de Quinquela y Proa) con gancho de curiosidad por el orden, a las 10:30 | 55 | 0 / 0 / 0 | 1.8 % | – | – | – |
 | 2026-12-09 08:00 | ¿Mirar o tocar? Dos museos de Recoleta | Duelo Bellas Artes contra Prohibido No Tocar con gancho de contraste (mirar o tocar), a las 08:00 | 20 | 0 / 0 / 0 | 0.0 % | – | – | – |
 | 2026-12-08 22:00 | Si pasa los 30 °C: buscá el río | Clima como condición: tres lugares con río para los días de más de 30 °C. | 3 | 0 / 0 / 0 | 33.3 % | – | – | – |
 | 2026-12-08 20:30 | Palermo según con quién vas | Primer "Según Con Quién Vas": Palermo en pareja, con amigos y solo. | 5 | 0 / 0 / 0 | 0.0 % | – | – | – |
 | 2026-12-08 18:30 | El sur en orden, sin apuro | "Cómo Hacerlo Bien" del sur: Parque Lezama, Pasaje Lanín y Nueva Pompeya, en placas. | 4 | 0 / 0 / 0 | 0.0 % | – | – | – |
 | 2026-12-08 17:30 | Tres leyendas de barrio: ¿mito o verdad? | Primer "¿Mito o Verdad?": Parque Chas, Barrio Rawson y Versalles, en placas. | 3 | 0 / 0 / 0 | 0.0 % | – | – | – |
 | 2026-12-08 15:30 | Podio para tirarse en el pasto | Primer "El Ranking": podio de lugares para tirarse en el pasto, en placas. | 3 | 0 / 0 / 0 | 0.0 % | – | – | – |
-| 2026-12-08 12:30 | Mirá por dentro uno de los grandes de la ópera | Formato zoom en exploración (plantilla foco: un lugar, cuatro fotos reales, tres datos) con gancho de curiosidad y dato del día, a las 12:30 | 51 | 1 / 0 / 0 | 3.9 % | – | – | – |
+| 2026-12-08 12:30 | Mirá por dentro uno de los grandes de la ópera | Formato zoom en exploración (plantilla foco: un lugar, cuatro fotos reales, tres datos) con gancho de curiosidad y dato del día, a las 12:30 | 57 | 1 / 0 / 0 | 3.5 % | – | – | – |
 | 2026-12-08 10:30 | Cortá la rutina: 4 parques grandes para hoy | Mapa-barrio de cuatro parques del sur y el oeste, con portada de pérdida ("no te quedes en el parque de siempre") y cierre "guardalo", a las 10:30 | 4 | 0 / 0 / 0 | 0.0 % | – | – | – |
 | 2026-12-08 08:00 | Si hoy te quedás en casa, perdiste | Formato anti-plan en exploración: gancho de pérdida ("si hoy te quedás en casa, perdiste") y un "evitar" por parada, a las 08:00 | 85 | 0 / 0 / 0 | 0.0 % | – | – | – |
 | 2026-12-07 22:00 | Mañana feriado: 3 salidas distintas | Tema "algo distinto" (3 experiencias que nadie espera de una guía) para el martes feriado, plantilla lista con puertas, a las 22:00 | 95 | 0 / 0 / 0 | 1.1 % | – | – | – |
@@ -27,8 +27,8 @@ Lo arma el robot en cada turno (scripts/social/tablero.mjs); datos del 2026-12-0
 | 2026-12-06 21:45 | ¿Domingo a la noche y te quedan dos días libres? | Reemplazo del after office borrado: ángulo del motor de contexto calendario, plan de hoy a la noche y paseo libre para el lunes no laborable. | 93 | 0 / 0 / 0 | 0.0 % | – | – | – |
 | 2026-12-06 20:30 | 5 bares para el after office del lunes (borrada) | Tema after office (bares para después del laburo) publicado el domingo a la noche, con las paradas como puerta que se abre, a las 20:30 | – | – | – | – | – | – |
 | 2026-12-06 18:30 | POV: el próximo finde te escapás de la Ciudad sin irte lejos | Formato POV con tema escapadas (cerca de la Ciudad) y cierre que pide mandarlo a con quién vas, a las 18:30 | 125 | 0 / 0 / 0 | 3.2 % | – | – | – |
-| 2026-12-06 17:30 | Domingo en el sur: 5 planes de barrio | Planes por zona (el sur) con cierre que pide mandarlo al grupo del domingo, a las 17:30 | 76 | 0 / 0 / 0 | 0.0 % | 209 | 2 / 0 / 0 | 1.0 % |
-| 2026-12-06 15:30 | 6/12: 6 planes gratis para hoy | Juego con la fecha: 6/12 con 6 planes gratis del domingo, con el "último día" como urgencia, a las 15:30 | 103 | 0 / 0 / 0 | 0.0 % | 224 | 2 / 0 / 0 | 0.9 % |
+| 2026-12-06 17:30 | Domingo en el sur: 5 planes de barrio | Planes por zona (el sur) con cierre que pide mandarlo al grupo del domingo, a las 17:30 | – | – | – | 209 | 2 / 0 / 0 | 1.0 % |
+| 2026-12-06 15:30 | 6/12: 6 planes gratis para hoy | Juego con la fecha: 6/12 con 6 planes gratis del domingo, con el "último día" como urgencia, a las 15:30 | – | – | – | 224 | 2 / 0 / 0 | 0.9 % |
 | 2026-12-06 12:30 | Domingo por el oeste: 3 planes | Tema nuevo (el oeste, Mataderos) con paseo de fotos reales y cierre que pide guardar, a las 12:30 | – | – | – | – | – | – |
 | 2026-12-06 10:30 | Domingo de museos: 3 casas que no son las de siempre | Carrusel de museos que son casas, con un dato para elegir en cada placa, a las 10:30 | – | – | – | – | – | – |
 | 2026-12-06 08:00 | 5 cafés de especialidad para el domingo | Gancho por situación (desayuno de domingo) con cinco cafés y zona repartida (centro, Palermo, norte), a las 08:00 | – | – | – | – | – | – |
