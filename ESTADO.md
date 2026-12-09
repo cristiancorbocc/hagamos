@@ -89,7 +89,9 @@ Horas de Buenos Aires (UTC−3).
 - Pinterest (09/12): conectado (secretos + `PINTEREST_SANDBOX=true` cargados por el dueño) y con **estrategia propia**
   (`docs/PINTEREST_ESTRATEGIA.md`): 5 pines por día que no copian a las otras redes (del día adaptado, lista, lugar,
   guía de temporada, escapada), temporadas en `content/social/pinterest-temporadas.json`; perfil en el pie del sitio.
-  👤 Falta: pedir el **acceso estándar** grabando `pinterest-auth.mjs --demo` (09/12; hasta entonces los pines solo los ve la cuenta).
+  09/12: arreglado el 401 del entorno de prueba (token de sandbox) y video de la demo hecho. 👤 Falta: actualizar
+  `PINTEREST_REFRESH_TOKEN` con el token nuevo, mandar el pedido de acceso estándar con el video y, al aprobarse,
+  reconectar con `PINTEREST_SANDBOX=false`, borrar la variable y rotar el secreto de la App (se vio en pantalla).
 - 👤 Dueño (comentarios): permisos para responder: `pages_manage_engagement` en Facebook, re-correr
   `youtube-auth.mjs` (el token actual no lee comentarios) y `threads_read_replies` + `threads_manage_replies` en Threads
   (`docs/REDES_CONEXION.md` § Permisos). TikTok y Pinterest no tienen API para responder.
