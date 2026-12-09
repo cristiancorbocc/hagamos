@@ -38,9 +38,10 @@ Horas de Buenos Aires (UTC−3).
 - **09/12 — Fechas de fin de año** (SEO-01, `docs/SEO_GEO.md`): 24/12, 25/12, 31/12, 1/1 y Reyes indexables desde hoy,
   con 9, 9, 10, 8 y 29 planes confirmados para ese día; enlazadas desde portada, agenda y la del 8. Métrica: `content/seo/prioridades.md`.
   El resumen de hoy, finde y fechas se baja aparte: JS inicial en 149,8 de 150 kB.
-- **09/12 — Redes sin duplicados y YouTube en hora** (RED-01, RED-02, LOOP-01; `DECISIONS.md`): cada red queda en main
-  apenas publica (`registro.mjs`); YouTube sale en el mismo bucle y antes de subir mira registro, huella y título en el
-  canal; `evolve-formats` y `voz-evolutiva` en **solo informe** hasta 6 piezas con datos reales.
+- **09/12 — Redes sin duplicados, YouTube en hora y sin falsas alarmas** (RED-01, RED-02, RED-17, LOOP-01;
+  `DECISIONS.md`): cada red queda en main apenas publica (`registro.mjs`); YouTube sale en el mismo bucle y antes de
+  subir mira registro, huella y título en el canal; lo que ya salió en todas sus redes no vuelve al control de cada
+  turno (`controlDelTurno`); `evolve-formats` y `voz-evolutiva` en **solo informe** hasta 6 piezas con datos reales.
 - **09/12 — Decisiones del dueño, 2.ª tanda** (`DECISIONS.md`): alarma de robots al mail de chehagamos (se prende
   cuando el mail de avisos de GitHub sea ese); reportes y búsquedas a un repo privado (plantilla lista); ninguna foto
   ilustrativa con personas reconocibles; Moria y Sofovich se quedan; #16–18 con prioridad del orquestador; guías

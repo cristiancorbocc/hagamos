@@ -276,6 +276,12 @@ Detalle completo en `docs/IDENTIDAD_PERFILES_REDES.md`. Lo mínimo para producir
 - **Turno sin pieza** (la rutina de las 06:00 no la escribió o se atrasó): desde 30 minutos antes del turno entra una
   reserva igual, con la misma hora (`turnosVacios`). Una pieza que `publish.mjs` ya dio por omitida no se reemplaza
   (no la reintenta: se gastaría una reserva en vano).
+- **Lo que ya salió no vuelve al control** (09/12/2026, RED-17): en cada turno, `publish.mjs` valida completo solo lo
+  que tiene alguna red por salir (`controlDelTurno` y `quedaPorSalir`): Instagram, TikTok, Facebook o YouTube sin
+  registro y dentro de las 6 h de `isDue`, o antes de su hora. Lo que ya salió en todas sus redes no se valida: no
+  queda nada que frenar, y si un curador saca un evento a media tarde la pieza ya publicada ponía en rojo cada turno
+  siguiente (falsa alarma). Ni siquiera la forma: el pronóstico del radar y la cola del día también cambian. La forma
+  de toda la cola la controla `npm run check`. Threads y X no cuentan: ventana de 1 h y control de agenda propio.
 - Hueco conocido: en feriados (24, 25 y 31/12, 1/1) los bares y pizzerías del banco no tienen apertura confirmada y no
   validan; hace falta una reserva al aire libre o con `"abreFeriado": "<url>"` en cada parada.
 
