@@ -1,12 +1,23 @@
 {
-  "fetchedAt": "2026-12-09T18:30:47.584Z",
+  "fetchedAt": "2026-12-09T18:43:54.732Z",
   "account": {
     "viewCount": "7144",
     "subscriberCount": "7",
     "hiddenSubscriberCount": false,
-    "videoCount": "38"
+    "videoCount": "39"
   },
   "videos": [
+    {
+      "id": "xZpkily3wYM",
+      "title": "5 paradas en Chacarita para una tarde libre #Shorts",
+      "publishedAt": "2026-12-09T18:31:09Z",
+      "privacy": "public",
+      "viewCount": "0",
+      "likeCount": "0",
+      "dislikeCount": "0",
+      "favoriteCount": "0",
+      "commentCount": "0"
+    },
     {
       "id": "tOOdv31Kdro",
       "title": "Sívori o Arte Popular: 2 museos de Palermo #Shorts",
@@ -23,7 +34,7 @@
       "title": "Sívori o Arte Popular: 2 museos de Palermo #Shorts",
       "publishedAt": "2026-12-09T15:30:36Z",
       "privacy": "public",
-      "viewCount": "0",
+      "viewCount": "33",
       "likeCount": "0",
       "dislikeCount": "0",
       "favoriteCount": "0",
@@ -212,17 +223,6 @@
       "privacy": "public",
       "viewCount": "105",
       "likeCount": "1",
-      "dislikeCount": "0",
-      "favoriteCount": "0",
-      "commentCount": "0"
-    },
-    {
-      "id": "N91fNcAUTpk",
-      "title": "3 museos-casa de Buenos Aires para un domingo #Shorts",
-      "publishedAt": "2026-12-07T12:28:51Z",
-      "privacy": "public",
-      "viewCount": "229",
-      "likeCount": "0",
       "dislikeCount": "0",
       "favoriteCount": "0",
       "commentCount": "0"

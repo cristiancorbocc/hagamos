@@ -1,10 +1,19 @@
 {
-  "fetchedAt": "2026-12-09T18:30:47.141Z",
+  "fetchedAt": "2026-12-09T18:43:54.229Z",
   "account": {
     "followers": 1,
     "likes": 1
   },
   "posts": [
+    {
+      "id": "1483709388158492_122107786053566504",
+      "createdAt": "2026-12-09T18:30:53+0000",
+      "url": "https://www.facebook.com/reel/2275321930004782/",
+      "text": "Chacarita, cinco paradas para una tarde libre:\nel Cementerio de la Chacarita, Albamonte, El Imperio de la Pizza, Scannapieco y el Bar de Rodney. Confirmá días y",
+      "reactions": 0,
+      "comments": 0,
+      "shares": 0
+    },
     {
       "id": "1483709388158492_122107708857566504",
       "createdAt": "2026-12-09T15:41:49+0000",
@@ -172,15 +181,6 @@
       "createdAt": "2026-12-07T01:01:16+0000",
       "url": "https://www.facebook.com/reel/1822003022206452/",
       "text": "Salí sin ir a un bar: 4 planes de Buenos Aires para esta semana.\n\n💃 Peña de la Casa de la Cultura\n🥁 Ciudad Cultural Konex\n🪐 Planetario Galileo Galilei\n🔭 Obs",
-      "reactions": 0,
-      "comments": 0,
-      "shares": 0
-    },
-    {
-      "id": "1483709388158492_122104819077566504",
-      "createdAt": "2026-12-06T21:34:01+0000",
-      "url": "https://www.facebook.com/reel/2283599705548680/",
-      "text": "POV: el próximo finde te escapás de la Ciudad sin irte lejos.\n\n🚤 Tigre y el Delta\n🌅 Laguna de Chascomús\n🐎 San Antonio de Areco\n🏝️ Isla Martín García\n\n¿Con q",
       "reactions": 0,
       "comments": 0,
       "shares": 0
