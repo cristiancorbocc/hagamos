@@ -1,5 +1,5 @@
 {
-  "fetchedAt": "2026-12-09T02:34:09.209Z",
+  "fetchedAt": "2026-12-09T10:58:25.088Z",
   "account": {
     "id": "17841440453287173",
     "followers_count": 11,
@@ -33,7 +33,7 @@
       "timestamp": "2026-12-08T23:29:20+0000",
       "insights": {
         "reach": 4,
-        "views": 10,
+        "views": 12,
         "saved": 0,
         "shares": 0,
         "total_interactions": 0
@@ -48,8 +48,8 @@
       "permalink": "https://www.instagram.com/p/Dgs-PH4lYls/",
       "timestamp": "2026-12-08T21:29:58+0000",
       "insights": {
-        "reach": 2,
-        "views": 6,
+        "reach": 3,
+        "views": 13,
         "saved": 0,
         "shares": 0,
         "total_interactions": 0
@@ -65,7 +65,7 @@
       "timestamp": "2026-12-08T20:30:29+0000",
       "insights": {
         "reach": 3,
-        "views": 9,
+        "views": 10,
         "saved": 0,
         "shares": 0,
         "total_interactions": 0
@@ -80,8 +80,8 @@
       "permalink": "https://www.instagram.com/p/DgszwHZDF2u/",
       "timestamp": "2026-12-08T19:58:10+0000",
       "insights": {
-        "reach": 2,
-        "views": 3,
+        "reach": 3,
+        "views": 4,
         "saved": 0,
         "shares": 0,
         "total_interactions": 0
@@ -96,11 +96,11 @@
       "permalink": "https://www.instagram.com/reel/DgsVAvQBXfg/",
       "timestamp": "2026-12-08T15:30:01+0000",
       "insights": {
-        "reach": 28,
-        "views": 34,
-        "saved": 0,
+        "reach": 38,
+        "views": 47,
+        "saved": 1,
         "shares": 0,
-        "total_interactions": 0
+        "total_interactions": 1
       }
     },
     {
@@ -112,8 +112,8 @@
       "permalink": "https://www.instagram.com/p/DgsHPl0DMzR/",
       "timestamp": "2026-12-08T13:29:14+0000",
       "insights": {
-        "reach": 3,
-        "views": 10,
+        "reach": 4,
+        "views": 11,
         "saved": 0,
         "shares": 0,
         "total_interactions": 0
@@ -128,8 +128,8 @@
       "permalink": "https://www.instagram.com/reel/Dgr3xzcCFq9/",
       "timestamp": "2026-12-08T11:14:32+0000",
       "insights": {
-        "reach": 66,
-        "views": 71,
+        "reach": 78,
+        "views": 87,
         "saved": 0,
         "shares": 0,
         "total_interactions": 0

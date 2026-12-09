@@ -2,26 +2,26 @@
 
 > Lo genera `node scripts/social/youtube-learnings.mjs` (no editar a mano). Vistas promedio de Shorts con 24 h o más.
 
-- Muestra: 10 Shorts; promedio de la cuenta **180 vistas**. **Muestra chica: pista, no ley.**
+- Muestra: 10 Shorts; promedio de la cuenta **181 vistas**. **Muestra chica: pista, no ley.**
 
 ## Reglas para el próximo guion (lo que YouTube premia)
-- Cómo arranca el título: más **"Qué hacer…"** (179 vistas, n=4); menos **otro** (172, n=5).
-- Momento en el título: más **con momento** (210 vistas, n=4); menos **sin momento** (160, n=6).
+- Cómo arranca el título: más **"Qué hacer…"** (180 vistas, n=4); menos **otro** (172, n=5).
+- Momento en el título: más **con momento** (212 vistas, n=4); menos **sin momento** (161, n=6).
 
 ## Los 5 Shorts con más vistas
 | Vistas | Likes | Render | Duración | Título |
 |---|---|---|---|---|
-| 427 | 2 | placas | 15 a 25 s | Qué hacer en Buenos Aires sin ir a un bar: 4 planes #Shorts |
+| 432 | 2 | placas | 15 a 25 s | Qué hacer en Buenos Aires sin ir a un bar: 4 planes #Shorts |
 | 296 | 1 | placas | 15 a 25 s | Salir en grupo un sábado a la noche en Buenos Aires #Shorts |
 | 252 | 0 | pov | menos de 15 s | Escapadas cerca de Buenos Aires para el finde: 4 ideas #Shorts |
-| 223 | 0 | placas | 15 a 25 s | 3 museos-casa de Buenos Aires para un domingo #Shorts |
-| 132 | 0 | remotion-lista | 15 a 25 s | Planes distintos en Buenos Aires: Colón Fábrica, Mundo GEA y paseo en barco #Shorts |
+| 229 | 0 | placas | 15 a 25 s | 3 museos-casa de Buenos Aires para un domingo #Shorts |
+| 133 | 0 | remotion-lista | 15 a 25 s | Planes distintos en Buenos Aires: Colón Fábrica, Mundo GEA y paseo en barco #Shorts |
 
 ## Render del video
 | Valor | n | Vistas prom. | Likes prom. |
 |---|---|---|---|
 | pov | 1 (poco) | 252 | 0 |
-| placas | 5 | 225 | 0.6 |
+| placas | 5 | 228 | 0.6 |
 | remotion-lista | 2 (poco) | 122 | 0 |
 | paseo | 1 (poco) | 105 | 1 |
 | remotion-ruta | 1 (poco) | 72 | 0 |
@@ -30,23 +30,23 @@
 | Valor | n | Vistas prom. | Likes prom. |
 |---|---|---|---|
 | menos de 15 s | 1 (poco) | 252 | 0 |
-| 15 a 25 s | 9 | 172 | 0.4 |
+| 15 a 25 s | 9 | 173 | 0.4 |
 
 ## Cómo arranca el título
 | Valor | n | Vistas prom. | Likes prom. |
 |---|---|---|---|
-| número + categoría ("3 mercados…") | 1 (poco) | 223 | 0 |
-| "Qué hacer…" | 4 | 179 | 0.8 |
+| número + categoría ("3 mercados…") | 1 (poco) | 229 | 0 |
+| "Qué hacer…" | 4 | 180 | 0.8 |
 | otro | 5 | 172 | 0.2 |
 
 ## Momento en el título
 | Valor | n | Vistas prom. | Likes prom. |
 |---|---|---|---|
-| con momento | 4 | 210 | 0.3 |
-| sin momento | 6 | 160 | 0.5 |
+| con momento | 4 | 212 | 0.3 |
+| sin momento | 6 | 161 | 0.5 |
 
 ## Voz en off
 | Valor | n | Vistas prom. | Likes prom. |
 |---|---|---|---|
-| sin voz | 8 | 199 | 0.5 |
-| con voz | 2 (poco) | 102 | 0 |
+| sin voz | 8 | 201 | 0.5 |
+| con voz | 2 (poco) | 103 | 0 |

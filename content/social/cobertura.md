@@ -1,8 +1,8 @@
-# Cobertura de la cola (2026-12-09 06:28 de Buenos Aires)
+# Cobertura de la cola (2026-12-09 08:10 de Buenos Aires)
 
-> Lo escribe `node scripts/social/cobertura.mjs`. Regla del dueño (07/12/2026): todo turno de las próximas 48 h tiene su pieza lista y validada.
+> Lo escribe `node scripts/social/cobertura.mjs`. Regla del dueño (07/12/2026): todo turno de las próximas 24 h tiene su pieza lista y validada.
 
-OK: los 16 turnos de las próximas 48 h tienen pieza y validan.
+OK: los 8 turnos de las próximas 24 h tienen pieza y validan.
 
 ## Reservas para feriados (próximos 30 días; mínimo 2 que validen)
 
