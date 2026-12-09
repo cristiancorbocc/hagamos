@@ -294,7 +294,8 @@ export async function renderSlides(date, slides, outRoot = 'public/redes/p', { s
       }
     }
     // Sello de calidad: cada foto con su tamaño real y cuánto se estiró. Sin sello, publish.mjs no publica.
-    writeFileSync(`${dir}/calidad.json`, `${JSON.stringify({ fotos: dedupe(QUALITY), maxUpscale: MAX_UPSCALE, guion: guionPlacas(slides, estilo), zonas: ZONAS_VERSION, zonaSegura: [...new Set(FUERA)], ...(SIN_MAPA.length ? { sinMapa: [...new Set(SIN_MAPA)] } : {}) }, null, 2)}\n`);
+    // "at" (auditoría RED-31, 09/12/2026): cuándo se dibujaron; video.mjs rearma sin apuro el video armado antes.
+    writeFileSync(`${dir}/calidad.json`, `${JSON.stringify({ fotos: dedupe(QUALITY), maxUpscale: MAX_UPSCALE, guion: guionPlacas(slides, estilo), at: new Date().toISOString(), zonas: ZONAS_VERSION, zonaSegura: [...new Set(FUERA)], ...(SIN_MAPA.length ? { sinMapa: [...new Set(SIN_MAPA)] } : {}) }, null, 2)}\n`);
     for (const p of new Set(FUERA)) console.warn(`::warning::${date}${sub ? `/${sub}` : ''}: fuera de la zona segura: ${p}`);
   } finally {
     MARK = true;

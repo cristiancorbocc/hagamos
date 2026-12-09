@@ -370,6 +370,12 @@ ofrece y `validate.mjs` frena la pieza que las usa como fuente o las nombra (`so
 - Ranking de la tercera a la primera: cada placa lleva `"numero"` (3, 2, 1) para que el número grande coincida.
 - Si se reescribe una pieza, se vuelve a correr `render.mjs`: el sello de las placas lleva la huella del guion y una
   placa vieja cuenta como faltante. Un video con la voz cortada no sale.
+- **Placas, portada y video siempre con el texto vigente** (auditoría RED-31, 09/12/2026: ese día salieron placas y
+  una portada con el texto anterior, y un video armado con esas placas): los sellos sin huella del guion (anteriores
+  al 08/12 17:27) se redibujan sin apuro en "Adelantar" (`cobertura.mjs --zonas-viejas`, que desde el 08/12 no
+  encontraba ninguna pieza por una expresión rota); la portada guarda su huella en `portada.json` y, si la pieza
+  cambió lo que muestra la portada, el robot la redibuja ("portada vieja", `feed-armonia.mjs`); y un video armado
+  antes de redibujar sus placas o su portada se rearma sin apuro (`redibujadoDespues` en `video.mjs`), nunca en el turno.
 - **En hora y en forma** (dueño, 08/12/2026: "que salga en tiempo y en forma, sin ningún retraso"): el robot arma
   antes de publicar solo el video de ESTE turno (`video.mjs hoy --turno`, ventana de 45 min) y, después de publicar,
   adelanta los de los turnos siguientes y los de mañana ("Adelantar videos"). Publicar corre aunque falle un paso de

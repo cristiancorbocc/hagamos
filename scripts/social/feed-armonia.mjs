@@ -13,6 +13,7 @@
 // content/social/feed_secuencia.json (planificadas y publicadas), así la armonía sigue entre días distintos.
 //
 //   node scripts/social/feed-armonia.mjs [AAAA-MM-DD]   → secuencia del feed alrededor de esa fecha y quiebres
+import { createHash } from 'node:crypto';
 import { existsSync, readdirSync, readFileSync, writeFileSync } from 'node:fs';
 import { contextoTemporal, serieDelTurno } from './contexto-temporal.mjs';
 
@@ -81,6 +82,54 @@ export function familiaNatural(post, root = 'public') {
   if (esCarrusel(post)) return VARIANTES[ESTILO_A_VARIANTE[post.estilo ?? 'naranja']]?.familia ?? 'B';
   if (post.remotion?.plantilla === 'versus' || /\/(escapadas|agenda)\b/.test(post.link ?? '') || /agenda|escapada/i.test(post.pillar ?? '')) return 'C';
   return fotoDePortada(post, root) ? 'A' : 'B';
+}
+
+const FRANJA = { mañana: 'a la mañana', tarde: 'a la tarde', noche: 'a la noche', madrugada: 'de madrugada' };
+/** "Barrio · momento": la del guion si existe; si no, barrio y día (lo único que se sabe seguro). */
+export function etiquetaPortada(post) {
+  const propia = post.portada?.etiqueta ?? post.remotion?.gancho?.etiqueta;
+  if (propia) return propia.toUpperCase();
+  const barrio = post.barrio ?? post.remotion?.paradas?.[0]?.barrio ?? 'Buenos Aires';
+  const c = post.contexto;
+  const dia = c?.es_feriado ? 'feriado' : (c?.dia_semana ?? '');
+  const momento = c?.franja && post.portada?.conFranja ? `${dia} ${FRANJA[c.franja] ?? ''}`.trim() : dia;
+  return (momento ? `${barrio} · ${momento}` : barrio).toUpperCase();
+}
+
+/** Gancho corto: el de la portada, o la primera frase del gancho del guion o de la placa de tapa (hasta 8 palabras). */
+export function ganchoPortada(post) {
+  if (post.portada?.gancho) return post.portada.gancho;
+  const g = post.remotion?.gancho;
+  const base = (g?.lineas?.length ? g.lineas.join(' ') : (post.slides?.find((s) => s.kind === 'cover')?.title ?? post.pillar ?? '')).trim();
+  const palabras = (t) => t.split(/\s+/).filter(Boolean).length;
+  if (palabras(base) <= 6) return base;
+  // Corta en ? ! o en . : después de una palabra de 3 letras o más ("Manuel B. Gonnet" o "Av. Corrientes" no cortan).
+  const primera = base.split(/(?<=[?!]|[\p{L}]{3}[.:])\s+/u)[0];
+  return palabras(primera) <= 8 ? primera.replace(/[.:]$/, '') : base;
+}
+
+/**
+ * Huella de lo que dibuja la portada (auditoría RED-31, 09/12/2026: la portada de las 10:30 salió con el texto anterior
+ * de la pieza): estilo, etiqueta, gancho, serie y foto. portada.mjs la guarda en public/redes/p/<pieza>/portada.json.
+ */
+export const huellaPortada = (post, root = 'public') =>
+  createHash('sha256')
+    .update(JSON.stringify([perfilVisual(post, root).variante, etiquetaPortada(post), ganchoPortada(post), post.hilo?.nombre ?? null, fotoDePortada(post, root)]))
+    .digest('hex')
+    .slice(0, 16);
+export const archivoHuellaPortada = (stem, root = 'public') => `${root}/redes/p/${stem}/portada.json`;
+
+/**
+ * ¿La portada se dibujó con otros datos que los que tiene hoy la pieza? Solo con huella: las dibujadas antes del
+ * 09/12/2026 no la tienen y se dan por buenas (se redibujan igual si cambia la guardia o se redibujan las placas).
+ */
+export function portadaVieja(post, stem, root = 'public') {
+  try {
+    const h = JSON.parse(readFileSync(archivoHuellaPortada(stem, root), 'utf8')).huella;
+    return Boolean(h) && h !== huellaPortada(post, root);
+  } catch {
+    return false;
+  }
 }
 
 /** Perfil visual de una pieza: familia, variante, dominante, densidad y encuadre. */
@@ -360,8 +409,11 @@ export function portadasPendientes(dia, { root = 'public', dir = COLA, publicado
     // El hilo no cuenta: publish.mjs lo recalcula al publicar. Solo portada y estilo de placas cambian lo que se ve.
     const cambios = guardiaArmonia(post, stem, { root, ...(secuencia ? { secuencia } : {}), ...(cola ? { cola } : {}) }).cambios.filter((c) => /^(portada|estilo de placas)/.test(c));
     const falta = !existsSync(`${root}/redes/p/${stem}/portada.jpg`);
-    if (!falta && !cambios.length) continue;
-    out.push({ stem, hora: post.publishAt ?? '', motivo: falta ? 'sin portada' : 'guardia', cambios, rehacerPlacas: cambios.some((c) => c.startsWith('estilo de placas')) });
+    // Dibujada con otros datos que los que hoy tiene la pieza (auditoría RED-31: la de las 10:30 del 09/12 salió con el
+    // texto anterior): se redibuja. Es un segundo y no toca el video del turno (ese se rearma sin apuro, video.mjs).
+    const vieja = !falta && !cambios.length && portadaVieja(post, stem, root);
+    if (!falta && !cambios.length && !vieja) continue;
+    out.push({ stem, hora: post.publishAt ?? '', motivo: falta ? 'sin portada' : vieja ? 'portada vieja' : 'guardia', cambios, rehacerPlacas: cambios.some((c) => c.startsWith('estilo de placas')) });
   }
   // En orden de horario: así se arregla primero lo que sale antes (y lo que depende de eso, después).
   return out.sort((a, b) => a.hora.localeCompare(b.hora));

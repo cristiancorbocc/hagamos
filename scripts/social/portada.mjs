@@ -14,12 +14,13 @@
 //   node scripts/social/portada.mjs <AAAA-MM-DD[-N]>        → aplica la guardia y dibuja public/redes/p/<stem>/portada.jpg
 //   node scripts/social/portada.mjs --hoja <AAAA-MM-DD> [...] → hoja del perfil (grilla 3×N, recorte 3:4) en reports/
 import { execFileSync } from 'node:child_process';
+import { createHash } from 'node:crypto';
 import { existsSync, mkdirSync, readFileSync, writeFileSync } from 'node:fs';
 import sharp from 'sharp';
 import { archivoTtf } from './fonts.mjs';
 import { photoCover } from './fotos-hd.mjs';
 import { BRAND, INK, PAPER, SUN, wordmarkSvg } from './render.mjs';
-import { FAMILIAS, FEED_DESDE, SERIES, VARIANTES, anotarSecuencia, fotoDePortada, guardiaArmonia, perfilVisual, portadasPendientes } from './feed-armonia.mjs';
+import { FAMILIAS, FEED_DESDE, SERIES, VARIANTES, anotarSecuencia, archivoHuellaPortada, etiquetaPortada, fotoDePortada, ganchoPortada, guardiaArmonia, huellaPortada, perfilVisual, portadasPendientes } from './feed-armonia.mjs';
 
 export const GRILLA = { w: 1080, h: 1920, x: 80, ancho: 800, arriba: 420, abajo: 1360, pie: 1440, recorte34: { arriba: 240, abajo: 1680 } };
 /** Acento para texto sobre papel (--accent de la web: el naranja puro no llega a AA en letra chica sobre papel). */
@@ -49,29 +50,8 @@ const velo = (desde) =>
     `<svg xmlns="http://www.w3.org/2000/svg" width="1080" height="1920"><defs><linearGradient id="g" x1="0" y1="0" x2="0" y2="1"><stop offset="${desde / 1920}" stop-color="${INK}" stop-opacity="0"/><stop offset="0.74" stop-color="${INK}" stop-opacity="0.8"/><stop offset="1" stop-color="${INK}" stop-opacity="0.92"/></linearGradient></defs><rect width="1080" height="1920" fill="url(#g)"/></svg>`,
   );
 
-const FRANJA = { mañana: 'a la mañana', tarde: 'a la tarde', noche: 'a la noche', madrugada: 'de madrugada' };
-/** "Barrio · momento": la del guion si existe; si no, barrio y día (lo único que se sabe seguro). */
-export function etiquetaPortada(post) {
-  const propia = post.portada?.etiqueta ?? post.remotion?.gancho?.etiqueta;
-  if (propia) return propia.toUpperCase();
-  const barrio = post.barrio ?? post.remotion?.paradas?.[0]?.barrio ?? 'Buenos Aires';
-  const c = post.contexto;
-  const dia = c?.es_feriado ? 'feriado' : (c?.dia_semana ?? '');
-  const momento = c?.franja && post.portada?.conFranja ? `${dia} ${FRANJA[c.franja] ?? ''}`.trim() : dia;
-  return (momento ? `${barrio} · ${momento}` : barrio).toUpperCase();
-}
-
-/** Gancho corto: el de la portada, o la primera frase del gancho del guion o de la placa de tapa (hasta 8 palabras). */
-export function ganchoPortada(post) {
-  if (post.portada?.gancho) return post.portada.gancho;
-  const g = post.remotion?.gancho;
-  const base = (g?.lineas?.length ? g.lineas.join(' ') : (post.slides?.find((s) => s.kind === 'cover')?.title ?? post.pillar ?? '')).trim();
-  const palabras = (t) => t.split(/\s+/).filter(Boolean).length;
-  if (palabras(base) <= 6) return base;
-  // Corta en ? ! o en . : después de una palabra de 3 letras o más ("Manuel B. Gonnet" o "Av. Corrientes" no cortan).
-  const primera = base.split(/(?<=[?!]|[\p{L}]{3}[.:])\s+/u)[0];
-  return palabras(primera) <= 8 ? primera.replace(/[.:]$/, '') : base;
-}
+// Etiqueta y gancho de la portada viven en feed-armonia.mjs (sin dependencias: la huella se calcula antes de npm ci).
+export { etiquetaPortada, ganchoPortada } from './feed-armonia.mjs';
 
 /** Pie común: logo + serie. */
 async function pie(capas, { tinta, acento, serie }) {
@@ -141,6 +121,30 @@ export async function portadaBuffer(post, { root = 'public' } = {}) {
 
 export const archivoPortada = (stem, root = 'public') => `${root}/redes/p/${stem}/portada.jpg`;
 
+const sha = (buf) => createHash('sha256').update(buf).digest('hex').slice(0, 16);
+
+/**
+ * Escribe la portada y su huella en portada.json (auditoría RED-31, 09/12/2026): huella = con qué datos se dibujó
+ * (portadaVieja, en feed-armonia.mjs, la compara con la pieza de hoy); cambio = cuándo cambió el dibujo por última vez
+ * (video.mjs rearma sin apuro el video armado antes, porque la portada es su primer cuadro).
+ */
+export function guardarPortada(stem, buf, post, root = 'public') {
+  const file = archivoPortada(stem, root);
+  mkdirSync(file.replace(/\/[^/]+$/, ''), { recursive: true });
+  let previa = null;
+  try {
+    previa = JSON.parse(readFileSync(archivoHuellaPortada(stem, root), 'utf8'));
+  } catch {
+    previa = null;
+  }
+  const antes = previa?.hash ?? (existsSync(file) ? sha(readFileSync(file)) : null);
+  const hash = sha(buf);
+  writeFileSync(file, buf);
+  const cambio = antes === hash ? (previa?.cambio ?? null) : new Date().toISOString();
+  writeFileSync(archivoHuellaPortada(stem, root), `${JSON.stringify({ huella: huellaPortada(post, root), hash, cambio }, null, 2)}\n`);
+  return file;
+}
+
 /** Guardia + dibujo + secuencia. Si la guardia re-estilizó, reescribe la pieza en la cola. Devuelve { file, cambios }. */
 export async function hacerPortada(stem, { root = 'public', escribir = true } = {}) {
   const f = `content/social/cola/${stem}.json`;
@@ -156,10 +160,10 @@ export async function hacerPortada(stem, { root = 'public', escribir = true } = 
     cambios = [...cambios, `sin foto para la portada (${e.message.split('.')[0]})`];
     buf = await portadaBuffer({ ...post, _sinFoto: true }, { root });
   }
-  if (escribir && cambios.length) writeFileSync(f, `${JSON.stringify(post, null, 2)}\n`);
-  const file = archivoPortada(stem, root);
-  mkdirSync(file.replace(/\/[^/]+$/, ''), { recursive: true });
-  writeFileSync(file, buf);
+  const reescrita = escribir && cambios.length > 0;
+  if (reescrita) writeFileSync(f, `${JSON.stringify(post, null, 2)}\n`);
+  // La huella sale de la pieza tal como queda en la cola: así portadaVieja la compara contra lo mismo la próxima vez.
+  const file = guardarPortada(stem, buf, reescrita ? post : original, root);
   if (escribir && (post.date ?? '') >= FEED_DESDE) anotarSecuencia(post, stem, 'planificada', { root });
   return { file, cambios, post };
 }
@@ -214,9 +218,7 @@ export async function portadasDelDia(dia) {
     } catch (e) {
       try {
         const post = JSON.parse(readFileSync(`content/social/cola/${p.stem}.json`, 'utf8'));
-        const file = archivoPortada(p.stem);
-        mkdirSync(file.replace(/\/[^/]+$/, ''), { recursive: true });
-        writeFileSync(file, await portadaBuffer({ ...post, _sinFoto: true }));
+        guardarPortada(p.stem, await portadaBuffer({ ...post, _sinFoto: true }), post);
         hechos.push(`${p.stem}: ⚠ sin re-estilizar (${String(e.message).slice(0, 120)}); portada tipográfica`);
       } catch (e2) {
         hechos.push(`${p.stem}: ⚠ sin portada (${String(e2.message).slice(0, 120)}); el video sale sin ella`);

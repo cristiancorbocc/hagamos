@@ -492,6 +492,27 @@ export function enTurno(post, now = Date.now()) {
   return diff <= TURNO_ADELANTE_MIN && diff >= -360;
 }
 
+/**
+ * ¿Las placas o la portada se dibujaron después de armar el video? (auditoría RED-31, 09/12/2026: el video de las 18:30
+ * salió con las placas anteriores aunque la pieza ya decía otra cosa). La portada es el primer cuadro de todos los
+ * videos (portada.json → cambio, portada.mjs); las placas son los cuadros del video salvo en Remotion (calidad.json → at).
+ */
+export function redibujadoDespues(post, stem, sello, root = 'public') {
+  if (!sello?.at) return false;
+  const leer = (f) => {
+    try {
+      return JSON.parse(readFileSync(f, 'utf8'));
+    } catch {
+      return null;
+    }
+  };
+  const portada = leer(`${root}/redes/p/${stem}/portada.json`);
+  if (portada?.cambio && portada.cambio > sello.at) return true;
+  if (post.remotion || !post.slides?.length) return false;
+  const placas = leer(`${root}/redes/p/${stem}/calidad.json`);
+  return Boolean(placas?.at) && placas.at > sello.at;
+}
+
 export function needsVideo(post, root = 'public', stem = post.date, { mejoras = true } = {}) {
   // stem = nombre en la cola (fecha o fecha-2). El mismo video sirve para el reel, la historia y TikTok.
   // También si el video es de antes del control de calidad o de otra codificación: se rehace.
@@ -507,6 +528,8 @@ export function needsVideo(post, root = 'public', stem = post.date, { mejoras = 
     if (mejoras && sello.zonas !== ZONAS_VERSION && !yaPublicada(stem)) return true;
     // Mapa real (08/12/2026): el video salió sin mapa porque OpenStreetMap no respondió y ahora el mapa está bajado.
     if (mejoras && sello.remotion?.mapa === false && post.remotion && mapaDeParadas(conCoords(post.remotion.paradas)) && !yaPublicada(stem)) return true;
+    // Placas o portada redibujadas después de armar el video: se rearma sin apuro (nunca en el turno) si no salió.
+    if (mejoras && !yaPublicada(stem) && redibujadoDespues(post, stem, sello, root)) return true;
     // Dueño, 08/12/2026: música de videojuego. Lo armado con un tema que quedó afuera se rehace con música propia.
     if (temaFuera(sello.music)) return true;
     // Y lo armado con el catálogo CC BY (respaldo) se rehace con la música propia si el banco tiene pistas.

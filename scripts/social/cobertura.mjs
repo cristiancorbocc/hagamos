@@ -77,16 +77,31 @@ export function sinPlacas(nowMs, { stems, leer, placas = tienePlacas } = {}) {
     .sort();
 }
 
-/** Sello de placas con otra versión de zonas (o sin versión), sin publicar todavía. */
+/**
+ * Sello de placas con otra versión de zonas (o sin versión), sin publicar todavía. También sin huella del guion
+ * (auditoría RED-31, 09/12/2026): los sellos de antes del 08/12 17:27 no la tienen y placasAlDia los da por buenos solo
+ * contando placas; así salieron placas con el texto anterior. Se redibujan sin apuro (paso Adelantar), nunca en el turno.
+ */
 export const placasZonasViejas = (stem, root = 'public') => {
   try {
     const sello = JSON.parse(readFileSync(`${root}/redes/p/${stem}/calidad.json`, 'utf8'));
     // También las que salieron sin mapa real (OpenStreetMap no respondió) y ahora el mapa ya está bajado.
-    return sello.zonas !== ZONAS_VERSION || (sello.sinMapa ?? []).some((l) => mapaRealSvg(l, 50, { ink: '#000', accent: '#000', fondo: '#fff' }));
+    return sello.zonas !== ZONAS_VERSION || !sello.guion || (sello.sinMapa ?? []).some((l) => mapaRealSvg(l, 50, { ink: '#000', accent: '#000', fondo: '#fff' }));
   } catch {
     return false;
   }
 };
+
+/**
+ * Piezas de la cola (nombres sin .json). Una sola expresión para --sin-placas y --zonas-viejas: la de --zonas-viejas
+ * había perdido las barras invertidas (/^d{4}-…/) y desde el 08/12 no encontraba ninguna pieza (auditoría, 09/12/2026).
+ */
+export const stemsCola = (dir = 'content/social/cola') =>
+  existsSync(dir)
+    ? readdirSync(dir)
+        .filter((f) => /^\d{4}-\d{2}-\d{2}(-\d)?\.json$/.test(f))
+        .map((f) => f.slice(0, -5))
+    : [];
 
 export function zonasViejas(nowMs, { stems, leer, vieja = placasZonasViejas, publicada = yaPublicada } = {}) {
   const hoy = enBA(nowMs).fecha;
@@ -142,13 +157,11 @@ if (process.argv[1]?.endsWith('cobertura.mjs')) {
   // Zonas seguras (08/12/2026): piezas de hoy y mañana sin publicar con placas del diseño anterior. Las redibuja el
   // paso "Adelantar" (después de publicar), nunca el turno: lo viejo sale igual en hora.
   if (process.argv.includes('--zonas-viejas')) {
-    const stems = readdirSync('content/social/cola').filter((f) => /^d{4}-d{2}-d{2}(-d)?.json$/.test(f)).map((f) => f.slice(0, -5));
-    for (const s of zonasViejas(now, { stems, leer })) console.log(s);
+    for (const s of zonasViejas(now, { stems: stemsCola(), leer })) console.log(s);
     process.exit(0);
   }
   if (process.argv.includes('--sin-placas')) {
-    const stems = readdirSync('content/social/cola').filter((f) => /^\d{4}-\d{2}-\d{2}(-\d)?\.json$/.test(f)).map((f) => f.slice(0, -5));
-    for (const s of sinPlacas(now, { stems, leer })) console.log(s);
+    for (const s of sinPlacas(now, { stems: stemsCola(), leer })) console.log(s);
     process.exit(0);
   }
   const falta = faltantes(now, { horas, leer, placas: tienePlacas });
