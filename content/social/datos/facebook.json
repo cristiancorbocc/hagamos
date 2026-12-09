@@ -1,10 +1,19 @@
 {
-  "fetchedAt": "2026-12-09T11:00:29.721Z",
+  "fetchedAt": "2026-12-09T11:14:28.448Z",
   "account": {
     "followers": 1,
     "likes": 1
   },
   "posts": [
+    {
+      "id": "1483709388158492_122107546389566504",
+      "createdAt": "2026-12-09T11:00:35+0000",
+      "url": "https://www.facebook.com/reel/4673935026177464/",
+      "text": "¿Mirar o tocar? Dos museos de Recoleta:\nBellas Artes, con la colección de arte más importante del país, o Prohibido No Tocar, de ciencia interactiva. Confirmá d",
+      "reactions": 0,
+      "comments": 0,
+      "shares": 0
+    },
     {
       "id": "1483709388158492_122107069323566504",
       "createdAt": "2026-12-09T00:53:07+0000",
@@ -172,15 +181,6 @@
       "createdAt": "2026-12-06T15:30:57+0000",
       "url": "https://www.facebook.com/reel/1630348038287866/",
       "text": "Domingo por el oeste de Buenos Aires: 3 planes para el que vive acá.\n\n🎻 Feria de Mataderos: comidas regionales, artesanías y folclore en la calle\n🏎️ Museo del",
-      "reactions": 0,
-      "comments": 0,
-      "shares": 0
-    },
-    {
-      "id": "1483709388158492_122104487295566504",
-      "createdAt": "2026-12-06T13:40:22+0000",
-      "url": "https://www.facebook.com/reel/1653896183181559/",
-      "text": "Domingo de museos en Buenos Aires: 3 casas que no son las de siempre.\n\n🏛️ Museo Fernández Blanco, Retiro: platería colonial y arte hispanoamericano en el Palac",
       "reactions": 0,
       "comments": 0,
       "shares": 0

@@ -1,12 +1,28 @@
 {
-  "fetchedAt": "2026-12-09T10:58:25.088Z",
+  "fetchedAt": "2026-12-09T11:14:25.295Z",
   "account": {
     "id": "17841440453287173",
     "followers_count": 11,
     "follows_count": 2,
-    "media_count": 44
+    "media_count": 45
   },
   "media": [
+    {
+      "id": "18085170920720240",
+      "caption": "¿Mirar o tocar? Dos museos de Recoleta para elegir.\n\nBellas Artes: la colección de arte más importante del país, de Goya y Rembrandt a Monet y Van Gogh\nProhibid",
+      "comments_count": 0,
+      "like_count": 0,
+      "media_type": "VIDEO",
+      "permalink": "https://www.instagram.com/reel/DguazCLqRyq/",
+      "timestamp": "2026-12-09T10:59:02+0000",
+      "insights": {
+        "reach": 0,
+        "views": 0,
+        "saved": 0,
+        "shares": 0,
+        "total_interactions": 0
+      }
+    },
     {
       "id": "18085725737356826",
       "caption": "Si pasa los 30 °C, buscá río y sombra.\n\nReserva Ecológica Costanera Sur: senderos entre lagunas y pastizales, a pocas cuadras de los rascacielos.\nParque de la M",
@@ -96,8 +112,8 @@
       "permalink": "https://www.instagram.com/reel/DgsVAvQBXfg/",
       "timestamp": "2026-12-08T15:30:01+0000",
       "insights": {
-        "reach": 38,
-        "views": 47,
+        "reach": 39,
+        "views": 48,
         "saved": 1,
         "shares": 0,
         "total_interactions": 1
@@ -128,8 +144,8 @@
       "permalink": "https://www.instagram.com/reel/Dgr3xzcCFq9/",
       "timestamp": "2026-12-08T11:14:32+0000",
       "insights": {
-        "reach": 78,
-        "views": 87,
+        "reach": 80,
+        "views": 91,
         "saved": 0,
         "shares": 0,
         "total_interactions": 0
@@ -309,22 +325,6 @@
         "saved": 0,
         "shares": 0,
         "total_interactions": 2
-      }
-    },
-    {
-      "id": "17995239561073202",
-      "caption": "Domingo de museos en Buenos Aires: 3 casas que no son las de siempre.\n\n🏛️ Museo Fernández Blanco, Retiro: platería colonial y arte hispanoamericano en el Palac",
-      "comments_count": 0,
-      "like_count": 0,
-      "media_type": "VIDEO",
-      "permalink": "https://www.instagram.com/reel/Dgm-rxehz_a/",
-      "timestamp": "2026-12-06T13:38:44+0000",
-      "insights": {
-        "reach": 74,
-        "views": 78,
-        "saved": 0,
-        "shares": 0,
-        "total_interactions": 0
       }
     }
   ]

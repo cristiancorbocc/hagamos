@@ -1,12 +1,23 @@
 {
-  "fetchedAt": "2026-12-09T11:00:30.068Z",
+  "fetchedAt": "2026-12-09T11:14:28.963Z",
   "account": {
     "viewCount": "6983",
     "subscriberCount": "7",
     "hiddenSubscriberCount": false,
-    "videoCount": "37"
+    "videoCount": "38"
   },
   "videos": [
+    {
+      "id": "uZizkBUkCBA",
+      "title": "Bellas Artes o Prohibido No Tocar: 2 museos de Recoleta #Shorts",
+      "publishedAt": "2026-12-09T11:00:44Z",
+      "privacy": "public",
+      "viewCount": "0",
+      "likeCount": "0",
+      "dislikeCount": "0",
+      "favoriteCount": "0",
+      "commentCount": "0"
+    },
     {
       "id": "seL3P1lfeLY",
       "title": "Calor en Buenos Aires: 3 lugares para respirar #Shorts",
@@ -89,7 +100,7 @@
       "title": "El Teatro Colón por dentro: la sala y el Salón Dorado en Buenos Aires #Shorts",
       "publishedAt": "2026-12-08T15:31:37Z",
       "privacy": "public",
-      "viewCount": "104",
+      "viewCount": "106",
       "likeCount": "0",
       "dislikeCount": "0",
       "favoriteCount": "0",
@@ -212,17 +223,6 @@
       "privacy": "public",
       "viewCount": "296",
       "likeCount": "1",
-      "dislikeCount": "0",
-      "favoriteCount": "0",
-      "commentCount": "0"
-    },
-    {
-      "id": "IV20nzmzp5Q",
-      "title": "Las 5 pizzerías más buscadas en Google en Buenos Aires, 2026 #Shorts",
-      "publishedAt": "2026-12-06T15:31:11Z",
-      "privacy": "public",
-      "viewCount": "111",
-      "likeCount": "0",
       "dislikeCount": "0",
       "favoriteCount": "0",
       "commentCount": "0"
