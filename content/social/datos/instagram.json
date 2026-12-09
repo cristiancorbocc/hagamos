@@ -1,5 +1,5 @@
 {
-  "fetchedAt": "2026-12-09T11:14:25.295Z",
+  "fetchedAt": "2026-12-09T12:56:30.846Z",
   "account": {
     "id": "17841440453287173",
     "followers_count": 11,
@@ -16,8 +16,8 @@
       "permalink": "https://www.instagram.com/reel/DguazCLqRyq/",
       "timestamp": "2026-12-09T10:59:02+0000",
       "insights": {
-        "reach": 0,
-        "views": 0,
+        "reach": 15,
+        "views": 17,
         "saved": 0,
         "shares": 0,
         "total_interactions": 0
@@ -107,16 +107,16 @@
       "id": "18115023716334596",
       "caption": "Mirá por dentro uno de los teatros de ópera más importantes del mundo: el Teatro Colón, famoso por su acústica y su sala en herradura.\n\nÓpera, ballet y conciert",
       "comments_count": 0,
-      "like_count": 0,
+      "like_count": 1,
       "media_type": "VIDEO",
       "permalink": "https://www.instagram.com/reel/DgsVAvQBXfg/",
       "timestamp": "2026-12-08T15:30:01+0000",
       "insights": {
-        "reach": 39,
-        "views": 48,
+        "reach": 46,
+        "views": 57,
         "saved": 1,
         "shares": 0,
-        "total_interactions": 1
+        "total_interactions": 2
       }
     },
     {
@@ -144,8 +144,8 @@
       "permalink": "https://www.instagram.com/reel/Dgr3xzcCFq9/",
       "timestamp": "2026-12-08T11:14:32+0000",
       "insights": {
-        "reach": 80,
-        "views": 91,
+        "reach": 85,
+        "views": 92,
         "saved": 0,
         "shares": 0,
         "total_interactions": 0
