@@ -12,11 +12,32 @@
 // - si es una errata nuestra, se corrige el texto;
 // - si viene de la agenda importada (content/events.json), se suma a ERRATAS en src/events/importer.ts;
 // - si la palabra está bien escrita, se suma a .cspell/palabras.txt (español) o .cspell/words-en.txt (inglés).
+// Lo marcado translate="no" no se revisa: son nombres (los autores de /creditos-fotos son usuarios de Commons como
+// «muzyk» o «jeffreyw», y cada foto nueva de los robots suma otros; 09/12/2026).
+// cspell se busca hacia arriba (en un worktree de .claude/worktrees está en la carpeta principal). Si no está o no
+// corre, el control frena: antes daba "ok" sin revisar nada (09/12/2026).
 // Uso: npm run build && npm run ortografia
 import { spawnSync } from 'node:child_process';
-import { readFileSync, readdirSync } from 'node:fs';
-import { join } from 'node:path';
+import { existsSync, readFileSync, readdirSync } from 'node:fs';
+import { dirname, join } from 'node:path';
 import { visibleLines } from './check-idioma.mjs';
+
+/** cspell del node_modules más cercano, subiendo desde la carpeta actual. */
+function cspellBin() {
+  for (let d = process.cwd(); ; d = dirname(d)) {
+    const p = join(d, 'node_modules', 'cspell', 'bin.mjs');
+    if (existsSync(p)) return p;
+    if (dirname(d) === d) return null;
+  }
+}
+const CSPELL = cspellBin();
+if (!CSPELL) {
+  console.error('✗ ortografía: no encuentro cspell (node_modules/cspell). Corré npm ci.');
+  process.exit(1);
+}
+
+/** Nombres que no se revisan: elementos marcados translate="no" (autores de las fotos). */
+const NOMBRES = /<(a|span)\b[^>]*\btranslate="no"[^>]*>[\s\S]*?<\/\1>/g;
 
 const walk = (d) =>
   readdirSync(d, { withFileTypes: true }).flatMap((e) => (e.isDirectory() ? walk(join(d, e.name)) : e.name.endsWith('.html') ? [join(d, e.name)] : []));
@@ -38,7 +59,7 @@ for (const f of walk('dist')) {
   const lang = /<html[^>]*lang="en/.test(html) ? 'en' : 'es';
   pages[lang]++;
   const page = '/' + f.split(/[\\/]/).slice(1).join('/').replace(/(index)?\.html$/, '');
-  for (const raw of visibleLines(lang === 'en' ? englishOnly(html) : html)) {
+  for (const raw of visibleLines((lang === 'en' ? englishOnly(html) : html).replace(NOMBRES, ''))) {
     // Los hashtags de redes (#barriochino, #nunez) van pegados y sin tildes a propósito: no son errores.
     const line = raw.replace(/#[\p{L}\p{N}_]+/gu, '').trim();
     if (line && !where[lang].has(line)) where[lang].set(line, page);
@@ -48,12 +69,13 @@ for (const f of walk('dist')) {
 /** Palabras que cspell no conoce. El texto va por stdin: cspell ignora los archivos de fuera del proyecto. */
 function unknownWords(lang) {
   const config = lang === 'en' ? 'cspell.en.json' : 'cspell.json';
-  const run = spawnSync(process.execPath, ['node_modules/cspell/bin.mjs', '--no-progress', '--no-summary', '--words-only', '--unique', '-c', config, 'stdin'], {
+  const run = spawnSync(process.execPath, [CSPELL, '--no-progress', '--no-summary', '--words-only', '--unique', '-c', config, 'stdin'], {
     input: [...where[lang].keys()].join('\n'),
     encoding: 'utf8',
     maxBuffer: 64 * 1024 * 1024,
   });
-  if (run.status !== 0 && run.status !== 1) {
+  // cspell sale con 1 cuando encuentra palabras y las lista; un 1 sin ninguna palabra es que no corrió.
+  if ((run.status !== 0 && run.status !== 1) || (run.status === 1 && !run.stdout.trim())) {
     console.error(run.stderr || 'cspell no pudo correr');
     process.exit(1);
   }

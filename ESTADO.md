@@ -34,7 +34,8 @@ Horas de Buenos Aires (UTC−3).
 
 ## Cambios recientes (lo último arriba)
 
-- **09/12 — Fotos sin personas reconocibles** (CON-01; `DECISIONS.md`): bancos y 35 lugares; lo frena el test.
+- **09/12 — Fotos sin personas reconocibles** (CON-01; `DECISIONS.md`): bancos y 35 lugares; lo frena el test. El control
+  de ortografía ya no da "ok" sin revisar en los worktrees (no hallaba cspell) y no revisa los autores de `/creditos-fotos`.
 - **09/12 — Redes: guardado sin choques** (`scripts/social/guardar.mjs`): 4 intentos y choques resueltos solos (publicado nunca se pierde).
 - **09/12 — Fechas de fin de año** (SEO-01, `docs/SEO_GEO.md`): 24/12, 25/12, 31/12, 1/1 y Reyes indexables desde hoy,
   con 9, 9, 10, 8 y 29 planes confirmados para ese día; enlazadas desde portada, agenda y la del 8. Métrica: `content/seo/prioridades.md`.

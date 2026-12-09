@@ -510,7 +510,8 @@ function AllPlacesIndex() {
 /**
  * /creditos-fotos: autor y licencia de cada foto del sitio (el © chico de cada foto lleva acá). Vivía al pie de
  * /lugares y era dos tercios de su HTML (4.500 nodos que el celular dibujaba en cada visita): página propia desde el
- * 06/12/2026 (deuda §8, TBT).
+ * 06/12/2026 (deuda §8, TBT). Cada autor va con translate="no": es un nombre (muchas veces un usuario de Commons), no
+ * se traduce y el control de ortografía no lo revisa.
  */
 export function PhotoCreditsPage() {
   return (
@@ -529,7 +530,7 @@ export function PhotoCreditsPage() {
             if (!ph) return null;
             return (
               <li key={p.id}>
-                {p.name}: <a href={ph.page}>{ph.author}</a>,{' '}
+                {p.name}: <a href={ph.page} translate="no">{ph.author}</a>,{' '}
                 {ph.licenseUrl ? <a href={ph.licenseUrl}>{ph.license}</a> : ph.license}
               </li>
             );
@@ -540,7 +541,7 @@ export function PhotoCreditsPage() {
           {PLACES.flatMap((p) =>
             (PLACE_GALLERY[p.id] ?? []).map((ph, i) => (
               <li key={ph.src}>
-                {p.name} (foto {i + 2}): <a href={ph.page}>{ph.author}</a>,{' '}
+                {p.name} (foto {i + 2}): <a href={ph.page} translate="no">{ph.author}</a>,{' '}
                 {ph.licenseUrl ? <a href={ph.licenseUrl}>{ph.license}</a> : ph.license}
               </li>
             )),
@@ -553,7 +554,7 @@ export function PhotoCreditsPage() {
             if (!ph) return null;
             return (
               <li key={e.slug}>
-                {e.nombre}: <a href={ph.page}>{ph.author}</a>,{' '}
+                {e.nombre}: <a href={ph.page} translate="no">{ph.author}</a>,{' '}
                 {ph.licenseUrl ? <a href={ph.licenseUrl}>{ph.license}</a> : ph.license}
               </li>
             );
@@ -563,7 +564,7 @@ export function PhotoCreditsPage() {
         <ul>
           {Object.entries(POOL_CREDITS).map(([id, ph]) => (
             <li key={ph.file}>
-              {poolLabel(id)}: <a href={ph.page}>{ph.author}</a>,{' '}
+              {poolLabel(id)}: <a href={ph.page} translate="no">{ph.author}</a>,{' '}
               {ph.licenseUrl ? <a href={ph.licenseUrl}>{ph.license}</a> : ph.license}
             </li>
           ))}
