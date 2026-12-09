@@ -1,10 +1,19 @@
 {
-  "fetchedAt": "2026-12-09T20:43:42.653Z",
+  "fetchedAt": "2026-12-09T21:30:39.199Z",
   "account": {
     "followers": 1,
     "likes": 1
   },
   "posts": [
+    {
+      "id": "1483709388158492_122107839897566504",
+      "createdAt": "2026-12-09T21:30:08+0000",
+      "url": "https://www.facebook.com/reel/1476602170609295/",
+      "text": "Cinco barras para salir del laburo, lejos del bar de siempre.\n\nAcuario Bar (Retiro), Uptown & The Bronx (Palermo), Victor Audio Bar (Palermo), La Fuerza (Chacar",
+      "reactions": 0,
+      "comments": 0,
+      "shares": 0
+    },
     {
       "id": "1483709388158492_122107824927566504",
       "createdAt": "2026-12-09T20:30:39+0000",
@@ -172,15 +181,6 @@
       "createdAt": "2026-12-07T11:09:45+0000",
       "url": "https://www.facebook.com/reel/1858982095248004/",
       "text": "Lunes largo con chicos en Buenos Aires: 3 planes (y el martes también es feriado).\n\n🦖 Museo de Ciencias Naturales, Caballito\n🌳 Parque Centenario, enfrente\n🚀 ",
-      "reactions": 0,
-      "comments": 0,
-      "shares": 0
-    },
-    {
-      "id": "1483709388158492_122104940271566504",
-      "createdAt": "2026-12-07T01:02:45+0000",
-      "url": "https://www.facebook.com/reel/4862590154017444/",
-      "text": "¿Domingo a la noche y te quedan dos días libres? Finde XL: el lunes 7 no se labura y el martes 8 es feriado.\n\nHoy: Las Cuartetas, pizza al molde sobre Corriente",
       "reactions": 0,
       "comments": 0,
       "shares": 0
