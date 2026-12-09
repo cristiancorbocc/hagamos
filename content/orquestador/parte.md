@@ -18,7 +18,7 @@
 |---|---|---|---|---|
 | 🟢 | Robot de agenda + Quality Gate (03:30) | Contenido | al día | guardian-sitio (workflow agenda-diaria.yml) |
 | 🟢 | Curador de la agenda (01:00) | Contenido | al día | curador-agenda |
-| 🔴 | Curador de Escapadas (01:00) | Contenido | sin correr hace 35 h | curador-escapadas |
+| 🟢 | Curador de Escapadas (01:00) | Contenido | al día | curador-escapadas |
 | 🟢 | Mejora diaria (09:00) | Producto | al día | rutina mejora diaria (/mejora-diaria) |
 | 🟢 | Robot guardián (06:00) | Salud del sitio | al día | guardian-sitio (workflow guardian.yml) |
 | 🟢 | Agente guardián (06:30) | Salud del sitio | al día | guardian-sitio |
@@ -32,7 +32,7 @@
 
 ## Sitio en producción
 
-- 🟢 www.chehagamos.com responde (6 páginas clave, la más lenta 414 ms)
+- 🟢 www.chehagamos.com responde (6 páginas clave, la más lenta 466 ms)
 - 🟢 Recorrido del robot guardián: 893 páginas sin problemas
 - 🟡 Cobertura de la agenda: 263 planes vigentes · por debajo del mínimo: total 263/300, Fiesta 11/15, Feria 0/10, Gastronomía 2/10, stand-up 4/10 · fuentes abiertas sin leer: Palacio Libertad (desde 2026-12-08, 1 d), Complejo Teatral de Buenos Aires (desde 2026-12-08, 1 d); ver el resumen de agenda-diaria.yml
 
