@@ -1,12 +1,28 @@
 {
-  "fetchedAt": "2026-12-09T20:29:24.388Z",
+  "fetchedAt": "2026-12-09T20:43:39.848Z",
   "account": {
     "id": "17841440453287173",
     "followers_count": 11,
     "follows_count": 2,
-    "media_count": 48
+    "media_count": 49
   },
   "media": [
+    {
+      "id": "18456196903122423",
+      "caption": "Barrio Chino sin la marea del finde, en tres pasos.\n\n1. Andá un día hábil: sábado y domingo se llena y no se camina.\n2. Bajá a las Barrancas de Belgrano, a metr",
+      "comments_count": 0,
+      "like_count": 0,
+      "media_type": "CAROUSEL_ALBUM",
+      "permalink": "https://www.instagram.com/p/DgvcLQwE6jN/",
+      "timestamp": "2026-12-09T20:30:04+0000",
+      "insights": {
+        "reach": 0,
+        "views": 2,
+        "saved": 0,
+        "shares": 0,
+        "total_interactions": 0
+      }
+    },
     {
       "id": "18151230199575279",
       "caption": "Chacarita, más allá del cementerio: cinco paradas para armar una tarde sin terminar en la cuadra equivocada.\n\nCementerio de la Chacarita: el más grande de la ci",
@@ -17,7 +33,7 @@
       "timestamp": "2026-12-09T18:29:51+0000",
       "insights": {
         "reach": 1,
-        "views": 2,
+        "views": 3,
         "saved": 0,
         "shares": 0,
         "total_interactions": 0
@@ -27,16 +43,16 @@
       "id": "18230811289339472",
       "caption": "Junto al Rosedal, un museo de arte argentino. Sobre Libertador, uno de platería criolla.\n\nA) Museo Sívori: arte argentino con colección propia y muestras que ca",
       "comments_count": 0,
-      "like_count": 0,
+      "like_count": 1,
       "media_type": "VIDEO",
       "permalink": "https://www.instagram.com/reel/Dgu6_1kgG5_/",
       "timestamp": "2026-12-09T15:40:37+0000",
       "insights": {
-        "reach": 26,
-        "views": 31,
+        "reach": 27,
+        "views": 39,
         "saved": 0,
         "shares": 0,
-        "total_interactions": 0
+        "total_interactions": 1
       }
     },
     {
@@ -48,7 +64,7 @@
       "permalink": "https://www.instagram.com/reel/DgusCDAu9l2/",
       "timestamp": "2026-12-09T13:29:39+0000",
       "insights": {
-        "reach": 64,
+        "reach": 65,
         "views": 73,
         "saved": 0,
         "shares": 0,
@@ -309,22 +325,6 @@
         "saved": 0,
         "shares": 0,
         "total_interactions": 1
-      }
-    },
-    {
-      "id": "18122870539790250",
-      "caption": "POV: el próximo finde te escapás de la Ciudad sin irte lejos.\n\n🚤 Tigre y el Delta: ríos e islas, a una hora en tren desde Retiro\n🌅 Laguna de Chascomús: costan",
-      "comments_count": 0,
-      "like_count": 4,
-      "media_type": "VIDEO",
-      "permalink": "https://www.instagram.com/reel/Dgn08NaB8ZN/",
-      "timestamp": "2026-12-06T21:32:52+0000",
-      "insights": {
-        "reach": 125,
-        "views": 144,
-        "saved": 0,
-        "shares": 0,
-        "total_interactions": 4
       }
     }
   ]
