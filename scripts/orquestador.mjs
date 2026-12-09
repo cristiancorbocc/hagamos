@@ -8,7 +8,7 @@
 import { execFileSync } from 'node:child_process';
 import { existsSync, mkdirSync, readFileSync, readdirSync, writeFileSync } from 'node:fs';
 import {
-  AMARILLO, ROJO, SENALES, VERDE, armarParte, evaluarGuardian, evaluarSenal, evaluarTurnos, fechaBitacora, kpis, pedidosAlDueno,
+  AMARILLO, ROJO, SENALES, VERDE, armarParte, evaluarAgenda, evaluarGuardian, evaluarSenal, evaluarTurnos, fechaBitacora, kpis, pedidosAlDueno,
 } from './lib/orquestador.mjs';
 import { faltantes, reservasFeriados, MIN_RESERVAS_FERIADO } from './social/cobertura.mjs';
 import { SLOT_STEM, slotsFor } from './social/validate.mjs';
@@ -120,6 +120,14 @@ if (!SIN_RED) {
     : { estado: lenta > 3000 ? AMARILLO : VERDE, nota: `www.chehagamos.com responde (${rutas.length} páginas clave, la más lenta ${lenta} ms)` };
 }
 const guardian = evaluarGuardian(leerJson('content/guardian/latest.json'));
+const agenda = evaluarAgenda(
+  ['content/events.json', 'content/curated-events.json'].flatMap((f) => {
+    const j = leerJson(f);
+    return Array.isArray(j) ? j : (j?.events ?? []);
+  }),
+  hoy,
+  existsSync('content/agenda/bitacora.md') ? leerTexto('content/agenda/bitacora.md') : '',
+);
 
 // 4) Números: latest.json contra el de hace 7 días (o el más cercano anterior)
 const latest = leerJson('content/analytics/latest.json');
@@ -140,13 +148,13 @@ const pedidos = pedidosAlDueno(
   ),
 );
 
-const { general, md } = armarParte({ fecha: hoy, hora, senales, turnos, cobertura, feriados, guardian, kpi, produccion, pedidos, avisos });
+const { general, md } = armarParte({ fecha: hoy, hora, senales, turnos, cobertura, feriados, guardian, kpi, produccion, pedidos, avisos, agenda });
 mkdirSync('content/orquestador', { recursive: true });
 writeFileSync('content/orquestador/parte.md', md);
 writeFileSync(
   'content/orquestador/parte.json',
-  `${JSON.stringify({ generadoEn: new Date(now).toISOString(), fecha: hoy, hora, general, senales, turnos, cobertura, feriados, guardian, produccion, kpi, pedidos, avisos }, null, 2)}\n`,
+  `${JSON.stringify({ generadoEn: new Date(now).toISOString(), fecha: hoy, hora, general, senales, turnos, cobertura, feriados, guardian, produccion, kpi, agenda, pedidos, avisos }, null, 2)}\n`,
 );
-const rojos = senales.filter((s) => s.estado === ROJO).length + [turnos, cobertura, guardian, kpi, produccion].filter((x) => x.estado === ROJO).length;
+const rojos = senales.filter((s) => s.estado === ROJO).length + [turnos, cobertura, guardian, kpi, produccion, agenda].filter((x) => x.estado === ROJO).length;
 console.log(`Parte ${hoy} ${hora}: ${general} (${rojos} en rojo) → content/orquestador/parte.md`);
 if (rojos && process.argv.includes('--estricto')) process.exit(1);

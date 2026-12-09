@@ -190,6 +190,24 @@ export function evaluarGuardian(g) {
 }
 
 /**
+ * Cobertura de la agenda (dueño, 08/12/2026: "no me siento cómodo viendo actividades que no están en nuestra guía").
+ * Mínimos de planes vigentes por rubro, y que el curador haya barrido las boleterías (Fever, Ticketek…) en su última corrida.
+ */
+export const MINIMOS_AGENDA = { total: 300, Fiesta: 15, Feria: 10, 'Gastronomía': 10, 'stand-up': 10 };
+export function evaluarAgenda(eventos, hoy, bitacora = '') {
+  const vig = eventos.filter((e) => String(e.end ?? e.start ?? '').slice(0, 10) >= hoy);
+  const cuenta = { total: vig.length, 'stand-up': vig.filter((e) => /stand.?up/i.test(`${e.title ?? ''} ${e.description ?? ''}`)).length };
+  for (const e of vig) cuenta[e.category] = (cuenta[e.category] ?? 0) + 1;
+  const flojos = Object.entries(MINIMOS_AGENDA).filter(([k, min]) => (cuenta[k] ?? 0) < min).map(([k, min]) => `${k} ${cuenta[k] ?? 0}/${min}`);
+  const ultima = ultimaEntrada(bitacora);
+  const barrio = Boolean(ultima?.lineas?.some((l) => /boleter[ií]ass*:/i.test(l)));
+  const partes = [`${cuenta.total} planes vigentes`];
+  if (flojos.length) partes.push(`por debajo del mínimo: ${flojos.join(', ')}`);
+  if (!barrio) partes.push('la última corrida del curador no barrió las boleterías (Fever, Ticketek, AllAccess…)');
+  return { estado: flojos.length || !barrio ? AMARILLO : VERDE, nota: partes.join(' · '), cuenta };
+}
+
+/**
  * Líneas "👤" de la entrada más reciente de cada bitácora: lo que hoy necesita al dueño.
  * Las entradas viejas ya las vio el parte de su día; las explicaciones de la convención (con comillas) no cuentan.
  */
@@ -202,8 +220,8 @@ export function pedidosAlDueno(textos) {
 }
 
 /** Arma content/orquestador/parte.md. */
-export function armarParte({ fecha, hora, senales, turnos, cobertura, feriados, guardian, kpi, produccion, pedidos, avisos = [] }) {
-  const general = peor(...senales.map((s) => s.estado), turnos.estado, cobertura.estado, guardian.estado, kpi.estado, produccion.estado);
+export function armarParte({ fecha, hora, senales, turnos, cobertura, feriados, guardian, kpi, produccion, pedidos, avisos = [], agenda = null }) {
+  const general = peor(...senales.map((s) => s.estado), turnos.estado, cobertura.estado, guardian.estado, kpi.estado, produccion.estado, agenda?.estado ?? VERDE);
   const L = [
     `# Parte del orquestador · ${fecha} ${hora} (Buenos Aires)`,
     '',
@@ -229,6 +247,7 @@ export function armarParte({ fecha, hora, senales, turnos, cobertura, feriados, 
     '',
     `- ${produccion.estado} ${produccion.nota}`,
     `- ${guardian.estado} Recorrido del robot guardián: ${guardian.nota}`,
+    ...(agenda ? [`- ${agenda.estado} Cobertura de la agenda: ${agenda.nota}`] : []),
     '',
     '## Números (medición)',
     '',

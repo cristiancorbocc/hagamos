@@ -33,6 +33,8 @@ Horas de Buenos Aires (UTC−3).
 
 ## Cambios recientes (lo último arriba)
 
+- **08/12 noche — Fever y boleterías:** el curador barre en cada corrida Fever, Ticketek, AllAccess, Tuentrada, Plateanet, Movistar Arena, Luna Park y Paseo La Plaza y carga lo que falte. Corrida de puesta al día lanzada el 08/12. El parte del orquestador suma "Cobertura de la agenda" (hoy 241 planes; flojos: fiestas 9, ferias 1, gastronomía 3, stand-up 2).
+
 - 08/12 (dueño: "el mini mapa… que sea real, no una referencia"): el mini-mapa de placas y videos es **el mapa real**
   de OpenStreetMap (calles, parques, cementerios, agua, vías; "© OpenStreetMap", ODbL) con alfiler o recorrido
   numerado. `scripts/social/mapa-real.mjs --cola` baja y guarda la geometría en `content/social/mapas/` (~25 KB por

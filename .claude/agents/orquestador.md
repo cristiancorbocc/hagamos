@@ -25,7 +25,7 @@ quedó bien y empujás la mejora**. Si un responsable falla dos veces o no exist
 
 | Área | Responsable (`subagent_type` o rutina) | Lo que le exigís |
 |---|---|---|
-| Agenda | `curador-agenda` + robot `agenda-diaria.yml` (03:30) | Agenda viva todos los días, todos los barrios, nada vencido, bitácora al día |
+| Agenda | `curador-agenda` + robot `agenda-diaria.yml` (03:30) | Agenda viva todos los días, todos los barrios, nada vencido, bitácora al día. **Nada que vendan Fever o las boleterías sin estar en la guía** (dueño, 08/12): si el parte marca "Cobertura de la agenda" en amarillo, despachá al curador con los rubros flojos y las boleterías que faltan |
 | Escapadas | `curador-escapadas` | 1 a 3 nuevas verificadas por día, bitácora al día |
 | Lugares, blog y lo nuevo | rutina mejora diaria (`/mejora-diaria`) | 10 revisiones rotativas, lugares nuevos con ficha completa, guías best-in-class |
 | Salud y seguridad | `guardian-sitio` + robot `guardian.yml` (06:00) | Cero links/imágenes rotas, cero "app", títulos enteros, seguridad |

@@ -2,7 +2,7 @@ import { describe, expect, it } from 'vitest';
 // @ts-expect-error módulo JS de scripts sin tipos
 import { agruparFuentes, fuenteDe } from '../../scripts/lib/fuentes-trafico.mjs';
 // @ts-expect-error módulo JS de scripts sin tipos
-import { AMARILLO, ROJO, SENALES, VERDE, armarParte, evaluarGuardian, evaluarSenal, evaluarTurnos, fechaBitacora, kpis, pedidosAlDueno } from '../../scripts/lib/orquestador.mjs';
+import { AMARILLO, ROJO, SENALES, VERDE, armarParte, evaluarAgenda, evaluarGuardian, evaluarSenal, evaluarTurnos, fechaBitacora, kpis, pedidosAlDueno } from '../../scripts/lib/orquestador.mjs';
 
 describe('fuentes de tráfico', () => {
   it('separa Google, Bing, IAs, redes y directo', () => {
@@ -139,5 +139,26 @@ describe('parte del orquestador', () => {
     expect(general).toBe(ROJO);
     expect(md).toContain('sin correr hace 102 h');
     expect(md).toContain('Para charlar con el dueño');
+  });
+});
+
+describe('cobertura de la agenda', () => {
+  const hoy = '2026-12-08';
+  const ev = (category: string, n: number, extra = {}) =>
+    Array.from({ length: n }, (_, i) => ({ id: `${category}-${i}`, category, start: hoy, end: '2026-12-31', title: 'x', ...extra }));
+  const llena = [...ev('Música', 260), ...ev('Fiesta', 15), ...ev('Feria', 10), ...ev('Gastronomía', 10), ...ev('Otros', 10, { title: 'Stand-up de la semana' })];
+  const conBarrido = '## 2026-12-08 — nube\n- boleterías: Fever 12 vistas, 3 faltaban, 3 sumadas\n';
+
+  it('verde con mínimos cumplidos y boleterías barridas; no cuenta lo terminado', () => {
+    const a = evaluarAgenda([...llena, ...ev('Fiesta', 5, { end: '2026-12-01' })], hoy, conBarrido);
+    expect(a.estado).toBe(VERDE);
+    expect(a.cuenta.Fiesta).toBe(15);
+  });
+
+  it('amarillo si falta un rubro o si la última corrida no barrió boleterías', () => {
+    expect(evaluarAgenda(llena.filter((e) => e.category !== 'Feria'), hoy, conBarrido).nota).toContain('Feria 0/10');
+    const sinBarrido = evaluarAgenda(llena, hoy, '## 2026-12-08 — nube\n- Sumadas: 7\n');
+    expect(sinBarrido.estado).toBe(AMARILLO);
+    expect(sinBarrido.nota).toContain('boleterías');
   });
 });

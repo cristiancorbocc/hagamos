@@ -1,5 +1,15 @@
 # DECISIONS — MVP local HAGAMOS (2026-11-10)
 
+## Fever y boleterías en la curaduría diaria (08/12/2026, dueño)
+
+- Dueño: "siento que nos faltan fuentes… no me siento cómodo viendo que hay actividades que no están en nuestra guía".
+- Fever, Ticketek, AllAccess, Tuentrada, Plateanet, Movistar Arena, Luna Park y Paseo La Plaza entran como fuentes semilla
+  (`content/fuentes-curaduria.json`, categoría `boleterias`) con **barrido entero en cada corrida** del curador; cada función
+  se verifica en su ficha de venta, con palabras propias y sin precios. Sus robots.txt lo permiten (revisado 08/12).
+  Passline sigue afuera (bloquea `/ticket*`). El importador automático no las lee: eso sigue esperando un acuerdo.
+- El parte del orquestador marca "Cobertura de la agenda": mínimos de 300 planes vigentes, 15 fiestas, 10 ferias,
+  10 de gastronomía y 10 de stand-up, y que la última corrida del curador haya barrido las boleterías.
+
 ## Mini-mapa real en redes (08/12/2026, dueño)
 
 - Dueño: "El mini mapa que usas para el contenido en las redes sociales que sea real, no una referencia".
