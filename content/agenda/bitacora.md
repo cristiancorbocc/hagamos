@@ -1,5 +1,13 @@
 # Bitácora del curador de la agenda
 
+<!-- repetidos: lo escribe el robot de la agenda (scripts/import-events.ts) -->
+## Planes repetidos: se ve una sola copia (robot de la agenda)
+
+Si un plan está dos veces, el sitio muestra una sola copia: la que dura más. La otra no se borra: sigue en los datos y vuelve sola si la que se ve termina o sale (dueño, 09/12/2026). El robot de las 03:30 reescribe este bloque cuando cambia la lista; no hace falta tocarlo.
+
+Desde el 09/12/2026 no hay planes repetidos.
+<!-- /repetidos -->
+
 
 ## 2026-12-04 — rutina diaria (nube)
 - **Sumadas: 22** (re-verificadas: 0, no había ninguna con 10 días o más; sacadas: 1, Club Artístico Libertad del 03/12, ya terminada). Todas abiertas con WebFetch en su ficha oficial el 04/12, sin precios. Total vigente en la agenda investigada: 145.
@@ -125,3 +133,9 @@ Lo más nuevo arriba. Cada entrada: cuántas actividades se sumaron, re-verifica
 - **Cuota 40/40/20:** 1/4/0 aprox. Barrios: Palermo 3, Recoleta 1, La Paternal 1. Gratis: 1.
 - **Hueco más grande:** Feria (0). **Idea:** que el curador pueda leer buenosaires.gob.ar/ba-market, /gcaba_historico/feria-festiva y Navidad en los barrios con Firecrawl: son la fuente oficial de ferias de plaza y hoy dan 403 a WebFetch.
 - 👤 Para el dueño: habilitar Firecrawl o la red del entorno para buenosaires.gob.ar y para palaciolibertad.gob.ar y complejoteatral.gob.ar.
+
+## 2026-12-09 — re-verificación de Viva Frida y Mafalda Inmersiva (sesión local)
+- **Re-verificadas: 2** (sumadas: 0, sacadas: 0). El Quality Gate las había borrado el 08/12 como "duplicadas" de dos copias semanales de Turismo BA; el orquestador las volvió a cargar hoy con ids nuevos. Desde hoy un repetido ya no se borra: el sitio muestra la copia que dura más y la lista va al bloque de arriba.
+- **Viva Frida en el MALBA** (`cur-viva-frida-malba-2026`): abierta en malba.org.ar/evento/viva-frida el 09/12. Del 20/09/2026 al 15/03/2027; jueves a lunes de 12 a 20 h, miércoles de 11 a 20 h, **martes cerrado** (la ficha la daba abierta todos los días); visitas guiadas miércoles, viernes y sábados a las 17 h. Con entrada paga según la agenda de la Ciudad.
+- **Mafalda Inmersiva** (`cur-mafalda-inmersiva-centro-cultural-recoleta-2026`): abierta en linda.buenosaires.gob.ar/eventos/mafalda-inmersiva el 09/12. Hasta el 28/02/2027, lunes cerrado, horarios sin cambios. La realidad virtual de la sala 14 es opcional y con ticket aparte (la descripción decía que era parte del recorrido). Con entrada paga.
+- **Ojo:** ninguna de las dos figura abierta el 24, 25 y 31/12 ni el 1/1 en la agenda de la Ciudad; quedó escrito en el horario con "confirmá en la fuente".
