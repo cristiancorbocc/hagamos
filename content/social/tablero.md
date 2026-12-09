@@ -1,10 +1,10 @@
 # Tablero de redes
 
-Lo arma el robot en cada turno (scripts/social/tablero.mjs); datos del 2026-12-09 21:28 UTC. Tasa = (likes + comentarios + guardados + compartidos) / alcance en Instagram, y (likes + comentarios + compartidos) / vistas en TikTok. TikTok aparece cuando el dueño ya publicó desde la bandeja.
+Lo arma el robot en cada turno (scripts/social/tablero.mjs); datos del 2026-12-09 21:44 UTC. Tasa = (likes + comentarios + guardados + compartidos) / alcance en Instagram, y (likes + comentarios + compartidos) / vistas en TikTok. TikTok aparece cuando el dueño ya publicó desde la bandeja.
 
 | Publicación | Gancho | Cambio probado | IG alcance | IG guard. / comp. / coment. | IG tasa | TT vistas | TT likes / comp. / coment. | TT tasa |
 |---|---|---|---|---|---|---|---|---|
-| 2026-12-09 18:30 | Para salir del laburo: cinco barras que no son las de siempre | Mismo after office del domingo 06/12 (borrado por caer en víspera de finde XL), movido al miércoles 09/12 a las 18:30 como mapa táctico. | – | – | – | – | – | – |
+| 2026-12-09 18:30 | Para salir del laburo: cinco barras que no son las de siempre | Mismo after office del domingo 06/12 (borrado por caer en víspera de finde XL), movido al miércoles 09/12 a las 18:30 como mapa táctico. | 0 | 0 / 0 / 0 | – | – | – | – |
 | 2026-12-09 17:30 | Barrio Chino sin la marea del finde | Primer "Cómo Hacerlo Bien": Barrio Chino entre semana, Barrancas y Larreta, en placas, a las 17:30 de un día hábil. | 3 | 0 / 0 / 0 | 0.0 % | – | – | – |
 | 2026-12-09 15:30 | Chacarita: no termines en la cuadra equivocada | Mapa de Chacarita con portada de pérdida (no termines en la cuadra equivocada) y cierre "guardalo", a las 15:30 | 3 | 0 / 0 / 0 | 0.0 % | – | – | – |
 | 2026-12-09 12:30 | ¿Sívori o Arte Popular? | Duelo Sívori contra Arte Popular con gancho de curiosidad en vez de contraste, a las 12:30 | – | – | – | – | – | – |
@@ -26,7 +26,7 @@ Lo arma el robot en cada turno (scripts/social/tablero.mjs); datos del 2026-12-0
 | 2026-12-07 12:30 | Oeste porteño: 4 paseos para hoy | Tema nuevo: paseos del oeste porteño (Flores, Versalles, Devoto) en carrusel de TikTok con un dato útil por placa, a las 12:30 | 101 | 0 / 0 / 0 | 1.0 % | 200 | 2 / 0 / 0 | 1.0 % |
 | 2026-12-07 10:30 | Lunes largo en el centro: 3 clásicos | Paseo de 3 clásicos del centro con el dato de hoy (Navidad en la Avenida de Mayo), a las 10:30 | 102 | 0 / 0 / 0 | 2.0 % | – | – | – |
 | 2026-12-07 08:00 | Lunes largo con chicos: 3 planes | Tema nuevo (planes con chicos) con un dato para elegir en cada placa y cierre que pide mandarlo al grupo de la familia, a las 08:00 (06/12 noche: rehecho con el motor de contexto calendario: solo lugares que abren el lunes 7 no laborable; sin Ecoparque, Prohibido No Tocar ni Temaikèn, sin apertura confirmada) | 62 | 0 / 0 / 0 | 0.0 % | 38 | 0 / 0 / 0 | 0.0 % |
-| 2026-12-06 22:00 | Salí sin ir a un bar: 4 planes para la semana | Tema nuevo (salir sin ir a un bar) con dato para elegir en cada placa y cierre que pide guardar para la semana, a las 22:00 | 123 | 0 / 0 / 0 | 0.8 % | 306 | 1 / 1 / 0 | 0.7 % |
+| 2026-12-06 22:00 | Salí sin ir a un bar: 4 planes para la semana | Tema nuevo (salir sin ir a un bar) con dato para elegir en cada placa y cierre que pide guardar para la semana, a las 22:00 | – | – | – | 306 | 1 / 1 / 0 | 0.7 % |
 | 2026-12-06 21:45 | ¿Domingo a la noche y te quedan dos días libres? | Reemplazo del after office borrado: ángulo del motor de contexto calendario, plan de hoy a la noche y paseo libre para el lunes no laborable. | 93 | 0 / 0 / 0 | 0.0 % | – | – | – |
 | 2026-12-06 20:30 | 5 bares para el after office del lunes (borrada) | Tema after office (bares para después del laburo) publicado el domingo a la noche, con las paradas como puerta que se abre, a las 20:30 | – | – | – | – | – | – |
 | 2026-12-06 18:30 | POV: el próximo finde te escapás de la Ciudad sin irte lejos | Formato POV con tema escapadas (cerca de la Ciudad) y cierre que pide mandarlo a con quién vas, a las 18:30 | – | – | – | – | – | – |

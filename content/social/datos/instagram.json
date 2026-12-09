@@ -1,12 +1,28 @@
 {
-  "fetchedAt": "2026-12-09T21:28:55.337Z",
+  "fetchedAt": "2026-12-09T21:44:01.674Z",
   "account": {
     "id": "17841440453287173",
     "followers_count": 11,
     "follows_count": 2,
-    "media_count": 49
+    "media_count": 50
   },
   "media": [
+    {
+      "id": "18644804473029640",
+      "caption": "Cinco barras para salir del laburo, lejos del bar de siempre.\n\nAcuario Bar (Retiro): vinos argentinos, aperitivos y highballs en el Edificio Bonet.\nUptown & The",
+      "comments_count": 0,
+      "like_count": 0,
+      "media_type": "CAROUSEL_ALBUM",
+      "permalink": "https://www.instagram.com/p/Dgvi_63HFjn/",
+      "timestamp": "2026-12-09T21:29:30+0000",
+      "insights": {
+        "reach": 0,
+        "views": 2,
+        "saved": 0,
+        "shares": 0,
+        "total_interactions": 0
+      }
+    },
     {
       "id": "18456196903122423",
       "caption": "Barrio Chino sin la marea del finde, en tres pasos.\n\n1. Andá un día hábil: sábado y domingo se llena y no se camina.\n2. Bajá a las Barrancas de Belgrano, a metr",
@@ -48,8 +64,8 @@
       "permalink": "https://www.instagram.com/reel/Dgu6_1kgG5_/",
       "timestamp": "2026-12-09T15:40:37+0000",
       "insights": {
-        "reach": 44,
-        "views": 55,
+        "reach": 49,
+        "views": 64,
         "saved": 0,
         "shares": 0,
         "total_interactions": 1
@@ -65,7 +81,7 @@
       "timestamp": "2026-12-09T13:29:39+0000",
       "insights": {
         "reach": 65,
-        "views": 73,
+        "views": 74,
         "saved": 0,
         "shares": 0,
         "total_interactions": 1
@@ -309,22 +325,6 @@
         "saved": 0,
         "shares": 0,
         "total_interactions": 0
-      }
-    },
-    {
-      "id": "17905164960608899",
-      "caption": "Salí sin ir a un bar: 4 planes de Buenos Aires para esta semana.\n\n💃 Peña de la Casa de la Cultura, Monserrat: folklore gratis, con clase de pasos y música en v",
-      "comments_count": 0,
-      "like_count": 1,
-      "media_type": "VIDEO",
-      "permalink": "https://www.instagram.com/reel/DgoMmE_pdfy/",
-      "timestamp": "2026-12-07T00:59:32+0000",
-      "insights": {
-        "reach": 123,
-        "views": 134,
-        "saved": 0,
-        "shares": 0,
-        "total_interactions": 1
       }
     }
   ]
