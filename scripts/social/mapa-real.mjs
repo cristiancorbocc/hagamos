@@ -20,6 +20,13 @@ const COS = Math.cos((-34.6 * Math.PI) / 180);
 /** Medio lado del mapa de un lugar, en grados de latitud (≈450 m para cada lado). */
 export const RADIO_LUGAR = 0.004;
 export const ATRIBUCION = '© OpenStreetMap';
+/**
+ * Lugares enormes donde el zoom de siempre deja el cuadro tapado por el propio lugar (dueño, 08/12/2026: "aleja un
+ * poco el zoom"): medio lado del recuadro en grados, en lugar de RADIO_LUGAR.
+ */
+export const ZOOM_LUGAR = { 'cementerio-chacarita': 0.009 };
+/** Recuadro del mapa de una placa: el lugar al centro, con el zoom propio si es un lugar muy grande. */
+export const recuadroLugar = (id) => recuadro([coordsLugar(id)], { minimo: ZOOM_LUGAR[id] ?? RADIO_LUGAR });
 
 /** Ancho del trazo de cada tipo de calle (en px para un mapa de 300 px; se escala con el tamaño). */
 const TRAZO = { motorway: 7, trunk: 7, primary: 5.5, secondary: 4.5, tertiary: 3.5, residential: 2, living_street: 1.6, pedestrian: 2.2, unclassified: 1.8 };
@@ -166,7 +173,7 @@ export function mapaSvg(datos, lado, { ink, accent, fondo, puntos = [], actual =
 export function mapaRealSvg(lugar, lado, colores) {
   const c = coordsLugar(lugar);
   if (!c) return null;
-  const s = mapaSvg(leerMapa(recuadro([c])), lado, { ...colores, puntos: [c] });
+  const s = mapaSvg(leerMapa(recuadroLugar(lugar)), lado, { ...colores, puntos: [c] });
   return s ? Buffer.from(s) : null;
 }
 
@@ -180,7 +187,7 @@ export function mapaDeParadas(paradas) {
 /** Recuadros que necesita una pieza de la cola: uno por lugar con mapa en las placas y uno para el video. */
 export function recuadrosDe(post) {
   const out = [];
-  for (const s of post?.slides ?? []) if (s.grafico && s.lugar && coordsLugar(s.lugar)) out.push(recuadro([coordsLugar(s.lugar)]));
+  for (const s of post?.slides ?? []) if (s.grafico && s.lugar && coordsLugar(s.lugar)) out.push(recuadroLugar(s.lugar));
   const pts = (post?.remotion?.paradas ?? []).map((p) => p.coords ?? (p.lugar ? coordsLugar(p.lugar) : null)).filter(Boolean);
   if (pts.length) out.push(recuadro(pts));
   return out;
@@ -193,7 +200,7 @@ async function cli() {
     const hoy = new Date(Date.now() - 3 * 3600e3).toISOString().slice(0, 10);
     const dir = 'content/social/cola';
     for (const f of readdirSync(dir).filter((x) => /^\d{4}-\d{2}-\d{2}(-\d)?\.json$/.test(x) && x.slice(0, 10) >= hoy)) recuadros.push(...recuadrosDe(JSON.parse(readFileSync(`${dir}/${f}`, 'utf8'))));
-  } else if (arg && coordsLugar(arg)) recuadros = [recuadro([coordsLugar(arg)])];
+  } else if (arg && coordsLugar(arg)) recuadros = [recuadroLugar(arg)];
   else throw new Error('Uso: node scripts/social/mapa-real.mjs --cola | <lugar>');
   const unicos = [...new Map(recuadros.filter((b) => b[2] - b[0] <= LADO_MAXIMO).map((b) => [claveDe(b), b])).values()];
   // --tope <segundos> (por defecto 240): en el robot no puede comerse el tiempo de los videos; lo que falta, la próxima.
