@@ -541,7 +541,7 @@
  {
   "id": "kartodromo-villa-riachuelo",
   "name": "Kartódromo de Villa Riachuelo",
-  "file": "Go-kart on a race track (Unsplash).jpg"
+  "file": "Kart Racing 1.jpg"
  },
  {
   "id": "laser-games",
@@ -585,7 +585,7 @@
  {
   "id": "thelonious",
   "name": "Thelonious Club",
-  "file": "Colorful jazz concert (Unsplash).jpg"
+  "file": "Kontrabasi.jpg"
  },
  {
   "id": "borges-1975",
@@ -740,7 +740,7 @@
   "file": "MAMBA, San Telmo.jpg",
   "extra": [
    {
-    "file": "Museo de Arte Moderno de Buenos Aires.jpg"
+    "file": "Nueva sala mamba.jpg"
    },
    {
     "file": "Ampliación MAMBA 2018 (03).jpg"
@@ -1015,7 +1015,8 @@
   "file": "Beatsteaks in Buenos Aires - La Trastienda.jpg",
   "extra": [
    {
-    "file": "Taura en vivo en La Trastienda.jpg"
+    "file": "La Trastienda Club emptying out.jpg",
+    "position": "top"
    }
   ]
  },
@@ -1082,7 +1083,7 @@
     "file": "Bar Viejo Almacén.jpg"
    },
    {
-    "file": "SpectacleAlmacén 02.jpg"
+    "file": "CABA - San Telmo - El Viejo Almacen.jpg"
    }
   ]
  },
@@ -1176,7 +1177,7 @@
  },
  {
   "id": "cuervo-cafe",
-  "file": "Coffee and Friends (Unsplash).jpg",
+  "file": "Manual drip (pour-over) coffee.jpg",
   "ilustrativa": true
  },
  {

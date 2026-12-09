@@ -18,8 +18,8 @@ const CFG = JSON.parse(fs.readFileSync('scripts/photo-pool.json', 'utf8'));
 const OUT = 'public/fotos/pool';
 fs.mkdirSync(OUT, { recursive: true });
 const BAD = /logo|map|mapa|plano|diagram|poster|cartel|afiche|document|signature|firma|retrato|portrait|cropped|\bsign\b|letrero|flag|bandera|stamp|coin|moneda|text|screenshot|captura|book|libro|newspaper|diario|unsplash|\d{4}\s*-\s*\d{4}/i;
-// En los bancos ilustrativos tampoco: títulos que anuncian gente, pinturas y grabados, ni fotos de archivo (antes de 1970).
-const NO_ILUSTRATIVA = /\b(man|men|woman|women|boy|boys|girl|girls|child|children|kids?|family|couple|female|male|performer|performers|audience|speech|talking|painting|pintura|engraving|grabado|etching|lithograph|design for|airshow|aircraft|airplane|aeroplane)\b|\b(1[5-8]\d\d|19[0-6]\d)\b|Bestanddeelnr|StateLibQld|SLNSW|Wellcome/i;
+// En los bancos ilustrativos tampoco: títulos que anuncian gente, pinturas y grabados (todo el Google Art Project), protestas, ni fotos de archivo (antes de 1970).
+const NO_ILUSTRATIVA = /\b(man|men|woman|women|boy|boys|girl|girls|child|children|kids?|family|couple|female|male|performer|performers|audience|speech|talking|painting|pintura|engraving|grabado|etching|lithograph|design for|airshow|aircraft|airplane|aeroplane|demonstrations?|protests?|protestas?|riots?|marchas?)\b|manifestaci[oó]n|\b(1[5-8]\d\d|19[0-6]\d)\b|Bestanddeelnr|StateLibQld|SLNSW|Wellcome|Google Art Project/i;
 
 // Archivos de Commons que ya usa el sitio (lugares, su galería, escapadas y otras fotos): no se repiten.
 const used = new Set();
@@ -56,6 +56,8 @@ async function candidates(query) {
     .map((p) => ({ file: p.title.replace(/^File:/, ''), info: p.imageinfo?.[0] }))
     .filter(({ file, info }) => {
       if (!info || !/\.(jpe?g)$/i.test(file) || BAD.test(file)) return false;
+      // Nunca Unsplash (dueño), tampoco lo que Commons importó de Unsplash con otro nombre: lo dicen el crédito o el autor.
+      if (/unsplash/i.test(`${info.extmetadata?.Credit?.value ?? ''} ${info.extmetadata?.Artist?.value ?? ''}`)) return false;
       const lic = info.extmetadata?.LicenseShortName?.value ?? '';
       if (!/^(CC0|CC BY|Public domain)/i.test(lic) || /NC|ND/.test(lic)) return false;
       const ratio = info.width / info.height;

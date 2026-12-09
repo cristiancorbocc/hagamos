@@ -163,20 +163,20 @@
   "musica": {
    "illustrative": true,
    "queries": [
+    "concert hall empty",
+    "empty stage concert",
+    "festival stage empty",
     "bandstand",
-    "band shell",
+    "bandshell",
     "music pavilion",
     "amphitheatre stage",
     "open-air theatre",
-    "concert hall empty",
     "drum kit stage",
     "guitar amplifier stage",
     "stage monitor speakers",
     "mixing console",
     "microphone stand stage",
-    "festival stage empty",
     "open-air stage",
-    "empty stage concert",
     "concert stage lights",
     "stage lighting concert"
    ],
@@ -256,7 +256,18 @@
     "MolsonAmptheatreOP.jpg",
     "Amphitheatre of Tarragona 01.jpg",
     "Rocktron Piranha guitar preamp - inside - signal stage only (2007-03-08 23.14.36 by germanium).jpg",
-    "Local rock band performs under vibrant stage lights during outdoor festival at night.jpg"
+    "Local rock band performs under vibrant stage lights during outdoor festival at night.jpg",
+    "Calgary Folk Festival 2023 main stage at night.jpg",
+    "Bandstand at Lázaro Cárdenas Park, Puerto Vallarta, 2025.jpg",
+    "Eid Ul Fitr Utshab 26 at Uttara 173.jpg",
+    "Peanuts (Arachis hypogaea) - in shell, shell cracked open, shelled, peeled.jpg",
+    "The Bandstand at Folkestone - geograph.org.uk - 4557303.jpg",
+    "The Leas and The Bandstand at Folkestone - geograph.org.uk - 4557323.jpg",
+    "2024 Night Sky Festival Stage (54072730060).jpg",
+    "Crowd at a concert AC XMAS FAIR2018.jpg",
+    "Vera Project 12.jpg",
+    "Sydney (AU), Opera House -- 2019 -- 2983.jpg",
+    "Empty stage.jpg"
    ]
   },
   "cine": {
@@ -479,12 +490,29 @@
   "deporte": {
    "illustrative": true,
    "queries": [
-    "football stadium crowd",
-    "marathon runners city"
+    "sports ground aerial",
+    "empty stadium night lights",
+    "stadium seats",
+    "running track",
+    "stadium stands empty"
    ],
    "count": 4,
+   "maxPorConsulta": 1,
    "exclude": [
-    "Partial view of the crowd at the 1915 Auburn vs. Georgia Tech football game at Grant Field.jpg"
+    "Partial view of the crowd at the 1915 Auburn vs. Georgia Tech football game at Grant Field.jpg",
+    "Partial stadium collapse at Big12 college football championship - 2005.JPG",
+    "Mbombela Stadium crowd leaving.jpg",
+    "London Stadium crowd control.jpg",
+    "City of Manchester Stadium Crowd Against Hull.jpg",
+    "Washington Football Team entering empty MetLife Stadium.jpg",
+    "Pörtschach Johannes-Brahms-Promenade Werzer-Tennis-Arena 27052017 8932.jpg",
+    "An empty Tennis Court Road - geograph.org.uk - 7953218.jpg",
+    "Association football goal net.jpg",
+    "Public basketball court in Melbourne VIC Australia.jpg",
+    "Kadriorg Stadium floodlights and Maakri high-rises.jpg",
+    "Empty Grandstand - geograph.org.uk - 1984811.jpg",
+    "Catching the game from the stands from the Nationals and Marlins at Nationals Park, August 22, 2020.jpg",
+    "Aberdeen Sports Ground aerial view 2018.jpg"
    ]
   },
   "paseo": {
@@ -511,16 +539,33 @@
    "queries": [
     "Buenos Aires city view",
     "Buenos Aires night",
-    "Buenos Aires plaza"
+    "Buenos Aires plaza",
+    "Bosques de Palermo",
+    "Buenos Aires skyline",
+    "Puerto Madero"
    ],
    "count": 16,
+   "maxPorConsulta": 2,
    "exclude": [
     "Planetario Galileo Galilei (Buenos Aires) año 2016.jpg",
     "Noche de los Museos 2026 Buenos Aires 02.jpg",
     "Axion Energy Villa Luro, Ciudad de Buenos Aires (1).jpg",
     "Buenos Aires 2009 (3595478002).jpg",
     "Obelisk of Buenos Aires (2).jpg",
-    "Obelisk of Buenos Aires (1).jpg"
+    "Obelisk of Buenos Aires (1).jpg",
+    "Buenos Aires Design (34833656).jpeg",
+    "Buenos Aires by night.jpg",
+    "Noche de los Museos 2026 Buenos Aires 01.jpg",
+    "Obelisk of Buenos Aires (3).jpg",
+    "Obelisk of Buenos Aires (5).jpg",
+    "Obelisk of Buenos Aires (6).jpg",
+    "Buenos aires 1910 (3).jpg",
+    "Microcentro, Buenos Aires (39921080405).jpg",
+    "Plaza Buenos Aires (Plaza Eduardo Sifontes) 02.jpg",
+    "Demonstrations in Buenos Aires, Argentina - 2019-04-30.jpg",
+    "Corrientes Buenos Aires at Night.jpg",
+    "Obelisk of Buenos Aires (8).jpg",
+    "Vista de Puerto Madero - Edificio Libertador.jpg"
    ]
   },
   "blog-barrios-de-buenos-aires-para-turistas": {
@@ -1168,7 +1213,17 @@
     "Drawing, Design for a Painted Porcelain Plate, Fruits à l'eau de Vie (Fruits in Plum Liquor) for the Services des Objets de Dessert (Dessert Service), 1819–20 (CH 18632331-2).jpg",
     "1952 Daimler \"Blue Clover\" Lady Docker.jpg",
     "History of Inventions USNM 46 Vase 01.jpg",
-    "Community Artist Antonio Savarese's pastels (f5d3e6c1-ccff-453c-afb1-3dbeff8592f7).jpg"
+    "Community Artist Antonio Savarese's pastels (f5d3e6c1-ccff-453c-afb1-3dbeff8592f7).jpg",
+    "Jar of Paint Brushes (Unsplash).jpg",
+    "Закристаллизовавшиеся кристаллы соли в лазурной акварели.jpg",
+    "Кристаллы поваренной соли в зелёной акварели.jpg",
+    "Кристаллы соли в лазурной акварели.jpg",
+    "Кристаллы поваренной соли, похожие на звёзды, в зелёной акварели.jpg",
+    "Spätgotik exhibition Albrecht Dürer The wire drawing mill 9858.jpg",
+    "Disabled And Here - Cafe Painting.jpg",
+    "Crayons & Drawing.jpg",
+    "Crayola crayons.jpg",
+    "Colored pencils chevre.jpg"
    ]
   },
   "ref-casa-charla": {

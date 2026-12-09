@@ -4,6 +4,7 @@
 //   (La agenda, el blog y el inicio usan el banco de scripts/photo-pool.mjs.)
 //   Galería de la ficha (hasta 2 fotos exactas extra por lugar, campo "extra" de cada candidato):
 //     node scripts/place-photos.mjs scripts/place-photos.json --galeria  → public/lugares/galeria/<id>-<n>.webp y src/places/gallery.ts
+//     (con --solo=<ids> rehace solo la galería de esos lugares; las demás quedan como están)
 //   Si un lugar no tiene extras suficientes, la ficha completa con fotos de referencia de su categoría ("Foto ilustrativa").
 // "position" (opcional) fija el encuadre del recorte (por ejemplo "bottom"). Cada foto se recorta a 16:10 y se achica a 640×400 en WebP (~30 kB). El crédito (autor, licencia, link) es obligatorio.
 //   Solo algunos lugares, sin volver a bajar el resto: node scripts/place-photos.mjs scripts/place-photos.json --solo=stand-up-club,crobar
@@ -33,6 +34,12 @@ async function bajar(id, file, dest, position) {
   const md = info.extmetadata ?? {};
   const license = md.LicenseShortName?.value ?? '';
   if (!/^(CC0|CC BY|Public domain)/i.test(license) || /NC|ND/.test(license)) { console.log('licencia no apta', id, license); return null; }
+  // Nunca Unsplash (dueño), tampoco lo que Commons importó de Unsplash con otro nombre: lo dicen el crédito o el autor.
+  if (/unsplash/i.test(`${file} ${md.Credit?.value ?? ''} ${md.Artist?.value ?? ''}`)) {
+    console.log(`origen Unsplash, no va: ${id} (${file}). Elegí otra de Commons.`);
+    process.exitCode = 1;
+    return null;
+  }
   const buf = (await safeDownload(info.thumburl ?? info.url, { headers: UA })).buf;
   await sharp(buf).rotate().resize(640, 400, { fit: 'cover', position: position ?? 'attention' }).webp({ quality: 62 }).toFile(dest);
   const artist =
@@ -56,20 +63,30 @@ async function bajar(id, file, dest, position) {
 
 if (GALERIA) {
   // Galería de la ficha: hasta 2 fotos exactas extra por lugar, distintas de la principal y entre sí.
+  // Con --solo se bajan solo esos lugares; los demás conservan su galería y el orden que ya tenía el archivo.
   const dir = `${OUT}/galeria`;
+  const GAL_TS = 'src/places/gallery.ts';
   fs.mkdirSync(dir, { recursive: true });
-  const gal = [];
+  const galAntes = new Map();
+  if (SOLO && fs.existsSync(GAL_TS)) for (const m of fs.readFileSync(GAL_TS, 'utf8').matchAll(/^ {2}("[^"]+"): (\[.*\]),$/gm)) galAntes.set(JSON.parse(m[1]), JSON.parse(m[2]));
+  const nuevas = new Map();
   for (const c of list) {
+    if (SOLO && !SOLO.includes(c.id)) continue;
     const fotos = [];
     for (const [i, x] of (c.extra ?? []).slice(0, 2).entries()) {
       if (x.file === c.file) continue;
       const credit = await bajar(c.id, x.file, `${dir}/${c.id}-${i + 1}.webp`, x.position);
       if (credit) fotos.push({ src: `/lugares/galeria/${c.id}-${i + 1}.webp`, ...credit });
     }
-    if (fotos.length) gal.push([c.id, fotos]);
+    // Una foto vieja de este lugar que ya no va (un extra que se sacó) se borra: no quedan WebP huérfanos.
+    const quedan = new Set(fotos.map((f) => f.src.split('/').pop()));
+    for (const f of fs.readdirSync(dir)) if (f.startsWith(`${c.id}-`) && /^\d+\.webp$/.test(f.slice(c.id.length + 1)) && !quedan.has(f)) fs.unlinkSync(`${dir}/${f}`);
+    if (fotos.length) nuevas.set(c.id, fotos);
   }
+  const orden = SOLO ? [...galAntes.keys(), ...[...nuevas.keys()].filter((id) => !galAntes.has(id))] : [...nuevas.keys()];
+  const gal = orden.map((id) => [id, SOLO?.includes(id) ? nuevas.get(id) : galAntes.get(id)]).filter(([, fotos]) => fotos?.length);
   fs.writeFileSync(
-    'src/places/gallery.ts',
+    GAL_TS,
     `// Generado por scripts/place-photos.mjs --galeria: fotos exactas extra de cada lugar (Wikimedia Commons). No editar a mano.
 import type { PlacePhoto } from './photos';
 

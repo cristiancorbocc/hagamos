@@ -15,6 +15,8 @@ crédito. Se fusiona con las reglas de fotos de `hagamos-lugares` (manda sobre e
 - El crédito puede estar en una página central de créditos con un link discreto desde la imagen (hoy:
   `/lugares#creditos-fotos`). Achicar ese link es una decisión de diseño que **aprueba el dueño**; borrarlo, no.
 - **Unsplash no se usa**: su API exige crédito visible al fotógrafo y servir la imagen desde sus servidores.
+  Tampoco lo que Commons importó de Unsplash (09/12/2026): `photo-pool.mjs` y `place-photos.mjs` lo descartan por
+  nombre, crédito o autor, y `src/photos/fotosUnicas.test.ts` frena el check si un archivo dice "Unsplash".
 - **Pexels**: la licencia no exige crédito, pero su API pide mostrar que la foto es de Pexels donde se pueda: lo
   guardamos en la ficha de créditos.
 - **Pixabay**: sin crédito obligatorio. Tiene fotos hechas con IA: **cada foto se mira** y la que parezca IA no va.
@@ -30,7 +32,8 @@ crédito. Se fusiona con las reglas de fotos de `hagamos-lugares` (manda sobre e
   de actividad en `public/fotos/pool`), marcada "Foto ilustrativa"; 3) la placa queda solo como red de seguridad.
   Lo hace `src/photos/referencia.ts` con `useCardImage` (`PhotoScope`: un reparto por pantalla).
 - **Nunca se repite una foto en una misma pantalla** (lo controla `qa:flujos`, flujo `fotos-sin-repetir`). Las
-  exactas, además, no se repiten en todo el sitio. Las de referencia nunca se cruzan con las exactas.
+  exactas, además, no se repiten en todo el sitio. Las de referencia nunca se cruzan con las exactas. Lo frena
+  `src/photos/fotosUnicas.test.ts` (lugares, galerías, escapadas y bancos; 09/12/2026).
 - **Bancos de referencia:** al sumar o reponer, `node scripts/photo-pool.mjs --solo=ref- --sheet` y mirar cada foto
   en `tmp-pool-sheets/`: afuera pinturas, fotos de archivo, carteles con texto o marcas, personas reconocibles posando,
   fachadas de un local real y series casi iguales. Cada familia con 8 o más fotos propias (`referencia.test.ts`).
@@ -47,7 +50,13 @@ crédito. Se fusiona con las reglas de fotos de `hagamos-lugares` (manda sobre e
   espaldas. Búsquedas que rinden:
   glorietas, anfiteatros vacíos, butacas, consolas, instrumentos; `maxPorConsulta` reparte las fotos entre búsquedas
   y la regla de series (mismas dos primeras palabras, también contra lo descartado) evita tandas casi iguales.
-  `NO_ILUSTRATIVA` saca por nombre gente posando, pinturas, archivo anterior a 1970 y aviones.
+  `NO_ILUSTRATIVA` saca por nombre gente posando, pinturas (y todo el Google Art Project), archivo anterior a 1970,
+  aviones y protestas. Un cartel o una marca que se lee en la tarjeta no va (09/12/2026: Hard Rock, Frávega, Thomas
+  Cook); uno chico que recién se lee con zoom, sí. Deportes: estadios, pistas y butacas vacíos o vistos desde el aire,
+  que sirvan para cualquier deporte (un arco de fútbol le tocaba al Abierto de Polo); nunca hinchadas de frente.
+- **La galería exacta de una ficha tampoco muestra artistas tocando** (09/12/2026): una banda en la sala hace creer
+  que toca en el plan. Va la sala vacía o el edificio; si Commons no tiene, el edificio. Para rehacer solo esas:
+  `node scripts/place-photos.mjs scripts/place-photos.json --galeria --solo=<ids>` (las demás galerías no se tocan).
 - **Se mira cada foto** antes de usarla (entera, no la miniatura).
 
 ## Pasos

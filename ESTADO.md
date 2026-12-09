@@ -35,8 +35,10 @@ Horas de Buenos Aires (UTC−3).
 ## Cambios recientes (lo último arriba)
 
 - **09/12 — Check local más liviano** (`src/social/registro.test.ts`): las pruebas con git de verdad copian una semilla armada una vez y tardan la mitad (con la suite entera, la más lenta pasó de 27 a 14 s); la espera de 120 s queda explícita.
-- **09/12 — Fotos sin personas reconocibles** (CON-01; `DECISIONS.md`): bancos y 35 lugares; lo frena el test. El control
-  de ortografía ya no da "ok" sin revisar en los worktrees (no hallaba cspell) y no revisa los autores de `/creditos-fotos`.
+- **09/12 — Fotos sin personas reconocibles** (CON-01; `DECISIONS.md`): bancos y 35 lugares. A la noche, afuera las 4
+  de Unsplash, bandas tocando en las galerías de La Trastienda y El Viejo Almacén, el Moderno repetido y 20 de bancos
+  (carteles, marcas, público de frente, archivo); lo frenan `referencia.test.ts` y `fotosUnicas.test.ts`. Ortografía: ya no
+  da "ok" sin revisar en los worktrees y no revisa los autores de `/creditos-fotos`.
 - **09/12 — Redes: guardado sin choques** (`scripts/social/guardar.mjs`): 4 intentos y choques resueltos solos (publicado nunca se pierde); verde en las 3 corridas del turno de las 18:30.
 - **09/12 — Fechas de fin de año** (SEO-01, `docs/SEO_GEO.md`): 24/12, 25/12, 31/12, 1/1 y Reyes indexables desde hoy,
   con 9, 9, 10, 8 y 29 planes confirmados para ese día; enlazadas desde portada, agenda y la del 8. Métrica: `content/seo/prioridades.md`.
@@ -107,11 +109,9 @@ Horas de Buenos Aires (UTC−3).
 - Lighthouse: /hoy/palermo 84–85 con TBT 436–517 ms (candidato a aliviar); portada 96 (local 07/12).
 - Muchas fichas de lugares no tienen `source` (47 de 267; 32 tampoco tienen fecha de verificación): a esas 32 no se
   les pueden afirmar atributos en redes hasta verificarlas. La foto del Parque Saavedra en Commons es del "Barrio Parque Saavedra": revisar que muestre el parque.
-- Fotos por cambiar (09/12): 4 de origen Unsplash (Kartódromo, Thelonious, Cuervo Café, `ref-casa-crear-03`),
-  `deporte-03` (un derrumbe), carteles de marca en `otros-13` (Hard Rock) y `musica-09` (un festival de Calgary), dos
-  exactas con bandas (La Trastienda, El Viejo Almacén)
-  y el Moderno repetido (galería y `sala-moderno-02`). De antes: 31 lugares sin `extra`; 48 de porteños con foto libre;
-  banco visual con 63 de Pexels y 14 libres (08/12; sumar atmosféricas o fotos propias del dueño).
+- Fotos: los bancos `otros`, `musica`, `deporte` y `ref-casa-crear` quedaron revisados enteros (09/12); falta la misma
+  pasada (carteles, marcas, público de frente) en los demás. De antes: 31 lugares sin `extra`; 48 de porteños con foto
+  libre; banco visual con 63 de Pexels y 14 libres (sumar atmosféricas o fotos del dueño).
 - Duplicados del 09/12 a las 12:30: el reel de Facebook lo borró el robot (18:55); YouTube e Instagram, el dueño.
   👤 `tOOdv31Kdro` todavía figuraba público en los datos del canal de las 18:55: confirmarlo en YouTube Studio.
 - Ojo con el CI: los cambios en `content/**` (agenda curada) ya no pasan el control completo en GitHub; los curadores corren `npm run check` antes de pushear y Cloudflare frena si el build falla.

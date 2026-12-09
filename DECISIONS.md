@@ -50,6 +50,14 @@ ninguna pantalla repite foto. Control doble: `src/photos/personas.ts` y `scripts
 Wikidata) en los robots de fotos, y `referencia.test.ts` frena el check; cada excepción mirada a mano va a
 `FOTOS_REVISADAS` con su motivo.
 
+Misma noche, lo que CON-01 dejó anotado: el mismo criterio vale para las **fotos exactas de la galería** (una banda
+tocando en la sala hace creer que toca en el plan: va la sala o el edificio). Afuera las 4 fotos de origen Unsplash y
+20 de los bancos `otros`, `musica`, `deporte` y `ref-casa-crear`, revisados enteros: carteles o marcas legibles en la
+tarjeta (Hard Rock, Frávega, Thomas Cook, festivales), público o jugadores de frente, músicos en primer plano, un
+derrumbe, una bandera sola, archivo de 1910 y Obeliscos casi iguales. `src/photos/fotosUnicas.test.ts` frena una foto
+de Commons usada dos veces en el sitio o con nombre de Unsplash; `NO_ILUSTRATIVA` saca además protestas y todo el
+Google Art Project (son pinturas).
+
 ## Redes: un evento que sale de la agenda lo resuelve el turno, no el check del repo (09/12/2026, auditoría)
 
 Cierra RED-17 y el lado de redes de CUR-01, ING-01 y AUT-07 de la auditoría total, con dos reglas del dueño: "Siempre
