@@ -1,11 +1,12 @@
 // Registro por red (auditoría RED-01, 09/12/2026): lo que sale en cada red queda en main apenas responde. Un corte a
 // mitad de turno, o una corrida que arrancó con el registro viejo, no hace repetir nada. Repos de git de verdad
-// (temporales): un "origin" pelado y clones que hacen de corridas del robot.
+// (temporales): un "origin" pelado y clones que hacen de corridas del robot, copiados de una semilla que se arma una
+// sola vez por archivo.
 import { execFileSync } from 'node:child_process';
-import { existsSync, mkdirSync, mkdtempSync, readFileSync, rmSync, writeFileSync } from 'node:fs';
+import { cpSync, existsSync, mkdirSync, mkdtempSync, readFileSync, rmSync, writeFileSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
-import { afterAll, describe, expect, it } from 'vitest';
+import { afterAll, beforeAll, describe, expect, it } from 'vitest';
 // @ts-expect-error módulo JS de scripts sin tipos
 import { guardarEnMain, registrosSinSubir, rutaRegistro, salio, subirPendientes, textoRegistro, unirRegistro } from '../../scripts/social/registro.mjs';
 // @ts-expect-error módulo JS de scripts sin tipos
@@ -25,32 +26,50 @@ afterAll(() => {
 const git = (cwd: string, ...args: string[]) =>
   execFileSync('git', ['-c', 'user.name=prueba', '-c', 'user.email=prueba@example.com', '-c', 'commit.gpgsign=false', ...args], { cwd, encoding: 'utf8', stdio: ['pipe', 'pipe', 'pipe'] }).trim();
 
-/** Un main con la carpeta de registros y datos, y una función para clonar "corridas". */
-function repos() {
+/**
+ * La semilla: un main pelado (origen.git) con la carpeta de registros y datos, y un clon suyo. Se arma con git una sola
+ * vez; cada prueba se lleva copias hechas con fs. Armar todo con git en cada prueba eran 8 procesos más por caso, y en
+ * la compu del dueño (Windows) cada proceso de git tarda de 0,1 a 2 s según la carga (09/12/2026).
+ */
+function armarSemilla() {
+  const dir = mkdtempSync(join(tmpdir(), 'registro-redes-semilla-'));
+  carpetas.push(dir);
+  const inicio = join(dir, 'inicio');
+  mkdirSync(join(inicio, 'content/social/publicado'), { recursive: true });
+  mkdirSync(join(inicio, 'content/social/datos'), { recursive: true });
+  writeFileSync(join(inicio, 'content/social/publicado/.gitkeep'), '');
+  writeFileSync(join(inicio, 'content/social/datos/instagram.json'), '{}\n');
+  git(inicio, 'init', '--quiet', '-b', 'main');
+  git(inicio, 'add', '-A');
+  git(inicio, 'commit', '--quiet', '-m', 'inicio');
+  git(dir, 'clone', '--quiet', '--bare', 'inicio', 'origen.git');
+  git(dir, 'clone', '--quiet', 'origen.git', 'corrida');
+  // Remoto relativo: cada copia del clon trae y empuja del origen.git que tiene al lado, nunca del de la semilla.
+  git(join(dir, 'corrida'), 'remote', 'set-url', 'origin', '../origen.git');
+  return { origen: join(dir, 'origen.git'), corrida: join(dir, 'corrida') };
+}
+let semilla: ReturnType<typeof armarSemilla>;
+
+/**
+ * Un main propio de la prueba (copia del de la semilla) y las corridas que arrancan con ese main tal cual (copias del
+ * clon). Una corrida que arranca después de que main cambió sale de `clonar`: un `git clone` de verdad.
+ */
+function repos<C extends string>(...corridas: C[]) {
   const raiz = mkdtempSync(join(tmpdir(), 'registro-redes-'));
   carpetas.push(raiz);
   const origen = join(raiz, 'origen.git');
-  mkdirSync(origen);
-  git(origen, 'init', '--quiet', '--bare');
-  git(origen, 'symbolic-ref', 'HEAD', 'refs/heads/main');
-  const semilla = join(raiz, 'semilla');
-  mkdirSync(semilla);
-  git(semilla, 'init', '--quiet');
-  git(semilla, 'checkout', '--quiet', '-b', 'main');
-  mkdirSync(join(semilla, 'content/social/publicado'), { recursive: true });
-  mkdirSync(join(semilla, 'content/social/datos'), { recursive: true });
-  writeFileSync(join(semilla, 'content/social/publicado/.gitkeep'), '');
-  writeFileSync(join(semilla, 'content/social/datos/instagram.json'), '{}\n');
-  git(semilla, 'add', '-A');
-  git(semilla, 'commit', '--quiet', '-m', 'inicio');
-  git(semilla, 'remote', 'add', 'origin', origen);
-  git(semilla, 'push', '--quiet', 'origin', 'main');
+  cpSync(semilla.origen, origen, { recursive: true });
+  const copias = {} as Record<C, string>;
+  for (const nombre of corridas) {
+    copias[nombre] = join(raiz, nombre);
+    cpSync(semilla.corrida, copias[nombre], { recursive: true });
+  }
   const clonar = (nombre: string) => {
     git(raiz, 'clone', '--quiet', origen, nombre);
     return join(raiz, nombre);
   };
   const enMain = (stem: string) => JSON.parse(git(origen, 'show', `main:${rutaRegistro(stem)}`));
-  return { origen, clonar, enMain };
+  return { ...copias, origen, clonar, enMain };
 }
 
 const sinEspera = { esperar: () => {} };
@@ -73,12 +92,19 @@ describe('registro por red: qué cuenta como "ya salió"', () => {
   });
 });
 
-// 120 s: con git de verdad, en la compu del dueño (Windows) cada test tarda de 30 a 47 s cuando otras sesiones corren
-// a la vez, y con 30 s rompía el npm run check local (09/12/2026). En Linux (CI y robots) tarda mucho menos.
-describe('registro por red en main (git de verdad)', { timeout: 120_000 }, () => {
+// 120 s por prueba y para la semilla, a propósito. Aun con la semilla compartida, la prueba más larga lanza 22 procesos
+// de git (antes 32). En la compu del dueño (Windows), con la suite entera y otras sesiones corriendo a la vez, cada
+// proceso llegó a tardar 1,4 a 2 s: los 30 s de vitest rompían el npm run check local (09/12/2026). En Linux (CI y
+// robots) tarda mucho menos.
+const ESPERA_GIT = 120_000;
+
+describe('registro por red en main (git de verdad)', { timeout: ESPERA_GIT }, () => {
+  beforeAll(() => {
+    semilla = armarSemilla();
+  }, ESPERA_GIT);
+
   it('cada red queda en main apenas responde, sin tocar el árbol de trabajo ni la rama local', () => {
-    const { origen, clonar, enMain } = repos();
-    const corrida = clonar('corrida');
+    const { origen, corrida, enMain } = repos('corrida');
     writeFileSync(join(corrida, 'content/social/datos/instagram.json'), '{"a medio guardar":true}\n');
     const r = guardarEnMain('2026-12-09', { instagram: ig }, { cwd: corrida, motivo: 'instagram', ...sinEspera });
     expect(r).toMatchObject({ ok: true, subido: true });
@@ -94,8 +120,7 @@ describe('registro por red en main (git de verdad)', { timeout: 120_000 }, () =>
   });
 
   it('un corte a mitad de turno no hace repetir nada: la corrida siguiente solo publica lo que faltaba', () => {
-    const { clonar } = repos();
-    const primera = clonar('primera');
+    const { primera, clonar } = repos('primera');
     // Instagram y TikTok responden; la corrida se corta antes de Facebook y nunca llega al guardado final.
     let pub: Record<string, object> = {};
     for (const [red, valor] of [['instagram', ig], ['tiktok', tt]] as const) pub = guardarEnMain('2026-12-09', { ...pub, [red]: valor }, { cwd: primera, motivo: red, ...sinEspera }).registro;
@@ -109,9 +134,8 @@ describe('registro por red en main (git de verdad)', { timeout: 120_000 }, () =>
   });
 
   it('una corrida que arrancó con el registro viejo trae lo de main antes de publicar (09/12, 12:30)', () => {
-    const { clonar, enMain } = repos();
-    const vieja = clonar('vieja'); // se encoló antes de que la primera guardara
-    const primera = clonar('primera');
+    // La vieja se encoló antes de que la primera guardara: las dos arrancan con el main de antes.
+    const { vieja, primera, enMain } = repos('vieja', 'primera');
     guardarEnMain('2026-12-09', { instagram: ig, youtube: yt }, { cwd: primera, ...sinEspera });
     expect(existsSync(join(vieja, rutaRegistro('2026-12-09')))).toBe(false);
     const r = guardarEnMain('2026-12-09', {}, { cwd: vieja, motivo: 'antes de publicar', ...sinEspera });
@@ -124,9 +148,7 @@ describe('registro por red en main (git de verdad)', { timeout: 120_000 }, () =>
   });
 
   it('si otro robot empuja en el medio, reintenta sobre el main nuevo sin pisar lo ajeno', () => {
-    const { origen, clonar, enMain } = repos();
-    const corrida = clonar('corrida');
-    const otro = clonar('otro');
+    const { origen, corrida, otro, enMain } = repos('corrida', 'otro');
     const r = guardarEnMain('2026-12-09', { facebook: { id: 'fb1' } }, {
       cwd: corrida,
       ...sinEspera,
@@ -143,8 +165,7 @@ describe('registro por red en main (git de verdad)', { timeout: 120_000 }, () =>
   });
 
   it('sin poder llegar a main no frena: devuelve el motivo y deja el registro para el guardado del turno', () => {
-    const { clonar } = repos();
-    const corrida = clonar('corrida');
+    const { corrida } = repos('corrida');
     const r = guardarEnMain('2026-12-09', { instagram: ig }, { cwd: corrida, remoto: 'no-existe', intentos: 2, ...sinEspera });
     expect(r.ok).toBe(false);
     expect(r.error).toBeTruthy();
@@ -152,15 +173,13 @@ describe('registro por red en main (git de verdad)', { timeout: 120_000 }, () =>
   });
 
   it('sin nada que anotar no crea el archivo (su sola existencia ya dice "salió")', () => {
-    const { clonar } = repos();
-    const corrida = clonar('corrida');
+    const { corrida } = repos('corrida');
     expect(guardarEnMain('2026-12-10', {}, { cwd: corrida, ...sinEspera })).toMatchObject({ ok: true, subido: false });
     expect(existsSync(join(corrida, rutaRegistro('2026-12-10')))).toBe(false);
   });
 
   it('el paso "Guardar el registro" sube lo que quedó solo en local, y repetirlo no hace nada', () => {
-    const { clonar, enMain } = repos();
-    const corrida = clonar('corrida');
+    const { corrida, enMain } = repos('corrida');
     writeFileSync(join(corrida, rutaRegistro('2026-12-09-3')), textoRegistro({ threads: { id: 't1' } }));
     expect(registrosSinSubir({ cwd: corrida })).toEqual(['2026-12-09-3']);
     expect(subirPendientes({ cwd: corrida, ...sinEspera })).toEqual([{ stem: '2026-12-09-3', ok: true, subido: true, error: null }]);
@@ -169,8 +188,7 @@ describe('registro por red en main (git de verdad)', { timeout: 120_000 }, () =>
   });
 
   it('un registro local con marcas de choque de git nunca se commitea: queda el de main', () => {
-    const { clonar, enMain } = repos();
-    const primera = clonar('primera');
+    const { primera, clonar, enMain } = repos('primera');
     guardarEnMain('2026-12-09', { instagram: ig, youtube: yt }, { cwd: primera, ...sinEspera });
     const corrida = clonar('corrida');
     const roto = `{\n<<<<<<< Updated upstream\n  "instagram": {}\n=======\n  "instagram": {},\n  "x": {}\n>>>>>>> Stashed changes\n}\n`;
