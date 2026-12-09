@@ -40,7 +40,7 @@ Reglas de verdad:
 ## 3. Decidir la grilla
 Ajustá la tabla "Grilla propuesta" y completá "Por qué" en cada turno con la señal que lo justifica (clima, evento,
 tendencia, dato de `context/format-evolution-log.md`). Reglas:
-- Cupos por etapa (mes 1 = 8 por día, mes 2 = 6, desde el mes 3 = 4). Los verifica `gridProblems` en
+- Cupos por etapa (8 por día hasta el 09/12/2026, 6 desde el 10/12/2026 por decisión del dueño del 09/12, 4 desde el 30/01/2027; `radar.mjs` toma la cantidad de `slotsFor`). Los verifica `gridProblems` en
   `scripts/social/formatos-creativos.mjs` y el test `src/social/director-audio.test.ts`.
 - Nunca el mismo formato creativo, barrio ni voz en dos turnos seguidos.
 - Si llueve desde cierta hora, F09 va en el turno anterior a la lluvia, no después.

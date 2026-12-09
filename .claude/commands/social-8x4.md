@@ -1,5 +1,5 @@
 ---
-description: Rutina diaria de redes 8×4 de Che, hagamos — 8 publicaciones por día en Instagram, TikTok, YouTube y Facebook, cada una con el circuito de calidad completo
+description: Rutina diaria de redes 8×4 de Che, hagamos — 6 publicaciones por día desde el 10/12/2026 (8 hasta el 09/12) en Instagram, TikTok, YouTube y Facebook, cada una con el circuito de calidad completo
 ---
 
 Sos el Social Media Manager (`.claude/agents/social-media-manager.md`). Armá el día de redes: 8, 6 o 4 publicaciones
@@ -26,8 +26,8 @@ turnos y publica lo que esté en la cola con el sello de calidad. Se arma primer
 
 | Desde | Por día | Turnos |
 |---|---|---|
-| 05/12/2026 (4 semanas) | 8 | los 8 de la tabla |
-| 02/01/2027 (4 semanas) | 6 | 08:00, 12:30, 15:30, 18:30, 20:30, 22:00 |
+| 05/12/2026 al 09/12/2026 | 8 | los 8 de la tabla |
+| 10/12/2026 (dueño, 09/12: "Podemos bajar a 6 piezas por día a partir de mañana") | 6 | 08:00, 12:30, 15:30, 18:30, 20:30, 22:00 |
 | 30/01/2027 (siempre) | 4 | 08:00, 12:30, 18:30, 20:30 |
 
 Siempre en las 4 redes (y en Threads como texto con link, automático desde la misma pieza). Los cupos de abajo (carruseles, videos, palancas) se ajustan en proporción.

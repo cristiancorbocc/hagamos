@@ -128,9 +128,12 @@ describe('ocho turnos por día y YouTube Shorts', () => {
     }
   });
 
-  it('cadencia del dueño: 8 por día 4 semanas, 6 las 4 siguientes y después 4 por día', () => {
+  it('cadencia del dueño: 8 por día hasta el 09/12, 6 desde el 10/12 (dueño 09/12) y 4 desde el 30/01', () => {
     expect(slotsFor('2026-12-05')).toHaveLength(8);
-    expect(slotsFor('2027-01-01')).toHaveLength(8);
+    expect(slotsFor('2026-12-09')).toHaveLength(8);
+    expect(slotsFor('2026-12-10')).toHaveLength(6);
+    expect(slotsFor('2026-12-10')).not.toContain('10:30');
+    expect(slotsFor('2026-12-10')).not.toContain('17:30');
     expect(slotsFor('2027-01-02')).toHaveLength(6);
     expect(slotsFor('2027-01-29')).toHaveLength(6);
     expect(slotsFor('2027-01-30')).toHaveLength(4);

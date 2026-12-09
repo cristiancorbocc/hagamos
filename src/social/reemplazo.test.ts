@@ -30,11 +30,11 @@ describe('reemplazo en el mismo horario', () => {
     expect(elegirReserva(original, '2026-12-10-8', { reservas, usadas: [], validar: () => ['x'] })).toBeNull();
   });
   it('un turno sin pieza recibe reserva desde 30 min antes y hasta 6 h después (dueño: ningún turno vacío)', () => {
-    const todos = ['2026-12-10-3', '2026-12-10-5', '2026-12-10', '2026-12-10-6', '2026-12-10-2', '2026-12-10-7', '2026-12-10-8', '2026-12-10-4'];
-    expect(turnosVacios('2026-12-10', todos, '12:00')).toEqual([]);
-    expect(turnosVacios('2026-12-10', [], '07:29')).toEqual([]);
-    expect(turnosVacios('2026-12-10', [], '07:30')).toEqual([{ hora: '08:00', stem: '2026-12-10-3' }]);
-    expect(turnosVacios('2026-12-10', ['2026-12-10-3'], '10:15').map((x: { hora: string }) => x.hora)).toEqual(['10:30']);
-    expect(turnosVacios('2026-12-10', [], '14:30').map((x: { hora: string }) => x.hora)).toEqual(['10:30', '12:30']);
+    const todos = ['2026-12-08-3', '2026-12-08-5', '2026-12-08', '2026-12-08-6', '2026-12-08-2', '2026-12-08-7', '2026-12-08-8', '2026-12-08-4'];
+    expect(turnosVacios('2026-12-08', todos, '12:00')).toEqual([]);
+    expect(turnosVacios('2026-12-08', [], '07:29')).toEqual([]);
+    expect(turnosVacios('2026-12-08', [], '07:30')).toEqual([{ hora: '08:00', stem: '2026-12-08-3' }]);
+    expect(turnosVacios('2026-12-08', ['2026-12-08-3'], '10:15').map((x: { hora: string }) => x.hora)).toEqual(['10:30']);
+    expect(turnosVacios('2026-12-08', [], '14:30').map((x: { hora: string }) => x.hora)).toEqual(['10:30', '12:30']);
   });
 });

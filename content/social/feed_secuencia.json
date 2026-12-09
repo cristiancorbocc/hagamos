@@ -465,20 +465,6 @@
    "at": "2026-12-08T16:21:26.987Z"
   },
   {
-   "stem": "2026-12-10-5",
-   "date": "2026-12-10",
-   "publishAt": "10:30",
-   "familia": "C",
-   "variante": "contraste-noche",
-   "dominante": "noche",
-   "densidad": "media",
-   "encuadre": "dividido",
-   "barrio": "San Telmo",
-   "serie": "radar-de-barrio",
-   "estado": "planificada",
-   "at": "2026-12-08T16:22:19.459Z"
-  },
-  {
    "stem": "2026-12-10",
    "date": "2026-12-10",
    "publishAt": "12:30",
@@ -505,20 +491,6 @@
    "serie": "radar-de-barrio",
    "estado": "planificada",
    "at": "2026-12-09T09:21:48.379Z"
-  },
-  {
-   "stem": "2026-12-10-2",
-   "date": "2026-12-10",
-   "publishAt": "17:30",
-   "familia": "C",
-   "variante": "contraste-noche",
-   "dominante": "noche",
-   "densidad": "media",
-   "encuadre": "dividido",
-   "barrio": "San Cristóbal",
-   "serie": "radar-de-barrio",
-   "estado": "planificada",
-   "at": "2026-12-09T09:21:55.339Z"
   },
   {
    "stem": "2026-12-10-7",

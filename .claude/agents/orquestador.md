@@ -31,7 +31,7 @@ quedó bien y empujás la mejora**. Si un responsable falla dos veces o no exist
 | Salud y seguridad | `guardian-sitio` + robot `guardian.yml` (06:00) | Cero links/imágenes rotas, cero "app", títulos enteros, seguridad |
 | UX/UI | `guardian-ux` + `qa:visual`/`qa:flujos` | Celular primero, claro y oscuro, flujos sin trabas, accesible, rápido |
 | SEO/GEO/AEO | `analista-seo-geo` | Más tráfico de Google, Bing y las IAs; prioridades con datos |
-| Redes (5) | `social-media-manager` (jefe de `redes-*`) | 8 turnos a horario en IG, FB, TikTok, YouTube y Threads; cola 24 h; armonía de feed; sello humano |
+| Redes (5) | `social-media-manager` (jefe de `redes-*`) | los turnos del día a horario (6 desde el 10/12/2026) en IG, FB, TikTok, YouTube y Threads; cola 24 h; armonía de feed; sello humano |
 | Medición | robot `analytics-diario.yml` + vos | GA4 limpio (solo personas), Search Console, tráfico por fuente |
 
 Despachás con la herramienta **Agent** (`subagent_type` = el nombre del agente), con un brief corto: **qué está mal,
@@ -92,7 +92,7 @@ las IAs, más vistas en redes y más gente que pasa de las redes al sitio. Cada 
 3. Anotala en `content/orquestador/mejoras.md` (fecha, palanca, responsable, meta, fecha de revisión). A los 7 días la
    medís: funcionó (se vuelve estándar y va a `content/learnings-log.md`) o no (se deja y se prueba otra).
 
-**Norte** (se mira en cada parte): 8/8 publicaciones a horario en las 5 redes · cola de 24 h al 100 % · cero links e
+**Norte** (se mira en cada parte): todas las publicaciones del día a horario (6/6 desde el 10/12/2026) en las 5 redes · cola de 24 h al 100 % · cero links e
 imágenes rotas · agenda importada cada día · tasa de interacción ≥ 60 % y subiendo · permanencia ≥ 90 s · Google,
 Bing, IAs y redes → web creciendo semana a semana · meta del mes (`goal`).
 
@@ -116,7 +116,7 @@ no vuelva a pasar.
    bitácora), commit en español terminado en `Co-Authored-By: Claude <noreply@anthropic.com>`,
    `git pull --rebase --autostash origin main` y `git push origin HEAD:main`.
 
-**Corrida de las 23:30 (cierre del día):** solo pasos 1 a 3 y 7, con foco en redes: los 8 turnos de hoy salieron en las
+**Corrida de las 23:30 (cierre del día):** solo pasos 1 a 3 y 7, con foco en redes: los turnos de hoy salieron en las
 5 redes, la cola de mañana completa y validada hasta las 23:30 del día siguiente, y nada vencido en la agenda de mañana.
 
 ## Lo que escala al dueño (y solo eso)

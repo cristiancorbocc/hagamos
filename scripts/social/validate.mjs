@@ -32,10 +32,12 @@ export const OLD_SLOTS = ['10:00', '12:30', '19:30', '22:00'];
  * Cuántas por día (dueño, 04/12/2026: "8 publicaciones durante las primeras cuatro semanas, 6 las siguientes 4 semanas y
  * luego always on 4 posteos por día en las 4 redes"). Los turnos que salen son un subconjunto de SLOTS: el robot corre
  * en los 8 igual y, si no hay pieza, no publica nada.
+ * Dueño, 09/12/2026 (después de la auditoría): "Podemos bajar a 6 piezas por día a partir de mañana". Las 6 arrancan
+ * el 10/12/2026 en lugar del 02/01/2027 (salen los turnos de 10:30 y 17:30); el paso a 4 sigue el 30/01/2027.
  */
 export const CADENCIA = [
   { desde: '2026-12-04', turnos: SLOTS },
-  { desde: '2027-01-02', turnos: ['08:00', '12:30', '15:30', '18:30', '20:30', '22:00'] },
+  { desde: '2026-12-10', turnos: ['08:00', '12:30', '15:30', '18:30', '20:30', '22:00'] },
   { desde: '2027-01-30', turnos: ['08:00', '12:30', '18:30', '20:30'] },
 ];
 export const slotsFor = (date = '') => (date < '2026-12-04' ? OLD_SLOTS : CADENCIA.filter((c) => date >= c.desde).at(-1).turnos);

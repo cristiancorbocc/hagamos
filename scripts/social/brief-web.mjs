@@ -37,7 +37,7 @@ ${free.map(line).join('\n') || '- Nada gratis cargado para estos días.'}
 ## Últimos días: terminan antes del ${addDays(today, 3)} (${closing.length})
 ${closing.map(line).join('\n') || '- Nada termina estos días.'}
 
-## El finde en 30 segundos (serie de los jueves a las 17:30)
+## El finde en 30 segundos (serie de los jueves a las 18:30)
 ${finde?.picks?.length ? `Los gratis del ${finde.label}, los mismos que muestra la vista previa de ${SITE}/agenda/este-finde al mandarla por WhatsApp:
 ${finde.picks.map((p) => `- **${p.title}** · ${p.venue} → ${SITE}/agenda/${p.id}`).join('\n')}
 - Cierre y link de la pieza: ${SITE}/agenda/este-finde (con UTM \`utm_campaign=finde\`).` : '- Sin planes gratis cargados para el finde todavía.'}

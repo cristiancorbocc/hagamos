@@ -133,7 +133,8 @@ if (process.argv[1]?.endsWith('radar.mjs')) {
   const nowBA = new Date(Date.now() - 3 * 3600e3);
   const date = /^\d{4}-\d{2}-\d{2}$/.test(arg ?? '') ? arg : nowBA.toISOString().slice(0, 10);
   const i = process.argv.indexOf('--turnos');
-  const n = i > 0 ? Number(process.argv[i + 1]) : 8;
+  // Por defecto, los turnos de esa fecha según la cadencia (6 por día desde el 10/12/2026, dueño 09/12).
+  const n = i > 0 ? Number(process.argv[i + 1]) : (await import('./validate.mjs')).slotsFor(date).length;
   const res = await fetch(radarUrl());
   if (!res.ok) throw new Error(`Open-Meteo respondió ${res.status}`);
   const now = date === nowBA.toISOString().slice(0, 10) ? `${date}T${nowBA.toISOString().slice(11, 13)}:00` : `${date}T06:00`;

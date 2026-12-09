@@ -39,6 +39,8 @@ Antes de publicar, la placa 1 tiene que pasar tres preguntas: ¿la frenaría alg
 | **De visita (EN)** | 1 por semana en inglés para turistas | `/en` |
 
 ## 4. Cadencia (punto de partida; se ajusta con métricas)
+**Vigente (dueño, 09/12/2026): 6 piezas por día desde el 10/12/2026** en las 5 redes (08:00, 12:30, 15:30, 18:30, 20:30 y 22:00) y 4 por día desde el 30/01/2027. La tabla que manda es `CADENCIA` en `scripts/social/validate.mjs` (resumen en `/social-8x4`); lo de abajo es el punto de partida del 02/12.
+
 Decidido el 02/12/2026 con datos de Buffer (2 M de publicaciones en Instagram y 11 M en TikTok). En Instagram, 3 a 5 por semana es el punto dulce y más suma, pero cada vez menos. En TikTok, más publicaciones = más chances de pegar una que explote.
 - **Instagram: 1 por día** (7 por semana; sale sola). Si los datos muestran que el alcance por publicación cae, bajamos a 5.
 - **TikTok: 2 por día**: la misma de Instagram más una propia (`cola/<fecha>-2.json`) en el otro turno. Llegan a la bandeja y el dueño toca Publicar dos veces.
