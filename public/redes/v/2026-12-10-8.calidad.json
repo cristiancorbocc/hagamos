@@ -1,10 +1,10 @@
 {
-  "guion": "0795cdeaf670194c",
+  "guion": "d174431e4c8da833",
   "version": "v2-crf18",
   "zonas": "2026-12-08-mapa-real",
   "width": 1080,
   "height": 1920,
-  "bitrate": 3724892,
+  "bitrate": 3620532,
   "seconds": 20.6,
   "music": "afro-groove-reels-100",
   "voz": "es-AR-ElenaNeural",
@@ -19,7 +19,7 @@
     "mapa": true,
     "look": {
       "paleta": "sol",
-      "titulo": "contorno",
+      "titulo": "sticker",
       "transicion": "zoom"
     },
     "fotos": [
@@ -30,7 +30,7 @@
     ],
     "bpm": 99.55
   },
-  "at": "2026-12-09T11:10:01.877Z",
+  "at": "2026-12-09T13:33:50.964Z",
   "ok": true,
   "problems": []
 }
