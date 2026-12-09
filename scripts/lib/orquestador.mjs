@@ -148,7 +148,10 @@ export function kpis(latest, antes = null) {
   if (l7.engagementRate != null) filas.push(['Tasa de interacción (1 − rebote)', `${Math.round(l7.engagementRate * 100)} %`]);
   if (l7.averageSessionDuration != null) filas.push(['Permanencia promedio', `${Math.round(l7.averageSessionDuration)} s${flecha(pct(l7.averageSessionDuration, a7.averageSessionDuration))}`]);
   const g = latest.goal;
-  if (g) {
+  if (g?.target == null && g) {
+    // Desde enero 2027 la meta sale del mes anterior + 20 %: sin ese dato de GA4, no se inventa.
+    filas.push(['Meta del mes', `${g.sessions} sesiones · ritmo 7 d ${g.pace7}/día · sin meta: falta el dato del mes anterior en GA4`]);
+  } else if (g) {
     filas.push(['Meta del mes', `${g.sessions} de ${g.target} (${g.pct} %) · ritmo 7 d ${g.pace7}/día · hace falta ${g.neededPerDay}/día`]);
     if (!g.onTrack) alertas.push(`Meta del mes fuera de ritmo: proyección ${g.projection} contra ${g.target}.`);
   }

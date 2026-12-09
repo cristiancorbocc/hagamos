@@ -53,9 +53,11 @@ export function weeklyMarkdown({ today, analytics, board, learnings, team = [], 
     ...(t.owner.length ? ['## 👤 Necesita tu mano', ...t.owner, ''] : []),
     '## Visitas al sitio (últimos 7 días)',
     `- Visitas: **${n(l7.sessions)}** · personas: ${n(l7.activeUsers)} · páginas vistas: ${n(l7.screenPageViews)} · interacción: ${pct(l7.engagementRate)}`,
-    g
+    g?.target != null
       ? `- Meta de ${g.month}: **${n(g.sessions)} de ${n(g.target)}** (${g.pct} %). Faltan ${n(g.neededPerDay)} por día; ritmo actual ${n(g.pace7)} por día. Proyección: ${n(g.projection)} (${g.onTrack ? 'en camino' : 'por debajo de la meta'}).`
-      : '- Meta del mes: todavía sin datos de ritmo.',
+      : g
+        ? `- Meta de ${g.month}: sin calcular (falta el dato del mes anterior en GA4); van ${n(g.sessions)} visitas, ritmo ${n(g.pace7)} por día.`
+        : '- Meta del mes: todavía sin datos de ritmo.',
     '',
     '### Por dónde llegan',
     ...(channels.length ? channels.map((c) => `- ${c.sessionDefaultChannelGroup}: ${n(c.sessions)}`) : ['- Sin datos.']),

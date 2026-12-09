@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest';
 // @ts-expect-error módulo JS de scripts sin tipos
-import { pacing } from '../../scripts/lib/goal.mjs';
+import { finDeMes, mesAnterior, metaConGa, metaDelMes, objetivoDelMes, pacing } from '../../scripts/lib/goal.mjs';
 
 describe('meta de visitas del mes', () => {
   it('calcula lo acumulado, el ritmo que falta y la proyección', () => {
@@ -24,5 +24,47 @@ describe('meta de visitas del mes', () => {
   it('lleva también las sesiones con interacción (el número de verdad)', () => {
     const g = pacing([{ date: '20261207', sessionDefaultChannelGroup: 'Direct', sessions: 10, engagedSessions: 7 }], '2026-12-08');
     expect(g.engagedSessions).toBe(7);
+  });
+});
+
+// Dueño, 09/12/2026: "Son para diciembre. Luego el objetivo tiene que ser 20% de crecimiento por mes en 2027."
+describe('meta de cada mes: 10.000 en diciembre y +20 % mensual desde enero 2027', () => {
+  it('diciembre 2026 es 10.000, sin mirar el mes anterior', () => {
+    expect(metaDelMes('2026-12')).toMatchObject({ month: '2026-12', sessions: 10_000, base: null });
+    expect(pacing([], '2026-12-09').target).toBe(10_000);
+  });
+
+  it('desde enero 2027, las sesiones reales del mes anterior + 20 % (no la meta anterior)', () => {
+    expect(metaDelMes('2027-01', 3_000)).toMatchObject({ sessions: 3_600, base: 3_000, regla: '2026-12 + 20 %' });
+    expect(metaDelMes('2027-02', 12_500).sessions).toBe(15_000);
+    expect(mesAnterior('2027-01')).toBe('2026-12');
+    expect(mesAnterior('2027-10')).toBe('2027-09');
+    expect(finDeMes('2027-02')).toBe('2027-02-28');
+    expect(finDeMes('2026-12')).toBe('2026-12-31');
+  });
+
+  it('pide a GA4 el mes anterior completo, solo cuando hace falta', async () => {
+    const pedidos: string[][] = [];
+    const sesionesEntre = async (desde: string, hasta: string) => {
+      pedidos.push([desde, hasta]);
+      return 4_200;
+    };
+    expect((await metaConGa('2026-12', sesionesEntre)).sessions).toBe(10_000);
+    expect(pedidos).toEqual([]);
+    expect((await metaConGa('2027-01', sesionesEntre)).sessions).toBe(5_040);
+    expect(pedidos).toEqual([['2026-12-01', '2026-12-31']]);
+  });
+
+  it('sin el dato del mes anterior no inventa una meta: el ritmo sale igual, sin porcentaje', () => {
+    expect(metaDelMes('2027-03').sessions).toBeNull();
+    const g = pacing([{ date: '20270302', sessionDefaultChannelGroup: 'Direct', sessions: 40 }], '2027-03-03', metaDelMes('2027-03'));
+    expect(g).toMatchObject({ target: null, pct: null, neededPerDay: null, onTrack: null, sessions: 40 });
+  });
+
+  it('los reportes diario y semanal usan la meta que dejó latest.json si es de ese mes', () => {
+    const latest = { goal: { month: '2027-01', target: 3_600 } };
+    expect(objetivoDelMes('2027-01', latest)).toBe(3_600);
+    expect(objetivoDelMes('2027-02', latest)).toBeNull();
+    expect(objetivoDelMes('2026-12', null)).toBe(10_000);
   });
 });

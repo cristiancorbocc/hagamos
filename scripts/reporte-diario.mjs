@@ -1,11 +1,12 @@
 // Reporte diario para el dueño (pedido del 05/12/2026): sesiones de ayer vs anteayer y de los últimos 7 días vs los 7
 // anteriores, las acciones clave (guardar, compartir por WhatsApp, agregar a la pantalla de inicio), SEO y GEO.
-// Solo cuenta visitas a www.chehagamos.com (las pruebas automáticas corren en localhost y quedan afuera).
+// Solo cuenta personas en www.chehagamos.com: sin pruebas, robots ni lectores de links (scripts/lib/ga-limpio.mjs).
 // Uso: GA_PROPERTY_ID=… GA_SA_KEY='{…}' node scripts/reporte-diario.mjs [salida.md]
 // Sin secretos no hace nada. La clave nunca se imprime.
 import { writeFileSync } from 'node:fs';
 import { accessToken, gaReport, gscQuery } from './lib/ga.mjs';
-import { GOAL } from './lib/goal.mjs';
+import { SOLO_PERSONAS } from './lib/ga-limpio.mjs';
+import { finDeMes, leerLatest, objetivoDelMes } from './lib/goal.mjs';
 import { armarReporte } from './lib/reporte-formato.mjs';
 
 const PROPERTY = process.env.GA_PROPERTY_ID?.trim();
@@ -24,7 +25,8 @@ const RANGOS = [
   { name: 'semanaPrevia', startDate: '14daysAgo', endDate: '8daysAgo' },
 ];
 const SEMANAS = RANGOS.slice(2);
-const HOST = { filter: { fieldName: 'hostName', inListFilter: { values: ['www.chehagamos.com', 'chehagamos.com'] } } };
+// Solo personas, con el mismo filtro que la meta del mes (dueño 08/12; auditoría MED-02): scripts/lib/ga-limpio.mjs.
+const HOST = SOLO_PERSONAS;
 const y = (...exprs) => ({ andGroup: { expressions: [HOST, ...exprs] } });
 const ga = (body) => gaReport(token, PROPERTY, body);
 
@@ -34,6 +36,7 @@ const par = (m, a, p) => ({ actual: m[a] ?? 0, previo: m[p] ?? 0 });
 // Ayer según Buenos Aires (la propiedad de GA está en esa zona horaria).
 const hoyBA = new Date().toLocaleDateString('en-CA', { timeZone: 'America/Argentina/Buenos_Aires' });
 const ayer = new Date(Date.parse(`${hoyBA}T12:00:00Z`) - 86400000).toISOString().slice(0, 10);
+const mesMeta = ayer.slice(0, 7);
 
 const IA = 'chatgpt|openai|perplexity|gemini|bard|copilot|claude';
 const [totales, eventos, canales, organicas, ia, mes] = await Promise.all([
@@ -57,7 +60,7 @@ const [totales, eventos, canales, organicas, ia, mes] = await Promise.all([
     metrics: [{ name: 'sessions' }],
     dimensionFilter: y({ filter: { fieldName: 'sessionSource', stringFilter: { matchType: 'PARTIAL_REGEXP', value: IA, caseSensitive: false } } }),
   }),
-  ga({ dateRanges: [{ startDate: `${GOAL.month}-01`, endDate: 'yesterday' }], dimensionFilter: HOST, metrics: [{ name: 'sessions' }] }),
+  ga({ dateRanges: [{ startDate: `${mesMeta}-01`, endDate: 'yesterday' }], dimensionFilter: HOST, metrics: [{ name: 'sessions' }] }),
 ]);
 
 // Con un solo rango GA no agrega la dimensión dateRange: se completa a mano.
@@ -113,9 +116,11 @@ try {
   console.log(`::warning::Search Console no disponible: ${e.message}`);
 }
 
-const finMes = new Date(Date.UTC(Number(GOAL.month.slice(0, 4)), Number(GOAL.month.slice(5, 7)), 0)).toISOString().slice(0, 10);
+const finMes = finDeMes(mesMeta);
 const diasRestantes = Math.max(0, Math.round((Date.parse(finMes) - Date.parse(ayer)) / 86400000));
-const meta = ayer.startsWith(GOAL.month) ? { mes: mes[0]?.sessions ?? 0, objetivo: GOAL.sessions, diasRestantes } : null;
+// Meta: la que dejó ga-report.mjs en latest.json (10.000 en diciembre; desde enero, el mes anterior + 20 %).
+const objetivo = objetivoDelMes(mesMeta, leerLatest());
+const meta = objetivo ? { mes: mes[0]?.sessions ?? 0, objetivo, diasRestantes } : null;
 
 const md = armarReporte({
   fecha: ayer,

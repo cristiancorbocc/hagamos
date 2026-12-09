@@ -46,8 +46,11 @@ contestó las 8 "decisiones que chocan con la meta" y pidió arrancar por lo urg
   Desde el turno de las 12:30 del 09/12 una pieza puede decir "hoy" o "este finde"; solo tiene que ser verdad el día
   que sale (ni fechas pasadas ni eventos sin funciones). Las reservas siguen atemporales.
 - **Meta de visitas: 10.000** ("Podemos bajar la meta a 10.000"): `scripts/lib/goal.mjs`. Dato que se le dio: con ~30
-  personas por día, ni con Google duplicando cada semana diciembre pasa de ~6.100. 👤 Confirmar si los 10.000 son de
-  diciembre o de enero.
+  personas por día, ni con Google duplicando cada semana diciembre pasa de ~6.100. Confirmado el mismo día: «Son para diciembre. Luego el
+  objetivo tiene que ser 20% de crecimiento por mes en 2027.» Regla: cada mes de 2027 = visitas reales (solo personas)
+  del mes anterior + 20 %, calculada sola a las 04:30 (`metaConGa` en `goal.mjs` → `latest.json` → `goal`, con
+  `base` y `regla`); si GA4 no da el dato, no se inventa meta. Una sola definición de visita para la meta y los
+  reportes diario y semanal: `scripts/lib/ga-limpio.mjs` (auditoría MED-02).
 - **Juegos: partidas más cortas, mínimo 20 minutos** ("¿Bajar el tiempo? Sí, podemos, pero un mínimo de 20'"): sin
   empuje a 40 minutos; la partida arranca con 2 preguntas por ronda (~31 min con 2 equipos, sin sacar rondas) y un
   test frena cualquier armado de menos de 20 (`MINUTOS_MINIMOS`). La tarjeta dice "desde unos 25 minutos".

@@ -10,7 +10,7 @@ Leé primero `docs/PRINCIPIOS.md` (manda sobre todo) y `docs/PLAN_TRAFICO.md`.
 ## Qué es hoy
 - Sitio web estático (www.chehagamos.com) para encontrar **qué hacer en Buenos Aires**: agenda verificada, lugares, mapa,
   listas por tipo, recorridos, Armá tu salida, test, guías (SEO/GEO) y versión en inglés para turistas.
-- Público: 18 a 65 años, residentes y turistas. Meta: 10.000 visitas orgánicas en diciembre de 2026 (dueño, 09/12; antes 100.000).
+- Público: 18 a 65 años, residentes y turistas. Meta: 10.000 visitas orgánicas en diciembre de 2026 y, desde enero de 2027, +20 % por mes sobre las reales del mes anterior (dueño, 09/12; `latest.json` → `goal`).
 - Nunca "app" en un texto visible. Sin cuentas, sin backend, sin pagos ni publicidad.
 
 ## Cómo decidir

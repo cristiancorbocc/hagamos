@@ -40,8 +40,9 @@ Horas de Buenos Aires (UTC−3).
   monotributo ni empresa (dueño, 09/12) no hay acceso; TikTok sigue en bandeja y el código queda apagado.
 - **09/12 — Auditoría total y decisiones del dueño** (informe `docs/AUDITORIA_TOTAL_2026-12.md`, sin commitear: datos
   internos; detalle en `DECISIONS.md`): redes a **6 por día desde el 10/12**; **sin vigencia de 7 días** (reservas
-  atemporales) con control de **locución repetida** (45 días); **meta 10.000**; juegos ≈31 min (piso 20); **River como
-  plan, sin cuota**; registro = función a futuro. Firma de ClaudiA dice que es una IA; Maps (`gastronomia-umbral`)
+  atemporales) con control de **locución repetida** (45 días); **meta 10.000 en diciembre y +20 %/mes en 2027**
+  (sola, `goal.mjs`; reportes con el mismo filtro de personas, MED-02); juegos ≈31 min (piso 20); **River como plan,
+  sin cuota**; registro = función a futuro; Héctor Veira fuera de Famoso por barrio (criterio 5, JUE-01). Firma de ClaudiA dice que es una IA; Maps (`gastronomia-umbral`)
   **pausada**. RED-31: placas sin huella o de diseño viejo se redibujan solas, la portada guarda su huella y el video
   se rearma si se redibujó algo. Guardia de armonía sin "portada X → X". **Letra de la marca**: el robot de GitHub
   dibujaba con DejaVu (portadas desde el 07/12); arreglado en `fonts.mjs` (familia exacta por peso + fontconfig).
@@ -53,8 +54,7 @@ Horas de Buenos Aires (UTC−3).
   huecos: ferias 0, gastronomía 2, stand-up 4, fiestas 11 (mínimos del parte: 300, 10, 10, 10, 15).
 - 08/12, redes (detalle en `DECISIONS.md`, `docs/REDES_BUENAS_PRACTICAS.md`): mini-mapa real de OpenStreetMap, una
   sola zona segura, copy por red, música propia en todo video, robot "en tiempo y en forma", 12 formatos (tope 2/día).
-  👤 En YouTube Studio, pasar a privado BaL24Ls9tVY, u7fLWf3ts6k, IH5IphQsGmI (duplica mZhnhyHi8nU) y uno del par
-  CfpR0DX7nuA / seL3P1lfeLY (el token del robot no puede; auditoría RED-01 y RED-40).
+  YouTube limpio (dueño, 09/12): duplicados en privado; BaL24Ls9tVY ya no existe ("no disponible").
 - 08/12: **orquestador / COO** (`.claude/agents/orquestador.md`, `/orquestar`, rutinas 11:30 y 23:30); propuestas de
   difusión por mail a las 9; Firecrawl v2. Sitio: inglés para turistas (`/en`), guía y recorrido de River, Juegos
   porteños (`/juegos`, Beta), Ideas con subsecciones, medición sin robots de Meta; JS de entrada en 150 de 150 kB.
@@ -67,7 +67,8 @@ Horas de Buenos Aires (UTC−3).
   rearmó a las 12:31–12:38 los 7 videos pendientes con las placas nuevas; el de las 12:30 conserva 0,2 s de portada
   vieja. Mirar la próxima portada que dibuje el robot. 10/12: primer día con 6 turnos. "Prueba de video" (solo en
   push) falla desde el 08/12 (RED-16).
-- 👤 Meta 10.000 (09/12): ¿de diciembre o de enero? Con ~31 personas por día, diciembre pide ~425 por día.
+- Meta (dueño, 09/12): 10.000 en diciembre; desde enero, visitas reales del mes anterior + 20 %, calculada sola
+  (`goal.mjs`). Con ~31 personas por día diciembre proyecta ~940: hace falta ~425 por día.
 - 👤 Gastronomía (09/12): aprobar la rutina "Curador gastronómico" (15:00, `DECISIONS.md`) y borrar la tarea local pausada
   `gastronomia-umbral`. Mientras, la tanda la hace la mejora diaria; lo próximo: los 11 Icónicos de `candidatos.json`.
 - 👤 TikTok en bandeja (sin empresa, 09/12): publicar desde la notificación también de día, no todo junto a la noche:

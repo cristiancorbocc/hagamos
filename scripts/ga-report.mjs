@@ -10,7 +10,8 @@
 import { createSign } from 'node:crypto';
 import { mkdirSync, readFileSync, readdirSync, writeFileSync } from 'node:fs';
 import { agruparFuentes } from './lib/fuentes-trafico.mjs';
-import { GOAL, pacing } from './lib/goal.mjs';
+import { LIMPIO } from './lib/ga-limpio.mjs';
+import { metaConGa, metaDelMes, pacing } from './lib/goal.mjs';
 
 const PROPERTY = process.env.GA_PROPERTY_ID?.trim();
 const KEY_JSON = process.env.GA_SA_KEY?.trim();
@@ -50,25 +51,7 @@ async function accessToken() {
   return (await res.json()).access_token;
 }
 
-// Personas, no robots (auditoría del 08/12/2026, docs/AUDITORIA_ANALYTICS.md). GA4 no deja filtrar por dominio,
-// pantalla ni ciudad en su configuración, así que el filtro va en cada consulta y vale también hacia atrás:
-// - solo el dominio publicado (las pruebas en localhost sumaron 213 sesiones el 04/12);
-// - sin las pantallas de robots: 2000×2000 (lector de links de Meta), 412×823 (Lighthouse), 800×600, 1024×1024 y
-//   1920×10000 (capturas automáticas);
-// - sin las ciudades de centros de datos de Meta, Microsoft (GitHub Actions), Amazon y Google, donde no vive nuestro
-//   público y desde donde entran los lectores de links con pantallas comunes.
-export const PANTALLAS_ROBOT = ['2000x2000', '412x823', '800x600', '1024x1024', '1920x10000'];
-export const CIUDADES_CENTRO_DE_DATOS = [
-  'Prineville', 'Forest City', 'Altoona', 'Lulea', 'Dublin', 'Fort Worth', 'Springfield', // Meta
-  'Des Moines', 'Boydton', 'San Antonio', 'Phoenix', 'Flint Hill', 'Cheyenne', // Microsoft
-  'Boardman', 'Ashburn', 'Moses Lake', // Amazon
-  'Council Bluffs', 'The Dalles', // Google
-];
-const LIMPIO = [
-  { filter: { fieldName: 'hostName', stringFilter: { value: 'www.chehagamos.com' } } },
-  { notExpression: { filter: { fieldName: 'screenResolution', inListFilter: { values: PANTALLAS_ROBOT } } } },
-  { notExpression: { filter: { fieldName: 'city', inListFilter: { values: CIUDADES_CENTRO_DE_DATOS } } } },
-];
+// Personas, no robots: el filtro vive en scripts/lib/ga-limpio.mjs (una sola definición de visita).
 /** Suma el filtro de personas al de la consulta (si tiene). `bruto: true` = sin filtrar, para comparar. */
 function conLimpio(body) {
   const { bruto, ...rest } = body;
@@ -303,19 +286,31 @@ const topicPages = blogEvents.filter((r) => r.eventName === 'page_view' && r.pag
 
 // Meta del mes: sesiones por día y canal desde el día 1, ritmo necesario y proyección.
 const today = new Date(Date.now() - 3 * 3600e3).toISOString().slice(0, 10);
+const mesMeta = today.slice(0, 7);
 const goalRows = today.slice(8, 10) === '01'
   ? []
   : await report(token, {
-      dateRanges: [{ startDate: `${GOAL.month}-01`, endDate: 'yesterday' }],
+      dateRanges: [{ startDate: `${mesMeta}-01`, endDate: 'yesterday' }],
       dimensions: [{ name: 'date' }, { name: 'sessionDefaultChannelGroup' }],
       metrics: [{ name: 'sessions' }, { name: 'engagedSessions' }],
       limit: 1000,
     });
+// Desde enero 2027 la meta sale de las sesiones del mes anterior (mismo filtro de personas). Si GA falla, sin meta.
+let metaDelMesActual;
+try {
+  metaDelMesActual = await metaConGa(mesMeta, async (startDate, endDate) =>
+    (await report(token, { dateRanges: [{ startDate, endDate }], metrics: [{ name: 'sessions' }] }))[0]?.sessions ?? 0,
+  );
+} catch (e) {
+  console.log(`::warning::Meta del mes sin calcular (${String(e.message).slice(0, 120)})`);
+  metaDelMesActual = metaDelMes(mesMeta);
+}
 
 const out = {
   generatedAt: new Date().toISOString(),
-  // Meta: 10.000 visitas (sesiones) en el mes (dueño, 09/12/2026). neededPerDay = ritmo que falta; pace7 = promedio de los últimos 7 días.
-  goal: pacing(goalRows, today),
+  // Meta (dueño, 09/12/2026): 10.000 sesiones en diciembre; desde enero 2027, las del mes anterior + 20 % (scripts/lib/goal.mjs).
+  // neededPerDay = ritmo que falta; pace7 = promedio de los últimos 7 días.
+  goal: pacing(goalRows, today, metaDelMesActual),
   note: 'Datos agregados de GA4, solo personas: www.chehagamos.com sin pantallas ni ciudades de robots (docs/AUDITORIA_ANALYTICS.md). El número principal es engagedSessions (sesiones con interacción). Rangos: hasta ayer.',
   // Lo que GA muestra sin filtrar (28 días), para ver cuánto ruido se sacó.
   bruto28: bruto28 ? { ...bruto28, personasPct: bruto28.sessions ? Math.round(((totals28[0]?.sessions ?? 0) / bruto28.sessions) * 100) : null } : null,

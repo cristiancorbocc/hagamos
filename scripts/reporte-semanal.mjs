@@ -1,11 +1,12 @@
 // Reporte semanal para el dueño (pedido del 05/12/2026): los últimos 7 días (los lunes, de lunes a domingo) contra los
 // 7 anteriores. Sesiones, día por día, acciones clave (guardar, compartir por WhatsApp, pantalla de inicio), canales,
-// páginas de entrada, meta del mes, SEO y GEO. Solo cuenta visitas a www.chehagamos.com (sin pruebas automáticas).
+// páginas de entrada, meta del mes, SEO y GEO. Solo cuenta personas (sin pruebas ni robots: scripts/lib/ga-limpio.mjs).
 // Uso: GA_PROPERTY_ID=… GA_SA_KEY='{…}' node scripts/reporte-semanal.mjs [salida.md]
 // Sin secretos no hace nada. La clave nunca se imprime.
 import { writeFileSync } from 'node:fs';
 import { accessToken, gaReport, gscQuery } from './lib/ga.mjs';
-import { GOAL } from './lib/goal.mjs';
+import { SOLO_PERSONAS } from './lib/ga-limpio.mjs';
+import { finDeMes, leerLatest, objetivoDelMes } from './lib/goal.mjs';
 import { armarReporteSemanal, rangoSemana } from './lib/reporte-formato.mjs';
 
 const PROPERTY = process.env.GA_PROPERTY_ID?.trim();
@@ -21,6 +22,7 @@ const hoyBA = new Date().toLocaleDateString('en-CA', { timeZone: 'America/Argent
 const DIA = 86400000;
 const iso = (ms) => new Date(ms).toISOString().slice(0, 10);
 const hoyMs = Date.parse(`${hoyBA}T12:00:00Z`);
+const mesMeta = new Date(hoyMs - 86400000).toISOString().slice(0, 7);
 // Los 7 días que terminan ayer. Los lunes (corrida automática) es la semana de lunes a domingo.
 const ultimo = hoyMs - DIA;
 const desde = iso(ultimo - 6 * DIA);
@@ -33,7 +35,8 @@ const RANGOS = [
   { name: 'semana', startDate: desde, endDate: hasta },
   { name: 'previa', startDate: desdePrev, endDate: hastaPrev },
 ];
-const HOST = { filter: { fieldName: 'hostName', inListFilter: { values: ['www.chehagamos.com', 'chehagamos.com'] } } };
+// Solo personas, con el mismo filtro que la meta del mes (dueño 08/12; auditoría MED-02): scripts/lib/ga-limpio.mjs.
+const HOST = SOLO_PERSONAS;
 const y = (...exprs) => ({ andGroup: { expressions: [HOST, ...exprs] } });
 const ga = (body) => gaReport(token, PROPERTY, body);
 const porRango = (rows, metric) => Object.fromEntries(RANGOS.map((r) => [r.name, rows.filter((x) => x.dateRange === r.name).reduce((s, x) => s + x[metric], 0)]));
@@ -70,7 +73,7 @@ const [totales, porDia, eventos, canales, paginas, organicas, ia, mes] = await P
     metrics: [{ name: 'sessions' }],
     dimensionFilter: y({ filter: { fieldName: 'sessionSource', stringFilter: { matchType: 'PARTIAL_REGEXP', value: IA, caseSensitive: false } } }),
   }),
-  ga({ dateRanges: [{ startDate: `${GOAL.month}-01`, endDate: 'yesterday' }], dimensionFilter: HOST, metrics: [{ name: 'sessions' }] }),
+  ga({ dateRanges: [{ startDate: `${mesMeta}-01`, endDate: 'yesterday' }], dimensionFilter: HOST, metrics: [{ name: 'sessions' }] }),
 ]);
 
 const tot = (metric) => par(porRango(totales, metric));
@@ -135,9 +138,11 @@ try {
 }
 
 const ayer = dia(1);
-const finMes = new Date(Date.UTC(Number(GOAL.month.slice(0, 4)), Number(GOAL.month.slice(5, 7)), 0)).toISOString().slice(0, 10);
+const finMes = finDeMes(mesMeta);
 const diasRestantes = Math.max(0, Math.round((Date.parse(finMes) - Date.parse(ayer)) / DIA));
-const meta = ayer.startsWith(GOAL.month) ? { mes: mes[0]?.sessions ?? 0, objetivo: GOAL.sessions, diasRestantes } : null;
+// Meta: la que dejó ga-report.mjs en latest.json (10.000 en diciembre; desde enero, el mes anterior + 20 %).
+const objetivo = objetivoDelMes(mesMeta, leerLatest());
+const meta = objetivo ? { mes: mes[0]?.sessions ?? 0, objetivo, diasRestantes } : null;
 
 const md = armarReporteSemanal({
   desde,

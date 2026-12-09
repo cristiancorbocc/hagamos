@@ -39,7 +39,7 @@ export function snapshotMarkdown(s) {
     'La arma `scripts/growth-snapshot.mjs` para el motor de crecimiento diario. Todo sale de archivos del repo (y el clima de Open-Meteo).',
     '',
     '## Meta de visitas',
-    `- ${n(g.sessions)} sesiones en ${g.month ?? 'el mes'} (${g.pct ?? 0} % de ${n(g.target)}); ritmo de 7 días: ${n(g.pace7)} por día; hacen falta ${n(g.neededPerDay)} por día. Proyección: ${n(g.projection)}.`,
+    `- ${n(g.sessions)} sesiones en ${g.month ?? 'el mes'} (${g.target == null ? 'meta sin calcular' : `${g.pct ?? 0} % de ${n(g.target)}`}${g.regla ? `, regla: ${g.regla}` : ''}); ritmo de 7 días: ${n(g.pace7)} por día; hacen falta ${n(g.neededPerDay)} por día. Proyección: ${n(g.projection)}.`,
     `- Por canal: ${Object.entries(g.byChannel ?? {}).map(([k, v]) => `${k} ${v}`).join(' · ') || 'sin datos'}.`,
     `- Entradas principales: ${(s.analytics?.landings ?? []).slice(0, 5).map((l) => `${l.landingPage} (${l.sessions})`).join(' · ') || 'sin datos'}.`,
     `- Búsquedas internas sin resultado: ${(s.analytics?.noResults ?? []).length}.`,
