@@ -1,5 +1,24 @@
 # DECISIONS — MVP local HAGAMOS (2026-11-10)
 
+## Agenda y redes: la copia oculta de un plan repetido redirige y no sale en redes (09/12/2026, auditoría CUR-02)
+
+Hueco que dejaron CUR-02 y RED-17: de dos copias de un plan, el sitio muestra la que dura más y la otra no tiene
+ficha (`/agenda/<id>` daba 404). Las redes leían los JSON crudos, con esa copia adentro, así que una pieza que la
+linkeaba pasaba todos los controles y su link no llevaba a nada. Una copia que hoy se ve puede quedar oculta mañana.
+
+- **Una sola cuenta para todos:** `agendaConPagina` (`src/events/importer.ts`) devuelve lo que tiene ficha (`armarAgenda`
+  dentro de los 90 días, igual que `CURRENT_EVENTS`) y, por cada copia oculta, el id de la que se ve. Un test compara
+  esa cuenta con las fichas que genera el build.
+- **Sitio:** el build publica la lista en `/api/agenda-redirecciones.json` y `functions/_middleware.ts` redirige con
+  301 (caché de una hora) la ficha que da 404 y está en la lista, con los mismos parámetros y UTM. Sirve para los links
+  ya compartidos y para los buscadores. Con la skill `appsec-hardening-guardian`: destino de lista cerrada, ids con
+  patrón y siempre `/agenda/<id>` del mismo host; sin la lista, queda el 404.
+- **Redes:** `leerAgenda` (`threads.mjs`) devuelve la agenda que muestra el sitio (antes: los JSON crudos). La copia
+  oculta cuenta como ausente: `validate.mjs` frena la pieza y dice qué id linkear, y `reemplazo.mjs` la cambia por una
+  reserva en su turno. Lo usan también `publish.mjs` y `x.mjs` (Threads y X juzgan contra la misma agenda).
+- Hoy no hay ninguna copia oculta (263 fichas): el arreglo es preventivo. Tests en `src/events/redirecciones.test.ts`,
+  `src/seo/redirect.test.ts` y `src/social/agenda-visible.test.ts`.
+
 ## Fotos ilustrativas sin personas reconocibles (09/12/2026, CON-01)
 
 Dueño: «Sí» (la gente cree que el artista de la foto toca en el plan). Afuera de los bancos de referencia y de 35

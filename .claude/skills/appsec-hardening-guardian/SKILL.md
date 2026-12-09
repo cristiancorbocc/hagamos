@@ -43,6 +43,14 @@ Reglas:
 - **Texto para compartir** (WhatsApp, `mailto:`): `encodeURIComponent`, nunca HTML.
 - **Datos de fuentes externas** (agenda): se guardan como texto plano (`htmlToText`) y se muestran como texto.
 
+## Redirecciones (`functions/_middleware.ts`)
+- Host viejo o sin www → 301 a `https://www.chehagamos.com` con la misma ruta (`canonicalRedirect`).
+- Copia oculta de un plan repetido (09/12/2026) → 301 a la copia que se ve, solo cuando `/agenda/<id>` da 404. El
+  destino sale de la lista cerrada que escribe el build (`/api/agenda-redirecciones.json`), nunca de la URL; los dos ids
+  pasan un patrón (minúsculas, números y guiones) y el destino siempre es `/agenda/<id>` del mismo host. Si la lista
+  falta o está rota, queda el 404. Tests: `src/seo/redirect.test.ts` (incluye destinos maliciosos).
+- Una redirección nueva sigue la misma vara: lista cerrada, destino interno validado y test con casos de ataque.
+
 ## Secretos
 - Nunca en el código, en el chat ni en logs. Solo GitHub Secrets (los carga el dueño). La llave de Google Analytics
   vive fuera del repo.

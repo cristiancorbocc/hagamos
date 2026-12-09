@@ -1,9 +1,25 @@
 // Cloudflare Pages Functions: una sola dirección para el sitio (bueno para Google y para quien comparte links).
 // hagamos.pages.dev (la dirección vieja) y chehagamos.com (sin www) redirigen con 301 a https://www.chehagamos.com,
 // conservando la ruta y los filtros. Las vistas previas (<algo>.hagamos.pages.dev) no se tocan.
+//
+// Planes repetidos (dueño, 09/12/2026): de dos copias de un mismo plan, el sitio muestra la que dura más y la otra no
+// tiene página. Quien abre /agenda/<copia oculta> (un link compartido, una red, un buscador) va con 301 a la copia que
+// se ve, con los mismos filtros y UTM. La lista la escribe el build (scripts/prerender.mjs, `agendaConPagina` en
+// src/events/importer.ts) y se lee solo cuando esa ficha no existe (404): el resto del sitio no paga nada.
+// Seguridad (skill appsec-hardening-guardian): el destino sale de esa lista cerrada, nunca de la URL; los dos ids se
+// validan contra un patrón y la redirección va siempre a /agenda/<id> del mismo sitio (sin redirección abierta).
 
 export const CANONICAL_HOST = 'www.chehagamos.com';
 const OLD_HOSTS = new Set(['hagamos.pages.dev', 'chehagamos.com']);
+
+/** Dónde publica el build las copias ocultas de la agenda: { "<id oculto>": "<id de la copia que se ve>" }. */
+export const AGENDA_REDIRECCIONES_PATH = '/api/agenda-redirecciones.json';
+/** Id de una actividad (cur-, tba-, ct-, pl-…): minúsculas, números y guiones; nada de barras, puntos, % ni mayúsculas. */
+const ID_FICHA = /^[a-z0-9][a-z0-9-]{0,159}$/;
+/** Ficha de una actividad: /agenda/<id>, con o sin barra final. */
+const RUTA_FICHA = /^\/agenda\/([a-z0-9][a-z0-9-]{0,159})\/?$/;
+/** El navegador recuerda la redirección una hora: si la copia que se ve sale de la agenda, la oculta vuelve sola. */
+const CACHE_REDIRECCION = 'public, max-age=3600';
 
 /** Adónde redirigir (o null si la dirección ya es la buena o es una vista previa). */
 export function canonicalRedirect(href: string): string | null {
@@ -15,7 +31,48 @@ export function canonicalRedirect(href: string): string | null {
   return url.toString();
 }
 
-export const onRequest = async (context: { request: Request; next: () => Promise<Response> }): Promise<Response> => {
+/**
+ * Adónde va la ficha de una copia oculta: /agenda/<id de la copia que se ve>, en el mismo sitio (o vista previa) y con
+ * los mismos parámetros. null si la ruta no es una ficha, si el id no está en la lista o si el destino no es un id válido.
+ */
+export function copiaVisible(href: string, redirecciones: unknown): string | null {
+  const url = new URL(href);
+  const id = RUTA_FICHA.exec(url.pathname)?.[1];
+  if (!id || typeof redirecciones !== 'object' || redirecciones === null || !Object.hasOwn(redirecciones, id)) return null;
+  const destino: unknown = (redirecciones as Record<string, unknown>)[id];
+  if (typeof destino !== 'string' || !ID_FICHA.test(destino) || destino === id) return null;
+  url.pathname = `/agenda/${destino}`;
+  url.hash = '';
+  return url.toString();
+}
+
+/** Lo que Cloudflare le pasa al middleware (solo lo que se usa). ASSETS: los archivos publicados del sitio. */
+export interface ContextoPages {
+  request: Request;
+  next: () => Promise<Response>;
+  env?: { ASSETS?: { fetch: (input: string) => Promise<Response> } };
+}
+
+/** La lista que publicó el build; null si falta o no se puede leer (entonces la ficha queda en 404, como antes). */
+async function leerRedirecciones(context: ContextoPages): Promise<unknown> {
+  const assets = context.env?.ASSETS;
+  if (!assets) return null;
+  try {
+    const res = await assets.fetch(new URL(AGENDA_REDIRECCIONES_PATH, context.request.url).toString());
+    return res.ok ? await res.json() : null;
+  } catch {
+    return null;
+  }
+}
+
+export const onRequest = async (context: ContextoPages): Promise<Response> => {
   const target = canonicalRedirect(context.request.url);
-  return target ? Response.redirect(target, 301) : context.next();
+  if (target) return Response.redirect(target, 301);
+  const res = await context.next();
+  const { method, url } = context.request;
+  if (res.status !== 404 || (method !== 'GET' && method !== 'HEAD') || !RUTA_FICHA.test(new URL(url).pathname)) return res;
+  const destino = copiaVisible(url, await leerRedirecciones(context));
+  if (!destino) return res;
+  await res.body?.cancel().catch(() => undefined);
+  return new Response(null, { status: 301, headers: { Location: destino, 'Cache-Control': CACHE_REDIRECCION } });
 };

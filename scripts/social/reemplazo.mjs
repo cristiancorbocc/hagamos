@@ -2,18 +2,19 @@
 // contenido. Siempre hay que mantener la hora de publicación."
 //
 // Al arrancar cada turno, para cada pieza de HOY que todavía no salió, se mira la agenda a la hora de su turno
-// (motivoReemplazo): un evento citado que ya no está en la agenda (el Quality Gate saca a diario lo terminado, con
-// fuente caída o a más de 4 h), la regla de 4 h (vigencia de threads.mjs) o una actividad "solo web". Si no llega, en
-// su lugar entra una pieza del banco de reserva (content/social/reserva/): contenido atemporal (lugares y escapadas, sin
-// "hoy", "mañana" ni eventos con fecha) que pasa validatePost para ese turno. Se escribe en la cola con la misma fecha y
-// hora, la original queda en content/social/reemplazadas/ y el uso en content/social/reserva/usadas.json (una reserva no
-// vuelve antes de 45 días). Después redes.yml dibuja las placas (render.mjs) y el video sale en el mismo turno.
+// (motivoReemplazo): un evento citado que ya no está en la agenda que muestra el sitio (el Quality Gate saca a diario lo
+// terminado, con fuente caída o a más de 4 h; y de un plan repetido se ve una sola copia, dueño 09/12/2026), la regla de
+// 4 h (vigencia de threads.mjs) o una actividad "solo web". Si no llega, en su lugar entra una pieza del banco de
+// reserva (content/social/reserva/): contenido atemporal (lugares y escapadas, sin "hoy", "mañana" ni eventos con fecha)
+// que pasa validatePost para ese turno. Se escribe en la cola con la misma fecha y hora, la original queda en
+// content/social/reemplazadas/ y el uso en content/social/reserva/usadas.json (una reserva no vuelve antes de 45 días).
+// Después redes.yml dibuja las placas (render.mjs) y el video sale en el mismo turno.
 // Desde el 09/12/2026 (auditoría, CUR-01/ING-01/AUT-07/RED-17) el evento que desaparece de la agenda lo resuelve este
 // paso y no src/social/cola.test.ts, que rompía el check de todo el repo.
 //   node scripts/social/reemplazo.mjs hoy|AAAA-MM-DD [--prueba]   → imprime los stems reemplazados (uno por línea)
 import { existsSync, mkdirSync, readFileSync, readdirSync, writeFileSync } from 'node:fs';
 import { contextoTemporal } from './contexto-temporal.mjs';
-import { baEpoch, leerAgenda, vigencia } from './threads.mjs';
+import { baEpoch, copiaQueSeVe, leerAgenda, vigencia } from './threads.mjs';
 import { SLOT_STEM, faltantesEnAgenda, queueStems, validatePost } from './validate.mjs';
 import { soloWebProblems } from './vigencia7.mjs';
 
@@ -36,13 +37,17 @@ const ahoraEnBA = () => {
 
 /**
  * ¿La pieza no llega a su turno por la agenda? Devuelve el motivo o null:
- * - cita un evento que ya no está en la agenda (link /agenda/<id>, sources o threads.evento: faltantesEnAgenda);
+ * - cita un evento que ya no está en la agenda que muestra el sitio (link /agenda/<id>, sources o threads.evento:
+ *   faltantesEnAgenda), o la copia oculta de un plan repetido, que no tiene ficha (leerAgenda);
  * - no llega a la regla de 4 h a la hora de su turno (terminado, empieza en menos de 4 h o es hoy sin hora);
  * - nombra una actividad "solo web" (redes: false, dueño 08/12/2026).
  */
 export function motivoReemplazo(post, agenda) {
   if (!post || post.borrado || !/^\d{2}:\d{2}$/.test(post.publishAt ?? '')) return null;
-  const motivos = faltantesEnAgenda(post, agenda).map((id) => `"${id}" ya no está en la agenda`);
+  const motivos = faltantesEnAgenda(post, agenda).map((id) => {
+    const visible = copiaQueSeVe(id, agenda);
+    return visible ? `"${id}" es la copia repetida que el sitio no muestra (se ve "${visible}")` : `"${id}" ya no está en la agenda`;
+  });
   if (/^https:\/\//.test(post.link ?? '')) {
     const vig = vigencia(post, agenda, baEpoch(post.date, post.publishAt), post.date);
     motivos.push(...vig.chequeos.filter((c) => !c.ok && !c.faltante).map((c) => c.motivo));

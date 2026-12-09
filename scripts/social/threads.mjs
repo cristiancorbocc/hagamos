@@ -11,6 +11,7 @@
 import { existsSync, mkdirSync, readFileSync, readdirSync, writeFileSync } from 'node:fs';
 import { createHash } from 'node:crypto';
 import { findSecrets } from '../security/gate.mjs';
+import { agendaConPagina, todayInBuenosAires } from '../../src/events/importer.ts';
 import { cabeceraHilo, retomaTexto } from './feed-armonia.mjs';
 
 export const TH = 'https://graph.threads.net/v1.0';
@@ -236,11 +237,30 @@ export function eventosDelPost(post, agenda) {
   return [...ids].map((id) => byId.get(id) ?? { id, title: id, faltante: true });
 }
 
-export function leerAgenda() {
+/**
+ * La agenda que muestra el sitio, a partir de los datos crudos (dueño, 09/12/2026; auditoría CUR-02): la misma validación,
+ * fecha y deduplicación que el build (`agendaConPagina` de src/events/importer.ts, la cuenta que genera las fichas
+ * /agenda/<id>). No están lo terminado, lo inválido ni la copia oculta de un plan repetido (su ficha no existe: el sitio
+ * la redirige con 301 a la que se ve). `agenda.ocultas`: id de cada copia oculta → id de la copia que se ve.
+ */
+export function agendaDelSitio(raw, curated, hoy = todayInBuenosAires()) {
+  const { eventos, redirecciones } = agendaConPagina(raw, curated, hoy);
+  return Object.assign(eventos, { ocultas: redirecciones });
+}
+
+/**
+ * La agenda contra la que se juzga cada pieza: la que muestra el sitio hoy (content/events.json +
+ * content/curated-events.json por agendaDelSitio). Antes se leían los JSON crudos, con las copias ocultas y lo inválido:
+ * una pieza que linkeaba una copia oculta pasaba todos los controles y su link no llevaba a ninguna ficha.
+ */
+export function leerAgenda(hoy = todayInBuenosAires()) {
   const read = (f) => (existsSync(f) ? JSON.parse(readFileSync(f, 'utf8')) : []);
   const ev = read('content/events.json');
-  return [...read('content/curated-events.json'), ...(Array.isArray(ev) ? ev : (ev.events ?? []))];
+  return agendaDelSitio(Array.isArray(ev) ? ev : (ev.events ?? []), read('content/curated-events.json'), hoy);
 }
+
+/** Si `id` es la copia oculta de un plan repetido, el id de la copia que el sitio muestra en su lugar; si no, null. */
+export const copiaQueSeVe = (id, agenda) => (agenda?.ocultas && Object.hasOwn(agenda.ocultas, id) ? agenda.ocultas[id] : null);
 
 /** Vigencia de toda la publicación: si UN evento no llega a las 4 h (o no está en la agenda), no sale en Threads. */
 export function vigencia(post, agenda, nowMs, hoy) {

@@ -141,6 +141,8 @@ dura más").** Mismo id, o mismo título con fechas que se pisan, es el mismo pl
 que termina más tarde (a igual final, la más completa), y la otra queda oculta en los datos: vuelve sola si la que se
 ve termina o sale. Antes de elegir se mira la fecha, así que una copia vencida nunca tapa a una vigente. La lista de
 qué copia se ve y cuál queda oculta la escribe el robot de las 03:30 en el bloque "Planes repetidos" de
-`content/agenda/bitacora.md` (no hace falta tocarlo). Código: `armarAgenda` en `src/events/importer.ts`. Por qué: el
+`content/agenda/bitacora.md` (no hace falta tocarlo). Código: `armarAgenda` en `src/events/importer.ts`. La copia
+oculta no tiene ficha, pero su link no se pierde: el sitio lo redirige con 301 a la copia que se ve, y las redes nunca
+la citan, porque juzgan cada pieza contra la misma agenda que muestra el sitio (`agendaConPagina`, 09/12/2026). Por qué: el
 08/12 el gate borró Viva Frida (hasta el 15/03/2027) y Mafalda Inmersiva (hasta el 28/02/2027) como "duplicadas" de
 copias semanales de Turismo BA que vencían ese día, y las dos desaparecieron del sitio.

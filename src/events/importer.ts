@@ -501,6 +501,30 @@ export function armarAgenda(raw: readonly unknown[], curated: readonly unknown[]
   return dedupeDetallado(validos.filter((e) => occursBetween(e, today, e.end)));
 }
 
+/** Id de una actividad en /agenda/<id> (cur-, tba-, ct-, pl-…): minúsculas, números y guiones; el mismo patrón que acepta functions/_middleware.ts. */
+export const ID_AGENDA = /^[a-z0-9][a-z0-9-]{0,159}$/;
+
+/**
+ * Lo que tiene página propia en el sitio: la agenda que se ve (`armarAgenda`) dentro de la ventana de 90 días, el mismo
+ * criterio que `vigente` (agenda.ts) y que CURRENT_EVENTS (entry-server.tsx). Y, para cada copia oculta de un plan
+ * repetido, el id de la copia que se ve en su lugar (dueño, 09/12/2026). Con esto:
+ * - el sitio redirige con 301 /agenda/<oculta> a /agenda/<visible>, así no se pierden los links compartidos
+ *   (scripts/prerender.mjs escribe las redirecciones y las aplica functions/_middleware.ts);
+ * - las redes juzgan cada pieza contra la agenda que se ve (leerAgenda en scripts/social/threads.mjs): una pieza que
+ *   cita una copia oculta no sale, y en su turno la cambia una reserva.
+ * Solo redirige una copia sin página propia a una con página: nunca a sí misma ni en cadena.
+ */
+export function agendaConPagina(raw: readonly unknown[], curated: readonly unknown[], today: string) {
+  const { kept, ocultas } = armarAgenda(raw, curated, today);
+  const eventos = kept.filter((e) => inWindow(e, today));
+  const conPagina = new Set(eventos.map((e) => e.id));
+  const redirecciones: Record<string, string> = {};
+  for (const { oculta, visible } of ocultas) {
+    if (ID_AGENDA.test(oculta.id) && !conPagina.has(oculta.id) && conPagina.has(visible.id)) redirecciones[oculta.id] = visible.id;
+  }
+  return { eventos, redirecciones };
+}
+
 /** Combina lo nuevo con lo existente: actualiza por id, descarta lo vencido y ordena. */
 // Erratas de las fuentes (dueño, 04/12/2026: best-in-class también es escribir sin errores).
 // La agenda se importa tal como la publica cada fuente; si trae una errata, acá se corrige sola en cada

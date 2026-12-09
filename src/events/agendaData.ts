@@ -4,4 +4,7 @@ import rawEvents from '../../content/events.json';
 import curatedEvents from '../../content/curated-events.json';
 import { setAgendaData } from './agenda';
 
-setAgendaData(rawEvents as unknown[], curatedEvents as unknown[]);
+/** Los datos tal como están, para el pre-render: las copias ocultas de planes repetidos y su 301 (entry-server.tsx). */
+export const AGENDA_CRUDA = { raw: rawEvents as unknown[], curated: curatedEvents as unknown[] };
+
+setAgendaData(AGENDA_CRUDA.raw, AGENDA_CRUDA.curated);

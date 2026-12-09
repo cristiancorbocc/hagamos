@@ -112,5 +112,13 @@ for (const [path, data] of Object.entries(openData)) {
 `);
 }
 
+// Planes repetidos (dueño, 09/12/2026): copia oculta → copia que se ve. functions/_middleware.ts la lee cuando una
+// ficha /agenda/<id> no existe y, si es una copia oculta, redirige con 301 a la que se ve.
+const redirecciones = server.AGENDA_REDIRECCIONES;
+const redireccionesFile = join(dist, server.AGENDA_REDIRECCIONES_PATH.slice(1));
+mkdirSync(dirname(redireccionesFile), { recursive: true });
+writeFileSync(redireccionesFile, `${JSON.stringify(redirecciones, null, 1)}
+`);
+
 rmSync(ssrDir, { recursive: true, force: true });
-console.log(`prerender: ${pages.length} páginas + sitemap.xml, robots.txt, llms.txt, _headers, ${Object.keys(markdown).length} archivos Markdown y ${Object.keys(openData).length} archivos de datos`);
+console.log(`prerender: ${pages.length} páginas + sitemap.xml, robots.txt, llms.txt, _headers, ${Object.keys(markdown).length} archivos Markdown, ${Object.keys(openData).length} archivos de datos y ${Object.keys(redirecciones).length} copias repetidas de la agenda que redirigen`);

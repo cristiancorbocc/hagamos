@@ -20,7 +20,7 @@ import { vozElegidaProblems } from './voz-evolutiva.mjs';
 import { vozEditorialProblems } from './voz-editorial.mjs';
 import { factualProblems, vozVsPlacaProblems } from './guion-verificado.mjs';
 import { repetidosProblems, todosLosUsos } from './visual-history.mjs';
-import { baEpoch, leerAgenda, threadsProblems, threadsText, vigencia } from './threads.mjs';
+import { baEpoch, copiaQueSeVe, leerAgenda, threadsProblems, threadsText, vigencia } from './threads.mjs';
 import { xLinkMode, xProblems, xText } from './x.mjs';
 import { calendarioProblems } from './contexto-temporal.mjs';
 import { FEED_DESDE, guardiaArmonia, hiloProblems, portadaProblems } from './feed-armonia.mjs';
@@ -102,7 +102,10 @@ export function idsDeAgenda(post) {
   return [...ids];
 }
 
-/** Ids que cita la pieza y que ya no están en la agenda (content/events.json + content/curated-events.json). */
+/**
+ * Ids que cita la pieza y que no están en la agenda que muestra el sitio (leerAgenda): lo terminado, lo que sacó el
+ * Quality Gate y la copia oculta de un plan repetido, que no tiene ficha propia.
+ */
 export function faltantesEnAgenda(post, agenda = []) {
   const hay = new Set(agenda.map((ev) => ev?.id));
   return idsDeAgenda(post).filter((id) => !hay.has(id));
@@ -110,16 +113,23 @@ export function faltantesEnAgenda(post, agenda = []) {
 
 /**
  * Pieza que todavía no salió y cita un evento que ya no está en la agenda (el Quality Gate saca a diario lo terminado,
- * con fuente caída o a más de 4 h). La frena la validación del turno y, al arrancar el turno, reemplazo.mjs la cambia
- * por una reserva en el mismo horario (dueño, 07/12/2026: "Siempre hay que mantener la hora de publicación").
+ * con fuente caída o a más de 4 h) o la copia oculta de un plan repetido (dueño, 09/12/2026: el sitio muestra la copia
+ * que dura más; la otra no tiene ficha). La frena la validación del turno y, al arrancar el turno, reemplazo.mjs la
+ * cambia por una reserva en el mismo horario (dueño, 07/12/2026: "Siempre hay que mantener la hora de publicación").
  */
 export function agendaFaltanteProblems(post, agenda = []) {
-  return faltantesEnAgenda(post, agenda).map((id) => `agenda: "${id}" ya no está en la agenda (el Quality Gate saca lo terminado, con fuente caída o a más de 4 h): en su turno, reemplazo.mjs cambia la pieza por una reserva en el mismo horario`);
+  const reemplazo = 'en su turno, reemplazo.mjs cambia la pieza por una reserva en el mismo horario';
+  return faltantesEnAgenda(post, agenda).map((id) => {
+    const visible = copiaQueSeVe(id, agenda);
+    return visible
+      ? `agenda: "${id}" es la copia repetida que el sitio no muestra (se ve "${visible}"): citá y linkeá /agenda/${visible}; si no, ${reemplazo}`
+      : `agenda: "${id}" ya no está en la agenda (el Quality Gate saca lo terminado, con fuente caída o a más de 4 h): ${reemplazo}`;
+  });
 }
 
 /**
  * ctx (todo opcional):
- * - agenda: la agenda a usar (por defecto, content/events.json + content/curated-events.json).
+ * - agenda: la agenda a usar (por defecto, la que muestra el sitio hoy: leerAgenda de threads.mjs).
  * - sinAgenda: true → solo la forma, sin nada que dependa de la agenda del día (regla de 4 h, eventos que ya no están,
  *   solo web, eventos sin funciones): lo usa cola.test.ts, que no puede romperse cuando el robot de la agenda saca un
  *   evento citado por una pieza pendiente. Eso lo resuelven esta validación en el turno y reemplazo.mjs.
