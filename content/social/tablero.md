@@ -1,13 +1,13 @@
 # Tablero de redes
 
-Lo arma el robot en cada turno (scripts/social/tablero.mjs); datos del 2026-12-09 00:51 UTC. Tasa = (likes + comentarios + guardados + compartidos) / alcance en Instagram, y (likes + comentarios + compartidos) / vistas en TikTok. TikTok aparece cuando el dueño ya publicó desde la bandeja.
+Lo arma el robot en cada turno (scripts/social/tablero.mjs); datos del 2026-12-09 01:13 UTC. Tasa = (likes + comentarios + guardados + compartidos) / alcance en Instagram, y (likes + comentarios + compartidos) / vistas en TikTok. TikTok aparece cuando el dueño ya publicó desde la bandeja.
 
 | Publicación | Gancho | Cambio probado | IG alcance | IG guard. / comp. / coment. | IG tasa | TT vistas | TT likes / comp. / coment. | TT tasa |
 |---|---|---|---|---|---|---|---|---|
-| 2026-12-08 22:00 | Si pasa los 30 °C: buscá el río | Clima como condición: tres lugares con río para los días de más de 30 °C. | – | – | – | – | – | – |
-| 2026-12-08 20:30 | Palermo según con quién vas | Primer "Según Con Quién Vas": Palermo en pareja, con amigos y solo. | 2 | 0 / 0 / 0 | 0.0 % | – | – | – |
+| 2026-12-08 22:00 | Si pasa los 30 °C: buscá el río | Clima como condición: tres lugares con río para los días de más de 30 °C. | 0 | 0 / 0 / 0 | – | – | – | – |
+| 2026-12-08 20:30 | Palermo según con quién vas | Primer "Según Con Quién Vas": Palermo en pareja, con amigos y solo. | 3 | 0 / 0 / 0 | 0.0 % | – | – | – |
 | 2026-12-08 18:30 | El sur en orden, sin apuro | "Cómo Hacerlo Bien" del sur: Parque Lezama, Pasaje Lanín y Nueva Pompeya, en placas. | 2 | 0 / 0 / 0 | 0.0 % | – | – | – |
-| 2026-12-08 17:30 | Tres leyendas de barrio: ¿mito o verdad? | Primer "¿Mito o Verdad?": Parque Chas, Barrio Rawson y Versalles, en placas. | 2 | 0 / 0 / 0 | 0.0 % | – | – | – |
+| 2026-12-08 17:30 | Tres leyendas de barrio: ¿mito o verdad? | Primer "¿Mito o Verdad?": Parque Chas, Barrio Rawson y Versalles, en placas. | 3 | 0 / 0 / 0 | 0.0 % | – | – | – |
 | 2026-12-08 15:30 | Podio para tirarse en el pasto | Primer "El Ranking": podio de lugares para tirarse en el pasto, en placas. | 2 | 0 / 0 / 0 | 0.0 % | – | – | – |
 | 2026-12-08 12:30 | Mirá por dentro uno de los grandes de la ópera | Formato zoom en exploración (plantilla foco: un lugar, cuatro fotos reales, tres datos) con gancho de curiosidad y dato del día, a las 12:30 | 28 | 0 / 0 / 0 | 0.0 % | – | – | – |
 | 2026-12-08 10:30 | Cortá la rutina: 4 parques grandes para hoy | Mapa-barrio de cuatro parques del sur y el oeste, con portada de pérdida ("no te quedes en el parque de siempre") y cierre "guardalo", a las 10:30 | 3 | 0 / 0 / 0 | 0.0 % | – | – | – |
@@ -28,7 +28,7 @@ Lo arma el robot en cada turno (scripts/social/tablero.mjs); datos del 2026-12-0
 | 2026-12-06 15:30 | 6/12: 6 planes gratis para hoy | Juego con la fecha: 6/12 con 6 planes gratis del domingo, con el "último día" como urgencia, a las 15:30 | 103 | 0 / 0 / 0 | 0.0 % | 223 | 2 / 0 / 0 | 0.9 % |
 | 2026-12-06 12:30 | Domingo por el oeste: 3 planes | Tema nuevo (el oeste, Mataderos) con paseo de fotos reales y cierre que pide guardar, a las 12:30 | 90 | 0 / 0 / 0 | 2.2 % | – | – | – |
 | 2026-12-06 10:30 | Domingo de museos: 3 casas que no son las de siempre | Carrusel de museos que son casas, con un dato para elegir en cada placa, a las 10:30 | 74 | 0 / 0 / 0 | 0.0 % | 190 | 4 / 0 / 0 | 2.1 % |
-| 2026-12-06 08:00 | 5 cafés de especialidad para el domingo | Gancho por situación (desayuno de domingo) con cinco cafés y zona repartida (centro, Palermo, norte), a las 08:00 | 57 | 0 / 0 / 0 | 0.0 % | – | – | – |
+| 2026-12-06 08:00 | 5 cafés de especialidad para el domingo | Gancho por situación (desayuno de domingo) con cinco cafés y zona repartida (centro, Palermo, norte), a las 08:00 | – | – | – | – | – | – |
 | 2026-12-05 22:00 | Tango en un bar de San Telmo | Video foco de un solo lugar (Bar Sur) con tres datos en pantalla, a las 22:00 | – | – | – | – | – | – |
 | 2026-12-05 20:30 | 5/12: las 5 pizzerías más buscadas en Google en 2026 | Ranking con dato de Google Trends y juego con la fecha (5/12: 5 pizzerías), a las 20:30 | – | – | – | – | – | – |
 | 2026-12-05 18:30 | Sábado a la noche en grupo: stand-up o recital | Carrusel de salas para salir en grupo, con cierre que pide mandarlo al chat, a las 18:30 | – | – | – | – | – | – |

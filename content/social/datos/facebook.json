@@ -1,10 +1,19 @@
 {
-  "fetchedAt": "2026-12-09T00:53:07.552Z",
+  "fetchedAt": "2026-12-09T01:13:51.195Z",
   "account": {
     "followers": 1,
     "likes": 1
   },
   "posts": [
+    {
+      "id": "1483709388158492_122107069323566504",
+      "createdAt": "2026-12-09T00:53:07+0000",
+      "url": "https://www.facebook.com/reel/1846191179924116/",
+      "text": "Si pasa los 30 °C, buscá río y sombra:\nla Reserva Ecológica Costanera Sur, el Parque de la Memoria y el Paseo de la Costa de Vicente López. Llevá agua y gorra. ",
+      "reactions": 0,
+      "comments": 0,
+      "shares": 0
+    },
     {
       "id": "1483709388158492_122107017933566504",
       "createdAt": "2026-12-08T23:30:18+0000",
@@ -172,15 +181,6 @@
       "createdAt": "2026-12-06T13:40:22+0000",
       "url": "https://www.facebook.com/reel/1653896183181559/",
       "text": "Domingo de museos en Buenos Aires: 3 casas que no son las de siempre.\n\n🏛️ Museo Fernández Blanco, Retiro: platería colonial y arte hispanoamericano en el Palac",
-      "reactions": 0,
-      "comments": 0,
-      "shares": 0
-    },
-    {
-      "id": "1483709388158492_122104486005566504",
-      "createdAt": "2026-12-06T13:38:26+0000",
-      "url": "https://www.facebook.com/reel/2136078320361303/",
-      "text": "5 cafés de especialidad en Buenos Aires para el desayuno de este domingo:\n\n☕ Negro Cueva de Café, San Nicolás\n🫘 Cuervo Café, Palermo\n🥐 Ninina, Palermo\n🍰 Rita",
       "reactions": 0,
       "comments": 0,
       "shares": 0

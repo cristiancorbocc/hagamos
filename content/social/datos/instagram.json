@@ -1,12 +1,28 @@
 {
-  "fetchedAt": "2026-12-09T00:51:04.441Z",
+  "fetchedAt": "2026-12-09T01:13:47.383Z",
   "account": {
     "id": "17841440453287173",
     "followers_count": 11,
     "follows_count": 2,
-    "media_count": 43
+    "media_count": 44
   },
   "media": [
+    {
+      "id": "18085725737356826",
+      "caption": "Si pasa los 30 °C, buscá río y sombra.\n\nReserva Ecológica Costanera Sur: senderos entre lagunas y pastizales, a pocas cuadras de los rascacielos.\nParque de la M",
+      "comments_count": 0,
+      "like_count": 1,
+      "media_type": "CAROUSEL_ALBUM",
+      "permalink": "https://www.instagram.com/p/DgtVUp6FE6D/",
+      "timestamp": "2026-12-09T00:51:31+0000",
+      "insights": {
+        "reach": 0,
+        "views": 3,
+        "saved": 0,
+        "shares": 0,
+        "total_interactions": 1
+      }
+    },
     {
       "id": "18134814955702051",
       "caption": "Palermo, según con quién vas.\n\nEn pareja: el Rosedal, con lagos, botes y miles de rosas.\nCon amigos: Plaza Serrano y Palermo Soho, empedrado, murales y bares.\nS",
@@ -16,8 +32,8 @@
       "permalink": "https://www.instagram.com/p/DgtL6u5jkrb/",
       "timestamp": "2026-12-08T23:29:20+0000",
       "insights": {
-        "reach": 2,
-        "views": 6,
+        "reach": 3,
+        "views": 8,
         "saved": 0,
         "shares": 0,
         "total_interactions": 0
@@ -48,7 +64,7 @@
       "permalink": "https://www.instagram.com/p/Dgs3c1_leTV/",
       "timestamp": "2026-12-08T20:30:29+0000",
       "insights": {
-        "reach": 2,
+        "reach": 3,
         "views": 7,
         "saved": 0,
         "shares": 0,
@@ -306,22 +322,6 @@
       "insights": {
         "reach": 74,
         "views": 78,
-        "saved": 0,
-        "shares": 0,
-        "total_interactions": 0
-      }
-    },
-    {
-      "id": "18116930090269852",
-      "caption": "5 cafés de especialidad en Buenos Aires para el desayuno de este domingo:\n\n☕ Negro Cueva de Café, San Nicolás: pionero del café de especialidad en el Microcentr",
-      "comments_count": 0,
-      "like_count": 0,
-      "media_type": "VIDEO",
-      "permalink": "https://www.instagram.com/reel/Dgm-ciQh8Rc/",
-      "timestamp": "2026-12-06T13:36:49+0000",
-      "insights": {
-        "reach": 57,
-        "views": 58,
         "saved": 0,
         "shares": 0,
         "total_interactions": 0

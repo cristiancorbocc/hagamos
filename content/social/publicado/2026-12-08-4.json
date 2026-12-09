@@ -31,5 +31,15 @@
     "mode": "text",
     "clave": "url:/lugares/reserva-costanera-sur",
     "at": "2026-12-09T00:52:59.564Z"
+  },
+  "youtube": {
+    "id": "seL3P1lfeLY",
+    "url": "https://www.youtube.com/shorts/seL3P1lfeLY",
+    "privacy": "public",
+    "requested": "public",
+    "locked": false,
+    "at": "2026-12-09T01:13:49.586Z",
+    "portada": false,
+    "lista": null
   }
 }
