@@ -93,7 +93,8 @@ export async function preloadRoute(path: string): Promise<void> {
       ssrComponents.Quiz = (await import('./pages/QuizPage')).QuizPage;
       return;
     case 'juegos':
-      if (route.juego) ssrComponents.FamosoPorBarrio = (await import('./pages/FamosoPorBarrioPage')).FamosoPorBarrioPage;
+      if (route.juego === 'desafio') ssrComponents.Desafio = (await import('./pages/DesafioPage')).DesafioPage;
+      else if (route.juego) ssrComponents.FamosoPorBarrio = (await import('./pages/FamosoPorBarrioPage')).FamosoPorBarrioPage;
       else ssrComponents.Juegos = (await import('./pages/JuegosPage')).JuegosPage;
       return;
     case 'saved':

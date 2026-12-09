@@ -83,25 +83,18 @@ Horas de Buenos Aires (UTC−3).
   Cómo llegar/entradas/WhatsApp) el 28/12 y decidir qué queda a la vista.
 - 👤 Dueño (voz propia): Chatterbox anda en español (clona desde ~9 s) pero tarda ~25 veces el audio: habría que
   generar la voz la noche anterior. Falta que el dueño escuche `reports/chatterbox/` (no se sube) y, si gusta, grabe.
-- Pinterest (09/12): conectado en modo prueba (`PINTEREST_SANDBOX=true`) con estrategia propia
-  (`docs/PINTEREST_ESTRATEGIA.md`, 5 pines por día, look de la marca, señal `pinterest` en el parte); pedido de **acceso estándar enviado**. Al aprobarse: reconectar
-  con `PINTEREST_SANDBOX=false`, borrar la variable y rotar el secreto de la App (se vio en pantalla).
-  09/12: el dueño lo reconectó y desde las 12:28 ya no da "invalid grant", pero el paso termina en menos de 1 s, sin
-  probar: el robot no ve alguna de las 3 claves (👤 revisar los 3 Secrets `PINTEREST_*` y la variable `PINTEREST_SANDBOX=true`).
+- Pinterest (09/12): estrategia propia (`docs/PINTEREST_ESTRATEGIA.md`, 5 pines por día); acceso estándar pedido (al
+  aprobarse: `PINTEREST_SANDBOX=false` y rotar el secreto de la App). Reconectado sin "invalid grant", pero a las 17:00
+  el paso siguió en 0 s y sin pines: el robot no ve alguna de las 3 claves (👤 Secrets `PINTEREST_*` y la variable).
 - Agenda (09/12): Palacio Libertad y Complejo Teatral responden 403 al robot desde el 07/12 (el workflow queda en rojo, la agenda se publica igual); el parte lo marca en "fuentes abiertas sin leer". Mails a los contactos publicados por cada sala: borradores en el Gmail del proyecto (09/12), esperan el OK del dueño; Palacio Libertad tiene además un formulario de prensa (👤, pide datos personales). `/familia` pasó a carga diferida: JS inicial 149,6 kB de 150.
-- 👤 Dueño (comentarios): permisos para responder: `pages_manage_engagement` en Facebook, re-correr
-  `youtube-auth.mjs` (el token actual no lee comentarios) y `threads_read_replies` + `threads_manage_replies` en Threads
-  (`docs/REDES_CONEXION.md` § Permisos). TikTok y Pinterest no tienen API para responder.
-- 👤 Dueño (perfil, una vez): avatar (`public/marca/perfil/avatar.png`) en las 5 redes, bios de
-  `docs/IDENTIDAD_PERFILES_REDES.md` §1, 4 destacadas de Instagram y banners de YouTube y Facebook.
 - `content/social/borrados.json`: si el after office del 06/12 dice `noBorrado`, borrarlo a mano (👤 TikTok, desde la app).
 - Feriados 2027: falta el decreto de días no laborables turísticos y confirmar los 4 trasladables (`confirmado: false`).
 - UX 09/12 (miércoles, lugares/barrios/ficha): 17/20, qa:visual y qa:flujos en verde, sin arreglos. `visual.json` del robot de las 6:00 sigue sin aparecer (👤 revisar ese workflow).
-- 👤 Repo privado `hagamos-operacion` (aprobado 09/12): el dueño lo crea, carga `GA_PROPERTY_ID` y `GA_SA_KEY`, pone
-  chehagamos@gmail.com como mail de avisos de GitHub y le da acceso a Claude; después Claude muda reportes y búsquedas
-  (`infra/operacion/README.md`). Rama `produccion` (ING-02): explicada el 09/12, espera el sí del dueño.
-- Fotos sin personas reconocibles (CON-01: 34 del banco y 8 de lugares) en su sesión. 👤 Prueba real con dos mesas
-  (2×3 y 3×3, `context/juegos-reglas.md` §A.5): jugar y mandar la captura del final. 👤 GA4: desmarcar `save_plan`.
+- 👤 Lo que espera al dueño, con sus pasos, está en `content/orquestador/pendientes-dueno.md`: repo privado y mail de
+  avisos de GitHub (`infra/operacion/README.md`), permisos para responder (Facebook, YouTube y Threads), avatar y bios
+  (`docs/IDENTIDAD_PERFILES_REDES.md` §1), seguridad de GitHub, plan de Cloudflare (762 pushes del 1 al 9/12), GA4
+  (`save_plan`) y la prueba con dos mesas. Rama `produccion` (ING-02): explicada el 09/12, espera el sí del dueño.
+- Fotos sin personas reconocibles (CON-01: 34 del banco y 8 de lugares): su sesión se cortó por el tope de 5 h (09/12).
 - **Horarios**: 6 confirmados (07/12); buenosaires.gob.ar da 403 a robots (Bellas Artes, Larreta, Casa Gardel,
   Botánico, Reserva, Planetario, Manzana de las Luces): cargarlos a mano. Vencen a los 45 días (primera tanda: 21/01).
 - Lighthouse: /hoy/palermo 84–85 con TBT 436–517 ms (candidato a aliviar); portada 96 (local 07/12).
