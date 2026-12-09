@@ -78,7 +78,9 @@ try {
   cobertura = { estado: ROJO, nota: `no se pudo revisar la cola (${e.message.slice(0, 120)})` };
 }
 // Piezas que todavía no salieron y apuntan a una actividad que ya no está en la agenda (el Quality Gate saca lo
-// terminado a diario): frenan el robot de la agenda (src/social/cola.test.ts) y llevarían a una página que no existe.
+// terminado a diario): llevarían a una página que no existe. Desde el 09/12/2026 (auditoría RED-17) ya no frenan el
+// check del repo: validate.mjs las frena y reemplazo.mjs las cambia por una reserva en su turno. Igual conviene
+// reescribirlas antes: la reserva es genérica.
 {
   const ids = new Set(
     ['content/events.json', 'content/curated-events.json'].flatMap((f) => {
