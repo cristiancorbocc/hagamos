@@ -3,7 +3,7 @@ import { useMusica } from '../juegos/musica';
 import { createContext, useContext, useEffect, useMemo, useRef, useState, useSyncExternalStore, type ReactNode } from 'react';
 import { PageHeading } from '../components/PageHeading';
 import { trackEvent } from '../analytics/analytics';
-import { type Famoso } from '../juegos/famosos';
+import { FAMOSOS, type Famoso } from '../juegos/famosos';
 import {
   BARRIOS,
   COLORES,
@@ -272,7 +272,7 @@ function Armado({ inicial, guardada, onEmpezar, onRetomar, onDescartar }: { inic
       <p className="eyebrow">Juegos · para jugar en grupo</p>
       <PageHeading title="Famoso por barrio" />
       <p className="lead lead--small">
-        147 famosos nacidos en la Ciudad de Buenos Aires. ¿De qué barrio son? ¿Cuándo nacieron? ¿Quién es por las pistas? De 2 a 4 equipos, en una sola pantalla que ve toda la mesa.
+        {FAMOSOS.length} famosos nacidos en la Ciudad de Buenos Aires. ¿De qué barrio son? ¿Cuándo nacieron? ¿Quién es por las pistas? De 2 a 4 equipos, en una sola pantalla que ve toda la mesa.
       </p>
 
       {guardada ? null : <VideoIntro />}
@@ -1416,7 +1416,7 @@ export function FamosoPorBarrioPage() {
     pasar(p);
   };
   const empezar = (c: { equipos: Equipo[]; preguntas: CantidadPreguntas; tiempo: Tiempo }) => {
-    // Cada partida evita los famosos que ya salieron en este navegador (rotan las 147 antes de repetir).
+    // Cada partida evita los famosos que ya salieron en este navegador (rotan todos antes de repetir).
     let vistos: string[] = [];
     try {
       vistos = leerVistos(window.localStorage.getItem(VISTOS_KEY));

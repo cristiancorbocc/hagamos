@@ -245,7 +245,7 @@ tiene. Cómo hacerla bien:
 | 117 | José Manuel Moreno (futbolista) | 03/08/1916 | La Boca (se crió) | 1 (Wikipedia) | Q543951 | reemplazo |  |
 | 118 | Silvio Marzolini (futbolista) | 04/10/1940 | Barracas (nació) | 2 (Wikidata + Wikipedia) | Q616023 | reemplazo |  |
 | 119 | Checho Batista (futbolista y DT) | 09/11/1962 | — | — | Q318195 | nuevo |  |
-| 120 | Héctor Veira (futbolista y DT) | 29/05/1946 | — | — | Q2511393 | nuevo |  |
+| 120 | ~~Héctor Veira (futbolista y DT)~~ | 29/05/1946 | — | — | Q2511393 | fuera | Criterio 5: condena por abuso sexual (auditoría JUE-01, 09/12/2026). Está en `EXCLUIDOS` con test. |
 | 121 | Miguel Ángel Brindisi (futbolista y DT) | 08/10/1950 | Almagro (nació) | 1 (Wikidata) | Q727597 | nuevo |  |
 | 122 | Justo Suárez (boxeador) | 05/01/1909 | Mataderos (se crió) | 1 (Wikipedia) | Q6318507 | nuevo |  |
 | 123 | Faustino Oro (ajedrecista) | 14/10/2013 | — | — | Q114346497 | reemplazo |  |

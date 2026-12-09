@@ -26,6 +26,13 @@ export interface Famoso {
 
 export const FUENTES_REVISADAS = '08/12/2026';
 
+/**
+ * Fuera a propósito, con el criterio 5 de context/famosos-150.md (causas judiciales resonantes: "el juego une la mesa,
+ * no la divide"). Un test falla si alguno vuelve a entrar. Héctor Veira: condena firme por abuso sexual de un chico
+ * de 13 años (auditoría total JUE-01, 09/12/2026).
+ */
+export const EXCLUIDOS: readonly string[] = ['hector-veira'];
+
 export const FAMOSOS: readonly Famoso[] = [
   { id: "gustavo-cerati", nombre: "Gustavo Cerati", disciplina: "músico, Soda Stereo", categoria: 'musica', nacio: '1959-08-11', wikidata: 'Q533284' },
   { id: "charly-garcia", nombre: "Charly García", disciplina: "músico", categoria: 'musica', nacio: '1951-10-23', wikidata: 'Q467940', barrio: "Caballito", vinculo: 'se-crio', fuentesBarrio: 2 },
@@ -144,7 +151,6 @@ export const FAMOSOS: readonly Famoso[] = [
   { id: "jose-manuel-moreno", nombre: "José Manuel Moreno", disciplina: "futbolista", categoria: 'deporte', nacio: '1916-08-03', wikidata: 'Q543951', barrio: "La Boca", vinculo: 'se-crio', fuentesBarrio: 2 },
   { id: "silvio-marzolini", nombre: "Silvio Marzolini", disciplina: "futbolista", categoria: 'deporte', nacio: '1940-10-04', wikidata: 'Q616023', barrio: "Barracas", vinculo: 'nacio', fuentesBarrio: 1 },
   { id: "checho-batista", nombre: "Checho Batista", disciplina: "futbolista y DT", categoria: 'deporte', nacio: '1962-11-09', wikidata: 'Q318195' },
-  { id: "hector-veira", nombre: "Héctor Veira", disciplina: "futbolista y DT", categoria: 'deporte', nacio: '1946-05-29', wikidata: 'Q2511393' },
   { id: "miguel-angel-brindisi", nombre: "Miguel Ángel Brindisi", disciplina: "futbolista y DT", categoria: 'deporte', nacio: '1950-10-08', wikidata: 'Q727597', barrio: "Almagro", vinculo: 'nacio', fuentesBarrio: 1 },
   { id: "justo-suarez", nombre: "Justo Suárez", disciplina: "boxeador", categoria: 'deporte', nacio: '1909-01-05', wikidata: 'Q6318507', barrio: "Mataderos", vinculo: 'vivio', fuentesBarrio: 2 },
   { id: "faustino-oro", nombre: "Faustino Oro", disciplina: "ajedrecista", categoria: 'deporte', nacio: '2013-10-14', wikidata: 'Q114346497' },

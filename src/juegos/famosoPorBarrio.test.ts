@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { FAMOSOS } from './famosos';
+import { EXCLUIDOS, FAMOSOS } from './famosos';
 import {
   BARRIOS_DE_TRES,
   CON_BARRIO,
@@ -40,9 +40,14 @@ const equipos = (n: number) => Array.from({ length: n }, (_, i) => ({ nombre: `E
 const config = (T: number, P: CantidadPreguntas, semilla = 1): Config => ({ equipos: equipos(T), preguntas: P, tiempo: 60, semilla });
 
 describe('datos de los famosos', () => {
-  it('son 147 (150 aprobados menos 3 con datos que no coinciden), sin ids repetidos, con fecha válida y Wikidata', () => {
-    expect(FAMOSOS).toHaveLength(147);
-    expect(new Set(FAMOSOS.map((f) => f.id)).size).toBe(147);
+  it('ninguno de los que quedaron fuera a propósito vuelve a entrar (criterio 5: causas judiciales resonantes)', () => {
+    expect(EXCLUIDOS).toContain('hector-veira');
+    expect(FAMOSOS.filter((f) => EXCLUIDOS.includes(f.id)).map((f) => f.nombre)).toEqual([]);
+  });
+
+  it('son 146 (150 aprobados, menos 3 con datos que no coinciden y 1 excluido), sin ids repetidos, con fecha válida y Wikidata', () => {
+    expect(FAMOSOS).toHaveLength(146);
+    expect(new Set(FAMOSOS.map((f) => f.id)).size).toBe(146);
     for (const f of FAMOSOS) {
       expect(f.nacio).toMatch(/^\d{4}-\d{2}-\d{2}$/);
       expect(f.wikidata).toMatch(/^Q\d+$/);
