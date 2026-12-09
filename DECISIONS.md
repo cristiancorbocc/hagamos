@@ -89,7 +89,8 @@ contestó las 8 "decisiones que chocan con la meta" y pidió arrancar por lo urg
   pieza (`patrocinado`, `tiktok.promocional`) y bandeja si falla; se quitó el directo viejo (sin etiquetas). 👤 El
   acceso lo pide el dueño: empresa con documento, mail `@chehagamos.com`, formulario y App (`docs/TIKTOK_AUDITORIA.md`).
   **Respuesta del dueño (09/12): "No hay monotributo. No somos una empresa."** → no se pide nada a TikTok ni se crean
-  cuentas; TikTok sigue en bandeja y el directo queda programado y apagado por si algún día hay empresa.
+  cuentas; TikTok sigue en bandeja y el directo queda programado y apagado por si algún día hay empresa. El dueño
+  publica desde la bandeja también de día ("Sí, también de día"), así TikTok sigue recibiendo las 6 por día.
 - **Gastronomía más robusta y con filtros** ("Estamos muy flojos en bares, restaurantes, cafés y pizzería…"): se pausó
   la tarea local que leía Google Maps (auditoría CUR-07). El proceso nuevo (sellos abiertos y verificables, muchos más
   lugares por barrio y filtros nuevos) va como proyecto aparte.
