@@ -11,7 +11,7 @@ Horas de Buenos Aires (UTC−3).
 |---|---|---|---|
 | 01:00 | Curador de la agenda (publica solo si pasa el Quality Gate) | Rutina nube `trig_019HZoSK6NDm3bzkRHkDRW5t` | `content/curated-events.json`, `content/agenda/bitacora.md` |
 | 01:00 | Curador de escapadas | Rutina nube `trig_012wybdKFjxkCaNN2uPhX1Mu` | `src/escapadas/escapadas.ts` |
-| 03:30 | Agenda + Quality Gate: importa fuentes abiertas, descarta solo lo terminado, repetido, con fuente caída o >4 h (lo demás sale con aviso), build, deploy e IndexNow | Actions `agenda-diaria.yml` | `content/events.json`, `content/curaduria/descartes.md` |
+| 03:30 | Agenda + Quality Gate: importa fuentes abiertas, descarta solo lo terminado, con fuente caída o >4 h (lo repetido se ve una vez, sin borrarse; lo demás sale con aviso), corre solo `npm run test:agenda` + build, deploy e IndexNow | Actions `agenda-diaria.yml` | `content/events.json`, `content/curaduria/descartes.md`, bloque "Planes repetidos" de `content/agenda/bitacora.md` |
 | 04:30 | Analytics diario | Actions `analytics-diario.yml` | `content/analytics/` |
 | 06:00 | Social Media Manager + equipo (arma la cola del día) | Rutina nube `trig_01UVC7AjynJQFc7zD8p43qXM` | `content/social/cola/` |
 | 06:00 | Robot guardián (recorre producción) | Actions `guardian.yml` | `content/guardian/` (+ `visual.json`, `flujos.json`) |
@@ -33,6 +33,9 @@ Horas de Buenos Aires (UTC−3).
 
 ## Cambios recientes (lo último arriba)
 
+- **09/12 — Agenda** (auditoría ING-01, CUR-02 y CON-03; `DECISIONS.md`): el robot de las 03:30 corre solo
+  `test:agenda` (redes ya no lo frena); un repetido no se borra más: se ve la copia que dura más y la bitácora lo
+  anota. Viva Frida (cierra los martes) y Mafalda, re-verificadas en la fuente.
 - **09/12 — Gastronomía** (dueño: "opciones más robustas con ciertos filtros"): "Comer y beber" con rubro, barrio,
   sello y ocasión; sellos en tarjeta y ficha; +17 lugares (306; 142 de comer y beber; hoy Tancat, Zum Edelweiss y El Mirasol de Boedo, 3 re-verificados); próximo: Icónicos que faltan y barrios sin nada: `docs/PLAN_GASTRONOMIA.md`.
 - **09/12 — TikTok directo por la Accounts API** (`docs/TIKTOK_AUDITORIA.md`): la auditoría de Direct Post no
@@ -110,7 +113,7 @@ Horas de Buenos Aires (UTC−3).
 
 ## Próximos pasos
 
-0. 09/12 11:30: el orquestador verifica agenda en verde, `visual.json`, informe de redes y `traffic` en GA4.
+0. 10/12 ~05:30: confirmar que la corrida de las 03:30 (la primera con `test:agenda`) publicó y escribió el bloque de repetidos.
 0b. 10/12: que la rutina de las 01:00 haga los dos modos (bitácora con "Ticketeras" y la lista de búsquedas) y ataque ferias, gastronomía y stand-up desde la agenda mensual de la Ciudad y LINDA; posible script que lea la hora de AllAccess (`startDateString`) solo.
 1. 09/12 en adelante: en GA, `blog_cta` (arriba contra final) y el test (cuántos llegan al resultado) con la medición
    ya limpia; comparar las sesiones desde Argentina contra la semana anterior.

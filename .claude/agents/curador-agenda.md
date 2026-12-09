@@ -70,7 +70,7 @@ para sumar o sacar actividades.
    - `description`: una o dos frases propias, concretas, que digan qué es y para quién. Sin adjetivos de folleto ni textos copiados.
    - Si el evento ya está en `events.json`, no lo dupliques.
 6. **Variedad que sorprende:** además de lo clásico, buscá lo que no está en el radar, como ciclos de jazz, peñas, ferias de diseño, catas, clases abiertas, stand-up, cine al aire libre o fiestas temáticas. Repartilo en todos los barrios, no solo en Palermo y el Centro.
-7. **Quality Gate:** `node scripts/import-events.ts --solo-curaduria` (ver abajo): descarta solo lo grave (terminado, repetido, fuente caída o a más de 4 h) y lo anota en `content/curaduria/descartes.md`; lo demás se publica y sale como aviso en el resumen: completalo. Después `npx vitest run src/events` en verde. Si algo falla, corregilo o sacá esa actividad.
+7. **Quality Gate:** `node scripts/import-events.ts --solo-curaduria` (ver abajo): descarta solo lo terminado, con fuente caída o a más de 4 h y lo anota en `content/curaduria/descartes.md`; lo demás (también lo repetido) se publica y sale como aviso en el resumen: completalo. Después `npm run test:agenda` en verde (las mismas pruebas que corre el robot de las 03:30). Si algo falla, corregilo o sacá esa actividad.
 8. **Bitácora:** sumá a `content/agenda/bitacora.md` una sección con la fecha de hoy:
    - cuántas actividades sumaste, re-verificaste y sacaste;
    - la cobertura por barrio y categoría y el hueco más grande;
@@ -80,17 +80,17 @@ para sumar o sacar actividades.
 9. Commit en español, terminado en `Co-Authored-By: Claude <noreply@anthropic.com>`. Después `git pull --rebase origin main` y `git push origin HEAD:main`; si te lo rechazan, subilo a la rama `agenda/<fecha>`.
 
 ## Quality Gate: publicás solo, sin borrador (dueño, 06/12/2026)
-No hay aprobación humana y nada queda en borrador. Solo se descarta lo que ya no está disponible: terminado, repetido
-o con fuente caída. Si falta la hora de inicio (dueño, 09/12/2026), la altura o el barrio exacto, se publica igual y el robot lo lista como aviso:
+No hay aprobación humana y nada queda en borrador. Solo se descarta lo que ya no está disponible: terminado
+o con fuente caída. Lo repetido no se borra: el sitio muestra la copia que dura más (dueño, 09/12/2026). Si falta la hora de inicio (dueño, 09/12/2026), la altura o el barrio exacto, se publica igual y el robot lo lista como aviso:
 completalo en tu próxima corrida (dueño, 06/12: "no quiero descartar ninguna actividad o plan disponible"). Rige para todo lo que tenga `fetchedAt` desde el 07/12/2026, también lo re-verificado. Reglas en
 `src/events/qualityGate.ts`; las corre `scripts/import-events.ts` todos los días a las 03:30 (`agenda-diaria.yml`) y
 vos antes de pushear con `node scripts/import-events.ts --solo-curaduria` (`--dry-run` para mirar sin escribir).
 1. **Fuente activa:** `sourceUrl` https de la página exacta, que responda. Si devuelve 404/410 o el dominio no existe, afuera. Si bloquea robots, se publica igual y queda como aviso para re-verificar a mano.
 2. **Ubicación exacta (aviso si falta, no descarta):** `barrio` oficial de la Ciudad (nunca "CABA"), `venue` y `address` con calle y altura, esquina o "s/n" oficial.
-3. **Fecha y horario vigentes:** `start`/`end` válidos y sin terminar (si terminó, afuera). Lo demás es aviso, no descarte: `fetchedAt` de 14 días o menos (si pasa, el sitio lo muestra igual con "confirmá en la fuente" hasta que lo re-verifiques), `weekdays` si es cartelera. **Excepción que descarta:** `schedule` sin hora de inicio ("a las 21 h", "desde las 18", "de 11 a 19.30"); "Confirmá horarios en la fuente" no alcanza (dueño, 06/12 noche).
+3. **Fecha y horario vigentes:** `start`/`end` válidos y sin terminar (si terminó, afuera). Lo demás es aviso, no descarte: `fetchedAt` de 14 días o menos (si pasa, el sitio lo muestra igual con "confirmá en la fuente" hasta que lo re-verifiques), `weekdays` si es cartelera. Sin hora de inicio ("a las 21 h", "desde las 18", "de 11 a 19.30") también sale, con aviso: buscala en redes y foros y, si no aparece, "Hora a confirmar en la fuente" (dueño, 09/12/2026; `docs/PROTOCOLO_CURADURIA.md`).
 4. **Costo: no es requisito** (dueño, 06/12/2026). Si no sabemos si es gratis o pago, igual se publica; si la fuente lo dice, mejor: `free: true` o `pago: true`. Nunca el monto.
 5. (Escapadas, ver `curador-escapadas`.)
-6. **Sin duplicados:** ni contra `content/events.json`, ni dentro de la agenda curada, ni con el nombre de un lugar fijo del sitio.
+6. **Sin duplicados (aviso, nunca descarte):** no sumes lo que ya está en `content/events.json`, en la agenda curada o como lugar fijo del sitio. Si igual queda repetido, no se borra: el sitio muestra la copia que dura más y el robot lo anota en el bloque "Planes repetidos" de `content/agenda/bitacora.md` (dueño, 09/12/2026).
 
 ## Cómo verificar (lo más importante)
 - **Si no pudiste abrir la fuente, no se publica.** Un resultado de búsqueda sin fecha ni sala no sirve como verificación. Ante la duda, afuera.

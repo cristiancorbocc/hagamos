@@ -2,7 +2,9 @@
 // content/curated-events.json (agenda investigada y verificada), y filtros por momento.
 
 import { SITE_URL } from '../config/site';
-import { addDays, decodeEntities, dedupeEvents, fromIso, inWindow, todayInBuenosAires, validateEvent, type AgendaEvent } from './importer';
+import { addDays, armarAgenda, decodeEntities, fromIso, inWindow, occursBetween, todayInBuenosAires, type AgendaEvent } from './importer';
+
+export { occursBetween };
 
 export type AgendaFilter = 'today' | 'weekend' | 'week' | 'all';
 /** Cuándo: un atajo (hoy, finde, 7 días, todo) o un día puntual elegido en el calendario (AAAA-MM-DD). */
@@ -10,9 +12,6 @@ export type When = AgendaFilter | string;
 
 const PRESETS: readonly string[] = ['today', 'weekend', 'week', 'all'];
 export const isPreset = (when: When): when is AgendaFilter => PRESETS.includes(when);
-
-/** Solo eventos válidos llegan a la UI (doble control además del importador). */
-const valid = (list: unknown[]) => list.filter((e): e is AgendaEvent => validateEvent(e).length === 0);
 
 /** Días que dura una verificación de la agenda investigada: pasado ese plazo, la ficha pide confirmar en la fuente. */
 export const CURATED_FRESH_DAYS = 14;
@@ -42,8 +41,9 @@ export let AGENDA_EVENTS: readonly AgendaEvent[] = [];
 export function setAgendaData(raw: readonly unknown[], curated: readonly unknown[], today: string = todayInBuenosAires()): void {
   // Solo lo que tiene alguna función de hoy en adelante, el mismo criterio que las páginas que se generan
   // (CURRENT_EVENTS en entry-server): una obra de jueves a domingo que termina el martes ya no se lista el lunes
-  // (07/12/2026: Familia y la barra de categorías linkeaban a fichas que el build ya no generaba).
-  AGENDA_EVENTS = dedupeEvents([...valid([...raw]), ...freshCurated(valid([...curated]), today)]).filter((e) => occursBetween(e, today, e.end));
+  // (07/12/2026: Familia y la barra de categorías linkeaban a fichas que el build ya no generaba). Un plan repetido
+  // se ve una sola vez, la copia que dura más; la otra sigue en los datos (dueño, 09/12/2026; `armarAgenda`).
+  AGENDA_EVENTS = armarAgenda(raw, curated, today).kept;
 }
 
 /** Último día en que se actualizó la agenda (para mostrar “actualizado el…”). */
@@ -97,18 +97,6 @@ export function filterRange(filter: AgendaFilter, today: string): [string, strin
     case 'all':
       return [today, addDays(today, 90)];
   }
-}
-
-export function occursBetween(e: AgendaEvent, from: string, to: string): boolean {
-  if (e.days) return e.days.some((d) => d >= from && d <= to);
-  if (e.end < from || e.start > to) return false;
-  if (!e.weekdays) return true;
-  // Recurrente con días conocidos: ¿hay función algún día del rango pedido?
-  const last = e.end < to ? e.end : to;
-  for (let d = e.start > from ? e.start : from; d <= last; d = addDays(d, 1)) {
-    if (e.weekdays.includes(fromIso(d).getUTCDay())) return true;
-  }
-  return false;
 }
 
 /** Rango de un “cuándo”: el del atajo o el día elegido. */

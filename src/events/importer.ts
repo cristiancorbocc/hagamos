@@ -125,7 +125,8 @@ function resolveWeekdayDay(weekday: number, day: number, week: { start: string; 
   return matches.length === 1 ? matches[0]! : null;
 }
 
-const MONTH_RE = MONTHS.join('|');
+// /* @__PURE__ */: si el sitio no usa el lector de fechas, el bundler la saca del JS de entrada (presupuesto de 150 kB).
+const MONTH_RE = /* @__PURE__ */ MONTHS.join('|');
 const WEEKDAY_RE = 'lunes|martes|miercoles|jueves|viernes|sabados?|domingos?';
 
 /**
@@ -387,31 +388,76 @@ export const titleKey = (t: string) =>
 
 const overlaps = (a: AgendaEvent, b: AgendaEvent) => a.start <= b.end && b.start <= a.end;
 
+/** Misma actividad: el mismo id, o el mismo título con fechas que se superponen. */
+export const mismoPlan = (a: AgendaEvent, b: AgendaEvent) => a.id === b.id || (titleKey(a.title) === titleKey(b.title) && overlaps(a, b));
+
 /** Cuánto aporta una ficha: entradas, descripción, dirección y la lectura más reciente. */
 const richness = (e: AgendaEvent) =>
   (e.ticketUrl ? 4 : 0) + (e.address ? 2 : 0) + (e.lat !== null ? 1 : 0) + Math.min(e.description.length, 400) / 400;
 
 /**
- * Una actividad aparece una sola vez aunque la fuente cambie un detalle del horario (id nuevo)
- * o la publiquen dos fuentes. Mismo título con fechas que se superponen = misma actividad:
- * de la misma fuente gana la lectura más reciente; entre fuentes, la ficha más completa.
+ * ¿`e` es mejor copia que `k` del mismo plan? Dos lecturas de una misma fuente abierta (cambió un detalle del horario
+ * y con él el id): la más reciente. Dos copias distintas (dos fuentes, o una curada): la que dura más (dueño,
+ * 09/12/2026: "si un plan está dos veces, queda uno solo: el que dura más"); si terminan el mismo día, la más completa.
  */
-export function dedupeEvents(events: AgendaEvent[]): AgendaEvent[] {
+function mejorCopia(e: AgendaEvent, k: AgendaEvent): boolean {
+  const relectura = e.sourceName === k.sourceName && !e.id.startsWith('cur-') && !k.id.startsWith('cur-');
+  if (!relectura && e.end !== k.end) return e.end > k.end;
+  if (relectura && e.fetchedAt !== k.fetchedAt) return e.fetchedAt > k.fetchedAt;
+  return richness(e) > richness(k) || (richness(e) === richness(k) && e.fetchedAt > k.fetchedAt);
+}
+
+export interface CopiaOculta {
+  /** La copia que no se ve: sigue en los datos y vuelve sola si la otra termina o sale. */
+  oculta: AgendaEvent;
+  /** La que se ve en su lugar. */
+  visible: AgendaEvent;
+}
+
+/**
+ * Cada actividad una sola vez (`mismoPlan`, gana `mejorCopia`), sin borrar nada: `ocultas` son las copias que no se
+ * ven, cada una con la que se ve en su lugar (las anota la bitácora del Quality Gate).
+ */
+export function dedupeDetallado(events: readonly AgendaEvent[]): { kept: AgendaEvent[]; ocultas: CopiaOculta[] } {
   const kept: AgendaEvent[] = [];
+  const ocultas: Array<{ oculta: AgendaEvent; lugar: number }> = [];
   for (const e of events) {
-    const i = kept.findIndex((k) => titleKey(k.title) === titleKey(e.title) && overlaps(k, e));
-    if (i === -1) {
-      kept.push(e);
-      continue;
-    }
-    const k = kept[i]!;
-    const better =
-      k.sourceName === e.sourceName
-        ? e.fetchedAt > k.fetchedAt || (e.fetchedAt === k.fetchedAt && richness(e) > richness(k))
-        : richness(e) > richness(k) || (richness(e) === richness(k) && e.fetchedAt > k.fetchedAt);
-    if (better) kept[i] = e;
+    const i = kept.findIndex((k) => mismoPlan(k, e));
+    if (i === -1) kept.push(e);
+    else if (mejorCopia(e, kept[i]!)) {
+      ocultas.push({ oculta: kept[i]!, lugar: i });
+      kept[i] = e;
+    } else ocultas.push({ oculta: e, lugar: i });
   }
-  return kept;
+  return { kept, ocultas: ocultas.map(({ oculta, lugar }) => ({ oculta, visible: kept[lugar]! })) };
+}
+
+/** Una actividad aparece una sola vez aunque la fuente cambie un detalle del horario (id nuevo) o la publiquen dos fuentes. */
+export const dedupeEvents = (events: readonly AgendaEvent[]): AgendaEvent[] => dedupeDetallado(events).kept;
+
+/** ¿Hay alguna función entre `from` y `to`? (días puntuales, rango o cartelera con días de la semana). */
+export function occursBetween(e: AgendaEvent, from: string, to: string): boolean {
+  if (e.days) return e.days.some((d) => d >= from && d <= to);
+  if (e.end < from || e.start > to) return false;
+  if (!e.weekdays) return true;
+  // Recurrente con días conocidos: ¿hay función algún día del rango pedido?
+  const last = e.end < to ? e.end : to;
+  for (let d = e.start > from ? e.start : from; d <= last; d = addDays(d, 1)) {
+    if (e.weekdays.includes(fromIso(d).getUTCDay())) return true;
+  }
+  return false;
+}
+
+/**
+ * La agenda que se ve (dueño, 09/12/2026): fuentes abiertas + agenda curada válidas, solo lo que tiene alguna función de
+ * hoy en adelante y cada plan una sola vez, la copia que dura más. Primero la fecha y después los repetidos: una copia
+ * vencida no le gana a una vigente (antes, si quedaba en events.json una copia semanal vencida y más completa, le ganaba
+ * a la curada vigente y después el filtro de fecha la sacaba: desaparecían las dos). La usan el sitio (agenda.ts) y la
+ * bitácora del Quality Gate (scripts/import-events.ts), así lo que dice la bitácora es lo que muestra el sitio.
+ */
+export function armarAgenda(raw: readonly unknown[], curated: readonly unknown[], today: string) {
+  const validos = [...raw, ...curated].filter((e): e is AgendaEvent => validateEvent(e).length === 0);
+  return dedupeDetallado(validos.filter((e) => occursBetween(e, today, e.end)));
 }
 
 /** Combina lo nuevo con lo existente: actualiza por id, descarta lo vencido y ordena. */
@@ -433,7 +479,8 @@ export const ERRATAS: Record<string, string> = {
 };
 
 const LETTER = 'A-Za-zÁÉÍÓÚÜÑáéíóúüñ';
-const ERRATA_RE = new RegExp(`(?<![${LETTER}])(${Object.keys(ERRATAS).join('|')})(?![${LETTER}])`, 'giu');
+// /* @__PURE__ */: el sitio no corrige erratas (lo hace el importador), así la lista no viaja en el JS de entrada.
+const ERRATA_RE = /* @__PURE__ */ new RegExp(`(?<![${LETTER}])(${Object.keys(ERRATAS).join('|')})(?![${LETTER}])`, 'giu');
 
 /** Corrige las erratas conocidas en un texto. */
 export function corregirErratas(text: string): string {

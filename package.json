@@ -15,6 +15,7 @@
     "test": "vitest run",
     "test:watch": "vitest",
     "validate:content": "vitest run src/content src/events",
+    "test:agenda": "vitest run src/events src/escapadas src/seo src/hoy src/salida src/photos/eventPhoto src/photos/referencia src/photos/pipeline src/places/map",
     "import:agenda": "node scripts/import-events.ts",
     "og:image": "node scripts/og-image.mjs",
     "app:icons": "node scripts/app-icons.mjs",

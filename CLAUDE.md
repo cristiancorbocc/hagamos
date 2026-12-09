@@ -123,7 +123,8 @@ Node local en Windows: `C:\Users\ACER\.local\node`.
 - **Contenido:** SEO/GEO/AEO primero y best-in-class (`docs/PLAN_BLOG.md`). Ante la duda, menos y mejor.
   Los artículos del blog se publican solos si pasan `src/blog/quality.test.ts` y el check. La curaduría de planes y
   escapadas es 100% autónoma (06/12/2026) con el Quality Gate (`src/events/qualityGate.ts`, a diario 03:30 ART).
-  Nunca se descarta un plan disponible: solo sale lo terminado, repetido, con fuente caída o a más de 4 h;
+  Nunca se descarta un plan disponible: solo sale lo terminado, con fuente caída o a más de 4 h; lo repetido se ve
+  una vez, la copia que dura más, y la otra queda oculta sin borrarse (dueño, 09/12/2026);
   sin hora de inicio se busca en redes y foros y, si no aparece, sale igual con el día (dueño, 09/12/2026);
   si falta otro dato (altura, barrio, costo) se publica igual con aviso para completarlo (dueño, 06/12/2026). Nunca queda en borrador.
   Siguen con aprobación del dueño: propuestas del motor de crecimiento (`context/`), gastos, permisos y credenciales.

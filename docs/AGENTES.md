@@ -11,7 +11,7 @@ sube arriba de todo lo que necesita al dueño (las líneas con 👤).
 |---|---|---|---|---|
 | 01:00 | Curador de la agenda (`curador-agenda`) | Nube | Barrido de las 6 verticales del catálogo (ticketeras y salas enteras) + descubrimiento (≥12 búsquedas barrio + rubro + fecha), suma las fuentes nuevas al catálogo y triangula; carga todo lo verificado (mínimo 20) y re-verifica las viejas; publica solo si pasa el Quality Gate | `content/curated-events.json`, `content/agenda/bitacora.md` |
 | 01:00 | Curador de Escapadas (`curador-escapadas`) | Nube | Barrido de la vertical escapadas + descubrimiento de fiestas y estancias con fecha; suma 1 a 3 escapadas verificadas por día y re-verifica las viejas (la sección es acumulativa) | `src/escapadas/escapadas.ts`, `content/escapadas/bitacora.md` |
-| 03:30 | Robot de agenda + Quality Gate | GitHub Actions (`agenda-diaria.yml`) | Importa fuentes abiertas, pasa la agenda curada y las Escapadas por las 6 validaciones; descarta solo lo grave (terminado, repetido, fuente caída o a más de 4 h) y publica el resto con aviso; build, deploy e IndexNow | `content/events.json`, `content/curaduria/descartes.md` |
+| 03:30 | Robot de agenda + Quality Gate | GitHub Actions (`agenda-diaria.yml`) | Importa fuentes abiertas, pasa la agenda curada y las Escapadas por las 6 validaciones; descarta solo lo terminado, con fuente caída o a más de 4 h y publica el resto con aviso (lo repetido se ve una vez, la copia que dura más, sin borrarse); corre solo las pruebas de la agenda (`npm run test:agenda`), build, deploy e IndexNow | `content/events.json`, `content/curaduria/descartes.md`, bloque "Planes repetidos" de `content/agenda/bitacora.md` |
 | 06:00 | Social media manager + equipo de redes | Nube | Instagram, Facebook, TikTok y YouTube Shorts: arma las publicaciones de mañana: 6 por día desde el 10/12/2026 (08:00, 12:30, 15:30, 18:30, 20:30 y 22:00; dueño 09/12) con su equipo (`/social-8x4`) | `content/social/` |
 | 06:00 | Robot guardián | GitHub Actions (`guardian.yml`) | Recorre todo www.chehagamos.com: páginas, links, imágenes, fuentes | `content/guardian/latest.json` y `reporte.md` |
 | 06:30 | Agente guardián (`guardian-sitio`) | Nube | Arregla lo que encontró el robot y hace un control por día | `content/guardian/bitacora.md` |
@@ -30,8 +30,8 @@ Cada agente publica solo si `npm run check` da verde. Si no, descarta sus cambio
 ### Curaduría 100% autónoma (dueño, 06/12/2026)
 Los curadores de agenda y Escapadas publican sin aprobación humana y sin borradores. El freno es automático: el
 **Quality Gate** (`src/events/qualityGate.ts`, `src/escapadas/qualityGate.ts`) exige las 6 validaciones —fuente
-activa, fecha vigente (nunca vencido; sin hora de inicio sale igual con aviso desde el 09/12), distancia real ≤4 h con Nominatim + OSRM para Escapadas y cero duplicados; el costo no es requisito—. Solo descarta lo que ya no está disponible (terminado, repetido, fuente
-caída, más de 4 h) y lo anota en `content/curaduria/descartes.md`; si falta un dato, publica igual con aviso (dueño,
+activa, fecha vigente (nunca vencido; sin hora de inicio sale igual con aviso desde el 09/12), distancia real ≤4 h con Nominatim + OSRM para Escapadas y una sola copia por plan a la vista; el costo no es requisito—. Solo descarta lo que ya no está disponible (terminado, fuente
+caída, más de 4 h; lo repetido no se borra desde el 09/12: el sitio muestra la copia que dura más) y lo anota en `content/curaduria/descartes.md`; si falta un dato, publica igual con aviso (dueño,
 06/12: "no quiero descartar ninguna actividad o plan disponible"). Corre a diario a las 03:30 (`agenda-diaria.yml`) y cada curador lo corre
 antes de pushear (`node scripts/import-events.ts --solo-curaduria`). Rige completo para lo verificado desde el
 07/12/2026; lo anterior se re-verifica en 14 días; si no, se sigue viendo con "confirmá en la fuente". Siguen pidiendo aprobación del dueño: las propuestas

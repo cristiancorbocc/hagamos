@@ -1,10 +1,15 @@
 # Agenda diaria + Quality Gate de la curaduría (dueño, 06/12/2026: autonomía total de publicación).
 # Todos los días a las 03:30 de Buenos Aires (06:30 UTC), después de los curadores de la 01:00:
 #   1. importa las actividades de los próximos 90 días de las fuentes abiertas (src/events/sources.ts);
-#   2. pasa la agenda curada y las Escapadas por las 6 validaciones (src/events/qualityGate.ts): lo que no pasa se
-#      descarta solo y queda anotado en content/curaduria/descartes.md (nada espera aprobación humana);
-#   3. corre pruebas y build; si todo pasa, commitea y pushea a main → Cloudflare Pages despliega en ~2 min (si no
-#      hubo cambios, un commit vacío: las páginas de hoy/finde/gratis necesitan el build del día por la fecha);
+#   2. pasa la agenda curada y las Escapadas por las 6 validaciones (src/events/qualityGate.ts): lo terminado o con
+#      fuente caída se descarta solo y queda anotado en content/curaduria/descartes.md; lo repetido NO se borra (dueño,
+#      09/12/2026): el sitio muestra la copia que dura más y la lista va a content/agenda/bitacora.md;
+#   3. corre SOLO las pruebas de lo que toca este robot (`npm run test:agenda`: agenda, eventos, Escapadas, SEO y
+#      fotos de las fichas, Armá tu salida, mapa) y el build, que arma cada página con los datos nuevos; si pasan,
+#      commitea y pushea a main → Cloudflare Pages despliega en ~2 min (si no hubo cambios, un commit vacío: las
+#      páginas de hoy/finde/gratis necesitan el build del día por la fecha). Las pruebas de redes, blog y "frescura"
+#      corren en ci.yml y en el `npm run check` de cada agente, no acá: del 04 al 08/12/2026 un test de la cola de
+#      redes frenó la agenda cuatro días (ING-01 de la auditoría del 09/12/2026);
 #   4. avisa a IndexNow con el sitemap recién armado.
 # El commit NO lleva [skip ci]: Cloudflare Pages también saltea los commits con esa marca y la agenda no se
 # publicaría. Igual no dispara otros workflows (los push con GITHUB_TOKEN no lo hacen) y ci.yml ignora content/**.
@@ -43,14 +48,15 @@ jobs:
       - run: npm ci
       - name: Importar agenda y aplicar el Quality Gate
         run: npm run import:agenda
-      - name: Verificar (pruebas y build)
+      - name: Verificar (pruebas de la agenda y build)
+        # Solo lo que este robot toca: una pieza de redes o una guía del blog vencida no frenan la agenda (ING-01).
         run: |
-          npm test
+          npm run test:agenda
           npm run build
       - name: Publicar si hubo cambios
         id: publicar
         run: |
-          archivos="content/events.json content/curated-events.json src/escapadas/escapadas.ts content/curaduria"
+          archivos="content/events.json content/curated-events.json src/escapadas/escapadas.ts content/curaduria content/agenda/bitacora.md"
           git add -A -- $archivos
           git config user.name "hagamos-agenda-bot"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"

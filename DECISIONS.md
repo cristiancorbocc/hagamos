@@ -1,5 +1,27 @@
 # DECISIONS — MVP local HAGAMOS (2026-11-10)
 
+## Agenda: el robot responde solo por la agenda y un repetido nunca se borra (09/12/2026, dueño)
+
+Cierra ING-01, CUR-02 y CON-03 de la auditoría total (ítems 7 y 8 del plan inmediato). Regla del dueño: nunca se
+descarta un plan disponible; "si un plan está dos veces, queda uno solo: el que dura más".
+
+- **El robot de las 03:30 corre `npm run test:agenda`** y el build, en vez de `npm test` entero. Son 35 archivos (agenda,
+  eventos, Escapadas, SEO, fotos de las fichas, Armá tu salida, Hoy por barrio y mapa) y tardan ~1 min. Un test de
+  redes, del blog o de "frescura" ya no frena la agenda, como pasó del 04 al 08/12. El CI y el `npm run check` de
+  cada agente siguen corriendo todo.
+- **Un duplicado es aviso, nunca descarte** (`src/events/qualityGate.ts`, criterio 6): contra `events.json`, dentro de
+  la agenda curada o con el nombre de un lugar. Los datos guardan las dos copias. El sitio muestra la que termina más
+  tarde (a igual final, la más completa); la otra vuelve sola si la que se ve termina o sale (`armarAgenda` en
+  `src/events/importer.ts`). Primero se filtra por fecha y después se deduplica: una copia semanal vencida ya no tapa
+  a la curada vigente. Dos lecturas de la misma fuente abierta siguen igual: gana la más reciente.
+- **Bitácora:** el robot escribe el bloque "Planes repetidos" de `content/agenda/bitacora.md` (qué copia se ve y cuál
+  queda oculta) solo cuando cambia la lista. Va con un encabezado sin fecha para no contar como corrida del curador en
+  el parte del orquestador.
+- **Viva Frida y Mafalda Inmersiva:** las volvió a cargar el orquestador el 09/12 (`ad5df8f`) y se re-verificaron en la
+  fuente el mismo día. Viva Frida va del 20/09/2026 al 15/03/2027, con la fuente del MALBA, y cierra los martes (la
+  ficha la daba abierta todos los días). Las dos son con entrada paga y no figuran abiertas el 24, 25 y 31/12 ni el
+  1/1. Los 3 ciclos de cine borrados el mismo 08/12 no se perdieron: siguen con las mismas fechas, vía Complejo Teatral.
+
 ## Gastronomía: sellos abiertos, filtros y tanda diaria (09/12/2026, dueño)
 
 Dueño: «Estamos muy flojos en planes de bares, restaurantes, cafés y pizzería. Necesito que tengamos opciones más

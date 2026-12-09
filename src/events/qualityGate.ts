@@ -6,13 +6,16 @@
 //   4. Costo: NO es requisito (dueño, 06/12/2026: "si no sabemos si es gratis o pago, no importa"). `free: true`
 //      solo si la fuente dice gratis; si no, `null`. El precio nunca se guarda.
 //   5. Escapadas: distancia y tiempo reales ≤ 4 h desde el Obelisco (Nominatim + OSRM, en red, src/escapadas/qualityGate.ts).
-//   6. Sin duplicados contra content/events.json, la propia agenda curada y los lugares del sitio.
+//   6. Duplicados contra content/events.json, la propia agenda curada y los lugares del sitio: son AVISO, nunca
+//      descarte (dueño, 09/12/2026: "si un plan está dos veces, queda uno solo: el que dura más"). Los dos quedan en
+//      los datos y el sitio muestra una sola copia, la que dura más (armarAgenda en importer.ts); la bitácora del
+//      curador lo anota (bitacoraConRepetidos). Antes se borraba la curada y así se perdieron Viva Frida y Mafalda.
 // Dueño, 06/12/2026: "no quiero descartar ninguna actividad o plan disponible". Solo se DESCARTA lo que ya no está
-// disponible o sobra: terminado, repetido, fuente que ya no existe (404/410) o datos rotos. Todo
-// lo demás (sin hora de inicio, dirección sin altura, barrio no oficial, verificación vieja, fuente que bloquea robots) se PUBLICA igual con un
+// disponible: terminado, fuente que ya no existe (404/410) o datos rotos. Todo
+// lo demás (sin hora de inicio, dirección sin altura, barrio no oficial, verificación vieja, fuente que bloquea robots, repetido) se PUBLICA igual con un
 // aviso para que el curador lo complete. Lo descartado no queda en borrador. Autocontenido con extensiones .ts: lo ejecuta Node directo.
 
-import { addDays, fromIso, titleKey, type AgendaEvent } from './importer.ts';
+import { addDays, fromIso, titleKey, type AgendaEvent, type CopiaOculta } from './importer.ts';
 import { zoneOfBarrio } from './zones.ts';
 
 /** Desde esta fecha de verificación (`fetchedAt`) rige el gate completo. Lo anterior se re-verifica en ≤14 días. */
@@ -83,13 +86,15 @@ export function revisarPlan(e: AgendaEvent, otrosCurados: readonly AgendaEvent[]
   if (e.recurring && !(e.weekdays && e.weekdays.length > 0)) f.push({ criterio: 'fecha', motivo: 'cartelera sin días de la semana', aviso: true });
   if (e.days?.some((d) => d < e.start || d > e.end)) f.push({ criterio: 'fecha', motivo: 'days fuera de start/end' });
 
-  // 6. Duplicados.
+  // 6. Duplicados: aviso, nunca descarte (dueño, 09/12/2026). El sitio muestra una sola copia, la que dura más.
   const key = titleKey(e.title);
   const dupPublicado = ctx.publicados.find((p) => titleKey(p.title) === key && overlaps(p, e));
-  if (dupPublicado) f.push({ criterio: 'duplicado', motivo: `ya está en events.json (${dupPublicado.id})` });
+  if (dupPublicado)
+    f.push({ criterio: 'duplicado', motivo: `también está en events.json (${dupPublicado.id}): se ve la copia que dura más`, aviso: true });
   const dupCurado = otrosCurados.find((o) => o.id === e.id || (titleKey(o.title) === key && overlaps(o, e)));
-  if (dupCurado) f.push({ criterio: 'duplicado', motivo: `repetido en la agenda curada (${dupCurado.id})` });
-  if (ctx.lugares.some((n) => titleKey(n) === key)) f.push({ criterio: 'duplicado', motivo: 'es un lugar fijo del sitio, no una actividad' });
+  if (dupCurado) f.push({ criterio: 'duplicado', motivo: `repetido en la agenda curada (${dupCurado.id}): se ve la copia que dura más`, aviso: true });
+  if (ctx.lugares.some((n) => titleKey(n) === key))
+    f.push({ criterio: 'duplicado', motivo: 'se llama igual que un lugar del sitio: que el título diga qué actividad es', aviso: true });
 
   return f;
 }
@@ -103,8 +108,8 @@ export interface ResultadoGate {
 
 /**
  * Pasa toda la agenda curada por el gate (sin red). Lo verificado antes de GATE_DESDE solo se controla en lo
- * básico (vigencia y duplicados) hasta su próxima re-verificación; 	odo aplica el gate completo a todo (pruebas).
- * Ante un duplicado, gana el primero de la lista.
+ * básico (vigencia y duplicados) hasta su próxima re-verificación; `todo` aplica el gate completo a todo (pruebas).
+ * Un duplicado nunca saca un plan: queda como aviso y el sitio muestra una sola copia, la que dura más.
  */
 export function filtrarCurados(curados: readonly AgendaEvent[], ctx: ContextoGate, todo = false): ResultadoGate {
   const aprobados: AgendaEvent[] = [];
@@ -122,6 +127,45 @@ export function filtrarCurados(curados: readonly AgendaEvent[], ctx: ContextoGat
     if (fallas.length > 0) avisos.push({ event: e, fallas });
   }
   return { aprobados, descartados, avisos };
+}
+
+// Bitácora de repetidos (dueño, 09/12/2026). Va en la bitácora del curador (content/agenda/bitacora.md), entre dos
+// marcas, con un encabezado "## " SIN fecha: el parte del orquestador toma el "## " fechado más nuevo como la última
+// corrida del curador, y el robot no tiene que hacerse pasar por él. Va debajo del título, lejos del final, donde el
+// curador suma sus entradas (así un push de cada uno no choca con el del otro).
+const INICIO_REPETIDOS = '<!-- repetidos: lo escribe el robot de la agenda (scripts/import-events.ts) -->';
+const FIN_REPETIDOS = '<!-- /repetidos -->';
+const dmy = (iso: string) => `${iso.slice(8, 10)}/${iso.slice(5, 7)}/${iso.slice(0, 4)}`;
+
+/**
+ * Pone en la bitácora del curador la lista de planes repetidos: cuál se ve y cuál queda oculta (sin borrarse). Solo
+ * cambia el texto si cambió la lista, así no hay un commit por día con lo mismo.
+ */
+export function bitacoraConRepetidos(texto: string, ocultas: readonly CopiaOculta[], today: string): string {
+  const lista = ocultas.map(
+    ({ oculta, visible }) =>
+      `- ${visible.title}: se ve \`${visible.id}\` (hasta el ${dmy(visible.end)}); queda oculta \`${oculta.id}\` (hasta el ${dmy(oculta.end)}).`,
+  );
+  const bloque = [
+    INICIO_REPETIDOS,
+    '## Planes repetidos: se ve una sola copia (robot de la agenda)',
+    '',
+    'Si un plan está dos veces, el sitio muestra una sola copia: la que dura más. La otra no se borra: sigue en los datos y vuelve sola si la que se ve termina o sale (dueño, 09/12/2026). El robot de las 03:30 reescribe este bloque cuando cambia la lista; no hace falta tocarlo.',
+    '',
+    lista.length > 0 ? `Desde el ${dmy(today)}:` : `Desde el ${dmy(today)} no hay planes repetidos.`,
+    ...(lista.length > 0 ? ['', ...lista] : []),
+    FIN_REPETIDOS,
+  ].join('\n');
+  const base = texto || '# Bitácora del curador de la agenda\n';
+  const i = base.indexOf(INICIO_REPETIDOS);
+  const f = i >= 0 ? base.indexOf(FIN_REPETIDOS, i) : -1;
+  if (i >= 0 && f >= 0) {
+    const anterior = base.slice(i, f).split('\n').filter((l) => l.startsWith('- '));
+    if (anterior.join('\n') === lista.join('\n')) return base;
+    return `${base.slice(0, i)}${bloque}${base.slice(f + FIN_REPETIDOS.length)}`;
+  }
+  const despuesDelTitulo = base.startsWith('# ') ? base.indexOf('\n') + 1 || base.length : 0;
+  return `${base.slice(0, despuesDelTitulo)}\n${bloque}\n${base.slice(despuesDelTitulo)}`;
 }
 
 export type EstadoUrl = 'activa' | 'caida' | 'bloqueada';

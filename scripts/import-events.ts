@@ -1,8 +1,10 @@
 // Importación diaria de la agenda + Quality Gate de la curaduría (dueño, 06/12/2026: autonomía total de publicación).
 // 1. Recorre SOLO las fuentes habilitadas en src/events/sources.ts (licencia abierta o permiso escrito) → content/events.json.
 // 2. Pasa la agenda curada (content/curated-events.json) y las Escapadas (src/escapadas/escapadas.ts) por las 6
-//    validaciones de src/events/qualityGate.ts y src/escapadas/qualityGate.ts. Solo se descarta lo grave (terminado, repetido, fuente caída, sin hora de inicio o a más de 4 h)
+//    validaciones de src/events/qualityGate.ts y src/escapadas/qualityGate.ts. Solo se descarta lo grave (terminado, fuente caída, fechas rotas o a más de 4 h)
 //    y queda en content/curaduria/descartes.md; lo demás se publica con aviso. Nada espera aprobación humana.
+// 3. Lo repetido no se borra (dueño, 09/12/2026): el sitio muestra una sola copia, la que dura más, y la lista de qué
+//    copia se ve y cuál queda oculta va a la bitácora del curador (content/agenda/bitacora.md).
 // Uso:
 //   npm run import:agenda                       todo, escribe los archivos (lo corre agenda-diaria.yml a las 03:30)
 //   node scripts/import-events.ts --dry-run     igual, pero no escribe nada: muestra qué publicaría y qué descartaría
@@ -15,6 +17,7 @@ import { setTimeout as sleep } from 'node:timers/promises';
 import { fileURLToPath } from 'node:url';
 import { importComplejoTeatral } from '../src/events/complejoTeatral.ts';
 import {
+  armarAgenda,
   importFromHtml,
   inWindow,
   mergeEvents,
@@ -27,6 +30,7 @@ import { importPalacioLibertad } from '../src/events/palacioLibertad.ts';
 import { ENABLED_SOURCES, type SourceEntry } from '../src/events/sources.ts';
 import {
   aplicaGate,
+  bitacoraConRepetidos,
   esGrave,
   GATE_DESDE,
   estadoDeRespuesta,
@@ -45,6 +49,7 @@ const curatedFile = join(root, 'content', 'curated-events.json');
 const escapadasFile = join(root, 'src', 'escapadas', 'escapadas.ts');
 const placesFile = join(root, 'src', 'places', 'places.ts');
 const descartesFile = join(root, 'content', 'curaduria', 'descartes.md');
+const bitacoraFile = join(root, 'content', 'agenda', 'bitacora.md');
 
 const args = new Set(process.argv.slice(2));
 const DRY_RUN = args.has('--dry-run');
@@ -288,8 +293,17 @@ async function main(): Promise<void> {
   const esc = await gateEscapadas(today, revisarTodo);
   const invalidCur = cur.aprobados.flatMap((e) => validateEvent(e).map((err) => `${e.id}: ${err}`));
   if (invalidCur.length > 0) throw new Error(`Agenda curada con fichas mal formadas:\n${invalidCur.join('\n')}`);
+  // Repetidos (dueño, 09/12/2026): no se borran. El sitio muestra la copia que dura más con este mismo cálculo
+  // (armarAgenda) y la bitácora del curador anota cuál se ve y cuál queda oculta.
+  const { ocultas } = armarAgenda(events, cur.aprobados, today);
 
   if (!DRY_RUN) {
+    const bitacora = existsSync(bitacoraFile) ? readFileSync(bitacoraFile, 'utf8') : '';
+    const conRepetidos = bitacoraConRepetidos(bitacora, ocultas, today);
+    if (conRepetidos !== bitacora) {
+      mkdirSync(dirname(bitacoraFile), { recursive: true });
+      writeFileSync(bitacoraFile, conRepetidos);
+    }
     if (!SOLO_CURADURIA) {
       writeFileSync(eventsFile, `${JSON.stringify(events, null, 2)}\n`);
       writeFileSync(reportFile, `${JSON.stringify({ fetchedAt: today, total: events.length, sources: reports }, null, 2)}\n`);
@@ -303,7 +317,7 @@ async function main(): Promise<void> {
     if (cur.descartados.length + esc.descartadas.length > 0) {
       mkdirSync(dirname(descartesFile), { recursive: true });
       if (!existsSync(descartesFile))
-        writeFileSync(descartesFile, '# Descartes automáticos del Quality Gate\n\nLo que salió por una falla grave (terminado, repetido, fuente caída, sin hora de inicio o a más de 4 h; src/events/qualityGate.ts). Lo que solo tiene avisos se publica igual. Lo último arriba.\n\n');
+        writeFileSync(descartesFile, '# Descartes automáticos del Quality Gate\n\nLo que salió por una falla grave (terminado, fuente caída, fechas rotas o a más de 4 h; src/events/qualityGate.ts). Lo repetido no sale: se ve una sola copia (content/agenda/bitacora.md). Lo que solo tiene avisos se publica igual. Lo último arriba.\n\n');
       const [titulo, ...resto] = readFileSync(descartesFile, 'utf8').split('\n\n');
       writeFileSync(descartesFile, [titulo, resto.shift(), bitacoraDescartes(today, cur, esc).trimEnd(), ...resto].join('\n\n'));
     }
@@ -335,6 +349,9 @@ async function main(): Promise<void> {
     `Publicadas igual, con datos a completar (${cur.avisos.length + esc.avisos.length}):`,
     ...cur.avisos.map((a) => `  - \`${a.event.id}\`: ${a.fallas.map((f) => `[${f.criterio}] ${f.motivo}`).join('; ')}`),
     ...esc.avisos.map((a) => `  - escapada \`${a.escapada.slug}\`: ${a.fallas.join('; ')}`),
+    '',
+    `Repetidos, sin borrar nada: se ve la copia que dura más (${ocultas.length}):`,
+    ...ocultas.map(({ oculta, visible }) => `  - se ve \`${visible.id}\` (hasta ${visible.end}); queda oculta \`${oculta.id}\` (hasta ${oculta.end})`),
   );
   console.log(lines.join('\n'));
   if (esc.sinValidar.length > 0) console.log(`::warning::${esc.sinValidar.length} escapada(s) no se pudieron validar (Nominatim/OSRM); se reintenta mañana.`);

@@ -4,6 +4,7 @@ import {
   corregirErratas,
   importFromHtml,
   inWindow,
+  dedupeDetallado,
   dedupeEvents,
   mergeEvents,
   normalizeItem,
@@ -245,6 +246,29 @@ describe('sin duplicados', () => {
   it('mismo título en fechas que no se tocan son dos actividades', () => {
     const out = dedupeEvents([mk('a', 'Feria', 'CT', '2026-11-12'), mk('b', 'Feria', 'CT', '2026-11-12', { start: '2026-12-20', end: '2026-12-20' })]);
     expect(out).toHaveLength(2);
+  });
+
+  it('dos copias que terminan distinto: queda la que dura más, aunque la otra sea más completa (dueño, 09/12/2026)', () => {
+    const semanal = mk('t', 'Mafalda Inmersiva', 'Turismo', '2026-11-12', { ticketUrl: 'https://e', end: '2026-11-15' });
+    const larga = mk('cur-m', 'Mafalda Inmersiva', 'Centro Cultural Recoleta', '2026-11-10', { end: '2027-02-28' });
+    expect(dedupeEvents([semanal, larga]).map((e) => e.id)).toEqual(['cur-m']);
+    expect(dedupeEvents([larga, semanal]).map((e) => e.id)).toEqual(['cur-m']);
+    // Una curada con el mismo nombre de fuente que el robot no es una relectura: también gana la que dura más.
+    const ct = mk('ct-1', 'Ciclo', 'CT', '2026-11-12', { end: '2026-11-13' });
+    expect(dedupeEvents([ct, mk('cur-c', 'Ciclo', 'CT', '2026-11-05')]).map((e) => e.id)).toEqual(['cur-c']);
+  });
+
+  it('el mismo id dos veces es un solo plan, y cada copia oculta apunta a la que se ve', () => {
+    const a = mk('cur-x', 'Muestra', 'Sala', '2026-11-10', { end: '2026-11-20' });
+    const b = mk('cur-x', 'Muestra (nuevo título)', 'Sala', '2026-11-11', { end: '2026-12-31' });
+    const { kept, ocultas } = dedupeDetallado([a, b]);
+    expect(kept).toEqual([b]);
+    expect(ocultas).toEqual([{ oculta: a, visible: b }]);
+    // En cadena (A se pisa con B y B con C, pero A no con C): las dos ocultas apuntan a C, que es la que se ve.
+    const c = mk('cur-z', 'Muestra', 'Otra sala', '2026-11-12', { start: '2026-11-25', end: '2027-01-31' });
+    const cadena = dedupeDetallado([a, { ...b, id: 'cur-y', title: 'Muestra' }, c]);
+    expect(cadena.kept.map((e) => e.id)).toEqual(['cur-z']);
+    expect(cadena.ocultas.map((o) => `${o.oculta.id}→${o.visible.id}`)).toEqual(['cur-x→cur-z', 'cur-y→cur-z']);
   });
 });
 

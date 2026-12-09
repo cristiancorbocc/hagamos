@@ -114,13 +114,22 @@ libre, se marca `free: true` / GRATIS; si no, no se busca ni se anota el precio.
 Si la fuente trae el costo, mejor: `free: true` si es gratis y `pago: true` si cobra entrada (sin monto).
 
 ## Qué descarta el Quality Gate y qué no (dueño, 06/12/2026)
-- **Descarta:** lo que ya terminó, lo repetido, la fuente que ya no existe (404/410 o dominio caído), datos rotos
-  (fechas inválidas) y escapadas a más de 4 h reales.
+- **Descarta:** lo que ya terminó, la fuente que ya no existe (404/410 o dominio caído), datos rotos (fechas
+  inválidas) y escapadas a más de 4 h reales.
 - **Publica igual, con aviso en la corrida diaria:** sin hora de inicio (desde el 09/12/2026), dirección sin altura, barrio no oficial, verificación
-  de más de 14 días, fuente que bloquea robots, km o minutos mal declarados. El curador lo completa en la próxima
-  corrida; nunca se borra por eso.
+  de más de 14 días, fuente que bloquea robots, km o minutos mal declarados y **repetido** (desde el 09/12/2026, ver
+  abajo). El curador lo completa en la próxima corrida; nunca se borra por eso.
 
 ## Deduplicación
 Antes de sumar, buscar el nombre y el lugar en: `content/events.json`, `content/curated-events.json`,
 `src/places/places.ts` y `src/escapadas/escapadas.ts` (`grep -i`). Si ya está, no se suma: a lo sumo se re-verifica.
 `content/events.json` sigue siendo solo del importador: los curadores escriben en `curated-events.json` y `escapadas.ts`.
+
+**Si igual queda repetido, no se borra nada (dueño, 09/12/2026: "si un plan está dos veces, queda uno solo: el que
+dura más").** Mismo id, o mismo título con fechas que se pisan, es el mismo plan. El sitio muestra una sola copia, la
+que termina más tarde (a igual final, la más completa), y la otra queda oculta en los datos: vuelve sola si la que se
+ve termina o sale. Antes de elegir se mira la fecha, así que una copia vencida nunca tapa a una vigente. La lista de
+qué copia se ve y cuál queda oculta la escribe el robot de las 03:30 en el bloque "Planes repetidos" de
+`content/agenda/bitacora.md` (no hace falta tocarlo). Código: `armarAgenda` en `src/events/importer.ts`. Por qué: el
+08/12 el gate borró Viva Frida (hasta el 15/03/2027) y Mafalda Inmersiva (hasta el 28/02/2027) como "duplicadas" de
+copias semanales de Turismo BA que vencían ese día, y las dos desaparecieron del sitio.
