@@ -1,6 +1,6 @@
 # Reels de prueba de Instagram
 
-Lo escribe el robot (scripts/social/reels-prueba.mjs); datos al 2026-12-08. Prueba = Instagram lo muestra solo a gente que no sigue la cuenta y lo pasa al perfil si rinde.
+Lo escribe el robot (scripts/social/reels-prueba.mjs); datos al 2026-12-09. Prueba = Instagram lo muestra solo a gente que no sigue la cuenta y lo pasa al perfil si rinde.
 
 | Grupo | Reels | Alcance prom. | Vistas prom. | Guardados prom. | Compartidos prom. |
 |---|---|---|---|---|---|

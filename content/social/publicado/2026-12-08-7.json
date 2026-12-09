@@ -31,5 +31,15 @@
     "mode": "text",
     "clave": "url:/lugares/parque-lezama",
     "at": "2026-12-08T21:31:53.245Z"
+  },
+  "youtube": {
+    "id": "Q7Vm8cMBHRM",
+    "url": "https://www.youtube.com/shorts/Q7Vm8cMBHRM",
+    "privacy": "public",
+    "requested": "public",
+    "locked": false,
+    "at": "2026-12-09T00:53:03.654Z",
+    "portada": false,
+    "lista": null
   }
 }

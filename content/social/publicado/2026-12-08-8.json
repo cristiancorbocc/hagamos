@@ -31,5 +31,15 @@
     "mode": "text",
     "clave": "url:/lugares/rosedal",
     "at": "2026-12-08T23:43:53.399Z"
+  },
+  "youtube": {
+    "id": "x0j0utMef1s",
+    "url": "https://www.youtube.com/shorts/x0j0utMef1s",
+    "privacy": "public",
+    "requested": "public",
+    "locked": false,
+    "at": "2026-12-09T00:53:05.793Z",
+    "portada": false,
+    "lista": null
   }
 }

@@ -1,76 +1,86 @@
 {
-  "fetchedAt": "2026-12-08T23:29:58.436Z",
+  "fetchedAt": "2026-12-09T00:52:42.229Z",
   "account": {
-    "likes_count": 110,
-    "video_count": 38,
-    "follower_count": 9,
-    "following_count": 1
+    "follower_count": 10,
+    "following_count": 1,
+    "likes_count": 112,
+    "video_count": 39
   },
   "videos": [
     {
-      "share_count": 0,
+      "share_url": "https://www.tiktok.com/@chehagamos/video/7717081576059850002?utm_campaign=tt4d_open_api&utm_source=sbawzbu12vucr4utmb",
+      "title": "",
+      "view_count": 14,
+      "comment_count": 0,
+      "create_time": 1796773089,
+      "id": "7717081576059850002",
+      "like_count": 0,
+      "share_count": 0
+    },
+    {
       "share_url": "https://www.tiktok.com/@chehagamos/video/7717056324567059730?utm_campaign=tt4d_open_api&utm_source=sbawzbu12vucr4utmb",
       "title": "",
-      "view_count": 10,
+      "view_count": 31,
       "comment_count": 0,
       "create_time": 1796767203,
       "id": "7717056324567059730",
-      "like_count": 0
+      "like_count": 0,
+      "share_count": 0
     },
     {
+      "comment_count": 0,
       "create_time": 1796762151,
       "id": "7717034619694042376",
       "like_count": 1,
       "share_count": 0,
       "share_url": "https://www.tiktok.com/@chehagamos/video/7717034619694042376?utm_campaign=tt4d_open_api&utm_source=sbawzbu12vucr4utmb",
       "title": "",
-      "view_count": 33,
-      "comment_count": 0
+      "view_count": 57
     },
     {
-      "create_time": 1796762106,
-      "id": "7717034435484421394",
-      "like_count": 1,
       "share_count": 0,
       "share_url": "https://www.tiktok.com/@chehagamos/video/7717034435484421394?utm_campaign=tt4d_open_api&utm_source=sbawzbu12vucr4utmb",
       "title": "",
-      "view_count": 30,
-      "comment_count": 0
+      "view_count": 42,
+      "comment_count": 0,
+      "create_time": 1796762106,
+      "id": "7717034435484421394",
+      "like_count": 1
     },
     {
+      "comment_count": 0,
+      "create_time": 1796744731,
+      "id": "7716959820754029831",
       "like_count": 1,
       "share_count": 0,
       "share_url": "https://www.tiktok.com/@chehagamos/video/7716959820754029831?utm_campaign=tt4d_open_api&utm_source=sbawzbu12vucr4utmb",
       "title": "",
-      "view_count": 82,
-      "comment_count": 0,
-      "create_time": 1796744731,
-      "id": "7716959820754029831"
+      "view_count": 93
     },
     {
       "share_url": "https://www.tiktok.com/@chehagamos/video/7716937994112093448?utm_campaign=tt4d_open_api&utm_source=sbawzbu12vucr4utmb",
       "title": "",
-      "view_count": 115,
+      "view_count": 127,
       "comment_count": 0,
       "create_time": 1796739647,
       "id": "7716937994112093448",
-      "like_count": 0,
+      "like_count": 1,
       "share_count": 1
     },
     {
-      "comment_count": 0,
-      "create_time": 1796731321,
-      "id": "7716902214232558855",
-      "like_count": 2,
       "share_count": 0,
       "share_url": "https://www.tiktok.com/@chehagamos/video/7716902214232558855?utm_campaign=tt4d_open_api&utm_source=sbawzbu12vucr4utmb",
       "title": "",
-      "view_count": 105
+      "view_count": 125,
+      "comment_count": 0,
+      "create_time": 1796731321,
+      "id": "7716902214232558855",
+      "like_count": 3
     },
     {
       "share_url": "https://www.tiktok.com/@chehagamos/video/7716732156071939335?utm_campaign=tt4d_open_api&utm_source=sbawzbu12vucr4utmb",
       "title": "",
-      "view_count": 128,
+      "view_count": 136,
       "comment_count": 0,
       "create_time": 1796691726,
       "id": "7716732156071939335",
@@ -78,24 +88,24 @@
       "share_count": 0
     },
     {
-      "share_count": 0,
-      "share_url": "https://www.tiktok.com/@chehagamos/video/7716682845774728455?utm_campaign=tt4d_open_api&utm_source=sbawzbu12vucr4utmb",
-      "title": "",
-      "view_count": 125,
+      "view_count": 128,
       "comment_count": 0,
       "create_time": 1796680247,
       "id": "7716682845774728455",
-      "like_count": 3
+      "like_count": 3,
+      "share_count": 0,
+      "share_url": "https://www.tiktok.com/@chehagamos/video/7716682845774728455?utm_campaign=tt4d_open_api&utm_source=sbawzbu12vucr4utmb",
+      "title": ""
     },
     {
-      "like_count": 2,
-      "share_count": 0,
-      "share_url": "https://www.tiktok.com/@chehagamos/video/7716589959141985554?utm_campaign=tt4d_open_api&utm_source=sbawzbu12vucr4utmb",
       "title": "Lunes no laborable: Plaza Flores, Barrio Coreano, Versalles (Esperando la carroza) y Plaza Arenales. ¿Cuál es tu barrio? Guardalo. Más en chehagamos.com #buenosaires #oeste #quehacerenbuenosaires",
       "view_count": 200,
       "comment_count": 0,
       "create_time": 1796658618,
-      "id": "7716589959141985554"
+      "id": "7716589959141985554",
+      "like_count": 2,
+      "share_count": 0,
+      "share_url": "https://www.tiktok.com/@chehagamos/video/7716589959141985554?utm_campaign=tt4d_open_api&utm_source=sbawzbu12vucr4utmb"
     },
     {
       "view_count": 146,
@@ -108,58 +118,58 @@
       "title": ""
     },
     {
-      "create_time": 1796649217,
-      "id": "7716549585224682770",
       "like_count": 0,
       "share_count": 0,
       "share_url": "https://www.tiktok.com/@chehagamos/video/7716549585224682770?utm_campaign=tt4d_open_api&utm_source=sbawzbu12vucr4utmb",
       "title": "Lunes largo con chicos: Museo de Ciencias Naturales, Parque Centenario y Parque de la Ciudad. Y el martes también es feriado. ¿Cuál elegís? Más en chehagamos.com #buenosaires #conchicos #findelargo",
       "view_count": 35,
-      "comment_count": 0
+      "comment_count": 0,
+      "create_time": 1796649217,
+      "id": "7716549585224682770"
     },
     {
-      "share_count": 0,
       "share_url": "https://www.tiktok.com/@chehagamos/video/7716410658937474322?utm_campaign=tt4d_open_api&utm_source=sbawzbu12vucr4utmb",
       "title": "",
       "view_count": 155,
       "comment_count": 0,
       "create_time": 1796616876,
       "id": "7716410658937474322",
-      "like_count": 0
+      "like_count": 0,
+      "share_count": 0
     },
     {
+      "share_count": 1,
       "share_url": "https://www.tiktok.com/@chehagamos/video/7716410555048807687?utm_campaign=tt4d_open_api&utm_source=sbawzbu12vucr4utmb",
       "title": "Salí sin ir a un bar: Peña de la Casa de la Cultura, Konex, Planetario y Observatorio de Amigos de la Astronomía. ¿Cuál elegís? Guardalo. Más en chehagamos.com #buenosaires #quehacerenbuenosaires #planesdenoche",
       "view_count": 304,
       "comment_count": 0,
       "create_time": 1796616854,
       "id": "7716410555048807687",
-      "like_count": 1,
-      "share_count": 1
+      "like_count": 1
     },
     {
+      "create_time": 1796593272,
+      "id": "7716309259566255368",
       "like_count": 0,
       "share_count": 0,
       "share_url": "https://www.tiktok.com/@chehagamos/video/7716309259566255368?utm_campaign=tt4d_open_api&utm_source=sbawzbu12vucr4utmb",
       "title": "",
       "view_count": 133,
-      "comment_count": 0,
-      "create_time": 1796593272,
-      "id": "7716309259566255368"
+      "comment_count": 0
     },
     {
+      "title": "Domingo en el sur: Nueva Pompeya, Galpón de Catalinas Sur, Circuito Cultural Barracas, Usina del Arte y Parque de los Patricios. ¿Cuál elegís? Guardalo. Más en chehagamos.com #buenosaires #zonasur #quehacerenbuenosaires",
+      "view_count": 206,
+      "comment_count": 0,
       "create_time": 1796592319,
       "id": "7716305155364310280",
       "like_count": 2,
       "share_count": 0,
-      "share_url": "https://www.tiktok.com/@chehagamos/video/7716305155364310280?utm_campaign=tt4d_open_api&utm_source=sbawzbu12vucr4utmb",
-      "title": "Domingo en el sur: Nueva Pompeya, Galpón de Catalinas Sur, Circuito Cultural Barracas, Usina del Arte y Parque de los Patricios. ¿Cuál elegís? Guardalo. Más en chehagamos.com #buenosaires #zonasur #quehacerenbuenosaires",
-      "view_count": 206,
-      "comment_count": 0
+      "share_url": "https://www.tiktok.com/@chehagamos/video/7716305155364310280?utm_campaign=tt4d_open_api&utm_source=sbawzbu12vucr4utmb"
     },
     {
       "title": "6/12, 6 planes gratis: Museo Moderno, danza en el San Martín, cine en el Recoleta, Biarritz, Don Olimpio y Corrientes 24 hs. ¿A cuál vas? Guardalo. Más en chehagamos.com #buenosaires #planesgratis #quehacerenbuenosaires",
-      "view_count": 222,
+      "view_count": 223,
       "comment_count": 0,
       "create_time": 1796582804,
       "id": "7716264344484465938",
@@ -168,44 +178,34 @@
       "share_url": "https://www.tiktok.com/@chehagamos/video/7716264344484465938?utm_campaign=tt4d_open_api&utm_source=sbawzbu12vucr4utmb"
     },
     {
+      "view_count": 152,
+      "comment_count": 0,
+      "create_time": 1796571647,
       "id": "7716216432828222727",
       "like_count": 1,
       "share_count": 0,
       "share_url": "https://www.tiktok.com/@chehagamos/video/7716216432828222727?utm_campaign=tt4d_open_api&utm_source=sbawzbu12vucr4utmb",
-      "title": "",
-      "view_count": 152,
-      "comment_count": 0,
-      "create_time": 1796571647
+      "title": ""
     },
     {
-      "title": "Domingo de museos en Buenos Aires: Museo Fernández Blanco, Museo Xul Solar y Museo Casa Carlos Gardel. ¿Cuál elegís? Guardalo. Más en chehagamos.com #buenosaires #museos #quehacerenbuenosaires",
-      "view_count": 190,
-      "comment_count": 0,
-      "create_time": 1796564858,
       "id": "7716187280548891922",
       "like_count": 4,
       "share_count": 0,
-      "share_url": "https://www.tiktok.com/@chehagamos/video/7716187280548891922?utm_campaign=tt4d_open_api&utm_source=sbawzbu12vucr4utmb"
+      "share_url": "https://www.tiktok.com/@chehagamos/video/7716187280548891922?utm_campaign=tt4d_open_api&utm_source=sbawzbu12vucr4utmb",
+      "title": "Domingo de museos en Buenos Aires: Museo Fernández Blanco, Museo Xul Solar y Museo Casa Carlos Gardel. ¿Cuál elegís? Guardalo. Más en chehagamos.com #buenosaires #museos #quehacerenbuenosaires",
+      "view_count": 190,
+      "comment_count": 0,
+      "create_time": 1796564858
     },
     {
-      "like_count": 0,
-      "share_count": 0,
-      "share_url": "https://www.tiktok.com/@chehagamos/video/7716185022708960520?utm_campaign=tt4d_open_api&utm_source=sbawzbu12vucr4utmb",
       "title": "",
       "view_count": 86,
       "comment_count": 0,
       "create_time": 1796564333,
-      "id": "7716185022708960520"
-    },
-    {
-      "title": "",
-      "view_count": 133,
-      "comment_count": 0,
-      "create_time": 1796520604,
-      "id": "7715997199607401735",
-      "like_count": 1,
+      "id": "7716185022708960520",
+      "like_count": 0,
       "share_count": 0,
-      "share_url": "https://www.tiktok.com/@chehagamos/video/7715997199607401735?utm_campaign=tt4d_open_api&utm_source=sbawzbu12vucr4utmb"
+      "share_url": "https://www.tiktok.com/@chehagamos/video/7716185022708960520?utm_campaign=tt4d_open_api&utm_source=sbawzbu12vucr4utmb"
     }
   ]
 }

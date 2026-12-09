@@ -35,5 +35,15 @@
     "portada": false,
     "lista": null,
     "motivo": "música de videojuego (Faster Does It)"
+  },
+  "youtube": {
+    "id": "mZhnhyHi8nU",
+    "url": "https://www.youtube.com/shorts/mZhnhyHi8nU",
+    "privacy": "public",
+    "requested": "public",
+    "locked": false,
+    "at": "2026-12-09T00:53:01.631Z",
+    "portada": false,
+    "lista": null
   }
 }
