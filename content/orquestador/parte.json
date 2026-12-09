@@ -1,7 +1,7 @@
 {
-  "generadoEn": "2026-12-08T20:11:37.549Z",
+  "generadoEn": "2026-12-09T02:36:08.181Z",
   "fecha": "2026-12-08",
-  "hora": "17:11",
+  "hora": "23:36",
   "general": "🔴",
   "senales": [
     {
@@ -103,7 +103,7 @@
   ],
   "turnos": {
     "estado": "🔴",
-    "vencidos": 4,
+    "vencidos": 8,
     "problemas": [
       {
         "fecha": "2026-12-08",
@@ -123,8 +123,15 @@
         "fecha": "2026-12-08",
         "hora": "15:30",
         "stem": "2026-12-08-6",
+        "grave": false,
+        "falta": "falta en threads"
+      },
+      {
+        "fecha": "2026-12-08",
+        "hora": "15:30",
+        "stem": "2026-12-08-6",
         "grave": true,
-        "falta": "no salió en ninguna red"
+        "falta": "salió 88 min tarde"
       }
     ]
   },
@@ -139,7 +146,7 @@
   },
   "produccion": {
     "estado": "🟢",
-    "nota": "www.chehagamos.com responde (6 páginas clave, la más lenta 376 ms)"
+    "nota": "www.chehagamos.com responde (6 páginas clave, la más lenta 726 ms)"
   },
   "kpi": {
     "estado": "🟡",
@@ -169,6 +176,26 @@
       "Meta del mes fuera de ritmo: proyección 2420 contra 100000.",
       "Falta el tráfico por fuente (Google, Bing, IAs, redes): llega con el próximo reporte de GA4."
     ]
+  },
+  "agenda": {
+    "estado": "🟡",
+    "nota": "241 planes vigentes · por debajo del mínimo: total 241/300, Fiesta 9/15, Feria 1/10, Gastronomía 3/10, stand-up 2/10 · la última corrida del curador no barrió las boleterías (Fever, Ticketek, AllAccess…)",
+    "cuenta": {
+      "total": 241,
+      "stand-up": 2,
+      "Exposición": 37,
+      "Paseo": 24,
+      "Infantil": 15,
+      "Otros": 13,
+      "Gastronomía": 3,
+      "Teatro": 40,
+      "Música": 78,
+      "Deporte": 3,
+      "Feria": 1,
+      "Danza": 4,
+      "Cine": 14,
+      "Fiesta": 9
+    }
   },
   "pedidos": [
     "👤 Para el dueño: habilitar entradas.cckonex.org y buenosaires.gob.ar/usinadelarte en la red del entorno (docs/AGENTES.md). _(content/agenda/bitacora.md)_",
