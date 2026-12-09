@@ -25,6 +25,7 @@ Horas de Buenos Aires (UTC−3).
 | Cada build (mín. 03:30 diario) | Landings `/planes/<barrio>-<intención>` (4+ planes), fecha real en hoy/finde/gratis, `llms.txt`, sitemap | `agenda-diaria.yml` (publica aunque no haya cambios) | `dist/` |
 | 11:30 y 23:30 | **Orquestador / COO**: parte con semáforo (`scripts/orquestador.mjs`), despacha y verifica, control de calidad del día, una mejora medible, 👤 para el dueño | Rutinas nube `trig_01QtiEXT7aiEsLT9WwvieiR6` y `trig_01KdVxuxq7giM4YksDwSk6fT` | `content/orquestador/` |
 | 10:30 | Avisar a buscadores (IndexNow) | Actions `buscadores.yml` | — |
+| 15:00 | Curador gastronómico: tanda de comer y beber (sellos abiertos, dos fuentes, cupo por barrio, sin Maps) | Rutina nube `trig_01RJgrsxNu6q9VZd7CPSvSKM` | `src/places/`, `content/gastronomia/bitacora.md` |
 | 08:00, 12:30, 15:30, 18:30, 20:30, 22:00 (6 por día desde el 10/12; 4 desde el 30/01) | Publicar en IG, FB, TikTok, YouTube y Threads (Threads: texto + link, solo la pieza de su turno) | Actions `redes.yml` (cron + Worker `infra/reloj-redes`) | `content/social/publicado/`, `datos/` |
 | Lunes 18:00 | Segunda pasada de la agenda (Turismo BA publica su semana tarde) | Actions `agenda-diaria.yml` | `content/events.json` |
 | Lunes | Resumen semanal, reporte semanal, banco sin créditos | Actions `semanal.yml`, `reporte-semanal.yml`, `banco-libre.yml` | `content/semanal/` |
@@ -63,14 +64,12 @@ Horas de Buenos Aires (UTC−3).
 
 ## Pendiente
 
-- Redes (09/12), letra: arreglada y verificada (CI de Ubuntu: "Letra de la marca: ok", 1120 de 1118 px). El robot
-  rearmó a las 12:31–12:38 los 7 videos pendientes con las placas nuevas; el de las 12:30 conserva 0,2 s de portada
-  vieja. Mirar la próxima portada que dibuje el robot. 10/12: primer día con 6 turnos. "Prueba de video" (solo en
-  push) falla desde el 08/12 (RED-16).
+- Redes (09/12): letra de la marca verificada en el CI y en el robot (1120 de 1118 px); el video de las 12:30 conserva
+  0,2 s de portada vieja. 10/12: primer día con 6 turnos. "Prueba de video" (solo en push) falla desde el 08/12 (RED-16).
 - Meta (dueño, 09/12): 10.000 en diciembre; desde enero, visitas reales del mes anterior + 20 %, calculada sola
   (`goal.mjs`). Con ~31 personas por día diciembre proyecta ~940: hace falta ~425 por día.
-- Gastronomía (09/12): curador gastronómico aprobado; falta crear su rutina en la nube (15:00). Mientras, la tanda la
-  hace la mejora diaria; lo próximo: los 11 Icónicos de `candidatos.json`. La tarea local de Maps sigue pausada.
+- Gastronomía (09/12): curador gastronómico aprobado y creado (`trig_01RJgrsxNu6q9VZd7CPSvSKM`, 15:00, primera corrida
+  el 09/12); lo próximo: los 11 Icónicos de `candidatos.json`. La tarea local de Maps sigue pausada.
 - 👤 TikTok en bandeja (sin empresa, 09/12): publicar desde la notificación también de día, no todo junto a la noche:
   con 5 sin publicar TikTok frena el envío; reintenta el turno siguiente, pero la de las 22:00 se pierde en TikTok.
 - Inglés para turistas (check 08/12): faltan en inglés ~237 lugares, 7 guías, escapadas, barrios y una agenda
