@@ -2,6 +2,13 @@
 
 Lo que salió por una falla grave (terminado, repetido, fuente caída, sin hora de inicio o a más de 4 h; src/events/qualityGate.ts). Lo que solo tiene avisos se publica igual. Lo último arriba.
 
+## 2026-12-09
+
+- Agenda `cur-agarrate-catalina-gran-rex-2026` (Agarrate Catalina, 25 años): [fecha] ya terminó
+- Agenda `cur-myrath-arena-sur-2026` (Myrath en Arena Sur): [fecha] ya terminó
+- Agenda `cur-asmik-grigorian-grandes-interpretes-colon-2026` (Grandes Intérpretes: Asmik Grigorian en el Colón): [fecha] ya terminó
+- Agenda `cur-baptiste-herbin-minino-garay-bebop-2026` (Baptiste Herbin y Minino Garay: Los Arregladores): [fecha] ya terminó
+
 ## 2026-12-08
 
 - Agenda `cur-don-olimpio-parque-centenario` (Don Olimpio celebra 10 años): [fecha] ya terminó
