@@ -61,3 +61,13 @@ Descartada por falta de fuente: Ramallo (218 km, 141 min). ramallo.gob.ar/turism
 Fuentes que sirvieron: dolores.gob.ar (abre directo con curl, sin Firecrawl).
 
 Candidatas: Azcuénaga, Villa Ruiz, San Andrés de Giles, Zárate, Magdalena, Ranchos, Roque Pérez, Brandsen, Ramallo (cuando el municipio publique turismo).
+
+## 2026-12-09
+
+Sumada: Zárate y la Isla Botija (90 km, 67 min por OSRM; Nominatim -34.09547, -59.02451; banda `dia`). Fuentes abiertas hoy: zarate.gob.ar/turismo (abre con curl; muestra Museo Histórico y la nota de turismo cultural con Costanera) y C5N del 06/03/2026 (costanera, puente Mitre, Isla Botija, Quinta Jovita, colectivo 194). Sin foto propia: usa la de referencia hasta que haya una de Commons.
+
+Re-verificadas: Carlos Keen (airedesantafe confirma viñedo Zaffratelli, Museo Rural y Predio de la Estación; iprofesional confirma las parrillas) y Lobos (canal26 2026/05: costanera, kayak, pesca con licencia, aves, atardecer). Ambas verified 09/12. Pendiente: el texto de Carlos Keen dice "cerca de veinte restaurantes" y ninguna fuente abierta hoy da la cifra; suavizar en la próxima.
+
+Descartada hoy: San Andrés de Giles (91 min, `dia`): solo encontré notas de 2022 (iprofesional) y sitio oficial sin DNS; esperar fuente de 2026 o del municipio.
+
+Candidatas: Azcuénaga (anexo de Giles), Villa Ruiz, Magdalena, Ranchos, Roque Pérez, Brandsen, Giles.

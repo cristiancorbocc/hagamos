@@ -1,7 +1,7 @@
 {
-  "generadoEn": "2026-12-09T02:36:08.181Z",
-  "fecha": "2026-12-08",
-  "hora": "23:36",
+  "generadoEn": "2026-12-09T14:59:05.060Z",
+  "fecha": "2026-12-09",
+  "hora": "11:59",
   "general": "🔴",
   "senales": [
     {
@@ -25,8 +25,8 @@
       "area": "Contenido",
       "nombre": "Curador de Escapadas (01:00)",
       "arregla": "curador-escapadas",
-      "estado": "🟢",
-      "nota": "al día"
+      "estado": "🔴",
+      "nota": "sin correr hace 35 h"
     },
     {
       "id": "mejora-diaria",
@@ -57,8 +57,8 @@
       "area": "UX/UI",
       "nombre": "Revisión visual y flujos del robot (06:00)",
       "arregla": "guardian-ux (qa:visual y qa:flujos en guardian.yml)",
-      "estado": "🔴",
-      "nota": "nunca dejó rastro"
+      "estado": "🟢",
+      "nota": "al día"
     },
     {
       "id": "guardian-ux",
@@ -93,6 +93,14 @@
       "nota": "al día"
     },
     {
+      "id": "pinterest",
+      "area": "Redes",
+      "nombre": "Robot de Pinterest (5 pines por día, 10:27 a 20:27)",
+      "arregla": "social-media-manager (scripts/social/pinterest.mjs; credenciales: docs/REDES_CONEXION.md § Pinterest)",
+      "estado": "🔴",
+      "nota": "nunca dejó rastro"
+    },
+    {
       "id": "redes-cola",
       "area": "Redes",
       "nombre": "Rutina de redes (cola del día siguiente)",
@@ -102,104 +110,90 @@
     }
   ],
   "turnos": {
-    "estado": "🔴",
-    "vencidos": 8,
-    "problemas": [
-      {
-        "fecha": "2026-12-08",
-        "hora": "08:00",
-        "stem": "2026-12-08-3",
-        "grave": false,
-        "falta": "salió 6 min tarde"
-      },
-      {
-        "fecha": "2026-12-08",
-        "hora": "10:30",
-        "stem": "2026-12-08-5",
-        "grave": false,
-        "falta": "falta en threads"
-      },
-      {
-        "fecha": "2026-12-08",
-        "hora": "15:30",
-        "stem": "2026-12-08-6",
-        "grave": false,
-        "falta": "falta en threads"
-      },
-      {
-        "fecha": "2026-12-08",
-        "hora": "15:30",
-        "stem": "2026-12-08-6",
-        "grave": true,
-        "falta": "salió 88 min tarde"
-      }
-    ]
+    "estado": "🟢",
+    "vencidos": 2,
+    "problemas": []
   },
   "cobertura": {
-    "estado": "🟢",
+    "estado": "🟡",
     "nota": "todos los turnos tienen pieza y validan."
   },
-  "feriados": [],
+  "feriados": [
+    "🟡 feriado 2026-12-25 (Navidad): 1 reservas validan, hacen falta 2",
+    "🟡 feriado 2027-01-01 (Año Nuevo): 1 reservas validan, hacen falta 2"
+  ],
   "guardian": {
-    "estado": "🟡",
-    "nota": "1 fuentes caídas"
+    "estado": "🟢",
+    "nota": "893 páginas sin problemas"
   },
   "produccion": {
     "estado": "🟢",
-    "nota": "www.chehagamos.com responde (6 páginas clave, la más lenta 726 ms)"
+    "nota": "www.chehagamos.com responde (6 páginas clave, la más lenta 414 ms)"
   },
   "kpi": {
     "estado": "🟡",
     "filas": [
       [
         "Sesiones (7 días)",
-        "540"
+        "215 (▲ 1094 %)"
       ],
       [
         "Sesiones con interacción (7 días)",
-        "—"
+        "199"
       ],
       [
         "Tasa de interacción (1 − rebote)",
-        "95 %"
+        "93 %"
       ],
       [
         "Permanencia promedio",
-        "89 s"
+        "210 s (=)"
       ],
       [
         "Meta del mes",
-        "548 de 100000 (0.5 %) · ritmo 7 d 78/día · hace falta 4144/día"
+        "226 de 10000 (2.3 %) · ritmo 7 d 31/día · hace falta 425/día"
+      ],
+      [
+        "↳ Google",
+        "121 sesiones · 62 s · rebote 6 %"
+      ],
+      [
+        "↳ Redes sociales",
+        "5 sesiones · 6 s · rebote 20 %"
+      ],
+      [
+        "↳ Directo",
+        "90 sesiones (▲ 1186 %) · 33 s · rebote 10 %"
+      ],
+      [
+        "↳ Otros sitios",
+        "3 sesiones · 0 s · rebote 100 %"
       ]
     ],
     "alertas": [
-      "Meta del mes fuera de ritmo: proyección 2420 contra 100000.",
-      "Falta el tráfico por fuente (Google, Bing, IAs, redes): llega con el próximo reporte de GA4."
+      "Meta del mes fuera de ritmo: proyección 939 contra 10000."
     ]
   },
   "agenda": {
     "estado": "🟡",
-    "nota": "241 planes vigentes · por debajo del mínimo: total 241/300, Fiesta 9/15, Feria 1/10, Gastronomía 3/10, stand-up 2/10 · la última corrida del curador no barrió las boleterías (Fever, Ticketek, AllAccess…)",
+    "nota": "263 planes vigentes · por debajo del mínimo: total 263/300, Fiesta 11/15, Feria 0/10, Gastronomía 2/10, stand-up 4/10 · fuentes abiertas sin leer: Palacio Libertad (desde 2026-12-08, 1 d), Complejo Teatral de Buenos Aires (desde 2026-12-08, 1 d); ver el resumen de agenda-diaria.yml",
     "cuenta": {
-      "total": 241,
-      "stand-up": 2,
-      "Exposición": 37,
-      "Paseo": 24,
-      "Infantil": 15,
-      "Otros": 13,
-      "Gastronomía": 3,
-      "Teatro": 40,
-      "Música": 78,
-      "Deporte": 3,
-      "Feria": 1,
-      "Danza": 4,
+      "total": 263,
+      "stand-up": 4,
+      "Exposición": 33,
+      "Paseo": 16,
+      "Infantil": 10,
+      "Gastronomía": 2,
       "Cine": 14,
-      "Fiesta": 9
+      "Teatro": 28,
+      "Música": 134,
+      "Danza": 5,
+      "Otros": 6,
+      "Fiesta": 11,
+      "Deporte": 4
     }
   },
   "pedidos": [
-    "👤 Para el dueño: habilitar entradas.cckonex.org y buenosaires.gob.ar/usinadelarte en la red del entorno (docs/AGENTES.md). _(content/agenda/bitacora.md)_",
-    "👤 Para el dueño: el importador de agenda lleva 4 días frenado por el control de ortografía de los textos de redes. Conviene que `check-ortografia.mjs` no frene por /redes/p/textos (o que redes sume sus palabras antes de publicar). _(content/guardian/bitacora.md)_",
     "👤 Para el dueño: el robot de las 6:00 sigue sin dejar `visual.json`; conviene revisar ese workflow. _(content/ux/bitacora.md)_"
   ],
   "avisos": []

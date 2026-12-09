@@ -7,7 +7,6 @@ import { EventDetailPage } from './pages/EventDetailPage';
 import { landingFromPath } from './events/landings';
 import { publicoCasaFromSlug } from './ideas/enCasa';
 import { ageFromSlug } from './family/family';
-import { FamilyPage } from './pages/FamilyPage';
 import { HomePage } from './pages/HomePage';
 import { IdeaDetailPage } from './pages/IdeaDetailPage';
 import { IdeasPage } from './pages/IdeasPage';
@@ -48,6 +47,7 @@ const LazyCredits = lazy(() => import('./pages/PlacesPage').then((m) => ({ defau
 const LazyVotar = lazy(() => import('./pages/VotarPage').then((m) => ({ default: m.VotarPage })));
 const LazySalidaArmada = lazy(() => import('./pages/SalidaArmadaPage').then((m) => ({ default: m.SalidaArmadaPage })));
 const LazyHoy = lazy(() => import('./pages/HoyPage').then((m) => ({ default: m.HoyPage })));
+const LazyFamily = lazy(() => import('./pages/FamilyPage').then((m) => ({ default: m.FamilyPage })));
 const LazyBlog = lazy(() => import('./pages/BlogPage').then((m) => ({ default: m.BlogRoute })));
 
 function Routes() {
@@ -111,9 +111,15 @@ function RoutePage({ route }: { route: ReturnType<typeof matchRoute> }) {
     case 'event':
       return <EventDetailPage key={route.id} id={route.id} />;
     case 'family': {
-      if (!route.slug) return <FamilyPage />;
-      const age = ageFromSlug(route.slug);
-      return age ? <FamilyPage key={age} age={age} /> : <NotFoundPage />;
+      // Diferida (09/12/2026): el JS de la primera visita estaba justo en el límite de 150 kB.
+      const P = ssrComponents.Family ?? LazyFamily;
+      const age = route.slug ? ageFromSlug(route.slug) : undefined;
+      if (route.slug && !age) return <NotFoundPage />;
+      return (
+        <Suspense fallback={<p role="status">Cargando…</p>}>
+          <P key={age ?? ''} age={age ?? undefined} />
+        </Suspense>
+      );
     }
     case 'landing': {
       const landing = landingFromPath(route.path);

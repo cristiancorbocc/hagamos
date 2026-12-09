@@ -209,6 +209,30 @@ export function evaluarAgenda(eventos, hoy, bitacora = '') {
 }
 
 /**
+ * Fuentes abiertas de la agenda (content/events.json) que el robot de las 03:30 no pudo leer (09/12/2026: Palacio
+ * Libertad y Complejo Teatral responden 403 al robot desde el 07/12 y el parte seguía en verde porque el commit diario
+ * salía igual). Cada actividad lleva `fetchedAt`: si la lectura más nueva de una fuente es anterior a hoy, no se leyó.
+ * Amarillo desde 1 día; rojo desde 3 (ya no entran actividades nuevas de esa fuente).
+ */
+export function evaluarFuentesAgenda(eventos, hoy) {
+  const ultima = {};
+  for (const e of eventos) {
+    const f = e.sourceName;
+    const d = String(e.fetchedAt ?? '').slice(0, 10);
+    if (f && d && (!ultima[f] || d > ultima[f])) ultima[f] = d;
+  }
+  const dias = (d) => Math.round((Date.parse(`${hoy}T12:00:00Z`) - Date.parse(`${d}T12:00:00Z`)) / 864e5);
+  const viejas = Object.entries(ultima)
+    .map(([fuente, d]) => ({ fuente, desde: d, dias: dias(d) }))
+    .filter((x) => x.dias >= 1)
+    .sort((a, b) => b.dias - a.dias);
+  if (!viejas.length) return { estado: VERDE, nota: '', viejas };
+  const estado = viejas.some((x) => x.dias >= 3) ? ROJO : AMARILLO;
+  const nota = `fuentes abiertas sin leer: ${viejas.map((x) => `${x.fuente} (desde ${x.desde}, ${x.dias} d)`).join(', ')}; ver el resumen de agenda-diaria.yml`;
+  return { estado, nota, viejas };
+}
+
+/**
  * Líneas "👤" de la entrada más reciente de cada bitácora: lo que hoy necesita al dueño.
  * Las entradas viejas ya las vio el parte de su día; las explicaciones de la convención (con comillas) no cuentan.
  */

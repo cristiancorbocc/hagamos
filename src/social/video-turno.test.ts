@@ -21,3 +21,20 @@ describe('Video del turno: se arma solo lo que sale ahora (08/12/2026: el turno 
     expect(TURNO_ADELANTE_MIN).toBeGreaterThanOrEqual(15);
   });
 });
+
+// @ts-expect-error módulo JS de scripts sin tipos
+import { usadasRecientes } from '../../scripts/social/video.mjs';
+
+describe('Música reciente: los ejemplos de formatos no tienen fecha (09/12/2026: la "Prueba de video" se caía)', () => {
+  const historial = [
+    { stem: '2026-12-09', music: 'a' },
+    { stem: '2026-12-08-2', music: 'b' },
+    { stem: '2026-12-01', music: 'c' },
+  ];
+  it('un ejemplo-<formato> no revienta y no evita nada', () => {
+    expect(usadasRecientes('ejemplo-paseo', historial)).toEqual([]);
+  });
+  it('una pieza con fecha sigue mirando el mismo día y el anterior', () => {
+    expect(usadasRecientes('2026-12-09-3', historial).sort()).toEqual(['a', 'b']);
+  });
+});

@@ -92,6 +92,8 @@ Horas de Buenos Aires (UTC−3).
 - Pinterest (09/12): conectado en modo prueba (`PINTEREST_SANDBOX=true`) con estrategia propia
   (`docs/PINTEREST_ESTRATEGIA.md`, 5 pines por día, look de la marca, señal `pinterest` en el parte); pedido de **acceso estándar enviado**. Al aprobarse: reconectar
   con `PINTEREST_SANDBOX=false`, borrar la variable y rotar el secreto de la App (se vio en pantalla).
+  **09/12 11:30: sin pines todavía** ("authorization grant is invalid" y `PINTEREST_SANDBOX` llega vacía al robot): falta reconectar (👤 en `content/orquestador/pendientes-dueno.md`).
+- Agenda (09/12): Palacio Libertad y Complejo Teatral responden 403 al robot desde el 07/12 (el workflow queda en rojo, la agenda se publica igual); el parte lo marca en "fuentes abiertas sin leer". `/familia` pasó a carga diferida: JS inicial 149,6 kB de 150.
 - 👤 Dueño (comentarios): permisos para responder: `pages_manage_engagement` en Facebook, re-correr
   `youtube-auth.mjs` (el token actual no lee comentarios) y `threads_read_replies` + `threads_manage_replies` en Threads
   (`docs/REDES_CONEXION.md` § Permisos). TikTok y Pinterest no tienen API para responder.

@@ -10,6 +10,11 @@ import { sanitizePreferences } from '../storage/guestStorage';
 import { matchRoute } from '../router';
 import { seoPages } from '../seo/meta';
 import { makeMission, memoryStore } from '../test/fixtures';
+import { FamilyPage } from '../pages/FamilyPage';
+import { ssrComponents } from '../ssrComponents';
+
+// La página va diferida en el navegador (09/12/2026); como en el pre-render, se registra ya cargada.
+ssrComponents.Family = FamilyPage;
 import { AGE_INFO, FAMILY_FAQ, ageFromSlug, agePath, familyPlans } from './family';
 
 const FAMILY = [

@@ -285,6 +285,9 @@ export const ESTILO_NUEVO_APROBADO = true;
  */
 export function usadasRecientes(stem, history = musicHistory()) {
   const dia = stem.slice(0, 10);
+  // Los ejemplos de formatos (ejemplo-<formato>, "Prueba de video" de redes.yml) no tienen fecha: no hay historial
+  // cercano que evitar (09/12/2026: el push se caía con "Invalid time value").
+  if (!/^\d{4}-\d{2}-\d{2}$/.test(dia)) return [];
   const antes = new Date(Date.parse(`${dia}T12:00:00Z`) - 864e5).toISOString().slice(0, 10);
   const orden = (st) => `${st.slice(0, 10)}T${PUBLISH_ORDER(st)}`;
   return history.filter((h) => h.stem !== stem && (h.stem.startsWith(dia) || h.stem.startsWith(antes))).sort((a, b) => orden(a.stem).localeCompare(orden(b.stem))).map((h) => h.music);

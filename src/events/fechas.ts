@@ -2,6 +2,7 @@
 // La ruta no cambia de un año a otro (/agenda/feriado-8-de-diciembre) y siempre muestra la próxima vez que toca.
 // Feriados: calendario oficial de feriados nacionales (argentina.gob.ar/feriados; inamovibles en 2026 y 2027).
 // Sumar el año siguiente acá cuando el Gobierno lo publique; el test avisa si a una fecha le falta su próximo año.
+import { formatLongDay } from './agenda';
 import type { Landing } from './landings';
 
 export interface FechaEspecial {
@@ -43,12 +44,14 @@ export function fechaLanding(f: FechaEspecial, today: string): Landing | null {
   const date = proximaFecha(f, today);
   if (!date) return null;
   const year = date.slice(0, 4);
+  // Las fechas que no llevan el día en el nombre (Navidad, Año Nuevo…) lo suman: "viernes 25 de diciembre".
+  const exacta = f.name.startsWith('el ') ? '' : `: ${formatLongDay(date)}`;
   const para = f.name.startsWith('el ') ? `${f.name} de ${year}` : `${f.name} ${year}`;
   return {
     path: `/agenda/${f.slug}`,
     file: `agenda/${f.slug}.html`,
-    title: `Qué hacer ${f.name.startsWith('el ') ? f.name : `en ${f.name}`} en Buenos Aires`,
-    seoTitle: `Qué hacer ${f.name.startsWith('el ') ? '' : 'en '}${para} en Buenos Aires`,
+    title: `Qué hacer ${f.name.startsWith('el ') ? f.name : `en ${f.name}`} en Buenos Aires${exacta}`,
+    seoTitle: `Qué hacer ${f.name.startsWith('el ') ? '' : 'en '}${para} en Buenos Aires${exacta}`,
     description: `Actividades para ${para} en la Ciudad de Buenos Aires${f.feriado ? ' (feriado nacional)' : ''}: teatro, música, ferias, paseos y planes gratis, con horario y fuente oficial.`,
     when: date,
     fecha: f,

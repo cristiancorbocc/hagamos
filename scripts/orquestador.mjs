@@ -8,7 +8,7 @@
 import { execFileSync } from 'node:child_process';
 import { existsSync, mkdirSync, readFileSync, readdirSync, writeFileSync } from 'node:fs';
 import {
-  AMARILLO, ROJO, SENALES, VERDE, armarParte, evaluarAgenda, evaluarGuardian, evaluarSenal, evaluarTurnos, fechaBitacora, kpis, pedidosAlDueno,
+  AMARILLO, ROJO, SENALES, VERDE, armarParte, evaluarAgenda, evaluarFuentesAgenda, peor, evaluarGuardian, evaluarSenal, evaluarTurnos, fechaBitacora, kpis, pedidosAlDueno,
 } from './lib/orquestador.mjs';
 import { faltantes, reservasFeriados, MIN_RESERVAS_FERIADO } from './social/cobertura.mjs';
 import { SLOT_STEM, slotsFor } from './social/validate.mjs';
@@ -128,6 +128,14 @@ const agenda = evaluarAgenda(
   hoy,
   existsSync('content/agenda/bitacora.md') ? leerTexto('content/agenda/bitacora.md') : '',
 );
+{
+  const ev = leerJson('content/events.json');
+  const fuentes = evaluarFuentesAgenda(Array.isArray(ev) ? ev : [], hoy);
+  if (fuentes.nota) {
+    agenda.estado = peor(agenda.estado, fuentes.estado);
+    agenda.nota += ` · ${fuentes.nota}`;
+  }
+}
 
 // 4) Números: latest.json contra el de hace 7 días (o el más cercano anterior)
 const latest = leerJson('content/analytics/latest.json');

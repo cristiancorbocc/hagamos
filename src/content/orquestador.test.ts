@@ -2,7 +2,7 @@ import { describe, expect, it } from 'vitest';
 // @ts-expect-error módulo JS de scripts sin tipos
 import { agruparFuentes, fuenteDe } from '../../scripts/lib/fuentes-trafico.mjs';
 // @ts-expect-error módulo JS de scripts sin tipos
-import { AMARILLO, ROJO, SENALES, VERDE, armarParte, evaluarAgenda, evaluarGuardian, evaluarSenal, evaluarTurnos, fechaBitacora, kpis, pedidosAlDueno } from '../../scripts/lib/orquestador.mjs';
+import { AMARILLO, ROJO, SENALES, VERDE, armarParte, evaluarAgenda, evaluarFuentesAgenda, evaluarGuardian, evaluarSenal, evaluarTurnos, fechaBitacora, kpis, pedidosAlDueno } from '../../scripts/lib/orquestador.mjs';
 
 describe('fuentes de tráfico', () => {
   it('separa Google, Bing, IAs, redes y directo', () => {
@@ -160,5 +160,21 @@ describe('cobertura de la agenda', () => {
     const sinBarrido = evaluarAgenda(llena, hoy, '## 2026-12-08 — nube\n- Sumadas: 7\n');
     expect(sinBarrido.estado).toBe(AMARILLO);
     expect(sinBarrido.nota).toContain('boleterías');
+  });
+});
+
+describe('fuentes abiertas de la agenda (09/12/2026: dos fuentes con 403 y el parte en verde)', () => {
+  const ev = (sourceName: string, fetchedAt: string) => ({ sourceName, fetchedAt });
+  it('verde si todas se leyeron hoy', () => {
+    expect(evaluarFuentesAgenda([ev('A', '2026-12-09'), ev('B', '2026-12-09')], '2026-12-09').estado).toBe(VERDE);
+  });
+  it('amarillo si una no se leyó hoy, con la más nueva de cada fuente', () => {
+    const r = evaluarFuentesAgenda([ev('A', '2026-12-09'), ev('B', '2026-12-07'), ev('B', '2026-12-08')], '2026-12-09');
+    expect(r.estado).toBe(AMARILLO);
+    expect(r.nota).toContain('B (desde 2026-12-08, 1 d)');
+    expect(r.nota).not.toContain('A (');
+  });
+  it('rojo desde 3 días sin leer', () => {
+    expect(evaluarFuentesAgenda([ev('B', '2026-12-06')], '2026-12-09').estado).toBe(ROJO);
   });
 });

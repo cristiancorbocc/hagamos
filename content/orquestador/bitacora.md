@@ -3,6 +3,42 @@
 Lo más nuevo arriba. Cada entrada: estado general, qué se despachó a quién, qué se verificó (con el número), la
 mejora del día y lo que queda a verificar. Rol: `.claude/agents/orquestador.md`.
 
+## Orquestador (09/12/2026 11:30) · corrida completa (miércoles: SEO/GEO/AEO)
+
+**Estado: 🔴 → 🟡** (queda en rojo solo Pinterest, que depende del dueño).
+
+- **Verificado de ayer:** `visual.json` llegó del robot de las 06:00 (21 páginas, 0 problemas) ✅; `informe.md` de
+  redes con fecha 09/12 ✅; `latest.json` trae `traffic` ✅; los 2 turnos vencidos de hoy salieron en las 5 redes,
+  con Threads ✅. Ayer 10:30 y 15:30 quedaron sin Threads y **sin registro de omisión** (`publicado/2026-12-08-5` y `-6`
+  no tienen la clave `threads`): a mirar a las 23:30 si se repite.
+- **Robot de la agenda: el parte decía 🟢 y `agenda-diaria.yml` lleva 4 corridas en rojo** (07/12 a 09/12). Publica
+  igual (hoy `b00def65`), pero Palacio Libertad y Complejo Teatral le responden 403 a GitHub: no entra nada nuevo de
+  esas salas. No se intentó saltear el bloqueo. **Control nuevo:** `evaluarFuentesAgenda` (parte → "fuentes
+  abiertas sin leer", 🟡 desde 1 día, 🔴 desde 3; test en `src/content/orquestador.test.ts`). 👤 abajo.
+- **Redes:** la "Prueba de video" (push) se caía con `RangeError: Invalid time value` en `usadasRecientes` con los
+  `ejemplo-*` (sin fecha). Arreglado en `scripts/social/video.mjs` + test en `src/social/video-turno.test.ts`.
+- **Curador de Escapadas** (🔴 35 h, no corrió la 01:00) → despachado: sumó **Zárate y la Isla Botija** (90 km,
+  67 min OSRM, zarate.gob.ar + C5N 06/03/2026), re-verificó Carlos Keen y Lobos. La señal pasa a 🟢 con este commit.
+- **Curador de la agenda** (cobertura 🟡) → despachado: +5 planes (Desfile Alparamis, La Casa de Bluey, Viva Frida,
+  Mafalda Inmersiva, Dillom), 258 → 263. **No llegó** a la meta (20 nuevos, Feria ≥ 10): las páginas de ferias de
+  buenosaires.gob.ar y las dos salas dan 403 al entorno. Coordenadas de los 5 puestas a mano: revisarlas mañana.
+- **Control SEO/GEO del miércoles:** 3 búsquedas tipo IA ("qué hacer hoy en Buenos Aires diciembre 2026", "qué hacer
+  el 31 de diciembre…", "planes gratis este fin de semana…"): **no aparecemos en ninguna**; ganan Forbes, Meteored
+  (fecha exacta en el título), Time Out y Turismo BA. Despachado `analista-seo-geo`: Navidad y Año Nuevo con el día
+  exacto en title y H1 (`src/events/fechas.ts`), meta corregida en `prioridades.md` (10.000, no 100.000);
+  `/agenda/tba-1t1ckhb` (124 impr., 0 clics) era la Comic-Con terminada y ya no existe.
+- **Peso:** el JS de la primera visita de `main` estaba en 150,0 kB exactos (límite 150): cualquier cambio lo pasaba.
+  `/familia` pasó a carga diferida como las demás páginas (prerender intacto): **149,6 kB**. Sin tocar el límite.
+- `npm run check` 🟢 (al tercer intento: peso y 4 palabras válidas al diccionario).
+
+**Mejora del día:** fechas exactas en los títulos de las páginas de fechas (Google). Meta en `mejoras.md`.
+
+**A verificar (23:30 y mañana 11:30):** Threads en todos los turnos (o el motivo anotado); que la señal de Escapadas
+esté 🟢; coordenadas de los 5 planes nuevos; reservas de feriado (Navidad y Año Nuevo: 1 de 2) → despachar a redes
+el 15/12 si sigue igual; el JS sigue con poco margen (0,4 kB): próxima página pesada, diferida.
+
+👤 Pinterest (token inválido) y las dos salas que bloquean al robot: ver `pendientes-dueno.md`.
+
 ## Orquestador (08/12/2026 23:30) · corrida de cierre
 
 **Estado: 🟡** (el rojo del parte es de turnos ya vencidos; no hay nada por salir en riesgo).

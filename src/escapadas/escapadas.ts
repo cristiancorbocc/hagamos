@@ -183,7 +183,7 @@ export const ESCAPADAS: readonly Escapada[] = [
     tips: ['Entre semana casi todo está cerrado: andá de viernes a domingo o feriado.', 'Reservá si vas en grupo un domingo.'],
     coords: [-34.48636, -59.21916],
     fuentes: ['https://www.iprofesional.com/turismo/367194-escapadas-desde-buenos-aires-laguna-de-lobos-y-carlos-keen', 'https://www.airedesantafe.com.ar/turismo/el-refugio-rural-una-hora-caba-que-sorprende-vinedos-boutique-asado-la-cruz-y-museos-antiguos-n665744'],
-    verified: '2026-12-04',
+    verified: '2026-12-09',
   },
   {
     slug: 'capilla-del-senor',
@@ -295,7 +295,7 @@ export const ESCAPADAS: readonly Escapada[] = [
     coords: [-35.18563, -59.09784],
     lugares: ['paracaidismo-lobos'],
     fuentes: ['https://www.iprofesional.com/turismo/451313-a-2-horas-de-caba-y-con-laguna-el-pueblo-ideal-para-hacer-paracaidismo-y-turismo-aventura', 'https://www.canal26.com/turismo/2026/05/18/villa-loguercio-la-escapada-silenciosa-junto-a-la-laguna-de-lobos-para-caminar-remar-y-bajar-un-cambio/'],
-    verified: '2026-12-04',
+    verified: '2026-12-09',
   },
   {
     slug: 'chascomus',
@@ -693,6 +693,29 @@ export const ESCAPADAS: readonly Escapada[] = [
     coords: [-36.31536, -57.67554],
     fuentes: ['https://dolores.gob.ar/turismo-dolores/', 'https://dolores.gob.ar/lugares-para-visitar-en-dolores/termal-dolores/', 'https://dolores.gob.ar/turismo/'],
     verified: '2026-12-08',
+  },
+  {
+    slug: 'zarate',
+    nombre: 'Zárate y la Isla Botija',
+    partido: 'Zárate',
+    lead: 'Zárate, a 90 km y poco más de una hora por la Panamericana, es una escapada de día frente al Paraná de las Palmas: costanera de varios kilómetros para caminar, andar en bici y pescar, el puente Mitre, el centro de la Cuna del Tango y la Isla Botija para cruzar a un asado o al kayak.',
+    km: 90,
+    minutos: 67,
+    duracion: ['dia'],
+    agua: 'rio',
+    chicos: true,
+    actividades: [
+      { titulo: 'Costanera sur', texto: 'Kilómetros de veredas para caminar, andar en bici o tomar mate frente al río, con juegos para chicos, sectores de pesca y un anfiteatro donde suele haber espectáculos gratuitos.' },
+      { titulo: 'Puente General Bartolomé Mitre', texto: 'El ícono de la ciudad sobre el Paraná de las Palmas; se ve cómodo desde la orilla.' },
+      { titulo: 'Isla Botija', texto: 'Se cruza desde la ciudad: campings y espacios verdes para pasar el día, hacer un asado, alquilar kayak y mirar aves. Confirmá el cruce y los prestadores antes de ir.' },
+      { titulo: 'Plaza Mitre, Quinta Jovita y Museo Histórico', texto: 'Un recorrido por el centro y su pasado tanguero; el municipio también organiza salidas de turismo cultural en la ciudad.' },
+    ],
+    comer: 'Pescado de río, parrillas y cervecerías artesanales, sobre todo en la zona del bajo y la costanera.',
+    llegar: 'En auto por la Panamericana (ramal Campana, ruta 9) y, pasando Campana, unos 10 km hasta el acceso por la Av. Lavalle. Sin auto, colectivo de la línea 194 desde Once y Plaza Italia hasta la terminal, según C5N.',
+    tips: ['Es una escapada de día: salí temprano y volvé antes del tránsito del domingo a la tarde.', 'Para la Isla Botija, consultá en el municipio cómo se cruza y si el camping está abierto.'],
+    coords: [-34.09547, -59.02451],
+    fuentes: ['https://www.zarate.gob.ar/turismo', 'https://www.c5n.com/lifestyle/la-escapada-cerca-buenos-aires-pasear-la-costanera-o-una-isla-n231478'],
+    verified: '2026-12-09',
   },
 ];
 

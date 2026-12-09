@@ -57,7 +57,7 @@ describe('páginas por fecha especial', () => {
     const l = fechaLanding(f, '2026-12-04')!;
     expect(l.title).toBe('Qué hacer el 8 de diciembre en Buenos Aires');
     expect(l.when).toBe('2026-12-08');
-    expect(landingFromPath('/agenda/navidad', '2026-12-04')?.title).toBe('Qué hacer en Navidad en Buenos Aires');
+    expect(landingFromPath('/agenda/navidad', '2026-12-04')?.title).toBe('Qué hacer en Navidad en Buenos Aires: viernes 25 de diciembre');
     expect(matchRoute('/agenda/feriado-8-de-diciembre')).toEqual({ name: 'landing', path: '/agenda/feriado-8-de-diciembre' });
     expect(fechasCercanas('2026-12-04', 14).map((x) => x.fecha.slug)).toEqual(['feriado-8-de-diciembre']);
   });
