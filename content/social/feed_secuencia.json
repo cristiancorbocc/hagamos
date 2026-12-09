@@ -491,6 +491,76 @@
    "serie": "radar-de-barrio",
    "estado": "planificada",
    "at": "2026-12-08T16:24:00.075Z"
+  },
+  {
+   "stem": "2026-12-10-6",
+   "date": "2026-12-10",
+   "publishAt": "15:30",
+   "familia": "B",
+   "variante": "tipo-papel",
+   "dominante": "papel",
+   "densidad": "alta",
+   "encuadre": "tipografico",
+   "barrio": "La Boca",
+   "serie": "radar-de-barrio",
+   "estado": "planificada",
+   "at": "2026-12-09T09:21:48.379Z"
+  },
+  {
+   "stem": "2026-12-10-2",
+   "date": "2026-12-10",
+   "publishAt": "17:30",
+   "familia": "C",
+   "variante": "contraste-noche",
+   "dominante": "noche",
+   "densidad": "media",
+   "encuadre": "dividido",
+   "barrio": "San Cristóbal",
+   "serie": "radar-de-barrio",
+   "estado": "planificada",
+   "at": "2026-12-09T09:21:55.339Z"
+  },
+  {
+   "stem": "2026-12-10-7",
+   "date": "2026-12-10",
+   "publishAt": "18:30",
+   "familia": "B",
+   "variante": "tipo-naranja",
+   "dominante": "naranja",
+   "densidad": "alta",
+   "encuadre": "tipografico",
+   "barrio": "Monserrat",
+   "serie": "radar-de-barrio",
+   "estado": "planificada",
+   "at": "2026-12-09T09:23:18.558Z"
+  },
+  {
+   "stem": "2026-12-10-8",
+   "date": "2026-12-10",
+   "publishAt": "20:30",
+   "familia": "B",
+   "variante": "tipo-papel",
+   "dominante": "papel",
+   "densidad": "alta",
+   "encuadre": "tipografico",
+   "barrio": "San Telmo",
+   "serie": "radar-de-barrio",
+   "estado": "planificada",
+   "at": "2026-12-09T09:24:49.712Z"
+  },
+  {
+   "stem": "2026-12-10-4",
+   "date": "2026-12-10",
+   "publishAt": "22:00",
+   "familia": "C",
+   "variante": "contraste-noche",
+   "dominante": "noche",
+   "densidad": "media",
+   "encuadre": "dividido",
+   "barrio": "Villa Crespo",
+   "serie": "radar-de-barrio",
+   "estado": "planificada",
+   "at": "2026-12-09T09:23:23.136Z"
   }
  ]
 }

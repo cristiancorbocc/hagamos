@@ -1,0 +1,151 @@
+{
+  "date": "2026-12-10",
+  "pillar": "Plan para hoy",
+  "publishAt": "17:30",
+  "estilo": "noche",
+  "link": "https://www.chehagamos.com/lugares/tipo/bares-notables",
+  "barrio": "San Cristóbal",
+  "formatoEditorial": "porteno-vs-turista",
+  "motor": {
+    "modo": "exploracion"
+  },
+  "sources": [
+    "src/places/places.ts#cadore",
+    "src/places/details.ts#cadore",
+    "src/places/places.ts#bar-de-cao",
+    "src/places/details.ts#bar-de-cao"
+  ],
+  "contexto": {
+    "dia_semana": "jueves",
+    "franja": "tarde",
+    "es_feriado": false,
+    "vispera_feriado": false,
+    "finde_largo": false,
+    "finde_xl": false,
+    "dias_libres_restantes": 0,
+    "after_office_ok": true,
+    "clima_caba": null,
+    "mood_calendario": "semana",
+    "angulo": "Día hábil: planes cortos después del trabajo (after office desde las 18) o algo distinto para cortar la semana.",
+    "serie": "radar-de-barrio"
+  },
+  "portada": {
+    "familia": "C",
+    "variante": "contraste-noche"
+  },
+  "experimento": {
+    "hipotesis": "Un contraste de identidad (helado de Corrientes contra café de barrio) se comenta más que una lista de cafés.",
+    "cambio": "Porteño-vs-turista con una heladería del centro y un bar notable de barrio, con pregunta final (¿cuál sos vos?), a las 17:30"
+  },
+  "slides": [
+    {
+      "kind": "cover",
+      "title": "Helado de Corrientes o café de barrio",
+      "subtitle": "Cadore o el Bar de Cao",
+      "photo": "/lugares/bar-de-cao.webp",
+      "credit": "Foto: Roberto Fiadone / Wikimedia Commons (CC BY-SA 4.0)"
+    },
+    {
+      "kind": "closing",
+      "title": "¿Cuál sos vos?",
+      "subtitle": "Más lugares en chehagamos.com"
+    }
+  ],
+  "remotion": {
+    "plantilla": "versus",
+    "formato": "porteno-vs-turista",
+    "look": {
+      "paleta": "noche",
+      "titulo": "bloque",
+      "transicion": "barrido"
+    },
+    "gancho": {
+      "etiqueta": "Centro o barrio",
+      "lineas": [
+        "Helado de Corrientes",
+        "o café de barrio"
+      ],
+      "remate": []
+    },
+    "paradas": [
+      {
+        "antes": "El clásico de las salidas al teatro:",
+        "nombre": "Cadore",
+        "barrio": "San Nicolás",
+        "lugar": "cadore",
+        "fotos": [
+          {
+            "id": "cadore",
+            "foco": "50% 50%"
+          }
+        ]
+      },
+      {
+        "antes": "El de barrio, que empezó de almacén:",
+        "nombre": "Bar de Cao",
+        "barrio": "San Cristóbal",
+        "lugar": "bar-de-cao",
+        "fotos": [
+          {
+            "id": "bar-de-cao",
+            "foco": "50% 50%"
+          }
+        ]
+      }
+    ],
+    "duelo": {
+      "pregunta": "¿Cuál sos vos?"
+    },
+    "cierre": {
+      "lineas": [
+        "Contanos",
+        "cuál sos vos"
+      ],
+      "sitio": "chehagamos.com"
+    }
+  },
+  "instagram": {
+    "format": "reel",
+    "caption": "¿Cuál sos vos? Dos formas de salir en Buenos Aires.\n\nCadore: heladería fundada por Silvestre Olivotti, con más de 40 sabores, un clásico para cerrar una salida al teatro por Corrientes\nBar de Cao: empezó como almacén y despacho de bebidas de los hermanos Cao y reabrió en 2005 en San Cristóbal, un barrio de cafés tradicionales\n\nConfirmá días y horarios en la fuente. Contanos cuál elegís.\n\nMás en chehagamos.com (link en la bio).\n\n#buenosaires #baresnotables #quehacerenbuenosaires",
+    "alt": [
+      "Bar de Cao, con el título: helado de Corrientes o café de barrio.",
+      "Cierre: ¿cuál sos vos? Más lugares en chehagamos.com."
+    ]
+  },
+  "tiktok": {
+    "format": "video",
+    "title": "Cadore o Bar de Cao: ¿cuál sos vos?",
+    "caption": "Helado de Corrientes o café de barrio: ¿cuál sos vos? Cadore o Bar de Cao. Más en chehagamos.com #buenosaires #baresnotables #quehacerenbuenosaires"
+  },
+  "youtube": {
+    "title": "Cadore o el Bar de Cao: 2 planes de Buenos Aires #Shorts",
+    "description": "Dos planes para elegir: la heladería Cadore, en San Nicolás, o el Bar de Cao, en San Cristóbal. Más: https://www.chehagamos.com/lugares/tipo/bares-notables\n\n#buenosaires #baresnotables"
+  },
+  "facebook": {
+    "text": "¿Cuál sos vos? Cadore o el Bar de Cao. Cadore es la heladería clásica de las salidas al teatro por Corrientes; el Bar de Cao, un café de barrio de San Cristóbal. Confirmá días y horarios en la fuente. Más: https://www.chehagamos.com/lugares/tipo/bares-notables"
+  },
+  "voz": {
+    "quien": "elena",
+    "duo": true,
+    "cierre": "innovar",
+    "perfil": "aprobada",
+    "bloques": [
+      "¿Teatro o barrio? Dos paradas: elegí la tuya.",
+      "*Cadore*, la heladería de las salidas por Corrientes.",
+      "*Bar de Cao*: en San Cristóbal, arrancó como almacén.",
+      "¿Cuál sos vos? Dejalo en los comentarios."
+    ]
+  },
+  "hilo": {
+    "serie": "radar-de-barrio",
+    "nombre": "Radar de Barrio",
+    "posicion": 4,
+    "total": 7,
+    "rol": "sigue",
+    "ancla": {
+      "stem": "2026-12-10-6",
+      "publishAt": "15:30",
+      "barrio": "La Boca"
+    }
+  }
+}

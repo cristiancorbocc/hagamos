@@ -181,3 +181,10 @@ Sitio destino: retienen mejor `/arma-tu-salida` y el recorrido de Puerto Madero 
 - Piezas del 06/12: "6/12: 6 planes gratis" ganó en las 3 redes (IG 113 +29 %, TikTok 211 +22 %, YouTube 292 +73 %); "Domingo de museos" perdió en las 3 (IG 58 -34 %, TikTok 86 -50 %, YouTube 110 -35 %). Decisión: repetir plan gratis con fecha/número a las 15:30; no repetir museos ni cafés.
 - 08:00 promedia 86 vistas en TikTok (-51 %, n=1) y las dos últimas del turno rindieron 86 y 35: probar el gancho de pérdida y decidir a las 48 h.
 - Sitio: `byNetworkArgentina` trae 1 sesión de Threads y 0 del resto; el sitio recibe 3 de 166 sesiones argentinas desde redes (2 %). No se puede decir qué pieza trae gente (links sin utm).
+
+## 2026-12-09 (corrida de las 06:00)
+
+**redes-datos (2026-12-09, miércoles):** 3 hallazgos con número, todo exploración. Informe en `datos/informe.md`.
+- Placas: índice 0,7 (n=6) contra 0 del resto; YouTube placas 225 vistas (n=5) contra lista 122 (n=2).
+- 08:00 en TikTok promedia 82 vistas (n=3), -36 % contra 129 de la cuenta. Decidir anti-plan a las 48 h.
+- Sitio: 2 de 166 sesiones argentinas vienen de redes (1 %); proyección 2.420 contra 100.000. Sin datos del 08/12 y sin utm en IG, TikTok y YouTube.

@@ -44,3 +44,8 @@ Qué funcionó, qué no y qué cambiamos (con números). Lo actualiza el Social 
 - "6/12: 6 planes gratis para hoy" (15:30) ganó en las 3 redes: IG 113 vistas (+29 %), TikTok 211 (+22 %), YouTube 292 (+73 %). "Domingo de museos: 3 casas" perdió en las 3 (58, 86 y 110; -34 %, -50 %, -35 %).
 - POV de escapadas (18:30): IG 144 vistas y 4 interacciones (+64 %).
 - El 08:00 promedia 86 vistas en TikTok (-51 %, n=1). Las redes traen 2 % de las sesiones argentinas del sitio (3 de 166).
+
+## 2026-12-09 (redes-datos, exploración, n chico)
+- "Salí sin ir a un bar: 4 planes" (06/12 22:00): TikTok 304 y YouTube 427 vistas, el Short más visto de la cuenta (promedio 180).
+- 08:00 en TikTok: 86, 35 y 125 vistas (n=3, promedio 82, -36 % contra 129).
+- Paseo del centro (10:30) y oeste porteño (12:30) del 07/12: TikTok 146 y 200, IG 102 y 101; "con chicos" (08:00) 35 y 62.

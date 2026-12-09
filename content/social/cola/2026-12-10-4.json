@@ -1,0 +1,134 @@
+{
+  "date": "2026-12-10",
+  "pillar": "Plan para hoy",
+  "publishAt": "22:00",
+  "estilo": "noche",
+  "link": "https://www.chehagamos.com/lugares/cafe-san-bernardo",
+  "barrio": "Villa Crespo",
+  "formatoEditorial": "segun-con-quien",
+  "motor": {
+    "modo": "exploracion"
+  },
+  "sources": [
+    "src/places/places.ts#angelin",
+    "src/places/details.ts#angelin",
+    "src/places/places.ts#cafe-san-bernardo",
+    "src/places/details.ts#cafe-san-bernardo",
+    "src/places/places.ts#lumiverse",
+    "src/places/details.ts#lumiverse"
+  ],
+  "contexto": {
+    "dia_semana": "jueves",
+    "franja": "noche",
+    "es_feriado": false,
+    "vispera_feriado": false,
+    "finde_largo": false,
+    "finde_xl": false,
+    "dias_libres_restantes": 0,
+    "after_office_ok": true,
+    "clima_caba": null,
+    "mood_calendario": "semana",
+    "angulo": "Día hábil: planes cortos después del trabajo (after office desde las 18) o algo distinto para cortar la semana.",
+    "serie": "radar-de-barrio"
+  },
+  "portada": {
+    "familia": "C",
+    "variante": "contraste-noche"
+  },
+  "experimento": {
+    "hipotesis": "Un mismo barrio resuelto según con quién vas se manda al grupo más que una lista suelta.",
+    "cambio": "Formato según-con-quién en exploración, en carrusel de placas: Villa Crespo en pareja, con amigos y en grupo con chicos, con cierre para mandar, a las 22:00"
+  },
+  "slides": [
+    {
+      "kind": "cover",
+      "title": "Villa Crespo según con quién vayas",
+      "subtitle": "Pareja, amigos o grupo con chicos"
+    },
+    {
+      "kind": "item",
+      "title": "Angelín",
+      "lines": [
+        "En pareja: una canchera en la barra.",
+        "Pizzería clásica entre Villa Crespo y Palermo."
+      ],
+      "grafico": true,
+      "lugar": "angelin",
+      "barrio": "Villa Crespo"
+    },
+    {
+      "kind": "item",
+      "title": "Café San Bernardo",
+      "lines": [
+        "Con amigos: billares y torneos de metegol.",
+        "Bar notable inaugurado en 1912."
+      ],
+      "grafico": true,
+      "lugar": "cafe-san-bernardo",
+      "barrio": "Villa Crespo"
+    },
+    {
+      "kind": "item",
+      "title": "Lumiverse",
+      "lines": [
+        "En grupo con chicos: seis salas de juegos LED.",
+        "Sirve para adultos y para chicos."
+      ],
+      "grafico": true,
+      "lugar": "lumiverse",
+      "barrio": "Villa Crespo"
+    },
+    {
+      "kind": "closing",
+      "title": "Mandáselo a quien va con vos",
+      "subtitle": "Más lugares de Villa Crespo en chehagamos.com"
+    }
+  ],
+  "instagram": {
+    "format": "carousel",
+    "caption": "Villa Crespo cambia según con quién vayas.\n\nEn pareja: Angelín, un clásico de barrio entre Villa Crespo y Palermo; probá la canchera en la barra\nCon amigos: Café San Bernardo, inaugurado en 1912, con billares y torneos de metegol, ping pong y pool\nEn grupo, con chicos: Lumiverse, seis salas de juegos LED interactivos\n\nConfirmá días, horarios y reservas en la fuente. Mandáselo a quien va con vos.\n\nMás en chehagamos.com (link en la bio).\n\n#buenosaires #villacrespo #quehacerenbuenosaires",
+    "alt": [
+      "Portada: Villa Crespo según con quién vayas.",
+      "Angelín, pizzería de Villa Crespo, para ir en pareja.",
+      "Café San Bernardo, bar notable para ir con amigos.",
+      "Lumiverse, juegos LED para grupos con chicos.",
+      "Cierre: mandáselo a quien va con vos. Más de Villa Crespo en chehagamos.com."
+    ]
+  },
+  "tiktok": {
+    "format": "video",
+    "title": "Villa Crespo según con quién vayas: 3 planes",
+    "caption": "Villa Crespo: Angelín, San Bernardo y Lumiverse. Más en chehagamos.com #buenosaires #villacrespo #quehacerenbuenosaires #planes"
+  },
+  "youtube": {
+    "title": "3 planes en Villa Crespo según con quién vayas #Shorts",
+    "description": "Tres planes de Villa Crespo: Angelín en pareja, Café San Bernardo con amigos y Lumiverse en grupo con chicos. Más: https://www.chehagamos.com/lugares/cafe-san-bernardo\n\n#buenosaires #villacrespo"
+  },
+  "facebook": {
+    "text": "Villa Crespo según con quién vayas: Angelín en pareja, Café San Bernardo con amigos y Lumiverse en grupo con chicos. Confirmá días, horarios y reservas en la fuente. Más: https://www.chehagamos.com/lugares/cafe-san-bernardo"
+  },
+  "voz": {
+    "quien": "elena",
+    "duo": true,
+    "cierre": "innovar",
+    "perfil": "aprobada",
+    "bloques": [
+      "¿Con quién vas? Villa Crespo: un plan para cada uno.",
+      "En pareja, una *canchera* en la barra.",
+      "Con amigos, billar y metegol en *San Bernardo*.",
+      "Y con chicos, saltos y luces en *Lumiverse*."
+    ]
+  },
+  "hilo": {
+    "serie": "radar-de-barrio",
+    "nombre": "Radar de Barrio",
+    "posicion": 7,
+    "total": 7,
+    "rol": "cierra",
+    "ancla": {
+      "stem": "2026-12-10-5",
+      "publishAt": "10:30",
+      "barrio": "San Telmo"
+    }
+  }
+}

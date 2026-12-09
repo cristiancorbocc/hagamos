@@ -1,6 +1,6 @@
 {
   "_que_es": "Registro vivo de la voz de los videos (dueño, 06/12/2026: 'me encantó el cierre, no quiero que sea siempre el mismo; que vayas aprendiendo lo que funciona e iterándolo, humanizando mucho más la voz'). Cierres y perfiles de voz con estado ALWAYS_ON / TESTING / ARCHIVED, como content/social/formatos_activos.json. Lo usa scripts/social/voz-evolutiva.mjs; analyze-learnings.mjs carga pruebas y score; evolve-formats.mjs gradúa o archiva los lunes. \"voces\": quién habla (Elena fija al 70 %, el 30 % rota entre las de prueba; dueño 07/12/2026).",
-  "actualizado": "2026-12-08",
+  "actualizado": "2026-12-09",
   "cierres": [
     {
       "id": "innovar",

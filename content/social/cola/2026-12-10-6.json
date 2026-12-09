@@ -1,0 +1,129 @@
+{
+  "date": "2026-12-10",
+  "pillar": "Plan para hoy",
+  "publishAt": "15:30",
+  "estilo": "papel",
+  "link": "https://www.chehagamos.com/lugares/bar-el-estano-1880",
+  "barrio": "La Boca",
+  "formato": "paseo",
+  "formatoEditorial": "historia",
+  "motor": {
+    "modo": "exploracion"
+  },
+  "sources": [
+    "src/places/places.ts#cafe-de-garcia",
+    "src/places/details.ts#cafe-de-garcia",
+    "src/places/places.ts#raices-saavedra",
+    "src/places/details.ts#raices-saavedra",
+    "src/places/places.ts#bar-el-estano-1880",
+    "src/places/details.ts#bar-el-estano-1880"
+  ],
+  "contexto": {
+    "dia_semana": "jueves",
+    "franja": "tarde",
+    "es_feriado": false,
+    "vispera_feriado": false,
+    "finde_largo": false,
+    "finde_xl": false,
+    "dias_libres_restantes": 0,
+    "after_office_ok": true,
+    "clima_caba": null,
+    "mood_calendario": "semana",
+    "angulo": "Día hábil: planes cortos después del trabajo (after office desde las 18) o algo distinto para cortar la semana.",
+    "serie": "radar-de-barrio"
+  },
+  "portada": {
+    "familia": "B",
+    "variante": "tipo-papel"
+  },
+  "experimento": {
+    "hipotesis": "Un recorrido de historia con tres paradas de épocas distintas y foto real se guarda más que una lista de museos.",
+    "cambio": "Formato historia en exploración con paseo de fotos reales: tres lugares con historia, de La Boca a Saavedra, a las 15:30"
+  },
+  "slides": [
+    {
+      "kind": "cover",
+      "title": "Buenos Aires vieja: 3 paradas con historia",
+      "subtitle": "De La Boca a Saavedra"
+    },
+    {
+      "kind": "item",
+      "title": "Bar El Estaño 1880",
+      "lines": [
+        "Mostrador de estaño de 3,5 metros."
+      ],
+      "photo": "/lugares/bar-el-estano-1880.webp",
+      "credit": "Foto: Roberto Fiadone / Wikimedia Commons (CC BY-SA 4.0)"
+    },
+    {
+      "kind": "item",
+      "title": "Café de García",
+      "lines": [
+        "Lo abrió un asturiano en 1927, en Devoto."
+      ],
+      "photo": "/lugares/cafe-de-garcia.webp",
+      "credit": "Foto: Roberto Fiadone / Wikimedia Commons (CC BY-SA 4.0)"
+    },
+    {
+      "kind": "item",
+      "title": "Raíces",
+      "lines": [
+        "Fue la proveeduría del barrio a principios del siglo XX."
+      ],
+      "photo": "/lugares/raices-saavedra.webp",
+      "credit": "Foto: Fernando Martello / Wikimedia Commons (CC BY-SA 4.0)"
+    },
+    {
+      "kind": "closing",
+      "title": "Guardalo para tu próxima vuelta",
+      "subtitle": "Más historia en chehagamos.com"
+    }
+  ],
+  "instagram": {
+    "format": "reel",
+    "caption": "Buenos Aires vieja: tres paradas con historia, de La Boca a Saavedra.\n\nBar El Estaño 1880, en La Boca: activo en la zona desde 1880, famoso por su mostrador de estaño de 3,5 metros\nCafé de García, en Devoto: lo abrió un inmigrante asturiano en 1927 y es Bar Notable\nRaíces, en Saavedra: a principios del siglo XX era la proveeduría general del barrio, hoy sirve cocina casera\n\nConfirmá días y horarios en la fuente. Guardalo para tu próxima vuelta.\n\nMás en chehagamos.com (link en la bio).\n\n#buenosaires #historia #quehacerenbuenosaires",
+    "alt": [
+      "Portada: Buenos Aires vieja, 3 paradas con historia.",
+      "Bar El Estaño 1880, en La Boca.",
+      "Café de García, en Devoto.",
+      "Raíces, en Saavedra.",
+      "Cierre: guardalo para tu próxima vuelta. Más en chehagamos.com."
+    ]
+  },
+  "tiktok": {
+    "format": "video",
+    "title": "Buenos Aires vieja: 3 paradas con historia",
+    "caption": "Bar El Estaño 1880, Café de García y Raíces. Guardalo. Más en chehagamos.com #buenosaires #historia #quehacerenbuenosaires"
+  },
+  "youtube": {
+    "title": "3 lugares con historia en Buenos Aires #Shorts",
+    "description": "Tres paradas con historia: el Bar El Estaño 1880, el Café de García y Raíces. Más: https://www.chehagamos.com/lugares/bar-el-estano-1880\n\n#buenosaires #historia"
+  },
+  "facebook": {
+    "text": "Buenos Aires vieja, tres paradas con historia: el Bar El Estaño 1880 (La Boca), el Café de García (Devoto) y Raíces (Saavedra). Confirmá días y horarios en la fuente. Más: https://www.chehagamos.com/lugares/bar-el-estano-1880"
+  },
+  "voz": {
+    "quien": "elena",
+    "duo": true,
+    "cierre": "te-tiramos",
+    "perfil": "aprobada",
+    "bloques": [
+      "¡Cuánta historia! Tres paradas: de La Boca a Saavedra.",
+      "En *El Estaño*, el mostrador mide tres metros y medio.",
+      "El *Café de García* lo abrió un asturiano en 1927.",
+      "Y *Raíces* fue la proveeduría de Saavedra."
+    ]
+  },
+  "hilo": {
+    "serie": "radar-de-barrio",
+    "nombre": "Radar de Barrio",
+    "posicion": 3,
+    "total": 7,
+    "rol": "sigue",
+    "ancla": {
+      "stem": "2026-12-10",
+      "publishAt": "12:30",
+      "barrio": "Núñez"
+    }
+  }
+}

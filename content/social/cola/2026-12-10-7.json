@@ -1,0 +1,134 @@
+{
+  "date": "2026-12-10",
+  "pillar": "Plan para hoy",
+  "publishAt": "18:30",
+  "estilo": "naranja",
+  "link": "https://www.chehagamos.com/lugares/tipo/bares-notables",
+  "barrio": "Monserrat",
+  "formatoEditorial": "ranking",
+  "motor": {
+    "modo": "exploracion"
+  },
+  "sources": [
+    "src/places/places.ts#36-billares",
+    "src/places/details.ts#36-billares",
+    "src/places/places.ts#la-biela",
+    "src/places/details.ts#la-biela",
+    "src/places/places.ts#las-violetas",
+    "src/places/details.ts#las-violetas"
+  ],
+  "contexto": {
+    "dia_semana": "jueves",
+    "franja": "tarde",
+    "es_feriado": false,
+    "vispera_feriado": false,
+    "finde_largo": false,
+    "finde_xl": false,
+    "dias_libres_restantes": 0,
+    "after_office_ok": true,
+    "clima_caba": null,
+    "mood_calendario": "semana",
+    "angulo": "Día hábil: planes cortos después del trabajo (after office desde las 18) o algo distinto para cortar la semana.",
+    "serie": "radar-de-barrio"
+  },
+  "portada": {
+    "familia": "B",
+    "variante": "tipo-naranja"
+  },
+  "experimento": {
+    "hipotesis": "Un ranking de tres con criterio editorial claro (bares con historia para una tarde de semana) genera más guardados y comentarios que una lista sin orden.",
+    "cambio": "Ranking 3, 2, 1 de bares notables en carrusel de placas, con pregunta final (¿cuál pondrías primero?), a las 18:30"
+  },
+  "slides": [
+    {
+      "kind": "cover",
+      "title": "3 bares notables con historia para una tarde de semana",
+      "subtitle": "De la tercera a la primera"
+    },
+    {
+      "kind": "item",
+      "title": "36 Billares",
+      "lines": [
+        "Tercero: billares en el subsuelo.",
+        "Más de un siglo en la Avenida de Mayo."
+      ],
+      "grafico": true,
+      "lugar": "36-billares",
+      "barrio": "Monserrat"
+    },
+    {
+      "kind": "item",
+      "title": "La Biela",
+      "lines": [
+        "Segundo: frente a la Basílica del Pilar.",
+        "Ahí se juntaban Borges y Bioy Casares."
+      ],
+      "grafico": true,
+      "lugar": "la-biela",
+      "barrio": "Recoleta"
+    },
+    {
+      "kind": "item",
+      "title": "Las Violetas",
+      "lines": [
+        "Primero: vitrales, arañas y salón enorme.",
+        "Para una merienda con medialunas."
+      ],
+      "grafico": true,
+      "lugar": "las-violetas",
+      "barrio": "Almagro"
+    },
+    {
+      "kind": "closing",
+      "title": "¿Cuál pondrías primero?",
+      "subtitle": "Más bares notables en chehagamos.com"
+    }
+  ],
+  "instagram": {
+    "format": "carousel",
+    "caption": "Tres bares notables con historia para una tarde de semana, de la tercera a la primera.\n\n3. 36 Billares: más de un siglo en la Avenida de Mayo, con billares en el subsuelo\n2. La Biela: el café más tradicional de Recoleta, frente a la Basílica del Pilar, donde se juntaban Borges y Bioy Casares\n1. Las Violetas: una confitería de principios del siglo XX, con vitrales, arañas y un salón enorme para la merienda\n\nEs un orden editorial. Confirmá días y horarios en la fuente. ¿Cuál pondrías primero?\n\nMás bares notables en chehagamos.com (link en la bio).\n\n#buenosaires #baresnotables #quehacerenbuenosaires",
+    "alt": [
+      "Portada: 3 bares notables con historia para una tarde de semana.",
+      "36 Billares, tercero del ranking.",
+      "La Biela, segundo del ranking.",
+      "Las Violetas, primero del ranking.",
+      "Cierre: ¿cuál pondrías primero? Más bares notables en chehagamos.com."
+    ]
+  },
+  "tiktok": {
+    "format": "video",
+    "title": "3 bares notables con historia, de la tercera a la primera",
+    "caption": "36 Billares, La Biela y Las Violetas: ¿cuál pondrías primero? Más en chehagamos.com #buenosaires #baresnotables #quehacerenbuenosaires"
+  },
+  "youtube": {
+    "title": "3 bares notables de Buenos Aires con historia #Shorts",
+    "description": "Ranking de tres bares notables: 36 Billares, La Biela y Las Violetas. Más: https://www.chehagamos.com/lugares/tipo/bares-notables\n\n#buenosaires #baresnotables"
+  },
+  "facebook": {
+    "text": "Tres bares notables con historia para una tarde de semana: 36 Billares (Monserrat), La Biela (Recoleta) y Las Violetas (Almagro). Es un orden editorial, ¿cuál pondrías primero? Confirmá días y horarios en la fuente. Más: https://www.chehagamos.com/lugares/tipo/bares-notables"
+  },
+  "voz": {
+    "quien": "elena",
+    "duo": true,
+    "cierre": "no-sea-lo-mismo",
+    "perfil": "charla",
+    "bloques": [
+      "¿Cuál va primero? Tres bares con historia, ordenados.",
+      "Tercero: *36 Billares*, con mesas de billar bajo tierra.",
+      "Segundo: *La Biela*, donde se juntaban Borges y Bioy Casares.",
+      "Y primero, *Las Violetas*, con sus arañas y vitrales."
+    ]
+  },
+  "hilo": {
+    "serie": "radar-de-barrio",
+    "nombre": "Radar de Barrio",
+    "posicion": 5,
+    "total": 7,
+    "rol": "sigue",
+    "ancla": {
+      "stem": "2026-12-10-2",
+      "publishAt": "17:30",
+      "barrio": "San Cristóbal"
+    }
+  }
+}

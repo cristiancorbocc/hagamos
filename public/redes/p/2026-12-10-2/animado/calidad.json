@@ -1,0 +1,14 @@
+{
+  "fotos": [
+    {
+      "photo": "/lugares/bar-de-cao.webp",
+      "source": "2560×1920",
+      "upscale": 1,
+      "mode": "sangre"
+    }
+  ],
+  "maxUpscale": 1.15,
+  "guion": "a05d35d26bcf8e48",
+  "zonas": "2026-12-08-mapa-real",
+  "zonaSegura": []
+}

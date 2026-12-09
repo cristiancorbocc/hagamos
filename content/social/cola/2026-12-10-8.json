@@ -1,0 +1,153 @@
+{
+  "date": "2026-12-10",
+  "pillar": "Plan para hoy",
+  "publishAt": "20:30",
+  "estilo": "naranja",
+  "link": "https://www.chehagamos.com/lugares/el-viejo-almacen",
+  "barrio": "San Telmo",
+  "formatoEditorial": "zoom",
+  "motor": {
+    "modo": "exploracion"
+  },
+  "sources": [
+    "src/places/places.ts#el-viejo-almacen",
+    "src/places/details.ts#el-viejo-almacen"
+  ],
+  "contexto": {
+    "dia_semana": "jueves",
+    "franja": "noche",
+    "es_feriado": false,
+    "vispera_feriado": false,
+    "finde_largo": false,
+    "finde_xl": false,
+    "dias_libres_restantes": 0,
+    "after_office_ok": true,
+    "clima_caba": null,
+    "mood_calendario": "semana",
+    "angulo": "Día hábil: planes cortos después del trabajo (after office desde las 18) o algo distinto para cortar la semana.",
+    "serie": "radar-de-barrio"
+  },
+  "portada": {
+    "familia": "B",
+    "variante": "tipo-papel"
+  },
+  "experimento": {
+    "hipotesis": "Un zoom a un solo lugar con el dato raro (un almacén de 1769 que hoy es tanguería) retiene más que una lista.",
+    "cambio": "Formato zoom en exploración: un lugar, tres datos con fuente y cierre para mandar, a las 20:30"
+  },
+  "slides": [
+    {
+      "kind": "cover",
+      "title": "Un almacén de 1769 que hoy es tanguería",
+      "subtitle": "Zoom a El Viejo Almacén"
+    },
+    {
+      "kind": "closing",
+      "title": "Mandáselo a quien baila",
+      "subtitle": "Más tango en chehagamos.com"
+    }
+  ],
+  "remotion": {
+    "plantilla": "foco",
+    "formato": "zoom",
+    "look": {
+      "paleta": "sol",
+      "titulo": "contorno",
+      "transicion": "zoom"
+    },
+    "gancho": {
+      "etiqueta": "Almacén de 1769",
+      "lineas": [
+        "El edificio ya",
+        "era almacén"
+      ],
+      "remate": [
+        "Zoom a una",
+        "tanguería de San Telmo"
+      ],
+      "fotos": []
+    },
+    "paradas": [
+      {
+        "antes": "Independencia 303, San Telmo:",
+        "nombre": "El Viejo Almacén",
+        "barrio": "San Telmo",
+        "lugar": "el-viejo-almacen",
+        "fotos": [
+          {
+            "id": "pexels-33731188",
+            "foco": "50% 50%"
+          },
+          {
+            "id": "pexels-33731250",
+            "foco": "50% 50%"
+          },
+          {
+            "id": "pexels-13245246",
+            "foco": "50% 50%"
+          },
+          {
+            "id": "pexels-1709920",
+            "foco": "50% 50%"
+          }
+        ]
+      }
+    ],
+    "datos": [
+      "El edificio funcionaba como almacén en 1769",
+      "En 1969 Edmundo Rivero lo hizo templo del tango",
+      "Cena show con unas dos horas de espectáculo"
+    ],
+    "cierre": {
+      "lineas": [
+        "Mandáselo",
+        "a quien baila"
+      ],
+      "sitio": "chehagamos.com"
+    }
+  },
+  "instagram": {
+    "format": "reel",
+    "caption": "Un almacén de 1769 que hoy es una de las tanguerías más tradicionales de San Telmo.\n\nEl Viejo Almacén, en Independencia 303: el edificio funcionaba como almacén en 1769 y en 1969 Edmundo Rivero lo convirtió en templo del tango. Es una cena show con cocina argentina e internacional y unas dos horas de espectáculo.\n\nConfirmá días y horarios en la fuente. Mandáselo a quien baila.\n\nMás tango en chehagamos.com (link en la bio).\n\n#buenosaires #santelmo #tango #quehacerenbuenosaires",
+    "alt": [
+      "El Viejo Almacén, con el título: un almacén de 1769 que hoy es tanguería.",
+      "Cierre: mandáselo a quien baila. Más tango en chehagamos.com."
+    ]
+  },
+  "tiktok": {
+    "format": "video",
+    "title": "El Viejo Almacén: de almacén de 1769 a tanguería",
+    "caption": "El Viejo Almacén: en 1769 ya era almacén y en 1969 Edmundo Rivero lo hizo templo del tango. Más en chehagamos.com #buenosaires #santelmo #tango"
+  },
+  "youtube": {
+    "title": "El Viejo Almacén, tanguería de San Telmo: 3 datos #Shorts",
+    "description": "Tres datos de El Viejo Almacén, en Independencia 303: era almacén en 1769, Edmundo Rivero lo hizo templo del tango en 1969 y ofrece cena show. Más: https://www.chehagamos.com/lugares/el-viejo-almacen\n\n#buenosaires #santelmo #tango"
+  },
+  "facebook": {
+    "text": "El Viejo Almacén, en Independencia 303 (San Telmo): el edificio funcionaba como almacén en 1769 y en 1969 Edmundo Rivero lo convirtió en templo del tango. Es cena show con unas dos horas de espectáculo; confirmá horarios en la fuente. Más: https://www.chehagamos.com/lugares/el-viejo-almacen"
+  },
+  "voz": {
+    "quien": "elena",
+    "duo": true,
+    "cierre": "sin-vueltas",
+    "perfil": "aprobada",
+    "bloques": [
+      "¡Almacén de 1769! Ahora es tanguería: tres datos.",
+      "Se llama *El Viejo Almacén* y queda en San Telmo.",
+      "Un tal *Edmundo Rivero* lo hizo templo del tango en 1969.",
+      "Hay cena show con dos horas de espectáculo."
+    ]
+  },
+  "hilo": {
+    "serie": "radar-de-barrio",
+    "nombre": "Radar de Barrio",
+    "posicion": 6,
+    "total": 7,
+    "rol": "sigue",
+    "ancla": {
+      "stem": "2026-12-10-7",
+      "publishAt": "18:30",
+      "barrio": "Monserrat"
+    }
+  }
+}

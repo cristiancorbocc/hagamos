@@ -1,0 +1,26 @@
+{
+  "fotos": [
+    {
+      "photo": "/lugares/bar-el-estano-1880.webp",
+      "source": "3456×4608",
+      "upscale": 0.31,
+      "mode": "sangre"
+    },
+    {
+      "photo": "/lugares/cafe-de-garcia.webp",
+      "source": "3840×2304",
+      "upscale": 0.31,
+      "mode": "sangre"
+    },
+    {
+      "photo": "/lugares/raices-saavedra.webp",
+      "source": "2830×1915",
+      "upscale": 0.38,
+      "mode": "sangre"
+    }
+  ],
+  "maxUpscale": 1.15,
+  "guion": "0084ca9c5e7e9ca9",
+  "zonas": "2026-12-08-mapa-real",
+  "zonaSegura": []
+}
