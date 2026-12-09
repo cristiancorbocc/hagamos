@@ -538,19 +538,30 @@ async function ytSumarALista(post, videoId, token) {
 
 /** Subida reanudable (2 pedidos): primero los datos, después el archivo entero. videos.insert tiene su propio cupo de
  * 100 subidas por día (no sale de las 10.000 unidades de datos). Lleva la huella de la pieza entre las etiquetas. */
-async function ytUpload(post, videoFile, token, stem) {
-  const bytes = readFileSync(videoFile);
-  const meta = ytMetadata(post, env.YT_PRIVACY || 'public', stem);
-  const init = await fetch(`${YT}/upload/youtube/v3/videos?uploadType=resumable&part=snippet,status`, {
+const ytPedirSubida = (meta, largo, token) =>
+  fetch(`${YT}/upload/youtube/v3/videos?uploadType=resumable&part=snippet,status`, {
     method: 'POST',
-    headers: { Authorization: `Bearer ${token}`, 'Content-Type': 'application/json; charset=UTF-8', 'X-Upload-Content-Length': String(bytes.length), 'X-Upload-Content-Type': 'video/mp4' },
+    headers: { Authorization: `Bearer ${token}`, 'Content-Type': 'application/json; charset=UTF-8', 'X-Upload-Content-Length': String(largo), 'X-Upload-Content-Type': 'video/mp4' },
     body: JSON.stringify(meta),
   });
-  const location = init.headers.get('location');
-  if (!init.ok || !location) {
-    const err = await init.json().catch(() => ({}));
-    throw new Error(`YouTube no aceptó el pedido de subida: ${err.error?.message ?? init.status}`);
+const ytMotivo = async (res) => (await res.json().catch(() => ({}))).error?.message ?? res.status;
+
+export async function ytUpload(post, videoFile, token, stem) {
+  const bytes = readFileSync(videoFile);
+  const pedida = env.YT_PRIVACY || 'public';
+  let meta = ytMetadata(post, pedida, stem);
+  let init = await ytPedirSubida(meta, bytes.length, token);
+  // 09/12/2026: las dos primeras corridas con la huella no subieron y el motivo quedó en un log que pide admin. Si
+  // YouTube rechaza el pedido con la huella, se pide una vez más sin ella: la pieza sale igual (el control de
+  // duplicados sigue por título) y el rechazo queda en `sinHuella`, a la vista en el resumen del turno.
+  let sinHuella = null;
+  if (!init.ok && stem) {
+    sinHuella = String(await ytMotivo(init));
+    meta = ytMetadata(post, pedida, null);
+    init = await ytPedirSubida(meta, bytes.length, token);
   }
+  const location = init.headers.get('location');
+  if (!init.ok || !location) throw new Error(`YouTube no aceptó el pedido de subida: ${await ytMotivo(init)}${sinHuella ? ` (con la huella: ${sinHuella})` : ''}`);
   const put = await fetch(location, { method: 'PUT', headers: { 'Content-Type': 'video/mp4', 'Content-Length': String(bytes.length) }, body: bytes });
   const data = await put.json().catch(() => ({}));
   if (!put.ok || !data.id) throw new Error(`YouTube no aceptó el video: ${data.error?.message ?? put.status}`);
@@ -558,7 +569,7 @@ async function ytUpload(post, videoFile, token, stem) {
   const requested = meta.status.privacyStatus;
   const check = await api(`${YT}/youtube/v3/videos?part=status&id=${data.id}`, { token }).catch(() => null);
   const privacy = check?.items?.[0]?.status?.privacyStatus ?? data.status?.privacyStatus ?? requested;
-  return { id: data.id, url: `https://www.youtube.com/shorts/${data.id}`, privacy, requested, locked: privacy !== requested, at: new Date().toISOString() };
+  return { id: data.id, url: `https://www.youtube.com/shorts/${data.id}`, privacy, requested, locked: privacy !== requested, at: new Date().toISOString(), ...(sinHuella ? { sinHuella } : {}) };
 }
 
 /** Tope de subidas por día. Causa raíz de "en YouTube no sale" (dueño, 07/12/2026 noche): el código creía que cada
@@ -671,7 +682,7 @@ export async function youtubeSinDuplicar({ stem, post, published = {}, canal, su
     return { registro, subio: false, motivo: registro.recuperado ?? registro.omitido };
   }
   const subida = await subir();
-  return { registro: { ...subida, titulo, huella: huellaYoutube(stem) }, subio: true, motivo: 'subido' };
+  return { registro: { ...subida, titulo, huella: subida.sinHuella ? null : huellaYoutube(stem) }, subio: true, motivo: 'subido' };
 }
 
 /** { idDeVideo: pieza } de los registros de YouTube de todas las piezas (para saber de quién es un título repetido). */
@@ -1011,7 +1022,7 @@ export async function main() {
             state.ytLocked = up.locked;
             ytVideos?.unshift({ id: up.id, title: up.titulo, tags: [up.huella], publishedAt: up.at, privacy: up.privacy });
             ytAjenos[up.id] = stem;
-            report.push(`YouTube: ${up.url} (${stem}${dYt.atrasada ? ', atrasada' : ''})${up.locked ? ' quedó privado: falta la auditoría' : ''}`);
+            report.push(`YouTube: ${up.url} (${stem}${dYt.atrasada ? ', atrasada' : ''})${up.locked ? ' quedó privado: falta la auditoría' : ''}${up.sinHuella ? `; salió sin la huella porque YouTube la rechazó (${up.sinHuella})` : ''}`);
             // Miniatura oficial (la portada de la grilla maestra; pide canal verificado) y lista de su serie. Si fallan, el
             // video ya está publicado igual. Quedan en el archivo; a main las sube el paso "Guardar el registro".
             const extra = {};
@@ -1216,7 +1227,23 @@ export async function main() {
 
   if (!DRY) writeJson(statePath, state);
   log(report.join('\n'));
+  // El log de la corrida pide permisos de admin para leerlo: el resumen y las fallas salen también como anotaciones,
+  // que se ven en la página de la corrida y por la API sin permisos (09/12/2026).
+  if (env.GITHUB_ACTIONS === 'true') {
+    if (report.length) log(anotacionGithub('notice', 'Resumen del turno', report.join('\n')));
+    if (failures.length) log(anotacionGithub('error', 'No se pudo publicar', failures.join('\n')));
+  }
   if (failures.length) throw new Error(`No se pudo publicar:\n- ${failures.join('\n- ')}`);
+}
+
+/** Una anotación de GitHub Actions en una sola línea: sin saltos que abran otro comando y sin tokens a la vista. */
+export function anotacionGithub(nivel, titulo, texto) {
+  const tapado = String(texto)
+    .replace(/\b(access_token|refresh_token|client_secret|token)=[^&\s"']+/gi, '$1=***')
+    .replace(/\bBearer\s+[^\s"']+/gi, 'Bearer ***');
+  const dato = (s) => s.replace(/%/g, '%25').replace(/\r/g, '%0D').replace(/\n/g, '%0A');
+  const propiedad = (s) => dato(s).replace(/:/g, '%3A').replace(/,/g, '%2C');
+  return `::${nivel} title=${propiedad(titulo)}::${dato(tapado)}`;
 }
 
 if (process.argv[1]?.endsWith('publish.mjs')) {

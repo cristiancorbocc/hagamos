@@ -1,9 +1,11 @@
 // YouTube en hora y sin duplicados (auditoría RED-01 y RED-02, 09/12/2026): una red más dentro del bucle del turno, y
 // antes de subir mira el registro y el canal (huella de la pieza o el mismo título).
-import { readFileSync } from 'node:fs';
-import { describe, expect, it, vi } from 'vitest';
+import { mkdtempSync, readFileSync, writeFileSync } from 'node:fs';
+import { tmpdir } from 'node:os';
+import { join } from 'node:path';
+import { afterEach, describe, expect, it, vi } from 'vitest';
 // @ts-expect-error módulo JS de scripts sin tipos
-import { EARLY_MIN, YT_DAILY, YT_POR_CORRIDA, decidirYoutube, huellaYoutube, yaEnElCanal, youtubeSinDuplicar, ytMetadata } from '../../scripts/social/publish.mjs';
+import { EARLY_MIN, YT_DAILY, YT_POR_CORRIDA, anotacionGithub, decidirYoutube, huellaYoutube, yaEnElCanal, youtubeSinDuplicar, ytMetadata, ytUpload } from '../../scripts/social/publish.mjs';
 
 const versus = JSON.parse(readFileSync('content/social/ejemplos/versus.json', 'utf8'));
 const pieza = { ...versus, date: '2026-12-09', publishAt: '12:30' };
@@ -93,5 +95,65 @@ describe('YouTube dentro del turno (RED-02)', () => {
     expect(decidirYoutube(pieza, {}, a('12:30'), { quedanHoy: 0 })).toMatchObject({ sube: false, motivo: expect.stringContaining(String(YT_DAILY)) });
     expect(decidirYoutube(pieza, {}, a('12:30'), { esperandoAuditoria: true })).toMatchObject({ sube: false });
     expect(decidirYoutube(pieza, {}, a('12:30'), { hayVideo: false })).toMatchObject({ sube: false, falla: true });
+  });
+});
+
+describe('YouTube: si rechaza la huella, la pieza sale igual (09/12/2026, turno de las 17:30)', () => {
+  afterEach(() => vi.unstubAllGlobals());
+  const video = () => {
+    const f = join(mkdtempSync(join(tmpdir(), 'yt-')), 'pieza.mp4');
+    writeFileSync(f, Buffer.from('video de prueba'));
+    return f;
+  };
+  const rechazo = { error: { message: 'The request metadata specifies invalid video keywords.' } };
+  /** fetch falso: los pedidos de subida responden en orden lo que dice `pedidos`; la subida y el estado, siempre bien. */
+  const youtubeFalso = (pedidos: Array<'bien' | 'rechazo'>) => {
+    const cuerpos: Array<{ snippet: { tags: string[] } }> = [];
+    const fetch = vi.fn(async (url: string, opciones: { body?: string } = {}) => {
+      if (url.includes('uploadType=resumable')) {
+        cuerpos.push(JSON.parse(String(opciones.body)));
+        return pedidos.shift() === 'bien' ? new Response(null, { status: 200, headers: { location: 'https://subida.example/sesion' } }) : new Response(JSON.stringify(rechazo), { status: 400 });
+      }
+      if (url.startsWith('https://subida.example/')) return new Response(JSON.stringify({ id: 'NUEVO1', status: { privacyStatus: 'public' } }), { status: 200 });
+      return new Response(JSON.stringify({ items: [{ status: { privacyStatus: 'public' } }] }), { status: 200 });
+    });
+    vi.stubGlobal('fetch', fetch);
+    return { fetch, cuerpos };
+  };
+
+  it('pide con la huella; si YouTube la rechaza, pide una vez más sin ella, sube y deja el motivo anotado', async () => {
+    const { cuerpos } = youtubeFalso(['rechazo', 'bien']);
+    const up = await ytUpload(pieza, video(), 'token', stem);
+    expect(cuerpos).toHaveLength(2);
+    expect(cuerpos[0]?.snippet.tags).toContain(huellaYoutube(stem));
+    expect(cuerpos[1]?.snippet.tags).not.toContain(huellaYoutube(stem));
+    expect(up).toMatchObject({ id: 'NUEVO1', sinHuella: expect.stringContaining('invalid video keywords') });
+    // El registro no dice que tiene huella si salió sin ella (el control sigue por título).
+    const r = await youtubeSinDuplicar({ stem, post: pieza, published: {}, canal: async () => [], subir: async () => up });
+    expect(r.registro).toMatchObject({ id: 'NUEVO1', titulo, huella: null });
+  });
+
+  it('si la huella pasa, un solo pedido y nada anotado de más', async () => {
+    const { cuerpos } = youtubeFalso(['bien']);
+    const up = await ytUpload(pieza, video(), 'token', stem);
+    expect(cuerpos).toHaveLength(1);
+    expect(up.sinHuella).toBeUndefined();
+  });
+
+  it('si también falla sin la huella, la falla trae los dos motivos', async () => {
+    youtubeFalso(['rechazo', 'rechazo']);
+    await expect(ytUpload(pieza, video(), 'token', stem)).rejects.toThrow(/no aceptó el pedido de subida: .*invalid video keywords.*\(con la huella: .*invalid video keywords/);
+  });
+});
+
+describe('Resumen del turno a la vista (el log pide admin)', () => {
+  it('una sola línea por anotación, sin saltos que abran otro comando y sin tokens', () => {
+    const a = anotacionGithub('error', 'No se pudo publicar', 'YouTube (2026-12-09-2): 100% mal\n::warning::inyectado\nGET https://x?access_token=EAAB123&y=1 Bearer ya29.abc');
+    expect(a.startsWith('::error title=No se pudo publicar::')).toBe(true);
+    expect(a).not.toMatch(/[\r\n]/);
+    expect(a).toContain('100%25 mal%0A::warning::inyectado');
+    expect(a).not.toMatch(/EAAB123|ya29\.abc/);
+    expect(a).toContain('access_token=***');
+    expect(anotacionGithub('notice', 'Turno: 17:30, en hora', 'ok')).toBe('::notice title=Turno%3A 17%3A30%2C en hora::ok');
   });
 });
