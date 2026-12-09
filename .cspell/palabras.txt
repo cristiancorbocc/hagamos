@@ -567,3 +567,21 @@ tortelli
 acertás
 jugás
 borrás
+# Usuarios de Wikimedia Commons en los créditos de /creditos-fotos (09/12/2026, fotos de referencia sin personas).
+abruellmann
+alive
+allan
+daryl
+ease
+hpgruesen
+jeffreyw
+mitchell
+muzyk
+photosoc
+siren
+taken
+talk
+thebarrowboy
+uclu
+viernullvier
+yoppy
