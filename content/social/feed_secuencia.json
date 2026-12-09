@@ -1,6 +1,6 @@
 {
  "_nota": "Secuencia visual del perfil (familias A/B/C de portada). La escribe scripts/social/feed-armonia.mjs (guardia al dibujar) y publish.mjs (al publicar). Docs: docs/IDENTIDAD_PERFILES_REDES.md.",
- "actualizado": "2026-12-08",
+ "actualizado": "2026-12-09",
  "entradas": [
   {
    "stem": "2026-12-06-3",
@@ -336,7 +336,7 @@
    "barrio": "Vicente López",
    "serie": "finde-en-caba",
    "estado": "planificada",
-   "at": "2026-12-08T23:43:33.173Z"
+   "at": "2026-12-09T00:50:30.253Z"
   },
   {
    "stem": "2026-12-09-3",
