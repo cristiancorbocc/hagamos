@@ -5,9 +5,9 @@
 - Muestra: 10 Shorts; promedio de la cuenta **145 vistas**. **Muestra chica: pista, no ley.**
 
 ## Reglas para el próximo guion (lo que YouTube premia)
-- Cómo arranca el título: más **otro** (152 vistas, n=3); menos **"Qué hacer…"** (146, n=5).
+- Cómo arranca el título: más **otro** (152 vistas, n=3); menos **"Qué hacer…"** (147, n=5).
 - Momento en el título: más **sin momento** (171 vistas, n=5); menos **con momento** (119, n=5).
-- Voz en off: más **sin voz** (176 vistas, n=7); menos **con voz** (72, n=3).
+- Voz en off: más **sin voz** (176 vistas, n=7); menos **con voz** (73, n=3).
 
 ## Los 5 Shorts con más vistas
 | Vistas | Likes | Render | Duración | Título |
@@ -24,7 +24,7 @@
 | pov | 1 (poco) | 252 | 0 |
 | placas | 5 | 175 | 0.4 |
 | paseo | 1 (poco) | 105 | 1 |
-| remotion-lista | 2 (poco) | 72 | 0 |
+| remotion-lista | 2 (poco) | 73 | 0 |
 | remotion-ruta | 1 (poco) | 72 | 0 |
 
 ## Duración
@@ -32,13 +32,13 @@
 |---|---|---|---|
 | menos de 15 s | 1 (poco) | 252 | 0 |
 | 15 a 25 s | 8 | 146 | 0.4 |
-| sin dato | 1 (poco) | 32 | 0 |
+| sin dato | 1 (poco) | 33 | 0 |
 
 ## Cómo arranca el título
 | Valor | n | Vistas prom. | Likes prom. |
 |---|---|---|---|
 | otro | 3 | 152 | 0 |
-| "Qué hacer…" | 5 | 146 | 0.6 |
+| "Qué hacer…" | 5 | 147 | 0.6 |
 | número + categoría ("3 mercados…") | 2 (poco) | 131 | 0 |
 
 ## Momento en el título
@@ -51,4 +51,4 @@
 | Valor | n | Vistas prom. | Likes prom. |
 |---|---|---|---|
 | sin voz | 7 | 176 | 0.4 |
-| con voz | 3 | 72 | 0 |
+| con voz | 3 | 73 | 0 |

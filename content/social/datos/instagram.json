@@ -1,8 +1,8 @@
 {
-  "fetchedAt": "2026-12-09T13:43:48.146Z",
+  "fetchedAt": "2026-12-09T15:28:14.547Z",
   "account": {
     "id": "17841440453287173",
-    "followers_count": 12,
+    "followers_count": 11,
     "follows_count": 2,
     "media_count": 46
   },
@@ -11,16 +11,16 @@
       "id": "18335760643263729",
       "caption": "La Boca sin Caminito: un recorrido de tres paradas, en orden.\n\n15:00 Museo del Cine: cámaras, vestuario y afiches del cine argentino\n16:15 Museo Quinquela: la c",
       "comments_count": 0,
-      "like_count": 0,
+      "like_count": 1,
       "media_type": "VIDEO",
       "permalink": "https://www.instagram.com/reel/DgusCDAu9l2/",
       "timestamp": "2026-12-09T13:29:39+0000",
       "insights": {
-        "reach": 0,
-        "views": 0,
+        "reach": 45,
+        "views": 58,
         "saved": 0,
         "shares": 0,
-        "total_interactions": 0
+        "total_interactions": 1
       }
     },
     {
@@ -32,8 +32,8 @@
       "permalink": "https://www.instagram.com/reel/DguazCLqRyq/",
       "timestamp": "2026-12-09T10:59:02+0000",
       "insights": {
-        "reach": 17,
-        "views": 19,
+        "reach": 20,
+        "views": 21,
         "saved": 0,
         "shares": 0,
         "total_interactions": 0
@@ -64,7 +64,7 @@
       "permalink": "https://www.instagram.com/p/DgtL6u5jkrb/",
       "timestamp": "2026-12-08T23:29:20+0000",
       "insights": {
-        "reach": 4,
+        "reach": 5,
         "views": 14,
         "saved": 0,
         "shares": 0,
@@ -80,8 +80,8 @@
       "permalink": "https://www.instagram.com/p/Dgs-PH4lYls/",
       "timestamp": "2026-12-08T21:29:58+0000",
       "insights": {
-        "reach": 3,
-        "views": 13,
+        "reach": 4,
+        "views": 15,
         "saved": 0,
         "shares": 0,
         "total_interactions": 0
@@ -97,7 +97,7 @@
       "timestamp": "2026-12-08T20:30:29+0000",
       "insights": {
         "reach": 3,
-        "views": 10,
+        "views": 16,
         "saved": 0,
         "shares": 0,
         "total_interactions": 0
@@ -128,8 +128,8 @@
       "permalink": "https://www.instagram.com/reel/DgsVAvQBXfg/",
       "timestamp": "2026-12-08T15:30:01+0000",
       "insights": {
-        "reach": 49,
-        "views": 58,
+        "reach": 51,
+        "views": 65,
         "saved": 1,
         "shares": 0,
         "total_interactions": 2

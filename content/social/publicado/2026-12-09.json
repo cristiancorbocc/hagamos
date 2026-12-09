@@ -1,0 +1,42 @@
+{
+  "instagram": {
+    "id": "18510854905099823",
+    "permalink": "https://www.instagram.com/reel/Dgu5rXoq07J/",
+    "at": "2026-12-09T15:29:02.198Z"
+  },
+  "stories": {
+    "ids": [
+      "17920001025509736"
+    ],
+    "at": "2026-12-09T15:29:44.195Z"
+  },
+  "tiktok": {
+    "publish_id": "v_inbox_url~v2.7717326706168367125",
+    "mode": "bandeja",
+    "format": "video",
+    "at": "2026-12-09T15:29:45.454Z"
+  },
+  "facebook": {
+    "id": "1933200814717533",
+    "url": "https://www.facebook.com/reel/1933200814717533",
+    "format": "reel",
+    "at": "2026-12-09T15:29:56.091Z"
+  },
+  "threads": {
+    "id": "18124418585321188",
+    "permalink": "https://www.threads.com/@chehagamos/post/Dgu523uGnEh",
+    "mode": "text",
+    "clave": "texto:ad97a133e9241121",
+    "at": "2026-12-09T15:30:05.993Z"
+  },
+  "youtube": {
+    "id": "XoImPdG7Ysk",
+    "url": "https://www.youtube.com/shorts/XoImPdG7Ysk",
+    "privacy": "public",
+    "requested": "public",
+    "locked": false,
+    "at": "2026-12-09T15:30:08.059Z",
+    "portada": false,
+    "lista": null
+  }
+}
