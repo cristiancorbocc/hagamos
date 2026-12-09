@@ -46,7 +46,13 @@ jobs:
     # 45 minutos: video del turno + publicar + adelantar los videos de los próximos turnos (16 como máximo).
     timeout-minutes: 45
     steps:
+      # El main de AHORA, no el del momento del disparo. Las corridas se encolan (concurrency) y, sin esto, la segunda
+      # arranca con el commit viejo, sin el registro de lo que publicó la primera, y vuelve a publicar todo (09/12/2026:
+      # un cron atrasado y el disparo del Worker se encolaron y el turno de las 12:30 salió dos veces en Instagram,
+      # Facebook y YouTube; el 08/12 a las 22:00, lo mismo en YouTube). Auditoría RED-01.
       - uses: actions/checkout@v5
+        with:
+          ref: main
       - uses: actions/setup-node@v5
         with:
           node-version-file: .nvmrc
@@ -90,8 +96,13 @@ jobs:
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           git add content/social public/redes/p
           git commit -m "Redes: reemplazo en el mismo horario ($(echo $stems | tr '\n' ' ')) [skip ci]"
-          git pull --rebase origin main
-          git push
+          for i in 1 2 3; do
+            if git pull --rebase --autostash origin main && git push; then exit 0; fi
+            git rebase --abort 2>/dev/null || true
+            sleep 5
+          done
+          echo "::error::El reemplazo no se pudo guardar en main (3 intentos)."
+          exit 1
       # Placas que faltan (08/12/2026: el turno de las 15:30 no salió en ninguna red porque 5 piezas del día llegaron a
       # la cola sin sus placas y el video no se pudo armar). Toda pieza de hoy o mañana sin 01.jpg se dibuja acá.
       - name: Dibujar placas que faltan
@@ -106,7 +117,7 @@ jobs:
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           git add public/redes/p
           git commit -m "Redes: placas que faltaban ($(echo $stems | tr '\n' ' '))"
-          for i in 1 2 3; do git pull --rebase --autostash origin main && git push && break; sleep 5; done
+          for i in 1 2 3; do git pull --rebase --autostash origin main && git push && break; git rebase --abort 2>/dev/null || true; sleep 5; done
       # Armonía de feed (dueño, 07/12/2026): guardia + portada oficial de las piezas del día que no la tienen, antes del
       # video (que la antepone como primer cuadro) y de publicar (cover de Instagram, TikTok y YouTube). Solo instala
       # dependencias si falta algo; si una pieza no se puede re-estilizar, sale con portada tipográfica y aviso.
@@ -121,8 +132,13 @@ jobs:
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           git add public/redes/p content/social
           git commit -m "Redes: portadas del día"
-          git pull --rebase origin main
-          git push
+          for i in 1 2 3; do
+            if git pull --rebase --autostash origin main && git push; then exit 0; fi
+            git rebase --abort 2>/dev/null || true
+            sleep 5
+          done
+          echo "::error::Las portadas del día no se pudieron guardar en main (3 intentos)."
+          exit 1
       # Voces de Chatterbox que dejó el robot de voces (voces.yml) en la caché; si falta una, ese video va con edge-tts.
       - name: Voces de Chatterbox (caché)
         if: ${{ !cancelled() && github.event_name != 'push' }}
@@ -157,7 +173,7 @@ jobs:
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           git add public/redes/v
           git commit -m "Redes: video del turno"
-          for i in 1 2 3; do git pull --rebase --autostash origin main && git push && break; sleep 5; done
+          for i in 1 2 3; do git pull --rebase --autostash origin main && git push && break; git rebase --abort 2>/dev/null || true; sleep 5; done
       # Publicar corre aunque un paso de preparación haya fallado (08/12/2026: un video roto dejó el turno de las 15:30
       # sin salir en ninguna red). publish.mjs no sube un video sin sello ni placas que el sitio no sirva todavía.
       - name: Publicar, responder y bajar datos
@@ -232,7 +248,7 @@ jobs:
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           git add public/redes content/social/mapas
           git commit -m "Redes: videos adelantados de los próximos turnos"
-          for i in 1 2 3; do git pull --rebase --autostash origin main && git push && break; sleep 5; done
+          for i in 1 2 3; do git pull --rebase --autostash origin main && git push && break; git rebase --abort 2>/dev/null || true; sleep 5; done
       - name: Tablero de resultados
         if: always() && github.event_name != 'push'
         run: |
@@ -269,6 +285,8 @@ jobs:
       - name: Guardar lo publicado y los datos
         if: always()
         run: |
+          # Si un paso anterior quedó a mitad de un rebase (choque), se vuelve atrás antes de guardar.
+          git rebase --abort 2>/dev/null || true
           if [ -z "$(git status --porcelain -- content/social)" ]; then
             echo "Sin cambios."
             exit 0
@@ -277,5 +295,12 @@ jobs:
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           git add content/social
           git commit -m "Redes: turno $(date -u +%FT%H:%MZ) [skip ci]"
-          git pull --rebase origin main
-          git push
+          # 3 intentos con --autostash (RED-01): antes un choque de push dejaba el turno sin registro y la corrida
+          # siguiente volvía a publicar.
+          for i in 1 2 3; do
+            if git pull --rebase --autostash origin main && git push; then exit 0; fi
+            git rebase --abort 2>/dev/null || true
+            sleep 5
+          done
+          echo "::error::El registro del turno no se pudo guardar en main (3 intentos)."
+          exit 1
