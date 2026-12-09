@@ -73,7 +73,9 @@ describe('registro por red: qué cuenta como "ya salió"', () => {
   });
 });
 
-describe('registro por red en main (git de verdad)', { timeout: 30_000 }, () => {
+// 120 s: con git de verdad, en la compu del dueño (Windows) cada test tarda de 30 a 47 s cuando otras sesiones corren
+// a la vez, y con 30 s rompía el npm run check local (09/12/2026). En Linux (CI y robots) tarda mucho menos.
+describe('registro por red en main (git de verdad)', { timeout: 120_000 }, () => {
   it('cada red queda en main apenas responde, sin tocar el árbol de trabajo ni la rama local', () => {
     const { origen, clonar, enMain } = repos();
     const corrida = clonar('corrida');
