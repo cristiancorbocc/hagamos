@@ -120,16 +120,17 @@ export async function letraDeMarca(sharpLib) {
   return { ok: Math.abs(info.width - referencia) / referencia < tolerancia, ancho: info.width, referencia };
 }
 
-// node scripts/social/fonts.mjs --chequear → una línea; en GitHub Actions, si falla, queda como aviso de la corrida.
-if (process.argv[1]?.endsWith('fonts.mjs') && process.argv.includes('--chequear')) {
+/** Una línea para el registro de la corrida; si falla, en GitHub Actions queda como aviso (::warning::). */
+export async function chequearLetra(sharpLib) {
   try {
-    const r = await letraDeMarca();
-    console.log(
-      r.ok
-        ? `Letra de la marca: ok (Archivo, ${r.ancho} px de ${r.referencia}).`
-        : `::warning::Letra de la marca: sharp dibuja con otra fuente (${r.ancho} px; con Archivo da ${r.referencia}). Placas, portadas y pines de esta máquina salen sin la letra de la marca.`,
-    );
+    const r = await letraDeMarca(sharpLib);
+    return r.ok
+      ? `Letra de la marca: ok (Archivo, ${r.ancho} px de ${r.referencia}).`
+      : `::warning::Letra de la marca: sharp dibuja con otra fuente (${r.ancho} px; con Archivo da ${r.referencia}). Placas, portadas y pines de esta máquina salen sin la letra de la marca.`;
   } catch (e) {
-    console.log(`::warning::Letra de la marca: no se pudo chequear (${String(e.message).split('\n')[0]}).`);
+    return `::warning::Letra de la marca: no se pudo chequear (${String(e.message).split('\n')[0]}).`;
   }
 }
+
+// node scripts/social/fonts.mjs --chequear → una línea.
+if (process.argv[1]?.endsWith('fonts.mjs') && process.argv.includes('--chequear')) console.log(await chequearLetra());

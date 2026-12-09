@@ -46,12 +46,27 @@ describe('letra de la marca (Archivo) en cualquier máquina', () => {
     expect((await letraDeMarca(conAncho(Math.round(REFERENCIA_LETRA.ancho * 1.2)))).ok).toBe(false);
   });
 
-  it('en un proceso nuevo, sharp dibuja con Archivo (en el CI de Linux el resultado queda como aviso de la corrida)', () => {
+  // Dos órdenes de carga: fonts.mjs primero (--chequear) y sharp primero, como en render.mjs y portada.mjs (si sharp
+  // iniciara fontconfig al cargarse, FONTCONFIG_FILE llegaría tarde).
+  it.each([
+    ['fonts.mjs primero', ['scripts/social/fonts.mjs', '--chequear']],
+    [
+      'sharp primero, como render.mjs',
+      [
+        '--input-type=module',
+        '-e',
+        "import sharp from 'sharp'; const { chequearLetra } = await import('./scripts/social/fonts.mjs'); console.log(await chequearLetra(sharp));",
+      ],
+    ],
+  ])('en un proceso nuevo (%s), sharp dibuja con Archivo (en el CI queda como aviso de la corrida)', (orden, args) => {
     // Sin el FONTCONFIG_FILE que este proceso pudo haber puesto: el proceso nuevo arranca como uno del robot.
     const env = { ...process.env };
     delete env.FONTCONFIG_FILE;
-    const salida = execFileSync(process.execPath, ['scripts/social/fonts.mjs', '--chequear'], { encoding: 'utf8', env }).trim();
-    if (process.env.GITHUB_ACTIONS === 'true') console.log(salida.startsWith('::') ? salida : `::notice::${salida}`);
+    const salida = execFileSync(process.execPath, args as string[], { encoding: 'utf8', env }).trim();
+    if (process.env.GITHUB_ACTIONS === 'true') {
+      const [, comando = '::notice::', texto] = salida.match(/^(::\w+::)?([\s\S]*)$/) ?? [];
+      console.log(`${comando}[${orden}] ${texto}`);
+    }
     // En Linux todavía no se exige: si fallara, frenaría los robots que corren el control completo (agenda, curadores).
     if (process.platform === 'linux') expect(salida).toMatch(/Letra de la marca/);
     else expect(salida).toMatch(/^Letra de la marca: ok/);
