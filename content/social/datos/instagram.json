@@ -1,10 +1,10 @@
 {
-  "fetchedAt": "2026-12-09T15:50:25.385Z",
+  "fetchedAt": "2026-12-09T17:19:24.611Z",
   "account": {
     "id": "17841440453287173",
     "followers_count": 11,
     "follows_count": 2,
-    "media_count": 48
+    "media_count": 47
   },
   "media": [
     {
@@ -16,24 +16,8 @@
       "permalink": "https://www.instagram.com/reel/Dgu6_1kgG5_/",
       "timestamp": "2026-12-09T15:40:37+0000",
       "insights": {
-        "reach": 0,
-        "views": 0,
-        "saved": 0,
-        "shares": 0,
-        "total_interactions": 0
-      }
-    },
-    {
-      "id": "18510854905099823",
-      "caption": "Junto al Rosedal, un museo de arte argentino. Sobre Libertador, uno de platería criolla.\n\nA) Museo Sívori: arte argentino con colección propia y muestras que ca",
-      "comments_count": 0,
-      "like_count": 0,
-      "media_type": "VIDEO",
-      "permalink": "https://www.instagram.com/reel/Dgu5rXoq07J/",
-      "timestamp": "2026-12-09T15:28:54+0000",
-      "insights": {
-        "reach": 0,
-        "views": 0,
+        "reach": 11,
+        "views": 11,
         "saved": 0,
         "shares": 0,
         "total_interactions": 0
@@ -48,8 +32,8 @@
       "permalink": "https://www.instagram.com/reel/DgusCDAu9l2/",
       "timestamp": "2026-12-09T13:29:39+0000",
       "insights": {
-        "reach": 55,
-        "views": 63,
+        "reach": 60,
+        "views": 67,
         "saved": 0,
         "shares": 0,
         "total_interactions": 1
@@ -64,8 +48,8 @@
       "permalink": "https://www.instagram.com/reel/DguazCLqRyq/",
       "timestamp": "2026-12-09T10:59:02+0000",
       "insights": {
-        "reach": 20,
-        "views": 21,
+        "reach": 21,
+        "views": 22,
         "saved": 0,
         "shares": 0,
         "total_interactions": 0
@@ -325,6 +309,22 @@
         "saved": 0,
         "shares": 0,
         "total_interactions": 4
+      }
+    },
+    {
+      "id": "18170297479487662",
+      "caption": "Domingo en el sur de Buenos Aires: 5 planes de barrio para el que vive acá.\n\n🎻 Nueva Pompeya: el barrio de tango de Homero Manzi\n🎭 Galpón de Catalinas Sur, La",
+      "comments_count": 0,
+      "like_count": 0,
+      "media_type": "VIDEO",
+      "permalink": "https://www.instagram.com/reel/Dgntrm3hYvH/",
+      "timestamp": "2026-12-06T20:29:25+0000",
+      "insights": {
+        "reach": 76,
+        "views": 86,
+        "saved": 0,
+        "shares": 0,
+        "total_interactions": 0
       }
     }
   ]
