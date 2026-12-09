@@ -1,6 +1,6 @@
 // Archivo (licencia OFL) en TTF para dibujar las placas con sharp/Pango.
 // @fontsource trae WOFF 1.0: es un TTF con las tablas comprimidas con zlib, así que se reconstruye sin dependencias.
-import { existsSync, mkdirSync, readFileSync, writeFileSync } from 'node:fs';
+import { existsSync, mkdirSync, readFileSync, renameSync, rmSync, writeFileSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 import { inflateSync } from 'node:zlib';
@@ -47,14 +47,89 @@ export function woffToTtf(woff) {
   return Buffer.concat([header, ...bodies]);
 }
 
+/** Carpeta donde se arman los TTF (una vez por máquina). */
+export const DIR_FUENTES = join(tmpdir(), 'che-hagamos-fonts');
+/** Pesos de Archivo que usan placas, portadas, formatos y pines. */
+export const PESOS_ARCHIVO = [500, 600, 700, 800];
+
+/** Escribe de una vez (temporal + rename): otro proceso que lea justo en ese momento nunca ve el archivo a medias. */
+function escribirEntero(ruta, datos) {
+  const tmp = `${ruta}.${process.pid}.tmp`;
+  writeFileSync(tmp, datos);
+  try {
+    renameSync(tmp, ruta);
+  } catch (e) {
+    rmSync(tmp, { force: true });
+    if (!existsSync(ruta)) throw e; // Windows no pisa un archivo abierto: si otro proceso ya lo dejó, sirve igual.
+  }
+}
+
 /** Ruta a un TTF de Archivo del peso pedido (se arma una vez por máquina). */
-export function archivoTtf(weight = 800) {
-  const dir = join(tmpdir(), 'che-hagamos-fonts');
+export function archivoTtf(weight = 800, dir = DIR_FUENTES) {
   const out = join(dir, `archivo-${weight}.ttf`);
   if (!existsSync(out)) {
     mkdirSync(dir, { recursive: true });
     const src = `node_modules/@fontsource/archivo/files/archivo-latin-${weight}-normal.woff`;
-    writeFileSync(out, woffToTtf(readFileSync(src)));
+    escribirEntero(out, woffToTtf(readFileSync(src)));
   }
   return out;
+}
+
+/**
+ * Linux, el robot de GitHub (09/12/2026): Pango no veía Archivo cargada como fuente de la aplicación (fontfile) y
+ * dibujaba placas, portadas y pines con DejaVu. Antes del primer texto se arman todos los pesos en DIR_FUENTES y esa
+ * carpeta se suma a fontconfig (FONTCONFIG_FILE, que incluye la configuración del sistema): Archivo queda como una
+ * fuente instalada más. En Windows no hace falta (ahí fontfile anda). Un FONTCONFIG_FILE que ya esté se respeta.
+ */
+export function prepararFuentes({ plataforma = process.platform, env = process.env, dir = DIR_FUENTES } = {}) {
+  if (plataforma !== 'linux' || env.FONTCONFIG_FILE) return false;
+  try {
+    for (const w of PESOS_ARCHIVO) archivoTtf(w, dir);
+  } catch {
+    return false; // Sin node_modules: archivoTtf avisa al dibujar, como antes.
+  }
+  const conf = join(dir, 'fonts.conf');
+  const xml = [
+    '<?xml version="1.0"?>',
+    '<!DOCTYPE fontconfig SYSTEM "fonts.dtd">',
+    '<fontconfig>',
+    '  <include ignore_missing="yes">/etc/fonts/fonts.conf</include>',
+    `  <dir>${dir}</dir>`,
+    `  <cachedir>${join(dir, 'cache')}</cachedir>`,
+    '</fontconfig>',
+    '',
+  ].join('\n');
+  if (!existsSync(conf) || readFileSync(conf, 'utf8') !== xml) escribirEntero(conf, xml);
+  env.FONTCONFIG_FILE = conf;
+  return true;
+}
+prepararFuentes();
+
+/**
+ * ¿sharp dibuja de verdad con Archivo? Mide una frase en Archivo ExtraBold a 64 px y la compara con el ancho de
+ * referencia (1118 px, medido el 09/12/2026). Con DejaVu, la de reemplazo de Linux, sale bastante más ancha. No
+ * sirve comparar contra una familia inexistente: donde Archivo es la única fuente, el reemplazo también es Archivo.
+ */
+export const REFERENCIA_LETRA = { texto: 'Chacarita: no termines en la cuadra', px: 64, ancho: 1118, tolerancia: 0.04 };
+export async function letraDeMarca(sharpLib) {
+  const sharp = sharpLib ?? (await import('sharp')).default;
+  const { texto, px, ancho: referencia, tolerancia } = REFERENCIA_LETRA;
+  const { info } = await sharp({ text: { text: texto, font: `Archivo ExtraBold ${px}`, fontfile: archivoTtf(800), dpi: 72, rgba: true } })
+    .png()
+    .toBuffer({ resolveWithObject: true });
+  return { ok: Math.abs(info.width - referencia) / referencia < tolerancia, ancho: info.width, referencia };
+}
+
+// node scripts/social/fonts.mjs --chequear → una línea; en GitHub Actions, si falla, queda como aviso de la corrida.
+if (process.argv[1]?.endsWith('fonts.mjs') && process.argv.includes('--chequear')) {
+  try {
+    const r = await letraDeMarca();
+    console.log(
+      r.ok
+        ? `Letra de la marca: ok (Archivo, ${r.ancho} px de ${r.referencia}).`
+        : `::warning::Letra de la marca: sharp dibuja con otra fuente (${r.ancho} px; con Archivo da ${r.referencia}). Placas, portadas y pines de esta máquina salen sin la letra de la marca.`,
+    );
+  } catch (e) {
+    console.log(`::warning::Letra de la marca: no se pudo chequear (${String(e.message).split('\n')[0]}).`);
+  }
 }

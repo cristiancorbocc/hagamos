@@ -68,9 +68,12 @@ Horas de Buenos Aires (UTC−3).
 
 ## Pendiente
 
-- Redes (09/12): desde la corrida de las 10:42 (código nuevo), "Adelantar" redibuja las placas sin huella o de
-  diseño anterior (hoy 12:30, 15:30, 17:30, 20:30 y 22:00; mañana 08:00 y 12:30) y rearma sus videos. Confirmar que la
-  de las 15:30 (Chacarita) salga con placas y video nuevos y que `cobertura.mjs --zonas-viejas` quede vacío a la noche. 10/12: primer día con 6 turnos (10:30 y 17:30 no corren). Arreglado el 09/12: la guardia de armonía
+- Redes (09/12): la corrida de las 10:42 redibujó las placas viejas (RED-31), pero **el robot de GitHub dibuja el texto
+  con DejaVu, no con Archivo** (portadas así desde el 07/12). Las 8 piezas sin publicar de hoy y mañana se redibujaron
+  a mano con Archivo (11:06) y el robot rearma sus videos después de las 12:30 (el de las 12:30 sale con la portada
+  vieja solo en su primer 0,2 s). Arreglo de fondo: `fonts.mjs` instala Archivo para fontconfig en Linux. Confirmar el
+  aviso "Letra de la marca: ok" en el CI y que lo que dibuje el robot desde las 12:27 salga con Archivo (si no, frenar
+  el redibujo del robot). 10/12: primer día con 6 turnos (10:30 y 17:30 no corren). Arreglado el 09/12: la guardia de armonía
   anotaba "portada X → X" cuando ninguna variante evitaba la repetición y redibujaba esas portadas en cada turno.
   "Prueba de video" (solo en push) falla desde el 08/12 05:28 (RED-16); no toca los turnos.
 - 👤 Meta 10.000 (09/12): ¿de diciembre o de enero? Con ~31 personas por día, diciembre pide ~425 por día.
