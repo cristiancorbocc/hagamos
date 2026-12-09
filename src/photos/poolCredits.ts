@@ -274,130 +274,81 @@ export const POOL_CREDITS: Readonly<Record<string, { file: string; author: strin
   "page": "https://commons.wikimedia.org/wiki/File:Movistar_Arena_junio_de_2025_-_BugWarp_03.jpg"
  },
  "teatro-01": {
-  "file": "LEFTOVER- Theater Performance from Garage Theater Company 33.jpg",
-  "author": "Mostafameraji",
-  "license": "CC BY-SA 4.0",
-  "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
-  "page": "https://commons.wikimedia.org/wiki/File:LEFTOVER-_Theater_Performance_from_Garage_Theater_Company_33.jpg"
+  "file": "Paramount Theatre Seating View (empty).jpg",
+  "author": "Avacado-pie",
+  "license": "CC0",
+  "licenseUrl": "http://creativecommons.org/publicdomain/zero/1.0/deed.en",
+  "page": "https://commons.wikimedia.org/wiki/File:Paramount_Theatre_Seating_View_(empty).jpg"
  },
  "teatro-02": {
-  "file": "LEFTOVER- Theater Performance from Garage Theater Company 41.jpg",
-  "author": "Mostafameraji",
-  "license": "CC BY-SA 4.0",
-  "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
-  "page": "https://commons.wikimedia.org/wiki/File:LEFTOVER-_Theater_Performance_from_Garage_Theater_Company_41.jpg"
+  "file": "AkronCivicTheator House NatNapoletano.JPG",
+  "author": "NatNapoletano",
+  "license": "CC BY-SA 3.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+  "page": "https://commons.wikimedia.org/wiki/File:AkronCivicTheator_House_NatNapoletano.JPG"
  },
  "teatro-05": {
-  "file": "LEFTOVER- a display of willful scrupulosity of personal tastes Laboratory Theater Performance from Garage Theater Company 05.jpg",
-  "author": "Mostafameraji",
-  "license": "CC BY-SA 4.0",
-  "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
-  "page": "https://commons.wikimedia.org/wiki/File:LEFTOVER-_a_display_of_willful_scrupulosity_of_personal_tastes_Laboratory_Theater_Performance_from_Garage_Theater_Company_05.jpg"
- },
- "teatro-09": {
-  "file": "تیک ژنرال نمایش دور ریز، محصول تئاتر گاراژ قم- اجرا شده در سالن پلاتو ماه فرهنگسرای جوان شهرقم 32.jpg",
-  "author": "Mostafameraji",
-  "license": "CC BY-SA 4.0",
-  "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
-  "page": "https://commons.wikimedia.org/wiki/File:%D8%AA%DB%8C%DA%A9_%DA%98%D9%86%D8%B1%D8%A7%D9%84_%D9%86%D9%85%D8%A7%DB%8C%D8%B4_%D8%AF%D9%88%D8%B1_%D8%B1%DB%8C%D8%B2%D8%8C_%D9%85%D8%AD%D8%B5%D9%88%D9%84_%D8%AA%D8%A6%D8%A7%D8%AA%D8%B1_%DA%AF%D8%A7%D8%B1%D8%A7%DA%98_%D9%82%D9%85-_%D8%A7%D8%AC%D8%B1%D8%A7_%D8%B4%D8%AF%D9%87_%D8%AF%D8%B1_%D8%B3%D8%A7%D9%84%D9%86_%D9%BE%D9%84%D8%A7%D8%AA%D9%88_%D9%85%D8%A7%D9%87_%D9%81%D8%B1%D9%87%D9%86%DA%AF%D8%B3%D8%B1%D8%A7%DB%8C_%D8%AC%D9%88%D8%A7%D9%86_%D8%B4%D9%87%D8%B1%D9%82%D9%85_32.jpg"
- },
- "teatro-10": {
-  "file": "Víctor Laplace en \"Apología\" - Nuestro Teatro.jpg",
-  "author": "Ministerio de Cultura de la Nación",
-  "license": "CC BY-SA 2.0",
-  "licenseUrl": "https://creativecommons.org/licenses/by-sa/2.0",
-  "page": "https://commons.wikimedia.org/wiki/File:V%C3%ADctor_Laplace_en_%22Apolog%C3%ADa%22_-_Nuestro_Teatro.jpg"
+  "file": "Pavlodar A.P. Chekhov drama theatre. Interior of the auditorium. Balcony.JPG",
+  "author": "Zac allan (talk)",
+  "license": "Public domain",
+  "licenseUrl": "",
+  "page": "https://commons.wikimedia.org/wiki/File:Pavlodar_A.P._Chekhov_drama_theatre._Interior_of_the_auditorium._Balcony.JPG"
  },
  "teatro-11": {
-  "file": "Ana Pauls en \"La decisión de Yanina\" - Nuestro Teatro.jpg",
-  "author": "Ministerio de Cultura de la Nación",
-  "license": "CC BY-SA 2.0",
-  "licenseUrl": "https://creativecommons.org/licenses/by-sa/2.0",
-  "page": "https://commons.wikimedia.org/wiki/File:Ana_Pauls_en_%22La_decisi%C3%B3n_de_Yanina%22_-_Nuestro_Teatro.jpg"
+  "file": "Teatro cervantes, butacas y escenario.jpg",
+  "author": "Maggneto",
+  "license": "CC0",
+  "licenseUrl": "http://creativecommons.org/publicdomain/zero/1.0/deed.en",
+  "page": "https://commons.wikimedia.org/wiki/File:Teatro_cervantes,_butacas_y_escenario.jpg"
  },
  "teatro-12": {
-  "file": "Gabo Correa y Fabio Aste en \"Sala de espera\" en Nuestro Teatro.jpg",
-  "author": "Secretaría de Cultura - Argentina",
-  "license": "CC BY-SA 2.0",
-  "licenseUrl": "https://creativecommons.org/licenses/by-sa/2.0",
-  "page": "https://commons.wikimedia.org/wiki/File:Gabo_Correa_y_Fabio_Aste_en_%22Sala_de_espera%22_en_Nuestro_Teatro.jpg"
+  "file": "Teatro Campos, el escenario desde el patio de butacas.JPG",
+  "author": "Txo",
+  "license": "Public domain",
+  "licenseUrl": "",
+  "page": "https://commons.wikimedia.org/wiki/File:Teatro_Campos,_el_escenario_desde_el_patio_de_butacas.JPG"
  },
  "teatro-13": {
-  "file": "Mirta Wons y Gabo Correa en \"Sala de espera\" en Nuestro Teatro.jpg",
-  "author": "Secretaría de Cultura - Argentina",
-  "license": "CC BY-SA 2.0",
-  "licenseUrl": "https://creativecommons.org/licenses/by-sa/2.0",
-  "page": "https://commons.wikimedia.org/wiki/File:Mirta_Wons_y_Gabo_Correa_en_%22Sala_de_espera%22_en_Nuestro_Teatro.jpg"
+  "file": "Escenario y platea del Teatro Lírico del Parque del Conocimiento en Posadas, Misiones, Argentina.jpg",
+  "author": "Horacio Cambeiro",
+  "license": "CC BY-SA 3.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+  "page": "https://commons.wikimedia.org/wiki/File:Escenario_y_platea_del_Teatro_L%C3%ADrico_del_Parque_del_Conocimiento_en_Posadas,_Misiones,_Argentina.jpg"
  },
  "teatro-14": {
-  "file": "Mirta Wons y Fabio Aste en \"Sala de espera\" en Nuestro Teatro.jpg",
-  "author": "Secretaría de Cultura - Argentina",
-  "license": "CC BY-SA 2.0",
-  "licenseUrl": "https://creativecommons.org/licenses/by-sa/2.0",
-  "page": "https://commons.wikimedia.org/wiki/File:Mirta_Wons_y_Fabio_Aste_en_%22Sala_de_espera%22_en_Nuestro_Teatro.jpg"
+  "file": "Moorish Cinema Design Auditorium Interior 10 01 2026.jpg",
+  "author": "Diomedes1962",
+  "license": "CC0",
+  "licenseUrl": "http://creativecommons.org/publicdomain/zero/1.0/deed.en",
+  "page": "https://commons.wikimedia.org/wiki/File:Moorish_Cinema_Design_Auditorium_Interior_10_01_2026.jpg"
  },
  "teatro-15": {
-  "file": "Actor Salman Salem in the stage play \"Mazyoun and Thabya\" (2024).jpg",
-  "author": "Jozman11",
+  "file": "Interior view of stage, The Florida Theatre, Jacksonville.jpg",
+  "author": "Usflibstudent21",
   "license": "CC BY-SA 4.0",
   "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
-  "page": "https://commons.wikimedia.org/wiki/File:Actor_Salman_Salem_in_the_stage_play_%22Mazyoun_and_Thabya%22_(2024).jpg"
+  "page": "https://commons.wikimedia.org/wiki/File:Interior_view_of_stage,_The_Florida_Theatre,_Jacksonville.jpg"
  },
  "teatro-16": {
-  "file": "Gabo Corre, Fabio Aste y Mirta Wons en \"Sala de espera\" - Nuestro Teatro.jpg",
-  "author": "Ministerio de Cultura de la Nación",
-  "license": "CC BY-SA 2.0",
-  "licenseUrl": "https://creativecommons.org/licenses/by-sa/2.0",
-  "page": "https://commons.wikimedia.org/wiki/File:Gabo_Corre,_Fabio_Aste_y_Mirta_Wons_en_%22Sala_de_espera%22_-_Nuestro_Teatro.jpg"
+  "file": "Stage lighting - Theatre Hall De Vooruit as seen from below.jpg",
+  "author": "Vikebe",
+  "license": "CC0",
+  "licenseUrl": "http://creativecommons.org/publicdomain/zero/1.0/deed.en",
+  "page": "https://commons.wikimedia.org/wiki/File:Stage_lighting_-_Theatre_Hall_De_Vooruit_as_seen_from_below.jpg"
  },
  "teatro-17": {
-  "file": "Nicolás Goldschmidt, Ana Pauls y Alejo García Pintos en \"La decisión de Yanina\" - Nuestro Teatro.jpg",
-  "author": "Ministerio de Cultura de la Nación",
-  "license": "CC BY-SA 2.0",
-  "licenseUrl": "https://creativecommons.org/licenses/by-sa/2.0",
-  "page": "https://commons.wikimedia.org/wiki/File:Nicol%C3%A1s_Goldschmidt,_Ana_Pauls_y_Alejo_Garc%C3%ADa_Pintos_en_%22La_decisi%C3%B3n_de_Yanina%22_-_Nuestro_Teatro.jpg"
+  "file": "Teatro Akropolis, palco.jpg",
+  "author": "Comune di Genova",
+  "license": "CC BY-SA 3.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+  "page": "https://commons.wikimedia.org/wiki/File:Teatro_Akropolis,_palco.jpg"
  },
  "teatro-18": {
-  "file": "Nicolás Goldschmidt, Alejo García Pintos y Ana Pauls en \"La decisión de Yanina\" - Nuestro Teatro.jpg",
-  "author": "Ministerio de Cultura de la Nación",
-  "license": "CC BY-SA 2.0",
-  "licenseUrl": "https://creativecommons.org/licenses/by-sa/2.0",
-  "page": "https://commons.wikimedia.org/wiki/File:Nicol%C3%A1s_Goldschmidt,_Alejo_Garc%C3%ADa_Pintos_y_Ana_Pauls_en_%22La_decisi%C3%B3n_de_Yanina%22_-_Nuestro_Teatro.jpg"
- },
- "teatro-19": {
-  "file": "Alejo García Pintos.jpg",
-  "author": "Ministerio de Cultura de la Nación / Romina Santarelli",
-  "license": "CC BY-SA 2.0",
-  "licenseUrl": "https://creativecommons.org/licenses/by-sa/2.0",
-  "page": "https://commons.wikimedia.org/wiki/File:Alejo_Garc%C3%ADa_Pintos.jpg"
- },
- "teatro-20": {
-  "file": "Madan moksham artists after drama performance.jpg",
-  "author": "Vijayanrajapuram",
-  "license": "CC BY-SA 4.0",
-  "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
-  "page": "https://commons.wikimedia.org/wiki/File:Madan_moksham_artists_after_drama_performance.jpg"
- },
- "teatro-21": {
-  "file": "Traditional Goan Konkani play, from the zomnivoilo fell (stageless play), staged in Panjim, Goa in Feb 2023 03.jpg",
-  "author": "Fredericknoronha",
-  "license": "CC BY-SA 4.0",
-  "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
-  "page": "https://commons.wikimedia.org/wiki/File:Traditional_Goan_Konkani_play,_from_the_zomnivoilo_fell_(stageless_play),_staged_in_Panjim,_Goa_in_Feb_2023_03.jpg"
- },
- "teatro-25": {
-  "file": "Traditional Goan Konkani play, from the zomnivoilo fell (stageless play), staged in Panjim, Goa in Feb 2023 02.jpg",
-  "author": "Fredericknoronha",
-  "license": "CC BY-SA 4.0",
-  "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
-  "page": "https://commons.wikimedia.org/wiki/File:Traditional_Goan_Konkani_play,_from_the_zomnivoilo_fell_(stageless_play),_staged_in_Panjim,_Goa_in_Feb_2023_02.jpg"
- },
- "teatro-26": {
-  "file": "Painecur by LaFamilia at Escenarios del Mundo (19th Ed) - Two actors on blue.jpg",
-  "author": "Martín Vasco",
-  "license": "CC BY-SA 4.0",
-  "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
-  "page": "https://commons.wikimedia.org/wiki/File:Painecur_by_LaFamilia_at_Escenarios_del_Mundo_(19th_Ed)_-_Two_actors_on_blue.jpg"
+  "file": "Vienna - Vienna Opera main auditorium - 9799.jpg",
+  "author": "Jorge Royan",
+  "license": "CC BY-SA 3.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+  "page": "https://commons.wikimedia.org/wiki/File:Vienna_-_Vienna_Opera_main_auditorium_-_9799.jpg"
  },
  "teatro-27": {
   "file": "Sarria 0024.jpg",
@@ -406,208 +357,173 @@ export const POOL_CREDITS: Readonly<Record<string, { file: string; author: strin
   "licenseUrl": "http://creativecommons.org/licenses/by-sa/3.0/",
   "page": "https://commons.wikimedia.org/wiki/File:Sarria_0024.jpg"
  },
- "teatro-29": {
-  "file": "Painecur by LaFamilia at Escenarios del Mundo (19th Ed) - Two actors on blue (2).jpg",
-  "author": "Martín Vasco",
+ "musica-01": {
+  "file": "Beach-Please-2022-crowd-stage-lights-night-performance.jpg",
+  "author": "PinkBeachPlanet",
   "license": "CC BY-SA 4.0",
   "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
-  "page": "https://commons.wikimedia.org/wiki/File:Painecur_by_LaFamilia_at_Escenarios_del_Mundo_(19th_Ed)_-_Two_actors_on_blue_(2).jpg"
- },
- "musica-01": {
-  "file": "Rock band performs energetic live concert on stage in vibrant atmosphere during summer festival.jpg",
-  "author": "Shixart1985",
-  "license": "CC BY 2.0",
-  "licenseUrl": "https://creativecommons.org/licenses/by/2.0",
-  "page": "https://commons.wikimedia.org/wiki/File:Rock_band_performs_energetic_live_concert_on_stage_in_vibrant_atmosphere_during_summer_festival.jpg"
+  "page": "https://commons.wikimedia.org/wiki/File:Beach-Please-2022-crowd-stage-lights-night-performance.jpg"
  },
  "musica-02": {
-  "file": "Matthew Kane and the band Live on stage 2026.jpg",
-  "author": "TheMatthewKane",
-  "license": "CC0",
-  "licenseUrl": "http://creativecommons.org/publicdomain/zero/1.0/deed.en",
-  "page": "https://commons.wikimedia.org/wiki/File:Matthew_Kane_and_the_band_Live_on_stage_2026.jpg"
+  "file": "DSC 6184 A large crowd gathers on the beachfront at night colorful stage lights and city high-rises glowing in the background as people enjoy an outdoor concert or festival.jpg",
+  "author": "PattayaPatrol",
+  "license": "CC BY-SA 4.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+  "page": "https://commons.wikimedia.org/wiki/File:DSC_6184_A_large_crowd_gathers_on_the_beachfront_at_night_colorful_stage_lights_and_city_high-rises_glowing_in_the_background_as_people_enjoy_an_outdoor_concert_or_festival.jpg"
  },
  "musica-03": {
-  "file": "Music band performs on stage during a live concert.jpg",
-  "author": "Shixart1985",
-  "license": "CC BY 2.0",
-  "licenseUrl": "https://creativecommons.org/licenses/by/2.0",
-  "page": "https://commons.wikimedia.org/wiki/File:Music_band_performs_on_stage_during_a_live_concert.jpg"
+  "file": "Spring weekend 2024 - Jumbotronand speakers setup.jpg",
+  "author": "Quick-ease2020",
+  "license": "CC BY 4.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by/4.0",
+  "page": "https://commons.wikimedia.org/wiki/File:Spring_weekend_2024_-_Jumbotronand_speakers_setup.jpg"
  },
  "musica-04": {
-  "file": "Live band performs energetic music on stage during evening concert in lively outdoor setting.jpg",
-  "author": "Shixart1985",
-  "license": "CC BY 2.0",
-  "licenseUrl": "https://creativecommons.org/licenses/by/2.0",
-  "page": "https://commons.wikimedia.org/wiki/File:Live_band_performs_energetic_music_on_stage_during_evening_concert_in_lively_outdoor_setting.jpg"
+  "file": "Bandstand and green trees a sunny afternoon with blue sky at Singapore Botanic Gardens.jpg",
+  "author": "Basile Morin",
+  "license": "CC BY-SA 4.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+  "page": "https://commons.wikimedia.org/wiki/File:Bandstand_and_green_trees_a_sunny_afternoon_with_blue_sky_at_Singapore_Botanic_Gardens.jpg"
  },
  "musica-05": {
-  "file": "Live band performance at an outdoor concert with lights and energetic crowd during nighttime.jpg",
-  "author": "Shixart1985",
-  "license": "CC BY 2.0",
-  "licenseUrl": "https://creativecommons.org/licenses/by/2.0",
-  "page": "https://commons.wikimedia.org/wiki/File:Live_band_performance_at_an_outdoor_concert_with_lights_and_energetic_crowd_during_nighttime.jpg"
- },
- "musica-06": {
-  "file": "Live rock band performance under stage lights during an outdoor festival in the evening.jpg",
-  "author": "Shixart1985",
-  "license": "CC BY 2.0",
-  "licenseUrl": "https://creativecommons.org/licenses/by/2.0",
-  "page": "https://commons.wikimedia.org/wiki/File:Live_rock_band_performance_under_stage_lights_during_an_outdoor_festival_in_the_evening.jpg"
- },
- "musica-07": {
-  "file": "The National (Band) Sleep Well Beast Tour Pittsburgh Aaron Dessner Solo.jpg",
-  "author": "Matthewvetter",
-  "license": "CC BY-SA 4.0",
-  "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
-  "page": "https://commons.wikimedia.org/wiki/File:The_National_(Band)_Sleep_Well_Beast_Tour_Pittsburgh_Aaron_Dessner_Solo.jpg"
- },
- "musica-08": {
-  "file": "Vidpovid to be band live at Sophia Square New Year Kyiv 2015.jpg",
-  "author": "V2B",
-  "license": "CC0",
-  "licenseUrl": "http://creativecommons.org/publicdomain/zero/1.0/deed.en",
-  "page": "https://commons.wikimedia.org/wiki/File:Vidpovid_to_be_band_live_at_Sophia_Square_New_Year_Kyiv_2015.jpg"
- },
- "musica-09": {
-  "file": "Rock band performs live on stage with vibrant lights and energetic atmosphere during a music festival in an outdoor venue.jpg",
-  "author": "Shixart1985",
-  "license": "CC BY 2.0",
-  "licenseUrl": "https://creativecommons.org/licenses/by/2.0",
-  "page": "https://commons.wikimedia.org/wiki/File:Rock_band_performs_live_on_stage_with_vibrant_lights_and_energetic_atmosphere_during_a_music_festival_in_an_outdoor_venue.jpg"
- },
- "musica-10": {
-  "file": "Founders Johnny Abbott and Ronnie Kelly, Live on Stage, Back At The Beginning of The Southern Raiders Band in The Mid 1990's.jpg",
-  "author": "1srb",
-  "license": "CC BY-SA 4.0",
-  "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
-  "page": "https://commons.wikimedia.org/wiki/File:Founders_Johnny_Abbott_and_Ronnie_Kelly,_Live_on_Stage,_Back_At_The_Beginning_of_The_Southern_Raiders_Band_in_The_Mid_1990%27s.jpg"
- },
- "musica-11": {
-  "file": "Musicians perform live on stage during a concert at a local venue.jpg",
-  "author": "Shixart1985",
-  "license": "CC BY 2.0",
-  "licenseUrl": "https://creativecommons.org/licenses/by/2.0",
-  "page": "https://commons.wikimedia.org/wiki/File:Musicians_perform_live_on_stage_during_a_concert_at_a_local_venue.jpg"
- },
- "musica-12": {
-  "file": "Queen Real Tribute Band u Makarskoj 2019. - nastup na pozornici.jpg",
-  "author": "Silverije",
-  "license": "CC BY-SA 4.0",
-  "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
-  "page": "https://commons.wikimedia.org/wiki/File:Queen_Real_Tribute_Band_u_Makarskoj_2019._-_nastup_na_pozornici.jpg"
- },
- "musica-13": {
-  "file": "The National (Band) Sleep Well Beast Tour Pittsburgh Neon.jpg",
-  "author": "Matthewvetter",
-  "license": "CC BY-SA 4.0",
-  "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
-  "page": "https://commons.wikimedia.org/wiki/File:The_National_(Band)_Sleep_Well_Beast_Tour_Pittsburgh_Neon.jpg"
- },
- "musica-14": {
-  "file": "The National (Band) Sleep Well Beast Tour Pittsburgh Full Band.jpg",
-  "author": "Matthewvetter",
-  "license": "CC BY-SA 4.0",
-  "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
-  "page": "https://commons.wikimedia.org/wiki/File:The_National_(Band)_Sleep_Well_Beast_Tour_Pittsburgh_Full_Band.jpg"
- },
- "musica-15": {
-  "file": "Blaze bailey and Band, Aracaju - Brazil, 2009-01-15b.JPG",
-  "author": "Ironman br",
-  "license": "CC BY-SA 3.0",
-  "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0",
-  "page": "https://commons.wikimedia.org/wiki/File:Blaze_bailey_and_Band,_Aracaju_-_Brazil,_2009-01-15b.JPG"
- },
- "musica-16": {
-  "file": "Meshuggah Live, USA, TVSOR Tour 2016.jpg",
-  "author": "Kinglevel, Edvard Hansson",
-  "license": "CC BY-SA 4.0",
-  "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
-  "page": "https://commons.wikimedia.org/wiki/File:Meshuggah_Live,_USA,_TVSOR_Tour_2016.jpg"
- },
- "musica-17": {
-  "file": "Local rock band performs under vibrant stage lights during outdoor festival at night.jpg",
-  "author": "Shixart1985",
-  "license": "CC BY 2.0",
-  "licenseUrl": "https://creativecommons.org/licenses/by/2.0",
-  "page": "https://commons.wikimedia.org/wiki/File:Local_rock_band_performs_under_vibrant_stage_lights_during_outdoor_festival_at_night.jpg"
- },
- "musica-18": {
-  "file": "Live rock band performance at outdoor music festival with vibrant lights and energetic crowd.jpg",
-  "author": "Shixart1985",
-  "license": "CC BY 2.0",
-  "licenseUrl": "https://creativecommons.org/licenses/by/2.0",
-  "page": "https://commons.wikimedia.org/wiki/File:Live_rock_band_performance_at_outdoor_music_festival_with_vibrant_lights_and_energetic_crowd.jpg"
- },
- "musica-19": {
-  "file": "Live band performs energetic rock music at a vibrant outdoor festival during the evening.jpg",
-  "author": "Shixart1985",
-  "license": "CC BY 2.0",
-  "licenseUrl": "https://creativecommons.org/licenses/by/2.0",
-  "page": "https://commons.wikimedia.org/wiki/File:Live_band_performs_energetic_rock_music_at_a_vibrant_outdoor_festival_during_the_evening.jpg"
- },
- "musica-20": {
-  "file": "Live rock performance at sunset with passionate vocalist and band members playing music outdoors.jpg",
-  "author": "Shixart1985",
-  "license": "CC BY 2.0",
-  "licenseUrl": "https://creativecommons.org/licenses/by/2.0",
-  "page": "https://commons.wikimedia.org/wiki/File:Live_rock_performance_at_sunset_with_passionate_vocalist_and_band_members_playing_music_outdoors.jpg"
- },
- "musica-21": {
-  "file": "Jibe band on stage.jpg",
-  "author": "Jordanbufordphotgraphy",
-  "license": "CC BY-SA 4.0",
-  "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
-  "page": "https://commons.wikimedia.org/wiki/File:Jibe_band_on_stage.jpg"
- },
- "musica-22": {
-  "file": "Europe live in Tønsberg 2025.jpg",
-  "author": "Stein-Vidar Andersen",
-  "license": "CC BY-SA 4.0",
-  "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
-  "page": "https://commons.wikimedia.org/wiki/File:Europe_live_in_T%C3%B8nsberg_2025.jpg"
- },
- "musica-23": {
-  "file": "One Step Closer Band live performance shot by Tyler Savitski at Paper Tiger in San Antonio, Texas.jpg",
-  "author": "Tyler Savitski",
-  "license": "CC BY-SA 4.0",
-  "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
-  "page": "https://commons.wikimedia.org/wiki/File:One_Step_Closer_Band_live_performance_shot_by_Tyler_Savitski_at_Paper_Tiger_in_San_Antonio,_Texas.jpg"
- },
- "musica-24": {
-  "file": "DFC 3519 Two performers in matching gold feathered outfits and thigh-high boots take center stage as the live band plays behind them under vibrant stage lights.jpg",
-  "author": "PattayaPatrol",
-  "license": "CC BY-SA 4.0",
-  "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
-  "page": "https://commons.wikimedia.org/wiki/File:DFC_3519_Two_performers_in_matching_gold_feathered_outfits_and_thigh-high_boots_take_center_stage_as_the_live_band_plays_behind_them_under_vibrant_stage_lights.jpg"
- },
- "musica-25": {
-  "file": "DFC 5455 Live band lights up the night at Mahakanon Pattaya - energetic crowd electric guitars and a stage full of sound.jpg",
-  "author": "PattayaPatrol",
-  "license": "CC BY-SA 4.0",
-  "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
-  "page": "https://commons.wikimedia.org/wiki/File:DFC_5455_Live_band_lights_up_the_night_at_Mahakanon_Pattaya_-_energetic_crowd_electric_guitars_and_a_stage_full_of_sound.jpg"
- },
- "musica-26": {
-  "file": "Local rock band performs live at outdoor festival under night sky with vibrant lights and energetic crowd.jpg",
-  "author": "Shixart1985",
-  "license": "CC BY 2.0",
-  "licenseUrl": "https://creativecommons.org/licenses/by/2.0",
-  "page": "https://commons.wikimedia.org/wiki/File:Local_rock_band_performs_live_at_outdoor_festival_under_night_sky_with_vibrant_lights_and_energetic_crowd.jpg"
- },
- "musica-27": {
-  "file": "Band performs at night concert outdoors.jpg",
-  "author": "Shixart1985",
-  "license": "CC BY 2.0",
-  "licenseUrl": "https://creativecommons.org/licenses/by/2.0",
-  "page": "https://commons.wikimedia.org/wiki/File:Band_performs_at_night_concert_outdoors.jpg"
- },
- "musica-28": {
-  "file": "Marilyn Manson Live on September 29, 2017.jpg",
-  "author": "Jagger Neary",
+  "file": "Concert audience - geograph.org.uk - 7197091.jpg",
+  "author": "Anthony O'Neil",
   "license": "CC BY-SA 2.0",
   "licenseUrl": "https://creativecommons.org/licenses/by-sa/2.0",
-  "page": "https://commons.wikimedia.org/wiki/File:Marilyn_Manson_Live_on_September_29,_2017.jpg"
+  "page": "https://commons.wikimedia.org/wiki/File:Concert_audience_-_geograph.org.uk_-_7197091.jpg"
+ },
+ "musica-06": {
+  "file": "2024 Duszniki-Zdrój, park zdrojowy, muszla koncertowa (1).jpg",
+  "author": "Jacek Halicki",
+  "license": "CC BY-SA 4.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+  "page": "https://commons.wikimedia.org/wiki/File:2024_Duszniki-Zdr%C3%B3j,_park_zdrojowy,_muszla_koncertowa_(1).jpg"
+ },
+ "musica-07": {
+  "file": "Music pavilion. Elagin island.jpg",
+  "author": "Александр Байдуков",
+  "license": "CC BY-SA 4.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+  "page": "https://commons.wikimedia.org/wiki/File:Music_pavilion._Elagin_island.jpg"
+ },
+ "musica-09": {
+  "file": "Calgary Folk Festival 2023 main stage at night.jpg",
+  "author": "JollyJamboree",
+  "license": "CC0",
+  "licenseUrl": "http://creativecommons.org/publicdomain/zero/1.0/deed.en",
+  "page": "https://commons.wikimedia.org/wiki/File:Calgary_Folk_Festival_2023_main_stage_at_night.jpg"
+ },
+ "musica-10": {
+  "file": "Rock Al Parque 2024.jpg",
+  "author": "RayScript",
+  "license": "CC BY-SA 4.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+  "page": "https://commons.wikimedia.org/wiki/File:Rock_Al_Parque_2024.jpg"
+ },
+ "musica-11": {
+  "file": "2024 Night Sky Festival Stage (54072730060).jpg",
+  "author": "Joshua Tree National Park",
+  "license": "Public domain",
+  "licenseUrl": "",
+  "page": "https://commons.wikimedia.org/wiki/File:2024_Night_Sky_Festival_Stage_(54072730060).jpg"
+ },
+ "musica-12": {
+  "file": "Beach-Please-2022-main-stage-green-lights.jpg",
+  "author": "PinkBeachPlanet",
+  "license": "CC BY-SA 4.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+  "page": "https://commons.wikimedia.org/wiki/File:Beach-Please-2022-main-stage-green-lights.jpg"
+ },
+ "musica-13": {
+  "file": "2024 Greenbelt Festival - main stage, empty.jpg",
+  "author": "Pretzelles",
+  "license": "CC BY-SA 4.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+  "page": "https://commons.wikimedia.org/wiki/File:2024_Greenbelt_Festival_-_main_stage,_empty.jpg"
+ },
+ "musica-15": {
+  "file": "London Interiors , Empty Stage At The O2 Arena - geograph.org.uk - 4191968.jpg",
+  "author": "Richard West",
+  "license": "CC BY-SA 2.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by-sa/2.0",
+  "page": "https://commons.wikimedia.org/wiki/File:London_Interiors_,_Empty_Stage_At_The_O2_Arena_-_geograph.org.uk_-_4191968.jpg"
+ },
+ "musica-16": {
+  "file": "Hibiya Open-Air Concert Hall.JPG",
+  "author": "Kakidai",
+  "license": "CC BY-SA 3.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+  "page": "https://commons.wikimedia.org/wiki/File:Hibiya_Open-Air_Concert_Hall.JPG"
+ },
+ "musica-18": {
+  "file": "Blue seats sold out (11417075).jpg",
+  "author": "Andrew Brown from Solli, Norway",
+  "license": "CC BY 2.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by/2.0",
+  "page": "https://commons.wikimedia.org/wiki/File:Blue_seats_sold_out_(11417075).jpg"
+ },
+ "musica-19": {
+  "file": "Crowd at a concert AC XMAS FAIR2018.jpg",
+  "author": "Chainwit.",
+  "license": "CC BY-SA 4.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+  "page": "https://commons.wikimedia.org/wiki/File:Crowd_at_a_concert_AC_XMAS_FAIR2018.jpg"
+ },
+ "musica-20": {
+  "file": "Freichlichtbühne Stadtpark Lichtenberg Berlin.jpg",
+  "author": "Singlespeedfahrer",
+  "license": "CC0",
+  "licenseUrl": "http://creativecommons.org/publicdomain/zero/1.0/deed.en",
+  "page": "https://commons.wikimedia.org/wiki/File:Freichlichtb%C3%BChne_Stadtpark_Lichtenberg_Berlin.jpg"
+ },
+ "musica-21": {
+  "file": "Roland Jazz Chorus JC-120 - channel 2 control panel.jpg",
+  "author": "Skimel",
+  "license": "CC BY-SA 4.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+  "page": "https://commons.wikimedia.org/wiki/File:Roland_Jazz_Chorus_JC-120_-_channel_2_control_panel.jpg"
+ },
+ "musica-22": {
+  "file": "Open-air stage in Meio University.jpg",
+  "author": "Mzaki",
+  "license": "CC0",
+  "licenseUrl": "http://creativecommons.org/publicdomain/zero/1.0/deed.en",
+  "page": "https://commons.wikimedia.org/wiki/File:Open-air_stage_in_Meio_University.jpg"
+ },
+ "musica-23": {
+  "file": "Drum set takes center stage in a well-lit studio filled with musical energy.jpg",
+  "author": "Shixart1985",
+  "license": "CC BY 2.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by/2.0",
+  "page": "https://commons.wikimedia.org/wiki/File:Drum_set_takes_center_stage_in_a_well-lit_studio_filled_with_musical_energy.jpg"
+ },
+ "musica-24": {
+  "file": "DSC 6224 Front-row perspective silhouetted crowd lifts phones to capture bright pink fireworks bursting in the night sky.jpg",
+  "author": "PattayaPatrol",
+  "license": "CC BY-SA 4.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+  "page": "https://commons.wikimedia.org/wiki/File:DSC_6224_Front-row_perspective_silhouetted_crowd_lifts_phones_to_capture_bright_pink_fireworks_bursting_in_the_night_sky.jpg"
+ },
+ "musica-26": {
+  "file": "Vera Project 12.jpg",
+  "author": "Joe Mabel",
+  "license": "CC BY-SA 3.0",
+  "licenseUrl": "http://creativecommons.org/licenses/by-sa/3.0/",
+  "page": "https://commons.wikimedia.org/wiki/File:Vera_Project_12.jpg"
+ },
+ "musica-27": {
+  "file": "Audio mixer close up.jpg",
+  "author": "Lchader",
+  "license": "CC BY-SA 4.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+  "page": "https://commons.wikimedia.org/wiki/File:Audio_mixer_close_up.jpg"
+ },
+ "musica-28": {
+  "file": "Eid Ul Fitr Utshab 26 at Uttara 173.jpg",
+  "author": "Wasiul Bahar",
+  "license": "CC BY-SA 4.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+  "page": "https://commons.wikimedia.org/wiki/File:Eid_Ul_Fitr_Utshab_26_at_Uttara_173.jpg"
  },
  "cine-01": {
   "file": "Mayan Theater (Denver), Main Screen, 2025.jpg",
@@ -652,11 +568,11 @@ export const POOL_CREDITS: Readonly<Record<string, { file: string; author: strin
   "page": "https://commons.wikimedia.org/wiki/File:4DX_seats_in_cinema_(motion_and_environmental_effects_synced_with_the_on-screen_action)_bench_rows_in_a_movie_theater_hall_Kinostoler_kinosal_Kilden_kino_T%C3%B8nsberg,_Norway_2023_IMG_7849.jpg"
  },
  "danza-01": {
-  "file": "Tango Porteño.jpg",
-  "author": "Manticora87",
-  "license": "CC BY-SA 4.0",
-  "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
-  "page": "https://commons.wikimedia.org/wiki/File:Tango_Porte%C3%B1o.jpg"
+  "file": "Ladies' ballroom shoes, Tango Shoes 2.jpg",
+  "author": "Martin Kozák",
+  "license": "Public domain",
+  "licenseUrl": "",
+  "page": "https://commons.wikimedia.org/wiki/File:Ladies%27_ballroom_shoes,_Tango_Shoes_2.jpg"
  },
  "danza-02": {
   "file": "Festival mundial de Tango en Buenos Aires, Argentina.jpg",
@@ -673,25 +589,18 @@ export const POOL_CREDITS: Readonly<Record<string, { file: string; author: strin
   "page": "https://commons.wikimedia.org/wiki/File:Tango_blurred.jpg"
  },
  "danza-04": {
-  "file": "Tango scene from The Four Horsemen of the Apocalypse.jpg",
-  "author": "Metro Pictures Corporation (still)",
-  "license": "Public domain",
-  "licenseUrl": "",
-  "page": "https://commons.wikimedia.org/wiki/File:Tango_scene_from_The_Four_Horsemen_of_the_Apocalypse.jpg"
- },
- "danza-05": {
-  "file": "Buenos Aires - Tango dancers in Sunderland Club - 7090.jpg",
-  "author": "Jorge Royan",
-  "license": "CC BY-SA 3.0",
-  "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0",
-  "page": "https://commons.wikimedia.org/wiki/File:Buenos_Aires_-_Tango_dancers_in_Sunderland_Club_-_7090.jpg"
+  "file": "Фестиваль «Мировые балетные каникулы» 01.jpg",
+  "author": "Администрация Правительства Москвы",
+  "license": "CC BY 4.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by/4.0",
+  "page": "https://commons.wikimedia.org/wiki/File:%D0%A4%D0%B5%D1%81%D1%82%D0%B8%D0%B2%D0%B0%D0%BB%D1%8C_%C2%AB%D0%9C%D0%B8%D1%80%D0%BE%D0%B2%D1%8B%D0%B5_%D0%B1%D0%B0%D0%BB%D0%B5%D1%82%D0%BD%D1%8B%D0%B5_%D0%BA%D0%B0%D0%BD%D0%B8%D0%BA%D1%83%D0%BB%D1%8B%C2%BB_01.jpg"
  },
  "danza-06": {
-  "file": "Día del Tango (6499620867).jpg",
-  "author": "Gobierno de la Ciudad de Buenos Aires from Ciudad Autónoma de Buenos Aires, Arge",
-  "license": "CC BY 2.0",
-  "licenseUrl": "https://creativecommons.org/licenses/by/2.0",
-  "page": "https://commons.wikimedia.org/wiki/File:D%C3%ADa_del_Tango_(6499620867).jpg"
+  "file": "Pointe shoes.jpg",
+  "author": "Keitei",
+  "license": "CC BY 2.5",
+  "licenseUrl": "https://creativecommons.org/licenses/by/2.5",
+  "page": "https://commons.wikimedia.org/wiki/File:Pointe_shoes.jpg"
  },
  "danza-07": {
   "file": "Tango on ice.jpg",
@@ -700,33 +609,26 @@ export const POOL_CREDITS: Readonly<Record<string, { file: string; author: strin
   "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
   "page": "https://commons.wikimedia.org/wiki/File:Tango_on_ice.jpg"
  },
- "danza-08": {
-  "file": "Dancers in Barcelona.jpg",
-  "author": "Rileynevil",
-  "license": "CC BY-SA 4.0",
-  "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
-  "page": "https://commons.wikimedia.org/wiki/File:Dancers_in_Barcelona.jpg"
- },
  "danza-09": {
-  "file": "Tango dance.jpg",
-  "author": "Mario Antonio Pena Zapatería",
-  "license": "CC BY-SA 2.0",
-  "licenseUrl": "https://creativecommons.org/licenses/by-sa/2.0",
-  "page": "https://commons.wikimedia.org/wiki/File:Tango_dance.jpg"
+  "file": "Pointe shoe wear.jpg",
+  "author": "Lambtron",
+  "license": "CC BY-SA 3.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+  "page": "https://commons.wikimedia.org/wiki/File:Pointe_shoe_wear.jpg"
  },
  "danza-10": {
-  "file": "Tango with you (2196792372).jpg",
-  "author": "Vince Alongi from Delta, B.C., Canada",
-  "license": "CC BY 2.0",
-  "licenseUrl": "https://creativecommons.org/licenses/by/2.0",
-  "page": "https://commons.wikimedia.org/wiki/File:Tango_with_you_(2196792372).jpg"
+  "file": "Silver pointe shoe pendants.JPG",
+  "author": "Mauro Cateb",
+  "license": "CC BY-SA 3.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+  "page": "https://commons.wikimedia.org/wiki/File:Silver_pointe_shoe_pendants.JPG"
  },
  "danza-11": {
-  "file": "Día del Tango (6499639541).jpg",
-  "author": "Gobierno de la Ciudad de Buenos Aires from Ciudad Autónoma de Buenos Aires, Arge",
+  "file": "KC Ballet 2nd 7 (6214300409).jpg",
+  "author": "KCBalletMedia",
   "license": "CC BY 2.0",
   "licenseUrl": "https://creativecommons.org/licenses/by/2.0",
-  "page": "https://commons.wikimedia.org/wiki/File:D%C3%ADa_del_Tango_(6499639541).jpg"
+  "page": "https://commons.wikimedia.org/wiki/File:KC_Ballet_2nd_7_(6214300409).jpg"
  },
  "danza-12": {
   "file": "Encuentro de Tango de Villa Espil.jpg",
@@ -735,68 +637,47 @@ export const POOL_CREDITS: Readonly<Record<string, { file: string; author: strin
   "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
   "page": "https://commons.wikimedia.org/wiki/File:Encuentro_de_Tango_de_Villa_Espil.jpg"
  },
- "fiesta-01": {
-  "file": "Dance and lights at MFF 2025 HS.jpg",
-  "author": "Reconrabbit",
-  "license": "CC BY-SA 4.0",
-  "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
-  "page": "https://commons.wikimedia.org/wiki/File:Dance_and_lights_at_MFF_2025_HS.jpg"
- },
  "fiesta-02": {
-  "file": "Pitbull (7906563048).jpg",
-  "author": "Eva Rinaldi",
-  "license": "CC BY-SA 2.0",
-  "licenseUrl": "https://creativecommons.org/licenses/by-sa/2.0",
-  "page": "https://commons.wikimedia.org/wiki/File:Pitbull_(7906563048).jpg"
+  "file": "Kazantip, Popovka, Crimea, Techno dance floor at night, Red lights.jpg",
+  "author": "Vyacheslav Argenberg",
+  "license": "CC BY 4.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by/4.0",
+  "page": "https://commons.wikimedia.org/wiki/File:Kazantip,_Popovka,_Crimea,_Techno_dance_floor_at_night,_Red_lights.jpg"
  },
  "fiesta-03": {
-  "file": "Taio Cruz (7906545350).jpg",
-  "author": "Eva Rinaldi",
+  "file": "Rote Sonne Nightclub Munich Dance Floor.jpg",
+  "author": "viernullvier",
   "license": "CC BY-SA 2.0",
   "licenseUrl": "https://creativecommons.org/licenses/by-sa/2.0",
-  "page": "https://commons.wikimedia.org/wiki/File:Taio_Cruz_(7906545350).jpg"
+  "page": "https://commons.wikimedia.org/wiki/File:Rote_Sonne_Nightclub_Munich_Dance_Floor.jpg"
  },
  "fiesta-04": {
-  "file": "Taio Cruz (7906539102).jpg",
-  "author": "Eva Rinaldi",
-  "license": "CC BY-SA 2.0",
-  "licenseUrl": "https://creativecommons.org/licenses/by-sa/2.0",
-  "page": "https://commons.wikimedia.org/wiki/File:Taio_Cruz_(7906539102).jpg"
+  "file": "Disco ball in home.jpg",
+  "author": "Santeri Viinamäki",
+  "license": "CC BY-SA 4.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+  "page": "https://commons.wikimedia.org/wiki/File:Disco_ball_in_home.jpg"
  },
  "fiesta-05": {
-  "file": "Pitbull (7906566656).jpg",
-  "author": "Eva Rinaldi",
-  "license": "CC BY-SA 2.0",
-  "licenseUrl": "https://creativecommons.org/licenses/by-sa/2.0",
-  "page": "https://commons.wikimedia.org/wiki/File:Pitbull_(7906566656).jpg"
+  "file": "Moscow disco ball 2013-02 344.JPG",
+  "author": "Artyom Svetlov",
+  "license": "CC BY 4.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by/4.0",
+  "page": "https://commons.wikimedia.org/wiki/File:Moscow_disco_ball_2013-02_344.JPG"
  },
  "infantil-01": {
-  "file": "US Navy 060323-N-2420K-023 Yeoman 3rd Class Kieshia Beckett, front, and other Sailors assigned to assigned to the submarine tender USS Emory S. Land (AS 39), gather a large audience while performing a puppet show for children o.jpg",
-  "author": "U.S. Navy photo by Photographer's Mate 2nd Class Jonathan Kulp",
-  "license": "Public domain",
-  "licenseUrl": "",
-  "page": "https://commons.wikimedia.org/wiki/File:US_Navy_060323-N-2420K-023_Yeoman_3rd_Class_Kieshia_Beckett,_front,_and_other_Sailors_assigned_to_assigned_to_the_submarine_tender_USS_Emory_S._Land_(AS_39),_gather_a_large_audience_while_performing_a_puppet_show_for_children_o.jpg"
- },
- "infantil-02": {
-  "file": "Belangstelling voor Engelse poppenkast op de Dam in Adam, Bestanddeelnr 932-1085.jpg",
-  "author": "Anefo",
-  "license": "CC0",
-  "licenseUrl": "http://creativecommons.org/publicdomain/zero/1.0/deed.en",
-  "page": "https://commons.wikimedia.org/wiki/File:Belangstelling_voor_Engelse_poppenkast_op_de_Dam_in_Adam,_Bestanddeelnr_932-1085.jpg"
+  "file": "Marionettes in line.jpg",
+  "author": "Herzi Pinki",
+  "license": "CC BY-SA 3.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+  "page": "https://commons.wikimedia.org/wiki/File:Marionettes_in_line.jpg"
  },
  "infantil-05": {
-  "file": "War Horse (8571125136).jpg",
-  "author": "Eva Rinaldi",
-  "license": "CC BY-SA 2.0",
-  "licenseUrl": "https://creativecommons.org/licenses/by-sa/2.0",
-  "page": "https://commons.wikimedia.org/wiki/File:War_Horse_(8571125136).jpg"
- },
- "infantil-07": {
-  "file": "War Horse (8570063005).jpg",
-  "author": "Eva Rinaldi",
-  "license": "CC BY-SA 2.0",
-  "licenseUrl": "https://creativecommons.org/licenses/by-sa/2.0",
-  "page": "https://commons.wikimedia.org/wiki/File:War_Horse_(8570063005).jpg"
+  "file": "PloenMarionetten 1.jpg",
+  "author": "Jürgen Howaldt",
+  "license": "CC BY-SA 2.0 de",
+  "licenseUrl": "https://creativecommons.org/licenses/by-sa/2.0/de/deed.en",
+  "page": "https://commons.wikimedia.org/wiki/File:PloenMarionetten_1.jpg"
  },
  "exposicion-01": {
   "file": "HKU 香港大學美術博物館 Art Gallery T T Tsui exhibition hall interior April 2018 LGM visitor.jpg",
@@ -806,11 +687,11 @@ export const POOL_CREDITS: Readonly<Record<string, { file: string; author: strin
   "page": "https://commons.wikimedia.org/wiki/File:HKU_%E9%A6%99%E6%B8%AF%E5%A4%A7%E5%AD%B8%E7%BE%8E%E8%A1%93%E5%8D%9A%E7%89%A9%E9%A4%A8_Art_Gallery_T_T_Tsui_exhibition_hall_interior_April_2018_LGM_visitor.jpg"
  },
  "exposicion-02": {
-  "file": "HKU 香港大學美術博物館 Art Gallery Exhibition hall TT Tsui Building June 2017 IX1 07 visitors.jpg",
-  "author": "Akw OHhaks",
+  "file": "New Art Gallery Walsall - interior 14 - Art Library optimized.jpg",
+  "author": "Andy Mabbett",
   "license": "CC BY-SA 4.0",
   "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
-  "page": "https://commons.wikimedia.org/wiki/File:HKU_%E9%A6%99%E6%B8%AF%E5%A4%A7%E5%AD%B8%E7%BE%8E%E8%A1%93%E5%8D%9A%E7%89%A9%E9%A4%A8_Art_Gallery_Exhibition_hall_TT_Tsui_Building_June_2017_IX1_07_visitors.jpg"
+  "page": "https://commons.wikimedia.org/wiki/File:New_Art_Gallery_Walsall_-_interior_14_-_Art_Library_optimized.jpg"
  },
  "exposicion-03": {
   "file": "HKU 香港大學美術博物館 Art Gallery Exhibition hall TT Tsui Building June 2017 IX1 09 visitors.jpg",
@@ -820,25 +701,25 @@ export const POOL_CREDITS: Readonly<Record<string, { file: string; author: strin
   "page": "https://commons.wikimedia.org/wiki/File:HKU_%E9%A6%99%E6%B8%AF%E5%A4%A7%E5%AD%B8%E7%BE%8E%E8%A1%93%E5%8D%9A%E7%89%A9%E9%A4%A8_Art_Gallery_Exhibition_hall_TT_Tsui_Building_June_2017_IX1_09_visitors.jpg"
  },
  "exposicion-04": {
-  "file": "HKU Tsui T T Art Museum 小王子 the Little Prince and the Pilot exhibition Antoine de Saint-Exupéry history list n visitors July 2026 N13P 03.jpg",
-  "author": "HUAWSHI teauLung",
-  "license": "CC0",
-  "licenseUrl": "http://creativecommons.org/publicdomain/zero/1.0/deed.en",
-  "page": "https://commons.wikimedia.org/wiki/File:HKU_Tsui_T_T_Art_Museum_%E5%B0%8F%E7%8E%8B%E5%AD%90_the_Little_Prince_and_the_Pilot_exhibition_Antoine_de_Saint-Exup%C3%A9ry_history_list_n_visitors_July_2026_N13P_03.jpg"
+  "file": "Interior of Christchurch Art Gallery, New Zealand 01.jpg",
+  "author": "Michal Klajban",
+  "license": "CC BY-SA 4.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+  "page": "https://commons.wikimedia.org/wiki/File:Interior_of_Christchurch_Art_Gallery,_New_Zealand_01.jpg"
  },
  "exposicion-05": {
-  "file": "HKU Tsui T T Art Museum 小王子 the Little Prince and the Pilot exhibition Antoine de Saint-Exupéry history list n visitors July 2026 N13P 01.jpg",
-  "author": "HUAWSHI teauLung",
-  "license": "CC0",
-  "licenseUrl": "http://creativecommons.org/publicdomain/zero/1.0/deed.en",
-  "page": "https://commons.wikimedia.org/wiki/File:HKU_Tsui_T_T_Art_Museum_%E5%B0%8F%E7%8E%8B%E5%AD%90_the_Little_Prince_and_the_Pilot_exhibition_Antoine_de_Saint-Exup%C3%A9ry_history_list_n_visitors_July_2026_N13P_01.jpg"
+  "file": "Christchurch art gallery interior 002.jpg",
+  "author": "Sgerbic",
+  "license": "CC BY-SA 4.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+  "page": "https://commons.wikimedia.org/wiki/File:Christchurch_art_gallery_interior_002.jpg"
  },
  "exposicion-06": {
-  "file": "Exhibition view of “LETZTE CHANCE!” – United Art Zürich 2023.jpg",
-  "author": "HonysTorresArt",
-  "license": "CC BY 4.0",
-  "licenseUrl": "https://creativecommons.org/licenses/by/4.0",
-  "page": "https://commons.wikimedia.org/wiki/File:Exhibition_view_of_%E2%80%9CLETZTE_CHANCE!%E2%80%9D_%E2%80%93_United_Art_Z%C3%BCrich_2023.jpg"
+  "file": "G39 art gallery, Roath, Cardiff (interior).jpg",
+  "author": "Sionk",
+  "license": "CC BY-SA 4.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+  "page": "https://commons.wikimedia.org/wiki/File:G39_art_gallery,_Roath,_Cardiff_(interior).jpg"
  },
  "exposicion-07": {
   "file": "HKU 香港大學美術博物館 Art Gallery Exhibition hall TT Tsui Building interior visitor n stairs June 2017 IX1.jpg",
@@ -848,32 +729,32 @@ export const POOL_CREDITS: Readonly<Record<string, { file: string; author: strin
   "page": "https://commons.wikimedia.org/wiki/File:HKU_%E9%A6%99%E6%B8%AF%E5%A4%A7%E5%AD%B8%E7%BE%8E%E8%A1%93%E5%8D%9A%E7%89%A9%E9%A4%A8_Art_Gallery_Exhibition_hall_TT_Tsui_Building_interior_visitor_n_stairs_June_2017_IX1.jpg"
  },
  "exposicion-08": {
-  "file": "Dani Dodge Exhibition at Black Rock Art Gallery (54378560175).jpg",
-  "author": "Joshua Tree National Park",
-  "license": "Public domain",
-  "licenseUrl": "",
-  "page": "https://commons.wikimedia.org/wiki/File:Dani_Dodge_Exhibition_at_Black_Rock_Art_Gallery_(54378560175).jpg"
+  "file": "An Empty Gallery in Leeds Art Gallery - geograph.org.uk - 7848134.jpg",
+  "author": "Andy Beecroft",
+  "license": "CC BY-SA 2.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by-sa/2.0",
+  "page": "https://commons.wikimedia.org/wiki/File:An_Empty_Gallery_in_Leeds_Art_Gallery_-_geograph.org.uk_-_7848134.jpg"
  },
  "exposicion-09": {
-  "file": "Exhibition view of “LETZTE CHANCE!” by Honys Torres – United Art Zürich 2023.jpg",
-  "author": "HonysTorresArt",
-  "license": "CC BY 4.0",
-  "licenseUrl": "https://creativecommons.org/licenses/by/4.0",
-  "page": "https://commons.wikimedia.org/wiki/File:Exhibition_view_of_%E2%80%9CLETZTE_CHANCE!%E2%80%9D_by_Honys_Torres_%E2%80%93_United_Art_Z%C3%BCrich_2023.jpg"
+  "file": "Interior - Auckland Art Gallery - Auckland, NZ - DSC08750.jpg",
+  "author": "Daderot",
+  "license": "CC0",
+  "licenseUrl": "http://creativecommons.org/publicdomain/zero/1.0/deed.en",
+  "page": "https://commons.wikimedia.org/wiki/File:Interior_-_Auckland_Art_Gallery_-_Auckland,_NZ_-_DSC08750.jpg"
  },
  "exposicion-10": {
-  "file": "Exhibition views with visitors – ART FUSION BASEL 2022 08.jpg",
-  "author": "HonysTorresArt",
-  "license": "CC BY 4.0",
-  "licenseUrl": "https://creativecommons.org/licenses/by/4.0",
-  "page": "https://commons.wikimedia.org/wiki/File:Exhibition_views_with_visitors_%E2%80%93_ART_FUSION_BASEL_2022_08.jpg"
+  "file": "Interior view - Dunedin Public Art Gallery - Dunedin, NZ - DSC04662.jpg",
+  "author": "Daderot",
+  "license": "CC0",
+  "licenseUrl": "http://creativecommons.org/publicdomain/zero/1.0/deed.en",
+  "page": "https://commons.wikimedia.org/wiki/File:Interior_view_-_Dunedin_Public_Art_Gallery_-_Dunedin,_NZ_-_DSC04662.jpg"
  },
  "exposicion-11": {
-  "file": "Exhibition views with visitors – ART FUSION BASEL 2022 05.jpg",
-  "author": "HonysTorresArt",
-  "license": "CC BY 4.0",
-  "licenseUrl": "https://creativecommons.org/licenses/by/4.0",
-  "page": "https://commons.wikimedia.org/wiki/File:Exhibition_views_with_visitors_%E2%80%93_ART_FUSION_BASEL_2022_05.jpg"
+  "file": "Kelvingrove Art Gallery and Museum - interior - 2025-04-17 01.jpg",
+  "author": "瑞丽江的河水",
+  "license": "CC BY-SA 4.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+  "page": "https://commons.wikimedia.org/wiki/File:Kelvingrove_Art_Gallery_and_Museum_-_interior_-_2025-04-17_01.jpg"
  },
  "exposicion-12": {
   "file": "The Great Exhibition Hall - Century of Trams Exhibition - National Tramway Museum - Crich - Leamington & Warwick 1 (15207547049).jpg",
@@ -897,11 +778,11 @@ export const POOL_CREDITS: Readonly<Record<string, { file: string; author: strin
   "page": "https://commons.wikimedia.org/wiki/File:Special_Exhibition_Hall_of_the_Kyoto_National_Museum_20051112-02.jpg"
  },
  "exposicion-15": {
-  "file": "Art FUSION Stuttgart 2023 – Visitors Viewing Works by Honys Torres.jpg",
-  "author": "HonysTorresArt",
-  "license": "CC BY 4.0",
-  "licenseUrl": "https://creativecommons.org/licenses/by/4.0",
-  "page": "https://commons.wikimedia.org/wiki/File:Art_FUSION_Stuttgart_2023_%E2%80%93_Visitors_Viewing_Works_by_Honys_Torres.jpg"
+  "file": "Kelvingrove Art Gallery and Museum Central Hall.jpg",
+  "author": "Michael D Beckwith",
+  "license": "CC BY 3.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by/3.0",
+  "page": "https://commons.wikimedia.org/wiki/File:Kelvingrove_Art_Gallery_and_Museum_Central_Hall.jpg"
  },
  "exposicion-16": {
   "file": "Deutsches Historisches Museum, Berlin-Mitte, 170128, ako.jpg",
@@ -925,18 +806,18 @@ export const POOL_CREDITS: Readonly<Record<string, { file: string; author: strin
   "page": "https://commons.wikimedia.org/wiki/File:The_Great_Exhibition_Hall_-_Century_of_Trams_Exhibition_-_National_Tramway_Museum_-_Crich_-_clock_(15357873496).jpg"
  },
  "exposicion-19": {
-  "file": "The opening of the Exhibition Hall, Tramway Museum (geograph 6548184).jpg",
-  "author": "Alan Murray-Rust",
-  "license": "CC BY-SA 2.0",
-  "licenseUrl": "https://creativecommons.org/licenses/by-sa/2.0",
-  "page": "https://commons.wikimedia.org/wiki/File:The_opening_of_the_Exhibition_Hall,_Tramway_Museum_(geograph_6548184).jpg"
+  "file": "HKU Mid-levels Fung Ping Shan art museum F S Drake Gallery interior.JPG",
+  "author": "Saliteics",
+  "license": "CC BY-SA 3.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+  "page": "https://commons.wikimedia.org/wiki/File:HKU_Mid-levels_Fung_Ping_Shan_art_museum_F_S_Drake_Gallery_interior.JPG"
  },
  "exposicion-20": {
-  "file": "Kanysh Satpayev exhibition hall, Ertis Museum Pavlodar.jpg",
-  "author": "Graphique38",
-  "license": "CC BY 4.0",
-  "licenseUrl": "https://creativecommons.org/licenses/by/4.0",
-  "page": "https://commons.wikimedia.org/wiki/File:Kanysh_Satpayev_exhibition_hall,_Ertis_Museum_Pavlodar.jpg"
+  "file": "Hall of Sculpture, Carnegie Institute, 2025-04-25-3.jpg",
+  "author": "Cbaile19",
+  "license": "CC0",
+  "licenseUrl": "http://creativecommons.org/publicdomain/zero/1.0/deed.en",
+  "page": "https://commons.wikimedia.org/wiki/File:Hall_of_Sculpture,_Carnegie_Institute,_2025-04-25-3.jpg"
  },
  "exposicion-21": {
   "file": "Art Zhyzhal 2014 exhibition Center of Contemporary Art in Minsk.JPG",
@@ -1114,11 +995,11 @@ export const POOL_CREDITS: Readonly<Record<string, { file: string; author: strin
   "page": "https://commons.wikimedia.org/wiki/File:Asado_in_Argentina.JPG"
  },
  "gastronomia-05": {
-  "file": "Pollo a la parrilla of Argentina (19035).jpg",
-  "author": "Horacio Cambeiro",
+  "file": "Empanadas salteñas (al paso).jpg",
+  "author": "Leonardovillada",
   "license": "CC BY-SA 4.0",
   "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
-  "page": "https://commons.wikimedia.org/wiki/File:Pollo_a_la_parrilla_of_Argentina_(19035).jpg"
+  "page": "https://commons.wikimedia.org/wiki/File:Empanadas_salte%C3%B1as_(al_paso).jpg"
  },
  "gastronomia-06": {
   "file": "Chorizo a la parrilla of Argentina.jpg",
@@ -1737,95 +1618,60 @@ export const POOL_CREDITS: Readonly<Record<string, { file: string; author: strin
   "page": "https://commons.wikimedia.org/wiki/File:Interior_of_Gallery_of_19th_and_20th_Century_Art_(Pushkin_museum)_-_029.jpg"
  },
  "ref-escena-03": {
-  "file": "DSC 9128 A lively band rocks the stage - vocalist belts out the lyrics while the bassist grooves confidently under colorful stage lights.jpg",
-  "author": "PattayaPatrol",
-  "license": "CC BY-SA 4.0",
-  "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
-  "page": "https://commons.wikimedia.org/wiki/File:DSC_9128_A_lively_band_rocks_the_stage_-_vocalist_belts_out_the_lyrics_while_the_bassist_grooves_confidently_under_colorful_stage_lights.jpg"
+  "file": "Double bass C extension.jpg",
+  "author": "The original uploader was Bottesini at English Wikipedia.",
+  "license": "CC BY-SA 3.0",
+  "licenseUrl": "http://creativecommons.org/licenses/by-sa/3.0/",
+  "page": "https://commons.wikimedia.org/wiki/File:Double_bass_C_extension.jpg"
  },
  "ref-escena-05": {
-  "file": "Roxana en Vinilo.JPG",
-  "author": "Oserle",
-  "license": "CC0",
-  "licenseUrl": "http://creativecommons.org/publicdomain/zero/1.0/deed.en",
-  "page": "https://commons.wikimedia.org/wiki/File:Roxana_en_Vinilo.JPG"
+  "file": "Bandoneon-curved.jpg",
+  "author": "Autor desconocido",
+  "license": "CC BY-SA 2.5",
+  "licenseUrl": "https://creativecommons.org/licenses/by-sa/2.5",
+  "page": "https://commons.wikimedia.org/wiki/File:Bandoneon-curved.jpg"
  },
  "ref-escena-06": {
-  "file": "DFC 5450 Solo guitarist rocks the stage under blue lights during a high-energy live performance in Pattaya.jpg",
-  "author": "PattayaPatrol",
+  "file": "Musikinstrumenten-Museum Berlin - Bandoneon - 1108037.jpg",
+  "author": "Jürgen Liepe",
   "license": "CC BY-SA 4.0",
   "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
-  "page": "https://commons.wikimedia.org/wiki/File:DFC_5450_Solo_guitarist_rocks_the_stage_under_blue_lights_during_a_high-energy_live_performance_in_Pattaya.jpg"
+  "page": "https://commons.wikimedia.org/wiki/File:Musikinstrumenten-Museum_Berlin_-_Bandoneon_-_1108037.jpg"
  },
  "ref-escena-07": {
-  "file": "San Javier Jazz Festival 2024 -BILLCHARLAPTRIO-AuditorioInvierno 3 julio 05.jpg",
-  "author": "Esaenzdetejada",
-  "license": "CC BY 4.0",
-  "licenseUrl": "https://creativecommons.org/licenses/by/4.0",
-  "page": "https://commons.wikimedia.org/wiki/File:San_Javier_Jazz_Festival_2024_-BILLCHARLAPTRIO-AuditorioInvierno_3_julio_05.jpg"
+  "file": "A Saxophone.jpg",
+  "author": "Sally V",
+  "license": "CC BY-SA 4.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+  "page": "https://commons.wikimedia.org/wiki/File:A_Saxophone.jpg"
  },
  "ref-escena-08": {
-  "file": "San Javier Jazz Festival 2024 -BILLCHARLAPTRIO-AuditorioInvierno 3 julio 03.jpg",
-  "author": "Esaenzdetejada",
-  "license": "CC BY 4.0",
-  "licenseUrl": "https://creativecommons.org/licenses/by/4.0",
-  "page": "https://commons.wikimedia.org/wiki/File:San_Javier_Jazz_Festival_2024_-BILLCHARLAPTRIO-AuditorioInvierno_3_julio_03.jpg"
- },
- "ref-escena-11": {
-  "file": "JFC Jazz Club SPb PosturbanJazz 2023 22-12 Photo V Mikhaylutsa-3.jpg",
-  "author": "Vladimir Mikhaylutsa",
-  "license": "CC BY 4.0",
-  "licenseUrl": "https://creativecommons.org/licenses/by/4.0",
-  "page": "https://commons.wikimedia.org/wiki/File:JFC_Jazz_Club_SPb_PosturbanJazz_2023_22-12_Photo_V_Mikhaylutsa-3.jpg"
- },
- "ref-escena-12": {
-  "file": "Radio WWOZ studio October 2018 - Smoking Time Jazz Club 1.jpg",
-  "author": "Infrogmation of New Orleans",
+  "file": "Contrabass, cellos, Deutsches Museum.jpg",
+  "author": "Andrew Plumb from Ottawa, Ontario, Canada",
   "license": "CC BY-SA 2.0",
   "licenseUrl": "https://creativecommons.org/licenses/by-sa/2.0",
-  "page": "https://commons.wikimedia.org/wiki/File:Radio_WWOZ_studio_October_2018_-_Smoking_Time_Jazz_Club_1.jpg"
+  "page": "https://commons.wikimedia.org/wiki/File:Contrabass,_cellos,_Deutsches_Museum.jpg"
+ },
+ "ref-escena-11": {
+  "file": "Drum set with cymbals and microphones in a music studio.jpg",
+  "author": "Shixart1985",
+  "license": "CC BY 2.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by/2.0",
+  "page": "https://commons.wikimedia.org/wiki/File:Drum_set_with_cymbals_and_microphones_in_a_music_studio.jpg"
+ },
+ "ref-escena-12": {
+  "file": "Electric guitar pedals on stage.jpg",
+  "author": "PiRGoif",
+  "license": "CC BY-SA 4.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+  "page": "https://commons.wikimedia.org/wiki/File:Electric_guitar_pedals_on_stage.jpg"
  },
  "ref-escena-13": {
-  "file": "San Javier Jazz Festival 2024 -BILLCHARLAPTRIO-AuditorioInvierno 3 julio 14.jpg",
-  "author": "Esaenzdetejada",
-  "license": "CC BY 4.0",
-  "licenseUrl": "https://creativecommons.org/licenses/by/4.0",
-  "page": "https://commons.wikimedia.org/wiki/File:San_Javier_Jazz_Festival_2024_-BILLCHARLAPTRIO-AuditorioInvierno_3_julio_14.jpg"
- },
- "ref-escena-15": {
-  "file": "Max-leven-performance-smalls-jazz-club-greenwich-village-nyc-july-2025.jpg",
-  "author": "Overseesaw",
+  "file": "Bandoneon diatoniczny.jpg",
+  "author": "Wiesław Prządka muzyk",
   "license": "CC BY-SA 4.0",
   "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
-  "page": "https://commons.wikimedia.org/wiki/File:Max-leven-performance-smalls-jazz-club-greenwich-village-nyc-july-2025.jpg"
- },
- "ref-escena-16": {
-  "file": "Jarkko Toivonen Jumo Jazz Club 1993.jpg",
-  "author": "Kotivalo",
-  "license": "CC BY-SA 3.0",
-  "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0",
-  "page": "https://commons.wikimedia.org/wiki/File:Jarkko_Toivonen_Jumo_Jazz_Club_1993.jpg"
- },
- "ref-escena-17": {
-  "file": "Jazz Club La Zorra Y El Cuervo.jpg",
-  "author": "Don Azevedo",
-  "license": "CC BY-SA 4.0",
-  "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
-  "page": "https://commons.wikimedia.org/wiki/File:Jazz_Club_La_Zorra_Y_El_Cuervo.jpg"
- },
- "ref-escena-20": {
-  "file": "Tisziji Munoz, Dizzy's Club - Jazz at Lincoln Center, 2011.jpg",
-  "author": "Km2329",
-  "license": "CC BY-SA 4.0",
-  "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
-  "page": "https://commons.wikimedia.org/wiki/File:Tisziji_Munoz,_Dizzy%27s_Club_-_Jazz_at_Lincoln_Center,_2011.jpg"
- },
- "ref-escena-22": {
-  "file": "Metairie Jazz Club Jam Sept 2018 3.jpg",
-  "author": "Infrogmation of New Orleans",
-  "license": "CC BY-SA 4.0",
-  "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
-  "page": "https://commons.wikimedia.org/wiki/File:Metairie_Jazz_Club_Jam_Sept_2018_3.jpg"
+  "page": "https://commons.wikimedia.org/wiki/File:Bandoneon_diatoniczny.jpg"
  },
  "ref-gastronomia-01": {
   "file": "Figaro Coffee shop interior in Salawag, Dasmariñas, Cavite — 19 Mar 2022.jpg",
@@ -1849,11 +1695,11 @@ export const POOL_CREDITS: Readonly<Record<string, { file: string; author: strin
   "page": "https://commons.wikimedia.org/wiki/File:All_Day_Big_Breakfast,_Coffee_Quarter,_Perth_Airport,_2026_(02).jpg"
  },
  "ref-gastronomia-04": {
-  "file": "Interior del Café Tortoni 2025 07.jpg",
-  "author": "ProtoplasmaKid",
+  "file": "Cup of coffee with latte art 2016.jpg",
+  "author": "Abdulrohmatt",
   "license": "CC BY-SA 4.0",
   "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
-  "page": "https://commons.wikimedia.org/wiki/File:Interior_del_Caf%C3%A9_Tortoni_2025_07.jpg"
+  "page": "https://commons.wikimedia.org/wiki/File:Cup_of_coffee_with_latte_art_2016.jpg"
  },
  "ref-gastronomia-05": {
   "file": "The Arctic Fox Center - Cafe.jpg",
@@ -1905,11 +1751,11 @@ export const POOL_CREDITS: Readonly<Record<string, { file: string; author: strin
   "page": "https://commons.wikimedia.org/wiki/File:Bar_Counter_at_TWA_Flight_Center,_1962.jpg"
  },
  "ref-gastronomia-12": {
-  "file": "Cafe Tortoni La mesa que Borges acostumbraba ocupar.jpg",
-  "author": "Ramon Corvera",
-  "license": "CC BY-SA 3.0",
-  "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0",
-  "page": "https://commons.wikimedia.org/wiki/File:Cafe_Tortoni_La_mesa_que_Borges_acostumbraba_ocupar.jpg"
+  "file": "05 Wine glasses upside down in a restaurant in Barcelona, Spain.jpg",
+  "author": "Marek Ślusarczyk (Tupungato) Photo portfolio",
+  "license": "CC BY 3.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by/3.0",
+  "page": "https://commons.wikimedia.org/wiki/File:05_Wine_glasses_upside_down_in_a_restaurant_in_Barcelona,_Spain.jpg"
  },
  "ref-gastronomia-13": {
   "file": "Petit Colón té servido teteras.jpg",
@@ -1938,13 +1784,6 @@ export const POOL_CREDITS: Readonly<Record<string, { file: string; author: strin
   "license": "CC BY-SA 3.0",
   "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0",
   "page": "https://commons.wikimedia.org/wiki/File:Desayuno-MDP-dec2014.jpg"
- },
- "ref-aire-libre-01": {
-  "file": "Parque Tres de Febrero during the 2018 YOG 01.jpg",
-  "author": "BugWarp",
-  "license": "CC BY-SA 4.0",
-  "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
-  "page": "https://commons.wikimedia.org/wiki/File:Parque_Tres_de_Febrero_during_the_2018_YOG_01.jpg"
  },
  "ref-aire-libre-02": {
   "file": "Arboles Plaza San Martím.jpg",
@@ -1988,26 +1827,12 @@ export const POOL_CREDITS: Readonly<Record<string, { file: string; author: strin
   "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0",
   "page": "https://commons.wikimedia.org/wiki/File:Feria_de_artesanos..JPG"
  },
- "ref-aire-libre-08": {
-  "file": "Fiesta de la Destreza y la Canción Gauchesca 17.jpg",
-  "author": "Peces y globos",
+ "ref-aire-libre-10": {
+  "file": "Día soleado en los Bosques de Palermo.jpg",
+  "author": "Hrazdan33",
   "license": "CC BY-SA 4.0",
   "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
-  "page": "https://commons.wikimedia.org/wiki/File:Fiesta_de_la_Destreza_y_la_Canci%C3%B3n_Gauchesca_17.jpg"
- },
- "ref-aire-libre-09": {
-  "file": "Parque Tres de Febrero at the 2018 Summer Youth Olympics 07.jpg",
-  "author": "Marcus Cyron",
-  "license": "CC BY-SA 3.0",
-  "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0",
-  "page": "https://commons.wikimedia.org/wiki/File:Parque_Tres_de_Febrero_at_the_2018_Summer_Youth_Olympics_07.jpg"
- },
- "ref-aire-libre-10": {
-  "file": "Parque Tres de Febrero at the 2018 Summer Youth Olympics 22.jpg",
-  "author": "Marcus Cyron",
-  "license": "CC BY-SA 3.0",
-  "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0",
-  "page": "https://commons.wikimedia.org/wiki/File:Parque_Tres_de_Febrero_at_the_2018_Summer_Youth_Olympics_22.jpg"
+  "page": "https://commons.wikimedia.org/wiki/File:D%C3%ADa_soleado_en_los_Bosques_de_Palermo.jpg"
  },
  "ref-aire-libre-11": {
   "file": "Parque Tres de Febrero.jpg",
@@ -2015,13 +1840,6 @@ export const POOL_CREDITS: Readonly<Record<string, { file: string; author: strin
   "license": "CC BY-SA 2.5",
   "licenseUrl": "https://creativecommons.org/licenses/by-sa/2.5",
   "page": "https://commons.wikimedia.org/wiki/File:Parque_Tres_de_Febrero.jpg"
- },
- "ref-aire-libre-12": {
-  "file": "Parque Tres de Febrero during the 2018 YOG 03.jpg",
-  "author": "BugWarp",
-  "license": "CC BY-SA 4.0",
-  "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
-  "page": "https://commons.wikimedia.org/wiki/File:Parque_Tres_de_Febrero_during_the_2018_YOG_03.jpg"
  },
  "ref-aire-libre-13": {
   "file": "Parque Tres de Febrero during the 2018 YOG 05.jpg",
@@ -2136,11 +1954,11 @@ export const POOL_CREDITS: Readonly<Record<string, { file: string; author: strin
   "page": "https://commons.wikimedia.org/wiki/File:Carcassonne_Miples.jpg"
  },
  "ref-casa-juegos-04": {
-  "file": "Deskohraní 08-10-05 006.jpg",
-  "author": "Matěj Baťha",
-  "license": "CC BY-SA 3.0",
-  "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0",
-  "page": "https://commons.wikimedia.org/wiki/File:Deskohran%C3%AD_08-10-05_006.jpg"
+  "file": "Dixit game 0001.jpg",
+  "author": "yoppy",
+  "license": "CC BY 2.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by/2.0",
+  "page": "https://commons.wikimedia.org/wiki/File:Dixit_game_0001.jpg"
  },
  "ref-casa-juegos-05": {
   "file": "Playing board game - Play 773 1710173686272.jpg",
@@ -2150,11 +1968,11 @@ export const POOL_CREDITS: Readonly<Record<string, { file: string; author: strin
   "page": "https://commons.wikimedia.org/wiki/File:Playing_board_game_-_Play_773_1710173686272.jpg"
  },
  "ref-casa-juegos-07": {
-  "file": "Family playing games inside a camper van on holiday.jpg",
-  "author": "CruiseAmerica",
-  "license": "CC BY-SA 4.0",
-  "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
-  "page": "https://commons.wikimedia.org/wiki/File:Family_playing_games_inside_a_camper_van_on_holiday.jpg"
+  "file": "Scrabble game in progress.jpg",
+  "author": "thebarrowboy",
+  "license": "CC BY 2.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by/2.0",
+  "page": "https://commons.wikimedia.org/wiki/File:Scrabble_game_in_progress.jpg"
  },
  "ref-casa-juegos-08": {
   "file": "Saudi women playing Carrom The traditional Carrom game in the Kingdom of Saudi Arabia was an entertainment haven during the Corona pandemic.jpg",
@@ -2178,53 +1996,11 @@ export const POOL_CREDITS: Readonly<Record<string, { file: string; author: strin
   "page": "https://commons.wikimedia.org/wiki/File:Mage_Knight_Board_Game_In_Progress.jpg"
  },
  "ref-casa-juegos-13": {
-  "file": "Eldrich Horror board game 2017.jpg",
-  "author": "Klapi",
+  "file": "Chess board with pieces.jpg",
+  "author": "Aaaatu",
   "license": "CC BY-SA 4.0",
   "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
-  "page": "https://commons.wikimedia.org/wiki/File:Eldrich_Horror_board_game_2017.jpg"
- },
- "ref-casa-juegos-17": {
-  "file": "People playing board game during session 'Play Wikeys, the board game to discover Wikipedia' at Wikimania 2026, day 3.jpg",
-  "author": "Tohaomg",
-  "license": "CC0",
-  "licenseUrl": "http://creativecommons.org/publicdomain/zero/1.0/deed.en",
-  "page": "https://commons.wikimedia.org/wiki/File:People_playing_board_game_during_session_%27Play_Wikeys,_the_board_game_to_discover_Wikipedia%27_at_Wikimania_2026,_day_3.jpg"
- },
- "ref-casa-juegos-18": {
-  "file": "People starting to play board game during session 'Play Wikeys, the board game to discover Wikipedia' at Wikimania 2026, day 3.jpg",
-  "author": "Tohaomg",
-  "license": "CC0",
-  "licenseUrl": "http://creativecommons.org/publicdomain/zero/1.0/deed.en",
-  "page": "https://commons.wikimedia.org/wiki/File:People_starting_to_play_board_game_during_session_%27Play_Wikeys,_the_board_game_to_discover_Wikipedia%27_at_Wikimania_2026,_day_3.jpg"
- },
- "ref-casa-juegos-19": {
-  "file": "U.S. Navy Capt. plays the board game Battleship with a patient at Children’s Hospital. (30116294906).jpg",
-  "author": "Official U.S. Navy Page from United States of America Sgt. Abbey Perria/1st Mari",
-  "license": "Public domain",
-  "licenseUrl": "",
-  "page": "https://commons.wikimedia.org/wiki/File:U.S._Navy_Capt._plays_the_board_game_Battleship_with_a_patient_at_Children%E2%80%99s_Hospital._(30116294906).jpg"
- },
- "ref-casa-juegos-20": {
-  "file": "Puerto Rico(board game).jpg",
-  "author": "Callie Reed",
-  "license": "CC BY 2.0",
-  "licenseUrl": "https://creativecommons.org/licenses/by/2.0",
-  "page": "https://commons.wikimedia.org/wiki/File:Puerto_Rico(board_game).jpg"
- },
- "ref-casa-juegos-23": {
-  "file": "Girls playing a board game.jpg",
-  "author": "Piotr Drabik from Poland",
-  "license": "CC BY 2.0",
-  "licenseUrl": "https://creativecommons.org/licenses/by/2.0",
-  "page": "https://commons.wikimedia.org/wiki/File:Girls_playing_a_board_game.jpg"
- },
- "ref-casa-juegos-24": {
-  "file": "Xcom the board game at 2015 gdc.jpg",
-  "author": "Official GDC",
-  "license": "CC BY 2.0",
-  "licenseUrl": "https://creativecommons.org/licenses/by/2.0",
-  "page": "https://commons.wikimedia.org/wiki/File:Xcom_the_board_game_at_2015_gdc.jpg"
+  "page": "https://commons.wikimedia.org/wiki/File:Chess_board_with_pieces.jpg"
  },
  "ref-casa-cocina-01": {
   "file": "Family cooking activity with kids preparing homemade fries in a cozy kitchen setting.jpg",
@@ -2234,11 +2010,11 @@ export const POOL_CREDITS: Readonly<Record<string, { file: string; author: strin
   "page": "https://commons.wikimedia.org/wiki/File:Family_cooking_activity_with_kids_preparing_homemade_fries_in_a_cozy_kitchen_setting.jpg"
  },
  "ref-casa-cocina-02": {
-  "file": "Man chopping vegetables in a cozy kitchen cabin surrounded by friends cooking together.jpg",
-  "author": "Shixart1985",
+  "file": "Homemade pizza.jpg",
+  "author": "jeffreyw",
   "license": "CC BY 2.0",
   "licenseUrl": "https://creativecommons.org/licenses/by/2.0",
-  "page": "https://commons.wikimedia.org/wiki/File:Man_chopping_vegetables_in_a_cozy_kitchen_cabin_surrounded_by_friends_cooking_together.jpg"
+  "page": "https://commons.wikimedia.org/wiki/File:Homemade_pizza.jpg"
  },
  "ref-casa-cocina-03": {
   "file": "Pretzel rolls in New Orleans kitchen, 28 Sept 2024.jpg",
@@ -2394,27 +2170,6 @@ export const POOL_CREDITS: Readonly<Record<string, { file: string; author: strin
   "licenseUrl": "http://creativecommons.org/publicdomain/zero/1.0/deed.en",
   "page": "https://commons.wikimedia.org/wiki/File:Crayola_crayons.jpg"
  },
- "ref-casa-crear-12": {
-  "file": "Community Artist Antonio Savarese's pastels (f5d3e6c1-ccff-453c-afb1-3dbeff8592f7).jpg",
-  "author": "Chris Wonderly",
-  "license": "Public domain",
-  "licenseUrl": "",
-  "page": "https://commons.wikimedia.org/wiki/File:Community_Artist_Antonio_Savarese%27s_pastels_(f5d3e6c1-ccff-453c-afb1-3dbeff8592f7).jpg"
- },
- "ref-casa-crear-13": {
-  "file": "A child chalk writing on wall of house.jpg",
-  "author": "Bobjgalindo",
-  "license": "CC BY 4.0",
-  "licenseUrl": "https://creativecommons.org/licenses/by/4.0",
-  "page": "https://commons.wikimedia.org/wiki/File:A_child_chalk_writing_on_wall_of_house.jpg"
- },
- "ref-casa-crear-14": {
-  "file": "A child chalk scribbling on gate of house.jpg",
-  "author": "Bobjgalindo",
-  "license": "CC BY 4.0",
-  "licenseUrl": "https://creativecommons.org/licenses/by/4.0",
-  "page": "https://commons.wikimedia.org/wiki/File:A_child_chalk_scribbling_on_gate_of_house.jpg"
- },
  "ref-casa-crear-17": {
   "file": "Haltern am See, Lavesum, Künstlerhof, Pastellkreide -- 2021 -- 5719.jpg",
   "author": "Dietmar Rabich",
@@ -2554,5 +2309,201 @@ export const POOL_CREDITS: Readonly<Record<string, { file: string; author: strin
   "license": "CC BY-SA 3.0",
   "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0",
   "page": "https://commons.wikimedia.org/wiki/File:Bas%C3%ADlica_Nuestra_Se%C3%B1ora_del_Pilar_(Buenos_Aires).jpg"
+ },
+ "teatro-03": {
+  "file": "Empty set of the Ride Musical.jpg",
+  "author": "Alex Chan",
+  "license": "CC BY 2.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by/2.0",
+  "page": "https://commons.wikimedia.org/wiki/File:Empty_set_of_the_Ride_Musical.jpg"
+ },
+ "teatro-04": {
+  "file": "Probebühne.JPG",
+  "author": "Silent siren7",
+  "license": "Public domain",
+  "licenseUrl": "",
+  "page": "https://commons.wikimedia.org/wiki/File:Probeb%C3%BChne.JPG"
+ },
+ "teatro-06": {
+  "file": "Theatre auditorium. 2025 01.jpg",
+  "author": "Gerarus",
+  "license": "CC BY 4.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by/4.0",
+  "page": "https://commons.wikimedia.org/wiki/File:Theatre_auditorium._2025_01.jpg"
+ },
+ "teatro-07": {
+  "file": "Katowice Silesian Theatre auditorium 2022.jpg",
+  "author": "Adrian Tync",
+  "license": "CC BY-SA 4.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+  "page": "https://commons.wikimedia.org/wiki/File:Katowice_Silesian_Theatre_auditorium_2022.jpg"
+ },
+ "teatro-08": {
+  "file": "Vista hacia el escenario desde butacas.jpg",
+  "author": "Susu Phisi",
+  "license": "CC BY-SA 4.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+  "page": "https://commons.wikimedia.org/wiki/File:Vista_hacia_el_escenario_desde_butacas.jpg"
+ },
+ "fiesta-06": {
+  "file": "Pioneer SVM-1000 DVJ mixer (rear).jpg",
+  "author": "Jaymis Loveday",
+  "license": "CC BY 2.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by/2.0",
+  "page": "https://commons.wikimedia.org/wiki/File:Pioneer_SVM-1000_DVJ_mixer_(rear).jpg"
+ },
+ "fiesta-07": {
+  "file": "Party Tent.JPG",
+  "author": "Don Williams",
+  "license": "CC BY 3.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by/3.0",
+  "page": "https://commons.wikimedia.org/wiki/File:Party_Tent.JPG"
+ },
+ "fiesta-08": {
+  "file": "Ministry of Sound Nightclub London Dance Floor 1.jpg",
+  "author": "uclu photosoc",
+  "license": "CC BY-SA 2.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by-sa/2.0",
+  "page": "https://commons.wikimedia.org/wiki/File:Ministry_of_Sound_Nightclub_London_Dance_Floor_1.jpg"
+ },
+ "fiesta-09": {
+  "file": "Energy in the air as I stepped into Celebrities after gay pride parade in Vancouver, BC (14851552581).jpg",
+  "author": "Robert Ashworth from Bellingham, WA., USA",
+  "license": "CC BY 2.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by/2.0",
+  "page": "https://commons.wikimedia.org/wiki/File:Energy_in_the_air_as_I_stepped_into_Celebrities_after_gay_pride_parade_in_Vancouver,_BC_(14851552581).jpg"
+ },
+ "fiesta-10": {
+  "file": "Disco ball in the \"Import Export\", Munich.jpg",
+  "author": "Kritzolina",
+  "license": "CC BY-SA 4.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+  "page": "https://commons.wikimedia.org/wiki/File:Disco_ball_in_the_%22Import_Export%22,_Munich.jpg"
+ },
+ "fiesta-12": {
+  "file": "DSC 5968 Moonlit beach party silhouetted revelers gather beneath palm trees and string lights beside a moored ship.jpg",
+  "author": "PattayaPatrol",
+  "license": "CC BY-SA 4.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+  "page": "https://commons.wikimedia.org/wiki/File:DSC_5968_Moonlit_beach_party_silhouetted_revelers_gather_beneath_palm_trees_and_string_lights_beside_a_moored_ship.jpg"
+ },
+ "infantil-03": {
+  "file": "Stage at Melchior Marionettes - Stierch.jpg",
+  "author": "Sarah Stierch",
+  "license": "CC BY 4.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by/4.0",
+  "page": "https://commons.wikimedia.org/wiki/File:Stage_at_Melchior_Marionettes_-_Stierch.jpg"
+ },
+ "infantil-04": {
+  "file": "Puppets ready for a show.jpg",
+  "author": "Fotokannan",
+  "license": "CC BY 4.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by/4.0",
+  "page": "https://commons.wikimedia.org/wiki/File:Puppets_ready_for_a_show.jpg"
+ },
+ "infantil-06": {
+  "file": "Traditional puppet dance show.jpg",
+  "author": "Ishan Mittal",
+  "license": "CC BY-SA 4.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+  "page": "https://commons.wikimedia.org/wiki/File:Traditional_puppet_dance_show.jpg"
+ },
+ "ref-escena-01": {
+  "file": "Berlin- Grand piano at the main hall stage in the Konzerthaus - 4189.jpg",
+  "author": "Jorge Royan",
+  "license": "CC BY-SA 3.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+  "page": "https://commons.wikimedia.org/wiki/File:Berlin-_Grand_piano_at_the_main_hall_stage_in_the_Konzerthaus_-_4189.jpg"
+ },
+ "ref-escena-02": {
+  "file": "Young Chang grand pianos on the stage (2016-08-27 11.22.27 pxhere 1380087).jpg",
+  "author": "Autor desconocido",
+  "license": "CC0",
+  "licenseUrl": "http://creativecommons.org/publicdomain/zero/1.0/deed.en",
+  "page": "https://commons.wikimedia.org/wiki/File:Young_Chang_grand_pianos_on_the_stage_(2016-08-27_11.22.27_pxhere_1380087).jpg"
+ },
+ "ref-escena-04": {
+  "file": "Keyboards - Rhodes piano, Leslie speaker with microphone, Hammond C3, Grand piano with microphones - Studio A, In Your Ear Studios.jpg",
+  "author": "Will Fisher from Richmond, VA, United States",
+  "license": "CC BY-SA 2.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by-sa/2.0",
+  "page": "https://commons.wikimedia.org/wiki/File:Keyboards_-_Rhodes_piano,_Leslie_speaker_with_microphone,_Hammond_C3,_Grand_piano_with_microphones_-_Studio_A,_In_Your_Ear_Studios.jpg"
+ },
+ "ref-escena-09": {
+  "file": "Stage Piano 2 (11678967343).jpg",
+  "author": "daryl_mitchell from Saskatoon, Saskatchewan, Canada",
+  "license": "CC BY-SA 2.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by-sa/2.0",
+  "page": "https://commons.wikimedia.org/wiki/File:Stage_Piano_2_(11678967343).jpg"
+ },
+ "ref-escena-10": {
+  "file": "Drum set in a music studio with wooden walls.jpg",
+  "author": "Shixart1985",
+  "license": "CC BY 2.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by/2.0",
+  "page": "https://commons.wikimedia.org/wiki/File:Drum_set_in_a_music_studio_with_wooden_walls.jpg"
+ },
+ "ref-casa-juegos-02": {
+  "file": "Würfel, gemischt -- 2021 -- 5577.jpg",
+  "author": "Dietmar Rabich",
+  "license": "CC BY-SA 4.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+  "page": "https://commons.wikimedia.org/wiki/File:W%C3%BCrfel,_gemischt_--_2021_--_5577.jpg"
+ },
+ "ref-casa-juegos-06": {
+  "file": "Red jigsaw puzzle pieces 2.jpg",
+  "author": "Profpcde",
+  "license": "CC0",
+  "licenseUrl": "http://creativecommons.org/publicdomain/zero/1.0/deed.en",
+  "page": "https://commons.wikimedia.org/wiki/File:Red_jigsaw_puzzle_pieces_2.jpg"
+ },
+ "ref-casa-juegos-09": {
+  "file": "Spanish deck Fournier.jpg",
+  "author": "Cantabrucu",
+  "license": "CC0",
+  "licenseUrl": "http://creativecommons.org/publicdomain/zero/1.0/deed.en",
+  "page": "https://commons.wikimedia.org/wiki/File:Spanish_deck_Fournier.jpg"
+ },
+ "ref-casa-juegos-12": {
+  "file": "Chess game Staunton No. 6 perfil view 8.jpg",
+  "author": "Wilfredo Rodríguez (Wilfredor)",
+  "license": "CC0",
+  "licenseUrl": "http://creativecommons.org/publicdomain/zero/1.0/deed.en",
+  "page": "https://commons.wikimedia.org/wiki/File:Chess_game_Staunton_No._6_perfil_view_8.jpg"
+ },
+ "ref-casa-juegos-14": {
+  "file": "Domino -- 2021 -- 6766.jpg",
+  "author": "Dietmar Rabich",
+  "license": "CC BY-SA 4.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+  "page": "https://commons.wikimedia.org/wiki/File:Domino_--_2021_--_6766.jpg"
+ },
+ "ref-casa-crear-07": {
+  "file": "Watercolour Paints in Goderich.jpg",
+  "author": "Gogerr",
+  "license": "CC BY-SA 4.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+  "page": "https://commons.wikimedia.org/wiki/File:Watercolour_Paints_in_Goderich.jpg"
+ },
+ "ref-casa-crear-08": {
+  "file": "Closeup of watercolor paints with baby hands.jpg",
+  "author": "Shixart1985",
+  "license": "CC BY 2.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by/2.0",
+  "page": "https://commons.wikimedia.org/wiki/File:Closeup_of_watercolor_paints_with_baby_hands.jpg"
+ },
+ "teatro-19": {
+  "file": "HK 香港理工大學 PolyU 紅磡 Hung Hom campus October 2018 IX2 賽馬會綜藝館 Jockey Club Auditorium theatre interior stairs.jpg",
+  "author": "Freooudzao",
+  "license": "CC BY-SA 4.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+  "page": "https://commons.wikimedia.org/wiki/File:HK_%E9%A6%99%E6%B8%AF%E7%90%86%E5%B7%A5%E5%A4%A7%E5%AD%B8_PolyU_%E7%B4%85%E7%A3%A1_Hung_Hom_campus_October_2018_IX2_%E8%B3%BD%E9%A6%AC%E6%9C%83%E7%B6%9C%E8%97%9D%E9%A4%A8_Jockey_Club_Auditorium_theatre_interior_stairs.jpg"
+ },
+ "ref-casa-crear-10": {
+  "file": "Stenciled using soil watercolor paints creating from Wyoming soils (53070965464).jpg",
+  "author": "YellowstoneNPS",
+  "license": "Public domain",
+  "licenseUrl": "",
+  "page": "https://commons.wikimedia.org/wiki/File:Stenciled_using_soil_watercolor_paints_creating_from_Wyoming_soils_(53070965464).jpg"
  }
 };

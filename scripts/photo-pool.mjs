@@ -5,6 +5,10 @@
 //      node scripts/photo-pool.mjs --solo=ref- --sheet → solo los bancos que empiezan con "ref-" (y sus hojas)
 // Para sacar una foto mala: borrá public/fotos/pool/<archivo>.webp, sumá su nombre de Commons a `exclude` del banco
 // y corré de nuevo (repone otra). Genera src/photos/poolIndex.ts (liviano) y src/photos/poolCredits.ts (créditos).
+// Sin personas reconocibles (dueño, 09/12/2026): en los bancos ilustrativos no entra ninguna foto cuyo nombre, título,
+// descripción, categorías o "representa a" de Commons nombren a una persona o a un grupo (lib/personas-commons.mjs),
+// salvo las revisadas a mano en FOTOS_REVISADAS (src/photos/personas.ts). Las caras sin nombre se miran en la hoja.
+import { personasSinRevisar } from './lib/personas-commons.mjs';
 import { safeDownload } from './lib/media-safety.mjs';
 import fs from 'node:fs';
 import sharp from 'sharp';
@@ -13,11 +17,13 @@ const UA = { 'user-agent': 'CheHagamosBot/1.0 (https://www.chehagamos.com)' };
 const CFG = JSON.parse(fs.readFileSync('scripts/photo-pool.json', 'utf8'));
 const OUT = 'public/fotos/pool';
 fs.mkdirSync(OUT, { recursive: true });
-const BAD = /logo|map|mapa|plano|diagram|poster|cartel|afiche|document|signature|firma|retrato|portrait|cropped|\bsign\b|letrero|flag|bandera|stamp|coin|moneda|text|screenshot|captura|book|libro|newspaper|diario|\d{4}\s*-\s*\d{4}/i;
+const BAD = /logo|map|mapa|plano|diagram|poster|cartel|afiche|document|signature|firma|retrato|portrait|cropped|\bsign\b|letrero|flag|bandera|stamp|coin|moneda|text|screenshot|captura|book|libro|newspaper|diario|unsplash|\d{4}\s*-\s*\d{4}/i;
+// En los bancos ilustrativos tampoco: títulos que anuncian gente, pinturas y grabados, ni fotos de archivo (antes de 1970).
+const NO_ILUSTRATIVA = /\b(man|men|woman|women|boy|boys|girl|girls|child|children|kids?|family|couple|female|male|performer|performers|audience|speech|talking|painting|pintura|engraving|grabado|etching|lithograph|design for|airshow|aircraft|airplane|aeroplane)\b|\b(1[5-8]\d\d|19[0-6]\d)\b|Bestanddeelnr|StateLibQld|SLNSW|Wellcome/i;
 
-// Archivos de Commons que ya usa el sitio (lugares y otras fotos): no se repiten.
+// Archivos de Commons que ya usa el sitio (lugares, su galería, escapadas y otras fotos): no se repiten.
 const used = new Set();
-for (const f of ['src/places/photos.ts', 'src/photos/credits.ts']) {
+for (const f of ['src/places/photos.ts', 'src/places/gallery.ts', 'src/escapadas/photos.ts', 'src/photos/credits.ts']) {
   if (fs.existsSync(f)) for (const m of fs.readFileSync(f, 'utf8').matchAll(/"file":"([^"]+)"/g)) used.add(m[1]);
 }
 const credits = fs.existsSync('scripts/.pool-credits.json') ? JSON.parse(fs.readFileSync('scripts/.pool-credits.json', 'utf8')) : {};
@@ -33,6 +39,12 @@ const clean = (s) =>
     .replace(/^No machine-readable author provided\. (.+?) assumed.*$/i, '$1')
     .replace(/ \d{2}:\d{2}, .*\(UTC\)$/, '')
     .slice(0, 80) || 'Autor desconocido';
+/**
+ * Serie de fotos casi iguales ("Concierto 01.jpg", "Concierto 02 (bw).jpg", "Teatro Akropolis, platea/palco"): de cada
+ * serie entra una sola por banco. Se compara el nombre sin números ni signos y también sus dos primeras palabras.
+ */
+const serie = (f) => f.toLowerCase().replace(/\.[a-z]+$/, '').replace(/[\d()[\]_.,;:'"’–—-]+/g, ' ').replace(/\s+/g, ' ').trim();
+const series2 = (f) => [serie(f), serie(f).split(' ').slice(0, 2).join(' ')];
 
 async function candidates(query) {
   const r = await api({ action: 'query', generator: 'search', gsrnamespace: '6', gsrlimit: '50', gsrsearch: `${query} filetype:bitmap`, prop: 'imageinfo', iiprop: 'url|extmetadata|size', iiurlwidth: '1280' });
@@ -40,7 +52,7 @@ async function candidates(query) {
     .sort((a, b) => a.index - b.index)
     .map((p) => ({ file: p.title.replace(/^File:/, ''), info: p.imageinfo?.[0] }))
     .filter(({ file, info }) => {
-      if (!info || !/\.(jpe?g)$/i.test(file) || BAD.test(file) || used.has(file)) return false;
+      if (!info || !/\.(jpe?g)$/i.test(file) || BAD.test(file)) return false;
       const lic = info.extmetadata?.LicenseShortName?.value ?? '';
       if (!/^(CC0|CC BY|Public domain)/i.test(lic) || /NC|ND/.test(lic)) return false;
       const ratio = info.width / info.height;
@@ -51,29 +63,48 @@ async function candidates(query) {
 const SOLO = process.argv.find((a) => a.startsWith('--solo='))?.slice(7);
 for (const [pool, cfg] of Object.entries(CFG.pools)) {
   if (SOLO && !pool.startsWith(SOLO)) continue;
-  const have = Object.keys(credits).filter((k) => k.startsWith(`${pool}-`) && fs.existsSync(`${OUT}/${k}.webp`)).length;
-  let n = have;
+  const enDisco = Object.keys(credits).filter((k) => k.startsWith(`${pool}-`) && fs.existsSync(`${OUT}/${k}.webp`));
+  let n = enDisco.length;
   const exclude = new Set(cfg.exclude ?? []);
-  outer: for (const q of cfg.queries) {
+  // Variedad: hasta `maxPorConsulta` fotos nuevas por búsqueda (si el banco lo pide) y una sola por serie.
+  // Lo descartado a mano también marca su serie: no vuelve una prima de una foto que ya se sacó.
+  const series = new Set([...enDisco.map((k) => credits[k].file), ...exclude].flatMap(series2));
+  const libre = (file) =>
+    !exclude.has(file) && !used.has(file) && !series2(file).some((x) => series.has(x)) && !(cfg.illustrative && NO_ILUSTRATIVA.test(file));
+  const lleno = (tomadas) => n >= cfg.count || (cfg.maxPorConsulta && tomadas >= cfg.maxPorConsulta);
+  for (const q of cfg.queries) {
     if (n >= cfg.count) break;
-    for (const { file, info } of await candidates(q)) {
-      if (n >= cfg.count) break outer;
-      if (exclude.has(file) || used.has(file)) continue;
-      let id;
-      for (let i = 1; ; i++) {
-        id = `${pool}-${String(i).padStart(2, '0')}`;
-        if (!fs.existsSync(`${OUT}/${id}.webp`)) break;
+    let tomadas = 0;
+    const lista = (await candidates(q)).filter(({ file }) => libre(file));
+    // De a tandas chicas: a Commons y Wikidata solo se les pregunta por las fotos que pueden llegar a entrar.
+    for (let i = 0; i < lista.length && !lleno(tomadas); i += 8) {
+      const tanda = lista.slice(i, i + 8).filter(({ file }) => libre(file));
+      const conPersonas = cfg.illustrative && tanda.length ? await personasSinRevisar(tanda.map((c) => c.file)) : new Map();
+      for (const { file, info } of tanda) {
+        if (lleno(tomadas)) break;
+        if (!libre(file)) continue;
+        if (conPersonas.has(file)) {
+          console.log(`  fuera por persona: ${file} (${conPersonas.get(file)[0]})`);
+          continue;
+        }
+        let id;
+        for (let k = 1; ; k++) {
+          id = `${pool}-${String(k).padStart(2, '0')}`;
+          if (!fs.existsSync(`${OUT}/${id}.webp`)) break;
+        }
+        try {
+          const buf = (await safeDownload(info.thumburl ?? info.url, { headers: UA })).buf;
+          await sharp(buf).rotate().resize(640, 400, { fit: 'cover', position: 'attention' }).webp({ quality: 62 }).toFile(`${OUT}/${id}.webp`);
+        } catch {
+          continue;
+        }
+        const md = info.extmetadata ?? {};
+        credits[id] = { file, author: clean(md.Artist?.value), license: md.LicenseShortName?.value ?? '', licenseUrl: md.LicenseUrl?.value ?? '', page: info.descriptionurl };
+        used.add(file);
+        for (const x of series2(file)) series.add(x);
+        tomadas++;
+        n++;
       }
-      try {
-        const buf = (await safeDownload(info.thumburl ?? info.url, { headers: UA })).buf;
-        await sharp(buf).rotate().resize(640, 400, { fit: 'cover', position: 'attention' }).webp({ quality: 62 }).toFile(`${OUT}/${id}.webp`);
-      } catch {
-        continue;
-      }
-      const md = info.extmetadata ?? {};
-      credits[id] = { file, author: clean(md.Artist?.value), license: md.LicenseShortName?.value ?? '', licenseUrl: md.LicenseUrl?.value ?? '', page: info.descriptionurl };
-      used.add(file);
-      n++;
     }
   }
   console.log(`${pool}: ${n}/${cfg.count}`);

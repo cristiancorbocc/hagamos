@@ -114,3 +114,64 @@ describe('puente web → redes (web-to-social-sync)', () => {
     expect(md).not.toMatch(/\$\s?\d/);
   });
 });
+
+describe('personas en las fotos de Commons para los robots de fotos (dueño, 09/12/2026; CON-01)', () => {
+  // Commons y Wikidata simulados: ninguna llamada sale a la red.
+  const claim = (id: string) => [{ mainsnak: { datavalue: { value: { id } } } }];
+  const fotos: Record<string, { pageid: number; desc?: string; cats?: string }> = {
+    'Escenario vacío.jpg': { pageid: 1, cats: 'Banda X en vivo' },
+    'Butacas.jpg': { pageid: 2 },
+    'Bandoneon.jpg': { pageid: 3, desc: 'A bandoneon on a wooden table', cats: 'Bandoneons' },
+    'Stage lights.jpg': { pageid: 4, desc: 'Pitbull performing in Miami' },
+    'Feria.jpg': { pageid: 5, cats: 'Personality rights warning' },
+    '20251013 Cosmic bowling.jpg': { pageid: 6, cats: 'Banda X en vivo' },
+  };
+  const wikidata: Record<string, unknown> = {
+    Q1: { claims: { P31: claim('Q5') }, labels: { es: { value: 'Una cantante' } } },
+    Q2: { claims: { P31: claim('Q4167836'), P301: claim('Q3') }, labels: { es: { value: 'Categoría: Banda X' } } },
+    Q3: { claims: { P31: claim('Q215380') }, labels: { es: { value: 'Banda X' } } },
+  };
+  const responder = (url: URL) => {
+    const p = url.searchParams;
+    const titulos = (p.get('titles') ?? '').split('|');
+    if (url.hostname === 'commons.wikimedia.org' && p.get('prop') === 'imageinfo') {
+      const pages = titulos.map((t) => {
+        const f = fotos[t.replace(/^File:/, '')]!;
+        return { title: t, pageid: f.pageid, imageinfo: [{ extmetadata: { ImageDescription: { value: f.desc ?? '' }, Categories: { value: f.cats ?? '' } } }] };
+      });
+      return { query: { pages } };
+    }
+    if (url.hostname === 'commons.wikimedia.org' && p.get('action') === 'wbgetentities') return { entities: { M2: { statements: { P180: claim('Q1') } } } };
+    if (url.hostname === 'commons.wikimedia.org' && p.get('prop') === 'pageprops') {
+      return { query: { pages: titulos.map((t) => ({ title: t, ...(t === 'Category:Banda X en vivo' ? { pageprops: { wikibase_item: 'Q2' } } : {}) })) } };
+    }
+    if (url.hostname === 'www.wikidata.org') return { entities: Object.fromEntries((p.get('ids') ?? '').split('|').map((id) => [id, wikidata[id]])) };
+    throw new Error(`URL inesperada: ${url.href}`);
+  };
+  const llamadas: string[] = [];
+  const fetchImpl = async (u: string, init: { headers: Record<string, string> }) => {
+    const url = new URL(u);
+    llamadas.push(`${url.hostname} | ${init.headers['user-agent']}`);
+    return { ok: true, status: 200, json: async () => responder(url) };
+  };
+
+  it('marca fotos con un grupo en la categoría, una persona en "representa a", un nombre o el aviso de derechos de imagen', async () => {
+    // @ts-expect-error módulo JS de scripts sin tipos
+    const { personasEnCommons } = await import('../../scripts/lib/personas-commons.mjs');
+    const r: Map<string, string[]> = await personasEnCommons(Object.keys(fotos), { fetchImpl });
+    expect(r.get('Escenario vacío.jpg')).toEqual(['categoría «Banda X en vivo», grupo: Banda X']);
+    expect(r.get('Butacas.jpg')).toEqual(['representa a persona: Una cantante']);
+    expect(r.get('Bandoneon.jpg')).toEqual([]);
+    expect(r.get('Stage lights.jpg')).toEqual(expect.arrayContaining(['descripción: palabra «performing»', 'descripción: nombre conocido «pitbull»']));
+    expect(r.get('Feria.jpg')).toEqual(['Commons avisa derechos de imagen de personas']);
+    // Solo dos APIs fijas, con el nombre genérico del robot.
+    expect(new Set(llamadas)).toEqual(new Set(['commons.wikimedia.org | CheHagamosBot/1.0 (https://www.chehagamos.com)', 'www.wikidata.org | CheHagamosBot/1.0 (https://www.chehagamos.com)']));
+  });
+
+  it('una foto revisada a mano (FOTOS_REVISADAS) no frena al robot aunque tenga señales', async () => {
+    // @ts-expect-error módulo JS de scripts sin tipos
+    const { personasSinRevisar } = await import('../../scripts/lib/personas-commons.mjs');
+    const r: Map<string, string[]> = await personasSinRevisar(Object.keys(fotos), { fetchImpl });
+    expect([...r.keys()].sort()).toEqual(['Butacas.jpg', 'Escenario vacío.jpg', 'Feria.jpg', 'Stage lights.jpg']);
+  });
+});

@@ -6,13 +6,20 @@
 //     node scripts/place-photos.mjs scripts/place-photos.json --galeria  → public/lugares/galeria/<id>-<n>.webp y src/places/gallery.ts
 //   Si un lugar no tiene extras suficientes, la ficha completa con fotos de referencia de su categoría ("Foto ilustrativa").
 // "position" (opcional) fija el encuadre del recorte (por ejemplo "bottom"). Cada foto se recorta a 16:10 y se achica a 640×400 en WebP (~30 kB). El crédito (autor, licencia, link) es obligatorio.
+//   Solo algunos lugares, sin volver a bajar el resto: node scripts/place-photos.mjs scripts/place-photos.json --solo=stand-up-club,crobar
+//   (baja esos y los cambia en src/places/photos.ts; los demás quedan como están).
+// Fotos ilustrativas (`photoIllustrative` en places.ts) sin personas reconocibles (dueño, 09/12/2026): si el nombre,
+// la descripción, las categorías o "representa a" de Commons nombran a una persona o a un grupo, no se baja y el
+// script termina con error, salvo que la foto esté revisada a mano en FOTOS_REVISADAS (src/photos/personas.ts).
+import { personasSinRevisar } from './lib/personas-commons.mjs';
 import { safeDownload } from './lib/media-safety.mjs';
 import fs from 'node:fs';
 import sharp from 'sharp';
 
 const UA = { 'user-agent': 'CheHagamosBot/1.0 (https://www.chehagamos.com)' };
 const GALERIA = process.argv.includes('--galeria');
-const args = process.argv.slice(2).filter((a) => a !== '--galeria');
+const SOLO = process.argv.find((a) => a.startsWith('--solo='))?.slice(7).split(',').filter(Boolean);
+const args = process.argv.slice(2).filter((a) => a !== '--galeria' && !a.startsWith('--solo='));
 const list = JSON.parse(fs.readFileSync(args[0], 'utf8'));
 const OUT = args[1] ?? 'public/lugares';
 const TS = args[2] ?? 'src/places/photos.ts';
@@ -77,12 +84,31 @@ ${gal.map(([id, fotos]) => `  ${JSON.stringify(id)}: [${fotos.map((f) => JSON.st
   process.exit(0);
 }
 
-const out = [];
-for (const c of list) {
-  if (!c.file) continue;
+// Lugares con foto ilustrativa (no del lugar): esas fotos pasan por el control de personas.
+const ILUSTRATIVAS = new Set([...fs.readFileSync('src/places/places.ts', 'utf8').matchAll(/id: '([^']+)'[^\n]*photoIllustrative: true/g)].map((m) => m[1]));
+const elegidos = list.filter((c) => c.file && (!SOLO || SOLO.includes(c.id)));
+const conPersonas = await personasSinRevisar(elegidos.filter((c) => ILUSTRATIVAS.has(c.id)).map((c) => c.file));
+
+// Con --solo, los lugares que no se bajan conservan su crédito de antes.
+const antes = new Map();
+if (SOLO && fs.existsSync(TS)) for (const m of fs.readFileSync(TS, 'utf8').matchAll(/^ {2}"([^"]+)": (\{.*\}),$/gm)) antes.set(m[1], JSON.parse(m[2]));
+const nuevos = new Map();
+for (const c of elegidos) {
+  const motivos = ILUSTRATIVAS.has(c.id) ? conPersonas.get(c.file) : undefined;
+  if (motivos) {
+    console.log(`PERSONA en la foto ilustrativa de ${c.id} (${c.file}): ${motivos.join(' · ')}. Elegí otra o revisala a mano (FOTOS_REVISADAS).`);
+    process.exitCode = 1;
+    continue;
+  }
   const credit = await bajar(c.id, c.file, `${OUT}/${c.id}.webp`, c.position);
-  if (credit) out.push({ id: c.id, ...credit });
+  if (credit) nuevos.set(c.id, credit);
 }
+// Con --solo se respeta el orden que ya tenía el archivo (los lugares nuevos van al final).
+const ids = list.filter((c) => c.file).map((c) => c.id);
+const orden = SOLO ? [...antes.keys(), ...ids.filter((id) => !antes.has(id))] : ids;
+const out = orden
+  .map((id) => (nuevos.has(id) ? { id, ...nuevos.get(id) } : antes.has(id) && !SOLO?.includes(id) ? { id, ...antes.get(id) } : null))
+  .filter(Boolean);
 const ts = `// Generado por scripts/place-photos.mjs: fotos de Wikimedia Commons con su crédito. No editar a mano.
 export interface PlacePhoto {
   /** Archivo en Wikimedia Commons. */

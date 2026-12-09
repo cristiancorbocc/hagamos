@@ -1,9 +1,12 @@
-import { existsSync } from 'node:fs';
+import { existsSync, readFileSync } from 'node:fs';
 import { describe, expect, it } from 'vitest';
 import { AGENDA_EVENTS } from '../events/agenda';
 import { PLACES, placePhotoSrc } from '../places/places';
+import { PLACE_PHOTOS } from '../places/photos';
 import { ESCAPADAS } from '../escapadas/escapadas';
 import { allocateEventPhotos } from './eventPhoto';
+import { FOTOS_REVISADAS, personaSinRevisar, senalesDePersona } from './personas';
+import { POOL_CREDITS } from './poolCredits';
 import { POOL_INDEX, REAL_POOLS } from './poolIndex';
 import { CATEGORY_POOL, FAMILY_POOLS, candidatos, crearAsignador, familiaDe } from './referencia';
 
@@ -77,5 +80,78 @@ describe('fotos de referencia por categoría (dueño, 06/12/2026)', () => {
     const b = crearAsignador();
     const esc = ESCAPADAS.map((e) => b.tomar(e.slug, 'Escapada')?.src);
     expect(esc.filter((s) => !s)).toEqual([]);
+  });
+});
+
+describe('fotos de referencia sin personas reconocibles (dueño, 09/12/2026; CON-01)', () => {
+  // Los bancos "illustrative" de scripts/photo-pool.json (los mismos que revisa el robot) y los lugares con foto
+  // ilustrativa: todas las fotos que el sitio muestra con el rótulo "Foto ilustrativa".
+  const cfg = JSON.parse(readFileSync('scripts/photo-pool.json', 'utf8')) as { pools: Record<string, { illustrative?: boolean }> };
+  const ilustrativos = Object.entries(cfg.pools)
+    .filter(([, p]) => p.illustrative)
+    .map(([k]) => k);
+  const deReferencia: [string, string][] = [
+    ...ilustrativos.flatMap((pool) =>
+      (POOL_INDEX[pool] ?? []).flatMap((n): [string, string][] => {
+        const c = POOL_CREDITS[`${pool}-${n}`];
+        return c ? [[`${pool}-${n}`, c.file]] : [];
+      }),
+    ),
+    ...PLACES.flatMap((p): [string, string][] => {
+      const c = p.photoIllustrative ? PLACE_PHOTOS[p.id] : undefined;
+      return c ? [[`lugar ${p.id}`, c.file]] : [];
+    }),
+  ];
+
+  it('cada banco de referencia está marcado como ilustrativo, así el robot le aplica el control de personas', () => {
+    for (const pool of new Set([...Object.values(FAMILY_POOLS).flat(), ...Object.values(CATEGORY_POOL)])) {
+      expect(cfg.pools[pool]?.illustrative, pool).toBe(true);
+    }
+    expect(deReferencia.length).toBeGreaterThan(400);
+  });
+
+  it('ninguna foto de referencia nombra a una persona, salvo las revisadas a mano con su motivo', () => {
+    const conSenales = deReferencia.map(([id, file]) => ({ id, file, senales: personaSinRevisar(file) })).filter((x) => x.senales.length);
+    expect(conSenales).toEqual([]);
+  });
+
+  it('cada foto revisada sigue en el sitio como referencia y tiene su motivo', () => {
+    const usadas = new Set(deReferencia.map(([, file]) => file));
+    for (const [file, motivo] of Object.entries(FOTOS_REVISADAS)) {
+      expect(usadas.has(file), file).toBe(true);
+      expect(motivo.length, file).toBeGreaterThan(30);
+    }
+  });
+
+  it('el detector marca artistas y grupos, y deja pasar lugares y objetos', () => {
+    const conPersona = [
+      'Pitbull (7906563048).jpg',
+      'Taio Cruz (7906545350).jpg',
+      'Rammstein concert lights.jpg',
+      'Sokolov recital.jpg',
+      'Asyl en concert (3493849930).jpg',
+      "Liberace's Steinway grand piano - Liberace Museum.jpg",
+      "Drumstick Chang's drum kit.jpg",
+      'Ana Pauls en "La decisión de Yanina".jpg',
+      'Local rock band performs under vibrant stage lights.jpg',
+      'Lady Docker at the races.jpg',
+      'Dan & the Basses at the club.jpg',
+      'Mirta Wons.jpg',
+      'Madan moksham artists after drama performance.jpg',
+    ];
+    for (const t of conPersona) expect(senalesDePersona(t), t).not.toEqual([]);
+    const sinPersona = [
+      "New Year's Eve fireworks.jpg",
+      'Outdoor Concert Stage.jpg',
+      'Hibiya Open-Air Concert Hall.JPG',
+      "Saint Mary's Church.jpg",
+      "Child's hand holding a spoon over a plate.jpg",
+      'Plaza San Martín.jpg',
+      'Museo José Hernández.jpg',
+      'Paramount Theatre Seating View (empty).jpg',
+      'Cedar Point Pinball Machines (14847892452).jpg',
+      'Beer taps (2013)-01.jpg',
+    ];
+    for (const t of sinPersona) expect(senalesDePersona(t), t).toEqual([]);
   });
 });

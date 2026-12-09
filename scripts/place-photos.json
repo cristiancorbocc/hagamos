@@ -561,17 +561,21 @@
  {
   "id": "club-del-escape",
   "name": "Club del Escape",
-  "file": "Escape Room - \"The Expedition\" (Escape Quest Bethesda).jpg"
+  "file": "Escaperoom.jpg",
+  "ilustrativa": true
  },
  {
   "id": "altitude-trampoline",
   "name": "Altitude Trampoline Park",
-  "file": "Trampoline jumping - 1.JPG"
+  "file": "Батутный центр.jpg",
+  "ilustrativa": true,
+  "position": "bottom"
  },
  {
   "id": "re-saltar",
   "name": "Re-Saltar",
-  "file": "Trampoline Park.jpg"
+  "file": "Superfly Dortmund Trampolinpark.jpg",
+  "ilustrativa": true
  },
  {
   "id": "paloko-bowling",
@@ -586,7 +590,8 @@
  {
   "id": "borges-1975",
   "name": "Borges 1975",
-  "file": "Jonny Blu Vibrato Jazz October 3 2010.jpg"
+  "file": "RoxyTenorSaxophone2.jpg",
+  "ilustrativa": true
  },
  {
   "id": "kayak-delta",
@@ -1221,7 +1226,7 @@
  },
  {
   "id": "zulu-haus",
-  "file": "Nathan Dumlao 2017-05-26 (Unsplash).jpg",
+  "file": "Café coado.jpg",
   "ilustrativa": true
  },
  {
@@ -1246,12 +1251,12 @@
  },
  {
   "id": "arde",
-  "file": "Preparación de fuego a las brasas de los Asadores del Salón Santa Cecilia (Cuña Pirú, Ruiz de Montoya, Provincia de Misiones, Argentina).jpg",
+  "file": "Asado tradicional argentino, leña, brasas.jpg",
   "ilustrativa": true
  },
  {
   "id": "bebop-club",
-  "file": "Jazz musicians Castello Aragonese Ischia Ponte Ischia ITALY October 2014.jpg",
+  "file": "Dynacord PowerMate 600 powered mixer & trumpet (brass instrument, trumpet, electronics, audio, equipment) (2015-09-25 21.14.30 by hpgruesen @PIXNIO 251311).jpg",
   "ilustrativa": true
  },
  {
@@ -1271,7 +1276,7 @@
  },
  {
   "id": "cafe-berlin",
-  "file": "Sam Amidon-1160199.jpg",
+  "file": "Acoustic Guitar 2.jpg",
   "ilustrativa": true
  },
  {
@@ -1281,7 +1286,7 @@
  },
  {
   "id": "centro-cultural-matienzo",
-  "file": "Hausdülmen, Große Teichsmühle, Veranstaltung -Klangspuren- (Glengar) -- 2013 -- 2614.jpg",
+  "file": "Puppet Showplace Theater stage - June 2021.jpg",
   "ilustrativa": true
  },
  {
@@ -1296,12 +1301,12 @@
  },
  {
   "id": "club-gricel",
-  "file": "Chicho and Juana performing 2016 (5).jpg",
+  "file": "Milonga - imf07794.jpg",
   "ilustrativa": true
  },
  {
   "id": "club-villa-malcolm",
-  "file": "San Telmo Plaza Dorrego.JPG",
+  "file": "Dance hall prior to renovation.jpg",
   "ilustrativa": true
  },
  {
@@ -1311,7 +1316,7 @@
  },
  {
   "id": "crobar",
-  "file": "ATB (31).JPG",
+  "file": "Mirrored Disco Ball with Light and Motor.jpg",
   "ilustrativa": true
  },
  {
@@ -1386,7 +1391,7 @@
  },
  {
   "id": "el-querandi",
-  "file": "Busworld Europe 2025, Brussels (20251003-P1062659).jpg",
+  "file": "Argentina - Buenos Aires 060 - tango show (6979621857).jpg",
   "ilustrativa": true
  },
  {
@@ -1406,7 +1411,7 @@
  },
  {
   "id": "game-house",
-  "file": "Tulleys Farm Outfitter Escape Room.jpg",
+  "file": "Padlock Valimokatu Oulu 20250307 02.jpg",
   "ilustrativa": true
  },
  {
@@ -1421,12 +1426,12 @@
  },
  {
   "id": "hormiga-negra-almagro",
-  "file": "Ghosts (259301517).jpeg",
+  "file": "Beer taps (2013)-01.jpg",
   "ilustrativa": true
  },
  {
   "id": "jazz-voyeur",
-  "file": "19° International Jazz Festival of Punta del Este - 150111-1924-jikatu (16077494677).jpg",
+  "file": "Piano inferiore.jpg",
   "ilustrativa": true
  },
  {
@@ -1446,7 +1451,7 @@
  },
  {
   "id": "la-catedral-club",
-  "file": "Tango dance 02.jpg",
+  "file": "Doors Open Milwaukee 2022 29 (Turner Hall ballroom).jpg",
   "ilustrativa": true
  },
  {
@@ -1461,12 +1466,12 @@
  },
  {
   "id": "la-morena",
-  "file": "Pareja de bailarines de chacarera en el Jisk'a Anata.jpg",
+  "file": "Guitar and requinto.jpg",
   "ilustrativa": true
  },
  {
   "id": "la-paila",
-  "file": "Chacarera in Saint Petersburg.jpg",
+  "file": "Bolivian charango 001.jpg",
   "ilustrativa": true
  },
  {
@@ -1476,17 +1481,17 @@
  },
  {
   "id": "la-ventana",
-  "file": "Rada- milonga y candombe en La Ballena Azul (20661142930).jpg",
+  "file": "Musikinstrumenten-Museum Berlin - Bandonion mit Registerschaltung - 1108912.jpg",
   "ilustrativa": true
  },
  {
   "id": "la-viruta",
-  "file": "La Milonga de New Orleans.jpg",
+  "file": "Milonga - imf07854.jpg",
   "ilustrativa": true
  },
  {
   "id": "los-laureles",
-  "file": "Acuña 150321 0300-Edit.jpg",
+  "file": "BandoneonApart4.jpg",
   "ilustrativa": true
  },
  {
@@ -1496,22 +1501,22 @@
  },
  {
   "id": "madero-tango",
-  "file": "Luciana y José.jpg",
+  "file": "Chemnitzer concertina Pearl Queen, Anglo-German concertina Bastari Stagi, bandoneon.jpg",
   "ilustrativa": true
  },
  {
   "id": "mandarine-park",
-  "file": "Beautiful people at 808 Nightclub, Bangkok, Thailand.jpg",
+  "file": "Laserbeam laser show during the Lampionfest in Bad Westernkotten 20240818 001550.jpg",
   "ilustrativa": true
  },
  {
   "id": "niceto-club",
-  "file": "Katy Perry gig Nottingham 2011 MMB 27.jpg",
+  "file": "20190715-Mustang-Lounge-scaled.jpg",
   "ilustrativa": true
  },
  {
   "id": "paracaidismo-lobos",
-  "file": "Skydive Tandem jump.jpg",
+  "file": "Parachuting sport.jpg",
   "ilustrativa": true
  },
  {
@@ -1521,7 +1526,7 @@
  },
  {
   "id": "pinbar10",
-  "file": "Pinball Tables (48295043636).jpg",
+  "file": "Cedar Point Pinball Machines (14847892452).jpg",
   "ilustrativa": true
  },
  {
@@ -1536,7 +1541,7 @@
  },
  {
   "id": "prez-jazz-club",
-  "file": "Robby Marshall.jpg",
+  "file": "Yamaha YAS-25 Alto Saxophone 20080502.jpg",
   "ilustrativa": true
  },
  {
@@ -1556,7 +1561,7 @@
  },
  {
   "id": "salon-canning",
-  "file": "Chicho and Juana performing 2016 (7).jpg",
+  "file": "OPPDAL TURISTHOTELL (Norsk Spisevognselskap Gudmund Hoel NSB 1924) tourist hotel (1980s additions etc) Norway INTERIOR Dansegulv scene dance floor hall etc 2019-04-09 DSC02784.jpg",
   "ilustrativa": true
  },
  {
@@ -1566,7 +1571,7 @@
  },
  {
   "id": "salon-pueyrredon",
-  "file": "Stereophonics gig O2 Arena 2013 MMB 16.jpg",
+  "file": "A close-up view of an electric guitar amplifier showcasing its controls and lights.jpg",
   "ilustrativa": true
  },
  {
@@ -1596,17 +1601,17 @@
  },
  {
   "id": "stand-up-club",
-  "file": "Andy Zaltzman (cropped).jpg",
+  "file": "Microphone on stand in front of blurry background.jpg",
   "ilustrativa": true
  },
  {
   "id": "swing-city",
-  "file": "2022-05-22 50. Internationales Dixieland Festival Dresden 1DX 2056 by Stepro-2.jpg",
+  "file": "Tulsa Club Hotel ballroom looking down Tulsa OK 2024-11-09 11-51-37.jpg",
   "ilustrativa": true
  },
  {
   "id": "taburete-club-de-comedia",
-  "file": "FSS hosts stand-up comic 210826-F-JW594-2053.jpg",
+  "file": "Shure 520DX Green Bullet - Dynamic Harmonica Microphone, along with microphone volume knob on Gibson Kalamazoo amplifier model KEH-....jpg",
   "ilustrativa": true
  },
  {
@@ -1616,7 +1621,7 @@
  },
  {
   "id": "torquato-tasso",
-  "file": "Rada- milonga y candombe en La Ballena Azul (20822904286).jpg",
+  "file": "Bandoneon.jpg",
   "ilustrativa": true
  },
  {
@@ -1641,7 +1646,7 @@
  },
  {
   "id": "virasoro-bar",
-  "file": "Chucho Valdés & The Afro-Cuban Messengers - 29.jpg",
+  "file": "Piano bar, Baltic Princess, 20220827.jpg",
   "ilustrativa": true
  },
  {
