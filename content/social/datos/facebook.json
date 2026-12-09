@@ -1,10 +1,19 @@
 {
-  "fetchedAt": "2026-12-09T20:00:41.844Z",
+  "fetchedAt": "2026-12-09T20:32:00.829Z",
   "account": {
     "followers": 1,
     "likes": 1
   },
   "posts": [
+    {
+      "id": "1483709388158492_122107824927566504",
+      "createdAt": "2026-12-09T20:30:39+0000",
+      "url": "https://www.facebook.com/reel/2276895056196547/",
+      "text": "Barrio Chino sin la marea del finde, en tres pasos:\nandá un día hábil, bajá a las Barrancas de Belgrano y cerrá en el jardín andaluz del Museo Larreta. Confirmá",
+      "reactions": 0,
+      "comments": 0,
+      "shares": 0
+    },
     {
       "id": "1483709388158492_122107786053566504",
       "createdAt": "2026-12-09T18:30:53+0000",
@@ -172,15 +181,6 @@
       "createdAt": "2026-12-07T01:02:45+0000",
       "url": "https://www.facebook.com/reel/4862590154017444/",
       "text": "¿Domingo a la noche y te quedan dos días libres? Finde XL: el lunes 7 no se labura y el martes 8 es feriado.\n\nHoy: Las Cuartetas, pizza al molde sobre Corriente",
-      "reactions": 0,
-      "comments": 0,
-      "shares": 0
-    },
-    {
-      "id": "1483709388158492_122104939443566504",
-      "createdAt": "2026-12-07T01:01:16+0000",
-      "url": "https://www.facebook.com/reel/1822003022206452/",
-      "text": "Salí sin ir a un bar: 4 planes de Buenos Aires para esta semana.\n\n💃 Peña de la Casa de la Cultura\n🥁 Ciudad Cultural Konex\n🪐 Planetario Galileo Galilei\n🔭 Obs",
       "reactions": 0,
       "comments": 0,
       "shares": 0
