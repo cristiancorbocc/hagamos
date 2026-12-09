@@ -17,7 +17,7 @@ import { execFileSync } from 'node:child_process';
 import { createHash } from 'node:crypto';
 import { existsSync, mkdirSync, readFileSync, writeFileSync } from 'node:fs';
 import sharp from 'sharp';
-import { archivoTtf } from './fonts.mjs';
+import { archivoTtf, fuenteArchivo } from './fonts.mjs';
 import { photoCover } from './fotos-hd.mjs';
 import { BRAND, INK, PAPER, SUN, wordmarkSvg } from './render.mjs';
 import { FAMILIAS, FEED_DESDE, SERIES, VARIANTES, anotarSecuencia, archivoHuellaPortada, etiquetaPortada, fotoDePortada, ganchoPortada, guardiaArmonia, huellaPortada, perfilVisual, portadasPendientes } from './feed-armonia.mjs';
@@ -28,7 +28,6 @@ export const ACCENT = '#C42B0E';
 const NIGHT = '#1D1B1A';
 /** El globo de diálogo del favicon (viewBox 32×32), el mismo de la foto de perfil. */
 const GLOBO = 'M16 3C8.8 3 3 8.2 3 14.6c0 3.6 1.8 6.8 4.7 8.9L6.5 29l6.1-3.3c1.1.3 2.2.4 3.4.4 7.2 0 13-5.2 13-11.5S23.2 3 16 3z';
-const PESO = { 600: 'SemiBold', 700: 'Bold', 800: 'ExtraBold' };
 const esc = (s) => String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
 
 /** Texto con Archivo; achica hasta que entre en maxH. espaciado en px (versalitas). */
@@ -36,7 +35,7 @@ async function texto(str, { size, color, weight = 800, width = GRILLA.ancho, max
   for (let s = size; s >= 24; s -= 4) {
     const ls = espaciado ? ` letter_spacing="${Math.round(espaciado * 1024)}"` : '';
     const { data, info } = await sharp({
-      text: { text: `<span foreground="${color}"${ls}>${esc(str)}</span>`, font: `Archivo ${PESO[weight]} ${s}`, fontfile: archivoTtf(weight), width, align, rgba: true, dpi: 72, wrap: 'word' },
+      text: { text: `<span foreground="${color}"${ls}>${esc(str)}</span>`, font: fuenteArchivo(weight, s), fontfile: archivoTtf(weight), width, align, rgba: true, dpi: 72, wrap: 'word' },
     })
       .png()
       .toBuffer({ resolveWithObject: true });

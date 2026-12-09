@@ -6,7 +6,7 @@ import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 import { afterEach, describe, expect, it } from 'vitest';
 // @ts-expect-error módulo .mjs sin tipos
-import { PESOS_ARCHIVO, REFERENCIA_LETRA, letraDeMarca, prepararFuentes } from '../../scripts/social/fonts.mjs';
+import { PESOS_ARCHIVO, REFERENCIA_LETRA, archivoTtf, familiaTtf, fuenteArchivo, letraDeMarca, prepararFuentes } from '../../scripts/social/fonts.mjs';
 
 const dirs: string[] = [];
 const temporal = () => {
@@ -40,10 +40,26 @@ describe('letra de la marca (Archivo) en cualquier máquina', () => {
     expect(propio.FONTCONFIG_FILE).toBe('/etc/otra.conf');
   });
 
-  it('el chequeo compara con el ancho de Archivo: DejaVu sale más ancha y no pasa', async () => {
+  it('pide cada peso por la familia real de su TTF (@fontsource arma una familia por peso; solo el 700 es "Archivo")', () => {
+    expect(familiaTtf(readFileSync(archivoTtf(800)))).toBe('Archivo ExtraBold');
+    expect(familiaTtf(readFileSync(archivoTtf(700)))).toBe('Archivo');
+    expect(fuenteArchivo(800, 64)).toBe('Archivo ExtraBold, ExtraBold 64');
+    expect(fuenteArchivo(700, 150)).toBe('Archivo, Bold 150');
+    expect(fuenteArchivo(600, 30)).toBe('Archivo SemiBold, SemiBold 30');
+    expect(fuenteArchivo(500, 24)).toBe('Archivo Medium, Medium 24');
+  });
+
+  it('ningún script de redes vuelve a pedir "Archivo <Peso>" sin la familia exacta', () => {
+    for (const f of ['render.mjs', 'portada.mjs', 'perfil-assets.mjs', 'fonts.mjs']) {
+      expect(readFileSync(`scripts/social/${f}`, 'utf8'), f).not.toMatch(/font: `Archivo (Medium|SemiBold|Bold|ExtraBold|\$\{)/);
+    }
+  });
+
+  it('el chequeo compara con el ancho de Archivo: Bold (1069) y DejaVu no pasan', async () => {
     const conAncho = (width: number) => () => ({ png: () => ({ toBuffer: async () => ({ info: { width } }) }) });
     expect((await letraDeMarca(conAncho(REFERENCIA_LETRA.ancho))).ok).toBe(true);
     expect((await letraDeMarca(conAncho(Math.round(REFERENCIA_LETRA.ancho * 1.2)))).ok).toBe(false);
+    expect((await letraDeMarca(conAncho(1069))).ok).toBe(false);
   });
 
   // Dos órdenes de carga: fonts.mjs primero (--chequear) y sharp primero, como en render.mjs y portada.mjs (si sharp

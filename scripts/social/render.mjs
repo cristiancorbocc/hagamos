@@ -7,7 +7,7 @@ import { existsSync, mkdirSync, readFileSync, readdirSync, rmSync, writeFileSync
 import { MAX_UPSCALE, photoCover } from './fotos-hd.mjs';
 import { guionPlacas } from './calidad.mjs';
 import sharp from 'sharp';
-import { archivoTtf } from './fonts.mjs';
+import { archivoTtf, fuenteArchivo } from './fonts.mjs';
 import { ZONAS_VERSION, fueraDeZona, zonaDeAlto } from './zonas-seguras.mjs';
 import { coordsLugar, mapaRealSvg } from './mapa-real.mjs';
 
@@ -19,7 +19,6 @@ export const PAPER = '#FFF7F2';
 export const SUN = '#FFC21A';
 const NIGHT = '#1D1B1A';
 const PAD = 80;
-const WEIGHT_NAME = { 500: 'Medium', 600: 'SemiBold', 700: 'Bold', 800: 'ExtraBold' };
 
 const wordmarkFile = readFileSync('src/brand/wordmark.ts', 'utf8');
 const pick = (name) => wordmarkFile.match(new RegExp(`export const ${name} = '([^']+)'`))[1];
@@ -35,7 +34,7 @@ export async function text(str, { size, weight = 800, color = INK, width = W - P
     const img = sharp({
       text: {
         text: `<span foreground="${color}">${esc(str)}</span>`,
-        font: `Archivo ${WEIGHT_NAME[weight]} ${s}`,
+        font: fuenteArchivo(weight, s),
         fontfile,
         width,
         align,

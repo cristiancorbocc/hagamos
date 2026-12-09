@@ -75,6 +75,44 @@ export function archivoTtf(weight = 800, dir = DIR_FUENTES) {
   return out;
 }
 
+/** Familia con la que fontconfig ve un TTF: el nombre 1 de la tabla `name` (Windows/Unicode; si no, Mac Roman). */
+export function familiaTtf(ttf) {
+  const tablas = ttf.readUInt16BE(4);
+  for (let i = 0; i < tablas; i++) {
+    const o = 12 + i * 16;
+    if (ttf.toString('latin1', o, o + 4) !== 'name') continue;
+    const name = ttf.readUInt32BE(o + 8);
+    const cuenta = ttf.readUInt16BE(name + 2);
+    const textos = name + ttf.readUInt16BE(name + 4);
+    let mac = null;
+    for (let r = 0; r < cuenta; r++) {
+      const reg = name + 6 + r * 12;
+      const [plataforma, id, largo, desde] = [0, 6, 8, 10].map((d) => ttf.readUInt16BE(reg + d));
+      if (id !== 1) continue;
+      const crudo = ttf.subarray(textos + desde, textos + desde + largo);
+      if (plataforma === 3) return Buffer.from(crudo).swap16().toString('utf16le');
+      if (plataforma === 1) mac = crudo.toString('latin1');
+    }
+    return mac;
+  }
+  return null;
+}
+
+/** Peso en palabras que Pango entiende dentro de una descripción de fuente. */
+const PESO_PANGO = { 500: 'Medium', 600: 'SemiBold', 700: 'Bold', 800: 'ExtraBold', 900: 'Black' };
+const familias = new Map();
+
+/**
+ * Descripción de Pango para Archivo en un peso: la familia exacta del TTF, cerrada con coma, más el peso y el tamaño.
+ * @fontsource arma una familia por peso ("Archivo Medium", "Archivo SemiBold", "Archivo ExtraBold") y solo el 700 se
+ * llama "Archivo". "Archivo ExtraBold 64" se lee como familia "Archivo" + peso 800: si en el proceso ya estaba el 700,
+ * los títulos salían Bold; en Linux, sin ninguna "Archivo" instalada, fontconfig caía en DejaVu (09/12/2026).
+ */
+export function fuenteArchivo(weight, size) {
+  if (!familias.has(weight)) familias.set(weight, familiaTtf(readFileSync(archivoTtf(weight))) ?? 'Archivo');
+  return `${familias.get(weight)}, ${PESO_PANGO[weight] ?? ''} ${size}`.replace(/\s+/g, ' ');
+}
+
 /**
  * Linux, el robot de GitHub (09/12/2026): Pango no veía Archivo cargada como fuente de la aplicación (fontfile) y
  * dibujaba placas, portadas y pines con DejaVu. Antes del primer texto se arman todos los pesos en DIR_FUENTES y esa
@@ -106,17 +144,20 @@ export function prepararFuentes({ plataforma = process.platform, env = process.e
 prepararFuentes();
 
 /**
- * ¿sharp dibuja de verdad con Archivo? Mide una frase en Archivo ExtraBold a 64 px y la compara con el ancho de
- * referencia (1118 px, medido el 09/12/2026). Con DejaVu, la de reemplazo de Linux, sale bastante más ancha. No
- * sirve comparar contra una familia inexistente: donde Archivo es la única fuente, el reemplazo también es Archivo.
+ * ¿sharp dibuja de verdad con Archivo ExtraBold? Mide una frase a 64 px y la compara con el ancho de referencia
+ * (1118 px, medido el 09/12/2026). Archivo Bold da 1069 (lo que salía con el 700 ya cargado) y DejaVu, la de
+ * reemplazo de Linux, sale todavía más lejos. Antes de medir se carga el 700, el peor caso de un proceso real.
  */
-export const REFERENCIA_LETRA = { texto: 'Chacarita: no termines en la cuadra', px: 64, ancho: 1118, tolerancia: 0.04 };
+export const REFERENCIA_LETRA = { texto: 'Chacarita: no termines en la cuadra', px: 64, ancho: 1118, tolerancia: 0.02 };
 export async function letraDeMarca(sharpLib) {
   const sharp = sharpLib ?? (await import('sharp')).default;
   const { texto, px, ancho: referencia, tolerancia } = REFERENCIA_LETRA;
-  const { info } = await sharp({ text: { text: texto, font: `Archivo ExtraBold ${px}`, fontfile: archivoTtf(800), dpi: 72, rgba: true } })
-    .png()
-    .toBuffer({ resolveWithObject: true });
+  const medir = (weight, size) =>
+    sharp({ text: { text: texto, font: fuenteArchivo(weight, size), fontfile: archivoTtf(weight), dpi: 72, rgba: true } })
+      .png()
+      .toBuffer({ resolveWithObject: true });
+  await medir(700, 12);
+  const { info } = await medir(800, px);
   return { ok: Math.abs(info.width - referencia) / referencia < tolerancia, ancho: info.width, referencia };
 }
 

@@ -9,7 +9,7 @@
 //   node scripts/social/perfil-assets.mjs
 import { mkdirSync } from 'node:fs';
 import sharp from 'sharp';
-import { archivoTtf } from './fonts.mjs';
+import { archivoTtf, fuenteArchivo } from './fonts.mjs';
 import { BRAND, INK, PAPER, wordmarkSvg } from './render.mjs';
 
 export const DIR = 'public/marca/perfil';
@@ -37,7 +37,7 @@ export function avatarSvg(lado = 1080) {
 async function palabra(texto, size) {
   const esc = texto.replace(/&/g, '&amp;').replace(/</g, '&lt;');
   for (let s = size; s >= 80; s -= 10) {
-    const { data, info } = await sharp({ text: { text: `<span foreground="${PAPER}">${esc}</span>`, font: `Archivo ExtraBold ${s}`, fontfile: archivoTtf(800), rgba: true, dpi: 72 } })
+    const { data, info } = await sharp({ text: { text: `<span foreground="${PAPER}">${esc}</span>`, font: fuenteArchivo(800, s), fontfile: archivoTtf(800), rgba: true, dpi: 72 } })
       .png()
       .toBuffer({ resolveWithObject: true });
     if (info.width <= 640) return { data, info };
@@ -66,7 +66,7 @@ export async function banner(w, h, sw, sh) {
   const logo = await sharp(wordmarkSvg(logoW, { ink: INK, accent: BRAND })).png().toBuffer({ resolveWithObject: true });
   const size = Math.round(sh * 0.16);
   const esc = PROMESA.replace(/&/g, '&amp;');
-  const t = await sharp({ text: { text: `<span foreground="${INK}">${esc}</span>`, font: `Archivo SemiBold ${size}`, fontfile: archivoTtf(600), rgba: true, dpi: 72 } }).png().toBuffer({ resolveWithObject: true });
+  const t = await sharp({ text: { text: `<span foreground="${INK}">${esc}</span>`, font: fuenteArchivo(600, size), fontfile: archivoTtf(600), rgba: true, dpi: 72 } }).png().toBuffer({ resolveWithObject: true });
   const gap = Math.round(sh * 0.1);
   const bloque = logo.info.height + gap + t.info.height;
   const top = Math.round(h / 2 - bloque / 2);

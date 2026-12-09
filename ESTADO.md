@@ -33,15 +33,12 @@ Horas de Buenos Aires (UTC−3).
 ## Cambios recientes (lo último arriba)
 
 - **09/12 — Auditoría total y decisiones del dueño** (informe `docs/AUDITORIA_TOTAL_2026-12.md`, sin commitear: datos
-  internos; detalle en `DECISIONS.md`): redes a **6 por día desde el 10/12** (salen 10:30 y 17:30); **sin vigencia de 7
-  días** desde las 12:30 del 09/12 (la pieza solo tiene que ser verdad el día que sale; reservas atemporales) con
-  control nuevo de **locución repetida** (45 días); **meta 10.000** sesiones; juegos sin empuje a 40 min (arranca en
-  ≈31, piso 20); **River como plan, sin cuota** (se borró `river.test.ts`); registro = función a futuro (hoy nada lo
-  pide). Urgente hecho: portada de las 10:30 y placas + video de las 18:30 con el texto vigente; firma de ClaudiA dice
-  que es una IA; tarea local de Maps (`gastronomia-umbral`) **pausada** y "mejora semanal" local apagada. Arreglo de
-  fondo (RED-31): `--zonas-viejas` no encontraba ninguna pieza desde el 08/12 (regex rota); sellos sin huella se
-  redibujan sin apuro; la portada guarda su huella (`portada.json`) y el video se rearma si sus placas o su portada
-  se redibujaron después.
+  internos; detalle en `DECISIONS.md`): redes a **6 por día desde el 10/12**; **sin vigencia de 7 días** (reservas
+  atemporales) con control de **locución repetida** (45 días); **meta 10.000**; juegos ≈31 min (piso 20); **River como
+  plan, sin cuota**; registro = función a futuro. Firma de ClaudiA dice que es una IA; Maps (`gastronomia-umbral`)
+  **pausada**. RED-31: placas sin huella o de diseño viejo se redibujan solas, la portada guarda su huella y el video
+  se rearma si se redibujó algo. Guardia de armonía sin "portada X → X". **Letra de la marca**: el robot de GitHub
+  dibujaba con DejaVu (portadas desde el 07/12); arreglado en `fonts.mjs` (familia exacta por peso + fontconfig).
 
 - **08/12 noche y 09/12 — Curaduría ampliada (dueño: "la guía más completa de CABA, con 100 % de veracidad"):**
   catálogo `content/fuentes-curaduria.json` de 84 fuentes en 6 verticales (ticketeras, salas, agenda pública,
@@ -62,20 +59,16 @@ Horas de Buenos Aires (UTC−3).
   difusión por mail a las 9; Firecrawl v2. Sitio: inglés para turistas (`/en`), guía y recorrido de River, Juegos
   porteños (`/juegos`, Beta), Ideas con subsecciones, medición sin robots de Meta; JS de entrada en 150 de 150 kB.
 - 09/12: mejora diaria: 10 lugares revisados (Plaza de Mayo a Teatro Colón), 8 restaurantes Bib Gourmand nuevos (289 lugares), descripción de la guía del finde largo, propuestas #16 a #18 (👤 elegir). Sin blog ni mejora de UX ese día.
-- 07/12: propuesta de cuentas de usuario (👤 espera decisión); redes sin turnos vacíos (`reemplazo.mjs`), cola con 24 h.
-- 06/12 (detalle en `DECISIONS.md`): 100 % de tarjetas con foto real, guardián de UX/UI, SEO/GEO diario, curaduría
-  autónoma; redes con plantilla aprobada, Threads, motor 70/20/10, regla de 4 h, contexto calendario y armonía de feed.
+- 06–07/12 (detalle en `DECISIONS.md`): fotos reales en el 100 % de las tarjetas, guardián de UX/UI, SEO/GEO diario,
+  curaduría autónoma; redes con plantilla aprobada, Threads, 70/20/10, regla de 4 h, reemplazos y cola con 24 h.
 
 ## Pendiente
 
-- Redes (09/12): la corrida de las 10:42 redibujó las placas viejas (RED-31), pero **el robot de GitHub dibuja el texto
-  con DejaVu, no con Archivo** (portadas así desde el 07/12). Las 8 piezas sin publicar de hoy y mañana se redibujaron
-  a mano con Archivo (11:06) y el robot rearma sus videos después de las 12:30 (el de las 12:30 sale con la portada
-  vieja solo en su primer 0,2 s). Arreglo de fondo: `fonts.mjs` instala Archivo para fontconfig en Linux. Confirmar el
-  aviso "Letra de la marca: ok" en el CI y que lo que dibuje el robot desde las 12:27 salga con Archivo (si no, frenar
-  el redibujo del robot). 10/12: primer día con 6 turnos (10:30 y 17:30 no corren). Arreglado el 09/12: la guardia de armonía
-  anotaba "portada X → X" cuando ninguna variante evitaba la repetición y redibujaba esas portadas en cada turno.
-  "Prueba de video" (solo en push) falla desde el 08/12 05:28 (RED-16); no toca los turnos.
+- Redes (09/12), letra: los TTF de @fontsource traen una familia por peso y solo el 700 se llama "Archivo"; pedir
+  "Archivo ExtraBold" daba DejaVu en el robot y, según el orden de carga, títulos en Bold en todos lados. Ahora
+  `fuenteArchivo()` pide la familia exacta. Las 8 piezas sin publicar de hoy y mañana, redibujadas (12:00); el video
+  de las 12:30 conserva 0,2 s de portada vieja. Confirmar en el CI "Letra de la marca: ok" y mirar lo que dibuje el
+  robot. 10/12: primer día con 6 turnos. "Prueba de video" (solo en push) falla desde el 08/12 (RED-16).
 - 👤 Meta 10.000 (09/12): ¿de diciembre o de enero? Con ~31 personas por día, diciembre pide ~425 por día.
 - Gastronomía (dueño, 09/12: "opciones más robustas con ciertos filtros"): la tarea de Maps quedó pausada (CUR-07);
   proceso nuevo con sellos abiertos y verificables, más lugares por barrio y filtros, como proyecto aparte.
