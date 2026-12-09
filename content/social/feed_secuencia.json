@@ -350,7 +350,7 @@
    "barrio": "Recoleta",
    "serie": "radar-de-barrio",
    "estado": "publicada",
-   "at": "2026-12-09T21:55:02.459Z"
+   "at": "2026-12-09T23:29:03.130Z"
   },
   {
    "stem": "2026-12-09-5",
@@ -364,7 +364,7 @@
    "barrio": "La Boca",
    "serie": "sin-auto",
    "estado": "publicada",
-   "at": "2026-12-09T21:55:02.480Z"
+   "at": "2026-12-09T23:29:03.163Z"
   },
   {
    "stem": "2026-12-09",
@@ -378,7 +378,7 @@
    "barrio": "Palermo",
    "serie": "radar-de-barrio",
    "estado": "publicada",
-   "at": "2026-12-09T21:55:01.190Z"
+   "at": "2026-12-09T23:29:02.011Z"
   },
   {
    "stem": "2026-12-09-6",
@@ -392,7 +392,7 @@
    "barrio": "Chacarita",
    "serie": "radar-de-barrio",
    "estado": "publicada",
-   "at": "2026-12-09T21:55:02.482Z"
+   "at": "2026-12-09T23:29:03.166Z"
   },
   {
    "stem": "2026-12-09-2",
@@ -406,7 +406,7 @@
    "barrio": "Belgrano",
    "serie": "radar-de-barrio",
    "estado": "publicada",
-   "at": "2026-12-09T21:55:02.450Z"
+   "at": "2026-12-09T23:29:03.127Z"
   },
   {
    "stem": "2026-12-09-7",
@@ -420,7 +420,7 @@
    "barrio": "Palermo",
    "serie": "radar-de-barrio",
    "estado": "publicada",
-   "at": "2026-12-09T21:55:02.984Z"
+   "at": "2026-12-09T23:29:03.563Z"
   },
   {
    "stem": "2026-12-09-8",
@@ -433,8 +433,8 @@
    "encuadre": "dividido",
    "barrio": "San Telmo",
    "serie": "radar-de-barrio",
-   "estado": "planificada",
-   "at": "2026-12-09T14:53:14.181Z"
+   "estado": "publicada",
+   "at": "2026-12-09T23:29:33.361Z"
   },
   {
    "stem": "2026-12-09-4",

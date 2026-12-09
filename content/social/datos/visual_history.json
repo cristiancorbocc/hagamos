@@ -932,6 +932,21 @@
    "clave": "sitio:proa",
    "stem": "2026-12-09-5",
    "date": "2026-12-09"
+  },
+  {
+   "clave": "sitio:bar-britanico",
+   "stem": "2026-12-09-8",
+   "date": "2026-12-09"
+  },
+  {
+   "clave": "sitio:el-banderin",
+   "stem": "2026-12-09-8",
+   "date": "2026-12-09"
+  },
+  {
+   "clave": "sitio:bar-la-academia",
+   "stem": "2026-12-09-8",
+   "date": "2026-12-09"
   }
  ]
 }
