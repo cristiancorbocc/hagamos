@@ -93,6 +93,17 @@ descarta un plan disponible; "si un plan está dos veces, queda uno solo: el que
   ficha la daba abierta todos los días). Las dos son con entrada paga y no figuran abiertas el 24, 25 y 31/12 ni el
   1/1. Los 3 ciclos de cine borrados el mismo 08/12 no se perdieron: siguen con las mismas fechas, vía Complejo Teatral.
 
+## Gastronomía: todas las estrellas Michelin, con su sello en la tarjeta (09/12/2026, dueño)
+
+Dueño: «Todo lo que tenga reconocimiento como "estrella Michelín" sumar en la tarjeta».
+
+- **Las cinco estrellas 2026 de la Ciudad están en la guía:** se sumaron Aramburu (dos estrellas, Recoleta), Crizia
+  (Palermo) y Han (Villa Crespo, nueva en 2026); Don Julio y Trescha ya estaban. La tarjeta dice "Dos estrellas
+  Michelin" o "Estrella Michelin" y la ficha linkea su página de la guía. Un test frena si falta una.
+- **Regla:** con cada edición nueva, una estrella entra el mismo día, fuera del cupo diario del curador. Los 12
+  recomendados que nombran las notas de 2026 van primeros en `candidatos.json`.
+- **La tarea local `gastronomia-umbral` (Google Maps) se borró** (dueño: «Si, borrala»).
+
 ## Gastronomía: sellos abiertos, filtros y tanda diaria (09/12/2026, dueño)
 
 Dueño: «Estamos muy flojos en planes de bares, restaurantes, cafés y pizzería. Necesito que tengamos opciones más
@@ -117,8 +128,8 @@ robustas con ciertos filtros. Si podemos mejorar el proceso genial». Proceso co
   entera. `content/gastronomia/candidatos.json` sin datos de Maps: 40 candidatos (los 11 Icónicos que faltan, 2 de 50
   Top Pizza y 27 de barrio), con un test que frena campos de más y links de Google.
 - **Fuera Google Maps:** se borraron `scripts/gastronomia-umbral.mjs`, `scripts/lib/umbral-gastro.mjs`, su test,
-  `content/gastronomia/umbral.json` y `relevamiento.md`. La tarea local `gastronomia-umbral` queda pausada: el dueño
-  no pidió borrarla.
+  `content/gastronomia/umbral.json` y `relevamiento.md`. La tarea local `gastronomia-umbral` quedó pausada y se borró
+  esa misma noche, cuando el dueño lo pidió.
 - **Curador gastronómico, aprobado** (dueño, 09/12/2026: «Aprobado el curador.»): rutina en la nube todos los días a
   las 15:00 con `docs/PLAN_GASTRONOMIA.md` §4: tanda de 10, re-verificación, candidatos y ediciones de los sellos. A
   las 15:00 porque la franja de las 01:00 comparte el cupo de uso con los curadores. Rol

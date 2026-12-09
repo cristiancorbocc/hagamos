@@ -2,16 +2,18 @@
 
 Proceso vigente desde el **09/12/2026**. Dueño: «Estamos muy flojos en planes de bares, restaurantes, cafés y
 pizzería. Necesito que tengamos opciones más robustas con ciertos filtros. Si podemos mejorar el proceso genial».
-Reemplaza al umbral de estrellas de Google Maps del 08/12, pausado el 09/12 por la auditoría (CUR-07): que un agente
+Reemplaza al umbral de estrellas de Google Maps del 08/12, pausado el 09/12 por la auditoría (CUR-07) y borrado ese
+mismo día, tarea local incluida (dueño: «Si, borrala»): que un agente
 lea Maps va contra sus condiciones. **Nada se lee, se copia ni se guarda de Google Maps**: ni notas, ni opiniones, ni
 fotos, ni horarios, ni direcciones. El botón "Cómo llegar" sigue: arma un link con la dirección y no lee nada.
 
 ## 1. Dónde estamos
 
 Foto del día: `node scripts/gastronomia-cobertura.mjs` → `content/gastronomia/cobertura.md` (no editar a mano).
-Al 09/12/2026: **139 lugares de comer y beber** de 303. Por rubro: restaurantes 20, parrillas 6, bodegones 23,
-pizzerías 14, cafés 41, bares 64, heladerías 6 (un bar notable cuenta como café y como bar). Con sello: Guía Michelin
-15, ranking internacional 2, Restaurante Icónico 13, Bar Notable 33. Barrios de la Ciudad con lugares en la guía y
+Al 09/12/2026 (noche): **145 lugares de comer y beber** de 309. Por rubro: restaurantes 24, parrillas 7, bodegones
+24, pizzerías 14, cafés 41, bares 64, heladerías 6 (un bar notable cuenta como café y como bar). Con sello: Guía
+Michelin 18 (las 5 estrellas, 2 recomendados y 11 Bib Gourmand), ranking internacional 2, Restaurante Icónico 16, Bar
+Notable 33. Barrios de la Ciudad con lugares en la guía y
 ninguno de comer y beber: Agronomía, Constitución, Parque Avellaneda, Versalles, Villa Real, Villa Riachuelo y Villa
 Soldati. Flojos: parrillas, heladerías y pizzerías.
 
@@ -35,7 +37,7 @@ pueden verificar.
 
 | Sello | Qué incluye | Lista abierta | Se revisa |
 |---|---|---|---|
-| Guía Michelin | Estrellas, Bib Gourmand y recomendados con nombre | guide.michelin.com y la nota de la ceremonia 2026 | Cada edición (la de 2026 fue el 30/07) |
+| Guía Michelin | Estrellas (**todas en la guía**, con su sello en la tarjeta: dueño, 09/12/2026), Bib Gourmand y recomendados con nombre | guide.michelin.com (abre en el navegador; a WebFetch le responde 202 vacío) y la nota de la ceremonia 2026 | Cada edición (la de 2026 fue el 30/07): una estrella nueva entra el mismo día |
 | Ranking internacional | Puesto en un ranking con edición: 50 Top Pizza Latinoamérica, The World's 50 Best | La página de la lista del año | Cada edición |
 | Restaurante Icónico | Restaurantes con historia, de la Ciudad y la AHRCC (24 en septiembre de 2026) | Turismo BA, categoría "Restaurante Icónico" | Cuando la Ciudad la actualiza |
 | Bar Notable | Catálogo de Cafés, Bares, Billares y Confiterías Notables (Resolución 1225/2026) | Boletín Oficial de la Ciudad | Cuando cambia el catálogo |

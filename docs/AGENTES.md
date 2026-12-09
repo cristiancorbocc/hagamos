@@ -150,7 +150,8 @@ Un lugar nuevo no está terminado hasta que:
 La investigación cruda de cada tanda queda en `content/research/`.
 
 ## Gastronomía: tanda diaria con sellos abiertos (dueño, 09/12/2026)
-Reemplaza al relevamiento de Google Maps (pausado el 09/12, auditoría CUR-07). La hace el **curador gastronómico**
+Reemplaza al relevamiento de Google Maps (pausado el 09/12 por la auditoría CUR-07 y borrado ese día a pedido del
+dueño). La hace el **curador gastronómico**
 (`.claude/agents/curador-gastronomico.md`, nube 15:00; dueño, 09/12: «Aprobado el curador.»), con bitácora en
 `content/gastronomia/bitacora.md` y señal en el parte del orquestador. Si su bitácora no tiene entrada de ayer o de
 hoy, la hace la mejora diaria dentro de sus 10 a 15 lugares. Detalle en `docs/PLAN_GASTRONOMIA.md` §4:

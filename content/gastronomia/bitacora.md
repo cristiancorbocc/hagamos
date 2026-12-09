@@ -3,6 +3,22 @@
 Una entrada por corrida, lo último arriba (`## AAAA-MM-DD — curador gastronómico`). Proceso:
 `docs/PLAN_GASTRONOMIA.md`; rol: `.claude/agents/curador-gastronomico.md`. La lee el parte del orquestador.
 
+## 2026-12-09 — estrellas Michelin (sesión de gastronomía)
+
+- **Pedido del dueño:** «Todo lo que tenga reconocimiento como "estrella Michelín" sumar en la tarjeta».
+- **Sumados (3):** Aramburu (Recoleta, restaurante, dos estrellas), Crizia (Palermo, restaurante, una estrella) y Han
+  (Villa Crespo, restaurante, una estrella, nueva en 2026). Las cinco estrellas 2026 de la Ciudad ya están en la guía
+  (Don Julio y Trescha estaban). Total: 309 lugares, 145 de comer y beber. Los tres con foto de referencia.
+- **Fuentes abiertas hoy:** la nota de Turismo BA sobre la Guía Michelin 2026, Forbes Argentina (13/07/2026),
+  Cronista (31/07/2026) y Perfil (17/07/2026); Relais & Châteaux (Aramburu) y el sitio de Crizia; las fichas de la
+  Guía Michelin en el navegador (dirección de los tres) y OpenStreetMap (coordenadas y barrio).
+- **Fuentes que fallaron:** guide.michelin.com responde 202 vacío a curl y WebFetch (en el navegador abre),
+  aramburu.com.ar no responde y ViaMichelin da 403. Commons no tiene fotos libres de ninguno de los tres.
+- **Candidatos nuevos (12, con sello Michelin, van primero):** los recomendados nuevos de 2026 según Forbes (Casa
+  Palanti, Casa Veltri, José El Carnicero, Ness, Nika Club Omakase y Presencia) y los que nombra Cronista (Casa Cavia,
+  Mishiguene, Narda Comedor, Niño Gordo, Osaka Buenos Aires y Uni Omakase). Total: 49.
+- **Tarea local de Maps (`gastronomia-umbral`):** borrada a pedido del dueño.
+
 ## 2026-12-09 — curador gastronómico
 
 - **Sumados (3, mejor 3 perfectos que 10 dudosos):** Tancat (Retiro, restaurante/tasca, Restaurante Icónico), Zum Edelweiss (San Nicolás, bodegón, Restaurante Icónico) y El Mirasol de Boedo (Almagro según OSM, parrilla, Restaurante Icónico). Total: 306 lugares, 142 de comer y beber. Los tres con foto de referencia (`photo: false`).

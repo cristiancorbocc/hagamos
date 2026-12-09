@@ -38,7 +38,10 @@ lugar", las skills `.claude/skills/hagamos-lugares` y `.claude/skills/hagamos-co
 2. **Sellos.** Si salió una edición nueva de una lista (Guía Michelin, 50 Top Pizza, The World's 50 Best, Restaurantes
    Icónicos, catálogo de Bares Notables), revisala entera hoy: los nuevos pasan a candidatos con `sello` y van primero;
    los sellos que ya no están salen de `SELLOS_DE` (`src/places/gastronomia.ts`). Probá confirmar uno de
-   `sellosPorConfirmar`.
+   `sellosPorConfirmar`. Las **estrellas Michelin** de la edición vigente van todas en la guía (dueño, 09/12/2026): una
+   estrella nueva entra el mismo día, fuera del cupo, y el test de gastronomía lista las cinco de 2026. Las fichas de
+   guide.michelin.com no abren con WebFetch (202 vacío): confirmá con notas con fecha, el sitio oficial y
+   OpenStreetMap por nombre.
 3. **Tanda: 10 lugares**, 2 por barrio como máximo y al menos 1 por zona. Orden: candidatos con sello vigente; barrios
    de arriba de la tabla (los que tienen menos) y rubros en 0 de cada barrio; rubros flojos de toda la guía. Mejor 6
    perfectos que 10 dudosos. Cada uno, completo:

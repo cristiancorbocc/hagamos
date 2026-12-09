@@ -1521,12 +1521,12 @@ export const PLACE_DETAILS: Readonly<Record<string, PlaceDetail>> = {
     source: 'https://turismo.buenosaires.gob.ar/es/gastronomico/el-boliche-de-roberto',
   },
   'aramburu': {
-    about: 'Es el restaurante del chef y propietario Gonzalo Aramburu en Recoleta, y el único de la Argentina con dos estrellas de la Guía Michelin, que renovó en la edición 2026. Propone un menú de degustación con productos argentinos, con mucha técnica y precisión. Ese mismo año la guía premió a su maître, Nicolás Cordeiro, por la excelencia en el servicio.',
+    about: 'Es el restaurante del chef y propietario Gonzalo Aramburu en Recoleta, y el único de la Argentina con dos estrellas de la Guía Michelin, que renovó en la edición 2026. Propone un menú de degustación con productos argentinos, con mucha técnica y precisión. Ese mismo año la guía premió a su jefe de salón, Nicolás Cordeiro, por la excelencia en el servicio.',
     tip: 'Es un plan para una ocasión especial: reservá con anticipación y confirmá días y horarios en la fuente.',
     source: 'https://guide.michelin.com/ar/es/ciudad-autonoma-de-buenos-aires/buenos-aires_777009/restaurante/aramburu',
   },
   'crizia': {
-    about: 'Es el restaurante del chef Gabriel Oggero en Palermo Hollywood, con una estrella de la Guía Michelin que conservó en la edición 2026. Su cocina de autor parte del producto argentino de temporada, de la tierra, el mar y el fuego, y en el centro del salón se levanta una cava de cuatro pisos con más de 15.000 botellas de vinos y espumantes.',
+    about: 'Es el restaurante del chef Gabriel Oggero en Palermo Hollywood, con una estrella de la Guía Michelin que conservó en la edición 2026. Su cocina de autor parte del producto argentino de temporada, de la tierra, el mar y el fuego, y en el centro del salón se levanta una cava de cuatro pisos con más de 15.000 botellas de vinos de todo el país y del mundo.',
     tip: 'Para una ocasión especial y para quien disfruta del vino: reservá con anticipación y confirmá días y horarios en la fuente.',
     source: 'https://www.crizia.com.ar/crizia/',
   },

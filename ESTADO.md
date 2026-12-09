@@ -48,7 +48,8 @@ Horas de Buenos Aires (UTC−3).
 - **09/12 — Agenda** (ING-01, CUR-02 y CON-03; `DECISIONS.md`): el robot de las 03:30 corre solo `test:agenda`; un
   repetido no se borra: se ve la copia que dura más. Viva Frida (cierra los martes) y Mafalda, re-verificadas.
 - **09/12 — Gastronomía** (dueño: "opciones más robustas con ciertos filtros"): rubro, barrio, sello y ocasión en
-  "Comer y beber"; +17 lugares (306; 142 de comer y beber); curador diario sin Maps (`docs/PLAN_GASTRONOMIA.md`).
+  "Comer y beber"; +20 lugares (309; 145 de comer y beber), con las 5 estrellas Michelin y su sello en la tarjeta
+  ("Dos estrellas Michelin" en Aramburu); curador diario sin Maps (`docs/PLAN_GASTRONOMIA.md`).
 - **09/12 — TikTok directo** (`docs/TIKTOK_AUDITORIA.md`): código listo por la API de empresas (`TIKTOK_MODE=directo`),
   **en pausa** sin monotributo ni empresa (dueño, 09/12): TikTok sigue en bandeja, 6 por día desde el 10/12, y el
   dueño publica desde la bandeja también de día ("Sí, también de día").
@@ -69,7 +70,8 @@ Horas de Buenos Aires (UTC−3).
 - Meta (dueño, 09/12): 10.000 en diciembre; desde enero, visitas reales del mes anterior + 20 %, calculada sola
   (`goal.mjs`). Con ~31 personas por día diciembre proyecta ~940: hace falta ~425 por día.
 - Gastronomía (09/12): el curador (`trig_01RJgrsxNu6q9VZd7CPSvSKM`, 15:00) corrió bien el 09/12 (+3 Icónicos en
-  producción, 3 re-verificados); lo próximo: los 8 Icónicos que faltan y los barrios sin nada. Maps sigue pausada.
+  producción, 3 re-verificados); lo próximo: 12 recomendados Michelin, 8 Icónicos y los barrios sin nada. La tarea
+  local de Maps se borró (dueño, 09/12).
 - Inglés para turistas (check 08/12): faltan en inglés ~237 lugares, 7 guías, escapadas, barrios y una agenda
   "What's on". JS en 150 de 150 kB: lo próximo que sume al paquete principal necesita liberar peso antes.
 - Feriados de redes: 25/12 y 1/1 ya tienen 2 reservas al aire libre; sumar más (y con `abreFeriado`) antes del 20/12.
