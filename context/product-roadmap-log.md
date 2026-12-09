@@ -4,6 +4,40 @@ Lo escribe la skill `daily-product-growth-engine` (comando `/mejora-diaria` y ru
 nuevo va arriba. Estados: **Propuesta** → **Aprobado (fecha)** → **Hecho (fecha, commit)** → resultado a los 7 días.
 Para aprobar alcanza con decir "Aprobado el #N".
 
+## 2026-12-09 (miércoles, lluvia 100 %; el jueves 94 %)
+
+Foto del día: 226 sesiones en diciembre (31 por día; 121 de Google), `/agenda/feriado-8-de-diciembre` con 606 impresiones (posición 8,2) y la guía de piletas con 391; 156 de 188 actividades y 42 de 281 lugares sin foto propia; lluvia 100 % hoy y 94 % mañana.
+
+### #16 · Fichas de lugares: "Con lluvia" y "Con sol" según el clima de los próximos días
+- **Frente:** UX y retención
+- **Qué es:** en Lugares y en la portada, un aviso que dice si hoy o mañana llueve y deja filtrar a lugares bajo techo (museos, teatros, bares, restaurantes) con un toque.
+- **Por qué mueve la aguja:** hoy llueve 100 % y mañana 94 %: el plan de calle de la mayoría de las fichas no sirve; hoy son 31 sesiones por día que no encuentran un plan.
+- **Qué archivos toca:** `src/pages/` de Lugares, `src/places/`, clima de `src/events/`, tests y `scripts/qa-flujos.mjs`.
+- **Impacto esperado:** 31 sesiones diarias; se mide con el evento de filtro "bajo techo" y páginas por sesión.
+- **Esfuerzo:** mediano. **Riesgo:** clasificar mal un lugar; se parte de los tipos `Museo`, `Cultura` y `Restaurante`.
+- **Plan técnico:** 1. Marcar tipos bajo techo. 2. Chip y aviso con el clima existente. 3. Tests. 4. Celular y modo oscuro.
+- **Estado:** Propuesta
+
+### #17 · Guía "Restaurantes con Bib Gourmand en Buenos Aires" con mapa y barrios
+- **Frente:** SEO/GEO
+- **Qué es:** una guía con los restaurantes Bib Gourmand de la Guía Michelin 2026 que ya están en el sitio (Anafe, Chuchú, Ácido, MN Santa Inés, Bis Bistró, La Alacena, Mengano, Reliquia, Garabato), agrupados por barrio y enlazados a sus fichas, sin precios.
+- **Por qué mueve la aguja:** exploración: las IAs citan listas con fuente; hoy sumamos 8 fichas con fuente Michelin sin una página que las reúna ni compita con las notas de Cronista e Infobae.
+- **Qué archivos toca:** `src/blog/articulos/`, banco `blog-<slug>` en `scripts/photo-pool.json`, `quality.test.ts`.
+- **Impacto esperado:** exploración; se mide en Search Console a los 14 días.
+- **Esfuerzo:** mediano. **Riesgo:** datos que cambian cada edición; fecha de verificación visible.
+- **Plan técnico:** 1. Redactar con H2 en pregunta. 2. Tabla por barrio. 3. JSON-LD ItemList. 4. Check.
+- **Estado:** Propuesta
+
+### #18 · Mensaje de WhatsApp listo para mandar el plan del finde a un grupo
+- **Frente:** marketing y viralidad
+- **Qué es:** en `/agenda/este-finde`, un botón "Mandar al grupo" con texto armado (3 ideas y el link con UTM) para compartir por WhatsApp.
+- **Por qué mueve la aguja:** 92 de 226 sesiones son directas: la gente ya comparte el link; falta que llegue armado y con la fuente de origen medible.
+- **Qué archivos toca:** `src/pages/` del finde, `src/analytics/`, tests.
+- **Impacto esperado:** 92 sesiones directas; se mide con el evento `share` y UTM de WhatsApp.
+- **Esfuerzo:** chico. **Riesgo:** texto demasiado largo; máximo 3 ideas.
+- **Plan técnico:** 1. Armar el texto con los 3 próximos planes. 2. Botón y UTM. 3. Evento sin datos personales. 4. Celular.
+- **Estado:** Propuesta
+
 ## 2026-12-08 (martes, feriado; el miércoles 9 llueve 92 %)
 
 Foto del día: 548 sesiones en diciembre (78 por día; 77 de Google, 132 de redes), 42 entradas a `/agenda/feriado-8-de-diciembre` (109 impresiones, posición 7,7), la guía de piletas con 350 impresiones y "planes con amigos sin gastar" con 40 en posición 21,1.

@@ -1,7 +1,7 @@
 # ESTADO — Che, hagamos
 
 Foto viva del proyecto. Se actualiza al final de cada tarea (protocolo de auto-memoria en `CLAUDE.md`).
-Máximo ~120 líneas: reemplazar lo viejo, no apilar. Última actualización: **08/12/2026**.
+Máximo ~120 líneas: reemplazar lo viejo, no apilar. Última actualización: **09/12/2026**.
 
 ## Corre solo (100% automático)
 
@@ -60,6 +60,7 @@ Horas de Buenos Aires (UTC−3).
   Boca (`river.test.ts`); Juegos porteños lanzados (`/juegos`, Beta; 👤 segundo juego y registro desde el tercero);
   Ideas con subsecciones y foto en toda tarjeta; medición sin robots de Meta; SEO de páginas nuevas y textos sin cortar;
   gastronomía con umbral (`docs/PLAN_GASTRONOMIA.md`, 30 fichas/día); JS de entrada en 149,6 de 150 kB.
+- 09/12: mejora diaria: 10 lugares revisados (Plaza de Mayo a Teatro Colón), 8 restaurantes Bib Gourmand nuevos (289 lugares), descripción de la guía del finde largo, propuestas #16 a #18 (👤 elegir). Sin blog ni mejora de UX ese día.
 - 07/12: propuesta de cuentas de usuario (👤 espera decisión); redes sin turnos vacíos (`reemplazo.mjs`), cola con 24 h.
 - 06/12 (resumen; detalle en `DECISIONS.md` y `docs/REDES_PLAYBOOK.md`): segunda ola del sitio, 100 % de tarjetas
   con foto real, guardián de UX/UI, SEO/GEO diario, curaduría autónoma; redes con plantilla aprobada, Threads, motor

@@ -282,4 +282,12 @@ export const PLACE_COORDS: Readonly<Record<string, readonly [number, number]>> =
   'bar-de-cao': [-34.61869, -58.39992],
   'bar-el-estano-1880': [-34.63538, -58.36815],
   'bar-la-academia': [-34.60491, -58.3925],
+  'chuchu': [-34.58982, -58.37876],
+  'garabato-bistro': [-34.54853, -58.4636],
+  'acido': [-34.58071, -58.4578],
+  'mn-santa-ines': [-34.59273, -58.46777],
+  'bis-bistro': [-34.59168, -58.38904],
+  'la-alacena-trattoria': [-34.59397, -58.42276],
+  'mengano': [-34.58897, -58.43376],
+  'reliquia': [-34.5833, -58.4391],
 };

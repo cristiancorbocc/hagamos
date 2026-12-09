@@ -148,12 +148,12 @@ export const PLACE_DETAILS: Readonly<Record<string, PlaceDetail>> = {
     tip: 'Para los conciertos gratuitos suelen entregarse entradas antes: mirá la agenda y las condiciones en el sitio oficial.',
   },
   proa: {
-    about: 'La Fundación Proa es un centro de arte contemporáneo frente a la Vuelta de Rocha, en La Boca, con muestras internacionales y una librería especializada. Su terraza tiene vista al Riachuelo.',
+    about: 'La Fundación Proa es un centro de arte contemporáneo frente a la Vuelta de Rocha, en La Boca, con muestras internacionales y una librería especializada. Su terraza-café tiene vista al Riachuelo.',
     tip: 'Combinala con Caminito: quedan a pocos metros y equilibra lo turístico con arte de primer nivel.',
   },
   quinquela: {
-    about: 'El museo ocupa la casa y el taller del pintor Benito Quinquela Martín, que retrató el puerto de La Boca. Además de su obra, tiene terrazas con esculturas y una vista única del barrio.',
-    tip: 'Subí a las terrazas: la vista del puerto explica la pintura de Quinquela mejor que cualquier cartel.',
+    about: 'El museo ocupa la casa y el taller del pintor Benito Quinquela Martín, que retrató el puerto de La Boca. Además de su obra, tiene un mirador, «El balcón de Quinquela», con vistas del barrio.',
+    tip: 'Subí al mirador: la vista del puerto explica la pintura de Quinquela mejor que cualquier cartel.',
   },
   'pasaje-lanin': {
     about: 'Una cuadra de Barracas donde el artista Marino Santa María cubrió las fachadas de las casas con mosaicos de colores. Es una galería de arte a cielo abierto, gratuita y siempre abierta.',
@@ -1393,6 +1393,46 @@ export const PLACE_DETAILS: Readonly<Record<string, PlaceDetail>> = {
     about: 'El bodegón del Club Atlético Atlanta, en el entorno del estadio de Villa Crespo, fue declarado Sitio de Interés Cultural por la Legislatura porteña. Tiene porciones abundantes, cocina casera, paredes con fotos y camisetas y es conocido por sus milanesas gigantes.',
     tip: 'Llevá hambre y andá en grupo para compartir. Confirmá la dirección exacta y la reserva en la fuente.',
     source: 'https://www.canal26.com/historia/2026/08/08/de-la-tribuna-a-la-mesa-de-villa-crespo-la-historia-del-bodegon-bohemio-que-ya-es-cultura-portena/',
+  },
+  'chuchu': {
+    about: 'Funciona dentro del Museo Nacional Ferroviario, en un edificio ferroviario cerca de la estación de Retiro, con platos clásicos y vagones de época. Es un proyecto del cocinero Facundo Kelemen y recibió un Bib Gourmand de la Guía Michelin 2026.',
+    tip: 'Combinalo con una vuelta por Retiro o la Plaza San Martín. Confirmá días, horarios y reservas en la fuente: las notas no coinciden.',
+    source: 'https://www.cronista.com/clase/gourmet/el-restaurante-en-el-museo-ferroviario-premiado-por-michelin-por-su-relacion-precio-calidad/',
+  },
+  'garabato-bistro': {
+    about: 'Un bistró de Núñez, a pocos pasos de la estación, que en la edición 2026 de la Guía Michelin entró con Bib Gourmand. Es una opción para comer bien fuera del circuito de Palermo.',
+    tip: 'Se llega fácil en tren hasta la estación Núñez. Reservá y confirmá horarios en sus canales.',
+    source: 'https://turismo.buenosaires.gob.ar/es/turismo-noticias/gu%C3%ADa-michelin-la-gastronom%C3%ADa-de-la-ciudad-de-buenos-aires-reafirma-su',
+  },
+  'acido': {
+    about: 'Un restaurante moderno y animado de Chacarita, de cocinero joven, que la Guía Michelin distingue con Bib Gourmand por su buena relación entre calidad y precio.',
+    tip: 'Según la guía no toma reservas por su sitio: llegá temprano. Confirmá días y horarios en la fuente.',
+    source: 'https://guide.michelin.com/en/ciudad-autonoma-de-buenos-aires/buenos-aires_777009/restaurant/acido',
+  },
+  'mn-santa-ines': {
+    about: 'Un bodegón de autor en una antigua panadería industrial de La Paternal, con carta que cambia cada pocas semanas. La Guía Michelin lo incluye con Bib Gourmand.',
+    tip: 'Pensalo como plan de almuerzo (la guía lo muestra con servicio de mediodía). Reservá y confirmá en la fuente.',
+    source: 'https://guide.michelin.com/en/ciudad-autonoma-de-buenos-aires/buenos-aires_777009/restaurant/mn-santa-ines',
+  },
+  'bis-bistro': {
+    about: 'Un bistró porteño de ambiente retro al fondo del Pasaje del Correo, en Recoleta, distinguido con Bib Gourmand por la Guía Michelin por su buena relación entre calidad y precio.',
+    tip: 'Queda a pasos del Cementerio de la Recoleta: sirve para cerrar un paseo por la zona. Confirmá días y horarios en la fuente.',
+    source: 'https://guide.michelin.com/en/ciudad-autonoma-de-buenos-aires/buenos-aires_777009/restaurant/bis-bistro',
+  },
+  'la-alacena-trattoria': {
+    about: 'Una trattoria de cocina italiana en la esquina de Gascón, en Palermo, reconocida con Bib Gourmand por la Guía Michelin por su buena relación entre calidad y precio.',
+    tip: 'Es un plan tranquilo de barrio: confirmá días, horarios y reservas en la fuente.',
+    source: 'https://guide.michelin.com/en/ciudad-autonoma-de-buenos-aires/buenos-aires_777009/restaurant/la-alacena-trattoria',
+  },
+  'mengano': {
+    about: 'Un restaurante sin pretensiones al que se entra tocando el timbre, con tapas informales y platos de estilo tradicional como empanaditas picantes y tostadas de tartar de cordero. Tiene Bib Gourmand de la Guía Michelin.',
+    tip: 'Según la guía no se reserva desde su sitio: confirmá cómo conseguir mesa y los horarios en la fuente.',
+    source: 'https://guide.michelin.com/en/ciudad-autonoma-de-buenos-aires/buenos-aires_777009/restaurant/mengano',
+  },
+  'reliquia': {
+    about: 'Un restaurante en una casona antigua, en una esquina clásica de Palermo, que la Guía Michelin distingue con Bib Gourmand por su buena cocina a buen precio.',
+    tip: 'Se pide reservar con anticipación para los horarios más buscados. Confirmá en la fuente.',
+    source: 'https://guide.michelin.com/en/ciudad-autonoma-de-buenos-aires/buenos-aires_777009/restaurant/reliquia',
   },
 };
 

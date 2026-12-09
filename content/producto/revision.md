@@ -1,6 +1,6 @@
 # Revisión rotativa del contenido
 
-Lo arma `scripts/revision-rotativa.mjs` el 2026-12-08. 385 ítems: 84 planes, 279 lugares y 22 guías. Con 10 por día, el ciclo completo es de 39 días. 12 nunca tuvieron fecha de revisión: van primero.
+Lo arma `scripts/revision-rotativa.mjs` el 2026-12-09. 400 ítems: 84 planes, 289 lugares y 27 guías. Con 10 por día, el ciclo completo es de 40 días. 2 nunca tuvieron fecha de revisión: van primero.
 
 Lo más viejo: sin fecha. Cada ítem revisado lleva la fecha de hoy y baja al final de la fila.
 
@@ -8,16 +8,16 @@ Lo más viejo: sin fecha. Cada ítem revisado lleva la fecha de hoy y baja al fi
 
 | # | Tipo | Ítem | Última revisión | Dónde se edita |
 |---|---|---|---|---|
-| 1 | lugar | [Plaza de Mayo y Casa Rosada](https://www.chehagamos.com/lugares/plaza-de-mayo) (`plaza-de-mayo`) | nunca | src/places/places.ts y src/places/details.ts |
-| 2 | lugar | [Plaza Flores y Basílica de San José de Flores](https://www.chehagamos.com/lugares/plaza-flores) (`plaza-flores`) | nunca | src/places/places.ts y src/places/details.ts |
-| 3 | lugar | [Plaza San Martín](https://www.chehagamos.com/lugares/plaza-san-martin) (`plaza-san-martin`) | nunca | src/places/places.ts y src/places/details.ts |
-| 4 | lugar | [Fundación Proa](https://www.chehagamos.com/lugares/proa) (`proa`) | nunca | src/places/places.ts y src/places/details.ts |
-| 5 | lugar | [Diques de Puerto Madero y Puente de la Mujer](https://www.chehagamos.com/lugares/puerto-madero) (`puerto-madero`) | nunca | src/places/places.ts y src/places/details.ts |
-| 6 | lugar | [Museo Benito Quinquela Martín](https://www.chehagamos.com/lugares/quinquela) (`quinquela`) | nunca | src/places/places.ts y src/places/details.ts |
-| 7 | lugar | [Reserva Ecológica Costanera Sur](https://www.chehagamos.com/lugares/reserva-costanera-sur) (`reserva-costanera-sur`) | nunca | src/places/places.ts y src/places/details.ts |
-| 8 | lugar | [Rosedal y Bosques de Palermo](https://www.chehagamos.com/lugares/rosedal) (`rosedal`) | nunca | src/places/places.ts y src/places/details.ts |
-| 9 | lugar | [Casco histórico de San Isidro](https://www.chehagamos.com/lugares/san-isidro) (`san-isidro`) | nunca | src/places/places.ts y src/places/details.ts |
-| 10 | lugar | [Teatro Colón](https://www.chehagamos.com/lugares/teatro-colon) (`teatro-colon`) | nunca | src/places/places.ts y src/places/details.ts |
+| 1 | lugar | [Delta de Tigre](https://www.chehagamos.com/lugares/tigre) (`tigre`) | nunca | src/places/places.ts y src/places/details.ts |
+| 2 | lugar | [Usina del Arte](https://www.chehagamos.com/lugares/usina-del-arte) (`usina-del-arte`) | nunca | src/places/places.ts y src/places/details.ts |
+| 3 | plan | [Playlist de tres momentos](https://www.chehagamos.com/idea/carta-002) (`carta-002`) | 2026-11-11 | content/missions_seed.json |
+| 4 | plan | [Una vuelta con ojos nuevos](https://www.chehagamos.com/idea/carta-003) (`carta-003`) | 2026-11-11 | content/missions_seed.json |
+| 5 | plan | [Museo de objetos cotidianos](https://www.chehagamos.com/idea/carta-006) (`carta-006`) | 2026-11-11 | content/missions_seed.json |
+| 6 | plan | [Picnic con lo que haya](https://www.chehagamos.com/idea/carta-007) (`carta-007`) | 2026-11-11 | src/content/missions_drafts_claude.json |
+| 7 | plan | [Cocina a cuatro manos](https://www.chehagamos.com/idea/carta-008) (`carta-008`) | 2026-11-11 | src/content/missions_drafts_claude.json |
+| 8 | plan | [Torneo de juegos inventados](https://www.chehagamos.com/idea/carta-009) (`carta-009`) | 2026-11-11 | src/content/missions_drafts_claude.json |
+| 9 | plan | [Exploradores de barrio](https://www.chehagamos.com/idea/carta-010) (`carta-010`) | 2026-11-11 | src/content/missions_drafts_claude.json |
+| 10 | plan | [Café con preguntas livianas](https://www.chehagamos.com/idea/carta-011) (`carta-011`) | 2026-11-11 | src/content/missions_drafts_claude.json |
 
 ## Qué se revisa en cada uno
 
@@ -29,16 +29,6 @@ Nunca inventar datos: lo que no se puede verificar en la fuente se saca o se dej
 
 ## Lo que sigue (próximos 3 días)
 
-- lugar · Delta de Tigre (nunca)
-- lugar · Usina del Arte (nunca)
-- plan · Playlist de tres momentos (2026-11-11)
-- plan · Una vuelta con ojos nuevos (2026-11-11)
-- plan · Museo de objetos cotidianos (2026-11-11)
-- plan · Picnic con lo que haya (2026-11-11)
-- plan · Cocina a cuatro manos (2026-11-11)
-- plan · Torneo de juegos inventados (2026-11-11)
-- plan · Exploradores de barrio (2026-11-11)
-- plan · Café con preguntas livianas (2026-11-11)
 - plan · Retratos a ciegas (2026-11-11)
 - plan · La torre de lo que encuentren (2026-11-11)
 - plan · Salida con regla de color (2026-11-11)
@@ -59,3 +49,13 @@ Nunca inventar datos: lo que no se puede verificar en la fuente se saca o se dej
 - plan · Picnic de manta en la plaza (2026-11-13)
 - plan · Circuito de almohadones (2026-11-13)
 - plan · Búsqueda de colores en el barrio (2026-11-13)
+- plan · Cuento con linternas (2026-11-13)
+- plan · Baile congelado (2026-11-13)
+- plan · Carpa en el living (2026-11-13)
+- plan · Pizza casera: cada uno la suya (2026-11-13)
+- plan · Búsqueda del tesoro con pistas (2026-11-13)
+- plan · Safari de plaza (2026-11-13)
+- plan · Títeres hechos en casa (2026-11-13)
+- plan · Cine en casa con entradas dibujadas (2026-11-13)
+- plan · Masa de sal para modelar (2026-11-13)
+- plan · Museo con misión secreta (2026-11-13)

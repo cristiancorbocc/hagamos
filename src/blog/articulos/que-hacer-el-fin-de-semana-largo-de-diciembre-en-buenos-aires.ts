@@ -6,7 +6,7 @@ const post: Post = {
   slug: 'que-hacer-el-fin-de-semana-largo-de-diciembre-en-buenos-aires',
   title: 'Fin de semana largo del 8 de diciembre en Buenos Aires',
   description:
-    'Qué hacer del sábado 5 al martes 8 de diciembre de 2026 en Buenos Aires: comida italiana, luthería, telescopios, ferias y conciertos gratis, día por día.',
+    'Qué se podía hacer en el finde largo del 5 al 8 de diciembre de 2026 en Buenos Aires, día por día. Para el finde del 12 al 14, mirá la agenda de este finde.',
   published: '2026-12-02',
   verified: '2026-12-02',
   sources: [

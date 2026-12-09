@@ -79,3 +79,5 @@ Formato: `- AAAA-MM-DD · agente · aprendizaje (dato que lo respalda) → qué 
   intermitentes como hoy.test): correrlo sin otra carga.
 - 08/12/2026 — curador-agenda: Fever lista toda su cartelera porteña en feverup.com/es/buenos-aires y /candlelight y cada /m/<id> da sala, dirección y horarios sin JavaScript; Ticketek, Plateanet y Movistar Arena necesitan Firecrawl (sin clave no se leen); las fichas de AllAccess casi nunca traen hora de inicio. Detalle en content/agenda/bitacora.md.
 - 09/12/2026 · curador-agenda: la hora de las fichas de AllAccess está en el HTML (`startDateString`, se lee con curl, sin JavaScript); Ticketek por Firecrawl da "Próxima Fecha" con hora pero devuelve 429 si se piden fichas en paralelo (espaciar 6 s).
+
+- 09/12/2026 (revisión rotativa): sin confirmar en fuente y por eso sacado: 'feria de plaza' (Plaza Flores) y 'esculturas' en terrazas (Quinquela). Teatro Colón y Rosedal: horarios y botes sin fuente coincidente, sin cambios.

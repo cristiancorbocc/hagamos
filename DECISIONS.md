@@ -1,5 +1,15 @@
 # DECISIONS — MVP local HAGAMOS (2026-11-10)
 
+## Mejora diaria (09/12/2026)
+
+- **Revisión rotativa (10 lugares, `verified` = 09/12):** Plaza de Mayo, Plaza Flores, Plaza San Martín, Proa, Puerto Madero, Quinquela, Reserva Costanera Sur, Rosedal, San Isidro y Teatro Colón. Cambios: Plaza Flores sin "feria de plaza" (no se confirmó en fuente) y con la basílica de Francisco; Quinquela sin "esculturas" (no confirmado) y con el mirador "El balcón de Quinquela"; Proa con "terraza-café" (confirmada en turismo.buenosaires.gob.ar). Teatro Colón: horarios de visitas guiadas con fuentes que no coinciden, queda sin horario ("confirmalo en la fuente"). Rosedal: la fuente no dice nada de botes, se deja como estaba.
+- **Lugares nuevos: 8** (meta 10 a 15: no se llegó; faltó fuente confirmada para barrio de Ajo Negro y tiempo): restaurantes Bib Gourmand de la Guía Michelin 2026 en Retiro (Chuchú), Núñez (Garabato), Chacarita (Ácido), La Paternal (MN Santa Inés), Recoleta (Bis Bistró) y Palermo (La Alacena, Mengano, Reliquia). La guía pasa de 281 a 289 lugares (3,9x → meta 750). Sin fotos nuevas: salen con la placa/referencia de su categoría (`photo: false`).
+- **Prioridad del analista hecha:** #4 (descripción de la guía del finde largo, apunta al finde del 12 al 14).
+- **Propuesta aprobada / mejora UX:** no había propuestas aprobadas; no se hizo mejora de UX hoy.
+- **Blog:** no se escribieron artículos hoy (priorizar #6 y #7 de `prioridades.md`: Navidad/Año Nuevo y su versión en inglés).
+- **Propuestas nuevas:** #16 "Con lluvia / Con sol" en Lugares según el clima, #17 Guía de restaurantes Bib Gourmand con mapa y barrios, #18 Mensaje de WhatsApp listo con el plan del finde.
+- 👤 Para el dueño: elegir propuesta (Aprobado el #N).
+
 ## Sin hora de inicio, el plan sale igual (09/12/2026, dueño)
 
 - Dueño: "Si las fichas no dicen hora de inicio pero dicen el día, tenemos que averiguarla ya sea en redes sociales y/o

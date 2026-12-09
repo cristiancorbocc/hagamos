@@ -553,3 +553,7 @@ barriochino
 belgrano
 baresnotables
 nunez
+bistró
+trattoria
+empanaditas
+tartar
