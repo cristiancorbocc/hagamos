@@ -1,5 +1,45 @@
 # DECISIONS — MVP local HAGAMOS (2026-11-10)
 
+## Respuesta del dueño a la auditoría total (09/12/2026)
+
+Informe: `docs/AUDITORIA_TOTAL_2026-12.md` (sin commitear: datos internos, repo público) y artifact privado. El dueño
+contestó las 8 "decisiones que chocan con la meta" y pidió arrancar por lo urgente.
+
+- **Redes, 6 por día desde el 10/12** ("Podemos bajar a 6 piezas por día a partir de mañana"): `CADENCIA` en
+  `scripts/social/validate.mjs` (08:00, 12:30, 15:30, 18:30, 20:30 y 22:00); salen 10:30 y 17:30. El paso a 4 sigue el
+  30/01/2027. Las piezas de mañana de esos turnos pasaron a `content/social/retiradas/`.
+- **Vigencia de 7 días, afuera** ("Podemos sacarlo… si podemos asegurar que los recursos en redes sociales no se van a
+  reutilizar rápidamente"). La regla había nacido para que la pieza le sirva a quien la vea una semana después; la
+  repetición la cuidan otros controles (fotos y clips 45 días, música 7, lugares 7, arranque del gancho 14, muletillas)
+  y se sumó el que faltaba: **locución repetida** (ningún guion de voz se reutiliza en 45 días, `sello-humano.mjs`).
+  Desde el turno de las 12:30 del 09/12 una pieza puede decir "hoy" o "este finde"; solo tiene que ser verdad el día
+  que sale (ni fechas pasadas ni eventos sin funciones). Las reservas siguen atemporales.
+- **Meta de visitas: 10.000** ("Podemos bajar la meta a 10.000"): `scripts/lib/goal.mjs`. Dato que se le dio: con ~30
+  personas por día, ni con Google duplicando cada semana diciembre pasa de ~6.100. 👤 Confirmar si los 10.000 son de
+  diciembre o de enero.
+- **Juegos: partidas más cortas, mínimo 20 minutos** ("¿Bajar el tiempo? Sí, podemos, pero un mínimo de 20'"): sin
+  empuje a 40 minutos; la partida arranca con 2 preguntas por ronda (~31 min con 2 equipos, sin sacar rondas) y un
+  test frena cualquier armado de menos de 20 (`MINUTOS_MINIMOS`). La tarjeta dice "desde unos 25 minutos".
+- **Registro: función a futuro** ("No hay necesidad de registrarte para ver planes"): hoy no se pide registro en ningún
+  lado (planes y juegos libres); la idea es un perfil con gustos para planes personalizados y más juegos
+  (`context/propuesta-cuentas-registro.md`). Ya no rige "registro desde el tercer juego".
+- **TikTok automático, bienvenido** ("Si podemos automatizar TikTok… es bienvenido"): el modo `TIKTOK_MODE=directo` ya
+  está programado; falta que TikTok apruebe la publicación directa (lo pide el dueño desde su cuenta de desarrollador,
+  gratis). Se prepara el material.
+- **Gastronomía más robusta y con filtros** ("Estamos muy flojos en bares, restaurantes, cafés y pizzería…"): se pausó
+  la tarea local que leía Google Maps (auditoría CUR-07). El proceso nuevo (sellos abiertos y verificables, muchos más
+  lugares por barrio y filtros nuevos) va como proyecto aparte.
+- **River como plan, sin cuota** ("Me gustaría que se pueda mostrar más como plan pero podemos no ponerlo como
+  requisito obligatorio"): se borró `src/blog/river.test.ts`; River y el Monumental se ofrecen como plan donde hay
+  fútbol o La Boca, sin contar.
+- **Urgente, hecho el 09/12:** portada de las 10:30 ("La Boca, en orden") y placas + video de las 18:30 redibujados con
+  el guion vigente (RED-31); firma de ClaudiA con "Asistente de IA de Che, hagamos" (CUR-06); tarea de Maps pausada;
+  "mejora semanal" local apagada (estaba prendida aunque figuraba reemplazada).
+- **Arreglo de fondo de RED-31 (placas y portadas viejas):** `cobertura.mjs --zonas-viejas` no encontraba ninguna
+  pieza desde el 08/12 (expresión sin barras invertidas); ahora también marca los sellos sin huella del guion, que se
+  redibujan sin apuro después de publicar. La portada guarda su huella (`portada.json`) y se redibuja si la pieza
+  cambió lo que muestra; el video se rearma sin apuro si sus placas o su portada se redibujaron después de armarlo.
+
 ## Mejora diaria (09/12/2026)
 
 - **Revisión rotativa (10 lugares, `verified` = 09/12):** Plaza de Mayo, Plaza Flores, Plaza San Martín, Proa, Puerto Madero, Quinquela, Reserva Costanera Sur, Rosedal, San Isidro y Teatro Colón. Cambios: Plaza Flores sin "feria de plaza" (no se confirmó en fuente) y con la basílica de Francisco; Quinquela sin "esculturas" (no confirmado) y con el mirador "El balcón de Quinquela"; Proa con "terraza-café" (confirmada en turismo.buenosaires.gob.ar). Teatro Colón: horarios de visitas guiadas con fuentes que no coinciden, queda sin horario ("confirmalo en la fuente"). Rosedal: la fuente no dice nada de botes, se deja como estaba.
