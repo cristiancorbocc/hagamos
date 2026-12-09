@@ -2,6 +2,13 @@
 
 Lo más nuevo arriba. Cada entrada: qué se arregló, qué quedó pendiente y por qué. Lo que necesita al dueño empieza con "👤 Para el dueño:".
 
+## Guardián (2026-12-09) — miércoles (nube)
+- Reporte del robot (08/12): 800 páginas, 1 problema: fuente 404 de `cur-biarritz-semana-cine-lugones-2026`; ese ítem ya no está en `curated-events.json` (lo sacó el Quality Gate), nada que arreglar. 2 fuentes de centroculturalrecoleta.org con ERR_SSL_WRONG_VERSION_NUMBER por segundo día seguido: se re-verifican mañana si se repite (el robot las ve desde Actions; puede ser del lado del sitio).
+- `events.json` ya tiene `fetchedAt` del 09/12: el importador volvió a correr. Cierro el pendiente de ayer.
+- Volátiles: lo más viejo es del 02/12 (7 días); ninguno cerca de 25. Nada que re-verificar.
+- Miércoles (schema.org): `npm run check` en verde, 3232 bloques JSON-LD en 907 páginas (Event, FAQPage, BlogPosting, TouristAttraction) sin errores.
+- `qa:visual` y `seguridad --prod` no corridos (sin Chromium/red en la sesión).
+
 ## Guardián (2026-12-08) — martes (nube)
 - Reporte del robot (07/12): 744 páginas, 0 problemas; 2 fuentes sin responder (centroculturalrecoleta.org, ERR_SSL_WRONG_VERSION_NUMBER, 2 eventos de la agenda): se miran solo si se repite.
 - `agenda-diaria` volvió a fallar hoy (07:54 UTC) en "Verificar (pruebas y build)": otra vez ortografía de /redes/p/textos (palermo, laboca, guardalo, chacarita, laburo). Sumadas a `.cspell/palabras.txt`; `npm run check` en verde. `events.json` sigue con `fetchedAt` del 04/12 (118 ítems): confirmar mañana que el importador corra.
