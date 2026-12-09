@@ -15,11 +15,10 @@ sube arriba de todo lo que necesita al dueño (las líneas con 👤).
 | 06:00 | Social media manager + equipo de redes | Nube | Instagram, Facebook, TikTok y YouTube Shorts: arma las publicaciones de mañana: 6 por día desde el 10/12/2026 (08:00, 12:30, 15:30, 18:30, 20:30 y 22:00; dueño 09/12) con su equipo (`/social-8x4`) | `content/social/` |
 | 06:00 | Robot guardián | GitHub Actions (`guardian.yml`) | Recorre todo www.chehagamos.com: páginas, links, imágenes, fuentes | `content/guardian/latest.json` y `reporte.md` |
 | 06:30 | Agente guardián (`guardian-sitio`) | Nube | Arregla lo que encontró el robot y hace un control por día | `content/guardian/bitacora.md` |
-| 08:00 | Relevamiento gastronómico | tarea programada **local** `gastronomia-umbral` (app de escritorio, 08:00; corre con la compu prendida y la app abierta) | Claude mira en el navegador la ficha pública de Maps de 30 lugares de comer y beber por día, del barrio con menos planes al de más, y anota solo el nivel (pasa-exigente 4,3★/500, pasa-amplio 4★/100, no-pasa, cerrado, no-encontrado). Sin API ni tarjeta (dueño, 08/12). Ante un CAPTCHA, para | `content/gastronomia/umbral.json`, `relevamiento.md` |
 | 07:15 | Guardián de UX/UI (`guardian-ux`) | Nube | Lee la revisión visual y los flujos de UX del robot de las 06:00, revisa a fondo una superficie por día (celular y compu, claro y oscuro), puntúa /20 y arregla hasta 3 cosas con test (ver `docs/UX_UI.md`) | `content/ux/bitacora.md` |
 | 08:30 | Contactos comerciales | Tarea **local** de la app de escritorio (`che-hagamos-contactos-comerciales`) | Lee el Gmail del proyecto (solo lectura) y suma los contactos comerciales nuevos a la planilla privada de Drive | Planilla "Che, hagamos — Contactos comerciales" (Drive del dueño) |
 | 09:00 | Propuestas de difusión | Tarea **local** de la app de escritorio (`che-hagamos-propuestas-difusion`) | Lee el Gmail del proyecto, detecta lo que la gente quiere difundir y revisa los 3 requisitos (imagen, propuesta clara, fuente pública). Si cumple, lo publica en la agenda curada y le manda al remitente el link a su actividad; si falta algo, le pide por mail foto, nombre, horario y link. Mails formales firmados por **ClaudiA** con logo (ver `docs/PROPUESTAS_DIFUSION.md`) | Agenda curada; registro privado en la carpeta de la tarea (nunca el repo) |
-| 09:00 | Mejora diaria | Nube | Lugares de todas las categorías y barrios, fotos, una mejora y el blog (con las prioridades del analista); revisa en celular y oscuro solo lo que construye (la revisión de diseño es del guardián de UX/UI) | `DECISIONS.md` |
+| 09:00 | Mejora diaria | Nube | Lugares de todas las categorías y barrios (comer y beber con la tanda de `docs/PLAN_GASTRONOMIA.md` §4: cobertura, cupo por barrio, dos fuentes, nada de Google Maps), fotos, una mejora y el blog (con las prioridades del analista); revisa en celular y oscuro solo lo que construye (la revisión de diseño es del guardián de UX/UI) | `DECISIONS.md` |
 | 10:00 diario | Analista de SEO y GEO (`analista-seo-geo`) | Nube | Auditoría técnica (`check-seo.mjs`), Search Console, GEO; mejora y publica solo (ver `docs/SEO_GEO.md`) | `content/seo/prioridades.md`, `content/seo/auditoria.md` |
 | Cada turno de redes | Robot de redes | GitHub Actions (`redes.yml`, lo dispara `infra/reloj-redes` 3 min antes y 12 después) | Placas que falten → video del turno → publicar en las 5 redes → adelantar los videos de los próximos turnos y de mañana. Publicar nunca queda bloqueado por un paso previo (08/12/2026). Auditoría: `docs/AUDITORIA_REDES_PUBLICACION.md` | `content/social/publicado/`, `public/redes/` |
 | 11:30 y 23:30 | **Orquestador / COO** (`orquestador`) | Nube | Parte con semáforo de todos los robots, agentes y redes (`scripts/orquestador.mjs`), despacha cada problema a su responsable y verifica, control de calidad "Apple" del día, una mejora medible por día y lo que necesita al dueño. A las 23:30, cierre: los 8 turnos y la cola de mañana | `content/orquestador/` (parte, bitácora, mejoras, pendientes del dueño) |
@@ -140,22 +139,24 @@ Un lugar nuevo no está terminado hasta que:
 3. `src/places/count.ts` tiene el número nuevo (contador de la portada). El test lo exige.
 4. Tiene foto real del lugar de Wikimedia Commons con crédito (`scripts/place-photos.mjs`), o `photo: false` si no hay una buena. Nunca una foto de otro lugar.
 5. Se miró en el celular y en modo oscuro. El sitemap, llms.txt, la página del lugar y su JSON-LD se arman solos con el build.
-6. Si su tipo tiene lista (`src/places/typePages.ts`, /lugares/tipo/…), entra solo; jazz va por id (sumalo a `ids`). Cuando un tipo sin lista llega a 5 lugares (peñas, stand-up, terrazas), se le arma la suya con intro propia. El grupo del filtro (comer, noche, cultura, aire libre, actividades) sale del tipo (`groupOf`); un tipo nuevo tiene que estar ahí o el typecheck falla.
+6. Si su tipo tiene lista (`src/places/typePages.ts`, /lugares/tipo/…), entra solo; jazz va por id (sumalo a `ids`). Cuando un tipo sin lista llega a 5 lugares (peñas, stand-up, terrazas), se le arma la suya con intro propia. El grupo del filtro (comer, noche, cultura, aire libre, actividades) sale del tipo (`groupOf`); un tipo nuevo tiene que estar ahí o el typecheck falla. "Comer y beber" junta toda la gastronomía, bares incluidos (`inGroup` y `GASTRO_KINDS` en `src/places/gastronomia.ts`); un tipo de comer o beber nuevo va también en su rubro (`RUBROS`).
 7. Si el lugar tiene ficha en inglés (`src/places/en.ts`, /en/places/…) y cambia su ficha en español, se actualiza la traducción (sin agregar datos). Si un lugar sale del sitio, sale también de `en.ts` (el test lo exige).
-8. **Comer y beber (dueño, 08/12/2026):** antes de publicarlo pasó el umbral de Google Maps (≥ 4,0★ y ≥ 100
-   puntuaciones): figura como `pasa` en `content/gastronomia/umbral.json`. Lugar nuevo de comer o beber = primero
-   candidato en `content/gastronomia/candidatos.json` (id, nombre, barrio, pilar, especialidad, sello, fuente).
+8. **Comer y beber (dueño, 09/12/2026):** dos fuentes independientes y un sello vigente (Guía Michelin, ranking con
+   edición, Restaurante Icónico, Bar Notable) o 2 años o más abierto. **Nada de Google Maps.** Lugar nuevo de comer o
+   beber = primero candidato en `content/gastronomia/candidatos.json` (id, nombre, rubro, barrio, dirección, sello,
+   fuentes y lo que falta). Su sello va en `SELLOS_DE` (`src/places/gastronomia.ts`). Proceso: `docs/PLAN_GASTRONOMIA.md`.
 La investigación cruda de cada tanda queda en `content/research/`.
 
-## Gastronomía: relevamiento diario (dueño, 08/12/2026)
-La mejora diaria, todos los días, con `content/gastronomia/relevamiento.md` (lo deja la tarea de las 08:00):
-0. **Mientras el dueño no confirme el corte (exigente 4,3★/500/10 años o amplio 4★/100/2 años), no se saca ni se publica nada por el umbral.**
-1. Lo que **está en el sitio y no pasa** (o está cerrado) sale ese día (de `places.ts`, `details.ts`, `coords.ts`,
-   `photos.ts`, `en.ts` y `count.ts`). Lo **no encontrado** se revisa (nombre o `consulta`) antes de sacarlo.
-2. Los candidatos que **pasan** se publican con ficha completa (fuente abierta, ≥ 2 años abierto, foto, coordenadas).
-3. Mantiene **≥ 30 candidatos sin chequear** en `candidatos.json`, investigados en fuentes abiertas (medios, Turismo
-   BA, Bares Notables), empezando por los barrios del final de la tabla "Avance por barrio" (menos planes) y por
-   las especialidades sin cobertura de `docs/PLAN_GASTRONOMIA.md`. Nunca nombres sin fuente.
+## Gastronomía: tanda diaria con sellos abiertos (dueño, 09/12/2026)
+Reemplaza al relevamiento de Google Maps (pausado el 09/12, auditoría CUR-07). Hoy lo hace la mejora diaria dentro de
+sus 10 a 15 lugares; detalle en `docs/PLAN_GASTRONOMIA.md` §4:
+1. `node scripts/gastronomia-cobertura.mjs` → `content/gastronomia/cobertura.md` (barrios y rubros con menos).
+2. Cupo de 10 por día, 2 por barrio como máximo y al menos 1 por zona: primero candidatos con sello, después los
+   barrios de arriba de la tabla y los rubros en 0.
+3. Cada uno con dos fuentes independientes, sello vigente o 2 años abierto, coordenadas de OpenStreetMap y foto
+   (exacta de Commons o de referencia de su rubro). Sin precios ni horarios garantizados.
+4. Lo publicado sale de `candidatos.json` y se repone hasta 20 o más. Edición nueva de un sello = revisar la lista
+   entera ese día (sumar los nuevos, sacar los vencidos).
 
 ## Revisión always-on (04/12/2026)
 El dueño pidió que la optimización del sitio y la revisión a detalle de todos los planes sea permanente ("no debe

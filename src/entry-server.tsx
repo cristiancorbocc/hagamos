@@ -110,3 +110,5 @@ export { hoyOgFiles } from './hoy/og';
 export { LANDING_ALIASES } from './events/landings';
 export { todayInBuenosAires };
 export { AGENDA_EVENTS, AVAILABLE_MISSIONS, PLACES, POSTS, photoCoverage, headersFile, llmsTxt, markdownFiles, openDataFiles, renderDocument, robotsTxt, securityTxt, seoPages, sitemapXml };
+// Para scripts/gastronomia-cobertura.mjs (no llega al navegador).
+export { RUBROS, SELLOS, coberturaGastro } from './places/gastronomia';

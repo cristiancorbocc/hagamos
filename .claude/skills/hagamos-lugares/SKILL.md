@@ -32,7 +32,9 @@ Checklist completo en `docs/AGENTES.md` → "Al sumar un lugar". Resumen:
 Fuentes que sirven: sitio oficial, redes oficiales del lugar, Ciudad de Buenos Aires (Bares Notables), medios
 confiables. Nunca reseñas copiadas ni datos de Google Maps guardados.
 
-**Comer y beber (dueño, 08/12/2026):** solo entra con buena nota y muchas opiniones en Google Maps, años abierto y
-fuente abierta reciente. Corte por confirmar: exigente (≥ 4,3★, ≥ 500, ≥ 10 años) o amplio (≥ 4★, ≥ 100, ≥ 2 años).
-Se chequea sin API, en el navegador (tarea local `gastronomia-umbral`, 30 por día), y se anota solo el nivel en
-`content/gastronomia/umbral.json`, nunca la nota ni la cantidad. Plan: `docs/PLAN_GASTRONOMIA.md`.
+**Comer y beber (dueño, 09/12/2026: "opciones más robustas con ciertos filtros"):** entra con dos fuentes
+independientes y un sello vigente con lista abierta (Guía Michelin, ranking con edición como 50 Top Pizza, Restaurante
+Icónico, Bar Notable) o 2 años o más abierto. Nada de Google Maps: el umbral de estrellas quedó afuera (auditoría
+CUR-07). El sello va en `SELLOS_DE` (`src/places/gastronomia.ts`) y sale solo en filtros, tarjeta y ficha. Tanda diaria
+con `node scripts/gastronomia-cobertura.mjs` (10 por día, 2 por barrio, 1 por zona) y candidatos en
+`content/gastronomia/candidatos.json`. Proceso completo: `docs/PLAN_GASTRONOMIA.md`.

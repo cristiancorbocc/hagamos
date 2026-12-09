@@ -1,121 +1,107 @@
-# Plan de gastronomía: guía de cafés, bares, pizzerías y restaurantes
+# Plan de gastronomía: comer y beber en Buenos Aires
 
-Plan del 08/12/2026 a partir del pedido del dueño ("el porteño ya recorrió lo emblemático y busca otras
-opciones"). Estado: **estructura aprobada; el umbral se chequea a mano en el navegador, sin API ni tarjeta (dueño, 08/12/2026). Corte por confirmar.**
+Proceso vigente desde el **09/12/2026**. Dueño: «Estamos muy flojos en planes de bares, restaurantes, cafés y
+pizzería. Necesito que tengamos opciones más robustas con ciertos filtros. Si podemos mejorar el proceso genial».
+Reemplaza al umbral de estrellas de Google Maps del 08/12, pausado el 09/12 por la auditoría (CUR-07): que un agente
+lea Maps va contra sus condiciones. **Nada se lee, se copia ni se guarda de Google Maps**: ni notas, ni opiniones, ni
+fotos, ni horarios, ni direcciones. El botón "Cómo llegar" sigue: arma un link con la dirección y no lee nada.
 
-## 1. Dónde estamos (08/12/2026)
+## 1. Dónde estamos
 
-~115 lugares de comer y beber, casi todos del mismo sello: **emblemático**.
+Foto del día: `node scripts/gastronomia-cobertura.mjs` → `content/gastronomia/cobertura.md` (no editar a mano).
+Al 09/12/2026: **139 lugares de comer y beber** de 303. Por rubro: restaurantes 20, parrillas 6, bodegones 23,
+pizzerías 14, cafés 41, bares 64, heladerías 6 (un bar notable cuenta como café y como bar). Con sello: Guía Michelin
+15, ranking internacional 2, Restaurante Icónico 13, Bar Notable 33. Barrios de la Ciudad con lugares en la guía y
+ninguno de comer y beber: Agronomía, Constitución, Parque Avellaneda, Versalles, Villa Real, Villa Riachuelo y Villa
+Soldati. Flojos: parrillas, heladerías y pizzerías.
 
-| Pilar | Hoy | Tipos actuales |
-|---|---|---|
-| Cafés | ~39 | Bar notable 29 (mezcla cafés y bares), Café y bar 4, Café de especialidad 6 |
-| Bares | ~29 | Coctelería 19, Cervecería 6, Terraza 4 |
-| Pizzerías | 12 | Todas clásicas (Corrientes y de barrio) |
-| Restaurantes | ~37 | Bodegón 17, Restaurante 9, Parrilla 5, Heladería 6 |
+## 2. Qué entra (las cuatro)
 
-Huecos: casi nada "de barrio" fuera del circuito, casi nada de cocinas del mundo, ninguna vermutería, bar de vinos,
-pizza napolitana, panadería-café, brunch, ramen, cocina armenia, peruana de barrio, boliviana, etc.
+1. **Fuente abierta y reciente** que confirme que existe y funciona: sitio o redes oficiales del lugar, Turismo BA, la
+   Ciudad, la lista de un sello o un medio con fecha. Va en `source` (`details.ts`) y `verified` (`places.ts`).
+2. **Triangulación: dos fuentes independientes** que coincidan en nombre, dirección y rubro. La lista de un sello
+   cuenta como una; la otra confirma que sigue abierto (del lugar, o un medio de los últimos 12 meses). Dos páginas
+   del mismo sitio son una sola fuente. Si discrepan en un dato (año de apertura, chef, teléfono), ese dato no se
+   afirma.
+3. **Sello o trayectoria.** Con un sello vigente (sección 3) alcanza. Sin sello: **2 años o más abierto** (dueño,
+   08/12: nada de aperturas recientes), confirmado en una fuente.
+4. **Sin precios ni horarios garantizados** en ningún lado ("confirmalo en la fuente"). `why`, `about` y `tip` son
+   texto propio con lo que dicen las fuentes; nunca reseñas copiadas.
 
-## 2. Filtro de entrada (dueño, 08/12/2026)
+Los "sellos" editoriales del plan del 08/12 (emblemático, joya de barrio, nueva escuela) quedaron afuera: no se
+pueden verificar.
 
-Todo lugar de comer o beber que recomendemos tiene que cumplir **las cuatro**:
+## 3. Sellos: solo listas abiertas y con fecha
 
-1. **≥ 4,0 estrellas en Google Maps.**
-2. **≥ 100 personas que puntuaron** en Google Maps.
-3. **Trayectoria:** al menos 2 años abierto (nada de aperturas recientes, memoria del 08/12).
-4. **Fuente abierta y reciente** que confirme que existe y está abierto (sitio oficial, redes del lugar, Ciudad, medio).
+| Sello | Qué incluye | Lista abierta | Se revisa |
+|---|---|---|---|
+| Guía Michelin | Estrellas, Bib Gourmand y recomendados con nombre | guide.michelin.com y la nota de la ceremonia 2026 | Cada edición (la de 2026 fue el 30/07) |
+| Ranking internacional | Puesto en un ranking con edición: 50 Top Pizza Latinoamérica, The World's 50 Best | La página de la lista del año | Cada edición |
+| Restaurante Icónico | Restaurantes con historia, de la Ciudad y la AHRCC (24 en septiembre de 2026) | Turismo BA, categoría "Restaurante Icónico" | Cuando la Ciudad la actualiza |
+| Bar Notable | Catálogo de Cafés, Bares, Billares y Confiterías Notables (Resolución 1225/2026) | Boletín Oficial de la Ciudad | Cuando cambia el catálogo |
 
-El chequeo de Maps se usa **solo como umbral**: se guarda "pasó el umbral el AAAA-MM-DD", nunca la nota, la
-cantidad ni reseñas (regla de `hagamos-lugares`). Se re-chequea con la verificación de cada 45 días; si baja del
-umbral, sale.
+- Cada sello va en `SELLOS_DE` (`src/places/gastronomia.ts`) con `detalle` (distinción y edición) y `fuente` propia
+  si el lugar tiene página en la lista. Los de tipo "Bar notable" lo tienen solos.
+- **Edición nueva = se revisa la lista entera ese día:** los nuevos pasan a candidatos con sello (van primero) y los
+  sellos que ya no están se sacan. Un sello vencido se saca, no se deja.
+- Las guías de medios ("las mejores pizzerías", Time Out, notas con fecha) sirven de fuente y para triangular, pero
+  no son sello: son muchas, cambian y no tienen edición fija. Si un medio publica un ranking anual con puestos, se
+  evalúa como ranking.
+- **Sello nuevo** (por ejemplo, Latin America's 50 Best Restaurants): se suma a `SELLOS` con su lista abierta y
+  aparece solo en filtros, tarjeta y ficha. Test: cada sello deja al menos 2 lugares.
+- `sellosPorConfirmar` en `content/gastronomia/candidatos.json`: lugares ya publicados con un sello probable que
+  falta confirmar (El Tokio y El Buzón en el catálogo de Notables, Florería Atlántico en 50 Best).
 
-**Cómo se chequea (dueño, 08/12/2026: "no quiero poner la tarjeta"):** sin API. La tarea programada local
-`gastronomia-umbral` (08:00) abre la ficha pública de Maps de 30 lugares por día y anota con
-`scripts/gastronomia-umbral.mjs --anotar` solo el nivel: `pasa-exigente` (≥ 4,3★ y ≥ 500), `pasa-amplio`
-(≥ 4★ y ≥ 100), `no-pasa`, `cerrado` o `no-encontrado`. Así sirve cualquiera de los dos cortes en juego.
+## 4. Proceso diario: la tanda
 
-👤 **Corte por confirmar:** la sesión de River informó "El exigente (4,3)" (4,3★, 500, 10 años); acá el dueño había
-pedido 4★/100 (2 años). Hasta que confirme, el relevamiento sigue pero no saca ni publica nada.
+1. `node scripts/gastronomia-cobertura.mjs` y leer `content/gastronomia/cobertura.md`.
+2. **Cupo: 10 por día, 2 por barrio como máximo, al menos 1 por zona** (Centro, Palermo y Chacarita, Norte, Sur,
+   Oeste). Orden: primero los candidatos con sello vigente, después los barrios de arriba de la tabla (los que tienen
+   menos) y los rubros en 0 de cada barrio, y por último los rubros flojos de toda la guía.
+3. Cada uno pasa la sección 2 y se carga completo, como cualquier lugar (`docs/AGENTES.md` → "Al sumar un lugar"):
+   - `places.ts`: zona con `zoneOfBarrio` y `verified` de hoy.
+   - `details.ts`: `about` de 25 palabras o más, `tip` y `source`.
+   - Coordenadas de **OpenStreetMap** (Nominatim, un pedido por segundo, User-Agent de la marca). El barrio es el de
+     la dirección según OSM; en la Ciudad, la vereda par de una calle este-oeste es la del sur.
+   - `count.ts`.
+   - Foto: la exacta de Commons (mirada antes) o `photo: false`, que lleva una foto de referencia de su rubro
+     ("Foto ilustrativa"). Un "Bar notable" necesita foto propia (el test lo pide).
+4. Lo publicado sale de `candidatos.json`. Se repone hasta tener **20 candidatos o más** con fuente: barrios del
+   final de la tabla, rubros flojos y listas de sellos primero. Campos: `id`, `nombre`, `rubro`, `barrio` (si se
+   sabe), `direccion`, `sello` (si tiene), `fuentes` y `falta`. Un test frena campos de más y links de Google.
+5. **Re-verificación cada 45 días** (comer y beber es volátil): `scripts/revision-rotativa.mjs` los trae al lote del
+   día. Lo que cerró o no se puede confirmar sale ese mismo día de todos lados (`places.ts`, `details.ts`,
+   `coords.ts`, `photos.ts`, `en.ts`, `count.ts`, `SELLOS_DE`).
+6. `npm run check` en verde, commit y push. Una línea en `ESTADO.md` con la cantidad y los barrios.
 
-## 3. Estructura: pilar × sello × especialidad
+## 5. Cómo se ve en el sitio
 
-Cada lugar tiene tres datos:
+- `/lugares?tipo=comer` es **"Comer y beber"**: toda la gastronomía, bares incluidos (que siguen también en "Salir de
+  noche", con `inGroup`).
+- A la vista, el **rubro**: Restaurantes, Parrillas, Bodegones, Pizzerías, Cafés, Bares y Heladerías. En "Filtros · n":
+  **barrio** (agrupado por zona, con cantidad), **sello** y **ocasión** (Con chicos, Clásicos porteños). Las opciones
+  que dejarían la lista vacía no aparecen. Todo queda en la dirección, por ejemplo
+  `?tipo=comer&rubro=pizzerias&barrio=palermo&sello=michelin&ocasion=clasicos`. Un link con `rubro`, `sello` u `ocasion`
+  abre directo en "Comer y beber". Medición: `filtro` con `rubro`, `barrio`, `sello` y `ocasion`.
+- **Tarjeta:** un solo sello, el más pesado ("Estrella Michelin", "Bib Gourmand", "50 Top Pizza", "Restaurante
+  Icónico"). **Ficha:** fila "Sello" o "Sellos" con link a cada lista, y la pregunta "¿Qué reconocimientos tiene…?"
+  (también en el JSON-LD).
+- `/lugares/tipo/bares-notables` sale del sello, no del tipo.
+- **Ocasiones:** solo las que salen de datos. "Con chicos" es `kids`; "Clásicos porteños" es Bar Notable o
+  Restaurante Icónico. Una ocasión nueva ("al aire libre", "para ir tarde") entra solo si hay un dato verificable
+  para marcarla en cada lugar y deja 2 lugares o más (test).
+- Código: `src/places/gastronomia.ts`, `src/pages/PlacesPage.tsx` y `src/places/gastronomia.test.tsx`.
 
-- **Pilar** (lo que el dueño nombró): Cafés · Bares · Pizzerías · Restaurantes.
-- **Sello** (para el porteño que ya hizo lo clásico):
-  - **Emblemático:** notables, históricos, los de siempre (lo que tenemos hoy).
-  - **Joya de barrio:** el lugar que el barrio defiende, fuera del circuito turístico. Es el foco del porteño.
-  - **Nueva escuela:** cocina de autor o propuesta moderna, con ≥ 2 años y el umbral de reseñas.
-- **Especialidad** (subcategoría, una o dos por lugar). Cada especialidad con 5 lugares o más tiene su propia
-  página `/lugares/tipo/...` (regla de páginas por tipo: nunca flacas).
+## 6. Quién la hace
 
-### Especialidades propuestas
+Por ahora, la **mejora diaria** (09:00, nube) dentro de su paso de lugares. 👤 Propuesta en `DECISIONS.md`: una rutina
+propia, "Curador gastronómico", a las 15:00. Esa franja no comparte el cupo de uso con los curadores de las 01:00.
 
-**Cafés**
-- Cafés notables (ya existe)
-- Café de especialidad (ya existe)
-- Panaderías y cafés de masa madre
-- Brunch y desayunos
-- Confiterías y salones de té (medialunas, masas, tortas)
-- Cafés con libros, arte o música
+## 7. Metas
 
-**Bares**
-- Bares notables (ya existe)
-- Coctelerías (ya existe)
-- Cervecerías artesanales (ya existe)
-- Vermuterías
-- Bares de vino y vinotecas con copas
-- Bares de tapas y picadas
-- Terrazas y bares con vista (ya existe como tipo)
-
-**Pizzerías**
-- Pizza al molde / media masa porteña (las clásicas de hoy)
-- Pizza a la piedra / al tacho
-- Pizza napolitana (nueva ola)
-- Pizza al corte y de barra
-- Fainá, fugazzeta y especialidades porteñas (nota editorial dentro de las clásicas)
-
-**Restaurantes**
-- Parrillas (ya existe) — separar "de barrio" de las de Palermo/San Telmo
-- Bodegones (ya existe)
-- Cantinas italianas y pastas caseras
-- Cocina de autor / nueva cocina argentina
-- Cocinas de las colectividades: peruana, coreana (Flores), china y taiwanesa (Barrio Chino), armenia (Palermo),
-  árabe y de Medio Oriente, judía/ídish (Villa Crespo y Once), boliviana y paraguaya (Liniers), japonesa y ramen,
-  mexicana, venezolana
-- Empanadas y cocina del norte
-- Pescados y mariscos
-- Sangucherías, milanesas y minutas
-- Hamburgueserías
-- Veggie y vegana
-- Heladerías (ya existe)
-
-## 4. Cómo se ve en el sitio
-
-- `/lugares?tipo=comer` suma chips de pilar (Cafés · Bares · Pizzerías · Restaurantes) y un chip de sello
-  ("Emblemáticos" · "Joyas de barrio" · "Nueva escuela").
-- Cada especialidad con ≥ 5 lugares: página propia con intro, mapa, tabla comparativa (sin precios ni horarios) y
-  preguntas frecuentes (SEO/GEO: "¿Dónde comer ramen en Buenos Aires?", "Vermuterías en Buenos Aires", "Pizza
-  napolitana en Buenos Aires", "Comida coreana en Flores").
-- Una guía madre en el blog: "Dónde comer en Buenos Aires si ya conocés los clásicos" (por barrio y por antojo).
-- Armá tu salida y el decisor usan pilar + sello: a un porteño le propone primero "joya de barrio".
-
-## 5. Cambios de datos (técnico)
-
-En `src/places/places.ts`, campos opcionales nuevos solo para los de comer y beber:
-- `sello?: 'emblematico' | 'barrio' | 'nueva-escuela'`
-- `especialidad?: Especialidad[]`
-- `umbral?: string` — fecha (AAAA-MM-DD) en que pasó ≥ 4,0 y ≥ 100 en Maps. Obligatorio para los nuevos;
-  test que lo exige y lo vence a los 45 días.
-Los `kind` actuales se mantienen (no se rompe nada); el pilar se deriva del `kind`.
-
-## 6. Ritmo
-
-- Umbral: tarea local diaria `gastronomia-umbral` (08:00, 30 por día, sin costo), del barrio con menos planes
-  al de más (dueño, 08/12/2026). Ver `docs/AGENTES.md` → Gastronomía.
-- Fase 1 (esta semana): campos nuevos + sello a los ~115 actuales + 40 lugares nuevos priorizando especialidades
-  sin cobertura (vermuterías, napolitanas, colectividades, panaderías, cantinas).
-- Fase 2: 10 por día hasta llegar a ~300 de comer y beber, siempre con el filtro de entrada.
-- Meta de cobertura: cada especialidad con ≥ 5 lugares y cada zona (Centro, Palermo, Norte, Sur, Oeste) con
-  joyas de barrio en los cuatro pilares.
+- De 139 a **300 lugares de comer y beber** al ritmo de 10 por día (≈ 26/12/2026).
+- Cada barrio de la Ciudad con 3 o más, y cada zona con los 7 rubros.
+- El 100 % con sello vigente o trayectoria verificada; ningún sello vencido.
+- Las especialidades del plan del 08/12 siguen como norte para elegir candidatos: vermuterías, pizza napolitana,
+  cocinas de las colectividades, panaderías y cantinas. Cuando una llega a 5 lugares, tiene su página
+  `/lugares/tipo/…`.

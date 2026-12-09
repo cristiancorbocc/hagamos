@@ -166,3 +166,41 @@ export function pasaGastro(p: Place, f: GastroFiltro): boolean {
 
 /** Cuántos filtros de gastronomía hay puestos (el rubro no cuenta: está a la vista, no en el panel). */
 export const gastroActivos = (f: GastroFiltro): number => [f.barrio, f.sello, f.ocasion].filter((x) => x !== 'all').length;
+
+export interface CoberturaBarrio {
+  barrio: string;
+  zona: string;
+  /** Lugares de comer y beber (cada uno una vez, aunque cuente en dos rubros). */
+  total: number;
+  rubros: Record<RubroId, number>;
+}
+
+export interface CoberturaGastro {
+  total: number;
+  rubros: Record<RubroId, number>;
+  sellos: Record<SelloId, number>;
+  /** Los barrios de la Ciudad con lugares en la guía (sin escapadas), del que tiene menos comer y beber al que tiene más. */
+  barrios: CoberturaBarrio[];
+}
+
+/** Cobertura de comer y beber: la tanda diaria arranca por los barrios y rubros con menos (scripts/gastronomia-cobertura.mjs). */
+export function coberturaGastro(places: readonly Place[]): CoberturaGastro {
+  const ceros = () => Object.fromEntries(RUBROS.map((r) => [r.id, 0])) as Record<RubroId, number>;
+  const barrios = new Map<string, CoberturaBarrio>();
+  for (const p of places) if (p.zone !== 'Escapadas' && !barrios.has(p.barrio)) barrios.set(p.barrio, { barrio: p.barrio, zona: p.zone, total: 0, rubros: ceros() });
+  const rubros = ceros();
+  const sellos = Object.fromEntries(SELLOS.map((s) => [s.id, 0])) as Record<SelloId, number>;
+  let total = 0;
+  for (const p of places.filter(esGastronomia)) {
+    total++;
+    const b = barrios.get(p.barrio);
+    if (b) b.total++;
+    for (const r of RUBROS) {
+      if (!enRubro(p, r.id)) continue;
+      rubros[r.id]++;
+      if (b) b.rubros[r.id]++;
+    }
+    for (const s of new Set(sellosDe(p).map((x) => x.sello))) sellos[s]++;
+  }
+  return { total, rubros, sellos, barrios: [...barrios.values()].sort((a, b) => a.total - b.total || a.barrio.localeCompare(b.barrio, 'es')) };
+}

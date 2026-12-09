@@ -1,3 +1,4 @@
+import { readFileSync } from 'node:fs';
 import { render, screen, within } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
 import { afterEach, describe, expect, it } from 'vitest';
@@ -6,7 +7,9 @@ import { ALL_MISSIONS } from '../content/catalog';
 import { PlacesPage, gastroFromQuery } from '../pages/PlacesPage';
 import { RouterProvider } from '../router';
 import { memoryStore } from '../test/fixtures';
-import { GASTRO_KINDS, OCASIONES, RUBROS, SELLOS, SELLOS_DE, enRubro, esGastronomia, ocasionesDe, selloDeTarjeta, sellosDe } from './gastronomia';
+// @ts-expect-error módulo JS de scripts sin tipos
+import { coberturaMarkdown } from '../../scripts/gastronomia-cobertura.mjs';
+import { GASTRO_KINDS, OCASIONES, RUBROS, SELLOS, SELLOS_DE, coberturaGastro, enRubro, esGastronomia, ocasionesDe, selloDeTarjeta, sellosDe } from './gastronomia';
 import { PLACES, groupOf, inGroup } from './places';
 import { TYPE_PAGES, placesOfType } from './typePages';
 
@@ -154,5 +157,52 @@ describe('gastronomía: ficha', () => {
     expect(within(sellos as HTMLElement).getByRole('link', { name: 'Restaurante Icónico de Buenos Aires' }).getAttribute('href')).toContain('turismo.buenosaires.gob.ar');
     expect(within(sellos as HTMLElement).getByRole('link', { name: 'Bar Notable de la Ciudad de Buenos Aires' }).getAttribute('href')).toContain('boletinoficial.buenosaires.gob.ar');
     expect(screen.getByText('¿Qué reconocimientos tiene Miramar?')).toBeInTheDocument();
+  });
+});
+
+interface Candidato { id: string; nombre: string; rubro: string; barrio?: string; direccion?: string; sello?: string; fuentes: string[]; falta: string }
+const CANDIDATOS = JSON.parse(readFileSync('content/gastronomia/candidatos.json', 'utf8')) as {
+  candidatos: Candidato[];
+  sellosPorConfirmar: { id: string; sello: string; falta: string }[];
+};
+
+describe('gastronomía: candidatos y cobertura', () => {
+  it('cada candidato tiene rubro, fuente abierta y lo que le falta; nada de Google Maps', () => {
+    const campos = new Set(['id', 'nombre', 'rubro', 'barrio', 'direccion', 'sello', 'fuentes', 'falta']);
+    const ids = new Set<string>();
+    for (const c of CANDIDATOS.candidatos) {
+      expect(ids.has(c.id), c.id).toBe(false);
+      ids.add(c.id);
+      // Campos fijos: ni notas, estrellas ni opiniones copiadas de un mapa.
+      expect(Object.keys(c).filter((k) => !campos.has(k)), c.id).toEqual([]);
+      expect(PLACES.some((p) => p.id === c.id), `${c.id} ya está publicado: sale de candidatos`).toBe(false);
+      expect(RUBROS.map((r) => r.id), c.id).toContain(c.rubro);
+      if (c.sello) expect(SELLOS.map((s) => s.id), c.id).toContain(c.sello);
+      expect(c.fuentes.length, c.id).toBeGreaterThan(0);
+      for (const f of c.fuentes) expect(f, c.id).toMatch(/^https:\/\/(?!(?:www\.)?(?:google\.|goo\.gl|maps\.))/);
+      expect(c.falta.length, c.id).toBeGreaterThan(20);
+    }
+  });
+
+  it('los sellos por confirmar son de lugares publicados que todavía no lo tienen', () => {
+    for (const s of CANDIDATOS.sellosPorConfirmar) {
+      const p = PLACES.find((x) => x.id === s.id);
+      expect(p, s.id).toBeDefined();
+      expect(SELLOS.map((x) => x.id), s.id).toContain(s.sello);
+      expect(sellosDe(p!).map((x) => x.sello), s.id).not.toContain(s.sello);
+    }
+  });
+
+  it('la cobertura arranca por los barrios con menos y suma los que solo tienen candidatos', () => {
+    const c = coberturaGastro(PLACES);
+    expect(c.total).toBe(PLACES.filter(esGastronomia).length);
+    expect(c.barrios.every((b) => b.zona !== 'Escapadas')).toBe(true);
+    expect(c.barrios[0]!.total).toBeLessThanOrEqual(c.barrios.at(-1)!.total);
+    expect(c.sellos.michelin).toBe(15);
+    const md: string = coberturaMarkdown(c, RUBROS, SELLOS, { candidatos: [{ id: 'x', nombre: 'X', rubro: 'cafes', barrio: 'Barrio Nuevo', fuentes: ['https://example.com'], falta: 'todo' }], sellosPorConfirmar: [] }, '2026-12-09');
+    expect(md).toContain('| Barrio Nuevo | — | 0 |');
+    expect(md.indexOf('| Barrio Nuevo |')).toBeLessThan(md.indexOf(`| ${c.barrios.at(-1)!.barrio} |`));
+    expect(md).toContain('Quedan menos de 20');
+    expect(md).not.toMatch(/\bapp\b/i);
   });
 });

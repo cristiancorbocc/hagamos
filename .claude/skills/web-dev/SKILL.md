@@ -44,7 +44,7 @@ Sitio estático: React 19 + Vite + TypeScript strict, prerenderizado. Sin backen
 - **Agenda** (`AgendaPage.tsx`): cuándo (`AgendaFilter` = today / weekend / week / all, o un día puntual), categoría,
   gratis, zona y barrio. Las páginas temáticas (`/agenda/gratis`, `/agenda/este-finde`, `/agenda/<fecha-especial>`)
   son "landings" que arrancan con un filtro fijo. El estado vive en la URL (links compartibles, botón Atrás).
-- **Lugares** (`PlacesPage.tsx`): por zona, tipo (`PlaceKind`) y "Abierto ahora"; 24 tarjetas iniciales y "Mostrar más" (`PAGE_SIZE`, `shareBudget`), índice liviano de todas las fichas; fichas en `PlaceDetailPages.tsx`.
+- **Lugares** (`PlacesPage.tsx`): por zona, tipo (`PlaceKind`) y "Abierto ahora"; en "Comer y beber" (`?tipo=comer`, toda la gastronomía con bares incluidos), rubro a la vista y barrio, sello y ocasión en el panel (`src/places/gastronomia.ts`: `RUBROS`, `SELLOS`, `SELLOS_DE`, `pasaGastro`; `?rubro=`, `?barrio=`, `?sello=`, `?ocasion=`); 24 tarjetas iniciales y "Mostrar más" (`PAGE_SIZE`, `shareBudget`), índice liviano de todas las fichas; fichas en `PlaceDetailPages.tsx`.
 - **Búsqueda** (`SearchPage.tsx`): sobre agenda + lugares + guías. El texto de la persona nunca va a Analytics.
 - Barra de filtros con test: `src/components/filterBar.test.tsx`.
 

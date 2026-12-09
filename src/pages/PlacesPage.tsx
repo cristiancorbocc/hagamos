@@ -1,4 +1,4 @@
-import { useEffect, useMemo, useState, useTransition } from 'react';
+import { useEffect, useMemo, useRef, useState, useTransition } from 'react';
 import { abiertoAhora, ahoraEnBA, conHorarioConocido, esFeriado, PASEO_CALLEJERO } from '../places/horarios';
 import { PHOTO_CREDITS_PATH, barrioPath, placePath } from '../places/paths';
 import { ESCAPADAS } from '../escapadas/escapadas';
@@ -127,6 +127,16 @@ export function PlacesPage({ now }: { now?: Date } = {}) {
   // Gastronomía (dueño, 09/12/2026): con "Comer y beber" puesto aparecen el rubro a la vista y barrio, sello y ocasión en el panel.
   const comer = tipo === 'comer';
   const setGastro = (g: Partial<GastroFiltro>) => change(() => setGastroNow((x) => ({ ...x, ...g })));
+  // Si se entra con ?rubro=heladerias, el chip activo queda a la vista: la fila se corre sola, la página no.
+  const filaRubro = useRef<HTMLDivElement>(null);
+  useEffect(() => {
+    const fila = filaRubro.current;
+    const activo = fila?.querySelector<HTMLElement>('[aria-pressed="true"]');
+    if (!fila || !activo) return;
+    const f = fila.getBoundingClientRect();
+    const a = activo.getBoundingClientRect();
+    if (a.right > f.right || a.left < f.left) fila.scrollLeft += a.left - f.left - 16;
+  }, [comer, gastro.rubro]);
 
   useEffect(() => {
     if (typeof window === 'undefined' || !window.location.pathname.startsWith('/lugares')) return;
@@ -215,7 +225,7 @@ export function PlacesPage({ now }: { now?: Date } = {}) {
         </div>
         {/* Gastronomía (09/12/2026): con "Comer y beber" puesto, el rubro también va a la vista. */}
         {comer && (
-          <div className="quick-audience chip-row" role="group" aria-label="Rubro">
+          <div ref={filaRubro} className="quick-audience chip-row" role="group" aria-label="Rubro">
             <button type="button" className="btn btn--chip" aria-pressed={gastro.rubro === 'all'} onClick={() => setGastro({ rubro: 'all' })}>
               Todos
             </button>

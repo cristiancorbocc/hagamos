@@ -17,7 +17,8 @@ actualización: 06/12/2026.
    `qa:flujos`).
 3. **Filtros**: en una fila que se desliza en el celular; el activo se ve (fondo naranja y ✓ o `aria-pressed`);
    cuántos resultados quedan, a la vista; **"Limpiar filtros" en un toque** cuando hay alguno puesto.
-4. **Filtros en la dirección** (`?cuando=`, `?fecha=`, `?gratis=`, `?zona=`, `?barrio=`, `?q=`, `?tipo=`, `?abierto=1`) con
+4. **Filtros en la dirección** (`?cuando=`, `?fecha=`, `?gratis=`, `?zona=`, `?barrio=`, `?q=`, `?tipo=`, `?abierto=1`,
+   `?rubro=`, `?sello=`, `?ocasion=`) con
    `history.replaceState`: se comparten y sobreviven a entrar a una ficha y volver.
 5. **Volver**: "← Volver" con `BackLink` (`src/router.tsx`). Si se llegó desde el sitio, vuelve atrás en el historial
    con los filtros y **el mismo lugar del scroll** (`takeRestoreY`); si se entró directo, va a la lista.
@@ -121,6 +122,10 @@ mismo cambio.
 - 07/12/2026 (dueño, tanda 11): texto blanco sobre foto siempre con degradé desde arriba del texto + sombra; diseño
   nuevo de tarjetas y fichas en `src/styles/fichas.css` (app.css está en el límite); fichas a dos columnas ≥1024 px
   (`ficha-grid`/`ficha-caja`); mini mapa = `MiniMapa` (mosaicos propios); datos de un vistazo = `DatosRapidos`.
+- 09/12/2026 (dueño, gastronomía: "opciones más robustas con ciertos filtros"): en /lugares, "Comer y beber" pone el
+  rubro a la vista (chips) y barrio (por zona, con cantidad), sello y ocasión en "Filtros · n"; no se ofrece ninguna
+  opción que deje la lista vacía, y el vacío tiene "Ver todo para comer y beber". La tarjeta lleva un solo sello (el
+  más pesado, insignia con borde) y la ficha, los sellos con link a su lista.
 - 07/12/2026 (dueño, patrón único de filtros): toda página con filtros usa `FiltrosPanel` ("Filtros · n"): a la vista
   solo el qué, el cuándo y un interruptor; el resto en el panel. Cada cambio manda `filtro` con `useMedirFiltros`.
 - 07/12/2026 (dueño, "en desktop hay un campo vacío blanco"): toda sección nueva de la portada se mira en compu a

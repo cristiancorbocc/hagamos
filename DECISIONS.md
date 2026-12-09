@@ -1,5 +1,36 @@
 # DECISIONS — MVP local HAGAMOS (2026-11-10)
 
+## Gastronomía: sellos abiertos, filtros y tanda diaria (09/12/2026, dueño)
+
+Dueño: «Estamos muy flojos en planes de bares, restaurantes, cafés y pizzería. Necesito que tengamos opciones más
+robustas con ciertos filtros. Si podemos mejorar el proceso genial». Proceso completo: `docs/PLAN_GASTRONOMIA.md`.
+
+- **Filtros en /lugares:** "Comer y beber" junta toda la gastronomía (los bares siguen también en "Salir de noche").
+  Rubro a la vista (restaurantes, parrillas, bodegones, pizzerías, cafés, bares, heladerías); barrio, sello y ocasión
+  en "Filtros · n"; todo en la dirección; ninguna opción que deje la lista vacía. Código en `src/places/gastronomia.ts`,
+  en chunks diferidos (JS de entrada 149,6 de 150 kB).
+- **Sellos solo con lista abierta y fecha:** Guía Michelin 2026 (2 estrellas, 2 recomendados y los 11 Bib Gourmand),
+  50 Top Pizza Latinoamérica 2026, Restaurantes Icónicos y Bares Notables. Uno en la tarjeta (el más pesado), todos
+  con link en la ficha, y la pregunta de reconocimientos en el JSON-LD. Las guías de medios son fuente, no sello.
+- **Bares Notables sale del sello:** Bar de Rodney pasa a "Café y bar" (no está en el catálogo). Don Julio pasa a
+  "Parrilla" (figuraba como restaurante y no salía en el filtro de parrillas). El Tokio, El Buzón y
+  Florería Atlántico quedan en "sellos por confirmar".
+- **14 lugares nuevos (303):** Chiquilín, El Globo, Miramar, Los Galgos, Atte., Siamo nel Forno, Ajo Negro, Cervecería
+  López, Restaurante Oviedo, Caseros, Il Matterello, Spiagge di Napoli, Pucará y El Boliche de Roberto, con fuente
+  (Turismo BA, Michelin, 50 Top Pizza) y coordenadas de OpenStreetMap. Fotos exactas de Commons para Los Galgos, El
+  Globo y El Boliche de Roberto; el resto, de referencia de su rubro.
+- **Proceso nuevo:** dos fuentes independientes; sello vigente o 2 años abierto; 10 por día, 2 por barrio y al menos 1
+  por zona, con `scripts/gastronomia-cobertura.mjs`; re-verificación a los 45 días; cada edición de un sello se revisa
+  entera. `content/gastronomia/candidatos.json` sin datos de Maps: 40 candidatos (los 11 Icónicos que faltan, 2 de 50
+  Top Pizza y 27 de barrio), con un test que frena campos de más y links de Google.
+- **Fuera Google Maps:** se borraron `scripts/gastronomia-umbral.mjs`, `scripts/lib/umbral-gastro.mjs`, su test,
+  `content/gastronomia/umbral.json` y `relevamiento.md`. 👤 La tarea local `gastronomia-umbral` sigue pausada y se
+  puede borrar.
+- **Rutina propuesta (👤 dueño):** "Curador gastronómico" en la nube, todos los días a las 15:00, con `docs/PLAN_GASTRONOMIA.md`
+  §4. Haría la tanda de 10, repondría candidatos y revisaría las ediciones de los sellos. Es a las 15:00 porque la
+  franja de las 01:00 comparte el cupo de uso con los curadores. Hasta que se apruebe, la tanda la hace la mejora
+  diaria (paso 4 de su prompt) siguiendo esta sección.
+
 ## Respuesta del dueño a la auditoría total (09/12/2026)
 
 Informe: `docs/AUDITORIA_TOTAL_2026-12.md` (sin commitear: datos internos, repo público) y artifact privado. El dueño
@@ -167,6 +198,7 @@ contestó las 8 "decisiones que chocan con la meta" y pidió arrancar por lo urg
 - Pie: tres columnas (Planes / Explorá / Che, hagamos) y un párrafo final con Privacidad y Términos.
 
 ## Gastronomía: relevamiento diario sin API (08/12/2026, dueño)
+- **Reemplazado el 09/12/2026** por "Gastronomía: sellos abiertos, filtros y tanda diaria" (Maps pausado por la auditoría, CUR-07).
 - Sin API ni tarjeta ("no quiero poner la tarjeta"; "dijimos que lo ibas a hacer vos"): la tarea local
   `gastronomia-umbral` (08:00) abre la ficha pública de Maps de 30 lugares por día en el navegador, empezando por los
   barrios con menos planes, y anota solo el nivel (nunca la nota, las opiniones ni reseñas). Ante un CAPTCHA, para.

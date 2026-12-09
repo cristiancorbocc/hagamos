@@ -20,7 +20,7 @@ Horas de Buenos Aires (UTC−3).
 | 08:00 | Reporte diario | Actions `reporte-diario.yml` | `content/` |
 | 08:30 | Contactos comerciales: lee el Gmail del proyecto (solo lectura), suma los nuevos a la planilla privada de Drive e informa | Tarea programada **local** de la app de escritorio (`che-hagamos-contactos-comerciales`; corre solo con la compu prendida y la app abierta) | Planilla "Che, hagamos — Contactos comerciales" (Drive del dueño, nunca el repo) |
 | 09:00 | Propuestas de difusión: lee el Gmail del proyecto, publica en la agenda lo que trae imagen + datos claros + fuente pública que lo confirme, manda el pedido formal (foto, nombre, horario, link) cuando falta algo y, ya publicada, el link a la actividad; firma "ClaudiA · Asistente de IA de Che, hagamos" con logo (desde el 10/12) | Tarea programada **local** (`che-hagamos-propuestas-difusion`; app abierta) | Agenda curada; registro privado en la carpeta de la tarea; criterio `docs/PROPUESTAS_DIFUSION.md` |
-| 09:00 | Mejora diaria: lugares (todas las categorías, todos los barrios), fotos, revisión de diseño UX/UI, blog, 3 propuestas | Rutina nube `trig_01N918exM2aYCrsZiMxYGNNM` | `DECISIONS.md`, `context/product-roadmap-log.md` |
+| 09:00 | Mejora diaria: lugares (todas las categorías, todos los barrios; comer y beber con `docs/PLAN_GASTRONOMIA.md`), fotos, revisión de diseño UX/UI, blog, 3 propuestas | Rutina nube `trig_01N918exM2aYCrsZiMxYGNNM` | `DECISIONS.md`, `context/product-roadmap-log.md` |
 | 10:00 diario | Analista SEO/GEO: auditoría técnica (`check-seo.mjs --reporte`), quick wins, `/planes`, GEO; mejora y publica solo | Rutina nube `trig_0198rWHC3DmnDLxdpXJL9WSo` | `content/seo/prioridades.md`, `content/seo/auditoria.md` |
 | Cada build (mín. 03:30 diario) | Landings `/planes/<barrio>-<intención>` (4+ planes), fecha real en hoy/finde/gratis, `llms.txt`, sitemap | `agenda-diaria.yml` (publica aunque no haya cambios) | `dist/` |
 | 11:30 y 23:30 | **Orquestador / COO**: parte con semáforo (`scripts/orquestador.mjs`), despacha y verifica, control de calidad del día, una mejora medible, 👤 para el dueño | Rutinas nube `trig_01QtiEXT7aiEsLT9WwvieiR6` y `trig_01KdVxuxq7giM4YksDwSk6fT` | `content/orquestador/` |
@@ -32,6 +32,8 @@ Horas de Buenos Aires (UTC−3).
 
 ## Cambios recientes (lo último arriba)
 
+- **09/12 — Gastronomía** (dueño: "opciones más robustas con ciertos filtros"): "Comer y beber" con rubro, barrio,
+  sello y ocasión; sellos abiertos en tarjeta y ficha; +14 lugares (303); proceso sin Maps: `docs/PLAN_GASTRONOMIA.md`.
 - **09/12 — TikTok directo por la Accounts API** (`docs/TIKTOK_AUDITORIA.md`): la auditoría de Direct Post no
   corresponde (TikTok la rechaza para cuentas propias); el robot ya publica por la API de empresas con
   `TIKTOK_MODE=directo` + `TIKTOK_EMPRESA_*` (etiqueta de IA y aviso comercial; si falla, bandeja). Hoy, bandeja.
@@ -43,17 +45,11 @@ Horas de Buenos Aires (UTC−3).
   se rearma si se redibujó algo. Guardia de armonía sin "portada X → X". **Letra de la marca**: el robot de GitHub
   dibujaba con DejaVu (portadas desde el 07/12); arreglado en `fonts.mjs` (familia exacta por peso + fontconfig).
 
-- **08/12 noche y 09/12 — Curaduría ampliada (dueño: "la guía más completa de CABA, con 100 % de veracidad"):**
-  catálogo `content/fuentes-curaduria.json` de 84 fuentes en 6 verticales (ticketeras, salas, agenda pública,
-  gastronomía, cine y libros, escapadas) con campo `acceso` (libre, fichas, solo-busqueda). Cada corrida hace **barrido**
-  (ticketeras y salas enteras, Firecrawl automático) y **descubrimiento** (≥12 búsquedas barrio + rubro + fecha), suma
-  sola las fuentes oficiales nuevas y **triangula** lo que viene de redes o medios (`docs/PROTOCOLO_CURADURIA.md`).
-  Corrida de boleterías del 08/12: +48 planes (Fever 31, La Trastienda 10, Tuentrada 6, AllAccess 1; agenda curada
-  136 → 184); prueba de 7 días del 09/12 (`content/curaduria/prueba-2026-12-09.md`): +30 planes y 2 fuentes nuevas.
-  El parte del orquestador marca "Cobertura de la agenda" (mínimos: 300 planes, 15 fiestas, 10 ferias, 10
-  gastronomía, 10 stand-up). **Desde el 09/12, sin hora de inicio el plan sale igual con el día**. Agenda: 258 planes
-  vigentes (curada 210). Huecos: ferias 0, gastronomía 2, stand-up 4, fiestas 11 (se sumaron la agenda mensual de la
-  Ciudad y LINDA semanal: WebSearch trae ediciones de 2025).
+- **08/12 noche y 09/12 — Curaduría ampliada** (dueño: "la guía más completa de CABA, con 100 % de veracidad"; detalle
+  en `DECISIONS.md` y `docs/PROTOCOLO_CURADURIA.md`): 84 fuentes en 6 verticales (`content/fuentes-curaduria.json`),
+  barrido + descubrimiento + triangulación en cada corrida; boleterías +48 planes (08/12) y prueba de 7 días +30
+  (09/12). Desde el 09/12, sin hora de inicio el plan sale igual con el día. Agenda: 258 vigentes (curada 210);
+  huecos: ferias 0, gastronomía 2, stand-up 4, fiestas 11 (mínimos del parte: 300, 10, 10, 10, 15).
 - 08/12, redes (detalle en `DECISIONS.md`, `docs/REDES_BUENAS_PRACTICAS.md`): mini-mapa real de OpenStreetMap, una
   sola zona segura, copy por red, música propia en todo video, robot "en tiempo y en forma", 12 formatos (tope 2/día).
   👤 En YouTube Studio, pasar a privado BaL24Ls9tVY, u7fLWf3ts6k, IH5IphQsGmI (duplica mZhnhyHi8nU) y uno del par
@@ -61,7 +57,6 @@ Horas de Buenos Aires (UTC−3).
 - 08/12: **orquestador / COO** (`.claude/agents/orquestador.md`, `/orquestar`, rutinas 11:30 y 23:30); propuestas de
   difusión por mail a las 9; Firecrawl v2. Sitio: inglés para turistas (`/en`), guía y recorrido de River, Juegos
   porteños (`/juegos`, Beta), Ideas con subsecciones, medición sin robots de Meta; JS de entrada en 150 de 150 kB.
-- 09/12: mejora diaria: 10 lugares revisados (Plaza de Mayo a Teatro Colón), 8 restaurantes Bib Gourmand nuevos (289 lugares), descripción de la guía del finde largo, propuestas #16 a #18 (👤 elegir). Sin blog ni mejora de UX ese día.
 - 06–07/12 (detalle en `DECISIONS.md`): fotos reales en el 100 % de las tarjetas, guardián de UX/UI, SEO/GEO diario,
   curaduría autónoma; redes con plantilla aprobada, Threads, 70/20/10, regla de 4 h, reemplazos y cola con 24 h.
 
@@ -73,8 +68,8 @@ Horas de Buenos Aires (UTC−3).
   de las 12:30 conserva 0,2 s de portada vieja. Confirmar en el CI "Letra de la marca: ok" y mirar lo que dibuje el
   robot. 10/12: primer día con 6 turnos. "Prueba de video" (solo en push) falla desde el 08/12 (RED-16).
 - 👤 Meta 10.000 (09/12): ¿de diciembre o de enero? Con ~31 personas por día, diciembre pide ~425 por día.
-- Gastronomía (dueño, 09/12: "opciones más robustas con ciertos filtros"): la tarea de Maps quedó pausada (CUR-07);
-  proceso nuevo con sellos abiertos y verificables, más lugares por barrio y filtros, como proyecto aparte.
+- 👤 Gastronomía (09/12): aprobar la rutina "Curador gastronómico" (15:00, `DECISIONS.md`) y borrar la tarea local pausada
+  `gastronomia-umbral`. Mientras, la tanda la hace la mejora diaria; lo próximo: los 11 Icónicos de `candidatos.json`.
 - 👤 TikTok directo (dueño, 09/12: "es bienvenido"): falta el acceso a la Accounts API: empresa con documento, mail
   `@chehagamos.com`, formulario y App (pasos y textos en `docs/TIKTOK_AUDITORIA.md`). Sin empresa, sigue la bandeja.
 - Inglés para turistas (check 08/12): faltan en inglés ~237 lugares, 7 guías, escapadas, barrios y una agenda
@@ -104,7 +99,6 @@ Horas de Buenos Aires (UTC−3).
 - **Horarios**: 6 confirmados (07/12); buenosaires.gob.ar da 403 a robots (Bellas Artes, Larreta, Casa Gardel,
   Botánico, Reserva, Planetario, Manzana de las Luces): cargarlos a mano. Vencen a los 45 días (primera tanda: 21/01).
 - Lighthouse: /hoy/palermo 84–85 con TBT 436–517 ms (candidato a aliviar); portada 96 (local 07/12).
-- Ningún plan disponible se descarta (dueño, 06/12 noche): el Quality Gate solo saca lo terminado, repetido, con fuente caída o a más de 4 h (sin hora de inicio sale igual con el día desde el 09/12); el resto sale con aviso y el curador lo completa.
 - Muchas fichas de lugares no tienen `source` (47 de 267; 32 tampoco tienen fecha de verificación): a esas 32 no se
   les pueden afirmar atributos en redes hasta verificarlas. La foto del Parque Saavedra en Commons es del "Barrio Parque Saavedra": revisar que muestre el parque.
 - Fotos: 31 lugares sin `extra` en `place-photos.json`; solo 48 lugares de porteños con foto real libre; banco visual
