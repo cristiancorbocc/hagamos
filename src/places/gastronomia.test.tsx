@@ -1,4 +1,4 @@
-import { readFileSync } from 'node:fs';
+import { existsSync, readFileSync } from 'node:fs';
 import { render, screen, within } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
 import { afterEach, describe, expect, it } from 'vitest';
@@ -9,6 +9,8 @@ import { RouterProvider } from '../router';
 import { memoryStore } from '../test/fixtures';
 // @ts-expect-error módulo JS de scripts sin tipos
 import { coberturaMarkdown } from '../../scripts/gastronomia-cobertura.mjs';
+// @ts-expect-error módulo JS de scripts sin tipos
+import { SENALES } from '../../scripts/lib/orquestador.mjs';
 import { GASTRO_KINDS, OCASIONES, RUBROS, SELLOS, SELLOS_DE, coberturaGastro, enRubro, esGastronomia, ocasionesDe, selloDeTarjeta, sellosDe } from './gastronomia';
 import { PLACES, groupOf, inGroup } from './places';
 import { TYPE_PAGES, placesOfType } from './typePages';
@@ -191,6 +193,15 @@ describe('gastronomía: candidatos y cobertura', () => {
       expect(SELLOS.map((x) => x.id), s.id).toContain(s.sello);
       expect(sellosDe(p!).map((x) => x.sello), s.id).not.toContain(s.sello);
     }
+  });
+
+  it('el curador gastronómico tiene rol, bitácora con fecha y lugar en el parte del orquestador', () => {
+    const s = SENALES.find((x: { id: string }) => x.id === 'curador-gastronomico');
+    expect(s?.bitacora).toBe('content/gastronomia/bitacora.md');
+    // Sin rutas propias (places.ts lo tocan varios agentes): la bitácora es la prueba de que corrió.
+    expect(s?.rutas).toEqual([]);
+    expect(readFileSync(s.bitacora, 'utf8')).toMatch(/^## \d{4}-\d{2}-\d{2} — /m);
+    expect(existsSync('.claude/agents/curador-gastronomico.md')).toBe(true);
   });
 
   it('la cobertura arranca por los barrios con menos y suma los que solo tienen candidatos', () => {

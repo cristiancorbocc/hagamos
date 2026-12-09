@@ -20,6 +20,7 @@ export const SENALES = [
   { id: 'agenda-robot', area: 'Contenido', nombre: 'Robot de agenda + Quality Gate (03:30)', rutas: ['content/events.json'], horas: 30, arregla: 'guardian-sitio (workflow agenda-diaria.yml)' },
   { id: 'curador-agenda', area: 'Contenido', nombre: 'Curador de la agenda (01:00)', rutas: ['content/curated-events.json'], bitacora: 'content/agenda/bitacora.md', horas: 30, arregla: 'curador-agenda' },
   { id: 'curador-escapadas', area: 'Contenido', nombre: 'Curador de Escapadas (01:00)', rutas: ['src/escapadas/escapadas.ts'], bitacora: 'content/escapadas/bitacora.md', horas: 30, arregla: 'curador-escapadas' },
+  { id: 'curador-gastronomico', area: 'Contenido', nombre: 'Curador gastronómico (15:00)', rutas: [], bitacora: 'content/gastronomia/bitacora.md', horas: 30, arregla: 'curador-gastronomico' },
   { id: 'mejora-diaria', area: 'Producto', nombre: 'Mejora diaria (09:00)', rutas: ['context/product-roadmap-log.md', 'content/producto/revision.md'], horas: 30, arregla: 'rutina mejora diaria (/mejora-diaria)' },
   { id: 'guardian-robot', area: 'Salud del sitio', nombre: 'Robot guardián (06:00)', rutas: ['content/guardian/latest.json'], horas: 30, arregla: 'guardian-sitio (workflow guardian.yml)' },
   { id: 'guardian-sitio', area: 'Salud del sitio', nombre: 'Agente guardián (06:30)', rutas: [], bitacora: 'content/guardian/bitacora.md', horas: 30, arregla: 'guardian-sitio' },

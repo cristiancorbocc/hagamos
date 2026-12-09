@@ -24,12 +24,14 @@ robustas con ciertos filtros. Si podemos mejorar el proceso genial». Proceso co
   entera. `content/gastronomia/candidatos.json` sin datos de Maps: 40 candidatos (los 11 Icónicos que faltan, 2 de 50
   Top Pizza y 27 de barrio), con un test que frena campos de más y links de Google.
 - **Fuera Google Maps:** se borraron `scripts/gastronomia-umbral.mjs`, `scripts/lib/umbral-gastro.mjs`, su test,
-  `content/gastronomia/umbral.json` y `relevamiento.md`. 👤 La tarea local `gastronomia-umbral` sigue pausada y se
-  puede borrar.
-- **Rutina propuesta (👤 dueño):** "Curador gastronómico" en la nube, todos los días a las 15:00, con `docs/PLAN_GASTRONOMIA.md`
-  §4. Haría la tanda de 10, repondría candidatos y revisaría las ediciones de los sellos. Es a las 15:00 porque la
-  franja de las 01:00 comparte el cupo de uso con los curadores. Hasta que se apruebe, la tanda la hace la mejora
-  diaria (paso 4 de su prompt) siguiendo esta sección.
+  `content/gastronomia/umbral.json` y `relevamiento.md`. La tarea local `gastronomia-umbral` queda pausada: el dueño
+  no pidió borrarla.
+- **Curador gastronómico, aprobado** (dueño, 09/12/2026: «Aprobado el curador.»): rutina en la nube todos los días a
+  las 15:00 con `docs/PLAN_GASTRONOMIA.md` §4: tanda de 10, re-verificación, candidatos y ediciones de los sellos. A
+  las 15:00 porque la franja de las 01:00 comparte el cupo de uso con los curadores. Rol
+  `.claude/agents/curador-gastronomico.md`, bitácora `content/gastronomia/bitacora.md` y señal `curador-gastronomico`
+  en el parte del orquestador. Si su bitácora no tiene entrada de ayer o de hoy, la tanda la hace la mejora diaria
+  (paso 4 de su prompt) siguiendo esta sección.
 
 ## Respuesta del dueño a la auditoría total (09/12/2026)
 

@@ -18,10 +18,11 @@ sube arriba de todo lo que necesita al dueño (las líneas con 👤).
 | 07:15 | Guardián de UX/UI (`guardian-ux`) | Nube | Lee la revisión visual y los flujos de UX del robot de las 06:00, revisa a fondo una superficie por día (celular y compu, claro y oscuro), puntúa /20 y arregla hasta 3 cosas con test (ver `docs/UX_UI.md`) | `content/ux/bitacora.md` |
 | 08:30 | Contactos comerciales | Tarea **local** de la app de escritorio (`che-hagamos-contactos-comerciales`) | Lee el Gmail del proyecto (solo lectura) y suma los contactos comerciales nuevos a la planilla privada de Drive | Planilla "Che, hagamos — Contactos comerciales" (Drive del dueño) |
 | 09:00 | Propuestas de difusión | Tarea **local** de la app de escritorio (`che-hagamos-propuestas-difusion`) | Lee el Gmail del proyecto, detecta lo que la gente quiere difundir y revisa los 3 requisitos (imagen, propuesta clara, fuente pública). Si cumple, lo publica en la agenda curada y le manda al remitente el link a su actividad; si falta algo, le pide por mail foto, nombre, horario y link. Mails formales firmados por **ClaudiA** con logo (ver `docs/PROPUESTAS_DIFUSION.md`) | Agenda curada; registro privado en la carpeta de la tarea (nunca el repo) |
-| 09:00 | Mejora diaria | Nube | Lugares de todas las categorías y barrios (comer y beber con la tanda de `docs/PLAN_GASTRONOMIA.md` §4: cobertura, cupo por barrio, dos fuentes, nada de Google Maps), fotos, una mejora y el blog (con las prioridades del analista); revisa en celular y oscuro solo lo que construye (la revisión de diseño es del guardián de UX/UI) | `DECISIONS.md` |
+| 09:00 | Mejora diaria | Nube | Lugares de todas las categorías y barrios (comer y beber: la tanda de `docs/PLAN_GASTRONOMIA.md` §4 solo si el curador gastronómico no dejó entrada de ayer o de hoy en su bitácora), fotos, una mejora y el blog (con las prioridades del analista); revisa en celular y oscuro solo lo que construye (la revisión de diseño es del guardián de UX/UI) | `DECISIONS.md` |
 | 10:00 diario | Analista de SEO y GEO (`analista-seo-geo`) | Nube | Auditoría técnica (`check-seo.mjs`), Search Console, GEO; mejora y publica solo (ver `docs/SEO_GEO.md`) | `content/seo/prioridades.md`, `content/seo/auditoria.md` |
 | Cada turno de redes | Robot de redes | GitHub Actions (`redes.yml`, lo dispara `infra/reloj-redes` 3 min antes y 12 después) | Placas que falten → video del turno → publicar en las 5 redes → adelantar los videos de los próximos turnos y de mañana. Publicar nunca queda bloqueado por un paso previo (08/12/2026). Auditoría: `docs/AUDITORIA_REDES_PUBLICACION.md` | `content/social/publicado/`, `public/redes/` |
 | 11:30 y 23:30 | **Orquestador / COO** (`orquestador`) | Nube | Parte con semáforo de todos los robots, agentes y redes (`scripts/orquestador.mjs`), despacha cada problema a su responsable y verifica, control de calidad "Apple" del día, una mejora medible por día y lo que necesita al dueño. A las 23:30, cierre: los 8 turnos y la cola de mañana | `content/orquestador/` (parte, bitácora, mejoras, pendientes del dueño) |
+| 15:00 | Curador gastronómico (`curador-gastronomico`) | Nube (aprobado por el dueño el 09/12) | Tanda de comer y beber con `docs/PLAN_GASTRONOMIA.md` §4: cobertura por barrio, hasta 10 lugares con sello abierto o trayectoria y dos fuentes, re-verifica los 3 más viejos, repone candidatos y revisa las ediciones de los sellos; nada de Google Maps | `src/places/`, `content/gastronomia/bitacora.md` |
 | Lunes | Resumen semanal | GitHub Actions (`semanal.yml`) | Junta visitas, redes y lo de cada agente | `content/semanal/` + email |
 
 Cada agente publica solo si `npm run check` da verde. Si no, descarta sus cambios y lo anota.
@@ -77,9 +78,10 @@ Tres áreas, un responsable por tarea. Si dos agentes podrían hacer lo mismo, m
 | | `redes-edicion` | Dentro del SMM | Versión animada, ritmo, audio | Textos |
 | | `redes-empaquetado` | Dentro del SMM | Feedback diario y empaquetado de las 4 redes, más el texto de Threads (`threads.*`, opcional) | Producción y diseño |
 | | Robot de Pinterest (`pinterest.mjs`, paso de `redes.yml`) | Actions, 5 por día 10:27–20:27 | Pines propios de Pinterest (no copia la cola; `docs/PINTEREST_ESTRATEGIA.md`); señal `pinterest` en el parte del orquestador | La cola de las otras redes |
-| **Producto (web)** | Rutina "mejora diaria" | Nube, 09:00 | Lugares, fotos, UX, blog, código nuevo | Agenda y redes |
+| **Producto (web)** | Rutina "mejora diaria" | Nube, 09:00 | Lugares (comer y beber, solo si no corrió el curador gastronómico), fotos, UX, blog, código nuevo | Agenda y redes |
 | | `curador-agenda` | Nube, 08:00 | `content/curated-events.json` (agenda investigada) | Código |
 | | `curador-escapadas` | Nube, 12:00 | `src/escapadas/escapadas.ts` (sección Escapadas) | El resto del código |
+| | `curador-gastronomico` | Nube, 15:00 | Lugares de comer y beber (`src/places/`, sus fotos y `content/gastronomia/`) | Agenda, Escapadas, redes y el resto del código |
 | | Tarea local "propuestas de difusión" | Local, 09:00 | Mails de quienes quieren difundir algo: validar, publicar en la agenda curada, pedir datos y avisar con el link | Código |
 | | `analista-seo-geo` | Nube, diario 10:00 | Prioridades, auditoría técnica, títulos/descripciones, enlaces internos y huérfanas de páginas existentes | Páginas nuevas (las hace la mejora diaria) |
 | | Robots de GitHub | Actions | Agenda importada y Quality Gate (diario 03:30), analytics, avisos a buscadores, resumen semanal | — |
@@ -148,8 +150,10 @@ Un lugar nuevo no está terminado hasta que:
 La investigación cruda de cada tanda queda en `content/research/`.
 
 ## Gastronomía: tanda diaria con sellos abiertos (dueño, 09/12/2026)
-Reemplaza al relevamiento de Google Maps (pausado el 09/12, auditoría CUR-07). Hoy lo hace la mejora diaria dentro de
-sus 10 a 15 lugares; detalle en `docs/PLAN_GASTRONOMIA.md` §4:
+Reemplaza al relevamiento de Google Maps (pausado el 09/12, auditoría CUR-07). La hace el **curador gastronómico**
+(`.claude/agents/curador-gastronomico.md`, nube 15:00; dueño, 09/12: «Aprobado el curador.»), con bitácora en
+`content/gastronomia/bitacora.md` y señal en el parte del orquestador. Si su bitácora no tiene entrada de ayer o de
+hoy, la hace la mejora diaria dentro de sus 10 a 15 lugares. Detalle en `docs/PLAN_GASTRONOMIA.md` §4:
 1. `node scripts/gastronomia-cobertura.mjs` → `content/gastronomia/cobertura.md` (barrios y rubros con menos).
 2. Cupo de 10 por día, 2 por barrio como máximo y al menos 1 por zona: primero candidatos con sello, después los
    barrios de arriba de la tabla y los rubros en 0.

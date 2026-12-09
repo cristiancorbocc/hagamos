@@ -20,7 +20,7 @@ Horas de Buenos Aires (UTC−3).
 | 08:00 | Reporte diario | Actions `reporte-diario.yml` | `content/` |
 | 08:30 | Contactos comerciales: lee el Gmail del proyecto (solo lectura), suma los nuevos a la planilla privada de Drive e informa | Tarea programada **local** de la app de escritorio (`che-hagamos-contactos-comerciales`; corre solo con la compu prendida y la app abierta) | Planilla "Che, hagamos — Contactos comerciales" (Drive del dueño, nunca el repo) |
 | 09:00 | Propuestas de difusión: lee el Gmail del proyecto, publica en la agenda lo que trae imagen + datos claros + fuente pública que lo confirme, manda el pedido formal (foto, nombre, horario, link) cuando falta algo y, ya publicada, el link a la actividad; firma "ClaudiA · Asistente de IA de Che, hagamos" con logo (desde el 10/12) | Tarea programada **local** (`che-hagamos-propuestas-difusion`; app abierta) | Agenda curada; registro privado en la carpeta de la tarea; criterio `docs/PROPUESTAS_DIFUSION.md` |
-| 09:00 | Mejora diaria: lugares (todas las categorías, todos los barrios; comer y beber con `docs/PLAN_GASTRONOMIA.md`), fotos, revisión de diseño UX/UI, blog, 3 propuestas | Rutina nube `trig_01N918exM2aYCrsZiMxYGNNM` | `DECISIONS.md`, `context/product-roadmap-log.md` |
+| 09:00 | Mejora diaria: lugares (todas las categorías, todos los barrios; comer y beber con `docs/PLAN_GASTRONOMIA.md` si no corrió el curador gastronómico), fotos, revisión de diseño UX/UI, blog, 3 propuestas | Rutina nube `trig_01N918exM2aYCrsZiMxYGNNM` | `DECISIONS.md`, `context/product-roadmap-log.md` |
 | 10:00 diario | Analista SEO/GEO: auditoría técnica (`check-seo.mjs --reporte`), quick wins, `/planes`, GEO; mejora y publica solo | Rutina nube `trig_0198rWHC3DmnDLxdpXJL9WSo` | `content/seo/prioridades.md`, `content/seo/auditoria.md` |
 | Cada build (mín. 03:30 diario) | Landings `/planes/<barrio>-<intención>` (4+ planes), fecha real en hoy/finde/gratis, `llms.txt`, sitemap | `agenda-diaria.yml` (publica aunque no haya cambios) | `dist/` |
 | 11:30 y 23:30 | **Orquestador / COO**: parte con semáforo (`scripts/orquestador.mjs`), despacha y verifica, control de calidad del día, una mejora medible, 👤 para el dueño | Rutinas nube `trig_01QtiEXT7aiEsLT9WwvieiR6` y `trig_01KdVxuxq7giM4YksDwSk6fT` | `content/orquestador/` |
@@ -33,7 +33,7 @@ Horas de Buenos Aires (UTC−3).
 ## Cambios recientes (lo último arriba)
 
 - **09/12 — Gastronomía** (dueño: "opciones más robustas con ciertos filtros"): "Comer y beber" con rubro, barrio,
-  sello y ocasión; sellos abiertos en tarjeta y ficha; +14 lugares (303); proceso sin Maps: `docs/PLAN_GASTRONOMIA.md`.
+  sello y ocasión; sellos en tarjeta y ficha; +14 lugares (303); curador diario sin Maps: `docs/PLAN_GASTRONOMIA.md`.
 - **09/12 — TikTok directo por la Accounts API** (`docs/TIKTOK_AUDITORIA.md`): la auditoría de Direct Post no
   corresponde (TikTok la rechaza para cuentas propias); el robot ya publica por la API de empresas con
   `TIKTOK_MODE=directo` + `TIKTOK_EMPRESA_*` (etiqueta de IA y aviso comercial; si falla, bandeja). **En pausa**: sin
@@ -69,8 +69,8 @@ Horas de Buenos Aires (UTC−3).
   push) falla desde el 08/12 (RED-16).
 - Meta (dueño, 09/12): 10.000 en diciembre; desde enero, visitas reales del mes anterior + 20 %, calculada sola
   (`goal.mjs`). Con ~31 personas por día diciembre proyecta ~940: hace falta ~425 por día.
-- 👤 Gastronomía (09/12): aprobar la rutina "Curador gastronómico" (15:00, `DECISIONS.md`) y borrar la tarea local pausada
-  `gastronomia-umbral`. Mientras, la tanda la hace la mejora diaria; lo próximo: los 11 Icónicos de `candidatos.json`.
+- Gastronomía (09/12): curador gastronómico aprobado; falta crear su rutina en la nube (15:00). Mientras, la tanda la
+  hace la mejora diaria; lo próximo: los 11 Icónicos de `candidatos.json`. La tarea local de Maps sigue pausada.
 - 👤 TikTok en bandeja (sin empresa, 09/12): publicar desde la notificación también de día, no todo junto a la noche:
   con 5 sin publicar TikTok frena el envío; reintenta el turno siguiente, pero la de las 22:00 se pierde en TikTok.
 - Inglés para turistas (check 08/12): faltan en inglés ~237 lugares, 7 guías, escapadas, barrios y una agenda

@@ -94,8 +94,12 @@ pueden verificar.
 
 ## 6. Quién la hace
 
-Por ahora, la **mejora diaria** (09:00, nube) dentro de su paso de lugares. 👤 Propuesta en `DECISIONS.md`: una rutina
-propia, "Curador gastronómico", a las 15:00. Esa franja no comparte el cupo de uso con los curadores de las 01:00.
+El **curador gastronómico** (dueño, 09/12/2026: «Aprobado el curador.»): rutina en la nube todos los días a las 15:00
+(18:00 UTC), lejos de las 01:00 para no compartir el cupo de uso con los curadores de agenda y Escapadas. Rol:
+`.claude/agents/curador-gastronomico.md`; bitácora: `content/gastronomia/bitacora.md`, una entrada por corrida. El
+parte del orquestador lo pone en rojo si la bitácora pasa más de un día sin entrada. Respaldo: si a las 09:00 la
+bitácora no tiene entrada de ayer o de hoy (la rutina no corrió), la tanda la hace la **mejora diaria** dentro de su
+paso de lugares.
 
 ## 7. Metas
 
