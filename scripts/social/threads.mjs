@@ -240,26 +240,28 @@ export function eventosDelPost(post, agenda) {
 /**
  * La agenda que muestra el sitio, a partir de los datos crudos (dueño, 09/12/2026; auditoría CUR-02): la misma validación,
  * fecha y deduplicación que el build (`agendaConPagina` de src/events/importer.ts, la cuenta que genera las fichas
- * /agenda/<id>). No están lo terminado, lo inválido ni la copia oculta de un plan repetido (su ficha no existe: el sitio
- * la redirige con 301 a la que se ve). `agenda.ocultas`: id de cada copia oculta → id de la copia que se ve.
+ * /agenda/<id>). No están lo terminado, lo inválido, la copia oculta de un plan repetido ni los ids viejos de
+ * `alias` (content/curaduria/alias-agenda.json): no tienen ficha y el sitio los redirige con 301 a la que se ve.
+ * `agenda.ocultas`: id sin ficha → id de la ficha que se ve del mismo plan.
  */
-export function agendaDelSitio(raw, curated, hoy = todayInBuenosAires()) {
-  const { eventos, redirecciones } = agendaConPagina(raw, curated, hoy);
+export function agendaDelSitio(raw, curated, hoy = todayInBuenosAires(), alias = {}) {
+  const { eventos, redirecciones } = agendaConPagina(raw, curated, hoy, alias);
   return Object.assign(eventos, { ocultas: redirecciones });
 }
 
 /**
  * La agenda contra la que se juzga cada pieza: la que muestra el sitio hoy (content/events.json +
- * content/curated-events.json por agendaDelSitio). Antes se leían los JSON crudos, con las copias ocultas y lo inválido:
- * una pieza que linkeaba una copia oculta pasaba todos los controles y su link no llevaba a ninguna ficha.
+ * content/curated-events.json + content/curaduria/alias-agenda.json por agendaDelSitio). Antes se leían los JSON
+ * crudos, con las copias ocultas y lo inválido: una pieza que linkeaba una copia oculta pasaba todos los controles y su
+ * link no llevaba a ninguna ficha.
  */
 export function leerAgenda(hoy = todayInBuenosAires()) {
-  const read = (f) => (existsSync(f) ? JSON.parse(readFileSync(f, 'utf8')) : []);
+  const read = (f, vacio = []) => (existsSync(f) ? JSON.parse(readFileSync(f, 'utf8')) : vacio);
   const ev = read('content/events.json');
-  return agendaDelSitio(Array.isArray(ev) ? ev : (ev.events ?? []), read('content/curated-events.json'), hoy);
+  return agendaDelSitio(Array.isArray(ev) ? ev : (ev.events ?? []), read('content/curated-events.json'), hoy, read('content/curaduria/alias-agenda.json', {}));
 }
 
-/** Si `id` es la copia oculta de un plan repetido, el id de la copia que el sitio muestra en su lugar; si no, null. */
+/** Si `id` no tiene ficha (copia oculta de un plan repetido o id viejo), el id de la ficha que el sitio muestra en su lugar; si no, null. */
 export const copiaQueSeVe = (id, agenda) => (agenda?.ocultas && Object.hasOwn(agenda.ocultas, id) ? agenda.ocultas[id] : null);
 
 /** Vigencia de toda la publicación: si UN evento no llega a las 4 h (o no está en la agenda), no sale en Threads. */

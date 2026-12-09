@@ -104,7 +104,8 @@ export function idsDeAgenda(post) {
 
 /**
  * Ids que cita la pieza y que no están en la agenda que muestra el sitio (leerAgenda): lo terminado, lo que sacó el
- * Quality Gate y la copia oculta de un plan repetido, que no tiene ficha propia.
+ * Quality Gate, la copia oculta de un plan repetido y los ids viejos (content/curaduria/alias-agenda.json), que no
+ * tienen ficha propia.
  */
 export function faltantesEnAgenda(post, agenda = []) {
   const hay = new Set(agenda.map((ev) => ev?.id));
@@ -113,8 +114,9 @@ export function faltantesEnAgenda(post, agenda = []) {
 
 /**
  * Pieza que todavía no salió y cita un evento que ya no está en la agenda (el Quality Gate saca a diario lo terminado,
- * con fuente caída o a más de 4 h) o la copia oculta de un plan repetido (dueño, 09/12/2026: el sitio muestra la copia
- * que dura más; la otra no tiene ficha). La frena la validación del turno y, al arrancar el turno, reemplazo.mjs la
+ * con fuente caída o a más de 4 h), la copia oculta de un plan repetido (dueño, 09/12/2026: el sitio muestra la copia
+ * que dura más; la otra no tiene ficha) o un id viejo del mismo plan (el sitio lo redirige a la ficha que se ve). La
+ * frena la validación del turno y, al arrancar el turno, reemplazo.mjs la
  * cambia por una reserva en el mismo horario (dueño, 07/12/2026: "Siempre hay que mantener la hora de publicación").
  */
 export function agendaFaltanteProblems(post, agenda = []) {
@@ -122,7 +124,7 @@ export function agendaFaltanteProblems(post, agenda = []) {
   return faltantesEnAgenda(post, agenda).map((id) => {
     const visible = copiaQueSeVe(id, agenda);
     return visible
-      ? `agenda: "${id}" es la copia repetida que el sitio no muestra (se ve "${visible}"): citá y linkeá /agenda/${visible}; si no, ${reemplazo}`
+      ? `agenda: "${id}" no tiene ficha propia (copia repetida o id viejo; el sitio lo redirige a "${visible}"): citá y linkeá /agenda/${visible}; si no, ${reemplazo}`
       : `agenda: "${id}" ya no está en la agenda (el Quality Gate saca lo terminado, con fuente caída o a más de 4 h): ${reemplazo}`;
   });
 }

@@ -505,22 +505,63 @@ export function armarAgenda(raw: readonly unknown[], curated: readonly unknown[]
 export const ID_AGENDA = /^[a-z0-9][a-z0-9-]{0,159}$/;
 
 /**
+ * Un id viejo de /agenda/<id> y adónde va ahora (content/curaduria/alias-agenda.json; dueño, 09/12/2026: "que los ids
+ * viejos redirijan en vez de dar 404"). Los suma solo el robot de las 03:30 (`aliasDelDia` en qualityGate.ts).
+ */
+export interface AliasAgenda {
+  /** El id que lo reemplaza: una ficha con página, otra copia oculta u otro alias (se sigue la cadena). */
+  destino: string;
+  /** Desde cuándo (AAAA-MM-DD). */
+  desde: string;
+  /** Por qué: copia repetida, el mismo plan con otro id… */
+  motivo: string;
+}
+
+/** El destino de cada alias bien formado: los dos ids con el patrón de /agenda/<id> y distintos. Lo demás se ignora. */
+export function destinosDeAlias(alias: unknown): Map<string, string> {
+  const destinos = new Map<string, string>();
+  if (typeof alias !== 'object' || alias === null || Array.isArray(alias)) return destinos;
+  for (const [viejo, entrada] of Object.entries(alias)) {
+    const destino: unknown = typeof entrada === 'object' && entrada !== null ? (entrada as { destino?: unknown }).destino : undefined;
+    if (ID_AGENDA.test(viejo) && typeof destino === 'string' && ID_AGENDA.test(destino) && destino !== viejo) destinos.set(viejo, destino);
+  }
+  return destinos;
+}
+
+/**
  * Lo que tiene página propia en el sitio: la agenda que se ve (`armarAgenda`) dentro de la ventana de 90 días, el mismo
- * criterio que `vigente` (agenda.ts) y que CURRENT_EVENTS (entry-server.tsx). Y, para cada copia oculta de un plan
- * repetido, el id de la copia que se ve en su lugar (dueño, 09/12/2026). Con esto:
- * - el sitio redirige con 301 /agenda/<oculta> a /agenda/<visible>, así no se pierden los links compartidos
+ * criterio que `vigente` (agenda.ts) y que CURRENT_EVENTS (entry-server.tsx). Y, para cada id sin página que sigue
+ * vivo con otro id, la ficha a la que va (dueño, 09/12/2026):
+ * - la copia oculta de un plan repetido → la copia que se ve en su lugar;
+ * - un id viejo de `alias` (content/curaduria/alias-agenda.json) → la ficha a la que llega su cadena de alias y copias
+ *   ocultas. Si la cadena no llega a una ficha con página (el plan terminó), no redirige: queda el 404.
+ * Con esto:
+ * - el sitio redirige con 301 /agenda/<id> a /agenda/<ficha>, así no se pierden los links compartidos
  *   (scripts/prerender.mjs escribe las redirecciones y las aplica functions/_middleware.ts);
  * - las redes juzgan cada pieza contra la agenda que se ve (leerAgenda en scripts/social/threads.mjs): una pieza que
- *   cita una copia oculta no sale, y en su turno la cambia una reserva.
- * Solo redirige una copia sin página propia a una con página: nunca a sí misma ni en cadena.
+ *   cita una copia oculta o un id viejo no sale, y en su turno la cambia una reserva.
+ * Solo redirige un id sin página propia a una ficha con página, directo (sin saltos) y nunca a sí mismo.
  */
-export function agendaConPagina(raw: readonly unknown[], curated: readonly unknown[], today: string) {
+export function agendaConPagina(raw: readonly unknown[], curated: readonly unknown[], today: string, alias?: unknown) {
   const { kept, ocultas } = armarAgenda(raw, curated, today);
   const eventos = kept.filter((e) => inWindow(e, today));
   const conPagina = new Set(eventos.map((e) => e.id));
   const redirecciones: Record<string, string> = {};
   for (const { oculta, visible } of ocultas) {
     if (ID_AGENDA.test(oculta.id) && !conPagina.has(oculta.id) && conPagina.has(visible.id)) redirecciones[oculta.id] = visible.id;
+  }
+  // Ids viejos: se sigue la cadena (alias → alias o copia oculta) hasta una ficha con página; con un ciclo o un plan
+  // terminado no llega a ninguna y queda el 404. La copia oculta de hoy le gana a un alias del mismo id.
+  const destinos = destinosDeAlias(alias);
+  for (const [viejo, primero] of destinos) {
+    if (conPagina.has(viejo) || Object.hasOwn(redirecciones, viejo)) continue;
+    const vistos = new Set([viejo]);
+    let actual: string | undefined = primero;
+    while (actual !== undefined && !conPagina.has(actual) && !vistos.has(actual)) {
+      vistos.add(actual);
+      actual = Object.hasOwn(redirecciones, actual) ? redirecciones[actual] : destinos.get(actual);
+    }
+    if (actual !== undefined && conPagina.has(actual)) redirecciones[viejo] = actual;
   }
   return { eventos, redirecciones };
 }

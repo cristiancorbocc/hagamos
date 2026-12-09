@@ -146,3 +146,12 @@ oculta no tiene ficha, pero su link no se pierde: el sitio lo redirige con 301 a
 la citan, porque juzgan cada pieza contra la misma agenda que muestra el sitio (`agendaConPagina`, 09/12/2026). Por qué: el
 08/12 el gate borró Viva Frida (hasta el 15/03/2027) y Mafalda Inmersiva (hasta el 28/02/2027) como "duplicadas" de
 copias semanales de Turismo BA que vencían ese día, y las dos desaparecieron del sitio.
+
+**Ids viejos (dueño, 09/12/2026: "que redirijan en vez de dar 404").** Si un plan sigue con otro id (una fuente cambió
+un detalle del horario y con él el id, el gate sacó una copia o se cargó de nuevo), su link viejo redirige con 301 a la
+ficha que se ve. La lista vive en `content/curaduria/alias-agenda.json` (un alias por línea: destino, desde y motivo) y
+la completa sola la corrida de las 03:30: compara la foto de la corrida anterior (`content/curaduria/fichas-agenda.json`)
+con la agenda de hoy y, si el mismo plan (mismo título, fechas que se pisan) sigue con otro id, suma el alias; también
+anota cada copia oculta, así su link sigue andando cuando salga de los datos. Lo que terminó sin otra copia no suma
+nada: su link da 404, como corresponde. No cambies el id de una ficha publicada; si hace falta, sumá el viejo a mano en
+esa lista (el robot respeta lo que ya está). Código: `aliasDelDia` (`src/events/qualityGate.ts`) y `agendaConPagina`.

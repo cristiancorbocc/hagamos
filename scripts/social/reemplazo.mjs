@@ -38,7 +38,7 @@ const ahoraEnBA = () => {
 /**
  * ¿La pieza no llega a su turno por la agenda? Devuelve el motivo o null:
  * - cita un evento que ya no está en la agenda que muestra el sitio (link /agenda/<id>, sources o threads.evento:
- *   faltantesEnAgenda), o la copia oculta de un plan repetido, que no tiene ficha (leerAgenda);
+ *   faltantesEnAgenda), o un id sin ficha propia (copia oculta de un plan repetido o id viejo: leerAgenda);
  * - no llega a la regla de 4 h a la hora de su turno (terminado, empieza en menos de 4 h o es hoy sin hora);
  * - nombra una actividad "solo web" (redes: false, dueño 08/12/2026).
  */
@@ -46,7 +46,7 @@ export function motivoReemplazo(post, agenda) {
   if (!post || post.borrado || !/^\d{2}:\d{2}$/.test(post.publishAt ?? '')) return null;
   const motivos = faltantesEnAgenda(post, agenda).map((id) => {
     const visible = copiaQueSeVe(id, agenda);
-    return visible ? `"${id}" es la copia repetida que el sitio no muestra (se ve "${visible}")` : `"${id}" ya no está en la agenda`;
+    return visible ? `"${id}" no tiene ficha propia (el sitio lo redirige a "${visible}")` : `"${id}" ya no está en la agenda`;
   });
   if (/^https:\/\//.test(post.link ?? '')) {
     const vig = vigencia(post, agenda, baEpoch(post.date, post.publishAt), post.date);

@@ -1,5 +1,26 @@
 # DECISIONS — MVP local HAGAMOS (2026-11-10)
 
+## Agenda: un id viejo redirige a la ficha del mismo plan (09/12/2026, pedido del dueño)
+
+Dueño, ante "¿Sumo alias para que los ids viejos de la agenda redirijan en vez de dar 404?": "Sí, hacelo acá". Los ids
+de la agenda cambian solos. Una fuente abierta cambia un detalle del horario y con él el id (`mergeEvents` se queda con
+la lectura nueva), el gate saca una copia o un curador carga el plan de nuevo. Así quedaron en 404 los ids viejos de
+Viva Frida y Mafalda. Si el plan sigue, un link compartido o indexado no se tiene que perder.
+
+- **Lista:** `content/curaduria/alias-agenda.json`, un alias por línea (id viejo → destino, desde y motivo). Arranca
+  con los dos ids viejos de Viva Frida y Mafalda. Va en `content/curaduria/` porque el workflow de la agenda ya publica
+  esa carpeta: no hubo que tocar workflows.
+- **Se completa sola:** la corrida de las 03:30 compara su foto anterior (`content/curaduria/fichas-agenda.json`, lo que
+  tenía página) con la agenda de hoy. Si el mismo plan (mismo título, fechas que se pisan) sigue con otro id, suma el
+  alias, y también anota cada copia oculta. Lo que terminó no suma nada: su link da 404, como corresponde. Respeta los
+  alias que ya estaban, salvo el de una copia oculta, que sigue a la copia que se ve hoy. `--solo-curaduria` suma
+  alias pero no mueve la foto. Si uno de los dos archivos está roto, avisa y no escribe ninguno.
+- **Sitio y redes:** `agendaConPagina` sigue la cadena (alias → alias o copia oculta) hasta una ficha con página y el
+  build publica la redirección directa en `/api/agenda-redirecciones.json`; el middleware no cambió. Las redes tratan
+  un id viejo como una copia oculta: "no tiene ficha propia; el sitio lo redirige a X".
+- Tests en `src/events/alias.test.ts` y `src/events/redirecciones.test.ts`. El robot se probó en seco con un id viejo
+  simulado.
+
 ## Agenda y redes: la copia oculta de un plan repetido redirige y no sale en redes (09/12/2026, auditoría CUR-02)
 
 Hueco que dejaron CUR-02 y RED-17: de dos copias de un plan, el sitio muestra la que dura más y la otra no tiene

@@ -15,7 +15,7 @@
 // lo demás (sin hora de inicio, dirección sin altura, barrio no oficial, verificación vieja, fuente que bloquea robots, repetido) se PUBLICA igual con un
 // aviso para que el curador lo complete. Lo descartado no queda en borrador. Autocontenido con extensiones .ts: lo ejecuta Node directo.
 
-import { addDays, fromIso, titleKey, type AgendaEvent, type CopiaOculta } from './importer.ts';
+import { addDays, destinosDeAlias, fromIso, ID_AGENDA, titleKey, type AgendaEvent, type AliasAgenda, type CopiaOculta } from './importer.ts';
 import { zoneOfBarrio } from './zones.ts';
 
 /** Desde esta fecha de verificación (`fetchedAt`) rige el gate completo. Lo anterior se re-verifica en ≤14 días. */
@@ -166,6 +166,97 @@ export function bitacoraConRepetidos(texto: string, ocultas: readonly CopiaOcult
   }
   const despuesDelTitulo = base.startsWith('# ') ? base.indexOf('\n') + 1 || base.length : 0;
   return `${base.slice(0, despuesDelTitulo)}\n${bloque}\n${base.slice(despuesDelTitulo)}`;
+}
+
+// Alias de la agenda (dueño, 09/12/2026: "que los ids viejos redirijan en vez de dar 404"). Un link compartido o
+// indexado de /agenda/<id> no se pierde si el plan sigue con otro id: functions/_middleware.ts lo redirige con 301 a la
+// ficha que se ve (agendaConPagina en importer.ts sigue la cadena). El robot de las 03:30 compara la foto de la corrida
+// anterior (content/curaduria/fichas-agenda.json) con la agenda de hoy y suma los alias a
+// content/curaduria/alias-agenda.json, un alias por línea.
+
+/** Una ficha que tenía página en la corrida anterior: título y fechas, para reconocer el mismo plan con otro id. */
+export interface FichaAnterior {
+  titulo: string;
+  start: string;
+  end: string;
+}
+
+/** Los alias de content/curaduria/alias-agenda.json: solo los bien formados (`destinosDeAlias`); lo demás se ignora. */
+export function aliasDeArchivo(json: unknown): Record<string, AliasAgenda> {
+  const entradas = json as Record<string, { desde?: unknown; motivo?: unknown }>;
+  const texto = (v: unknown) => (typeof v === 'string' ? v : '');
+  return Object.fromEntries(
+    [...destinosDeAlias(json)].map(([viejo, destino]) => [viejo, { destino, desde: texto(entradas[viejo]?.desde), motivo: texto(entradas[viejo]?.motivo) }]),
+  );
+}
+
+/** La foto de content/curaduria/fichas-agenda.json: solo las fichas con id válido, título y fechas. */
+export function fichasDeArchivo(json: unknown): Record<string, FichaAnterior> {
+  const fichas: unknown = typeof json === 'object' && json !== null ? (json as { fichas?: unknown }).fichas : undefined;
+  if (typeof fichas !== 'object' || fichas === null || Array.isArray(fichas)) return {};
+  const validas: Record<string, FichaAnterior> = {};
+  for (const [id, f] of Object.entries(fichas as Record<string, unknown>)) {
+    const { titulo, start, end } = (typeof f === 'object' && f !== null ? f : {}) as Partial<Record<keyof FichaAnterior, unknown>>;
+    if (ID_AGENDA.test(id) && typeof titulo === 'string' && typeof start === 'string' && typeof end === 'string') validas[id] = { titulo, start, end };
+  }
+  return validas;
+}
+
+/** La foto de hoy: cada ficha con página, con su título y fechas. */
+export function fichasDe(eventos: readonly AgendaEvent[]): Record<string, FichaAnterior> {
+  return Object.fromEntries(eventos.map((e) => [e.id, { titulo: e.title, start: e.start, end: e.end }]));
+}
+
+/**
+ * Los alias del día, sin borrar ninguno:
+ * - cada copia oculta de hoy → la que se ve (cuando la oculta salga de los datos, su link sigue andando); si la que se
+ *   ve cambió, el alias se actualiza;
+ * - cada ficha que tenía página en la corrida anterior y hoy no, si el mismo plan (mismo título, fechas que se
+ *   superponen) sigue con otro id: una fuente cambió un detalle del horario, el gate sacó una copia o un curador la
+ *   cargó de nuevo. Si ese id ya tenía alias (por ejemplo, uno puesto a mano), se respeta.
+ * Lo que terminó sin otra copia no suma nada: su link da 404, como corresponde.
+ * `hoy` es `agendaConPagina(raw, curated, today)` SIN alias: sus redirecciones son solo las copias ocultas de hoy.
+ */
+export function aliasDelDia(
+  alias: Readonly<Record<string, AliasAgenda>>,
+  antes: Readonly<Record<string, FichaAnterior>>,
+  hoy: { eventos: readonly AgendaEvent[]; redirecciones: Readonly<Record<string, string>> },
+  today: string,
+): { alias: Record<string, AliasAgenda>; nuevos: Array<AliasAgenda & { viejo: string }> } {
+  const resultado: Record<string, AliasAgenda> = { ...alias };
+  const nuevos: Array<AliasAgenda & { viejo: string }> = [];
+  const sumar = (viejo: string, destino: string, motivo: string) => {
+    if (Object.hasOwn(resultado, viejo) && resultado[viejo]!.destino === destino) return;
+    resultado[viejo] = { destino, desde: today, motivo };
+    nuevos.push({ viejo, destino, desde: today, motivo });
+  };
+  for (const [oculta, visible] of Object.entries(hoy.redirecciones)) sumar(oculta, visible, 'copia repetida: se ve la que dura más');
+  const conPagina = new Set(hoy.eventos.map((e) => e.id));
+  for (const [id, ficha] of Object.entries(antes)) {
+    if (!ID_AGENDA.test(id) || conPagina.has(id) || Object.hasOwn(hoy.redirecciones, id) || Object.hasOwn(resultado, id)) continue;
+    const sigue = hoy.eventos.find((e) => titleKey(e.title) === titleKey(ficha.titulo) && ficha.start <= e.end && e.start <= ficha.end);
+    if (sigue) sumar(id, sigue.id, `el mismo plan sigue como ${sigue.id}`);
+  }
+  return { alias: resultado, nuevos };
+}
+
+/** content/curaduria/alias-agenda.json: un alias por línea, ordenados por id (así cada cambio es una línea del diff). */
+export function textoAlias(alias: Readonly<Record<string, AliasAgenda>>): string {
+  const lineas = Object.keys(alias)
+    .sort()
+    .map((id) => {
+      const { destino, desde, motivo } = alias[id]!;
+      return `  ${JSON.stringify(id)}: ${JSON.stringify({ destino, desde, motivo })}`;
+    });
+  return lineas.length > 0 ? `{\n${lineas.join(',\n')}\n}\n` : '{}\n';
+}
+
+/** content/curaduria/fichas-agenda.json: la foto de la corrida, una ficha por línea y ordenadas por id. */
+export function textoFichas(fecha: string, fichas: Readonly<Record<string, FichaAnterior>>): string {
+  const lineas = Object.keys(fichas)
+    .sort()
+    .map((id) => `    ${JSON.stringify(id)}: ${JSON.stringify(fichas[id])}`);
+  return `{\n  "fecha": ${JSON.stringify(fecha)},\n  "fichas": {${lineas.length > 0 ? `\n${lineas.join(',\n')}\n  ` : ''}}\n}\n`;
 }
 
 export type EstadoUrl = 'activa' | 'caida' | 'bloqueada';

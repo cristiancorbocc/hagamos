@@ -29,8 +29,8 @@ Leé `docs/REDES_PLAYBOOK.md`, `docs/EQUIPO_REDES.md` y `.claude/agents/social-m
 - **Evento que sale de la agenda (09/12/2026, auditoría RED-17)**: `validate.mjs` frena la pieza por salir que lo
   cita y `reemplazo.mjs` la cambia por una reserva en el mismo horario. `cola.test.ts` solo controla la forma y avisa:
   la agenda se controla con `validate.mjs <fecha>`, nunca dejando planes terminados en los datos para que pase un test.
-  La agenda es la que muestra el sitio (`leerAgenda`, 09/12/2026, CUR-02): la copia oculta de un plan repetido cuenta
-  como ausente. Linkeá y citá la copia que se ve (`validate.mjs` dice cuál).
+  La agenda es la que muestra el sitio (`leerAgenda`, 09/12/2026, CUR-02): la copia oculta de un plan repetido y un id
+  viejo del mismo plan cuentan como ausentes. Linkeá y citá la ficha que se ve (`validate.mjs` dice cuál).
 - **Threads (5.ª, desde 06/12/2026)**: texto primero con link al plan (`threads.mjs`, ≤480). No sale si un evento
   nombrado empieza en menos de 4 h (hora de Buenos Aires) o si la misma URL salió en 7 días. Prueba: `threads.mjs dry-run`.
 - **Pinterest (6.ª, desde 07/12/2026; estrategia propia 09/12)**: `pinterest.mjs` NO copia la cola: 5 pines 2:3 por

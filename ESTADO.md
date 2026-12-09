@@ -55,8 +55,9 @@ Horas de Buenos Aires (UTC−3).
   repetir famoso en 29 días, racha con 1 día de gracia, se comparte sin respuestas y cierra en "Hoy en <barrio>";
   trozo de 5 kB. La partida en grupo anota los minutos reales por ronda (final y evento `fin`).
 - **09/12 — Agenda y redes** (ING-01, CUR-02, CON-03 y RED-17; `DECISIONS.md`): el robot de las 03:30 corre solo
-  `test:agenda`; un repetido no se borra: se ve la copia que dura más y la otra redirige ahí (301). Viva Frida (cierra
-  los martes) y Mafalda, re-verificadas. Evento fuera de la agenda del sitio: `validate` frena, `reemplazo` pone reserva.
+  `test:agenda`; un repetido no se borra: se ve la copia que dura más y la otra redirige ahí (301), igual que un id
+  viejo del mismo plan (`content/curaduria/alias-agenda.json`: lo completa solo esa corrida). Viva Frida (cierra los
+  martes) y Mafalda, re-verificadas. Evento fuera de la agenda del sitio: `validate` frena, `reemplazo` pone reserva.
 - **09/12 — Gastronomía** (dueño: "opciones más robustas con ciertos filtros"): rubro, barrio, sello y ocasión en
   "Comer y beber"; +20 lugares (309; 145 de comer y beber), con las 5 estrellas Michelin y su sello en la tarjeta
   ("Dos estrellas Michelin" en Aramburu); curador diario sin Maps (`docs/PLAN_GASTRONOMIA.md`).

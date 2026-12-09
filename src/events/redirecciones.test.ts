@@ -1,11 +1,13 @@
 // Planes repetidos (dueño, 09/12/2026; auditoría CUR-02): de dos copias de un mismo plan se ve una sola, la que dura
 // más. La otra no tiene ficha, así que su link redirige con 301 a la que se ve (functions/_middleware.ts) y las redes la
-// tratan como ausente (scripts/social/threads.mjs, leerAgenda). Las dos cosas salen de `agendaConPagina`.
+// tratan como ausente (scripts/social/threads.mjs, leerAgenda). Lo mismo con un id viejo del mismo plan
+// (content/curaduria/alias-agenda.json; dueño: "que redirijan en vez de dar 404"). Todo sale de `agendaConPagina`.
 import { describe, expect, it } from 'vitest';
+import aliasAgenda from '../../content/curaduria/alias-agenda.json';
 import { copiaVisible } from '../../functions/_middleware';
 import { AGENDA_REDIRECCIONES, AGENDA_REDIRECCIONES_PATH, CURRENT_EVENTS } from '../entry-server';
 import { AGENDA_CRUDA } from './agendaData';
-import { agendaConPagina, todayInBuenosAires, type AgendaEvent } from './importer';
+import { agendaConPagina, ID_AGENDA, todayInBuenosAires, type AgendaEvent } from './importer';
 
 const evento = (id: string, extra: Partial<AgendaEvent> = {}): AgendaEvent => ({
   id,
@@ -69,14 +71,69 @@ describe('copia oculta de un plan repetido', () => {
   });
 });
 
+describe('ids viejos del mismo plan (alias)', () => {
+  const alias = (destino: string) => ({ destino, desde: '2026-12-09', motivo: 'prueba' });
+
+  it('van a la ficha que se ve, también en cadena (alias → alias → copia oculta), siempre directo', () => {
+    const { redirecciones } = agendaConPagina([semanal], [larga], HOY, {
+      'cur-frida-2025': alias('cur-viva-frida'),
+      'cur-frida-vieja': alias('cur-frida-2025'),
+      'cur-frida-semanal': alias('tba-frida'),
+    });
+    expect(redirecciones).toEqual({
+      'tba-frida': 'cur-viva-frida',
+      'cur-frida-2025': 'cur-viva-frida',
+      'cur-frida-vieja': 'cur-viva-frida',
+      'cur-frida-semanal': 'cur-viva-frida',
+    });
+  });
+
+  it('si la cadena no llega a una ficha (el plan terminó, o hay un ciclo), queda el 404', () => {
+    const { redirecciones } = agendaConPagina([], [larga], HOY, {
+      'cur-terminado': alias('cur-ya-no-esta'),
+      'cur-ida': alias('cur-vuelta'),
+      'cur-vuelta': alias('cur-ida'),
+    });
+    expect(redirecciones).toEqual({});
+  });
+
+  it('un id con ficha propia nunca redirige, y la copia oculta de hoy le gana a un alias del mismo id', () => {
+    const otro = evento('cur-otro-plan', { title: 'Otro plan' });
+    const { redirecciones } = agendaConPagina([semanal], [larga, otro], HOY, {
+      'cur-viva-frida': alias('cur-otro-plan'),
+      'tba-frida': alias('cur-otro-plan'),
+    });
+    expect(redirecciones).toEqual({ 'tba-frida': 'cur-viva-frida' });
+  });
+
+  it('ignora lo mal formado: ids fuera del patrón, sin destino, a sí mismos o listas que no son un objeto', () => {
+    const malos: unknown = JSON.parse(
+      '{"__proto__": {"destino": "cur-viva-frida"}, "TBA-FRIDA": {"destino": "cur-viva-frida"}, "cur-mayus": {"destino": "CUR-VIVA-FRIDA"}, "cur-afuera": {"destino": "//evil.example"}, "cur-mismo": {"destino": "cur-mismo"}, "cur-sin-destino": {"motivo": "x"}, "cur-texto": "cur-viva-frida", "cur-nulo": null}',
+    );
+    for (const lista of [malos, null, [], 'cur-viva-frida', 42, undefined]) {
+      expect(agendaConPagina([], [larga], HOY, lista).redirecciones).toEqual({});
+    }
+  });
+});
+
 describe('el build publica lo mismo que cuentan las redes', () => {
   it('agendaConPagina con los datos reales da exactamente las fichas que genera el sitio (CURRENT_EVENTS)', () => {
-    const { eventos, redirecciones } = agendaConPagina(AGENDA_CRUDA.raw, AGENDA_CRUDA.curated, todayInBuenosAires());
+    const { eventos, redirecciones } = agendaConPagina(AGENDA_CRUDA.raw, AGENDA_CRUDA.curated, todayInBuenosAires(), aliasAgenda);
     expect(eventos.map((e) => e.id).sort()).toEqual(CURRENT_EVENTS.map((e) => e.id).sort());
     expect(redirecciones).toEqual(AGENDA_REDIRECCIONES);
   });
 
-  it('cada redirección sale de una copia sin ficha, va a una ficha que existe y el middleware la acepta', () => {
+  it('la lista de alias está bien formada: ids con el patrón, destino distinto, fecha y motivo', () => {
+    for (const [viejo, a] of Object.entries(aliasAgenda as Record<string, { destino: string; desde: string; motivo: string }>)) {
+      expect(viejo).toMatch(ID_AGENDA);
+      expect(a.destino).toMatch(ID_AGENDA);
+      expect(a.destino, viejo).not.toBe(viejo);
+      expect(a.desde, viejo).toMatch(/^\d{4}-\d{2}-\d{2}$/);
+      expect(a.motivo.length, viejo).toBeGreaterThan(0);
+    }
+  });
+
+  it('cada redirección sale de un id sin ficha, va a una ficha que existe y el middleware la acepta', () => {
     const fichas = new Set(CURRENT_EVENTS.map((e) => e.id));
     for (const [oculta, visible] of Object.entries(AGENDA_REDIRECCIONES)) {
       expect(fichas.has(oculta), oculta).toBe(false);

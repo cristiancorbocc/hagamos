@@ -45,7 +45,8 @@ Reglas:
 
 ## Redirecciones (`functions/_middleware.ts`)
 - Host viejo o sin www → 301 a `https://www.chehagamos.com` con la misma ruta (`canonicalRedirect`).
-- Copia oculta de un plan repetido (09/12/2026) → 301 a la copia que se ve, solo cuando `/agenda/<id>` da 404. El
+- Copia oculta de un plan repetido o id viejo del mismo plan (`content/curaduria/alias-agenda.json`, 09/12/2026) → 301
+  a la ficha que se ve, solo cuando `/agenda/<id>` da 404. El
   destino sale de la lista cerrada que escribe el build (`/api/agenda-redirecciones.json`), nunca de la URL; los dos ids
   pasan un patrón (minúsculas, números y guiones) y el destino siempre es `/agenda/<id>` del mismo host. Si la lista
   falta o está rota, queda el 404. Tests: `src/seo/redirect.test.ts` (incluye destinos maliciosos).

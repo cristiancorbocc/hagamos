@@ -80,6 +80,7 @@ import { AGENDA_EVENTS, vigente, whenRange } from './events/agenda';
 import { AGENDA_CRUDA } from './events/agendaData';
 import { addDays, agendaConPagina, todayInBuenosAires } from './events/importer';
 import { AGENDA_REDIRECCIONES_PATH } from '../functions/_middleware';
+import aliasAgenda from '../content/curaduria/alias-agenda.json';
 import { WEEKEND_FEED_PATH, weekendFeed } from './events/calendar';
 import { SITE_URL } from './config/site';
 import { PLACES } from './places/places';
@@ -101,11 +102,12 @@ export function renderPage(path: string): string {
 export const CURRENT_EVENTS = AGENDA_EVENTS.filter((e) => vigente(e, todayInBuenosAires()));
 
 /**
- * Copia oculta de un plan repetido → la copia que se ve (dueño, 09/12/2026). El build lo publica en
- * AGENDA_REDIRECCIONES_PATH y functions/_middleware.ts redirige con 301 el /agenda/<id> que no tiene página. Sale de
- * `agendaConPagina`, la misma cuenta que usan las redes (leerAgenda), y su test la compara con CURRENT_EVENTS.
+ * Id sin página → la ficha que se ve del mismo plan (dueño, 09/12/2026): la copia oculta de un plan repetido y los ids
+ * viejos de content/curaduria/alias-agenda.json. El build lo publica en AGENDA_REDIRECCIONES_PATH y
+ * functions/_middleware.ts redirige con 301 el /agenda/<id> que no tiene página. Sale de `agendaConPagina`, la misma
+ * cuenta que usan las redes (leerAgenda), y su test la compara con CURRENT_EVENTS.
  */
-export const AGENDA_REDIRECCIONES = agendaConPagina(AGENDA_CRUDA.raw, AGENDA_CRUDA.curated, todayInBuenosAires()).redirecciones;
+export const AGENDA_REDIRECCIONES = agendaConPagina(AGENDA_CRUDA.raw, AGENDA_CRUDA.curated, todayInBuenosAires(), aliasAgenda).redirecciones;
 export { AGENDA_REDIRECCIONES_PATH };
 
 /** Calendario para suscribirse: planes gratis del próximo finde (ruta → contenido .ics). */

@@ -5,6 +5,9 @@
 //    y queda en content/curaduria/descartes.md; lo demás se publica con aviso. Nada espera aprobación humana.
 // 3. Lo repetido no se borra (dueño, 09/12/2026): el sitio muestra una sola copia, la que dura más, y la lista de qué
 //    copia se ve y cuál queda oculta va a la bitácora del curador (content/agenda/bitacora.md).
+// 4. Ids viejos (dueño, 09/12/2026: "que redirijan en vez de dar 404"): compara la foto de la corrida anterior
+//    (content/curaduria/fichas-agenda.json) con la agenda de hoy y, si un plan sigue con otro id, suma el alias a
+//    content/curaduria/alias-agenda.json (aliasDelDia en src/events/qualityGate.ts). El sitio los redirige con 301.
 // Uso:
 //   npm run import:agenda                       todo, escribe los archivos (lo corre agenda-diaria.yml a las 03:30)
 //   node scripts/import-events.ts --dry-run     igual, pero no escribe nada: muestra qué publicaría y qué descartaría
@@ -17,6 +20,7 @@ import { setTimeout as sleep } from 'node:timers/promises';
 import { fileURLToPath } from 'node:url';
 import { importComplejoTeatral } from '../src/events/complejoTeatral.ts';
 import {
+  agendaConPagina,
   armarAgenda,
   importFromHtml,
   inWindow,
@@ -29,13 +33,19 @@ import { findJsonLdEvents, normalizeJsonLdEvent } from '../src/events/jsonld.ts'
 import { importPalacioLibertad } from '../src/events/palacioLibertad.ts';
 import { ENABLED_SOURCES, type SourceEntry } from '../src/events/sources.ts';
 import {
+  aliasDeArchivo,
+  aliasDelDia,
   aplicaGate,
   bitacoraConRepetidos,
   esGrave,
+  fichasDe,
+  fichasDeArchivo,
   GATE_DESDE,
   estadoDeRespuesta,
   fallaDeFuente,
   filtrarCurados,
+  textoAlias,
+  textoFichas,
   type Falla,
   type ResultadoGate,
 } from '../src/events/qualityGate.ts';
@@ -50,6 +60,20 @@ const escapadasFile = join(root, 'src', 'escapadas', 'escapadas.ts');
 const placesFile = join(root, 'src', 'places', 'places.ts');
 const descartesFile = join(root, 'content', 'curaduria', 'descartes.md');
 const bitacoraFile = join(root, 'content', 'agenda', 'bitacora.md');
+// En content/curaduria/, que el workflow de la agenda ya publica (agenda-diaria.yml).
+const aliasFile = join(root, 'content', 'curaduria', 'alias-agenda.json');
+const fichasFile = join(root, 'content', 'curaduria', 'fichas-agenda.json');
+
+/** Un JSON del repo: undefined si no existe; null si está roto (avisa y el robot sigue). */
+function leerJson(file: string): unknown {
+  if (!existsSync(file)) return undefined;
+  try {
+    return JSON.parse(readFileSync(file, 'utf8'));
+  } catch (error) {
+    console.log(`::warning::${file} no es un JSON válido (${error instanceof Error ? error.message : String(error)}): hoy no se suman alias.`);
+    return null;
+  }
+}
 
 const args = new Set(process.argv.slice(2));
 const DRY_RUN = args.has('--dry-run');
@@ -296,8 +320,23 @@ async function main(): Promise<void> {
   // Repetidos (dueño, 09/12/2026): no se borran. El sitio muestra la copia que dura más con este mismo cálculo
   // (armarAgenda) y la bitácora del curador anota cuál se ve y cuál queda oculta.
   const { ocultas } = armarAgenda(events, cur.aprobados, today);
+  // Ids viejos (dueño, 09/12/2026): un plan que sigue con otro id no pierde sus links. Se compara la foto de la corrida
+  // anterior con lo que tiene página hoy (sin alias: sus redirecciones son las copias ocultas de hoy).
+  const conPagina = agendaConPagina(events, cur.aprobados, today);
+  const aliasLeido = leerJson(aliasFile);
+  const fichasLeidas = leerJson(fichasFile);
+  const { alias, nuevos: aliasNuevos } = aliasDelDia(aliasDeArchivo(aliasLeido), fichasDeArchivo(fichasLeidas), conPagina, today);
+  // Con un archivo roto no se escribe nada de esto: ni se pisa la lista ni se pierde la foto con la que se compara.
+  const aliasSano = aliasLeido !== null && fichasLeidas !== null;
 
   if (!DRY_RUN) {
+    if (aliasSano) {
+      mkdirSync(dirname(aliasFile), { recursive: true });
+      if (aliasNuevos.length > 0 || aliasLeido === undefined) writeFileSync(aliasFile, textoAlias(alias));
+      // La foto la saca solo la corrida completa: --solo-curaduria (los curadores, antes de pushear) suma alias pero no
+      // mueve la foto, así la corrida de las 03:30 compara igual contra la de ayer.
+      if (!SOLO_CURADURIA) writeFileSync(fichasFile, textoFichas(today, fichasDe(conPagina.eventos)));
+    }
     const bitacora = existsSync(bitacoraFile) ? readFileSync(bitacoraFile, 'utf8') : '';
     const conRepetidos = bitacoraConRepetidos(bitacora, ocultas, today);
     if (conRepetidos !== bitacora) {
@@ -352,6 +391,9 @@ async function main(): Promise<void> {
     '',
     `Repetidos, sin borrar nada: se ve la copia que dura más (${ocultas.length}):`,
     ...ocultas.map(({ oculta, visible }) => `  - se ve \`${visible.id}\` (hasta ${visible.end}); queda oculta \`${oculta.id}\` (hasta ${oculta.end})`),
+    '',
+    `Ids viejos que ahora redirigen a su plan (${aliasNuevos.length}${aliasSano ? '' : '; no se guardaron: alias-agenda.json o fichas-agenda.json está roto'}):`,
+    ...aliasNuevos.map((a) => `  - \`${a.viejo}\` → \`${a.destino}\` (${a.motivo})`),
   );
   console.log(lines.join('\n'));
   if (esc.sinValidar.length > 0) console.log(`::warning::${esc.sinValidar.length} escapada(s) no se pudieron validar (Nominatim/OSRM); se reintenta mañana.`);

@@ -275,9 +275,10 @@ Detalle completo en `docs/IDENTIDAD_PERFILES_REDES.md`. Lo mínimo para producir
   no el test.
 - **La agenda es la que muestra el sitio** (09/12/2026, auditoría CUR-02): `leerAgenda` (`threads.mjs`) arma la agenda
   con la misma validación, fecha y deduplicación que el build (`agendaConPagina` de `src/events/importer.ts`), no con
-  los JSON crudos. Sin lo terminado, lo inválido ni la copia oculta de un plan repetido (de dos copias se ve la que dura
-  más; la otra no tiene ficha). Si una pieza cita una copia oculta, `validate.mjs` dice qué id linkear y, en el turno,
-  `reemplazo.mjs` la cambia por una reserva. Los links que ya salieron no se pierden: el sitio los redirige con 301.
+  los JSON crudos. Sin lo terminado, lo inválido, la copia oculta de un plan repetido (de dos copias se ve la que dura
+  más; la otra no tiene ficha) ni los ids viejos de un plan que sigue con otro id (`content/curaduria/alias-agenda.json`).
+  Si una pieza cita uno de esos ids, `validate.mjs` dice qué id linkear y, en el turno, `reemplazo.mjs` la cambia por
+  una reserva. Los links que ya salieron no se pierden: el sitio los redirige con 301.
 - **Turno sin pieza** (la rutina de las 06:00 no la escribió o se atrasó): desde 30 minutos antes del turno entra una
   reserva igual, con la misma hora (`turnosVacios`). Una pieza que `publish.mjs` ya dio por omitida no se reemplaza
   (no la reintenta: se gastaría una reserva en vano).
