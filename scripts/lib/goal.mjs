@@ -3,9 +3,8 @@
 // anterior + 20 %. "Visita" = sesión de GA4 de una persona (desde el 08/12/2026, sin pruebas ni robots: ver
 // ga-report.mjs). Además se lleva engagedSessions (sesiones con interacción), el número que el dueño mira como "de
 // verdad". El reporte de las 04:30 (scripts/ga-report.mjs) calcula la meta y el ritmo y los deja en
-// content/analytics/latest.json → goal (fuente única: los reportes diario y semanal la leen de ahí).
-
-import { readFileSync } from 'node:fs';
+// content/analytics/latest.json → goal. Los reportes diario y semanal la calculan con la misma regla (metaConGa) y el
+// mismo filtro de personas (scripts/lib/ga-limpio.mjs).
 
 export const META_DICIEMBRE = { month: '2026-12', sessions: 10_000 };
 export const CRECIMIENTO_MENSUAL = 0.2;
@@ -39,22 +38,6 @@ export async function metaConGa(month, sesionesEntre) {
   if (month <= META_DICIEMBRE.month) return metaDelMes(month);
   const previo = mesAnterior(month);
   return metaDelMes(month, await sesionesEntre(`${previo}-01`, finDeMes(previo)));
-}
-
-/** content/analytics/latest.json (o null si no está). */
-export function leerLatest(file = 'content/analytics/latest.json') {
-  try {
-    return JSON.parse(readFileSync(file, 'utf8'));
-  } catch {
-    return null;
-  }
-}
-
-/** Objetivo del mes para los reportes: el que dejó ga-report.mjs en latest.json si es de ese mes; si no, la regla. */
-export function objetivoDelMes(month, latest) {
-  const g = latest?.goal;
-  if (g?.month === month && Number.isFinite(g.target)) return g.target;
-  return metaDelMes(month).sessions;
 }
 
 /**

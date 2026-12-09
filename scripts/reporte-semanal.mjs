@@ -6,7 +6,7 @@
 import { writeFileSync } from 'node:fs';
 import { accessToken, gaReport, gscQuery } from './lib/ga.mjs';
 import { SOLO_PERSONAS } from './lib/ga-limpio.mjs';
-import { finDeMes, leerLatest, objetivoDelMes } from './lib/goal.mjs';
+import { finDeMes, metaConGa, metaDelMes } from './lib/goal.mjs';
 import { armarReporteSemanal, rangoSemana } from './lib/reporte-formato.mjs';
 
 const PROPERTY = process.env.GA_PROPERTY_ID?.trim();
@@ -140,8 +140,11 @@ try {
 const ayer = dia(1);
 const finMes = finDeMes(mesMeta);
 const diasRestantes = Math.max(0, Math.round((Date.parse(finMes) - Date.parse(ayer)) / DIA));
-// Meta: la que dejó ga-report.mjs en latest.json (10.000 en diciembre; desde enero, el mes anterior + 20 %).
-const objetivo = objetivoDelMes(mesMeta, leerLatest());
+// Meta del mes del reporte (10.000 en diciembre; desde enero, el mes anterior + 20 %), con la misma regla y el mismo
+// filtro de personas que ga-report.mjs (goal.mjs): así el reporte del día 1, que cierra el mes, también la muestra.
+const objetivo = await metaConGa(mesMeta, async (startDate, endDate) =>
+  (await ga({ dateRanges: [{ startDate, endDate }], dimensionFilter: HOST, metrics: [{ name: 'sessions' }] }))[0]?.sessions ?? 0,
+).then((m) => m.sessions, () => metaDelMes(mesMeta).sessions);
 const meta = objetivo ? { mes: mes[0]?.sessions ?? 0, objetivo, diasRestantes } : null;
 
 const md = armarReporteSemanal({

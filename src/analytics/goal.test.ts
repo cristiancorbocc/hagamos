@@ -1,6 +1,7 @@
+import { readFileSync } from 'node:fs';
 import { describe, expect, it } from 'vitest';
 // @ts-expect-error módulo JS de scripts sin tipos
-import { finDeMes, mesAnterior, metaConGa, metaDelMes, objetivoDelMes, pacing } from '../../scripts/lib/goal.mjs';
+import { finDeMes, mesAnterior, metaConGa, metaDelMes, pacing } from '../../scripts/lib/goal.mjs';
 
 describe('meta de visitas del mes', () => {
   it('calcula lo acumulado, el ritmo que falta y la proyección', () => {
@@ -61,10 +62,11 @@ describe('meta de cada mes: 10.000 en diciembre y +20 % mensual desde enero 2027
     expect(g).toMatchObject({ target: null, pct: null, neededPerDay: null, onTrack: null, sessions: 40 });
   });
 
-  it('los reportes diario y semanal usan la meta que dejó latest.json si es de ese mes', () => {
-    const latest = { goal: { month: '2027-01', target: 3_600 } };
-    expect(objetivoDelMes('2027-01', latest)).toBe(3_600);
-    expect(objetivoDelMes('2027-02', latest)).toBeNull();
-    expect(objetivoDelMes('2026-12', null)).toBe(10_000);
+  it('los reportes diario y semanal calculan la meta de su propio mes con la misma regla (también el día 1)', () => {
+    for (const f of ['scripts/reporte-diario.mjs', 'scripts/reporte-semanal.mjs']) {
+      const src = readFileSync(f, 'utf8');
+      expect(src, f).toContain('await metaConGa(mesMeta,');
+      expect(src, f).not.toContain('leerLatest');
+    }
   });
 });
