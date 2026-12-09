@@ -161,12 +161,12 @@
     "serie": "radar-de-barrio",
     "nombre": "Radar de Barrio",
     "posicion": 6,
-    "total": 6,
-    "rol": "cierra",
+    "total": 7,
+    "rol": "sigue",
     "ancla": {
-      "stem": "2026-12-09-3",
-      "publishAt": "08:00",
-      "barrio": "Recoleta"
+      "stem": "2026-12-09-7",
+      "publishAt": "18:30",
+      "barrio": "Palermo"
     }
   }
 }

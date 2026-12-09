@@ -1,10 +1,19 @@
 {
-  "fetchedAt": "2026-12-09T13:30:47.784Z",
+  "fetchedAt": "2026-12-09T13:43:49.484Z",
   "account": {
     "followers": 1,
     "likes": 1
   },
   "posts": [
+    {
+      "id": "1483709388158492_122107615935566504",
+      "createdAt": "2026-12-09T13:30:48+0000",
+      "url": "https://www.facebook.com/reel/1601110971822527/",
+      "text": "La Boca sin Caminito: tres paradas, en orden.\n\n15:00 Museo del Cine\n16:15 Museo Quinquela\n17:30 Fundación Proa\n\nLas horas son una sugerencia de ruta; confirmá e",
+      "reactions": 0,
+      "comments": 0,
+      "shares": 0
+    },
     {
       "id": "1483709388158492_122107546389566504",
       "createdAt": "2026-12-09T11:00:35+0000",
@@ -172,15 +181,6 @@
       "createdAt": "2026-12-06T18:30:46+0000",
       "url": "https://www.facebook.com/reel/2241798116764911/",
       "text": "6/12: 6 planes gratis para hoy domingo en Buenos Aires, y casi todos terminan hoy.\n\n🖼️ Recorridos en el Museo Moderno\n💃 Danza contemporánea en el Teatro San M",
-      "reactions": 0,
-      "comments": 0,
-      "shares": 0
-    },
-    {
-      "id": "1483709388158492_122104591005566504",
-      "createdAt": "2026-12-06T15:30:57+0000",
-      "url": "https://www.facebook.com/reel/1630348038287866/",
-      "text": "Domingo por el oeste de Buenos Aires: 3 planes para el que vive acá.\n\n🎻 Feria de Mataderos: comidas regionales, artesanías y folclore en la calle\n🏎️ Museo del",
       "reactions": 0,
       "comments": 0,
       "shares": 0

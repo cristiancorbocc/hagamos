@@ -1,12 +1,28 @@
 {
-  "fetchedAt": "2026-12-09T13:29:03.315Z",
+  "fetchedAt": "2026-12-09T13:43:48.146Z",
   "account": {
     "id": "17841440453287173",
-    "followers_count": 11,
+    "followers_count": 12,
     "follows_count": 2,
-    "media_count": 45
+    "media_count": 46
   },
   "media": [
+    {
+      "id": "18335760643263729",
+      "caption": "La Boca sin Caminito: un recorrido de tres paradas, en orden.\n\n15:00 Museo del Cine: cámaras, vestuario y afiches del cine argentino\n16:15 Museo Quinquela: la c",
+      "comments_count": 0,
+      "like_count": 0,
+      "media_type": "VIDEO",
+      "permalink": "https://www.instagram.com/reel/DgusCDAu9l2/",
+      "timestamp": "2026-12-09T13:29:39+0000",
+      "insights": {
+        "reach": 0,
+        "views": 0,
+        "saved": 0,
+        "shares": 0,
+        "total_interactions": 0
+      }
+    },
     {
       "id": "18085170920720240",
       "caption": "¿Mirar o tocar? Dos museos de Recoleta para elegir.\n\nBellas Artes: la colección de arte más importante del país, de Goya y Rembrandt a Monet y Van Gogh\nProhibid",
@@ -17,7 +33,7 @@
       "timestamp": "2026-12-09T10:59:02+0000",
       "insights": {
         "reach": 17,
-        "views": 18,
+        "views": 19,
         "saved": 0,
         "shares": 0,
         "total_interactions": 0
@@ -49,7 +65,7 @@
       "timestamp": "2026-12-08T23:29:20+0000",
       "insights": {
         "reach": 4,
-        "views": 12,
+        "views": 14,
         "saved": 0,
         "shares": 0,
         "total_interactions": 0
@@ -309,22 +325,6 @@
         "saved": 0,
         "shares": 0,
         "total_interactions": 0
-      }
-    },
-    {
-      "id": "18348400516277828",
-      "caption": "Domingo por el oeste de Buenos Aires: 3 planes para el que vive acá.\n\n🎻 Feria de Mataderos: comidas regionales, artesanías y folclore en la calle (y al lado, e",
-      "comments_count": 0,
-      "like_count": 2,
-      "media_type": "VIDEO",
-      "permalink": "https://www.instagram.com/reel/DgnLWrgi05o/",
-      "timestamp": "2026-12-06T15:29:24+0000",
-      "insights": {
-        "reach": 90,
-        "views": 97,
-        "saved": 0,
-        "shares": 0,
-        "total_interactions": 2
       }
     }
   ]

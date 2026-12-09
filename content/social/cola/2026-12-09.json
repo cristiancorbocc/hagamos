@@ -131,9 +131,14 @@
   "hilo": {
     "serie": "radar-de-barrio",
     "nombre": "Radar de Barrio",
-    "posicion": 1,
-    "total": 4,
-    "rol": "abre"
+    "posicion": 2,
+    "total": 7,
+    "rol": "sigue",
+    "ancla": {
+      "stem": "2026-12-09-3",
+      "publishAt": "08:00",
+      "barrio": "Recoleta"
+    }
   },
   "voz": {
     "quien": "elena",

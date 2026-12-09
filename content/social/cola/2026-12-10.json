@@ -2,7 +2,7 @@
   "date": "2026-12-10",
   "publishAt": "12:30",
   "pillar": "Plan para hoy",
-  "estilo": "foto",
+  "estilo": "noche",
   "link": "https://www.chehagamos.com/lugares/estadio-monumental-river",
   "barrio": "Núñez",
   "formatoEditorial": "mapa-barrio",
@@ -35,8 +35,8 @@
     "serie": "radar-de-barrio"
   },
   "portada": {
-    "familia": "A",
-    "variante": "foto-velo"
+    "familia": "C",
+    "variante": "contraste-noche"
   },
   "experimento": {
     "hipotesis": "Un mapa de un solo barrio con cinco paradas que no son la postal se guarda más que una lista de lugares sueltos, incluso publicado al mediodía.",
@@ -155,13 +155,8 @@
   "hilo": {
     "serie": "radar-de-barrio",
     "nombre": "Radar de Barrio",
-    "posicion": 2,
-    "total": 7,
-    "rol": "sigue",
-    "ancla": {
-      "stem": "2026-12-10-5",
-      "publishAt": "10:30",
-      "barrio": "San Telmo"
-    }
+    "posicion": 1,
+    "total": 5,
+    "rol": "abre"
   }
 }
