@@ -82,6 +82,36 @@ export function isDue(post, published, now) {
   return diff >= -EARLY_MIN && diff <= 360;
 }
 
+/**
+ * ¿A la pieza le queda alguna red por salir? Cuentan las redes del turno que dejan registro en content/social/publicado:
+ * Instagram, TikTok, Facebook y YouTube (las que le tocan). Una red queda pendiente si no tiene registro (publicada u
+ * omitida) y su turno no venció: todavía no llegó la hora o está dentro de las 6 h en que isDue la reintenta. Threads y
+ * X no cuentan: tienen su propia ventana de una hora y su propio control de la agenda (prepararThreads, prepararX). Una
+ * pieza mal armada cuenta como pendiente: el control completo dice qué le falta.
+ */
+export function quedaPorSalir(post, published = {}, now = nowBA()) {
+  if (!/^\d{4}-\d{2}-\d{2}$/.test(post?.date ?? '') || !/^\d{2}:\d{2}$/.test(post?.publishAt ?? '')) return true;
+  if (post.date !== now.date) return post.date > now.date;
+  let redes;
+  try {
+    redes = { instagram: Boolean(post.instagram), tiktok: Boolean(post.tiktok), facebook: goesToFacebook(post), youtube: goesToYoutube(post) };
+  } catch {
+    return true;
+  }
+  const antesDeHora = post.publishAt > now.time;
+  return Object.keys(redes).some((red) => redes[red] && (antesDeHora ? !published?.[red] : isDue(post, published?.[red], now)));
+}
+
+/**
+ * Control de una pieza en el turno (auditoría RED-17, 09/12/2026). Lo que ya salió en todas sus redes no se vuelve a
+ * validar: no queda nada que frenar, y la agenda y el pronóstico cambian durante el día. Si un curador sacaba un
+ * evento a media tarde, la pieza ya publicada de las 12:30 ponía en rojo cada turno siguiente ("no pasa el control") y
+ * llegaba una falsa alarma. Lo pendiente pasa el control completo. `ctx` va tal cual a validatePost (tests).
+ */
+export function controlDelTurno(post, published, now, ctx = {}) {
+  return quedaPorSalir(post, published, now) ? validatePost(post, ctx) : [];
+}
+
 async function api(url, { method = 'GET', token, form, json } = {}) {
   const headers = { Authorization: `Bearer ${token}` };
   let body;
@@ -814,7 +844,7 @@ export async function main() {
       continue;
     }
     const queued = JSON.parse(readFileSync(`content/social/cola/${stem}.json`, 'utf8'));
-    const problems = validatePost(queued);
+    const problems = controlDelTurno(queued, published, now);
     if (problems.length) {
       failures.push(`${stem} no pasa el control: ${problems.join('; ')}`);
       continue;
