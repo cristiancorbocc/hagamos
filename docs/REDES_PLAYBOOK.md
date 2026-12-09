@@ -255,7 +255,9 @@ Detalle completo en `docs/IDENTIDAD_PERFILES_REDES.md`. Lo mínimo para producir
 - Dueño: "Cuando algo está mal planificado, hay que reemplazarlo con otro contenido. Siempre hay que mantener la hora
   de publicación." Ningún turno queda vacío por una pieza que no llega.
 - `scripts/social/reemplazo.mjs` corre al arrancar cada turno (`redes.yml`, paso "Reemplazar piezas que no llegan"):
-  para cada pieza de HOY que no salió, simula la regla de 4 h a la hora de su turno. Si no llega, toma la primera
+  para cada pieza de HOY que no salió, mira la agenda a la hora de su turno: un evento citado que ya no está (el
+  Quality Gate saca lo terminado, con fuente caída o a más de 4 h), la regla de 4 h y una actividad que pasó a "solo
+  web" (`motivoReemplazo`). Si no llega, toma la primera
   reserva de `content/social/reserva/` que pasa `validatePost` en ese turno (contexto calendario recalculado, rotación de
   formatos, fotos sin repetir en 45 días, voz), la escribe en la cola con **la misma fecha y hora**, guarda la original
   en `content/social/reemplazadas/<stem>.json` (con el motivo) y anota el uso en `reserva/usadas.json` (una reserva no
@@ -264,6 +266,13 @@ Detalle completo en `docs/IDENTIDAD_PERFILES_REDES.md`. Lo mínimo para producir
   lo de una pieza de la cola menos `date`/`publishAt`/`contexto` y un campo `"reserva"` (para qué sirve). Mínimo 4
   disponibles y de formatos distintos (si la anterior es un duelo, un duelo no entra); por debajo, el robot avisa.
   Probalas con `node scripts/social/reemplazo.mjs <fecha> --prueba`.
+- **Evento que sale de la agenda** (09/12/2026, auditoría RED-17): lo resuelve el carril de redes, nunca el check del
+  repo. `validate.mjs` frena la pieza de hoy en adelante que cita un id que ya no está (en sources, link, textos o
+  `threads.evento`; `ID_EVENTO` lo reconoce por el prefijo de su fuente: cur-, tba-, ct-, pl-) y `reemplazo.mjs` la
+  cambia por una reserva en su horario. `src/social/cola.test.ts` controla solo la forma
+  (`validatePost(p, { sinAgenda: true })`); lo de la agenda es una anotación "⚠" del test (en GitHub Actions, en el
+  resumen de la corrida) y no falla. Al producir, el control de la agenda es `node scripts/social/validate.mjs <fecha>`,
+  no el test.
 - **Turno sin pieza** (la rutina de las 06:00 no la escribió o se atrasó): desde 30 minutos antes del turno entra una
   reserva igual, con la misma hora (`turnosVacios`). Una pieza que `publish.mjs` ya dio por omitida no se reemplaza
   (no la reintenta: se gastaría una reserva en vano).

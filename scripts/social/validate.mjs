@@ -1,5 +1,8 @@
 // Control de calidad antes de publicar o responder en redes. Si algo falla, no sale.
-// El control profundo (que cada link y cada dato exista en el sitio) está en src/social/cola.test.ts.
+// Lo que depende de la agenda del día (que el evento citado siga, regla de 4 h, solo web) se controla acá y lo resuelve
+// reemplazo.mjs en el turno. src/social/cola.test.ts controla la forma (links, fotos y fuentes del sitio) con
+// validatePost(p, { sinAgenda: true }): el robot de la agenda cambia los datos todos los días y eso no puede romper el
+// check de todo el repo (auditoría 09/12/2026, CUR-01/ING-01/AUT-07/RED-17).
 
 import { existsSync, readFileSync } from 'node:fs';
 import { avisosBuenasPracticas } from './buenas-practicas.mjs';
@@ -78,8 +81,56 @@ export const REGLA_4H_DESDE = '2026-12-08';
 let agendaCache = null;
 const hoyBA = () => new Date(Date.now() - 3 * 3600e3).toISOString().slice(0, 10);
 
+/**
+ * Id de un evento de la agenda en un link /agenda/<id>: el prefijo de su fuente (cur- agenda curada, tba- datos abiertos
+ * de la Ciudad, ct- Complejo Teatral, pl- Palacio Libertad). Así /agenda/hoy, /agenda/gratis o /agenda/diciembre-2026
+ * (páginas de lista) no cuentan como eventos. Una fuente nueva suma su prefijo acá: cola.test.ts lo exige para todo
+ * link de la cola que el sitio lee como evento.
+ */
+export const ID_EVENTO = /^(?:cur|tba|ct|pl)-[a-z0-9][a-z0-9-]*$/;
+
+/**
+ * Ids de la agenda que cita una pieza: sources "content/events.json#<id>" o "content/curated-events.json#<id>",
+ * threads.evento y links a chehagamos.com/agenda/<id> en cualquier texto (link, captions, títulos, descripciones).
+ */
+export function idsDeAgenda(post) {
+  const ids = new Set();
+  const texto = JSON.stringify(post ?? {});
+  for (const m of texto.matchAll(/events\.json#([\w-]+)/g)) ids.add(m[1]);
+  for (const m of texto.matchAll(/chehagamos\.com\/agenda\/([a-z0-9-]+)(?![a-z0-9-]|\/[a-z0-9])/g)) if (ID_EVENTO.test(m[1])) ids.add(m[1]);
+  for (const id of [post?.threads?.evento ?? []].flat()) if (id) ids.add(String(id));
+  return [...ids];
+}
+
+/** Ids que cita la pieza y que ya no están en la agenda (content/events.json + content/curated-events.json). */
+export function faltantesEnAgenda(post, agenda = []) {
+  const hay = new Set(agenda.map((ev) => ev?.id));
+  return idsDeAgenda(post).filter((id) => !hay.has(id));
+}
+
+/**
+ * Pieza que todavía no salió y cita un evento que ya no está en la agenda (el Quality Gate saca a diario lo terminado,
+ * con fuente caída o a más de 4 h). La frena la validación del turno y, al arrancar el turno, reemplazo.mjs la cambia
+ * por una reserva en el mismo horario (dueño, 07/12/2026: "Siempre hay que mantener la hora de publicación").
+ */
+export function agendaFaltanteProblems(post, agenda = []) {
+  return faltantesEnAgenda(post, agenda).map((id) => `agenda: "${id}" ya no está en la agenda (el Quality Gate saca lo terminado, con fuente caída o a más de 4 h): en su turno, reemplazo.mjs cambia la pieza por una reserva en el mismo horario`);
+}
+
+/**
+ * ctx (todo opcional):
+ * - agenda: la agenda a usar (por defecto, content/events.json + content/curated-events.json).
+ * - sinAgenda: true → solo la forma, sin nada que dependa de la agenda del día (regla de 4 h, eventos que ya no están,
+ *   solo web, eventos sin funciones): lo usa cola.test.ts, que no puede romperse cuando el robot de la agenda saca un
+ *   evento citado por una pieza pendiente. Eso lo resuelven esta validación en el turno y reemplazo.mjs.
+ * - hoy: AAAA-MM-DD de Buenos Aires (por defecto, hoy): desde qué fecha una pieza todavía no salió.
+ * - stem, cola, colaCompleta, usos, registro, calendario: ver cada control.
+ */
 export function validatePost(p, ctx = {}) {
   const e = [];
+  const sinAgenda = ctx.sinAgenda === true;
+  const agendaDelDia = () => (sinAgenda ? [] : (ctx.agenda ?? (agendaCache ??= leerAgenda())));
+  const hoy = ctx.hoy ?? hoyBA();
   if (!/^\d{4}-\d{2}-\d{2}$/.test(p.date ?? '')) e.push('date con formato AAAA-MM-DD');
   // Excepción puntual pedida por el dueño: horario fuera de turno, marcado en la publicación con horarioDelDueno.
   const ownerSlot = p.horarioDelDueno === true && /^([01]\d|2[0-3]):[0-5]\d$/.test(p.publishAt ?? '');
@@ -97,18 +148,21 @@ export function validatePost(p, ctx = {}) {
   // Director creativo (04/12/2026): voz en off porteña opcional, efectos y formato creativo F01–F20.
   e.push(...vozProblems(p.voz), ...formatoCreativoProblems(p));
   if (p.sfx !== undefined && typeof p.sfx !== 'boolean') e.push('sfx: true o false');
+  // Evento que ya no está en la agenda (auditoría 09/12/2026): solo piezas de hoy en adelante (lo viejo ya salió).
+  if (!sinAgenda && (p.date ?? '') >= hoy) e.push(...agendaFaltanteProblems(p, agendaDelDia()));
   // Regla de 4 h (dueño, 06/12/2026) al armar la cola: cada evento de la pieza tiene que empezar 4 h o más después de
-  // su turno (hora de Buenos Aires). Solo piezas de hoy en adelante (lo viejo ya salió) y desde la tanda del 08/12.
-  if ((p.date ?? '') >= REGLA_4H_DESDE && (p.date ?? '') >= hoyBA() && /^\d{2}:\d{2}$/.test(p.publishAt ?? '') && /^https:\/\//.test(p.link ?? '')) {
-    const vig = vigencia(p, ctx.agenda ?? (agendaCache ??= leerAgenda()), baEpoch(p.date, p.publishAt), p.date);
-    for (const c of vig.chequeos.filter((x) => !x.ok)) e.push(`regla de 4 h: ${c.motivo} (elegí eventos que empiecen 4 h después del turno o pasá la pieza a un turno más temprano)`);
+  // su turno (hora de Buenos Aires). Solo piezas de hoy en adelante (lo viejo ya salió) y desde la tanda del 08/12. Un
+  // evento que ya no está en la agenda lo cuenta el control de arriba.
+  if (!sinAgenda && (p.date ?? '') >= REGLA_4H_DESDE && (p.date ?? '') >= hoy && /^\d{2}:\d{2}$/.test(p.publishAt ?? '') && /^https:\/\//.test(p.link ?? '')) {
+    const vig = vigencia(p, agendaDelDia(), baEpoch(p.date, p.publishAt), p.date);
+    for (const c of vig.chequeos.filter((x) => !x.ok && !x.faltante)) e.push(`regla de 4 h: ${c.motivo} (elegí eventos que empiecen 4 h después del turno o pasá la pieza a un turno más temprano)`);
   }
   // Threads (06/12/2026): texto propio opcional ("threads": { text | gancho | cierre | evento | skip }); si no, se arma solo.
   if (p.threads && !p.threads.skip && /^https:\/\/www\.chehagamos\.com\//.test(p.link ?? '')) e.push(...threadsProblems(threadsText(p)).map((x) => `threads: ${x}`));
   // X (07/12/2026): texto propio opcional ("x": { text | gancho | cierre | skip }); si no, se arma solo.
   if (p.x && !p.x.skip && /^https:\/\/www\.chehagamos\.com\//.test(p.link ?? '')) e.push(...xProblems(xText(p, xLinkMode()), xLinkMode()).map((x) => `x: ${x}`));
   // Solo web (dueño, 08/12/2026): las actividades con redes: false no salen en ninguna red.
-  e.push(...soloWebProblems(p, { agenda: ctx.agenda ?? (agendaCache ??= leerAgenda()) }));
+  e.push(...soloWebProblems(p, { agenda: agendaDelDia() }));
   // Contexto calendario y realidad porteña (dueño, 06/12/2026): nada de after office un domingo ni feriado, ni "mañana
   // se labura" en víspera de feriado, lugares que abran el feriado y nada al aire libre con lluvia a esa hora. Revisa
   // placas, video, voz y los copys de las cinco redes (Threads incluido, aunque lo arme el robot).
@@ -121,7 +175,8 @@ export function validatePost(p, ctx = {}) {
     }
     e.push(...calendarioProblems(p, { ...(ctx.calendario ?? {}), extraTexto }));
     // Vigencia de 7 días (dueño, 08/12/2026): la pieza le sirve a quien la vea una semana después.
-    e.push(...vigencia7Problems(p, { agenda: ctx.agenda ?? (agendaCache ??= leerAgenda()) }));
+    // Con sinAgenda quedan solo los controles de texto (agenda vacía: ningún evento se juzga por sus funciones).
+    e.push(...vigencia7Problems(p, { agenda: agendaDelDia() }));
   }
   // Video de Remotion (dueño, 04/12/2026): el guion va en "remotion"; la variedad entre días la revisa video.mjs.
   if (p.remotion) {

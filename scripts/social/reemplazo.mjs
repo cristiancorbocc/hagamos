@@ -1,35 +1,54 @@
 // Reemplazo en el mismo horario (dueño, 07/12/2026): "Cuando algo está mal planificado, hay que reemplazarlo con otro
 // contenido. Siempre hay que mantener la hora de publicación."
 //
-// Al arrancar cada turno, para cada pieza de HOY que todavía no salió, se simula la regla de 4 h a la hora de su turno
-// (vigencia de threads.mjs). Si no llega, en su lugar entra una pieza del banco de reserva (content/social/reserva/):
-// contenido atemporal (lugares y escapadas, sin "hoy", "mañana" ni eventos con fecha) que pasa validatePost para ese
-// turno. Se escribe en la cola con la misma fecha y hora, la original queda en content/social/reemplazadas/ y el uso en
-// content/social/reserva/usadas.json (una reserva no vuelve antes de 45 días). Después redes.yml dibuja las placas
-// (render.mjs) y el video sale en el mismo turno.
+// Al arrancar cada turno, para cada pieza de HOY que todavía no salió, se mira la agenda a la hora de su turno
+// (motivoReemplazo): un evento citado que ya no está en la agenda (el Quality Gate saca a diario lo terminado, con
+// fuente caída o a más de 4 h), la regla de 4 h (vigencia de threads.mjs) o una actividad "solo web". Si no llega, en
+// su lugar entra una pieza del banco de reserva (content/social/reserva/): contenido atemporal (lugares y escapadas, sin
+// "hoy", "mañana" ni eventos con fecha) que pasa validatePost para ese turno. Se escribe en la cola con la misma fecha y
+// hora, la original queda en content/social/reemplazadas/ y el uso en content/social/reserva/usadas.json (una reserva no
+// vuelve antes de 45 días). Después redes.yml dibuja las placas (render.mjs) y el video sale en el mismo turno.
+// Desde el 09/12/2026 (auditoría, CUR-01/ING-01/AUT-07/RED-17) el evento que desaparece de la agenda lo resuelve este
+// paso y no src/social/cola.test.ts, que rompía el check de todo el repo.
 //   node scripts/social/reemplazo.mjs hoy|AAAA-MM-DD [--prueba]   → imprime los stems reemplazados (uno por línea)
 import { existsSync, mkdirSync, readFileSync, readdirSync, writeFileSync } from 'node:fs';
 import { contextoTemporal } from './contexto-temporal.mjs';
 import { baEpoch, leerAgenda, vigencia } from './threads.mjs';
-import { SLOT_STEM, queueStems, validatePost } from './validate.mjs';
+import { SLOT_STEM, faltantesEnAgenda, queueStems, validatePost } from './validate.mjs';
+import { soloWebProblems } from './vigencia7.mjs';
 
 export const RESERVA = 'content/social/reserva';
 export const USADAS = `${RESERVA}/usadas.json`;
 export const REEMPLAZADAS = 'content/social/reemplazadas';
+export const COLA = 'content/social/cola';
+export const PUBLICADO = 'content/social/publicado';
 /** Una reserva no se repite antes de estos días (misma vara que los visuales). */
 export const DIAS_SIN_REPETIR_RESERVA = 45;
 /** Mínimo de reservas listas: por debajo, el guardián y la rutina de redes avisan para escribir más. */
 export const MINIMO_RESERVAS = 4;
 
 const leer = (f, def) => (existsSync(f) ? JSON.parse(readFileSync(f, 'utf8')) : def);
-// Ya resuelta: salió o publish.mjs ya la dio por omitida (no la reintenta: reemplazarla gastaría una reserva en vano).
-const yaResuelta = (stem) => existsSync(`content/social/publicado/${stem}.json`);
+/** Fecha y hora de Buenos Aires (UTC−3 fijo): ['AAAA-MM-DD', 'HH:MM']. */
+const ahoraEnBA = () => {
+  const iso = new Date(Date.now() - 3 * 3600e3).toISOString();
+  return [iso.slice(0, 10), iso.slice(11, 16)];
+};
 
-/** ¿La pieza no llega a la regla de 4 h a la hora de su turno? Devuelve el motivo o null. */
+/**
+ * ¿La pieza no llega a su turno por la agenda? Devuelve el motivo o null:
+ * - cita un evento que ya no está en la agenda (link /agenda/<id>, sources o threads.evento: faltantesEnAgenda);
+ * - no llega a la regla de 4 h a la hora de su turno (terminado, empieza en menos de 4 h o es hoy sin hora);
+ * - nombra una actividad "solo web" (redes: false, dueño 08/12/2026).
+ */
 export function motivoReemplazo(post, agenda) {
   if (!post || post.borrado || !/^\d{2}:\d{2}$/.test(post.publishAt ?? '')) return null;
-  const vig = vigencia(post, agenda, baEpoch(post.date, post.publishAt), post.date);
-  return vig.ok ? null : vig.chequeos.filter((c) => !c.ok).map((c) => c.motivo).join(' · ');
+  const motivos = faltantesEnAgenda(post, agenda).map((id) => `"${id}" ya no está en la agenda`);
+  if (/^https:\/\//.test(post.link ?? '')) {
+    const vig = vigencia(post, agenda, baEpoch(post.date, post.publishAt), post.date);
+    motivos.push(...vig.chequeos.filter((c) => !c.ok && !c.faltante).map((c) => c.motivo));
+  }
+  motivos.push(...soloWebProblems(post, { agenda }));
+  return motivos.length ? motivos.join(' · ') : null;
 }
 
 /** Reservas disponibles (no usadas en 45 días), en orden: las menos usadas y más viejas primero. */
@@ -86,57 +105,68 @@ export const leerReservas = (dir = RESERVA) =>
         .map((f) => ({ id: f.replace(/\.json$/, ''), ...JSON.parse(readFileSync(`${dir}/${f}`, 'utf8')) }))
     : [];
 
-if (process.argv[1]?.endsWith('reemplazo.mjs')) {
-  const arg = process.argv[2] ?? 'hoy';
-  const dia = arg === 'hoy' ? new Date(Date.now() - 3 * 3600e3).toISOString().slice(0, 10) : arg;
-  const prueba = process.argv.includes('--prueba');
-  const cola = 'content/social/cola';
-  const agenda = leerAgenda();
-  const reservas = leerReservas();
-  const usadas = leer(USADAS, []);
+/**
+ * El paso del turno para el día `dia` (lo corre redes.yml con "hoy"): primero los turnos sin pieza y después las piezas
+ * que no llegan (motivoReemplazo). Escribe la reserva en la cola con la misma fecha y hora, guarda la original en
+ * reemplazadas/ (con el motivo) y anota el uso en usadas.json; con `prueba`, solo informa (sin repetir reserva). Avisa
+ * por `log` (stderr en el robot) y devuelve los stems cambiados y cuántas reservas quedan libres.
+ * Para tests: dirs { cola, publicado, reemplazadas, reserva, usadas }, agenda, hoy y ahora (Buenos Aires), validar.
+ */
+export function reemplazarDia(dia, { prueba = false, dirs = {}, agenda = leerAgenda(), hoy, ahora, validar = validatePost, contexto, log = (m) => console.error(m) } = {}) {
+  const d = { cola: COLA, publicado: PUBLICADO, reemplazadas: REEMPLAZADAS, reserva: RESERVA, usadas: USADAS, ...dirs };
+  const [hoyBA, ahoraBA] = ahoraEnBA();
+  const reservas = leerReservas(d.reserva);
+  const usadas = leer(d.usadas, []);
+  // Ya resuelta: salió o publish.mjs ya la dio por omitida (no la reintenta: reemplazarla gastaría una reserva en vano).
+  const yaResuelta = (stem) => existsSync(`${d.publicado}/${stem}.json`);
+  const anotar = (reserva, stem) => {
+    usadas.push({ id: reserva.id, dia, stem });
+    if (!prueba) writeFileSync(d.usadas, `${JSON.stringify(usadas, null, 2)}\n`);
+  };
   const hechos = [];
   // Turno sin pieza (la rutina no la escribió): entra una reserva igual, para no perder la hora.
-  const ahoraBA = new Date(Date.now() - 3 * 3600e3).toISOString().slice(11, 16);
-  const hoyBA = new Date(Date.now() - 3 * 3600e3).toISOString().slice(0, 10);
-  if (dia === hoyBA) {
-    for (const { hora, stem } of turnosVacios(dia, queueStems(readdirSync(cola), dia), ahoraBA)) {
+  if (dia === (hoy ?? hoyBA)) {
+    for (const { hora, stem } of turnosVacios(dia, queueStems(readdirSync(d.cola), dia), ahora ?? ahoraBA)) {
       if (yaResuelta(stem)) continue;
       const vacio = { date: dia, publishAt: hora, voz: { bloques: ['(turno sin pieza: la rutina no la escribió)'] } };
-      const elegido = elegirReserva(vacio, stem, { reservas, usadas });
+      const elegido = elegirReserva(vacio, stem, { reservas, usadas, validar, contexto });
       if (!elegido) {
-        console.error(`::error::el turno de las ${hora} (${stem}) no tiene pieza y ninguna reserva valida: escribí más en ${RESERVA}/`);
+        log(`::error::el turno de las ${hora} (${stem}) no tiene pieza y ninguna reserva valida: escribí más en ${d.reserva}/`);
         continue;
       }
-      console.error(`${stem} (${hora}): turno sin pieza → reserva ${elegido.reserva.id}`);
-      if (!prueba) {
-        writeFileSync(`${cola}/${stem}.json`, `${JSON.stringify(elegido.pieza, null, 2)}\n`);
-        usadas.push({ id: elegido.reserva.id, dia, stem });
-        writeFileSync(USADAS, `${JSON.stringify(usadas, null, 2)}\n`);
-      }
+      log(`${stem} (${hora}): turno sin pieza → reserva ${elegido.reserva.id}`);
+      if (!prueba) writeFileSync(`${d.cola}/${stem}.json`, `${JSON.stringify(elegido.pieza, null, 2)}\n`);
+      anotar(elegido.reserva, stem);
       hechos.push(stem);
     }
   }
-  for (const stem of queueStems(readdirSync(cola), dia)) {
-    const post = leer(`${cola}/${stem}.json`, null);
+  for (const stem of queueStems(readdirSync(d.cola), dia)) {
+    const post = leer(`${d.cola}/${stem}.json`, null);
     if (!post || post.reemplazo || yaResuelta(stem)) continue;
     const motivo = motivoReemplazo(post, agenda);
     if (!motivo) continue;
-    const elegido = elegirReserva(post, stem, { reservas, usadas });
+    const elegido = elegirReserva(post, stem, { reservas, usadas, validar, contexto });
     if (!elegido) {
-      console.error(`::error::${stem} (${post.publishAt}) no llega a la regla de 4 h (${motivo}) y no hay reserva que valide: escribí más en ${RESERVA}/`);
+      log(`::error::${stem} (${post.publishAt}) no llega (${motivo}) y no hay reserva que valide: escribí más en ${d.reserva}/`);
       continue;
     }
-    console.error(`${stem} (${post.publishAt}): ${motivo} → reserva ${elegido.reserva.id}`);
+    log(`${stem} (${post.publishAt}): ${motivo} → reserva ${elegido.reserva.id}`);
     if (!prueba) {
-      mkdirSync(REEMPLAZADAS, { recursive: true });
-      writeFileSync(`${REEMPLAZADAS}/${stem}.json`, `${JSON.stringify({ ...post, motivoReemplazo: motivo }, null, 2)}\n`);
-      writeFileSync(`${cola}/${stem}.json`, `${JSON.stringify(elegido.pieza, null, 2)}\n`);
-      usadas.push({ id: elegido.reserva.id, dia, stem });
-      writeFileSync(USADAS, `${JSON.stringify(usadas, null, 2)}\n`);
+      mkdirSync(d.reemplazadas, { recursive: true });
+      writeFileSync(`${d.reemplazadas}/${stem}.json`, `${JSON.stringify({ ...post, motivoReemplazo: motivo }, null, 2)}\n`);
+      writeFileSync(`${d.cola}/${stem}.json`, `${JSON.stringify(elegido.pieza, null, 2)}\n`);
     }
+    anotar(elegido.reserva, stem);
     hechos.push(stem);
   }
   const libres = reservasDisponibles(reservas, usadas, dia).length;
-  if (libres < MINIMO_RESERVAS) console.error(`::warning::quedan ${libres} reservas disponibles (mínimo ${MINIMO_RESERVAS}): escribí más en ${RESERVA}/`);
+  if (libres < MINIMO_RESERVAS) log(`::warning::quedan ${libres} reservas disponibles (mínimo ${MINIMO_RESERVAS}): escribí más en ${d.reserva}/`);
+  return { hechos, libres };
+}
+
+if (process.argv[1]?.endsWith('reemplazo.mjs')) {
+  const arg = process.argv[2] ?? 'hoy';
+  const dia = arg === 'hoy' ? ahoraEnBA()[0] : arg;
+  const { hechos } = reemplazarDia(dia, { prueba: process.argv.includes('--prueba') });
   if (hechos.length) console.log(hechos.join('\n'));
 }

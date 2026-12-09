@@ -1,5 +1,25 @@
 # DECISIONS — MVP local HAGAMOS (2026-11-10)
 
+## Redes: un evento que sale de la agenda lo resuelve el turno, no el check del repo (09/12/2026, auditoría)
+
+Cierra RED-17 y el lado de redes de CUR-01, ING-01 y AUT-07 de la auditoría total, con dos reglas del dueño: "Siempre
+hay que mantener la hora de publicación" (07/12) y nunca descartar un plan disponible (el Quality Gate saca solo lo
+terminado, con fuente caída o a más de 4 h).
+
+- **`src/social/cola.test.ts` controla la forma** de la cola con `validatePost(p, { sinAgenda: true })`: formato,
+  links, fotos y fuentes del sitio. Lo que depende de la agenda del día (que el evento citado siga, regla de 4 h,
+  solo web) es un aviso ("⚠", anotación del test: en GitHub Actions queda en el resumen de la corrida; en local, con
+  `--reporter=verbose`) y nunca lo hace fallar. Antes, si el gate sacaba un evento citado por una pieza por salir, se
+  rompían `npm run check` y `ci.yml` de todo el repo hasta que alguien la cambiara.
+- **`scripts/social/validate.mjs` frena la pieza de hoy en adelante que cita un evento que ya no está** en
+  `content/events.json` ni en `content/curated-events.json`. Lo busca en sources, link, textos y `threads.evento`;
+  `ID_EVENTO` reconoce el id por el prefijo de su fuente (cur-, tba-, ct-, pl-), así `/agenda/hoy` o una fecha
+  especial no cuentan. Una fuente nueva suma su prefijo ahí (cola.test.ts lo exige).
+- **`scripts/social/reemplazo.mjs` la cambia por una reserva en el mismo horario** al arrancar cada turno, igual que
+  con la regla de 4 h. Desde ahora también cambia la que nombra una actividad que pasó a "solo web". La original queda
+  en `content/social/reemplazadas/` con el motivo. Mínimo 4 reservas: por debajo, el robot avisa. Tests de punta a
+  punta en `src/social/reemplazo.test.ts`.
+
 ## Fechas de fin de año: indexables desde ya y solo con planes confirmados para ese día (09/12/2026, SEO-01)
 
 Cierra SEO-01 de la auditoría total: la página del 8 de diciembre trajo 74 sesiones de Google del 06 al 08/12 (37 el día

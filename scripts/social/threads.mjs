@@ -246,7 +246,8 @@ export function leerAgenda() {
 export function vigencia(post, agenda, nowMs, hoy) {
   const eventos = eventosDelPost(post, agenda);
   const dia = diaDelPlan(post, hoy);
-  const chequeos = eventos.map((e) => (e.faltante ? { ok: false, motivo: `"${e.id}" no está en la agenda (¿vencido?)` } : { id: e.id, ...chequeoHorario(e, nowMs, hoy, dia) }));
+  // `faltante`: validate.mjs y reemplazo.mjs lo cuentan aparte ("ya no está en la agenda"), sin repetirlo.
+  const chequeos = eventos.map((e) => (e.faltante ? { id: e.id, faltante: true, ok: false, motivo: `"${e.id}" no está en la agenda (¿vencido?)` } : { id: e.id, ...chequeoHorario(e, nowMs, hoy, dia) }));
   return { ok: chequeos.every((c) => c.ok), eventos: eventos.length, chequeos };
 }
 

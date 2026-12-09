@@ -1,44 +1,55 @@
-// Control profundo de lo que el Social Media Manager deja en la cola: formato, links que existen y datos con fuente real.
+// Control de forma de lo que el Social Media Manager deja en la cola: formato, links que existen y datos con fuente real.
+// Lo que depende de la agenda del día (que el evento citado siga, regla de 4 h, solo web) NO frena acá: el robot de la
+// agenda saca a diario lo terminado, con fuente caída o a más de 4 h, y eso no puede romper el check de todo el repo
+// (del 05 al 08/12/2026 frenó al robot de la agenda; auditoría 09/12/2026, CUR-01/ING-01/AUT-07/RED-17). Lo resuelve
+// el carril de redes: validate.mjs frena la pieza en el turno y reemplazo.mjs la cambia por una reserva en el mismo
+// horario. Acá queda como aviso: una anotación "warning" del test (abajo).
 import { existsSync, readFileSync, readdirSync } from 'node:fs';
 import { describe, expect, it } from 'vitest';
 import { POSTS } from '../blog/posts';
-import { AGENDA_EVENTS } from '../events/agenda';
 import { PLACES } from '../places/places';
 import { matchRoute } from '../router';
 // @ts-expect-error módulo JS de scripts sin tipos
-import { queueStems, validatePost, validateReply } from '../../scripts/social/validate.mjs';
+import { idsDeAgenda, queueStems, validatePost, validateReply } from '../../scripts/social/validate.mjs';
 // @ts-expect-error módulo JS de scripts sin tipos
 import { YT_DAILY, YT_POR_CORRIDA, esCuotaYoutube, facebookLink, fbText, goesToFacebook, goesToYoutube, igBase, isDue, metaReason, ytLeft, ytMetadata, ytQuotaDay } from '../../scripts/social/publish.mjs';
 
 const DIR = 'content/social/cola';
 const files = existsSync(DIR) ? readdirSync(DIR).filter((f) => f.endsWith('.json')) : [];
-const events = JSON.parse(readFileSync('content/events.json', 'utf8')) as { events?: { id: string }[] } | { id: string }[];
-const curated = JSON.parse(readFileSync('content/curated-events.json', 'utf8')) as { id: string }[];
-const eventIds = new Set([...(Array.isArray(events) ? events : (events.events ?? [])).map((e) => e.id), ...curated.map((e) => e.id), ...AGENDA_EVENTS.map((e) => e.id)]);
 const placeIds = new Set(PLACES.map((p) => p.id));
 const postSlugs = new Set(POSTS.filter((p) => p.status === 'published').map((p) => p.slug));
 
+/** El link lleva a una página del sitio. De un evento (/agenda/<id>) se controla la forma; que siga en la agenda, no. */
 function linkExists(url: string): boolean {
   const path = new URL(url).pathname;
   const r = matchRoute(path);
   if (r.name === 'not-found') return false;
-  if (r.name === 'event') return eventIds.has(r.id);
   if (r.name === 'places' && r.id) return placeIds.has(r.id);
   if (r.name === 'blog' && r.slug) return postSlugs.has(r.slug);
   return true;
 }
 
-// Lo que ya salió (o es de un día pasado) se controla en su forma, pero no que su actividad siga en la agenda: el
-// Quality Gate saca a diario lo terminado y eso no es un error de la pieza. Antes, ese chequeo sobre piezas viejas
-// frenó el robot de la agenda del 05 al 08/12/2026 (lo encontró el orquestador). Lo que todavía no salió, sí.
+/** Ids de los links que el sitio lee como evento de la agenda (/agenda/<id>). */
+function eventosDeLinks(urls: string[]): string[] {
+  const ids: string[] = [];
+  for (const u of urls) {
+    const r = matchRoute(new URL(u).pathname);
+    if (r.name === 'event') ids.push(r.id);
+  }
+  return ids;
+}
+
+// Lo que ya salió (o es de un día pasado) se controla en su forma y nada más. Lo que todavía no salió, también sus
+// links, fotos y fuentes del sitio.
 const hoyBA = new Date(Date.now() - 3 * 3600e3).toISOString().slice(0, 10);
 const yaSalio = (f: string) => f.slice(0, 10) < hoyBA || existsSync(`content/social/publicado/${f}`);
 
 describe('cola de redes', () => {
-  it.each(files)('%s pasa el control', (f) => {
+  it.for(files)('%s pasa el control', async (f, { annotate }) => {
     const post = JSON.parse(readFileSync(`${DIR}/${f}`, 'utf8'));
     expect(post.date).toBe(f.slice(0, 10));
-    expect(validatePost(post)).toEqual([]);
+    const forma: string[] = validatePost(post, { sinAgenda: true });
+    expect(forma).toEqual([]);
     if (yaSalio(f)) return;
     expect(linkExists(post.link), post.link).toBe(true);
     for (const s of post.slides) if (s.photo) expect(existsSync(`public${s.photo}`), s.photo).toBe(true);
@@ -50,11 +61,17 @@ describe('cola de redes', () => {
       }
       const [file, id] = src.split('#');
       expect(existsSync(file!), src).toBe(true);
-      if (file === 'content/events.json' || file === 'content/curated-events.json') expect(eventIds.has(id!), src).toBe(true);
       if (file === 'src/places/places.ts') expect(placeIds.has(id!), src).toBe(true);
     }
     const links = `${post.instagram?.caption ?? ''} ${post.tiktok?.caption ?? ''}`.match(/https:\/\/www\.chehagamos\.com\/\S*/g) ?? [];
     for (const l of links) expect(linkExists(l), l).toBe(true);
+    // Todo link a un evento lo reconoce validate.mjs: si no, una fuente nueva de la agenda suma su prefijo a ID_EVENTO.
+    const citados: string[] = idsDeAgenda(post);
+    for (const id of eventosDeLinks([post.link, ...links])) expect(citados, `/agenda/${id}: si es un evento, sumá el prefijo de su fuente a ID_EVENTO (scripts/social/validate.mjs); si no, ese link no lleva a ninguna página`).toContain(id);
+    // Aviso, nunca falla: lo que hoy dice la agenda de esta pieza (lo resuelven validate.mjs y reemplazo.mjs en su turno).
+    // Sale como anotación "warning": en GitHub Actions queda en el resumen de la corrida; en local, con --reporter=verbose.
+    const avisos = (validatePost(post) as string[]).filter((x) => !forma.includes(x));
+    if (avisos.length) await annotate(`⚠ ${f}: ${avisos.join(' · ')}`, 'warning');
   });
 
   it('el control frena errores típicos', () => {

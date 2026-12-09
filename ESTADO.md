@@ -45,8 +45,9 @@ Horas de Buenos Aires (UTC−3).
   ilustrativa con personas reconocibles; Moria y Sofovich se quedan; #16–18 con prioridad del orquestador; guías
   "Escrita y revisada por ClaudiA (IA)"; portada sin la etiqueta chica; "Desafío del día" aprobado; Bing Webmaster
   dado de alta por el dueño (sitemap OK, 691 URLs).
-- **09/12 — Agenda** (ING-01, CUR-02 y CON-03; `DECISIONS.md`): el robot de las 03:30 corre solo `test:agenda`; un
-  repetido no se borra: se ve la copia que dura más. Viva Frida (cierra los martes) y Mafalda, re-verificadas.
+- **09/12 — Agenda y redes** (ING-01, CUR-02, CON-03 y RED-17; `DECISIONS.md`): el robot de las 03:30 corre solo
+  `test:agenda`; un repetido no se borra: se ve la copia que dura más. Viva Frida (cierra los martes) y Mafalda,
+  re-verificadas. Evento que sale de la agenda: la pieza la frena `validate.mjs` y `reemplazo.mjs` pone una reserva.
 - **09/12 — Gastronomía** (dueño: "opciones más robustas con ciertos filtros"): rubro, barrio, sello y ocasión en
   "Comer y beber"; +20 lugares (309; 145 de comer y beber), con las 5 estrellas Michelin y su sello en la tarjeta
   ("Dos estrellas Michelin" en Aramburu); curador diario sin Maps (`docs/PLAN_GASTRONOMIA.md`).
