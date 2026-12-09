@@ -4,6 +4,11 @@ Escrito el 09/12/2026, a partir del pedido del dueño: «Si podemos automatizar 
 manualmente, es bienvenido». Fuentes oficiales leídas ese día (links al final). Este archivo es el dueño del tema:
 si algo cambia, se corrige acá.
 
+> **Estado (09/12/2026): en pausa.** El dueño respondió que no hay monotributo ni empresa, y TikTok no les da la
+> Accounts API a personas. No se pide nada a TikTok: TikTok sigue en bandeja (el dueño toca Publicar desde la
+> notificación). El código del directo queda listo y apagado; no corre sin la variable y las credenciales. Si algún
+> día hay monotributo o sociedad, se retoma desde "Antes de empezar".
+
 ## En corto
 
 - **La auditoría de "Direct Post" (developers.tiktok.com) no sirve para Che, hagamos y no conviene pedirla.** TikTok la

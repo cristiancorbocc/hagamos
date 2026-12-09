@@ -36,7 +36,8 @@ Horas de Buenos Aires (UTC−3).
   sello y ocasión; sellos abiertos en tarjeta y ficha; +14 lugares (303); proceso sin Maps: `docs/PLAN_GASTRONOMIA.md`.
 - **09/12 — TikTok directo por la Accounts API** (`docs/TIKTOK_AUDITORIA.md`): la auditoría de Direct Post no
   corresponde (TikTok la rechaza para cuentas propias); el robot ya publica por la API de empresas con
-  `TIKTOK_MODE=directo` + `TIKTOK_EMPRESA_*` (etiqueta de IA y aviso comercial; si falla, bandeja). Hoy, bandeja.
+  `TIKTOK_MODE=directo` + `TIKTOK_EMPRESA_*` (etiqueta de IA y aviso comercial; si falla, bandeja). **En pausa**: sin
+  monotributo ni empresa (dueño, 09/12) no hay acceso; TikTok sigue en bandeja y el código queda apagado.
 - **09/12 — Auditoría total y decisiones del dueño** (informe `docs/AUDITORIA_TOTAL_2026-12.md`, sin commitear: datos
   internos; detalle en `DECISIONS.md`): redes a **6 por día desde el 10/12**; **sin vigencia de 7 días** (reservas
   atemporales) con control de **locución repetida** (45 días); **meta 10.000**; juegos ≈31 min (piso 20); **River como
@@ -69,8 +70,8 @@ Horas de Buenos Aires (UTC−3).
 - 👤 Meta 10.000 (09/12): ¿de diciembre o de enero? Con ~31 personas por día, diciembre pide ~425 por día.
 - 👤 Gastronomía (09/12): aprobar la rutina "Curador gastronómico" (15:00, `DECISIONS.md`) y borrar la tarea local pausada
   `gastronomia-umbral`. Mientras, la tanda la hace la mejora diaria; lo próximo: los 11 Icónicos de `candidatos.json`.
-- 👤 TikTok directo (dueño, 09/12: "es bienvenido"): falta el acceso a la Accounts API: empresa con documento, mail
-  `@chehagamos.com`, formulario y App (pasos y textos en `docs/TIKTOK_AUDITORIA.md`). Sin empresa, sigue la bandeja.
+- 👤 TikTok en bandeja (sin empresa, 09/12): publicar desde la notificación también de día, no todo junto a la noche:
+  con 5 sin publicar TikTok frena el envío; reintenta el turno siguiente, pero la de las 22:00 se pierde en TikTok.
 - Inglés para turistas (check 08/12): faltan en inglés ~237 lugares, 7 guías, escapadas, barrios y una agenda
   "What's on". JS en 150 de 150 kB: lo próximo que sume al paquete principal necesita liberar peso antes.
 - Feriados de redes: 25/12 y 1/1 ya tienen 2 reservas al aire libre; sumar más (y con `abreFeriado`) antes del 20/12.
