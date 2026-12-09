@@ -62,4 +62,5 @@ siguiendo la última del archivo: los números nunca se repiten). No construyas 
    resultado real (sube, igual o baja) y la lección en `content/learnings-log.md`.
 
 La rutina de la nube también construye lo que el dueño dejó marcado como **Aprobado** en el historial y todavía no
-está hecho, con el mismo proceso.
+está hecho, con el mismo proceso. Si hay varias, primero la que el orquestador marcó en `content/orquestador/mejoras.md`
+(el dueño le dejó esa prioridad el 09/12/2026); si no marcó ninguna, la de más impacto.

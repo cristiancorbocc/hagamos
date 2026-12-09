@@ -16,7 +16,7 @@ Foto del día: 226 sesiones en diciembre (31 por día; 121 de Google), `/agenda/
 - **Impacto esperado:** 31 sesiones diarias; se mide con el evento de filtro "bajo techo" y páginas por sesión.
 - **Esfuerzo:** mediano. **Riesgo:** clasificar mal un lugar; se parte de los tipos `Museo`, `Cultura` y `Restaurante`.
 - **Plan técnico:** 1. Marcar tipos bajo techo. 2. Chip y aviso con el clima existente. 3. Tests. 4. Celular y modo oscuro.
-- **Estado:** Propuesta
+- **Estado:** Aprobado (09/12/2026). El dueño le dejó la prioridad al orquestador («Prioridad del orquestador»): el orden lo marca `content/orquestador/mejoras.md`.
 
 ### #17 · Guía "Restaurantes con Bib Gourmand en Buenos Aires" con mapa y barrios
 - **Frente:** SEO/GEO
@@ -26,7 +26,7 @@ Foto del día: 226 sesiones en diciembre (31 por día; 121 de Google), `/agenda/
 - **Impacto esperado:** exploración; se mide en Search Console a los 14 días.
 - **Esfuerzo:** mediano. **Riesgo:** datos que cambian cada edición; fecha de verificación visible.
 - **Plan técnico:** 1. Redactar con H2 en pregunta. 2. Tabla por barrio. 3. JSON-LD ItemList. 4. Check.
-- **Estado:** Propuesta
+- **Estado:** Aprobado (09/12/2026). El dueño le dejó la prioridad al orquestador («Prioridad del orquestador»): el orden lo marca `content/orquestador/mejoras.md`.
 
 ### #18 · Mensaje de WhatsApp listo para mandar el plan del finde a un grupo
 - **Frente:** marketing y viralidad
@@ -36,7 +36,7 @@ Foto del día: 226 sesiones en diciembre (31 por día; 121 de Google), `/agenda/
 - **Impacto esperado:** 92 sesiones directas; se mide con el evento `share` y UTM de WhatsApp.
 - **Esfuerzo:** chico. **Riesgo:** texto demasiado largo; máximo 3 ideas.
 - **Plan técnico:** 1. Armar el texto con los 3 próximos planes. 2. Botón y UTM. 3. Evento sin datos personales. 4. Celular.
-- **Estado:** Propuesta
+- **Estado:** Aprobado (09/12/2026). El dueño le dejó la prioridad al orquestador («Prioridad del orquestador»): el orden lo marca `content/orquestador/mejoras.md`.
 
 ## 2026-12-08 (martes, feriado; el miércoles 9 llueve 92 %)
 

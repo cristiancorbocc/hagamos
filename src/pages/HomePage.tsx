@@ -78,7 +78,6 @@ export function HomePage() {
       <section className="hero">
         <div className="hero-top">
           <div>
-            <p className="eyebrow">Planes en Buenos Aires</p>
             <PageHeading title="Che, ¿qué hacemos hoy?" className="display" />
             <p className="lead">Decime con quién salís y te tiro tres planes al toque. Sin registrarte, sin vueltas.</p>
             <ul className="hero-stats" aria-label="Planes en la guía">

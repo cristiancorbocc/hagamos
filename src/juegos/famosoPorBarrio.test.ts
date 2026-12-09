@@ -45,6 +45,14 @@ describe('datos de los famosos', () => {
     expect(FAMOSOS.filter((f) => EXCLUIDOS.includes(f.id)).map((f) => f.nombre)).toEqual([]);
   });
 
+  it('Moria Casán y Gerardo Sofovich se quedan (decisión del dueño, 09/12/2026)', () => {
+    const ids = FAMOSOS.map((f) => f.id);
+    expect(ids).toContain('moria-casan');
+    expect(ids).toContain('gerardo-sofovich');
+    expect(EXCLUIDOS).not.toContain('moria-casan');
+    expect(EXCLUIDOS).not.toContain('gerardo-sofovich');
+  });
+
   it('son 146 (150 aprobados, menos 3 con datos que no coinciden y 1 excluido), sin ids repetidos, con fecha válida y Wikidata', () => {
     expect(FAMOSOS).toHaveLength(146);
     expect(new Set(FAMOSOS.map((f) => f.id)).size).toBe(146);

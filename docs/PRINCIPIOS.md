@@ -30,7 +30,8 @@ manda este, y después CLAUDE.md. Cada decisión nueva del dueño se suma acá, 
 - Precios y horarios concretos solo con fuente oficial y fecha de verificación visible. Si no, se pone "confirmalo en la fuente".
 - No se copian textos de otros sitios: los hechos se verifican y se escriben con palabras propias.
 - Se respeta el robots.txt. No se fuerzan sitios que bloquean el acceso automático.
-- **Fotos**: solo de Wikimedia Commons con licencia libre (o las del sitio), con crédito y mirando cada una antes de usarla. Toda tarjeta y ficha lleva una foto real: la exacta o, si no hay, una de referencia de su categoría marcada "Foto ilustrativa", nunca repetida en la misma pantalla (dueño, 06/12/2026). Nunca fotos de las fuentes de eventos ni generadas por IA.
+- **Fotos**: solo de Wikimedia Commons con licencia libre (o las del sitio), con crédito y mirando cada una antes de usarla. Toda tarjeta y ficha lleva una foto real: la exacta o, si no hay, una de referencia de su categoría marcada "Foto ilustrativa", nunca repetida en la misma pantalla (dueño, 06/12/2026). Ninguna foto ilustrativa con personas reconocibles: sala,
+  escenario, público de espaldas o instrumentos (dueño, 09/12/2026; auditoría CON-01). Nunca fotos de las fuentes de eventos ni generadas por IA.
 
 ## Redes
 - **Entretener informando**. El tono es treintañero, divertido y maduro, nada juvenil. **Sin precios.**

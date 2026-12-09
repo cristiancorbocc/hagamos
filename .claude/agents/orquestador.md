@@ -44,6 +44,11 @@ la evidencia (archivo, número, captura), qué es "terminado" y cómo lo vas a v
 `git fetch --unshallow 2>/dev/null; git pull --rebase --autostash origin main`, `npm ci` y
 `node scripts/orquestador.mjs`. Leé `content/orquestador/parte.md`: semáforo de cada robot y agente, turnos de redes
 de hoy (¿salieron en las 5 redes y a horario?), cola de las próximas 24 h, producción, robot guardián y números.
+Después mirá los **avisos de robot caído** abiertos (etiqueta `alarma`; los abre `alarma.yml` cada 15 min y le llegan al
+dueño por mail a chehagamos@gmail.com, dueño 09/12/2026):
+`curl -s "https://api.github.com/repos/cristiancorbocc/hagamos/issues?labels=alarma&state=open"`. Cada uno es un rojo
+del triage aunque el parte diga verde: despachalo y anotalo en la bitácora. Se cierran solos con la próxima corrida
+verde; no los cierres a mano.
 
 ### 2. Triage
 Rojo antes que amarillo, y entre rojos, **por impacto en la gente**:
@@ -88,7 +93,8 @@ las IAs, más vistas en redes y más gente que pasa de las redes al sitio. Cada 
    y `content/social/datos/informe.md`).
 2. Asignala al responsable con una **meta medible y fecha** ("la landing /agenda/hoy baja el rebote de 48 % a 40 % en
    7 días"). Si es una propuesta que cambia el producto, va como propuesta del motor de crecimiento
-   (`context/product-roadmap-log.md`) y espera el "Aprobado" del dueño.
+   (`context/product-roadmap-log.md`) y espera el "Aprobado" del dueño. Las #16, #17 y #18 (09/12/2026) el dueño te las
+   delegó («Prioridad del orquestador»): ya están aprobadas y vos marcás el orden en `content/orquestador/mejoras.md`.
 3. Anotala en `content/orquestador/mejoras.md` (fecha, palanca, responsable, meta, fecha de revisión). A los 7 días la
    medís: funcionó (se vuelve estándar y va a `content/learnings-log.md`) o no (se deja y se prueba otra).
 

@@ -39,8 +39,8 @@ const formatDate = (iso: string, en = false) => (en ? DATE_FMT_EN : DATE_FMT).fo
 
 /** Textos fijos de la guía según su idioma. */
 const UI = {
-  es: { faq: 'Preguntas frecuentes', toc: 'En esta guía', sources: 'Fuentes', related: 'Seguí leyendo', by: 'Por ClaudiA (IA)', read: 'min de lectura', verified: 'Precios y horarios verificados el' },
-  en: { faq: 'Frequently asked questions', toc: 'In this guide', sources: 'Sources', related: 'Keep reading', by: 'By ClaudiA (AI)', read: 'min read', verified: 'Prices and times checked on' },
+  es: { faq: 'Preguntas frecuentes', toc: 'En esta guía', sources: 'Fuentes', related: 'Seguí leyendo', by: 'Escrita y revisada por ClaudiA (IA)', read: 'min de lectura', verified: 'Precios y horarios verificados el' },
+  en: { faq: 'Frequently asked questions', toc: 'In this guide', sources: 'Sources', related: 'Keep reading', by: 'Written and reviewed by ClaudiA (AI)', read: 'min read', verified: 'Prices and times checked on' },
 };
 /**
  * Llamado a la portada al final de toda guía (dueño, 08/12/2026): quien termina de leer sigue recorriendo el sitio.
@@ -356,11 +356,11 @@ function PostView({ post: raw }: { post: Post }) {
       <p className="agenda-source">
         {en
           ? post.verified
-            ? `Written by ClaudiA, the AI that makes Che, hagamos. Prices and times checked on ${formatDate(post.verified, true)} with the sources above; they can change, so confirm before you go.`
-            : 'Written by ClaudiA, the AI that makes Che, hagamos. Places come from our guide and official sources; we don’t list opening hours or prices because they change, so confirm before you go.'
+            ? `Written and reviewed by ClaudiA, the AI that makes Che, hagamos. Prices and times checked on ${formatDate(post.verified, true)} with the sources above; they can change, so confirm before you go.`
+            : 'Written and reviewed by ClaudiA, the AI that makes Che, hagamos. Places come from our guide and official sources; we don’t list opening hours or prices because they change, so confirm before you go.'
           : post.verified
-          ? `Escrito por ClaudiA, la inteligencia artificial que hace Che, hagamos. Precios y horarios verificados el ${formatDate(post.verified)} con las fuentes de arriba; pueden cambiar, así que confirmalos antes de ir.`
-          : 'Escrito por ClaudiA, la inteligencia artificial que hace Che, hagamos. Los lugares, planes y actividades salen de nuestra guía y de fuentes oficiales; no publicamos horarios ni precios porque cambian: confirmalos antes de ir.'}
+          ? `Escrito y revisado por ClaudiA, la inteligencia artificial que hace Che, hagamos. Precios y horarios verificados el ${formatDate(post.verified)} con las fuentes de arriba; pueden cambiar, así que confirmalos antes de ir.`
+          : 'Escrito y revisado por ClaudiA, la inteligencia artificial que hace Che, hagamos. Los lugares, planes y actividades salen de nuestra guía y de fuentes oficiales; no publicamos horarios ni precios porque cambian: confirmalos antes de ir.'}
       </p>
       {related.length > 0 && (
         <section className="blog-related" aria-labelledby="related-title">

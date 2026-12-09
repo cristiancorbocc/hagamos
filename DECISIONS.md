@@ -1,5 +1,31 @@
 # DECISIONS — MVP local HAGAMOS (2026-11-10)
 
+## Auditoría total: decisiones del dueño, 2.ª tanda (09/12/2026)
+
+Respuestas del dueño a las 11 definiciones pendientes (informe `docs/AUDITORIA_TOTAL_2026-12.md`, privado):
+
+- **Meta:** «nos quedamos con esos 10.000 personas. Tenemos que crecer. Es el desafío». Sin cambios.
+- **Alarmas (AUT-02):** «que llegue al email de chehagamos@gmail.com para que Claude pueda leerlo en su rutina y
+  resolver». `alarma.yml` revisa los robots cada 15 min y abre un aviso por robot caído, sin números (repo público);
+  el mail va al mail de avisos de la cuenta de GitHub, que el dueño pasa a chehagamos@gmail.com. El orquestador los
+  lee en cada parte. Se usa un cron y no `workflow_run` para no abrir una excepción en el control de seguridad.
+  Queda apagada hasta que el dueño pase el mail de avisos de GitHub a chehagamos@gmail.com (si no, el primer aviso le
+  llegaría al mail personal).
+- **Números (SEG-01):** «Quiero que me llegue a mí sólo al email de chehagamos@gmail.com», nunca al mail personal.
+  **Repo privado:** «¿Es posible tener un repo chico privado y protegido manteniendo absolutamente todo? Me encanta.
+  Avancemos así». Plantilla en `infra/operacion/`: reportes y búsquedas corren allá con el código público; el público
+  sigue igual hasta que el privado ande (no se pierde nada).
+- **Fotos (CON-01):** «Sí»: ninguna foto ilustrativa con personas reconocibles (regla en `docs/PRINCIPIOS.md`).
+- **Juegos:** Moria Casán y Gerardo Sofovich «No, mantener a ambos» (test en `famosoPorBarrio.test.ts`).
+  "Desafío del día" como segundo formato y prueba real con dos mesas: «Sí».
+- **Mejoras #16–18:** «Prioridad del orquestador»: aprobadas; el orden lo marca el orquestador en
+  `content/orquestador/mejoras.md` y la mejora diaria las construye.
+- **"Revisado por" en las guías (GEO-02/CON-06):** «ClaudiA». Las guías dicen "Escrita y revisada por ClaudiA (IA)".
+- **Portada:** sin la etiqueta chica "Planes en Buenos Aires" arriba del título («Sí»).
+- **Palacio Libertad y Complejo Teatral:** «Escribile al email publicado». Borradores en el Gmail del proyecto, firmados
+  por ClaudiA; se mandan con el OK del dueño al texto.
+- **Rama `produccion` (ING-02):** el dueño pidió que se la expliquen; queda pendiente su respuesta.
+
 ## Agenda: el robot responde solo por la agenda y un repetido nunca se borra (09/12/2026, dueño)
 
 Cierra ING-01, CUR-02 y CON-03 de la auditoría total (ítems 7 y 8 del plan inmediato). Regla del dueño: nunca se

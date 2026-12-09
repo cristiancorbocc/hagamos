@@ -1,0 +1,42 @@
+# Alarma de robots (dueño, 09/12/2026; auditoría AUT-02): cada 15 minutos mira las últimas corridas de cada robot y
+# abre UN aviso por robot caído, sin números del negocio, con mención al dueño (GitHub le manda un mail al mail de avisos
+# de la cuenta: chehagamos@gmail.com). Se actualiza sin mandar otro mail y se cierra solo con la próxima corrida verde.
+# El orquestador lee los avisos abiertos en cada parte. Lógica y umbrales: scripts/lib/alarma.mjs (con tests).
+# Para apagarlo: GitHub → Actions → "Alarma de robots" → "Disable workflow".
+name: Alarma de robots
+
+on:
+  # Apagada hasta que el dueño pase el mail de avisos de GitHub a chehagamos@gmail.com (él no quiere nada en su mail
+  # personal, 09/12/2026). Para prenderla: descomentar estas dos líneas.
+  # schedule:
+  #   - cron: '7,22,37,52 * * * *'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  actions: read
+  issues: write
+
+concurrency:
+  group: alarma
+  cancel-in-progress: false
+
+jobs:
+  alarma:
+    runs-on: ubuntu-latest
+    timeout-minutes: 3
+    steps:
+      - uses: actions/checkout@v5
+        with:
+          sparse-checkout: |
+            scripts/alarma.mjs
+            scripts/lib/alarma.mjs
+            .nvmrc
+          sparse-checkout-cone-mode: false
+      - uses: actions/setup-node@v5
+        with:
+          node-version-file: .nvmrc
+      - name: Revisar robots y avisar
+        env:
+          GITHUB_TOKEN: ${{ github.token }}
+        run: node scripts/alarma.mjs

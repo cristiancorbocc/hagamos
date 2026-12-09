@@ -82,7 +82,8 @@ describe('blog: páginas', () => {
   it('un artículo muestra autoría, lugares con “Cómo llegar” y botón a la agenda', () => {
     renderAt('/blog/que-hacer-gratis-en-buenos-aires');
     expect(screen.getByRole('heading', { level: 1 })).toHaveTextContent('Qué hacer gratis en Buenos Aires');
-    expect(screen.getByText(/Por ClaudiA \(IA\)/)).toBeInTheDocument();
+    // Firma de revisión: ClaudiA (decisión del dueño, 09/12/2026, auditoría GEO-02/CON-06).
+    expect(screen.getByText(/Escrita y revisada por ClaudiA \(IA\)/)).toBeInTheDocument();
     const places = screen.getAllByRole('article').filter((a) => a.classList.contains('place-card'));
     expect(places.length).toBeGreaterThan(0);
     for (const card of places) expect(within(card).getByText('Gratis')).toBeInTheDocument();

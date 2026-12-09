@@ -1,0 +1,52 @@
+# Reporte diario privado (dueño, 09/12/2026; auditoría SEG-01): todos los días a las 8 de Buenos Aires arma el reporte
+# de ayer y de 7 días con el código del repo público y lo deja como aviso (issue) de este repo privado. El aviso menciona
+# al dueño, así GitHub le manda el mail (a chehagamos@gmail.com). Cierra el del día anterior.
+# Secretos de este repo: GA_PROPERTY_ID y GA_SA_KEY. Sin secretos no hace nada.
+name: Reporte diario
+
+on:
+  schedule:
+    - cron: '0 11 * * *'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  issues: write
+
+concurrency:
+  group: reporte-diario
+  cancel-in-progress: false
+
+jobs:
+  reporte:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v5
+        with:
+          repository: cristiancorbocc/hagamos
+          sparse-checkout: |
+            scripts
+            .nvmrc
+          sparse-checkout-cone-mode: false
+      - uses: actions/setup-node@v5
+        with:
+          node-version-file: .nvmrc
+      - name: Armar el reporte
+        env:
+          GA_PROPERTY_ID: ${{ secrets.GA_PROPERTY_ID }}
+          GA_SA_KEY: ${{ secrets.GA_SA_KEY }}
+        run: node scripts/reporte-diario.mjs reporte.md
+      - name: Dejarlo como aviso privado para el dueño
+        if: hashFiles('reporte.md') != ''
+        env:
+          GH_TOKEN: ${{ github.token }}
+          GH_REPO: ${{ github.repository }}
+          DUENO: ${{ github.repository_owner }}
+        run: |
+          gh label create reporte --color 1D76DB --description "Reporte diario de visitas, SEO y GEO" --force
+          for n in $(gh issue list --label reporte --state open --json number --jq '.[].number'); do
+            gh issue close "$n" --reason completed
+          done
+          printf '\n\n@%s' "$DUENO" >> reporte.md
+          gh issue create --title "$(cat reporte.md.titulo)" --label reporte --body-file reporte.md

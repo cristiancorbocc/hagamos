@@ -17,7 +17,8 @@ Horas de Buenos Aires (UTC−3).
 | 06:00 | Robot guardián (recorre producción) | Actions `guardian.yml` | `content/guardian/` (+ `visual.json`, `flujos.json`) |
 | 06:30 | Agente guardián (arregla lo roto) | Rutina nube `trig_01FbqQKzyR4YvgwYDAL3GqXv` | `content/guardian/bitacora.md` |
 | 07:15 | Guardián de UX/UI (`guardian-ux`): revisión visual y flujos de producción, una superficie por día, arreglos con test | Rutina nube (ver `docs/AGENTES.md`) | `content/ux/bitacora.md` |
-| 08:00 | Reporte diario | Actions `reporte-diario.yml` | `content/` |
+| 08:00 | Reporte diario (pasa al repo privado `hagamos-operacion` cuando el dueño lo cree: `infra/operacion/`) | Actions `reporte-diario.yml` | aviso (issue) |
+| Cada 15 min (se prende cuando el mail de avisos de GitHub sea chehagamos@gmail.com) | **Alarma de robots**: un aviso por robot caído (sin números; Redes, CI, Voces y videos con 2 rojos seguidos), mail al dueño y lo despacha el orquestador; se cierra solo | Actions `alarma.yml` (`scripts/lib/alarma.mjs`) | avisos con etiqueta `alarma` |
 | 08:30 | Contactos comerciales: lee el Gmail del proyecto (solo lectura), suma los nuevos a la planilla privada de Drive e informa | Tarea programada **local** de la app de escritorio (`che-hagamos-contactos-comerciales`; corre solo con la compu prendida y la app abierta) | Planilla "Che, hagamos — Contactos comerciales" (Drive del dueño, nunca el repo) |
 | 09:00 | Propuestas de difusión: lee el Gmail del proyecto, publica en la agenda lo que trae imagen + datos claros + fuente pública que lo confirme, manda el pedido formal (foto, nombre, horario, link) cuando falta algo y, ya publicada, el link a la actividad; firma "ClaudiA · Asistente de IA de Che, hagamos" con logo (desde el 10/12) | Tarea programada **local** (`che-hagamos-propuestas-difusion`; app abierta) | Agenda curada; registro privado en la carpeta de la tarea; criterio `docs/PROPUESTAS_DIFUSION.md` |
 | 09:00 | Mejora diaria: lugares (todas las categorías, todos los barrios; comer y beber con `docs/PLAN_GASTRONOMIA.md` si no corrió el curador gastronómico), fotos, revisión de diseño UX/UI, blog, 3 propuestas | Rutina nube `trig_01N918exM2aYCrsZiMxYGNNM` | `DECISIONS.md`, `context/product-roadmap-log.md` |
@@ -33,38 +34,29 @@ Horas de Buenos Aires (UTC−3).
 
 ## Cambios recientes (lo último arriba)
 
-- **09/12 — Agenda** (auditoría ING-01, CUR-02 y CON-03; `DECISIONS.md`): el robot de las 03:30 corre solo
-  `test:agenda` (redes ya no lo frena); un repetido no se borra más: se ve la copia que dura más y la bitácora lo
-  anota. Viva Frida (cierra los martes) y Mafalda, re-verificadas en la fuente.
-- **09/12 — Gastronomía** (dueño: "opciones más robustas con ciertos filtros"): "Comer y beber" con rubro, barrio,
-  sello y ocasión; sellos en tarjeta y ficha; +17 lugares (306; 142 de comer y beber; hoy Tancat, Zum Edelweiss y El Mirasol de Boedo, 3 re-verificados); próximo: Icónicos que faltan y barrios sin nada: `docs/PLAN_GASTRONOMIA.md`.
-- **09/12 — TikTok directo por la Accounts API** (`docs/TIKTOK_AUDITORIA.md`): la auditoría de Direct Post no
-  corresponde (TikTok la rechaza para cuentas propias); el robot ya publica por la API de empresas con
-  `TIKTOK_MODE=directo` + `TIKTOK_EMPRESA_*` (etiqueta de IA y aviso comercial; si falla, bandeja). **En pausa**: sin
-  monotributo ni empresa (dueño, 09/12) no hay acceso; TikTok sigue en bandeja y el código queda apagado. El dueño
-  publica desde la bandeja también de día ("Sí, también de día"): TikTok sigue con las 6 por día.
-- **09/12 — Auditoría total y decisiones del dueño** (informe `docs/AUDITORIA_TOTAL_2026-12.md`, sin commitear: datos
-  internos; detalle en `DECISIONS.md`): redes a **6 por día desde el 10/12**; **sin vigencia de 7 días** (reservas
-  atemporales) con control de **locución repetida** (45 días); **meta 10.000 en diciembre y +20 %/mes en 2027**
-  (sola, `goal.mjs`; reportes con el mismo filtro de personas, MED-02); juegos ≈31 min (piso 20); **River como plan,
-  sin cuota**; registro = función a futuro; Héctor Veira fuera de Famoso por barrio (criterio 5, JUE-01). Firma de ClaudiA dice que es una IA; Maps (`gastronomia-umbral`)
-  **pausada**. RED-31: placas sin huella o de diseño viejo se redibujan solas, la portada guarda su huella y el video
-  se rearma si se redibujó algo. Guardia de armonía sin "portada X → X". **Letra de la marca**: el robot de GitHub
-  dibujaba con DejaVu (portadas desde el 07/12); arreglado en `fonts.mjs` (familia exacta por peso + fontconfig).
-
-- **08/12 noche y 09/12 — Curaduría ampliada** (dueño: "la guía más completa de CABA, con 100 % de veracidad"; detalle
-  en `DECISIONS.md` y `docs/PROTOCOLO_CURADURIA.md`): 84 fuentes en 6 verticales (`content/fuentes-curaduria.json`),
-  barrido + descubrimiento + triangulación en cada corrida; boleterías +48 planes (08/12) y prueba de 7 días +30
-  (09/12). Desde el 09/12, sin hora de inicio el plan sale igual con el día. Agenda: 258 vigentes (curada 210);
-  huecos: ferias 0, gastronomía 2, stand-up 4, fiestas 11 (mínimos del parte: 300, 10, 10, 10, 15).
-- 08/12, redes (detalle en `DECISIONS.md`, `docs/REDES_BUENAS_PRACTICAS.md`): mini-mapa real de OpenStreetMap, una
-  sola zona segura, copy por red, música propia en todo video, robot "en tiempo y en forma", 12 formatos (tope 2/día).
-  YouTube limpio (dueño, 09/12): duplicados en privado; BaL24Ls9tVY ya no existe ("no disponible").
-- 08/12: **orquestador / COO** (`.claude/agents/orquestador.md`, `/orquestar`, rutinas 11:30 y 23:30); propuestas de
-  difusión por mail a las 9; Firecrawl v2. Sitio: inglés para turistas (`/en`), guía y recorrido de River, Juegos
-  porteños (`/juegos`, Beta), Ideas con subsecciones, medición sin robots de Meta; JS de entrada en 150 de 150 kB.
-- 06–07/12 (detalle en `DECISIONS.md`): fotos reales en el 100 % de las tarjetas, guardián de UX/UI, SEO/GEO diario,
-  curaduría autónoma; redes con plantilla aprobada, Threads, 70/20/10, regla de 4 h, reemplazos y cola con 24 h.
+- **09/12 — Decisiones del dueño, 2.ª tanda** (`DECISIONS.md`): alarma de robots al mail de chehagamos (se prende
+  cuando el mail de avisos de GitHub sea ese); reportes y búsquedas a un repo privado (plantilla lista); ninguna foto
+  ilustrativa con personas reconocibles; Moria y Sofovich se quedan; #16–18 con prioridad del orquestador; guías
+  "Escrita y revisada por ClaudiA (IA)"; portada sin la etiqueta chica; "Desafío del día" aprobado; Bing Webmaster
+  dado de alta por el dueño (sitemap OK, 691 URLs).
+- **09/12 — Agenda** (ING-01, CUR-02 y CON-03; `DECISIONS.md`): el robot de las 03:30 corre solo `test:agenda`; un
+  repetido no se borra: se ve la copia que dura más. Viva Frida (cierra los martes) y Mafalda, re-verificadas.
+- **09/12 — Gastronomía** (dueño: "opciones más robustas con ciertos filtros"): rubro, barrio, sello y ocasión en
+  "Comer y beber"; +17 lugares (306; 142 de comer y beber); curador diario sin Maps (`docs/PLAN_GASTRONOMIA.md`).
+- **09/12 — TikTok directo** (`docs/TIKTOK_AUDITORIA.md`): código listo por la API de empresas (`TIKTOK_MODE=directo`),
+  **en pausa** sin monotributo ni empresa (dueño, 09/12): TikTok sigue en bandeja, 6 por día desde el 10/12, y el
+  dueño publica desde la bandeja también de día ("Sí, también de día").
+- **09/12 — Auditoría total, 1.ª tanda** (`docs/AUDITORIA_TOTAL_2026-12.md`, sin commitear; `DECISIONS.md`): redes a
+  **6 por día desde el 10/12**; sin vigencia de 7 días y sin locución repetida en 45 días; **meta 10.000 en diciembre y
+  +20 %/mes en 2027** (`goal.mjs`, mismo filtro de personas, MED-02); juegos ≈31 min; River como plan, sin cuota;
+  Veira fuera del juego (JUE-01); firma de ClaudiA como IA; Maps pausado; RED-31 (placas viejas se redibujan) y letra
+  de la marca en el robot (`fonts.mjs`). YouTube limpio: duplicados en privado; BaL24Ls9tVY ya no existe.
+- **08/12 noche y 09/12 — Curaduría ampliada** (`docs/PROTOCOLO_CURADURIA.md`): 84 fuentes en 6 verticales, barrido +
+  descubrimiento + triangulación; sin hora de inicio el plan sale con el día. Agenda: 258 vigentes; huecos en ferias,
+  gastronomía, stand-up y fiestas (mínimos del parte: 300, 10, 10, 10, 15).
+- 06–08/12 (detalle en `DECISIONS.md`): orquestador / COO (rutinas 11:30 y 23:30), difusión por mail a las 9, `/en`,
+  River, `/juegos` (Beta), Ideas con subsecciones; redes con plantilla aprobada, mini-mapa real, zona segura única,
+  música propia, Threads, 70/20/10, regla de 4 h y cola con 24 h; fotos reales en el 100 % de las tarjetas.
 
 ## Pendiente
 
@@ -85,8 +77,9 @@ Horas de Buenos Aires (UTC−3).
 - Pinterest (09/12): conectado en modo prueba (`PINTEREST_SANDBOX=true`) con estrategia propia
   (`docs/PINTEREST_ESTRATEGIA.md`, 5 pines por día, look de la marca, señal `pinterest` en el parte); pedido de **acceso estándar enviado**. Al aprobarse: reconectar
   con `PINTEREST_SANDBOX=false`, borrar la variable y rotar el secreto de la App (se vio en pantalla).
-  **09/12 11:30: sin pines todavía** ("authorization grant is invalid" y `PINTEREST_SANDBOX` llega vacía al robot): falta reconectar (👤 en `content/orquestador/pendientes-dueno.md`).
-- Agenda (09/12): Palacio Libertad y Complejo Teatral responden 403 al robot desde el 07/12 (el workflow queda en rojo, la agenda se publica igual); el parte lo marca en "fuentes abiertas sin leer". `/familia` pasó a carga diferida: JS inicial 149,6 kB de 150.
+  09/12: el dueño lo reconectó y desde las 12:28 ya no da "invalid grant", pero el paso termina en menos de 1 s, sin
+  probar: el robot no ve alguna de las 3 claves (👤 revisar los 3 Secrets `PINTEREST_*` y la variable `PINTEREST_SANDBOX=true`).
+- Agenda (09/12): Palacio Libertad y Complejo Teatral responden 403 al robot desde el 07/12 (el workflow queda en rojo, la agenda se publica igual); el parte lo marca en "fuentes abiertas sin leer". Mails a los contactos publicados por cada sala: borradores en el Gmail del proyecto (09/12), esperan el OK del dueño; Palacio Libertad tiene además un formulario de prensa (👤, pide datos personales). `/familia` pasó a carga diferida: JS inicial 149,6 kB de 150.
 - 👤 Dueño (comentarios): permisos para responder: `pages_manage_engagement` en Facebook, re-correr
   `youtube-auth.mjs` (el token actual no lee comentarios) y `threads_read_replies` + `threads_manage_replies` en Threads
   (`docs/REDES_CONEXION.md` § Permisos). TikTok y Pinterest no tienen API para responder.
@@ -96,8 +89,11 @@ Horas de Buenos Aires (UTC−3).
 - `content/social/borrados.json`: si el after office del 06/12 dice `noBorrado`, borrarlo a mano (👤 TikTok, desde la app).
 - Feriados 2027: falta el decreto de días no laborables turísticos y confirmar los 4 trasladables (`confirmado: false`).
 - UX 09/12 (miércoles, lugares/barrios/ficha): 17/20, qa:visual y qa:flujos en verde, sin arreglos. `visual.json` del robot de las 6:00 sigue sin aparecer (👤 revisar ese workflow).
-- 👤 Dueño (UX): ¿sacamos la etiqueta chica arriba del título de la portada ("Planes en Buenos Aires")? `impeccable`
-  la marca como recurso a evitar.
+- 👤 Repo privado `hagamos-operacion` (aprobado 09/12): el dueño lo crea, carga `GA_PROPERTY_ID` y `GA_SA_KEY`, pone
+  chehagamos@gmail.com como mail de avisos de GitHub y le da acceso a Claude; después Claude muda reportes y búsquedas
+  (`infra/operacion/README.md`). Rama `produccion` (ING-02): explicada el 09/12, espera el sí del dueño.
+- Aprobados el 09/12, cada uno con su sesión: fotos sin personas reconocibles (CON-01: 34 del banco y 8 de lugares)
+  y "Desafío del día" + prueba con dos mesas (juegos). 👤 GA4: desmarcar `save_plan` como evento clave.
 - **Horarios**: 6 confirmados (07/12); buenosaires.gob.ar da 403 a robots (Bellas Artes, Larreta, Casa Gardel,
   Botánico, Reserva, Planetario, Manzana de las Luces): cargarlos a mano. Vencen a los 45 días (primera tanda: 21/01).
 - Lighthouse: /hoy/palermo 84–85 con TBT 436–517 ms (candidato a aliviar); portada 96 (local 07/12).
@@ -113,10 +109,10 @@ Horas de Buenos Aires (UTC−3).
 ## Próximos pasos
 
 0. 10/12 ~05:30: confirmar que la corrida de las 03:30 (la primera con `test:agenda`) publicó y escribió el bloque de repetidos.
+0a. Cuando el mail de avisos de GitHub sea chehagamos@gmail.com: prender `alarma.yml` (descomentar el cron) y que el orquestador despache cada aviso.
 0b. 10/12: que la rutina de las 01:00 haga los dos modos (bitácora con "Ticketeras" y la lista de búsquedas) y ataque ferias, gastronomía y stand-up desde la agenda mensual de la Ciudad y LINDA; posible script que lea la hora de AllAccess (`startDateString`) solo.
 1. 09/12 en adelante: en GA, `blog_cta` (arriba contra final) y el test (cuántos llegan al resultado) con la medición
    ya limpia; comparar las sesiones desde Argentina contra la semana anterior.
 2. SEO: páginas de Navidad, Año Nuevo y findes de enero listas con días de anticipación (lo que hoy trae Google).
 3. Lunes 14/12: primera corrida de `evolve-formats.mjs` y primera lectura de reels de prueba.
 4. Seguir sumando 10–15 lugares por día hasta la meta 10x (750).
-- 09/12/2026 (SEO/GEO diario): contenido corto en 0 (rondas visibles en /juegos/famoso-por-barrio), títulos de Café Plaza y Acuario Bar; próximo paso: páginas de Navidad/31/12 y medir quick wins desde el 20/12.

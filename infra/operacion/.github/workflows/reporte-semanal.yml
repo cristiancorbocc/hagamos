@@ -1,0 +1,52 @@
+# Reporte semanal privado (dueño, 09/12/2026; auditoría SEG-01): los lunes a las 8:30 de Buenos Aires arma la semana
+# de lunes a domingo contra la anterior con el código del repo público y la deja como aviso (issue) de este repo
+# privado, con mención al dueño (GitHub le manda el mail a chehagamos@gmail.com). Cierra el semanal anterior.
+# Secretos de este repo: GA_PROPERTY_ID y GA_SA_KEY. Sin secretos no hace nada.
+name: Reporte semanal
+
+on:
+  schedule:
+    - cron: '30 11 * * 1'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  issues: write
+
+concurrency:
+  group: reporte-semanal
+  cancel-in-progress: false
+
+jobs:
+  reporte:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v5
+        with:
+          repository: cristiancorbocc/hagamos
+          sparse-checkout: |
+            scripts
+            .nvmrc
+          sparse-checkout-cone-mode: false
+      - uses: actions/setup-node@v5
+        with:
+          node-version-file: .nvmrc
+      - name: Armar el reporte
+        env:
+          GA_PROPERTY_ID: ${{ secrets.GA_PROPERTY_ID }}
+          GA_SA_KEY: ${{ secrets.GA_SA_KEY }}
+        run: node scripts/reporte-semanal.mjs reporte.md
+      - name: Dejarlo como aviso privado para el dueño
+        if: hashFiles('reporte.md') != ''
+        env:
+          GH_TOKEN: ${{ github.token }}
+          GH_REPO: ${{ github.repository }}
+          DUENO: ${{ github.repository_owner }}
+        run: |
+          gh label create reporte-semanal --color 5319E7 --description "Reporte semanal de visitas, SEO y GEO" --force
+          for n in $(gh issue list --label reporte-semanal --state open --json number --jq '.[].number'); do
+            gh issue close "$n" --reason completed
+          done
+          printf '\n\n@%s' "$DUENO" >> reporte.md
+          gh issue create --title "$(cat reporte.md.titulo)" --label reporte-semanal --body-file reporte.md

@@ -21,7 +21,8 @@ jugar, no quiero disturbios entre los participantes".
    tienen una; el que no la consiga sigue en el juego sin pregunta de barrio. Al responder, la pantalla muestra la
    fuente ("Fuente: Wikipedia y Wikidata, revisado el 08/12/2026") para cortar cualquier discusión.
 5. **Fuera a propósito:** políticos en actividad, figuras de gobiernos de facto y personas con causas judiciales
-   resonantes (por ejemplo, Pity Álvarez). El juego une la mesa, no la divide.
+   resonantes (por ejemplo, Pity Álvarez). El juego une la mesa, no la divide. Moria Casán y Gerardo Sofovich se
+   quedan por decisión del dueño (09/12/2026: «No, mantener a ambos»); hay un test que lo cuida.
 
 ## Doble chequeo con Wikipedia en tres idiomas (08/12/2026, después de aprobar)
 
@@ -177,7 +178,7 @@ tiene. Cómo hacerla bien:
 | 54 | Peter Lanzani (actor) | 24/08/1990 | Belgrano (nació) | 1 (Wikipedia) | Q2203927 | sigue |  |
 | 55 | Florencia Peña (actriz y conductora) | 07/11/1974 | Palermo (nació) | 1 (Wikipedia) | Q261049 | sigue |  |
 | 56 | Griselda Siciliani (actriz) | 02/04/1978 | Villa Luro (se crió) | 1 (Wikipedia) | Q2607248 | sigue |  |
-| 57 | Moria Casán (actriz y vedette) | 16/08/1946 | — | — | Q6912134 | sigue |  |
+| 57 | Moria Casán (actriz y vedette) | 16/08/1946 | — | — | Q6912134 | sigue | Se queda por decisión del dueño (09/12/2026). |
 | 58 | Graciela Alfano (actriz y vedette) | 14/12/1952 | — | — | Q5591551 | sigue |  |
 | 59 | Soledad Silveyra (actriz) | 13/02/1952 | — | — | Q7557537 | sigue |  |
 | 60 | Tita Merello (actriz y cantante) | 11/10/1904 | — | — | Q1209692 | sigue |  |
@@ -185,7 +186,7 @@ tiene. Cómo hacerla bien:
 | 62 | Carlitos Balá (humorista) | 13/08/1925 | Chacarita (nació) | 1 (Wikipedia) | Q922213 | sigue |  |
 | 63 | Jorge Porcel (humorista) | 07/09/1936 | Recoleta (nació) | 1 (Wikipedia) | Q6278494 | sigue |  |
 | 64 | Enrique Pinti (actor y humorista) | 07/10/1939 | — | — | Q5379789 | sigue |  |
-| 65 | Gerardo Sofovich (productor y conductor) | 18/03/1937 | — | — | Q385123 | sigue |  |
+| 65 | Gerardo Sofovich (productor y conductor) | 18/03/1937 | — | — | Q385123 | sigue | Se queda por decisión del dueño (09/12/2026). |
 | 66 | Bérénice Bejo (actriz) | 07/07/1976 | — | — | Q28487 | sigue |  |
 | 67 | Mariano Martínez (actor) | 05/12/1978 | La Boca (nació) | 2 (Wikidata + Wikipedia) | Q6762366 | sigue |  |
 | 68 | Tato Bores (humorista) | 27/04/1925 | — | — | Q7688203 | reemplazo |  |

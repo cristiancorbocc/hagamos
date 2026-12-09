@@ -29,7 +29,8 @@ export const FUENTES_REVISADAS = '08/12/2026';
 /**
  * Fuera a propósito, con el criterio 5 de context/famosos-150.md (causas judiciales resonantes: "el juego une la mesa,
  * no la divide"). Un test falla si alguno vuelve a entrar. Héctor Veira: condena firme por abuso sexual de un chico
- * de 13 años (auditoría total JUE-01, 09/12/2026).
+ * de 13 años (auditoría total JUE-01, 09/12/2026). Moria Casán y Gerardo Sofovich se quedan por decisión del dueño
+ * (09/12/2026); un test lo cuida.
  */
 export const EXCLUIDOS: readonly string[] = ['hector-veira'];
 
