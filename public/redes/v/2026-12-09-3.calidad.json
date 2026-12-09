@@ -1,12 +1,12 @@
 {
   "guion": "66f0649aa9c2e477",
   "version": "v2-crf18",
-  "zonas": "2026-12-08",
+  "zonas": "2026-12-08-mapa-real",
   "width": 1080,
   "height": 1920,
-  "bitrate": 2856646,
+  "bitrate": 2882411,
   "seconds": 18.1,
-  "music": "groove-house-tiktok-122",
+  "music": "afro-groove-reels-100",
   "voz": "es-AR-ElenaNeural",
   "motorVoz": "edge",
   "vozLocutor": "elena",
@@ -16,6 +16,7 @@
   "portada": 0.2,
   "remotion": {
     "plantilla": "versus",
+    "mapa": true,
     "look": {
       "paleta": "naranja",
       "titulo": "sticker",
@@ -25,9 +26,9 @@
       "bellas-artes",
       "prohibido-no-tocar"
     ],
-    "bpm": 122.5
+    "bpm": 99.55
   },
-  "at": "2026-12-08T23:32:20.006Z",
+  "at": "2026-12-09T00:58:44.155Z",
   "ok": true,
   "problems": []
 }

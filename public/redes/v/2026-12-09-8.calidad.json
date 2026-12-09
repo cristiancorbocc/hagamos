@@ -1,10 +1,10 @@
 {
   "guion": "2f1431a2537d440a",
   "version": "v2-crf18",
-  "zonas": "2026-12-08",
+  "zonas": "2026-12-08-mapa-real",
   "width": 1080,
   "height": 1920,
-  "bitrate": 3859967,
+  "bitrate": 3864781,
   "seconds": 19,
   "music": "neosoul-urbano-reels-88",
   "voz": "es-AR-ElenaNeural",
@@ -16,6 +16,7 @@
   "portada": 0.2,
   "remotion": {
     "plantilla": "lista",
+    "mapa": true,
     "look": {
       "paleta": "noche",
       "titulo": "contorno",
@@ -28,7 +29,7 @@
     ],
     "bpm": 88.5
   },
-  "at": "2026-12-08T23:38:17.240Z",
+  "at": "2026-12-09T01:04:26.402Z",
   "ok": true,
   "problems": []
 }

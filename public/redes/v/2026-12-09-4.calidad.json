@@ -1,10 +1,10 @@
 {
   "guion": "b5b92a2d337cfbcf",
   "version": "v2-crf18",
-  "zonas": "2026-12-08",
+  "zonas": "2026-12-08-mapa-real",
   "width": 1080,
   "height": 1920,
-  "bitrate": 3755256,
+  "bitrate": 3749571,
   "seconds": 19.1,
   "music": "cama-lofi-voz-82",
   "voz": "es-AR-TomasNeural",
@@ -16,6 +16,7 @@
   "portada": 0.2,
   "remotion": {
     "plantilla": "versus",
+    "mapa": false,
     "look": {
       "paleta": "sol",
       "titulo": "bloque",
@@ -27,7 +28,7 @@
     ],
     "bpm": 137.4
   },
-  "at": "2026-12-08T23:39:44.602Z",
+  "at": "2026-12-09T01:05:36.217Z",
   "ok": true,
   "problems": []
 }

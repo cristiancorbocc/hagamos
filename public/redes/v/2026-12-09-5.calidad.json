@@ -1,12 +1,12 @@
 {
   "guion": "1f5446c0b3ade294",
   "version": "v2-crf18",
-  "zonas": "2026-12-08",
+  "zonas": "2026-12-08-mapa-real",
   "width": 1080,
   "height": 1920,
-  "bitrate": 3856853,
+  "bitrate": 4007093,
   "seconds": 20,
-  "music": "groove-house-tiktok-122",
+  "music": "afro-groove-reels-100",
   "voz": "es-AR-ElenaNeural",
   "motorVoz": "edge",
   "vozLocutor": "elena",
@@ -16,6 +16,7 @@
   "portada": 0.2,
   "remotion": {
     "plantilla": "ruta",
+    "mapa": true,
     "look": {
       "paleta": "papel",
       "titulo": "bloque",
@@ -26,9 +27,9 @@
       "quinquela",
       "proa"
     ],
-    "bpm": 122.5
+    "bpm": 99.55
   },
-  "at": "2026-12-08T23:33:56.232Z",
+  "at": "2026-12-09T01:00:02.178Z",
   "ok": true,
   "problems": []
 }
