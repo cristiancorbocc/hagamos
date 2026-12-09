@@ -18,7 +18,7 @@ acá corre solo: **no se le pregunta nada al dueño sobre SEO ni GEO** (solo pla
 
 | Pieza | Archivos | Regla |
 |---|---|---|
-| Títulos, descripciones, JSON-LD, sitemap | `src/seo/meta.ts` | Título ≤70 con la marca, descripción ≤160, siempre BreadcrumbList |
+| Títulos, descripciones, JSON-LD, sitemap | `src/seo/meta.ts`, `src/components/PageHeading.tsx` | Título ≤70 con la marca, descripción ≤160, siempre BreadcrumbList. Al cargar, el cliente **no pisa** el `<title>` pre-renderizado; "h1 · Che, hagamos" solo al navegar a otra página (09/12/2026: lo pisaba en 826 de 954 páginas y Google renderiza JS) |
 | Quick wins de Search Console | `src/seo/quickWins.ts` | Título por lugar con la búsqueda exacta; solo datos de la ficha. Lo itera el analista |
 | Títulos de actividades | `eventSeoTitles` en `meta.ts` | "Obra en Sala: fechas y horarios" |
 | Hoy / finde / gratis con fecha | `datedLanding` en `src/events/landings.ts` | Fecha real en título y h1; atajos `/hoy`, `/finde`, `/gratis` (canonical a la de la agenda) |
@@ -42,7 +42,7 @@ acá corre solo: **no se le pregunta nada al dueño sobre SEO ni GEO** (solo pla
 - Títulos y descripciones **enteros** (08/12/2026): `clip` corta en la última frase completa o en una palabra entera, nunca a mitad de palabra; `seoTitle` prueba antes un corte natural (frase, ":", ",", " / "). Cada tipo de página da una lista de títulos del más completo al más corto (`escapadaSeoTitles`, `eventSeoTitles`, lugares). Solo las actividades con nombre oficial muy largo pueden quedar con "…". `npm run seo` los avisa.
 - `npm run jsonld` (datos estructurados según las reglas de Google), `npm run size` (peso), `npm run idioma` y
   `npm run ortografia`.
-- Tests: `src/planes/planes.test.ts`, `src/seo/meta.test.ts`, `src/blog/quality.test.ts`.
+- Tests: `src/planes/planes.test.ts`, `src/seo/meta.test.ts`, `src/blog/quality.test.ts`, `src/components/PageHeading.test.tsx` (título).
 
 ## 4. El estándar (lo aplica el analista todos los días)
 

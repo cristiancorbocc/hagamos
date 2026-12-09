@@ -44,7 +44,8 @@ Horas de Buenos Aires (UTC−3).
 - **09/12 — Redes: guardado sin choques** (`scripts/social/guardar.mjs`): 4 intentos y choques resueltos solos (publicado nunca se pierde); verde en las 3 corridas del turno de las 18:30.
 - **09/12 — Fechas de fin de año** (SEO-01, `docs/SEO_GEO.md`): 24/12, 25/12, 31/12, 1/1 y Reyes indexables desde hoy,
   con 9, 9, 10, 8 y 29 planes confirmados para ese día; enlazadas desde portada, agenda y la del 8. Métrica: `content/seo/prioridades.md`.
-  El resumen de hoy, finde y fechas se baja aparte: JS inicial en 149,8 de 150 kB.
+  El resumen de hoy, finde y fechas se baja aparte (JS en 149,8 de 150 kB). Títulos: el cliente ya no pisa el `<title>`
+  de `meta.ts` al cargar (pasaba en 826 de 954 páginas; Google veía "h1 · Che, hagamos").
 - **09/12 — Redes sin duplicados, YouTube en hora y sin falsas alarmas** (RED-01, RED-02, RED-17, LOOP-01;
   `DECISIONS.md`): cada red queda en main apenas publica (`registro.mjs`); YouTube sale en el mismo bucle y antes de
   subir mira registro, huella y título en el canal; lo que ya salió en todas sus redes no vuelve al control de cada

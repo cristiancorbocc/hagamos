@@ -1,9 +1,21 @@
 import { useEffect, type ReactNode } from 'react';
 
+/**
+ * <title> y h1 del HTML pre-renderizado, leídos antes de hidratar. El <title> lo arma meta.ts para Google ("Navidad
+ * 2026", sin marca si no entra) y el cliente no lo pisa (09/12/2026): Google renderiza JS y se quedaba con "h1 · marca".
+ */
+const prerender =
+  typeof document === 'undefined'
+    ? undefined
+    : { path: location.pathname, title: document.title, h1: document.querySelector('[data-page-heading]')?.textContent };
+
 /** h1 enfocable (tabIndex -1) para mover el foco al cambiar de ruta, y título del documento. */
 export function PageHeading({ title, children, className }: { title: string; children?: ReactNode; className?: string }) {
   useEffect(() => {
-    document.title = `${title} · Che, hagamos`;
+    // Misma página y mismo h1 que el pre-renderizado: su <title>. Si no (otra página, o el h1 cambió porque el build es
+    // de ayer o por un filtro), el h1 con la marca.
+    const p = prerender;
+    document.title = p && p.path === location.pathname && p.h1 === title ? p.title : `${title} · Che, hagamos`;
   }, [title]);
   return (
     <h1 tabIndex={-1} className={className} data-page-heading="">

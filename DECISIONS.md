@@ -95,6 +95,9 @@ anterior y 33 el feriado, según GA4).
   Métrica (sesiones de Google por fecha contra las 74 del 8): `content/seo/prioridades.md`.
 - **Peso:** la respuesta directa y las preguntas de hoy, el finde y las fechas se bajan aparte (`ResumenLanding`, precargada
   antes de montar). El JS inicial queda en 149,8 de 150 kB; sin eso, el cambio lo llevaba a 151,8.
+- **Títulos (dueño: "Sí, arreglalo"):** al cargar, `PageHeading` cambiaba el `<title>` de `meta.ts` por "h1 · Che, hagamos"
+  en 826 de 954 páginas (fichas sin "fechas y horarios", lugares sin "cómo llegar", "Navidad 2026" sin año). Google
+  renderiza JS y veía ese. Ahora la página pre-renderizada conserva su `<title>`; al navegar a otra, el de siempre.
 
 ## Redes: nunca dos veces la misma pieza y YouTube en hora (09/12/2026, auditoría RED-01, RED-02 y LOOP-01)
 
