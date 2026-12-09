@@ -21,7 +21,9 @@ export function boardRows(entries, igMedia, ttVideos) {
       const ig = igMedia.find((m) => m.id === published?.instagram?.id) ?? null;
       const ins = ig?.insights ?? {};
       const igInter = (ig?.like_count ?? 0) + (ig?.comments_count ?? 0) + (ins.saved ?? 0) + (ins.shares ?? 0);
-      const tt = post.tiktok ? matchTikTok(post, ttVideos) : null;
+      // TikTok directo (API para empresas) devuelve el id del video; lo que salió desde la bandeja se busca por el texto.
+      const ttIds = (published?.tiktok?.post_ids ?? []).map(String);
+      const tt = post.tiktok ? (ttVideos.find((v) => ttIds.includes(String(v.id))) ?? matchTikTok(post, ttVideos)) : null;
       const ttInter = (tt?.like_count ?? 0) + (tt?.comment_count ?? 0) + (tt?.share_count ?? 0);
       return {
         stem,

@@ -6,9 +6,10 @@
 //   IG_TOKEN, IG_USER_ID                                  → Instagram. Acepta los dos tipos de token de Meta:
 //     IGAA… (inicio de sesión de Instagram, graph.instagram.com, vence a los 60 días y se renueva solo) o
 //     EAA…  (inicio de sesión unificado / usuario del sistema, graph.facebook.com, no vence).
-//   TIKTOK_CLIENT_KEY, TIKTOK_CLIENT_SECRET, TIKTOK_REFRESH_TOKEN → TikTok (Content Posting API)
-//   TIKTOK_MODE: 'bandeja' (por defecto, hasta la auditoría: llega a la bandeja de TikTok y el dueño toca Publicar) o 'directo'
-//   TIKTOK_PRIVACY (solo en modo directo; por defecto PUBLIC_TO_EVERYONE)
+//   TIKTOK_CLIENT_KEY, TIKTOK_CLIENT_SECRET, TIKTOK_REFRESH_TOKEN → TikTok (Content Posting API: bandeja y métricas)
+//   TIKTOK_MODE: 'bandeja' (por defecto: llega a la bandeja de TikTok y el dueño toca Publicar) o 'directo' (sale sola
+//     por la Accounts API de TikTok para empresas, con TIKTOK_EMPRESA_APP_ID, TIKTOK_EMPRESA_SECRET y
+//     TIKTOK_EMPRESA_REFRESH_TOKEN; ver tiktok-empresa.mjs y docs/TIKTOK_AUDITORIA.md). TIKTOK_ETIQUETA_IA: auto, si o no.
 //   FB_PAGE_ID, FB_TOKEN → página de Facebook (reels y posts con las placas; lo mismo que va a Instagram).
 //   YT_CLIENT_ID, YT_CLIENT_SECRET, YT_REFRESH_TOKEN → YouTube Shorts (YouTube Data API v3; cada video que sale en
 //     Instagram o TikTok se sube también como Short). YT_PRIVACY: public (por defecto), unlisted o private.
@@ -28,6 +29,7 @@ import { registrar as registrarVisuales } from './visual-history.mjs';
 import { anotarHistorial, goesToThreads, leerAgenda, vigencia, leerHistorial, mostrarPrueba, prepararThreads, publicarThreads, thBorrar, thMode, thReady, thRefreshIfOld, thResponder, thSync } from './threads.mjs';
 import * as X from './x.mjs';
 import { TRIAL_PARAMS, esPrueba, idsDePrueba, rechazoDePrueba } from './reels-prueba.mjs';
+import { cuerpoDePrueba, empresaToken, modoTikTok, publicarEmpresa } from './tiktok-empresa.mjs';
 
 const SITE = 'https://www.chehagamos.com';
 /** Base de la API de Instagram según el tipo de token (EAA… = Facebook Graph; IGAA… = Instagram Graph). */
@@ -86,7 +88,9 @@ async function api(url, { method = 'GET', token, form, json } = {}) {
   const data = await res.json().catch(() => ({}));
   if (!res.ok || data.error?.code && data.error.code !== 'ok') {
     const msg = data.error?.message ?? data.error?.code ?? res.status;
-    throw new Error(`${method} ${url.replace(/access_token=[^&]+/, 'access_token=***')} → ${msg}`);
+    const err = new Error(`${method} ${url.replace(/access_token=[^&]+/, 'access_token=***')} → ${msg}`);
+    err.code = data.error?.code;
+    throw err;
   }
   return data;
 }
@@ -222,82 +226,63 @@ async function ttToken() {
 
 /**
  * TikTok tiene dos modos:
- * - 'bandeja' (por defecto hasta que TikTok apruebe la auditoría): la publicación llega lista a la bandeja de TikTok de la
- *   cuenta (fotos + título + texto + música automática) y el dueño solo toca "Publicar". Sale pública.
- * - 'directo' (variable TIKTOK_MODE=directo, después de la auditoría): se publica sola, con TIKTOK_PRIVACY.
+ * - 'bandeja' (por defecto): la publicación llega lista a la bandeja de TikTok de la cuenta (fotos + título + texto +
+ *   música automática) y el dueño solo toca "Publicar". Sale pública.
+ * - 'directo' (TIKTOK_MODE=directo y las credenciales de la App para empresas): se publica sola por la Accounts API de
+ *   TikTok API for Business (tiktok-empresa.mjs). La auditoría de Direct Post de developers.tiktok.com no aprueba
+ *   herramientas para las cuentas propias (docs/TIKTOK_AUDITORIA.md): por eso ese camino ya no está.
  * En bandeja, las fotos llegan con título, texto y hashtags cargados. El video llega SIN texto (TikTok no deja
  * precargarlo por API). Por eso el video se arma para entenderse solo: el dueño lo publica tal cual (si quiere sumar
  * texto, lo tiene en www.chehagamos.com/redes/p/textos).
  */
-/** Cuadro de portada para TikTok: si el video arranca con la portada oficial (sello "portada"), ese cuadro. */
-export function coverMs(videoFile) {
-  try {
-    const sello = JSON.parse(readFileSync(videoFile.replace(/\.mp4$/, '.calidad.json'), 'utf8'));
-    return sello.portada > 0 ? Math.round((sello.portada * 1000) / 2) : 500;
-  } catch {
-    return 500;
-  }
+
+/**
+ * TikTok deja hasta 5 envíos a la bandeja sin publicar en 24 h (spam_risk_too_many_pending_share). Si se llena, el
+ * aviso dice qué hacer; el turno siguiente lo reintenta solo (dentro de las 6 h de margen).
+ */
+export function ttMotivo(e) {
+  if (e?.code === 'spam_risk_too_many_pending_share')
+    return 'la bandeja de TikTok tiene 5 publicaciones sin publicar (tope de TikTok en 24 h): publicalas desde la notificación y el turno siguiente reintenta';
+  return e?.message ?? String(e);
 }
 
-async function ttPublish(post, images, token, videoFile, videoUrl) {
-  const mode = env.TIKTOK_MODE === 'directo' ? 'directo' : 'bandeja';
-  if (mode === 'bandeja' && post.tiktok.format === 'video') {
+async function ttPublish(post, images, token, videoUrl) {
+  if (post.tiktok.format === 'video') {
     // El mismo video del reel: TikTok lo baja del sitio (dominio verificado).
     const { data } = await api(`${TT}/v2/post/publish/inbox/video/init/`, {
       method: 'POST',
       token,
       json: { source_info: { source: 'PULL_FROM_URL', video_url: videoUrl } },
     });
-    return { publish_id: data.publish_id, mode, format: 'video', at: new Date().toISOString() };
-  }
-  if (mode === 'bandeja') {
-    const { data } = await api(`${TT}/v2/post/publish/content/init/`, {
-      method: 'POST',
-      token,
-      json: {
-        post_info: { title: post.tiktok.title, description: post.tiktok.caption },
-        source_info: { source: 'PULL_FROM_URL', photo_cover_index: 0, photo_images: images },
-        post_mode: 'MEDIA_UPLOAD',
-        media_type: 'PHOTO',
-      },
-    });
-    return { publish_id: data.publish_id, mode, format: 'photo', at: new Date().toISOString() };
-  }
-  const info = await api(`${TT}/v2/post/publish/creator_info/query/`, { method: 'POST', token, json: {} });
-  const allowed = info.data?.privacy_level_options ?? [];
-  const privacy = env.TIKTOK_PRIVACY || 'PUBLIC_TO_EVERYONE';
-  if (allowed.length && !allowed.includes(privacy)) throw new Error(`TikTok no permite la privacidad ${privacy} (permite: ${allowed.join(', ')})`);
-  if (post.tiktok.format === 'video') {
-    // Video: se sube el archivo directo (FILE_UPLOAD). Hasta 64 MB va en una sola parte.
-    const bytes = readFileSync(videoFile);
-    if (bytes.length > 64e6) throw new Error('El video supera 64 MB');
-    const { data } = await api(`${TT}/v2/post/publish/video/init/`, {
-      method: 'POST',
-      token,
-      json: {
-        post_info: { title: post.tiktok.caption, privacy_level: privacy, disable_comment: false, disable_duet: false, disable_stitch: false, video_cover_timestamp_ms: coverMs(videoFile) },
-        source_info: { source: 'FILE_UPLOAD', video_size: bytes.length, chunk_size: bytes.length, total_chunk_count: 1 },
-      },
-    });
-    const put = await fetch(data.upload_url, {
-      method: 'PUT',
-      headers: { 'Content-Type': 'video/mp4', 'Content-Length': String(bytes.length), 'Content-Range': `bytes 0-${bytes.length - 1}/${bytes.length}` },
-      body: bytes,
-    });
-    if (put.status !== 201 && put.status !== 200) throw new Error(`TikTok no aceptó el video (${put.status})`);
-    return { publish_id: data.publish_id, mode, privacy, format: 'video', at: new Date().toISOString() };
+    return { publish_id: data.publish_id, mode: 'bandeja', format: 'video', at: new Date().toISOString() };
   }
   const { data } = await api(`${TT}/v2/post/publish/content/init/`, {
     method: 'POST',
     token,
     json: {
-      post_info: { title: post.tiktok.title, description: post.tiktok.caption, privacy_level: privacy, disable_comment: false, auto_add_music: true },
+      post_info: { title: post.tiktok.title, description: post.tiktok.caption },
       source_info: { source: 'PULL_FROM_URL', photo_cover_index: 0, photo_images: images },
-      post_mode: 'DIRECT_POST',
+      post_mode: 'MEDIA_UPLOAD',
       media_type: 'PHOTO',
     },
   });
-  return { publish_id: data.publish_id, mode, privacy, format: 'photo', at: new Date().toISOString() };
+  return { publish_id: data.publish_id, mode: 'bandeja', format: 'photo', at: new Date().toISOString() };
+}
+
+/** Token de la Content Posting API (bandeja y métricas). Si TikTok rota el refresh token, el workflow lo guarda. */
+async function ttTokenGuardado() {
+  const tok = await ttToken();
+  if (tok.refresh_token && tok.refresh_token !== env.TIKTOK_REFRESH_TOKEN)
+    writeFileSync(process.env.RUNNER_TEMP ? `${process.env.RUNNER_TEMP}/tt_refresh` : '.tt_refresh.tmp', tok.refresh_token, { mode: 0o600 });
+  return tok;
+}
+
+/** Token de TikTok para empresas (modo directo). Igual que arriba: si cambia el refresh token, se guarda. */
+async function ttEmpresaTokenGuardado() {
+  const tok = await empresaToken(env);
+  if (tok.refresh_token && tok.refresh_token !== env.TIKTOK_EMPRESA_REFRESH_TOKEN)
+    writeFileSync(process.env.RUNNER_TEMP ? `${process.env.RUNNER_TEMP}/tt_empresa_refresh` : '.tt_empresa_refresh.tmp', tok.refresh_token, { mode: 0o600 });
+  return tok;
 }
 
 async function ttSync(token) {
@@ -577,12 +562,13 @@ const sum = (...n) => n.reduce((a, b) => a + (Number(b) || 0), 0);
 export function engagementOf(post, pub, datos) {
   const ig = (datos.instagram?.media ?? []).find((m) => pub.instagram?.id && m.id === pub.instagram.id);
   const fb = (datos.facebook?.posts ?? []).find((x) => pub.facebook?.id && String(x.url ?? x.id).includes(pub.facebook.id));
-  // TikTok queda en la bandeja y lo publica el dueño: se reconoce por el texto.
+  // TikTok en directo devuelve el id del video (post_ids); desde la bandeja lo publica el dueño y se reconoce por el texto.
+  const ttIds = (pub.tiktok?.post_ids ?? []).map(String);
   const cap = norm(post.tiktok?.caption ?? post.tiktok?.title ?? '');
-  const tt = cap.length >= 20 ? (datos.tiktok?.videos ?? []).find((v) => {
+  const tt = (ttIds.length ? (datos.tiktok?.videos ?? []).find((v) => ttIds.includes(String(v.id))) : undefined) ?? (cap.length >= 20 ? (datos.tiktok?.videos ?? []).find((v) => {
     const t = norm(v.title);
     return t.length >= 20 && (cap.includes(t.slice(0, 40)) || t.includes(cap.slice(0, 40)));
-  }) : undefined;
+  }) : undefined);
   const igI = ig ? (ig.insights?.total_interactions ?? sum(ig.like_count, ig.comments_count, ig.insights?.saved, ig.insights?.shares)) : 0;
   const interacciones = sum(igI, fb?.reactions, fb?.comments, fb?.shares, tt?.like_count, tt?.comment_count, tt?.share_count);
   const vistas = sum(ig?.insights?.views, tt?.view_count);
@@ -701,6 +687,9 @@ export async function main() {
   const stems = queueStems(existsSync('content/social/cola') ? readdirSync('content/social/cola') : [], now.date);
   if (!stems.length) report.push(`Sin publicación en cola para ${now.date}`);
   let ttTok = null;
+  let ttEmpresaTok = null;
+  const tiktok = modoTikTok(env);
+  if (tiktok.aviso) report.push(`Aviso: ${tiktok.aviso}`);
   let ytTok = null;
   let fbTok = null;
   for (const stem of stems) {
@@ -788,24 +777,47 @@ export async function main() {
         }
       }
     }
-    if (post.tiktok && isDue(post, published.tiktok, now) && ttReady()) {
+    // TikTok: en bandeja llega lista y el dueño toca Publicar; en directo sale sola por la API para empresas. Si el
+    // directo falla antes de publicar, la pieza va a la bandeja igual (nunca se queda sin salir).
+    if (post.tiktok && isDue(post, published.tiktok, now) && (DRY || tiktok.modo === 'directo' || ttReady())) {
       // Fotos: llegan con el texto cargado. Video: el mismo del reel (en bandeja llega sin texto: se entiende solo).
       const video = post.tiktok.format === 'video';
-      if (DRY) log(`[prueba] publicaría en TikTok ${video ? 'un video' : `${images.length} fotos`} (${env.TIKTOK_MODE === 'directo' ? 'directo' : 'a la bandeja'})`);
-      else {
+      let motivoDirecto = null;
+      if (DRY) {
+        log(`[prueba] publicaría en TikTok ${video ? 'un video' : `${images.length} fotos`} (${tiktok.modo === 'directo' ? 'directo, por la API de TikTok para empresas' : 'a la bandeja'})`);
+        if (String(env.TIKTOK_MODE ?? '').trim().toLowerCase() === 'directo') log(JSON.stringify(cuerpoDePrueba({ post, images, videoUrl, videoFile, env }), null, 2));
+      } else if (tiktok.modo === 'directo') {
         try {
-          const tok = (ttTok ??= await ttToken());
-          if (tok.refresh_token && tok.refresh_token !== env.TIKTOK_REFRESH_TOKEN)
-            writeFileSync(process.env.RUNNER_TEMP ? `${process.env.RUNNER_TEMP}/tt_refresh` : '.tt_refresh.tmp', tok.refresh_token, { mode: 0o600 });
+          const tok = (ttEmpresaTok ??= await ttEmpresaTokenGuardado());
           if (video && !existsSync(videoFile)) throw new Error('falta el video del día');
           await waitForUrls(video ? [videoUrl] : images, tamVideo);
-          published.tiktok = await ttPublish(post, images, tok.access_token, videoFile, videoUrl);
-          writeJson('content/social/datos/tiktok.json', await ttSync(tok.access_token));
-          report.push(`TikTok enviado (${published.tiktok.mode === 'bandeja' ? 'a la bandeja: falta tocar Publicar en TikTok' : published.tiktok.privacy})`);
+          published.tiktok = await publicarEmpresa({ post, images, videoUrl, videoFile, token: tok.access_token, businessId: tok.open_id, env, dormir: sleep });
+          const et = published.tiktok.etiquetas;
+          report.push(`TikTok publicado solo (${published.tiktok.estado}${et.ia ? ', etiqueta de IA' : ''}${et.pagado ? ', colaboración pagada' : et.promocional ? ', contenido promocional' : ''})`);
         } catch (e) {
-          failures.push(`TikTok: ${e.message}`);
+          motivoDirecto = String(e.message).slice(0, 300);
+        }
+        // Métricas: siguen saliendo de la Content Posting API (mismo formato para el tablero), si están sus credenciales.
+        if (published.tiktok && ttReady()) {
+          try {
+            writeJson('content/social/datos/tiktok.json', await ttSync((ttTok ??= await ttTokenGuardado()).access_token));
+          } catch (e) {
+            report.push(`Aviso: métricas de TikTok sin actualizar (${String(e.message).slice(0, 120)})`);
+          }
         }
       }
+      if (!DRY && !published.tiktok && (tiktok.modo === 'bandeja' || ttReady())) {
+        try {
+          const tok = (ttTok ??= await ttTokenGuardado());
+          if (video && !existsSync(videoFile)) throw new Error('falta el video del día');
+          await waitForUrls(video ? [videoUrl] : images, tamVideo);
+          published.tiktok = await ttPublish(post, images, tok.access_token, videoUrl);
+          writeJson('content/social/datos/tiktok.json', await ttSync(tok.access_token));
+          report.push(`TikTok enviado (a la bandeja: falta tocar Publicar en TikTok)${motivoDirecto ? `; el directo falló: ${motivoDirecto}` : ''}`);
+        } catch (e) {
+          failures.push(`TikTok: ${ttMotivo(e)}${motivoDirecto ? ` (antes falló el directo: ${motivoDirecto})` : ''}`);
+        }
+      } else if (motivoDirecto) failures.push(`TikTok (directo): ${motivoDirecto}`);
     }
     // Facebook: lo mismo que Instagram, en el mismo turno (reel o post con las placas).
     if (goesToFacebook(post) && isDue(post, published.facebook, now) && fbReady()) {

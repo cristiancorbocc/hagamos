@@ -23,9 +23,14 @@ contestó las 8 "decisiones que chocan con la meta" y pidió arrancar por lo urg
 - **Registro: función a futuro** ("No hay necesidad de registrarte para ver planes"): hoy no se pide registro en ningún
   lado (planes y juegos libres); la idea es un perfil con gustos para planes personalizados y más juegos
   (`context/propuesta-cuentas-registro.md`). Ya no rige "registro desde el tercer juego".
-- **TikTok automático, bienvenido** ("Si podemos automatizar TikTok… es bienvenido"): el modo `TIKTOK_MODE=directo` ya
-  está programado; falta que TikTok apruebe la publicación directa (lo pide el dueño desde su cuenta de desarrollador,
-  gratis). Se prepara el material.
+- **TikTok automático, bienvenido** ("Si podemos automatizar TikTok… es bienvenido"). Verificado el 09/12 con las
+  reglas de TikTok del 30/11: la auditoría de Direct Post de developers.tiktok.com **no se pide** (TikTok la rechaza
+  para herramientas de cuentas propias y exige consentimiento por publicación; mostrarle esa pantalla sería mentirle).
+  El camino es la **Accounts API de TikTok API for Business** (una marca publicando en su cuenta): programada detrás
+  de `TIKTOK_MODE=directo` + `TIKTOK_EMPRESA_*`, con etiqueta de IA automática (voz sintética), aviso comercial por
+  pieza (`patrocinado`, `tiktok.promocional`) y bandeja si falla; se quitó el directo viejo (sin etiquetas). 👤 El
+  acceso lo pide el dueño: empresa con documento, mail `@chehagamos.com`, formulario y App (`docs/TIKTOK_AUDITORIA.md`).
+  Sin empresa, TikTok sigue en bandeja.
 - **Gastronomía más robusta y con filtros** ("Estamos muy flojos en bares, restaurantes, cafés y pizzería…"): se pausó
   la tarea local que leía Google Maps (auditoría CUR-07). El proceso nuevo (sellos abiertos y verificables, muchos más
   lugares por barrio y filtros nuevos) va como proyecto aparte.

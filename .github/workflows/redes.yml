@@ -8,7 +8,9 @@
 #   X_API_KEY, X_API_SECRET, X_ACCESS_TOKEN, X_ACCESS_SECRET (X, texto primero; pago por uso: variables opcionales X_LINK y X_TOPE_USD),
 #   PINTEREST_APP_ID, PINTEREST_APP_SECRET, PINTEREST_REFRESH_TOKEN (Pinterest, pines de lugares y guías; variables
 #   opcionales PINTEREST_SANDBOX=true mientras la App tenga acceso de prueba y PINTEREST_POR_DIA),
-#   GH_SECRETS_TOKEN (opcional: para guardar solo los tokens renovados). Variables opcionales: TIKTOK_MODE (bandeja | directo), TIKTOK_PRIVACY.
+#   TIKTOK_EMPRESA_APP_ID, TIKTOK_EMPRESA_SECRET, TIKTOK_EMPRESA_REFRESH_TOKEN (TikTok directo por la API para empresas;
+#   docs/TIKTOK_AUDITORIA.md), GH_SECRETS_TOKEN (opcional: para guardar solo los tokens renovados).
+#   Variables opcionales: TIKTOK_MODE (bandeja | directo), TIKTOK_ETIQUETA_IA (auto | si | no).
 # Orden de cada turno y por qué: docs/AUDITORIA_REDES_PUBLICACION.md (publicar nunca queda bloqueado por un paso previo).
 # Sin secretos no publica nada. FRENO DE MANO: crear content/social/PAUSA o la variable SOCIAL_PAUSED=true.
 name: Redes
@@ -167,7 +169,10 @@ jobs:
           TIKTOK_CLIENT_SECRET: ${{ secrets.TIKTOK_CLIENT_SECRET }}
           TIKTOK_REFRESH_TOKEN: ${{ secrets.TIKTOK_REFRESH_TOKEN }}
           TIKTOK_MODE: ${{ vars.TIKTOK_MODE }}
-          TIKTOK_PRIVACY: ${{ vars.TIKTOK_PRIVACY }}
+          TIKTOK_EMPRESA_APP_ID: ${{ secrets.TIKTOK_EMPRESA_APP_ID }}
+          TIKTOK_EMPRESA_SECRET: ${{ secrets.TIKTOK_EMPRESA_SECRET }}
+          TIKTOK_EMPRESA_REFRESH_TOKEN: ${{ secrets.TIKTOK_EMPRESA_REFRESH_TOKEN }}
+          TIKTOK_ETIQUETA_IA: ${{ vars.TIKTOK_ETIQUETA_IA }}
           FB_PAGE_ID: ${{ secrets.FB_PAGE_ID }}
           FB_TOKEN: ${{ secrets.FB_TOKEN }}
           YT_CLIENT_ID: ${{ secrets.YT_CLIENT_ID }}
@@ -248,6 +253,10 @@ jobs:
             if [ -n "$GH_TOKEN" ]; then gh secret set TIKTOK_REFRESH_TOKEN < "$RUNNER_TEMP/tt_refresh" && echo "Token de TikTok guardado.";
             else echo "::warning::TikTok entregó un token nuevo y no se pudo guardar (falta GH_SECRETS_TOKEN)."; fi
           fi
+          if [ -s "$RUNNER_TEMP/tt_empresa_refresh" ]; then
+            if [ -n "$GH_TOKEN" ]; then gh secret set TIKTOK_EMPRESA_REFRESH_TOKEN < "$RUNNER_TEMP/tt_empresa_refresh" && echo "Token de TikTok para empresas guardado.";
+            else echo "::warning::TikTok para empresas entregó un token nuevo y no se pudo guardar (falta GH_SECRETS_TOKEN)."; fi
+          fi
           if [ -s "$RUNNER_TEMP/th_token" ]; then
             if [ -n "$GH_TOKEN" ]; then gh secret set THREADS_ACCESS_TOKEN < "$RUNNER_TEMP/th_token" && echo "Token de Threads renovado y guardado.";
             else echo "::warning::Token de Threads renovado pero sin GH_SECRETS_TOKEN para guardarlo: vence en 60 días."; fi
@@ -256,7 +265,7 @@ jobs:
             if [ -n "$GH_TOKEN" ]; then gh secret set PINTEREST_REFRESH_TOKEN < "$RUNNER_TEMP/pin_refresh" && echo "Token de Pinterest guardado.";
             else echo "::warning::Pinterest entregó un token nuevo y no se pudo guardar (falta GH_SECRETS_TOKEN)."; fi
           fi
-          rm -f "$RUNNER_TEMP/ig_token" "$RUNNER_TEMP/tt_refresh" "$RUNNER_TEMP/th_token" "$RUNNER_TEMP/pin_refresh"
+          rm -f "$RUNNER_TEMP/ig_token" "$RUNNER_TEMP/tt_refresh" "$RUNNER_TEMP/tt_empresa_refresh" "$RUNNER_TEMP/th_token" "$RUNNER_TEMP/pin_refresh"
       - name: Guardar lo publicado y los datos
         if: always()
         run: |

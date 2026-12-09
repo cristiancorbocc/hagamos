@@ -32,6 +32,9 @@ Horas de Buenos Aires (UTC−3).
 
 ## Cambios recientes (lo último arriba)
 
+- **09/12 — TikTok directo por la Accounts API** (`docs/TIKTOK_AUDITORIA.md`): la auditoría de Direct Post no
+  corresponde (TikTok la rechaza para cuentas propias); el robot ya publica por la API de empresas con
+  `TIKTOK_MODE=directo` + `TIKTOK_EMPRESA_*` (etiqueta de IA y aviso comercial; si falla, bandeja). Hoy, bandeja.
 - **09/12 — Auditoría total y decisiones del dueño** (informe `docs/AUDITORIA_TOTAL_2026-12.md`, sin commitear: datos
   internos; detalle en `DECISIONS.md`): redes a **6 por día desde el 10/12**; **sin vigencia de 7 días** (reservas
   atemporales) con control de **locución repetida** (45 días); **meta 10.000**; juegos ≈31 min (piso 20); **River como
@@ -72,8 +75,8 @@ Horas de Buenos Aires (UTC−3).
 - 👤 Meta 10.000 (09/12): ¿de diciembre o de enero? Con ~31 personas por día, diciembre pide ~425 por día.
 - Gastronomía (dueño, 09/12: "opciones más robustas con ciertos filtros"): la tarea de Maps quedó pausada (CUR-07);
   proceso nuevo con sellos abiertos y verificables, más lugares por barrio y filtros, como proyecto aparte.
-- TikTok (dueño, 09/12: "si podemos automatizarlo, es bienvenido"): `TIKTOK_MODE=directo` ya está programado; falta
-  que TikTok apruebe la publicación directa (👤 lo pide el dueño desde su cuenta de desarrollador, gratis).
+- 👤 TikTok directo (dueño, 09/12: "es bienvenido"): falta el acceso a la Accounts API: empresa con documento, mail
+  `@chehagamos.com`, formulario y App (pasos y textos en `docs/TIKTOK_AUDITORIA.md`). Sin empresa, sigue la bandeja.
 - Inglés para turistas (check 08/12): faltan en inglés ~237 lugares, 7 guías, escapadas, barrios y una agenda
   "What's on". JS en 150 de 150 kB: lo próximo que sume al paquete principal necesita liberar peso antes.
 - Feriados de redes: 25/12 y 1/1 ya tienen 2 reservas al aire libre; sumar más (y con `abreFeriado`) antes del 20/12.
