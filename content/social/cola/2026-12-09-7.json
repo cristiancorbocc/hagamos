@@ -133,13 +133,13 @@
   "hilo": {
     "serie": "radar-de-barrio",
     "nombre": "Radar de Barrio",
-    "posicion": 4,
-    "total": 4,
-    "rol": "cierra",
+    "posicion": 5,
+    "total": 7,
+    "rol": "sigue",
     "ancla": {
-      "stem": "2026-12-09",
-      "publishAt": "12:30",
-      "barrio": "Palermo"
+      "stem": "2026-12-09-2",
+      "publishAt": "17:30",
+      "barrio": "Belgrano"
     }
   },
   "voz": {

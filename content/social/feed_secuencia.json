@@ -342,15 +342,15 @@
    "stem": "2026-12-09-3",
    "date": "2026-12-09",
    "publishAt": "08:00",
-   "familia": "C",
-   "variante": "contraste-noche",
-   "dominante": "noche",
-   "densidad": "media",
-   "encuadre": "dividido",
+   "familia": "A",
+   "variante": "foto-velo",
+   "dominante": "foto",
+   "densidad": "baja",
+   "encuadre": "foto-plena",
    "barrio": "Recoleta",
    "serie": "radar-de-barrio",
    "estado": "planificada",
-   "at": "2026-12-08T16:17:44.424Z"
+   "at": "2026-12-09T10:58:07.415Z"
   },
   {
    "stem": "2026-12-09-5",
@@ -392,7 +392,7 @@
    "barrio": "Chacarita",
    "serie": "radar-de-barrio",
    "estado": "planificada",
-   "at": "2026-12-08T09:11:55.313Z"
+   "at": "2026-12-09T10:58:07.683Z"
   },
   {
    "stem": "2026-12-09-2",
@@ -406,21 +406,21 @@
    "barrio": "Belgrano",
    "serie": "radar-de-barrio",
    "estado": "planificada",
-   "at": "2026-12-08T20:14:55.109Z"
+   "at": "2026-12-09T10:58:07.961Z"
   },
   {
    "stem": "2026-12-09-7",
    "date": "2026-12-09",
    "publishAt": "18:30",
    "familia": "B",
-   "variante": "tipo-naranja",
-   "dominante": "naranja",
+   "variante": "tipo-papel",
+   "dominante": "papel",
    "densidad": "alta",
    "encuadre": "tipografico",
    "barrio": "Palermo",
    "serie": "radar-de-barrio",
    "estado": "planificada",
-   "at": "2026-12-08T09:12:18.093Z"
+   "at": "2026-12-09T10:58:08.212Z"
   },
   {
    "stem": "2026-12-09-8",

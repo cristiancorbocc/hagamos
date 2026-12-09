@@ -134,8 +134,8 @@
   "hilo": {
     "serie": "radar-de-barrio",
     "nombre": "Radar de Barrio",
-    "posicion": 2,
-    "total": 4,
+    "posicion": 3,
+    "total": 7,
     "rol": "sigue",
     "ancla": {
       "stem": "2026-12-09",

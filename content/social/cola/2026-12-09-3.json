@@ -30,8 +30,8 @@
     "serie": "radar-de-barrio"
   },
   "portada": {
-    "familia": "C",
-    "variante": "contraste-noche"
+    "familia": "A",
+    "variante": "foto-velo"
   },
   "experimento": {
     "hipotesis": "Un duelo entre dos museos de Recoleta con público distinto (arte para grandes, ciencia para jugar) se comenta más que un duelo entre dos parecidos.",
@@ -140,7 +140,7 @@
     "serie": "radar-de-barrio",
     "nombre": "Radar de Barrio",
     "posicion": 1,
-    "total": 5,
+    "total": 7,
     "rol": "abre"
   }
 }
