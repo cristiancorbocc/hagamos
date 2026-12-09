@@ -3,8 +3,8 @@
 Complementa `context/propuesta-juegos.md` (el por qué, la técnica y el impacto). Acá está el **cómo se juega**:
 reglas, pantallas y la cuenta de puntos de cada juego. Sin código todavía.
 
-Supuestos de todos los juegos: 2 a 4 equipos; se apunta a 40 minutos o más (el armado de la partida muestra la
-duración estimada y avisa si queda corta); se juega con **un
+Supuestos de todos los juegos: 2 a 4 equipos; partidas de 20 minutos o más (dueño, 09/12/2026: "un mínimo de 20' me gustaría ya que son
+varias rondas"; antes se apuntaba a 40; el armado muestra la duración estimada); se juega con **un
 solo aparato** (la tele o la compu para todos, o un celular que se pasa de mano); el modo con un celular por equipo
 llega después y no cambia las reglas, solo quién toca los botones.
 
@@ -59,7 +59,11 @@ El equipo de turno se resalta (borde grueso + "Les toca"). Tocar el marcador abr
 - **Puntos negativos:** solo existen en la apuesta final de Famoso por barrio. Ningún equipo puede quedar con
   menos de 0 en el marcador.
 
-### A.4 Duración: cómo se garantizan los 40 minutos
+### A.4 Duración: piso de 20 minutos (dueño, 09/12/2026; antes 40)
+
+Desde el 09/12 el armado arranca con 2 preguntas por equipo (≈31 min con 2 equipos), ya no empuja a 40 y ninguna
+combinación baja de 20 (`MINUTOS_MINIMOS` en `famosoPorBarrio.ts`, lo cuida `famosoPorBarrio.exhaustivo.test.ts`).
+Se acorta con menos preguntas por ronda, nunca sacando rondas. Lo que sigue es el diseño del 08/12, como antecedente.
 
 La mesa elige cuántas preguntas tiene cada equipo por ronda (dueño, 08/12: "mantené las mismas preguntas por
 equipo"): **todos los equipos juegan la misma cantidad**, sean 2, 3 o 4 equipos. Por eso la duración cambia con la
@@ -149,12 +153,11 @@ las pausas que la mesa se tome):
 
 | Preguntas por equipo | 2 equipos | 3 equipos | 4 equipos |
 |---|---|---|---|
-| 2 | ≈ 31 ⚠ | ≈ 38 ⚠ | ≈ 45 |
-| **3 (recomendado)** | **≈ 42** | **≈ 53** | **≈ 63** |
+| **2 (recomendado desde el 09/12)** | **≈ 31** | **≈ 38** | **≈ 45** |
+| 3 | ≈ 42 | ≈ 53 | ≈ 63 |
 | 4 | ≈ 54 | ≈ 67 | ≈ 81 |
 
-- ⚠ = menos de 40 minutos: el armado lo avisa ("Esta partida dura unos 31 min. ¿Subimos a 3 preguntas?") y deja
-  jugar igual.
+- ~~⚠ = menos de 40 minutos: el armado lo avisa~~ (sacado el 09/12/2026: el piso es 20 y ninguna combinación baja de ahí).
 - Con **30 s** la partida dura cerca de un 15 % menos; con **90 s**, cerca de un 15 % más. La estimación se recalcula
   al cambiar cualquier opción.
 - En las rondas "todos a la vez" no hay turnos: todos los equipos juegan cada pregunta.

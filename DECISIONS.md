@@ -136,6 +136,10 @@
 
 ## River Plate: guía, plan y el doble que Boca (08/12/2026, dueño: "me gustaría que River apareciera el doble de veces que La Boca")
 
+- **Cambio del 09/12/2026 (dueño, respuesta a la auditoría):** "Este pedido fue porque siempre fomentamos más ir a La
+  Boca y no al Monumental y a River. Me gustaría que se pueda mostrar más como plan pero podemos no ponerlo como
+  requisito obligatorio". Se borró `src/blog/river.test.ts` (sin cuota); River sigue como plan donde hay fútbol.
+
 - **Qué:** guía `/blog/visitar-river-plate-museo-y-monumental` y su versión en inglés
   `/blog/river-plate-stadium-tour-and-museum`; lugares `estadio-monumental-river` (foto real CC0 + galería) y
   `bodegon-1901`; recorrido `/recorridos/river-plate-y-nunez` (el plan de visitar River); River en las guías de lluvia

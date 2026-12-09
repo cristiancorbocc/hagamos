@@ -88,17 +88,18 @@ Siempre en las 4 redes (y en Threads como texto con link, automático desde la m
   contra 8) y tienen el índice más alto en LEARNINGS (1,6, n=8); los ganchos que afirman un momento son los 3 mejores;
   las listas y duelos de Remotion sin momento quedaron en 0. Mientras no haya más datos: **al menos 2 carruseles por
   día** (mapa-barrio u otro con `instagram.format` "carousel" y `tiktok.format` "photo"), uno en el turno de 15:30;
-  gancho con **momento genérico** ("para un sábado a la tarde", "un domingo de lluvia"), nunca con la fecha (ver
-  vigencia de 7 días). Muestra chica: es pista, no ley; el motor y la variedad siguen mandando.
+  gancho que **afirma un momento** ("para un sábado a la tarde", "un domingo de lluvia" o, desde el 09/12, el del día:
+  "hoy", "este finde", si es verdad cuando sale). Muestra chica: es pista, no ley; el motor y la variedad siguen mandando.
 - **Nunca un turno vacío, tampoco en feriado** (dueño, 08/12/2026: "el contenido tiene que estar 24 h antes, ¿por qué no teníamos contenido hoy?"). El 08/12 (feriado) la rutina dejó 5 turnos sin escribir porque no le alcanzaban los lugares con foto sin repetir, y las reservas eran todas de lugares cerrados en feriado. Si faltan fotos o es feriado: carrusel de placas con capa gráfica (`grafico: true`, no gasta fotos) en un formato distinto por turno (ranking, mito o verdad, cómo hacerlo, según con quién, clima como condición) y lugares de tipo Parque, Paseo o Mirador (o con `abreFeriado` y fuente). Ningún lugar se repite en el mismo día. Abandonar un turno no es una opción; si de verdad no sale, `PushNotification` al dueño en ese momento con el turno y el motivo. `cobertura.mjs` avisa cuando un feriado de los próximos 30 días tiene menos de 2 reservas que validan.
 - **Sello humano** (dueño, 08/12/2026: "no quiero que sea repetitivo y que no quede en evidencia que es una IA"; `sello-humano.mjs` en `validate.mjs` desde el turno 08/12 15:30): cada muletilla del gancho ("otra vez", "cortá la rutina", "mirá", "lo mismo", "sin plan", "guardalo", "no termines") una vez por día y 2 en 7 días; el arranque del gancho (dos primeras palabras) no se repite en el día ni en los 3 turnos anteriores; hasta 4 golpes con "¿" por día (el resto con "¡" sobre un dato: "¡Gardel descansa en Chacarita!") y "¡¿…?!" una vez por día; el cierre no se repite en el día. Nada de giros de texto generado: raya larga (—), "no es solo…", "en el corazón de", "descubrí", "explorá", "ideal para", "sin dudas", "y lo mejor". Los ejemplos de esta guía son ejemplos, no moldes: escribí como alguien de Buenos Aires que le cuenta un plan a un amigo, cada pieza distinta.
-- **Vigencia de 7 días** (dueño, 08/12/2026: "el video sigue en circulación y capaz alguien lo ve el viernes, cuando el
-  fin de semana ya cerró"; desde el turno del 08/12 a las 15:30, `vigencia7.mjs` lo frena en `validate.mjs`): cada pieza tiene
-  que tener sentido para quien la vea hasta 7 días después. Nada de "hoy", "esta noche", "mañana", "este finde",
-  "este sábado", "finde largo", "último día" ni fechas que vencen antes de una semana; en su lugar, el momento genérico
-  ("un sábado a la tarde", "para el finde", "los domingos", "si llueve", "si pasa los 30 °C"). Eventos solo si siguen
-  con funciones 7 días después (ferias de todas las semanas, muestras hasta fin de mes, cartelera estable): un recital
-  de un día vive en la web, no en redes. Se permite "qué hacer hoy en chehagamos.com" (la web siempre está al día).
+- **Verdad del día, sin vigencia de 7 días** (dueño, 09/12/2026: "Podemos sacarlo… si podemos asegurar que los
+  recursos en redes sociales no se van a reutilizar rápidamente"; la vara de 7 días rigió del 08/12 15:30 al 09/12
+  10:30): la pieza puede hablar del día ("hoy", "esta noche", "este finde", "finde largo", "último día"), pero tiene que
+  ser verdad el día que sale: ninguna fecha anterior a ese día y ningún evento sin funciones desde ese día
+  (`vigencia7.mjs` en `validate.mjs`). Las **reservas** siguen atemporales (la vara de 7 días sigue para ellas): pueden
+  salir cualquier día. Que nada se reutilice rápido lo cuidan fotos y clips (45 días), música (7), lugares (7), arranque
+  del gancho (14), muletillas y la **locución repetida** (`sello-humano.mjs`): la voz, sin el cierre, no repite la mitad
+  o más de sus frases de tres palabras con otra pieza de los 45 días anteriores. Escribí cada locución de nuevo.
 - **YouTube, edición y título según sus números** (dueño, 07/12/2026: "mejorar la edición de video para YouTube según
   lo que funciona"; `YOUTUBE.md`): al 07/12 (15 Shorts con 24 h) los videos de **placas** (fotos reales con texto,
   15 a 25 s) promedian 460 vistas contra 122 de las listas de Remotion; los títulos que arrancan con **número +
@@ -164,7 +165,7 @@ Siempre en las 4 redes (y en Threads como texto con link, automático desde la m
   más buscadas en Google Trends 2026") valen si cada número está verificado, con fecha y fuente, y el lugar está en el
   sitio; si no, primero se suma al sitio (`hagamos-lugares`) y después va a redes.
 - **Números que la gente quiere** (dueño, 04/12/2026: "a las personas les gustan los datos", "es divertido usar números… jugar con los números del día"):
-  - ~~El número del día~~ (dado de baja el 08/12/2026: la fecha en pantalla vence; choca con la vigencia de 7 días). Los números van igual, sin fecha: "5 pizzerías al molde", "3 de 1000 reseñas".
+  - ~~El número del día~~ (dado de baja el 08/12/2026: la fecha en pantalla vence; chocaba con la vigencia de 7 días, que se sacó el 09/12). Los números van igual, sin fecha: "5 pizzerías al molde", "3 de 1000 reseñas".
   - **Rankings con datos**: Google Trends de la Ciudad (los temas de Google, que suman todas las formas de escribir el nombre, comparados de a 5 con un ancla y con el promedio del período) o Google Maps (puntaje y cantidad de reseñas: solo los números, nunca sus fotos ni textos de reseñas). Cada ranking se guarda primero en `content/research/rankings/<fecha>-<tema>.json` con método, links y fecha, y se vuelve a medir el día que sale. Todos los lugares del ranking tienen que estar en el sitio: si falta alguno, primero se suma (`hagamos-lugares`).
 - **Algo nuevo cada tanto** (dueño, 04/12/2026: el karting "tuvo mucho engagement… es algo nuevo, novedoso"): por semana, al menos 2 piezas de algo que nadie espera de una guía (karting, escape rooms, simuladores, tiro con arco, kayak, parapente, clases raras, lugares nuevos que sumó el curador). Se toman de lo último que entró al sitio.
 - **Temas, lugares y fotos**: ninguno se repite en el día ni en los últimos 14 días (`content/social/publicado/`).

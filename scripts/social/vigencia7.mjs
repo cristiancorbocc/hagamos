@@ -10,6 +10,15 @@
 // 2. Fechas explícitas (5/12, 13 de diciembre) anteriores a la fecha de la pieza + 7 días ("hasta el 31/12" sí).
 // 3. Eventos de la agenda que no tienen función 7 días después de publicada la pieza (un recital del sábado no;
 //    una feria de todos los domingos o una muestra hasta fin de mes, sí). Lo puntual vive en la web.
+//
+// Dueño, 09/12/2026 (respuesta a la auditoría, RED-37): "Podemos sacarlo pero fue creado para no tener contenido
+// duplicado, ya sea imágenes, vídeos o locución. Si podemos asegurar que los recursos en redes sociales no se van a
+// reutilizar rápidamente, podemos sacarlo". La repetición la cuidan otros controles: fotos y clips 45 días
+// (visual-history.mjs), música 7 días (musica.mjs), lugares 7 y arranque del gancho 14 (variedad.mjs), muletillas y,
+// desde el 09/12, la locución repetida en 45 días (sello-humano.mjs). Desde VIGENCIA7_HASTA la pieza solo tiene que
+// ser verdad el día que sale: puede decir "hoy" o "este finde", pero no nombrar una fecha que ya pasó ni un evento sin
+// funciones desde ese día. Las reservas (reemplazo en el mismo horario) siguen con la vara de 7 días: son atemporales
+// porque pueden salir cualquier día.
 import { textosDe } from './contexto-temporal.mjs';
 import { rigeDesde } from './sello-humano.mjs';
 import { eventosDelPost, proximoDia } from './threads.mjs';
@@ -17,6 +26,10 @@ import { eventosDelPost, proximoDia } from './threads.mjs';
 export const VIGENCIA_DIAS = 7;
 /** Fecha y hora del primer turno con la regla (dueño, 08/12: "desde la próxima publicación"). */
 export const VIGENCIA7_DESDE = '2026-12-08T15:30';
+/** Desde este turno ya no rige la vara de 7 días (dueño, 09/12/2026); las reservas la mantienen. */
+export const VIGENCIA7_HASTA = '2026-12-09T12:30';
+/** Una reserva puesta en la cola (reemplazo.mjs) o una pieza marcada como reserva. */
+const esReserva = (post) => Boolean(post?.reemplazo?.reserva || post?.reserva);
 
 const DIAS = 'lunes|martes|mi[eé]rcoles|jueves|viernes|s[aá]bado|domingo';
 const MESES = ['enero', 'febrero', 'marzo', 'abril', 'mayo', 'junio', 'julio', 'agosto', 'septiembre', 'octubre', 'noviembre', 'diciembre'];
@@ -74,9 +87,13 @@ export function soloWebProblems(post, { agenda = [] } = {}) {
   return e;
 }
 
-/** Problemas de vigencia de una pieza (vacío = le sirve a quien la vea hasta 7 días después). */
+/**
+ * Problemas de vigencia de una pieza. Hasta VIGENCIA7_HASTA (y siempre para las reservas): vacío = le sirve a quien la
+ * vea hasta 7 días después. Desde VIGENCIA7_HASTA: vacío = es verdad el día que sale.
+ */
 export function vigencia7Problems(post, { agenda = [] } = {}) {
   if (!rigeDesde(post, VIGENCIA7_DESDE)) return [];
+  if (rigeDesde(post, VIGENCIA7_HASTA) && !esReserva(post)) return verdadDelDiaProblems(post, { agenda });
   const e = [];
   const texto = textosDe(post).replace(PERMITIDAS, '');
   for (const [re, que] of CADUCAN) {
@@ -89,6 +106,24 @@ export function vigencia7Problems(post, { agenda = [] } = {}) {
     for (const ev of eventosDelPost(post, agenda)) {
       if (ev.faltante) continue;
       if (!proximoDia(ev, limite)) e.push(`vigencia 7 días: "${ev.title}" no tiene funciones después del ${limite.slice(8)}/${limite.slice(5, 7)}; en redes van planes que sigan vigentes una semana (lo puntual vive en la web)`);
+    }
+  }
+  return e;
+}
+
+/**
+ * Verdad del día (dueño, 09/12/2026, sin la vara de 7 días): la pieza puede hablar del momento ("hoy", "este finde"),
+ * pero no nombrar una fecha anterior al día en que sale ni un evento de la agenda que ya no tiene funciones ese día.
+ */
+export function verdadDelDiaProblems(post, { agenda = [] } = {}) {
+  const e = [];
+  const texto = textosDe(post);
+  const dia = `${post.date.slice(8)}/${post.date.slice(5, 7)}`;
+  for (const f of new Set(fechasDelTexto(texto, post.date))) if (f < post.date) e.push(`verdad del día: nombra el ${f.slice(8)}/${f.slice(5, 7)}, que ya pasó el ${dia}, cuando sale la pieza`);
+  if (/^https:\/\//.test(post.link ?? '')) {
+    for (const ev of eventosDelPost(post, agenda)) {
+      if (ev.faltante) continue;
+      if (!proximoDia(ev, post.date)) e.push(`verdad del día: "${ev.title}" ya no tiene funciones el ${dia}, cuando sale la pieza`);
     }
   }
   return e;

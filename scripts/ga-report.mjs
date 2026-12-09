@@ -314,7 +314,7 @@ const goalRows = today.slice(8, 10) === '01'
 
 const out = {
   generatedAt: new Date().toISOString(),
-  // Meta: 100.000 visitas (sesiones) en el mes. neededPerDay = ritmo que falta; pace7 = promedio de los últimos 7 días.
+  // Meta: 10.000 visitas (sesiones) en el mes (dueño, 09/12/2026). neededPerDay = ritmo que falta; pace7 = promedio de los últimos 7 días.
   goal: pacing(goalRows, today),
   note: 'Datos agregados de GA4, solo personas: www.chehagamos.com sin pantallas ni ciudades de robots (docs/AUDITORIA_ANALYTICS.md). El número principal es engagedSessions (sesiones con interacción). Rangos: hasta ayer.',
   // Lo que GA muestra sin filtrar (28 días), para ver cuánto ruido se sacó.

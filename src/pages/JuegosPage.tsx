@@ -40,8 +40,8 @@ export function JuegosPage() {
                   son, cuándo nacieron, quién es por las pistas?
                 </span>
                 <span className="juego-nota">
-                  De 2 a 4 equipos · de 40 minutos para arriba · video de 3
-                  minutos para aprender
+                  De 2 a 4 equipos · partidas desde unos 25 minutos · video de
+                  menos de 4 minutos para aprender
                 </span>
                 <span className="juegos-tarjeta-cta">
                   Ver cómo se juega y jugar

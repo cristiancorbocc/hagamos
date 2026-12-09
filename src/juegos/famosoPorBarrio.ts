@@ -444,6 +444,15 @@ export function ganadorDesempate(respuestas: { equipo: number; anio: number | nu
 
 // ───────────────────────── Duración ─────────────────────────
 
+/**
+ * Piso de una partida (dueño, 09/12/2026, auditoría JUE-06: "¿Bajar el tiempo? Sí, podemos, pero un mínimo de 20' me
+ * gustaría ya que son varias rondas"; antes se empujaba a 40 o más). Ninguna combinación del armado baja de acá: lo
+ * cuida famosoPorBarrio.exhaustivo.test.ts. Se acorta con menos preguntas por ronda, nunca sacando rondas.
+ */
+export const MINUTOS_MINIMOS = 20;
+/** Preguntas por equipo en cada ronda con que arranca el armado (2 equipos a 60 s ≈ 31 minutos). */
+export const PREGUNTAS_POR_DEFECTO: CantidadPreguntas = 2;
+
 /** Minutos estimados (incluye explicaciones, resultados y marcadores; sin las pausas que se tome la mesa). */
 export function duracionEstimada(equipos: number, preguntas: CantidadPreguntas, tiempo: Tiempo): number {
   const base = 3.17 * equipos * preguntas + 5.2 * preguntas + 0.8 * equipos + 6;

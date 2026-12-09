@@ -4,9 +4,36 @@ import { fechasDelTexto, soloWebProblems, vigencia7Problems } from '../../script
 // @ts-expect-error módulo JS de scripts sin tipos
 import { variedadDiaProblems } from '../../scripts/social/formatos-editoriales.mjs';
 
-const pieza = (titulo: string, extra: Record<string, unknown> = {}) => ({ date: '2026-12-10', publishAt: '12:30', link: 'https://www.chehagamos.com/lugares', slides: [{ kind: 'cover', title: titulo }], ...extra });
+// Desde el 09/12/2026 la vara de 7 días solo rige para las reservas (atemporales); el resto, la verdad del día.
+const pieza = (titulo: string, extra: Record<string, unknown> = {}) => ({ date: '2026-12-10', publishAt: '12:30', link: 'https://www.chehagamos.com/lugares', slides: [{ kind: 'cover', title: titulo }], reemplazo: { reserva: 'r' }, ...extra });
+const delDia = (titulo: string, extra: Record<string, unknown> = {}) => ({ date: '2026-12-10', publishAt: '12:30', link: 'https://www.chehagamos.com/lugares', slides: [{ kind: 'cover', title: titulo }], ...extra });
 
-describe('Vigencia de 7 días (dueño, 08/12/2026)', () => {
+describe('Sin vigencia de 7 días desde el 09/12 (dueño): la pieza es verdad el día que sale', () => {
+  it('deja decir "hoy", "esta noche" o "este finde"', () => {
+    for (const t of ['Hoy sábado: 3 planes', 'Planes para esta noche', 'Para este finde', 'Cerrá el finde largo', 'Último día de la muestra'])
+      expect(vigencia7Problems(delDia(t)), t).toEqual([]);
+  });
+  it('frena una fecha que ya pasó cuando sale la pieza, no la del día ni las que vienen', () => {
+    expect(vigencia7Problems(delDia('Fue el 5/12: ahora va otra')).join(' ')).toMatch(/05\/12.*ya pasó/);
+    expect(vigencia7Problems(delDia('Solo el 10/12'))).toEqual([]);
+    expect(vigencia7Problems(delDia('Solo el 13/12'))).toEqual([]);
+  });
+  it('frena un evento sin funciones desde el día en que sale; el del sábado siguiente pasa', () => {
+    const agenda = [
+      { id: 'terminado', title: 'Terminado', days: ['2026-12-08'] },
+      { id: 'recital', title: 'Recital', days: ['2026-12-12'] },
+    ];
+    const conEvento = (id: string) => delDia('3 planes con música', { sources: [`content/curated-events.json#${id}`] });
+    expect(vigencia7Problems(conEvento('terminado'), { agenda }).join(' ')).toMatch(/Terminado.*ya no tiene funciones/);
+    expect(vigencia7Problems(conEvento('recital'), { agenda })).toEqual([]);
+  });
+  it('rige desde el turno de las 12:30 del 09/12; antes, la vara de 7 días', () => {
+    expect(vigencia7Problems({ ...delDia('Hoy sábado'), date: '2026-12-09', publishAt: '10:30' })).not.toEqual([]);
+    expect(vigencia7Problems({ ...delDia('Hoy sábado'), date: '2026-12-09', publishAt: '12:30' })).toEqual([]);
+  });
+});
+
+describe('Vigencia de 7 días en las reservas (dueño, 08/12/2026; desde el 09/12 solo reservas)', () => {
   it('frena lo que caduca y deja pasar el momento genérico', () => {
     for (const t of ['Hoy sábado: 3 planes', 'Planes para esta noche', 'Mañana es feriado: 3 salidas', 'Para este finde', 'Cerrá el finde largo', 'Último día de la muestra', 'Si hoy te quedás en casa'])
       expect(vigencia7Problems(pieza(t)).length, t).toBeGreaterThan(0);

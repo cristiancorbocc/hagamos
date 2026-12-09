@@ -35,4 +35,4 @@ Solo Wikimedia Commons con licencia libre y crédito, o propias del sitio. Nunca
 eventos ni generadas por IA. Nunca una foto de otro lugar. Sin repetir.
 
 ## Fútbol
-River y el Monumental (Museo River, tour, Bodegón 1901) se recomiendan en **el doble** de piezas que Boca Juniors y La Bombonera (dueño, 08/12/2026: misma fuerza a la mañana, el doble a la tarde). Lo cuida `src/blog/river.test.ts`: si sumás Boca en una guía, sumá River en dos. Guía: `/blog/visitar-river-plate-museo-y-monumental`.
+River y el Monumental (Museo River, tour, Bodegón 1901) se ofrecen **como plan** donde hay fútbol, Núñez o La Boca: que no quede solo la Bombonera (dueño, 09/12/2026: "Me gustaría que se pueda mostrar más como plan pero podemos no ponerlo como requisito obligatorio"; la cuota del doble del 08/12 y su test se sacaron). Guía: `/blog/visitar-river-plate-museo-y-monumental`.

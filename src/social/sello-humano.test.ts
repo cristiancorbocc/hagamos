@@ -42,3 +42,29 @@ describe('sello humano (dueño, 08/12: que no se note la IA ni la plantilla)', (
     expect(e).toMatch(/raya larga/);
   });
 });
+
+describe('locución repetida (dueño, 09/12: sin vigencia de 7 días, nada se reutiliza rápido)', () => {
+  const voz = [
+    'En Chacarita hay un bodegón que abre desde 1930 y todavía sirve la milanesa a caballo de siempre.',
+    'Al lado, un bar de tango donde los domingos se baila en la vereda hasta que cierra la persiana.',
+    'Cierre que rota.',
+  ];
+  const otra = [
+    'El Colón tiene un museo escondido en el subsuelo con trajes de óperas que ya nadie recuerda.',
+    'Se entra por la calle Tucumán y la visita guiada termina en el taller de escenografía.',
+    'Otro cierre.',
+  ];
+  it('frena una voz que repite la de una pieza de los 45 días anteriores (aunque cambie el cierre)', () => {
+    const c = [{ stem: 'vieja', post: { date: '2026-11-20', publishAt: '12:30', voz: { bloques: voz } } }];
+    const e = selloHumanoProblems(pieza('12:30', [...voz.slice(0, 2), 'Cierre distinto.']), 'nueva', c).join(' ');
+    expect(e).toMatch(/locución repite la de vieja/);
+  });
+  it('deja pasar una voz distinta, una igual de hace más de 45 días y lo anterior al 09/12 12:30', () => {
+    const distinta = [{ stem: 'otra', post: { date: '2026-12-08', publishAt: '12:30', voz: { bloques: otra } } }];
+    expect(selloHumanoProblems(pieza('12:30', voz), 'nueva', distinta).join(' ')).not.toMatch(/locución/);
+    const lejana = [{ stem: 'lejana', post: { date: '2026-10-01', publishAt: '12:30', voz: { bloques: voz } } }];
+    expect(selloHumanoProblems(pieza('12:30', voz), 'nueva', lejana).join(' ')).not.toMatch(/locución/);
+    const antes = [{ stem: 'vieja', post: { date: '2026-12-08', publishAt: '12:30', voz: { bloques: voz } } }];
+    expect(selloHumanoProblems({ ...pieza('10:30', voz), date: '2026-12-09' }, 'nueva', antes).join(' ')).not.toMatch(/locución/);
+  });
+});

@@ -10,12 +10,13 @@ Lo leen el dueño y todos los agentes. Se revisa cada lunes con los datos del re
 - **El sitio está listo para recibir gente**: 346 páginas, 19 guías (5 en inglés), 75 lugares, unas 170 actividades
   en la agenda (45 verificadas a mano) y un equipo de agentes que la hace crecer todos los días.
 
-## La verdad sobre la meta de 100.000 en diciembre
+## La verdad sobre la meta de diciembre (100.000 → 10.000 el 09/12/2026, dueño)
 Google tarda entre 1 y 3 meses en confiar en un sitio nuevo, haga lo que haga el sitio. Con 18 visitas por semana
 hoy, llegar a 100.000 en diciembre necesitaría unas 3.300 por día desde ya: **no es realista solo con orgánico**.
 Propuesta: medir diciembre con señales que sí dependen de nosotros (páginas indexadas, primeras búsquedas en Google,
 vistas en redes, veces que se comparte un plan) y llevar los 100.000 a **enero–febrero**, que además es la temporada
-alta de turistas. Decisión del dueño.
+alta de turistas. **Decisión del dueño (09/12/2026): "Podemos bajar la meta a 10.000"** (`scripts/lib/goal.mjs`). Con 226
+sesiones de personas al 08/12 y un ritmo de 31 por día, hacen falta unas 425 por día: sigue siendo exigente.
 
 ## ¿Más contenido? Sí, pero de tres tipos, no más guías genéricas
 El cuello de botella de un sitio nuevo no es la cantidad de páginas: es que Google confíe en él y que la gente lo

@@ -3,7 +3,7 @@
 Estado: **propuesta, espera "Aprobado" del dueño**. Sin código. Reemplaza la v1 (juegos cortos) y la v2 (trivia
 de lugares) del mismo día.
 
-Pedido del dueño (07/12, noche): **4 juegos**, cada uno de **al menos 40 minutos**, para **2 a 4 equipos**,
+Pedido del dueño (07/12, noche): **4 juegos**, cada uno de **al menos 40 minutos** (el 09/12 el dueño bajó el piso a **20 minutos**: "ya que son varias rondas"), para **2 a 4 equipos**,
 **anotación automática de puntos con capacidad de corregir**, estándar **best-in-class** ("calidad Apple": lo mejor
 del mercado o no sale). Consultado el agente de UX/UI (`guardian-ux`): su informe está en la sección 4.
 

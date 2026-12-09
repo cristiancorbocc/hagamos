@@ -56,7 +56,7 @@ que permite que todo corra de noche sin nadie mirando.
 
 1. **Tráfico de Google casi nulo (el más grande).** Diciembre: 84 visitas, 1 de Google. El dominio tiene 3 días en Search
    Console y **cero links de otros sitios**. Google tarda semanas en confiar en un sitio nuevo; los grandes tienen años de
-   autoridad. Con el ritmo actual (28 por día) la meta de 100.000 en diciembre no se alcanza: el objetivo realista de
+   autoridad. Con el ritmo actual (28 por día) la meta de diciembre (100.000; 10.000 desde el 09/12/2026) no se alcanza: el objetivo realista de
    diciembre es construir la base (indexación, primeros links, páginas que ya aparecen en la posición 5 a 10).
 2. **Las IA nos leen pero todavía no nos citan.** GPTBot pasó 664 veces en una semana, pero en las búsquedas de prueba
    la respuesta cita a Time Out, Quehacemos y Baires Secreta. Las IA citan a quien ya es citado por otros: el mismo

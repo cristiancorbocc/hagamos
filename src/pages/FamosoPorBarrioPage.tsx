@@ -47,6 +47,7 @@ import {
   topeApuesta,
   verbo,
   PARES_POR_CADENA,
+  PREGUNTAS_POR_DEFECTO,
   type CantidadPreguntas,
   type ColorId,
   type Equipo,
@@ -219,7 +220,7 @@ function VideoIntro() {
   return (
     <section className="juego-video" aria-labelledby="juego-video-titulo">
       <h2 id="juego-video-titulo" className="section-title">
-        Mirá cómo se juega <span className="juego-nota">(3 minutos)</span>
+        Mirá cómo se juega <span className="juego-nota">(menos de 4 minutos)</span>
       </h2>
       <video
         className="juego-video-player"
@@ -252,7 +253,7 @@ function Armado({ inicial, guardada, onEmpezar, onRetomar, onDescartar }: { inic
       { nombre: NOMBRES_SUGERIDOS[1]!, color: 'azul' },
     ],
   );
-  const [preguntas, setPreguntas] = useState<CantidadPreguntas>(3);
+  const [preguntas, setPreguntas] = useState<CantidadPreguntas>(PREGUNTAS_POR_DEFECTO);
   const [tiempo, setTiempo] = useState<Tiempo>(60);
   // Hasta que el juego termina de cargar, los controles quedan desactivados: un toque antes de eso se perdería.
   const listo = useSyncExternalStore(nadaQueEscuchar, () => true, () => false);
@@ -349,7 +350,7 @@ function Armado({ inicial, guardada, onEmpezar, onRetomar, onDescartar }: { inic
             {([2, 3, 4] as const).map((n) => (
               <button type="button" key={n} className="btn btn--chip" aria-pressed={preguntas === n} onClick={() => setPreguntas(n)}>
                 {n}
-                {n === 3 ? ' (recomendado)' : ''}
+                {n === PREGUNTAS_POR_DEFECTO ? ' (recomendado)' : ''}
               </button>
             ))}
           </div>
@@ -370,16 +371,6 @@ function Armado({ inicial, guardada, onEmpezar, onRetomar, onDescartar }: { inic
         <p className="juego-duracion" aria-live="polite">
           Dura unos <strong>{minutos} minutos</strong>.
         </p>
-        {minutos < 40 && (
-          <p className="juego-aviso">
-            Esta partida dura menos de 40 minutos.{' '}
-            {preguntas < 4 && (
-              <button type="button" className="btn btn--chip" onClick={() => setPreguntas((preguntas + 1) as CantidadPreguntas)}>
-                Subir a {preguntas + 1} preguntas
-              </button>
-            )}
-          </p>
-        )}
         {repetidos && <p className="juego-aviso">Dos equipos tienen el mismo nombre: cambien uno para no confundir los puntos.</p>}
         <button type="submit" className="btn btn--primary juego-grande" disabled={!listo || vacios || repetidos}>
           Seguir

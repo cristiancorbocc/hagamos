@@ -302,8 +302,16 @@ Detalle completo en `docs/IDENTIDAD_PERFILES_REDES.md`. Lo mínimo para producir
   frena el tercero del día. Si el lunes se archivan formatos y quedan menos de 10 activos, `evolve-formats.mjs` pide
   uno nuevo (I+D).
 
-## 21. Vigencia de 7 días (08/12/2026, dueño)
+## 21. Vigencia de 7 días (08/12/2026, dueño) → verdad del día (09/12/2026, dueño)
 
+- **Vigente desde el turno de las 12:30 del 09/12** (respuesta del dueño a la auditoría, RED-37): "Podemos sacarlo pero
+  fue creado para no tener contenido duplicado, ya sea imágenes, vídeos o locución. Si podemos asegurar que los
+  recursos en redes sociales no se van a reutilizar rápidamente, podemos sacarlo". La pieza puede decir "hoy" o "este
+  finde"; `vigencia7.mjs` solo frena una fecha anterior al día en que sale y un evento sin funciones desde ese día.
+  Las reservas mantienen la vara de 7 días (son atemporales). Lo que no se reutiliza: fotos y clips 45 días, música
+  7, lugares 7, arranque del gancho 14, muletillas y, nuevo, la **locución** (`sello-humano.mjs`, regla 6: la voz sin
+  el cierre no comparte la mitad o más de sus frases de tres palabras con otra pieza de los 45 días anteriores).
+- Lo que sigue es la regla del 08/12, como antecedente.
 - "El video sigue en circulación… que haga sentido con el contexto por lo menos 7 días". TikTok sigue sumando vistas
   durante semanas y un Short de YouTube tiene una vida media de unos 10 días.
 - `scripts/social/vigencia7.mjs` (en `validate.mjs`, desde las piezas del 10/12) frena "hoy", "esta noche", "mañana",

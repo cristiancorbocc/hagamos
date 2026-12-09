@@ -25,7 +25,7 @@ Manda `docs/PLAN_VISTAS_REDES.md`. Lo de todos los días:
 - Cada lunes, el informe de datos compara contra las metas a 30 días del plan y propone el ajuste.
 
 ## Meta de diciembre 2026 (manda sobre todo lo demás)
-El dueño fijó **100.000 visitas al sitio en diciembre**, solo con canales orgánicos.
+El dueño fijó **10.000 visitas al sitio en diciembre** (09/12/2026; antes 100.000), solo con canales orgánicos.
 - Leé `content/analytics/latest.json` → `goal`: acumulado, ritmo que falta por día (`neededPerDay`), ritmo real (`pace7`) y visitas por canal (`byChannel`, mirá "Organic Social").
 - Cada publicación lleva a **una página concreta** del sitio en `link`, nunca a una portada general como `/lugares` o la home.
 - **El sitio se usa para buscar qué hacer, no para leer guías** (dueño, 02/12/2026). Las guías del blog son trabajo de SEO y GEO: no las promociones en redes. Llevá a las páginas que resuelven la salida:

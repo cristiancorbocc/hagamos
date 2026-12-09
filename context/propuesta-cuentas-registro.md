@@ -1,5 +1,13 @@
 # Propuesta: cuentas de usuario en Che, hagamos (07/12/2026)
 
+**Rumbo del dueño (09/12/2026, respuesta a la auditoría JUE-08/CTR-15):** "La idea es tener una funcionalidad a
+futuro de crear tu propio registro. No hay necesidad de registrarte para ver planes. A futuro la idea es que te pueda
+entregar planes personalizados a partir de ciertos gustos que declaras como así también tener un abanico de juegos más
+amplios para jugar." Hoy nada pide registro (planes y juegos libres; los textos públicos dicen "sin registrarte") y ya
+no rige "2 juegos gratis y registro desde el tercero". Las cuentas siguen sin construirse: piden backend y login, y eso
+necesita el OK del dueño (gasto y datos personales). Un primer paso sin cuentas sería un perfil de gustos guardado en
+el navegador.
+
 Estado: **propuesta, espera decisión del dueño**. No se tocó código. Escrita a pedido del dueño como informe de
 arquitectura de producto. Datos de partida: `context/growth-snapshot.md` del 07/12, `ESTADO.md`,
 `DIAGNOSTICO_ARQUITECTURA.md` y el código de `src/salida/`, `src/storage/` y `src/ideas/`.

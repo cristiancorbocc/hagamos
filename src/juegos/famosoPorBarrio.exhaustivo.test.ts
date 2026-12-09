@@ -12,6 +12,7 @@ import {
   armarPlan,
   cadenasPorEquipo,
   duracionEstimada,
+  MINUTOS_MINIMOS,
   famoso,
   nuevaPartida,
   pistas,
@@ -83,7 +84,8 @@ describe('sorteo: todas las combinaciones', () => {
               validar(reemplazarPregunta(p.plan, ronda, i, s + ronda), T, P);
             }
           }
-          expect(duracionEstimada(T, P, t as Tiempo)).toBeGreaterThan(15);
+          // Piso del dueño (09/12/2026): ninguna partida de menos de 20 minutos.
+          expect(duracionEstimada(T, P, t as Tiempo)).toBeGreaterThanOrEqual(MINUTOS_MINIMOS);
         }, 600_000);
 });
 

@@ -73,6 +73,8 @@ Formato: `- AAAA-MM-DD · agente · aprendizaje (dato que lo respalda) → qué 
 ## 2026-12-08 · River Plate: una regla editorial cuidada con un test
 - El dueño pidió que River aparezca el doble que Boca. Una regla así se olvida en la guía siguiente: quedó como test
   (`river.test.ts`) que cuenta piezas, no menciones, para que no se cumpla repitiendo "River" en una sola guía.
+  El 09/12 el dueño la sacó ("podemos no ponerlo como requisito obligatorio"): un test de cuota obliga a forzar
+  menciones; River se muestra como plan donde hay fútbol, sin contar.
 - Las búsquedas de Commons por título traen sorpresas (andamios de un recital, un lounge, el estadio antes de la
   remodelación): de 7 candidatas del Monumental sirvieron 4. Mirarlas siempre.
 - `npm run check` con el navegador abierto en Google Maps hizo que vitest no arrancara a tiempo (timeouts e

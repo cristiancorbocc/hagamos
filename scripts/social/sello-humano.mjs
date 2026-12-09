@@ -12,6 +12,10 @@
 //    una sola vez por día (es el golpe más fuerte y, repetido, el que más delata la plantilla).
 // 4. El mismo cierre (último bloque de la voz) dos veces el mismo día; "¿cuál elegís?" una vez por día.
 // 5. Marcas de texto de IA (MARCAS_IA) en pantalla, voz o textos de las redes.
+// 6. Locución repetida (dueño, 09/12/2026: se saca la vigencia de 7 días "si podemos asegurar que los recursos en redes
+//    sociales no se van a reutilizar rápidamente"): la voz (sin el cierre, que rota a propósito) no puede repetir la
+//    mitad o más de sus frases de tres palabras con la de otra pieza de los 45 días anteriores. Medido el 09/12 en la
+//    cola: el par más parecido compartía el 26 % (dos micro-itinerarios con el mismo molde), el resto menos del 10 %.
 import { colaOrdenada } from './formatos-editoriales.mjs';
 import { norm } from './variedad.mjs';
 
@@ -35,6 +39,30 @@ export const MULETILLA_MAX_SEMANA = 2;
 export const MAX_PREGUNTAS_DIA = 4;
 export const MAX_DOBLE_SIGNO_DIA = 1;
 const DOBLE = /¡¿|\?!/u;
+
+/** Locución repetida (regla 6): desde cuándo, en cuántos días hacia atrás y desde qué parecido frena. */
+export const LOCUCION_DESDE = '2026-12-09T12:30';
+export const LOCUCION_DIAS = 45;
+export const LOCUCION_PARECIDO = 0.5;
+/** Voces muy cortas (menos frases de tres palabras que esto) no se comparan: el parecido no dice nada. */
+const LOCUCION_MIN_FRASES = 6;
+/** La voz sin el último bloque (el cierre rota a propósito entre un puñado de opciones). */
+export const locucionDe = (p) => (p?.voz?.bloques ?? []).slice(0, -1).join(' ');
+const frases3 = (t) => {
+  const w = norm(t).split(/\s+/).filter(Boolean);
+  const s = new Set();
+  for (let i = 0; i + 2 < w.length; i++) s.add(`${w[i]} ${w[i + 1]} ${w[i + 2]}`);
+  return s;
+};
+/** Parte de las frases de tres palabras de la voz más corta que también están en la otra (0 a 1). */
+export function parecidoLocucion(a, b) {
+  const A = frases3(a);
+  const B = frases3(b);
+  if (A.size < LOCUCION_MIN_FRASES || B.size < LOCUCION_MIN_FRASES) return 0;
+  let comunes = 0;
+  for (const x of A) if (B.has(x)) comunes++;
+  return comunes / Math.min(A.size, B.size);
+}
 
 /** [expresión, qué delata]: giros típicos de texto generado. */
 export const MARCAS_IA = [
@@ -110,6 +138,16 @@ export function selloHumanoProblems(post, stem, cola = colaOrdenada()) {
     const mismo = delDia.filter((x) => norm(cierreDePieza(x.post)) === c);
     if (mismo.length) e.push(`sello humano: mismo cierre que ${mismo.map((x) => x.stem).join(', ')} ("${cierreDePieza(post).slice(0, 40)}"); cerrá distinto`);
     else if (/cual elegis/.test(c) && delDia.some((x) => /cual elegis/.test(norm(cierreDePieza(x.post))))) e.push('sello humano: "¿cuál elegís?" ya cierra otra pieza ese día; usá otra pregunta o ninguna');
+  }
+
+  if (rigeDesde(post, LOCUCION_DESDE)) {
+    const propia = locucionDe(post);
+    const desde = sumarDias(post.date, -LOCUCION_DIAS);
+    for (const x of otras) {
+      if ((x.post.date ?? '') < desde || clave(x.post) >= clave(post)) continue;
+      const p = parecidoLocucion(propia, locucionDe(x.post));
+      if (p >= LOCUCION_PARECIDO) e.push(`sello humano: la locución repite la de ${x.stem} (${Math.round(p * 100)} % de sus frases); en ${LOCUCION_DIAS} días no se reutiliza un guion de voz: escribila de nuevo`);
+    }
   }
   return [...new Set(e)];
 }

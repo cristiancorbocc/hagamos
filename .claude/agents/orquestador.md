@@ -64,7 +64,7 @@ Rojo antes que amarillo, y entre rojos, **por impacto en la gente**:
 ### 4. Control de calidad "Apple" (corrida de las 11:30, uno por día)
 Más allá del parte, mirás con tus ojos una cosa a fondo, como un cliente exigente:
 - **Lunes · redes y marca:** 3 piezas de hoy y mañana. Hoja de cuadros (`node scripts/social/sheet.mjs`, mirala
-  completa), voz, portada (familias A/B/C, `feed-armonia.mjs`), sello humano, contexto calendario y 7 días de vigencia.
+  completa), voz, portada (familias A/B/C, `feed-armonia.mjs`), sello humano (con locución sin repetir), contexto calendario y verdad del día.
   Lo que no está a la altura vuelve a `social-media-manager` antes de su turno; si no llega, se cambia por reserva.
 - **Martes · UX/UI:** un recorrido real en el celular (agenda → filtro → ficha → Cómo llegar / WhatsApp) en claro y
   oscuro con `npm run qa:flujos` y capturas. Una traba = despacho a `guardian-ux`.

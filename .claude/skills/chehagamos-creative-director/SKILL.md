@@ -71,9 +71,10 @@ Arranque (06/12): ALWAYS_ON `duelo`, `mapa-barrio`, `micro-itinerario`; TESTING 
   archiva y quedan menos, `evolve-formats.mjs` deja el pedido de I+D.
 - **Sello humano (dueño, 08/12/2026)**: que no se note la plantilla ni la IA. Ganchos y cierres distintos en cada pieza
   del día, muletillas una vez por día, sin giros de texto generado (`scripts/social/sello-humano.mjs`).
-- **Vigencia de 7 días (dueño, 08/12/2026)**: cada pieza le sirve a quien la vea una semana después
-  (`vigencia7.mjs`): momento genérico, nunca "hoy/mañana/este finde" ni fechas que vencen; eventos solo con funciones
-  7 días después.
+- **Verdad del día (dueño, 09/12/2026; reemplaza la vigencia de 7 días del 08/12)**: la pieza puede decir "hoy" o
+  "este finde" si es verdad el día que sale: sin fechas pasadas ni eventos sin funciones ese día (`vigencia7.mjs`).
+  Las reservas siguen atemporales. **Locución nueva siempre**: la voz no repite la mitad de sus frases con otra pieza
+  de los 45 días anteriores (`sello-humano.mjs`, regla 6).
 - Reglas propias que siguen valiendo: micro-itinerario (3 paradas, HH:MM creciente, mismo barrio, gasto en nivel),
   anti-plan (al menos un `evitar`), duelo (`duelo.pregunta`), clima (desde el 10/12 el clima como condición:
   `"clima": { "tipo" }`, "si pasa los 30 °C"; sin el dato de hoy), carrusel en placas.

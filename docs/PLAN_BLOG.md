@@ -91,7 +91,8 @@ Turistas: qué hacer en Buenos Aires en 1 día · en 3 días · en un fin de sem
 cómo moverse entre barrios (sin datos que cambian) · Buenos Aires con chicos si estás de visita.
 
 Fútbol: ~~visitar River Plate (ES y EN)~~ · Núñez y Saavedra (River primero) · fútbol en Buenos Aires para turistas.
-Regla (dueño, 08/12/2026): River va en el doble de guías que Boca Juniors (`src/blog/river.test.ts`); si una guía
+Regla (dueño, 09/12/2026, reemplaza la cuota del 08/12): River y el Monumental se muestran como plan donde hay fútbol,
+sin cuota ni test. Antes decía: River va en el doble de guías que Boca Juniors (`src/blog/river.test.ts`); si una guía
 nueva nombra la Bombonera, que nombre también el Monumental y sumá River en otra.
 
 Momento: este finde (se reescribe cada semana con la agenda) · ~~verano en la ciudad~~ · ~~Navidad y Año Nuevo~~ · vacaciones de invierno ·
