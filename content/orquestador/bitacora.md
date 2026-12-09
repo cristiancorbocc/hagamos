@@ -3,6 +3,20 @@
 Lo más nuevo arriba. Cada entrada: estado general, qué se despachó a quién, qué se verificó (con el número), la
 mejora del día y lo que queda a verificar. Rol: `.claude/agents/orquestador.md`.
 
+## Orquestador (08/12/2026 23:30) · corrida de cierre
+
+**Estado: 🟡** (el rojo del parte es de turnos ya vencidos; no hay nada por salir en riesgo).
+
+- **Turnos de hoy:** los 8 salieron. Tarde: 08:00 (6 min) y 15:30 (88 min). Sin Threads: 10:30 y 15:30 (los otros 6
+  turnos sí tienen Threads). Es historia: no se republica fuera de su ventana.
+- **Cola de mañana:** `cobertura.mjs --horas 24` → "Cola completa para las próximas 24 h"; el parte la marca 🟢.
+- **Agenda de mañana:** robot y curadores al día; 241 planes vigentes (🟡 por debajo del mínimo en Fiesta, Feria,
+  Gastronomía y stand-up; el curador lo retoma).
+- **Aviso:** en feriados hubo solo 1 reserva válida (`content/social/reserva/`); faltan reservas al aire libre o con
+  "abreFeriado".
+- **A verificar mañana (11:30):** por qué 10:30 y 15:30 no llevaron Threads (¿regla de 4 h o falla de publicación?) y
+  el retraso de 88 min del turno de las 15:30; sumar reservas de feriado.
+
 ## Orquestador (08/12/2026 17:15) · primera corrida (a pedido del dueño)
 
 **Estado al empezar: 🔴** (4 en rojo). Resuelto en esta corrida:

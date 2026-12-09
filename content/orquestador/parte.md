@@ -1,4 +1,4 @@
-# Parte del orquestador · 2026-12-08 17:11 (Buenos Aires)
+# Parte del orquestador · 2026-12-08 23:36 (Buenos Aires)
 
 > Lo escribe `node scripts/orquestador.mjs`. Lo lee el orquestador (`.claude/agents/orquestador.md`), que despacha a
 > cada responsable, verifica y le deja al dueño solo lo que necesita una charla o una decisión.
@@ -7,10 +7,11 @@
 
 ## Redes (relojito)
 
-- 🔴 Turnos de hoy ya vencidos: 4.
+- 🔴 Turnos de hoy ya vencidos: 8.
   - 08:00 (`publicado/2026-12-08-3.json`): salió 6 min tarde
   - 10:30 (`publicado/2026-12-08-5.json`): falta en threads
-  - 15:30 (`publicado/2026-12-08-6.json`): no salió en ninguna red
+  - 15:30 (`publicado/2026-12-08-6.json`): falta en threads
+  - 15:30 (`publicado/2026-12-08-6.json`): salió 88 min tarde
 - 🟢 Cola de las próximas 24 h: todos los turnos tienen pieza y validan.
 
 ## Robots y agentes
@@ -32,8 +33,9 @@
 
 ## Sitio en producción
 
-- 🟢 www.chehagamos.com responde (6 páginas clave, la más lenta 376 ms)
+- 🟢 www.chehagamos.com responde (6 páginas clave, la más lenta 726 ms)
 - 🟡 Recorrido del robot guardián: 1 fuentes caídas
+- 🟡 Cobertura de la agenda: 241 planes vigentes · por debajo del mínimo: total 241/300, Fiesta 9/15, Feria 1/10, Gastronomía 3/10, stand-up 2/10 · la última corrida del curador no barrió las boleterías (Fever, Ticketek, AllAccess…)
 
 ## Números (medición)
 
