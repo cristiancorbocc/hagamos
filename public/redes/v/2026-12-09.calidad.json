@@ -4,7 +4,7 @@
   "zonas": "2026-12-08-mapa-real",
   "width": 1080,
   "height": 1920,
-  "bitrate": 3970801,
+  "bitrate": 3962274,
   "seconds": 20.4,
   "music": "afro-groove-reels-100",
   "voz": "es-AR-ElenaNeural",
@@ -16,7 +16,7 @@
   "portada": 0.2,
   "remotion": {
     "plantilla": "versus",
-    "mapa": false,
+    "mapa": true,
     "look": {
       "paleta": "sol",
       "titulo": "sticker",
@@ -28,7 +28,7 @@
     ],
     "bpm": 99.55
   },
-  "at": "2026-12-09T01:01:37.596Z",
+  "at": "2026-12-09T01:19:23.977Z",
   "ok": true,
   "problems": []
 }
