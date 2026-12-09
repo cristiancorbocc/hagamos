@@ -77,3 +77,4 @@ Formato: `- AAAA-MM-DD · agente · aprendizaje (dato que lo respalda) → qué 
   remodelación): de 7 candidatas del Monumental sirvieron 4. Mirarlas siempre.
 - `npm run check` con el navegador abierto en Google Maps hizo que vitest no arrancara a tiempo (timeouts e
   intermitentes como hoy.test): correrlo sin otra carga.
+- 08/12/2026 — curador-agenda: Fever lista toda su cartelera porteña en feverup.com/es/buenos-aires y /candlelight y cada /m/<id> da sala, dirección y horarios sin JavaScript; Ticketek, Plateanet y Movistar Arena necesitan Firecrawl (sin clave no se leen); las fichas de AllAccess casi nunca traen hora de inicio. Detalle en content/agenda/bitacora.md.
