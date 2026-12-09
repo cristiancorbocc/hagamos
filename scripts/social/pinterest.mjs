@@ -529,7 +529,8 @@ export function tocaAhora(historial, nowMs, n = porDia()) {
 
 // ---------- API ----------
 export async function pinToken(env = process.env) {
-  const res = await fetch('https://api.pinterest.com/v5/oauth/token', {
+  // Con acceso de prueba el token es del entorno de prueba: se renueva ahí (si no, la API responde 401).
+  const res = await fetch(`${pinBase(env)}/oauth/token`, {
     method: 'POST',
     headers: { Authorization: `Basic ${Buffer.from(`${env.PINTEREST_APP_ID}:${env.PINTEREST_APP_SECRET}`).toString('base64')}`, 'Content-Type': 'application/x-www-form-urlencoded' },
     body: new URLSearchParams({ grant_type: 'refresh_token', refresh_token: env.PINTEREST_REFRESH_TOKEN }),
