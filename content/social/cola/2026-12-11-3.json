@@ -1,0 +1,158 @@
+{
+  "date": "2026-12-11",
+  "publishAt": "08:00",
+  "pillar": "Plan para hoy",
+  "estilo": "foto",
+  "link": "https://www.chehagamos.com/lugares/el-globo",
+  "barrio": "Monserrat",
+  "formatoEditorial": "mapa-barrio",
+  "motor": {
+    "modo": "explotacion"
+  },
+  "sources": [
+    "src/places/places.ts#manzana-de-las-luces",
+    "src/places/details.ts#manzana-de-las-luces",
+    "src/places/details.ts#bar-el-colonial",
+    "src/places/details.ts#el-imparcial",
+    "src/places/details.ts#el-globo",
+    "src/places/details.ts#el-querandi"
+  ],
+  "contexto": {
+    "dia_semana": "viernes",
+    "franja": "mañana",
+    "es_feriado": false,
+    "vispera_feriado": false,
+    "finde_largo": false,
+    "finde_xl": false,
+    "dias_libres_restantes": 0,
+    "after_office_ok": true,
+    "clima_caba": null,
+    "mood_calendario": "viernes",
+    "angulo": "Viernes hábil: after office y arranque del finde.",
+    "serie": "radar-de-barrio"
+  },
+  "portada": {
+    "familia": "A",
+    "variante": "foto-velo"
+  },
+  "experimento": {
+    "hipotesis": "Un mapa de Monserrat con cinco paradas históricas (una visita y cuatro mesas de tradición) se guarda más que una lista de lugares sueltos, con un gancho que afirma el momento.",
+    "cambio": "Mapa de Monserrat con portada de pérdida y gancho que afirma un viernes, a las 08:00"
+  },
+  "slides": [
+    {
+      "kind": "cover",
+      "title": "Un viernes en Monserrat: no te pierdas esto",
+      "subtitle": "5 paradas con historia, más allá de la plaza",
+      "photo": "/lugares/el-globo.webp",
+      "credit": "Foto: Roberto Fiadone / Wikimedia Commons (CC BY-SA 4.0)"
+    },
+    {
+      "kind": "item",
+      "title": "Manzana de las Luces",
+      "lines": [
+        "Edificios coloniales en pleno Monserrat.",
+        "Incluye la Iglesia de San Ignacio, la más antigua de la ciudad."
+      ],
+      "grafico": true,
+      "lugar": "manzana-de-las-luces",
+      "barrio": "Monserrat",
+      "evitar": "Contar con los túneles: figuran cerrados"
+    },
+    {
+      "kind": "item",
+      "title": "Bar El Colonial",
+      "lines": [
+        "Bar Notable con ladrillos de época colonial.",
+        "Salió en la película Nueve reinas."
+      ],
+      "grafico": true,
+      "lugar": "bar-el-colonial",
+      "barrio": "Monserrat"
+    },
+    {
+      "kind": "item",
+      "title": "El Imparcial",
+      "lines": [
+        "Bodegón de tradición española.",
+        "Una carta enorme, de guisos a pescados."
+      ],
+      "grafico": true,
+      "lugar": "el-imparcial",
+      "barrio": "Monserrat"
+    },
+    {
+      "kind": "item",
+      "title": "El Globo",
+      "lines": [
+        "Su nombre se lo puso Jorge Newbery en 1908.",
+        "El plato insignia es el puchero de tres carnes."
+      ],
+      "grafico": true,
+      "lugar": "el-globo",
+      "barrio": "Monserrat"
+    },
+    {
+      "kind": "item",
+      "title": "El Querandí",
+      "lines": [
+        "Abrió en 1920, en Perú y Moreno.",
+        "De noche tiene cena show de tango."
+      ],
+      "grafico": true,
+      "lugar": "el-querandi",
+      "barrio": "Monserrat",
+      "evitar": "Ir sin reservar la cena show"
+    },
+    {
+      "kind": "closing",
+      "title": "Guardalo y andá",
+      "subtitle": "Más lugares en chehagamos.com"
+    }
+  ],
+  "instagram": {
+    "format": "reel",
+    "caption": "Un viernes en Monserrat: cinco paradas con historia, más allá de la plaza.\n\nManzana de las Luces: edificios coloniales con la Iglesia de San Ignacio, la más antigua de la ciudad\nBar El Colonial: Bar Notable con ladrillos de época colonial, el de Nueve reinas\nEl Imparcial: bodegón de tradición española con una carta enorme\nEl Globo: restaurante donde el puchero de tres carnes es el plato insignia\nEl Querandí: bar notable de 1920 con cena show de tango\n\nLos túneles de la Manzana de las Luces figuran cerrados por restauración y la cena show conviene reservarla. Confirmá días y horarios en la fuente. Guardalo antes de ir.\n\nMás en chehagamos.com (link en la bio).\n\n#buenosaires #monserrat #quehacerenbuenosaires",
+    "alt": [
+      "Portada: un viernes en Monserrat, cinco paradas con historia. Foto del restaurante El Globo.",
+      "Manzana de las Luces, conjunto colonial de Monserrat.",
+      "Bar El Colonial, Bar Notable de Monserrat.",
+      "El Imparcial, bodegón de tradición española.",
+      "El Globo, restaurante de Monserrat.",
+      "El Querandí, bar notable con cena show de tango.",
+      "Cierre: guardalo y andá. Más lugares en chehagamos.com."
+    ]
+  },
+  "tiktok": {
+    "format": "photo",
+    "title": "Un viernes en Monserrat: 5 paradas con historia",
+    "caption": "Monserrat en 5 paradas: Manzana de las Luces, El Colonial, El Imparcial, El Globo y El Querandí.\nGuardalo. Más en chehagamos.com #buenosaires #monserrat #quehacerenbuenosaires"
+  },
+  "youtube": {
+    "title": "5 paradas con historia en Monserrat, Buenos Aires #Shorts",
+    "description": "Cinco paradas de Monserrat: la Manzana de las Luces, Bar El Colonial, El Imparcial, El Globo y El Querandí. Más: https://www.chehagamos.com/lugares/manzana-de-las-luces\n\n#buenosaires #monserrat"
+  },
+  "facebook": {
+    "text": "Un viernes en Monserrat: la Manzana de las Luces, Bar El Colonial, El Imparcial, El Globo y El Querandí. Los túneles de la Manzana figuran cerrados y la cena show conviene reservarla; confirmá días y horarios en la fuente. Guardalo antes de ir. Más: https://www.chehagamos.com/lugares/manzana-de-las-luces"
+  },
+  "voz": {
+    "quien": "elena",
+    "cierre": "innovar",
+    "perfil": "entusiasta",
+    "bloques": [
+      "¿Solo la plaza? Monserrat tiene cinco paradas más para este viernes.",
+      "La *Manzana de las Luces*: la iglesia más antigua de la ciudad.",
+      "*El Colonial*, el bar de Nueve reinas.",
+      "*El Imparcial*: bodegón español de los de antes.",
+      "En *El Globo*, puchero de tres carnes.",
+      "Y *El Querandí*, con tango de noche."
+    ]
+  },
+  "hilo": {
+    "serie": "radar-de-barrio",
+    "nombre": "Radar de Barrio",
+    "posicion": 1,
+    "total": 2,
+    "rol": "abre"
+  }
+}

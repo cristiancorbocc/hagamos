@@ -1,0 +1,21 @@
+{
+  "fotos": [
+    {
+      "photo": "/lugares/el-globo.webp",
+      "source": "3648×2631",
+      "upscale": 0.51,
+      "mode": "sangre"
+    }
+  ],
+  "maxUpscale": 1.15,
+  "guion": "f272b3c481535a84",
+  "at": "2026-12-09T17:14:43.183Z",
+  "zonas": "2026-12-08-mapa-real",
+  "zonaSegura": [],
+  "sinMapa": [
+    "manzana-de-las-luces",
+    "bar-el-colonial",
+    "el-imparcial",
+    "el-globo"
+  ]
+}

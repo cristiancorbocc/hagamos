@@ -533,6 +533,34 @@
    "serie": "radar-de-barrio",
    "estado": "planificada",
    "at": "2026-12-09T09:27:56.723Z"
+  },
+  {
+   "stem": "2026-12-11-3",
+   "date": "2026-12-11",
+   "publishAt": "08:00",
+   "familia": "A",
+   "variante": "foto-velo",
+   "dominante": "foto",
+   "densidad": "baja",
+   "encuadre": "foto-plena",
+   "barrio": "Monserrat",
+   "serie": "radar-de-barrio",
+   "estado": "planificada",
+   "at": "2026-12-09T17:14:43.741Z"
+  },
+  {
+   "stem": "2026-12-11",
+   "date": "2026-12-11",
+   "publishAt": "12:30",
+   "familia": "B",
+   "variante": "tipo-naranja",
+   "dominante": "naranja",
+   "densidad": "alta",
+   "encuadre": "tipografico",
+   "barrio": "San Nicolás",
+   "serie": "radar-de-barrio",
+   "estado": "planificada",
+   "at": "2026-12-09T17:11:49.023Z"
   }
  ]
 }

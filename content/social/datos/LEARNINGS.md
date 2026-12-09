@@ -7,24 +7,24 @@
 - Índice promedio de la cuenta: **0.4** (vara del lunes: un formato en prueba se gradúa si la supera en un 15 %).
 
 ## Reglas para el próximo guion
-- Formato: más **render: placas** (índice 0.7, n=6); menos **render: paseo** (índice 0, n=1).
-- Tipo de gancho: más **afirmación** (índice 1, n=4); menos **pov** (índice 0, n=1).
-- Duración: más **15 a 25 s** (índice 0.7, n=6); menos **menos de 15 s** (índice 0, n=1).
-- Horario: más **22:00** (índice 4, n=1); menos **12:30** (índice 0, n=1).
+- Formato: más **render: placas** (índice 0.6, n=7); menos **render: paseo** (índice 0, n=2).
+- Tipo de gancho: más **afirmación** (índice 0.7, n=6); menos **pov** (índice 0, n=1).
+- Duración: más **15 a 25 s** (índice 0.6, n=7); menos **menos de 15 s** (índice 0, n=1).
+- Horario: más **22:00** (índice 4, n=1); menos **08:00** (índice 0, n=1).
 
 ## Las 5 de mayor impacto
 | Pieza | Formato | Gancho | Índice | Guard. | Comp. | Coment. | Vistas |
 |---|---|---|---|---|---|---|---|
-| 2026-12-06-4 | render: placas | Salí sin ir a un bar: 4 planes para la semana | 4 | 0 | 1 | 0 | 865 |
-| 2026-12-05-7 | render: placas | Sábado a la noche en grupo: stand-up o recital | 0 | 0 | 0 | 0 | 296 |
-| 2026-12-05-8 | render: remotion-lista | 5/12: las 5 pizzerías más buscadas en Google en  | 0 | 0 | 0 | 0 | 111 |
-| 2026-12-06-2 | render: placas | Domingo en el sur: 5 planes de barrio | 0 | 0 | 0 | 0 | 292 |
-| 2026-12-06-3 | render: remotion-lista | 5 cafés de especialidad para el domingo | 0 | 0 | 0 | 0 | 86 |
+| 2026-12-06-4 | render: placas | Salí sin ir a un bar: 4 planes para la semana | 4 | 0 | 1 | 0 | 439 |
+| 2026-12-06-2 | render: placas | Domingo en el sur: 5 planes de barrio | 0 | 0 | 0 | 0 | 209 |
+| 2026-12-06-5 | render: placas | Domingo de museos: 3 casas que no son las de sie | 0 | 0 | 0 | 0 | 229 |
+| 2026-12-06-6 | render: placas | 6/12: 6 planes gratis para hoy | 0 | 0 | 0 | 0 | 224 |
+| 2026-12-06-7 | render: pov | POV: el próximo finde te escapás de la Ciudad si | 0 | 0 | 0 | 0 | 278 |
 
 ## Las 3 de menor impacto (no repetir el enfoque)
-- 2026-12-06-3 · render: remotion-lista · "5 cafés de especialidad para el domingo" · índice 0, 86 vistas
+- 2026-12-06 · render: paseo · "Domingo por el oeste: 3 planes" · índice 0, 105 vistas
 - 2026-12-06-9 · render: placas · "¿Domingo a la noche y te quedan dos días libres?" · índice 0, 109 vistas
-- 2026-12-05-8 · render: remotion-lista · "5/12: las 5 pizzerías más buscadas en Google en 2026" · índice 0, 111 vistas
+- 2026-12-07-3 · render: placas · "Lunes largo con chicos: 3 planes" · índice 0, 172 vistas
 
 ## Motor de formatos (content/social/formatos_activos.json)
 - duelo · ALWAYS_ON · pruebas 0 · score 3
@@ -57,21 +57,19 @@
 ## Formato
 | Valor | n | Índice medio | Índice c/1.000 vistas |
 |---|---|---|---|
-| render: placas | 6 | 0.7 | 0.8 |
-| render: remotion-lista | 2 | 0 | 0 |
+| render: placas | 7 | 0.6 | 1.3 |
 | render: pov | 1 | 0 | 0 |
-| render: paseo | 1 | 0 | 0 |
+| render: paseo | 2 | 0 | 0 |
 
 ## Tipo de gancho
 | Valor | n | Índice medio | Índice c/1.000 vistas |
 |---|---|---|---|
-| afirmación | 4 | 1 | 1.2 |
-| número / lista | 3 | 0 | 0 |
+| afirmación | 6 | 0.7 | 1.5 |
 | brecha de curiosidad | 2 | 0 | 0 |
+| número / lista | 1 | 0 | 0 |
 | pov | 1 | 0 | 0 |
 
 ## Barrio
 | Valor | n | Índice medio | Índice c/1.000 vistas |
 |---|---|---|---|
-| (sin barrio) | 8 | 0.5 | 0.6 |
-| San Nicolás | 2 | 0 | 0 |
+| (sin barrio) | 10 | 0.4 | 0.9 |

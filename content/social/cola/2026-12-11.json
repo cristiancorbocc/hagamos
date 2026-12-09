@@ -1,0 +1,151 @@
+{
+  "date": "2026-12-11",
+  "publishAt": "12:30",
+  "pillar": "Plan para hoy",
+  "estilo": "foto",
+  "link": "https://www.chehagamos.com/lugares/los-galgos",
+  "barrio": "San Nicolás",
+  "formatoEditorial": "duelo",
+  "motor": {
+    "modo": "explotacion"
+  },
+  "sources": [
+    "src/places/places.ts#los-galgos",
+    "src/places/details.ts#los-galgos",
+    "src/places/places.ts#bar-de-cao",
+    "src/places/details.ts#bar-de-cao"
+  ],
+  "contexto": {
+    "dia_semana": "viernes",
+    "franja": "tarde",
+    "es_feriado": false,
+    "vispera_feriado": false,
+    "finde_largo": false,
+    "finde_xl": false,
+    "dias_libres_restantes": 0,
+    "after_office_ok": true,
+    "clima_caba": null,
+    "mood_calendario": "viernes",
+    "angulo": "Viernes hábil: after office y arranque del finde.",
+    "serie": "radar-de-barrio"
+  },
+  "portada": {
+    "familia": "B",
+    "variante": "tipo-naranja"
+  },
+  "experimento": {
+    "hipotesis": "Un duelo entre dos bares notables con ocasión distinta (de teatro o de barrio) se comenta más que un duelo entre dos parecidos, al almuerzo de un viernes.",
+    "cambio": "Duelo Los Galgos contra Bar de Cao con gancho de contraste (teatro o barrio), a las 12:30"
+  },
+  "slides": [
+    {
+      "kind": "cover",
+      "title": "¿Café de teatro o de barrio?",
+      "subtitle": "Los Galgos o Bar de Cao",
+      "photo": "/lugares/los-galgos.webp",
+      "credit": "Foto: Roberto Fiadone / Wikimedia Commons (CC BY-SA 4.0)"
+    },
+    {
+      "kind": "closing",
+      "title": "Comentá A o B",
+      "subtitle": "Más bares notables en chehagamos.com"
+    }
+  ],
+  "remotion": {
+    "plantilla": "versus",
+    "formato": "duelo",
+    "look": {
+      "paleta": "naranja",
+      "titulo": "bloque",
+      "transicion": "flash"
+    },
+    "gancho": {
+      "etiqueta": "Dos bares notables",
+      "lineas": [
+        "¿Teatro o",
+        "barrio?"
+      ],
+      "remate": []
+    },
+    "paradas": [
+      {
+        "antes": "A una cuadra de Corrientes:",
+        "nombre": "Los Galgos",
+        "barrio": "San Nicolás",
+        "lugar": "los-galgos",
+        "fotos": [
+          {
+            "id": "los-galgos",
+            "foco": "50% 50%"
+          }
+        ]
+      },
+      {
+        "antes": "Café histórico entre cafés de barrio:",
+        "nombre": "Bar de Cao",
+        "barrio": "San Cristóbal",
+        "lugar": "bar-de-cao",
+        "fotos": [
+          {
+            "id": "bar-de-cao",
+            "foco": "50% 50%"
+          }
+        ]
+      }
+    ],
+    "duelo": {
+      "pregunta": "¿A o B?"
+    },
+    "cierre": {
+      "lineas": [
+        "Comentá",
+        "tu elegido"
+      ],
+      "sitio": "chehagamos.com"
+    }
+  },
+  "instagram": {
+    "format": "reel",
+    "caption": "Dos bares notables de Buenos Aires: uno a una cuadra de Corrientes, otro en un barrio de cafés tradicionales.\n\nA) Los Galgos (San Nicolás): abrió en 1930 en Callao y Lavalle, reabrió en 2015 y es Sitio de Interés Cultural; sirve para un café o comer algo antes del teatro\nB) Bar de Cao (San Cristóbal): empezó como almacén de los hermanos Cao y reabrió en 2005 en un barrio de cafés tradicionales\n\nConfirmá días y horarios en la fuente. Comentá A o B.\n\nMás bares notables en chehagamos.com (link en la bio).\n\n#buenosaires #barnotable #cafe #quehacerenbuenosaires",
+    "alt": [
+      "Bar Los Galgos, en Callao y Lavalle, con el título: ¿Café de teatro o de barrio?",
+      "Cierre: comentá A o B. Más bares notables en chehagamos.com."
+    ]
+  },
+  "tiktok": {
+    "format": "video",
+    "title": "¿Los Galgos o Bar de Cao? Dos bares notables",
+    "caption": "¿A (Los Galgos) o B (Bar de Cao)? Uno de teatro, otro de barrio. Comentá una letra. Más en chehagamos.com #buenosaires #barnotable #cafe"
+  },
+  "youtube": {
+    "title": "Los Galgos o Bar de Cao: 2 bares notables #Shorts",
+    "description": "Dos bares notables: Los Galgos, a una cuadra de Corrientes, y el Bar de Cao, en San Cristóbal. Más: https://www.chehagamos.com/lugares/los-galgos\n\n#buenosaires #barnotable"
+  },
+  "facebook": {
+    "text": "¿Los Galgos o Bar de Cao?\n\nA) Los Galgos (San Nicolás): abrió en 1930 y reabrió en 2015, a una cuadra de Corrientes\nB) Bar de Cao (San Cristóbal): empezó como almacén de los hermanos Cao y reabrió en 2005\n\nComentá A o B. Más: https://www.chehagamos.com/lugares/los-galgos"
+  },
+  "voz": {
+    "quien": "elena",
+    "duo": true,
+    "cierre": "no-sea-lo-mismo",
+    "perfil": "aprobada",
+    "bloques": [
+      "¿Teatro o barrio? Dos bares notables para elegir.",
+      "*Los Galgos*: a una cuadra de Corrientes, abierto desde 1930. Un café antes de la función.",
+      "*Bar de Cao*: empezó como almacén. Hoy es un café histórico de San Cristóbal.",
+      "¿Cuál elegís? Dejá tu letra."
+    ]
+  },
+  "hilo": {
+    "serie": "radar-de-barrio",
+    "nombre": "Radar de Barrio",
+    "posicion": 2,
+    "total": 2,
+    "rol": "cierra",
+    "ancla": {
+      "stem": "2026-12-11-3",
+      "publishAt": "08:00",
+      "barrio": "Monserrat"
+    }
+  }
+}

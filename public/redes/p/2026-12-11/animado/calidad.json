@@ -1,0 +1,15 @@
+{
+  "fotos": [
+    {
+      "photo": "/lugares/los-galgos.webp",
+      "source": "3562×2004",
+      "upscale": 0.96,
+      "mode": "sangre"
+    }
+  ],
+  "maxUpscale": 1.15,
+  "guion": "d47f81b04b43b882",
+  "at": "2026-12-09T17:11:50.617Z",
+  "zonas": "2026-12-08-mapa-real",
+  "zonaSegura": []
+}
