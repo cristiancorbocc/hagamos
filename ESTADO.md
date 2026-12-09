@@ -89,7 +89,7 @@ Horas de Buenos Aires (UTC−3).
 - Pinterest (09/12): conectado (secretos + `PINTEREST_SANDBOX=true` cargados por el dueño) y con **estrategia propia**
   (`docs/PINTEREST_ESTRATEGIA.md`): 5 pines por día que no copian a las otras redes (del día adaptado, lista, lugar,
   guía de temporada, escapada), temporadas en `content/social/pinterest-temporadas.json`; perfil en el pie del sitio.
-  👤 Falta: pedir el **acceso estándar** con un video corto (hasta entonces los pines solo los ve la cuenta).
+  👤 Falta: pedir el **acceso estándar** grabando `pinterest-auth.mjs --demo` (09/12; hasta entonces los pines solo los ve la cuenta).
 - 👤 Dueño (comentarios): permisos para responder: `pages_manage_engagement` en Facebook, re-correr
   `youtube-auth.mjs` (el token actual no lee comentarios) y `threads_read_replies` + `threads_manage_replies` en Threads
   (`docs/REDES_CONEXION.md` § Permisos). TikTok y Pinterest no tienen API para responder.

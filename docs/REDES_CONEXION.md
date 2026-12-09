@@ -149,9 +149,12 @@ palabras que la gente busca, texto alternativo y un tablero por tema (los crea s
 5. **GitHub → Settings → Secrets and variables → Actions:** `PINTEREST_APP_ID`, `PINTEREST_APP_SECRET` y
    `PINTEREST_REFRESH_TOKEN`. En **Variables**: `PINTEREST_SANDBOX` = `true` (la App arranca en acceso de prueba).
 6. **Acceso estándar (gratis):** con la App en prueba, los pines solo los ve la cuenta. En la App → **Upgrade access →
-   Standard**: Pinterest pide un video corto que muestre la conexión y un pin creado. Lo grabás mientras corrés el
-   paso 4 y `node scripts/social/pinterest.mjs dry-run` (o lo armamos juntos). Cuando lo aprueben (suele tardar unos
-   días), borrá la variable `PINTEREST_SANDBOX` y los pines pasan a ser públicos.
+   Standard**: Pinterest pide un video que muestre el pedido de conexión, la pantalla de permiso de Pinterest y una
+   acción en vivo con la API (si no, lo rechaza). Se graba de una sola toma con
+   `node scripts/social/pinterest-auth.mjs --demo`: el secreto se escribe oculto, se autoriza en el navegador y el
+   robot publica un pin y lo vuelve a leer de la API. Al final deja un refresh token nuevo copiado: actualizá
+   `PINTEREST_REFRESH_TOKEN` en GitHub. Cuando aprueben (entre 1 y 4 semanas, según otros desarrolladores), borrá la
+   variable `PINTEREST_SANDBOX` y los pines pasan a ser públicos.
 
 Prueba sin publicar: `node scripts/social/pinterest.mjs dry-run --n 4` (deja los JPG y los textos en una carpeta
 temporal). Opcional: `PINTEREST_POR_DIA` (1 a 10). Pinterest no tiene API para responder comentarios.
