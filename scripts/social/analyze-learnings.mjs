@@ -11,7 +11,7 @@
 //   node scripts/social/analyze-learnings.mjs [--hoy AAAA-MM-DD]
 import { existsSync, readdirSync, readFileSync, writeFileSync } from 'node:fs';
 import { REGISTRO, guardarRegistro, leerRegistro } from './formatos-editoriales.mjs';
-import { REGISTRO_VOZ, actualizarRegistroVoz, guardarRegistroVoz, leerRegistroVoz } from './voz-evolutiva.mjs';
+import { MIN_PIEZAS_CON_DATOS, REGISTRO_VOZ, actualizarRegistroVoz, conDatosReales, guardarRegistroVoz, leerRegistroVoz } from './voz-evolutiva.mjs';
 import { matchTikTok } from './tablero.mjs';
 import { matchByTime } from './postmortem.mjs';
 
@@ -125,11 +125,13 @@ export function promedioGlobal(obs) {
   return obs.length ? Math.round((obs.reduce((a, o) => a + o.indice, 0) / obs.length) * 100) / 100 : 0;
 }
 
-/** Pruebas medidas y score de cada formato del registro vivo (no cambia estados: eso es de evolve-formats.mjs). */
+/** Pruebas medidas, piezas con datos reales y score de cada formato del registro vivo (no cambia estados: eso es de
+ * evolve-formats.mjs, que no decide nada hasta MIN_PIEZAS_CON_DATOS piezas con datos reales; auditoría LOOP-01). */
 export function actualizarRegistro(reg, obs, hoy) {
   for (const f of reg.formatos) {
     const xs = obs.filter((o) => o.dims.formato === f.id);
     f.pruebas_realizadas = xs.length;
+    f.piezas_con_datos = xs.filter(conDatosReales).length;
     if (xs.length) {
       f.score_promedio = Math.round((xs.reduce((a, o) => a + o.indice, 0) / xs.length) * 100) / 100;
       f.score_origen = `medido: ${xs.length} publicaciones con 48 h o más`;
@@ -153,8 +155,8 @@ export function learningsMd(obs, hoy = new Date().toISOString().slice(0, 10), re
   const motor = () => {
     const vivos = reg.formatos.filter((f) => f.estado !== 'ARCHIVED');
     const fuera = reg.formatos.filter((f) => f.estado === 'ARCHIVED');
-    const M = ['', '## Motor de formatos (content/social/formatos_activos.json)'];
-    for (const f of vivos) M.push(`- ${f.id} · ${f.estado} · pruebas ${f.pruebas_realizadas} · score ${f.score_promedio ?? 'sin dato'}`);
+    const M = ['', `## Motor de formatos (content/social/formatos_activos.json; decide con ${MIN_PIEZAS_CON_DATOS} piezas con datos reales, antes solo informa)`];
+    for (const f of vivos) M.push(`- ${f.id} · ${f.estado} · pruebas ${f.pruebas_realizadas} · con datos reales ${f.piezas_con_datos ?? 0} · score ${f.score_promedio ?? 'sin dato'}`);
     if (fuera.length) {
       M.push('', '## Hipótesis descartadas (no repetir)');
       for (const f of fuera.slice(-6)) M.push(`- ${f.id}: ${f.motivo_archivo ?? 'archivado'}`);
@@ -174,9 +176,10 @@ export function learningsMd(obs, hoy = new Date().toISOString().slice(0, 10), re
     return `${L.join('\n')}\n`;
   }
   const conRet = obs.filter((o) => o.retencion != null).length;
+  const conDatos = obs.filter(conDatosReales).length;
   const chica = obs.length < 20;
-  L.push(`- Muestra: ${obs.length} publicaciones; ${conRet} con dato de retención${conRet ? '' : ' (las redes todavía no lo dan por API: cuenta 0)'}.${chica ? ' **Muestra chica: tomalo como pista, no como ley.**' : ''}`);
-  L.push(`- Índice promedio de la cuenta: **${promedioGlobal(obs)}** (vara del lunes: un formato en prueba se gradúa si la supera en un 15 %).`);
+  L.push(`- Muestra: ${obs.length} publicaciones; ${conRet} con dato de retención${conRet ? '' : ' (las redes todavía no lo dan por API: cuenta 0)'}; ${conDatos} con datos reales (retención o alguna interacción).${chica ? ' **Muestra chica: tomalo como pista, no como ley.**' : ''}`);
+  L.push(`- Índice promedio de la cuenta: **${promedioGlobal(obs)}** (vara del lunes: un formato en prueba con ${MIN_PIEZAS_CON_DATOS} piezas con datos reales se gradúa si la supera en un 15 %).`);
   L.push('');
   L.push('## Reglas para el próximo guion');
   const reglas = [];

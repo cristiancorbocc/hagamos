@@ -8,7 +8,7 @@ import { matchRoute } from '../router';
 // @ts-expect-error módulo JS de scripts sin tipos
 import { queueStems, validatePost, validateReply } from '../../scripts/social/validate.mjs';
 // @ts-expect-error módulo JS de scripts sin tipos
-import { YT_DAILY, YT_POR_CORRIDA, esCuotaYoutube, paraYoutubeHoy, pendientesYoutubeHoy, facebookLink, fbText, goesToFacebook, goesToYoutube, igBase, isDue, metaReason, ytLeft, ytMetadata, ytQuotaDay } from '../../scripts/social/publish.mjs';
+import { YT_DAILY, YT_POR_CORRIDA, esCuotaYoutube, facebookLink, fbText, goesToFacebook, goesToYoutube, igBase, isDue, metaReason, ytLeft, ytMetadata, ytQuotaDay } from '../../scripts/social/publish.mjs';
 
 const DIR = 'content/social/cola';
 const files = existsSync(DIR) ? readdirSync(DIR).filter((f) => f.endsWith('.json')) : [];
@@ -303,22 +303,6 @@ describe('YouTube Shorts', () => {
 });
 
 describe('Fila de YouTube', () => {
-  it('YouTube recibe TODAS las piezas del día, en orden de turno, y nunca una de ayer (dueño, 07/12/2026 noche)', () => {
-    const versus = JSON.parse(readFileSync('content/social/ejemplos/versus.json', 'utf8'));
-    const hora: Record<string, string> = { '2026-12-07': '12:30', '2026-12-07-5': '10:30', '2026-12-07-2': '17:30', '2026-12-07-7': '18:30', '2026-12-06-4': '22:00' };
-    const stems = Object.keys(hora);
-    const pubs: Record<string, object> = Object.fromEntries(stems.map((st) => [st, { instagram: { id: st } }]));
-    const base = { stems, readPost: (st: string) => ({ ...versus, date: st.slice(0, 10), publishAt: hora[st] }), readPub: (st: string) => pubs[st], hasVideo: () => true };
-    expect(pendientesYoutubeHoy('2026-12-07', base).map((x: { stem: string }) => x.stem)).toEqual(['2026-12-07-5', '2026-12-07', '2026-12-07-2', '2026-12-07-7']);
-    expect(paraYoutubeHoy('2026-12-07', base)).toEqual({ stem: '2026-12-07-5' });
-    // Ya subida o sin publicar en otra red: no entra.
-    pubs['2026-12-07-5'] = { instagram: { id: 'x' }, youtube: { id: 'y' } };
-    pubs['2026-12-07-2'] = {};
-    expect(pendientesYoutubeHoy('2026-12-07', base).map((x: { stem: string }) => x.stem)).toEqual(['2026-12-07', '2026-12-07-7']);
-    // Si ninguna del día está vigente (regla de 4 h), no sube nada; jamás la de ayer.
-    expect(paraYoutubeHoy('2026-12-07', { ...base, vigente: () => false })).toBeNull();
-    expect(paraYoutubeHoy('2026-12-08', base)).toBeNull();
-  });
   it('el tope diario alcanza para las 8 del día (videos.insert tiene su propio cupo de 100) y se corta solo por cuota', () => {
     expect(YT_DAILY).toBeGreaterThanOrEqual(8);
     expect(YT_POR_CORRIDA).toBeGreaterThanOrEqual(2);

@@ -34,6 +34,9 @@ Horas de Buenos Aires (UTC−3).
 
 ## Cambios recientes (lo último arriba)
 
+- **09/12 — Redes sin duplicados y YouTube en hora** (RED-01, RED-02, LOOP-01; `DECISIONS.md`): cada red queda en main
+  apenas publica (`registro.mjs`); YouTube sale en el mismo bucle y antes de subir mira registro, huella y título en el
+  canal; `evolve-formats` y `voz-evolutiva` en **solo informe** hasta 6 piezas con datos reales.
 - **09/12 — Decisiones del dueño, 2.ª tanda** (`DECISIONS.md`): alarma de robots al mail de chehagamos (se prende
   cuando el mail de avisos de GitHub sea ese); reportes y búsquedas a un repo privado (plantilla lista); ninguna foto
   ilustrativa con personas reconocibles; Moria y Sofovich se quedan; #16–18 con prioridad del orquestador; guías
@@ -51,12 +54,10 @@ Horas de Buenos Aires (UTC−3).
   +20 %/mes en 2027** (`goal.mjs`, mismo filtro de personas, MED-02); juegos ≈31 min; River como plan, sin cuota;
   Veira fuera del juego (JUE-01); firma de ClaudiA como IA; Maps pausado; RED-31 (placas viejas se redibujan) y letra
   de la marca en el robot (`fonts.mjs`). YouTube limpio: duplicados en privado; BaL24Ls9tVY ya no existe.
-- **08/12 noche y 09/12 — Curaduría ampliada** (`docs/PROTOCOLO_CURADURIA.md`): 84 fuentes en 6 verticales, barrido +
-  descubrimiento + triangulación; sin hora de inicio el plan sale con el día. Agenda: 258 vigentes; huecos en ferias,
-  gastronomía, stand-up y fiestas (mínimos del parte: 300, 10, 10, 10, 15).
-- 06–08/12 (detalle en `DECISIONS.md`): orquestador / COO (rutinas 11:30 y 23:30), difusión por mail a las 9, `/en`,
-  River, `/juegos` (Beta), Ideas con subsecciones; redes con plantilla aprobada, mini-mapa real, zona segura única,
-  música propia, Threads, 70/20/10, regla de 4 h y cola con 24 h; fotos reales en el 100 % de las tarjetas.
+- 06–09/12 (`DECISIONS.md`, `docs/PROTOCOLO_CURADURIA.md`): curaduría con 84 fuentes en 6 verticales y triangulación
+  (258 vigentes; huecos en ferias, gastronomía, stand-up y fiestas); orquestador / COO (11:30 y 23:30), difusión por
+  mail, `/en`, River, `/juegos`, Ideas; redes con plantilla aprobada, mini-mapa real, zona segura única, música propia,
+  Threads, 70/20/10, regla de 4 h y cola con 24 h; fotos reales en el 100 % de las tarjetas.
 
 ## Pendiente
 
@@ -83,7 +84,6 @@ Horas de Buenos Aires (UTC−3).
 - 👤 Dueño (comentarios): permisos para responder: `pages_manage_engagement` en Facebook, re-correr
   `youtube-auth.mjs` (el token actual no lee comentarios) y `threads_read_replies` + `threads_manage_replies` en Threads
   (`docs/REDES_CONEXION.md` § Permisos). TikTok y Pinterest no tienen API para responder.
-- 14/12 (lunes): primera lectura de `content/social/reels-prueba.md` (hacen falta 5 reels de cada lado).
 - 👤 Dueño (perfil, una vez): avatar (`public/marca/perfil/avatar.png`) en las 5 redes, bios de
   `docs/IDENTIDAD_PERFILES_REDES.md` §1, 4 destacadas de Instagram y banners de YouTube y Facebook.
 - `content/social/borrados.json`: si el after office del 06/12 dice `noBorrado`, borrarlo a mano (👤 TikTok, desde la app).
@@ -101,7 +101,8 @@ Horas de Buenos Aires (UTC−3).
   les pueden afirmar atributos en redes hasta verificarlas. La foto del Parque Saavedra en Commons es del "Barrio Parque Saavedra": revisar que muestre el parque.
 - Fotos: 31 lugares sin `extra` en `place-photos.json`; solo 48 lugares de porteños con foto real libre; banco visual
   con 63 fotos de Pexels y 14 libres usables al 08/12 (sumar atmosféricas o fotos propias del dueño).
-- Motor evolutivo: un ALWAYS_ON que rinde mal no baja solo; revisar con 3-4 semanas de datos.
+- 👤 Duplicados del 09/12 a las 12:30: pasar a privado el Short `tOOdv31Kdro` en YouTube Studio y borrar el segundo
+  reel de "Sívori o Arte Popular" en Instagram (a mano) y en Facebook (a mano o con su OK, por `borrar-facebook.json`).
 - Ojo con el CI: los cambios en `content/**` (agenda curada) ya no pasan el control completo en GitHub; los curadores corren `npm run check` antes de pushear y Cloudflare frena si el build falla.
 - GA4 limpio desde el 08/12 por la tarde (`docs/AUDITORIA_ANALYTICS.md`: de 541 sesiones en 28 días, 160 eran
   personas); `?equipo=1` marca dispositivos del equipo. Mirar "sesiones con interacción" y `latest.json`.
@@ -114,5 +115,7 @@ Horas de Buenos Aires (UTC−3).
 1. 09/12 en adelante: en GA, `blog_cta` (arriba contra final) y el test (cuántos llegan al resultado) con la medición
    ya limpia; comparar las sesiones desde Argentina contra la semana anterior.
 2. SEO: páginas de Navidad, Año Nuevo y findes de enero listas con días de anticipación (lo que hoy trae Google).
-3. Lunes 14/12: primera corrida de `evolve-formats.mjs` y primera lectura de reels de prueba.
+3. Lunes 14/12: primera corrida de `evolve-formats.mjs` en solo informe (hoy 3 de 26 piezas tienen datos reales: leer
+   lo que propone) y primera lectura de `content/social/reels-prueba.md` (5 reels de cada lado). LOOP-01 de fondo,
+   pendiente: pruebas acumulativas, vistas como percentil por red y los scores 3 y 2 de los fijos como "sin dato".
 4. Seguir sumando 10–15 lugares por día hasta la meta 10x (750).

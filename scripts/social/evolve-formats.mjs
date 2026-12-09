@@ -5,6 +5,8 @@
 // 1. Graduación o descarte: cada formato TESTING con 3 pruebas medidas o más
 //    - score_promedio ≥ promedio de la cuenta × 1,15 → ALWAYS_ON;
 //    - si no → ARCHIVED, con el motivo en el registro y una línea en LEARNINGS.md ("Hipótesis descartadas").
+//    Solo informe (auditoría LOOP-01, 09/12/2026): mientras el formato no tenga 6 piezas con datos reales
+//    (MIN_PIEZAS_CON_DATOS: retención medida o alguna interacción), no cambia de estado; se imprime qué haría.
 // 2. Formatos nuevos: si quedan menos de 2 en TESTING o menos de 10 activos (dueño 08/12), deja el pedido de I+D en content/social/formatos-pedido-id.md.
 //    GitHub Actions no puede buscar en la web: el pedido lo atiende la rutina de redes de Claude (06:00, con WebSearch),
 //    que diseña 1 formato experimental y lo carga con --agregar (este script valida que use una plantilla existente).
@@ -12,7 +14,7 @@
 //   node scripts/social/evolve-formats.mjs [--dry-run] [--hoy AAAA-MM-DD]
 //   node scripts/social/evolve-formats.mjs --agregar formato.json [--dry-run]
 import { existsSync, readFileSync, writeFileSync } from 'node:fs';
-import { evolucionarVoz, guardarRegistroVoz, leerRegistroVoz, REGISTRO_VOZ, registroVozProblems } from './voz-evolutiva.mjs';
+import { MIN_PIEZAS_CON_DATOS, evolucionarVoz, guardarRegistroVoz, leerRegistroVoz, REGISTRO_VOZ, registroVozProblems } from './voz-evolutiva.mjs';
 import { ESTADOS, MIN_FORMATOS_SEMANA, PALANCAS, PLANTILLAS, PRUEBAS_PARA_DECIDIR, REGISTRO, guardarRegistro, leerRegistro } from './formatos-editoriales.mjs';
 import { textoProblems } from './voz-editorial.mjs';
 import { FAMILIAS, familiaDeFormato, quiebres, secuenciaFeed } from './feed-armonia.mjs';
@@ -42,15 +44,25 @@ export function promedioDeLearnings(md) {
   return m ? Number(m[1]) : null;
 }
 
-/** Decide graduaciones y archivos. Devuelve { reg, cambios } sin escribir nada. */
+/**
+ * Decide graduaciones y archivos. Devuelve { reg, cambios, vara, informe } sin escribir nada. `informe`: lo que haría
+ * con los formatos que todavía no tienen MIN_PIEZAS_CON_DATOS piezas con datos reales (siguen en TESTING).
+ */
 export function evolucionar(reg, promedio, hoy) {
   const vara = Math.round(promedio * (1 + MEJORA_PARA_GRADUAR) * 100) / 100;
   const cambios = [];
+  const informe = [];
   for (const f of reg.formatos) {
     if (f.estado !== 'TESTING' || (f.pruebas_realizadas ?? 0) < PRUEBAS_PARA_DECIDIR) continue;
     const score = f.score_promedio ?? 0;
     // Con una cuenta en 0 la vara sería 0: hace falta algún impacto real para graduar.
     const gradua = score >= vara && score > 0;
+    // Solo informe (LOOP-01): con un índice que da 0 por falta de datos, archivar sería descartar a ciegas.
+    const datos = f.piezas_con_datos ?? 0;
+    if (datos < MIN_PIEZAS_CON_DATOS) {
+      informe.push({ id: f.id, a: gradua ? 'ALWAYS_ON' : 'ARCHIVED', motivo: `score ${score} contra una vara de ${vara} en ${f.pruebas_realizadas} pruebas, pero ${datos} de ${MIN_PIEZAS_CON_DATOS} piezas con datos reales: sigue en TESTING` });
+      continue;
+    }
     if (gradua) {
       f.estado = 'ALWAYS_ON';
       const motivo = `score ${score} ≥ ${vara} (promedio ${promedio} + 15 %) en ${f.pruebas_realizadas} pruebas`;
@@ -66,7 +78,7 @@ export function evolucionar(reg, promedio, hoy) {
     }
   }
   reg.actualizado = hoy;
-  return { reg, cambios, vara };
+  return { reg, cambios, vara, informe };
 }
 
 /** Pedido de I+D para la rutina de Claude: qué buscar, qué ganó, qué se descartó y el molde del JSON. */
@@ -201,7 +213,7 @@ if (process.argv[1]?.endsWith('evolve-formats.mjs')) {
   const md = existsSync(LEARNINGS) ? readFileSync(LEARNINGS, 'utf8') : '';
   const promedio = promedioDeLearnings(md);
   if (promedio == null) throw new Error('LEARNINGS.md no tiene "Índice promedio de la cuenta": correr antes node scripts/social/analyze-learnings.mjs');
-  const { cambios, vara } = evolucionar(reg, promedio, hoy);
+  const { cambios, vara, informe } = evolucionar(reg, promedio, hoy);
   const enPrueba = reg.formatos.filter((f) => f.estado === 'TESTING').length;
   // Variedad (dueño, 08/12/2026): siempre 10 formatos activos o más (ALWAYS_ON + TESTING); si el lunes archiva y quedan
   // menos, también se pide uno nuevo.
@@ -209,16 +221,21 @@ if (process.argv[1]?.endsWith('evolve-formats.mjs')) {
   const pedir = enPrueba < MINIMO_EN_PRUEBA || activos < MIN_FORMATOS_SEMANA;
   const problemas = registroProblems(reg);
   console.log(`${dry ? '[dry-run] ' : ''}Evolución de formatos ${hoy}: promedio de la cuenta ${promedio}, vara de graduación ${vara}`);
-  for (const f of reg.formatos) console.log(`- ${f.id.padEnd(18)} ${f.estado.padEnd(9)} pruebas ${f.pruebas_realizadas} · score ${f.score_promedio ?? 'sin dato'}`);
-  console.log(cambios.length ? cambios.map((c) => `→ ${c.id}: ${c.de} → ${c.a} (${c.motivo})`).join('\n') : '→ Sin cambios de estado (ningún formato en prueba llegó a 3 pruebas medidas).');
+  for (const f of reg.formatos) console.log(`- ${f.id.padEnd(18)} ${f.estado.padEnd(9)} pruebas ${f.pruebas_realizadas} · con datos reales ${f.piezas_con_datos ?? 0}/${MIN_PIEZAS_CON_DATOS} · score ${f.score_promedio ?? 'sin dato'}`);
+  if (cambios.length) console.log(cambios.map((c) => `→ ${c.id}: ${c.de} → ${c.a} (${c.motivo})`).join('\n'));
+  if (informe.length) console.log(informe.map((c) => `→ Solo informe (LOOP-01): ${c.id} pasaría a ${c.a} (${c.motivo})`).join('\n'));
+  if (!cambios.length && !informe.length) console.log(`→ Sin cambios de estado (ningún formato en prueba llegó a ${PRUEBAS_PARA_DECIDIR} pruebas medidas).`);
+  else if (!cambios.length) console.log(`→ Sin cambios de estado: ningún formato en prueba tiene todavía ${MIN_PIEZAS_CON_DATOS} piezas con datos reales.`);
   console.log(pedir ? `→ Quedan ${enPrueba} en TESTING y ${activos} activos (mínimo ${MIN_FORMATOS_SEMANA}): ${dry ? 'se dejaría' : 'queda'} el pedido de I+D en ${PEDIDO}.` : `→ ${enPrueba} formatos en TESTING: no hace falta uno nuevo.`);
   const arm = armoniaSemanal(hoy);
   console.log(`→ Armonía de feed (7 días): ${arm.piezas} piezas · A ${arm.reparto.A} · B ${arm.reparto.B} · C ${arm.reparto.C} · quiebres ${arm.quiebres}${arm.falta.length ? ` · falta familia ${arm.falta.join(', ')}: el próximo formato de I+D va con familia_visual ${arm.falta[0]}` : ''}`);
   // Voz evolutiva (06/12/2026): cierres y perfiles de voz con la misma vara (+15 % gradúa, −30 % archiva).
   const regVoz = existsSync(REGISTRO_VOZ) ? leerRegistroVoz() : null;
-  const cambiosVoz = regVoz ? evolucionarVoz(regVoz, promedio, hoy) : [];
+  const informeVoz = [];
+  const cambiosVoz = regVoz ? evolucionarVoz(regVoz, promedio, hoy, informeVoz) : [];
   if (regVoz) {
     console.log(cambiosVoz.length ? cambiosVoz.map((c) => `→ voz: ${c}`).join('\n') : '→ Voz: sin cambios de estado en cierres ni perfiles.');
+    if (informeVoz.length) console.log(informeVoz.map((c) => `→ Solo informe (LOOP-01), voz: ${c}`).join('\n'));
     problemas.push(...registroVozProblems(regVoz));
   }
   if (problemas.length) {

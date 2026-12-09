@@ -6,7 +6,8 @@
 //   mismo cierre que la pieza anterior; perfil 70 % explotación y 30 % prueba. Reproducible por nombre de pieza.
 // - La pieza guarda lo elegido en "voz": { "cierre": "<id>", "perfil": "<id>" } (lo pone el guionista con la grilla;
 //   si falta, video.mjs lo elige igual). analyze-learnings.mjs mide cada cierre y perfil; evolve-formats.mjs gradúa
-//   (+15 % sobre el promedio con 3 pruebas o más) o archiva (−30 % con 5 o más) los lunes.
+//   (+15 % sobre el promedio con 3 pruebas o más) o archiva (−30 % con 5 o más) los lunes, y solo con 6 piezas con
+//   datos reales o más (auditoría LOOP-01, 09/12/2026); antes, solo informa.
 //   node scripts/social/voz-evolutiva.mjs [AAAA-MM-DD]   → cierre y perfil de cada turno del día
 import { existsSync, readFileSync, writeFileSync } from 'node:fs';
 
@@ -20,6 +21,16 @@ export const GRADUA = 1.15;
 export const ARCHIVA = 0.7;
 export const PRUEBAS_GRADUAR = 3;
 export const PRUEBAS_ARCHIVAR = 5;
+/**
+ * Datos reales antes de decidir (auditoría LOOP-01, 09/12/2026). El índice de impacto da 0 en toda la cuenta: no hay
+ * guardados ni compartidos y las redes no dan la retención por API. Graduar o archivar con eso es decidir a ciegas
+ * (archivaba cualquier formato en prueba al llegar a 3). Hasta que un formato, cierre, perfil o voz junte
+ * MIN_PIEZAS_CON_DATOS piezas con datos reales, el lunes solo informa qué haría; no cambia ningún estado.
+ * Lo usan este archivo y evolve-formats.mjs.
+ */
+export const MIN_PIEZAS_CON_DATOS = 6;
+/** ¿La observación trae datos reales de impacto? Retención medida o alguna interacción que sume al índice. */
+export const conDatosReales = (o) => o?.retencion != null || (o?.guardados ?? 0) + (o?.compartidos ?? 0) + (o?.comentarios ?? 0) > 0;
 
 export const leerRegistroVoz = (file = REGISTRO_VOZ) => JSON.parse(readFileSync(file, 'utf8'));
 export const guardarRegistroVoz = (reg, file = REGISTRO_VOZ) => writeFileSync(file, `${JSON.stringify(reg, null, 2)}\n`);
@@ -185,6 +196,7 @@ export function actualizarRegistroVoz(reg, obs, hoy) {
     for (const x of lista) {
       const xs = obs.filter((o) => o.dims[dim] === x.id);
       x.pruebas_realizadas = xs.length;
+      x.piezas_con_datos = xs.filter(conDatosReales).length;
       if (xs.length) x.score_promedio = Math.round((xs.reduce((a, o) => a + o.indice, 0) / xs.length) * 100) / 100;
     }
   }
@@ -195,17 +207,26 @@ export function actualizarRegistroVoz(reg, obs, hoy) {
 /**
  * Lunes: TESTING con 3+ pruebas y score ≥ promedio × 1,15 → ALWAYS_ON; con 5+ pruebas y score ≤ promedio × 0,7 →
  * ARCHIVED con motivo. Nunca se archiva el último ALWAYS_ON. Devuelve los cambios (texto).
+ * Solo informe (LOOP-01): sin MIN_PIEZAS_CON_DATOS piezas con datos reales no cambia nada; lo que haría queda en
+ * `informe` (texto).
  */
-export function evolucionarVoz(reg, promedio, hoy) {
+export function evolucionarVoz(reg, promedio, hoy, informe = []) {
   const cambios = [];
   for (const [nombre, lista] of [['cierre', reg.cierres], ['perfil', reg.perfiles], ['voz', reg.voces ?? []]]) {
     for (const x of lista.filter((y) => y.estado === 'TESTING' && !y.fija)) {
       const s = x.score_promedio ?? 0;
-      if (promedio > 0 && (x.pruebas_realizadas ?? 0) >= PRUEBAS_GRADUAR && s >= promedio * GRADUA) {
+      const gradua = promedio > 0 && (x.pruebas_realizadas ?? 0) >= PRUEBAS_GRADUAR && s >= promedio * GRADUA;
+      const archiva = !gradua && promedio > 0 && (x.pruebas_realizadas ?? 0) >= PRUEBAS_ARCHIVAR && s <= promedio * ARCHIVA;
+      const datos = x.piezas_con_datos ?? 0;
+      if ((gradua || archiva) && datos < MIN_PIEZAS_CON_DATOS) {
+        informe.push(`${nombre} ${x.id}: ${gradua ? 'pasaría a ALWAYS_ON' : 'se archivaría'} (score ${s}, promedio ${promedio}), pero tiene ${datos} de ${MIN_PIEZAS_CON_DATOS} piezas con datos reales: sigue en TESTING`);
+        continue;
+      }
+      if (gradua) {
         x.estado = 'ALWAYS_ON';
         x.historial = [...(x.historial ?? []), `${hoy}: graduado (score ${s} vs promedio ${promedio})`];
         cambios.push(`${nombre} ${x.id}: TESTING → ALWAYS_ON (score ${s}, promedio ${promedio})`);
-      } else if (promedio > 0 && (x.pruebas_realizadas ?? 0) >= PRUEBAS_ARCHIVAR && s <= promedio * ARCHIVA) {
+      } else if (archiva) {
         x.estado = 'ARCHIVED';
         x.motivo_archivo = `${hoy}: score ${s} contra promedio ${promedio} en ${x.pruebas_realizadas} piezas`;
         cambios.push(`${nombre} ${x.id}: TESTING → ARCHIVED (${x.motivo_archivo})`);

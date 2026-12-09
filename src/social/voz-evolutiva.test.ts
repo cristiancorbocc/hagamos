@@ -84,24 +84,26 @@ describe('elección por pieza', () => {
 });
 
 describe('aprendizaje', () => {
-  it('carga pruebas y score desde las observaciones', () => {
+  it('carga pruebas, piezas con datos reales y score desde las observaciones', () => {
     const r = reg();
     const obs = [
-      { dims: { cierre: 'te-tiramos', perfil: 'charla' }, indice: 20 },
-      { dims: { cierre: 'te-tiramos', perfil: 'aprobada' }, indice: 10 },
+      { dims: { cierre: 'te-tiramos', perfil: 'charla' }, indice: 20, guardados: 0, compartidos: 5, comentarios: 0, retencion: null },
+      { dims: { cierre: 'te-tiramos', perfil: 'aprobada' }, indice: 10, guardados: 0, compartidos: 0, comentarios: 0, retencion: null },
     ];
     ve.actualizarRegistroVoz(r, obs, '2026-12-20');
     const c = r.cierres.find((x) => x.id === 'te-tiramos');
     expect([c?.pruebas_realizadas, c?.score_promedio]).toEqual([2, 15]);
+    // Solo la primera trae datos reales (compartidos); la segunda es todo cero.
+    expect((c as Item & { piezas_con_datos?: number }).piezas_con_datos).toBe(1);
     expect(r.actualizado).toBe('2026-12-20');
   });
 
   it('gradúa con +15 % y 3 pruebas; archiva con −30 % y 5 pruebas; nunca toca el aprobado', () => {
     const r = reg();
     const get = (id: string) => r.cierres.find((x) => x.id === id)!;
-    Object.assign(get('te-tiramos'), { pruebas_realizadas: 3, score_promedio: 12 });
-    Object.assign(get('sin-vueltas'), { pruebas_realizadas: 5, score_promedio: 6 });
-    Object.assign(get('mandaselo'), { pruebas_realizadas: 2, score_promedio: 50 });
+    Object.assign(get('te-tiramos'), { pruebas_realizadas: 3, piezas_con_datos: 6, score_promedio: 12 });
+    Object.assign(get('sin-vueltas'), { pruebas_realizadas: 5, piezas_con_datos: 6, score_promedio: 6 });
+    Object.assign(get('mandaselo'), { pruebas_realizadas: 2, piezas_con_datos: 6, score_promedio: 50 });
     const cambios = ve.evolucionarVoz(r, 10, '2026-12-21');
     expect(get('te-tiramos').estado).toBe('ALWAYS_ON');
     expect(get('sin-vueltas').estado).toBe('ARCHIVED');
@@ -109,6 +111,21 @@ describe('aprendizaje', () => {
     expect(get('innovar').estado).toBe('ALWAYS_ON');
     expect(cambios).toHaveLength(2);
     expect(ve.registroVozProblems(r)).toEqual([]);
+  });
+
+  it('sin 6 piezas con datos reales no gradúa ni archiva: solo informa qué haría (auditoría LOOP-01)', () => {
+    expect(ve.MIN_PIEZAS_CON_DATOS).toBe(6);
+    const r = reg();
+    const get = (id: string) => r.cierres.find((x) => x.id === id)!;
+    Object.assign(get('te-tiramos'), { pruebas_realizadas: 9, piezas_con_datos: 5, score_promedio: 30 });
+    Object.assign(get('sin-vueltas'), { pruebas_realizadas: 9, piezas_con_datos: 0, score_promedio: 0 });
+    const informe: string[] = [];
+    expect(ve.evolucionarVoz(r, 10, '2026-12-21', informe)).toEqual([]);
+    expect([get('te-tiramos').estado, get('sin-vueltas').estado]).toEqual(['TESTING', 'TESTING']);
+    expect(informe.join('\n')).toMatch(/te-tiramos: pasaría a ALWAYS_ON.*5 de 6 piezas con datos reales/);
+    expect(informe.join('\n')).toMatch(/sin-vueltas: se archivaría.*0 de 6/);
+    // Datos reales = retención medida o alguna interacción que sume al índice; todo en cero no cuenta.
+    expect([ve.conDatosReales({ retencion: 0.4 }), ve.conDatosReales({ comentarios: 1 }), ve.conDatosReales({ guardados: 0, compartidos: 0, comentarios: 0, retencion: null })]).toEqual([true, true, false]);
   });
 });
 

@@ -11,8 +11,11 @@
 //     por la Accounts API de TikTok para empresas, con TIKTOK_EMPRESA_APP_ID, TIKTOK_EMPRESA_SECRET y
 //     TIKTOK_EMPRESA_REFRESH_TOKEN; ver tiktok-empresa.mjs y docs/TIKTOK_AUDITORIA.md). TIKTOK_ETIQUETA_IA: auto, si o no.
 //   FB_PAGE_ID, FB_TOKEN → página de Facebook (reels y posts con las placas; lo mismo que va a Instagram).
-//   YT_CLIENT_ID, YT_CLIENT_SECRET, YT_REFRESH_TOKEN → YouTube Shorts (YouTube Data API v3; cada video que sale en
-//     Instagram o TikTok se sube también como Short). YT_PRIVACY: public (por defecto), unlisted o private.
+//   YT_CLIENT_ID, YT_CLIENT_SECRET, YT_REFRESH_TOKEN → YouTube Shorts (YouTube Data API v3; cada pieza con video sube
+//     como Short en su mismo turno, dentro del bucle de las otras redes, y nunca dos veces: registro + huella + título).
+//     YT_PRIVACY: public (por defecto), unlisted o private.
+// Registro por red (registro.mjs): lo que sale en cada red queda en content/social/publicado/<pieza>.json y, en el robot
+//   de GitHub, también en main apenas esa red responde (un corte a mitad de turno no hace repetir nada).
 //   THREADS_ACCESS_TOKEN → Threads (publica en la cuenta del token, /me) (texto primero con link al plan; threads.mjs). THREADS_MODE: text
 //     (por defecto) o video. Sin credenciales se saltea limpio. El token vence a los 60 días y se renueva solo cada 7.
 //   X_API_KEY, X_API_SECRET, X_ACCESS_TOKEN, X_ACCESS_SECRET → X (ex Twitter; x.mjs): texto primero como Threads. Pago por
@@ -30,6 +33,7 @@ import { anotarHistorial, goesToThreads, leerAgenda, vigencia, leerHistorial, mo
 import * as X from './x.mjs';
 import { TRIAL_PARAMS, esPrueba, idsDePrueba, rechazoDePrueba } from './reels-prueba.mjs';
 import { cuerpoDePrueba, empresaToken, modoTikTok, publicarEmpresa } from './tiktok-empresa.mjs';
+import { guardarEnMain, salio } from './registro.mjs';
 
 const SITE = 'https://www.chehagamos.com';
 /** Base de la API de Instagram según el tipo de token (EAA… = Facebook Graph; IGAA… = Instagram Graph). */
@@ -39,6 +43,8 @@ const TT = 'https://open.tiktokapis.com';
 const mode = process.argv[2] ?? 'dry-run';
 const DRY = mode !== 'run';
 const env = process.env;
+/** Registro por red en main (registro.mjs, auditoría RED-01): solo el robot de GitHub empuja; una corrida a mano no. */
+const EN_MAIN = !DRY && env.GITHUB_ACTIONS === 'true';
 const log = (...a) => console.log(...a);
 const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
 const readJson = (f, fallback) => (existsSync(f) ? JSON.parse(readFileSync(f, 'utf8')) : fallback);
@@ -122,7 +128,8 @@ async function igPublish(post, images, videoUrl, coverUrl = null, { prueba = fal
     container = await ig(`/${env.IG_USER_ID}/media`, { method: 'POST', form });
   }
   const id = await igFinish(container.id);
-  const { permalink } = await ig(`/${id}?fields=permalink`);
+  // Ya está publicado: si el permalink no llega, igual vuelve el id (sin él no queda anotado y se repetiría).
+  const permalink = await ig(`/${id}?fields=permalink`).then((r) => r.permalink ?? null, () => null);
   return { id, permalink, at: new Date().toISOString(), ...(prueba ? { prueba: true } : {}) };
 }
 
@@ -422,12 +429,18 @@ export const metaReason = (e) => String(e?.message ?? e).split(' → ').pop().sl
 const YT = 'https://www.googleapis.com';
 const ytReady = () => Boolean(env.YT_CLIENT_ID && env.YT_CLIENT_SECRET && env.YT_REFRESH_TOKEN);
 
-/** Datos del Short: título (con #Shorts), descripción con link medido, categoría Viajes y eventos, idioma, no es para niños. */
-export function ytMetadata(post, privacy = 'public') {
+/** Huella de la pieza en YouTube (auditoría RED-01, 09/12/2026): una etiqueta que no se ve, con el nombre de la pieza.
+ * Antes de subir, el robot la busca en el canal y, si ya está, no sube otro igual. */
+const HUELLA = 'chehagamos-';
+export const huellaYoutube = (stem) => `${HUELLA}${stem}`;
+
+/** Datos del Short: título (con #Shorts), descripción con link medido, categoría Viajes y eventos, idioma, no es para
+ * niños y, si se sabe la pieza, su huella entre las etiquetas. */
+export function ytMetadata(post, privacy = 'public', stem = null) {
   const yt = youtubeText(post);
   if (!yt) return null;
   return {
-    snippet: { title: yt.title.slice(0, 100), description: yt.description.slice(0, 4900), categoryId: '19', defaultLanguage: 'es-419', defaultAudioLanguage: 'es-419', tags: ['Buenos Aires', 'qué hacer en Buenos Aires', 'Che hagamos'] },
+    snippet: { title: yt.title.slice(0, 100), description: yt.description.slice(0, 4900), categoryId: '19', defaultLanguage: 'es-419', defaultAudioLanguage: 'es-419', tags: ['Buenos Aires', 'qué hacer en Buenos Aires', 'Che hagamos', ...(stem ? [huellaYoutube(stem)] : [])] },
     status: { privacyStatus: ['public', 'unlisted', 'private'].includes(privacy) ? privacy : 'public', selfDeclaredMadeForKids: false, containsSyntheticMedia: false },
   };
 }
@@ -493,10 +506,11 @@ async function ytSumarALista(post, videoId, token) {
   return SERIES[serie];
 }
 
-/** Subida reanudable (2 pedidos): primero los datos, después el archivo entero. Cuesta 1600 de las 10.000 unidades diarias. */
-async function ytUpload(post, videoFile, token) {
+/** Subida reanudable (2 pedidos): primero los datos, después el archivo entero. videos.insert tiene su propio cupo de
+ * 100 subidas por día (no sale de las 10.000 unidades de datos). Lleva la huella de la pieza entre las etiquetas. */
+async function ytUpload(post, videoFile, token, stem) {
   const bytes = readFileSync(videoFile);
-  const meta = ytMetadata(post, env.YT_PRIVACY || 'public');
+  const meta = ytMetadata(post, env.YT_PRIVACY || 'public', stem);
   const init = await fetch(`${YT}/upload/youtube/v3/videos?uploadType=resumable&part=snippet,status`, {
     method: 'POST',
     headers: { Authorization: `Bearer ${token}`, 'Content-Type': 'application/json; charset=UTF-8', 'X-Upload-Content-Length': String(bytes.length), 'X-Upload-Content-Type': 'video/mp4' },
@@ -521,24 +535,32 @@ async function ytUpload(post, videoFile, token) {
  * subida costaba 1.600 unidades de las 10.000 diarias y se frenaba en 5 (primero las de ayer, después 5 turnos), así
  * que 3 de cada 8 piezas nunca llegaban y el resto salía 10 a 27 h tarde. Google hoy le da a videos.insert su propio
  * cupo: 100 subidas por día a 1 unidad cada una (developers.google.com/youtube/v3/determine_quota_cost); miniatura y
- * lista (50 + 50) salen de las 10.000. 12 cubre las 8 piezas del día con margen y deja de sobra la cuota de datos. */
+ * lista (50 + 50) salen de las 10.000. 12 cubre las piezas del día con margen y deja de sobra la cuota de datos. */
 export const YT_DAILY = 12;
-/** Subidas por corrida (cada una tarda): la del turno y, si alguna quedó atrás, hasta 2 más para ponerse al día. */
+/** Subidas ATRASADAS por corrida (cada una tarda): la pieza en hora nunca espera; lo que quedó atrás (una falla, un
+ * video que tardó) se pone al día de a YT_POR_CORRIDA, para no demorar el turno. */
 export const YT_POR_CORRIDA = 3;
-/**
- * Las piezas de HOY para YouTube, en orden de turno: ya publicadas en otra red, con video, sin subir y vigentes (regla
- * de 4 h). Cada pieza va a YouTube en el mismo turno que a las otras redes; nunca una de otro día (su texto habla de
- * otro momento: "este finde", "mañana").
- */
-export function pendientesYoutubeHoy(date, { stems, readPost, readPub, hasVideo, vigente = () => true }) {
-  return stems
-    .filter((st) => st === date || new RegExp(`^${date}-[0-9]+$`).test(st))
-    .map((stem) => ({ stem, post: readPost(stem), pub: readPub(stem) ?? {} }))
-    .filter(({ stem, post, pub }) => post && post.date === date && !post.borrado && goesToYoutube(post) && hasVideo(stem) && !pub.youtube?.id && Boolean(pub.instagram?.id || pub.facebook?.id || pub.tiktok?.publish_id) && vigente(post))
-    .sort((a, b) => String(a.post.publishAt ?? '').localeCompare(String(b.post.publishAt ?? '')))
-    .map(({ stem }) => ({ stem }));
+/** Minutos desde la hora pedida de la pieza (negativo = antes). */
+export function minutosDesde(post, now) {
+  const [h, m] = post.publishAt.split(':').map(Number);
+  const [nh, nm] = now.time.split(':').map(Number);
+  return nh * 60 + nm - (h * 60 + m);
 }
-export const paraYoutubeHoy = (date, opts) => pendientesYoutubeHoy(date, opts)[0] ?? null;
+/**
+ * ¿Sube a YouTube en esta corrida? (auditoría RED-02, 09/12/2026: 6 de 46 Shorts en hora, porque YouTube iba al final,
+ * en otra vuelta, y esperaba a que la pieza saliera antes en otra red). Ahora es una red más del turno, dentro del mismo
+ * bucle: mismo isDue que las otras (desde 10 min antes hasta 6 h después, una sola vez, nunca de otro día).
+ * null = no le toca; { sube: false, motivo, falla? } = le toca pero no puede; { sube: true, atrasada }.
+ */
+export function decidirYoutube(post, published, now, { hayVideo = true, atrasadasEnCorrida = 0, quedanHoy = YT_DAILY, esperandoAuditoria = false } = {}) {
+  if (!goesToYoutube(post) || !isDue(post, published?.youtube, now)) return null;
+  if (esperandoAuditoria) return { sube: false, motivo: 'espera la auditoría de YouTube (lo subido queda privado)' };
+  if (quedanHoy <= 0) return { sube: false, motivo: `tope diario de ${YT_DAILY} subidas alcanzado` };
+  if (!hayVideo) return { sube: false, falla: true, motivo: 'falta el video del día' };
+  const atrasada = minutosDesde(post, now) > EARLY_MIN;
+  if (atrasada && atrasadasEnCorrida >= YT_POR_CORRIDA) return { sube: false, motivo: `atrasada: se pone al día en la corrida siguiente (de a ${YT_POR_CORRIDA})` };
+  return { sube: true, atrasada };
+}
 /** ¿YouTube cortó por cuota? Entonces no se insiste en esta corrida (se reintenta en la próxima). */
 export const esCuotaYoutube = (msg = '') => /quota|uploadLimitExceeded|rateLimitExceeded/i.test(msg);
 /** La cuota de YouTube se renueva a la medianoche del Pacífico (05:00 de Buenos Aires), no a la de Buenos Aires. */
@@ -573,6 +595,89 @@ export function engagementOf(post, pub, datos) {
   const interacciones = sum(igI, fb?.reactions, fb?.comments, fb?.shares, tt?.like_count, tt?.comment_count, tt?.share_count);
   const vistas = sum(ig?.insights?.views, tt?.view_count);
   return { interacciones, vistas, redes: [ig && 'instagram', fb && 'facebook', tt && 'tiktok'].filter(Boolean) };
+}
+
+// ---------- YouTube sin duplicados (auditoría RED-01, 09/12/2026) ----------
+// El 08/12 a las 22:00 y el 09/12 a las 12:30 el mismo Short subió dos veces (corridas encoladas con el registro viejo).
+// El token del robot no puede borrar ni privatizar: hay que prevenir. Antes de subir se mira el registro (el de main,
+// ya unido por registro.mjs) y el canal: la huella de la pieza o el mismo título.
+const normTitulo = (t = '') => norm(String(t).replace(/#shorts/gi, ''));
+const stemDeHuella = (tags = []) => tags.find((t) => t.startsWith(HUELLA))?.slice(HUELLA.length) ?? null;
+
+/**
+ * ¿La pieza ya está en el canal? Por la huella (su etiqueta) o por el mismo título. `videos`: los últimos del canal
+ * ({ id, title, tags, publishedAt, privacy }). `ajenos`: { idDeVideo: stem } de los registros de todas las piezas.
+ * Devuelve null o { video, por, deOtraPieza } (deOtraPieza: la pieza dueña de ese video, si no es esta).
+ */
+export function yaEnElCanal({ stem, titulo }, videos = [], ajenos = {}) {
+  const porHuella = videos.find((v) => (v.tags ?? []).includes(huellaYoutube(stem)));
+  if (porHuella) return { video: porHuella, por: 'huella', deOtraPieza: null };
+  const t = normTitulo(titulo);
+  const video = t ? videos.find((v) => normTitulo(v.title) === t) : null;
+  if (!video) return null;
+  const duenio = ajenos[video.id] ?? stemDeHuella(video.tags);
+  return { video, por: 'título', deOtraPieza: duenio && duenio !== stem ? duenio : null };
+}
+
+/** Lo que queda anotado cuando la pieza ya estaba en el canal: su id (se recupera el registro perdido) o, si el video
+ * es de otra pieza con el mismo título, un omitido con el motivo (nunca dos Shorts iguales en el canal). */
+export function registroDelCanal({ video, por, deOtraPieza }, { stem, titulo }) {
+  const at = new Date().toISOString();
+  if (deOtraPieza) return { omitido: `ya hay un Short con el mismo título (${video.id}, de ${deOtraPieza}): no se sube otro igual`, at };
+  return { id: video.id, url: `https://www.youtube.com/shorts/${video.id}`, privacy: video.privacy ?? null, at: video.publishedAt ?? at, titulo, huella: huellaYoutube(stem), recuperado: `ya estaba en el canal (por ${por}): no se subió de nuevo` };
+}
+
+/**
+ * Sube la pieza a YouTube solo si no está ya: registro (el de main), huella o mismo título en el canal. `canal()` trae
+ * los videos recientes del canal; `subir()` hace la subida. Devuelve { registro, subio, motivo }: el registro se anota
+ * siempre, así la corrida siguiente tampoco insiste.
+ */
+export async function youtubeSinDuplicar({ stem, post, published = {}, canal, subir, ajenos = {} }) {
+  if (salio(published.youtube)) return { registro: published.youtube, subio: false, motivo: 'ya estaba en el registro' };
+  const titulo = ytMetadata(post, 'public', stem)?.snippet.title ?? '';
+  const ya = yaEnElCanal({ stem, titulo }, (await canal()) ?? [], ajenos);
+  if (ya) {
+    const registro = registroDelCanal(ya, { stem, titulo });
+    return { registro, subio: false, motivo: registro.recuperado ?? registro.omitido };
+  }
+  const subida = await subir();
+  return { registro: { ...subida, titulo, huella: huellaYoutube(stem) }, subio: true, motivo: 'subido' };
+}
+
+/** { idDeVideo: pieza } de los registros de YouTube de todas las piezas (para saber de quién es un título repetido). */
+export function youtubeDeRegistros(dir = 'content/social/publicado') {
+  const out = {};
+  if (!existsSync(dir)) return out;
+  for (const f of readdirSync(dir).filter((x) => x.endsWith('.json'))) {
+    try {
+      const id = JSON.parse(readFileSync(`${dir}/${f}`, 'utf8')).youtube?.id;
+      if (id) out[id] = f.slice(0, -5);
+    } catch {
+      /* registro ilegible: no cuenta */
+    }
+  }
+  return out;
+}
+
+/** Los últimos 50 videos del canal con sus etiquetas (3 unidades de la cuota de datos; incluye los privados). */
+async function ytCanal(token) {
+  const { items: [ch] = [] } = await api(`${YT}/youtube/v3/channels?part=contentDetails&mine=true`, { token });
+  const uploads = ch?.contentDetails?.relatedPlaylists?.uploads;
+  if (!uploads) throw new Error('la cuenta no tiene canal');
+  const { items: lista = [] } = await api(`${YT}/youtube/v3/playlistItems?part=contentDetails&maxResults=50&playlistId=${uploads}`, { token });
+  const ids = lista.map((x) => x.contentDetails?.videoId).filter(Boolean);
+  if (!ids.length) return [];
+  const { items = [] } = await api(`${YT}/youtube/v3/videos?part=snippet,status&id=${ids.join(',')}`, { token });
+  return items.map((v) => ({ id: v.id, title: v.snippet?.title ?? '', tags: v.snippet?.tags ?? [], publishedAt: v.snippet?.publishedAt ?? null, privacy: v.status?.privacyStatus ?? null }));
+}
+
+/** Si la lista del canal no llega: los videos que bajó la corrida anterior (sin etiquetas: se compara por título). */
+function ytCanalDeDatos() {
+  try {
+    return (readJson('content/social/datos/youtube.json', {}).videos ?? []).map((v) => ({ id: v.id, title: v.title ?? '', tags: [], publishedAt: v.publishedAt ?? null, privacy: v.privacy ?? null }));
+  } catch {
+    return [];
+  }
 }
 
 
@@ -692,9 +797,22 @@ export async function main() {
   if (tiktok.aviso) report.push(`Aviso: ${tiktok.aviso}`);
   let ytTok = null;
   let fbTok = null;
+  // YouTube, una red más del turno (RED-02): el canal se mira una sola vez por corrida (3 unidades de la cuota de datos)
+  // y lo atrasado se pone al día de a YT_POR_CORRIDA.
+  let ytVideos = null;
+  let ytAjenos = null;
+  let ytAtrasadas = 0;
+  let ytCortado = false;
   for (const stem of stems) {
     const pubPath = `content/social/publicado/${stem}.json`;
-    const published = readJson(pubPath, {});
+    let published;
+    try {
+      published = readJson(pubPath, {});
+    } catch (e) {
+      // Sin saber qué salió no se publica nada de la pieza: repetir es peor que esperar (registro.mjs lo repara).
+      failures.push(`${stem}: registro ilegible (${String(e.message).slice(0, 120)}); no se publica para no repetir`);
+      continue;
+    }
     const queued = JSON.parse(readFileSync(`content/social/cola/${stem}.json`, 'utf8'));
     const problems = validatePost(queued);
     if (problems.length) {
@@ -702,8 +820,28 @@ export async function main() {
       continue;
     }
     // Control de calidad: sin sello (fotos en alta, nada estirado, video medido) no sale a ninguna red.
-    const goes = { instagram: Boolean(queued.instagram), tiktok: Boolean(queued.tiktok), facebook: goesToFacebook(queued) };
-    const due = Object.keys(goes).some((n) => goes[n] && isDue(queued, published[n], now));
+    const goes = { instagram: Boolean(queued.instagram), tiktok: Boolean(queued.tiktok), facebook: goesToFacebook(queued), youtube: goesToYoutube(queued) };
+    let due = Object.keys(goes).some((n) => goes[n] && isDue(queued, published[n], now));
+    // Registro por red (RED-01): antes de publicar se trae lo que main ya sabe de la pieza. Otra corrida pudo haberla
+    // publicado y esta haber arrancado con un registro viejo (09/12/2026, 12:30: dos corridas encoladas).
+    if (due && EN_MAIN) {
+      const r = guardarEnMain(stem, published, { motivo: 'antes de publicar' });
+      published = r.registro;
+      if (!r.ok) report.push(`Aviso: ${stem} sin el registro de main (${r.error}): sigue con el de la corrida`);
+      due = Object.keys(goes).some((n) => goes[n] && isDue(queued, published[n], now));
+    }
+    // Cada red queda anotada apenas responde: en el archivo y, si publicó, también en main (registro.mjs). Así un corte
+    // a mitad de turno no hace repetir nada. Lo demás (omitidos, miniatura y lista de YouTube) lo sube el paso "Guardar
+    // el registro" del workflow, enseguida después de publicar.
+    const anotar = (red, valor) => {
+      published[red] = valor;
+      if (DRY) return;
+      writeJson(pubPath, published);
+      if (!EN_MAIN || !salio(valor)) return;
+      const r = guardarEnMain(stem, published, { motivo: red });
+      published = r.registro;
+      if (!r.ok) report.push(`Aviso: el registro de ${red} (${stem}) no llegó a main todavía (${r.error}): lo sube el paso siguiente`);
+    };
     const bad = due ? qualityProblems(stem, queued) : [];
     if (bad.length) {
       failures.push(`${stem} frenada por calidad: ${bad.join('; ')}`);
@@ -744,36 +882,17 @@ export async function main() {
           const pruebasHoy = readdirSync('content/social/publicado').filter((f) => f.startsWith(now.date)).filter((f) => readJson(`content/social/publicado/${f}`, {}).instagram?.prueba).length;
           const prueba = esPrueba(post, { eventos: vigencia(post, (thAgenda ??= leerAgenda()), Date.now(), now.date).eventos, pruebasHoy, state });
           try {
-            published.instagram = await igPublish(post, images, videoUrl, reel ? coverUrl : null, { prueba });
+            anotar('instagram', await igPublish(post, images, videoUrl, reel ? coverUrl : null, { prueba }));
           } catch (e) {
             // Si Instagram no acepta la prueba (permiso o seguidores), sale como reel normal y no se reintenta en 7 días.
             if (!prueba || !rechazoDePrueba(e.message)) throw e;
             state.igPruebaRechazadaAt = new Date().toISOString();
             report.push(`Instagram no aceptó el reel de prueba (${String(e.message).slice(0, 120)}): sale normal`);
-            published.instagram = await igPublish(post, images, videoUrl, reel ? coverUrl : null);
+            anotar('instagram', await igPublish(post, images, videoUrl, reel ? coverUrl : null));
           }
-          report.push(`Instagram publicado${published.instagram.prueba ? ' (reel de prueba)' : ''}: ${published.instagram.permalink}`);
+          report.push(`Instagram publicado${published.instagram.prueba ? ' (reel de prueba)' : ''}: ${published.instagram.permalink ?? published.instagram.id}`);
         } catch (e) {
           failures.push(`Instagram: ${e.message}`);
-        }
-      }
-    }
-    // Historias: después de la publicación del feed, con el mismo material (placas verticales o el video del reel).
-    // El reel de prueba no va a historias: lo verían los seguidores y se ensucia la comparación.
-    if (post.instagram && published.instagram?.id && !published.instagram.prueba && !published.stories && igReady()) {
-      const reel = post.instagram.format === 'reel';
-      const dir = `public/redes/p/${stem}/historia`;
-      const urls = reel ? [videoUrl] : existsSync(dir) ? readdirSync(dir).filter((f) => f.endsWith('.jpg')).sort().map((f) => `${SITE}/redes/p/${stem}/historia/${f}`) : [];
-      if (!urls.length) report.push(`Instagram: ${stem} sin historias (no hay placas verticales)`);
-      else if (DRY) log(`[prueba] subiría ${urls.length} historia(s) a Instagram`);
-      else {
-        try {
-          await waitForUrls(urls);
-          published.stories = await igStories(urls, reel);
-          report.push(`Instagram: ${urls.length} historia(s) publicadas`);
-        } catch (e) {
-          published.stories = { error: String(e.message).slice(0, 160), at: new Date().toISOString() };
-          failures.push(`Historias de Instagram: ${e.message}`);
         }
       }
     }
@@ -791,7 +910,7 @@ export async function main() {
           const tok = (ttEmpresaTok ??= await ttEmpresaTokenGuardado());
           if (video && !existsSync(videoFile)) throw new Error('falta el video del día');
           await waitForUrls(video ? [videoUrl] : images, tamVideo);
-          published.tiktok = await publicarEmpresa({ post, images, videoUrl, videoFile, token: tok.access_token, businessId: tok.open_id, env, dormir: sleep });
+          anotar('tiktok', await publicarEmpresa({ post, images, videoUrl, videoFile, token: tok.access_token, businessId: tok.open_id, env, dormir: sleep }));
           const et = published.tiktok.etiquetas;
           report.push(`TikTok publicado solo (${published.tiktok.estado}${et.ia ? ', etiqueta de IA' : ''}${et.pagado ? ', colaboración pagada' : et.promocional ? ', contenido promocional' : ''})`);
         } catch (e) {
@@ -811,7 +930,7 @@ export async function main() {
           const tok = (ttTok ??= await ttTokenGuardado());
           if (video && !existsSync(videoFile)) throw new Error('falta el video del día');
           await waitForUrls(video ? [videoUrl] : images, tamVideo);
-          published.tiktok = await ttPublish(post, images, tok.access_token, videoUrl);
+          anotar('tiktok', await ttPublish(post, images, tok.access_token, videoUrl));
           writeJson('content/social/datos/tiktok.json', await ttSync(tok.access_token));
           report.push(`TikTok enviado (a la bandeja: falta tocar Publicar en TikTok)${motivoDirecto ? `; el directo falló: ${motivoDirecto}` : ''}`);
         } catch (e) {
@@ -827,10 +946,54 @@ export async function main() {
         try {
           if (video && !existsSync(videoFile)) throw new Error('falta el video del día');
           await waitForUrls(video ? [videoUrl] : images, tamVideo);
-          published.facebook = await fbPublish(post, images, videoUrl, (fbTok ??= await fbPageToken()));
+          anotar('facebook', await fbPublish(post, images, videoUrl, (fbTok ??= await fbPageToken())));
           report.push(`Facebook publicado: ${published.facebook.url}`);
         } catch (e) {
           failures.push(`Facebook: ${e.message}`);
+        }
+      }
+    }
+    // YouTube (auditoría RED-02, 09/12/2026: 6 de 46 Shorts en hora): una red más del turno, en este mismo bucle, sin
+    // esperar a que la pieza salga antes en otra red. Antes de subir mira el registro y el canal (huella o mismo título)
+    // y, si ya está, no sube otro (RED-01). Lo atrasado se pone al día de a YT_POR_CORRIDA; lo que está en hora no espera.
+    const dYt = ytCortado ? null : decidirYoutube(post, published, now, { hayVideo: existsSync(videoFile), atrasadasEnCorrida: ytAtrasadas, quedanHoy: ytLeft(state, ytQuotaDay()), esperandoAuditoria: Boolean(state.ytLocked) });
+    if (dYt && !DRY && !ytReady()) report.push(`YouTube (${stem}): faltan las credenciales (YT_CLIENT_ID, YT_CLIENT_SECRET, YT_REFRESH_TOKEN)`);
+    else if (dYt && !dYt.sube) (dYt.falla ? failures : report).push(`YouTube (${stem}): ${dYt.motivo}`);
+    else if (dYt?.sube) {
+      if (dYt.atrasada) ytAtrasadas++;
+      if (DRY) log(`[prueba] subiría a YouTube "${ytMetadata(post, 'public', stem).snippet.title}"${dYt.atrasada ? ' (atrasada)' : ''} si no está ya en el canal`);
+      else {
+        try {
+          const tok = (ytTok ??= await ytToken());
+          const yt = await youtubeSinDuplicar({
+            stem,
+            post,
+            published,
+            canal: async () => (ytVideos ??= await ytCanal(tok).catch((e) => (report.push(`Aviso: YouTube sin la lista del canal (${String(e.message).slice(0, 120)}): se compara por título con los datos de la corrida anterior`), ytCanalDeDatos()))),
+            subir: () => ytUpload(post, videoFile, tok, stem),
+            ajenos: (ytAjenos ??= youtubeDeRegistros()),
+          });
+          anotar('youtube', yt.registro);
+          if (!yt.subio) report.push(`YouTube (${stem}): ${yt.motivo}`);
+          else {
+            const up = yt.registro;
+            state.ytDay.count++;
+            state.ytLocked = up.locked;
+            ytVideos?.unshift({ id: up.id, title: up.titulo, tags: [up.huella], publishedAt: up.at, privacy: up.privacy });
+            ytAjenos[up.id] = stem;
+            report.push(`YouTube: ${up.url} (${stem}${dYt.atrasada ? ', atrasada' : ''})${up.locked ? ' quedó privado: falta la auditoría' : ''}`);
+            // Miniatura oficial (la portada de la grilla maestra; pide canal verificado) y lista de su serie. Si fallan, el
+            // video ya está publicado igual. Quedan en el archivo; a main las sube el paso "Guardar el registro".
+            const extra = {};
+            const portadaYt = `public/redes/p/${stem}/portada.jpg`;
+            if (existsSync(portadaYt)) extra.portada = await ytThumbnail(up.id, portadaYt, tok).then(() => true).catch((e) => (report.push(`YouTube: miniatura no aplicada (${e.message})`), false));
+            extra.lista = await ytSumarALista(post, up.id, tok).catch((e) => (report.push(`YouTube: no se sumó a la lista (${e.message})`), null));
+            published.youtube = { ...published.youtube, ...extra };
+            writeJson(pubPath, published);
+          }
+        } catch (e) {
+          failures.push(`YouTube (${stem}): ${e.message}`);
+          if (esCuotaYoutube(e.message)) ytCortado = true;
         }
       }
     }
@@ -841,12 +1004,12 @@ export async function main() {
       const prep = prepararThreads(post, { stem, nowMs, hoy: now.date, agenda: (thAgenda ??= leerAgenda()), historial: leerHistorial(), mode: thMode(), hayVideo: existsSync(videoFile), videoUrl });
       if (DRY) log(`[prueba] ${mostrarPrueba(prep, now)}`);
       else if (!prep.sale) {
-        published.threads = { omitido: prep.motivos.join(' · ').slice(0, 400), at: new Date().toISOString() };
+        anotar('threads', { omitido: prep.motivos.join(' · ').slice(0, 400), at: new Date().toISOString() });
         report.push(`Threads: ${stem} no sale (${prep.motivos[0]})`);
       } else {
         try {
           if (prep.payload.media_type === 'VIDEO') await waitForUrls([videoUrl], tamVideo);
-          published.threads = await publicarThreads(prep);
+          anotar('threads', await publicarThreads(prep));
           anotarHistorial({ clave: prep.clave, stem, id: published.threads.id, at: published.threads.at });
           report.push(`Threads publicado: ${published.threads.permalink ?? published.threads.id}`);
         } catch (e) {
@@ -860,15 +1023,35 @@ export async function main() {
       const prep = X.prepararX(post, { stem, nowMs: Date.now(), hoy: now.date, agenda: (thAgenda ??= leerAgenda()), historial: X.leerHistorial() });
       if (DRY) log(`[prueba] ${X.mostrarPrueba(prep, now)}`);
       else if (!prep.sale) {
-        published.x = { omitido: prep.motivos.join(' · ').slice(0, 400), at: new Date().toISOString() };
+        anotar('x', { omitido: prep.motivos.join(' · ').slice(0, 400), at: new Date().toISOString() });
         report.push(`X: ${stem} no sale (${prep.motivos[0]})`);
       } else {
         try {
-          published.x = await X.publicarX(prep);
+          anotar('x', await X.publicarX(prep));
           X.anotarHistorial({ clave: prep.clave, stem, id: published.x.id, costo: prep.costo, at: published.x.at });
           report.push(`X publicado: ${published.x.url}`);
         } catch (e) {
           failures.push(`X: ${String(e.message).slice(0, 200)}`);
+        }
+      }
+    }
+    // Historias: al final de la pieza, después de todas las redes (un video tarda hasta 6 min en procesarse y antes
+    // demoraba a TikTok, Facebook y YouTube), con el mismo material del feed (placas verticales o el video del reel).
+    // El reel de prueba no va a historias: lo verían los seguidores y se ensucia la comparación.
+    if (post.instagram && published.instagram?.id && !published.instagram.prueba && !published.stories && igReady()) {
+      const reel = post.instagram.format === 'reel';
+      const dir = `public/redes/p/${stem}/historia`;
+      const urls = reel ? [videoUrl] : existsSync(dir) ? readdirSync(dir).filter((f) => f.endsWith('.jpg')).sort().map((f) => `${SITE}/redes/p/${stem}/historia/${f}`) : [];
+      if (!urls.length) report.push(`Instagram: ${stem} sin historias (no hay placas verticales)`);
+      else if (DRY) log(`[prueba] subiría ${urls.length} historia(s) a Instagram`);
+      else {
+        try {
+          await waitForUrls(urls);
+          anotar('stories', await igStories(urls, reel));
+          report.push(`Instagram: ${urls.length} historia(s) publicadas`);
+        } catch (e) {
+          anotar('stories', { error: String(e.message).slice(0, 160), at: new Date().toISOString() });
+          failures.push(`Historias de Instagram: ${e.message}`);
         }
       }
     }
@@ -890,47 +1073,6 @@ export async function main() {
       }
     }
   }
-  // YouTube igual que las otras redes (dueño, 07/12/2026 noche: "¿por qué nunca salen en YouTube?"): cada pieza del día
-  // sube en su mismo turno, en orden; si alguna quedó atrás (falla, video que tardó), se recupera en la corrida siguiente.
-  const pubDirYt = 'content/social/publicado';
-  const pendientesYt = ytLeft(state, ytQuotaDay()) > 0
-    ? pendientesYoutubeHoy(now.date, {
-        stems: existsSync(pubDirYt) ? readdirSync(pubDirYt).filter((f) => f.endsWith('.json')).map((f) => f.slice(0, -5)) : [],
-        readPost: (st) => (existsSync(`content/social/cola/${st}.json`) ? JSON.parse(readFileSync(`content/social/cola/${st}.json`, 'utf8')) : null),
-        readPub: (st) => readJson(`${pubDirYt}/${st}.json`, {}),
-        hasVideo: (st) => existsSync(`public/redes/v/${st}.mp4`),
-        vigente: (post) => vigencia(post, (thAgenda ??= leerAgenda()), Date.now(), now.date).ok,
-      }).slice(0, Math.min(YT_POR_CORRIDA, ytLeft(state, ytQuotaDay())))
-    : [];
-  if (pendientesYt.length && !ytReady()) report.push('YouTube: faltan las credenciales (YT_CLIENT_ID, YT_CLIENT_SECRET, YT_REFRESH_TOKEN)');
-  else if (pendientesYt.length && state.ytLocked) report.push('YouTube: esperando la auditoría');
-  else if (pendientesYt.length) {
-    for (const { stem } of pendientesYt) {
-      const { post: postFile, video } = backlogPaths(stem);
-      const post = withPlayedMusic(JSON.parse(readFileSync(postFile, 'utf8')), stem);
-      if (DRY) log(`[prueba] subiría a YouTube "${ytMetadata(post).snippet.title}"`);
-      else {
-        try {
-          const up = await ytUpload(post, video, (ytTok ??= await ytToken()));
-          // Miniatura oficial (la portada de la grilla maestra). Pide canal verificado: si YouTube la rechaza, sigue igual.
-          const portadaYt = `public/redes/p/${stem}/portada.jpg`;
-          if (existsSync(portadaYt)) up.portada = await ytThumbnail(up.id, portadaYt, ytTok).then(() => true).catch((e) => (report.push(`YouTube: miniatura no aplicada (${e.message})`), false));
-          // Lista de su serie (Finde en CABA, Radar de Barrio o Sin Auto). Si falla, el video ya está publicado igual.
-          up.lista = await ytSumarALista(post, up.id, ytTok).catch((e) => (report.push(`YouTube: no se sumó a la lista (${e.message})`), null));
-          state.ytDay.count++;
-          state.ytLocked = up.locked;
-          if (up.locked) report.push('YouTube: lo subido queda privado hasta la auditoría; no se suben más en esta corrida');
-          const pubPath = `content/social/publicado/${stem}.json`;
-          writeJson(pubPath, { ...readJson(pubPath, {}), youtube: up });
-          report.push(`YouTube: ${up.url} (${stem}, del día)${up.locked ? ' quedó privado: falta la auditoría' : ''}`);
-          if (up.locked) break;
-        } catch (e) {
-          failures.push(`YouTube (${stem}): ${e.message}`);
-          if (esCuotaYoutube(e.message)) break;
-        }
-      }
-    }
-  } else if (ytLeft(state, ytQuotaDay()) <= 0) report.push(`YouTube: tope diario de ${YT_DAILY} subidas alcanzado`);
 
   // Bajas de Facebook: SOLO por pedido del dueño. Lista de ids en content/social/borrar-facebook.json; cada id
   // borrado sale de la lista y queda anotado en content/social/borrados.json.

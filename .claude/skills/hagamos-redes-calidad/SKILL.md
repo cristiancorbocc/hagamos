@@ -13,6 +13,13 @@ Leé `docs/REDES_PLAYBOOK.md`, `docs/EQUIPO_REDES.md` y `.claude/agents/social-m
   bloquear "Publicar". Auditoría y causas: `docs/AUDITORIA_REDES_PUBLICACION.md`.
 - **Las 4 redes siempre**: cada publicación va a Instagram, TikTok, YouTube Shorts y Facebook; si son placas, se
   convierten en video para las redes de video. `validate.mjs` rechaza saltear redes.
+- **Nunca dos veces la misma pieza (09/12/2026, RED-01/RED-02)**: cada red queda en main apenas responde
+  (`registro.mjs`); YouTube va en el mismo bucle del turno, sin esperar a otra red, y antes de subir mira registro,
+  huella `chehagamos-<pieza>` y título en el canal. Un duplicado se previene: Instagram no deja borrar por API, el
+  token de YouTube no puede privatizar y en Facebook se borra solo a pedido del dueño (`borrar-facebook.json`).
+  Nunca se edita a mano `content/social/publicado/` para "forzar" una republicación.
+- **El motor de formatos decide con datos (09/12/2026, LOOP-01)**: `evolve-formats` y `voz-evolutiva` solo informan
+  hasta 6 piezas con datos reales por formato, cierre o perfil. No graduar ni archivar a mano con índices en 0.
 - **Regla de 4 h (las 5 redes, 06/12/2026)**: cada evento de la agenda que nombra una pieza empieza 4 h o más después
   de su turno (hora de Buenos Aires); si no, `validate.mjs` frena la cola y `publish.mjs` no la publica en ninguna red.
 - **Threads (5.ª, desde 06/12/2026)**: texto primero con link al plan (`threads.mjs`, ≤480). No sale si un evento

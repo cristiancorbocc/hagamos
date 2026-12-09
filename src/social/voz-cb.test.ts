@@ -87,7 +87,7 @@ describe('voz: Elena 70 %, 30 % rotando', () => {
     expect(vozDePieza({ voz: { locutor: 'chatterbox' } }, '2026-12-08-3', { reg }).locutor.id).toBe('chatterbox');
     expect(vozDePieza({ voz: { quien: 'tomas' } }, '2026-12-08-3', { reg }).locutor.id).toBe('tomas');
     const r = structuredClone(reg);
-    for (const v of r.voces) Object.assign(v, { pruebas_realizadas: 9, score_promedio: 0.1 });
+    for (const v of r.voces) Object.assign(v, { pruebas_realizadas: 9, piezas_con_datos: 9, score_promedio: 0.1 });
     r.voces[0].estado = 'TESTING';
     evolucionarVoz(r, 10, '2026-12-20');
     expect(r.voces.find((v: { id: string }) => v.id === 'elena').estado).not.toBe('ARCHIVED');

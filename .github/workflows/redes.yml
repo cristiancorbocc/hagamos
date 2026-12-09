@@ -206,6 +206,12 @@ jobs:
           IG_PRUEBA: ${{ vars.IG_PRUEBA }}
           SOCIAL_PAUSED: ${{ vars.SOCIAL_PAUSED }}
         run: node scripts/social/publish.mjs run
+      # Registro por red (auditoría RED-01): publish.mjs ya subió a main cada red apenas respondió; acá sube lo que quedó
+      # solo en el archivo (omitidos, miniatura y lista de YouTube, o una red cuyo guardado falló), antes de cualquier
+      # otro paso que traiga main. Corre aunque publicar haya fallado o la corrida se haya cortado.
+      - name: Guardar el registro de lo publicado
+        if: always() && github.event_name != 'push'
+        run: node scripts/social/registro.mjs subir
       - name: Pinterest (un pin si toca)
         if: ${{ !cancelled() && github.event_name != 'push' }}
         continue-on-error: true
@@ -287,6 +293,9 @@ jobs:
         run: |
           # Si un paso anterior quedó a mitad de un rebase (choque), se vuelve atrás antes de guardar.
           git rebase --abort 2>/dev/null || true
+          # Registro por red: lo que falte en main sube primero, y un registro que quedó ilegible (marcas de un choque)
+          # vuelve al de main: nunca se commitea JSON roto (RED-01).
+          node scripts/social/registro.mjs subir || true
           if [ -z "$(git status --porcelain -- content/social)" ]; then
             echo "Sin cambios."
             exit 0

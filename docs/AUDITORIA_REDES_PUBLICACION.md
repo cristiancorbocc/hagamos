@@ -22,11 +22,13 @@ Fuentes: `content/social/publicado/*.json` (hora real de cada red contra la pedi
    `public/redes/p/<stem>/`.
 2. **Reloj** (`infra/reloj-redes`, Worker de Cloudflare): dispara `redes.yml` 3 min antes y 12 min después de cada turno.
    GitHub tiene además un respaldo propio 23 min después (suele saltearlo).
-3. **Robot** (`redes.yml`, en orden): reemplazo con reserva si una pieza no llega a la regla de 4 h → placas que falten
-   → portadas del día → **video del turno** → **Publicar** (IG, FB, TikTok, YouTube, Threads) → Pinterest →
-   **adelantar los videos de los próximos turnos y de mañana** → tablero y cobertura → guardar lo publicado.
+3. **Robot** (`redes.yml`, en orden; desde el 09/12 arranca del main de ese momento): reemplazo con reserva si una
+   pieza no llega a la regla de 4 h → placas que falten → portadas del día → **video del turno** → **Publicar** (por
+   pieza: IG, TikTok, FB, YouTube, Threads e historias) → **guardar el registro** → Pinterest → **adelantar los videos
+   de los próximos turnos y de mañana** → tablero y cobertura → guardar lo publicado.
 4. **Publicación** (`publish.mjs`): publica desde 10 min antes hasta 6 h después del horario, nunca dos veces
-   (`content/social/publicado/`), espera a que el sitio sirva placas y video, y no sube un video sin sello de calidad.
+   (`content/social/publicado/`, que cada red deja en main apenas responde con `registro.mjs`), espera a que el sitio
+   sirva placas y video, y no sube un video sin sello de calidad. YouTube además mira la huella y el título en el canal.
 5. **Control**: el orquestador (11:30 y 23:30) marca turnos sin salir, redes faltantes y atrasos de más de 5 min.
 
 ## Incidentes del 03/12 al 08/12
@@ -43,6 +45,8 @@ Fuentes: `content/social/publicado/*.json` (hora real de cada red contra la pedi
 | 8 | Placas viejas después de reescribir una pieza | 09/12 17:30: guion de 5 placas, 2 dibujadas; video de 6,9 s con 20,9 s de voz. Lo detectó el robot nuevo al adelantar el video, 21 h antes | Nadie volvió a correr `render.mjs` después de reescribir | **Resuelto el 08/12**: huella del guion en el sello de las placas |
 | 9 | Un video con la voz cortada pasaba el control | El sello decía `vozCortada: true` y `ok: true` | `videoProblems` no miraba la voz | **Resuelto el 08/12**: no sale y se rearma |
 | 10 | Una historia de Instagram con error al publicar | 08/12 15:30 (salió 16:58): `media_publish → The requested resource does not exist` en `stories` | Sin confirmar (falla de la API de Meta con esa historia) | Abierto: mirar si se repite |
+| 11 | **La misma pieza dos veces** | 08/12 22:00 en YouTube ("Calor en Buenos Aires", 01:07 y 01:14 UTC); 09/12 12:30 en IG, FB y YouTube ("Sívori o Arte Popular", 15:30 y 15:42 UTC) | El respaldo de GitHub llegó tarde y se encoló detrás del Worker; la corrida encolada arrancó con el commit del disparo, sin el registro de la primera, y su guardado final chocó | **Resuelto el 09/12** (ver abajo) |
+| 12 | YouTube casi nunca en hora | Auditoría total RED-02: 6 de 46 Shorts en hora | YouTube iba al final, en otra vuelta, y esperaba a que la pieza saliera antes en otra red | **Resuelto el 09/12** |
 
 ## Qué cambió el 08/12
 
@@ -66,6 +70,21 @@ Tests: `src/social/cobertura.test.ts`, `src/social/video-turno.test.ts`, `src/so
 **Primera prueba en vivo (08/12, 16:53):** la corrida de respaldo con el robot nuevo armó el video del turno, publicó la
 pieza de las 15:30 a las 16:58 (Instagram, Facebook, YouTube y bandeja de TikTok; Threads no, por la regla de 60 min) y,
 al adelantar videos, encontró el #8.
+
+## Qué cambió el 09/12 (#11 y #12)
+
+| Cambio | Dónde | Evita |
+|---|---|---|
+| Checkout del main de ahora (`ref: main`), no del commit del disparo | `redes.yml` | #11: una corrida encolada con el registro viejo |
+| Guardados con 3 intentos y `rebase --abort` entre intentos; si no se puede, el paso queda en rojo | `redes.yml` | #11: registro perdido sin aviso |
+| Cada red que publica queda en main apenas responde (plomería de git, commit `[skip ci]`); antes de publicar se trae lo de main; la unión es por red y nunca pisa algo publicado | `scripts/social/registro.mjs`, `publish.mjs` (`anotar`) | #11: un corte a mitad de turno |
+| Paso "Guardar el registro" después de publicar y en el guardado final; un registro ilegible vuelve al de main | `redes.yml`, `registro.mjs subir` | Commitear JSON con marcas de choque |
+| YouTube en el mismo bucle, después de Facebook, sin esperar a otra red; atrasadas de a 3 por corrida | `publish.mjs` (`decidirYoutube`) | #12 |
+| Antes de subir a YouTube: registro, huella `chehagamos-<pieza>` y título en los últimos 50 videos del canal | `publish.mjs` (`youtubeSinDuplicar`) | #11 en YouTube aunque se pierda el registro |
+| Historias de Instagram al final de la pieza (un video tarda hasta 6 min) | `publish.mjs` | Demoras en TikTok, Facebook y YouTube |
+
+Tests: `src/social/registro.test.ts` (repos de git de verdad: corte a mitad de turno, corrida con registro viejo,
+choque con otro push, sin red) y `src/social/youtube-turno.test.ts`.
 
 ## Reglas que quedan (también en `docs/REDES_PLAYBOOK.md` §25)
 

@@ -106,9 +106,9 @@ describe('motor editorial evolutivo 70/20/10', () => {
   it('el lunes gradúa con +15 % sobre el promedio, archiva lo que no llega y deja el motivo', () => {
     const reg = copia();
     const f = (id: string) => reg.formatos.find((x) => x.id === id)!;
-    Object.assign(f('anti-plan'), { pruebas_realizadas: 3, score_promedio: 2.4 });
-    Object.assign(f('zoom'), { pruebas_realizadas: 4, score_promedio: 1.1 });
-    Object.assign(f('clima'), { pruebas_realizadas: 2, score_promedio: 9 });
+    Object.assign(f('anti-plan'), { pruebas_realizadas: 6, piezas_con_datos: 6, score_promedio: 2.4 });
+    Object.assign(f('zoom'), { pruebas_realizadas: 7, piezas_con_datos: 6, score_promedio: 1.1 });
+    Object.assign(f('clima'), { pruebas_realizadas: 2, piezas_con_datos: 2, score_promedio: 9 });
     const { cambios, vara } = evolucionar(reg, 2, '2026-12-14');
     expect(vara).toBe(2.3);
     expect(f('anti-plan').estado).toBe('ALWAYS_ON');
@@ -118,9 +118,26 @@ describe('motor editorial evolutivo 70/20/10', () => {
     expect(cambios).toHaveLength(2);
     // Con una cuenta en 0 hace falta impacto real para graduar.
     const r2 = copia();
-    Object.assign(r2.formatos.find((x) => x.id === 'zoom')!, { pruebas_realizadas: 3, score_promedio: 0 });
+    Object.assign(r2.formatos.find((x) => x.id === 'zoom')!, { pruebas_realizadas: 6, piezas_con_datos: 6, score_promedio: 0 });
     evolucionar(r2, 0, '2026-12-14');
     expect(r2.formatos.find((x) => x.id === 'zoom')!.estado).toBe('ARCHIVED');
+  });
+
+  it('sin 6 piezas con datos reales no archiva ni gradúa nada: solo informa (auditoría LOOP-01)', () => {
+    // Lo que iba a pasar el lunes 14/12: formatos con 3 pruebas y un índice en 0 porque las redes no dan los datos.
+    const reg = copia();
+    const f = (id: string) => reg.formatos.find((x) => x.id === id)!;
+    Object.assign(f('zoom'), { pruebas_realizadas: 3, piezas_con_datos: 0, score_promedio: 0 });
+    Object.assign(f('anti-plan'), { pruebas_realizadas: 8, piezas_con_datos: 5, score_promedio: 9 });
+    const antes = reg.formatos.map((x) => x.estado);
+    const { cambios, informe } = evolucionar(reg, 0, '2026-12-14');
+    expect(cambios).toEqual([]);
+    expect(reg.formatos.map((x) => x.estado)).toEqual(antes);
+    expect(f('zoom').motivo_archivo).toBeUndefined();
+    const de = (id: string) => (informe as { id: string; a: string; motivo: string }[]).find((x) => x.id === id);
+    expect(informe).toHaveLength(2);
+    expect(de('anti-plan')).toMatchObject({ a: 'ALWAYS_ON', motivo: expect.stringMatching(/5 de 6 piezas con datos reales: sigue en TESTING/) });
+    expect(de('zoom')).toMatchObject({ a: 'ARCHIVED', motivo: expect.stringMatching(/0 de 6/) });
   });
 
   it('pide I+D con lo que gana y lo descartado, y solo acepta formatos nuevos con plantilla existente', () => {

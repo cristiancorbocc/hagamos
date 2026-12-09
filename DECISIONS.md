@@ -1,5 +1,32 @@
 # DECISIONS — MVP local HAGAMOS (2026-11-10)
 
+## Redes: nunca dos veces la misma pieza y YouTube en hora (09/12/2026, auditoría RED-01, RED-02 y LOOP-01)
+
+Pedido (plan inmediato de la auditoría, ítems 6 y 15): que el robot de redes publique en YouTube en hora y nunca dos
+veces la misma pieza, y que el motor de formatos deje de archivar a ciegas. Detalle técnico en
+`docs/AUDITORIA_REDES_PUBLICACION.md` (incidente 11).
+
+- **Causa de los duplicados** (08/12 22:00 en YouTube; 09/12 12:30 en Instagram, Facebook y YouTube): el respaldo de
+  GitHub llegó tarde y se encoló detrás del disparo del Worker. La corrida encolada arrancaba con el commit del momento
+  del disparo, sin el registro de la anterior, y volvía a publicar; después su guardado chocaba y el registro se perdía.
+  Arreglo: `redes.yml` hace checkout del main de ahora (`ref: main`) y todo guardado reintenta 3 veces.
+- **Otro duplicado del 08/12** (pieza de las 10:30): YouTube la subió a las 10:30 y otra vez a las 21:53, porque el
+  guardado de la primera subida se había perdido y el bloque viejo solo miraba el registro. Ahora también mira el canal.
+- **Registro por red** (`scripts/social/registro.mjs`): cada red que publica queda en main apenas responde (commit
+  "[skip ci] Redes: registro de …" con plomería de git: no toca lo que el robot tiene a medio guardar). La unión es
+  por red: lo que main sabe que salió nunca se pisa. Antes de publicar se trae lo de main. Un paso nuevo de
+  `redes.yml` sube lo que quedó local (omitidos, miniatura) y un registro ilegible vuelve al de main: nunca se commitea
+  JSON roto.
+- **YouTube, una red más del turno**: va en el mismo bucle, después de Facebook y antes de Threads, sin esperar a que
+  la pieza salga en otra red (6 de 46 Shorts salían en hora). Mismo margen que las otras (10 min antes a 6 h después);
+  lo atrasado se pone al día de a 3 por corrida. Antes de subir mira el registro, la huella (etiqueta
+  `chehagamos-<pieza>` en cada Short) y el mismo título en los últimos 50 videos del canal (3 unidades de cuota). Un
+  título igual de otra pieza no se sube (queda omitido con el motivo). Las historias de Instagram pasan al final.
+- **Motor de formatos y voz en solo informe**: `evolve-formats` y `voz-evolutiva` no gradúan ni archivan nada hasta
+  6 piezas con datos reales (retención medida o alguna interacción). El lunes 14/12 iba a graduar el cierre
+  "sin-vueltas" con 1 sola pieza con datos. Queda pendiente lo de fondo de LOOP-01: pruebas acumulativas, vistas como
+  percentil por red y los scores 3 y 2 de los fijos como "sin dato".
+
 ## Auditoría total: decisiones del dueño, 2.ª tanda (09/12/2026)
 
 Respuestas del dueño a las 11 definiciones pendientes (informe `docs/AUDITORIA_TOTAL_2026-12.md`, privado):
