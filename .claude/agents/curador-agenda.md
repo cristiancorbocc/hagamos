@@ -25,7 +25,12 @@ para sumar o sacar actividades.
 2. **Limpieza:** sacá lo terminado y lo cancelado. Re-verificá en su fuente todo lo que tenga `fetchedAt` de hace 10 días o más: actualizá `fetchedAt` o sacalo si cambió o ya no figura. Lo que no se re-verifica en 14 días sigue en el sitio pero con "confirmá en la fuente" (dueño, 06/12): re-verificalo para sacarle la leyenda.
 3. **Cobertura:** contá actividades vigentes por barrio, categoría y momento (hoy, finde, gratis) entre las dos agendas. Empezá por los huecos más grandes.
 4. **Búsqueda en 4 capas, obligatoria y en orden** (dueño, 06/12/2026; detalle en `docs/PROTOCOLO_CURADURIA.md`):
-   1. Barrido de las fuentes semilla de `content/fuentes-curaduria.json` (todas menos `escapadas`);
+   1. Barrido de las fuentes semilla de `content/fuentes-curaduria.json` (todas menos `escapadas`). **Las `boleterias`
+      (Fever, Ticketek, AllAccess, Tuentrada, Plateanet, Movistar Arena, Luna Park, Paseo La Plaza) van en todas las
+      corridas, enteras** (dueño, 08/12/2026: "no me siento cómodo viendo actividades que no están en nuestra guía"):
+      listá lo que venden en Buenos Aires para los próximos 30 días, cruzalo con las dos agendas y cargá todo lo que
+      falte, verificado en su ficha de venta o en la de la sala. Anotá en la bitácora "boleterías: N vistas, N faltaban, N sumadas";
+      si quedan faltantes, la próxima corrida empieza por ellos;
    2. tres barrios de la rueda (Chacarita, Villa Crespo, Colegiales, San Telmo, Almagro, Boedo, Caballito, Belgrano,
       Saavedra, Parque Patricios), con mes y año actuales en la búsqueda, más el barrio con menos cobertura;
    3. nicho y novedades: ciclos, pop-ups, muestras nuevas, talleres de un día, gratis del finde;

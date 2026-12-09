@@ -1,11 +1,12 @@
 {
   "_comentario": "Fuentes semilla de la Capa 1 del protocolo de curaduría (dueño, 06/12/2026). Las usan curador-agenda y curador-escapadas en cada corrida. 'estado' = lo que respondió la URL el día de 'revisado' (ok, bloquea, js, caida). Una fuente semilla sirve para encontrar planes; cada plan se verifica igual en su ficha propia. Si una URL cambia, se corrige acá con la fecha. Nunca se copian textos ni fotos de estas fuentes.",
-  "revisado": "2026-12-06",
+  "revisado": "2026-12-08",
   "categorias": {
     "cultura-museos": "Cultura y museos",
     "escena": "Teatro, cine y música",
     "ferias-aire-libre": "Ferias y aire libre",
     "gastronomia": "Gastronomía y aperturas",
+    "boleterias": "Boleterías y experiencias (barrido obligatorio en cada corrida, dueño 08/12/2026)",
     "escapadas": "Escapadas a 4 horas o menos de la Ciudad"
   },
   "fuentes": [
@@ -43,6 +44,15 @@
     { "id": "san-isidro", "nombre": "Municipio de San Isidro (Reserva Ribera Norte)", "categoria": "ferias-aire-libre", "url": "https://www.sanisidro.gob.ar/", "barrio": "San Isidro", "tipo": "oficial", "estado": "ok", "nota": "La reserva no tiene página propia que abra; buscar dentro del sitio del municipio." },
     { "id": "jardin-japones", "nombre": "Jardín Japonés", "categoria": "ferias-aire-libre", "url": "https://jardinjapones.org.ar/", "barrio": "Palermo", "tipo": "oficial", "estado": "ok", "nota": "Ciclos y festivales propios." },
     { "id": "jardin-botanico", "nombre": "Jardín Botánico Carlos Thays", "categoria": "ferias-aire-libre", "url": "https://buenosaires.gob.ar/jardinbotanico", "barrio": "Palermo", "tipo": "oficial", "estado": "bloquea", "nota": "403 el 06/12. Verificar actividades por la agenda de la Ciudad o Turismo BA." },
+
+    { "id": "fever", "nombre": "Fever (Candlelight, muestras inmersivas y experiencias)", "categoria": "boleterias", "url": "https://feverup.com/es/buenos-aires", "barrio": "Varios", "tipo": "boleteria", "estado": "ok", "nota": "Solo para descubrir y verificar la función puntual en su ficha de venta (hechos: qué, cuándo, dónde). Nunca textos, fotos ni precios. Su robots.txt permite leer las fichas (08/12). Lo que más falta en la guía: experiencias que la gente ve en redes." },
+    { "id": "ticketek", "nombre": "Ticketek", "categoria": "boleterias", "url": "https://www.ticketek.com.ar/", "barrio": "Varios", "tipo": "boleteria", "estado": "ok", "nota": "Solo para descubrir y verificar la función puntual en su ficha de venta (hechos: qué, cuándo, dónde). Nunca textos, fotos ni precios. Su robots.txt permite leer las fichas (08/12). Recitales grandes y teatro comercial. Si carga por JavaScript, plan B Firecrawl." },
+    { "id": "allaccess", "nombre": "AllAccess", "categoria": "boleterias", "url": "https://www.allaccess.com.ar/", "barrio": "Varios", "tipo": "boleteria", "estado": "ok", "nota": "Solo para descubrir y verificar la función puntual en su ficha de venta (hechos: qué, cuándo, dónde). Nunca textos, fotos ni precios. Su robots.txt permite leer las fichas (08/12). Gran Rex, Ópera y estadios." },
+    { "id": "tuentrada", "nombre": "Tuentrada", "categoria": "boleterias", "url": "https://www.tuentrada.com/", "barrio": "Varios", "tipo": "boleteria", "estado": "ok", "nota": "Solo para descubrir y verificar la función puntual en su ficha de venta (hechos: qué, cuándo, dónde). Nunca textos, fotos ni precios. Su robots.txt permite leer las fichas (08/12). Coliseo, Colón y otras salas." },
+    { "id": "plateanet", "nombre": "Plateanet", "categoria": "boleterias", "url": "https://www.plateanet.com/", "barrio": "San Nicolás", "tipo": "boleteria", "estado": "ok", "nota": "Solo para descubrir y verificar la función puntual en su ficha de venta (hechos: qué, cuándo, dónde). Nunca textos, fotos ni precios. Su robots.txt permite leer las fichas (08/12). Teatro de calle Corrientes." },
+    { "id": "movistar-arena", "nombre": "Movistar Arena", "categoria": "boleterias", "url": "https://www.movistararena.com.ar/", "barrio": "Villa Crespo", "tipo": "boleteria", "estado": "ok", "nota": "Solo para descubrir y verificar la función puntual en su ficha de venta (hechos: qué, cuándo, dónde). Nunca textos, fotos ni precios. Su robots.txt permite leer las fichas (08/12). Shows grandes: revisar la grilla completa del mes." },
+    { "id": "luna-park", "nombre": "Luna Park", "categoria": "boleterias", "url": "https://www.lunapark.com.ar/", "barrio": "San Nicolás", "tipo": "boleteria", "estado": "ok", "nota": "Solo para descubrir y verificar la función puntual en su ficha de venta (hechos: qué, cuándo, dónde). Nunca textos, fotos ni precios. Su robots.txt permite leer las fichas (08/12)." },
+    { "id": "paseo-la-plaza", "nombre": "Paseo La Plaza (stand-up y teatro)", "categoria": "boleterias", "url": "https://www.paseolaplaza.com.ar/", "barrio": "San Nicolás", "tipo": "boleteria", "estado": "ok", "nota": "Solo para descubrir y verificar la función puntual en su ficha de venta (hechos: qué, cuándo, dónde). Nunca textos, fotos ni precios. Su robots.txt permite leer las fichas (08/12). Stand-up: hueco señalado el 08/12." },
 
     { "id": "bares-notables", "nombre": "Bares Notables (Turismo BA)", "categoria": "gastronomia", "url": "https://turismo.buenosaires.gob.ar/es/article/bares-notables", "barrio": "Varios", "tipo": "oficial", "estado": "ok", "nota": "Base de bodegones y cafés históricos." },
     { "id": "ba-market", "nombre": "Buenos Aires Market", "categoria": "gastronomia", "url": "https://www.buenosairesmarket.com/", "barrio": "Varios", "tipo": "organizador", "estado": "ok", "nota": "Feria gastronómica itinerante por barrios." },

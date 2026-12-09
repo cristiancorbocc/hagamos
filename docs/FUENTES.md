@@ -27,7 +27,8 @@ Reglas de validación (las controlan los tests):
 | Palacio Libertad | Oficial | ✅ Integrada (JSON-LD) | Publica datos estructurados |
 | Teatro Colón, Teatro Cervantes, Cultura de la Nación, museos | Oficial | 🔜 Canal 2 | No publican datos estructurados; la rutina verifica sus funciones |
 | Alternativa Teatral | Privada (teatro independiente, ~3.000 obras) | 🤝 Acuerdo | Su listado no se puede leer sin recorrer página por página, y bloquean a quien lo hace. Pedir un feed. |
-| Ticketek, AllAccess, Passline, Plateanet, Tuentrada | Boleterías | 🤝 Acuerdo / Canal 2 | Páginas armadas por JavaScript, sin datos abiertos; Passline bloquea. Se verifican eventos puntuales. |
+| Fever, Ticketek, AllAccess, Tuentrada, Plateanet, Movistar Arena, Luna Park, Paseo La Plaza | Boleterías y experiencias | ✅ Canal 2, barrido en cada corrida (08/12/2026) | Su robots.txt deja leer las fichas. El curador las recorre enteras y carga lo que falta, verificado función por función, con sus palabras y sin precios. El importador automático sigue sin leerlas (acuerdo pendiente). |
+| Passline | Boletería | ⛔ No | Su robots.txt bloquea las fichas (`/ticket*`). |
 | Movistar Arena, Niceto, salas | Salas | 🔜 Canal 2 | Sin datos estructurados; se verifican los shows en su web. |
 | Eventbrite, Meetup | Plataformas | ⛔ No | Su robots.txt no permite leer los listados. Solo con su API oficial y acuerdo. |
 | Resident Advisor, Bandsintown | Música | ⛔ No | Bloquean el acceso automático. |
