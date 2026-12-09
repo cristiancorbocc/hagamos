@@ -1,5 +1,31 @@
 # DECISIONS — MVP local HAGAMOS (2026-11-10)
 
+## Sin hora de inicio, el plan sale igual (09/12/2026, dueño)
+
+- Dueño: "Si las fichas no dicen hora de inicio pero dicen el día, tenemos que averiguarla ya sea en redes sociales y/o
+  foros. Si no las encontramos, publicar el día igualmente. No puede quedar afuera el plan."
+- Reemplaza la regla del 06/12 noche ("sin hora de inicio se descarta"). En `src/events/qualityGate.ts` la falta de hora
+  pasa a **aviso**; la ficha del sitio muestra "Hora de inicio a confirmar en la fuente" (`sinHora()` en
+  `src/events/times.ts`). El curador busca la hora en redes oficiales, otras ticketeras y foros, y nunca la inventa.
+- Rescate del 09/12: se re-investigan los planes que habían quedado afuera por no tener hora (AllAccess, Paseo La Plaza,
+  agenda anual de la Ciudad, `content/curaduria/descartes.md`).
+
+## Curaduría ampliada: 6 verticales, dos modos y triangulación (09/12/2026, dueño)
+
+- Dueño: los curadores "dependen demasiado de un grupo acotado de fuentes semilla"; meta: la guía más completa de CABA
+  y escapadas, con 100 % de veracidad.
+- **Catálogo** (`content/fuentes-curaduria.json`): 84 fuentes en 6 verticales (ticketeras, salas, agenda pública,
+  gastronomía, cine y libros, escapadas) con `acceso`: `libre`, `fichas` (robots.txt deja leer fichas sueltas:
+  Eventbrite, Alternativa Teatral) o `solo-busqueda` (bloquea: Passline, La Tangente). Alpogo deja leer todo.
+- **Dos modos por corrida:** barrido (ticketeras y salas enteras, Firecrawl automático si WebFetch vuelve vacío) y
+  descubrimiento (≥12 búsquedas barrio + rubro + fecha de los próximos 7 a 14 días).
+- **Auto-aprendizaje:** cada fuente oficial nueva que da un plan válido entra al catálogo (`origen: "descubrimiento"`);
+  medios, blogs, agregadores y redes no son fuente. Sin planes en 3 corridas → `dormida`.
+- **Triangulación:** lo que viene de redes, medios, agregadores o ticketeras `solo-busqueda` entra solo si el organizador
+  confirma nombre, fecha, hora de inicio, lugar y barrio, y esa URL queda en `sourceUrl`. Siguen las reglas de oro:
+  nunca descartar un plan real y nunca publicar un dato inventado.
+- Firecrawl lee la clave también desde la copia principal cuando corre en un worktree (`archivosEnv()`).
+
 ## Fever y boleterías en la curaduría diaria (08/12/2026, dueño)
 
 - Dueño: "siento que nos faltan fuentes… no me siento cómodo viendo que hay actividades que no están en nuestra guía".

@@ -64,6 +64,11 @@ export function scheduleSegments(schedule: string): Segment[] {
   return segments;
 }
 
+/** Sin ninguna hora en el texto (dueño, 09/12/2026: el plan se publica igual con el día y "hora a confirmar"). */
+export function sinHora(e: Pick<AgendaEvent, 'schedule'>): boolean {
+  return scheduleSegments(e.schedule).length === 0;
+}
+
 /**
  * Hora de un día puntual. Si el texto distingue días, usa el tramo de ese día de la semana;
  * si no los distingue y hay un solo tramo, vale para todos. Sin certeza → null.

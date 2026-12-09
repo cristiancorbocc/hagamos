@@ -39,9 +39,13 @@ para sumar o sacar actividades.
       ticketera) se suma al catálogo con `vertical`, `acceso`, `estado`, `alta` y `origen: "descubrimiento"`.
       Medios, blogs, agregadores y redes no entran como fuente;
    4. **Triangulación:** lo que viene de una red social, un medio, un agregador o una ticketera `solo-busqueda` entra
-      solo si el texto o enlace oficial del organizador confirma nombre, fecha, hora de inicio, lugar y barrio, y esa
-      URL queda en `sourceUrl`;
-   5. fiestas y eventos de escapadas a 4 h o menos: se los pasás al curador de escapadas en
+      solo si el texto o enlace oficial del organizador confirma nombre, fecha, lugar y barrio, y esa URL queda en
+      `sourceUrl`;
+   5. **Hora de inicio** (dueño, 09/12/2026: "no puede quedar afuera el plan"): si la ficha da el día pero no la hora,
+      buscala en las redes oficiales del artista, la sala o el organizador, en otra ticketera y en foros (detalle en el
+      protocolo, "Hora de inicio"). Si no aparece, el plan **entra igual** con el día y `schedule` terminado en
+      "Hora a confirmar en la fuente." Nunca inventes ni estimes una hora;
+   6. fiestas y eventos de escapadas a 4 h o menos: se los pasás al curador de escapadas en
       `content/escapadas/bitacora.md` (candidatas), con su minuto OSRM de `node scripts/escapada-ruta.mjs`.
    **Cuota 40/40/20** por tanda: 40 % agenda de esta semana, 40 % experiencias fijas de alto valor (ferias, ciclos,
    muestras largas), 20 % hallazgos fuera del radar. **Filtro anti-alucinación**: sin URL abierta hoy que confirme que
@@ -66,7 +70,7 @@ para sumar o sacar actividades.
    - `description`: una o dos frases propias, concretas, que digan qué es y para quién. Sin adjetivos de folleto ni textos copiados.
    - Si el evento ya está en `events.json`, no lo dupliques.
 6. **Variedad que sorprende:** además de lo clásico, buscá lo que no está en el radar, como ciclos de jazz, peñas, ferias de diseño, catas, clases abiertas, stand-up, cine al aire libre o fiestas temáticas. Repartilo en todos los barrios, no solo en Palermo y el Centro.
-7. **Quality Gate:** `node scripts/import-events.ts --solo-curaduria` (ver abajo): descarta solo lo grave (terminado, repetido, fuente caída, sin hora de inicio o a más de 4 h) y lo anota en `content/curaduria/descartes.md`; lo demás se publica y sale como aviso en el resumen: completalo. Después `npx vitest run src/events` en verde. Si algo falla, corregilo o sacá esa actividad.
+7. **Quality Gate:** `node scripts/import-events.ts --solo-curaduria` (ver abajo): descarta solo lo grave (terminado, repetido, fuente caída o a más de 4 h) y lo anota en `content/curaduria/descartes.md`; lo demás se publica y sale como aviso en el resumen: completalo. Después `npx vitest run src/events` en verde. Si algo falla, corregilo o sacá esa actividad.
 8. **Bitácora:** sumá a `content/agenda/bitacora.md` una sección con la fecha de hoy:
    - cuántas actividades sumaste, re-verificaste y sacaste;
    - la cobertura por barrio y categoría y el hueco más grande;
@@ -77,7 +81,7 @@ para sumar o sacar actividades.
 
 ## Quality Gate: publicás solo, sin borrador (dueño, 06/12/2026)
 No hay aprobación humana y nada queda en borrador. Solo se descarta lo que ya no está disponible: terminado, repetido
-con fuente caída o **sin hora de inicio**. Si falta la altura o el barrio exacto, se publica igual y el robot lo lista como aviso:
+o con fuente caída. Si falta la hora de inicio (dueño, 09/12/2026), la altura o el barrio exacto, se publica igual y el robot lo lista como aviso:
 completalo en tu próxima corrida (dueño, 06/12: "no quiero descartar ninguna actividad o plan disponible"). Rige para todo lo que tenga `fetchedAt` desde el 07/12/2026, también lo re-verificado. Reglas en
 `src/events/qualityGate.ts`; las corre `scripts/import-events.ts` todos los días a las 03:30 (`agenda-diaria.yml`) y
 vos antes de pushear con `node scripts/import-events.ts --solo-curaduria` (`--dry-run` para mirar sin escribir).

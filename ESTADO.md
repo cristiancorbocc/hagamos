@@ -33,29 +33,22 @@ Horas de Buenos Aires (UTC−3).
 
 ## Cambios recientes (lo último arriba)
 
-- **08/12 noche — Fever y boleterías:** el curador barre en cada corrida Fever, Ticketek, AllAccess, Tuentrada, Plateanet, Movistar Arena, Luna Park y Paseo La Plaza y carga lo que falte. Corrida de puesta al día lanzada el 08/12. El parte del orquestador suma "Cobertura de la agenda" (hoy 241 planes; flojos: fiestas 9, ferias 1, gastronomía 3, stand-up 2).
+- **08/12 noche y 09/12 — Curaduría ampliada (dueño: "la guía más completa de CABA, con 100 % de veracidad"):**
+  catálogo `content/fuentes-curaduria.json` de 84 fuentes en 6 verticales (ticketeras, salas, agenda pública,
+  gastronomía, cine y libros, escapadas) con campo `acceso` (libre, fichas, solo-busqueda). Cada corrida hace **barrido**
+  (ticketeras y salas enteras, Firecrawl automático) y **descubrimiento** (≥12 búsquedas barrio + rubro + fecha), suma
+  sola las fuentes oficiales nuevas y **triangula** lo que viene de redes o medios (`docs/PROTOCOLO_CURADURIA.md`).
+  Corrida de boleterías del 08/12: +48 planes (Fever 31, La Trastienda 10, Tuentrada 6, AllAccess 1; agenda curada
+  136 → 184). Firecrawl ahora encuentra la clave desde los worktrees. El parte del orquestador marca "Cobertura de la
+  agenda" (mínimos: 300 planes, 15 fiestas, 10 ferias, 10 gastronomía, 10 stand-up). Pendiente: corrida de prueba de 7
+  días del 09/12 (`content/curaduria/prueba-2026-12-09.md`); AllAccess y Paseo La Plaza casi nunca publican hora de
+  inicio: desde el 09/12 se busca en redes y foros y, si no aparece, el plan sale igual con el día. Luna Park en receso.
 
-- 08/12 (dueño: "el mini mapa… que sea real, no una referencia"): el mini-mapa de placas y videos es **el mapa real**
-  de OpenStreetMap (calles, parques, cementerios, agua, vías; "© OpenStreetMap", ODbL) con alfiler o recorrido
-  numerado. `scripts/social/mapa-real.mjs --cola` baja y guarda la geometría en `content/social/mapas/` (~25 KB por
-  lugar); los robots dibujan sin red. Sin datos, la pieza sale **sin mapa** (nunca el damero falso) y "Adelantar" la
-  redibuja cuando el mapa está. Zoom propio para lugares enormes (`ZOOM_LUGAR`; Chacarita, dueño 08/12). Pendiente: Overpass es lento (502
-  seguido); el robot baja lo que falta con tope de 4 min. Próximo paso: el 09/12 a la mañana confirmar en la corrida de
-  "Adelantar" de la noche que las 8 piezas del 09/12 se redibujaron (zona segura + mapa real, `sinMapa` vacío).
-
-- 08/12 (dueño: "zonas seguras y buenas prácticas de cada medio"): **una sola zona segura** para todo
-  (`scripts/social/zonas-seguras.json`, la más estricta de las 5 redes: 9:16 x 80–880, y 290–1360). Placas, formatos,
-  video y Remotion la usan; cada texto se mide al dibujar y un test exige cero afuera. Arreglado: número y mapa de las
-  placas animadas en la franja de abajo, subtítulos bajo el título de Shorts, textos bajo los botones. Copy por red
-  (`buenas-practicas.mjs`): título de Shorts por palabra, Facebook con 3 hashtags y gancho aparte, avisos "⚠" en
-  `validate.mjs`, video fuera de 3–90 s frenado. Lo de hoy y mañana se redibuja solo en "Adelantar" (nunca en el
-  turno). Doc: `docs/REDES_BUENAS_PRACTICAS.md`.
-
-- 08/12, redes, resto del día (detalle en `DECISIONS.md`, `docs/AUDITORIA_REDES_PUBLICACION.md` y playbook §20 a §26):
-  música propia de `banco-musical/` en todo video (fuera el chiptune); auditoría "en tiempo y en forma" (las 15:30 no
-  salió por 5 piezas sin placas: ahora el robot dibuja lo que falte, arma solo el video del turno, publica aunque falle
-  un paso previo y adelanta videos después); 12 formatos con tope 2/día, vigencia 7 días y sello humano; reservas aptas
-  para feriado. 👤 Pasar a privado en YouTube Studio los viejos BaL24Ls9tVY e IH5IphQsGmI (el token del robot no puede).
+- 08/12, redes (detalle en `DECISIONS.md`, `docs/REDES_BUENAS_PRACTICAS.md`, `docs/AUDITORIA_REDES_PUBLICACION.md`):
+  mini-mapa = mapa real de OpenStreetMap (`mapa-real.mjs`, sin datos sale sin mapa); una sola zona segura
+  (`zonas-seguras.json`) medida en cada texto; copy por red (`buenas-practicas.mjs`); música propia en todo video;
+  robot "en tiempo y en forma" (dibuja lo que falte, publica aunque falle un paso previo); 12 formatos, tope 2/día,
+  vigencia 7 días. 👤 Pasar a privado en YouTube Studio BaL24Ls9tVY e IH5IphQsGmI (el token del robot no puede).
 - 08/12: **orquestador / COO** (`.claude/agents/orquestador.md`, `/orquestar`, parte en `content/orquestador/parte.md`;
   rutinas `trig_01QtiEXT7aiEsLT9WwvieiR6` 11:30 y `trig_01KdVxuxq7giM4YksDwSk6fT` 23:30). Propuestas de difusión por
   mail a diario a las 9 (`docs/PROPUESTAS_DIFUSION.md`). Firecrawl pasado a v2 (v1 se apaga el 10/12).
@@ -110,7 +103,7 @@ Horas de Buenos Aires (UTC−3).
 - Mirar el Lighthouse del CI tras el deploy (local 07/12: portada 96 y TBT 93 ms con hidratación; /hoy/palermo 84–85,
   TBT 436–517 ms, CLS 0: candidato a aliviar, el trozo de la página carga fotos, decisor y agenda) y en GA4 `salida_*`,
   `vote`, `decisor*`, `share` con `salida_whatsapp`.
-- Ningún plan disponible se descarta (dueño, 06/12 noche): el Quality Gate solo saca lo terminado, repetido, con fuente caída, sin hora de inicio o a más de 4 h; el resto sale con aviso y el curador lo completa.
+- Ningún plan disponible se descarta (dueño, 06/12 noche): el Quality Gate solo saca lo terminado, repetido, con fuente caída o a más de 4 h (sin hora de inicio sale igual con el día desde el 09/12); el resto sale con aviso y el curador lo completa.
 - Muchas fichas de lugares no tienen `source` (47 de 267; 32 tampoco tienen fecha de verificación): a esas 32 no se
   les pueden afirmar atributos en redes hasta verificarlas. La foto del Parque Saavedra en Commons es del "Barrio Parque Saavedra": revisar que muestre el parque.
 - Galería: 31 lugares con foto exacta sin extras (Floralis, MALBA, Areco, Barrio Chino…): sumar `extra` en `place-photos.json`.
@@ -129,6 +122,7 @@ Horas de Buenos Aires (UTC−3).
 ## Próximos pasos
 
 0. 09/12 11:30: el orquestador verifica agenda en verde, `visual.json`, informe de redes y `traffic` en GA4.
+0b. 09/12: revisar `content/curaduria/prueba-2026-12-09.md` (corrida de prueba de 7 días) y que la rutina de las 01:00 del 10/12 haga los dos modos (bitácora con "ticketeras:" y la lista de búsquedas); la "Cobertura de la agenda" del parte debería subir.
 1. 09/12 en adelante: en GA, `blog_cta` (arriba contra final) y el test (cuántos llegan al resultado) con la medición
    ya limpia; comparar las sesiones desde Argentina contra la semana anterior.
 2. SEO: páginas de Navidad, Año Nuevo y findes de enero listas con días de anticipación (lo que hoy trae Google).

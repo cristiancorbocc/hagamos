@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest';
 import { AGENDA_EVENTS } from './agenda';
-import { momentosDe, scheduleSegments, startDateTime, timeLabel, timeOn } from './times';
+import { momentosDe, scheduleSegments, sinHora, startDateTime, timeLabel, timeOn } from './times';
 
 const on = (schedule: string, iso: string) => {
   const info = timeOn({ schedule }, iso);
@@ -87,5 +87,13 @@ describe('momentosDe (filtro Tarde / Noche)', () => {
   });
   it('sin hora publicada no se adivina', () => {
     expect(momentosDe({ schedule: 'Sábado y domingo' }, dia)).toEqual([]);
+  });
+});
+
+describe('plan sin hora de inicio (dueño, 09/12/2026)', () => {
+  it('se reconoce para mostrar "hora a confirmar" sin inventar una hora', () => {
+    expect(sinHora({ schedule: 'Sábado 19 de diciembre. Hora a confirmar en la fuente.' })).toBe(true);
+    expect(timeOn({ schedule: 'Sábado 19 de diciembre' }, '2026-12-19')).toBeNull();
+    expect(sinHora({ schedule: 'Sábado 19 de diciembre, 21 h.' })).toBe(false);
   });
 });

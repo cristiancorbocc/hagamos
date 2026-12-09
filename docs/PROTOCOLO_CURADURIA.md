@@ -52,13 +52,27 @@ Se mantienen las dos reglas de oro: **nunca descartar un plan real y disponible*
 inventado**. Para todo plan que aparece en una **red social** (Instagram, Facebook, TikTok, X) de un local o espacio,
 en una cartelera secundaria (medio, blog, agregador, Songkick, Bandsintown) o en una ticketera `solo-busqueda`:
 - antes del Quality Gate hay que confirmar en el **texto o el enlace oficial del organizador** (su sitio, su ficha de
-  venta o la página de la sala) estos 5 datos: **nombre del evento, fecha, hora de inicio, lugar y barrio, y la URL
-  verificable** que queda en `sourceUrl`;
+  venta o la página de la sala) estos datos: **nombre del evento, fecha, lugar y barrio, y la URL verificable** que queda en
+  `sourceUrl`, más la **hora de inicio** si la da (si no, ver "Hora de inicio");
 - si el único lugar donde figura es la cuenta oficial del propio espacio en una red (sin web), vale esa publicación
-  como fuente siempre que muestre los 5 datos y sea de la cuenta oficial (enlazada desde su web, verificada o la misma
+  como fuente siempre que muestre esos datos y sea de la cuenta oficial (enlazada desde su web, verificada o la misma
   que figura en Turismo BA); se anota `sourceName` con la cuenta;
 - con un dato que no cierra entre dos fuentes (fecha u hora distintas), manda la del organizador; si no hay
   organizador que lo diga, el plan no entra hoy y queda en la bitácora para la próxima corrida.
+
+## Hora de inicio: se busca y, si no aparece, el plan sale igual (dueño, 09/12/2026)
+"Si las fichas no dicen hora de inicio pero dicen el día, tenemos que averiguarla en redes sociales y/o foros. Si no la
+encontramos, publicar el día igualmente. No puede quedar afuera el plan."
+1. Si la ficha oficial da el día pero no la hora, buscala en este orden: cuenta oficial del artista, la sala o el
+   organizador en redes (Instagram, Facebook, X, TikTok), otra ticketera que venda la misma función, la agenda de la
+   sala, y foros o comunidades (Reddit, grupos públicos, Songkick o Bandsintown con link a la venta). WebSearch con
+   "<artista o evento> <sala> <fecha> horario" y "<evento> apertura de puertas".
+2. Si la encontrás, va en `schedule` y la bitácora anota de dónde salió ("hora: Instagram oficial de la sala"). Una
+   hora de foro o de un tercero vale solo si coincide con otra fuente o con el patrón de la sala; si no, no se usa.
+   "Apertura de puertas" se escribe como tal ("puertas 20 h"), nunca como hora del show.
+3. Si no la encontrás, el plan se publica igual con el día: `schedule` = "Sábado 19 de diciembre. Hora a confirmar en
+   la fuente." La ficha del sitio muestra "Hora de inicio a confirmar en la fuente" y el Quality Gate lo deja como aviso
+   para buscarla de nuevo en la próxima corrida. Nunca se inventa ni se estima una hora.
 
 ## Escapadas a 4 horas o menos (validación OSRM)
 - Fiestas regionales y gastronómicas, estancias, lagunas, pueblos rurales, circuitos históricos o de naturaleza.
@@ -83,8 +97,8 @@ se rellena con algo dudoso.
 
 ## Filtro anti-alucinación
 Regla del dueño (06/12/2026): "no quiero descartar ninguna actividad o plan disponible". Lo único innegociable es
-que exista y siga disponible según una fuente abierta hoy (punto 1) y, en la agenda, que tenga hora de inicio (dueño,
-06/12 noche). El resto de los puntos 2 y 3 se completa siempre que la fuente lo dé; si no, el plan entra igual
+que exista y siga disponible según una fuente abierta hoy (punto 1). La hora de inicio ya no frena (dueño, 09/12/2026:
+"no puede quedar afuera el plan"; ver "Hora de inicio" abajo). El resto de los puntos 2 y 3 se completa siempre que la fuente lo dé; si no, el plan entra igual
 ("confirmá en la fuente") y el Quality Gate lo deja con un aviso. En el sitio, lo no re-verificado en 14 días se sigue
 viendo con "Confirmá fecha y horario en la fuente" hasta que termine.
 1. **URL fuente verificada**: abierta con WebFetch/curl hoy, y que diga lo que escribimos. Que responda 200 no
@@ -101,8 +115,8 @@ Si la fuente trae el costo, mejor: `free: true` si es gratis y `pago: true` si c
 
 ## Qué descarta el Quality Gate y qué no (dueño, 06/12/2026)
 - **Descarta:** lo que ya terminó, lo repetido, la fuente que ya no existe (404/410 o dominio caído), datos rotos
-  (fechas inválidas), plan sin hora de inicio (dueño, 06/12 noche) y escapadas a más de 4 h reales.
-- **Publica igual, con aviso en la corrida diaria:** dirección sin altura, barrio no oficial, verificación
+  (fechas inválidas) y escapadas a más de 4 h reales.
+- **Publica igual, con aviso en la corrida diaria:** sin hora de inicio (desde el 09/12/2026), dirección sin altura, barrio no oficial, verificación
   de más de 14 días, fuente que bloquea robots, km o minutos mal declarados. El curador lo completa en la próxima
   corrida; nunca se borra por eso.
 

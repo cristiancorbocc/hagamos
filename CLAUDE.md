@@ -74,7 +74,7 @@ número 1 del mundo para Buenos Aires (best-in-class). HAGAMOS es nombre de trab
 | `scripts/ga-report.mjs`, `reporte-diario.mjs`, `reporte-semanal.mjs`, `semanal.mjs` | Reportes y resumen del lunes |
 | `scripts/security/gate.mjs` | Control de seguridad (secretos, historial, workflows, cabeceras, dependencias) |
 | `.claude/skills/watch/watch.mjs` | Mirar un video local con pocos cuadros (solo manual, nunca en workflows) |
-| `scripts/firecrawl-scrape.mjs` | Plan B de los curadores: Markdown de páginas con JavaScript (Firecrawl, `FIRECRAWL_API_KEY`) |
+| `scripts/firecrawl-scrape.mjs` | Curadores: Markdown de páginas con JavaScript (Firecrawl, `FIRECRAWL_API_KEY`; automático si WebFetch vuelve vacío; en worktrees lee la clave de la copia principal) |
 | `scripts/check-*.mjs` | Peso, idioma ("app"), ortografía, JSON-LD y SEO técnico (`check-seo.mjs --reporte` → `content/seo/auditoria.md`) |
 | `scripts/qa-visual.mjs` | Capturas celular/compu, claro/oscuro, axe |
 | `scripts/qa-flujos.mjs` | Recorridos de UX en el celular (volver con filtros, sin pantallas vacías, barra fija, táctiles) |
@@ -122,7 +122,8 @@ Node local en Windows: `C:\Users\ACER\.local\node`.
 - **Contenido:** SEO/GEO/AEO primero y best-in-class (`docs/PLAN_BLOG.md`). Ante la duda, menos y mejor.
   Los artículos del blog se publican solos si pasan `src/blog/quality.test.ts` y el check. La curaduría de planes y
   escapadas es 100% autónoma (06/12/2026) con el Quality Gate (`src/events/qualityGate.ts`, a diario 03:30 ART).
-  Nunca se descarta un plan disponible: solo sale lo terminado, repetido, con fuente caída, sin hora de inicio o a más de 4 h;
+  Nunca se descarta un plan disponible: solo sale lo terminado, repetido, con fuente caída o a más de 4 h;
+  sin hora de inicio se busca en redes y foros y, si no aparece, sale igual con el día (dueño, 09/12/2026);
   si falta otro dato (altura, barrio, costo) se publica igual con aviso para completarlo (dueño, 06/12/2026). Nunca queda en borrador.
   Siguen con aprobación del dueño: propuestas del motor de crecimiento (`context/`), gastos, permisos y credenciales.
 - **Plata y cuentas:** no gastar, no crear cuentas, no conectar servicios, no mandar mensajes, no cambiar permisos
@@ -147,6 +148,7 @@ Node local en Windows: `C:\Users\ACER\.local\node`.
 |---|---|
 | Principios y marca (manda sobre todo) | `docs/PRINCIPIOS.md`, skill `hagamos-brand`, `.agents/brand-profile.md` |
 | Contenido, lugares y blog | skills `hagamos-content`, `hagamos-lugares`, `geo-aeo-architect`; `docs/PLAN_BLOG.md`, `docs/FUENTES.md` |
+| Curaduría de agenda y Escapadas (fuentes, dos modos, triangulación) | `docs/PROTOCOLO_CURADURIA.md`, `content/fuentes-curaduria.json`, agentes `curador-agenda` y `curador-escapadas` |
 | SEO / GEO (corre solo, diario) | `docs/SEO_GEO.md`; skills `hagamos-seo-geo`, `seo-audit`, `schema`, `ai-seo`; `content/seo/prioridades.md` |
 | Redes | `docs/REDES_PLAYBOOK.md`, `.claude/commands/social-8x4.md`, skill `hagamos-redes-calidad`; perfil y armonía de feed: `docs/IDENTIDAD_PERFILES_REDES.md`; zonas seguras y prácticas por red: `docs/REDES_BUENAS_PRACTICAS.md` |
 | UX/UI y código | `docs/UX_UI.md` (agente `guardian-ux`), skills `hagamos-ux-ui`, `web-dev`, `hagamos-engineering`, `hagamos-qa`; `impeccable` solo para mejoras visuales |

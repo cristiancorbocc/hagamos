@@ -9,7 +9,7 @@ import { useCardImage } from '../components/PhotoScope';
 import { PageHeading } from '../components/PageHeading';
 import { eventSummary } from '../events/eventSummary';
 import { AGENDA_EVENTS, displayTitle, eventWhatsappUrl, formatDates, formatDay, mapsUrl, needsReconfirm, nextDate, proximasFunciones } from '../events/agenda';
-import { eventTimeLine, timeLabel, timeOn } from '../events/times';
+import { eventTimeLine, sinHora, timeLabel, timeOn } from '../events/times';
 import { todayInBuenosAires, type AgendaEvent } from '../events/importer';
 import { zoneOf } from '../events/zones';
 import { BackLink, Link } from '../router';
@@ -85,6 +85,7 @@ export function EventDetailPage({ id, events = AGENDA_EVENTS, now }: { id: strin
           <dt>Días y horarios</dt>
           <dd>
             {e.schedule}
+            {sinHora(e) && <span className="event-reconfirm"> Hora de inicio a confirmar en la fuente.</span>}
             {needsReconfirm(e, today) && (
               <span className="event-reconfirm"> Lo verificamos el {formatShort(e.fetchedAt)}: confirmalo en la fuente antes de ir.</span>
             )}
