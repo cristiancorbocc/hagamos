@@ -135,3 +135,4 @@ Horas de Buenos Aires (UTC−3).
 2. SEO: páginas de Navidad, Año Nuevo y findes de enero listas con días de anticipación (lo que hoy trae Google).
 3. Lunes 14/12: primera corrida de `evolve-formats.mjs` y primera lectura de reels de prueba.
 4. Seguir sumando 10–15 lugares por día hasta la meta 10x (750).
+- 09/12/2026 (SEO/GEO diario): contenido corto en 0 (rondas visibles en /juegos/famoso-por-barrio), títulos de Café Plaza y Acuario Bar; próximo paso: páginas de Navidad/31/12 y medir quick wins desde el 20/12.

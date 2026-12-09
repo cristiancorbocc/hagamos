@@ -385,6 +385,19 @@ function Armado({ inicial, guardada, onEmpezar, onRetomar, onDescartar }: { inic
           Seguir
         </button>
       </form>
+
+      <section className="juego-rondas" aria-labelledby="juego-rondas-titulo">
+        <h2 id="juego-rondas-titulo" className="section-title">
+          Las 6 rondas de Famoso por barrio
+        </h2>
+        <ol>
+          {RONDAS.map((r) => (
+            <li key={r.n}>
+              <strong>{r.titulo}</strong> {r.como} <span className="juego-nota">Puntos: {r.puntos}.</span>
+            </li>
+          ))}
+        </ol>
+      </section>
     </div>
   );
 }

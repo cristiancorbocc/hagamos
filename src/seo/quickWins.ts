@@ -23,6 +23,10 @@ export const PLACE_SEO_TITLES: Readonly<Record<string, readonly string[]>> = {
   // "hormiga negra almagro" (11,3), "peñon del aguila puerto madero" (7,8) — 08/12/2026
   'hormiga-negra-almagro': ['Hormiga Negra Almagro: cervecería propia en Lavalle, qué pedir y cómo llegar', 'Hormiga Negra en Almagro: cervecería'],
   'penon-del-aguila-puerto-madero': ['Peñón del Águila, Puerto Madero: cervecería sobre el agua y cómo llegar', 'Peñón del Águila en Puerto Madero'],
+  // "café plaza caballito" (6), "cafe plaza parque rivadavia" (8), "confiteria plaza caballito" (10) — 09/12/2026
+  'cafe-plaza-caballito': ['Café Plaza Caballito: bar notable sobre Rivadavia y cómo llegar', 'Café Plaza, bar notable en Caballito'],
+  // "acuario bar fotos" (7), "bar acuario" (13) — 09/12/2026
+  'acuario-bar': ['Acuario Bar Retiro: coctelería en el Edificio Bonet y cómo llegar', 'Acuario Bar, coctelería en Retiro'],
   // "la biela buenos aires" (59)
   'la-biela': ['La Biela, el café de Recoleta: historia y cómo llegar', 'La Biela, café de Recoleta'],
 };
