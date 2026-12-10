@@ -10,16 +10,16 @@
 | Vistas | Likes | Render | Duración | Título |
 |---|---|---|---|---|
 | 68 | 0 | placas | 15 a 25 s | ¿Mito o verdad? 3 leyendas de barrio en Buenos Aires #Shorts |
-| 61 | 0 | remotion-versus | 15 a 25 s | Sívori o Arte Popular: 2 museos de Palermo #Shorts |
-| 56 | 0 | remotion-ruta | 15 a 25 s | La Boca sin Caminito: 3 museos a pie #Shorts |
+| 62 | 0 | remotion-versus | 15 a 25 s | Sívori o Arte Popular: 2 museos de Palermo #Shorts |
+| 55 | 0 | remotion-ruta | 15 a 25 s | La Boca sin Caminito: 3 museos a pie #Shorts |
 | 48 | 0 | remotion-versus | 15 a 25 s | Bellas Artes o Prohibido No Tocar: 2 museos de Recoleta #Shorts |
 | 30 | 0 | placas | 15 a 25 s | 5 paradas en Chacarita para una tarde libre #Shorts |
 
 ## Render del video
 | Valor | n | Vistas prom. | Likes prom. |
 |---|---|---|---|
-| remotion-ruta | 1 (poco) | 56 | 0 |
 | remotion-versus | 2 (poco) | 55 | 0 |
+| remotion-ruta | 1 (poco) | 55 | 0 |
 | placas | 9 | 20 | 0 |
 
 ## Duración
