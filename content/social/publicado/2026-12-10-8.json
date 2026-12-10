@@ -15,5 +15,15 @@
     "url": "https://www.facebook.com/reel/2517558022068137",
     "format": "reel",
     "at": "2026-12-10T23:30:10.110Z"
+  },
+  "youtube": {
+    "id": "g9GshJjqMJ8",
+    "url": "https://www.youtube.com/shorts/g9GshJjqMJ8",
+    "privacy": "public",
+    "requested": "public",
+    "locked": false,
+    "at": "2026-12-10T23:30:14.416Z",
+    "titulo": "El Viejo Almacén, tanguería de San Telmo: 3 datos #Shorts",
+    "huella": "chehagamos-2026-12-10-8"
   }
 }
