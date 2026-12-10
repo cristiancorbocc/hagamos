@@ -1,5 +1,5 @@
 // Subida del sitio a Cloudflare desde GitHub (dueño, 10/12/2026: «Avancemos con tu recomendación»).
-import { readFileSync } from 'node:fs';
+import { readdirSync, readFileSync } from 'node:fs';
 import { describe, expect, it } from 'vitest';
 // @ts-expect-error módulo JS de scripts sin tipos
 import { ROBOTS } from '../../scripts/lib/alarma.mjs';
@@ -108,8 +108,11 @@ describe('workflows', () => {
   it('los robots que suben algo que se ve en el sitio piden la subida (su push no dispara el flujo solo)', () => {
     expect(leer('.github/workflows/agenda-diaria.yml')).toContain('node scripts/subida/cloudflare.mjs avisar "agenda diaria"');
     expect(leer('.github/workflows/analytics-diario.yml')).toContain('node scripts/subida/cloudflare.mjs avisar "analytics diario"');
-    // Redes guarda con scripts/social/guardar.mjs, que pide la subida si lo guardado no es todo [skip ci].
-    expect(leer('.github/workflows/redes.yml')).toMatch(/env:\n {6}SUBIDA_TOKEN: \$\{\{ github\.token \}\}/);
+    // Los flujos que guardan con scripts/social/guardar.mjs le dan el token: sin él, guardar.mjs no pide la subida y
+    // no avisa (pasó con redes-prueba-video.yml, 10/12/2026).
+    const conGuardar = readdirSync('.github/workflows').filter((f) => leer(`.github/workflows/${f}`).includes('node scripts/social/guardar.mjs'));
+    expect(conGuardar).toEqual(expect.arrayContaining(['redes.yml', 'redes-prueba-video.yml']));
+    for (const f of conGuardar) expect(leer(`.github/workflows/${f}`), f).toMatch(/env:\n {6}SUBIDA_TOKEN: \$\{\{ github\.token \}\}/);
     expect(leer('scripts/social/guardar.mjs')).toContain('avisarSubida(');
   });
 

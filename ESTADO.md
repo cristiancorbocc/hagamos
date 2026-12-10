@@ -153,11 +153,12 @@ Horas de Buenos Aires (UTC−3).
 ## Próximos pasos
 
 0a. 10/12: primera mañana con la alarma prendida (se espera el aviso de Agenda) y con la limpieza de GitHub en la rutina de las 9; en el turno de las 8, una sola historia por pieza.
-0c. Subida a Cloudflare: la 1.ª corrida (push de 8618dc31, 10/12 00:50) dio verde y avisó que faltan las llaves. El 10/12
-   desde las 03:30, que la Agenda y Redes generen corridas `repository_dispatch` en verde: sin ellas, el aviso de los
-   robots no anda, y eso hay que arreglarlo antes de apagar Cloudflare. Con las llaves: que suba la vista previa y la
-   compruebe (`https://subida-directa.hagamos.pages.dev/version.json` con el commit). Si anda, pedirle al dueño que apague
-   la construcción automática y confirmar la primera subida a producción (`www.chehagamos.com/version.json`).
+0c. Subida a Cloudflare (sin llaves todavía: cada corrida decide y avisa, no sube). 10/12: 13 corridas en verde. La Agenda
+   (05:48) y Analytics (06:38) ya piden la subida solos (`repository_dispatch`). Falta ver la primera de Redes, en el primer
+   turno que guarde placas o videos. La revisión programada cada 30 min GitHub la corrió solo 3 veces en 7 h: es red de
+   seguridad, no la vía principal. Con las llaves: que suba la vista previa y la compruebe
+   (`https://subida-directa.hagamos.pages.dev/version.json` con el commit). Si anda, pedirle al dueño que apague la
+   construcción automática y confirmar la primera subida a producción (`www.chehagamos.com/version.json`).
 0b. 10/12: que la rutina de las 01:00 haga los dos modos (bitácora con "Ticketeras" y la lista de búsquedas) y ataque ferias, gastronomía y stand-up desde la agenda mensual de la Ciudad y LINDA; posible script que lea la hora de AllAccess (`startDateString`) solo.
 0e. 11/12: en GA4, que las visitas de los posts sigan llegando como `facebook / social / pagina`,
    `threads / social / perfil` y `youtube / social / shorts` con los links cortos, y que bajen `facebook.com / referral`

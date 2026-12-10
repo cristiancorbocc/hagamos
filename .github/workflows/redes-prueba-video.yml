@@ -24,6 +24,9 @@ jobs:
     runs-on: ubuntu-latest
     # video.mjs corta a los 14 minutos; la instalación y los ejemplos suman unos minutos más.
     timeout-minutes: 30
+    # guardar.mjs pide la subida del sitio a Cloudflare para que el video de prueba se vea (subida-cloudflare.yml).
+    env:
+      SUBIDA_TOKEN: ${{ github.token }}
     steps:
       - uses: actions/checkout@v5
         with:
