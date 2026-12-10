@@ -402,7 +402,18 @@ export const titleKey = (t: string) =>
 const overlaps = (a: AgendaEvent, b: AgendaEvent) => a.start <= b.end && b.start <= a.end;
 
 /** Misma actividad: el mismo id, o el mismo título con fechas que se superponen. */
-export const mismoPlan = (a: AgendaEvent, b: AgendaEvent) => a.id === b.id || (titleKey(a.title) === titleKey(b.title) && overlaps(a, b));
+export const mismoPlan = (a: AgendaEvent, b: AgendaEvent) => {
+  if (a.id === b.id) return true;
+  if (!overlaps(a, b)) return false;
+  const ta = titleKey(a.title);
+  const tb = titleKey(b.title);
+  if (ta === tb) return true;
+  // Mismo lugar y mismo día, y un título es el otro con "en <sala>" al final (la curada suma la sala): es el mismo plan.
+  const va = titleKey(a.venue ?? '');
+  if (!va || va !== titleKey(b.venue ?? '')) return false;
+  const [corto, largo] = ta.length <= tb.length ? [ta, tb] : [tb, ta];
+  return corto.split(' ').length >= 3 && largo.startsWith(`${corto} en `);
+};
 
 /** Cuánto aporta una ficha: entradas, descripción, dirección y la lectura más reciente. */
 const richness = (e: AgendaEvent) =>

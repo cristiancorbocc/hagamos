@@ -238,6 +238,14 @@ describe('sin duplicados', () => {
     expect(out.map((e) => e.id)).toEqual(['b']);
   });
 
+  it('la curada suma "en <sala>" al título: mismo plan, queda uno', () => {
+    const out = dedupeEvents([
+      mk('tba-x', 'Fiesta Back to the 80s', 'Turismo', '2026-12-10'),
+      mk('cur-x', 'Fiesta Back to the 80s en Teatro San Martín', 'AllAccess', '2026-12-08', { ticketUrl: 'https://e' }),
+    ]);
+    expect(out).toHaveLength(1);
+  });
+
   it('dos fuentes: queda la ficha con entradas', () => {
     const out = dedupeEvents([mk('t', 'Esperando a Godot', 'Turismo', '2026-11-12'), mk('c', 'Esperando a Godot', 'CT', '2026-11-12', { ticketUrl: 'https://e' })]);
     expect(out.map((e) => e.id)).toEqual(['c']);

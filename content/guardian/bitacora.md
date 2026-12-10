@@ -2,6 +2,12 @@
 
 Lo más nuevo arriba. Cada entrada: qué se arregló, qué quedó pendiente y por qué. Lo que necesita al dueño empieza con "👤 Para el dueño:".
 
+## Guardián (2026-12-10) — jueves (nube)
+- Reporte del robot (09/12): 893 páginas, 0 problemas; 4 fuentes sin responder (centroculturalrecoleta.org con ERR_SSL_WRONG_VERSION_NUMBER por tercer día seguido, movistararena.com.ar con TypeError): del lado del robot/sitio, no son 404; se re-verifican a mano si siguen mañana.
+- `npm run check` fallaba: (1) ortografía, 10 palabras válidas de la agenda importada (pogo, youtuber, ochentosa, folk escocés…) sumadas a `.cspell/palabras.txt`; (2) SEO, título repetido entre `cur-fiesta-back-to-the-80s-vorterix` y `tba-krze3v` (mismo plan, el título curado suma "en <sala>"). `mismoPlan` ahora los junta (mismo lugar y día, un título es el otro + "en …"), con test; queda visible la copia que dura más y la otra oculta sin borrarse.
+- Volátiles: sin cambios en lo más viejo (≈8 días); nada que re-verificar. Jueves (llms.txt, /api): cubierto por el check (prerender los genera).
+- `qa:visual` y `seguridad --prod` no corridos (sin Chromium/red en la sesión).
+
 ## Guardián (2026-12-09) — miércoles (nube)
 - Reporte del robot (08/12): 800 páginas, 1 problema: fuente 404 de `cur-biarritz-semana-cine-lugones-2026`; ese ítem ya no está en `curated-events.json` (lo sacó el Quality Gate), nada que arreglar. 2 fuentes de centroculturalrecoleta.org con ERR_SSL_WRONG_VERSION_NUMBER por segundo día seguido: se re-verifican mañana si se repite (el robot las ve desde Actions; puede ser del lado del sitio).
 - `events.json` ya tiene `fetchedAt` del 09/12: el importador volvió a correr. Cierro el pendiente de ayer.
