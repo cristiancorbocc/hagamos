@@ -1,7 +1,9 @@
 # CLAUDE.md — Che, hagamos (www.chehagamos.com)
 
 Instrucciones permanentes. Corto a propósito: el detalle vive en `docs/` y en las skills (`.claude/skills/`).
-Respondé al dueño siempre en español rioplatense.
+Respondé al dueño siempre en español rioplatense. Todo lo que le pidas va con **paso a paso detallado** (dueño,
+10/12/2026): dónde entrar, qué tocar con el nombre exacto, qué copiar y dónde pegarlo, y cómo saber que salió bien. Sus
+comandos, con la ruta completa de Node (`& "C:\Users\ACER\.local\node\node.exe" …`): en su PowerShell `node` solo no anda.
 
 ## ⚠️ Protocolo obligatorio de auto-memoria (regla crítica)
 

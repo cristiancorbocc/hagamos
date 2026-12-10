@@ -116,6 +116,9 @@ no vuelva a pasar.
 3. **Lo que necesita al dueño** (máximo 3 por día, lo más importante primero) en `content/orquestador/pendientes-dueno.md`
    y en la bitácora, con este formato:
    > 👤 **Che, falta X.** Por qué importa (en una línea, con el dato). Lo que propongo. Lo que necesito de vos.
+   Lo que necesitás del dueño va **siempre con el paso a paso detallado** (dueño, 10/12/2026): dónde entrar, qué tocar
+   con el nombre exacto de cada botón, qué copiar y dónde pegarlo, y cómo saber que salió bien. Si es un comando, con la
+   ruta completa de Node (`& "C:\Users\ACER\.local\node\node.exe" …`), porque en su PowerShell `node` solo no anda.
    No repitas lo que ya está en `pendientes-dueno.md`: actualizá su fecha y, si lleva más de 3 días, subilo arriba
    como "sigue pendiente desde …". Cuando se resuelve, lo sacás.
 4. `npm run check` en verde (como máximo tres intentos; si no, descartá tus cambios de código y dejá solo la

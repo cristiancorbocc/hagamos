@@ -1,5 +1,16 @@
 # DECISIONS — MVP local HAGAMOS (2026-11-10)
 
+## Meta en un solo portfolio y pedidos con paso a paso (10/12/2026, dueño)
+
+- **Meta:** el dueño quiere todo en el portfolio *Che, Hagamos.* («Se van a mezclar los temas»). La App **Che hagamos**,
+  que nació en el portfolio de su agencia, se muda ahí con el camino oficial de Meta: Revisión → Verificación → Quitar,
+  y después Iniciar verificación, eligiendo *Che, Hagamos.*. Ahí sale el token de un usuario del sistema, que no vence,
+  para `IG_TOKEN` y `FB_TOKEN`. Meta no documenta qué pasa con los tokens viejos al mudar la App. Por eso se hace todo
+  en una sentada y entre dos turnos de publicación (`docs/REDES_CONEXION.md`).
+- **Pedidos al dueño:** todo lo que se le pide va con paso a paso detallado: dónde entrar, qué tocar, qué copiar y
+  dónde pegarlo, y cómo saber que salió bien (`CLAUDE.md`, `.claude/agents/orquestador.md`). Sus comandos llevan la ruta
+  completa de Node, porque en su PowerShell `node` solo no anda.
+
 ## Cloudflare: GitHub arma el sitio y lo sube con Wrangler (10/12/2026, dueño)
 
 El dueño preguntó «¿Cómo optimizamos? No quiero que nada pare, pero tampoco quiero encarecer el proyecto». Ante la

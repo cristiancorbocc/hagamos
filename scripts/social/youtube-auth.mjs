@@ -1,7 +1,9 @@
 // Conexión inicial con YouTube (una sola vez). La corre el DUEÑO en su compu: pide el ID y el secreto del cliente de
 // Google, abre el permiso en el navegador, recibe la respuesta sola (no hay que copiar ninguna dirección) y deja el
 // YT_REFRESH_TOKEN copiado en el portapapeles, sin mostrarlo en pantalla.
-// Uso: node scripts/social/youtube-auth.mjs
+// Uso, en PowerShell (`node` solo no anda en la compu del dueño: va la ruta completa):
+//   Set-Location C:\HAGAMOS_Paquete_Claude_v1.4
+//   & "C:\Users\ACER\.local\node\node.exe" scripts/social/youtube-auth.mjs
 import { execFileSync, spawn } from 'node:child_process';
 import { createServer } from 'node:http';
 import { createInterface } from 'node:readline/promises';
@@ -48,8 +50,9 @@ if (!data.refresh_token) throw new Error(`Google no devolvió el permiso: ${data
 try {
   execFileSync(process.platform === 'win32' ? 'clip' : 'pbcopy', { input: data.refresh_token });
   console.log('\n✅ Listo. El YT_REFRESH_TOKEN quedó COPIADO en el portapapeles (no se muestra por seguridad).');
-  console.log('   GitHub → Settings → Secrets and variables → Actions → New repository secret:');
-  console.log('   Name: YT_REFRESH_TOKEN   ·   Secret: pegá (Ctrl+V)   ·   Add secret\n');
+  console.log('   GitHub → hagamos → Settings → Secrets and variables → Actions → Repository secrets:');
+  console.log('   · Si YT_REFRESH_TOKEN ya está: el lápiz de esa fila → pegá (Ctrl+V) en Value → Update secret.');
+  console.log('   · Si no está: New repository secret → Name: YT_REFRESH_TOKEN · Secret: pegá (Ctrl+V) → Add secret.\n');
 } catch {
   console.log(`\nNo pude copiarlo al portapapeles. Cargá esto como YT_REFRESH_TOKEN en GitHub (no lo compartas):\n\n${data.refresh_token}\n`);
 }

@@ -6,12 +6,16 @@ Decisión del dueño (02/12/2026): el agente trabaja con autonomía, o sea que p
 1. **Todos los días a las 7:00** (rutina en la nube) el agente mira datos y tendencias, arma la publicación del día (`content/social/cola/<fecha>.json`): carrusel de imágenes o video vertical. Dibuja las placas, las revisa, redacta respuestas a comentarios y sube todo al repo. Los tests bloquean links rotos, datos sin fuente y la palabra "app".
 2. **Turnos cada día**, a cargo de GitHub Actions (`.github/workflows/redes.yml`):
    - si toca video, lo arma antes del turno y lo sube al sitio;
-   - publica a las 08:00, 12:30, 17:30 y 21:30 (Instagram, Facebook, TikTok y YouTube);
+   - publica a las 08:00, 12:30, 15:30, 18:30, 20:30 y 22:00 (6 turnos por día desde el 10/12/2026; 4 desde el 30/01/2027);
    - manda las respuestas a comentarios;
    - baja métricas y comentarios nuevos a `content/social/datos/`, sin nombres de usuario.
 3. Al otro día el agente lee esos datos y ajusta temas, formatos y horarios.
 
 **Freno de mano:** en GitHub → Settings → Secrets and variables → Actions → Variables, creá `SOCIAL_PAUSED` = `true`. Así no se publica ni se responde nada hasta que lo borres. Para cortar todo de raíz, revocá el acceso desde Instagram o TikTok.
+
+**Comandos en tu compu:** en PowerShell, `node` solo no anda (no está en la lista de programas de Windows). Primero
+`Set-Location C:\HAGAMOS_Paquete_Claude_v1.4` y después el script con la ruta completa de Node, por ejemplo
+`& "C:\Users\ACER\.local\node\node.exe" scripts/social/youtube-auth.mjs` (10/12/2026).
 
 ## Antes: crear las cuentas (las creás vos)
 Usá el mismo perfil en las dos redes, porque la consistencia ayuda a que buscadores e IAs reconozcan la marca:
@@ -29,7 +33,7 @@ Usá el mismo perfil en las dos redes, porque la consistencia ayuda a que buscad
 1. En Instagram, entrá a Configuración → Tipo de cuenta y pasala a **cuenta profesional** (Empresa). Es gratis.
 2. En **developers.facebook.com** entrá con tu Facebook. La primera vez te pide registrarte como desarrollador, que también es gratis.
 3. Andá a **Mis apps → Crear app**. Como caso de uso elegí *"Administrar mensajes y contenido en Instagram"* (Instagram API) y como nombre poné "Che hagamos". Va a ser la misma app para los anuncios.
-4. Dentro de la app, entrá a **Casos de uso → Personalizar → API setup with Unified login**. Te pide un **portfolio comercial**: se usó el de la agencia del dueño.
+4. Dentro de la app, entrá a **Casos de uso → Personalizar → API setup with Unified login**. Te pide un **portfolio comercial**: se usó el de la agencia del dueño. El 10/12/2026 el dueño pidió mudarla al portfolio *Che, Hagamos.*: ver "Todo Meta en el portfolio *Che, Hagamos.*".
 5. En **Roles de la app**, agregá `chehagamos` como **Evaluador de Instagram** y aceptá la invitación en instagram.com/accounts/manage_access/ (pestaña *Invitaciones de prueba*).
 6. En el paso 1, creá la configuración desde la plantilla *API de Instagram (inicio de sesión unificado)*: token de **usuario del sistema**, que **no vence**. En los permisos tiene que figurar `instagram_basic`, `instagram_content_publish`, `instagram_manage_comments` e `instagram_manage_insights`. Como URL de redireccionamiento poné `https://www.chehagamos.com/redes`.
 7. En **Generar tokens de acceso**, tocá **Agregar cuenta**, entrá con @chehagamos y después **Generar token**. El token empieza con `EAA…` y se muestra una sola vez.
@@ -94,20 +98,79 @@ El robot publica en la página lo mismo que en Instagram y en el mismo turno: el
 2. Elegí **"Administrar todo en tu página"** y agregalo.
 3. Adentro, verificá que figuren `pages_manage_posts`, `pages_read_engagement`, `pages_show_list` y `read_insights`.
 
-**4. Token que no vence.**
-1. Entrá a **business.facebook.com**, cambiá arriba a la izquierda al **portfolio de la agencia** (el de la App Che hagamos: un usuario del sistema solo usa apps de su propio portfolio) y andá a **Configuración → Usuarios → Usuarios del sistema**. Elegí el que tiene la App o Instagram. **No sirve** el **Conversions API System User** del portfolio *Che, Hagamos.*: lo creó Meta para el píxel y el 10/12/2026 solo ofrecía 3 permisos de anuncios.
-2. En **Activos asignados**, en la fila de la página **Che, Hagamos.**, tocá **Administrar**, activá **Control total** y tocá **Guardar**: tiene que quedar "Acceso total". Si la página no figura: **Asignar activos → Páginas → Che, Hagamos.** Si tampoco aparece ahí, la página no está compartida con la agencia: en el portfolio *Che, Hagamos.* → Cuentas → Páginas → Che, Hagamos. → **Asignar socio** → ID del portfolio de la agencia → Control total.
-3. Tocá **Generar token**:
-   - **App:** Che hagamos
-   - **Caducidad:** Nunca
-   - **Permisos:** tildá `pages_manage_posts`, `pages_read_engagement`, `pages_show_list` y `read_insights`
-4. Tocá **Generar** y copiá el token. Se muestra una sola vez.
+**4. Token que no vence.** Se genera en el portfolio *Che, Hagamos.*, con la App ya mudada ahí: pasos 4 a 6 de "Todo
+Meta en el portfolio *Che, Hagamos.*" (abajo). El mismo token sirve para `FB_TOKEN` y para `IG_TOKEN`.
 
-**5. GitHub.** Entrá a **Settings → Secrets and variables → Actions → New repository secret** y cargá:
-- `FB_TOKEN`: el token
-- `FB_PAGE_ID`: el número de la página. Está en la página → **Información → Transparencia de la página → ID de la página**, o en business.facebook.com → Páginas.
+**5. GitHub.** Además del token, `FB_PAGE_ID`: el número de la página. Está en la página → **Información →
+Transparencia de la página → ID de la página**, o en business.facebook.com → Páginas.
 
 Desde ese momento, el robot publica en Facebook en cada turno. Meta deja hasta 30 reels por día por API: alcanza de sobra para 4.
+
+## Todo Meta en el portfolio *Che, Hagamos.* (dueño, 10/12/2026)
+
+La App **Che hagamos** nació en el portfolio de la agencia del dueño (paso 4 de Instagram). El dueño quiere todo en el
+portfolio *Che, Hagamos.*, para no mezclar temas. Además, un usuario del sistema solo usa las apps de su propio
+portfolio: por eso el de *Che, Hagamos.* (el "Conversions API System User", que Meta creó para el píxel) solo ofrecía 3
+permisos de anuncios. Con la App mudada, ese portfolio genera el token de Facebook e Instagram, y la agencia queda afuera.
+
+**Cuándo:** todo de una vez (unos 20 minutos) y entre dos turnos de publicación (08:00, 12:30, 15:30, 18:30, 20:30 y
+22:00): empezá apenas termine uno, nunca en la media hora antes del siguiente. Meta no dice qué pasa con los tokens
+viejos al mudar la App, y puede que `IG_TOKEN` deje de andar en ese momento: por eso el token nuevo va a GitHub en la
+misma sentada. Threads, YouTube, TikTok y Pinterest no se tocan.
+
+**Paso 1. Ver que seas administrador y dónde está cada cosa (3 minutos, no cambia nada).**
+1. developers.facebook.com → **Mis apps** → **Che hagamos** → menú izquierdo **Roles de la app → Roles**: al lado de tu
+   nombre tiene que decir **Administrador**. Anotá el **Identificador de la app** (está en **Configuración de la app →
+   Básica**).
+2. business.facebook.com → arriba a la izquierda, elegí el portfolio **de la agencia** → **Configuración** (la tuerca,
+   abajo a la izquierda) → **Usuarios → Personas** → vos con **Control total**. Repetilo en el portfolio *Che, Hagamos.*.
+3. En el portfolio *Che, Hagamos.* → **Configuración → Cuentas → Páginas**: tiene que figurar *Che, Hagamos.* Y en
+   **Cuentas → Cuentas de Instagram**: *chehagamos*. Si alguna de las dos no está ahí, **frená** y mandame una captura
+   de esa lista en los dos portfolios: mudar una página o una cuenta tiene sus propios pasos y, mal hecho, se puede
+   perder el acceso.
+
+**Paso 2. Sacar la App del portfolio de la agencia (3 minutos).** Es el camino que indica Meta ("Transfer Meta App
+Ownership").
+1. developers.facebook.com → **Mis apps** → **Che hagamos**.
+2. Menú izquierdo: **Revisión → Verificación** (en inglés, *Review → Verification*).
+3. Tocá **Quitar** (*Remove*). Te lleva a la configuración del portfolio de la agencia, en **Apps**, con *Che hagamos* ya
+   elegida.
+4. Arriba a la derecha, tocá **Quitar** otra vez y confirmá. La App **no se borra**: solo deja de estar en ese portfolio.
+
+**Paso 3. Ponerla en *Che, Hagamos.* (2 minutos).**
+1. Volvé a developers.facebook.com → **Che hagamos** → **Revisión → Verificación**.
+2. Tocá **Iniciar verificación** (*Start Verification*).
+3. En la ventana que se abre, elegí **Che, Hagamos.** y confirmá. Que el portfolio no esté verificado no importa. Si en
+   vez de la lista te pide documentos de la empresa, frená y mandame una captura.
+4. Para comprobarlo: business.facebook.com → portfolio *Che, Hagamos.* → **Configuración → Cuentas → Apps**: tiene que
+   figurar *Che hagamos*.
+
+**Paso 4. El usuario del sistema (5 minutos), en el portfolio *Che, Hagamos.*.**
+1. **Configuración → Usuarios → Usuarios del sistema → Agregar**. Nombre: `Robot redes`. Rol: **Administrador**. Tocá
+   **Crear usuario del sistema**. Si no te deja crear otro, elegí el **Conversions API System User**: con la App ya en
+   este portfolio, sirve igual.
+2. Con ese usuario elegido, tocá **Asignar activos** y hacelo tres veces:
+   - **Apps** → *Che hagamos* → activá **Control total** → **Asignar activos**.
+   - **Páginas** → *Che, Hagamos.* → **Control total** → **Asignar activos**.
+   - **Cuentas de Instagram** → *chehagamos* → **Control total** → **Asignar activos**.
+
+**Paso 5. El token (3 minutos), en esa misma pantalla.**
+1. Tocá **Generar token** (o **Generar nuevo token**).
+2. **App:** *Che hagamos*. **Caducidad del token:** **Nunca**.
+3. **Permisos:** tildá estos 11: `business_management`, `pages_show_list`, `pages_read_engagement`,
+   `pages_manage_posts`, `pages_manage_engagement`, `pages_read_user_content`, `read_insights`, `instagram_basic`,
+   `instagram_content_publish`, `instagram_manage_comments` e `instagram_manage_insights`. Si falta alguno, es que a la
+   App le falta el caso de uso: developers.facebook.com → *Che hagamos* → **Casos de uso** → "Administrar todo en tu
+   página" o "Administrar mensajes y contenido en Instagram" → **Personalizar** → **Agregar** al lado del permiso. Después
+   volvé a **Generar token**.
+4. Tocá **Generar token** y **copialo**: empieza con `EAA` y se muestra una sola vez. No lo pegues en ningún chat.
+
+**Paso 6. GitHub (3 minutos).**
+1. github.com/cristiancorbocc/hagamos → **Settings** → menú izquierdo **Secrets and variables → Actions**.
+2. En **Repository secrets**, fila `IG_TOKEN` → el **lápiz** → pegá el token en **Value** → **Update secret**.
+3. Fila `FB_TOKEN` → el **lápiz** → pegá **el mismo token** → **Update secret**.
+4. `IG_USER_ID` y `FB_PAGE_ID` no cambian.
+5. Avisale a Claude: revisa el turno siguiente en Instagram y en Facebook y, si una red da error, lo trae con el motivo.
 
 ## Threads (unos 15 minutos, una sola vez)
 
@@ -144,7 +207,7 @@ palabras que la gente busca, texto alternativo y un tablero por tema (los crea s
 3. **La App:** developers.pinterest.com → My apps → **Connect app** (con la misma cuenta). Nombre "Che hagamos",
    sitio `https://www.chehagamos.com`, uso "publicar pines de nuestro sitio en nuestra cuenta". En la App, **Redirect
    URIs**: `http://localhost:8085/` (exacto).
-4. **El permiso (5 minutos):** en tu compu, `node scripts/social/pinterest-auth.mjs`. Pide el App ID y el App secret,
+4. **El permiso (5 minutos):** en tu compu, `& "C:\Users\ACER\.local\node\node.exe" scripts/social/pinterest-auth.mjs` (desde la carpeta del proyecto). Pide el App ID y el App secret,
    abre Pinterest, tocás "Dar acceso" y te deja el `PINTEREST_REFRESH_TOKEN` copiado (no se muestra).
 5. **GitHub → Settings → Secrets and variables → Actions:** `PINTEREST_APP_ID`, `PINTEREST_APP_SECRET` y
    `PINTEREST_REFRESH_TOKEN`. En **Variables**: `PINTEREST_SANDBOX` = `true` (la App arranca en acceso de prueba).
@@ -171,19 +234,13 @@ El robot contesta en Instagram, Facebook, YouTube y Threads lo que escribe el So
   Son dos lugares distintos (aclarado el 09/12/2026, porque el permiso solo en la App no alcanza):
   1. **La App** (developers.facebook.com → Mis apps → Che hagamos → Casos de uso → "Administrar todo en tu página" →
      Personalizar): los dos permisos tienen que figurar en la lista; si falta alguno, **Agregar**.
-  2. **La página en el usuario del sistema del portfolio de la agencia**, que es donde está la App (business.facebook.com
-     → cambiar al portfolio de la agencia → Configuración → Usuarios → Usuarios del sistema → el que tiene la App o
-     Instagram): en **Activos asignados**, fila de la página **Che, Hagamos.** → **Administrar** → **Control total** →
-     **Guardar**. Tiene que decir "Acceso total". El 10/12/2026 se probó con el **Conversions API System User** del
-     portfolio *Che, Hagamos.* y no sirve: Meta lo creó para el píxel, no ve la App y solo ofrece `ads_management`,
-     `ads_read` y `business_management`.
-  3. **El token**, en esa misma pantalla → **Generar token**: App Che hagamos, caducidad Nunca, y tildar los 6:
-     `pages_manage_posts`, `pages_read_engagement`, `pages_show_list`, `read_insights`, `pages_manage_engagement` y
-     `pages_read_user_content`. Si la App no aparece en la lista: **⋯ → Asignar activos → Apps → Che hagamos → Control
-     total**, y volver a **Generar token**. El token nuevo reemplaza `FB_TOKEN` en GitHub (Settings → Secrets and
-     variables → Actions → `FB_TOKEN` → Update); el viejo sigue andando hasta ese momento. El robot pide con él el token
-     de la página (`fbPageToken`), así que publica y responde como la página.
-- **YouTube:** volvé a correr `node scripts/social/youtube-auth.mjs` (ya pide `youtube.force-ssl`) y reemplazá
+  2. **La App, la página y la cuenta de Instagram en el usuario del sistema del portfolio *Che, Hagamos.*,** con la App
+     ya mudada ahí, y **el token** con los 11 permisos: pasos 1 a 6 de "Todo Meta en el portfolio *Che, Hagamos.*". Hasta
+     el 10/12/2026 la App estaba en el portfolio de la agencia, y por eso el **Conversions API System User** de *Che,
+     Hagamos.* no la veía y solo ofrecía `ads_management`, `ads_read` y `business_management`. El token nuevo reemplaza
+     `FB_TOKEN` e `IG_TOKEN`. El robot pide con él el token de la página (`fbPageToken`), así que publica y responde como
+     la página.
+- **YouTube:** volvé a correr `youtube-auth.mjs` (ya pide `youtube.force-ssl`; el comando con la ruta de Node, arriba) y reemplazá
   `YT_REFRESH_TOKEN`: el token actual no deja leer ni contestar comentarios. Google ya no deja ver ni copiar el
   secreto de un cliente después de crearlo: en el cliente "robot redes" tocá **Add secret** (Agregar secreto), copiá
   el secreto nuevo en ese momento, usalo en el script y cargalo también en `YT_CLIENT_SECRET`. El secreto viejo puede
@@ -217,11 +274,12 @@ Después andá a **Público → Publicar app → Confirmar** (queda "En producci
 
 **4. Cliente.** En **Clientes → Crear cliente**, elegí el tipo **App de escritorio** con el nombre "robot redes". Copiá el **ID de cliente** y el **Secreto** y cargalos en GitHub (Settings → Secrets and variables → Actions → New repository secret) como `YT_CLIENT_ID` y `YT_CLIENT_SECRET`.
 
-**5. Permiso (un minuto).** En PowerShell, **en tu compu**, dentro de la carpeta del proyecto:
+**5. Permiso (un minuto).** En PowerShell, **en tu compu**, de a un comando por vez (`node` solo no anda: va la ruta completa):
 ```
-node scripts/social/youtube-auth.mjs
+Set-Location C:\HAGAMOS_Paquete_Claude_v1.4
+& "C:\Users\ACER\.local\node\node.exe" scripts/social/youtube-auth.mjs
 ```
-Pegá el ID y el Secreto cuando los pida. Se abre Google: elegí la cuenta del canal y aceptá. Si dice "Google no verificó esta app", tocá **Configuración avanzada → Ir a Che hagamos**, porque es tu propio proyecto. La llave queda copiada: cargala como secreto `YT_REFRESH_TOKEN`.
+Pegá el ID y el Secreto cuando los pida. Se abre Google: elegí la cuenta del canal y aceptá. Si dice "Google no verificó esta app", tocá **Configuración avanzada → Ir a Che hagamos**, porque es tu propio proyecto. La llave queda copiada: cargala como secreto `YT_REFRESH_TOKEN` (si ya existe, el lápiz de esa fila → pegar → **Update secret**).
 
 **YouTube igual que las otras redes** (dueño, 07/12/2026 noche): cada pieza del día sube a YouTube en su mismo turno, en orden; si alguna quedó atrás se recupera en la corrida siguiente (hasta 3 por corrida, tope 12 por día). Causa raíz del faltante: el código creía que cada subida costaba 1.600 de las 10.000 unidades diarias y se frenaba en 5 (primero las de ayer, después 5 turnos); hoy `videos.insert` tiene su propio cupo de 100 subidas por día. Un carrusel que va a YouTube también arma su video (con voz). Nunca una pieza de otro día.
 
