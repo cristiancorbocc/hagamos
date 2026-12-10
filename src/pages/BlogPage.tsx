@@ -26,6 +26,9 @@ import {
   type Post,
 } from '../blog/posts';
 import { budgetAllowed, audiencesOf } from '../domain/recommender';
+import { enLink } from '../i18n/enLinks';
+import { EN_KIND } from '../places/en';
+import { placePath } from '../places/paths';
 import { PLACES } from '../places/places';
 import { postCover } from '../photos/covers';
 import { CardPhoto } from '../components/CardPhoto';
@@ -103,11 +106,22 @@ function BlockView({ block: b, index, en = false }: { block: Block; index: numbe
             ).slice(0, b.limit ?? 6);
       return (
         <ul className="card-list">
-          {list.map((p) => (
-            <li key={p.id}>
-              <PlaceCard place={p} en={en} why={b.type === 'places' ? b.notes?.[p.id] : undefined} />
-            </li>
-          ))}
+          {list.map((p) => {
+            // En inglés (PRO-04): la ficha en inglés si existe; si no, la de castellano, avisada y con hrefLang="es".
+            const link = en ? enLink(placePath(p.id)) : null;
+            return (
+              <li key={p.id}>
+                <PlaceCard
+                  place={p}
+                  en={en}
+                  why={b.type === 'places' ? b.notes?.[p.id] : undefined}
+                  to={link?.to}
+                  inSpanish={link?.spanish}
+                  kindLabel={en ? EN_KIND[p.kind] : undefined}
+                />
+              </li>
+            );
+          })}
         </ul>
       );
     }
@@ -131,14 +145,18 @@ function BlockView({ block: b, index, en = false }: { block: Block; index: numbe
         </ul>
       );
     }
-    case 'cta':
+    case 'cta': {
+      // En inglés, como las tarjetas: su par en inglés si existe; si no, lo dice (PRO-04).
+      const link = en ? enLink(b.to) : { to: b.to, spanish: false };
       return (
         <p className="blog-cta">
-          <Link to={b.to} className="btn btn--primary" data-ev="blog_cta" data-ev-type="post" data-ev-label={b.to}>
+          <Link to={link.to} hrefLang={link.spanish ? 'es' : undefined} className="btn btn--primary" data-ev="blog_cta" data-ev-type="post" data-ev-label={link.to}>
             {b.label}
+            {link.spanish && ' (in Spanish)'}
           </Link>
         </p>
       );
+    }
     case 'table':
       return (
         <div className="blog-table-wrap" role="region" aria-label={b.caption} tabIndex={0}>
@@ -188,14 +206,18 @@ function BlockView({ block: b, index, en = false }: { block: Block; index: numbe
   }
 }
 
-function TagChips({ tags, en = false }: { tags: readonly BlogTag[]; en?: boolean }) {
+/**
+ * Temas de una guía en castellano. Las guías en inglés no los llevan (PRO-04, 10/12/2026): cada tema abre una lista de
+ * guías en castellano, y en inglés el índice es /en/guides.
+ */
+function TagChips({ tags }: { tags: readonly BlogTag[] }) {
   if (tags.length === 0) return null;
   return (
-    <ul className="tag-list" aria-label={en ? 'Topics in this guide' : 'Temas de esta guía'}>
+    <ul className="tag-list" aria-label="Temas de esta guía">
       {tags.map((t) => (
         <li key={t}>
           <Link to={tagPath(t)} className="tag-chip" data-ev="blog_filter" data-ev-type="post" data-ev-label={t}>
-            {en ? BLOG_TAGS[t].labelEn : BLOG_TAGS[t].label}
+            {BLOG_TAGS[t].label}
           </Link>
         </li>
       ))}
@@ -312,7 +334,7 @@ function PostView({ post: raw }: { post: Post }) {
         {t.by} · Che, hagamos · {formatDate(post.updated ?? post.published, en)} · {readingMinutes(post)} {t.read}
         {post.verified && <> · {t.verified} {formatDate(post.verified, en)}</>}
       </p>
-      <TagChips tags={post.tags ?? []} en={en} />
+      {!en && <TagChips tags={post.tags ?? []} />}
       {post.alternate && postBySlug(post.alternate)?.status === 'published' && (
         <p className="blog-meta" lang="es">
           <Link to={postPath(post.alternate)} hrefLang={en ? 'es-AR' : 'en'}>

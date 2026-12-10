@@ -20,9 +20,31 @@ export function PlacePhoto({ place: p, priority = false, en = false }: { place: 
   return <CardPhoto src={img.src} illustrative={img.illustrative} alt={alt} priority={priority} en={en} />;
 }
 
-/** Un lugar recomendado: qué es, dónde queda y cómo llegar. Sin horarios ni precios (cambian). */
-/** `priority`: es la primera tarjeta que se ve al abrir la página (su foto se carga ya, no en diferido). */
-export function PlaceCard({ place: p, headingLevel = 3, why, en = false, priority = false }: { place: Place; headingLevel?: 2 | 3; why?: string; en?: boolean; priority?: boolean }) {
+/**
+ * Un lugar recomendado: qué es, dónde queda y cómo llegar. Sin horarios ni precios (cambian). `priority`: es la primera
+ * tarjeta que se ve al abrir la página (su foto se carga ya, no en diferido). En inglés (guías, auditoría PRO-04): `to`
+ * es la ficha en inglés si existe y `kindLabel` el tipo en inglés; `inSpanish` dice que la ficha de destino está en
+ * castellano: lo avisa antes del clic y el link lleva hrefLang="es".
+ */
+export function PlaceCard({
+  place: p,
+  headingLevel = 3,
+  why,
+  en = false,
+  priority = false,
+  to,
+  kindLabel,
+  inSpanish = false,
+}: {
+  place: Place;
+  headingLevel?: 2 | 3;
+  why?: string;
+  en?: boolean;
+  priority?: boolean;
+  to?: string;
+  kindLabel?: string;
+  inSpanish?: boolean;
+}) {
   const Heading = headingLevel === 2 ? 'h2' : 'h3';
   // Un solo sello, el más pesado (Michelin, ranking, Icónico, Bar Notable), para que se entienda por qué está (09/12/2026).
   const sello = en ? null : selloDeTarjeta(p);
@@ -30,18 +52,35 @@ export function PlaceCard({ place: p, headingLevel = 3, why, en = false, priorit
     <article className="card place-card" aria-labelledby={`pl-${p.id}`}>
       <PlacePhoto place={p} priority={priority} en={en} />
       <div className="card-top">
-        <span className="badge badge--category">{p.kind}</span>
+        <span className="badge badge--category">{kindLabel ?? p.kind}</span>
         {sello && <span className="badge badge--ticket">{sello}</span>}
         {p.free && <span className="badge badge--free">{en ? 'Free' : 'Gratis'}</span>}
         {p.kids && <span className="badge badge--ticket">{en ? 'Kid-friendly' : 'Con chicos'}</span>}
         {!en && <AbiertoAhora id={p.id} />}
       </div>
       <Heading id={`pl-${p.id}`} className="card-title">
-        <Link to={placePath(p.id)} className="card-link" data-ev="select_content" data-ev-type="place" data-ev-id={p.id} data-ev-label="tarjeta">
+        <Link
+          to={to ?? placePath(p.id)}
+          className="card-link"
+          hrefLang={inSpanish ? 'es' : undefined}
+          aria-describedby={inSpanish ? `pl-${p.id}-es` : undefined}
+          data-ev="select_content"
+          data-ev-type="place"
+          data-ev-id={p.id}
+          data-ev-label="tarjeta"
+        >
           {p.name}
         </Link>
       </Heading>
-      <p className="event-where">{p.barrio}</p>
+      <p className="event-where">
+        {p.barrio}
+        {inSpanish && (
+          <>
+            {' · '}
+            <span id={`pl-${p.id}-es`}>page in Spanish</span>
+          </>
+        )}
+      </p>
       <p className="place-why">{why ?? p.why}</p>
       {en ? (
         <div className="card-actions">
