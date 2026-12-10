@@ -42,10 +42,10 @@ Horas de Buenos Aires (UTC−3).
 - **10/12 — Auditoría: seguridad, puntualidad, personas por pieza, compuerta, portada y menú** (informe privado, §9.1
   #17, RED-01/02/30, ING-02, PRO-01/02/06):
   - Portada: "¿Con quién salís?" lleva a Armá tu salida con ese público (`?con=amigos`): planes reales de hoy, no ideas
-    genéricas. Menú, cabecera y pie mandan `nav` con la sección (el menú se decide con datos el 31/12). Los links con
-    "?…" de Armá tu salida y `/buscar?q=` abren con lo que piden (`useEstadoDeLaDireccion`, `src/router.tsx`). Ideas va
-    en su propio trozo: JS inicial 145,8 de 150 kB. La página vista espera el título de su página: las que se bajan
-    aparte llegaban a GA con el de la anterior (`conTituloDe` en `ConsentBar.tsx`). Todo comprobado en producción.
+    genéricas. Menú, cabecera y pie mandan `nav` (el menú se decide con datos el 31/12). Los links con "?…" (Armá tu
+    salida, Buscar, Lugares, Escapadas, agenda, test `?r=`, mapa) abren con lo que piden sin rehacer la página y con el
+    chip a la vista (`useEstadoDeLaDireccion`, `qa-flujos`; PRO-06 cerrado). Ideas va aparte: JS inicial 145,8 de 150 kB.
+    La página vista espera el título de su página (`conTituloDe` en `ConsentBar.tsx`).
   - Seguridad: checkouts con `persist-credentials: false` y el token de Actions solo en los pasos que suben a main
     (`GIT_PUSH_TOKEN`, `scripts/lib/git-token.mjs`); `edge-tts` con hashes; Remotion 4.0.549 (cierra la alerta de `ws`);
     sin claves de X; commits con el mail `noreply`. `gate.mjs` frena si algo vuelve atrás. Cada llave renovada de redes
@@ -57,25 +57,19 @@ Horas de Buenos Aires (UTC−3).
 - **10/12 — Mejora diaria:** guía `bib-gourmand-buenos-aires` (#17), filtro "Bajo techo" + aviso de lluvia en Lugares
   (#16) y +6 lugares del Oeste (315 de 750); los 8 planes del lote no se marcaron (tope de JS). Pendiente: #18, QA de
   #16 en celular y oscuro; #19, #20 y #21 esperan "Aprobado".
-- **10/12 — Agenda:** la 1.ª corrida con `test:agenda` publicó (`d499222d`; 7 copias ocultas, Mafalda incluida). Viva
-  Frida se veía dos veces porque la curada decía "en el MALBA": volvió al título oficial (`PROTOCOLO_CURADURIA.md`).
+- **10/12 — Agenda:** la 1.ª corrida con `test:agenda` publicó (7 copias ocultas); Viva Frida volvió al título oficial.
 - **10/12 — Subida a Cloudflare desde GitHub** (dueño: «Avancemos con tu recomendación»; `DECISIONS.md`; ver la tabla).
-- **10/12 — Turnos fantasma, Pinterest y Google:** `reemplazo.mjs` usa la cadencia del día (`slotsFor`). Pinterest daba
-  "The authorization grant is invalid": la llave guardada no servía, y la carpeta principal del dueño tenía el script
-  viejo, que pedía la llave en producción. El dueño reconectó desde una copia al día. A las 15:31 salió el primer pin
-  (entorno de prueba) y la llave renovada se guardó sola ("llave nueva guardada"). El pico de Google
-  del 07–08/12 fue la página del feriado; sin ella, 6 a 13 por día y subiendo (58 URL sin indexar: nada que validar).
+- **10/12 — Turnos fantasma, Pinterest y Google:** `reemplazo.mjs` usa la cadencia del día (`slotsFor`). Pinterest: la
+  carpeta del dueño tenía el script viejo; reconectó desde una copia al día, primer pin 15:31 (prueba) y la llave renovada
+  se guarda sola. Google: el pico del 07–08/12 fue el feriado; sin él, 6 a 13 por día y subiendo.
 - **10/12 — Lo que hizo el dueño** (pedidos con paso a paso y la ruta completa de Node, regla en `CLAUDE.md`): apagó la
   construcción automática de Cloudflare. YouTube: App en producción y canal verificado con teléfono (el robot pasa
   videos a privado, y desde el turno de las 15:30 pone su miniatura). Meta: portfolio *Che, Hagamos.* con el token del
-  usuario del sistema. Pinterest: reconectado. Con su OK, Claude puso al día la carpeta principal (estaba en el 09/12
-  08:52, 207 commits atrás).
-- **09/12 — Lo grande del día** (detalle en `DECISIONS.md`): fotos ilustrativas sin personas reconocibles ni Unsplash
-  (CON-01; abierto: la portada repite la foto de Caminito); una historia por pieza; links `/ig`, `/fb/<ruta>` y
-  `/yt/<ruta>`; redes sin duplicados (RED-01/02/17, LOOP-01; reels de prueba hasta 200 seguidores); SEO-01; alarma de
-  robots con mail; `hagamos-operacion` espera el reinicio de minutos (dueño: «Yo no quiero pagar»); Desafío del día,
-  `test:agenda`, Gastronomía con Michelin, TikTok en bandeja y la auditoría total (meta 10.000, `goal.mjs`).
-- 06–08/12: curaduría con 84 fuentes, orquestador / COO, `/en`, `/juegos`, Ideas y la plantilla de redes (`DECISIONS.md`).
+  usuario del sistema. Pinterest: reconectado. GitHub: mail privado y bloqueo de pushes que lo expongan (SEG-05). Con su
+  OK, Claude puso al día la carpeta principal (207 commits atrás).
+- **06–09/12** (detalle en `DECISIONS.md`): fotos ilustrativas sin personas ni Unsplash (abierto: la portada repite
+  Caminito); una historia por pieza; links `/ig`, `/fb/<ruta>`, `/yt/<ruta>`; redes sin duplicados; alarma de robots;
+  Desafío del día, Gastronomía, TikTok en bandeja, auditoría total; curaduría (84 fuentes), COO, `/en`, `/juegos`, Ideas.
 
 ## Pendiente
 
@@ -85,31 +79,27 @@ Horas de Buenos Aires (UTC−3).
   personas por día diciembre proyecta ~940: hace falta ~425 por día.
 - Gastronomía (10/12/2026): 153 lugares de comer y beber (+Puerto Cristal y Happening, Icónicos); siguen 12 recomendados Michelin (falta dirección), 6 Icónicos (falta segunda fuente) y los barrios sin nada.
 - Inglés para turistas: faltan ~237 lugares, 7 guías, escapadas, barrios y una agenda "What's on".
-- JS inicial en 145,8 de 150 kB (Ideas va aparte desde el 10/12). Lugares y Escapadas abren bien un link con `?tipo=`,
-  pero React rehace la página al hidratar: pasarlas a `useEstadoDeLaDireccion` (resto de PRO-06).
-- Escapadas (33 fichas): candidatas Brandsen, Azcuénaga, Villa Ruiz, Roque Pérez, Punta Indio. Sumar `turismomagdalena`
-  a `.cspell/palabras.txt`.
+- JS inicial en 145,8 de 150 kB (Ideas va aparte desde el 10/12).
+- Medición (10/12): Lugares, Escapadas, agenda, mapa y Armá tu salida borran `utm_*` de la dirección antes de que
+  cargue GA (`/fb/<ruta>` a esas páginas llega sin campaña): conservarlos al reescribir.
+- Escapadas (33): candidatas Brandsen, Azcuénaga, Villa Ruiz, Roque Pérez, Punta Indio.
 - Feriados de redes: 25/12 y 1/1 tienen 2 reservas al aire libre; sumar más (con `abreFeriado`) antes del 20/12.
   Feriados 2027: falta el decreto de días no laborables turísticos y confirmar los 4 trasladables (`confirmado: false`).
 - Analytics: revisar el 28/12 el evento `filtro` y el embudo (entra → `select_content` → Cómo llegar/entradas/WhatsApp).
 - 👤 Voz propia: Chatterbox tarda ~25 veces el audio; falta que el dueño escuche `reports/chatterbox/`. Avatar de la
   marca: comprobado en YouTube; confirmar el resto con el dueño la próxima vez que se le pida algo.
-- Pinterest: estrategia propia (`docs/PINTEREST_ESTRATEGIA.md`, 5 por día); acceso estándar pedido el 09/12 (al
-  aprobarse: `PINTEREST_SANDBOX=false` y rotar el secreto de la App). Reconectado el 10/12: los pines quedan en el
-  entorno de prueba (solo los ve la cuenta) y la llave renovada se guarda sola.
-- Agenda: Palacio Libertad y Complejo Teatral dan 403 al robot desde el 07/12 (la agenda se publica igual); mails
-  enviados el 09/12; el formulario de prensa del Palacio pide datos personales (👤).
-- `content/social/borrados.json`: si el after office del 06/12 dice `noBorrado`, borrarlo a mano (👤 TikTok, desde la app).
-  UX: `visual.json` del robot de las 6:00 sigue sin aparecer (revisar ese workflow).
+- Pinterest (`docs/PINTEREST_ESTRATEGIA.md`): acceso estándar pedido el 09/12; al aprobarse, `PINTEREST_SANDBOX=false`
+  y rotar el secreto de la App. Hasta entonces los pines quedan en el entorno de prueba.
+- Agenda: Palacio Libertad y Complejo Teatral dan 403 al robot desde el 07/12 (mails el 09/12; 👤 el formulario de
+  prensa del Palacio pide datos personales). UX: falta `visual.json` del robot de las 6:00 (revisar ese workflow).
+- 👤 `content/social/borrados.json`: si el after office del 06/12 dice `noBorrado`, borrarlo a mano en TikTok.
 - 👤 Lo que espera al dueño, con sus pasos: `content/orquestador/pendientes-dueno.md` (la prueba con dos mesas y la
   fecha en que vence `GH_SECRETS_TOKEN`).
 - Horarios: buenosaires.gob.ar da 403 a robots (Bellas Artes, Larreta, Casa Gardel, Botánico, Reserva, Planetario,
   Manzana de las Luces): cargarlos a mano. Vencen a los 45 días (primera tanda: 21/01).
 - Lighthouse: /hoy/palermo 84–85 con TBT 436–517 ms (candidato a aliviar); portada 96.
-- Lugares sin `source` (47 de 267; 32 sin fecha de verificación): no afirmarles atributos en redes hasta verificarlas.
-  Revisar que la foto del Parque Saavedra muestre el parque.
-- Fotos: 31 lugares sin `extra`; 48 de porteños con foto libre; banco visual con 63 de Pexels y 14 libres (sumar
-  atmosféricas o fotos del dueño).
+- Lugares sin `source` (47 de 267): no afirmarles atributos en redes hasta verificarlos; foto del Parque Saavedra.
+  Fotos: 31 lugares sin `extra`; banco visual con 63 de Pexels y 14 libres (sumar atmosféricas o del dueño).
 - CI: los cambios en `content/**` no pasan el control completo en GitHub y la subida no corre tests para ellos; los
   curadores corren `npm run check` antes de pushear. GA4 limpio desde el 08/12 (`?equipo=1` marca al equipo).
 
