@@ -1,0 +1,146 @@
+{
+  "date": "2026-12-11",
+  "pillar": "Plan para hoy",
+  "publishAt": "18:30",
+  "estilo": "foto",
+  "link": "https://www.chehagamos.com/lugares/banchero",
+  "barrio": "La Boca",
+  "formatoEditorial": "porteno-vs-turista",
+  "motor": {
+    "modo": "exploracion"
+  },
+  "sources": [
+    "src/places/places.ts#banchero",
+    "src/places/details.ts#banchero",
+    "src/places/places.ts#guerrin",
+    "src/places/details.ts#guerrin"
+  ],
+  "contexto": {
+    "dia_semana": "viernes",
+    "franja": "tarde",
+    "es_feriado": false,
+    "vispera_feriado": false,
+    "finde_largo": false,
+    "finde_xl": false,
+    "dias_libres_restantes": 0,
+    "after_office_ok": true,
+    "clima_caba": null,
+    "mood_calendario": "viernes",
+    "angulo": "Viernes hábil: after office y arranque del finde.",
+    "serie": "radar-de-barrio"
+  },
+  "portada": {
+    "familia": "A",
+    "variante": "foto-velo"
+  },
+  "experimento": {
+    "hipotesis": "Un duelo con dato curioso (dos pizzerías abiertas el mismo año, 1932) engancha más que un duelo sin dato, en el after office de un viernes.",
+    "cambio": "Porteño vs turista: Banchero (La Boca) contra Güerrin (Corrientes), gancho con dato \"mismo año, 1932\", a las 18:30"
+  },
+  "slides": [
+    {
+      "kind": "cover",
+      "title": "¿Mismo año, otra pizza?",
+      "subtitle": "Banchero o Güerrin",
+      "photo": "/lugares/banchero.webp",
+      "credit": "Foto: Tam Barnix / Wikimedia Commons (CC BY-SA 4.0)"
+    },
+    {
+      "kind": "closing",
+      "title": "Contanos cuál sos vos",
+      "subtitle": "Más pizzerías en chehagamos.com"
+    }
+  ],
+  "remotion": {
+    "plantilla": "versus",
+    "formato": "porteno-vs-turista",
+    "look": {
+      "paleta": "sol",
+      "titulo": "bloque",
+      "transicion": "flash"
+    },
+    "gancho": {
+      "etiqueta": "Dos pizzerías de 1932",
+      "lineas": [
+        "¿Mismo año,",
+        "otra pizza?"
+      ],
+      "remate": []
+    },
+    "paradas": [
+      {
+        "antes": "La del paseo por La Boca:",
+        "nombre": "Banchero",
+        "barrio": "La Boca",
+        "lugar": "banchero",
+        "fotos": [
+          {
+            "id": "banchero",
+            "foco": "50% 50%"
+          }
+        ]
+      },
+      {
+        "antes": "La de la avenida de los teatros:",
+        "nombre": "Güerrin",
+        "barrio": "San Nicolás",
+        "lugar": "guerrin",
+        "fotos": [
+          {
+            "id": "guerrin",
+            "foco": "50% 50%"
+          }
+        ]
+      }
+    ],
+    "duelo": {
+      "pregunta": "¿Cuál sos vos?"
+    },
+    "cierre": {
+      "lineas": [
+        "Contanos",
+        "cuál sos vos"
+      ],
+      "sitio": "chehagamos.com"
+    }
+  },
+  "instagram": {
+    "format": "reel",
+    "caption": "Dos pizzerías porteñas con el mismo año de apertura, 1932: una en La Boca y otra sobre Corrientes.\n\nA) Banchero (La Boca): en la misma esquina desde 1932, donde nació la fugazzeta con queso; sirve para sumar a una vuelta por Caminito o la Bombonera\nB) Güerrin (San Nicolás): abierta desde 1932 frente a los teatros de Corrientes, con porción de muzza de parado en la barra\n\nConfirmá días y horarios en la fuente. Contanos cuál sos vos.\n\nMás pizzerías en chehagamos.com (link en la bio).\n\n#buenosaires #pizzeria #quehacerenbuenosaires",
+    "alt": [
+      "Pizzería Banchero, en La Boca, con el título: ¿mismo año, otra pizza?",
+      "Cierre: contanos cuál sos vos. Más pizzerías en chehagamos.com."
+    ]
+  },
+  "tiktok": {
+    "format": "video",
+    "title": "Banchero o Güerrin: dos pizzerías de 1932",
+    "caption": "Banchero (La Boca) o Güerrin (Corrientes): las dos son de 1932. Más en chehagamos.com #buenosaires #pizzeria #quehacerenbuenosaires"
+  },
+  "youtube": {
+    "title": "Banchero o Güerrin: 2 pizzerías de 1932 en Buenos Aires #Shorts",
+    "description": "Dos pizzerías que abrieron en 1932: Banchero, en La Boca, y Güerrin, sobre Corrientes. Más: https://www.chehagamos.com/lugares/banchero\n\n#buenosaires #pizzeria"
+  },
+  "facebook": {
+    "text": "Dos pizzerías, el mismo año: 1932.\n\nA) Banchero (La Boca): en la misma esquina desde 1932, donde nació la fugazzeta con queso\nB) Güerrin (San Nicolás): abierta desde 1932 frente a los teatros de Corrientes\n\nContanos cuál sos vos. Más: https://www.chehagamos.com/lugares/banchero"
+  },
+  "voz": {
+    "quien": "elena",
+    "duo": true,
+    "cierre": "mandaselo",
+    "perfil": "aprobada",
+    "bloques": [
+      "¿Mismo año, otra pizza? Banchero o Güerrin.",
+      "*Banchero*: donde nació la fugazzeta con queso, en su esquina de siempre.",
+      "*Güerrin*: sobre Corrientes, con la muzza de parado en la barra.",
+      "¿Cuál sos vos? Contanos."
+    ]
+  },
+  "hilo": {
+    "serie": "finde-en-caba",
+    "nombre": "Finde en CABA",
+    "posicion": 1,
+    "total": 3,
+    "rol": "abre"
+  }
+}

@@ -1,0 +1,150 @@
+{
+  "date": "2026-12-11",
+  "pillar": "Plan para hoy",
+  "publishAt": "15:30",
+  "estilo": "noche",
+  "link": "https://www.chehagamos.com/lugares/tipo/museos",
+  "barrio": "San Telmo",
+  "formatoEditorial": "mapa-barrio",
+  "motor": {
+    "modo": "explotacion"
+  },
+  "sources": [
+    "src/places/places.ts#museo-historico-nacional",
+    "src/places/details.ts#museo-historico-nacional",
+    "src/places/places.ts#pulperia-argentina",
+    "src/places/details.ts#pulperia-argentina",
+    "src/places/places.ts#el-desnivel",
+    "src/places/details.ts#el-desnivel",
+    "src/places/places.ts#torquato-tasso",
+    "src/places/details.ts#torquato-tasso"
+  ],
+  "contexto": {
+    "dia_semana": "viernes",
+    "franja": "tarde",
+    "es_feriado": false,
+    "vispera_feriado": false,
+    "finde_largo": false,
+    "finde_xl": false,
+    "dias_libres_restantes": 0,
+    "after_office_ok": true,
+    "clima_caba": null,
+    "mood_calendario": "viernes",
+    "angulo": "Viernes hábil: after office y arranque del finde.",
+    "serie": "radar-de-barrio"
+  },
+  "portada": {
+    "familia": "C",
+    "variante": "contraste-noche"
+  },
+  "experimento": {
+    "hipotesis": "Un mapa de San Telmo con cuatro paradas ordenadas de la tarde a la noche, con gancho que afirma un viernes, se guarda más que una lista de lugares sueltos.",
+    "cambio": "Mapa de San Telmo con portada de pérdida y cierre \"mandáselo\", a las 15:30"
+  },
+  "slides": [
+    {
+      "kind": "cover",
+      "title": "Un viernes en San Telmo: de la tarde a la noche",
+      "subtitle": "4 paradas en orden, sin cruzarte la calle de más"
+    },
+    {
+      "kind": "item",
+      "title": "Museo Histórico Nacional",
+      "lines": [
+        "Historia argentina en una casona de los Lezama.",
+        "Objetos, pinturas y documentos."
+      ],
+      "grafico": true,
+      "lugar": "museo-historico-nacional",
+      "barrio": "San Telmo"
+    },
+    {
+      "kind": "item",
+      "title": "Pulpería Argentina",
+      "lines": [
+        "Casona con un muro original de 1714 sobre Defensa.",
+        "Hay visitas guiadas por los patios."
+      ],
+      "grafico": true,
+      "lugar": "pulperia-argentina",
+      "barrio": "San Telmo"
+    },
+    {
+      "kind": "item",
+      "title": "El Desnivel",
+      "lines": [
+        "Parrilla sin vueltas cerca de Plaza Dorrego.",
+        "El choripán es para empezar."
+      ],
+      "grafico": true,
+      "lugar": "el-desnivel",
+      "barrio": "San Telmo"
+    },
+    {
+      "kind": "item",
+      "title": "Torquato Tasso",
+      "lines": [
+        "Sala de la calle Defensa con tango, folklore y jazz.",
+        "Mirá la programación y sacá entrada antes."
+      ],
+      "grafico": true,
+      "lugar": "torquato-tasso",
+      "barrio": "San Telmo",
+      "evitar": "Ir sin mirar la programación"
+    },
+    {
+      "kind": "closing",
+      "title": "Mandáselo a quien te acompaña",
+      "subtitle": "Más planes de San Telmo en chehagamos.com"
+    }
+  ],
+  "instagram": {
+    "format": "carousel",
+    "caption": "Un viernes en San Telmo, de la tarde a la noche: cuatro paradas en orden.\n\nMuseo Histórico Nacional: historia argentina en la casona de la familia Lezama\nPulpería Argentina: casona con un muro original de 1714 sobre Defensa y visitas guiadas por los patios\nEl Desnivel: parrilla sin vueltas a pocas cuadras de Plaza Dorrego\nTorquato Tasso: sala de la calle Defensa con tango, folklore y jazz\n\nConfirmá días y horarios en la fuente. Mandáselo a quien te acompaña.\n\nMás planes de San Telmo en chehagamos.com (link en la bio).\n\n#buenosaires #santelmo #quehacerenbuenosaires",
+    "alt": [
+      "Portada: un viernes en San Telmo, de la tarde a la noche.",
+      "Museo Histórico Nacional, en la casona de los Lezama.",
+      "Pulpería Argentina, casona con muro de 1714.",
+      "El Desnivel, parrilla cerca de Plaza Dorrego.",
+      "Torquato Tasso, sala de tango, folklore y jazz.",
+      "Cierre: más planes de San Telmo en chehagamos.com."
+    ]
+  },
+  "tiktok": {
+    "format": "video",
+    "title": "4 paradas en San Telmo, de la tarde a la noche",
+    "caption": "4 paradas en San Telmo, de la tarde a la noche. Mandáselo a quien te acompaña. #buenosaires #santelmo #quehacerenbuenosaires"
+  },
+  "youtube": {
+    "title": "4 paradas en San Telmo para un viernes #Shorts",
+    "description": "Cuatro paradas de San Telmo: el Museo Histórico Nacional, la Pulpería Argentina, El Desnivel y Torquato Tasso. Más: https://www.chehagamos.com/lugares/tipo/museos\n\n#buenosaires #santelmo"
+  },
+  "facebook": {
+    "text": "Un viernes en San Telmo, de la tarde a la noche: el Museo Histórico Nacional, la Pulpería Argentina, El Desnivel y Torquato Tasso. Confirmá días y horarios en la fuente. Más: https://www.chehagamos.com/lugares/tipo/museos"
+  },
+  "voz": {
+    "quien": "elena",
+    "duo": true,
+    "cierre": "te-tiramos",
+    "perfil": "aprobada",
+    "bloques": [
+      "¡Un muro de 1714! Cuatro paradas en San Telmo, sin repetir cuadra.",
+      "Primero el *Museo Histórico Nacional*, en la casona de los Lezama.",
+      "Después la *Pulpería Argentina*, con un muro de 1714.",
+      "Para comer, *El Desnivel*, cerca de Plaza Dorrego.",
+      "Y cerrás en *Torquato Tasso*, con tango, folklore y jazz."
+    ]
+  },
+  "hilo": {
+    "serie": "radar-de-barrio",
+    "nombre": "Radar de Barrio",
+    "posicion": 3,
+    "total": 3,
+    "rol": "cierra",
+    "ancla": {
+      "stem": "2026-12-11-3",
+      "publishAt": "08:00",
+      "barrio": "Monserrat"
+    }
+  }
+}

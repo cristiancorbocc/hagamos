@@ -1,0 +1,129 @@
+{
+  "date": "2026-12-11",
+  "pillar": "Plan para hoy",
+  "publishAt": "22:00",
+  "estilo": "noche",
+  "link": "https://www.chehagamos.com/lugares/museo-de-la-inmigracion",
+  "barrio": "Retiro",
+  "formatoEditorial": "historia",
+  "motor": {
+    "modo": "exploracion"
+  },
+  "sources": [
+    "src/places/places.ts#museo-de-la-inmigracion",
+    "src/places/details.ts#museo-de-la-inmigracion",
+    "src/places/places.ts#villa-ocampo",
+    "src/places/details.ts#villa-ocampo",
+    "src/places/places.ts#estacion-constitucion",
+    "src/places/details.ts#estacion-constitucion"
+  ],
+  "contexto": {
+    "dia_semana": "viernes",
+    "franja": "noche",
+    "es_feriado": false,
+    "vispera_feriado": false,
+    "finde_largo": false,
+    "finde_xl": false,
+    "dias_libres_restantes": 0,
+    "after_office_ok": true,
+    "clima_caba": null,
+    "mood_calendario": "viernes",
+    "angulo": "Viernes hábil: after office y arranque del finde.",
+    "serie": "radar-de-barrio"
+  },
+  "portada": {
+    "familia": "C",
+    "variante": "contraste-noche"
+  },
+  "experimento": {
+    "hipotesis": "Un paseo de historia con tres fotos reales que abre con una pregunta concreta (dónde dormían los inmigrantes) se guarda más que una lista de museos.",
+    "cambio": "Historia en paseo de fotos reales: Hotel de Inmigrantes, Villa Ocampo y La Bombonera, con gancho de pregunta, a las 22:00"
+  },
+  "formato": "paseo",
+  "slides": [
+    {
+      "kind": "cover",
+      "title": "Tres lugares con historia para un finde",
+      "subtitle": "De Retiro a Constitución, pasando por Béccar"
+    },
+    {
+      "kind": "item",
+      "title": "Museo de la Inmigración",
+      "lines": [
+        "Funciona en el viejo Hotel de Inmigrantes."
+      ],
+      "photo": "/lugares/museo-de-la-inmigracion.webp",
+      "credit": "Foto: Silvinarossello / Wikimedia Commons (CC BY-SA 3.0)"
+    },
+    {
+      "kind": "item",
+      "title": "Villa Ocampo",
+      "lines": [
+        "La casa de Victoria Ocampo, hoy de la UNESCO."
+      ],
+      "photo": "/lugares/villa-ocampo.webp",
+      "credit": "Foto: Beatrice Murch / Wikimedia Commons (CC BY 2.0)"
+    },
+    {
+      "kind": "item",
+      "title": "Estación Constitución",
+      "lines": [
+        "El edificio actual empezó a construirse en 1925."
+      ],
+      "photo": "/lugares/estacion-constitucion.webp",
+      "credit": "Foto: Marcelo Baiardi/GCBA / Wikimedia Commons (CC BY 2.0)"
+    },
+    {
+      "kind": "closing",
+      "title": "Guardalo para tu próximo finde",
+      "subtitle": "Más historia en chehagamos.com"
+    }
+  ],
+  "instagram": {
+    "format": "reel",
+    "caption": "Tres lugares con historia para un finde: de Retiro a Constitución, pasando por Béccar.\n\nMuseo de la Inmigración (Retiro): funciona en el edificio donde se alojaban los inmigrantes recién llegados al puerto\nVilla Ocampo (Béccar): la residencia de la escritora Victoria Ocampo, hoy de la UNESCO, con visitas guiadas\nEstación Constitución (Constitución): la gran terminal del tren Roca, con un edificio actual que empezó a construirse en 1925\n\nConfirmá días y horarios en la fuente. Guardalo para tu próximo finde.\n\nMás historia en chehagamos.com (link en la bio).\n\n#buenosaires #historia #quehacerenbuenosaires",
+    "alt": [
+      "Portada: tres lugares con historia para un finde.",
+      "Museo de la Inmigración, en el viejo Hotel de Inmigrantes.",
+      "Villa Ocampo, la casa de Victoria Ocampo.",
+      "Estación Constitución, la terminal del tren Roca.",
+      "Cierre: guardalo para tu próximo finde. Más historia en chehagamos.com."
+    ]
+  },
+  "tiktok": {
+    "format": "video",
+    "title": "3 lugares con historia en Buenos Aires",
+    "caption": "Museo de la Inmigración, Villa Ocampo y Estación Constitución. Guardalo. Más en chehagamos.com #buenosaires #historia #quehacerenbuenosaires"
+  },
+  "youtube": {
+    "title": "3 lugares con historia en Buenos Aires #Shorts",
+    "description": "Tres lugares con historia: el Museo de la Inmigración, Villa Ocampo y Estación Constitución. Más: https://www.chehagamos.com/lugares/museo-de-la-inmigracion\n\n#buenosaires #historia"
+  },
+  "facebook": {
+    "text": "Tres lugares con historia para un finde: el Museo de la Inmigración (Retiro), Villa Ocampo (Béccar) y la Estación Constitución (Constitución). Confirmá días y horarios en la fuente. Más: https://www.chehagamos.com/lugares/museo-de-la-inmigracion"
+  },
+  "voz": {
+    "quien": "tomas",
+    "duo": false,
+    "cierre": "innovar",
+    "perfil": "aprobada",
+    "bloques": [
+      "¿Dónde dormían los inmigrantes? Tres lugares con historia.",
+      "El *Museo de la Inmigración*, en el viejo Hotel de Inmigrantes.",
+      "*Villa Ocampo*, la casa de Victoria Ocampo.",
+      "Y la *Estación Constitución*, con su hall de palacio."
+    ]
+  },
+  "hilo": {
+    "serie": "finde-en-caba",
+    "nombre": "Finde en CABA",
+    "posicion": 3,
+    "total": 3,
+    "rol": "cierra",
+    "ancla": {
+      "stem": "2026-12-11-7",
+      "publishAt": "18:30",
+      "barrio": "La Boca"
+    }
+  }
+}

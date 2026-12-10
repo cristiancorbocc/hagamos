@@ -546,7 +546,7 @@
    "barrio": "Monserrat",
    "serie": "radar-de-barrio",
    "estado": "planificada",
-   "at": "2026-12-10T03:10:47.355Z"
+   "at": "2026-12-10T09:12:35.140Z"
   },
   {
    "stem": "2026-12-11",
@@ -560,7 +560,63 @@
    "barrio": "San Nicolás",
    "serie": "radar-de-barrio",
    "estado": "planificada",
-   "at": "2026-12-09T17:11:49.023Z"
+   "at": "2026-12-10T09:12:40.950Z"
+  },
+  {
+   "stem": "2026-12-11-6",
+   "date": "2026-12-11",
+   "publishAt": "15:30",
+   "familia": "C",
+   "variante": "contraste-noche",
+   "dominante": "noche",
+   "densidad": "media",
+   "encuadre": "dividido",
+   "barrio": "San Telmo",
+   "serie": "radar-de-barrio",
+   "estado": "planificada",
+   "at": "2026-12-10T09:12:43.370Z"
+  },
+  {
+   "stem": "2026-12-11-7",
+   "date": "2026-12-11",
+   "publishAt": "18:30",
+   "familia": "A",
+   "variante": "foto-velo",
+   "dominante": "foto",
+   "densidad": "baja",
+   "encuadre": "foto-plena",
+   "barrio": "La Boca",
+   "serie": "finde-en-caba",
+   "estado": "planificada",
+   "at": "2026-12-10T09:12:48.876Z"
+  },
+  {
+   "stem": "2026-12-11-8",
+   "date": "2026-12-11",
+   "publishAt": "20:30",
+   "familia": "B",
+   "variante": "tipo-naranja",
+   "dominante": "naranja",
+   "densidad": "alta",
+   "encuadre": "tipografico",
+   "barrio": "San Cristóbal",
+   "serie": "finde-en-caba",
+   "estado": "planificada",
+   "at": "2026-12-10T09:12:51.233Z"
+  },
+  {
+   "stem": "2026-12-11-4",
+   "date": "2026-12-11",
+   "publishAt": "22:00",
+   "familia": "C",
+   "variante": "contraste-noche",
+   "dominante": "noche",
+   "densidad": "media",
+   "encuadre": "dividido",
+   "barrio": "Retiro",
+   "serie": "finde-en-caba",
+   "estado": "planificada",
+   "at": "2026-12-10T09:12:59.291Z"
   }
  ]
 }

@@ -1,0 +1,15 @@
+{
+  "fotos": [
+    {
+      "photo": "/lugares/banchero.webp",
+      "source": "3000×2250",
+      "upscale": 0.85,
+      "mode": "sangre"
+    }
+  ],
+  "maxUpscale": 1.15,
+  "guion": "784ed683ef9f5392",
+  "at": "2026-12-10T09:12:50.278Z",
+  "zonas": "2026-12-08-mapa-real",
+  "zonaSegura": []
+}

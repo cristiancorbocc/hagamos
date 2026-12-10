@@ -1,0 +1,27 @@
+{
+  "fotos": [
+    {
+      "photo": "/lugares/museo-de-la-inmigracion.webp",
+      "source": "3840×2424",
+      "upscale": 0.4,
+      "mode": "sangre"
+    },
+    {
+      "photo": "/lugares/villa-ocampo.webp",
+      "source": "2897×1998",
+      "upscale": 0.49,
+      "mode": "sangre"
+    },
+    {
+      "photo": "/lugares/estacion-constitucion.webp",
+      "source": "1450×916",
+      "upscale": 1.07,
+      "mode": "sangre"
+    }
+  ],
+  "maxUpscale": 1.15,
+  "guion": "de664571636d65b2",
+  "at": "2026-12-10T09:13:02.342Z",
+  "zonas": "2026-12-08-mapa-real",
+  "zonaSegura": []
+}

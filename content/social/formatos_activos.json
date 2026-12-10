@@ -1,6 +1,6 @@
 {
   "_que_es": "Registro vivo de formatos editoriales de redes (motor evolutivo 70/20/10, dueño 06/12/2026). Lo lee scripts/social/formatos-editoriales.mjs (selector y validación), lo actualiza analyze-learnings.mjs (pruebas y score) y evolve-formats.mjs (graduación, archivo y formatos nuevos). Estados: ALWAYS_ON, TESTING, ARCHIVED. plantilla_remotion: lista, versus, foco, ruta o placas (carrusel). familia_visual: A (foto limpia), B (placa tipográfica) o C (contraste): la familia de portada que le sale natural (armonía de feed, feed-armonia.mjs). Variedad (dueño, 08/12/2026): 12 formatos, tope de 2 por formato por día y 10 o más formatos distintos por semana.",
-  "actualizado": "2026-12-09",
+  "actualizado": "2026-12-10",
   "formatos": [
     {
       "id": "duelo",
@@ -35,7 +35,8 @@
           "estado": "ALWAYS_ON",
           "motivo": "mejor índice de los formatos viejos equivalentes (versus)"
         }
-      ]
+      ],
+      "piezas_con_datos": 0
     },
     {
       "id": "mapa-barrio",
@@ -70,7 +71,8 @@
           "estado": "ALWAYS_ON",
           "motivo": "placas/carrusel: segundo mejor índice y la pieza top de la cuenta"
         }
-      ]
+      ],
+      "piezas_con_datos": 0
     },
     {
       "id": "micro-itinerario",
@@ -104,7 +106,8 @@
           "estado": "ALWAYS_ON",
           "motivo": "sin datos en contra; los equivalentes de lista suelta (paseo) dieron índice 0"
         }
-      ]
+      ],
+      "piezas_con_datos": 0
     },
     {
       "id": "anti-plan",
@@ -136,7 +139,8 @@
           "estado": "TESTING",
           "motivo": "equivalente viejo (paseo) con índice 0: se mide con datos propios"
         }
-      ]
+      ],
+      "piezas_con_datos": 0
     },
     {
       "id": "zoom",
@@ -172,7 +176,8 @@
           "estado": "TESTING",
           "motivo": "gancho de curiosidad por debajo de la afirmación en LEARNINGS"
         }
-      ]
+      ],
+      "piezas_con_datos": 0
     },
     {
       "id": "clima",
@@ -209,7 +214,8 @@
           "estado": "TESTING",
           "motivo": "dueño 08/12: vigencia de 7 días; pasa de clima de hoy a clima como condición"
         }
-      ]
+      ],
+      "piezas_con_datos": 0
     },
     {
       "id": "ranking",
@@ -244,7 +250,8 @@
           "estado": "TESTING",
           "motivo": "variedad pedida por el dueño (10 a 12 variantes)"
         }
-      ]
+      ],
+      "piezas_con_datos": 0
     },
     {
       "id": "historia",
@@ -280,7 +287,8 @@
           "estado": "TESTING",
           "motivo": "variedad pedida por el dueño (10 a 12 variantes)"
         }
-      ]
+      ],
+      "piezas_con_datos": 0
     },
     {
       "id": "segun-con-quien",
@@ -315,7 +323,8 @@
           "estado": "TESTING",
           "motivo": "variedad pedida por el dueño (10 a 12 variantes)"
         }
-      ]
+      ],
+      "piezas_con_datos": 0
     },
     {
       "id": "como-hacer",
@@ -350,7 +359,8 @@
           "estado": "TESTING",
           "motivo": "variedad pedida por el dueño (10 a 12 variantes)"
         }
-      ]
+      ],
+      "piezas_con_datos": 0
     },
     {
       "id": "porteno-vs-turista",
@@ -381,7 +391,8 @@
           "estado": "TESTING",
           "motivo": "variedad pedida por el dueño (10 a 12 variantes)"
         }
-      ]
+      ],
+      "piezas_con_datos": 0
     },
     {
       "id": "mito-verdad",
@@ -416,7 +427,8 @@
           "estado": "TESTING",
           "motivo": "variedad pedida por el dueño (10 a 12 variantes)"
         }
-      ]
+      ],
+      "piezas_con_datos": 0
     }
   ]
 }

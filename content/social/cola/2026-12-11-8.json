@@ -1,0 +1,134 @@
+{
+  "date": "2026-12-11",
+  "pillar": "Plan para hoy",
+  "publishAt": "20:30",
+  "estilo": "naranja",
+  "link": "https://www.chehagamos.com/lugares/tipo/heladerias",
+  "barrio": "San Cristóbal",
+  "formatoEditorial": "ranking",
+  "motor": {
+    "modo": "exploracion"
+  },
+  "sources": [
+    "src/places/places.ts#la-veneziana-caballito",
+    "src/places/details.ts#la-veneziana-caballito",
+    "src/places/places.ts#cadore",
+    "src/places/details.ts#cadore",
+    "src/places/places.ts#saverio",
+    "src/places/details.ts#saverio"
+  ],
+  "contexto": {
+    "dia_semana": "viernes",
+    "franja": "noche",
+    "es_feriado": false,
+    "vispera_feriado": false,
+    "finde_largo": false,
+    "finde_xl": false,
+    "dias_libres_restantes": 0,
+    "after_office_ok": true,
+    "clima_caba": null,
+    "mood_calendario": "viernes",
+    "angulo": "Viernes hábil: after office y arranque del finde.",
+    "serie": "radar-de-barrio"
+  },
+  "portada": {
+    "familia": "B",
+    "variante": "tipo-naranja"
+  },
+  "experimento": {
+    "hipotesis": "Un ranking de tres heladerías con historia, de la tercera a la primera, para cerrar un viernes, se manda y se guarda más que una lista sin orden.",
+    "cambio": "Ranking 3, 2, 1 de heladerías con historia en carrusel de placas, con cierre \"mandáselo\", a las 20:30"
+  },
+  "slides": [
+    {
+      "kind": "cover",
+      "title": "3 heladerías con historia para cerrar un viernes",
+      "subtitle": "De la tercera a la primera"
+    },
+    {
+      "kind": "item",
+      "title": "La Veneziana",
+      "lines": [
+        "Tercera: heladería de barrio en Caballito.",
+        "Famosa por sus cubanitos."
+      ],
+      "grafico": true,
+      "lugar": "la-veneziana-caballito",
+      "barrio": "Caballito"
+    },
+    {
+      "kind": "item",
+      "title": "Cadore",
+      "lines": [
+        "Segunda: abrió en 1957 sobre Corrientes.",
+        "El dulce de leche es la especialidad."
+      ],
+      "grafico": true,
+      "lugar": "cadore",
+      "barrio": "San Nicolás"
+    },
+    {
+      "kind": "item",
+      "title": "Saverio",
+      "lines": [
+        "Primera: abrió en 1909 sobre la avenida San Juan.",
+        "Se la considera la más antigua de la ciudad."
+      ],
+      "grafico": true,
+      "lugar": "saverio",
+      "barrio": "San Cristóbal"
+    },
+    {
+      "kind": "closing",
+      "title": "Mandáselo a quien invita el helado",
+      "subtitle": "Más heladerías en chehagamos.com"
+    }
+  ],
+  "instagram": {
+    "format": "carousel",
+    "caption": "Tres heladerías con historia para cerrar un viernes, de la tercera a la primera.\n\n3. La Veneziana (Caballito): heladería de barrio, conocida por sus cubanitos\n2. Cadore (San Nicolás): abrió en 1957 sobre Corrientes y es famosa por su dulce de leche\n1. Saverio (San Cristóbal): abrió en 1909 y se la considera la heladería más antigua de Buenos Aires; por su mostrador pasó Carlos Gardel\n\nEs un orden editorial. Confirmá días y horarios en la fuente. Mandáselo a quien invita el helado.\n\nMás heladerías en chehagamos.com (link en la bio).\n\n#buenosaires #helado #quehacerenbuenosaires",
+    "alt": [
+      "Portada: 3 heladerías con historia para cerrar un viernes.",
+      "La Veneziana, tercera del ranking.",
+      "Cadore, segunda del ranking.",
+      "Saverio, primera del ranking.",
+      "Cierre: mandáselo a quien invita el helado. Más heladerías en chehagamos.com."
+    ]
+  },
+  "tiktok": {
+    "format": "video",
+    "title": "3 heladerías con historia, de la tercera a la primera",
+    "caption": "La Veneziana, Cadore y Saverio: ¿cuál va primera para vos? Más en chehagamos.com #buenosaires #helado #quehacerenbuenosaires"
+  },
+  "youtube": {
+    "title": "3 heladerías con historia en Buenos Aires #Shorts",
+    "description": "Ranking de tres heladerías: La Veneziana, Cadore y Saverio. Más: https://www.chehagamos.com/lugares/tipo/heladerias\n\n#buenosaires #helado"
+  },
+  "facebook": {
+    "text": "Tres heladerías con historia para cerrar un viernes: La Veneziana (Caballito), Cadore (San Nicolás) y Saverio (San Cristóbal), que se considera la más antigua de la ciudad. Es un orden editorial. Confirmá días y horarios en la fuente. Más: https://www.chehagamos.com/lugares/tipo/heladerias"
+  },
+  "voz": {
+    "quien": "elena",
+    "duo": true,
+    "cierre": "no-sea-lo-mismo",
+    "perfil": "entusiasta",
+    "bloques": [
+      "¡Helado desde 1909! Tres heladerías con historia, pero una sola primera.",
+      "Tercera: *La Veneziana*, la heladería de barrio de los cubanitos.",
+      "Segunda: *Cadore*, con su famoso dulce de leche sobre Corrientes.",
+      "Y primera, *Saverio*, abierta desde 1909."
+    ]
+  },
+  "hilo": {
+    "serie": "finde-en-caba",
+    "nombre": "Finde en CABA",
+    "posicion": 2,
+    "total": 3,
+    "rol": "sigue",
+    "ancla": {
+      "stem": "2026-12-11-7",
+      "publishAt": "18:30",
+      "barrio": "La Boca"
+    }
+  }
+}
