@@ -9,5 +9,11 @@
     "mode": "bandeja",
     "format": "video",
     "at": "2026-12-10T23:30:00.300Z"
+  },
+  "facebook": {
+    "id": "2517558022068137",
+    "url": "https://www.facebook.com/reel/2517558022068137",
+    "format": "reel",
+    "at": "2026-12-10T23:30:10.110Z"
   }
 }
