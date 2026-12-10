@@ -17,7 +17,10 @@ copiar y dónde pegarlo, y cómo saber que salió bien. Los comandos van con la 
   2. developers.pinterest.com → arriba **My apps** → la App **Che hagamos**. Copiá el **App id** al Bloc de notas; en
      **App secret key** tocá **Show key** y copiala también.
   3. Abrí la terminal (en esta app, el panel **Terminal**; o en Windows: Inicio → escribí PowerShell → Enter).
-  4. Pegá esto y Enter: `Set-Location C:\HAGAMOS_Paquete_Claude_v1.4`
+  4. Pegá esto y Enter: `Set-Location C:\HAGAMOS_Paquete_Claude_v1.4\.claude\worktrees\prompt-auditoria-total-086df9`
+     Es una copia al día. La carpeta principal (`C:\HAGAMOS_Paquete_Claude_v1.4`) quedó como estaba el 09/12 a las
+     08:52 y tiene el script viejo, que pide la llave en producción: con el acceso de prueba esa llave da 401. Si esa
+     carpeta ya no existe, pedile a Claude una copia al día antes de seguir.
   5. Pegá esto y Enter: `& "C:\Users\ACER\.local\node\node.exe" scripts/social/pinterest-auth.mjs`
   6. Cuando diga "Pegá el App ID de Pinterest", pegalo (Ctrl+V o clic derecho) y Enter. Cuando pida el App secret key,
      pegalo y Enter: no se ve mientras lo pegás, es a propósito.
