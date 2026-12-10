@@ -18,46 +18,51 @@ const LazyEnFooter = lazy(() => import('./EnglishFooter').then((m) => ({ default
 // estar en la parte superior"); Guardadas pasó a ícono al lado de la lupa, igual en compu y celular, y Mapa sigue en
 // la barra (el dueño ya había dicho que no lo encontraba).
 // “Cómo funciona” vive en el pie de página para no partir la barra en dos líneas.
-const NAV: Array<{ to: string; label: string; en: string; icon: ReactNode }> = [
-  {
-    to: '/',
-    label: 'Inicio',
-    en: 'Home',
-    icon: <path d="M4 11.5 12 5l8 6.5V20a1 1 0 0 1-1 1h-4.5v-6h-5v6H5a1 1 0 0 1-1-1z" />,
-  },
+type NavItem = { to: string; label: string; icon: ReactNode };
+const ICON_HOME = <path d="M4 11.5 12 5l8 6.5V20a1 1 0 0 1-1 1h-4.5v-6h-5v6H5a1 1 0 0 1-1-1z" />;
+const ICON_PIN = <path d="M12 21s-6.5-6.2-6.5-11a6.5 6.5 0 0 1 13 0c0 4.8-6.5 11-6.5 11zm0-8.5a2.5 2.5 0 1 0 0-5 2.5 2.5 0 0 0 0 5z" />;
+const NAV: NavItem[] = [
+  { to: '/', label: 'Inicio', icon: ICON_HOME },
   {
     to: '/ideas',
     // “Ideas” y no “Planes” (dueño, 07/12/2026): al lado de “Agenda” no se entendía la diferencia. Acá te sugerimos
     // planes según con quién salís; en la agenda está todo lo que hay, por fecha.
     label: 'Ideas',
-    en: 'Ideas',
     icon: <path d="M12 3.5 14.3 9l5.7.5-4.3 3.8 1.3 5.7L12 16l-5 3 1.3-5.7L4 9.5 9.7 9z" />,
   },
   {
     to: '/agenda',
     label: 'Agenda',
-    en: 'What’s on',
     icon: <path d="M5 6h14a1 1 0 0 1 1 1v12a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V7a1 1 0 0 1 1-1zm-1 5h16M8 3.5V8m8-4.5V8" />,
   },
   {
     to: '/escapadas',
     label: 'Escapadas',
-    en: 'Day trips',
     icon: <path d="M3 19.5 9 10l4 6 3-4 5 7.5zM16.5 8a2 2 0 1 0 0-4 2 2 0 0 0 0 4z" />,
   },
   {
     to: '/juegos',
     label: 'Juegos',
-    en: 'Games',
     icon: <path d="M6 4h12a2 2 0 0 1 2 2v12a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2zM8.5 8.5h0M15.5 8.5h0M12 12h0M8.5 15.5h0M15.5 15.5h0" />,
   },
-  {
-    to: '/mapa',
-    label: 'Mapa',
-    en: 'Map',
-    icon: <path d="M12 21s-6.5-6.2-6.5-11a6.5 6.5 0 0 1 13 0c0 4.8-6.5 11-6.5 11zm0-8.5a2.5 2.5 0 1 0 0-5 2.5 2.5 0 0 0 0 5z" />,
-  },
+  { to: '/mapa', label: 'Mapa', icon: ICON_PIN },
 ];
+
+/**
+ * Menú de las páginas en inglés (auditoría PRO-04, 10/12/2026): solo lo que existe en inglés. Antes “What’s on”, “Day
+ * trips”, “Games” y “Map” llevaban a la agenda, Escapadas, Juegos y el mapa en castellano, y el turista se chocaba con
+ * otro idioma. La lupa y Guardadas (en castellano) tampoco van en el marco en inglés.
+ */
+const EN_NAV: NavItem[] = [
+  { to: '/en', label: 'Home', icon: ICON_HOME },
+  { to: '/en/places', label: 'Places', icon: ICON_PIN },
+  { to: '/en/walks', label: 'Walks', icon: <path d="M6 20a2 2 0 1 0 0-4 2 2 0 0 0 0 4zm12-12a2 2 0 1 0 0-4 2 2 0 0 0 0 4zM8 18h7.5a3 3 0 0 0 0-6h-7a3 3 0 0 1 0-6H16" /> },
+  { to: '/en/guides', label: 'Guides', icon: <path d="M12 7c-1.7-1.3-4.3-2-8-2v13c3.7 0 6.3.7 8 2 1.7-1.3 4.3-2 8-2V5c-3.7 0-6.3.7-8 2zm0 0v13" /> },
+];
+
+/** ¿El link del menú en inglés es la página actual? Las guías en inglés (/blog/<guía>) son parte de “Guides”. */
+const enNavCurrent = (to: string, path: string) =>
+  path === to || (to !== '/en' && path.startsWith(`${to}/`)) || (to === '/en/guides' && path.startsWith('/blog/'));
 
 /**
  * Sección de un link del menú, de la cabecera o del pie para el evento `nav` (auditoría PRO-02, 10/12/2026): qué se usa
@@ -130,7 +135,7 @@ export function Layout({ children }: { children: ReactNode }) {
       )}
       <header className="site-header">
         <div className="container header-inner">
-          <Link to="/" className="brand-link" aria-label="Che, hagamos: ir al inicio">
+          <Link to={en ? '/en' : '/'} className="brand-link" aria-label={en ? 'Che, hagamos: home' : 'Che, hagamos: ir al inicio'}>
             <Wordmark />
           </Link>
           {/* Idioma: texto y no banderas (una bandera es un país, no un idioma). Hoy en inglés hay una guía para visitantes. */}
@@ -144,48 +149,50 @@ export function Layout({ children }: { children: ReactNode }) {
               EN
             </Link>
           )}
-          {/* En la agenda hay un buscador propio al lado del título: uno solo a la vista (dueño, 07/12/2026). */}
-          {!path.startsWith('/agenda') && (
-            <Link to="/buscar" className="header-search" aria-label={en ? 'Search (in Spanish)' : 'Buscar en el sitio'} data-ev="nav" data-ev-id="buscar" data-ev-label="menu">
+          {/* En la agenda hay un buscador propio al lado del título: uno solo a la vista (dueño, 07/12/2026). La lupa y
+              Guardadas llevan a páginas en castellano: en el marco en inglés no van (PRO-04). */}
+          {!en && !path.startsWith('/agenda') && (
+            <Link to="/buscar" className="header-search" aria-label="Buscar en el sitio" data-ev="nav" data-ev-id="buscar" data-ev-label="menu">
               <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" aria-hidden="true" focusable="false">
                 <circle cx="11" cy="11" r="6.5" />
                 <path d="m16 16 4.5 4.5" />
               </svg>
             </Link>
           )}
-          <Link
-            to="/guardadas"
-            className="header-search header-saved"
-            aria-label={`${en ? 'Saved' : 'Guardadas'}${count > 0 ? `, ${count} ${en ? 'on this device' : 'en este dispositivo'}` : ''}`}
-            aria-current={path === '/guardadas' ? 'page' : undefined}
-            data-ev="nav"
-            data-ev-id="guardadas"
-            data-ev-label="menu"
-          >
-            <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" strokeWidth="2" strokeLinejoin="round" aria-hidden="true" focusable="false">
-              <path d="M7 4h10a1 1 0 0 1 1 1v15l-6-4-6 4V5a1 1 0 0 1 1-1z" />
-            </svg>
-            {count > 0 && (
-              <span className="nav-count" aria-hidden="true">
-                {count}
-              </span>
-            )}
-          </Link>
+          {!en && (
+            <Link
+              to="/guardadas"
+              className="header-search header-saved"
+              aria-label={`Guardadas${count > 0 ? `, ${count} en este dispositivo` : ''}`}
+              aria-current={path === '/guardadas' ? 'page' : undefined}
+              data-ev="nav"
+              data-ev-id="guardadas"
+              data-ev-label="menu"
+            >
+              <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" strokeWidth="2" strokeLinejoin="round" aria-hidden="true" focusable="false">
+                <path d="M7 4h10a1 1 0 0 1 1 1v15l-6-4-6 4V5a1 1 0 0 1 1-1z" />
+              </svg>
+              {count > 0 && (
+                <span className="nav-count" aria-hidden="true">
+                  {count}
+                </span>
+              )}
+            </Link>
+          )}
           <nav aria-label={en ? 'Main' : 'Principal'}>
             <ul className="nav-list">
-              {NAV.map((item) => {
-                // En inglés, “Home” es la portada en inglés.
-                const to = en && item.to === '/' ? '/en' : item.to;
-                const current =
-                  item.to === '/'
-                    ? path === to
+              {(en ? EN_NAV : NAV).map((item) => {
+                const current = en
+                  ? enNavCurrent(item.to, path)
+                  : item.to === '/'
+                    ? path === '/'
                     : path === item.to ||
                       (item.to === '/ideas' && seccionIdeasDe(path) !== null) ||
                       (item.to !== '/ideas' && path.startsWith(`${item.to}/`));
                 return (
                   <li key={item.to} className={item.to === '/ideas' ? 'nav-has-sub' : undefined}>
                     <Link
-                      to={to}
+                      to={item.to}
                       className="nav-link"
                       aria-current={current ? 'page' : undefined}
                       data-ev="nav"
@@ -195,12 +202,12 @@ export function Layout({ children }: { children: ReactNode }) {
                       <svg className="nav-icon" viewBox="0 0 24 24" width="24" height="24" aria-hidden="true" focusable="false">
                         {item.icon}
                       </svg>
-                      <span className="nav-label">{en ? item.en : item.label}</span>
+                      <span className="nav-label">{item.label}</span>
                     </Link>
                     {/* Desplegable de Ideas: solo en la compu, al pasar el mouse o con el teclado (en el celular están
                         las pestañas de arriba de cada página de Ideas). */}
                     {item.to === '/ideas' && (
-                      <ul className="nav-sub" aria-label={en ? 'Ideas (in Spanish)' : 'Secciones de Ideas'} lang={en ? 'es-AR' : undefined}>
+                      <ul className="nav-sub" aria-label="Secciones de Ideas">
                         {IDEAS_SECCIONES.map((s) => (
                           <li key={s.to}>
                             <Link to={s.to} aria-current={seccionIdeasDe(path)?.to === s.to ? 'page' : undefined} data-ev="nav" data-ev-id={navId(s.to)} data-ev-label="menu">

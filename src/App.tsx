@@ -223,7 +223,7 @@ function RoutePage({ route }: { route: ReturnType<typeof matchRoute> }) {
       const Blog = ssrComponents.Blog ?? LazyBlog;
       return (
         <Suspense fallback={<p role="status">Cargando…</p>}>
-          <Blog key={route.slug ?? route.tag ?? 'index'} slug={route.slug} tag={route.tag} />
+          <Blog key={route.slug ?? route.tag ?? (route.en ? 'en' : 'index')} slug={route.slug} tag={route.tag} en={route.en} />
         </Suspense>
       );
     }

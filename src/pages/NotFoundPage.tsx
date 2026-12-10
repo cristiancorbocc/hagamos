@@ -1,7 +1,26 @@
 import { PageHeading } from '../components/PageHeading';
-import { Link } from '../router';
+import { isEnglishPath } from '../i18n/langSwitch';
+import { Link, useRouter } from '../router';
 
 export function NotFoundPage() {
+  const { path } = useRouter();
+  // Bajo /en, en inglés y con salidas en inglés (auditoría PRO-04, 10/12/2026): el turista no se choca con el castellano.
+  if (isEnglishPath(path)) {
+    return (
+      <div>
+        <PageHeading title="This page doesn’t exist" />
+        <p>Check that the link is complete, or start from what we have in English.</p>
+        <div className="button-row">
+          <Link to="/en" className="btn btn--primary">
+            Visitor’s guide
+          </Link>
+          <Link to="/en/places" className="btn btn--secondary">
+            Places in English
+          </Link>
+        </div>
+      </div>
+    );
+  }
   return (
     <div>
       <PageHeading title="Esta página no existe" />

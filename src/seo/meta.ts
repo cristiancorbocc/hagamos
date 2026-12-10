@@ -39,7 +39,7 @@ import { PLACE_COORDS } from '../places/coords';
 import { BARRIO_INTROS, PLACE_DETAILS } from '../places/details';
 import { barrioFaq, placeFaq } from '../pages/PlaceDetailPages';
 import { TYPE_PAGES, placesOfType, typeFaq, typePath } from '../places/typePages';
-import { BLOG_PATH, BLOG_TAGS, BLOG_TAG_IDS, POSTS, postLang, postPath, postText, tagPath, type Post } from '../blog/posts';
+import { BLOG_PATH, BLOG_TAGS, BLOG_TAG_IDS, EN_GUIDES_PATH, EN_GUIDES_TITLE, POSTS, postLang, postPath, postText, tagPath, visiblePosts, type Post } from '../blog/posts';
 import { LEGAL_PAGES, type LegalSlug } from '../pages/LegalPages';
 import { EN_DESCRIPTION, EN_FAQ, EN_PATH, EN_PLACES_DESCRIPTION, EN_PLACES_TITLE, EN_TITLE, enPlaceFaq } from '../pages/EnglishPage';
 import { EN_PLACES, EN_PLACE_IDS, EN_PLACES_PATH, enPlacePath } from '../places/en';
@@ -64,7 +64,7 @@ export type JsonLd = WithContext<Thing>;
 
 /** Fechas de la guía en inglés (/en): publicada el 01/12/2026; actualizar EN_UPDATED cuando cambie su contenido. */
 const EN_PUBLISHED = '2026-12-01';
-const EN_UPDATED = '2026-12-04';
+const EN_UPDATED = '2026-12-10';
 
 /** Google corta los títulos de más de ~70 caracteres. */
 export const MAX_TITLE = 70;
@@ -456,10 +456,12 @@ export function eventLd(e: AgendaEvent): JsonLd {
 
 /** Migas de pan: [nombre, ruta] desde el inicio hasta la página actual. */
 export function crumbsLd(trail: ReadonlyArray<readonly [string, string]>, en = false): JsonLd {
+  // En inglés, igual que las migas visibles (PRO-04): “Home” es /en y el paso “In English” (/en) no se repite.
+  const items = en ? [['Home', '/en'] as const, ...trail.filter(([, path]) => path !== '/en')] : [['Inicio', '/'] as const, ...trail];
   return {
     '@context': 'https://schema.org',
     '@type': 'BreadcrumbList',
-    itemListElement: [[en ? 'Home' : 'Inicio', '/'] as const, ...trail].map(([name, path], i) => ({
+    itemListElement: items.map(([name, path], i) => ({
       '@type': 'ListItem',
       position: i + 1,
       name,
@@ -531,6 +533,8 @@ function blogPages(): PageMeta[] {
   if (published.length === 0) return [];
   // El blog y sus temas están en español: sus datos estructurados listan solo guías en español (las de inglés van en /en).
   const publishedEs = published.filter((p) => postLang(p) === 'es');
+  // Las guías en inglés, más nuevas primero (el mismo orden que su índice, /en/guides).
+  const publishedEn = visiblePosts(false, 'en');
   return [
     {
       path: BLOG_PATH,
@@ -549,8 +553,34 @@ function blogPages(): PageMeta[] {
         },
         crumbsLd([['Blog', BLOG_PATH]]),
       ],
+      // El par en inglés del blog es el índice de guías en inglés (PRO-04).
+      ...(publishedEn.length > 0 ? { alternates: langAlternates(BLOG_PATH, EN_GUIDES_PATH) } : {}),
       listed: true,
     },
+    ...(publishedEn.length > 0
+      ? [
+          {
+            path: EN_GUIDES_PATH,
+            file: 'en/guides.html',
+            lang: 'en',
+            alternates: langAlternates(BLOG_PATH, EN_GUIDES_PATH),
+            title: seoTitle(EN_GUIDES_TITLE, SITE_NAME),
+            description: clip(`${publishedEn.length} local guides to Buenos Aires in English: ${publishedEn.map((p) => p.title.replace(/:.*$/, '')).join(', ')}.`),
+            type: 'website' as const,
+            jsonLd: [
+              {
+                '@context': 'https://schema.org',
+                '@type': 'ItemList',
+                name: EN_GUIDES_TITLE,
+                numberOfItems: publishedEn.length,
+                itemListElement: publishedEn.map((p, i) => ({ '@type': 'ListItem', position: i + 1, name: p.title, url: absoluteUrl(postPath(p.slug)) })),
+              },
+              crumbsLd([['Guides', EN_GUIDES_PATH]], true),
+            ],
+            listed: true,
+          } satisfies PageMeta,
+        ]
+      : []),
     ...published.map<PageMeta>((p) => {
       const faq = p.blocks.find((b) => b.type === 'faq');
       return {
@@ -566,8 +596,8 @@ function blogPages(): PageMeta[] {
         jsonLd: [
           postLd(p),
           ...(faq && faq.type === 'faq' ? [faqLd(faq.items.map((i) => ({ question: i.q, answer: i.a })))] : []),
-          // Las guías en inglés cuelgan de /en (la portada en inglés), no del blog en español.
-          postLang(p) === 'en' ? crumbsLd([['In English', EN_PATH], [p.title, postPath(p.slug)]], true) : crumbsLd([['Blog', BLOG_PATH], [p.title, postPath(p.slug)]]),
+          // Las guías en inglés cuelgan de su índice en inglés (/en/guides), no del blog en español.
+          postLang(p) === 'en' ? crumbsLd([['Guides', EN_GUIDES_PATH], [p.title, postPath(p.slug)]], true) : crumbsLd([['Blog', BLOG_PATH], [p.title, postPath(p.slug)]]),
         ],
         listed: true,
       };
@@ -1305,6 +1335,19 @@ export function seoPages(
       listed: false,
       noindex: true,
     },
+    {
+      // 404 en inglés (auditoría PRO-04, 10/12/2026): Cloudflare Pages sirve el 404.html más cercano subiendo por las
+      // carpetas, así que /en/<lo-que-sea> que no existe muestra este y no el de castellano.
+      path: '/en/404',
+      file: 'en/404.html',
+      lang: 'en',
+      title: seoTitle(`This page doesn’t exist`, SITE_NAME),
+      description: 'The page you are looking for doesn’t exist.',
+      type: 'website',
+      jsonLd: [],
+      listed: false,
+      noindex: true,
+    },
   ];
 }
 
@@ -1450,6 +1493,7 @@ export function llmsTxt(missions: readonly Mission[], events: readonly AgendaEve
     `- [Things to do in Buenos Aires](${absoluteUrl(EN_PATH)}): guide for visitors: which neighborhoods to visit, must-see places, free things to do and what is on.`,
     `- [Best places to visit in Buenos Aires](${absoluteUrl(EN_PLACES_PATH)}): ${EN_PLACE_IDS.length} places with a page each in English: sights, parks, museums, historic cafés, steakhouses, pizza, jazz, tango and day trips.`,
     `- [Walking routes in Buenos Aires](${absoluteUrl(WALKS_PATH)}): ${WALKS.length} self-guided days by neighborhood, with stops in order and the route on the map: ${WALKS.map((w) => `[${w.title}](${absoluteUrl(walkPath(w.slug))})`).join(', ')}.`,
+    `- [${EN_GUIDES_TITLE}](${absoluteUrl(EN_GUIDES_PATH)}): index of every guide in English, listed one by one below.`,
     ...POSTS.filter((p) => p.status === 'published' && postLang(p) === 'en')
       .sort((a, b) => (b.updated ?? b.published).localeCompare(a.updated ?? a.published))
       .map((p) => `- [${p.title}](${absoluteUrl(postPath(p.slug))}): ${p.description}${p.verified ? ` Verified on ${p.verified}.` : ''} Full text: ${absoluteUrl(`${postPath(p.slug)}.md`)}`),

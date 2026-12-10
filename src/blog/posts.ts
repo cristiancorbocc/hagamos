@@ -51,6 +51,9 @@ export interface Post {
 
 export const BLOG_PATH = '/blog';
 export const postPath = (slug: string) => `${BLOG_PATH}/${slug}`;
+/** Índice de las guías en inglés (auditoría PRO-04, 10/12/2026): “Guides” en el menú en inglés. Su par en español es /blog. */
+export const EN_GUIDES_PATH = '/en/guides';
+export const EN_GUIDES_TITLE = 'Buenos Aires travel guides in English';
 
 /** Temas del blog: un conjunto cerrado (filtros claros y datos comparables). El orden es el de los filtros. */
 export const BLOG_TAGS = {

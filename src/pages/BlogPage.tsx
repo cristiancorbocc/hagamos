@@ -11,6 +11,8 @@ import {
   BLOG_PATH,
   BLOG_TAGS,
   BLOG_TAG_IDS,
+  EN_GUIDES_PATH,
+  EN_GUIDES_TITLE,
   headingId,
   isBlogTag,
   postBySlug,
@@ -294,7 +296,7 @@ function PostView({ post: raw }: { post: Post }) {
   return (
     <article className="blog-post" lang={en ? 'en' : undefined}>
       {en ? (
-        <Breadcrumbs en trail={[['In English', '/en'], [post.title, postPath(post.slug)]]} />
+        <Breadcrumbs en trail={[['Guides', EN_GUIDES_PATH], [post.title, postPath(post.slug)]]} />
       ) : (
         <Breadcrumbs trail={[['Blog', BLOG_PATH], [post.title, postPath(post.slug)]]} />
       )}
@@ -432,9 +434,41 @@ function BlogIndex({ tag }: { tag?: BlogTag }) {
   );
 }
 
-/** /blog, /blog/tema/:tema y /blog/:slug. Se carga aparte: no suma peso a la primera visita. */
-export function BlogRoute({ slug, tag }: { slug?: string; tag?: string }) {
+/**
+ * /en/guides: every guide in English (audit PRO-04, 10/12/2026). It is “Guides” in the English menu, so a visitor never
+ * lands on the Spanish blog by accident.
+ */
+function EnGuidesIndex() {
+  const posts = visiblePosts(false, 'en');
+  return (
+    <div className="blog" lang="en">
+      <Breadcrumbs en trail={[['Guides', EN_GUIDES_PATH]]} />
+      <PageHeading title={EN_GUIDES_TITLE} />
+      <p className="lead lead--small">
+        {posts.length} guides written for visitors: where to go, what to see and what locals do, neighborhood by neighborhood.
+        We never list opening hours or prices because they change: check the official website before you go.
+      </p>
+      <ul className="card-list blog-list">
+        {posts.map((p) => (
+          <li key={p.slug}>
+            <PostCard post={p} />
+          </li>
+        ))}
+      </ul>
+      <p className="agenda-source">
+        <Link to="/en">Back to the visitor’s guide</Link> ·{' '}
+        <Link to={BLOG_PATH} hrefLang="es" lang="es">
+          Guías en español
+        </Link>
+      </p>
+    </div>
+  );
+}
+
+/** /blog, /blog/tema/:tema, /blog/:slug y /en/guides. Se carga aparte: no suma peso a la primera visita. */
+export function BlogRoute({ slug, tag, en }: { slug?: string; tag?: string; en?: true }) {
   const { includesDrafts } = useAppState();
+  if (en) return <EnGuidesIndex />;
   if (tag !== undefined) return isBlogTag(tag) ? <BlogIndex tag={tag} /> : <NotFoundPage />;
   if (!slug) return <BlogIndex />;
   const post = postBySlug(slug);

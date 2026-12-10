@@ -7,7 +7,7 @@ import { Breadcrumbs } from '../components/Breadcrumbs';
 import { EN_KIND, EN_PLACES, EN_PLACE_IDS, EN_PLACES_PATH, EN_SECTIONS, enPlacePath } from '../places/en';
 import { PLACES, placeMapUrl, placePath, type Place } from '../places/places';
 import { Link } from '../router';
-import { postPath, visiblePosts } from '../blog/posts';
+import { EN_GUIDES_PATH, postPath, visiblePosts } from '../blog/posts';
 import { EnWalks } from './EnWalksPage';
 import { WALKS, WALKS_PATH, walkPath } from '../places/walksEn';
 
@@ -32,7 +32,7 @@ export const EN_FAQ = [
   },
   {
     q: 'Is Che, hagamos in English?',
-    a: 'This page is. The rest of the site (agenda, places and guides) is in Spanish, but place names, dates and maps are easy to follow, and your browser can translate any page.',
+    a: `Part of it is: this visitor’s guide, ${EN_PLACE_IDS.length} places, ${WALKS.length} self-guided walks and ${visiblePosts(false, 'en').length} guides. The daily agenda and the rest of the site are in Spanish, but dates, venues and maps are easy to follow, and your browser can translate any page.`,
   },
   {
     q: 'What day is best for San Telmo?',
@@ -155,8 +155,8 @@ function EnPlacesIndex() {
         );
       })}
       <p className="agenda-source">
-        <Link to="/en">Back to the visitor’s guide</Link> · <Link to="/lugares">All {PLACES.length} places (in Spanish)</Link> ·{' '}
-        <Link to="/mapa">Map</Link>
+        <Link to="/en">Back to the visitor’s guide</Link> · <Link to="/lugares" hrefLang="es">All {PLACES.length} places (in Spanish)</Link> ·{' '}
+        <Link to="/mapa" hrefLang="es">Map (in Spanish)</Link>
       </p>
     </article>
   );
@@ -263,6 +263,9 @@ export function EnglishPage() {
             </li>
           ))}
         </ul>
+        <p>
+          <Link to={EN_GUIDES_PATH}>All guides, with photos</Link>
+        </p>
       </nav>
 
       <h2 id="which-neighborhood">Which neighborhood should you choose?</h2>
@@ -341,12 +344,13 @@ export function EnglishPage() {
 
       <h2 id="whats-on">What’s on this week?</h2>
       <p>
-        Our agenda collects concerts, theater, exhibitions and free events from official city sources, updated several times
-        a week. It’s in Spanish, but dates, venues and the “Gratis” (free) filter are easy to use.
+        Our agenda collects concerts, theater, exhibitions and free events from official city sources, updated every day.
+        It’s in Spanish, but dates, venues and the “Gratis” (free) filter are easy to use.
       </p>
       <p className="blog-cta">
-        <Link to="/agenda/este-finde" className="btn btn--primary">
-          See what’s on this weekend
+        {/* Lleva a una página en castellano: el botón lo dice (PRO-04). */}
+        <Link to="/agenda/este-finde" className="btn btn--primary" hrefLang="es">
+          This weekend’s agenda (in Spanish)
         </Link>
       </p>
 

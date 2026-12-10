@@ -62,6 +62,8 @@ function pages() {
     ...(event ? [`/agenda/${event}`] : []),
     '/en',
     '/en/places/teatro-colon',
+    // Inglés sin islas (PRO-04, 10/12/2026): el índice de guías del menú en inglés.
+    '/en/guides',
   ];
 }
 

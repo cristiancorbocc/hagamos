@@ -99,6 +99,7 @@ describe('páginas y metadatos', () => {
       ['/lugares', 'lugares.html'],
       ...PLACE_PAGES,
       ['/blog', 'blog.html'],
+      ['/en/guides', 'en/guides.html'],
       ...POSTS.filter((p) => p.status === 'published').map((p) => [postPath(p.slug), `blog/${p.slug}.html`]),
       ...TAGS_USED.map((t) => [`/blog/tema/${t}`, `blog/tema/${t}.html`]),
       // Colecciones de Ideas (07/12/2026): con la idea de prueba (en pareja), en casa general, en pareja y equipos.
@@ -133,6 +134,7 @@ describe('páginas y metadatos', () => {
       ['/buscar', 'buscar.html'],
       ['/redes', 'redes.html'],
       ['/404', '404.html'],
+      ['/en/404', 'en/404.html'],
     ]);
   });
 
@@ -184,7 +186,7 @@ describe('archivos para buscadores', () => {
   it('sitemap con todas las páginas listadas', () => {
     const xml = sitemapXml(seoPages([mission]), '2026-11-10');
     expect(xml).toContain(`<loc>${SITE_URL}/idea/idea-x</loc>`);
-    expect(xml.match(/<url>/g)).toHaveLength(8 + POSTS.filter((p) => p.status === 'published').length + TAGS_USED.length + PLACE_PAGES.length + 9 + RECORRIDOS.length + 1 + (1 + WALKS.length) + ESCAPADAS.length + PLAN_PAGES.length + HOY_PAGES.length + 3 + 3); // 1 + WALKS: /en/walks y cada recorrido en inglés; +3: /juegos y /juegos/famoso-por-barrio (08/12/2026) y /juegos/desafio (09/12/2026)
+    expect(xml.match(/<url>/g)).toHaveLength(8 + POSTS.filter((p) => p.status === 'published').length + TAGS_USED.length + PLACE_PAGES.length + 9 + RECORRIDOS.length + 1 + (1 + WALKS.length) + ESCAPADAS.length + PLAN_PAGES.length + HOY_PAGES.length + 3 + 3 + 1); // 1 + WALKS: /en/walks y cada recorrido en inglés; +3: /juegos y /juegos/famoso-por-barrio (08/12/2026) y /juegos/desafio (09/12/2026); +1: /en/guides (PRO-04, 10/12/2026)
   });
 
   it('llms.txt enumera las ideas con enlace', () => {
@@ -267,7 +269,7 @@ describe('agenda en SEO', () => {
 describe('páginas privadas y de error', () => {
   it('/guardadas y 404 son noindex, sin canonical y fuera del sitemap', () => {
     const pages = seoPages([]);
-    for (const path of ['/guardadas', '/404']) {
+    for (const path of ['/guardadas', '/404', '/en/404']) {
       const p = pages.find((x) => x.path === path)!;
       expect(p.listed).toBe(false);
       const head = headTags(p, true); // aun con la indexación encendida

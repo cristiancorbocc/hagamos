@@ -165,8 +165,13 @@ export function VisitPage({ events = AGENDA_EVENTS, now }: { events?: readonly A
         </dl>
       </section>
 
+      {/* Antes decía que el sitio estaba solo en español (auditoría PRO-04, 10/12/2026): hay una parte en inglés. */}
       <p className="agenda-source">
-        Por ahora el sitio está solo en español. Si te sirve en otro idioma, <Link to="/como-funciona">contanos</Link>.
+        ¿Te visita alguien que no habla castellano? Pasale la{' '}
+        <Link to="/en" hrefLang="en">
+          guía en inglés
+        </Link>
+        : barrios, lugares, recorridos a pie y guías. Si te sirve en otro idioma, <Link to="/como-funciona">contanos</Link>.
       </p>
     </div>
   );
