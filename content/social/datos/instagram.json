@@ -1,12 +1,28 @@
 {
-  "fetchedAt": "2026-12-10T18:29:04.820Z",
+  "fetchedAt": "2026-12-10T18:43:52.673Z",
   "account": {
     "id": "17841440453287173",
     "followers_count": 13,
     "follows_count": 2,
-    "media_count": 54
+    "media_count": 55
   },
   "media": [
+    {
+      "id": "18134663980858723",
+      "caption": "Buenos Aires vieja: tres paradas con historia, de La Boca a Saavedra.\n\nBar El Estaño 1880, en La Boca: activo en la zona desde 1880, famoso por su mostrador de ",
+      "comments_count": 0,
+      "like_count": 1,
+      "media_type": "VIDEO",
+      "permalink": "https://www.instagram.com/reel/DgxzKhszGaL/",
+      "timestamp": "2026-12-10T18:29:41+0000",
+      "insights": {
+        "reach": 0,
+        "views": 1,
+        "saved": 0,
+        "shares": 0,
+        "total_interactions": 2
+      }
+    },
     {
       "id": "18123096509235395",
       "caption": "Núñez más allá de la cancha: cinco paradas para armar un plan con amigos.\n\nEl Monumental: la cancha de River desde 1938, el estadio más grande de Sudamérica\nBod",
@@ -17,7 +33,7 @@
       "timestamp": "2026-12-10T15:29:22+0000",
       "insights": {
         "reach": 4,
-        "views": 9,
+        "views": 10,
         "saved": 0,
         "shares": 0,
         "total_interactions": 1
@@ -33,7 +49,7 @@
       "timestamp": "2026-12-10T10:59:20+0000",
       "insights": {
         "reach": 89,
-        "views": 96,
+        "views": 98,
         "saved": 0,
         "shares": 0,
         "total_interactions": 1
@@ -325,22 +341,6 @@
         "saved": 0,
         "shares": 0,
         "total_interactions": 1
-      }
-    },
-    {
-      "id": "18156602983545750",
-      "caption": "Norte sin auto: 3 paradas para esta tarde de feriado.\n\n🌳 Barrancas de Belgrano: parque en desnivel con glorieta, a metros del Barrio Chino\n🎠 Parque Saavedra: ",
-      "comments_count": 0,
-      "like_count": 0,
-      "media_type": "VIDEO",
-      "permalink": "https://www.instagram.com/reel/DgqEw-ipR9q/",
-      "timestamp": "2026-12-07T18:29:33+0000",
-      "insights": {
-        "reach": 47,
-        "views": 55,
-        "saved": 0,
-        "shares": 0,
-        "total_interactions": 0
       }
     }
   ]
