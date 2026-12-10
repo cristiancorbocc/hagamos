@@ -57,6 +57,9 @@ export async function preloadRoute(path: string): Promise<void> {
     case 'en':
       ssrComponents.English = (await import('./pages/EnglishPage')).EnglishRoute;
       return;
+    case 'en-whats-on':
+      ssrComponents.EnWhatsOn = (await import('./pages/EnWhatsOnPage')).EnWhatsOnPage;
+      return;
     case 'creditos':
       ssrComponents.Credits = (await import('./pages/PlacesPage')).PhotoCreditsPage;
       return;

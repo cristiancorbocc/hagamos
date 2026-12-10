@@ -6,7 +6,8 @@ import { AUDIENCE_LABEL, costLabel, minutesLabel } from '../domain/labels';
 import { audiencesOf } from '../domain/recommender';
 import { ideaPath } from '../domain/share';
 import type { Mission } from '../domain/types';
-import { AGENDA_EVENTS, displayTitle } from '../events/agenda';
+import { AGENDA_EVENTS, agendaPath, displayTitle } from '../events/agenda';
+import { EN_WHATS_ON_PATH, EN_WHATS_ON_TITLE, whatsOnDescription, whatsOnWeek } from '../events/whatsOnEn';
 import { CATEGORY_INFO, categoryPath, presentCategories } from '../events/categories';
 import { todayInBuenosAires, type AgendaEvent, type Category } from '../events/importer';
 import { AGE_BANDS, agesLabel } from '../domain/labels';
@@ -917,6 +918,8 @@ export function seoPages(
       description:
         'Qué hacer hoy, este finde y los próximos 90 días en Buenos Aires: recitales, teatro, ferias y más, gratis o pagos, con días, horarios y cómo llegar.',
       type: 'website',
+      // Su par en inglés es la semana (PRO-04): /en/whats-on.
+      alternates: langAlternates('/agenda', EN_WHATS_ON_PATH),
       jsonLd: events.slice(0, 60).map(eventLd),
       listed: true,
     },
@@ -1139,6 +1142,31 @@ export function seoPages(
       ],
       listed: true,
     },
+    // Qué hay esta semana, en inglés (PRO-04, 10/12/2026): la agenda de hoy y los 6 días que siguen, sin precios ni horarios.
+    ((): PageMeta => {
+      const week = whatsOnWeek(events, today);
+      const items = week.events.slice(0, 30);
+      return {
+        path: EN_WHATS_ON_PATH,
+        file: 'en/whats-on.html',
+        title: seoTitle(EN_WHATS_ON_TITLE, SITE_NAME),
+        description: clip(whatsOnDescription(week)),
+        type: 'website',
+        lang: 'en',
+        alternates: langAlternates('/agenda', EN_WHATS_ON_PATH),
+        jsonLd: [
+          {
+            '@context': 'https://schema.org',
+            '@type': 'ItemList',
+            name: EN_WHATS_ON_TITLE,
+            numberOfItems: items.length,
+            itemListElement: items.map((e, i) => ({ '@type': 'ListItem', position: i + 1, url: absoluteUrl(agendaPath(e.id)), name: displayTitle(e.title) })),
+          },
+          crumbsLd([['What’s on', EN_WHATS_ON_PATH]], true),
+        ],
+        listed: true,
+      };
+    })(),
     {
       path: SALIDA_PATH,
       file: 'arma-tu-salida.html',
@@ -1493,6 +1521,7 @@ export function llmsTxt(missions: readonly Mission[], events: readonly AgendaEve
     `- [Things to do in Buenos Aires](${absoluteUrl(EN_PATH)}): guide for visitors: which neighborhoods to visit, must-see places, free things to do and what is on.`,
     `- [Best places to visit in Buenos Aires](${absoluteUrl(EN_PLACES_PATH)}): ${EN_PLACE_IDS.length} places with a page each in English: sights, parks, museums, historic cafés, steakhouses, pizza, jazz, tango and day trips.`,
     `- [Walking routes in Buenos Aires](${absoluteUrl(WALKS_PATH)}): ${WALKS.length} self-guided days by neighborhood, with stops in order and the route on the map: ${WALKS.map((w) => `[${w.title}](${absoluteUrl(walkPath(w.slug))})`).join(', ')}.`,
+    `- [${EN_WHATS_ON_TITLE}](${absoluteUrl(EN_WHATS_ON_PATH)}): this week’s agenda in English (today and the next 6 days), updated every day: each event with its title as the source publishes it, category, neighborhood and dates, and a link to its page with the source. No times or prices.`,
     `- [${EN_GUIDES_TITLE}](${absoluteUrl(EN_GUIDES_PATH)}): index of every guide in English, listed one by one below.`,
     ...POSTS.filter((p) => p.status === 'published' && postLang(p) === 'en')
       .sort((a, b) => (b.updated ?? b.published).localeCompare(a.updated ?? a.published))

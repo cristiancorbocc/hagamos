@@ -32,6 +32,10 @@ describe('idioma de cada página y su equivalente', () => {
     expect(otherLanguagePath('/lugares')).toBe('/en/places');
     expect(otherLanguagePath('/en/places')).toBe('/lugares');
     expect(otherLanguagePath('/blog/tango-in-buenos-aires')).toBe('/de-visita');
-    expect(otherLanguagePath('/agenda')).toBe('/en');
+    // La agenda y lo que cuelga de ella tienen su par en inglés: la semana (PRO-04, 10/12/2026).
+    expect(otherLanguagePath('/agenda')).toBe('/en/whats-on');
+    expect(otherLanguagePath('/agenda/hoy')).toBe('/en/whats-on');
+    expect(otherLanguagePath('/en/whats-on')).toBe('/agenda');
+    expect(otherLanguagePath('/escapadas')).toBe('/en');
   });
 });

@@ -46,7 +46,7 @@ const UI = {
 };
 /**
  * Llamado a la portada al final de toda guía (dueño, 08/12/2026): quien termina de leer sigue recorriendo el sitio.
- * Se mide como `blog_cta` con tipo `portada` (o `salida`).
+ * Se mide como `blog_cta` con tipo `portada` (o `salida`). En inglés lleva a la semana en inglés (`whats-on`, PRO-04).
  */
 function HomeCta({ en = false }: { en?: boolean }) {
   return (
@@ -54,12 +54,12 @@ function HomeCta({ en = false }: { en?: boolean }) {
       <h2 id="home-cta-title">{en ? 'So, what are we doing?' : '¿Y ahora qué hacemos?'}</h2>
       <p>
         {en
-          ? 'Our home page has what’s on today and this week in Buenos Aires, with the weather and plans for every mood.'
+          ? 'Our weekly agenda in English lists what’s on in Buenos Aires from today to next week, with free events marked and updated every day.'
           : 'En la portada tenés lo que pasa hoy y esta semana en Buenos Aires, con el clima y planes para cada momento.'}
       </p>
       <p className="blog-home-cta__actions">
-        <Link to={en ? '/en' : '/'} className="btn btn--primary" data-ev="blog_cta" data-ev-type="portada" data-ev-label={en ? '/en' : '/'}>
-          {en ? 'See what’s on today' : 'Ver qué hacer hoy'}
+        <Link to={en ? '/en/whats-on' : '/'} className="btn btn--primary" data-ev="blog_cta" data-ev-type={en ? 'whats-on' : 'portada'} data-ev-label={en ? '/en/whats-on' : '/'}>
+          {en ? 'See what’s on this week' : 'Ver qué hacer hoy'}
         </Link>
         {!en && (
           <Link to={SALIDA_PATH} className="btn btn--secondary" data-ev="blog_cta" data-ev-type="salida" data-ev-label={SALIDA_PATH}>

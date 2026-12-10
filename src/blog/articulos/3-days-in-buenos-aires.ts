@@ -101,7 +101,7 @@ const post: Post = {
       },
     },
     { type: 'cta', to: '/blog/free-things-to-do-in-buenos-aires', label: 'Free things to do in Buenos Aires' },
-    { type: 'cta', to: '/agenda/este-finde', label: 'What’s on this weekend (agenda)' },
+    { type: 'cta', to: '/en/whats-on', label: 'What’s on this week, in English' },
     {
       type: 'faq',
       items: [

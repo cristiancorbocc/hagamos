@@ -14,7 +14,7 @@ export function EnglishFooter({ back }: { back: string }) {
       </p>
       <nav aria-label="In English">
         <p>
-          <Link to="/en">Visitor’s guide</Link> · <Link to="/en/places">Places</Link> · <Link to="/en/walks">Walks</Link> ·{' '}
+          <Link to="/en">Visitor’s guide</Link> · <Link to="/en/whats-on">What’s on</Link> · <Link to="/en/places">Places</Link> · <Link to="/en/walks">Walks</Link> ·{' '}
           <Link to="/en/guides">Guides</Link> · <Link to="/blog/3-days-in-buenos-aires">3 days in Buenos Aires</Link> ·{' '}
           <Link to="/blog/things-to-do-in-san-telmo">San Telmo</Link> · <Link to="/blog/things-to-do-in-palermo">Palermo</Link> ·{' '}
           <Link to="/blog/things-to-do-in-recoleta">Recoleta</Link> · <Link to="/blog/free-things-to-do-in-buenos-aires">Free things to do</Link> ·{' '}

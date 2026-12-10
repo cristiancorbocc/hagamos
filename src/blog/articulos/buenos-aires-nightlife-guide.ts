@@ -113,7 +113,7 @@ const post: Post = {
         'Wander Plaza Serrano and the streets of Palermo Soho, which fill with people at night.',
       ],
     },
-    { type: 'cta', to: '/agenda/hoy', label: 'What’s on tonight (agenda)' },
+    { type: 'cta', to: '/en/whats-on', label: 'What’s on this week, in English' },
     { type: 'cta', to: '/en', label: 'More of Buenos Aires in English' },
     {
       type: 'faq',

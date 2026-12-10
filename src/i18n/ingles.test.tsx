@@ -21,16 +21,16 @@ afterEach(() => {
 });
 
 describe('menú en inglés', () => {
-  it('solo lleva a lo que existe en inglés: Home, Places, Walks y Guides', async () => {
+  it('solo lleva a lo que existe en inglés: Home, What’s on, Places, Walks y Guides', async () => {
     renderAt('/en/places/teatro-colon');
     await screen.findByRole('heading', { level: 1 });
     const nav = screen.getByRole('navigation', { name: 'Main' });
     const links = within(nav).getAllByRole('link');
-    expect(links.map((a) => a.textContent)).toEqual(['Home', 'Places', 'Walks', 'Guides']);
-    expect(hrefs(links)).toEqual(['/en', '/en/places', '/en/walks', EN_GUIDES_PATH]);
+    expect(links.map((a) => a.textContent)).toEqual(['Home', 'What’s on', 'Places', 'Walks', 'Guides']);
+    expect(hrefs(links)).toEqual(['/en', '/en/whats-on', '/en/places', '/en/walks', EN_GUIDES_PATH]);
     for (const href of hrefs(links)) expect(isEnglishPath(href!), href!).toBe(true);
     // Nada del menú en castellano (agenda, Escapadas, Juegos, mapa, Ideas) ni la lupa y Guardadas.
-    expect(within(nav).queryByRole('link', { name: /What’s on|Day trips|Games|Map|Ideas/ })).toBeNull();
+    expect(within(nav).queryByRole('link', { name: /Day trips|Games|Map|Ideas|Agenda/ })).toBeNull();
     expect(screen.queryByRole('link', { name: /Search|Buscar/ })).toBeNull();
     expect(screen.queryByRole('link', { name: /^(Saved|Guardadas)/ })).toBeNull();
     expect(within(nav).getByRole('link', { name: 'Places' })).toHaveAttribute('aria-current', 'page');
@@ -106,6 +106,7 @@ describe('404 en inglés', () => {
     const main = screen.getByRole('main');
     expect(within(main).getByRole('link', { name: 'Visitor’s guide' })).toHaveAttribute('href', '/en');
     expect(within(main).getByRole('link', { name: 'Places in English' })).toHaveAttribute('href', '/en/places');
+    expect(within(main).getByRole('link', { name: 'What’s on this week' })).toHaveAttribute('href', '/en/whats-on');
     expect(screen.getByRole('navigation', { name: 'Main' })).toBeInTheDocument();
   });
 

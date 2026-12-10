@@ -98,7 +98,7 @@ const post: Post = {
       type: 'p',
       text: 'Our agenda lists the city’s events from official sources, updated every day, and marks as free only what the source says is free. It is in Spanish, but the “Gratis” filter, dates and venues are easy to follow.',
     },
-    { type: 'cta', to: '/agenda/gratis', label: 'Free events this week (agenda)' },
+    { type: 'cta', to: '/en/whats-on', label: 'What’s on this week, free events marked' },
     { type: 'cta', to: '/en', label: 'More of Buenos Aires in English' },
     {
       type: 'faq',

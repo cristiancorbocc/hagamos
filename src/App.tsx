@@ -30,6 +30,7 @@ const LazyLegal = lazy(() => import('./pages/LegalPages').then((m) => ({ default
 // Qué hacer en un mes (/agenda/<mes>-<año>): aparte desde el 08/12/2026, para dejar lugar en el presupuesto de 150 kB.
 const LazyMonth = lazy(() => import('./pages/MonthPage').then((m) => ({ default: m.MonthPage })));
 const LazyEnglish = lazy(() => import('./pages/EnglishPage').then((m) => ({ default: m.EnglishRoute })));
+const LazyEnWhatsOn = lazy(() => import('./pages/EnWhatsOnPage').then((m) => ({ default: m.EnWhatsOnPage })));
 // Mapa (con la lista de lugares y sus coordenadas): se baja solo al abrirlo.
 const LazyMap = lazy(() => import('./pages/MapPage').then((m) => ({ default: m.MapPage })));
 const LazyRecorridos = lazy(() => import('./pages/RecorridosPage').then((m) => ({ default: m.RecorridosPage })));
@@ -232,6 +233,14 @@ function RoutePage({ route }: { route: ReturnType<typeof matchRoute> }) {
       return (
         <Suspense fallback={<p role="status">Cargando…</p>}>
           <P key={route.page} page={route.page} />
+        </Suspense>
+      );
+    }
+    case 'en-whats-on': {
+      const P = ssrComponents.EnWhatsOn ?? LazyEnWhatsOn;
+      return (
+        <Suspense fallback={<p role="status">Loading…</p>}>
+          <P />
         </Suspense>
       );
     }

@@ -32,6 +32,8 @@ const PAGE_CSS = [
   // Blog, páginas en inglés y test: su CSS salió de app.css (07/12/2026) y va en su HTML para no saltar.
   ['/blog', bySelector('.blog-toc')],
   ['/en', bySelector('.blog-toc')],
+  // Qué hay esta semana en inglés (PRO-04, 10/12/2026): su lista compacta tiene CSS propio.
+  ['/en/whats-on', byName('EnWhatsOnPage-')],
   ['/que-plan-va-con-vos', bySelector('.quiz-')],
   // Galería de la ficha de cada lugar (07/12/2026): su CSS va en el HTML para que la fila no salte al llegar.
   ['/lugares/', bySelector('.place-gallery-list')],

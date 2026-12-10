@@ -89,6 +89,13 @@ Si se suma una página o un flujo nuevo al sitio, se suma a `scripts/qa-visual.m
 mismo cambio.
 
 ## Decisiones (lo último arriba)
+- 10/12/2026 (auditoría PRO-04): en inglés, el marco solo lleva a lo que existe en inglés. Menú **Home · What’s on ·
+  Places · Walks · Guides** (`EN_NAV` en `Layout.tsx`); logo y migas vuelven a `/en`; sin lupa ni Guardadas (están en
+  castellano). Pie en dos bloques, "In English" e "In Spanish". Un link de una página en inglés a una en castellano lo
+  dice y lleva `hrefLang="es"`. `/en/*` que no existe da el 404 en inglés (`dist/en/404.html`). `/en/whats-on`: la
+  semana de la agenda en lista compacta por categoría, con chips para saltar y sin fotos (los títulos quedan como los
+  publica la fuente y llevan a su ficha); sin horarios ni precios, "Free" solo si la fuente lo dice. `/en/guides`:
+  índice de las guías en inglés. En el celular el menú reparte las columnas solo (`grid-auto-flow: column`).
 - 10/12/2026 (auditoría PRO-01 y PRO-02): "¿Con quién salís?" de la portada son links a Armá tu salida con ese
   público (`salidaConPath`, `src/events/salidaUrl.ts`): planes reales de hoy, no ideas genéricas. El menú no se cambia
   a ciegas: cada link del menú, la cabecera y el pie manda `nav` (`data-ev-id` = sección); se decide el 31/12 con datos.

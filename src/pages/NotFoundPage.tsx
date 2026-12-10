@@ -14,6 +14,9 @@ export function NotFoundPage() {
           <Link to="/en" className="btn btn--primary">
             Visitor’s guide
           </Link>
+          <Link to="/en/whats-on" className="btn btn--secondary">
+            What’s on this week
+          </Link>
           <Link to="/en/places" className="btn btn--secondary">
             Places in English
           </Link>

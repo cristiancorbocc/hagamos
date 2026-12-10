@@ -89,7 +89,7 @@ const post: Post = {
       type: 'p',
       text: 'Rain is also a good reason to book a show. Our agenda lists theater, music, cinema and exhibitions from official city sources, day by day. It is in Spanish, but categories, dates and venues are easy to follow, and your browser can translate any page.',
     },
-    { type: 'cta', to: '/agenda/hoy', label: 'What’s on today (agenda)' },
+    { type: 'cta', to: '/en/whats-on', label: 'What’s on this week, in English' },
     { type: 'cta', to: '/en', label: 'More of Buenos Aires in English' },
     {
       type: 'faq',

@@ -21,6 +21,7 @@ const LazyEnFooter = lazy(() => import('./EnglishFooter').then((m) => ({ default
 type NavItem = { to: string; label: string; icon: ReactNode };
 const ICON_HOME = <path d="M4 11.5 12 5l8 6.5V20a1 1 0 0 1-1 1h-4.5v-6h-5v6H5a1 1 0 0 1-1-1z" />;
 const ICON_PIN = <path d="M12 21s-6.5-6.2-6.5-11a6.5 6.5 0 0 1 13 0c0 4.8-6.5 11-6.5 11zm0-8.5a2.5 2.5 0 1 0 0-5 2.5 2.5 0 0 0 0 5z" />;
+const ICON_CALENDAR = <path d="M5 6h14a1 1 0 0 1 1 1v12a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V7a1 1 0 0 1 1-1zm-1 5h16M8 3.5V8m8-4.5V8" />;
 const NAV: NavItem[] = [
   { to: '/', label: 'Inicio', icon: ICON_HOME },
   {
@@ -33,7 +34,7 @@ const NAV: NavItem[] = [
   {
     to: '/agenda',
     label: 'Agenda',
-    icon: <path d="M5 6h14a1 1 0 0 1 1 1v12a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V7a1 1 0 0 1 1-1zm-1 5h16M8 3.5V8m8-4.5V8" />,
+    icon: ICON_CALENDAR,
   },
   {
     to: '/escapadas',
@@ -51,10 +52,12 @@ const NAV: NavItem[] = [
 /**
  * Menú de las páginas en inglés (auditoría PRO-04, 10/12/2026): solo lo que existe en inglés. Antes “What’s on”, “Day
  * trips”, “Games” y “Map” llevaban a la agenda, Escapadas, Juegos y el mapa en castellano, y el turista se chocaba con
- * otro idioma. La lupa y Guardadas (en castellano) tampoco van en el marco en inglés.
+ * otro idioma. La lupa y Guardadas (en castellano) tampoco van en el marco en inglés. “What’s on” volvió el mismo día,
+ * con su página en inglés (/en/whats-on).
  */
 const EN_NAV: NavItem[] = [
   { to: '/en', label: 'Home', icon: ICON_HOME },
+  { to: '/en/whats-on', label: 'What’s on', icon: ICON_CALENDAR },
   { to: '/en/places', label: 'Places', icon: ICON_PIN },
   { to: '/en/walks', label: 'Walks', icon: <path d="M6 20a2 2 0 1 0 0-4 2 2 0 0 0 0 4zm12-12a2 2 0 1 0 0-4 2 2 0 0 0 0 4zM8 18h7.5a3 3 0 0 0 0-6h-7a3 3 0 0 1 0-6H16" /> },
   { to: '/en/guides', label: 'Guides', icon: <path d="M12 7c-1.7-1.3-4.3-2-8-2v13c3.7 0 6.3.7 8 2 1.7-1.3 4.3-2 8-2V5c-3.7 0-6.3.7-8 2zm0 0v13" /> },

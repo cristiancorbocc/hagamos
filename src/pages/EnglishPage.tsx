@@ -1,5 +1,4 @@
 import './BlogPage.css';
-import { useEffect } from 'react';
 import { PlacePhoto } from '../components/PlaceCard';
 import { PageHeading } from '../components/PageHeading';
 import { CONTACT_EMAIL } from '../config/site';
@@ -7,6 +6,7 @@ import { Breadcrumbs } from '../components/Breadcrumbs';
 import { EN_KIND, EN_PLACES, EN_PLACE_IDS, EN_PLACES_PATH, EN_SECTIONS, enPlacePath } from '../places/en';
 import { PLACES, placeMapUrl, placePath, type Place } from '../places/places';
 import { Link } from '../router';
+import { useEnglish } from '../i18n/useEnglish';
 import { EN_GUIDES_PATH, postPath, visiblePosts } from '../blog/posts';
 import { EnWalks } from './EnWalksPage';
 import { WALKS, WALKS_PATH, walkPath } from '../places/walksEn';
@@ -28,11 +28,11 @@ export const EN_FAQ = [
   },
   {
     q: 'What can I do for free in Buenos Aires?',
-    a: 'Walk the Bosques de Palermo and the Rosedal, the Reserva Ecológica Costanera Sur, Caminito in La Boca, the San Telmo Sunday fair and Puerto Madero at sunset. The city agenda also lists many free events every week.',
+    a: 'Walk the Bosques de Palermo and the Rosedal, the Reserva Ecológica Costanera Sur, Caminito in La Boca, the San Telmo Sunday fair and Puerto Madero at sunset. Our weekly agenda in English marks the free events of the week.',
   },
   {
     q: 'Is Che, hagamos in English?',
-    a: `Part of it is: this visitor’s guide, ${EN_PLACE_IDS.length} places, ${WALKS.length} self-guided walks and ${visiblePosts(false, 'en').length} guides. The daily agenda and the rest of the site are in Spanish, but dates, venues and maps are easy to follow, and your browser can translate any page.`,
+    a: `Part of it is: this visitor’s guide, this week’s agenda, ${EN_PLACE_IDS.length} places, ${WALKS.length} self-guided walks and ${visiblePosts(false, 'en').length} guides. Event titles and the rest of the site are in Spanish, but dates, venues and maps are easy to follow, and your browser can translate any page.`,
   },
   {
     q: 'What day is best for San Telmo?',
@@ -69,17 +69,6 @@ const MUST_SEE: Array<[id: string, text: string]> = [
 function EnWalksRoute({ slug }: { slug?: string }) {
   useEnglish();
   return <EnWalks slug={slug} />;
-}
-
-/** The page is in English: tell the browser and screen readers. */
-function useEnglish() {
-  useEffect(() => {
-    const prev = document.documentElement.lang;
-    document.documentElement.lang = 'en';
-    return () => {
-      document.documentElement.lang = prev;
-    };
-  }, []);
 }
 
 /** /en, /en/places, /en/places/:id, /en/walks and /en/walks/:slug. */
@@ -344,13 +333,12 @@ export function EnglishPage() {
 
       <h2 id="whats-on">What’s on this week?</h2>
       <p>
-        Our agenda collects concerts, theater, exhibitions and free events from official city sources, updated every day.
-        It’s in Spanish, but dates, venues and the “Gratis” (free) filter are easy to use.
+        Our weekly agenda in English lists concerts, theater, exhibitions and free events from the city’s official agenda,
+        venues and ticket sites, updated every day. Event titles stay in Spanish, as each source publishes them.
       </p>
       <p className="blog-cta">
-        {/* Lleva a una página en castellano: el botón lo dice (PRO-04). */}
-        <Link to="/agenda/este-finde" className="btn btn--primary" hrefLang="es">
-          This weekend’s agenda (in Spanish)
+        <Link to="/en/whats-on" className="btn btn--primary">
+          See what’s on this week
         </Link>
       </p>
 

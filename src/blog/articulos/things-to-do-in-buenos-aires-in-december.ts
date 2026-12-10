@@ -110,7 +110,7 @@ const post: Post = {
       text: 'When the heat peaks, indoor culture is the move. Palacio Libertad, the former central post office by the river, shows Mercedes Sosa as a photographer until May 2027, from Wednesday to Sunday, 14 to 20 h, among several other exhibitions. The site’s full agenda, updated three times a week, lists theater, music, cinema and exhibitions day by day, in Spanish but easy to follow.',
     },
     { type: 'cta', to: '/en', label: 'More of Buenos Aires in English' },
-    { type: 'cta', to: '/agenda/este-finde', label: 'What’s on this weekend (agenda)' },
+    { type: 'cta', to: '/en/whats-on', label: 'What’s on this week, in English' },
     {
       type: 'faq',
       items: [
