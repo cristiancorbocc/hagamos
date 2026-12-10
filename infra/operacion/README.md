@@ -15,6 +15,8 @@ Esta carpeta es la plantilla: se copia tal cual a la raíz del repo privado. No 
 | `reporte-diario.yml` | todos los días 08:00 | Reporte de ayer y de 7 días como aviso (issue) privado: GitHub le manda el mail al dueño |
 | `reporte-semanal.yml` | lunes 08:30 | Reporte de la semana contra la anterior, también como aviso privado |
 
+Cada uno corre además una vez cuando se sube o se cambia su archivo, para verificarlo sin esperar al horario.
+
 Los tres bajan el código del repo público (que es público, no hace falta clave) y corren los mismos scripts
 (`scripts/ga-report.mjs`, `scripts/reporte-diario.mjs`, `scripts/reporte-semanal.mjs`), con la misma definición de
 visita (`scripts/lib/ga-limpio.mjs`).

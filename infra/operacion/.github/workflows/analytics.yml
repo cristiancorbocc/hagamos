@@ -7,6 +7,10 @@ on:
   schedule:
     - cron: '40 7 * * *'
   workflow_dispatch:
+  # Corre una vez apenas se sube o se cambia este archivo, para verificarlo sin esperar al horario.
+  push:
+    branches: [main]
+    paths: ['.github/workflows/analytics.yml']
 
 permissions:
   contents: write

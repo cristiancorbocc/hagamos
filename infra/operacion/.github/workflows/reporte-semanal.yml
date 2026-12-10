@@ -8,6 +8,10 @@ on:
   schedule:
     - cron: '30 11 * * 1'
   workflow_dispatch:
+  # Corre una vez apenas se sube o se cambia este archivo, para verificarlo sin esperar al horario.
+  push:
+    branches: [main]
+    paths: ['.github/workflows/reporte-semanal.yml']
 
 permissions:
   contents: read
