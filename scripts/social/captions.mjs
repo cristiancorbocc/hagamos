@@ -12,12 +12,16 @@ import { linkMedido, medirLinks, tieneLinkA } from './link-medido.mjs';
 const esc = (s) => String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
 const DAYS = ['domingo', 'lunes', 'martes', 'miércoles', 'jueves', 'viernes', 'sábado'];
 
-/** Link del sticker de la historia de Instagram, con UTM para medir en GA4 (canal Organic Social, campaña "historia"). */
-export const storyLink = (link) => {
+/**
+ * Link del sticker de la historia de Instagram, con UTM para medir en GA4 (canal Organic Social, campaña "historia").
+ * El sticker no muestra la URL: lleva la pieza (`stem`) en utm_content (auditoría RED-30, 10/12/2026).
+ */
+export const storyLink = (link, stem) => {
   const u = new URL(link);
   u.searchParams.set('utm_source', 'instagram');
   u.searchParams.set('utm_medium', 'social');
   u.searchParams.set('utm_campaign', 'historia');
+  if (stem) u.searchParams.set('utm_content', stem);
   return u.toString();
 };
 
@@ -73,7 +77,7 @@ export function captionsHtml(entries) {
         post.instagram && post.link
           ? `
   <p class="label">Instagram: link para el sticker de la historia</p>
-  <input id="l${i}" readonly value="${esc(storyLink(post.link))}">
+  <input id="l${i}" readonly value="${esc(storyLink(post.link, stem))}">
   <button type="button" data-copy="l${i}">Copiar link</button>`
           : '';
       // Reel manual: el dueño lo sube desde el celular con un audio de Instagram (la API no permite música).

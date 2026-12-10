@@ -54,8 +54,8 @@ describe('Threads: texto', () => {
     expect(t.endsWith('Guardalo para el domingo. El plan completo, en el link de abajo.')).toBe(true);
     const prep = prepararThreads(post, { stem: 's', nowMs: baEpoch('2026-12-07', '08:00'), hoy: '2026-12-07', agenda: [], historial: [] });
     expect(prep.sale).toBe(true);
-    expect(prep.payload).toEqual({ media_type: 'TEXT', text: t, link_attachment: 'https://www.chehagamos.com/lugares/feria-mataderos?utm_source=threads&utm_medium=social&utm_campaign=perfil' });
-    expect(threadsLink(post.link)).toBe(prep.payload.link_attachment);
+    expect(prep.payload).toEqual({ media_type: 'TEXT', text: t, link_attachment: 'https://www.chehagamos.com/lugares/feria-mataderos?utm_source=threads&utm_medium=social&utm_campaign=perfil&utm_content=s' });
+    expect(threadsLink(post.link, 's')).toBe(prep.payload.link_attachment);
   });
 
   it('post de video (sin tarjeta): el link va en el texto, corto y medido, y sin él no sale', () => {

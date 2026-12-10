@@ -36,10 +36,15 @@ const sinUtm = (u) => {
   return u;
 };
 
-/** Link largo con la UTM de la red: adonde lleva el corto; también va en la tarjeta de Threads (no se lee entero). */
-export function conUtm(link, nombre) {
+/**
+ * Link largo con la UTM de la red: adonde lleva el corto; también va en la tarjeta de Threads (no se lee entero).
+ * `contenido` suma utm_content con la pieza que llevó a la gente (auditoría RED-30, 10/12/2026). Va solo donde la URL no
+ * se lee: en el texto de los posts los links siguen limpios y la pieza se reconoce por página y día (por-pieza.mjs).
+ */
+export function conUtm(link, nombre, contenido) {
   const u = sinUtm(new URL(link));
   for (const [clave, valor] of Object.entries(red(nombre).utm)) u.searchParams.set(clave, valor);
+  if (contenido) u.searchParams.set('utm_content', String(contenido));
   return u.toString();
 }
 

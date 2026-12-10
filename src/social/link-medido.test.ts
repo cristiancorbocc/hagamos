@@ -111,7 +111,7 @@ describe('los posts de la cola no muestran UTM', () => {
       if (post.threads?.skip) continue;
       const prep = prepararThreads(post, { stem: f, nowMs: Date.parse('2026-12-01T12:00:00Z'), hoy: '2026-12-01', agenda: [], historial: [] });
       expect(prep.payload.text, f).not.toMatch(/chehagamos\.com\/\S*utm_/);
-      expect(prep.payload.link_attachment, f).toBe(conUtm(post.link, 'threads'));
+      expect(prep.payload.link_attachment, f).toBe(conUtm(post.link, 'threads', f));
       const video = threadsText(post, { tarjeta: false });
       expect(video, f).not.toContain('utm_');
       // Un texto propio de la cola que ya trae su link lo deja como está (acortado y medido).

@@ -14,6 +14,7 @@ import { REGISTRO, guardarRegistro, leerRegistro } from './formatos-editoriales.
 import { MIN_PIEZAS_CON_DATOS, REGISTRO_VOZ, actualizarRegistroVoz, conDatosReales, guardarRegistroVoz, leerRegistroVoz } from './voz-evolutiva.mjs';
 import { matchTikTok } from './tablero.mjs';
 import { matchByTime } from './postmortem.mjs';
+import { medirPorPieza, renglones } from './por-pieza.mjs';
 
 export const SALIDA = 'content/social/datos/LEARNINGS.md';
 export const PESOS = { guardados: 3, compartidos: 4, comentarios: 2, retencion: 10 };
@@ -143,8 +144,11 @@ export function actualizarRegistro(reg, obs, hoy) {
 
 const DIMS = { formato: 'Formato', gancho: 'Tipo de gancho', barrio: 'Barrio', duracion: 'Duración', horario: 'Horario', cierre: 'Cierre de la voz', perfil: 'Perfil de voz', locutor: 'Voz (quién habla)' };
 
-/** LEARNINGS.md (máximo 80 líneas). */
-export function learningsMd(obs, hoy = new Date().toISOString().slice(0, 10), reg = existsSync(REGISTRO) ? leerRegistro() : { formatos: [] }) {
+/**
+ * LEARNINGS.md (máximo 80 líneas). `sitio`: los renglones de personas al sitio por pieza (por-pieza.mjs, auditoría
+ * RED-30); van arriba para que el corte de 80 líneas no los saque.
+ */
+export function learningsMd(obs, hoy = new Date().toISOString().slice(0, 10), reg = existsSync(REGISTRO) ? leerRegistro() : { formatos: [] }, sitio = []) {
   const L = [
     `# LEARNINGS — redes de Che, hagamos (${hoy})`,
     '',
@@ -172,6 +176,7 @@ export function learningsMd(obs, hoy = new Date().toISOString().slice(0, 10), re
   if (!obs.length) {
     L.push('- Todavía no hay publicaciones con números de 48 h o más. Seguí la grilla editorial y el manual de voz.');
     L.push('- Índice promedio de la cuenta: **0**');
+    if (sitio.length) L.push('', ...sitio);
     L.push(...motor());
     return `${L.join('\n')}\n`;
   }
@@ -180,6 +185,7 @@ export function learningsMd(obs, hoy = new Date().toISOString().slice(0, 10), re
   const chica = obs.length < 20;
   L.push(`- Muestra: ${obs.length} publicaciones; ${conRet} con dato de retención${conRet ? '' : ' (las redes todavía no lo dan por API: cuenta 0)'}; ${conDatos} con datos reales (retención o alguna interacción).${chica ? ' **Muestra chica: tomalo como pista, no como ley.**' : ''}`);
   L.push(`- Índice promedio de la cuenta: **${promedioGlobal(obs)}** (vara del lunes: un formato en prueba con ${MIN_PIEZAS_CON_DATOS} piezas con datos reales se gradúa si la supera en un 15 %).`);
+  if (sitio.length) L.push('', ...sitio);
   L.push('');
   L.push('## Reglas para el próximo guion');
   const reglas = [];
@@ -216,7 +222,8 @@ export function escribirLearnings({ hoy = new Date(), salida = SALIDA, registro 
   if (!dryRun) {
     if (existsSync(registro)) guardarRegistro(reg, registro);
     if (existsSync(REGISTRO_VOZ)) guardarRegistroVoz(actualizarRegistroVoz(leerRegistroVoz(), obs, fecha));
-    writeFileSync(salida, learningsMd(obs, fecha, reg));
+    const pp = medirPorPieza();
+    writeFileSync(salida, learningsMd(obs, fecha, reg, renglones(pp, { rango: pp.rango })));
   }
   return obs;
 }

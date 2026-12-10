@@ -123,13 +123,21 @@ export const sinEfimero = (s = '') =>
   s.replace(EFIMERO, '').replace(/\s*[:·,]\s*(?=[:·,]|$)/g, '').replace(/^\s*[:·,-]\s*/, '').replace(/\s{2,}/g, ' ').trim();
 const elegirTexto = (opciones, semilla) => opciones[hash(semilla) % opciones.length];
 
-export const pinLink = (path) => {
+/**
+ * Link del pin, con UTM. El pin no muestra la URL: `contenido` va en utm_content con el tipo y el diseño (por ejemplo
+ * "lugar-b" o "lista-dia-a"); con la página de llegada, GA4 sabe qué pin y qué diseño trajo a cada persona (auditoría
+ * RED-30, 10/12/2026).
+ */
+export const pinLink = (path, contenido) => {
   const u = new URL(path, SITE);
   u.searchParams.set('utm_source', 'pinterest');
   u.searchParams.set('utm_medium', 'social');
   u.searchParams.set('utm_campaign', 'pines');
+  if (contenido) u.searchParams.set('utm_content', contenido);
   return u.toString();
 };
+/** utm_content de un pin: tipo, "dia" si sale de la cola del día y diseño (a o b). */
+export const contenidoPin = (p) => [p.tipo, p.origen ? 'dia' : null, p.variante ?? 'a'].filter(Boolean).join('-');
 
 // ---------- Candidatos ----------
 /** Créditos de fotos (src/places/photos.ts o src/escapadas/photos.ts): id → { file, author, license }. */
@@ -733,7 +741,7 @@ export async function leerCandidatos(nowMs = Date.now()) {
     ...guias.flatMap((g) => ['a', 'b'].map((v) => pinDeGuia(g, v, temporadaDe(g.slug)))),
     ...delDia(colaDeHoyYManana(nowMs), porId, todasListas, credL),
   ].filter(Boolean);
-  return todos.map((p) => ({ ...p, link: pinLink(p.path), tablero: tableroDe(p) }));
+  return todos.map((p) => ({ ...p, link: pinLink(p.path, contenidoPin(p)), tablero: tableroDe(p) }));
 }
 
 /** Prepara los próximos `n` pines que pasan todos los controles (con su JPG). */

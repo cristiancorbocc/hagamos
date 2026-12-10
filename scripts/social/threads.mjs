@@ -40,8 +40,9 @@ export const goesToThreads = (post) => Boolean(post?.link) && !post.threads?.ski
 /**
  * Link con UTM para medir en GA4 lo que llega desde Threads. Va en la tarjeta del post (link_attachment), que muestra
  * foto, título y dominio, nunca la URL entera. En el texto, si hace falta un link, va el corto (link-medido.mjs).
+ * Con la pieza (`stem`) en utm_content: así GA4 sabe qué post trajo a cada persona (auditoría RED-30, 10/12/2026).
  */
-export const threadsLink = (link) => conUtm(link, 'threads');
+export const threadsLink = (link, stem) => conUtm(link, 'threads', stem);
 
 // ---------- Texto ----------
 /** Sanitiza: NFC, sin caracteres de control ni invisibles, sin espacios dobles, máximo 2 saltos seguidos. */
@@ -303,7 +304,7 @@ export function prepararThreads(post, { stem, nowMs = Date.now(), hoy, agenda = 
   const vig = vigencia(post, agenda, nowMs, hoy);
   const clave = claveThreads(post, text);
   const rep = repetido(clave, historial, nowMs);
-  const payload = video ? { media_type: 'VIDEO', video_url: videoUrl, text } : { media_type: 'TEXT', text, link_attachment: threadsLink(post.link) };
+  const payload = video ? { media_type: 'VIDEO', video_url: videoUrl, text } : { media_type: 'TEXT', text, link_attachment: threadsLink(post.link, stem) };
   const motivos = [...problemas.map((p) => `texto: ${p}`), ...vig.chequeos.filter((c) => !c.ok).map((c) => `4 h: ${c.motivo}`), ...(rep ? [`repetido: ya salió ${rep.stem} (${rep.at.slice(0, 10)})`] : [])];
   return { stem, sale: motivos.length === 0, motivos, payload, chars: text.length, clave, vigencia: vig };
 }
