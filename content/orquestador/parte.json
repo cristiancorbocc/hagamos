@@ -1,7 +1,7 @@
 {
-  "generadoEn": "2026-12-10T14:42:18.779Z",
+  "generadoEn": "2026-12-10T14:56:32.600Z",
   "fecha": "2026-12-10",
-  "hora": "11:42",
+  "hora": "11:56",
   "general": "🔴",
   "senales": [
     {
@@ -133,7 +133,7 @@
   },
   "produccion": {
     "estado": "🟢",
-    "nota": "www.chehagamos.com responde (6 páginas clave, la más lenta 357 ms)"
+    "nota": "www.chehagamos.com responde (6 páginas clave, la más lenta 314 ms)"
   },
   "kpi": {
     "estado": "🟡",
@@ -181,22 +181,22 @@
   },
   "agenda": {
     "estado": "🟡",
-    "nota": "343 planes vigentes · por debajo del mínimo: Fiesta 12/15, Feria 1/10, stand-up 4/10 · la última corrida del curador no barrió las boleterías (Fever, Ticketek, AllAccess…) · fuentes abiertas sin leer: Palacio Libertad (desde 2026-12-08, 2 d), Complejo Teatral de Buenos Aires (desde 2026-12-08, 2 d); ver el resumen de agenda-diaria.yml",
+    "nota": "359 planes vigentes · por debajo del mínimo: Feria 3/10 · fuentes abiertas sin leer: Palacio Libertad (desde 2026-12-08, 2 d), Complejo Teatral de Buenos Aires (desde 2026-12-08, 2 d); ver el resumen de agenda-diaria.yml",
     "cuenta": {
-      "total": 343,
-      "stand-up": 4,
+      "total": 359,
+      "stand-up": 14,
       "Exposición": 41,
       "Paseo": 28,
       "Infantil": 17,
       "Cine": 13,
-      "Teatro": 47,
+      "Teatro": 57,
       "Música": 144,
       "Otros": 18,
       "Deporte": 7,
-      "Feria": 1,
+      "Feria": 3,
       "Danza": 5,
       "Gastronomía": 10,
-      "Fiesta": 12
+      "Fiesta": 16
     }
   },
   "pedidos": [

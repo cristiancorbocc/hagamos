@@ -16,7 +16,13 @@ mejora del día y lo que queda a verificar. Rol: `.claude/agents/orquestador.md`
   control. Mañana el parte lo pasa a 🔴 (3 días sin leer esas fuentes): si siguen sin responder, lo cubre el curador.
 - **CI de las 09:41 en rojo por ortografía:** ya resuelto por las corridas de las 10:09 y 11:02 (verde).
 - **Cobertura de la agenda 🟡** (Feria 1/10, stand-up 4/10, Fiesta 12/15, boleterías sin barrer) → despachado
-  `curador-agenda` (ferias navideñas, boleterías, las dos salas por firecrawl). Resultado en la entrada siguiente.
+  `curador-agenda`. Trajo 27; **entraron 16**: stand-up +10 (Paseo La Plaza, fichas de Atrápalo), Fiesta +4 (crobar),
+  Feria +2 con fuente oficial (Mataderos 20/12, Paseo de Navidad en Plaza Sicilia). **Vetadas 11 ferias** que solo
+  figuraban en el agregador EZ Ferias: el protocolo de triangulación (dueño, 08/12) no acepta agregadores sin el texto
+  oficial del organizador; nunca llegaron al sitio. Parte después: 359 vigentes, stand-up y Fiesta 🟢, **Feria 3/10
+  🟡** → próxima corrida del curador: confirmarlas en la cuenta oficial de cada organizador. Gate `--dry-run`: 0
+  descartes; `vitest src/events` verde. Las dos salas que bloquean al robot **sí abren con firecrawl** y lo de esta
+  semana ya estaba en la agenda. Barrida hoy solo Atrápalo (las grandes, el 08 y 09/12).
 - **👤 de Escapadas resuelto sin el dueño:** `turismomagdalena` sumada a `.cspell/palabras.txt`; el curador ya puede
   citar al municipio.
 - **Control del jueves (medición):** GA4 limpio y `latest.json` trae `traffic` ✅. Eventos clave en 28 días:
@@ -24,7 +30,7 @@ mejora del día y lo que queda a verificar. Rol: `.claude/agents/orquestador.md`
   manda con el mismo mecanismo que `ticket_click`, que sí llega y tiene test: con 230 sesiones es poco uso, no falla;
   se vuelve a mirar el 17/12). Redes → sitio: 4 sesiones en 28 días (Facebook 3, Threads 1), todas con red
   identificada; la mejora del 08/12 (UTM por pieza) se mide el 15/12. Bing 0 e IAs 0 sesiones.
-- `npm run check` 🟢 al primer intento.
+- `npm run check` 🟢 (al tercer intento: `love` y `comedy`, de títulos oficiales de stand-up, al diccionario). Ojo: el JS de la primera visita marca **150,0 kB de 150**: cero margen; la próxima página pesada, diferida.
 
 **Mejora del día:** versión en inglés de Navidad, 31/12 y Año Nuevo (turistas en temporada alta). Tarea 5 de
 `content/seo/prioridades.md` subida a Alta; meta en `mejoras.md` (revisión 17/12).

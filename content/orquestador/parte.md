@@ -1,4 +1,4 @@
-# Parte del orquestador · 2026-12-10 11:42 (Buenos Aires)
+# Parte del orquestador · 2026-12-10 11:56 (Buenos Aires)
 
 > Lo escribe `node scripts/orquestador.mjs`. Lo lee el orquestador (`.claude/agents/orquestador.md`), que despacha a
 > cada responsable, verifica y le deja al dueño solo lo que necesita una charla o una decisión.
@@ -31,9 +31,9 @@
 
 ## Sitio en producción
 
-- 🟢 www.chehagamos.com responde (6 páginas clave, la más lenta 357 ms)
+- 🟢 www.chehagamos.com responde (6 páginas clave, la más lenta 314 ms)
 - 🟢 Recorrido del robot guardián: 1003 páginas sin problemas
-- 🟡 Cobertura de la agenda: 343 planes vigentes · por debajo del mínimo: Fiesta 12/15, Feria 1/10, stand-up 4/10 · la última corrida del curador no barrió las boleterías (Fever, Ticketek, AllAccess…) · fuentes abiertas sin leer: Palacio Libertad (desde 2026-12-08, 2 d), Complejo Teatral de Buenos Aires (desde 2026-12-08, 2 d); ver el resumen de agenda-diaria.yml
+- 🟡 Cobertura de la agenda: 359 planes vigentes · por debajo del mínimo: Feria 3/10 · fuentes abiertas sin leer: Palacio Libertad (desde 2026-12-08, 2 d), Complejo Teatral de Buenos Aires (desde 2026-12-08, 2 d); ver el resumen de agenda-diaria.yml
 
 ## Números (medición)
 
