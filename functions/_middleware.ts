@@ -8,8 +8,30 @@
 // src/events/importer.ts) y se lee solo cuando esa ficha no existe (404): el resto del sitio no paga nada.
 // Seguridad (skill appsec-hardening-guardian): el destino sale de esa lista cerrada, nunca de la URL; los dos ids se
 // validan contra un patrón y la redirección va siempre a /agenda/<id> del mismo sitio (sin redirección abierta).
+//
+// Links cortos de las bios (dueño, 09/12/2026: «quedan horribles las utms en el link de las bios»): la bio muestra
+// chehagamos.com/ig y la visita igual llega a GA4 con la red de origen, porque /ig va con 302 a la portada con su UTM
+// (302: si algún día cambia la UTM, el navegador no se queda con la vieja). Seguridad: la ruta se busca en la lista
+// cerrada LINKS_BIO y el destino sale de ahí, nunca de la URL (sin redirección abierta).
 
 export const CANONICAL_HOST = 'www.chehagamos.com';
+
+/** Link corto de cada bio → portada con la UTM de esa red (las mismas UTM que tenían los links largos). */
+export const LINKS_BIO: Readonly<Record<string, string>> = {
+  '/ig': '/?utm_source=instagram&utm_medium=bio',
+  '/tt': '/?utm_source=tiktok&utm_medium=bio',
+  '/yt': '/?utm_source=youtube&utm_medium=canal',
+  '/fb': '/?utm_source=facebook&utm_medium=pagina',
+  '/th': '/?utm_source=threads&utm_medium=bio',
+};
+
+/** Adónde va un link corto de bio (/ig, /ig/ o /IG), en el mismo sitio; null si la ruta no es uno de esos links. */
+export function linkDeBio(href: string): string | null {
+  const url = new URL(href);
+  const ruta = url.pathname.toLowerCase().replace(/\/+$/, '');
+  const destino = Object.hasOwn(LINKS_BIO, ruta) ? LINKS_BIO[ruta] : undefined;
+  return destino ? new URL(destino, url.origin).toString() : null;
+}
 const OLD_HOSTS = new Set(['hagamos.pages.dev', 'chehagamos.com']);
 
 /** Dónde publica el build las copias ocultas de la agenda: { "<id oculto>": "<id de la copia que se ve>" }. */
@@ -68,8 +90,10 @@ async function leerRedirecciones(context: ContextoPages): Promise<unknown> {
 export const onRequest = async (context: ContextoPages): Promise<Response> => {
   const target = canonicalRedirect(context.request.url);
   if (target) return Response.redirect(target, 301);
-  const res = await context.next();
   const { method, url } = context.request;
+  const bio = method === 'GET' || method === 'HEAD' ? linkDeBio(url) : null;
+  if (bio) return new Response(null, { status: 302, headers: { Location: bio, 'Cache-Control': 'no-store' } });
+  const res = await context.next();
   if (res.status !== 404 || (method !== 'GET' && method !== 'HEAD') || !RUTA_FICHA.test(new URL(url).pathname)) return res;
   const destino = copiaVisible(url, await leerRedirecciones(context));
   if (!destino) return res;

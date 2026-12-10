@@ -4,33 +4,33 @@ Lo mantiene el orquestador: una línea por tema, con la fecha en que se pidió p
 si lleva más de 3 días, sube arriba. Cuando se resuelve, sale. Formato: **Che, falta X.** Por qué importa. Lo que
 propongo. Lo que necesito de vos.
 
-- 👤 **Che, falta reconectar Pinterest** (09/12/2026). El robot corre en cada turno pero Pinterest contesta "The
-  authorization grant is invalid" y la variable `PINTEREST_SANDBOX` llega vacía (ESTADO dice que la App está en modo
-  prueba): 0 pines desde que se conectó. Propongo: correr `node scripts/social/pinterest-auth.mjs` en tu compu y
-  guardar el refresh token nuevo en el secreto `PINTEREST_REFRESH_TOKEN`, y crear la variable `PINTEREST_SANDBOX=true`
-  en GitHub → Settings → Variables. Necesito eso de vos (credenciales: no las toco). **09/12 tarde:** el dueño lo
-  reconectó y ya no da "invalid grant", pero el paso termina en menos de 1 s sin probar: el robot no ve alguna de
-  las 3 claves. Falta revisar que estén las 3 como Secrets con esos nombres exactos.
-- 👤 **Che, Palacio Libertad y el Complejo Teatral bloquean al robot de la agenda** (09/12/2026). Desde el 07/12
-  responden 403 a GitHub: lo ya cargado se conserva, pero no entra nada nuevo de esas dos salas y `agenda-diaria.yml`
-  te manda un mail de error cada día (la agenda igual se publica). Propongo: mientras tanto el curador las carga a
-  mano (ya despachado) y, si querés, un mail tuyo a prensa de cada sala pidiendo que permitan el lector de agenda de
-  chehagamos.com. Necesito: que me digas si mandás ese mail (mensajes a terceros son tuyos). **09/12:** el dueño
-  dijo «Escribile al email publicado»: borradores listos en el Gmail del proyecto, esperan su OK al texto.
+- 👤 **Che, Pinterest todavía no ve sus 3 claves** (09/12/2026). Ya no da "invalid grant" y `PINTEREST_SANDBOX=true`
+  está cargada, pero a las 20:42 del 09/12 (en horario de pines, con el historial vacío) el paso terminó en 0 s: el
+  robot no recibe `PINTEREST_APP_ID`, `PINTEREST_APP_SECRET` y `PINTEREST_REFRESH_TOKEN`. El dueño dice que "están las
+  tres variables": casi seguro quedaron en la pestaña **Variables**, y `redes.yml` las lee solo de **Secrets** (y
+  tiene que ser así: lo que está en Variables sale impreso en los registros públicos). Paso: copiar cada valor de
+  Variables, crearlo en Secrets con el mismo nombre y borrarlo de Variables; `PINTEREST_SANDBOX` se queda en Variables.
 - 👤 **Che, falta el repo privado de operación y el mail de avisos de GitHub** (09/12/2026). Sin eso la alarma de
-  robots sigue apagada y los reportes siguen a la vista. Pasos: `infra/operacion/README.md` (4 pasos, ~10 min).
+  robots sigue apagada y los reportes siguen a la vista. Pasos: `infra/operacion/README.md` (detallados al dueño el
+  09/12: `GA_SA_KEY` sale de una clave nueva de `lector-analytics`, porque GitHub no deja ver el secreto guardado).
   Necesito: que avise "listo" para subir la plantilla y prender `alarma.yml`.
 - 👤 **Che, falta re-autorizar YouTube** (07/12/2026). Sin `youtube.force-ssl` el robot no lee ni contesta
-  comentarios ni privatiza videos. Paso: correr `youtube-auth.mjs` y reemplazar `YT_REFRESH_TOKEN`
-  (`docs/REDES_CONEXION.md`, "Permisos para responder comentarios").
-- 👤 **Che, faltan los permisos para responder en Facebook y Threads** (07/12/2026; el dueño autorizó responder el
-  09/12). `FB_TOKEN` nuevo con `pages_manage_engagement` y `pages_read_user_content`; `THREADS_ACCESS_TOKEN` nuevo con
-  `threads_read_replies` y `threads_manage_replies`. Y el avatar y las bios de `docs/IDENTIDAD_PERFILES_REDES.md` §1.
-- 👤 **Che, falta prender la seguridad de GitHub** (09/12/2026). El reporte privado de vulnerabilidades está apagado
-  (API pública, 09/12) y Dependabot no se puede ver desde afuera. Settings → Advanced Security → Enable en los dos.
-- 👤 **Che, falta mirar el plan de Cloudflare** (09/12/2026). Del 1 al 9/12 hubo 762 pushes a `main` (GitHub,
-  actividad del repo) y cada uno dispara un build; el plan Free da 500 por mes (AUT-03). Necesito una captura del
-  plan y de la lista de deploys.
-- 👤 **Che, falta desmarcar `save_plan` en GA4** (09/12/2026). Cuenta dos veces lo mismo que `guardar` (MED-06).
+  comentarios ni privatiza videos. El cliente es "robot redes" (App de escritorio). Google ya no muestra el secreto
+  guardado: **Add secret** crea uno nuevo que se copia en ese momento, se usa en `youtube-auth.mjs` y reemplaza
+  `YT_CLIENT_SECRET`; el token reemplaza `YT_REFRESH_TOKEN` (`docs/REDES_CONEXION.md`, "Permisos para responder
+  comentarios"). Hoy no hay comentarios en YouTube: no apura.
+- 👤 **Che, faltan los permisos para responder en Facebook** (07/12/2026; el dueño autorizó responder el 09/12).
+  `FB_TOKEN` nuevo con `pages_manage_engagement` y `pages_read_user_content`: se suman en la App (developers) y el token
+  se genera en business.facebook.com → Usuarios del sistema (pasos en `docs/REDES_CONEXION.md`). Threads ya estaba:
+  el 09/12 el robot leyó las respuestas de 20 posts sin error de permiso. Y el avatar y las bios (con emojis y links
+  cortos desde el 09/12) de `docs/IDENTIDAD_PERFILES_REDES.md` §1.
+- 👤 **Che, falta un interruptor de seguridad en GitHub** (09/12/2026). El dueño prendió Advanced Security el 09/12,
+  pero la API pública sigue dando el reporte privado de vulnerabilidades apagado (09/12, 21 h). Settings → Advanced
+  Security → Private vulnerability reporting → Enable.
+- 👤 **Che, Cloudflare puede cortar los builds este mes** (09/12/2026). Plan Free confirmado (capturas del 09/12):
+  500 builds por mes, y del 1 al 9/12 hubo 650 commits sin `[skip ci]` en `main`. Los deploys en rojo de las capturas
+  son builds que fallaron por código (04/12 y 07/12 de 21:05 a 21:34, arreglado a las 21:39); el sitio siguió con la
+  versión anterior. Propongo la rama `produccion` (ING-02): Cloudflare construye solo lo que pasó el check, en tandas.
+  Necesito: su sí, y después un cambio en Cloudflare.
 - 👤 **Che, falta la prueba con dos mesas** (09/12/2026). Famoso por barrio 2×3 y 3×3 a 60 s, con una captura del
   final de cada una (`context/juegos-reglas.md` §A.5).

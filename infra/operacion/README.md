@@ -22,9 +22,11 @@ visita (`scripts/lib/ga-limpio.mjs`).
 ## Lo que hace el dueño (una sola vez, unos 10 minutos)
 
 1. GitHub → **New repository** → nombre `hagamos-operacion` → **Private** → Create (sin README).
-2. En ese repo → Settings → Secrets and variables → Actions → **New repository secret**: `GA_PROPERTY_ID` y `GA_SA_KEY`,
-   con los mismos valores que tienen en el repo público (el JSON de la cuenta de servicio de Google; si no lo tenés a
-   mano, Google Cloud → IAM → Cuentas de servicio → la de Analytics → Claves → Agregar clave → JSON).
+2. En ese repo → Settings → Secrets and variables → Actions → **New repository secret**: `GA_PROPERTY_ID` (el número
+   de la propiedad: GA4 → Administrar → Detalles de la propiedad) y `GA_SA_KEY` (el JSON entero de la cuenta de
+   servicio). GitHub no deja ver un secreto guardado, así que el del repo público no se puede copiar: Google Cloud →
+   IAM y administración → Cuentas de servicio → `lector-analytics` → Claves → Agregar clave → Crear clave nueva → JSON,
+   abrir el archivo con el Bloc de notas, copiar todo y después borrarlo. La clave vieja sigue andando en el público.
 3. GitHub → foto de perfil → Settings → Emails → sumar `chehagamos@gmail.com` y confirmarlo; después Settings →
    Notifications → **Default notifications email** → `chehagamos@gmail.com`. Así los reportes y las alarmas llegan
    solo ahí.

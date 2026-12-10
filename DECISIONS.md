@@ -1,5 +1,16 @@
 # DECISIONS — MVP local HAGAMOS (2026-11-10)
 
+## Redes: bios con emojis y links cortos (09/12/2026, dueño)
+
+- Dueño: «Quedan horribles las utms en el link de las bios, ¿no hay otra forma? También sumale emojis a las bio».
+- Cada red lleva un link limpio: `chehagamos.com/ig`, `/tt`, `/yt`, `/fb` y `/th`. El sitio lo manda con 302 a la
+  portada con la misma UTM que tenía el link largo (`LINKS_BIO` en `functions/_middleware.ts`; el destino sale de esa
+  lista cerrada, nunca de la URL). GA4 sigue midiendo de qué red llega cada visita. Pinterest queda con el sitio
+  reclamado, sin UTM.
+- Emojis: uno al principio de cada renglón y siempre los mismos (📅 hoy, 📍 barrios y lugares, 👇 el link); ninguno en
+  el nombre visible, porque ahí va la palabra que se busca. Todas las bios entran en el límite de su red contando cada
+  emoji como dos. Las carga el dueño (`docs/IDENTIDAD_PERFILES_REDES.md` §1).
+
 ## Agenda: un id viejo redirige a la ficha del mismo plan (09/12/2026, pedido del dueño)
 
 Dueño, ante "¿Sumo alias para que los ids viejos de la agenda redirijan en vez de dar 404?": "Sí, hacelo acá". Los ids

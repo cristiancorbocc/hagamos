@@ -52,13 +52,15 @@ Horas de Buenos Aires (UTC−3).
   turno (`controlDelTurno`); `evolve-formats` y `voz-evolutiva` en **solo informe** hasta 6 piezas con datos reales.
   Turnos de las 17:30 y 18:30: en hora en IG, TikTok, FB, Threads e historias; YouTube frenado por el **tope de subidas
   del canal** (~10 en 24 h). El resumen y las fallas de cada turno quedan en las anotaciones de la corrida (sin login).
-- **09/12 — Decisiones del dueño, 2.ª tanda** (`DECISIONS.md`): alarma de robots al mail de chehagamos (se prende
-  cuando el mail de avisos de GitHub sea ese); reportes y búsquedas a un repo privado (plantilla lista); ninguna foto
-  ilustrativa con personas reconocibles; Moria y Sofovich se quedan; #16–18 con prioridad del orquestador; guías
-  "Escrita y revisada por ClaudiA (IA)"; portada sin la etiqueta chica; Bing Webmaster dado de alta (691 URLs).
-- **09/12 — Desafío del día** (`/juegos/desafio`, P2-1): 5 preguntas iguales para todos, de a uno en 2 min, sin
-  repetir famoso en 29 días, racha con 1 día de gracia, se comparte sin respuestas y cierra en "Hoy en <barrio>";
-  trozo de 5 kB. La partida en grupo anota los minutos reales por ronda (final y evento `fin`).
+- **09/12 noche — Bios y mails** (dueño): links cortos de bio `chehagamos.com/ig`, `/tt`, `/yt`, `/fb` y `/th` (302 a
+  la portada con la UTM de cada red, `LINKS_BIO` en `functions/_middleware.ts`) y bios con emojis (👤 las carga el
+  dueño, `docs/IDENTIDAD_PERFILES_REDES.md` §1). Mails a Palacio Libertad y Complejo Teatral enviados (21 h, firma de
+  ClaudiA). Threads ya podía leer y responder (20 posts sin error). GA4: `save_plan` ya no es evento clave.
+- **09/12 — Decisiones del dueño, 2.ª tanda** (`DECISIONS.md`): alarma al mail de chehagamos (se prende con el mail de
+  avisos de GitHub); reportes y búsquedas a un repo privado (plantilla lista); fotos ilustrativas sin personas
+  reconocibles; Moria y Sofovich se quedan; guías firmadas por ClaudiA (IA); Bing Webmaster dado de alta (691 URLs).
+- **09/12 — Desafío del día** (`/juegos/desafio`, P2-1): 5 preguntas iguales para todos, sin repetir famoso en 29
+  días, racha con 1 día de gracia, se comparte sin respuestas; la partida en grupo anota los minutos por ronda.
 - **09/12 — Agenda y redes** (ING-01, CUR-02, CON-03 y RED-17; `DECISIONS.md`): el robot de las 03:30 corre solo
   `test:agenda`; un repetido no se borra: se ve la copia que dura más y la otra redirige ahí (301), igual que un id
   viejo del mismo plan (`content/curaduria/alias-agenda.json`: lo completa solo esa corrida). Viva Frida (cierra los
@@ -70,10 +72,8 @@ Horas de Buenos Aires (UTC−3).
   **en pausa** sin monotributo ni empresa (dueño, 09/12): TikTok sigue en bandeja, 6 por día desde el 10/12, y el
   dueño publica desde la bandeja también de día ("Sí, también de día").
 - **09/12 — Auditoría total, 1.ª tanda** (`docs/AUDITORIA_TOTAL_2026-12.md`, sin commitear; `DECISIONS.md`): redes a
-  **6 por día desde el 10/12**; sin vigencia de 7 días y sin locución repetida en 45 días; **meta 10.000 en diciembre y
-  +20 %/mes en 2027** (`goal.mjs`, mismo filtro de personas, MED-02); juegos ≈31 min; River como plan, sin cuota;
-  Veira fuera del juego (JUE-01); firma de ClaudiA como IA; Maps pausado; RED-31 (placas viejas se redibujan) y letra
-  de la marca en el robot (`fonts.mjs`). YouTube limpio: duplicados en privado; BaL24Ls9tVY ya no existe.
+  **6 por día desde el 10/12**; sin vigencia de 7 días ni locución repetida en 45 días; **meta 10.000 en diciembre y
+  +20 %/mes en 2027** (`goal.mjs`, MED-02); juegos ≈31 min; River sin cuota; Veira fuera (JUE-01); Maps pausado.
 - 06–09/12 (`DECISIONS.md`, `docs/PROTOCOLO_CURADURIA.md`): curaduría con 84 fuentes en 6 verticales y triangulación
   (258 vigentes; huecos en ferias, gastronomía, stand-up y fiestas); orquestador / COO (11:30 y 23:30), difusión por
   mail, `/en`, River, `/juegos`, Ideas; redes con plantilla aprobada, mini-mapa real, zona segura única, música propia,
@@ -97,17 +97,17 @@ Horas de Buenos Aires (UTC−3).
 - 👤 Dueño (voz propia): Chatterbox anda en español (clona desde ~9 s) pero tarda ~25 veces el audio: habría que
   generar la voz la noche anterior. Falta que el dueño escuche `reports/chatterbox/` (no se sube) y, si gusta, grabe.
 - Pinterest (09/12): estrategia propia (`docs/PINTEREST_ESTRATEGIA.md`, 5 pines por día); acceso estándar pedido (al
-  aprobarse: `PINTEREST_SANDBOX=false` y rotar el secreto de la App). Reconectado sin "invalid grant", pero a las 17:00
-  el paso siguió en 0 s y sin pines: el robot no ve alguna de las 3 claves (👤 Secrets `PINTEREST_*` y la variable).
+  aprobarse: `PINTEREST_SANDBOX=false` y rotar el secreto de la App). Reconectado y con `PINTEREST_SANDBOX=true`, pero
+  a las 20:42 el paso siguió en 0 s: casi seguro las 3 claves quedaron en Variables y el robot las lee de Secrets (👤).
   Desde el 09/12 la corrida de Redes nombra en su resumen la clave que falta.
-- Agenda (09/12): Palacio Libertad y Complejo Teatral responden 403 al robot desde el 07/12 (el workflow queda en rojo, la agenda se publica igual); el parte lo marca en "fuentes abiertas sin leer". Mails a los contactos publicados por cada sala: borradores en el Gmail del proyecto (09/12), esperan el OK del dueño; Palacio Libertad tiene además un formulario de prensa (👤, pide datos personales). `/familia` pasó a carga diferida: JS inicial 149,6 kB de 150.
+- Agenda (09/12): Palacio Libertad y Complejo Teatral responden 403 al robot desde el 07/12 (el workflow queda en rojo, la agenda se publica igual); el parte lo marca en "fuentes abiertas sin leer". Mails a los contactos publicados por cada sala: enviados el 09/12 a las 21 h con el OK del dueño (la respuesta llega al Gmail del proyecto); Palacio Libertad tiene además un formulario de prensa (👤, pide datos personales). `/familia` pasó a carga diferida: JS inicial 149,6 kB de 150.
 - `content/social/borrados.json`: si el after office del 06/12 dice `noBorrado`, borrarlo a mano (👤 TikTok, desde la app).
 - Feriados 2027: falta el decreto de días no laborables turísticos y confirmar los 4 trasladables (`confirmado: false`).
 - UX 09/12 (miércoles, lugares/barrios/ficha): 17/20, qa:visual y qa:flujos en verde, sin arreglos. `visual.json` del robot de las 6:00 sigue sin aparecer (👤 revisar ese workflow).
-- 👤 Lo que espera al dueño, con sus pasos, está en `content/orquestador/pendientes-dueno.md`: repo privado y mail de
-  avisos de GitHub (`infra/operacion/README.md`), permisos para responder (Facebook, YouTube y Threads), avatar y bios
-  (`docs/IDENTIDAD_PERFILES_REDES.md` §1), seguridad de GitHub, plan de Cloudflare (762 pushes del 1 al 9/12), GA4
-  (`save_plan`) y la prueba con dos mesas. Rama `produccion` (ING-02): explicada el 09/12, espera el sí del dueño.
+- 👤 Lo que espera al dueño, con sus pasos, está en `content/orquestador/pendientes-dueno.md`: Pinterest (Secrets),
+  repo privado y mail de avisos de GitHub (`infra/operacion/README.md`), permisos para responder (Facebook y YouTube),
+  avatar y bios, el reporte privado de vulnerabilidades y la prueba con dos mesas. Cloudflare: plan Free (capturas del
+  09/12) y 650 commits que disparan build del 1 al 9/12 contra 500 por mes; rama `produccion` (ING-02) espera el sí.
 - **Horarios**: 6 confirmados (07/12); buenosaires.gob.ar da 403 a robots (Bellas Artes, Larreta, Casa Gardel,
   Botánico, Reserva, Planetario, Manzana de las Luces): cargarlos a mano. Vencen a los 45 días (primera tanda: 21/01).
 - Lighthouse: /hoy/palermo 84–85 con TBT 436–517 ms (candidato a aliviar); portada 96 (local 07/12).

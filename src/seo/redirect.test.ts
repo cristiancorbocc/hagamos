@@ -1,6 +1,62 @@
 import { describe, expect, it } from 'vitest';
-import { AGENDA_REDIRECCIONES_PATH, canonicalRedirect, copiaVisible, onRequest, type ContextoPages } from '../../functions/_middleware';
+import { AGENDA_REDIRECCIONES_PATH, canonicalRedirect, copiaVisible, LINKS_BIO, linkDeBio, onRequest, type ContextoPages } from '../../functions/_middleware';
 import { SITE_URL } from '../config/site';
+
+// Links cortos de las bios (dueño, 09/12/2026: «quedan horribles las utms en el link de las bios»).
+describe('links cortos de las bios: 302 a la portada con la UTM de cada red', () => {
+  const SITIO = 'https://www.chehagamos.com';
+
+  it('cada red tiene su link corto con la UTM que tenía el link largo', () => {
+    expect(linkDeBio(`${SITIO}/ig`)).toBe(`${SITIO}/?utm_source=instagram&utm_medium=bio`);
+    expect(linkDeBio(`${SITIO}/tt`)).toBe(`${SITIO}/?utm_source=tiktok&utm_medium=bio`);
+    expect(linkDeBio(`${SITIO}/yt`)).toBe(`${SITIO}/?utm_source=youtube&utm_medium=canal`);
+    expect(linkDeBio(`${SITIO}/fb`)).toBe(`${SITIO}/?utm_source=facebook&utm_medium=pagina`);
+    expect(linkDeBio(`${SITIO}/th`)).toBe(`${SITIO}/?utm_source=threads&utm_medium=bio`);
+  });
+
+  it('con barra final o en mayúsculas también, y lo que agrega la red a la URL no cambia el destino', () => {
+    expect(linkDeBio(`${SITIO}/IG/`)).toBe(`${SITIO}/?utm_source=instagram&utm_medium=bio`);
+    expect(linkDeBio(`${SITIO}/ig?utm_source=ig&utm_medium=social&utm_content=link_in_bio&fbclid=abc`)).toBe(`${SITIO}/?utm_source=instagram&utm_medium=bio`);
+    // En una vista previa se queda en la vista previa.
+    expect(linkDeBio('https://abc123.hagamos.pages.dev/tt')).toBe('https://abc123.hagamos.pages.dev/?utm_source=tiktok&utm_medium=bio');
+  });
+
+  it('solo esas rutas: todo lo demás no se toca', () => {
+    for (const ruta of ['/', '/igg', '/i', '/ig/x', '/agenda/ig', '/ig.html', '/%69g', '/constructor', '/__proto__', '/toString']) {
+      expect(linkDeBio(`${SITIO}${ruta}`), ruta).toBeNull();
+    }
+  });
+
+  it('sin redirección abierta: todos los destinos son rutas del mismo sitio', () => {
+    for (const destino of Object.values(LINKS_BIO)) expect(destino).toMatch(/^\/\?utm_source=[a-z]+&utm_medium=[a-z]+$/);
+  });
+
+  it('onRequest: GET y HEAD van con 302 sin caché y sin pasar por el sitio; un POST sigue de largo', async () => {
+    let pasadas = 0;
+    const contexto = (method: string): ContextoPages => ({
+      request: new Request(`${SITIO}/ig`, { method }),
+      next: async () => {
+        pasadas += 1;
+        return new Response('portada', { status: 200 });
+      },
+    });
+    for (const method of ['GET', 'HEAD']) {
+      const res = await onRequest(contexto(method));
+      expect(res.status, method).toBe(302);
+      expect(res.headers.get('Location')).toBe(`${SITIO}/?utm_source=instagram&utm_medium=bio`);
+      expect(res.headers.get('Cache-Control')).toBe('no-store');
+    }
+    expect(pasadas).toBe(0);
+    expect((await onRequest(contexto('POST'))).status).toBe(200);
+    expect(pasadas).toBe(1);
+  });
+
+  it('desde la dirección vieja primero va a la canónica y ahí sigue a la portada', async () => {
+    const res = await onRequest({ request: new Request('https://chehagamos.com/ig'), next: async () => new Response('x') });
+    expect(res.status).toBe(301);
+    expect(res.headers.get('Location')).toBe(`${SITIO}/ig`);
+  });
+});
 
 describe('una sola dirección para el sitio', () => {
   it('la dirección vieja y la sin www redirigen a www.chehagamos.com conservando ruta y filtros', () => {

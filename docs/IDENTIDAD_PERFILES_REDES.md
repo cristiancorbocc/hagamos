@@ -26,18 +26,28 @@ Si hay que regenerarlos (por ejemplo, cambia la marca): `node scripts/social/per
 ### Nombre, bio y link
 
 La promesa es la misma en todas las redes: **qué hacer hoy en Buenos Aires, curado y verificado**, y la salida se
-resuelve en el sitio. Va en dos líneas, sin "app" y sin precios.
+resuelve en el sitio. Va en dos o tres renglones (cada ` / ` es un salto de línea), sin "app" y sin precios.
 
-| Red | Nombre visible | Bio (2 líneas) | Link |
+**Emojis** (dueño, 09/12/2026: «sumale emojis a las bio»): uno al principio de cada renglón y siempre los mismos, para
+que el perfil se lea de un vistazo: 📅 hoy, 📍 barrios y lugares, 👇 el link. Nada de emojis en el nombre visible:
+ahí está la palabra que se busca.
+
+**Link corto** (dueño, 09/12/2026: «quedan horribles las utms en el link de las bios»): cada red lleva su link limpio,
+`chehagamos.com/ig`, `/tt`, `/yt`, `/fb` y `/th`. El sitio lo manda con 302 a la portada con la UTM de esa red
+(`LINKS_BIO` en `functions/_middleware.ts`), así GA4 sigue sabiendo de qué red llega cada visita. Se escribe sin
+`www`: se ve más limpio y el sitio lo completa solo.
+
+| Red | Nombre visible | Bio | Link |
 |---|---|---|---|
-| Instagram | Che, hagamos · Qué hacer en BA | Qué hacer hoy en Buenos Aires, curado y verificado. / Planes por barrio, gratis y escapadas → chehagamos.com | `https://www.chehagamos.com/?utm_source=instagram&utm_medium=bio` |
-| TikTok | Che, hagamos | Qué hacer hoy en BA, curado y verificado. / Planes y escapadas en chehagamos.com | `https://www.chehagamos.com/?utm_source=tiktok&utm_medium=bio` |
-| YouTube | Che, hagamos | Qué hacer hoy en Buenos Aires, curado y verificado. / Planes por barrio, gratis y escapadas: chehagamos.com | Link del canal: `https://www.chehagamos.com/?utm_source=youtube&utm_medium=canal` |
-| Facebook | Che, hagamos | Qué hacer hoy en Buenos Aires, curado y verificado. / Planes por barrio, gratis y escapadas en chehagamos.com | Sitio web de la página: `https://www.chehagamos.com/?utm_source=facebook&utm_medium=pagina` |
-| Pinterest ([pinterest.com/chehagamos](https://www.pinterest.com/chehagamos/)) | Che, hagamos · Qué hacer en Buenos Aires | Qué hacer en Buenos Aires, curado y verificado: lugares, planes gratis, cafés notables, escapadas y guías por barrio. Cada pin te lleva a la ficha con cómo llegar. | `https://www.chehagamos.com` (el sitio reclamado; sin UTM: los pines ya llevan el suyo) |
-| Threads | (toma el de Instagram) | Bitácora diaria de planes en Buenos Aires. / Lo que mostramos en video, en texto y con link: chehagamos.com | `https://www.chehagamos.com/?utm_source=threads&utm_medium=bio` |
+| Instagram | Che, hagamos · Qué hacer en BA | 📅 Qué hacer hoy en Buenos Aires, curado y verificado / 📍 Planes por barrio, gratis y escapadas / 👇 La agenda completa en la web | `chehagamos.com/ig` |
+| TikTok | Che, hagamos | 📅 Qué hacer hoy en BA, curado y verificado / 👇 Planes y escapadas en la web | `chehagamos.com/tt` |
+| YouTube | Che, hagamos | 📅 Qué hacer hoy en Buenos Aires, curado y verificado / 📍 Planes por barrio, gratis y escapadas / 👇 La agenda completa en chehagamos.com | Link del canal: "La agenda completa" → `chehagamos.com/yt` |
+| Facebook | Che, hagamos | 📅 Qué hacer hoy en Buenos Aires, curado y verificado / 📍 Planes por barrio, gratis y escapadas | Sitio web de la página: `chehagamos.com/fb` |
+| Pinterest ([pinterest.com/chehagamos](https://www.pinterest.com/chehagamos/)) | Che, hagamos · Qué hacer en Buenos Aires | 📍 Qué hacer en Buenos Aires, curado y verificado: lugares, planes gratis, cafés notables, escapadas y guías por barrio. / 🧭 Cada pin te lleva a la ficha con cómo llegar. | `https://www.chehagamos.com` (el sitio reclamado; sin UTM: los pines ya llevan el suyo) |
+| Threads | (toma el de Instagram) | 📅 Bitácora diaria de planes en Buenos Aires / 🎬 Lo que mostramos en video, en texto y con link / 👇 La agenda completa en la web | `chehagamos.com/th` |
 
-Límites: la bio de Instagram y de Threads llega a 150 caracteres y la de TikTok a 80; las de arriba entran.
+Límites: Instagram y Threads 150 caracteres, Facebook 101 y TikTok 80. Las de arriba entran aun contando cada emoji
+como dos (126, 126, 94 y 75).
 
 ### Historias destacadas
 

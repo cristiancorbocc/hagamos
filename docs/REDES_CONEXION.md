@@ -168,10 +168,20 @@ El robot contesta en Instagram, Facebook, YouTube y Threads lo que escribe el So
 `content/social/respuestas.json`. TikTok y Pinterest no tienen API para responder (lo que haga falta ahí va a
 `content/social/para-el-dueno.md`). Si una red responde "permiso" en `respuestas.json`, falta esto:
 - **Facebook:** el token de la página tiene que tener `pages_manage_engagement` (y `pages_read_user_content` para leer).
+  Son dos lugares distintos (aclarado el 09/12/2026, porque el permiso solo en la App no alcanza):
+  1. **La App** (developers.facebook.com → Mis apps → Che hagamos → Casos de uso → "Administrar todo en tu página" →
+     Personalizar): los dos permisos tienen que figurar en la lista; si falta alguno, **Agregar**.
+  2. **El token** (business.facebook.com → Configuración → Usuarios → Usuarios del sistema → el de Instagram →
+     **Generar token**): App Che hagamos, caducidad Nunca, y tildar los 6: `pages_manage_posts`,
+     `pages_read_engagement`, `pages_show_list`, `read_insights`, `pages_manage_engagement` y
+     `pages_read_user_content`. El token nuevo reemplaza `FB_TOKEN` en GitHub (el viejo sigue andando hasta ese momento).
 - **YouTube:** volvé a correr `node scripts/social/youtube-auth.mjs` (ya pide `youtube.force-ssl`) y reemplazá
-  `YT_REFRESH_TOKEN`: el token actual no deja leer ni contestar comentarios.
-- **Threads:** en el caso de uso de Threads de la App de Meta sumá `threads_read_replies` y `threads_manage_replies`,
-  generá el token de nuevo y reemplazá `THREADS_ACCESS_TOKEN`.
+  `YT_REFRESH_TOKEN`: el token actual no deja leer ni contestar comentarios. Google ya no deja ver ni copiar el
+  secreto de un cliente después de crearlo: en el cliente "robot redes" tocá **Add secret** (Agregar secreto), copiá
+  el secreto nuevo en ese momento, usalo en el script y cargalo también en `YT_CLIENT_SECRET`. El secreto viejo puede
+  quedar habilitado: el token nuevo anda con cualquiera de los dos.
+- **Threads:** ya tiene los dos permisos (`threads_read_replies` y `threads_manage_replies`): el 09/12/2026 el robot
+  leyó las respuestas de 20 posts sin error de permiso. No hace falta generar el token de nuevo.
 
 ## YouTube Shorts (unos 20 minutos, una sola vez)
 Desde el 03/12/2026 el robot sube solo, en el mismo turno, cada video que sale en Instagram o TikTok, y baja los números del canal a `content/social/datos/youtube.json`. Usa la API oficial de YouTube (gratis: 10.000 unidades por día; cada subida cuesta 1.600, así que entran las 4 diarias).
