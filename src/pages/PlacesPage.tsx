@@ -1,11 +1,12 @@
-import { useEffect, useMemo, useRef, useState, useTransition } from 'react';
+import { useEffect, useMemo, useState, useTransition } from 'react';
 import { classify, loadClima } from '../weather/clima';
 import { abiertoAhora, ahoraEnBA, conHorarioConocido, esFeriado, PASEO_CALLEJERO } from '../places/horarios';
 import { PHOTO_CREDITS_PATH, barrioPath, placePath } from '../places/paths';
 import { ESCAPADAS } from '../escapadas/escapadas';
 import { ESCAPADA_PHOTOS } from '../escapadas/photos';
 import { PageHeading } from '../components/PageHeading';
-import { Link } from '../router';
+import { useChipALaVista } from '../components/useChipALaVista';
+import { Link, useEstadoDeLaDireccion } from '../router';
 import { PlaceCard } from '../components/PlaceCard';
 import { PHOTO_CREDITS_ID, PLACES, groupOf, PLACE_GROUPS, PLACE_ZONES, filterFromQuery, matchesFilter, placesIn, type Place, type PlaceFilter, type PlaceZone } from '../places/places';
 import { PLACE_PHOTOS } from '../places/photos';
@@ -66,6 +67,17 @@ const hayGastro = (g: GastroFiltro) => g.rubro !== 'all' || gastroActivos(g) > 0
 
 const slug = (z: PlaceZone) => z.toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g, '').replace(/\s+/g, '-');
 
+/** Los filtros del link (?zona=, ?tipo=, ?rubro=…, ?abierto=1), solo con valores conocidos. */
+const enLugares = () => typeof window !== 'undefined' && window.location.pathname.startsWith('/lugares');
+const zonaDe = (search: string): PlaceZone | 'all' => PLACE_ZONES.find((x) => slug(x) === new URLSearchParams(search).get('zona')) ?? 'all';
+const abiertoDe = (search: string) => new URLSearchParams(search).get('abierto') === '1';
+function tipoDe(search: string): Tipo {
+  if (new URLSearchParams(search).get('tipo') === 'techo') return 'techo';
+  const t = filterFromQuery(search);
+  // Un link con ?rubro=pizzerias (u otro filtro de gastronomía) abre directo en "Comer y beber".
+  return t === 'all' && hayGastro(gastroFromQuery(search)) ? 'comer' : t;
+}
+
 /** Tarjetas en el HTML inicial y en cada "Mostrar más" (deuda §8: con las 260 de una, el celular tardaba 400–730 ms en responder). */
 export const PAGE_SIZE = 24;
 
@@ -97,20 +109,13 @@ export function shareBudget(sizes: readonly number[], budget: number): number[] 
 
 /** Guía de lugares para ir cuando quieras, por zona. */
 export function PlacesPage({ now }: { now?: Date } = {}) {
-  const [zone, setZoneNow] = useState<PlaceZone | 'all'>(() => {
-    if (typeof window === 'undefined') return 'all';
-    const z = new URLSearchParams(window.location.search).get('zona');
-    return PLACE_ZONES.find((x) => slug(x) === z) ?? 'all';
-  });
-  const [gastro, setGastroNow] = useState<GastroFiltro>(() => (typeof window === 'undefined' ? SIN_FILTRO_GASTRO : gastroFromQuery(window.location.search)));
-  const [tipo, setTipoNow] = useState<Tipo>(() => {
-    if (typeof window === 'undefined') return 'all';
-    if (new URLSearchParams(window.location.search).get('tipo') === 'techo') return 'techo';
-    const t = filterFromQuery(window.location.search);
-    // Un link con ?rubro=pizzerias (u otro filtro de gastronomía) abre directo en "Comer y beber".
-    return t === 'all' && hayGastro(gastroFromQuery(window.location.search)) ? 'comer' : t;
-  });
-  const [abierto, setAbiertoNow] = useState(() => typeof window !== 'undefined' && new URLSearchParams(window.location.search).get('abierto') === '1');
+  // Los filtros vienen del link (/lugares?tipo=gratis, ?rubro=pizzerias, ?zona=centro, ?abierto=1). Al hidratar arrancan
+  // como el HTML pre-armado (sin "?…") y, ya montada la página, se toman del link: así React reusa el HTML en vez de
+  // armar la página de cero (PRO-06, ver useEstadoDeLaDireccion).
+  const [zone, setZoneNow, leida] = useEstadoDeLaDireccion(zonaDe, enLugares);
+  const [gastro, setGastroNow] = useEstadoDeLaDireccion<GastroFiltro>(gastroFromQuery, enLugares);
+  const [tipo, setTipoNow] = useEstadoDeLaDireccion(tipoDe, enLugares);
+  const [abierto, setAbiertoNow] = useEstadoDeLaDireccion(abiertoDe, enLugares);
   const [visible, setVisible] = useState(PAGE_SIZE);
   // Aviso de lluvia (propuesta #16, 10/12/2026): si el pronóstico de hoy es de lluvia, se ofrece el atajo "Bajo techo".
   // Solo en el navegador y sin datos de la persona (mismas coordenadas fijas de la portada).
@@ -151,19 +156,12 @@ export function PlacesPage({ now }: { now?: Date } = {}) {
   // Gastronomía (dueño, 09/12/2026): con "Comer y beber" puesto aparecen el rubro a la vista y barrio, sello y ocasión en el panel.
   const comer = tipo === 'comer';
   const setGastro = (g: Partial<GastroFiltro>) => change(() => setGastroNow((x) => ({ ...x, ...g })));
-  // Si se entra con ?rubro=heladerias, el chip activo queda a la vista: la fila se corre sola, la página no.
-  const filaRubro = useRef<HTMLDivElement>(null);
-  useEffect(() => {
-    const fila = filaRubro.current;
-    const activo = fila?.querySelector<HTMLElement>('[aria-pressed="true"]');
-    if (!fila || !activo) return;
-    const f = fila.getBoundingClientRect();
-    const a = activo.getBoundingClientRect();
-    if (a.right > f.right || a.left < f.left) fila.scrollLeft += a.left - f.left - 16;
-  }, [comer, gastro.rubro]);
+  // Si se entra con ?tipo=gratis o ?rubro=heladerias, el chip activo queda a la vista: la fila se corre sola, la página no.
+  const filaTipo = useChipALaVista<HTMLDivElement>(tipo);
+  const filaRubro = useChipALaVista<HTMLDivElement>(`${comer}:${gastro.rubro}`);
 
   useEffect(() => {
-    if (typeof window === 'undefined' || !window.location.pathname.startsWith('/lugares')) return;
+    if (!leida || !enLugares()) return;
     const q = new URLSearchParams();
     if (zone !== 'all') q.set('zona', slug(zone));
     if (tipo !== 'all') q.set('tipo', tipo);
@@ -176,7 +174,7 @@ export function PlacesPage({ now }: { now?: Date } = {}) {
     if (abierto) q.set('abierto', '1');
     const query = q.toString() ? `?${q.toString()}` : '';
     if (window.location.search !== query) window.history.replaceState(window.history.state, '', `/lugares${query}`);
-  }, [zone, tipo, gastro, abierto]);
+  }, [zone, tipo, gastro, abierto, leida]);
 
   // "Abierto ahora": la hora se toma al prenderlo (en el HTML pre-armado está apagado, así no hay desfase al hidratar).
   const [moment, setMoment] = useState<Date | null>(() => (abierto ? (now ?? new Date()) : null));
@@ -217,7 +215,7 @@ export function PlacesPage({ now }: { now?: Date } = {}) {
     visible,
   );
   const shownTotal = shown.reduce((a, b) => a + b, 0);
-  useMedirFiltros('lugares', { tipo, where: zone, abierto, ...(comer ? { rubro: gastro.rubro, barrio: gastro.barrio, sello: gastro.sello, ocasion: gastro.ocasion } : {}) }, total);
+  useMedirFiltros('lugares', { tipo, where: zone, abierto, ...(comer ? { rubro: gastro.rubro, barrio: gastro.barrio, sello: gastro.sello, ocasion: gastro.ocasion } : {}) }, total, leida);
   const conocidos = conHorarioConocido(PLACES.map((p) => p.id).filter((id) => !PASEO_CALLEJERO.includes(id)), at);
   // La primera tarjeta visible carga su foto ya (no en diferido): es la que se ve al abrir.
   const firstZone = shown.findIndex((n) => n > 0);
@@ -245,7 +243,7 @@ export function PlacesPage({ now }: { now?: Date } = {}) {
             </button>
           </p>
         )}
-        <div className="quick-audience chip-row" role="group" aria-label="Qué buscás">
+        <div ref={filaTipo} className="quick-audience chip-row" role="group" aria-label="Qué buscás">
           <button type="button" className="btn btn--chip" aria-pressed={tipo === 'all'} onClick={() => setTipo('all')}>
             Todo
           </button>

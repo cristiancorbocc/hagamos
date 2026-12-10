@@ -268,14 +268,34 @@ const FLUJOS = [
   },
   {
     id: 'hidratacion',
-    nombre: 'El navegador reusa el HTML pre-armado (sin rehacer la página) en las páginas principales',
+    nombre: 'El navegador reusa el HTML pre-armado (sin rehacer la página) en las páginas principales y en links con filtros',
     async run(page, origin) {
       const rehechas = [];
-      for (const path of ['/', '/agenda', '/agenda/hoy', '/lugares', '/lugares/malba', '/hoy/palermo', '/escapadas', '/planes', '/blog']) {
+      const escondidos = [];
+      // Los links con "?…" (compartidos, de redes): el HTML se arma sin esa parte y la página la toma al hidratar (PRO-06).
+      const conFiltros = ['/lugares?tipo=gratis', '/escapadas?tipo=agua', '/agenda?cuando=finde', '/arma-tu-salida?con=amigos', '/que-plan-va-con-vos?r=parques'];
+      for (const path of ['/', '/agenda', '/agenda/hoy', '/lugares', '/lugares/malba', '/hoy/palermo', '/escapadas', '/planes', '/blog', ...conFiltros]) {
         await open(page, origin, path);
         if (await page.evaluate(() => document.documentElement.dataset.hidratacion === 'recuperada')) rehechas.push(path);
+        if (!conFiltros.includes(path)) continue;
+        // Y lo que pide el link se ve: el chip marcado no queda escondido al costado de su fila.
+        const fuera = await page.evaluate(() =>
+          [...document.querySelectorAll('main .chip-row')]
+            .filter((fila) => fila.getClientRects().length > 0)
+            .flatMap((fila) => {
+              const f = fila.getBoundingClientRect();
+              return [...fila.querySelectorAll('[aria-pressed="true"]')]
+                .filter((chip) => {
+                  const a = chip.getBoundingClientRect();
+                  return a.left < f.left - 1 || a.right > f.right + 1;
+                })
+                .map((chip) => chip.textContent.trim());
+            }),
+        );
+        if (fuera.length) escondidos.push(`${path} (${fuera.join(', ')})`);
       }
       check(rehechas.length === 0, `el HTML pre-armado no coincide y React rehace: ${rehechas.join(', ')}`);
+      check(escondidos.length === 0, `el chip marcado queda fuera de la vista: ${escondidos.join('; ')}`);
     },
   },
   {

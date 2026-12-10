@@ -6,7 +6,7 @@ import { SITE_URL } from '../config/site';
 import { QUESTIONS, QUIZ_PATH, RESULTS, quizResult, resultById, type Answers, type QuizResult } from '../domain/quiz';
 import { PLACES } from '../places/places';
 import { placeImage, placePath } from '../places/paths';
-import { Link } from '../router';
+import { Link, useEstadoDeLaDireccion } from '../router';
 import { PlanThumb } from '../components/PlanThumb';
 
 function shareUrl(r: QuizResult, source: string) {
@@ -18,12 +18,16 @@ function shareUrl(r: QuizResult, source: string) {
   return u.toString();
 }
 
+const enElTest = () => typeof window !== 'undefined' && window.location.pathname === QUIZ_PATH;
+const resultadoDe = (search: string): QuizResult | null => resultById(new URLSearchParams(search).get('r'));
+
 /** /que-plan-va-con-vos: cuatro preguntas → un plan concreto, para compartir. Las respuestas no se guardan. */
 export function QuizPage() {
   const [answers, setAnswers] = useState<Answers>({});
-  // Si alguien abre el link de un resultado (?r=parques), lo ve directo, con la invitación a hacer el test.
-  const [result, setResult] = useState<QuizResult | null>(() => (typeof window === 'undefined' ? null : resultById(new URLSearchParams(window.location.search).get('r'))));
-  const [shared, setShared] = useState(() => result !== null);
+  // Si alguien abre el link de un resultado (?r=parques), lo ve directo, con la invitación a hacer el test. Al hidratar
+  // arranca como el HTML pre-armado (las preguntas) y, ya montada la página, muestra el del link (PRO-06).
+  const [result, setResult] = useEstadoDeLaDireccion(resultadoDe, enElTest);
+  const [shared, setShared] = useEstadoDeLaDireccion((s) => resultadoDe(s) !== null, enElTest);
 
   const step = QUESTIONS.findIndex((q) => !answers[q.id]);
   const q = step >= 0 ? QUESTIONS[step] : null;

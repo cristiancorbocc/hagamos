@@ -20,7 +20,7 @@ import { placeImage, placeMapUrl, placePath } from '../places/paths';
 import { SITE_URL } from '../config/site';
 import { FiltroGrupo, FiltrosPanel } from '../components/FiltrosPanel';
 import { useMedirFiltros } from '../analytics/useMedirFiltros';
-import { Link } from '../router';
+import { Link, useDireccionLeida, useEstadoDeLaDireccion } from '../router';
 import { useAnnounce } from '../state/AppState';
 import { ESCAPADAS, escapadaPath, tiempoLabel, type Escapada } from '../escapadas/escapadas';
 import { fotoEscapada, gancho } from '../escapadas/foto';
@@ -90,6 +90,14 @@ export function mapaQuery(f: MapaFiltros): string {
   if (f.momento !== 'all') q.set('momento', f.momento);
   const s = q.toString();
   return s ? `?${s}` : '';
+}
+
+const enMapa = () => typeof window !== 'undefined' && window.location.pathname.startsWith('/mapa');
+const capaDe = (search: string) => new URLSearchParams(search).get('capa') === 'agenda';
+/** ?tipo= de Lugares: "chicos" y "gratis" son atajos que van a sus propios filtros; el resto es un grupo. */
+function grupoDe(search: string): PlaceGroup | 'all' {
+  const t = filterFromQuery(search);
+  return t === 'chicos' || t === 'gratis' ? 'all' : t;
 }
 
 /** Lee la zona y el momento del link contra listas cerradas (un valor desconocido = sin filtro). */
@@ -258,22 +266,21 @@ export function MapSheet({ pin, today, onClose, periodo = 'esta semana' }: { pin
 export function MapPage({ now }: { now?: Date }) {
   const today = todayInBuenosAires(now ?? new Date());
   const announce = useAnnounce();
-  const search = typeof window === 'undefined' ? '' : window.location.search;
+  // Los filtros vienen del link. Al hidratar, todo arranca como el HTML pre-armado (sin "?…") y, ya montada la página,
+  // se toma del link: así React reusa el HTML en vez de armar la página de cero (PRO-06, ver useEstadoDeLaDireccion).
   // ?capa=agenda (desde la Agenda) abre directo lo que pasa esta semana; ?tipo= (desde Lugares) abre ya filtrado.
-  const capaAgenda = new URLSearchParams(search).get('capa') === 'agenda';
-  const initial = filterFromQuery(search);
-  const desdeLink = leerMapaQuery(search);
+  const search = useDireccionLeida(enMapa) ?? '';
   // Mapa del día (07/12/2026): ?capa=agenda&fecha=AAAA-MM-DD (desde la tira de la Agenda) muestra solo ese día.
-  const pedido = capaAgenda ? parseWhen(search, today) : null;
+  const pedido = capaDe(search) ? parseWhen(search, today) : null;
   const dia = pedido && !isPreset(pedido) ? pedido : null;
   const periodo = !dia ? 'esta semana' : dia === today ? 'hoy' : 'ese día';
-  const [show, setShow] = useState<Record<Kind, boolean>>({ place: !capaAgenda, escapada: !capaAgenda, venue: true });
-  const [zone, setZone] = useState<ZoneChip>(desdeLink.zone);
-  const [group, setGroup] = useState<PlaceGroup | 'all'>(initial === 'chicos' || initial === 'gratis' ? 'all' : initial);
-  const [onlyFree, setOnlyFree] = useState(initial === 'gratis' || desdeLink.gratis);
-  const [kids, setKids] = useState(initial === 'chicos' || desdeLink.chicos);
+  const [show, setShow, leida] = useEstadoDeLaDireccion<Record<Kind, boolean>>((s) => ({ place: !capaDe(s), escapada: !capaDe(s), venue: true }), enMapa);
+  const [zone, setZone] = useEstadoDeLaDireccion((s) => leerMapaQuery(s).zone, enMapa);
+  const [group, setGroup] = useEstadoDeLaDireccion(grupoDe, enMapa);
+  const [onlyFree, setOnlyFree] = useEstadoDeLaDireccion((s) => filterFromQuery(s) === 'gratis' || leerMapaQuery(s).gratis, enMapa);
+  const [kids, setKids] = useEstadoDeLaDireccion((s) => filterFromQuery(s) === 'chicos' || leerMapaQuery(s).chicos, enMapa);
   const [abierto, setAbierto] = useState<Date | null>(null);
-  const [momento, setMomento] = useState<Momento | 'all'>(desdeLink.momento);
+  const [momento, setMomento] = useEstadoDeLaDireccion((s) => leerMapaQuery(s).momento, enMapa);
   const [full, setFull] = useState(false);
   const [selected, setSelected] = useState<Pin | null>(null);
   const [inView, setInView] = useState<string[] | null>(null);
@@ -303,7 +310,7 @@ export function MapPage({ now }: { now?: Date }) {
   const nEvents = venueList.reduce((n, p) => n + p.events.length, 0);
   const pins: Pin[] = [...(show.place ? placeList : []), ...(show.escapada ? escapadaList : []), ...(show.venue ? venueList : [])];
   // "Gratis" va a la vista; el resto, en el panel de filtros (patrón único, 07/12/2026).
-  useMedirFiltros('mapa', { capas: (Object.keys(show) as Kind[]).filter((k) => show[k]).join('+') || 'ninguna', tipo: group, where: zone, free: onlyFree, kids, abierto: Boolean(abierto), momento, when: dia ?? 'semana' }, pins.length);
+  useMedirFiltros('mapa', { capas: (Object.keys(show) as Kind[]).filter((k) => show[k]).join('+') || 'ninguna', tipo: group, where: zone, free: onlyFree, kids, abierto: Boolean(abierto), momento, when: dia ?? 'semana' }, pins.length, leida);
   const nFilters = [group !== 'all', kids, Boolean(abierto), momento !== 'all', zone !== 'all'].filter(Boolean).length;
 
   // Crear el mapa (solo en el navegador).
@@ -458,9 +465,11 @@ export function MapPage({ now }: { now?: Date }) {
 
   const query = mapaQuery({ soloAgenda: !show.place && !show.escapada && show.venue, zone, group, onlyFree, kids, momento, dia });
   // El link sigue a los filtros (sin sumar pasos al historial): copiar la dirección o volver atrás conserva el mapa.
+  // Hasta tomar los filtros del link (al hidratar) no se escribe: se pisaría el link con lo de por defecto.
   useEffect(() => {
+    if (!leida) return;
     if (window.location.search !== query) window.history.replaceState(window.history.state, '', `${window.location.pathname}${query}${window.location.hash}`);
-  }, [query]);
+  }, [query, leida]);
   const shareHref = `https://wa.me/?text=${encodeURIComponent(`Mirá este mapa de planes: ${SITE_URL}/mapa${query}`)}`;
   const visible = inView ? pins.filter((p) => inView.includes(p.key)) : pins;
   const listed = visible.slice(0, 12);

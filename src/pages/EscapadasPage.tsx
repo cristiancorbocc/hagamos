@@ -1,8 +1,9 @@
-import { useEffect, useRef, useState } from 'react';
+import { useEffect, useRef } from 'react';
 import { useMedirFiltros } from '../analytics/useMedirFiltros';
 import './EscapadasPage.css';
 import { DataTable } from '../components/DataTable';
 import { PageHeading } from '../components/PageHeading';
+import { useChipALaVista } from '../components/useChipALaVista';
 import { PedirFoto } from '../components/PedirFoto';
 import { QuickActions } from '../components/QuickActions';
 import { guideShareUrl } from '../components/ShareGuide';
@@ -24,7 +25,7 @@ import { fotoEscapada, fotoIlustrativa, gancho } from '../escapadas/foto';
 import { PHOTO_CREDITS_HREF } from '../photos/eventPhoto';
 import { PLACES } from '../places/places';
 import { placePath } from '../places/paths';
-import { BackLink, Link } from '../router';
+import { BackLink, Link, useEstadoDeLaDireccion } from '../router';
 import { NotFoundPage } from './NotFoundPage';
 import { useCardImage } from '../components/PhotoScope';
 import { SumarASalida } from '../components/SumarASalida';
@@ -44,6 +45,10 @@ const FILTROS: readonly { id: Filtro; label: string }[] = [
 ];
 
 export const pasaFiltro = (e: Escapada, f: Filtro) => (f === 'todas' ? true : f === 'agua' ? Boolean(e.agua) : f === 'sin-auto' ? sinAuto(e).length > 0 : e.duracion.includes(f));
+
+/** El filtro del link (?tipo=agua), solo si es uno de los chips; en la ficha de una escapada no se lee. */
+const enEscapadas = () => typeof window !== 'undefined' && window.location.pathname === ESCAPADAS_PATH;
+const filtroDe = (search: string): Filtro => FILTROS.find((f) => f.id === new URLSearchParams(search).get('tipo'))?.id ?? 'todas';
 
 const TRANSPORTE: Record<Transporte, string> = { tren: 'En tren', micro: 'En micro', colectivo: 'En colectivo', lancha: 'En lancha' };
 
@@ -268,18 +273,17 @@ function Detail({ e }: { e: Escapada }) {
 
 /** /escapadas y /escapadas/:slug */
 export function EscapadasPage({ slug }: { slug?: string }) {
-  // El filtro queda en la dirección (?tipo=dia): sobrevive a entrar a una escapada y volver, y se puede compartir.
-  const [filtro, setFiltro] = useState<Filtro>(() => {
-    if (typeof window === 'undefined') return 'todas';
-    const t = new URLSearchParams(window.location.search).get('tipo');
-    return FILTROS.find((f) => f.id === t)?.id ?? 'todas';
-  });
+  // El filtro queda en la dirección (?tipo=dia): sobrevive a entrar a una escapada y volver, y se puede compartir. Al
+  // hidratar arranca como el HTML pre-armado (sin "?…") y, ya montada la página, toma el del link (PRO-06).
+  const [filtro, setFiltro, leida] = useEstadoDeLaDireccion(filtroDe, enEscapadas);
   useEffect(() => {
-    if (slug || typeof window === 'undefined' || window.location.pathname !== ESCAPADAS_PATH) return;
+    if (!leida || slug || !enEscapadas()) return;
     const query = filtro === 'todas' ? '' : `?tipo=${filtro}`;
     if (window.location.search !== query) window.history.replaceState(window.history.state, '', `${ESCAPADAS_PATH}${query}`);
-  }, [filtro, slug]);
-  useMedirFiltros('escapadas', { tipo: filtro }, ESCAPADAS.filter((e) => pasaFiltro(e, filtro)).length);
+  }, [filtro, slug, leida]);
+  useMedirFiltros('escapadas', { tipo: filtro }, ESCAPADAS.filter((e) => pasaFiltro(e, filtro)).length, leida);
+  // Con ?tipo=agua, el chip marcado queda a la vista en el celular (la fila se corre sola, la página no).
+  const filaFiltros = useChipALaVista<HTMLDivElement>(filtro);
   if (slug) {
     const e = escapadaBySlug(slug);
     return e ? <Detail e={e} /> : <NotFoundPage />;
@@ -296,7 +300,7 @@ export function EscapadasPage({ slug }: { slug?: string }) {
         {ESCAPADAS.filter((x) => x.chicos).length} van bien con chicos. Distancia y tiempo son por ruta desde el Obelisco, sin tránsito.
       </p>
       <div className="band">
-        <div className="button-row chip-row escapada-filtros" role="group" aria-label="Filtrar escapadas">
+        <div ref={filaFiltros} className="button-row chip-row escapada-filtros" role="group" aria-label="Filtrar escapadas">
           {FILTROS.map((f) => (
             <button key={f.id} type="button" className="day day--preset" aria-pressed={filtro === f.id} onClick={() => setFiltro(f.id)}>
               {f.label} <span className="escapada-filtros__n">{ESCAPADAS.filter((e) => pasaFiltro(e, f.id)).length}</span>

@@ -1,4 +1,4 @@
-import { Suspense, lazy, useEffect, useRef, useState, useSyncExternalStore, type MouseEvent } from 'react';
+import { Suspense, lazy, useEffect, useRef, useSyncExternalStore, type MouseEvent } from 'react';
 import { ShareGuide } from '../components/ShareGuide';
 import { CalendarSubscribe } from '../components/CalendarSubscribe';
 import { trackEvent } from '../analytics/analytics';
@@ -39,7 +39,7 @@ import { eventTimeLine, momentosDe, type Momento } from '../events/times';
 import { ZONES, barrioOf, barrioSlug, zoneOf, zoneOfBarrio, type Zone } from '../events/zones';
 import { contactLink } from '../config/site';
 import { ssrComponents } from '../ssrComponents';
-import { Link, useRouter } from '../router';
+import { Link, useEstadoDeLaDireccion, useRouter } from '../router';
 import { PhotoScope, useCardImage } from '../components/PhotoScope';
 import { PlanThumb } from '../components/PlanThumb';
 import { FiltroGrupo, FiltrosPanel } from '../components/FiltrosPanel';
@@ -56,7 +56,26 @@ function emptyLabel(when: When): string {
 
 /** La URL solo se lee y se escribe estando en la agenda (no en tests ni en el pre-render de otra ruta). */
 const onAgendaUrl = () => typeof window !== 'undefined' && window.location.pathname.startsWith('/agenda');
-const urlParams = () => new URLSearchParams(onAgendaUrl() ? window.location.search : '');
+
+/** Los filtros del link (?gratis=, ?barrio=, ?zona=, ?momento=, ?q=); sin el dato, lo de la página temática o nada. */
+function gratisDe(search: string, landing?: Landing): boolean {
+  const p = new URLSearchParams(search);
+  return p.has('gratis') ? p.get('gratis') === '1' : landing?.free === true;
+}
+function zonaDe(search: string, events: readonly AgendaEvent[], landing?: Landing): string {
+  const p = new URLSearchParams(search);
+  const barrioParam = p.get('barrio');
+  if (barrioParam) {
+    const found = events.map(barrioOf).find((b) => b && barrioSlug(b) === barrioParam);
+    if (found) return `b:${found}`;
+  }
+  return p.get('zona') === 'todas' ? 'all' : (zoneFromSlug(p.get('zona') ?? '') ?? landing?.zone ?? 'all');
+}
+function momentoDe(search: string): Momento | 'all' {
+  const m = new URLSearchParams(search).get('momento');
+  return m === 'tarde' || m === 'noche' ? m : 'all';
+}
+const buscadoDe = (search: string) => new URLSearchParams(search).get('q') ?? '';
 
 /**
  * Destacado de la semana (dueño, 07/12/2026): una foto grande arriba de la agenda sin filtros. Solo una actividad con
@@ -224,37 +243,27 @@ export function AgendaPage({ events = AGENDA_EVENTS, now, fixedCategory, landing
   const today = todayInBuenosAires(now ?? new Date());
   const scoped = fixedCategory ? events.filter((e) => e.category === fixedCategory) : events;
   // Arranca en lo que diga el link (?fecha= / ?cuando=); si no, en el filtro de la página temática;
-  // si no, en “Hoy” si hay algo hoy.
-  const [when, setWhen] = useState<When>(
-    () => parseWhen(`?${urlParams()}`, today) ?? landing?.when ?? defaultFilter(scoped, today),
-  );
-  const [onlyFree, setOnlyFree] = useState(() => (urlParams().has('gratis') ? urlParams().get('gratis') === '1' : landing?.free === true));
+  // si no, en “Hoy” si hay algo hoy. Al hidratar, todo arranca como el HTML pre-armado (sin "?…") y, ya montada la
+  // página, se toma del link: así React reusa el HTML en vez de armar la agenda de cero (PRO-06, useEstadoDeLaDireccion).
+  const [when, setWhen, leida] = useEstadoDeLaDireccion<When>((s) => parseWhen(s, today) ?? landing?.when ?? defaultFilter(scoped, today), onAgendaUrl);
+  const [onlyFree, setOnlyFree] = useEstadoDeLaDireccion((s) => gratisDe(s, landing), onAgendaUrl);
   // Dónde: 'all' (toda la ciudad), una zona ('Centro') o un barrio ('b:San Nicolás').
-  const [zone, setZone] = useState<string>(() => {
-    const p = urlParams();
-    const barrioParam = p.get('barrio');
-    if (barrioParam) {
-      const found = events.map(barrioOf).find((b) => b && barrioSlug(b) === barrioParam);
-      if (found) return `b:${found}`;
-    }
-    return p.get('zona') === 'todas' ? 'all' : (zoneFromSlug(p.get('zona') ?? '') ?? landing?.zone ?? 'all');
-  });
+  const [zone, setZone] = useEstadoDeLaDireccion((s) => zonaDe(s, events, landing), onAgendaUrl);
   const pickedBarrio = zone.startsWith('b:') ? zone.slice(2) : null;
   const inWhere = (e: AgendaEvent, where: string = zone) =>
     where === 'all' || (where.startsWith('b:') ? barrioOf(e) === where.slice(2) : zoneOf(e) === where);
   // Momento del día (07/12/2026): solo actividades con hora publicada por la fuente.
-  const [momento, setMomento] = useState<Momento | 'all'>(() => {
-    const m = urlParams().get('momento');
-    return m === 'tarde' || m === 'noche' ? m : 'all';
-  });
-  const [query, setQuery] = useState(() => urlParams().get('q') ?? '');
-  const [searchOpen, setSearchOpen] = useState(() => (urlParams().get('q') ?? '') !== '');
+  const [momento, setMomento] = useEstadoDeLaDireccion(momentoDe, onAgendaUrl);
+  const [query, setQuery] = useEstadoDeLaDireccion(buscadoDe, onAgendaUrl);
+  const [searchOpen, setSearchOpen] = useEstadoDeLaDireccion((s) => buscadoDe(s) !== '', onAgendaUrl);
   const searchRef = useRef<HTMLInputElement>(null);
   const searching = query.trim() !== '';
 
-  // Los filtros quedan en la URL: se pueden compartir y sobreviven al botón Atrás.
+  // Los filtros quedan en la URL: se pueden compartir y sobreviven al botón Atrás. Hasta tomar los del link (al
+  // hidratar) no se escribe nada: se pisaría el link con lo de por defecto.
   const firstRun = useRef(true);
   useEffect(() => {
+    if (!leida) return;
     const first = firstRun.current;
     firstRun.current = false;
     // Sin tocar nada, la dirección queda limpia (/agenda).
@@ -274,7 +283,7 @@ export function AgendaPage({ events = AGENDA_EVENTS, now, fixedCategory, landing
         /* sin almacenamiento: no pasa nada */
       }
     }
-  }, [when, onlyFree, zone, pickedBarrio, query, searching, landing, momento, fixedCategory]);
+  }, [when, onlyFree, zone, pickedBarrio, query, searching, landing, momento, fixedCategory, leida]);
 
   // El día elegido siempre queda a la vista en la tira (que se desplaza de costado en el celular).
   const stripRef = useRef<HTMLDivElement>(null);
@@ -362,9 +371,15 @@ export function AgendaPage({ events = AGENDA_EVENTS, now, fixedCategory, landing
 
   // Medición (solo con permiso): qué filtros se usan y cuándo una búsqueda queda vacía. Nunca el texto buscado.
   // Espera un segundo para contar una sola vez a quien toca varios filtros seguidos o escribe.
+  // Lo que llega en el link no se cuenta: la medición arranca cuando la página ya lo tomó (después de hidratar).
   const filterKey = `${String(when)}|${onlyFree}|${zone}|${searching}|${momento}`;
-  const lastTracked = useRef(filterKey);
+  const lastTracked = useRef<string | null>(null);
   useEffect(() => {
+    if (!leida) return;
+    if (lastTracked.current === null) {
+      lastTracked.current = filterKey;
+      return;
+    }
     if (filterKey === lastTracked.current) return;
     const t = setTimeout(() => {
       lastTracked.current = filterKey;
@@ -381,7 +396,7 @@ export function AgendaPage({ events = AGENDA_EVENTS, now, fixedCategory, landing
       trackEvent(visible.length > 0 ? 'filtro' : 'no_results', params);
     }, 1000);
     return () => clearTimeout(t);
-  }, [filterKey, when, onlyFree, zone, fixedCategory, searching, visible.length, momento]);
+  }, [filterKey, when, onlyFree, zone, fixedCategory, searching, visible.length, momento, leida]);
 
   const clearAll = () => {
     setWhen('all');

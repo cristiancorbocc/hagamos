@@ -105,16 +105,33 @@ export function useRouter(): RouterValue {
 }
 
 const sinSuscripcion = () => () => {};
+const leerDireccion = (enEstaRuta: () => boolean) => (enEstaRuta() ? window.location.search : '');
+
+/**
+ * La parte "?…" de la dirección (si `enEstaRuta()`; si no, ''), leída cada vez que la página se dibuja. El HTML
+ * pre-armado se hizo sin ella: en el pre-render da '' y al hidratar un link con "?…", null (se dibuja igual que el HTML
+ * y, apenas hidratada la página, React vuelve a dibujar con la de verdad). Sin "?…" no hay segundo dibujo: el celular
+ * no trabaja de más en la visita común. Para lo que se deriva del link en cada dibujo (el día del mapa); el estado que
+ * arranca del link va con useEstadoDeLaDireccion.
+ */
+export function useDireccionLeida(enEstaRuta: () => boolean): string | null {
+  return useSyncExternalStore(
+    sinSuscripcion,
+    () => leerDireccion(enEstaRuta),
+    () => (typeof window !== 'undefined' && leerDireccion(enEstaRuta) !== '' ? null : ''),
+  );
+}
 
 /**
  * Estado que arranca de la dirección (?con=amigos, ?q=tango) sin romper la hidratación (auditoría PRO-06, 10/12/2026).
  * El HTML pre-armado se hizo sin la parte "?…": al hidratar se arranca igual que él (`desde('')`) y, ya montada la
  * página, se toma la de la dirección. Leída en el useState, el link compartido abría con otro chip marcado o el
- * buscador vacío. Navegando dentro del sitio se lee de entrada, sin salto. Hasta que `leida` es true no hay que
- * escribir la dirección: se pisaría con lo de por defecto.
+ * buscador vacío, o React tiraba el HTML y armaba la página de cero. Navegando dentro del sitio se lee de entrada, sin
+ * salto. Hasta que `leida` es true no hay que escribir la dirección (se pisaría con lo de por defecto) ni medir los
+ * filtros (useMedirFiltros: lo del link no es un toque).
  */
 export function useEstadoDeLaDireccion<T>(desde: (search: string) => T, enEstaRuta: () => boolean) {
-  const search = useSyncExternalStore(sinSuscripcion, () => (enEstaRuta() ? window.location.search : ''), () => null);
+  const search = useDireccionLeida(enEstaRuta);
   const [valor, setValor] = useState<T>(() => desde(search ?? ''));
   const [leida, setLeida] = useState(search !== null);
   if (!leida && search !== null) {
