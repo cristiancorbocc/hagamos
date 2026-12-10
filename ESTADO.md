@@ -35,6 +35,9 @@ Horas de Buenos Aires (UTC−3).
 
 ## Cambios recientes (lo último arriba)
 
+- **10/12 — Modelo justo para cada tarea** (dueño): regla en `CLAUDE.md`. Haiku para buscar/leer/resumir, Sonnet para
+  hacer (todos los agentes, ya estaban así), Opus solo para decidir y revisar (orquestador y conversación principal).
+
 - **10/12 — Auditoría: seguridad, puntualidad, personas por pieza, compuerta, portada y menú** (informe privado, §9.1
   #17, RED-01/02/30, ING-02, PRO-01/02/06):
   - Portada: "¿Con quién salís?" lleva a Armá tu salida con ese público (`?con=amigos`): planes reales de hoy, no ideas

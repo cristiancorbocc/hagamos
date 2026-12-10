@@ -150,6 +150,17 @@ Node local en Windows: `C:\Users\ACER\.local\node`.
   terceros, entradas de URL o HTML crudo → skill `appsec-hardening-guardian`. Antes de pushear código o workflows →
   `pre-deploy-security-gate`.
 
+## Modelo justo para cada tarea (dueño, 10/12/2026)
+
+No usar el modelo más potente por costumbre: cada parte del trabajo va al más barato que la hace bien, sin preguntar.
+- **Haiku** (`model: "haiku"` en Agent): buscar y leer muchos archivos, contar, listar, resumir logs o reportes,
+  chequeos mecánicos, traducir o reformatear datos. `Explore` para barridos de búsqueda.
+- **Sonnet**: código de rutina, arreglos con tests, curaduría, copys de redes, tareas de varios pasos ya definidas.
+  Es el modelo de todos los agentes de `.claude/agents/` salvo el orquestador.
+- **Opus**: decidir qué hacer y cómo (arquitectura, diagnóstico difícil, auditorías, marca), revisar el trabajo de los
+  otros y lo que nadie más puede juzgar. La conversación principal planifica y delega; no hace en Opus lo mecánico.
+- Lo que haya que hacer igual (un par de lecturas o una edición chica) se hace en el momento: delegar también cuesta.
+
 ## Dónde vive cada regla (leer solo lo que la tarea necesita)
 
 | Tema | Archivo |

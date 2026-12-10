@@ -1,5 +1,14 @@
 # DECISIONS — MVP local HAGAMOS (2026-11-10)
 
+## Modelo justo para cada tarea (10/12/2026, dueño)
+
+- El dueño pidió no usar siempre el modelo más potente sino el que convenga, sin que tenga que elegirlo él.
+- Regla en `CLAUDE.md` ("Modelo justo para cada tarea"): Haiku para buscar, leer y resumir; Sonnet para ejecutar
+  (los 12 agentes de `.claude/agents/` ya tenían `model: sonnet`); Opus solo para decidir y revisar (orquestador y
+  conversación principal, que delega lo mecánico en subagentes más baratos).
+- Límite real: el modelo de la conversación principal lo elige el dueño en la app; Claude no lo cambia solo a mitad de
+  un pedido. Lo que sí hace solo es mandar cada parte del trabajo al modelo que conviene.
+
 ## Portada hacia planes reales y menú medido (10/12/2026, auditoría PRO-01, PRO-02 y PRO-06)
 
 - **"¿Con quién salís?"** lleva a Armá tu salida con ese público ya elegido (`/arma-tu-salida?con=amigos`; en pareja,
