@@ -1,22 +1,24 @@
 {
-  "generatedAt": "2026-12-09T09:33:19.087Z",
+  "generatedAt": "2026-12-10T09:37:56.972Z",
   "goal": {
     "month": "2026-12",
     "target": 10000,
-    "sessions": 226,
-    "engagedSessions": 203,
-    "pct": 2.3,
-    "daysElapsed": 8,
-    "daysLeft": 23,
-    "neededPerDay": 425,
-    "pace7": 31,
-    "projection": 939,
+    "base": null,
+    "regla": "10.000 en diciembre",
+    "sessions": 252,
+    "engagedSessions": 221,
+    "pct": 2.5,
+    "daysElapsed": 9,
+    "daysLeft": 22,
+    "neededPerDay": 444,
+    "pace7": 33,
+    "projection": 978,
     "onTrack": false,
     "byChannel": {
-      "Organic Search": 121,
-      "Direct": 92,
-      "Unassigned": 8,
-      "Organic Social": 5
+      "Organic Search": 135,
+      "Direct": 104,
+      "Unassigned": 7,
+      "Organic Social": 6
     },
     "daily": [
       {
@@ -49,31 +51,35 @@
       },
       {
         "date": "20261208",
-        "sessions": 66
+        "sessions": 62
+      },
+      {
+        "date": "20261209",
+        "sessions": 30
       }
     ]
   },
   "note": "Datos agregados de GA4, solo personas: www.chehagamos.com sin pantallas ni ciudades de robots (docs/AUDITORIA_ANALYTICS.md). El número principal es engagedSessions (sesiones con interacción). Rangos: hasta ayer.",
   "bruto28": {
-    "sessions": 618,
-    "engagedSessions": 570,
-    "personasPct": 36
+    "sessions": 655,
+    "engagedSessions": 588,
+    "personasPct": 38
   },
   "last7": {
-    "activeUsers": 153,
-    "sessions": 215,
-    "engagedSessions": 199,
-    "screenPageViews": 973,
-    "engagementRate": 0.9255813953488372,
-    "averageSessionDuration": 209.78673911162792
+    "activeUsers": 165,
+    "sessions": 231,
+    "engagedSessions": 206,
+    "screenPageViews": 960,
+    "engagementRate": 0.8917748917748918,
+    "averageSessionDuration": 199.58912206493505
   },
   "last28": {
-    "activeUsers": 157,
-    "sessions": 222,
-    "engagedSessions": 203,
-    "screenPageViews": 993,
-    "engagementRate": 0.9144144144144144,
-    "averageSessionDuration": 207.87700474324322
+    "activeUsers": 174,
+    "sessions": 250,
+    "engagedSessions": 221,
+    "screenPageViews": 1043,
+    "engagementRate": 0.884,
+    "averageSessionDuration": 196.45257486800006
   },
   "daily": [
     {
@@ -115,43 +121,48 @@
       "date": "20261208",
       "activeUsers": 49,
       "screenPageViews": 260
+    },
+    {
+      "date": "20261209",
+      "activeUsers": 19,
+      "screenPageViews": 50
     }
   ],
   "pages": [
     {
       "pagePath": "/",
-      "screenPageViews": 257,
-      "activeUsers": 35,
-      "userEngagementDuration": 1503,
-      "engagementRate": 0.8987341772151899
+      "screenPageViews": 268,
+      "activeUsers": 38,
+      "userEngagementDuration": 1603,
+      "engagementRate": 0.8850574712643678
     },
     {
       "pagePath": "/agenda/feriado-8-de-diciembre",
-      "screenPageViews": 212,
-      "activeUsers": 76,
+      "screenPageViews": 213,
+      "activeUsers": 77,
       "userEngagementDuration": 3982,
-      "engagementRate": 0.9375
+      "engagementRate": 0.9259259259259259
     },
     {
       "pagePath": "/ideas",
       "screenPageViews": 52,
       "activeUsers": 11,
       "userEngagementDuration": 652,
-      "engagementRate": 0.8888888888888888
+      "engagementRate": 0.9444444444444444
     },
     {
       "pagePath": "/mapa",
-      "screenPageViews": 51,
+      "screenPageViews": 52,
       "activeUsers": 8,
-      "userEngagementDuration": 100,
-      "engagementRate": 0.9523809523809523
+      "userEngagementDuration": 141,
+      "engagementRate": 0.9545454545454546
     },
     {
       "pagePath": "/agenda",
-      "screenPageViews": 47,
-      "activeUsers": 10,
-      "userEngagementDuration": 171,
-      "engagementRate": 0.9444444444444444
+      "screenPageViews": 49,
+      "activeUsers": 11,
+      "userEngagementDuration": 216,
+      "engagementRate": 0.9
     },
     {
       "pagePath": "/blog/piletas-en-buenos-aires-para-pasar-el-dia",
@@ -176,23 +187,23 @@
     },
     {
       "pagePath": "/agenda/categoria/teatro",
-      "screenPageViews": 12,
-      "activeUsers": 4,
-      "userEngagementDuration": 212,
+      "screenPageViews": 13,
+      "activeUsers": 5,
+      "userEngagementDuration": 400,
       "engagementRate": 1
     },
     {
       "pagePath": "/en",
-      "screenPageViews": 12,
-      "activeUsers": 3,
+      "screenPageViews": 13,
+      "activeUsers": 4,
       "userEngagementDuration": 51,
-      "engagementRate": 1
+      "engagementRate": 0.8333333333333334
     },
     {
       "pagePath": "/agenda/categoria/musica",
-      "screenPageViews": 10,
-      "activeUsers": 5,
-      "userEngagementDuration": 173,
+      "screenPageViews": 11,
+      "activeUsers": 6,
+      "userEngagementDuration": 206,
       "engagementRate": 1
     },
     {
@@ -210,11 +221,32 @@
       "engagementRate": 1
     },
     {
+      "pagePath": "/agenda/gratis",
+      "screenPageViews": 9,
+      "activeUsers": 7,
+      "userEngagementDuration": 107,
+      "engagementRate": 1
+    },
+    {
+      "pagePath": "/arma-tu-salida",
+      "screenPageViews": 9,
+      "activeUsers": 2,
+      "userEngagementDuration": 0,
+      "engagementRate": 0.6666666666666666
+    },
+    {
       "pagePath": "/blog/que-hacer-el-fin-de-semana-largo-de-diciembre-en-buenos-aires",
       "screenPageViews": 9,
       "activeUsers": 4,
       "userEngagementDuration": 147,
       "engagementRate": 1
+    },
+    {
+      "pagePath": "/buscar",
+      "screenPageViews": 9,
+      "activeUsers": 3,
+      "userEngagementDuration": 44,
+      "engagementRate": 0.6
     },
     {
       "pagePath": "/agenda/cur-planetario-agujeros-negros-2026",
@@ -224,18 +256,11 @@
       "engagementRate": 1
     },
     {
-      "pagePath": "/arma-tu-salida",
+      "pagePath": "/agenda/fin-de-ano",
       "screenPageViews": 8,
-      "activeUsers": 1,
-      "userEngagementDuration": 0,
+      "activeUsers": 5,
+      "userEngagementDuration": 96,
       "engagementRate": 1
-    },
-    {
-      "pagePath": "/buscar",
-      "screenPageViews": 8,
-      "activeUsers": 2,
-      "userEngagementDuration": 44,
-      "engagementRate": 0.75
     },
     {
       "pagePath": "/familia",
@@ -243,6 +268,13 @@
       "activeUsers": 3,
       "userEngagementDuration": 58,
       "engagementRate": 1
+    },
+    {
+      "pagePath": "/ideas/equipos",
+      "screenPageViews": 8,
+      "activeUsers": 2,
+      "userEngagementDuration": 48,
+      "engagementRate": 0.75
     },
     {
       "pagePath": "/quienes-somos",
@@ -256,14 +288,7 @@
       "screenPageViews": 7,
       "activeUsers": 1,
       "userEngagementDuration": 24,
-      "engagementRate": 0.75
-    },
-    {
-      "pagePath": "/ideas/equipos",
-      "screenPageViews": 7,
-      "activeUsers": 1,
-      "userEngagementDuration": 48,
-      "engagementRate": 0.6666666666666666
+      "engagementRate": 1
     },
     {
       "pagePath": "/agenda/categoria/exposiciones",
@@ -277,7 +302,7 @@
       "screenPageViews": 6,
       "activeUsers": 3,
       "userEngagementDuration": 106,
-      "engagementRate": 0.3333333333333333
+      "engagementRate": 1
     },
     {
       "pagePath": "/agenda/categoria/paseos",
@@ -287,25 +312,46 @@
       "engagementRate": 1
     },
     {
-      "pagePath": "/agenda/fin-de-ano",
+      "pagePath": "/agenda/este-finde",
       "screenPageViews": 6,
       "activeUsers": 3,
-      "userEngagementDuration": 47,
+      "userEngagementDuration": 66,
       "engagementRate": 1
     },
     {
-      "pagePath": "/agenda/gratis",
+      "pagePath": "/lugares",
+      "screenPageViews": 6,
+      "activeUsers": 2,
+      "userEngagementDuration": 0,
+      "engagementRate": 0.4
+    },
+    {
+      "pagePath": "/agenda/cur-corporum-solidorum-cierre-nora-fisch",
       "screenPageViews": 5,
-      "activeUsers": 4,
-      "userEngagementDuration": 36,
-      "engagementRate": 1
+      "activeUsers": 3,
+      "userEngagementDuration": 19,
+      "engagementRate": 0.5
     },
     {
       "pagePath": "/agenda/tba-1o84x4q",
       "screenPageViews": 5,
       "activeUsers": 3,
       "userEngagementDuration": 89,
+      "engagementRate": 1
+    },
+    {
+      "pagePath": "/juegos",
+      "screenPageViews": 5,
+      "activeUsers": 2,
+      "userEngagementDuration": 67,
       "engagementRate": 0.6666666666666666
+    },
+    {
+      "pagePath": "/juegos/famoso-por-barrio",
+      "screenPageViews": 5,
+      "activeUsers": 2,
+      "userEngagementDuration": 54,
+      "engagementRate": 0.75
     },
     {
       "pagePath": "/agenda/cur-baraka-multiteatro-2026",
@@ -315,17 +361,17 @@
       "engagementRate": 1
     },
     {
+      "pagePath": "/agenda/cur-el-campo-en-mi-extraordinaria-ccr",
+      "screenPageViews": 4,
+      "activeUsers": 3,
+      "userEngagementDuration": 2,
+      "engagementRate": 0.5
+    },
+    {
       "pagePath": "/agenda/cur-goya-tapices-mnba-2026",
       "screenPageViews": 4,
       "activeUsers": 2,
       "userEngagementDuration": 160,
-      "engagementRate": 1
-    },
-    {
-      "pagePath": "/agenda/este-finde",
-      "screenPageViews": 4,
-      "activeUsers": 2,
-      "userEngagementDuration": 17,
       "engagementRate": 1
     },
     {
@@ -364,20 +410,6 @@
       "engagementRate": 1
     },
     {
-      "pagePath": "/juegos",
-      "screenPageViews": 4,
-      "activeUsers": 1,
-      "userEngagementDuration": 67,
-      "engagementRate": 0.5
-    },
-    {
-      "pagePath": "/juegos/famoso-por-barrio",
-      "screenPageViews": 4,
-      "activeUsers": 2,
-      "userEngagementDuration": 34,
-      "engagementRate": 0.6666666666666666
-    },
-    {
       "pagePath": "/lugares/cafe-tortoni",
       "screenPageViews": 4,
       "activeUsers": 1,
@@ -406,17 +438,31 @@
       "engagementRate": 1
     },
     {
-      "pagePath": "/agenda/cur-corporum-solidorum-cierre-nora-fisch",
+      "pagePath": "/agenda/hoy",
       "screenPageViews": 3,
-      "activeUsers": 1,
-      "userEngagementDuration": 18,
+      "activeUsers": 2,
+      "userEngagementDuration": 2,
       "engagementRate": 0.5
+    },
+    {
+      "pagePath": "/blog/que-hacer-con-chicos-en-buenos-aires",
+      "screenPageViews": 3,
+      "activeUsers": 2,
+      "userEngagementDuration": 60,
+      "engagementRate": 1
     },
     {
       "pagePath": "/lugares/prohibido-no-tocar",
       "screenPageViews": 3,
       "activeUsers": 1,
       "userEngagementDuration": 39,
+      "engagementRate": 1
+    },
+    {
+      "pagePath": "/privacidad",
+      "screenPageViews": 3,
+      "activeUsers": 2,
+      "userEngagementDuration": 0,
       "engagementRate": 1
     },
     {
@@ -497,60 +543,25 @@
       "engagementRate": 1
     },
     {
-      "pagePath": "/agenda/cur-el-campo-en-mi-extraordinaria-ccr",
-      "screenPageViews": 2,
-      "activeUsers": 2,
-      "userEngagementDuration": 2,
-      "engagementRate": 0.5
-    },
-    {
       "pagePath": "/agenda/cur-el-cascanueces-colon-2026",
       "screenPageViews": 2,
       "activeUsers": 1,
       "userEngagementDuration": 0,
       "engagementRate": 1
-    },
-    {
-      "pagePath": "/agenda/cur-leandro-katz-mnba-2026",
-      "screenPageViews": 2,
-      "activeUsers": 1,
-      "userEngagementDuration": 20,
-      "engagementRate": 1
-    },
-    {
-      "pagePath": "/agenda/cur-nadia-larcher-santiago-arias-vinilo",
-      "screenPageViews": 2,
-      "activeUsers": 1,
-      "userEngagementDuration": 25,
-      "engagementRate": 1
-    },
-    {
-      "pagePath": "/agenda/cur-navidad-avenida-de-mayo-2026",
-      "screenPageViews": 2,
-      "activeUsers": 1,
-      "userEngagementDuration": 24,
-      "engagementRate": 1
-    },
-    {
-      "pagePath": "/agenda/hoy",
-      "screenPageViews": 2,
-      "activeUsers": 1,
-      "userEngagementDuration": 2,
-      "engagementRate": 1
     }
   ],
   "landings": [
     {
-      "landingPage": "/agenda/feriado-8-de-diciembre",
-      "sessions": 77,
-      "engagementRate": 0.935064935064935,
-      "bounceRate": 0.06493506493506493
+      "landingPage": "/",
+      "sessions": 81,
+      "engagementRate": 0.8765432098765432,
+      "bounceRate": 0.12345679012345678
     },
     {
-      "landingPage": "/",
-      "sessions": 74,
-      "engagementRate": 0.8918918918918919,
-      "bounceRate": 0.10810810810810811
+      "landingPage": "/agenda/feriado-8-de-diciembre",
+      "sessions": 78,
+      "engagementRate": 0.9230769230769231,
+      "bounceRate": 0.07692307692307693
     },
     {
       "landingPage": "/blog/piletas-en-buenos-aires-para-pasar-el-dia",
@@ -560,7 +571,13 @@
     },
     {
       "landingPage": "/agenda/gratis",
-      "sessions": 4,
+      "sessions": 7,
+      "engagementRate": 1,
+      "bounceRate": 0
+    },
+    {
+      "landingPage": "/agenda/fin-de-ano",
+      "sessions": 5,
       "engagementRate": 1,
       "bounceRate": 0
     },
@@ -571,16 +588,34 @@
       "bounceRate": 0
     },
     {
+      "landingPage": "/agenda/cur-corporum-solidorum-cierre-nora-fisch",
+      "sessions": 3,
+      "engagementRate": 0.3333333333333333,
+      "bounceRate": 0.6666666666666666
+    },
+    {
+      "landingPage": "/agenda/cur-el-campo-en-mi-extraordinaria-ccr",
+      "sessions": 3,
+      "engagementRate": 0.6666666666666666,
+      "bounceRate": 0.3333333333333333
+    },
+    {
       "landingPage": "/agenda/diciembre-2026",
       "sessions": 3,
       "engagementRate": 1,
       "bounceRate": 0
     },
     {
-      "landingPage": "/agenda/fin-de-ano",
+      "landingPage": "/agenda/este-finde",
       "sessions": 3,
       "engagementRate": 1,
       "bounceRate": 0
+    },
+    {
+      "landingPage": "/lugares",
+      "sessions": 3,
+      "engagementRate": 0.3333333333333333,
+      "bounceRate": 0.6666666666666666
     },
     {
       "landingPage": "/mapa",
@@ -589,25 +624,25 @@
       "bounceRate": 0
     },
     {
-      "landingPage": "/agenda/cur-corporum-solidorum-cierre-nora-fisch",
+      "landingPage": "",
+      "sessions": 2,
+      "engagementRate": 0,
+      "bounceRate": 1
+    },
+    {
+      "landingPage": "/agenda",
       "sessions": 2,
       "engagementRate": 0.5,
       "bounceRate": 0.5
     },
     {
-      "landingPage": "/agenda/cur-el-campo-en-mi-extraordinaria-ccr",
-      "sessions": 2,
-      "engagementRate": 0.5,
-      "bounceRate": 0.5
-    },
-    {
-      "landingPage": "/agenda/este-finde",
+      "landingPage": "/arma-tu-salida",
       "sessions": 2,
       "engagementRate": 1,
       "bounceRate": 0
     },
     {
-      "landingPage": "/arma-tu-salida",
+      "landingPage": "/blog/que-hacer-con-chicos-en-buenos-aires",
       "sessions": 2,
       "engagementRate": 1,
       "bounceRate": 0
@@ -619,31 +654,7 @@
       "bounceRate": 0
     },
     {
-      "landingPage": "/ideas",
-      "sessions": 2,
-      "engagementRate": 0.5,
-      "bounceRate": 0.5
-    },
-    {
-      "landingPage": "",
-      "sessions": 1,
-      "engagementRate": 0,
-      "bounceRate": 1
-    },
-    {
-      "landingPage": "/agenda",
-      "sessions": 1,
-      "engagementRate": 1,
-      "bounceRate": 0
-    },
-    {
-      "landingPage": "/agenda/categoria/otros",
-      "sessions": 1,
-      "engagementRate": 0,
-      "bounceRate": 1
-    },
-    {
-      "landingPage": "/agenda/categoria/paseos",
+      "landingPage": "(not set)",
       "sessions": 1,
       "engagementRate": 0,
       "bounceRate": 1
@@ -679,7 +690,25 @@
       "bounceRate": 1
     },
     {
+      "landingPage": "/agenda/cur-malika-ayane-coliseo",
+      "sessions": 1,
+      "engagementRate": 0,
+      "bounceRate": 1
+    },
+    {
       "landingPage": "/agenda/cur-nadia-larcher-santiago-arias-vinilo",
+      "sessions": 1,
+      "engagementRate": 1,
+      "bounceRate": 0
+    },
+    {
+      "landingPage": "/agenda/hoy",
+      "sessions": 1,
+      "engagementRate": 0,
+      "bounceRate": 1
+    },
+    {
+      "landingPage": "/agenda/navidad",
       "sessions": 1,
       "engagementRate": 1,
       "bounceRate": 0
@@ -701,60 +730,47 @@
       "sessions": 1,
       "engagementRate": 1,
       "bounceRate": 0
-    },
-    {
-      "landingPage": "/agenda/tba-qjggum",
-      "sessions": 1,
-      "engagementRate": 1,
-      "bounceRate": 0
-    },
-    {
-      "landingPage": "/blog/que-hacer-con-chicos-en-buenos-aires",
-      "sessions": 1,
-      "engagementRate": 1,
-      "bounceRate": 0
-    },
-    {
-      "landingPage": "/blog/que-hacer-en-buenos-aires-de-noche",
-      "sessions": 1,
-      "engagementRate": 1,
-      "bounceRate": 0
     }
   ],
   "events": [
     {
       "eventName": "page_view",
-      "eventCount": 993,
-      "totalUsers": 157
+      "eventCount": 1043,
+      "totalUsers": 174
     },
     {
       "eventName": "session_start",
-      "eventCount": 221,
-      "totalUsers": 157
+      "eventCount": 249,
+      "totalUsers": 174
     },
     {
       "eventName": "first_visit",
-      "eventCount": 157,
-      "totalUsers": 157
+      "eventCount": 174,
+      "totalUsers": 174
     },
     {
       "eventName": "scroll",
-      "eventCount": 137,
-      "totalUsers": 80
+      "eventCount": 146,
+      "totalUsers": 86
     },
     {
       "eventName": "user_engagement",
-      "eventCount": 111,
-      "totalUsers": 89
+      "eventCount": 124,
+      "totalUsers": 101
     },
     {
       "eventName": "select_content",
-      "eventCount": 21,
-      "totalUsers": 12
+      "eventCount": 22,
+      "totalUsers": 13
     },
     {
       "eventName": "generate_plans",
       "eventCount": 19,
+      "totalUsers": 8
+    },
+    {
+      "eventName": "filtro",
+      "eventCount": 17,
       "totalUsers": 8
     },
     {
@@ -788,11 +804,6 @@
       "totalUsers": 5
     },
     {
-      "eventName": "filtro",
-      "eventCount": 5,
-      "totalUsers": 4
-    },
-    {
       "eventName": "quiz",
       "eventCount": 4,
       "totalUsers": 1
@@ -823,6 +834,11 @@
       "totalUsers": 3
     },
     {
+      "eventName": "toc_click",
+      "eventCount": 3,
+      "totalUsers": 3
+    },
+    {
       "eventName": "agenda_filter",
       "eventCount": 2,
       "totalUsers": 2
@@ -839,11 +855,6 @@
     },
     {
       "eventName": "save_plan",
-      "eventCount": 2,
-      "totalUsers": 2
-    },
-    {
-      "eventName": "toc_click",
       "eventCount": 2,
       "totalUsers": 2
     },
@@ -866,13 +877,13 @@
   "devices": [
     {
       "deviceCategory": "mobile",
-      "activeUsers": 119,
-      "engagementRate": 0.9298245614035088
+      "activeUsers": 133,
+      "engagementRate": 0.9057591623036649
     },
     {
       "deviceCategory": "desktop",
-      "activeUsers": 39,
-      "engagementRate": 0.875
+      "activeUsers": 43,
+      "engagementRate": 0.8208955223880597
     },
     {
       "deviceCategory": "tablet",
@@ -883,62 +894,62 @@
   "channels": [
     {
       "sessionDefaultChannelGroup": "Organic Search",
-      "sessions": 121,
-      "engagementRate": 0.9421487603305785
+      "sessions": 135,
+      "engagementRate": 0.9185185185185185
     },
     {
       "sessionDefaultChannelGroup": "Direct",
-      "sessions": 92,
-      "engagementRate": 0.9239130434782609
+      "sessions": 104,
+      "engagementRate": 0.8846153846153846
     },
     {
       "sessionDefaultChannelGroup": "Unassigned",
-      "sessions": 8,
+      "sessions": 7,
       "engagementRate": 0
     },
     {
       "sessionDefaultChannelGroup": "Organic Social",
-      "sessions": 5,
-      "engagementRate": 0.8
+      "sessions": 6,
+      "engagementRate": 0.8333333333333334
     }
   ],
   "channelsArgentina": [
     {
       "sessionDefaultChannelGroup": "Organic Search",
-      "sessions": 118,
-      "engagementRate": 0.940677966101695,
-      "averageSessionDuration": 119.21491406779661,
-      "screenPageViews": 412
+      "sessions": 132,
+      "engagementRate": 0.9166666666666666,
+      "averageSessionDuration": 113.76143565151513,
+      "screenPageViews": 446
     },
     {
       "sessionDefaultChannelGroup": "Direct",
-      "sessions": 80,
-      "engagementRate": 0.975,
-      "averageSessionDuration": 351.859679925,
-      "screenPageViews": 476
+      "sessions": 91,
+      "engagementRate": 0.9230769230769231,
+      "averageSessionDuration": 361.19329638461534,
+      "screenPageViews": 520
     },
     {
       "sessionDefaultChannelGroup": "Unassigned",
-      "sessions": 8,
+      "sessions": 7,
       "engagementRate": 0,
-      "averageSessionDuration": 388.12813425,
-      "screenPageViews": 58
+      "averageSessionDuration": 53.62480114285715,
+      "screenPageViews": 27
     },
     {
       "sessionDefaultChannelGroup": "Organic Social",
-      "sessions": 2,
-      "engagementRate": 0.5,
-      "averageSessionDuration": 310.0570475,
-      "screenPageViews": 11
+      "sessions": 3,
+      "engagementRate": 0.6666666666666666,
+      "averageSessionDuration": 213.08438666666666,
+      "screenPageViews": 12
     }
   ],
   "traffic": {
     "last7": {
       "google": {
-        "sessions": 121,
-        "engagedSessions": 114,
-        "secondsPerSession": 62,
-        "bouncePct": 6
+        "sessions": 135,
+        "engagedSessions": 124,
+        "secondsPerSession": 60,
+        "bouncePct": 8
       },
       "bing": {
         "sessions": 0,
@@ -959,19 +970,19 @@
         "bouncePct": null
       },
       "redes": {
-        "sessions": 5,
-        "engagedSessions": 4,
-        "secondsPerSession": 6,
-        "bouncePct": 20
+        "sessions": 6,
+        "engagedSessions": 5,
+        "secondsPerSession": 5,
+        "bouncePct": 17
       },
       "directo": {
-        "sessions": 90,
-        "engagedSessions": 81,
-        "secondsPerSession": 33,
-        "bouncePct": 10
+        "sessions": 89,
+        "engagedSessions": 77,
+        "secondsPerSession": 32,
+        "bouncePct": 13
       },
       "otros": {
-        "sessions": 3,
+        "sessions": 4,
         "engagedSessions": 0,
         "secondsPerSession": 0,
         "bouncePct": 100
@@ -1009,10 +1020,10 @@
         "bouncePct": null
       },
       "directo": {
-        "sessions": 7,
-        "engagedSessions": 4,
-        "secondsPerSession": 7,
-        "bouncePct": 43
+        "sessions": 19,
+        "engagedSessions": 15,
+        "secondsPerSession": 16,
+        "bouncePct": 21
       },
       "otros": {
         "sessions": 0,
@@ -1148,6 +1159,18 @@
       "readEndPct": 0
     },
     {
+      "slug": "que-hacer-con-chicos-en-buenos-aires",
+      "tags": [
+        "familia"
+      ],
+      "views": 3,
+      "users": 2,
+      "toc_click": 2,
+      "blog_read_50": 1,
+      "readHalfPct": 33,
+      "readEndPct": 0
+    },
+    {
       "slug": "buenos-aires-nightlife-guide",
       "tags": [
         "visita",
@@ -1157,18 +1180,6 @@
       "views": 2,
       "users": 1,
       "readHalfPct": 0,
-      "readEndPct": 0
-    },
-    {
-      "slug": "que-hacer-con-chicos-en-buenos-aires",
-      "tags": [
-        "familia"
-      ],
-      "views": 2,
-      "users": 1,
-      "blog_read_50": 1,
-      "toc_click": 1,
-      "readHalfPct": 50,
       "readEndPct": 0
     },
     {
@@ -1244,19 +1255,19 @@
   ],
   "blogTags": [
     {
+      "tag": "familia",
+      "posts": 3,
+      "views": 33,
+      "readEnd": 3,
+      "viewsPerPost": 11,
+      "readEndPct": 9
+    },
+    {
       "tag": "temporada",
       "posts": 4,
       "views": 43,
       "readEnd": 4,
       "viewsPerPost": 10.8,
-      "readEndPct": 9
-    },
-    {
-      "tag": "familia",
-      "posts": 3,
-      "views": 32,
-      "readEnd": 3,
-      "viewsPerPost": 10.7,
       "readEndPct": 9
     },
     {
@@ -1315,7 +1326,7 @@
     }
   ],
   "searchConsole": {
-    "range": "2026-11-09 a 2026-12-07",
+    "range": "2026-11-10 a 2026-12-08",
     "queries": [
       {
         "query": "actividades 8 de diciembre",
