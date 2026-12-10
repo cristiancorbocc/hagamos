@@ -1,7 +1,7 @@
 {
  "_nota": "Visuales usados en redes (fotos, clips, URLs). No se repiten en 45 días: scripts/social/visual-history.mjs.",
  "bloqueoDias": 45,
- "actualizado": "2026-12-09",
+ "actualizado": "2026-12-10",
  "usos": [
   {
    "clave": "sitio:kartodromo-villa-riachuelo",
@@ -957,6 +957,21 @@
    "clave": "sitio:bar-la-academia",
    "stem": "2026-12-09-8",
    "date": "2026-12-09"
+  },
+  {
+   "clave": "sitio:museo-arte-decorativo",
+   "stem": "2026-12-10-3",
+   "date": "2026-12-10"
+  },
+  {
+   "clave": "sitio:museo-evita",
+   "stem": "2026-12-10-3",
+   "date": "2026-12-10"
+  },
+  {
+   "clave": "sitio:ecoparque",
+   "stem": "2026-12-10-3",
+   "date": "2026-12-10"
   }
  ]
 }
