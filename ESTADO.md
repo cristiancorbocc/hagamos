@@ -35,6 +35,8 @@ Horas de Buenos Aires (UTC−3).
 
 ## Cambios recientes (lo último arriba)
 
+- **10/12 — Agenda:** la 1.ª corrida con `test:agenda` publicó (`d499222d`; 7 copias ocultas, Mafalda incluida). Viva
+  Frida se veía dos veces porque la curada decía "en el MALBA": volvió al título oficial (`PROTOCOLO_CURADURIA.md`).
 - **09/12 noche — Fotos: pasada completa de bancos** (CON-01; `DECISIONS.md`): revisados foto por foto los que faltaban
   (ilustrativos, `ref-*`, salas, blog, home y hero). 79 cambiadas en 29 bancos, del mismo tamaño (carteles, marcas, público
   de frente, cuadros, series y fotos de otra ciudad); ninguna de las 358 marcada como IA. "Band Shell" ya no es banda.
@@ -150,7 +152,6 @@ Horas de Buenos Aires (UTC−3).
 
 ## Próximos pasos
 
-0. 10/12 ~05:30: confirmar que la corrida de las 03:30 (la primera con `test:agenda`) publicó y escribió el bloque de repetidos.
 0a. 10/12: primera mañana con la alarma prendida (se espera el aviso de Agenda) y con la limpieza de GitHub en la rutina de las 9; en el turno de las 8, una sola historia por pieza.
 0c. Subida a Cloudflare: la 1.ª corrida (push de 8618dc31, 10/12 00:50) dio verde y avisó que faltan las llaves. El 10/12
    desde las 03:30, que la Agenda y Redes generen corridas `repository_dispatch` en verde: sin ellas, el aviso de los

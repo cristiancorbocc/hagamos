@@ -147,6 +147,10 @@ la citan, porque juzgan cada pieza contra la misma agenda que muestra el sitio (
 08/12 el gate borró Viva Frida (hasta el 15/03/2027) y Mafalda Inmersiva (hasta el 28/02/2027) como "duplicadas" de
 copias semanales de Turismo BA que vencían ese día, y las dos desaparecieron del sitio.
 
+**Título: el oficial, tal cual (10/12/2026).** La sala va en su campo y el título de la página ya la suma ("Viva Frida
+en MALBA: fechas y horarios"). Un agregado como "en el MALBA" hace que el plan no se reconozca como el mismo que publica
+una fuente abierta: el 10/12 se vieron dos "Viva Frida", la curada y la copia semanal de Turismo BA.
+
 **Ids viejos (dueño, 09/12/2026: "que redirijan en vez de dar 404").** Si un plan sigue con otro id (una fuente cambió
 un detalle del horario y con él el id, el gate sacó una copia o se cargó de nuevo), su link viejo redirige con 301 a la
 ficha que se ve. La lista vive en `content/curaduria/alias-agenda.json` (un alias por línea: destino, desde y motivo) y
