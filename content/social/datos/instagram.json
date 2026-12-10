@@ -1,12 +1,28 @@
 {
-  "fetchedAt": "2026-12-10T15:28:54.214Z",
+  "fetchedAt": "2026-12-10T15:31:53.352Z",
   "account": {
     "id": "17841440453287173",
     "followers_count": 13,
     "follows_count": 2,
-    "media_count": 53
+    "media_count": 54
   },
   "media": [
+    {
+      "id": "18123096509235395",
+      "caption": "Núñez más allá de la cancha: cinco paradas para armar un plan con amigos.\n\nEl Monumental: la cancha de River desde 1938, el estadio más grande de Sudamérica\nBod",
+      "comments_count": 0,
+      "like_count": 0,
+      "media_type": "CAROUSEL_ALBUM",
+      "permalink": "https://www.instagram.com/p/DgxelLbkb4n/",
+      "timestamp": "2026-12-10T15:29:22+0000",
+      "insights": {
+        "reach": 0,
+        "views": 0,
+        "saved": 0,
+        "shares": 0,
+        "total_interactions": 0
+      }
+    },
     {
       "id": "18223023757360569",
       "caption": "Palermo sin Rosedal: un recorrido de tres paradas, en orden.\n\n11:00 Museo Evita: la vida de Eva Duarte de Perón en un petit hotel, con vestidos, documentos y ob",
@@ -121,7 +137,7 @@
       "timestamp": "2026-12-09T15:40:37+0000",
       "insights": {
         "reach": 75,
-        "views": 100,
+        "views": 101,
         "saved": 0,
         "shares": 0,
         "total_interactions": 3
@@ -325,22 +341,6 @@
         "saved": 0,
         "shares": 0,
         "total_interactions": 0
-      }
-    },
-    {
-      "id": "17916800298591121",
-      "caption": "Lunes no laborable y mañana feriado: 4 paseos del oeste de Buenos Aires para hacer hoy sin auto.\n\n⛪ Plaza Flores y la Basílica, en Flores\n🍜 Barrio Coreano, sob",
-      "comments_count": 0,
-      "like_count": 1,
-      "media_type": "VIDEO",
-      "permalink": "https://www.instagram.com/reel/DgpwKBcBdJV/",
-      "timestamp": "2026-12-07T15:29:30+0000",
-      "insights": {
-        "reach": 101,
-        "views": 113,
-        "saved": 0,
-        "shares": 0,
-        "total_interactions": 1
       }
     }
   ]
