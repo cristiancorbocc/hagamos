@@ -15,5 +15,15 @@
     "url": "https://www.facebook.com/reel/1167237682426578",
     "format": "reel",
     "at": "2026-12-10T21:30:31.080Z"
+  },
+  "youtube": {
+    "id": "x2lIBc_u1C4",
+    "url": "https://www.youtube.com/shorts/x2lIBc_u1C4",
+    "privacy": "public",
+    "requested": "public",
+    "locked": false,
+    "at": "2026-12-10T21:30:35.676Z",
+    "titulo": "3 bares notables de Buenos Aires con historia #Shorts",
+    "huella": "chehagamos-2026-12-10-7"
   }
 }
