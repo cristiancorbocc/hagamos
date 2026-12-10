@@ -106,8 +106,13 @@ reels normales. Si Instagram la rechaza (permiso o seguidores), sale como reel n
 `IG_PRUEBA=off` la apaga.
 
 Antes de probar pensábamos que no convenía: con 8 seguidores, casi todo el alcance ya viene de gente que no nos sigue, así que el reel de
-prueba no suma nada y además no queda en el perfil. Según una sola fuente sin confirmar, hacen falta 200 seguidores en
-una cuenta profesional para tenerlos.
+prueba no suma nada y además no queda en el perfil.
+
+**Requisito de Instagram** (Centro de ayuda, help.instagram.com/1013292530224018, visto el 09/12/2026): cuenta pública,
+que pueda aparecer en recomendaciones y, si es profesional, con **200 seguidores** (personal: 1.000). La API lo
+admite desde el 03/12/2025 con los mismos permisos que ya usamos para publicar: no hay permiso nuevo que pedirle a Meta.
+El 09/12, con 11 seguidores, Instagram rechazó las dos primeras pruebas (20:30 y 22:00). El robot solo guardó el texto
+genérico de Meta ("Application does not have permission for this action"), no el detalle.
 
 **Cuándo sí** (a partir de unos 1.000 seguidores):
 - Formatos nuevos del 10 % de exploración, para no ensuciar el perfil si fallan.

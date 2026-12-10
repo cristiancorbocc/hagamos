@@ -44,9 +44,9 @@ Horas de Buenos Aires (UTC−3).
 - **09/12 — Check local más liviano** (`src/social/registro.test.ts` y `guardar.test.ts`): las pruebas con git de verdad copian una semilla armada una vez por archivo y tardan la mitad (registro, con la suite entera: la más lenta, de 27 a 14 s; guardar: de 471 a 269 procesos de git y la más lenta, de 13 a 6 s); la espera de 120 s queda explícita en los dos.
 - **09/12 noche — Redes sin rojos falsos** (dueño): el guardado reintenta y resuelve los choques solo (`guardar.mjs`;
   publicado nunca se pierde). El tope del canal de YouTube sale en amarillo; rojo solo para la pieza que se queda sin
-  YouTube (venció su ventana; las de la noche, en la primera corrida del día siguiente). Si Instagram rechaza el reel de
-  prueba por permiso (20:30 y 22:00), sale como reel normal y las pruebas quedan en pausa hasta el 16/12 (👤 en
-  pendientes). Turno de las 22:00: 3 corridas en verde y las 8 piezas del día en todas sus redes.
+  YouTube (venció su ventana; las de la noche, en la primera corrida del día siguiente). Instagram rechazó los reels de
+  prueba (20:30 y 22:00) porque pide 200 seguidores y tenemos 11. Ahora salen como reel normal y se reintenta a los
+  7 días. No hay permiso que pedir (`docs/PLAN_VISTAS_REDES.md`). Turno de las 22:00: 3 corridas en verde y las 8 piezas del día en todas sus redes.
 - **09/12 — Fotos sin personas reconocibles** (CON-01; `DECISIONS.md`): bancos y 35 lugares. A la noche, afuera las 4
   de Unsplash, bandas tocando en las galerías de La Trastienda y El Viejo Almacén, el Moderno repetido y 20 de bancos
   (carteles, marcas, público de frente, archivo); lo frenan `referencia.test.ts` y `fotosUnicas.test.ts`. Ortografía: ya no
@@ -142,6 +142,6 @@ Horas de Buenos Aires (UTC−3).
    ya limpia; comparar las sesiones desde Argentina contra la semana anterior.
 2. SEO: el 1/1 tiene 8 planes, justo el mínimo (el 24/12, 9): el curador suma más para esos días. Medir Google por fecha el 26/12, 02/01 y 07/01. Faltan los findes de enero.
 3. Lunes 14/12: primera corrida de `evolve-formats.mjs` en solo informe (hoy 3 de 26 piezas tienen datos reales: leer
-   lo que propone) y primera lectura de `content/social/reels-prueba.md` (5 reels de cada lado; las pruebas están en pausa hasta el 16/12 porque la API las rechaza por permiso de la App: el 14/12 no va a alcanzar). LOOP-01 de fondo,
+   lo que propone) y primera lectura de `content/social/reels-prueba.md` (5 reels de cada lado; no avanza hasta los 200 seguidores que Instagram pide para reels de prueba: hoy 11). LOOP-01 de fondo,
    pendiente: pruebas acumulativas, vistas como percentil por red y los scores 3 y 2 de los fijos como "sin dato".
 4. Seguir sumando 10–15 lugares por día hasta la meta 10x (750).
