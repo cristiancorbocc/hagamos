@@ -16,7 +16,7 @@ La arma el agente `analista-seo-geo` (lunes y jueves) y la ejecuta la rutina dia
 | 2 | Que la curaduría sume fichas "gratis" en barrios sur y oeste | `/agenda/gratis` (pos. 21) | Pocas impresiones, aparece | Alta | Mejorar | Pendiente (curador) |
 | 3 | Guía de Navidad y Año Nuevo a primera página | "qué hacer en Navidad y Año Nuevo" | Pos. 15,2, la más cercana | Media | Mejorar | En curso (09/12): ya enlaza a las páginas de Navidad y Año Nuevo |
 | 4 | Guía del finde largo: pasada la fecha, apuntar al próximo finde | guía del 8 de diciembre | 127 impr., CTR 1,6 % | Media | Mejorar | Hecho (09/12, desde ayer) |
-| 5 | Versión en inglés de Navidad/Año Nuevo con `alternate` | "Christmas in Buenos Aires" | Turistas | Media | Crear | Pendiente |
+| 5 | Versión en inglés de Navidad/Año Nuevo con `alternate` | "Christmas in Buenos Aires" | Turistas | Alta (orquestador, 10/12: palanca del día, meta en `content/orquestador/mejoras.md`) | Crear | Pendiente: hacerla antes del 17/12 |
 | 6 | Títulos de Café Plaza y Acuario Bar (nearTop, pos. 6 a 10 y 7) | "café plaza caballito", "acuario bar fotos" | 18 y 2 impr., 1 clic | Baja | Mejorar | Hecho (09/12), medir desde el 23/12 |
 | 7 | Probar otra variante de título en la guía de pareja (pos. 66,7) | "planes en pareja" | Cambió el 06/12; esperar 14 días (20/12) | Baja | Mejorar | En medición |
 | 8 | 347 textos cortados con "…" (descripciones de agenda curada) | `/agenda/ct-*` | Backlog técnico | Baja | Técnico | Pendiente, por tandas |

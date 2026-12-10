@@ -1,4 +1,4 @@
-# Parte del orquestador · 2026-12-09 23:37 (Buenos Aires)
+# Parte del orquestador · 2026-12-10 11:42 (Buenos Aires)
 
 > Lo escribe `node scripts/orquestador.mjs`. Lo lee el orquestador (`.claude/agents/orquestador.md`), que despacha a
 > cada responsable, verifica y le deja al dueño solo lo que necesita una charla o una decisión.
@@ -7,7 +7,7 @@
 
 ## Redes (relojito)
 
-- 🟢 Turnos de hoy ya vencidos: 8, todos salieron en las 5 redes.
+- 🟢 Turnos de hoy ya vencidos: 1, todos salieron en las 5 redes.
 - 🟢 Cola de las próximas 24 h: todos los turnos tienen pieza y validan.
 
 ## Robots y agentes
@@ -31,9 +31,9 @@
 
 ## Sitio en producción
 
-- 🟢 www.chehagamos.com responde (6 páginas clave, la más lenta 577 ms)
-- 🟢 Recorrido del robot guardián: 893 páginas sin problemas
-- 🟡 Cobertura de la agenda: 277 planes vigentes · por debajo del mínimo: total 277/300, Fiesta 12/15, Feria 0/10, Gastronomía 9/10, stand-up 4/10 · fuentes abiertas sin leer: Palacio Libertad (desde 2026-12-08, 1 d), Complejo Teatral de Buenos Aires (desde 2026-12-08, 1 d); ver el resumen de agenda-diaria.yml
+- 🟢 www.chehagamos.com responde (6 páginas clave, la más lenta 357 ms)
+- 🟢 Recorrido del robot guardián: 1003 páginas sin problemas
+- 🟡 Cobertura de la agenda: 343 planes vigentes · por debajo del mínimo: Fiesta 12/15, Feria 1/10, stand-up 4/10 · la última corrida del curador no barrió las boleterías (Fever, Ticketek, AllAccess…) · fuentes abiertas sin leer: Palacio Libertad (desde 2026-12-08, 2 d), Complejo Teatral de Buenos Aires (desde 2026-12-08, 2 d); ver el resumen de agenda-diaria.yml
 
 ## Números (medición)
 
@@ -41,18 +41,18 @@
 
 | Indicador | Valor |
 |---|---|
-| Sesiones (7 días) | 215 (▲ 1094 %) |
-| Sesiones con interacción (7 días) | 199 |
-| Tasa de interacción (1 − rebote) | 93 % |
-| Permanencia promedio | 210 s (=) |
-| Meta del mes | 226 de 10000 (2.3 %) · ritmo 7 d 31/día · hace falta 425/día |
-| ↳ Google | 121 sesiones · 62 s · rebote 6 % |
-| ↳ Redes sociales | 5 sesiones · 6 s · rebote 20 % |
-| ↳ Directo | 90 sesiones (▲ 1186 %) · 33 s · rebote 10 % |
-| ↳ Otros sitios | 3 sesiones · 0 s · rebote 100 % |
+| Sesiones (7 días) | 231 (▲ 437 %) |
+| Sesiones con interacción (7 días) | 206 |
+| Tasa de interacción (1 − rebote) | 89 % |
+| Permanencia promedio | 200 s (▲ 85 %) |
+| Meta del mes | 252 de 10000 (2.5 %) · ritmo 7 d 33/día · hace falta 444/día |
+| ↳ Google | 135 sesiones · 60 s · rebote 8 % |
+| ↳ Redes sociales | 6 sesiones · 5 s · rebote 17 % |
+| ↳ Directo | 89 sesiones (▲ 368 %) · 32 s · rebote 13 % |
+| ↳ Otros sitios | 4 sesiones · 0 s · rebote 100 % |
 
-- 🟡 Meta del mes fuera de ritmo: proyección 939 contra 10000.
+- 🟡 Meta del mes fuera de ritmo: proyección 978 contra 10000.
 
 ## 👤 Para charlar con el dueño
 
-- 👤 Para el dueño: el robot de las 6:00 sigue sin dejar `visual.json`; conviene revisar ese workflow. _(content/ux/bitacora.md)_
+- Sumadas: Ranchos y su laguna (129 km, 103 min por OSRM; Nominatim -35.51601, -58.3188; banda `dia`+`finde`) y Magdalena y la costa (104 km, 85 min por OSRM; Nominatim -35.08064, -57.51775; banda `dia`+`finde`). Fuentes abiertas hoy: dos notas de Canal 26 (2026/03 y 2026/08) para Ranchos; Infobae (02/10/2026, Parque Costero del Sur) para Magdalena; turismomagdalena.gob.ar abre, pero su dominio no pasa la ortografía (.cspell/palabras.txt está fuera de mi carpeta) y no lo usé: 👤 Para el dueño: sumar 'turismomagdalena' a .cspell/palabras.txt para citar al municipio y ampliar la ficha (casco histórico, estancias, Circuito del Lago). magdalena.gob.ar/turismo dio 503 y brandsen.gob.ar/turismo 404. _(content/escapadas/bitacora.md)_

@@ -3,6 +3,37 @@
 Lo más nuevo arriba. Cada entrada: estado general, qué se despachó a quién, qué se verificó (con el número), la
 mejora del día y lo que queda a verificar. Rol: `.claude/agents/orquestador.md`.
 
+## Orquestador (10/12/2026 11:30) · corrida completa (jueves: medición)
+
+**Estado: 🟡** (rojos: Pinterest, que depende del dueño y ya está en `pendientes-dueno.md`, y la alarma #7).
+
+- **Verificado de ayer:** Escapadas 🟢 (sumó Ranchos y Magdalena); el turno vencido de hoy salió en las 5 redes **con
+  Threads** (`publicado/2026-12-10-3`); cola de 24 h completa y validada (parte 🟢). Robot guardián: 1003 páginas sin
+  problemas; el sitio responde (la más lenta 684 ms).
+- **Alarma #7 "Robot caído: Agenda diaria"** (5 corridas en rojo): revisada la corrida 48507556115. Importó, pasó
+  pruebas y build, **publicó**, pidió la subida e IndexNow; lo único rojo es "Resumen de fuentes" por el 403 de
+  Palacio Libertad y Complejo Teatral (ya conocido; mails enviados el 09/12). La agenda está al día; no se aflojó el
+  control. Mañana el parte lo pasa a 🔴 (3 días sin leer esas fuentes): si siguen sin responder, lo cubre el curador.
+- **CI de las 09:41 en rojo por ortografía:** ya resuelto por las corridas de las 10:09 y 11:02 (verde).
+- **Cobertura de la agenda 🟡** (Feria 1/10, stand-up 4/10, Fiesta 12/15, boleterías sin barrer) → despachado
+  `curador-agenda` (ferias navideñas, boleterías, las dos salas por firecrawl). Resultado en la entrada siguiente.
+- **👤 de Escapadas resuelto sin el dueño:** `turismomagdalena` sumada a `.cspell/palabras.txt`; el curador ya puede
+  citar al municipio.
+- **Control del jueves (medición):** GA4 limpio y `latest.json` trae `traffic` ✅. Eventos clave en 28 días:
+  `select_content` 22, `ticket_click` 7, `compartir_whatsapp` 3, `blog_cta` 1, **`directions_click` 0** (el código lo
+  manda con el mismo mecanismo que `ticket_click`, que sí llega y tiene test: con 230 sesiones es poco uso, no falla;
+  se vuelve a mirar el 17/12). Redes → sitio: 4 sesiones en 28 días (Facebook 3, Threads 1), todas con red
+  identificada; la mejora del 08/12 (UTM por pieza) se mide el 15/12. Bing 0 e IAs 0 sesiones.
+- `npm run check` 🟢 al primer intento.
+
+**Mejora del día:** versión en inglés de Navidad, 31/12 y Año Nuevo (turistas en temporada alta). Tarea 5 de
+`content/seo/prioridades.md` subida a Alta; meta en `mejoras.md` (revisión 17/12).
+
+**A verificar (23:30 y mañana):** cobertura tras el curador; alarma #7 (se cierra sola si las salas vuelven);
+`directions_click` el 17/12; Pinterest tras la reconexión si el robot la pide.
+
+👤 Nada nuevo para el dueño hoy (sigue lo de `pendientes-dueno.md`: Cloudflare, YouTube antes del 16/12, Pinterest).
+
 ## Orquestador (09/12/2026 23:30) · cierre
 
 **Estado: 🟡** (rojo solo Pinterest, depende del dueño; ya está en `pendientes-dueno.md`).
