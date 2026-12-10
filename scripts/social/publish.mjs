@@ -177,7 +177,18 @@ async function igFinish(containerId) {
   return id;
 }
 
-/** Historias: las placas en vertical (historia/NN.jpg) o, si el día es reel, el mismo video. Una por una, en orden. */
+/**
+ * Historias de una pieza: UNA sola. Dueño, 09/12/2026: «Sólo tiene que subir a las historias la primer foto del
+ * carrusel, no todas». En carrusel va la primera placa vertical (historia/01.jpg); en reel, el mismo video. Las piezas
+ * que ya estaban armadas con 2 a 4 placas verticales también suben una sola.
+ */
+export function historiasDeLaPieza({ reel, videoUrl, archivos = [], base }) {
+  if (reel) return [videoUrl];
+  const primera = archivos.filter((f) => f.endsWith('.jpg')).sort()[0];
+  return primera ? [`${base}/${primera}`] : [];
+}
+
+/** Sube las historias que le pasan, en orden (hoy, una por pieza: ver historiasDeLaPieza). */
 async function igStories(urls, isVideo) {
   const ids = [];
   for (const url of urls) {
@@ -1107,12 +1118,12 @@ export async function main() {
       }
     }
     // Historias: al final de la pieza, después de todas las redes (un video tarda hasta 6 min en procesarse y antes
-    // demoraba a TikTok, Facebook y YouTube), con el mismo material del feed (placas verticales o el video del reel).
+    // demoraba a TikTok, Facebook y YouTube): una sola, la primera placa vertical o el video del reel.
     // El reel de prueba no va a historias: lo verían los seguidores y se ensucia la comparación.
     if (post.instagram && published.instagram?.id && !published.instagram.prueba && !published.stories && igReady()) {
       const reel = post.instagram.format === 'reel';
       const dir = `public/redes/p/${stem}/historia`;
-      const urls = reel ? [videoUrl] : existsSync(dir) ? readdirSync(dir).filter((f) => f.endsWith('.jpg')).sort().map((f) => `${SITE}/redes/p/${stem}/historia/${f}`) : [];
+      const urls = historiasDeLaPieza({ reel, videoUrl, archivos: existsSync(dir) ? readdirSync(dir) : [], base: `${SITE}/redes/p/${stem}/historia` });
       if (!urls.length) report.push(`Instagram: ${stem} sin historias (no hay placas verticales)`);
       else if (DRY) log(`[prueba] subiría ${urls.length} historia(s) a Instagram`);
       else {

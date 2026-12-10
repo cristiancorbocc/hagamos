@@ -307,12 +307,12 @@ export async function renderSlides(date, slides, outRoot = 'public/redes/p', { s
 /** Placa dentro de la historia (1080×1920): 1000×1250, entre y=300 y y=1550. */
 export const STORY = { w: 1000, h: 1250, x: 40, y: 300 };
 
-/** Qué placas van a historias: el gancho, hasta 2 planes y el cierre (máximo 4). */
+/**
+ * Qué placa va a historias: solo la primera del carrusel. Dueño, 09/12/2026: «Sólo tiene que subir a las historias
+ * la primer foto del carrusel, no todas» (de 2 a 4 historias por pieza llenaban de historias a los seguidores).
+ */
 export function storyPicks(slides) {
-  const idx = slides.map((s, i) => [s.kind, i]);
-  const items = idx.filter(([k]) => k === 'item').slice(0, 2).map(([, i]) => i);
-  const ends = idx.filter(([k]) => k !== 'item').map(([, i]) => i);
-  return [...new Set([ends[0], ...items, ends.at(-1)])].filter((i) => i !== undefined).sort((a, b) => a - b).slice(0, 4);
+  return slides.length ? [0] : [];
 }
 
 /**

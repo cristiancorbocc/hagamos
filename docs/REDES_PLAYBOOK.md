@@ -49,7 +49,7 @@ Decidido el 02/12/2026 con datos de Buffer (2 M de publicaciones en Instagram y 
   texto y créditos. Aviso comercial: pieza con pago o canje → `"patrocinado": true` (colaboración pagada); pieza que
   promociona a Che, hagamos en sí → `"tiktok": { "promocional": true }`; lo editorial, sin aviso. La etiqueta de IA
   va sola cuando el video tiene voz sintética.
-- **Historias de Instagram:** salen solas después de cada publicación del feed, con el mismo material. En los días de carrusel van 2 a 4 historias: el gancho, hasta 2 planes y el cierre, en vertical. En los días de reel va el mismo video. Por API no llevan stickers, link, encuestas ni música.
+- **Historias de Instagram:** salen solas después de cada publicación del feed, **una sola por pieza** (dueño, 09/12/2026: «Sólo tiene que subir a las historias la primer foto del carrusel, no todas»; de 2 a 4 por pieza era spam para los seguidores). En los días de carrusel va la primera placa, en vertical; en los de reel, el mismo video. Por API no llevan stickers, link, encuestas ni música.
 - **Un video para todo:** en los días de video, el mismo archivo sale como reel, como historia y en TikTok.
   - En TikTok llega a la bandeja **sin texto**, porque TikTok no deja precargarlo. **El video tiene que entenderse solo**, sin texto en la publicación y sin sonido; el dueño lo publica tal cual. Reglas:
     - La placa 1 es el gancho y lleva la frase que la gente busca ("qué hacer en Buenos Aires", "planes gratis en CABA"). TikTok lee el texto en pantalla para su buscador.

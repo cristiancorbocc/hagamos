@@ -260,12 +260,22 @@ describe('nivel profesional (desde el 04/12)', () => {
 });
 
 describe('historias y textos de TikTok', () => {
-  it('elige para historias el gancho, hasta 2 planes y el cierre', async () => {
+  it('a historias va solo la primera placa del carrusel (dueño, 09/12/2026)', async () => {
     // @ts-expect-error módulo JS de scripts sin tipos
     const { storyPicks } = await import('../../scripts/social/render.mjs');
     const s = (kind: string) => ({ kind });
-    expect(storyPicks([s('cover'), s('item'), s('item'), s('item'), s('item'), s('closing')])).toEqual([0, 1, 2, 5]);
-    expect(storyPicks([s('cover'), s('closing')])).toEqual([0, 1]);
+    expect(storyPicks([s('cover'), s('item'), s('item'), s('item'), s('item'), s('closing')])).toEqual([0]);
+    expect(storyPicks([s('cover'), s('closing')])).toEqual([0]);
+    expect(storyPicks([])).toEqual([]);
+  });
+  it('al publicar sube una sola historia, aunque la pieza ya venga armada con varias', async () => {
+    // @ts-expect-error módulo JS de scripts sin tipos
+    const { historiasDeLaPieza } = await import('../../scripts/social/publish.mjs');
+    const base = 'https://www.chehagamos.com/redes/p/2026-12-10-1/historia';
+    const video = 'https://www.chehagamos.com/redes/v/2026-12-10-1.mp4';
+    expect(historiasDeLaPieza({ reel: false, videoUrl: video, archivos: ['03.jpg', '01.jpg', 'nota.txt', '04.jpg', '02.jpg'], base })).toEqual([`${base}/01.jpg`]);
+    expect(historiasDeLaPieza({ reel: true, videoUrl: video, archivos: ['01.jpg', '02.jpg'], base })).toEqual([video]);
+    expect(historiasDeLaPieza({ reel: false, videoUrl: video, archivos: [], base })).toEqual([]);
   });
   it('la página de textos no se indexa y escapa el texto', async () => {
     // @ts-expect-error módulo JS de scripts sin tipos
