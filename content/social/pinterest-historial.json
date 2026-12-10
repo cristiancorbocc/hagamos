@@ -22,5 +22,17 @@
     "url": "https://www.pinterest.com/pin/222787512813649059/",
     "sandbox": true,
     "at": "2026-12-10T20:30:02.926Z"
+  },
+  {
+    "clave": "/lugares/jardin-botanico#a",
+    "path": "/lugares/jardin-botanico",
+    "tipo": "lugar",
+    "origen": null,
+    "temporada": null,
+    "tablero": "paseos",
+    "id": "222787512813652728",
+    "url": "https://www.pinterest.com/pin/222787512813652728/",
+    "sandbox": true,
+    "at": "2026-12-10T23:31:43.415Z"
   }
 ]

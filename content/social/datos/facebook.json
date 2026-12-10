@@ -1,10 +1,19 @@
 {
-  "fetchedAt": "2026-12-10T22:03:34.860Z",
+  "fetchedAt": "2026-12-10T23:31:12.988Z",
   "account": {
     "followers": 1,
     "likes": 1
   },
   "posts": [
+    {
+      "id": "1483709388158492_122108350017566504",
+      "createdAt": "2026-12-10T23:30:24+0000",
+      "url": "https://www.facebook.com/reel/2517558022068137/",
+      "text": "El Viejo Almacén, en Independencia 303 (San Telmo):\nel edificio funcionaba como almacén en 1769 y en 1969 Edmundo Rivero lo convirtió en templo del tango. Es ce",
+      "reactions": 0,
+      "comments": 0,
+      "shares": 0
+    },
     {
       "id": "1483709388158492_122108322165566504",
       "createdAt": "2026-12-10T21:30:55+0000",
@@ -172,15 +181,6 @@
       "createdAt": "2026-12-08T13:30:13+0000",
       "url": "https://www.facebook.com/reel/1473215721037069/",
       "text": "Cortá la rutina: 4 parques grandes para este feriado. Parque Chacabuco, Parque de los Patricios, Parque de la Ciudad y Parque de los Niños. Confirmá en la fuent",
-      "reactions": 0,
-      "comments": 0,
-      "shares": 0
-    },
-    {
-      "id": "1483709388158492_122106394485566504",
-      "createdAt": "2026-12-08T11:06:19+0000",
-      "url": "https://www.facebook.com/reel/2359611081527664/",
-      "text": "Último día del finde XL: si hoy te quedás en casa, perdiste. 3 salidas de día: el casco histórico de San Isidro, el Parque Avellaneda y la República de los Niño",
       "reactions": 0,
       "comments": 0,
       "shares": 0
