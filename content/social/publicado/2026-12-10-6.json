@@ -15,5 +15,15 @@
     "url": "https://www.facebook.com/reel/2187895195420616",
     "format": "reel",
     "at": "2026-12-10T18:30:03.301Z"
+  },
+  "youtube": {
+    "id": "kB5OJ58v1Qk",
+    "url": "https://www.youtube.com/shorts/kB5OJ58v1Qk",
+    "privacy": "public",
+    "requested": "public",
+    "locked": false,
+    "at": "2026-12-10T18:30:07.020Z",
+    "titulo": "3 lugares con historia en Buenos Aires #Shorts",
+    "huella": "chehagamos-2026-12-10-6"
   }
 }
