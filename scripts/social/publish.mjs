@@ -34,6 +34,7 @@ import * as X from './x.mjs';
 import { TRIAL_PARAMS, esPrueba, idsDePrueba, rechazoDePrueba } from './reels-prueba.mjs';
 import { cuerpoDePrueba, empresaToken, modoTikTok, publicarEmpresa } from './tiktok-empresa.mjs';
 import { guardarEnMain, salio } from './registro.mjs';
+import { linkMedido, medirLinks, tieneLinkA } from './link-medido.mjs';
 
 const SITE = 'https://www.chehagamos.com';
 /** Base de la API de Instagram según el tipo de token (EAA… = Facebook Graph; IGAA… = Instagram Graph). */
@@ -345,14 +346,11 @@ async function ttSync(token) {
 const FB = 'https://graph.facebook.com/v23.0';
 const fbReady = () => Boolean(env.FB_PAGE_ID && env.FB_TOKEN);
 
-/** Link con UTM para medir en GA4 lo que llega desde Facebook. */
-export const facebookLink = (link) => {
-  const u = new URL(link);
-  u.searchParams.set('utm_source', 'facebook');
-  u.searchParams.set('utm_medium', 'social');
-  u.searchParams.set('utm_campaign', 'pagina');
-  return u.toString();
-};
+/**
+ * Link medido de Facebook, limpio a la vista: https://www.chehagamos.com/fb/<ruta>. El sitio lo lleva con 302 a la ruta
+ * con utm_source=facebook, utm_medium=social y utm_campaign=pagina (link-medido.mjs y functions/_middleware.ts).
+ */
+export const facebookLink = (link) => linkMedido(link, 'facebook');
 
 /** Texto del post de Facebook: el de Instagram sin "link en la bio" (acá el link se clica) más el link medido. */
 export function fbText(post) {
@@ -360,7 +358,10 @@ export function fbText(post) {
   // Y el gancho (primera oración) va en su propio renglón para que se lea antes del "Ver más".
   const base = ganchoAparte(recortarHashtags((post.facebook?.text ?? post.instagram?.caption ?? post.tiktok?.caption ?? '').replace(/\s*\(link en la bio\)/gi, ''), SPECS.facebook.hashtags[1]), SPECS.facebook.visible);
   const music = postCredits(post, post.instagram?.format === 'reel');
-  return [base, post.link ? `Todo el plan: ${facebookLink(post.link)}` : '', music ?? ''].filter(Boolean).join('\n\n');
+  // Dueño, 09/12/2026 («quedan horribles las utms»): todo link al sitio se lee corto y medido, y el del plan va una sola
+  // vez. El texto de la cola ya suele traerlo: hasta hoy salía dos veces, uno sin medir y otro con la UTM a la vista.
+  const plan = post.link && !tieneLinkA(base, post.link) ? `Todo el plan: ${facebookLink(post.link)}` : '';
+  return [medirLinks(base, 'facebook'), plan, music ?? ''].filter(Boolean).join('\n\n');
 }
 
 /** ¿Va a Facebook? Todo lo que va a Instagram, salvo "facebook": { "skip": true }. */

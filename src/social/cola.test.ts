@@ -354,9 +354,24 @@ describe('Facebook', () => {
     expect(goesToFacebook({ ...p, instagram: undefined })).toBe(false);
     const t = fbText(p);
     expect(t).toContain(facebookLink(p.link));
-    expect(t).toContain('utm_source=facebook');
     expect(t).not.toContain('link en la bio');
     expect(t).toMatch(/Música:/);
+  });
+
+  // Dueño, 09/12/2026: «quedan horribles las utms». El link se lee corto (/fb/<ruta>) y el sitio le pone la UTM.
+  it('el link se lee limpio: www.chehagamos.com/fb/<ruta>, sin UTM a la vista', () => {
+    expect(facebookLink('https://www.chehagamos.com/lugares/el-globo')).toBe('https://www.chehagamos.com/fb/lugares/el-globo');
+    const t = fbText({ link: 'https://www.chehagamos.com/lugares/el-globo', instagram: { format: 'carousel', caption: 'Un café con historia (link en la bio)' } });
+    expect(t).toBe('Un café con historia\n\nTodo el plan: https://www.chehagamos.com/fb/lugares/el-globo');
+    expect(t).not.toContain('utm_');
+  });
+
+  it('si el texto de la cola ya trae el link del plan, va una sola vez (corto); si trae otra página, se suma el del plan', () => {
+    const link = 'https://www.chehagamos.com/lugares/los-galgos';
+    const mismo = fbText({ link, instagram: { format: 'carousel', caption: 'x' }, facebook: { text: `¿Los Galgos o Bar de Cao? Más: ${link}` } });
+    expect(mismo).toBe('¿Los Galgos o Bar de Cao? Más: https://www.chehagamos.com/fb/lugares/los-galgos');
+    const otra = fbText({ link, instagram: { format: 'carousel', caption: 'x' }, facebook: { text: 'Bares notables: https://www.chehagamos.com/lugares/tipo/bares-notables.' } });
+    expect(otra).toBe('Bares notables: https://www.chehagamos.com/fb/lugares/tipo/bares-notables.\n\nTodo el plan: https://www.chehagamos.com/fb/lugares/los-galgos');
   });
 });
 

@@ -1,5 +1,26 @@
 # DECISIONS — MVP local HAGAMOS (2026-11-10)
 
+## Redes: links de los posts de Facebook y Threads sin UTM a la vista (09/12/2026, dueño)
+
+El dueño, sobre las bios: «Quedan horribles las utms en el link de las bios, ¿no hay otra forma?». Vale también para
+los posts.
+- **Elegido:** link corto por red con redirección (`/fb/<ruta>` y `/th/<ruta>` → 302 a `/<ruta>` con la UTM de siempre;
+  `linkDePost` en `functions/_middleware.ts`). Usa los mismos prefijos que las bios: `/fb` solo es la bio, y
+  `/fb/<ruta>` es un post. Threads además deja el link solo en la tarjeta (`link_attachment`).
+- **Descartado, medir por referrer sin UTM:** en GA4 (25/11 al 09/12), 3 de las 4 visitas de Threads llegaron con
+  referrer de `facebook.com`, así que Threads se habría mezclado con Facebook. Facebook también perdía el detalle
+  post / otra cosa.
+- **Hallazgo:** el texto de Facebook de la cola ya traía el link limpio y el robot sumaba "Todo el plan:" con la UTM:
+  dos links por post y solo uno medido (75 visitas de `facebook.com` sin campaña contra 65 con UTM). Ahora el link va
+  una sola vez, corto y medido.
+- **Seguridad** (skill `appsec-hardening-guardian`): red y UTM salen de una lista cerrada. La ruta acepta solo tramos
+  `[a-z0-9-]` (sin `//`, `%`, puntos ni `\`) y el destino es el mismo origen. Si una ruta no entra, el robot imprime el
+  link largo con UTM.
+- **Tests:**
+  - `src/social/link-medido.test.ts`: cada link de la cola, de punta a punta.
+  - `src/seo/redirect.test.ts`.
+  - `threads.test.ts` y `cola.test.ts`.
+
 ## Redes: bios con emojis y links cortos (09/12/2026, dueño)
 
 - Dueño: «Quedan horribles las utms en el link de las bios, ¿no hay otra forma? También sumale emojis a las bio».

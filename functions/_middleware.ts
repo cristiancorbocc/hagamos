@@ -68,6 +68,39 @@ export function copiaVisible(href: string, redirecciones: unknown): string | nul
   return url.toString();
 }
 
+// Links de los posts de Facebook y Threads (dueño, 09/12/2026: «quedan horribles las utms»): el post muestra
+// www.chehagamos.com/fb/<ruta> (o /th/<ruta>) y la visita igual llega a GA4 con su red, porque el sitio la lleva con
+// 302 a /<ruta> con la UTM de esa red: las mismas UTM que tenían los links largos, así los informes siguen comparando.
+// Los arma scripts/social/link-medido.mjs; src/social/link-medido.test.ts controla que los dos lados coincidan.
+// Seguridad (skill appsec-hardening-guardian): la red sale de esta lista cerrada y la UTM también, nunca de la URL. La
+// ruta tiene que ser interna: tramos de minúsculas, números y guiones separados por una sola barra (nada de //, %,
+// puntos ni \), y el destino se arma sobre el origen del pedido (sin redirección abierta).
+
+/** UTM de los links de los posts, por prefijo (las mismas de facebookLink y threadsLink en scripts/social). */
+export const UTM_POSTS: Readonly<Record<string, Readonly<Record<string, string>>>> = {
+  fb: { utm_source: 'facebook', utm_medium: 'social', utm_campaign: 'pagina' },
+  th: { utm_source: 'threads', utm_medium: 'social', utm_campaign: 'perfil' },
+};
+/** /fb/<ruta> o /th/<ruta>: de 1 a 6 tramos de [a-z0-9-] que empiezan con letra o número, con o sin barra final. */
+const RUTA_POST = /^\/(fb|th)((?:\/[a-z0-9][a-z0-9-]{0,119}){1,6})\/?$/;
+
+/**
+ * Adónde va el link de un post: /<ruta> en el mismo sitio (o vista previa), con los parámetros que traiga (filtros,
+ * fbclid) y la UTM de la red en lugar de cualquier otra. null si la ruta no es un link de post.
+ */
+export function linkDePost(href: string): string | null {
+  const url = new URL(href);
+  const [, red, ruta] = RUTA_POST.exec(url.pathname) ?? [];
+  const utm = red !== undefined && Object.hasOwn(UTM_POSTS, red) ? UTM_POSTS[red] : undefined;
+  if (!utm || !ruta) return null;
+  const destino = new URL(ruta, url.origin);
+  if (destino.origin !== url.origin) return null;
+  destino.search = url.search;
+  for (const clave of [...destino.searchParams.keys()]) if (clave.startsWith('utm_')) destino.searchParams.delete(clave);
+  for (const [clave, valor] of Object.entries(utm)) destino.searchParams.set(clave, valor);
+  return destino.toString();
+}
+
 /** Lo que Cloudflare le pasa al middleware (solo lo que se usa). ASSETS: los archivos publicados del sitio. */
 export interface ContextoPages {
   request: Request;
@@ -91,8 +124,10 @@ export const onRequest = async (context: ContextoPages): Promise<Response> => {
   const target = canonicalRedirect(context.request.url);
   if (target) return Response.redirect(target, 301);
   const { method, url } = context.request;
-  const bio = method === 'GET' || method === 'HEAD' ? linkDeBio(url) : null;
-  if (bio) return new Response(null, { status: 302, headers: { Location: bio, 'Cache-Control': 'no-store' } });
+  // Links cortos de las bios (/ig, /fb…) y de los posts (/fb/<ruta>, /th/<ruta>): 302 sin caché, así un cambio de UTM
+  // no queda guardado en el navegador.
+  const corto = method === 'GET' || method === 'HEAD' ? (linkDeBio(url) ?? linkDePost(url)) : null;
+  if (corto) return new Response(null, { status: 302, headers: { Location: corto, 'Cache-Control': 'no-store' } });
   const res = await context.next();
   if (res.status !== 404 || (method !== 'GET' && method !== 'HEAD') || !RUTA_FICHA.test(new URL(url).pathname)) return res;
   const destino = copiaVisible(url, await leerRedirecciones(context));

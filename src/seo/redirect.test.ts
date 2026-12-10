@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { AGENDA_REDIRECCIONES_PATH, canonicalRedirect, copiaVisible, LINKS_BIO, linkDeBio, onRequest, type ContextoPages } from '../../functions/_middleware';
+import { AGENDA_REDIRECCIONES_PATH, canonicalRedirect, copiaVisible, LINKS_BIO, linkDeBio, linkDePost, onRequest, UTM_POSTS, type ContextoPages } from '../../functions/_middleware';
 import { SITE_URL } from '../config/site';
 
 // Links cortos de las bios (dueño, 09/12/2026: «quedan horribles las utms en el link de las bios»).
@@ -162,5 +162,98 @@ describe('copia oculta de un plan repetido: 301 a la que se ve', () => {
       expect(res.headers.get('Location')).toBe(`${SITIO}/agenda/tba-frida`);
       expect(leidas).toEqual([]);
     });
+  });
+});
+
+// Links de los posts de Facebook y Threads (dueño, 09/12/2026: «quedan horribles las utms»): el post muestra
+// www.chehagamos.com/fb/<ruta> o /th/<ruta> y el sitio la lleva con 302 a la ruta con la UTM de la red.
+describe('links de los posts: /fb/<ruta> y /th/<ruta> van con 302 a la ruta con la UTM de la red', () => {
+  const SITIO = 'https://www.chehagamos.com';
+  const FB = 'utm_source=facebook&utm_medium=social&utm_campaign=pagina';
+  const TH = 'utm_source=threads&utm_medium=social&utm_campaign=perfil';
+
+  it('cada red lleva a la misma ruta con las UTM de siempre (las de los links largos), con o sin barra final', () => {
+    expect(linkDePost(`${SITIO}/fb/agenda/cur-tango-gala-tango`)).toBe(`${SITIO}/agenda/cur-tango-gala-tango?${FB}`);
+    expect(linkDePost(`${SITIO}/th/lugares/el-globo`)).toBe(`${SITIO}/lugares/el-globo?${TH}`);
+    expect(linkDePost(`${SITIO}/fb/lugares/tipo/museos/`)).toBe(`${SITIO}/lugares/tipo/museos?${FB}`);
+    expect(linkDePost(`${SITIO}/th/en/places`)).toBe(`${SITIO}/en/places?${TH}`);
+  });
+
+  it('conserva los filtros y el fbclid, y la UTM de la red reemplaza a cualquier otra', () => {
+    expect(linkDePost(`${SITIO}/fb/arma-tu-salida?cuando=finde&con=amigos`)).toBe(`${SITIO}/arma-tu-salida?cuando=finde&con=amigos&${FB}`);
+    expect(linkDePost(`${SITIO}/fb/agenda/hoy?utm_source=otro&utm_content=x&fbclid=abc`)).toBe(`${SITIO}/agenda/hoy?fbclid=abc&${FB}`);
+    // En una vista previa se queda en la vista previa.
+    expect(linkDePost('https://abc123.hagamos.pages.dev/th/blog/que-hacer-en-san-telmo')).toBe(`https://abc123.hagamos.pages.dev/blog/que-hacer-en-san-telmo?${TH}`);
+  });
+
+  it('solo /fb/ y /th/ seguidos de una ruta interna bien formada; todo lo demás no se toca', () => {
+    for (const ruta of [
+      '/',
+      '/fb',
+      '/fb/',
+      '/th',
+      '/fbx/agenda',
+      '/f/agenda/hoy',
+      '/ig/agenda/hoy',
+      '/FB/agenda/hoy',
+      '/fb/Agenda/hoy',
+      '/fb/-agenda',
+      '/fb/agenda.html',
+      '/fb/agenda/cur%2Dx',
+      '/fb/a/b/c/d/e/f/g',
+      `/fb/${'x'.repeat(121)}`,
+      '/agenda/fb/hoy',
+      '/__proto__/agenda',
+      '/constructor/agenda',
+    ]) {
+      expect(linkDePost(`${SITIO}${ruta}`), ruta).toBeNull();
+    }
+  });
+
+  it('sin redirección abierta: nunca a otro sitio, aunque la URL lo intente', () => {
+    for (const ruta of ['/fb//evil.example', '/fb/%2F%2Fevil.example', '/fb/\\evil.example', '/th/%5Cevil.example', '/fb/%2e%2e/%2e%2e/evil.example', '/fb/@evil.example', '/fb/evil.example:443/x']) {
+      const destino = linkDePost(`${SITIO}${ruta}`);
+      if (destino !== null) expect(new URL(destino).origin, ruta).toBe(SITIO);
+      expect(destino === null || /^https:\/\/www\.chehagamos\.com\/[a-z0-9]/.test(destino), ruta).toBe(true);
+    }
+    expect(linkDePost(`${SITIO}/fb/agenda/hoy?next=//evil.example`)).toBe(`${SITIO}/agenda/hoy?next=%2F%2Fevil.example&${FB}`);
+    // Las UTM salen de la lista cerrada (minúsculas), nunca de la URL.
+    for (const utm of Object.values(UTM_POSTS)) for (const valor of Object.values(utm)) expect(valor).toMatch(/^[a-z]+$/);
+  });
+
+  it('onRequest: GET y HEAD van con 302 sin caché y sin pasar por el sitio; un POST sigue de largo', async () => {
+    let pasadas = 0;
+    const contexto = (method: string): ContextoPages => ({
+      request: new Request(`${SITIO}/fb/lugares/el-globo`, { method }),
+      next: async () => {
+        pasadas += 1;
+        return new Response('sitio', { status: 404 });
+      },
+    });
+    for (const method of ['GET', 'HEAD']) {
+      const res = await onRequest(contexto(method));
+      expect(res.status, method).toBe(302);
+      expect(res.headers.get('Location')).toBe(`${SITIO}/lugares/el-globo?${FB}`);
+      expect(res.headers.get('Cache-Control')).toBe('no-store');
+    }
+    expect(pasadas).toBe(0);
+    expect((await onRequest(contexto('POST'))).status).toBe(404);
+    expect(pasadas).toBe(1);
+  });
+
+  it('desde la dirección vieja primero va a la canónica y ahí sigue a la ruta', async () => {
+    const res = await onRequest({ request: new Request('https://chehagamos.com/th/lugares/el-globo'), next: async () => new Response('x') });
+    expect(res.status).toBe(301);
+    expect(res.headers.get('Location')).toBe(`${SITIO}/th/lugares/el-globo`);
+  });
+
+  it('conviven con los links de las bios: /fb solo es la bio (portada) y /fb/<ruta> es un post', async () => {
+    const ir = async (ruta: string) => (await onRequest({ request: new Request(`${SITIO}${ruta}`), next: async () => new Response('x') })).headers.get('Location');
+    expect(await ir('/fb')).toBe(`${SITIO}/?utm_source=facebook&utm_medium=pagina`);
+    expect(await ir('/fb/')).toBe(`${SITIO}/?utm_source=facebook&utm_medium=pagina`);
+    expect(await ir('/th')).toBe(`${SITIO}/?utm_source=threads&utm_medium=bio`);
+    expect(await ir('/fb/lugares/el-globo')).toBe(`${SITIO}/lugares/el-globo?${FB}`);
+    expect(await ir('/th/lugares/el-globo')).toBe(`${SITIO}/lugares/el-globo?${TH}`);
+    expect(linkDeBio(`${SITIO}/fb/lugares/el-globo`)).toBeNull();
   });
 });

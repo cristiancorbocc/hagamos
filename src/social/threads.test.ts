@@ -36,28 +36,57 @@ const post = {
 const evento = (over: object) => ({ id: 'ev', title: 'Recital', start: '2026-12-07', end: '2026-12-07', days: ['2026-12-07'], schedule: 'Domingo 7, 21 h', ...over });
 
 describe('Threads: texto', () => {
-  it('arma gancho + hasta 3 planes + cierre con link medido, dentro de 480', () => {
+  it('arma gancho + hasta 3 planes + cierre que lleva a la tarjeta, dentro de 480', () => {
     const t = threadsText(post);
     expect(t.split('\n')[0]).toBe('Domingo por el oeste: 3 planes');
     expect(t).toContain('• Feria de Mataderos. Comidas regionales y folclore en la calle.');
     expect(t).toContain('Y 1 más en el link.');
-    expect(t).toContain(threadsLink(post.link));
     expect(t).not.toContain('Plaza Irlanda');
     expect(t.length).toBeLessThanOrEqual(MAX_CHARS);
     expect(threadsProblems(t)).toEqual([]);
+  });
+
+  // Dueño, 09/12/2026: «quedan horribles las utms». En un post de texto el link va solo en la tarjeta (link_attachment,
+  // con la UTM; Threads muestra foto, título y dominio); en un video, corto y medido en el texto.
+  it('post de texto: sin URL en el texto, cierra invitando al link de abajo, y la tarjeta lleva la UTM', () => {
+    const t = threadsText(post);
+    expect(t).not.toContain('chehagamos.com/');
+    expect(t.endsWith('Guardalo para el domingo. El plan completo, en el link de abajo.')).toBe(true);
+    const prep = prepararThreads(post, { stem: 's', nowMs: baEpoch('2026-12-07', '08:00'), hoy: '2026-12-07', agenda: [], historial: [] });
+    expect(prep.sale).toBe(true);
+    expect(prep.payload).toEqual({ media_type: 'TEXT', text: t, link_attachment: 'https://www.chehagamos.com/lugares/feria-mataderos?utm_source=threads&utm_medium=social&utm_campaign=perfil' });
+    expect(threadsLink(post.link)).toBe(prep.payload.link_attachment);
+  });
+
+  it('post de video (sin tarjeta): el link va en el texto, corto y medido, y sin él no sale', () => {
+    const t = threadsText(post, { tarjeta: false });
+    expect(t.endsWith('Guardalo para el domingo. El plan completo: https://www.chehagamos.com/th/lugares/feria-mataderos')).toBe(true);
+    expect(t).not.toContain('utm_');
+    expect(threadsProblems(t, { tarjeta: false })).toEqual([]);
+    expect(threadsProblems('Domingo en Mataderos.', { tarjeta: false })).toContain('falta el link a chehagamos.com');
+    expect(threadsProblems('Domingo en Mataderos.', { tarjeta: true })).toEqual([]);
+    const v = prepararThreads(post, { stem: 's', nowMs: baEpoch('2026-12-07', '08:00'), hoy: '2026-12-07', agenda: [], historial: [], mode: 'video', hayVideo: true, videoUrl: 'https://www.chehagamos.com/redes/v/s.mp4' });
+    expect(v.payload.text).toContain('https://www.chehagamos.com/th/lugares/feria-mataderos');
+    expect(v.sale).toBe(true);
   });
 
   it('acorta y saca líneas antes de pasarse de 480 (nunca corta palabras)', () => {
     const largo = { ...post, slides: post.slides.map((s) => (s.kind === 'item' ? { ...s, lines: ['x'.repeat(10) + ' ' + 'palabra '.repeat(30)] } : s)) };
     const t = threadsText(largo);
     expect(t.length).toBeLessThanOrEqual(MAX_CHARS);
-    expect(t).toContain('chehagamos.com');
+    expect(t).toContain('El plan completo, en el link de abajo.');
+    const v = threadsText(largo, { tarjeta: false });
+    expect(v.length).toBeLessThanOrEqual(MAX_CHARS);
+    expect(v).toContain('chehagamos.com/th/');
   });
 
-  it('usa el texto propio de la cola y le suma el link si no lo trae', () => {
-    const t = threadsText({ ...post, threads: { text: '¿Domingo sin plan? Mataderos te espera.' } });
-    expect(t).toMatch(/^¿Domingo sin plan\?/);
-    expect(t).toContain('utm_source=threads');
+  it('usa el texto propio de la cola: con tarjeta va tal cual; en un video se le suma el link si no lo trae', () => {
+    const propio = { ...post, threads: { text: '¿Domingo sin plan? Mataderos te espera.' } };
+    expect(threadsText(propio)).toBe('¿Domingo sin plan? Mataderos te espera.');
+    expect(threadsText(propio, { tarjeta: false })).toBe('¿Domingo sin plan? Mataderos te espera.\n\nhttps://www.chehagamos.com/th/lugares/feria-mataderos');
+    // Si el texto propio trae un link al sitio, se acorta y se mide igual.
+    const conLink = { ...post, threads: { text: 'Mataderos: https://www.chehagamos.com/lugares/feria-mataderos' } };
+    expect(threadsText(conLink, { tarjeta: false })).toBe('Mataderos: https://www.chehagamos.com/th/lugares/feria-mataderos');
   });
 
   it('frena secretos, links ajenos, “app”, precios y marketing', () => {

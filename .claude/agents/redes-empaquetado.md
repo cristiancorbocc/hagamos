@@ -64,7 +64,8 @@ inventado); `validate.mjs` revisa los cinco copys, Threads incluido aunque lo ar
 ### Facebook — público de 35 a 65, el link se puede tocar
 - Texto propio (`facebook.text`) cuando el de Instagram no sirve: primera línea con el plan y el día ("Este sábado,
   telescopios gratis en el Planetario"), 2 o 3 líneas claras con el dato para ir, una pregunta simple, 1 o 2 hashtags.
-  El link va en el texto (el robot lo pone y mide con `utm_source=facebook`); nunca "link en la bio".
+  El link va en el texto, una sola vez: si lo escribís (`https://www.chehagamos.com/<ruta>`), el robot lo acorta y lo
+  mide (`/fb/<ruta>`); si no, lo suma al final. Nunca UTM a la vista ni "link en la bio" (dueño, 09/12/2026).
 - Revisá placas y video como los ve alguien en un celular común: si algo se ve pixelado, cortado o chico, pedilo corregido.
 - Números a mirar: **interacciones** (`datos/facebook.json`; si dice `warning` o `error`, puede faltar un permiso de
   Meta del dueño) y **visitas que se quedan** (`content/analytics/latest.json` → `social.byNetworkArgentina`: personas; `social.byNetwork` incluye al lector de links de Meta).
@@ -74,7 +75,8 @@ inventado); `validate.mjs` revisa los cinco copys, Threads incluido aunque lo ar
 - Threads es la bitácora del día: el robot pone arriba la serie y la posición ("Finde en CABA · 3/5") y la retoma
   real de lo de más temprano. No escribas retomas a mano en `threads.text`.
 - El robot arma solo el texto con la cola: gancho (título de la portada) + hasta 3 planes de las placas + cierre con
-  el link medido (`utm_source=threads`). Máximo 480 caracteres.
+  "El plan completo, en el link de abajo.". El link va en la tarjeta del post, con la UTM; el texto no lleva URL
+  (dueño, 09/12/2026). Máximo 480 caracteres.
 - Si el gancho de la portada no frena el scroll en texto, escribí `threads.gancho` (pregunta o contraste porteño
   corto) o el texto entero en `threads.text` (voz de "un amigo que te tira la posta", voseo, sin tono turístico ni de
   publicidad, sin precios: a lo sumo GRATIS, un solo #tema como mucho). `threads.cierre` cambia la invitación final.

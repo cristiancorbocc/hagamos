@@ -34,6 +34,13 @@ Horas de Buenos Aires (UTC−3).
 
 ## Cambios recientes (lo último arriba)
 
+- **09/12 noche — Links de los posts sin UTM a la vista** (dueño: «quedan horribles las utms»;
+  `docs/REDES_BUENAS_PRACTICAS.md`):
+  - **Facebook:** muestra `www.chehagamos.com/fb/<ruta>` una sola vez (antes salía dos veces: uno sin medir y otro
+    con la UTM).
+  - **Threads:** lleva el link solo en la tarjeta, con la UTM.
+  - **Medición:** el sitio lleva `/fb/…` y `/th/…` con 302 a la ruta con las mismas UTM de siempre (mismos prefijos
+    que las bios).
 - **09/12 — Check local más liviano** (`src/social/registro.test.ts` y `guardar.test.ts`): las pruebas con git de verdad copian una semilla armada una vez por archivo y tardan la mitad (registro, con la suite entera: la más lenta, de 27 a 14 s; guardar: de 471 a 269 procesos de git y la más lenta, de 13 a 6 s); la espera de 120 s queda explícita en los dos.
 - **09/12 — YouTube: el tope del canal en amarillo** (dueño): avisa sin poner la corrida en rojo; rojo solo si una pieza se
   queda sin YouTube (venció su ventana), una vez. Las de la noche las marca la primera corrida del día siguiente.
@@ -131,6 +138,8 @@ Horas de Buenos Aires (UTC−3).
 0b. 10/12: que la rutina de las 01:00 haga los dos modos (bitácora con "Ticketeras" y la lista de búsquedas) y ataque ferias, gastronomía y stand-up desde la agenda mensual de la Ciudad y LINDA; posible script que lea la hora de AllAccess (`startDateString`) solo.
 0d. 09/12 desde ~21:53: el tope de YouTube debería liberarse (24 h después de la tanda de anoche). Confirmar que suben
    solas las piezas de las 17:30, 18:30 y 20:30 (6 h cada una); si siguen rechazadas, mirar las anotaciones del turno.
+0e. 11/12: en GA4, que las visitas de los posts sigan llegando como `facebook / social / pagina` y
+   `threads / social / perfil` con los links cortos, y que baje `facebook.com / referral` (el link sin medir ya no sale).
 1. 09/12 en adelante: en GA, `blog_cta` (arriba contra final) y el test (cuántos llegan al resultado) con la medición
    ya limpia; comparar las sesiones desde Argentina contra la semana anterior.
 2. SEO: el 1/1 tiene 8 planes, justo el mínimo (el 24/12, 9): el curador suma más para esos días. Medir Google por fecha el 26/12, 02/01 y 07/01. Faltan los findes de enero.

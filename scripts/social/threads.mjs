@@ -13,6 +13,7 @@ import { createHash } from 'node:crypto';
 import { findSecrets } from '../security/gate.mjs';
 import { agendaConPagina, todayInBuenosAires } from '../../src/events/importer.ts';
 import { cabeceraHilo, retomaTexto } from './feed-armonia.mjs';
+import { conUtm, linkMedido, medirLinks } from './link-medido.mjs';
 
 export const TH = 'https://graph.threads.net/v1.0';
 export const MAX_CHARS = 480; // Threads permite 500: margen para que nunca corte.
@@ -35,14 +36,11 @@ export const thMode = (env = process.env) => (env.THREADS_MODE === 'video' ? 'vi
 /** ¿Va a Threads? Todo lo de la cola, salvo "threads": { "skip": true }. */
 export const goesToThreads = (post) => Boolean(post?.link) && !post.threads?.skip;
 
-/** Link con UTM para medir en GA4 lo que llega desde Threads. */
-export function threadsLink(link) {
-  const u = new URL(link);
-  u.searchParams.set('utm_source', 'threads');
-  u.searchParams.set('utm_medium', 'social');
-  u.searchParams.set('utm_campaign', 'perfil');
-  return u.toString();
-}
+/**
+ * Link con UTM para medir en GA4 lo que llega desde Threads. Va en la tarjeta del post (link_attachment), que muestra
+ * foto, título y dominio, nunca la URL entera. En el texto, si hace falta un link, va el corto (link-medido.mjs).
+ */
+export const threadsLink = (link) => conUtm(link, 'threads');
 
 // ---------- Texto ----------
 /** Sanitiza: NFC, sin caracteres de control ni invisibles, sin espacios dobles, máximo 2 saltos seguidos. */
@@ -73,18 +71,24 @@ export function lineasDePlanes(post) {
     .map((l) => `• ${limpio(l.replace(/^(\p{Extended_Pictographic}|️|[•·-])+\s*/u, ''))}`);
 }
 
+/** ¿El link va en la tarjeta? Sí en los posts de texto; un video no lleva tarjeta (link_attachment es solo de texto). */
+const conTarjeta = () => thMode() !== 'video';
+
 /**
- * Copy Text-First: gancho (línea 1) + 2 o 3 líneas de planes + cierre con link exacto. Máximo MAX_CHARS.
- * Si el equipo escribió "threads": { "text" } en la cola, manda ese texto (se le suma el link si no lo trae).
+ * Copy Text-First: gancho (línea 1) + 2 o 3 líneas de planes + cierre que lleva al link. Máximo MAX_CHARS.
+ * Si el equipo escribió "threads": { "text" } en la cola, manda ese texto (en un video se le suma el link si no lo trae).
+ * Dueño, 09/12/2026 («quedan horribles las utms»): en un post de texto el link va solo en la tarjeta, con la UTM, y el
+ * texto invita a abrirla; en un video va en el texto, corto y medido (www.chehagamos.com/th/<ruta>). Cualquier otro
+ * link al sitio que traiga el texto también se acorta y se mide.
  */
-export function threadsText(post) {
-  const link = threadsLink(post.link);
+export function threadsText(post, { tarjeta = conTarjeta() } = {}) {
+  const link = tarjeta ? null : linkMedido(post.link, 'threads');
   // Bitácora del día (feed-armonia.mjs, dueño 06/12/2026): "Finde en CABA · 3/5" y, si retoma, la frase con el barrio
   // real de la pieza de más temprano. Sale del hilo que la guardia calcula desde la cola: nunca inventa una conexión.
   const cabecera = cabeceraBitacora(post.hilo);
-  const propio = post.threads?.text && sanitize(post.threads.text);
+  const propio = post.threads?.text && medirLinks(sanitize(post.threads.text), 'threads');
   if (propio) {
-    const conLink = propio.includes('chehagamos.com') ? propio : `${propio}\n\n${link}`;
+    const conLink = !link || propio.includes('chehagamos.com') ? propio : `${propio}\n\n${link}`;
     const conCabecera = cabecera && !conLink.includes(cabecera.split('\n')[0]) ? `${cabecera}\n\n${conLink}` : conLink;
     return conCabecera.length <= MAX_CHARS ? conCabecera : conLink;
   }
@@ -92,21 +96,23 @@ export function threadsText(post) {
   const closing = (post.slides ?? []).find((s) => s.kind === 'closing');
   const gancho = limpio(post.threads?.gancho ?? cover?.title ?? post.pillar ?? '');
   const invitacion = limpio(post.threads?.cierre ?? closing?.title ?? '¿A cuál vas?');
-  const cierre = `${conPunto(invitacion)} El plan completo: ${link}`;
+  const cierre = link ? `${conPunto(invitacion)} El plan completo: ${link}` : `${conPunto(invitacion)} El plan completo, en el link de abajo.`;
   const planes = lineasDePlanes(post);
-  // Hasta 3 líneas; si no entra, se acortan y después se sacan (nunca se corta una palabra).
+  // Hasta 3 líneas; si no entra, se acortan y después se sacan (nunca se corta una palabra). La retoma de la bitácora
+  // pesa más que el largo de las líneas: con el mismo número de planes, primero se acortan las líneas y recién después
+  // queda solo la serie y la posición.
   for (let n = Math.min(3, planes.length); n >= 0; n--) {
-    for (const corta of [false, true]) {
-      const body = planes.slice(0, n).map((l) => (corta ? l.split('. ')[0] : l));
-      const resto = planes.length - n;
-      if (resto > 0 && n > 0) body.push(`Y ${resto} más en el link.`);
-      for (const cab of cabecera ? [cabecera, cabecera.split('\n')[0]] : [null]) {
-        const text = sanitize([cab, gancho, body.join('\n'), cierre].filter(Boolean).join('\n\n'));
+    for (const cab of cabecera ? [cabecera, cabecera.split('\n')[0]] : [null]) {
+      for (const corta of [false, true]) {
+        const body = planes.slice(0, n).map((l) => (corta ? l.split('. ')[0] : l));
+        const resto = planes.length - n;
+        if (resto > 0 && n > 0) body.push(`Y ${resto} más en el link.`);
+        const text = medirLinks(sanitize([cab, gancho, body.join('\n'), cierre].filter(Boolean).join('\n\n')), 'threads');
         if (text.length <= MAX_CHARS) return text;
       }
     }
   }
-  return sanitize(`${gancho}\n\n${cierre}`).slice(0, MAX_CHARS);
+  return medirLinks(sanitize(`${gancho}\n\n${cierre}`), 'threads').slice(0, MAX_CHARS);
 }
 
 /** Encabezado de la bitácora de Threads: serie y posición, y cómo retoma (o que sigue más tarde). */
@@ -117,15 +123,18 @@ export function cabeceraBitacora(hilo) {
   return [cab, retoma].filter(Boolean).join('\n');
 }
 
-/** Controles del texto antes de mandarlo (mismos patrones de secretos que scripts/security/gate.mjs). */
-export function threadsProblems(text) {
+/**
+ * Controles del texto antes de mandarlo (mismos patrones de secretos que scripts/security/gate.mjs). Con tarjeta, el
+ * link va en link_attachment y el texto puede no traer ninguno; sin tarjeta (video), el texto lo tiene que traer.
+ */
+export function threadsProblems(text, { tarjeta = conTarjeta() } = {}) {
   const e = [];
   if (!text) return ['texto vacío'];
   if (text.length > MAX_CHARS) e.push(`${text.length} caracteres (máximo ${MAX_CHARS})`);
   const secretos = findSecrets(text);
   if (secretos.length) e.push(`parece traer un secreto (${secretos.map((s) => s.name).join(', ')})`);
   const links = text.match(/https?:\/\/\S+/g) ?? [];
-  if (!links.length) e.push('falta el link a chehagamos.com');
+  if (!links.length && !tarjeta) e.push('falta el link a chehagamos.com');
   if (links.some((l) => !l.startsWith(SITE))) e.push('solo links a https://www.chehagamos.com');
   if (APP.test(text)) e.push('dice “app”: somos un sitio web');
   if (PRECIO.test(text)) e.push('sin precios (a lo sumo GRATIS)');
@@ -287,12 +296,12 @@ export function repetido(clave, historial, nowMs) {
 // ---------- Payload y API ----------
 /** Todo lo que se mandaría a Threads y por qué sale o no. No llama a ninguna API. */
 export function prepararThreads(post, { stem, nowMs = Date.now(), hoy, agenda = leerAgenda(), historial = [], mode = thMode(), hayVideo = false, videoUrl } = {}) {
-  const text = threadsText(post);
-  const problemas = threadsProblems(text);
+  const video = mode === 'video' && hayVideo;
+  const text = threadsText(post, { tarjeta: !video });
+  const problemas = threadsProblems(text, { tarjeta: !video });
   const vig = vigencia(post, agenda, nowMs, hoy);
   const clave = claveThreads(post, text);
   const rep = repetido(clave, historial, nowMs);
-  const video = mode === 'video' && hayVideo;
   const payload = video ? { media_type: 'VIDEO', video_url: videoUrl, text } : { media_type: 'TEXT', text, link_attachment: threadsLink(post.link) };
   const motivos = [...problemas.map((p) => `texto: ${p}`), ...vig.chequeos.filter((c) => !c.ok).map((c) => `4 h: ${c.motivo}`), ...(rep ? [`repetido: ya salió ${rep.stem} (${rep.at.slice(0, 10)})`] : [])];
   return { stem, sale: motivos.length === 0, motivos, payload, chars: text.length, clave, vigencia: vig };
