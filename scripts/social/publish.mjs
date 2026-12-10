@@ -31,7 +31,8 @@ import { qualityProblems } from './calidad.mjs';
 import { registrar as registrarVisuales } from './visual-history.mjs';
 import { anotarHistorial, goesToThreads, leerAgenda, vigencia, leerHistorial, mostrarPrueba, prepararThreads, publicarThreads, thBorrar, thMode, thReady, thRefreshIfOld, thResponder, thSync } from './threads.mjs';
 import * as X from './x.mjs';
-import { TRIAL_PARAMS, esPrueba, idsDePrueba, rechazoDePrueba } from './reels-prueba.mjs';
+import { SEGUIDORES_MINIMOS, TRIAL_PARAMS, esPrueba, idsDePrueba, rechazoDePrueba, seguidoresInstagram } from './reels-prueba.mjs';
+import { motivoMeta } from './meta-errores.mjs';
 import { cuerpoDePrueba, empresaToken, modoTikTok, publicarEmpresa } from './tiktok-empresa.mjs';
 import { guardarEnMain, salio } from './registro.mjs';
 import { linkMedido, medirLinks, tieneLinkA } from './link-medido.mjs';
@@ -124,7 +125,8 @@ async function api(url, { method = 'GET', token, form, json } = {}) {
   const res = await fetch(url, { method, headers, body });
   const data = await res.json().catch(() => ({}));
   if (!res.ok || data.error?.code && data.error.code !== 'ok') {
-    const msg = data.error?.message ?? data.error?.code ?? res.status;
+    // Con el detalle de Meta (error_user_title, error_user_msg y subcódigo): el texto solo suele ser genérico.
+    const msg = motivoMeta(data.error, res.status);
     const err = new Error(`${method} ${url.replace(/access_token=[^&]+/, 'access_token=***')} → ${msg}`);
     err.code = data.error?.code;
     throw err;
@@ -397,7 +399,7 @@ async function fbPublish(post, images, videoUrl, token) {
     const start = await api(`${FB}/${env.FB_PAGE_ID}/video_reels`, { method: 'POST', token, json: { upload_phase: 'start' } });
     const up = await fetch(`https://rupload.facebook.com/video-upload/v23.0/${start.video_id}`, { method: 'POST', headers: { Authorization: `OAuth ${token}`, file_url: videoUrl } });
     const upData = await up.json().catch(() => ({}));
-    if (!up.ok || upData.success === false) throw new Error(`Facebook no bajó el video: ${upData.debug_info?.message ?? upData.error?.message ?? up.status}`);
+    if (!up.ok || upData.success === false) throw new Error(`Facebook no bajó el video: ${upData.debug_info?.message ?? motivoMeta(upData.error, up.status)}`);
     await api(`${FB}/${env.FB_PAGE_ID}/video_reels`, { method: 'POST', token, json: { upload_phase: 'finish', video_id: start.video_id, video_state: 'PUBLISHED', description: text } });
     return { id: start.video_id, url: `https://www.facebook.com/reel/${start.video_id}`, format: 'reel', at: new Date().toISOString() };
   }
@@ -951,7 +953,13 @@ export async function main() {
         try {
           await waitForUrls(reel ? [videoUrl, ...(coverUrl ? [coverUrl] : [])] : images, tamVideo);
           const pruebasHoy = readdirSync('content/social/publicado').filter((f) => f.startsWith(now.date)).filter((f) => readJson(`content/social/publicado/${f}`, {}).instagram?.prueba).length;
-          const prueba = esPrueba(post, { eventos: vigencia(post, (thAgenda ??= leerAgenda()), Date.now(), now.date).eventos, pruebasHoy, state });
+          const opcionesPrueba = { eventos: vigencia(post, (thAgenda ??= leerAgenda()), Date.now(), now.date).eventos, pruebasHoy, state };
+          const seguidores = seguidoresInstagram();
+          const prueba = esPrueba(post, { ...opcionesPrueba, seguidores });
+          // Instagram pide 200 seguidores para reels de prueba (09/12/2026): hasta entonces ni se intenta, y queda dicho.
+          if (!prueba && esPrueba(post, { ...opcionesPrueba, seguidores: SEGUIDORES_MINIMOS })) {
+            report.push(`Instagram (${stem}): reel normal; la prueba espera ${SEGUIDORES_MINIMOS} seguidores (hay ${seguidores ?? 'sin dato'})`);
+          }
           try {
             anotar('instagram', await igPublish(post, images, videoUrl, reel ? coverUrl : null, { prueba }));
           } catch (e) {

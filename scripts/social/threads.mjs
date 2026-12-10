@@ -14,6 +14,7 @@ import { findSecrets } from '../security/gate.mjs';
 import { agendaConPagina, todayInBuenosAires } from '../../src/events/importer.ts';
 import { cabeceraHilo, retomaTexto } from './feed-armonia.mjs';
 import { conUtm, linkMedido, medirLinks } from './link-medido.mjs';
+import { motivoMeta } from './meta-errores.mjs';
 
 export const TH = 'https://graph.threads.net/v1.0';
 export const MAX_CHARS = 480; // Threads permite 500: margen para que nunca corte.
@@ -316,7 +317,7 @@ async function th(path, { method = 'GET', form = {}, token }) {
   } else body = new URLSearchParams({ ...form, access_token: token });
   const res = await fetch(url, { method, body });
   const data = await res.json().catch(() => ({}));
-  if (!res.ok || data.error) throw new Error(`Threads ${method} ${path} → ${data.error?.message ?? res.status}`);
+  if (!res.ok || data.error) throw new Error(`Threads ${method} ${path} → ${motivoMeta(data.error, res.status)}`);
   return data;
 }
 
@@ -430,6 +431,6 @@ export async function thBorrar(id, env = process.env) {
   url.searchParams.set('access_token', env.THREADS_ACCESS_TOKEN);
   const res = await fetch(url, { method: 'DELETE' });
   const data = await res.json().catch(() => ({}));
-  if (!res.ok || data.error || data.success === false) throw new Error(`Threads DELETE /${id} → ${data.error?.message ?? res.status}`);
+  if (!res.ok || data.error || data.success === false) throw new Error(`Threads DELETE /${id} → ${motivoMeta(data.error, res.status)}`);
   return data;
 }

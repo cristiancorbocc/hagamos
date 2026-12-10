@@ -110,7 +110,7 @@ Siempre en las 4 redes (y en Threads como texto con link, automático desde la m
 - **Reel de prueba de Instagram, 1 por día** (dueño, 07/12/2026: "probemos"): marcá `"instagram": { "prueba": true }`
   en UN reel del día (todas son atemporales desde el 10/12). Si no marcás ninguno,
   el robot usa el de exploración sin eventos. Comparación los lunes en `content/social/reels-prueba.md` (hacen falta 5
-  de cada lado).
+  de cada lado). Hasta que la cuenta llegue a 200 seguidores (lo pide Instagram) el robot la publica como reel normal.
 - **Reemplazo en el mismo horario** (dueño, 07/12/2026): si una pieza no llega a la regla de 4 h, el robot pone en su
   lugar una del banco `content/social/reserva/` a la misma hora (playbook §17). Mantené **4 o más reservas** atemporales
   de formatos distintos (foto exacta, sin "hoy/mañana" ni eventos); si el robot avisó que quedan menos, escribí más.

@@ -102,7 +102,8 @@ rinden, pasan al perfil (a mano o solo, con `graduation_strategy` = `SS_PERFORMA
 10 % de exploración, sin fecha) sale como prueba con `SS_PERFORMANCE`; no va a historias. Cada turno el robot compara
 prueba contra normales en `content/social/reels-prueba.md` (alcance, vistas, guardados, compartidos) y concluye
 recién con 5 de cada lado: si la prueba llega 1,2 veces más lejos, sube a 2 por día; si llega menos, se vuelve a
-reels normales. Si Instagram la rechaza (permiso o seguidores), sale como reel normal y reintenta a los 7 días.
+reels normales. Con menos de 200 seguidores ni la intenta: sale como reel normal y la prueba arranca sola al llegar
+(`SEGUIDORES_MINIMOS`; el informe lo dice). Si Instagram la rechaza igual, sale como reel normal y reintenta a los 7 días.
 `IG_PRUEBA=off` la apaga.
 
 Antes de probar pensábamos que no convenía: con 8 seguidores, casi todo el alcance ya viene de gente que no nos sigue, así que el reel de
@@ -112,7 +113,8 @@ prueba no suma nada y además no queda en el perfil.
 que pueda aparecer en recomendaciones y, si es profesional, con **200 seguidores** (personal: 1.000). La API lo
 admite desde el 03/12/2025 con los mismos permisos que ya usamos para publicar: no hay permiso nuevo que pedirle a Meta.
 El 09/12, con 11 seguidores, Instagram rechazó las dos primeras pruebas (20:30 y 22:00). El robot solo guardó el texto
-genérico de Meta ("Application does not have permission for this action"), no el detalle.
+genérico de Meta ("Application does not have permission for this action"), no el detalle. Desde esa noche los
+errores de Meta (Instagram, Facebook y Threads) guardan también el detalle y el subcódigo (`meta-errores.mjs`).
 
 **Cuándo sí** (a partir de unos 1.000 seguidores):
 - Formatos nuevos del 10 % de exploración, para no ensuciar el perfil si fallan.

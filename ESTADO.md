@@ -46,8 +46,8 @@ Horas de Buenos Aires (UTC−3).
 - **09/12 noche — Redes sin rojos falsos** (dueño): el guardado reintenta y resuelve los choques solo (`guardar.mjs`;
   publicado nunca se pierde). El tope del canal de YouTube sale en amarillo; rojo solo para la pieza que se queda sin
   YouTube (venció su ventana; las de la noche, en la primera corrida del día siguiente). Instagram rechazó los reels de
-  prueba (20:30 y 22:00) porque pide 200 seguidores y tenemos 11. Ahora salen como reel normal y se reintenta a los
-  7 días. No hay permiso que pedir (`docs/PLAN_VISTAS_REDES.md`). Turno de las 22:00: 3 corridas en verde y las 8 piezas del día en todas sus redes.
+  prueba (20:30 y 22:00) porque pide 200 seguidores y tenemos 11 (no es un permiso de Meta). Ahora ni la intenta hasta los
+  200 (arranca sola) y los errores de Meta guardan el motivo completo (`meta-errores.mjs`). Turno de las 22:00: 3 corridas en verde y las 8 piezas del día en todas sus redes.
 - **09/12 — Fotos sin personas reconocibles** (CON-01; `DECISIONS.md`): bancos y 35 lugares. A la noche, afuera las 4
   de Unsplash, bandas tocando en las galerías de La Trastienda y El Viejo Almacén, el Moderno repetido y 20 de bancos
   (carteles, marcas, público de frente, archivo); lo frenan `referencia.test.ts` y `fotosUnicas.test.ts`. Ortografía: ya no

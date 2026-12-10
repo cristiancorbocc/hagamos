@@ -5,25 +5,44 @@
 //
 // Qué va como prueba: un reel (nunca carrusel ni historia) que la cola marca "instagram": { "prueba": true } o, si
 // no marca nada, el del 10 % de exploración del motor (motor.modo = exploracion). Nunca un plan con fecha (la
-// prueba tarda en distribuirse y llegaría tarde). IG_PRUEBA=off apaga el experimento.
+// prueba tarda en distribuirse y llegaría tarde). IG_PRUEBA=off apaga el experimento. Con menos de SEGUIDORES_MINIMOS
+// seguidores ni se intenta: sale normal y el experimento arranca solo al llegar.
 //
 //   node scripts/social/reels-prueba.mjs   → escribe content/social/reels-prueba.md con la comparación
 import { existsSync, readFileSync, readdirSync, writeFileSync } from 'node:fs';
 
 export const PRUEBAS_POR_DIA = 1;
 export const TRIAL_PARAMS = JSON.stringify({ graduation_strategy: 'SS_PERFORMANCE' });
-/** Si Instagram rechaza la prueba (cuenta sin el permiso, menos seguidores de los que pide), no se reintenta en 7 días. */
+/** Si Instagram rechaza la prueba igual (cuenta fuera de recomendaciones, otra regla suya), no se reintenta en 7 días. */
 export const PAUSA_SI_RECHAZA_DIAS = 7;
+/**
+ * Seguidores que Instagram pide para reels de prueba en una cuenta profesional (Centro de ayuda,
+ * help.instagram.com/1013292530224018, visto el 09/12/2026; además, cuenta pública y que pueda aparecer en
+ * recomendaciones). No es un permiso de Meta: la API los admite desde el 03/12/2025 con los permisos de publicar.
+ */
+export const SEGUIDORES_MINIMOS = 200;
 
 export const pruebaActiva = (env = process.env) => env.IG_PRUEBA !== 'off';
 
+/** Seguidores de la cuenta según el último dato del robot (content/social/datos/instagram.json), o null sin dato. */
+export function seguidoresInstagram(f = 'content/social/datos/instagram.json') {
+  try {
+    const n = JSON.parse(readFileSync(f, 'utf8')).account?.followers_count;
+    return Number.isFinite(n) ? n : null;
+  } catch {
+    return null;
+  }
+}
+
 /**
  * ¿Este reel sale como prueba? `eventos` = cuántos eventos con fecha nombra (vigencia de threads.mjs);
- * `pruebasHoy` = cuántos reels de prueba salieron hoy; `state` = estado del robot (rechazos anteriores).
+ * `pruebasHoy` = cuántos reels de prueba salieron hoy; `state` = estado del robot (rechazos anteriores);
+ * `seguidores` = de la cuenta (sin dato, no se prueba).
  */
-export function esPrueba(post, { eventos = 0, pruebasHoy = 0, state = {}, nowMs = Date.now(), env = process.env } = {}) {
+export function esPrueba(post, { eventos = 0, pruebasHoy = 0, state = {}, nowMs = Date.now(), env = process.env, seguidores = null } = {}) {
   if (!pruebaActiva(env) || post?.instagram?.format !== 'reel') return false;
   if (post.instagram.prueba === false) return false;
+  if (!(seguidores >= SEGUIDORES_MINIMOS)) return false;
   if (state.igPruebaRechazadaAt && nowMs - Date.parse(state.igPruebaRechazadaAt) < PAUSA_SI_RECHAZA_DIAS * 864e5) return false;
   if (eventos > 0 || pruebasHoy >= PRUEBAS_POR_DIA) return false;
   return post.instagram.prueba === true || post.motor?.modo === 'exploracion';
@@ -31,7 +50,8 @@ export function esPrueba(post, { eventos = 0, pruebasHoy = 0, state = {}, nowMs 
 
 /** ¿El error de Instagram es por la prueba (y conviene reintentar como reel normal)? Solo se mira cuando el pedido
  * llevaba trial_params. 09/12/2026, 20:30: la primera prueba real volvió con "Application does not have permission for
- * this action" (sin la palabra trial), no se reintentó como reel normal y la pieza no salió en Instagram. */
+ * this action" (sin la palabra trial), no se reintentó como reel normal y la pieza no salió en Instagram. La cuenta
+ * tenía 11 seguidores y el motivo de Meta no quedó guardado (desde entonces sí: meta-errores.mjs). */
 export const rechazoDePrueba = (msg = '') => /trial|permission/i.test(msg);
 
 const prom = (xs) => (xs.length ? xs.reduce((a, b) => a + b, 0) / xs.length : null);
@@ -66,8 +86,11 @@ export function comparar(media, pruebas, { minN = 5 } = {}) {
   return { prueba: p, normal: n, veredicto };
 }
 
-export function informe({ prueba, normal, veredicto }, fecha) {
+export function informe({ prueba, normal, veredicto }, fecha, { seguidores = null } = {}) {
   const fila = (nombre, r) => `| ${nombre} | ${r.n} | ${fmt(r.alcance)} | ${fmt(r.vistas)} | ${fmt(r.guardados, 1)} | ${fmt(r.compartidos, 1)} |`;
+  const espera = !(seguidores >= SEGUIDORES_MINIMOS)
+    ? [`**En espera:** Instagram pide ${SEGUIDORES_MINIMOS} seguidores para reels de prueba y la cuenta tiene ${seguidores ?? 'sin dato'}. Hasta entonces salen todos normales; la prueba arranca sola al llegar.`, '']
+    : [];
   return [
     '# Reels de prueba de Instagram',
     '',
@@ -80,6 +103,7 @@ export function informe({ prueba, normal, veredicto }, fecha) {
     '',
     `**Veredicto:** ${veredicto}`,
     '',
+    ...espera,
   ].join('\n');
 }
 
@@ -101,7 +125,7 @@ export function idsDePrueba(dir = 'content/social/publicado') {
 if (process.argv[1]?.endsWith('reels-prueba.mjs')) {
   const f = 'content/social/datos/instagram.json';
   const media = existsSync(f) ? (JSON.parse(readFileSync(f, 'utf8')).media ?? []) : [];
-  const out = informe(comparar(media, idsDePrueba()), new Date().toISOString().slice(0, 10));
+  const out = informe(comparar(media, idsDePrueba()), new Date().toISOString().slice(0, 10), { seguidores: seguidoresInstagram(f) });
   writeFileSync('content/social/reels-prueba.md', out);
   console.log(out);
 }
