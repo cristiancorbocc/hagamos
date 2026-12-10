@@ -1,7 +1,7 @@
 {
-  "generadoEn": "2026-12-09T14:59:38.068Z",
+  "generadoEn": "2026-12-10T02:37:50.662Z",
   "fecha": "2026-12-09",
-  "hora": "11:59",
+  "hora": "23:37",
   "general": "🔴",
   "senales": [
     {
@@ -25,6 +25,14 @@
       "area": "Contenido",
       "nombre": "Curador de Escapadas (01:00)",
       "arregla": "curador-escapadas",
+      "estado": "🟢",
+      "nota": "al día"
+    },
+    {
+      "id": "curador-gastronomico",
+      "area": "Contenido",
+      "nombre": "Curador gastronómico (15:00)",
+      "arregla": "curador-gastronomico",
       "estado": "🟢",
       "nota": "al día"
     },
@@ -111,24 +119,21 @@
   ],
   "turnos": {
     "estado": "🟢",
-    "vencidos": 2,
+    "vencidos": 8,
     "problemas": []
   },
   "cobertura": {
-    "estado": "🟡",
+    "estado": "🟢",
     "nota": "todos los turnos tienen pieza y validan."
   },
-  "feriados": [
-    "🟡 feriado 2026-12-25 (Navidad): 1 reservas validan, hacen falta 2",
-    "🟡 feriado 2027-01-01 (Año Nuevo): 1 reservas validan, hacen falta 2"
-  ],
+  "feriados": [],
   "guardian": {
     "estado": "🟢",
     "nota": "893 páginas sin problemas"
   },
   "produccion": {
     "estado": "🟢",
-    "nota": "www.chehagamos.com responde (6 páginas clave, la más lenta 466 ms)"
+    "nota": "www.chehagamos.com responde (6 páginas clave, la más lenta 577 ms)"
   },
   "kpi": {
     "estado": "🟡",
@@ -176,20 +181,20 @@
   },
   "agenda": {
     "estado": "🟡",
-    "nota": "263 planes vigentes · por debajo del mínimo: total 263/300, Fiesta 11/15, Feria 0/10, Gastronomía 2/10, stand-up 4/10 · fuentes abiertas sin leer: Palacio Libertad (desde 2026-12-08, 1 d), Complejo Teatral de Buenos Aires (desde 2026-12-08, 1 d); ver el resumen de agenda-diaria.yml",
+    "nota": "277 planes vigentes · por debajo del mínimo: total 277/300, Fiesta 12/15, Feria 0/10, Gastronomía 9/10, stand-up 4/10 · fuentes abiertas sin leer: Palacio Libertad (desde 2026-12-08, 1 d), Complejo Teatral de Buenos Aires (desde 2026-12-08, 1 d); ver el resumen de agenda-diaria.yml",
     "cuenta": {
-      "total": 263,
+      "total": 277,
       "stand-up": 4,
       "Exposición": 33,
-      "Paseo": 16,
+      "Paseo": 17,
       "Infantil": 10,
-      "Gastronomía": 2,
+      "Gastronomía": 9,
       "Cine": 14,
       "Teatro": 28,
-      "Música": 134,
+      "Música": 139,
       "Danza": 5,
       "Otros": 6,
-      "Fiesta": 11,
+      "Fiesta": 12,
       "Deporte": 4
     }
   },

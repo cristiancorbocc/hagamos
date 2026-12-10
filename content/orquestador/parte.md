@@ -1,4 +1,4 @@
-# Parte del orquestador · 2026-12-09 11:59 (Buenos Aires)
+# Parte del orquestador · 2026-12-09 23:37 (Buenos Aires)
 
 > Lo escribe `node scripts/orquestador.mjs`. Lo lee el orquestador (`.claude/agents/orquestador.md`), que despacha a
 > cada responsable, verifica y le deja al dueño solo lo que necesita una charla o una decisión.
@@ -7,10 +7,8 @@
 
 ## Redes (relojito)
 
-- 🟢 Turnos de hoy ya vencidos: 2, todos salieron en las 5 redes.
-- 🟡 Cola de las próximas 24 h: todos los turnos tienen pieza y validan.
-  - 🟡 feriado 2026-12-25 (Navidad): 1 reservas validan, hacen falta 2
-  - 🟡 feriado 2027-01-01 (Año Nuevo): 1 reservas validan, hacen falta 2
+- 🟢 Turnos de hoy ya vencidos: 8, todos salieron en las 5 redes.
+- 🟢 Cola de las próximas 24 h: todos los turnos tienen pieza y validan.
 
 ## Robots y agentes
 
@@ -19,6 +17,7 @@
 | 🟢 | Robot de agenda + Quality Gate (03:30) | Contenido | al día | guardian-sitio (workflow agenda-diaria.yml) |
 | 🟢 | Curador de la agenda (01:00) | Contenido | al día | curador-agenda |
 | 🟢 | Curador de Escapadas (01:00) | Contenido | al día | curador-escapadas |
+| 🟢 | Curador gastronómico (15:00) | Contenido | al día | curador-gastronomico |
 | 🟢 | Mejora diaria (09:00) | Producto | al día | rutina mejora diaria (/mejora-diaria) |
 | 🟢 | Robot guardián (06:00) | Salud del sitio | al día | guardian-sitio (workflow guardian.yml) |
 | 🟢 | Agente guardián (06:30) | Salud del sitio | al día | guardian-sitio |
@@ -32,9 +31,9 @@
 
 ## Sitio en producción
 
-- 🟢 www.chehagamos.com responde (6 páginas clave, la más lenta 466 ms)
+- 🟢 www.chehagamos.com responde (6 páginas clave, la más lenta 577 ms)
 - 🟢 Recorrido del robot guardián: 893 páginas sin problemas
-- 🟡 Cobertura de la agenda: 263 planes vigentes · por debajo del mínimo: total 263/300, Fiesta 11/15, Feria 0/10, Gastronomía 2/10, stand-up 4/10 · fuentes abiertas sin leer: Palacio Libertad (desde 2026-12-08, 1 d), Complejo Teatral de Buenos Aires (desde 2026-12-08, 1 d); ver el resumen de agenda-diaria.yml
+- 🟡 Cobertura de la agenda: 277 planes vigentes · por debajo del mínimo: total 277/300, Fiesta 12/15, Feria 0/10, Gastronomía 9/10, stand-up 4/10 · fuentes abiertas sin leer: Palacio Libertad (desde 2026-12-08, 1 d), Complejo Teatral de Buenos Aires (desde 2026-12-08, 1 d); ver el resumen de agenda-diaria.yml
 
 ## Números (medición)
 
