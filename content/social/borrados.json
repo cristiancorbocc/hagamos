@@ -42,5 +42,19 @@
     "stem": "2026-12-09",
     "motivo": "dueño 09/12: reel repetido de las 12:30 (salió dos veces: 15:30 y 15:41 UTC, RED-01); queda el del registro, 1933200814717533",
     "at": "2026-12-09T21:55:02.999Z"
+  },
+  {
+    "network": "youtube",
+    "id": "tOOdv31Kdro",
+    "stem": "2026-12-09",
+    "motivo": "Duplicado del turno de las 12:30 del 09/12: queda XoImPdG7Ysk, el del registro. El 10/12 seguía público.",
+    "at": "2026-12-10T15:30:08.134Z"
+  },
+  {
+    "network": "youtube",
+    "id": "u7fLWf3ts6k",
+    "stem": "2026-12-03",
+    "motivo": "San Telmo repetido (queda el ejemplo jBdD-fLp3ZY). Pendiente del dueño desde el 03/12.",
+    "at": "2026-12-10T15:30:09.362Z"
   }
 ]

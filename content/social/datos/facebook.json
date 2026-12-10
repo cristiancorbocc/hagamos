@@ -1,10 +1,19 @@
 {
-  "fetchedAt": "2026-12-10T13:43:46.691Z",
+  "fetchedAt": "2026-12-10T15:30:10.857Z",
   "account": {
     "followers": 1,
     "likes": 1
   },
   "posts": [
+    {
+      "id": "1483709388158492_122108203983566504",
+      "createdAt": "2026-12-10T15:29:58+0000",
+      "url": "https://www.facebook.com/reel/1142683245195045/",
+      "text": "Núñez más allá de la cancha: el Monumental, Bodegón 1901, Jobs Núñez, La Escuela y Al Fondo Bar.\nLos días de partido o recital el estadio y el bodegón no abren ",
+      "reactions": 0,
+      "comments": 0,
+      "shares": 0
+    },
     {
       "id": "1483709388158492_122108104455566504",
       "createdAt": "2026-12-10T11:00:01+0000",
@@ -172,15 +181,6 @@
       "createdAt": "2026-12-07T18:31:27+0000",
       "url": "https://www.facebook.com/reel/1170682805501019/",
       "text": "Esta tarde de lunes no laborable, 3 paradas al norte de Buenos Aires: las Barrancas de Belgrano, el Parque Saavedra y el Paseo de la Costa de Vicente López. Con",
-      "reactions": 0,
-      "comments": 0,
-      "shares": 0
-    },
-    {
-      "id": "1483709388158492_122105589273566504",
-      "createdAt": "2026-12-07T15:30:39+0000",
-      "url": "https://www.facebook.com/reel/1200488549048690/",
-      "text": "Hoy, lunes no laborable, 4 paseos del oeste de Buenos Aires para hacer sin auto: Plaza Flores y la Basílica, el Barrio Coreano, Versalles (la casa de Mamá Cora,",
       "reactions": 0,
       "comments": 0,
       "shares": 0
