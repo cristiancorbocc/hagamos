@@ -89,6 +89,9 @@ Si se suma una página o un flujo nuevo al sitio, se suma a `scripts/qa-visual.m
 mismo cambio.
 
 ## Decisiones (lo último arriba)
+- 10/12/2026 (auditoría PRO-01 y PRO-02): "¿Con quién salís?" de la portada son links a Armá tu salida con ese
+  público (`salidaConPath`, `src/events/salidaUrl.ts`): planes reales de hoy, no ideas genéricas. El menú no se cambia
+  a ciegas: cada link del menú, la cabecera y el pie manda `nav` (`data-ev-id` = sección); se decide el 31/12 con datos.
 - 08/12/2026 (dueño): Ideas. Subsecciones **A tu medida · Planes caseros · Planes empresariales · Planes familiares ·
   ¿Qué plan va con vos?** (`src/ideas/secciones.ts`; las rutas no cambian). Las pestañas (`IdeasTabs`) van en TODA
   pantalla de Ideas, también en los resultados de A tu medida y en el resultado del test. Toda tarjeta de idea lleva

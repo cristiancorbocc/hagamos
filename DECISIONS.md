@@ -1,5 +1,21 @@
 # DECISIONS — MVP local HAGAMOS (2026-11-10)
 
+## Portada hacia planes reales y menú medido (10/12/2026, auditoría PRO-01, PRO-02 y PRO-06)
+
+- **"¿Con quién salís?"** lleva a Armá tu salida con ese público ya elegido (`/arma-tu-salida?con=amigos`; en pareja,
+  sin `?con=`). Antes corría el recomendador de Ideas: ideas genéricas, 2 de cada 3 para hacer en casa, justo en el
+  botón principal de una guía para salir. Ahora son tres salidas de hoy con una actividad de la agenda y dónde comer
+  cerca. Ideas sigue en el menú. Se mide como `explore` con `salida-<público>` y label `portada`.
+- **Menú:** no se toca a ciegas. Cada link del menú, la cabecera y el pie manda `nav` con la sección (`item_id`) y
+  `menu` o `pie` (`label`). El 31/12, con tres semanas de datos, se decide qué queda en las seis pestañas.
+- **Links con "?…":** el estado que arranca de la dirección se lee con `useEstadoDeLaDireccion` (`src/router.tsx`),
+  nunca en el `useState`. El HTML pre-armado no tiene la parte "?…": leída al hidratar, el link compartido abría con
+  otro chip marcado o el buscador vacío, y React no lo corrige. Lugares y Escapadas abren bien, pero rehaciendo la
+  página: pasarlas al mismo gancho.
+- **Peso:** Ideas y la ficha de cada idea van en su propio trozo (casi nunca son la primera página): el JS inicial pasó
+  de 150,0 a 145,6 kB. Se descartó mover el catálogo a un `import()` que igual se espera siempre: bajaba el número sin
+  bajar lo que se descarga.
+
 ## Subida con compuerta y medición por pieza sin UTM a la vista (10/12/2026, auditoría ING-02 y RED-30)
 
 - **Subida:** la rama `produccion` se descartó con la subida desde GitHub, pero seguía abierto que un commit con tests

@@ -35,8 +35,12 @@ Horas de Buenos Aires (UTC−3).
 
 ## Cambios recientes (lo último arriba)
 
-- **10/12 — Auditoría: seguridad, puntualidad, personas por pieza y compuerta** (informe privado, §9.1 #17, RED-01/02/30,
-  ING-02):
+- **10/12 — Auditoría: seguridad, puntualidad, personas por pieza, compuerta, portada y menú** (informe privado, §9.1
+  #17, RED-01/02/30, ING-02, PRO-01/02/06):
+  - Portada: "¿Con quién salís?" lleva a Armá tu salida con ese público (`?con=amigos`): planes reales de hoy, no ideas
+    genéricas. Menú, cabecera y pie mandan `nav` con la sección (el menú se decide con datos el 31/12). Los links con
+    "?…" de Armá tu salida y `/buscar?q=` abren con lo que piden (`useEstadoDeLaDireccion`, `src/router.tsx`). Ideas va
+    en su propio trozo: JS inicial 145,6 de 150 kB.
   - Seguridad: checkouts con `persist-credentials: false` y el token de Actions solo en los pasos que suben a main
     (`GIT_PUSH_TOKEN`, `scripts/lib/git-token.mjs`); `edge-tts` con hashes; Remotion 4.0.549 (cierra la alerta de `ws`);
     sin claves de X; commits con el mail `noreply`. `gate.mjs` frena si algo vuelve atrás. Cada llave renovada de redes
@@ -52,32 +56,19 @@ Horas de Buenos Aires (UTC−3).
   Frida se veía dos veces porque la curada decía "en el MALBA": volvió al título oficial (`PROTOCOLO_CURADURIA.md`).
 - **10/12 — Subida a Cloudflare desde GitHub** (dueño: «Avancemos con tu recomendación»; `DECISIONS.md`; ver la tabla).
   Después de subir comprueba `version.json`, la portada, la agenda y `/ig`.
-- **10/12 — Turnos fantasma y Pinterest:** `reemplazo.mjs` usa la cadencia del día (`slotsFor`), no los 8 turnos viejos.
-  Pinterest da "The authorization grant is invalid" desde las 09:57 en los dos entornos, en el primer uso de la llave:
-  👤 reconectar una vez (`pendientes-dueno.md`).
-- **10/12 — Google:** el pico del 07–08/12 fue la página del feriado (69 de 87 visitas); sin ella, 6 a 13 por día y
-  subiendo. Search Console: 58 URL sin indexar, por diseño o normales a los 10 días: nada que validar.
+- **10/12 — Turnos fantasma, Pinterest y Google:** `reemplazo.mjs` usa la cadencia del día (`slotsFor`). Pinterest da
+  "The authorization grant is invalid" desde las 09:57: 👤 reconectar una vez (`pendientes-dueno.md`). El pico de Google
+  del 07–08/12 fue la página del feriado; sin ella, 6 a 13 por día y subiendo (58 URL sin indexar: nada que validar).
 - **10/12 — Lo que hizo el dueño** (pedidos con paso a paso; comandos con la ruta completa de Node, regla en `CLAUDE.md`):
-  - Cloudflare: apagó la construcción automática; la subida de GitHub va a producción (`version.json`).
-  - YouTube: token con la App en producción (no vence a los 7 días). Turno de las 12:30: subió y el robot pasó a privado
-    `tOOdv31Kdro` y `u7fLWf3ts6k` (`BaL24Ls9tVY` ya no existe). Miniaturas propias: verificar el canal con teléfono (👤).
-  - Meta: App en el portfolio *Che, Hagamos.* y token del usuario del sistema en `IG_TOKEN` y `FB_TOKEN`. A las 12:30
-    publicaron Instagram (con su historia), Facebook y Threads.
-- **09/12 — Lo grande del día** (detalle en `DECISIONS.md`):
-  - Fotos (CON-01): ninguna ilustrativa con personas reconocibles; afuera Unsplash, bandas y repetidas (79 cambiadas en
-    29 bancos). Lo frenan `referencia.test.ts` y `fotosUnicas.test.ts`. Abierto: la portada repite la foto de Caminito.
-  - Links y bios (`docs/REDES_BUENAS_PRACTICAS.md`): una historia por pieza; bios con `chehagamos.com/ig`, `/tt`, `/yt`,
-    `/fb`, `/th`; posts con `/fb/<ruta>` y `/yt/<ruta>` (302 con la UTM) y Threads con el link en la tarjeta.
-  - Redes sin duplicados (RED-01, RED-02, RED-17, LOOP-01): cada red queda en main apenas publica (`registro.mjs`),
-    YouTube sale en el mismo turno, el guardado reintenta solo; `evolve-formats` y `voz-evolutiva` solo informan hasta 6
-    piezas con datos. Reels de prueba en espera hasta los 200 seguidores (hoy 11). El tope de subidas de YouTube (~10 en
-    24 h) sale en amarillo; los errores de Meta guardan el motivo completo (`meta-errores.mjs`).
-  - SEO-01: 24/12, 25/12, 31/12, 1/1 y Reyes indexables y enlazadas. Alarma de robots cada 15 min con mail al dueño;
-    la tarea de las 9 tira a la papelera los avisos de GitHub que no sirven. Repo privado `hagamos-operacion`: arranca
-    con el reinicio mensual de minutos (dueño: «Yo no quiero pagar»).
-  - Desafío del día (`/juegos/desafio`); agenda con `test:agenda` y repetidos que redirigen (301); Gastronomía con
-    filtros y las 5 estrellas Michelin; TikTok directo en pausa (sin empresa): sigue en bandeja, 6 por día. Auditoría
-    total (privada): meta 10.000 en diciembre y +20 % por mes en 2027 (`goal.mjs`), juegos ≈31 min, River sin cuota.
+  apagó la construcción automática de Cloudflare; YouTube con la App en producción (el robot pasó a privado
+  `tOOdv31Kdro` y `u7fLWf3ts6k`; miniaturas propias: 👤 verificar el canal con teléfono); Meta en el portfolio *Che,
+  Hagamos.* con el token del usuario del sistema en `IG_TOKEN` y `FB_TOKEN` (a las 12:30 salieron IG, FB y Threads).
+- **09/12 — Lo grande del día** (detalle en `DECISIONS.md`): fotos ilustrativas sin personas reconocibles ni Unsplash
+  (CON-01; abierto: la portada repite la foto de Caminito); una historia por pieza, bios `chehagamos.com/ig`… y posts
+  con `/fb/<ruta>` y `/yt/<ruta>` (302 con la UTM); redes sin duplicados (`registro.mjs`, RED-01/02/17, LOOP-01; reels
+  de prueba hasta los 200 seguidores); SEO-01 (fechas indexables); alarma de robots cada 15 min con mail al dueño; repo
+  privado `hagamos-operacion` espera el reinicio mensual de minutos (dueño: «Yo no quiero pagar»); Desafío del día,
+  `test:agenda`, Gastronomía con Michelin, TikTok en bandeja (6 por día) y la auditoría total (meta 10.000, `goal.mjs`).
 - 06–08/12: curaduría con 84 fuentes, orquestador / COO, `/en`, `/juegos`, Ideas y la plantilla de redes (`DECISIONS.md`).
 
 ## Pendiente
@@ -88,7 +79,8 @@ Horas de Buenos Aires (UTC−3).
   personas por día diciembre proyecta ~940: hace falta ~425 por día.
 - Gastronomía: el curador de las 15:00 sigue con 12 recomendados Michelin, 8 Icónicos y los barrios sin nada.
 - Inglés para turistas: faltan ~237 lugares, 7 guías, escapadas, barrios y una agenda "What's on".
-- **JS inicial en 150,0 de 150 kB:** lo próximo que sume al paquete principal necesita liberar peso antes (PRO-01, PRO-02).
+- JS inicial en 145,6 de 150 kB (Ideas va aparte desde el 10/12). Lugares y Escapadas abren bien un link con `?tipo=`,
+  pero React rehace la página al hidratar: pasarlas a `useEstadoDeLaDireccion` (resto de PRO-06).
 - Escapadas (33 fichas): candidatas Brandsen, Azcuénaga, Villa Ruiz, Roque Pérez, Punta Indio. Sumar `turismomagdalena`
   a `.cspell/palabras.txt`.
 - Feriados de redes: 25/12 y 1/1 tienen 2 reservas al aire libre; sumar más (con `abreFeriado`) antes del 20/12.
@@ -112,8 +104,7 @@ Horas de Buenos Aires (UTC−3).
 - Fotos: 31 lugares sin `extra`; 48 de porteños con foto libre; banco visual con 63 de Pexels y 14 libres (sumar
   atmosféricas o fotos del dueño).
 - CI: los cambios en `content/**` no pasan el control completo en GitHub y la subida no corre tests para ellos; los
-  curadores corren `npm run check` antes de pushear.
-- GA4 limpio desde el 08/12 (`docs/AUDITORIA_ANALYTICS.md`); `?equipo=1` marca dispositivos del equipo.
+  curadores corren `npm run check` antes de pushear. GA4 limpio desde el 08/12 (`?equipo=1` marca al equipo).
 
 ## Próximos pasos
 
@@ -130,3 +121,5 @@ Horas de Buenos Aires (UTC−3).
 6. Lunes 14/12: primera corrida de `evolve-formats.mjs` en solo informe y lectura de `content/social/reels-prueba.md`.
    LOOP-01 de fondo: pruebas acumulativas, vistas como percentil por red y los scores 3 y 2 de los fijos como "sin dato".
 7. Seguir sumando 10–15 lugares por día hasta la meta 10x (750).
+8. 31/12: decidir el menú con `nav` (GA4, `item_id` y `label`) y ver cuántos siguen de "¿Con quién salís?"
+   (`explore`, `salida-*`) a una ficha o a Cómo llegar (PRO-01, PRO-02).

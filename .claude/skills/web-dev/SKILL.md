@@ -10,6 +10,9 @@ Sitio estático: React 19 + Vite + TypeScript strict, prerenderizado. Sin backen
 ## Flujo de una página
 
 1. `src/main.tsx` precarga la ruta (`preloadRoute.ts`) y **hidrata** con `hydrateRoot` (si no coincide, rehace y marca `data-hidratacion`); `src/entry-server.tsx` renderiza en el build (SSR).
+   Estado que arranca de la dirección (`?con=`, `?q=`, `?tipo=`): con `useEstadoDeLaDireccion` (`src/router.tsx`), nunca
+   leyendo `window.location.search` en un `useState` (10/12/2026, auditoría PRO-06): el HTML pre-armado no tiene "?…" y
+   React no corrige los atributos al hidratar (el link abría con otro chip marcado). Test: `src/test/hidratacion-url.test.tsx`.
 2. `scripts/prerender.mjs` recorre todas las rutas → `dist/<ruta>/index.html` con `<title>`, meta, JSON-LD
    (`src/seo/`), más `sitemap.xml`, `llms.txt`, `llms-full.txt` y `/api/*.json`.
 3. Router propio, sin librerías: `src/router.tsx` (`matchRoute(path)` → `{ name, ... }`, `Link`, `useRouter`).
