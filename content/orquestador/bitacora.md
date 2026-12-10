@@ -3,6 +3,15 @@
 Lo más nuevo arriba. Cada entrada: estado general, qué se despachó a quién, qué se verificó (con el número), la
 mejora del día y lo que queda a verificar. Rol: `.claude/agents/orquestador.md`.
 
+## Orquestador (09/12/2026 23:30) · cierre
+
+**Estado: 🟡** (rojo solo Pinterest, depende del dueño; ya está en `pendientes-dueno.md`).
+
+- **Redes:** 8 de 8 turnos de hoy salieron en las 5 redes (parte 23:37). Cola de 24 h completa (`cobertura.mjs --horas 24`) y `validate.mjs 2026-12-10` en verde.
+- **Agenda:** 0 planes vencidos para mañana (229 curados). Amarillo: cobertura 277/300 (Feria 0/10, stand-up 4/10); Palacio Libertad y Complejo Teatral sin leer desde 08/12 → lo ve el curador a la 01:00.
+- **Alarmas abiertas:** ninguna. Sin despachos ni cambios de código.
+- **A verificar mañana:** Pinterest tras las claves en Secrets; cobertura de Feria y stand-up.
+
 ## Orquestador (09/12/2026 11:30) · corrida completa (miércoles: SEO/GEO/AEO)
 
 **Estado: 🔴 → 🟡** (queda en rojo solo Pinterest, que depende del dueño).
