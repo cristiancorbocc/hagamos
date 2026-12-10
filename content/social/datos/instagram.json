@@ -1,12 +1,28 @@
 {
-  "fetchedAt": "2026-12-10T23:28:54.122Z",
+  "fetchedAt": "2026-12-10T23:44:21.351Z",
   "account": {
     "id": "17841440453287173",
     "followers_count": 15,
     "follows_count": 2,
-    "media_count": 56
+    "media_count": 57
   },
   "media": [
+    {
+      "id": "18348407866259750",
+      "caption": "Un almacén de 1769 que hoy es una de las tanguerías más tradicionales de San Telmo.\n\nEl Viejo Almacén, en Independencia 303: el edificio funcionaba como almacén",
+      "comments_count": 0,
+      "like_count": 0,
+      "media_type": "VIDEO",
+      "permalink": "https://www.instagram.com/reel/DgyVhWCzUyl/",
+      "timestamp": "2026-12-10T23:29:50+0000",
+      "insights": {
+        "reach": 0,
+        "views": 0,
+        "saved": 0,
+        "shares": 0,
+        "total_interactions": 0
+      }
+    },
     {
       "id": "18360633442173890",
       "caption": "Tres bares notables con historia para una tarde de semana, de la tercera a la primera.\n\n3. 36 Billares: más de un siglo en la Avenida de Mayo, con billares en e",
@@ -64,7 +80,7 @@
       "permalink": "https://www.instagram.com/reel/Dgw_lZ1yBT0/",
       "timestamp": "2026-12-10T10:59:20+0000",
       "insights": {
-        "reach": 103,
+        "reach": 104,
         "views": 113,
         "saved": 0,
         "shares": 0,
@@ -152,7 +168,7 @@
       "permalink": "https://www.instagram.com/p/DgvOavOoLWJ/",
       "timestamp": "2026-12-09T18:29:51+0000",
       "insights": {
-        "reach": 4,
+        "reach": 5,
         "views": 8,
         "saved": 0,
         "shares": 0,
@@ -168,7 +184,7 @@
       "permalink": "https://www.instagram.com/reel/Dgu6_1kgG5_/",
       "timestamp": "2026-12-09T15:40:37+0000",
       "insights": {
-        "reach": 97,
+        "reach": 98,
         "views": 114,
         "saved": 0,
         "shares": 0,
@@ -208,7 +224,7 @@
       "permalink": "https://www.instagram.com/reel/DguazCLqRyq/",
       "timestamp": "2026-12-09T10:59:02+0000",
       "insights": {
-        "reach": 36,
+        "reach": 37,
         "views": 38,
         "saved": 0,
         "shares": 0,
@@ -288,7 +304,7 @@
       "permalink": "https://www.instagram.com/p/DgszwHZDF2u/",
       "timestamp": "2026-12-08T19:58:10+0000",
       "insights": {
-        "reach": 3,
+        "reach": 4,
         "views": 5,
         "saved": 0,
         "shares": 0,
@@ -304,7 +320,7 @@
       "permalink": "https://www.instagram.com/reel/DgsVAvQBXfg/",
       "timestamp": "2026-12-08T15:30:01+0000",
       "insights": {
-        "reach": 59,
+        "reach": 60,
         "views": 73,
         "saved": 1,
         "shares": 0,
@@ -322,22 +338,6 @@
       "insights": {
         "reach": 4,
         "views": 11,
-        "saved": 0,
-        "shares": 0,
-        "total_interactions": 0
-      }
-    },
-    {
-      "id": "18027391580712108",
-      "caption": "Si hoy, último día del finde XL, te quedás en casa, perdiste. 3 salidas de día para cerrar sin trasnochar:\n\nCasco de San Isidro: catedral neogótica y casonas\nPa",
-      "comments_count": 0,
-      "like_count": 0,
-      "media_type": "VIDEO",
-      "permalink": "https://www.instagram.com/reel/Dgr3xzcCFq9/",
-      "timestamp": "2026-12-08T11:14:32+0000",
-      "insights": {
-        "reach": 86,
-        "views": 94,
         "saved": 0,
         "shares": 0,
         "total_interactions": 0
