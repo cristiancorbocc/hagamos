@@ -28,9 +28,9 @@ número 1 del mundo para Buenos Aires (best-in-class). HAGAMOS es nombre de trab
 - React 19 + Vite + TypeScript strict, CSS plano (`src/styles/app.css`), sin backend, DB, login ni API de IA en el sitio.
 - Prerender SSR (`src/entry-server.tsx` + `scripts/prerender.mjs`) → `dist/` estático.
 - Hosting: Cloudflare Pages desde `main` (push = publica en ~2 min). Desde el 10/12/2026, GitHub arma el sitio y lo sube
-  con Wrangler (`subida-cloudflare.yml`, sin el tope de 500 de Cloudflare). Un robot que sube algo que se ve en el sitio
-  pide la subida con `scripts/subida/cloudflare.mjs avisar`. `functions/_middleware.ts`: cabeceras y redirecciones (no
-  tocar sin `appsec-hardening-guardian`).
+  con Wrangler (`subida-cloudflare.yml`, sin el tope de 500 de Cloudflare; si cambió código del sitio, lint y tests
+  antes). Un robot que sube algo que se ve en el sitio pide la subida con `scripts/subida/cloudflare.mjs avisar`.
+  `functions/_middleware.ts`: cabeceras y redirecciones (no tocar sin `appsec-hardening-guardian`).
 - Datos en TS/JSON dentro del repo; recomendador determinístico (`src/domain/`).
 - Analytics: GA4 sin datos personales (`src/analytics/`). Indexación prendida (decisión del dueño 30/11/2026).
 - Robots: GitHub Actions (repo público desde 06/12/2026 → minutos gratis) + rutinas de Claude en la nube.
@@ -85,6 +85,7 @@ número 1 del mundo para Buenos Aires (best-in-class). HAGAMOS es nombre de trab
 | `scripts/social/publish.mjs` | Publica la cola en IG, FB, TikTok, YouTube y Threads (horarios fijos: 6 por día desde el 10/12/2026) |
 | `scripts/social/pinterest.mjs`, `pinterest-auth.mjs` | Pinterest con estrategia propia (5 pines por día, no copia la cola; `dry-run`) y conexión OAuth (`--demo` graba la demo en el navegador) |
 | `scripts/social/threads.mjs` | Threads texto primero: copy ≤480, regla de 4 h, sin repetir, `dry-run` con el payload |
+| `scripts/social/puntualidad.mjs`, `por-pieza.mjs` | Puntualidad por red, turno y día (y registros perdidos); personas al sitio por pieza (`utm_content` o página y día) |
 | `scripts/social/video.mjs`, `render.mjs`, `sheet.mjs` | Video (ffmpeg/Remotion), placas y hoja de cuadros |
 | `scripts/social/validate.mjs`, `variedad.mjs`, `calidad.mjs` | Controles de cada publicación |
 | `scripts/social/seleccionar.mjs`, `contexto-temporal.mjs` | Contexto calendario de cada turno (feriados de `content/feriados-ar.json`, finde XL, after office, clima) y candidatos; `--simular <pieza>` |

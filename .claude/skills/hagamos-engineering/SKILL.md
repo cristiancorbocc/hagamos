@@ -28,3 +28,9 @@ estático (`src/entry-server.tsx` + `scripts/prerender.mjs`), Cloudflare Pages p
 - Robots que suben a main desde un workflow: `node scripts/social/guardar.mjs -m "<mensaje>" <rutas>` (4 intentos,
   choques resueltos: publicado se une por red, métricas con la bajada más nueva, el resto gana la corrida). Nunca un
   `git pull` + `git push` suelto: un choque los hace fallar los 3 intentos igual (09/12/2026, corrida 48336646105).
+- Workflows (10/12/2026, auditoría SEG-02): checkout siempre con `persist-credentials: false`; el token de Actions va
+  solo en el `env:` del paso que sube a main, como `GIT_PUSH_TOKEN: ${{ github.token }}`, y nunca en un paso que corre
+  `npm ci`, `npx` o `pip install`. pip con versiones y hashes fijos (`requirements-tts.txt`). Lo frena `gate.mjs`.
+- Subida a producción (10/12/2026, ING-02): si cambió código del sitio (`CODIGO_SITIO` en `scripts/subida/cloudflare.mjs`)
+  desde lo que está en el aire, `subida-cloudflare.yml` corre lint y tests antes del build; en rojo no sube. Un archivo
+  nuevo que entre al build fuera de `src/` (como `scripts/og-finde.mjs`) se suma a `CODIGO_SITIO`.

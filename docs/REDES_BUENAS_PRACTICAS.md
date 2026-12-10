@@ -106,6 +106,10 @@ ninguno muestra `?utm_…`, y la medición en GA4 sigue (es obligatoria).
   y el `fbclid` (`linkDePost` en `functions/_middleware.ts`). Los informes no cambian.
 - **Por qué no se mide por referrer:** en GA4, 3 de las 4 visitas de Threads llegaron con referrer de `facebook.com`.
   Sin UTM, Threads se mezclaría con Facebook.
+- **Qué pieza trajo a cada persona** (10/12/2026, auditoría RED-30): donde la URL no se lee, el link lleva la pieza en
+  `utm_content` (tarjeta de Threads y sticker de la historia: el `stem`; pines: tipo y diseño, como `lugar-b`). En los
+  links que se leen no se suma nada: `scripts/social/por-pieza.mjs` reparte esas visitas por página y día (la pieza de
+  esa red que llevaba ahí y salió hasta 2 días antes) y cuenta personas desde Argentina. Lo muestra `LEARNINGS.md`.
 - **Respaldo:** una ruta que el sitio no aceptaría como link corto (mayúsculas, acentos, puntos, la portada) va larga,
   con UTM. Nunca sale un link corto roto.
 - **Se controla en:**

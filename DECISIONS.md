@@ -1,5 +1,17 @@
 # DECISIONS — MVP local HAGAMOS (2026-11-10)
 
+## Subida con compuerta y medición por pieza sin UTM a la vista (10/12/2026, auditoría ING-02 y RED-30)
+
+- **Subida:** la rama `produccion` se descartó con la subida desde GitHub, pero seguía abierto que un commit con tests
+  en rojo saliera si el build pasaba. Ahora, si entre lo que está en el aire y el `main` que se sube cambió código del
+  sitio, la subida corre lint y tests antes del build; en rojo no sube y queda la versión anterior (la alarma avisa con
+  2 rojos seguidos). El contenido de los robots sale sin esa espera, como hasta hoy en el CI: así un test roto no frena
+  las placas ni los videos que necesitan las redes. Si no se puede saber qué cambió, corren los tests por las dudas.
+- **Qué pieza trae personas:** el dueño no quiere UTM a la vista (09/12: «quedan horribles las utms»). Por eso la pieza
+  va en `utm_content` solo donde la URL no se lee (tarjeta de Threads, sticker de la historia y pines). Los links que se
+  leen quedan como están, y sus visitas se reparten por página y día (`scripts/social/por-pieza.mjs`). Se cuentan
+  personas desde Argentina, porque los lectores de links de Meta entran desde centros de datos de afuera.
+
 ## Repo privado sin pagar (10/12/2026, dueño)
 
 «Yo no quiero pagar». El repo privado `hagamos-operacion` no arranca porque los minutos gratis de Actions para repos

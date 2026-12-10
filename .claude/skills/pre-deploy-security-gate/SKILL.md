@@ -13,7 +13,9 @@ npm run seguridad -- --prod         # + compara las cabeceras reales de www.cheh
 npm run seguridad -- --historial    # + secretos en todo el historial de git (auditoría completa: skill security-audit)
 ```
 Desde el 06/12/2026 también frena workflows sin `permissions:`, con `pull_request_target`/`workflow_run` o con
-`${{ github.event.* }}` interpolado, y claves de Firecrawl (`fc-…`).
+`${{ github.event.* }}` interpolado, y claves de Firecrawl (`fc-…`). Desde el 10/12/2026 (auditoría SEG-02 y SEG-04):
+checkouts sin `persist-credentials: false`, el token de Actions en el `env:` del job o en un paso que corre `npm ci`,
+`npx` o `pip install`, pip sin versión fija, y `npm audit` también en `remotion/` (tiene su propio lockfile).
 
 CI corre `npm run seguridad` en cada push (`.github/workflows/ci.yml`).
 
