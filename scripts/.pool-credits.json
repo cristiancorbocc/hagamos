@@ -14,11 +14,11 @@
   "page": "https://commons.wikimedia.org/wiki/File:Centro_Cultural_Kirchner_2016.jpg"
  },
  "sala-palacio-libertad-03": {
-  "file": "Centro Cultural Kirchner - Cúpula Iluminada.jpg",
-  "author": "Lorena Cacciola",
-  "license": "CC BY-SA 4.0",
-  "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
-  "page": "https://commons.wikimedia.org/wiki/File:Centro_Cultural_Kirchner_-_C%C3%BApula_Iluminada.jpg"
+  "file": "Palacio de Correos Ciudad de Buenos Aires.JPG",
+  "author": "Albano Azarian",
+  "license": "CC BY-SA 3.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+  "page": "https://commons.wikimedia.org/wiki/File:Palacio_de_Correos_Ciudad_de_Buenos_Aires.JPG"
  },
  "sala-palacio-libertad-04": {
   "file": "Centro Cultural Nestor C. Kirchner.jpg",
@@ -153,27 +153,6 @@
   "licenseUrl": "",
   "page": "https://commons.wikimedia.org/wiki/File:Teatro_General_San_Mart%C3%ADn_(hall).JPG"
  },
- "sala-san-martin-03": {
-  "file": "Juan Batlle Planas - Teatro General San Martín (mural).JPG",
-  "author": "Foto de Roblespepe; el mural que se ve en el hall es de Juan Batlle Planas",
-  "license": "CC BY-SA 4.0",
-  "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
-  "page": "https://commons.wikimedia.org/wiki/File:Juan_Batlle_Planas_-_Teatro_General_San_Mart%C3%ADn_(mural).JPG"
- },
- "sala-san-martin-04": {
-  "file": "Juan Batlle Planas - Teatro General San Martín (mural)(3).JPG",
-  "author": "Foto de Roblespepe; el mural que se ve en el hall es de Juan Batlle Planas",
-  "license": "CC BY-SA 4.0",
-  "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
-  "page": "https://commons.wikimedia.org/wiki/File:Juan_Batlle_Planas_-_Teatro_General_San_Mart%C3%ADn_(mural)(3).JPG"
- },
- "sala-usina-01": {
-  "file": "Usina del Arte en La Noche de los Museos 2022.jpg",
-  "author": "Mauro Alfieri",
-  "license": "CC BY-SA 2.5",
-  "licenseUrl": "https://creativecommons.org/licenses/by-sa/2.5",
-  "page": "https://commons.wikimedia.org/wiki/File:Usina_del_Arte_en_La_Noche_de_los_Museos_2022.jpg"
- },
  "sala-usina-02": {
   "file": "Usina del Arte 07.JPG",
   "author": "Gelpgim22 (Sergio Moises Panei Pitrau)",
@@ -202,13 +181,6 @@
   "licenseUrl": "https://creativecommons.org/licenses/by/2.0",
   "page": "https://commons.wikimedia.org/wiki/File:Centro_Cultural_Recoleta_2012.jpg"
  },
- "sala-recoleta-03": {
-  "file": "Centro Cultural Recoleta, Buenos Aires.jpg",
-  "author": "Gobierno de la Ciudad de Buenos Aires",
-  "license": "CC BY 2.5 ar",
-  "licenseUrl": "https://creativecommons.org/licenses/by/2.5/ar/deed.en",
-  "page": "https://commons.wikimedia.org/wiki/File:Centro_Cultural_Recoleta,_Buenos_Aires.jpg"
- },
  "sala-planetario-01": {
   "file": "Planetario Galileo Galilei-capturemind.jpg",
   "author": "Mariano Gilioli",
@@ -223,33 +195,12 @@
   "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
   "page": "https://commons.wikimedia.org/wiki/File:Planetario_%22Galileo_Galilei%22_02.jpg"
  },
- "sala-planetario-03": {
-  "file": "Planetario \"Galileo Galilei\" 01.jpg",
-  "author": "Martín A. Aurand",
-  "license": "CC BY-SA 4.0",
-  "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
-  "page": "https://commons.wikimedia.org/wiki/File:Planetario_%22Galileo_Galilei%22_01.jpg"
- },
- "sala-moderno-01": {
-  "file": "Museo de Arte Moderno de Buenos Aires, San Telmo.jpg",
-  "author": "Banfield",
-  "license": "CC BY-SA 2.5 ar",
-  "licenseUrl": "https://creativecommons.org/licenses/by-sa/2.5/ar/deed.en",
-  "page": "https://commons.wikimedia.org/wiki/File:Museo_de_Arte_Moderno_de_Buenos_Aires,_San_Telmo.jpg"
- },
  "sala-moderno-02": {
   "file": "Museo de Arte Moderno de Buenos Aires.jpg",
   "author": "Claudio Elias",
   "license": "Public domain",
   "licenseUrl": "",
   "page": "https://commons.wikimedia.org/wiki/File:Museo_de_Arte_Moderno_de_Buenos_Aires.jpg"
- },
- "sala-moderno-03": {
-  "file": "Museo de Arte Moderno Buenos Aires San Telmo.jpg",
-  "author": "Lucas Alejo123",
-  "license": "CC BY-SA 4.0",
-  "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
-  "page": "https://commons.wikimedia.org/wiki/File:Museo_de_Arte_Moderno_Buenos_Aires_San_Telmo.jpg"
  },
  "sala-movistar-01": {
   "file": "Movistar Arena junio de 2025 - BugWarp 04.jpg",
@@ -348,13 +299,6 @@
   "license": "CC BY-SA 3.0",
   "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0",
   "page": "https://commons.wikimedia.org/wiki/File:Vienna_-_Vienna_Opera_main_auditorium_-_9799.jpg"
- },
- "teatro-27": {
-  "file": "Sarria 0024.jpg",
-  "author": "Imaxe cedida polo Arquivo histórico de Sarria. Publish by: MPereiro",
-  "license": "CC BY-SA 3.0",
-  "licenseUrl": "http://creativecommons.org/licenses/by-sa/3.0/",
-  "page": "https://commons.wikimedia.org/wiki/File:Sarria_0024.jpg"
  },
  "musica-01": {
   "file": "Beach-Please-2022-crowd-stage-lights-night-performance.jpg",
@@ -496,13 +440,6 @@
   "licenseUrl": "http://creativecommons.org/publicdomain/zero/1.0/deed.en",
   "page": "https://commons.wikimedia.org/wiki/File:Mayan_Theater_(Denver),_Main_Screen,_2025.jpg"
  },
- "cine-02": {
-  "file": "Cygnet Revival Cinema 20250222 - GN 03.jpg",
-  "author": "Gnangarra",
-  "license": "CC BY-SA 4.0",
-  "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
-  "page": "https://commons.wikimedia.org/wiki/File:Cygnet_Revival_Cinema_20250222_-_GN_03.jpg"
- },
  "cine-03": {
   "file": "Nazrul Tirtha screen 1 interior 01.jpg",
   "author": "Projjal Moitra",
@@ -516,13 +453,6 @@
   "license": "CC BY-SA 4.0",
   "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
   "page": "https://commons.wikimedia.org/wiki/File:Nazrul_Tirtha_screen_1_interior_02.jpg"
- },
- "cine-05": {
-  "file": "The Cinema Beckenham 2018-11-17.jpg",
-  "author": "JOHN K THORNE",
-  "license": "Public domain",
-  "licenseUrl": "",
-  "page": "https://commons.wikimedia.org/wiki/File:The_Cinema_Beckenham_2018-11-17.jpg"
  },
  "cine-06": {
   "file": "4DX seats in cinema (motion and environmental effects synced with the on-screen action) bench rows in a movie theater hall Kinostoler kinosal Kilden kino Tønsberg, Norway 2023 IMG 7849.jpg",
@@ -539,11 +469,11 @@
   "page": "https://commons.wikimedia.org/wiki/File:Ladies%27_ballroom_shoes,_Tango_Shoes_2.jpg"
  },
  "danza-02": {
-  "file": "Festival mundial de Tango en Buenos Aires, Argentina.jpg",
-  "author": "virginiainnocenti",
-  "license": "CC BY 2.0",
-  "licenseUrl": "https://creativecommons.org/licenses/by/2.0",
-  "page": "https://commons.wikimedia.org/wiki/File:Festival_mundial_de_Tango_en_Buenos_Aires,_Argentina.jpg"
+  "file": "Tangoskor. Ett par damskor samt ett par högklackade damskor - Nordiska Museet - NMA.0059029.jpg",
+  "author": "Autor desconocido",
+  "license": "CC BY 3.0 no",
+  "licenseUrl": "https://creativecommons.org/licenses/by/3.0/no/deed.en",
+  "page": "https://commons.wikimedia.org/wiki/File:Tangoskor._Ett_par_damskor_samt_ett_par_h%C3%B6gklackade_damskor_-_Nordiska_Museet_-_NMA.0059029.jpg"
  },
  "danza-03": {
   "file": "Tango blurred.jpg",
@@ -567,11 +497,11 @@
   "page": "https://commons.wikimedia.org/wiki/File:Pointe_shoes.jpg"
  },
  "danza-07": {
-  "file": "Tango on ice.jpg",
-  "author": "IngerSalmi",
-  "license": "CC BY-SA 4.0",
-  "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
-  "page": "https://commons.wikimedia.org/wiki/File:Tango_on_ice.jpg"
+  "file": "Dance Studio First.jpg",
+  "author": "Douglas P. Perkins",
+  "license": "CC BY 3.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by/3.0",
+  "page": "https://commons.wikimedia.org/wiki/File:Dance_Studio_First.jpg"
  },
  "danza-09": {
   "file": "Pointe shoe wear.jpg",
@@ -580,26 +510,12 @@
   "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0",
   "page": "https://commons.wikimedia.org/wiki/File:Pointe_shoe_wear.jpg"
  },
- "danza-10": {
-  "file": "Silver pointe shoe pendants.JPG",
-  "author": "Mauro Cateb",
-  "license": "CC BY-SA 3.0",
-  "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0",
-  "page": "https://commons.wikimedia.org/wiki/File:Silver_pointe_shoe_pendants.JPG"
- },
  "danza-11": {
   "file": "KC Ballet 2nd 7 (6214300409).jpg",
   "author": "KCBalletMedia",
   "license": "CC BY 2.0",
   "licenseUrl": "https://creativecommons.org/licenses/by/2.0",
   "page": "https://commons.wikimedia.org/wiki/File:KC_Ballet_2nd_7_(6214300409).jpg"
- },
- "danza-12": {
-  "file": "Encuentro de Tango de Villa Espil.jpg",
-  "author": "Ogallo2017",
-  "license": "CC BY-SA 4.0",
-  "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
-  "page": "https://commons.wikimedia.org/wiki/File:Encuentro_de_Tango_de_Villa_Espil.jpg"
  },
  "fiesta-02": {
   "file": "Kazantip, Popovka, Crimea, Techno dance floor at night, Red lights.jpg",
@@ -636,13 +552,6 @@
   "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0",
   "page": "https://commons.wikimedia.org/wiki/File:Marionettes_in_line.jpg"
  },
- "infantil-05": {
-  "file": "PloenMarionetten 1.jpg",
-  "author": "Jürgen Howaldt",
-  "license": "CC BY-SA 2.0 de",
-  "licenseUrl": "https://creativecommons.org/licenses/by-sa/2.0/de/deed.en",
-  "page": "https://commons.wikimedia.org/wiki/File:PloenMarionetten_1.jpg"
- },
  "exposicion-01": {
   "file": "HKU 香港大學美術博物館 Art Gallery T T Tsui exhibition hall interior April 2018 LGM visitor.jpg",
   "author": "Guangywatchwii",
@@ -651,18 +560,18 @@
   "page": "https://commons.wikimedia.org/wiki/File:HKU_%E9%A6%99%E6%B8%AF%E5%A4%A7%E5%AD%B8%E7%BE%8E%E8%A1%93%E5%8D%9A%E7%89%A9%E9%A4%A8_Art_Gallery_T_T_Tsui_exhibition_hall_interior_April_2018_LGM_visitor.jpg"
  },
  "exposicion-02": {
-  "file": "New Art Gallery Walsall - interior 14 - Art Library optimized.jpg",
-  "author": "Andy Mabbett",
-  "license": "CC BY-SA 4.0",
-  "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
-  "page": "https://commons.wikimedia.org/wiki/File:New_Art_Gallery_Walsall_-_interior_14_-_Art_Library_optimized.jpg"
+  "file": "Pinacoteca de São Paulo 6.jpg",
+  "author": "Wilfredo Rodríguez (Wilfredor)",
+  "license": "CC0",
+  "licenseUrl": "http://creativecommons.org/publicdomain/zero/1.0/deed.en",
+  "page": "https://commons.wikimedia.org/wiki/File:Pinacoteca_de_S%C3%A3o_Paulo_6.jpg"
  },
  "exposicion-03": {
-  "file": "HKU 香港大學美術博物館 Art Gallery Exhibition hall TT Tsui Building June 2017 IX1 09 visitors.jpg",
-  "author": "Akw OHhaks",
+  "file": "Pinacoteca Vaticana, Sala X, Tiziano e i veneti del '500 -FG01.jpg",
+  "author": "Fabrizio Garrisi",
   "license": "CC BY-SA 4.0",
   "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
-  "page": "https://commons.wikimedia.org/wiki/File:HKU_%E9%A6%99%E6%B8%AF%E5%A4%A7%E5%AD%B8%E7%BE%8E%E8%A1%93%E5%8D%9A%E7%89%A9%E9%A4%A8_Art_Gallery_Exhibition_hall_TT_Tsui_Building_June_2017_IX1_09_visitors.jpg"
+  "page": "https://commons.wikimedia.org/wiki/File:Pinacoteca_Vaticana,_Sala_X,_Tiziano_e_i_veneti_del_%27500_-FG01.jpg"
  },
  "exposicion-04": {
   "file": "Interior of Christchurch Art Gallery, New Zealand 01.jpg",
@@ -686,11 +595,11 @@
   "page": "https://commons.wikimedia.org/wiki/File:G39_art_gallery,_Roath,_Cardiff_(interior).jpg"
  },
  "exposicion-07": {
-  "file": "HKU 香港大學美術博物館 Art Gallery Exhibition hall TT Tsui Building interior visitor n stairs June 2017 IX1.jpg",
-  "author": "Akw OHhaks",
+  "file": "00- Sala 22, Pinacoteca Nazionale di Siena.jpg",
+  "author": "Fabrizio Garrisi",
   "license": "CC BY-SA 4.0",
   "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
-  "page": "https://commons.wikimedia.org/wiki/File:HKU_%E9%A6%99%E6%B8%AF%E5%A4%A7%E5%AD%B8%E7%BE%8E%E8%A1%93%E5%8D%9A%E7%89%A9%E9%A4%A8_Art_Gallery_Exhibition_hall_TT_Tsui_Building_interior_visitor_n_stairs_June_2017_IX1.jpg"
+  "page": "https://commons.wikimedia.org/wiki/File:00-_Sala_22,_Pinacoteca_Nazionale_di_Siena.jpg"
  },
  "exposicion-08": {
   "file": "An Empty Gallery in Leeds Art Gallery - geograph.org.uk - 7848134.jpg",
@@ -721,11 +630,11 @@
   "page": "https://commons.wikimedia.org/wiki/File:Kelvingrove_Art_Gallery_and_Museum_-_interior_-_2025-04-17_01.jpg"
  },
  "exposicion-12": {
-  "file": "The Great Exhibition Hall - Century of Trams Exhibition - National Tramway Museum - Crich - Leamington & Warwick 1 (15207547049).jpg",
-  "author": "Elliott Brown from Birmingham, United Kingdom",
-  "license": "CC BY-SA 2.0",
-  "licenseUrl": "https://creativecommons.org/licenses/by-sa/2.0",
-  "page": "https://commons.wikimedia.org/wiki/File:The_Great_Exhibition_Hall_-_Century_of_Trams_Exhibition_-_National_Tramway_Museum_-_Crich_-_Leamington_%26_Warwick_1_(15207547049).jpg"
+  "file": "Renacimiento en el Museo de Bellas Artes de Sevilla.jpg",
+  "author": "Jl FilpoC",
+  "license": "CC BY-SA 4.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+  "page": "https://commons.wikimedia.org/wiki/File:Renacimiento_en_el_Museo_de_Bellas_Artes_de_Sevilla.jpg"
  },
  "exposicion-13": {
   "file": "Special Exhibition Hall of the Kyoto National Museum 20051112-01.jpg",
@@ -735,11 +644,11 @@
   "page": "https://commons.wikimedia.org/wiki/File:Special_Exhibition_Hall_of_the_Kyoto_National_Museum_20051112-01.jpg"
  },
  "exposicion-14": {
-  "file": "Special Exhibition Hall of the Kyoto National Museum 20051112-02.jpg",
-  "author": "ja:利用者:663highland",
-  "license": "CC BY-SA 3.0",
-  "licenseUrl": "http://creativecommons.org/licenses/by-sa/3.0/",
-  "page": "https://commons.wikimedia.org/wiki/File:Special_Exhibition_Hall_of_the_Kyoto_National_Museum_20051112-02.jpg"
+  "file": "Milwaukee Art Museum February 2023 52 (The Modern Collection).jpg",
+  "author": "Michael Barera",
+  "license": "CC BY-SA 4.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+  "page": "https://commons.wikimedia.org/wiki/File:Milwaukee_Art_Museum_February_2023_52_(The_Modern_Collection).jpg"
  },
  "exposicion-15": {
   "file": "Kelvingrove Art Gallery and Museum Central Hall.jpg",
@@ -756,18 +665,18 @@
   "page": "https://commons.wikimedia.org/wiki/File:Deutsches_Historisches_Museum,_Berlin-Mitte,_170128,_ako.jpg"
  },
  "exposicion-17": {
-  "file": "The Great Exhibition Hall - Century of Trams Exhibition - National Tramway Museum - Crich - Sheffield 15 (15371276156).jpg",
-  "author": "Elliott Brown from Birmingham, United Kingdom",
-  "license": "CC BY-SA 2.0",
-  "licenseUrl": "https://creativecommons.org/licenses/by-sa/2.0",
-  "page": "https://commons.wikimedia.org/wiki/File:The_Great_Exhibition_Hall_-_Century_of_Trams_Exhibition_-_National_Tramway_Museum_-_Crich_-_Sheffield_15_(15371276156).jpg"
+  "file": "Salle des Sept-Mètres 2.jpg",
+  "author": "Tangopaso",
+  "license": "Public domain",
+  "licenseUrl": "",
+  "page": "https://commons.wikimedia.org/wiki/File:Salle_des_Sept-M%C3%A8tres_2.jpg"
  },
  "exposicion-18": {
-  "file": "The Great Exhibition Hall - Century of Trams Exhibition - National Tramway Museum - Crich - clock (15357873496).jpg",
-  "author": "Elliott Brown from Birmingham, United Kingdom",
-  "license": "CC BY-SA 2.0",
-  "licenseUrl": "https://creativecommons.org/licenses/by-sa/2.0",
-  "page": "https://commons.wikimedia.org/wiki/File:The_Great_Exhibition_Hall_-_Century_of_Trams_Exhibition_-_National_Tramway_Museum_-_Crich_-_clock_(15357873496).jpg"
+  "file": "The Large Italian Skylight Room 3.JPG",
+  "author": "Chatsam",
+  "license": "CC BY-SA 3.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+  "page": "https://commons.wikimedia.org/wiki/File:The_Large_Italian_Skylight_Room_3.JPG"
  },
  "exposicion-19": {
   "file": "HKU Mid-levels Fung Ping Shan art museum F S Drake Gallery interior.JPG",
@@ -819,11 +728,11 @@
   "page": "https://commons.wikimedia.org/wiki/File:Changsha_Museum_and_Changsha_Planning_Exhibition_Hall_2023040212.jpg"
  },
  "exposicion-26": {
-  "file": "Art Zhyzhal 2014 exhibition in Minsk Center of Contemporary Art.JPG",
-  "author": "Tatiana Markina",
-  "license": "CC BY-SA 2.0",
-  "licenseUrl": "https://creativecommons.org/licenses/by-sa/2.0",
-  "page": "https://commons.wikimedia.org/wiki/File:Art_Zhyzhal_2014_exhibition_in_Minsk_Center_of_Contemporary_Art.JPG"
+  "file": "Sculpture hall in National Art Museum of Azerbaijan.JPG",
+  "author": "Urek Meniashvili",
+  "license": "CC BY-SA 3.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+  "page": "https://commons.wikimedia.org/wiki/File:Sculpture_hall_in_National_Art_Museum_of_Azerbaijan.JPG"
  },
  "exposicion-27": {
   "file": "Exhibition Hall Historical Museum of Sughd Khujand.jpg",
@@ -847,18 +756,18 @@
   "page": "https://commons.wikimedia.org/wiki/File:Victorian_Exhibition_Hall,_Dorset_County_Museum_-_geograph.org.uk_-_5571138.jpg"
  },
  "exposicion-30": {
-  "file": "07 The Museum of Contemporary Art & Planning Exhibition in 2025.jpg",
-  "author": "Renek78",
+  "file": "Contemporary art gallery exhibition in Bangkok (184).jpg",
+  "author": "Gkm563",
   "license": "CC0",
   "licenseUrl": "http://creativecommons.org/publicdomain/zero/1.0/deed.en",
-  "page": "https://commons.wikimedia.org/wiki/File:07_The_Museum_of_Contemporary_Art_%26_Planning_Exhibition_in_2025.jpg"
+  "page": "https://commons.wikimedia.org/wiki/File:Contemporary_art_gallery_exhibition_in_Bangkok_(184).jpg"
  },
  "exposicion-31": {
-  "file": "08 The Museum of Contemporary Art & Planning Exhibition in 2025.jpg",
-  "author": "Renek78",
-  "license": "CC0",
-  "licenseUrl": "http://creativecommons.org/publicdomain/zero/1.0/deed.en",
-  "page": "https://commons.wikimedia.org/wiki/File:08_The_Museum_of_Contemporary_Art_%26_Planning_Exhibition_in_2025.jpg"
+  "file": "Solomon R. Guggenheim Museum skylight.jpg",
+  "author": "T meltzer",
+  "license": "CC BY-SA 4.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+  "page": "https://commons.wikimedia.org/wiki/File:Solomon_R._Guggenheim_Museum_skylight.jpg"
  },
  "exposicion-32": {
   "file": "Atrium exhibition hall in Kolomenskoye.jpg",
@@ -868,25 +777,25 @@
   "page": "https://commons.wikimedia.org/wiki/File:Atrium_exhibition_hall_in_Kolomenskoye.jpg"
  },
  "exposicion-33": {
-  "file": "01 The Museum of Contemporary Art & Planning Exhibition in 2025.jpg",
-  "author": "Renek78",
-  "license": "CC0",
-  "licenseUrl": "http://creativecommons.org/publicdomain/zero/1.0/deed.en",
-  "page": "https://commons.wikimedia.org/wiki/File:01_The_Museum_of_Contemporary_Art_%26_Planning_Exhibition_in_2025.jpg"
+  "file": "Staircase of the National Museum of Slovenia.jpg",
+  "author": "Petar Milošević",
+  "license": "CC BY-SA 4.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+  "page": "https://commons.wikimedia.org/wiki/File:Staircase_of_the_National_Museum_of_Slovenia.jpg"
  },
  "exposicion-34": {
-  "file": "02 The Museum of Contemporary Art & Planning Exhibition in 2025.jpg",
-  "author": "Renek78",
-  "license": "CC0",
-  "licenseUrl": "http://creativecommons.org/publicdomain/zero/1.0/deed.en",
-  "page": "https://commons.wikimedia.org/wiki/File:02_The_Museum_of_Contemporary_Art_%26_Planning_Exhibition_in_2025.jpg"
+  "file": "Museum of the History of Polish Jews in Warsaw Main exhibition Gwoździec synagogue.jpg",
+  "author": "Magdalena Starowieyska, Dariusz Golik",
+  "license": "CC BY-SA 3.0 pl",
+  "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0/pl/deed.en",
+  "page": "https://commons.wikimedia.org/wiki/File:Museum_of_the_History_of_Polish_Jews_in_Warsaw_Main_exhibition_Gwo%C5%BAdziec_synagogue.jpg"
  },
  "exposicion-35": {
-  "file": "09 The Museum of Contemporary Art & Planning Exhibition in 2025.jpg",
-  "author": "Renek78",
-  "license": "CC0",
-  "licenseUrl": "http://creativecommons.org/publicdomain/zero/1.0/deed.en",
-  "page": "https://commons.wikimedia.org/wiki/File:09_The_Museum_of_Contemporary_Art_%26_Planning_Exhibition_in_2025.jpg"
+  "file": "Sala de Exposiciones, Parque de las Esculturas A74143420240211.jpg",
+  "author": "Rjcastillo",
+  "license": "CC BY 4.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by/4.0",
+  "page": "https://commons.wikimedia.org/wiki/File:Sala_de_Exposiciones,_Parque_de_las_Esculturas_A74143420240211.jpg"
  },
  "exposicion-36": {
   "file": "05 The Museum of Contemporary Art & Planning Exhibition in 2025.jpg",
@@ -895,13 +804,6 @@
   "licenseUrl": "http://creativecommons.org/publicdomain/zero/1.0/deed.en",
   "page": "https://commons.wikimedia.org/wiki/File:05_The_Museum_of_Contemporary_Art_%26_Planning_Exhibition_in_2025.jpg"
  },
- "feria-01": {
-  "file": "Sclater Street Yard market, Brick Lane Market London E1 p.jpg",
-  "author": "Acabashi",
-  "license": "CC BY-SA 4.0",
-  "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
-  "page": "https://commons.wikimedia.org/wiki/File:Sclater_Street_Yard_market,_Brick_Lane_Market_London_E1_p.jpg"
- },
  "feria-02": {
   "file": "Street market in Marsaxlokk 12.jpg",
   "author": "Kritzolina",
@@ -909,26 +811,12 @@
   "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
   "page": "https://commons.wikimedia.org/wiki/File:Street_market_in_Marsaxlokk_12.jpg"
  },
- "feria-03": {
-  "file": "Sclater Street Yard market, Brick Lane Market London E1 o.jpg",
-  "author": "Acabashi",
-  "license": "CC BY-SA 4.0",
-  "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
-  "page": "https://commons.wikimedia.org/wiki/File:Sclater_Street_Yard_market,_Brick_Lane_Market_London_E1_o.jpg"
- },
  "feria-04": {
   "file": "Municipal Market of São Paulo city.jpg",
   "author": "Wilfredor",
   "license": "CC BY-SA 4.0",
   "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
   "page": "https://commons.wikimedia.org/wiki/File:Municipal_Market_of_S%C3%A3o_Paulo_city.jpg"
- },
- "feria-05": {
-  "file": "Market stalls on East Street - geograph.org.uk - 6465148.jpg",
-  "author": "Steve Daniels",
-  "license": "CC BY-SA 2.0",
-  "licenseUrl": "https://creativecommons.org/licenses/by-sa/2.0",
-  "page": "https://commons.wikimedia.org/wiki/File:Market_stalls_on_East_Street_-_geograph.org.uk_-_6465148.jpg"
  },
  "gastronomia-01": {
   "file": "Pollo asado a la parrilla con leña.jpg",
@@ -938,11 +826,11 @@
   "page": "https://commons.wikimedia.org/wiki/File:Pollo_asado_a_la_parrilla_con_le%C3%B1a.jpg"
  },
  "gastronomia-02": {
-  "file": "Pollo a la parrilla asado con leña de anchico en Capioví, Misiones, Argentina.jpg",
+  "file": "Provoleta argentina.jpg",
   "author": "Horacio Cambeiro",
-  "license": "CC BY-SA 3.0",
-  "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0",
-  "page": "https://commons.wikimedia.org/wiki/File:Pollo_a_la_parrilla_asado_con_le%C3%B1a_de_anchico_en_Capiov%C3%AD,_Misiones,_Argentina.jpg"
+  "license": "CC BY-SA 4.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+  "page": "https://commons.wikimedia.org/wiki/File:Provoleta_argentina.jpg"
  },
  "gastronomia-03": {
   "file": "Asado parrilla parrillada mano mujer argentina 03.jpg",
@@ -973,11 +861,11 @@
   "page": "https://commons.wikimedia.org/wiki/File:Chorizo_a_la_parrilla_of_Argentina.jpg"
  },
  "gastronomia-07": {
-  "file": "Chorizo a la parrilla of Argentina (16843).jpg",
-  "author": "Horacio Cambeiro",
-  "license": "CC BY-SA 4.0",
-  "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
-  "page": "https://commons.wikimedia.org/wiki/File:Chorizo_a_la_parrilla_of_Argentina_(16843).jpg"
+  "file": "Alfajorartes.JPG",
+  "author": "קרלוס הגדול",
+  "license": "CC BY-SA 3.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+  "page": "https://commons.wikimedia.org/wiki/File:Alfajorartes.JPG"
  },
  "deporte-01": {
   "file": "Tseung Kwan O Sports Ground aerial.jpg",
@@ -1008,11 +896,11 @@
   "page": "https://commons.wikimedia.org/wiki/File:Inside_of_Niigata_stadium-1.jpg"
  },
  "paseo-01": {
-  "file": "Local de ventas de Guaymallén (Mataderos, Buenos Aires) - (1).jpg",
-  "author": "Just a Man",
-  "license": "CC BY 4.0",
-  "licenseUrl": "https://creativecommons.org/licenses/by/4.0",
-  "page": "https://commons.wikimedia.org/wiki/File:Local_de_ventas_de_Guaymall%C3%A9n_(Mataderos,_Buenos_Aires)_-_(1).jpg"
+  "file": "Caminito Buenos Aires Argentina.jpg",
+  "author": "JOPARA",
+  "license": "CC BY-SA 2.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by-sa/2.0",
+  "page": "https://commons.wikimedia.org/wiki/File:Caminito_Buenos_Aires_Argentina.jpg"
  },
  "paseo-02": {
   "file": "Maipu Avenue in Florida, Buenos Aires Province.jpg",
@@ -1036,11 +924,11 @@
   "page": "https://commons.wikimedia.org/wiki/File:Buenos_Aires_City_Council_building_sculpture.jpg"
  },
  "paseo-05": {
-  "file": "2011.10.17.082422 Pizzeria La Continental Defensa San Telmo Buenos Aires.jpg",
-  "author": "Hermann Luyken",
-  "license": "CC0",
-  "licenseUrl": "http://creativecommons.org/publicdomain/zero/1.0/deed.en",
-  "page": "https://commons.wikimedia.org/wiki/File:2011.10.17.082422_Pizzeria_La_Continental_Defensa_San_Telmo_Buenos_Aires.jpg"
+  "file": "Enredadera Palermo Buenos Aires 01.jpg",
+  "author": "Roberto Fiadone",
+  "license": "CC BY-SA 4.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+  "page": "https://commons.wikimedia.org/wiki/File:Enredadera_Palermo_Buenos_Aires_01.jpg"
  },
  "paseo-06": {
   "file": "Calle Gana, Versalles, Ciudad de Buenos Aires - (1).jpg",
@@ -1064,11 +952,11 @@
   "page": "https://commons.wikimedia.org/wiki/File:Calle_Irigoyen,_Villa_Real,_Ciudad_de_Buenos_Aires_-_(1).jpg"
  },
  "paseo-09": {
-  "file": "Calle Irigoyen, Villa Real, Ciudad de Buenos Aires - (2).jpg",
-  "author": "Just a Man",
-  "license": "CC BY 4.0",
-  "licenseUrl": "https://creativecommons.org/licenses/by/4.0",
-  "page": "https://commons.wikimedia.org/wiki/File:Calle_Irigoyen,_Villa_Real,_Ciudad_de_Buenos_Aires_-_(2).jpg"
+  "file": "Reserva Ecológica Costanera Sur, Buenos Aires 01.jpg",
+  "author": "Roberto Fiadone",
+  "license": "CC BY-SA 4.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+  "page": "https://commons.wikimedia.org/wiki/File:Reserva_Ecol%C3%B3gica_Costanera_Sur,_Buenos_Aires_01.jpg"
  },
  "paseo-10": {
   "file": "Jose de San Martin primary school in Florida, Buenos Aires Province.jpg",
@@ -1085,11 +973,11 @@
   "page": "https://commons.wikimedia.org/wiki/File:San_Martin_Avenue_in_Florida,_Buenos_Aires_Province.jpg"
  },
  "paseo-12": {
-  "file": "Calle Tucumán. Buenos Aires, Argentina.jpg",
-  "author": "Luisaedges",
-  "license": "CC BY-SA 4.0",
-  "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
-  "page": "https://commons.wikimedia.org/wiki/File:Calle_Tucum%C3%A1n._Buenos_Aires,_Argentina.jpg"
+  "file": "Galileo 2416, Buenos Aires.jpg",
+  "author": "Pia Waugh",
+  "license": "CC BY 2.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by/2.0",
+  "page": "https://commons.wikimedia.org/wiki/File:Galileo_2416,_Buenos_Aires.jpg"
  },
  "paseo-13": {
   "file": "Buenos aires english highschool 04.jpg",
@@ -1134,18 +1022,18 @@
   "page": "https://commons.wikimedia.org/wiki/File:Buenos_Aires_street_view.JPG"
  },
  "paseo-19": {
-  "file": "Lasalle school in Florida, Buenos Aires Province.jpg",
-  "author": "Lombardia1",
-  "license": "CC BY-SA 4.0",
-  "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
-  "page": "https://commons.wikimedia.org/wiki/File:Lasalle_school_in_Florida,_Buenos_Aires_Province.jpg"
+  "file": "Figueroa Alcorta Avenue and Buenos Aires Law School.jpg",
+  "author": "Sergio Parrella",
+  "license": "CC BY-SA 3.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+  "page": "https://commons.wikimedia.org/wiki/File:Figueroa_Alcorta_Avenue_and_Buenos_Aires_Law_School.jpg"
  },
  "paseo-20": {
-  "file": "Casas sobre la Calle Irigoyen en Versalles, Ciudad de Buenos Aires - (1).jpg",
-  "author": "Just a Man",
-  "license": "CC BY 4.0",
-  "licenseUrl": "https://creativecommons.org/licenses/by/4.0",
-  "page": "https://commons.wikimedia.org/wiki/File:Casas_sobre_la_Calle_Irigoyen_en_Versalles,_Ciudad_de_Buenos_Aires_-_(1).jpg"
+  "file": "Puerto Madero, Buenos Aires, Argentina, 2024-6.jpg",
+  "author": "Vlasta x",
+  "license": "CC BY-SA 4.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+  "page": "https://commons.wikimedia.org/wiki/File:Puerto_Madero,_Buenos_Aires,_Argentina,_2024-6.jpg"
  },
  "paseo-21": {
   "file": "Palermo, Buenos Aires.jpg",
@@ -1260,18 +1148,11 @@
   "page": "https://commons.wikimedia.org/wiki/File:Calesita_lunar_del_Parque_Cielos_del_Sur,_Chivilcoy,_provincia_de_Buenos_Aires.jpg"
  },
  "blog-que-hacer-en-buenos-aires-con-lluvia-01": {
-  "file": "Les Parapluies de Viborg.jpg",
-  "author": "W.carter",
-  "license": "Public domain",
-  "licenseUrl": "",
-  "page": "https://commons.wikimedia.org/wiki/File:Les_Parapluies_de_Viborg.jpg"
- },
- "blog-que-hacer-en-navidad-y-ano-nuevo-en-buenos-aires-01": {
-  "file": "2015 New Year Fireworks, London SE1 - geograph.org.uk - 4298543.jpg",
-  "author": "Christine Matthews",
-  "license": "CC BY-SA 2.0",
-  "licenseUrl": "https://creativecommons.org/licenses/by-sa/2.0",
-  "page": "https://commons.wikimedia.org/wiki/File:2015_New_Year_Fireworks,_London_SE1_-_geograph.org.uk_-_4298543.jpg"
+  "file": "Tranvia de Buenos Aires Beatrice Murch 04 (14127652329).jpg",
+  "author": "Beatrice Murch from Buenos Aires, Argentina",
+  "license": "CC BY 2.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by/2.0",
+  "page": "https://commons.wikimedia.org/wiki/File:Tranvia_de_Buenos_Aires_Beatrice_Murch_04_(14127652329).jpg"
  },
  "blog-que-hacer-en-palermo-01": {
   "file": "Lagos de Palermo, Buenos Aires.jpg",
@@ -1294,26 +1175,12 @@
   "licenseUrl": "https://creativecommons.org/licenses/by-sa/2.0",
   "page": "https://commons.wikimedia.org/wiki/File:Buenos_Aires_2009_-_Calle_(San_Telmo)_(3548156416).jpg"
  },
- "blog-que-hacer-en-verano-en-buenos-aires-01": {
-  "file": "Buenos Aires Playa 2022.jpg",
-  "author": "GCBA",
-  "license": "CC BY 2.5 ar",
-  "licenseUrl": "https://creativecommons.org/licenses/by/2.5/ar/deed.en",
-  "page": "https://commons.wikimedia.org/wiki/File:Buenos_Aires_Playa_2022.jpg"
- },
  "blog-que-hacer-gratis-en-buenos-aires-01": {
   "file": "Plaza de Cataluña, Buenos Aires (5423774538).jpg",
   "author": "Liam Quinn from Canada",
   "license": "CC BY-SA 2.0",
   "licenseUrl": "https://creativecommons.org/licenses/by-sa/2.0",
   "page": "https://commons.wikimedia.org/wiki/File:Plaza_de_Catalu%C3%B1a,_Buenos_Aires_(5423774538).jpg"
- },
- "home-familia-01": {
-  "file": "2017 12 Kenya - children in attraction park -4.jpg",
-  "author": "Kirazeen19",
-  "license": "CC BY-SA 4.0",
-  "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
-  "page": "https://commons.wikimedia.org/wiki/File:2017_12_Kenya_-_children_in_attraction_park_-4.jpg"
  },
  "home-visita-01": {
   "file": "Buenos Aires - Caminito street tin houses - 7669.jpg",
@@ -1385,26 +1252,12 @@
   "licenseUrl": "https://creativecommons.org/licenses/by-sa/2.5/ca/deed.en",
   "page": "https://commons.wikimedia.org/wiki/File:Plaza_de_Mayo_y_Avenida_Hip%C3%B3lito_Yrigoyen.jpg"
  },
- "blog-tango-in-buenos-aires-01": {
-  "file": "Milonga, Buenos Aires.JPG",
-  "author": "Ilan Costica",
-  "license": "CC BY-SA 3.0",
-  "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0",
-  "page": "https://commons.wikimedia.org/wiki/File:Milonga,_Buenos_Aires.JPG"
- },
  "blog-free-things-to-do-in-buenos-aires-01": {
   "file": "Rosedal de palermo en 2026 03.jpg",
   "author": "Autor desconocido",
   "license": "CC BY 2.5 ar",
   "licenseUrl": "https://creativecommons.org/licenses/by/2.5/ar/deed.en",
   "page": "https://commons.wikimedia.org/wiki/File:Rosedal_de_palermo_en_2026_03.jpg"
- },
- "blog-buenos-aires-nightlife-guide-01": {
-  "file": "Obelisco de Buenos Aires de noche.jpg",
-  "author": "Banfield",
-  "license": "Public domain",
-  "licenseUrl": "",
-  "page": "https://commons.wikimedia.org/wiki/File:Obelisco_de_Buenos_Aires_de_noche.jpg"
  },
  "blog-3-days-in-buenos-aires-01": {
   "file": "Puerto Madero, Casa Rosada, Plaza de Mayo 01.jpg",
@@ -1419,13 +1272,6 @@
   "license": "CC BY-SA 4.0",
   "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
   "page": "https://commons.wikimedia.org/wiki/File:Fachada_del_Museo_de_Arte_Latinoamericano_de_Buenos_Aires_(MALBA).jpg"
- },
- "blog-que-hacer-un-domingo-en-buenos-aires-01": {
-  "file": "Feria de Mataderos, Buenos Aires, Argentina (4188927458).jpg",
-  "author": "Carlos Adampol Galindo from DF, México",
-  "license": "CC BY-SA 2.0",
-  "licenseUrl": "https://creativecommons.org/licenses/by-sa/2.0",
-  "page": "https://commons.wikimedia.org/wiki/File:Feria_de_Mataderos,_Buenos_Aires,_Argentina_(4188927458).jpg"
  },
  "blog-que-hacer-un-dia-de-calor-en-buenos-aires-01": {
   "file": "Jardín Botánico Buenos Aires Invernadero.jpg",
@@ -1463,18 +1309,18 @@
   "page": "https://commons.wikimedia.org/wiki/File:Buenos_Aires_Puente_de_la_Mujer_1030985.jpg"
  },
  "ref-museos-01": {
-  "file": "Interior of Gallery of 19th and 20th Century Art (Pushkin museum) - 021.jpg",
-  "author": "Netelo",
-  "license": "CC BY-SA 4.0",
-  "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
-  "page": "https://commons.wikimedia.org/wiki/File:Interior_of_Gallery_of_19th_and_20th_Century_Art_(Pushkin_museum)_-_021.jpg"
+  "file": "Natural History Museum London Central Hall Blue Whale Skeleton 2020 03.jpg",
+  "author": "Julian Herzog (Website)",
+  "license": "CC BY 4.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by/4.0",
+  "page": "https://commons.wikimedia.org/wiki/File:Natural_History_Museum_London_Central_Hall_Blue_Whale_Skeleton_2020_03.jpg"
  },
  "ref-museos-02": {
-  "file": "Interior of Gallery of 19th and 20th Century Art (Pushkin museum) - 027.jpg",
-  "author": "Netelo",
-  "license": "CC BY-SA 4.0",
-  "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
-  "page": "https://commons.wikimedia.org/wiki/File:Interior_of_Gallery_of_19th_and_20th_Century_Art_(Pushkin_museum)_-_027.jpg"
+  "file": "Hall of Sculpture, Carnegie Institute, 2025-04-25-5.jpg",
+  "author": "Cbaile19",
+  "license": "CC0",
+  "licenseUrl": "http://creativecommons.org/publicdomain/zero/1.0/deed.en",
+  "page": "https://commons.wikimedia.org/wiki/File:Hall_of_Sculpture,_Carnegie_Institute,_2025-04-25-5.jpg"
  },
  "ref-museos-03": {
   "file": "Oxford University Museum of Natural History, Oxford, UK - Diliff.jpg",
@@ -1505,25 +1351,25 @@
   "page": "https://commons.wikimedia.org/wiki/File:Gallery_of_Polish_Painting_and_European_Decorative_Arts,_National_Museum_in_Kielce,_czerwiec_2025,_SOULinPIX_092.jpg"
  },
  "ref-museos-07": {
-  "file": "Interior of Gallery of 19th and 20th Century Art (Pushkin museum) - 028.jpg",
-  "author": "Netelo",
-  "license": "CC BY-SA 4.0",
-  "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
-  "page": "https://commons.wikimedia.org/wiki/File:Interior_of_Gallery_of_19th_and_20th_Century_Art_(Pushkin_museum)_-_028.jpg"
+  "file": "Krakow Archaeological Museum 21.JPG",
+  "author": "Simon Burchell",
+  "license": "CC BY-SA 3.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+  "page": "https://commons.wikimedia.org/wiki/File:Krakow_Archaeological_Museum_21.JPG"
  },
  "ref-museos-08": {
-  "file": "Interior of Gallery of 19th and 20th Century Art (Pushkin museum) - 030.jpg",
-  "author": "Netelo",
-  "license": "CC BY-SA 4.0",
-  "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
-  "page": "https://commons.wikimedia.org/wiki/File:Interior_of_Gallery_of_19th_and_20th_Century_Art_(Pushkin_museum)_-_030.jpg"
+  "file": "New Orleans Museum of Art - atrium 3.jpg",
+  "author": "Crawdad Blues",
+  "license": "CC0",
+  "licenseUrl": "http://creativecommons.org/publicdomain/zero/1.0/deed.en",
+  "page": "https://commons.wikimedia.org/wiki/File:New_Orleans_Museum_of_Art_-_atrium_3.jpg"
  },
  "ref-museos-09": {
-  "file": "Interior of Gallery of 19th and 20th Century Art (Pushkin museum) - 001.jpg",
-  "author": "Netelo",
-  "license": "CC BY-SA 4.0",
-  "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
-  "page": "https://commons.wikimedia.org/wiki/File:Interior_of_Gallery_of_19th_and_20th_Century_Art_(Pushkin_museum)_-_001.jpg"
+  "file": "The Swiss Room MET DT2633.jpg",
+  "author": "Autor desconocido",
+  "license": "CC0",
+  "licenseUrl": "http://creativecommons.org/publicdomain/zero/1.0/deed.en",
+  "page": "https://commons.wikimedia.org/wiki/File:The_Swiss_Room_MET_DT2633.jpg"
  },
  "ref-museos-10": {
   "file": "Interior of Gallery of 19th and 20th Century Art (Pushkin museum) - 020.jpg",
@@ -1533,18 +1379,18 @@
   "page": "https://commons.wikimedia.org/wiki/File:Interior_of_Gallery_of_19th_and_20th_Century_Art_(Pushkin_museum)_-_020.jpg"
  },
  "ref-museos-11": {
-  "file": "Interior of Gallery of 19th and 20th Century Art (Pushkin museum) - 005.jpg",
-  "author": "Netelo",
-  "license": "CC BY-SA 4.0",
-  "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
-  "page": "https://commons.wikimedia.org/wiki/File:Interior_of_Gallery_of_19th_and_20th_Century_Art_(Pushkin_museum)_-_005.jpg"
+  "file": "Perot Museum of Nature and Science exhibits 05.jpg",
+  "author": "Joe Mabel",
+  "license": "CC BY-SA 3.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+  "page": "https://commons.wikimedia.org/wiki/File:Perot_Museum_of_Nature_and_Science_exhibits_05.jpg"
  },
  "ref-museos-12": {
-  "file": "Interior of Gallery of 19th and 20th Century Art (Pushkin museum) - 029.jpg",
-  "author": "Netelo",
-  "license": "CC BY-SA 4.0",
-  "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
-  "page": "https://commons.wikimedia.org/wiki/File:Interior_of_Gallery_of_19th_and_20th_Century_Art_(Pushkin_museum)_-_029.jpg"
+  "file": "The drawing room in Linley Sambourne House - geograph.org.uk - 7410683.jpg",
+  "author": "Marathon",
+  "license": "CC BY-SA 2.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by-sa/2.0",
+  "page": "https://commons.wikimedia.org/wiki/File:The_drawing_room_in_Linley_Sambourne_House_-_geograph.org.uk_-_7410683.jpg"
  },
  "ref-escena-03": {
   "file": "Double bass C extension.jpg",
@@ -1561,11 +1407,11 @@
   "page": "https://commons.wikimedia.org/wiki/File:Bandoneon-curved.jpg"
  },
  "ref-escena-06": {
-  "file": "Musikinstrumenten-Museum Berlin - Bandoneon - 1108037.jpg",
-  "author": "Jürgen Liepe",
-  "license": "CC BY-SA 4.0",
-  "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
-  "page": "https://commons.wikimedia.org/wiki/File:Musikinstrumenten-Museum_Berlin_-_Bandoneon_-_1108037.jpg"
+  "file": "A Cello Being Played.JPG",
+  "author": "Levi",
+  "license": "Public domain",
+  "licenseUrl": "",
+  "page": "https://commons.wikimedia.org/wiki/File:A_Cello_Being_Played.JPG"
  },
  "ref-escena-07": {
   "file": "A Saxophone.jpg",
@@ -1609,33 +1455,12 @@
   "licenseUrl": "https://creativecommons.org/licenses/by/4.0",
   "page": "https://commons.wikimedia.org/wiki/File:Figaro_Coffee_shop_interior_in_Salawag,_Dasmari%C3%B1as,_Cavite_%E2%80%94_19_Mar_2022.jpg"
  },
- "ref-gastronomia-02": {
-  "file": "Club Big Breakfast, The Coffee Club Riverton, 2026 (02).jpg",
-  "author": "Bahnfrend",
-  "license": "CC BY-SA 4.0",
-  "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
-  "page": "https://commons.wikimedia.org/wiki/File:Club_Big_Breakfast,_The_Coffee_Club_Riverton,_2026_(02).jpg"
- },
- "ref-gastronomia-03": {
-  "file": "All Day Big Breakfast, Coffee Quarter, Perth Airport, 2026 (02).jpg",
-  "author": "Bahnfrend",
-  "license": "CC BY-SA 4.0",
-  "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
-  "page": "https://commons.wikimedia.org/wiki/File:All_Day_Big_Breakfast,_Coffee_Quarter,_Perth_Airport,_2026_(02).jpg"
- },
  "ref-gastronomia-04": {
   "file": "Cup of coffee with latte art 2016.jpg",
   "author": "Abdulrohmatt",
   "license": "CC BY-SA 4.0",
   "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
   "page": "https://commons.wikimedia.org/wiki/File:Cup_of_coffee_with_latte_art_2016.jpg"
- },
- "ref-gastronomia-05": {
-  "file": "The Arctic Fox Center - Cafe.jpg",
-  "author": "MoZie",
-  "license": "CC BY-SA 3.0",
-  "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0",
-  "page": "https://commons.wikimedia.org/wiki/File:The_Arctic_Fox_Center_-_Cafe.jpg"
  },
  "ref-gastronomia-06": {
   "file": "Vanilla Slice, Jamaica Blue Booragoon Garden City, 2026 (01).jpg",
@@ -1650,13 +1475,6 @@
   "license": "CC BY-SA 4.0",
   "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
   "page": "https://commons.wikimedia.org/wiki/File:Melting_moment,_D%C3%B4me_Westralia_Plaza,_2026_(01).jpg"
- },
- "ref-gastronomia-08": {
-  "file": "Small Churros, San Churro Carousel, 2026 (01).jpg",
-  "author": "Bahnfrend",
-  "license": "CC BY-SA 4.0",
-  "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
-  "page": "https://commons.wikimedia.org/wiki/File:Small_Churros,_San_Churro_Carousel,_2026_(01).jpg"
  },
  "ref-gastronomia-09": {
   "file": "El \"London Center\" (2982784694).jpg",
@@ -1693,27 +1511,6 @@
   "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
   "page": "https://commons.wikimedia.org/wiki/File:Petit_Col%C3%B3n_t%C3%A9_servido_teteras.jpg"
  },
- "ref-gastronomia-15": {
-  "file": "Café con Leche en un Full de YPF.jpg",
-  "author": "Just a Man",
-  "license": "CC BY 4.0",
-  "licenseUrl": "https://creativecommons.org/licenses/by/4.0",
-  "page": "https://commons.wikimedia.org/wiki/File:Caf%C3%A9_con_Leche_en_un_Full_de_YPF.jpg"
- },
- "ref-gastronomia-16": {
-  "file": "Merienda en un Full YPF.jpg",
-  "author": "Just a Man",
-  "license": "CC BY 4.0",
-  "licenseUrl": "https://creativecommons.org/licenses/by/4.0",
-  "page": "https://commons.wikimedia.org/wiki/File:Merienda_en_un_Full_YPF.jpg"
- },
- "ref-gastronomia-17": {
-  "file": "Desayuno-MDP-dec2014.jpg",
-  "author": "Ezarate",
-  "license": "CC BY-SA 3.0",
-  "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0",
-  "page": "https://commons.wikimedia.org/wiki/File:Desayuno-MDP-dec2014.jpg"
- },
  "ref-aire-libre-02": {
   "file": "Arboles Plaza San Martím.jpg",
   "author": "Taken by the uploader, Roberto Fiadone",
@@ -1749,13 +1546,6 @@
   "licenseUrl": "http://creativecommons.org/publicdomain/zero/1.0/deed.en",
   "page": "https://commons.wikimedia.org/wiki/File:Am%C3%A9rica_(pueblo)_-_Plaza_central,_tronco,_%C3%A1rboles.JPG"
  },
- "ref-aire-libre-07": {
-  "file": "Feria de artesanos..JPG",
-  "author": "Ramon Belozo",
-  "license": "CC BY-SA 3.0",
-  "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0",
-  "page": "https://commons.wikimedia.org/wiki/File:Feria_de_artesanos..JPG"
- },
  "ref-aire-libre-10": {
   "file": "Día soleado en los Bosques de Palermo.jpg",
   "author": "Hrazdan33",
@@ -1783,13 +1573,6 @@
   "license": "CC BY-SA 2.5",
   "licenseUrl": "https://creativecommons.org/licenses/by-sa/2.5",
   "page": "https://commons.wikimedia.org/wiki/File:Laguna_La_Brava.jpg"
- },
- "ref-escapadas-02": {
-  "file": "Laguna la Brava - Balcarce.jpg",
-  "author": "LuigiStudio",
-  "license": "CC BY-SA 4.0",
-  "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
-  "page": "https://commons.wikimedia.org/wiki/File:Laguna_la_Brava_-_Balcarce.jpg"
  },
  "ref-escapadas-03": {
   "file": "Vista general de la Reserva Natural Integral y Mixta Laguna de Rocha, Esteban Echeverría - Provincia de Buenos Aires.jpg",
@@ -1861,13 +1644,6 @@
   "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
   "page": "https://commons.wikimedia.org/wiki/File:Laguna_del_Monte_01.jpg"
  },
- "ref-escapadas-13": {
-  "file": "Hamaca en Laguna de Epecuen 32.jpg",
-  "author": "Gafotos",
-  "license": "CC BY-SA 4.0",
-  "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
-  "page": "https://commons.wikimedia.org/wiki/File:Hamaca_en_Laguna_de_Epecuen_32.jpg"
- },
  "ref-escapadas-14": {
   "file": "Museo José Hernández en Laguna de los Padres.jpg",
   "author": "Dario Alpern",
@@ -1882,13 +1658,6 @@
   "licenseUrl": "https://creativecommons.org/licenses/by-sa/2.5",
   "page": "https://commons.wikimedia.org/wiki/File:Carcassonne_Miples.jpg"
  },
- "ref-casa-juegos-04": {
-  "file": "Dixit game 0001.jpg",
-  "author": "yoppy",
-  "license": "CC BY 2.0",
-  "licenseUrl": "https://creativecommons.org/licenses/by/2.0",
-  "page": "https://commons.wikimedia.org/wiki/File:Dixit_game_0001.jpg"
- },
  "ref-casa-juegos-05": {
   "file": "Playing board game - Play 773 1710173686272.jpg",
   "author": "El Pantera",
@@ -1902,13 +1671,6 @@
   "license": "CC BY 2.0",
   "licenseUrl": "https://creativecommons.org/licenses/by/2.0",
   "page": "https://commons.wikimedia.org/wiki/File:Scrabble_game_in_progress.jpg"
- },
- "ref-casa-juegos-08": {
-  "file": "Saudi women playing Carrom The traditional Carrom game in the Kingdom of Saudi Arabia was an entertainment haven during the Corona pandemic.jpg",
-  "author": "Thinktech86",
-  "license": "CC BY-SA 4.0",
-  "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
-  "page": "https://commons.wikimedia.org/wiki/File:Saudi_women_playing_Carrom_The_traditional_Carrom_game_in_the_Kingdom_of_Saudi_Arabia_was_an_entertainment_haven_during_the_Corona_pandemic.jpg"
  },
  "ref-casa-juegos-10": {
   "file": "The traditional Carrom game in the Saudi Arabia was an entertainment haven during the Corona pandemic.jpg",
@@ -1959,13 +1721,6 @@
   "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0",
   "page": "https://commons.wikimedia.org/wiki/File:Homemade_round_pizza_in_a_black_oven_tray_01.jpg"
  },
- "ref-casa-cocina-06": {
-  "file": "Adult and child whisking yellow batter together in a kitchen.jpg",
-  "author": "Shixart1985",
-  "license": "CC BY 2.0",
-  "licenseUrl": "https://creativecommons.org/licenses/by/2.0",
-  "page": "https://commons.wikimedia.org/wiki/File:Adult_and_child_whisking_yellow_batter_together_in_a_kitchen.jpg"
- },
  "ref-casa-cocina-07": {
   "file": "Rolling pin and dough in the kitchen. (49963941638).jpg",
   "author": "Nenad Stojkovic",
@@ -1980,26 +1735,12 @@
   "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
   "page": "https://commons.wikimedia.org/wiki/File:2020-05-08_19_00_51_Dough_and_a_rolling_pin_in_the_Franklin_Farm_section_of_Oak_Hill,_Fairfax_County,_Virginia.jpg"
  },
- "ref-casa-cocina-09": {
-  "file": "Homemade rectangular pizza in a black oven tray 07.jpg",
-  "author": "Afifa Afrin",
-  "license": "CC BY-SA 3.0",
-  "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0",
-  "page": "https://commons.wikimedia.org/wiki/File:Homemade_rectangular_pizza_in_a_black_oven_tray_07.jpg"
- },
  "ref-casa-cocina-10": {
   "file": "Child's hand holding a spoon over a plate while preparing food in a kitchen.jpg",
   "author": "Shixart1985",
   "license": "CC BY 2.0",
   "licenseUrl": "https://creativecommons.org/licenses/by/2.0",
   "page": "https://commons.wikimedia.org/wiki/File:Child%27s_hand_holding_a_spoon_over_a_plate_while_preparing_food_in_a_kitchen.jpg"
- },
- "ref-casa-cocina-11": {
-  "file": "Cinnamon rolls dough ready for rolling, April 2009.jpg",
-  "author": "Whitney",
-  "license": "CC BY 2.0",
-  "licenseUrl": "https://creativecommons.org/licenses/by/2.0",
-  "page": "https://commons.wikimedia.org/wiki/File:Cinnamon_rolls_dough_ready_for_rolling,_April_2009.jpg"
  },
  "ref-casa-cocina-12": {
   "file": "Rolling pin and a glass on a table with dough and flour.jpg",
@@ -2099,13 +1840,6 @@
   "licenseUrl": "https://creativecommons.org/licenses/by/2.0",
   "page": "https://commons.wikimedia.org/wiki/File:Child_engaged_in_drawing_activity_with_colorful_crayons_at_a_wooden_table.jpg"
  },
- "ref-casa-charla-01": {
-  "file": "Dinner Table Setup at C & J's Friendsgiving.jpg",
-  "author": "takasphoto.com",
-  "license": "CC BY-SA 2.0",
-  "licenseUrl": "https://creativecommons.org/licenses/by-sa/2.0",
-  "page": "https://commons.wikimedia.org/wiki/File:Dinner_Table_Setup_at_C_%26_J%27s_Friendsgiving.jpg"
- },
  "ref-casa-charla-02": {
   "file": "Mate gourd (calabash) and bombilla held against a European Holly (Ilex aquifolium) bush.jpg",
   "author": "Siarhei Besarab",
@@ -2120,20 +1854,6 @@
   "licenseUrl": "https://creativecommons.org/licenses/by/2.0",
   "page": "https://commons.wikimedia.org/wiki/File:Lagenaria_siceraria_Mate_Gourd_(carved_and_decorated_for_drinking_mate)_with_Bombilla.jpg"
  },
- "ref-casa-charla-06": {
-  "file": "Del amerikai yerba mate tea.jpg",
-  "author": "Lexspion",
-  "license": "CC BY-SA 4.0",
-  "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
-  "page": "https://commons.wikimedia.org/wiki/File:Del_amerikai_yerba_mate_tea.jpg"
- },
- "ref-casa-charla-07": {
-  "file": "Mate 04.jpg",
-  "author": "Tano4595",
-  "license": "CC BY-SA 3.0",
-  "licenseUrl": "http://creativecommons.org/licenses/by-sa/3.0/",
-  "page": "https://commons.wikimedia.org/wiki/File:Mate_04.jpg"
- },
  "ref-casa-charla-10": {
   "file": "Dinner setting 02 - Hay-McKinney Mansion (46478394531).jpg",
   "author": "Tim Evanson from Cleveland Heights, Ohio, USA",
@@ -2147,13 +1867,6 @@
   "license": "CC BY-SA 4.0",
   "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
   "page": "https://commons.wikimedia.org/wiki/File:French_Press_Yerba_Mate_Series_-_03.jpg"
- },
- "ref-casa-charla-12": {
-  "file": "Mate 08.jpg",
-  "author": "Tano4595",
-  "license": "CC BY-SA 3.0",
-  "licenseUrl": "http://creativecommons.org/licenses/by-sa/3.0/",
-  "page": "https://commons.wikimedia.org/wiki/File:Mate_08.jpg"
  },
  "ref-casa-charla-14": {
   "file": "Зелник со спанаќ и урда.jpg",
@@ -2175,13 +1888,6 @@
   "license": "CC BY-SA 4.0",
   "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
   "page": "https://commons.wikimedia.org/wiki/File:Tazza_di_mate.jpg"
- },
- "ref-casa-charla-21": {
-  "file": "Special foods & cuisines in Chongqing - Family Dinner 3rd.jpg",
-  "author": "Jason M. C., Han",
-  "license": "CC BY-SA 4.0",
-  "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
-  "page": "https://commons.wikimedia.org/wiki/File:Special_foods_%26_cuisines_in_Chongqing_-_Family_Dinner_3rd.jpg"
  },
  "blog-visitar-river-plate-museo-y-monumental-01": {
   "file": "Estadio Mâs Monumental (Noviembre de 2025) - (1).jpg",
@@ -2219,11 +1925,11 @@
   "page": "https://commons.wikimedia.org/wiki/File:Bas%C3%ADlica_Nuestra_Se%C3%B1ora_del_Pilar_(Buenos_Aires).jpg"
  },
  "teatro-03": {
-  "file": "Empty set of the Ride Musical.jpg",
-  "author": "Alex Chan",
+  "file": "Gran Teatro de la Habana interior.jpg",
+  "author": "Thomas Münter from Bonn, Germany",
   "license": "CC BY 2.0",
   "licenseUrl": "https://creativecommons.org/licenses/by/2.0",
-  "page": "https://commons.wikimedia.org/wiki/File:Empty_set_of_the_Ride_Musical.jpg"
+  "page": "https://commons.wikimedia.org/wiki/File:Gran_Teatro_de_la_Habana_interior.jpg"
  },
  "teatro-04": {
   "file": "Probebühne.JPG",
@@ -2324,11 +2030,11 @@
   "page": "https://commons.wikimedia.org/wiki/File:Berlin-_Grand_piano_at_the_main_hall_stage_in_the_Konzerthaus_-_4189.jpg"
  },
  "ref-escena-02": {
-  "file": "Young Chang grand pianos on the stage (2016-08-27 11.22.27 pxhere 1380087).jpg",
-  "author": "Autor desconocido",
+  "file": "Čelo and Violin with bow on the small table (2019-06-30 13.00.34 by Marko Milivojevic @PIXNIO 2590929).jpg",
+  "author": "Marko Milivojevic (milim84)",
   "license": "CC0",
   "licenseUrl": "http://creativecommons.org/publicdomain/zero/1.0/deed.en",
-  "page": "https://commons.wikimedia.org/wiki/File:Young_Chang_grand_pianos_on_the_stage_(2016-08-27_11.22.27_pxhere_1380087).jpg"
+  "page": "https://commons.wikimedia.org/wiki/File:%C4%8Celo_and_Violin_with_bow_on_the_small_table_(2019-06-30_13.00.34_by_Marko_Milivojevic_@PIXNIO_2590929).jpg"
  },
  "ref-escena-04": {
   "file": "Keyboards - Rhodes piano, Leslie speaker with microphone, Hammond C3, Grand piano with microphones - Studio A, In Your Ear Studios.jpg",
@@ -2345,11 +2051,11 @@
   "page": "https://commons.wikimedia.org/wiki/File:Stage_Piano_2_(11678967343).jpg"
  },
  "ref-escena-10": {
-  "file": "Drum set in a music studio with wooden walls.jpg",
-  "author": "Shixart1985",
-  "license": "CC BY 2.0",
-  "licenseUrl": "https://creativecommons.org/licenses/by/2.0",
-  "page": "https://commons.wikimedia.org/wiki/File:Drum_set_in_a_music_studio_with_wooden_walls.jpg"
+  "file": "Classical Guitar Bridge Bone.jpg",
+  "author": "Dirkjot",
+  "license": "CC BY-SA 3.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+  "page": "https://commons.wikimedia.org/wiki/File:Classical_Guitar_Bridge_Bone.jpg"
  },
  "ref-casa-juegos-02": {
   "file": "Würfel, gemischt -- 2021 -- 5577.jpg",
@@ -2399,13 +2105,6 @@
   "license": "CC BY 2.0",
   "licenseUrl": "https://creativecommons.org/licenses/by/2.0",
   "page": "https://commons.wikimedia.org/wiki/File:Closeup_of_watercolor_paints_with_baby_hands.jpg"
- },
- "teatro-19": {
-  "file": "HK 香港理工大學 PolyU 紅磡 Hung Hom campus October 2018 IX2 賽馬會綜藝館 Jockey Club Auditorium theatre interior stairs.jpg",
-  "author": "Freooudzao",
-  "license": "CC BY-SA 4.0",
-  "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
-  "page": "https://commons.wikimedia.org/wiki/File:HK_%E9%A6%99%E6%B8%AF%E7%90%86%E5%B7%A5%E5%A4%A7%E5%AD%B8_PolyU_%E7%B4%85%E7%A3%A1_Hung_Hom_campus_October_2018_IX2_%E8%B3%BD%E9%A6%AC%E6%9C%83%E7%B6%9C%E8%97%9D%E9%A4%A8_Jockey_Club_Auditorium_theatre_interior_stairs.jpg"
  },
  "ref-casa-crear-10": {
   "file": "Stenciled using soil watercolor paints creating from Wyoming soils (53070965464).jpg",
@@ -2504,5 +2203,306 @@
   "license": "Public domain",
   "licenseUrl": "",
   "page": "https://commons.wikimedia.org/wiki/File:Bosques_Palermo.JPG"
+ },
+ "teatro-09": {
+  "file": "Teatro de Santa Isabel, Recife, Pernambuco, Brasil.jpg",
+  "author": "Wilfredo Rodríguez (Wilfredor)",
+  "license": "CC0",
+  "licenseUrl": "http://creativecommons.org/publicdomain/zero/1.0/deed.en",
+  "page": "https://commons.wikimedia.org/wiki/File:Teatro_de_Santa_Isabel,_Recife,_Pernambuco,_Brasil.jpg"
+ },
+ "teatro-10": {
+  "file": "Teatro Principal escenario.jpg",
+  "author": "Tcagye",
+  "license": "CC BY-SA 4.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+  "page": "https://commons.wikimedia.org/wiki/File:Teatro_Principal_escenario.jpg"
+ },
+ "danza-05": {
+  "file": "Aviano Community Center unveils renovated ballet studio (6303806).jpg",
+  "author": "U.S. Air Force photo by Staff Sgt. Valerie Halbert",
+  "license": "Public domain",
+  "licenseUrl": "",
+  "page": "https://commons.wikimedia.org/wiki/File:Aviano_Community_Center_unveils_renovated_ballet_studio_(6303806).jpg"
+ },
+ "danza-08": {
+  "file": "HK WC 灣仔 Wan Chai 香港演藝學院 HKAPA 開放日 Open Day 芭蕾舞 ballet 舞鞋 dance shoes Sunday March 2023 Px3 04.jpg",
+  "author": "BotRhogsum Fai",
+  "license": "CC BY-SA 4.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+  "page": "https://commons.wikimedia.org/wiki/File:HK_WC_%E7%81%A3%E4%BB%94_Wan_Chai_%E9%A6%99%E6%B8%AF%E6%BC%94%E8%97%9D%E5%AD%B8%E9%99%A2_HKAPA_%E9%96%8B%E6%94%BE%E6%97%A5_Open_Day_%E8%8A%AD%E8%95%BE%E8%88%9E_ballet_%E8%88%9E%E9%9E%8B_dance_shoes_Sunday_March_2023_Px3_04.jpg"
+ },
+ "cine-02": {
+  "file": "Svenska Bio screen.jpg",
+  "author": "SannaHSthlm",
+  "license": "CC BY 4.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by/4.0",
+  "page": "https://commons.wikimedia.org/wiki/File:Svenska_Bio_screen.jpg"
+ },
+ "cine-05": {
+  "file": "Kino Atlas Interier J.jpg",
+  "author": "Mojmir Churavy",
+  "license": "CC0",
+  "licenseUrl": "http://creativecommons.org/publicdomain/zero/1.0/deed.en",
+  "page": "https://commons.wikimedia.org/wiki/File:Kino_Atlas_Interier_J.jpg"
+ },
+ "infantil-02": {
+  "file": "Carousel, 6th of October City, Egypt.JPG",
+  "author": "Faris El-Gwely",
+  "license": "CC BY-SA 4.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+  "page": "https://commons.wikimedia.org/wiki/File:Carousel,_6th_of_October_City,_Egypt.JPG"
+ },
+ "feria-01": {
+  "file": "Feria artesanal de dalcahue.jpg",
+  "author": "Farisori",
+  "license": "CC BY-SA 4.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+  "page": "https://commons.wikimedia.org/wiki/File:Feria_artesanal_de_dalcahue.jpg"
+ },
+ "feria-03": {
+  "file": "Craft Fair, Great Malvern - geograph.org.uk - 2718319.jpg",
+  "author": "Bob Embleton",
+  "license": "CC BY-SA 2.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by-sa/2.0",
+  "page": "https://commons.wikimedia.org/wiki/File:Craft_Fair,_Great_Malvern_-_geograph.org.uk_-_2718319.jpg"
+ },
+ "feria-05": {
+  "file": "St Briavels Art and Craft Fair 2012 19.JPG",
+  "author": "John Cummings",
+  "license": "CC BY-SA 3.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+  "page": "https://commons.wikimedia.org/wiki/File:St_Briavels_Art_and_Craft_Fair_2012_19.JPG"
+ },
+ "ref-gastronomia-02": {
+  "file": "Asado argentino a la parrilla con chorizos y achuras.jpg",
+  "author": "Aleposta",
+  "license": "CC BY-SA 4.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+  "page": "https://commons.wikimedia.org/wiki/File:Asado_argentino_a_la_parrilla_con_chorizos_y_achuras.jpg"
+ },
+ "ref-gastronomia-03": {
+  "file": "Flan con dulce de leche.jpg",
+  "author": "anders pearson from new york, ny",
+  "license": "CC BY-SA 2.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by-sa/2.0",
+  "page": "https://commons.wikimedia.org/wiki/File:Flan_con_dulce_de_leche.jpg"
+ },
+ "ref-gastronomia-05": {
+  "file": "Milanesa napolitana argentina.jpg",
+  "author": "Horacio Cambeiro",
+  "license": "CC BY 3.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by/3.0",
+  "page": "https://commons.wikimedia.org/wiki/File:Milanesa_napolitana_argentina.jpg"
+ },
+ "ref-gastronomia-08": {
+  "file": "Facturas argentinas con dulce de membrillo, crema pastelera y coco rallado hechas en Capioví, Misiones.jpg",
+  "author": "Horacio Cambeiro",
+  "license": "CC BY-SA 3.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+  "page": "https://commons.wikimedia.org/wiki/File:Facturas_argentinas_con_dulce_de_membrillo,_crema_pastelera_y_coco_rallado_hechas_en_Capiov%C3%AD,_Misiones.jpg"
+ },
+ "ref-gastronomia-14": {
+  "file": "Lisboa L1190851 (25137526721).jpg",
+  "author": "tak.wing",
+  "license": "CC BY-SA 2.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by-sa/2.0",
+  "page": "https://commons.wikimedia.org/wiki/File:Lisboa_L1190851_(25137526721).jpg"
+ },
+ "ref-gastronomia-15": {
+  "file": "Filloa con helado, crema chantillí y arequipe.jpg",
+  "author": "NewAngus",
+  "license": "CC BY-SA 4.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+  "page": "https://commons.wikimedia.org/wiki/File:Filloa_con_helado,_crema_chantill%C3%AD_y_arequipe.jpg"
+ },
+ "ref-gastronomia-16": {
+  "file": "Pizza de muzzarella al estilo argentino servida sobre tabla de madera.jpg",
+  "author": "Horacio Cambeiro",
+  "license": "CC BY-SA 3.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+  "page": "https://commons.wikimedia.org/wiki/File:Pizza_de_muzzarella_al_estilo_argentino_servida_sobre_tabla_de_madera.jpg"
+ },
+ "ref-aire-libre-01": {
+  "file": "Árbol de jacarandá en flor, Plaza Irlanda, Buenos Aires.jpg",
+  "author": "Banfield",
+  "license": "CC BY-SA 2.5 ar",
+  "licenseUrl": "https://creativecommons.org/licenses/by-sa/2.5/ar/deed.en",
+  "page": "https://commons.wikimedia.org/wiki/File:%C3%81rbol_de_jacarand%C3%A1_en_flor,_Plaza_Irlanda,_Buenos_Aires.jpg"
+ },
+ "ref-escapadas-02": {
+  "file": "Río San Antonio de Areco 02.jpg",
+  "author": "Roberto Fiadone",
+  "license": "CC BY-SA 4.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+  "page": "https://commons.wikimedia.org/wiki/File:R%C3%ADo_San_Antonio_de_Areco_02.jpg"
+ },
+ "ref-escapadas-13": {
+  "file": "Piedras de la Sierra.JPG",
+  "author": "Toomsz",
+  "license": "CC BY-SA 4.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+  "page": "https://commons.wikimedia.org/wiki/File:Piedras_de_la_Sierra.JPG"
+ },
+ "ref-casa-juegos-01": {
+  "file": "Tavli Board with slots C.jpg",
+  "author": "Nikos Kitsakis",
+  "license": "CC BY 4.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by/4.0",
+  "page": "https://commons.wikimedia.org/wiki/File:Tavli_Board_with_slots_C.jpg"
+ },
+ "ref-casa-juegos-04": {
+  "file": "Ludu board.jpg",
+  "author": "Adib",
+  "license": "CC BY-SA 4.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+  "page": "https://commons.wikimedia.org/wiki/File:Ludu_board.jpg"
+ },
+ "ref-casa-cocina-05": {
+  "file": "Preparación casera de empanadas argentinas.jpg",
+  "author": "Horacio Cambeiro",
+  "license": "CC BY-SA 3.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+  "page": "https://commons.wikimedia.org/wiki/File:Preparaci%C3%B3n_casera_de_empanadas_argentinas.jpg"
+ },
+ "ref-casa-cocina-06": {
+  "file": "Homemade Gnocchi with Peas and Parmesan.jpg",
+  "author": "o.tacke",
+  "license": "CC0",
+  "licenseUrl": "http://creativecommons.org/publicdomain/zero/1.0/deed.en",
+  "page": "https://commons.wikimedia.org/wiki/File:Homemade_Gnocchi_with_Peas_and_Parmesan.jpg"
+ },
+ "ref-casa-cocina-09": {
+  "file": "2009-365-105 Greatest Thing Since Sliced (Homemade) Bread (3446051727).jpg",
+  "author": "cogdogblog",
+  "license": "CC0",
+  "licenseUrl": "http://creativecommons.org/publicdomain/zero/1.0/deed.en",
+  "page": "https://commons.wikimedia.org/wiki/File:2009-365-105_Greatest_Thing_Since_Sliced_(Homemade)_Bread_(3446051727).jpg"
+ },
+ "ref-casa-charla-01": {
+  "file": "The cup of coffee on a wooden table (47939081677).jpg",
+  "author": "Artem Beliaikin from Moscow, Russia",
+  "license": "CC BY 2.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by/2.0",
+  "page": "https://commons.wikimedia.org/wiki/File:The_cup_of_coffee_on_a_wooden_table_(47939081677).jpg"
+ },
+ "ref-casa-charla-03": {
+  "file": "Medialunas argentinas.jpg",
+  "author": "David",
+  "license": "CC BY 2.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by/2.0",
+  "page": "https://commons.wikimedia.org/wiki/File:Medialunas_argentinas.jpg"
+ },
+ "ref-casa-charla-05": {
+  "file": "TeaSet.jpg",
+  "author": "Prosthetic Head",
+  "license": "CC BY-SA 4.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+  "page": "https://commons.wikimedia.org/wiki/File:TeaSet.jpg"
+ },
+ "ref-casa-charla-06": {
+  "file": "Chocotorta porcion.jpg",
+  "author": "Javier Prazak",
+  "license": "CC BY 2.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by/2.0",
+  "page": "https://commons.wikimedia.org/wiki/File:Chocotorta_porcion.jpg"
+ },
+ "ref-casa-charla-07": {
+  "file": "Cake plum cake streusel cake bake homemade tradition plums coffee-549588.jpg",
+  "author": "PxHere",
+  "license": "CC0",
+  "licenseUrl": "http://creativecommons.org/publicdomain/zero/1.0/deed.en",
+  "page": "https://commons.wikimedia.org/wiki/File:Cake_plum_cake_streusel_cake_bake_homemade_tradition_plums_coffee-549588.jpg"
+ },
+ "sala-planetario-03": {
+  "file": "Planetario y su alrededor.jpg",
+  "author": "Virlacal",
+  "license": "CC BY-SA 4.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+  "page": "https://commons.wikimedia.org/wiki/File:Planetario_y_su_alrededor.jpg"
+ },
+ "sala-recoleta-03": {
+  "file": "CCRecoleta009.JPG",
+  "author": "Claudio Elias",
+  "license": "Public domain",
+  "licenseUrl": "",
+  "page": "https://commons.wikimedia.org/wiki/File:CCRecoleta009.JPG"
+ },
+ "sala-san-martin-03": {
+  "file": "Hall-sala-teatro-san-martin.JPG",
+  "author": "Loco085",
+  "license": "CC BY-SA 2.5",
+  "licenseUrl": "https://creativecommons.org/licenses/by-sa/2.5",
+  "page": "https://commons.wikimedia.org/wiki/File:Hall-sala-teatro-san-martin.JPG"
+ },
+ "sala-san-martin-04": {
+  "file": "Teatro Municipal General San Martín - CABA.jpg",
+  "author": "Matías Profeta",
+  "license": "CC BY-SA 4.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+  "page": "https://commons.wikimedia.org/wiki/File:Teatro_Municipal_General_San_Mart%C3%ADn_-_CABA.jpg"
+ },
+ "sala-usina-01": {
+  "file": "Sala anfiteatro de la Usina del Arte (7257035482).jpg",
+  "author": "Gobierno de la Ciudad de Buenos Aires from Ciudad Autónoma de Buenos Aires, Arge",
+  "license": "CC BY 2.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by/2.0",
+  "page": "https://commons.wikimedia.org/wiki/File:Sala_anfiteatro_de_la_Usina_del_Arte_(7257035482).jpg"
+ },
+ "sala-moderno-01": {
+  "file": "Ampliación MAMBA 2018 (08).jpg",
+  "author": "Ministerio de Desarrollo Urbano y Transporte, Gobierno de la Ciudad Autónoma de ",
+  "license": "CC BY-SA 4.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+  "page": "https://commons.wikimedia.org/wiki/File:Ampliaci%C3%B3n_MAMBA_2018_(08).jpg"
+ },
+ "sala-moderno-03": {
+  "file": "Apliacion mamba 2.jpg",
+  "author": "H2moma",
+  "license": "CC BY-SA 4.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+  "page": "https://commons.wikimedia.org/wiki/File:Apliacion_mamba_2.jpg"
+ },
+ "blog-buenos-aires-nightlife-guide-01": {
+  "file": "Cúpulas de Buenos Aires de Noche.jpg",
+  "author": "JoRgE-1987",
+  "license": "CC BY-SA 3.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+  "page": "https://commons.wikimedia.org/wiki/File:C%C3%BApulas_de_Buenos_Aires_de_Noche.jpg"
+ },
+ "blog-que-hacer-en-verano-en-buenos-aires-01": {
+  "file": "Costanera Sur Ecological Reserve 001.jpg",
+  "author": "Cesar Pérez",
+  "license": "CC BY-SA 4.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+  "page": "https://commons.wikimedia.org/wiki/File:Costanera_Sur_Ecological_Reserve_001.jpg"
+ },
+ "blog-que-hacer-un-domingo-en-buenos-aires-01": {
+  "file": "San Telmo Antique Fair (5422935965).jpg",
+  "author": "Liam Quinn from Canada",
+  "license": "CC BY-SA 2.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by-sa/2.0",
+  "page": "https://commons.wikimedia.org/wiki/File:San_Telmo_Antique_Fair_(5422935965).jpg"
+ },
+ "blog-tango-in-buenos-aires-01": {
+  "file": "Couples dancing tango - Milonga at the Confiteria Ideal (4728933003).jpg",
+  "author": "Jorge Láscar from Australia",
+  "license": "CC BY 2.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by/2.0",
+  "page": "https://commons.wikimedia.org/wiki/File:Couples_dancing_tango_-_Milonga_at_the_Confiteria_Ideal_(4728933003).jpg"
+ },
+ "home-familia-01": {
+  "file": "Juegos infantiles en Plaza Bomberitos.jpg",
+  "author": "G5FM2AV",
+  "license": "CC BY-SA 4.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+  "page": "https://commons.wikimedia.org/wiki/File:Juegos_infantiles_en_Plaza_Bomberitos.jpg"
+ },
+ "blog-que-hacer-en-navidad-y-ano-nuevo-en-buenos-aires-01": {
+  "file": "Árbol de navidad 2012, Plaza de Mayo.jpg",
+  "author": "Banfield",
+  "license": "CC BY-SA 2.5 ar",
+  "licenseUrl": "https://creativecommons.org/licenses/by-sa/2.5/ar/deed.en",
+  "page": "https://commons.wikimedia.org/wiki/File:%C3%81rbol_de_navidad_2012,_Plaza_de_Mayo.jpg"
  }
 }

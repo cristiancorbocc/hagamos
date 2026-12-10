@@ -47,9 +47,12 @@ const LUGAR_ANTES = new Set(
     .filter(Boolean),
 );
 
-/** Palabras que casi siempre acompañan una foto de una persona o de un grupo que actúa. */
+/**
+ * Palabras que casi siempre acompañan una foto de una persona o de un grupo que actúa. "Band" no cuenta cuando es parte
+ * de una glorieta ("Band Shell", "Band Rotunda", "Band Stand"): es el edificio, no un grupo (09/12/2026).
+ */
 const PALABRAS =
-  /\b(band|banda|trio|trío|quartet|quartett|cuarteto|quintet|quintett|quinteto|tribute|gig|live|vivo|performing|performs|actor|actors|actress|actriz|actrices|singer|performer|performers|cantante|rapper|rapero|comedian|comic|comediante|humorista|dj|portrait|retrato|selfie|headshot|cropped|recortada|recortado|featuring|musician|musicians|músico|músicos|dancer|dancers|bailarín|bailarina|bailarines|artist|artists|artista|artistas)\b/iu;
+  /\b(band(?![\s-]?(?:shell|rotunda|stand|pavilion)s?\b)|banda|trio|trío|quartet|quartett|cuarteto|quintet|quintett|quinteto|tribute|gig|live|vivo|performing|performs|actor|actors|actress|actriz|actrices|singer|performer|performers|cantante|rapper|rapero|comedian|comic|comediante|humorista|dj|portrait|retrato|selfie|headshot|cropped|recortada|recortado|featuring|musician|musicians|músico|músicos|dancer|dancers|bailarín|bailarina|bailarines|artist|artists|artista|artistas)\b/iu;
 
 /** Personas, grupos y obras con personas reales que ya aparecieron en fotos de Commons y quedaron afuera (09/12/2026). */
 const CONOCIDOS = [
@@ -229,6 +232,8 @@ export const FOTOS_REVISADAS: Readonly<Record<string, string>> = {
   '20251013 Cosmic bowling.jpg': 'Pista de bowling iluminada: sin personas (09/12/2026).',
   'OPPDAL TURISTHOTELL (Norsk Spisevognselskap Gudmund Hoel NSB 1924) tourist hotel (1980s additions etc) Norway INTERIOR Dansegulv scene dance floor hall etc 2019-04-09 DSC02784.jpg':
     'Salón de baile vacío: el nombre es del dueño histórico del hotel; sin personas (09/12/2026).',
+  'Tangoskor. Ett par damskor samt ett par högklackade damskor - Nordiska Museet - NMA.0059029.jpg':
+    'Zapatos de tango de un museo: la categoría de Commons nombra a su dueña, la foto son solo los zapatos (09/12/2026).',
 };
 
 /** Señales de persona sin revisar de una foto de referencia (vacío = puede usarse). */

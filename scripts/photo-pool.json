@@ -8,7 +8,11 @@
    "count": 14,
    "exclude": [
     "Inauguración Centro Cultural Kirchner 05.jpg",
-    "Adriana Varela en el Centro Cultural Kirchner 2023.jpg"
+    "Adriana Varela en el Centro Cultural Kirchner 2023.jpg",
+    "Centro Cultural Kirchner - Cúpula Iluminada.jpg"
+   ],
+   "elegidas": [
+    "Palacio de Correos Ciudad de Buenos Aires.JPG"
    ]
   },
   "sala-teatro-colon": {
@@ -25,31 +29,65 @@
    "queries": [
     "Teatro General San Martín"
    ],
-   "count": 4
+   "count": 4,
+   "exclude": [
+    "Juan Batlle Planas - Teatro General San Martín (mural).JPG",
+    "Juan Batlle Planas - Teatro General San Martín (mural)(3).JPG"
+   ],
+   "elegidas": [
+    "Hall-sala-teatro-san-martin.JPG",
+    "Teatro Municipal General San Martín - CABA.jpg"
+   ]
   },
   "sala-usina": {
    "queries": [
     "Usina del Arte"
    ],
-   "count": 3
+   "count": 3,
+   "exclude": [
+    "Usina del Arte en La Noche de los Museos 2022.jpg"
+   ],
+   "elegidas": [
+    "Sala anfiteatro de la Usina del Arte (7257035482).jpg"
+   ]
   },
   "sala-recoleta": {
    "queries": [
     "Centro Cultural Recoleta"
    ],
-   "count": 3
+   "count": 3,
+   "exclude": [
+    "Centro Cultural Recoleta, Buenos Aires.jpg"
+   ],
+   "elegidas": [
+    "CCRecoleta009.JPG"
+   ]
   },
   "sala-planetario": {
    "queries": [
     "Planetario Galileo Galilei"
    ],
-   "count": 3
+   "count": 3,
+   "exclude": [
+    "Planetario \"Galileo Galilei\" 01.jpg"
+   ],
+   "elegidas": [
+    "Planetario y su alrededor.jpg"
+   ]
   },
   "sala-moderno": {
    "queries": [
     "Museo de Arte Moderno de Buenos Aires"
    ],
-   "count": 3
+   "count": 3,
+   "exclude": [
+    "Museo de Arte Moderno de Buenos Aires, San Telmo.jpg",
+    "Museo de Arte Moderno Buenos Aires San Telmo.jpg"
+   ],
+   "elegidas": [
+    "Ampliación MAMBA 2018 (08).jpg",
+    "Apliacion mamba 2.jpg"
+   ]
   },
   "sala-movistar": {
    "queries": [
@@ -63,11 +101,11 @@
   "teatro": {
    "illustrative": true,
    "queries": [
+    "teatro interior",
+    "teatro escenario butacas",
     "empty theatre stage",
     "theatre auditorium interior",
-    "teatro escenario butacas",
     "theatre interior",
-    "teatro interior",
     "auditorium seats stage",
     "theatre seats",
     "theater hall",
@@ -157,7 +195,10 @@
     "Theatre Royal, Brighton, interior 02.jpg",
     "Perspectiva lateral de la platea hacia el escenario del Teatro Lírico del Parque del Conocimiento en Posadas, Misiones, Argentina.jpg",
     "Polikarpov I-15. Истребитель Поликарпова И-15. Moscow Airshow MAKS 2011.jpg",
-    "تیک ژنرال نمایش دور ریز، محصول تئاتر گاراژ قم- اجرا شده در سالن پلاتو ماه فرهنگسرای جوان شهرقم 32.jpg"
+    "تیک ژنرال نمایش دور ریز، محصول تئاتر گاراژ قم- اجرا شده در سالن پلاتو ماه فرهنگسرای جوان شهرقم 32.jpg",
+    "Empty set of the Ride Musical.jpg",
+    "HK 香港理工大學 PolyU 紅磡 Hung Hom campus October 2018 IX2 賽馬會綜藝館 Jockey Club Auditorium theatre interior stairs.jpg",
+    "Lanzamiento de campaña por el SI en el Teatro El Galpón con butacas completas.jpg"
    ]
   },
   "musica": {
@@ -278,19 +319,25 @@
    ],
    "count": 6,
    "exclude": [
-    "The Old Cinema, Teignmouth, 28 February 2012.jpg"
+    "The Old Cinema, Teignmouth, 28 February 2012.jpg",
+    "Cygnet Revival Cinema 20250222 - GN 03.jpg",
+    "The Cinema Beckenham 2018-11-17.jpg",
+    "Kino Balt Suteren Interier Kinosal C.jpg"
    ]
   },
   "danza": {
    "illustrative": true,
    "queries": [
+    "tango shoes pair",
+    "Aviano ballet studio",
+    "\"Dance Studio First\" -mirror",
+    "ballet slippers",
     "tango shoes",
     "pointe shoes",
     "ballet barre",
     "dance studio",
     "ballet studio",
     "dance floor wooden",
-    "ballet slippers",
     "tango dancers silhouette",
     "dancers silhouette",
     "ballet stage"
@@ -314,7 +361,11 @@
     "Buenos Aires - Tango dancers in Sunderland Club - 7090.jpg",
     "Dancers in Barcelona.jpg",
     "Toe socks + toe shoes.jpg",
-    "Wax pointe shoe.JPG"
+    "Wax pointe shoe.JPG",
+    "Festival mundial de Tango en Buenos Aires, Argentina.jpg",
+    "Tango on ice.jpg",
+    "Silver pointe shoe pendants.JPG",
+    "Encuentro de Tango de Villa Espil.jpg"
    ]
   },
   "fiesta": {
@@ -399,7 +450,11 @@
     "Giant Puppet Show.jpg",
     "Belangstelling voor Engelse poppenkast op de Dam in Adam, Bestanddeelnr 932-1085.jpg",
     "Pinocchio e nocciole.jpg",
-    "Sheet 4 of figures for Chinese shadow puppets MET DP875736.jpg"
+    "Sheet 4 of figures for Chinese shadow puppets MET DP875736.jpg",
+    "PloenMarionetten 1.jpg"
+   ],
+   "elegidas": [
+    "Carousel, 6th of October City, Egypt.JPG"
    ]
   },
   "exposicion": {
@@ -411,8 +466,10 @@
     "sculpture hall museum",
     "contemporary art exhibition",
     "art installation",
-    "empty art gallery",
-    "museum interior"
+    "museum interior",
+    "pinacoteca sala",
+    "museum hall skylight",
+    "modern art museum interior"
    ],
    "count": 36,
    "maxPorConsulta": 3,
@@ -452,16 +509,56 @@
     "Aigantighe Art Gallery Interior MRD 05.jpg",
     "HKU University Museum & Art Gallery 香港大學美術博物館 UMAG interior floding screen Mar-2012.jpg",
     "HKU University Museum & Art Gallery 香港大學美術博物館 UMAG interior window screen indoor stair Mar-2012.jpg",
-    "TDV ART by Mihai Ionescu, gallery interior, Bucharest.jpg"
+    "TDV ART by Mihai Ionescu, gallery interior, Bucharest.jpg",
+    "New Art Gallery Walsall - interior 14 - Art Library optimized.jpg",
+    "HKU 香港大學美術博物館 Art Gallery Exhibition hall TT Tsui Building June 2017 IX1 09 visitors.jpg",
+    "HKU 香港大學美術博物館 Art Gallery Exhibition hall TT Tsui Building interior visitor n stairs June 2017 IX1.jpg",
+    "The Great Exhibition Hall - Century of Trams Exhibition - National Tramway Museum - Crich - Leamington & Warwick 1 (15207547049).jpg",
+    "Special Exhibition Hall of the Kyoto National Museum 20051112-02.jpg",
+    "The Great Exhibition Hall - Century of Trams Exhibition - National Tramway Museum - Crich - Sheffield 15 (15371276156).jpg",
+    "The Great Exhibition Hall - Century of Trams Exhibition - National Tramway Museum - Crich - clock (15357873496).jpg",
+    "Art Zhyzhal 2014 exhibition in Minsk Center of Contemporary Art.JPG",
+    "07 The Museum of Contemporary Art & Planning Exhibition in 2025.jpg",
+    "08 The Museum of Contemporary Art & Planning Exhibition in 2025.jpg",
+    "01 The Museum of Contemporary Art & Planning Exhibition in 2025.jpg",
+    "02 The Museum of Contemporary Art & Planning Exhibition in 2025.jpg",
+    "09 The Museum of Contemporary Art & Planning Exhibition in 2025.jpg"
+   ],
+   "elegidas": [
+    "Pinacoteca de São Paulo 6.jpg",
+    "Pinacoteca Vaticana, Sala X, Tiziano e i veneti del '500 -FG01.jpg",
+    "00- Sala 22, Pinacoteca Nazionale di Siena.jpg",
+    "Renacimiento en el Museo de Bellas Artes de Sevilla.jpg",
+    "Milwaukee Art Museum February 2023 52 (The Modern Collection).jpg",
+    "Salle des Sept-Mètres 2.jpg",
+    "The Large Italian Skylight Room 3.JPG",
+    "Sculpture hall in National Art Museum of Azerbaijan.JPG",
+    "Contemporary art gallery exhibition in Bangkok (184).jpg",
+    "Solomon R. Guggenheim Museum skylight.jpg",
+    "Staircase of the National Museum of Slovenia.jpg",
+    "Museum of the History of Polish Jews in Warsaw Main exhibition Gwoździec synagogue.jpg",
+    "Sala de Exposiciones, Parque de las Esculturas A74143420240211.jpg"
    ]
   },
   "feria": {
    "illustrative": true,
    "queries": [
     "street market stalls",
-    "craft fair market"
+    "craft fair market",
+    "feria artesanal",
+    "handicraft market stall"
    ],
-   "count": 5
+   "count": 5,
+   "exclude": [
+    "Sclater Street Yard market, Brick Lane Market London E1 p.jpg",
+    "Sclater Street Yard market, Brick Lane Market London E1 o.jpg",
+    "Market stalls on East Street - geograph.org.uk - 6465148.jpg"
+   ],
+   "elegidas": [
+    "Feria artesanal de dalcahue.jpg",
+    "Craft Fair, Great Malvern - geograph.org.uk - 2718319.jpg",
+    "St Briavels Art and Craft Fair 2012 19.JPG"
+   ]
   },
   "gastronomia": {
    "illustrative": true,
@@ -484,7 +581,13 @@
     "Pollo a la parrilla of Argentina (19035).jpg",
     "Pollo a la parrilla of Argentina (50793).jpg",
     "Pollo a la parrilla of Argentina (29631).jpg",
-    "Asado típico.jpg"
+    "Asado típico.jpg",
+    "Pollo a la parrilla asado con leña de anchico en Capioví, Misiones, Argentina.jpg",
+    "Chorizo a la parrilla of Argentina (16843).jpg"
+   ],
+   "elegidas": [
+    "Provoleta argentina.jpg",
+    "Alfajorartes.JPG"
    ]
   },
   "deporte": {
@@ -531,7 +634,21 @@
     "Florida Oeste, Buenos Aires Province, Argentina.jpg",
     "Calle Bruselas, Villa Real, Buenos Aires (Septiembre 2026) - (2).jpg",
     "Calle Bruselas, Villa Real, Buenos Aires (Septiembre 2026) - (1).jpg",
-    "Calle Arturo Toscanini, Buenos Aires.jpg"
+    "Calle Arturo Toscanini, Buenos Aires.jpg",
+    "Local de ventas de Guaymallén (Mataderos, Buenos Aires) - (1).jpg",
+    "2011.10.17.082422 Pizzeria La Continental Defensa San Telmo Buenos Aires.jpg",
+    "Calle Irigoyen, Villa Real, Ciudad de Buenos Aires - (2).jpg",
+    "Calle Tucumán. Buenos Aires, Argentina.jpg",
+    "Lasalle school in Florida, Buenos Aires Province.jpg",
+    "Casas sobre la Calle Irigoyen en Versalles, Ciudad de Buenos Aires - (1).jpg"
+   ],
+   "elegidas": [
+    "Caminito Buenos Aires Argentina.jpg",
+    "Enredadera Palermo Buenos Aires 01.jpg",
+    "Reserva Ecológica Costanera Sur, Buenos Aires 01.jpg",
+    "Galileo 2416, Buenos Aires.jpg",
+    "Figueroa Alcorta Avenue and Buenos Aires Law School.jpg",
+    "Puerto Madero, Buenos Aires, Argentina, 2024-6.jpg"
    ]
   },
   "otros": {
@@ -603,7 +720,11 @@
    "count": 1,
    "exclude": [
     "Hozomon with visitors under their umbrellas, a rainy day in Tokyo, Japan.jpg",
-    "200km de Buenos Aires 2025. Sábado. Pirelli Cinturato lluvia TC2000 (2).jpg"
+    "200km de Buenos Aires 2025. Sábado. Pirelli Cinturato lluvia TC2000 (2).jpg",
+    "Les Parapluies de Viborg.jpg"
+   ],
+   "elegidas": [
+    "Tranvia de Buenos Aires Beatrice Murch 04 (14127652329).jpg"
    ]
   },
   "blog-que-hacer-en-navidad-y-ano-nuevo-en-buenos-aires": {
@@ -611,7 +732,13 @@
     "fireworks New Year night city",
     "Christmas lights street"
    ],
-   "count": 1
+   "count": 1,
+   "exclude": [
+    "2015 New Year Fireworks, London SE1 - geograph.org.uk - 4298543.jpg"
+   ],
+   "elegidas": [
+    "Árbol de navidad 2012, Plaza de Mayo.jpg"
+   ]
   },
   "blog-que-hacer-en-palermo": {
    "queries": [
@@ -644,7 +771,11 @@
    ],
    "count": 1,
    "exclude": [
-    "Sunbathing woman.jpg"
+    "Sunbathing woman.jpg",
+    "Buenos Aires Playa 2022.jpg"
+   ],
+   "elegidas": [
+    "Costanera Sur Ecological Reserve 001.jpg"
    ]
   },
   "blog-que-hacer-gratis-en-buenos-aires": {
@@ -659,7 +790,13 @@
     "children playground park Buenos Aires",
     "family park children playing"
    ],
-   "count": 1
+   "count": 1,
+   "exclude": [
+    "2017 12 Kenya - children in attraction park -4.jpg"
+   ],
+   "elegidas": [
+    "Juegos infantiles en Plaza Bomberitos.jpg"
+   ]
   },
   "home-visita": {
    "queries": [
@@ -766,7 +903,11 @@
    ],
    "count": 1,
    "exclude": [
-    "Avenida Corrientes por la noche - 2025 - 16.jpg"
+    "Avenida Corrientes por la noche - 2025 - 16.jpg",
+    "Obelisco de Buenos Aires de noche.jpg"
+   ],
+   "elegidas": [
+    "Cúpulas de Buenos Aires de Noche.jpg"
    ]
   },
   "blog-what-to-do-in-buenos-aires-when-it-rains": {
@@ -788,7 +929,13 @@
     "Tango dancers Buenos Aires",
     "Tango San Telmo"
    ],
-   "count": 1
+   "count": 1,
+   "exclude": [
+    "Milonga, Buenos Aires.JPG"
+   ],
+   "elegidas": [
+    "Couples dancing tango - Milonga at the Confiteria Ideal (4728933003).jpg"
+   ]
   },
   "blog-3-days-in-buenos-aires": {
    "queries": [
@@ -807,7 +954,13 @@
     "Feria de San Telmo domingo",
     "Mataderos fair Buenos Aires"
    ],
-   "count": 1
+   "count": 1,
+   "exclude": [
+    "Feria de Mataderos, Buenos Aires, Argentina (4188927458).jpg"
+   ],
+   "elegidas": [
+    "San Telmo Antique Fair (5422935965).jpg"
+   ]
   },
   "blog-que-hacer-un-dia-de-calor-en-buenos-aires": {
    "queries": [
@@ -879,7 +1032,23 @@
    "exclude": [
     "Morning, Interior - Luce.jpeg",
     "Hampisch Interior of a gallery of paintings.jpg",
-    "Cornelis de Baellieur - Interior of a Collector's Gallery of Paintings and Objets d'Art - WGA01146.jpg"
+    "Cornelis de Baellieur - Interior of a Collector's Gallery of Paintings and Objets d'Art - WGA01146.jpg",
+    "Interior of Gallery of 19th and 20th Century Art (Pushkin museum) - 021.jpg",
+    "Interior of Gallery of 19th and 20th Century Art (Pushkin museum) - 027.jpg",
+    "Interior of Gallery of 19th and 20th Century Art (Pushkin museum) - 028.jpg",
+    "Interior of Gallery of 19th and 20th Century Art (Pushkin museum) - 030.jpg",
+    "Interior of Gallery of 19th and 20th Century Art (Pushkin museum) - 001.jpg",
+    "Interior of Gallery of 19th and 20th Century Art (Pushkin museum) - 005.jpg",
+    "Interior of Gallery of 19th and 20th Century Art (Pushkin museum) - 029.jpg"
+   ],
+   "elegidas": [
+    "Natural History Museum London Central Hall Blue Whale Skeleton 2020 03.jpg",
+    "Hall of Sculpture, Carnegie Institute, 2025-04-25-5.jpg",
+    "Krakow Archaeological Museum 21.JPG",
+    "New Orleans Museum of Art - atrium 3.jpg",
+    "The Swiss Room MET DT2633.jpg",
+    "Perot Museum of Nature and Science exhibits 05.jpg",
+    "The drawing room in Linley Sambourne House - geograph.org.uk - 7410683.jpg"
    ]
   },
   "ref-escena": {
@@ -943,7 +1112,15 @@
     "Bassplayer on stage.jpg",
     "Berlin- Grand piano at the Konzerthaus - 4211.jpg",
     "Dan & the Basses - 14023237375.jpg",
-    "Liberace's Steinway grand piano - Liberace Museum.jpg"
+    "Liberace's Steinway grand piano - Liberace Museum.jpg",
+    "Young Chang grand pianos on the stage (2016-08-27 11.22.27 pxhere 1380087).jpg",
+    "Musikinstrumenten-Museum Berlin - Bandoneon - 1108037.jpg",
+    "Drum set in a music studio with wooden walls.jpg"
+   ],
+   "elegidas": [
+    "Čelo and Violin with bow on the small table (2019-06-30 13.00.34 by Marko Milivojevic @PIXNIO 2590929).jpg",
+    "A Cello Being Played.JPG",
+    "Classical Guitar Bridge Bone.jpg"
    ]
   },
   "ref-gastronomia": {
@@ -980,7 +1157,23 @@
     "DefPuebloCABA - Bar Hermanos Cao Bar Notable (2).jpg",
     "Bar notable \"El Tokio\" 02.jpg",
     "DefPuebloCABA - Bar Hermanos Cao Bar Notable (1).jpg",
-    "El Gato Negro - Bar Notable 01.JPG"
+    "El Gato Negro - Bar Notable 01.JPG",
+    "Club Big Breakfast, The Coffee Club Riverton, 2026 (02).jpg",
+    "All Day Big Breakfast, Coffee Quarter, Perth Airport, 2026 (02).jpg",
+    "The Arctic Fox Center - Cafe.jpg",
+    "Small Churros, San Churro Carousel, 2026 (01).jpg",
+    "Café con Leche en un Full de YPF.jpg",
+    "Merienda en un Full YPF.jpg",
+    "Desayuno-MDP-dec2014.jpg"
+   ],
+   "elegidas": [
+    "Asado argentino a la parrilla con chorizos y achuras.jpg",
+    "Flan con dulce de leche.jpg",
+    "Milanesa napolitana argentina.jpg",
+    "Facturas argentinas con dulce de membrillo, crema pastelera y coco rallado hechas en Capioví, Misiones.jpg",
+    "Lisboa L1190851 (25137526721).jpg",
+    "Filloa con helado, crema chantillí y arequipe.jpg",
+    "Pizza de muzzarella al estilo argentino servida sobre tabla de madera.jpg"
    ]
   },
   "ref-aire-libre": {
@@ -1007,7 +1200,11 @@
     "Parque Tres de Febrero during the 2018 YOG 01.jpg",
     "Fiesta de la Destreza y la Canción Gauchesca 17.jpg",
     "Parque Tres de Febrero at the 2018 Summer Youth Olympics 07.jpg",
-    "Parque Tres de Febrero during the 2018 YOG 03.jpg"
+    "Parque Tres de Febrero during the 2018 YOG 03.jpg",
+    "Feria de artesanos..JPG"
+   ],
+   "elegidas": [
+    "Árbol de jacarandá en flor, Plaza Irlanda, Buenos Aires.jpg"
    ]
   },
   "ref-escapadas": {
@@ -1027,7 +1224,13 @@
     "Garza en la Reserva Natural Integral y Mixta Laguna de Rocha, Esteban Echeverría - Provincia de Buenos Aires.jpg",
     "Laguna Chis Chis (Buenos Aires).jpg",
     "Laguna del Monte 02.jpg",
-    "Ruta Fortín Olavarría - Trenque Lauquen 34 laguna asoman viejas ramas de árboles muertos.JPG"
+    "Ruta Fortín Olavarría - Trenque Lauquen 34 laguna asoman viejas ramas de árboles muertos.JPG",
+    "Laguna la Brava - Balcarce.jpg",
+    "Hamaca en Laguna de Epecuen 32.jpg"
+   ],
+   "elegidas": [
+    "Río San Antonio de Areco 02.jpg",
+    "Piedras de la Sierra.JPG"
    ]
   },
   "ref-casa-juegos": {
@@ -1103,7 +1306,13 @@
     "Ferrari 250 GTO, CMC-Model 1-18 (vorn links 2017-03-23).JPG",
     "Chess pieces organised.jpg",
     "Whot-cards Nigerian playing rules example1.jpg",
-    "The Cloisters Playing Cards MET DP354611.jpg"
+    "The Cloisters Playing Cards MET DP354611.jpg",
+    "Dixit game 0001.jpg",
+    "Saudi women playing Carrom The traditional Carrom game in the Kingdom of Saudi Arabia was an entertainment haven during the Corona pandemic.jpg"
+   ],
+   "elegidas": [
+    "Tavli Board with slots C.jpg",
+    "Ludu board.jpg"
    ]
   },
   "ref-casa-cocina": {
@@ -1149,7 +1358,15 @@
     "Homemade rectangular pizza in a black oven tray 03.jpg",
     "Homemade rectangular pizza in a black oven tray 01.jpg",
     "Homemade rectangular pizza in a black oven tray 02.jpg",
-    "Man chopping vegetables in a cozy kitchen cabin surrounded by friends cooking together.jpg"
+    "Man chopping vegetables in a cozy kitchen cabin surrounded by friends cooking together.jpg",
+    "Adult and child whisking yellow batter together in a kitchen.jpg",
+    "Homemade rectangular pizza in a black oven tray 07.jpg",
+    "Cinnamon rolls dough ready for rolling, April 2009.jpg"
+   ],
+   "elegidas": [
+    "Preparación casera de empanadas argentinas.jpg",
+    "Homemade Gnocchi with Peas and Parmesan.jpg",
+    "2009-365-105 Greatest Thing Since Sliced (Homemade) Bread (3446051727).jpg"
    ]
   },
   "ref-casa-crear": {
@@ -1276,7 +1493,19 @@
     "BIPM - Pavillon de Breteuil - vue lointaine.jpg",
     "BIPM - Pavillon de Breteuil - vue globale.jpg",
     "Family eating meal.jpg",
-    "The author Cemsid Bender..jpg"
+    "The author Cemsid Bender..jpg",
+    "Dinner Table Setup at C & J's Friendsgiving.jpg",
+    "Del amerikai yerba mate tea.jpg",
+    "Mate 04.jpg",
+    "Mate 08.jpg",
+    "Special foods & cuisines in Chongqing - Family Dinner 3rd.jpg"
+   ],
+   "elegidas": [
+    "The cup of coffee on a wooden table (47939081677).jpg",
+    "Medialunas argentinas.jpg",
+    "TeaSet.jpg",
+    "Chocotorta porcion.jpg",
+    "Cake plum cake streusel cake bake homemade tradition plums coffee-549588.jpg"
    ]
   },
   "blog-things-to-do-in-san-telmo": {

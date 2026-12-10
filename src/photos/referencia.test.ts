@@ -139,6 +139,7 @@ describe('fotos de referencia sin personas reconocibles (dueño, 09/12/2026; CON
       'Dan & the Basses at the club.jpg',
       'Mirta Wons.jpg',
       'Madan moksham artists after drama performance.jpg',
+      'Jazz band on the bandstand.jpg',
     ];
     for (const t of conPersona) expect(senalesDePersona(t), t).not.toEqual([]);
     const sinPersona = [
@@ -152,6 +153,10 @@ describe('fotos de referencia sin personas reconocibles (dueño, 09/12/2026; CON
       'Paramount Theatre Seating View (empty).jpg',
       'Cedar Point Pinball Machines (14847892452).jpg',
       'Beer taps (2013)-01.jpg',
+      // Glorietas: "band" es el edificio, no un grupo (09/12/2026).
+      'Band Shell at the park.jpg',
+      'Band Rotunda in the gardens.jpg',
+      'Band-stand by the lake.jpg',
     ];
     for (const t of sinPersona) expect(senalesDePersona(t), t).toEqual([]);
   });

@@ -40,6 +40,10 @@ crédito. Se fusiona con las reglas de fotos de `hagamos-lugares` (manda sobre e
   El `count` de cada banco en `scripts/photo-pool.json` queda igual a las fotos revisadas: si es mayor, la próxima
   corrida baja fotos nuevas sin mirar. Lo descartado va a `exclude` para que no vuelva. Commons es flojo para escenas
   de casa: buscar objetos y manos (juegos de mesa, masa y palote, acuarelas, mate y termo) más que gente.
+  Para reponer sin sorpresas (09/12/2026): mirar la candidata entera en Commons y anotarla en `elegidas` del banco
+  (`scripts/photo-pool.json`). El script prueba primero esas, con los mismos filtros y sin contar para
+  `maxPorConsulta`; las búsquedas solo llenan lo que falte. Antes de correrlo, ver que ninguna choque por serie con
+  una foto del banco o con lo excluido.
 - **Ninguna foto ilustrativa con personas reconocibles ni con un artista como protagonista** (dueño, 09/12/2026;
   CON-01: la gente cree que ese artista está en el plan). Sí: salas y escenarios vacíos o vistos desde la platea (con
   artistas chicos e irreconocibles), instrumentos, objetos, público lejano o de espaldas. Control doble: `src/photos/personas.ts` (nombres, grupos, "X en concierto", posesivos) y
@@ -57,6 +61,11 @@ crédito. Se fusiona con las reglas de fotos de `hagamos-lugares` (manda sobre e
 - **La galería exacta de una ficha tampoco muestra artistas tocando** (09/12/2026): una banda en la sala hace creer
   que toca en el plan. Va la sala vacía o el edificio; si Commons no tiene, el edificio. Para rehacer solo esas:
   `node scripts/place-photos.mjs scripts/place-photos.json --galeria --solo=<ids>` (las demás galerías no se tocan).
+- **Bancos exactos (`sala-*`, `blog-*`, `home-*`, `hero-*`)** (09/12/2026): va el nombre propio del lugar en su
+  fachada (MALBA, Movistar Arena, Más Monumental). No van carteles de terceros (locales, publicidad), nombres viejos
+  (el "Centro Cultural Kirchner" en el Palacio Libertad), banderas de festivales o muestras pasadas, avisos ("acceso
+  cerrado"), gente o chicos reconocibles, ni un lugar de otra ciudad. Estos bancos no pasan por el detector de
+  personas: se miran a ojo. Si cambia una `hero-*`, correr `node scripts/hero-image.mjs`.
 - **Se mira cada foto** antes de usarla (entera, no la miniatura).
 
 ## Pasos
