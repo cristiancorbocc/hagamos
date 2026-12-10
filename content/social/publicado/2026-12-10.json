@@ -15,5 +15,15 @@
     "url": "https://www.facebook.com/reel/1142683245195045",
     "format": "reel",
     "at": "2026-12-10T15:29:43.041Z"
+  },
+  "youtube": {
+    "id": "bKrdnWd3Krk",
+    "url": "https://www.youtube.com/shorts/bKrdnWd3Krk",
+    "privacy": "public",
+    "requested": "public",
+    "locked": false,
+    "at": "2026-12-10T15:29:46.818Z",
+    "titulo": "5 paradas en Núñez más allá de la cancha #Shorts",
+    "huella": "chehagamos-2026-12-10"
   }
 }
