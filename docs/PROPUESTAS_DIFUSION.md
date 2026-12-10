@@ -129,6 +129,25 @@ Detalles prácticos:
 - La firma no está configurada en Gmail web: los mails que el dueño mande a mano salen sin ella.
 - En el sitio, la IA que lo hace también se llama ClaudiA (pie, blog, "Cómo funciona", `/quienes-somos`).
 
+## 5 bis. Limpieza de mails de GitHub (dueño, 09/12/2026)
+
+«Al leer los emails que llegan a chehagamos@gmail.com, puedan eliminar los de github que no necesitamos para que la
+bandeja de entrada quede más limpia.» Desde el 09/12/2026 los avisos de la cuenta de GitHub llegan a esta casilla (las
+alarmas de robots y los reportes privados). La rutina de las 9, antes de buscar propuestas, manda **a la papelera**
+(nunca borra para siempre: ahí quedan 30 días) solo esto, y solo si el remitente es `notifications@github.com`:
+
+| Qué | Cómo se reconoce |
+|---|---|
+| Corridas de workflows | Asunto con "Run failed" o "Run cancelled" (la alarma ya avisa lo que importa) |
+| Alarmas resueltas | "Robot caído" con el mensaje "Volvió a andar" en el hilo (una abierta no se toca) |
+| Reportes viejos del repo privado | Reportes de `hagamos-operacion` salvo el más nuevo diario y el más nuevo semanal |
+| Novedades y promociones | De GitHub y en la pestaña Promociones |
+
+Nunca toca seguridad ni cuenta (inicio de sesión, verificación, contraseña, tokens, claves, dos pasos), facturación,
+Dependabot, secret scanning, reportes de vulnerabilidades, issues o comentarios escritos por personas, alarmas
+abiertas ni el último reporte de cada tipo. Un "GitHub" con otro remitente es sospechoso: no se borra y va al
+informe. El informe suma una línea: cuántos fueron a la papelera, por tipo.
+
 ## 6. Lo que decide solo el dueño
 
 - Llevar una actividad que llegó por mail a redes (y cuál).

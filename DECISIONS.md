@@ -1,5 +1,18 @@
 # DECISIONS — MVP local HAGAMOS (2026-11-10)
 
+## Redes y avisos: una historia por pieza y limpieza de GitHub en el Gmail (09/12/2026, dueño)
+
+- **Historias de Instagram:** «Sólo tiene que subir a las historias la primer foto del carrusel, no todas. Está haciendo
+  SPAM en mis seguidores». Cada carrusel subía de 2 a 4 historias (gancho, hasta 2 planes y cierre). Ahora sube **una**:
+  la primera placa en vertical, o el video si es reel. `storyPicks` arma solo esa y `historiasDeLaPieza` sube una
+  sola también en las piezas ya armadas con varias (las del 10/12 tenían 4). Tests en `cola.test.ts`.
+- **Mails de GitHub:** «al leer los emails que llegan a chehagamos@gmail.com, puedan eliminar los de github que no
+  necesitamos». La rutina de las 9 manda a la papelera (nunca borra para siempre) solo una lista cerrada: corridas
+  fallidas, alarmas resueltas, reportes privados viejos y promociones. Nunca seguridad, cuenta, facturación ni lo que
+  escribe una persona (`docs/PROPUESTAS_DIFUSION.md` §5 bis).
+- **Alarma de robots prendida:** los avisos de GitHub ya llegan a chehagamos@gmail.com (verificado con los "Run failed"
+  del repo privado), que era la condición del dueño para prenderla.
+
 ## Redes: links de los posts de Facebook, Threads y YouTube sin UTM a la vista (09/12/2026, dueño)
 
 El dueño, sobre las bios: «Quedan horribles las utms en el link de las bios, ¿no hay otra forma?». Vale también para

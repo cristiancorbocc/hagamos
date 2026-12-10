@@ -18,7 +18,7 @@ Horas de Buenos Aires (UTC−3).
 | 06:30 | Agente guardián (arregla lo roto) | Rutina nube `trig_01FbqQKzyR4YvgwYDAL3GqXv` | `content/guardian/bitacora.md` |
 | 07:15 | Guardián de UX/UI (`guardian-ux`): revisión visual y flujos de producción, una superficie por día, arreglos con test | Rutina nube (ver `docs/AGENTES.md`) | `content/ux/bitacora.md` |
 | 08:00 | Reporte diario (pasa al repo privado `hagamos-operacion` cuando el dueño lo cree: `infra/operacion/`) | Actions `reporte-diario.yml` | aviso (issue) |
-| Cada 15 min (se prende cuando el mail de avisos de GitHub sea chehagamos@gmail.com) | **Alarma de robots**: un aviso por robot caído (sin números; Redes, CI, Voces y videos con 2 rojos seguidos), mail al dueño y lo despacha el orquestador; se cierra solo | Actions `alarma.yml` (`scripts/lib/alarma.mjs`) | avisos con etiqueta `alarma` |
+| Cada 15 min (prendida el 09/12; avisos a chehagamos@gmail.com) | **Alarma de robots**: un aviso por robot caído (sin números; Redes, CI, Voces y videos con 2 rojos seguidos), mail al dueño y lo despacha el orquestador; se cierra solo | Actions `alarma.yml` (`scripts/lib/alarma.mjs`) | avisos con etiqueta `alarma` |
 | 08:30 | Contactos comerciales: lee el Gmail del proyecto (solo lectura), suma los nuevos a la planilla privada de Drive e informa | Tarea programada **local** de la app de escritorio (`che-hagamos-contactos-comerciales`; corre solo con la compu prendida y la app abierta) | Planilla "Che, hagamos — Contactos comerciales" (Drive del dueño, nunca el repo) |
 | 09:00 | Propuestas de difusión: lee el Gmail del proyecto, publica en la agenda lo que trae imagen + datos claros + fuente pública que lo confirme, manda el pedido formal (foto, nombre, horario, link) cuando falta algo y, ya publicada, el link a la actividad; firma "ClaudiA · Asistente de IA de Che, hagamos" con logo (desde el 10/12) | Tarea programada **local** (`che-hagamos-propuestas-difusion`; app abierta) | Agenda curada; registro privado en la carpeta de la tarea; criterio `docs/PROPUESTAS_DIFUSION.md` |
 | 09:00 | Mejora diaria: lugares (todas las categorías, todos los barrios; comer y beber con `docs/PLAN_GASTRONOMIA.md` si no corrió el curador gastronómico), fotos, revisión de diseño UX/UI, blog, 3 propuestas | Rutina nube `trig_01N918exM2aYCrsZiMxYGNNM` | `DECISIONS.md`, `context/product-roadmap-log.md` |
@@ -62,13 +62,18 @@ Horas de Buenos Aires (UTC−3).
   turno (`controlDelTurno`); `evolve-formats` y `voz-evolutiva` en **solo informe** hasta 6 piezas con datos reales.
   Turnos de las 17:30 y 18:30: en hora en IG, TikTok, FB, Threads e historias; YouTube frenado por el **tope de subidas
   del canal** (~10 en 24 h) hasta las 21:58, cuando se liberó y subieron solas las 4 que esperaban. El resumen y las fallas de cada turno quedan en las anotaciones de la corrida (sin login).
-- **09/12 noche — Bios y mails** (dueño): links cortos de bio `chehagamos.com/ig`, `/tt`, `/yt`, `/fb` y `/th` (302 a
-  la portada con la UTM de cada red, `LINKS_BIO` en `functions/_middleware.ts`) y bios con emojis (👤 las carga el
-  dueño, `docs/IDENTIDAD_PERFILES_REDES.md` §1). Mails a Palacio Libertad y Complejo Teatral enviados (21 h, firma de
-  ClaudiA). Threads ya podía leer y responder (20 posts sin error). GA4: `save_plan` ya no es evento clave.
-- **09/12 — Decisiones del dueño, 2.ª tanda** (`DECISIONS.md`): alarma al mail de chehagamos (se prende con el mail de
-  avisos de GitHub); reportes y búsquedas a un repo privado (plantilla lista); fotos ilustrativas sin personas
-  reconocibles; Moria y Sofovich se quedan; guías firmadas por ClaudiA (IA); Bing Webmaster dado de alta (691 URLs).
+- **09/12 noche — Historias, bios, alarma y repo privado** (dueño; `DECISIONS.md`):
+  - **Historias de Instagram:** una por pieza (la primera foto del carrusel o el video del reel); antes eran 2 a 4 y
+    llenaban de historias a los seguidores. Vale también para las piezas ya armadas.
+  - **Bios:** links cortos `chehagamos.com/ig`, `/tt`, `/yt`, `/fb`, `/th` (302 con la UTM, `LINKS_BIO`) y emojis.
+    El dueño ya las cargó.
+  - **Avisos de GitHub:** llegan a chehagamos@gmail.com (verificado). Por eso se prendió la alarma de robots (cada
+    15 min). Su primer aviso será la Agenda, en rojo por el 403. La rutina de las 9 manda a la papelera los avisos de
+    GitHub que no sirven (lista cerrada, `docs/PROPUESTAS_DIFUSION.md` §5 bis).
+  - **Repo privado `hagamos-operacion`:** plantilla subida. Los 3 flujos fallaron a los 3 s sin correr (👤 ver el
+    motivo). Los reportes siguen en el público.
+  - **Otros:** mails a Palacio Libertad y Complejo Teatral enviados. GA4: `save_plan` ya no es evento clave. 2.ª tanda
+    de decisiones: fotos sin personas, Moria y Sofovich, ClaudiA, Bing (691 URLs).
 - **09/12 — Desafío del día** (`/juegos/desafio`, P2-1): 5 preguntas iguales para todos, sin repetir famoso en 29
   días, racha con 1 día de gracia, se comparte sin respuestas; la partida en grupo anota los minutos por ronda.
 - **09/12 — Agenda y redes** (ING-01, CUR-02, CON-03 y RED-17; `DECISIONS.md`): el robot de las 03:30 corre solo
@@ -115,10 +120,13 @@ Horas de Buenos Aires (UTC−3).
 - `content/social/borrados.json`: si el after office del 06/12 dice `noBorrado`, borrarlo a mano (👤 TikTok, desde la app).
 - Feriados 2027: falta el decreto de días no laborables turísticos y confirmar los 4 trasladables (`confirmado: false`).
 - UX 09/12 (miércoles, lugares/barrios/ficha): 17/20, qa:visual y qa:flujos en verde, sin arreglos. `visual.json` del robot de las 6:00 sigue sin aparecer (👤 revisar ese workflow).
-- 👤 Lo que espera al dueño, con sus pasos, está en `content/orquestador/pendientes-dueno.md`: Pinterest (Secrets),
-  repo privado y mail de avisos de GitHub (`infra/operacion/README.md`), permisos para responder (Facebook y YouTube),
-  avatar y bios, el reporte privado de vulnerabilidades y la prueba con dos mesas. Cloudflare: plan Free (capturas del
-  09/12) y 650 commits que disparan build del 1 al 9/12 contra 500 por mes; rama `produccion` (ING-02) espera el sí.
+- 👤 Lo que espera al dueño, con sus pasos, está en `content/orquestador/pendientes-dueno.md`:
+  - **Cloudflare:** 661 commits que disparan build del 1 al 9/12, contra 500 por mes. Propuesta: construir en GitHub y
+    subir ya armado con Wrangler (sin tope, costo cero). Espera el sí y un token.
+  - **Redes:** Pinterest (Secrets). YouTube: "Publicar app" y un token más, porque en prueba vence a los 7 días
+    (~16/12). Facebook: asignar la página al usuario del sistema y token nuevo.
+  - **Otros:** por qué fallan los flujos privados; el interruptor de vulnerabilidades (sigue apagado: el botón dice
+    "Enable"); la prueba con dos mesas.
 - **Horarios**: 6 confirmados (07/12); buenosaires.gob.ar da 403 a robots (Bellas Artes, Larreta, Casa Gardel,
   Botánico, Reserva, Planetario, Manzana de las Luces): cargarlos a mano. Vencen a los 45 días (primera tanda: 21/01).
 - Lighthouse: /hoy/palermo 84–85 con TBT 436–517 ms (candidato a aliviar); portada 96 (local 07/12).
@@ -127,8 +135,6 @@ Horas de Buenos Aires (UTC−3).
 - Fotos: los bancos `otros`, `musica`, `deporte` y `ref-casa-crear` quedaron revisados enteros (09/12); falta la misma
   pasada (carteles, marcas, público de frente) en los demás. De antes: 31 lugares sin `extra`; 48 de porteños con foto
   libre; banco visual con 63 de Pexels y 14 libres (sumar atmosféricas o fotos del dueño).
-- Duplicados del 09/12 a las 12:30: el reel de Facebook lo borró el robot (18:55); YouTube e Instagram, el dueño.
-  `tOOdv31Kdro` quedó privado (dueño, 09/12 a la noche).
 - Ojo con el CI: los cambios en `content/**` (agenda curada) ya no pasan el control completo en GitHub; los curadores corren `npm run check` antes de pushear y Cloudflare frena si el build falla.
 - GA4 limpio desde el 08/12 por la tarde (`docs/AUDITORIA_ANALYTICS.md`: de 541 sesiones en 28 días, 160 eran
   personas); `?equipo=1` marca dispositivos del equipo. Mirar "sesiones con interacción" y `latest.json`.
@@ -136,7 +142,7 @@ Horas de Buenos Aires (UTC−3).
 ## Próximos pasos
 
 0. 10/12 ~05:30: confirmar que la corrida de las 03:30 (la primera con `test:agenda`) publicó y escribió el bloque de repetidos.
-0a. Cuando el mail de avisos de GitHub sea chehagamos@gmail.com: prender `alarma.yml` (descomentar el cron) y que el orquestador despache cada aviso.
+0a. 10/12: primera mañana con la alarma prendida (se espera el aviso de Agenda) y con la limpieza de GitHub en la rutina de las 9; en el turno de las 8, una sola historia por pieza.
 0b. 10/12: que la rutina de las 01:00 haga los dos modos (bitácora con "Ticketeras" y la lista de búsquedas) y ataque ferias, gastronomía y stand-up desde la agenda mensual de la Ciudad y LINDA; posible script que lea la hora de AllAccess (`startDateString`) solo.
 0e. 11/12: en GA4, que las visitas de los posts sigan llegando como `facebook / social / pagina`,
    `threads / social / perfil` y `youtube / social / shorts` con los links cortos, y que bajen `facebook.com / referral`

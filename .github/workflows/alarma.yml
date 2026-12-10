@@ -6,10 +6,10 @@
 name: Alarma de robots
 
 on:
-  # Apagada hasta que el dueño pase el mail de avisos de GitHub a chehagamos@gmail.com (él no quiere nada en su mail
-  # personal, 09/12/2026). Para prenderla: descomentar estas dos líneas.
-  # schedule:
-  #   - cron: '7,22,37,52 * * * *'
+  # Prendida el 09/12/2026, cuando los avisos de GitHub ya llegaban a chehagamos@gmail.com (verificado: los "Run failed"
+  # del repo privado llegaron ahí). El dueño no quiere nada en su mail personal.
+  schedule:
+    - cron: '7,22,37,52 * * * *'
   workflow_dispatch:
 
 permissions:

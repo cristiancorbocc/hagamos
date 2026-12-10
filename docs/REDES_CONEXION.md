@@ -95,8 +95,8 @@ El robot publica en la página lo mismo que en Instagram y en el mismo turno: el
 3. Adentro, verificá que figuren `pages_manage_posts`, `pages_read_engagement`, `pages_show_list` y `read_insights`.
 
 **4. Token que no vence.**
-1. Entrá a **business.facebook.com → Configuración → Usuarios → Usuarios del sistema** y elegí el que se usó para Instagram.
-2. Tocá **Asignar activos → Páginas → Che, hagamos**, activá **Control total** (o al menos *Contenido* y *Estadísticas*) y tocá **Guardar**.
+1. Entrá a **business.facebook.com → Configuración → Usuarios → Usuarios del sistema** y elegí **Conversions API System User** (es el único y el que ya tiene Instagram con "Acceso total").
+2. En **Activos asignados**, en la fila de la página **Che, Hagamos.**, tocá **Administrar**, activá **Control total** y tocá **Guardar**: tiene que quedar "Acceso total", como Instagram (el 09/12/2026 decía "Todavía no hay nada asignado"). Si la página no figura: **Asignar activos → Páginas → Che, hagamos**.
 3. Tocá **Generar token**:
    - **App:** Che hagamos
    - **Caducidad:** Nunca
@@ -171,15 +171,23 @@ El robot contesta en Instagram, Facebook, YouTube y Threads lo que escribe el So
   Son dos lugares distintos (aclarado el 09/12/2026, porque el permiso solo en la App no alcanza):
   1. **La App** (developers.facebook.com → Mis apps → Che hagamos → Casos de uso → "Administrar todo en tu página" →
      Personalizar): los dos permisos tienen que figurar en la lista; si falta alguno, **Agregar**.
-  2. **El token** (business.facebook.com → Configuración → Usuarios → Usuarios del sistema → el de Instagram →
-     **Generar token**): App Che hagamos, caducidad Nunca, y tildar los 6: `pages_manage_posts`,
-     `pages_read_engagement`, `pages_show_list`, `read_insights`, `pages_manage_engagement` y
-     `pages_read_user_content`. El token nuevo reemplaza `FB_TOKEN` en GitHub (el viejo sigue andando hasta ese momento).
+  2. **La página en el usuario del sistema** (business.facebook.com → Configuración → Usuarios → Usuarios del sistema →
+     **Conversions API System User**, el único, que ya tiene Instagram): en **Activos asignados**, fila de la página
+     **Che, Hagamos.** → **Administrar** → **Control total** → **Guardar**. Tiene que decir "Acceso total" (el 09/12/2026
+     decía "Todavía no hay nada asignado": así el token no puede responder).
+  3. **El token**, en esa misma pantalla → **Generar token**: App Che hagamos, caducidad Nunca, y tildar los 6:
+     `pages_manage_posts`, `pages_read_engagement`, `pages_show_list`, `read_insights`, `pages_manage_engagement` y
+     `pages_read_user_content`. Si la App no aparece en la lista: **⋯ → Asignar activos → Apps → Che hagamos → Control
+     total**, y volver a **Generar token**. El token nuevo reemplaza `FB_TOKEN` en GitHub (Settings → Secrets and
+     variables → Actions → `FB_TOKEN` → Update); el viejo sigue andando hasta ese momento. El robot pide con él el token
+     de la página (`fbPageToken`), así que publica y responde como la página.
 - **YouTube:** volvé a correr `node scripts/social/youtube-auth.mjs` (ya pide `youtube.force-ssl`) y reemplazá
   `YT_REFRESH_TOKEN`: el token actual no deja leer ni contestar comentarios. Google ya no deja ver ni copiar el
   secreto de un cliente después de crearlo: en el cliente "robot redes" tocá **Add secret** (Agregar secreto), copiá
   el secreto nuevo en ese momento, usalo en el script y cargalo también en `YT_CLIENT_SECRET`. El secreto viejo puede
-  quedar habilitado: el token nuevo anda con cualquiera de los dos.
+  quedar habilitado: el token nuevo anda con cualquiera de los dos. Si en **Google Auth Platform → Público** dice
+  **Publicar app**, la app sigue en prueba y Google vence el token a los 7 días (pasó el 09/12/2026): **Publicar app →
+  Confirmar**, y correr el script una vez más (mismo ID y secreto), porque el token hecho en prueba vence igual.
 - **Threads:** ya tiene los dos permisos (`threads_read_replies` y `threads_manage_replies`): el 09/12/2026 el robot
   leyó las respuestas de 20 posts sin error de permiso. No hace falta generar el token de nuevo.
 
