@@ -1505,6 +1505,16 @@ export const PLACE_DETAILS: Readonly<Record<string, PlaceDetail>> = {
     tip: 'Queda a pocas cuadras de la Plaza San Martín: sirve para picar algo antes de una función o después de caminar el centro. Confirmá días y horarios en la fuente.',
     source: 'https://turismo.buenosaires.gob.ar/es/gastronomico/tancat',
   },
+  'puerto-cristal': {
+    about: 'Abrió en 1995, cuando Puerto Madero todavía eran diques abandonados: dos inmigrantes empezaron con pizzas y picadas y mesas al aire libre frente al agua. Con el barrio creció hasta convertirse en un restaurante de cocina internacional con pescados y mariscos como especialidad. Está en Alicia Moreau de Justo 1082 y la Ciudad lo distinguió como Restaurante Icónico.',
+    tip: 'Queda sobre el dique 3, a pasos del Puente de la Mujer: sirve para combinar con un paseo por Puerto Madero. Confirmá días y horarios en la fuente.',
+    source: 'https://turismo.buenosaires.gob.ar/es/gastronomico/puerto-cristal',
+  },
+  happening: {
+    about: 'Nació en la década del 60 como un carrito sobre la Costanera y fue creciendo hasta ser una parrilla con fuegos al carbón y platos clásicos, con el río enfrente. Sigue en manos de la familia Brucco y tiene otra sede en Puerto Madero. Está en la Costanera Rafael Obligado 7030 y la Ciudad lo distinguió como Restaurante Icónico.',
+    tip: 'Es parrilla para después de caminar la Costanera Norte; hay otra sede en Puerto Madero, así que mirá bien a cuál vas. Confirmá días y horarios en la fuente.',
+    source: 'https://turismo.buenosaires.gob.ar/es/gastronomico/happening',
+  },
   'zum-edelweiss': {
     about: 'Abrió en 1907 sobre la calle Cerrito y desde 1933 está en Libertad 431, a pasos del Teatro Colón y del Obelisco, con la boiserie y los reservados de madera de siempre. Es un bodegón de origen suizo-alemán que mezcla especialidades de Europa central con sabores criollos; la familia Masciarelli sigue al frente. La Ciudad lo distinguió como Restaurante Icónico.',
     tip: 'Es el clásico para cenar antes o después de una función en el Colón o en los teatros de la zona. Confirmá días y horarios en la fuente.',

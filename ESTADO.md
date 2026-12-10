@@ -77,7 +77,7 @@ Horas de Buenos Aires (UTC−3).
   "Prueba de video" corre aparte (`redes-prueba-video.yml`, con Remotion; RED-16).
 - Meta (dueño, 09/12): 10.000 en diciembre; desde enero, visitas reales del mes anterior + 20 % (`goal.mjs`). Con ~31
   personas por día diciembre proyecta ~940: hace falta ~425 por día.
-- Gastronomía: el curador de las 15:00 sigue con 12 recomendados Michelin, 8 Icónicos y los barrios sin nada.
+- Gastronomía (10/12/2026): 153 lugares de comer y beber (+Puerto Cristal y Happening, Icónicos); siguen 12 recomendados Michelin (falta dirección), 6 Icónicos (falta segunda fuente) y los barrios sin nada.
 - Inglés para turistas: faltan ~237 lugares, 7 guías, escapadas, barrios y una agenda "What's on".
 - JS inicial en 145,6 de 150 kB (Ideas va aparte desde el 10/12). Lugares y Escapadas abren bien un link con `?tipo=`,
   pero React rehace la página al hidratar: pasarlas a `useEstadoDeLaDireccion` (resto de PRO-06).

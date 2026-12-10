@@ -3,6 +3,17 @@
 Una entrada por corrida, lo último arriba (`## AAAA-MM-DD — curador gastronómico`). Proceso:
 `docs/PLAN_GASTRONOMIA.md`; rol: `.claude/agents/curador-gastronomico.md`. La lee el parte del orquestador.
 
+## 2026-12-10 — curador gastronómico
+
+- **Sumados (2, mejor 2 perfectos que 10 dudosos):** Puerto Cristal (Puerto Madero, restaurante, Restaurante Icónico) y Happening (Belgrano según OSM, parrilla, Restaurante Icónico). Total: 317 lugares. Ambos con foto de referencia (`photo: false`).
+- **Fuentes abiertas hoy:** Puerto Cristal: ficha de Turismo BA y Mercado (13/09/2025, 30 años de trayectoria); coordenadas de OSM. Happening: ficha de Turismo BA y Caras (26/08/2026, sede de la Costanera activa); coordenadas de OSM (Costanera 7030 cae en Belgrano).
+- **Re-verificados (3, fecha nueva):** Bar El Federal (Turismo BA + Canal26 28/10/2026), Don Julio (sitio oficial + Forbes Argentina 13/07/2026, estrella Michelin 2026 en Palermo) y 36 Billares (Turismo BA + Canal26 22/09/2026). Salió: nadie.
+- **No alcanzó la segunda fuente (quedan de candidatos):** La Estancia (laestancia.ar da 503), Marcelo, Estilo Campo (solo notas de 2019 o de 2023) y Gardiner (solo listados sin fecha). Piegari: la dirección Posadas 1042 aparece para dos locales distintos.
+- **Ojo:** Casa Veltri figuraba en Villa Devoto, pero las búsquedas la ubican en Recoleta (Juncal 1642); corregido en candidatos, falta fuente abierta. Los Michelin recomendados siguen sin dirección porque guide.michelin.com no abre con WebFetch.
+- **Fuentes que fallaron:** laestancia.ar (503), Tripadvisor/blogs sin fecha no se usan como fuente.
+- **Candidatos para mañana (42):** los Michelin (Casa Palanti, Nika, Presencia, Ness, José El Carnicero), La Estancia, Marcelo, Estilo Campo, Gardiner y los barrios sin nada (Agronomía, Constitución, Villa Real, Villa Riachuelo, Villa Soldati). Se sumó 4ta Pared (Villa Devoto).
+- 👤 Para el dueño: los sellos Michelin sin dirección frenan la tanda; si podés, habilitá el navegador de Playwright para abrir guide.michelin.com (docs/AGENTES.md).
+
 ## 2026-12-09 — estrellas Michelin (sesión de gastronomía)
 
 - **Pedido del dueño:** «Todo lo que tenga reconocimiento como "estrella Michelín" sumar en la tarjeta».

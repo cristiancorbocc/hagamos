@@ -16,12 +16,13 @@
    "id": "casa-veltri",
    "nombre": "Casa Veltri",
    "rubro": "restaurantes",
-   "barrio": "Villa Devoto",
+   "barrio": "Recoleta",
    "sello": "michelin",
    "fuentes": [
     "https://www.forbesargentina.com/lifestyle/guia-michelin-2026-uno-uno-14-restaurantes-argentinos-estrellas-michelin-n93727"
    ],
-   "falta": "Recomendado, Guía Michelin 2026. Falta: dirección y barrio (la ficha de la Guía Michelin abre en un navegador, no con WebFetch: usar OpenStreetMap por nombre o el sitio oficial); una fuente independiente que confirme que sigue abierto; foto exacta de Commons o de referencia."
+   "falta": "Recomendado, Guía Michelin 2026. Barrio corregido: no sería Villa Devoto sino Recoleta (confirmar con OpenStreetMap o sitio oficial). Falta una fuente independiente abierta hoy y foto.",
+   "direccion": "Juncal 1642 (según una nota de búsqueda; confirmar con fuente abierta)"
   },
   {
    "id": "jose-el-carnicero",
@@ -138,7 +139,7 @@
     "https://turismo.buenosaires.gob.ar/es/otros-establecimientos/la-estancia-asador-criollo",
     "https://turismo.buenosaires.gob.ar/es/categoria-general/restaurante-ic%C3%B3nico"
    ],
-   "falta": "Una fuente independiente que confirme que sigue abierto (sitio o redes oficiales, o un medio con fecha); barrio y coordenadas con OpenStreetMap; foto exacta de Commons o de referencia."
+   "falta": "Turismo BA dice fundada en 1962; falta una segunda fuente abierta con fecha (laestancia.ar dio 503 hoy). Barrio San Nicolás."
   },
   {
    "id": "piegari-ristorante",
@@ -150,20 +151,7 @@
     "https://turismo.buenosaires.gob.ar/es/gastronomico/piegari-ristorante",
     "https://turismo.buenosaires.gob.ar/es/categoria-general/restaurante-ic%C3%B3nico"
    ],
-   "falta": "Barrio según OpenStreetMap (la dirección queda en el límite). Una fuente independiente que confirme que sigue abierto (sitio o redes oficiales, o un medio con fecha); barrio y coordenadas con OpenStreetMap; foto exacta de Commons o de referencia."
-  },
-  {
-   "id": "puerto-cristal",
-   "nombre": "Puerto Cristal",
-   "rubro": "restaurantes",
-   "barrio": "Puerto Madero",
-   "direccion": "Av. Alicia Moreau de Justo 1082",
-   "sello": "iconico",
-   "fuentes": [
-    "https://turismo.buenosaires.gob.ar/es/gastronomico/puerto-cristal",
-    "https://turismo.buenosaires.gob.ar/es/categoria-general/restaurante-ic%C3%B3nico"
-   ],
-   "falta": "Una fuente independiente que confirme que sigue abierto (sitio o redes oficiales, o un medio con fecha); barrio y coordenadas con OpenStreetMap; foto exacta de Commons o de referencia."
+   "falta": "Dirección en duda: Posadas 1042 aparece para el restaurante de pastas y para Piegari Carnes según la fuente (Perfil 2016, Mercado dice 1089). Confirmar cuál es en el sitio oficial antes de cargar."
   },
   {
    "id": "marcelo-restaurante",
@@ -176,7 +164,7 @@
     "https://turismo.buenosaires.gob.ar/es/gastronomico/marcelo-restaurante",
     "https://turismo.buenosaires.gob.ar/es/categoria-general/restaurante-ic%C3%B3nico"
    ],
-   "falta": "Una fuente independiente que confirme que sigue abierto (sitio o redes oficiales, o un medio con fecha); barrio y coordenadas con OpenStreetMap; foto exacta de Commons o de referencia."
+   "falta": "Una fuente independiente que confirme que sigue abierto (sitio o redes oficiales, o un medio con fecha); barrio y coordenadas con OpenStreetMap; foto exacta de Commons o de referencia. (10/12: segunda fuente no alcanzó: solo notas de 2019/2023 o listados sin fecha)."
   },
   {
    "id": "sorrento",
@@ -202,7 +190,7 @@
     "https://turismo.buenosaires.gob.ar/es/gastronomico/estilo-campo",
     "https://turismo.buenosaires.gob.ar/es/categoria-general/restaurante-ic%C3%B3nico"
    ],
-   "falta": "Una fuente independiente que confirme que sigue abierto (sitio o redes oficiales, o un medio con fecha); barrio y coordenadas con OpenStreetMap; foto exacta de Commons o de referencia."
+   "falta": "Una fuente independiente que confirme que sigue abierto (sitio o redes oficiales, o un medio con fecha); barrio y coordenadas con OpenStreetMap; foto exacta de Commons o de referencia. (10/12: segunda fuente no alcanzó: solo notas de 2019/2023 o listados sin fecha)."
   },
   {
    "id": "gardiner",
@@ -214,19 +202,7 @@
     "https://turismo.buenosaires.gob.ar/es/gastronomico/gardiner",
     "https://turismo.buenosaires.gob.ar/es/categoria-general/restaurante-ic%C3%B3nico"
    ],
-   "falta": "Barrio según OpenStreetMap (la dirección queda en el límite). Una fuente independiente que confirme que sigue abierto (sitio o redes oficiales, o un medio con fecha); barrio y coordenadas con OpenStreetMap; foto exacta de Commons o de referencia."
-  },
-  {
-   "id": "happening",
-   "nombre": "Happening",
-   "rubro": "parrillas",
-   "direccion": "Av. Costanera Rafael Obligado 7030",
-   "sello": "iconico",
-   "fuentes": [
-    "https://turismo.buenosaires.gob.ar/es/gastronomico/happening",
-    "https://turismo.buenosaires.gob.ar/es/categoria-general/restaurante-ic%C3%B3nico"
-   ],
-   "falta": "Barrio según OpenStreetMap (la dirección queda en el límite). Una fuente independiente que confirme que sigue abierto (sitio o redes oficiales, o un medio con fecha); barrio y coordenadas con OpenStreetMap; foto exacta de Commons o de referencia."
+   "falta": "Barrio según OpenStreetMap (la dirección queda en el límite). Una fuente independiente que confirme que sigue abierto (sitio o redes oficiales, o un medio con fecha); barrio y coordenadas con OpenStreetMap; foto exacta de Commons o de referencia. (10/12: segunda fuente no alcanzó: solo notas de 2019/2023 o listados sin fecha)."
   },
   {
    "id": "kalis-pizza",
@@ -457,6 +433,17 @@
     "https://www.infogastronomica.com.ar/un-clasico-de-recoleta-el-bodegon-famoso-por-sus-empanadas-ubicado-entre-restaurantes-de-lujo-con-precios-accesibles/"
    ],
    "falta": "Una segunda fuente independiente que confirme que sigue abierto (sitio o redes oficiales, Turismo BA o un medio con fecha). Sin sello: confirmar 2 años o más abierto."
+  },
+  {
+   "id": "4ta-pared",
+   "nombre": "4ta Pared",
+   "rubro": "restaurantes",
+   "barrio": "Villa Devoto",
+   "direccion": "Asunción 4167",
+   "fuentes": [
+    "https://www.timeout.com/es/buenos-aires/mejores-restaurantes-villa-devoto-betular-patisserie-avito-mecha"
+   ],
+   "falta": "Time Out lo ubica en Villa Devoto con mención Michelin 2024 (no vigente). Falta fuente de hoy y confirmar 2 años o más abierto."
   }
  ],
  "sellosPorConfirmar": [

@@ -118,6 +118,8 @@ export const SELLOS_DE: Readonly<Record<string, readonly SelloDe[]>> = {
   pucara: [iconico],
   tancat: [iconico],
   'zum-edelweiss': [iconico],
+  'puerto-cristal': [iconico],
+  happening: [iconico],
   'el-mirasol-de-boedo': [iconico],
   'spiagge-di-napoli': [iconico],
   // Bares Notables que en la guía son de otro tipo.
