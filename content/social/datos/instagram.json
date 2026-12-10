@@ -1,12 +1,28 @@
 {
-  "fetchedAt": "2026-12-10T10:58:20.233Z",
+  "fetchedAt": "2026-12-10T11:14:03.068Z",
   "account": {
     "id": "17841440453287173",
     "followers_count": 13,
     "follows_count": 2,
-    "media_count": 52
+    "media_count": 53
   },
   "media": [
+    {
+      "id": "18223023757360569",
+      "caption": "Palermo sin Rosedal: un recorrido de tres paradas, en orden.\n\n11:00 Museo Evita: la vida de Eva Duarte de Perón en un petit hotel, con vestidos, documentos y ob",
+      "comments_count": 0,
+      "like_count": 0,
+      "media_type": "VIDEO",
+      "permalink": "https://www.instagram.com/reel/Dgw_lZ1yBT0/",
+      "timestamp": "2026-12-10T10:59:20+0000",
+      "insights": {
+        "reach": 0,
+        "views": 0,
+        "saved": 0,
+        "shares": 0,
+        "total_interactions": 0
+      }
+    },
     {
       "id": "18223350238351370",
       "caption": "Si llueve, tres bares notables para quedarte bajo techo.\n\nBar Británico: café de esquina abierto desde 1928, con el roble original, frente al Parque Lezama\nEl B",
@@ -32,8 +48,8 @@
       "permalink": "https://www.instagram.com/reel/Dgv7AFCgFEZ/",
       "timestamp": "2026-12-10T00:59:40+0000",
       "insights": {
-        "reach": 42,
-        "views": 53,
+        "reach": 43,
+        "views": 55,
         "saved": 0,
         "shares": 0,
         "total_interactions": 2
@@ -98,18 +114,26 @@
     {
       "id": "18230811289339472",
       "caption": "Junto al Rosedal, un museo de arte argentino. Sobre Libertador, uno de platería criolla.\n\nA) Museo Sívori: arte argentino con colección propia y muestras que ca",
-      "comments_count": 0,
-      "like_count": 1,
+      "comments_count": 1,
+      "like_count": 2,
       "media_type": "VIDEO",
       "permalink": "https://www.instagram.com/reel/Dgu6_1kgG5_/",
       "timestamp": "2026-12-09T15:40:37+0000",
       "insights": {
         "reach": 69,
-        "views": 82,
+        "views": 84,
         "saved": 0,
         "shares": 0,
-        "total_interactions": 1
-      }
+        "total_interactions": 3
+      },
+      "comments": [
+        {
+          "id": "18427651393159198",
+          "text": "b",
+          "timestamp": "2026-12-10T11:13:02+0000",
+          "answered": false
+        }
+      ]
     },
     {
       "id": "18335760643263729",
@@ -136,7 +160,7 @@
       "permalink": "https://www.instagram.com/reel/DguazCLqRyq/",
       "timestamp": "2026-12-09T10:59:02+0000",
       "insights": {
-        "reach": 35,
+        "reach": 36,
         "views": 37,
         "saved": 0,
         "shares": 0,
@@ -317,22 +341,6 @@
         "saved": 0,
         "shares": 0,
         "total_interactions": 1
-      }
-    },
-    {
-      "id": "18110286743569263",
-      "caption": "Lunes largo en el centro de Buenos Aires: 3 clásicos para hacer a pie.\n\n☕ Café Tortoni: el café notable más famoso, sobre la Avenida de Mayo (donde hoy hay Navi",
-      "comments_count": 0,
-      "like_count": 2,
-      "media_type": "VIDEO",
-      "permalink": "https://www.instagram.com/reel/DgpiaxogaPL/",
-      "timestamp": "2026-12-07T13:29:26+0000",
-      "insights": {
-        "reach": 102,
-        "views": 114,
-        "saved": 0,
-        "shares": 0,
-        "total_interactions": 3
       }
     }
   ]
