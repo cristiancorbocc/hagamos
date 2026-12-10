@@ -3,6 +3,13 @@
 Lo último arriba. Cada entrada: "Guardián UX (fecha) · superficie", puntaje /20 (impeccable audit), qué se arregló,
 qué quedó y líneas "👤 Para el dueño:" si algo lo necesita. Rol: `.claude/agents/guardian-ux.md`. Sistema: `docs/UX_UI.md`.
 
+## Guardián UX (10/12/2026) · escapadas y mapa (jueves)
+
+Puntaje 17/20: accesibilidad 4, rendimiento 3, tema claro/oscuro 4, adaptación 3, integridad 3.
+
+- Local: `npm ci`, `build`, `qa:visual` (92 vistas, sin avisos) y `qa:flujos` (14 recorridos) en verde. `visual.json` (sin problemas) y `flujos.json` de producción (09/12) todo ok.
+- Mirado en celular oscuro: /escapadas (resumen, filtros con contador y scroll horizontal, tarjetas con tiempo en auto sobre la foto), /escapadas/chascomus (datos clave, acciones en orden, tabla comparativa, relacionadas con "Foto ilustrativa") y /mapa (clusters, Filtros, Gratis, Lugares, "Pantalla completa", "Cerca mío", lista debajo). Sin textos cortados ni tarjetas desparejas; la barra inferior encimada es un artefacto de captura de página entera. Sin arreglos hoy: nada visible lo justificaba. No se midió la compu al detalle (capturas reducidas).
+
 ## Guardián UX (09/12/2026) · lugares, barrios, tipos y ficha (miércoles)
 
 Puntaje 17/20: accesibilidad 4, rendimiento 3, tema claro/oscuro 4, adaptación 3, integridad 3.
