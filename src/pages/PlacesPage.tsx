@@ -6,7 +6,7 @@ import { ESCAPADAS } from '../escapadas/escapadas';
 import { ESCAPADA_PHOTOS } from '../escapadas/photos';
 import { PageHeading } from '../components/PageHeading';
 import { useChipALaVista } from '../components/useChipALaVista';
-import { Link, useEstadoDeLaDireccion } from '../router';
+import { Link, escribirDireccion, useEstadoDeLaDireccion } from '../router';
 import { PlaceCard } from '../components/PlaceCard';
 import { PHOTO_CREDITS_ID, PLACES, groupOf, PLACE_GROUPS, PLACE_ZONES, filterFromQuery, matchesFilter, placesIn, type Place, type PlaceFilter, type PlaceZone } from '../places/places';
 import { PLACE_PHOTOS } from '../places/photos';
@@ -173,7 +173,7 @@ export function PlacesPage({ now }: { now?: Date } = {}) {
     }
     if (abierto) q.set('abierto', '1');
     const query = q.toString() ? `?${q.toString()}` : '';
-    if (window.location.search !== query) window.history.replaceState(window.history.state, '', `/lugares${query}`);
+    escribirDireccion('/lugares', query);
   }, [zone, tipo, gastro, abierto, leida]);
 
   // "Abierto ahora": la hora se toma al prenderlo (en el HTML pre-armado está apagado, así no hay desfase al hidratar).

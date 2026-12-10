@@ -16,7 +16,8 @@ Sitio estático: React 19 + Vite + TypeScript strict, prerenderizado. Sin backen
    HTML y arma la página de cero (`recuperada`). Lo que se recalcula del link en cada dibujo: `useDireccionLeida`. Hasta
    que `leida` (tercer valor) es true, no escribir la dirección ni medir (`useMedirFiltros(…, leida)`). Lo usan Armá tu
    salida, Buscar, Lugares, Escapadas, Agenda, el test y el mapa. Tests: `src/test/hidratacion-url.test.tsx`; en el build,
-   el recorrido `hidratacion` de `qa-flujos.mjs` abre links con filtros.
+   el recorrido `hidratacion` de `qa-flujos.mjs` abre links con filtros. Escribir la dirección siempre con
+   `escribirDireccion` (conserva `utm_*`/`fbclid` para GA, RED-30), nunca `history.replaceState` directo.
 2. `scripts/prerender.mjs` recorre todas las rutas → `dist/<ruta>/index.html` con `<title>`, meta, JSON-LD
    (`src/seo/`), más `sitemap.xml`, `llms.txt`, `llms-full.txt` y `/api/*.json`.
 3. Router propio, sin librerías: `src/router.tsx` (`matchRoute(path)` → `{ name, ... }`, `Link`, `useRouter`).

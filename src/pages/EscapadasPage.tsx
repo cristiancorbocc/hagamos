@@ -25,7 +25,7 @@ import { fotoEscapada, fotoIlustrativa, gancho } from '../escapadas/foto';
 import { PHOTO_CREDITS_HREF } from '../photos/eventPhoto';
 import { PLACES } from '../places/places';
 import { placePath } from '../places/paths';
-import { BackLink, Link, useEstadoDeLaDireccion } from '../router';
+import { BackLink, Link, escribirDireccion, useEstadoDeLaDireccion } from '../router';
 import { NotFoundPage } from './NotFoundPage';
 import { useCardImage } from '../components/PhotoScope';
 import { SumarASalida } from '../components/SumarASalida';
@@ -279,7 +279,7 @@ export function EscapadasPage({ slug }: { slug?: string }) {
   useEffect(() => {
     if (!leida || slug || !enEscapadas()) return;
     const query = filtro === 'todas' ? '' : `?tipo=${filtro}`;
-    if (window.location.search !== query) window.history.replaceState(window.history.state, '', `${ESCAPADAS_PATH}${query}`);
+    escribirDireccion(ESCAPADAS_PATH, query);
   }, [filtro, slug, leida]);
   useMedirFiltros('escapadas', { tipo: filtro }, ESCAPADAS.filter((e) => pasaFiltro(e, filtro)).length, leida);
   // Con ?tipo=agua, el chip marcado queda a la vista en el celular (la fila se corre sola, la página no).

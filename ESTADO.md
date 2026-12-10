@@ -52,6 +52,7 @@ Horas de Buenos Aires (UTC−3).
     deja un aviso en la corrida: guardada o no.
   - Puntualidad por red, turno y día, y registros perdidos: `node scripts/social/puntualidad.mjs`. La semana sale en el
     parte del orquestador. Con 6 turnos, los primeros 7 días completos se cierran el 17/12.
+  - Las páginas con filtros ya no borran `utm_*` al abrir (`escribirDireccion`, RED-30): `/fb/<ruta>` llega con campaña.
   - Qué pieza trae personas: `utm_content` en la tarjeta de Threads, el sticker y los pines, donde la URL no se lee. El
     resto se atribuye por página y día (`scripts/social/por-pieza.mjs`) y sale arriba en `LEARNINGS.md`.
 - **10/12 — Mejora diaria:** guía `bib-gourmand-buenos-aires` (#17), filtro "Bajo techo" + aviso de lluvia en Lugares
@@ -80,8 +81,6 @@ Horas de Buenos Aires (UTC−3).
 - Gastronomía (10/12/2026): 153 lugares de comer y beber (+Puerto Cristal y Happening, Icónicos); siguen 12 recomendados Michelin (falta dirección), 6 Icónicos (falta segunda fuente) y los barrios sin nada.
 - Inglés para turistas: faltan ~237 lugares, 7 guías, escapadas, barrios y una agenda "What's on".
 - JS inicial en 145,8 de 150 kB (Ideas va aparte desde el 10/12).
-- Medición (10/12): Lugares, Escapadas, agenda, mapa y Armá tu salida borran `utm_*` de la dirección antes de que
-  cargue GA (`/fb/<ruta>` a esas páginas llega sin campaña): conservarlos al reescribir.
 - Escapadas (33): candidatas Brandsen, Azcuénaga, Villa Ruiz, Roque Pérez, Punta Indio.
 - Feriados de redes: 25/12 y 1/1 tienen 2 reservas al aire libre; sumar más (con `abreFeriado`) antes del 20/12.
   Feriados 2027: falta el decreto de días no laborables turísticos y confirmar los 4 trasladables (`confirmado: false`).

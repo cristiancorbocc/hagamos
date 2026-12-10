@@ -380,3 +380,36 @@ describe('useEstadoDeLaDireccion: un dibujo de más solo si el link trae "?…"'
     expect(dibujos).toEqual(['mount', 'update']);
   });
 });
+
+// RED-30 (10/12/2026): los links de redes (/fb/<ruta>, /th/<ruta>, /yt/<ruta>) llegan con utm_*; GA los lee recién al
+// cargar (primer toque u 8 s). Las páginas que escriben sus filtros en la dirección los borraban antes: la visita
+// llegaba sin campaña y sin utm_content (personas por pieza).
+describe('los parámetros de origen (utm_*, fbclid) sobreviven a los filtros (RED-30)', () => {
+  const UTM = 'utm_source=facebook&utm_medium=social&utm_campaign=pagina&utm_content=pieza-1';
+  const origen = () => Object.fromEntries([...new URLSearchParams(window.location.search)].filter(([k]) => k.startsWith('utm_') || k === 'fbclid'));
+  const esperado = { utm_source: 'facebook', utm_medium: 'social', utm_campaign: 'pagina', utm_content: 'pieza-1' };
+  const casos: [string, string, () => ReactNode, string][] = [
+    ['/lugares', `/lugares?tipo=gratis&${UTM}`, lugares, 'tipo=gratis'],
+    ['/lugares', `/lugares?${UTM}`, lugares, ''],
+    ['/escapadas', `/escapadas?tipo=agua&${UTM}`, escapadas, 'tipo=agua'],
+    ['/agenda', `/agenda?${UTM}`, agenda(), 'cuando=hoy'],
+    ['/mapa', `/mapa?${UTM}&fbclid=abc`, mapa, ''],
+    ['/arma-tu-salida', `/arma-tu-salida?con=amigos&${UTM}`, salida, 'con=amigos'],
+  ];
+  it.each(casos)('%s: %s conserva la campaña al escribir los filtros', async (ruta, link, arbol, filtro) => {
+    expect(await hidratarCon(ruta, link, arbol)).toEqual([]);
+    expect(origen()).toMatchObject(esperado);
+    if (filtro) expect(window.location.search).toContain(filtro);
+    // Y GA, que carga después, se lleva la URL de entrada con la campaña.
+    medir();
+    const config = ((window as MedidoWindow).dataLayer ?? []).map((a) => Array.from(a as ArrayLike<unknown>)).find((a) => a[0] === 'config');
+    expect(String((config?.[2] as { page_location?: string })?.page_location)).toContain('utm_content=pieza-1');
+  });
+
+  it('un toque en un filtro tampoco borra la campaña', async () => {
+    await hidratarCon('/lugares', `/lugares?tipo=gratis&${UTM}`, lugares);
+    act(() => chip('Con chicos')?.click());
+    expect(window.location.search).toContain('tipo=chicos');
+    expect(origen()).toMatchObject(esperado);
+  });
+});

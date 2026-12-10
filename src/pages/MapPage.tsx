@@ -20,7 +20,7 @@ import { placeImage, placeMapUrl, placePath } from '../places/paths';
 import { SITE_URL } from '../config/site';
 import { FiltroGrupo, FiltrosPanel } from '../components/FiltrosPanel';
 import { useMedirFiltros } from '../analytics/useMedirFiltros';
-import { Link, useDireccionLeida, useEstadoDeLaDireccion } from '../router';
+import { Link, escribirDireccion, useDireccionLeida, useEstadoDeLaDireccion } from '../router';
 import { useAnnounce } from '../state/AppState';
 import { ESCAPADAS, escapadaPath, tiempoLabel, type Escapada } from '../escapadas/escapadas';
 import { fotoEscapada, gancho } from '../escapadas/foto';
@@ -468,7 +468,7 @@ export function MapPage({ now }: { now?: Date }) {
   // Hasta tomar los filtros del link (al hidratar) no se escribe: se pisaría el link con lo de por defecto.
   useEffect(() => {
     if (!leida) return;
-    if (window.location.search !== query) window.history.replaceState(window.history.state, '', `${window.location.pathname}${query}${window.location.hash}`);
+    escribirDireccion(window.location.pathname, query, window.location.hash);
   }, [query, leida]);
   const shareHref = `https://wa.me/?text=${encodeURIComponent(`Mirá este mapa de planes: ${SITE_URL}/mapa${query}`)}`;
   const visible = inView ? pins.filter((p) => inView.includes(p.key)) : pins;

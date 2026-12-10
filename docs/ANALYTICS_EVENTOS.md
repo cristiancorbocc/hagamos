@@ -5,6 +5,13 @@ o tecla) o a los 8 segundos con la página a la vista (08/12/2026; los robots se
 (lo que busca), ubicación ni datos personales: solo valores cerrados (ids del catálogo, categorías, opciones de filtros).
 Código: src/analytics/analytics.ts (`trackEvent` y los atributos `data-ev` en los links).
 
+**De dónde vino la visita (RED-30, 10/12/2026):** los links de redes llegan con `utm_*` (`/fb/<ruta>`, `/th/<ruta>`,
+`/yt/<ruta>`, bios) y el `config` de GA los toma de la dirección al cargar. Las páginas que escriben sus filtros en la
+dirección (Lugares, Escapadas, agenda, mapa, Armá tu salida, el test, Buscar) lo hacen con `escribirDireccion`
+(`src/router.tsx`), que conserva `utm_*`, `fbclid`, `gclid` y parecidos. Antes los borraban al abrir y esas visitas
+llegaban sin campaña ni `utm_content`. Test: `src/test/hidratacion-url.test.tsx`. Página nueva que reescriba la
+dirección: siempre con `escribirDireccion`, nunca `history.replaceState` directo.
+
 | Evento | Cuándo | Parámetros | ¿Clave? |
 |---|---|---|---|
 | `page_view` | cada página (la de entrada la manda el `config` de GA con su URL completa sin `?q=`; las siguientes, el sitio: una sola por página desde el 08/12/2026; desde el 10/12 espera a que la página ponga su título, porque las que se bajan aparte mandaban el de la anterior: máximo 3 s, o al irse o esconder la pestaña) | page_path, page_title | |

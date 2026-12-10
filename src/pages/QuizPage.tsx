@@ -6,7 +6,7 @@ import { SITE_URL } from '../config/site';
 import { QUESTIONS, QUIZ_PATH, RESULTS, quizResult, resultById, type Answers, type QuizResult } from '../domain/quiz';
 import { PLACES } from '../places/places';
 import { placeImage, placePath } from '../places/paths';
-import { Link, useEstadoDeLaDireccion } from '../router';
+import { Link, escribirDireccion, useEstadoDeLaDireccion } from '../router';
 import { PlanThumb } from '../components/PlanThumb';
 
 function shareUrl(r: QuizResult, source: string) {
@@ -50,14 +50,14 @@ export function QuizPage() {
     if (QUESTIONS.every((x) => next[x.id])) {
       const r = quizResult(next);
       setResult(r);
-      window.history.replaceState(window.history.state, '', `${QUIZ_PATH}?r=${r.id}`);
+      escribirDireccion(QUIZ_PATH, `?r=${r.id}`);
     }
   };
   const restart = () => {
     setAnswers({});
     setResult(null);
     setShared(false);
-    window.history.replaceState(window.history.state, '', QUIZ_PATH);
+    escribirDireccion(QUIZ_PATH, '');
   };
 
   if (result) {

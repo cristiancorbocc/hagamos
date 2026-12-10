@@ -39,7 +39,7 @@ import { eventTimeLine, momentosDe, type Momento } from '../events/times';
 import { ZONES, barrioOf, barrioSlug, zoneOf, zoneOfBarrio, type Zone } from '../events/zones';
 import { contactLink } from '../config/site';
 import { ssrComponents } from '../ssrComponents';
-import { Link, useEstadoDeLaDireccion, useRouter } from '../router';
+import { Link, escribirDireccion, useEstadoDeLaDireccion, useRouter } from '../router';
 import { PhotoScope, useCardImage } from '../components/PhotoScope';
 import { PlanThumb } from '../components/PlanThumb';
 import { FiltroGrupo, FiltrosPanel } from '../components/FiltrosPanel';
@@ -274,7 +274,7 @@ export function AgendaPage({ events = AGENDA_EVENTS, now, fixedCategory, landing
     else if (zone !== (landing?.zone ?? 'all')) params.set('zona', zone === 'all' ? 'todas' : ZONE_SLUG[zone as Zone]);
     if (momento !== 'all') params.set('momento', momento);
     if (searching) params.set('q', query.trim());
-    window.history.replaceState(window.history.state, '', `${window.location.pathname}?${params}`);
+    escribirDireccion(window.location.pathname, `?${params}`);
     if (!fixedCategory && !landing && (zone !== 'all' || onlyFree || momento !== 'all')) {
       const label = [pickedBarrio ?? (zone === 'all' ? null : zone), onlyFree ? 'Gratis' : null, momento === 'all' ? null : `De ${momento}`].filter(Boolean).join(' · ');
       try {

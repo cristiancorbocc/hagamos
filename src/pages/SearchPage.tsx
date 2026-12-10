@@ -12,7 +12,7 @@ import { eventPhoto } from '../photos/eventPhoto';
 import type { CardImage } from '../photos/referencia';
 import { PhotoScope } from '../components/PhotoScope';
 import { PlanThumb } from '../components/PlanThumb';
-import { Link, useEstadoDeLaDireccion } from '../router';
+import { Link, escribirDireccion, useEstadoDeLaDireccion } from '../router';
 import { useAppState } from '../state/AppState';
 
 /** Sin acentos y en minúscula: “jardin” encuentra “Jardín”. */
@@ -178,8 +178,7 @@ export function SearchPage() {
 
   useEffect(() => {
     if (!leida || !enBuscar()) return;
-    const next = q.trim() ? `/buscar?q=${encodeURIComponent(q.trim())}` : '/buscar';
-    window.history.replaceState(window.history.state, '', next);
+    escribirDireccion('/buscar', q.trim() ? `?q=${encodeURIComponent(q.trim())}` : '');
     // Medición: solo si hubo resultados o no (nunca el texto buscado). Una vez por búsqueda, al dejar de escribir.
     if (q.trim().length < 2) return;
     const t = setTimeout(() => {

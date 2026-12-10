@@ -8,7 +8,7 @@ import { SALIDA_PATH, SALIDA_FAQ } from '../events/salidaPage';
 import { SALIDA_WHEN, SALIDA_WHO, buildSalidas, salidaFromQuery, salidaQuery, type Salida, type SalidaInput, type SalidaWhen } from '../events/salida';
 import { ZONES, type Zone } from '../events/zones';
 import { placePath } from '../places/paths';
-import { Link, useEstadoDeLaDireccion } from '../router';
+import { Link, escribirDireccion, useEstadoDeLaDireccion } from '../router';
 
 const onSalidaUrl = () => typeof window !== 'undefined' && window.location.pathname.startsWith(SALIDA_PATH);
 const WHENS = Object.keys(SALIDA_WHEN) as SalidaWhen[];
@@ -52,7 +52,7 @@ export function SalidaPage({ events = AGENDA_EVENTS, now }: { events?: readonly 
   useEffect(() => {
     if (!leida) return;
     const query = salidaQuery(input);
-    if (onSalidaUrl() && window.location.search !== query) window.history.replaceState(window.history.state, '', `${SALIDA_PATH}${query}`);
+    if (onSalidaUrl()) escribirDireccion(SALIDA_PATH, query);
   }, [input, leida]);
 
   const zoneOptions = ['todas', ...ZONES] as const;

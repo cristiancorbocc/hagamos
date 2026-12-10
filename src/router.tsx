@@ -141,6 +141,23 @@ export function useEstadoDeLaDireccion<T>(desde: (search: string) => T, enEstaRu
   return [valor, setValor, leida] as const;
 }
 
+/** De dónde vino la visita: campaña (utm_*) e ids de clic de las redes y buscadores. */
+const DE_ORIGEN = /^(utm_[a-z]+|fbclid|gclid|msclkid|ttclid|igshid)$/;
+
+/**
+ * Deja en la dirección la elección de la página (`query`: '' o '?a=b', tal como la arma la página) sin perder de dónde
+ * vino la visita: los utm_* y fbclid del link se conservan. GA los lee recién al cargar (primer toque u 8 s); borrados
+ * antes, la visita de /fb/<ruta> llegaba sin campaña ni utm_content (RED-30, 10/12/2026). No suma pasos al historial.
+ */
+export function escribirDireccion(path: string, query: string, hash = ''): void {
+  const propia = new URLSearchParams(query);
+  const extra = new URLSearchParams([...new URLSearchParams(window.location.search)].filter(([k]) => DE_ORIGEN.test(k) && !propia.has(k))).toString();
+  const base = query === '?' ? '' : query;
+  const search = extra ? `${base ? `${base}&` : '?'}${extra}` : base;
+  if (window.location.pathname === path && window.location.search === search) return;
+  window.history.replaceState(window.history.state, '', `${path}${search}${hash}`);
+}
+
 type LinkProps = Omit<AnchorHTMLAttributes<HTMLAnchorElement>, 'href'> & { to: string };
 
 export function Link({ to, onClick, children, ...rest }: LinkProps) {
