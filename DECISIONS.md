@@ -106,6 +106,14 @@ derrumbe, una bandera sola, archivo de 1910 y Obeliscos casi iguales. `src/photo
 de Commons usada dos veces en el sitio o con nombre de Unsplash; `NO_ILUSTRATIVA` saca además protestas y todo el
 Google Art Project (son pinturas).
 
+Cierre de la pasada (09/12, más tarde): el resto de los bancos, mirados foto por foto, también los exactos (`sala-*`,
+`blog-*`, `home-*`, `hero-*`), que no pasan por el detector de personas y se miran a ojo. En esos va el nombre propio
+del lugar en su fachada (MALBA, Movistar Arena), pero no carteles de terceros, nombres viejos (el "Centro Cultural
+Kirchner" en el Palacio Libertad), muestras o festivales pasados, avisos, gente reconocible ni otra ciudad (el London
+Eye ilustraba Navidad y una calle de Dinamarca, la lluvia). 79 fotos cambiadas en 29 bancos, que quedan del mismo
+tamaño. Para reponer sin sorpresas, la candidata se mira entera y va a `elegidas` del banco (`scripts/photo-pool.json`),
+que el script prueba primero.
+
 ## Redes: un evento que sale de la agenda lo resuelve el turno, no el check del repo (09/12/2026, auditoría)
 
 Cierra RED-17 y el lado de redes de CUR-01, ING-01 y AUT-07 de la auditoría total, con dos reglas del dueño: "Siempre

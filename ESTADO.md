@@ -34,6 +34,9 @@ Horas de Buenos Aires (UTC−3).
 
 ## Cambios recientes (lo último arriba)
 
+- **09/12 noche — Fotos: pasada completa de bancos** (CON-01; `DECISIONS.md`): revisados foto por foto los que faltaban
+  (ilustrativos, `ref-*`, salas, blog, home y hero). 79 cambiadas en 29 bancos, del mismo tamaño (carteles, marcas, público
+  de frente, cuadros, series y fotos de otra ciudad); ninguna de las 358 marcada como IA. "Band Shell" ya no es banda.
 - **09/12 noche — Links de los posts sin UTM a la vista** (dueño: «quedan horribles las utms»;
   `docs/REDES_BUENAS_PRACTICAS.md`):
   - **Facebook:** muestra `www.chehagamos.com/fb/<ruta>` una sola vez (antes salía dos veces: uno sin medir y otro
@@ -132,9 +135,8 @@ Horas de Buenos Aires (UTC−3).
 - Lighthouse: /hoy/palermo 84–85 con TBT 436–517 ms (candidato a aliviar); portada 96 (local 07/12).
 - Muchas fichas de lugares no tienen `source` (47 de 267; 32 tampoco tienen fecha de verificación): a esas 32 no se
   les pueden afirmar atributos en redes hasta verificarlas. La foto del Parque Saavedra en Commons es del "Barrio Parque Saavedra": revisar que muestre el parque.
-- Fotos: los bancos `otros`, `musica`, `deporte` y `ref-casa-crear` quedaron revisados enteros (09/12); falta la misma
-  pasada (carteles, marcas, público de frente) en los demás. De antes: 31 lugares sin `extra`; 48 de porteños con foto
-  libre; banco visual con 63 de Pexels y 14 libres (sumar atmosféricas o fotos del dueño).
+- Fotos: todos los bancos quedaron revisados foto por foto (09/12). De antes: 31 lugares sin `extra`; 48 de porteños con
+  foto libre; banco visual con 63 de Pexels y 14 libres (sumar atmosféricas o fotos del dueño).
 - Ojo con el CI: los cambios en `content/**` (agenda curada) ya no pasan el control completo en GitHub; los curadores corren `npm run check` antes de pushear y Cloudflare frena si el build falla.
 - GA4 limpio desde el 08/12 por la tarde (`docs/AUDITORIA_ANALYTICS.md`: de 541 sesiones en 28 días, 160 eran
   personas); `?equipo=1` marca dispositivos del equipo. Mirar "sesiones con interacción" y `latest.json`.
