@@ -40,7 +40,8 @@ Horas de Buenos Aires (UTC−3).
   - Portada: "¿Con quién salís?" lleva a Armá tu salida con ese público (`?con=amigos`): planes reales de hoy, no ideas
     genéricas. Menú, cabecera y pie mandan `nav` con la sección (el menú se decide con datos el 31/12). Los links con
     "?…" de Armá tu salida y `/buscar?q=` abren con lo que piden (`useEstadoDeLaDireccion`, `src/router.tsx`). Ideas va
-    en su propio trozo: JS inicial 145,6 de 150 kB.
+    en su propio trozo: JS inicial 145,8 de 150 kB. La página vista espera el título de su página: las que se bajan
+    aparte llegaban a GA con el de la anterior (`conTituloDe` en `ConsentBar.tsx`). Todo comprobado en producción.
   - Seguridad: checkouts con `persist-credentials: false` y el token de Actions solo en los pasos que suben a main
     (`GIT_PUSH_TOKEN`, `scripts/lib/git-token.mjs`); `edge-tts` con hashes; Remotion 4.0.549 (cierra la alerta de `ws`);
     sin claves de X; commits con el mail `noreply`. `gate.mjs` frena si algo vuelve atrás. Cada llave renovada de redes
@@ -55,20 +56,17 @@ Horas de Buenos Aires (UTC−3).
 - **10/12 — Agenda:** la 1.ª corrida con `test:agenda` publicó (`d499222d`; 7 copias ocultas, Mafalda incluida). Viva
   Frida se veía dos veces porque la curada decía "en el MALBA": volvió al título oficial (`PROTOCOLO_CURADURIA.md`).
 - **10/12 — Subida a Cloudflare desde GitHub** (dueño: «Avancemos con tu recomendación»; `DECISIONS.md`; ver la tabla).
-  Después de subir comprueba `version.json`, la portada, la agenda y `/ig`.
 - **10/12 — Turnos fantasma, Pinterest y Google:** `reemplazo.mjs` usa la cadencia del día (`slotsFor`). Pinterest da
   "The authorization grant is invalid" desde las 09:57: 👤 reconectar una vez (`pendientes-dueno.md`). El pico de Google
   del 07–08/12 fue la página del feriado; sin ella, 6 a 13 por día y subiendo (58 URL sin indexar: nada que validar).
-- **10/12 — Lo que hizo el dueño** (pedidos con paso a paso; comandos con la ruta completa de Node, regla en `CLAUDE.md`):
-  apagó la construcción automática de Cloudflare; YouTube con la App en producción (el robot pasó a privado
-  `tOOdv31Kdro` y `u7fLWf3ts6k`; miniaturas propias: 👤 verificar el canal con teléfono); Meta en el portfolio *Che,
-  Hagamos.* con el token del usuario del sistema en `IG_TOKEN` y `FB_TOKEN` (a las 12:30 salieron IG, FB y Threads).
+- **10/12 — Lo que hizo el dueño** (pedidos con paso a paso y la ruta completa de Node, regla en `CLAUDE.md`): apagó la
+  construcción automática de Cloudflare; YouTube con la App en producción (el robot ya pasa videos a privado; 👤 verificar
+  el canal con teléfono para las miniaturas); Meta en el portfolio *Che, Hagamos.* con el token del usuario del sistema.
 - **09/12 — Lo grande del día** (detalle en `DECISIONS.md`): fotos ilustrativas sin personas reconocibles ni Unsplash
-  (CON-01; abierto: la portada repite la foto de Caminito); una historia por pieza, bios `chehagamos.com/ig`… y posts
-  con `/fb/<ruta>` y `/yt/<ruta>` (302 con la UTM); redes sin duplicados (`registro.mjs`, RED-01/02/17, LOOP-01; reels
-  de prueba hasta los 200 seguidores); SEO-01 (fechas indexables); alarma de robots cada 15 min con mail al dueño; repo
-  privado `hagamos-operacion` espera el reinicio mensual de minutos (dueño: «Yo no quiero pagar»); Desafío del día,
-  `test:agenda`, Gastronomía con Michelin, TikTok en bandeja (6 por día) y la auditoría total (meta 10.000, `goal.mjs`).
+  (CON-01; abierto: la portada repite la foto de Caminito); una historia por pieza; links `/ig`, `/fb/<ruta>` y
+  `/yt/<ruta>`; redes sin duplicados (RED-01/02/17, LOOP-01; reels de prueba hasta 200 seguidores); SEO-01; alarma de
+  robots con mail; `hagamos-operacion` espera el reinicio de minutos (dueño: «Yo no quiero pagar»); Desafío del día,
+  `test:agenda`, Gastronomía con Michelin, TikTok en bandeja y la auditoría total (meta 10.000, `goal.mjs`).
 - 06–08/12: curaduría con 84 fuentes, orquestador / COO, `/en`, `/juegos`, Ideas y la plantilla de redes (`DECISIONS.md`).
 
 ## Pendiente
@@ -79,7 +77,7 @@ Horas de Buenos Aires (UTC−3).
   personas por día diciembre proyecta ~940: hace falta ~425 por día.
 - Gastronomía (10/12/2026): 153 lugares de comer y beber (+Puerto Cristal y Happening, Icónicos); siguen 12 recomendados Michelin (falta dirección), 6 Icónicos (falta segunda fuente) y los barrios sin nada.
 - Inglés para turistas: faltan ~237 lugares, 7 guías, escapadas, barrios y una agenda "What's on".
-- JS inicial en 145,6 de 150 kB (Ideas va aparte desde el 10/12). Lugares y Escapadas abren bien un link con `?tipo=`,
+- JS inicial en 145,8 de 150 kB (Ideas va aparte desde el 10/12). Lugares y Escapadas abren bien un link con `?tipo=`,
   pero React rehace la página al hidratar: pasarlas a `useEstadoDeLaDireccion` (resto de PRO-06).
 - Escapadas (33 fichas): candidatas Brandsen, Azcuénaga, Villa Ruiz, Roque Pérez, Punta Indio. Sumar `turismomagdalena`
   a `.cspell/palabras.txt`.

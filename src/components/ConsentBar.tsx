@@ -66,8 +66,43 @@ export function ConsentBar() {
   }, [on, equipo]);
 
   useEffect(() => {
-    if (activa) trackPageview(path, document.title);
+    if (!activa) return;
+    return conTituloDe(window.location.pathname, () => trackPageview(path, document.title));
   }, [path, activa]);
 
   return null;
+}
+
+/**
+ * Corre `enviar` cuando la página de `ruta` ya puso su título (PageHeading deja `data-titulo` en <html>). Las páginas
+ * que se bajan aparte lo ponen un momento después del cambio de ruta, y la página vista salía con el título de la
+ * anterior (10/12/2026, auditoría PRO-02). Si no llega en `esperaMax`, si la persona se va antes a otra página o si
+ * cierra o esconde la pestaña, sale igual con el título que haya: nunca se pierde una página vista. Devuelve la
+ * limpieza para el efecto.
+ */
+export function conTituloDe(ruta: string, enviar: () => void, esperaMax = 3000): () => void {
+  const html = document.documentElement;
+  let pendiente = true;
+  const ir = () => {
+    if (!pendiente) return;
+    pendiente = false;
+    obs.disconnect();
+    clearTimeout(reloj);
+    document.removeEventListener('visibilitychange', alOcultar);
+    enviar();
+  };
+  const alOcultar = () => {
+    if (document.visibilityState === 'hidden') ir();
+  };
+  const obs = new MutationObserver(() => {
+    if (html.dataset.titulo === ruta) ir();
+  });
+  const reloj = setTimeout(ir, esperaMax);
+  if (html.dataset.titulo === ruta) {
+    ir();
+  } else {
+    obs.observe(html, { attributes: true, attributeFilter: ['data-titulo'] });
+    document.addEventListener('visibilitychange', alOcultar);
+  }
+  return ir;
 }

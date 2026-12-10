@@ -1,4 +1,5 @@
-import { fireEvent, render, screen } from '@testing-library/react';
+import { act, fireEvent, render, screen, waitFor } from '@testing-library/react';
+import { Suspense, lazy, type ComponentType } from 'react';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 import { CONSENT_KEY, EQUIPO_KEY, esEquipo, esVisitaReal, loadAnalytics, readConsent, resetAnalyticsForTests, saveConsent, trackPageview, urlSinBusqueda } from './analytics';
 
@@ -195,6 +196,97 @@ describe('página vista una sola vez aunque GA cargue tarde', () => {
     trackPageview('/lugares', 'Lugares', w);
     trackPageview('/agenda', 'Agenda', w);
     expect(pvs().map((p) => (p[2] as { page_path: string }).page_path)).toEqual(['/lugares', '/agenda']);
+  });
+});
+
+describe('página vista con el título de su página (10/12/2026)', () => {
+  afterEach(() => {
+    vi.doUnmock('./analytics');
+    vi.doUnmock('./meta');
+    delete document.documentElement.dataset.titulo;
+    window.history.replaceState({}, '', '/');
+  });
+
+  it('una página que se baja aparte manda su título, no el de la anterior', async () => {
+    const vistas: string[][] = [];
+    // Módulos frescos: ConsentBar puede venir del caché con la medición real (apagada fuera del dominio).
+    vi.resetModules();
+    vi.doMock('./analytics', async (orig) => ({
+      ...(await orig<object>()),
+      analyticsEnabled: () => true,
+      esVisitaReal: () => true,
+      loadAnalytics: () => true,
+      installClickTracking: () => {},
+      trackPageview: (path: string, title: string) => void vistas.push([path, title]),
+    }));
+    vi.doMock('./meta', async (orig) => ({ ...(await orig<object>()), loadMetaPixel: () => {} }));
+    const { ConsentBar } = await import('../components/ConsentBar');
+    const { PageHeading } = await import('../components/PageHeading');
+    const { Link, RouterProvider, useRouter } = await import('../router');
+    let bajar: ((m: { default: ComponentType }) => void) | undefined;
+    const Juegos = lazy(
+      () =>
+        new Promise<{ default: ComponentType }>((r) => {
+          bajar = r;
+        }),
+    );
+    function Paginas() {
+      const { path } = useRouter();
+      if (path === '/juegos')
+        return (
+          <Suspense fallback={<p role="status">Cargando…</p>}>
+            <Juegos />
+          </Suspense>
+        );
+      return (
+        <>
+          <PageHeading title="Buscar" />
+          <Link to="/juegos">Juegos</Link>
+        </>
+      );
+    }
+    window.history.replaceState({}, '', '/buscar');
+    render(
+      <RouterProvider>
+        <Paginas />
+        <ConsentBar />
+      </RouterProvider>,
+    );
+    fireEvent.pointerDown(window);
+    expect(vistas).toEqual([['/buscar', 'Buscar · Che, hagamos']]);
+    await act(async () => screen.getByRole('link', { name: 'Juegos' }).click());
+    expect(screen.getByRole('status')).toHaveTextContent('Cargando…');
+    // Hasta el 10/12 salía acá, con el título de Buscar.
+    expect(vistas).toHaveLength(1);
+    await act(async () => bajar?.({ default: () => <PageHeading title="Juegos porteños" /> }));
+    await waitFor(() => expect(vistas).toEqual([['/buscar', 'Buscar · Che, hagamos'], ['/juegos', 'Juegos porteños · Che, hagamos']]));
+  });
+
+  it('si el título no llega, sale igual: a los 3 segundos, al irse a otra página o al esconder la pestaña', async () => {
+    const { conTituloDe } = await import('../components/ConsentBar');
+    vi.useFakeTimers();
+    try {
+      document.documentElement.dataset.titulo = '/buscar';
+      const enviadas: string[] = [];
+      conTituloDe('/a', () => enviadas.push('a'));
+      vi.advanceTimersByTime(2999);
+      expect(enviadas).toEqual([]);
+      vi.advanceTimersByTime(1);
+      expect(enviadas).toEqual(['a']);
+      const irse = conTituloDe('/b', () => enviadas.push('b'));
+      irse();
+      irse();
+      vi.advanceTimersByTime(5000);
+      expect(enviadas).toEqual(['a', 'b']);
+      conTituloDe('/c', () => enviadas.push('c'));
+      Object.defineProperty(document, 'visibilityState', { configurable: true, get: () => 'hidden' });
+      document.dispatchEvent(new Event('visibilitychange'));
+      vi.advanceTimersByTime(5000);
+      expect(enviadas).toEqual(['a', 'b', 'c']);
+    } finally {
+      delete (document as { visibilityState?: unknown }).visibilityState;
+      vi.useRealTimers();
+    }
   });
 });
 

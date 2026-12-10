@@ -7,7 +7,7 @@ Código: src/analytics/analytics.ts (`trackEvent` y los atributos `data-ev` en l
 
 | Evento | Cuándo | Parámetros | ¿Clave? |
 |---|---|---|---|
-| `page_view` | cada página (la de entrada la manda el `config` de GA con su URL completa sin `?q=`; las siguientes, el sitio: una sola por página desde el 08/12/2026) | page_path, page_title | |
+| `page_view` | cada página (la de entrada la manda el `config` de GA con su URL completa sin `?q=`; las siguientes, el sitio: una sola por página desde el 08/12/2026; desde el 10/12 espera a que la página ponga su título, porque las que se bajan aparte mandaban el de la anterior: máximo 3 s, o al irse o esconder la pestaña) | page_path, page_title | |
 | `generate_plans` | pidió planes en Ideas y hubo resultados | audience, ages, duration, budget, setting, results, recycled | sí |
 | `no_results` | una búsqueda de planes o de agenda quedó vacía | content_type (plan/agenda) y los filtros | (señal de UX) |
 | `save_plan` | guardó un plan, una actividad de la agenda o un lugar ("Mi finde", desde el 04/12/2026) | content_type (plan/event/place), item_id | sí |

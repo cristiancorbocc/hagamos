@@ -17,6 +17,12 @@ export function PageHeading({ title, children, className }: { title: string; chi
     const p = prerender;
     document.title = p && p.path === location.pathname && p.h1 === title ? p.title : `${title} · Che, hagamos`;
   }, [title]);
+  // El título ya es el de esta ruta: ConsentBar espera esta marca para mandar la página vista con su título, también
+  // en las páginas que se bajan aparte y llegan un momento después (10/12/2026). Sin dependencias a propósito: también
+  // cuando otra ruta reusa la misma página con el mismo h1.
+  useEffect(() => {
+    document.documentElement.dataset.titulo = location.pathname;
+  });
   return (
     <h1 tabIndex={-1} className={className} data-page-heading="">
       {children ?? title}

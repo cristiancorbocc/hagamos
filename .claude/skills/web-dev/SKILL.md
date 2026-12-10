@@ -16,6 +16,9 @@ Sitio estático: React 19 + Vite + TypeScript strict, prerenderizado. Sin backen
 2. `scripts/prerender.mjs` recorre todas las rutas → `dist/<ruta>/index.html` con `<title>`, meta, JSON-LD
    (`src/seo/`), más `sitemap.xml`, `llms.txt`, `llms-full.txt` y `/api/*.json`.
 3. Router propio, sin librerías: `src/router.tsx` (`matchRoute(path)` → `{ name, ... }`, `Link`, `useRouter`).
+   Toda página nueva usa `PageHeading`: pone el título y deja `data-titulo` en `<html>`, y la página vista de GA espera
+   esa marca (`conTituloDe` en `ConsentBar.tsx`, 10/12/2026). Sin ella, la vista sale a los 3 s y quizás con el
+   título de la página anterior.
    `src/App.tsx` hace el `switch` por `route.name`. Ruta nueva = caso en `matchRoute` + caso en `App.tsx` +
    la ruta en el prerender + test.
 4. Páginas grandes se cargan aparte con `lazy()` (Lugares, Blog, EN, Mapa…). En SSR se usan `ssrComponents`.
