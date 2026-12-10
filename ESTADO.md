@@ -56,12 +56,16 @@ Horas de Buenos Aires (UTC−3).
 - **10/12 — Agenda:** la 1.ª corrida con `test:agenda` publicó (`d499222d`; 7 copias ocultas, Mafalda incluida). Viva
   Frida se veía dos veces porque la curada decía "en el MALBA": volvió al título oficial (`PROTOCOLO_CURADURIA.md`).
 - **10/12 — Subida a Cloudflare desde GitHub** (dueño: «Avancemos con tu recomendación»; `DECISIONS.md`; ver la tabla).
-- **10/12 — Turnos fantasma, Pinterest y Google:** `reemplazo.mjs` usa la cadencia del día (`slotsFor`). Pinterest da
-  "The authorization grant is invalid" desde las 09:57: 👤 reconectar una vez (`pendientes-dueno.md`). El pico de Google
+- **10/12 — Turnos fantasma, Pinterest y Google:** `reemplazo.mjs` usa la cadencia del día (`slotsFor`). Pinterest daba
+  "The authorization grant is invalid": la llave guardada no servía, y la carpeta principal del dueño tenía el script
+  viejo, que pedía la llave en producción. El dueño reconectó desde una copia al día. A las 15:31 salió el primer pin
+  (entorno de prueba) y la llave renovada se guardó sola ("llave nueva guardada"). El pico de Google
   del 07–08/12 fue la página del feriado; sin ella, 6 a 13 por día y subiendo (58 URL sin indexar: nada que validar).
 - **10/12 — Lo que hizo el dueño** (pedidos con paso a paso y la ruta completa de Node, regla en `CLAUDE.md`): apagó la
-  construcción automática de Cloudflare; YouTube con la App en producción (el robot ya pasa videos a privado; 👤 verificar
-  el canal con teléfono para las miniaturas); Meta en el portfolio *Che, Hagamos.* con el token del usuario del sistema.
+  construcción automática de Cloudflare. YouTube: App en producción y canal verificado con teléfono (el robot pasa
+  videos a privado, y desde el turno de las 15:30 pone su miniatura). Meta: portfolio *Che, Hagamos.* con el token del
+  usuario del sistema. Pinterest: reconectado. Con su OK, Claude puso al día la carpeta principal (estaba en el 09/12
+  08:52, 207 commits atrás).
 - **09/12 — Lo grande del día** (detalle en `DECISIONS.md`): fotos ilustrativas sin personas reconocibles ni Unsplash
   (CON-01; abierto: la portada repite la foto de Caminito); una historia por pieza; links `/ig`, `/fb/<ruta>` y
   `/yt/<ruta>`; redes sin duplicados (RED-01/02/17, LOOP-01; reels de prueba hasta 200 seguidores); SEO-01; alarma de
@@ -86,14 +90,15 @@ Horas de Buenos Aires (UTC−3).
 - Analytics: revisar el 28/12 el evento `filtro` y el embudo (entra → `select_content` → Cómo llegar/entradas/WhatsApp).
 - 👤 Voz propia: Chatterbox tarda ~25 veces el audio; falta que el dueño escuche `reports/chatterbox/`. Avatar de la
   marca: comprobado en YouTube; confirmar el resto con el dueño la próxima vez que se le pida algo.
-- Pinterest: estrategia propia (`docs/PINTEREST_ESTRATEGIA.md`, 5 por día); acceso estándar pedido (al aprobarse:
-  `PINTEREST_SANDBOX=false` y rotar el secreto de la App). 👤 reconectar la llave.
+- Pinterest: estrategia propia (`docs/PINTEREST_ESTRATEGIA.md`, 5 por día); acceso estándar pedido el 09/12 (al
+  aprobarse: `PINTEREST_SANDBOX=false` y rotar el secreto de la App). Reconectado el 10/12: los pines quedan en el
+  entorno de prueba (solo los ve la cuenta) y la llave renovada se guarda sola.
 - Agenda: Palacio Libertad y Complejo Teatral dan 403 al robot desde el 07/12 (la agenda se publica igual); mails
   enviados el 09/12; el formulario de prensa del Palacio pide datos personales (👤).
 - `content/social/borrados.json`: si el after office del 06/12 dice `noBorrado`, borrarlo a mano (👤 TikTok, desde la app).
   UX: `visual.json` del robot de las 6:00 sigue sin aparecer (revisar ese workflow).
-- 👤 Lo que espera al dueño, con sus pasos: `content/orquestador/pendientes-dueno.md` (Pinterest y la prueba con dos
-  mesas; opcional, verificar el canal de YouTube).
+- 👤 Lo que espera al dueño, con sus pasos: `content/orquestador/pendientes-dueno.md` (la prueba con dos mesas y la
+  fecha en que vence `GH_SECRETS_TOKEN`).
 - Horarios: buenosaires.gob.ar da 403 a robots (Bellas Artes, Larreta, Casa Gardel, Botánico, Reserva, Planetario,
   Manzana de las Luces): cargarlos a mano. Vencen a los 45 días (primera tanda: 21/01).
 - Lighthouse: /hoy/palermo 84–85 con TBT 436–517 ms (candidato a aliviar); portada 96.
