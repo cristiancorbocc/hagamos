@@ -1,9 +1,10 @@
 {
   "guion": "031a08e4544eb2c3",
   "version": "v2-crf18",
+  "zonas": "2026-12-08-mapa-real",
   "width": 1080,
   "height": 1920,
-  "bitrate": 4310100,
+  "bitrate": 4295282,
   "seconds": 8.7,
   "music": "neosoul-urbano-reels-88",
   "voz": null,
@@ -11,7 +12,7 @@
   "vozLocutor": null,
   "sfx": false,
   "portada": 0,
-  "at": "2026-12-08T20:24:22.970Z",
+  "at": "2026-12-10T17:36:12.064Z",
   "ok": true,
   "problems": []
 }

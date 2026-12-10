@@ -1,9 +1,10 @@
 {
-  "guion": "d039220a216c559f",
+  "guion": "b16c4762353483b8",
   "version": "v2-crf18",
+  "zonas": "2026-12-08-mapa-real",
   "width": 1080,
   "height": 1920,
-  "bitrate": 3623019,
+  "bitrate": 3606637,
   "seconds": 9.8,
   "music": "cama-lofi-voz-82",
   "voz": "es-AR-TomasNeural",
@@ -13,8 +14,7 @@
   "vozPerfil": "aprobada",
   "sfx": true,
   "portada": 0,
-  "at": "2026-12-08T20:24:11.218Z",
-  "vozCortada": true,
+  "at": "2026-12-10T17:36:00.018Z",
   "ok": true,
   "problems": []
 }
