@@ -103,6 +103,12 @@ parte del orquestador lo pone en rojo si la bitácora pasa más de un día sin e
 bitácora no tiene entrada de ayer o de hoy (la rutina no corrió), la tanda la hace la **mejora diaria** dentro de su
 paso de lugares.
 
+**Para revisarlo** (dueño, 09/12/2026: «Sí, sumalo»): el resumen del lunes por mail (`scripts/semanal.mjs`) trae la
+sección "Comer y beber": total y tablas por rubro y sello (de `cobertura.md`), cuántos días corrió el curador, cuántos
+lugares entraron, qué entró, qué se re-verificó y qué salió (de la bitácora: viñetas **Sumados (N)**,
+**Re-verificados** y **Salió**, así que el curador no les cambia el nombre), la cola de candidatos y sus 👤. En el
+sitio: `/lugares?tipo=comer`, con filtros.
+
 ## 7. Metas
 
 - De 139 a **300 lugares de comer y beber** al ritmo de 10 por día (≈ 26/12/2026).

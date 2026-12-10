@@ -69,6 +69,8 @@ lugar", las skills `.claude/skills/hagamos-lugares` y `.claude/skills/hagamos-co
    (máximo tres veces; si la última falla, descartá tus cambios y dejá solo la bitácora).
 7. **Bitácora** (`content/gastronomia/bitacora.md`, lo último arriba, encabezado `## AAAA-MM-DD — curador gastronómico`):
    qué sumaste (barrio, rubro y sello), qué re-verificaste y qué salió, fuentes que sirvieron o fallaron y candidatos
-   para mañana. Lo que necesita al dueño, en una línea con 👤. El parte del orquestador mira esta bitácora.
+   para mañana. Lo que necesita al dueño, en una línea con 👤. El parte del orquestador mira esta bitácora, y el
+   resumen del lunes por mail (`scripts/semanal.mjs`) lee estas viñetas tal cual: `- **Sumados (N):**`,
+   `- **Re-verificados (N):**` y `- **Salió:**` (o `- **Salieron (N):**`). No les cambies el nombre.
 8. Commit en español terminado en `Co-Authored-By: Claude <noreply@anthropic.com>`, `git pull --rebase origin main` y
    `git push origin HEAD:main` (si lo rechazan, rama `gastronomia/<fecha>`).

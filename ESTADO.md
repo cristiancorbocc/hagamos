@@ -64,7 +64,7 @@ Horas de Buenos Aires (UTC−3).
   martes) y Mafalda, re-verificadas. Evento fuera de la agenda del sitio: `validate` frena, `reemplazo` pone reserva.
 - **09/12 — Gastronomía** (dueño: "opciones más robustas con ciertos filtros"): rubro, barrio, sello y ocasión en
   "Comer y beber"; +20 lugares (309; 145 de comer y beber), con las 5 estrellas Michelin y su sello en la tarjeta
-  ("Dos estrellas Michelin" en Aramburu); curador diario sin Maps (`docs/PLAN_GASTRONOMIA.md`).
+  ("Dos estrellas Michelin" en Aramburu); curador diario sin Maps; el mail del lunes trae "Comer y beber".
 - **09/12 — TikTok directo** (`docs/TIKTOK_AUDITORIA.md`): código listo por la API de empresas (`TIKTOK_MODE=directo`),
   **en pausa** sin monotributo ni empresa (dueño, 09/12): TikTok sigue en bandeja, 6 por día desde el 10/12, y el
   dueño publica desde la bandeja también de día ("Sí, también de día").

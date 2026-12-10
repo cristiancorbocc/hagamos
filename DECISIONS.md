@@ -205,6 +205,10 @@ Dueño: «Todo lo que tenga reconocimiento como "estrella Michelín" sumar en la
 - **Regla:** con cada edición nueva, una estrella entra el mismo día, fuera del cupo diario del curador. Los 12
   recomendados que nombran las notas de 2026 van primeros en `candidatos.json`.
 - **La tarea local `gastronomia-umbral` (Google Maps) se borró** (dueño: «Si, borrala»).
+- **Comer y beber en el resumen del lunes** (dueño: «Sí, sumalo»): el mail de `scripts/semanal.mjs` trae total y
+  tablas por rubro y sello, cuántos días corrió el curador, cuántos lugares entraron, qué entró, qué se re-verificó y
+  qué salió, la cola de candidatos y sus 👤. Lee las viñetas **Sumados (N)**, **Re-verificados** y **Salió** de la
+  bitácora: el rol del curador las fija.
 
 ## Gastronomía: sellos abiertos, filtros y tanda diaria (09/12/2026, dueño)
 

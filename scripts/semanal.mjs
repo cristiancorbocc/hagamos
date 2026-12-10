@@ -1,4 +1,5 @@
-// Resumen semanal para el dueño (pedido del 02/12/2026): visitas, meta del mes, redes, qué ganó y qué perdió.
+// Resumen semanal para el dueño (pedido del 02/12/2026): visitas, meta del mes, redes, qué ganó y qué perdió, y
+// comer y beber (dueño, 09/12/2026: totales, días del curador gastronómico y qué entró, se re-verificó o salió).
 // Lo corre .github/workflows/semanal.yml los lunes: escribe content/semanal/<fecha>.md (queda en el repo) y
 // tmp-semanal.html + tmp-semanal.eml (el email que manda el workflow a chehagamos@gmail.com; no se suben).
 // Uso: node scripts/semanal.mjs [AAAA-MM-DD]   (por defecto, hoy en Buenos Aires)
@@ -41,8 +42,59 @@ export function teamMarkdown(team) {
   return { owner, body: parts.join('\n\n') };
 }
 
-export function weeklyMarkdown({ today, analytics, board, learnings, team = [], guardian = null }) {
+/**
+ * Comer y beber en el resumen del lunes (dueño, 09/12/2026: «Sí, sumalo»). Sale de lo que deja el curador
+ * gastronómico: la cobertura del día (totales por rubro y por sello), su bitácora de la semana y los candidatos.
+ * Devuelve lo que va en la sección y lo que necesita al dueño (líneas con 👤).
+ */
+export function gastronomiaMarkdown({ cobertura = '', bitacora = '', candidatos = null, today }) {
+  const semana = recentLearnings(bitacora, today);
+  const entradas = semana.split(/\n(?=## )/).filter((e) => e.startsWith('## '));
+  const fecha = (e) => e.match(/^## (\d{4})-(\d{2})-(\d{2})/);
+  // Los 7 días anteriores a hoy: el lunes a la mañana el curador todavía no corrió (lo hace a las 15:00).
+  const desde = new Date(Date.parse(today) - 7 * 864e5).toISOString().slice(0, 10);
+  const dias = new Set(
+    entradas
+      .filter((e) => /curador gastronómico/i.test(e.split('\n')[0]))
+      .map((e) => fecha(e)?.slice(1, 4).join('-'))
+      .filter((d) => d && d >= desde && d < today),
+  );
+  const sumados = entradas.reduce((s, e) => s + Number(e.match(/\*\*Sumados \((\d+)/)?.[1] ?? 0), 0);
+  // Cada viñeta en un renglón (en la bitácora las largas siguen en renglones con sangría).
+  const vinetas = (e) =>
+    e.split('\n').reduce((acc, l) => {
+      if (l.startsWith('- ')) acc.push(l);
+      else if (/^\s+\S/.test(l) && acc.length) acc[acc.length - 1] += ` ${l.trim()}`;
+      return acc;
+    }, []);
+  const movimientos = entradas.flatMap((e) => {
+    const f = fecha(e);
+    return vinetas(e)
+      .filter((v) => /^- \*\*(Sumados|Re-?verificados|Sali(ó|eron)|Sacados)/i.test(v))
+      .map((v) => `- ${f ? `${f[3]}/${f[2]}` : '—'} · ${v.slice(2)}`);
+  });
+  const total = cobertura.match(/\*\*(\d+) lugares de comer y beber\*\*/)?.[1];
+  const alDia = cobertura.match(/^# .*\((\d{4})-(\d{2})-(\d{2})\)/m);
+  const cabeza = cobertura.split(/\n## /)[0];
+  const tablas = cabeza.includes('\n|') ? cabeza.slice(cabeza.indexOf('\n|') + 1).trim() : '';
+  const cola = candidatos?.candidatos ?? [];
+  const body = [
+    total
+      ? `- En la guía: **${total} lugares de comer y beber**${alDia ? ` (al ${alDia[3]}/${alDia[2]})` : ''}.`
+      : '- Sin cobertura del día (`node scripts/gastronomia-cobertura.mjs`).',
+    dias.size
+      ? `- Esta semana el curador corrió **${dias.size} de 7** días y entraron **${sumados}** lugares.`
+      : '- Esta semana el curador gastronómico no dejó entradas en su bitácora: revisá el parte del orquestador.',
+    ...(cola.length ? [`- Candidatos en la cola: ${cola.length} (${cola.filter((c) => c.sello).length} con sello).`] : []),
+    ...(tablas ? ['', tablas] : []),
+    ...(movimientos.length ? ['', '### Qué entró, qué se re-verificó y qué salió', ...movimientos] : []),
+  ].join('\n');
+  return { owner: teamMarkdown([{ title: 'Curador gastronómico', text: semana }]).owner, body };
+}
+
+export function weeklyMarkdown({ today, analytics, board, learnings, team = [], guardian = null, gastronomia = null }) {
   const t = teamMarkdown(team);
+  if (gastronomia) t.owner.push(...gastronomia.owner);
   const g = analytics.goal;
   const l7 = analytics.last7 ?? {};
   const top = (analytics.pages ?? []).slice(0, 5);
@@ -71,6 +123,7 @@ export function weeklyMarkdown({ today, analytics, board, learnings, team = [], 
     '## Qué ganó, qué perdió y qué cambiamos',
     learnings.replace(/^## /gm, '### ') || 'Sin aprendizajes anotados esta semana.',
     '',
+    ...(gastronomia ? ['## Comer y beber', gastronomia.body, ''] : []),
     '## El equipo de agentes',
     guardian ? `- Salud del sitio: ${guardian.pages} páginas revisadas el ${guardian.generatedAt.slice(0, 10)}; ${guardian.pageProblems.length} con problemas, ${guardian.brokenLinks.length} links rotos, ${guardian.brokenImages.length} imágenes rotas.` : '- Salud del sitio: sin reporte del guardián todavía.',
     '',
@@ -150,6 +203,12 @@ if (process.argv[1]?.endsWith('semanal.mjs')) {
     board: readText('content/social/tablero.md'),
     learnings: recentLearnings(readText('content/social/aprendizajes.md'), today),
     guardian: readJson('content/guardian/latest.json', null),
+    gastronomia: gastronomiaMarkdown({
+      cobertura: readText('content/gastronomia/cobertura.md'),
+      bitacora: readText('content/gastronomia/bitacora.md'),
+      candidatos: readJson('content/gastronomia/candidatos.json', null),
+      today,
+    }),
     team: [
       { title: 'Curador de la agenda', text: recentLearnings(readText('content/agenda/bitacora.md'), today) },
       { title: 'Analista de SEO y GEO', text: recentLearnings(readText('content/seo/prioridades.md'), today) },

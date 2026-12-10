@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest';
 // @ts-expect-error módulo JS de scripts sin tipos
-import { eml, mdToHtml, recentLearnings, teamMarkdown, weeklyMarkdown } from '../../scripts/semanal.mjs';
+import { eml, gastronomiaMarkdown, mdToHtml, recentLearnings, teamMarkdown, weeklyMarkdown } from '../../scripts/semanal.mjs';
 
 describe('resumen semanal', () => {
   it('toma solo los aprendizajes de los últimos 7 días (fechas ISO o argentinas)', () => {
@@ -36,5 +36,68 @@ describe('resumen semanal', () => {
     expect(t.body).not.toContain('Curador');
     const md = weeklyMarkdown({ today: '2026-12-07', analytics: {}, board: '', learnings: '', team: [{ title: 'Guardián del sitio', text: '- 👤 Para el dueño: algo' }] });
     expect(md.indexOf('## 👤 Necesita tu mano')).toBeLessThan(md.indexOf('## Visitas'));
+  });
+  it('suma comer y beber: totales, días del curador, qué entró y lo que necesita al dueño (dueño, 09/12/2026)', () => {
+    const cobertura = [
+      '# Cobertura de comer y beber (2026-12-13)',
+      '',
+      'Generado por `node scripts/gastronomia-cobertura.mjs`.',
+      '',
+      '**150 lugares de comer y beber** en la guía.',
+      '',
+      '| Rubro | Lugares |',
+      '|---|---|',
+      '| Restaurantes | 26 |',
+      '',
+      '| Sello | Lugares |',
+      '|---|---|',
+      '| Guía Michelin | 18 |',
+      '',
+      '## Por dónde arranca la tanda de hoy',
+      '',
+      '| Barrio | Zona |',
+    ].join('\n');
+    const bitacora = [
+      '# Bitácora del curador gastronómico',
+      '',
+      '## 2026-12-13 — curador gastronómico',
+      '',
+      '- **Sumados (2):** Uno (Palermo, bar) y',
+      '  Dos (Boedo, café).',
+      '- **Re-verificados (fecha nueva):** A, B y C. Salió: nadie.',
+      '- **Fuentes que fallaron:** una.',
+      '- 👤 Para el dueño: habilitar el acceso a internet del entorno de la nube.',
+      '',
+      '## 2026-12-12 — estrellas Michelin (sesión de gastronomía)',
+      '',
+      '- **Sumados (1):** Tres (Once, pizzería).',
+      '',
+      '## 2026-12-11 — curador gastronómico',
+      '',
+      '- **Sumados (0, mejor nada que dudoso):** ninguno.',
+      '',
+      '## 2026-11-30 — curador gastronómico',
+      '',
+      '- **Sumados (9):** viejo.',
+    ].join('\n');
+    const g = gastronomiaMarkdown({ cobertura, bitacora, candidatos: { candidatos: [{ id: 'x', sello: 'michelin' }, { id: 'y' }] }, today: '2026-12-14' });
+    expect(g.body).toContain('**150 lugares de comer y beber** (al 13/12)');
+    // Corridas del curador (no la sesión manual) y lugares que entraron en la semana, de cualquiera.
+    expect(g.body).toContain('corrió **2 de 7** días y entraron **3** lugares');
+    expect(g.body).toContain('Candidatos en la cola: 2 (1 con sello).');
+    expect(g.body).toContain('- 13/12 · **Sumados (2):** Uno (Palermo, bar) y Dos (Boedo, café).');
+    expect(g.body).toContain('- 13/12 · **Re-verificados (fecha nueva):** A, B y C.');
+    expect(g.body).not.toContain('Fuentes que fallaron');
+    expect(g.body).not.toContain('viejo');
+    expect(g.body).not.toContain('Por dónde arranca');
+    expect(g.owner).toEqual(['- Curador gastronómico: habilitar el acceso a internet del entorno de la nube.']);
+    const md = weeklyMarkdown({ today: '2026-12-14', analytics: {}, board: '', learnings: '', gastronomia: g });
+    expect(md.indexOf('## 👤 Necesita tu mano')).toBeLessThan(md.indexOf('## Comer y beber'));
+    expect(md.indexOf('## Comer y beber')).toBeLessThan(md.indexOf('## El equipo de agentes'));
+    const html = mdToHtml(md);
+    // Las dos tablas de la cobertura salen como dos tablas, no una.
+    expect(html.match(/<table/g)).toHaveLength(2);
+    expect(html).toContain('<strong>150 lugares de comer y beber</strong>');
+    expect(gastronomiaMarkdown({ cobertura, bitacora: '', today: '2026-12-14' }).body).toContain('no dejó entradas en su bitácora');
   });
 });
