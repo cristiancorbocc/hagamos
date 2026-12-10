@@ -7,10 +7,11 @@ algo tiene que venir con el paso a paso detallado»): dónde entrar, qué tocar 
 copiar y dónde pegarlo, y cómo saber que salió bien. Los comandos van con la ruta completa de Node
 (`& "C:\Users\ACER\.local\node\node.exe" …`), porque en la PowerShell del dueño `node` solo no anda.
 
-- **Pinterest: reconectar solo si el robot lo pide** (09/12/2026). El robot ya ve las 3 claves, pero desde el 10/12 a
-  las 09:57 Pinterest rechaza la llave ("The authorization grant is invalid"). Desde el 10/12 el robot la prueba en los
-  dos entornos (prueba y producción): si anda en el otro, sigue solo y lo dice en el resumen. Si el resumen dice "hay
-  que reconectar con pinterest-auth.mjs", 👤 paso a paso (10 minutos):
+- 👤 **Che, falta reconectar Pinterest** (09/12/2026; confirmado el 10/12). El turno de las 12:30 del 10/12 probó
+  la llave en los dos entornos (prueba y producción) y no sirve en ninguno ("The authorization grant is invalid"). Ninguna
+  corrida la había usado antes: falló en el primer intento, el 10/12 a las 09:57. Reconectá una sola vez. Después, el
+  robot renueva la llave y la guarda solo (`GH_SECRETS_TOKEN`). Si corrés `pinterest-auth.mjs` más de una vez
+  (también con `--demo`), cargá en GitHub lo que copió la última vez. Paso a paso (10 minutos):
   1. Abrí el Bloc de notas.
   2. developers.pinterest.com → arriba **My apps** → la App **Che hagamos**. Copiá el **App id** al Bloc de notas; en
      **App secret key** tocá **Show key** y copiala también.
@@ -25,7 +26,14 @@ copiar y dónde pegarlo, y cómo saber que salió bien. Los comandos van con la 
      **Secrets** → fila `PINTEREST_REFRESH_TOKEN` → el **lápiz** → Ctrl+V en **Value** → **Update secret**.
   9. Cerrá el Bloc de notas sin guardar. Sale bien si la siguiente corrida de Redes entre las 9 y las 23 dice "Pinterest
      publicado" en su resumen (Claude lo comprueba).
-- **Meta: hecho por el dueño el 10/12** (App mudada a *Che, Hagamos.* y token del usuario del sistema en `IG_TOKEN` y
-  `FB_TOKEN`). Claude lo comprueba en el turno de las 12:30 y saca este punto.
 - 👤 **Che, falta la prueba con dos mesas** (09/12/2026). Famoso por barrio 2×3 y 3×3 a 60 s, con una captura del
   final de cada una (`context/juegos-reglas.md` §A.5).
+- **Opcional: verificar el canal de YouTube con un teléfono** (10/12/2026). Sin eso, YouTube no deja que el robot ponga
+  su miniatura en cada video ("The authenticated user doesn't have permissions to upload and set custom video
+  thumbnails"). Es gratis y no cambia nada más. Paso a paso (5 minutos):
+  1. Entrá a youtube.com/verify con la cuenta del canal **Che, hagamos**.
+  2. Elegí **Argentina** y la opción de recibir el código por **mensaje de texto**.
+  3. Escribí tu número de celular y tocá **Obtener código**.
+  4. Escribí el código de 6 dígitos que te llega por SMS y tocá **Enviar**.
+  5. Sale bien si YouTube dice que la cuenta quedó verificada. Claude lo comprueba en la siguiente subida: el resumen de
+     la corrida de Redes deja de decir "miniatura no aplicada".
