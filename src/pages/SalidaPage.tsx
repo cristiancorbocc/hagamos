@@ -1,4 +1,4 @@
-import { useEffect, useMemo, useState } from 'react';
+import { useEffect, useMemo } from 'react';
 import { PageHeading } from '../components/PageHeading';
 import { SITE_URL } from '../config/site';
 import type { Audience } from '../domain/types';
@@ -8,7 +8,7 @@ import { SALIDA_PATH, SALIDA_FAQ } from '../events/salidaPage';
 import { SALIDA_WHEN, SALIDA_WHO, buildSalidas, salidaFromQuery, salidaQuery, type Salida, type SalidaInput, type SalidaWhen } from '../events/salida';
 import { ZONES, type Zone } from '../events/zones';
 import { placePath } from '../places/paths';
-import { Link } from '../router';
+import { Link, useEstadoDeLaDireccion } from '../router';
 
 const onSalidaUrl = () => typeof window !== 'undefined' && window.location.pathname.startsWith(SALIDA_PATH);
 const WHENS = Object.keys(SALIDA_WHEN) as SalidaWhen[];
@@ -42,16 +42,18 @@ function Chips<T extends string>({ label, options, value, onChange, names }: { l
 /** Armá tu salida: cuándo, con quién, zona y si tiene que ser gratis → una salida completa en la misma zona. */
 export function SalidaPage({ events = AGENDA_EVENTS, now }: { events?: readonly AgendaEvent[]; now?: Date }) {
   const today = todayInBuenosAires(now ?? new Date());
-  // La elección viene de la dirección (como en /lugares y /agenda); en el pre-render y los tests, la de por defecto.
-  const [input, setInput] = useState<SalidaInput>(() => salidaFromQuery(onSalidaUrl() ? window.location.search : ''));
+  // La elección viene de la dirección (?con=amigos: así llega desde "¿Con quién salís?" de la portada, PRO-01); en el
+  // pre-render y al hidratar, la de por defecto, y ya montada, la del link (PRO-06: ver useEstadoDeLaDireccion).
+  const [input, setInput, leida] = useEstadoDeLaDireccion<SalidaInput>(salidaFromQuery, onSalidaUrl);
   const salidas = useMemo(() => buildSalidas(input, events, today), [input, events, today]);
   const set = (patch: Partial<SalidaInput>) => setInput((v) => ({ ...v, ...patch }));
 
   // La elección queda en la dirección: se puede compartir o volver a abrir tal cual.
   useEffect(() => {
+    if (!leida) return;
     const query = salidaQuery(input);
     if (onSalidaUrl() && window.location.search !== query) window.history.replaceState(window.history.state, '', `${SALIDA_PATH}${query}`);
-  }, [input]);
+  }, [input, leida]);
 
   const zoneOptions = ['todas', ...ZONES] as const;
   return (

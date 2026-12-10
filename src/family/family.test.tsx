@@ -86,9 +86,12 @@ describe('familia: datos', () => {
 });
 
 describe('familia: recorrido', () => {
-  it('portada → En familia → elegir edad → solo planes de esa edad', async () => {
-    const user = setup('/');
-    await user.click(screen.getByRole('button', { name: /En familia/ }));
+  // Desde el 10/12/2026 "En familia" de la portada lleva a Armá tu salida con chicos (PRO-01, app.test.tsx); los
+  // resultados de Ideas con la edad para afinar se recorren desde Ideas.
+  it('Ideas → En familia → elegir edad → solo planes de esa edad', async () => {
+    const user = setup('/ideas');
+    await user.click(screen.getByRole('radio', { name: /En familia/ }));
+    await user.click(screen.getByRole('button', { name: 'Dale, mostrame' }));
     expect(screen.getAllByRole('article')).toHaveLength(3);
     expect(screen.queryByText('Plan pareja')).not.toBeInTheDocument();
     const ages = screen.getByRole('group', { name: 'Edad de los chicos' });

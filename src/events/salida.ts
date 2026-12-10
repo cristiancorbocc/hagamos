@@ -6,6 +6,7 @@ import { PLACES, type Place } from '../places/places';
 import { addDays, type AgendaEvent } from './importer';
 import { filterRange, occursBetween } from './agenda';
 import { ZONES, zoneOf, type Zone } from './zones';
+import { WHO_SLUG } from './salidaUrl';
 
 export type SalidaWhen = 'hoy' | 'manana' | 'finde';
 export const SALIDA_WHEN: Record<SalidaWhen, string> = { hoy: 'Hoy', manana: 'Mañana', finde: 'Este finde' };
@@ -102,7 +103,6 @@ export function buildSalidas(input: SalidaInput, events: readonly AgendaEvent[],
 }
 
 const SLUG_ZONE: Record<string, Zone> = { centro: 'Centro', palermo: 'Palermo y Chacarita', norte: 'Norte', sur: 'Sur', oeste: 'Oeste' };
-const WHO_SLUG: Record<Audience, string> = { couple: 'pareja', friends: 'amigos', group: 'grupo', family: 'chicos' };
 export const zoneSlug = (z: Zone | null) => (z ? Object.entries(SLUG_ZONE).find(([, v]) => v === z)![0] : null);
 
 /** Elección ↔ query string (?cuando=finde&con=amigos&zona=sur&gratis=1): la salida se puede compartir tal cual. */

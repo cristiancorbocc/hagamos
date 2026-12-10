@@ -8,6 +8,7 @@ import {
   useEffect,
   useMemo,
   useState,
+  useSyncExternalStore,
   type AnchorHTMLAttributes,
   type MouseEvent,
   type ReactNode,
@@ -101,6 +102,26 @@ export function useRouter(): RouterValue {
   const ctx = useContext(RouterContext);
   if (!ctx) throw new Error('useRouter fuera de RouterProvider');
   return ctx;
+}
+
+const sinSuscripcion = () => () => {};
+
+/**
+ * Estado que arranca de la dirección (?con=amigos, ?q=tango) sin romper la hidratación (auditoría PRO-06, 10/12/2026).
+ * El HTML pre-armado se hizo sin la parte "?…": al hidratar se arranca igual que él (`desde('')`) y, ya montada la
+ * página, se toma la de la dirección. Leída en el useState, el link compartido abría con otro chip marcado o el
+ * buscador vacío. Navegando dentro del sitio se lee de entrada, sin salto. Hasta que `leida` es true no hay que
+ * escribir la dirección: se pisaría con lo de por defecto.
+ */
+export function useEstadoDeLaDireccion<T>(desde: (search: string) => T, enEstaRuta: () => boolean) {
+  const search = useSyncExternalStore(sinSuscripcion, () => (enEstaRuta() ? window.location.search : ''), () => null);
+  const [valor, setValor] = useState<T>(() => desde(search ?? ''));
+  const [leida, setLeida] = useState(search !== null);
+  if (!leida && search !== null) {
+    setLeida(true);
+    setValor(desde(search));
+  }
+  return [valor, setValor, leida] as const;
 }
 
 type LinkProps = Omit<AnchorHTMLAttributes<HTMLAnchorElement>, 'href'> & { to: string };

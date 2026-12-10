@@ -8,14 +8,14 @@ import { PHOTO_CREDITS_HREF, eventPhoto } from '../photos/eventPhoto';
 import { PlanThumb } from '../components/PlanThumb';
 import { PageHeading } from '../components/PageHeading';
 import { AUDIENCE_HINT, AUDIENCE_LABEL } from '../domain/labels';
-import { SURPRISE_PREFERENCES } from '../domain/recommender';
 import { AGENDA_EVENTS, agendaPath, displayTitle, filterEvents, formatDates, formatDay, highlights, ultimosDias } from '../events/agenda';
 import { PLACES_COUNT } from '../places/count';
 import { addDays, todayInBuenosAires } from '../events/importer';
 import { MONTHS, monthPath } from '../events/month';
 import { fechaChip, fechasCercanas } from '../events/fechas';
+import { WHO_SLUG, salidaConPath } from '../events/salidaUrl';
 import type { Audience } from '../domain/types';
-import { Link, useRouter } from '../router';
+import { Link } from '../router';
 import { useAppState } from '../state/AppState';
 
 const AUDIENCES: Audience[] = ['couple', 'friends', 'group', 'family'];
@@ -49,8 +49,7 @@ const LazyGuides = lazy(() => import('./HomeGuides').then((m) => ({ default: m.H
 const LazyFechas = lazy(() => import('../components/FechasQueVienen').then((m) => ({ default: m.FechasQueVienen })));
 
 export function HomePage() {
-  const { guest, runRecommendation } = useAppState();
-  const { navigate } = useRouter();
+  const { guest } = useAppState();
   const savedCount = Object.keys(guest.items).length;
   const today = todayInBuenosAires(new Date());
   const cityPicks = highlights(AGENDA_EVENTS, today);
@@ -66,12 +65,6 @@ export function HomePage() {
     { n: nWeek, label: 'esta semana', to: '/agenda?cuando=semana', ev: 'semana' },
     { n: nAll, label: 'en la guía', to: '/mapa', ev: 'total' },
   ];
-
-  // Un toque: con quién salen → ideas al instante (defaults neutros, sin gasto obligatorio).
-  const go = (audience: Audience) => {
-    runRecommendation({ ...SURPRISE_PREFERENCES, audience });
-    navigate('/ideas');
-  };
 
   const Guides = ssrComponents.Guides ?? LazyGuides;
   const Decisor = ssrComponents.ElegiPorMi ?? LazyDecisor;
@@ -113,9 +106,11 @@ export function HomePage() {
           <p id="who-label" className="who-label">
             ¿Con quién salís?
           </p>
+          {/* Un toque: con quién salen → Armá tu salida con ese público: planes reales de hoy, con agenda y lugares
+              (auditoría PRO-01, 10/12/2026). Antes llevaba a Ideas: ideas genéricas, 2 de cada 3 para hacer en casa. */}
           <div className="who-options">
             {AUDIENCES.map((a) => (
-              <button key={a} type="button" className="who-option" onClick={() => go(a)}>
+              <Link key={a} to={salidaConPath(a)} className="who-option" data-ev="explore" data-ev-id={`salida-${WHO_SLUG[a]}`} data-ev-label="portada">
                 <span className="who-icon" aria-hidden="true">
                   <svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" strokeWidth="1.75" strokeLinecap="round" strokeLinejoin="round" focusable="false">
                     <path d={AUDIENCE_ICON[a]} />
@@ -125,7 +120,7 @@ export function HomePage() {
                   <span className="who-title">{AUDIENCE_LABEL[a]}</span>
                   <span className="who-hint">{AUDIENCE_HINT[a]}</span>
                 </span>
-              </button>
+              </Link>
             ))}
           </div>
         </div>

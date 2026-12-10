@@ -1,6 +1,6 @@
 // Auditoría automática de accesibilidad (axe-core) sobre cada pantalla y estado clave.
 // No reemplaza la prueba con lector de pantalla real, pero atrapa regresiones (WCAG 2.x A/AA).
-import { render } from '@testing-library/react';
+import { render, within } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
 import axe from 'axe-core';
 import { describe, expect, it } from 'vitest';
@@ -41,8 +41,17 @@ describe('accesibilidad automática (axe)', () => {
 
   it('sin violaciones en resultados', async () => {
     const user = userEvent.setup();
-    const { container, getByRole } = renderAt('/');
-    await user.click(getByRole('button', { name: /En pareja/ }));
+    const { container, getByRole } = renderAt('/ideas');
+    await user.click(getByRole('radio', { name: /En pareja/ }));
+    await user.click(getByRole('button', { name: 'Dale, mostrame' }));
+    expect(await violations(container)).toEqual([]);
+  });
+
+  it('sin violaciones en Armá tu salida abierta desde "¿Con quién salís?" (PRO-01)', async () => {
+    const user = userEvent.setup();
+    const { container, getByRole, findByRole } = renderAt('/');
+    await user.click(within(getByRole('group', { name: '¿Con quién salís?' })).getByRole('link', { name: /Con amigos/ }));
+    await findByRole('heading', { level: 1, name: 'Armá tu salida' });
     expect(await violations(container)).toEqual([]);
   });
 

@@ -59,6 +59,12 @@ const NAV: Array<{ to: string; label: string; en: string; icon: ReactNode }> = [
   },
 ];
 
+/**
+ * Sección de un link del menú, de la cabecera o del pie para el evento `nav` (auditoría PRO-02, 10/12/2026): qué se usa
+ * de verdad, para decidir el menú con datos. "/" es "inicio"; el resto, la ruta sin la barra ("ideas/en-casa").
+ */
+const navId = (to: string): string => (to === '/' ? 'inicio' : to.replace(/^\//, ''));
+
 const FOOTER: ReadonlyArray<readonly [string, ReadonlyArray<readonly [string, string]>]> = [
   [
     'Planes',
@@ -140,7 +146,7 @@ export function Layout({ children }: { children: ReactNode }) {
           )}
           {/* En la agenda hay un buscador propio al lado del título: uno solo a la vista (dueño, 07/12/2026). */}
           {!path.startsWith('/agenda') && (
-            <Link to="/buscar" className="header-search" aria-label={en ? 'Search (in Spanish)' : 'Buscar en el sitio'}>
+            <Link to="/buscar" className="header-search" aria-label={en ? 'Search (in Spanish)' : 'Buscar en el sitio'} data-ev="nav" data-ev-id="buscar" data-ev-label="menu">
               <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" aria-hidden="true" focusable="false">
                 <circle cx="11" cy="11" r="6.5" />
                 <path d="m16 16 4.5 4.5" />
@@ -152,6 +158,9 @@ export function Layout({ children }: { children: ReactNode }) {
             className="header-search header-saved"
             aria-label={`${en ? 'Saved' : 'Guardadas'}${count > 0 ? `, ${count} ${en ? 'on this device' : 'en este dispositivo'}` : ''}`}
             aria-current={path === '/guardadas' ? 'page' : undefined}
+            data-ev="nav"
+            data-ev-id="guardadas"
+            data-ev-label="menu"
           >
             <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" strokeWidth="2" strokeLinejoin="round" aria-hidden="true" focusable="false">
               <path d="M7 4h10a1 1 0 0 1 1 1v15l-6-4-6 4V5a1 1 0 0 1 1-1z" />
@@ -179,6 +188,9 @@ export function Layout({ children }: { children: ReactNode }) {
                       to={to}
                       className="nav-link"
                       aria-current={current ? 'page' : undefined}
+                      data-ev="nav"
+                      data-ev-id={navId(item.to)}
+                      data-ev-label="menu"
                     >
                       <svg className="nav-icon" viewBox="0 0 24 24" width="24" height="24" aria-hidden="true" focusable="false">
                         {item.icon}
@@ -191,7 +203,7 @@ export function Layout({ children }: { children: ReactNode }) {
                       <ul className="nav-sub" aria-label={en ? 'Ideas (in Spanish)' : 'Secciones de Ideas'} lang={en ? 'es-AR' : undefined}>
                         {IDEAS_SECCIONES.map((s) => (
                           <li key={s.to}>
-                            <Link to={s.to} aria-current={seccionIdeasDe(path)?.to === s.to ? 'page' : undefined}>
+                            <Link to={s.to} aria-current={seccionIdeasDe(path)?.to === s.to ? 'page' : undefined} data-ev="nav" data-ev-id={navId(s.to)} data-ev-label="menu">
                               {s.label}
                             </Link>
                           </li>
@@ -267,7 +279,7 @@ export function Layout({ children }: { children: ReactNode }) {
                     <ul>
                       {links.map(([to, label]) => (
                         <li key={to}>
-                          <Link to={to} lang={to === '/en' ? 'en' : undefined}>
+                          <Link to={to} lang={to === '/en' ? 'en' : undefined} data-ev="nav" data-ev-id={navId(to)} data-ev-label="pie">
                             {label}
                           </Link>
                         </li>

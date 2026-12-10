@@ -8,8 +8,6 @@ import { landingFromPath } from './events/landings';
 import { publicoCasaFromSlug } from './ideas/enCasa';
 import { ageFromSlug } from './family/family';
 import { HomePage } from './pages/HomePage';
-import { IdeaDetailPage } from './pages/IdeaDetailPage';
-import { IdeasPage } from './pages/IdeasPage';
 import { NotFoundPage } from './pages/NotFoundPage';
 import { RouterProvider, matchRoute, takeRestoreY, useRouter } from './router';
 import { PhotoScope } from './components/PhotoScope';
@@ -50,6 +48,10 @@ const LazySalidaArmada = lazy(() => import('./pages/SalidaArmadaPage').then((m) 
 const LazyHoy = lazy(() => import('./pages/HoyPage').then((m) => ({ default: m.HoyPage })));
 const LazyFamily = lazy(() => import('./pages/FamilyPage').then((m) => ({ default: m.FamilyPage })));
 const LazyBlog = lazy(() => import('./pages/BlogPage').then((m) => ({ default: m.BlogRoute })));
+// Ideas y su detalle (10/12/2026, auditoría ING-05): casi nunca son la primera página. Aparte, para dejar lugar en
+// los 150 kB de la primera visita (la portada hacia planes reales y el menú medido, PRO-01 y PRO-02).
+const LazyIdeas = lazy(() => import('./pages/IdeasPage').then((m) => ({ default: m.IdeasPage })));
+const LazyIdea = lazy(() => import('./pages/IdeaDetailPage').then((m) => ({ default: m.IdeaDetailPage })));
 
 function Routes() {
   const { path } = useRouter();
@@ -87,10 +89,22 @@ function RoutePage({ route }: { route: ReturnType<typeof matchRoute> }) {
   switch (route.name) {
     case 'home':
       return <HomePage />;
-    case 'ideas':
-      return <IdeasPage />;
-    case 'idea':
-      return <IdeaDetailPage key={route.id} id={route.id} />;
+    case 'ideas': {
+      const P = ssrComponents.Ideas ?? LazyIdeas;
+      return (
+        <Suspense fallback={<p role="status">Cargando…</p>}>
+          <P />
+        </Suspense>
+      );
+    }
+    case 'idea': {
+      const P = ssrComponents.Idea ?? LazyIdea;
+      return (
+        <Suspense fallback={<p role="status">Cargando…</p>}>
+          <P key={route.id} id={route.id} />
+        </Suspense>
+      );
+    }
     case 'saved': {
       const P = ssrComponents.Saved ?? LazySaved;
       return (

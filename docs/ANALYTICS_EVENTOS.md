@@ -24,7 +24,8 @@ Código: src/analytics/analytics.ts (`trackEvent` y los atributos `data-ev` en l
 | `desafio_inicio` | Empezó el Desafío del día (09/12/2026) | item_id (desafio-del-dia), fecha | |
 | `desafio_fin` | Terminó el Desafío del día | item_id, fecha, aciertos (0 a 5), segundos, racha; nunca las respuestas. Compartir va como `share` con label desafio_whatsapp, desafio_compartir o desafio_copiar | |
 | `weather_pick` | Bloque "El plan según el clima" de la portada | content_type (chip, place, guide), item_id (lugar), label (calor, lluvia, lindo, frio) | |
-| `explore` | Tarjetas "Explorá Buenos Aires" (portada, Planes, Agenda, Lugares) | item_id (mapa, recorridos, test, mes), label (portada, planes, agenda, lugares) | |
+| `explore` | Tarjetas "Explorá Buenos Aires" (portada, Planes, Agenda, Lugares). En la portada, también el contador y "¿Con quién salís?", que desde el 10/12/2026 lleva a Armá tu salida con ese público (PRO-01) | item_id (mapa, recorridos, test, mes; `contador-hoy`…; `salida-pareja`, `salida-amigos`, `salida-grupo`, `salida-chicos`), label (portada, planes, agenda, lugares) | |
+| `nav` | Un link del menú (compu y barra del celular, con Buscar, Guardadas y las secciones de Ideas) o del pie (10/12/2026, auditoría PRO-02: decidir el menú con datos) | item_id (sección: `inicio`, `ideas`, `agenda`, `escapadas`, `juegos`, `mapa`, `buscar`, `guardadas`, `ideas/en-casa`…), label (`menu` o `pie`) | |
 | `select_content` | Abrió una ficha desde una tarjeta (agenda, lugares, destacado, últimos días, empieza pronto; 07/12/2026) | content_type (event/place), item_id, label (tarjeta, destacado, ultimos_dias, empieza_pronto) | |
 | `map_pick` | Link dentro de un pop-up del mapa (/mapa) | item_id (lugar o actividad), type (place o event) | |
 | `salida_toggle` | "+ Sumar a mi salida" (06/12/2026) | content_type (lugar/evento/escapada), item_id | |

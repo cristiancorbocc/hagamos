@@ -18,6 +18,12 @@ export async function preloadRoute(path: string): Promise<void> {
       ssrComponents.Fechas = f.FechasQueVienen;
       return;
     }
+    case 'ideas':
+      ssrComponents.Ideas = (await import('./pages/IdeasPage')).IdeasPage;
+      return;
+    case 'idea':
+      ssrComponents.Idea = (await import('./pages/IdeaDetailPage')).IdeaDetailPage;
+      return;
     case 'places':
       ssrComponents.Places = (await import('./pages/PlacesPage')).PlacesRoute;
       return;

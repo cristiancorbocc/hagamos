@@ -1,4 +1,4 @@
-import { useEffect, useId, useState, useSyncExternalStore } from 'react';
+import { useEffect, useId, useSyncExternalStore } from 'react';
 import { trackEvent } from '../analytics/analytics';
 import { postPath, visiblePosts } from '../blog/posts';
 import { PageHeading } from '../components/PageHeading';
@@ -12,7 +12,7 @@ import { eventPhoto } from '../photos/eventPhoto';
 import type { CardImage } from '../photos/referencia';
 import { PhotoScope } from '../components/PhotoScope';
 import { PlanThumb } from '../components/PlanThumb';
-import { Link } from '../router';
+import { Link, useEstadoDeLaDireccion } from '../router';
 import { useAppState } from '../state/AppState';
 
 /** Sin acentos y en minúscula: “jardin” encuentra “Jardín”. */
@@ -152,11 +152,15 @@ export function searchSite(raw: string, missions: ReadonlyArray<{ id: string; ti
   ].filter((g) => g.items.length > 0);
 }
 
+const enBuscar = () => typeof window !== 'undefined' && window.location.pathname === '/buscar';
+const queryDe = (search: string) => new URLSearchParams(search).get('q') ?? '';
+
 /** /buscar: un solo buscador para todo el sitio. La búsqueda queda en la dirección (?q=) para compartirla. */
 export function SearchPage() {
   const { catalog } = useAppState();
   const id = useId();
-  const [q, setQ] = useState(() => (typeof window === 'undefined' ? '' : (new URLSearchParams(window.location.search).get('q') ?? '')));
+  // El link compartido (/buscar?q=tango) abre con la búsqueda hecha (PRO-06, 10/12/2026: antes abría vacío).
+  const [q, setQ, leida] = useEstadoDeLaDireccion(queryDe, enBuscar);
   const today = todayInBuenosAires();
   const groups = q.trim().length > 1 ? searchSite(q, catalog, today) : [];
   const total = groups.reduce((n, g) => n + g.items.length, 0);
@@ -173,7 +177,7 @@ export function SearchPage() {
   };
 
   useEffect(() => {
-    if (typeof window === 'undefined' || window.location.pathname !== '/buscar') return;
+    if (!leida || !enBuscar()) return;
     const next = q.trim() ? `/buscar?q=${encodeURIComponent(q.trim())}` : '/buscar';
     window.history.replaceState(window.history.state, '', next);
     // Medición: solo si hubo resultados o no (nunca el texto buscado). Una vez por búsqueda, al dejar de escribir.
@@ -183,7 +187,7 @@ export function SearchPage() {
       if (total > 0) saveRecent(pushRecent(parseRecent(rawRecent()), q));
     }, 1200);
     return () => clearTimeout(t);
-  }, [q, total]);
+  }, [q, total, leida]);
 
   return (
     <div className="search-page">

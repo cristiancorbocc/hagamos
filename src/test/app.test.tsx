@@ -3,7 +3,10 @@ import { render, screen, within } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
 import { afterEach, describe, expect, it, vi } from 'vitest';
 import { App } from '../App';
+import { eventFromElement } from '../analytics/analytics';
 import type { Mission } from '../domain/types';
+import { salidaFromQuery } from '../events/salida';
+import { salidaConPath } from '../events/salidaUrl';
 import { GUEST_STORAGE_KEY } from '../storage/guestStorage';
 import { makeMission, memoryStore } from './fixtures';
 
@@ -60,27 +63,40 @@ afterEach(() => {
   vi.unstubAllGlobals();
 });
 
+// "¿Con quién salís?" lleva a planes reales de hoy: Armá tu salida con ese público ya elegido (auditoría PRO-01,
+// 10/12/2026). Antes corría el recomendador de Ideas: ideas genéricas, 2 de cada 3 para hacer en casa.
 describe('inicio de un toque', () => {
-  it('“En pareja” muestra ideas al instante, sin pasos', async () => {
+  it('“En pareja” abre Armá tu salida con pareja elegida', async () => {
     const { user } = setup();
     expect(heading()).toHaveTextContent('Che, ¿qué hacemos hoy?');
     const who = screen.getByRole('group', { name: '¿Con quién salís?' });
-    await user.click(within(who).getByRole('button', { name: /En pareja/ }));
-    expect(heading()).toHaveTextContent('Tres planes que pintan');
-    // Defaults neutros: nunca gasto obligatorio, nunca ideas solo para grupos.
-    expect(screen.queryByText('Café con charla')).not.toBeInTheDocument();
-    expect(screen.queryByText('Torneo con amigos')).not.toBeInTheDocument();
+    await user.click(within(who).getByRole('link', { name: /En pareja/ }));
+    expect(await screen.findByRole('heading', { level: 1, name: 'Armá tu salida' })).toBeInTheDocument();
+    expect(window.location.pathname).toBe('/arma-tu-salida');
+    const conQuien = screen.getByRole('group', { name: '¿Con quién?' });
+    expect(within(conQuien).getByRole('button', { name: 'En pareja' })).toHaveAttribute('aria-pressed', 'true');
   });
 
-  it('“Con amigos” muestra solo ideas que funcionan para amigos', async () => {
+  it('“Con amigos” llega con amigos elegido y la elección queda en la dirección', async () => {
     const { user } = setup();
-    await user.click(screen.getByRole('button', { name: /Con amigos/ }));
-    expect(cardTitles()).toEqual(['Torneo con amigos']);
+    await user.click(within(screen.getByRole('group', { name: '¿Con quién salís?' })).getByRole('link', { name: /Con amigos/ }));
+    await screen.findByRole('heading', { level: 1, name: 'Armá tu salida' });
+    expect(window.location.search).toBe('?con=amigos');
+    const conQuien = screen.getByRole('group', { name: '¿Con quién?' });
+    expect(within(conQuien).getByRole('button', { name: 'Con amigos' })).toHaveAttribute('aria-pressed', 'true');
   });
 
-  it('en resultados se cambia quiénes van con un toque', async () => {
+  it('cada público de la portada arma un link que Armá tu salida entiende', () => {
+    for (const a of ['couple', 'friends', 'group', 'family'] as const) {
+      expect(salidaFromQuery(new URL(salidaConPath(a), 'https://www.chehagamos.com').search).who).toBe(a);
+    }
+  });
+
+  it('en resultados de Ideas se cambia quiénes van con un toque', async () => {
     const { user } = setup();
-    await user.click(screen.getByRole('button', { name: /En pareja/ }));
+    await user.click(within(screen.getByRole('navigation', { name: 'Principal' })).getByRole('link', { name: 'Ideas' }));
+    await user.click(screen.getByRole('radio', { name: /En pareja/ }));
+    await user.click(screen.getByRole('button', { name: 'Dale, mostrame' }));
     const quick = screen.getByRole('group', { name: 'Cambiar quiénes van' });
     expect(within(quick).getByRole('button', { name: 'En pareja' })).toHaveAttribute('aria-pressed', 'true');
     await user.click(within(quick).getByRole('button', { name: 'En grupo' }));
@@ -196,10 +212,33 @@ describe('flujo invitado completo', () => {
   });
 });
 
+// El menú se decide con datos (auditoría PRO-02, 10/12/2026): cada link del menú, de la cabecera y del pie manda el
+// evento `nav` con su sección. Sin esto no hay con qué decidir qué pestañas quedan.
+describe('menú medido', () => {
+  it('cada link del menú y del pie manda nav con su sección', () => {
+    setup();
+    const menu = screen.getByRole('navigation', { name: 'Principal' });
+    for (const a of within(menu).getAllByRole('link')) {
+      expect(a).toHaveAttribute('data-ev', 'nav');
+      expect(a).toHaveAttribute('data-ev-label', 'menu');
+    }
+    expect(within(menu).getByRole('link', { name: 'Inicio' })).toHaveAttribute('data-ev-id', 'inicio');
+    const ideas = within(menu).getByRole('link', { name: 'Ideas' });
+    expect(eventFromElement(ideas)).toEqual({ name: 'nav', params: { content_type: undefined, item_id: 'ideas', label: 'menu' } });
+    expect(screen.getByRole('link', { name: 'Buscar en el sitio' })).toHaveAttribute('data-ev-id', 'buscar');
+    expect(screen.getByRole('link', { name: /^Guardadas/ })).toHaveAttribute('data-ev-id', 'guardadas');
+    const pie = screen.getByRole('navigation', { name: 'Planes' });
+    for (const a of within(pie).getAllByRole('link')) expect(a).toHaveAttribute('data-ev-label', 'pie');
+    expect(within(pie).getByRole('link', { name: 'Planes en casa' })).toHaveAttribute('data-ev-id', 'ideas/en-casa');
+  });
+});
+
 describe('estados y degradación', () => {
   it('sin catálogo publicado lo dice con honestidad', async () => {
     const { user } = setup({ catalog: [] });
-    await user.click(screen.getByRole('button', { name: /En pareja/ }));
+    await user.click(within(screen.getByRole('navigation', { name: 'Principal' })).getByRole('link', { name: 'Ideas' }));
+    await user.click(screen.getByRole('radio', { name: /En pareja/ }));
+    await user.click(screen.getByRole('button', { name: 'Dale, mostrame' }));
     expect(heading()).toHaveTextContent('Todavía no hay ideas publicadas');
     expect(screen.getByText(/revisión editorial/)).toBeInTheDocument();
   });
