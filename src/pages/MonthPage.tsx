@@ -2,7 +2,7 @@ import { PageHeading } from '../components/PageHeading';
 import { AGENDA_EVENTS, agendaPath, displayTitle, formatDates } from '../events/agenda';
 import { CATEGORY_INFO, categoryPath, groupByCategory } from '../events/categories';
 import { todayInBuenosAires, type AgendaEvent } from '../events/importer';
-import { fechasCercanas } from '../events/fechas';
+import { FECHAS, fechasCercanas } from '../events/fechas';
 import { monthEvents, monthName, monthPath, monthsFor, monthSummary } from '../events/month';
 import { eventPhoto } from '../photos/eventPhoto';
 import { PlanThumb } from '../components/PlanThumb';
@@ -40,7 +40,11 @@ export function MonthPage({ ym, events = AGENDA_EVENTS, now }: { ym: string; eve
   // Todas las categorías (también "Otros"): cada actividad del mes queda enlazada desde acá, así ninguna página
   // de actividad queda huérfana para los buscadores (scripts/check-seo.mjs lo controla).
   const groups = groupByCategory(list);
-  const fechas = fechasCercanas(today).filter((x) => x.date.slice(0, 7) === ym);
+  // Las que ya tocaron este mes (el 8 de diciembre) siguen enlazadas: su página indexada, la que más trae, no queda huérfana.
+  const fechas = [
+    ...fechasCercanas(today).filter((x) => x.date.slice(0, 7) === ym),
+    ...FECHAS.filter((f) => f.dates.some((d) => d.slice(0, 7) === ym && d < today) && !fechasCercanas(today).some((x) => x.fecha.slug === f.slug)).map((fecha) => ({ fecha })),
+  ];
   const other = ym === current ? next : current;
 
   return (

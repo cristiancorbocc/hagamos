@@ -2,16 +2,13 @@
 
 La arma el agente `analista-seo-geo` (lunes y jueves) y la ejecuta la rutina diaria. Ordenada por visitas esperadas.
 
-## 2026-12-09 (miércoles): ronda diaria
+## 2026-12-10 (jueves): ronda diaria
 
-**Meta:** 226 sesiones en diciembre al 08/12 según `latest.json` (121 de Google, 92 directas, 5 de redes, 8 sin asignar). Ritmo de 7 días: 31 por día;
-proyección del mes 939 contra la meta vigente de 10.000 sesiones (el dueño la bajó de 100.000 el 09/12); faltan unas 9.774, o sea unas 425 por día hasta el 31/12 (cuenta propia: 9.774 / 23 días). No está en camino. (Ojo: la nota de ayer decía 548 sesiones; el corte de hoy es otro y no lo puedo reconciliar: tomo el de hoy.)
+**Meta:** 252 sesiones en diciembre al 09/12 (135 orgánicas de Google, 104 directas, 6 de redes, 7 sin asignar). Ritmo de 7 días: 33 por día; proyección del mes 978 contra 10.000; faltan unas 9.750 (444 por día). No está en camino: el pico del 07 y 08/12 (62 por día) fue el feriado; el 09 volvió a 30.
 
-**Search Console (hasta el 07/12):** 200 búsquedas y 200 páginas, todas con pocas impresiones. `nearTop`: 8 fichas (pos. 7,8 a 11,4). `lowCtr`: la guía del finde largo (127 impr., 2 clics, pos. 9,1) y una ficha TBA.
-La guía de piletas sigue primera (391 impr., 10 clics, pos. 8,2). `noResults` en el sitio: 3 eventos sueltos, sin patrón.
-**Analytics:** la ficha `/agenda/feriado-8-de-diciembre` fue la que más trajo (77 sesiones de entrada, 93 % de interacción): lo atado a una fecha concreta rinde.
+**Search Console (hasta el 08/12, igual que ayer en lo importante):** `/agenda/feriado-8-de-diciembre` es la página que más trae (606 impr., 39 clics, pos. 8,2, CTR 6,4 %); la guía de piletas, 391 impr., 10 clics. `nearTop` son fichas de eventos vencidos o lugares de pocas impresiones (no hay nada nuevo para reescribir). `noResults`: 3 eventos sueltos en `/buscar` y `/mapa`, sin patrón.
 
-**GEO:** sin acceso a IAs reales desde la rutina; WebSearch con consultas de ayer sigue sin mostrar a chehagamos.com. No lo repito: no hay dato nuevo. Sin cambios en la tarea 6 y 7.
+**GEO (WebSearch, 10/12):** para "qué hacer en Navidad y Año Nuevo en Buenos Aires 2026" aparecen Time Out (13 propuestas de cenas y fiestas), turismo.buenosaires.gob.ar (Navidad en la Ciudad, Plaza Sicilia), Forbes Argentina y Meteored; chehagamos.com no aparece. Lo que tienen: lista de propuestas con nombre propio y fecha. Lo que podemos superar: página por día (24, 25, 31, 1/1) con planes confirmados por su fuente, ya indexables desde el 09/12.
 
 | # | Tarea | Página o búsqueda | Por qué (el dato) | Visitas esperadas | Tipo | Estado |
 |---|---|---|---|---|---|---|
@@ -35,17 +32,16 @@ La guía de piletas sigue primera (391 impr., 10 clics, pos. 8,2). `noResults` e
   para esos días.
 
 ## Lo que pasó con la vez anterior
-- Quick wins del 06/12 y del 08/12 (Hormiga Negra: 34 impr., pos. 11,4; Peñón del Águila): aún sin 14 días; se miden desde el 20/12 y el 22/12. Hormiga Negra sigue con 0 clics.
-- Huérfanas y descripciones repetidas: siguen en 0.
+- Quick wins del 06/12 y 08/12 (Hormiga Negra, Peñón del Águila): faltan 14 días; se miden el 20/12 y el 22/12. Hormiga Negra sigue en pos. 11,4 con 0 clics.
+- Descripciones repetidas y contenido corto: siguen en 0.
 
 ## Lo que cerré hoy
-- Títulos (`src/events/fechas.ts`, con test): "Qué hacer en Navidad 2026 en Buenos Aires" → "…: viernes 25 de diciembre"; "Año Nuevo 2027" → "…: viernes 1 de enero" (mismo cambio en el h1). Meta: CTR de la guía del finde largo de 1,6 % a 4 % y entrada de `/agenda/navidad` y `/agenda/fin-de-ano` en el top 10, a medir el 23/12.
-- `/agenda/tba-1t1ckhb` (124 impr., 0 clics, pos. 10,6) es la ficha de Argentina Comic-Con (4 al 6/12), que ya salió de la agenda: la página no existe más, no hay texto nuestro que mejorar. Es el caso de la propuesta #14 del roadmap (fichas vencidas con "lo que sigue"). Sin fecha de próxima edición confirmada, no se inventa nada.
-- Técnica: contenido corto en 0 (`/juegos/famoso-por-barrio` tenía 130 palabras; ahora muestra visible las 6 rondas con sus reglas y puntos, de los datos del propio juego). Quedan 347 textos con "…".
-- Datos: títulos de Café Plaza y Acuario Bar en `src/seo/quickWins.ts`, con la búsqueda exacta al principio y datos de la ficha.
+- Técnica: la única huérfana, `/agenda/feriado-8-de-diciembre` (la que más trae), ya no tenía enlaces porque la fecha pasó y salió de "Fechas que vienen". Ahora `/agenda/diciembre-2026` la sigue enlazando en "Fechas especiales de diciembre" mientras sea de este mes (`src/pages/MonthPage.tsx`). Auditoría: 0 errores, 0 huérfanas, 0 cortas, 0 repetidas; quedan 370 textos con "…" (backlog por tandas).
+- Datos/GEO: medido el ritmo (33 por día, 444 necesarias) y la competencia de Navidad/Año Nuevo (Time Out, turismo oficial). Sin títulos nuevos: los `nearTop` son fichas vencidas y los quick wins aún no cumplen 14 días.
+- `npm run check` en verde.
 
 ## Bitácora
-- 07/12: la guía de piletas es la página que más trae (350 impr., 9 clics); las guías de temporada rankean en pos. 8 a 15 con dominio nuevo.
-- 07/12: las fichas de eventos terminados acumulan impresiones sin clics (Comic-Con, 77).
-- 08/12: Google ya trae 77 de 548 sesiones (14 %), contra 7,5 % ayer; el feriado del 8 (`/agenda/feriado-8-de-diciembre`, 109 impr., pos. 7,7, 5 clics) es lo que mejor convierte.
-- 09/12: Search Console sigue con corte al 07/12; Hormiga Negra Almagro lleva 34 impresiones en pos. 11,4 con 0 clics: ver si el título nuevo la mueve desde el 22/12.
+- 07/12: la guía de piletas trae 350 impr. y 9 clics; las guías de temporada rankean en pos. 8 a 15 con dominio nuevo.
+- 08/12: el feriado del 8 es lo que mejor convierte (hoy 606 impr., 39 clics, pos. 8,2).
+- 10/12: una página de fecha pasada se vuelve huérfana si solo la enlazaba "Fechas que vienen"; los mensuales la sostienen.
+- 10/12: Google ya trae 135 de 252 sesiones (54 %), contra 14 % el 08/12.

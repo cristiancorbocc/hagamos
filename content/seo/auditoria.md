@@ -1,6 +1,6 @@
-# Auditoría técnica de SEO (2026-12-09)
+# Auditoría técnica de SEO (2026-12-10)
 
-Generada por `node scripts/check-seo.mjs --reporte` sobre el build. 904 páginas indexables, 901 en el sitemap. Errores: 0. Avisos: 348.
+Generada por `node scripts/check-seo.mjs --reporte` sobre el build. 1014 páginas indexables, 1011 en el sitemap. Errores: 0. Avisos: 370.
 Los errores frenan `npm run check`; los avisos los trabaja el analista SEO/GEO (los más visitados primero).
 
 ## Errores (0)
@@ -15,11 +15,11 @@ Están en el sitemap pero ninguna otra página las enlaza: sumarles links desde 
 
 - Ninguna.
 
-## Contenido corto (1)
+## Contenido corto (0)
 
 Menos de 150 palabras en el contenido principal: sumar respuesta directa, datos o FAQ reales.
 
-- /juegos/famoso-por-barrio (130 palabras)
+- Ninguna.
 
 ## Descripciones repetidas (0)
 
@@ -33,13 +33,11 @@ Agregar texto alternativo (o alt="" si es decorativa).
 
 - Ninguna.
 
-## Títulos o descripciones cortados con "…" (347)
+## Títulos o descripciones cortados con "…" (370)
 
 Escribir un texto que entre entero (título ≤70, descripción ≤160) o sumar una versión más corta a la lista de títulos.
 
-- /agenda/ano-nuevo (descripción)
 - /agenda/ct-18655vd (descripción)
-- /agenda/ct-18b0fy (descripción)
 - /agenda/ct-1lienff (descripción)
 - /agenda/ct-1rk5fg4 (descripción)
 - /agenda/ct-1uu8tj (descripción)
@@ -50,10 +48,9 @@ Escribir un texto que entre entero (título ≤70, descripción ≤160) o sumar 
 - /agenda/cur-abierto-argentino-polo-palermo-2026 (descripción)
 - /agenda/cur-agus-bernasconi-teatro-opera (descripción)
 - /agenda/cur-airbag-river-plate-diciembre (descripción)
-- /agenda/cur-alejo-igoa-rescatando-la-navidad-movistar-arena (descripción)
-- /agenda/cur-andres-pellican-jaco-pastorius-bebop-2026 (descripción)
-- /agenda/cur-angela-torres-movistar-arena-2026 (descripción)
+- /agenda/cur-ano-nuevo-la-ventana-2026 (descripción)
 - /agenda/cur-arbol-konex-2026 (descripción)
+- /agenda/cur-arte-mutante-cooperacion-2026 (descripción)
 - /agenda/cur-atardecer-teatro-colon-2026 (descripción)
 - /agenda/cur-bach-suites-violonchelo-araujo-colon-2026 (descripción)
 - /agenda/cur-back-to-black-20-anos-bebop (descripción)
@@ -64,6 +61,7 @@ Escribir un texto que entre entero (título ≤70, descripción ≤160) o sumar 
 - /agenda/cur-bebop-rb-collective-miercoles-2026 (descripción)
 - /agenda/cur-belkis-ayon-malba-2026 (descripción)
 - /agenda/cur-bingo-drag-binguisima-konex-2026 (descripción)
+- /agenda/cur-blues-brothers-choco-mike-bebop-2027 (descripción)
 - /agenda/cur-boite-siciliani-casella-trastienda (descripción)
 - /agenda/cur-bom-lali-miranda-movistar-arena (descripción)
 - /agenda/cur-brazil-buraschi-bebop (descripción)
@@ -97,4 +95,6 @@ Escribir un texto que entre entero (título ≤70, descripción ≤160) o sumar 
 - /agenda/cur-chango-spasiuk-hielo-azul-trastienda (título)
 - /agenda/cur-chango-spasiuk-hielo-azul-trastienda (descripción)
 - /agenda/cur-circuito-estaciones-verano-2026 (descripción)
-- … y 287 más
+- /agenda/cur-club-69-niceto-2026 (descripción)
+- /agenda/cur-club-audiovisual-99dosmil-roxy-live (descripción)
+- … y 310 más
