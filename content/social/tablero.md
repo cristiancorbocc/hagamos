@@ -1,16 +1,16 @@
 # Tablero de redes
 
-Lo arma el robot en cada turno (scripts/social/tablero.mjs); datos del 2026-12-10 01:13 UTC. Tasa = (likes + comentarios + guardados + compartidos) / alcance en Instagram, y (likes + comentarios + compartidos) / vistas en TikTok. TikTok aparece cuando el dueño ya publicó desde la bandeja.
+Lo arma el robot en cada turno (scripts/social/tablero.mjs); datos del 2026-12-10 03:10 UTC. Tasa = (likes + comentarios + guardados + compartidos) / alcance en Instagram, y (likes + comentarios + compartidos) / vistas en TikTok. TikTok aparece cuando el dueño ya publicó desde la bandeja.
 
 | Publicación | Gancho | Cambio probado | IG alcance | IG guard. / comp. / coment. | IG tasa | TT vistas | TT likes / comp. / coment. | TT tasa |
 |---|---|---|---|---|---|---|---|---|
-| 2026-12-09 22:00 | Tango de salón o milonga de club de barrio | Formato porteño-vs-turista en exploración: dos milongas con gancho de identidad y pregunta final (¿cuál sos vos?), a las 22:00 | 0 | 0 / 0 / 0 | – | – | – | – |
-| 2026-12-09 20:30 | Si llueve, quedate en uno de estos 3 bares | Formato clima en exploración: gancho con la condición (si llueve) y tres bares notables con techo y mesa, a las 20:30 | 0 | 0 / 0 / 0 | – | – | – | – |
+| 2026-12-09 22:00 | Tango de salón o milonga de club de barrio | Formato porteño-vs-turista en exploración: dos milongas con gancho de identidad y pregunta final (¿cuál sos vos?), a las 22:00 | 15 | 0 / 0 / 0 | 0.0 % | – | – | – |
+| 2026-12-09 20:30 | Si llueve, quedate en uno de estos 3 bares | Formato clima en exploración: gancho con la condición (si llueve) y tres bares notables con techo y mesa, a las 20:30 | 105 | 0 / 0 / 0 | 0.0 % | – | – | – |
 | 2026-12-09 18:30 | Para salir del laburo: cinco barras que no son las de siempre | Mismo after office del domingo 06/12 (borrado por caer en víspera de finde XL), movido al miércoles 09/12 a las 18:30 como mapa táctico. | 3 | 0 / 0 / 0 | 0.0 % | – | – | – |
 | 2026-12-09 17:30 | Barrio Chino sin la marea del finde | Primer "Cómo Hacerlo Bien": Barrio Chino entre semana, Barrancas y Larreta, en placas, a las 17:30 de un día hábil. | 3 | 0 / 0 / 0 | 0.0 % | – | – | – |
-| 2026-12-09 15:30 | Chacarita: no termines en la cuadra equivocada | Mapa de Chacarita con portada de pérdida (no termines en la cuadra equivocada) y cierre "guardalo", a las 15:30 | 3 | 0 / 0 / 0 | 0.0 % | – | – | – |
+| 2026-12-09 15:30 | Chacarita: no termines en la cuadra equivocada | Mapa de Chacarita con portada de pérdida (no termines en la cuadra equivocada) y cierre "guardalo", a las 15:30 | 4 | 0 / 0 / 0 | 0.0 % | – | – | – |
 | 2026-12-09 12:30 | ¿Sívori o Arte Popular? | Duelo Sívori contra Arte Popular con gancho de curiosidad en vez de contraste, a las 12:30 | – | – | – | – | – | – |
-| 2026-12-09 10:30 | La Boca sin Caminito: 3 paradas en orden | Micro-itinerario de La Boca sin Caminito (cine, casa de Quinquela y Proa) con gancho de curiosidad por el orden, a las 10:30 | 69 | 0 / 0 / 0 | 1.4 % | – | – | – |
+| 2026-12-09 10:30 | La Boca sin Caminito: 3 paradas en orden | Micro-itinerario de La Boca sin Caminito (cine, casa de Quinquela y Proa) con gancho de curiosidad por el orden, a las 10:30 | 71 | 0 / 0 / 0 | 1.4 % | – | – | – |
 | 2026-12-09 08:00 | ¿Mirar o tocar? Dos museos de Recoleta | Duelo Bellas Artes contra Prohibido No Tocar con gancho de contraste (mirar o tocar), a las 08:00 | 33 | 0 / 0 / 0 | 0.0 % | – | – | – |
 | 2026-12-08 22:00 | Si pasa los 30 °C: buscá el río | Clima como condición: tres lugares con río para los días de más de 30 °C. | 3 | 0 / 0 / 0 | 33.3 % | – | – | – |
 | 2026-12-08 20:30 | Palermo según con quién vas | Primer "Según Con Quién Vas": Palermo en pareja, con amigos y solo. | 5 | 0 / 0 / 0 | 0.0 % | – | – | – |
