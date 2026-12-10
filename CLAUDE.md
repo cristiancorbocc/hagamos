@@ -104,7 +104,8 @@ npm run qa:flujos      # recorridos de UX en el celular (necesita build)
 npm run seguridad      # control de seguridad completo
 node scripts/social/validate.mjs <fecha>   # valida la cola de redes de un día
 ```
-Deploy: `git pull --rebase --autostash` y `git push origin HEAD:main` solo con `npm run check` en verde.
+Deploy: `git pull --rebase --autostash` y `git push origin HEAD:main` solo con `npm run check` en verde. La marca de
+saltear CI en cualquier parte del mensaje (también en el cuerpo) frena el CI y la publicación: no la nombres al pasar.
 Node local en Windows: `C:\Users\ACER\.local\node`.
 
 ## Reglas que no se negocian

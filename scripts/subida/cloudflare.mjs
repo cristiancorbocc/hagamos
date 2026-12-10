@@ -31,7 +31,11 @@ export const RAMA_PRUEBA = 'subida-directa';
 export const SITIO = 'https://www.chehagamos.com';
 /** Evento con el que un robot pide la subida (repository_dispatch). */
 export const EVENTO = 'subir-sitio';
-/** Marcas con las que GitHub y Cloudflare saltean un commit. */
+/**
+ * Marcas con las que GitHub y Cloudflare saltean un commit. Las buscan en TODO el mensaje, también en el cuerpo: un
+ * commit que solo NOMBRA la marca al explicar algo tampoco dispara nada (pasó con 889ab752, el 10/12/2026). Por eso acá
+ * también se mira el mensaje entero.
+ */
 export const SALTEAR = /\[(skip ci|ci skip|no ci|skip actions|actions skip)\]/i;
 
 /** ¿Alguno de estos mensajes de commit pide que se publique? */
