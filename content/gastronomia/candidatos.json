@@ -259,16 +259,6 @@
    "falta": "Una segunda fuente independiente que confirme que sigue abierto (sitio o redes oficiales, Turismo BA o un medio con fecha). Sin sello: confirmar 2 años o más abierto."
   },
   {
-   "id": "heladeria-sandro",
-   "nombre": "Heladería Sandro",
-   "rubro": "heladerias",
-   "barrio": "Versalles",
-   "fuentes": [
-    "https://www.timeout.com/es/buenos-aires/que-hacer-en-versalles-roncesvalles-acacia-negra-sandro-helados-glorieta-de-versalles"
-   ],
-   "falta": "Una segunda fuente independiente que confirme que sigue abierto (sitio o redes oficiales, Turismo BA o un medio con fecha). Sin sello: confirmar 2 años o más abierto."
-  },
-  {
    "id": "el-parrillon-de-versalles",
    "nombre": "El Parrillón de Versalles",
    "rubro": "parrillas",
@@ -285,26 +275,6 @@
    "barrio": "Versalles",
    "fuentes": [
     "https://www.timeout.com/es/buenos-aires/que-hacer-en-versalles-roncesvalles-acacia-negra-sandro-helados-glorieta-de-versalles"
-   ],
-   "falta": "Una segunda fuente independiente que confirme que sigue abierto (sitio o redes oficiales, Turismo BA o un medio con fecha). Sin sello: confirmar 2 años o más abierto."
-  },
-  {
-   "id": "olivera-parque-avellaneda",
-   "nombre": "Olivera",
-   "rubro": "bodegones",
-   "barrio": "Parque Avellaneda",
-   "fuentes": [
-    "https://www.cronista.com/clase/gourmet/el-bodegon-clasico-de-parque-avellaneda-con-mas-de-100-anos-de-historia-que-tenes-que-probar"
-   ],
-   "falta": "Una segunda fuente independiente que confirme que sigue abierto (sitio o redes oficiales, Turismo BA o un medio con fecha). Sin sello: confirmar 2 años o más abierto."
-  },
-  {
-   "id": "yiyo-el-zeneize",
-   "nombre": "Yiyo El Zeneize",
-   "rubro": "bodegones",
-   "barrio": "Parque Avellaneda",
-   "fuentes": [
-    "https://www.timeout.com/es/buenos-aires/que-hacer-parque-avellaneda-viejo-mercado-yiyo-el-zeneize-olivera"
    ],
    "falta": "Una segunda fuente independiente que confirme que sigue abierto (sitio o redes oficiales, Turismo BA o un medio con fecha). Sin sello: confirmar 2 años o más abierto."
   },
@@ -339,42 +309,12 @@
    "falta": "Una segunda fuente independiente que confirme que sigue abierto (sitio o redes oficiales, Turismo BA o un medio con fecha). Sin sello: confirmar 2 años o más abierto."
   },
   {
-   "id": "puchero-villa-luro",
-   "nombre": "Puchero",
-   "rubro": "restaurantes",
-   "barrio": "Villa Luro",
-   "fuentes": [
-    "https://www.timeout.com/es/buenos-aires/mejores-bodegones-mengano-puchero-abreboca-el-globo"
-   ],
-   "falta": "Una segunda fuente independiente que confirme que sigue abierto (sitio o redes oficiales, Turismo BA o un medio con fecha). Confirmar que tenga 2 años o más abierto antes de publicar. Sin sello: confirmar 2 años o más abierto."
-  },
-  {
-   "id": "el-cedron",
-   "nombre": "El Cedrón",
-   "rubro": "pizzerias",
-   "barrio": "Mataderos",
-   "fuentes": [
-    "https://turismo.buenosaires.gob.ar/es/otros-establecimientos/el-cedr%C3%B3n"
-   ],
-   "falta": "Una segunda fuente independiente que confirme que sigue abierto (sitio o redes oficiales, Turismo BA o un medio con fecha). Sin sello: confirmar 2 años o más abierto."
-  },
-  {
    "id": "parrilla-los-martinez",
    "nombre": "Parrilla Los Martínez",
    "rubro": "parrillas",
    "barrio": "Mataderos",
    "fuentes": [
     "https://www.timeout.com/es/buenos-aires/parrillitas-barrio-asado-carne"
-   ],
-   "falta": "Una segunda fuente independiente que confirme que sigue abierto (sitio o redes oficiales, Turismo BA o un medio con fecha). Sin sello: confirmar 2 años o más abierto."
-  },
-  {
-   "id": "gran-pizzeria-jose",
-   "nombre": "Gran Pizzería José",
-   "rubro": "pizzerias",
-   "barrio": "Villa Devoto",
-   "fuentes": [
-    "https://www.timeout.com/es/buenos-aires/mejores-restaurantes-villa-devoto-betular-patisserie-avito-mecha"
    ],
    "falta": "Una segunda fuente independiente que confirme que sigue abierto (sitio o redes oficiales, Turismo BA o un medio con fecha). Sin sello: confirmar 2 años o más abierto."
   },

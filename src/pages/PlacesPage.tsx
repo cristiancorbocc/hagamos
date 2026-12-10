@@ -1,4 +1,5 @@
 import { useEffect, useMemo, useRef, useState, useTransition } from 'react';
+import { classify, loadClima } from '../weather/clima';
 import { abiertoAhora, ahoraEnBA, conHorarioConocido, esFeriado, PASEO_CALLEJERO } from '../places/horarios';
 import { PHOTO_CREDITS_PATH, barrioPath, placePath } from '../places/paths';
 import { ESCAPADAS } from '../escapadas/escapadas';
@@ -6,7 +7,7 @@ import { ESCAPADA_PHOTOS } from '../escapadas/photos';
 import { PageHeading } from '../components/PageHeading';
 import { Link } from '../router';
 import { PlaceCard } from '../components/PlaceCard';
-import { PHOTO_CREDITS_ID, PLACES, PLACE_GROUPS, PLACE_ZONES, filterFromQuery, matchesFilter, placesIn, type Place, type PlaceFilter, type PlaceZone } from '../places/places';
+import { PHOTO_CREDITS_ID, PLACES, groupOf, PLACE_GROUPS, PLACE_ZONES, filterFromQuery, matchesFilter, placesIn, type Place, type PlaceFilter, type PlaceZone } from '../places/places';
 import { PLACE_PHOTOS } from '../places/photos';
 import { PLACE_GALLERY } from '../places/gallery';
 import { POOL_CREDITS } from '../photos/poolCredits';
@@ -40,7 +41,11 @@ const barriosDe = (zone: PlaceZone | 'all') =>
   BARRIOS_WITH_PAGE.filter((b) => PLACES.some((p) => p.barrio === b && p.zone !== 'Escapadas' && (zone === 'all' || p.zone === zone)));
 
 /** Chips de tipo: los grupos y dos atajos. */
-export const FILTER_CHIPS: readonly { id: PlaceFilter; label: string }[] = [...PLACE_GROUPS, { id: 'chicos', label: 'Con chicos' }, { id: 'gratis', label: 'Gratis' }];
+/** "Bajo techo" (propuesta #16, 10/12/2026) vive acá y no en places.ts: la portada no lo necesita y el JS inicial está al tope. */
+type Tipo = PlaceFilter | 'techo';
+const esTecho = (p: Place) => !['aire-libre', 'actividades'].includes(groupOf(p.kind)) && p.kind !== 'Terraza' && p.kind !== 'Mirador' && p.zone !== 'Escapadas';
+const pasaTipo = (p: Place, t: Tipo) => (t === 'techo' ? esTecho(p) : matchesFilter(p, t));
+export const FILTER_CHIPS: readonly { id: Tipo; label: string }[] = [...PLACE_GROUPS, { id: 'chicos', label: 'Con chicos' }, { id: 'gratis', label: 'Gratis' }, { id: 'techo', label: 'Bajo techo' }];
 
 /** Barrios (y su zona) con algo para comer y beber: el selector del panel y la lectura de ?barrio= salen de acá. */
 const GASTRO_BARRIOS: ReadonlyMap<string, PlaceZone> = new Map(PLACES.filter(esGastronomia).map((p) => [p.barrio, p.zone]));
@@ -98,14 +103,33 @@ export function PlacesPage({ now }: { now?: Date } = {}) {
     return PLACE_ZONES.find((x) => slug(x) === z) ?? 'all';
   });
   const [gastro, setGastroNow] = useState<GastroFiltro>(() => (typeof window === 'undefined' ? SIN_FILTRO_GASTRO : gastroFromQuery(window.location.search)));
-  const [tipo, setTipoNow] = useState<PlaceFilter>(() => {
+  const [tipo, setTipoNow] = useState<Tipo>(() => {
     if (typeof window === 'undefined') return 'all';
+    if (new URLSearchParams(window.location.search).get('tipo') === 'techo') return 'techo';
     const t = filterFromQuery(window.location.search);
     // Un link con ?rubro=pizzerias (u otro filtro de gastronomía) abre directo en "Comer y beber".
     return t === 'all' && hayGastro(gastroFromQuery(window.location.search)) ? 'comer' : t;
   });
   const [abierto, setAbiertoNow] = useState(() => typeof window !== 'undefined' && new URLSearchParams(window.location.search).get('abierto') === '1');
   const [visible, setVisible] = useState(PAGE_SIZE);
+  // Aviso de lluvia (propuesta #16, 10/12/2026): si el pronóstico de hoy es de lluvia, se ofrece el atajo "Bajo techo".
+  // Solo en el navegador y sin datos de la persona (mismas coordenadas fijas de la portada).
+  const [llueve, setLlueve] = useState(false);
+  useEffect(() => {
+    let alive = true;
+    let store: Storage | null = null;
+    try {
+      store = window.localStorage;
+    } catch {
+      store = null;
+    }
+    void loadClima(window.fetch.bind(window), store).then((c) => {
+      if (alive && c && classify(c) === 'lluvia') setLlueve(true);
+    });
+    return () => {
+      alive = false;
+    };
+  }, []);
   // Filtrar no bloquea el toque: el chip cambia ya y la lista se rehace en segundo plano (React lo puede interrumpir).
   const [pending, startTransition] = useTransition();
   const change = (fn: () => void) =>
@@ -119,7 +143,7 @@ export function PlacesPage({ now }: { now?: Date } = {}) {
       setZoneNow(z);
       setGastroNow((g) => (g.barrio !== 'all' && z !== 'all' && GASTRO_BARRIOS.get(g.barrio) !== z ? { ...g, barrio: 'all' } : g));
     });
-  const setTipo = (t: PlaceFilter) =>
+  const setTipo = (t: Tipo) =>
     change(() => {
       setTipoNow(t);
       if (t !== 'comer') setGastroNow(SIN_FILTRO_GASTRO);
@@ -169,7 +193,7 @@ export function PlacesPage({ now }: { now?: Date } = {}) {
   const lists = useMemo(
     () =>
       (zone === 'all' ? PLACE_ZONES : [zone]).map((z) =>
-        prioritized(placesIn({ zone: z }).filter((p) => matchesFilter(p, tipo) && (!comer || pasaGastro(p, gastro)) && (!abierto || abiertoAhora(p.id, at, feriado) === true))),
+        prioritized(placesIn({ zone: z }).filter((p) => pasaTipo(p, tipo) && (!comer || pasaGastro(p, gastro)) && (!abierto || abiertoAhora(p.id, at, feriado) === true))),
       ),
     [zone, tipo, comer, gastro, abierto, at, feriado],
   );
@@ -206,13 +230,21 @@ export function PlacesPage({ now }: { now?: Date } = {}) {
         Para lo que tiene fecha, mirá la agenda, o seguí un <Link to="/recorridos">recorrido a pie</Link>.
       </p>
       <p className="map-cta">
-        <Link to={tipo === 'all' ? '/mapa' : `/mapa?tipo=${tipo}`} className="btn btn--secondary" data-ev="explore" data-ev-id="mapa" data-ev-label="lugares">
+        <Link to={tipo === 'all' || tipo === 'techo' ? '/mapa' : `/mapa?tipo=${tipo}`} className="btn btn--secondary" data-ev="explore" data-ev-id="mapa" data-ev-label="lugares">
           Ver los lugares en el mapa
         </Link>
       </p>
 
       {/* Franja de la página (07/12/2026): los filtros sobre blanco, separados de la lista. */}
       <div className="band">
+        {llueve && tipo !== 'techo' && (
+          <p className="section-hint lluvia-nota">
+            Hoy hay pronóstico de lluvia.{' '}
+            <button type="button" className="link-button" onClick={() => setTipo('techo')} data-ev="filtro" data-ev-type="lugares" data-ev-id="bajo_techo_aviso">
+              Ver lugares bajo techo
+            </button>
+          </p>
+        )}
         <div className="quick-audience chip-row" role="group" aria-label="Qué buscás">
           <button type="button" className="btn btn--chip" aria-pressed={tipo === 'all'} onClick={() => setTipo('all')}>
             Todo

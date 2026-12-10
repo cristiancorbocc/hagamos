@@ -1539,6 +1539,13 @@
    "exclude": [
     "Buenos Aires Recoleta.jpg"
    ]
+  },
+  "blog-bib-gourmand-buenos-aires": {
+   "queries": [
+    "Buenos Aires restaurante interior",
+    "Buenos Aires bodegón mesa"
+   ],
+   "count": 1
   }
  }
 }

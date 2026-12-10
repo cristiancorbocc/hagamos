@@ -1535,6 +1535,36 @@ export const PLACE_DETAILS: Readonly<Record<string, PlaceDetail>> = {
     tip: 'La entrada es discreta: andá con la dirección a mano. Es un plan para una ocasión especial; reservá con anticipación y confirmá días y horarios en la fuente.',
     source: 'https://guide.michelin.com/ar/es/ciudad-autonoma-de-buenos-aires/buenos-aires_777009/restaurante/han',
   },
+  'olivera-parque-avellaneda': {
+    about: 'Es un bodegón de Parque Avellaneda sobre la avenida Olivera, en un local que desde 1943 fue café de barrio y reabrió en 2022 con mesas de madera. Sirve empanadas fritas, pastas, platos de olla y carnes a la parrilla, y en el subsuelo tiene un bar oculto de estética años cincuenta.',
+    tip: 'Los jueves y viernes hay tango en vivo: confirmá en la fuente días y horarios antes de ir, y de paso mirá cerca el Parque Avellaneda.',
+    source: 'https://www.canal26.com/turismo/2026/01/28/el-bodegon-que-tiene-un-bar-oculto-en-el-subsuelo-y-combina-historia-tradicion-y-barrio-donde-queda-y-cual-es-su-menu/',
+  },
+  'yiyo-el-zeneize': {
+    about: 'Fundado en 1921 como almacén de ramos generales, hoy lo atiende la familia del fundador, un genovés, y conserva estanterías de madera, botellas de aperitivos antiguos y latas de colección. Se come tortilla de papa, milanesas, guisos, pastas caseras y degustaciones de fiambres y quesos.',
+    tip: 'Pedí la degustación de fiambres y quesos para compartir. Confirmá días de apertura en la fuente: no abre todos los días.',
+    source: 'https://www.c5n.com/lifestyle/el-bodegon-buenos-aires-barato-que-tiene-empanadas-sandwiches-milanesa-y-chorizos-criollos-n229479',
+  },
+  'puchero-villa-luro': {
+    about: 'Es una cantina familiar de cocina porteña en la esquina de Rivadavia frente a la plaza Ejército de los Andes, abierta desde 2024. La carta mezcla puchero, paella, pastas y milanesas abundantes, y en el primer piso tiene una cava para catas guiadas.',
+    tip: 'Es de los lugares para ir en grupo y compartir platos. Reservá y confirmá en la fuente qué días abre.',
+    source: 'https://www.infogastronomica.com.ar/en-villa-luro-un-nuevo-restaurante-con-alma-de-bodegon-para-comer-desde-un-buen-puchero-hasta-milanesa/',
+  },
+  'heladeria-sandro': {
+    about: 'Es una heladería clásica de Versalles, sobre la avenida Arregui, con más de cincuenta años en el barrio y un local de helados y café. Los vecinos la consideran un emblema, y queda a pocas cuadras de la casa de Esperando la carroza.',
+    tip: 'Combinala con el circuito de Versalles: Roncesvalles y Acacia Negra quedan cerca. Confirmá días de apertura en la fuente.',
+    source: 'https://www.timeout.com/es/buenos-aires/que-hacer-en-versalles-roncesvalles-acacia-negra-sandro-helados-glorieta-de-versalles',
+  },
+  'gran-pizzeria-jose': {
+    about: 'Abrió en 1943 cuando el inmigrante italiano José Pipián compró parte del local, y sus hijos lo ampliaron hasta formar el gran salón actual en la avenida San Martín. Se destaca por la fugazzeta con jamón, la pizza de masa media con mucho queso y la cerveza tirada bien fría.',
+    tip: 'Probá la fugazzeta con jamón, que es la especialidad de la casa. Confirmá horarios en la fuente: suele abrir en dos turnos.',
+    source: 'https://turismo.buenosaires.gob.ar/es/gastronomico/gran-pizzer%C3%ADa-jos%C3%A9',
+  },
+  'el-cedron': {
+    about: 'Es una esquina histórica de Mataderos: en 1908 fue el bodegón La Primera Curva y en 1935 Manuel Cedrón le dio el nombre actual. Conserva azulejos y mesas de época, y la pizza de verdura con salsa blanca, la fugazzeta rellena y el fainá la hicieron famosa.',
+    tip: 'Combinalo con la Feria de Mataderos, que funciona los domingos, a unas cuadras. Confirmá días de apertura en la fuente.',
+    source: 'https://www.canal26.com/historia/2025/12/05/la-joya-de-mataderos-la-pizzeria-de-90-anos-que-es-emblema-del-barrio-y-se-destaca-por-un-curioso-sabor/',
+  },
 };
 
 /** Introducción de cada barrio con página propia (/barrios/<slug>): los que tienen dos o más lugares en la guía. */
@@ -1591,6 +1621,8 @@ export const BARRIO_INTROS: Readonly<Record<string, string>> = {
     'Villa Devoto es el jardín del oeste porteño: la Plaza Arenales, el Café de García con sus billares y su picada famosa, y música en vivo en Café Berlín.',
   'Parque Chacabuco':
     'Parque Chacabuco tiene uno de los grandes parques de la ciudad y, a pocas cuadras, el bodegón del Club Chacabuco, famoso por su tortilla de papas.',
+  'Parque Avellaneda':
+    'Parque Avellaneda es un barrio del oeste con parque grande, casonas y bodegones de más de cien años. Yiyo El Zeneize, un almacén de 1921, y Olivera, con su bar oculto en el subsuelo, son dos buenas razones para venir a comer.',
   'Nueva Pompeya':
     'Nueva Pompeya es el barrio del tango: el santuario, las esquinas que nombran las letras y bares de barrio como El Buzón.',
 };

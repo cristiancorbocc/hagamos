@@ -1,4 +1,4 @@
-import { fireEvent, render, screen, within } from '@testing-library/react';
+import { fireEvent, render, screen, waitFor, within } from '@testing-library/react';
 import { looseAll } from '../test/ld';
 import userEvent from '@testing-library/user-event';
 import { afterEach, describe, expect, it } from 'vitest';
@@ -218,5 +218,32 @@ describe('página de lugares', () => {
     expect(page.description.length).toBeLessThanOrEqual(160);
     expect(looseAll(page.jsonLd).map((ld) => ld['@type'])).toEqual(['ItemList', 'BreadcrumbList']);
     expect(looseAll(page.jsonLd)[0]!.numberOfItems).toBe(PLACES.length);
+  });
+});
+
+describe('Bajo techo (propuesta #16)', () => {
+  it('deja solo lugares cubiertos y ningún paseo, parque ni escapada', async () => {
+    // La lista se ve en pantalla: con el chip puesto no aparecen parques ni escapadas y sí museos.
+    render(
+      <RouterProvider>
+        <PlacesPage />
+      </RouterProvider>,
+    );
+    const antes = Number(/\d+/.exec(screen.getByRole('status').textContent ?? '')?.[0]);
+    await userEvent.click(screen.getByRole('button', { name: 'Bajo techo' }));
+    await waitFor(() => expect(Number(/\d+/.exec(screen.getByRole('status').textContent ?? '')?.[0])).toBeLessThan(antes));
+    const despues = Number(/\d+/.exec(screen.getByRole('status').textContent ?? '')?.[0]);
+    expect(despues).toBeGreaterThan(50);
+    expect(despues).toBe(PLACES.filter((p) => p.zone !== 'Escapadas' && !['Parque', 'Paseo', 'Feria y mercado', 'Terraza', 'Mirador', 'Experiencia', 'Parque temático', 'Juegos', 'Deporte y aventura', 'Clases'].includes(p.kind) && !(p.kind === 'Clases')).length);
+  });
+
+  it('el chip queda marcado', async () => {
+        render(
+      <RouterProvider>
+        <PlacesPage />
+      </RouterProvider>,
+    );
+    await userEvent.click(screen.getByRole('button', { name: 'Bajo techo' }));
+    expect(screen.getByRole('button', { name: 'Bajo techo' })).toHaveAttribute('aria-pressed', 'true');
   });
 });

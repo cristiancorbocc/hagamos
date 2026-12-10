@@ -35,6 +35,10 @@ Horas de Buenos Aires (UTC−3).
 
 ## Cambios recientes (lo último arriba)
 
+- **10/12 — Mejora diaria:** guía `bib-gourmand-buenos-aires` (propuesta #17), filtro "Bajo techo" + aviso de lluvia en
+  Lugares (#16, vive en `PlacesPage.tsx` para no sumar JS inicial) y +6 lugares del Oeste (315 de 750). Los 8 planes del
+  lote no se marcaron (tocar `catalog` rompía el tope de JS). JS inicial 150,0/150 kB: sin margen. Pendiente: #18, QA de
+  #16 en celular y oscuro. Propuestas nuevas #19, #20 y #21 esperan "Aprobado".
 - **10/12 — Agenda:** la 1.ª corrida con `test:agenda` publicó (`d499222d`; 7 copias ocultas, Mafalda incluida). Viva
   Frida se veía dos veces porque la curada decía "en el MALBA": volvió al título oficial (`PROTOCOLO_CURADURIA.md`).
 - **09/12 noche — Fotos: pasada completa de bancos** (CON-01; `DECISIONS.md`): revisados foto por foto los que faltaban

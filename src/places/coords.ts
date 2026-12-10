@@ -311,4 +311,10 @@ export const PLACE_COORDS: Readonly<Record<string, readonly [number, number]>> =
   'aramburu': [-34.59168, -58.38904],
   'crizia': [-34.58325, -58.43518],
   'han': [-34.59498, -58.44165],
+  'olivera-parque-avellaneda': [-34.64844, -58.48418],
+  'yiyo-el-zeneize': [-34.65379, -58.47407],
+  'puchero-villa-luro': [-34.63898, -58.50853],
+  'heladeria-sandro': [-34.62758, -58.52066],
+  'gran-pizzeria-jose': [-34.59139, -58.51131],
+  'el-cedron': [-34.65359, -58.5048],
 };

@@ -1,11 +1,11 @@
-# Foto del día · 2026-12-09
+# Foto del día · 2026-12-10
 
 La arma `scripts/growth-snapshot.mjs` para el motor de crecimiento diario. Todo sale de archivos del repo (y el clima de Open-Meteo).
 
 ## Meta de visitas
-- 226 sesiones en 2026-12 (0.2 % de 100000); ritmo de 7 días: 31 por día; hacen falta 4338 por día. Proyección: 939.
-- Por canal: Organic Search 121 · Direct 92 · Unassigned 8 · Organic Social 5.
-- Entradas principales: /agenda/feriado-8-de-diciembre (77) · / (74) · /blog/piletas-en-buenos-aires-para-pasar-el-dia (13) · /agenda/gratis (4) · /blog/que-hacer-el-fin-de-semana-largo-de-diciembre-en-buenos-aires (4).
+- 252 sesiones en 2026-12 (2.5 % de 10000, regla: 10.000 en diciembre); ritmo de 7 días: 33 por día; hacen falta 444 por día. Proyección: 978.
+- Por canal: Organic Search 135 · Direct 104 · Unassigned 7 · Organic Social 6.
+- Entradas principales: / (81) · /agenda/feriado-8-de-diciembre (78) · /blog/piletas-en-buenos-aires-para-pasar-el-dia (13) · /agenda/gratis (7) · /agenda/fin-de-ano (5).
 - Búsquedas internas sin resultado: 2.
 
 ## Google (Search Console)
@@ -16,23 +16,23 @@ La arma `scripts/growth-snapshot.mjs` para el motor de crecimiento diario. Todo 
 - /agenda/diciembre-2026: 58 impresiones, posición 8.9
 
 ## Agenda
-- 47 actividades en los próximos 3 días (0 gratis confirmadas).
+- 114 actividades en los próximos 3 días (18 gratis confirmadas).
 
 ## Clima (5 días)
-- 2026-12-09: máx 28 °C, lluvia 100 %
-- 2026-12-10: máx 29 °C, lluvia 94 %
-- 2026-12-11: máx 26 °C, lluvia 24 %
-- 2026-12-12: máx 28 °C, lluvia 5 %
-- 2026-12-13: máx 30 °C, lluvia 31 %
+- 2026-12-10: máx 28 °C, lluvia 100 %
+- 2026-12-11: máx 25 °C, lluvia 24 %
+- 2026-12-12: máx 28 °C, lluvia 10 %
+- 2026-12-13: máx 27 °C, lluvia 32 %
+- 2026-12-14: máx 28 °C, lluvia 71 %
 
 ## Redes
-- Instagram: 11 seguidores, 20 publicaciones, 67 vistas promedio.
-- TikTok: 20 videos, 140 vistas promedio.
-- YouTube: 20 videos, 99 vistas promedio. Facebook: 20 publicaciones.
+- Instagram: 13 seguidores, 20 publicaciones, 46 vistas promedio.
+- TikTok: 20 videos, 110 vistas promedio.
+- YouTube: 20 videos, 37 vistas promedio. Facebook: 20 publicaciones.
 
 ## Calidad y huecos
 - Fotos: 42 de 281 lugares y 156 de 188 actividades sin foto (muestran la placa de marca).
-- Guardián: 0 problemas en 893 páginas, 0 fuentes caídas.
+- Guardián: 0 problemas en 1003 páginas, 0 fuentes caídas.
 - Planes publicados: 84 de 84 (el resto espera aprobación del dueño).
 
 ## Propuestas anteriores (no repetir)

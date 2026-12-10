@@ -4,6 +4,40 @@ Lo escribe la skill `daily-product-growth-engine` (comando `/mejora-diaria` y ru
 nuevo va arriba. Estados: **Propuesta** → **Aprobado (fecha)** → **Hecho (fecha, commit)** → resultado a los 7 días.
 Para aprobar alcanza con decir "Aprobado el #N".
 
+## 2026-12-10 (jueves, lluvia 100 %; el viernes 24 %)
+
+Foto del día: 252 sesiones en diciembre (33 por día; 135 de Google, 6 de redes), `/` con 81 entradas y el feriado del 8 con 78; 2 búsquedas internas sin resultado; 42 de 281 lugares y 156 de 188 actividades sin foto propia; lluvia 100 % hoy.
+
+### #19 · Búsqueda sin resultado: sugerencias en lugar de una pantalla vacía
+- **Frente:** UX y retención
+- **Qué es:** cuando la búsqueda interna no encuentra nada, mostrar "Probá con" con los barrios y tipos más cercanos al texto (corrección de tildes y plurales) y atajos a Hoy y Gratis.
+- **Por qué mueve la aguja:** la foto del día registra 2 búsquedas internas sin resultado: cada una es una persona que buscó algo concreto y se fue.
+- **Qué archivos toca:** `src/pages/SearchPage.tsx`, `src/search/`, `src/pages/search.test.tsx`.
+- **Impacto esperado:** 2 búsquedas por día hoy; se mide con el evento `search_no_results` y la proporción que sigue a otra página.
+- **Esfuerzo:** chico. **Riesgo:** sugerir algo irrelevante; solo se sugiere lo que existe en el sitio.
+- **Plan técnico:** 1. Normalizar el texto. 2. Elegir hasta 4 sugerencias de barrios y tipos. 3. Tests. 4. Celular y modo oscuro.
+- **Estado:** Propuesta
+
+### #20 · Guía en inglés: "Michelin Bib Gourmand restaurants in Buenos Aires"
+- **Frente:** SEO/GEO
+- **Qué es:** la versión en inglés de la guía publicada hoy, con `alternate` y notas en inglés por restaurante.
+- **Por qué mueve la aguja:** exploración: las IAs en inglés citan listas con fuente y el turista busca Michelin; la guía en español salió hoy sin su par.
+- **Qué archivos toca:** `src/blog/articulos/`, banco `blog-<slug>` en `scripts/photo-pool.json`, `scripts/og-posts.mjs`.
+- **Impacto esperado:** exploración; se mide en Search Console a los 14 días.
+- **Esfuerzo:** chico. **Riesgo:** datos que cambian cada edición; fecha de verificación visible.
+- **Plan técnico:** 1. Traducir y adaptar. 2. Notas en inglés por ficha. 3. `alternate`. 4. Check.
+- **Estado:** Propuesta
+
+### #21 · Cada video de redes cierra con un destino propio y medible
+- **Frente:** marketing y viralidad
+- **Qué es:** el cierre de cada pieza manda a la página del sitio que corresponde (barrio, lugar o fecha) con UTM por pieza, no a la portada.
+- **Por qué mueve la aguja:** solo 6 de 252 sesiones vienen de redes (2,4 %) y no se sabe de qué pieza; la portada recibe 81 entradas sin contexto.
+- **Qué archivos toca:** `scripts/social/captions.mjs`, `scripts/social/publish.mjs`, `docs/REDES_PLAYBOOK.md`.
+- **Impacto esperado:** 6 sesiones de redes por día hoy; se mide en `latest.json` con la pieza por sesión.
+- **Esfuerzo:** mediano. **Riesgo:** enlaces rotos; el validador de la cola los chequea.
+- **Plan técnico:** 1. Campo `destino` por pieza. 2. UTM con la pieza. 3. Validación. 4. Prueba en seco.
+- **Estado:** Propuesta
+
 ## 2026-12-09 (miércoles, lluvia 100 %; el jueves 94 %)
 
 Foto del día: 226 sesiones en diciembre (31 por día; 121 de Google), `/agenda/feriado-8-de-diciembre` con 606 impresiones (posición 8,2) y la guía de piletas con 391; 156 de 188 actividades y 42 de 281 lugares sin foto propia; lluvia 100 % hoy y 94 % mañana.
@@ -16,7 +50,7 @@ Foto del día: 226 sesiones en diciembre (31 por día; 121 de Google), `/agenda/
 - **Impacto esperado:** 31 sesiones diarias; se mide con el evento de filtro "bajo techo" y páginas por sesión.
 - **Esfuerzo:** mediano. **Riesgo:** clasificar mal un lugar; se parte de los tipos `Museo`, `Cultura` y `Restaurante`.
 - **Plan técnico:** 1. Marcar tipos bajo techo. 2. Chip y aviso con el clima existente. 3. Tests. 4. Celular y modo oscuro.
-- **Estado:** Aprobado (09/12/2026). El dueño le dejó la prioridad al orquestador («Prioridad del orquestador»): el orden lo marca `content/orquestador/mejoras.md`.
+- **Estado:** Hecho (10/12/2026): filtro "Bajo techo" en Lugares (`?tipo=techo`, `INDOOR_KINDS`) y aviso "Hoy hay pronóstico de lluvia" con atajo. Falta en la portada. Se mide con el evento `filtro` (`bajo_techo_aviso`).
 
 ### #17 · Guía "Restaurantes con Bib Gourmand en Buenos Aires" con mapa y barrios
 - **Frente:** SEO/GEO
@@ -26,7 +60,7 @@ Foto del día: 226 sesiones en diciembre (31 por día; 121 de Google), `/agenda/
 - **Impacto esperado:** exploración; se mide en Search Console a los 14 días.
 - **Esfuerzo:** mediano. **Riesgo:** datos que cambian cada edición; fecha de verificación visible.
 - **Plan técnico:** 1. Redactar con H2 en pregunta. 2. Tabla por barrio. 3. JSON-LD ItemList. 4. Check.
-- **Estado:** Aprobado (09/12/2026). El dueño le dejó la prioridad al orquestador («Prioridad del orquestador»): el orden lo marca `content/orquestador/mejoras.md`.
+- **Estado:** Hecho (10/12/2026): guía `bib-gourmand-buenos-aires` (11 fichas, tabla por barrio, FAQ). Se mide en Search Console el 24/12.
 
 ### #18 · Mensaje de WhatsApp listo para mandar el plan del finde a un grupo
 - **Frente:** marketing y viralidad

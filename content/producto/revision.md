@@ -1,23 +1,23 @@
 # Revisión rotativa del contenido
 
-Lo arma `scripts/revision-rotativa.mjs` el 2026-12-09. 400 ítems: 84 planes, 289 lugares y 27 guías. Con 10 por día, el ciclo completo es de 40 días. 2 nunca tuvieron fecha de revisión: van primero.
+Lo arma `scripts/revision-rotativa.mjs` el 2026-12-10. 427 ítems: 84 planes, 315 lugares y 28 guías. Con 10 por día, el ciclo completo es de 43 días.
 
-Lo más viejo: sin fecha. Cada ítem revisado lleva la fecha de hoy y baja al final de la fila.
+Lo más viejo: 2026-11-11. Cada ítem revisado lleva la fecha de hoy y baja al final de la fila.
 
 ## Lote de hoy
 
 | # | Tipo | Ítem | Última revisión | Dónde se edita |
 |---|---|---|---|---|
-| 1 | lugar | [Delta de Tigre](https://www.chehagamos.com/lugares/tigre) (`tigre`) | nunca | src/places/places.ts y src/places/details.ts |
-| 2 | lugar | [Usina del Arte](https://www.chehagamos.com/lugares/usina-del-arte) (`usina-del-arte`) | nunca | src/places/places.ts y src/places/details.ts |
-| 3 | plan | [Playlist de tres momentos](https://www.chehagamos.com/idea/carta-002) (`carta-002`) | 2026-11-11 | content/missions_seed.json |
-| 4 | plan | [Una vuelta con ojos nuevos](https://www.chehagamos.com/idea/carta-003) (`carta-003`) | 2026-11-11 | content/missions_seed.json |
-| 5 | plan | [Museo de objetos cotidianos](https://www.chehagamos.com/idea/carta-006) (`carta-006`) | 2026-11-11 | content/missions_seed.json |
-| 6 | plan | [Picnic con lo que haya](https://www.chehagamos.com/idea/carta-007) (`carta-007`) | 2026-11-11 | src/content/missions_drafts_claude.json |
-| 7 | plan | [Cocina a cuatro manos](https://www.chehagamos.com/idea/carta-008) (`carta-008`) | 2026-11-11 | src/content/missions_drafts_claude.json |
-| 8 | plan | [Torneo de juegos inventados](https://www.chehagamos.com/idea/carta-009) (`carta-009`) | 2026-11-11 | src/content/missions_drafts_claude.json |
-| 9 | plan | [Exploradores de barrio](https://www.chehagamos.com/idea/carta-010) (`carta-010`) | 2026-11-11 | src/content/missions_drafts_claude.json |
-| 10 | plan | [Café con preguntas livianas](https://www.chehagamos.com/idea/carta-011) (`carta-011`) | 2026-11-11 | src/content/missions_drafts_claude.json |
+| 1 | plan | [Playlist de tres momentos](https://www.chehagamos.com/idea/carta-002) (`carta-002`) | 2026-11-11 | content/missions_seed.json |
+| 2 | plan | [Una vuelta con ojos nuevos](https://www.chehagamos.com/idea/carta-003) (`carta-003`) | 2026-11-11 | content/missions_seed.json |
+| 3 | plan | [Museo de objetos cotidianos](https://www.chehagamos.com/idea/carta-006) (`carta-006`) | 2026-11-11 | content/missions_seed.json |
+| 4 | plan | [Picnic con lo que haya](https://www.chehagamos.com/idea/carta-007) (`carta-007`) | 2026-11-11 | src/content/missions_drafts_claude.json |
+| 5 | plan | [Cocina a cuatro manos](https://www.chehagamos.com/idea/carta-008) (`carta-008`) | 2026-11-11 | src/content/missions_drafts_claude.json |
+| 6 | plan | [Torneo de juegos inventados](https://www.chehagamos.com/idea/carta-009) (`carta-009`) | 2026-11-11 | src/content/missions_drafts_claude.json |
+| 7 | plan | [Exploradores de barrio](https://www.chehagamos.com/idea/carta-010) (`carta-010`) | 2026-11-11 | src/content/missions_drafts_claude.json |
+| 8 | plan | [Café con preguntas livianas](https://www.chehagamos.com/idea/carta-011) (`carta-011`) | 2026-11-11 | src/content/missions_drafts_claude.json |
+| 9 | plan | [Retratos a ciegas](https://www.chehagamos.com/idea/carta-012) (`carta-012`) | 2026-11-11 | src/content/missions_drafts_claude.json |
+| 10 | plan | [La torre de lo que encuentren](https://www.chehagamos.com/idea/carta-013) (`carta-013`) | 2026-11-11 | src/content/missions_drafts_claude.json |
 
 ## Qué se revisa en cada uno
 
@@ -29,8 +29,6 @@ Nunca inventar datos: lo que no se puede verificar en la fuente se saca o se dej
 
 ## Lo que sigue (próximos 3 días)
 
-- plan · Retratos a ciegas (2026-11-11)
-- plan · La torre de lo que encuentren (2026-11-11)
 - plan · Salida con regla de color (2026-11-11)
 - plan · Karaoke con lo que haya (2026-11-11)
 - plan · Trivia armada por ustedes (2026-11-11)
@@ -59,3 +57,5 @@ Nunca inventar datos: lo que no se puede verificar en la fuente se saca o se dej
 - plan · Cine en casa con entradas dibujadas (2026-11-13)
 - plan · Masa de sal para modelar (2026-11-13)
 - plan · Museo con misión secreta (2026-11-13)
+- plan · Torneo de juegos de mesa (2026-11-13)
+- plan · Bicicleteada con parada (2026-11-13)
