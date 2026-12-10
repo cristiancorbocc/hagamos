@@ -16,6 +16,8 @@
 //     salvo un registro de publicado, que nunca se borra.
 //
 //   node scripts/social/guardar.mjs -m "<mensaje>" <ruta>...   → add + commit + subir a main (sale 1 si no pudo)
+//     Si lo que subió tiene algún commit sin [skip ci] (placas, videos, portadas), pide la subida del sitio a Cloudflare
+//     (scripts/subida/cloudflare.mjs): lo que sube el token de Actions no dispara el flujo solo.
 //   node scripts/social/guardar.mjs --driver %O %A %B %P        → driver de merge para JSON (lo configura este script)
 import { spawnSync } from 'node:child_process';
 import { appendFileSync, existsSync, mkdtempSync, readFileSync, rmSync, writeFileSync } from 'node:fs';
@@ -23,6 +25,7 @@ import { tmpdir } from 'node:os';
 import { join, resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { unirRegistro } from './registro.mjs';
+import { avisarSubida, pideDeploy } from '../subida/cloudflare.mjs';
 
 const ESTE = fileURLToPath(import.meta.url);
 export const RUTA_PUBLICADO = /^content\/social\/publicado\/[^/]+\.json$/;
@@ -283,7 +286,8 @@ function destrabar(cwd, config, resueltos, errorGit) {
 
 /**
  * Commit de `rutas` (si cambió algo) y subida a main con reintentos y choques resueltos. Nunca tira.
- * Devuelve { ok, subido, commit, intentos, resueltos, error }.
+ * Devuelve { ok, subido, commit, intentos, resueltos, error, despliega }. `despliega`: lo subido tiene algún commit sin
+ * [skip ci], o sea algo que se tiene que ver en el sitio.
  * `antesDeSubir(intento)`: solo para los tests (simula que otro empuja en el medio).
  */
 export function guardar({ cwd = '.', mensaje = 'Redes: guardado [skip ci]', rutas = [], intentos = 4, remoto = 'origin', rama = 'main', esperar = esperarSync, antesDeSubir } = {}) {
@@ -323,9 +327,11 @@ export function guardar({ cwd = '.', mensaje = 'Redes: guardado [skip ci]', ruta
       }
       // Lo que el driver unió en este rebase ya quedó en los commits locales (también si el push falla y se reintenta).
       resueltos.push(...readFileSync(config.bitacora, 'utf8').split('\n').filter(Boolean));
+      const porSubir = git(cwd, ['log', '--format=%B%x00', 'FETCH_HEAD..HEAD']);
+      const despliega = porSubir.ok && pideDeploy(porSubir.out.split('\u0000').map((m) => m.trim()).filter(Boolean));
       antesDeSubir?.(i);
       const p = git(cwd, ['push', '--quiet', remoto, `HEAD:refs/heads/${rama}`]);
-      if (p.ok) return { ok: true, subido: true, commit, intentos: i, resueltos: [...new Set(resueltos)], error: null };
+      if (p.ok) return { ok: true, subido: true, commit, intentos: i, resueltos: [...new Set(resueltos)], error: null, despliega };
       error = `push: ${ultima(p.err)}`;
     }
   } finally {
@@ -352,4 +358,9 @@ if (process.argv[1]?.endsWith('guardar.mjs')) {
     process.exit(1);
   }
   console.log(r.subido ? `Guardado en main (intento ${r.intentos}).` : r.commit ? 'Main ya tenía todo.' : 'Sin cambios.');
+  if (r.subido && r.despliega) {
+    const a = await avisarSubida({ de: `redes: ${mensaje ?? ''}` });
+    if (a.ok) console.log('Subida del sitio pedida a Cloudflare.');
+    else if (!a.sinToken) console.log(`::warning title=Subida a Cloudflare::${anotar(`No se pudo pedir la subida del sitio (${a.motivo}); la revisión de cada 30 minutos sube igual.`)}`);
+  }
 }

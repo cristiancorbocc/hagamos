@@ -95,8 +95,8 @@ El robot publica en la página lo mismo que en Instagram y en el mismo turno: el
 3. Adentro, verificá que figuren `pages_manage_posts`, `pages_read_engagement`, `pages_show_list` y `read_insights`.
 
 **4. Token que no vence.**
-1. Entrá a **business.facebook.com → Configuración → Usuarios → Usuarios del sistema** y elegí **Conversions API System User** (es el único y el que ya tiene Instagram con "Acceso total").
-2. En **Activos asignados**, en la fila de la página **Che, Hagamos.**, tocá **Administrar**, activá **Control total** y tocá **Guardar**: tiene que quedar "Acceso total", como Instagram (el 09/12/2026 decía "Todavía no hay nada asignado"). Si la página no figura: **Asignar activos → Páginas → Che, hagamos**.
+1. Entrá a **business.facebook.com**, cambiá arriba a la izquierda al **portfolio de la agencia** (el de la App Che hagamos: un usuario del sistema solo usa apps de su propio portfolio) y andá a **Configuración → Usuarios → Usuarios del sistema**. Elegí el que tiene la App o Instagram. **No sirve** el **Conversions API System User** del portfolio *Che, Hagamos.*: lo creó Meta para el píxel y el 10/12/2026 solo ofrecía 3 permisos de anuncios.
+2. En **Activos asignados**, en la fila de la página **Che, Hagamos.**, tocá **Administrar**, activá **Control total** y tocá **Guardar**: tiene que quedar "Acceso total". Si la página no figura: **Asignar activos → Páginas → Che, Hagamos.** Si tampoco aparece ahí, la página no está compartida con la agencia: en el portfolio *Che, Hagamos.* → Cuentas → Páginas → Che, Hagamos. → **Asignar socio** → ID del portfolio de la agencia → Control total.
 3. Tocá **Generar token**:
    - **App:** Che hagamos
    - **Caducidad:** Nunca
@@ -171,10 +171,12 @@ El robot contesta en Instagram, Facebook, YouTube y Threads lo que escribe el So
   Son dos lugares distintos (aclarado el 09/12/2026, porque el permiso solo en la App no alcanza):
   1. **La App** (developers.facebook.com → Mis apps → Che hagamos → Casos de uso → "Administrar todo en tu página" →
      Personalizar): los dos permisos tienen que figurar en la lista; si falta alguno, **Agregar**.
-  2. **La página en el usuario del sistema** (business.facebook.com → Configuración → Usuarios → Usuarios del sistema →
-     **Conversions API System User**, el único, que ya tiene Instagram): en **Activos asignados**, fila de la página
-     **Che, Hagamos.** → **Administrar** → **Control total** → **Guardar**. Tiene que decir "Acceso total" (el 09/12/2026
-     decía "Todavía no hay nada asignado": así el token no puede responder).
+  2. **La página en el usuario del sistema del portfolio de la agencia**, que es donde está la App (business.facebook.com
+     → cambiar al portfolio de la agencia → Configuración → Usuarios → Usuarios del sistema → el que tiene la App o
+     Instagram): en **Activos asignados**, fila de la página **Che, Hagamos.** → **Administrar** → **Control total** →
+     **Guardar**. Tiene que decir "Acceso total". El 10/12/2026 se probó con el **Conversions API System User** del
+     portfolio *Che, Hagamos.* y no sirve: Meta lo creó para el píxel, no ve la App y solo ofrece `ads_management`,
+     `ads_read` y `business_management`.
   3. **El token**, en esa misma pantalla → **Generar token**: App Che hagamos, caducidad Nunca, y tildar los 6:
      `pages_manage_posts`, `pages_read_engagement`, `pages_show_list`, `read_insights`, `pages_manage_engagement` y
      `pages_read_user_content`. Si la App no aparece en la lista: **⋯ → Asignar activos → Apps → Che hagamos → Control

@@ -1,5 +1,37 @@
 # DECISIONS — MVP local HAGAMOS (2026-11-10)
 
+## Cloudflare: GitHub arma el sitio y lo sube con Wrangler (10/12/2026, dueño)
+
+El dueño preguntó «¿Cómo optimizamos? No quiero que nada pare, pero tampoco quiero encarecer el proyecto». Ante la
+recomendación respondió «Avancemos con tu recomendación».
+
+- **El problema:** Cloudflare Free arma el sitio hasta 500 veces por mes. Del 1 al 9/12 hubo 661 commits que disparaban
+  una construcción (139 el 08/12). Pasado el tope, el sitio queda congelado y las redes se quedan sin sus placas.
+- **La solución:** GitHub Actions arma el sitio, gratis porque el repo es público, y lo sube con Wrangler al MISMO
+  proyecto `hagamos` (`subida-cloudflare.yml`, `scripts/subida/cloudflare.mjs`). La documentación de Cloudflare define
+  una construcción como un push al repo. Que la subida directa no cuente para el tope lo dicen guías de terceros. La rama
+  `produccion` (ING-02) queda descartada.
+- **Sin baches:** sin las llaves (`CLOUDFLARE_API_TOKEN`, `CLOUDFLARE_ACCOUNT_ID`) el flujo no hace nada. Con las llaves,
+  mientras Cloudflare siga construyendo solo, sube una vista previa (`subida-directa.hagamos.pages.dev`). Cuando el dueño
+  apaga la construcción automática (Settings → Build → Branch control), la corrida siguiente sube a producción. La señal
+  la da la configuración del proyecto en Cloudflare, no un cambio en el repo.
+- **Los robots:** lo que suben con el token de Actions no dispara otros flujos. Piden la subida con `repository_dispatch`
+  (`subir-sitio`), que solo necesita `contents: write`, el permiso que ya tienen:
+  - `guardar.mjs` lo pide si lo subido tiene algún commit sin [skip ci], incluso un commit de placas que quedó atrás.
+  - `agenda-diaria.yml` y `analytics-diario.yml` lo piden después de su push.
+  - Una revisión cada 30 minutos sube si main tiene un commit sin [skip ci] que no está en el aire.
+  - El robot de redes espera 10 minutos que el sitio sirva sus placas; una subida tarda unos 4.
+- **Seguridad y control:**
+  - Cada subida arma el main de ese momento, así que nunca publica algo más viejo.
+  - Una subida por vez, y como mucho una esperando.
+  - Wrangler con versión fija, por `npx`: no entra a `package.json`.
+  - Las llaves pasan solo por `env:`.
+  - Después de subir, comprueba que `version.json` tenga el commit, y que la portada, la agenda y `/ig` (las Functions)
+    respondan.
+  - La alarma lo vigila (2 rojos seguidos).
+- **Para volver a una versión anterior:** primero desactivar el flujo "Subida a Cloudflare" (Actions → Disable workflow).
+  Recién después, Rollback en Cloudflare. Si no, la revisión de cada 30 minutos vuelve a subir main.
+
 ## Redes y avisos: una historia por pieza y limpieza de GitHub en el Gmail (09/12/2026, dueño)
 
 - **Historias de Instagram:** «Sólo tiene que subir a las historias la primer foto del carrusel, no todas. Está haciendo

@@ -1,0 +1,94 @@
+# Subida del sitio a Cloudflare Pages desde GitHub (dueño, 10/12/2026: «Avancemos con tu recomendación»).
+# Cloudflare Free arma el sitio hasta 500 veces por mes, y del 1 al 9/12 hubo 661 commits que disparaban una
+# construcción. Acá GitHub arma el sitio (gratis: el repo es público) y lo sube ya armado con Wrangler al mismo proyecto.
+# La subida directa no es una construcción de Cloudflare.
+#
+# Sin las llaves (CLOUDFLARE_API_TOKEN y CLOUDFLARE_ACCOUNT_ID en Secrets) no hace nada. Con las llaves, mientras la
+# construcción automática de Cloudflare siga prendida, sube solo una vista previa (https://subida-directa.hagamos.pages.dev).
+# Cuando el dueño la apaga (Settings → Build → Branch control), sube a producción: nunca hay un rato sin publicar.
+# Criterio completo en scripts/subida/cloudflare.mjs.
+name: Subida a Cloudflare
+
+on:
+  # Lo que sube una persona, una sesión o una rutina de Claude. Los commits con [skip ci] no disparan nada, igual que
+  # en Cloudflare.
+  push:
+    branches: [main]
+  # Lo que sube un robot con el token de Actions no dispara flujos: el robot pide la subida (scripts/social/guardar.mjs,
+  # agenda-diaria.yml, analytics-diario.yml).
+  repository_dispatch:
+    types: [subir-sitio]
+  # Red de seguridad: sube si main tiene un commit sin [skip ci] que no está en el aire (un aviso que se perdió).
+  schedule:
+    - cron: '12,42 * * * *'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+# Una subida por vez y como mucho una esperando (la nueva reemplaza a la que esperaba). Cada subida arma el main de ese
+# momento, así que nunca se publica algo más viejo de lo que ya está en el aire.
+concurrency:
+  group: subida-cloudflare
+  cancel-in-progress: false
+
+jobs:
+  decidir:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    outputs:
+      subir: ${{ steps.decidir.outputs.subir }}
+      rama: ${{ steps.decidir.outputs.rama }}
+      base: ${{ steps.decidir.outputs.base }}
+    steps:
+      - uses: actions/checkout@v5
+        with:
+          persist-credentials: false
+          sparse-checkout: |
+            .nvmrc
+            scripts/subida/
+          sparse-checkout-cone-mode: false
+      - uses: actions/setup-node@v5
+        with:
+          node-version-file: .nvmrc
+      - id: decidir
+        name: ¿Subir? ¿A producción o a la vista previa?
+        env:
+          CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+          CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
+          GITHUB_TOKEN: ${{ github.token }}
+        run: node scripts/subida/cloudflare.mjs decidir
+
+  subir:
+    needs: decidir
+    if: needs.decidir.outputs.subir == 'true'
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    steps:
+      # El main de AHORA, no el del momento del disparo: si esta corrida esperó a otra, sube lo último.
+      - uses: actions/checkout@v5
+        with:
+          ref: main
+          persist-credentials: false
+      - uses: actions/setup-node@v5
+        with:
+          node-version-file: .nvmrc
+          cache: npm
+      - run: npm ci
+      # El mismo build que corría Cloudflare (tsc + vite + SSR + prerender). Si falla, no se sube nada y queda en el aire
+      # la versión anterior, igual que antes.
+      - run: npm run build
+      - name: Huella de la versión (dist/version.json)
+        run: node scripts/subida/cloudflare.mjs huella
+      - name: Subir con Wrangler
+        env:
+          CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+          CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
+          RAMA: ${{ needs.decidir.outputs.rama }}
+          WRANGLER_SEND_METRICS: 'false'
+        # Versión fija de Wrangler (no se suma a package.json). Sube dist/ y arma functions/ (el _middleware.ts).
+        run: npx --yes wrangler@4.172.1 pages deploy dist --project-name=hagamos --branch="$RAMA" --commit-dirty=true
+      - name: Comprobar que se ve
+        env:
+          BASE: ${{ needs.decidir.outputs.base }}
+        run: node scripts/subida/cloudflare.mjs comprobar "$BASE"

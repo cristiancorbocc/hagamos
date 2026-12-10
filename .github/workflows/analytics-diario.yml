@@ -31,6 +31,10 @@ jobs:
           GA_SA_KEY: ${{ secrets.GA_SA_KEY }}
         run: node scripts/ga-report.mjs
       - name: Guardar si hay reporte nuevo
+        # content/analytics entra en el build (src/seo/quickWins.ts): después de subirlo se pide la subida del sitio a
+        # Cloudflare, porque lo que sube el token de Actions no dispara el flujo solo (subida-cloudflare.yml).
+        env:
+          SUBIDA_TOKEN: ${{ github.token }}
         run: |
           if [ -z "$(git status --porcelain -- content/analytics)" ]; then
             echo "Sin reporte nuevo."
@@ -42,3 +46,4 @@ jobs:
           git commit -m "Analytics: reporte $(date -u +%F)"
           git pull --rebase origin main
           git push
+          node scripts/subida/cloudflare.mjs avisar "analytics diario"

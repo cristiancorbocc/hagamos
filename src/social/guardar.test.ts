@@ -275,4 +275,23 @@ describe('guardar en main (git de verdad)', { timeout: ESPERA_GIT }, () => {
     expect(guardar({ cwd: corrida, mensaje: 'x', rutas: ['content/social'], ...sinEspera })).toMatchObject({ ok: true, subido: false, commit: false });
     expect(git(origen, 'rev-parse', 'main')).toBe(antes);
   });
+
+  // Subida del sitio a Cloudflare (10/12/2026): lo que sube el token de Actions no dispara el flujo; guardar.mjs lo pide
+  // cuando lo subido se tiene que ver en el sitio (algún commit sin [skip ci]).
+  it('avisa que hay que subir el sitio solo si lo que empujó tiene algún commit sin [skip ci]', () => {
+    const { corrida } = repos('corrida');
+    escribir(corrida, 'content/social/tablero.md', tablero({ 1: 'turno' }));
+    expect(guardar({ cwd: corrida, mensaje: 'Redes: turno [skip ci]', rutas: ['content/social'], ...sinEspera })).toMatchObject({ subido: true, despliega: false });
+    escribir(corrida, 'public/redes/p/2026-12-10/01.jpg', Buffer.from([4, 2]));
+    expect(guardar({ cwd: corrida, mensaje: 'Redes: placas que faltaban', rutas: ['public/redes/p'], ...sinEspera })).toMatchObject({ subido: true, despliega: true });
+  });
+
+  it('un commit de placas que quedó sin subir, empujado junto con un registro [skip ci], también pide la subida', () => {
+    const { corrida } = repos('corrida');
+    escribir(corrida, 'public/redes/p/2026-12-11/01.jpg', Buffer.from([9]));
+    git(corrida, 'add', '-A');
+    git(corrida, 'commit', '--quiet', '-m', 'Redes: placas que faltaban');
+    escribir(corrida, 'content/social/tablero.md', tablero({ 2: 'registro' }));
+    expect(guardar({ cwd: corrida, mensaje: 'Redes: turno [skip ci]', rutas: ['content/social'], ...sinEspera })).toMatchObject({ subido: true, despliega: true });
+  });
 });

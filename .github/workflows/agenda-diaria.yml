@@ -74,6 +74,12 @@ jobs:
           git pull --rebase origin main
           git push
           echo "publicado=si" >> "$GITHUB_OUTPUT"
+      - name: Pedir la subida del sitio a Cloudflare
+        if: steps.publicar.outputs.publicado == 'si'
+        # Lo que sube este robot con el token de Actions no dispara el flujo de subida solo (subida-cloudflare.yml).
+        env:
+          SUBIDA_TOKEN: ${{ github.token }}
+        run: node scripts/subida/cloudflare.mjs avisar "agenda diaria"
       - name: Avisar a IndexNow
         if: steps.publicar.outputs.publicado == 'si'
         # Usa el sitemap del build de este job (dist/), sin esperar el deploy: los buscadores pasan después.

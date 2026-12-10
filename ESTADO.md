@@ -1,7 +1,7 @@
 # ESTADO — Che, hagamos
 
 Foto viva del proyecto. Se actualiza al final de cada tarea (protocolo de auto-memoria en `CLAUDE.md`).
-Máximo ~120 líneas: reemplazar lo viejo, no apilar. Última actualización: **09/12/2026**.
+Máximo ~120 líneas: reemplazar lo viejo, no apilar. Última actualización: **10/12/2026**.
 
 ## Corre solo (100% automático)
 
@@ -31,6 +31,7 @@ Horas de Buenos Aires (UTC−3).
 | Lunes 18:00 | Segunda pasada de la agenda (Turismo BA publica su semana tarde) | Actions `agenda-diaria.yml` | `content/events.json` |
 | Lunes | Resumen semanal, reporte semanal, banco sin créditos | Actions `semanal.yml`, `reporte-semanal.yml`, `banco-libre.yml` | `content/semanal/` |
 | Cada push a main | CI completo + deploy de Cloudflare Pages | `ci.yml` + Cloudflare | — |
+| Cada push, aviso de robot y cada 30 min (desde el 10/12) | **Subida a Cloudflare desde GitHub** (arma y sube con Wrangler, sin el tope de 500). Sin llaves no hace nada; con llaves, vista previa en `subida-directa.hagamos.pages.dev` mientras Cloudflare siga construyendo; cuando el dueño lo apague, producción | Actions `subida-cloudflare.yml` (`scripts/subida/cloudflare.mjs`; los robots avisan con `avisar`) | `version.json` en lo subido |
 
 ## Cambios recientes (lo último arriba)
 
@@ -65,6 +66,11 @@ Horas de Buenos Aires (UTC−3).
   turno (`controlDelTurno`); `evolve-formats` y `voz-evolutiva` en **solo informe** hasta 6 piezas con datos reales.
   Turnos de las 17:30 y 18:30: en hora en IG, TikTok, FB, Threads e historias; YouTube frenado por el **tope de subidas
   del canal** (~10 en 24 h) hasta las 21:58, cuando se liberó y subieron solas las 4 que esperaban. El resumen y las fallas de cada turno quedan en las anotaciones de la corrida (sin login).
+- **10/12 — Subida a Cloudflare desde GitHub** (dueño: «Avancemos con tu recomendación»; `DECISIONS.md`): GitHub arma
+  el sitio y lo sube con Wrangler al mismo proyecto (`subida-cloudflare.yml`). Los robots que guardan algo que se ve
+  (redes con `guardar.mjs`, agenda, analytics) piden la subida, porque su push no dispara flujos. Una revisión cada 30 min
+  cubre los avisos perdidos. Después de subir, comprueba `version.json`, la portada, la agenda y `/ig`. Espera las
+  llaves del dueño. El interruptor de vulnerabilidades ya está prendido (API: `enabled: true`).
 - **09/12 noche — Historias, bios, alarma y repo privado** (dueño; `DECISIONS.md`):
   - **Historias de Instagram:** una por pieza (la primera foto del carrusel o el video del reel); antes eran 2 a 4 y
     llenaban de historias a los seguidores. Vale también para las piezas ya armadas.
@@ -124,12 +130,12 @@ Horas de Buenos Aires (UTC−3).
 - Feriados 2027: falta el decreto de días no laborables turísticos y confirmar los 4 trasladables (`confirmado: false`).
 - UX 09/12 (miércoles, lugares/barrios/ficha): 17/20, qa:visual y qa:flujos en verde, sin arreglos. `visual.json` del robot de las 6:00 sigue sin aparecer (👤 revisar ese workflow).
 - 👤 Lo que espera al dueño, con sus pasos, está en `content/orquestador/pendientes-dueno.md`:
-  - **Cloudflare:** 661 commits que disparan build del 1 al 9/12, contra 500 por mes. Propuesta: construir en GitHub y
-    subir ya armado con Wrangler (sin tope, costo cero). Espera el sí y un token.
-  - **Redes:** Pinterest (Secrets). YouTube: "Publicar app" y un token más, porque en prueba vence a los 7 días
-    (~16/12). Facebook: asignar la página al usuario del sistema y token nuevo.
-  - **Otros:** por qué fallan los flujos privados; el interruptor de vulnerabilidades (sigue apagado: el botón dice
-    "Enable"); la prueba con dos mesas.
+  - **Cloudflare:** subida desde GitHub armada (10/12). Faltan `CLOUDFLARE_API_TOKEN` y `CLOUDFLARE_ACCOUNT_ID`; después,
+    con mi OK, apagar la construcción automática.
+  - **Redes:** Pinterest (Secrets). YouTube: la app ya está en producción; falta un token hecho ahora (el del 09/12
+    vence ~16/12). Facebook: el token sale del portfolio de la agencia, donde está la App (el Conversions API System
+    User no la ve).
+  - **Otros:** el motivo de las corridas privadas en rojo (recuadro Annotations); la prueba con dos mesas.
 - **Horarios**: 6 confirmados (07/12); buenosaires.gob.ar da 403 a robots (Bellas Artes, Larreta, Casa Gardel,
   Botánico, Reserva, Planetario, Manzana de las Luces): cargarlos a mano. Vencen a los 45 días (primera tanda: 21/01).
 - Lighthouse: /hoy/palermo 84–85 con TBT 436–517 ms (candidato a aliviar); portada 96 (local 07/12).
@@ -145,6 +151,9 @@ Horas de Buenos Aires (UTC−3).
 
 0. 10/12 ~05:30: confirmar que la corrida de las 03:30 (la primera con `test:agenda`) publicó y escribió el bloque de repetidos.
 0a. 10/12: primera mañana con la alarma prendida (se espera el aviso de Agenda) y con la limpieza de GitHub en la rutina de las 9; en el turno de las 8, una sola historia por pieza.
+0c. Cuando estén las llaves de Cloudflare: que la primera corrida de `subida-cloudflare.yml` suba la vista previa y la
+   compruebe (`https://subida-directa.hagamos.pages.dev/version.json` con el commit). Si anda, pedirle al dueño que apague la
+   construcción automática y confirmar la primera subida a producción (`www.chehagamos.com/version.json`).
 0b. 10/12: que la rutina de las 01:00 haga los dos modos (bitácora con "Ticketeras" y la lista de búsquedas) y ataque ferias, gastronomía y stand-up desde la agenda mensual de la Ciudad y LINDA; posible script que lea la hora de AllAccess (`startDateString`) solo.
 0e. 11/12: en GA4, que las visitas de los posts sigan llegando como `facebook / social / pagina`,
    `threads / social / perfil` y `youtube / social / shorts` con los links cortos, y que bajen `facebook.com / referral`

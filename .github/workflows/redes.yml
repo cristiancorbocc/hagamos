@@ -43,6 +43,10 @@ jobs:
     # Remotion tarda 1 o 2 minutos por video; video.mjs corta a los 14 minutos y deja el resto para la próxima corrida.
     # 45 minutos: video del turno + publicar + adelantar los videos de los próximos turnos (16 como máximo).
     timeout-minutes: 45
+    # guardar.mjs pide la subida del sitio a Cloudflare después de guardar placas, portadas o videos (subida-cloudflare.yml):
+    # lo que se sube con el token de Actions no dispara otros flujos solo (10/12/2026).
+    env:
+      SUBIDA_TOKEN: ${{ github.token }}
     steps:
       # El main de AHORA, no el del momento del disparo. Las corridas se encolan (concurrency) y, sin esto, la segunda
       # arranca con el commit viejo, sin el registro de lo que publicó la primera, y vuelve a publicar todo (09/12/2026:

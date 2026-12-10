@@ -25,8 +25,10 @@ número 1 del mundo para Buenos Aires (best-in-class). HAGAMOS es nombre de trab
 
 - React 19 + Vite + TypeScript strict, CSS plano (`src/styles/app.css`), sin backend, DB, login ni API de IA en el sitio.
 - Prerender SSR (`src/entry-server.tsx` + `scripts/prerender.mjs`) → `dist/` estático.
-- Hosting: Cloudflare Pages desde `main` (push = publica en ~2 min). `functions/_middleware.ts`: cabeceras y
-  redirecciones (no tocar sin `appsec-hardening-guardian`).
+- Hosting: Cloudflare Pages desde `main` (push = publica en ~2 min). Desde el 10/12/2026, GitHub arma el sitio y lo sube
+  con Wrangler (`subida-cloudflare.yml`, sin el tope de 500 de Cloudflare). Un robot que sube algo que se ve en el sitio
+  pide la subida con `scripts/subida/cloudflare.mjs avisar`. `functions/_middleware.ts`: cabeceras y redirecciones (no
+  tocar sin `appsec-hardening-guardian`).
 - Datos en TS/JSON dentro del repo; recomendador determinístico (`src/domain/`).
 - Analytics: GA4 sin datos personales (`src/analytics/`). Indexación prendida (decisión del dueño 30/11/2026).
 - Robots: GitHub Actions (repo público desde 06/12/2026 → minutos gratis) + rutinas de Claude en la nube.
