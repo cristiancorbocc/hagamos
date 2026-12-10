@@ -3,17 +3,17 @@
   "pillar": "Plan para hoy",
   "publishAt": "18:30",
   "estilo": "foto",
-  "link": "https://www.chehagamos.com/lugares/banchero",
-  "barrio": "La Boca",
+  "link": "https://www.chehagamos.com/lugares/coleccion-fortabat",
+  "barrio": "Puerto Madero",
   "formatoEditorial": "porteno-vs-turista",
   "motor": {
     "modo": "exploracion"
   },
   "sources": [
-    "src/places/places.ts#banchero",
-    "src/places/details.ts#banchero",
-    "src/places/places.ts#guerrin",
-    "src/places/details.ts#guerrin"
+    "src/places/places.ts#coleccion-fortabat",
+    "src/places/details.ts#coleccion-fortabat",
+    "src/places/places.ts#museo-perlotti",
+    "src/places/details.ts#museo-perlotti"
   ],
   "contexto": {
     "dia_semana": "viernes",
@@ -34,60 +34,60 @@
     "variante": "foto-velo"
   },
   "experimento": {
-    "hipotesis": "Un duelo con dato curioso (dos pizzerías abiertas el mismo año, 1932) engancha más que un duelo sin dato, en el after office de un viernes.",
-    "cambio": "Porteño vs turista: Banchero (La Boca) contra Güerrin (Corrientes), gancho con dato \"mismo año, 1932\", a las 18:30"
+    "hipotesis": "Un duelo de museos con contraste claro (edificio de vidrio sobre los diques contra casa-taller de barrio) engancha más que un duelo sin contraste, en un viernes de planes para el finde.",
+    "cambio": "Porteño vs turista: Colección Fortabat (Puerto Madero) contra Museo Perlotti (Caballito), gancho de contraste, a las 18:30"
   },
   "slides": [
     {
       "kind": "cover",
-      "title": "¿Mismo año, otra pizza?",
-      "subtitle": "Banchero o Güerrin",
-      "photo": "/lugares/banchero.webp",
-      "credit": "Foto: Tam Barnix / Wikimedia Commons (CC BY-SA 4.0)"
+      "title": "¿Dique o casa-taller?",
+      "subtitle": "Fortabat o Perlotti",
+      "photo": "/lugares/coleccion-fortabat.webp",
+      "credit": "Foto: Luis Argerich / Wikimedia Commons (CC BY 2.0)"
     },
     {
       "kind": "closing",
       "title": "Contanos cuál sos vos",
-      "subtitle": "Más pizzerías en chehagamos.com"
+      "subtitle": "Más museos en chehagamos.com"
     }
   ],
   "remotion": {
     "plantilla": "versus",
     "formato": "porteno-vs-turista",
     "look": {
-      "paleta": "sol",
-      "titulo": "bloque",
-      "transicion": "flash"
+      "paleta": "noche",
+      "titulo": "contorno",
+      "transicion": "zoom"
     },
     "gancho": {
-      "etiqueta": "Dos pizzerías de 1932",
+      "etiqueta": "Dos museos para el finde",
       "lineas": [
-        "¿Mismo año,",
-        "otra pizza?"
+        "¿Dique o",
+        "casa-taller?"
       ],
       "remate": []
     },
     "paradas": [
       {
-        "antes": "La del paseo por La Boca:",
-        "nombre": "Banchero",
-        "barrio": "La Boca",
-        "lugar": "banchero",
+        "antes": "El de vidrio sobre los diques:",
+        "nombre": "Colección Fortabat",
+        "barrio": "Puerto Madero",
+        "lugar": "coleccion-fortabat",
         "fotos": [
           {
-            "id": "banchero",
+            "id": "coleccion-fortabat",
             "foco": "50% 50%"
           }
         ]
       },
       {
-        "antes": "La de la avenida de los teatros:",
-        "nombre": "Güerrin",
-        "barrio": "San Nicolás",
-        "lugar": "guerrin",
+        "antes": "La casa-taller de barrio:",
+        "nombre": "Museo Perlotti",
+        "barrio": "Caballito",
+        "lugar": "museo-perlotti",
         "fotos": [
           {
-            "id": "guerrin",
+            "id": "museo-perlotti",
             "foco": "50% 50%"
           }
         ]
@@ -106,23 +106,23 @@
   },
   "instagram": {
     "format": "reel",
-    "caption": "Dos pizzerías porteñas con el mismo año de apertura, 1932: una en La Boca y otra sobre Corrientes.\n\nA) Banchero (La Boca): en la misma esquina desde 1932, donde nació la fugazzeta con queso; sirve para sumar a una vuelta por Caminito o la Bombonera\nB) Güerrin (San Nicolás): abierta desde 1932 frente a los teatros de Corrientes, con porción de muzza de parado en la barra\n\nConfirmá días y horarios en la fuente. Contanos cuál sos vos.\n\nMás pizzerías en chehagamos.com (link en la bio).\n\n#buenosaires #pizzeria #quehacerenbuenosaires",
+    "caption": "Dos museos para el finde: uno sobre los diques de Puerto Madero y otro en una casa-taller de Caballito.\n\nA) Colección Fortabat (Puerto Madero): arte argentino, con obras de Berni y Xul Solar, y muestras temporarias en un edificio de vidrio sobre el dique\nB) Museo Perlotti (Caballito): la casa donde vivió el escultor Luis Perlotti, con obras sobre pueblos originarios y muestras de escultura\n\nConfirmá días y horarios en la fuente. Contanos cuál sos vos.\n\nMás museos en chehagamos.com (link en la bio).\n\n#buenosaires #museos #quehacerenbuenosaires",
     "alt": [
-      "Pizzería Banchero, en La Boca, con el título: ¿mismo año, otra pizza?",
-      "Cierre: contanos cuál sos vos. Más pizzerías en chehagamos.com."
+      "Colección Fortabat, el museo de vidrio sobre los diques de Puerto Madero, con el título: ¿dique o casa-taller?",
+      "Cierre: contanos cuál sos vos. Más museos en chehagamos.com."
     ]
   },
   "tiktok": {
     "format": "video",
-    "title": "Banchero o Güerrin: dos pizzerías de 1932",
-    "caption": "Banchero (La Boca) o Güerrin (Corrientes): las dos son de 1932. Más en chehagamos.com #buenosaires #pizzeria #quehacerenbuenosaires"
+    "title": "Fortabat o Perlotti: dos museos para el finde",
+    "caption": "Colección Fortabat (Puerto Madero) o Museo Perlotti (Caballito): ¿cuál sos vos? Más en chehagamos.com #buenosaires #museos #quehacerenbuenosaires"
   },
   "youtube": {
-    "title": "Banchero o Güerrin: 2 pizzerías de 1932 en Buenos Aires #Shorts",
-    "description": "Dos pizzerías que abrieron en 1932: Banchero, en La Boca, y Güerrin, sobre Corrientes. Más: https://www.chehagamos.com/lugares/banchero\n\n#buenosaires #pizzeria"
+    "title": "Fortabat o Perlotti: 2 museos de Buenos Aires para el finde #Shorts",
+    "description": "Dos museos para el finde: la Colección Fortabat, en Puerto Madero, y el Museo Perlotti, en Caballito. Más: https://www.chehagamos.com/lugares/coleccion-fortabat\n\n#buenosaires #museos"
   },
   "facebook": {
-    "text": "Dos pizzerías, el mismo año: 1932.\n\nA) Banchero (La Boca): en la misma esquina desde 1932, donde nació la fugazzeta con queso\nB) Güerrin (San Nicolás): abierta desde 1932 frente a los teatros de Corrientes\n\nContanos cuál sos vos. Más: https://www.chehagamos.com/lugares/banchero"
+    "text": "Dos museos para el finde.\n\nA) Colección Fortabat (Puerto Madero): arte argentino en un edificio de vidrio sobre el dique\nB) Museo Perlotti (Caballito): la casa donde vivió el escultor Luis Perlotti\n\nConfirmá días y horarios en la fuente. Contanos cuál sos vos. Más: https://www.chehagamos.com/lugares/coleccion-fortabat"
   },
   "voz": {
     "quien": "elena",
@@ -130,9 +130,9 @@
     "cierre": "mandaselo",
     "perfil": "aprobada",
     "bloques": [
-      "¿Mismo año, otra pizza? Banchero o Güerrin.",
-      "*Banchero*: donde nació la fugazzeta con queso, en su esquina de siempre.",
-      "*Güerrin*: sobre Corrientes, con la muzza de parado en la barra.",
+      "¿Dique o casa-taller? Dos museos para el finde.",
+      "La *Colección Fortabat*: arte argentino en vidrio sobre el dique.",
+      "El *Museo Perlotti*: la casa donde vivió un escultor, en Caballito.",
       "¿Cuál sos vos? Contanos."
     ]
   },
