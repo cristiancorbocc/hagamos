@@ -45,6 +45,13 @@ describe('reemplazo en el mismo horario', () => {
     expect(turnosVacios('2026-12-08', ['2026-12-08-3'], '10:15').map((x: { hora: string }) => x.hora)).toEqual(['10:30']);
     expect(turnosVacios('2026-12-08', [], '14:30').map((x: { hora: string }) => x.hora)).toEqual(['10:30', '12:30']);
   });
+  it('desde el 10/12/2026 no pide reserva para las 10:30 ni las 17:30 (6 turnos por día; dueño, 09/12)', () => {
+    expect(turnosVacios('2026-12-10', ['2026-12-10-3'], '10:15')).toEqual([]);
+    expect(turnosVacios('2026-12-10', ['2026-12-10-3', '2026-12-10', '2026-12-10-6'], '17:15')).toEqual([]);
+    expect(turnosVacios('2026-12-10', [], '12:10').map((x: { hora: string }) => x.hora)).toEqual(['08:00', '12:30']);
+    // Desde el 30/01/2027, 4 por día: tampoco las 15:30.
+    expect(turnosVacios('2027-01-30', ['2027-01-30-3', '2027-01-30'], '15:15')).toEqual([]);
+  });
 });
 
 // Auditoría 09/12/2026 (CUR-01, ING-01, AUT-07, RED-17): si el Quality Gate saca de la agenda un evento que cita una

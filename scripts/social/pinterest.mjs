@@ -578,15 +578,34 @@ export async function renderPin(p, { hd = hdPhoto } = {}) {
 // ---------- Cuándo toca: tocaAhora y decidir, en pinterest-turno.mjs ----------
 
 // ---------- API ----------
-export async function pinToken(env = process.env) {
-  // Con acceso de prueba el token es del entorno de prueba: se renueva ahí (si no, la API responde 401).
-  const res = await fetch(`${pinBase(env)}/oauth/token`, {
-    method: 'POST',
-    headers: { Authorization: `Basic ${Buffer.from(`${env.PINTEREST_APP_ID}:${env.PINTEREST_APP_SECRET}`).toString('base64')}`, 'Content-Type': 'application/x-www-form-urlencoded' },
-    body: new URLSearchParams({ grant_type: 'refresh_token', refresh_token: env.PINTEREST_REFRESH_TOKEN }),
-  });
-  const data = await res.json().catch(() => ({}));
-  if (!res.ok || !data.access_token) throw new Error(`Pinterest no renovó el acceso (${data.message ?? res.status})`);
+/**
+ * Access token a partir del refresh token. Con acceso de prueba el token es del entorno de prueba y se renueva ahí (si
+ * no, la API responde 401). Si el entorno que dice PINTEREST_SANDBOX lo rechaza, prueba el otro (10/12/2026: "The
+ * authorization grant is invalid" desde la primera corrida del día): si ahí anda, sigue en ese entorno el resto de la
+ * corrida (lo deja en `env`) y lo avisa; si no anda en ninguno, la llave no sirve y hay que reconectar.
+ */
+export async function pinToken(env = process.env, { avisar = (m) => console.log(m) } = {}) {
+  const pedir = async (sandbox) => {
+    const res = await fetch(`${pinBase({ PINTEREST_SANDBOX: String(sandbox) })}/oauth/token`, {
+      method: 'POST',
+      headers: { Authorization: `Basic ${Buffer.from(`${env.PINTEREST_APP_ID}:${env.PINTEREST_APP_SECRET}`).toString('base64')}`, 'Content-Type': 'application/x-www-form-urlencoded' },
+      body: new URLSearchParams({ grant_type: 'refresh_token', refresh_token: env.PINTEREST_REFRESH_TOKEN }),
+    });
+    const data = await res.json().catch(() => ({}));
+    return res.ok && data.access_token ? { data } : { error: data.message ?? res.status };
+  };
+  const en = (sandbox) => (sandbox ? 'el entorno de prueba' : 'producción');
+  const de = (sandbox) => (sandbox ? 'del entorno de prueba' : 'de producción');
+  const sandbox = env.PINTEREST_SANDBOX === 'true';
+  let r = await pedir(sandbox);
+  if (r.error) {
+    const otro = await pedir(!sandbox);
+    if (otro.error) throw new Error(`Pinterest no renovó el acceso (${r.error}; tampoco en ${en(!sandbox)}): hay que reconectar con pinterest-auth.mjs`);
+    env.PINTEREST_SANDBOX = String(!sandbox);
+    avisar(`::notice::Pinterest: la llave es ${de(!sandbox)} y PINTEREST_SANDBOX apunta a ${en(sandbox)}: se usó ${en(!sandbox)}.`);
+    r = otro;
+  }
+  const { data } = r;
   // Con "refresco continuo" Pinterest entrega también un refresh token nuevo: redes.yml lo guarda solo.
   if (data.refresh_token && data.refresh_token !== env.PINTEREST_REFRESH_TOKEN && env.RUNNER_TEMP)
     writeFileSync(`${env.RUNNER_TEMP}/pin_refresh`, data.refresh_token, { mode: 0o600 });

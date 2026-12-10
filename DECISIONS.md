@@ -1,5 +1,13 @@
 # DECISIONS — MVP local HAGAMOS (2026-11-10)
 
+## Repo privado sin pagar (10/12/2026, dueño)
+
+«Yo no quiero pagar». El repo privado `hagamos-operacion` no arranca porque los minutos gratis de Actions para repos
+privados del mes se gastaron cuando `hagamos` era privado (hasta el 06/12). No se paga ni se sube el límite de gasto:
+se espera el reinicio mensual de esos minutos. Mientras tanto, los reportes siguen saliendo del repo público como hasta
+ahora. Cuando llegue al Gmail del proyecto el primer reporte del repo privado, los reportes pasan allá y se apagan los
+del público.
+
 ## Meta en un solo portfolio y pedidos con paso a paso (10/12/2026, dueño)
 
 - **Meta:** el dueño quiere todo en el portfolio *Che, Hagamos.* («Se van a mezclar los temas»). La App **Che hagamos**,

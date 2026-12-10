@@ -1,4 +1,4 @@
-import { describe, expect, it } from 'vitest';
+import { afterEach, describe, expect, it, vi } from 'vitest';
 import {
   DIAS_MISMO_DISENO,
   DIAS_MISMO_LINK,
@@ -21,6 +21,7 @@ import {
   pinLink,
   pinProblems,
   pinReady,
+  pinToken,
   renderPin,
   porDia,
   sinEfimero,
@@ -236,5 +237,45 @@ describe('Pinterest: ritmo y repetidos', () => {
 
   it('el control de seguridad reconoce un token de Pinterest', () => {
     expect(findSecrets('pina_' + 'A'.repeat(40)).map((s: { name: string }) => s.name)).toContain('Token de Pinterest');
+  });
+});
+
+describe('Pinterest: renovar el acceso en el entorno de la llave', () => {
+  afterEach(() => vi.unstubAllGlobals());
+  // Responde con token solo en el entorno `anda` (null: en ninguno), como Pinterest con una llave de otro entorno.
+  const pinterestFalso = (anda: 'prueba' | 'produccion' | null) =>
+    vi.fn(async (url: string) => {
+      const prueba = url.startsWith('https://api-sandbox.pinterest.com/');
+      const ok = anda === (prueba ? 'prueba' : 'produccion');
+      return { ok, status: ok ? 200 : 400, json: async () => (ok ? { access_token: 'acceso' } : { message: 'The authorization grant is invalid' }) };
+    });
+  const claves = { PINTEREST_APP_ID: 'valor-id-1234', PINTEREST_APP_SECRET: 'valor-secreto-1234', PINTEREST_REFRESH_TOKEN: 'valor-llave-5678' };
+
+  it('si la variable apunta a producción y la llave es de prueba, renueva en prueba, sigue ahí y lo avisa', async () => {
+    const fetch = pinterestFalso('prueba');
+    vi.stubGlobal('fetch', fetch);
+    const env: Record<string, string> = { ...claves };
+    const avisos: string[] = [];
+    expect(await pinToken(env, { avisar: (m: string) => avisos.push(m) })).toBe('acceso');
+    expect(fetch.mock.calls.map((c) => String(c[0]))).toEqual(['https://api.pinterest.com/v5/oauth/token', 'https://api-sandbox.pinterest.com/v5/oauth/token']);
+    expect(env.PINTEREST_SANDBOX).toBe('true');
+    expect(pinBase(env)).toBe('https://api-sandbox.pinterest.com/v5');
+    expect(avisos).toEqual(['::notice::Pinterest: la llave es del entorno de prueba y PINTEREST_SANDBOX apunta a producción: se usó el entorno de prueba.']);
+  });
+
+  it('con la variable bien, una sola llamada y sin avisos', async () => {
+    const fetch = pinterestFalso('prueba');
+    vi.stubGlobal('fetch', fetch);
+    const avisos: string[] = [];
+    expect(await pinToken({ ...claves, PINTEREST_SANDBOX: 'true' }, { avisar: (m: string) => avisos.push(m) })).toBe('acceso');
+    expect(fetch).toHaveBeenCalledTimes(1);
+    expect(avisos).toEqual([]);
+  });
+
+  it('si no anda en ningún entorno, pide reconectar y no muestra la llave', async () => {
+    vi.stubGlobal('fetch', pinterestFalso(null));
+    const error = await pinToken({ ...claves, PINTEREST_SANDBOX: 'true' }, { avisar: () => {} }).catch((e: Error) => e.message);
+    expect(error).toBe('Pinterest no renovó el acceso (The authorization grant is invalid; tampoco en producción): hay que reconectar con pinterest-auth.mjs');
+    expect(error).not.toMatch(/valor-/);
   });
 });

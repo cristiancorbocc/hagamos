@@ -9,7 +9,8 @@ copiar y dónde pegarlo, y cómo saber que salió bien. Los comandos van con la 
 
 - 👤 **Che, falta apagar la construcción automática de Cloudflare** (09/12/2026; llaves cargadas el 10/12). La vista
   previa ya anda: el 10/12 GitHub la subió en 2 minutos y comprobó la portada, la agenda y `/ig`
-  (https://subida-directa.hagamos.pages.dev). Paso a paso (2 minutos):
+  (https://subida-directa.hagamos.pages.dev). El 10/12 a las 10:09 seguía prendida (esa subida fue vista previa).
+  Paso a paso (2 minutos):
   1. Entrá a dash.cloudflare.com → menú izquierdo **Workers & Pages** → proyecto **hagamos**.
   2. Pestaña **Settings** → **Build** (o **Builds & deployments**) → recuadro **Branch control** → **Edit** (o
      **Configure Production deployments**).
@@ -18,52 +19,53 @@ copiar y dónde pegarlo, y cómo saber que salió bien. Los comandos van con la 
   5. Tocá **Save**.
   6. Cómo saber que salió bien: Claude confirma que la siguiente subida a producción la hizo GitHub
      (`www.chehagamos.com/version.json` muestra el commit). Si algo falla, se vuelve a tildar el casillero del paso 3.
-- 👤 **Che, fijate dónde quedaron las 3 claves de Pinterest** (09/12/2026). Ya no da "invalid grant" y
-  `PINTEREST_SANDBOX=true` está cargada. Que el paso terminara en 0 s no probaba que faltaran: se caía al arrancar,
-  antes de leer las claves (faltaba `sharp`; arreglado el 09/12 a la noche). La primera corrida de Redes entre las 9 y
-  las 23 publica o nombra en su resumen la que no ve. El dueño dice que "están las tres variables": si quedaron en la
-  pestaña **Variables**, `redes.yml` no las ve, porque las lee solo de **Secrets** (y tiene que ser así: lo que está en
-  Variables sale impreso en los registros públicos). Paso: copiar cada valor de Variables, crearlo en Secrets con el
-  mismo nombre y borrarlo de Variables; `PINTEREST_SANDBOX` se queda en Variables.
+- **Pinterest: reconectar solo si el robot lo pide** (09/12/2026). El robot ya ve las 3 claves, pero desde el 10/12 a
+  las 09:57 Pinterest rechaza la llave ("The authorization grant is invalid"). Desde el 10/12 el robot la prueba en los
+  dos entornos (prueba y producción): si anda en el otro, sigue solo y lo dice en el resumen. Si el resumen dice "hay
+  que reconectar con pinterest-auth.mjs", 👤 paso a paso (10 minutos):
+  1. Abrí el Bloc de notas.
+  2. developers.pinterest.com → arriba **My apps** → la App **Che hagamos**. Copiá el **App id** al Bloc de notas; en
+     **App secret key** tocá **Show key** y copiala también.
+  3. Abrí la terminal (en esta app, el panel **Terminal**; o en Windows: Inicio → escribí PowerShell → Enter).
+  4. Pegá esto y Enter: `Set-Location C:\HAGAMOS_Paquete_Claude_v1.4`
+  5. Pegá esto y Enter: `& "C:\Users\ACER\.local\node\node.exe" scripts/social/pinterest-auth.mjs`
+  6. Cuando diga "Pegá el App ID de Pinterest", pegalo (Ctrl+V o clic derecho) y Enter. Cuando pida el App secret key,
+     pegalo y Enter: no se ve mientras lo pegás, es a propósito.
+  7. Se abre Pinterest en el navegador: entrá con la cuenta de chehagamos y tocá **Dar acceso**. La terminal dice
+     "✅ Listo. El PINTEREST_REFRESH_TOKEN quedó COPIADO".
+  8. github.com/cristiancorbocc/hagamos → **Settings** → menú izquierdo **Secrets and variables → Actions** → pestaña
+     **Secrets** → fila `PINTEREST_REFRESH_TOKEN` → el **lápiz** → Ctrl+V en **Value** → **Update secret**.
+  9. Cerrá el Bloc de notas sin guardar. Sale bien si la siguiente corrida de Redes entre las 9 y las 23 dice "Pinterest
+     publicado" en su resumen (Claude lo comprueba).
 - 👤 **Che, falta el token de YouTube hecho en producción** (07/12/2026). La app ya está **En producción** (no volver al
   modo de prueba), pero el token cargado el 09/12 se hizo en prueba y vence igual a los 7 días (alrededor del 16/12).
-  El 10/12, `node scripts/social/youtube-auth.mjs` falló porque `node` solo no anda. Paso a paso (10 minutos):
-  1. Abrí el Bloc de notas: ahí vas a dejar el ID y el secreto un ratito, porque Google muestra el secreto una sola vez.
+  Google ya no muestra los secretos viejos y deja tener 2 como máximo: por eso **Add secret** está gris (10/12). Se
+  borra el más viejo, se crea uno nuevo y se carga todo en GitHub en una sola sentada, entre dos turnos (por ejemplo,
+  pasadas las 12:40 o las 15:40). Paso a paso (15 minutos):
+  1. Abrí el Bloc de notas: ahí vas a dejar el ID y el secreto un ratito.
   2. console.cloud.google.com → arriba, el proyecto **Che hagamos** → menú ☰ → **Google Auth Platform** → **Clientes**
-     → **robot redes**. Copiá el **ID de cliente** y pegalo en el Bloc de notas.
-  3. El secreto: si guardaste el que creaste el 09/12, pegalo en el Bloc de notas. Si no, en esa misma pantalla tocá
-     **Agregar secreto**, copiá el secreto nuevo y pegalo en el Bloc de notas. Si **Agregar secreto** no se puede tocar,
-     frená y mandale una captura a Claude.
-  4. Abrí la terminal (en esta app, el panel **Terminal**; o en Windows: Inicio → escribí PowerShell → Enter).
-  5. Pegá esto y Enter: `Set-Location C:\HAGAMOS_Paquete_Claude_v1.4`
-  6. Pegá esto y Enter: `& "C:\Users\ACER\.local\node\node.exe" scripts/social/youtube-auth.mjs`
-  7. Cuando diga "Pegá el ID de cliente", copiá el ID del Bloc de notas, pegalo en la terminal (Ctrl+V o clic derecho)
-     y Enter. Lo mismo con el secreto.
-  8. Se abre el navegador: elegí la cuenta del canal **Che, hagamos** → si dice "Google no verificó esta app",
+     → **robot redes**. Copiá el **ID de cliente** (tiene un botón para copiar) y pegalo en el Bloc de notas.
+  3. En **Secretos del cliente**, fila del secreto del **3 de diciembre** (termina en `_I9R`): tocá **Inhabilitar**
+     (*Disable*; si no lo ves, los tres puntitos ⋮ de esa fila) y confirmá. Después, en la misma fila, el tachito
+     (**Borrar**, *Delete*) y confirmá.
+  4. **Add secret** ya se puede tocar: tocalo, copiá el secreto nuevo con su botón de copiar y pegalo en el Bloc de notas
+     (Google lo muestra una sola vez).
+  5. Abrí la terminal (en esta app, el panel **Terminal**; o en Windows: Inicio → escribí PowerShell → Enter).
+  6. Pegá esto y Enter: `Set-Location C:\HAGAMOS_Paquete_Claude_v1.4`
+  7. Pegá esto y Enter: `& "C:\Users\ACER\.local\node\node.exe" scripts/social/youtube-auth.mjs`
+  8. Cuando diga "Pegá el ID de cliente de Google", pegá el ID del Bloc de notas (Ctrl+V o clic derecho) y Enter. Cuando
+     diga "Pegá el Secreto del cliente", pegá el secreto nuevo y Enter.
+  9. Se abre el navegador: elegí la cuenta del canal **Che, hagamos** → si dice "Google no verificó esta app",
      **Configuración avanzada** → **Ir a Che hagamos (no seguro)** → si aparecen casillas, tildalas todas → **Continuar**.
-  9. La pestaña dice "Listo. Ya podés cerrar esta pestaña" y la terminal "✅ Listo. El YT_REFRESH_TOKEN quedó COPIADO".
-  10. github.com/cristiancorbocc/hagamos → **Settings** → menú izquierdo **Secrets and variables → Actions** → fila
+  10. La pestaña dice "Listo. Ya podés cerrar esta pestaña" y la terminal "✅ Listo. El YT_REFRESH_TOKEN quedó COPIADO".
+  11. github.com/cristiancorbocc/hagamos → **Settings** → menú izquierdo **Secrets and variables → Actions** → fila
       `YT_REFRESH_TOKEN` → el **lápiz** → Ctrl+V en **Value** → **Update secret**.
-  11. Solo si en el paso 3 creaste un secreto nuevo: fila `YT_CLIENT_SECRET` → el **lápiz** → pegá el secreto del Bloc de
-      notas → **Update secret**.
-  12. Cerrá el Bloc de notas sin guardar y avisale a Claude: lo comprueba en la siguiente subida a YouTube.
-- 👤 **Che, falta mudar la App de Meta al portfolio *Che, Hagamos.*** (07/12/2026; el dueño eligió ese portfolio el
-  10/12). La App **Che hagamos** está en el portfolio de la agencia, y un usuario del sistema solo usa apps de su
-  portfolio: por eso el de *Che, Hagamos.* (Conversions API System User) solo ofrecía 3 permisos de anuncios. Con la App
-  mudada, sale ahí un token que no vence para `IG_TOKEN` y `FB_TOKEN`, con los permisos para responder comentarios.
-  Paso a paso completo (6 pasos, unos 20 minutos, todo en una sentada y entre dos turnos de publicación) en
-  `docs/REDES_CONEXION.md`, "Todo Meta en el portfolio *Che, Hagamos.*". Bios cargadas por el dueño el 09/12; falta
-  confirmar el avatar.
-- 👤 **Che, falta decidir cómo seguir con el repo privado** (09/12/2026). La captura del 10/12 trae el motivo: "The job
-  was not started because recent account payments have failed or your spending limit needs to be increased". GitHub no
-  arranca flujos privados sin minutos: los 2.000 gratis del mes para repos privados se gastaron, lo más probable, cuando
-  `hagamos` era privado (hasta el 06/12). Los reportes siguen saliendo del repo público, sin perder nada. Propuesta
-  (gratis): esperar a que se reinicie el contador; los 3 flujos privados usan unos 70 minutos por mes. Paso a paso para
-  confirmarlo (2 minutos):
-  1. github.com → tu foto (arriba a la derecha) → **Settings** → menú izquierdo **Billing and licensing** → **Usage**.
-  2. Fijate cuántos minutos de **Actions** se usaron este mes y, si figura, cuándo se reinicia el contador.
-  3. En **Payment history** (mismo menú), fijate si hay algún pago **Failed**.
-  4. Pasale a Claude una captura de las dos pantallas. Si es el contador, no hay que hacer nada: con la primera corrida
-     privada en verde, Claude pasa los reportes al repo privado y apaga los del público.
+  12. Fila `YT_CLIENT_SECRET` → el **lápiz** → pegá el secreto nuevo del Bloc de notas → **Update secret**.
+  13. De vuelta en Google (paso 2): el secreto del **9 de diciembre** (termina en `ytkU`) → **Inhabilitar** → tachito
+      **Borrar**. Queda uno solo, el de hoy, y se va el aviso de "más de 1 secreto".
+  14. Cerrá el Bloc de notas sin guardar y avisale a Claude: lo comprueba en la siguiente subida a YouTube.
+- **Meta: hecho por el dueño el 10/12** (App mudada a *Che, Hagamos.* y token del usuario del sistema en `IG_TOKEN` y
+  `FB_TOKEN`). Claude lo comprueba en el turno de las 12:30 y saca este punto. Bios cargadas el 09/12; falta confirmar
+  el avatar.
 - 👤 **Che, falta la prueba con dos mesas** (09/12/2026). Famoso por barrio 2×3 y 3×3 a 60 s, con una captura del
   final de cada una (`context/juegos-reglas.md` §A.5).

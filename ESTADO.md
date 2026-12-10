@@ -77,10 +77,18 @@ Horas de Buenos Aires (UTC−3).
   (redes con `guardar.mjs`, agenda, analytics) piden la subida, porque su push no dispara flujos: las tres ya lo hicieron
   solas el 10/12. Una revisión cada 30 min cubre los avisos perdidos. Después de subir, comprueba `version.json`, la
   portada, la agenda y `/ig`. El dueño cargó las llaves el 10/12. El interruptor de vulnerabilidades ya está prendido.
+- **10/12 — Turnos fantasma y Pinterest:** `reemplazo.mjs` seguía mirando los 8 turnos viejos: a las 10:30 buscó reserva
+  para un turno que ya no existe (quedó en rojo) y a las 17:30 iba a sumar una pieza de más. Ahora usa la cadencia del
+  día (`slotsFor`). Pinterest da "The authorization grant is invalid" desde las 09:57: el robot prueba la llave también
+  en el otro entorno (prueba o producción) y, si no anda en ninguno, pide reconectar (👤 pasos en `pendientes-dueno.md`).
+- **10/12 — Google:** el pico del 07–08/12 fue la página del feriado (69 de 87 visitas desde Google); sin ella, 6 a 13
+  por día y subiendo. El aviso de Search Console (58 URL sin indexar) es por diseño en 26 (canónicas, redirecciones,
+  noindex) y normal en 32 "rastreadas sin indexar" con 10 días de indexación: no hay nada que validar.
 - **10/12 — Pedidos al dueño, siempre con paso a paso detallado** (dueño: «Siempre que me pidas algo tiene que venir con
   el paso a paso detallado»; `CLAUDE.md`, `pendientes-dueno.md`). Los comandos, con la ruta completa de Node: en su
-  PowerShell `node` solo no anda (le falló `youtube-auth.mjs`). Meta: el dueño quiere todo en el portfolio *Che,
-  Hagamos.*; la App se muda ahí (pasos en `docs/REDES_CONEXION.md`, "Todo Meta en el portfolio *Che, Hagamos.*").
+  PowerShell `node` solo no anda (le falló `youtube-auth.mjs`). Meta: el dueño mudó la App al portfolio *Che, Hagamos.*
+  y cargó el token del usuario del sistema en `IG_TOKEN` y `FB_TOKEN` (10/12; sumó `instagram_manage_messages`, que el
+  robot no usa). Instagram se leyó bien a las 10:42; la publicación se confirma en el turno de las 12:30.
 - **09/12 noche — Historias, bios, alarma y repo privado** (dueño; `DECISIONS.md`):
   - **Historias de Instagram:** una por pieza (la primera foto del carrusel o el video del reel); antes eran 2 a 4 y
     llenaban de historias a los seguidores. Vale también para las piezas ya armadas.
@@ -89,9 +97,9 @@ Horas de Buenos Aires (UTC−3).
   - **Avisos de GitHub:** llegan a chehagamos@gmail.com (verificado). Por eso se prendió la alarma de robots (cada
     15 min). Su primer aviso será la Agenda, en rojo por el 403. La rutina de las 9 manda a la papelera los avisos de
     GitHub que no sirven (lista cerrada, `docs/PROPUESTAS_DIFUSION.md` §5 bis).
-  - **Repo privado `hagamos-operacion`:** plantilla subida. Los 3 flujos no arrancaron: GitHub dice que hay un pago
-    fallido o que hay que subir el límite de gasto (captura del dueño, 10/12). Lo más probable: los minutos gratis para
-    repos privados del mes se gastaron cuando `hagamos` era privado. Los reportes siguen en el público.
+  - **Repo privado `hagamos-operacion`:** plantilla subida; no arranca porque los minutos gratis del mes para repos
+    privados se gastaron cuando `hagamos` era privado. Dueño, 10/12: «Yo no quiero pagar»: se espera el reinicio
+    mensual (gratis) y los reportes siguen en el público hasta que llegue el primer reporte privado al Gmail.
   - **Otros:** mails a Palacio Libertad y Complejo Teatral enviados. GA4: `save_plan` ya no es evento clave. 2.ª tanda
     de decisiones: fotos sin personas, Moria y Sofovich, ClaudiA, Bing (691 URLs).
 - **09/12 — Desafío del día** (`/juegos/desafio`, P2-1): 5 preguntas iguales para todos, sin repetir famoso en 29
@@ -133,21 +141,17 @@ Horas de Buenos Aires (UTC−3).
 - 👤 Dueño (voz propia): Chatterbox anda en español (clona desde ~9 s) pero tarda ~25 veces el audio: habría que
   generar la voz la noche anterior. Falta que el dueño escuche `reports/chatterbox/` (no se sube) y, si gusta, grabe.
 - Pinterest (09/12): estrategia propia (`docs/PINTEREST_ESTRATEGIA.md`, 5 pines por día); acceso estándar pedido (al
-  aprobarse: `PINTEREST_SANDBOX=false` y rotar el secreto de la App). Reconectado y con `PINTEREST_SANDBOX=true`. El
-  paso terminaba en 0 s porque se caía al arrancar (faltaba `sharp` en turnos sin placas), antes de leer las claves:
-  arreglado el 09/12 (`pinterest-turno.mjs` decide sin npm e instala solo si toca). La primera corrida entre las 9 y
-  las 23 publica o nombra en su resumen la clave que falta (👤 si quedaron en Variables, van a Secrets).
+  aprobarse: `PINTEREST_SANDBOX=false` y rotar el secreto de la App). El robot ya ve las 3 claves; la llave falla
+  desde el 10/12 (ver arriba, "Turnos fantasma y Pinterest").
 - Agenda (09/12): Palacio Libertad y Complejo Teatral responden 403 al robot desde el 07/12 (el workflow queda en rojo, la agenda se publica igual); el parte lo marca en "fuentes abiertas sin leer". Mails a los contactos publicados por cada sala: enviados el 09/12 a las 21 h con el OK del dueño (la respuesta llega al Gmail del proyecto); Palacio Libertad tiene además un formulario de prensa (👤, pide datos personales). `/familia` pasó a carga diferida: JS inicial 149,6 kB de 150.
 - `content/social/borrados.json`: si el after office del 06/12 dice `noBorrado`, borrarlo a mano (👤 TikTok, desde la app).
 - Feriados 2027: falta el decreto de días no laborables turísticos y confirmar los 4 trasladables (`confirmado: false`).
 - UX 09/12 (miércoles, lugares/barrios/ficha): 17/20, qa:visual y qa:flujos en verde, sin arreglos. `visual.json` del robot de las 6:00 sigue sin aparecer (👤 revisar ese workflow).
 - 👤 Lo que espera al dueño, con sus pasos, está en `content/orquestador/pendientes-dueno.md`:
-  - **Cloudflare:** llaves cargadas y vista previa comprobada (10/12). Falta apagar la construcción automática.
-  - **Redes:** Pinterest (Secrets). YouTube: falta un token hecho en producción (el del 09/12 vence ~16/12), con el
-    comando de la ruta completa de Node. Meta: mudar la App al portfolio *Che, Hagamos.* y sacar ahí un token para
-    `IG_TOKEN` y `FB_TOKEN`, todo en una sentada entre dos turnos.
-  - **Otros:** repo privado: mirar el uso de Actions en Billing (esperar a que se reinicie el contador es gratis); la
-    prueba con dos mesas.
+  - **Cloudflare:** apagar la construcción automática (llaves y vista previa listas; el 10/12 a las 10:09 seguía prendida).
+  - **Redes:** YouTube: token hecho en producción (el del 09/12 vence ~16/12); como **Add secret** está gris, primero se
+    borra el secreto más viejo. Pinterest: reconectar solo si el robot lo pide.
+  - **Otros:** la prueba con dos mesas.
 - **Horarios**: 6 confirmados (07/12); buenosaires.gob.ar da 403 a robots (Bellas Artes, Larreta, Casa Gardel,
   Botánico, Reserva, Planetario, Manzana de las Luces): cargarlos a mano. Vencen a los 45 días (primera tanda: 21/01).
 - Lighthouse: /hoy/palermo 84–85 con TBT 436–517 ms (candidato a aliviar); portada 96 (local 07/12).

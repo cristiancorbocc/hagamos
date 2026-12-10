@@ -15,7 +15,7 @@
 import { existsSync, mkdirSync, readFileSync, readdirSync, writeFileSync } from 'node:fs';
 import { contextoTemporal } from './contexto-temporal.mjs';
 import { baEpoch, copiaQueSeVe, leerAgenda, vigencia } from './threads.mjs';
-import { SLOT_STEM, faltantesEnAgenda, queueStems, validatePost } from './validate.mjs';
+import { SLOT_STEM, faltantesEnAgenda, queueStems, slotsFor, validatePost } from './validate.mjs';
 import { soloWebProblems } from './vigencia7.mjs';
 
 export const RESERVA = 'content/social/reserva';
@@ -93,13 +93,15 @@ export const AVISO_TURNO_VACIO_MIN = 30;
 
 /**
  * Turnos de hoy sin pieza en la cola que ya vencieron o vencen en AVISO_TURNO_VACIO_MIN minutos (y no más de 6 h
- * atrás, lo que publish.mjs todavía recupera). `ahora` = HH:MM de Buenos Aires.
+ * atrás, lo que publish.mjs todavía recupera). `ahora` = HH:MM de Buenos Aires. Solo los turnos de la cadencia de ese
+ * día (`slotsFor`): desde el 10/12/2026 no hay 10:30 ni 17:30, y recorrer los 8 le ponía una reserva a un turno que ya
+ * no existe (a las 10:30 del 10/12 no halló ninguna y quedó en rojo; a las 17:30 iba a salir una pieza de más).
  */
 export function turnosVacios(dia, existentes, ahora) {
   const min = (h) => Number(h.slice(0, 2)) * 60 + Number(h.slice(3, 5));
-  return Object.entries(SLOT_STEM)
-    .filter(([hora]) => min(hora) - min(ahora) <= AVISO_TURNO_VACIO_MIN && min(ahora) - min(hora) <= 360)
-    .map(([hora, suf]) => ({ hora, stem: `${dia}${suf}` }))
+  return slotsFor(dia)
+    .filter((hora) => hora in SLOT_STEM && min(hora) - min(ahora) <= AVISO_TURNO_VACIO_MIN && min(ahora) - min(hora) <= 360)
+    .map((hora) => ({ hora, stem: `${dia}${SLOT_STEM[hora]}` }))
     .filter(({ stem }) => !existentes.includes(stem));
 }
 

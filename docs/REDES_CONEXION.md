@@ -243,8 +243,10 @@ El robot contesta en Instagram, Facebook, YouTube y Threads lo que escribe el So
 - **YouTube:** volvé a correr `youtube-auth.mjs` (ya pide `youtube.force-ssl`; el comando con la ruta de Node, arriba) y reemplazá
   `YT_REFRESH_TOKEN`: el token actual no deja leer ni contestar comentarios. Google ya no deja ver ni copiar el
   secreto de un cliente después de crearlo: en el cliente "robot redes" tocá **Add secret** (Agregar secreto), copiá
-  el secreto nuevo en ese momento, usalo en el script y cargalo también en `YT_CLIENT_SECRET`. El secreto viejo puede
-  quedar habilitado: el token nuevo anda con cualquiera de los dos. Si en **Google Auth Platform → Público** dice
+  el secreto nuevo en ese momento, usalo en el script y cargalo también en `YT_CLIENT_SECRET`. Google deja tener 2
+  secretos como máximo: con 2, **Add secret** queda gris (10/12/2026). Primero se inhabilita y se borra el más viejo;
+  después de actualizar `YT_CLIENT_SECRET`, también el otro viejo, así queda uno solo y se va el aviso de "más de 1
+  secreto" (paso a paso en `content/orquestador/pendientes-dueno.md`). Si en **Google Auth Platform → Público** dice
   **Publicar app**, la app sigue en prueba y Google vence el token a los 7 días (pasó el 09/12/2026): **Publicar app →
   Confirmar**, y correr el script una vez más (mismo ID y secreto), porque el token hecho en prueba vence igual.
 - **Threads:** ya tiene los dos permisos (`threads_read_replies` y `threads_manage_replies`): el 09/12/2026 el robot
