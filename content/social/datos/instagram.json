@@ -1,8 +1,8 @@
 {
-  "fetchedAt": "2026-12-10T18:43:52.673Z",
+  "fetchedAt": "2026-12-10T20:16:34.679Z",
   "account": {
     "id": "17841440453287173",
-    "followers_count": 13,
+    "followers_count": 14,
     "follows_count": 2,
     "media_count": 55
   },
@@ -11,16 +11,16 @@
       "id": "18134663980858723",
       "caption": "Buenos Aires vieja: tres paradas con historia, de La Boca a Saavedra.\n\nBar El Estaño 1880, en La Boca: activo en la zona desde 1880, famoso por su mostrador de ",
       "comments_count": 0,
-      "like_count": 1,
+      "like_count": 2,
       "media_type": "VIDEO",
       "permalink": "https://www.instagram.com/reel/DgxzKhszGaL/",
       "timestamp": "2026-12-10T18:29:41+0000",
       "insights": {
-        "reach": 0,
-        "views": 1,
+        "reach": 73,
+        "views": 104,
         "saved": 0,
         "shares": 0,
-        "total_interactions": 2
+        "total_interactions": 3
       }
     },
     {
@@ -48,8 +48,8 @@
       "permalink": "https://www.instagram.com/reel/Dgw_lZ1yBT0/",
       "timestamp": "2026-12-10T10:59:20+0000",
       "insights": {
-        "reach": 89,
-        "views": 98,
+        "reach": 93,
+        "views": 102,
         "saved": 0,
         "shares": 0,
         "total_interactions": 1
@@ -80,8 +80,8 @@
       "permalink": "https://www.instagram.com/reel/Dgv7AFCgFEZ/",
       "timestamp": "2026-12-10T00:59:40+0000",
       "insights": {
-        "reach": 58,
-        "views": 71,
+        "reach": 60,
+        "views": 76,
         "saved": 0,
         "shares": 0,
         "total_interactions": 2
