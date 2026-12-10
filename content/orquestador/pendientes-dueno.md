@@ -34,3 +34,8 @@ propongo. Lo que necesito de vos.
   Necesito: su sí, y después un cambio en Cloudflare.
 - 👤 **Che, falta la prueba con dos mesas** (09/12/2026). Famoso por barrio 2×3 y 3×3 a 60 s, con una captura del
   final de cada una (`context/juegos-reglas.md` §A.5).
+- 👤 **Che, Instagram no deja publicar reels de prueba por la API** (09/12/2026). Las pruebas de las 20:30 y las 22:00
+  volvieron "Application does not have permission for this action". Desde las 21:58 el robot publica esa pieza como
+  reel normal y pausa las pruebas hasta el 16/12, así que la comparación de `content/social/reels-prueba.md` (5 reels
+  de cada lado) no avanza. Propongo dejarlas en pausa. Necesito: que decidas si pedimos ese permiso en la App de Meta
+  o si dejamos la prueba.
