@@ -1,12 +1,44 @@
 {
-  "fetchedAt": "2026-12-10T00:58:19.710Z",
+  "fetchedAt": "2026-12-10T01:04:09.736Z",
   "account": {
     "id": "17841440453287173",
     "followers_count": 11,
     "follows_count": 2,
-    "media_count": 50
+    "media_count": 52
   },
   "media": [
+    {
+      "id": "18223350238351370",
+      "caption": "Si llueve, tres bares notables para quedarte bajo techo.\n\nBar Británico: café de esquina abierto desde 1928, con el roble original, frente al Parque Lezama\nEl B",
+      "comments_count": 0,
+      "like_count": 0,
+      "media_type": "VIDEO",
+      "permalink": "https://www.instagram.com/reel/Dgv7PEGBNEu/",
+      "timestamp": "2026-12-10T01:01:38+0000",
+      "insights": {
+        "reach": 0,
+        "views": 0,
+        "saved": 0,
+        "shares": 0,
+        "total_interactions": 0
+      }
+    },
+    {
+      "id": "18150103264589272",
+      "caption": "¿Cuál sos vos? Dos formas de bailar tango en Buenos Aires.\n\nEl Beso: un salón chico y tradicional sobre la calle Riobamba, con códigos clásicos\nClub Sunderland:",
+      "comments_count": 0,
+      "like_count": 0,
+      "media_type": "VIDEO",
+      "permalink": "https://www.instagram.com/reel/Dgv7AFCgFEZ/",
+      "timestamp": "2026-12-10T00:59:40+0000",
+      "insights": {
+        "reach": 0,
+        "views": 0,
+        "saved": 0,
+        "shares": 0,
+        "total_interactions": 0
+      }
+    },
     {
       "id": "18644804473029640",
       "caption": "Cinco barras para salir del laburo, lejos del bar de siempre.\n\nAcuario Bar (Retiro): vinos argentinos, aperitivos y highballs en el Edificio Bonet.\nUptown & The",
@@ -293,38 +325,6 @@
         "saved": 0,
         "shares": 0,
         "total_interactions": 3
-      }
-    },
-    {
-      "id": "18092946752711856",
-      "caption": "Lunes largo con chicos en Buenos Aires: 3 planes (y el martes también es feriado).\n\n🦖 Museo de Ciencias Naturales, Caballito: dinosaurios, minerales y animales",
-      "comments_count": 0,
-      "like_count": 0,
-      "media_type": "VIDEO",
-      "permalink": "https://www.instagram.com/reel/DgpSTRCqdCc/",
-      "timestamp": "2026-12-07T11:08:36+0000",
-      "insights": {
-        "reach": 62,
-        "views": 64,
-        "saved": 0,
-        "shares": 0,
-        "total_interactions": 0
-      }
-    },
-    {
-      "id": "17960126952294052",
-      "caption": "¿Domingo a la noche y te quedan dos días libres? Finde XL: el lunes 7 no se labura y el martes 8 es feriado.\n\n🍕 Esta noche: Las Cuartetas, pizza al molde alta ",
-      "comments_count": 0,
-      "like_count": 0,
-      "media_type": "VIDEO",
-      "permalink": "https://www.instagram.com/reel/DgoM2kJSMKa/",
-      "timestamp": "2026-12-07T01:01:33+0000",
-      "insights": {
-        "reach": 93,
-        "views": 109,
-        "saved": 0,
-        "shares": 0,
-        "total_interactions": 0
       }
     }
   ]
