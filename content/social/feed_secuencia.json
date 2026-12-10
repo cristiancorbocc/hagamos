@@ -482,15 +482,15 @@
    "stem": "2026-12-10-6",
    "date": "2026-12-10",
    "publishAt": "15:30",
-   "familia": "B",
-   "variante": "tipo-papel",
-   "dominante": "papel",
-   "densidad": "alta",
-   "encuadre": "tipografico",
+   "familia": "A",
+   "variante": "foto-velo",
+   "dominante": "foto",
+   "densidad": "baja",
+   "encuadre": "foto-plena",
    "barrio": "La Boca",
    "serie": "radar-de-barrio",
    "estado": "planificada",
-   "at": "2026-12-09T09:21:48.379Z"
+   "at": "2026-12-10T03:10:21.386Z"
   },
   {
    "stem": "2026-12-10-7",
@@ -510,15 +510,15 @@
    "stem": "2026-12-10-8",
    "date": "2026-12-10",
    "publishAt": "20:30",
-   "familia": "B",
-   "variante": "tipo-papel",
-   "dominante": "papel",
-   "densidad": "alta",
-   "encuadre": "tipografico",
+   "familia": "C",
+   "variante": "contraste-noche",
+   "dominante": "noche",
+   "densidad": "media",
+   "encuadre": "dividido",
    "barrio": "San Telmo",
    "serie": "radar-de-barrio",
    "estado": "planificada",
-   "at": "2026-12-09T09:24:49.712Z"
+   "at": "2026-12-10T03:10:21.615Z"
   },
   {
    "stem": "2026-12-10-4",

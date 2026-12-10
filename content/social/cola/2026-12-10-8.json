@@ -28,8 +28,8 @@
     "serie": "radar-de-barrio"
   },
   "portada": {
-    "familia": "B",
-    "variante": "tipo-papel"
+    "familia": "C",
+    "variante": "contraste-noche"
   },
   "experimento": {
     "hipotesis": "Un zoom a un solo lugar con el dato raro (un almacén de 1769 que hoy es tanguería) retiene más que una lista.",
@@ -141,8 +141,8 @@
   "hilo": {
     "serie": "radar-de-barrio",
     "nombre": "Radar de Barrio",
-    "posicion": 6,
-    "total": 7,
+    "posicion": 4,
+    "total": 5,
     "rol": "sigue",
     "ancla": {
       "stem": "2026-12-10-7",
