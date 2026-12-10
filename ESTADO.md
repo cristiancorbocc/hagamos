@@ -60,7 +60,7 @@ Horas de Buenos Aires (UTC−3).
   subir mira registro, huella y título en el canal; lo que ya salió en todas sus redes no vuelve al control de cada
   turno (`controlDelTurno`); `evolve-formats` y `voz-evolutiva` en **solo informe** hasta 6 piezas con datos reales.
   Turnos de las 17:30 y 18:30: en hora en IG, TikTok, FB, Threads e historias; YouTube frenado por el **tope de subidas
-  del canal** (~10 en 24 h). El resumen y las fallas de cada turno quedan en las anotaciones de la corrida (sin login).
+  del canal** (~10 en 24 h) hasta las 21:58, cuando se liberó y subieron solas las 4 que esperaban. El resumen y las fallas de cada turno quedan en las anotaciones de la corrida (sin login).
 - **09/12 noche — Bios y mails** (dueño): links cortos de bio `chehagamos.com/ig`, `/tt`, `/yt`, `/fb` y `/th` (302 a
   la portada con la UTM de cada red, `LINKS_BIO` en `functions/_middleware.ts`) y bios con emojis (👤 las carga el
   dueño, `docs/IDENTIDAD_PERFILES_REDES.md` §1). Mails a Palacio Libertad y Complejo Teatral enviados (21 h, firma de
@@ -126,7 +126,7 @@ Horas de Buenos Aires (UTC−3).
   pasada (carteles, marcas, público de frente) en los demás. De antes: 31 lugares sin `extra`; 48 de porteños con foto
   libre; banco visual con 63 de Pexels y 14 libres (sumar atmosféricas o fotos del dueño).
 - Duplicados del 09/12 a las 12:30: el reel de Facebook lo borró el robot (18:55); YouTube e Instagram, el dueño.
-  👤 `tOOdv31Kdro` todavía figuraba público en los datos del canal de las 18:55: confirmarlo en YouTube Studio.
+  `tOOdv31Kdro` quedó privado (dueño, 09/12 a la noche).
 - Ojo con el CI: los cambios en `content/**` (agenda curada) ya no pasan el control completo en GitHub; los curadores corren `npm run check` antes de pushear y Cloudflare frena si el build falla.
 - GA4 limpio desde el 08/12 por la tarde (`docs/AUDITORIA_ANALYTICS.md`: de 541 sesiones en 28 días, 160 eran
   personas); `?equipo=1` marca dispositivos del equipo. Mirar "sesiones con interacción" y `latest.json`.
@@ -136,8 +136,6 @@ Horas de Buenos Aires (UTC−3).
 0. 10/12 ~05:30: confirmar que la corrida de las 03:30 (la primera con `test:agenda`) publicó y escribió el bloque de repetidos.
 0a. Cuando el mail de avisos de GitHub sea chehagamos@gmail.com: prender `alarma.yml` (descomentar el cron) y que el orquestador despache cada aviso.
 0b. 10/12: que la rutina de las 01:00 haga los dos modos (bitácora con "Ticketeras" y la lista de búsquedas) y ataque ferias, gastronomía y stand-up desde la agenda mensual de la Ciudad y LINDA; posible script que lea la hora de AllAccess (`startDateString`) solo.
-0d. 09/12 desde ~21:53: el tope de YouTube debería liberarse (24 h después de la tanda de anoche). Confirmar que suben
-   solas las piezas de las 17:30, 18:30 y 20:30 (6 h cada una); si siguen rechazadas, mirar las anotaciones del turno.
 0e. 11/12: en GA4, que las visitas de los posts sigan llegando como `facebook / social / pagina` y
    `threads / social / perfil` con los links cortos, y que baje `facebook.com / referral` (el link sin medir ya no sale).
 1. 09/12 en adelante: en GA, `blog_cta` (arriba contra final) y el test (cuántos llegan al resultado) con la medición
