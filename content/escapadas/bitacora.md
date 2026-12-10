@@ -71,3 +71,11 @@ Re-verificadas: Carlos Keen (airedesantafe confirma viñedo Zaffratelli, Museo R
 Descartada hoy: San Andrés de Giles (91 min, `dia`): solo encontré notas de 2022 (iprofesional) y sitio oficial sin DNS; esperar fuente de 2026 o del municipio.
 
 Candidatas: Azcuénaga (anexo de Giles), Villa Ruiz, Magdalena, Ranchos, Roque Pérez, Brandsen, Giles.
+
+## 2026-12-10
+
+Sumadas: Ranchos y su laguna (129 km, 103 min por OSRM; Nominatim -35.51601, -58.3188; banda `dia`+`finde`) y Magdalena y la costa (104 km, 85 min por OSRM; Nominatim -35.08064, -57.51775; banda `dia`+`finde`). Fuentes abiertas hoy: dos notas de Canal 26 (2026/03 y 2026/08) para Ranchos; Infobae (02/10/2026, Parque Costero del Sur) para Magdalena; turismomagdalena.gob.ar abre, pero su dominio no pasa la ortografía (.cspell/palabras.txt está fuera de mi carpeta) y no lo usé: 👤 Para el dueño: sumar 'turismomagdalena' a .cspell/palabras.txt para citar al municipio y ampliar la ficha (casco histórico, estancias, Circuito del Lago). magdalena.gob.ar/turismo dio 503 y brandsen.gob.ar/turismo 404.
+
+Re-verificadas (Canal 26): Uribelarrea y San Antonio de Areco, verified 10/12. Corregido lo que la fuente no dice: Uribelarrea sin "ferias de artesanos" ni "restaurantes de campo" (ahora parrillas, pulperías y gastronomía de campo) y Areco sin "asado a la estaca" (ahora gastronomía criolla). Sigue pendiente lo de Carlos Keen ("cerca de veinte restaurantes").
+
+Candidatas: Brandsen (85 km, 66 min, falta fuente oficial), Azcuénaga, Villa Ruiz, Roque Pérez, Punta Indio, Giles (cuando haya fuente 2026).

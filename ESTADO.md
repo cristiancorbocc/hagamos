@@ -113,6 +113,7 @@ Horas de Buenos Aires (UTC−3).
   producción, 3 re-verificados); lo próximo: 12 recomendados Michelin, 8 Icónicos y los barrios sin nada. La tarea
   local de Maps se borró (dueño, 09/12).
 - Inglés para turistas (check 08/12): faltan en inglés ~237 lugares, 7 guías, escapadas, barrios y una agenda
+- Escapadas (10/12/2026): 33 fichas; hoy sumé Ranchos y Magdalena y re-verifiqué Uribelarrea y Areco. Candidatas: Brandsen, Azcuénaga, Villa Ruiz, Roque Pérez, Punta Indio. Pendiente: sumar `turismomagdalena` a `.cspell/palabras.txt`.
   "What's on". JS en 150 de 150 kB: lo próximo que sume al paquete principal necesita liberar peso antes.
 - Feriados de redes: 25/12 y 1/1 ya tienen 2 reservas al aire libre; sumar más (y con `abreFeriado`) antes del 20/12.
 - Analytics: 9 dimensiones de evento dadas de alta por el dueño el 07/12 (`content_type`, `when`, `momento`, `where`,
