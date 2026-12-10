@@ -35,7 +35,8 @@ Horas de Buenos Aires (UTC−3).
 
 ## Cambios recientes (lo último arriba)
 
-- **10/12 — Modelo justo para cada tarea** (dueño): regla en `CLAUDE.md`. Haiku para buscar/leer/resumir, Sonnet para
+- **10/12 — Ahorro de tokens y modelo justo para cada tarea** (dueño): regla en `CLAUDE.md`, vale con cualquier
+  modelo o esfuerzo elegido en el chat. Haiku para buscar/leer/resumir, Sonnet para
   hacer (todos los agentes, ya estaban así), Opus solo para decidir y revisar (orquestador y conversación principal).
 
 - **10/12 — Auditoría: seguridad, puntualidad, personas por pieza, compuerta, portada y menú** (informe privado, §9.1

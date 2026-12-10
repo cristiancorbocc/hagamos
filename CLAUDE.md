@@ -150,9 +150,17 @@ Node local en Windows: `C:\Users\ACER\.local\node`.
   terceros, entradas de URL o HTML crudo → skill `appsec-hardening-guardian`. Antes de pushear código o workflows →
   `pre-deploy-security-gate`.
 
-## Modelo justo para cada tarea (dueño, 10/12/2026)
+## Ahorro de tokens y modelo justo para cada tarea (dueño, 10/12/2026)
 
-No usar el modelo más potente por costumbre: cada parte del trabajo va al más barato que la hace bien, sin preguntar.
+Vale **siempre**, sea cual sea el modelo o el esfuerzo elegido en el chat: la misma calidad con la menor cantidad de
+tokens posible (cuidar el cupo de 5 h que comparten las rutinas de la nube).
+- Leer solo lo necesario: buscar con Grep y leer el tramo justo (offset/limit), no archivos enteros ni dos veces.
+- Salidas de comandos cortas (filtrar, `head`, `--reporter=dot`); nunca volcar JSON, logs o diffs grandes.
+- Cargar skills y docs de `docs/` solo si la tarea los necesita; juntar llamadas independientes en un solo paso.
+- Respuestas al dueño cortas y claras (el paso a paso detallado sigue siendo obligatorio cuando se le pide algo).
+- Si un pedido necesita más esfuerzo que el elegido (auditoría grande, error difícil), avisar antes de arrancar.
+
+Cada parte del trabajo va al modelo más barato que la hace bien, sin preguntar.
 - **Haiku** (`model: "haiku"` en Agent): buscar y leer muchos archivos, contar, listar, resumir logs o reportes,
   chequeos mecánicos, traducir o reformatear datos. `Explore` para barridos de búsqueda.
 - **Sonnet**: código de rutina, arreglos con tests, curaduría, copys de redes, tareas de varios pasos ya definidas.

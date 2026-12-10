@@ -6,6 +6,9 @@
 - Regla en `CLAUDE.md` ("Modelo justo para cada tarea"): Haiku para buscar, leer y resumir; Sonnet para ejecutar
   (los 12 agentes de `.claude/agents/` ya tenían `model: sonnet`); Opus solo para decidir y revisar (orquestador y
   conversación principal, que delega lo mecánico en subagentes más baratos).
+- Mismo día, el dueño: el ahorro de tokens vale **siempre**, con cualquier modelo o esfuerzo elegido en el chat
+  (leer solo lo necesario, salidas cortas, skills solo si hacen falta, avisar si un pedido pide más esfuerzo).
+  Esfuerzo recomendado por defecto: Opus medio; alto solo para auditorías o errores difíciles.
 - Límite real: el modelo de la conversación principal lo elige el dueño en la app; Claude no lo cambia solo a mitad de
   un pedido. Lo que sí hace solo es mandar cada parte del trabajo al modelo que conviene.
 
