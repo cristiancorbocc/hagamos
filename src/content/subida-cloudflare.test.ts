@@ -4,7 +4,7 @@ import { describe, expect, it } from 'vitest';
 // @ts-expect-error módulo JS de scripts sin tipos
 import { ROBOTS } from '../../scripts/lib/alarma.mjs';
 // @ts-expect-error módulo JS de scripts sin tipos
-import { workflowProblems } from '../../scripts/security/gate.mjs';
+import { pasosDeWorkflow, workflowProblems } from '../../scripts/security/gate.mjs';
 // @ts-expect-error módulo JS de scripts sin tipos
 import { RAMA_PRUEBA, baseDe, commitEnElAire, construyeCloudflare, decidir, pendientes, pideDeploy } from '../../scripts/subida/cloudflare.mjs';
 
@@ -108,11 +108,17 @@ describe('workflows', () => {
   it('los robots que suben algo que se ve en el sitio piden la subida (su push no dispara el flujo solo)', () => {
     expect(leer('.github/workflows/agenda-diaria.yml')).toContain('node scripts/subida/cloudflare.mjs avisar "agenda diaria"');
     expect(leer('.github/workflows/analytics-diario.yml')).toContain('node scripts/subida/cloudflare.mjs avisar "analytics diario"');
-    // Los flujos que guardan con scripts/social/guardar.mjs le dan el token: sin él, guardar.mjs no pide la subida y
-    // no avisa (pasó con redes-prueba-video.yml, 10/12/2026).
-    const conGuardar = readdirSync('.github/workflows').filter((f) => leer(`.github/workflows/${f}`).includes('node scripts/social/guardar.mjs'));
+    // Los pasos que guardan con scripts/social/guardar.mjs tienen el token: sin él, guardar.mjs no pide la subida y no
+    // avisa (pasó con redes-prueba-video.yml, 10/12/2026). Desde el mismo día va en el env de cada paso que guarda y no
+    // en el del job (auditoría SEG-02): los pasos que instalan paquetes no lo ven.
+    const sinComentarios = (t: string) => t.replace(/^\s*#.*$/gm, '');
+    const conGuardar = readdirSync('.github/workflows').filter((f) => sinComentarios(leer(`.github/workflows/${f}`)).includes('node scripts/social/guardar.mjs'));
     expect(conGuardar).toEqual(expect.arrayContaining(['redes.yml', 'redes-prueba-video.yml']));
-    for (const f of conGuardar) expect(leer(`.github/workflows/${f}`), f).toMatch(/env:\n {6}SUBIDA_TOKEN: \$\{\{ github\.token \}\}/);
+    for (const f of conGuardar) {
+      const pasos = pasosDeWorkflow(leer(`.github/workflows/${f}`)).map(sinComentarios).filter((p: string) => p.includes('node scripts/social/guardar.mjs'));
+      expect(pasos.length, f).toBeGreaterThan(0);
+      for (const paso of pasos) expect(paso, `${f}: ${paso.trim().split('\n')[0]}`).toMatch(/\n {10}SUBIDA_TOKEN: \$\{\{ github\.token \}\}/);
+    }
     expect(leer('scripts/social/guardar.mjs')).toContain('avisarSubida(');
   });
 

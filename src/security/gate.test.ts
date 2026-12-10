@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest';
 // @ts-expect-error módulo JS de scripts sin tipos
-import { FORBIDDEN_FILES, envExampleProblems, findSecrets, headerProblems, historySecrets, securityTxtProblems, workflowProblems } from '../../scripts/security/gate.mjs';
+import { FORBIDDEN_FILES, envExampleProblems, findSecrets, headerProblems, historySecrets, pasosDeWorkflow, securityTxtProblems, workflowProblems } from '../../scripts/security/gate.mjs';
 import { headersFile, securityTxt } from '../seo/meta';
 
 describe('control de seguridad (pre-deploy-security-gate)', () => {
@@ -34,6 +34,53 @@ describe('control de seguridad (pre-deploy-security-gate)', () => {
     expect(envExampleProblems('# comentario\nPEXELS_API_KEY=\n\nFLICKR_API_KEY=\r\n')).toEqual([]);
     expect(envExampleProblems('PEXELS_API_KEY=abc123')).toHaveLength(1);
     expect(envExampleProblems('export X=1')).toHaveLength(1);
+  });
+
+  it('reconoce los formatos de claves que usa el proyecto y los archivos del OAuth de Google (SEG-04)', () => {
+    expect(findSecrets('IG_TOKEN=IGAA' + 'Zb3'.repeat(20))[0].name).toBe('Token de Instagram');
+    expect(findSecrets('YT_CLIENT_SECRET=GOCSPX-' + 'a1B2'.repeat(7))[0].name).toBe('Secreto de cliente de Google');
+    expect(findSecrets('PIXABAY_API_KEY=12345678-' + 'ab12'.repeat(8))[0].name).toBe('Clave de Pixabay');
+    // Armado en partes, como los demás ejemplos: si no, el propio control lo frena en este archivo.
+    expect(findSecrets('GMAIL_APP_PASSWORD=' + ['abcd', 'efgh', 'ijkl', 'mnop'].join(' '))[0].name).toBe('Contraseña de aplicación de Gmail');
+    // No son claves: un hash de PyPI, el nombre de la variable en un workflow, el comando que la usa.
+    expect(findSecrets('    --hash=sha256:' + 'ab'.repeat(32))).toEqual([]);
+    expect(findSecrets('GMAIL_APP_PASSWORD: ${{ secrets.GMAIL_APP_PASSWORD }}')).toEqual([]);
+    expect(findSecrets('--user "chehagamos@gmail.com:$GMAIL_APP_PASSWORD"')).toEqual([]);
+    for (const f of ['client_secret_123-abc.apps.googleusercontent.com.json', 'scripts/token.json']) expect(FORBIDDEN_FILES.test(f), f).toBe(true);
+    expect(FORBIDDEN_FILES.test('src/token-de-ejemplo.ts')).toBe(false);
+  });
+
+  it('lee los pasos de cada job del workflow', () => {
+    const t = 'jobs:\n  a:\n    steps:\n      - uses: x\n        with:\n          k: v\n      # comentario\n      - name: Dos\n        run: |\n          echo hola\n  b:\n    steps:\n      - run: echo chau\n';
+    const pasos = pasosDeWorkflow(t);
+    expect(pasos).toHaveLength(3);
+    expect(pasos[1]).toContain('echo hola');
+    expect(pasos[2]).toContain('echo chau');
+  });
+
+  it('frena el token en disco o junto a paquetes de terceros, y pip sin versión fija (SEG-02)', () => {
+    const base = 'permissions:\n  contents: write\njobs:\n  x:\n    runs-on: ubuntu-latest\n    steps:\n';
+    const checkout = '      - uses: actions/checkout@v5\n        with:\n          persist-credentials: false\n';
+    expect(workflowProblems(base + checkout)).toEqual([]);
+    expect(workflowProblems(base + '      - uses: actions/checkout@v5\n')[0]).toMatch(/persist-credentials: false/);
+    // El token de Actions solo en el paso que guarda; si ese paso también instala paquetes, frena.
+    const guarda = '      - name: Guardar\n        env:\n          GIT_PUSH_TOKEN: ${{ github.token }}\n        run: node scripts/lib/git-token.mjs push\n';
+    expect(workflowProblems(base + checkout + guarda)).toEqual([]);
+    const mezcla = '      - name: Todo junto\n        env:\n          GIT_PUSH_TOKEN: ${{ github.token }}\n        run: |\n          npm ci\n          node scripts/social/guardar.mjs -m x a\n';
+    expect(workflowProblems(base + checkout + mezcla)[0]).toMatch(/"Todo junto" tiene el token/);
+    // Un comentario que nombra npm ci no cuenta.
+    expect(workflowProblems(base + checkout + guarda.replace('        run:', '        # antes corría npm ci acá\n        run:'))).toEqual([]);
+    // El token en el env del job lo ven todos los pasos.
+    expect(workflowProblems(base.replace('    steps:\n', '    env:\n      SUBIDA_TOKEN: ${{ github.token }}\n    steps:\n') + checkout)[0]).toMatch(/env del job/);
+    // pip: versión fija o requirements con == (mejor con hashes).
+    const pip = (cmd: string) => `${base}${checkout}      - run: ${cmd}\n`;
+    expect(workflowProblems(pip('pip install -q torch==2.6.0 --index-url https://download.pytorch.org/whl/cpu'))).toEqual([]);
+    expect(workflowProblems(pip('pip install -q edge-tts || echo "sin edge-tts"'))[0]).toMatch(/pip install sin versión fija: edge-tts$/);
+    const archivos: Record<string, string> = { 'a.txt': '# voz\nedge-tts==7.4.2 \\\n    --hash=sha256:' + 'a'.repeat(64) + '\n', 'b.txt': 'numpy>=2\n' };
+    const leer = (r: string) => archivos[r] ?? null;
+    expect(workflowProblems(pip('pip install --require-hashes -r a.txt'), { leer })).toEqual([]);
+    expect(workflowProblems(pip('pip install -r b.txt'), { leer })[0]).toMatch(/b\.txt: numpy>=2/);
+    expect(workflowProblems(pip('pip install -r c.txt'), { leer })[0]).toMatch(/c\.txt \(no se pudo leer\)/);
   });
 
   it('las cabeceras que publicamos pasan el control, con HSTS y aislamiento de ventana', () => {

@@ -5,12 +5,17 @@
 #   IG_TOKEN, IG_USER_ID, TIKTOK_CLIENT_KEY, TIKTOK_CLIENT_SECRET, TIKTOK_REFRESH_TOKEN,
 #   FB_PAGE_ID, FB_TOKEN (página de Facebook), YT_CLIENT_ID, YT_CLIENT_SECRET, YT_REFRESH_TOKEN (YouTube Shorts; variable opcional YT_PRIVACY),
 #   THREADS_ACCESS_TOKEN (Threads, texto con link; publica en la cuenta del token; variable opcional THREADS_MODE: text | video),
-#   X_API_KEY, X_API_SECRET, X_ACCESS_TOKEN, X_ACCESS_SECRET (X, texto primero; pago por uso: variables opcionales X_LINK y X_TOPE_USD),
 #   PINTEREST_APP_ID, PINTEREST_APP_SECRET, PINTEREST_REFRESH_TOKEN (Pinterest, pines de lugares y guías; variables
 #   opcionales PINTEREST_SANDBOX=true mientras la App tenga acceso de prueba y PINTEREST_POR_DIA),
 #   TIKTOK_EMPRESA_APP_ID, TIKTOK_EMPRESA_SECRET, TIKTOK_EMPRESA_REFRESH_TOKEN (TikTok directo por la API para empresas;
 #   docs/TIKTOK_AUDITORIA.md), GH_SECRETS_TOKEN (opcional: para guardar solo los tokens renovados).
 #   Variables opcionales: TIKTOK_MODE (bandeja | directo), TIKTOK_ETIQUETA_IA (auto | si | no).
+# X se descartó el 07/12/2026 (cobra por publicación): sus claves salieron de este flujo el 10/12 (auditoría SEG-02) y
+# publish.mjs la saltea sola. Los secretos X_* que queden en GitHub ya no los lee ningún flujo.
+# Credenciales (auditoría SEG-02, 10/12/2026): el checkout no deja el token de Actions en .git/config y ningún paso que
+# instala o corre paquetes de terceros (npm ci, pip, sharp, Remotion) lo tiene en su env. Lo reciben solo los pasos
+# "Guardar …" y los que publican: GIT_PUSH_TOKEN para git (scripts/lib/git-token.mjs) y SUBIDA_TOKEN para pedir la
+# subida del sitio a Cloudflare (lo que sube el token de Actions no dispara otros flujos solo).
 # Orden de cada turno y por qué: docs/AUDITORIA_REDES_PUBLICACION.md (publicar nunca queda bloqueado por un paso previo).
 # Sin secretos no publica nada. FRENO DE MANO: crear content/social/PAUSA o la variable SOCIAL_PAUSED=true.
 name: Redes
@@ -43,10 +48,6 @@ jobs:
     # Remotion tarda 1 o 2 minutos por video; video.mjs corta a los 14 minutos y deja el resto para la próxima corrida.
     # 45 minutos: video del turno + publicar + adelantar los videos de los próximos turnos (16 como máximo).
     timeout-minutes: 45
-    # guardar.mjs pide la subida del sitio a Cloudflare después de guardar placas, portadas o videos (subida-cloudflare.yml):
-    # lo que se sube con el token de Actions no dispara otros flujos solo (10/12/2026).
-    env:
-      SUBIDA_TOKEN: ${{ github.token }}
     steps:
       # El main de AHORA, no el del momento del disparo. Las corridas se encolan (concurrency) y, sin esto, la segunda
       # arranca con el commit viejo, sin el registro de lo que publicó la primera, y vuelve a publicar todo (09/12/2026:
@@ -55,6 +56,7 @@ jobs:
       - uses: actions/checkout@v5
         with:
           ref: main
+          persist-credentials: false
       - uses: actions/setup-node@v5
         with:
           node-version-file: .nvmrc
@@ -66,37 +68,63 @@ jobs:
       # de hoy que no llega a la regla de 4 h se cambia por una del banco de reserva (content/social/reserva/) antes de
       # armar placas y video; la original queda en content/social/reemplazadas/.
       - name: Reemplazar piezas que no llegan
+        id: reemplazo
         if: github.event_name != 'push'
         run: |
           stems=$(node scripts/social/reemplazo.mjs hoy)
           if [ -z "$stems" ]; then echo "Nada para reemplazar."; exit 0; fi
           npm ci --no-audit --no-fund
           for s in $stems; do node scripts/social/render.mjs "$s"; done
+          echo "stems=$(echo $stems | tr '\n' ' ')" >> "$GITHUB_OUTPUT"
+      - name: Guardar los reemplazos
+        if: steps.reemplazo.outputs.stems != ''
+        env:
+          GIT_PUSH_TOKEN: ${{ github.token }}
+          SUBIDA_TOKEN: ${{ github.token }}
+          STEMS: ${{ steps.reemplazo.outputs.stems }}
+        run: |
           git config user.name "hagamos-redes-bot"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          node scripts/social/guardar.mjs -m "Redes: reemplazo en el mismo horario ($(echo $stems | tr '\n' ' ')) [skip ci]" content/social public/redes/p
+          node scripts/social/guardar.mjs -m "Redes: reemplazo en el mismo horario ($STEMS) [skip ci]" content/social public/redes/p
       # Placas que faltan (08/12/2026: el turno de las 15:30 no salió en ninguna red porque 5 piezas del día llegaron a
       # la cola sin sus placas y el video no se pudo armar). Toda pieza de hoy o mañana sin 01.jpg se dibuja acá.
       - name: Dibujar placas que faltan
+        id: placas
         if: ${{ !cancelled() && github.event_name != 'push' }}
         run: |
           stems=$(node scripts/social/cobertura.mjs --sin-placas)
           if [ -z "$stems" ]; then echo "Placas al día."; exit 0; fi
           npm ci --no-audit --no-fund
           for s in $stems; do node scripts/social/render.mjs "$s" || echo "::error::$s: no se pudieron dibujar las placas"; done
+          echo "stems=$(echo $stems | tr '\n' ' ')" >> "$GITHUB_OUTPUT"
+      - name: Guardar las placas
+        if: ${{ !cancelled() && steps.placas.outputs.stems != '' }}
+        env:
+          GIT_PUSH_TOKEN: ${{ github.token }}
+          SUBIDA_TOKEN: ${{ github.token }}
+          STEMS: ${{ steps.placas.outputs.stems }}
+        run: |
           if [ -z "$(git status --porcelain -- public/redes/p)" ]; then exit 0; fi
           git config user.name "hagamos-redes-bot"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          node scripts/social/guardar.mjs -m "Redes: placas que faltaban ($(echo $stems | tr '\n' ' '))" public/redes/p || echo "::warning::Las placas quedan para el guardado del final del turno."
+          node scripts/social/guardar.mjs -m "Redes: placas que faltaban ($STEMS)" public/redes/p || echo "::warning::Las placas quedan para el guardado del final del turno."
       # Armonía de feed (dueño, 07/12/2026): guardia + portada oficial de las piezas del día que no la tienen, antes del
       # video (que la antepone como primer cuadro) y de publicar (cover de Instagram, TikTok y YouTube). Solo instala
       # dependencias si falta algo; si una pieza no se puede re-estilizar, sale con portada tipográfica y aviso.
       - name: Portadas del día y armonía del feed
+        id: portadas
         if: ${{ !cancelled() && github.event_name != 'push' }}
         run: |
           if [ "$(node scripts/social/feed-armonia.mjs --pendientes hoy)" != "si" ]; then echo "Portadas al día."; exit 0; fi
           npm ci --no-audit --no-fund
           node scripts/social/portada.mjs hoy
+          echo "listas=si" >> "$GITHUB_OUTPUT"
+      - name: Guardar las portadas
+        if: ${{ !cancelled() && steps.portadas.outputs.listas == 'si' }}
+        env:
+          GIT_PUSH_TOKEN: ${{ github.token }}
+          SUBIDA_TOKEN: ${{ github.token }}
+        run: |
           if [ -z "$(git status --porcelain -- public/redes/p content/social)" ]; then exit 0; fi
           git config user.name "hagamos-redes-bot"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
@@ -124,12 +152,20 @@ jobs:
         run: |
           npm ci --no-audit --no-fund
           npm ci --prefix remotion --no-audit --no-fund
-      - name: Armar y publicar el video en el sitio
+      - name: Armar el video del turno
+        id: armar
         if: ${{ !cancelled() && github.event_name != 'push' && steps.video.outputs.falta == 'si' }}
         run: |
           sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg > /dev/null
-          pip install -q edge-tts || echo "::warning::sin edge-tts: los videos con voz salen con música sola"
+          pip install -q --require-hashes -r scripts/social/requirements-tts.txt || echo "::warning::sin edge-tts: los videos con voz salen con música sola"
           node scripts/social/video.mjs hoy --turno
+          echo "listo=si" >> "$GITHUB_OUTPUT"
+      - name: Publicar el video en el sitio
+        if: ${{ !cancelled() && steps.armar.outputs.listo == 'si' }}
+        env:
+          GIT_PUSH_TOKEN: ${{ github.token }}
+          SUBIDA_TOKEN: ${{ github.token }}
+        run: |
           if [ -z "$(git status --porcelain -- public/redes/v)" ]; then exit 0; fi
           git config user.name "hagamos-redes-bot"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
@@ -157,20 +193,18 @@ jobs:
           YT_PRIVACY: ${{ vars.YT_PRIVACY }}
           THREADS_ACCESS_TOKEN: ${{ secrets.THREADS_ACCESS_TOKEN }}
           THREADS_MODE: ${{ vars.THREADS_MODE }}
-          X_API_KEY: ${{ secrets.X_API_KEY }}
-          X_API_SECRET: ${{ secrets.X_API_SECRET }}
-          X_ACCESS_TOKEN: ${{ secrets.X_ACCESS_TOKEN }}
-          X_ACCESS_SECRET: ${{ secrets.X_ACCESS_SECRET }}
-          X_LINK: ${{ vars.X_LINK }}
-          X_TOPE_USD: ${{ vars.X_TOPE_USD }}
           IG_PRUEBA: ${{ vars.IG_PRUEBA }}
           SOCIAL_PAUSED: ${{ vars.SOCIAL_PAUSED }}
+          # publish.mjs sube a main el registro de cada red apenas responde (registro.mjs): solo importa archivos propios.
+          GIT_PUSH_TOKEN: ${{ github.token }}
         run: node scripts/social/publish.mjs run
       # Registro por red (auditoría RED-01): publish.mjs ya subió a main cada red apenas respondió; acá sube lo que quedó
       # solo en el archivo (omitidos, miniatura y lista de YouTube, o una red cuyo guardado falló), antes de cualquier
       # otro paso que traiga main. Corre aunque publicar haya fallado o la corrida se haya cortado.
       - name: Guardar el registro de lo publicado
         if: always() && github.event_name != 'push'
+        env:
+          GIT_PUSH_TOKEN: ${{ github.token }}
         run: node scripts/social/registro.mjs subir
       - name: Pinterest (un pin si toca)
         if: ${{ !cancelled() && github.event_name != 'push' }}
@@ -196,6 +230,7 @@ jobs:
       # mañana. Así cada turno encuentra su video listo y sale en hora. Una pieza que falle acá avisa con ::error:: y se
       # reintenta en la corrida siguiente, horas antes de su turno.
       - name: Adelantar videos de los próximos turnos
+        id: adelantar
         if: ${{ !cancelled() && github.event_name != 'push' }}
         continue-on-error: true
         timeout-minutes: 16
@@ -214,10 +249,17 @@ jobs:
             if [ ! -d node_modules ]; then npm ci --no-audit --no-fund; fi
             if [ "$(node scripts/social/video.mjs hoy --remotion)$(node scripts/social/video.mjs manana --remotion)" != "nono" ] && [ ! -d remotion/node_modules ]; then npm ci --prefix remotion --no-audit --no-fund; fi
             command -v ffmpeg > /dev/null || (sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg > /dev/null)
-            pip install -q edge-tts || echo "::warning::sin edge-tts: los videos con voz salen con música sola"
+            pip install -q --require-hashes -r scripts/social/requirements-tts.txt || echo "::warning::sin edge-tts: los videos con voz salen con música sola"
             if [ "$hoy" = "si" ]; then node scripts/social/video.mjs hoy; fi
             if [ "$man" = "si" ]; then node scripts/social/video.mjs manana; fi
           fi
+      # Solo si adelantar terminó bien (outcome, antes de continue-on-error): un render cortado a mitad no se sube.
+      - name: Guardar los videos adelantados
+        if: ${{ !cancelled() && github.event_name != 'push' && steps.adelantar.outcome == 'success' }}
+        env:
+          GIT_PUSH_TOKEN: ${{ github.token }}
+          SUBIDA_TOKEN: ${{ github.token }}
+        run: |
           if [ -z "$(git status --porcelain -- public/redes content/social/mapas)" ]; then echo "Videos, placas y mapas al día."; exit 0; fi
           git config user.name "hagamos-redes-bot"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
@@ -262,6 +304,9 @@ jobs:
       # corrida 48336646105 chocó acá; abortaba el rebase y los 3 reintentos volvían a chocar igual.
       - name: Guardar lo publicado y los datos
         if: always()
+        env:
+          GIT_PUSH_TOKEN: ${{ github.token }}
+          SUBIDA_TOKEN: ${{ github.token }}
         run: |
           # Si un paso anterior quedó a mitad de un rebase (choque), se vuelve atrás antes de guardar.
           git rebase --abort 2>/dev/null || true

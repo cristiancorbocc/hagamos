@@ -21,7 +21,10 @@ jobs:
     runs-on: ubuntu-latest
     timeout-minutes: 5
     steps:
+      # Sin el token en .git/config (auditoría SEG-02): lo recibe solo el paso que guarda.
       - uses: actions/checkout@v5
+        with:
+          persist-credentials: false
       - uses: actions/setup-node@v5
         with:
           node-version-file: .nvmrc
@@ -34,6 +37,7 @@ jobs:
         # content/analytics entra en el build (src/seo/quickWins.ts): después de subirlo se pide la subida del sitio a
         # Cloudflare, porque lo que sube el token de Actions no dispara el flujo solo (subida-cloudflare.yml).
         env:
+          GIT_PUSH_TOKEN: ${{ github.token }}
           SUBIDA_TOKEN: ${{ github.token }}
         run: |
           if [ -z "$(git status --porcelain -- content/analytics)" ]; then
@@ -44,6 +48,6 @@ jobs:
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           git add content/analytics
           git commit -m "Analytics: reporte $(date -u +%F)"
-          git pull --rebase origin main
-          git push
+          node scripts/lib/git-token.mjs pull --rebase origin main
+          node scripts/lib/git-token.mjs push
           node scripts/subida/cloudflare.mjs avisar "analytics diario"

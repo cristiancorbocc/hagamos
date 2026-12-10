@@ -26,6 +26,7 @@ import { join, resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { unirRegistro } from './registro.mjs';
 import { avisarSubida, pideDeploy } from '../subida/cloudflare.mjs';
+import { entornoGit } from '../lib/git-token.mjs';
 
 const ESTE = fileURLToPath(import.meta.url);
 export const RUTA_PUBLICADO = /^content\/social\/publicado\/[^/]+\.json$/;
@@ -168,8 +169,9 @@ export function comoDriver([archivoO, archivoA, archivoB, ruta = '']) {
 
 // ---------------------------------------------------------------------------------------------------------- git
 
+// El token del paso (GIT_PUSH_TOKEN) llega a git solo por entorno: los checkouts no dejan credenciales en disco (SEG-02).
 function git(cwd, args, env = {}) {
-  const r = spawnSync('git', args, { cwd, encoding: 'utf8', maxBuffer: 256 * 1024 * 1024, env: { ...process.env, GIT_TERMINAL_PROMPT: '0', GIT_EDITOR: 'true', ...env } });
+  const r = spawnSync('git', args, { cwd, encoding: 'utf8', maxBuffer: 256 * 1024 * 1024, env: { ...process.env, ...entornoGit(), GIT_TERMINAL_PROMPT: '0', GIT_EDITOR: 'true', ...env } });
   return { ok: r.status === 0, out: (r.stdout ?? '').trim(), err: `${r.stderr ?? ''}${r.error ? String(r.error) : ''}`.trim() };
 }
 

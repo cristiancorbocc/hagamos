@@ -28,6 +28,11 @@ export const SECRET_PATTERNS = [
   ['Clave de Firecrawl', /\bfc-[a-f0-9]{32}\b/],
   ['Token de acceso de X', /\b\d{6,20}-[A-Za-z0-9]{35,50}\b/],
   ['Token de Pinterest', /\bpin[ar][._][A-Za-z0-9._-]{30,}/],
+  // Formatos que el proyecto usa y el control no veía (auditoría SEG-04, 10/12/2026).
+  ['Token de Instagram', /\bIGAA[A-Za-z0-9_-]{40,}/],
+  ['Secreto de cliente de Google', /\bGOCSPX-[A-Za-z0-9_-]{20,}/],
+  ['Clave de Pixabay', /\b\d{6,10}-[0-9a-f]{32}\b/],
+  ['Contraseña de aplicación de Gmail', /GMAIL_APP_PASSWORD\s*[=:]\s*["']?[a-z]{4} ?[a-z]{4} ?[a-z]{4} ?[a-z]{4}\b/],
 ];
 
 /**
@@ -40,9 +45,11 @@ export const envExampleProblems = (text) =>
     .map((l, i) => ({ l: l.trim(), i: i + 1 }))
     .filter(({ l }) => l && !l.startsWith('#') && !/^[A-Z][A-Z0-9_]*=$/.test(l))
     .map(({ l, i }) => `línea ${i}: "${l.split('=')[0]}" tiene que quedar vacía (KEY=)`);
-/** Archivos que pueden traer secretos y nunca se suben. */
-/** Archivos que pueden traer secretos y nunca se suben. */
-export const FORBIDDEN_FILES = /(^|\/)(\.env(\.[\w-]+)?|.*\.pem|.*\.p12|id_rsa|credentials\.json|.*service[-_]?account.*\.json|che-hagamos-.*\.json)$/i;
+/**
+ * Archivos que pueden traer secretos y nunca se suben. `client_secret*.json` y `token.json` son los del OAuth de
+ * YouTube y Google (SEG-04).
+ */
+export const FORBIDDEN_FILES = /(^|\/)(\.env(\.[\w-]+)?|.*\.pem|.*\.p12|id_rsa|credentials\.json|client_secret.*\.json|token\.json|.*service[-_]?account.*\.json|che-hagamos-.*\.json)$/i;
 
 export function findSecrets(text) {
   const out = [];
@@ -89,11 +96,102 @@ export function securityTxtProblems(text, now = new Date()) {
 }
 
 /**
+ * Pasos de un workflow (el texto de cada `- …` de cada `steps:`). Alcanza con el YAML de este repo: sangría pareja,
+ * un paso por guion.
+ */
+export function pasosDeWorkflow(text) {
+  const pasos = [];
+  let sangria = null;
+  let actual = null;
+  const cerrar = () => {
+    if (actual) pasos.push(actual.join('\n'));
+    actual = null;
+  };
+  for (const linea of text.split(/\r?\n/)) {
+    const steps = /^(\s*)steps:\s*$/.exec(linea);
+    if (steps) {
+      cerrar();
+      sangria = steps[1].length + 2;
+      continue;
+    }
+    if (sangria === null) continue;
+    const ind = linea.search(/\S/);
+    if (ind === -1 || linea.trimStart().startsWith('#')) {
+      actual?.push(linea);
+      continue;
+    }
+    if (ind === sangria && linea.slice(ind).startsWith('- ')) {
+      cerrar();
+      actual = [linea];
+    } else if (ind < sangria) {
+      cerrar();
+      sangria = null;
+    } else actual?.push(linea);
+  }
+  cerrar();
+  return pasos;
+}
+
+/** Bloques `env:` a nivel del workflow o de un job (sangría 0 o 4 en este repo), con sus líneas. */
+function envDeJobOWorkflow(text) {
+  const lineas = text.split(/\r?\n/);
+  const out = [];
+  lineas.forEach((l, i) => {
+    const m = /^( {0}| {4})env:\s*$/.exec(l);
+    if (!m) return;
+    const bloque = [];
+    for (let j = i + 1; j < lineas.length; j++) {
+      const ind = lineas[j].search(/\S/);
+      if (ind !== -1 && ind <= m[1].length) break;
+      bloque.push(lineas[j]);
+    }
+    out.push(bloque.join('\n'));
+  });
+  return out;
+}
+
+const TOKEN_DE_ACTIONS = /\$\{\{\s*(github\.token|secrets\.GITHUB_TOKEN)\s*\}\}/;
+// apt-get queda afuera: son paquetes firmados de Ubuntu, no de npm ni PyPI.
+const INSTALA_DE_TERCEROS = /\b(npm (ci|install|i)\b|npx |pip3? install)/;
+
+/**
+ * Paquetes de un `pip install` sin versión fija (`==`). Los `-r archivo` se revisan con `leer(archivo)`: cada
+ * requisito tiene que ir con `==` (mejor con --hash).
+ */
+export function pipSinVersion(text, leer = () => null) {
+  const out = [];
+  const conValor = new Set(['-r', '--requirement', '-c', '--constraint', '-i', '--index-url', '--extra-index-url', '-f', '--find-links', '-t', '--target', '--prefix', '--root']);
+  for (const linea of text.split(/\r?\n/)) {
+    const m = /\bpip3? install\b(.*)$/.exec(linea);
+    if (!m) continue;
+    const args = m[1].split(/\s*(?:\|\||&&|;|\||>|#)/)[0].trim().split(/\s+/).filter(Boolean);
+    for (let i = 0; i < args.length; i++) {
+      const a = args[i];
+      if (conValor.has(a)) {
+        if (a === '-r' || a === '--requirement') {
+          const archivo = args[i + 1];
+          const texto = leer(archivo);
+          if (texto === null) out.push(`${archivo} (no se pudo leer)`);
+          else
+            for (const req of texto.replace(/\\\r?\n/g, ' ').split(/\r?\n/).map((r) => r.split('#')[0].trim()).filter(Boolean))
+              if (!/^[A-Za-z0-9_.[\]-]+==[^\s;]+/.test(req)) out.push(`${archivo}: ${req.split(/\s/)[0]}`);
+        }
+        i++;
+      } else if (!a.startsWith('-') && !/==/.test(a)) out.push(a);
+    }
+  }
+  return out;
+}
+
+/**
  * Problemas de un workflow de GitHub Actions: sin `permissions:` arriba (hereda los permisos por defecto del repo),
  * `pull_request_target`/`workflow_run` (corren código ajeno con secretos) y datos del evento interpolados en el YAML
- * (inyección de comandos con un título de PR o de issue).
+ * (inyección de comandos con un título de PR o de issue). Desde el 10/12/2026 (auditoría SEG-02), además: checkouts
+ * sin `persist-credentials: false` (el token queda en .git/config para todos los pasos), el token de Actions en el
+ * env del job o en un paso que instala paquetes de terceros, y `pip install` sin versión fija. `leer(ruta)` da el texto
+ * de los `-r requirements` (null si no existe).
  */
-export function workflowProblems(text) {
+export function workflowProblems(text, { leer = () => null } = {}) {
   const p = [];
   if (!/^permissions:/m.test(text)) p.push('sin bloque permissions: arriba (poné contents: read y subí solo lo que haga falta)');
   if (/^\s*(pull_request_target|workflow_run):/m.test(text)) p.push('trigger pull_request_target/workflow_run');
@@ -101,6 +199,17 @@ export function workflowProblems(text) {
   if (/skills\/watch\b|watch\.mjs/.test(text)) p.push('usa la skill watch, que es solo para sesiones locales (decisión del 06/12/2026)');
   const n = text.split(/\r?\n/).filter((l) => /\$\{\{\s*github\.(event|head_ref)/.test(l)).length;
   if (n) p.push(`datos del evento interpolados (${n} línea/s): pasalos por env:`);
+  for (const paso of pasosDeWorkflow(text)) {
+    const nombre = /name:\s*(.+)/.exec(paso)?.[1]?.trim() ?? /uses:\s*(\S+)/.exec(paso)?.[1] ?? paso.trim().split('\n')[0];
+    if (/uses:\s*actions\/checkout@/.test(paso) && !/persist-credentials:\s*false/.test(paso))
+      p.push(`checkout sin persist-credentials: false (el token queda en .git/config para todos los pasos): ${nombre}`);
+    if (TOKEN_DE_ACTIONS.test(paso) && INSTALA_DE_TERCEROS.test(paso.replace(/^\s*#.*$/gm, '')))
+      p.push(`el paso "${nombre}" tiene el token de Actions y también instala o corre paquetes de terceros: separalos`);
+  }
+  if (envDeJobOWorkflow(text).some((b) => TOKEN_DE_ACTIONS.test(b) || /\$\{\{\s*secrets\./.test(b)))
+    p.push('token o secreto en el env del job o del workflow: pasalo solo al paso que lo usa');
+  const pip = pipSinVersion(text.replace(/^\s*#.*$/gm, ''), leer);
+  if (pip.length) p.push(`pip install sin versión fija: ${[...new Set(pip)].join(', ')}`);
   return p;
 }
 
@@ -136,8 +245,9 @@ if (process.argv[1]?.endsWith('gate.mjs')) {
   }
 
   // 1b) Workflows de GitHub Actions: permisos declarados y sin triggers riesgosos.
+  const leer = (ruta) => (ruta && existsSync(ruta) ? readFileSync(ruta, 'utf8') : null);
   for (const f of tracked.filter((t) => /^\.github\/workflows\/.+\.ya?ml$/.test(t)))
-    for (const p of workflowProblems(readFileSync(f, 'utf8'))) block.push(`${f}: ${p}`);
+    for (const p of workflowProblems(readFileSync(f, 'utf8'), { leer })) block.push(`${f}: ${p}`);
 
   // 1c) Historial completo de git (solo con --historial: tarda).
   if (args.includes('--historial')) {
@@ -159,15 +269,22 @@ if (process.argv[1]?.endsWith('gate.mjs')) {
   if (existsSync(sec)) for (const p of securityTxtProblems(readFileSync(sec, 'utf8'))) block.push(p);
   else warn.push('todavía no hay /.well-known/security.txt');
 
-  // 4) Dependencias con vulnerabilidades altas o críticas (necesita red).
+  // 4) Dependencias con vulnerabilidades altas o críticas (necesita red). Remotion tiene su propio lockfile y se
+  //    audita aparte (auditoría SEG-04, 10/12/2026: la alerta de ws entró por remotion/package-lock.json).
   if (!args.includes('--sin-red')) {
-    const r = spawnSync('npm audit --audit-level=high --json', { encoding: 'utf8', shell: true });
-    try {
-      const v = JSON.parse(r.stdout).metadata.vulnerabilities;
-      if (v.high + v.critical > 0) block.push(`npm audit: ${v.critical} críticas y ${v.high} altas (npm audit fix)`);
-      else if (v.moderate) warn.push(`npm audit: ${v.moderate} moderadas`);
-    } catch {
-      warn.push('npm audit no respondió (¿sin red?)');
+    for (const dir of ['.', 'remotion']) {
+      if (!existsSync(`${dir}/package-lock.json`)) continue;
+      const raiz = dir === '.';
+      const donde = raiz ? 'npm audit' : `npm audit (${dir}/)`;
+      const r = spawnSync(`npm audit --audit-level=high --json${raiz ? '' : ` --prefix ${dir}`}`, { encoding: 'utf8', shell: true });
+      try {
+        const v = JSON.parse(r.stdout).metadata.vulnerabilities;
+        const arreglo = raiz ? 'npm audit fix' : 'subí todos los paquetes de Remotion juntos a la última versión';
+        if (v.high + v.critical > 0) block.push(`${donde}: ${v.critical} críticas y ${v.high} altas (${arreglo})`);
+        else if (v.moderate) warn.push(`${donde}: ${v.moderate} moderadas`);
+      } catch {
+        warn.push(`${donde} no respondió (¿sin red?)`);
+      }
     }
   }
 

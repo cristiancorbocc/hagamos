@@ -17,6 +17,7 @@ import { execFileSync } from 'node:child_process';
 import { existsSync, mkdirSync, readFileSync, rmSync, writeFileSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
+import { entornoGit } from '../lib/git-token.mjs';
 
 export const PUB_DIR = 'content/social/publicado';
 export const rutaRegistro = (stem) => `${PUB_DIR}/${stem}.json`;
@@ -38,6 +39,7 @@ export function unirRegistro(enMain = {}, local = {}) {
 
 export const textoRegistro = (r) => `${JSON.stringify(r, null, 2)}\n`;
 
+// El token del paso (GIT_PUSH_TOKEN) llega a git solo por entorno: los checkouts no dejan credenciales en disco (SEG-02).
 function git(args, { cwd, env, input } = {}) {
   return execFileSync('git', args, {
     cwd,
@@ -46,6 +48,7 @@ function git(args, { cwd, env, input } = {}) {
     stdio: ['pipe', 'pipe', 'pipe'],
     env: {
       ...process.env,
+      ...entornoGit(),
       GIT_AUTHOR_NAME: BOT.nombre,
       GIT_AUTHOR_EMAIL: BOT.mail,
       GIT_COMMITTER_NAME: BOT.nombre,
