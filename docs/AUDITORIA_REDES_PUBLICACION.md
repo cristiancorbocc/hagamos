@@ -102,6 +102,8 @@ choque con otro push, sin red) y `src/social/youtube-turno.test.ts`.
    48336646105), el guardado final chocó y los 3 reintentos volvieron a chocar igual.
 5. Ninguna prueba corre en la cola `redes`: lo que no publica (la prueba de video, RED-16) va en su propio workflow,
    con su propia cola, así nunca atrasa un turno. 09/12: la prueba armaba con Remotion sin instalarlo y fallaba desde el 08/12.
+6. Lo que se arregla solo va en amarillo: el tope de subidas del canal de YouTube es un aviso mientras la pieza tenga
+   ventana (6 h). Sale en rojo solo cuando una pieza se queda sin YouTube, una vez (`sinYoutube`; dueño, 09/12: "Sí, en amarillo").
 
 ## Cómo auditar de nuevo
 

@@ -35,6 +35,8 @@ Horas de Buenos Aires (UTC−3).
 ## Cambios recientes (lo último arriba)
 
 - **09/12 — Check local más liviano** (`src/social/registro.test.ts`): las pruebas con git de verdad copian una semilla armada una vez y tardan la mitad (con la suite entera, la más lenta pasó de 27 a 14 s); la espera de 120 s queda explícita.
+- **09/12 — YouTube: el tope del canal en amarillo** (dueño): avisa sin poner la corrida en rojo; rojo solo si una pieza se
+  queda sin YouTube (venció su ventana), una vez. Las de la noche las marca la primera corrida del día siguiente.
 - **09/12 — Instagram: reel de prueba sin permiso** (`reels-prueba.mjs`): la primera prueba (20:30) volvió "Application does not
   have permission" y la pieza no salió en IG; ahora ese rechazo sale como reel normal y pausa las pruebas 7 días.
 - **09/12 — Fotos sin personas reconocibles** (CON-01; `DECISIONS.md`): bancos y 35 lugares. A la noche, afuera las 4

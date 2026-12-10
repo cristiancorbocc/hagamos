@@ -608,6 +608,18 @@ export function decidirYoutube(post, published, now, { hayVideo = true, atrasada
  * of videos they may upload" (motivo uploadLimitExceeded). */
 export const esCuotaYoutube = (msg = '') => /quota|uploadLimitExceeded|rateLimitExceeded|exceeded the number of videos/i.test(msg);
 export const esTopeDelCanal = (msg = '') => /uploadLimitExceeded|exceeded the number of videos/i.test(msg);
+/**
+ * ¿La pieza se quedó sin YouTube? Salió en otra red, iba a YouTube, no tiene registro de YouTube (ni subida ni omitida)
+ * y ya no le queda ventana: 6 h desde su horario y nunca de otro día (isDue). Es lo único del tope del canal que sale en
+ * rojo; el tope en sí es un aviso en amarillo mientras la pieza tenga tiempo (dueño, 09/12/2026: "Sí, en amarillo").
+ * Devuelve el motivo para anotar, o null.
+ */
+export function sinYoutube(post, published, now) {
+  if (!goesToYoutube(post) || published?.youtube) return null;
+  if (!Object.entries(published ?? {}).some(([red, v]) => red !== 'youtube' && salio(v))) return null;
+  const vencio = post.date < now.date || (post.date === now.date && minutosDesde(post, now) > 360);
+  return vencio ? `se quedó sin YouTube: venció su ventana (6 h desde las ${post.publishAt}, nunca de otro día) sin subir` : null;
+}
 /** La cuota de YouTube se renueva a la medianoche del Pacífico (05:00 de Buenos Aires), no a la de Buenos Aires. */
 export const ytQuotaDay = (d = new Date()) => new Intl.DateTimeFormat('en-CA', { timeZone: 'America/Los_Angeles' }).format(d);
 export function ytLeft(state, date) {
@@ -785,6 +797,8 @@ export async function main() {
   const state = readJson(statePath, {});
   const report = [];
   const failures = [];
+  // Avisos en amarillo: se ven en la corrida pero no la ponen en rojo (el tope de subidas del canal de YouTube).
+  const avisos = [];
   if (paused) {
     log('Redes en pausa: no se publica ni se responde.');
     return;
@@ -1001,6 +1015,13 @@ export async function main() {
     // YouTube (auditoría RED-02, 09/12/2026: 6 de 46 Shorts en hora): una red más del turno, en este mismo bucle, sin
     // esperar a que la pieza salga antes en otra red. Antes de subir mira el registro y el canal (huella o mismo título)
     // y, si ya está, no sube otro (RED-01). Lo atrasado se pone al día de a YT_POR_CORRIDA; lo que está en hora no espera.
+    // Si se le venció la ventana sin subir (por el tope del canal u otro motivo), queda anotada una vez y sale en rojo.
+    // No cuenta con YouTube apagado a propósito (sin credenciales o esperando la auditoría): eso ya va en el resumen.
+    const perdidaYt = ytReady() && !state.ytLocked ? sinYoutube(post, published, now) : null;
+    if (perdidaYt) {
+      anotar('youtube', { omitido: perdidaYt, at: new Date().toISOString() });
+      failures.push(`YouTube (${stem}): ${perdidaYt}`);
+    }
     const dYt = decidirYoutube(post, published, now, { hayVideo: existsSync(videoFile), atrasadasEnCorrida: ytAtrasadas, quedanHoy: ytLeft(state, ytQuotaDay()), esperandoAuditoria: Boolean(state.ytLocked) });
     if (dYt?.sube && ytCortado) report.push(`YouTube (${stem}): queda para la corrida siguiente (YouTube cortó las subidas en esta)`);
     else if (dYt && !DRY && !ytReady()) report.push(`YouTube (${stem}): faltan las credenciales (YT_CLIENT_ID, YT_CLIENT_SECRET, YT_REFRESH_TOKEN)`);
@@ -1038,7 +1059,10 @@ export async function main() {
             writeJson(pubPath, published);
           }
         } catch (e) {
-          failures.push(`YouTube (${stem}): ${e.message}${esTopeDelCanal(e.message) ? ' (tope de subidas del canal en 24 h: se reintenta en cada corrida mientras la pieza esté dentro de sus 6 h)' : ''}`);
+          // El tope del canal se libera solo y la pieza se reintenta en cada corrida dentro de sus 6 h: amarillo. Si se le
+          // vence la ventana sin subir, sinYoutube la marca en rojo (dueño, 09/12/2026).
+          const tope = esTopeDelCanal(e.message);
+          (tope ? avisos : failures).push(`YouTube (${stem}): ${e.message}${tope ? ' (tope de subidas del canal en 24 h: se reintenta en cada corrida mientras la pieza esté dentro de sus 6 h)' : ''}`);
           if (esCuotaYoutube(e.message)) ytCortado = true;
         }
       }
@@ -1117,6 +1141,23 @@ export async function main() {
       } catch (err) {
         report.push(`Historial visual sin actualizar: ${err.message}`);
       }
+    }
+  }
+
+  // Piezas de AYER que se quedaron sin YouTube: las de la noche vencen después de la última corrida del día, así que se
+  // anotan (una vez, en rojo) en la primera corrida de hoy. Las de hoy las marca el bucle de arriba.
+  const ayer = new Date(Date.parse(`${now.date}T12:00:00Z`) - 864e5).toISOString().slice(0, 10);
+  const piezasDeAyer = ytReady() && !state.ytLocked && existsSync('content/social/cola') ? queueStems(readdirSync('content/social/cola'), ayer) : [];
+  for (const stem of piezasDeAyer) {
+    const pubPath = `content/social/publicado/${stem}.json`;
+    try {
+      const published = readJson(pubPath, {});
+      const motivo = sinYoutube(JSON.parse(readFileSync(`content/social/cola/${stem}.json`, 'utf8')), published, now);
+      if (!motivo) continue;
+      failures.push(`YouTube (${stem}): ${motivo}`);
+      if (!DRY) writeJson(pubPath, { ...published, youtube: { omitido: motivo, at: new Date().toISOString() } });
+    } catch (e) {
+      report.push(`Aviso: no se pudo revisar si ${stem} quedó sin YouTube (${String(e.message).slice(0, 120)})`);
     }
   }
 
@@ -1232,10 +1273,13 @@ export async function main() {
 
   if (!DRY) writeJson(statePath, state);
   log(report.join('\n'));
+  if (avisos.length) log(`Avisos:\n- ${avisos.join('\n- ')}`);
   // El log de la corrida pide permisos de admin para leerlo: el resumen y las fallas salen también como anotaciones,
-  // que se ven en la página de la corrida y por la API sin permisos (09/12/2026).
+  // que se ven en la página de la corrida y por la API sin permisos (09/12/2026). Los avisos van en amarillo y no
+  // ponen la corrida en rojo.
   if (env.GITHUB_ACTIONS === 'true') {
     if (report.length) log(anotacionGithub('notice', 'Resumen del turno', report.join('\n')));
+    if (avisos.length) log(anotacionGithub('warning', 'Aviso del turno', avisos.join('\n')));
     if (failures.length) log(anotacionGithub('error', 'No se pudo publicar', failures.join('\n')));
   }
   if (failures.length) throw new Error(`No se pudo publicar:\n- ${failures.join('\n- ')}`);
