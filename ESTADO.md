@@ -35,17 +35,18 @@ Horas de Buenos Aires (UTC−3).
 
 ## Cambios recientes (lo último arriba)
 
-- **10/12 — Ahorro de tokens y modelo justo para cada tarea** (dueño): regla en `CLAUDE.md`, vale con cualquier
-  modelo o esfuerzo elegido en el chat. Haiku para buscar/leer/resumir, Sonnet para
-  hacer (todos los agentes, ya estaban así), Opus solo para decidir y revisar (orquestador y conversación principal).
+- **10/12 — Ahorro de tokens y modelo justo** (dueño): regla en `CLAUDE.md`, con cualquier modelo o esfuerzo. Haiku
+  busca, lee y resume; Sonnet hace (todos los agentes); Opus decide y revisa (orquestador y conversación principal).
 
-- **10/12 — Auditoría: seguridad, puntualidad, personas por pieza, compuerta, portada y menú** (informe privado, §9.1
-  #17, RED-01/02/30, ING-02, PRO-01/02/06):
+- **10/12 — Auditoría: seguridad, puntualidad, personas por pieza, compuerta, portada, menú e inglés** (informe
+  privado, §9.1 #17 y #19, RED-01/02/30, ING-02, PRO-01/02/04/06):
   - Portada: "¿Con quién salís?" lleva a Armá tu salida con ese público (`?con=amigos`): planes reales de hoy, no ideas
     genéricas. Menú, cabecera y pie mandan `nav` (el menú se decide con datos el 31/12). Los links con "?…" (Armá tu
     salida, Buscar, Lugares, Escapadas, agenda, test `?r=`, mapa) abren con lo que piden sin rehacer la página y con el
     chip a la vista (`useEstadoDeLaDireccion`, `qa-flujos`; PRO-06 cerrado). Ideas va aparte: JS inicial 145,8 de 150 kB.
     La página vista espera el título de su página (`conTituloDe` en `ConsentBar.tsx`).
+  - Inglés (PRO-04): menú Home · What’s on · Places · Walks · Guides; 404 en inglés en `/en/*`; `/de-visita` lleva a
+    `/en`; nuevas `/en/whats-on` (la semana, sin precios ni horarios) y `/en/guides`. En producción: celular, claro y oscuro.
   - Seguridad: checkouts con `persist-credentials: false` y el token de Actions solo en los pasos que suben a main
     (`GIT_PUSH_TOKEN`, `scripts/lib/git-token.mjs`); `edge-tts` con hashes; Remotion 4.0.549 (cierra la alerta de `ws`);
     sin claves de X; commits con el mail `noreply`. `gate.mjs` frena si algo vuelve atrás. Cada llave renovada de redes
@@ -79,8 +80,9 @@ Horas de Buenos Aires (UTC−3).
 - Meta (dueño, 09/12): 10.000 en diciembre; desde enero, visitas reales del mes anterior + 20 % (`goal.mjs`). Con ~31
   personas por día diciembre proyecta ~940: hace falta ~425 por día.
 - Gastronomía (10/12/2026): 153 lugares de comer y beber (+Puerto Cristal y Happening, Icónicos); siguen 12 recomendados Michelin (falta dirección), 6 Icónicos (falta segunda fuente) y los barrios sin nada.
-- Inglés para turistas: faltan ~237 lugares, 7 guías, escapadas, barrios y una agenda "What's on".
-- JS inicial en 145,8 de 150 kB (Ideas va aparte desde el 10/12).
+- Inglés para turistas: faltan ~237 lugares, 7 guías, `/en/day-trips` (Escapadas) y barrios. Las 10 guías en inglés
+  tienen 86 links a fichas en castellano de lugares que ya tienen ficha en inglés (`/en/places/<id>`).
+- JS inicial en 146,4 de 150 kB (Ideas va aparte desde el 10/12) y CSS en 11,0 de 11.
 - Escapadas (33): candidatas Brandsen, Azcuénaga, Villa Ruiz, Roque Pérez, Punta Indio.
 - Feriados de redes: 25/12 y 1/1 tienen 2 reservas al aire libre; sumar más (con `abreFeriado`) antes del 20/12.
   Feriados 2027: falta el decreto de días no laborables turísticos y confirmar los 4 trasladables (`confirmado: false`).
@@ -113,7 +115,7 @@ Horas de Buenos Aires (UTC−3).
 4. SEO: el 1/1 tiene 8 planes, justo el mínimo (el 24/12, 9): sumar más. Medir Google por fecha el 26/12, 02/01 y 07/01.
    Faltan los findes de enero.
 5. GA: `blog_cta` (arriba contra final) y el test (cuántos llegan al resultado) con la medición limpia; comparar las
-   sesiones desde Argentina contra la semana anterior.
+   sesiones desde Argentina contra la semana anterior, y las sesiones en inglés con interacción (PRO-04).
 6. Lunes 14/12: primera corrida de `evolve-formats.mjs` en solo informe y lectura de `content/social/reels-prueba.md`.
    LOOP-01 de fondo: pruebas acumulativas, vistas como percentil por red y los scores 3 y 2 de los fijos como "sin dato".
 7. Seguir sumando 10–15 lugares por día hasta la meta 10x (750).
