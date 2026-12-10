@@ -4,12 +4,14 @@
 # Cuando cambia cómo se arma un video (video.mjs, la mezcla, la voz o un formato de ejemplo), arma el video del último
 # día con placas (queda como public/redes/v/prueba.mp4) y los ejemplos de formatos con su hoja de cuadros. Desde el
 # 10/12/2026 también cuando cambian las versiones de Remotion o de la voz (edge-tts): una actualización se prueba sola.
+# Y cuando cambia el guion de un ejemplo (content/social/ejemplos/): su primera corrida, el 10/12, frenó en el de POV,
+# con la voz más larga que el video desde que el cierre a la web se suma a la voz.
 name: Prueba de video
 
 on:
   push:
     branches: [main]
-    paths: ['scripts/social/video.mjs', 'scripts/social/audio-mix.mjs', 'scripts/social/voz.mjs', 'public/redes/p/ejemplo-*/formato/**', 'remotion/package-lock.json', 'scripts/social/requirements-tts.txt']
+    paths: ['scripts/social/video.mjs', 'scripts/social/audio-mix.mjs', 'scripts/social/voz.mjs', 'public/redes/p/ejemplo-*/formato/**', 'content/social/ejemplos/**', 'remotion/package-lock.json', 'scripts/social/requirements-tts.txt']
   workflow_dispatch:
 
 permissions:
