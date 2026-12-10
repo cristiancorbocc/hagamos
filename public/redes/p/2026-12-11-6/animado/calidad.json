@@ -2,13 +2,7 @@
   "fotos": [],
   "maxUpscale": 1.15,
   "guion": "a0515c54ccb85293",
-  "at": "2026-12-10T09:12:46.006Z",
+  "at": "2026-12-10T11:05:32.946Z",
   "zonas": "2026-12-08-mapa-real",
-  "zonaSegura": [],
-  "sinMapa": [
-    "museo-historico-nacional",
-    "pulperia-argentina",
-    "el-desnivel",
-    "torquato-tasso"
-  ]
+  "zonaSegura": []
 }

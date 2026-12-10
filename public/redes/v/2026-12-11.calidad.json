@@ -4,7 +4,7 @@
   "zonas": "2026-12-08-mapa-real",
   "width": 1080,
   "height": 1920,
-  "bitrate": 3834488,
+  "bitrate": 3831602,
   "seconds": 23,
   "music": "afro-groove-reels-100",
   "voz": "es-AR-ElenaNeural",
@@ -28,7 +28,7 @@
     ],
     "bpm": 99.55
   },
-  "at": "2026-12-10T03:17:16.237Z",
+  "at": "2026-12-10T11:08:51.963Z",
   "ok": true,
   "problems": []
 }
