@@ -30,8 +30,8 @@ Horas de Buenos Aires (UTC−3).
 | 08:00, 12:30, 15:30, 18:30, 20:30, 22:00 (6 por día desde el 10/12; 4 desde el 30/01) | Publicar en IG, FB, TikTok, YouTube y Threads (Threads: texto + link, solo la pieza de su turno) | Actions `redes.yml` (cron + Worker `infra/reloj-redes`) | `content/social/publicado/`, `datos/` |
 | Lunes 18:00 | Segunda pasada de la agenda (Turismo BA publica su semana tarde) | Actions `agenda-diaria.yml` | `content/events.json` |
 | Lunes | Resumen semanal, reporte semanal, banco sin créditos | Actions `semanal.yml`, `reporte-semanal.yml`, `banco-libre.yml` | `content/semanal/` |
-| Cada push a main | CI completo + deploy de Cloudflare Pages | `ci.yml` + Cloudflare | — |
-| Cada push, aviso de robot y cada 30 min (desde el 10/12) | **Subida a Cloudflare desde GitHub** (arma y sube con Wrangler, sin el tope de 500). Sin llaves no hace nada; con llaves, vista previa en `subida-directa.hagamos.pages.dev` mientras Cloudflare siga construyendo; cuando el dueño lo apague, producción | Actions `subida-cloudflare.yml` (`scripts/subida/cloudflare.mjs`; los robots avisan con `avisar`) | `version.json` en lo subido |
+| Cada push a main | CI completo (Cloudflare ya no construye: el dueño lo apagó el 10/12) | `ci.yml` | — |
+| Cada push, aviso de robot y cada 30 min | **Subida a producción desde GitHub** (arma `main` y lo sube con Wrangler, sin el tope de 500; no espera el CI). Primera a producción: `c5ffb268`, 10/12 11:04 | Actions `subida-cloudflare.yml` (`scripts/subida/cloudflare.mjs`; los robots avisan con `avisar`) | `www.chehagamos.com/version.json` |
 
 ## Cambios recientes (lo último arriba)
 
@@ -84,11 +84,17 @@ Horas de Buenos Aires (UTC−3).
 - **10/12 — Google:** el pico del 07–08/12 fue la página del feriado (69 de 87 visitas desde Google); sin ella, 6 a 13
   por día y subiendo. El aviso de Search Console (58 URL sin indexar) es por diseño en 26 (canónicas, redirecciones,
   noindex) y normal en 32 "rastreadas sin indexar" con 10 días de indexación: no hay nada que validar.
-- **10/12 — Pedidos al dueño, siempre con paso a paso detallado** (dueño: «Siempre que me pidas algo tiene que venir con
-  el paso a paso detallado»; `CLAUDE.md`, `pendientes-dueno.md`). Los comandos, con la ruta completa de Node: en su
-  PowerShell `node` solo no anda (le falló `youtube-auth.mjs`). Meta: el dueño mudó la App al portfolio *Che, Hagamos.*
-  y cargó el token del usuario del sistema en `IG_TOKEN` y `FB_TOKEN` (10/12; sumó `instagram_manage_messages`, que el
-  robot no usa). Instagram se leyó bien a las 10:42; la publicación se confirma en el turno de las 12:30.
+- **10/12 — Lo que hizo el dueño** (pedidos con paso a paso detallado, regla en `CLAUDE.md`; comandos con la ruta
+  completa de Node, porque en su PowerShell `node` solo no anda):
+  - **Cloudflare:** apagó la construcción automática; la subida de GitHub ya va a producción (`version.json`).
+  - **YouTube:** token hecho con la App en producción (ya no vence a los 7 días) y un solo secreto en Google. Con el
+    permiso nuevo, el robot pasa a privado los 3 videos que seguían públicos (`borrar.json`: el duplicado `tOOdv31Kdro`
+    del 09/12, `BaL24Ls9tVY` y `u7fLWf3ts6k`); ya no es tarea del dueño.
+  - **Meta:** App en el portfolio *Che, Hagamos.* y token del usuario del sistema en `IG_TOKEN` y `FB_TOKEN` (sumó
+    `instagram_manage_messages`, que el robot no usa). Instagram se leyó bien a las 10:42; la publicación se confirma en
+    el turno de las 12:30.
+  - **Auditoría:** el plan (§9) y lo que necesita al dueño (§10) tienen el estado de cada punto al 10/12 en el informe
+    privado y su artifact (sección "Cómo quedamos al 10/12/2026").
 - **09/12 noche — Historias, bios, alarma y repo privado** (dueño; `DECISIONS.md`):
   - **Historias de Instagram:** una por pieza (la primera foto del carrusel o el video del reel); antes eran 2 a 4 y
     llenaban de historias a los seguidores. Vale también para las piezas ya armadas.
@@ -147,11 +153,8 @@ Horas de Buenos Aires (UTC−3).
 - `content/social/borrados.json`: si el after office del 06/12 dice `noBorrado`, borrarlo a mano (👤 TikTok, desde la app).
 - Feriados 2027: falta el decreto de días no laborables turísticos y confirmar los 4 trasladables (`confirmado: false`).
 - UX 09/12 (miércoles, lugares/barrios/ficha): 17/20, qa:visual y qa:flujos en verde, sin arreglos. `visual.json` del robot de las 6:00 sigue sin aparecer (👤 revisar ese workflow).
-- 👤 Lo que espera al dueño, con sus pasos, está en `content/orquestador/pendientes-dueno.md`:
-  - **Cloudflare:** apagar la construcción automática (llaves y vista previa listas; el 10/12 a las 10:09 seguía prendida).
-  - **Redes:** YouTube: token hecho en producción (el del 09/12 vence ~16/12); como **Add secret** está gris, primero se
-    borra el secreto más viejo. Pinterest: reconectar solo si el robot lo pide.
-  - **Otros:** la prueba con dos mesas.
+- 👤 Lo que espera al dueño, con sus pasos, está en `content/orquestador/pendientes-dueno.md`: Pinterest (reconectar
+  solo si el robot lo pide) y la prueba con dos mesas. Cloudflare, YouTube y Meta los resolvió el 10/12.
 - **Horarios**: 6 confirmados (07/12); buenosaires.gob.ar da 403 a robots (Bellas Artes, Larreta, Casa Gardel,
   Botánico, Reserva, Planetario, Manzana de las Luces): cargarlos a mano. Vencen a los 45 días (primera tanda: 21/01).
 - Lighthouse: /hoy/palermo 84–85 con TBT 436–517 ms (candidato a aliviar); portada 96 (local 07/12).
@@ -166,11 +169,8 @@ Horas de Buenos Aires (UTC−3).
 ## Próximos pasos
 
 0a. 10/12: primera mañana con la alarma prendida (se espera el aviso de Agenda) y con la limpieza de GitHub en la rutina de las 9; en el turno de las 8, una sola historia por pieza.
-0c. Subida a Cloudflare: Agenda (05:48), Analytics (06:38) y Redes (08:13 y 08:16) ya piden la subida solos
-   (`repository_dispatch`, en verde). La revisión programada cada 30 min GitHub la corrió solo 3 veces en 7 h: es red de
-   seguridad, no la vía principal. Llaves cargadas el 10/12: la 1.ª vista previa subió en 2 minutos (09:42, `74e3ff28`)
-   y se comprobó sola (portada, agenda y `/ig`). Falta que el dueño apague la construcción automática; después,
-   confirmar la primera subida a producción (`www.chehagamos.com/version.json` con el commit).
+0c. Subida a Cloudflare: Agenda, Analytics y Redes piden la subida solos (`repository_dispatch`); la revisión cada
+   30 min es red de seguridad (GitHub la corrió 3 veces en 7 h). Producción desde el 10/12 (`c5ffb268`).
 0b. 10/12: que la rutina de las 01:00 haga los dos modos (bitácora con "Ticketeras" y la lista de búsquedas) y ataque ferias, gastronomía y stand-up desde la agenda mensual de la Ciudad y LINDA; posible script que lea la hora de AllAccess (`startDateString`) solo.
 0e. 11/12: en GA4, que las visitas de los posts sigan llegando como `facebook / social / pagina`,
    `threads / social / perfil` y `youtube / social / shorts` con los links cortos, y que bajen `facebook.com / referral`
