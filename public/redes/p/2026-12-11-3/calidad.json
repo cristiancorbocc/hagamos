@@ -9,13 +9,7 @@
   ],
   "maxUpscale": 1.15,
   "guion": "f272b3c481535a84",
-  "at": "2026-12-09T17:14:43.183Z",
+  "at": "2026-12-10T03:10:46.617Z",
   "zonas": "2026-12-08-mapa-real",
-  "zonaSegura": [],
-  "sinMapa": [
-    "manzana-de-las-luces",
-    "bar-el-colonial",
-    "el-imparcial",
-    "el-globo"
-  ]
+  "zonaSegura": []
 }
