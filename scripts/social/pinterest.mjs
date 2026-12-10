@@ -24,17 +24,31 @@ import { textWidth } from '../lib/archivo.mjs';
 import { MAX_UPSCALE, hdPhoto } from './fotos-hd.mjs';
 import { BRAND, INK, PAPER, SUN, rect, text, wordmarkSvg } from './render.mjs';
 import { findSecrets } from '../security/gate.mjs';
+// Lo que decide si toca un pin (claves, pausa, ventana, cupo y espera) vive en pinterest-turno.mjs, sin paquetes de
+// npm: redes.yml lo consulta antes de instalarlos (09/12/2026). Se re-exporta para seguir importándolo desde acá.
+import { HISTORIAL, ba, clavesFaltantes, decidir, leerHistorial, pinReady, porDia } from './pinterest-turno.mjs';
+export {
+  CLAVES_PINTEREST,
+  HISTORIAL,
+  MIN_ENTRE_PINES,
+  VENTANA,
+  avisoSinClaves,
+  clavesFaltantes,
+  decidir,
+  leerHistorial,
+  pausado,
+  pinReady,
+  porDia,
+  tocaAhora,
+} from './pinterest-turno.mjs';
 
 export const W = 1000;
 export const H = 1500;
 export const DIAS_MISMO_DISENO = 60;
 export const DIAS_MISMO_LINK = 21;
 export const DIAS_MISMO_LINK_TEMPORADA = 14;
-export const MIN_ENTRE_PINES = 110; // minutos: 5 pines entran en los turnos de 10:30, 12:30, 15:30, 17:30 y 20:30
-export const VENTANA = ['09:00', '23:00']; // hora de Buenos Aires
 /** Orden de los tipos en el día: el primero adapta la cola, después lista, lugar, guía (temporada) y escapada. */
 export const ORDEN_DEL_DIA = ['dia', 'lista', 'lugar', 'guia', 'escapada'];
-export const HISTORIAL = 'content/social/pinterest-historial.json';
 export const TEMPORADAS = 'content/social/pinterest-temporadas.json';
 const SITE = 'https://www.chehagamos.com';
 const APP = /\bapps?\b/i;
@@ -42,28 +56,7 @@ const PRECIO = /\$\s?\d|\b\d[\d.]*\s?(pesos|ars|usd|d[oó]lares)\b/i;
 // Pinterest es para planificar: nada que caduque en el día.
 const EFIMERO = /\b(hoy|mañana|esta (noche|tarde|mañana|semana)|este finde|finde largo|fin de semana largo|ahora|lunes|martes|miércoles|jueves|viernes|sábado|domingo)\b/gi;
 
-/** Las tres claves que necesita el robot (GitHub → Settings → Secrets and variables → Actions → Repository secrets). */
-export const CLAVES_PINTEREST = ['PINTEREST_APP_ID', 'PINTEREST_APP_SECRET', 'PINTEREST_REFRESH_TOKEN'];
-/**
- * Las que el robot no ve: solo los NOMBRES, nunca los valores. Un secreto que no existe llega vacío al paso, así que
- * vacío cuenta como faltante.
- */
-export const clavesFaltantes = (env = process.env) => CLAVES_PINTEREST.filter((k) => !env[k]);
-export const pinReady = (env = process.env) => clavesFaltantes(env).length === 0;
-/**
- * Aviso del paso cuando falta alguna (dueño, 09/12/2026): antes se salteaba en silencio y en verde, sin decir cuál.
- * Sale como ::warning:: en el resumen de la corrida, sin ponerla en rojo.
- */
-export const avisoSinClaves = (env = process.env) => {
-  const faltan = clavesFaltantes(env);
-  const la = faltan.length === 1 ? 'la' : 'las';
-  return `::warning::Pinterest no publica: el robot no ve ${faltan.join(', ')}. Carga${la} en GitHub → Settings → Secrets and variables → Actions → Repository secrets, con ese nombre exacto (como variable, como secreto de un entorno o de Dependabot no ${la} ve).`;
-};
 export const pinBase = (env = process.env) => (env.PINTEREST_SANDBOX === 'true' ? 'https://api-sandbox.pinterest.com/v5' : 'https://api.pinterest.com/v5');
-export const porDia = (env = process.env) => {
-  const n = Number(env.PINTEREST_POR_DIA);
-  return Number.isInteger(n) && n >= 1 && n <= 10 ? n : 5;
-};
 
 // ---------- Tableros (nombres con las palabras que se buscan) ----------
 export const TABLEROS = {
@@ -582,20 +575,7 @@ export async function renderPin(p, { hd = hdPhoto } = {}) {
   return f ? lugarFoto(p, f) : null;
 }
 
-// ---------- Cuándo toca ----------
-const ba = (ms) => new Date(ms - 3 * 3600e3).toISOString();
-/** ¿Toca publicar un pin ahora? Dentro de la ventana, con cupo del día y separado del anterior. */
-export function tocaAhora(historial, nowMs, n = porDia()) {
-  const hora = ba(nowMs).slice(11, 16);
-  if (hora < VENTANA[0] || hora > VENTANA[1]) return { ok: false, motivo: `fuera de la ventana ${VENTANA.join('–')}` };
-  const hoy = ba(nowMs).slice(0, 10);
-  const deHoy = historial.filter((h) => ba(Date.parse(h.at)).slice(0, 10) === hoy);
-  if (deHoy.length >= n) return { ok: false, motivo: `ya salieron los ${n} pines de hoy` };
-  const ultimo = Math.max(0, ...historial.map((h) => Date.parse(h.at)));
-  const faltan = MIN_ENTRE_PINES - Math.round((nowMs - ultimo) / 60000);
-  if (faltan > 0) return { ok: false, motivo: `el último pin salió hace poco (faltan ${faltan} min)` };
-  return { ok: true };
-}
+// ---------- Cuándo toca: tocaAhora y decidir, en pinterest-turno.mjs ----------
 
 // ---------- API ----------
 export async function pinToken(env = process.env) {
@@ -650,7 +630,6 @@ export async function publicarPin(p, jpg, token, env = process.env) {
   return { id: data.id, url: `https://www.pinterest.com/pin/${data.id}/` };
 }
 
-export const leerHistorial = () => (existsSync(HISTORIAL) ? JSON.parse(readFileSync(HISTORIAL, 'utf8')) : []);
 function anotar(entry) {
   const corte = Date.now() - 120 * 864e5;
   const h = [...leerHistorial(), entry].filter((x) => Date.parse(x.at) >= corte);
@@ -776,17 +755,10 @@ if (process.argv[1]?.endsWith('pinterest.mjs')) {
   };
   const historial = leerHistorial();
   if (modo === 'run') {
-    if (!pinReady()) {
-      console.log(avisoSinClaves());
-      process.exit(0);
-    }
-    if (process.env.SOCIAL_PAUSED === 'true' || existsSync('content/social/PAUSA')) {
-      console.log('Pinterest: redes en pausa.');
-      process.exit(0);
-    }
-    const toca = tocaAhora(historial, Date.now());
-    if (!toca.ok) {
-      console.log(`Pinterest: no toca (${toca.motivo}).`);
+    // Lo mismo que preguntó redes.yml con pinterest-turno.mjs antes de instalar: si se corre a mano, también frena acá.
+    const d = decidir({ historial });
+    if (!d.toca) {
+      console.log(d.aviso ?? `Pinterest: no toca (${d.motivo}).`);
       process.exit(0);
     }
     const { pines, descartes } = await proximos(1, { historial });

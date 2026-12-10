@@ -85,7 +85,7 @@ uno por temporada activa.
 
 | Qué | Dónde |
 |---|---|
-| Robot (elige, dibuja y publica 1 pin si toca) | `scripts/social/pinterest.mjs run`, paso "Pinterest" de `.github/workflows/redes.yml` |
+| Robot (elige, dibuja y publica 1 pin si toca) | `scripts/social/pinterest-turno.mjs` (¿toca?, sin paquetes de npm) y después `pinterest.mjs run`, paso "Pinterest" de `.github/workflows/redes.yml` |
 | Probar sin publicar | `node scripts/social/pinterest.mjs dry-run --n 5 --salida <carpeta>` (JPG + textos; mirar los JPG) |
 | Conectar la cuenta (una vez, el dueño) | `node scripts/social/pinterest-auth.mjs` (secreto oculto, refresh token al portapapeles) |
 | Video para el acceso estándar | `pinterest-auth.mjs --demo`: todo en el navegador (página propia → permiso → API en vivo) |
@@ -101,10 +101,13 @@ uno por temporada activa.
   `api-sandbox.pinterest.com` (un token de producción da 401 ahí). Lo resuelve `pinBase()`; al pasar a estándar hay
   que reconectar con `PINTEREST_SANDBOX=false` para tener un token de producción.
 - **Secreto mal pegado:** algunas terminales agregan marcas invisibles al pegar; `pinterest-auth.mjs` las limpia.
-- **El paso dura 0 s y no sale ningún pin:** el robot no ve alguna clave. Desde el 09/12 lo dice en el resumen de la
-  corrida de Redes, con un aviso (`::warning::`) que nombra solo la clave que falta y no pone la corrida en rojo.
-  Tiene que estar en "Repository secrets" con ese nombre exacto: como variable, como secreto de un entorno o de
-  Dependabot el robot no la ve.
+- **El paso duraba 0 s y no salía ningún pin (hasta el 09/12):** se caía al arrancar, antes de leer las claves:
+  `pinterest.mjs` carga `sharp` y en un turno sin placas ni portadas no había `node_modules` ("Cannot find package
+  'sharp'"), y `continue-on-error` dejaba la corrida en verde. Ahora `pinterest-turno.mjs` decide sin paquetes de npm
+  si toca y recién ahí se instalan; si algo falla, el aviso del resumen nombra a Pinterest.
+- **Falta una clave:** el resumen de la corrida de Redes la nombra con un aviso (`::warning::`), solo el nombre y sin
+  poner la corrida en rojo. Tiene que estar en "Repository secrets" con ese nombre exacto: como variable, como secreto
+  de un entorno o de Dependabot el robot no la ve.
 - **Nunca grabar el escritorio entero** para un video: se vio el secreto en otra terminal. La demo se graba solo en
   el navegador (`--demo`) y se revisa cuadro por cuadro antes de mandarla.
 

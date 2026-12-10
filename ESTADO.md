@@ -106,9 +106,10 @@ Horas de Buenos Aires (UTC−3).
 - 👤 Dueño (voz propia): Chatterbox anda en español (clona desde ~9 s) pero tarda ~25 veces el audio: habría que
   generar la voz la noche anterior. Falta que el dueño escuche `reports/chatterbox/` (no se sube) y, si gusta, grabe.
 - Pinterest (09/12): estrategia propia (`docs/PINTEREST_ESTRATEGIA.md`, 5 pines por día); acceso estándar pedido (al
-  aprobarse: `PINTEREST_SANDBOX=false` y rotar el secreto de la App). Reconectado y con `PINTEREST_SANDBOX=true`, pero
-  a las 20:42 el paso siguió en 0 s: casi seguro las 3 claves quedaron en Variables y el robot las lee de Secrets (👤).
-  Desde el 09/12 la corrida de Redes nombra en su resumen la clave que falta.
+  aprobarse: `PINTEREST_SANDBOX=false` y rotar el secreto de la App). Reconectado y con `PINTEREST_SANDBOX=true`. El
+  paso terminaba en 0 s porque se caía al arrancar (faltaba `sharp` en turnos sin placas), antes de leer las claves:
+  arreglado el 09/12 (`pinterest-turno.mjs` decide sin npm e instala solo si toca). La primera corrida entre las 9 y
+  las 23 publica o nombra en su resumen la clave que falta (👤 si quedaron en Variables, van a Secrets).
 - Agenda (09/12): Palacio Libertad y Complejo Teatral responden 403 al robot desde el 07/12 (el workflow queda en rojo, la agenda se publica igual); el parte lo marca en "fuentes abiertas sin leer". Mails a los contactos publicados por cada sala: enviados el 09/12 a las 21 h con el OK del dueño (la respuesta llega al Gmail del proyecto); Palacio Libertad tiene además un formulario de prensa (👤, pide datos personales). `/familia` pasó a carga diferida: JS inicial 149,6 kB de 150.
 - `content/social/borrados.json`: si el after office del 06/12 dice `noBorrado`, borrarlo a mano (👤 TikTok, desde la app).
 - Feriados 2027: falta el decreto de días no laborables turísticos y confirmar los 4 trasladables (`confirmado: false`).

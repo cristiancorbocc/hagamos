@@ -178,7 +178,16 @@ jobs:
           PINTEREST_SANDBOX: ${{ vars.PINTEREST_SANDBOX }}
           PINTEREST_POR_DIA: ${{ vars.PINTEREST_POR_DIA }}
           SOCIAL_PAUSED: ${{ vars.SOCIAL_PAUSED }}
-        run: node scripts/social/pinterest.mjs run
+        # ¿Toca un pin? Lo decide pinterest-turno.mjs sin paquetes de npm (claves, pausa, ventana, cupo y espera) y recién
+        # si toca se instala lo que dibuja el pin (sharp). Hasta el 09/12/2026 el paso corría pinterest.mjs directo: en un
+        # turno sin placas ni portadas no había node_modules, moría en 0 s con "Cannot find package 'sharp'" y, con
+        # continue-on-error, la corrida quedaba en verde sin un solo pin. Si algo falla, el aviso nombra a Pinterest.
+        run: |
+          trap 'echo "::warning::Pinterest: el paso falló; el detalle está en su log."' ERR
+          toca=$(node scripts/social/pinterest-turno.mjs)
+          if [ "$toca" != "si" ]; then exit 0; fi
+          if [ ! -d node_modules ]; then npm ci --no-audit --no-fund; fi
+          node scripts/social/pinterest.mjs run
       # Adelantar videos (después de publicar, sin apuro): los de los próximos turnos de hoy y, si sobra tiempo, los de
       # mañana. Así cada turno encuentra su video listo y sale en hora. Una pieza que falle acá avisa con ::error:: y se
       # reintenta en la corrida siguiente, horas antes de su turno.

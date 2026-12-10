@@ -4,12 +4,13 @@ Lo mantiene el orquestador: una línea por tema, con la fecha en que se pidió p
 si lleva más de 3 días, sube arriba. Cuando se resuelve, sale. Formato: **Che, falta X.** Por qué importa. Lo que
 propongo. Lo que necesito de vos.
 
-- 👤 **Che, Pinterest todavía no ve sus 3 claves** (09/12/2026). Ya no da "invalid grant" y `PINTEREST_SANDBOX=true`
-  está cargada, pero a las 20:42 del 09/12 (en horario de pines, con el historial vacío) el paso terminó en 0 s: el
-  robot no recibe `PINTEREST_APP_ID`, `PINTEREST_APP_SECRET` y `PINTEREST_REFRESH_TOKEN`. El dueño dice que "están las
-  tres variables": casi seguro quedaron en la pestaña **Variables**, y `redes.yml` las lee solo de **Secrets** (y
-  tiene que ser así: lo que está en Variables sale impreso en los registros públicos). Paso: copiar cada valor de
-  Variables, crearlo en Secrets con el mismo nombre y borrarlo de Variables; `PINTEREST_SANDBOX` se queda en Variables.
+- 👤 **Che, fijate dónde quedaron las 3 claves de Pinterest** (09/12/2026). Ya no da "invalid grant" y
+  `PINTEREST_SANDBOX=true` está cargada. Que el paso terminara en 0 s no probaba que faltaran: se caía al arrancar,
+  antes de leer las claves (faltaba `sharp`; arreglado el 09/12 a la noche). La primera corrida de Redes entre las 9 y
+  las 23 publica o nombra en su resumen la que no ve. El dueño dice que "están las tres variables": si quedaron en la
+  pestaña **Variables**, `redes.yml` no las ve, porque las lee solo de **Secrets** (y tiene que ser así: lo que está en
+  Variables sale impreso en los registros públicos). Paso: copiar cada valor de Variables, crearlo en Secrets con el
+  mismo nombre y borrarlo de Variables; `PINTEREST_SANDBOX` se queda en Variables.
 - 👤 **Che, falta el repo privado de operación y el mail de avisos de GitHub** (09/12/2026). Sin eso la alarma de
   robots sigue apagada y los reportes siguen a la vista. Pasos: `infra/operacion/README.md` (detallados al dueño el
   09/12: `GA_SA_KEY` sale de una clave nueva de `lector-analytics`, porque GitHub no deja ver el secreto guardado).
