@@ -1,5 +1,5 @@
 {
-  "fetchedAt": "2026-12-10T11:14:03.068Z",
+  "fetchedAt": "2026-12-10T12:58:53.921Z",
   "account": {
     "id": "17841440453287173",
     "followers_count": 13,
@@ -11,16 +11,16 @@
       "id": "18223023757360569",
       "caption": "Palermo sin Rosedal: un recorrido de tres paradas, en orden.\n\n11:00 Museo Evita: la vida de Eva Duarte de Perón en un petit hotel, con vestidos, documentos y ob",
       "comments_count": 0,
-      "like_count": 0,
+      "like_count": 1,
       "media_type": "VIDEO",
       "permalink": "https://www.instagram.com/reel/Dgw_lZ1yBT0/",
       "timestamp": "2026-12-10T10:59:20+0000",
       "insights": {
-        "reach": 0,
-        "views": 0,
+        "reach": 55,
+        "views": 69,
         "saved": 0,
         "shares": 0,
-        "total_interactions": 0
+        "total_interactions": 1
       }
     },
     {
@@ -48,8 +48,8 @@
       "permalink": "https://www.instagram.com/reel/Dgv7AFCgFEZ/",
       "timestamp": "2026-12-10T00:59:40+0000",
       "insights": {
-        "reach": 43,
-        "views": 55,
+        "reach": 53,
+        "views": 65,
         "saved": 0,
         "shares": 0,
         "total_interactions": 2
@@ -120,8 +120,8 @@
       "permalink": "https://www.instagram.com/reel/Dgu6_1kgG5_/",
       "timestamp": "2026-12-09T15:40:37+0000",
       "insights": {
-        "reach": 69,
-        "views": 84,
+        "reach": 72,
+        "views": 89,
         "saved": 0,
         "shares": 0,
         "total_interactions": 3
@@ -139,16 +139,16 @@
       "id": "18335760643263729",
       "caption": "La Boca sin Caminito: un recorrido de tres paradas, en orden.\n\n15:00 Museo del Cine: cámaras, vestuario y afiches del cine argentino\n16:15 Museo Quinquela: la c",
       "comments_count": 0,
-      "like_count": 1,
+      "like_count": 2,
       "media_type": "VIDEO",
       "permalink": "https://www.instagram.com/reel/DgusCDAu9l2/",
       "timestamp": "2026-12-09T13:29:39+0000",
       "insights": {
-        "reach": 77,
-        "views": 89,
-        "saved": 0,
+        "reach": 80,
+        "views": 94,
+        "saved": 1,
         "shares": 0,
-        "total_interactions": 1
+        "total_interactions": 3
       }
     },
     {
