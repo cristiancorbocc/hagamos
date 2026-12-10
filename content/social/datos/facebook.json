@@ -1,10 +1,19 @@
 {
-  "fetchedAt": "2026-12-10T20:43:57.125Z",
+  "fetchedAt": "2026-12-10T21:31:18.801Z",
   "account": {
     "followers": 1,
     "likes": 1
   },
   "posts": [
+    {
+      "id": "1483709388158492_122108322165566504",
+      "createdAt": "2026-12-10T21:30:55+0000",
+      "url": "https://www.facebook.com/reel/1167237682426578/",
+      "text": "Tres bares notables con historia para una tarde de semana:\n36 Billares (Monserrat), La Biela (Recoleta) y Las Violetas (Almagro). Es un orden editorial, ¿cuál p",
+      "reactions": 0,
+      "comments": 0,
+      "shares": 0
+    },
     {
       "id": "1483709388158492_122108267253566504",
       "createdAt": "2026-12-10T18:30:17+0000",
@@ -172,15 +181,6 @@
       "createdAt": "2026-12-08T11:06:19+0000",
       "url": "https://www.facebook.com/reel/2359611081527664/",
       "text": "Último día del finde XL: si hoy te quedás en casa, perdiste. 3 salidas de día: el casco histórico de San Isidro, el Parque Avellaneda y la República de los Niño",
-      "reactions": 0,
-      "comments": 0,
-      "shares": 0
-    },
-    {
-      "id": "1483709388158492_122106011721566504",
-      "createdAt": "2026-12-08T00:59:51+0000",
-      "url": "https://www.facebook.com/reel/1141893635344519/",
-      "text": "Mañana martes es feriado: 3 salidas distintas en Buenos Aires. Colón Fábrica (visita guiada a los talleres del Teatro Colón, en La Boca), Mundo GEA (realidad vi",
       "reactions": 0,
       "comments": 0,
       "shares": 0
