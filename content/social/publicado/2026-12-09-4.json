@@ -15,5 +15,15 @@
     "url": "https://www.facebook.com/reel/4268117259984872",
     "format": "reel",
     "at": "2026-12-10T01:00:01.700Z"
+  },
+  "youtube": {
+    "id": "49fPwFbwnY4",
+    "url": "https://www.youtube.com/shorts/49fPwFbwnY4",
+    "privacy": "public",
+    "requested": "public",
+    "locked": false,
+    "at": "2026-12-10T01:00:05.409Z",
+    "titulo": "El Beso o Club Sunderland: 2 milongas de Buenos Aires #Shorts",
+    "huella": "chehagamos-2026-12-09-4"
   }
 }
