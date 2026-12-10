@@ -1,0 +1,34 @@
+/* Filtros de los resultados del buscador (barrio y tipo): en el celular cada fila se desliza de costado. */
+.search-filtros {
+  margin: var(--s2) 0 var(--s4);
+}
+
+.search-filtro-titulo {
+  display: block;
+  margin-top: var(--s2);
+  font-size: 0.8125rem;
+  font-weight: 700;
+  color: var(--ink-muted);
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+}
+
+.search-filtro .chip-row {
+  align-items: center;
+  margin-block: var(--s1) 0;
+}
+
+.search-filtro .link-button {
+  flex: 0 0 auto;
+  white-space: nowrap;
+}
+
+@media (max-width: 767px) {
+  .search-filtro .chip-row {
+    flex-wrap: nowrap;
+  }
+}
+
+.search-ver-mas {
+  margin: var(--s3) 0 0;
+}

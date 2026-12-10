@@ -89,6 +89,9 @@ Si se suma una página o un flujo nuevo al sitio, se suma a `scripts/qa-visual.m
 mismo cambio.
 
 ## Decisiones (lo último arriba)
+- 10/12/2026 (dueño, /buscar): el número de cada sección es lo que se puede ver: 12 tarjetas y "Ver los N" para el
+  resto. Filtros de resultados en chips con cantidad (barrio y tipo; "Todos" cuenta con el otro filtro aplicado),
+  guardados en la dirección con lista cerrada para que "volver" los conserve.
 - 10/12/2026 (auditoría PRO-04): en inglés, el marco solo lleva a lo que existe en inglés. Menú **Home · What’s on ·
   Places · Walks · Guides** (`EN_NAV` en `Layout.tsx`); logo y migas vuelven a `/en`; sin lupa ni Guardadas (están en
   castellano). Pie en dos bloques, "In English" e "In Spanish". Un link de una página en inglés a una en castellano lo

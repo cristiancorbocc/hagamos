@@ -35,6 +35,10 @@ Horas de Buenos Aires (UTC−3).
 
 ## Cambios recientes (lo último arriba)
 
+- **10/12 — Buscador completo y con filtros** (dueño: “restaurante” contaba 39 lugares y mostraba 12): cada sección
+  muestra 12 y un botón “Ver los N” abre el resto; chips de **barrio** y **tipo** con su cantidad. Todo queda en la
+  dirección (`?barrio=`, `?tipo=`, `?ver=`, lista cerrada) y “volver” lo conserva (`src/pages/SearchPage.tsx`).
+
 - **10/12 — Ahorro de tokens y modelo justo** (dueño): regla en `CLAUDE.md`, con cualquier modelo o esfuerzo. Haiku
   busca, lee y resume; Sonnet hace (todos los agentes); Opus decide y revisa (orquestador y conversación principal).
 

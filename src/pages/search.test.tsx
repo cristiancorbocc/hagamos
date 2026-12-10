@@ -1,4 +1,4 @@
-import { render, screen } from '@testing-library/react';
+import { render, screen, within } from '@testing-library/react';
 import { describe, expect, it } from 'vitest';
 import { App } from '../App';
 import { ALL_MISSIONS } from '../content/catalog';
@@ -49,5 +49,61 @@ describe('sugerencias al escribir', () => {
     expect(sugerencias('grat')[0]).toBe('gratis hoy');
     expect(sugerencias('p')).toEqual([]);
     expect(sugerencias('Palermo')).not.toContain('Palermo');
+  });
+});
+
+describe('resultados completos y filtros (dueño, 10/12/2026)', () => {
+  const HOY = '2026-12-10';
+
+  it('“restaurante”: el número de la sección es lo que se puede ver, con “Ver los N” para el resto', async () => {
+    const { fireEvent } = await import('@testing-library/react');
+    const lugares = searchSite('restaurante', ALL_MISSIONS, HOY).find((g) => g.key === 'lugares')!;
+    expect(lugares.items.length).toBeGreaterThan(15);
+    window.history.replaceState({}, '', '/buscar?q=restaurante');
+    render(<App catalog={[...ALL_MISSIONS]} includesDrafts={false} localStore={memoryStore()} sessionStore={memoryStore()} />);
+    const seccion = screen.getByRole('heading', { name: new RegExp(`^Lugares ${lugares.items.length}$`) }).closest('section')!;
+    expect(seccion.querySelectorAll('li')).toHaveLength(12);
+    fireEvent.click(screen.getByRole('button', { name: `Ver los ${lugares.items.length} lugares` }));
+    expect(seccion.querySelectorAll('li')).toHaveLength(lugares.items.length);
+    expect(new URLSearchParams(window.location.search).get('ver')).toBe('lugares');
+  });
+
+  it('filtra por barrio y por tipo, cuenta cada opción y lo deja en la dirección', async () => {
+    const { fireEvent } = await import('@testing-library/react');
+    const { filtrarResultados } = await import('./SearchPage');
+    const groups = searchSite('restaurante', ALL_MISSIONS, HOY);
+    const f = filtrarResultados(groups, '', '');
+    const top = f.barrios[0]!;
+    const conBarrio = filtrarResultados(groups, top.slug, '');
+    expect(conBarrio.barrio?.nombre).toBe(top.nombre);
+    const visibles = conBarrio.groups.flatMap((g) => g.items);
+    expect(visibles).toHaveLength(top.n);
+    expect(visibles.every((i) => i.barrio === top.nombre)).toBe(true);
+
+    window.history.replaceState({}, '', '/buscar?q=restaurante');
+    render(<App catalog={[...ALL_MISSIONS]} includesDrafts={false} localStore={memoryStore()} sessionStore={memoryStore()} />);
+    const fila = screen.getByRole('group', { name: 'Barrio' });
+    fireEvent.click(within(fila).getByRole('button', { name: `${top.nombre} ${top.n}` }));
+    expect(new URLSearchParams(window.location.search).get('barrio')).toBe(top.slug);
+    expect(within(fila).getByRole('button', { name: `${top.nombre} ${top.n}` })).toHaveAttribute('aria-pressed', 'true');
+    expect(screen.getAllByRole('status').some((s) => (s.textContent ?? '').startsWith(`${top.n} de `))).toBe(true);
+  });
+
+  it('“volver” trae la búsqueda con el filtro; un valor que no existe se ignora y no se pinta', () => {
+    window.history.replaceState({}, '', '/buscar?q=restaurante&barrio=palermo&tipo=%3Cscript%3E&ver=lugares,nada');
+    render(<App catalog={[...ALL_MISSIONS]} includesDrafts={false} localStore={memoryStore()} sessionStore={memoryStore()} />);
+    const fila = screen.getByRole('group', { name: 'Barrio' });
+    expect(within(fila).getByRole('button', { name: /^Palermo \d+$/ })).toHaveAttribute('aria-pressed', 'true');
+    expect(document.body.textContent).not.toContain('<script>');
+    const p = new URLSearchParams(window.location.search);
+    expect(p.get('tipo')).toBeNull();
+    expect(p.get('ver')).toBe('lugares');
+  });
+
+  it('leerBusqueda acepta solo slugs y secciones de la lista cerrada', async () => {
+    const { leerBusqueda, escribirBusqueda } = await import('./SearchPage');
+    expect(leerBusqueda('?q=bar&barrio=villa-crespo&tipo=Bad Value&ver=agenda,x,agenda')).toEqual({ q: 'bar', barrio: 'villa-crespo', tipo: '', ver: ['agenda'] });
+    expect(escribirBusqueda({ q: ' bar ', barrio: 'villa-crespo', tipo: 'bodegon', ver: ['lugares', 'agenda'] }, true, false)).toBe('?q=bar&barrio=villa-crespo&ver=lugares,agenda');
+    expect(escribirBusqueda({ q: '', barrio: 'x', tipo: '', ver: [] }, true, true)).toBe('');
   });
 });
