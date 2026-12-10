@@ -1,12 +1,28 @@
 {
-  "fetchedAt": "2026-12-10T21:29:31.418Z",
+  "fetchedAt": "2026-12-10T21:43:53.778Z",
   "account": {
     "id": "17841440453287173",
     "followers_count": 14,
     "follows_count": 2,
-    "media_count": 55
+    "media_count": 56
   },
   "media": [
+    {
+      "id": "18360633442173890",
+      "caption": "Tres bares notables con historia para una tarde de semana, de la tercera a la primera.\n\n3. 36 Billares: más de un siglo en la Avenida de Mayo, con billares en e",
+      "comments_count": 0,
+      "like_count": 0,
+      "media_type": "CAROUSEL_ALBUM",
+      "permalink": "https://www.instagram.com/p/DgyH1--D1gy/",
+      "timestamp": "2026-12-10T21:30:06+0000",
+      "insights": {
+        "reach": 0,
+        "views": 1,
+        "saved": 0,
+        "shares": 0,
+        "total_interactions": 0
+      }
+    },
     {
       "id": "18134663980858723",
       "caption": "Buenos Aires vieja: tres paradas con historia, de La Boca a Saavedra.\n\nBar El Estaño 1880, en La Boca: activo en la zona desde 1880, famoso por su mostrador de ",
@@ -48,8 +64,8 @@
       "permalink": "https://www.instagram.com/reel/Dgw_lZ1yBT0/",
       "timestamp": "2026-12-10T10:59:20+0000",
       "insights": {
-        "reach": 99,
-        "views": 110,
+        "reach": 101,
+        "views": 111,
         "saved": 0,
         "shares": 0,
         "total_interactions": 1
@@ -81,7 +97,7 @@
       "timestamp": "2026-12-10T00:59:40+0000",
       "insights": {
         "reach": 62,
-        "views": 78,
+        "views": 79,
         "saved": 0,
         "shares": 0,
         "total_interactions": 2
@@ -325,22 +341,6 @@
         "saved": 0,
         "shares": 0,
         "total_interactions": 0
-      }
-    },
-    {
-      "id": "18119243798164938",
-      "caption": "Mañana martes es feriado: 3 salidas distintas en Buenos Aires.\n\n🎭 Colón Fábrica, en La Boca: los talleres del Teatro Colón, con escenografías, trajes y efectos",
-      "comments_count": 0,
-      "like_count": 1,
-      "media_type": "VIDEO",
-      "permalink": "https://www.instagram.com/reel/DgqxTzzBR9g/",
-      "timestamp": "2026-12-08T00:58:39+0000",
-      "insights": {
-        "reach": 95,
-        "views": 109,
-        "saved": 0,
-        "shares": 0,
-        "total_interactions": 1
       }
     }
   ]

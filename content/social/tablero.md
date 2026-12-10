@@ -1,13 +1,13 @@
 # Tablero de redes
 
-Lo arma el robot en cada turno (scripts/social/tablero.mjs); datos del 2026-12-10 21:29 UTC. Tasa = (likes + comentarios + guardados + compartidos) / alcance en Instagram, y (likes + comentarios + compartidos) / vistas en TikTok. TikTok aparece cuando el dueño ya publicó desde la bandeja.
+Lo arma el robot en cada turno (scripts/social/tablero.mjs); datos del 2026-12-10 21:43 UTC. Tasa = (likes + comentarios + guardados + compartidos) / alcance en Instagram, y (likes + comentarios + compartidos) / vistas en TikTok. TikTok aparece cuando el dueño ya publicó desde la bandeja.
 
 | Publicación | Gancho | Cambio probado | IG alcance | IG guard. / comp. / coment. | IG tasa | TT vistas | TT likes / comp. / coment. | TT tasa |
 |---|---|---|---|---|---|---|---|---|
-| 2026-12-10 18:30 | 3 bares notables con historia para una tarde de semana | Ranking 3, 2, 1 de bares notables en carrusel de placas, con pregunta final (¿cuál pondrías primero?), a las 18:30 | – | – | – | – | – | – |
+| 2026-12-10 18:30 | 3 bares notables con historia para una tarde de semana | Ranking 3, 2, 1 de bares notables en carrusel de placas, con pregunta final (¿cuál pondrías primero?), a las 18:30 | 0 | 0 / 0 / 0 | – | – | – | – |
 | 2026-12-10 15:30 | Buenos Aires vieja: 3 paradas con historia | Formato historia en exploración con paseo de fotos reales: tres lugares con historia, de La Boca a Saavedra, a las 15:30 | 97 | 1 / 0 / 0 | 3.1 % | – | – | – |
 | 2026-12-10 12:30 | Núñez más allá de la cancha: no te pierdas esto | Mapa de Núñez más allá de la cancha, con portada de pérdida y cierre "guardalo", a las 12:30 (iteración: horario) | 4 | 0 / 0 / 0 | 25.0 % | – | – | – |
-| 2026-12-10 08:00 | Palermo sin Rosedal: 3 paradas en orden | Micro-itinerario de Palermo (Museo Evita, Arte Decorativo y Ecoparque) con gancho de curiosidad por el orden, a las 08:00; iteración: barrio nuevo | 99 | 0 / 0 / 0 | 1.0 % | – | – | – |
+| 2026-12-10 08:00 | Palermo sin Rosedal: 3 paradas en orden | Micro-itinerario de Palermo (Museo Evita, Arte Decorativo y Ecoparque) con gancho de curiosidad por el orden, a las 08:00; iteración: barrio nuevo | 101 | 0 / 0 / 0 | 1.0 % | – | – | – |
 | 2026-12-09 22:00 | Tango de salón o milonga de club de barrio | Formato porteño-vs-turista en exploración: dos milongas con gancho de identidad y pregunta final (¿cuál sos vos?), a las 22:00 | 62 | 0 / 0 / 1 | 3.2 % | – | – | – |
 | 2026-12-09 20:30 | Si llueve, quedate en uno de estos 3 bares | Formato clima en exploración: gancho con la condición (si llueve) y tres bares notables con techo y mesa, a las 20:30 | 106 | 0 / 0 / 0 | 0.0 % | – | – | – |
 | 2026-12-09 18:30 | Para salir del laburo: cinco barras que no son las de siempre | Mismo after office del domingo 06/12 (borrado por caer en víspera de finde XL), movido al miércoles 09/12 a las 18:30 como mapa táctico. | 5 | 0 / 0 / 0 | 0.0 % | – | – | – |
@@ -24,7 +24,7 @@ Lo arma el robot en cada turno (scripts/social/tablero.mjs); datos del 2026-12-1
 | 2026-12-08 12:30 | Mirá por dentro uno de los grandes de la ópera | Formato zoom en exploración (plantilla foco: un lugar, cuatro fotos reales, tres datos) con gancho de curiosidad y dato del día, a las 12:30 | 59 | 1 / 0 / 0 | 5.1 % | – | – | – |
 | 2026-12-08 10:30 | Cortá la rutina: 4 parques grandes para hoy | Mapa-barrio de cuatro parques del sur y el oeste, con portada de pérdida ("no te quedes en el parque de siempre") y cierre "guardalo", a las 10:30 | 4 | 0 / 0 / 0 | 0.0 % | – | – | – |
 | 2026-12-08 08:00 | Si hoy te quedás en casa, perdiste | Formato anti-plan en exploración: gancho de pérdida ("si hoy te quedás en casa, perdiste") y un "evitar" por parada, a las 08:00 | 86 | 0 / 0 / 0 | 0.0 % | – | – | – |
-| 2026-12-07 22:00 | Mañana feriado: 3 salidas distintas | Tema "algo distinto" (3 experiencias que nadie espera de una guía) para el martes feriado, plantilla lista con puertas, a las 22:00 | 95 | 0 / 0 / 0 | 1.1 % | – | – | – |
+| 2026-12-07 22:00 | Mañana feriado: 3 salidas distintas | Tema "algo distinto" (3 experiencias que nadie espera de una guía) para el martes feriado, plantilla lista con puertas, a las 22:00 | – | – | – | – | – | – |
 | 2026-12-07 20:30 | Lunes feriado de noche: 3 planes en vivo | Plantilla ruta con coordenadas de la agenda, tema noche de lunes con propuestas en vivo, a las 20:30 | – | – | – | – | – | – |
 | 2026-12-07 18:30 | Mañana es feriado: 3 planes | Plantilla lista con paradas como puerta que se abre (sin fotos) para el martes feriado, con cierre "guardalo para mañana", a las 18:30 | – | – | – | – | – | – |
 | 2026-12-07 17:30 | Hoy a la tarde-noche: 3 planes con fecha | Carrusel de agenda del día con tango en la portada y el dato "hoy" en cada placa, a las 17:30 | – | – | – | – | – | – |
