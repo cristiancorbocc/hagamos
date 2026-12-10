@@ -1,10 +1,19 @@
 {
-  "fetchedAt": "2026-12-10T17:18:15.523Z",
+  "fetchedAt": "2026-12-10T18:31:12.376Z",
   "account": {
     "followers": 1,
     "likes": 1
   },
   "posts": [
+    {
+      "id": "1483709388158492_122108267253566504",
+      "createdAt": "2026-12-10T18:30:17+0000",
+      "url": "https://www.facebook.com/reel/2187895195420616/",
+      "text": "Buenos Aires vieja, tres paradas con historia:\nel Bar El Estaño 1880 (La Boca), el Café de García (Devoto) y Raíces (Saavedra). Confirmá días y horarios en la f",
+      "reactions": 0,
+      "comments": 0,
+      "shares": 0
+    },
     {
       "id": "1483709388158492_122108203983566504",
       "createdAt": "2026-12-10T15:29:58+0000",
@@ -172,15 +181,6 @@
       "createdAt": "2026-12-08T00:59:51+0000",
       "url": "https://www.facebook.com/reel/1141893635344519/",
       "text": "Mañana martes es feriado: 3 salidas distintas en Buenos Aires. Colón Fábrica (visita guiada a los talleres del Teatro Colón, en La Boca), Mundo GEA (realidad vi",
-      "reactions": 0,
-      "comments": 0,
-      "shares": 0
-    },
-    {
-      "id": "1483709388158492_122105731305566504",
-      "createdAt": "2026-12-07T18:31:27+0000",
-      "url": "https://www.facebook.com/reel/1170682805501019/",
-      "text": "Esta tarde de lunes no laborable, 3 paradas al norte de Buenos Aires: las Barrancas de Belgrano, el Parque Saavedra y el Paseo de la Costa de Vicente López. Con",
       "reactions": 0,
       "comments": 0,
       "shares": 0

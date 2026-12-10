@@ -977,6 +977,21 @@
    "clave": "sitio:ecoparque",
    "stem": "2026-12-10-3",
    "date": "2026-12-10"
+  },
+  {
+   "clave": "sitio:bar-el-estano-1880",
+   "stem": "2026-12-10-6",
+   "date": "2026-12-10"
+  },
+  {
+   "clave": "sitio:cafe-de-garcia",
+   "stem": "2026-12-10-6",
+   "date": "2026-12-10"
+  },
+  {
+   "clave": "sitio:raices-saavedra",
+   "stem": "2026-12-10-6",
+   "date": "2026-12-10"
   }
  ]
 }
