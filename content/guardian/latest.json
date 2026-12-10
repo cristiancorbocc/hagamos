@@ -1,13 +1,23 @@
 {
- "generatedAt": "2026-12-09T10:39:14.853Z",
+ "generatedAt": "2026-12-10T10:42:24.016Z",
  "base": "https://www.chehagamos.com",
- "pages": 893,
- "seconds": 237,
+ "pages": 1003,
+ "seconds": 229,
  "pageProblems": [],
  "brokenLinks": [],
  "brokenImages": [],
  "deadSources": [],
  "unreachableSources": [
+  {
+   "url": "https://www.canal26.com/turismo/2026/05/12/tienen-la-mejor-parrilla-de-san-telmo-el-bodegon-con-menu-barato-que-cautiva-con-sus-cortes-y-sus-porciones-generosas/",
+   "what": "lugar el-desnivel",
+   "status": "error: ECONNRESET"
+  },
+  {
+   "url": "https://www.canal26.com/turismo/2026/03/03/el-templo-de-la-carne-que-nadie-se-pierde-en-liniers-asado-libre-porciones-gigantes-y-precios-accesibles/",
+   "what": "lugar el-ferroviario",
+   "status": "error: ECONNRESET"
+  },
   {
    "url": "https://www.centroculturalrecoleta.org/agenda/ciclos/canciones-al-atardecer",
    "what": "agenda cur-lamisovski-trio-recoleta-2026-12-11",
