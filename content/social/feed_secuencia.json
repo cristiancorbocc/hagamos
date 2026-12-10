@@ -1,6 +1,6 @@
 {
  "_nota": "Secuencia visual del perfil (familias A/B/C de portada). La escribe scripts/social/feed-armonia.mjs (guardia al dibujar) y publish.mjs (al publicar). Docs: docs/IDENTIDAD_PERFILES_REDES.md.",
- "actualizado": "2026-12-09",
+ "actualizado": "2026-12-10",
  "entradas": [
   {
    "stem": "2026-12-06-3",
@@ -350,7 +350,7 @@
    "barrio": "Recoleta",
    "serie": "radar-de-barrio",
    "estado": "publicada",
-   "at": "2026-12-09T23:43:38.131Z"
+   "at": "2026-12-10T00:58:25.686Z"
   },
   {
    "stem": "2026-12-09-5",
@@ -364,7 +364,7 @@
    "barrio": "La Boca",
    "serie": "sin-auto",
    "estado": "publicada",
-   "at": "2026-12-09T23:43:38.155Z"
+   "at": "2026-12-10T01:01:04.560Z"
   },
   {
    "stem": "2026-12-09",
@@ -378,7 +378,7 @@
    "barrio": "Palermo",
    "serie": "radar-de-barrio",
    "estado": "publicada",
-   "at": "2026-12-09T23:43:37.093Z"
+   "at": "2026-12-10T00:58:19.716Z"
   },
   {
    "stem": "2026-12-09-6",
@@ -392,7 +392,7 @@
    "barrio": "Chacarita",
    "serie": "radar-de-barrio",
    "estado": "publicada",
-   "at": "2026-12-09T23:43:38.158Z"
+   "at": "2026-12-10T01:01:04.562Z"
   },
   {
    "stem": "2026-12-09-2",
@@ -406,7 +406,7 @@
    "barrio": "Belgrano",
    "serie": "radar-de-barrio",
    "estado": "publicada",
-   "at": "2026-12-09T23:43:38.128Z"
+   "at": "2026-12-10T00:58:25.458Z"
   },
   {
    "stem": "2026-12-09-7",
@@ -420,7 +420,7 @@
    "barrio": "Palermo",
    "serie": "radar-de-barrio",
    "estado": "publicada",
-   "at": "2026-12-09T23:43:38.330Z"
+   "at": "2026-12-10T01:01:08.895Z"
   },
   {
    "stem": "2026-12-09-8",
@@ -434,7 +434,7 @@
    "barrio": "San Telmo",
    "serie": "radar-de-barrio",
    "estado": "publicada",
-   "at": "2026-12-09T23:43:38.985Z"
+   "at": "2026-12-10T01:02:34.592Z"
   },
   {
    "stem": "2026-12-09-4",
@@ -447,8 +447,8 @@
    "encuadre": "foto-plena",
    "barrio": "Villa Urquiza",
    "serie": "radar-de-barrio",
-   "estado": "planificada",
-   "at": "2026-12-09T14:53:16.949Z"
+   "estado": "publicada",
+   "at": "2026-12-10T01:01:04.556Z"
   },
   {
    "stem": "2026-12-10-3",
