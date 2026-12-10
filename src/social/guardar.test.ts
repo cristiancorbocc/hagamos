@@ -1,11 +1,12 @@
 // Guardar en main (redes.yml): commit + rebase + push con reintentos y los choques resueltos solos. 09/12/2026 a las
 // 12:38: la corrida 48336646105 chocó al rebasear en "Guardar lo publicado y los datos" y el turno quedó sin guardar.
-// Repos de git de verdad (temporales): un "origin" pelado y clones que hacen de corridas del robot o de otras sesiones.
+// Repos de git de verdad (temporales): un "origin" pelado y clones que hacen de corridas del robot o de otras sesiones,
+// copiados de una semilla que se arma una sola vez por archivo.
 import { execFileSync } from 'node:child_process';
-import { mkdirSync, mkdtempSync, readFileSync, rmSync, writeFileSync } from 'node:fs';
+import { cpSync, mkdirSync, mkdtempSync, readFileSync, rmSync, writeFileSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { dirname, join } from 'node:path';
-import { afterAll, describe, expect, it } from 'vitest';
+import { afterAll, beforeAll, describe, expect, it } from 'vitest';
 // @ts-expect-error módulo JS de scripts sin tipos
 import { fusionarJson, guardar, textoJson, unir, unirPublicado } from '../../scripts/social/guardar.mjs';
 
@@ -30,42 +31,56 @@ const tablero = (cambios: Record<number, string> = {}) =>
   `# Tablero\n\n${[1, 2, 3, 4, 5, 6].map((n) => cambios[n] ?? `línea ${n}`).join('\n')}\n`;
 const feed = (entradas: object[]) => `${JSON.stringify({ actualizado: '2026-12-09', entradas }, null, 1)}\n`;
 
-/** main con lo que escribe un turno, y una función para clonar "corridas". */
-function repos() {
+/** Identidad de prueba y sin cambiar los fines de línea (git para Windows viene con core.autocrlf=true). */
+const CONFIG = ['user.name=prueba', 'user.email=prueba@example.com', 'commit.gpgsign=false', 'core.autocrlf=false'].flatMap((c) => ['-c', c]);
+
+/**
+ * La semilla: un main pelado (origen.git) con lo que escribe un turno, y un clon suyo. Se arma con git una sola vez;
+ * cada prueba se lleva copias hechas con fs. Armar el main con git en cada prueba eran 12 procesos, más 5 por corrida
+ * clonada: 22 en casi todas las pruebas, 31 contando los que lanza git por su cuenta. En la compu del dueño (Windows)
+ * cada proceso de git tarda de 0,1 a 2 s según la carga (09/12/2026).
+ */
+function armarSemilla() {
+  const dir = mkdtempSync(join(tmpdir(), 'guardar-redes-semilla-'));
+  carpetas.push(dir);
+  const inicio = join(dir, 'inicio');
+  escribir(inicio, 'content/social/datos/instagram.json', `${JSON.stringify({ fetchedAt: '2026-12-09T15:00:00.000Z', media: [{ id: '1', like_count: 0 }] }, null, 2)}\n`);
+  escribir(inicio, 'content/social/publicado/2026-12-09.json', textoJson({ instagram: ig }, '{\n  "x": 1\n}\n'));
+  escribir(inicio, 'content/social/tablero.md', tablero());
+  escribir(inicio, 'content/social/feed_secuencia.json', feed([{ stem: '2026-12-09', estado: 'planificada' }, { stem: '2026-12-09-2', estado: 'planificada' }]));
+  escribir(inicio, 'content/social/cola/2026-12-10-3.json', `${JSON.stringify({ date: '2026-12-10', publishAt: '15:30', texto: 'hola' }, null, 2)}\n`);
+  escribir(inicio, 'public/redes/p/2026-12-09/01.jpg', Buffer.from([0, 1, 2, 3])); // con NUL: git lo trata como binario
+  escribir(inicio, 'public/redes/v/2026-12-09.calidad.json', '{"lufs": -14}\n');
+  git(inicio, 'init', '--quiet', '-b', 'main');
+  git(inicio, ...CONFIG, 'add', '-A');
+  git(inicio, ...CONFIG, 'commit', '--quiet', '-m', 'inicio');
+  git(dir, 'clone', '--quiet', '--bare', 'inicio', 'origen.git');
+  // Con `clone -c`, la config queda escrita en el .git/config del clon y cada copia se la lleva.
+  git(dir, 'clone', '--quiet', ...CONFIG, 'origen.git', 'corrida');
+  // Remoto relativo: cada copia del clon trae y empuja del origen.git que tiene al lado, nunca del de la semilla.
+  git(join(dir, 'corrida'), 'remote', 'set-url', 'origin', '../origen.git');
+  return { origen: join(dir, 'origen.git'), corrida: join(dir, 'corrida') };
+}
+let semilla: ReturnType<typeof armarSemilla>;
+
+/**
+ * Un main propio de la prueba (copia del de la semilla) y las corridas que arrancan con ese main tal cual (copias del
+ * clon). Acá todas arrancan antes de que main cambie; una corrida que arrancara después necesitaría un `git clone` de
+ * verdad de este origen (como `clonar` en registro.test.ts).
+ */
+function repos<C extends string>(...corridas: C[]) {
   const raiz = mkdtempSync(join(tmpdir(), 'guardar-redes-'));
   carpetas.push(raiz);
   const origen = join(raiz, 'origen.git');
-  mkdirSync(origen);
-  git(origen, 'init', '--quiet', '--bare');
-  git(origen, 'symbolic-ref', 'HEAD', 'refs/heads/main');
-  const configurar = (dir: string) => {
-    const config: [string, string][] = [['user.name', 'prueba'], ['user.email', 'prueba@example.com'], ['commit.gpgsign', 'false'], ['core.autocrlf', 'false']];
-    for (const [k, v] of config) git(dir, 'config', k, v);
-  };
-  const semilla = join(raiz, 'semilla');
-  mkdirSync(semilla);
-  git(semilla, 'init', '--quiet');
-  configurar(semilla);
-  git(semilla, 'checkout', '--quiet', '-b', 'main');
-  escribir(semilla, 'content/social/datos/instagram.json', `${JSON.stringify({ fetchedAt: '2026-12-09T15:00:00.000Z', media: [{ id: '1', like_count: 0 }] }, null, 2)}\n`);
-  escribir(semilla, 'content/social/publicado/2026-12-09.json', textoJson({ instagram: ig }, '{\n  "x": 1\n}\n'));
-  escribir(semilla, 'content/social/tablero.md', tablero());
-  escribir(semilla, 'content/social/feed_secuencia.json', feed([{ stem: '2026-12-09', estado: 'planificada' }, { stem: '2026-12-09-2', estado: 'planificada' }]));
-  escribir(semilla, 'content/social/cola/2026-12-10-3.json', `${JSON.stringify({ date: '2026-12-10', publishAt: '15:30', texto: 'hola' }, null, 2)}\n`);
-  escribir(semilla, 'public/redes/p/2026-12-09/01.jpg', Buffer.from([0, 1, 2, 3])); // con NUL: git lo trata como binario
-  escribir(semilla, 'public/redes/v/2026-12-09.calidad.json', '{"lufs": -14}\n');
-  git(semilla, 'add', '-A');
-  git(semilla, 'commit', '--quiet', '-m', 'inicio');
-  git(semilla, 'remote', 'add', 'origin', origen);
-  git(semilla, 'push', '--quiet', 'origin', 'main');
-  const clonar = (nombre: string) => {
-    git(raiz, 'clone', '--quiet', '-c', 'core.autocrlf=false', origen, nombre);
-    configurar(join(raiz, nombre));
-    return join(raiz, nombre);
-  };
+  cpSync(semilla.origen, origen, { recursive: true });
+  const copias = {} as Record<C, string>;
+  for (const nombre of corridas) {
+    copias[nombre] = join(raiz, nombre);
+    cpSync(semilla.corrida, copias[nombre], { recursive: true });
+  }
   const enMain = (ruta: string) => git(origen, 'show', `main:${ruta}`);
   const existeEnMain = (ruta: string) => git(origen, 'ls-tree', '--name-only', 'main', '--', ruta) === ruta;
-  return { origen, clonar, enMain, existeEnMain };
+  return { ...copias, origen, enMain, existeEnMain };
 }
 
 function escribir(dir: string, ruta: string, contenido: string | Buffer) {
@@ -122,11 +137,22 @@ describe('choques de JSON: cada archivo con su regla', () => {
   });
 });
 
-describe('guardar en main (git de verdad)', { timeout: 60_000 }, () => {
+// 120 s por prueba y para la semilla, a propósito (como en registro.test.ts). Aun con la semilla compartida, la prueba
+// más larga lanza 31 procesos de git y git lanza 22 más por su cuenta (antes, 53 y 31), y la de las dos corridas que
+// chocan suma 3 de node (el driver de JSON). En la compu del dueño (Windows), con otras sesiones corriendo a la vez,
+// cada proceso llegó a tardar 1,4 a 2 s. Midiendo con la traza de git, dos pruebas de la versión vieja pasaron los 60 s
+// que tenían (125 s), y con la semilla la más lenta llegó a 27 s, casi los 30 s de la config (09/12/2026). En Linux
+// (CI y robots) tardan mucho menos.
+const ESPERA_GIT = 120_000;
+
+describe('guardar en main (git de verdad)', { timeout: ESPERA_GIT }, () => {
+  beforeAll(() => {
+    semilla = armarSemilla();
+  }, ESPERA_GIT);
+
   it('dos corridas chocan en métricas, registro, tablero y feed: la segunda guarda igual y no se pierde nada', () => {
-    const { clonar, enMain } = repos();
-    const a = clonar('corrida-a');
-    const b = clonar('corrida-b'); // arrancó con el main de antes (como la corrida encolada del 09/12)
+    // b arrancó con el main de antes (como la corrida encolada del 09/12).
+    const { a, b, enMain } = repos('a', 'b');
     escribir(a, 'content/social/datos/instagram.json', `${JSON.stringify({ fetchedAt: '2026-12-09T15:40:00.000Z', media: [{ id: '1', like_count: 1 }] }, null, 2)}\n`);
     escribir(a, 'content/social/publicado/2026-12-09.json', textoJson({ instagram: ig, youtube: yt }, '{\n  "x": 1\n}\n'));
     escribir(a, 'content/social/tablero.md', tablero({ 2: 'línea 2 (A)', 6: 'línea 6 (A)' }));
@@ -162,9 +188,7 @@ describe('guardar en main (git de verdad)', { timeout: 60_000 }, () => {
   });
 
   it('borrado contra cambio: gana el borrado (una pieza retirada no revive), pero un registro de publicado nunca se borra', () => {
-    const { clonar, existeEnMain, enMain } = repos();
-    const sesion = clonar('sesion');
-    const corrida = clonar('corrida');
+    const { sesion, corrida, existeEnMain, enMain } = repos('sesion', 'corrida');
     git(sesion, 'rm', '--quiet', 'content/social/cola/2026-12-10-3.json', 'content/social/publicado/2026-12-09.json');
     escribir(sesion, 'public/redes/p/2026-12-09/01.jpg', Buffer.from([0, 4, 5, 6]));
     git(sesion, 'commit', '--quiet', '-am', 'Sesión: retira la pieza y vuelve a dibujar la placa');
@@ -182,9 +206,7 @@ describe('guardar en main (git de verdad)', { timeout: 60_000 }, () => {
   });
 
   it('el mismo registro nuevo creado de los dos lados (registro por red ya en main): se unen las redes', () => {
-    const { clonar, enMain } = repos();
-    const registro = clonar('registro');
-    const corrida = clonar('corrida');
+    const { registro, corrida, enMain } = repos('registro', 'corrida');
     escribir(registro, 'content/social/publicado/2026-12-09-2.json', textoJson({ instagram: ig }, '{\n  "x": 1\n}\n'));
     git(registro, 'add', '-A');
     git(registro, 'commit', '--quiet', '-m', '[skip ci] Redes: registro de 2026-12-09-2 (instagram)');
@@ -196,9 +218,7 @@ describe('guardar en main (git de verdad)', { timeout: 60_000 }, () => {
   });
 
   it('binarios que cambiaron los dos (placas): gana esta corrida', () => {
-    const { clonar, origen } = repos();
-    const sesion = clonar('sesion');
-    const corrida = clonar('corrida');
+    const { sesion, corrida, origen } = repos('sesion', 'corrida');
     escribir(sesion, 'public/redes/p/2026-12-09/01.jpg', Buffer.from([0, 9, 9]));
     git(sesion, 'commit', '--quiet', '-am', 'Sesión: placa');
     git(sesion, 'push', '--quiet', 'origin', 'main');
@@ -208,9 +228,7 @@ describe('guardar en main (git de verdad)', { timeout: 60_000 }, () => {
   });
 
   it('sube los commits de pasos anteriores que no llegaron a main y respeta lo que quedó sin commitear', () => {
-    const { clonar, enMain, existeEnMain } = repos();
-    const sesion = clonar('sesion');
-    const corrida = clonar('corrida');
+    const { sesion, corrida, enMain, existeEnMain } = repos('sesion', 'corrida');
     // Un paso anterior commiteó placas pero su push falló.
     escribir(corrida, 'public/redes/p/2026-12-10/01.jpg', Buffer.from([1]));
     git(corrida, 'add', '-A');
@@ -233,9 +251,7 @@ describe('guardar en main (git de verdad)', { timeout: 60_000 }, () => {
   });
 
   it('si otro empuja justo antes del push, vuelve a intentar sobre el main nuevo', () => {
-    const { clonar, enMain } = repos();
-    const otra = clonar('otra');
-    const corrida = clonar('corrida');
+    const { otra, corrida, enMain } = repos('otra', 'corrida');
     escribir(corrida, 'content/social/tablero.md', tablero({ 1: 'línea 1 (corrida)' }));
     const r = guardar({
       cwd: corrida,
@@ -254,8 +270,7 @@ describe('guardar en main (git de verdad)', { timeout: 60_000 }, () => {
   });
 
   it('sin cambios no commitea ni empuja nada', () => {
-    const { clonar, origen } = repos();
-    const corrida = clonar('corrida');
+    const { corrida, origen } = repos('corrida');
     const antes = git(origen, 'rev-parse', 'main');
     expect(guardar({ cwd: corrida, mensaje: 'x', rutas: ['content/social'], ...sinEspera })).toMatchObject({ ok: true, subido: false, commit: false });
     expect(git(origen, 'rev-parse', 'main')).toBe(antes);
