@@ -1,16 +1,17 @@
 // Parte del orquestador (COO de Che, hagamos; dueño, 08/12/2026: "que todo sea un relojito y si falta algo me
 // dice a mí"). Junta en una sola página si cada robot y agente cumplió, si las publicaciones de hoy salieron en las
-// 5 redes, si la cola de las próximas 24 h está lista, la salud de producción y los números (rebote, permanencia,
-// Google, Bing, IAs, redes). Escribe content/orquestador/parte.md y parte.json. No arregla nada: eso lo hace el
-// agente orquestador (.claude/agents/orquestador.md) despachando a cada responsable.
+// 5 redes, la puntualidad de la semana, si la cola de las próximas 24 h está lista, la salud de producción y los
+// números (rebote, permanencia, Google, Bing, IAs, redes). Escribe content/orquestador/parte.md y parte.json. No
+// arregla nada: eso lo hace el agente orquestador (.claude/agents/orquestador.md) despachando a cada responsable.
 //
 //   node scripts/orquestador.mjs [--sin-red] [--estricto]   → --estricto sale con error si algo está en rojo
 import { execFileSync } from 'node:child_process';
 import { existsSync, mkdirSync, readFileSync, readdirSync, writeFileSync } from 'node:fs';
 import {
-  AMARILLO, ROJO, SENALES, VERDE, armarParte, evaluarAgenda, evaluarFuentesAgenda, peor, evaluarGuardian, evaluarSenal, evaluarTurnos, fechaBitacora, kpis, pedidosAlDueno,
+  AMARILLO, ROJO, SENALES, VERDE, armarParte, evaluarAgenda, evaluarFuentesAgenda, peor, evaluarGuardian, evaluarPuntualidad, evaluarSenal, evaluarTurnos, fechaBitacora, kpis, pedidosAlDueno,
 } from './lib/orquestador.mjs';
 import { faltantes, reservasFeriados, MIN_RESERVAS_FERIADO } from './social/cobertura.mjs';
+import { DESDE_GRILLA_6, medir, resumir, sumarDias } from './social/puntualidad.mjs';
 import { SLOT_STEM, slotsFor } from './social/validate.mjs';
 
 const SITE = 'https://www.chehagamos.com';
@@ -62,6 +63,21 @@ const senales = SENALES.map((s) =>
 // 2) Redes: lo que ya tenía que salir hoy y la cola de las próximas 24 h
 const turnosHoy = slotsFor(hoy).map((h) => ({ fecha: hoy, hora: h, stem: `${hoy}${SLOT_STEM[h] ?? ''}` }));
 const turnos = evaluarTurnos(turnosHoy, (stem) => leerJson(`content/social/publicado/${stem}.json`), hora);
+// La semana completa anterior (sin hoy), desde que rige la grilla de 6 turnos: en hora por red y la misma pieza dos
+// veces a la vista (auditoría RED-01 y RED-02, 10/12/2026). El detalle, con node scripts/social/puntualidad.mjs.
+let puntualidad = null;
+{
+  const desde = [sumarDias(hoy, -7), DESDE_GRILLA_6].sort().at(-1);
+  const hasta = sumarDias(hoy, -1);
+  if (desde <= hasta) {
+    try {
+      const m = medir(desde, hasta, { ahora: now });
+      puntualidad = evaluarPuntualidad(resumir(m.filas).porRed, m.perdidos, { desde, hasta });
+    } catch (e) {
+      puntualidad = { estado: AMARILLO, nota: `no se pudo medir (${e.message.slice(0, 120)})` };
+    }
+  }
+}
 const leerCola = (stem) => leerJson(`content/social/cola/${stem}.json`);
 let cobertura;
 let feriados = [];
@@ -158,13 +174,13 @@ const pedidos = pedidosAlDueno(
   ),
 );
 
-const { general, md } = armarParte({ fecha: hoy, hora, senales, turnos, cobertura, feriados, guardian, kpi, produccion, pedidos, avisos, agenda });
+const { general, md } = armarParte({ fecha: hoy, hora, senales, turnos, cobertura, feriados, guardian, kpi, produccion, pedidos, avisos, agenda, puntualidad });
 mkdirSync('content/orquestador', { recursive: true });
 writeFileSync('content/orquestador/parte.md', md);
 writeFileSync(
   'content/orquestador/parte.json',
-  `${JSON.stringify({ generadoEn: new Date(now).toISOString(), fecha: hoy, hora, general, senales, turnos, cobertura, feriados, guardian, produccion, kpi, agenda, pedidos, avisos }, null, 2)}\n`,
+  `${JSON.stringify({ generadoEn: new Date(now).toISOString(), fecha: hoy, hora, general, senales, turnos, puntualidad, cobertura, feriados, guardian, produccion, kpi, agenda, pedidos, avisos }, null, 2)}\n`,
 );
-const rojos = senales.filter((s) => s.estado === ROJO).length + [turnos, cobertura, guardian, kpi, produccion, agenda].filter((x) => x.estado === ROJO).length;
+const rojos = senales.filter((s) => s.estado === ROJO).length + [turnos, puntualidad, cobertura, guardian, kpi, produccion, agenda].filter((x) => x?.estado === ROJO).length;
 console.log(`Parte ${hoy} ${hora}: ${general} (${rojos} en rojo) → content/orquestador/parte.md`);
 if (rojos && process.argv.includes('--estricto')) process.exit(1);

@@ -2,7 +2,7 @@ import { describe, expect, it } from 'vitest';
 // @ts-expect-error módulo JS de scripts sin tipos
 import { agruparFuentes, fuenteDe } from '../../scripts/lib/fuentes-trafico.mjs';
 // @ts-expect-error módulo JS de scripts sin tipos
-import { AMARILLO, ROJO, SENALES, VERDE, armarParte, evaluarAgenda, evaluarFuentesAgenda, evaluarGuardian, evaluarSenal, evaluarTurnos, fechaBitacora, kpis, pedidosAlDueno } from '../../scripts/lib/orquestador.mjs';
+import { AMARILLO, ROJO, SENALES, VERDE, armarParte, evaluarAgenda, evaluarFuentesAgenda, evaluarGuardian, evaluarPuntualidad, evaluarSenal, evaluarTurnos, fechaBitacora, kpis, pedidosAlDueno } from '../../scripts/lib/orquestador.mjs';
 
 describe('fuentes de tráfico', () => {
   it('separa Google, Bing, IAs, redes y directo', () => {
@@ -139,6 +139,54 @@ describe('parte del orquestador', () => {
     expect(general).toBe(ROJO);
     expect(md).toContain('sin correr hace 102 h');
     expect(md).toContain('Para charlar con el dueño');
+  });
+
+  it('la puntualidad de la semana entra a Redes y al estado general (auditoría RED-01 y RED-02)', () => {
+    const base = {
+      fecha: hoy,
+      hora: '16:00',
+      senales: [],
+      turnos: { estado: VERDE, vencidos: 3, problemas: [] },
+      cobertura: { estado: VERDE, nota: 'ok' },
+      feriados: [],
+      guardian: { estado: VERDE, nota: 'ok' },
+      kpi: { estado: VERDE, filas: [], alertas: [] },
+      produccion: { estado: VERDE, nota: 'ok' },
+      pedidos: [],
+    };
+    expect(armarParte(base).md).not.toContain('Puntualidad de la semana');
+    const { general, md } = armarParte({ ...base, puntualidad: { estado: AMARILLO, nota: '88 % en hora' } });
+    expect(general).toBe(AMARILLO);
+    expect(md).toContain(`- ${AMARILLO} Puntualidad de la semana: 88 % en hora`);
+  });
+});
+
+describe('puntualidad de la semana', () => {
+  const red = (esperadas: number, en_hora: number) => ({ esperadas, en_hora, tarde: [], antes: 0, omitida: 0, nunca: 0, pendiente: 0 });
+  const rango = { desde: '2026-12-10', hasta: '2026-12-16' };
+
+  it('verde con todas las redes en hora al 90 % o más y nada repetido', () => {
+    const r = evaluarPuntualidad({ instagram: red(42, 41), youtube: red(42, 38), threads: red(0, 0) }, { repetidos: [], instagramRepetidos: [] }, rango);
+    expect(r.estado).toBe(VERDE);
+    expect(r.nota).toContain('10/12 al 16/12: 94 % en hora (79 de 84; Instagram 98 %, YouTube 90 %)');
+    expect(r.nota).not.toContain('Threads');
+  });
+
+  it('amarillo por debajo del 90 %; rojo por debajo del 70 % o con la misma pieza dos veces a la vista', () => {
+    expect(evaluarPuntualidad({ youtube: red(10, 8) }, {}, rango).estado).toBe(AMARILLO);
+    expect(evaluarPuntualidad({ youtube: red(10, 6) }, {}, rango).estado).toBe(ROJO);
+    expect(evaluarPuntualidad({ youtube: red(10, 10) }, { repetidos: [{ titulo: 'x', ids: ['a', 'b'] }] }, rango).estado).toBe(ROJO);
+    expect(evaluarPuntualidad({ instagram: red(10, 10) }, { instagramRepetidos: [{ linea: 'x', ids: ['1', '2'] }] }, rango).estado).toBe(ROJO);
+  });
+
+  it('lo que está en la red sin registro se cuenta pero no cambia el color', () => {
+    const r = evaluarPuntualidad({ instagram: red(10, 10) }, { instagramSinRegistro: [{ id: '1' }] }, rango);
+    expect(r.estado).toBe(VERDE);
+    expect(r.nota).toContain('En la red sin registro: 1.');
+  });
+
+  it('sin piezas para medir, amarillo', () => {
+    expect(evaluarPuntualidad({}, {}, rango).estado).toBe(AMARILLO);
   });
 });
 

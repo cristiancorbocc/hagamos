@@ -130,6 +130,32 @@ export function evaluarTurnos(turnos, publicado, ahora) {
   return { estado, vencidos: vencidos.length, problemas };
 }
 
+const NOMBRE_RED = { instagram: 'Instagram', facebook: 'Facebook', tiktok: 'TikTok (bandeja)', youtube: 'YouTube', threads: 'Threads' };
+
+/**
+ * Semana de puntualidad (auditoría RED-01 y RED-02, 10/12/2026): `porRed` y `perdidos` de scripts/social/puntualidad.mjs
+ * (resumir y medir). Rojo: alguna red por debajo del 70 % en hora o la misma pieza dos veces a la vista (YouTube o
+ * Instagram); amarillo: alguna red por debajo del 90 %; verde, lo demás. Lo que está en la red sin registro se cuenta
+ * pero no cambia el color: también lo deja una copia borrada a mano.
+ */
+export function evaluarPuntualidad(porRed, perdidos = {}, { desde = '', hasta = '' } = {}) {
+  const redes = Object.entries(porRed ?? {}).filter(([, g]) => g?.esperadas);
+  const rango = desde && hasta ? `${desde.slice(8, 10)}/${desde.slice(5, 7)} al ${hasta.slice(8, 10)}/${hasta.slice(5, 7)}` : 'la semana';
+  if (!redes.length) return { estado: AMARILLO, nota: `${rango}: sin piezas para medir.` };
+  const enHora = (g) => Math.round((g.en_hora / g.esperadas) * 100);
+  const total = redes.reduce((s, [, g]) => s + g.esperadas, 0);
+  const bien = redes.reduce((s, [, g]) => s + g.en_hora, 0);
+  const peor = Math.min(...redes.map(([, g]) => enHora(g)));
+  const repetidos = (perdidos.repetidos?.length ?? 0) + (perdidos.instagramRepetidos?.length ?? 0);
+  const sinRegistro = (perdidos.youtubeSinRegistro?.length ?? 0) + (perdidos.instagramSinRegistro?.length ?? 0);
+  const estado = repetidos || peor < 70 ? ROJO : peor < 90 ? AMARILLO : VERDE;
+  const detalle = redes.map(([r, g]) => `${NOMBRE_RED[r] ?? r} ${enHora(g)} %`).join(', ');
+  return {
+    estado,
+    nota: `${rango}: ${Math.round((bien / total) * 100)} % en hora (${bien} de ${total}; ${detalle}). Misma pieza dos veces a la vista: ${repetidos}. En la red sin registro: ${sinRegistro}. Detalle: \`node scripts/social/puntualidad.mjs\`.`,
+  };
+}
+
 const pct = (a, b) => (b ? Math.round(((a - b) / b) * 100) : null);
 const flecha = (d) => (d == null ? '' : d > 0 ? ` (▲ ${d} %)` : d < 0 ? ` (▼ ${Math.abs(d)} %)` : ' (=)');
 
@@ -249,8 +275,8 @@ export function pedidosAlDueno(textos) {
 }
 
 /** Arma content/orquestador/parte.md. */
-export function armarParte({ fecha, hora, senales, turnos, cobertura, feriados, guardian, kpi, produccion, pedidos, avisos = [], agenda = null }) {
-  const general = peor(...senales.map((s) => s.estado), turnos.estado, cobertura.estado, guardian.estado, kpi.estado, produccion.estado, agenda?.estado ?? VERDE);
+export function armarParte({ fecha, hora, senales, turnos, cobertura, feriados, guardian, kpi, produccion, pedidos, avisos = [], agenda = null, puntualidad = null }) {
+  const general = peor(...senales.map((s) => s.estado), turnos.estado, cobertura.estado, guardian.estado, kpi.estado, produccion.estado, agenda?.estado ?? VERDE, puntualidad?.estado ?? VERDE);
   const L = [
     `# Parte del orquestador · ${fecha} ${hora} (Buenos Aires)`,
     '',
@@ -263,6 +289,7 @@ export function armarParte({ fecha, hora, senales, turnos, cobertura, feriados, 
     '',
     `- ${turnos.estado} Turnos de hoy ya vencidos: ${turnos.vencidos}${turnos.problemas.length ? '' : ', todos salieron en las 5 redes'}.`,
     ...turnos.problemas.map((p) => `  - ${p.hora} (\`publicado/${p.stem}.json\`): ${p.falta}`),
+    ...(puntualidad ? [`- ${puntualidad.estado} Puntualidad de la semana: ${puntualidad.nota}`] : []),
     `- ${cobertura.estado} Cola de las próximas 24 h: ${cobertura.nota}`,
     ...(feriados.length ? feriados.map((f) => `  - ${f}`) : []),
     '',

@@ -43,7 +43,10 @@ la evidencia (archivo, número, captura), qué es "terminado" y cómo lo vas a v
 ### 1. Parte (5 min)
 `git fetch --unshallow 2>/dev/null; git pull --rebase --autostash origin main`, `npm ci` y
 `node scripts/orquestador.mjs`. Leé `content/orquestador/parte.md`: semáforo de cada robot y agente, turnos de redes
-de hoy (¿salieron en las 5 redes y a horario?), cola de las próximas 24 h, producción, robot guardián y números.
+de hoy (¿salieron en las 5 redes y a horario?), puntualidad de la semana, cola de las próximas 24 h, producción,
+robot guardián y números. La puntualidad de la semana (desde el 10/12/2026, auditoría RED-01 y RED-02) en rojo es una
+red por debajo del 70 % en hora o la misma pieza dos veces a la vista: el detalle sale de
+`node scripts/social/puntualidad.mjs` y va a ingeniería de redes con la red, el turno y la pieza.
 Después mirá los **avisos de robot caído** abiertos (etiqueta `alarma`; los abre `alarma.yml` cada 15 min y le llegan al
 dueño por mail a chehagamos@gmail.com, dueño 09/12/2026):
 `curl -s "https://api.github.com/repos/cristiancorbocc/hagamos/issues?labels=alarma&state=open"`. Cada uno es un rojo
