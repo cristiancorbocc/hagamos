@@ -271,31 +271,30 @@ jobs:
           node scripts/social/reels-prueba.mjs > /dev/null
           node scripts/social/youtube-learnings.mjs > /dev/null
           node scripts/social/cobertura.mjs
+      # Cada llave renovada se guarda en Secrets y deja una anotación, que se lee por la API pública (el log no): notice
+      # si se guardó y warning si no. Hasta el 10/12/2026 un `gh secret set` que fallaba dentro de un `&&` no frenaba el
+      # paso (bash -e no corta ahí) y nadie se enteraba. Con GH_SECRETS_TOKEN vencido se perdían sin aviso las llaves
+      # renovadas de Threads, TikTok y Pinterest (Pinterest rota la suya en cada renovación: la vieja ya no sirve).
       - name: Guardar tokens renovados
         if: always()
         env:
           GH_TOKEN: ${{ secrets.GH_SECRETS_TOKEN }}
         run: |
-          if [ -s "$RUNNER_TEMP/ig_token" ]; then
-            if [ -n "$GH_TOKEN" ]; then gh secret set IG_TOKEN < "$RUNNER_TEMP/ig_token" && echo "Token de Instagram renovado y guardado.";
-            else echo "::warning::Token de Instagram renovado pero sin GH_SECRETS_TOKEN para guardarlo: vence en 60 días."; fi
-          fi
-          if [ -s "$RUNNER_TEMP/tt_refresh" ]; then
-            if [ -n "$GH_TOKEN" ]; then gh secret set TIKTOK_REFRESH_TOKEN < "$RUNNER_TEMP/tt_refresh" && echo "Token de TikTok guardado.";
-            else echo "::warning::TikTok entregó un token nuevo y no se pudo guardar (falta GH_SECRETS_TOKEN)."; fi
-          fi
-          if [ -s "$RUNNER_TEMP/tt_empresa_refresh" ]; then
-            if [ -n "$GH_TOKEN" ]; then gh secret set TIKTOK_EMPRESA_REFRESH_TOKEN < "$RUNNER_TEMP/tt_empresa_refresh" && echo "Token de TikTok para empresas guardado.";
-            else echo "::warning::TikTok para empresas entregó un token nuevo y no se pudo guardar (falta GH_SECRETS_TOKEN)."; fi
-          fi
-          if [ -s "$RUNNER_TEMP/th_token" ]; then
-            if [ -n "$GH_TOKEN" ]; then gh secret set THREADS_ACCESS_TOKEN < "$RUNNER_TEMP/th_token" && echo "Token de Threads renovado y guardado.";
-            else echo "::warning::Token de Threads renovado pero sin GH_SECRETS_TOKEN para guardarlo: vence en 60 días."; fi
-          fi
-          if [ -s "$RUNNER_TEMP/pin_refresh" ]; then
-            if [ -n "$GH_TOKEN" ]; then gh secret set PINTEREST_REFRESH_TOKEN < "$RUNNER_TEMP/pin_refresh" && echo "Token de Pinterest guardado.";
-            else echo "::warning::Pinterest entregó un token nuevo y no se pudo guardar (falta GH_SECRETS_TOKEN)."; fi
-          fi
+          guardar() { # guardar <archivo en RUNNER_TEMP> <secreto> <red> <qué pasa si no se guarda>
+            [ -s "$RUNNER_TEMP/$1" ] || return 0
+            if [ -z "$GH_TOKEN" ]; then
+              echo "::warning title=Llaves de redes::$3 entregó una llave nueva y no se guardó en $2: falta GH_SECRETS_TOKEN. $4"
+            elif gh secret set "$2" < "$RUNNER_TEMP/$1" > /dev/null; then
+              echo "::notice title=Llaves de redes::$3: llave nueva guardada en $2."
+            else
+              echo "::warning title=Llaves de redes::$3: la llave nueva NO se guardó en $2 (falló gh secret set: ¿GH_SECRETS_TOKEN vencido o sin permiso de Secrets?). $4"
+            fi
+          }
+          guardar ig_token IG_TOKEN Instagram "La de ahora vence en 60 días."
+          guardar tt_refresh TIKTOK_REFRESH_TOKEN TikTok "La próxima corrida puede pedir reconectar."
+          guardar tt_empresa_refresh TIKTOK_EMPRESA_REFRESH_TOKEN "TikTok para empresas" "La próxima corrida puede pedir reconectar."
+          guardar th_token THREADS_ACCESS_TOKEN Threads "La de ahora vence en 60 días."
+          guardar pin_refresh PINTEREST_REFRESH_TOKEN Pinterest "La próxima corrida va a dar invalid grant: hay que reconectar."
           rm -f "$RUNNER_TEMP/ig_token" "$RUNNER_TEMP/tt_refresh" "$RUNNER_TEMP/tt_empresa_refresh" "$RUNNER_TEMP/th_token" "$RUNNER_TEMP/pin_refresh"
       # Guardado del turno (y de todo paso anterior que no llegó a main): scripts/social/guardar.mjs hace commit, rebase
       # sobre el main de ahora y push, con 4 intentos. Si choca con lo que empujó otra sesión o rutina, el choque se

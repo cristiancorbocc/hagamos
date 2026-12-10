@@ -45,6 +45,20 @@ describe('credenciales de git en los flujos (auditoría SEG-02)', () => {
   it('redes.yml ya no lee las claves de X (red descartada el 07/12/2026)', () => {
     expect(readFileSync(`${DIR}/redes.yml`, 'utf8')).not.toMatch(/(secrets|vars)\.X_/);
   });
+
+  it('cada llave renovada avisa si se guardó o no: ningún gh secret set suelto ni dentro de un &&', () => {
+    // bash -e no corta por un comando que falla dentro de un &&: el paso quedaba en verde y la llave se perdía sin
+    // aviso (10/12/2026). Se guarda solo con la función guardar(), que deja un notice o un warning.
+    for (const { f, texto } of flujos) {
+      const lineas = sinComentarios(texto).split('\n').filter((l) => l.includes('gh secret set') && !/^\s*echo /.test(l));
+      for (const l of lineas) expect(l, f).toMatch(/^\s+elif gh secret set "\$2" < "\$RUNNER_TEMP\/\$1" > \/dev\/null; then$/);
+    }
+    const paso = pasosDeWorkflow(readFileSync(`${DIR}/redes.yml`, 'utf8')).find((p: string) => p.includes('name: Guardar tokens renovados'));
+    expect(paso).toContain('::notice title=Llaves de redes::');
+    expect(paso).toContain('::warning title=Llaves de redes::$3: la llave nueva NO se guardó');
+    for (const secreto of ['IG_TOKEN', 'TIKTOK_REFRESH_TOKEN', 'TIKTOK_EMPRESA_REFRESH_TOKEN', 'THREADS_ACCESS_TOKEN', 'PINTEREST_REFRESH_TOKEN'])
+      expect(paso).toMatch(new RegExp(`\\n\\s+guardar \\w+ ${secreto} `));
+  });
 });
 
 describe('git-token: el token del paso solo por entorno', () => {
