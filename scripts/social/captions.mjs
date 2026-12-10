@@ -7,6 +7,7 @@ import { existsSync, readFileSync, readdirSync, writeFileSync } from 'node:fs';
 import { QUEUE_FILE } from './validate.mjs';
 import { postCredits, withPlayedMusic } from './musica.mjs';
 import { cortarPorPalabra } from './buenas-practicas.mjs';
+import { linkMedido, medirLinks, tieneLinkA } from './link-medido.mjs';
 
 const esc = (s) => String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
 const DAYS = ['domingo', 'lunes', 'martes', 'miércoles', 'jueves', 'viernes', 'sábado'];
@@ -20,14 +21,12 @@ export const storyLink = (link) => {
   return u.toString();
 };
 
-/** Link con UTM para medir en GA4 lo que llega desde YouTube (canal Organic Video / Organic Social). */
-export const youtubeLink = (link) => {
-  const u = new URL(link);
-  u.searchParams.set('utm_source', 'youtube');
-  u.searchParams.set('utm_medium', 'social');
-  u.searchParams.set('utm_campaign', 'shorts');
-  return u.toString();
-};
+/**
+ * Link de la descripción de YouTube, limpio a la vista (dueño, 09/12/2026: «quedan horribles las utms»):
+ * https://www.chehagamos.com/yt/<ruta>. El sitio lo lleva con 302 a la ruta con utm_source=youtube, utm_medium=social y
+ * utm_campaign=shorts, las de siempre (link-medido.mjs y functions/_middleware.ts): GA4 sigue midiendo igual.
+ */
+export const youtubeLink = (link) => linkMedido(link, 'youtube');
 
 /** Título y descripción para YouTube Shorts (solo publicaciones con video). Título hasta 100 caracteres. */
 export function youtubeText(post) {
@@ -37,11 +36,12 @@ export function youtubeText(post) {
   // El #Shorts va una sola vez, aunque el título propio ya lo traiga.
   // Buenas prácticas (08/12/2026): el título se corta por palabra (nunca "Recol #Shorts") y entra en los 100 de YouTube.
   const title = `${cortarPorPalabra(base.replace(/\s*#shorts/gi, ''), 100 - ' #Shorts'.length)} #Shorts`;
-  // En YouTube el link va en la misma descripción: "(link en la bio)" no aplica.
-  const body = (post.youtube?.description ?? post.instagram?.caption ?? post.tiktok?.caption ?? '').replace(/\s*\(link en la bio\)/gi, '');
-  const description = [body, post.link ? `Todo el plan: ${youtubeLink(post.link)}` : '', postCredits(post) ?? '']
-    .filter(Boolean)
-    .join('\n\n');
+  // En YouTube el link va en la misma descripción: "(link en la bio)" no aplica. Todo link al sitio sale corto y medido,
+  // y el del plan va una sola vez: si el texto ya lo trae, no se suma "Todo el plan:".
+  const crudo = (post.youtube?.description ?? post.instagram?.caption ?? post.tiktok?.caption ?? '').replace(/\s*\(link en la bio\)/gi, '');
+  const body = medirLinks(crudo, 'youtube');
+  const plan = post.link && !tieneLinkA(body, post.link) ? `Todo el plan: ${youtubeLink(post.link)}` : '';
+  const description = [body, plan, postCredits(post) ?? ''].filter(Boolean).join('\n\n');
   return { title, description };
 }
 

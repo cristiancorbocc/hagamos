@@ -39,8 +39,9 @@ Horas de Buenos Aires (UTC−3).
   - **Facebook:** muestra `www.chehagamos.com/fb/<ruta>` una sola vez (antes salía dos veces: uno sin medir y otro
     con la UTM).
   - **Threads:** lleva el link solo en la tarjeta, con la UTM.
-  - **Medición:** el sitio lleva `/fb/…` y `/th/…` con 302 a la ruta con las mismas UTM de siempre (mismos prefijos
-    que las bios).
+  - **YouTube:** la descripción muestra `www.chehagamos.com/yt/<ruta>` una sola vez (también salía dos veces).
+  - **Medición:** el sitio lleva `/fb/…`, `/th/…` y `/yt/…` con 302 a la ruta con las mismas UTM de siempre (mismos
+    prefijos que las bios).
 - **09/12 — Check local más liviano** (`src/social/registro.test.ts` y `guardar.test.ts`): las pruebas con git de verdad copian una semilla armada una vez por archivo y tardan la mitad (registro, con la suite entera: la más lenta, de 27 a 14 s; guardar: de 471 a 269 procesos de git y la más lenta, de 13 a 6 s); la espera de 120 s queda explícita en los dos.
 - **09/12 noche — Redes sin rojos falsos** (dueño): el guardado reintenta y resuelve los choques solo (`guardar.mjs`;
   publicado nunca se pierde). El tope del canal de YouTube sale en amarillo; rojo solo para la pieza que se queda sin
@@ -137,8 +138,9 @@ Horas de Buenos Aires (UTC−3).
 0. 10/12 ~05:30: confirmar que la corrida de las 03:30 (la primera con `test:agenda`) publicó y escribió el bloque de repetidos.
 0a. Cuando el mail de avisos de GitHub sea chehagamos@gmail.com: prender `alarma.yml` (descomentar el cron) y que el orquestador despache cada aviso.
 0b. 10/12: que la rutina de las 01:00 haga los dos modos (bitácora con "Ticketeras" y la lista de búsquedas) y ataque ferias, gastronomía y stand-up desde la agenda mensual de la Ciudad y LINDA; posible script que lea la hora de AllAccess (`startDateString`) solo.
-0e. 11/12: en GA4, que las visitas de los posts sigan llegando como `facebook / social / pagina` y
-   `threads / social / perfil` con los links cortos, y que baje `facebook.com / referral` (el link sin medir ya no sale).
+0e. 11/12: en GA4, que las visitas de los posts sigan llegando como `facebook / social / pagina`,
+   `threads / social / perfil` y `youtube / social / shorts` con los links cortos, y que bajen `facebook.com / referral`
+   y `youtube.com / referral` (el link sin medir ya no sale).
 1. 09/12 en adelante: en GA, `blog_cta` (arriba contra final) y el test (cuántos llegan al resultado) con la medición
    ya limpia; comparar las sesiones desde Argentina contra la semana anterior.
 2. SEO: el 1/1 tiene 8 planes, justo el mínimo (el 24/12, 9): el curador suma más para esos días. Medir Google por fecha el 26/12, 02/01 y 07/01. Faltan los findes de enero.

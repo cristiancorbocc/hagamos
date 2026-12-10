@@ -55,7 +55,9 @@ inventado); `validate.mjs` revisa los cinco copys, Threads incluido aunque lo ar
 - Sube el robot (hasta 5 por día; la cuota se renueva a las 05:00 de Buenos Aires). Lo del día tiene prioridad.
 - `youtube.title` (≤ 70 caracteres; el robot suma "#Shorts"): la búsqueda real adelante ("Qué hacer en San Telmo un
   domingo"), sin clickbait. Si vence rápido, que diga la fecha.
-- `youtube.description`: 1 o 2 frases con la búsqueda y el barrio; 2 o 3 hashtags. El robot agrega link medido y crédito de la música.
+- `youtube.description`: 1 o 2 frases con la búsqueda y el barrio; 2 o 3 hashtags. El link va una sola vez: si lo
+  escribís (`https://www.chehagamos.com/<ruta>`), el robot lo acorta y lo mide (`/yt/<ruta>`); si no, suma "Todo el
+  plan:" al final. Nunca UTM a la vista (dueño, 09/12/2026). El robot agrega el crédito de la música.
 - El robot suma cada video a la lista de su serie (Finde en CABA, Radar de Barrio o Sin Auto) y pone la portada
   oficial como miniatura; si YouTube la rechaza (canal sin verificar), el video sale igual.
 - Número a mirar: **vistas** (`datos/youtube.json`). Los lunes, qué títulos y temas traen vistas → `aprendizajes.md`

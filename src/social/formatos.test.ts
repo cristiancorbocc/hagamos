@@ -145,7 +145,8 @@ describe('ocho turnos por día y YouTube Shorts', () => {
     const yt = youtubeText(ejemplo('versus'));
     expect(yt.title).toBe('¿Tigre o Jardín Japonés? #Shorts');
     expect(yt.title.length).toBeLessThanOrEqual(100);
-    expect(yt.description).toContain('utm_source=youtube');
+    expect(yt.description).toContain('https://www.chehagamos.com/yt/');
+    expect(yt.description).not.toContain('utm_');
     expect(yt.description).toContain('Kevin MacLeod');
     expect(youtubeText({ slides: [], instagram: { format: 'carousel' } })).toBeNull();
   });

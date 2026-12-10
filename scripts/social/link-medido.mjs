@@ -1,6 +1,7 @@
-// Links que la gente lee en los posts de Facebook y Threads (dueño, 09/12/2026: «quedan horribles las utms»).
-// El post muestra https://www.chehagamos.com/fb/<ruta> (o /th/<ruta>) y el sitio lo lleva con 302 a /<ruta> con la UTM
-// de esa red (functions/_middleware.ts, linkDePost): el link se lee limpio y GA4 sigue sabiendo de qué red vino.
+// Links que la gente lee en los posts de Facebook y Threads y en la descripción de los Shorts de YouTube (dueño,
+// 09/12/2026: «quedan horribles las utms»). El post muestra https://www.chehagamos.com/fb/<ruta> (o /th/<ruta>, o
+// /yt/<ruta>) y el sitio lo lleva con 302 a /<ruta> con la UTM de esa red (functions/_middleware.ts, linkDePost): el
+// link se lee limpio y GA4 sigue sabiendo de qué red vino.
 // Sin UTM y midiendo por referrer no alcanzaba: en GA4 (25/11 al 09/12) 3 de las 4 visitas de Threads llegaron con
 // referrer de facebook.com, así que Threads se habría mezclado con Facebook.
 // Si una ruta no entra en el patrón del middleware (mayúsculas, acentos, puntos…), va el link largo con la UTM: nunca un
@@ -12,6 +13,7 @@ export const SITE = 'https://www.chehagamos.com';
 export const REDES_MEDIDAS = {
   facebook: { prefijo: 'fb', utm: { utm_source: 'facebook', utm_medium: 'social', utm_campaign: 'pagina' } },
   threads: { prefijo: 'th', utm: { utm_source: 'threads', utm_medium: 'social', utm_campaign: 'perfil' } },
+  youtube: { prefijo: 'yt', utm: { utm_source: 'youtube', utm_medium: 'social', utm_campaign: 'shorts' } },
 };
 
 /** Ruta de una página que el middleware acepta: de 1 a 6 tramos de [a-z0-9-] que empiezan con letra o número. */
@@ -56,7 +58,7 @@ export function paginaDe(link) {
   const tramos = u.pathname.split('/').filter(Boolean);
   if (RESERVADOS.has(tramos[0])) {
     if (tramos.length === 1 || !PREFIJOS.has(tramos[0])) return null;
-    tramos.shift(); // ya era corto (/fb/… o /th/…): se rearma con el prefijo de la red que corresponde
+    tramos.shift(); // ya era corto (/fb/…, /th/… o /yt/…): se rearma con el prefijo de la red que corresponde
   }
   const ruta = `/${tramos.join('/')}`;
   if (!RUTA.test(ruta)) return null;

@@ -1,12 +1,15 @@
 # DECISIONS — MVP local HAGAMOS (2026-11-10)
 
-## Redes: links de los posts de Facebook y Threads sin UTM a la vista (09/12/2026, dueño)
+## Redes: links de los posts de Facebook, Threads y YouTube sin UTM a la vista (09/12/2026, dueño)
 
 El dueño, sobre las bios: «Quedan horribles las utms en el link de las bios, ¿no hay otra forma?». Vale también para
 los posts.
 - **Elegido:** link corto por red con redirección (`/fb/<ruta>` y `/th/<ruta>` → 302 a `/<ruta>` con la UTM de siempre;
   `linkDePost` en `functions/_middleware.ts`). Usa los mismos prefijos que las bios: `/fb` solo es la bio, y
   `/fb/<ruta>` es un post. Threads además deja el link solo en la tarjeta (`link_attachment`).
+- **YouTube** (esa misma noche; dueño: «Sí, hacelo acá»): la descripción de cada Short muestra `/yt/<ruta>` una sola
+  vez, con la UTM de siempre (`youtube / social / shorts`). Tenía el mismo doble link que Facebook: el del texto, sin
+  medir, y "Todo el plan:" con la UTM.
 - **Descartado, medir por referrer sin UTM:** en GA4 (25/11 al 09/12), 3 de las 4 visitas de Threads llegaron con
   referrer de `facebook.com`, así que Threads se habría mezclado con Facebook. Facebook también perdía el detalle
   post / otra cosa.

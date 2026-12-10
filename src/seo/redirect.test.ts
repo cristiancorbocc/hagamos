@@ -165,18 +165,21 @@ describe('copia oculta de un plan repetido: 301 a la que se ve', () => {
   });
 });
 
-// Links de los posts de Facebook y Threads (dueño, 09/12/2026: «quedan horribles las utms»): el post muestra
-// www.chehagamos.com/fb/<ruta> o /th/<ruta> y el sitio la lleva con 302 a la ruta con la UTM de la red.
-describe('links de los posts: /fb/<ruta> y /th/<ruta> van con 302 a la ruta con la UTM de la red', () => {
+// Links de los posts de Facebook, Threads y YouTube (dueño, 09/12/2026: «quedan horribles las utms»): el post muestra
+// www.chehagamos.com/fb/<ruta>, /th/<ruta> o /yt/<ruta> y el sitio la lleva con 302 a la ruta con la UTM de la red.
+describe('links de los posts: /fb/<ruta>, /th/<ruta> y /yt/<ruta> van con 302 a la ruta con la UTM de la red', () => {
   const SITIO = 'https://www.chehagamos.com';
   const FB = 'utm_source=facebook&utm_medium=social&utm_campaign=pagina';
   const TH = 'utm_source=threads&utm_medium=social&utm_campaign=perfil';
+  const YT = 'utm_source=youtube&utm_medium=social&utm_campaign=shorts';
 
   it('cada red lleva a la misma ruta con las UTM de siempre (las de los links largos), con o sin barra final', () => {
     expect(linkDePost(`${SITIO}/fb/agenda/cur-tango-gala-tango`)).toBe(`${SITIO}/agenda/cur-tango-gala-tango?${FB}`);
     expect(linkDePost(`${SITIO}/th/lugares/el-globo`)).toBe(`${SITIO}/lugares/el-globo?${TH}`);
+    expect(linkDePost(`${SITIO}/yt/lugares/tipo/bares-notables`)).toBe(`${SITIO}/lugares/tipo/bares-notables?${YT}`);
     expect(linkDePost(`${SITIO}/fb/lugares/tipo/museos/`)).toBe(`${SITIO}/lugares/tipo/museos?${FB}`);
     expect(linkDePost(`${SITIO}/th/en/places`)).toBe(`${SITIO}/en/places?${TH}`);
+    expect(linkDePost(`${SITIO}/yt/lugares/`)).toBe(`${SITIO}/lugares?${YT}`);
   });
 
   it('conserva los filtros y el fbclid, y la UTM de la red reemplaza a cualquier otra', () => {
@@ -186,16 +189,21 @@ describe('links de los posts: /fb/<ruta> y /th/<ruta> van con 302 a la ruta con 
     expect(linkDePost('https://abc123.hagamos.pages.dev/th/blog/que-hacer-en-san-telmo')).toBe(`https://abc123.hagamos.pages.dev/blog/que-hacer-en-san-telmo?${TH}`);
   });
 
-  it('solo /fb/ y /th/ seguidos de una ruta interna bien formada; todo lo demás no se toca', () => {
+  it('solo /fb/, /th/ y /yt/ seguidos de una ruta interna bien formada; todo lo demás no se toca', () => {
     for (const ruta of [
       '/',
       '/fb',
       '/fb/',
       '/th',
+      '/yt',
+      '/yt/',
       '/fbx/agenda',
       '/f/agenda/hoy',
       '/ig/agenda/hoy',
+      '/tt/agenda/hoy',
       '/FB/agenda/hoy',
+      '/YT/agenda/hoy',
+      '/yt/agenda.html',
       '/fb/Agenda/hoy',
       '/fb/-agenda',
       '/fb/agenda.html',
@@ -211,7 +219,7 @@ describe('links de los posts: /fb/<ruta> y /th/<ruta> van con 302 a la ruta con 
   });
 
   it('sin redirección abierta: nunca a otro sitio, aunque la URL lo intente', () => {
-    for (const ruta of ['/fb//evil.example', '/fb/%2F%2Fevil.example', '/fb/\\evil.example', '/th/%5Cevil.example', '/fb/%2e%2e/%2e%2e/evil.example', '/fb/@evil.example', '/fb/evil.example:443/x']) {
+    for (const ruta of ['/fb//evil.example', '/fb/%2F%2Fevil.example', '/fb/\\evil.example', '/th/%5Cevil.example', '/fb/%2e%2e/%2e%2e/evil.example', '/fb/@evil.example', '/fb/evil.example:443/x', '/yt//evil.example', '/yt/%2F%2Fevil.example', '/yt/..%2F..%2Fevil.example']) {
       const destino = linkDePost(`${SITIO}${ruta}`);
       if (destino !== null) expect(new URL(destino).origin, ruta).toBe(SITIO);
       expect(destino === null || /^https:\/\/www\.chehagamos\.com\/[a-z0-9]/.test(destino), ruta).toBe(true);
@@ -252,8 +260,11 @@ describe('links de los posts: /fb/<ruta> y /th/<ruta> van con 302 a la ruta con 
     expect(await ir('/fb')).toBe(`${SITIO}/?utm_source=facebook&utm_medium=pagina`);
     expect(await ir('/fb/')).toBe(`${SITIO}/?utm_source=facebook&utm_medium=pagina`);
     expect(await ir('/th')).toBe(`${SITIO}/?utm_source=threads&utm_medium=bio`);
+    expect(await ir('/yt')).toBe(`${SITIO}/?utm_source=youtube&utm_medium=canal`);
     expect(await ir('/fb/lugares/el-globo')).toBe(`${SITIO}/lugares/el-globo?${FB}`);
     expect(await ir('/th/lugares/el-globo')).toBe(`${SITIO}/lugares/el-globo?${TH}`);
+    expect(await ir('/yt/lugares/el-globo')).toBe(`${SITIO}/lugares/el-globo?${YT}`);
     expect(linkDeBio(`${SITIO}/fb/lugares/el-globo`)).toBeNull();
+    expect(linkDeBio(`${SITIO}/yt/lugares/el-globo`)).toBeNull();
   });
 });

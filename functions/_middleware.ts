@@ -68,21 +68,24 @@ export function copiaVisible(href: string, redirecciones: unknown): string | nul
   return url.toString();
 }
 
-// Links de los posts de Facebook y Threads (dueño, 09/12/2026: «quedan horribles las utms»): el post muestra
-// www.chehagamos.com/fb/<ruta> (o /th/<ruta>) y la visita igual llega a GA4 con su red, porque el sitio la lleva con
-// 302 a /<ruta> con la UTM de esa red: las mismas UTM que tenían los links largos, así los informes siguen comparando.
+// Links de los posts de Facebook, Threads y YouTube (dueño, 09/12/2026: «quedan horribles las utms»): el post muestra
+// www.chehagamos.com/fb/<ruta> (o /th/<ruta>, o /yt/<ruta> en la descripción del Short) y la visita igual llega a GA4
+// con su red, porque el sitio la lleva con 302 a /<ruta> con la UTM de esa red: las mismas UTM que tenían los links
+// largos, así los informes siguen comparando.
 // Los arma scripts/social/link-medido.mjs; src/social/link-medido.test.ts controla que los dos lados coincidan.
 // Seguridad (skill appsec-hardening-guardian): la red sale de esta lista cerrada y la UTM también, nunca de la URL. La
 // ruta tiene que ser interna: tramos de minúsculas, números y guiones separados por una sola barra (nada de //, %,
 // puntos ni \), y el destino se arma sobre el origen del pedido (sin redirección abierta).
 
-/** UTM de los links de los posts, por prefijo (las mismas de facebookLink y threadsLink en scripts/social). */
+/** UTM de los links de los posts, por prefijo (las mismas de REDES_MEDIDAS en scripts/social/link-medido.mjs). */
 export const UTM_POSTS: Readonly<Record<string, Readonly<Record<string, string>>>> = {
   fb: { utm_source: 'facebook', utm_medium: 'social', utm_campaign: 'pagina' },
   th: { utm_source: 'threads', utm_medium: 'social', utm_campaign: 'perfil' },
+  yt: { utm_source: 'youtube', utm_medium: 'social', utm_campaign: 'shorts' },
 };
-/** /fb/<ruta> o /th/<ruta>: de 1 a 6 tramos de [a-z0-9-] que empiezan con letra o número, con o sin barra final. */
-const RUTA_POST = /^\/(fb|th)((?:\/[a-z0-9][a-z0-9-]{0,119}){1,6})\/?$/;
+/** /fb/<ruta>, /th/<ruta> o /yt/<ruta>: de 1 a 6 tramos de [a-z0-9-] que empiezan con letra o número, con o sin barra
+ * final. */
+const RUTA_POST = /^\/(fb|th|yt)((?:\/[a-z0-9][a-z0-9-]{0,119}){1,6})\/?$/;
 
 /**
  * Adónde va el link de un post: /<ruta> en el mismo sitio (o vista previa), con los parámetros que traiga (filtros,
@@ -124,8 +127,8 @@ export const onRequest = async (context: ContextoPages): Promise<Response> => {
   const target = canonicalRedirect(context.request.url);
   if (target) return Response.redirect(target, 301);
   const { method, url } = context.request;
-  // Links cortos de las bios (/ig, /fb…) y de los posts (/fb/<ruta>, /th/<ruta>): 302 sin caché, así un cambio de UTM
-  // no queda guardado en el navegador.
+  // Links cortos de las bios (/ig, /fb…) y de los posts (/fb/<ruta>, /th/<ruta>, /yt/<ruta>): 302 sin caché, así
+  // un cambio de UTM no queda guardado en el navegador.
   const corto = method === 'GET' || method === 'HEAD' ? (linkDeBio(url) ?? linkDePost(url)) : null;
   if (corto) return new Response(null, { status: 302, headers: { Location: corto, 'Cache-Control': 'no-store' } });
   const res = await context.next();

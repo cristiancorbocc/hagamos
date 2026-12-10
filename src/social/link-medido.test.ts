@@ -1,7 +1,8 @@
-// Links que la gente lee en los posts de Facebook y Threads (dueño, 09/12/2026: «quedan horribles las utms»).
-// El robot imprime www.chehagamos.com/fb/<ruta> (o /th/<ruta>) y el sitio lo lleva con 302 a la ruta con la UTM de la
-// red. Acá se controla que los dos lados digan lo mismo: todo link corto que arma el robot lo resuelve el middleware y
-// llega exactamente a la URL con UTM que se usaba antes (los informes de GA4 siguen comparando).
+// Links que la gente lee en los posts de Facebook y Threads y en la descripción de los Shorts de YouTube (dueño,
+// 09/12/2026: «quedan horribles las utms»). El robot imprime www.chehagamos.com/fb/<ruta> (o /th/<ruta>, o /yt/<ruta>)
+// y el sitio lo lleva con 302 a la ruta con la UTM de la red. Acá se controla que los dos lados digan lo mismo: todo
+// link corto que arma el robot lo resuelve el middleware y llega exactamente a la URL con UTM que se usaba antes (los
+// informes de GA4 siguen comparando).
 import { existsSync, readFileSync, readdirSync } from 'node:fs';
 import { describe, expect, it } from 'vitest';
 import { linkDePost, UTM_POSTS } from '../../functions/_middleware';
@@ -12,8 +13,10 @@ import { REDES_MEDIDAS, SITE, conUtm, linkMedido, medirLinks, paginaDe, tieneLin
 import { fbText } from '../../scripts/social/publish.mjs';
 // @ts-expect-error módulo JS de scripts sin tipos
 import { prepararThreads, threadsText } from '../../scripts/social/threads.mjs';
+// @ts-expect-error módulo JS de scripts sin tipos
+import { youtubeText } from '../../scripts/social/captions.mjs';
 
-const REDES = ['facebook', 'threads'] as const;
+const REDES = ['facebook', 'threads', 'youtube'] as const;
 const COLA = 'content/social/cola';
 const piezas = existsSync(COLA)
   ? readdirSync(COLA)
@@ -114,5 +117,19 @@ describe('los posts de la cola no muestran UTM', () => {
       // Un texto propio de la cola que ya trae su link lo deja como está (acortado y medido).
       if (!post.threads?.text) expect(video, f).toContain(linkMedido(post.link, 'threads'));
     }
+  });
+
+  it('YouTube: la descripción de cada Short muestra el link corto una sola vez y el sitio le pone la UTM de siempre', () => {
+    let shorts = 0;
+    for (const { f, post } of piezas) {
+      const yt = youtubeText(post);
+      if (!yt) continue;
+      shorts += 1;
+      expect(yt.description, f).not.toContain('utm_');
+      const links = [...yt.description.matchAll(LINK_SITIO)].map((m) => m[0].replace(/[.,;:!?)]+$/, ''));
+      for (const l of links) expect(linkDePost(l), `${f}: ${l}`).toMatch(/[?&]utm_source=youtube&utm_medium=social&utm_campaign=shorts$/);
+      expect(links.filter((l) => tieneLinkA(l, post.link)).length, f).toBe(1);
+    }
+    expect(shorts).toBeGreaterThan(0);
   });
 });

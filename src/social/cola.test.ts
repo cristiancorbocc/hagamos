@@ -316,11 +316,27 @@ describe('YouTube Shorts', () => {
     expect(goesToYoutube(versus)).toBe(true);
     expect(m.snippet.title.endsWith('#Shorts')).toBe(true);
     expect(m.snippet.title.length).toBeLessThanOrEqual(100);
-    expect(m.snippet.description).toContain('utm_source=youtube');
+    // Link limpio y medido (dueño, 09/12/2026): /yt/<ruta>, y el sitio le pone utm_source=youtube.
+    expect(m.snippet.description).toContain('Todo el plan: https://www.chehagamos.com/yt/lugares');
+    expect(m.snippet.description).not.toContain('utm_');
     expect(m.snippet.description).toContain('Kevin MacLeod');
     expect(m.status).toMatchObject({ privacyStatus: 'public', selfDeclaredMadeForKids: false, containsSyntheticMedia: false });
     expect(ytMetadata(versus, 'cualquiera').status.privacyStatus).toBe('public');
     expect(ytMetadata(versus, 'unlisted').status.privacyStatus).toBe('unlisted');
+  });
+  // Dueño, 09/12/2026: «quedan horribles las utms». La descripción muestra /yt/<ruta> y el sitio le pone la UTM.
+  it('el link de la descripción se lee limpio (www.chehagamos.com/yt/<ruta>) y va una sola vez', async () => {
+    // @ts-expect-error script .mjs sin tipos
+    const { youtubeLink, youtubeText } = await import('../../scripts/social/captions.mjs');
+    const link = 'https://www.chehagamos.com/lugares/el-globo';
+    expect(youtubeLink(link)).toBe('https://www.chehagamos.com/yt/lugares/el-globo');
+    // Después va el crédito de la música.
+    const t = youtubeText({ link, instagram: { format: 'reel', caption: 'Un café con historia (link en la bio)' } });
+    expect(t?.description.split('\n\n').slice(0, 2)).toEqual(['Un café con historia', 'Todo el plan: https://www.chehagamos.com/yt/lugares/el-globo']);
+    const mismo = youtubeText({ link, instagram: { format: 'reel', caption: 'x' }, youtube: { description: `Un café con historia. Más: ${link}?utm_source=instagram` } });
+    expect(mismo?.description.split('\n\n')[0]).toBe('Un café con historia. Más: https://www.chehagamos.com/yt/lugares/el-globo');
+    expect(mismo?.description).not.toContain('Todo el plan');
+    expect(mismo?.description).not.toContain('utm_');
   });
   it('no sube fotos ni lo que pide saltear YouTube', () => {
     const fotos = { ...versus, instagram: { format: 'carousel', caption: 'x' }, tiktok: { format: 'photo', title: 'x', caption: 'x' } };

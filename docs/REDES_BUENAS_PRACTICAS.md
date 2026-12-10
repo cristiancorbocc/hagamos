@@ -79,7 +79,7 @@ mapa; nunca un esquema de referencia.
 |---|---|---|---|
 | Instagram | Reel 9:16 de 3 a 90 s; carrusel 4:5 | Caption ≤ 2.200. El gancho en el primer renglón: antes del "más" se ven unos 125 caracteres. De 3 a 5 hashtags específicos. Texto alternativo por placa | ≤ 2.200 y ≤ 5 hashtags: ya eran control. Gancho ≤ 125 y ≥ 3 hashtags: aviso |
 | TikTok | Video 9:16 de 3 a 90 s, sin marca de agua; carrusel de fotos | Caption ≤ 2.200 (título de foto ≤ 90). Palabra clave al principio (se ven unos 150 caracteres). De 3 a 5 hashtags (su buscador interno los usa) | Primer renglón ≤ 150 y ≥ 3 hashtags: aviso |
-| YouTube Shorts | 9:16 hasta 180 s | Título ≤ 100 con `#Shorts`. En el feed y la búsqueda se ven unos 70 caracteres. Descripción con el link medido | Título cortado por palabra, nunca a mitad: auto. Título ≤ 70: aviso |
+| YouTube Shorts | 9:16 hasta 180 s | Título ≤ 100 con `#Shorts`. En el feed y la búsqueda se ven unos 70 caracteres. Descripción con el link limpio y medido, una sola vez (abajo) | Título cortado por palabra, nunca a mitad: auto. Título ≤ 70: aviso. Link: auto |
 | Facebook | Reel 9:16 de 3 a 90 s (límite de la API) | Antes del "Ver más" se ven unos 125 caracteres. De 1 a 3 hashtags. Link limpio y medido, una sola vez (abajo) | Primera oración en su propio renglón y máximo 3 hashtags: auto. Aviso solo si no hay un punto antes de los 125. Link: auto |
 | Threads | Texto primero + tarjeta del link | ≤ 500 (usamos ≤ 480); 1 etiqueta de tema. Sin URL en el texto: el link va en la tarjeta (abajo) | `threads.mjs` |
 | Pinterest | 2:3 (1000×1500) | Título ≤ 100, descripción ≤ 500 | `pinterest.mjs` |
@@ -97,9 +97,13 @@ ninguno muestra `?utm_…`, y la medición en GA4 sigue (es obligatoria).
   la tarjeta (`link_attachment`), con la UTM. Threads la muestra con foto, título y dominio, nunca la URL entera.
 - **Threads, post de video** (`THREADS_MODE=video`): el video no lleva tarjeta, así que el texto termina con
   `https://www.chehagamos.com/th/<ruta>`.
-- **Cómo mide:** el sitio lleva `/fb/<ruta>` y `/th/<ruta>` con 302 a `/<ruta>` con las mismas UTM de antes
-  (`facebook / social / pagina` y `threads / social / perfil`). Conserva los filtros y el `fbclid`
-  (`linkDePost` en `functions/_middleware.ts`). Los informes no cambian.
+- **YouTube** (desde el 09/12 a la noche): la descripción del Short muestra `https://www.chehagamos.com/yt/<ruta>` una
+  sola vez, con la misma regla que Facebook. Si `youtube.description` (o el texto de Instagram) ya trae el link del
+  plan, el robot lo acorta ahí y no suma "Todo el plan:". Hasta ese día salían dos links: el del texto, sin medir, y
+  "Todo el plan:" con la UTM a la vista.
+- **Cómo mide:** el sitio lleva `/fb/<ruta>`, `/th/<ruta>` y `/yt/<ruta>` con 302 a `/<ruta>` con las mismas UTM de
+  antes (`facebook / social / pagina`, `threads / social / perfil` y `youtube / social / shorts`). Conserva los filtros
+  y el `fbclid` (`linkDePost` en `functions/_middleware.ts`). Los informes no cambian.
 - **Por qué no se mide por referrer:** en GA4, 3 de las 4 visitas de Threads llegaron con referrer de `facebook.com`.
   Sin UTM, Threads se mezclaría con Facebook.
 - **Respaldo:** una ruta que el sitio no aceptaría como link corto (mayúsculas, acentos, puntos, la portada) va larga,
