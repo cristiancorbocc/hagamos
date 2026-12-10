@@ -5,12 +5,12 @@
 - Muestra: 13 Shorts; promedio de la cuenta **36 vistas**. **Muestra chica: pista, no ley.**
 
 ## Reglas para el próximo guion (lo que YouTube premia)
-- Voz en off: más **con voz** (42 vistas, n=10); menos **sin voz** (16, n=3).
+- Voz en off: más **con voz** (43 vistas, n=10); menos **sin voz** (16, n=3).
 
 ## Los 5 Shorts con más vistas
 | Vistas | Likes | Render | Duración | Título |
 |---|---|---|---|---|
-| 129 | 0 | remotion-foco | 15 a 25 s | El Teatro Colón por dentro: la sala y el Salón Dorado en Buenos Aires #Shorts |
+| 131 | 0 | remotion-foco | 15 a 25 s | El Teatro Colón por dentro: la sala y el Salón Dorado en Buenos Aires #Shorts |
 | 68 | 0 | placas | 15 a 25 s | ¿Mito o verdad? 3 leyendas de barrio en Buenos Aires #Shorts |
 | 62 | 0 | remotion-versus | 15 a 25 s | Sívori o Arte Popular: 2 museos de Palermo #Shorts |
 | 55 | 0 | remotion-ruta | 15 a 25 s | La Boca sin Caminito: 3 museos a pie #Shorts |
@@ -19,7 +19,7 @@
 ## Render del video
 | Valor | n | Vistas prom. | Likes prom. |
 |---|---|---|---|
-| remotion-foco | 1 (poco) | 129 | 0 |
+| remotion-foco | 1 (poco) | 131 | 0 |
 | remotion-ruta | 1 (poco) | 55 | 0 |
 | remotion-versus | 2 (poco) | 54 | 0 |
 | placas | 9 | 20 | 0 |
@@ -27,7 +27,7 @@
 ## Duración
 | Valor | n | Vistas prom. | Likes prom. |
 |---|---|---|---|
-| 15 a 25 s | 10 | 42 | 0 |
+| 15 a 25 s | 10 | 43 | 0 |
 | sin dato | 3 | 16 | 0 |
 
 ## Cómo arranca el título
@@ -46,5 +46,5 @@
 ## Voz en off
 | Valor | n | Vistas prom. | Likes prom. |
 |---|---|---|---|
-| con voz | 10 | 42 | 0 |
+| con voz | 10 | 43 | 0 |
 | sin voz | 3 | 16 | 0 |
