@@ -6,7 +6,7 @@ import { ROBOTS } from '../../scripts/lib/alarma.mjs';
 // @ts-expect-error módulo JS de scripts sin tipos
 import { pasosDeWorkflow, workflowProblems } from '../../scripts/security/gate.mjs';
 // @ts-expect-error módulo JS de scripts sin tipos
-import { RAMA_PRUEBA, baseDe, commitEnElAire, construyeCloudflare, decidir, pendientes, pideDeploy } from '../../scripts/subida/cloudflare.mjs';
+import { CODIGO_SITIO, RAMA_PRUEBA, baseDe, commitEnElAire, compuerta, construyeCloudflare, decidir, pendientes, pideDeploy } from '../../scripts/subida/cloudflare.mjs';
 
 const leer = (f: string) => readFileSync(f, 'utf8');
 const proyectoGit = (config: Record<string, unknown>) => ({ source: { type: 'github', config: { production_branch: 'main', ...config } } });
@@ -86,6 +86,41 @@ describe('decidir: ¿subir, y adónde?', () => {
   });
 });
 
+describe('compuerta: lint y tests antes de subir cuando cambia código del sitio (auditoría ING-02)', () => {
+  const vivo = 'a'.repeat(40);
+  const head = 'b'.repeat(40);
+  const adelante = (...files: (string | { filename: string; previous_filename?: string })[]) => ({
+    status: 'ahead',
+    files: files.map((f) => (typeof f === 'string' ? { filename: f } : f)),
+  });
+
+  it('qué es código del sitio y qué es contenido', () => {
+    for (const f of ['src/pages/HomePage.tsx', 'src/places/places.ts', 'src/content/missions_casa_claude.json', 'functions/_middleware.ts', 'scripts/prerender.mjs', 'scripts/og-finde.mjs', 'scripts/lib/archivo.mjs', 'index.html', 'package.json', 'package-lock.json', 'vite.config.ts', 'tsconfig.app.json', 'eslint.config.js', '.nvmrc', 'public/sw.js', 'public/manifest.webmanifest'])
+      expect(CODIGO_SITIO.test(f), f).toBe(true);
+    for (const f of ['src/social/cola.test.ts', 'src/pages/home.test.tsx', 'content/curated-events.json', 'content/social/cola/2026-12-11-3.json', 'public/redes/v/2026-12-11-3.mp4', 'public/fotos/x.webp', 'scripts/social/publish.mjs', 'remotion/package-lock.json', 'docs/UX_UI.md', 'ESTADO.md', '.github/workflows/redes.yml'])
+      expect(CODIGO_SITIO.test(f), f).toBe(false);
+  });
+
+  it('con código del sitio en el medio, tests; con solo contenido, sube sin esperar', () => {
+    const conCodigo = compuerta({ vivo, head, comparacion: adelante('content/social/cola/x.json', 'src/pages/HomePage.tsx') });
+    expect(conCodigo.tests).toBe(true);
+    expect(conCodigo.motivo).toContain('src/pages/HomePage.tsx');
+    expect(compuerta({ vivo, head, comparacion: adelante('content/social/cola/x.json', 'public/redes/v/x.mp4', 'src/social/x.test.ts') }).tests).toBe(false);
+    // Un archivo que salió de src/ (renombrado o movido) también es código.
+    expect(compuerta({ vivo, head, comparacion: adelante({ filename: 'content/x.ts', previous_filename: 'src/x.ts' }) }).tests).toBe(true);
+  });
+
+  it('si no se puede saber, tests por las dudas; si no hay nada nuevo, nada', () => {
+    expect(compuerta({ vivo: null, head, comparacion: null }).tests).toBe(true);
+    expect(compuerta({ vivo, head, comparacion: null }).tests).toBe(true);
+    expect(compuerta({ vivo, head, comparacion: { status: 'diverged', files: [] } }).tests).toBe(true);
+    expect(compuerta({ vivo, head, comparacion: adelante(...Array.from({ length: 300 }, (_, i) => `content/x${i}.json`)) }).tests).toBe(true);
+    expect(compuerta({ vivo: head, head, comparacion: null }).tests).toBe(false);
+    expect(compuerta({ vivo, head, comparacion: { status: 'identical' } }).tests).toBe(false);
+    expect(compuerta({ vivo, head, comparacion: { status: 'behind' } }).tests).toBe(false);
+  });
+});
+
 describe('workflows', () => {
   const subida = leer('.github/workflows/subida-cloudflare.yml');
 
@@ -120,6 +155,21 @@ describe('workflows', () => {
       for (const paso of pasos) expect(paso, `${f}: ${paso.trim().split('\n')[0]}`).toMatch(/\n {10}SUBIDA_TOKEN: \$\{\{ github\.token \}\}/);
     }
     expect(leer('scripts/social/guardar.mjs')).toContain('avisarSubida(');
+  });
+
+  it('con código nuevo, lint y tests antes del build: en rojo no se sube nada (auditoría ING-02)', () => {
+    expect(subida).toMatch(/\n {6}vivo: \$\{\{ steps\.decidir\.outputs\.vivo \}\}/);
+    const pasos = pasosDeWorkflow(subida);
+    const i = (texto: string) => pasos.findIndex((p: string) => p.includes(texto));
+    const compuertaPaso = pasos[i('cloudflare.mjs compuerta')];
+    expect(compuertaPaso).toMatch(/id: compuerta/);
+    expect(compuertaPaso).toContain('VIVO: ${{ needs.decidir.outputs.vivo }}');
+    const tests = pasos[i('name: Lint y tests')];
+    expect(tests).toContain("if: steps.compuerta.outputs.tests == 'true'");
+    expect(tests).toMatch(/npm run lint\n\s+npm test/);
+    expect(i('run: npm ci')).toBeLessThan(i('cloudflare.mjs compuerta'));
+    expect(i('cloudflare.mjs compuerta')).toBeLessThan(i('name: Lint y tests'));
+    expect(i('name: Lint y tests')).toBeLessThan(i('run: npm run build'));
   });
 
   it('la alarma vigila la subida', () => {

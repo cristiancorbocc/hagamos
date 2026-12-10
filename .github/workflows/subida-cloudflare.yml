@@ -40,6 +40,7 @@ jobs:
       subir: ${{ steps.decidir.outputs.subir }}
       rama: ${{ steps.decidir.outputs.rama }}
       base: ${{ steps.decidir.outputs.base }}
+      vivo: ${{ steps.decidir.outputs.vivo }}
     steps:
       - uses: actions/checkout@v5
         with:
@@ -75,6 +76,20 @@ jobs:
           node-version-file: .nvmrc
           cache: npm
       - run: npm ci
+      # Compuerta (auditoría ING-02, 10/12/2026): si desde lo que está en el aire cambió código del sitio, lint y tests
+      # antes de armar; en rojo no se sube nada y queda en el aire la versión anterior. Lo que suben los robots
+      # (agenda, placas, videos, datos) no es código: sube sin esa espera. Criterio en scripts/subida/cloudflare.mjs.
+      - id: compuerta
+        name: ¿Cambió código del sitio desde lo que está en el aire?
+        env:
+          VIVO: ${{ needs.decidir.outputs.vivo }}
+          GITHUB_TOKEN: ${{ github.token }}
+        run: node scripts/subida/cloudflare.mjs compuerta
+      - name: Lint y tests
+        if: steps.compuerta.outputs.tests == 'true'
+        run: |
+          npm run lint
+          npm test
       # El mismo build que corría Cloudflare (tsc + vite + SSR + prerender). Si falla, no se sube nada y queda en el aire
       # la versión anterior, igual que antes.
       - run: npm run build

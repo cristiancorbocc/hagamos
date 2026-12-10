@@ -16,7 +16,12 @@
 // (repository_dispatch "subir-sitio"). Además, cada 30 minutos una revisión sube si en main hay un commit sin
 // [skip ci] que todavía no está en el aire.
 //
+// Compuerta (auditoría ING-02, 10/12/2026): si entre lo que está en el aire y el main que se va a subir cambió código
+// del sitio (CODIGO_SITIO), la subida corre lint y tests antes de armar. En rojo no sube nada y queda en el aire la
+// versión anterior. Lo que suben los robots (agenda, placas, videos, datos) no cambia código: sale sin esa espera.
+//
 //   node scripts/subida/cloudflare.mjs decidir            → en el workflow: ¿subir?, ¿a producción o a la vista previa?
+//   node scripts/subida/cloudflare.mjs compuerta          → ¿cambió código del sitio desde lo que está en el aire?
 //   node scripts/subida/cloudflare.mjs huella             → dist/version.json con el commit que se sube
 //   node scripts/subida/cloudflare.mjs comprobar <base>   → después de subir: version.json, portada, agenda y /ig
 //   node scripts/subida/cloudflare.mjs avisar <quién>     → desde un robot: pide la subida (nunca falla)
@@ -95,6 +100,37 @@ export function decidir({ hayLlaves, evento, cloudflareConstruye, pendientes: pe
 export const baseDe = (rama) => (rama === 'main' ? SITIO : `https://${RAMA_PRUEBA}.${PROYECTO}.pages.dev`);
 
 /**
+ * Archivos que cambian el sitio armado o su control: el código de src/ (no sus tests), el middleware, lo que corre en el
+ * build (prerender y sus imágenes), las dependencias y la configuración de TypeScript, Vite, ESLint y Node, y el service
+ * worker y el manifiesto de public/. El contenido (content/, placas y videos de public/redes) no entra: igual que en
+ * ci.yml, sale sin tests.
+ */
+export const CODIGO_SITIO =
+  /^(?:src\/(?!.*\.test\.tsx?$)|functions\/|scripts\/(?:prerender|og-finde)\.mjs$|scripts\/lib\/archivo\.mjs$|index\.html$|package(?:-lock)?\.json$|vite\.config\.[cm]?[jt]s$|tsconfig[^/]*\.json$|eslint\.config\.[cm]?js$|\.nvmrc$|public\/[^/]+\.(?:js|css|html|webmanifest)$)/;
+/** GitHub muestra hasta 300 archivos por comparación: con 300 no se puede saber si hay más. */
+const TOPE_ARCHIVOS = 300;
+
+/**
+ * ¿Corre lint y tests esta subida? Sí si entre lo que está en el aire (`vivo`) y el main que se sube (`head`) cambió
+ * código del sitio, y también si no se puede saber (sin dato de lo que está en el aire, sin comparación de GitHub o
+ * con la historia separada). `comparacion`: la respuesta de GitHub a /compare/<vivo>...<head>.
+ */
+export function compuerta({ vivo, head, comparacion }) {
+  const corto = (s) => String(s).slice(0, 8);
+  if (!vivo) return { tests: true, motivo: 'no se sabe qué está en el aire: lint y tests por las dudas' };
+  if (vivo === head) return { tests: false, motivo: `en el aire ya está ${corto(head)}: no cambió nada` };
+  if (!comparacion) return { tests: true, motivo: `GitHub no dio la comparación con ${corto(vivo)}: lint y tests por las dudas` };
+  if (comparacion.status === 'identical' || comparacion.status === 'behind') return { tests: false, motivo: `${corto(head)} no trae nada nuevo respecto de lo que está en el aire` };
+  if (comparacion.status !== 'ahead') return { tests: true, motivo: `la historia se separó de lo que está en el aire (${comparacion.status}): lint y tests` };
+  const files = comparacion.files ?? [];
+  if (files.length >= TOPE_ARCHIVOS) return { tests: true, motivo: `más de ${TOPE_ARCHIVOS - 1} archivos cambiados desde ${corto(vivo)}: lint y tests por las dudas` };
+  const codigo = [...new Set(files.flatMap((f) => [f.filename, f.previous_filename]).filter((f) => f && CODIGO_SITIO.test(f)))];
+  if (!codigo.length) return { tests: false, motivo: `desde ${corto(vivo)} no cambió código del sitio (${files.length} archivos de contenido, robots o tests): sube sin esperar tests` };
+  const lista = `${codigo.slice(0, 3).join(', ')}${codigo.length > 3 ? ` y ${codigo.length - 3} más` : ''}`;
+  return { tests: true, motivo: `cambió código del sitio desde ${corto(vivo)} (${lista}): lint y tests antes de subir` };
+}
+
+/**
  * Pide la subida del sitio desde un robot (repository_dispatch). Lo que sube un robot con el token de Actions no
  * dispara otros flujos; esto sí. Nunca tira: si no sale, la revisión de cada 30 minutos sube igual.
  */
@@ -158,6 +194,7 @@ async function cmdDecidir() {
   }
   let construye = null;
   let pend = null;
+  let vivo = null;
   if (hayLlaves) {
     let proyecto;
     try {
@@ -167,7 +204,7 @@ async function cmdDecidir() {
       process.exit(1);
     }
     construye = construyeCloudflare(proyecto);
-    const vivo = commitEnElAire(proyecto);
+    vivo = commitEnElAire(proyecto);
     if (construye === false && evento === 'schedule') {
       pend = vivo === head ? [] : vivo ? pendientes(await github(`/compare/${vivo}...${head}`).catch(() => null)) : null;
     }
@@ -178,9 +215,28 @@ async function cmdDecidir() {
   if (d.subir) {
     salida('rama', d.rama);
     salida('base', baseDe(d.rama));
+    salida('vivo', vivo ?? '');
   }
   const texto = `${d.subir ? (d.destino === 'produccion' ? 'Sube a producción' : 'Sube la vista previa') : 'No sube'}: ${d.motivo}${quien ? ` · pedido por ${quien}` : ''}`;
   console.log(`::notice title=Subida a Cloudflare::${anotar(texto)}`);
+}
+
+/**
+ * En el job que sube, con el main ya bajado: ¿cambió código del sitio desde lo que está en el aire? Deja tests=true o
+ * false para el paso "Lint y tests". VIVO viene de `decidir`; si falta, se lee version.json del sitio.
+ */
+async function cmdCompuerta() {
+  const head = commitLocal();
+  let vivo = process.env.VIVO?.trim() || null;
+  if (!vivo) {
+    vivo = await fetch(`${SITIO}/version.json?c=${Date.now()}`, { cache: 'no-store', signal: AbortSignal.timeout(15000) })
+      .then((r) => (r.ok ? r.json() : null))
+      .then((j) => (/^[0-9a-f]{40}$/.test(j?.commit ?? '') ? j.commit : null), () => null);
+  }
+  const comparacion = vivo && vivo !== head ? await github(`/compare/${vivo}...${head}`).catch(() => null) : null;
+  const c = compuerta({ vivo, head, comparacion });
+  salida('tests', c.tests ? 'true' : 'false');
+  console.log(`::notice title=Compuerta de la subida::${anotar(c.motivo)}`);
 }
 
 function cmdHuella() {
@@ -232,11 +288,12 @@ async function cmdAvisar(de) {
 if (process.argv[1]?.replace(/\\/g, '/').endsWith('scripts/subida/cloudflare.mjs')) {
   const [cmd, arg] = process.argv.slice(2);
   if (cmd === 'decidir') await cmdDecidir();
+  else if (cmd === 'compuerta') await cmdCompuerta();
   else if (cmd === 'huella') cmdHuella();
   else if (cmd === 'comprobar') await cmdComprobar(arg);
   else if (cmd === 'avisar') await cmdAvisar(arg ?? '');
   else {
-    console.log('Uso: node scripts/subida/cloudflare.mjs decidir | huella | comprobar <base> | avisar <quién>');
+    console.log('Uso: node scripts/subida/cloudflare.mjs decidir | compuerta | huella | comprobar <base> | avisar <quién>');
     process.exit(2);
   }
 }
