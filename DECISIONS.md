@@ -42,6 +42,15 @@
   juego, ritmo, rejugabilidad, prueba con personas, accesibilidad) con `skill-creator`. Gratis.
 - **Pendientes del dueño (en `ESTADO.md` 👤):** reconectar `analytics-mcp` (GA4 directo, hoy no conecta) y `playwright`;
   sí/no a Sentry (errores reales del sitio, cuenta gratis + script de terceros); sí/no a la skill de juegos.
+- **Respuestas del dueño (mismo día):** skill de juegos **sí** → creada `.claude/skills/hagamos-juegos/SKILL.md`
+  (reglas del dueño, vara de calidad, checklist antes de publicar). Analytics: el servidor anda pero tarda ~2 min en
+  arrancar y la app cortaba a los 30 s → `MCP_TIMEOUT=180000` en `~/.claude/settings.json` (toma efecto al reabrir la
+  app). Playwright: no hace falta, el navegador integrado y `qa:visual`/`qa:flujos` cubren lo mismo. Sentry: se le
+  explicó; sigue abierto. "Nunca IA en el sitio" = nada de fotos ni textos generados por IA presentados como reales.
+- **Motion graphics:** propuestos del directorio el plugin oficial de Remotion (12 skills; hoy solo usamos una),
+  Motion Reel (videos con animación por código, local, sin cuentas) y GameGene (consultoría de diseño de juegos con
+  precedentes reales). Instalarlos lo hace el dueño desde la tarjeta; un estilo nuevo de video es prueba A/B y no
+  reemplaza la plantilla aprobada el 06/12 sin su OK.
 
 ## Respuestas del dueño del 11/12/2026 (agenda, voz, Palacio Libertad)
 
