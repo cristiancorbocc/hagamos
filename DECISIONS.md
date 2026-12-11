@@ -36,21 +36,31 @@
 - Entra solo el club cuya web o redes oficiales confirman el acceso de no socios en la temporada; sin precios en
   tarjetas. Ficha por club + sección en la guía de piletas (propuesta #25). "Seguí avanzando" aprobó #11, #14, #20, #21.
 
-## Redes más profesionales: una pieza nativa por red (11/12/2026, pedido del dueño, propuestas abiertas)
+## Redes: alcance primero, una pieza nativa por red (11/12/2026, dueño; propuesta rehecha, abierta)
 
-- **Diagnóstico:** las skills ya están instaladas (Social Media Skills: guías de crecimiento por red, carruseles,
-  historias, interactivo, tendencias, competencia); el catálogo no trae nada mejor. Hoy Instagram, TikTok, YouTube y
-  Facebook reciben **el mismo video** con otro texto; Threads (texto) y Pinterest (estrategia propia) ya son nativas.
+- **Criterio del dueño (11/12):** "no llegamos a 20 seguidores en cada una de las redes… En todas las redes tenemos
+  que pensar en ampliar el público, no en comunicar a nuestros seguidores". Las redes son para difundir Che, hagamos
+  como producto de consumo y consulta. Ejemplo suyo: el carrusel de Instagram casi solo lo ven los seguidores; los
+  reels y los reels de prueba llegan a gente nueva.
+- **Consecuencia:** cada pieza va a un lugar donde la red muestra contenido a desconocidos (Reels y reels de prueba,
+  el "Para ti" y el buscador de TikTok, Shorts y búsqueda de YouTube, Reels de Facebook, recomendados de Threads,
+  búsqueda de Pinterest). Métrica principal: alcance a no seguidores y visitas al sitio, no likes de seguidores.
 - **Propuestas de Claude (esperan OK del dueño, ver `ESTADO.md` 👤):**
-  1. Skill propia `hagamos-redes-por-red`: cómo se consume cada red, destilado de las skills instaladas y con
-     nuestras reglas; la usan el empaquetado y la producción.
-  2. Cortes nativos del mismo plan: TikTok más largo y con texto de búsqueda; Reels corto y en loop; Shorts con loop
-     y título buscable; Facebook con subtítulos y más datos.
-  3. Carruseles de Instagram para guardar y mandar ("5 planes gratis este finde").
-  4. Video largo semanal en YouTube ("Qué hacer este finde en Buenos Aires"), armado con lo de la semana.
-  5. Facebook para 35–65: textos más completos y útiles; grupos de barrio solo si el dueño publica él.
-  6. Estudio mensual de cuentas referentes (solo mirar datos públicos) para sacar formatos nuevos.
-  Cada una se mide en `context/ciclo-semanal.md` contra lo de hoy.
+  1. Video de presentación de Che, hagamos (pedido del dueño): 16:9 como tráiler del canal de YouTube (lo ve quien
+     todavía no está suscripto) y 9:16 fijado en el perfil de cada red. Grabaciones reales del sitio + fotos reales
+     + voz de Elena + música propia.
+  2. YouTube largo y atemporal (4–8 min, 16:9, capítulos): guías que la gente busca todo el año ("Qué hacer en Buenos
+     Aires gratis", "San Telmo en un día"), atadas a las guías del blog; cada una se corta en Shorts que la enlazan.
+     Cada una o dos semanas. Mejor que un resumen semanal, que vence en días y nadie busca.
+  3. Cortes nativos por red pensados para descubrir: TikTok 20–35 s con texto de búsqueda; Reels 12–20 s en loop y
+     más reels de prueba; Shorts con título buscable; Reels de Facebook con subtítulos y más datos.
+  4. Palabras de búsqueda en pantalla, texto y títulos de todas las redes (TikTok, Instagram y YouTube funcionan
+     como buscadores).
+  5. Colaboraciones con lugares (publicación compartida en Instagram: llega a los seguidores de los dos). Cada contacto
+     con un lugar necesita OK del dueño.
+  6. Skill propia `hagamos-redes-alcance` que junte todo esto y la usen el empaquetado y la producción.
+- **Se deja de lado como herramienta de crecimiento:** el carrusel de Instagram (sirve para retener seguidores, más
+  adelante). Siguen el modo foto de TikTok (sí entra al "Para ti"), Threads y Pinterest.
 
 ## Pruebas de flujos al día con las guardadas unificadas (11/12/2026, dueño)
 
