@@ -317,7 +317,7 @@ try {
 
 const out = {
   generatedAt: new Date().toISOString(),
-  // Meta (dueño, 09/12/2026): 10.000 sesiones en diciembre; desde enero 2027, las del mes anterior + 20 % (scripts/lib/goal.mjs).
+  // Meta (dueño, 11/12/2026): 5.000 sesiones en diciembre (antes 10.000); desde enero 2027, las del mes anterior + 20 % (scripts/lib/goal.mjs).
   // neededPerDay = ritmo que falta; pace7 = promedio de los últimos 7 días.
   goal: pacing(goalRows, today, metaDelMesActual),
   note: 'Datos agregados de GA4, solo personas: www.chehagamos.com sin pantallas ni ciudades de robots (docs/AUDITORIA_ANALYTICS.md). El número principal es engagedSessions (sesiones con interacción). Rangos: hasta ayer.',

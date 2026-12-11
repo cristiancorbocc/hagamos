@@ -29,10 +29,10 @@ describe('meta de visitas del mes', () => {
 });
 
 // Dueño, 09/12/2026: "Son para diciembre. Luego el objetivo tiene que ser 20% de crecimiento por mes en 2027."
-describe('meta de cada mes: 10.000 en diciembre y +20 % mensual desde enero 2027', () => {
-  it('diciembre 2026 es 10.000, sin mirar el mes anterior', () => {
-    expect(metaDelMes('2026-12')).toMatchObject({ month: '2026-12', sessions: 10_000, base: null });
-    expect(pacing([], '2026-12-09').target).toBe(10_000);
+describe('meta de cada mes: 5.000 en diciembre y +20 % mensual desde enero 2027', () => {
+  it('diciembre 2026 es 5.000 (dueño, 11/12), sin mirar el mes anterior', () => {
+    expect(metaDelMes('2026-12')).toMatchObject({ month: '2026-12', sessions: 5_000, base: null });
+    expect(pacing([], '2026-12-09').target).toBe(5_000);
   });
 
   it('desde enero 2027, las sesiones reales del mes anterior + 20 % (no la meta anterior)', () => {
@@ -50,7 +50,7 @@ describe('meta de cada mes: 10.000 en diciembre y +20 % mensual desde enero 2027
       pedidos.push([desde, hasta]);
       return 4_200;
     };
-    expect((await metaConGa('2026-12', sesionesEntre)).sessions).toBe(10_000);
+    expect((await metaConGa('2026-12', sesionesEntre)).sessions).toBe(5_000);
     expect(pedidos).toEqual([]);
     expect((await metaConGa('2027-01', sesionesEntre)).sessions).toBe(5_040);
     expect(pedidos).toEqual([['2026-12-01', '2026-12-31']]);

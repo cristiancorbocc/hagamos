@@ -1,4 +1,4 @@
-// Meta de visitas del mes (dueño, 09/12/2026): "son para diciembre" (10.000; antes 100.000, decisión del 02/12/2026) y
+// Meta de visitas del mes (dueño, 11/12/2026: "bajamos la meta a 5.000 sólo este mes"; 09/12 era 10.000; antes 100.000, decisión del 02/12/2026) y
 // "luego el objetivo tiene que ser 20% de crecimiento por mes en 2027": desde enero, cada mes = sesiones reales del mes
 // anterior + 20 %. "Visita" = sesión de GA4 de una persona (desde el 08/12/2026, sin pruebas ni robots: ver
 // ga-report.mjs). Además se lleva engagedSessions (sesiones con interacción), el número que el dueño mira como "de
@@ -6,7 +6,7 @@
 // content/analytics/latest.json → goal. Los reportes diario y semanal la calculan con la misma regla (metaConGa) y el
 // mismo filtro de personas (scripts/lib/ga-limpio.mjs).
 
-export const META_DICIEMBRE = { month: '2026-12', sessions: 10_000 };
+export const META_DICIEMBRE = { month: '2026-12', sessions: 5_000 };
 export const CRECIMIENTO_MENSUAL = 0.2;
 
 const daysIn = (month) => new Date(Date.UTC(Number(month.slice(0, 4)), Number(month.slice(5, 7)), 0)).getUTCDate();
@@ -19,11 +19,11 @@ export function mesAnterior(month) {
 }
 
 /**
- * Meta de un mes: hasta diciembre 2026, 10.000; desde enero 2027, las sesiones reales del mes anterior + 20 %.
+ * Meta de un mes: hasta diciembre 2026, 5.000 (dueño, 11/12/2026: bajó de 10.000); desde enero 2027, las sesiones reales del mes anterior + 20 %.
  * Sin el dato del mes anterior, sessions = null (el reporte lo muestra sin meta en vez de inventarla).
  */
 export function metaDelMes(month, sesionesMesAnterior = null) {
-  if (month <= META_DICIEMBRE.month) return { month, sessions: META_DICIEMBRE.sessions, base: null, regla: '10.000 en diciembre' };
+  if (month <= META_DICIEMBRE.month) return { month, sessions: META_DICIEMBRE.sessions, base: null, regla: '5.000 en diciembre' };
   const base = Number.isFinite(sesionesMesAnterior) ? sesionesMesAnterior : null;
   return {
     month,

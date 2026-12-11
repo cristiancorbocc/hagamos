@@ -1,5 +1,15 @@
 # DECISIONS — MVP local HAGAMOS (2026-11-10)
 
+## Meta de diciembre a 5.000 y plan de tráfico (11/12/2026, dueño)
+- Dueño: "Bajamos la meta a 5.000 sólo este mes y luego aplicamos el aumento del 20% por mes". Ya está en
+  `scripts/lib/goal.mjs`: en diciembre 5.000 (antes 10.000), y desde enero de 2027 las sesiones reales del mes anterior + 20 %.
+  Al 10/12 iban 271, con un ritmo de 34 por día.
+- Pidió "arrancá con todo" sobre el plan de tráfico:
+  - Google: las páginas de fechas (Navidad, 31/12, Año Nuevo y Reyes) suman planes verificados, y se agregan guías de enero para turistas y de ríos y playas.
+  - Redes: el cierre da un motivo para entrar y, cerca de una fecha, 2 piezas por día van a su página (skill `hagamos-redes-alcance`).
+  - WhatsApp: "Mandar al grupo" ya estaba.
+  - Menciones externas: lista en `context/propuesta-menciones.md`. Contactar a terceros sigue necesitando el OK del dueño.
+
 ## El video se ordena como un todo: maqueta y chequeo de choques (11/12/2026, dueño)
 
 - **Pedido:** "Los subtítulos se pisan con el texto del video y a veces el texto con elementos como mapas. Hay que ordenar los

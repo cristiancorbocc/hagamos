@@ -6632,5 +6632,74 @@
     "sourceLicense": "Verificado por Che, hagamos en la fuente oficial",
     "fetchedAt": "2026-12-11",
     "ticketUrl": "https://www.allaccess.com.ar/event/geoff-tate--operation-mindcrime--the-final-chapter-tour"
+  },
+  {
+    "free": null,
+    "lat": null,
+    "lng": null,
+    "sourceLicense": "Verificado por Che, hagamos en la fuente oficial",
+    "fetchedAt": "2026-12-11",
+    "id": "cur-ano-nuevo-aire-libre-2026",
+    "title": "Cena de Año Nuevo en Aire Libre",
+    "description": "Cena de fin de año con cocina porteña en el jardín urbano de Belgrano. Hay que reservar antes; sirve para quien prefiere recibir el 2027 sentado y al aire libre.",
+    "category": "Gastronomía",
+    "venue": "Aire Libre",
+    "address": "Av. del Libertador 6327",
+    "barrio": "Belgrano",
+    "start": "2026-12-31",
+    "end": "2026-12-31",
+    "days": [
+      "2026-12-31"
+    ],
+    "schedule": "Jueves 31 de diciembre. Cena de Año Nuevo, solo con reserva previa. Hora a confirmar en la fuente.",
+    "sourceUrl": "https://www.airelibreba.com",
+    "sourceName": "Aire Libre"
+  },
+  {
+    "free": null,
+    "lat": null,
+    "lng": null,
+    "sourceLicense": "Verificado por Che, hagamos en la fuente oficial",
+    "fetchedAt": "2026-12-11",
+    "id": "cur-fin-de-ano-cucina-donore-2026",
+    "title": "Cena de fin de año en Cucina D'Onore",
+    "description": "Cena de Año Nuevo con música y baile después de medianoche en el restaurante italiano de Puerto Madero.",
+    "category": "Gastronomía",
+    "venue": "Cucina D'Onore",
+    "address": "Av. Alicia Moreau de Justo 1768",
+    "barrio": "Puerto Madero",
+    "start": "2026-12-31",
+    "end": "2026-12-31",
+    "days": [
+      "2026-12-31"
+    ],
+    "schedule": "Jueves 31 de diciembre. Hora a confirmar en la fuente.",
+    "sourceUrl": "https://cucinadonore.com",
+    "sourceName": "Cucina D'Onore"
+  },
+  {
+    "free": null,
+    "lat": null,
+    "lng": null,
+    "sourceLicense": "Verificado por Che, hagamos en la fuente oficial",
+    "fetchedAt": "2026-12-11",
+    "id": "cur-fiestas-hotel-madero-2026",
+    "title": "Fiestas en Hotel Madero: Nochebuena, Navidad, Año Nuevo y 1 de enero",
+    "description": "El hotel de Puerto Madero arma propuestas para las cuatro fechas de las fiestas en su restaurante Rëd. Para quien quiere celebrar sin cocinar.",
+    "category": "Gastronomía",
+    "venue": "Hotel Madero",
+    "address": "Rosario Vera Peñaloza 360",
+    "barrio": "Puerto Madero",
+    "start": "2026-12-24",
+    "end": "2027-01-01",
+    "days": [
+      "2026-12-24",
+      "2026-12-25",
+      "2026-12-31",
+      "2027-01-01"
+    ],
+    "schedule": "Jueves 24, viernes 25 y jueves 31 de diciembre, y sábado 1 de enero. Hora a confirmar en la fuente.",
+    "sourceUrl": "https://www.hotelmadero.com",
+    "sourceName": "Hotel Madero"
   }
 ]

@@ -182,8 +182,8 @@ Horas de Buenos Aires (UTC−3).
   arranca vacío). Medir el 25/12 en Search Console. Decisión en `DECISIONS.md`.
 - Redes: letra de la marca verificada en el CI y en el robot; el video de las 12:30 conserva 0,2 s de portada vieja.
   "Prueba de video" corre aparte (`redes-prueba-video.yml`, con Remotion; RED-16).
-- Meta (dueño, 09/12): 10.000 en diciembre; desde enero, visitas reales del mes anterior + 20 % (`goal.mjs`). Con ~31
-  personas por día diciembre proyecta ~940: hace falta ~425 por día.
+- Meta (dueño, 11/12): 5.000 en diciembre (bajó de 10.000); desde enero, visitas reales del mes anterior + 20 % (`goal.mjs`). Al
+  10/12 iban 271 con ritmo de ~34 por día (proyección ~985): hacen falta ~225 por día. Plan del 11/12 en DECISIONS.md.
 - Gastronomía (11/12/2026): 164 lugares de comer y beber (+La Estancia y El Nuevo Castel's); Piegari y Gardiner ya tienen dos fuentes (falta barrio y coordenadas), siguen 12 recomendados Michelin (falta dirección) y los barrios Agronomía, Villa Real, Villa Riachuelo y Villa Soldati sin nada.
 - Inglés para turistas: faltan ~237 lugares, 7 guías y los barrios (mientras, esos links avisan "page in Spanish").
 - JS inicial en 134,5 de 150 kB (11/12/2026: el catálogo de ideas y su validador van aparte, se bajan antes de montar) y CSS en 11,0 de 11.

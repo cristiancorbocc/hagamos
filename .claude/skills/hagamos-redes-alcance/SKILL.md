@@ -48,6 +48,15 @@ Quien no nos sigue no sabe qué es Che, hagamos: el primer segundo tiene que val
 lugar en movimiento). Nada de "como siempre", "hoy les traemos" ni saludos a la comunidad. El cierre dice dónde está
 todo: chehagamos.com (rota según `voz_registro.json`).
 
+**Motivo para entrar (dueño, 11/12/2026: "arrancá con todo"; las redes trajeron 10 de 271 visitas en diciembre).** El
+cierre no es solo la marca: dice **qué hay en la web que el video no muestra**, con un número real ("los 15 planes
+gratis del finde", "los 20 del 31 de diciembre") contado de la página a la que manda. Cuando faltan 21 días o menos
+para una fecha especial (`src/events/fechas.ts`: Navidad, 31/12, Año Nuevo, Reyes, findes de enero), al menos 2
+piezas por día mandan a **esa página de fecha**: suma visitas y le da señales a Google justo antes del pico. El link
+va donde se puede tocar (Threads tarjeta, descripción de YouTube, Pinterest, Facebook) y en Instagram y TikTok se dice
+"link en el perfil" con la bio apuntando a la misma página esos días (`docs/REDES_BUENAS_PRACTICAS.md`, links limpios).
+Se mide con `por-pieza.mjs`.
+
 ## 5. Video de presentación (fijado)
 60–90 s: qué es, cómo se usa (agenda, Armá tu salida, mapa, juegos) y "entrá a chehagamos.com". Material real:
 grabaciones de la web (`playwright-cli` graba video), fotos del sitio, voz de Elena, música propia. **16:9** como
@@ -81,3 +90,5 @@ se proponen en `content/social/colaboraciones.md` con el lugar, su cuenta, la pi
 - [ ] Frase de búsqueda real en la voz, el primer renglón y el título.
 - [ ] El primer segundo se entiende sin conocernos.
 - [ ] Cierre con chehagamos.com y link medido (`docs/REDES_BUENAS_PRACTICAS.md`).
+- [ ] El cierre da un motivo concreto para entrar (lo que hay en la web y el video no muestra); cerca de una fecha
+      especial, 2 piezas por día van a su página (sección 4).

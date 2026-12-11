@@ -118,7 +118,7 @@ try {
 
 const finMes = finDeMes(mesMeta);
 const diasRestantes = Math.max(0, Math.round((Date.parse(finMes) - Date.parse(ayer)) / 86400000));
-// Meta del mes del reporte (10.000 en diciembre; desde enero, el mes anterior + 20 %), con la misma regla y el mismo
+// Meta del mes del reporte (5.000 en diciembre; desde enero, el mes anterior + 20 %), con la misma regla y el mismo
 // filtro de personas que ga-report.mjs (goal.mjs): así el reporte del día 1, que cierra el mes, también la muestra.
 const objetivo = await metaConGa(mesMeta, async (startDate, endDate) =>
   (await ga({ dateRanges: [{ startDate, endDate }], dimensionFilter: HOST, metrics: [{ name: 'sessions' }] }))[0]?.sessions ?? 0,

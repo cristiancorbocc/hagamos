@@ -4,7 +4,7 @@
 // Faltante = "sin dato" (nunca se inventa). Las metas por número son una PROPUESTA ajustable (METAS, abajo).
 import { existsSync, readFileSync } from 'node:fs';
 
-/** Metas semanales como parte de la meta del mes (10.000 en diciembre ≈ 2.258 por semana). Ajustables. */
+/** Metas semanales como parte de la meta del mes (5.000 en diciembre ≈ 1.129 por semana). Ajustables. */
 export const METAS = { parteGoogle: 0.4, parteRedes: 0.25, parteIAs: 0.05, accionesCada100: 5 };
 const DIAS_MES = 31;
 
@@ -38,7 +38,7 @@ export function accionesPor100(analytics) {
 export function armarTablero({ analytics = {}, anterior = null, today }) {
   const t7 = analytics.traffic?.last7;
   const p7 = analytics.traffic?.prev7;
-  const metaSemana = Math.round(((analytics.goal?.target ?? 10000) * 7) / DIAS_MES);
+  const metaSemana = Math.round(((analytics.goal?.target ?? 5000) * 7) / DIAS_MES);
   const redes = analytics.social?.byNetwork ?? {};
   const porRed = Object.entries(redes)
     .sort((a, b) => (b[1].sessions ?? 0) - (a[1].sessions ?? 0))
@@ -59,7 +59,7 @@ export function armarTablero({ analytics = {}, anterior = null, today }) {
     detalle,
   });
   const numeros = [
-    mk('N1', 'Personas por semana', 'Es la meta madre: 10.000 en diciembre; todo lo demás explica por qué llegamos o no.', suma(t7), suma(p7), metaSemana, 'visitas', `Meta del mes: ${n(analytics.goal?.sessions)} de ${n(analytics.goal?.target)} (${analytics.goal?.pct ?? 'sin dato'} %).`),
+    mk('N1', 'Personas por semana', 'Es la meta madre: 5.000 en diciembre (desde 2027, el mes anterior + 20 %); todo lo demás explica por qué llegamos o no.', suma(t7), suma(p7), metaSemana, 'visitas', `Meta del mes: ${n(analytics.goal?.sessions)} de ${n(analytics.goal?.target)} (${analytics.goal?.pct ?? 'sin dato'} %).`),
     mk('N2', 'Personas desde Google', 'El canal que escala solo (SEO/GEO) y el que más decide qué contenido hacer.', num(t7?.google?.sessions), num(p7?.google?.sessions), Math.round(metaSemana * METAS.parteGoogle), 'visitas'),
     mk('N3', 'Personas desde redes', 'Mide si las 5 redes traen gente al sitio y no solo vistas.', num(t7?.redes?.sessions), num(p7?.redes?.sessions), Math.round(metaSemana * METAS.parteRedes), 'visitas', porRed ? `Por red (28 días): ${porRed}.` : 'Por red: sin dato.'),
     mk('N4', 'Personas desde IAs', 'Mide si ChatGPT, Gemini y compañía nos recomiendan (GEO/AEO).', num(t7?.ias?.sessions), num(p7?.ias?.sessions), Math.round(metaSemana * METAS.parteIAs), 'visitas'),

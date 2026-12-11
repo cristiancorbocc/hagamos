@@ -1,6 +1,6 @@
 # Plan de vistas por red (07/12/2026, aprobado por el dueño: "Aprobados todos los planes")
 
-Objetivo: más vistas y, sobre todo, más visitas al sitio (meta de diciembre: 10.000 sesiones desde el 09/12/2026; antes 100.000). Base: tablero e
+Objetivo: más vistas y, sobre todo, más visitas al sitio (meta de diciembre: 5.000 sesiones desde el 11/12/2026; antes 10.000 y 100.000). Base: tablero e
 informe de datos del 07/12 (`content/social/tablero.md`, `content/social/datos/informe.md`). Las cuentas tienen
 4 a 8 seguidores: todo lo que sigue es **exploración**. Se revisa cada lunes con el informe de datos y se corrige con
 números, no con gustos. 🤖 = lo hace el robot o el equipo de redes solo. 👤 = necesita al dueño.
