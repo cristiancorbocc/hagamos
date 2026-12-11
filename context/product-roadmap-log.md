@@ -16,7 +16,7 @@ Foto del día: 271 sesiones en diciembre (34 por día; 142 de Google, 10 de rede
 - **Impacto esperado:** 88 entradas a la portada; se mide con el evento de clic de la franja hacia `/agenda/<fecha>`.
 - **Esfuerzo:** chico. **Riesgo:** que sume peso a la primera carga (JS ~147/150 kB); va en un componente aparte.
 - **Plan técnico:** 1. Elegir la próxima fecha de `FECHAS`. 2. Franja con enlace. 3. Evento sin datos personales. 4. Celular y modo oscuro.
-- **Estado:** Propuesta
+- **Estado:** Aprobado (11/12/2026)
 
 ### #23 · Páginas de los findes de enero con planes confirmados por su fuente
 - **Frente:** SEO/GEO
@@ -26,7 +26,7 @@ Foto del día: 271 sesiones en diciembre (34 por día; 142 de Google, 10 de rede
 - **Impacto esperado:** 1239 impresiones de la página del feriado como techo; se mide en Search Console a los 14 días.
 - **Esfuerzo:** medio. **Riesgo:** páginas flacas; el umbral de 8 planes las deja en noindex hasta que llenen.
 - **Plan técnico:** 1. Fechas de enero. 2. Landing con umbral. 3. Sitemap y enlaces. 4. Check.
-- **Estado:** Propuesta
+- **Estado:** Aprobado (11/12/2026)
 
 ### #24 · "Nos vemos el 31": invitación por WhatsApp desde la página de fin de año
 - **Frente:** marketing y viralidad
@@ -36,7 +36,7 @@ Foto del día: 271 sesiones en diciembre (34 por día; 142 de Google, 10 de rede
 - **Impacto esperado:** exploración; se mide con el evento `share` (`type=finde`) y `utm_campaign`.
 - **Esfuerzo:** chico. **Riesgo:** texto largo o con horarios; máximo 3 ideas, sin horarios ni precios.
 - **Plan técnico:** 1. Generalizar `mensajeFinde` a una fecha. 2. Botón. 3. UTM. 4. Celular.
-- **Estado:** Propuesta
+- **Estado:** Aprobado (11/12/2026)
 
 ## 2026-12-10 (jueves, lluvia 100 %; el viernes 24 %)
 
@@ -50,7 +50,7 @@ Foto del día: 252 sesiones en diciembre (33 por día; 135 de Google, 6 de redes
 - **Impacto esperado:** 2 búsquedas por día hoy; se mide con el evento `search_no_results` y la proporción que sigue a otra página.
 - **Esfuerzo:** chico. **Riesgo:** sugerir algo irrelevante; solo se sugiere lo que existe en el sitio.
 - **Plan técnico:** 1. Normalizar el texto. 2. Elegir hasta 4 sugerencias de barrios y tipos. 3. Tests. 4. Celular y modo oscuro.
-- **Estado:** Propuesta
+- **Estado:** Ya resuelta en buena parte (revisado 11/12/2026): la búsqueda sin resultado ya muestra "Probá con" con búsquedas sugeridas (`SearchPage.tsx`); falta solo la sugerencia por cercanía del texto.
 
 ### #20 · Guía en inglés: "Michelin Bib Gourmand restaurants in Buenos Aires"
 - **Frente:** SEO/GEO
@@ -118,7 +118,7 @@ Foto del día: 548 sesiones en diciembre (78 por día; 77 de Google, 132 de rede
 - **Impacto esperado:** 42 sesiones de entrada; se mide con las visitas que pasan a una segunda página.
 - **Esfuerzo:** chico. **Riesgo:** que el aviso aparezca antes de tiempo; se prueba con fechas simuladas.
 - **Plan técnico:** 1. Detectar fecha vencida. 2. Bloque con enlaces. 3. Tests con fecha simulada. 4. Celular y modo oscuro.
-- **Estado:** Propuesta
+- **Estado:** Hecho por otra vía (revisado 11/12/2026): una fecha que ya pasó deriva a lo que sigue (SEO-01, `AgendaPage.tsx`).
 
 ### #14 · Fichas de agenda vencidas: "Lo que sigue de este tipo"
 - **Frente:** SEO/GEO
@@ -152,7 +152,7 @@ Foto del día: 453 sesiones en diciembre (76 por día; 34 de Google, 102 de rede
 - **Impacto esperado:** exploración: no hay dato propio de clics por tipo de tarjeta; se mide con clics por tarjeta antes y después.
 - **Esfuerzo:** mediano. **Riesgo:** fotos repetidas o poco relacionadas; se mira la hoja de contacto de cada banco.
 - **Plan técnico:** 1. Listar categorías sin banco. 2. Sumar bancos con Commons libre. 3. Mirar cada foto. 4. Tests de no repetición y check.
-- **Estado:** Propuesta
+- **Estado:** Hecho por otra vía (revisado 11/12/2026): la agenda ya muestra foto de referencia de su tipo sin repetir (`AgendaPage.tsx`, `src/photos/referencia.ts`).
 
 ### #11 · Ficha en inglés del Teatro Colón: FAQ y enlaces para el turista
 - **Frente:** SEO/GEO
@@ -172,7 +172,7 @@ Foto del día: 453 sesiones en diciembre (76 por día; 34 de Google, 102 de rede
 - **Impacto esperado:** 102 sesiones de redes este mes; se mide el rebote de esas sesiones antes y después. No toca la cola de redes: solo el destino.
 - **Esfuerzo:** mediano. **Riesgo:** tocar `scripts/social/`, que es del Social Media Manager; se coordina por la bitácora.
 - **Plan técnico:** 1. Página con datos del día. 2. Parámetro por red sin datos personales. 3. Evento de Analytics. 4. Tests, celular y modo oscuro.
-- **Estado:** Propuesta
+- **Estado:** Se une a la #21 (revisado 11/12/2026): las dos piden que el cierre de cada video lleve a una página propia y medible.
 
 ## 2026-12-06 (domingo; el miércoles 9 llueve 87 %)
 
@@ -186,7 +186,7 @@ Foto del día: 100 actividades en 3 días, 343 sesiones en diciembre (86 por dí
 - **Impacto esperado:** exploración: no hay dato propio de rebote por lluvia; se mide con el evento del botón y las sesiones con más de una página.
 - **Esfuerzo:** chico. **Riesgo:** etiquetar mal lo "bajo techo"; se usa solo una lista explícita de tipos.
 - **Plan técnico:** 1. Marcar los tipos cubiertos. 2. Aviso según pronóstico. 3. Filtro y texto claro. 4. Tests, check, celular y modo oscuro.
-- **Estado:** Propuesta
+- **Estado:** Hecho en parte por la #16 (revisado 11/12/2026): lugares tiene "Bajo techo" y el aviso de lluvia; falta en la agenda y en Armá tu salida.
 
 ### #8 · Subir la guía de piletas del puesto 8 al podio: tabla, FAQ y enlaces desde el calor
 - **Frente:** SEO/GEO
@@ -196,7 +196,7 @@ Foto del día: 100 actividades en 3 días, 343 sesiones en diciembre (86 por dí
 - **Impacto esperado:** 33 impresiones en posición 8; pasar al 5 suele duplicar los clics. Se mide en Search Console a los 14 días.
 - **Esfuerzo:** chico. **Riesgo:** datos viejos de piletas; solo se agrega lo verificado en fuente oficial.
 - **Plan técnico:** 1. Revisar fuentes. 2. Reestructurar con H2 en pregunta. 3. Enlaces internos. 4. Tests y check.
-- **Estado:** Propuesta
+- **Estado:** Aprobado (11/12/2026)
 
 ### #9 · "Plan de hoy" en una imagen para compartir: tarjeta del día con 3 ideas
 - **Frente:** Marketing y viralidad
@@ -242,7 +242,7 @@ día (1 de Google), 225 lugares y experiencias (meta 750) y 108 lugares sin foto
 - **Impacto esperado:** exploración: no hay dato de compartidos de listas; se mide con el evento `share` y las sesiones con UTM a los 14 días.
 - **Esfuerzo:** mediano. **Riesgo:** entradas de la URL no confiables; se valida cada id contra la lista conocida y no se muestra texto de la URL.
 - **Plan técnico:** 1. Codificar ids. 2. Ruta que valida y muestra. 3. Botón y mensaje con UTM. 4. Seguridad, tests, check, celular y modo oscuro.
-- **Estado:** Propuesta
+- **Estado:** Hecho por otra vía (revisado 11/12/2026): Guardadas ya tiene "Mandar por WhatsApp" con la lista (`SavedPage.tsx`).
 
 ## 2026-12-04 (viernes, arranca el finde largo del 4 al 8)
 

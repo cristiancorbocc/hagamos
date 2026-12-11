@@ -38,6 +38,11 @@ Horas de Buenos Aires (UTC−3).
 - **11/12 — Canónicas duplicadas (Search Console, aviso del 09/12):** el mismo plan con títulos parecidos de dos fuentes
   ya no tiene dos fichas (`mismoPlan`, 8 casos en la agenda de hoy; la otra hace 301). Rama `seo/canonicas-duplicadas`,
   sin publicar: espera el sí del dueño. Después: "Validar corrección" en Search Console.
+- **11/12 — Scorecard de producto** (`context/scorecard.md`): 12 aspectos de 1 a 10 con qué es un 10, promedio 4,5.
+  La Mejora diaria lo actualiza con datos y propone para la nota más baja + dos por rotación (los 12 en 6 días).
+  De las 18 propuestas pendientes, 5 ya estaban resueltas por otra vía y la #12 se unió a la #21: quedan 12 para el dueño.
+- **11/12 — Herramientas de Claude**: inventario de skills y conectores; ya instalado alcanza para diseño y redes;
+  descartados los de terceros pagos o que leen DMs (detalle y criterio en `DECISIONS.md`).
 
 - **11/12 — Famoso por barrio, feedback del dueño**: 1 vs 1 sin el +2 del más cercano; ronda 2 con el doble de
   preguntas (partida por defecto ≈35 min); ronda 3 en cadena (el que nació primero se queda); "¿Quién soy?" con
@@ -117,6 +122,8 @@ Horas de Buenos Aires (UTC−3).
   y rotar el secreto de la App. Hasta entonces los pines quedan en el entorno de prueba.
 - Agenda: Palacio Libertad y Complejo Teatral dan 403 al robot de GitHub (figuran `bloquea`; las lee el curador; mails el
   09/12; formulario de prensa del Palacio enviado con OK del dueño el 11/12: su servidor dio "Ha fallado el envío"; si el 18/12 no llegó nada a chehagamos@gmail.com, reintentar una vez avisándole antes). UX: falta `visual.json` del robot de las 6:00 (revisar ese workflow).
+- 👤 Herramientas (11/12): reconectar `analytics-mcp` y `playwright` (no conectan); sí/no a Sentry (gratis, cuenta
+  nueva); sí/no a crear la skill propia `hagamos-juegos`; DMs de IG con robot propio y no con el plugin de terceros.
 - 👤 Lo que espera al dueño, con sus pasos: `content/orquestador/pendientes-dueno.md` (la prueba con dos mesas).
 - Vencimientos (dueño, 11/12): `GH_SECRETS_TOKEN` (renovar-tokens-redes) el 06/12/2027 y el token del Worker
   `reloj-redes` el 03/12/2027. Avisarle al dueño el 03/11/2027 para renovar los dos (RED-20).
