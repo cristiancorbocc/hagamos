@@ -97,6 +97,7 @@ describe('lectores toleran la pieza podada', () => {
   const post = { date: '2026-12-07', slides: [{ titulo: 'a' }], estilo: 'noche', instagram: { format: 'reel' } };
 
   it('sin marca, la ausencia de placas y video es un problema (se rehacen)', () => {
+    process.chdir(repo()); // sin podado.json (el del repo real ya anota piezas)
     expect(placasAlDia('2026-12-07-3', post, '/no/existe')).toBe(false);
     expect(needsVideo(post, '/no/existe', '2026-12-07-3')).toBe(true);
     expect(qualityProblems('2026-12-07-3', post, '/no/existe').length).toBeGreaterThan(0);

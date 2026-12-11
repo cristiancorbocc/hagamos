@@ -426,3 +426,12 @@ ofrece y `validate.mjs` frena la pieza que las usa como fuente o las nombra (`so
 - Pinterest es un buscador para planificar: 5 pines por día que no copian la cola (del día adaptado, lista, lugar,
   guía de temporada, escapada), cada uno con link a su página y UTM `pinterest`. Diseño con las mismas piezas que las
   placas (`render.mjs`). Todo el detalle, la operación y los errores conocidos: `docs/PINTEREST_ESTRATEGIA.md`.
+
+## 28. Poda de medios publicados (11/12/2026, dueño)
+
+Medios publicados hace más de 3 días se podan (dueño, 11/12): `scripts/social/podar-medios.mjs` borra los binarios de
+`public/redes/p/<pieza>/` y `public/redes/v/<pieza>.*` de lo que salió en todas sus redes (o cuyo día ya pasó) y se
+anota en `content/social/podado.json`; los JSON y `.vtt` (calidad, portada, manifiestos) se quedan. Nunca toca la cola,
+reservas ni piezas sin registro de publicado. Corre una vez por día en la corrida de las 22:00 de `redes.yml`, después
+de publicar y sin frenar nada; `--dry-run` muestra qué borraría. Los lectores (`calidad.mjs`, `video.mjs`,
+`feed-armonia.mjs`, `publish.mjs`) dan por buena la pieza podada.

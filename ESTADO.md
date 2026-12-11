@@ -48,6 +48,8 @@ Horas de Buenos Aires (UTC−3).
 - **11/12 — Herramientas de Claude**: inventario de skills y conectores; ya instalado alcanza para diseño y redes;
   descartados los de terceros pagos o que leen DMs (detalle y criterio en `DECISIONS.md`).
 
+- **11/12 — Poda de medios (ING-03, dueño)**: placas, portadas, historias y videos publicados hace más de 3 días se
+  borran de `public/redes` (quedan los JSON y subtítulos); la corrida de las 22:00 la hace sola (`podar-medios.mjs`).
 - **11/12 — Famoso por barrio, feedback del dueño**: 1 vs 1 sin el +2 del más cercano; ronda 2 con el doble de
   preguntas (partida por defecto ≈35 min); ronda 3 en cadena (el que nació primero se queda); "¿Quién soy?" con
   barrio + año y después 4 hitos reales (Wikipedia, `src/juegos/hitos.ts`, 146 famosos), sin mes ni iniciales;
