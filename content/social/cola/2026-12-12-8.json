@@ -1,0 +1,133 @@
+{
+  "date": "2026-12-12",
+  "publishAt": "20:30",
+  "pillar": "Plan para hoy",
+  "estilo": "naranja",
+  "link": "https://www.chehagamos.com/lugares/la-fuerza",
+  "barrio": "Chacarita",
+  "formatoEditorial": "segun-con-quien",
+  "motor": {
+    "modo": "exploracion"
+  },
+  "sources": [
+    "src/places/places.ts#la-fuerza",
+    "src/places/details.ts#la-fuerza",
+    "src/places/places.ts#albamonte",
+    "src/places/details.ts#albamonte",
+    "src/places/places.ts#bar-de-rodney",
+    "src/places/details.ts#bar-de-rodney"
+  ],
+  "contexto": {
+    "dia_semana": "sábado",
+    "es_feriado": false,
+    "vispera_feriado": false,
+    "finde_largo": false,
+    "finde_xl": false,
+    "dias_libres_restantes": 1,
+    "after_office_ok": false,
+    "clima_caba": null,
+    "mood_calendario": "sabado",
+    "angulo": "Sábado: planes de día y la salida de la noche.",
+    "serie": "finde-en-caba",
+    "franja": "noche"
+  },
+  "portada": {
+    "familia": "B",
+    "variante": "tipo-naranja"
+  },
+  "experimento": {
+    "hipotesis": "Una noche de Chacarita distinta según la compañía se manda más que un lugar suelto.",
+    "cambio": "Según con quién en Chacarita: vermut, pastas y bar histórico, con gancho que afirma el sábado, a las 20:30"
+  },
+  "slides": [
+    {
+      "kind": "cover",
+      "title": "Sábado de noche en Chacarita según con quién",
+      "subtitle": "Vermut, pastas o un bar histórico"
+    },
+    {
+      "kind": "item",
+      "title": "En pareja: La Fuerza",
+      "lines": [
+        "Hacen su propio vermut con uvas de Mendoza.",
+        "Pedilo con soda y algo para picar."
+      ],
+      "grafico": true,
+      "lugar": "la-fuerza",
+      "barrio": "Chacarita"
+    },
+    {
+      "kind": "item",
+      "title": "Con hambre: Albamonte",
+      "lines": [
+        "Bodegón ítalo-porteño sobre Corrientes.",
+        "Las pastas caseras son las protagonistas."
+      ],
+      "grafico": true,
+      "lugar": "albamonte",
+      "barrio": "Chacarita"
+    },
+    {
+      "kind": "item",
+      "title": "Con amigos: Bar de Rodney",
+      "lines": [
+        "Nació como almacén en los años treinta.",
+        "Es Interés Cultural de la Ciudad."
+      ],
+      "grafico": true,
+      "lugar": "bar-de-rodney",
+      "barrio": "Chacarita"
+    },
+    {
+      "kind": "closing",
+      "title": "Mandáselo a quien va con vos",
+      "subtitle": "Más en chehagamos.com"
+    }
+  ],
+  "instagram": {
+    "format": "reel",
+    "caption": "Un sábado de noche en Chacarita, según con quién vayas.\n\nEn pareja: La Fuerza, con vermut propio hecho con uvas de Mendoza\nCon hambre: Albamonte, bodegón ítalo-porteño con pastas caseras\nCon amigos: Bar de Rodney, que nació como almacén en los años treinta y es de Interés Cultural\n\nConfirmá días y horarios en la fuente. Mandáselo a quien va con vos.\n\nMás en chehagamos.com (link en la bio).\n\n#buenosaires #chacarita #quehacerenbuenosaires",
+    "alt": [
+      "Portada: sábado de noche en Chacarita según con quién vas.",
+      "La Fuerza, vermutería de Chacarita.",
+      "Albamonte, bodegón ítalo-porteño.",
+      "Bar de Rodney, bar histórico de Chacarita.",
+      "Cierre: mandáselo a quien va con vos. Más en chehagamos.com."
+    ]
+  },
+  "tiktok": {
+    "format": "video",
+    "title": "Sábado de noche en Chacarita según con quién vas",
+    "caption": "La Fuerza, Albamonte y Bar de Rodney. Mandáselo. Más en chehagamos.com #buenosaires #chacarita #quehacerenbuenosaires"
+  },
+  "youtube": {
+    "title": "3 planes de noche en Chacarita, según con quién vas #Shorts",
+    "description": "Tres paradas en Chacarita: La Fuerza, Albamonte y Bar de Rodney. Más: https://www.chehagamos.com/lugares/la-fuerza\n\n#buenosaires #chacarita"
+  },
+  "facebook": {
+    "text": "Un sábado de noche en Chacarita, según con quién vayas: vermut en La Fuerza, pastas en Albamonte o un bar histórico, el Bar de Rodney. Confirmá días y horarios en la fuente. Más: https://www.chehagamos.com/lugares/la-fuerza"
+  },
+  "voz": {
+    "quien": "elena",
+    "cierre": "innovar",
+    "perfil": "charla",
+    "bloques": [
+      "¿Chacarita de noche, sin plan? Cambia según con quién vayas.",
+      "En pareja, *La Fuerza*, con vermut propio de uvas de Mendoza.",
+      "Con hambre, *Albamonte*, pastas caseras sobre Corrientes.",
+      "Con amigos, el *Bar de Rodney*, ex almacén de los años treinta."
+    ]
+  },
+  "hilo": {
+    "serie": "finde-en-caba",
+    "nombre": "Finde en CABA",
+    "posicion": 5,
+    "total": 6,
+    "rol": "sigue",
+    "ancla": {
+      "stem": "2026-12-12-7",
+      "publishAt": "18:30",
+      "barrio": "San Nicolás"
+    }
+  }
+}
