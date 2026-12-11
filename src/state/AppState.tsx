@@ -5,6 +5,7 @@ import {
   createContext,
   useCallback,
   useContext,
+  useEffect,
   useMemo,
   useRef,
   useState,
@@ -19,6 +20,8 @@ import { DEFAULT_PREFERENCES, MAX_RESULTS, recommend } from '../domain/recommend
 import type { Mission, SelectorPreferences } from '../domain/types';
 import {
   GUEST_STORAGE_KEY,
+  LEGACY_SALIDA_KEY,
+  SALIDA_CAMBIO,
   clearGuestData,
   emptyGuestData,
   loadGuestData,
@@ -159,9 +162,31 @@ export function AppStateProvider({
       setGuest(next);
       const status = saveGuestData(local, next);
       if (status === 'quota' || status === 'error') setStorageHealth('failed');
+      // Las guardadas y "Mi salida" son una sola lista: el acceso flotante y los botones "Guardar" se enteran.
+      else if (status === 'ok' && typeof window !== 'undefined') window.dispatchEvent(new Event(SALIDA_CAMBIO));
     },
     [local],
   );
+
+  // Si la lista cambió por otro camino (el panel de la salida, otra pestaña), se vuelve a leer: nunca se pisa con lo viejo.
+  useEffect(() => {
+    if (!local) return;
+    const releer = () => {
+      const { data } = loadGuestData(local);
+      if (JSON.stringify(data) === JSON.stringify(guestRef.current)) return;
+      guestRef.current = data;
+      setGuest(data);
+    };
+    const onStorage = (e: StorageEvent) => {
+      if (e.key === GUEST_STORAGE_KEY || e.key === null) releer();
+    };
+    window.addEventListener(SALIDA_CAMBIO, releer);
+    window.addEventListener('storage', onStorage);
+    return () => {
+      window.removeEventListener(SALIDA_CAMBIO, releer);
+      window.removeEventListener('storage', onStorage);
+    };
+  }, [local]);
 
   const commitSession = useCallback(
     (next: SessionData) => {
@@ -328,7 +353,7 @@ export function AppStateProvider({
   );
 
   const clearAll = useCallback(() => {
-    const ok = clearGuestData([local, sessionKV], [GUEST_STORAGE_KEY, SESSION_STORAGE_KEY]);
+    const ok = clearGuestData([local, sessionKV], [GUEST_STORAGE_KEY, LEGACY_SALIDA_KEY, SESSION_STORAGE_KEY]);
     const empty = emptyGuestData();
     guestRef.current = empty;
     setGuest(empty);

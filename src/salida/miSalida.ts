@@ -1,7 +1,8 @@
-// "Mi salida" (dueño, 06/12/2026): hasta 5 paradas (lugares, actividades de la agenda y escapadas) guardadas en este
-// navegador, sin registrarse. Solo ids y el tipo: nunca datos personales. Este módulo es chico a propósito (va en la
-// primera carga, lo usan el botón "Sumar a mi salida" y el acceso flotante); los datos de cada parada se resuelven en
-// `resolve.ts`, que se baja aparte.
+// Guardadas + "Mi salida" (dueño, 06/12/2026; unificadas el 11/12/2026, PRO-03): UNA sola lista de lugares, actividades de la
+// agenda y escapadas guardadas en este navegador, sin registrarse (`bookmarks` de `hagamos:guest`). La salida armada (recorrido,
+// WhatsApp, votación) usa las primeras 5 en el orden que le des. Solo ids y el tipo: nunca datos personales. Este módulo es
+// chico a propósito (va en la primera carga); los datos de cada parada se resuelven en `resolve.ts`, que se baja aparte.
+import { GUEST_STORAGE_KEY, LEGACY_SALIDA_KEY, MAX_ITEMS, SALIDA_CAMBIO, bookmarkKey, emptyGuestData, loadGuestData, saveGuestData, type Bookmark } from '../storage/guestStorage';
 
 export type StopKind = 'lugar' | 'evento' | 'escapada';
 
@@ -10,12 +11,14 @@ export interface Stop {
   id: string;
 }
 
-export const SALIDA_KEY = 'hagamos:salida';
+/** La lista vive en las guardadas del invitado. La clave vieja (`hagamos:salida`) se migra sola al primer uso. */
+export const SALIDA_KEY = GUEST_STORAGE_KEY;
+/** Paradas de la salida armada (recorrido, WhatsApp, votación): las primeras 5 de la lista. */
 export const SALIDA_MAX = 5;
 /** Para votar hacen falta al menos 2 opciones; más de 4 ya no se compara de un vistazo en el celular. */
 export const VOTO_MIN = 2;
 export const VOTO_MAX = 4;
-const CHANGE = 'hagamos:salida-cambio';
+const CHANGE = SALIDA_CAMBIO;
 
 /** Ids de lugares (slug), escapadas (slug) y actividades ("pl-4mrbpo"): letras, números, guiones, puntos y guion bajo. */
 const ID_OK = /^[A-Za-z0-9][A-Za-z0-9._-]{0,79}$/;
@@ -39,7 +42,7 @@ export function cleanStops(raw: unknown, max = SALIDA_MAX): Stop[] {
   return out;
 }
 
-function store(): Storage | null {
+export function store(): Storage | null {
   try {
     return typeof window === 'undefined' ? null : window.localStorage;
   } catch {
@@ -50,18 +53,24 @@ function store(): Storage | null {
 const EMPTY: Stop[] = [];
 let cache: { raw: string | null; stops: Stop[] } = { raw: null, stops: EMPTY };
 
-/** Paradas guardadas (la misma lista mientras no cambie: sirve para useSyncExternalStore). */
+const byOrder = (a: Bookmark, b: Bookmark) => (a.savedAt < b.savedAt ? -1 : a.savedAt > b.savedAt ? 1 : 0);
+
+/** Guardadas (en el orden en que se armaron; la misma lista mientras no cambie: sirve para useSyncExternalStore). */
 export function readSalida(): Stop[] {
+  const s = store();
   let raw: string | null = null;
   try {
-    raw = store()?.getItem(SALIDA_KEY) ?? null;
+    // Si quedó la clave vieja, se migra ahora (y se guarda la nueva): ver absorberSalidaVieja.
+    if (s?.getItem(LEGACY_SALIDA_KEY) != null) loadGuestData(s);
+    raw = s?.getItem(GUEST_STORAGE_KEY) ?? null;
   } catch {
     raw = null;
   }
   if (raw === cache.raw) return cache.stops;
   let stops = EMPTY;
   try {
-    stops = raw ? cleanStops(JSON.parse(raw)) : EMPTY;
+    const marks = raw ? loadGuestData(s).data.bookmarks : undefined;
+    stops = marks ? cleanStops(Object.values(marks).sort(byOrder).map((b) => ({ k: b.kind, id: b.id })), MAX_ITEMS) : EMPTY;
   } catch {
     stops = EMPTY;
   }
@@ -69,14 +78,33 @@ export function readSalida(): Stop[] {
   return stops;
 }
 
-/** Guarda y avisa a todo lo que muestra la salida. false si el navegador no deja guardar. */
+/**
+ * Deja las guardadas (actividades, lugares, escapadas) exactamente como `stops`, en ese orden. Lo que no está se saca; los
+ * planes de Ideas no se tocan. false si el navegador no deja guardar.
+ */
 export function writeSalida(stops: readonly Stop[]): boolean {
   const s = store();
   if (!s) return false;
   try {
-    const clean = cleanStops(stops);
-    if (clean.length) s.setItem(SALIDA_KEY, JSON.stringify(clean));
-    else s.removeItem(SALIDA_KEY);
+    const clean = cleanStops(stops, MAX_ITEMS);
+    const data = loadGuestData(s).data ?? emptyGuestData();
+    const before = data.bookmarks ?? {};
+    // El orden es el de savedAt: se reparten las mismas fechas en el orden nuevo (y las paradas nuevas van al final).
+    const fechas = clean
+      .map((c) => before[bookmarkKey(c.k, c.id)]?.savedAt)
+      .filter((f): f is string => typeof f === 'string')
+      .sort();
+    const now = Date.now();
+    const next: Record<string, Bookmark> = {};
+    clean.forEach((c, i) => {
+      const prev = before[bookmarkKey(c.k, c.id)];
+      const savedAt = prev ? (fechas.shift() as string) : new Date(now + i).toISOString();
+      next[bookmarkKey(c.k, c.id)] = { kind: c.k, id: c.id, savedAt };
+    });
+    const out = { ...data };
+    if (Object.keys(next).length) out.bookmarks = next;
+    else delete out.bookmarks;
+    if (saveGuestData(s, out) !== 'ok') return false;
   } catch {
     return false;
   }
@@ -84,13 +112,12 @@ export function writeSalida(stops: readonly Stop[]): boolean {
   return true;
 }
 
-export type AddResult = 'sumada' | 'quitada' | 'llena' | 'error';
+export type AddResult = 'sumada' | 'quitada' | 'error';
 
-/** Suma la parada al final o, si ya estaba, la saca. Con 5 paradas no suma más. */
+/** Guarda la parada al final o, si ya estaba, la saca. */
 export function toggleStop(stop: Stop): AddResult {
   const now = readSalida();
   if (now.some((s) => sameStop(s, stop))) return writeSalida(now.filter((s) => !sameStop(s, stop))) ? 'quitada' : 'error';
-  if (now.length >= SALIDA_MAX) return 'llena';
   return writeSalida([...now, stop]) ? 'sumada' : 'error';
 }
 
@@ -149,16 +176,17 @@ export const salidaArmadaPath = (stops: readonly Stop[]) => `${SALIDA_ARMADA_PAT
 export const salidaArmadaShareUrl = (stops: readonly Stop[], siteUrl: string) =>
   `${siteUrl}${salidaArmadaPath(stops)}&utm_source=whatsapp&utm_medium=share&utm_campaign=salida_armada`;
 
-/** Suma varias paradas al final de la salida guardada (sin repetir, hasta 5). Devuelve cuántas entraron o null si no se pudo guardar. */
+/** Suma varias paradas al final de las guardadas (sin repetir). Devuelve cuántas entraron o null si no se pudo guardar. */
 export function addStops(stops: readonly Stop[]): { sumadas: number; faltaron: number } | null {
   const now = readSalida();
   const nuevas = stops.filter((s) => !now.some((o) => sameStop(o, s)));
-  const next = [...now, ...nuevas].slice(0, SALIDA_MAX);
+  const next = [...now, ...nuevas];
   if (!writeSalida(next)) return null;
-  return { sumadas: next.length - now.length, faltaron: nuevas.length - (next.length - now.length) };
+  const sumadas = cleanStops(next, MAX_ITEMS).length - now.length;
+  return { sumadas, faltaron: nuevas.length - sumadas };
 }
 
-/** Pide abrir el panel de "Mi salida" desde cualquier parte (lo escucha el acceso flotante). */
+/** Pide abrir el panel de las guardadas desde cualquier parte (lo escucha el acceso flotante). */
 export const ABRIR_SALIDA = 'hagamos:abrir-salida';
 export const abrirSalida = () => {
   if (typeof window !== 'undefined') window.dispatchEvent(new Event(ABRIR_SALIDA));

@@ -4,7 +4,6 @@ import { canAddToCalendar, downloadIcs, googleCalendarUrl, icsDataUrl, icsFileNa
 import type { AgendaEvent } from '../events/importer';
 import { useAnnounce } from '../state/AppState';
 import { BookmarkToggle } from './BookmarkToggle';
-import { SumarASalida } from './SumarASalida';
 
 /**
  * Acciones de una actividad. `compact` (tarjeta de la lista, dueño 07/12/2026): una sola fila con “+ Sumar a mi
@@ -36,7 +35,6 @@ export function EventActions({ event: e, compact = false }: { event: AgendaEvent
   if (compact)
     return (
       <div className="card-actions card-actions--row">
-        <SumarASalida kind="evento" id={e.id} title={title} small />
         <a className="icon-btn" href={eventWhatsappUrl(e)} target="_blank" rel="noopener noreferrer" data-ev="share" data-ev-type="event" data-ev-id={e.id} data-ev-label="whatsapp">
           <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true" focusable="false">
             <path d="M21 3 10 14M21 3l-7 18-4-7-7-4z" />
@@ -99,7 +97,6 @@ export function EventActions({ event: e, compact = false }: { event: AgendaEvent
         </a>
       )}
       <BookmarkToggle kind="evento" id={e.id} title={title} />
-      <SumarASalida kind="evento" id={e.id} title={title} />
     </div>
   );
 }

@@ -27,10 +27,12 @@ export function MiSalidaPanel({ onClose }: { onClose: () => void }) {
   const ref = useRef<HTMLDialogElement>(null);
   const stops = useMiSalida();
   const resolved = stops.map((s) => resolveStop(s)).filter((r): r is ResolvedStop => r !== null);
-  const tramos = legs(resolved);
+  // La salida armada (recorrido, WhatsApp, votación) son las primeras 5 de las guardadas, en el orden de la lista.
+  const plan = resolved.slice(0, SALIDA_MAX);
+  const tramos = legs(plan);
   const caminable = tramos.length > 0 && tramos.every((l) => l.minutes !== null && l.minutes <= WALK_LIMIT_MIN);
   const totalMin = tramos.reduce((n, l) => n + (l.minutes ?? 0), 0);
-  const ruta = routeUrl(resolved);
+  const ruta = routeUrl(plan);
 
   useEffect(() => {
     const d = ref.current;
@@ -48,33 +50,37 @@ export function MiSalidaPanel({ onClose }: { onClose: () => void }) {
     return () => d.removeEventListener('cancel', onCancel);
   }, [onClose]);
 
-  // Paradas que ya no existen (una actividad que terminó): se limpian solas.
-  useEffect(() => {
-    if (resolved.length !== stops.length) writeSalida(resolved.map((r) => r.stop));
-  }, [resolved, stops.length]);
-
-  const votar = resolved.length >= VOTO_MIN;
+  const votar = plan.length >= VOTO_MIN;
   return (
     // El fondo oscuro cierra el panel con un toque (el clic en el propio dialog, fuera de la hoja).
     // eslint-disable-next-line jsx-a11y/click-events-have-key-events, jsx-a11y/no-noninteractive-element-interactions
     <dialog ref={ref} className="salida-panel" aria-labelledby="salida-titulo" onClick={(ev) => ev.target === ref.current && onClose()}>
       <div className="salida-panel__hoja">
         <div className="salida-panel__head">
-          <h2 id="salida-titulo">Tu salida</h2>
+          <h2 id="salida-titulo">Tus guardadas</h2>
           <button type="button" className="btn btn--quiet btn--small" onClick={onClose}>
             Cerrar
           </button>
         </div>
         <p className="salida-panel__meta">
-          {resolved.length} de {SALIDA_MAX} paradas · queda guardada en este navegador, sin registrarte.
+          {resolved.length} {resolved.length === 1 ? 'guardada' : 'guardadas'} · quedan en este navegador, sin registrarte.{' '}
+          <Link to="/guardadas" onClick={onClose}>
+            Ver todas, con tus planes de Ideas
+          </Link>
         </p>
         {resolved.length === 0 ? (
-          <p>Todavía no sumaste paradas. Tocá “+ Sumar a mi salida” en un lugar, una actividad o una escapada.</p>
+          <p>
+            Todavía no guardaste nada. Tocá “Guardar” en un lugar, una actividad o una escapada, o dejá que{' '}
+            <Link to="/arma-tu-salida" onClick={onClose}>
+              Armá tu salida
+            </Link>{' '}
+            te proponga una.
+          </p>
         ) : (
           <ol className="salida-lista">
             {resolved.map((r, i) => (
               <li key={`${r.stop.k}:${r.stop.id}`}>
-                {i > 0 && <p className="salida-tramo">{legLabel(tramos[i - 1]!)}</p>}
+                {i > 0 && i < SALIDA_MAX && tramos[i - 1] && <p className="salida-tramo">{legLabel(tramos[i - 1]!)}</p>}
                 <div className="salida-parada">
                   <span className="salida-parada__n" aria-hidden="true">
                     {i + 1}
@@ -105,6 +111,7 @@ export function MiSalidaPanel({ onClose }: { onClose: () => void }) {
             ))}
           </ol>
         )}
+        {resolved.length > SALIDA_MAX && <p className="salida-panel__hint">La salida armada usa las primeras {SALIDA_MAX}: ordenalas con las flechas.</p>}
         {caminable && (
           <p className="salida-total">
             En total, unos {totalMin} minutos a pie entre paradas. Es un cálculo aproximado: confirmá horarios en la fuente de cada una.
@@ -114,7 +121,7 @@ export function MiSalidaPanel({ onClose }: { onClose: () => void }) {
           {votar ? (
             <a
               className="btn btn--primary"
-              href={`https://wa.me/?text=${encodeURIComponent(votoWhatsappText(resolved))}`}
+              href={`https://wa.me/?text=${encodeURIComponent(votoWhatsappText(plan))}`}
               target="_blank"
               rel="noopener noreferrer"
               data-ev="share"
@@ -124,12 +131,12 @@ export function MiSalidaPanel({ onClose }: { onClose: () => void }) {
               Mandar a votar al grupo por WhatsApp<span className="visually-hidden"> (se abre en otra pestaña)</span>
             </a>
           ) : (
-            <p className="salida-panel__hint">Sumá al menos dos opciones para mandarlas a votar al grupo.</p>
+            <p className="salida-panel__hint">Guardá al menos dos opciones para mandarlas a votar al grupo.</p>
           )}
           {resolved.length > 0 && (
             <a
               className="btn btn--secondary"
-              href={`https://wa.me/?text=${encodeURIComponent(salidaWhatsappText(resolved, SITE_URL))}`}
+              href={`https://wa.me/?text=${encodeURIComponent(salidaWhatsappText(plan, SITE_URL))}`}
               target="_blank"
               rel="noopener noreferrer"
               data-ev="share"
@@ -139,21 +146,16 @@ export function MiSalidaPanel({ onClose }: { onClose: () => void }) {
               Pasar la salida armada por WhatsApp<span className="visually-hidden"> (se abre en otra pestaña)</span>
             </a>
           )}
-          {resolved.length > VOTO_MAX && <p className="salida-panel__hint">A votar van las primeras {VOTO_MAX}: ordenalas con las flechas.</p>}
+          {plan.length > VOTO_MAX && <p className="salida-panel__hint">A votar van las primeras {VOTO_MAX}: ordenalas con las flechas.</p>}
           {ruta && (
             <a className="btn btn--secondary" href={ruta} target="_blank" rel="noopener noreferrer" data-ev="directions_click" data-ev-type="salida">
               Ver el recorrido en el mapa<span className="visually-hidden"> (Google Maps, se abre en otra pestaña)</span>
             </a>
           )}
           {votar && (
-            <Link to={votarPath(resolved.map((r) => r.stop))} className="btn btn--quiet" onClick={onClose}>
+            <Link to={votarPath(plan.map((r) => r.stop))} className="btn btn--quiet" onClick={onClose}>
               Ver cómo le llega al grupo
             </Link>
-          )}
-          {resolved.length > 0 && (
-            <button type="button" className="link-button salida-vaciar" onClick={() => writeSalida([])}>
-              Vaciar la salida
-            </button>
           )}
         </div>
       </div>

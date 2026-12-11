@@ -39,6 +39,16 @@ function Chips<T extends string>({ label, options, value, onChange, names }: { l
   );
 }
 
+/** Sin resultado se afloja lo que más achica (zona y "gratis") y, si hace falta, se mira el finde: nunca una pantalla muerta. */
+function salidaAlternativa(input: SalidaInput, events: readonly AgendaEvent[], today: string): { salida: Salida; input: SalidaInput } | null {
+  const candidatas: SalidaInput[] = [{ ...input, zone: null, free: false }, { ...input, zone: null, free: false, when: 'finde' }];
+  for (const cand of candidatas) {
+    const salida = buildSalidas(cand, events, today, undefined, 1)[0];
+    if (salida) return { salida, input: cand };
+  }
+  return null;
+}
+
 /** Armá tu salida: cuándo, con quién, zona y si tiene que ser gratis → una salida completa en la misma zona. */
 export function SalidaPage({ events = AGENDA_EVENTS, now }: { events?: readonly AgendaEvent[]; now?: Date }) {
   const today = todayInBuenosAires(now ?? new Date());
@@ -46,6 +56,8 @@ export function SalidaPage({ events = AGENDA_EVENTS, now }: { events?: readonly 
   // pre-render y al hidratar, la de por defecto, y ya montada, la del link (PRO-06: ver useEstadoDeLaDireccion).
   const [input, setInput, leida] = useEstadoDeLaDireccion<SalidaInput>(salidaFromQuery, onSalidaUrl);
   const salidas = useMemo(() => buildSalidas(input, events, today), [input, events, today]);
+  // Sin resultado, nunca una pantalla muerta: se afloja lo que más achica (zona y "gratis") y, si hace falta, se mira todo el mes.
+  const alt = salidas.length ? null : salidaAlternativa(input, events, today);
   const set = (patch: Partial<SalidaInput>) => setInput((v) => ({ ...v, ...patch }));
 
   // La elección queda en la dirección: se puede compartir o volver a abrir tal cual.
@@ -76,7 +88,23 @@ export function SalidaPage({ events = AGENDA_EVENTS, now }: { events?: readonly 
         <h2 id="salida-results" className="section-title">
           {salidas.length ? `${salidas.length === 1 ? 'Una salida' : `${salidas.length} salidas`} para ${SALIDA_WHEN[input.when].toLowerCase()}` : 'No encontramos una salida con todo eso'}
         </h2>
-        {!salidas.length && <p>Probá con otra zona o con otro día: la agenda cambia todos los días.</p>}
+        {!salidas.length && (
+          <div className="salida-vacia">
+            <p>Probá con otra zona o con otro día: la agenda cambia todos los días.</p>
+            {alt && (
+              <p>
+                Mientras tanto, esto sí se puede: <b>{stepTitle(alt.salida.first)}</b>
+                {alt.salida.then ? ` y después ${alt.salida.then.name}` : ''} ({alt.salida.zone}).{' '}
+                <button type="button" className="link-button" onClick={() => setInput(() => alt.input)} data-ev="explore" data-ev-label="salida_alternativa">
+                  Ver esta salida
+                </button>
+              </p>
+            )}
+            <p>
+              O mirá <Link to="/agenda">toda la agenda</Link>, <Link to="/lugares">los lugares</Link> o <Link to="/escapadas">las escapadas</Link>.
+            </p>
+          </div>
+        )}
         <ol className="salida-list">
           {salidas.map((s, i) => (
             <li key={s.first.kind === 'event' ? s.first.event.id : s.first.place.id} className="salida-card">

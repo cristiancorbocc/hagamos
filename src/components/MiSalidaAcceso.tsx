@@ -5,7 +5,7 @@ import { useMiSalida } from '../salida/useMiSalida';
 const LazyPanel = lazy(() => import('./MiSalidaPanel').then((m) => ({ default: m.MiSalidaPanel })));
 
 /**
- * Acceso a "Mi salida": aparece solo cuando hay al menos una parada. En el celular flota arriba de las pestañas (y
+ * Acceso a las guardadas (antes "Mi salida"): aparece solo cuando hay al menos una. En el celular flota arriba de las pestañas (y
  * arriba de la barra fija de las fichas cuando está, ver app.css); en la compu queda abajo a la derecha. El panel con
  * el itinerario se baja recién al abrirlo.
  */
@@ -28,7 +28,7 @@ export function MiSalidaAcceso() {
             <path d="M12 21s-6-5.3-6-10a6 6 0 0 1 12 0c0 4.7-6 10-6 10z" />
             <circle cx="12" cy="11" r="2.2" />
           </svg>
-          Mi salida
+          Guardadas
           <span className="salida-fab__n">
             {stops.length}
             <span className="visually-hidden"> {stops.length === 1 ? 'parada' : 'paradas'}</span>

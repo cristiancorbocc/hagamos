@@ -5,6 +5,10 @@ import { ID_PATTERN } from '../domain/schema';
 import type { SelectorPreferences } from '../domain/types';
 
 export const GUEST_STORAGE_KEY = 'hagamos:guest';
+/** Lista vieja de "Mi salida" (hasta el 11/12/2026). Se migra a las guardadas y se borra: ver `absorberSalidaVieja`. */
+/** Aviso (evento de window) de que cambió la lista de guardadas: lo mandan AppState y el módulo de la salida al guardar. */
+export const SALIDA_CAMBIO = 'hagamos:salida-cambio';
+export const LEGACY_SALIDA_KEY = 'hagamos:salida';
 export const GUEST_SCHEMA_VERSION = 1;
 
 export type ItemStatus = 'saved' | 'done';
@@ -19,7 +23,7 @@ export interface SavedItem {
 }
 
 /** Actividades de la agenda y lugares guardados ("Mi finde"). Los planes siguen en `items`, como siempre. */
-export type BookmarkKind = 'evento' | 'lugar';
+export type BookmarkKind = 'evento' | 'lugar' | 'escapada';
 export interface Bookmark {
   kind: BookmarkKind;
   id: string;
@@ -98,11 +102,14 @@ function isIsoDate(v: unknown): v is string {
   return typeof v === 'string' && !Number.isNaN(Date.parse(v));
 }
 
+/** Ids de lugares, escapadas y actividades ("pl-4mrbpo"): los mismos que aceptaba "Mi salida", para no perder ninguno al migrar. */
+const BOOKMARK_ID = /^[A-Za-z0-9][A-Za-z0-9._-]{0,79}$/;
+
 function sanitizeBookmark(raw: unknown): Bookmark | null {
   if (typeof raw !== 'object' || raw === null) return null;
   const r = raw as Record<string, unknown>;
-  if (r.kind !== 'evento' && r.kind !== 'lugar') return null;
-  if (typeof r.id !== 'string' || !ID_PATTERN.test(r.id) || !isIsoDate(r.savedAt)) return null;
+  if (r.kind !== 'evento' && r.kind !== 'lugar' && r.kind !== 'escapada') return null;
+  if (typeof r.id !== 'string' || !BOOKMARK_ID.test(r.id) || !isIsoDate(r.savedAt)) return null;
   return { kind: r.kind, id: r.id, savedAt: r.savedAt };
 }
 
@@ -157,21 +164,67 @@ export function migrate(raw: unknown): { data: GuestData; recovered: boolean } {
   return { data, recovered };
 }
 
+/**
+ * Pasa lo que la gente tenía en "Mi salida" (`hagamos:salida`, lista de {k, id}) a las guardadas (`bookmarks`), en el mismo
+ * orden y sin repetir, y borra la clave vieja. Una sola lista (PRO-03, 11/12/2026): nada de lo guardado se pierde.
+ */
+export function absorberSalidaVieja(data: GuestData, legacyText: string | null, now: Date): { data: GuestData; migrado: boolean } {
+  if (!legacyText) return { data, migrado: false };
+  let raw: unknown;
+  try {
+    raw = JSON.parse(legacyText);
+  } catch {
+    return { data, migrado: true };
+  }
+  if (!Array.isArray(raw)) return { data, migrado: true };
+  const bookmarks = { ...(data.bookmarks ?? {}) };
+  let n = 0;
+  for (const s of raw) {
+    const k = (s as { k?: unknown } | null)?.k;
+    const id = (s as { id?: unknown } | null)?.id;
+    const kind: BookmarkKind | null = k === 'lugar' || k === 'evento' || k === 'escapada' ? k : null;
+    if (!kind || typeof id !== 'string' || !BOOKMARK_ID.test(id)) continue;
+    const key = bookmarkKey(kind, id);
+    if (bookmarks[key]) continue;
+    // Un milisegundo de diferencia por parada: la lista sigue en el orden en que la armaron.
+    bookmarks[key] = { kind, id, savedAt: new Date(now.getTime() + n++).toISOString() };
+  }
+  return { data: { ...data, bookmarks }, migrado: true };
+}
+
 export function loadGuestData(store: KeyValueStore | null): { data: GuestData; status: LoadStatus } {
   if (!store) return { data: emptyGuestData(), status: 'unavailable' };
   let text: string | null;
+  let legacy: string | null = null;
   try {
     text = store.getItem(GUEST_STORAGE_KEY);
+    legacy = store.getItem(LEGACY_SALIDA_KEY);
   } catch {
     return { data: emptyGuestData(), status: 'unavailable' };
   }
-  if (text === null) return { data: emptyGuestData(), status: 'empty' };
-  try {
-    const { data, recovered } = migrate(JSON.parse(text));
-    return { data, status: recovered ? 'recovered' : 'ok' };
-  } catch {
-    return { data: emptyGuestData(), status: 'recovered' };
+  let loaded: { data: GuestData; status: LoadStatus };
+  if (text === null) loaded = { data: emptyGuestData(), status: 'empty' };
+  else {
+    try {
+      const { data, recovered } = migrate(JSON.parse(text));
+      loaded = { data, status: recovered ? 'recovered' : 'ok' };
+    } catch {
+      loaded = { data: emptyGuestData(), status: 'recovered' };
+    }
   }
+  if (legacy !== null) {
+    const m = absorberSalidaVieja(loaded.data, legacy, new Date());
+    // Primero se guarda la lista nueva y recién después se borra la vieja: si algo falla, no se pierde nada.
+    if (m.migrado && saveGuestData(store, m.data) === 'ok') {
+      try {
+        store.removeItem(LEGACY_SALIDA_KEY);
+      } catch {
+        /* la clave vieja queda y se vuelve a intentar: no duplica nada */
+      }
+      loaded = { data: m.data, status: loaded.status === 'empty' ? 'ok' : loaded.status };
+    }
+  }
+  return loaded;
 }
 
 function isQuotaError(error: unknown): boolean {

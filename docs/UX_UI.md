@@ -89,6 +89,14 @@ Si se suma una página o un flujo nuevo al sitio, se suma a `scripts/qa-visual.m
 mismo cambio.
 
 ## Decisiones (lo último arriba)
+- 11/12/2026 (auditoría PRO-03): **una herramienta para decidir y una lista de guardados.** Decidir = Armá tu salida
+  (`/arma-tu-salida`, la más completa y la que usa la portada); Ideas (`/ideas`, 55 vistas, la más vista) y el test
+  quedan como atajos que ofrecen "Armá tu salida" con el público ya elegido (`?con=`), y un resultado vacío siempre
+  propone algo (Armá tu salida suelta zona y "gratis"; Ideas y Guardadas llevan a Armá tu salida). Guardar = `bookmarks`
+  de `hagamos:guest` (actividades, lugares y **escapadas**); "Mi salida" ya no es otra lista: es el panel de las
+  guardadas (acceso "Guardadas"), y la salida armada (recorrido, WhatsApp, votación) usa las primeras 5 en el orden de
+  la lista. Un solo botón "Guardar" por tarjeta. La clave vieja `hagamos:salida` se migra sola (sin perder nada ni el
+  orden, `absorberSalidaVieja`, con test). No hubo URLs que redirigir: ninguna ruta cambió.
 - 10/12/2026 (dueño, /buscar): el número de cada sección es lo que se puede ver: 12 tarjetas y "Ver los N" para el
   resto. Filtros de resultados en chips con cantidad (barrio y tipo; "Todos" cuenta con el otro filtro aplicado),
   guardados en la dirección con lista cerrada para que "volver" los conserve.

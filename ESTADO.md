@@ -74,6 +74,9 @@ Horas de Buenos Aires (UTC−3).
 - **10/12 — Ahorro de tokens y modelo justo** (dueño): regla en `CLAUDE.md`, con cualquier modelo o esfuerzo. Haiku
   busca, lee y resume; Sonnet hace (todos los agentes); Opus decide y revisa (orquestador y conversación principal).
 
+- **11/12 — PRO-03 (una sola herramienta y una sola lista):** Armá tu salida es la herramienta para decidir (Ideas y
+  Guardadas la ofrecen con el público elegido; resultado vacío = plan alternativo). "Mi salida" y Guardadas son una
+  lista (`hagamos:guest` → bookmarks, ahora con escapadas); `hagamos:salida` migra sola. Detalle en docs/UX_UI.md.
 - **10/12 — Auditoría: seguridad, puntualidad, personas por pieza, compuerta, portada, menú e inglés** (informe
   privado, §9.1 #17 y #19, RED-01/02/30, ING-02, PRO-01/02/04/06):
   - Portada: "¿Con quién salís?" lleva a Armá tu salida con ese público (`?con=amigos`): planes reales de hoy, no ideas

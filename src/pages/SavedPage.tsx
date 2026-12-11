@@ -11,6 +11,8 @@ import { AGENDA_EVENTS, agendaPath, displayTitle, filterEvents, formatDates } fr
 import { SITE_URL } from '../config/site';
 import { todayInBuenosAires } from '../events/importer';
 import { PLACES } from '../places/places';
+import { ESCAPADAS, escapadaPath } from '../escapadas/escapadas';
+import { abrirSalida } from '../salida/miSalida';
 import { placePath } from '../places/paths';
 import { miFinde } from '../storage/miFinde';
 import { sortedItems, type Feedback, type ItemStatus } from '../storage/guestStorage';
@@ -30,7 +32,12 @@ export function SavedPage() {
   const { guest, catalog, markDone, backToLater, remove, setPhase, toggleBookmark } = useAppState();
   const today = todayInBuenosAires(new Date());
   const finde = miFinde(guest, AGENDA_EVENTS, PLACES, today);
-  const hayFinde = finde.proximas.length + finde.lugares.length + finde.pasadas.length > 0;
+  const escapadas = Object.values(guest.bookmarks ?? {})
+    .filter((b) => b.kind === 'escapada')
+    .sort((a, b) => b.savedAt.localeCompare(a.savedAt))
+    .map((b) => ESCAPADAS.find((x) => x.slug === b.id))
+    .filter((x): x is (typeof ESCAPADAS)[number] => x !== undefined);
+  const hayFinde = finde.proximas.length + finde.lugares.length + finde.pasadas.length + escapadas.length > 0;
   // Por cuándo (07/12/2026): lo de hoy arriba, después el finde y lo que viene. Cada actividad, en un solo grupo.
   const hoy = new Set(filterEvents(finde.proximas, 'today', today).map((e) => e.id));
   const fin = new Set(filterEvents(finde.proximas, 'weekend', today).map((e) => e.id));
@@ -43,6 +50,7 @@ export function SavedPage() {
   const lineas = [
     ...finde.proximas.slice(0, 8).map((e) => `• ${displayTitle(e.title)} (${formatDates(e, today)}): ${SITE_URL}${agendaPath(e.id)}`),
     ...finde.lugares.slice(0, 6).map((p) => `• ${p.name}, ${p.barrio}: ${SITE_URL}${placePath(p.id)}`),
+    ...escapadas.slice(0, 4).map((x) => `• ${x.nombre}: ${SITE_URL}${escapadaPath(x.slug)}`),
   ];
   const listaUrl = lineas.length ? `https://wa.me/?text=${encodeURIComponent(`Che, ¿hacemos algo de esto?\n${lineas.join('\n')}`)}` : null;
   const [active, setActive] = useState<ItemStatus>('saved');
@@ -73,12 +81,22 @@ export function SavedPage() {
           Mi finde
         </h2>
         {!hayFinde ? (
-          <p>
-            Tocá “Guardar” en cualquier actividad de la <Link to="/agenda">agenda</Link> o en un{' '}
-            <Link to="/lugares">lugar</Link> y armá acá tu finde, ordenado por fecha.
-          </p>
+          <>
+            <p>
+              Tocá “Guardar” en cualquier actividad de la <Link to="/agenda">agenda</Link>, en un <Link to="/lugares">lugar</Link> o en una{' '}
+              <Link to="/escapadas">escapada</Link> y armá acá tu finde, ordenado por fecha.
+            </p>
+            <p>
+              ¿Sin ganas de buscar? <Link to="/arma-tu-salida">Armá tu salida</Link>: elegís cuándo, con quién y por dónde, y te la proponemos completa.
+            </p>
+          </>
         ) : (
           <>
+            <p className="saved-share">
+              <button type="button" className="btn btn--secondary" onClick={abrirSalida} data-ev="salida_open" data-ev-label="desde_guardadas">
+                Armar una salida con esto<span className="visually-hidden"> (recorrido, WhatsApp y votación con las primeras 5)</span>
+              </button>
+            </p>
             {listaUrl && (
               <p className="saved-share">
                 <a className="btn btn--primary" href={listaUrl} target="_blank" rel="noopener noreferrer" data-ev="share" data-ev-type="list" data-ev-label="whatsapp_lista">
@@ -121,6 +139,21 @@ export function SavedPage() {
                       </span>
                       <button type="button" className="btn btn--quiet btn--small" onClick={() => toggleBookmark('lugar', p.id)}>
                         Quitar<span className="visually-hidden"> “{p.name}”</span>
+                      </button>
+                    </li>
+                  ))}
+                </ul>
+              </>
+            )}
+            {escapadas.length > 0 && (
+              <>
+                <h3>Escapadas</h3>
+                <ul className="mi-finde-list">
+                  {escapadas.map((x) => (
+                    <li key={x.slug}>
+                      <Link to={escapadaPath(x.slug)}>{x.nombre}</Link>
+                      <button type="button" className="btn btn--quiet btn--small" onClick={() => toggleBookmark('escapada', x.slug)}>
+                        Quitar<span className="visually-hidden"> “{x.nombre}”</span>
                       </button>
                     </li>
                   ))}
@@ -190,13 +223,19 @@ export function SavedPage() {
             </p>
             <p>Cuando un plan te cope, tocá “Guardar” y aparece acá.</p>
             <Link
-              to="/ideas"
+              to="/arma-tu-salida"
               className="btn btn--primary"
+            >
+              Armá tu salida
+            </Link>
+            <Link
+              to="/ideas"
+              className="btn btn--quiet"
               onClick={() => {
                 setPhase('selector');
               }}
             >
-              ¿Qué hacemos hoy?
+              Ver ideas para hoy
             </Link>
           </div>
         ) : (

@@ -17,6 +17,7 @@ import {
 } from '../domain/labels';
 import type { Audience, Mission, SelectorPreferences } from '../domain/types';
 import { ideaPath } from '../domain/share';
+import { salidaConPath, WHO_SLUG } from '../events/salidaUrl';
 import { Link } from '../router';
 import { useAppState } from '../state/AppState';
 
@@ -331,6 +332,13 @@ function ResultsView() {
           </ul>
         </>
       )}
+
+      {/* Una sola herramienta para decidir (PRO-03, 11/12/2026): para salir de verdad, Armá tu salida, ya con el público elegido. */}
+      <p className="hero-more">
+        <Link to={salidaConPath(result.prefs.audience)} className={n === 0 ? 'btn btn--primary' : undefined} data-ev="explore" data-ev-id={`salida-${WHO_SLUG[result.prefs.audience]}`} data-ev-label="ideas_resultados">
+          {n === 0 ? 'Probá con Armá tu salida: planes reales de la agenda' : '¿Preferís salir? Armá tu salida con planes reales de la agenda'}
+        </Link>
+      </p>
 
       {result.prefs.audience === 'family' && (
         <p className="hero-more">

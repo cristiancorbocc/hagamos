@@ -1,5 +1,6 @@
 import { beforeEach, describe, expect, it } from 'vitest';
-import { cleanStops, decodeVoto, encodeVoto, moveStop, readSalida, SALIDA_MAX, toggleStop, votarPath, writeSalida, type Stop } from './miSalida';
+import { cleanStops, decodeVoto, encodeVoto, moveStop, readSalida, toggleStop, votarPath, writeSalida, type Stop } from './miSalida';
+import { GUEST_STORAGE_KEY, LEGACY_SALIDA_KEY, absorberSalidaVieja, emptyGuestData, loadGuestData } from '../storage/guestStorage';
 import { decidir, decisorBarrios } from './decisor';
 import { legLabel, legs, resolveStop, routeUrl } from './resolve';
 import { PLACES, groupOf } from '../places/places';
@@ -13,19 +14,56 @@ const lugar = (id: string): Stop => ({ k: 'lugar', id });
 describe('Mi salida: guardado', () => {
   beforeEach(() => window.localStorage.clear());
 
-  it('suma hasta 5 paradas, no repite y saca si se toca otra vez', () => {
-    const ids = PLACES.slice(0, 6).map((p) => p.id);
+  it('guarda sin tope de 5 (una sola lista), no repite y saca si se toca otra vez', () => {
+    const ids = PLACES.slice(0, 7).map((p) => p.id);
     expect(toggleStop(lugar(ids[0]!))).toBe('sumada');
     expect(toggleStop(lugar(ids[0]!))).toBe('quitada');
-    for (const id of ids.slice(0, 5)) expect(toggleStop(lugar(id))).toBe('sumada');
-    expect(toggleStop(lugar(ids[5]!))).toBe('llena');
-    expect(readSalida()).toHaveLength(SALIDA_MAX);
+    for (const id of ids) expect(toggleStop(lugar(id))).toBe('sumada');
+    expect(readSalida().map((s) => s.id)).toEqual(ids);
+    expect(Object.keys(JSON.parse(window.localStorage.getItem(GUEST_STORAGE_KEY)!).bookmarks)).toHaveLength(7);
+  });
+
+  it('reordenar cambia el orden de la lista guardada y lo guarda en las guardadas del invitado', () => {
+    writeSalida([lugar('a'), lugar('b'), lugar('c')]);
+    writeSalida(moveStop(readSalida(), 0, 1));
+    expect(readSalida().map((s) => s.id)).toEqual(['b', 'a', 'c']);
+  });
+
+  it('no toca los planes de Ideas guardados en la misma clave', () => {
+    const data = { ...emptyGuestData(), items: { 'plan-uno': { id: 'plan-uno', status: 'saved' as const, savedAt: '2026-12-01T10:00:00.000Z' } } };
+    window.localStorage.setItem(GUEST_STORAGE_KEY, JSON.stringify(data));
+    toggleStop(lugar('a'));
+    toggleStop(lugar('a'));
+    expect(loadGuestData(window.localStorage).data.items['plan-uno']).toBeDefined();
+  });
+
+  it('migra la lista vieja de "Mi salida" a las guardadas sin perder nada ni el orden, y borra la clave vieja', () => {
+    const vieja = [{ k: 'evento', id: 'pl-4mrbpo' }, { k: 'lugar', id: 'plaza-de-mayo' }, { k: 'escapada', id: 'tigre' }];
+    const nuevo = { version: 1, items: {}, bookmarks: { 'lugar:el-cedron': { kind: 'lugar', id: 'el-cedron', savedAt: '2026-12-05T10:00:00.000Z' } } };
+    window.localStorage.setItem(LEGACY_SALIDA_KEY, JSON.stringify(vieja));
+    window.localStorage.setItem(GUEST_STORAGE_KEY, JSON.stringify(nuevo));
+    expect(readSalida().map((s) => `${s.k}:${s.id}`)).toEqual(['lugar:el-cedron', 'evento:pl-4mrbpo', 'lugar:plaza-de-mayo', 'escapada:tigre']);
+    expect(window.localStorage.getItem(LEGACY_SALIDA_KEY)).toBeNull();
+    // Idempotente: otra lectura no duplica ni resucita nada.
+    expect(loadGuestData(window.localStorage).data.bookmarks).toHaveProperty(['escapada:tigre']);
+    expect(Object.keys(loadGuestData(window.localStorage).data.bookmarks!)).toHaveLength(4);
+  });
+
+  it('migra aunque todavía no existan guardadas del invitado, y tolera lo roto', () => {
+    window.localStorage.setItem(LEGACY_SALIDA_KEY, JSON.stringify([{ k: 'lugar', id: 'a' }, { k: 'lugar', id: 'a' }, { k: 'lugar', id: '<x>' }]));
+    const { data } = loadGuestData(window.localStorage);
+    expect(Object.keys(data.bookmarks!)).toEqual(['lugar:a']);
+    expect(absorberSalidaVieja(emptyGuestData(), '{roto', new Date()).data.bookmarks).toBeUndefined();
+    window.localStorage.clear();
+    window.localStorage.setItem(LEGACY_SALIDA_KEY, '{roto');
+    expect(loadGuestData(window.localStorage).data.bookmarks).toBeUndefined();
+    expect(window.localStorage.getItem(LEGACY_SALIDA_KEY)).toBeNull();
   });
 
   it('ignora lo guardado roto o inventado (sin tipo conocido, ids raros)', () => {
-    window.localStorage.setItem('hagamos:salida', JSON.stringify([{ k: 'lugar', id: '<script>' }, { k: 'otro', id: 'x' }, { k: 'evento', id: 'pl-4mrbpo' }]));
+    window.localStorage.setItem(LEGACY_SALIDA_KEY, JSON.stringify([{ k: 'lugar', id: '<script>' }, { k: 'otro', id: 'x' }, { k: 'evento', id: 'pl-4mrbpo' }]));
     expect(readSalida()).toEqual([{ k: 'evento', id: 'pl-4mrbpo' }]);
-    window.localStorage.setItem('hagamos:salida', '{roto');
+    window.localStorage.setItem(GUEST_STORAGE_KEY, '{roto');
     expect(readSalida()).toEqual([]);
   });
 

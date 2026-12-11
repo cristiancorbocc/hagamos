@@ -7,7 +7,6 @@ import { PageHeading } from '../components/PageHeading';
 import { PlaceCard, PlacePhoto } from '../components/PlaceCard';
 import { PlanThumb } from '../components/PlanThumb';
 import { QuickActions } from '../components/QuickActions';
-import { SumarASalida } from '../components/SumarASalida';
 import { HorarioLugar } from '../components/HorarioLugar';
 import { horarioDe, horarioFilas } from '../places/horarios';
 import { guideShareUrl } from '../components/ShareGuide';
@@ -289,7 +288,6 @@ function PlaceDetail({ place: p }: { place: Place }) {
           Cómo llegar<span className="visually-hidden"> (se abre en otra pestaña)</span>
         </a>
         <BookmarkToggle kind="lugar" id={p.id} title={p.name} />
-        <SumarASalida kind="lugar" id={p.id} title={p.name} />
         {/* Turistas (08/12/2026): la ficha en inglés, si existe, a un toque. */}
         {EN_PLACE_SLUGS.includes(p.id) && (
           <Link to={`/en/places/${p.id}`} className="btn btn--quiet" hrefLang="en" lang="en">

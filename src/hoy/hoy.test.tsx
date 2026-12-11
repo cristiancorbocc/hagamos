@@ -155,8 +155,8 @@ describe('Volver a tu salida', () => {
     );
     expect(container).toBeEmptyDOMElement();
     writeSalida([{ k: 'lugar', id: a!.id }]);
-    expect(await screen.findByText(/Tenés una salida armada con 1 parada/)).toBeInTheDocument();
-    await user.click(screen.getByRole('button', { name: 'Seguir con tu salida' }));
+    expect(await screen.findByText(/Tenés 1 guardada/)).toBeInTheDocument();
+    await user.click(screen.getByRole('button', { name: 'Armar la salida' }));
     expect(await screen.findByRole('dialog')).toBeInTheDocument();
   });
 });

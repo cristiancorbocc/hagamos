@@ -16,7 +16,7 @@ const [a, b] = PLACES.filter((p) => p.zone !== 'Escapadas' && PLACE_COORDS[p.id]
 describe('Mi salida en pantalla', () => {
   beforeEach(() => window.localStorage.clear());
 
-  it('"+ Sumar a mi salida" muestra el acceso flotante con la cuenta', async () => {
+  it('"Guardar" muestra el acceso flotante con la cuenta', async () => {
     const user = userEvent.setup();
     render(
       <RouterProvider>
@@ -24,10 +24,10 @@ describe('Mi salida en pantalla', () => {
         <MiSalidaAcceso />
       </RouterProvider>,
     );
-    expect(screen.queryByRole('button', { name: /Mi salida/ })).not.toBeInTheDocument();
-    await user.click(screen.getByRole('button', { name: /Sumar a mi salida/ }));
-    expect(screen.getByRole('button', { name: /En tu salida/ })).toHaveAttribute('aria-pressed', 'true');
-    expect(screen.getByRole('button', { name: /Mi salida/ })).toHaveTextContent('1');
+    expect(screen.queryByRole('button', { name: /Guardadas/ })).not.toBeInTheDocument();
+    await user.click(screen.getByRole('button', { name: /Guardar/ }));
+    expect(screen.getByRole('button', { name: /Guardado/ })).toHaveAttribute('aria-pressed', 'true');
+    expect(screen.getByRole('button', { name: /Guardadas/ })).toHaveTextContent('1');
   });
 
   it('el panel muestra el itinerario, la caminata y el botón para votar', () => {

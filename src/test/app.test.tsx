@@ -275,7 +275,7 @@ describe('estados y degradación', () => {
   it('guardadas vacías tiene acción', async () => {
     setup({ path: '/guardadas' });
     expect(screen.getByText('Todavía no guardaste ningún plan.')).toBeInTheDocument();
-    expect(screen.getByRole('link', { name: '¿Qué hacemos hoy?' })).toBeInTheDocument();
+    expect(screen.getAllByRole('link', { name: 'Armá tu salida' }).length).toBeGreaterThan(0);
   });
 });
 
