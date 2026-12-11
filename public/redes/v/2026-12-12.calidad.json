@@ -1,7 +1,7 @@
 {
   "guion": "0b6df88569e1deca",
   "version": "v2-crf18",
-  "zonas": "2026-12-08-mapa-real",
+  "zonas": "2026-12-11-maqueta",
   "width": 1080,
   "height": 1920,
   "bitrate": 374386,
@@ -14,7 +14,7 @@
   "vozPerfil": "aprobada",
   "sfx": true,
   "portada": 0.2,
-  "at": "2026-12-11T11:19:01.518Z",
+  "at": "2026-12-11T18:34:56.142Z",
   "ok": true,
   "problems": []
 }

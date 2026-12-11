@@ -1,10 +1,10 @@
 {
   "guion": "408d63e64fd697cf",
   "version": "v2-crf18",
-  "zonas": "2026-12-08-mapa-real",
+  "zonas": "2026-12-11-maqueta",
   "width": 1080,
   "height": 1920,
-  "bitrate": 3555240,
+  "bitrate": 3607214,
   "seconds": 19.1,
   "music": "cama-lofi-voz-82",
   "voz": "es-AR-ElenaNeural",
@@ -26,9 +26,15 @@
       "coleccion-fortabat",
       "museo-perlotti"
     ],
-    "bpm": 137.4
+    "bpm": 137.4,
+    "choques": {
+      "ok": true,
+      "cuadros": 48,
+      "recortes": {},
+      "sinArreglo": []
+    }
   },
-  "at": "2026-12-10T11:11:12.984Z",
+  "at": "2026-12-11T18:33:17.790Z",
   "ok": true,
   "problems": []
 }

@@ -1,10 +1,10 @@
 {
   "guion": "412b5dc411317ea0",
   "version": "v2-crf18",
-  "zonas": "2026-12-08-mapa-real",
+  "zonas": "2026-12-11-maqueta",
   "width": 1080,
   "height": 1920,
-  "bitrate": 300555,
+  "bitrate": 300677,
   "seconds": 25.1,
   "music": "groove-house-tiktok-122",
   "voz": "es-AR-ElenaNeural",
@@ -14,7 +14,7 @@
   "vozPerfil": "aprobada",
   "sfx": true,
   "portada": 0.2,
-  "at": "2026-12-11T11:05:43.696Z",
+  "at": "2026-12-11T18:34:39.611Z",
   "ok": true,
   "problems": []
 }

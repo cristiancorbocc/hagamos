@@ -1,10 +1,10 @@
 {
   "guion": "8c561a9fda57bf73",
   "version": "v2-crf18",
-  "zonas": "2026-12-08-mapa-real",
+  "zonas": "2026-12-11-maqueta",
   "width": 1080,
   "height": 1920,
-  "bitrate": 3929706,
+  "bitrate": 3987576,
   "seconds": 19.3,
   "music": "neosoul-urbano-reels-88",
   "voz": "es-AR-TomasNeural",
@@ -14,7 +14,7 @@
   "vozPerfil": "aprobada",
   "sfx": true,
   "portada": 0.2,
-  "at": "2026-12-10T11:12:43.531Z",
+  "at": "2026-12-11T18:34:20.357Z",
   "ok": true,
   "problems": []
 }
