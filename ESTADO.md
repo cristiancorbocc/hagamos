@@ -112,7 +112,7 @@ Horas de Buenos Aires (UTC−3).
 - Pinterest (`docs/PINTEREST_ESTRATEGIA.md`): acceso estándar pedido el 09/12; al aprobarse, `PINTEREST_SANDBOX=false`
   y rotar el secreto de la App. Hasta entonces los pines quedan en el entorno de prueba.
 - Agenda: Palacio Libertad y Complejo Teatral dan 403 al robot de GitHub (figuran `bloquea`; las lee el curador; mails el
-  09/12; 👤 el formulario de prensa del Palacio pide datos personales). UX: falta `visual.json` del robot de las 6:00 (revisar ese workflow).
+  09/12; formulario de prensa del Palacio enviado con OK del dueño el 11/12: su servidor dio "Ha fallado el envío"; si el 18/12 no llegó nada a chehagamos@gmail.com, reintentar una vez avisándole antes). UX: falta `visual.json` del robot de las 6:00 (revisar ese workflow).
 - 👤 Lo que espera al dueño, con sus pasos: `content/orquestador/pendientes-dueno.md` (la prueba con dos mesas).
 - Vencimientos (dueño, 11/12): `GH_SECRETS_TOKEN` (renovar-tokens-redes) el 06/12/2027 y el token del Worker
   `reloj-redes` el 03/12/2027. Avisarle al dueño el 03/11/2027 para renovar los dos (RED-20).
