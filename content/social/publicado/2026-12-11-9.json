@@ -26,5 +26,17 @@
       "18112645544192724"
     ],
     "at": "2026-12-11T22:43:26.156Z"
+  },
+  "youtube": {
+    "id": "ow1phjzMYH8",
+    "url": "https://www.youtube.com/watch?v=ow1phjzMYH8",
+    "privacy": "public",
+    "requested": "public",
+    "locked": false,
+    "at": "2026-12-11T23:31:10.791Z",
+    "titulo": "Che, hagamos: qué hacer en Buenos Aires hoy",
+    "huella": "chehagamos-2026-12-11-9",
+    "texto_final": "https://www.chehagamos.com\nMúsica: “Happy Alley”, Kevin MacLeod (incompetech.com), CC BY 4.0",
+    "link_final": "https://www.chehagamos.com"
   }
 }
