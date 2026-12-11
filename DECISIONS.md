@@ -1,5 +1,13 @@
 # DECISIONS — MVP local HAGAMOS (2026-11-10)
 
+
+## Scorecard de producto de 12 aspectos (11/12/2026, dueño)
+
+- Pedido del dueño: "un producto de 10 puntos en todos los aspectos", con propuestas constantes en todos.
+- `context/scorecard.md`: 12 aspectos de 1 a 10, cada uno con el número que define el 10. La nota sube solo con dato.
+- La Mejora diaria propone para la nota más baja + dos por rotación semanal; los agentes autónomos siguen moviendo
+  lo suyo sin aprobación. Norte: visitas del mes.
+
 ## Respuestas del dueño del 11/12/2026 (agenda, voz, Palacio Libertad)
 
 - **Agenda anual de la Ciudad como fuente: sí.** Vale como fuente de fecha y lugar de grandes eventos (CON-05, auditoría
