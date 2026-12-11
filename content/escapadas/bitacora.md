@@ -79,3 +79,13 @@ Sumadas: Ranchos y su laguna (129 km, 103 min por OSRM; Nominatim -35.51601, -58
 Re-verificadas (Canal 26): Uribelarrea y San Antonio de Areco, verified 10/12. Corregido lo que la fuente no dice: Uribelarrea sin "ferias de artesanos" ni "restaurantes de campo" (ahora parrillas, pulperías y gastronomía de campo) y Areco sin "asado a la estaca" (ahora gastronomía criolla). Sigue pendiente lo de Carlos Keen ("cerca de veinte restaurantes").
 
 Candidatas: Brandsen (85 km, 66 min, falta fuente oficial), Azcuénaga, Villa Ruiz, Roque Pérez, Punta Indio, Giles (cuando haya fuente 2026).
+
+## 2026-12-11
+
+Sumada: Roque Pérez y los almacenes de campo (138 km, 105 min por OSRM; Nominatim -35.39644, -59.33121; banda `dia`+`finde`). Fuentes abiertas hoy: Canal 26 (14/03/2026: almacenes, Noche de los Almacenes, 130 km por ruta 205) y La Nación (03/08/2026: Cine Club Colón, Casa Natal de Perón, cómo llegar).
+
+Re-verificadas y corregidas: Capilla del Señor (Ámbito: sin "parroquia de 1866"; ahora iglesia Nuestra Señora del Rosario, estación de 1886, sin "restaurantes de campo") y Tomás Jofré (Canal 26 y Ámbito: sin salame quintero ni asado a la vista; sí picadas, pastas, parrilla libre, feria, paseos a caballo y tren los domingos). También quedó resuelto lo pendiente de Carlos Keen: iProfesional no da cifra, ahora dice "varias parrillas". Las tres con verified 11/12.
+
+Descartada por falta de fuente: Brandsen (85 km, 66 min): sin sitio oficial que abra ni nota de 2026 propia.
+
+Candidatas: Brandsen (cuando haya fuente), Azcuénaga, Villa Ruiz, Punta Indio, Giles, Saladillo.
