@@ -1,7 +1,7 @@
 {
-  "generadoEn": "2026-12-11T02:37:46.936Z",
-  "fecha": "2026-12-10",
-  "hora": "23:37",
+  "generadoEn": "2026-12-11T14:53:05.744Z",
+  "fecha": "2026-12-11",
+  "hora": "11:53",
   "general": "🔴",
   "senales": [
     {
@@ -65,8 +65,8 @@
       "area": "UX/UI",
       "nombre": "Revisión visual y flujos del robot (06:00)",
       "arregla": "guardian-ux (qa:visual y qa:flujos en guardian.yml)",
-      "estado": "🔴",
-      "nota": "sin correr hace 40 h"
+      "estado": "🟢",
+      "nota": "al día"
     },
     {
       "id": "guardian-ux",
@@ -97,8 +97,8 @@
       "area": "Redes",
       "nombre": "Informe de datos de redes (06:00)",
       "arregla": "social-media-manager → redes-datos",
-      "estado": "🔴",
-      "nota": "sin correr hace 41 h"
+      "estado": "🟢",
+      "nota": "al día"
     },
     {
       "id": "pinterest",
@@ -119,10 +119,13 @@
   ],
   "turnos": {
     "estado": "🟢",
-    "vencidos": 6,
+    "vencidos": 1,
     "problemas": []
   },
-  "puntualidad": null,
+  "puntualidad": {
+    "estado": "🟢",
+    "nota": "10/12 al 10/12: 100 % en hora (30 de 30; Instagram 100 %, Facebook 100 %, TikTok (bandeja) 100 %, YouTube 100 %, Threads 100 %). Misma pieza dos veces a la vista: 0. En la red sin registro: 0. Detalle: `node scripts/social/puntualidad.mjs`."
+  },
   "cobertura": {
     "estado": "🟢",
     "nota": "todos los turnos tienen pieza y validan."
@@ -130,78 +133,78 @@
   "feriados": [],
   "guardian": {
     "estado": "🟢",
-    "nota": "1003 páginas sin problemas"
+    "nota": "1033 páginas sin problemas"
   },
   "produccion": {
     "estado": "🟢",
-    "nota": "www.chehagamos.com responde (6 páginas clave, la más lenta 367 ms)"
+    "nota": "www.chehagamos.com responde (6 páginas clave, la más lenta 268 ms)"
   },
   "kpi": {
     "estado": "🟡",
     "filas": [
       [
         "Sesiones (7 días)",
-        "231 (▲ 437 %)"
+        "237 (▲ 200 %)"
       ],
       [
         "Sesiones con interacción (7 días)",
-        "206"
+        "207"
       ],
       [
         "Tasa de interacción (1 − rebote)",
-        "89 %"
+        "87 %"
       ],
       [
         "Permanencia promedio",
-        "200 s (▲ 85 %)"
+        "192 s (▲ 18 %)"
       ],
       [
         "Meta del mes",
-        "252 de 10000 (2.5 %) · ritmo 7 d 33/día · hace falta 444/día"
+        "271 de 10000 (2.7 %) · ritmo 7 d 34/día · hace falta 464/día"
       ],
       [
         "↳ Google",
-        "135 sesiones · 60 s · rebote 8 %"
+        "141 sesiones (▲ 14000 %) · 61 s · rebote 11 %"
       ],
       [
         "↳ Redes sociales",
-        "6 sesiones · 5 s · rebote 17 %"
+        "10 sesiones · 44 s · rebote 20 %"
       ],
       [
         "↳ Directo",
-        "89 sesiones (▲ 368 %) · 32 s · rebote 13 %"
+        "84 sesiones (▲ 171 %) · 42 s · rebote 14 %"
       ],
       [
         "↳ Otros sitios",
-        "4 sesiones · 0 s · rebote 100 %"
+        "4 sesiones · 5 s · rebote 75 %"
       ]
     ],
     "alertas": [
-      "Meta del mes fuera de ritmo: proyección 978 contra 10000."
+      "Meta del mes fuera de ritmo: proyección 985 contra 10000."
     ]
   },
   "agenda": {
-    "estado": "🟡",
-    "nota": "359 planes vigentes · por debajo del mínimo: Feria 3/10 · fuentes abiertas sin leer: Palacio Libertad (desde 2026-12-08, 2 d), Complejo Teatral de Buenos Aires (desde 2026-12-08, 2 d); ver el resumen de agenda-diaria.yml",
+    "estado": "🔴",
+    "nota": "383 planes vigentes · fuentes abiertas sin leer: Palacio Libertad (desde 2026-12-08, 3 d), Complejo Teatral de Buenos Aires (desde 2026-12-08, 3 d); ver el resumen de agenda-diaria.yml",
     "cuenta": {
-      "total": 359,
-      "stand-up": 14,
-      "Exposición": 41,
-      "Paseo": 28,
-      "Infantil": 17,
+      "total": 383,
+      "stand-up": 12,
+      "Exposición": 44,
+      "Paseo": 30,
       "Cine": 13,
-      "Teatro": 57,
-      "Música": 144,
-      "Otros": 18,
-      "Deporte": 7,
-      "Feria": 3,
-      "Danza": 5,
-      "Gastronomía": 10,
-      "Fiesta": 16
+      "Teatro": 52,
+      "Música": 154,
+      "Otros": 19,
+      "Infantil": 17,
+      "Deporte": 8,
+      "Feria": 12,
+      "Danza": 6,
+      "Gastronomía": 11,
+      "Fiesta": 17
     }
   },
   "pedidos": [
-    "Sumadas: Ranchos y su laguna (129 km, 103 min por OSRM; Nominatim -35.51601, -58.3188; banda `dia`+`finde`) y Magdalena y la costa (104 km, 85 min por OSRM; Nominatim -35.08064, -57.51775; banda `dia`+`finde`). Fuentes abiertas hoy: dos notas de Canal 26 (2026/03 y 2026/08) para Ranchos; Infobae (02/10/2026, Parque Costero del Sur) para Magdalena; turismomagdalena.gob.ar abre, pero su dominio no pasa la ortografía (.cspell/palabras.txt está fuera de mi carpeta) y no lo usé: 👤 Para el dueño: sumar 'turismomagdalena' a .cspell/palabras.txt para citar al municipio y ampliar la ficha (casco histórico, estancias, Circuito del Lago). magdalena.gob.ar/turismo dio 503 y brandsen.gob.ar/turismo 404. _(content/escapadas/bitacora.md)_",
+    "Fuentes:** Firecrawl cortó con 429 durante la corrida (créditos agotados): 👤 para el dueño, revisar el plan de Firecrawl; sin él, Ticketek, Atrápalo y las fichas de Passline/AllAccess no se pueden cerrar. WebFetch abre bien: feverup.com/m/<id>, tuentrada.com, livepass.com.ar, entradauno.com. No abren: allaccess.com.ar (403, también fichas), atrapalo.com.ar fichas (JavaScript), ticketek.com.ar fichas (JavaScript). Dominio que necesitó Firecrawl: palaciolibertad.gob.ar, complejoteatral.gob.ar, ticketek.com.ar, allaccess.com.ar (listado), atrapalo.com.ar (listado), alpogo.com, livepass.com.ar, plateanet.com, entradauno.com y laruralticket.com.ar (listados). _(content/agenda/bitacora.md)_",
     "👤 Para el dueño: los sellos Michelin sin dirección frenan la tanda; si podés, habilitá el navegador de Playwright para abrir guide.michelin.com (docs/AGENTES.md). _(content/gastronomia/bitacora.md)_"
   ],
   "avisos": []
