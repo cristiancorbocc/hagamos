@@ -56,3 +56,10 @@ ni generado en masa sin valor. Detalle completo en `.claude/agents/analista-seo-
 - Un título de lugar por datos: `src/seo/quickWins.ts`.
 - La cadencia o el prompt del analista: la rutina `trig_0198rWHC3DmnDLxdpXJL9WSo` (claude.ai/code/routines) y su rol.
 - Historial de decisiones: `DECISIONS.md` (sección "Tráfico orgánico" y "SEO/GEO diario").
+
+## 6. Medición semanal de citas en IAs (11/12/2026)
+
+- **Quién y cuándo:** la rutina del analista SEO/GEO (sección 1) los **lunes**, dentro de su ronda de las 10:00.
+- **Qué:** las 25 búsquedas de `content/seo/ias-busquedas.json`; el resultado va a `content/seo/citas-ias.md` (por búsqueda y por IA: sí, no o sin medir, y quién sale en su lugar).
+- **Cómo:** (1) sesiones desde IAs: `traffic.last7.ias` de `content/analytics/latest.json` (ya lo arma `scripts/ga-report.mjs`; chatgpt.com, perplexity.ai, copilot, gemini); (2) con WebFetch, solo lo que se lee sin cuenta (Perplexity da 403 y Copilot no responde sin sesión al 11/12: quedan "sin medir"); (3) como indicio, WebSearch de las búsquedas clave. Nunca se inventa una cita; sin cuenta no se abre ninguna.
+- **Qué se hace con eso:** donde gana otro, se copia lo que tiene (lista con nombre y fecha arriba) y se anota la tarea en `content/seo/prioridades.md`.

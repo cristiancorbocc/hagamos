@@ -1,0 +1,163 @@
+{
+ "version": 1,
+ "actualizado": "2026-12-11",
+ "fuente": "content/seo/prioridades.md (búsquedas con impresiones en Search Console y páginas prioritarias) + intención de turistas",
+ "ias": [
+  "ChatGPT",
+  "Perplexity",
+  "Copilot",
+  "Gemini"
+ ],
+ "busquedas": [
+  {
+   "id": 1,
+   "q": "qué hacer hoy en buenos aires",
+   "idioma": "es",
+   "tema": "hoy"
+  },
+  {
+   "id": 2,
+   "q": "qué hacer este finde en buenos aires",
+   "idioma": "es",
+   "tema": "finde"
+  },
+  {
+   "id": 3,
+   "q": "planes gratis en buenos aires este finde",
+   "idioma": "es",
+   "tema": "gratis"
+  },
+  {
+   "id": 4,
+   "q": "planes gratis en buenos aires",
+   "idioma": "es",
+   "tema": "gratis"
+  },
+  {
+   "id": 5,
+   "q": "qué hacer en buenos aires un día de lluvia",
+   "idioma": "es",
+   "tema": "lluvia"
+  },
+  {
+   "id": 6,
+   "q": "qué hacer en buenos aires con chicos",
+   "idioma": "es",
+   "tema": "familia"
+  },
+  {
+   "id": 7,
+   "q": "escapadas cerca de buenos aires",
+   "idioma": "es",
+   "tema": "escapadas"
+  },
+  {
+   "id": 8,
+   "q": "escapadas de un día desde buenos aires",
+   "idioma": "es",
+   "tema": "escapadas"
+  },
+  {
+   "id": 9,
+   "q": "qué hacer el 31 de diciembre en buenos aires",
+   "idioma": "es",
+   "tema": "fechas"
+  },
+  {
+   "id": 10,
+   "q": "qué hacer en Navidad y Año Nuevo en buenos aires",
+   "idioma": "es",
+   "tema": "fechas"
+  },
+  {
+   "id": 11,
+   "q": "qué hacer el finde largo en buenos aires",
+   "idioma": "es",
+   "tema": "fechas"
+  },
+  {
+   "id": 12,
+   "q": "planes en pareja en buenos aires",
+   "idioma": "es",
+   "tema": "pareja"
+  },
+  {
+   "id": 13,
+   "q": "salidas de noche en buenos aires",
+   "idioma": "es",
+   "tema": "noche"
+  },
+  {
+   "id": 14,
+   "q": "dónde comer en buenos aires",
+   "idioma": "es",
+   "tema": "gastronomia"
+  },
+  {
+   "id": 15,
+   "q": "mejores pizzerías de buenos aires",
+   "idioma": "es",
+   "tema": "gastronomia"
+  },
+  {
+   "id": 16,
+   "q": "qué hacer en palermo",
+   "idioma": "es",
+   "tema": "barrio"
+  },
+  {
+   "id": 17,
+   "q": "qué hacer en san telmo",
+   "idioma": "es",
+   "tema": "barrio"
+  },
+  {
+   "id": 18,
+   "q": "recitales y obras de teatro en buenos aires esta semana",
+   "idioma": "es",
+   "tema": "agenda"
+  },
+  {
+   "id": 19,
+   "q": "piletas y lugares para el verano en buenos aires",
+   "idioma": "es",
+   "tema": "verano"
+  },
+  {
+   "id": 20,
+   "q": "agenda cultural de buenos aires",
+   "idioma": "es",
+   "tema": "agenda"
+  },
+  {
+   "id": 21,
+   "q": "things to do in Buenos Aires this weekend",
+   "idioma": "en",
+   "tema": "tourist"
+  },
+  {
+   "id": 22,
+   "q": "free things to do in Buenos Aires",
+   "idioma": "en",
+   "tema": "tourist"
+  },
+  {
+   "id": 23,
+   "q": "day trips from Buenos Aires",
+   "idioma": "en",
+   "tema": "tourist"
+  },
+  {
+   "id": 24,
+   "q": "Christmas and New Year in Buenos Aires",
+   "idioma": "en",
+   "tema": "tourist"
+  },
+  {
+   "id": 25,
+   "q": "what to do in Buenos Aires at night",
+   "idioma": "en",
+   "tema": "tourist"
+  }
+ ]
+}
