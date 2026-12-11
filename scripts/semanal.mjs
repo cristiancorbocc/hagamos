@@ -92,8 +92,33 @@ export function gastronomiaMarkdown({ cobertura = '', bitacora = '', candidatos 
   return { owner: teamMarkdown([{ title: 'Curador gastronómico', text: semana }]).owner, body };
 }
 
-export function weeklyMarkdown({ today, analytics, board, learnings, team = [], guardian = null, gastronomia = null }) {
+/**
+ * Ciclo semanal de aprendizaje (context/ciclo-semanal.md): pruebas abiertas y vencidas sin resultado.
+ * Línea: `- P<n> · … · cierre: AAAA-MM-DD · resultado: …` (vacío o "pendiente" = sin resultado).
+ */
+export function cicloMarkdown(md, today) {
+  const pruebas = md
+    .split('\n')
+    .map((l) => l.match(/^- (P\d+) · (.*?)· cierre: (\d{4}-\d{2}-\d{2}) · resultado: (.*)$/))
+    .filter(Boolean)
+    .map((m) => ({ id: m[1], texto: m[2].replace(/[\s·]+$/, '').slice(0, 160), cierre: m[3], resultado: m[4].trim() }))
+    .filter((p) => !p.resultado || /^(pendiente|sin resultado)/i.test(p.resultado));
+  const vencidas = pruebas.filter((p) => p.cierre <= today);
+  const abiertas = pruebas.filter((p) => p.cierre > today);
+  const fecha = (d) => `${d.slice(8)}/${d.slice(5, 7)}`;
+  const body = [
+    ...vencidas.map((p) => `- VENCIDA ${p.id} (cierre ${fecha(p.cierre)}) sin resultado: ${p.texto}`),
+    ...abiertas.map((p) => `- Abierta ${p.id} (cierre ${fecha(p.cierre)}): ${p.texto}`),
+  ];
+  return {
+    vencidas,
+    body: body.length ? body.join('\n') : '- Sin pruebas abiertas: sumá 1 o 2 en context/ciclo-semanal.md.',
+  };
+}
+
+export function weeklyMarkdown({ today, analytics, board, learnings, team = [], guardian = null, gastronomia = null, ciclo = null }) {
   const t = teamMarkdown(team);
+  if (ciclo?.vencidas.length) t.owner.push(...ciclo.vencidas.map((p) => `Ciclo de aprendizaje: la prueba ${p.id} venció el ${p.cierre} sin resultado (context/ciclo-semanal.md)`));
   if (gastronomia) t.owner.push(...gastronomia.owner);
   const g = analytics.goal;
   const l7 = analytics.last7 ?? {};
@@ -123,6 +148,7 @@ export function weeklyMarkdown({ today, analytics, board, learnings, team = [], 
     '## Qué ganó, qué perdió y qué cambiamos',
     learnings.replace(/^## /gm, '### ') || 'Sin aprendizajes anotados esta semana.',
     '',
+    ...(ciclo ? ['## Ciclo de aprendizaje (pruebas de la semana)', ciclo.body, ''] : []),
     ...(gastronomia ? ['## Comer y beber', gastronomia.body, ''] : []),
     '## El equipo de agentes',
     guardian ? `- Salud del sitio: ${guardian.pages} páginas revisadas el ${guardian.generatedAt.slice(0, 10)}; ${guardian.pageProblems.length} con problemas, ${guardian.brokenLinks.length} links rotos, ${guardian.brokenImages.length} imágenes rotas.` : '- Salud del sitio: sin reporte del guardián todavía.',
@@ -203,6 +229,7 @@ if (process.argv[1]?.endsWith('semanal.mjs')) {
     board: readText('content/social/tablero.md'),
     learnings: recentLearnings(readText('content/social/aprendizajes.md'), today),
     guardian: readJson('content/guardian/latest.json', null),
+    ciclo: cicloMarkdown(readText('context/ciclo-semanal.md'), today),
     gastronomia: gastronomiaMarkdown({
       cobertura: readText('content/gastronomia/cobertura.md'),
       bitacora: readText('content/gastronomia/bitacora.md'),

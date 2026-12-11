@@ -127,6 +127,7 @@ Horas de Buenos Aires (UTC−3).
 ## Próximos pasos
 
 0. 11/12: primer `LEARNINGS.md` con personas por pieza (GA4 con país) y primera puntualidad semanal en el parte.
+   Ciclo semanal (`context/ciclo-semanal.md`, el resumen del lunes marca vencidas): P1 piletas cierra 14/12, P2 botón grupo 18/12.
 1. 11/12: en GA4, que las visitas de los posts lleguen como `facebook / social / pagina`, `threads / social / perfil` y
    `youtube / social / shorts`, y que bajen `facebook.com / referral` y `youtube.com / referral`.
 2. 17/12: cerrar RED-01 y RED-02 con 7 días de 6 turnos (`node scripts/social/puntualidad.mjs`).
