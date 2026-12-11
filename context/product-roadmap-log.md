@@ -6,6 +6,18 @@ Para aprobar alcanza con decir "Aprobado el #N".
 
 ## 2026-12-11 (viernes, lluvia 24 %; el domingo 51 %)
 
+### #25 · Clubes con pileta para no socios: "un día en Ferro, en Comunicaciones…"
+- **Frente:** SEO/GEO
+- **Aspecto del Scorecard:** A2 Lugares y escapadas · nota 5 → 6; A7 Google · nota 3 → 4
+- **Qué es:** sumar como plan los clubes de barrio con pileta abierta a no socios (pase diario o de temporada), con parrilla, quinchos y verde, verificados en la fuente oficial de cada club para la temporada 2026-27; una sección en la guía de piletas y una ficha por club.
+- **Por qué mueve la aguja:** idea del dueño (11/12/2026). La guía de piletas tiene 391 impresiones en la posición 8,2 y hoy solo cubre Parque Norte y las piletas de la Ciudad; ningún club está en el sitio.
+- **Qué archivos toca:** `src/places/` (places, details, coords, photos), `src/blog/articulos/piletas-en-buenos-aires-para-pasar-el-dia.ts`, tests.
+- **Impacto esperado:** más búsquedas cubiertas ("pileta pase diario", "club con pileta para no socios") y fichas nuevas en barrios del oeste y el sur; se mide en Search Console a los 14 días.
+- **Esfuerzo:** mediano. **Riesgo:** condiciones que cambian cada temporada; solo entra el club cuya web o redes oficiales confirman el acceso de no socios, sin precios en las tarjetas.
+- **Plan técnico:** 1. Investigar clubes con fuente oficial. 2. Fichas con foto real. 3. Sección y tabla en la guía. 4. Tests y check.
+- **Estado:** Aprobado (11/12/2026, idea del dueño)
+
+
 Foto del día: 271 sesiones en diciembre (34 por día; 142 de Google, 10 de redes), `/` con 88 entradas, `/agenda/fin-de-ano` con 9 y el feriado del 8 con 78; 2 búsquedas internas sin resultado; 110 actividades en los próximos 3 días.
 
 ### #22 · Cuenta regresiva en la portada: "Faltan N días para Nochebuena" con atajo a lo que abre
@@ -60,7 +72,7 @@ Foto del día: 252 sesiones en diciembre (33 por día; 135 de Google, 6 de redes
 - **Impacto esperado:** exploración; se mide en Search Console a los 14 días.
 - **Esfuerzo:** chico. **Riesgo:** datos que cambian cada edición; fecha de verificación visible.
 - **Plan técnico:** 1. Traducir y adaptar. 2. Notas en inglés por ficha. 3. `alternate`. 4. Check.
-- **Estado:** Propuesta
+- **Estado:** Aprobado (11/12/2026, dueño: "seguí avanzando con mejoras")
 
 ### #21 · Cada video de redes cierra con un destino propio y medible
 - **Frente:** marketing y viralidad
@@ -70,7 +82,7 @@ Foto del día: 252 sesiones en diciembre (33 por día; 135 de Google, 6 de redes
 - **Impacto esperado:** 6 sesiones de redes por día hoy; se mide en `latest.json` con la pieza por sesión.
 - **Esfuerzo:** mediano. **Riesgo:** enlaces rotos; el validador de la cola los chequea.
 - **Plan técnico:** 1. Campo `destino` por pieza. 2. UTM con la pieza. 3. Validación. 4. Prueba en seco.
-- **Estado:** Propuesta
+- **Estado:** Aprobado (11/12/2026, dueño: "seguí avanzando con mejoras")
 
 ## 2026-12-09 (miércoles, lluvia 100 %; el jueves 94 %)
 
@@ -128,7 +140,7 @@ Foto del día: 548 sesiones en diciembre (78 por día; 77 de Google, 132 de rede
 - **Impacto esperado:** 122 impresiones de esa ficha, más las de otras vencidas; se mide en Search Console a los 14 días.
 - **Esfuerzo:** mediano. **Riesgo:** enlazar a algo no vigente; solo se enlaza lo que está en la agenda curada.
 - **Plan técnico:** 1. Elegir similares por tipo y barrio. 2. Bloque y aviso. 3. JSON-LD con estado. 4. Tests y check.
-- **Estado:** Propuesta
+- **Estado:** Aprobado (11/12/2026, dueño: "seguí avanzando con mejoras")
 
 ### #15 · "¿A cuál vamos?": votar entre 3 planes por WhatsApp
 - **Frente:** marketing y viralidad
@@ -162,7 +174,7 @@ Foto del día: 453 sesiones en diciembre (76 por día; 34 de Google, 102 de rede
 - **Impacto esperado:** 33 sesiones de entrada este mes; se mide en Analytics a los 14 días.
 - **Esfuerzo:** chico. **Riesgo:** datos de visitas viejos; solo se agrega lo verificado en la fuente oficial.
 - **Plan técnico:** 1. Verificar la fuente. 2. FAQ y respuesta directa. 3. Enlaces internos. 4. Tests y check.
-- **Estado:** Propuesta
+- **Estado:** Aprobado (11/12/2026, dueño: "seguí avanzando con mejoras")
 
 ### #12 · Aterrizaje para quien llega desde un video: "Lo que viste en el video"
 - **Frente:** marketing y viralidad
