@@ -1027,3 +1027,272 @@ a.juegos-tarjeta:focus-visible .juegos-tarjeta-cta {
     transition: none;
   }
 }
+
+/* ───────── Inicio corto (dueño, 11/12/2026: "la pantalla al inicio queda muy larga") ───────── */
+.juego-inicio .juego-tapa {
+  margin-top: var(--s3);
+  padding: var(--s4);
+}
+.juego-inicio .juego-tapa h1 {
+  font-size: clamp(2rem, 9vw, 3.25rem);
+  margin: var(--s1) 0 var(--s2);
+}
+.juego-tapa-bajada {
+  margin: 0;
+  font-size: 1rem;
+  line-height: 1.4;
+}
+.juego-tapa-datos {
+  margin-top: var(--s3);
+}
+.juego-cta {
+  margin-top: 0;
+  border: var(--mesa-borde);
+  box-shadow: var(--mesa-sombra-chica);
+  font-family: var(--font-display);
+  font-weight: 800;
+  text-transform: uppercase;
+  letter-spacing: 0.03em;
+}
+.juego-inicio .juego-consejo {
+  margin: var(--s4) 0;
+  padding: var(--s3) var(--s4);
+}
+.juego-inicio .juego-consejo p:not(.juego-consejo-titulo) {
+  font-size: 0.9375rem;
+}
+.juego-video-titulo {
+  font-size: 1rem;
+  font-weight: 700;
+  margin: 0 0 var(--s2);
+}
+.juego-inicio .juego-video {
+  margin: var(--s4) 0;
+}
+.juego-video-player {
+  border: var(--mesa-borde);
+}
+details.juego-rondas,
+details.juego-anfitrion {
+  margin: var(--s4) 0;
+  border: var(--mesa-borde);
+  border-radius: var(--r-card);
+  background: var(--surface);
+}
+details.juego-rondas > summary,
+details.juego-anfitrion > summary {
+  min-height: 48px;
+  display: flex;
+  align-items: center;
+  padding: var(--s2) var(--s4);
+  font-weight: 700;
+  cursor: pointer;
+}
+details.juego-rondas[open] > summary,
+details.juego-anfitrion[open] > summary {
+  border-bottom: 1px solid var(--border);
+}
+details.juego-rondas ol {
+  margin: var(--s3);
+}
+details.juego-anfitrion .juego-lista {
+  margin: var(--s2) var(--s4) var(--s4);
+}
+.juego-retomar {
+  border: var(--mesa-borde);
+  box-shadow: var(--mesa-sombra-chica);
+}
+
+/* Paso 2: armar la partida, con "Seguir" siempre a la vista. */
+.juego-volver {
+  margin-top: var(--s3);
+}
+.juego-armar .juego-titulo:focus {
+  outline: none;
+}
+.juego-paso {
+  display: flex;
+  align-items: center;
+  gap: var(--s2);
+  margin-bottom: var(--s3);
+  font-family: var(--font-display);
+  font-weight: 800;
+  font-size: 1.0625rem;
+}
+.juego-paso span {
+  width: 32px;
+  height: 32px;
+  flex: none;
+  display: grid;
+  place-items: center;
+  border-radius: 50%;
+  border: 2px solid var(--ink);
+  background: var(--sun);
+  color: var(--on-sun);
+}
+.juego-armado fieldset {
+  margin-top: var(--s5);
+}
+.juego-armado .juego-equipo {
+  padding: var(--s3);
+  border: var(--mesa-borde);
+  border-left: 8px solid var(--equipo);
+  border-radius: var(--r-card);
+  background: var(--surface);
+}
+.juego-armado-pie {
+  position: sticky;
+  bottom: calc(var(--tabbar-h, 0px) + env(safe-area-inset-bottom, 0px));
+  z-index: 4;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--s3);
+  margin: var(--s5) calc(-1 * var(--s2)) 0;
+  padding: var(--s3);
+  border: var(--mesa-borde);
+  border-radius: var(--r-card);
+  background: var(--paper);
+  box-shadow: var(--mesa-sombra-chica);
+}
+.juego-armado-pie .juego-duracion {
+  margin: 0;
+}
+.juego-armado-pie .btn {
+  min-height: 52px;
+  padding-inline: var(--s6);
+  font-size: 1.0625rem;
+}
+.juego-resumen {
+  margin: 0 0 var(--s4);
+}
+.juego-resumen li {
+  border-color: var(--ink);
+}
+.juego-reglas-cartas {
+  display: grid;
+  gap: var(--s3);
+}
+.juego-reglas-cartas .juego-regla-fuerte {
+  margin: 0;
+}
+
+/* Dentro del juego: botones y marcador con el mismo trazo de caja. */
+.juego-pantalla .btn--secondary,
+.juego-retomar .btn--secondary {
+  border: var(--mesa-borde);
+  box-shadow: var(--mesa-sombra-chica);
+}
+.juego-pantalla .btn--primary {
+  border: var(--mesa-borde);
+  box-shadow: var(--mesa-sombra-chica);
+}
+.juego-pantalla .btn:active:not(:disabled) {
+  transform: translate(2px, 2px);
+  box-shadow: 1px 1px 0 var(--ink);
+}
+.juego-marcador {
+  border-bottom: 2px solid var(--ink);
+}
+.juego-marcador .juego-chip {
+  box-shadow: 2px 2px 0 var(--equipo, var(--ink));
+}
+
+/* /juegos: cajas de juego compactas. */
+.juegos-bajada {
+  margin: 0 0 var(--s4);
+  color: var(--ink-muted);
+}
+.juegos-lista {
+  display: grid;
+  gap: var(--s4);
+  margin: 0 0 var(--s6);
+}
+.juegos-caja {
+  display: flex;
+  flex-direction: column;
+  gap: var(--s2);
+  height: 100%;
+  padding: var(--s4);
+  border: 2px solid var(--ink);
+  border-radius: var(--r-dialog);
+  box-shadow: 4px 4px 0 var(--ink);
+  color: var(--ink);
+  text-decoration: none;
+  transition: transform var(--motion) var(--ease), box-shadow var(--motion) var(--ease);
+}
+.juegos-caja:active {
+  transform: translate(2px, 2px);
+  box-shadow: 2px 2px 0 var(--ink);
+}
+.juegos-caja--famoso {
+  background: var(--brand);
+  color: var(--on-brand);
+}
+.juegos-caja--desafio {
+  background: var(--sun);
+  color: var(--on-sun);
+}
+.juegos-caja-arriba {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--s2);
+}
+.juegos-caja-tipo {
+  font-size: 0.8125rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+}
+.juegos-caja .juegos-pronto {
+  border: 2px solid #121212;
+  background: #fff;
+  color: #121212;
+}
+.juegos-caja-titulo {
+  font-family: var(--font-display);
+  font-weight: 900;
+  text-transform: uppercase;
+  font-size: clamp(1.625rem, 7.5vw, 2.25rem);
+  line-height: 1;
+}
+.juegos-caja-texto {
+  font-size: 1rem;
+  line-height: 1.35;
+}
+.juegos-caja-datos {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--s1) var(--s3);
+  font-size: 0.875rem;
+  font-weight: 700;
+}
+.juegos-caja-datos span + span::before {
+  content: '·';
+  margin-right: var(--s3);
+}
+.juegos-caja-cta {
+  align-self: flex-start;
+  margin-top: var(--s1);
+  padding: var(--s2) var(--s4);
+  border-radius: 999px;
+  background: #121212;
+  color: #fff;
+  font-weight: 800;
+}
+@media (prefers-color-scheme: dark) {
+  .juegos-caja,
+  .juegos-caja:active {
+    border-color: #000;
+    box-shadow: 4px 4px 0 #000;
+  }
+  .juego-marcador {
+    border-bottom-color: var(--border-strong);
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .juegos-caja {
+    transition: none;
+  }
+}

@@ -2,11 +2,15 @@ import "./JuegosPage.css";
 import { PageHeading } from "../components/PageHeading";
 import { Breadcrumbs } from "../components/Breadcrumbs";
 import { Link } from "../router";
-import { DESAFIO_PATH, FAMOSO_PATH, FAMOSO_VIDEO } from "../juegos/famosoPorBarrio";
+import { DESAFIO_PATH, FAMOSO_PATH, PREGUNTAS_POR_DEFECTO, duracionEstimada } from "../juegos/famosoPorBarrio";
 import { FAMOSOS } from "../juegos/famosos";
 import { JUEGOS_FAQ } from "../juegos/faq";
 
-/** /juegos: sección de juegos porteños (lanzada el 08/12/2026; Desafío del día desde el 09/12/2026). */
+/**
+ * /juegos: sección de juegos porteños (lanzada el 08/12/2026; Desafío del día desde el 09/12/2026). Desde el
+ * 11/12/2026 (dueño: "la pantalla al inicio queda muy larga"), los dos juegos son cajas compactas que entran en la
+ * primera pantalla del celular, con el botón para jugar a la vista.
+ */
 export function JuegosPage() {
   return (
     <>
@@ -14,56 +18,39 @@ export function JuegosPage() {
       <div className="juego">
         <p className="eyebrow">Gratis y sin registrarse</p>
         <PageHeading title="Juegos porteños" />
-        <p className="lead lead--small">
-          Juegos de cultura porteña: Famoso por barrio, para jugar con amigos o
-          en familia en una sola pantalla que ve toda la mesa, y el Desafío del
-          día, para jugar de a uno en 2 minutos.
-        </p>
+        <p className="juegos-bajada">Cultura porteña para jugar en la mesa o de a uno.</p>
         <ul className="juegos-lista">
           <li>
-            <Link to={FAMOSO_PATH} className="juegos-tarjeta">
-              <img
-                className="juegos-tarjeta-img"
-                src={FAMOSO_VIDEO.tarjeta}
-                alt=""
-                width="640"
-                height="360"
-                loading="lazy"
-                decoding="async"
-              />
-              <span className="juegos-tarjeta-cuerpo">
-                {/* Beta (dueño, 08/12/2026: "poné en la tarjeta que el juego está en Beta"). */}
+            <Link to={FAMOSO_PATH} className="juegos-caja juegos-caja--famoso">
+              {/* Beta (dueño, 08/12/2026: "poné en la tarjeta que el juego está en Beta"). */}
+              <span className="juegos-caja-arriba">
+                <span className="juegos-caja-tipo">En grupo · {FAMOSOS.length} famosos</span>
                 <span className="juegos-pronto juegos-beta">Beta</span>
-                <span className="juegos-tarjeta-titulo">Famoso por barrio</span>
-                <span>
-                  {FAMOSOS.length} famosos nacidos en la Ciudad: ¿de qué barrio
-                  son, cuándo nacieron, quién es por las pistas?
-                </span>
-                <span className="juego-nota">
-                  De 2 a 4 equipos · partidas desde unos 25 minutos · video de
-                  menos de 4 minutos para aprender
-                </span>
-                <span className="juegos-tarjeta-cta">
-                  Ver cómo se juega y jugar
-                </span>
               </span>
+              <span className="juegos-caja-titulo">Famoso por barrio</span>
+              <span className="juegos-caja-texto">¿De qué barrio es? ¿Cuándo nació? ¿Quién es por las pistas?</span>
+              <span className="juegos-caja-datos">
+                <span>2 a 4 equipos</span>
+                <span>6 rondas</span>
+                <span>unos {duracionEstimada(2, PREGUNTAS_POR_DEFECTO, 60)} min</span>
+              </span>
+              <span className="juegos-caja-cta">Jugar en la mesa →</span>
             </Link>
           </li>
           <li>
             {/* Segundo formato (dueño, 09/12/2026: «Sí»). */}
-            <Link to={DESAFIO_PATH} className="juegos-tarjeta">
-              <span className="juegos-tarjeta-cuerpo">
-                <span className="juegos-pronto juegos-beta">Nuevo</span>
-                <span className="juegos-tarjeta-titulo">Desafío del día</span>
-                <span>
-                  5 preguntas de famosos porteños, las mismas para todos y nuevas
-                  cada día. ¿Cuántas acertás?
-                </span>
-                <span className="juego-nota">
-                  De a uno · 2 minutos · con racha diaria
-                </span>
-                <span className="juegos-tarjeta-cta">Jugar el desafío</span>
+            <Link to={DESAFIO_PATH} className="juegos-caja juegos-caja--desafio">
+              <span className="juegos-caja-arriba">
+                <span className="juegos-caja-tipo">De a uno · cada día</span>
+                <span className="juegos-pronto">Nuevo</span>
               </span>
+              <span className="juegos-caja-titulo">Desafío del día</span>
+              <span className="juegos-caja-texto">5 preguntas de famosos porteños, las mismas para todos. ¿Cuántas acertás?</span>
+              <span className="juegos-caja-datos">
+                <span>2 minutos</span>
+                <span>racha diaria</span>
+              </span>
+              <span className="juegos-caja-cta">Jugar el de hoy →</span>
             </Link>
           </li>
         </ul>

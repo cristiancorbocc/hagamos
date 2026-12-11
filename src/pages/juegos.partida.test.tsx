@@ -39,6 +39,7 @@ function jugar(equipos: number, preguntas: 2 | 3 | 4, tiempo: 30 | 60 | 90, semi
   );
   const boton = (n: string | RegExp) =>
     [...document.querySelectorAll<HTMLButtonElement>('button')].find((b) => (typeof n === 'string' ? nombre(b) === n || b.textContent?.trim() === n : n.test(nombre(b))))!;
+  fireEvent.click(boton('Armar la partida'));
   for (let k = 2; k < equipos; k++) fireEvent.click(boton('Sumar un equipo'));
   fireEvent.click(boton(new RegExp(`^${preguntas}( \\(recomendado\\))?$`)));
   fireEvent.click(boton(new RegExp(`^${tiempo} segundos`)));

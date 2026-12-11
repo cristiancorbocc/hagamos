@@ -225,8 +225,9 @@ function ConsejoEquipos() {
   return (
     <aside className="juego-consejo" aria-labelledby="juego-consejo-titulo">
       <p id="juego-consejo-titulo" className="juego-consejo-titulo">
-        Consejo: equipos mezclados, que sepan de
+        Consejo: armen equipos mezclados
       </p>
+      <p>Ganan los equipos con alguien que sepa de cada cosa:</p>
       <ul className="juego-saberes">
         {SABERES.map((x) => (
           <li key={x.id} className={`juego-saber juego-saber--${x.id}`}>
@@ -247,8 +248,9 @@ function semillaNueva(): number {
 const nadaQueEscuchar = () => () => {};
 
 /**
- * Video introductorio (dueño, 08/12/2026): lo primero que se ve al entrar al juego. Sin reproducción automática (el
- * navegador no deja con sonido y la explicación es la voz); los subtítulos van en la imagen.
+ * Video introductorio (dueño, 08/12/2026): se ve en la primera pantalla del juego, debajo del botón para armar la
+ * partida (dueño, 11/12/2026: "la pantalla al inicio queda muy larga"). Sin reproducción automática; los subtítulos
+ * van en la imagen.
  */
 function VideoIntro() {
   const visto = useRef(false);
@@ -266,7 +268,7 @@ function VideoIntro() {
   };
   return (
     <section className="juego-video" aria-labelledby="juego-video-titulo">
-      <h2 id="juego-video-titulo" className="section-title">
+      <h2 id="juego-video-titulo" className="juego-video-titulo">
         Mirá cómo se juega <span className="juego-nota">(menos de 4 minutos)</span>
       </h2>
       <video
@@ -292,14 +294,17 @@ function VideoIntro() {
           <span aria-hidden="true">▶</span>
         </button>
       )}
-      <p>
-        <a href="#armar-partida">Ya sé jugar: armar la partida</a>
-      </p>
     </section>
   );
 }
 
+/**
+ * Inicio en dos pasos (dueño, 11/12/2026: "la pantalla al inicio queda muy larga"). Paso 1, entero en la pantalla del
+ * celular: la tapa, el botón para armar la partida (o seguir la guardada), el consejo de equipos y el video. Paso 2:
+ * el armado, con la duración y "Seguir" siempre a la vista abajo.
+ */
 function Armado({ inicial, guardada, onEmpezar, onRetomar, onDescartar }: { inicial?: Equipo[]; guardada: Partida | null; onEmpezar: (c: { equipos: Equipo[]; preguntas: CantidadPreguntas; tiempo: Tiempo }) => void; onRetomar: () => void; onDescartar: () => void }) {
+  const [paso, setPaso] = useState<'inicio' | 'armar'>(inicial ? 'armar' : 'inicio');
   const [equipos, setEquipos] = useState<Equipo[]>(
     inicial ?? [
       { nombre: NOMBRES_SUGERIDOS[0]!, color: 'naranja' },
@@ -313,6 +318,12 @@ function Armado({ inicial, guardada, onEmpezar, onRetomar, onDescartar }: { inic
   const minutos = duracionEstimada(equipos.length, preguntas, tiempo);
   const vacios = equipos.some((e) => !e.nombre.trim());
   const repetidos = new Set(equipos.map((e) => e.nombre.trim().toLowerCase())).size < equipos.length;
+  const tituloArmar = useRef<HTMLHeadingElement>(null);
+  useEffect(() => {
+    if (paso !== 'armar' || inicial) return;
+    globalThis.scrollTo?.(0, 0);
+    tituloArmar.current?.focus();
+  }, [paso, inicial]);
 
   const cambiar = (i: number, e: Partial<Equipo>) => setEquipos((xs) => xs.map((x, k) => (k === i ? { ...x, ...e } : x)));
   const sumar = () => {
@@ -320,44 +331,71 @@ function Armado({ inicial, guardada, onEmpezar, onRetomar, onDescartar }: { inic
     setEquipos((xs) => [...xs, { nombre: NOMBRES_SUGERIDOS[xs.length] ?? `Equipo ${xs.length + 1}`, color: libre.id }]);
   };
 
-  return (
-    <div className="juego">
-      <header className="juego-tapa">
-        <p className="eyebrow">Juegos · para jugar en grupo</p>
-        <PageHeading title="Famoso por barrio" />
-        <p className="lead lead--small">¿De qué barrio son, cuándo nacieron y quién es por las pistas? En una sola pantalla que ve toda la mesa.</p>
-        <ul className="juego-tapa-datos" aria-label="El juego en números">
-          <li>
-            <strong>2 a 4</strong> equipos
-          </li>
-          <li>
-            <strong>6</strong> rondas
-          </li>
-          <li>
-            <strong>{FAMOSOS.length}</strong> famosos
-          </li>
-        </ul>
-      </header>
+  if (paso === 'inicio')
+    return (
+      <div className="juego juego-inicio">
+        <header className="juego-tapa">
+          <p className="eyebrow">Juego de mesa</p>
+          <PageHeading title="Famoso por barrio" />
+          <p className="juego-tapa-bajada">¿De qué barrio es? ¿Cuándo nació? ¿Quién es por las pistas? {FAMOSOS.length} famosos porteños, una sola pantalla para toda la mesa.</p>
+          <ul className="juego-tapa-datos" aria-label="El juego en números">
+            <li>
+              <strong>2 a 4</strong> equipos
+            </li>
+            <li>
+              <strong>6</strong> rondas
+            </li>
+            <li>
+              <strong>{duracionEstimada(2, PREGUNTAS_POR_DEFECTO, 60)}</strong> min
+            </li>
+          </ul>
+        </header>
 
-      {guardada ? null : <VideoIntro />}
-
-      {guardada && (
-        <div className="juego-retomar">
-          <p>
-            <strong>¿Seguimos la partida?</strong>{' '}
-            {guardada.config.equipos.map((e, i) => `${e.nombre} ${puntajes(guardada)[i]}`).join(' · ')}
-          </p>
-          <div className="juego-acciones">
-            <button type="button" className="btn btn--primary" disabled={!listo} onClick={onRetomar}>
-              Seguir la partida
-            </button>
-            <button type="button" className="btn btn--secondary" disabled={!listo} onClick={onDescartar}>
-              Empezar otra
-            </button>
+        {guardada ? (
+          <div className="juego-retomar">
+            <p>
+              <strong>¿Seguimos la partida?</strong>{' '}
+              {guardada.config.equipos.map((e, i) => `${e.nombre} ${puntajes(guardada)[i]}`).join(' · ')}
+            </p>
+            <div className="juego-acciones">
+              <button type="button" className="btn btn--primary" disabled={!listo} onClick={onRetomar}>
+                Seguir la partida
+              </button>
+              <button type="button" className="btn btn--secondary" disabled={!listo} onClick={onDescartar}>
+                Empezar otra
+              </button>
+            </div>
           </div>
-        </div>
-      )}
+        ) : (
+          <button type="button" className="btn btn--primary juego-grande juego-cta" disabled={!listo} onClick={() => setPaso('armar')}>
+            Armar la partida
+          </button>
+        )}
 
+        <ConsejoEquipos />
+        {guardada ? null : <VideoIntro />}
+
+        <details className="juego-rondas">
+          <summary>Las 6 rondas y cómo se suman los puntos</summary>
+          <ol>
+            {RONDAS.map((r) => (
+              <li key={r.n}>
+                <strong>{r.titulo}</strong> {r.como} <span className="juego-nota">Puntos: {r.puntos}.</span>
+              </li>
+            ))}
+          </ol>
+        </details>
+      </div>
+    );
+
+  return (
+    <div className="juego juego-armar">
+      <button type="button" className="btn btn--chip juego-volver" onClick={() => setPaso('inicio')}>
+        ← Volver
+      </button>
+      <h2 className="juego-titulo" tabIndex={-1} ref={tituloArmar}>
+        Armar la partida
+      </h2>
       <form
         id="armar-partida"
         className="juego-armado"
@@ -367,12 +405,13 @@ function Armado({ inicial, guardada, onEmpezar, onRetomar, onDescartar }: { inic
         }}
       >
         <fieldset disabled={!listo}>
-          <legend className="section-title">1. Equipos (de 2 a 4)</legend>
-          <ConsejoEquipos />
+          <legend className="juego-paso">
+            <span aria-hidden="true">1</span> Equipos (de 2 a 4)
+          </legend>
           {equipos.map((e, i) => (
             <div className={`juego-equipo juego-c-${e.color}`} key={i}>
               <label className="juego-campo">
-                <span className="visually-hidden">Nombre del equipo {i + 1}</span>
+                <span>Nombre del equipo {i + 1}</span>
                 <input value={e.nombre} maxLength={24} required onChange={(ev) => cambiar(i, { nombre: ev.target.value })} />
               </label>
               <div className="juego-colores" role="radiogroup" aria-label={`Color del equipo ${i + 1}`}>
@@ -409,7 +448,9 @@ function Armado({ inicial, guardada, onEmpezar, onRetomar, onDescartar }: { inic
         </fieldset>
 
         <fieldset disabled={!listo}>
-          <legend className="section-title">2. Preguntas por equipo y ronda</legend>
+          <legend className="juego-paso">
+            <span aria-hidden="true">2</span> Preguntas por equipo en cada ronda
+          </legend>
           <div className="juego-opciones-fila">
             {([2, 3, 4] as const).map((n) => (
               <button type="button" key={n} className="btn btn--chip" aria-pressed={preguntas === n} onClick={() => setPreguntas(n)}>
@@ -421,46 +462,29 @@ function Armado({ inicial, guardada, onEmpezar, onRetomar, onDescartar }: { inic
         </fieldset>
 
         <fieldset disabled={!listo}>
-          <legend className="section-title">3. Segundos para responder</legend>
+          <legend className="juego-paso">
+            <span aria-hidden="true">3</span> Tiempo para responder
+          </legend>
           <div className="juego-opciones-fila">
             {([30, 60, 90] as const).map((t) => (
-              <button
-                type="button"
-                key={t}
-                className="btn btn--chip"
-                aria-pressed={tiempo === t}
-                aria-label={`${t} segundos${t === 60 ? ' (recomendado)' : ''}`}
-                onClick={() => setTiempo(t)}
-              >
-                {t}
-                {t === 60 ? ' (recomendado)' : ''}
+              <button type="button" key={t} className="btn btn--chip" aria-pressed={tiempo === t} onClick={() => setTiempo(t)}>
+                {t} segundos{t === 60 ? ' (recomendado)' : ''}
               </button>
             ))}
           </div>
-          <p className="juego-nota">Los mismos para todos los equipos, toda la partida.</p>
+          <p className="juego-nota">Todos juegan la misma cantidad de preguntas y con el mismo tiempo.</p>
         </fieldset>
 
-        <p className="juego-duracion" aria-live="polite">
-          Dura unos <strong>{minutos} minutos</strong>.
-        </p>
         {repetidos && <p className="juego-aviso">Dos equipos tienen el mismo nombre: cambien uno para no confundir los puntos.</p>}
-        <button type="submit" className="btn btn--primary juego-grande" disabled={!listo || vacios || repetidos}>
-          Seguir
-        </button>
+        <div className="juego-armado-pie">
+          <p className="juego-duracion" aria-live="polite">
+            Dura unos <strong>{minutos} minutos</strong>
+          </p>
+          <button type="submit" className="btn btn--primary" disabled={!listo || vacios || repetidos}>
+            Seguir
+          </button>
+        </div>
       </form>
-
-      <section className="juego-rondas" aria-labelledby="juego-rondas-titulo">
-        <h2 id="juego-rondas-titulo" className="section-title">
-          Las 6 rondas de Famoso por barrio
-        </h2>
-        <ol>
-          {RONDAS.map((r) => (
-            <li key={r.n}>
-              <strong>{r.titulo}</strong> {r.como} <span className="juego-nota">Puntos: {r.puntos}.</span>
-            </li>
-          ))}
-        </ol>
-      </section>
     </div>
   );
 }
@@ -471,23 +495,36 @@ function AntesDeEmpezar({ p, onListo }: { p: Partida; onListo: () => void }) {
   return (
     <div className="juego-pantalla">
       <h2 className="juego-titulo">Antes de empezar</h2>
-      <p>
-        {p.config.equipos.length} equipos · {p.config.preguntas} preguntas por equipo en cada ronda · {p.config.tiempo} segundos para responder · unos{' '}
-        {duracionEstimada(p.config.equipos.length, p.config.preguntas, p.config.tiempo)} minutos.
-      </p>
-      <ConsejoEquipos />
-      <div className="juego-regla-fuerte">
-        <strong>La pausa es solo entre rondas.</strong> Durante una ronda el reloj no se detiene. Entre ronda y ronda pueden parar todo lo que quieran y corregir los puntos.
-      </div>
-      <div className="juego-regla-fuerte">
-        <strong>Celulares guardados.</strong> No se pueden usar para nada durante la partida, ni para buscar una foto. El equipo que lo use pierde esa pregunta.
-      </div>
-      <h3 className="juego-subtitulo">Cómo juega el anfitrión</h3>
-      <ul className="juego-lista">
-        <li>El juego sortea los famosos y cuenta el tiempo. El anfitrión no elige nada.</li>
-        <li>El anfitrión lee en voz alta y toca lo que dijo cada equipo. No necesita saber las respuestas: el juego decide y suma.</li>
-        <li>Todo pasa en esta pantalla, a la vista de todos. Si toca mal, se corrige con la mesa mirando y queda anotado.</li>
+      <ul className="juego-tapa-datos juego-resumen" aria-label="La partida">
+        <li>
+          <strong>{p.config.equipos.length}</strong> equipos
+        </li>
+        <li>
+          <strong>{p.config.preguntas}</strong> preguntas por ronda
+        </li>
+        <li>
+          <strong>{p.config.tiempo}</strong> s
+        </li>
+        <li>
+          <strong>{duracionEstimada(p.config.equipos.length, p.config.preguntas, p.config.tiempo)}</strong> min
+        </li>
       </ul>
+      <div className="juego-reglas-cartas">
+        <div className="juego-regla-fuerte">
+          <strong>La pausa es solo entre rondas.</strong> Durante una ronda el reloj no se detiene; entre rondas pueden parar y corregir los puntos.
+        </div>
+        <div className="juego-regla-fuerte">
+          <strong>Celulares guardados.</strong> Ni para buscar una foto. El equipo que lo use pierde esa pregunta.
+        </div>
+      </div>
+      <details className="juego-anfitrion">
+        <summary>Cómo juega el anfitrión</summary>
+        <ul className="juego-lista">
+          <li>El juego sortea los famosos y cuenta el tiempo. El anfitrión no elige nada.</li>
+          <li>El anfitrión lee en voz alta y toca lo que dijo cada equipo. No necesita saber las respuestas: el juego decide y suma.</li>
+          <li>Todo pasa en esta pantalla, a la vista de todos. Si toca mal, se corrige con la mesa mirando y queda anotado.</li>
+        </ul>
+      </details>
       <button type="button" className="btn btn--primary juego-grande" onClick={onListo}>
         Entendido, empezamos
       </button>

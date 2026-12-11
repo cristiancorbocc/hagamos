@@ -13,6 +13,11 @@ const pagina = () =>
       <FamosoPorBarrioPage />
     </RouterProvider>,
   );
+/** Inicio en dos pasos (dueño, 11/12): primero la tapa y el botón; el armado aparece al tocarlo. */
+const armar = () => {
+  pagina();
+  fireEvent.click(screen.getByRole('button', { name: 'Armar la partida' }));
+};
 
 describe('Juegos', () => {
   beforeEach(() => window.localStorage.clear());
@@ -32,10 +37,10 @@ describe('Juegos', () => {
         <FamosoPorBarrioPage />
       </RouterProvider>,
     );
-    expect(html).toContain('juego-c-naranja');
+    expect(html).toContain('juego-tapa');
     expect(html).not.toMatch(/ style="/);
-    // Antes de cargar el juego los controles del armado están desactivados (un toque se perdería).
-    expect(html).toMatch(/<fieldset disabled=""/);
+    // Antes de cargar el juego el botón para armar está desactivado (un toque se perdería).
+    expect(html).toMatch(/<button[^>]*disabled=""[^>]*>Armar la partida/);
   });
 
   it('la portada lleva a /juegos desde "Explorá Buenos Aires", primera baldosa', () => {
@@ -61,20 +66,26 @@ describe('Juegos', () => {
     expect(screen.getByText('Preguntas frecuentes')).toBeTruthy();
   });
 
-  it('al entrar al juego lo primero es el video de cómo se juega', () => {
+  it('el inicio es corto: tapa, botón para armar, consejo y video; el armado viene después', () => {
     pagina();
     const video = document.querySelector<HTMLVideoElement>('.juego-video video')!;
     expect(video.querySelector('source')?.getAttribute('src')).toBe('/juegos/famoso-por-barrio.mp4');
     expect(video.getAttribute('poster')).toBe('/juegos/famoso-por-barrio-video.webp');
     expect(video.hasAttribute('autoplay')).toBe(false);
-    expect(screen.getByRole('link', { name: 'Ya sé jugar: armar la partida' }).getAttribute('href')).toBe('#armar-partida');
+    // El botón para armar va antes que el video, y el formulario recién aparece al tocarlo.
+    const boton = screen.getByRole('button', { name: 'Armar la partida' });
+    expect(boton.compareDocumentPosition(video) & Node.DOCUMENT_POSITION_FOLLOWING).toBeTruthy();
+    expect(screen.getByText(/Consejo: armen equipos mezclados/)).toBeTruthy();
+    expect(document.getElementById('armar-partida')).toBeNull();
+    fireEvent.click(boton);
     expect(document.getElementById('armar-partida')?.tagName).toBe('FORM');
-    // El video está antes que el armado.
-    expect(video.compareDocumentPosition(document.getElementById('armar-partida')!) & Node.DOCUMENT_POSITION_FOLLOWING).toBeTruthy();
+    // Y se puede volver.
+    fireEvent.click(screen.getByRole('button', { name: '← Volver' }));
+    expect(screen.getByRole('button', { name: 'Armar la partida' })).toBeTruthy();
   });
 
   it('armado: equipos, preguntas, tiempo y duración; antes de empezar avisa pausa y celulares', () => {
-    pagina();
+    armar();
     expect(screen.getByLabelText('Nombre del equipo 1')).toHaveProperty('value', 'Los del Sur');
     // Arranca corta (dueño, 09/12: se puede bajar el tiempo, mínimo 20 minutos) y sin empujar a alargarla.
     expect(screen.getByText(/Dura unos/).textContent).toContain('35 minutos');
@@ -90,12 +101,12 @@ describe('Juegos', () => {
     const reglas = [...document.querySelectorAll('.juego-regla-fuerte')].map((x) => x.textContent).join(' ');
     expect(reglas).toContain('La pausa es solo entre rondas');
     expect(reglas).toContain('Celulares guardados');
-    expect(reglas).toContain('ni para buscar una foto');
+    expect(reglas).toContain('Ni para buscar una foto');
   });
 
   it('ronda 1: acierto +10 al tocar Siguiente; se guarda para retomar', () => {
     vi.useFakeTimers();
-    pagina();
+    armar();
     fireEvent.click(screen.getByRole('button', { name: 'Seguir' }));
     fireEvent.click(screen.getByRole('button', { name: 'Entendido, empezamos' }));
     fireEvent.click(screen.getByRole('button', { name: 'Empezar ronda' }));
@@ -111,7 +122,7 @@ describe('Juegos', () => {
 
   it('ronda 1: si se acaba el tiempo, rebota al otro equipo (+5)', () => {
     vi.useFakeTimers();
-    pagina();
+    armar();
     fireEvent.click(screen.getByRole('button', { name: 'Seguir' }));
     fireEvent.click(screen.getByRole('button', { name: 'Entendido, empezamos' }));
     fireEvent.click(screen.getByRole('button', { name: 'Empezar ronda' }));
@@ -216,7 +227,7 @@ describe('Juegos', () => {
   });
 
   it('armado: dos equipos con el mismo nombre no pueden empezar', () => {
-    pagina();
+    armar();
     fireEvent.change(screen.getByLabelText('Nombre del equipo 2'), { target: { value: 'los del sur ' } });
     expect(screen.getByRole('button', { name: 'Seguir' })).toHaveProperty('disabled', true);
     expect(screen.getByText(/mismo nombre/)).toBeTruthy();

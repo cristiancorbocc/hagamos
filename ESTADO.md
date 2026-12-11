@@ -56,7 +56,9 @@ Horas de Buenos Aires (UTC−3).
   consejo de equipos mezclados (deportes, chimentos, artes, historia); diseño de "caja de juego" (bordes de tinta,
   cartas numeradas, sombras duras). Segunda vuelta (11/12): en la ronda 3 no se ven los años mientras sigue la
   cadena; "¿Quién soy?" solo con famosos con barrio (80 de 146, 21 sumados con Wikipedia o prensa). Pendiente: que el
-  dueño juegue y marque hitos flojos; los 66 sin barrio pueden sumarse si aparece fuente.
+  dueño juegue y marque hitos flojos; los 66 sin barrio pueden sumarse si aparece fuente. Tercera vuelta (11/12,
+  "el inicio queda muy largo"): inicio en dos pasos (tapa + "Armar la partida" + consejo + video en la primera
+  pantalla; el armado con "Seguir" fijo abajo) y /juegos con dos cajas compactas.
 
 - **11/12 — Citas en IAs:** tablero semanal `content/seo/citas-ias.md` (25 búsquedas en `ias-busquedas.json`; lunes, analista SEO/GEO). Línea base: 0 sesiones de IAs, 0 de 5 en búsqueda web; las 4 IAs sin medir (sin cuenta). **Canibalización (11/12):** 8 grupos en `content/seo/canibalizacion.md`; la guía del finde largo del 8/12 va con 301 a `/agenda/feriado-8-de-diciembre`; títulos de zona, chicos y armá tu salida diferenciados.
 - **11/12 — `agenda-diaria.yml` en rojo el 09 y 10/12 (alarma #7):** publicó todo; solo falló "Resumen de fuentes" porque
