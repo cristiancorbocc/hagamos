@@ -128,3 +128,12 @@ redes traen 3 de 166 sesiones desde Argentina (2 %). Ver `mejoras.md`.
 **A verificar mañana (11:30):** que `agenda-diaria` 03:30 publique en verde; que `content/guardian/visual.json`
 llegue del robot de las 06:00; que `informe.md` tenga fecha 09/12; que el tráfico por fuente (`traffic`) aparezca en
 `latest.json`; que el 12:30 de hoy (salió 3 h tarde) no se repita.
+
+## Orquestador (10/12/2026 23:30)
+
+**Redes 🟢:** los 6 turnos de hoy salieron en las 5 redes; la cola de las próximas 24 h está completa y valida (`cobertura.mjs --horas 24`). Sin despachos.
+
+**Abierto (a verificar mañana 11:30):**
+- 🔴 Alarma #7 `agenda-diaria` (03:30): 5 corridas seguidas en rojo, siempre en el paso "Resumen de fuentes" (marca error si UNA fuente abierta falla; la agenda igual se publica, por eso el parte la ve en verde). Candidatas por el parte: Palacio Libertad y Complejo Teatral de Buenos Aires (sin leer desde el 08/12). Local no se pudo reproducir: `--dry-run` no escribe `importer-report.json`. Mañana: leer el log de la corrida de las 03:30 y, si la fuente está caída de verdad, marcarla como aviso y no error (sin aflojar el resto).
+- 🔴 Parte: "Revisión visual y flujos" (40 h) e "Informe de datos de redes" (41 h) en rojo por antigüedad; ambos corren a las 06:00 y el guardián de hoy salió success, así que se re-mide mañana tras esa corrida.
+- 🟡 Cobertura de agenda: Feria 3/10.
