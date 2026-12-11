@@ -193,8 +193,12 @@ Horas de Buenos Aires (UTC−3).
   Videos: collage y giro 3D rotan con la clásica (P3 del ciclo semanal, cierre 26/12); persianas descartadas por el dueño.
 - Skills (11/12, OK del dueño): Playwright CLI instalado (reemplaza al MCP), `DESIGN.md` propio en la raíz;
   Taste-Skill leída y descartada (choca con marca y verdad). Detalle en DECISIONS.
-- 👤 Redes, alcance primero (11/12): video de presentación (16:9 tráiler + 9:16 fijado), YouTube largo atemporal,
-  cortes por red para descubrir, búsqueda en pantalla, colaboraciones con lugares, skill propia. Falta que el dueño elija.
+- Redes, alcance primero (11/12, OK del dueño): skill `hagamos-redes-alcance` activa desde la próxima tanda de la cola
+  (frases de búsqueda y ganchos para desconocidos). Estudio de cuentas similares: lunes 14/12 y después el primer lunes
+  de cada mes. Próximo: corte corto Reels/Shorts (P5, meta 18/12), YouTube largo 16:9 (primer video meta 21/12),
+  colaboraciones con invitación vía API (meta 21/12). Al 100%: lunes 21/12.
+- 👤 Guion del video de presentación (`content/social/presentacion/guion.md`): falta el OK del dueño; después fijarlo
+  en los perfiles y ponerlo como tráiler del canal de YouTube (lo hace el dueño).
 - 👤 Lo que espera al dueño, con sus pasos: `content/orquestador/pendientes-dueno.md` (la prueba con dos mesas).
 - Vencimientos (dueño, 11/12): `GH_SECRETS_TOKEN` (renovar-tokens-redes) el 06/12/2027 y el token del Worker
   `reloj-redes` el 03/12/2027. Avisarle al dueño el 03/11/2027 para renovar los dos (RED-20).

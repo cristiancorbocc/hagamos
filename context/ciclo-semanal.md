@@ -16,6 +16,18 @@ resumen del lunes avisa si una prueba no tiene número.
 
 Plantilla de cada semana:
 ```
+## Cada mes: estudio de cuentas similares (dueño, 11/12/2026)
+
+El primer lunes de cada mes la rutina de redes estudia 3 a 5 cuentas parecidas por red (skill `hagamos-redes-alcance`,
+§8) y deja 3 prácticas para probar como P de la semana, con métrica, umbral y cierre a 2 semanas. Informe en
+`content/social/referentes/AAAA-MM.md`. Primero: lunes 14/12/2026.
+
+## P5: corte corto para Reels y Shorts (dueño, 11/12/2026: alcance primero)
+
+Hipótesis: un corte de 12–16 s que empalma en loop retiene más y llega a más no seguidores en Instagram y YouTube que
+el video de 21–25 s. Métrica: retención media y alcance a no seguidores por pieza. Umbral: +15 % con ≥8 piezas de cada
+lado. Arranca cuando `video.mjs` arme el corte corto (lo hace la sesión de redes; meta 18/12) y cierra 2 semanas después.
+
 ## Semana del lunes AAAA-MM-DD
 **Resultado de las pruebas de la semana anterior:** una línea por prueba (dato real y decisión).
 **Qué aprendimos (con datos):** 2 o 3 viñetas con cifra y fuente.

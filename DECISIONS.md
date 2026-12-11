@@ -61,6 +61,15 @@
   6. Skill propia `hagamos-redes-alcance` que junte todo esto y la usen el empaquetado y la producción.
 - **Se deja de lado como herramienta de crecimiento:** el carrusel de Instagram (sirve para retener seguidores, más
   adelante). Siguen el modo foto de TikTok (sí entra al "Para ti"), Threads y Pinterest.
+- **OK del dueño (11/12): "avanzá con toda la propuesta"**, y suma el **estudio mensual de cuentas similares por red**
+  como parte del loop de aprendizaje (copiar buenas prácticas y probarlas, nunca contenido). Hecho el mismo día:
+  skill `hagamos-redes-alcance` (§8 el estudio: primer lunes de cada mes, 3 pruebas con métrica y cierre a 2 semanas,
+  informe en `content/social/referentes/`; arranque el lunes 14/12), enganchada en `/social-8x4`, `redes-produccion`,
+  `redes-empaquetado`, `context/ciclo-semanal.md` y `CLAUDE.md`; guion del video de presentación en
+  `content/social/presentacion/guion.md` (espera OK); `content/social/colaboraciones.md` (cada invitación con OK).
+- **Criterio de Claude:** el corte por red no se hace regla sin medir: hoy el video de 21–25 s entra en todas; el corte
+  corto de Reels/Shorts va como prueba P5. Los reels de prueba de Instagram piden 200 seguidores (tenemos ~11): ya están
+  programados y se prenden solos al llegar.
 
 
 ## Redes → sitio: motivo para entrar y página exacta (11/12/2026, prueba P4 / N3)
