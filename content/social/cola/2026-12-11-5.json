@@ -44,5 +44,12 @@
   "portada": {
     "familia": "C",
     "variante": "contraste-noche"
+  },
+  "hilo": {
+    "serie": "finde-en-caba",
+    "nombre": "Finde en CABA",
+    "posicion": 3,
+    "total": 5,
+    "rol": "sigue"
   }
 }
