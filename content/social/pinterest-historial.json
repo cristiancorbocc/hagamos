@@ -58,5 +58,17 @@
     "url": "https://www.pinterest.com/pin/222787512813672828/",
     "sandbox": true,
     "at": "2026-12-11T15:31:17.742Z"
+  },
+  {
+    "clave": "/lugares/palermo-soho#a",
+    "path": "/lugares/palermo-soho",
+    "tipo": "lugar",
+    "origen": null,
+    "temporada": null,
+    "tablero": "paseos",
+    "id": "222787512813678439",
+    "url": "https://www.pinterest.com/pin/222787512813678439/",
+    "sandbox": true,
+    "at": "2026-12-11T18:30:48.949Z"
   }
 ]

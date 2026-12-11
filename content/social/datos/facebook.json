@@ -1,10 +1,19 @@
 {
-  "fetchedAt": "2026-12-11T15:43:49.955Z",
+  "fetchedAt": "2026-12-11T18:30:13.304Z",
   "account": {
     "followers": 1,
     "likes": 1
   },
   "posts": [
+    {
+      "id": "1483709388158492_122108727069566504",
+      "createdAt": "2026-12-11T18:29:49+0000",
+      "url": "https://www.facebook.com/reel/1663746595232060/",
+      "text": "Un viernes en San Telmo, de la tarde a la noche:\nel Museo Histórico Nacional, la Pulpería Argentina, El Desnivel y Torquato Tasso. Confirmá días y horarios en l",
+      "reactions": 0,
+      "comments": 0,
+      "shares": 0
+    },
     {
       "id": "1483709388158492_122108654937566504",
       "createdAt": "2026-12-11T15:30:07+0000",
@@ -172,15 +181,6 @@
       "createdAt": "2026-12-08T21:31:56+0000",
       "url": "https://www.facebook.com/reel/1631013851568372/",
       "text": "El sur en orden: el Parque Lezama, el Pasaje Lanín en Barracas (es corto: sumalo, no vayas solo por eso) y el santuario de Nueva Pompeya. Más: https://www.cheha",
-      "reactions": 0,
-      "comments": 0,
-      "shares": 0
-    },
-    {
-      "id": "1483709388158492_122106863739566504",
-      "createdAt": "2026-12-08T20:34:09+0000",
-      "url": "https://www.facebook.com/reel/1964654782539378/",
-      "text": "Tres leyendas porteñas, ¿mito o verdad? Parque Chas y sus calles en círculo, el Barrio Rawson donde vivió Cortázar y la casa de Mamá Cora en Versalles. Las tres",
       "reactions": 0,
       "comments": 0,
       "shares": 0

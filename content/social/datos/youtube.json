@@ -1,12 +1,23 @@
 {
-  "fetchedAt": "2026-12-11T15:43:50.489Z",
+  "fetchedAt": "2026-12-11T18:30:13.734Z",
   "account": {
     "viewCount": "7830",
     "subscriberCount": "7",
     "hiddenSubscriberCount": false,
-    "videoCount": "50"
+    "videoCount": "51"
   },
   "videos": [
+    {
+      "id": "-AVAMVnfaKU",
+      "title": "4 paradas en San Telmo para un viernes #Shorts",
+      "publishedAt": "2026-12-11T18:30:03Z",
+      "privacy": "public",
+      "viewCount": "0",
+      "likeCount": "0",
+      "dislikeCount": "0",
+      "favoriteCount": "0",
+      "commentCount": "0"
+    },
     {
       "id": "D4ZCe7mTP_k",
       "title": "Los Galgos o Bar de Cao: 2 bares notables #Shorts",
@@ -23,8 +34,8 @@
       "title": "5 paradas con historia en Monserrat, Buenos Aires #Shorts",
       "publishedAt": "2026-12-11T10:59:37Z",
       "privacy": "public",
-      "viewCount": "19",
-      "likeCount": "1",
+      "viewCount": "25",
+      "likeCount": "0",
       "dislikeCount": "0",
       "favoriteCount": "0",
       "commentCount": "0"
@@ -56,7 +67,7 @@
       "title": "3 bares notables de Buenos Aires con historia #Shorts",
       "publishedAt": "2026-12-10T21:31:02Z",
       "privacy": "public",
-      "viewCount": "18",
+      "viewCount": "16",
       "likeCount": "0",
       "dislikeCount": "0",
       "favoriteCount": "0",
@@ -78,7 +89,7 @@
       "title": "5 paradas en Núñez más allá de la cancha #Shorts",
       "publishedAt": "2026-12-10T15:30:12Z",
       "privacy": "public",
-      "viewCount": "154",
+      "viewCount": "160",
       "likeCount": "2",
       "dislikeCount": "0",
       "favoriteCount": "0",
@@ -211,17 +222,6 @@
       "publishedAt": "2026-12-09T01:07:11Z",
       "privacy": "private",
       "viewCount": "14",
-      "likeCount": "0",
-      "dislikeCount": "0",
-      "favoriteCount": "0",
-      "commentCount": "0"
-    },
-    {
-      "id": "x0j0utMef1s",
-      "title": "Palermo según con quién vas #Shorts",
-      "publishedAt": "2026-12-09T00:53:28Z",
-      "privacy": "public",
-      "viewCount": "25",
       "likeCount": "0",
       "dislikeCount": "0",
       "favoriteCount": "0",
