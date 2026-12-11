@@ -10,5 +10,11 @@
     "format": "video",
     "at": "2026-12-11T18:29:18.028Z",
     "estado": "SEND_TO_USER_INBOX"
+  },
+  "facebook": {
+    "id": "1663746595232060",
+    "url": "https://www.facebook.com/reel/1663746595232060",
+    "format": "reel",
+    "at": "2026-12-11T18:29:32.157Z"
   }
 }
