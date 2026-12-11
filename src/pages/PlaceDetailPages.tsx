@@ -423,7 +423,7 @@ export function barrioFaq(barrio: string): Array<{ q: string; a: string }> {
   const free = places.filter((p) => p.free);
   const kids = places.filter((p) => p.kids);
   return [
-    { q: `¿Qué hacer en ${barrio}?`, a: `${barrioIntroDe(barrio)} En nuestra guía: ${places.map((p) => p.name).join(', ')}.` },
+    { q: `¿Qué hacer en ${barrio}?`, a: places.length ? `${barrioIntroDe(barrio)} En nuestra guía: ${places.map((p) => p.name).join(', ')}.` : barrioIntroDe(barrio) },
     ...(free.length > 0 ? [{ q: `¿Qué hay gratis en ${barrio}?`, a: `${free.map((p) => p.name).join(', ')}: espacios públicos sin entrada. Además, la agenda marca las actividades gratis de cada semana.` }] : []),
     ...(kids.length > 0 ? [{ q: `¿Qué hacer con chicos en ${barrio}?`, a: `${kids.map((p) => p.name).join(', ')}.` }] : []),
   ];

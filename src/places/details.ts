@@ -1693,6 +1693,8 @@ export const BARRIO_INTROS: Readonly<Record<string, string>> = {
     'Villa Luro corre a lo largo de la avenida Rivadavia, con cocina porteña de toda la vida: El Bodegón de Villa Luro, con guisos y milanesas, y Puchero, una cantina familiar con puchero, paella y milanesas.',
   'Villa Ortúzar':
     'Villa Ortúzar es un barrio de bodegones y pizzerías de esquina, a pasos de Chacarita y Parque Chas: La Mezzetta, con su fugazzeta de pie en la barra desde 1939, y Cervecería López, de 1943, famosa por su bife de chorizo.',
+  'Villa Soldati':
+    'Villa Soldati es el barrio del Parque de la Ciudad, con la Torre Espacial y entrada libre, y de la Reserva Ecológica Lago Lugano, con senderos, miradores y más de 150 especies de aves: dos paseos al aire libre para ir con chicos.',
   'Nueva Pompeya':
     'Nueva Pompeya es el barrio del tango: el santuario, las esquinas que nombran las letras y bares de barrio como El Buzón.',
 };
