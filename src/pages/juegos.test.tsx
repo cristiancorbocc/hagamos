@@ -200,6 +200,11 @@ describe('Juegos', () => {
       fireEvent.click(screen.getByRole('button', { name: new RegExp((bien ? antes : otro).nombre) }));
     };
     tocar(0, true);
+    // Mientras sigue la cadena no se ven los años: el que se queda no llega con ventaja (dueño, 11/12).
+    const [a0, b0] = par(0);
+    const bien = document.querySelector('.juego-resultado-titulo')!.textContent!;
+    expect(bien).not.toContain(String(anio(a0!)));
+    expect(bien).not.toContain(String(anio(b0!)));
     fireEvent.click(screen.getByRole('button', { name: 'Seguimos' }));
     tocar(1, false);
     expect(screen.getByText(/Pierden la cadena/)).toBeTruthy();

@@ -141,7 +141,7 @@ export const verbo = (f: Famoso) => (f.vinculo ? VERBO[f.vinculo] : 'nació');
 export const preguntaBarrio = (f: Famoso) => `¿En qué barrio ${verbo(f)} ${f.nombre}?`;
 export const barrioTexto = (f: Famoso) => (f.zona ? `${f.barrio} (${f.zona})` : f.barrio ?? '');
 export const fuenteTexto = (f: Famoso, barrio = false) =>
-  barrio && f.fuentesBarrio === 1 ? 'Fuente: Wikipedia o Wikidata (revisado el 08/12/2026)' : 'Fuentes: Wikipedia en dos idiomas y Wikidata (revisado el 08/12/2026)';
+  barrio && f.fuentesBarrio === 1 ? 'Fuente: Wikipedia, Wikidata o prensa (revisado entre el 08 y el 11/12/2026)' : 'Fuentes: Wikipedia en dos idiomas y Wikidata (revisado el 08/12/2026)';
 
 const tieneBarrio = (f: Famoso) => Boolean(f.barrio && CON_BARRIO.includes(f));
 
@@ -150,13 +150,15 @@ const tieneBarrio = (f: Famoso) => Boolean(f.barrio && CON_BARRIO.includes(f));
  * obra, de lo menos obvio a lo más obvio. Fuera el mes, las iniciales, la década y el "lo mío es…" (vagas o redundantes).
  */
 export const hitosDe = (f: Famoso): readonly string[] => HITOS[f.id]?.hitos ?? [];
-/** Famosos con hitos suficientes para "¿Quién soy?" y la final. */
-export const CON_HITOS = FAMOSOS.filter((f) => hitosDe(f).length >= 4);
+/**
+ * Famosos para "¿Quién soy?" y la final: con hitos suficientes y barrio verificado (dueño, 11/12/2026: "todos son de
+ * Buenos Aires, no es una pista; poné el barrio").
+ */
+export const CON_HITOS = FAMOSOS.filter((f) => hitosDe(f).length >= 4 && tieneBarrio(f));
 
-/** Pista 1: barrio y año ("Nací en San Telmo en 1943." · "Nací en 1951 y me crié en Caballito."). */
+/** Pista 1: barrio y año (solo famosos con barrio: ver CON_HITOS) ("Nací en San Telmo en 1943." · "Nací en 1951 y me crié en Caballito."). */
 export function pistaOrigen(f: Famoso): string {
   const y = anio(f);
-  if (!tieneBarrio(f)) return `Nací en ${y}, en la Ciudad de Buenos Aires.`;
   if ((f.vinculo ?? 'nacio') === 'nacio') return `Nací en ${barrioTexto(f)} en ${y}.`;
   return `Nací en ${y} y ${YO[f.vinculo!].toLowerCase()} en ${barrioTexto(f)}.`;
 }

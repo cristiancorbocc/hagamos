@@ -840,7 +840,8 @@ function RondaCadena({ p, i, onFin }: { p: Partida; i: number; onFin: (r: Resolu
       {estado === 'bien' && (
         <div className="juego-resultado" role="status">
           <p className="juego-resultado-titulo">
-            ¡Bien! {a.nombre} nació en {anio(a)} y {b.nombre} en {anio(b)}. {antes.nombre} se queda para el próximo.
+            {/* Sin años mientras sigue la cadena (dueño, 11/12/2026): el que se queda no puede llegar con el año a la vista. */}
+            ¡Bien! {antes.nombre} nació antes y se queda para el próximo.
           </p>
           <p>¿Siguen arriesgando o se plantan con {puntosCadena(aciertos)} puntos? Si fallan el próximo, pierden la cadena.</p>
           <div className="juego-acciones">

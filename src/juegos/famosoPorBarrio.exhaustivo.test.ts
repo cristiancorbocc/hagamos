@@ -104,10 +104,14 @@ describe('partida tras partida (memoria de vistos)', () => {
         for (let k = 0; k < 40; k++) {
           const plan = armarPlan({ equipos: equipos(T), preguntas: P, semilla: 1000 + k }, vistos);
           validar(plan, T, P);
-          const nuevos = [...plan.r2, ...plan.r4, ...plan.r6].map((q) => q.famoso);
-          // Mientras queden famosos sin salir, la pregunta usa uno nuevo.
+          // Mientras queden famosos sin salir en cada grupo, la pregunta usa uno nuevo. "¿Quién soy?" y la final salen
+          // de un grupo más chico (con hitos y barrio), que comparte famosos con la ronda 1.
+          const conPistas = [...plan.r4, ...plan.r6].map((q) => q.famoso);
+          const nuevos = [...plan.r2.map((q) => q.famoso), ...conPistas];
           const sinSalir = FAMOSOS.filter((f) => !vistos.includes(f.id)).length;
-          if (sinSalir >= nuevos.length + plan.r1.length) for (const id of nuevos) expect(vistos).not.toContain(id);
+          const sinSalirPistas = CON_HITOS.filter((f) => !vistos.includes(f.id)).length;
+          if (sinSalirPistas >= conPistas.length + plan.r1.length && sinSalir >= nuevos.length + plan.r1.length)
+            for (const id of nuevos) expect(vistos).not.toContain(id);
           protagonistas(plan).forEach((id) => aparecidos.add(id));
           vistos = sumarVistos(vistos, plan);
           expect(vistos.length).toBeLessThanOrEqual(FAMOSOS.length);
@@ -130,7 +134,7 @@ describe('pistas de todos los famosos', () => {
         // Ninguna pista dice el nombre.
         const apellido = f.nombre.split(' ').at(-1)!;
         for (const t of ps) if (apellido.length > 3) expect(t.includes(apellido), `${f.id}: ${t}`).toBe(false);
-        if (!CON_BARRIO.includes(f)) expect(pistas(f, v)[0]).toContain('Ciudad de Buenos Aires');
+        expect(CON_BARRIO).toContain(f);
       }
   }, 600_000);
 });

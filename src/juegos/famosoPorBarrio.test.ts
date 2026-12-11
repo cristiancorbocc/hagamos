@@ -81,7 +81,9 @@ describe('datos de los famosos', () => {
   it('la primera pista es el barrio y el año', () => {
     expect(pistaOrigen(famoso('marta-minujin'))).toBe('Nací en San Telmo en 1943.');
     expect(pistaOrigen(famoso('charly-garcia'))).toBe('Nací en 1951 y me crié en Caballito.');
-    expect(pistaOrigen(famoso('gustavo-cerati'))).toBe('Nací en 1959, en la Ciudad de Buenos Aires.');
+    // Todos son de la Ciudad: eso no es pista. Sin barrio verificado, el famoso no entra en ¿Quién soy? (dueño, 11/12).
+    expect(CON_HITOS.every((f) => CON_BARRIO.includes(f))).toBe(true);
+    for (const f of CON_HITOS) expect(pistaOrigen(f)).not.toMatch(/Ciudad de Buenos Aires|undefined/);
   });
 });
 
@@ -226,7 +228,7 @@ describe('historial y partida', () => {
   });
 
   it('las pistas: barrio y año primero, después hitos en orden, sin mes ni iniciales', () => {
-    expect(CON_HITOS.length).toBeGreaterThanOrEqual(100);
+    expect(CON_HITOS.length).toBeGreaterThanOrEqual(50);
     for (const f of CON_HITOS) {
       const juegos = new Set<string>();
       for (let v = 1; v <= 40; v++) {
@@ -258,8 +260,11 @@ describe('historial y partida', () => {
     for (let k = 0; k < 6; k++) {
       const plan = armarPlan({ equipos, preguntas: 3, semilla: 100 + k }, vistos);
       const prota = [...plan.r2, ...plan.r4, ...plan.r6].map((q) => q.famoso);
-      // Mientras queden famosos sin salir, ninguno se repite entre partidas.
-      if (salieron.length + prota.length <= FAMOSOS.length) for (const id of prota) expect(salieron).not.toContain(id);
+      // Mientras queden famosos sin salir, ninguno se repite entre partidas ("¿Quién soy?" sale de un grupo más chico).
+      const conPistas = [...plan.r4, ...plan.r6].map((q) => q.famoso);
+      const quedanPistas = CON_HITOS.filter((f) => !vistos.includes(f.id)).length;
+      if (salieron.length + prota.length <= FAMOSOS.length && quedanPistas >= conPistas.length + plan.r1.length)
+        for (const id of prota) expect(salieron).not.toContain(id);
       salieron.push(...prota, ...plan.r1.map((q) => q.famoso));
       vistos = sumarVistos(vistos, plan);
     }

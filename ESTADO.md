@@ -39,7 +39,9 @@ Horas de Buenos Aires (UTC−3).
   preguntas (partida por defecto ≈35 min); ronda 3 en cadena (el que nació primero se queda); "¿Quién soy?" con
   barrio + año y después 4 hitos reales (Wikipedia, `src/juegos/hitos.ts`, 146 famosos), sin mes ni iniciales;
   consejo de equipos mezclados (deportes, chimentos, artes, historia); diseño de "caja de juego" (bordes de tinta,
-  cartas numeradas, sombras duras). Pendiente: que el dueño juegue una partida y marque hitos flojos o mal ordenados.
+  cartas numeradas, sombras duras). Segunda vuelta (11/12): en la ronda 3 no se ven los años mientras sigue la
+  cadena; "¿Quién soy?" solo con famosos con barrio (80 de 146, 21 sumados con Wikipedia o prensa). Pendiente: que el
+  dueño juegue y marque hitos flojos; los 66 sin barrio pueden sumarse si aparece fuente.
 
 - **11/12 — `agenda-diaria.yml` en rojo el 09 y 10/12 (alarma #7):** publicó todo; solo falló "Resumen de fuentes" porque
   Palacio Libertad y Complejo Teatral dan 403 al robot de GitHub. Ahora figuran `bloquea` en el catálogo y salen como aviso;

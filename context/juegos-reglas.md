@@ -251,7 +251,8 @@ Tiene el **doble de preguntas** que las otras rondas (dueño, 10/12/2026).
 
 **Ronda 3 · ¿Quién nació primero?** El equipo de turno ve dos famosos y elige cuál nació antes. **El que nació primero
 se queda** (marcado "Sigue en juego") y desafía a uno nuevo, que a veces es más grande y a veces más chico, con 3 a 25
-años de diferencia si se puede (dueño, 10/12/2026: "mantener el famoso que acertó, no involucrar a dos nuevos").
+años de diferencia si se puede (dueño, 10/12/2026: "mantener el famoso que acertó, no involucrar a dos nuevos"). Mientras sigue la cadena **no se muestran los años**: solo "X nació antes y se queda"; los años
+aparecen recién cuando la cadena termina (dueño, 11/12/2026: si no, el que se queda llega con el año a la vista).
 | Qué pasa | Puntos |
 |---|---|
 | Cada acierto suma a la cadena del turno | **+2** a la cadena (tope 8 aciertos = 16) |
@@ -260,7 +261,8 @@ años de diferencia si se puede (dueño, 10/12/2026: "mantener el famoso que ace
 | Llega al tope de 8 | **+4** extra |
 
 **Ronda 4 · ¿Quién soy?** (en papel, todos a la vez; dueño, 08/12/2026) Aparecen hasta 5 pistas de a una, de la más
-difícil a la más fácil, cada una con su reloj. **Pista 1: barrio y año de nacimiento.** Pistas 2 a 5: **hitos** de su
+difícil a la más fácil, cada una con su reloj. **Pista 1: barrio y año de nacimiento** (solo entran famosos con barrio verificado: "todos son de Buenos Aires, no es
+pista", dueño 11/12/2026). Pistas 2 a 5: **hitos** de su
 vida y su obra (obras, canciones, títulos, eventos), de lo menos obvio a lo más obvio: 2 de la mitad difícil y 2 de la
 fácil de sus 4 a 6 hitos (`src/juegos/hitos.ts`, Wikipedia, 10/12/2026), sorteados en cada partida. Sin mes, iniciales,
 década ni "lo mío es…", y sin pistas redundantes (dueño, 10/12/2026: "muy vago, muy superficial"). El equipo que se anima escribe el nombre, anota el número
