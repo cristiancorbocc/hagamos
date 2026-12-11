@@ -275,8 +275,8 @@ export function pedidosAlDueno(textos) {
 }
 
 /** Arma content/orquestador/parte.md. */
-export function armarParte({ fecha, hora, senales, turnos, cobertura, feriados, guardian, kpi, produccion, pedidos, avisos = [], agenda = null, puntualidad = null }) {
-  const general = peor(...senales.map((s) => s.estado), turnos.estado, cobertura.estado, guardian.estado, kpi.estado, produccion.estado, agenda?.estado ?? VERDE, puntualidad?.estado ?? VERDE);
+export function armarParte({ fecha, hora, senales, turnos, cobertura, feriados, guardian, kpi, produccion, pedidos, avisos = [], agenda = null, puntualidad = null, relojes = [] }) {
+  const general = peor(...senales.map((s) => s.estado), turnos.estado, cobertura.estado, guardian.estado, kpi.estado, produccion.estado, agenda?.estado ?? VERDE, puntualidad?.estado ?? VERDE, ...relojes.map((r) => r.estado));
   const L = [
     `# Parte del orquestador · ${fecha} ${hora} (Buenos Aires)`,
     '',
@@ -298,6 +298,18 @@ export function armarParte({ fecha, hora, senales, turnos, cobertura, feriados, 
     '| | Quién | Área | Estado | Si falla, lo arregla |',
     '|---|---|---|---|---|',
     ...senales.map((s) => `| ${s.estado} | ${s.nombre} | ${s.area} | ${s.nota} | ${s.arregla} |`),
+    '',
+    '## Puntualidad de los robots de Actions',
+    '',
+    ...(relojes.length
+      ? [
+          '> Horario del cron contra la hora en que el robot guardó en main (descontando lo que tarda). 🟢 hasta 30 min, 🟡 hasta 2 h, 🔴 más o no llegó. GitHub atrasa los crons hasta 2 h.',
+          '',
+          '| | Robot | Detalle |',
+          '|---|---|---|',
+          ...relojes.map((r) => `| ${r.estado} | ${r.nombre} | ${r.nota} |`),
+        ]
+      : ['- Sin medir.']),
     '',
     '## Sitio en producción',
     '',

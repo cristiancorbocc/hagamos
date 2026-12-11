@@ -179,6 +179,7 @@ Horas de Buenos Aires (UTC−3).
 
 ## Pendiente
 
+- Automatizaciones (11/12/2026): mapa de horarios en `docs/AGENTES.md`; agenda, analytics, banco, guardián y semanal guardan con `git-token.mjs empujar` (4 intentos); el parte del orquestador mide el atraso de cada robot contra su cron (`scripts/lib/horarios.mjs`; hoy 🟡 de 60 a 110 min, GitHub atrasa).
 - SEO (11/12/2026): publicado con el OK del dueño (PR #10). Títulos y descripciones nuevos para 5 fichas con apariciones
   y cero clics (`quickWins.ts`) y 301 de 3 eventos terminados (`AGENDA_TERMINADAS` en el middleware). Decisión en
   `DECISIONS.md`. Hacia el 23/12, ver si esas 5 fichas, Hormiga Negra y Café Plaza Caballito suman clics.

@@ -48,6 +48,5 @@ jobs:
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           git add content/analytics
           git commit -m "Analytics: reporte $(date -u +%F)"
-          node scripts/lib/git-token.mjs pull --rebase origin main
-          node scripts/lib/git-token.mjs push
+          node scripts/lib/git-token.mjs empujar
           node scripts/subida/cloudflare.mjs avisar "analytics diario"

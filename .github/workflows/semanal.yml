@@ -29,6 +29,14 @@ jobs:
       - uses: actions/setup-node@v5
         with:
           node-version-file: .nvmrc
+      - name: Avisar si los datos de hoy todavía no están (no frena nada)
+        # El resumen lee lo que escriben otros robots: analytics (04:30) y guardián (06:00) del día, y las métricas de
+        # redes (08:23). GitHub los atrasa hasta 2 h; si falta el dato de hoy el resumen sale igual con lo último que hay.
+        run: |
+          hoy=$(date -u +%F)
+          for f in content/analytics/latest.json content/guardian/latest.json; do
+            grep -Eq "\"generatedAt\": *\"$hoy" "$f" 2>/dev/null || echo "::warning::$f no tiene datos de hoy ($hoy): el resumen usa lo último que hay."
+          done
       - name: Armar el resumen
         run: |
           node scripts/social/tablero.mjs
@@ -58,5 +66,4 @@ jobs:
           [ -f content/social/formatos-pedido-id.md ] && git add content/social/formatos-pedido-id.md
           git diff --cached --quiet && exit 0
           git commit -m "Resumen semanal $(date -u +%F) [skip ci]"
-          node scripts/lib/git-token.mjs pull --rebase origin main
-          node scripts/lib/git-token.mjs push
+          node scripts/lib/git-token.mjs empujar

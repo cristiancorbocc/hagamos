@@ -77,15 +77,13 @@ jobs:
             # Sin cambios igual se publica: /agenda/hoy, /agenda/este-finde, /agenda/gratis y llms.txt llevan la fecha
             # del día en el HTML (se arma en el build); sin un deploy diario, Google vería la fecha de ayer.
             git commit --allow-empty -m "Sitio: build diario con las fechas de hoy ($(date -u +%F))"
-            node scripts/lib/git-token.mjs pull --rebase origin main
-            node scripts/lib/git-token.mjs push
+            node scripts/lib/git-token.mjs empujar
             echo "publicado=si" >> "$GITHUB_OUTPUT"
             exit 0
           fi
           git commit -m "Agenda: $(node -p "require('./content/events.json').length") de fuentes abiertas y $(node -p "require('./content/curated-events.json').length") curadas, gate aplicado ($(date -u +%F))"
           # Si alguien publicó algo mientras corría, se suma sin pisarlo.
-          node scripts/lib/git-token.mjs pull --rebase origin main
-          node scripts/lib/git-token.mjs push
+          node scripts/lib/git-token.mjs empujar
           echo "publicado=si" >> "$GITHUB_OUTPUT"
       - name: Pedir la subida del sitio a Cloudflare
         if: steps.publicar.outputs.publicado == 'si'

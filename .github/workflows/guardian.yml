@@ -60,5 +60,4 @@ jobs:
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           git add content/guardian
           git commit -m "Guardián: reporte $(date -u +%F) [skip ci]"
-          node scripts/lib/git-token.mjs pull --rebase origin main
-          node scripts/lib/git-token.mjs push
+          node scripts/lib/git-token.mjs empujar

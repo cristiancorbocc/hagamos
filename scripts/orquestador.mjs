@@ -10,6 +10,7 @@ import { existsSync, mkdirSync, readFileSync, readdirSync, writeFileSync } from 
 import {
   AMARILLO, ROJO, SENALES, VERDE, armarParte, evaluarAgenda, evaluarFuentesAgenda, peor, evaluarGuardian, evaluarPuntualidad, evaluarSenal, evaluarTurnos, fechaBitacora, kpis, pedidosAlDueno,
 } from './lib/orquestador.mjs';
+import { ROBOTS_RELOJ, crones, evaluarReloj, ultimaProgramada } from './lib/horarios.mjs';
 import { faltantes, reservasFeriados, MIN_RESERVAS_FERIADO } from './social/cobertura.mjs';
 import { DESDE_GRILLA_6, medir, resumir, sumarDias } from './social/puntualidad.mjs';
 import { SLOT_STEM, slotsFor } from './social/validate.mjs';
@@ -59,6 +60,17 @@ const edadDe = (s) => {
 const senales = SENALES.map((s) =>
   evaluarSenal(s, { edadHoras: edadDe(s), fechaBit: s.bitacora ? fechaBitacora(leerTexto(s.bitacora)) : null, hoy }),
 );
+
+// 1b) Puntualidad de los robots de Actions: el cron (del propio flujo) contra la hora de su último commit en main.
+const relojes = ROBOTS_RELOJ.map((r) => {
+  try {
+    const prog = ultimaProgramada(now, crones(leerTexto(`.github/workflows/${r.flujo}`)));
+    const ts = Number(git('log', '-1', `--author=${r.autor}`, '--format=%ct'));
+    return evaluarReloj(r, { ahoraMs: now, programadaMs: prog, corridaMs: ts ? ts * 1000 : null });
+  } catch (e) {
+    return { id: r.id, nombre: r.nombre, estado: AMARILLO, atrasoMin: null, nota: `no se pudo medir (${e.message.slice(0, 80)})` };
+  }
+});
 
 // 2) Redes: lo que ya tenía que salir hoy y la cola de las próximas 24 h
 const turnosHoy = slotsFor(hoy).map((h) => ({ fecha: hoy, hora: h, stem: `${hoy}${SLOT_STEM[h] ?? ''}` }));
@@ -174,13 +186,13 @@ const pedidos = pedidosAlDueno(
   ),
 );
 
-const { general, md } = armarParte({ fecha: hoy, hora, senales, turnos, cobertura, feriados, guardian, kpi, produccion, pedidos, avisos, agenda, puntualidad });
+const { general, md } = armarParte({ fecha: hoy, hora, senales, turnos, cobertura, feriados, guardian, kpi, produccion, pedidos, avisos, agenda, puntualidad, relojes });
 mkdirSync('content/orquestador', { recursive: true });
 writeFileSync('content/orquestador/parte.md', md);
 writeFileSync(
   'content/orquestador/parte.json',
-  `${JSON.stringify({ generadoEn: new Date(now).toISOString(), fecha: hoy, hora, general, senales, turnos, puntualidad, cobertura, feriados, guardian, produccion, kpi, agenda, pedidos, avisos }, null, 2)}\n`,
+  `${JSON.stringify({ generadoEn: new Date(now).toISOString(), fecha: hoy, hora, general, senales, turnos, puntualidad, cobertura, feriados, guardian, produccion, kpi, agenda, pedidos, avisos, relojes }, null, 2)}\n`,
 );
-const rojos = senales.filter((s) => s.estado === ROJO).length + [turnos, puntualidad, cobertura, guardian, kpi, produccion, agenda].filter((x) => x?.estado === ROJO).length;
+const rojos = senales.filter((s) => s.estado === ROJO).length + [turnos, puntualidad, cobertura, guardian, kpi, produccion, agenda].filter((x) => x?.estado === ROJO).length + relojes.filter((r) => r.estado === ROJO).length;
 console.log(`Parte ${hoy} ${hora}: ${general} (${rojos} en rojo) → content/orquestador/parte.md`);
 if (rojos && process.argv.includes('--estricto')) process.exit(1);

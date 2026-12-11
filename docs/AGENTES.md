@@ -66,6 +66,30 @@ martes UX, miércoles SEO/GEO/IAs, jueves medición, viernes contenido, sábado 
 con meta medible (`content/orquestador/mejoras.md`) y le deja al dueño como máximo 3 "👤 Che, falta X" con propuesta
 (`content/orquestador/pendientes-dueno.md`). Tiene veto de marca. Rol: `.claude/agents/orquestador.md`; a mano: `/orquestar`.
 
+## Mapa de horarios de los flujos de Actions (11/12/2026)
+Horas de Buenos Aires (cron en UTC−3). GitHub atrasa los crons: hoy se ve de 1 a 2 h en agenda, analytics y guardián.
+No hay `workflow_run` (lo prohíbe `scripts/security/gate.mjs`): el que depende verifica el dato y, si falta, avisa y sigue.
+
+| Flujo | Cron (ART) | Escribe | Depende de / se cruza con | Cómo se resuelve |
+|---|---|---|---|---|
+| `agenda-diaria.yml` | 03:30 y lunes 18:00 | `events.json`, `curated-events.json`, `escapadas.ts`, `content/curaduria`, bitácora de agenda | Curadores de la nube (01:00) escriben el mismo `curated-events.json`; redes lee la agenda | Si el curador llega tarde, el Gate lo aplica al día siguiente; `concurrency: agenda`; guarda con `empujar` (4 intentos) |
+| `analytics-diario.yml` | 04:30 | `content/analytics/` | Lo leen semanal y el orquestador | `empujar`; semanal avisa si no tiene el de hoy |
+| `banco-libre.yml` | lunes 04:17 | `public/fotos/libres`, `content/social/banco` | Redes usa el banco | `empujar` |
+| `guardian.yml` | 06:00 | `content/guardian/` | Lo leen semanal y el agente guardián (06:30) | `empujar`; el agente lee `latest.json` y su fecha |
+| `redes.yml` | 08:23 y 22:23 (datos) + 6 turnos (10:53 a 20:53) | `content/social/`, `public/redes/` | Agenda (03:30), cola de la nube (06:00); el semanal escribe `voz_registro.json` y `formatos_activos.json` | `guardar.mjs` une los choques; nunca espera a otro flujo |
+| `voces.yml` | al empujar la cola + 06:17, 10:17 y 18:17 | voces de la cola | Cola de redes | `concurrency: voces` |
+| `reporte-diario.yml` / `reporte-semanal.yml` | 08:00 / lunes 08:30 | solo mail | GA4 directo | sin cruce |
+| `semanal.yml` | lunes 09:00 | `content/semanal`, tableros, `voz_registro.json`, `formatos_activos.json` | Analytics (04:30), guardián (06:00), datos de redes (08:23): lee lo escrito por otros | Aviso `::warning::` si falta el dato de hoy (no frena); `empujar` |
+| `alarma.yml` | cada 15 min | avisos (issues) | Todos | `concurrency: alarma` |
+| `subida-cloudflare.yml` | cada 30 min y al empujar | solo sube el sitio | Lo que empujan agenda y analytics ("avisar") | `concurrency` sin cancelar |
+
+Los pares que se pisaban: (1) agenda, analytics, banco, guardián y semanal hacían `pull --rebase` + `push` una sola vez,
+y redes empuja a `main` todo el día: si alguien empujaba en el medio, el reporte se perdía (ahora `git-token.mjs empujar`
+reintenta hasta 4 veces); (2) semanal lee lo de analytics, guardián y redes, que GitHub atrasa 2 h (ahora avisa);
+(3) el curador (01:00, nube) y la agenda (03:30, hasta 05:30) escriben `curated-events.json`.
+**Alarma con minutos:** el parte del orquestador (sección "Puntualidad de los robots de Actions", `scripts/lib/horarios.mjs`)
+compara el cron de cada flujo con la hora del último commit del robot: 🟢 hasta 30 min, 🟡 hasta 2 h, 🔴 más o no llegó.
+
 ## Mapa del equipo por área (04/12/2026)
 
 Tres áreas, un responsable por tarea. Si dos agentes podrían hacer lo mismo, manda esta tabla.

@@ -9,6 +9,7 @@
 //
 //   import { entornoGit } from '../lib/git-token.mjs'   → env extra para spawn('git', …) (guardar.mjs, registro.mjs)
 //   node scripts/lib/git-token.mjs <args de git>        → corre git con ese env (pasos de shell: pull y push)
+//   node scripts/lib/git-token.mjs empujar              → pull --rebase + push con 4 intentos (robots que guardan 1 vez)
 import { spawnSync } from 'node:child_process';
 
 export const CABECERA = 'http.https://github.com/.extraheader';
@@ -27,10 +28,32 @@ export function entornoGit(env = process.env) {
   };
 }
 
+/**
+ * Sumar lo propio sobre el main de ese momento y empujar, con reintentos (los robots y las rutinas empujan a main todo el
+ * día: un solo `pull --rebase` + `push` pierde el reporte si otro empujó en el medio). `git(args)` devuelve el código de
+ * salida. Un rebase que choca se aborta antes de reintentar. → true si quedó empujado.
+ */
+export function empujarConReintentos(git, { intentos = 4, esperaMs = 4000 } = {}) {
+  for (let i = 1; i <= intentos; i++) {
+    if (git(['pull', '--rebase', 'origin', 'main']) !== 0) {
+      git(['rebase', '--abort']);
+    } else if (git(['push']) === 0) {
+      return true;
+    }
+    if (i < intentos) Atomics.wait(new Int32Array(new SharedArrayBuffer(4)), 0, 0, i * esperaMs);
+  }
+  return false;
+}
+
 if (process.argv[1]?.endsWith('git-token.mjs')) {
   if (!process.env.GIT_PUSH_TOKEN && process.env.GITHUB_ACTIONS === 'true') {
     console.log('::error::Falta GIT_PUSH_TOKEN en el env de este paso: sin él git no puede guardar en main (persist-credentials: false).');
     process.exit(1);
+  }
+  if (process.argv[2] === 'empujar') {
+    const env = { ...process.env, ...entornoGit() };
+    const ok = empujarConReintentos((a) => spawnSync('git', a, { stdio: 'inherit', env }).status ?? 1);
+    process.exit(ok ? 0 : 1);
   }
   const r = spawnSync('git', process.argv.slice(2), { stdio: 'inherit', env: { ...process.env, ...entornoGit() } });
   process.exit(r.status ?? 1);
