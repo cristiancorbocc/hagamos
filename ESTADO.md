@@ -49,7 +49,7 @@ Horas de Buenos Aires (UTC−3).
 
 ## Pendiente (responsable: Claude salvo 👤)
 
-- 👤 **Video de presentación** (`public/redes/v/presentacion-*.mp4`; se rehace con `scripts/social/presentacion.mjs todo`): falta el OK del dueño; después lo fija en los perfiles y como tráiler de YouTube.
+- **Video de presentación (11/12):** se publica la versión con la mascota **Albus** (gato, hecha con Duet, OK del dueño 11/12) desde `Descargas/presentacion-albus-*.mp4`; la sesión de la voz la sube y encola (pieza 2026-12-11-9). La plantilla Remotion sin mascota queda de respaldo. 👤 Después: fijarlo en IG/TikTok/FB y ponerlo de tráiler en YouTube.
 - 👤 Lo que espera al dueño, con pasos: `content/orquestador/pendientes-dueno.md` (la prueba con dos mesas). 👤 "Validar corrección" de canónicas en Search Console. 👤 Mails de GitHub a chehagamos@: lo cambia el dueño.
 - 👤 **Monetización (sí a las 3, 11/12):** alta en el programa de afiliados de Civitatis y pasar solo el código; buscar el nombre en el INPI y mandar captura antes de presentar (clases 41 y 35).
 - 👤 Vencimientos: `GH_SECRETS_TOKEN` (renovar-tokens-redes) 06/12/2027 y token del Worker `reloj-redes` 03/12/2027. Avisar al dueño el 03/11/2027 (RED-20).
