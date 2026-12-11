@@ -101,8 +101,9 @@ Horas de Buenos Aires (UTC−3).
 - Agenda: Palacio Libertad y Complejo Teatral dan 403 al robot desde el 07/12 (mails el 09/12; 👤 el formulario de
   prensa del Palacio pide datos personales). UX: falta `visual.json` del robot de las 6:00 (revisar ese workflow).
 - 👤 `content/social/borrados.json`: si el after office del 06/12 dice `noBorrado`, borrarlo a mano en TikTok.
-- 👤 Lo que espera al dueño, con sus pasos: `content/orquestador/pendientes-dueno.md` (la prueba con dos mesas y la
-  fecha en que vence `GH_SECRETS_TOKEN`).
+- 👤 Lo que espera al dueño, con sus pasos: `content/orquestador/pendientes-dueno.md` (la prueba con dos mesas).
+- Vencimientos (dueño, 11/12): `GH_SECRETS_TOKEN` (renovar-tokens-redes) el 06/12/2027 y el token del Worker
+  `reloj-redes` el 03/12/2027. Avisarle al dueño el 03/11/2027 para renovar los dos (RED-20).
 - Horarios: buenosaires.gob.ar da 403 a robots (Bellas Artes, Larreta, Casa Gardel, Botánico, Reserva, Planetario,
   Manzana de las Luces): cargarlos a mano. Vencen a los 45 días (primera tanda: 21/01).
 - Lighthouse: /hoy/palermo 84–85 con TBT 436–517 ms (candidato a aliviar); portada 96.
