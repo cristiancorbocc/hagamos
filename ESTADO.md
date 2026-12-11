@@ -18,7 +18,7 @@ Horas de Buenos Aires (UTC−3).
 | 06:30 | Agente guardián (arregla lo roto) | Rutina nube `trig_01FbqQKzyR4YvgwYDAL3GqXv` | `content/guardian/bitacora.md` |
 | 07:15 | Guardián de UX/UI (`guardian-ux`): revisión visual y flujos de producción, una superficie por día, arreglos con test | Rutina nube (ver `docs/AGENTES.md`) | `content/ux/bitacora.md` |
 | 08:00 | Reporte diario (pasa al repo privado `hagamos-operacion` cuando el dueño lo cree: `infra/operacion/`) | Actions `reporte-diario.yml` | aviso (issue) |
-| Cada 15 min (prendida el 09/12; avisos a chehagamos@gmail.com) | **Alarma de robots**: un aviso por robot caído (sin números; Redes, CI, Voces y videos con 2 rojos seguidos), mail al dueño y lo despacha el orquestador; se cierra solo | Actions `alarma.yml` (`scripts/lib/alarma.mjs`) | avisos con etiqueta `alarma` |
+| Cada 15 min en el cron; en la práctica cada 1,5 a 2 h y a veces se saltea horas (prendida el 09/12; avisos a chehagamos@gmail.com) | **Alarma de robots**: un aviso por robot caído (sin números; Redes, CI, Voces y videos con 2 rojos seguidos), mail al dueño y lo despacha el orquestador; se cierra solo | Actions `alarma.yml` (`scripts/lib/alarma.mjs`) | avisos con etiqueta `alarma` |
 | 08:30 | Contactos comerciales: lee el Gmail del proyecto (solo lectura), suma los nuevos a la planilla privada de Drive e informa | Tarea programada **local** de la app de escritorio (`che-hagamos-contactos-comerciales`; corre solo con la compu prendida y la app abierta) | Planilla "Che, hagamos — Contactos comerciales" (Drive del dueño, nunca el repo) |
 | 09:00 | Propuestas de difusión: lee el Gmail del proyecto, publica en la agenda lo que trae imagen + datos claros + fuente pública que lo confirme, manda el pedido formal (foto, nombre, horario, link) cuando falta algo y, ya publicada, el link a la actividad; firma "ClaudiA · Asistente de IA de Che, hagamos" con logo (desde el 10/12) | Tarea programada **local** (`che-hagamos-propuestas-difusion`; app abierta) | Agenda curada; registro privado en la carpeta de la tarea; criterio `docs/PROPUESTAS_DIFUSION.md` |
 | 09:00 | Mejora diaria: lugares (todas las categorías, todos los barrios; comer y beber con `docs/PLAN_GASTRONOMIA.md` si no corrió el curador gastronómico), fotos, revisión de diseño UX/UI, blog, 3 propuestas | Rutina nube `trig_01N918exM2aYCrsZiMxYGNNM` | `DECISIONS.md`, `context/product-roadmap-log.md` |
@@ -52,7 +52,9 @@ Horas de Buenos Aires (UTC−3).
   Claude** (inventario y criterio en `DECISIONS.md`) y **citas en IAs** (`content/seo/citas-ias.md`; línea base 0).
 - **11/12 — Poda de medios (ING-03):** placas, portadas e historias publicadas hace más de 3 días se borran de
   `public/redes` en la corrida de las 22:00 (`podar-medios.mjs`). Agenda: 10 grandes eventos de diciembre y 9 ferias
-  (CON-05); `agenda-diaria.yml` en rojo el 09 y 10/12 solo por 403 de dos fuentes (ahora figuran `bloquea`).
+  (CON-05); `agenda-diaria.yml` en rojo el 09 y 10/12 solo por 403 de dos fuentes (ahora figuran `bloquea`); verde otra vez el
+  11/12 a las 05:27. La alarma no corrió entre las 23:09 del 10/12 y las 11:16 del 11/12 (GitHub no la largó): se corrió
+  a mano a pedido del dueño y cerró el aviso #7.
 - **10/12 — PRO-03 y auditoría** (informe privado): una sola lista de Guardadas (escapadas incluidas; `hagamos:salida`
   migra sola) y Armá tu salida como herramienta para decidir; portada "¿Con quién salís?" a planes reales de hoy; links
   con "?…" abren con lo que piden; inglés (`/en/whats-on`, `/en/guides`, `/en/day-trips`); seguridad de workflows y claves;
