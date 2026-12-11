@@ -8,6 +8,7 @@ import { accessToken, gaReport, gscQuery } from './lib/ga.mjs';
 import { SOLO_PERSONAS } from './lib/ga-limpio.mjs';
 import { finDeMes, metaConGa, metaDelMes } from './lib/goal.mjs';
 import { armarReporte } from './lib/reporte-formato.mjs';
+import { fechaBA } from '../src/lib/fechaBA.ts';
 
 const PROPERTY = process.env.GA_PROPERTY_ID?.trim();
 const KEY_JSON = process.env.GA_SA_KEY?.trim();
@@ -34,7 +35,7 @@ const porRango = (rows, metric) => Object.fromEntries(RANGOS.map((r) => [r.name,
 const par = (m, a, p) => ({ actual: m[a] ?? 0, previo: m[p] ?? 0 });
 
 // Ayer según Buenos Aires (la propiedad de GA está en esa zona horaria).
-const hoyBA = new Date().toLocaleDateString('en-CA', { timeZone: 'America/Argentina/Buenos_Aires' });
+const hoyBA = fechaBA();
 const ayer = new Date(Date.parse(`${hoyBA}T12:00:00Z`) - 86400000).toISOString().slice(0, 10);
 const mesMeta = ayer.slice(0, 7);
 

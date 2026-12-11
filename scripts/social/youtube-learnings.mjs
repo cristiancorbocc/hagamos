@@ -6,6 +6,7 @@
 //
 //   node scripts/social/youtube-learnings.mjs
 import { existsSync, readdirSync, readFileSync, writeFileSync } from 'node:fs';
+import { fechaBA } from '../../src/lib/fechaBA.ts';
 
 export const SALIDA_YT = 'content/social/datos/YOUTUBE.md';
 /** Un Short recién subido todavía no se distribuyó: cuenta desde las 24 h. */
@@ -77,7 +78,7 @@ const DIMS = [
   ['voz', 'Voz en off'],
 ];
 
-export function youtubeMd(obs, hoy = new Date().toISOString().slice(0, 10)) {
+export function youtubeMd(obs, hoy = fechaBA()) {
   const L = [`# YOUTUBE — qué funciona en Shorts (${hoy})`, '', '> Lo genera `node scripts/social/youtube-learnings.mjs` (no editar a mano). Vistas promedio de Shorts con 24 h o más.', ''];
   if (!obs.length) return `${[...L, 'Todavía no hay Shorts con 24 h.'].join('\n')}\n`;
   const prom = Math.round(obs.reduce((a, x) => a + x.vistas, 0) / obs.length);

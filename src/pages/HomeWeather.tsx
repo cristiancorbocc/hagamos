@@ -3,6 +3,7 @@ import { placeImage, placePath } from '../places/paths';
 import { Link } from '../router';
 import { CLIMA_KINDS, CLIMA_PICKS, classify, climaLine, loadClima, seasonGuess, type ClimaKind } from '../weather/clima';
 import { PlanThumb } from '../components/PlanThumb';
+import { hoyBA } from '../lib/fechaBA';
 
 /**
  * Portada: el plan según el clima de hoy. Arranca con lo típico del mes y, si llega el pronóstico, se ajusta solo.
@@ -20,7 +21,7 @@ export function HomeWeather() {
 
   useEffect(() => {
     let alive = true;
-    const month = Number(new Intl.DateTimeFormat('en', { month: 'numeric', timeZone: 'America/Argentina/Buenos_Aires' }).format(new Date()));
+    const month = Number(hoyBA().slice(5, 7));
     if (!touched.current) setKind(seasonGuess(month));
     let store: Storage | null = null;
     try {

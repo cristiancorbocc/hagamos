@@ -7,6 +7,7 @@
 import { existsSync, readFileSync, readdirSync, statSync, writeFileSync } from 'node:fs';
 import { dirname, join, relative, sep } from 'node:path';
 import { fileURLToPath } from 'node:url';
+import { fechaBA } from '../src/lib/fechaBA.ts';
 
 const root = join(dirname(fileURLToPath(import.meta.url)), '..');
 const dist = join(root, 'dist');
@@ -117,7 +118,7 @@ const summary = `${indexable.length} páginas indexables, ${listed.length} en el
 const warnCount = Object.values(warnings).reduce((n, l) => n + l.length, 0);
 
 if (process.argv.includes('--reporte')) {
-  const today = new Date().toISOString().slice(0, 10);
+  const today = fechaBA();
   const section = (title, list, why) => [`## ${title} (${list.length})`, '', why, '', ...(list.length ? list.slice(0, 60).map((x) => `- ${x}`) : ['- Ninguna.']), ...(list.length > 60 ? [`- … y ${list.length - 60} más`] : []), ''];
   writeFileSync(
     join(root, 'content', 'seo', 'auditoria.md'),

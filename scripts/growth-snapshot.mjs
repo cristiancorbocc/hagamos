@@ -3,6 +3,7 @@
 // fotos, guardián y revisión — así la rutina no tiene que leer 15 archivos (menos contexto, menos errores).
 // Uso: node scripts/growth-snapshot.mjs   → context/growth-snapshot.md   (no necesita build; el clima sí necesita red)
 import { existsSync, mkdirSync, readFileSync, writeFileSync } from 'node:fs';
+import { fechaBA } from '../src/lib/fechaBA.ts';
 
 const read = (f, fallback = null) => {
   try {
@@ -73,7 +74,7 @@ export function snapshotMarkdown(s) {
 }
 
 if (process.argv[1]?.endsWith('growth-snapshot.mjs')) {
-  const today = new Date().toLocaleDateString('en-CA', { timeZone: 'America/Argentina/Buenos_Aires' });
+  const today = fechaBA();
   const analytics = read('content/analytics/latest.json', {});
   const events = read('content/events.json', []);
   const cov = read('content/fotos/cobertura.json', {});

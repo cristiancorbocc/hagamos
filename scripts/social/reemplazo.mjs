@@ -17,6 +17,7 @@ import { contextoTemporal } from './contexto-temporal.mjs';
 import { baEpoch, copiaQueSeVe, leerAgenda, vigencia } from './threads.mjs';
 import { SLOT_STEM, faltantesEnAgenda, queueStems, slotsFor, validatePost } from './validate.mjs';
 import { soloWebProblems } from './vigencia7.mjs';
+import { fechaBA, horaBA } from '../../src/lib/fechaBA.ts';
 
 export const RESERVA = 'content/social/reserva';
 export const USADAS = `${RESERVA}/usadas.json`;
@@ -31,8 +32,7 @@ export const MINIMO_RESERVAS = 4;
 const leer = (f, def) => (existsSync(f) ? JSON.parse(readFileSync(f, 'utf8')) : def);
 /** Fecha y hora de Buenos Aires (UTC−3 fijo): ['AAAA-MM-DD', 'HH:MM']. */
 const ahoraEnBA = () => {
-  const iso = new Date(Date.now() - 3 * 3600e3).toISOString();
-  return [iso.slice(0, 10), iso.slice(11, 16)];
+  return [fechaBA(), horaBA()];
 };
 
 /**

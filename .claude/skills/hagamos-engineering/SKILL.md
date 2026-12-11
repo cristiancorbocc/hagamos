@@ -23,6 +23,7 @@ estático (`src/entry-server.tsx` + `scripts/prerender.mjs`), Cloudflare Pages p
 - Colores siempre con variables del tema (`--surface`, `--paper`, `--ink`, `--accent` para texto); nunca #fff fijo.
 - La primera tarjeta con foto de una lista va con `priority` (LCP); el resto, diferida.
 - Zonas que se deslizan de costado: `role="region"`, `aria-label` y `tabIndex={0}`.
+- "Hoy" en Buenos Aires (11/12/2026): siempre `src/lib/fechaBA.ts` (`hoyBA`, `fechaBA`, `horaBA`, `ahoraBA`), en src y en scripts. Nunca `new Date().toISOString().slice(0, 10)` (día UTC: de 21 a 24 h se equivoca) ni restas de 3 h sueltas.
 - Archivos con CRLF: editar preservando el fin de línea.
 - Antes de push: `git pull --rebase origin main` (stash si hace falta). Commits en español, con Co-Authored-By.
 - Robots que suben a main desde un workflow: `node scripts/social/guardar.mjs -m "<mensaje>" <rutas>` (4 intentos,

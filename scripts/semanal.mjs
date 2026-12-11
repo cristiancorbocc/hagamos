@@ -5,6 +5,7 @@
 // Uso: node scripts/semanal.mjs [AAAA-MM-DD]   (por defecto, hoy en Buenos Aires)
 import { existsSync, mkdirSync, readFileSync, writeFileSync } from 'node:fs';
 import { armarTablero, tableroMarkdown } from './lib/tablero.mjs';
+import { fechaBA } from '../src/lib/fechaBA.ts';
 
 const readJson = (f, fallback) => (existsSync(f) ? JSON.parse(readFileSync(f, 'utf8')) : fallback);
 const readText = (f) => (existsSync(f) ? readFileSync(f, 'utf8') : '');
@@ -223,7 +224,7 @@ export function eml({ from, to, subject, html }) {
 }
 
 if (process.argv[1]?.endsWith('semanal.mjs')) {
-  const today = process.argv[2] ?? new Date(Date.now() - 3 * 3600e3).toISOString().slice(0, 10);
+  const today = process.argv[2] ?? fechaBA();
   // Loop de aprendizaje de redes (06/12/2026): LEARNINGS.md nuevo cada lunes; sus reglas van al resumen.
   const { escribirLearnings, SALIDA } = await import('./social/analyze-learnings.mjs');
   escribirLearnings({ hoy: new Date(`${today}T12:00:00-03:00`) });

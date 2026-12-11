@@ -21,6 +21,7 @@ import { archivoTtf, fuenteArchivo } from './fonts.mjs';
 import { photoCover } from './fotos-hd.mjs';
 import { BRAND, INK, PAPER, SUN, wordmarkSvg } from './render.mjs';
 import { FAMILIAS, FEED_DESDE, SERIES, VARIANTES, anotarSecuencia, archivoHuellaPortada, etiquetaPortada, fotoDePortada, ganchoPortada, guardiaArmonia, huellaPortada, perfilVisual, portadasPendientes } from './feed-armonia.mjs';
+import { fechaBA } from '../../src/lib/fechaBA.ts';
 
 export const GRILLA = { w: 1080, h: 1920, x: 80, ancho: 800, arriba: 420, abajo: 1360, pie: 1440, recorte34: { arriba: 240, abajo: 1680 } };
 /** Acento para texto sobre papel (--accent de la web: el naranja puro no llega a AA en letra chica sobre papel). */
@@ -230,7 +231,7 @@ export async function portadasDelDia(dia) {
 if (process.argv[1]?.endsWith('portada.mjs')) {
   const arg = process.argv[2];
   if (arg === 'hoy' || (/^\d{4}-\d{2}-\d{2}$/.test(arg ?? '') && process.argv.includes('--dia'))) {
-    const dia = arg === 'hoy' ? new Date(Date.now() - 3 * 3600e3).toISOString().slice(0, 10) : arg;
+    const dia = arg === 'hoy' ? fechaBA() : arg;
     const hechos = await portadasDelDia(dia);
     console.log(hechos.length ? hechos.join('\n') : `${dia}: portadas al día`);
   } else if (/^\d{4}-\d{2}-\d{2}(-[2-9])?$/.test(arg ?? '')) {

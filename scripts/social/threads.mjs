@@ -16,6 +16,7 @@ import { cabeceraHilo, retomaTexto } from './feed-armonia.mjs';
 import { conUtm, linkMedido, medirLinks } from './link-medido.mjs';
 import { aplicar, conDestino, motivoDe } from './motivo-link.mjs';
 import { motivoMeta } from './meta-errores.mjs';
+import { fechaBA, horaBA } from '../../src/lib/fechaBA.ts';
 
 export const TH = 'https://graph.threads.net/v1.0';
 export const MAX_CHARS = 480; // Threads permite 500: margen para que nunca corte.
@@ -387,8 +388,7 @@ if (process.argv[1]?.endsWith('threads.mjs')) {
   const i = args.indexOf('--ahora');
   const ahora = i >= 0 ? args.splice(i, 2)[1] : null;
   const nowMs = ahora ? baEpoch(ahora.slice(0, 10), ahora.slice(11, 16)) : Date.now();
-  const ba = new Date(nowMs - 3 * 3600e3).toISOString();
-  const now = { date: ba.slice(0, 10), time: ba.slice(11, 16) };
+  const now = { date: fechaBA(nowMs), time: horaBA(nowMs) };
   const stems = args.length ? args : readdirSync('content/social/cola').filter((f) => f.startsWith(now.date)).map((f) => f.slice(0, -5)).sort();
   const agenda = leerAgenda();
   const historial = leerHistorial();

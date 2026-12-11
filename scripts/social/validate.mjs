@@ -24,6 +24,7 @@ import { baEpoch, copiaQueSeVe, leerAgenda, threadsProblems, threadsText, vigenc
 import { xLinkMode, xProblems, xText } from './x.mjs';
 import { calendarioProblems } from './contexto-temporal.mjs';
 import { FEED_DESDE, guardiaArmonia, hiloProblems, portadaProblems } from './feed-armonia.mjs';
+import { fechaBA } from '../../src/lib/fechaBA.ts';
 
 const APP = /\bapps?\b/i; // somos un sitio web, nunca “app”
 // Turnos (hora de Buenos Aires); coinciden con las corridas del robot (redes.yml). Hasta el 03/12/2026 eran 10:00, 12:30,
@@ -79,7 +80,7 @@ export function queueStems(files, date) {
 
 export const REGLA_4H_DESDE = '2026-12-08';
 let agendaCache = null;
-const hoyBA = () => new Date(Date.now() - 3 * 3600e3).toISOString().slice(0, 10);
+const hoyBA = () => fechaBA();
 
 /**
  * Id de un evento de la agenda en un link /agenda/<id>: el prefijo de su fuente (cur- agenda curada, tba- datos abiertos

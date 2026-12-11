@@ -5,6 +5,7 @@
 import { mkdirSync, readdirSync, statSync, writeFileSync } from 'node:fs';
 import { join } from 'node:path';
 import { loadSite } from './lib/ssr.mjs';
+import { fechaBA } from '../src/lib/fechaBA.ts';
 
 export const MAX_KB = 80;
 
@@ -46,7 +47,7 @@ if (process.argv[1]?.endsWith('fotos-cobertura.mjs')) {
   const c = server.photoCoverage(server.AGENDA_EVENTS);
   const heavy = heavyFiles(['public/lugares', 'public/fotos/pool']);
   mkdirSync('content/fotos', { recursive: true });
-  writeFileSync('content/fotos/cobertura.md', coverageMarkdown(c, heavy, new Date().toISOString().slice(0, 10)));
+  writeFileSync('content/fotos/cobertura.md', coverageMarkdown(c, heavy, fechaBA()));
   writeFileSync('content/fotos/cobertura.json', `${JSON.stringify({ ...c, heavy }, null, 2)}\n`);
   console.log(`lugares sin foto propia (van con referencia): ${c.places.withoutPhoto.length}/${c.places.total} · con crédito obligatorio: ${c.places.needsCredit.length} · agenda sin foto de sala (van con referencia): ${c.events.withoutPhoto.length}/${c.events.total} · > ${MAX_KB} KB: ${heavy.length}`);
 }

@@ -10,6 +10,7 @@
 //
 //   node scripts/social/reels-prueba.mjs   → escribe content/social/reels-prueba.md con la comparación
 import { existsSync, readFileSync, readdirSync, writeFileSync } from 'node:fs';
+import { fechaBA } from '../../src/lib/fechaBA.ts';
 
 export const PRUEBAS_POR_DIA = 1;
 export const TRIAL_PARAMS = JSON.stringify({ graduation_strategy: 'SS_PERFORMANCE' });
@@ -125,7 +126,7 @@ export function idsDePrueba(dir = 'content/social/publicado') {
 if (process.argv[1]?.endsWith('reels-prueba.mjs')) {
   const f = 'content/social/datos/instagram.json';
   const media = existsSync(f) ? (JSON.parse(readFileSync(f, 'utf8')).media ?? []) : [];
-  const out = informe(comparar(media, idsDePrueba()), new Date().toISOString().slice(0, 10), { seguidores: seguidoresInstagram(f) });
+  const out = informe(comparar(media, idsDePrueba()), fechaBA(), { seguidores: seguidoresInstagram(f) });
   writeFileSync('content/social/reels-prueba.md', out);
   console.log(out);
 }

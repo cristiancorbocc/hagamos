@@ -4,6 +4,7 @@
 
 // Única dependencia: la tabla de fechas especiales (datos puros), para no adivinar Nochebuena, Navidad, el 31 y el 1/1.
 import { DIAS_ESTRICTOS } from './fechas.ts';
+import { hoyBA } from '../lib/fechaBA.ts';
 
 export const SOURCE_URL = 'https://turismo.buenosaires.gob.ar/es/article/que-hacer-esta-semana';
 export const SOURCE_NAME = 'Turismo BA (Ente de Turismo de la Ciudad de Buenos Aires)';
@@ -103,7 +104,7 @@ const daysBetween = (a: string, b: string) => Math.round((fromIso(b).getTime() -
 
 /** Fecha de hoy en Buenos Aires (UTC-3, sin horario de verano). */
 export function todayInBuenosAires(now: Date = new Date()): string {
-  return toIso(new Date(now.getTime() - 3 * 3600000));
+  return hoyBA(now);
 }
 
 export const normalize = (s: string) =>

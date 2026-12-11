@@ -15,6 +15,7 @@ import { MIN_PIEZAS_CON_DATOS, REGISTRO_VOZ, actualizarRegistroVoz, conDatosReal
 import { matchTikTok } from './tablero.mjs';
 import { matchByTime } from './postmortem.mjs';
 import { medirPorPieza, renglones } from './por-pieza.mjs';
+import { fechaBA } from '../../src/lib/fechaBA.ts';
 
 export const SALIDA = 'content/social/datos/LEARNINGS.md';
 export const PESOS = { guardados: 3, compartidos: 4, comentarios: 2, retencion: 10 };
@@ -148,7 +149,7 @@ const DIMS = { formato: 'Formato', gancho: 'Tipo de gancho', barrio: 'Barrio', d
  * LEARNINGS.md (máximo 80 líneas). `sitio`: los renglones de personas al sitio por pieza (por-pieza.mjs, auditoría
  * RED-30); van arriba para que el corte de 80 líneas no los saque.
  */
-export function learningsMd(obs, hoy = new Date().toISOString().slice(0, 10), reg = existsSync(REGISTRO) ? leerRegistro() : { formatos: [] }, sitio = []) {
+export function learningsMd(obs, hoy = fechaBA(), reg = existsSync(REGISTRO) ? leerRegistro() : { formatos: [] }, sitio = []) {
   const L = [
     `# LEARNINGS — redes de Che, hagamos (${hoy})`,
     '',

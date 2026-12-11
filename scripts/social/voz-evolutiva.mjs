@@ -10,6 +10,7 @@
 //   datos reales o más (auditoría LOOP-01, 09/12/2026); antes, solo informa.
 //   node scripts/social/voz-evolutiva.mjs [AAAA-MM-DD]   → cierre y perfil de cada turno del día
 import { existsSync, readFileSync, writeFileSync } from 'node:fs';
+import { fechaBA } from '../../src/lib/fechaBA.ts';
 
 export const REGISTRO_VOZ = 'content/social/voz_registro.json';
 export const REPARTO_CIERRE = { explotacion: 0.6, prueba: 0.4 };
@@ -243,7 +244,7 @@ if (process.argv[1]?.endsWith('voz-evolutiva.mjs')) {
     console.log(p.map((x) => `- ${x}`).join('\n'));
     process.exit(1);
   }
-  const date = process.argv[2] ?? new Date(Date.now() - 3 * 3600e3).toISOString().slice(0, 10);
+  const date = process.argv[2] ?? fechaBA();
   const { ORDEN_TURNOS } = await import('./voz.mjs');
   console.log(`# Voz de cada turno ${date} (cierre 60/40, perfil 70/30, voz Elena 70 % + 30 % rotando; poné "voz": { "cierre", "perfil", "locutor" } en la pieza)\n`);
   let anterior = null;

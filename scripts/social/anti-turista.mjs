@@ -8,6 +8,7 @@
 // en src/places/photos.ts), sin postales y sin foto usada en los últimos 45 días.
 //   node scripts/social/anti-turista.mjs --lugares [AAAA-MM-DD] [--barrio "Villa Crespo"]
 import { existsSync, readFileSync } from 'node:fs';
+import { fechaBA } from '../../src/lib/fechaBA.ts';
 
 /** Postales turísticas: ids del sitio y nombres (sin tildes, en minúscula). */
 export const POSTALES = [
@@ -69,7 +70,7 @@ export function conFotoReal(fotos = 'src/places/photos.ts', lugares = 'src/place
 }
 
 /** Selector: lugares de porteños con foto real libre (sin usar en 45 días), sin postales. */
-export async function lugaresPortenos({ fecha = new Date(Date.now() - 3 * 3600e3).toISOString().slice(0, 10), barrio = null } = {}) {
+export async function lugaresPortenos({ fecha = fechaBA(), barrio = null } = {}) {
   const { todosLosUsos, BLOQUEO_DIAS } = await import('./visual-history.mjs');
   const dias = (a, b) => Math.abs(Date.parse(`${a}T12:00:00Z`) - Date.parse(`${b}T12:00:00Z`)) / 864e5;
   const usadas = new Set(todosLosUsos().filter((u) => dias(u.date, fecha) < BLOQUEO_DIAS).map((u) => u.clave));

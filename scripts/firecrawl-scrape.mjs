@@ -13,6 +13,7 @@
 import { execFileSync } from 'node:child_process';
 import { existsSync, readFileSync } from 'node:fs';
 import { dirname, join, resolve } from 'node:path';
+import { fechaBA } from '../src/lib/fechaBA.ts';
 
 export const ENDPOINT = 'https://api.firecrawl.dev/v2/scrape';
 export const MAX_CHARS = 200_000;
@@ -99,7 +100,7 @@ if (process.argv[1]?.endsWith('firecrawl-scrape.mjs')) {
     if (res.status === 410) throw new Error('Firecrawl apagó esta versión de la API (HTTP 410): actualizá ENDPOINT');
     const out = pickMarkdown(await res.json().catch(() => null));
     if (out.error) throw new Error(out.error);
-    console.error(`firecrawl: ok ${url} (${out.markdown.length} caracteres, ${new Date().toISOString().slice(0, 10)})`);
+    console.error(`firecrawl: ok ${url} (${out.markdown.length} caracteres, ${fechaBA()})`);
     process.stdout.write(`${out.markdown}\n`);
   } catch (e) {
     console.error(`firecrawl: no se pudo leer ${url}: ${e instanceof Error ? e.message : e}`);

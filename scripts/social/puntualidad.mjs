@@ -25,6 +25,7 @@ import path from 'node:path';
 import { goesToFacebook, goesToYoutube } from './publish.mjs';
 import { salio } from './registro.mjs';
 import { goesToThreads } from './threads.mjs';
+import { hoyBA } from '../../src/lib/fechaBA.ts';
 
 export const REDES = ['instagram', 'facebook', 'tiktok', 'youtube', 'threads'];
 const NOMBRE = { instagram: 'Instagram', facebook: 'Facebook', tiktok: 'TikTok*', youtube: 'YouTube', threads: 'Threads' };
@@ -248,7 +249,7 @@ export function medir(desde, hasta, { root = '.', ahora = Date.now() } = {}) {
   return { desde, hasta, filas, perdidos: perdidos(datos, publicados, desde) };
 }
 
-export const hoyBA = (d = new Date()) => new Intl.DateTimeFormat('en-CA', { timeZone: 'America/Argentina/Buenos_Aires' }).format(d);
+export { hoyBA };
 export const sumarDias = (fecha, n) => new Date(Date.parse(`${fecha}T12:00:00Z`) + n * 864e5).toISOString().slice(0, 10);
 
 if (process.argv[1]?.endsWith('puntualidad.mjs')) {

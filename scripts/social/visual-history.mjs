@@ -7,6 +7,7 @@
 //   node scripts/social/visual-history.mjs 2026-12-08-3    → qué repite esa publicación
 //   node scripts/social/visual-history.mjs --libres 2026-12-08   → cuántas fotos de cada banco quedan usables
 import { existsSync, mkdirSync, readdirSync, readFileSync, writeFileSync } from 'node:fs';
+import { fechaBA } from '../../src/lib/fechaBA.ts';
 
 export const HISTORIAL = 'content/social/datos/visual_history.json';
 export const BLOQUEO_DIAS = 45;
@@ -86,7 +87,7 @@ export function todosLosUsos({ file = HISTORIAL, dir = COLA } = {}) {
 }
 
 /** Registra los visuales de una publicación (lo llama publish.mjs después de publicar). Devuelve cuántos sumó. */
-export function registrar(post, stem, { file = HISTORIAL, hoy = new Date().toISOString().slice(0, 10) } = {}) {
+export function registrar(post, stem, { file = HISTORIAL, hoy = fechaBA() } = {}) {
   const h = leerHistorial(file);
   const ya = new Set(h.usos.map((u) => `${u.clave}|${u.stem}`));
   const nuevos = visualesDe(post)
@@ -115,7 +116,7 @@ export function libresHoy(date, usos = todosLosUsos()) {
 if (process.argv[1]?.endsWith('visual-history.mjs')) {
   const arg = process.argv[2];
   if (arg === '--sync') {
-    const hoy = new Date(Date.now() - 3 * 3600e3).toISOString().slice(0, 10);
+    const hoy = fechaBA();
     let n = 0;
     for (const f of readdirSync(COLA).filter((x) => QUEUE.test(x))) {
       const post = JSON.parse(readFileSync(`${COLA}/${f}`, 'utf8'));
@@ -123,7 +124,7 @@ if (process.argv[1]?.endsWith('visual-history.mjs')) {
     }
     console.log(`${HISTORIAL}: ${n} usos nuevos`);
   } else if (arg === '--libres') {
-    const r = libresHoy(process.argv[3] ?? new Date().toISOString().slice(0, 10));
+    const r = libresHoy(process.argv[3] ?? fechaBA());
     console.log(`Pexels usables: ${r.pexels.length} · banco libre usable: ${r.libre.length} · claves bloqueadas: ${r.bloqueadas}`);
   } else {
     const f = `${COLA}/${arg}.json`;

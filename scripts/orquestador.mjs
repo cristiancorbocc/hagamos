@@ -13,13 +13,13 @@ import {
 import { faltantes, reservasFeriados, MIN_RESERVAS_FERIADO } from './social/cobertura.mjs';
 import { DESDE_GRILLA_6, medir, resumir, sumarDias } from './social/puntualidad.mjs';
 import { SLOT_STEM, slotsFor } from './social/validate.mjs';
+import { fechaBA, horaBA } from '../src/lib/fechaBA.ts';
 
 const SITE = 'https://www.chehagamos.com';
 const SIN_RED = process.argv.includes('--sin-red');
 const now = Date.now();
-const ba = new Date(now - 3 * 3600e3).toISOString();
-const hoy = ba.slice(0, 10);
-const hora = ba.slice(11, 16);
+const hoy = fechaBA(now);
+const hora = horaBA(now);
 const avisos = [];
 
 const leerJson = (f) => {

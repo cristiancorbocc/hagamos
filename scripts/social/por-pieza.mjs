@@ -15,6 +15,7 @@ import { existsSync, readFileSync, readdirSync } from 'node:fs';
 import path from 'node:path';
 import { paginaDe } from './link-medido.mjs';
 import { salio } from './registro.mjs';
+import { fechaBA } from '../../src/lib/fechaBA.ts';
 
 /** Redes cuyo post lleva un link al sitio que se puede clicar (en el texto, la descripción o la tarjeta). */
 export const REDES_CON_LINK = ['facebook', 'threads', 'youtube'];
@@ -25,7 +26,7 @@ const REDES = ['instagram', 'facebook', 'threads', 'youtube', 'tiktok'];
 const NOMBRE = { instagram: 'Instagram', facebook: 'Facebook', threads: 'Threads', youtube: 'YouTube', tiktok: 'TikTok', pinterest: 'Pinterest', whatsapp: 'WhatsApp' };
 
 /** Día de Buenos Aires (AAAA-MM-DD) de un instante ISO. */
-export const diaBA = (iso) => new Date(Date.parse(iso) - 3 * 3600e3).toISOString().slice(0, 10);
+export const diaBA = (iso) => fechaBA(Date.parse(iso));
 const sumarDias = (dia, n) => new Date(Date.parse(`${dia}T12:00:00Z`) + n * 864e5).toISOString().slice(0, 10);
 
 /** Página de llegada de GA4 sin query, hash ni barra final; null si no hay dato. */

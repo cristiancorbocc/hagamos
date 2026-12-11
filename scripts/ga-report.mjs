@@ -12,6 +12,7 @@ import { mkdirSync, readFileSync, readdirSync, writeFileSync } from 'node:fs';
 import { agruparFuentes } from './lib/fuentes-trafico.mjs';
 import { LIMPIO } from './lib/ga-limpio.mjs';
 import { metaConGa, metaDelMes, pacing } from './lib/goal.mjs';
+import { fechaBA } from '../src/lib/fechaBA.ts';
 
 const PROPERTY = process.env.GA_PROPERTY_ID?.trim();
 const KEY_JSON = process.env.GA_SA_KEY?.trim();
@@ -294,7 +295,7 @@ const blogTags = Object.values(byTag)
 const topicPages = blogEvents.filter((r) => r.eventName === 'page_view' && r.pagePath.startsWith('/blog/tema/')).map((r) => ({ path: r.pagePath, views: r.eventCount }));
 
 // Meta del mes: sesiones por día y canal desde el día 1, ritmo necesario y proyección.
-const today = new Date(Date.now() - 3 * 3600e3).toISOString().slice(0, 10);
+const today = fechaBA();
 const mesMeta = today.slice(0, 7);
 const goalRows = today.slice(8, 10) === '01'
   ? []

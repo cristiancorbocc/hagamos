@@ -11,6 +11,7 @@
 //   node scripts/social/formatos-editoriales.mjs 2026-12-08 [--turnos 8]   → grilla 70/20/10 + aprendizajes + fotos libres
 import { existsSync, readdirSync, readFileSync, writeFileSync } from 'node:fs';
 import { familiaDeFormato, perfilVisual } from './feed-armonia.mjs';
+import { fechaBA } from '../../src/lib/fechaBA.ts';
 
 /** Desde esta fecha los formatos, la voz editorial y el bloqueo visual de 45 días son obligatorios. */
 export const EDITORIAL_DESDE = '2026-12-08';
@@ -272,7 +273,7 @@ export function resumenAprendizajes(file = 'content/social/datos/LEARNINGS.md', 
 }
 
 if (process.argv[1]?.endsWith('formatos-editoriales.mjs')) {
-  const date = process.argv[2] ?? new Date(Date.now() - 3 * 3600e3).toISOString().slice(0, 10);
+  const date = process.argv[2] ?? fechaBA();
   const i = process.argv.indexOf('--turnos');
   const n = i > 0 ? Number(process.argv[i + 1]) : 8;
   const reg = leerRegistro();

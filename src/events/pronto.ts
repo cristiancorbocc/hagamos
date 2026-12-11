@@ -2,6 +2,7 @@
 // Solo funciones con hora de inicio publicada por la fuente (no horarios de apertura "de 14 a 19 h"): nada inventado.
 import type { AgendaEvent } from './importer';
 import { timeOn } from './times';
+import { ahoraBA } from '../lib/fechaBA';
 
 export interface Pronto {
   event: AgendaEvent;
@@ -13,7 +14,7 @@ export interface Pronto {
 
 /** Minutos desde la medianoche en Buenos Aires (UTC-3, sin horario de verano). */
 export function minutosBA(now: Date): number {
-  return ((now.getUTCHours() + 21) % 24) * 60 + now.getUTCMinutes();
+  return ahoraBA(now).minutos;
 }
 
 const aMin = (hhmm: string) => Number(hhmm.slice(0, 2)) * 60 + Number(hhmm.slice(3, 5));

@@ -14,6 +14,7 @@ import { execFileSync } from 'node:child_process';
 import { existsSync, mkdirSync, readFileSync, rmSync, writeFileSync } from 'node:fs';
 import { safeDownload } from '../lib/media-safety.mjs';
 import { busquedasPlanas, esGenerico, puntajeAtmosfera } from './atmosfera.mjs';
+import { fechaBA } from '../../src/lib/fechaBA.ts';
 
 export const BUSQUEDAS = 'content/social/banco/busquedas.json';
 export const BANCO = 'content/social/banco/libre.json';
@@ -138,6 +139,6 @@ if (process.argv[1]?.endsWith('banco-libre.mjs')) {
     }
   }
   mkdirSync('content/social/banco', { recursive: true });
-  writeFileSync(BANCO, `${JSON.stringify({ ...prev, actualizado: new Date().toISOString().slice(0, 10), fuente: 'Pixabay', medios: bank }, null, 2)}\n`);
+  writeFileSync(BANCO, `${JSON.stringify({ ...prev, actualizado: fechaBA(), fuente: 'Pixabay', medios: bank }, null, 2)}\n`);
   console.log(`Banco: ${bank.length} medios (${added} nuevos)`);
 }

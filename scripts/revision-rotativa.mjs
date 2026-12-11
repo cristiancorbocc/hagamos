@@ -5,6 +5,7 @@
 // un ciclo se revisa todo, sin saltear nada.
 // Uso: node scripts/revision-rotativa.mjs [--por-dia 10]   → content/producto/revision.md
 import { existsSync, mkdirSync, readFileSync, writeFileSync } from 'node:fs';
+import { fechaBA } from '../src/lib/fechaBA.ts';
 
 export const MISSION_FILES = ['content/missions_seed.json', 'src/content/missions_drafts_claude.json', 'src/content/missions_family_claude.json', 'src/content/missions_casa_claude.json'];
 
@@ -32,7 +33,7 @@ export function rotation(items) {
   return [...items].sort((a, b) => a.last.localeCompare(b.last) || order[a.type] - order[b.type] || a.id.localeCompare(b.id));
 }
 
-export function revisionMarkdown(items, { perDay = 10, today = new Date().toISOString().slice(0, 10) } = {}) {
+export function revisionMarkdown(items, { perDay = 10, today = fechaBA() } = {}) {
   const queue = rotation(items);
   const batch = queue.slice(0, perDay);
   const count = (t) => items.filter((i) => i.type === t).length;

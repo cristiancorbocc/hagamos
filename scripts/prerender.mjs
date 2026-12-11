@@ -1,9 +1,11 @@
+// @ts-check
 // Post-build: escribe en dist/ el HTML pre-renderizado de cada página pública, más
 // sitemap.xml, robots.txt, llms.txt y _headers. Uso: `node scripts/prerender.mjs` (lo corre `npm run build`).
 
 import { mkdirSync, readFileSync, readdirSync, rmSync, writeFileSync } from 'node:fs';
 import { dirname, join } from 'node:path';
 import { fileURLToPath, pathToFileURL } from 'node:url';
+import { fechaBA } from '../src/lib/fechaBA.ts';
 
 const root = join(dirname(fileURLToPath(import.meta.url)), '..');
 const dist = join(root, 'dist');
@@ -16,8 +18,10 @@ const template = readFileSync(join(dist, 'index.html'), 'utf8');
 // diseño (sin él, /escapadas se veía sin estilo y saltaba al llegar el CSS: CLS 0,1; medido el 06/12/2026).
 const assets = readdirSync(join(dist, 'assets'));
 const cssFiles = assets.filter((a) => a.endsWith('.css'));
+/** @param {string} chunk */
 const byName = (chunk) => cssFiles.find((a) => a.startsWith(chunk));
 // MiSalida.css viaja en el trozo que Vite elija (hoy "resolve-"): se busca por un selector propio, no por el nombre.
+/** @param {string} selector */
 const bySelector = (selector) => cssFiles.find((a) => readFileSync(join(dist, 'assets', a), 'utf8').includes(selector));
 const SALIDA_CSS = bySelector('.hoy-franja');
 const FICHAS_CSS = bySelector('.cal-block');
@@ -48,9 +52,10 @@ const PAGE_CSS = [
   ['/familia', FICHAS_CSS],
   ['/que-plan-va-con-vos', FICHAS_CSS],
 ];
+/** @param {string} html @param {string} path */
 const withPageCss = (html, path) => {
   // Todas las hojas que le tocan a la ruta (una página puede llevar dos: la galería y las fichas).
-  const css = [...new Set(PAGE_CSS.filter(([prefix, file]) => file && (path === prefix || path.startsWith(prefix.endsWith('/') ? prefix : `${prefix}/`))).map(([, file]) => file))];
+  const css = [...new Set(PAGE_CSS.filter(([prefix, file]) => prefix && file && (path === prefix || path.startsWith(prefix.endsWith('/') ? prefix : `${prefix}/`))).map(([, file]) => file))];
   return css.length > 0 ? html.replace('</head>', `${css.map((f) => `<link rel="stylesheet" crossorigin href="/assets/${f}">`).join('\n')}
 </head>`) : html;
 };
@@ -71,7 +76,7 @@ for (const [alias, target] of Object.entries(server.LANDING_ALIASES)) {
   writeFileSync(join(dist, `${alias.slice(1)}.html`), readFileSync(join(dist, `${target.slice(1)}.html`)));
 }
 
-const today = new Date().toISOString().slice(0, 10);
+const today = fechaBA();
 
 // Vista previa de /agenda/este-finde con los planes gratis del finde (se regenera en cada build).
 // Si algo falla al dibujarla, va la imagen general: el sitio se publica igual.
@@ -80,7 +85,7 @@ try {
   const { ogFindePng } = await import('./og-finde.mjs');
   writeFileSync(join(dist, 'og', 'este-finde.png'), ogFindePng(server.findeOg(server.CURRENT_EVENTS, server.todayInBuenosAires())));
 } catch (error) {
-  console.warn(`og-finde: no se pudo dibujar (${error.message}); va la imagen general`);
+  console.warn(`og-finde: no se pudo dibujar (${error instanceof Error ? error.message : error}); va la imagen general`);
   writeFileSync(join(dist, 'og', 'este-finde.png'), readFileSync(join(dist, 'og.png')));
 }
 // Vistas previas de /hoy/<barrio> (las salidas del día), /salida-armada y /votar. Si una falla, va la general.
@@ -90,7 +95,7 @@ try {
     try {
       writeFileSync(join(dist, path.slice(1)), ogListaPng(data));
     } catch (error) {
-      console.warn(`og ${path}: no se pudo dibujar (${error.message}); va la imagen general`);
+      console.warn(`og ${path}: no se pudo dibujar (${error instanceof Error ? error.message : error}); va la imagen general`);
       writeFileSync(join(dist, path.slice(1)), readFileSync(join(dist, 'og.png')));
     }
   }
@@ -104,7 +109,7 @@ mkdirSync(join(dist, dirname(server.LASTMOD_PATH).slice(1)), { recursive: true }
 writeFileSync(join(dist, server.LASTMOD_PATH.slice(1)), `${JSON.stringify(lastmod)}
 `);
 // /sitemap.xml es un índice y cada tipo va en su archivo (sitemap-agenda.xml, …): cobertura por tipo en Search Console.
-const mapas = server.sitemapArchivos(pages, (ruta) => lastmod.paginas[ruta]?.d ?? today);
+const mapas = server.sitemapArchivos(pages, (/** @type {string} */ ruta) => lastmod.paginas[ruta]?.d ?? today);
 writeFileSync(join(dist, 'sitemap.xml'), mapas.indice);
 for (const [nombre, xml] of Object.entries(mapas.archivos)) writeFileSync(join(dist, nombre), xml);
 console.log(lastmod.sinAnterior ? 'lastmod: sin manifiesto publicado para comparar; todas con la fecha de hoy' : `lastmod: ${lastmod.cambios.length} páginas nuevas o cambiadas y ${lastmod.salieron.length} que salieron del sitemap`);

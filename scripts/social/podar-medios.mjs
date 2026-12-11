@@ -10,6 +10,7 @@
 //     --una-vez-por-dia  sale sin hacer nada si ya podó hoy (hora de Buenos Aires) o si todavía no son las 22:00
 import { existsSync, readFileSync, readdirSync, rmSync, statSync, writeFileSync } from 'node:fs';
 import { extname, join } from 'node:path';
+import { fechaBA as fechaBAFn, horaBA as horaBAFn } from '../../src/lib/fechaBA.ts';
 
 export const DIAS_DE_GRACIA = 3;
 export const PODADO = 'content/social/podado.json';
@@ -25,8 +26,8 @@ const leer = (f, def) => {
   }
 };
 /** Fecha de Buenos Aires de un instante. */
-export const fechaBA = (ms) => new Date(ms - 3 * 3600e3).toISOString().slice(0, 10);
-export const horaBA = (ms) => Number(new Date(ms - 3 * 3600e3).toISOString().slice(11, 13));
+export const fechaBA = (ms) => fechaBAFn(ms);
+export const horaBA = (ms) => Number(horaBAFn(ms).slice(0, 2));
 
 /** Último instante registrado en el archivo de publicado (cualquier red, historias incluidas). */
 export function ultimoRegistro(pub) {

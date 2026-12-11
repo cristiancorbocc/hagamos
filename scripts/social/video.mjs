@@ -25,6 +25,7 @@ import { elegirPistaPropia, pistasGroove, vibraDe } from './musica-propia.mjs';
 import { historial, remotionProblems } from './variedad.mjs';
 import { ZONAS_VERSION, yaPublicada, zona } from './zonas-seguras.mjs';
 import { coordsLugar, mapaDeParadas } from './mapa-real.mjs';
+import { fechaBA } from '../../src/lib/fechaBA.ts';
 
 /** Paradas con coordenadas (las del guion o las del lugar del sitio), para saber si su mapa real ya está bajado. */
 const conCoords = (paradas = []) => paradas.map((p) => ({ coords: p.coords ?? (p.lugar ? coordsLugar(p.lugar) : null) }));
@@ -560,7 +561,7 @@ if (process.argv[1]?.endsWith('video.mjs')) {
     process.exit(0);
   }
   // 'hoy' y 'manana' = fechas de Buenos Aires (UTC−3).
-  const hoyBA = new Date(Date.now() - 3 * 3600e3).toISOString().slice(0, 10);
+  const hoyBA = fechaBA();
   const date = arg === 'hoy' ? hoyBA : arg === 'manana' ? new Date(Date.parse(`${hoyBA}T12:00:00Z`) + 864e5).toISOString().slice(0, 10) : arg;
   if (!/^\d{4}-\d{2}-\d{2}(-[2-9])?$/.test(date ?? '')) throw new Error('Uso: node scripts/social/video.mjs AAAA-MM-DD[-N]|hoy|manana [--check] [--turno]');
   const dir = 'content/social/cola';

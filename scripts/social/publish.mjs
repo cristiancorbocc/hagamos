@@ -38,6 +38,7 @@ import { cuerpoDePrueba, empresaToken, modoTikTok, publicarEmpresa } from './tik
 import { guardarEnMain, salio } from './registro.mjs';
 import { linkMedido, medirLinks, tieneLinkA } from './link-medido.mjs';
 import { aplicar, aplicarInstagram, conDestino, motivoDe } from './motivo-link.mjs';
+import { fechaBA, horaBA } from '../../src/lib/fechaBA.ts';
 
 const SITE = 'https://www.chehagamos.com';
 /** Base de la API de Instagram según el tipo de token (EAA… = Facebook Graph; IGAA… = Instagram Graph). */
@@ -59,8 +60,7 @@ const writeJson = (f, v) => {
 
 /** Fecha y hora de Buenos Aires (UTC−3, sin horario de verano). */
 export function nowBA(d = new Date()) {
-  const ba = new Date(d.getTime() - 3 * 3600e3).toISOString();
-  return { date: ba.slice(0, 10), time: ba.slice(11, 16) };
+  return { date: fechaBA(d), time: horaBA(d) };
 }
 
 /** Minutos antes de la hora pedida en que ya se puede publicar. GitHub larga los turnos programados tarde (el 03/12/2026

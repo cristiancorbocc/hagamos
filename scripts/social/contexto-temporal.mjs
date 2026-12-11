@@ -10,6 +10,7 @@
 // no se sabe si abren el feriado y planes al aire libre con lluvia pronosticada a esa hora.
 //   node scripts/social/contexto-temporal.mjs [AAAA-MM-DD] [HH:MM]   → contexto_temporal en JSON
 import { existsSync, readFileSync } from 'node:fs';
+import { fechaBA, horaBA } from '../../src/lib/fechaBA.ts';
 
 export const FERIADOS_AR = 'content/feriados-ar.json';
 export const TZ = 'America/Argentina/Buenos_Aires';
@@ -39,8 +40,7 @@ export const diaDeSemana = (fecha) => new Date(`${fecha}T12:00:00Z`).getUTCDay()
 
 /** Fecha y hora de Buenos Aires para un instante (sin depender de la zona de la máquina: ART es UTC−3 fijo). */
 export function ahoraBA(ms = Date.now()) {
-  const d = new Date(ms - 3 * 3600e3).toISOString();
-  return { fecha: d.slice(0, 10), hora: d.slice(11, 16) };
+  return { fecha: fechaBA(ms), hora: horaBA(ms) };
 }
 
 /** Un día: feriado (o no laborable), fin de semana y si es hábil. */

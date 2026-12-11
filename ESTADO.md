@@ -35,6 +35,7 @@ Horas de Buenos Aires (UTC−3).
 
 ## Cambios recientes (lo último arriba; el detalle completo está en `DECISIONS.md`, "Registro de cambios del 10 y 11/12")
 
+- **11/12 Ingeniería 7 a 8:** un solo "hoy" de Buenos Aires en `src/lib/fechaBA.ts` (`hoyBA`, `fechaBA`, `horaBA`, `ahoraBA`, `inicioDelDiaBA`, `sumarDiasBA`, con tests de borde 20:59/21:00/23:59/00:00): `prerender.mjs`, `check-seo`, `revision-rotativa`, `fotos-cobertura` y otros usaban el día UTC (de 21 a 24 h se equivocaban); ahora lo usan los robots y el sitio. `@ts-check` en `prerender.mjs` y `media-safety.mjs` (`publish.mjs` da más de 1.200 errores: queda para después).
 - **11/12 — #21 hecha por otra vía:** la prueba P4 de otra sesión (`motivo-link.mjs`) ya lleva cada pieza a su página; la
   versión del equipo de propuestas (`destino.mjs`) se descartó para no tener dos lógicas en el robot de redes.
 - **11/12 — Videos ordenados como un todo** (dueño: "los subtítulos se pisan con el texto y con los mapas"): una sola maqueta

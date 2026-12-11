@@ -11,6 +11,7 @@
 import type { OpeningHoursSpecification } from 'schema-dts';
 import FERIADOS from '../../content/feriados-ar.json';
 import { PLACE_VERIFY_DAYS } from './places';
+import { ahoraBA } from '../lib/fechaBA';
 
 /** ¿Es feriado nacional en Buenos Aires esa fecha (AAAA-MM-DD)? Según content/feriados-ar.json. */
 export const esFeriado = (fecha: string) => (FERIADOS.dias as ReadonlyArray<{ fecha: string }>).some((d) => d.fecha === fecha);
@@ -98,13 +99,8 @@ const CALLE: Franja = { desde: '08:00', hasta: '21:00' };
 
 /** Día de la semana, fecha y hora en Buenos Aires (UTC−3 todo el año). */
 export function ahoraEnBA(now: Date = new Date()): { dia: number; fecha: string; hhmm: string } {
-  const t = new Date(now.getTime() - 3 * 60 * 60 * 1000);
-  const pad = (n: number) => String(n).padStart(2, '0');
-  return {
-    dia: t.getUTCDay(),
-    fecha: `${t.getUTCFullYear()}-${pad(t.getUTCMonth() + 1)}-${pad(t.getUTCDate())}`,
-    hhmm: `${pad(t.getUTCHours())}:${pad(t.getUTCMinutes())}`,
-  };
+  const { dia, fecha, hora } = ahoraBA(now);
+  return { dia, fecha, hhmm: hora };
 }
 
 const dentro = (f: Franja, hhmm: string) => (f.hasta > f.desde ? hhmm >= f.desde && hhmm < f.hasta : hhmm >= f.desde || hhmm < f.hasta);

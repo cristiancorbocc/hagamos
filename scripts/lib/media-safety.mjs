@@ -1,3 +1,4 @@
+// @ts-check
 // Descargas seguras de fotos y videos (skill media-supply-chain-sanitizer).
 // - Solo https y solo dominios de bancos permitidos (anti-SSRF): nada de IPs, puertos raros, usuarios en la URL ni
 //   redirecciones a otro dominio.
@@ -27,7 +28,11 @@ export const MAX_IMAGE_BYTES = 15 * 1024 * 1024;
 export const MAX_VIDEO_BYTES = 200 * 1024 * 1024;
 export const MAX_AUDIO_BYTES = 30 * 1024 * 1024;
 
-/** Error con la razón: la URL no se baja si no pasa. */
+/**
+ * Error con la razón: la URL no se baja si no pasa.
+ * @param {string} raw
+ * @param {readonly string[]} [hosts]
+ */
 export function checkUrl(raw, hosts = ALLOWED_HOSTS) {
   let url;
   try {
@@ -44,7 +49,10 @@ export function checkUrl(raw, hosts = ALLOWED_HOSTS) {
   return null;
 }
 
-/** Tipo real según los primeros bytes; null si no es una foto ni un video conocido. */
+/**
+ * Tipo real según los primeros bytes; null si no es una foto ni un video conocido.
+ * @param {Buffer} buf
+ */
 export function sniffType(buf) {
   const b = Buffer.from(buf.subarray(0, 16));
   if (b.length < 12) return null;
@@ -67,6 +75,7 @@ export const AUDIO_TYPES = ['mp3'];
  * Baja una URL de un banco permitido y devuelve { buf, type }. Sigue hasta 3 redirecciones, revisando cada destino.
  * `kind`: 'image', 'video' o 'audio' (define tipos aceptados y tamaño máximo).
  */
+/** @param {string} raw @param {{ kind?: string, headers?: Record<string, string>, fetchImpl?: typeof fetch, hosts?: readonly string[] }} [opts] */
 export async function safeDownload(raw, { kind = 'image', headers = {}, fetchImpl = fetch, hosts = ALLOWED_HOSTS } = {}) {
   const types = kind === 'video' ? VIDEO_TYPES : kind === 'audio' ? AUDIO_TYPES : IMAGE_TYPES;
   const max = kind === 'video' ? MAX_VIDEO_BYTES : kind === 'audio' ? MAX_AUDIO_BYTES : MAX_IMAGE_BYTES;
@@ -97,6 +106,7 @@ export async function safeDownload(raw, { kind = 'image', headers = {}, fetchImp
  * Foto lista para el sitio: WebP, recorte 640×400 (el tamaño fijo de las tarjetas, sin saltos de diseño),
  * sin metadatos (sharp no los copia si no se pide withMetadata) y por debajo de maxBytes bajando la calidad.
  */
+/** @param {Buffer} buf @param {{ width?: number, height?: number, maxBytes?: number }} [opts] */
 export async function toWebp(buf, { width = 640, height = 400, maxBytes = 80 * 1024 } = {}) {
   const { default: sharp } = await import('sharp');
   for (const quality of [80, 72, 64, 56, 48]) {

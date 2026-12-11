@@ -17,6 +17,7 @@ import { createHash } from 'node:crypto';
 import { existsSync, readdirSync, readFileSync, writeFileSync } from 'node:fs';
 import { contextoTemporal, serieDelTurno } from './contexto-temporal.mjs';
 import { estaPodada } from './podar-medios.mjs';
+import { fechaBA } from '../../src/lib/fechaBA.ts';
 
 /** Desde esta fecha la guardia completa "portada" e "hilo" en cada pieza (la cola ya armada no se toca). */
 export const FEED_DESDE = '2026-12-07'; // dueño 07/12: "movelo a hoy" (era el 08/12)
@@ -425,10 +426,10 @@ export function portadasPendientes(dia, { root = 'public', dir = COLA, publicado
 if (process.argv[1]?.endsWith('feed-armonia.mjs') && process.argv[2] === '--pendientes') {
   // node scripts/social/feed-armonia.mjs --pendientes hoy|AAAA-MM-DD → "si" o "no" (lo usa redes.yml).
   const arg = process.argv[3] ?? 'hoy';
-  const dia = arg === 'hoy' ? new Date(Date.now() - 3 * 3600e3).toISOString().slice(0, 10) : arg;
+  const dia = arg === 'hoy' ? fechaBA() : arg;
   console.log(portadasPendientes(dia).length ? 'si' : 'no');
 } else if (process.argv[1]?.endsWith('feed-armonia.mjs')) {
-  const fecha = process.argv[2] ?? new Date(Date.now() - 3 * 3600e3).toISOString().slice(0, 10);
+  const fecha = process.argv[2] ?? fechaBA();
   const desde = secuenciaFeed().filter((e) => e.date >= fecha);
   console.log(`# Secuencia del feed desde ${fecha} (${desde.length} piezas)\n`);
   for (const e of desde) console.log(`- ${e.date} ${e.publishAt} ${e.stem.padEnd(14)} ${e.familia} ${e.variante.padEnd(16)} ${e.dominante.padEnd(8)} ${e.estado}`);

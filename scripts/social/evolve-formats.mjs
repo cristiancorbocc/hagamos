@@ -18,6 +18,7 @@ import { MIN_PIEZAS_CON_DATOS, evolucionarVoz, guardarRegistroVoz, leerRegistroV
 import { ESTADOS, MIN_FORMATOS_SEMANA, PALANCAS, PLANTILLAS, PRUEBAS_PARA_DECIDIR, REGISTRO, guardarRegistro, leerRegistro } from './formatos-editoriales.mjs';
 import { textoProblems } from './voz-editorial.mjs';
 import { FAMILIAS, familiaDeFormato, quiebres, secuenciaFeed } from './feed-armonia.mjs';
+import { fechaBA } from '../../src/lib/fechaBA.ts';
 
 /**
  * Armonía de feed de la semana (dueño, 06/12/2026): cuántas piezas publicadas repitieron familia, layout o color con
@@ -192,7 +193,7 @@ export function registroProblems(reg) {
 if (process.argv[1]?.endsWith('evolve-formats.mjs')) {
   const dry = process.argv.includes('--dry-run');
   const ih = process.argv.indexOf('--hoy');
-  const hoy = ih > 0 ? process.argv[ih + 1] : new Date(Date.now() - 3 * 3600e3).toISOString().slice(0, 10);
+  const hoy = ih > 0 ? process.argv[ih + 1] : fechaBA();
   const reg = leerRegistro();
   const ia = process.argv.indexOf('--agregar');
   if (ia > 0) {

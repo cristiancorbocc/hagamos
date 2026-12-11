@@ -10,6 +10,7 @@
 // Uso: node scripts/social/mapa-real.mjs --cola   → baja los mapas que falten para la cola de hoy en adelante.
 //      node scripts/social/mapa-real.mjs <lugar>  → baja el mapa de un lugar de src/places/coords.ts.
 import { existsSync, mkdirSync, readFileSync, readdirSync, writeFileSync } from 'node:fs';
+import { fechaBA } from '../../src/lib/fechaBA.ts';
 
 export const DIR = 'content/social/mapas';
 // Servidores públicos de Overpass (el principal suele dar 502 cuando está cargado; se prueba el otro).
@@ -197,7 +198,7 @@ async function cli() {
   const arg = process.argv[2];
   let recuadros = [];
   if (arg === '--cola') {
-    const hoy = new Date(Date.now() - 3 * 3600e3).toISOString().slice(0, 10);
+    const hoy = fechaBA();
     const dir = 'content/social/cola';
     for (const f of readdirSync(dir).filter((x) => /^\d{4}-\d{2}-\d{2}(-\d)?\.json$/.test(x) && x.slice(0, 10) >= hoy)) recuadros.push(...recuadrosDe(JSON.parse(readFileSync(`${dir}/${f}`, 'utf8'))));
   } else if (arg && coordsLugar(arg)) recuadros = [recuadroLugar(arg)];

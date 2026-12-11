@@ -5,6 +5,7 @@
 //   node scripts/social/brief-web.mjs [AAAA-MM-DD]      → content/social/brief-web.md
 import { mkdirSync, writeFileSync } from 'node:fs';
 import { loadSite } from '../lib/ssr.mjs';
+import { fechaBA } from '../../src/lib/fechaBA.ts';
 
 const SITE = 'https://www.chehagamos.com';
 const addDays = (iso, n) => new Date(Date.parse(`${iso}T12:00:00Z`) + n * 86400000).toISOString().slice(0, 10);
@@ -54,7 +55,7 @@ ${post ? `- **${post.title}** → ${SITE}/blog/${post.slug}\n  ${post.descriptio
 
 if (process.argv[1]?.endsWith('brief-web.mjs')) {
   const server = await loadSite();
-  const today = process.argv[2] ?? new Date().toLocaleDateString('sv-SE', { timeZone: 'America/Argentina/Buenos_Aires' });
+  const today = process.argv[2] ?? fechaBA();
   const events = upcoming(server.AGENDA_EVENTS, today);
   mkdirSync('content/social', { recursive: true });
   const finde = server.findeOg(server.AGENDA_EVENTS, today);
