@@ -1,38 +1,38 @@
-# Foto del día · 2026-12-10
+# Foto del día · 2026-12-11
 
 La arma `scripts/growth-snapshot.mjs` para el motor de crecimiento diario. Todo sale de archivos del repo (y el clima de Open-Meteo).
 
 ## Meta de visitas
-- 252 sesiones en 2026-12 (2.5 % de 10000, regla: 10.000 en diciembre); ritmo de 7 días: 33 por día; hacen falta 444 por día. Proyección: 978.
-- Por canal: Organic Search 135 · Direct 104 · Unassigned 7 · Organic Social 6.
-- Entradas principales: / (81) · /agenda/feriado-8-de-diciembre (78) · /blog/piletas-en-buenos-aires-para-pasar-el-dia (13) · /agenda/gratis (7) · /agenda/fin-de-ano (5).
+- 271 sesiones en 2026-12 (2.7 % de 10000, regla: 10.000 en diciembre); ritmo de 7 días: 34 por día; hacen falta 464 por día. Proyección: 985.
+- Por canal: Organic Search 142 · Direct 112 · Organic Social 10 · Unassigned 7.
+- Entradas principales: / (88) · /agenda/feriado-8-de-diciembre (78) · /blog/piletas-en-buenos-aires-para-pasar-el-dia (13) · /agenda/fin-de-ano (9) · /agenda/gratis (7).
 - Búsquedas internas sin resultado: 2.
 
 ## Google (Search Console)
-- /agenda/feriado-8-de-diciembre: 606 impresiones, posición 8.2
+- /agenda/feriado-8-de-diciembre: 1239 impresiones, posición 8.4
 - /blog/piletas-en-buenos-aires-para-pasar-el-dia: 391 impresiones, posición 8.2
-- /blog/que-hacer-el-fin-de-semana-largo-de-diciembre-en-buenos-aires: 127 impresiones, posición 9.1
-- /agenda/tba-1t1ckhb: 124 impresiones, posición 10.6
-- /agenda/diciembre-2026: 58 impresiones, posición 8.9
+- /blog/que-hacer-el-fin-de-semana-largo-de-diciembre-en-buenos-aires: 163 impresiones, posición 9.2
+- /agenda/diciembre-2026: 81 impresiones, posición 9
+- /agenda/pl-1f4v0h0: 81 impresiones, posición 8.8
 
 ## Agenda
-- 114 actividades en los próximos 3 días (18 gratis confirmadas).
+- 110 actividades en los próximos 3 días (17 gratis confirmadas).
 
 ## Clima (5 días)
-- 2026-12-10: máx 28 °C, lluvia 100 %
-- 2026-12-11: máx 25 °C, lluvia 24 %
-- 2026-12-12: máx 28 °C, lluvia 10 %
-- 2026-12-13: máx 27 °C, lluvia 32 %
-- 2026-12-14: máx 28 °C, lluvia 71 %
+- 2026-12-11: máx 24 °C, lluvia 24 %
+- 2026-12-12: máx 28 °C, lluvia 12 %
+- 2026-12-13: máx 27 °C, lluvia 51 %
+- 2026-12-14: máx 26 °C, lluvia 46 %
+- 2026-12-15: máx 27 °C, lluvia 16 %
 
 ## Redes
-- Instagram: 13 seguidores, 20 publicaciones, 46 vistas promedio.
-- TikTok: 20 videos, 110 vistas promedio.
-- YouTube: 20 videos, 37 vistas promedio. Facebook: 20 publicaciones.
+- Instagram: 15 seguidores, 20 publicaciones, 44 vistas promedio.
+- TikTok: 20 videos, 108 vistas promedio.
+- YouTube: 20 videos, 41 vistas promedio. Facebook: 20 publicaciones.
 
 ## Calidad y huecos
-- Fotos: 42 de 281 lugares y 156 de 188 actividades sin foto (muestran la placa de marca).
-- Guardián: 0 problemas en 1003 páginas, 0 fuentes caídas.
+- Fotos: 69 de 317 lugares y 310 de 346 actividades sin foto (muestran la placa de marca).
+- Guardián: 0 problemas en 1033 páginas, 0 fuentes caídas.
 - Planes publicados: 84 de 84 (el resto espera aprobación del dueño).
 
 ## Propuestas anteriores (no repetir)

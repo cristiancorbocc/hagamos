@@ -6,6 +6,7 @@ const post: Post = {
   description:
     'Ideas para las fiestas en Buenos Aires: paseos al aire libre, planes con amigos o en familia y cómo confirmar qué abre en feriados antes de salir.',
   published: '2026-12-01',
+  alternate: 'christmas-and-new-years-in-buenos-aires',
   status: 'published',
   query: 'qué hacer en navidad y año nuevo en buenos aires',
   cover: 'plaza-de-mayo',

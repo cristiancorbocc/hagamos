@@ -52,7 +52,7 @@
     "editorialStatus": "approved",
     "published": true,
     "createdAt": "2026-11-10T00:00:00Z",
-    "updatedAt": "2026-11-11T00:00:00Z"
+    "updatedAt": "2026-12-11T00:00:00Z"
   },
   {
     "id": "carta-008",
@@ -103,7 +103,7 @@
     "editorialStatus": "approved",
     "published": true,
     "createdAt": "2026-11-10T00:00:00Z",
-    "updatedAt": "2026-11-11T00:00:00Z"
+    "updatedAt": "2026-12-11T00:00:00Z"
   },
   {
     "id": "carta-009",
@@ -153,7 +153,7 @@
     "editorialStatus": "approved",
     "published": true,
     "createdAt": "2026-11-10T00:00:00Z",
-    "updatedAt": "2026-11-11T00:00:00Z"
+    "updatedAt": "2026-12-11T00:00:00Z"
   },
   {
     "id": "carta-010",
@@ -203,7 +203,7 @@
     "editorialStatus": "approved",
     "published": true,
     "createdAt": "2026-11-10T00:00:00Z",
-    "updatedAt": "2026-11-11T00:00:00Z"
+    "updatedAt": "2026-12-11T00:00:00Z"
   },
   {
     "id": "carta-011",
@@ -250,7 +250,7 @@
     "editorialStatus": "approved",
     "published": true,
     "createdAt": "2026-11-10T00:00:00Z",
-    "updatedAt": "2026-11-11T00:00:00Z"
+    "updatedAt": "2026-12-11T00:00:00Z"
   },
   {
     "id": "carta-012",
@@ -284,7 +284,7 @@
     ],
     "prepMinutes": 2,
     "materialsOptional": [
-      "Papel y lápiz o una aplicación de dibujo que ya tengan"
+      "Papel y lápiz o un programa de dibujo que ya tengan"
     ],
     "variants": {
       "lowEnergy": "Hagan un solo retrato cada uno.",
@@ -299,7 +299,7 @@
     "editorialStatus": "approved",
     "published": true,
     "createdAt": "2026-11-10T00:00:00Z",
-    "updatedAt": "2026-11-11T00:00:00Z"
+    "updatedAt": "2026-12-11T00:00:00Z"
   },
   {
     "id": "carta-013",
@@ -349,7 +349,7 @@
     "editorialStatus": "approved",
     "published": true,
     "createdAt": "2026-11-10T00:00:00Z",
-    "updatedAt": "2026-11-11T00:00:00Z"
+    "updatedAt": "2026-12-11T00:00:00Z"
   },
   {
     "id": "carta-014",

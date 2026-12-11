@@ -1575,6 +1575,51 @@ export const PLACE_DETAILS: Readonly<Record<string, PlaceDetail>> = {
     tip: 'Combinalo con la Feria de Mataderos, que funciona los domingos, a unas cuadras. Confirmá días de apertura en la fuente.',
     source: 'https://www.canal26.com/historia/2025/12/05/la-joya-de-mataderos-la-pizzeria-de-90-anos-que-es-emblema-del-barrio-y-se-destaca-por-un-curioso-sabor/',
   },
+  'pin-pun': {
+    about: 'Abrió en 1927 sobre la avenida Corrientes, a metros del subte B en Medrano, y la fundaron los mismos inmigrantes italianos que abrieron Güerrín en el centro. Es una pizzería de salón de barrio, conocida por la pizza al molde, la fugazzeta rellena y las empanadas de carne fritas.',
+    tip: 'Queda a pasos de la estación Medrano del subte B: sirve para combinar con un paseo por Almagro. Confirmá días y horarios en la fuente.',
+    source: 'https://turismo.buenosaires.gob.ar/es/gastronomico/pin-pun',
+  },
+  'cafe-de-la-u': {
+    about: 'Funciona desde 1986 en la esquina de Triunvirato y Roosevelt, frente a la estación Villa Urquiza del Ferrocarril Mitre. La U del nombre homenajea al barrio. Se renovó en 2018 y hoy combina café de barrio con cocina casera: bife de chorizo, ñoquis, crepe de espinaca y flan casero.',
+    tip: 'Se llega en tren Mitre hasta la estación Villa Urquiza, que está enfrente. Confirmá días y horarios en la fuente.',
+    source: 'https://turismo.buenosaires.gob.ar/es/otros-establecimientos/caf%C3%A9-de-la-u?page=1',
+  },
+  malasangre: {
+    about: 'Es un vermubar de la avenida Crámer que elabora sus propios vermuts, con cinco etiquetas, y los sirve solos, con soda o en coctelería de autor, junto a una carta de tapas. Time Out lo pone primero en su lista de vermuterías de Buenos Aires y suele sumar jazz en vivo y noches temáticas.',
+    tip: 'Si te gusta el vermut, mirá en sus redes la programación de música y degustaciones antes de ir. Confirmá días y horarios en la fuente.',
+    source: 'https://www.timeout.com/es/buenos-aires/mejores-vermut-buenos-aires-los-galgos-la-fuerza-sifon-vecinda',
+  },
+  'bar-don-juan': {
+    about: 'Abrió en 1920 en la esquina de Camarones y Condarco y estuvo cerca de cerrar durante la pandemia. Una nueva generación lo reabrió como café de barrio con vermut propio, tapas caseras y una tortilla de papas que las guías destacan. Está reconocido como Bar Notable de la Ciudad.',
+    tip: 'Combinalo con El Tokio, a unas cuadras, para una vuelta de bares por Villa Santa Rita. Confirmá días y horarios en la fuente.',
+    source: 'https://www.canal26.com/turismo/2026/12/05/abrio-en-1920-cerro-durante-la-pandemia-y-renacio-en-2021-hoy-es-un-bodegon-de-caba-que-conserva-su-cafetera-centenaria-y-una-antigua-heladera-siam/',
+  },
+  'a-raja-cincha': {
+    about: 'Es una parrilla y bodegón de barrio con porciones abundantes: parrilladas, pastas caseras, pizzas y minutas, con platos como el matambre a la pizza y las costillas con papas. Tiene dos locales, este sobre Cuenca y otro sobre Álvarez Jonte, y aparece en notas de 2023, 2024 y 2025.',
+    tip: 'Queda en el límite de Villa Santa Rita con Villa del Parque. Confirmá días, horarios y qué local te queda más cerca en la fuente.',
+    source: 'https://www.timeout.com/es/buenos-aires/villa-santa-rita-barrio-buenos-aires-el-tokio-bar-don-juan-a-raja-cincha',
+  },
+  'bar-aleman': {
+    about: 'Es un bodegón de Villa Devoto con más de un siglo de historia y raíces alemanas: nació como cervecería y hoy sirve cocina de bodegón con milanesas enormes, sorrentinos y platos como el goulash. Es un clásico del barrio, con porciones abundantes y salón de mozos de oficio.',
+    tip: 'Sobre la avenida San Martín: combinalo con una vuelta por la Plaza Arenales o el Café de García. Confirmá días y horarios en la fuente.',
+    source: 'https://www.canal26.com/general/2025/11/02/el-bodegon-de-villa-devoto-que-mantiene-viva-la-gastronomia-alemana-con-recetas-autenticas-y-porciones-abundantes/',
+  },
+  anasagasti: {
+    about: 'Funciona desde 2016 en una casona de estilo Tudor de tres pisos sobre el pasaje Anasagasti, a metros de Santa Fe, y casi no tiene cartel: hay que tocar el timbre. En planta baja está la barra de coctelería, con clásicos y tragos de autor, y arriba el restaurante.',
+    tip: 'Entrá por el pasaje y buscá el timbre; sirve reservar por sus redes. Confirmá días y horarios en la fuente.',
+    source: 'https://turismo.buenosaires.gob.ar/en/otros-establecimientos/anasagasti',
+  },
+  'sifon-soderia': {
+    about: 'Abrió alrededor de 2019 en una antigua casona de Chacarita con patio y barra circular. Pone al sifón de soda como protagonista: vermut con soda, tinto de verano y cócteles preparados con soda, junto a platitos para compartir. Time Out lo incluye entre las vermuterías de la ciudad.',
+    tip: 'Es parte del polo gastronómico de Jorge Newbery: combinalo con otros bares de la zona. Confirmá días y horarios en la fuente.',
+    source: 'https://www.timeout.com/es/buenos-aires/mejores-vermut-buenos-aires-los-galgos-la-fuerza-sifon-vecinda',
+  },
+  'la-capitana': {
+    about: 'Es un bodegón y vermutería de Almagro ambientado en las décadas del 40 y 50, con homenaje a Eva Perón y al primer peronismo. La carta tiene clásicos porteños con foco en carnes y cocciones en horno de barro, además de vermut, tablita vermutera y cócteles de la casa.',
+    tip: 'Reservá si vas de noche y fin de semana: suele llenarse. Confirmá días y horarios en la fuente.',
+    source: 'https://www.c5n.com/lifestyle/vermut-al-aire-libre-y-platos-historia-el-corazon-almagro-n227165',
+  },
 };
 
 /** Introducción de cada barrio con página propia (/barrios/<slug>): los que tienen dos o más lugares en la guía. */
@@ -1633,6 +1678,8 @@ export const BARRIO_INTROS: Readonly<Record<string, string>> = {
     'Parque Chacabuco tiene uno de los grandes parques de la ciudad y, a pocas cuadras, el bodegón del Club Chacabuco, famoso por su tortilla de papas.',
   'Parque Avellaneda':
     'Parque Avellaneda es un barrio del oeste con parque grande, casonas y bodegones de más de cien años. Yiyo El Zeneize, un almacén de 1921, y Olivera, con su bar oculto en el subsuelo, son dos buenas razones para venir a comer.',
+  'Villa Santa Rita':
+    'Villa Santa Rita es un barrio de casas bajas y bares de esquina: El Tokio, con su toldo histórico, el Bar Don Juan, abierto desde 1920 y con vermut propio, y la parrilla A Raja Cincha.',
   'Nueva Pompeya':
     'Nueva Pompeya es el barrio del tango: el santuario, las esquinas que nombran las letras y bares de barrio como El Buzón.',
 };

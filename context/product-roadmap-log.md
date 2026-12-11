@@ -4,6 +4,40 @@ Lo escribe la skill `daily-product-growth-engine` (comando `/mejora-diaria` y ru
 nuevo va arriba. Estados: **Propuesta** → **Aprobado (fecha)** → **Hecho (fecha, commit)** → resultado a los 7 días.
 Para aprobar alcanza con decir "Aprobado el #N".
 
+## 2026-12-11 (viernes, lluvia 24 %; el domingo 51 %)
+
+Foto del día: 271 sesiones en diciembre (34 por día; 142 de Google, 10 de redes), `/` con 88 entradas, `/agenda/fin-de-ano` con 9 y el feriado del 8 con 78; 2 búsquedas internas sin resultado; 110 actividades en los próximos 3 días.
+
+### #22 · Cuenta regresiva en la portada: "Faltan N días para Nochebuena" con atajo a lo que abre
+- **Frente:** UX y retención
+- **Qué es:** una franja chica en la portada, de hoy al 1/1, con los días que faltan para la próxima fecha especial y el enlace a su página de agenda.
+- **Por qué mueve la aguja:** `/` trae 88 de 271 sesiones y `/agenda/fin-de-ano` solo 9: la fecha que más se busca en diciembre no está a un toque de la entrada principal.
+- **Qué archivos toca:** `src/pages/HomePage.tsx`, `src/events/fechas.ts`, tests.
+- **Impacto esperado:** 88 entradas a la portada; se mide con el evento de clic de la franja hacia `/agenda/<fecha>`.
+- **Esfuerzo:** chico. **Riesgo:** que sume peso a la primera carga (JS ~147/150 kB); va en un componente aparte.
+- **Plan técnico:** 1. Elegir la próxima fecha de `FECHAS`. 2. Franja con enlace. 3. Evento sin datos personales. 4. Celular y modo oscuro.
+- **Estado:** Propuesta
+
+### #23 · Páginas de los findes de enero con planes confirmados por su fuente
+- **Frente:** SEO/GEO
+- **Qué es:** una página por finde de enero (como las de Navidad y Año Nuevo), indexable solo si tiene 8 o más planes confirmados.
+- **Por qué mueve la aguja:** Google trae 142 de 271 sesiones y lo que más rinde son las páginas de fecha (el feriado del 8: 1239 impresiones); en `prioridades.md` quedó pendiente "findes de enero".
+- **Qué archivos toca:** `src/events/fechas.ts`, `src/events/landings.ts`, `scripts/prerender.mjs`, tests.
+- **Impacto esperado:** 1239 impresiones de la página del feriado como techo; se mide en Search Console a los 14 días.
+- **Esfuerzo:** medio. **Riesgo:** páginas flacas; el umbral de 8 planes las deja en noindex hasta que llenen.
+- **Plan técnico:** 1. Fechas de enero. 2. Landing con umbral. 3. Sitemap y enlaces. 4. Check.
+- **Estado:** Propuesta
+
+### #24 · "Nos vemos el 31": invitación por WhatsApp desde la página de fin de año
+- **Frente:** marketing y viralidad
+- **Qué es:** en `/agenda/fin-de-ano`, un botón que arma el mensaje para el grupo con 3 planes del 31 y el link con UTM (mismo mecanismo de "Mandar al grupo" del finde).
+- **Por qué mueve la aguja:** exploración: 112 sesiones son directas, es decir, links que ya se comparten a mano; el 31 se organiza en grupos de WhatsApp.
+- **Qué archivos toca:** `src/components/ResumenLanding.tsx`, `src/events/mensajeFinde.ts`, tests.
+- **Impacto esperado:** exploración; se mide con el evento `share` (`type=finde`) y `utm_campaign`.
+- **Esfuerzo:** chico. **Riesgo:** texto largo o con horarios; máximo 3 ideas, sin horarios ni precios.
+- **Plan técnico:** 1. Generalizar `mensajeFinde` a una fecha. 2. Botón. 3. UTM. 4. Celular.
+- **Estado:** Propuesta
+
 ## 2026-12-10 (jueves, lluvia 100 %; el viernes 24 %)
 
 Foto del día: 252 sesiones en diciembre (33 por día; 135 de Google, 6 de redes), `/` con 81 entradas y el feriado del 8 con 78; 2 búsquedas internas sin resultado; 42 de 281 lugares y 156 de 188 actividades sin foto propia; lluvia 100 % hoy.
@@ -70,7 +104,7 @@ Foto del día: 226 sesiones en diciembre (31 por día; 121 de Google), `/agenda/
 - **Impacto esperado:** 92 sesiones directas; se mide con el evento `share` y UTM de WhatsApp.
 - **Esfuerzo:** chico. **Riesgo:** texto demasiado largo; máximo 3 ideas.
 - **Plan técnico:** 1. Armar el texto con los 3 próximos planes. 2. Botón y UTM. 3. Evento sin datos personales. 4. Celular.
-- **Estado:** Aprobado (09/12/2026). El dueño le dejó la prioridad al orquestador («Prioridad del orquestador»): el orden lo marca `content/orquestador/mejoras.md`.
+- **Estado:** Hecho (11/12/2026): botón "Mandar al grupo" en `/agenda/este-finde` (`src/events/mensajeFinde.ts`, parte `compartir` de `ResumenLanding`), texto con hasta 3 ideas y UTM `utm_campaign=finde`; evento `share` con `type=finde`. Se mide a los 7 días.
 
 ## 2026-12-08 (martes, feriado; el miércoles 9 llueve 92 %)
 

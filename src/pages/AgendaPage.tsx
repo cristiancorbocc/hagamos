@@ -460,6 +460,7 @@ export function AgendaPage({ events = AGENDA_EVENTS, now, fixedCategory, landing
       {conResumen && landing && (
         <Suspense fallback={null}>
           <Resumen landing={landing} events={events} today={today} parte="resumen" />
+          <Resumen landing={landing} events={events} today={today} parte="compartir" />
         </Suspense>
       )}
       {/* Una fecha que ya pasó deriva a lo que sigue, bien arriba (SEO-01: la del 8/12 manda a Navidad y Año Nuevo). */}

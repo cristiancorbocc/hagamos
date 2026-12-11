@@ -295,36 +295,6 @@
    "falta": "Una segunda fuente independiente que confirme que sigue abierto (sitio o redes oficiales, Turismo BA o un medio con fecha). Sin sello: confirmar 2 años o más abierto."
   },
   {
-   "id": "el-aleman-devoto",
-   "nombre": "El Alemán",
-   "rubro": "bodegones",
-   "barrio": "Villa Devoto",
-   "fuentes": [
-    "https://www.cronista.com/clase/gourmet/la-guia-definitiva-de-los-bodegones-en-caba-para-este-fin-de-semana-abundante-rico-y-a-buen-precio"
-   ],
-   "falta": "Una segunda fuente independiente que confirme que sigue abierto (sitio o redes oficiales, Turismo BA o un medio con fecha). Sin sello: confirmar 2 años o más abierto."
-  },
-  {
-   "id": "cafe-de-la-u",
-   "nombre": "Café de la U",
-   "rubro": "cafes",
-   "barrio": "Villa Urquiza",
-   "fuentes": [
-    "https://turismo.buenosaires.gob.ar/en/article/historic-cafes"
-   ],
-   "falta": "Una segunda fuente independiente que confirme que sigue abierto (sitio o redes oficiales, Turismo BA o un medio con fecha). Ver si figura en el catálogo de Bares Notables. Sin sello: confirmar 2 años o más abierto."
-  },
-  {
-   "id": "pin-pun",
-   "nombre": "Pin Pun",
-   "rubro": "pizzerias",
-   "barrio": "Almagro",
-   "fuentes": [
-    "https://turismo.buenosaires.gob.ar/es/gastronomico/pin-pun"
-   ],
-   "falta": "Una segunda fuente independiente que confirme que sigue abierto (sitio o redes oficiales, Turismo BA o un medio con fecha). Sin sello: confirmar 2 años o más abierto."
-  },
-  {
    "id": "el-trebol",
    "nombre": "El Trébol",
    "rubro": "pizzerias",

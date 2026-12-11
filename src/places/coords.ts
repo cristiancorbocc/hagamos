@@ -319,4 +319,13 @@ export const PLACE_COORDS: Readonly<Record<string, readonly [number, number]>> =
   'heladeria-sandro': [-34.62758, -58.52066],
   'gran-pizzeria-jose': [-34.59139, -58.51131],
   'el-cedron': [-34.65359, -58.5048],
+  'pin-pun': [-34.60335, -58.42027],
+  'cafe-de-la-u': [-34.57345, -58.48725],
+  'malasangre': [-34.55939, -58.46603],
+  'bar-don-juan': [-34.61126, -58.47811],
+  'a-raja-cincha': [-34.61848, -58.48112],
+  'bar-aleman': [-34.59569, -58.50077],
+  'anasagasti': [-34.58887, -58.41144],
+  'sifon-soderia': [-34.58665, -58.45024],
+  'la-capitana': [-34.60009, -58.42743],
 };
