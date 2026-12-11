@@ -93,7 +93,8 @@ Horas de Buenos Aires (UTC−3).
 - Agenda: Palacio Libertad y Complejo Teatral dan 403 al robot de GitHub (figuran `bloquea`; las lee el curador; mails el
   09/12; formulario de prensa del Palacio enviado con OK del dueño el 11/12: su servidor dio "Ha fallado el envío"; si el 18/12 no llegó nada a chehagamos@gmail.com, reintentar una vez avisándole antes). UX: falta `visual.json` del robot de las 6:00 (revisar ese workflow).
 - 👤 Pregunta del 11/12: qué del diseño de Famoso por barrio sigue sin cerrar (la pantalla de inicio ya se acortó un tercio).
-- Herramientas (11/12): Analytics conectado (solo lectura) y Sentry conectado (errores reales de producción; ver DECISIONS). Videos: el dueño elige entre 4 lenguajes de edición de prueba (`look.edicion`).
+- Herramientas (11/12): Analytics anda (probado por el dueño). Sentry en producción, verificado (llegó la prueba).
+  Videos: collage y giro 3D rotan con la clásica (P3 del ciclo semanal, cierre 26/12); persianas descartadas por el dueño.
 - 👤 Lo que espera al dueño, con sus pasos: `content/orquestador/pendientes-dueno.md` (la prueba con dos mesas).
 - Vencimientos (dueño, 11/12): `GH_SECRETS_TOKEN` (renovar-tokens-redes) el 06/12/2027 y el token del Worker
   `reloj-redes` el 03/12/2027. Avisarle al dueño el 03/11/2027 para renovar los dos (RED-20).

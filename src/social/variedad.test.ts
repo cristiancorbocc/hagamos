@@ -1,7 +1,7 @@
 import { readFileSync, readdirSync } from 'node:fs';
 import { describe, expect, it } from 'vitest';
 // @ts-expect-error módulo JS de scripts sin tipos
-import { anteriores, elegirLook, estructuraProblems, historial, remotionProblems, sugerirPlantilla, variedadProblems } from '../../scripts/social/variedad.mjs';
+import { EDICIONES, anteriores, elegirLook, estructuraProblems, historial, remotionProblems, sugerirPlantilla, variedadProblems } from '../../scripts/social/variedad.mjs';
 // @ts-expect-error módulo JS de scripts sin tipos
 import { analizar } from '../../scripts/social/tempo.mjs';
 // @ts-expect-error módulo JS de scripts sin tipos
@@ -62,6 +62,19 @@ describe('variedad de los videos de Remotion (dueño: "no quiero que salgan todo
     }
     const paletas = new Set(previos.map((x) => x.g.look?.paleta));
     expect(paletas.size).toBe(4);
+  });
+
+  it('la edición rota entre clásica, collage y giro 3D en partes iguales, nunca dos veces seguida ni persianas', () => {
+    const previos: ReturnType<typeof h>[] = [];
+    for (let i = 0; i < 12; i++) {
+      const look = elegirLook('lista', previos, `d${i}`);
+      expect(EDICIONES).toContain(look.edicion);
+      if (previos[0]) expect(look.edicion).not.toBe(previos[0].g.look?.edicion ?? 'clasica');
+      previos.unshift(h(`s${i}`, '2026-12-06', { plantilla: 'lista', look }));
+    }
+    for (const e of EDICIONES) expect(previos.filter((x) => x.g.look?.edicion === e).length).toBe(4);
+    expect(EDICIONES).not.toContain('persianas');
+    expect(estructuraProblems({ ...lista, look: { ...lista.look, edicion: 'persianas' } }).join('\n')).toMatch(/look.edicion/);
   });
 
   it('la cola entera respeta la variedad y el validador pide look y nada de música fija', () => {

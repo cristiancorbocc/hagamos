@@ -19,6 +19,9 @@ export const PLANTILLAS = ['lista', 'versus', 'foco', 'ruta'];
 export const PALETAS = ['naranja', 'noche', 'papel', 'sol'];
 export const TITULOS = ['bloque', 'contorno', 'sticker'];
 export const TRANSICIONES = ['flash', 'barrido', 'zoom'];
+// Lenguajes de edición (remotion/src/ediciones.tsx). Dueño, 11/12/2026: collage y giro 3D rotan con la clásica para
+// medir cuál engancha más; las persianas no le gustaron y quedan fuera. Sin edicion en el guion = clásica.
+export const EDICIONES = ['clasica', 'collage', 'giro3d'];
 export const DIAS = { lugar: 7, foto: 45, gancho: 14 }; // fotos: 45 días desde el 06/12/2026 (visual-history.mjs)
 export const COMBOS_SIN_REPETIR = 6;
 
@@ -80,7 +83,13 @@ export function elegirLook(plantilla, previos = [], semilla = '') {
         p += (hash(`${semilla}${paleta}${titulo}${transicion}`) % 100) / 1000;
         if (!mejor || p < mejor.p) mejor = { p, look };
       }
-  return mejor.look;
+  return { ...mejor.look, edicion: elegirEdicion(previos, semilla) };
+}
+
+/** Edición para el próximo video: distinta de la anterior y la que menos salió en los últimos 9 (partes iguales). */
+export function elegirEdicion(previos = [], semilla = '') {
+  const ult = previos.slice(0, 9).map((h) => h.g.look?.edicion ?? 'clasica');
+  return EDICIONES.filter((e) => e !== ult[0]).sort((a, b) => ult.filter((u) => u === a).length - ult.filter((u) => u === b).length || (hash(`${semilla}${a}`) % 97) - (hash(`${semilla}${b}`) % 97))[0];
 }
 
 /** Plantilla que menos se usó últimamente y que no es la del video anterior. */
@@ -98,6 +107,7 @@ export function estructuraProblems(g, { pexels = aptas(), post = null } = {}) {
     if (!PALETAS.includes(g.look.paleta)) e.push(`remotion.look.paleta: ${PALETAS.join(', ')}`);
     if (!TITULOS.includes(g.look.titulo)) e.push(`remotion.look.titulo: ${TITULOS.join(', ')}`);
     if (!TRANSICIONES.includes(g.look.transicion)) e.push(`remotion.look.transicion: ${TRANSICIONES.join(', ')}`);
+    if (g.look.edicion !== undefined && !EDICIONES.includes(g.look.edicion)) e.push(`remotion.look.edicion: ${EDICIONES.join(', ')}`);
   } else e.push('falta remotion.look (pedilo con node scripts/social/variedad.mjs <fecha-turno>)');
   const paradas = g.paradas ?? [];
   if (plantilla === 'lista' && (paradas.length < 3 || paradas.length > 5)) e.push('lista: entre 3 y 5 paradas');

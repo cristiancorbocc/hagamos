@@ -114,6 +114,11 @@
   de ayer), import dinámico después de `load` (fuera del JS inicial), solo en www.chehagamos.com, sin datos personales,
   sin replay ni tracing; CSP: solo `connect-src` suma `o4512583501217792.ingest.de.sentry.io`. Proyecto en Sentry:
   React, solo "Error monitoring" (el dueño destildó Session replay, Tracing, Logging y Metrics por indicación).
+- **Cuarta ronda (dueño, 11/12):** de los videos de prueba **las persianas no le gustaron**; collage y giro 3D
+  **rotan con la clásica** para ver cuál engancha más (`EDICIONES` y `elegirEdicion` en `variedad.mjs`: partes iguales,
+  nunca la misma dos veces seguidas; prueba P3 en `context/ciclo-semanal.md`, cierre 26/12). Analytics: el dueño lo
+  probó en otra conversación y anda. Sentry verificado en producción: se carga aparte después de `load` y un mensaje
+  de prueba llegó (respuesta 200); el dueño puede marcarlo como resuelto.
 
 ## Respuestas del dueño del 11/12/2026 (agenda, voz, Palacio Libertad)
 

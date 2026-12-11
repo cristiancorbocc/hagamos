@@ -47,3 +47,8 @@ pruebas de redes de la primera semana quedaron en `content/social/aprendizajes.m
 - P2 · número: N5 (acciones por 100) · hipótesis: el botón "Mandar al grupo" (publicado el 11/12) genera compartidos por WhatsApp · métrica: eventos
   `compartir_whatsapp` en GA4 en 7 días (línea base: sin dato) · umbral: ≥ 10 eventos de personas; menos de 3, se
   revisa el lugar del botón · cierre: 2026-12-18 · resultado: pendiente
+- P3 · hipótesis: los lenguajes de edición collage y giro 3D enganchan más que la clásica (dueño, 11/12; rotan en
+  partes iguales con `elegirEdicion` de `variedad.mjs`, `look.edicion` en cada pieza de la cola) · métrica: retención
+  media y vistas como percentil por red de cada edición, y personas al sitio por pieza (`por-pieza.mjs`) · umbral: la
+  que gane por ≥ 15 % con ≥ 8 videos por edición pasa a salir más seguido; la que pierda por ≥ 15 % sale de la rotación
+  (se le avisa al dueño antes) · cierre: 2026-12-26 · resultado: pendiente
