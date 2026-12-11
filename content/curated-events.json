@@ -5464,7 +5464,7 @@
   },
   {
     "id": "cur-feria-plaza-francia",
-    "title": "Feria de Plaza Francia: fines de semana de diciembre",
+    "title": "Feria de Plaza Francia: fines de semana",
     "description": "Feria de artesanos en las barrancas de Plaza Francia, al lado del Cementerio de la Recoleta. Para pasear y llevarse piezas hechas a mano.",
     "category": "Feria",
     "venue": "Plaza Francia",
@@ -5474,7 +5474,7 @@
     "lng": -58.39122,
     "free": null,
     "start": "2026-12-12",
-    "end": "2026-12-31",
+    "end": "2027-01-31",
     "recurring": true,
     "weekdays": [
       6,
@@ -5484,11 +5484,11 @@
     "sourceUrl": "https://turismo.buenosaires.gob.ar/es/atractivo/feria-plaza-francia",
     "sourceName": "Turismo Buenos Aires",
     "sourceLicense": "Verificado por Che, hagamos en la fuente oficial",
-    "fetchedAt": "2026-12-10"
+    "fetchedAt": "2026-12-11"
   },
   {
     "id": "cur-feria-parque-centenario",
-    "title": "Ferias del Parque Centenario: fines de semana de diciembre",
+    "title": "Ferias del Parque Centenario: fines de semana",
     "description": "Feria artesanal cerca del lago del parque y feria de libros y revistas usados sobre Patricias Argentinas. Buena para una vuelta de fin de semana en Caballito.",
     "category": "Feria",
     "venue": "Parque Centenario",
@@ -5498,7 +5498,7 @@
     "lng": -58.43622,
     "free": null,
     "start": "2026-12-12",
-    "end": "2026-12-31",
+    "end": "2027-01-31",
     "recurring": true,
     "weekdays": [
       6,
@@ -5508,11 +5508,11 @@
     "sourceUrl": "https://turismo.buenosaires.gob.ar/es/atractivo/ferias-en-el-parque-centenario",
     "sourceName": "Turismo Buenos Aires",
     "sourceLicense": "Verificado por Che, hagamos en la fuente oficial",
-    "fetchedAt": "2026-12-10"
+    "fetchedAt": "2026-12-11"
   },
   {
     "id": "cur-feria-plaza-belgrano",
-    "title": "Feria de Plaza Manuel Belgrano: fines de semana de diciembre",
+    "title": "Feria de Plaza Manuel Belgrano: fines de semana",
     "description": "Feria de artesanos en la plaza del barrio, a metros de Cabildo y Juramento. Combina bien con una vuelta por las barrancas y el barrio chino.",
     "category": "Feria",
     "venue": "Plaza Manuel Belgrano",
@@ -5522,7 +5522,7 @@
     "lng": -58.45567,
     "free": null,
     "start": "2026-12-12",
-    "end": "2026-12-31",
+    "end": "2027-01-31",
     "recurring": true,
     "weekdays": [
       6,
@@ -5532,11 +5532,11 @@
     "sourceUrl": "https://turismo.buenosaires.gob.ar/es/atractivo/feria-artesanal-plaza-manuel-belgrano",
     "sourceName": "Turismo Buenos Aires",
     "sourceLicense": "Verificado por Che, hagamos en la fuente oficial",
-    "fetchedAt": "2026-12-10"
+    "fetchedAt": "2026-12-11"
   },
   {
     "id": "cur-feria-plaza-houssay",
-    "title": "Feria de Plaza Houssay: de martes a viernes en diciembre",
+    "title": "Feria de Plaza Houssay: de martes a viernes",
     "description": "Feria de artesanías y manualidades entre las facultades de la UBA, pensada para una vuelta entre semana. Queda sobre Av. Córdoba, cerca de Medicina y Económicas.",
     "category": "Feria",
     "venue": "Plaza Houssay",
@@ -5546,7 +5546,7 @@
     "lng": -58.39719,
     "free": null,
     "start": "2026-12-11",
-    "end": "2026-12-31",
+    "end": "2027-01-31",
     "recurring": true,
     "weekdays": [
       2,
@@ -5558,11 +5558,11 @@
     "sourceUrl": "https://turismo.buenosaires.gob.ar/es/atractivo/feria-plaza-houssay",
     "sourceName": "Turismo Buenos Aires",
     "sourceLicense": "Verificado por Che, hagamos en la fuente oficial",
-    "fetchedAt": "2026-12-10"
+    "fetchedAt": "2026-12-11"
   },
   {
     "id": "cur-feria-libros-parque-rivadavia",
-    "title": "Feria de libros del Parque Rivadavia: todos los días de diciembre",
+    "title": "Feria de libros del Parque Rivadavia: todos los días",
     "description": "Puestos de libros usados y de colección en el parque, con entrada también por la calle Rosario. Sirve para buscar ediciones agotadas y regalos de lectura.",
     "category": "Feria",
     "venue": "Parque Rivadavia",
@@ -5572,7 +5572,7 @@
     "lng": -58.43272,
     "free": null,
     "start": "2026-12-11",
-    "end": "2026-12-31",
+    "end": "2027-01-31",
     "recurring": true,
     "weekdays": [
       0,
@@ -5587,11 +5587,11 @@
     "sourceUrl": "https://turismo.buenosaires.gob.ar/es/atractivo/feria-de-libros-del-parque-rivadavia",
     "sourceName": "Turismo Buenos Aires",
     "sourceLicense": "Verificado por Che, hagamos en la fuente oficial",
-    "fetchedAt": "2026-12-10"
+    "fetchedAt": "2026-12-11"
   },
   {
     "id": "cur-feria-parque-lezama",
-    "title": "Feria del Parque Lezama: sábados, domingos y feriados de diciembre",
+    "title": "Feria del Parque Lezama: sábados, domingos y feriados",
     "description": "Feria en el parque, en el límite con La Boca y Barracas, dentro del Distrito de las Artes. Para una tarde de paseo y compras en un parque histórico.",
     "category": "Feria",
     "venue": "Parque Lezama",
@@ -5601,7 +5601,7 @@
     "lng": -58.3711,
     "free": null,
     "start": "2026-12-12",
-    "end": "2026-12-31",
+    "end": "2027-01-31",
     "recurring": true,
     "weekdays": [
       6,
@@ -5611,11 +5611,11 @@
     "sourceUrl": "https://turismo.buenosaires.gob.ar/es/atractivo/feria-parque-lezama",
     "sourceName": "Turismo Buenos Aires",
     "sourceLicense": "Verificado por Che, hagamos en la fuente oficial",
-    "fetchedAt": "2026-12-10"
+    "fetchedAt": "2026-12-11"
   },
   {
     "id": "cur-feria-plaza-cortazar",
-    "title": "Feria de Plaza Julio Cortázar: de viernes a domingo en diciembre",
+    "title": "Feria de Plaza Julio Cortázar: de viernes a domingo",
     "description": "Feria en la plaza del corazón de Palermo Soho, rodeada de bares y locales. Para combinar con un café o un almuerzo en la zona.",
     "category": "Feria",
     "venue": "Plaza Julio Cortázar",
@@ -5625,7 +5625,7 @@
     "lng": -58.43033,
     "free": null,
     "start": "2026-12-11",
-    "end": "2026-12-31",
+    "end": "2027-01-31",
     "recurring": true,
     "weekdays": [
       5,
@@ -5636,7 +5636,7 @@
     "sourceUrl": "https://turismo.buenosaires.gob.ar/es/atractivo/feria-de-plaza-julio-cort%C3%A1zar",
     "sourceName": "Turismo Buenos Aires",
     "sourceLicense": "Verificado por Che, hagamos en la fuente oficial",
-    "fetchedAt": "2026-12-10"
+    "fetchedAt": "2026-12-11"
   },
   {
     "id": "cur-mercado-de-pulgas",
@@ -5687,5 +5687,136 @@
     "sourceName": "Turismo Buenos Aires",
     "sourceLicense": "Verificado por Che, hagamos en la fuente oficial",
     "fetchedAt": "2026-12-10"
+  },
+  {
+    "id": "cur-circuito-gastronomico-villa-urquiza",
+    "title": "Circuito gastronómico de Donado y Holmberg",
+    "description": "Cafeterías de especialidad, restaurantes de cocina internacional y heladerías de autor sobre calles al aire libre, en el límite entre Villa Urquiza y Belgrano R. Sirve para salir a comer caminando.",
+    "category": "Gastronomía",
+    "venue": "Circuito gastronómico Donado y Holmberg",
+    "address": "Av. Donado y Holmberg",
+    "barrio": "Villa Urquiza",
+    "lat": null,
+    "lng": null,
+    "free": null,
+    "start": "2026-12-11",
+    "end": "2027-01-31",
+    "recurring": true,
+    "weekdays": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5,
+      6
+    ],
+    "schedule": "Lunes a jueves de 9 a 22 h; viernes, sábados y feriados de 9 a 0 h.",
+    "sourceUrl": "https://turismo.buenosaires.gob.ar/es/24-48-72/sinpausa",
+    "sourceName": "Turismo Buenos Aires",
+    "sourceLicense": "Verificado por Che, hagamos en la fuente oficial",
+    "fetchedAt": "2026-12-11"
+  },
+  {
+    "id": "cur-arte-urbano-villa-urquiza",
+    "title": "Arte urbano en Villa Urquiza y Coghlan",
+    "description": "Recorrido a pie por calles donde los vecinos pintaron las fachadas de sus casas. Turismo BA sugiere salir de Crisólogo Larralde y Rómulo Naón y pasar por el Pasaje Valderrama y por Estomba.",
+    "category": "Paseo",
+    "venue": "Circuito de arte urbano",
+    "address": "Pedro Ignacio Rivera y Holmberg",
+    "barrio": "Villa Urquiza",
+    "lat": null,
+    "lng": null,
+    "free": true,
+    "start": "2026-12-11",
+    "end": "2027-01-31",
+    "recurring": true,
+    "weekdays": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5,
+      6
+    ],
+    "schedule": "Todos los días. Gratuito.",
+    "sourceUrl": "https://turismo.buenosaires.gob.ar/es/24-48-72/sinpausa",
+    "sourceName": "Turismo Buenos Aires",
+    "sourceLicense": "Verificado por Che, hagamos en la fuente oficial",
+    "fetchedAt": "2026-12-11"
+  },
+  {
+    "id": "cur-recorrida-villa-devoto",
+    "title": "Recorrida por Villa Devoto",
+    "description": "Caminata por el barrio que Turismo BA propone empezar en la esquina Diego Armando Maradona, en Segurola y Habana. La recomienda para hacer por la mañana.",
+    "category": "Paseo",
+    "venue": "Esquina Diego Armando Maradona",
+    "address": "Segurola y Habana",
+    "barrio": "Villa Devoto",
+    "lat": null,
+    "lng": null,
+    "free": true,
+    "start": "2026-12-11",
+    "end": "2027-01-31",
+    "recurring": true,
+    "weekdays": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5,
+      6
+    ],
+    "schedule": "Todos los días; sugerida por la mañana. Gratuito.",
+    "sourceUrl": "https://turismo.buenosaires.gob.ar/es/24-48-72/bienestar",
+    "sourceName": "Turismo Buenos Aires",
+    "sourceLicense": "Verificado por Che, hagamos en la fuente oficial",
+    "fetchedAt": "2026-12-11"
+  },
+  {
+    "id": "cur-muestra-talleres-la-usina-barracas-2026-12-11",
+    "title": "Un cierre para compartir: muestra anual de talleres del Centro Cultural La Usina",
+    "description": "Cierre del año de los talleres de Danzas Árabes, Huerta y Fotografía, con un encuentro musical al final. Una noche de barrio abierta a los vecinos.",
+    "category": "Otros",
+    "venue": "Centro Cultural La Usina",
+    "address": "Santo Domingo 2752",
+    "barrio": "Barracas",
+    "lat": null,
+    "lng": null,
+    "free": null,
+    "start": "2026-12-11",
+    "end": "2026-12-11",
+    "days": [
+      "2026-12-11"
+    ],
+    "schedule": "Viernes 11 de diciembre, de 18 h hasta medianoche.",
+    "sourceUrl": "https://buenosaires.gob.ar/sites/default/files/2026-11/Muestras%20PCB.pdf",
+    "sourceName": "Gobierno de la Ciudad, Programa Cultural en Barrios",
+    "sourceLicense": "Verificado por Che, hagamos en la fuente oficial",
+    "fetchedAt": "2026-12-11"
+  },
+  {
+    "id": "cur-encuentro-de-danzas-nicolas-olivari-boedo-2026-12-11",
+    "title": "Encuentro de danzas en el Centro Cultural Nicolás Olivari",
+    "description": "Los talleres de danza para adultos muestran las coreografías que armaron durante el año. Una función de barrio en Boedo para cerrar el ciclo.",
+    "category": "Danza",
+    "venue": "Centro Cultural Nicolás Olivari",
+    "address": "Castro 954",
+    "barrio": "Boedo",
+    "lat": null,
+    "lng": null,
+    "free": null,
+    "start": "2026-12-11",
+    "end": "2026-12-11",
+    "days": [
+      "2026-12-11"
+    ],
+    "schedule": "Viernes 11 de diciembre, de 19 a 21 h.",
+    "sourceUrl": "https://buenosaires.gob.ar/sites/default/files/2026-11/Muestras%20PCB.pdf",
+    "sourceName": "Gobierno de la Ciudad, Programa Cultural en Barrios",
+    "sourceLicense": "Verificado por Che, hagamos en la fuente oficial",
+    "fetchedAt": "2026-12-11"
   }
 ]
