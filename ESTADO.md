@@ -35,6 +35,10 @@ Horas de Buenos Aires (UTC−3).
 
 ## Cambios recientes (lo último arriba)
 
+- **11/12 — Canónicas duplicadas (Search Console, aviso del 09/12):** el mismo plan con títulos parecidos de dos fuentes
+  ya no tiene dos fichas (`mismoPlan`, 8 casos en la agenda de hoy; la otra hace 301). Rama `seo/canonicas-duplicadas`,
+  sin publicar: espera el sí del dueño. Después: "Validar corrección" en Search Console.
+
 - **11/12 — Famoso por barrio, feedback del dueño**: 1 vs 1 sin el +2 del más cercano; ronda 2 con el doble de
   preguntas (partida por defecto ≈35 min); ronda 3 en cadena (el que nació primero se queda); "¿Quién soy?" con
   barrio + año y después 4 hitos reales (Wikipedia, `src/juegos/hitos.ts`, 146 famosos), sin mes ni iniciales;

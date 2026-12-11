@@ -401,18 +401,43 @@ export const titleKey = (t: string) =>
 
 const overlaps = (a: AgendaEvent, b: AgendaEvent) => a.start <= b.end && b.start <= a.end;
 
-/** Misma actividad: el mismo id, o el mismo título con fechas que se superponen. */
+/** El lugar sin la sala: lo que va antes de "·" o de un paréntesis ("Teatro Colón · Salón Dorado" → "teatro colon"). */
+const lugarBase = (venue: string | null | undefined) => titleKey((venue ?? '').split(/[·(]/)[0] ?? '');
+
+/** ¿Todas las palabras de `corta` están en `larga`? */
+const palabrasDentro = (corta: string, larga: string) => {
+  const enLarga = new Set(larga.split(' '));
+  return corta.split(' ').every((p) => enLarga.has(p));
+};
+
+/** Mismo lugar aunque una fuente sume la sala o el nombre completo ("Palacio Libertad" y "Palacio Libertad Domingo F. Sarmiento"). */
+const mismoLugar = (a: AgendaEvent, b: AgendaEvent) => {
+  const la = lugarBase(a.venue);
+  const lb = lugarBase(b.venue);
+  if (!la || !lb) return false;
+  return la.length <= lb.length ? palabrasDentro(la, lb) : palabrasDentro(lb, la);
+};
+
+/**
+ * Misma actividad: el mismo id, el mismo título con fechas que se superponen, o (canónicas duplicadas en Search
+ * Console, 11/12/2026) el mismo lugar y un título que contiene todas las palabras del otro, con fechas que se tocan y
+ * que empiezan con una semana de diferencia como mucho: "Árbol" y "Árbol: último show del año" en Konex el mismo
+ * sábado, o "Atardecer en el Colón" y "Atardecer en el Teatro Colón". Una muestra de meses y una feria de un día con
+ * el mismo nombre en la misma sala siguen siendo dos planes (empiezan lejos).
+ */
 export const mismoPlan = (a: AgendaEvent, b: AgendaEvent) => {
   if (a.id === b.id) return true;
   if (!overlaps(a, b)) return false;
   const ta = titleKey(a.title);
   const tb = titleKey(b.title);
   if (ta === tb) return true;
-  // Mismo lugar y mismo día, y un título es el otro con "en <sala>" al final (la curada suma la sala): es el mismo plan.
-  const va = titleKey(a.venue ?? '');
-  if (!va || va !== titleKey(b.venue ?? '')) return false;
+  if (!mismoLugar(a, b)) return false;
   const [corto, largo] = ta.length <= tb.length ? [ta, tb] : [tb, ta];
-  return corto.split(' ').length >= 3 && largo.startsWith(`${corto} en `);
+  // La curada suma "en <sala>" al título: el mismo plan (regla del 09/12, sin límite de fechas).
+  if (corto.split(' ').length >= 3 && largo.startsWith(`${corto} en `)) return true;
+  // Un título muy corto suelto ("Jazz") no alcanza para decir que es el mismo plan.
+  if (corto.replace(/ /g, '').length < 5) return false;
+  return palabrasDentro(corto, largo) && Math.abs(daysBetween(a.start, b.start)) <= 7;
 };
 
 /** Cuánto aporta una ficha: entradas, descripción, dirección y la lectura más reciente. */
