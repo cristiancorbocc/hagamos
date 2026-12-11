@@ -2,8 +2,7 @@
 
 ## SEO: títulos para fichas con apariciones y cero clics, y 301 de eventos terminados (11/12/2026, dueño)
 
-- El dueño pidió preparar el cambio (rama `seo/titulos-sin-clics`, PR #10). **No se publica hasta su sí**: el merge a
-  `main` sube el sitio en unos minutos.
+- El dueño pidió preparar el cambio (rama `seo/titulos-sin-clics`, PR #10) y el mismo 11/12 aprobó publicarlo.
 - Datos: Search Console del 11/11 al 09/12 (`content/analytics/latest.json`, `nearTop`). Cinco fichas aparecían en
   Google sin un solo clic: Lacadé (búsqueda "bodegón de Racing"), Al Fondo Bar, Bodegón del Club 17 de Agosto, Club
   Chacabuco y Café Berlín.
@@ -17,6 +16,15 @@
   sale siempre al mismo sitio. Tiene tests con casos de ataque en `src/seo/redirect.test.ts`.
 - Ya se habían cambiado antes Hormiga Negra (08/12) y Café Plaza Caballito (09/12): no se tocan. Se vuelve a mirar si
   suman clics hacia el 23/12. "Comic con" no tiene página que aparezca en los datos, así que no hay qué mejorar.
+
+## Respuestas del dueño del 11/12/2026 (agenda, voz, Palacio Libertad)
+
+- **Agenda anual de la Ciudad como fuente: sí.** Vale como fuente de fecha y lugar de grandes eventos (CON-05, auditoría
+  §10 #36). La hora se pone cuando la confirma la boletería o la sala; mientras tanto, "Hora de inicio a confirmar en la fuente".
+- **Voces de prueba (Chatterbox): ninguna aprobada todavía.** El dueño: el tono tiene que ser porteño y no puede sonar
+  robótico. Se sigue iterando; una voz nueva no reemplaza a la de Elena hasta que el dueño la apruebe escuchándola.
+- **Formulario de prensa del Palacio Libertad: sí, lo completa Claude** con los datos que pase el dueño (es la
+  suscripción al material de prensa y newsletter semanal, que llega a chehagamos@gmail.com y lee la revisión de las 9:00).
 
 ## Modelo justo para cada tarea (10/12/2026, dueño)
 

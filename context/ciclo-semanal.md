@@ -1,0 +1,44 @@
+# Ciclo semanal de aprendizaje
+
+Un ciclo cerrado por semana: **aprendimos (con datos) → 1 o 2 pruebas con hipótesis y métrica → resultado a la
+semana → se repite, se escala o se deja.** No hay robot nuevo: los datos vienen de lo que ya existe
+(`content/analytics/latest.json`, `context/growth-snapshot.md`, `content/social/tablero.md`,
+`content/social/aprendizajes.md`, `content/learnings-log.md`). El resumen del lunes (`scripts/semanal.mjs`) lee este
+archivo y marca las pruebas vencidas sin resultado.
+
+Reglas: máximo 2 pruebas abiertas por semana; una sola variable; si el dato no está, se escribe "sin dato" (nunca se
+inventa); el lunes se cierra cada prueba vencida con `resultado:` y una decisión (repetir, escalar o dejar). La
+entrada nueva va **arriba**. El robot reconoce las líneas `- P<n> · … · cierre: AAAA-MM-DD · resultado: …`.
+
+Plantilla de cada semana:
+```
+## Semana del lunes AAAA-MM-DD
+**Resultado de las pruebas de la semana anterior:** una línea por prueba (dato real y decisión).
+**Qué aprendimos (con datos):** 2 o 3 viñetas con cifra y fuente.
+**Pruebas abiertas:**
+- P1 · hipótesis: … · métrica: … · umbral: … · cierre: AAAA-MM-DD · resultado: pendiente
+```
+
+## Semana del lunes 07/12/2026
+
+**Resultado de las pruebas de la semana anterior:** sin pruebas formales previas (primera entrada del ciclo). Las
+pruebas de redes de la primera semana quedaron en `content/social/aprendizajes.md`.
+
+**Qué aprendimos (con datos):**
+- Visitas: 448 en los 7 días hasta el 07/12 (Direct 304, Organic Social 102, Organic Search 34, Unassigned 14), contra
+  un ritmo de 34 por día al 11/12 (`content/semanal/2026-12-07.md`, `context/growth-snapshot.md`). La meta de 10.000 en
+  el mes está lejos: 271 sesiones en diciembre al 11/12, proyección 985.
+- Google ya nos muestra, pero en la segunda página de resultados: `/agenda/feriado-8-de-diciembre` 1239 impresiones,
+  posición 8,4; `/blog/piletas-en-buenos-aires-para-pasar-el-dia` 391 impresiones, posición 8,2 (growth-snapshot
+  11/12). Clics: sin dato en el repo.
+- Redes: Instagram 44 vistas promedio y TikTok 108 con cuentas chicas (15 seguidores en Instagram): todavía no
+  alcanza para concluir por formato (`content/social/aprendizajes.md`).
+
+**Pruebas abiertas:**
+- P1 · hipótesis: sumar al artículo de piletas una respuesta directa arriba y preguntas frecuentes con el título
+  de la búsqueda sube su posición en Google · métrica: posición media en Search Console de
+  `/blog/piletas-en-buenos-aires-para-pasar-el-dia` (línea base 8,2 con 391 impresiones) · umbral: posición ≤ 7 con
+  impresiones ≥ 391; si no baja, se deja · cierre: 2026-12-14 · resultado: pendiente
+- P2 · hipótesis: el botón "Mandar al grupo" (publicado el 11/12) genera compartidos por WhatsApp · métrica: eventos
+  `compartir_whatsapp` en GA4 en 7 días (línea base: sin dato) · umbral: ≥ 10 eventos de personas; menos de 3, se
+  revisa el lugar del botón · cierre: 2026-12-18 · resultado: pendiente

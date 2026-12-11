@@ -24,7 +24,7 @@ sube arriba de todo lo que necesita al dueño (las líneas con 👤).
 | 11:30 y 23:30 | **Orquestador / COO** (`orquestador`) | Nube | Parte con semáforo de todos los robots, agentes y redes (`scripts/orquestador.mjs`), despacha cada problema a su responsable y verifica, control de calidad "Apple" del día, una mejora medible por día y lo que necesita al dueño. A las 23:30, cierre: los 8 turnos y la cola de mañana | `content/orquestador/` (parte, bitácora, mejoras, pendientes del dueño) |
 | 15:00 | Curador gastronómico (`curador-gastronomico`) | Rutina nube `trig_01RJgrsxNu6q9VZd7CPSvSKM` (aprobada por el dueño el 09/12) | Tanda de comer y beber con `docs/PLAN_GASTRONOMIA.md` §4: cobertura por barrio, hasta 10 lugares con sello abierto o trayectoria y dos fuentes, re-verifica los 3 más viejos, repone candidatos y revisa las ediciones de los sellos; nada de Google Maps | `src/places/`, `content/gastronomia/bitacora.md` |
 | Día 1 de cada mes | Auditoría de coherencia | Orquestador (corrida de las 11:30) | Compara agentes, skills y comandos contra `docs/PRINCIPIOS.md` (sección Derogado), `DECISIONS.md` y `ESTADO.md`; corrige reglas viejas | Parte del orquestador |
-| Lunes | Resumen semanal | GitHub Actions (`semanal.yml`) | Junta visitas, redes, comer y beber (desde el 09/12) y lo de cada agente | `content/semanal/` + email |
+| Lunes | Resumen semanal | GitHub Actions (`semanal.yml`) | Junta visitas, redes, comer y beber (desde el 09/12) y lo de cada agente | `content/semanal/` + email; lee `context/ciclo-semanal.md` (2 pruebas por semana con hipótesis, métrica y cierre) y marca las vencidas sin resultado |
 
 Cada agente publica solo si `npm run check` da verde. Si no, descarta sus cambios y lo anota.
 

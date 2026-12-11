@@ -43,6 +43,7 @@ Horas de Buenos Aires (UTC−3).
   cadena; "¿Quién soy?" solo con famosos con barrio (80 de 146, 21 sumados con Wikipedia o prensa). Pendiente: que el
   dueño juegue y marque hitos flojos; los 66 sin barrio pueden sumarse si aparece fuente.
 
+- **11/12 — Citas en IAs:** tablero semanal `content/seo/citas-ias.md` (25 búsquedas en `ias-busquedas.json`; lunes, analista SEO/GEO). Línea base: 0 sesiones de IAs, 0 de 5 en búsqueda web; las 4 IAs sin medir (sin cuenta).
 - **11/12 — `agenda-diaria.yml` en rojo el 09 y 10/12 (alarma #7):** publicó todo; solo falló "Resumen de fuentes" porque
   Palacio Libertad y Complejo Teatral dan 403 al robot de GitHub. Ahora figuran `bloquea` en el catálogo y salen como aviso;
   lo no anotado sigue en rojo (`scripts/resumen-fuentes.mjs`, `DECISIONS.md`). Los rojos del 07 y 08/12 eran las pruebas (ING-01).
@@ -93,9 +94,9 @@ Horas de Buenos Aires (UTC−3).
 
 ## Pendiente
 
-- SEO (11/12/2026): rama `seo/titulos-sin-clics` (PR #10) espera el OK del dueño para publicarse. Títulos y descripciones
-  nuevos para 5 fichas con apariciones y cero clics (`quickWins.ts`) y 301 de 3 eventos terminados (`AGENDA_TERMINADAS`
-  en el middleware). Decisión en `DECISIONS.md`. Hacia el 23/12, ver si Hormiga Negra y Café Plaza Caballito suman clics.
+- SEO (11/12/2026): publicado con el OK del dueño (PR #10). Títulos y descripciones nuevos para 5 fichas con apariciones
+  y cero clics (`quickWins.ts`) y 301 de 3 eventos terminados (`AGENDA_TERMINADAS` en el middleware). Decisión en
+  `DECISIONS.md`. Hacia el 23/12, ver si esas 5 fichas, Hormiga Negra y Café Plaza Caballito suman clics.
 - Redes: letra de la marca verificada en el CI y en el robot; el video de las 12:30 conserva 0,2 s de portada vieja.
   "Prueba de video" corre aparte (`redes-prueba-video.yml`, con Remotion; RED-16).
 - Meta (dueño, 09/12): 10.000 en diciembre; desde enero, visitas reales del mes anterior + 20 % (`goal.mjs`). Con ~31
@@ -114,7 +115,7 @@ Horas de Buenos Aires (UTC−3).
 - Pinterest (`docs/PINTEREST_ESTRATEGIA.md`): acceso estándar pedido el 09/12; al aprobarse, `PINTEREST_SANDBOX=false`
   y rotar el secreto de la App. Hasta entonces los pines quedan en el entorno de prueba.
 - Agenda: Palacio Libertad y Complejo Teatral dan 403 al robot de GitHub (figuran `bloquea`; las lee el curador; mails el
-  09/12; 👤 el formulario de prensa del Palacio pide datos personales). UX: falta `visual.json` del robot de las 6:00 (revisar ese workflow).
+  09/12; formulario de prensa del Palacio enviado con OK del dueño el 11/12: su servidor dio "Ha fallado el envío"; si el 18/12 no llegó nada a chehagamos@gmail.com, reintentar una vez avisándole antes). UX: falta `visual.json` del robot de las 6:00 (revisar ese workflow).
 - 👤 Lo que espera al dueño, con sus pasos: `content/orquestador/pendientes-dueno.md` (la prueba con dos mesas).
 - Vencimientos (dueño, 11/12): `GH_SECRETS_TOKEN` (renovar-tokens-redes) el 06/12/2027 y el token del Worker
   `reloj-redes` el 03/12/2027. Avisarle al dueño el 03/11/2027 para renovar los dos (RED-20).
@@ -129,6 +130,7 @@ Horas de Buenos Aires (UTC−3).
 ## Próximos pasos
 
 0. 11/12: primer `LEARNINGS.md` con personas por pieza (GA4 con país) y primera puntualidad semanal en el parte.
+   Ciclo semanal (`context/ciclo-semanal.md`, el resumen del lunes marca vencidas): P1 piletas cierra 14/12, P2 botón grupo 18/12.
 1. 11/12: en GA4, que las visitas de los posts lleguen como `facebook / social / pagina`, `threads / social / perfil` y
    `youtube / social / shorts`, y que bajen `facebook.com / referral` y `youtube.com / referral`.
 2. 17/12: cerrar RED-01 y RED-02 con 7 días de 6 turnos (`node scripts/social/puntualidad.mjs`).

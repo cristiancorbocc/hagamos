@@ -42,3 +42,21 @@ export function eventSummary(e: Ev, today: string): { text: string; faq: Array<{
     ],
   };
 }
+
+/**
+ * Descripción para buscadores (≤160): primero la búsqueda ("qué es, dónde, cuándo"), sin el relleno de la frase larga.
+ * Prueba de la más completa a la más corta y, si ninguna entra, devuelve null para que quien llame use el resumen
+ * cortado de siempre. Todo sale del dato de la fuente (12/12/2026: 381 descripciones cortadas con "…").
+ */
+export function eventMetaDescription(e: Ev, today: string, max = 160): string | null {
+  const title = displayTitle(e.title);
+  const cat = (CATEGORY_INFO[e.category as Category]?.label ?? e.category).toLowerCase();
+  const place = where(e);
+  const head = `${title}: ${cat}${place ? ` en ${place}` : ''}, ${eventWhen(e, today)}.`;
+  const price = e.free === true ? ' Entrada gratis según la fuente.' : '';
+  const tail = ' Datos y fuente oficial en Che, hagamos.';
+  for (const t of [head + price + tail, head + price, head + tail, head]) {
+    if (t.length >= 50 && t.length <= max) return t;
+  }
+  return null;
+}

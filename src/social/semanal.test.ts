@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest';
 // @ts-expect-error módulo JS de scripts sin tipos
-import { eml, gastronomiaMarkdown, mdToHtml, recentLearnings, teamMarkdown, weeklyMarkdown } from '../../scripts/semanal.mjs';
+import { cicloMarkdown, eml, gastronomiaMarkdown, mdToHtml, recentLearnings, teamMarkdown, weeklyMarkdown } from '../../scripts/semanal.mjs';
 
 describe('resumen semanal', () => {
   it('toma solo los aprendizajes de los últimos 7 días (fechas ISO o argentinas)', () => {
@@ -99,5 +99,25 @@ describe('resumen semanal', () => {
     expect(html.match(/<table/g)).toHaveLength(2);
     expect(html).toContain('<strong>150 lugares de comer y beber</strong>');
     expect(gastronomiaMarkdown({ cobertura, bitacora: '', today: '2026-12-14' }).body).toContain('no dejó entradas en su bitácora');
+  });
+});
+
+describe('ciclo semanal de aprendizaje', () => {
+  const md = [
+    '- P1 · hipótesis: a · cierre: 2026-12-14 · resultado: pendiente',
+    '- P2 · hipótesis: b · cierre: 2026-12-18 · resultado: pendiente',
+    '- P3 · hipótesis: c · cierre: 2026-12-07 · resultado: subió a 6,1; se escala',
+  ].join('\n');
+  it('marca vencidas las pruebas sin resultado y deja abiertas las demás', () => {
+    const c = cicloMarkdown(md, '2026-12-14');
+    expect(c.vencidas.map((p: { id: string }) => p.id)).toEqual(['P1']);
+    expect(c.body).toContain('VENCIDA P1');
+    expect(c.body).toContain('Abierta P2');
+    expect(c.body).not.toContain('P3');
+  });
+  it('avisa al dueño y muestra la sección en el resumen', () => {
+    const out = weeklyMarkdown({ today: '2026-12-14', analytics: {}, board: '', learnings: '', ciclo: cicloMarkdown(md, '2026-12-14') });
+    expect(out).toContain('Necesita tu mano');
+    expect(out).toContain('## Ciclo de aprendizaje');
   });
 });
