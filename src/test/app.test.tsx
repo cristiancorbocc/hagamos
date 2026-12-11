@@ -7,6 +7,7 @@ import { eventFromElement } from '../analytics/analytics';
 import type { Mission } from '../domain/types';
 import { salidaFromQuery } from '../events/salida';
 import { salidaConPath } from '../events/salidaUrl';
+import { ESCAPADAS } from '../escapadas/escapadas';
 import { GUEST_STORAGE_KEY } from '../storage/guestStorage';
 import { makeMission, memoryStore } from './fixtures';
 
@@ -276,6 +277,14 @@ describe('estados y degradación', () => {
     setup({ path: '/guardadas' });
     expect(screen.getByText('Todavía no guardaste ningún plan.')).toBeInTheDocument();
     expect(screen.getAllByRole('link', { name: 'Armá tu salida' }).length).toBeGreaterThan(0);
+  });
+
+  it('con algo guardado en Mi finde, la pestaña de planes no dice que no guardaste nada', () => {
+    const local = memoryStore();
+    local.setItem(GUEST_STORAGE_KEY, JSON.stringify({ version: 1, items: {}, bookmarks: { [`escapada:${ESCAPADAS[0]!.slug}`]: { kind: 'escapada', id: ESCAPADAS[0]!.slug, savedAt: '2026-12-11T10:00:00.000Z' } } }));
+    setup({ local, path: '/guardadas' });
+    expect(screen.queryByText('Todavía no guardaste ningún plan.')).not.toBeInTheDocument();
+    expect(screen.getByText('Todavía no tenés planes de Ideas para después.')).toBeInTheDocument();
   });
 });
 

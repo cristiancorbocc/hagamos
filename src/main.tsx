@@ -5,12 +5,16 @@ import { listenForInstallPrompt, registerServiceWorker } from './pwa';
 import { reloadOnce } from './staleChunk';
 import { preloadRoute } from './preloadRoute';
 import { loadCatalogExtra } from './content/catalogExtra';
+import { iniciarMonitoreo } from './monitoreo/errores';
 import './styles/app.css';
 
 // Si un trozo de JS es de una versión anterior que ya no existe, Vite avisa con este evento: se recarga una vez.
 window.addEventListener('vite:preloadError', (event) => {
   if (reloadOnce()) event.preventDefault();
 });
+
+// Errores reales del sitio (Sentry): solo producción, se baja aparte cuando la página ya cargó.
+iniciarMonitoreo();
 
 // Uso sin conexión (solo en producción).
 registerServiceWorker(import.meta.env.PROD);

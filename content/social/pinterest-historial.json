@@ -46,5 +46,17 @@
     "url": "https://www.pinterest.com/pin/222787512813669624/",
     "sandbox": true,
     "at": "2026-12-11T13:29:30.879Z"
+  },
+  {
+    "clave": "/barrios/belgrano#a",
+    "path": "/barrios/belgrano",
+    "tipo": "lista",
+    "origen": null,
+    "temporada": null,
+    "tablero": "barrios",
+    "id": "222787512813672828",
+    "url": "https://www.pinterest.com/pin/222787512813672828/",
+    "sandbox": true,
+    "at": "2026-12-11T15:31:17.742Z"
   }
 ]

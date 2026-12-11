@@ -38,7 +38,8 @@ pruebas de redes de la primera semana quedaron en `content/social/aprendizajes.m
 - P1 · hipótesis: sumar al artículo de piletas una respuesta directa arriba y preguntas frecuentes con el título
   de la búsqueda sube su posición en Google · métrica: posición media en Search Console de
   `/blog/piletas-en-buenos-aires-para-pasar-el-dia` (línea base 8,2 con 391 impresiones) · umbral: posición ≤ 7 con
-  impresiones ≥ 391; si no baja, se deja · cierre: 2026-12-14 · resultado: pendiente
+  impresiones ≥ 391; si no baja, se deja · cierre: 2026-12-14 · aplicada el 11/12/2026 (respuesta directa de 53
+  palabras arriba y 5 preguntas frecuentes con fuente, commit c01214b4; pasa `quality.test.ts`) · resultado: pendiente
 - P2 · hipótesis: el botón "Mandar al grupo" (publicado el 11/12) genera compartidos por WhatsApp · métrica: eventos
   `compartir_whatsapp` en GA4 en 7 días (línea base: sin dato) · umbral: ≥ 10 eventos de personas; menos de 3, se
   revisa el lugar del botón · cierre: 2026-12-18 · resultado: pendiente

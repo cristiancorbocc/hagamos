@@ -1,0 +1,44 @@
+{
+  "instagram": {
+    "id": "18103879142410203",
+    "permalink": "https://www.instagram.com/reel/Dg0DUMyvPvi/",
+    "at": "2026-12-11T15:29:37.386Z"
+  },
+  "tiktok": {
+    "publish_id": "v_inbox_url~v2.7718068789920958485",
+    "mode": "bandeja",
+    "format": "video",
+    "at": "2026-12-11T15:29:40.010Z"
+  },
+  "facebook": {
+    "id": "1817482176202491",
+    "url": "https://www.facebook.com/reel/1817482176202491",
+    "format": "reel",
+    "at": "2026-12-11T15:29:52.767Z"
+  },
+  "youtube": {
+    "id": "D4ZCe7mTP_k",
+    "url": "https://www.youtube.com/shorts/D4ZCe7mTP_k",
+    "privacy": "public",
+    "requested": "public",
+    "locked": false,
+    "at": "2026-12-11T15:29:56.871Z",
+    "titulo": "Los Galgos o Bar de Cao: 2 bares notables #Shorts",
+    "huella": "chehagamos-2026-12-11",
+    "portada": true,
+    "lista": "Radar de Barrio"
+  },
+  "stories": {
+    "ids": [
+      "18108444326345976"
+    ],
+    "at": "2026-12-11T15:30:48.940Z"
+  },
+  "threads": {
+    "id": "18101868590238194",
+    "permalink": "https://www.threads.com/@chehagamos/post/Dg0FAkGEZdr",
+    "mode": "text",
+    "clave": "url:/lugares/los-galgos",
+    "at": "2026-12-11T15:43:46.047Z"
+  }
+}
