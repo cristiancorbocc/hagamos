@@ -89,6 +89,15 @@
   Remotion completo y Motion Reel alcanza. Lo que falta es un catálogo de **lenguajes de edición** que roten como los
   formatos (tipografía cinética, mapa que vuela, collage, pantalla partida, contador, cortes al ritmo, etc.), siempre
   dentro de la plantilla aprobada (voz de Elena, subtítulos, cierre a la web) y medidos contra ella.
+- **Tercera ronda (dueño, 11/12): "Dale. Armame pruebas".** Nuevo eje del look de Remotion, `look.edicion`
+  (`remotion/src/ediciones.tsx`): `clasica` (la de siempre), `collage` (copias de papel sobre fondo desenfocado),
+  `giro3d` (la cámara rodea la foto en perspectiva) y `persianas` (la foto entra en 4 franjas a destiempo). Cuatro
+  videos de prueba con la misma pieza (Almacén de 1769, 10/12) y la misma voz, para comparar solo la edición. Ninguno
+  entra a la rotación hasta que el dueño elija; después se miden contra la clásica.
+- **Sentry conectado (11/12):** `src/monitoreo/errores.ts`, `@sentry/browser` 11.23.0 fijo (una semana publicada, no la
+  de ayer), import dinámico después de `load` (fuera del JS inicial), solo en www.chehagamos.com, sin datos personales,
+  sin replay ni tracing; CSP: solo `connect-src` suma `o4512583501217792.ingest.de.sentry.io`. Proyecto en Sentry:
+  React, solo "Error monitoring" (el dueño destildó Session replay, Tracing, Logging y Metrics por indicación).
 
 ## Respuestas del dueño del 11/12/2026 (agenda, voz, Palacio Libertad)
 
