@@ -5,7 +5,8 @@ import globals from 'globals';
 import tseslint from 'typescript-eslint';
 
 export default tseslint.config(
-  { ignores: ['dist', 'dist-ssr', 'coverage', 'node_modules', 'remotion', '.claude/worktrees']  },
+  // content/social/presentacion/albus: fuente del video de presentación con Albus, se corre a mano (ESTADO.md), como remotion.
+  { ignores: ['dist', 'dist-ssr', 'coverage', 'node_modules', 'remotion', '.claude/worktrees', 'content/social/presentacion/albus']  },
   js.configs.recommended,
   ...tseslint.configs.recommended,
   {

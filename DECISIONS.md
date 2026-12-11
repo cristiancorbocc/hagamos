@@ -1,5 +1,55 @@
 # DECISIONS — MVP local HAGAMOS (2026-11-10)
 
+## Albus, la mascota, y su material en el repo para rehacer el video (11/12/2026, dueño)
+
+- **Personaje:** para el video de presentación ("la pieza más importante porque es la presentación pública") el dueño
+  eligió "Prefiero un personaje" en lugar del logo animado o un avatar con cara de persona. Hubo 3 propuestas dibujadas en
+  SVG a mano, sin IA de imágenes: Dale (el globo del logo), Rufo (gato naranja del Botánico) y Bondi (colectivo fileteado).
+  Eligió el gato y lo llamó **Albus**, como su gato.
+- **Dibujo:** se rehízo con 6 fotos del Albus real que mandó el dueño: atigrado marrón y gris, ojos verde claro, nariz
+  rosa, mentón blanco, orejas grandes, rayas en la frente y punta de la cola oscura. Lleva un collar naranja con una
+  chapita chica que dice "Albus" (sin el pañuelo amarillo de las primeras propuestas).
+- **Video con Albus (ajustes del dueño del 11/12):** Albus no tapa el celular (en 9:16 el celular va a la derecha);
+  "No nombres a la IA ni a Claude" (se sacó esa escena); el pase de los juegos al cierre "un poquito más fluido" (fundido
+  de 0,75 s y Albus salta al lugar del cierre); final hablado "Ahora ya sabés. Para planes en Buenos Aires,
+  chehagamos punto com." con la voz de Elena regrabada en la laptop del dueño. "Me gusta así": aprobado (46,8 s).
+- **Cómo está hecho:** no es la composición `Presentacion` de Remotion. Cada cuadro es un SVG (escena, celular con la
+  captura del sitio, Albus animado, subtítulos) que pasa a PNG con `@resvg/resvg-js` y se une con ffmpeg.
+- **Pedido del dueño (11/12): "pasale a Claude las imagenes de Albus para rehacer el video"** (confirmó: fotos, dibujos
+  y fuente en el repo, con los pasos). Todo está en `content/social/presentacion/albus/` (fotos, hoja de poses, tapas de
+  destacadas, fuente del dibujo y del video, voz). Los pasos para rearmarlo están en `ESTADO.md`. Las 10 capturas del
+  sitio no se guardaron y hay que sacarlas de nuevo.
+- **Detalle abierto:** en la portada, el resultado de "Elegí por mí" todavía dice "Sumar las dos a mi salida"
+  (`src/components/ElegiPorMi.tsx`), aunque el botón de las fichas ya se llama "Guardar".
+
+## Destacadas de Instagram con Albus (11/12/2026, dueño)
+
+- Seis destacadas, cada una con Albus haciendo algo distinto en la tapa: Qué es (con el video de presentación), Hoy,
+  Gratis, Barrios, Historias y Escapadas. Tapas de 1080x1920 en `content/social/presentacion/albus/destacadas/`.
+- Instagram no deja crear destacadas por la API. El intento por navegador quedó frenado por un control "No soy un robot",
+  que el dueño no quiso pasar. El dueño: "Mandame las fotos de Portada de Destacadas tal cual me lo proposiste y creo yo
+  las Destacadas". Las arma él desde la app (paso a paso en `content/orquestador/pendientes-dueno.md`).
+
+## Firecrawl: el 429 era límite de pedidos, no falta de créditos (11/12/2026, dueño)
+
+- Panel del dueño (11/12): plan gratis, quedan 699 de 1.000 créditos y se renuevan el 6/1. No hace falta pagar; sale de
+  los pendientes del dueño.
+- "Smart Upgrade" queda apagado: si se prende, pasa solo al plan Hobby y cobra US$19 por mes.
+- El error del 11/12 fue 429 (demasiados pedidos seguidos). `scripts/firecrawl-scrape.mjs` junta 402 y 429 como "sin
+  créditos o límite de uso". Arreglo pendiente: mensajes distintos para 402 y 429, pedir de a una página con pausa y
+  reintentar el 429.
+
+## Lo que el dueño cerró o descartó el 11/12/2026
+
+- **TikTok:** "Resolví" (las notificaciones de la bandeja). Las piezas igual esperan su "Publicar" en la app.
+- **Search Console:** "Quedo lo de Search Console": pidió "Validar corrección" de las canónicas duplicadas. Google tarda
+  unos días.
+- **Prueba de Famoso por barrio con dos mesas (2×3 y 3×3):** "Descarta este". Sale de los pendientes del dueño.
+- **Contacto con medios:** descartado (ver "Meta de diciembre a 5.000 y plan de tráfico").
+- **voz.mp3 y happy-alley.mp3 en el Drive del proyecto:** los borra el dueño ("En breve lo borro"); el conector no pudo.
+- **Cómo avisarle:** Claude hace de jefe de gabinete del proyecto y le escribe "Solo cuando te necesite"; lo demás va
+  en el resumen de la mañana.
+
 ## Video de presentación con Albus y videos hechos afuera del robot (11/12/2026, dueño)
 - Dueño aprobó el 11/12 el video de presentación con Albus (46,8 s; `public/redes/v/presentacion-9x16.mp4` y `-16x9.mp4`, música "Happy Alley", Kevin MacLeod, CC BY 4.0) y pidió publicarlo el 11/12 a las 19:00 en Instagram y Facebook (reel 9:16), TikTok (bandeja) y Threads, con sus textos tal cual (pieza `content/social/cola/2026-12-11-9.json`). Fijarlo en los perfiles y ponerlo de tráiler de YouTube lo hace él desde cada app.
 - "Habilitar robot solo para casos similares a este": videos hechos afuera del robot se habilitan solo cuando el dueño los aprueba. La pieza lleva `piezaDelDueno` (`validate.mjs`: saltea las reglas editoriales, sigue con link, fuentes, "app", 4 h y Threads) y el sello del video, medido con ffprobe, lleva `hechoAfuera` (`calidad.mjs` lo rechaza si la pieza no tiene `piezaDelDueno`). Su texto sale tal cual en Threads y Facebook.
