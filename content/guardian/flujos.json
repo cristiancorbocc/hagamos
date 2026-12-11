@@ -1,6 +1,6 @@
 {
   "origin": "https://www.chehagamos.com",
-  "fecha": "2026-12-10T10:46:54.141Z",
+  "fecha": "2026-12-11T10:42:17.599Z",
   "results": [
     {
       "id": "volver-con-filtros",
@@ -59,7 +59,7 @@
     },
     {
       "id": "hidratacion",
-      "nombre": "El navegador reusa el HTML pre-armado (sin rehacer la página) en las páginas principales",
+      "nombre": "El navegador reusa el HTML pre-armado (sin rehacer la página) en las páginas principales y en links con filtros",
       "ok": true
     },
     {

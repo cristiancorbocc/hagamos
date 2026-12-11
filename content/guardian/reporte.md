@@ -1,11 +1,18 @@
-# Guardián del sitio — 2026-12-10
+# Guardián del sitio — 2026-12-11
 
-✅ Todo en orden: 1003 páginas revisadas en 229 s.
+✅ Todo en orden: 1033 páginas revisadas en 249 s.
 
-## Fuentes que no respondieron hoy (si se repite, re-verificar) (6)
+## Fuentes que no respondieron hoy (si se repite, re-verificar) (13)
 
-- lugar el-desnivel: https://www.canal26.com/turismo/2026/05/12/tienen-la-mejor-parrilla-de-san-telmo-el-bodegon-con-menu-barato-que-cautiva-con-sus-cortes-y-sus-porciones-generosas/ → error: ECONNRESET
-- lugar el-ferroviario: https://www.canal26.com/turismo/2026/03/03/el-templo-de-la-carne-que-nadie-se-pierde-en-liniers-asado-libre-porciones-gigantes-y-precios-accesibles/ → error: ECONNRESET
+- lugar mercado-progreso: https://turismo.buenosaires.gob.ar/es/atractivo/mercado-del-progreso → error: TimeoutError
+- lugar 36-billares: https://turismo.buenosaires.gob.ar/es/gastronomico/36-billares → error: TimeoutError
+- lugar madero-tango: https://turismo.buenosaires.gob.ar/es/gastronomico/madero-tango → error: TimeoutError
+- lugar el-tropezon: https://turismo.buenosaires.gob.ar/es/gastronomico/el-tropezon → error: TimeoutError
+- lugar mercado-soho: https://turismo.buenosaires.gob.ar/es/otros-establecimientos/mercado-soho → error: TimeoutError
+- lugar mercado-san-nicolas: https://turismo.buenosaires.gob.ar/es/otros-establecimientos/mercado-de-san-nicolas → error: TimeoutError
+- lugar observatorio-amigos-astronomia: https://turismo.buenosaires.gob.ar/es/otros-establecimientos/asociacion-amigos-de-la-astronomia → error: TimeoutError
+- lugar cafe-de-garcia: https://turismo.buenosaires.gob.ar/es/gastronomico/caf%C3%A9-de-garc%C3%ADa → error: TimeoutError
+- lugar puerto-cristal: https://turismo.buenosaires.gob.ar/es/gastronomico/puerto-cristal → error: TimeoutError
 - agenda cur-lamisovski-trio-recoleta-2026-12-11: https://www.centroculturalrecoleta.org/agenda/ciclos/canciones-al-atardecer → error: ERR_SSL_WRONG_VERSION_NUMBER
 - agenda cur-prisionero-de-zenda-recoleta-2026-12-12: https://www.centroculturalrecoleta.org/agenda/ciclos/sabados-de-superaccion → error: ERR_SSL_WRONG_VERSION_NUMBER
 - agenda cur-gabriel-rolon-palabra-plena-movistar-arena: https://www.movistararena.com.ar/show/a2156fbf-be3e-4134-9547-1602faf1b9e9 → error: TypeError
