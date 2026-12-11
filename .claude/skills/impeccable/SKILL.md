@@ -12,7 +12,7 @@ license: Apache 2.0
 > layout, color y CSS de `src/styles/app.css`. Se instaló **sin `scripts/`**: su lanzador baja y ejecuta un binario
 > externo, cosa que el repo no permite. Por eso aplicá siempre el camino **"Launcher unavailable"** de abajo (sin
 > intentar correr `impeccable`): leé `docs/PRINCIPIOS.md`, la skill `hagamos-brand` y `hagamos-ux-ui` como contexto
-> de producto y diseño (no hay PRODUCT.md ni DESIGN.md). La marca, la regla "sitio, nunca app", el límite de CSS de
+> de producto y diseño, más `DESIGN.md` en la raíz (ficha de diseño propia desde el 11/12/2026; no hay PRODUCT.md). La marca, la regla "sitio, nunca app", el límite de CSS de
 > `npm run size`, el modo oscuro y `hagamos-qa` mandan sobre cualquier consejo de esta skill. No crear `.impeccable/`,
 > hooks ni atajos `/pin`.
 

@@ -5,6 +5,10 @@ description: Use when validating Che, hagamos before shipping: tests, visual rev
 
 # Che, hagamos: QA
 
+Navegador para agentes (dueño, 11/12/2026): **Playwright CLI** con su skill `playwright-cli` (gasta ~4 veces menos
+tokens que el viejo MCP, que se sacó). En la PC del dueño está instalado (`playwright-cli`, 0.1.25, usa Chrome); en la
+nube, `npx -y @playwright/cli@0.1.25 <comando>`. Para mirar el sitio a mano, el navegador integrado de la app.
+
 ## Antes de dar algo por terminado
 1. `npm run check` en verde.
 2. `npm run qa:visual` en verde: 16 páginas × celular (375 px) y compu × claro y oscuro. Falla con desbordes, errores

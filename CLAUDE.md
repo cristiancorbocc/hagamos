@@ -178,7 +178,7 @@ Cada parte del trabajo va al modelo más barato que la hace bien, sin preguntar.
 | Curaduría de agenda y Escapadas (fuentes, dos modos, triangulación) | `docs/PROTOCOLO_CURADURIA.md`, `content/fuentes-curaduria.json`, agentes `curador-agenda` y `curador-escapadas` |
 | SEO / GEO (corre solo, diario) | `docs/SEO_GEO.md`; skills `hagamos-seo-geo`, `seo-audit`, `schema`, `ai-seo`; `content/seo/prioridades.md` |
 | Redes | `docs/REDES_PLAYBOOK.md`, `.claude/commands/social-8x4.md`, skill `hagamos-redes-calidad`; perfil y armonía de feed: `docs/IDENTIDAD_PERFILES_REDES.md`; Pinterest (estrategia propia): `docs/PINTEREST_ESTRATEGIA.md`; zonas seguras y prácticas por red: `docs/REDES_BUENAS_PRACTICAS.md` |
-| UX/UI y código | `docs/UX_UI.md` (agente `guardian-ux`), skills `hagamos-ux-ui`, `web-dev`, `hagamos-engineering`, `hagamos-qa`; `impeccable` solo para mejoras visuales |
+| UX/UI y código | `DESIGN.md` (ficha de diseño), `docs/UX_UI.md` (agente `guardian-ux`), skills `hagamos-ux-ui`, `web-dev`, `hagamos-engineering`, `hagamos-qa`; `impeccable` solo para mejoras visuales |
 | Agentes, rutinas y horarios | `docs/AGENTES.md`, `ESTADO.md`; coordina todo el `orquestador` (COO, `/orquestar`, `content/orquestador/`) |
 | Propuestas que llegan por mail (difusión) | `docs/PROPUESTAS_DIFUSION.md` (manual de trabajo) |
 | Juegos (`/juegos`) | skill `hagamos-juegos`, `context/juegos-reglas.md` |
