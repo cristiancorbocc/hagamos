@@ -40,6 +40,8 @@ Horas de Buenos Aires (UTC−3).
   la voz no se dibuja) y chequeo automático de choques con Chrome (`node remotion/scripts/choques.mjs --todos`; corre solo
   antes de cada render y nunca frena la publicación). Subió la versión de zonas: los videos de hoy y mañana que no salieron
   se rearman solos en el paso Adelantar. Falta mirar a ojo el primer video armado en Actions (voz y música reales).
+
+- **11/12 — Redes → sitio (prueba P4, N3):** el cierre de Facebook, YouTube, Threads e Instagram dice qué hay del otro lado ("Los 5 lugares de Palermo, con mapa y cómo llegar:") y el link va a la página exacta (barrio o lista por tipo, no la ficha del primero): `scripts/social/motivo-link.mjs`. Línea base 10 personas por semana; umbral ≥ 25; cierre 18/12.
 - **11/12 — CI de `main` en rojo en `qa:flujos` desde las 11:16:** dos pruebas seguían con los botones de antes de PRO-03 ("+ Sumar a mi salida" y "Seguir con tu salida"). Arreglado en las pruebas, sin tocar el sitio (PR #13, sumado con el sí del dueño).
 - **11/12 — Tablero de 5 números** (`context/tablero.md`, lo escribe `semanal.mjs` los lunes; cada prueba del ciclo se ata a uno): hoy 239 (meta 2.258), Google 141 (903), redes 10 (565), IAs 0 (113), acciones 3,2 por 100 (5). Metas: propuesta en `scripts/lib/tablero.mjs`.
 - **11/12 — Barrios sin planes con fecha:** todo barrio con lugares tiene página `/barrios/<barrio>` (lugares primero, planes de los barrios vecinos con distancia, barrios de al lado); `noindex, follow` si tiene menos de 2 lugares o intro escrita (hoy: 25 barrios flacos, la mayoría con 1). +1 lugar (Reserva Lago Lugano). Vélez Sarsfield y Villa Lugano sin lugares propios: sumarlos con fuente abierta.

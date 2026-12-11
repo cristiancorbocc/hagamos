@@ -62,6 +62,11 @@
 - **Se deja de lado como herramienta de crecimiento:** el carrusel de Instagram (sirve para retener seguidores, más
   adelante). Siguen el modo foto de TikTok (sí entra al "Para ti"), Threads y Pinterest.
 
+
+## Redes → sitio: motivo para entrar y página exacta (11/12/2026, prueba P4 / N3)
+
+Las redes traían 10 personas por semana contra una meta de 565. Hallazgo: los cierres decían "Más: <link>" sin motivo y las piezas de varios lugares llevaban a la ficha del primero (5 paradas en Palermo → /lugares/jardin-japones). Cambio: `scripts/social/motivo-link.mjs` elige la página exacta (barrio con 2+ lugares nombrados, o lista por tipo con 3+) y reemplaza "Más:" por una línea que dice qué hay arriba de esa página, en Facebook, YouTube, Threads (texto, video y tarjeta) y el texto de Instagram. No toca horarios, plantilla de video ni workflow; ante cualquier duda queda el link de siempre. Cierre de la prueba: 18/12 (`context/ciclo-semanal.md`).
+
 ## Pruebas de flujos al día con las guardadas unificadas (11/12/2026, dueño)
 
 - **Qué pasaba:** desde las 11:16 del 11/12 el CI de `main` quedó en rojo en `npm run qa:flujos` (2 de 14). El cambio

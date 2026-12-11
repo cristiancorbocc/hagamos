@@ -52,3 +52,13 @@ pruebas de redes de la primera semana quedaron en `content/social/aprendizajes.m
   media y vistas como percentil por red de cada edición, y personas al sitio por pieza (`por-pieza.mjs`) · umbral: la
   que gane por ≥ 15 % con ≥ 8 videos por edición pasa a salir más seguido; la que pierda por ≥ 15 % sale de la rotación
   (se le avisa al dueño antes) · cierre: 2026-12-26 · resultado: pendiente
+- P4 (pedida como "P3" el 11/12; el número 3 ya estaba tomado) · número: N3 (personas desde redes) · hipótesis: si cada pieza
+  cierra con un motivo concreto para entrar ("Los 5 lugares de Palermo, con mapa y cómo llegar:" en vez de "Más:") y el link
+  lleva a la página exacta de lo que promete (barrio o lista por tipo en vez de la ficha del primer lugar), más gente llega
+  desde las redes · cambio: `scripts/social/motivo-link.mjs` (aplica a Facebook, descripción de YouTube, Threads, su
+  tarjeta y el texto de Instagram "link en la bio"), tests en `src/social/motivo-link.test.ts`, aplicada el 11/12/2026 ·
+  métrica: personas desde redes por semana (N3, `context/tablero.md`) y por pieza (`por-pieza.mjs`, GA4 con Argentina) ·
+  línea base: 10 por semana (28 días: Facebook 4, Threads 1; `por-pieza.mjs` encontró 2 personas atadas a una pieza) ·
+  umbral: ≥ 25 por semana (2,5 veces) y al menos 3 piezas con personas; entre 10 y 25 se repite una semana más y se mira
+  qué destino rinde (barrio, tipo o ficha); sin mejora, se deja el motivo y se prueba otro destino · cierre: 2026-12-18 ·
+  resultado: pendiente

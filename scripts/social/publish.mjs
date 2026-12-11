@@ -37,6 +37,7 @@ import { motivoMeta } from './meta-errores.mjs';
 import { cuerpoDePrueba, empresaToken, modoTikTok, publicarEmpresa } from './tiktok-empresa.mjs';
 import { guardarEnMain, salio } from './registro.mjs';
 import { linkMedido, medirLinks, tieneLinkA } from './link-medido.mjs';
+import { aplicar, aplicarInstagram, conDestino, motivoDe } from './motivo-link.mjs';
 
 const SITE = 'https://www.chehagamos.com';
 /** Base de la API de Instagram según el tipo de token (EAA… = Facebook Graph; IGAA… = Instagram Graph). */
@@ -142,7 +143,8 @@ const ig = (path, opts = {}) => api(`${IG}${path}`, { token: env.IG_TOKEN, ...op
 async function igPublish(post, images, videoUrl, coverUrl = null, { prueba = false } = {}) {
   // Los reels llevan música de licencia libre: la licencia pide el crédito en el texto.
   const music = postCredits(post, post.instagram.format === 'reel');
-  const caption = music ? `${post.instagram.caption}\n\n${music}` : post.instagram.caption;
+  const igCaption = aplicarInstagram(post.instagram.caption, post);
+  const caption = music ? `${igCaption}\n\n${music}` : igCaption;
   let container;
   if (post.instagram.format === 'reel') {
     // Reel: Instagram baja el video desde el sitio (la API con inicio de sesión de Instagram solo acepta URL pública).
@@ -394,8 +396,11 @@ export function fbText(post) {
   const music = postCredits(post, post.instagram?.format === 'reel');
   // Dueño, 09/12/2026 («quedan horribles las utms»): todo link al sitio se lee corto y medido, y el del plan va una sola
   // vez. El texto de la cola ya suele traerlo: hasta hoy salía dos veces, uno sin medir y otro con la UTM a la vista.
-  const plan = post.link && !tieneLinkA(base, post.link) ? `Todo el plan: ${facebookLink(post.link)}` : '';
-  return [medirLinks(base, 'facebook'), plan, music ?? ''].filter(Boolean).join('\n\n');
+  // Prueba P4 (motivo-link.mjs): el link va a la página exacta y el cierre dice qué hay del otro lado, no "Más:" a secas.
+  const destino = conDestino(post);
+  const baseExacta = aplicar(base, post);
+  const plan = destino.link && !tieneLinkA(baseExacta, destino.link) ? `${motivoDe(post) ?? 'Todo el plan:'} ${facebookLink(destino.link)}` : '';
+  return [medirLinks(baseExacta, 'facebook'), plan, music ?? ''].filter(Boolean).join('\n\n');
 }
 
 /** ¿Va a Facebook? Todo lo que va a Instagram, salvo "facebook": { "skip": true }. */

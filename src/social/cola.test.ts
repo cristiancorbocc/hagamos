@@ -332,9 +332,9 @@ describe('YouTube Shorts', () => {
     expect(youtubeLink(link)).toBe('https://www.chehagamos.com/yt/lugares/el-globo');
     // Después va el crédito de la música.
     const t = youtubeText({ link, instagram: { format: 'reel', caption: 'Un café con historia (link en la bio)' } });
-    expect(t?.description.split('\n\n').slice(0, 2)).toEqual(['Un café con historia', 'Todo el plan: https://www.chehagamos.com/yt/lugares/el-globo']);
+    expect(t?.description.split('\n\n').slice(0, 2)).toEqual(['Un café con historia', 'El Globo: cómo llegar y la fuente para confirmar horarios: https://www.chehagamos.com/yt/lugares/el-globo']);
     const mismo = youtubeText({ link, instagram: { format: 'reel', caption: 'x' }, youtube: { description: `Un café con historia. Más: ${link}?utm_source=instagram` } });
-    expect(mismo?.description.split('\n\n')[0]).toBe('Un café con historia. Más: https://www.chehagamos.com/yt/lugares/el-globo');
+    expect(mismo?.description.split('\n\n')[0]).toBe('Un café con historia. El Globo: cómo llegar y la fuente para confirmar horarios: https://www.chehagamos.com/yt/lugares/el-globo');
     expect(mismo?.description).not.toContain('Todo el plan');
     expect(mismo?.description).not.toContain('utm_');
   });
@@ -388,16 +388,16 @@ describe('Facebook', () => {
   it('el link se lee limpio: www.chehagamos.com/fb/<ruta>, sin UTM a la vista', () => {
     expect(facebookLink('https://www.chehagamos.com/lugares/el-globo')).toBe('https://www.chehagamos.com/fb/lugares/el-globo');
     const t = fbText({ link: 'https://www.chehagamos.com/lugares/el-globo', instagram: { format: 'carousel', caption: 'Un café con historia (link en la bio)' } });
-    expect(t).toBe('Un café con historia\n\nTodo el plan: https://www.chehagamos.com/fb/lugares/el-globo');
+    expect(t).toBe('Un café con historia\n\nEl Globo: cómo llegar y la fuente para confirmar horarios: https://www.chehagamos.com/fb/lugares/el-globo');
     expect(t).not.toContain('utm_');
   });
 
   it('si el texto de la cola ya trae el link del plan, va una sola vez (corto); si trae otra página, se suma el del plan', () => {
     const link = 'https://www.chehagamos.com/lugares/los-galgos';
     const mismo = fbText({ link, instagram: { format: 'carousel', caption: 'x' }, facebook: { text: `¿Los Galgos o Bar de Cao? Más: ${link}` } });
-    expect(mismo).toBe('¿Los Galgos o Bar de Cao? Más: https://www.chehagamos.com/fb/lugares/los-galgos');
+    expect(mismo).toBe('¿Los Galgos o Bar de Cao? Los Galgos: cómo llegar y la fuente para confirmar horarios: https://www.chehagamos.com/fb/lugares/los-galgos');
     const otra = fbText({ link, instagram: { format: 'carousel', caption: 'x' }, facebook: { text: 'Bares notables: https://www.chehagamos.com/lugares/tipo/bares-notables.' } });
-    expect(otra).toBe('Bares notables: https://www.chehagamos.com/fb/lugares/tipo/bares-notables.\n\nTodo el plan: https://www.chehagamos.com/fb/lugares/los-galgos');
+    expect(otra).toBe('Bares notables: https://www.chehagamos.com/fb/lugares/tipo/bares-notables.\n\nLos Galgos: cómo llegar y la fuente para confirmar horarios: https://www.chehagamos.com/fb/lugares/los-galgos');
   });
 });
 

@@ -51,7 +51,7 @@ describe('Threads: texto', () => {
   it('post de texto: sin URL en el texto, cierra invitando al link de abajo, y la tarjeta lleva la UTM', () => {
     const t = threadsText(post);
     expect(t).not.toContain('chehagamos.com/');
-    expect(t.endsWith('Guardalo para el domingo. El plan completo, en el link de abajo.')).toBe(true);
+    expect(t.endsWith('Guardalo para el domingo. Feria de Mataderos: cómo llegar y la fuente para confirmar horarios, en el link de abajo.')).toBe(true);
     const prep = prepararThreads(post, { stem: 's', nowMs: baEpoch('2026-12-07', '08:00'), hoy: '2026-12-07', agenda: [], historial: [] });
     expect(prep.sale).toBe(true);
     expect(prep.payload).toEqual({ media_type: 'TEXT', text: t, link_attachment: 'https://www.chehagamos.com/lugares/feria-mataderos?utm_source=threads&utm_medium=social&utm_campaign=perfil&utm_content=s' });
@@ -60,7 +60,7 @@ describe('Threads: texto', () => {
 
   it('post de video (sin tarjeta): el link va en el texto, corto y medido, y sin él no sale', () => {
     const t = threadsText(post, { tarjeta: false });
-    expect(t.endsWith('Guardalo para el domingo. El plan completo: https://www.chehagamos.com/th/lugares/feria-mataderos')).toBe(true);
+    expect(t.endsWith('Guardalo para el domingo. Feria de Mataderos: cómo llegar y la fuente para confirmar horarios: https://www.chehagamos.com/th/lugares/feria-mataderos')).toBe(true);
     expect(t).not.toContain('utm_');
     expect(threadsProblems(t, { tarjeta: false })).toEqual([]);
     expect(threadsProblems('Domingo en Mataderos.', { tarjeta: false })).toContain('falta el link a chehagamos.com');
@@ -74,7 +74,7 @@ describe('Threads: texto', () => {
     const largo = { ...post, slides: post.slides.map((s) => (s.kind === 'item' ? { ...s, lines: ['x'.repeat(10) + ' ' + 'palabra '.repeat(30)] } : s)) };
     const t = threadsText(largo);
     expect(t.length).toBeLessThanOrEqual(MAX_CHARS);
-    expect(t).toContain('El plan completo, en el link de abajo.');
+    expect(t).toContain('Feria de Mataderos: cómo llegar y la fuente para confirmar horarios, en el link de abajo.');
     const v = threadsText(largo, { tarjeta: false });
     expect(v.length).toBeLessThanOrEqual(MAX_CHARS);
     expect(v).toContain('chehagamos.com/th/');

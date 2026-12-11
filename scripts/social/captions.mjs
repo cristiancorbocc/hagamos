@@ -8,6 +8,7 @@ import { QUEUE_FILE } from './validate.mjs';
 import { postCredits, withPlayedMusic } from './musica.mjs';
 import { cortarPorPalabra } from './buenas-practicas.mjs';
 import { linkMedido, medirLinks, tieneLinkA } from './link-medido.mjs';
+import { aplicar, conDestino, motivoDe } from './motivo-link.mjs';
 
 const esc = (s) => String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
 const DAYS = ['domingo', 'lunes', 'martes', 'miércoles', 'jueves', 'viernes', 'sábado'];
@@ -43,8 +44,10 @@ export function youtubeText(post) {
   // En YouTube el link va en la misma descripción: "(link en la bio)" no aplica. Todo link al sitio sale corto y medido,
   // y el del plan va una sola vez: si el texto ya lo trae, no se suma "Todo el plan:".
   const crudo = (post.youtube?.description ?? post.instagram?.caption ?? post.tiktok?.caption ?? '').replace(/\s*\(link en la bio\)/gi, '');
-  const body = medirLinks(crudo, 'youtube');
-  const plan = post.link && !tieneLinkA(body, post.link) ? `Todo el plan: ${youtubeLink(post.link)}` : '';
+  // Prueba P4 (motivo-link.mjs): página exacta y cierre con motivo.
+  const destino = conDestino(post);
+  const body = medirLinks(aplicar(crudo, post), 'youtube');
+  const plan = destino.link && !tieneLinkA(body, destino.link) ? `${motivoDe(post) ?? 'Todo el plan:'} ${youtubeLink(destino.link)}` : '';
   const description = [body, plan, postCredits(post) ?? ''].filter(Boolean).join('\n\n');
   return { title, description };
 }

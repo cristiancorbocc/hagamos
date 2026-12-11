@@ -12,6 +12,8 @@ import { REDES_MEDIDAS, SITE, conUtm, linkMedido, medirLinks, paginaDe, tieneLin
 // @ts-expect-error módulo JS de scripts sin tipos
 import { fbText } from '../../scripts/social/publish.mjs';
 // @ts-expect-error módulo JS de scripts sin tipos
+import { destinoDe } from '../../scripts/social/motivo-link.mjs';
+// @ts-expect-error módulo JS de scripts sin tipos
 import { prepararThreads, threadsText } from '../../scripts/social/threads.mjs';
 // @ts-expect-error módulo JS de scripts sin tipos
 import { youtubeText } from '../../scripts/social/captions.mjs';
@@ -37,11 +39,11 @@ describe('link medido: el robot y el sitio dicen lo mismo', () => {
     expect(piezas.length).toBeGreaterThan(0);
     for (const { f, post } of piezas) {
       for (const red of REDES) {
-        const corto = linkMedido(post.link, red);
+        const corto = linkMedido(destinoDe(post), red);
         expect(corto, `${f} ${red}`).toMatch(new RegExp(`^https://www\\.chehagamos\\.com/${REDES_MEDIDAS[red].prefijo}/[a-z0-9]`));
         expect(corto, `${f} ${red}`).not.toContain('utm_');
         const destino = linkDePost(corto);
-        expect(destino, `${f} ${red}`).toBe(conUtm(post.link, red));
+        expect(destino, `${f} ${red}`).toBe(conUtm(destinoDe(post), red));
         // Y esa ruta existe en el sitio (nunca un link corto a una página vacía).
         expect(matchRoute(new URL(destino!).pathname).name, `${f} ${red}`).not.toBe('not-found');
       }
@@ -102,7 +104,7 @@ describe('los posts de la cola no muestran UTM', () => {
       const links = [...t.matchAll(LINK_SITIO)].map((m) => m[0].replace(/[.,;:!?)]+$/, ''));
       expect(links.length, f).toBeGreaterThan(0);
       for (const l of links) expect(linkDePost(l), `${f}: ${l}`).toMatch(/[?&]utm_source=facebook&utm_medium=social&utm_campaign=pagina$/);
-      expect(links.filter((l) => tieneLinkA(l, post.link)).length, f).toBe(1);
+      expect(links.filter((l) => tieneLinkA(l, destinoDe(post))).length, f).toBe(1);
     }
   });
 
@@ -111,11 +113,11 @@ describe('los posts de la cola no muestran UTM', () => {
       if (post.threads?.skip) continue;
       const prep = prepararThreads(post, { stem: f, nowMs: Date.parse('2026-12-01T12:00:00Z'), hoy: '2026-12-01', agenda: [], historial: [] });
       expect(prep.payload.text, f).not.toMatch(/chehagamos\.com\/\S*utm_/);
-      expect(prep.payload.link_attachment, f).toBe(conUtm(post.link, 'threads', f));
+      expect(prep.payload.link_attachment, f).toBe(conUtm(destinoDe(post), 'threads', f));
       const video = threadsText(post, { tarjeta: false });
       expect(video, f).not.toContain('utm_');
       // Un texto propio de la cola que ya trae su link lo deja como está (acortado y medido).
-      if (!post.threads?.text) expect(video, f).toContain(linkMedido(post.link, 'threads'));
+      if (!post.threads?.text) expect(video, f).toContain(linkMedido(destinoDe(post), 'threads'));
     }
   });
 
@@ -128,7 +130,7 @@ describe('los posts de la cola no muestran UTM', () => {
       expect(yt.description, f).not.toContain('utm_');
       const links = [...yt.description.matchAll(LINK_SITIO)].map((m) => m[0].replace(/[.,;:!?)]+$/, ''));
       for (const l of links) expect(linkDePost(l), `${f}: ${l}`).toMatch(/[?&]utm_source=youtube&utm_medium=social&utm_campaign=shorts$/);
-      expect(links.filter((l) => tieneLinkA(l, post.link)).length, f).toBe(1);
+      expect(links.filter((l) => tieneLinkA(l, destinoDe(post))).length, f).toBe(1);
     }
     expect(shorts).toBeGreaterThan(0);
   });

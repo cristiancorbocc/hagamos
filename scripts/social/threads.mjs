@@ -14,6 +14,7 @@ import { findSecrets } from '../security/gate.mjs';
 import { agendaConPagina, todayInBuenosAires } from '../../src/events/importer.ts';
 import { cabeceraHilo, retomaTexto } from './feed-armonia.mjs';
 import { conUtm, linkMedido, medirLinks } from './link-medido.mjs';
+import { aplicar, conDestino, motivoDe } from './motivo-link.mjs';
 import { motivoMeta } from './meta-errores.mjs';
 
 export const TH = 'https://graph.threads.net/v1.0';
@@ -84,11 +85,13 @@ const conTarjeta = () => thMode() !== 'video';
  * link al sitio que traiga el texto también se acorta y se mide.
  */
 export function threadsText(post, { tarjeta = conTarjeta() } = {}) {
+  const original = post;
+  post = conDestino(post); // prueba P4: la página exacta de lo que promete la pieza
   const link = tarjeta ? null : linkMedido(post.link, 'threads');
   // Bitácora del día (feed-armonia.mjs, dueño 06/12/2026): "Finde en CABA · 3/5" y, si retoma, la frase con el barrio
   // real de la pieza de más temprano. Sale del hilo que la guardia calcula desde la cola: nunca inventa una conexión.
   const cabecera = cabeceraBitacora(post.hilo);
-  const propio = post.threads?.text && medirLinks(sanitize(post.threads.text), 'threads');
+  const propio = post.threads?.text && medirLinks(aplicar(sanitize(post.threads.text), original), 'threads');
   if (propio) {
     const conLink = !link || propio.includes('chehagamos.com') ? propio : `${propio}\n\n${link}`;
     const conCabecera = cabecera && !conLink.includes(cabecera.split('\n')[0]) ? `${cabecera}\n\n${conLink}` : conLink;
@@ -98,7 +101,8 @@ export function threadsText(post, { tarjeta = conTarjeta() } = {}) {
   const closing = (post.slides ?? []).find((s) => s.kind === 'closing');
   const gancho = limpio(post.threads?.gancho ?? cover?.title ?? post.pillar ?? '');
   const invitacion = limpio(post.threads?.cierre ?? closing?.title ?? '¿A cuál vas?');
-  const cierre = link ? `${conPunto(invitacion)} El plan completo: ${link}` : `${conPunto(invitacion)} El plan completo, en el link de abajo.`;
+  const motivo = motivoDe(original)?.replace(/:$/, '');
+  const cierre = link ? `${conPunto(invitacion)} ${motivo ?? 'El plan completo'}: ${link}` : `${conPunto(invitacion)} ${motivo ? `${motivo}, en el link de abajo` : 'El plan completo, en el link de abajo'}.`;
   const planes = lineasDePlanes(post);
   // Hasta 3 líneas; si no entra, se acortan y después se sacan (nunca se corta una palabra). La retoma de la bitácora
   // pesa más que el largo de las líneas: con el mismo número de planes, primero se acortan las líneas y recién después
@@ -304,7 +308,7 @@ export function prepararThreads(post, { stem, nowMs = Date.now(), hoy, agenda = 
   const vig = vigencia(post, agenda, nowMs, hoy);
   const clave = claveThreads(post, text);
   const rep = repetido(clave, historial, nowMs);
-  const payload = video ? { media_type: 'VIDEO', video_url: videoUrl, text } : { media_type: 'TEXT', text, link_attachment: threadsLink(post.link, stem) };
+  const payload = video ? { media_type: 'VIDEO', video_url: videoUrl, text } : { media_type: 'TEXT', text, link_attachment: threadsLink(conDestino(post).link, stem) };
   const motivos = [...problemas.map((p) => `texto: ${p}`), ...vig.chequeos.filter((c) => !c.ok).map((c) => `4 h: ${c.motivo}`), ...(rep ? [`repetido: ya salió ${rep.stem} (${rep.at.slice(0, 10)})`] : [])];
   return { stem, sale: motivos.length === 0, motivos, payload, chars: text.length, clave, vigencia: vig };
 }
