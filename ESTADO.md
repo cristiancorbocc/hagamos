@@ -35,6 +35,8 @@ Horas de Buenos Aires (UTC−3).
 
 ## Cambios recientes (lo último arriba; el detalle completo está en `DECISIONS.md`, "Registro de cambios del 10 y 11/12")
 
+- **11/12 — GA4 desde el 08/12 y fiestas:** Google trae la mayoría (/agenda/feriado-8-de-diciembre); redes casi nada
+  (Facebook ~3 % de interacción) y aún se cuelan `prueba-claude`/`?equipo=1`. +9 planes oficiales para 24, 25, 31 y 1/1 (Año Nuevo 8→10, piso de índice 8). Falta: más planes para el 1/1, revisar Facebook y tráfico interno.
 - **11/12 — QA del celular de PRO-03 en producción (claro y oscuro):** /guardadas decía "Todavía no guardaste ningún
   plan" debajo de algo guardado y el botón flotante "Guardadas" tapaba sus acciones; arreglado con test (la pestaña de
   planes aclara que lo guardado está en Mi finde y el botón no flota en /guardadas). /arma-tu-salida e /ideas, sin hallazgos.
@@ -88,8 +90,7 @@ Horas de Buenos Aires (UTC−3).
 - Agenda: Palacio Libertad y Complejo Teatral dan 403 al robot de GitHub (figuran `bloquea`; las lee el curador; mails el
   09/12; formulario de prensa del Palacio enviado con OK del dueño el 11/12: su servidor dio "Ha fallado el envío"; si el 18/12 no llegó nada a chehagamos@gmail.com, reintentar una vez avisándole antes). UX: falta `visual.json` del robot de las 6:00 (revisar ese workflow).
 - 👤 Pregunta del 11/12: qué del diseño de Famoso por barrio sigue sin cerrar (la pantalla de inicio ya se acortó un tercio).
-- 👤 Herramientas (11/12): Analytics → `/mcp` y Reconnect (o conversación nueva). Sentry conectado (errores reales de
-  producción; ver DECISIONS). Videos: el dueño elige entre 4 lenguajes de edición de prueba (`look.edicion`).
+- Herramientas (11/12): Analytics conectado (solo lectura) y Sentry conectado (errores reales de producción; ver DECISIONS). Videos: el dueño elige entre 4 lenguajes de edición de prueba (`look.edicion`).
 - 👤 Lo que espera al dueño, con sus pasos: `content/orquestador/pendientes-dueno.md` (la prueba con dos mesas).
 - Vencimientos (dueño, 11/12): `GH_SECRETS_TOKEN` (renovar-tokens-redes) el 06/12/2027 y el token del Worker
   `reloj-redes` el 03/12/2027. Avisarle al dueño el 03/11/2027 para renovar los dos (RED-20).
