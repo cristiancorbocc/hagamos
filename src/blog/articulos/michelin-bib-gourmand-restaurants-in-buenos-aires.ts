@@ -20,7 +20,6 @@ const post: Post = {
       name: 'Michelin press release: MICHELIN Guide Buenos Aires & Mendoza 2026 (July 13, 2026)',
       url: 'https://www.michelin.com/en/publications/products-and-services/the-number-of-restaurants-with-stars-has-already-reached-14-in-the-michelin-guide-buenos-aires-mendoza-2026',
     },
-    { name: 'MICHELIN Guide Argentina (official site)', url: 'https://guide.michelin.com/en/ar' },
   ],
   blocks: [
     {
