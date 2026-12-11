@@ -25,8 +25,36 @@ export const label = (e: AgendaEvent) => {
 export const specific = (c: Category) => !/^otr/i.test(CATEGORY_INFO[c]?.label ?? String(c));
 
 /** Solo para las páginas de hoy y del fin de semana; null si no aplica o no hay actividades. */
+/** /agenda/gratis: respuesta directa y preguntas con lo que la agenda verificada marca como gratis en los próximos 90 días. */
+function gratisSummary(events: readonly AgendaEvent[], today: string): LandingSummary | null {
+  const free = filterEvents(events, 'all', today).filter((e) => e.free === true);
+  if (free.length === 0) return null;
+  const byCat = new Map<Category, number>();
+  for (const e of free) byCat.set(e.category as Category, (byCat.get(e.category as Category) ?? 0) + 1);
+  const top = [...byCat.entries()].filter(([c]) => specific(c)).sort((a, b) => b[1] - a[1]).slice(0, 3);
+  const cats = join(top.map(([c, n]) => `${n} de ${(CATEGORY_INFO[c]?.label ?? c).toLowerCase()}`));
+  const hoy = filterEvents(events, 'today', today).filter((e) => e.free === true);
+  const text = `Al ${formatLongDay(today)} de ${today.slice(0, 4)} hay ${plural(free.length, 'actividad gratis', 'actividades gratis')} en la Ciudad de Buenos Aires para los próximos 90 días${cats ? `, entre ellas ${cats}` : ''}. Gratis es lo que su fuente oficial informa sin costo de entrada. Abajo están todas, con fecha, lugar y enlace a la fuente.`;
+  const faq: LandingSummary['faq'] = [
+    {
+      q: '¿Qué hay gratis hoy en Buenos Aires?',
+      a: hoy.length > 0 ? `${plural(hoy.length, 'actividad gratis', 'actividades gratis')} hoy, entre ellas ${join(hoy.slice(0, 5).map(label))}.` : 'Hoy no hay actividades gratis cargadas; mirá las de los próximos días en esta misma página.',
+    },
+    {
+      q: '¿Cómo sé que una actividad es gratis?',
+      a: 'Solo se marca como gratis lo que su fuente oficial informa con entrada gratuita. Algunas piden reserva o retirar la entrada antes: confirmalo en el enlace de cada actividad.',
+    },
+    {
+      q: '¿Hasta cuándo llega esta lista?',
+      a: 'Cubre los próximos 90 días y se actualiza todos los días con las fuentes oficiales (Turismo BA, el Complejo Teatral de Buenos Aires y el Palacio Libertad, entre otras).',
+    },
+  ];
+  return { text, faq };
+}
+
 export function landingSummary(landing: Landing, events: readonly AgendaEvent[], today: string): LandingSummary | null {
   if (landing.fecha) return null; // fechaSummary.ts
+  if (landing.free && !landing.zone && landing.when === 'all') return gratisSummary(events, today);
   if (landing.zone || landing.free || (landing.when !== 'today' && landing.when !== 'weekend')) return null;
   const list = filterEvents(events, landing.when, today);
   if (list.length === 0) return null;
@@ -43,8 +71,8 @@ export function landingSummary(landing: Landing, events: readonly AgendaEvent[],
   const top = [...byCat.entries()].filter(([c]) => specific(c)).sort((a, b) => b[1] - a[1]).slice(0, 3);
   const free = list.filter((e) => e.free === true);
   const cats = join(top.map(([c, n]) => `${n} de ${(CATEGORY_INFO[c]?.label ?? c).toLowerCase()}`));
-  const freeText = free.length > 0 ? ` ${plural(free.length, 'es gratis', 'son gratis')}, por ejemplo ${join(free.slice(0, 3).map(label))}.` : '';
-  const text = `${when} hay ${plural(list.length, 'actividad', 'actividades')} en la Ciudad de Buenos Aires${cats ? `, entre ellas ${cats}` : ''}.${freeText} Abajo están todas, con horario, lugar y enlace a la fuente oficial.`;
+  const freeText = free.length > 0 ? ` ${plural(free.length, 'es gratis', 'son gratis')}, por ejemplo ${join(free.slice(0, 2).map(label))}.` : '';
+  const text = `${when} hay ${plural(list.length, 'actividad', 'actividades')} en la Ciudad de Buenos Aires${cats ? `, entre ellas ${cats}` : ''}.${freeText} Todas, abajo, con su fuente oficial.`;
 
   const span = landing.when === 'today' ? 'hoy' : 'este fin de semana';
   const faq: LandingSummary['faq'] = [];

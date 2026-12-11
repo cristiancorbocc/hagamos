@@ -73,7 +73,7 @@ describe('familia: datos', () => {
     const main = pages.find((p) => p.path === '/familia')!;
     expect(main.title).toMatch(/^Qué hacer con chicos en Buenos Aires/);
     expect(main.description.length).toBeLessThanOrEqual(160);
-    expect(looseAll(main.jsonLd).map((ld) => ld['@type'])).toEqual(['ItemList', 'FAQPage', 'BreadcrumbList']);
+    expect(looseAll(main.jsonLd).map((ld) => ld['@type'])).toEqual(['ItemList', 'FAQPage', 'BreadcrumbList', 'CollectionPage']);
     expect((looseAll(main.jsonLd)[1]!.mainEntity as unknown[]).length).toBe(FAMILY_FAQ.length);
     for (const slug of ['bebes', '1-a-3', '3-a-6', '6-o-mas']) {
       const p = pages.find((x) => x.path === `/familia/${slug}`)!;

@@ -2,6 +2,7 @@
 // Datos limpios y con fecha, para que un asistente (ChatGPT, Claude, Perplexity, un agente propio) responda con
 // información exacta y con el link a la página. Costo cero: son archivos estáticos. Nada de datos personales.
 import { BLOG_TAGS, POSTS, postPath } from '../blog/posts';
+import { PAGINAS_QUE_RESPONDEN } from './respuestas';
 import { SITE_NAME, SITE_URL } from '../config/site';
 import { audiencesOf } from '../domain/recommender';
 import { ideaPath } from '../domain/share';
@@ -97,6 +98,7 @@ export function openDataFiles(missions: readonly Mission[], events: readonly Age
     description: 'Planes, agenda, lugares y guías para salir en Buenos Aires, en JSON. Se actualizan con cada publicación.',
     updated,
     note: NOTE,
+    paginas: PAGINAS_QUE_RESPONDEN.map(([path, responde]) => ({ url: abs(path), responde })),
     datasets: Object.entries(datasets).map(([k, d]) => ({ name: d.name, url: abs(`${OPEN_DATA_PATH}/${k}.json`), items: d.items.length })),
   };
   return {

@@ -265,7 +265,8 @@ describe('agenda en SEO', () => {
 
   it('la página /agenda lleva los eventos como datos estructurados', () => {
     const agenda = seoPages([], [event]).find((p) => p.path === '/agenda')!;
-    expect(agenda.jsonLd).toHaveLength(1);
+    // Los eventos y la fecha de actualización (CollectionPage con dateModified).
+    expect(agenda.jsonLd).toHaveLength(2);
   });
 });
 

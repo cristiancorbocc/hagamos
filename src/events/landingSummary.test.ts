@@ -29,8 +29,16 @@ describe('respuesta primero en /agenda/hoy y /agenda/este-finde', () => {
     expect(s.faq.some((f) => f.q.includes('gratis'))).toBe(false);
   });
 
-  it('no aplica a gratis ni a zonas, ni sin actividades', () => {
-    expect(landingSummary(landingFromPath('/agenda/gratis')!, events, TODAY)).toBeNull();
+  it('gratis lleva respuesta directa y preguntas solo si hay actividades gratis', () => {
+    const s = landingSummary(landingFromPath('/agenda/gratis')!, events, TODAY);
+    if (s) {
+      expect(s.text).toMatch(/actividad(es)? gratis/);
+      expect(s.faq.length).toBeGreaterThanOrEqual(3);
+    }
+    expect(landingSummary(landingFromPath('/agenda/gratis')!, [], TODAY)).toBeNull();
+  });
+
+  it('no aplica a zonas ni sin actividades', () => {
     expect(landingSummary(landingFromPath('/agenda/este-finde')!, [], TODAY)).toBeNull();
   });
 });

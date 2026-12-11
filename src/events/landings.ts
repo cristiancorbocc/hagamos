@@ -134,7 +134,7 @@ export const LANDING_ALIASES: Readonly<Record<string, string>> = { '/hoy': '/age
 
 /** Página temática por ruta; las de fechas especiales se arman con su próxima fecha (desde hoy). */
 /** Hoy, el finde (sin zona ni gratis) y las fechas especiales llevan respuesta directa y preguntas (ResumenLanding). */
-export const tieneResumen = (l: Landing) => l.fecha !== undefined || ((l.when === 'today' || l.when === 'weekend') && !l.zone && !l.free);
+export const tieneResumen = (l: Landing) => l.fecha !== undefined || ((l.when === 'today' || l.when === 'weekend') && !l.zone && !l.free) || (!!l.free && !l.zone && l.when === 'all');
 
 export function landingFromPath(path: string, today: string = todayInBuenosAires()): Landing | null {
   const target = LANDING_ALIASES[path] ?? path;

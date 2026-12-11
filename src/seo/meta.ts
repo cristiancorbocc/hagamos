@@ -21,6 +21,7 @@ import { DESAFIO_FAQ, DESAFIO_PATH } from '../juegos/desafio';
 import { FINDE_OG_PATH } from '../events/findeOg';
 import { FECHAS, MINIMO_ACTIVIDADES, cuandoDe, estadoFecha, fechaChip, fechaLanding, fechasCercanas, fechasQueSiguen } from '../events/fechas';
 import { LANDINGS, datedLanding, weekendLabel, type Landing } from '../events/landings';
+import { PAGINAS_QUE_RESPONDEN } from './respuestas';
 import { landingSummary } from '../events/landingSummary';
 import { fechaSummary } from '../events/fechaSummary';
 import { eventMetaDescription, eventSummary } from '../events/eventSummary';
@@ -672,6 +673,7 @@ function landingPages(events: readonly AgendaEvent[], today: string): PageMeta[]
       jsonLd: [
         ...(l.pasada ? siguenLd : list.slice(0, 30).map(eventLd)),
         ...(summary ? [faqLd(summary.faq.map((f) => ({ question: f.q, answer: f.a })))] : []),
+        { '@context': 'https://schema.org', '@type': 'CollectionPage', name: l.title, url: absoluteUrl(l.path), inLanguage: 'es-AR', dateModified: today },
         crumbsLd([['Agenda', '/agenda'], [l.title, l.path]]),
       ],
       ...(indexable ? { listed: true } : { listed: false, noindex: true, follow: true }),
@@ -888,12 +890,37 @@ function coleccionesPages(missions: readonly Mission[]): PageMeta[] {
 }
 
 /** Páginas a pre-generar. Las rutas privadas (/guardadas) no se listan. */
+/**
+ * Fecha de actualización en los datos estructurados (GEO, 11/12/2026): las páginas que se arman con datos del día
+ * (agenda, listas, escapadas, lugares) dicen cuándo se regeneraron. Las que ya traen `dateModified` (guías, quiénes
+ * somos, la guía en inglés) quedan como están; las que no se indexan, también.
+ */
+const FECHA_ACTUALIZACION = /^\/(agenda|familia(\/.*)?|escapadas|lugares|planes|de-visita|recorridos|en\/(whats-on|day-trips|places|walks))$/;
+function conFechaDeActualizacion(pages: PageMeta[], today: string): PageMeta[] {
+  return pages.map((p) => {
+    if (p.noindex || !FECHA_ACTUALIZACION.test(p.path)) return p;
+    if (JSON.stringify(p.jsonLd).includes('"dateModified"')) return p;
+    const page: JsonLd = {
+      '@context': 'https://schema.org',
+      '@type': 'CollectionPage',
+      name: p.title,
+      url: absoluteUrl(p.path),
+      inLanguage: p.path.startsWith('/en') ? 'en' : 'es-AR',
+      dateModified: today,
+    };
+    return { ...p, jsonLd: [...p.jsonLd, page] };
+  });
+}
+
+/** Última vez que se tocó el texto de /quienes-somos (el mismo que dice la página). */
+export const ABOUT_UPDATED = '2026-12-11';
+
 export function seoPages(
   missions: readonly Mission[],
   events: readonly AgendaEvent[] = [],
   today: string = todayInBuenosAires(),
 ): PageMeta[] {
-  return [
+  return conFechaDeActualizacion([
     {
       path: '/',
       file: 'index.html',
@@ -1123,6 +1150,8 @@ export function seoPages(
               '@type': 'AboutPage',
               name: LEGAL_PAGES[slug].title,
               url: absoluteUrl(`/${slug}`),
+              inLanguage: 'es-AR',
+              dateModified: ABOUT_UPDATED,
               mainEntity: organizationLd(),
             }
           : { '@context': 'https://schema.org', '@type': slug === 'contacto' ? 'ContactPage' : 'WebPage', name: LEGAL_PAGES[slug].title, url: absoluteUrl(`/${slug}`) },
@@ -1405,7 +1434,7 @@ export function seoPages(
       listed: false,
       noindex: true,
     },
-  ];
+  ], today);
 }
 
 const escapeAttr = (s: string) =>
@@ -1517,7 +1546,8 @@ export function robotsTxt(indexing = INDEXING_ENABLED): string {
     return '# Indexación desactivada hasta aprobar el nombre (src/config/site.ts).\nUser-agent: *\nDisallow: /\n';
   }
   return [
-    '# Buscadores tradicionales y buscadores con IA son bienvenidos.',
+    '# Buscadores tradicionales y buscadores con IA son bienvenidos (se nombran para que quede explícito).',
+    ...['GPTBot', 'OAI-SearchBot', 'ChatGPT-User', 'PerplexityBot', 'Perplexity-User', 'ClaudeBot', 'Claude-SearchBot', 'Claude-User', 'Google-Extended', 'Bingbot', 'Applebot-Extended'].flatMap((bot) => [`User-agent: ${bot}`, 'Allow: /', 'Disallow: /guardadas', '']),
     'User-agent: *',
     'Allow: /',
     'Disallow: /guardadas',
@@ -1577,6 +1607,7 @@ export function llmsTxt(missions: readonly Mission[], events: readonly AgendaEve
     `- [Armá tu salida](${absoluteUrl(SALIDA_PATH)}): una salida completa en una misma zona según cuándo, con quién y si tiene que ser gratis.`,
     `- [¿Qué plan va con vos?](${absoluteUrl(QUIZ_PATH)}): test de cuatro preguntas que termina en un plan real para ir.`,
     `- [Cómo funciona y preguntas frecuentes](${absoluteUrl('/como-funciona')})`,
+    `- [Quiénes somos](${absoluteUrl('/quienes-somos')}): quién hace el sitio, cómo se verifica cada plan y las fuentes de los datos.`,
     '',
     '## Guías',
     '',
@@ -1600,6 +1631,13 @@ export function llmsTxt(missions: readonly Mission[], events: readonly AgendaEve
     ...POSTS.filter((p) => p.status === 'published' && postLang(p) === 'en')
       .sort((a, b) => (b.updated ?? b.published).localeCompare(a.updated ?? a.published))
       .map((p) => `- [${p.title}](${absoluteUrl(postPath(p.slug))}): ${p.description}${p.verified ? ` Verified on ${p.verified}.` : ''} Full text: ${absoluteUrl(`${postPath(p.slug)}.md`)}`),
+    '',
+    '## Qué pregunta responde cada página',
+    '',
+    'Para citar: cada página abre con la respuesta directa, trae preguntas frecuentes y dice la fecha en que se actualizó. Los datos salen de fuentes oficiales y se verifican (cómo: ver Quiénes somos).',
+    '',
+    // Las fechas especiales solo se nombran mientras se indexan (las mismas que "Fechas especiales", arriba).
+    ...PAGINAS_QUE_RESPONDEN.filter(([path]) => !['/agenda/fin-de-ano', '/agenda/navidad'].includes(path) || fechas.some((x) => x.l.path === path)).map(([path, what]) => `- [${path}](${absoluteUrl(path)}): ${what}`),
     '',
     '## Datos abiertos (JSON)',
     '',

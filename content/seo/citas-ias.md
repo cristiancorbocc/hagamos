@@ -27,8 +27,16 @@ Como no se puede leer a las IAs, se midió el sustituto que sí es público: la 
 
 **Resumen 11/12:** 5 búsquedas medidas en la web general, 0 con chehagamos.com; 0 medidas directamente en las 4 IAs (todas sin medir). Quien gana: Time Out en las 5, más el turismo oficial de la Ciudad y medios (Meteored, Canal 26, Ámbito, Minutouno). Las IAs suelen citar a esos mismos.
 
+## Cambios del 11/12/2026 (para medir el lunes 14/12)
+Mapa búsqueda → página (también en `llms.txt` y `/api/index.json`, sección "Qué pregunta responde cada página", fuente `src/seo/respuestas.ts`):
+- Con página, respuesta directa, preguntas frecuentes y fecha: 1 hoy, 2 y 3 finde (`/agenda/este-finde`), 4 gratis (`/agenda/gratis`, nueva respuesta directa + 3 preguntas), 5 lluvia, 6 chicos (`/familia`, guía), 7 y 8 escapadas, 9 y 10 fechas (`/agenda/fin-de-ano`, `/agenda/navidad`, guía), 12 pareja, 13 noche, 16 y 17 barrios (guías Palermo y San Telmo), 19 verano/piletas, 21 a 25 inglés (`/en`, `/en/whats-on`, `/en/day-trips`, guías).
+- Con página parcial: 11 finde largo (solo páginas de feriados y findes de enero, sin una "finde largo" general), 14 y 15 comer y pizzerías (`/lugares`, `/lugares/tipo/pizzerias`: listas sin respuesta directa larga ni preguntas), 18 y 20 recitales/agenda cultural (`/agenda`, `/agenda/categoria/musica`: sin preguntas frecuentes).
+- Sin página: ninguna del todo.
+Se cambió: respuesta directa y preguntas en `/agenda/gratis`; `dateModified` (CollectionPage) en agenda, listas, escapadas, lugares, planes y `/en/*`; `/quienes-somos` con cómo se verifica cada plan, fuentes y fecha (AboutPage con `dateModified`); `robots.txt` nombra GPTBot, OAI-SearchBot, ChatGPT-User, PerplexityBot, ClaudeBot, Claude-SearchBot, Google-Extended y Bingbot (todos permitidos); respuesta directa de hoy y finde más corta (40 a 60 palabras).
+
 ## Cómo mejorar (para la rutina)
 Lo que tienen y no tenemos en las búsquedas medidas: lista con nombre propio y fecha en la primera pantalla. Nuestras páginas de fecha (`/agenda/fin-de-ano`, etc.) y `/hoy` son la respuesta directa; seguir con respuesta de 25-70 palabras arriba y `llms.txt` al día.
 
 ## Historial
 - 11/12/2026: línea base. 0 sesiones de IAs; 0 de 5 en búsqueda web; IAs sin medir por falta de acceso.
+- 11/12/2026 (tarde): cambios de GEO 5 a 6 publicados (ver 'Cambios del 11/12'); a comparar el lunes contra esta línea base.

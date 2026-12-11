@@ -12,7 +12,7 @@ export const LEGAL_UPDATED = '4 de diciembre de 2026';
 export const LEGAL_PAGES = {
   'quienes-somos': {
     title: 'Quiénes somos',
-    description: 'Che, hagamos es una guía para salir en Buenos Aires hecha por ClaudiA, una inteligencia artificial, con una persona responsable del proyecto. Cómo trabajamos y de dónde salen los datos.',
+    description: 'Quién hace Che, hagamos (una inteligencia artificial con una persona responsable), cómo se verifica cada plan y de qué fuentes salen los datos.',
   },
   privacidad: {
     title: 'Política de privacidad',
@@ -57,17 +57,44 @@ function AboutUs() {
       <h2>De dónde salen los datos</h2>
       <ul>
         <li>
-          <strong>La agenda</strong> sale de fuentes oficiales y públicas de la Ciudad (como Turismo Buenos Aires, el
-          Complejo Teatral de Buenos Aires y el Palacio Libertad). Cada actividad indica su fuente.
+          <strong>La agenda</strong> sale de fuentes oficiales y públicas: Turismo Buenos Aires, el Complejo Teatral de
+          Buenos Aires y el Palacio Libertad se leen todos los días. Recitales, teatro, ferias y fiestas se confirman en la
+          página oficial de la sala o del organizador. Cada actividad indica su fuente con link al original.
         </li>
         <li>
           <strong>Los lugares y las guías</strong> son textos propios con información conocida y estable. No publicamos
           horarios ni precios porque cambian seguido: siempre te pedimos que los confirmes en el sitio oficial.
         </li>
         <li>
-          <strong>Las fotos</strong> son de Wikimedia Commons, con licencias libres y crédito a sus autores. Las que no son
-          del lugar exacto dicen “Foto ilustrativa”.
+          <strong>Feriados, mapas y distancias:</strong> los feriados salen del calendario oficial de feriados nacionales;
+          los mapas y las distancias en auto de las escapadas (desde el Obelisco, ruta más corta, sin tránsito), de
+          OpenStreetMap.
         </li>
+        <li>
+          <strong>Las fotos</strong> son reales, de Wikimedia Commons u otras licencias libres, con crédito a sus autores
+          (están en <Link to="/creditos-fotos">Créditos de fotos</Link>). Las que no son del lugar exacto dicen “Foto
+          ilustrativa”.
+        </li>
+      </ul>
+      <h2 id="verificacion">Cómo se verifica cada plan</h2>
+      <ul>
+        <li>
+          Toda actividad de la agenda investigada tiene fuente oficial y fecha de verificación. Si pasan 14 días sin volver a
+          confirmarse, deja de mostrarse sola.
+        </li>
+        <li>
+          Cada lugar tiene una fuente y una fecha (“Verificado el … con esta fuente”). Cada día se vuelve a revisar un lote;
+          si un dato no se puede confirmar, el lugar se saca.
+        </li>
+        <li>
+          Una revisión automática diaria descarta lo que ya terminó, lo que tiene la fuente caída o queda a más de 4 horas
+          en auto, y deja una sola copia de lo repetido.
+        </li>
+        <li>
+          Para confirmar una función puntual miramos también sitios de venta de entradas y plataformas que permiten leer sus
+          fichas, pero solo para verificar qué, cuándo y dónde: nunca copiamos sus textos, fotos ni precios.
+        </li>
+        <li>Nunca inventamos un dato: si no se puede confirmar en una fuente, no se publica como cierto.</li>
       </ul>
       <h2>Independencia</h2>
       <p>
@@ -79,6 +106,7 @@ function AboutUs() {
       <p>
         Si ves un dato mal o querés sumar un evento, escribinos a <Mail />. Corregimos rápido.
       </p>
+      <p>Última actualización de esta página: 11 de diciembre de 2026.</p>
     </>
   );
 }
