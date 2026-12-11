@@ -1,5 +1,19 @@
 # DECISIONS — MVP local HAGAMOS (2026-11-10)
 
+## Video de presentación, mascota y Firecrawl (11/12/2026, dueño)
+
+- **Guion del video de presentación aprobado** (dueño: "Aprobado el guión"; `content/social/presentacion/guion.md`).
+  Antes de producirlo, la escena 5 tiene que mostrar el botón que hoy tiene el sitio, no "+ Sumar a mi salida" (desde
+  PRO-03 se guarda con "Guardar"). Sin decidir: la frase de cierre sobre la IA.
+- **Mascota primero, video después** (dueño: "Prefiero un personaje"; quiere "un vídeo profesional de la más alta
+  calidad de edición"). Hay tres propuestas de personaje (Dale, Rufo y Bondi) esperando que el dueño elija una.
+- **Firecrawl** (captura del dueño, 11/12): plan gratis, quedan 699 de 1.000 créditos, se renuevan el 06/01.
+  **Smart Upgrade apagado y tiene que seguir apagado**: prendido cobra US$ 19 por mes. El error de hoy fue el límite de
+  pedidos por minuto (429), no falta de créditos.
+- **Pendiente, sin tocar todavía:** `scripts/firecrawl-scrape.mjs` (cerca de la línea 98) trata igual el 402 (sin
+  créditos) y el 429 (límite de pedidos). El arreglo es separar los dos mensajes y hacer un pedido por vez, con pausa y
+  reintento ante el 429. Se sacó el aviso de Firecrawl de `content/orquestador/pendientes-dueno.md`: no hacía falta pagar.
+
 ## El video se ordena como un todo: maqueta y chequeo de choques (11/12/2026, dueño)
 
 - **Pedido:** "Los subtítulos se pisan con el texto del video y a veces el texto con elementos como mapas. Hay que ordenar los
