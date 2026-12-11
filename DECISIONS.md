@@ -1,5 +1,23 @@
 # DECISIONS — MVP local HAGAMOS (2026-11-10)
 
+## Planes repetidos con títulos parecidos: una sola ficha (11/12/2026, Search Console)
+
+- **Aviso:** Search Console avisó el 09/12 "Duplicada: Google ha elegido una versión canónica diferente a la del
+  usuario". El aviso no trae la lista y este entorno no lee Search Console por dentro, así que la causa sale del código
+  y de los datos.
+- **Causa encontrada:** el mismo plan seguía con dos fichas cuando dos fuentes le ponen títulos apenas distintos
+  ("Árbol" y "Árbol: último show del año" en Konex; "Atardecer en el Colón" y "Atardecer en el Teatro Colón"). El
+  filtro de repetidos del 09/12 solo unía títulos idénticos o con "en <sala>" al final. Google ve dos páginas casi
+  iguales y elige una sola como canónica: la otra queda "Duplicada". Con la agenda del 11/12 eran 8 planes.
+- **Arreglo (`mismoPlan` en `src/events/importer.ts`):** también es el mismo plan si el lugar coincide (sin la sala
+  después de "·" ni el nombre largo) y un título tiene todas las palabras del otro, con fechas que se tocan y que
+  empiezan con una semana de diferencia como mucho. Gana la copia de siempre (la que dura más; si terminan igual, la
+  más completa) y la otra hace 301 a la que se ve. No se unen: otro lugar, títulos con palabras propias de cada uno
+  (los stand up del Paseo La Plaza), una muestra de meses y la feria de un día con su nombre, ni un título de menos de
+  5 letras suelto. Tests en `src/events/importer.test.ts`.
+- **Pendiente del dueño:** después de publicar, en Search Console → Indexación de páginas → el motivo "Duplicada:
+  Google ha elegido…" → "Validar corrección".
+
 ## SEO: títulos para fichas con apariciones y cero clics, y 301 de eventos terminados (11/12/2026, dueño)
 
 - El dueño pidió preparar el cambio (rama `seo/titulos-sin-clics`, PR #10) y el mismo 11/12 aprobó publicarlo.

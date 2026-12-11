@@ -246,6 +246,50 @@ describe('sin duplicados', () => {
     expect(out).toHaveLength(1);
   });
 
+  it('mismo lugar y un título con todas las palabras del otro: mismo plan, una sola ficha (Search Console, 11/12/2026)', () => {
+    const dia = { start: '2026-12-12', end: '2026-12-12' };
+    const arbol = dedupeEvents([
+      mk('tba-a', 'Árbol', 'Turismo', '2026-12-10', { ...dia, venue: 'Ciudad Cultural Konex' }),
+      mk('cur-a', 'Árbol: último show del año', 'Konex', '2026-12-09', { ...dia, venue: 'Ciudad Cultural Konex' }),
+    ]);
+    expect(arbol).toHaveLength(1);
+    // La sala después de "·" y el nombre largo del lugar no lo separan.
+    const colon = dedupeEvents([
+      mk('tba-c', 'Atardecer en el Colón', 'Turismo', '2026-12-10', { ...dia, venue: 'Teatro Colón' }),
+      mk('cur-c', 'Atardecer en el Teatro Colón', 'Colón', '2026-12-09', { ...dia, venue: 'Teatro Colón · Salón Dorado' }),
+    ]);
+    expect(colon).toHaveLength(1);
+    const cine = dedupeEvents([
+      mk('cur-p', 'El prisionero de Zenda', 'CCR', '2026-12-09', { ...dia, venue: 'Cine del Centro Cultural Recoleta' }),
+      mk('cur-q', 'El prisionero de Zenda en Sábados de superacción', 'CCR', '2026-12-10', { ...dia, venue: 'Centro Cultural Recoleta' }),
+    ]);
+    expect(cine).toHaveLength(1);
+  });
+
+  it('títulos parecidos que no son el mismo plan siguen separados', () => {
+    const dia = { start: '2026-12-12', end: '2026-12-12' };
+    // Otro lugar.
+    expect(dedupeEvents([
+      mk('a', 'Candlelight: clásicos de Navidad', 'Fever', '2026-12-10', { ...dia, venue: 'Centro Asturiano' }),
+      mk('b', 'Candlelight: clásicos de Navidad y más', 'Fever', '2026-12-10', { ...dia, venue: 'Automóvil Club Argentino' }),
+    ])).toHaveLength(2);
+    // Mismo lugar, pero cada título tiene palabras que el otro no.
+    expect(dedupeEvents([
+      mk('c', 'Explosivo: stand up', 'Paseo', '2026-12-10', { ...dia, venue: 'The Cavern Club (Paseo La Plaza)' }),
+      mk('d', 'Ataque de risa: stand up', 'Paseo', '2026-12-10', { ...dia, venue: 'The Cavern Club (Paseo La Plaza)' }),
+    ])).toHaveLength(2);
+    // Una muestra de meses y la feria de un fin de semana con su nombre: empiezan lejos, son dos planes.
+    expect(dedupeEvents([
+      mk('e', 'Joyeros argentinos', 'PL', '2026-12-10', { start: '2026-08-19', end: '2026-12-13', venue: 'Palacio Libertad · Salas 9 y 10' }),
+      mk('f', 'Joyeros argentinos: feria y DJ set', 'PL', '2026-12-10', { ...dia, venue: 'Palacio Libertad · Salas 9 y 10' }),
+    ])).toHaveLength(2);
+    // Un título corto suelto no alcanza.
+    expect(dedupeEvents([
+      mk('g', 'Jazz', 'X', '2026-12-10', { ...dia, venue: 'Usina del Arte' }),
+      mk('h', 'Jazz para chicos', 'Y', '2026-12-10', { ...dia, venue: 'Usina del Arte' }),
+    ])).toHaveLength(2);
+  });
+
   it('dos fuentes: queda la ficha con entradas', () => {
     const out = dedupeEvents([mk('t', 'Esperando a Godot', 'Turismo', '2026-11-12'), mk('c', 'Esperando a Godot', 'CT', '2026-11-12', { ticketUrl: 'https://e' })]);
     expect(out.map((e) => e.id)).toEqual(['c']);
