@@ -15,7 +15,19 @@ import type { CardImage } from '../photos/referencia';
  * Una actividad que ya terminó (propuesta #14, 11/12/2026): dice "Ya terminó" arriba y, abajo, "Lo que sigue de este tipo"
  * con hasta 4 actividades vigentes de la agenda verificada (mismo barrio, después misma zona, después cualquiera).
  */
-export function FichaTerminada({ event: e, agenda = AGENDA_EVENTS, today, photo = null }: { event: AgendaEvent; agenda?: readonly AgendaEvent[]; today: string; photo?: CardImage | null }) {
+export function FichaTerminada({ event: e, agenda = AGENDA_EVENTS, today, photo = null }: { event?: AgendaEvent; agenda?: readonly AgendaEvent[]; today: string; photo?: CardImage | null }) {
+  // Sin ficha guardada: el aviso de siempre (vive acá y no en EventDetailPage para no sumar peso a la primera visita).
+  if (!e) {
+    return (
+      <div className="detail">
+        <PageHeading title="Esta actividad ya no está en la agenda" />
+        <p>Puede que ya haya terminado o que la fuente la haya sacado. Fijate qué más hay esta semana.</p>
+        <Link to="/agenda" className="btn btn--primary">
+          Ver la agenda
+        </Link>
+      </div>
+    );
+  }
   const siguen = loQueSigue(e, agenda, today);
   const barrio = barrioOf(e);
   const tipo = (CATEGORY_INFO[e.category as Category] ?? CATEGORY_INFO.Otros).label;

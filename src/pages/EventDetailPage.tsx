@@ -13,7 +13,7 @@ import { eventTimeLine, sinHora, timeLabel, timeOn } from '../events/times';
 import { todayInBuenosAires, type AgendaEvent } from '../events/importer';
 import { zoneOf } from '../events/zones';
 import { ENDED_EVENTS, terminada } from '../events/terminadas';
-import { BackLink, Link } from '../router';
+import { BackLink } from '../router';
 import { DatosRapidos, type Dato } from '../components/DatosRapidos';
 import { MiniMapa, mapaZonaHref } from '../components/MiniMapa';
 import { VENUE_COORDS, venueKey } from '../events/venueCoords';
@@ -36,24 +36,13 @@ export function EventDetailPage({ id, events = AGENDA_EVENTS, terminadas = ENDED
   const base = e ?? fin;
   const photo = useCardImage(id, base?.category ?? 'Otros', base ? eventPhoto(base, AGENDA_EVENTS) : null);
 
-  if (fin && terminada(fin, today)) {
-    // En su propio trozo de JS: no suma peso a la primera visita (el HTML pre-renderizado ya trae todo).
+  if (!e) {
+    // Terminó hace poco (aviso y "Lo que sigue") o ya no está: en su propio trozo de JS, no suma peso a la primera visita.
     const Terminada = ssrComponents.FichaTerminada ?? LazyFichaTerminada;
     return (
       <Suspense fallback={null}>
-        <Terminada event={fin} agenda={events} today={today} photo={photo} />
+        <Terminada event={fin && terminada(fin, today) ? fin : undefined} agenda={events} today={today} photo={photo} />
       </Suspense>
-    );
-  }
-  if (!e) {
-    return (
-      <div className="detail">
-        <PageHeading title="Esta actividad ya no está en la agenda" />
-        <p>Puede que ya haya terminado o que la fuente la haya sacado. Fijate qué más hay esta semana.</p>
-        <Link to="/agenda" className="btn btn--primary">
-          Ver la agenda
-        </Link>
-      </div>
     );
   }
 
