@@ -1,7 +1,7 @@
 {
  "_nota": "Visuales usados en redes (fotos, clips, URLs). No se repiten en 45 días: scripts/social/visual-history.mjs.",
  "bloqueoDias": 45,
- "actualizado": "2026-12-10",
+ "actualizado": "2026-12-11",
  "usos": [
   {
    "clave": "sitio:kartodromo-villa-riachuelo",
@@ -1012,6 +1012,11 @@
    "clave": "pexels:1709920",
    "stem": "2026-12-10-8",
    "date": "2026-12-10"
+  },
+  {
+   "clave": "sitio:el-globo",
+   "stem": "2026-12-11-3",
+   "date": "2026-12-11"
   }
  ]
 }
