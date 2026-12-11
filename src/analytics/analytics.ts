@@ -194,6 +194,7 @@ export type EventName =
   | 'desafio_fin' // terminó el Desafío del día (fecha, aciertos de 0 a 5, segundos, racha; nunca las respuestas)
   | 'quiz' // usó el test “¿Qué plan va con vos?” (label = respuesta o resultado; nunca datos personales)
   | 'weather_pick' // usó el bloque del clima de la portada (label = tipo de día; type = chip, place o guide)
+  | 'cerca' // planes cerca tuyo (label = ofrecido, permitido, denegado, ahora_no, resultados; results = cuántos; nunca la ubicación)
   | 'explore' // tocó una tarjeta de “Explorá Buenos Aires” (item_id = mapa, recorridos, escapadas, test, mes, en-casa o equipos; label = dónde estaba)
   | 'select_content' // abrió una ficha desde una tarjeta (paso 2 del embudo; type = event o place, label = de dónde)
   | 'nav' // tocó un link del menú, de la cabecera o del pie (item_id = sección: inicio, ideas, agenda…; label = menu o pie). PRO-02: el menú se decide con datos

@@ -340,22 +340,34 @@ describe('detalle: hecha y feedback', () => {
 });
 
 describe('compartir', () => {
-  it('sin Web Share ni portapapeles muestra el texto para copiar a mano', async () => {
+  it('el menú trae las redes con el link de la idea y nada personal', async () => {
+    const { user } = setup({ path: '/idea/casa-juego' });
+    await user.click(screen.getAllByText(/^Compartir/)[0]!);
+    for (const red of ['Facebook', 'Threads', 'Telegram', 'X']) {
+      const link = screen.getAllByRole('link', { name: new RegExp(`^${red}`) })[0]!;
+      expect(decodeURIComponent(link.getAttribute('href')!)).toContain('/idea/casa-juego');
+      expect(link.getAttribute('href')).not.toMatch(/budget|duration|seed/);
+    }
+  });
+
+  it('sin portapapeles deja el link para copiar a mano', async () => {
+    const prompt = vi.spyOn(window, 'prompt').mockReturnValue(null);
     const { user } = setup({ path: '/idea/casa-juego' });
     // user-event instala un stub de portapapeles: lo quitamos para simular un navegador sin API.
     Object.defineProperty(window.navigator, 'clipboard', { value: undefined, configurable: true });
-    await user.click(screen.getAllByRole('button', { name: /^Compartir/ })[0]!);
-    const field = await screen.findByLabelText('Texto para compartir');
-    expect((field as HTMLTextAreaElement).value).toContain('/idea/casa-juego');
-    expect((field as HTMLTextAreaElement).value).not.toMatch(/budget|duration|seed/);
+    await user.click(screen.getAllByText(/^Compartir/)[0]!);
+    await user.click(screen.getAllByRole('button', { name: 'Copiar link' })[0]!);
+    expect(prompt).toHaveBeenCalledWith(expect.any(String), expect.stringContaining('/idea/casa-juego'));
+    prompt.mockRestore();
   });
 
   it('con portapapeles copia y lo anuncia', async () => {
     const writeText = vi.fn().mockResolvedValue(undefined);
     const { user } = setup({ path: '/idea/casa-juego' });
     Object.defineProperty(window.navigator, 'clipboard', { value: { writeText }, configurable: true });
-    await user.click(screen.getAllByRole('button', { name: /^Compartir/ })[0]!);
-    expect(await screen.findByText(/Copiado/)).toBeInTheDocument();
+    await user.click(screen.getAllByText(/^Compartir/)[0]!);
+    await user.click(screen.getAllByRole('button', { name: 'Copiar link' })[0]!);
+    expect(await screen.findByText(/Link copiado/)).toBeInTheDocument();
     expect(writeText).toHaveBeenCalledWith(expect.stringContaining('/idea/casa-juego'));
   });
 });

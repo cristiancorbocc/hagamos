@@ -227,7 +227,7 @@ export type Route =
   | { name: 'quiz' }
   | { name: 'juegos'; juego?: 'famoso-por-barrio' | 'desafio' }
   | { name: 'recorridos'; slug?: string }
-  | { name: 'escapadas'; slug?: string }
+  | { name: 'escapadas'; slug?: string; avion?: boolean }
   | { name: 'planes'; slug?: string }
   | { name: 'visit' }
   | { name: 'salida' }
@@ -279,6 +279,10 @@ export function matchRoute(path: string): Route {
   const plan = /^\/planes\/([a-z0-9-]+)$/.exec(clean);
   if (plan?.[1]) return { name: 'planes', slug: plan[1] };
   if (clean === '/escapadas') return { name: 'escapadas' };
+  // Escapadas en avión (dueño, 11/12/2026): antes que la ficha de una escapada en auto, que usaría "en-avion" como slug.
+  if (clean === '/escapadas/en-avion') return { name: 'escapadas', avion: true };
+  const avion = /^\/escapadas\/en-avion\/([a-z0-9-]+)$/.exec(clean);
+  if (avion?.[1]) return { name: 'escapadas', avion: true, slug: avion[1] };
   const escapada = /^\/escapadas\/([a-z0-9-]+)$/.exec(clean);
   if (escapada?.[1]) return { name: 'escapadas', slug: escapada[1] };
   if (clean === '/en') return { name: 'en' };

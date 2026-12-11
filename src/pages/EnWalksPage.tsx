@@ -2,6 +2,7 @@ import { Breadcrumbs } from '../components/Breadcrumbs';
 import { PageHeading } from '../components/PageHeading';
 import { PlanThumb } from '../components/PlanThumb';
 import { guideShareUrl } from '../components/ShareGuide';
+import { ShareMenu } from '../components/ShareMenu';
 import { EN_PLACES, enPlacePath } from '../places/en';
 import { PLACES, type Place } from '../places/places';
 import { placeImage, placePath } from '../places/paths';
@@ -45,7 +46,7 @@ function WalkDetail({ w }: { w: WalkEn }) {
       <p className="city-where">
         <strong>How long:</strong> {w.length}. <strong>Best day:</strong> {w.bestDay}.
       </p>
-      <p className="hero-more">
+      <div className="hero-more">
         <a
           className="btn btn--primary"
           href={`https://wa.me/?text=${encodeURIComponent(walkWhatsappText(w))}`}
@@ -58,10 +59,11 @@ function WalkDetail({ w }: { w: WalkEn }) {
         >
           Send it on WhatsApp<span className="visually-hidden"> (opens in a new tab)</span>
         </a>{' '}
+        <ShareMenu path={walkPath(w.slug)} text={w.title} type="recorrido" id={w.slug} campaign="guia" en />{' '}
         <a className="btn btn--secondary" href={walkingUrl(w)} target="_blank" rel="noopener noreferrer" data-ev="directions_click" data-ev-type="recorrido" data-ev-id={w.slug}>
           Walking route in Maps<span className="visually-hidden"> (opens in a new tab)</span>
         </a>
-      </p>
+      </div>
       <RouteMap r={w} en />
       <h2 className="section-title">Step by step</h2>
       <ol className="city-list">

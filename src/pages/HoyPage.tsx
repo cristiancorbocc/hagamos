@@ -13,7 +13,8 @@ import { BARRIO_INTROS } from '../places/details';
 import { barrioPath } from '../places/paths';
 import { INTENCIONES, planPath, planSets } from '../planes/planes';
 import { salidaWhatsappText } from '../salida/compartir';
-import { addStops, SALIDA_MAX } from '../salida/miSalida';
+import { ShareMenu } from '../components/ShareMenu';
+import { addStops, SALIDA_MAX, salidaArmadaPath } from '../salida/miSalida';
 import { routeUrl } from '../salida/resolve';
 import { Link } from '../router';
 import { useAnnounce } from '../state/AppState';
@@ -53,6 +54,7 @@ function Franja({ f, barrio }: { f: HoyFranja; barrio: string }) {
           >
             Mandar por WhatsApp<span className="visually-hidden"> (se abre en otra pestaña)</span>
           </a>
+          <ShareMenu path={salidaArmadaPath(f.d.stops.map((s) => s.stop))} text={`Che, ¿hacemos esto hoy en ${barrio}?`} type="hoy" id={barrioSlug(barrio)} campaign="salida_armada" className="btn btn--secondary btn--small" />
           {ruta && (
             <a className="btn btn--quiet btn--small" href={ruta} target="_blank" rel="noopener noreferrer" data-ev="directions_click" data-ev-type="hoy">
               Recorrido<span className="visually-hidden"> en Google Maps (se abre en otra pestaña)</span>

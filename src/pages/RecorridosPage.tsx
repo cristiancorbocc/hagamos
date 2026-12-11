@@ -1,5 +1,6 @@
 import { PageHeading } from '../components/PageHeading';
 import { guideShareUrl } from '../components/ShareGuide';
+import { ShareMenu } from '../components/ShareMenu';
 import { PLACE_COORDS } from '../places/coords';
 import { MAP_H, MAP_W, frame, toMap } from '../places/mapGeo';
 import { PLACES, type Place } from '../places/places';
@@ -73,7 +74,7 @@ function Detail({ r }: { r: Recorrido }) {
       <p className="city-where">
         <strong>Cuánto lleva:</strong> {r.length}. <strong>Mejor día:</strong> {r.bestDay}.
       </p>
-      <p className="hero-more">
+      <div className="hero-more">
         <a
           className="btn btn--primary"
           href={`https://wa.me/?text=${encodeURIComponent(whatsappText(r))}`}
@@ -86,10 +87,11 @@ function Detail({ r }: { r: Recorrido }) {
         >
           Mandarlo por WhatsApp<span className="visually-hidden"> (se abre en otra pestaña)</span>
         </a>{' '}
+        <ShareMenu path={recorridoPath(r.slug)} text={r.title} type="recorrido" id={r.slug} campaign="guia" />{' '}
         <a className="btn btn--secondary" href={walkingUrl(r)} target="_blank" rel="noopener noreferrer" data-ev="directions_click" data-ev-type="recorrido" data-ev-id={r.slug}>
           Ver el camino en Maps<span className="visually-hidden"> (se abre en otra pestaña)</span>
         </a>
-      </p>
+      </div>
       <RouteMap r={r} />
       <h2 className="section-title">Paso a paso</h2>
       <ol className="city-list">

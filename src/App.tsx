@@ -162,7 +162,7 @@ function RoutePage({ route }: { route: ReturnType<typeof matchRoute> }) {
       const P = ssrComponents.Escapadas ?? LazyEscapadas;
       return (
         <Suspense fallback={<p role="status">Cargando…</p>}>
-          <P key={route.slug ?? ''} slug={route.slug} />
+          <P key={`${route.avion ? 'avion:' : ''}${route.slug ?? ''}`} slug={route.slug} avion={route.avion} />
         </Suspense>
       );
     }

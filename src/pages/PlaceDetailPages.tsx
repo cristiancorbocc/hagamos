@@ -10,6 +10,7 @@ import { QuickActions } from '../components/QuickActions';
 import { HorarioLugar } from '../components/HorarioLugar';
 import { horarioDe, horarioFilas } from '../places/horarios';
 import { guideShareUrl } from '../components/ShareGuide';
+import { ShareMenu } from '../components/ShareMenu';
 import { AGENDA_EVENTS, agendaPath, displayTitle, filterEvents, formatDates, sortByNext } from '../events/agenda';
 import { todayInBuenosAires } from '../events/importer';
 import { barrioOf, barrioSlug } from '../events/zones';
@@ -339,7 +340,7 @@ function PlaceDetail({ place: p }: { place: Place }) {
           </div>
         )}
       </dl>
-      <p className="card-actions" ref={actionsRef}>
+      <div className="card-actions" ref={actionsRef}>
         <a
           className="btn btn--primary"
           href={`https://wa.me/?text=${encodeURIComponent(placeWhatsappText(p))}`}
@@ -352,6 +353,7 @@ function PlaceDetail({ place: p }: { place: Place }) {
         >
           Mandar al grupo por WhatsApp<span className="visually-hidden"> (se abre en otra pestaña)</span>
         </a>
+        <ShareMenu path={placePath(p.id)} text={`${p.name}, en Buenos Aires`} type="place" id={p.id} campaign="lugar" />
         <a className="btn btn--secondary" href={placeMapUrl(p)} target="_blank" rel="noopener noreferrer" data-ev="directions_click" data-ev-type="place" data-ev-id={p.id}>
           Cómo llegar<span className="visually-hidden"> (se abre en otra pestaña)</span>
         </a>
@@ -362,7 +364,7 @@ function PlaceDetail({ place: p }: { place: Place }) {
             Read in English
           </Link>
         )}
-      </p>
+      </div>
       {coords && <MiniMapa lat={coords[0]} lng={coords[1]} nombre={p.name} comoLlegar={placeMapUrl(p)} mapaHref={mapaZonaHref(p.zone)} evType="place" evId={p.id} />}
       </aside>
       <div className="ficha-resto">

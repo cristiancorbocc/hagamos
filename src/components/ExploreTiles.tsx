@@ -15,7 +15,7 @@ export function ExploreTiles({ today, where, title = 'Explorá Buenos Aires' }: 
     { id: 'juegos', to: '/juegos', img: '/juegos/juegos-baldosa.webp', title: 'Juegos porteños', text: 'Nuevo: Famoso por barrio, para jugar en grupo.' },
     { id: 'mapa', to: '/mapa', img: '/mapa/tarjeta.webp', title: 'Todo en el mapa', text: 'Lugares y lo que pasa esta semana, por zona. Tocá un punto y listo.' },
     { id: 'recorridos', to: '/recorridos', img: placePhotoSrc('caminito'), title: 'Recorridos a pie', text: 'Días armados por barrio, parada por parada, para mandar al grupo.' },
-    { id: 'escapadas', to: '/escapadas', img: placePhotoSrc('tigre'), title: 'Escapadas', text: 'Pueblos, lagunas y el Delta a menos de 4 horas, para el día o el finde.' },
+    { id: 'escapadas', to: '/escapadas', img: placePhotoSrc('tigre'), title: 'Escapadas', text: 'Pueblos, lagunas y el Delta a menos de 4 horas en auto, y destinos en avión para 2 a 4 días.' },
     { id: 'mes', to: monthPath(ym), img: placePhotoSrc('puerto-madero'), title: `Qué hacer en ${month}`, text: `Lo más destacado de ${month} en Buenos Aires, en una página.` },
   ];
   return (

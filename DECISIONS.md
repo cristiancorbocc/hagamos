@@ -65,6 +65,21 @@
   serían 2 por equipo, si 3, serían 3 por equipo, 4 sería 4 por equipo". Cada equipo juega tantas cadenas como preguntas
   por equipo eligieron (antes 1, o 2 con 4 preguntas). La partida por defecto (2 equipos, 2 preguntas, 60 s) pasa de
   unos 35 a unos 39 minutos.
+## Compartir en redes, Escapadas en avión y Planes cerca tuyo (11/12/2026, dueño)
+
+- **Compartir:** "compartir los planes por redes sociales, inclusive las guías (en todos los placements)". Un solo
+  menú `ShareMenu` (details/summary, sin JavaScript para abrirse) al lado de cada "Mandar por WhatsApp": Facebook,
+  Threads, Telegram, X, copiar link y la hoja del teléfono ("Instagram y más": Instagram no tiene link para compartir
+  desde la web). Cada red con su `utm_source` (`src/domain/shareLinks.ts`), evento `share` con la red en label.
+- **Escapadas en avión:** "hasta 4 días en avión dentro de Argentina, top cosas para hacer, dentro de escapadas
+  dividida en Con avión y Con auto". Pestañas en `/escapadas`; `/escapadas/en-avion` y una ficha por destino.
+  Solo vuelo directo desde Buenos Aires, tiempo aproximado, nunca precios ni horarios. Por ahora 10 destinos; no es
+  acumulativa como las de auto (el curador diario no las toca).
+- **Planes cerca tuyo:** "pedir acceso a la ubicación para planes a menos de 2 km, no en la primera visita, recién en
+  la segunda". Una visita = una sesión del navegador (`src/cerca/visitas.ts`). Desde la 2.ª, invitación en la portada;
+  el navegador pide permiso recién al tocar "Ver planes cerca". "Ahora no" la esconde 14 días. Si el permiso ya está
+  dado, muestra la lista directo. La ubicación nunca se guarda ni va a GA4. Actividades de la semana + lugares.
+- **Push web:** el dueño solo preguntó; no se desarrolló nada.
 
 ## Planes repetidos con títulos parecidos: una sola ficha (11/12/2026, Search Console)
 

@@ -1,4 +1,5 @@
 import { SITE_URL } from '../config/site';
+import { ShareMenu } from './ShareMenu';
 
 /** Link para compartir, con UTM: así GA4 muestra cuántas visitas trae cada guía (o lugar) compartido. */
 export function guideShareUrl(path: string, source: 'whatsapp', campaign: 'guia' | 'lugar' = 'guia'): string {
@@ -13,7 +14,7 @@ export function guideShareUrl(path: string, source: 'whatsapp', campaign: 'guia'
 export function ShareGuide({ path, title, en = false }: { path: string; title: string; en?: boolean }) {
   const text = en ? `${title}\n${guideShareUrl(path, 'whatsapp')}` : `Che, mirá esto: ${title}\n${guideShareUrl(path, 'whatsapp')}`;
   return (
-    <p className="share-guide">
+    <div className="share-guide card-actions">
       <a
         className="btn btn--secondary btn--small"
         href={`https://wa.me/?text=${encodeURIComponent(text)}`}
@@ -26,7 +27,8 @@ export function ShareGuide({ path, title, en = false }: { path: string; title: s
       >
         {en ? 'Share on WhatsApp' : 'Mandar por WhatsApp'}
         <span className="visually-hidden">{en ? ' (opens in a new tab)' : ' (se abre en otra pestaña)'}</span>
-      </a>
-    </p>
+      </a>{' '}
+      <ShareMenu path={path} text={title} type="post" id={path} campaign="guia" en={en} className="btn btn--secondary btn--small" />
+    </div>
   );
 }

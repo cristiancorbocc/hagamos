@@ -4,6 +4,8 @@ import { abiertoAhora, ahoraEnBA, conHorarioConocido, esFeriado, PASEO_CALLEJERO
 import { PHOTO_CREDITS_PATH, barrioPath, placePath } from '../places/paths';
 import { ESCAPADAS } from '../escapadas/escapadas';
 import { ESCAPADA_PHOTOS } from '../escapadas/photos';
+import { ESCAPADAS_AVION } from '../escapadas/avion';
+import { AVION_PHOTOS } from '../escapadas/avionPhotos';
 import { PageHeading } from '../components/PageHeading';
 import { useChipALaVista } from '../components/useChipALaVista';
 import { Link, escribirDireccion, useEstadoDeLaDireccion } from '../router';
@@ -585,6 +587,16 @@ export function PhotoCreditsPage() {
             return (
               <li key={e.slug}>
                 {e.nombre}: <a href={ph.page} translate="no">{ph.author}</a>,{' '}
+                {ph.licenseUrl ? <a href={ph.licenseUrl}>{ph.license}</a> : ph.license}
+              </li>
+            );
+          })}
+          {ESCAPADAS_AVION.map((e) => {
+            const ph = AVION_PHOTOS[e.slug];
+            if (!ph) return null;
+            return (
+              <li key={`avion-${e.slug}`}>
+                {e.nombre} (en avión): <a href={ph.page} translate="no">{ph.author}</a>,{' '}
                 {ph.licenseUrl ? <a href={ph.licenseUrl}>{ph.license}</a> : ph.license}
               </li>
             );

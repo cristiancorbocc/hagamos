@@ -3,11 +3,12 @@ import '../components/MiSalida.css';
 import { Itinerario } from '../components/Itinerario';
 import { PageHeading } from '../components/PageHeading';
 import { SITE_URL } from '../config/site';
-import { addStops, decodeVoto, SALIDA_MAX, VOTO_MAX, votarPath, type Stop } from '../salida/miSalida';
+import { addStops, decodeVoto, SALIDA_MAX, salidaArmadaPath, VOTO_MAX, votarPath, type Stop } from '../salida/miSalida';
 import { resolveStop, routeUrl, type ResolvedStop } from '../salida/resolve';
 import { Link } from '../router';
 import { useAnnounce } from '../state/AppState';
 import { salidaWhatsappText } from '../salida/compartir';
+import { ShareMenu } from '../components/ShareMenu';
 
 const noSubscribe = () => () => undefined;
 
@@ -88,6 +89,7 @@ export function SalidaArmadaPage() {
         >
           Pasársela a alguien más<span className="visually-hidden"> por WhatsApp (se abre en otra pestaña)</span>
         </a>
+        <ShareMenu path={salidaArmadaPath(paradas.map((p) => p.stop))} text="Che, armé esta salida en Buenos Aires" type="salida" id="salida_armada" campaign="salida_armada" />
         {paradas.length >= 2 && (
           <Link to={votarPath(paradas.slice(0, VOTO_MAX).map((p) => p.stop))} className="btn btn--quiet">
             Mejor votar una sola

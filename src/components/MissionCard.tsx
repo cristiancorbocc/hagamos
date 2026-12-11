@@ -7,6 +7,7 @@ import { Link } from '../router';
 import { DraftBadge, MissionMeta } from './MissionMeta';
 import { SaveToggle } from './SaveToggle';
 import { WhatsAppButton } from './WhatsAppButton';
+import { ShareMenu } from './ShareMenu';
 
 /** Foto de una idea: siempre de referencia ("Foto ilustrativa"), del banco de su tipo y sin repetir en la pantalla. */
 function MissionPhoto({ mission }: { mission: Mission }) {
@@ -43,6 +44,7 @@ export function MissionCard({ mission, headingLevel = 2, actions = true, idPrefi
         <div className="card-actions">
           <SaveToggle mission={mission} className="btn btn--secondary btn--small" />
           <WhatsAppButton mission={mission} className="btn btn--secondary btn--small" />
+          <ShareMenu path={ideaPath(mission.id)} text={mission.title} type="plan" id={mission.id} className="btn btn--secondary btn--small" />
         </div>
       )}
     </article>

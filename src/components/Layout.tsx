@@ -123,6 +123,8 @@ export function Layout({ children }: { children: ReactNode }) {
   // HTML de /agenda y /lugares ya viene enlazado (prerender); acá se trae para la navegación dentro del sitio.
   useEffect(() => {
     void import('../styles/fichas.css');
+    // Cuenta la visita (una por sesión): "Planes cerca tuyo" se ofrece recién desde la segunda (dueño, 11/12/2026).
+    void import('../cerca/visitas').then((m) => m.contarVisita());
   }, []);
 
   return (

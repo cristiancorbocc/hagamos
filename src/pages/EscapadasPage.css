@@ -403,3 +403,31 @@
   color: var(--ink-muted);
   font-size: 0.8125rem;
 }
+
+/* Pestañas "Con auto" / "Con avión" (dueño, 11/12/2026): mismo aspecto que las de Ideas, en el CSS de la página para
+   que no salten al cargar. */
+.escapadas-tabs {
+  display: flex;
+  gap: var(--s4);
+  margin-bottom: var(--s4);
+  border-bottom: 1px solid var(--border);
+}
+.escapadas-tabs .btn {
+  min-height: 44px;
+  padding: 0 2px;
+  border: 0;
+  border-bottom: 2px solid transparent;
+  border-radius: 0;
+  background: none;
+  box-shadow: none;
+  color: var(--ink-muted);
+  font-weight: 600;
+}
+.escapadas-tabs .btn[aria-current='page'] {
+  border-bottom-color: var(--accent);
+  background: none;
+  color: var(--ink);
+}
+.escapadas-tabs .btn::before {
+  content: none;
+}

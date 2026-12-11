@@ -7,6 +7,7 @@ import { useChipALaVista } from '../components/useChipALaVista';
 import { PedirFoto } from '../components/PedirFoto';
 import { QuickActions } from '../components/QuickActions';
 import { guideShareUrl } from '../components/ShareGuide';
+import { ShareMenu } from '../components/ShareMenu';
 import {
   DURACION_LABEL,
   ESCAPADAS,
@@ -32,6 +33,7 @@ import { SumarASalida } from '../components/SumarASalida';
 import { AgendarEscapada } from '../components/AgendarEscapada';
 import { PLACA_NOTA } from '../components/BrandPlaca';
 import { CategoryIcon } from '../components/CategoryIcon';
+import { EscapadasAvion, EscapadasTabs } from './EscapadasAvion';
 
 type Filtro = 'todas' | Duracion | 'agua' | 'sin-auto';
 
@@ -199,6 +201,7 @@ function Detail({ e }: { e: Escapada }) {
         >
           Mandarla por WhatsApp<span className="visually-hidden"> (se abre en otra pestaña)</span>
         </a>{' '}
+        <ShareMenu path={escapadaPath(e.slug)} text={`Escapada a ${e.nombre}: ${gancho(e)}`} type="escapada" id={e.slug} campaign="escapada" />{' '}
         <a className="btn btn--secondary" href={comoLlegarUrl(e)} target="_blank" rel="noopener noreferrer" data-ev="directions_click" data-ev-type="escapada" data-ev-id={e.slug}>
           Cómo llegar<span className="visually-hidden"> (se abre en otra pestaña)</span>
         </a>{' '}
@@ -272,7 +275,7 @@ function Detail({ e }: { e: Escapada }) {
 }
 
 /** /escapadas y /escapadas/:slug */
-export function EscapadasPage({ slug }: { slug?: string }) {
+export function EscapadasPage({ slug, avion = false }: { slug?: string; avion?: boolean }) {
   // El filtro queda en la dirección (?tipo=dia): sobrevive a entrar a una escapada y volver, y se puede compartir. Al
   // hidratar arranca como el HTML pre-armado (sin "?…") y, ya montada la página, toma el del link (PRO-06).
   const [filtro, setFiltro, leida] = useEstadoDeLaDireccion(filtroDe, enEscapadas);
@@ -284,6 +287,7 @@ export function EscapadasPage({ slug }: { slug?: string }) {
   useMedirFiltros('escapadas', { tipo: filtro }, ESCAPADAS.filter((e) => pasaFiltro(e, filtro)).length, leida);
   // Con ?tipo=agua, el chip marcado queda a la vista en el celular (la fila se corre sola, la página no).
   const filaFiltros = useChipALaVista<HTMLDivElement>(filtro);
+  if (avion) return <EscapadasAvion slug={slug} />;
   if (slug) {
     const e = escapadaBySlug(slug);
     return e ? <Detail e={e} /> : <NotFoundPage />;
@@ -292,6 +296,7 @@ export function EscapadasPage({ slug }: { slug?: string }) {
   return (
     <div className="places">
       <PageHeading title="Escapadas cerca de Buenos Aires" />
+      <EscapadasTabs actual="auto" />
       <p className="lead lead--small">
         {ESCAPADAS.length} planes a menos de 4 horas en auto para el día, el finde o el finde largo: pueblos con asado y campo, lagunas, el Delta y lugares para hacer algo distinto.
       </p>

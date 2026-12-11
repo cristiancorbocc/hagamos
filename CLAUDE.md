@@ -43,7 +43,7 @@ número 1 del mundo para Buenos Aires (best-in-class). HAGAMOS es nombre de trab
 | `src/components/` | Componentes compartidos (tarjetas, filtros, chips, cabecera) |
 | `src/events/` | Agenda: importador, filtros, fechas especiales, meses |
 | `src/places/` | Lugares: `places.ts` (lista), `details.ts` (about, tip, fuente, `BARRIO_INTROS`), `coords.ts`, `photos.ts`, `count.ts` |
-| `src/escapadas/` | Escapadas a ≤4 h en auto (acumulativa) |
+| `src/escapadas/` | Escapadas a ≤4 h en auto (acumulativa) y en avión, 2 a 4 días (`avion.ts`, 11/12/2026) |
 | `src/blog/` | Guías SEO/GEO (`articulos/`) y su test de calidad (`quality.test.ts`) |
 | `src/photos/` | Elección de fotos sin repetir (`eventPhoto.ts`) y placas de marca (`placa.ts`) |
 | `src/seo/` | Títulos, meta, JSON-LD, cabeceras de seguridad (`meta.ts`) |

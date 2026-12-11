@@ -1,9 +1,10 @@
-import { displayTitle, eventWhatsappUrl, mapsUrl } from '../events/agenda';
+import { agendaPath, displayTitle, eventWhatsappUrl, mapsUrl } from '../events/agenda';
 import { SITE_URL } from '../config/site';
 import { canAddToCalendar, downloadIcs, googleCalendarUrl, icsDataUrl, icsFileName } from '../events/calendar';
 import type { AgendaEvent } from '../events/importer';
 import { useAnnounce } from '../state/AppState';
 import { BookmarkToggle } from './BookmarkToggle';
+import { ShareMenu } from './ShareMenu';
 
 /**
  * Acciones de una actividad. `compact` (tarjeta de la lista, dueño 07/12/2026): una sola fila con “+ Sumar a mi
@@ -43,12 +44,14 @@ export function EventActions({ event: e, compact = false }: { event: AgendaEvent
             Mandar por WhatsApp: “{title}”{external}
           </span>
         </a>
+        <ShareMenu path={agendaPath(e.id)} text={title} type="event" id={e.id} campaign="agenda" icon />
         <BookmarkToggle kind="evento" id={e.id} title={title} icon />
       </div>
     );
   return (
     <div className="card-actions event-actions">
       {whatsapp}
+      <ShareMenu path={agendaPath(e.id)} text={title} type="event" id={e.id} campaign="agenda" />
       {/* Agendar al lado de mandar al grupo (07/12/2026): son las dos cosas que se hacen al decidir ir. */}
       {canAddToCalendar(e) && (
         <details className="cal-menu">

@@ -157,6 +157,12 @@ function Privacy() {
           dirección IP. Solo pasa si abrís el mapa.
         </li>
         <li>
+          <strong>Planes cerca tuyo</strong>: desde tu segunda visita te ofrecemos ver planes a menos de 2 km. Si aceptás,
+          tu navegador nos da tu ubicación solo para ordenar la lista en tu teléfono o computadora: no la guardamos ni la
+          mandamos a ningún lado. Lo único que queda guardado en tu navegador es cuántas veces entraste y si dijiste
+          «Ahora no».
+        </li>
+        <li>
           <strong>Si nos mandás fotos</strong> (ver <Link to="/fotosbuenosaires">Mandanos tus fotos</Link>): guardamos tu
           nombre, tu Instagram y tu portfolio para el crédito, junto a la foto. Tu mail lo usamos solo para hablar de
           tus fotos y no lo publicamos.

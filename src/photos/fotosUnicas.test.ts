@@ -1,5 +1,6 @@
 import { describe, expect, it } from 'vitest';
 import { ESCAPADA_PHOTOS } from '../escapadas/photos';
+import { AVION_PHOTOS } from '../escapadas/avionPhotos';
 import { PLACE_GALLERY } from '../places/gallery';
 import { PLACE_PHOTOS } from '../places/photos';
 import { POOL_CREDITS } from './poolCredits';
@@ -9,6 +10,7 @@ const fotosDelSitio = (): (readonly [donde: string, archivo: string])[] => [
   ...Object.entries(PLACE_PHOTOS).map(([id, f]) => [`lugar ${id}`, f.file] as const),
   ...Object.entries(PLACE_GALLERY).flatMap(([id, fotos]) => fotos.map((f) => [`galería de ${id}`, f.file] as const)),
   ...Object.entries(ESCAPADA_PHOTOS).map(([id, f]) => [`escapada ${id}`, f.file] as const),
+  ...Object.entries(AVION_PHOTOS).map(([id, f]) => [`escapada en avión ${id}`, f.file] as const),
   ...Object.entries(POOL_CREDITS).map(([id, f]) => [`banco ${id}`, f.file] as const),
 ];
 

@@ -31,6 +31,7 @@ import { filterEvents } from '../events/agenda';
 import { QUIZ_PATH } from '../domain/quiz';
 import { RECORRIDOS, RECORRIDOS_PATH, recorridoPath } from '../places/recorridos';
 import { ESCAPADAS, ESCAPADAS_PATH, escapadaFaq, escapadaPath, escapadasPorDistancia, lugarDe, provinciaDe, tiempoLabel } from '../escapadas/escapadas';
+import { AVION_PATH, ESCAPADAS_AVION, avionFaq, avionPath, avionPorVuelo } from '../escapadas/avion';
 import { EN_DAY_TRIPS_PATH, EN_DAY_TRIPS_TITLE, dayTrips, dayTripsDescription, dayTripsFaq } from '../escapadas/dayTripsEn';
 import { ESCAPADAS_FAQ } from '../pages/EscapadasPage';
 import { monthEvents, monthName, monthPath, monthSlug, monthSummary, monthsFor } from '../events/month';
@@ -1344,6 +1345,50 @@ export function seoPages(
         },
         faqLd(escapadaFaq(e).map((f) => ({ question: f.q, answer: f.a }))),
         crumbsLd([['Escapadas', ESCAPADAS_PATH], [e.nombre, escapadaPath(e.slug)]]),
+      ],
+      listed: true,
+    })),
+    // Escapadas en avión (dueño, 11/12/2026): destinos de Argentina con vuelo directo, para 2 a 4 días.
+    {
+      path: AVION_PATH,
+      file: 'escapadas/en-avion.html',
+      title: seoTitle([`Escapadas en avión desde Buenos Aires: ${ESCAPADAS_AVION.length} destinos de 2 a 4 días`, 'Escapadas en avión desde Buenos Aires'], SITE_NAME),
+      description: clip(`${ESCAPADAS_AVION.length} escapadas en avión dentro de Argentina para 2 a 4 días, con vuelo directo desde Buenos Aires y las cosas imperdibles de cada una: ${avionPorVuelo().map((e) => e.nombre).slice(0, 5).join(', ')} y más.`),
+      type: 'website',
+      jsonLd: [
+        {
+          '@context': 'https://schema.org',
+          '@type': 'ItemList',
+          name: 'Escapadas en avión desde Buenos Aires',
+          numberOfItems: ESCAPADAS_AVION.length,
+          itemListElement: avionPorVuelo().map((e, i) => ({ '@type': 'ListItem', position: i + 1, name: e.nombre, url: absoluteUrl(avionPath(e.slug)) })),
+        },
+        crumbsLd([['Escapadas', ESCAPADAS_PATH], ['En avión', AVION_PATH]]),
+      ],
+      listed: true,
+    },
+    ...ESCAPADAS_AVION.map<PageMeta>((e) => ({
+      path: avionPath(e.slug),
+      file: `escapadas/en-avion/${e.slug}.html`,
+      title: seoTitle(
+        [`Escapada a ${e.nombre} en avión: top cosas para hacer en ${e.dias} días`, `${e.nombre} en ${e.dias} días: qué hacer`, `Escapada a ${e.nombre}`],
+        SITE_NAME,
+      ),
+      description: clip(e.lead),
+      type: 'article' as const,
+      jsonLd: [
+        {
+          '@context': 'https://schema.org',
+          '@type': 'TouristDestination',
+          name: e.nombre,
+          description: e.lead,
+          url: absoluteUrl(avionPath(e.slug)),
+          geo: { '@type': 'GeoCoordinates', latitude: e.coords[0], longitude: e.coords[1] },
+          containedInPlace: { '@type': 'AdministrativeArea', name: `Provincia de ${e.provincia}, Argentina` },
+          includesAttraction: e.top.map((a) => ({ '@type': 'TouristAttraction', name: a.titulo })),
+        },
+        faqLd(avionFaq(e).map((f) => ({ question: f.q, answer: f.a }))),
+        crumbsLd([['Escapadas', ESCAPADAS_PATH], ['En avión', AVION_PATH], [e.nombre, avionPath(e.slug)]]),
       ],
       listed: true,
     })),
