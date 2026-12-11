@@ -41,7 +41,8 @@ Horas de Buenos Aires (UTC−3).
 - **11/12 — Canónicas duplicadas** (PR #11, `mismoPlan`; la otra ficha hace 301). 👤 Falta "Validar corrección" en Search Console.
 - **11/12 — Famoso por barrio:** feedback del dueño aplicado en tres vueltas (puntaje, rondas, "¿Quién soy?" con hitos
   reales de Wikipedia, inicio corto en el celular) y "jugo" estilo Duolingo (botones 3D, confeti, rachas; aprobado por el
-  dueño). Pendiente: que el dueño juegue y marque hitos flojos.
+  dueño). Ronda 3 con tantas cadenas por equipo como preguntas elegidas (2, 3 o 4; partida por defecto ≈39 min).
+  Pendiente: que el dueño juegue y marque hitos flojos.
 - **11/12 — Propuestas publicadas** (#8, #22, #23, #24): guía de piletas con tabla y FAQ, cuenta regresiva al 1/1, "Mandar
   al grupo" en fechas, findes de enero. CSS en el tope (11 kB): no sumar sin sacar otro. Medir en Search Console el 25/12.
 - **11/12 — Scorecard de producto** (`context/scorecard.md`, promedio 4,5; la Mejora diaria lo actualiza), **herramientas de

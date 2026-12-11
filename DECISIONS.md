@@ -10,6 +10,10 @@
   cartas que se dan vuelta al entrar, reloj que late en los últimos 10 s, rachas, intro de ronda y podio animados.
   Todo se apaga con "reducir movimiento" y sin dependencias nuevas.
 - Pregunta (11/12, ya publicado en 58bfee77): "¿Cómo te queda el juego con las animaciones?". Respuesta del dueño: "Me gusta".
+- Ronda 3, "¿Quién nació primero?" (dueño, 11/12): "Estaría bueno que sea el doble por equipo. Si la gente elige 2,
+  serían 2 por equipo, si 3, serían 3 por equipo, 4 sería 4 por equipo". Cada equipo juega tantas cadenas como preguntas
+  por equipo eligieron (antes 1, o 2 con 4 preguntas). La partida por defecto (2 equipos, 2 preguntas, 60 s) pasa de
+  unos 35 a unos 39 minutos.
 
 ## Planes repetidos con títulos parecidos: una sola ficha (11/12/2026, Search Console)
 

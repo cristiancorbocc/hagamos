@@ -252,8 +252,11 @@ export function mezclar<T>(arr: readonly T[], r: () => number): T[] {
   return a;
 }
 
-/** Cuántas cadenas tiene cada equipo en la ronda 3. */
-export const cadenasPorEquipo = (p: CantidadPreguntas) => (p === 4 ? 2 : 1);
+/**
+ * Cuántas cadenas tiene cada equipo en la ronda 3 (dueño, 11/12/2026: "si la gente elige 2, serían 2 por equipo, si 3,
+ * serían 3 por equipo, 4 sería 4 por equipo"; antes era 1, o 2 con 4 preguntas).
+ */
+export const cadenasPorEquipo = (p: CantidadPreguntas) => p;
 export const PARES_POR_CADENA = 8;
 /** Ronda 2: el doble de preguntas que el resto (dueño, 10/12/2026). */
 export const preguntasAnio = (p: CantidadPreguntas) => 2 * p;
@@ -457,13 +460,15 @@ export function ganadorDesempate(respuestas: { equipo: number; anio: number | nu
  * cuida famosoPorBarrio.exhaustivo.test.ts. Se acorta con menos preguntas por ronda, nunca sacando rondas.
  */
 export const MINUTOS_MINIMOS = 20;
-/** Preguntas por equipo en cada ronda con que arranca el armado (2 equipos a 60 s ≈ 35 minutos). */
+/** Preguntas por equipo en cada ronda con que arranca el armado (2 equipos a 60 s ≈ 39 minutos). */
 export const PREGUNTAS_POR_DEFECTO: CantidadPreguntas = 2;
 
 /** Minutos estimados (incluye explicaciones, resultados y marcadores; sin las pausas que se tome la mesa). */
 export function duracionEstimada(equipos: number, preguntas: CantidadPreguntas, tiempo: Tiempo): number {
   // Ronda 2 doble desde el 10/12/2026: cada pregunta extra suma unos 2 minutos (papel, carga y revelación).
-  const base = 3.17 * equipos * preguntas + 7.2 * preguntas + 0.8 * equipos + 6;
+  // Ronda 3 con tantas cadenas por equipo como preguntas desde el 11/12/2026: cada cadena de más suma unos 2 minutos.
+  const cadenasDeMas = equipos * (cadenasPorEquipo(preguntas) - (preguntas === 4 ? 2 : 1));
+  const base = 3.17 * equipos * preguntas + 7.2 * preguntas + 0.8 * equipos + 6 + 2 * cadenasDeMas;
   const factor = tiempo === 30 ? 0.85 : tiempo === 90 ? 1.15 : 1;
   return Math.round(base * factor);
 }
