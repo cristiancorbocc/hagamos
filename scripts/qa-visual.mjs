@@ -65,6 +65,7 @@ function pages() {
     // Inglés sin islas (PRO-04, 10/12/2026): el índice de guías del menú en inglés.
     '/en/guides',
     '/en/whats-on',
+    '/en/day-trips',
   ];
 }
 

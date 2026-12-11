@@ -1,6 +1,6 @@
 // Links del cuerpo de una página en inglés (auditoría PRO-04, 10/12/2026): quien lee en inglés no cae en castellano sin
-// aviso. Si la página tiene par en inglés, el link va ahí (ficha /en/places, recorrido /en/walks, la semana, la guía
-// traducida); si no, sigue a la de castellano y quien dibuja el link lo dice y le pone hrefLang="es".
+// aviso. Si la página tiene par en inglés, el link va ahí (ficha /en/places, recorrido /en/walks, la semana, Escapadas,
+// la guía traducida); si no, sigue a la de castellano y quien dibuja el link lo dice y le pone hrefLang="es".
 // Lo usan las guías en inglés (BlogPage), en un solo lugar para todos sus links. Se carga con el blog, no en la portada.
 import { postBySlug } from '../blog/posts';
 import { EN_PLACE_SLUGS } from '../places/enIds';
@@ -20,6 +20,7 @@ const TWINS: Readonly<Record<string, string>> = {
   '/recorridos': '/en/walks',
   '/blog': '/en/guides',
   '/agenda': '/en/whats-on',
+  '/escapadas': '/en/day-trips',
 };
 
 /**

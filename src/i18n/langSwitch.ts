@@ -42,6 +42,9 @@ export function otherLanguagePath(path: string): string {
   // La agenda y todo lo que cuelga de ella (hoy, finde, categorías, fichas) tienen su par en inglés en la semana (PRO-04).
   if (clean === '/en/whats-on') return '/agenda';
   if (clean === '/agenda' || clean.startsWith('/agenda/')) return '/en/whats-on';
+  // Escapadas y cada una de ellas tienen su par en inglés en la lista de /en/day-trips (PRO-04).
+  if (clean === '/en/day-trips') return '/escapadas';
+  if (clean === '/escapadas' || clean.startsWith('/escapadas/')) return '/en/day-trips';
   const enPlace = /^\/en\/places\/([a-z0-9-]+)$/.exec(clean)?.[1];
   if (enPlace) return `/lugares/${enPlace}`;
   if (clean === '/en/walks') return '/recorridos';

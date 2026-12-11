@@ -32,7 +32,7 @@ export const EN_FAQ = [
   },
   {
     q: 'Is Che, hagamos in English?',
-    a: `Part of it is: this visitor’s guide, this week’s agenda, ${EN_PLACE_IDS.length} places, ${WALKS.length} self-guided walks and ${visiblePosts(false, 'en').length} guides. Event titles and the rest of the site are in Spanish, but dates, venues and maps are easy to follow, and your browser can translate any page.`,
+    a: `Part of it is: this visitor’s guide, this week’s agenda, the day trips within 4 hours by car, ${EN_PLACE_IDS.length} places, ${WALKS.length} self-guided walks and ${visiblePosts(false, 'en').length} guides. Event titles and the rest of the site are in Spanish, but dates, venues and maps are easy to follow, and your browser can translate any page.`,
   },
   {
     q: 'What day is best for San Telmo?',
@@ -140,6 +140,11 @@ function EnPlacesIndex() {
                 </li>
               ))}
             </ul>
+            {s === 'Day trips' && (
+              <p>
+                <Link to="/en/day-trips">All day trips within 4 hours by car</Link>, from the closest to the farthest.
+              </p>
+            )}
           </section>
         );
       })}
@@ -339,6 +344,17 @@ export function EnglishPage() {
       <p className="blog-cta">
         <Link to="/en/whats-on" className="btn btn--primary">
           See what’s on this week
+        </Link>
+      </p>
+
+      <h2 id="day-trips">Day trips from Buenos Aires</h2>
+      <p>
+        Country towns, lakes, rivers, the Delta and places to do something different, all within 4 hours by car: our list
+        goes from the closest to the farthest, with the drive time and which ones you can also reach by train, bus or boat.
+      </p>
+      <p className="blog-cta">
+        <Link to="/en/day-trips" className="btn btn--secondary">
+          See day trips
         </Link>
       </p>
 

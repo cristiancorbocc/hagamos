@@ -29,7 +29,8 @@ import { startDateTime } from '../events/times';
 import { filterEvents } from '../events/agenda';
 import { QUIZ_PATH } from '../domain/quiz';
 import { RECORRIDOS, RECORRIDOS_PATH, recorridoPath } from '../places/recorridos';
-import { ESCAPADAS, ESCAPADAS_PATH, escapadaFaq, escapadaPath, escapadasPorDistancia, tiempoLabel } from '../escapadas/escapadas';
+import { ESCAPADAS, ESCAPADAS_PATH, escapadaFaq, escapadaPath, escapadasPorDistancia, lugarDe, provinciaDe, tiempoLabel } from '../escapadas/escapadas';
+import { EN_DAY_TRIPS_PATH, EN_DAY_TRIPS_TITLE, dayTrips, dayTripsDescription, dayTripsFaq } from '../escapadas/dayTripsEn';
 import { ESCAPADAS_FAQ } from '../pages/EscapadasPage';
 import { monthEvents, monthName, monthPath, monthSlug, monthSummary, monthsFor } from '../events/month';
 import { barrioOf, barrioSlug, zoneOf } from '../events/zones';
@@ -1279,6 +1280,8 @@ export function seoPages(
       title: seoTitle(`Escapadas cerca de Buenos Aires: ${ESCAPADAS.length} planes a menos de 4 horas`, SITE_NAME),
       description: clip(`${ESCAPADAS.length} escapadas desde Buenos Aires para el día o el finde, con distancia y tiempo en auto: ${escapadasPorDistancia().map((e) => e.nombre).slice(0, 6).join(', ')} y más.`),
       type: 'website',
+      // Su par en inglés (PRO-04): /en/day-trips.
+      alternates: langAlternates(ESCAPADAS_PATH, EN_DAY_TRIPS_PATH),
       jsonLd: [
         {
           '@context': 'https://schema.org',
@@ -1306,7 +1309,7 @@ export function seoPages(
           description: e.lead,
           url: absoluteUrl(escapadaPath(e.slug)),
           geo: { '@type': 'GeoCoordinates', latitude: e.coords[0], longitude: e.coords[1] },
-          containedInPlace: { '@type': 'AdministrativeArea', name: `${e.partido}, provincia de Buenos Aires` },
+          containedInPlace: { '@type': 'AdministrativeArea', name: `${lugarDe(e)}, provincia de ${provinciaDe(e)}` },
           includesAttraction: e.actividades.map((a) => ({ '@type': 'TouristAttraction', name: a.titulo })),
         },
         faqLd(escapadaFaq(e).map((f) => ({ question: f.q, answer: f.a }))),
@@ -1314,6 +1317,31 @@ export function seoPages(
       ],
       listed: true,
     })),
+    // Escapadas en inglés (PRO-04, 10/12/2026): salen solas de los datos de cada escapada, de la más cerca a la más lejos.
+    ((): PageMeta => {
+      const d = dayTrips();
+      return {
+        path: EN_DAY_TRIPS_PATH,
+        file: 'en/day-trips.html',
+        title: seoTitle(`${EN_DAY_TRIPS_TITLE}: ${d.total} getaways within 4 hours by car`, SITE_NAME),
+        description: clip(dayTripsDescription(d)),
+        type: 'website',
+        lang: 'en',
+        alternates: langAlternates(ESCAPADAS_PATH, EN_DAY_TRIPS_PATH),
+        jsonLd: [
+          {
+            '@context': 'https://schema.org',
+            '@type': 'ItemList',
+            name: EN_DAY_TRIPS_TITLE,
+            numberOfItems: d.total,
+            itemListElement: d.trips.map((e, i) => ({ '@type': 'ListItem', position: i + 1, name: e.nombre, url: absoluteUrl(escapadaPath(e.slug)) })),
+          },
+          faqLd(dayTripsFaq(d).map((f) => ({ question: f.q, answer: f.a }))),
+          crumbsLd([['Day trips', EN_DAY_TRIPS_PATH]], true),
+        ],
+        listed: true,
+      };
+    })(),
     {
       path: QUIZ_PATH,
       file: 'que-plan-va-con-vos.html',
@@ -1566,6 +1594,7 @@ export function llmsTxt(missions: readonly Mission[], events: readonly AgendaEve
     `- [Best places to visit in Buenos Aires](${absoluteUrl(EN_PLACES_PATH)}): ${EN_PLACE_IDS.length} places with a page each in English: sights, parks, museums, historic cafés, steakhouses, pizza, jazz, tango and day trips.`,
     `- [Walking routes in Buenos Aires](${absoluteUrl(WALKS_PATH)}): ${WALKS.length} self-guided days by neighborhood, with stops in order and the route on the map: ${WALKS.map((w) => `[${w.title}](${absoluteUrl(walkPath(w.slug))})`).join(', ')}.`,
     `- [${EN_WHATS_ON_TITLE}](${absoluteUrl(EN_WHATS_ON_PATH)}): this week’s agenda in English (today and the next 6 days), updated every day: each event with its title as the source publishes it, category, neighborhood and dates, and a link to its page with the source. No times or prices.`,
+    `- [${EN_DAY_TRIPS_TITLE}](${absoluteUrl(EN_DAY_TRIPS_PATH)}): ${dayTrips().total} day trips and weekend getaways within 4 hours by car, closest first, from the same data as the Spanish site and updated with it: drive time and distance by road from the Obelisco (OpenStreetMap, without traffic), what each one is good for (a day, a weekend or a long weekend), lake or river, whether you can also get there by train, bus or boat, and its district and province. Names stay in Spanish and each one links to its full page in Spanish with sources.`,
     `- [${EN_GUIDES_TITLE}](${absoluteUrl(EN_GUIDES_PATH)}): index of every guide in English, listed one by one below.`,
     ...POSTS.filter((p) => p.status === 'published' && postLang(p) === 'en')
       .sort((a, b) => (b.updated ?? b.published).localeCompare(a.updated ?? a.published))

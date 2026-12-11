@@ -36,6 +36,10 @@ describe('idioma de cada página y su equivalente', () => {
     expect(otherLanguagePath('/agenda')).toBe('/en/whats-on');
     expect(otherLanguagePath('/agenda/hoy')).toBe('/en/whats-on');
     expect(otherLanguagePath('/en/whats-on')).toBe('/agenda');
-    expect(otherLanguagePath('/escapadas')).toBe('/en');
+    // Escapadas y cada escapada: su par en inglés es /en/day-trips (PRO-04, 10/12/2026).
+    expect(otherLanguagePath('/escapadas')).toBe('/en/day-trips');
+    expect(otherLanguagePath('/escapadas/tigre')).toBe('/en/day-trips');
+    expect(otherLanguagePath('/en/day-trips')).toBe('/escapadas');
+    expect(otherLanguagePath('/juegos')).toBe('/en');
   });
 });

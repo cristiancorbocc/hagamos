@@ -240,6 +240,7 @@ export type Route =
   | { name: 'search' }
   | { name: 'en'; place?: string; list?: boolean; walks?: boolean; walk?: string }
   | { name: 'en-whats-on' }
+  | { name: 'en-day-trips' }
   | { name: 'legal'; page: string }
   | { name: 'not-found' };
 
@@ -291,6 +292,8 @@ export function matchRoute(path: string): Route {
   if (clean === '/en/guides') return { name: 'blog', en: true };
   // Qué hay esta semana, en inglés (PRO-04): sale solo de la agenda de la semana.
   if (clean === '/en/whats-on') return { name: 'en-whats-on' };
+  // Escapadas en inglés (PRO-04): salen solas de los datos de cada escapada.
+  if (clean === '/en/day-trips') return { name: 'en-day-trips' };
   if (clean === '/quienes-somos' || clean === '/privacidad' || clean === '/terminos' || clean === '/contacto' || clean === '/fotosbuenosaires') return { name: 'legal', page: clean.slice(1) };
   if (clean === '/lugares') return { name: 'places' };
   const tipo = /^\/lugares\/tipo\/([a-z0-9-]+)$/.exec(clean);

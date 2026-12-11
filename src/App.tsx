@@ -31,6 +31,7 @@ const LazyLegal = lazy(() => import('./pages/LegalPages').then((m) => ({ default
 const LazyMonth = lazy(() => import('./pages/MonthPage').then((m) => ({ default: m.MonthPage })));
 const LazyEnglish = lazy(() => import('./pages/EnglishPage').then((m) => ({ default: m.EnglishRoute })));
 const LazyEnWhatsOn = lazy(() => import('./pages/EnWhatsOnPage').then((m) => ({ default: m.EnWhatsOnPage })));
+const LazyEnDayTrips = lazy(() => import('./pages/EnDayTripsPage').then((m) => ({ default: m.EnDayTripsPage })));
 // Mapa (con la lista de lugares y sus coordenadas): se baja solo al abrirlo.
 const LazyMap = lazy(() => import('./pages/MapPage').then((m) => ({ default: m.MapPage })));
 const LazyRecorridos = lazy(() => import('./pages/RecorridosPage').then((m) => ({ default: m.RecorridosPage })));
@@ -238,6 +239,14 @@ function RoutePage({ route }: { route: ReturnType<typeof matchRoute> }) {
     }
     case 'en-whats-on': {
       const P = ssrComponents.EnWhatsOn ?? LazyEnWhatsOn;
+      return (
+        <Suspense fallback={<p role="status">Loading…</p>}>
+          <P />
+        </Suspense>
+      );
+    }
+    case 'en-day-trips': {
+      const P = ssrComponents.EnDayTrips ?? LazyEnDayTrips;
       return (
         <Suspense fallback={<p role="status">Loading…</p>}>
           <P />

@@ -43,6 +43,7 @@ describe('enLink: el par en inglés de un link', () => {
     expect(enLink('/recorridos')).toEqual({ to: '/en/walks', spanish: false });
     expect(enLink('/agenda')).toEqual({ to: '/en/whats-on', spanish: false });
     expect(enLink('/blog')).toEqual({ to: '/en/guides', spanish: false });
+    expect(enLink('/escapadas')).toEqual({ to: '/en/day-trips', spanish: false });
     // Una guía en castellano con su versión en inglés publicada.
     expect(enLink('/blog/que-hacer-en-palermo')).toEqual({ to: '/blog/things-to-do-in-palermo', spanish: false });
     // El ancla de la página en castellano no pasa: en inglés los ids son otros.
@@ -59,6 +60,7 @@ describe('enLink: el par en inglés de un link', () => {
     const sinFicha = PLACES.find((p) => !EN_PLACE_SLUGS.includes(p.id))!;
     expect(enLink(`/lugares/${sinFicha.id}`)).toEqual({ to: `/lugares/${sinFicha.id}`, spanish: true });
     expect(enLink('/agenda/hoy')).toEqual({ to: '/agenda/hoy', spanish: true });
+    expect(enLink('/escapadas/tigre')).toEqual({ to: '/escapadas/tigre', spanish: true });
     expect(enLink('/mapa')).toEqual({ to: '/mapa', spanish: true });
     // Guía en castellano sin versión en inglés.
     expect(enLink('/blog/que-hacer-con-chicos-en-buenos-aires')).toEqual({ to: '/blog/que-hacer-con-chicos-en-buenos-aires', spanish: true });

@@ -15,7 +15,10 @@ export interface Actividad {
 export interface Escapada {
   slug: string;
   nombre: string;
-  /** Partido o localidad de referencia. */
+  /**
+   * Partido o localidad de referencia. Fuera de la provincia de Buenos Aires termina en la provincia: "Rosario, Santa
+   * Fe" (`provinciaDe` la lee de ahí; la usan los datos estructurados y /en/day-trips).
+   */
   partido: string;
   /** Respuesta primero: qué es y para quién (25 a 60 palabras). */
   lead: string;
@@ -70,6 +73,27 @@ export function tiempoLabel(min: number): string {
   const h = Math.floor(m / 60);
   const r = m % 60;
   return r ? `${h} h ${r} min` : `${h} ${h === 1 ? 'hora' : 'horas'}`;
+}
+
+/** Provincias argentinas fuera de Buenos Aires, como se escriben al final de `partido`. */
+const OTRAS_PROVINCIAS = [
+  'Catamarca', 'Chaco', 'Chubut', 'Córdoba', 'Corrientes', 'Entre Ríos', 'Formosa', 'Jujuy', 'La Pampa', 'La Rioja', 'Mendoza',
+  'Misiones', 'Neuquén', 'Río Negro', 'Salta', 'San Juan', 'San Luis', 'Santa Cruz', 'Santa Fe', 'Santiago del Estero',
+  'Tierra del Fuego', 'Tucumán',
+];
+
+/** Provincia de la escapada: la que cierra `partido` ("Rosario, Santa Fe") o, si no nombra otra, Buenos Aires. */
+export function provinciaDe(e: Pick<Escapada, 'partido'>): string {
+  const ultima = e.partido.split(',').pop()!.trim();
+  return OTRAS_PROVINCIAS.includes(ultima) ? ultima : 'Buenos Aires';
+}
+
+/** `partido` sin la provincia: "Rosario, Santa Fe" → "Rosario"; "González Catán, La Matanza" queda igual. */
+export function lugarDe(e: Pick<Escapada, 'partido'>): string {
+  const partes = e.partido.split(',').map((x) => x.trim());
+  const sinProvincia = provinciaDe(e) === 'Buenos Aires' ? partes : partes.slice(0, -1);
+  // Una ciudad que se llama como su provincia ("Santa Fe") queda con su nombre.
+  return (sinProvincia.length > 0 ? sinProvincia : partes).join(', ');
 }
 
 export const ESCAPADAS: readonly Escapada[] = [
