@@ -39,8 +39,11 @@ export function FechasQueVienen({ today, excluir, titulo = 'Fechas que vienen', 
           <li key={c.key}>{c}</li>
         ))}
       </ul>
+      {/* Como botón (11/12/2026): un link de texto suelto medía menos de 24 px en el celular y frenaba qa:flujos. */}
       <p>
-        <Link to="/agenda/findes-largos">Todos los fines de semana largos</Link>
+        <Link to="/agenda/findes-largos" className="btn btn--chip" data-ev="explore" data-ev-id="findes-largos" data-ev-label={donde}>
+          Todos los fines de semana largos
+        </Link>
       </p>
     </nav>
   );

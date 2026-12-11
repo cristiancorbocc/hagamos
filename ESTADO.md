@@ -48,6 +48,7 @@ Horas de Buenos Aires (UTC−3).
 
 ## Pendiente (responsable: Claude salvo 👤)
 
+- 👤 **CI de main en rojo (qa:flujos) desde las 17:48 UTC del 11/12:** arreglo listo en un PR aparte (portada rehecha al hidratar por "Planes a menos de 2 km" y link de 24 px en "Fechas que vienen"; detalle en DECISIONS.md). Falta el OK del dueño para sumarlo a main.
 - 👤 **Video de presentación** (`public/redes/v/presentacion-*.mp4`; se rehace con `scripts/social/presentacion.mjs todo`): falta el OK del dueño; después lo fija en los perfiles y como tráiler de YouTube.
 - 👤 Lo que espera al dueño, con pasos: `content/orquestador/pendientes-dueno.md` (la prueba con dos mesas). 👤 "Validar corrección" de canónicas en Search Console. 👤 Mails de GitHub a chehagamos@: lo cambia el dueño.
 - 👤 Vencimientos: `GH_SECRETS_TOKEN` (renovar-tokens-redes) 06/12/2027 y token del Worker `reloj-redes` 03/12/2027. Avisar al dueño el 03/11/2027 (RED-20).
