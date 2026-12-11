@@ -1,5 +1,11 @@
 # DECISIONS — MVP local HAGAMOS (2026-11-10)
 
+## Monetización: las 3 decisiones (11/12/2026, dueño: "Sí, las 3")
+
+- **Orden confirmado:** afiliados ahora → Destacados para salas y lugares (con 5.000 personas por mes) → licencia para hoteles y anfitriones (con Destacados andando y la marca registrada). Sin publicidad de terceros ni cobros a la gente; todo lo pago marcado y sin cambiar el orden de las recomendaciones.
+- **Civitatis primero:** el dueño se da de alta y pasa solo el código de afiliado; Claude pone los links marcados, actualiza la privacidad y mide `affiliate_click`. Si un programa no da un clic en 60 días, sale.
+- **INPI antes de cobrar:** buscar "Che, hagamos" y "Hagamos" en el buscador de marcas y presentar en clases 41 y 35 (a confirmar). Documento: https://claude.ai/artifact/XQbjCuEFMjYkfhV8mAH2f1 (privado).
+
 ## CI de main en rojo por qa:flujos: arreglo en la portada (11/12/2026)
 - Desde las 17:48 UTC del 11/12 el control de main fallaba en `npm run qa:flujos` (lint, tests, build y peso pasaban):
   1. "El navegador reusa el HTML pre-armado": la portada (`/`) se rehacía al hidratar. Lo causó "Planes a menos de

@@ -51,6 +51,7 @@ Horas de Buenos Aires (UTC−3).
 
 - 👤 **Video de presentación** (`public/redes/v/presentacion-*.mp4`; se rehace con `scripts/social/presentacion.mjs todo`): falta el OK del dueño; después lo fija en los perfiles y como tráiler de YouTube.
 - 👤 Lo que espera al dueño, con pasos: `content/orquestador/pendientes-dueno.md` (la prueba con dos mesas). 👤 "Validar corrección" de canónicas en Search Console. 👤 Mails de GitHub a chehagamos@: lo cambia el dueño.
+- 👤 **Monetización (sí a las 3, 11/12):** alta en el programa de afiliados de Civitatis y pasar solo el código; buscar el nombre en el INPI y mandar captura antes de presentar (clases 41 y 35).
 - 👤 Vencimientos: `GH_SECRETS_TOKEN` (renovar-tokens-redes) 06/12/2027 y token del Worker `reloj-redes` 03/12/2027. Avisar al dueño el 03/11/2027 (RED-20).
 - **Ciclo semanal que se cierra solo (11/12/2026)**: las pruebas son datos en `context/ciclo-semanal.json`; cada lunes `semanal.mjs` cierra las vencidas (se queda / se repite / se descarta / sin dato), lo escribe en el .md y en `learnings-log.md`, anota la regla como pendiente de aplicar y propone pruebas para los números bajo meta sin prueba (`--hoy AAAA-MM-DD --simular` para probar).
 - **Pruebas del ciclo semanal** (`context/ciclo-semanal.md`): P1 piletas cierra 14/12; P2 botón grupo 18/12; P3 collage y giro 3D con la clásica 26/12; P4 redes→sitio (línea base 10 personas/semana, umbral ≥ 25) 18/12; P5 corte corto Reels/Shorts 18/12.
