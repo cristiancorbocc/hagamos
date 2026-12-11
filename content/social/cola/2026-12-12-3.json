@@ -1,0 +1,164 @@
+{
+  "date": "2026-12-12",
+  "publishAt": "08:00",
+  "pillar": "Plan para hoy",
+  "estilo": "papel",
+  "link": "https://www.chehagamos.com/lugares/jardin-japones",
+  "barrio": "Palermo",
+  "formatoEditorial": "mapa-barrio",
+  "motor": {
+    "modo": "iteracion",
+    "iteracion": {
+      "parametro": "barrio",
+      "valor": "Palermo"
+    }
+  },
+  "sources": [
+    "src/places/places.ts#jardin-japones",
+    "src/places/details.ts#jardin-japones",
+    "src/places/places.ts#rosedal",
+    "src/places/details.ts#rosedal",
+    "src/places/places.ts#planetario",
+    "src/places/details.ts#planetario",
+    "src/places/places.ts#jardin-botanico",
+    "src/places/details.ts#jardin-botanico",
+    "src/places/places.ts#malba",
+    "src/places/details.ts#malba"
+  ],
+  "contexto": {
+    "dia_semana": "sábado",
+    "es_feriado": false,
+    "vispera_feriado": false,
+    "finde_largo": false,
+    "finde_xl": false,
+    "dias_libres_restantes": 1,
+    "after_office_ok": false,
+    "clima_caba": null,
+    "mood_calendario": "sabado",
+    "angulo": "Sábado: planes de día y la salida de la noche.",
+    "serie": "finde-en-caba",
+    "franja": "mañana"
+  },
+  "portada": {
+    "familia": "B",
+    "variante": "tipo-papel"
+  },
+  "experimento": {
+    "hipotesis": "Un mapa de Palermo verde, de parque en parque, que afirma el sábado, se guarda más que una lista suelta.",
+    "cambio": "Mapa de Palermo con cinco paradas al aire libre y de museo, gancho que afirma un sábado, a las 08:00"
+  },
+  "slides": [
+    {
+      "kind": "cover",
+      "title": "Un sábado en Palermo: no te pierdas esto",
+      "subtitle": "5 paradas entre parques y museos"
+    },
+    {
+      "kind": "item",
+      "title": "Jardín Japonés",
+      "lines": [
+        "Estanque con carpas, puentes y cascadas.",
+        "Un plan tranquilo en los Bosques de Palermo."
+      ],
+      "grafico": true,
+      "lugar": "jardin-japones",
+      "barrio": "Palermo"
+    },
+    {
+      "kind": "item",
+      "title": "Rosedal",
+      "lines": [
+        "Miles de rosales junto al lago.",
+        "Temprano hay menos gente."
+      ],
+      "grafico": true,
+      "lugar": "rosedal",
+      "barrio": "Palermo",
+      "evitar": "Llegar tarde en fin de semana"
+    },
+    {
+      "kind": "item",
+      "title": "Planetario Galileo Galilei",
+      "lines": [
+        "El edificio con forma de nave espacial.",
+        "Funciones en la cúpula."
+      ],
+      "grafico": true,
+      "lugar": "planetario",
+      "barrio": "Palermo",
+      "evitar": "Ir sin sacar entradas antes"
+    },
+    {
+      "kind": "item",
+      "title": "Jardín Botánico",
+      "lines": [
+        "Miles de especies e invernaderos de hierro y vidrio.",
+        "Sombra para caminar."
+      ],
+      "grafico": true,
+      "lugar": "jardin-botanico",
+      "barrio": "Palermo"
+    },
+    {
+      "kind": "item",
+      "title": "MALBA",
+      "lines": [
+        "Arte latinoamericano moderno y contemporáneo.",
+        "Tiene cine propio."
+      ],
+      "grafico": true,
+      "lugar": "malba",
+      "barrio": "Palermo"
+    },
+    {
+      "kind": "closing",
+      "title": "Guardalo y andá",
+      "subtitle": "Más lugares en chehagamos.com"
+    }
+  ],
+  "instagram": {
+    "format": "reel",
+    "caption": "Un sábado en Palermo: cinco paradas entre parques y museos.\n\nJardín Japonés: estanque con carpas, puentes y cascadas\nRosedal: miles de rosales junto al lago; temprano hay menos gente\nPlanetario Galileo Galilei: el edificio con forma de nave espacial, con funciones en la cúpula\nJardín Botánico: invernaderos de hierro y vidrio y sombra para caminar\nMALBA: arte latinoamericano moderno y contemporáneo, con cine propio\n\nLas funciones del Planetario suelen agotarse los fines de semana. Confirmá días y horarios en la fuente. Guardalo antes de ir.\n\nMás en chehagamos.com (link en la bio).\n\n#buenosaires #palermo #quehacerenbuenosaires",
+    "alt": [
+      "Portada: un sábado en Palermo, cinco paradas entre parques y museos.",
+      "Jardín Japonés, con estanque, puentes y cascadas.",
+      "Rosedal, con miles de rosales junto al lago.",
+      "Planetario Galileo Galilei, el edificio con forma de nave espacial.",
+      "Jardín Botánico, con invernaderos de hierro y vidrio.",
+      "MALBA, museo de arte latinoamericano.",
+      "Cierre: guardalo y andá. Más lugares en chehagamos.com."
+    ]
+  },
+  "tiktok": {
+    "format": "photo",
+    "title": "Un sábado en Palermo: 5 paradas verdes",
+    "caption": "Jardín Japonés, Rosedal, Planetario, Jardín Botánico y MALBA. Guardalo. Más en chehagamos.com #buenosaires #palermo #quehacerenbuenosaires"
+  },
+  "youtube": {
+    "title": "5 paradas para un sábado en Palermo, Buenos Aires #Shorts",
+    "description": "Cinco paradas de Palermo: Jardín Japonés, Rosedal, Planetario, Jardín Botánico y MALBA. Más: https://www.chehagamos.com/lugares/jardin-japones\n\n#buenosaires #palermo"
+  },
+  "facebook": {
+    "text": "Un sábado en Palermo: Jardín Japonés, Rosedal, Planetario, Jardín Botánico y MALBA. Las funciones del Planetario suelen agotarse los fines de semana; confirmá días y horarios en la fuente. Guardalo antes de ir. Más: https://www.chehagamos.com/lugares/jardin-japones"
+  },
+  "voz": {
+    "quien": "elena",
+    "cierre": "innovar",
+    "perfil": "aprobada",
+    "bloques": [
+      "¿Sábado de parque? Palermo tiene cinco paradas, pero con un truco: ir temprano.",
+      "El *Jardín Japonés*, con carpas y puentes.",
+      "Después, el *Rosedal*, mejor temprano.",
+      "El *Planetario*, la nave espacial de Palermo, con entradas antes.",
+      "El *Botánico*, con invernaderos de hierro.",
+      "Y el *MALBA*, con cine propio."
+    ]
+  },
+  "hilo": {
+    "serie": "finde-en-caba",
+    "nombre": "Finde en CABA",
+    "posicion": 1,
+    "total": 6,
+    "rol": "abre"
+  }
+}

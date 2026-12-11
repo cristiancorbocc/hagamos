@@ -1,0 +1,13 @@
+{
+  "fotos": [],
+  "maxUpscale": 1.15,
+  "guion": "0f2cc3ee6cd566b9",
+  "at": "2026-12-11T09:15:57.330Z",
+  "zonas": "2026-12-08-mapa-real",
+  "zonaSegura": [],
+  "sinMapa": [
+    "jardin-japones",
+    "planetario",
+    "malba"
+  ]
+}

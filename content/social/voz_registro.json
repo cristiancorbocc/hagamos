@@ -1,6 +1,6 @@
 {
   "_que_es": "Registro vivo de la voz de los videos (dueño, 06/12/2026: 'me encantó el cierre, no quiero que sea siempre el mismo; que vayas aprendiendo lo que funciona e iterándolo, humanizando mucho más la voz'). Cierres y perfiles de voz con estado ALWAYS_ON / TESTING / ARCHIVED, como content/social/formatos_activos.json. Lo usa scripts/social/voz-evolutiva.mjs; analyze-learnings.mjs carga pruebas y score; evolve-formats.mjs gradúa o archiva los lunes. \"voces\": quién habla (Elena fija al 70 %, el 30 % rota entre las de prueba; dueño 07/12/2026).",
-  "actualizado": "2026-12-10",
+  "actualizado": "2026-12-11",
   "cierres": [
     {
       "id": "innovar",
@@ -11,9 +11,9 @@
       ],
       "estado": "ALWAYS_ON",
       "pruebas_realizadas": 2,
-      "score_promedio": 0,
+      "score_promedio": 2,
       "origen": "aprobado por el dueño en la referencia final (06/12/2026: 'me encantó el cierre')",
-      "piezas_con_datos": 0
+      "piezas_con_datos": 1
     },
     {
       "id": "no-sea-lo-mismo",
@@ -23,7 +23,7 @@
         "no sea lo mismo"
       ],
       "estado": "TESTING",
-      "pruebas_realizadas": 2,
+      "pruebas_realizadas": 0,
       "score_promedio": 0,
       "origen": "variante del 06/12/2026: retoma el gancho de cortar la rutina",
       "piezas_con_datos": 0
@@ -36,8 +36,8 @@
         "te lo tiramos"
       ],
       "estado": "TESTING",
-      "pruebas_realizadas": 0,
-      "score_promedio": null,
+      "pruebas_realizadas": 2,
+      "score_promedio": 0,
       "origen": "variante del 06/12/2026: el tono de la web ('te tiro tres planes al toque')",
       "piezas_con_datos": 0
     },
@@ -49,10 +49,10 @@
         "sin vueltas"
       ],
       "estado": "TESTING",
-      "pruebas_realizadas": 1,
-      "score_promedio": 0,
+      "pruebas_realizadas": 3,
+      "score_promedio": 1,
       "origen": "variante del 06/12/2026: 'sin registrarte, sin vueltas' de la portada del sitio",
-      "piezas_con_datos": 0
+      "piezas_con_datos": 1
     },
     {
       "id": "mandaselo",
@@ -62,8 +62,8 @@
         "mandáselo al grupo"
       ],
       "estado": "TESTING",
-      "pruebas_realizadas": 0,
-      "score_promedio": null,
+      "pruebas_realizadas": 1,
+      "score_promedio": 0,
       "origen": "variante del 06/12/2026: pide guardado y compartido, lo que más pesa en el índice",
       "piezas_con_datos": 0
     }
@@ -95,10 +95,10 @@
         "pausa": 0.04
       },
       "estado": "ALWAYS_ON",
-      "pruebas_realizadas": 3,
-      "score_promedio": 0,
+      "pruebas_realizadas": 6,
+      "score_promedio": 0.5,
       "origen": "aprobada por el dueño el 06/12/2026; con una variación mínima frase a frase para que no suene calcada",
-      "piezas_con_datos": 0
+      "piezas_con_datos": 1
     },
     {
       "id": "charla",
@@ -126,7 +126,7 @@
         "pausa": 0.08
       },
       "estado": "TESTING",
-      "pruebas_realizadas": 2,
+      "pruebas_realizadas": 1,
       "score_promedio": 0,
       "origen": "06/12/2026: humanizar la voz (más variación frase a frase)",
       "piezas_con_datos": 0
@@ -157,10 +157,10 @@
         "pausa": 0.05
       },
       "estado": "TESTING",
-      "pruebas_realizadas": 0,
-      "score_promedio": null,
+      "pruebas_realizadas": 1,
+      "score_promedio": 4,
       "origen": "06/12/2026: probar si más energía sostiene la retención",
-      "piezas_con_datos": 0
+      "piezas_con_datos": 1
     }
   ],
   "voces": [
@@ -171,10 +171,10 @@
       "lider": "elena",
       "fija": true,
       "estado": "ALWAYS_ON",
-      "pruebas_realizadas": 0,
-      "score_promedio": null,
+      "pruebas_realizadas": 5,
+      "score_promedio": 1.4,
       "origen": "dueño 07/12/2026: \"Siempre Elena primero 70%, luego 30% rotando con otras voces\"",
-      "piezas_con_datos": 0
+      "piezas_con_datos": 2
     },
     {
       "id": "tomas",
@@ -182,8 +182,8 @@
       "motor": "edge",
       "lider": "tomas",
       "estado": "TESTING",
-      "pruebas_realizadas": 0,
-      "score_promedio": null,
+      "pruebas_realizadas": 1,
+      "score_promedio": 0,
       "origen": "rotación de prueba 07/12/2026",
       "piezas_con_datos": 0
     },
@@ -193,8 +193,8 @@
       "motor": "chatterbox",
       "ref": null,
       "estado": "TESTING",
-      "pruebas_realizadas": 0,
-      "score_promedio": null,
+      "pruebas_realizadas": 1,
+      "score_promedio": 0,
       "origen": "rotación de prueba 07/12/2026",
       "piezas_con_datos": 0
     },
@@ -204,8 +204,8 @@
       "motor": "chatterbox",
       "ref": "scripts/social/voz-ref/duo.wav",
       "estado": "TESTING",
-      "pruebas_realizadas": 0,
-      "score_promedio": null,
+      "pruebas_realizadas": 1,
+      "score_promedio": 0,
       "origen": "rotación de prueba 07/12/2026",
       "piezas_con_datos": 0
     }
