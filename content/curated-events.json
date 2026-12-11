@@ -533,28 +533,6 @@
     "fetchedAt": "2026-12-03"
   },
   {
-    "id": "cur-gorriones-oro-y-gris-cooperacion",
-    "title": "Gorriones presenta Oro y Gris",
-    "description": "Show por el disco homenaje a Mariano Mores, que recorre su obra como pianista, arreglador y compositor, con un cantor invitado. Para amantes del tango.",
-    "category": "Música",
-    "venue": "Centro Cultural de la Cooperación, sala Osvaldo Pugliese",
-    "address": "Av. Corrientes 1543",
-    "barrio": "San Nicolás",
-    "lat": null,
-    "lng": null,
-    "free": null,
-    "start": "2026-12-10",
-    "end": "2026-12-10",
-    "days": [
-      "2026-12-10"
-    ],
-    "schedule": "Jueves 10 de diciembre a las 21.",
-    "sourceUrl": "https://www.centrocultural.coop/eventos/gorriones",
-    "sourceName": "Centro Cultural de la Cooperación Floreal Gorini",
-    "sourceLicense": "Verificado por Che, hagamos en la fuente oficial",
-    "fetchedAt": "2026-12-03"
-  },
-  {
     "id": "cur-el-campo-en-mi-extraordinaria-ccr",
     "title": "El campo en mí + Extraordinaria",
     "description": "Doble proyección de la directora Tamara Mesri: el cortometraje Extraordinaria, sobre una superheroína retirada de 75 años, y el documental El campo en mí, sobre la vida de su abuela.",
@@ -575,28 +553,6 @@
     "schedule": "Jueves 3, 10 y 17 de diciembre a las 18. Entrada libre y gratuita, sujeta a la capacidad de la sala; las reservas se hacen en Entradas BA.",
     "sourceUrl": "https://linda.buenosaires.gob.ar/eventos/el-campo-en-mi-proyeccion-del-cortometraje-extraordinaria",
     "sourceName": "Centro Cultural Recoleta (Gobierno de la Ciudad)",
-    "sourceLicense": "Verificado por Che, hagamos en la fuente oficial",
-    "fetchedAt": "2026-12-03"
-  },
-  {
-    "id": "cur-genetics-trick-of-the-tail-coliseo",
-    "title": "Genetics: A Trick of the Tail, 50 aniversario",
-    "description": "Tributo que toca completo el disco de Genesis en vivo, con músicos invitados. Para fans del rock progresivo.",
-    "category": "Música",
-    "venue": "Teatro Coliseo",
-    "address": "Marcelo T. de Alvear 1125",
-    "barrio": "Retiro",
-    "lat": null,
-    "lng": null,
-    "free": null,
-    "start": "2026-12-10",
-    "end": "2026-12-10",
-    "days": [
-      "2026-12-10"
-    ],
-    "schedule": "Jueves 10 de diciembre a las 21.",
-    "sourceUrl": "https://www.teatrocoliseo.org.ar/genetics-trick-of-the-tail-50-aniversario-jueves-10-de-diciembre-21h-2026/",
-    "sourceName": "Teatro Coliseo",
     "sourceLicense": "Verificado por Che, hagamos en la fuente oficial",
     "fetchedAt": "2026-12-03"
   },
@@ -803,25 +759,6 @@
     "fetchedAt": "2026-12-03"
   },
   {
-    "id": "cur-mana-vivir-sin-aire-river-2026",
-    "title": "Maná: Vivir sin aire tour",
-    "description": "La banda mexicana de rock latino toca en el estadio de River Plate en Núñez, con su gira Vivir sin aire.",
-    "category": "Música",
-    "venue": "Estadio River Plate",
-    "address": "Av. Figueroa Alcorta 7597",
-    "barrio": "Núñez",
-    "lat": null,
-    "lng": null,
-    "free": null,
-    "start": "2026-12-10",
-    "end": "2026-12-10",
-    "schedule": "Jueves 10 de diciembre a las 21.",
-    "sourceUrl": "https://linda.buenosaires.gob.ar/eventos/mana",
-    "sourceName": "Ciudad de Buenos Aires · Linda",
-    "sourceLicense": "Verificado por Che, hagamos en la fuente oficial",
-    "fetchedAt": "2026-12-03"
-  },
-  {
     "id": "cur-generacion-festival-de-streamers-ba-ferial",
     "title": "Generación: festival de streamers",
     "description": "Tres días de festival con streamers y shows en vivo, con distintos pases, en el BA Ferial.",
@@ -885,28 +822,6 @@
     ],
     "schedule": "Sábado 12 de diciembre a las 11 h. Gratis, con reserva previa.",
     "sourceUrl": "https://buenosaires.gob.ar/descubrir/casal-de-catalunya-un-recorrido-por-la-historia-inmigrante-y-el-modernismo",
-    "sourceName": "Gobierno de la Ciudad de Buenos Aires",
-    "sourceLicense": "Verificado por Che, hagamos en la fuente oficial",
-    "fetchedAt": "2026-12-03"
-  },
-  {
-    "id": "cur-visita-museo-numismatico-bcra-2026",
-    "title": "Museo Histórico y Numismático del Banco Central",
-    "description": "Visita guiada por la historia de la moneda y los medios de pago argentinos, con una colección pública de más de 20.000 piezas.",
-    "category": "Paseo",
-    "venue": "Museo Histórico y Numismático BCRA",
-    "address": "San Martín 216",
-    "barrio": "San Nicolás",
-    "lat": -34.60534,
-    "lng": -58.37413,
-    "free": true,
-    "start": "2026-12-10",
-    "end": "2026-12-10",
-    "days": [
-      "2026-12-10"
-    ],
-    "schedule": "Jueves 10 de diciembre a las 10 h. Entrada gratuita.",
-    "sourceUrl": "https://buenosaires.gob.ar/descubrir/edificios-emblematicos-museo-historico-y-numismatico-bcra",
     "sourceName": "Gobierno de la Ciudad de Buenos Aires",
     "sourceLicense": "Verificado por Che, hagamos en la fuente oficial",
     "fetchedAt": "2026-12-03"
@@ -1128,28 +1043,6 @@
     ],
     "schedule": "Domingo 13 de diciembre a las 20 h. Entrada gratuita; se suspende por lluvia.",
     "sourceUrl": "https://buenosaires.gob.ar/descubrir/escalandrum-presenta-piazzolla-74",
-    "sourceName": "Gobierno de la Ciudad de Buenos Aires",
-    "sourceLicense": "Verificado por Che, hagamos en la fuente oficial",
-    "fetchedAt": "2026-12-03"
-  },
-  {
-    "id": "cur-viejo-baldio-casa-de-la-cultura-2026",
-    "title": "Viejo baldío, por las Guitarras Sensibles de Flores",
-    "description": "Concierto gratuito en la Casa de la Cultura, sobre Avenida de Mayo.",
-    "category": "Música",
-    "venue": "Casa de la Cultura",
-    "address": "Av. de Mayo 575",
-    "barrio": "Monserrat",
-    "lat": -34.6082,
-    "lng": -58.37443,
-    "free": true,
-    "start": "2026-12-10",
-    "end": "2026-12-10",
-    "days": [
-      "2026-12-10"
-    ],
-    "schedule": "Jueves 10 de diciembre a las 19 h. Entrada libre y gratuita.",
-    "sourceUrl": "https://buenosaires.gob.ar/descubrir/viejo-baldio-por-las-guitarras-sensibles-de-flores",
     "sourceName": "Gobierno de la Ciudad de Buenos Aires",
     "sourceLicense": "Verificado por Che, hagamos en la fuente oficial",
     "fetchedAt": "2026-12-03"
@@ -2272,33 +2165,6 @@
     "fetchedAt": "2026-12-05"
   },
   {
-    "id": "cur-titeres-y-objetos-graduacion-regio-2026",
-    "title": "Graduación 2026: teatro de títeres y objetos",
-    "description": "Obras cortas de los egresados del Taller-Escuela de Titiriteros Ariel Bufano, su primera presentación pública. Entrada gratuita hasta agotar la sala.",
-    "category": "Teatro",
-    "venue": "Teatro Regio",
-    "address": "Av. Córdoba 6056",
-    "barrio": "Chacarita",
-    "lat": null,
-    "lng": null,
-    "free": true,
-    "start": "2026-12-05",
-    "end": "2026-12-10",
-    "days": [
-      "2026-12-05",
-      "2026-12-06",
-      "2026-12-07",
-      "2026-12-08",
-      "2026-12-09",
-      "2026-12-10"
-    ],
-    "schedule": "Todos los días hasta el jueves 10 a las 19 h; las funciones se agrupan en dos días consecutivos, así que confirmá el grupo en la ficha.",
-    "sourceUrl": "https://complejoteatral.gob.ar/produccion/graduacion-2026-teatro-de-titeres-y-objetos/",
-    "sourceName": "Complejo Teatral de Buenos Aires",
-    "sourceLicense": "Verificado por Che, hagamos en la fuente oficial",
-    "fetchedAt": "2026-12-05"
-  },
-  {
     "lat": null,
     "lng": null,
     "free": null,
@@ -2756,30 +2622,6 @@
     "schedule": "Hasta el viernes 11 de diciembre, de 11 a 18 h. El jueves 10 hay entrega de diplomas a las 14 h.",
     "sourceUrl": "https://complejoteatral.gob.ar/produccion/escuela-de-oficios-teatrales-2/",
     "sourceName": "Complejo Teatral de Buenos Aires",
-    "sourceLicense": "Verificado por Che, hagamos en la fuente oficial",
-    "fetchedAt": "2026-12-08"
-  },
-  {
-    "id": "cur-corporum-solidorum-cierre-nora-fisch",
-    "foto": "/fotos/agenda/cur-corporum-solidorum-cierre-nora-fisch.webp",
-    "redes": false,
-    "title": "Corporum Solidorum: collage sonoro y cierre de la muestra",
-    "description": "Alan Courtis y Gastón Pérsico arman en vivo un collage sonoro con los discos y sonidos de su muestra de fotos, collages y tapas de vinilos, y la despiden con un brindis. Es la última oportunidad de verla.",
-    "category": "Exposición",
-    "venue": "Galería Nora Fisch",
-    "address": "Av. San Juan 701",
-    "barrio": "San Telmo",
-    "lat": -34.62188,
-    "lng": -58.37577,
-    "free": true,
-    "start": "2026-12-10",
-    "end": "2026-12-10",
-    "days": [
-      "2026-12-10"
-    ],
-    "schedule": "Jueves 10 de diciembre a las 18 h puntual, en las salas del subsuelo de la galería.",
-    "sourceUrl": "https://www.instagram.com/galerianorafisch/p/DgsO4glRLzz/",
-    "sourceName": "Galería Nora Fisch",
     "sourceLicense": "Verificado por Che, hagamos en la fuente oficial",
     "fetchedAt": "2026-12-08"
   },
@@ -4034,28 +3876,6 @@
     "fetchedAt": "2026-12-08"
   },
   {
-    "id": "cur-luana-noche-azul-trastienda",
-    "title": "Luana: La noche azul",
-    "description": "Show de Luana en La Trastienda, con el espectáculo La noche azul.",
-    "category": "Música",
-    "venue": "La Trastienda",
-    "address": "Balcarce 460",
-    "barrio": "Monserrat",
-    "lat": -34.61311,
-    "lng": -58.37058,
-    "free": null,
-    "start": "2026-12-10",
-    "end": "2026-12-10",
-    "days": [
-      "2026-12-10"
-    ],
-    "schedule": "Jueves 10 de diciembre a las 21 h.",
-    "sourceUrl": "https://www.latrastienda.com/",
-    "sourceName": "La Trastienda",
-    "sourceLicense": "Verificado por Che, hagamos en la fuente oficial",
-    "fetchedAt": "2026-12-08"
-  },
-  {
     "id": "cur-sindrome-de-peter-trastienda",
     "title": "El Síndrome de Peter en La Trastienda",
     "description": "Recital de El Síndrome de Peter en La Trastienda, en Monserrat.",
@@ -4231,28 +4051,6 @@
     "sourceName": "La Trastienda",
     "sourceLicense": "Verificado por Che, hagamos en la fuente oficial",
     "fetchedAt": "2026-12-08"
-  },
-  {
-    "id": "cur-club-audiovisual-99dosmil-roxy-live",
-    "title": "El Club Audiovisual + 99 Dosmil en The Roxy Live",
-    "description": "Dos bandas de rock alternativo festejan los aniversarios de \"relicario\" y \"Nada especial\" en una noche compartida.",
-    "category": "Música",
-    "venue": "The Roxy Live",
-    "address": "Cnel. Niceto Vega 5542",
-    "barrio": "Palermo",
-    "lat": -34.58714,
-    "lng": -58.43897,
-    "free": null,
-    "start": "2026-12-10",
-    "end": "2026-12-10",
-    "days": [
-      "2026-12-10"
-    ],
-    "schedule": "Jueves 10 de diciembre, a las 20 h.",
-    "sourceUrl": "https://www.allaccess.com.ar/event/el-club-audiovisual-99dosmil",
-    "sourceName": "AllAccess · The Roxy Live",
-    "sourceLicense": "Verificado por Che, hagamos en la fuente oficial",
-    "fetchedAt": "2026-12-09"
   },
   {
     "id": "cur-gondwana-quique-neira-vorterix",
@@ -4630,29 +4428,6 @@
     "fetchedAt": "2026-12-09"
   },
   {
-    "id": "cur-nuevas-historias-argentinas-teatro-opera",
-    "title": "Nuevas Historias Argentinas en Teatro Opera",
-    "description": "Espectáculo en el Teatro Opera On, sobre la calle Corrientes, con función el jueves 10 de diciembre.",
-    "category": "Teatro",
-    "venue": "Teatro Opera On",
-    "address": "Av. Corrientes 860",
-    "barrio": "San Nicolás",
-    "lat": -34.603795,
-    "lng": -58.378888,
-    "free": null,
-    "start": "2026-12-10",
-    "end": "2026-12-10",
-    "days": [
-      "2026-12-10"
-    ],
-    "schedule": "Jueves 10 de diciembre, a las 20.30 h.",
-    "sourceUrl": "https://www.ticketek.com.ar/nuevas-historias-argentinas/teatro-opera",
-    "sourceName": "Ticketek · Teatro Opera On",
-    "sourceLicense": "Verificado por Che, hagamos en la fuente oficial",
-    "fetchedAt": "2026-12-09",
-    "ticketUrl": "https://www.ticketek.com.ar/websource/show/HISTARG26OP"
-  },
-  {
     "id": "cur-agus-bernasconi-teatro-opera",
     "title": "Agus Bernasconi en Teatro Opera",
     "description": "Recital de Agus Bernasconi en el Teatro Opera On, de la calle Corrientes.",
@@ -4786,72 +4561,6 @@
     "sourceLicense": "Verificado por Che, hagamos en la fuente oficial",
     "fetchedAt": "2026-12-09",
     "ticketUrl": "https://www.movistararena.com.ar/show/bdaa63bc-004b-463f-9df8-3bd00fee3e23"
-  },
-  {
-    "id": "cur-club-de-humoristas-stand-up-paseo-la-plaza",
-    "title": "Club de Humoristas: stand up en Paseo La Plaza",
-    "description": "Función de stand up con varios humoristas en Paseo La Plaza, sobre Corrientes.",
-    "category": "Teatro",
-    "venue": "Paseo La Plaza",
-    "address": "Av. Corrientes 1660",
-    "barrio": "San Nicolás",
-    "lat": -34.60446,
-    "lng": -58.39588,
-    "free": null,
-    "start": "2026-12-10",
-    "end": "2026-12-10",
-    "days": [
-      "2026-12-10"
-    ],
-    "schedule": "Jueves 10 de diciembre, a las 21.30 h (hora de la ficha de Atrápalo para esa fecha).",
-    "sourceUrl": "https://www.plateanet.com/search/10-12-2026/10-12-2026/-/-/29/-/-",
-    "sourceName": "Plateanet · Paseo La Plaza",
-    "sourceLicense": "Verificado por Che, hagamos en la fuente oficial",
-    "fetchedAt": "2026-12-09"
-  },
-  {
-    "id": "cur-vos-reite-nomas-stand-up-paseo-la-plaza",
-    "title": "Vos Reite Nomás: stand up en Paseo La Plaza",
-    "description": "Espectáculo de stand up en Paseo La Plaza, en pleno Corrientes.",
-    "category": "Teatro",
-    "venue": "Paseo La Plaza",
-    "address": "Av. Corrientes 1660",
-    "barrio": "San Nicolás",
-    "lat": -34.60446,
-    "lng": -58.39588,
-    "free": null,
-    "start": "2026-12-10",
-    "end": "2026-12-10",
-    "days": [
-      "2026-12-10"
-    ],
-    "schedule": "Jueves 10 de diciembre. Hora a confirmar en la fuente.",
-    "sourceUrl": "https://www.plateanet.com/search/10-12-2026/10-12-2026/-/-/29/-/-",
-    "sourceName": "Plateanet · Paseo La Plaza",
-    "sourceLicense": "Verificado por Che, hagamos en la fuente oficial",
-    "fetchedAt": "2026-12-09"
-  },
-  {
-    "id": "cur-milo-pignataro-tenemos-que-hablar-paseo-la-plaza",
-    "title": "Milo Pignataro: Contra viento y marea, tenemos que hablar",
-    "description": "Show de humor de Milo Pignataro en Paseo La Plaza.",
-    "category": "Teatro",
-    "venue": "Paseo La Plaza",
-    "address": "Av. Corrientes 1660",
-    "barrio": "San Nicolás",
-    "lat": -34.60446,
-    "lng": -58.39588,
-    "free": null,
-    "start": "2026-12-10",
-    "end": "2026-12-10",
-    "days": [
-      "2026-12-10"
-    ],
-    "schedule": "Jueves 10 de diciembre. Hora a confirmar en la fuente.",
-    "sourceUrl": "https://www.plateanet.com/search/10-12-2026/10-12-2026/-/-/29/-/-",
-    "sourceName": "Plateanet · Paseo La Plaza",
-    "sourceLicense": "Verificado por Che, hagamos en la fuente oficial",
-    "fetchedAt": "2026-12-09"
   },
   {
     "id": "cur-desfile-magico-alparamis-rosedal-2026",

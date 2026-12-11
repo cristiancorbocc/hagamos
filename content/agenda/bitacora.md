@@ -182,3 +182,10 @@ Lo más nuevo arriba. Cada entrada: cuántas actividades se sumaron, re-verifica
 - **Fuentes:** al catálogo, la ficha de ferias de Turismo BA, Estadio Obras, La Rural Ticket y San Silvestre. No resuelven: teatroflores.com.ar y cartmedia.com.ar (DNS). teatrogranrex.com está en venta. buenosaires.gob.ar/ferias-de-artesanos da 403. Firecrawl se quedó sin cupo (429).
 - **Cuota 40/40/20 aprox.:** 11/9/0. Barrios nuevos: Floresta 1, Chacarita 5, Núñez 2, San Nicolás 2, Palermo 2, Recoleta 2, Caballito 2, Belgrano 1, San Telmo 1, Colegiales 1 y Mataderos 1.
 - **Idea:** que el robot lea cada mes la agenda anual de la Ciudad (el HTML trae título, fecha y sala) y avise qué grandes eventos faltan en la agenda.
+
+## 2026-12-11 — corrida diaria de la nube (solo limpieza)
+- **Sumadas: 0** (re-verificadas: 0, sacadas: 13 terminadas el 10/12: Gorriones, Genetics, Maná River, visita Museo Numismático, Viejo Baldío, Títeres y objetos, Corporum Solidorum, Luana, Club Audiovisual 99dosmil, Nuevas historias argentinas, Club de Humoristas, Vos reite nomás, Milo Pignataro). Quedan 252 vigentes; ninguna con `fetchedAt` de 10 días o más.
+- **Por qué no se sumó nada:** la agenda anual de la Ciudad (linda.buenosaires.gob.ar, diciembre, 64 eventos) ya está cruzada: todo lo con fecha ya figura en las agendas. El Centro Cultural de la Cooperación muestra solo música del 2 al 10/12 (terminada). Sin fichas oficiales abiertas de planes nuevos, no se publica.
+- **Dominios que no resuelven desde la nube:** clubculturalmatienzo.com, usinadelarte.gob.ar, niceto.club, konex.org; centroculturalrecoleta.org dio 503. Alternativa Teatral y tangoporteno.com.ar abren sin listado útil.
+- 👤 Para el dueño: habilitar el acceso a internet del entorno de la nube para esos dominios (docs/AGENTES.md). Pendiente de la corrida anterior: confirmar las ferias de EZ Ferias en la cuenta oficial del organizador.
+- **Cuota 40/40/20:** 0/0/0. Rueda de barrios: Chacarita, Villa Crespo y Colegiales buscados sin hallazgos verificables (Matienzo: Alternativa Feria #10, sábado 12/12 14 h, solo en un agregador; no entra).
