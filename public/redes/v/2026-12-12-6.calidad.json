@@ -1,0 +1,20 @@
+{
+  "guion": "782c3329e4d8b11d",
+  "version": "v2-crf18",
+  "zonas": "2026-12-08-mapa-real",
+  "width": 1080,
+  "height": 1920,
+  "bitrate": 322048,
+  "seconds": 22.1,
+  "music": "neosoul-urbano-reels-88",
+  "voz": "es-AR-ElenaNeural",
+  "motorVoz": "edge",
+  "vozLocutor": "elena",
+  "vozCierre": "mandaselo",
+  "vozPerfil": "aprobada",
+  "sfx": true,
+  "portada": 0.2,
+  "at": "2026-12-11T11:06:31.272Z",
+  "ok": true,
+  "problems": []
+}
