@@ -85,7 +85,7 @@ ssrComponents.Recorridos = RecorridosPage;
 ssrComponents.Escapadas = EscapadasPage;
 import { AVAILABLE_MISSIONS as BASE_MISSIONS } from './content/catalog';
 import { CASA_MISSIONS } from './content/catalogCasa';
-import { setCatalogExtra } from './content/catalogExtra';
+import { setCatalogBase, setCatalogExtra } from './content/catalogExtra';
 import { AGENDA_EVENTS, vigente, whenRange } from './events/agenda';
 import { AGENDA_CRUDA } from './events/agendaData';
 import { ENDED_EVENTS } from './events/terminadas';
@@ -130,6 +130,7 @@ export function weekendFeedFile(): [string, string] {
 }
 
 // Las ideas de casa viajan aparte en el navegador; acá se suman antes de renderizar (mismo catálogo que el cliente).
+setCatalogBase(BASE_MISSIONS);
 setCatalogExtra(CASA_MISSIONS);
 const AVAILABLE_MISSIONS = [...BASE_MISSIONS, ...CASA_MISSIONS];
 

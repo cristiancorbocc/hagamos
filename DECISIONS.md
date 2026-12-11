@@ -1870,6 +1870,11 @@ Verificación: lint, typecheck, 310/310 tests, build con 20 páginas pre-renderi
   Sin foto todavía (falta foto con licencia libre): la tarjeta se muestra sin foto.
 - Rendimiento: la lista de lugares ya no se baja en la primera visita (helpers en places/paths.ts; “Lugares para ir en…”
   de la agenda se carga aparte). JS inicial 144,0/150 kB (antes 148,4): la guía puede crecer sin frenar el inicio.
+- Rendimiento (11/12/2026): el JS inicial había llegado a 150,0/150 kB y el próximo cambio frenaba `check`. El catálogo base
+  de ideas (`content/catalog.ts` + validador `domain/schema.ts`, ~19 kB comprimidos) ahora viaja aparte, igual que las ideas de
+  casa: `catalogExtra.ts` lo baja en paralelo antes de montar (`main.tsx`), así el primer render y la hidratación coinciden con el
+  HTML pre-renderizado. `AppState` ya no importa el catálogo; el pre-render y los tests lo fijan con `setCatalogBase`.
+  JS inicial 134,5/150 kB (antes 150,0). HTML pre-renderizado igual salvo el orden de los `modulepreload`.
 
 ## Iteración 36 (02/12/2026): experiencias, fotos sin repetir y meta 10x
 

@@ -1,5 +1,9 @@
 import '@testing-library/jest-dom/vitest';
 import '../events/agendaData';
+import { AVAILABLE_MISSIONS } from '../content/catalog';
+import { setCatalogBase } from '../content/catalogExtra';
+
+setCatalogBase(AVAILABLE_MISSIONS);
 import { cleanup } from '@testing-library/react';
 import { afterEach } from 'vitest';
 

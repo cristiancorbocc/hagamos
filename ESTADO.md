@@ -186,7 +186,7 @@ Horas de Buenos Aires (UTC−3).
   personas por día diciembre proyecta ~940: hace falta ~425 por día.
 - Gastronomía (11/12/2026): 164 lugares de comer y beber (+La Estancia y El Nuevo Castel's); Piegari y Gardiner ya tienen dos fuentes (falta barrio y coordenadas), siguen 12 recomendados Michelin (falta dirección) y los barrios Agronomía, Villa Real, Villa Riachuelo y Villa Soldati sin nada.
 - Inglés para turistas: faltan ~237 lugares, 7 guías y los barrios (mientras, esos links avisan "page in Spanish").
-- JS inicial en 146,7 de 150 kB (Ideas, `/en/whats-on` y `/en/day-trips` van aparte) y CSS en 11,0 de 11.
+- JS inicial en 134,5 de 150 kB (11/12/2026: el catálogo de ideas y su validador van aparte, se bajan antes de montar) y CSS en 11,0 de 11.
 - Agenda: buscar la hora de los 8 recitales que salen de la agenda anual (Passline no deja leer sus fichas) y si BOM
   toca el 18 y el 19/12. Las 9 ferias van hasta el 31/12: extenderlas. Sin fecha: Premios Jorge Newbery y pesebres.
 - Escapadas (33): candidatas Brandsen, Azcuénaga, Villa Ruiz, Roque Pérez, Punta Indio.
