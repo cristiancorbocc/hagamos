@@ -14,6 +14,14 @@ Una entrada por corrida, lo último arriba (`## AAAA-MM-DD — curador gastronó
 - **Candidatos para mañana (42):** los Michelin (Casa Palanti, Nika, Presencia, Ness, José El Carnicero), La Estancia, Marcelo, Estilo Campo, Gardiner y los barrios sin nada (Agronomía, Constitución, Villa Real, Villa Riachuelo, Villa Soldati). Se sumó 4ta Pared (Villa Devoto).
 - 👤 Para el dueño: los sellos Michelin sin dirección frenan la tanda; si podés, habilitá el navegador de Playwright para abrir guide.michelin.com (docs/AGENTES.md).
 
+## 2026-12-11 — curador gastronómico
+
+- **Sumados (2, mejor 2 perfectos que 10 dudosos):** La Estancia, Asador Criollo (San Nicolás, parrilla, Restaurante Icónico) y El Nuevo Castel's (Constitución, bodegón, sin sello: más de 2 años abierto). Constitución estaba en 0. Los dos con foto de referencia (`photo: false`). Total: 329 lugares.
+- **Fuentes abiertas hoy:** La Estancia: ficha de Turismo BA (fundada en 1962) y Periódico VAS (07/11/2012, 50 años, Lavalle 941). El Nuevo Castel's: MinutoUno (28/01/2025) e Infogastronómica (02/08/2022), ambas Entre Ríos 946; OSM lo ubica en Constitución. No se afirma año de apertura.
+- **Re-verificados (3):** El Preferido de Palermo (ficha de Turismo BA + Wikipedia y C5N de 11/2025), Albamonte (Turismo BA, abril de 1958, + Canal26 del 05/10/2026) y Angelín (Canal26 del 31/05/2026 + Time Out de 03/2024, Av. Córdoba 5270). **Salió:** nadie.
+- **Fuentes que fallaron:** noticiasdebariloche.com dio 403; Nominatim no devolvió Posadas 1042 ni la Costanera 6311 (solo Piegari Carnes en Posadas 1089, Retiro). Parrilla Los Martínez, La Barra del Parque y De Flores Café quedaron con una sola fuente fechada y sin prueba de 2 años: siguen de candidatos.
+- **Candidatos para mañana (37):** Piegari y Gardiner ya tienen dos fuentes abiertas (falta barrio y coordenadas con OSM); luego Marcelo, Sorrento, Estilo Campo, Kalis Pizza, Nuvola, y los barrios sin nada: Agronomía, Villa Real, Villa Riachuelo y Villa Soldati.
+
 ## 2026-12-09 — estrellas Michelin (sesión de gastronomía)
 
 - **Pedido del dueño:** «Todo lo que tenga reconocimiento como "estrella Michelín" sumar en la tarjeta».

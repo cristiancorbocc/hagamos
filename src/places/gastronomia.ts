@@ -121,6 +121,7 @@ export const SELLOS_DE: Readonly<Record<string, readonly SelloDe[]>> = {
   'puerto-cristal': [iconico],
   happening: [iconico],
   'el-mirasol-de-boedo': [iconico],
+  'la-estancia-asador-criollo': [iconico],
   'spiagge-di-napoli': [iconico],
   // Bares Notables que en la guía son de otro tipo.
   'cafe-tortoni': [notable],

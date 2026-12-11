@@ -129,19 +129,6 @@
    "falta": "Recomendado, Guía Michelin 2026. Falta: dirección y barrio (la ficha de la Guía Michelin abre en un navegador, no con WebFetch: usar OpenStreetMap por nombre o el sitio oficial); una fuente independiente que confirme que sigue abierto; foto exacta de Commons o de referencia."
   },
   {
-   "id": "la-estancia-asador-criollo",
-   "nombre": "La Estancia, Asador Criollo",
-   "rubro": "parrillas",
-   "barrio": "San Nicolás",
-   "direccion": "Lavalle 941",
-   "sello": "iconico",
-   "fuentes": [
-    "https://turismo.buenosaires.gob.ar/es/otros-establecimientos/la-estancia-asador-criollo",
-    "https://turismo.buenosaires.gob.ar/es/categoria-general/restaurante-ic%C3%B3nico"
-   ],
-   "falta": "Turismo BA dice fundada en 1962; falta una segunda fuente abierta con fecha (laestancia.ar dio 503 hoy). Barrio San Nicolás."
-  },
-  {
    "id": "piegari-ristorante",
    "nombre": "Piegari Ristorante",
    "rubro": "restaurantes",
@@ -151,7 +138,7 @@
     "https://turismo.buenosaires.gob.ar/es/gastronomico/piegari-ristorante",
     "https://turismo.buenosaires.gob.ar/es/categoria-general/restaurante-ic%C3%B3nico"
    ],
-   "falta": "Dirección en duda: Posadas 1042 aparece para el restaurante de pastas y para Piegari Carnes según la fuente (Perfil 2016, Mercado dice 1089). Confirmar cuál es en el sitio oficial antes de cargar."
+   "falta": "11/12: Turismo BA (1994, Posadas 1042) y Canal26 (04/09/2026, Recoleta) coinciden y ya hay dos fuentes abiertas. Falta resolver el barrio: Nominatim ubica Posadas 1089 en Retiro y Canal26 dice Recoleta; elegir con el límite de OSM y cargar."
   },
   {
    "id": "marcelo-restaurante",
@@ -202,7 +189,7 @@
     "https://turismo.buenosaires.gob.ar/es/gastronomico/gardiner",
     "https://turismo.buenosaires.gob.ar/es/categoria-general/restaurante-ic%C3%B3nico"
    ],
-   "falta": "Barrio según OpenStreetMap (la dirección queda en el límite). Una fuente independiente que confirme que sigue abierto (sitio o redes oficiales, o un medio con fecha); barrio y coordenadas con OpenStreetMap; foto exacta de Commons o de referencia. (10/12: segunda fuente no alcanzó: solo notas de 2019/2023 o listados sin fecha)."
+   "falta": "11/12: Turismo BA, Gobierno de la Ciudad y Canal26 (04/09/2026) confirman Av. Costanera Rafael Obligado 6311 y apertura en 1989. Falta solo barrio y coordenadas con OSM (Nominatim no devolvió la dirección)."
   },
   {
    "id": "kalis-pizza",
@@ -223,16 +210,6 @@
     "https://www.50toppizza.it/50-top-pizza-latin-america-2026-leggera-pizza-napoletana-is-the-best-pizzeria-in-latin-america-for-the-year-2026/"
    ],
    "falta": "Confirmar en la lista 2026 la mención y su sección; dirección y barrio en su sitio o redes oficiales; una fuente independiente."
-  },
-  {
-   "id": "el-nuevo-castells",
-   "nombre": "El Nuevo Castells",
-   "rubro": "bodegones",
-   "barrio": "Constitución",
-   "fuentes": [
-    "https://www.cronista.com/clase/gourmet/queda-en-constitucion-y-esta-siempre-lleno-en-este-bodegon-se-puede-comer-por-menos-de-1000-por-persona"
-   ],
-   "falta": "Una segunda fuente independiente que confirme que sigue abierto (sitio o redes oficiales, Turismo BA o un medio con fecha). Sin sello: confirmar 2 años o más abierto."
   },
   {
    "id": "el-parrillon-de-versalles",

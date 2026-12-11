@@ -180,7 +180,7 @@ Horas de Buenos Aires (UTC−3).
   "Prueba de video" corre aparte (`redes-prueba-video.yml`, con Remotion; RED-16).
 - Meta (dueño, 09/12): 10.000 en diciembre; desde enero, visitas reales del mes anterior + 20 % (`goal.mjs`). Con ~31
   personas por día diciembre proyecta ~940: hace falta ~425 por día.
-- Gastronomía (10/12/2026): 153 lugares de comer y beber (+Puerto Cristal y Happening, Icónicos); siguen 12 recomendados Michelin (falta dirección), 6 Icónicos (falta segunda fuente) y los barrios sin nada.
+- Gastronomía (11/12/2026): 164 lugares de comer y beber (+La Estancia y El Nuevo Castel's); Piegari y Gardiner ya tienen dos fuentes (falta barrio y coordenadas), siguen 12 recomendados Michelin (falta dirección) y los barrios Agronomía, Villa Real, Villa Riachuelo y Villa Soldati sin nada.
 - Inglés para turistas: faltan ~237 lugares, 7 guías y los barrios (mientras, esos links avisan "page in Spanish").
 - JS inicial en 146,7 de 150 kB (Ideas, `/en/whats-on` y `/en/day-trips` van aparte) y CSS en 11,0 de 11.
 - Agenda: buscar la hora de los 8 recitales que salen de la agenda anual (Passline no deja leer sus fichas) y si BOM

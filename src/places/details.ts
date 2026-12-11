@@ -1525,6 +1525,16 @@ export const PLACE_DETAILS: Readonly<Record<string, PlaceDetail>> = {
     tip: 'Queda sobre la avenida Boedo: sirve para una parrilla de barrio y para seguir la noche por las esquinas del tango. Confirmá días y horarios en la fuente.',
     source: 'https://turismo.buenosaires.gob.ar/es/otros-establecimientos/el-mirasol-de-boedo',
   },
+  'la-estancia-asador-criollo': {
+    about: 'Es un asador criollo en plena calle Lavalle, a metros del Obelisco, que abrió en noviembre de 1962 de la mano de inmigrantes españoles. En la vidriera se ven el cabrito y el lechón girando a la rueda criolla y, del otro lado, la parrilla con tira de asado, vacío y achuras. La Ciudad lo distinguió como Restaurante Icónico y una nota de 2012 ya festejaba sus primeros cincuenta años.',
+    tip: 'Queda sobre la peatonal Lavalle: sirve para comer carne asada antes o después de una función en el centro. Confirmá días y horarios en la fuente.',
+    source: 'https://turismo.buenosaires.gob.ar/es/otros-establecimientos/la-estancia-asador-criollo',
+  },
+  'el-nuevo-castels': {
+    about: 'Es un bodegón de la avenida Entre Ríos, en el límite de Constitución con San Cristóbal, siempre lleno de familias y grupos que piden platos para compartir. Se destacan la milanesa napolitana, el revuelto gramajo, las costillas de cerdo a la riojana, la parrilla y las pastas. Notas de 2022 y de enero de 2025 lo describen como un clásico popular del barrio.',
+    tip: 'Queda a pocas cuadras de la estación Entre Ríos de la línea E: sirve para ir en grupo y probar varios platos al centro. Puede haber espera los fines de semana; confirmá días y horarios en la fuente.',
+    source: 'https://www.minutouno.com/lifestyle/el-bodegon-buenos-aires-que-ofrece-milanesas-napolitanas-menos-10000-n6106871',
+  },
   'el-boliche-de-roberto': {
     about: 'Desde fines del siglo XIX, en la esquina de Bulnes y Presidente Perón funcionó un almacén con despacho de bebidas, al estilo de las viejas pulperías, que con los años se convirtió en bar. Conserva el mostrador de madera y los estantes con botellas antiguas, y en el frente tiene un mural del pintor Crespi con Gardel y una pareja de milongueros. Es Bar Notable de la Ciudad.',
     tip: 'Es un bar chico y de barrio, para una copa tranquila. Confirmá días y horarios en la fuente antes de ir.',

@@ -309,6 +309,8 @@ export const PLACE_COORDS: Readonly<Record<string, readonly [number, number]>> =
   happening: [-34.54388, -58.43316],
   'zum-edelweiss': [-34.60344, -58.38369],
   'el-mirasol-de-boedo': [-34.61280, -58.41760],
+  'la-estancia-asador-criollo': [-34.60242, -58.38015],
+  'el-nuevo-castels': [-34.61969, -58.39147],
   'el-boliche-de-roberto': [-34.60705, -58.41861],
   'aramburu': [-34.59168, -58.38904],
   'crizia': [-34.58325, -58.43518],
