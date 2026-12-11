@@ -800,8 +800,8 @@ export const PLACE_DETAILS: Readonly<Record<string, PlaceDetail>> = {
     source: 'https://www.iprofesional.com/negocios/450325-bodegon-y-milanesas-gigantes-nueva-apuesta-de-clubes-barrio-buenos-aires',
   },
   'el-tabano': {
-    about: 'Una cocina llevada por mujeres dentro de un club de barrio, con el clima de los bodegones de antes. Hay empanadas fritas, tortilla y milanesas, todo abundante y casero. Para ir con amigos o en familia.',
-    tip: 'Pedí empanadas fritas para arrancar y una milanesa napolitana con huevos fritos para compartir.',
+    about: 'Bodegón dentro de un club de barrio de Coghlan que junta tango y fútbol. Se lo conoce por la calidez de la atención y por porciones pensadas para compartir. Para ir con amigos o en familia.',
+    tip: 'Vayan en grupo y pidan al centro: las porciones son para compartir.',
     source: 'https://www.iprofesional.com/negocios/450325-bodegon-y-milanesas-gigantes-nueva-apuesta-de-clubes-barrio-buenos-aires',
   },
   'la-cocina-de-batatas': {

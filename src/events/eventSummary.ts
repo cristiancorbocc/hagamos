@@ -52,7 +52,9 @@ export function eventMetaDescription(e: Ev, today: string, max = 160): string | 
   const title = displayTitle(e.title);
   const cat = (CATEGORY_INFO[e.category as Category]?.label ?? e.category).toLowerCase();
   const place = where(e);
-  const head = `${title}: ${cat}${place ? ` en ${place}` : ''}, ${eventWhen(e, today)}.`;
+  // "otros" no dice nada en una búsqueda: sin categoría concreta, el dato útil es dónde y cuándo.
+  const tipo = cat === 'otras actividades' ? '' : `${cat}${place ? ' ' : ''}`;
+  const head = `${title}${!tipo && place ? ' ' : ': '}${tipo}${place ? `en ${place}` : ''}${tipo || place ? ', ' : ''}${eventWhen(e, today)}.`;
   const price = e.free === true ? ' Entrada gratis según la fuente.' : '';
   const tail = ' Datos y fuente oficial en Che, hagamos.';
   for (const t of [head + price + tail, head + price, head + tail, head]) {
