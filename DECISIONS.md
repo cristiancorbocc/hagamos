@@ -1,5 +1,15 @@
 # DECISIONS — MVP local HAGAMOS (2026-11-10)
 
+## CI de main en rojo por qa:flujos: arreglo en la portada (11/12/2026)
+- Desde las 17:48 UTC del 11/12 el control de main fallaba en `npm run qa:flujos` (lint, tests, build y peso pasaban):
+  1. "El navegador reusa el HTML pre-armado": la portada (`/`) se rehacía al hidratar. Lo causó "Planes a menos de
+     2 km" (`CercaTuyo`, commit 497c88d): es un trozo diferido y `renderToString` no lo espera, así que el pre-render
+     dejaba un hueco que el navegador rehacía. Arreglo: se monta solo en el navegador (`useSyncExternalStore`, como el
+     juego Famoso por barrio). Para la persona no cambia nada: igual aparecía recién desde la segunda visita.
+  2. "Nada tocable de menos de 24 px": el link "Todos los fines de semana largos" (bloque "Fechas que vienen", commit
+     45c7bb2) era texto suelto. Ahora es un botón chip como los de arriba (sin CSS nuevo: el CSS está en 11,0 de 11 kB).
+- No era lentitud de GitHub: las mismas dos pruebas fallaban en cada corrida. Sin publicar hasta el OK del dueño.
+
 ## Meta de diciembre a 5.000 y plan de tráfico (11/12/2026, dueño)
 - Dueño: "Bajamos la meta a 5.000 sólo este mes y luego aplicamos el aumento del 20% por mes". Ya está en
   `scripts/lib/goal.mjs`: en diciembre 5.000 (antes 10.000), y desde enero de 2027 las sesiones reales del mes anterior + 20 %.

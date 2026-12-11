@@ -3,7 +3,7 @@ import { CuentaRegresiva } from '../components/CuentaRegresiva';
 import { InstallApp } from '../components/InstallApp';
 import { HomeWeather } from './HomeWeather';
 import { VolverASalida } from '../components/VolverASalida';
-import { lazy, Suspense } from 'react';
+import { lazy, Suspense, useSyncExternalStore } from 'react';
 import { ssrComponents } from '../ssrComponents';
 import { PHOTO_CREDITS_HREF, eventPhoto } from '../photos/eventPhoto';
 import { PlanThumb } from '../components/PlanThumb';
@@ -47,6 +47,9 @@ const AUDIENCE_ICON: Record<Audience, string> = {
 const LazyDecisor = lazy(() => import('../components/ElegiPorMi').then((m) => ({ default: m.ElegiPorMi })));
 // Solo en el navegador y desde la segunda visita: su código y su CSS viajan aparte.
 const LazyCerca = lazy(() => import('../components/CercaTuyo').then((m) => ({ default: m.CercaTuyo })));
+// En el pre-render "Cerca tuyo" no se arma (renderToString no espera un trozo diferido y deja un hueco que el navegador
+// tenía que rehacer: data-hidratacion="recuperada" en la portada, 11/12/2026). Se monta recién en el navegador.
+const nadaQueEscuchar = () => () => {};
 const LazyGuides = lazy(() => import('./HomeGuides').then((m) => ({ default: m.HomeGuides })));
 // Fechas que vienen (SEO-01, 09/12/2026): Nochebuena, Navidad, el 31, Año Nuevo y Reyes enlazadas desde la portada.
 const LazyFechas = lazy(() => import('../components/FechasQueVienen').then((m) => ({ default: m.FechasQueVienen })));
@@ -72,6 +75,7 @@ export function HomePage() {
   const Guides = ssrComponents.Guides ?? LazyGuides;
   const Decisor = ssrComponents.ElegiPorMi ?? LazyDecisor;
   const Fechas = ssrComponents.Fechas ?? LazyFechas;
+  const enNavegador = useSyncExternalStore(nadaQueEscuchar, () => true, () => false);
   return (
     <div className="home">
       <section className="hero">
@@ -140,9 +144,11 @@ export function HomePage() {
       </section>
 
       {/* Planes cerca tuyo (dueño, 11/12/2026): desde la segunda visita y solo si la persona acepta. */}
-      <Suspense fallback={null}>
-        <LazyCerca />
-      </Suspense>
+      {enNavegador && (
+        <Suspense fallback={null}>
+          <LazyCerca />
+        </Suspense>
+      )}
 
       {/* Planes reales lo antes posible (dueño, 07/12/2026: antes aparecían en la cuarta pantalla del celular). */}
       {cityPicks.length > 0 && (
