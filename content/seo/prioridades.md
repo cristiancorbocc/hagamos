@@ -1,14 +1,14 @@
 # Prioridades de SEO, GEO y AEO
 
-La arma el agente `analista-seo-geo` (lunes y jueves) y la ejecuta la rutina diaria. Ordenada por visitas esperadas.
+La arma el agente `analista-seo-geo` (todos los días) y la ejecuta la rutina diaria. Ordenada por visitas esperadas.
 
-## 2026-12-10 (jueves): ronda diaria
+## 2026-12-11 (viernes): ronda diaria
 
-**Meta:** 252 sesiones en diciembre al 09/12 (135 orgánicas de Google, 104 directas, 6 de redes, 7 sin asignar). Ritmo de 7 días: 33 por día; proyección del mes 978 contra 10.000; faltan unas 9.750 (444 por día). No está en camino: el pico del 07 y 08/12 (62 por día) fue el feriado; el 09 volvió a 30.
+**Meta:** 271 sesiones en diciembre al 10/12 (142 orgánicas de Google, 112 directas, 10 de redes, 7 sin asignar). Ritmo de 7 días: 34 por día; proyección 985 contra 10.000; faltan unas 9.730 (464 por día). No está en camino: la meta de 10.000 solo se acerca con páginas de fechas (Navidad, 31/12) que hoy recién empiezan a indexarse.
 
-**Search Console (hasta el 08/12, igual que ayer en lo importante):** `/agenda/feriado-8-de-diciembre` es la página que más trae (606 impr., 39 clics, pos. 8,2, CTR 6,4 %); la guía de piletas, 391 impr., 10 clics. `nearTop` son fichas de eventos vencidos o lugares de pocas impresiones (no hay nada nuevo para reescribir). `noResults`: 3 eventos sueltos en `/buscar` y `/mapa`, sin patrón.
+**Search Console (hasta el 09/12):** `/agenda/feriado-8-de-diciembre` sube a 1.239 impr., 70 clics (pos. 8,4); `/agenda/fin-de-ano` ya aparece (43 impr., 6 clics, pos. 5,7) y `/agenda/gratis` 48 impr. en pos. 11,6. Búsquedas con clic: "que hacer el 31 de diciembre en buenos aires" (pos. 3,4), "planes para el 31 de diciembre" (pos. 6,3). `lowCtr`: la guía del finde largo (163 impr., 1,8 %, ya reescrita el 09/12) y un evento vencido. `noResults`: 3 búsquedas sueltas, sin patrón.
 
-**GEO (WebSearch, 10/12):** para "qué hacer en Navidad y Año Nuevo en Buenos Aires 2026" aparecen Time Out (13 propuestas de cenas y fiestas), turismo.buenosaires.gob.ar (Navidad en la Ciudad, Plaza Sicilia), Forbes Argentina y Meteored; chehagamos.com no aparece. Lo que tienen: lista de propuestas con nombre propio y fecha. Lo que podemos superar: página por día (24, 25, 31, 1/1) con planes confirmados por su fuente, ya indexables desde el 09/12.
+**GEO (WebSearch, 11/12):** para "qué hacer el 31 de diciembre en Buenos Aires 2026" salen Time Out, Buenos Aires Connect (20 opciones), allevents y la San Silvestre (16.ª edición, 31/12, 7:30, 8 km desde 9 de Julio y Perón). Piletas de la Ciudad: sigue sin anuncio oficial 2026-2027 (la guía ya lo dice). Lo que podemos superar: la página del 31/12 con la carrera de la mañana y las cenas del último día, cada una con su fuente.
 
 | # | Tarea | Página o búsqueda | Por qué (el dato) | Visitas esperadas | Tipo | Estado |
 |---|---|---|---|---|---|---|
@@ -19,7 +19,8 @@ La arma el agente `analista-seo-geo` (lunes y jueves) y la ejecuta la rutina dia
 | 5 | Versión en inglés de Navidad/Año Nuevo con `alternate` | "Christmas in Buenos Aires" | Turistas | Alta (orquestador, 10/12: palanca del día, meta en `content/orquestador/mejoras.md`) | Crear | Hecho (11/12): guía `christmas-and-new-years-in-buenos-aires` con `alternate` y su par en español |
 | 6 | Títulos de Café Plaza y Acuario Bar (nearTop, pos. 6 a 10 y 7) | "café plaza caballito", "acuario bar fotos" | 18 y 2 impr., 1 clic | Baja | Mejorar | Hecho (09/12), medir desde el 23/12 |
 | 7 | Probar otra variante de título en la guía de pareja (pos. 66,7) | "planes en pareja" | Cambió el 06/12; esperar 14 días (20/12) | Baja | Mejorar | En medición |
-| 8 | 347 textos cortados con "…" (descripciones de agenda curada) | `/agenda/ct-*` | Backlog técnico | Baja | Técnico | Pendiente, por tandas |
+| 8 | 200 textos cortados con "…" (descripciones de agenda con título largo) | `/agenda/ct-*`, `/agenda/cur-*` | Backlog técnico (eran 381) | Baja | Técnico | En curso: -181 hoy; falta acortar títulos/lugares largos |
+| 9 | Que `/agenda/fin-de-ano` mencione la San Silvestre del 31/12 si la curaduría la tiene verificada | "que hacer el 31 de diciembre en buenos aires" (pos. 3,4) | Fuente: sansilvestrebuenosaires.com | Media | Mejorar | Pendiente (curador) |
 
 ## Métrica de las páginas de fechas (SEO-01, 09/12/2026)
 - **Qué se mide:** sesiones que llegan desde Google a cada página de fecha en los dos días previos y en su día: `/agenda/nochebuena`,
@@ -32,12 +33,13 @@ La arma el agente `analista-seo-geo` (lunes y jueves) y la ejecuta la rutina dia
   para esos días.
 
 ## Lo que pasó con la vez anterior
-- Quick wins del 06/12 y 08/12 (Hormiga Negra, Peñón del Águila): faltan 14 días; se miden el 20/12 y el 22/12. Hormiga Negra sigue en pos. 11,4 con 0 clics.
+- Quick wins del 06/12 y 08/12 (Hormiga Negra, Peñón del Águila): faltan 14 días; se miden el 20/12 y el 22/12. Hormiga Negra sigue en pos. 11,2-11,7 con 0 clics (105 impr.).
+- Páginas de fechas (SEO-01): `/agenda/fin-de-ano` ya trae clics (6) con CTR 14 %; las demás se miden el 26/12, 02/01 y 07/01.
 - Descripciones repetidas y contenido corto: siguen en 0.
 
 ## Lo que cerré hoy
-- Técnica: la única huérfana, `/agenda/feriado-8-de-diciembre` (la que más trae), ya no tenía enlaces porque la fecha pasó y salió de "Fechas que vienen". Ahora `/agenda/diciembre-2026` la sigue enlazando en "Fechas especiales de diciembre" mientras sea de este mes (`src/pages/MonthPage.tsx`). Auditoría: 0 errores, 0 huérfanas, 0 cortas, 0 repetidas; quedan 370 textos con "…" (backlog por tandas).
-- Datos/GEO: medido el ritmo (33 por día, 444 necesarias) y la competencia de Navidad/Año Nuevo (Time Out, turismo oficial). Sin títulos nuevos: los `nearTop` son fichas vencidas y los quick wins aún no cumplen 14 días.
+- Técnica: las descripciones de `/agenda/<id>` arrancaban con "X es una propuesta de ... en la Ciudad de Buenos Aires..." y se cortaban con "…". Ahora `eventMetaDescription` (`src/events/eventSummary.ts`) pone primero qué es, dónde y cuándo ("Airbag en el Estadio River Plate: música en vivo en ..., el viernes 11 de diciembre de 2026") y, si no entra en 160, cae al resumen de siempre. Textos cortados: 381 → 200. Auditoría: 0 errores, 0 huérfanas, 0 cortas, 0 repetidas.
+- Datos/GEO: medido el ritmo (34 por día, 464 necesarias), el crecimiento de la página del 8/12 y de fin-de-ano, y la competencia del 31/12 (San Silvestre, Time Out). Sin títulos nuevos: los quick wins aún no cumplen 14 días y los `nearTop` son fichas de eventos vencidos.
 - `npm run check` en verde.
 
 ## Bitácora
@@ -45,3 +47,4 @@ La arma el agente `analista-seo-geo` (lunes y jueves) y la ejecuta la rutina dia
 - 08/12: el feriado del 8 es lo que mejor convierte (hoy 606 impr., 39 clics, pos. 8,2).
 - 10/12: una página de fecha pasada se vuelve huérfana si solo la enlazaba "Fechas que vienen"; los mensuales la sostienen.
 - 10/12: Google ya trae 135 de 252 sesiones (54 %), contra 14 % el 08/12.
+- 11/12: abrir la descripción con "qué es, dónde y cuándo" en vez de la frase de relleno liberó 181 de 381 descripciones cortadas sin perder datos; mirar el CTR de las fichas de evento desde el 25/12.

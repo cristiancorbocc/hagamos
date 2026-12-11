@@ -23,7 +23,7 @@ import { FECHAS, MINIMO_ACTIVIDADES, estadoFecha, fechaChip, fechaLanding, fecha
 import { LANDINGS, datedLanding, weekendLabel, type Landing } from '../events/landings';
 import { landingSummary } from '../events/landingSummary';
 import { fechaSummary } from '../events/fechaSummary';
-import { eventSummary } from '../events/eventSummary';
+import { eventMetaDescription, eventSummary } from '../events/eventSummary';
 import { eventPhoto } from '../photos/eventPhoto';
 import { startDateTime } from '../events/times';
 import { filterEvents } from '../events/agenda';
@@ -986,7 +986,7 @@ export function seoPages(
       file: `agenda/${e.id}.html`,
       // Las búsquedas que llegan a una actividad piden sala y horario ("la ratonera teatro liceo horarios").
       title: seoTitle(eventSeoTitles(e), SITE_NAME),
-      description: clip(eventSummary(e, today).text),
+      description: eventMetaDescription(e, today) ?? clip(eventSummary(e, today).text),
       type: 'article',
       jsonLd: [
         eventLd(e),
