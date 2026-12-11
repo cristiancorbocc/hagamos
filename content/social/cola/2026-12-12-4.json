@@ -1,0 +1,166 @@
+{
+  "date": "2026-12-12",
+  "publishAt": "22:00",
+  "pillar": "Plan para hoy",
+  "estilo": "noche",
+  "link": "https://www.chehagamos.com/lugares/cafe-de-los-angelitos",
+  "barrio": "Balvanera",
+  "formatoEditorial": "mapa-barrio",
+  "motor": {
+    "modo": "explotacion"
+  },
+  "sources": [
+    "src/places/places.ts#cafe-de-los-angelitos",
+    "src/places/details.ts#cafe-de-los-angelitos",
+    "src/places/places.ts#grau-cebicheria",
+    "src/places/details.ts#grau-cebicheria",
+    "src/places/places.ts#vr-parque",
+    "src/places/details.ts#vr-parque",
+    "src/places/places.ts#el-beso",
+    "src/places/details.ts#el-beso",
+    "src/places/places.ts#konex",
+    "src/places/details.ts#konex"
+  ],
+  "contexto": {
+    "dia_semana": "sábado",
+    "es_feriado": false,
+    "vispera_feriado": false,
+    "finde_largo": false,
+    "finde_xl": false,
+    "dias_libres_restantes": 1,
+    "after_office_ok": false,
+    "clima_caba": null,
+    "mood_calendario": "sabado",
+    "angulo": "Sábado: planes de día y la salida de la noche.",
+    "serie": "finde-en-caba",
+    "franja": "noche"
+  },
+  "portada": {
+    "familia": "C",
+    "variante": "contraste-noche"
+  },
+  "experimento": {
+    "hipotesis": "Un mapa de Balvanera de noche, con tango, comida y juego, se guarda más que una lista sin barrio.",
+    "cambio": "Mapa de Balvanera con cinco paradas de noche y gancho que afirma el sábado, a las 22:00"
+  },
+  "slides": [
+    {
+      "kind": "cover",
+      "title": "Un sábado de noche en Balvanera",
+      "subtitle": "5 paradas entre tango, cebiche y juegos"
+    },
+    {
+      "kind": "item",
+      "title": "Café de los Angelitos",
+      "lines": [
+        "Café histórico de Rivadavia y Rincón.",
+        "Ligado a Gardel; hoy con tango."
+      ],
+      "grafico": true,
+      "lugar": "cafe-de-los-angelitos",
+      "barrio": "Balvanera",
+      "evitar": "Ir al show sin reservar"
+    },
+    {
+      "kind": "item",
+      "title": "Grau Cebichería",
+      "lines": [
+        "Cocina peruana en el Abasto.",
+        "Elegís el pescado del día."
+      ],
+      "grafico": true,
+      "lugar": "grau-cebicheria",
+      "barrio": "Balvanera"
+    },
+    {
+      "kind": "item",
+      "title": "VR Parque",
+      "lines": [
+        "Realidad virtual sin cables, en grupo.",
+        "Rinde más con cuatro o más."
+      ],
+      "grafico": true,
+      "lugar": "vr-parque",
+      "barrio": "Balvanera"
+    },
+    {
+      "kind": "item",
+      "title": "El Beso",
+      "lines": [
+        "Una de las milongas más tradicionales.",
+        "Respetá los códigos: cabeceo y ropa arreglada."
+      ],
+      "grafico": true,
+      "lugar": "el-beso",
+      "barrio": "Balvanera",
+      "evitar": "Ir sin saber qué milonga hay ese día"
+    },
+    {
+      "kind": "item",
+      "title": "Ciudad Cultural Konex",
+      "lines": [
+        "Ex fábrica de aceite hecha centro cultural.",
+        "Conocida por los shows de percusión."
+      ],
+      "grafico": true,
+      "lugar": "konex",
+      "barrio": "Balvanera",
+      "evitar": "Ir sin mirar la agenda"
+    },
+    {
+      "kind": "closing",
+      "title": "Guardalo y andá",
+      "subtitle": "Más lugares en chehagamos.com"
+    }
+  ],
+  "instagram": {
+    "format": "reel",
+    "caption": "Un sábado de noche en Balvanera: cinco paradas entre tango, cebiche y juegos.\n\nCafé de los Angelitos: café histórico ligado a Gardel, con espectáculos de tango\nGrau Cebichería: cocina peruana en el Abasto\nVR Parque: realidad virtual sin cables, para jugar en grupo\nEl Beso: una de las milongas más tradicionales de la ciudad\nCiudad Cultural Konex: ex fábrica de aceite, hoy centro cultural\n\nEl show de tango conviene reservarlo y la programación de Konex cambia seguido. Confirmá días y horarios en la fuente. Guardalo antes de ir.\n\nMás en chehagamos.com (link en la bio).\n\n#buenosaires #balvanera #quehacerenbuenosaires",
+    "alt": [
+      "Portada: un sábado de noche en Balvanera, cinco paradas.",
+      "Café de los Angelitos, café histórico de tango.",
+      "Grau Cebichería, cocina peruana en el Abasto.",
+      "VR Parque, realidad virtual en grupo.",
+      "El Beso, milonga tradicional.",
+      "Ciudad Cultural Konex, ex fábrica de aceite.",
+      "Cierre: guardalo y andá. Más lugares en chehagamos.com."
+    ]
+  },
+  "tiktok": {
+    "format": "photo",
+    "title": "Un sábado de noche en Balvanera: 5 paradas",
+    "caption": "Café de los Angelitos, Grau, VR Parque, El Beso y Konex. Guardalo. Más en chehagamos.com #buenosaires #balvanera #quehacerenbuenosaires"
+  },
+  "youtube": {
+    "title": "5 paradas para un sábado de noche en Balvanera #Shorts",
+    "description": "Cinco paradas de Balvanera: Café de los Angelitos, Grau Cebichería, VR Parque, El Beso y Konex. Más: https://www.chehagamos.com/lugares/cafe-de-los-angelitos\n\n#buenosaires #balvanera"
+  },
+  "facebook": {
+    "text": "Un sábado de noche en Balvanera: Café de los Angelitos, Grau Cebichería, VR Parque, El Beso y Konex. El show de tango conviene reservarlo; confirmá días y horarios en la fuente. Guardalo antes de ir. Más: https://www.chehagamos.com/lugares/cafe-de-los-angelitos"
+  },
+  "voz": {
+    "quien": "elena",
+    "cierre": "no-sea-lo-mismo",
+    "perfil": "aprobada",
+    "bloques": [
+      "¡Balvanera no se duerme! Cinco paradas para cerrar el sábado.",
+      "El *Café de los Angelitos*, el de Gardel.",
+      "*Grau*, cebiche en el Abasto.",
+      "*VR Parque*, para jugar en grupo.",
+      "*El Beso*, milonga de las de verdad.",
+      "Y *Konex*, el de los shows de percusión, para cerrar."
+    ]
+  },
+  "hilo": {
+    "serie": "finde-en-caba",
+    "nombre": "Finde en CABA",
+    "posicion": 6,
+    "total": 6,
+    "rol": "cierra",
+    "ancla": {
+      "stem": "2026-12-12-3",
+      "publishAt": "08:00",
+      "barrio": "Palermo"
+    }
+  }
+}
