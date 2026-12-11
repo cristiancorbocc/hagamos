@@ -107,6 +107,8 @@
   una inteligencia artificial, y cada dato se chequea en su fuente" (la marca lo dice con naturalidad). Armado con
   capturas reales del sitio en un celular (Playwright), voz de Elena y música propia: composición `Presentacion9x16` y
   `Presentacion16x9` de Remotion, script `scripts/social/presentacion.mjs`. Se publica con el OK del dueño al video.
+  **Corrección del dueño (11/12):** "No nombres a Claude, ni a la IA en el video" (se sacó la escena) y el cierre pasa a
+  "Ahora ya sabés: para planes en Buenos Aires, chehagamos.com". Queda en 47 s.
 
 
 ## Redes → sitio: motivo para entrar y página exacta (11/12/2026, prueba P4 / N3)

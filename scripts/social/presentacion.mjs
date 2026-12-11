@@ -17,7 +17,7 @@ const DIR = path.join(REMOTION, 'public', 'presentacion');
 const DATOS = 'content/social/presentacion/escenas.json';
 const MUSICA_ORIGEN = process.env.MUSICA ?? path.join(REMOTION, 'public', 'musica', 'happy-alley.mp3');
 
-/** Una escena por bloque de voz, en orden. */
+/** Una escena por bloque de voz, en orden. Dueño, 11/12/2026: el video no nombra a Claude ni a la IA. */
 export const ESCENAS = [
   { voz: '¿Otra vez el mismo bar de siempre?', tipo: 'foto', foto: 'pexels-37919823.jpg' },
   { voz: 'Che, hagamos es la guía para encontrar qué hacer en Buenos Aires. Hoy.', tipo: 'pantalla', ruta: '/', etiqueta: 'chehagamos.com', scroll: 0.6 },
@@ -27,8 +27,7 @@ export const ESCENAS = [
   { voz: 'Bares notables, bodegones, museos y parques, barrio por barrio, con mapa.', tipo: 'pantalla', ruta: '/lugares/cafe-tortoni', etiqueta: 'Lugares y mapa', scroll: 0.45 },
   { voz: 'Escapadas a menos de cuatro horas, en auto o en avión.', tipo: 'pantalla', ruta: '/escapadas', etiqueta: 'Escapadas', scroll: 0.5 },
   { voz: 'Y si te quedás en casa, el Desafío del día.', tipo: 'pantalla', ruta: '/juegos/desafio', etiqueta: 'Juegos', scroll: 0 },
-  { voz: 'Lo hace Claude, una inteligencia artificial, y cada dato se chequea en su fuente.', tipo: 'pantalla', ruta: '/quienes-somos', etiqueta: 'Hecho por Claude', scroll: 0 },
-  { voz: 'Sin cuenta, sin descargas, gratis. Entrá a chehagamos punto com y hagamos algo.', tipo: 'marca' },
+  { voz: 'Sin cuenta, sin descargas, gratis. Ahora ya sabés: para planes en Buenos Aires, chehagamos punto com.', tipo: 'marca' },
 ];
 
 const nombre = (i) => `escena-${String(i).padStart(2, '0')}.png`;

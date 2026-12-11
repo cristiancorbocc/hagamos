@@ -70,18 +70,9 @@
    "hasta": 37.358000000000004
   },
   {
-   "tipo": "pantalla",
-   "img": "presentacion/escena-08.png",
-   "alto": 1857,
-   "scroll": 0,
-   "etiqueta": "Hecho por Claude",
-   "desde": 37.358000000000004,
-   "hasta": 42.515
-  },
-  {
    "tipo": "marca",
-   "desde": 42.515,
-   "hasta": 49.9
+   "desde": 37.358000000000004,
+   "hasta": 46.67
   }
  ],
  "frases": [
@@ -267,51 +258,41 @@
   },
   {
    "desde": 37.538,
-   "hasta": 38.454,
-   "texto": "Lo hace Claude,"
-  },
-  {
-   "desde": 38.669,
-   "hasta": 40.133,
-   "texto": "una inteligencia artificial,"
-  },
-  {
-   "desde": 40.311,
-   "hasta": 41.085,
-   "texto": "y cada dato se"
-  },
-  {
-   "desde": 41.145,
-   "hasta": 42.145,
-   "texto": "chequea en su fuente."
-  },
-  {
-   "desde": 42.695,
-   "hasta": 43.483,
+   "hasta": 38.326,
    "texto": "Sin cuenta,"
   },
   {
-   "desde": 43.678,
-   "hasta": 44.697,
+   "desde": 38.521,
+   "hasta": 39.54,
    "texto": "sin descargas,"
   },
   {
-   "desde": 44.879,
-   "hasta": 45.437,
+   "desde": 39.722,
+   "hasta": 40.28,
    "texto": "gratis."
   },
   {
-   "desde": 45.787,
-   "hasta": 47.401,
-   "texto": "Entrá a chehagamos.com y"
+   "desde": 40.63,
+   "hasta": 41.722,
+   "texto": "Ahora ya sabés:"
   },
   {
-   "desde": 47.413,
-   "hasta": 48.177,
-   "texto": "hagamos algo."
+   "desde": 42.001,
+   "hasta": 43.069,
+   "texto": "para planes en Buenos"
+  },
+  {
+   "desde": 43.069,
+   "hasta": 43.554,
+   "texto": "Aires,"
+  },
+  {
+   "desde": 43.785,
+   "hasta": 44.95,
+   "texto": "chehagamos.com."
   }
  ],
  "voz": "presentacion/voz.mp3",
  "musica": "musica/happy-alley.mp3",
- "total": 49.9
+ "total": 46.67
 }

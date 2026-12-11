@@ -1,4 +1,4 @@
-# Video de presentación de Che, hagamos — guion (OK del dueño 11/12/2026, con la frase de Claude)
+# Video de presentación de Che, hagamos — guion (OK del dueño 11/12/2026; sin nombrar a Claude ni a la IA, dueño)
 
 **Hecho el 11/12/2026:** `node scripts/social/presentacion.mjs todo` (voz, capturas del sitio real y los dos cortes) →
 `public/redes/v/presentacion-9x16.mp4` y `presentacion-16x9.mp4`, 50 s (la voz salió más corta que los 70 s del
