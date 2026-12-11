@@ -10,13 +10,17 @@ Reglas: máximo 2 pruebas abiertas por semana; una sola variable; si el dato no 
 inventa); el lunes se cierra cada prueba vencida con `resultado:` y una decisión (repetir, escalar o dejar). La
 entrada nueva va **arriba**. El robot reconoce las líneas `- P<n> · … · cierre: AAAA-MM-DD · resultado: …`.
 
+**Tablero (11/12/2026):** cada prueba se ata a uno de los 5 números de `context/tablero.md` (N1 personas por semana,
+N2 Google, N3 redes, N4 IAs, N5 acciones de valor por 100 personas) con `número: N<k>` y mira ese número para decidir. El
+resumen del lunes avisa si una prueba no tiene número.
+
 Plantilla de cada semana:
 ```
 ## Semana del lunes AAAA-MM-DD
 **Resultado de las pruebas de la semana anterior:** una línea por prueba (dato real y decisión).
 **Qué aprendimos (con datos):** 2 o 3 viñetas con cifra y fuente.
 **Pruebas abiertas:**
-- P1 · hipótesis: … · métrica: … · umbral: … · cierre: AAAA-MM-DD · resultado: pendiente
+- P1 · número: N<1 a 5> · hipótesis: … · métrica: … · umbral: … · cierre: AAAA-MM-DD · resultado: pendiente
 ```
 
 ## Semana del lunes 07/12/2026
@@ -35,11 +39,11 @@ pruebas de redes de la primera semana quedaron en `content/social/aprendizajes.m
   alcanza para concluir por formato (`content/social/aprendizajes.md`).
 
 **Pruebas abiertas:**
-- P1 · hipótesis: sumar al artículo de piletas una respuesta directa arriba y preguntas frecuentes con el título
+- P1 · número: N2 (Google) · hipótesis: sumar al artículo de piletas una respuesta directa arriba y preguntas frecuentes con el título
   de la búsqueda sube su posición en Google · métrica: posición media en Search Console de
   `/blog/piletas-en-buenos-aires-para-pasar-el-dia` (línea base 8,2 con 391 impresiones) · umbral: posición ≤ 7 con
   impresiones ≥ 391; si no baja, se deja · cierre: 2026-12-14 · aplicada el 11/12/2026 (respuesta directa de 53
   palabras arriba y 5 preguntas frecuentes con fuente, commit c01214b4; pasa `quality.test.ts`) · resultado: pendiente
-- P2 · hipótesis: el botón "Mandar al grupo" (publicado el 11/12) genera compartidos por WhatsApp · métrica: eventos
+- P2 · número: N5 (acciones por 100) · hipótesis: el botón "Mandar al grupo" (publicado el 11/12) genera compartidos por WhatsApp · métrica: eventos
   `compartir_whatsapp` en GA4 en 7 días (línea base: sin dato) · umbral: ≥ 10 eventos de personas; menos de 3, se
   revisa el lugar del botón · cierre: 2026-12-18 · resultado: pendiente

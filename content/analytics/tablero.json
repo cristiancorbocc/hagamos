@@ -1,0 +1,65 @@
+{
+  "fecha": "2026-12-11",
+  "numeros": [
+    {
+      "id": "N1",
+      "nombre": "Personas por semana",
+      "porque": "Es la meta madre: 10.000 en diciembre; todo lo demás explica por qué llegamos o no.",
+      "actual": 239,
+      "previo": 32,
+      "meta": 2258,
+      "unidad": "visitas",
+      "pctMeta": 11,
+      "tendencia": "▲ 647 %",
+      "detalle": "Meta del mes: 271 de 10.000 (2.7 %)."
+    },
+    {
+      "id": "N2",
+      "nombre": "Personas desde Google",
+      "porque": "El canal que escala solo (SEO/GEO) y el que más decide qué contenido hacer.",
+      "actual": 141,
+      "previo": 1,
+      "meta": 903,
+      "unidad": "visitas",
+      "pctMeta": 16,
+      "tendencia": "▲ (de 1 a 141, base chica)",
+      "detalle": ""
+    },
+    {
+      "id": "N3",
+      "nombre": "Personas desde redes",
+      "porque": "Mide si las 5 redes traen gente al sitio y no solo vistas.",
+      "actual": 10,
+      "previo": 0,
+      "meta": 565,
+      "unidad": "visitas",
+      "pctMeta": 2,
+      "tendencia": "nuevo (la semana anterior fue 0)",
+      "detalle": "Por red (28 días): facebook 4 · threads 1."
+    },
+    {
+      "id": "N4",
+      "nombre": "Personas desde IAs",
+      "porque": "Mide si ChatGPT, Gemini y compañía nos recomiendan (GEO/AEO).",
+      "actual": 0,
+      "previo": 0,
+      "meta": 113,
+      "unidad": "visitas",
+      "pctMeta": 0,
+      "tendencia": "=",
+      "detalle": ""
+    },
+    {
+      "id": "N5",
+      "nombre": "Acciones de valor por cada 100 personas",
+      "porque": "Dice si la gente que llega hace algo útil (compartir por WhatsApp o guardar), no solo mira.",
+      "actual": 3.2,
+      "previo": null,
+      "meta": 5,
+      "unidad": "por 100",
+      "pctMeta": 64,
+      "tendencia": "sin dato",
+      "detalle": "6 acciones (WhatsApp + guardar) en 28 días entre 187 personas. \"Cómo llegar\": todavía sin evento en GA4."
+    }
+  ]
+}

@@ -54,7 +54,7 @@ jobs:
         run: |
           git config user.name "hagamos-semanal-bot"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add content/semanal content/social/tablero.md content/social/datos/LEARNINGS.md content/social/formatos_activos.json content/social/voz_registro.json
+          git add content/semanal context/tablero.md content/analytics/tablero.json content/social/tablero.md content/social/datos/LEARNINGS.md content/social/formatos_activos.json content/social/voz_registro.json
           [ -f content/social/formatos-pedido-id.md ] && git add content/social/formatos-pedido-id.md
           git diff --cached --quiet && exit 0
           git commit -m "Resumen semanal $(date -u +%F) [skip ci]"

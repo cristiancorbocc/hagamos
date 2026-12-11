@@ -4,6 +4,7 @@
 // tmp-semanal.html + tmp-semanal.eml (el email que manda el workflow a chehagamos@gmail.com; no se suben).
 // Uso: node scripts/semanal.mjs [AAAA-MM-DD]   (por defecto, hoy en Buenos Aires)
 import { existsSync, mkdirSync, readFileSync, writeFileSync } from 'node:fs';
+import { armarTablero, tableroMarkdown } from './lib/tablero.mjs';
 
 const readJson = (f, fallback) => (existsSync(f) ? JSON.parse(readFileSync(f, 'utf8')) : fallback);
 const readText = (f) => (existsSync(f) ? readFileSync(f, 'utf8') : '');
@@ -103,20 +104,23 @@ export function cicloMarkdown(md, today) {
     .filter(Boolean)
     .map((m) => ({ id: m[1], texto: m[2].replace(/[\s·]+$/, '').slice(0, 160), cierre: m[3], resultado: m[4].trim() }))
     .filter((p) => !p.resultado || /^(pendiente|sin resultado)/i.test(p.resultado));
+  const sinNumero = pruebas.filter((p) => !/n[úu]mero: N[1-5]\b/.test(md.split('\n').find((l) => l.startsWith(`- ${p.id} ·`)) ?? ''));
   const vencidas = pruebas.filter((p) => p.cierre <= today);
   const abiertas = pruebas.filter((p) => p.cierre > today);
   const fecha = (d) => `${d.slice(8)}/${d.slice(5, 7)}`;
   const body = [
     ...vencidas.map((p) => `- VENCIDA ${p.id} (cierre ${fecha(p.cierre)}) sin resultado: ${p.texto}`),
     ...abiertas.map((p) => `- Abierta ${p.id} (cierre ${fecha(p.cierre)}): ${p.texto}`),
+    ...sinNumero.map((p) => `- ${p.id} no está atada a un número del tablero (agregá "número: N1" a "N5")`),
   ];
   return {
     vencidas,
+    sinNumero,
     body: body.length ? body.join('\n') : '- Sin pruebas abiertas: sumá 1 o 2 en context/ciclo-semanal.md.',
   };
 }
 
-export function weeklyMarkdown({ today, analytics, board, learnings, team = [], guardian = null, gastronomia = null, ciclo = null }) {
+export function weeklyMarkdown({ today, analytics, board, learnings, team = [], guardian = null, gastronomia = null, ciclo = null, tablero = null }) {
   const t = teamMarkdown(team);
   if (ciclo?.vencidas.length) t.owner.push(...ciclo.vencidas.map((p) => `Ciclo de aprendizaje: la prueba ${p.id} venció el ${p.cierre} sin resultado (context/ciclo-semanal.md)`));
   if (gastronomia) t.owner.push(...gastronomia.owner);
@@ -127,6 +131,7 @@ export function weeklyMarkdown({ today, analytics, board, learnings, team = [], 
   return [
     `# Che, hagamos — resumen semanal (${today})`,
     '',
+    ...(tablero ? ['## Tablero de crecimiento (los 5 números)', tableroMarkdown(tablero, { titulo: false }).trim(), ''] : []),
     ...(t.owner.length ? ['## 👤 Necesita tu mano', ...t.owner, ''] : []),
     '## Visitas al sitio (últimos 7 días)',
     `- Visitas: **${n(l7.sessions)}** · personas: ${n(l7.activeUsers)} · páginas vistas: ${n(l7.screenPageViews)} · interacción: ${pct(l7.engagementRate)}`,
@@ -223,9 +228,12 @@ if (process.argv[1]?.endsWith('semanal.mjs')) {
   const { escribirLearnings, SALIDA } = await import('./social/analyze-learnings.mjs');
   escribirLearnings({ hoy: new Date(`${today}T12:00:00-03:00`) });
   const reglasRedes = readText(SALIDA).split('## Reglas para el próximo guion')[1]?.split('\n## ')[0]?.trim() ?? '';
+  const analytics = readJson('content/analytics/latest.json', {});
+  const tablero = armarTablero({ analytics, anterior: readJson('content/analytics/tablero.json', null), today });
   const md = weeklyMarkdown({
     today,
-    analytics: readJson('content/analytics/latest.json', {}),
+    analytics,
+    tablero,
     board: readText('content/social/tablero.md'),
     learnings: recentLearnings(readText('content/social/aprendizajes.md'), today),
     guardian: readJson('content/guardian/latest.json', null),
@@ -244,6 +252,8 @@ if (process.argv[1]?.endsWith('semanal.mjs')) {
     ],
   });
   mkdirSync('content/semanal', { recursive: true });
+  writeFileSync('content/analytics/tablero.json', `${JSON.stringify(tablero, null, 2)}\n`);
+  writeFileSync('context/tablero.md', tableroMarkdown(tablero));
   writeFileSync(`content/semanal/${today}.md`, md);
   const html = mdToHtml(md);
   writeFileSync('tmp-semanal.html', html);
