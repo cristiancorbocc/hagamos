@@ -10,7 +10,8 @@
     "publish_id": "v_inbox_url~v2.7718192819093178389",
     "mode": "bandeja",
     "format": "video",
-    "at": "2026-12-11T23:30:24.314Z"
+    "at": "2026-12-11T23:30:24.314Z",
+    "estado": "SEND_TO_USER_INBOX"
   },
   "facebook": {
     "id": "2218247199103436",
@@ -30,6 +31,8 @@
     "titulo": "3 heladerías con historia en Buenos Aires #Shorts",
     "huella": "chehagamos-2026-12-11-8",
     "texto_final": "Ranking de tres heladerías: La Veneziana, Cadore y Saverio. La lista completa, con barrio y cómo llegar: https://www.chehagamos.com/yt/lugares/tipo/heladerias\n\n#buenosaires #helado",
-    "link_final": "https://www.chehagamos.com/yt/lugares/tipo/heladerias"
+    "link_final": "https://www.chehagamos.com/yt/lugares/tipo/heladerias",
+    "portada": true,
+    "lista": "Finde en CABA"
   }
 }
