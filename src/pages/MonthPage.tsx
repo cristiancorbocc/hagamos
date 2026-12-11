@@ -171,6 +171,11 @@ export function MonthPage({ ym, events = AGENDA_EVENTS, now }: { ym: string; eve
               <Link to="/blog/que-hacer-en-verano-en-buenos-aires">Qué hacer en verano si te quedás en la ciudad</Link>
             </li>
           )}
+          {/-(11|12|01|02|03)$/.test(ym) && (
+            <li>
+              <Link to="/blog/piletas-en-buenos-aires-para-pasar-el-dia">Piletas para pasar el día: Parque Norte y la Ciudad</Link>
+            </li>
+          )}
           <li>
             <Link to="/blog/que-hacer-un-domingo-en-buenos-aires">Qué hacer un domingo: ferias, parques y planes</Link>
           </li>

@@ -1,17 +1,18 @@
 import type { Post } from '../posts';
 
-// Fuentes (consultadas el 02/12/2026):
+// Fuentes (consultadas el 02/12/2026 y verificadas de nuevo el 11/12/2026):
 // - Parque Norte: parquenorte.com (temporada de piletas 28/11/2026 al 28/02/2027) y parquenorte.com/tarifas (precios PARTICULAR).
 // - Piletas de la Ciudad: buenosaires.gob.ar, noticia del 02/02/2026 "Desde este lunes las piletas de la Ciudad pueden
 //   disfrutarse todo el día" (sedes, direcciones, horarios, precios y turnos del verano 2026) y La Nación, 07/01/2026
-//   (apertura el 05/01/2026 y turnos con miBA). Al 02/12/2026 la Ciudad no anunció la temporada 2026-2027.
+//   (apertura el 05/01/2026 y turnos con miBA). Al 11/12/2026 la Ciudad no anunció la temporada 2026-2027.
 const post: Post = {
   slug: 'piletas-en-buenos-aires-para-pasar-el-dia',
   title: 'Piletas en Buenos Aires 2026-2027: Parque Norte y la Ciudad',
   description:
     'Piletas para pasar el día en Buenos Aires: Parque Norte abre hasta el 28/02/2027 y los 12 natatorios públicos de la Ciudad, con direcciones, precios y turnos.',
   published: '2026-12-02',
-  verified: '2026-12-02',
+  updated: '2026-12-11',
+  verified: '2026-12-11',
   sources: [
     { name: 'Parque Norte: temporada de verano 2026-2027', url: 'https://www.parquenorte.com/' },
     { name: 'Parque Norte: tarifas', url: 'https://parquenorte.com/tarifas/' },
@@ -25,12 +26,12 @@ const post: Post = {
   blocks: [
     {
       type: 'p',
-      text: 'En la Ciudad de Buenos Aires hay dos opciones para pasar el día en una pileta: Parque Norte, que abrió su temporada el 28 de noviembre de 2026 y cierra el 28 de febrero de 2027, y los 12 parques y polideportivos públicos de la Ciudad, más baratos, que todavía no anunciaron cuándo abren este verano.',
+      text: 'Para pasar el día en una pileta en Buenos Aires hay dos caminos: Parque Norte, abierto del 28 de noviembre de 2026 al 28 de febrero de 2027, y las 12 piletas públicas de la Ciudad, más baratas, que todavía no anunciaron su temporada 2026-2027. Verificado el 11 de diciembre de 2026.',
     },
-    { type: 'h2', text: 'Cuál conviene según lo que buscás' },
+    { type: 'h2', text: '¿Qué pileta conviene para pasar el día?' },
     {
       type: 'table',
-      caption: 'Piletas para pasar el día en la Ciudad de Buenos Aires (datos al 2 de diciembre de 2026)',
+      caption: 'Piletas para pasar el día en la Ciudad de Buenos Aires (datos al 11 de diciembre de 2026)',
       head: ['Opción', 'Estado', 'Precio por día (adulto)', 'Ideal para'],
       rows: [
         ['Parque Norte (Av. Cantilo y Güiraldes)', 'Abierto desde el 28/11/2026', '$20.000 de lunes a viernes, $24.000 fines de semana y feriados', 'Un día completo con tres piletas grandes, sector para chicos y sector solo para mayores de 18'],
@@ -38,7 +39,28 @@ const post: Post = {
         ['10 polideportivos de la Ciudad', 'Temporada 2026-2027 sin anunciar', 'Verano 2026: $5.500 la pileta más $2.500 la entrada', 'Ir cerca de casa, de 11 a 19 h el verano pasado'],
       ],
     },
-    { type: 'h2', text: 'Parque Norte: abierto desde el 28 de noviembre' },
+    { type: 'h2', text: '¿Qué pileta me queda cerca según mi zona?' },
+    {
+      type: 'table',
+      caption: 'Piletas para pasar el día según la zona de la Ciudad (sin precios ni horarios: confirmalos en la fuente)',
+      head: ['Zona', 'Pileta', 'Barrio o referencia', 'Turno previo (verano 2026)'],
+      rows: [
+        ['Costanera norte', 'Parque Norte', 'Núñez, frente a Ciudad Universitaria', 'No vende entradas por internet'],
+        ['Norte', 'Parque Manuel Belgrano', 'Palermo (Salguero 3450)', 'No'],
+        ['Norte', 'Parque Sarmiento', 'Saavedra (Av. Ricardo Balbín 4750)', 'No'],
+        ['Norte', 'Polideportivo Colegiales', 'Colegiales (Freire 120)', 'No'],
+        ['Norte', 'Polideportivo Costa Rica', 'Constituyentes y Chorroarín', 'No'],
+        ['Centro y sur', 'Polideportivo Chacabuco', 'Parque Chacabuco (Av. Eva Perón 1410)', 'No'],
+        ['Centro y sur', 'Polideportivo Patricios', 'Parque Patricios (Pepirí 135)', 'No'],
+        ['Centro y sur', 'Polideportivo Martín Fierro', 'San Cristóbal (Oruro 1300)', 'Sí'],
+        ['Centro y sur', 'Polideportivo Pereyra', 'Barracas (Vélez Sarsfield 1271)', 'Sí'],
+        ['Oeste', 'Polideportivo Santojanni', 'Liniers (Patrón 6222)', 'Sí'],
+        ['Oeste', 'Polideportivo Avellaneda', 'Junto al Parque Avellaneda (Lacarra 1257)', 'No'],
+        ['Oeste', 'Polideportivo Pomar', 'Mercedes 1300', 'No'],
+        ['Oeste', 'Polideportivo Dorrego', 'Lisandro de la Torre y Monte', 'No'],
+      ],
+    },
+    { type: 'h2', text: '¿Cuánto sale y cómo es Parque Norte?' },
     {
       type: 'p',
       text: 'Parque Norte es el parque recreativo del Sindicato de Empleados de Comercio, frente a Ciudad Universitaria. Para los afiliados con la cuota al día la entrada es gratis; el resto de la gente paga entrada, y con ella puede usar las piletas. Tiene tres piletas grandes para adolescentes y adultos, un sector de piletas para chicos y La Mansa, un sector exclusivo para mayores de 18.',
@@ -57,10 +79,10 @@ const post: Post = {
       type: 'p',
       text: 'Parque Norte no vende entradas por internet: cualquier sitio que las ofrezca no es oficial. Si pensás ir seguido, los abonos quincenales, mensuales y de temporada comprados antes del 22 de diciembre de 2026 tienen un 10% de descuento. Se llega con los colectivos 28, 33, 37, 42, 45, 107 y 160, o con el tren Belgrano Norte hasta la estación Ciudad Universitaria.',
     },
-    { type: 'h2', text: 'Las 12 piletas públicas de la Ciudad' },
+    { type: 'h2', text: '¿Cuándo abren y dónde están las piletas públicas de la Ciudad?' },
     {
       type: 'p',
-      text: 'La Ciudad tiene piletas en 2 parques y 10 polideportivos. El verano pasado abrieron el lunes 5 de enero de 2026 y, desde el 2 de febrero, todo el día. Al 2 de diciembre de 2026 la Ciudad todavía no anunció fecha ni precios de la temporada 2026-2027: los datos de abajo son del verano 2026 y sirven de referencia.',
+      text: 'La Ciudad tiene piletas en 2 parques y 10 polideportivos. El verano pasado abrieron el lunes 5 de enero de 2026 y, desde el 2 de febrero, todo el día. Al 11 de diciembre de 2026 la Ciudad todavía no anunció fecha ni precios de la temporada 2026-2027: los datos de abajo son del verano 2026 y sirven de referencia.',
     },
     {
       type: 'table',
@@ -85,7 +107,7 @@ const post: Post = {
       type: 'p',
       text: 'En el verano 2026 la pileta costaba $5.500 para mayores, $2.500 para menores y $2.000 para jubilados, y a eso se sumaba la entrada al parque: $2.500 general y $1.500 menores. Santojanni, Martín Fierro y Pereyra pedían turno previo en el sitio de la Ciudad con la cuenta miBA. Martín Fierro es la única con andariveles para entrenar; las demás son para uso recreativo.',
     },
-    { type: 'h2', text: 'Qué llevar y cómo aprovechar el día' },
+    { type: 'h2', text: '¿Qué llevar y cómo aprovechar el día de pileta?' },
     {
       type: 'p',
       text: 'Para un día entero de pileta llevá protector solar, gorra, agua, ojotas y algo de comer. Andá temprano los fines de semana y feriados, que es cuando más gente hay, y evitá el sol fuerte del mediodía. Si vas con chicos, Parque Norte tiene sector propio para ellos; en las piletas de la Ciudad, los menores pagan tarifa reducida.',
@@ -95,19 +117,25 @@ const post: Post = {
       text: 'Si la pileta queda lejos o se llena, estos lugares al aire libre sirven para un día de verano con poca plata: el Parque Avellaneda, a metros del polideportivo, el Parque Saavedra, la Reserva Ecológica Costanera Sur y, fuera de la Ciudad, el Delta de Tigre.',
     },
     { type: 'places', ids: ['parque-avellaneda', 'parque-saavedra', 'reserva-costanera-sur', 'tigre'] },
-    { type: 'h2', text: 'Más planes para el calor' },
+    { type: 'h2', text: '¿Qué hacer cuando no hay pileta?' },
     {
       type: 'p',
       text: 'Para los días en que no hay pileta, estos planes del sitio funcionan al aire libre y en familia, y la agenda tiene lo que pasa esta semana en la Ciudad.',
     },
     { type: 'plans', audience: 'family', setting: 'out', limit: 3 },
     { type: 'cta', to: '/agenda', label: 'Ver la agenda de esta semana' },
+    { type: 'cta', to: '/blog/que-hacer-un-dia-de-calor-en-buenos-aires', label: 'Leer la guía de qué hacer un día de calor' },
+    { type: 'cta', to: '/blog/que-hacer-en-verano-en-buenos-aires', label: 'Leer la guía de qué hacer en verano' },
     {
       type: 'faq',
       items: [
         {
+          q: '¿Hasta cuándo está abierta la pileta de Parque Norte?',
+          a: 'La temporada de piletas de Parque Norte va del 28 de noviembre de 2026 al 28 de febrero de 2027. El parque abre todos los días de 8 a 24 h. Confirmá en parquenorte.com antes de ir.',
+        },
+        {
           q: '¿Cuándo abren las piletas públicas de la Ciudad de Buenos Aires en 2026-2027?',
-          a: 'Al 2 de diciembre de 2026 la Ciudad no anunció la fecha. El verano pasado abrieron el lunes 5 de enero de 2026. Parque Norte, que no es de la Ciudad, ya abrió el 28 de noviembre de 2026.',
+          a: 'Al 11 de diciembre de 2026 la Ciudad no anunció la fecha. El verano pasado abrieron el lunes 5 de enero de 2026. Parque Norte, que no es de la Ciudad, ya abrió el 28 de noviembre de 2026.',
         },
         {
           q: '¿Cuánto sale pasar el día en la pileta de Parque Norte?',
