@@ -303,6 +303,8 @@ describe('evento terminado de la lista: 301 a la ficha del lugar o a la agenda',
     expect(res.status).toBe(301);
     expect(res.headers.get('Location')).toBe(`${SITIO}/lugares/parque-memoria`);
     expect((await pedir(200)).status).toBe(200);
+  });
+});
 
 describe('guías del blog fusionadas (SEO, 11/12/2026)', () => {
   it('la guía vieja del 8 de diciembre va con 301 a la página de la fecha, y el destino es siempre del mismo sitio', () => {
