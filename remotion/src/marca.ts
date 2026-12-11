@@ -35,7 +35,7 @@ export const PALETAS = {
 
 export type Paleta = (typeof PALETAS)[keyof typeof PALETAS];
 /** subtitulos: 'abajo' es el estándar (dueño, 07/12/2026: encima de la franja de botones); 'arriba' solo si se pide. */
-export type Look = { paleta: keyof typeof PALETAS; titulo: 'bloque' | 'contorno' | 'sticker'; transicion: 'flash' | 'barrido' | 'zoom'; subtitulos?: 'arriba' | 'abajo' };
+export type Look = { paleta: keyof typeof PALETAS; titulo: 'bloque' | 'contorno' | 'sticker'; transicion: 'flash' | 'barrido' | 'zoom'; subtitulos?: 'arriba' | 'abajo'; edicion?: 'clasica' | 'collage' | 'giro3d' | 'persianas' };
 export const LOOK_BASE: Look = { paleta: 'naranja', titulo: 'bloque', transicion: 'flash' };
 
 export type Foto = { id: string; foco: string; zoom?: number; subir?: boolean; girar?: boolean };

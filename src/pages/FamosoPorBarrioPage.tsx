@@ -1,5 +1,6 @@
 import './JuegosPage.css';
 import { useMusica } from '../juegos/musica';
+import { Cartel, Confeti, PuntosVivos, Racha, SonidoEncendido, rachas } from '../juegos/festejo';
 import { createContext, useContext, useEffect, useMemo, useRef, useState, useSyncExternalStore, type ReactNode } from 'react';
 import { PageHeading } from '../components/PageHeading';
 import { trackEvent } from '../analytics/analytics';
@@ -78,7 +79,7 @@ const track = (label: string, p?: Partida) =>
 
 // ───────────────────────── Piezas chicas ─────────────────────────
 
-function Chip({ equipo, puntos, turno }: { equipo: Equipo; puntos?: number; turno?: boolean }) {
+function Chip({ equipo, puntos, turno, desde }: { equipo: Equipo; puntos?: number; turno?: boolean; desde?: number }) {
   const c = color(equipo.color);
   return (
     <span className={`juego-chip juego-c-${c.id}${turno ? ' juego-chip--turno' : ''}`}>
@@ -86,7 +87,7 @@ function Chip({ equipo, puntos, turno }: { equipo: Equipo; puntos?: number; turn
         {c.forma}
       </span>
       <span className="juego-chip-nombre">{equipo.nombre}</span>
-      {puntos !== undefined && <strong className="juego-chip-puntos">{puntos}</strong>}
+      {puntos !== undefined && <PuntosVivos valor={puntos} desde={desde} />}
       {turno && <span className="visually-hidden"> (les toca)</span>}
     </span>
   );
@@ -146,9 +147,9 @@ function Reloj({ resta, total }: { resta: number; total: number }) {
   );
 }
 
-function Placa({ f, chica }: { f: Famoso; chica?: boolean }) {
+function Placa({ f, chica, sacude }: { f: Famoso; chica?: boolean; sacude?: boolean }) {
   return (
-    <div className={`juego-placa${chica ? ' juego-placa--chica' : ''}`}>
+    <div className={`juego-placa${chica ? ' juego-placa--chica' : ''}${sacude ? ' juego-placa--sacude' : ''}`}>
       <span className="juego-placa-nombre">{f.nombre}</span>
       <span className="juego-placa-dato">({f.disciplina})</span>
     </div>
@@ -179,6 +180,22 @@ function Resultado({ titulo, children, fuente, onCorregir, onSeguir }: { titulo:
 function ListaPuntos({ p, jugadas }: { p: Partida; jugadas: Nueva[] }) {
   const reales = jugadas.filter((j) => j.puntos !== 0 || j.tipo === 'falta');
   if (reales.length === 0) return <p>Nadie suma en esta pregunta.</p>;
+  // Festejo: el primer equipo que sumó (con lo que sumó en esta pregunta) o, si nadie sumó, el rebote.
+  const ganador = reales.find((j) => j.puntos > 0);
+  const equipoG = ganador ? p.config.equipos[ganador.equipo]! : null;
+  return (
+    <>
+      {ganador && equipoG ? (
+        <Cartel tipo="bien" texto={`¡Bien, ${equipoG.nombre}!`} puntos={`+${reales.filter((j) => j.equipo === ganador.equipo && j.puntos > 0).reduce((s, j) => s + j.puntos, 0)}`} color={equipoG.color} />
+      ) : (
+        <Cartel tipo="mal" texto="¡Uy! Esta no sumó" color={p.config.equipos[reales[0]!.equipo]!.color} />
+      )}
+      <ListaPuntosLista p={p} reales={reales} />
+    </>
+  );
+}
+
+function ListaPuntosLista({ p, reales }: { p: Partida; reales: Nueva[] }) {
   return (
     <ul className="juego-puntos">
       {reales.map((j, k) => (
@@ -532,10 +549,22 @@ function AntesDeEmpezar({ p, onListo }: { p: Partida; onListo: () => void }) {
   );
 }
 
-function IntroRonda({ ronda, onEmpezar }: { ronda: number; onEmpezar: () => void }) {
+function IntroRonda({ ronda, equipos, onEmpezar }: { ronda: number; equipos: Equipo[]; onEmpezar: () => void }) {
   const r = RONDAS[ronda - 1]!;
   return (
     <div className="juego-pantalla juego-intro">
+      <div className="juego-guarda" aria-hidden="true">
+        <span>
+          {Array.from({ length: 24 }, (_, k) => {
+            const e = equipos[k % equipos.length]!;
+            return (
+              <i key={k} className={`juego-c-${color(e.color).id}`}>
+                {color(e.color).forma}
+              </i>
+            );
+          })}
+        </span>
+      </div>
       <p className="juego-ronda-num">
         <span className="juego-ronda-etiqueta">Ronda</span> <strong>{ronda}</strong> <span className="juego-ronda-de">de 6</span>
       </p>
@@ -572,12 +601,14 @@ function RondaBarrio({ p, i, onFin }: { p: Partida; i: number; onFin: (r: Resolu
   const [estado, setEstado] = useState<'turno' | 'rebote' | 'listo'>('turno');
   const [tachadas, setTachadas] = useState<string[]>([]);
   const [mitad, setMitad] = useState(false);
+  const [causa, setCausa] = useState<'mal' | 'tiempo' | null>(null);
   const [jugadas, setJugadas] = useState<Nueva[]>([]);
   const responde = estado === 'rebote' ? (q.equipo + 1) % T : q.equipo;
   const equipo = p.config.equipos[responde]!;
   useAvisarTurno(responde);
   const fallar = (extra: Nueva[] = [], opcion?: string) => {
     const js = [...jugadas, ...extra];
+    setCausa(opcion || extra.length ? 'mal' : 'tiempo');
     if (estado === 'turno' && T > 1) {
       setJugadas(js);
       setTachadas((t) => (opcion ? [...t, opcion] : t));
@@ -597,14 +628,16 @@ function RondaBarrio({ p, i, onFin }: { p: Partida; i: number; onFin: (r: Resolu
   const ocultas = useMemo(() => (mitad ? mezclar(q.opciones.filter((o) => o !== q.correcta), rng(p.config.semilla + i)).slice(0, 2) : []), [mitad, q, p.config.semilla, i]);
   const corregir = () => {
     setEstado('turno');
+    setCausa(null);
     setTachadas([]);
     setJugadas([]);
   };
 
   return (
-    <div className="juego-pantalla">
-      <Placa f={f} />
+    <div className="juego-pantalla juego-carta-entra">
+      <Placa f={f} sacude={estado === 'rebote'} />
       <h2 className="juego-pregunta">{preguntaBarrio(f)}</h2>
+      {estado === 'rebote' && causa && <Cartel tipo={causa} texto={causa === 'tiempo' ? 'Se acabó el tiempo' : `¡Uy! Rebote para ${equipo.nombre}`} color={equipo.color} pasa />}
       {estado !== 'listo' ? (
         <>
           <p className="juego-turno">
@@ -614,7 +647,7 @@ function RondaBarrio({ p, i, onFin }: { p: Partida; i: number; onFin: (r: Resolu
           <Reloj resta={resta} total={p.config.tiempo} />
           <div className="juego-grilla">
             {q.opciones.map((o) => (
-              <button key={o} type="button" className="btn btn--secondary juego-opcion" disabled={tachadas.includes(o) || ocultas.includes(o)} onClick={() => elegir(o)}>
+              <button key={o} type="button" className={`btn btn--secondary juego-opcion${tachadas.includes(o) ? ' juego-opcion--mal' : ''}`} disabled={tachadas.includes(o) || ocultas.includes(o)} onClick={() => elegir(o)}>
                 {o}
               </button>
             ))}
@@ -647,6 +680,7 @@ function RondaIntruso({ p, i, onFin }: { p: Partida; i: number; onFin: (r: Resol
   const T = p.config.equipos.length;
   const [estado, setEstado] = useState<'turno' | 'rebote' | 'barrio' | 'listo'>('turno');
   const [tachadas, setTachadas] = useState<string[]>([]);
+  const [causa, setCausa] = useState<'mal' | 'tiempo' | null>(null);
   const [jugadas, setJugadas] = useState<Nueva[]>([]);
   const responde = estado === 'rebote' ? (q.equipo + 1) % T : q.equipo;
   const equipo = p.config.equipos[responde]!;
@@ -654,6 +688,7 @@ function RondaIntruso({ p, i, onFin }: { p: Partida; i: number; onFin: (r: Resol
   const opcionesBarrio = useMemo(() => mezclar([q.barrio, ...mezclar(BARRIOS.filter((b) => b !== q.barrio), rng(p.config.semilla + 50 + i)).slice(0, 3)], rng(p.config.semilla + 90 + i)), [q, p.config.semilla, i]);
   const fallar = (extra: Nueva[] = [], opcion?: string) => {
     setJugadas((js) => [...js, ...extra]);
+    setCausa(opcion || extra.length ? 'mal' : 'tiempo');
     if (estado === 'turno' && T > 1) {
       setTachadas((t) => (opcion ? [...t, opcion] : t));
       setEstado('rebote');
@@ -674,8 +709,9 @@ function RondaIntruso({ p, i, onFin }: { p: Partida; i: number; onFin: (r: Resol
   const otros = q.opciones.filter((o) => o !== q.intruso).map(famoso);
 
   return (
-    <div className="juego-pantalla">
+    <div className="juego-pantalla juego-carta-entra">
       <h2 className="juego-pregunta">{estado === 'barrio' ? '¡Bien! Bonus: ¿de qué barrio son los otros tres?' : 'Tres son del mismo barrio. ¿Cuál es el intruso?'}</h2>
+      {estado === 'rebote' && causa && <Cartel tipo={causa} texto={causa === 'tiempo' ? 'Se acabó el tiempo' : `¡Uy! Rebote para ${equipo.nombre}`} color={equipo.color} pasa />}
       {(estado === 'turno' || estado === 'rebote') && (
         <>
           <p className="juego-turno">
@@ -685,7 +721,7 @@ function RondaIntruso({ p, i, onFin }: { p: Partida; i: number; onFin: (r: Resol
           <Reloj resta={resta} total={p.config.tiempo} />
           <div className="juego-grilla">
             {q.opciones.map((id) => (
-              <button key={id} type="button" className="btn btn--secondary juego-opcion" disabled={tachadas.includes(id)} onClick={() => elegir(id)}>
+              <button key={id} type="button" className={`btn btn--secondary juego-opcion${tachadas.includes(id) ? ' juego-opcion--mal' : ''}`} disabled={tachadas.includes(id)} onClick={() => elegir(id)}>
                 <Placa f={famoso(id)} chica />
               </button>
             ))}
@@ -721,6 +757,7 @@ function RondaIntruso({ p, i, onFin }: { p: Partida; i: number; onFin: (r: Resol
           fuente={fuenteTexto(intruso, true)}
           onCorregir={() => {
             setEstado('turno');
+            setCausa(null);
             setTachadas([]);
             setJugadas([]);
           }}
@@ -779,7 +816,7 @@ function RondaAnio({ p, i, onFin }: { p: Partida; i: number; onFin: (r: Resoluci
   };
 
   return (
-    <div className="juego-pantalla">
+    <div className="juego-pantalla juego-carta-entra">
       <Placa f={f} />
       <h2 className="juego-pregunta">¿En qué año nació {f.nombre}?</h2>
       {estado === 'escribir' && (
@@ -869,7 +906,7 @@ function RondaCadena({ p, i, onFin }: { p: Partida; i: number; onFin: (r: Resolu
       : [];
 
   return (
-    <div className="juego-pantalla">
+    <div className="juego-pantalla juego-carta-entra">
       <p className="juego-turno">
         Les toca: <Chip equipo={equipo} turno /> · Cadena: <strong>{puntosCadena(aciertos)} puntos</strong> ({aciertos} de {PARES_POR_CADENA})
       </p>
@@ -986,7 +1023,7 @@ function RondaQuien({ p, i, onFin }: { p: Partida; i: number; onFin: (r: Resoluc
   });
 
   return (
-    <div className="juego-pantalla">
+    <div className="juego-pantalla juego-carta-entra">
       <h2 className="juego-pregunta">¿Quién soy?</h2>
       {jugando && <p className="juego-valor">Escribirlo ahora vale {puntosPistas(n)} puntos</p>}
       <ol className="juego-pistas">
@@ -1135,7 +1172,7 @@ function RondaFinal({ p, onFin }: { p: Partida; onFin: (r: Resolucion) => void }
   });
 
   return (
-    <div className="juego-pantalla">
+    <div className="juego-pantalla juego-carta-entra">
       <h2 className="juego-pregunta">Pregunta final: ¿quién soy?</h2>
       <ul className="juego-lista">
         {eqs.map((e, k) => (
@@ -1209,7 +1246,7 @@ function Desempate({ p, intento, onFin }: { p: Partida; intento: number; onFin: 
     real,
   );
   return (
-    <div className="juego-pantalla">
+    <div className="juego-pantalla juego-carta-entra">
       <p className="eyebrow">Desempate</p>
       <h2 className="juego-pregunta">¿En qué año nació {f.nombre}?</h2>
       <p>Solo juegan los equipos empatados. Anotan en un papel; gana el más cercano.</p>
@@ -1346,13 +1383,16 @@ function Final({ p, onOtra, onNueva }: { p: Partida; onOtra: () => void; onNueva
   const d = duracionReal(p);
   const [ver, setVer] = useState(false);
   return (
-    <div className="juego-pantalla">
+    <div className="juego-pantalla juego-final">
+      <span className={`juego-c-${p.config.equipos[orden[0]!]!.color}`} aria-hidden="true">
+        <Confeti largo n={40} />
+      </span>
       <p className="eyebrow">Final</p>
       <h2 className="juego-titulo">{gan.length === 1 ? `¡Ganó ${p.config.equipos[gan[0]!]!.nombre}!` : '¡Empate en el primer puesto!'}</h2>
       <ol className="juego-tabla juego-podio">
-        {orden.map((k) => (
-          <li key={k}>
-            <Chip equipo={p.config.equipos[k]!} puntos={t[k]} />
+        {orden.map((k, pos) => (
+          <li key={k} className={`juego-esc juego-esc--${Math.min(pos + 1, 4)} juego-c-${p.config.equipos[k]!.color}`} data-pos={pos + 1}>
+            <Chip equipo={p.config.equipos[k]!} puntos={t[k]} desde={0} />
           </li>
         ))}
       </ol>
@@ -1408,11 +1448,15 @@ function etiquetaFase(p: Partida): string {
 function Marcador({ p, turnoVivo, musica }: { p: Partida; turnoVivo: number | null; musica: ReturnType<typeof useMusica> }) {
   const t = puntajes(p);
   const turno = turnoVivo ?? turnoActual(p);
+  const racha = rachas(p.historial, p.config.equipos.length);
   return (
     <div className="juego-marcador" aria-label="Marcador">
       <div className="juego-marcador-equipos">
         {p.config.equipos.map((e, k) => (
-          <Chip key={k} equipo={e} puntos={t[k]} turno={turno === k} />
+          <span key={k} className="juego-marcador-eq">
+            <Chip equipo={e} puntos={t[k]} turno={turno === k} />
+            <Racha n={racha[k] ?? 0} />
+          </span>
         ))}
       </div>
       <div className="juego-marcador-fila">
@@ -1590,7 +1634,7 @@ export function FamosoPorBarrioPage() {
       pantalla = <AntesDeEmpezar p={partida} onListo={() => pasar(partida)} />;
       break;
     case 'intro':
-      pantalla = <IntroRonda ronda={f.ronda} onEmpezar={() => pasar(partida)} />;
+      pantalla = <IntroRonda ronda={f.ronda} equipos={partida.config.equipos} onEmpezar={() => pasar(partida)} />;
       break;
     case 'pregunta': {
       const props = { p: partida, i: f.i, onFin: resolver };
@@ -1639,7 +1683,9 @@ export function FamosoPorBarrioPage() {
       <div ref={arriba} tabIndex={-1} className="juego-arriba">
         <Marcador p={partida} turnoVivo={turnoVivo} musica={musica} />
       </div>
-      <TurnoVivo.Provider value={setTurnoVivo}>{pantalla}</TurnoVivo.Provider>
+      <SonidoEncendido.Provider value={musica.encendida}>
+        <TurnoVivo.Provider value={setTurnoVivo}>{pantalla}</TurnoVivo.Provider>
+      </SonidoEncendido.Provider>
       {f.tipo !== 'fin' && (
         <Menu
           onTerminar={() => {

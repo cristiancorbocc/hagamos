@@ -7,7 +7,7 @@ const post: Post = {
   slug: 'things-to-do-in-buenos-aires-in-december',
   title: 'Things to do in Buenos Aires in December 2026',
   description:
-    'A local guide to Buenos Aires in December 2026: the long weekend, holidays, free events, pools, tango and night plans, with checked dates and times.',
+    'A local guide to Buenos Aires in December 2026: holidays, free events, pools, tango and night plans, with checked dates and times.',
   published: '2026-12-02',
   verified: '2026-12-02',
   lang: 'en',
@@ -22,7 +22,7 @@ const post: Post = {
     { name: 'Turismo BA: Mirador Obelisco', url: 'https://turismo.buenosaires.gob.ar/es/article/mirador-obelisco' },
     { name: 'Turismo BA: historic tramway', url: 'https://turismo.buenosaires.gob.ar/es/otros-establecimientos/tranvia-historico-de-caballito' },
     { name: 'Palacio Libertad: Mercedes Sosa fotógrafa', url: 'https://palaciolibertad.gob.ar/events/mercedes-sosa-fotografa/' },
-    { name: 'Parque Norte: summer season and prices', url: 'https://parquenorte.com/tarifas/' },
+    { name: 'Parque Norte: summer season', url: 'https://parquenorte.com/tarifas/' },
   ],
   status: 'published',
   query: 'things to do in buenos aires in december',
@@ -31,7 +31,7 @@ const post: Post = {
   blocks: [
     {
       type: 'p',
-      text: 'December is early summer in Buenos Aires: long days, warm nights and the city at its most outdoors. In 2026 it starts with a four-day weekend from Saturday 5 to Tuesday 8, brings free festivals, rooftop and river views, tango until late and pools that are already open. Here is what is on, with dates checked against official sources.',
+      text: 'December is early summer in Buenos Aires: long days, warm nights and the city at its most outdoors. In 2026 it opened with a four-day weekend from Saturday 5 to Tuesday 8 (already over) and still brings free festivals, rooftop and river views, tango until late and pools that are already open. Here is what is still on, with dates checked against official sources.',
     },
     { type: 'h2', text: 'Key dates in December 2026' },
     {
@@ -47,18 +47,18 @@ const post: Post = {
         ['Fri 1 January 2027', 'New Year’s Day (national holiday)', 'Another quiet day; plan outdoor time.'],
       ],
     },
-    { type: 'h2', text: 'The long weekend, 5 to 8 December' },
+    { type: 'h2', text: 'Recap: the long weekend of 5 to 8 December' },
     {
       type: 'p',
-      text: 'The best free plan of the weekend is the Italian Food Festival at the Palermo Racecourse (Hipódromo de Palermo), on Saturday 5 and Sunday 6 from 12 to 23 h. Entry is free and you pay for what you eat: pizza, pasta, risotto, focaccia and aperitivos in the open air.',
+      text: 'The best free plan of that weekend was the Italian Food Festival at the Palermo Racecourse (Hipódromo de Palermo), on Saturday 5 and Sunday 6 from 12 to 23 h. Entry was free and you paid for what you ate: pizza, pasta, risotto, focaccia and aperitivos in the open air.',
     },
     {
       type: 'p',
-      text: 'At the Usina del Arte in La Boca, Luthería en Buenos Aires gathers instrument makers from all over the country from Saturday 5 to Monday 7, 14 to 20 h, free. On Sunday 6, the Feria de Mataderos fair brings folk music, regional food and crafts from 11 to 19 h. To close the day, the Planetarium runs free telescope nights on Saturdays and Sundays at 20 h when the sky is clear.',
+      text: 'At the Usina del Arte in La Boca, Luthería en Buenos Aires gathered instrument makers from all over the country from Saturday 5 to Monday 7, 14 to 20 h, free. The Feria de Mataderos fair brings folk music, regional food and crafts on Sundays, and the Planetarium runs free telescope nights on Saturdays and Sundays at 20 h when the sky is clear.',
     },
     {
       type: 'p',
-      text: 'For a bigger night out, Wagner’s Die Walküre at the Teatro Colón has performances until Saturday 5 at 20 h and closes on Sunday 6 at 17 h. On Monday nights, La Bomba de Tiempo plays its improvised percussion show at Ciudad Cultural Konex at 20 h.',
+      text: 'For a bigger night out, Wagner’s Die Walküre at the Teatro Colón closed on Sunday 6. On Monday nights, La Bomba de Tiempo plays its improvised percussion show at Ciudad Cultural Konex at 20 h.',
     },
     {
       type: 'places',
@@ -73,7 +73,7 @@ const post: Post = {
     { type: 'h2', text: 'Summer days: pools, parks and the river' },
     {
       type: 'p',
-      text: 'Parque Norte, across from the University City on Avenida Cantilo, opened its pool season on 28 November 2026 and stays open until 28 February 2027. Non-members pay 20,000 pesos on weekdays and 24,000 pesos on weekends and holidays for a full day with pool access. The city’s own public pools had not announced their 2026-2027 season as of 2 December.',
+      text: 'Parque Norte, across from the University City on Avenida Cantilo, opened its pool season on 28 November 2026 and stays open until 28 February 2027. Non-members can buy a day pass with pool access; check prices on the official site before going. The city’s own public pools had not announced their 2026-2027 season as of 2 December.',
     },
     {
       type: 'p',
@@ -120,15 +120,15 @@ const post: Post = {
         },
         {
           q: 'Is there a long weekend in Buenos Aires in December 2026?',
-          a: 'Yes, from Saturday 5 to Tuesday 8 December. Monday 7 is a non-working day for tourism and Tuesday 8 is a national holiday.',
+          a: 'There was one, from Saturday 5 to Tuesday 8 December, and it is already over. Monday 7 was a non-working day for tourism and Tuesday 8 a national holiday. The next holidays are 25 December and 1 January.',
         },
         {
           q: 'What is free to do in Buenos Aires in December?',
-          a: 'The Italian Food Festival in Palermo (5 and 6 December, free entry), Luthería en Buenos Aires at the Usina del Arte (5 to 7 December), the Feria de Mataderos on Sundays, telescope nights at the Planetarium on weekends and walks at the Costanera Sur Ecological Reserve.',
+          a: 'The Feria de Mataderos on Sundays, telescope nights at the Planetarium on weekends and walks at the Costanera Sur Ecological Reserve.',
         },
         {
           q: 'Where can I swim in Buenos Aires in December?',
-          a: 'Parque Norte has been open since 28 November 2026, with day passes for non-members from 20,000 pesos on weekdays. The city’s public pools had not announced their summer season as of 2 December 2026.',
+          a: 'Parque Norte has been open since 28 November 2026, with day passes for non-members (check prices on its official site). The city’s public pools had not announced their summer season as of 2 December 2026.',
         },
       ],
     },

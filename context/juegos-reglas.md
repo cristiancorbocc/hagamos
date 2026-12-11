@@ -165,7 +165,7 @@ Qué significa "preguntas por equipo" en cada ronda (P = 2, 3 o 4):
 |---|---|
 | 1. ¿De qué barrio es? (por turno) | **P preguntas por equipo** |
 | 2. ¿En qué año nació? (todos a la vez) | **P famosos**: todos los equipos juegan cada uno |
-| 3. ¿Quién nació primero? (por turno) | **1 cadena por equipo** (2 si eligieron 4 preguntas); cada cadena tiene hasta 8 pares |
+| 3. ¿Quién nació primero? (por turno) | **tantas cadenas por equipo como preguntas elegidas** (2, 3 o 4; dueño, 11/12/2026); cada cadena tiene hasta 8 pares |
 | 4. ¿Quién soy? (todos a la vez) | **2 × P famosos** (4, 6 u 8): todos juegan cada uno |
 | 5. Del mismo barrio (por turno) | **P preguntas por equipo** |
 | 6. Final con apuestas (todos) | 1 pregunta |

@@ -3,6 +3,22 @@
 Lo más nuevo arriba. Cada entrada: estado general, qué se despachó a quién, qué se verificó (con el número), la
 mejora del día y lo que queda a verificar. Rol: `.claude/agents/orquestador.md`.
 
+## Orquestador (11/12/2026 11:30) · corrida completa (viernes: contenido)
+
+**Estado: 🔴 → 🟡** (queda en rojo solo la lectura del robot de Palacio Libertad y Complejo Teatral, que por decisión del 09/12 no se saltea: la cubre el curador).
+
+- **Verificado de ayer:** redes 🟢 (turno vencido en las 5 redes; puntualidad 30/30; cola de 24 h valida); robot guardián 1033 páginas sin problemas; sitio responde (439 ms la más lenta). Alarmas abiertas: ninguna (la #7 se cerró sola).
+- **Cobertura de la agenda 🔴** (curador sin barrer boleterías + 2 salas sin leer por el robot hace 3 días) → despachado `curador-agenda`. Barrió 10 boleterías (Fever, Ticketek, AllAccess, Atrápalo, Tuentrada, Livepass, Plateanet, Alpogo, EntradaUno, La Rural Ticket; Passline bloquea fichas) y leyó Palacio Libertad con Firecrawl: **+16 planes** (Música 12, Exposición 3, Paseo 1). Vetadas: 11 ferias de EZ Ferias (sin fuente oficial con fecha de diciembre), 3 fuera de la Ciudad, 2 sin confirmación oficial. Parte después: **383 vigentes, boleterías 🟢**; sigue el rojo de lectura del robot (mide `fetchedAt` de GitHub). Gate `--dry-run`: 0 descartes; `vitest src/events` 268/268.
+- **Firecrawl sin créditos (HTTP 429)** a mitad de corrida: quedaron sin verificar ~16 teatros de Atrápalo y ~10 espectáculos de Ticketek. Va al dueño (es plata).
+- **Control del viernes (contenido, 5 fichas al azar):** La Trastienda/Dolina ✅, Escapada Escobar ✅, /agenda/este-finde ✅. ❌ **El Tábano** (`details.ts`, `places.ts`): afirmaba "cocina llevada por mujeres", empanadas fritas, napolitana con huevos y manteles a cuadros que la fuente no dice → reescrita solo con lo que dice la nota. ❌ **Guía en inglés de diciembre**: precios de Parque Norte (contra la regla) y el finde largo del 5 al 8 en presente → sin precios ("check prices on the official site") y el finde como repaso en pasado. Tests de blog y lugares 114/114; publicado (`f9322734`).
+- **Ferias 3/10:** solo se confirman en el Instagram de cada organizador, que el curador no puede abrir. Queda anotado; se mira el 14/12.
+
+**Mejora del día:** quick wins de búsquedas en pos. 8 a 10 con 0 clics (`analista-seo-geo`): Lacadé y Al Fondo Bar ya tenían título nuevo; descripción de las actividades "Otras actividades" con fecha final (festival de streamers en BA Ferial, 56 impr.). Meta en `mejoras.md` (revisión 18/12).
+
+**A verificar (23:30 y mañana):** redes del día; que el robot siga en 🟡 de cobertura y no aparezcan otras fuentes caídas; El Tábano con fuente más completa en la próxima revisión rotativa.
+
+👤 Nuevo: Firecrawl sin créditos (en `pendientes-dueno.md`).
+
 ## Orquestador (10/12/2026 11:30) · corrida completa (jueves: medición)
 
 **Estado: 🟡** (rojos: Pinterest, que depende del dueño y ya está en `pendientes-dueno.md`, y la alarma #7).

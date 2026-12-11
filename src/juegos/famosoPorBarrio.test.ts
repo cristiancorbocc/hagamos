@@ -181,9 +181,9 @@ describe('puntos', () => {
     expect(ganadorDesempate([{ equipo: 0, anio: 1950 }, { equipo: 2, anio: 1962 }], 1956)).toBeNull();
   });
   it('duración estimada (tabla de las reglas)', () => {
-    expect(duracionEstimada(2, 2, 60)).toBe(35);
-    expect(duracionEstimada(2, 3, 60)).toBe(48);
-    expect(duracionEstimada(4, 4, 60)).toBe(89);
+    expect(duracionEstimada(2, 2, 60)).toBe(39);
+    expect(duracionEstimada(2, 3, 60)).toBe(56);
+    expect(duracionEstimada(4, 4, 60)).toBe(105);
     expect(duracionEstimada(2, 3, 30)).toBeLessThan(duracionEstimada(2, 3, 90));
   });
 });

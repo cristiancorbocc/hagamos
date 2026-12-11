@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { eventSummary, eventWhen } from './eventSummary';
+import { eventMetaDescription, eventSummary, eventWhen } from './eventSummary';
 
 const base = { title: 'Feria de Mataderos', category: 'Ferias', venue: 'Feria de Mataderos', address: 'Av. Lisandro de la Torre y Av. de los Corrales', barrio: 'Mataderos', start: '2026-11-30', end: '2026-12-08', schedule: 'Domingos, de 11 a 19 h.', free: true as const, sourceName: 'Turismo BA' };
 
@@ -22,5 +22,11 @@ describe('respuesta primero en la página de cada actividad', () => {
   });
   it('sin precio en la fuente no inventa', () => {
     expect(eventSummary({ ...base, free: null }, '2026-12-02').text).toContain('La fuente no informa el precio');
+  });
+  it('la descripción para buscadores no usa la categoría "Otras actividades"', () => {
+    const d = eventMetaDescription({ ...base, title: 'Generación: festival de streamers', category: 'Otros', venue: 'BA Ferial', barrio: 'Palermo', start: '2026-12-11', end: '2026-12-13' }, '2026-12-11');
+    expect(d).toContain('Generación: festival de streamers en BA Ferial, Palermo, con fechas publicadas hasta el domingo 13 de diciembre de 2026.');
+    expect(d).not.toMatch(/otras actividades/i);
+    expect(eventMetaDescription(base, '2026-12-02')).toContain('ferias en Feria de Mataderos');
   });
 });

@@ -30,6 +30,16 @@ describe('Mi salida en pantalla', () => {
     expect(screen.getByRole('button', { name: /Guardadas/ })).toHaveTextContent('1');
   });
 
+  it('en /guardadas no flota el acceso (la página ya es esa lista)', () => {
+    writeSalida([{ k: 'lugar', id: a!.id }]);
+    render(
+      <RouterProvider initialPath="/guardadas">
+        <MiSalidaAcceso />
+      </RouterProvider>,
+    );
+    expect(screen.queryByRole('button', { name: /Guardadas/ })).not.toBeInTheDocument();
+  });
+
   it('el panel muestra el itinerario, la caminata y el botón para votar', () => {
     writeSalida([
       { k: 'lugar', id: a!.id },

@@ -21,6 +21,7 @@ La arma el agente `analista-seo-geo` (todos los días) y la ejecuta la rutina di
 | 7 | Probar otra variante de título en la guía de pareja (pos. 66,7) | "planes en pareja" | Cambió el 06/12; esperar 14 días (20/12) | Baja | Mejorar | En medición |
 | 8 | 200 textos cortados con "…" (descripciones de agenda con título largo) | `/agenda/ct-*`, `/agenda/cur-*` | Backlog técnico (eran 381) | Baja | Técnico | En curso: -181 hoy; falta acortar títulos/lugares largos |
 | 9 | Que `/agenda/fin-de-ano` mencione la San Silvestre del 31/12 si la curaduría la tiene verificada | "que hacer el 31 de diciembre en buenos aires" (pos. 3,4) | Fuente: sansilvestrebuenosaires.com | Media | Mejorar | Pendiente (curador) |
+| 10 | Títulos y descripciones de 4 páginas con 0 clics: Lacadé, Al Fondo Bar, cine Parque de la Memoria, festival de streamers | "bodegon de racing" (8,4), "al fondo bar" (10,2), "cine bajo las estrellas parque de la memoria" (9,5), festival de streamers (56 impr., 9,5) | 16 a 56 impr., 0 clics | Baja | Mejorar | Hecho (11/12), medir el 18/12. Lacadé y Al Fondo: título y meta en `quickWins.ts`. Streamers: la descripción ya no dice "otras actividades" (`eventMetaDescription`). Cine: ya terminó y redirige al lugar, no se toca |
 
 ## Métrica de las páginas de fechas (SEO-01, 09/12/2026)
 - **Qué se mide:** sesiones que llegan desde Google a cada página de fecha en los dos días previos y en su día: `/agenda/nochebuena`,

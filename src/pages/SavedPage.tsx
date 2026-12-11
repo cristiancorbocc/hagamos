@@ -218,10 +218,16 @@ export function SavedPage() {
           <div className="empty-state">
             <p className="empty-title">
               {active === 'saved'
-                ? 'Todavía no guardaste ningún plan.'
+                ? hayFinde
+                  ? 'Todavía no tenés planes de Ideas para después.'
+                  : 'Todavía no guardaste ningún plan.'
                 : 'Todavía no marcaste ningún plan como hecho.'}
             </p>
-            <p>Cuando un plan te cope, tocá “Guardar” y aparece acá.</p>
+            <p>
+              {hayFinde
+                ? 'Lo que guardaste de la agenda, los lugares y las escapadas está arriba, en Mi finde. Acá van los planes de Ideas que dejes para después.'
+                : 'Cuando un plan te cope, tocá “Guardar” y aparece acá.'}
+            </p>
             <Link
               to="/arma-tu-salida"
               className="btn btn--primary"

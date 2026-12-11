@@ -8,6 +8,7 @@ import { FPS, INK, LOOK_BASE, PALETAS, PAPER, ajustar, duracion, golpe, inicios,
 import { Barrio, Corte, FotoViva, Golpe, latido, Logo, Recorrido, Resaltado, Sombra, Titulo } from './piezas';
 import { BadgeClima, BadgeGasto, BadgeHora, Evitar, Grano, Kicker, MiniMapa, Subtitulos, TarjetaEditorial, Tratamiento } from './editorial';
 import { SUBS, ZONA } from './zonas';
+import { FotoEditada } from './ediciones';
 
 /** Nombre de revista de cada formato editorial (etiqueta arriba del gancho). */
 const FORMATO: Record<string, string> = { 'anti-plan': 'El Anti-Plan', 'micro-itinerario': 'Micro-Itinerario', duelo: 'El Duelo', zoom: 'Zoom', 'mapa-barrio': 'Mapa de barrio', clima: 'Según el clima', ranking: 'El Ranking', historia: 'La historia detrás', 'segun-con-quien': 'Según con quién vas', 'como-hacer': 'Cómo hacerlo bien', 'porteno-vs-turista': 'Porteño vs. turista', 'mito-verdad': '¿Mito o verdad?' };
@@ -40,7 +41,7 @@ const Gancho: React.FC<{ g: Guion; look: Look; fotos: Foto[] }> = ({ g, look, fo
         {fotos.length ? (
           <Sequence key={n} from={n * beat} durationInFrames={beat} layout="none">
             <Tratamiento>
-              <FotoViva foto={fotos[n % fotos.length]} dur={beat} beat={beat} zoom={look.transicion === 'zoom'} />
+              {look.edicion && look.edicion !== 'clasica' ? <FotoEditada edicion={look.edicion} foto={fotos[n % fotos.length]} dur={beat} indice={n} /> : <FotoViva foto={fotos[n % fotos.length]} dur={beat} beat={beat} zoom={look.transicion === 'zoom'} />}
             </Tratamiento>
             {n > 0 ? <Corte look={look} /> : null}
           </Sequence>
@@ -64,7 +65,7 @@ const Gancho: React.FC<{ g: Guion; look: Look; fotos: Foto[] }> = ({ g, look, fo
       {fotos.length ? (
         <Sequence key={n} from={n * beat} durationInFrames={beat} layout="none">
           <Tratamiento>
-            <FotoViva foto={fotos[n % fotos.length]} dur={beat} beat={beat} zoom={look.transicion === 'zoom'} />
+            {look.edicion && look.edicion !== 'clasica' ? <FotoEditada edicion={look.edicion} foto={fotos[n % fotos.length]} dur={beat} indice={n} /> : <FotoViva foto={fotos[n % fotos.length]} dur={beat} beat={beat} zoom={look.transicion === 'zoom'} />}
           </Tratamiento>
           {n > 0 ? <Corte look={look} /> : null}
         </Sequence>
@@ -123,9 +124,9 @@ const Fotos: React.FC<{ fotos: Foto[]; dur: number; beat: number; look: Look }> 
         return (
           <Sequence key={k} from={desde} durationInFrames={largo} layout="none">
             <Tratamiento>
-              <FotoViva foto={f} dur={largo} beat={beat} zoom={look.transicion === 'zoom'} />
+              {look.edicion && look.edicion !== 'clasica' ? <FotoEditada edicion={look.edicion} foto={f} dur={largo} indice={k} /> : <FotoViva foto={f} dur={largo} beat={beat} zoom={look.transicion === 'zoom'} />}
             </Tratamiento>
-            <Corte look={look} />
+            {look.edicion === 'collage' || look.edicion === 'persianas' ? null : <Corte look={look} />}
           </Sequence>
         );
       })}
