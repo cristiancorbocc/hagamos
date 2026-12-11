@@ -38,6 +38,7 @@ Horas de Buenos Aires (UTC−3).
 - **11/12 — Canónicas duplicadas (Search Console, aviso del 09/12):** el mismo plan con títulos parecidos de dos fuentes
   ya no tiene dos fichas (`mismoPlan`, 8 casos en la agenda de hoy; la otra hace 301). Publicado el 11/12
   con el sí del dueño (PR #11). 👤 Falta: "Validar corrección" en Search Console.
+- **11/12 — Famoso por barrio con "jugo" estilo Duolingo** (dueño: "le falta esa cuota de gamification"): botones 3D, festejo con +N y confeti, error que sacude, marcador que suma contando, cartas que se dan vuelta, reloj que late, rachas, intro de ronda y podio animados, ding/bup si la música está prendida (`src/juegos/festejo.tsx`). Falta: que la opción correcta se vea verde antes del resultado.
 - **11/12 — Famoso por barrio, pantalla de armado más corta** (dueño: "la pantalla al inicio queda muy larga"): video chico al lado del título con botón de play a pantalla completa, consejo en una línea, color del equipo en una fila, sin notas de más; en el celular "Seguir" pasa de 2092 a ~1380 px.
 - **11/12 — Propuestas #8, #22, #23 y #24 publicadas** (aprobadas por el dueño): guía de piletas verificada con tabla,
   FAQ y enlaces; cuenta regresiva en la portada hasta el 1/1 (solo en el navegador, sin HTML prerenderizado);
@@ -139,7 +140,6 @@ Horas de Buenos Aires (UTC−3).
   y rotar el secreto de la App. Hasta entonces los pines quedan en el entorno de prueba.
 - Agenda: Palacio Libertad y Complejo Teatral dan 403 al robot de GitHub (figuran `bloquea`; las lee el curador; mails el
   09/12; formulario de prensa del Palacio enviado con OK del dueño el 11/12: su servidor dio "Ha fallado el envío"; si el 18/12 no llegó nada a chehagamos@gmail.com, reintentar una vez avisándole antes). UX: falta `visual.json` del robot de las 6:00 (revisar ese workflow).
-- 👤 Pregunta del 11/12: qué del diseño de Famoso por barrio sigue sin cerrar (la pantalla de inicio ya se acortó un tercio).
 - 👤 Herramientas (11/12): Analytics → `/mcp` y Reconnect (o conversación nueva). Sentry aprobado: el dueño crea la
   cuenta y pasa el DSN; Claude lo conecta. Plugins instalados. Próximo: catálogo de lenguajes de edición para videos.
 - 👤 Lo que espera al dueño, con sus pasos: `content/orquestador/pendientes-dueno.md` (la prueba con dos mesas).

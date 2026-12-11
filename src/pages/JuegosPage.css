@@ -1296,3 +1296,419 @@ details.juego-anfitrion .juego-lista {
     transition: none;
   }
 }
+
+/* ───────── Jugo (dueño, 11/12/2026: "le falta gamification, pienso en Duolingo") ─────────
+   Botones 3D, cartel de acierto con confeti, marcador vivo, cartas que se dan vuelta, racha, intro y podio.
+   Todo se apaga con prefers-reduced-motion (al final del bloque). */
+
+/* 1. Botones 3D: borde inferior grueso que se hunde al tocar. */
+.juego-pantalla .btn--primary,
+.juego-pantalla .juego-opcion,
+.juego-pantalla .juego-grande {
+  border: var(--mesa-borde);
+  box-shadow: 0 5px 0 var(--ink);
+  margin-bottom: 5px;
+  transition: transform 120ms var(--ease), box-shadow 120ms var(--ease), background-color var(--motion) ease;
+}
+.juego-pantalla .btn--primary:hover:not(:disabled),
+.juego-pantalla .juego-opcion:hover:not(:disabled),
+.juego-pantalla .juego-grande:hover:not(:disabled) {
+  transform: translateY(-1px);
+  box-shadow: 0 6px 0 var(--ink);
+}
+.juego-pantalla .btn--primary:active:not(:disabled),
+.juego-pantalla .juego-opcion:active:not(:disabled),
+.juego-pantalla .juego-grande:active:not(:disabled) {
+  transform: translateY(4px);
+  box-shadow: 0 1px 0 var(--ink);
+}
+.juego-pantalla .btn--primary:focus-visible,
+.juego-pantalla .juego-opcion:focus-visible,
+.juego-pantalla .juego-grande:focus-visible {
+  box-shadow: 0 5px 0 var(--ink), var(--focus);
+}
+@media (prefers-color-scheme: dark) {
+  .juego-pantalla .btn--primary,
+  .juego-pantalla .juego-opcion,
+  .juego-pantalla .juego-grande {
+    box-shadow: 0 5px 0 #000;
+  }
+  .juego-pantalla .btn--primary:hover:not(:disabled),
+  .juego-pantalla .juego-opcion:hover:not(:disabled),
+  .juego-pantalla .juego-grande:hover:not(:disabled) {
+    box-shadow: 0 6px 0 #000;
+  }
+  .juego-pantalla .btn--primary:active:not(:disabled),
+  .juego-pantalla .juego-opcion:active:not(:disabled),
+  .juego-pantalla .juego-grande:active:not(:disabled) {
+    box-shadow: 0 1px 0 #000;
+  }
+}
+
+/* 2. Opción equivocada: roja y se sacude. */
+.juego-pantalla .juego-opcion.juego-opcion--mal:disabled {
+  opacity: 1;
+  background: var(--danger-tint);
+  color: var(--error-text);
+  border-color: var(--error);
+  box-shadow: 0 5px 0 var(--error);
+  text-decoration: line-through;
+  animation: juego-sacude 420ms var(--ease) both;
+}
+
+/* 3. Cartel de acierto / rebote y confeti. */
+.juego-resultado,
+.juego-pantalla {
+  position: relative;
+}
+.juego-cartel {
+  position: relative;
+  flex: 1 1 100%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--s3);
+  margin: 0 0 var(--s3);
+  padding: var(--s2) var(--s4);
+  border: var(--mesa-borde);
+  border-radius: var(--r-card);
+  background: var(--surface);
+  box-shadow: 0 4px 0 var(--equipo);
+  font-family: var(--font-display);
+  font-weight: 900;
+  font-size: clamp(1.375rem, 6vw, 2rem);
+  line-height: 1.1;
+  text-align: center;
+  pointer-events: none;
+  animation: juego-rebota 620ms cubic-bezier(0.3, 1.6, 0.5, 1) both;
+}
+.juego-cartel::before {
+  content: attr(data-t);
+}
+.juego-cartel[data-p]::after {
+  content: attr(data-p);
+  color: var(--equipo);
+  font-size: 1.35em;
+  text-shadow: 1px 1px 0 var(--ink);
+}
+.juego-cartel--mal,
+.juego-cartel--tiempo {
+  border-color: var(--error);
+  color: var(--error-text);
+  box-shadow: 0 4px 0 var(--error);
+  animation: juego-rebota 420ms cubic-bezier(0.3, 1.6, 0.5, 1) both, juego-sacude 480ms 200ms var(--ease) both;
+}
+.juego-cartel--pasa {
+  max-height: 8rem;
+  animation: juego-rebota 420ms cubic-bezier(0.3, 1.6, 0.5, 1) both, juego-sacude 480ms 200ms var(--ease) both,
+    juego-se-va 400ms 2400ms ease forwards;
+}
+.juego-tilde {
+  flex: none;
+  position: relative;
+  width: 40px;
+  height: 40px;
+  border: 2px solid var(--ink);
+  border-radius: 50%;
+  background: var(--success);
+  animation: juego-pop 700ms 150ms cubic-bezier(0.3, 1.8, 0.5, 1) both;
+}
+.juego-tilde::after {
+  content: '';
+  position: absolute;
+  left: 13px;
+  top: 6px;
+  width: 9px;
+  height: 18px;
+  border: solid #fff;
+  border-width: 0 4px 4px 0;
+  transform: rotate(45deg);
+}
+.juego-confeti {
+  position: absolute;
+  left: 50%;
+  top: 40px;
+  width: 0;
+  height: 0;
+  z-index: 3;
+  pointer-events: none;
+}
+.juego-confeti > span {
+  position: absolute;
+  width: 8px;
+  height: 14px;
+  border-radius: 2px;
+  background: var(--c);
+  opacity: 0;
+  animation: juego-papel 1.3s var(--d, 0ms) cubic-bezier(0.2, 0.7, 0.3, 1) both;
+}
+.juego-confeti--largo > span {
+  animation-duration: 1.5s;
+}
+.juego-placa--sacude {
+  animation: juego-sacude 480ms var(--ease) both;
+}
+
+/* 4. Marcador vivo. */
+.juego-marcador-eq {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--s2);
+}
+.juego-puntos-vivo {
+  position: relative;
+  display: inline-block;
+}
+.juego-pulsa {
+  display: inline-block;
+  animation: juego-pulso 450ms var(--ease);
+}
+.juego-flota {
+  position: absolute;
+  left: 50%;
+  bottom: 70%;
+  color: var(--equipo);
+  font-weight: 900;
+  text-shadow: 1px 1px 0 var(--ink);
+  pointer-events: none;
+  animation: juego-sube 1s ease-out forwards;
+}
+.juego-flota::after {
+  content: attr(data-p);
+}
+.juego-marcador .juego-chip--turno {
+  animation: juego-late-turno 1.6s ease-in-out infinite;
+}
+
+/* 5. Cartas que se dan vuelta y opciones escalonadas. */
+.juego-carta-entra {
+  animation: juego-giro 520ms var(--ease) both;
+  transform-origin: 50% 50%;
+}
+.juego-carta-entra .juego-grilla > .juego-opcion {
+  animation: juego-entra 360ms var(--ease) both;
+}
+.juego-carta-entra .juego-grilla > .juego-opcion:nth-child(1) { animation-delay: 220ms; }
+.juego-carta-entra .juego-grilla > .juego-opcion:nth-child(2) { animation-delay: 280ms; }
+.juego-carta-entra .juego-grilla > .juego-opcion:nth-child(3) { animation-delay: 340ms; }
+.juego-carta-entra .juego-grilla > .juego-opcion:nth-child(4) { animation-delay: 400ms; }
+.juego-carta-entra .juego-grilla > .juego-opcion:nth-child(n + 5) { animation-delay: 460ms; }
+
+/* 6. Reloj: late y se pone rojo con 10 segundos o menos. */
+.juego-reloj-barra span {
+  transition: width 1s linear, background-color 300ms ease;
+}
+.juego-reloj--poco {
+  color: var(--error-text);
+}
+.juego-reloj--poco > span:first-child {
+  display: inline-block;
+  animation: juego-late 1s ease-in-out infinite;
+}
+.juego-reloj--poco .juego-reloj-barra span {
+  background: var(--error);
+}
+
+/* 7. Racha. */
+.juego-racha {
+  display: inline-flex;
+  align-items: center;
+  gap: 2px;
+  padding: 2px var(--s2);
+  border-radius: 999px;
+  background: var(--brand);
+  color: var(--on-brand);
+  border: 2px solid var(--ink);
+  font-size: 0.8125rem;
+  font-weight: 800;
+  white-space: nowrap;
+  animation: juego-pop 600ms cubic-bezier(0.3, 1.8, 0.5, 1) both;
+}
+.juego-racha svg {
+  color: var(--sun);
+  filter: drop-shadow(0 0 2px rgb(0 0 0 / 0.6));
+  animation: juego-llama 700ms ease-in-out infinite alternate;
+  transform-origin: 50% 100%;
+}
+
+/* 8. Intro de ronda. */
+.juego-intro {
+  overflow: hidden;
+}
+.juego-guarda {
+  flex: 1 1 100%;
+  overflow: hidden;
+  height: 34px;
+  border-block: 2px solid var(--ink);
+  background: var(--surface-muted);
+}
+.juego-guarda > span {
+  display: inline-flex;
+  gap: var(--s4);
+  padding-right: var(--s4);
+  font-size: 1.25rem;
+  line-height: 30px;
+  white-space: nowrap;
+  animation: juego-guarda 14s linear infinite;
+}
+.juego-guarda i {
+  font-style: normal;
+  color: var(--equipo);
+}
+.juego-intro .juego-ronda-num strong {
+  display: inline-block;
+  animation: juego-cae 700ms cubic-bezier(0.3, 1.4, 0.5, 1) both;
+}
+.juego-intro .juego-titulo {
+  animation: juego-desliza 520ms 250ms var(--ease) both;
+}
+
+/* 9. Final: podio que sube en orden. */
+.juego-final {
+  overflow: hidden;
+}
+.juego-podio {
+  flex: 1 1 100%;
+  display: flex;
+  align-items: flex-end;
+  justify-content: center;
+  gap: var(--s2);
+  margin: var(--s4) 0 0;
+}
+.juego-podio li.juego-esc {
+  position: relative;
+  flex: 1 1 0;
+  max-width: 11rem;
+  min-width: 0;
+  margin: 0;
+  flex-direction: column;
+  justify-content: flex-start;
+  padding: var(--s2) var(--s1) 0;
+  border: var(--mesa-borde);
+  border-bottom: 0;
+  border-radius: var(--r-card) var(--r-card) 0 0;
+  background: var(--surface);
+  box-shadow: inset 0 6px 0 var(--equipo);
+  transform-origin: 50% 100%;
+  animation: juego-escalon 700ms var(--ret, 0ms) cubic-bezier(0.3, 1.3, 0.5, 1) both;
+}
+.juego-podio li.juego-esc::before {
+  content: attr(data-pos);
+  font-family: var(--font-display);
+  font-weight: 900;
+  font-size: 1.75rem;
+  line-height: 1;
+  color: var(--equipo);
+}
+.juego-podio li.juego-esc .juego-chip {
+  flex-wrap: wrap;
+  justify-content: center;
+  text-align: center;
+}
+.juego-esc--1 { min-height: 11rem; --ret: 1300ms; order: 2; }
+.juego-esc--2 { min-height: 8.5rem; --ret: 700ms; order: 1; }
+.juego-esc--3 { min-height: 6.5rem; --ret: 100ms; order: 3; }
+.juego-esc--4 { min-height: 5rem; --ret: 100ms; order: 4; }
+
+@keyframes juego-sacude {
+  0%, 100% { transform: translateX(0); }
+  20% { transform: translateX(-8px); }
+  40% { transform: translateX(7px); }
+  60% { transform: translateX(-5px); }
+  80% { transform: translateX(3px); }
+}
+@keyframes juego-rebota {
+  0% { opacity: 0; transform: scale(0.3) translateY(-24px); }
+  60% { opacity: 1; transform: scale(1.1); }
+  100% { opacity: 1; transform: none; }
+}
+@keyframes juego-pop {
+  0% { transform: scale(0); }
+  55% { transform: scale(1.35); }
+  100% { transform: scale(1); }
+}
+@keyframes juego-se-va {
+  to { opacity: 0; max-height: 0; margin: 0; padding-block: 0; border-width: 0; overflow: hidden; }
+}
+@keyframes juego-papel {
+  0% { opacity: 1; transform: translate(0, 0) rotate(0) scale(0.4); }
+  35% { opacity: 1; transform: translate(calc(var(--dx) * 0.7), var(--up)) rotate(calc(var(--rot) * 0.4)) scale(1); }
+  100% { opacity: 0; transform: translate(var(--dx), var(--fall)) rotate(var(--rot)) scale(1); }
+}
+@keyframes juego-pulso {
+  0%, 100% { transform: scale(1); }
+  40% { transform: scale(1.5); }
+}
+@keyframes juego-sube {
+  from { opacity: 1; transform: translate(-50%, 0); }
+  to { opacity: 0; transform: translate(-50%, -28px); }
+}
+@keyframes juego-late-turno {
+  0%, 100% { box-shadow: 0 0 0 2px var(--paper), 0 0 0 4px var(--equipo), 0 0 0 4px transparent; }
+  50% { box-shadow: 0 0 0 2px var(--paper), 0 0 0 4px var(--equipo), 0 0 14px 6px var(--equipo); }
+}
+@keyframes juego-giro {
+  0% { opacity: 0; transform: perspective(900px) rotateY(90deg); }
+  70% { opacity: 1; transform: perspective(900px) rotateY(-8deg); }
+  100% { opacity: 1; transform: none; }
+}
+@keyframes juego-entra {
+  from { opacity: 0; transform: translateY(14px) scale(0.94); }
+  to { opacity: 1; transform: none; }
+}
+@keyframes juego-late {
+  0%, 100% { transform: scale(1); }
+  50% { transform: scale(1.18); }
+}
+@keyframes juego-llama {
+  from { transform: scale(1) rotate(-4deg); }
+  to { transform: scale(1.15, 1.25) rotate(4deg); }
+}
+@keyframes juego-cae {
+  0% { opacity: 0; transform: scale(2) rotate(-12deg); }
+  70% { opacity: 1; transform: scale(0.94) rotate(3deg); }
+  100% { opacity: 1; transform: scale(1) rotate(0); }
+}
+@keyframes juego-desliza {
+  from { opacity: 0; transform: translateX(-40px); }
+  to { opacity: 1; transform: none; }
+}
+@keyframes juego-guarda {
+  to { transform: translateX(-50%); }
+}
+@keyframes juego-escalon {
+  from { opacity: 0; transform: scaleY(0.05); }
+  to { opacity: 1; transform: scaleY(1); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .juego-pantalla .btn--primary,
+  .juego-pantalla .juego-opcion,
+  .juego-pantalla .juego-grande,
+  .juego-reloj-barra span {
+    transition: none;
+  }
+  .juego-pantalla .juego-opcion.juego-opcion--mal:disabled,
+  .juego-cartel,
+  .juego-tilde,
+  .juego-placa--sacude,
+  .juego-pulsa,
+  .juego-flota,
+  .juego-marcador .juego-chip--turno,
+  .juego-carta-entra,
+  .juego-carta-entra .juego-grilla > .juego-opcion,
+  .juego-reloj--poco > span:first-child,
+  .juego-racha,
+  .juego-racha svg,
+  .juego-guarda > span,
+  .juego-intro .juego-ronda-num strong,
+  .juego-intro .juego-titulo,
+  .juego-podio li.juego-esc {
+    animation: none;
+  }
+  .juego-confeti,
+  .juego-cartel--pasa,
+  .juego-flota {
+    display: none;
+  }
+}

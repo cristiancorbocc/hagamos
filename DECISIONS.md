@@ -1,5 +1,15 @@
 # DECISIONS — MVP local HAGAMOS (2026-11-10)
 
+## Juegos con "cuota de gamification" (11/12/2026, dueño)
+
+- Pregunta (11/12): "¿Qué del diseño del juego te sigue sin convencer?". Respuesta del dueño: "El juego está bueno, pero
+  la dinámica la veo muy simple. Con la tecnología que existe hoy esperaba animación o movimiento de placas diferentes.
+  Yo veo los juegos de mesa y todos tienen diseños. Siento que le falta esa cuota de gamification. Pienso en Duolingo".
+- Criterio: los juegos tienen "jugo" estilo Duolingo, sin cambiar reglas ni puntaje: botones 3D que se hunden, acierto
+  con festejo (cartel, +N y confeti en el color del equipo), error que sacude la placa, marcador que suma contando,
+  cartas que se dan vuelta al entrar, reloj que late en los últimos 10 s, rachas, intro de ronda y podio animados.
+  Todo se apaga con "reducir movimiento" y sin dependencias nuevas.
+
 ## Planes repetidos con títulos parecidos: una sola ficha (11/12/2026, Search Console)
 
 - **Aviso:** Search Console avisó el 09/12 "Duplicada: Google ha elegido una versión canónica diferente a la del
