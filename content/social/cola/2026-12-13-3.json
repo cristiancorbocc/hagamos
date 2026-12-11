@@ -1,0 +1,128 @@
+{
+  "date": "2026-12-13",
+  "publishAt": "08:00",
+  "pillar": "Plan para hoy",
+  "estilo": "papel",
+  "link": "https://www.chehagamos.com/lugares/tipo/parques",
+  "barrio": "Belgrano",
+  "formatoEditorial": "ranking",
+  "motor": {
+    "modo": "exploracion"
+  },
+  "sources": [
+    "src/places/places.ts#barrancas-belgrano",
+    "src/places/details.ts#barrancas-belgrano",
+    "src/places/places.ts#parque-saavedra",
+    "src/places/details.ts#parque-saavedra",
+    "src/places/places.ts#rosedal",
+    "src/places/details.ts#rosedal"
+  ],
+  "contexto": {
+    "dia_semana": "domingo",
+    "franja": "mañana",
+    "es_feriado": false,
+    "vispera_feriado": false,
+    "finde_largo": false,
+    "finde_xl": false,
+    "dias_libres_restantes": 0,
+    "after_office_ok": false,
+    "clima_caba": null,
+    "mood_calendario": "domingo",
+    "angulo": "Domingo con lunes hábil: planes tranquilos de tarde, temprano a la noche y cerca, o anticipar la agenda de la semana.",
+    "serie": "finde-en-caba"
+  },
+  "portada": {
+    "familia": "B",
+    "variante": "tipo-papel"
+  },
+  "experimento": {
+    "hipotesis": "Un ranking 3, 2, 1 de parques para un domingo a la mañana se manda al grupo más que una lista sin orden.",
+    "cambio": "Ranking 3, 2, 1 de parques del norte porteño con cierre \"mandáselo\", a las 08:00"
+  },
+  "slides": [
+    {
+      "kind": "cover",
+      "title": "3 parques para un domingo a la mañana",
+      "subtitle": "De la tercera a la primera"
+    },
+    {
+      "kind": "item",
+      "title": "Barrancas de Belgrano",
+      "lines": [
+        "Tercera: un parque en desnivel con glorieta.",
+        "Está a metros del Barrio Chino."
+      ],
+      "grafico": true,
+      "lugar": "barrancas-belgrano",
+      "barrio": "Belgrano"
+    },
+    {
+      "kind": "item",
+      "title": "Parque Saavedra",
+      "lines": [
+        "Segunda: pasto, árboles y una calesita renovada.",
+        "Lo eligen las familias del barrio."
+      ],
+      "grafico": true,
+      "lugar": "parque-saavedra",
+      "barrio": "Saavedra"
+    },
+    {
+      "kind": "item",
+      "title": "Rosedal",
+      "lines": [
+        "Primero: miles de rosales junto al lago de Palermo.",
+        "Temprano hay menos gente."
+      ],
+      "grafico": true,
+      "lugar": "rosedal",
+      "barrio": "Palermo"
+    },
+    {
+      "kind": "closing",
+      "title": "Mandáselo al grupo",
+      "subtitle": "Más parques en chehagamos.com"
+    }
+  ],
+  "instagram": {
+    "format": "reel",
+    "caption": "Tres parques para un domingo a la mañana, del tercero al primero.\n\n3. Barrancas de Belgrano (Belgrano): parque en desnivel con glorieta, a metros del Barrio Chino\n2. Parque Saavedra (Saavedra): pasto, árboles y una calesita renovada\n1. Rosedal (Palermo): miles de rosales junto al lago de los Bosques de Palermo\n\nEs un orden editorial. Confirmá días y horarios en la fuente. Mandáselo al grupo.\n\nMás parques en chehagamos.com (link en la bio).\n\n#buenosaires #parques #quehacerenbuenosaires",
+    "alt": [
+      "Portada: 3 parques para un domingo a la mañana.",
+      "Barrancas de Belgrano, tercera del ranking.",
+      "Parque Saavedra, segunda del ranking.",
+      "Rosedal, primero del ranking.",
+      "Cierre: mandáselo al grupo. Más parques en chehagamos.com."
+    ]
+  },
+  "tiktok": {
+    "format": "video",
+    "title": "3 parques para un domingo, del tercero al primero",
+    "caption": "¿Cuál va primero? Barrancas de Belgrano, Parque Saavedra o el Rosedal. Más en chehagamos.com #buenosaires #parques #quehacerenbuenosaires"
+  },
+  "youtube": {
+    "title": "3 parques de Buenos Aires, un domingo a la mañana #Shorts",
+    "description": "Ranking de tres parques: Barrancas de Belgrano, Parque Saavedra y Rosedal. Más: https://www.chehagamos.com/lugares/tipo/parques\n\n#buenosaires #parques"
+  },
+  "facebook": {
+    "text": "Tres parques para un domingo a la mañana: Barrancas de Belgrano, Parque Saavedra y Rosedal. Es un orden editorial. Confirmá días y horarios en la fuente. Más: https://www.chehagamos.com/lugares/tipo/parques"
+  },
+  "voz": {
+    "quien": "elena",
+    "cierre": "te-tiramos",
+    "perfil": "aprobada",
+    "bloques": [
+      "¡Domingo de parque! Tres para elegir, pero una sola primera.",
+      "Tercera: *Barrancas de Belgrano*, un parque en desnivel con glorieta.",
+      "Segunda: *Parque Saavedra*, con árboles y una calesita renovada.",
+      "Y primero, el *Rosedal*: miles de rosales junto al lago."
+    ]
+  },
+  "hilo": {
+    "serie": "finde-en-caba",
+    "nombre": "Finde en CABA",
+    "posicion": 1,
+    "total": 2,
+    "rol": "abre"
+  }
+}

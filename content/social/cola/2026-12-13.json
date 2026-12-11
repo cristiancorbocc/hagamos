@@ -1,0 +1,133 @@
+{
+  "date": "2026-12-13",
+  "publishAt": "12:30",
+  "pillar": "Plan para hoy",
+  "estilo": "naranja",
+  "link": "https://www.chehagamos.com/lugares/manzana-de-las-luces",
+  "barrio": "Monserrat",
+  "formatoEditorial": "mito-verdad",
+  "motor": {
+    "modo": "explotacion"
+  },
+  "sources": [
+    "src/places/places.ts#manzana-de-las-luces",
+    "src/places/details.ts#manzana-de-las-luces",
+    "src/places/places.ts#museo-historico-nacional",
+    "src/places/details.ts#museo-historico-nacional",
+    "src/places/places.ts#cementerio-chacarita",
+    "src/places/details.ts#cementerio-chacarita"
+  ],
+  "contexto": {
+    "dia_semana": "domingo",
+    "franja": "tarde",
+    "es_feriado": false,
+    "vispera_feriado": false,
+    "finde_largo": false,
+    "finde_xl": false,
+    "dias_libres_restantes": 0,
+    "after_office_ok": false,
+    "clima_caba": null,
+    "mood_calendario": "domingo",
+    "angulo": "Domingo con lunes hábil: planes tranquilos de tarde, temprano a la noche y cerca, o anticipar la agenda de la semana.",
+    "serie": "finde-en-caba"
+  },
+  "portada": {
+    "familia": "B",
+    "variante": "tipo-naranja"
+  },
+  "experimento": {
+    "hipotesis": "Un mito o verdad con tres lugares de historia porteña se guarda y se manda más que un duelo, en un domingo de tarde.",
+    "cambio": "Mito o verdad con tres lugares de historia, gancho de pregunta y cierre \"guardalo\", a las 12:30"
+  },
+  "slides": [
+    {
+      "kind": "cover",
+      "title": "Tres lugares de historia: ¿mito o verdad?",
+      "subtitle": "Manzana de las Luces, Museo Histórico y Chacarita"
+    },
+    {
+      "kind": "item",
+      "title": "Manzana de las Luces",
+      "lines": [
+        "Mito: es solo un colegio.",
+        "Verdad: incluye la iglesia más antigua de la ciudad."
+      ],
+      "grafico": true,
+      "lugar": "manzana-de-las-luces",
+      "barrio": "Monserrat"
+    },
+    {
+      "kind": "item",
+      "title": "Museo Histórico Nacional",
+      "lines": [
+        "Mito: solo muestra el siglo XIX.",
+        "Verdad: reúne objetos desde la época colonial."
+      ],
+      "grafico": true,
+      "lugar": "museo-historico-nacional",
+      "barrio": "San Telmo"
+    },
+    {
+      "kind": "item",
+      "title": "Cementerio de la Chacarita",
+      "lines": [
+        "Mito: es solo para ver una tumba famosa.",
+        "Verdad: sus galerías y esculturas cuentan la historia porteña."
+      ],
+      "grafico": true,
+      "lugar": "cementerio-chacarita",
+      "barrio": "Chacarita"
+    },
+    {
+      "kind": "closing",
+      "title": "Guardalo para tu próxima vuelta",
+      "subtitle": "Más lugares en chehagamos.com"
+    }
+  ],
+  "instagram": {
+    "format": "reel",
+    "caption": "Tres lugares de historia de Buenos Aires, ¿mito o verdad?\n\n1. Manzana de las Luces (Monserrat): además de colegio, incluye la Iglesia de San Ignacio, la más antigua de la ciudad\n2. Museo Histórico Nacional (San Telmo): reúne objetos desde la época colonial hasta el siglo XX\n3. Cementerio de la Chacarita (Chacarita): sus galerías, bóvedas y esculturas son un recorrido por la historia porteña\n\nConfirmá días y horarios en la fuente. Guardalo para tu próxima vuelta.\n\nMás lugares en chehagamos.com (link en la bio).\n\n#buenosaires #historia #quehacerenbuenosaires",
+    "alt": [
+      "Portada: tres lugares de historia, ¿mito o verdad?",
+      "Manzana de las Luces.",
+      "Museo Histórico Nacional.",
+      "Cementerio de la Chacarita.",
+      "Cierre: guardalo. Más lugares en chehagamos.com."
+    ]
+  },
+  "tiktok": {
+    "format": "video",
+    "title": "3 lugares de historia porteña: ¿mito o verdad?",
+    "caption": "¿Cuál no sabías? Manzana de las Luces, Museo Histórico y Chacarita. Más en chehagamos.com #buenosaires #historia #quehacerenbuenosaires"
+  },
+  "youtube": {
+    "title": "3 lugares de historia de Buenos Aires: ¿mito o verdad? #Shorts",
+    "description": "Tres lugares de historia: Manzana de las Luces, Museo Histórico Nacional y Cementerio de la Chacarita. Más: https://www.chehagamos.com/lugares/manzana-de-las-luces\n\n#buenosaires #historia"
+  },
+  "facebook": {
+    "text": "Tres lugares de historia de Buenos Aires, ¿mito o verdad? Manzana de las Luces (Monserrat), Museo Histórico Nacional (San Telmo) y Cementerio de la Chacarita. Confirmá días y horarios en la fuente. Más: https://www.chehagamos.com/lugares/manzana-de-las-luces"
+  },
+  "voz": {
+    "quien": "elena",
+    "cierre": "no-sea-lo-mismo",
+    "perfil": "charla",
+    "bloques": [
+      "¿Mito o verdad? Tres lugares de historia, a ver cuántas sabías.",
+      "La *Manzana de las Luces* guarda la iglesia más antigua.",
+      "El *Museo Histórico Nacional* empieza en la colonia.",
+      "Y en *Chacarita* las galerías y esculturas cuentan la historia porteña."
+    ]
+  },
+  "hilo": {
+    "serie": "finde-en-caba",
+    "nombre": "Finde en CABA",
+    "posicion": 2,
+    "total": 2,
+    "rol": "cierra",
+    "ancla": {
+      "stem": "2026-12-13-3",
+      "publishAt": "08:00",
+      "barrio": "Belgrano"
+    }
+  }
+}
