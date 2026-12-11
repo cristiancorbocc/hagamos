@@ -1027,6 +1027,16 @@
    "clave": "sitio:el-globo",
    "stem": "2026-12-11-3",
    "date": "2026-12-11"
+  },
+  {
+   "clave": "sitio:coleccion-fortabat",
+   "stem": "2026-12-11-7",
+   "date": "2026-12-11"
+  },
+  {
+   "clave": "sitio:museo-perlotti",
+   "stem": "2026-12-11-7",
+   "date": "2026-12-11"
   }
  ]
 }

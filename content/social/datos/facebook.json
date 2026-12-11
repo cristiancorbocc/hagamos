@@ -1,10 +1,19 @@
 {
-  "fetchedAt": "2026-12-11T20:43:30.384Z",
+  "fetchedAt": "2026-12-11T21:30:53.555Z",
   "account": {
     "followers": 1,
     "likes": 1
   },
   "posts": [
+    {
+      "id": "1483709388158492_122108810433566504",
+      "createdAt": "2026-12-11T21:29:59+0000",
+      "url": "https://www.facebook.com/reel/2673364009830753/",
+      "text": "Dos museos para el finde.\n\nA) Colección Fortabat (Puerto Madero): arte argentino en un edificio de vidrio sobre el dique\nB) Museo Perlotti (Caballito): la casa ",
+      "reactions": 0,
+      "comments": 0,
+      "shares": 0
+    },
     {
       "id": "1483709388158492_122108727069566504",
       "createdAt": "2026-12-11T18:29:49+0000",
@@ -172,15 +181,6 @@
       "createdAt": "2026-12-08T23:30:18+0000",
       "url": "https://www.facebook.com/reel/2122479275126805/",
       "text": "Palermo según con quién vas: el Rosedal en pareja, Plaza Serrano con amigos y el Jardín Botánico si vas solo.\nConfirmá días y horarios en la fuente. Más: https:",
-      "reactions": 0,
-      "comments": 0,
-      "shares": 0
-    },
-    {
-      "id": "1483709388158492_122106902787566504",
-      "createdAt": "2026-12-08T21:31:56+0000",
-      "url": "https://www.facebook.com/reel/1631013851568372/",
-      "text": "El sur en orden: el Parque Lezama, el Pasaje Lanín en Barracas (es corto: sumalo, no vayas solo por eso) y el santuario de Nueva Pompeya. Más: https://www.cheha",
       "reactions": 0,
       "comments": 0,
       "shares": 0

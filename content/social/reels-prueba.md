@@ -9,4 +9,4 @@ Lo escribe el robot (scripts/social/reels-prueba.mjs); datos al 2026-12-11. Prue
 
 **Veredicto:** Todavía no alcanza: hacen falta 5 reels de cada lado (hay 0 de prueba y 10 normales).
 
-**En espera:** Instagram pide 200 seguidores para reels de prueba y la cuenta tiene 16. Hasta entonces salen todos normales; la prueba arranca sola al llegar.
+**En espera:** Instagram pide 200 seguidores para reels de prueba y la cuenta tiene 18. Hasta entonces salen todos normales; la prueba arranca sola al llegar.
