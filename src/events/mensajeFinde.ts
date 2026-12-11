@@ -53,12 +53,12 @@ export function fechaShareUrl(slug: string): string {
 
 /** "Che, ¿nos vemos el 31?" / "Che, ¿qué hacemos en Navidad?": cómo abre el mensaje de cada fecha. */
 const PREGUNTA: Readonly<Record<string, string>> = { 'fin-de-ano': '¿nos vemos el 31?' };
+const pregunta = (f: FechaEspecial) => PREGUNTA[f.slug] ?? `¿qué hacemos ${f.name.startsWith('el ') ? f.name : `en ${f.name}`}?`;
 
-/** Igual que mensajeFinde, pero para un día puntual de una fecha especial (solo planes de ese día). null si no hay. */
+/** Igual que mensajeFinde, pero para una fecha especial: `date` es el día o "sáb..dom" (solo planes de esos días). null si no hay. */
 export function mensajeFecha(events: readonly AgendaEvent[], today: string, fecha: FechaEspecial, date: string): string | null {
   const list = filterEvents(events, date, today);
   if (list.length === 0) return null;
   const lineas = elegirIdeas(list).map((e) => `• ${label(e)}`).join('\n');
-  const pregunta = PREGUNTA[fecha.slug] ?? `¿qué hacemos ${fecha.name.startsWith('el ') ? fecha.name : `en ${fecha.name}`}?`;
-  return `Che, ${pregunta} Mirá estas ideas:\n${lineas}\nMás planes: ${fechaShareUrl(fecha.slug)}`;
+  return `Che, ${pregunta(fecha)} Mirá estas ideas:\n${lineas}\nMás planes: ${fechaShareUrl(fecha.slug)}`;
 }

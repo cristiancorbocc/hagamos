@@ -16,7 +16,7 @@ export function ResumenLanding({ landing, events, today, parte }: { landing: Lan
   if (parte === 'compartir') {
     // Mandar al grupo: el finde y el día de cada fecha especial (no si ya pasó: no hay a qué invitar).
     const esFinde = landing.path === '/agenda/este-finde';
-    if (!esFinde && (!landing.fecha || landing.pasada || !/^\d{4}-\d{2}-\d{2}$/.test(landing.when))) return null;
+    if (!esFinde && (!landing.fecha || landing.pasada || !/^\d{4}-\d{2}-\d{2}(\.\.\d{4}-\d{2}-\d{2})?$/.test(landing.when))) return null;
     const msg = esFinde ? mensajeFinde(events, today) : mensajeFecha(events, today, landing.fecha as FechaEspecial, landing.when);
     if (!msg) return null;
     return (

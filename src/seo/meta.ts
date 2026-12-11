@@ -19,7 +19,7 @@ import { FAMOSOS as FAMOSOS_JUEGO } from '../juegos/famosos';
 import { FAMOSO_VIDEO } from '../juegos/famosoPorBarrio';
 import { DESAFIO_FAQ, DESAFIO_PATH } from '../juegos/desafio';
 import { FINDE_OG_PATH } from '../events/findeOg';
-import { FECHAS, MINIMO_ACTIVIDADES, estadoFecha, fechaChip, fechaLanding, fechasCercanas, fechasQueSiguen } from '../events/fechas';
+import { FECHAS, MINIMO_ACTIVIDADES, cuandoDe, estadoFecha, fechaChip, fechaLanding, fechasCercanas, fechasQueSiguen } from '../events/fechas';
 import { LANDINGS, datedLanding, weekendLabel, type Landing } from '../events/landings';
 import { landingSummary } from '../events/landingSummary';
 import { fechaSummary } from '../events/fechaSummary';
@@ -1535,8 +1535,8 @@ export function llmsTxt(missions: readonly Mission[], events: readonly AgendaEve
   const today = todayInBuenosAires();
   const weekend = filterEvents(events, 'weekend', today).slice(0, 25);
   // Fechas especiales que se indexan hoy (SEO-01, 09/12/2026): las mismas que entran al sitemap.
-  const fechas = fechasCercanas(today)
-    .map(({ fecha, date }) => ({ fecha, n: filterEvents(events, date, today).length, l: fechaLanding(fecha, today) }))
+  const fechas = fechasCercanas(today, undefined, true)
+    .map(({ fecha, date }) => ({ fecha, n: filterEvents(events, cuandoDe(fecha, date), today).length, l: fechaLanding(fecha, today) }))
     .filter((x): x is typeof x & { l: Landing } => x.l !== null && x.n >= MINIMO_ACTIVIDADES);
   const planes = planSets(events, today);
   const categories = presentCategories(events)
@@ -1620,7 +1620,7 @@ export function llmsTxt(missions: readonly Mission[], events: readonly AgendaEve
           'Una página por fecha con los planes de ese día y la fuente oficial de cada uno. En Nochebuena, Navidad, el 31 de diciembre y Año Nuevo muchos museos, teatros y salas cierran o cambian el horario: ahí van solo los planes que su fuente confirma para ese día.',
           '',
           fechas
-            .map((x) => `- [${x.l.title}](${absoluteUrl(x.l.path)}): ${x.n} ${x.fecha.estricta ? 'planes con función confirmada ese día' : 'actividades ese día'}${x.fecha.feriado ? ' (feriado nacional)' : ''}.`)
+            .map((x) => `- [${x.l.title}](${absoluteUrl(x.l.path)}): ${x.n} ${x.fecha.finde ? 'planes con función confirmada ese finde' : x.fecha.estricta ? 'planes con función confirmada ese día' : 'actividades ese día'}${x.fecha.feriado ? ' (feriado nacional)' : ''}.`)
             .join('\n'),
           '',
         ]

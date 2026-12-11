@@ -35,4 +35,16 @@ describe('Mandar al grupo en las fechas especiales', () => {
     const { container } = render(<ResumenLanding landing={landing} events={evs} today="2026-12-11" parte="compartir" />);
     expect(container.textContent).toBe('');
   });
+
+  it('el finde de enero invita con los planes de sábado y domingo', () => {
+    const landing = landingFromPath('/agenda/finde-2-y-3-de-enero', '2026-12-11')!;
+    const dos = [{ ...plan('a', 'Plan A', 'teatro'), start: '2027-01-02', end: '2027-01-02' }, { ...plan('b', 'Plan B', 'musica'), start: '2027-01-03', end: '2027-01-03' }, plan('c', 'Plan C', 'cine')] as AgendaEvent[];
+    render(<ResumenLanding landing={landing} events={dos} today="2026-12-11" parte="compartir" />);
+    const texto = decodeURIComponent(screen.getByRole('link', { name: /Mandar al grupo/ }).getAttribute('href')!.split('text=')[1] ?? '');
+    expect(texto).toContain('el finde del 2 y 3 de enero');
+    expect(texto).toContain('Plan A');
+    expect(texto).toContain('Plan B');
+    expect(texto).not.toContain('Plan C');
+    expect(texto).toContain('utm_campaign=finde-2-y-3-de-enero');
+  });
 });

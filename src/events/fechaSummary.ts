@@ -1,7 +1,7 @@
 // Resumen de las páginas de fechas especiales (/agenda/<fecha>; SEO-01, 09/12/2026): respuesta directa, descripción
 // para buscadores y preguntas frecuentes, con la agenda verificada del día del build. Va aparte de landingSummary.ts
 // para no sumar peso a la primera visita: en el navegador lo baja solo una página de fecha (components/ResumenLanding.tsx).
-import { filterEvents, formatLongDay } from './agenda';
+import { filterEvents, formatLongDay, whenRange } from './agenda';
 import { CATEGORY_INFO } from './categories';
 import type { AgendaEvent, Category } from './importer';
 import { FERIADOS_FUENTE, conDia, diaLargo, enFecha, fechaChip, fechaConDia, fechasQueSiguen, proximaFecha, type FechaEspecial } from './fechas';
@@ -42,11 +42,55 @@ function pasadaSummary(landing: Landing, f: FechaEspecial, events: readonly Agen
   return { text, description, faq };
 }
 
+/**
+ * Finde de enero (#23, 11/12/2026): "El finde del 2 y 3 de enero de 2027 (sábado y domingo) trae N planes con función
+ * confirmada por su fuente". Solo cuenta lo que la agenda verificada tiene para esos dos días: nada inventado.
+ */
+function findeSummary(landing: Landing, f: FechaEspecial, events: readonly AgendaEvent[], today: string): LandingSummary | null {
+  const [sab, dom] = whenRange(landing.when, today);
+  const list = filterEvents(events, landing.when, today);
+  if (list.length === 0 || !dom) return null;
+  const year = sab.slice(0, 4);
+  const free = list.filter((e) => e.free === true);
+  const byCat = new Map<Category, number>();
+  for (const e of list) byCat.set(e.category as Category, (byCat.get(e.category as Category) ?? 0) + 1);
+  const topCats = (n: number) =>
+    join(
+      [...byCat.entries()]
+        .filter(([c]) => specific(c))
+        .sort((a, b) => b[1] - a[1])
+        .slice(0, n)
+        .map(([c, k]) => `${k} de ${(CATEGORY_INFO[c]?.label ?? c).toLowerCase()}`),
+    );
+  const cats = topCats(3);
+  const cats2 = topCats(2);
+  const Name = capital(f.name);
+  const fechas = `${Name} de ${year} (sábado ${sab.slice(8).replace(/^0/, '')} y domingo ${dom.slice(8).replace(/^0/, '')})`;
+  const freeText = free.length > 0 ? ` ${plural(free.length, 'es gratis', 'son gratis')}, por ejemplo ${join(free.slice(0, 3).map(label))}.` : '';
+  const text = `${fechas} trae ${plural(list.length, 'plan', 'planes')} con función confirmada por su fuente en la Ciudad de Buenos Aires${cats ? `, entre ellos ${cats}` : ''}.${freeText} Abajo están todos, con horario, lugar y enlace a la fuente oficial.`;
+  const description = `${Name} de ${year} en Buenos Aires: ${plural(list.length, 'plan', 'planes')} con función confirmada por su fuente${cats2 ? `, entre ellos ${cats2}` : ''}.`;
+  const en = enFecha(f);
+  const faq: LandingSummary['faq'] = [
+    {
+      q: `¿Qué hacer ${en} en Buenos Aires?`,
+      a: `${plural(list.length, 'plan', 'planes')} con función confirmada por su fuente para el sábado ${formatLongDay(sab).split(' ').slice(1).join(' ')} y el domingo ${formatLongDay(dom).split(' ').slice(1).join(' ')}${cats ? `: ${cats}` : ''}. Algunos: ${join(list.slice(0, 4).map(label))}.`,
+    },
+  ];
+  if (free.length > 0)
+    faq.push({ q: `¿Qué hay gratis ${en} en Buenos Aires?`, a: `${plural(free.length, 'actividad gratis', 'actividades gratis')}, entre ellas ${join(free.slice(0, 5).map(label))}.` });
+  faq.push({
+    q: '¿De dónde salen estas actividades?',
+    a: 'De fuentes oficiales: Turismo BA, el Complejo Teatral de Buenos Aires y el Palacio Libertad, entre otras, y de la agenda que verificamos en la página de cada sala. Se actualiza todos los días; antes de ir, confirmá el horario en la fuente.',
+  });
+  return { text, description, faq };
+}
+
 /** Página de una fecha especial: respuesta directa arriba (qué es ese día y qué hay), para Google y las IA. */
 export function fechaSummary(landing: Landing, events: readonly AgendaEvent[], today: string): LandingSummary | null {
   const f = landing.fecha;
   if (!f) return null;
   if (landing.pasada) return pasadaSummary(landing, f, events, today);
+  if (f.finde) return findeSummary(landing, f, events, today);
   const day = landing.when;
   const list = filterEvents(events, day, today);
   if (list.length === 0) return null;

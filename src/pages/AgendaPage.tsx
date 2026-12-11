@@ -22,6 +22,8 @@ import {
   ultimosDias,
   formatLongDay,
   isPreset,
+  isRango,
+  whenRange,
   lastSelectableDay,
   lastUpdated,
   needsReconfirm,
@@ -50,6 +52,7 @@ import { empiezanPronto, faltanLabel, type Pronto } from '../events/pronto';
 export const SECTION_PREVIEW = 4;
 
 function emptyLabel(when: When): string {
+  if (isRango(when)) return 'para ese finde';
   if (!isPreset(when)) return `para el ${formatLongDay(when)}`;
   return { today: 'para hoy', weekend: 'para este finde', week: 'para los próximos 7 días', all: 'por ahora' }[when];
 }
@@ -311,12 +314,14 @@ export function AgendaPage({ events = AGENDA_EVENTS, now, fixedCategory, landing
   const days = calendarDays(scoped, today);
   // Buscar un nombre mira los 90 días: quien busca “Godot” quiere saber cuándo hay, no si hay hoy.
   const range: When = searching ? 'all' : when;
-  const dayOf = (e: AgendaEvent) => (searching ? null : when === 'today' ? today : isPreset(when) ? null : when) ?? nextDate(e, today);
+  // Finde de una página de fecha (sáb y dom de enero): "la próxima función" se mira desde el sábado, no desde hoy.
+  const desde = !searching && isRango(when) ? whenRange(when, today)[0] : today;
+  const dayOf = (e: AgendaEvent) => (searching ? null : when === 'today' ? today : isPreset(when) || isRango(when) ? null : when) ?? nextDate(e, desde);
   const inMomento = (e: AgendaEvent, m: Momento | 'all' = momento) => m === 'all' || momentosDe(e, dayOf(e)).includes(m);
   const inRange = filterEvents(scoped, range, today).filter((e) => matchesSearch(e, query));
   const visible = sortByNext(
     inRange.filter((e) => (!onlyFree || e.free === true) && inWhere(e) && inMomento(e)),
-    today,
+    desde,
   );
   const momentoCount = (m: Momento) => inRange.filter((e) => (!onlyFree || e.free === true) && inWhere(e) && inMomento(e, m)).length;
   // Si el día o el finde elegido quedó vacío, se ofrece el próximo día con actividades (con los mismos filtros).
@@ -355,7 +360,7 @@ export function AgendaPage({ events = AGENDA_EVENTS, now, fixedCategory, landing
   const conResumen = !!landing && tieneResumen(landing) && (landing.pasada !== undefined || filterEvents(events, landing.when, today).length > 0);
   const title = landing?.title ??(fixedCategory ? `${CATEGORY_INFO[fixedCategory].label} en Buenos Aires` : 'Agenda en Buenos Aires');
   // “Hoy” y el primer día de la tira son lo mismo: se marcan juntos.
-  const selectedDay = searching ? null : when === 'today' ? today : isPreset(when) ? null : when;
+  const selectedDay = searching ? null : when === 'today' ? today : isPreset(when) || isRango(when) ? null : when;
   // Qué filtros están puestos, a la vista junto al número (07/12/2026): se ve de un golpe por qué hay menos.
   const aplicados = [zone === 'all' ? null : (pickedBarrio ?? zone), onlyFree ? 'Gratis' : null, momento === 'all' ? null : `De ${momento}`].filter(
     (x): x is string => Boolean(x),
@@ -367,7 +372,7 @@ export function AgendaPage({ events = AGENDA_EVENTS, now, fixedCategory, landing
   // Con "De noche" o "Gratis" puestos, el mapa abre igual (07/12/2026: "Hoy a la noche" → mapa de esta noche).
   const mapaHref = `/mapa?capa=agenda${selectedDay ? `&fecha=${selectedDay}` : ''}${momento !== 'all' ? `&momento=${momento}` : ''}${onlyFree ? '&gratis=1' : ''}`;
   const inStrip = selectedDay !== null && days.some((d) => d.iso === selectedDay);
-  const cardDay = (e: AgendaEvent) => selectedDay ?? nextDate(e, today);
+  const cardDay = (e: AgendaEvent) => selectedDay ?? nextDate(e, desde);
 
   // Medición (solo con permiso): qué filtros se usan y cuándo una búsqueda queda vacía. Nunca el texto buscado.
   // Espera un segundo para contar una sola vez a quien toca varios filtros seguidos o escribe.
