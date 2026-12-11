@@ -8,7 +8,8 @@
      juego Famoso por barrio). Para la persona no cambia nada: igual aparecía recién desde la segunda visita.
   2. "Nada tocable de menos de 24 px": el link "Todos los fines de semana largos" (bloque "Fechas que vienen", commit
      45c7bb2) era texto suelto. Ahora es un botón chip como los de arriba (sin CSS nuevo: el CSS está en 11,0 de 11 kB).
-- No era lentitud de GitHub: las mismas dos pruebas fallaban en cada corrida. Sin publicar hasta el OK del dueño.
+- No era lentitud de GitHub: las mismas dos pruebas fallaban en cada corrida. El dueño dijo "Si" (11/12): PR #15
+  sumado a main con su control en verde (qa:flujos 14 de 14).
 
 ## Meta de diciembre a 5.000 y plan de tráfico (11/12/2026, dueño)
 - Dueño: "Bajamos la meta a 5.000 sólo este mes y luego aplicamos el aumento del 20% por mes". Ya está en

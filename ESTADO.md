@@ -36,6 +36,7 @@ Horas de Buenos Aires (UTC−3).
 
 ## Cambios recientes (11/12/2026; el detalle completo está en `DECISIONS.md`, "Registro de cambios del 10 y 11/12")
 
+- **CI de main en verde otra vez (PR #15, OK del dueño 11/12):** la portada ya no se rehace al hidratar ("Planes a menos de 2 km" se monta solo en el navegador) y "Todos los fines de semana largos" es un botón; qa:flujos 14 de 14.
 - **Ingeniería 7 a 8:** un solo "hoy" de Buenos Aires (`src/lib/fechaBA.ts`) en sitio y robots; `@ts-check` en `prerender.mjs`.
 - **Automatizaciones:** mapa de horarios en `docs/AGENTES.md`; los robots guardan en main con reintentos y el parte mide su atraso.
 - **Videos ordenados como un todo:** maqueta única por escena y chequeo de choques (`remotion/scripts/choques.mjs`); falta mirar a ojo el primer video armado en Actions.
@@ -48,7 +49,6 @@ Horas de Buenos Aires (UTC−3).
 
 ## Pendiente (responsable: Claude salvo 👤)
 
-- 👤 **CI de main en rojo (qa:flujos) desde las 17:48 UTC del 11/12:** arreglo listo en un PR aparte (portada rehecha al hidratar por "Planes a menos de 2 km" y link de 24 px en "Fechas que vienen"; detalle en DECISIONS.md). Falta el OK del dueño para sumarlo a main.
 - 👤 **Video de presentación** (`public/redes/v/presentacion-*.mp4`; se rehace con `scripts/social/presentacion.mjs todo`): falta el OK del dueño; después lo fija en los perfiles y como tráiler de YouTube.
 - 👤 Lo que espera al dueño, con pasos: `content/orquestador/pendientes-dueno.md` (la prueba con dos mesas). 👤 "Validar corrección" de canónicas en Search Console. 👤 Mails de GitHub a chehagamos@: lo cambia el dueño.
 - 👤 Vencimientos: `GH_SECRETS_TOKEN` (renovar-tokens-redes) 06/12/2027 y token del Worker `reloj-redes` 03/12/2027. Avisar al dueño el 03/11/2027 (RED-20).
