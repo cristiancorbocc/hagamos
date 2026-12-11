@@ -97,8 +97,8 @@ Horas de Buenos Aires (UTC−3).
 - 👤 Pregunta del 11/12: qué del diseño de Famoso por barrio sigue sin cerrar (la pantalla de inicio ya se acortó un tercio).
 - Herramientas (11/12): Analytics anda (probado por el dueño). Sentry en producción, verificado (llegó la prueba).
   Videos: collage y giro 3D rotan con la clásica (P3 del ciclo semanal, cierre 26/12); persianas descartadas por el dueño.
-- 👤 Skills de revolutia.ia (11/12): Claude propone Playwright CLI (sí), Taste-Skill a prueba y un `DESIGN.md` propio;
-  HyperFrames, After Effects, awesome-design-md e image-to-code no. Falta el OK del dueño (detalle en DECISIONS).
+- Skills (11/12, OK del dueño): Playwright CLI instalado (reemplaza al MCP), `DESIGN.md` propio en la raíz;
+  Taste-Skill leída y descartada (choca con marca y verdad). Detalle en DECISIONS.
 - 👤 Lo que espera al dueño, con sus pasos: `content/orquestador/pendientes-dueno.md` (la prueba con dos mesas).
 - Vencimientos (dueño, 11/12): `GH_SECRETS_TOKEN` (renovar-tokens-redes) el 06/12/2027 y el token del Worker
   `reloj-redes` el 03/12/2027. Avisarle al dueño el 03/11/2027 para renovar los dos (RED-20).

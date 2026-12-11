@@ -134,6 +134,17 @@
     `DESIGN.md` propio de Che, hagamos desde la marca.
   - **image-to-code: no.** Claude ya convierte una captura en código; las versiones que circulan son comunitarias y
     algunas generan imágenes con IA.
+- **Sexta ronda (dueño, 11/12): "OK para las 3".** Hecho:
+  - **Playwright CLI** 0.1.25 (la 0.1.26 era de ayer) instalado en la PC; skill `.claude/skills/playwright-cli`
+    (de Microsoft, revisada: solo ejemplos); `.mcp.json` borrado (era solo el MCP viejo). En la nube:
+    `npx -y @playwright/cli@0.1.25`. Nota en `hagamos-qa`.
+  - **Taste-Skill: leída entera y descartada.** Es un kit para armar desde cero sitios de empresas en HTML suelto:
+    reparte paletas y tipografías al azar (choca con la marca), da por supuestos horarios y precios (choca con
+    "nada inventado"), usa fotos de stock de reemplazo y agrega un control al final de cada tarea. Se tomaron sus
+    ideas compatibles (bordes parejos, todo lo tocable responde, nada de textos "de IA") para `DESIGN.md`.
+  - **`DESIGN.md` en la raíz:** la ficha de diseño propia (color claro y oscuro, tipografía, espacio, movimiento,
+    fotos, componentes, redes). Valores de `src/styles/app.css`; reglas completas en `docs/UX_UI.md`. La leen
+    `impeccable` y la tabla de `CLAUDE.md`.
 
 ## Respuestas del dueño del 11/12/2026 (agenda, voz, Palacio Libertad)
 
