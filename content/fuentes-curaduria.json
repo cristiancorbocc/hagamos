@@ -612,7 +612,7 @@
       "barrio": "Varios",
       "tipo": "oficial",
       "estado": "ok",
-      "nota": "Lista grandes eventos del año. El HTML del mes (?mes=diciembre) trae título, fecha y sala de cada uno (se lee con curl). Desde el 11/12/2026 es la fuente de fecha y sala de los que no tienen boletería abierta; la hora se busca aparte.",
+      "nota": "Lista grandes eventos del año. El HTML del mes (?mes=diciembre) trae título, fecha y sala de cada uno (se lee con curl). Desde el 11/12/2026 es la fuente de fecha y sala de los que no tienen boletería abierta (aceptada por el dueño el 11/12); la hora se busca aparte.",
       "vertical": "agenda-publica",
       "acceso": "libre",
       "revisado": "2026-12-10"

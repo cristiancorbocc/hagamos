@@ -53,6 +53,13 @@ Los curadores dependían de una lista acotada de fuentes y se perdían planes re
 - Una fuente que da 3 corridas seguidas sin planes nuevos o que se cae pasa a `estado: "dormida"` (se mira una vez
   por semana) y se dice en la bitácora.
 
+## Agenda anual de la Ciudad: fecha y lugar (dueño, 11/12/2026)
+La agenda anual de la Ciudad (`linda.buenosaires.gob.ar/agenda-anual/<año>?mes=<mes>`, fuente `linda-agenda-anual`)
+es fuente oficial de **fecha y lugar** de los grandes eventos (recitales, festivales, fiestas). Si la boletería o la
+sala no se dejan leer, el plan se carga igual con `sourceUrl` en esa página. La hora sale de la boletería, de la sala
+o de la cuenta oficial (ver "Hora de inicio"); si no aparece, el plan sale con el día. Cada mes, revisar la página
+del mes contra la agenda curada y cargar lo que falte.
+
 ## Verificación por triangulación (dueño, 08/12/2026)
 Se mantienen las dos reglas de oro: **nunca descartar un plan real y disponible** y **nunca publicar un dato
 inventado**. Para todo plan que aparece en una **red social** (Instagram, Facebook, TikTok, X) de un local o espacio,

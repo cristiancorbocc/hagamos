@@ -35,6 +35,7 @@ Horas de Buenos Aires (UTC−3).
 
 ## Cambios recientes (lo último arriba)
 
+- **11/12 — Famoso por barrio, pantalla de armado más corta** (dueño: "la pantalla al inicio queda muy larga"): video chico al lado del título con botón de play a pantalla completa, consejo en una línea, color del equipo en una fila, sin notas de más; en el celular "Seguir" pasa de 2092 a ~1380 px.
 - **11/12 — Propuestas #8, #22, #23 y #24 publicadas** (aprobadas por el dueño): guía de piletas verificada con tabla,
   FAQ y enlaces; cuenta regresiva en la portada hasta el 1/1 (solo en el navegador, sin HTML prerenderizado);
   "Mandar al grupo" por WhatsApp en todas las páginas de fechas (`mensajeFecha`, evento `share` tipo `fecha`);
@@ -122,12 +123,13 @@ Horas de Buenos Aires (UTC−3).
 - Feriados de redes: 25/12 y 1/1 tienen 2 reservas al aire libre; sumar más (con `abreFeriado`) antes del 20/12.
   Feriados 2027: falta el decreto de días no laborables turísticos y confirmar los 4 trasladables (`confirmado: false`).
 - Analytics: revisar el 28/12 el evento `filtro` y el embudo (entra → `select_content` → Cómo llegar/entradas/WhatsApp).
-- 👤 Voz propia: Chatterbox tarda ~25 veces el audio; falta que el dueño escuche `reports/chatterbox/`. Avatar de la
+- Voz propia: dueño 11/12, "el tono tiene que ser porteño, nada robótico": una voz que no lo logre sale de la rotación (Chatterbox tarda ~25 veces el audio). Avatar de la
   marca: comprobado en YouTube; confirmar el resto con el dueño la próxima vez que se le pida algo.
 - Pinterest (`docs/PINTEREST_ESTRATEGIA.md`): acceso estándar pedido el 09/12; al aprobarse, `PINTEREST_SANDBOX=false`
   y rotar el secreto de la App. Hasta entonces los pines quedan en el entorno de prueba.
 - Agenda: Palacio Libertad y Complejo Teatral dan 403 al robot de GitHub (figuran `bloquea`; las lee el curador; mails el
   09/12; formulario de prensa del Palacio enviado con OK del dueño el 11/12: su servidor dio "Ha fallado el envío"; si el 18/12 no llegó nada a chehagamos@gmail.com, reintentar una vez avisándole antes). UX: falta `visual.json` del robot de las 6:00 (revisar ese workflow).
+- 👤 Pregunta del 11/12: qué del diseño de Famoso por barrio sigue sin cerrar (la pantalla de inicio ya se acortó un tercio).
 - 👤 Herramientas (11/12): reabrir la app para que conecte Analytics (arranque largo, `MCP_TIMEOUT` ya puesto); sí/no
   a Sentry; instalar Remotion, Motion Reel y GameGene desde la tarjeta. Skill `hagamos-juegos` creada.
 - 👤 Lo que espera al dueño, con sus pasos: `content/orquestador/pendientes-dueno.md` (la prueba con dos mesas).

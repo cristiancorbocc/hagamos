@@ -170,6 +170,8 @@ Arranque (06/12): ALWAYS_ON `duelo`, `mapa-barrio`, `micro-itinerario`; TESTING 
 - **Quién habla** (dueño, 07/12/2026: "Siempre Elena primero 70%, luego 30% rotando con otras voces. Vayamos viendo
   qué funciona mejor"): Elena fija; Tomás, Chatterbox y Chatterbox con timbre de Elena rotan en el 30 % y aprenden con
   métricas (`voces` en `content/social/voz_registro.json`, playbook §13). Escribí el guion pensando en Elena.
+  Dueño, 11/12/2026: "El tono tiene que ser porteño. No tiene que salir una voz robótica." Una voz que no suene
+  porteña y humana (acento, voseo, ritmo de charla) no entra en la rotación, aunque las métricas no la castiguen.
 - **Ningún video sin voz** (dueño, 07/12/2026): hasta el 07/12 ningún reel publicado la llevaba porque la cola no
   escribía `"voz"`. Desde el 08/12 `validate.mjs` (`vozObligatoriaProblems`) frena todo reel o pieza de Remotion sin voz.
 - Música en composé (`volumenMusica`): arranca de golpe en el cuadro 0 con acento y whoosh; los primeros 2,5 s arriba, unos 15 dB debajo de la voz
