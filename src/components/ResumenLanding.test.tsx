@@ -14,7 +14,7 @@ describe('Mandar al grupo en las fechas especiales', () => {
     const landing = landingFromPath('/agenda/fin-de-ano', '2026-12-11')!;
     render(<ResumenLanding landing={landing} events={evs} today="2026-12-11" parte="compartir" />);
     const a = screen.getByRole('link', { name: /Mandar al grupo/ });
-    const texto = decodeURIComponent(a.getAttribute('href')!.split('text=')[1]);
+    const texto = decodeURIComponent(a.getAttribute('href')!.split('text=')[1] ?? '');
     expect(texto).toContain('¿nos vemos el 31?');
     expect(texto).toContain('utm_campaign=fin-de-ano');
     expect((texto.match(/•/g) ?? []).length).toBe(3);

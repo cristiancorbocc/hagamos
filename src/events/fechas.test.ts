@@ -1,6 +1,6 @@
 import { afterEach, describe, expect, it, vi } from 'vitest';
 import type { AgendaEvent } from './importer';
-import { FECHAS, MINIMO_ACTIVIDADES, estadoFecha, fechaChip, fechaConDia, fechaLanding, fechasCercanas, fechasQueSiguen, proximaFecha } from './fechas';
+import { FECHAS, MINIMO_ACTIVIDADES, estadoFecha, cuentaRegresiva, fechaChip, fechaConDia, fechaLanding, fechasCercanas, fechasQueSiguen, proximaFecha } from './fechas';
 import { landingFromPath } from './landings';
 import { fechaSummary } from './fechaSummary';
 import { matchRoute } from '../router';
@@ -152,5 +152,25 @@ describe('fechas que pasan y fechas que vienen', () => {
     expect(txt).toContain('(https://www.chehagamos.com/agenda/navidad): 8 planes con función confirmada ese día (feriado nacional).');
     expect(txt).toContain('(https://www.chehagamos.com/agenda/dia-de-reyes): 8 actividades ese día.');
     expect(txt).not.toContain('/agenda/fin-de-ano)'); // sin planes confirmados el 31: no se indexa ni se lista
+  });
+});
+
+describe('cuentaRegresiva (portada, #22)', () => {
+  it('cuenta los días hasta la próxima fecha de fin de año', () => {
+    const c = cuentaRegresiva('2026-12-11');
+    expect(c?.fecha.slug).toBe('nochebuena');
+    expect(c?.dias).toBe(13);
+    expect(c?.texto).toBe('Faltan 13 días para Nochebuena');
+  });
+  it('el día mismo dice "Hoy es" y al día siguiente apunta a la que sigue', () => {
+    expect(cuentaRegresiva('2026-12-24')?.texto).toBe('Hoy es Nochebuena');
+    expect(cuentaRegresiva('2026-12-25')?.texto).toBe('Hoy es Navidad');
+    expect(cuentaRegresiva('2026-12-26')?.texto).toBe('Faltan 5 días para el 31 de diciembre');
+    expect(cuentaRegresiva('2026-12-30')?.texto).toBe('Falta 1 día para el 31 de diciembre');
+    expect(cuentaRegresiva('2027-01-01')?.texto).toBe('Hoy es Año Nuevo');
+  });
+  it('después del 1/1 y con la fecha lejos no muestra nada', () => {
+    expect(cuentaRegresiva('2027-01-02')).toBeNull();
+    expect(cuentaRegresiva('2026-11-01')).toBeNull();
   });
 });

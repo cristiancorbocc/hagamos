@@ -153,3 +153,31 @@ export function fechasQueSiguen(today: string, excluir?: string, max = 5): Array
   const cerca = todas.filter((x) => x.date <= sumarDias(today, DIAS_ANTES));
   return (cerca.length > 0 ? cerca : todas).slice(0, max);
 }
+
+/** Cuántas semanas antes aparece la cuenta regresiva de la portada (#22). */
+export const DIAS_CUENTA = 30;
+
+export interface Cuenta {
+  fecha: FechaEspecial;
+  /** Días que faltan (0 = es hoy). */
+  dias: number;
+  /** "Faltan 3 días para Navidad" o "Hoy es Navidad". */
+  texto: string;
+}
+
+/**
+ * Cuenta regresiva de la portada (#22, 11/12/2026): hasta el 1/1 cuenta las fechas de fin de año (las estrictas:
+ * Nochebuena, Navidad, el 31 y Año Nuevo). null si no toca ninguna en los próximos DIAS_CUENTA días.
+ */
+export function cuentaRegresiva(today: string): Cuenta | null {
+  const proximas = FECHAS.filter((f) => f.estricta)
+    .map((fecha) => ({ fecha, date: proximaFecha(fecha, today) }))
+    .filter((x): x is { fecha: FechaEspecial; date: string } => x.date !== null)
+    .sort((a, b) => a.date.localeCompare(b.date));
+  const sig = proximas[0];
+  if (!sig) return null;
+  const dias = Math.round((Date.parse(`${sig.date}T12:00:00Z`) - Date.parse(`${today}T12:00:00Z`)) / 86_400_000);
+  if (dias > DIAS_CUENTA) return null;
+  const texto = dias === 0 ? `Hoy es ${sig.fecha.name}` : dias === 1 ? `Falta 1 día para ${sig.fecha.name}` : `Faltan ${dias} días para ${sig.fecha.name}`;
+  return { fecha: sig.fecha, dias, texto };
+}
