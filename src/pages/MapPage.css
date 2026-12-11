@@ -309,3 +309,37 @@ html.map-lock body {
     margin-block: var(--s2);
   }
 }
+
+/* Buscar en el mapa y estado vacío (12/2026). */
+.map-search {
+  display: flex;
+  flex-direction: column;
+  gap: var(--s2);
+  width: 100%;
+}
+
+.map-search label {
+  font-weight: 600;
+}
+
+.map-search input {
+  min-height: 44px;
+  padding: 0 var(--s4);
+  border-radius: 999px;
+  border: 1px solid var(--border-strong);
+  background: var(--surface);
+  color: var(--ink);
+  font: inherit;
+}
+
+.map-search input:focus-visible {
+  outline: none;
+  box-shadow: var(--focus);
+}
+
+.map-empty {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: var(--s3);
+}

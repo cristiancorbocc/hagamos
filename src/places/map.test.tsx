@@ -172,3 +172,68 @@ describe('la zona filtra el mapa (07/12/2026)', () => {
     window.history.replaceState({}, '', '/');
   });
 });
+
+describe('más filtros en el mapa: rubro, barrio y búsqueda (11/12/2026)', () => {
+  const montar = (url: string) => {
+    window.history.replaceState({}, '', url);
+    render(
+      <RouterProvider>
+        <MapPage now={new Date('2026-12-03T15:00:00Z')} />
+      </RouterProvider>,
+    );
+  };
+  const lugaresN = () => Number(screen.getByRole('button', { name: /^Lugares\s*\d+$/ }).textContent!.replace(/\D/g, ''));
+  const conCoords = PLACES.filter((p) => PLACE_COORDS[p.id]);
+
+  it('el rubro solo aparece con un tipo elegido y filtra los lugares', () => {
+    montar('/mapa');
+    fireEvent.click(screen.getByRole('button', { name: 'Filtros' }));
+    expect(screen.queryByRole('button', { name: 'Todos los rubros' })).not.toBeInTheDocument();
+    fireEvent.click(screen.getByRole('button', { name: 'Comer y beber' }));
+    expect(screen.getByRole('button', { name: 'Todos los rubros' })).toBeInTheDocument();
+    fireEvent.click(screen.getByRole('button', { name: 'Pizzerías' }));
+    expect(lugaresN()).toBe(conCoords.filter((p) => p.kind === 'Pizzería').length);
+    expect(window.location.search).toContain('rubro=Pizzer');
+    fireEvent.click(screen.getByRole('button', { name: 'Todos los tipos' }));
+    expect(screen.queryByRole('button', { name: 'Todos los rubros' })).not.toBeInTheDocument();
+    expect(window.location.search).not.toContain('rubro');
+    window.history.replaceState({}, '', '/');
+  });
+
+  it('el barrio filtra y queda en el link; Limpiar lo saca', () => {
+    const barrio = conCoords[0]!.barrio;
+    montar('/mapa');
+    fireEvent.click(screen.getByRole('button', { name: 'Filtros' }));
+    fireEvent.change(screen.getByRole('combobox', { name: 'Barrio' }), { target: { value: barrio } });
+    expect(lugaresN()).toBe(conCoords.filter((p) => p.barrio === barrio).length);
+    expect(new URLSearchParams(window.location.search).get('barrio')).toBe(barrio);
+    fireEvent.click(screen.getByRole('button', { name: /^Limpiar/ }));
+    expect(window.location.search).not.toContain('barrio');
+    window.history.replaceState({}, '', '/');
+  });
+
+  it('buscar por nombre o barrio ignora tildes y mayúsculas, y el 0 dice qué sacar', () => {
+    const p = conCoords[0]!;
+    montar('/mapa');
+    fireEvent.click(screen.getByRole('button', { name: 'Filtros' }));
+    const caja = screen.getByLabelText('Buscar en el mapa');
+    const raro = p.name.toUpperCase().normalize('NFD').replace(/[̀-ͯ]/g, '');
+    fireEvent.change(caja, { target: { value: raro } });
+    expect(lugaresN()).toBeGreaterThan(0);
+    expect(new URLSearchParams(window.location.search).get('q')).toBe(raro);
+    fireEvent.change(caja, { target: { value: 'zzzxxqq' } });
+    expect(lugaresN()).toBe(0);
+    expect(screen.getByText(/Búsqueda “zzzxxqq”/)).toBeInTheDocument();
+    window.history.replaceState({}, '', '/');
+  });
+
+  it('el link trae rubro, barrio y búsqueda solo de listas cerradas', async () => {
+    const { mapaQuery, leerMapaExtra } = await import('../pages/MapPage');
+    const k = conCoords[0]!;
+    const q = mapaQuery({ soloAgenda: false, zone: 'all', group: 'all', onlyFree: false, kids: false, momento: 'all', dia: null, barrio: k.barrio, q: 'tango' });
+    expect(leerMapaExtra(q)).toEqual({ rubro: 'all', barrio: k.barrio, q: 'tango' });
+    expect(leerMapaExtra('?rubro=<img>&barrio=<script>').rubro).toBe('all');
+    expect(leerMapaExtra('?barrio=<script>').barrio).toBe('');
+    expect(mapaQuery({ soloAgenda: false, zone: 'all', group: 'comer', onlyFree: false, kids: false, momento: 'all', dia: null, rubro: 'Pizzería' })).toBe('?tipo=comer&rubro=Pizzer%C3%ADa');
+  });
+});

@@ -15,7 +15,7 @@ import { MAPA_ZONA_SLUG } from '../components/MiniMapa';
 import { zoneOf, ZONES, type Zone } from '../events/zones';
 import { PLACE_COORDS } from '../places/coords';
 import { abiertoAhora, ahoraEnBA, esFeriado } from '../places/horarios';
-import { PLACES, type Place, PLACE_GROUPS, filterFromQuery, inGroup, type PlaceGroup } from '../places/places';
+import { PLACES, type Place, type PlaceKind, PLACE_GROUPS, filterFromQuery, inGroup, type PlaceGroup } from '../places/places';
 import { placeImage, placeMapUrl, placePath } from '../places/paths';
 import { SITE_URL } from '../config/site';
 import { FiltroGrupo, FiltrosPanel } from '../components/FiltrosPanel';
@@ -76,6 +76,10 @@ export interface MapaFiltros {
   kids: boolean;
   momento: Momento | 'all';
   dia: string | null;
+  /** Rubro dentro del tipo de lugar (Pizzería, Museo…), barrio y texto buscado (12/2026). */
+  rubro?: PlaceKind | 'all';
+  barrio?: string;
+  q?: string;
 }
 
 /** Los filtros del mapa en el link (07/12/2026): se comparte "gratis de noche en Palermo" tal cual se ve. */
@@ -84,7 +88,10 @@ export function mapaQuery(f: MapaFiltros): string {
   if (f.soloAgenda) q.set('capa', 'agenda');
   if (f.dia) q.set('fecha', f.dia);
   if (f.group !== 'all') q.set('tipo', f.group);
+  if (f.group !== 'all' && f.rubro && f.rubro !== 'all') q.set('rubro', f.rubro);
   if (f.zone !== 'all') q.set('zona', ZONE_SLUG[f.zone]);
+  if (f.barrio) q.set('barrio', f.barrio);
+  if (f.q?.trim()) q.set('q', f.q.trim());
   if (f.onlyFree) q.set('gratis', '1');
   if (f.kids) q.set('chicos', '1');
   if (f.momento !== 'all') q.set('momento', f.momento);
@@ -106,6 +113,49 @@ export function leerMapaQuery(search: string): { zone: ZoneChip; momento: Moment
   const z = (Object.keys(ZONE_SLUG) as Array<Zone | 'Escapadas'>).find((k) => ZONE_SLUG[k] === q.get('zona'));
   const m = q.get('momento');
   return { zone: z ?? 'all', momento: m === 'tarde' || m === 'noche' ? m : 'all', gratis: q.get('gratis') === '1', chicos: q.get('chicos') === '1' };
+}
+
+/** Sin tildes ni mayúsculas, para buscar "cafe" y encontrar "Café". */
+export const normalizar = (s: string) => s.normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase().trim();
+
+const conCoords = PLACES.filter((p) => PLACE_COORDS[p.id]);
+/** Rubros y barrios que de verdad tienen lugares en el mapa (listas cerradas: el link nunca trae texto tal cual). */
+export const MAPA_RUBROS: readonly PlaceKind[] = [...new Set(conCoords.map((p) => p.kind))];
+export const MAPA_BARRIOS: readonly string[] = [...new Set(conCoords.map((p) => p.barrio))].sort((a, b) => a.localeCompare(b, 'es'));
+
+const RUBRO_LABEL: Partial<Record<PlaceKind, string>> = {
+  Museo: 'Museos',
+  Parque: 'Parques',
+  Paseo: 'Paseos',
+  Mirador: 'Miradores',
+  Restaurante: 'Restaurantes',
+  Parrilla: 'Parrillas',
+  Bodegón: 'Bodegones',
+  Pizzería: 'Pizzerías',
+  Heladería: 'Heladerías',
+  Coctelería: 'Cocteleras',
+  Cervecería: 'Cervecerías',
+  Terraza: 'Terrazas',
+  Milonga: 'Milongas',
+  Peña: 'Peñas',
+  Boliche: 'Boliches',
+  Experiencia: 'Experiencias',
+  Clases: 'Clases',
+  Juegos: 'Juegos y bowling',
+  'Café y bar': 'Cafés y bares',
+  'Bar notable': 'Bares notables',
+  'Feria y mercado': 'Ferias y mercados',
+  'Música en vivo': 'Música en vivo',
+  'Parque temático': 'Parques temáticos',
+};
+export const rubroLabel = (k: PlaceKind) => RUBRO_LABEL[k] ?? k;
+
+/** Rubro, barrio y búsqueda del link, contra listas cerradas (el texto buscado se recorta y solo se compara). */
+export function leerMapaExtra(search: string): { rubro: PlaceKind | 'all'; barrio: string; q: string } {
+  const p = new URLSearchParams(search);
+  const rubro = MAPA_RUBROS.find((k) => k === p.get('rubro'));
+  const barrio = MAPA_BARRIOS.find((b) => b === p.get('barrio'));
+  return { rubro: rubro ?? 'all', barrio: barrio ?? '', q: (p.get('q') ?? '').slice(0, 60) };
 }
 
 const ZONE_LABEL: Record<Zone, string> = { Centro: 'Centro', 'Palermo y Chacarita': 'Palermo', Norte: 'Norte', Sur: 'Sur', Oeste: 'Oeste' };
@@ -279,6 +329,9 @@ export function MapPage({ now }: { now?: Date }) {
   const [group, setGroup] = useEstadoDeLaDireccion(grupoDe, enMapa);
   const [onlyFree, setOnlyFree] = useEstadoDeLaDireccion((s) => filterFromQuery(s) === 'gratis' || leerMapaQuery(s).gratis, enMapa);
   const [kids, setKids] = useEstadoDeLaDireccion((s) => filterFromQuery(s) === 'chicos' || leerMapaQuery(s).chicos, enMapa);
+  const [rubro, setRubro] = useEstadoDeLaDireccion((s) => (grupoDe(s) !== 'all' ? leerMapaExtra(s).rubro : 'all'), enMapa);
+  const [barrio, setBarrio] = useEstadoDeLaDireccion((s) => leerMapaExtra(s).barrio, enMapa);
+  const [q, setQ] = useEstadoDeLaDireccion((s) => leerMapaExtra(s).q, enMapa);
   const [abierto, setAbierto] = useState<Date | null>(null);
   const [momento, setMomento] = useEstadoDeLaDireccion((s) => leerMapaQuery(s).momento, enMapa);
   const [full, setFull] = useState(false);
@@ -300,18 +353,53 @@ export function MapPage({ now }: { now?: Date }) {
   const escapadas = useMemo(() => escapadaPins(), []);
   const feriado = abierto ? esFeriado(ahoraEnBA(abierto).fecha) : false;
 
-  const placeOk = (p: Place) => (!onlyFree || p.free) && (!kids || p.kids) && (group === 'all' || inGroup(p, group)) && (!abierto || abiertoAhora(p.id, abierto, feriado) === true);
-  const eventOk = (e: AgendaEvent) => (!onlyFree || e.free === true) && (momento === 'all' || momentosDe(e, dia ?? nextDate(e, today)).includes(momento));
+  const nq = normalizar(q);
+  const placeOk = (p: Place) =>
+    (!onlyFree || p.free) &&
+    (!kids || p.kids) &&
+    (group === 'all' || inGroup(p, group)) &&
+    (rubro === 'all' || p.kind === rubro) &&
+    (!barrio || p.barrio === barrio) &&
+    (!nq || normalizar(`${p.name} ${p.barrio}`).includes(nq)) &&
+    (!abierto || abiertoAhora(p.id, abierto, feriado) === true);
+  const eventOk = (e: AgendaEvent) =>
+    (!onlyFree || e.free === true) &&
+    (momento === 'all' || momentosDe(e, dia ?? nextDate(e, today)).includes(momento)) &&
+    (!barrio || e.barrio === barrio) &&
+    (!nq || normalizar(`${e.venue ?? ''} ${displayTitle(e.title)} ${e.barrio ?? ''}`).includes(nq));
   // La zona también filtra (07/12/2026): con "Palermo" puesto, los números y los puntos son solo de Palermo.
   const enZona = (p: Pin) => zone === 'all' || p.zone === zone;
   const placeList = places.filter((p) => enZona(p) && placeOk(p.place));
-  const escapadaList = onlyFree || group !== 'all' || abierto || momento !== 'all' ? [] : escapadas.filter((p) => enZona(p) && (!kids || p.escapada.chicos));
+  const escapadaList = onlyFree || group !== 'all' || barrio || abierto || momento !== 'all' ? [] : escapadas.filter((p) => enZona(p) && (!kids || p.escapada.chicos) && (!nq || normalizar(`${p.escapada.nombre} ${p.escapada.partido}`).includes(nq)));
   const venueList = kids || group !== 'all' || abierto ? [] : venues.filter(enZona).flatMap((v) => (v.events.some(eventOk) ? [{ ...v, events: v.events.filter(eventOk) }] : []));
   const nEvents = venueList.reduce((n, p) => n + p.events.length, 0);
   const pins: Pin[] = [...(show.place ? placeList : []), ...(show.escapada ? escapadaList : []), ...(show.venue ? venueList : [])];
   // "Gratis" va a la vista; el resto, en el panel de filtros (patrón único, 07/12/2026).
   useMedirFiltros('mapa', { capas: (Object.keys(show) as Kind[]).filter((k) => show[k]).join('+') || 'ninguna', tipo: group, where: zone, free: onlyFree, kids, abierto: Boolean(abierto), momento, when: dia ?? 'semana' }, pins.length, leida);
-  const nFilters = [group !== 'all', kids, Boolean(abierto), momento !== 'all', zone !== 'all'].filter(Boolean).length;
+  const nFilters = [group !== 'all', rubro !== 'all', Boolean(barrio), Boolean(nq), kids, Boolean(abierto), momento !== 'all', zone !== 'all'].filter(Boolean).length;
+  // Rubros del tipo elegido que tienen al menos un lugar (con "Todos los tipos" no se muestran).
+  const rubros = group === 'all' ? [] : MAPA_RUBROS.filter((k) => conCoords.some((p) => p.kind === k && inGroup(p, group)));
+  const limpiar = () => {
+    setGroup('all');
+    setRubro('all');
+    setBarrio('');
+    setQ('');
+    setKids(false);
+    setAbierto(null);
+    setMomento('all');
+    setZone('all');
+  };
+  const activosNombres = [
+    group !== 'all' && PLACE_GROUPS.find((g) => g.id === group)?.label,
+    rubro !== 'all' && rubroLabel(rubro),
+    barrio && `Barrio ${barrio}`,
+    zone !== 'all' && (zone === 'Escapadas' ? 'Escapadas' : `Zona ${ZONE_LABEL[zone]}`),
+    nq && `Búsqueda “${q.trim()}”`,
+    kids && 'Con chicos',
+    onlyFree && 'Gratis',
+    abierto && 'Abierto ahora',
+    momento !== 'all' && (momento === 'tarde' ? 'De tarde' : 'De noche'),
+  ].filter((x): x is string => Boolean(x));
 
   // Crear el mapa (solo en el navegador).
   useEffect(() => {
@@ -407,11 +495,31 @@ export function MapPage({ now }: { now?: Date }) {
     const m = map.current;
     if (!ready || !m) return;
     void import('leaflet').then((L) => {
+      if (barrio) {
+        const enBarrio = places.filter((p) => p.place.barrio === barrio);
+        if (enBarrio.length) return void m.flyToBounds(L.latLngBounds(enBarrio.map((p) => [p.lat, p.lng])), { padding: [24, 24], maxZoom: 16, duration: 0.6 });
+      }
       if (zone === 'all') return void m.flyToBounds(CIUDAD, { duration: 0.6 });
       const inZone = [...places, ...(zone === 'Escapadas' ? escapadas : [])].filter((p) => p.zone === zone);
       if (inZone.length) m.flyToBounds(L.latLngBounds(inZone.map((p) => [p.lat, p.lng])), { padding: [24, 24], duration: 0.6 });
     });
-  }, [zone, ready, places, escapadas]);
+  }, [zone, barrio, ready, places, escapadas]);
+
+  // Búsqueda o rubro nuevos: el mapa se encuadra en los resultados (así la lista de abajo los muestra).
+  const pinsRef = useRef(pins);
+  useEffect(() => {
+    pinsRef.current = pins;
+  });
+  useEffect(() => {
+    const m = map.current;
+    if (!ready || !m || (!nq && rubro === 'all')) return;
+    const t = setTimeout(() => {
+      const ps = pinsRef.current;
+      if (ps.length < 1 || ps.length > 60) return;
+      void import('leaflet').then((L) => m.flyToBounds(L.latLngBounds(ps.map((p) => [p.lat, p.lng] as [number, number])), { padding: [32, 32], maxZoom: 16, duration: 0.5 }));
+    }, 400);
+    return () => clearTimeout(t);
+  }, [nq, rubro, ready]);
 
   // Pantalla completa: el mapa ocupa todo, sin scroll atrás; Esc sale (o cierra la ficha primero).
   useEffect(() => {
@@ -463,7 +571,7 @@ export function MapPage({ now }: { now?: Date }) {
     </button>
   );
 
-  const query = mapaQuery({ soloAgenda: !show.place && !show.escapada && show.venue, zone, group, onlyFree, kids, momento, dia });
+  const query = mapaQuery({ soloAgenda: !show.place && !show.escapada && show.venue, zone, group, onlyFree, kids, momento, dia, rubro, barrio, q });
   // El link sigue a los filtros (sin sumar pasos al historial): copiar la dirección o volver atrás conserva el mapa.
   // Hasta tomar los filtros del link (al hidratar) no se escribe: se pisaría el link con lo de por defecto.
   useEffect(() => {
@@ -484,14 +592,14 @@ export function MapPage({ now }: { now?: Date }) {
           activos={nFilters}
           resultados={pins.length}
           unidad={pins.length === 1 ? 'punto en el mapa' : 'puntos en el mapa'}
-          onLimpiar={() => {
-            setGroup('all');
-            setKids(false);
-            setAbierto(null);
-            setMomento('all');
-            setZone('all');
-          }}
+          onLimpiar={limpiar}
         >
+          <FiltroGrupo titulo="Buscar">
+            <div className="map-search">
+              <label htmlFor="map-q">Buscar en el mapa</label>
+              <input id="map-q" type="search" inputMode="search" enterKeyHint="search" autoComplete="off" maxLength={60} placeholder="Nombre de un lugar o barrio" value={q} onChange={(ev) => setQ(ev.target.value)} />
+            </div>
+          </FiltroGrupo>
           <FiltroGrupo titulo="Cuándo">
             {chip(Boolean(abierto), 'Abierto ahora', () => setAbierto((v) => (v ? null : (now ?? new Date()))))}
             {chip(momento === 'tarde', 'De tarde', () => setMomento((v) => (v === 'tarde' ? 'all' : 'tarde')))}
@@ -499,17 +607,58 @@ export function MapPage({ now }: { now?: Date }) {
           </FiltroGrupo>
           <FiltroGrupo titulo="Con quién">{chip(kids, 'Con chicos', () => setKids((v) => !v))}</FiltroGrupo>
           <FiltroGrupo titulo="Tipo de lugar">
-            {chip(group === 'all', 'Todos los tipos', () => setGroup('all'))}
+            {chip(group === 'all', 'Todos los tipos', () => {
+              setGroup('all');
+              setRubro('all');
+            })}
             {PLACE_GROUPS.map((g) => (
-              <span key={g.id}>{chip(group === g.id, g.label, () => setGroup(g.id))}</span>
+              <span key={g.id}>
+                {chip(group === g.id, g.label, () => {
+                  setGroup(g.id);
+                  setRubro('all');
+                })}
+              </span>
             ))}
+          </FiltroGrupo>
+          {rubros.length > 1 && (
+            <FiltroGrupo titulo="Rubro">
+              {chip(rubro === 'all', 'Todos los rubros', () => setRubro('all'))}
+              {rubros.map((k) => (
+                <span key={k}>{chip(rubro === k, rubroLabel(k), () => setRubro((v) => (v === k ? 'all' : k)))}</span>
+              ))}
+            </FiltroGrupo>
+          )}
+          <FiltroGrupo titulo="Barrio">
+            <label className={barrio ? 'select-pill select-pill--on' : 'select-pill'}>
+              <span className="visually-hidden">Barrio</span>
+              <select
+                value={barrio}
+                onChange={(ev) => {
+                  setBarrio(ev.target.value);
+                  setZone('all');
+                }}
+              >
+                <option value="">Todos los barrios</option>
+                {MAPA_BARRIOS.map((b) => (
+                  <option key={b} value={b}>
+                    {b}
+                  </option>
+                ))}
+              </select>
+            </label>
           </FiltroGrupo>
           <FiltroGrupo titulo="Zona">
             {chip(zone === 'all', 'Toda la ciudad', () => setZone('all'))}
             {ZONES.map((z) => (
-              <span key={z}>{chip(zone === z, ZONE_LABEL[z], () => setZone(z))}</span>
+              <span key={z}>{chip(zone === z, ZONE_LABEL[z], () => {
+                    setZone(z);
+                    setBarrio('');
+                  })}</span>
             ))}
-            {chip(zone === 'Escapadas', 'Escapadas', () => setZone('Escapadas'))}
+            {chip(zone === 'Escapadas', 'Escapadas', () => {
+              setZone('Escapadas');
+              setBarrio('');
+            })}
           </FiltroGrupo>
           {abierto && <p className="section-hint">“Abierto ahora” muestra solo lugares con horario confirmado en su fuente y calles para recorrer de 8 a 21.</p>}
         </FiltrosPanel>
@@ -549,7 +698,26 @@ export function MapPage({ now }: { now?: Date }) {
         <h2 id="map-list-title" className="section-title">
           En esta parte del mapa <span className="section-count">{visible.length}</span>
         </h2>
-        {visible.length === 0 ? (
+        {pins.length === 0 ? (
+          <div className="map-empty">
+            <p>
+              No hay nada con {activosNombres.length ? `estos filtros: ${activosNombres.join(', ')}` : 'las capas que dejaste prendidas'}.{' '}
+              {activosNombres.length ? 'Sacá alguno (empezá por el último) o limpiá todos.' : 'Prendé alguna capa de arriba.'}
+            </p>
+            {activosNombres.length > 0 && (
+              <button
+                type="button"
+                className="btn btn--secondary btn--small"
+                onClick={() => {
+                  limpiar();
+                  setOnlyFree(false);
+                }}
+              >
+                Limpiar filtros
+              </button>
+            )}
+          </div>
+        ) : visible.length === 0 ? (
           <p>No hay nada con esos filtros en esta parte del mapa. Alejate o sacá algún filtro.</p>
         ) : (
           <PhotoScope key={listed.map((p) => p.key).join('|')}>

@@ -207,7 +207,8 @@ Horas de Buenos Aires (UTC−3).
   fútbol, fiestas grandes desde redes con web que confirme, sur/sudoeste/oeste primero. Hecho: 20 cafés de especialidad
   (+14), 25 fichas de diversión activa (parques aéreos, camas elásticas, bowling, simuladores, karting techado, RV,
   parques acuáticos), +10 recitales/fiestas. Sin paintball verificable ni cafés de especialidad con fuente en el sur.
-  Próximo: filtros del mapa.
+  Mapa (11/12): filtros nuevos de rubro, barrio y búsqueda por nombre (en la URL; el mapa se encuadra en los resultados).
+  Ojo: el JS principal quedó en 150,0/150 kB.
 - Herramientas (11/12): Analytics anda (probado por el dueño). Sentry en producción, verificado (llegó la prueba).
   Videos: collage y giro 3D rotan con la clásica (P3 del ciclo semanal, cierre 26/12); persianas descartadas por el dueño.
 - Skills (11/12, OK del dueño): Playwright CLI instalado (reemplaza al MCP), `DESIGN.md` propio en la raíz;
