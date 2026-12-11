@@ -14,7 +14,7 @@ export function ConsentSetting() {
     setConsent(next);
     // Apagar la medición ya cargada exige recargar la página.
     if (next === 'denied' && typeof window !== 'undefined') window.location.reload();
-    else if (esVisitaReal()) cargarMedicion(equipo);
+    else if (!equipo && esVisitaReal()) cargarMedicion(false);
   };
   return (
     <p>

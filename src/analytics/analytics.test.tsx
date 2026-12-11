@@ -166,7 +166,7 @@ describe('dispositivos del equipo (?equipo=1)', () => {
     expect(config?.[2]).not.toHaveProperty('traffic_type');
   });
 
-  it('marcado: no carga el píxel de Meta', async () => {
+  it('marcado: no carga ni GA ni el píxel de Meta (11/12/2026: traffic_type solo no alcanzaba)', async () => {
     vi.doMock('../config/site', async (orig) => ({ ...(await orig<object>()), GA_MEASUREMENT_ID: 'G-TEST123' }));
     vi.stubGlobal('location', { ...window.location, hostname: 'www.chehagamos.com', search: '?equipo=1', reload: () => {} });
     const meta = await import('./meta');
@@ -180,9 +180,10 @@ describe('dispositivos del equipo (?equipo=1)', () => {
       </RouterProvider>,
     );
     fireEvent.keyDown(window, { key: 'Tab' });
-    expect(document.head.querySelector('script[src*="googletagmanager"]')).not.toBeNull();
+    expect(document.head.querySelector('script[src*="googletagmanager"]')).toBeNull();
     expect(document.head.querySelector('script[src*="fbevents"]')).toBeNull();
     expect(localStorage.getItem(EQUIPO_KEY)).toBe('1');
+    localStorage.removeItem(EQUIPO_KEY);
   });
 });
 
@@ -399,5 +400,27 @@ describe('esVisitaReal', () => {
     expect(esVisitaReal(p, { userAgent: 'meta-externalagent/1.1', webdriver: false })).toBe(false);
     expect(esVisitaReal(p, { userAgent: ua, webdriver: false }, { width: 2000, height: 2000 })).toBe(false);
     expect(esVisitaReal(p, { userAgent: ua, webdriver: false }, { width: 412, height: 915 })).toBe(true);
+  });
+
+  it('no cuenta la firma nueva de Meta: 412×915, en inglés y llegando de Facebook o Threads (11/12/2026)', () => {
+    const pantalla = { width: 412, height: 915 };
+    const en = { userAgent: ua, webdriver: false, language: 'en-US' };
+    const es = { ...en, language: 'es-AR' };
+    const fb = { hostname: 'www.chehagamos.com', search: '?utm_source=facebook&utm_medium=social' };
+    expect(esVisitaReal(fb, en, pantalla, '')).toBe(false);
+    expect(esVisitaReal({ hostname: 'www.chehagamos.com', search: '?fbclid=IwZX' }, en, pantalla, '')).toBe(false);
+    expect(esVisitaReal({ hostname: 'www.chehagamos.com', search: '' }, en, pantalla, 'https://l.threads.com/')).toBe(false);
+    expect(esVisitaReal({ hostname: 'www.chehagamos.com', search: '' }, en, pantalla, 'https://m.facebook.com/')).toBe(false);
+    // Personas: misma pantalla en castellano, o en inglés llegando desde Google; inglés desde Meta con otra pantalla.
+    expect(esVisitaReal(fb, es, pantalla, '')).toBe(true);
+    expect(esVisitaReal({ hostname: 'www.chehagamos.com', search: '' }, en, pantalla, 'https://www.google.com/')).toBe(true);
+    expect(esVisitaReal(fb, en, { width: 390, height: 844 }, '')).toBe(true);
+  });
+
+  it('no cuenta los links de prueba de Claude (utm_source o fbclid que empiezan con "prueba")', () => {
+    const nav = { userAgent: ua, webdriver: false };
+    expect(esVisitaReal({ hostname: 'www.chehagamos.com', search: '?utm_source=prueba-claude' }, nav)).toBe(false);
+    expect(esVisitaReal({ hostname: 'www.chehagamos.com', search: '?fbclid=prueba-claude' }, nav)).toBe(false);
+    expect(esVisitaReal({ hostname: 'www.chehagamos.com', search: '?utm_source=instagram' }, nav)).toBe(true);
   });
 });

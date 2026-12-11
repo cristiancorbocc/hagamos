@@ -18,7 +18,7 @@ description: Use when validating Che, hagamos before shipping: tests, visual rev
    texto visible prerenderizado, sitemap y llms.txt.
 5. Después del deploy: la URL da 200, sin errores de consola, y una mirada en celular oscuro en producción.
    Toda visita de Claude a producción en un navegador entra primero con `?equipo=1` (marca el navegador como del
-   equipo: GA la descarta y el píxel no carga). Nunca `?v=`, `?c=` ni `?fbclid=` inventados (dueño, 08/12/2026).
+   equipo: desde el 11/12 no se cargan ni GA ni el píxel). Nunca `?v=`, `?c=` ni `?fbclid=` inventados (dueño, 08/12/2026).
 
 ## Ortografía (`npm run ortografia`, parte del check)
 Revisa todo el texto visible en español de `dist/` con el diccionario de español de cspell. Una palabra en minúscula

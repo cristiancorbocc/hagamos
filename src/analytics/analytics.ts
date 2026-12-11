@@ -22,18 +22,37 @@ const PROD_HOSTS = new Set(['www.chehagamos.com', 'chehagamos.com']);
  * manejado por un programa o con Lighthouse / Chrome sin pantalla, no se carga ni Analytics ni el píxel de Meta.
  */
 export function esVisitaReal(
-  loc: Pick<Location, 'hostname'> | undefined = typeof location === 'undefined' ? undefined : location,
-  nav: Pick<Navigator, 'userAgent' | 'webdriver'> | undefined = typeof navigator === 'undefined' ? undefined : navigator,
+  loc: (Pick<Location, 'hostname'> & Partial<Pick<Location, 'search'>>) | undefined = typeof location === 'undefined' ? undefined : location,
+  nav: (Pick<Navigator, 'userAgent' | 'webdriver'> & Partial<Pick<Navigator, 'language'>>) | undefined = typeof navigator === 'undefined' ? undefined : navigator,
   scr: Pick<Screen, 'width' | 'height'> | undefined = typeof screen === 'undefined' ? undefined : screen,
+  referrer: string = typeof document === 'undefined' ? '' : document.referrer,
 ): boolean {
   if (!loc || !nav) return false;
   if (!PROD_HOSTS.has(loc.hostname)) return false;
   if (nav.webdriver) return false;
+  const params = new URLSearchParams(loc.search ?? '');
+  // Links de prueba de Claude (utm_source=prueba-claude, fbclid=prueba-…): 11/12/2026, se colaban en GA como visitas.
+  if (/^prueba/i.test(params.get('utm_source') ?? '') || /^prueba/i.test(params.get('fbclid') ?? '')) return false;
   // Pantalla de 2000×2000: la firma del lector de Meta (69 sesiones de "redes" en 14 días, todas desde centros de
   // datos de EE. UU., Irlanda y Suecia, en el minuto en que salía cada publicación). Ninguna pantalla real mide eso.
   if (scr && scr.width === 2000 && scr.height === 2000) return false;
+  // Firma nueva del lector de Meta (11/12/2026, GA4 desde el 25/11): 88 "visitas" de Facebook y Threads con Android,
+  // pantalla de 412×915 e idioma inglés, todas desde centros de datos de Meta (Luleå, Prineville, Forest City, Altoona,
+  // Fort Worth, Dublín). Con esa pantalla la gente real llega en castellano y desde Google: solo se frena la combinación.
+  if (scr && scr.width === 412 && scr.height === 915 && /^en\b/i.test(nav.language ?? '') && llegaDeMeta(params, referrer)) return false;
   // Lectores de links de Meta (08/12/2026): cuando una publicación sale, Meta abre el link desde sus centros de datos.
   return !/Chrome-Lighthouse|HeadlessChrome|PageSpeed|facebookexternalhit|facebookcatalog|meta-externalagent|meta-externalfetcher|Facebot/i.test(nav.userAgent);
+}
+
+/** ¿Llegó desde una red de Meta? (fbclid, utm_source de Facebook/Instagram/Threads o la página de donde vino). */
+function llegaDeMeta(params: URLSearchParams, referrer: string): boolean {
+  if (params.has('fbclid')) return true;
+  if (/^(facebook|fb|ig|instagram|threads)$/i.test(params.get('utm_source') ?? '')) return true;
+  try {
+    return /(^|\.)(facebook\.com|instagram\.com|threads\.net|threads\.com)$/i.test(referrer ? new URL(referrer).hostname : '');
+  } catch {
+    return false;
+  }
 }
 
 type Gtag = (...args: unknown[]) => void;
@@ -61,8 +80,8 @@ export function saveConsent(store: Pick<Storage, 'setItem'> | null, consent: Con
 
 /**
  * ¿Este navegador es del equipo? Abrir una vez el sitio con ?equipo=1 lo marca para siempre; ?equipo=0 lo desmarca.
- * Marcado: GA recibe traffic_type=internal (lo descarta el filtro "Internal Traffic" de la propiedad, aunque cambie la
- * IP) y el píxel de Meta no se carga. Así no cuentan las visitas del dueño ni las revisiones de Claude en producción.
+ * Marcado: no se cargan ni GA ni el píxel de Meta (11/12/2026: con traffic_type=internal las visitas marcadas seguían
+ * contando en GA). Así no cuentan las visitas del dueño ni las revisiones de Claude en producción.
  */
 export function esEquipo(
   loc: Pick<Location, 'search'> | undefined = typeof location === 'undefined' ? undefined : location,

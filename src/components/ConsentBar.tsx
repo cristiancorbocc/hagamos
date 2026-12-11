@@ -37,8 +37,9 @@ export function cargarMedicion(equipo: boolean): void {
  */
 export function ConsentBar() {
   const { path } = useRouter();
-  const [on] = useState(() => analyticsEnabled() && esVisitaReal() && readConsent(storage()) !== 'denied');
-  const [equipo] = useState(() => on && esEquipo(undefined, storage()));
+  // Los navegadores del equipo (?equipo=1) no cargan nada (11/12/2026): la marca se guarda igual con la visita.
+  const [equipo] = useState(() => analyticsEnabled() && esEquipo(undefined, storage()));
+  const [on] = useState(() => !equipo && analyticsEnabled() && esVisitaReal() && readConsent(storage()) !== 'denied');
   const [activa, setActiva] = useState(false);
 
   useEffect(() => {
