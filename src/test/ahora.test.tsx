@@ -138,13 +138,13 @@ describe('página propia por actividad', () => {
     expect(screen.getAllByText('Confirmá fecha y horario en la fuente antes de ir.')).toHaveLength(1);
   });
 
-  it('actividad terminada o inexistente: lo dice y ofrece la agenda', () => {
+  it('actividad terminada o inexistente: lo dice y ofrece la agenda (en su propio trozo de JS)', async () => {
     render(
       <RouterProvider initialPath="/agenda/vieja">
         <EventDetailPage id="vieja" events={[ev('vieja', { start: '2026-11-01', end: '2026-11-02' })]} now={NOW} />
       </RouterProvider>,
     );
-    expect(screen.getByRole('heading', { level: 1 })).toHaveTextContent('Esta actividad ya no está en la agenda');
+    expect(await screen.findByRole('heading', { level: 1 })).toHaveTextContent('Esta actividad ya no está en la agenda');
     expect(screen.getByRole('link', { name: 'Ver la agenda' })).toBeInTheDocument();
   });
 
