@@ -546,7 +546,7 @@
    "barrio": "Monserrat",
    "serie": "radar-de-barrio",
    "estado": "publicada",
-   "at": "2026-12-11T11:00:14.702Z"
+   "at": "2026-12-11T11:14:02.780Z"
   },
   {
    "stem": "2026-12-11",
@@ -644,7 +644,7 @@
    "barrio": "Caballito",
    "serie": "finde-en-caba",
    "estado": "planificada",
-   "at": "2026-12-11T09:17:29.311Z"
+   "at": "2026-12-11T11:17:55.252Z"
   },
   {
    "stem": "2026-12-12-6",
@@ -672,7 +672,7 @@
    "barrio": "San Nicolás",
    "serie": "finde-en-caba",
    "estado": "planificada",
-   "at": "2026-12-11T09:17:36.390Z"
+   "at": "2026-12-11T11:18:04.189Z"
   },
   {
    "stem": "2026-12-12-8",
@@ -700,7 +700,7 @@
    "barrio": "Balvanera",
    "serie": "finde-en-caba",
    "estado": "planificada",
-   "at": "2026-12-11T11:04:45.111Z"
+   "at": "2026-12-11T11:17:59.452Z"
   }
  ]
 }
