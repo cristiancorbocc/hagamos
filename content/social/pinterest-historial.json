@@ -34,5 +34,17 @@
     "url": "https://www.pinterest.com/pin/222787512813652728/",
     "sandbox": true,
     "at": "2026-12-10T23:31:43.415Z"
+  },
+  {
+    "clave": "/lugares/tipo/bares-notables#a",
+    "path": "/lugares/tipo/bares-notables",
+    "tipo": "lista",
+    "origen": "dia",
+    "temporada": null,
+    "tablero": "cafes",
+    "id": "222787512813669624",
+    "url": "https://www.pinterest.com/pin/222787512813669624/",
+    "sandbox": true,
+    "at": "2026-12-11T13:29:30.879Z"
   }
 ]

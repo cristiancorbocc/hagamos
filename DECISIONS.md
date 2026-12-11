@@ -17,6 +17,13 @@
 - Ya se habían cambiado antes Hormiga Negra (08/12) y Café Plaza Caballito (09/12): no se tocan. Se vuelve a mirar si
   suman clics hacia el 23/12. "Comic con" no tiene página que aparezca en los datos, así que no hay qué mejorar.
 
+## Scorecard de producto de 12 aspectos (11/12/2026, dueño)
+
+- Pedido del dueño: "un producto de 10 puntos en todos los aspectos", con propuestas constantes en todos.
+- `context/scorecard.md`: 12 aspectos de 1 a 10, cada uno con el número que define el 10. La nota sube solo con dato.
+- La Mejora diaria propone para la nota más baja + dos por rotación semanal; los agentes autónomos siguen moviendo
+  lo suyo sin aprobación. Norte: visitas del mes.
+
 ## Respuestas del dueño del 11/12/2026 (agenda, voz, Palacio Libertad)
 
 - **Agenda anual de la Ciudad como fuente: sí.** Vale como fuente de fecha y lugar de grandes eventos (CON-05, auditoría
@@ -1813,7 +1820,6 @@ Pedido del dueño: más profundidad en la investigación de planes y escapadas a
   editorial, así que pasó al miércoles 9/12 18:30 como mapa táctico con capa gráfica (mismos bares, mismos datos).
 - Reemplazo de esa noche: pieza fuera de grilla `2026-12-06-9` (finde XL; hoy Las Cuartetas, lunes Parque Chas y Barrio
   Rawson, paseos públicos que no dependen de que algo abra en el no laborable). Sale con el turno de las 22:00.
-
 
 ## Mejora diaria (07/12/2026)
 - **Revisión rotativa (lote 1, 10 lugares, `verified` = 07/12):** Feria de San Telmo, Floralis, Esquina Homero Manzi, Jardín Botánico, La Plata, Mercado del Progreso, Mercado de San Telmo, Casa Gardel, Museo de Ciencias Naturales y Museo Larreta, todos con `source` oficial (turismo.buenosaires.gob.ar o la nota citada). Cambios: Mercado del Progreso "inaugurado en 1889"; Floralis aclara que el mecanismo estuvo apagado 2010 a 2015; Homero Manzi con aviso de confirmar apertura (nota de mayo 2026 sobre riesgo de cierre, sin confirmación); Ciencias Naturales sin la afirmación de la "sala de dinosaurios" (no verificada). Quedan 22 ítems sin revisar; mañana sigue el lote.

@@ -1,6 +1,6 @@
 ---
 name: daily-product-growth-engine
-description: Use once a day (the /mejora-diaria command or the cloud "mejora diaria" routine) to audit Che, hagamos — site, agenda, weather, metrics and social — and propose 3 high-impact improvements (one UX/retention, one SEO/GEO traffic, one marketing/virality) as ready-to-build tickets in context/product-roadmap-log.md. Also use when the owner says "Aprobado el #N" to build an approved ticket.
+description: Use once a day (the /mejora-diaria command or the cloud "mejora diaria" routine) to audit Che, hagamos — site, agenda, weather, metrics and social — and update the 12-aspect Scorecard (context/scorecard.md) and propose 3 high-impact improvements (the lowest aspect + two by weekly rotation) as ready-to-build tickets in context/product-roadmap-log.md. Also use when the owner says "Aprobado el #N" to build an approved ticket.
 ---
 
 # Motor diario de producto y crecimiento
@@ -18,17 +18,26 @@ falta un dato puntual, el archivo de origen. Sumá dos miradas rápidas:
 - La fecha: feriados, finde largo, fiestas, temporada (calor, vacaciones, turistas).
 - `content/seo/prioridades.md` (lo que ya está pedido no se propone de nuevo; se puede **potenciar**).
 
-## 2. Proponer 3 mejoras de alto impacto
-Siempre una de cada frente:
-1. **Usabilidad/UX y retención**: que quien entra hoy encuentre más rápido y vuelva mañana, sin registro ni datos
-   personales.
-2. **Tráfico SEO/GEO**: Google, ChatGPT, Perplexity y AI Overviews.
-3. **Marketing/comunicación y viralidad**: redes, WhatsApp y el flywheel sitio ↔ redes.
+## 1 bis. Actualizar el Scorecard (dueño, 11/12/2026)
+Abrí `context/scorecard.md` (12 aspectos de 1 a 10). Con los datos de la foto del día y de los reportes que ya
+leíste, cambiá solo las notas que tengan un **dato nuevo** (nunca subir sin dato), actualizá la columna "Dato de hoy",
+el promedio y, si alguna nota cambió, una línea en el historial. Sin red ni dato: la nota queda como está.
+
+## 2. Proponer 3 mejoras de alto impacto, guiadas por el Scorecard
+Las 3 propuestas del día salen del Scorecard (dueño, 11/12/2026: "propuestas de mejoras en todos los aspectos"):
+1. Una para **el aspecto con la nota más baja**.
+2. Dos para **los aspectos que tocan hoy** según la tabla "Rotación" de `context/scorecard.md` (si uno coincide con el
+   más bajo, va el siguiente más bajo). Así los 12 aspectos reciben propuesta al menos una vez cada 6 días.
+Cada propuesta dice qué aspecto mueve (A1 a A12) y de qué nota a qué nota apunta. Siguen valiendo los tres frentes
+(UX y retención, SEO/GEO, marketing y viralidad) como etiqueta. Lo que un agente puede hacer solo según sus reglas
+(curadores, guardianes, analista SEO) se le despacha en vez de proponerse; la propuesta es para lo que necesita
+aprobación del dueño.
 
 Cada propuesta, con este formato exacto:
 ```
 ### #<n> · <título corto>
 - **Frente:** UX y retención | SEO/GEO | Marketing y viralidad
+- **Aspecto del Scorecard:** A<n> <nombre> · nota <hoy> → <objetivo>
 - **Qué es:** 2 o 3 frases, lo que ve el visitante.
 - **Por qué mueve la aguja:** el dato de la foto del día que la justifica (con número).
 - **Qué archivos toca:** rutas reales del repo.

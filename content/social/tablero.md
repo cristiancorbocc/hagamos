@@ -1,15 +1,15 @@
 # Tablero de redes
 
-Lo arma el robot en cada turno (scripts/social/tablero.mjs); datos del 2026-12-11 11:14 UTC. Tasa = (likes + comentarios + guardados + compartidos) / alcance en Instagram, y (likes + comentarios + compartidos) / vistas en TikTok. TikTok aparece cuando el dueño ya publicó desde la bandeja.
+Lo arma el robot en cada turno (scripts/social/tablero.mjs); datos del 2026-12-11 13:28 UTC. Tasa = (likes + comentarios + guardados + compartidos) / alcance en Instagram, y (likes + comentarios + compartidos) / vistas en TikTok. TikTok aparece cuando el dueño ya publicó desde la bandeja.
 
 | Publicación | Gancho | Cambio probado | IG alcance | IG guard. / comp. / coment. | IG tasa | TT vistas | TT likes / comp. / coment. | TT tasa |
 |---|---|---|---|---|---|---|---|---|
-| 2026-12-11 08:00 | Un viernes en Monserrat: no te pierdas esto | Mapa de Monserrat con portada de pérdida y gancho que afirma un viernes, a las 08:00 | 0 | 0 / 0 / 0 | – | – | – | – |
+| 2026-12-11 08:00 | Un viernes en Monserrat: no te pierdas esto | Mapa de Monserrat con portada de pérdida y gancho que afirma un viernes, a las 08:00 | 30 | 1 / 0 / 0 | 3.3 % | – | – | – |
 | 2026-12-10 22:00 | Villa Crespo según con quién vayas | Formato según-con-quién en exploración, en carrusel de placas: Villa Crespo en pareja, con amigos y en grupo con chicos, con cierre para mandar, a las 22:00 | 3 | 0 / 0 / 0 | 0.0 % | – | – | – |
-| 2026-12-10 20:30 | Un almacén de 1769 que hoy es tanguería | Formato zoom en exploración: un lugar, tres datos con fuente y cierre para mandar, a las 20:30 | 47 | 0 / 0 / 0 | 0.0 % | – | – | – |
-| 2026-12-10 18:30 | 3 bares notables con historia para una tarde de semana | Ranking 3, 2, 1 de bares notables en carrusel de placas, con pregunta final (¿cuál pondrías primero?), a las 18:30 | 3 | 0 / 0 / 0 | 0.0 % | – | – | – |
-| 2026-12-10 15:30 | Buenos Aires vieja: 3 paradas con historia | Formato historia en exploración con paseo de fotos reales: tres lugares con historia, de La Boca a Saavedra, a las 15:30 | 112 | 1 / 0 / 0 | 2.7 % | – | – | – |
-| 2026-12-10 12:30 | Núñez más allá de la cancha: no te pierdas esto | Mapa de Núñez más allá de la cancha, con portada de pérdida y cierre "guardalo", a las 12:30 (iteración: horario) | 5 | 0 / 0 / 0 | 20.0 % | – | – | – |
+| 2026-12-10 20:30 | Un almacén de 1769 que hoy es tanguería | Formato zoom en exploración: un lugar, tres datos con fuente y cierre para mandar, a las 20:30 | 48 | 0 / 0 / 0 | 0.0 % | – | – | – |
+| 2026-12-10 18:30 | 3 bares notables con historia para una tarde de semana | Ranking 3, 2, 1 de bares notables en carrusel de placas, con pregunta final (¿cuál pondrías primero?), a las 18:30 | 4 | 0 / 0 / 0 | 0.0 % | – | – | – |
+| 2026-12-10 15:30 | Buenos Aires vieja: 3 paradas con historia | Formato historia en exploración con paseo de fotos reales: tres lugares con historia, de La Boca a Saavedra, a las 15:30 | 115 | 1 / 0 / 0 | 2.6 % | – | – | – |
+| 2026-12-10 12:30 | Núñez más allá de la cancha: no te pierdas esto | Mapa de Núñez más allá de la cancha, con portada de pérdida y cierre "guardalo", a las 12:30 (iteración: horario) | 6 | 0 / 0 / 0 | 16.7 % | – | – | – |
 | 2026-12-10 08:00 | Palermo sin Rosedal: 3 paradas en orden | Micro-itinerario de Palermo (Museo Evita, Arte Decorativo y Ecoparque) con gancho de curiosidad por el orden, a las 08:00; iteración: barrio nuevo | 104 | 0 / 0 / 0 | 1.0 % | – | – | – |
 | 2026-12-09 22:00 | Tango de salón o milonga de club de barrio | Formato porteño-vs-turista en exploración: dos milongas con gancho de identidad y pregunta final (¿cuál sos vos?), a las 22:00 | 70 | 0 / 0 / 1 | 2.9 % | – | – | – |
 | 2026-12-09 20:30 | Si llueve, quedate en uno de estos 3 bares | Formato clima en exploración: gancho con la condición (si llueve) y tres bares notables con techo y mesa, a las 20:30 | 107 | 0 / 0 / 0 | 0.9 % | – | – | – |
@@ -20,7 +20,7 @@ Lo arma el robot en cada turno (scripts/social/tablero.mjs); datos del 2026-12-1
 | 2026-12-09 10:30 | La Boca sin Caminito: 3 paradas en orden | Micro-itinerario de La Boca sin Caminito (cine, casa de Quinquela y Proa) con gancho de curiosidad por el orden, a las 10:30 | 85 | 1 / 0 / 0 | 3.5 % | – | – | – |
 | 2026-12-09 08:00 | ¿Mirar o tocar? Dos museos de Recoleta | Duelo Bellas Artes contra Prohibido No Tocar con gancho de contraste (mirar o tocar), a las 08:00 | 37 | 0 / 0 / 0 | 0.0 % | – | – | – |
 | 2026-12-08 22:00 | Si pasa los 30 °C: buscá el río | Clima como condición: tres lugares con río para los días de más de 30 °C. | 3 | 0 / 0 / 0 | 33.3 % | – | – | – |
-| 2026-12-08 20:30 | Palermo según con quién vas | Primer "Según Con Quién Vas": Palermo en pareja, con amigos y solo. | 5 | 0 / 0 / 0 | 0.0 % | – | – | – |
+| 2026-12-08 20:30 | Palermo según con quién vas | Primer "Según Con Quién Vas": Palermo en pareja, con amigos y solo. | 6 | 0 / 0 / 0 | 0.0 % | – | – | – |
 | 2026-12-08 18:30 | El sur en orden, sin apuro | "Cómo Hacerlo Bien" del sur: Parque Lezama, Pasaje Lanín y Nueva Pompeya, en placas. | 5 | 0 / 0 / 0 | 0.0 % | – | – | – |
 | 2026-12-08 17:30 | Tres leyendas de barrio: ¿mito o verdad? | Primer "¿Mito o Verdad?": Parque Chas, Barrio Rawson y Versalles, en placas. | 4 | 0 / 0 / 0 | 0.0 % | – | – | – |
 | 2026-12-08 15:30 | Podio para tirarse en el pasto | Primer "El Ranking": podio de lugares para tirarse en el pasto, en placas. | 4 | 0 / 0 / 0 | 0.0 % | – | – | – |
