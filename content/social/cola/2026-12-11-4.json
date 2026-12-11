@@ -32,8 +32,8 @@
     "serie": "radar-de-barrio"
   },
   "portada": {
-    "familia": "C",
-    "variante": "contraste-noche"
+    "familia": "A",
+    "variante": "foto-velo"
   },
   "experimento": {
     "hipotesis": "Un paseo de historia con tres fotos reales que abre con una pregunta concreta (dónde dormían los inmigrantes) se guarda más que una lista de museos.",
@@ -117,8 +117,8 @@
   "hilo": {
     "serie": "finde-en-caba",
     "nombre": "Finde en CABA",
-    "posicion": 3,
-    "total": 3,
+    "posicion": 4,
+    "total": 4,
     "rol": "cierra",
     "ancla": {
       "stem": "2026-12-11-7",

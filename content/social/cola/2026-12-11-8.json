@@ -2,7 +2,7 @@
   "date": "2026-12-11",
   "pillar": "Plan para hoy",
   "publishAt": "20:30",
-  "estilo": "naranja",
+  "estilo": "noche",
   "link": "https://www.chehagamos.com/lugares/tipo/heladerias",
   "barrio": "San Cristóbal",
   "formatoEditorial": "ranking",
@@ -32,8 +32,8 @@
     "serie": "radar-de-barrio"
   },
   "portada": {
-    "familia": "B",
-    "variante": "tipo-naranja"
+    "familia": "C",
+    "variante": "contraste-noche"
   },
   "experimento": {
     "hipotesis": "Un ranking de tres heladerías con historia, de la tercera a la primera, para cerrar un viernes, se manda y se guarda más que una lista sin orden.",
@@ -122,13 +122,8 @@
   "hilo": {
     "serie": "finde-en-caba",
     "nombre": "Finde en CABA",
-    "posicion": 2,
-    "total": 3,
-    "rol": "sigue",
-    "ancla": {
-      "stem": "2026-12-11-7",
-      "publishAt": "18:30",
-      "barrio": "Puerto Madero"
-    }
+    "posicion": 3,
+    "total": 4,
+    "rol": "sigue"
   }
 }
