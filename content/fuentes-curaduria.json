@@ -1,5 +1,5 @@
 {
-  "_comentario": "Catálogo de fuentes de los curadores (dueño, 06/12/2026; 6 verticales, acceso y auto-aprendizaje desde el 08/12/2026, ver docs/PROTOCOLO_CURADURIA.md). vertical = una de las 6 de `verticales`; acceso = cómo se puede leer (ver `accesos`); estado = lo que respondió la URL el día de revisado (ok, bloquea, js, caida, dormida, por-verificar); origen = \"descubrimiento\" si la sumó un curador. Una fuente sirve para encontrar planes; cada plan se verifica igual en su ficha. Nunca se copian textos ni fotos.",
+  "_comentario": "Catálogo de fuentes de los curadores (dueño, 06/12/2026; 6 verticales, acceso y auto-aprendizaje desde el 08/12/2026, ver docs/PROTOCOLO_CURADURIA.md). vertical = una de las 6 de `verticales`; acceso = cómo se puede leer (ver `accesos`); estado = lo que respondió la URL el día de revisado (ok, bloquea, js, caida, dormida, por-verificar); origen = \"descubrimiento\" si la sumó un curador. Una fuente sirve para encontrar planes; cada plan se verifica igual en su ficha. Nunca se copian textos ni fotos. importador = id de la fuente que lee el robot de las 03:30 (src/events/sources.ts); si esa fuente le responde 403, 401 o 429 y acá figura \"bloquea\", agenda-diaria.yml avisa sin dejar la corrida en rojo (scripts/resumen-fuentes.mjs); revisado en una fuente = el día que se anotó ese estado.",
   "revisado": "2026-12-09",
   "verticales": {
     "ticketeras": "Ticketeras oficiales y carteleras comerciales",
@@ -178,10 +178,12 @@
       "url": "https://palaciolibertad.gob.ar/agenda/",
       "barrio": "San Nicolás",
       "tipo": "oficial",
-      "estado": "ok",
-      "nota": "Ya entra por el importador (JSON-LD). Mirar solo lo que el importador no trae.",
+      "estado": "bloquea",
+      "nota": "El robot de las 03:30 (GitHub Actions) recibió 403 el 09 y el 10/12 (la última lectura guardada es del 08/12): el importador ya no trae planes nuevos de acá y lo ya cargado sigue hasta que termina. El 403 es del robot de GitHub: WebFetch también lo recibe, pero la agenda y las fichas abren con scripts/firecrawl-scrape.mjs (curador, 09/12). Mirarla entera en cada barrido, no solo lo que el importador no trae. Mails del 09/12 (ESTADO.md). Cuando el robot vuelva a leerla, el resumen de agenda-diaria.yml lo avisa: pasarla a estado ok.",
       "vertical": "salas",
-      "acceso": "libre"
+      "acceso": "libre",
+      "importador": "pl",
+      "revisado": "2026-12-11"
     },
     {
       "id": "cc-recoleta",
@@ -286,10 +288,12 @@
       "url": "https://complejoteatral.gob.ar/agenda/",
       "barrio": "San Nicolás",
       "tipo": "oficial",
-      "estado": "ok",
-      "nota": "Ya entra por el importador; la Sala Lugones (cine) figura en la misma agenda. A veces muestra pantalla de verificación.",
+      "estado": "bloquea",
+      "nota": "El robot de las 03:30 (GitHub Actions) recibió 403 el 09 y el 10/12 (la última lectura guardada es del 08/12): el importador ya no trae planes nuevos de acá y lo ya cargado sigue hasta que termina. A WebFetch le muestra una pantalla de verificación anti-bots que no se saltea; con scripts/firecrawl-scrape.mjs la agenda abre (curador, 09/12): mirarla entera en cada barrido. La Sala Lugones (cine) figura en la misma agenda. Mails del 09/12 (ESTADO.md). Cuando el robot vuelva a leerla, el resumen de agenda-diaria.yml lo avisa: pasarla a estado ok.",
       "vertical": "salas",
-      "acceso": "libre"
+      "acceso": "libre",
+      "importador": "ct",
+      "revisado": "2026-12-11"
     },
     {
       "id": "niceto",
@@ -597,7 +601,8 @@
       "estado": "ok",
       "nota": "Ya entra por el importador.",
       "vertical": "agenda-publica",
-      "acceso": "libre"
+      "acceso": "libre",
+      "importador": "tba"
     },
     {
       "id": "linda-agenda-anual",
@@ -880,7 +885,7 @@
       "estado": "ok",
       "alta": "2026-12-08",
       "origen": "catalogo-08-12",
-      "nota": "Los ciclos de cine figuran en la agenda del Complejo Teatral (el importador ya la lee): mirar los ciclos que no entren."
+      "nota": "Los ciclos de cine figuran en la agenda del Complejo Teatral (el importador la lee cuando el sitio lo deja pasar; hoy lo bloquea, ver complejo-teatral): mirar los ciclos que no entren."
     },
     {
       "id": "feria-libro",

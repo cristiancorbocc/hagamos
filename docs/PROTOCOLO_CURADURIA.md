@@ -27,6 +27,12 @@ Los curadores dependían de una lista acotada de fuentes y se perdían planes re
   bloquea hasta las fichas, como Passline: la ticketera solo sirve para enterarse; el plan se verifica en la página
   del organizador o de la sala). Firecrawl renderiza, **nunca salta robots.txt, login ni captcha**.
 - Si una URL cambió o se cayó, se corrige en el JSON (`estado`, `revisado`) y se anota en la bitácora.
+- **Fuente que lee el robot de las 03:30 y empieza a rechazarlo** (403, 401 o 429; en el catálogo lleva `importador` con
+  su id de `src/events/sources.ts`): se anota `estado: "bloquea"` con la fecha y cómo se cubre mientras tanto (el curador la
+  lee entera con Firecrawl, sin saltear captcha ni robots.txt; si tampoco abre, cada plan se verifica en su ficha). El
+  resumen de `agenda-diaria.yml` la deja como aviso y no en rojo; sin anotar, esa primera corrida sale en rojo (es la
+  alarma). Cuando el robot vuelve a leerla, el resumen avisa y se pasa a `ok`. Un rojo de todos los días tapa las fallas
+  nuevas del mismo robot (la alarma abre un solo aviso). Caso: Palacio Libertad y Complejo Teatral, 09 y 10/12/2026.
 
 ### Modo 2 — Descubrimiento abierto por intención y fecha (antes capas 2 y 3)
 - Mínimo **12 búsquedas por corrida** con WebSearch, cruzando **barrio o zona + rubro + fecha concreta de los próximos

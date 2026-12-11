@@ -14,7 +14,14 @@
 # El commit NO lleva [skip ci]: Cloudflare Pages también saltea los commits con esa marca y la agenda no se
 # publicaría. Igual no dispara otros workflows (los push con GITHUB_TOKEN no lo hacen) y ci.yml ignora content/**.
 # Sin secretos: usa el GITHUB_TOKEN del propio repo.
-# - Error real (fuente caída, formato cambiado, pruebas o build fallidos): no publica y GitHub avisa por email.
+# - Pruebas o build fallidos: no publica y la alarma de robots avisa (scripts/lib/alarma.mjs).
+# - Fuente que no se pudo leer (404, 5xx, tiempo agotado, formato cambiado): publica igual lo que sí se leyó (lo ya
+#   cargado sigue hasta que termina) y el último paso deja la corrida en rojo para que la alarma avise.
+# - Fuente que RECHAZA al robot (403, 401 o 429) y ya está anotada con estado "bloquea" en content/fuentes-curaduria.json
+#   (campo `importador` = su id en src/events/sources.ts): aviso amarillo, sin rojo. El 09 y el 10/12/2026 Palacio
+#   Libertad y el Complejo Teatral respondieron 403 desde GitHub: se publicó todo y solo este paso quedó en rojo dos
+#   días. Un rojo de todos los días tapa cualquier falla nueva (la alarma abre un solo aviso y lo actualiza sin otro
+#   mail). Sin anotar, la primera vez es rojo: es la alarma. Reglas y tests: scripts/lib/resumen-fuentes.mjs.
 # - Fuente desactualizada (no publicó su semana): se informa en el resumen, sin marcar error.
 # GitHub puede demorar los horarios programados algunos minutos en momentos de mucha carga.
 # Para apagarlo: GitHub → Actions → "Agenda diaria (03:30)" → "Disable workflow".
@@ -87,12 +94,5 @@ jobs:
           SUBIDA_TOKEN: ${{ github.token }}
         run: node scripts/subida/cloudflare.mjs avisar "agenda diaria"
       - name: Resumen de fuentes
-        run: |
-          node -e "
-            const r = require('./importer-report.json');
-            for (const s of r.sources) {
-              if (!s.ok) console.log('::error::' + s.name + ': ' + s.error);
-              else if (s.stale) console.log('::notice::' + s.name + ' no publicó la semana actual; no se sumaron actividades nuevas de esa fuente.');
-            }
-            process.exit(r.sources.some((s) => !s.ok) ? 1 : 0);
-          "
+        # Rojo solo si una fuente falló por algo que nadie anotó (encabezado y scripts/lib/resumen-fuentes.mjs).
+        run: node scripts/resumen-fuentes.mjs

@@ -139,6 +139,21 @@ los posts.
   el nombre visible, porque ahí va la palabra que se busca. Todas las bios entran en el límite de su red contando cada
   emoji como dos. Las carga el dueño (`docs/IDENTIDAD_PERFILES_REDES.md` §1).
 
+## Agenda: una fuente que rechaza al robot no deja la corrida en rojo todos los días (11/12/2026, corridas del 09 y 10/12)
+
+- **Qué pasó:** `agenda-diaria.yml` quedó en rojo el 09 y el 10/12 (alarma #7). Importó, pasó pruebas y build, publicó y
+  subió el sitio; lo único rojo era el último paso, "Resumen de fuentes": Palacio Libertad y el Complejo Teatral le
+  responden 403 al robot de GitHub (la última lectura guardada es del 08/12). Las corridas del 07 y 08/12 habían caído
+  antes, en las pruebas (ING-01, arreglado el 09/12).
+- **Decisión técnica:** lo que rechaza al robot (403, 401 o 429) y ya está anotado en el catálogo de los curadores
+  (`estado: "bloquea"` + `importador`) sale como aviso amarillo. Todo lo demás que no se lea y toda fuente sin anotar
+  siguen en rojo. Por qué: la alarma abre UN aviso por robot y lo actualiza sin otro mail, así que un rojo de todos los
+  días tapa cualquier falla nueva de ese robot (un build roto, un push que no sale).
+- **Lo que no cambia:** no se intenta saltear el bloqueo. Que la fuente no se lea sigue a la vista: el parte cuenta los
+  días (amarillo desde 1, rojo desde 3, `evaluarFuentesAgenda`) y el curador la lee entera con Firecrawl mientras tanto.
+- **Código:** `scripts/resumen-fuentes.mjs` y `scripts/lib/resumen-fuentes.mjs`; tests en
+  `src/events/resumenFuentes.test.ts` y `src/content/fuentes-importador.test.ts`. Criterio: `docs/PROTOCOLO_CURADURIA.md`.
+
 ## Agenda: un id viejo redirige a la ficha del mismo plan (09/12/2026, pedido del dueño)
 
 Dueño, ante "¿Sumo alias para que los ids viejos de la agenda redirijan en vez de dar 404?": "Sí, hacelo acá". Los ids
