@@ -1,0 +1,134 @@
+{
+  "date": "2026-12-12",
+  "publishAt": "12:30",
+  "pillar": "Plan para hoy",
+  "estilo": "naranja",
+  "link": "https://www.chehagamos.com/lugares/parque-centenario",
+  "barrio": "Caballito",
+  "formatoEditorial": "segun-con-quien",
+  "motor": {
+    "modo": "exploracion"
+  },
+  "sources": [
+    "src/places/places.ts#parque-centenario",
+    "src/places/details.ts#parque-centenario",
+    "src/places/places.ts#barrancas-belgrano",
+    "src/places/details.ts#barrancas-belgrano",
+    "src/places/places.ts#parque-saavedra",
+    "src/places/details.ts#parque-saavedra"
+  ],
+  "contexto": {
+    "dia_semana": "sábado",
+    "es_feriado": false,
+    "vispera_feriado": false,
+    "finde_largo": false,
+    "finde_xl": false,
+    "dias_libres_restantes": 1,
+    "after_office_ok": false,
+    "clima_caba": null,
+    "mood_calendario": "sabado",
+    "angulo": "Sábado: planes de día y la salida de la noche.",
+    "serie": "finde-en-caba",
+    "franja": "tarde"
+  },
+  "portada": {
+    "familia": "B",
+    "variante": "tipo-naranja"
+  },
+  "experimento": {
+    "hipotesis": "Un parque distinto según con quién vas, un sábado al mediodía, se manda más que una lista de parques.",
+    "cambio": "Según con quién: tres parques de barrio (Caballito, Belgrano, Saavedra) con gancho de contraste, a las 12:30"
+  },
+  "slides": [
+    {
+      "kind": "cover",
+      "title": "Tu parque del sábado según con quién vas",
+      "subtitle": "Con chicos, con amigos o en pareja"
+    },
+    {
+      "kind": "item",
+      "title": "Con chicos: Parque Centenario",
+      "lines": [
+        "Lago con patos y anfiteatro.",
+        "El Museo de Ciencias Naturales queda enfrente."
+      ],
+      "grafico": true,
+      "lugar": "parque-centenario",
+      "barrio": "Caballito"
+    },
+    {
+      "kind": "item",
+      "title": "Con amigos: Barrancas de Belgrano",
+      "lines": [
+        "Parque en desnivel con glorieta y árboles añosos.",
+        "A metros del Barrio Chino."
+      ],
+      "grafico": true,
+      "lugar": "barrancas-belgrano",
+      "barrio": "Belgrano"
+    },
+    {
+      "kind": "item",
+      "title": "Con calma: Parque Saavedra",
+      "lines": [
+        "Parque de barrio amplio, con juegos y pasto.",
+        "Para una tarde tranquila."
+      ],
+      "grafico": true,
+      "lugar": "parque-saavedra",
+      "barrio": "Saavedra"
+    },
+    {
+      "kind": "closing",
+      "title": "Mandáselo a quien va con vos",
+      "subtitle": "Más parques en chehagamos.com"
+    }
+  ],
+  "instagram": {
+    "format": "reel",
+    "caption": "Tres parques para un sábado, según con quién vayas.\n\nCon chicos: Parque Centenario (Caballito), con lago con patos, anfiteatro y el Museo de Ciencias Naturales enfrente\nCon amigos: Barrancas de Belgrano, parque en desnivel con glorieta, a metros del Barrio Chino\nCon calma: Parque Saavedra, parque de barrio amplio con juegos y pasto\n\nConfirmá días y horarios en la fuente. Mandáselo a quien va con vos.\n\nMás parques en chehagamos.com (link en la bio).\n\n#buenosaires #parques #quehacerenbuenosaires",
+    "alt": [
+      "Portada: tu parque del sábado según con quién vas.",
+      "Parque Centenario, con lago y anfiteatro.",
+      "Barrancas de Belgrano, parque en desnivel con glorieta.",
+      "Parque Saavedra, parque de barrio con juegos.",
+      "Cierre: mandáselo a quien va con vos. Más parques en chehagamos.com."
+    ],
+    "prueba": true
+  },
+  "tiktok": {
+    "format": "video",
+    "title": "Tu parque del sábado según con quién vas",
+    "caption": "Centenario con chicos, Barrancas con amigos, Saavedra con calma. Mandáselo. Más en chehagamos.com #buenosaires #parques #quehacerenbuenosaires"
+  },
+  "youtube": {
+    "title": "3 parques de Buenos Aires para un sábado, según con quién vas #Shorts",
+    "description": "Tres parques: Parque Centenario, Barrancas de Belgrano y Parque Saavedra. Más: https://www.chehagamos.com/lugares/parque-centenario\n\n#buenosaires #parques"
+  },
+  "facebook": {
+    "text": "Tres parques para un sábado según con quién vayas: Parque Centenario (con chicos), Barrancas de Belgrano (con amigos) y Parque Saavedra (con calma). Confirmá días y horarios en la fuente. Más: https://www.chehagamos.com/lugares/parque-centenario"
+  },
+  "voz": {
+    "quien": "elena",
+    "cierre": "innovar",
+    "perfil": "aprobada",
+    "bloques": [
+      "¡Tres parques, pero distintos! Depende de con quién vayas.",
+      "Con chicos, el *Parque Centenario*, con lago y museo enfrente.",
+      "Con amigos, las *Barrancas de Belgrano*, con glorieta y árboles enormes.",
+      "Con calma, el *Parque Saavedra*, de barrio y con pasto."
+    ]
+  },
+  "hilo": {
+    "serie": "finde-en-caba",
+    "nombre": "Finde en CABA",
+    "posicion": 2,
+    "total": 6,
+    "rol": "sigue",
+    "ancla": {
+      "stem": "2026-12-12-3",
+      "publishAt": "08:00",
+      "barrio": "Palermo"
+    }
+  }
+}
