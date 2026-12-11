@@ -210,7 +210,6 @@ const LazyNearby = lazy(() => import('./AgendaNearby').then((m) => ({ default: m
 const LazyHoyLinks = lazy(() => import('../components/HoyBarriosLinks').then((m) => ({ default: m.HoyBarriosLinks })));
 const LazyFechas = lazy(() => import('../components/FechasQueVienen').then((m) => ({ default: m.FechasQueVienen })));
 // Respuesta directa y preguntas de hoy, el finde y las fechas: se bajan aparte (presupuesto de la primera visita).
-const LazyResumenAgenda = lazy(() => import('../components/ResumenLanding').then((m) => ({ default: m.ResumenAgenda })));
 const LazyResumen = lazy(() => import('../components/ResumenLanding').then((m) => ({ default: m.ResumenLanding })));
 
 /**
@@ -421,9 +420,6 @@ export function AgendaPage({ events = AGENDA_EVENTS, now, fixedCategory, landing
   const HoyLinks = ssrComponents.HoyLinks ?? LazyHoyLinks;
   const Fechas = ssrComponents.Fechas ?? LazyFechas;
   const Resumen = ssrComponents.Resumen ?? LazyResumen;
-  const ResumenAgenda = ssrComponents.ResumenAgenda ?? LazyResumenAgenda;
-  // /agenda y cada categoría: respuesta directa y preguntas con la agenda del día (GEO, 11/12/2026).
-  const conResumenAgenda = !landing && events.length > 0;
   // Fechas que vienen (SEO-01, 09/12/2026): fila arriba de la agenda, de hoy y del finde; en cada fecha, las otras.
   const fechasFila = !fixedCategory && (!landing || (!landing.fecha && !landing.zone && !landing.free && (landing.when === 'today' || landing.when === 'weekend')));
 
@@ -466,12 +462,7 @@ export function AgendaPage({ events = AGENDA_EVENTS, now, fixedCategory, landing
           </button>
         )}
       </div>
-      {conResumenAgenda && (
-        <Suspense fallback={null}>
-          <ResumenAgenda categoria={fixedCategory} events={events} today={today} parte="resumen" />
-        </Suspense>
-      )}
-      {conResumen && landing && (
+      {(conResumen || !landing) && (
         <Suspense fallback={null}>
           <Resumen landing={landing} events={events} today={today} parte="resumen" />
           <Resumen landing={landing} events={events} today={today} parte="compartir" />
@@ -835,14 +826,9 @@ export function AgendaPage({ events = AGENDA_EVENTS, now, fixedCategory, landing
         </Suspense>
       )}
 
-      {conResumen && landing && (
+      {(conResumen || !landing) && (
         <Suspense fallback={null}>
           <Resumen landing={landing} events={events} today={today} parte="preguntas" />
-        </Suspense>
-      )}
-      {conResumenAgenda && (
-        <Suspense fallback={null}>
-          <ResumenAgenda categoria={fixedCategory} events={events} today={today} parte="preguntas" />
         </Suspense>
       )}
 

@@ -51,9 +51,6 @@ export async function preloadRoute(path: string): Promise<void> {
     case 'salida':
       ssrComponents.Salida = (await import('./pages/SalidaPage')).SalidaPage;
       return;
-    case 'findes-largos':
-      ssrComponents.FindesLargos = (await import('./pages/FindesLargosPage')).FindesLargosPage;
-      return;
     case 'visit':
       ssrComponents.Visit = (await import('./pages/VisitPage')).VisitPage;
       return;
@@ -95,14 +92,14 @@ export async function preloadRoute(path: string): Promise<void> {
       return;
     }
     case 'agenda':
-      ssrComponents.Nearby = (await import('./pages/AgendaNearby')).AgendaNearby;
-      ssrComponents.Fechas = (await import('./components/FechasQueVienen')).FechasQueVienen;
-      ssrComponents.ResumenAgenda = (await import('./components/ResumenLanding')).ResumenAgenda;
+    case 'category': {
+      // /agenda y cada categoría: respuesta directa y preguntas (GEO, 11/12/2026); la fila de fechas solo se dibuja en /agenda.
+      const [nearby, fechas, resumen] = await Promise.all([import('./pages/AgendaNearby'), import('./components/FechasQueVienen'), import('./components/ResumenLanding')]);
+      ssrComponents.Nearby = nearby.AgendaNearby;
+      ssrComponents.Fechas = fechas.FechasQueVienen;
+      ssrComponents.Resumen = resumen.ResumenLanding;
       return;
-    case 'category':
-      ssrComponents.Nearby = (await import('./pages/AgendaNearby')).AgendaNearby;
-      ssrComponents.ResumenAgenda = (await import('./components/ResumenLanding')).ResumenAgenda;
-      return;
+    }
     case 'map':
       ssrComponents.Map = (await import('./pages/MapPage')).MapPage;
       return;

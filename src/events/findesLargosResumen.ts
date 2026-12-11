@@ -2,9 +2,9 @@
 // del día del build. Mismo texto en la página y en el JSON-LD.
 import { filterEvents, formatLongDay } from './agenda';
 import type { AgendaEvent } from './importer';
-import { FERIADOS_ACTUALIZADO, findesLargos, rangoCorto, rangoLargo, type FindeLargo } from './findesLargos';
+import { FERIADOS_ACTUALIZADO, findesLargos, join, plural, rangoCorto, rangoLargo, type FindeLargo } from './findesLargos';
 import { FERIADOS_FUENTE } from './fechas';
-import { join, plural, type LandingSummary } from './landingSummary';
+import type { LandingSummary } from './landingSummary';
 
 const nombres = (f: FindeLargo) => join(f.feriados.map((x) => x.nombre));
 

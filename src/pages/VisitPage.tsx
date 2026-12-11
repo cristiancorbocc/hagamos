@@ -1,11 +1,16 @@
 import { PageHeading } from '../components/PageHeading';
 import { AGENDA_EVENTS, agendaPath, displayTitle, formatDates, highlights } from '../events/agenda';
 import { todayInBuenosAires, type AgendaEvent } from '../events/importer';
-import { Link } from '../router';
+import { Link, useRouter } from '../router';
+import { FINDES_LARGOS_PATH } from '../events/findesLargos';
+import { FindesLargosPage } from './FindesLargosPage';
 import { GLOSSARY, VISIT_FAQ, zoneSummaries } from '../visit/visit';
 
 /** “De visita en Buenos Aires”: para quien llega y no conoce la ciudad. */
 export function VisitPage({ events = AGENDA_EVENTS, now }: { events?: readonly AgendaEvent[]; now?: Date }) {
+  // /agenda/findes-largos comparte este trozo (presupuesto de JS de la primera visita).
+  const { path } = useRouter();
+  if (path.replace(/\/+$/, '') === FINDES_LARGOS_PATH) return <FindesLargosPage events={events} now={now} />;
   const today = todayInBuenosAires(now ?? new Date());
   const zones = zoneSummaries(events, today);
   const picks = highlights(events, today, 3);

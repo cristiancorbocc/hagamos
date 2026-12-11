@@ -2,7 +2,14 @@ import { render, screen } from '@testing-library/react';
 import { describe, expect, it } from 'vitest';
 import { landingFromPath } from '../events/landings';
 import type { AgendaEvent } from '../events/importer';
-import { ResumenLanding } from './ResumenLanding';
+import { RouterProvider } from '../router';
+import { ResumenLanding as Resumen } from './ResumenLanding';
+
+const ResumenLanding = (props: React.ComponentProps<typeof Resumen>) => (
+  <RouterProvider initialPath="/agenda">
+    <Resumen {...props} />
+  </RouterProvider>
+);
 
 const plan = (id: string, title: string, category: string): AgendaEvent =>
   ({ id, title, category, free: null, start: '2026-12-31', end: '2026-12-31', venue: 'Sala', source: 'x', url: 'https://x.test' }) as unknown as AgendaEvent;

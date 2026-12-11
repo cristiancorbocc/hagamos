@@ -11,7 +11,7 @@ import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 import { loadAnalytics, resetAnalyticsForTests } from '../analytics/analytics';
 import { FechasQueVienen } from '../components/FechasQueVienen';
 import { HoyBarriosLinks } from '../components/HoyBarriosLinks';
-import { ResumenAgenda, ResumenLanding } from '../components/ResumenLanding';
+import { ResumenLanding } from '../components/ResumenLanding';
 import { ALL_MISSIONS } from '../content/catalog';
 import { RESULTS } from '../domain/quiz';
 import { ESCAPADAS } from '../escapadas/escapadas';
@@ -35,7 +35,6 @@ import { memoryStore } from './fixtures';
 ssrComponents.Fechas = FechasQueVienen;
 ssrComponents.HoyLinks = HoyBarriosLinks;
 ssrComponents.Resumen = ResumenLanding;
-ssrComponents.ResumenAgenda = ResumenAgenda;
 
 const AHORA = new Date('2026-12-10T15:00:00Z');
 let root: Root | null = null;

@@ -6,6 +6,8 @@ import FERIADOS from '../../content/feriados-ar.json';
 import { FECHAS, estadoFecha, type FechaEspecial } from './fechas';
 
 export const FINDES_LARGOS_PATH = '/agenda/findes-largos';
+export const plural = (n: number, one: string, many: string) => `${n} ${n === 1 ? one : many}`;
+export const join = (items: string[]) => (items.length <= 1 ? (items[0] ?? '') : `${items.slice(0, -1).join(', ')} y ${items[items.length - 1]}`);
 export const FINDES_LARGOS_TITLE = 'Fines de semana largos en Buenos Aires';
 
 interface DiaLibre {

@@ -4,7 +4,8 @@ import type { Landing } from '../events/landings';
 import { fechaSummary } from '../events/fechaSummary';
 import { landingSummary } from '../events/landingSummary';
 import { agendaSummary, categoriaSummary } from '../events/agendaSummary';
-import type { Category } from '../events/importer';
+import { categoryFromSlug } from '../events/categories';
+import { useRouter } from '../router';
 import type { FechaEspecial } from '../events/fechas';
 import { mensajeFecha, mensajeFinde } from '../events/mensajeFinde';
 
@@ -14,8 +15,12 @@ import { mensajeFecha, mensajeFinde } from '../events/mensajeFinde';
  * 150 kB de la primera visita); el pre-render la registra en `ssrComponents` y `preloadRoute` la trae antes de montar,
  * así el primer render ya la tiene.
  */
-export function ResumenLanding({ landing, events, today, parte }: { landing: Landing; events: readonly AgendaEvent[]; today: string; parte: 'resumen' | 'preguntas' | 'compartir' }) {
+export function ResumenLanding({ landing, events, today, parte }: { landing?: Landing; events: readonly AgendaEvent[]; today: string; parte: 'resumen' | 'preguntas' | 'compartir' }) {
+  // /agenda/categoria/<slug>: la categoría sale de la dirección (así AgendaPage, que va en el JS de entrada, no la pasa).
+  const slug = /^\/agenda\/categoria\/([a-z-]+)$/.exec(useRouter().path)?.[1];
+  const categoria = slug ? categoryFromSlug(slug) : null;
   if (parte === 'compartir') {
+    if (!landing) return null;
     // Mandar al grupo: el finde y el día de cada fecha especial (no si ya pasó: no hay a qué invitar).
     const esFinde = landing.path === '/agenda/este-finde';
     if (!esFinde && (!landing.fecha || landing.pasada || !/^\d{4}-\d{2}-\d{2}(\.\.\d{4}-\d{2}-\d{2})?$/.test(landing.when))) return null;
@@ -39,27 +44,8 @@ export function ResumenLanding({ landing, events, today, parte }: { landing: Lan
       </p>
     );
   }
-  const s = landing.fecha ? fechaSummary(landing, events, today) : landingSummary(landing, events, today);
-  if (!s) return null;
-  if (parte === 'resumen') return <p className="lead agenda-summary">{s.text}</p>;
-  return (
-    <section className="agenda-faq" aria-labelledby="agenda-faq-title">
-      <h2 id="agenda-faq-title">Preguntas frecuentes</h2>
-      <dl>
-        {s.faq.map((f) => (
-          <Fragment key={f.q}>
-            <dt>{f.q}</dt>
-            <dd>{f.a}</dd>
-          </Fragment>
-        ))}
-      </dl>
-    </section>
-  );
-}
-
-/** Lo mismo para /agenda y para cada categoría (/agenda/categoria/musica): respuesta directa arriba y preguntas abajo. */
-export function ResumenAgenda({ categoria, events, today, parte }: { categoria?: Category; events: readonly AgendaEvent[]; today: string; parte: 'resumen' | 'preguntas' }) {
-  const s = categoria ? categoriaSummary(categoria, events, today) : agendaSummary(events, today);
+  // Sin landing: /agenda (o una categoría): agendaSummary.ts (GEO, 11/12/2026).
+  const s = !landing ? (categoria ? categoriaSummary(categoria, events, today) : agendaSummary(events, today)) : landing.fecha ? fechaSummary(landing, events, today) : landingSummary(landing, events, today);
   if (!s) return null;
   if (parte === 'resumen') return <p className="lead agenda-summary">{s.text}</p>;
   return (

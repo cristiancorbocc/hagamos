@@ -2,10 +2,9 @@ import { Fragment } from 'react';
 import { PageHeading } from '../components/PageHeading';
 import { AGENDA_EVENTS } from '../events/agenda';
 import { todayInBuenosAires, type AgendaEvent } from '../events/importer';
-import { FINDES_LARGOS_TITLE, fechasDelFinde, findesLargos, rangoLargo } from '../events/findesLargos';
+import { FINDES_LARGOS_TITLE, fechasDelFinde, findesLargos, plural, rangoLargo } from '../events/findesLargos';
 import { actividadesDelFinde, findesLargosResumen } from '../events/findesLargosResumen';
 import { fechaChip } from '../events/fechas';
-import { plural } from '../events/landingSummary';
 import { Link } from '../router';
 
 const MAX_VISIBLES = 8;
