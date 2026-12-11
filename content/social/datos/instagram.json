@@ -1,5 +1,5 @@
 {
-  "fetchedAt": "2026-12-11T00:58:14.656Z",
+  "fetchedAt": "2026-12-11T01:13:56.217Z",
   "account": {
     "id": "17841440453287173",
     "followers_count": 15,
@@ -32,8 +32,8 @@
       "permalink": "https://www.instagram.com/reel/DgyVhWCzUyl/",
       "timestamp": "2026-12-10T23:29:50+0000",
       "insights": {
-        "reach": 4,
-        "views": 5,
+        "reach": 5,
+        "views": 6,
         "saved": 0,
         "shares": 0,
         "total_interactions": 0
@@ -64,7 +64,7 @@
       "permalink": "https://www.instagram.com/reel/DgxzKhszGaL/",
       "timestamp": "2026-12-10T18:29:41+0000",
       "insights": {
-        "reach": 100,
+        "reach": 101,
         "views": 133,
         "saved": 1,
         "shares": 0,
@@ -129,7 +129,7 @@
       "timestamp": "2026-12-10T00:59:40+0000",
       "insights": {
         "reach": 67,
-        "views": 84,
+        "views": 87,
         "saved": 0,
         "shares": 0,
         "total_interactions": 2
