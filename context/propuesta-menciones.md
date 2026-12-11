@@ -1,5 +1,8 @@
 # Propuesta de menciones y enlaces externos (11/12/2026)
 
+> **Descartado por el dueño (11/12/2026):** "No quiero hacerlo, así que no mandes nada a medios". Queda solo como
+> investigación: no se escribe a ningún medio ni sitio de esta lista.
+
 Investigación hecha con búsqueda y lectura de páginas. No se contactó a nadie, no se creó ninguna cuenta ni se completó ningún formulario. Todo lo marcado "no confirmado" no lo pude ver en la página y hay que mirarlo antes de actuar.
 
 ## Resumen

@@ -19,7 +19,7 @@
   - Google: las páginas de fechas (Navidad, 31/12, Año Nuevo y Reyes) suman planes verificados, y se agregan guías de enero para turistas y de ríos y playas.
   - Redes: el cierre da un motivo para entrar y, cerca de una fecha, 2 piezas por día van a su página (skill `hagamos-redes-alcance`).
   - WhatsApp: "Mandar al grupo" ya estaba.
-  - Menciones externas: lista en `context/propuesta-menciones.md`. Contactar a terceros sigue necesitando el OK del dueño.
+  - Menciones externas: lista en `context/propuesta-menciones.md`. **Descartado (dueño, 11/12/2026): "No quiero hacerlo, así que no mandes nada a medios".** No se contacta a ningún medio.
 
 ## El video se ordena como un todo: maqueta y chequeo de choques (11/12/2026, dueño)
 
