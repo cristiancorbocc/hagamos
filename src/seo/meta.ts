@@ -1430,14 +1430,56 @@ export function renderDocument(template: string, page: PageMeta, bodyHtml: strin
     .replace('<html lang="es-AR">', `<html lang="${page.lang ?? 'es-AR'}">`);
 }
 
+type Fecha = string | ((path: string) => string);
+
 /** `lastmod`: una fecha para todas o la fecha real de cambio de cada página (SEO-02, 10/12/2026: src/seo/lastmod.ts). */
-export function sitemapXml(pages: PageMeta[], lastmod: string | ((path: string) => string)): string {
+export function sitemapXml(pages: PageMeta[], lastmod: Fecha): string {
   const fecha = typeof lastmod === 'string' ? () => lastmod : lastmod;
   const urls = pages
     .filter((p) => p.listed)
     .map((p) => `  <url><loc>${absoluteUrl(p.path)}</loc><lastmod>${fecha(p.path)}</lastmod></url>`)
     .join('\n');
   return `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${urls}\n</urlset>\n`;
+}
+
+/** Tipos del sitemap (SEO-02, 11/12/2026): un archivo por tipo para ver en Search Console la cobertura de cada uno. */
+export const SITEMAP_TIPOS: { nombre: string; prefijos: string[] }[] = [
+  { nombre: 'agenda', prefijos: ['/agenda', '/hoy'] },
+  { nombre: 'lugares', prefijos: ['/lugares', '/barrios', '/recorridos'] },
+  { nombre: 'guias', prefijos: ['/blog'] },
+  { nombre: 'planes', prefijos: ['/planes', '/idea', '/ideas', '/familia'] },
+  { nombre: 'escapadas', prefijos: ['/escapadas'] },
+  { nombre: 'en', prefijos: ['/en'] },
+];
+
+function tipoDeSitemap(path: string): string {
+  const hit = SITEMAP_TIPOS.find((t) => t.prefijos.some((x) => path === x || path.startsWith(`${x}/`)));
+  return hit?.nombre ?? 'otras';
+}
+
+/**
+ * Índice de sitemaps por tipo: `/sitemap.xml` es el índice y cada tipo con páginas va en `/sitemap-<tipo>.xml`
+ * (sin archivos vacíos). Mismas URLs y fechas que `sitemapXml`; la fecha de cada entrada del índice es la más
+ * nueva de sus páginas.
+ */
+export function sitemapArchivos(pages: PageMeta[], lastmod: Fecha): { indice: string; archivos: Record<string, string> } {
+  const fecha = typeof lastmod === 'string' ? () => lastmod : lastmod;
+  const grupos = new Map<string, PageMeta[]>();
+  for (const p of pages.filter((x) => x.listed)) {
+    const t = tipoDeSitemap(p.path);
+    grupos.set(t, [...(grupos.get(t) ?? []), p]);
+  }
+  const orden = [...SITEMAP_TIPOS.map((t) => t.nombre), 'otras'].filter((n) => grupos.has(n));
+  const archivos: Record<string, string> = {};
+  const entradas = orden.map((n) => {
+    const grupo = grupos.get(n) ?? [];
+    const archivo = `sitemap-${n}.xml`;
+    archivos[archivo] = sitemapXml(grupo, fecha);
+    const nueva = grupo.map((p) => fecha(p.path)).sort().at(-1);
+    return `  <sitemap><loc>${absoluteUrl(`/${archivo}`)}</loc><lastmod>${nueva}</lastmod></sitemap>`;
+  });
+  const indice = `<?xml version="1.0" encoding="UTF-8"?>\n<sitemapindex xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${entradas.join('\n')}\n</sitemapindex>\n`;
+  return { indice, archivos };
 }
 
 /** Con indexación: abierto a buscadores y a crawlers de IA (GEO). Sin ella: todo bloqueado. */

@@ -59,7 +59,7 @@ Horas de Buenos Aires (UTC−3).
     `git-token.mjs`); `edge-tts` con hashes; Remotion 4.0.549; sin claves de X; commits con `noreply`; `gate.mjs` frena
     si algo vuelve atrás. Cada llave renovada de redes deja un aviso en la corrida.
   - Puntualidad por red, turno y día: `node scripts/social/puntualidad.mjs` (sale en el parte; se cierra el 17/12).
-  - Medición y buscadores: sitemap con la fecha real de cambio e IndexNow solo con lo que cambió, después de cada subida
+  - Medición y buscadores: sitemap en índice por tipo (`sitemap-*.xml`, 11/12) con la fecha real de cambio e IndexNow solo con lo que cambió, después de cada subida
     (SEO-02). Las páginas con filtros conservan `utm_*` (RED-30); `utm_content` en Threads, sticker y pines, y el resto
     por página y día (`scripts/social/por-pieza.mjs`, arriba en `LEARNINGS.md`).
 - **10/12 — Mejora diaria:** guía `bib-gourmand-buenos-aires` (#17), filtro "Bajo techo" + aviso de lluvia en Lugares

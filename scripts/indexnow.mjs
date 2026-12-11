@@ -4,7 +4,7 @@
 // sitemap, con la fecha real de cambio de cada página, y Search Console.
 // Uso: node scripts/indexnow.mjs --dist   lo de la subida que se acaba de hacer (dist/; lo corre subida-cloudflare.yml)
 //      node scripts/indexnow.mjs          lo de la última subida, leído del sitio (reintento a mano: buscadores.yml)
-//      node scripts/indexnow.mjs --todo   todas las URLs del sitemap publicado (solo a mano, si hace falta)
+//      node scripts/indexnow.mjs --todo   todas las URLs del sitemap publicado, siguiendo el índice (solo a mano, si hace falta)
 import { readFileSync } from 'node:fs';
 
 const site = 'https://www.chehagamos.com';
@@ -20,8 +20,13 @@ if (!keyRes.ok || (await keyRes.text()).trim() !== key) {
 
 let urls;
 if (process.argv.includes('--todo')) {
-  const sitemap = await (await fetch(`${site}/sitemap.xml`)).text();
-  urls = [...sitemap.matchAll(/<loc>([^<]+)<\/loc>/g)].map((m) => m[1]);
+  // /sitemap.xml es un índice (SEO-02, 11/12/2026): se siguen los sitemap-<tipo>.xml.
+  const indice = await (await fetch(`${site}/sitemap.xml`)).text();
+  urls = [];
+  for (const [, archivo] of indice.matchAll(/<loc>([^<]+)<\/loc>/g)) {
+    const xml = await (await fetch(archivo)).text();
+    urls.push(...[...xml.matchAll(/<loc>([^<]+)<\/loc>/g)].map((m) => m[1]));
+  }
 } else {
   const manifiesto = process.argv.includes('--dist')
     ? JSON.parse(readFileSync(`dist${LASTMOD_PATH}`, 'utf8'))

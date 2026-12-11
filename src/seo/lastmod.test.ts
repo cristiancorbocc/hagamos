@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest';
 import { calcularLastmod, huellaDePagina } from './lastmod';
-import { sitemapXml } from './meta';
+import { sitemapArchivos, sitemapXml } from './meta';
 import type { PageMeta } from './meta';
 
 const pagina = (titulo: string, main: string, extra = '') =>
@@ -67,5 +67,35 @@ describe('fecha real de cambio contra lo publicado', () => {
     expect(xml).toContain('/agenda</loc><lastmod>2026-12-10</lastmod>');
     expect(xml).not.toContain('/guardadas');
     expect(sitemapXml(pages, '2026-12-09')).toContain('<lastmod>2026-12-09</lastmod>');
+  });
+
+  it('índice de sitemaps por tipo: sin archivos vacíos, cada página en un solo archivo y con sus fechas', () => {
+    const pages = [
+      { path: '/', listed: true },
+      { path: '/agenda', listed: true },
+      { path: '/agenda/2026-12-25', listed: true },
+      { path: '/lugares/la-biela', listed: true },
+      { path: '/blog/guia', listed: true },
+      { path: '/en/whats-on', listed: true },
+      { path: '/agendas-raras', listed: true },
+      { path: '/guardadas', listed: false },
+    ] as PageMeta[];
+    const fecha = (ruta: string) => (ruta === '/agenda/2026-12-25' ? '2026-12-10' : '2026-12-01');
+    const { indice, archivos } = sitemapArchivos(pages, fecha);
+    expect(indice).toContain('<sitemapindex');
+    const listados = [...indice.matchAll(/<loc>([^<]+)<\/loc>/g)].map((m) => m[1]!.replace(/^.*\//, ''));
+    expect(listados).toEqual(['sitemap-agenda.xml', 'sitemap-lugares.xml', 'sitemap-guias.xml', 'sitemap-en.xml', 'sitemap-otras.xml']);
+    expect(Object.keys(archivos).sort()).toEqual([...listados].sort());
+    for (const xml of Object.values(archivos)) expect(xml).toContain('<url>');
+    const urls = Object.values(archivos).flatMap((xml) => [...xml.matchAll(/<loc>([^<]+)<\/loc>/g)].map((m) => m[1]));
+    expect(urls).toHaveLength(7);
+    expect(new Set(urls).size).toBe(7);
+    expect(archivos['sitemap-otras.xml']).toContain('/agendas-raras</loc>');
+    expect(archivos['sitemap-otras.xml']).toContain('chehagamos.com/</loc><lastmod>2026-12-01</lastmod>');
+    expect(archivos['sitemap-agenda.xml']).toContain('/agenda/2026-12-25</loc><lastmod>2026-12-10</lastmod>');
+    expect(indice).toContain('sitemap-agenda.xml</loc><lastmod>2026-12-10</lastmod>');
+    expect(indice).toContain('sitemap-guias.xml</loc><lastmod>2026-12-01</lastmod>');
+    expect(indice).not.toContain('escapadas');
+    expect(indice).not.toContain('guardadas');
   });
 });

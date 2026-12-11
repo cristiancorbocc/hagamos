@@ -94,7 +94,11 @@ for (const p of pages) for (const l of p.links) if (!/\.[a-z0-9]{2,5}$/i.test(l)
 for (const [l, from] of broken) errors.push(`link roto a ${l} (desde ${from.slice(0, 3).join(', ')}${from.length > 3 ? '…' : ''})`);
 
 // Sitemap: todo lo listado existe y se indexa.
-const sitemap = readFileSync(join(dist, 'sitemap.xml'), 'utf8');
+// /sitemap.xml es un índice (SEO-02, 11/12/2026): se recorren todos los sitemap-<tipo>.xml y cada página va en uno solo.
+const indice = readFileSync(join(dist, 'sitemap.xml'), 'utf8');
+const archivosMapa = [...indice.matchAll(/<loc>([^<]+)<\/loc>/g)].map((m) => m[1].replace(SITE, ''));
+if (!indice.includes('<sitemapindex') || archivosMapa.length === 0) errors.push('sitemap: /sitemap.xml no es un índice con archivos');
+const sitemap = archivosMapa.map((a) => readFileSync(join(dist, a), 'utf8')).join('\n');
 const listed = [...sitemap.matchAll(/<loc>([^<]+)<\/loc>/g)].map((m) => m[1].replace(SITE, '') || '/');
 const byRoute = new Map(pages.map((p) => [p.route, p]));
 for (const r of listed) {

@@ -89,8 +89,13 @@ async function main() {
   const base = arg('base', 'https://www.chehagamos.com');
   const max = Number(arg('max', '2000'));
   const started = Date.now();
-  const sitemap = await (await fetch(`${base}/sitemap.xml`, { headers: UA })).text();
-  const urls = [...sitemap.matchAll(/<loc>([^<]+)<\/loc>/g)].map((m) => m[1]).slice(0, max);
+  const indice = await (await fetch(`${base}/sitemap.xml`, { headers: UA })).text();
+  const todas = [];
+  for (const [, archivo] of indice.matchAll(/<loc>([^<]+)<\/loc>/g)) {
+    const xml = await (await fetch(`${base}${new URL(archivo).pathname}`, { headers: UA })).text();
+    todas.push(...[...xml.matchAll(/<loc>([^<]+)<\/loc>/g)].map((m) => m[1]));
+  }
+  const urls = todas.slice(0, max);
   const pageProblems = [];
   const links = new Set();
   const images = new Set();

@@ -90,7 +90,7 @@ import aliasAgenda from '../content/curaduria/alias-agenda.json';
 import { WEEKEND_FEED_PATH, weekendFeed } from './events/calendar';
 import { SITE_URL } from './config/site';
 import { PLACES } from './places/places';
-import { headersFile, llmsTxt, renderDocument, robotsTxt, securityTxt, seoPages, sitemapXml } from './seo/meta';
+import { headersFile, llmsTxt, renderDocument, robotsTxt, securityTxt, seoPages, sitemapArchivos, sitemapXml } from './seo/meta';
 
 /** Almacenamiento vacío que no guarda nada: el HTML pre-renderizado nunca tiene datos ni avisos de un visitante. */
 const emptyStore = () => ({
@@ -133,6 +133,6 @@ export { hoyOgFiles } from './hoy/og';
 export { LANDING_ALIASES } from './events/landings';
 export { todayInBuenosAires };
 export { LASTMOD_PATH, calcularLastmod, huellaDePagina } from './seo/lastmod';
-export { AGENDA_EVENTS, AVAILABLE_MISSIONS, PLACES, POSTS, photoCoverage, headersFile, llmsTxt, markdownFiles, openDataFiles, renderDocument, robotsTxt, securityTxt, seoPages, sitemapXml };
+export { AGENDA_EVENTS, AVAILABLE_MISSIONS, PLACES, POSTS, photoCoverage, headersFile, llmsTxt, markdownFiles, openDataFiles, renderDocument, robotsTxt, securityTxt, seoPages, sitemapArchivos, sitemapXml };
 // Para scripts/gastronomia-cobertura.mjs (no llega al navegador).
 export { RUBROS, SELLOS, coberturaGastro } from './places/gastronomia';

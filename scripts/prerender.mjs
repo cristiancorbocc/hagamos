@@ -101,7 +101,10 @@ const lastmod = server.calcularLastmod(huellas, anterior, today);
 mkdirSync(join(dist, dirname(server.LASTMOD_PATH).slice(1)), { recursive: true });
 writeFileSync(join(dist, server.LASTMOD_PATH.slice(1)), `${JSON.stringify(lastmod)}
 `);
-writeFileSync(join(dist, 'sitemap.xml'), server.sitemapXml(pages, (ruta) => lastmod.paginas[ruta]?.d ?? today));
+// /sitemap.xml es un índice y cada tipo va en su archivo (sitemap-agenda.xml, …): cobertura por tipo en Search Console.
+const mapas = server.sitemapArchivos(pages, (ruta) => lastmod.paginas[ruta]?.d ?? today);
+writeFileSync(join(dist, 'sitemap.xml'), mapas.indice);
+for (const [nombre, xml] of Object.entries(mapas.archivos)) writeFileSync(join(dist, nombre), xml);
 console.log(lastmod.sinAnterior ? 'lastmod: sin manifiesto publicado para comparar; todas con la fecha de hoy' : `lastmod: ${lastmod.cambios.length} páginas nuevas o cambiadas y ${lastmod.salieron.length} que salieron del sitemap`);
 writeFileSync(join(dist, 'robots.txt'), server.robotsTxt());
 writeFileSync(join(dist, 'llms.txt'), server.llmsTxt(server.AVAILABLE_MISSIONS, server.CURRENT_EVENTS));
