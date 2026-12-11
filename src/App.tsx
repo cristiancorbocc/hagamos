@@ -21,6 +21,7 @@ const SocialPage = lazy(() => import('./pages/SocialPage').then((m) => ({ defaul
 const LazyPlaces = lazy(() => import('./pages/PlacesPage').then((m) => ({ default: m.PlacesRoute })));
 // Páginas que casi nunca son la primera que se abre: se bajan aparte.
 const LazySalida = lazy(() => import('./pages/SalidaPage').then((m) => ({ default: m.SalidaPage })));
+const LazyFindesLargos = lazy(() => import('./pages/FindesLargosPage').then((m) => ({ default: m.FindesLargosPage })));
 const LazyVisit = lazy(() => import('./pages/VisitPage').then((m) => ({ default: m.VisitPage })));
 // Guardadas y "Mi finde": no es página de entrada; se baja al abrirla.
 const LazySaved = lazy(() => import('./pages/SavedPage').then((m) => ({ default: m.SavedPage })));
@@ -314,6 +315,14 @@ function RoutePage({ route }: { route: ReturnType<typeof matchRoute> }) {
       return (
         <Suspense fallback={<p role="status">Cargando…</p>}>
           <P key={route.slug} slug={route.slug} />
+        </Suspense>
+      );
+    }
+    case 'findes-largos': {
+      const P = ssrComponents.FindesLargos ?? LazyFindesLargos;
+      return (
+        <Suspense fallback={<p role="status">Cargando…</p>}>
+          <P />
         </Suspense>
       );
     }

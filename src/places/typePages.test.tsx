@@ -60,7 +60,7 @@ describe('páginas por tipo de plan', () => {
       expect(page!.file).toBe(`lugares/tipo/${t.slug}.html`);
       expect(page!.listed).toBe(true);
       const types = page!.jsonLd.map((j) => (j as { '@type': string })['@type']);
-      expect(types).toEqual(['CollectionPage', 'FAQPage', 'BreadcrumbList']);
+      expect(types).toEqual(['CollectionPage', 'FAQPage', 'BreadcrumbList', 'CollectionPage']);
       expect(typeFaq(t)[0]!.a).toContain(placesOfType(t)[0]!.name);
     }
     expect(llmsTxt([], [])).toContain('/lugares/tipo/pizzerias');

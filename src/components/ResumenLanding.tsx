@@ -3,6 +3,8 @@ import type { AgendaEvent } from '../events/importer';
 import type { Landing } from '../events/landings';
 import { fechaSummary } from '../events/fechaSummary';
 import { landingSummary } from '../events/landingSummary';
+import { agendaSummary, categoriaSummary } from '../events/agendaSummary';
+import type { Category } from '../events/importer';
 import type { FechaEspecial } from '../events/fechas';
 import { mensajeFecha, mensajeFinde } from '../events/mensajeFinde';
 
@@ -38,6 +40,26 @@ export function ResumenLanding({ landing, events, today, parte }: { landing: Lan
     );
   }
   const s = landing.fecha ? fechaSummary(landing, events, today) : landingSummary(landing, events, today);
+  if (!s) return null;
+  if (parte === 'resumen') return <p className="lead agenda-summary">{s.text}</p>;
+  return (
+    <section className="agenda-faq" aria-labelledby="agenda-faq-title">
+      <h2 id="agenda-faq-title">Preguntas frecuentes</h2>
+      <dl>
+        {s.faq.map((f) => (
+          <Fragment key={f.q}>
+            <dt>{f.q}</dt>
+            <dd>{f.a}</dd>
+          </Fragment>
+        ))}
+      </dl>
+    </section>
+  );
+}
+
+/** Lo mismo para /agenda y para cada categoría (/agenda/categoria/musica): respuesta directa arriba y preguntas abajo. */
+export function ResumenAgenda({ categoria, events, today, parte }: { categoria?: Category; events: readonly AgendaEvent[]; today: string; parte: 'resumen' | 'preguntas' }) {
+  const s = categoria ? categoriaSummary(categoria, events, today) : agendaSummary(events, today);
   if (!s) return null;
   if (parte === 'resumen') return <p className="lead agenda-summary">{s.text}</p>;
   return (

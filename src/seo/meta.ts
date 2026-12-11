@@ -24,6 +24,9 @@ import { FECHAS, MINIMO_ACTIVIDADES, cuandoDe, estadoFecha, fechaChip, fechaLand
 import { LANDINGS, datedLanding, weekendLabel, type Landing } from '../events/landings';
 import { PAGINAS_QUE_RESPONDEN } from './respuestas';
 import { landingSummary } from '../events/landingSummary';
+import { agendaSummary, categoriaSummary } from '../events/agendaSummary';
+import { FINDES_LARGOS_PATH, FINDES_LARGOS_TITLE, findesLargos } from '../events/findesLargos';
+import { findesLargosResumen } from '../events/findesLargosResumen';
 import { fechaSummary } from '../events/fechaSummary';
 import { eventMetaDescription, eventSummary } from '../events/eventSummary';
 import { eventPhoto } from '../photos/eventPhoto';
@@ -44,7 +47,8 @@ import { PLACE_COORDS } from '../places/coords';
 import { BARRIO_INTROS, PLACE_DETAILS } from '../places/details';
 import { BARRIOS_TODOS, barrioIndexable, barrioIntroDe } from '../places/barrios';
 import { barrioFaq, placeFaq } from '../pages/PlaceDetailPages';
-import { TYPE_PAGES, placesOfType, typeFaq, typePath } from '../places/typePages';
+import { TYPE_PAGES, placesOfType, typePath } from '../places/typePages';
+import { lugaresRespuesta, tipoFaq } from '../places/respuestas';
 import { BLOG_PATH, BLOG_TAGS, BLOG_TAG_IDS, EN_GUIDES_PATH, EN_GUIDES_TITLE, POSTS, postLang, postPath, postText, tagPath, visiblePosts, type Post } from '../blog/posts';
 import { LEGAL_PAGES, type LegalSlug } from '../pages/LegalPages';
 import { EN_DESCRIPTION, EN_FAQ, EN_PATH, EN_PLACES_DESCRIPTION, EN_PLACES_TITLE, EN_TITLE, enPlaceFaq } from '../pages/EnglishPage';
@@ -265,7 +269,7 @@ function placeDetailPages(): PageMeta[] {
             itemListElement: list.map((p, i) => ({ '@type': 'ListItem', position: i + 1, url: absoluteUrl(placePath(p.id)), name: p.name })),
           },
         },
-        faqLd(typeFaq(t).map((i) => ({ question: i.q, answer: i.a }))),
+        faqLd(tipoFaq(t).map((i) => ({ question: i.q, answer: i.a }))),
         crumbsLd([['Lugares', PLACES_PATH], [t.short, path]]),
       ],
       listed: true,
@@ -904,7 +908,7 @@ function coleccionesPages(missions: readonly Mission[]): PageMeta[] {
  * (agenda, listas, escapadas, lugares) dicen cuándo se regeneraron. Las que ya traen `dateModified` (guías, quiénes
  * somos, la guía en inglés) quedan como están; las que no se indexan, también.
  */
-const FECHA_ACTUALIZACION = /^\/(agenda|familia(\/.*)?|escapadas|lugares|planes|de-visita|recorridos|en\/(whats-on|day-trips|places|walks))$/;
+const FECHA_ACTUALIZACION = /^\/(agenda|agenda\/categoria\/[a-z-]+|agenda\/findes-largos|lugares\/tipo\/[a-z-]+|familia(\/.*)?|escapadas|lugares|planes|de-visita|recorridos|en\/(whats-on|day-trips|places|walks))$/;
 function conFechaDeActualizacion(pages: PageMeta[], today: string): PageMeta[] {
   return pages.map((p) => {
     if (p.noindex || !FECHA_ACTUALIZACION.test(p.path)) return p;
@@ -959,9 +963,26 @@ export function seoPages(
       type: 'website',
       // Su par en inglés es la semana (PRO-04): /en/whats-on.
       alternates: langAlternates('/agenda', EN_WHATS_ON_PATH),
-      jsonLd: events.slice(0, 60).map(eventLd),
+      jsonLd: [...events.slice(0, 60).map(eventLd), ...(agendaSummary(events, today) ? [faqLd(agendaSummary(events, today)!.faq.map((f) => ({ question: f.q, answer: f.a })))] : [])],
       listed: true,
     },
+    ...(events.length > 0 && findesLargos(today).length > 0
+      ? [
+          {
+            path: FINDES_LARGOS_PATH,
+            file: 'agenda/findes-largos.html',
+            title: seoTitle([`${FINDES_LARGOS_TITLE}: próximos feriados y qué hacer`, FINDES_LARGOS_TITLE], SITE_NAME),
+            description: clip(findesLargosResumen(events, today)!.text),
+            type: 'website' as const,
+            jsonLd: [
+              faqLd(findesLargosResumen(events, today)!.faq.map((f) => ({ question: f.q, answer: f.a }))),
+              { '@context': 'https://schema.org' as const, '@type': 'CollectionPage' as const, name: FINDES_LARGOS_TITLE, url: absoluteUrl(FINDES_LARGOS_PATH), inLanguage: 'es-AR', dateModified: today },
+              crumbsLd([['Agenda', '/agenda'], [FINDES_LARGOS_TITLE, FINDES_LARGOS_PATH]]),
+            ],
+            listed: true,
+          },
+        ]
+      : []),
     {
       path: '/como-funciona',
       file: 'como-funciona.html',
@@ -994,7 +1015,7 @@ export function seoPages(
         `${PLACES.length} lugares en Buenos Aires: museos, parques, parrillas, bodegones, pizzerías, bares, jazz, peñas, milongas y actividades por zona, más escapadas. Con cómo llegar.`,
       ),
       type: 'website' as const,
-      jsonLd: [placesLd(), crumbsLd([['Lugares', PLACES_PATH]])],
+      jsonLd: [placesLd(), faqLd(lugaresRespuesta().faq.map((i) => ({ question: i.q, answer: i.a }))), crumbsLd([['Lugares', PLACES_PATH]])],
       listed: true,
     },
     ...placeDetailPages(),
@@ -1015,7 +1036,7 @@ export function seoPages(
           `${CATEGORY_INFO[c].label} en la Ciudad de Buenos Aires: ${list.length} ${list.length === 1 ? 'actividad' : 'actividades'} para los próximos 90 días, con días, horarios, entradas y cómo llegar.`,
         ),
         type: 'website' as const,
-        jsonLd: [...list.slice(0, 30).map(eventLd), crumbsLd([['Agenda', '/agenda'], [CATEGORY_INFO[c].label, categoryPath(c)]])],
+        jsonLd: [...list.slice(0, 30).map(eventLd), ...(categoriaSummary(c, events, today) ? [faqLd(categoriaSummary(c, events, today)!.faq.map((f) => ({ question: f.q, answer: f.a })))] : []), crumbsLd([['Agenda', '/agenda'], [CATEGORY_INFO[c].label, categoryPath(c)]])],
         listed: true,
       };
     }),

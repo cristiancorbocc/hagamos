@@ -14,5 +14,6 @@ donde no hay datos manda "la más completa". Se revisa de nuevo con cada ronda d
 | 6 | Navidad y Año Nuevo | guía `que-hacer-en-navidad...` y páginas de fecha `/agenda/nochebuena`, `/navidad`, `/fin-de-ano`, `/ano-nuevo` | guía para la búsqueda general; páginas de fecha para el día | Sin cambios: la guía ya enlaza a cada fecha (prioridades.md, tarea 3). |
 | 7 | Calor, verano y piletas | tres guías con títulos distintos (hora por hora / si te quedás / piletas) | cada una | Sin cambios; se miden en la próxima ronda. |
 | 8 | Español contra inglés | pares con `alternate` y hreflang | — | No compiten: idioma distinto. |
+| 9 | "finde largo" (general) y "qué hacer en <feriado>" | `/agenda/findes-largos` (nueva, 11/12) y las páginas de cada fecha (`/agenda/navidad`, `/agenda/feriado-8-de-diciembre`, `/agenda/ano-nuevo`…) | cada una en su intención | La general lista los próximos findes largos con fechas y cantidad de planes, y enlaza a la página de cada feriado (que sigue siendo la que responde "qué hacer ese día"); no repite sus listas. |
 
 Pendiente: cuando Search Console muestre dos URLs con impresiones para la misma consulta, sumar la fila acá.

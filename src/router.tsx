@@ -230,6 +230,7 @@ export type Route =
   | { name: 'escapadas'; slug?: string; avion?: boolean }
   | { name: 'planes'; slug?: string }
   | { name: 'visit' }
+  | { name: 'findes-largos' }
   | { name: 'salida' }
   | { name: 'votar' }
   | { name: 'salida-armada' }
@@ -259,6 +260,8 @@ export function matchRoute(path: string): Route {
   if (clean === '/redes') return { name: 'social' };
   if (clean === '/familia') return { name: 'family' };
   if (clean === '/de-visita') return { name: 'visit' };
+  // Fines de semana largos (GEO, 11/12/2026): antes que la página de una actividad (/agenda/<id>).
+  if (clean === '/agenda/findes-largos') return { name: 'findes-largos' };
   if (clean === '/arma-tu-salida') return { name: 'salida' };
   if (clean === '/votar') return { name: 'votar' };
   if (clean === '/salida-armada') return { name: 'salida-armada' };

@@ -74,7 +74,7 @@ Horas de Buenos Aires (UTC−3).
 - **11/12 — Propuestas publicadas** (#8, #22, #23, #24): guía de piletas con tabla y FAQ, cuenta regresiva al 1/1, "Mandar
   al grupo" en fechas, findes de enero. CSS en el tope (11 kB): no sumar sin sacar otro. Medir en Search Console el 25/12.
 - **11/12 — Scorecard de producto** (`context/scorecard.md`, promedio 4,5; la Mejora diaria lo actualiza), **herramientas de
-  Claude** (inventario y criterio en `DECISIONS.md`) y **citas en IAs** (`content/seo/citas-ias.md`; línea base 0; GEO 5→6 el 11/12: respuesta directa en `/agenda/gratis`, `dateModified`, `/quienes-somos` con verificación y fuentes, robots con bots de IA, mapa búsqueda→página en llms.txt y /api; medir el lunes 14/12).
+  Claude** (inventario y criterio en `DECISIONS.md`) y **citas en IAs** (`content/seo/citas-ias.md`; línea base 0; GEO 5→6 el 11/12: respuesta directa en `/agenda/gratis`, `dateModified`, `/quienes-somos` con verificación y fuentes, robots con bots de IA, mapa búsqueda→página en llms.txt y /api; 25 de 25 con página completa desde la noche: `/agenda/findes-largos` nueva, `/lugares` y listas por tipo con sellos, `/agenda` y categorías con datos vivos; medir el lunes 14/12).
 - **11/12 — Poda de medios (ING-03):** placas, portadas e historias publicadas hace más de 3 días se borran de
   `public/redes` en la corrida de las 22:00 (`podar-medios.mjs`). Agenda: 10 grandes eventos de diciembre y 9 ferias
   (CON-05); `agenda-diaria.yml` en rojo el 09 y 10/12 solo por 403 de dos fuentes (ahora figuran `bloquea`); verde otra vez el

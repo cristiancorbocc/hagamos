@@ -86,7 +86,7 @@ describe('página de una categoría', () => {
     const teatro = pages.find((p) => p.path === '/agenda/categoria/teatro')!;
     expect(teatro.file).toBe('agenda/categoria/teatro.html');
     expect(teatro.title).toMatch(/^Teatro en Buenos Aires · Agenda/);
-    expect(looseAll(teatro.jsonLd).map((ld) => ld['@type'])).toEqual(['Event', 'Event', 'BreadcrumbList']);
+    expect(looseAll(teatro.jsonLd).map((ld) => ld['@type'])).toEqual(['Event', 'Event', 'BreadcrumbList', 'CollectionPage']);
     expect(pages.find((p) => p.path === '/agenda/categoria/ferias')).toBeUndefined();
   });
 });

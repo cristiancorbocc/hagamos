@@ -15,7 +15,8 @@ import { PLACE_PHOTOS } from '../places/photos';
 import { PLACE_GALLERY } from '../places/gallery';
 import { POOL_CREDITS } from '../photos/poolCredits';
 import { postBySlug, postLang } from '../blog/posts';
-import { BARRIOS_WITH_PAGE, BarrioLinks, PlaceOrBarrio, TypeLinks } from './PlaceDetailPages';
+import { BARRIOS_WITH_PAGE, BarrioLinks, Faq, PlaceOrBarrio, TypeLinks } from './PlaceDetailPages';
+import { lugaresRespuesta } from '../places/respuestas';
 import { FiltroGrupo, FiltrosPanel } from '../components/FiltrosPanel';
 import { useMedirFiltros } from '../analytics/useMedirFiltros';
 import { barrioSlug } from '../events/zones';
@@ -225,6 +226,7 @@ export function PlacesPage({ now }: { now?: Date } = {}) {
   return (
     <div className="places">
       <PageHeading title="Lugares para ir en Buenos Aires" />
+      <p className="lead agenda-summary">{lugaresRespuesta().text}</p>
       <p className="lead lead--small">
         Museos, parques, parrillas, bodegones, pizzerías, bares, jazz, peñas, milongas y cosas para hacer que valen la pena cualquier día, barrio por barrio, y escapadas cerca de la ciudad.
         Para lo que tiene fecha, mirá la agenda, o seguí un <Link to="/recorridos">recorrido a pie</Link>.
@@ -470,6 +472,7 @@ export function PlacesPage({ now }: { now?: Date } = {}) {
         Lugares elegidos por Che, hagamos. No publicamos horarios ni precios porque cambian seguido: antes de ir, confirmá en
         el sitio oficial de cada lugar. Fotos de Wikimedia Commons: <Link to={PHOTO_CREDITS_PATH}>autores y licencias</Link>.
       </p>
+      <Faq items={lugaresRespuesta().faq} />
       <TypeLinks />
       <BarrioLinks />
 

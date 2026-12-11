@@ -39,6 +39,9 @@ export function FechasQueVienen({ today, excluir, titulo = 'Fechas que vienen', 
           <li key={c.key}>{c}</li>
         ))}
       </ul>
+      <p>
+        <Link to="/agenda/findes-largos">Todos los fines de semana largos</Link>
+      </p>
     </nav>
   );
 }

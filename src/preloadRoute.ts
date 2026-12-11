@@ -51,6 +51,9 @@ export async function preloadRoute(path: string): Promise<void> {
     case 'salida':
       ssrComponents.Salida = (await import('./pages/SalidaPage')).SalidaPage;
       return;
+    case 'findes-largos':
+      ssrComponents.FindesLargos = (await import('./pages/FindesLargosPage')).FindesLargosPage;
+      return;
     case 'visit':
       ssrComponents.Visit = (await import('./pages/VisitPage')).VisitPage;
       return;
@@ -94,9 +97,11 @@ export async function preloadRoute(path: string): Promise<void> {
     case 'agenda':
       ssrComponents.Nearby = (await import('./pages/AgendaNearby')).AgendaNearby;
       ssrComponents.Fechas = (await import('./components/FechasQueVienen')).FechasQueVienen;
+      ssrComponents.ResumenAgenda = (await import('./components/ResumenLanding')).ResumenAgenda;
       return;
     case 'category':
       ssrComponents.Nearby = (await import('./pages/AgendaNearby')).AgendaNearby;
+      ssrComponents.ResumenAgenda = (await import('./components/ResumenLanding')).ResumenAgenda;
       return;
     case 'map':
       ssrComponents.Map = (await import('./pages/MapPage')).MapPage;

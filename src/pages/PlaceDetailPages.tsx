@@ -20,7 +20,8 @@ import { barriosVecinos, barrioCentro, barrioIntroDe, barrioPaginaDeSlug, km, km
 import { PLACES, PLACES_PATH, barrioPath, placeMapUrl, placePath, type Place } from '../places/places';
 import { EN_PLACE_SLUGS } from '../places/enIds';
 import { placeImage } from '../places/paths';
-import { TYPE_PAGES, placesOfType, typeFaq, typeGroup, typePageBySlug, typePageOf, typePath, type TypePage } from '../places/typePages';
+import { tipoFaq, tipoRespuesta } from '../places/respuestas';
+import { TYPE_PAGES, placesOfType, typeGroup, typePageBySlug, typePageOf, typePath, type TypePage } from '../places/typePages';
 import { CombineNearby } from '../components/CombineNearby';
 import { nearbyCombos, placeCoords } from '../places/nearby';
 import { INTENCIONES, PLANES_PATH, planPath, planSets } from '../planes/planes';
@@ -180,7 +181,7 @@ function GuidesList({ posts }: { posts: Post[] }) {
 
 const FAQ_VISIBLES = 2;
 
-function Faq({ items }: { items: Array<{ q: string; a: string }> }) {
+export function Faq({ items }: { items: Array<{ q: string; a: string }> }) {
   return (
     <section className="detail-section" aria-labelledby="faq-lugar">
       <h2 id="faq-lugar">Preguntas frecuentes</h2>
@@ -532,7 +533,8 @@ function TypePageView({ t }: { t: TypePage }) {
     <article className="place-detail">
       <Breadcrumbs trail={[['Lugares', PLACES_PATH], [t.short, typePath(t.slug)]]} />
       <PageHeading title={t.title} />
-      <p className="lead">{t.intro}</p>
+      <p className="lead agenda-summary">{tipoRespuesta(t)}</p>
+      <p>{t.intro}</p>
       <p className="card-actions">
         <Link to={`/mapa?tipo=${typeGroup(t)}`} className="btn btn--secondary" data-ev="explore" data-ev-id="mapa" data-ev-label={`tipo-${t.slug}`}>
           Ver en el mapa
@@ -551,7 +553,7 @@ function TypePageView({ t }: { t: TypePage }) {
         </ul>
       </section>
       <p className="agenda-source">No publicamos horarios ni precios porque cambian seguido: antes de ir, confirmá en el sitio oficial de cada lugar.</p>
-      <Faq items={typeFaq(t)} />
+      <Faq items={tipoFaq(t)} />
       <nav className="barrio-links" aria-labelledby="otros-tipos">
         <h2 id="otros-tipos" className="section-title">
           Más listas
