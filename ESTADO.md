@@ -62,6 +62,10 @@ Horas de Buenos Aires (UTC−3).
   (`?equipo=1`) ya no carga GA. +9 planes oficiales para 24, 25, 31 y 1/1 (Año Nuevo 8→10). Falta: más planes para el 1/1.
 - **11/12 — QA del celular de PRO-03 (claro y oscuro):** /guardadas decía "no guardaste ningún plan" con algo guardado y el
   botón flotante tapaba acciones; arreglado con test. /arma-tu-salida e /ideas, sin hallazgos.
+- **11/12 — TikTok en bandeja:** el turno anota si TikTok bajó el envío (`estado`, `fail_reason`). 15:30 →
+  `SEND_TO_USER_INBOX` (llegó), pero el dueño no ve la notificación; el de las 12:30 sí se publicó (13:46). 👤 Elegir:
+  seguir en bandeja (revisar la cuenta y las notificaciones del teléfono) o ir a publicación directa con empresa
+  (`docs/TIKTOK_AUDITORIA.md`). Mientras tanto, cada video está en `www.chehagamos.com/redes/v/<pieza>.mp4`.
 - **11/12 — Canónicas duplicadas** (PR #11; la otra ficha hace 301). 👤 Falta "Validar corrección" en Search Console.
 - **11/12 — Famoso por barrio:** feedback del dueño aplicado en tres vueltas (puntaje, rondas, "¿Quién soy?" con hitos
   reales de Wikipedia, inicio corto en el celular) y "jugo" estilo Duolingo (botones 3D, confeti, rachas; aprobado por el
