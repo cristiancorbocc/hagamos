@@ -22,7 +22,7 @@ import {
   // @ts-expect-error módulo .mjs sin tipos
 } from '../../scripts/social/tiktok-empresa.mjs';
 // @ts-expect-error módulo .mjs sin tipos
-import { engagementOf, ttMotivo } from '../../scripts/social/publish.mjs';
+import { engagementOf, ttEstado, ttMotivo } from '../../scripts/social/publish.mjs';
 // @ts-expect-error módulo .mjs sin tipos
 import { findSecrets } from '../../scripts/security/gate.mjs';
 
@@ -275,5 +275,24 @@ describe('TikTok directo: el control de seguridad', () => {
     expect(nombres('TIKTOK_EMPRESA_' + 'SECRET=')).toEqual([]);
     expect(nombres('TIKTOK_EMPRESA_' + 'SECRET: ${{ secrets.TIKTOK_EMPRESA_' + 'SECRET }}')).toEqual([]);
     expect(nombres('Cargá `TIKTOK_EMPRESA_' + 'REFRESH_TOKEN`: lo copia el script al portapapeles.')).toEqual([]);
+  });
+});
+
+describe('TikTok bandeja: estado del envío (dueño 11/12: "no tengo el video")', () => {
+  const respuestas = (...lista: object[]) => {
+    let i = 0;
+    return async () => ({ data: lista[Math.min(i++, lista.length - 1)] });
+  };
+  it('espera mientras procesa y devuelve el estado final', async () => {
+    const e = await ttEstado('id', 't', { espera: 0, pedir: respuestas({ status: 'PROCESSING_DOWNLOAD' }, { status: 'SEND_TO_USER_INBOX' }) });
+    expect(e.status).toBe('SEND_TO_USER_INBOX');
+  });
+  it('anota el motivo si TikTok no pudo bajar el video', async () => {
+    const e = await ttEstado('id', 't', { espera: 0, pedir: respuestas({ status: 'FAILED', fail_reason: 'file_format_check_failed' }) });
+    expect(e).toEqual({ status: 'FAILED', fail_reason: 'file_format_check_failed' });
+  });
+  it('no se cuelga si la consulta falla', async () => {
+    const e = await ttEstado('id', 't', { intentos: 2, espera: 0, pedir: async () => { throw new Error('caído'); } });
+    expect(e.status).toBe('SIN_DATO');
   });
 });

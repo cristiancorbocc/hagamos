@@ -298,6 +298,26 @@ export function ttMotivo(e) {
   return e?.message ?? String(e);
 }
 
+/**
+ * Estado del envío a la bandeja (dueño, 11/12/2026: "no tengo el video en TikTok"). Que TikTok acepte el envío no
+ * quiere decir que haya bajado el video: lo baja después y puede fallar. Se consulta hasta que deja de procesar
+ * (≤ 2 min) y se anota; SEND_TO_USER_INBOX = llegó a la notificación de la bandeja, FAILED trae el motivo.
+ */
+export async function ttEstado(publishId, token, { intentos = 12, espera = 10_000, pedir = api } = {}) {
+  let ultimo = { status: 'SIN_DATO' };
+  for (let i = 0; i < intentos; i++) {
+    try {
+      const { data } = await pedir(`${TT}/v2/post/publish/status/fetch/`, { method: 'POST', token, json: { publish_id: publishId } });
+      ultimo = { status: data?.status ?? 'SIN_DATO', ...(data?.fail_reason ? { fail_reason: data.fail_reason } : {}) };
+      if (!String(ultimo.status).startsWith('PROCESSING')) return ultimo;
+    } catch (e) {
+      ultimo = { status: 'SIN_DATO', error: String(e.message).slice(0, 160) };
+    }
+    if (i < intentos - 1) await new Promise((r) => setTimeout(r, espera));
+  }
+  return ultimo;
+}
+
 async function ttPublish(post, images, token, videoUrl) {
   if (post.tiktok.format === 'video') {
     // El mismo video del reel: TikTok lo baja del sitio (dominio verificado).
@@ -812,6 +832,8 @@ export async function main() {
   const state = readJson(statePath, {});
   const report = [];
   const failures = [];
+  // Estado de los envíos a la bandeja de TikTok: se consulta en paralelo y se espera al final, sin atrasar a las otras redes.
+  const estadosTT = [];
   // Avisos en amarillo: se ven en la corrida pero no la ponen en rojo (el tope de subidas del canal de YouTube).
   const avisos = [];
   if (paused) {
@@ -1012,9 +1034,18 @@ export async function main() {
           const tok = (ttTok ??= await ttTokenGuardado());
           if (video && !existsSync(videoFile)) throw new Error('falta el video del día');
           await waitForUrls(video ? [videoUrl] : images, tamVideo);
-          anotar('tiktok', await ttPublish(post, images, tok.access_token, videoUrl));
+          const envio = await ttPublish(post, images, tok.access_token, videoUrl);
+          anotar('tiktok', envio);
           writeJson('content/social/datos/tiktok.json', await ttSync(tok.access_token));
-          report.push(`TikTok enviado (a la bandeja: falta tocar Publicar en TikTok)${motivoDirecto ? `; el directo falló: ${motivoDirecto}` : ''}`);
+          report.push(`TikTok enviado (a la bandeja: falta tocar Publicar desde la notificación de TikTok)${motivoDirecto ? `; el directo falló: ${motivoDirecto}` : ''}`);
+          const que = video ? 'el video' : 'las fotos';
+          estadosTT.push(
+            ttEstado(envio.publish_id, tok.access_token).then((estado) => {
+              anotar('tiktok', { ...envio, estado: estado.status, ...(estado.fail_reason ? { fail_reason: estado.fail_reason } : {}) });
+              if (estado.status === 'FAILED') failures.push(`TikTok (${stem}): aceptó el envío pero no pudo bajar ${que} (${estado.fail_reason ?? 'sin motivo'})`);
+              else report.push(`TikTok (${stem}): estado de la bandeja ${estado.status}`);
+            }),
+          );
         } catch (e) {
           failures.push(`TikTok: ${ttMotivo(e)}${motivoDirecto ? ` (antes falló el directo: ${motivoDirecto})` : ''}`);
         }
@@ -1294,6 +1325,7 @@ export async function main() {
     for (const [red, n] of Object.entries(enviadas)) if (n) report.push(`${red}: ${n} respuestas enviadas`);
   }
 
+  await Promise.all(estadosTT);
   if (!DRY) writeJson(statePath, state);
   log(report.join('\n'));
   if (avisos.length) log(`Avisos:\n- ${avisos.join('\n- ')}`);
