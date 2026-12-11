@@ -37,6 +37,11 @@ export const youtubeLink = (link) => linkMedido(link, 'youtube');
 export function youtubeText(post) {
   const isVideo = post.instagram?.format === 'reel' || post.tiktok?.format === 'video';
   if (!isVideo) return null;
+  // Pieza del dueño (11/12/2026): título y descripción tal cual; video normal sin #Shorts.
+  if (post.piezaDelDueno && post.youtube?.title && post.youtube?.description) {
+    const normal = post.youtube.formato === 'normal';
+    return { title: normal ? post.youtube.title.slice(0, 100) : `${cortarPorPalabra(post.youtube.title.replace(/\s*#shorts/gi, ''), 100 - ' #Shorts'.length)} #Shorts`, description: post.youtube.description };
+  }
   const base = post.youtube?.title ?? post.tiktok?.title ?? post.slides?.[0]?.title ?? 'Che, hagamos';
   // El #Shorts va una sola vez, aunque el título propio ya lo traiga.
   // Buenas prácticas (08/12/2026): el título se corta por palabra (nunca "Recol #Shorts") y entra en los 100 de YouTube.

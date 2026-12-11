@@ -1,0 +1,50 @@
+{
+  "date": "2026-12-12",
+  "publishAt": "19:00",
+  "pillar": "Presentación",
+  "estilo": "naranja",
+  "link": "https://www.chehagamos.com/",
+  "music": "ninguna",
+  "sources": [
+    "public/redes/v/presentacion-9x16.mp4"
+  ],
+  "slides": [
+    {
+      "kind": "cover",
+      "title": "Qué hacer en Buenos Aires hoy",
+      "subtitle": "Che, hagamos"
+    },
+    {
+      "kind": "closing",
+      "title": "Gratis, en chehagamos.com",
+      "subtitle": "Sin cuenta y sin descargas"
+    }
+  ],
+  "piezaDelDueno": {
+    "aprobada": "2026-12-11",
+    "que": "Dueño, 11/12/2026: al día siguiente, el video de presentación con Albus otra vez como reel de Instagram para más difusión (versión en zona segura)."
+  },
+  "instagram": {
+    "format": "reel",
+    "caption": "Che, hagamos: qué hacer en Buenos Aires hoy. Gratis, en chehagamos.com\nMúsica: “Happy Alley”, Kevin MacLeod, CC BY 4.0"
+  },
+  "facebook": {
+    "skip": true
+  },
+  "youtube": {
+    "skip": true
+  },
+  "threads": {
+    "skip": true
+  },
+  "pinterest": {
+    "skip": true
+  },
+  "x": {
+    "skip": true
+  },
+  "portada": {
+    "familia": "B",
+    "variante": "tipo-naranja"
+  }
+}

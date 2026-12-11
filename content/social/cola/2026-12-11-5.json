@@ -1,0 +1,48 @@
+{
+  "date": "2026-12-11",
+  "publishAt": "20:30",
+  "pillar": "Presentación",
+  "estilo": "noche",
+  "link": "https://www.chehagamos.com/",
+  "music": "ninguna",
+  "sources": [
+    "public/redes/v/presentacion-9x16.mp4"
+  ],
+  "slides": [
+    {
+      "kind": "cover",
+      "title": "Qué hacer en Buenos Aires hoy",
+      "subtitle": "Che, hagamos"
+    },
+    {
+      "kind": "closing",
+      "title": "Gratis, en chehagamos.com",
+      "subtitle": "Sin cuenta y sin descargas"
+    }
+  ],
+  "piezaDelDueno": {
+    "aprobada": "2026-12-11",
+    "que": "Dueño, 11/12/2026: volver a subir a TikTok el video de presentación con Albus respetando la zona segura (video reencuadrado dentro de la zona segura de TikTok y Reels)."
+  },
+  "tiktok": {
+    "format": "video",
+    "title": "Qué hacer en Buenos Aires hoy. chehagamos.com",
+    "caption": "Qué hacer en Buenos Aires hoy. chehagamos.com"
+  },
+  "youtube": {
+    "skip": true
+  },
+  "threads": {
+    "skip": true
+  },
+  "pinterest": {
+    "skip": true
+  },
+  "x": {
+    "skip": true
+  },
+  "portada": {
+    "familia": "C",
+    "variante": "contraste-noche"
+  }
+}

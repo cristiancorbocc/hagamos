@@ -588,6 +588,13 @@ const ytPedirSubida = (meta, largo, token) =>
   });
 const ytMotivo = async (res) => (await res.json().catch(() => ({}))).error?.message ?? res.status;
 
+/** YouTube normal (dueño, 11/12/2026: «que suba todo a YouTube, no solamente Shorts»): una pieza del dueño puede
+ * pedir "youtube": { "formato": "normal", "video": "public/redes/v/<nombre>.mp4" } (16:9, con su sello); si no, el
+ * Short de siempre con el video de la pieza. */
+export const ytNormal = (post) => Boolean(post?.piezaDelDueno && post.youtube?.formato === 'normal' && /^public\/redes\/v\/[a-z0-9-]+\.mp4$/.test(post.youtube.video ?? ''));
+export const ytArchivo = (post, videoFile) => (ytNormal(post) ? post.youtube.video : videoFile);
+export const ytUrl = (post, id) => (ytNormal(post) ? `https://www.youtube.com/watch?v=${id}` : `https://www.youtube.com/shorts/${id}`);
+
 export async function ytUpload(post, videoFile, token, stem) {
   const bytes = readFileSync(videoFile);
   const pedida = env.YT_PRIVACY || 'public';
@@ -612,7 +619,7 @@ export async function ytUpload(post, videoFile, token, stem) {
   const requested = meta.status.privacyStatus;
   const check = await api(`${YT}/youtube/v3/videos?part=status&id=${data.id}`, { token }).catch(() => null);
   const privacy = check?.items?.[0]?.status?.privacyStatus ?? data.status?.privacyStatus ?? requested;
-  return { id: data.id, url: `https://www.youtube.com/shorts/${data.id}`, privacy, requested, locked: privacy !== requested, at: new Date().toISOString(), ...(sinHuella ? { sinHuella } : {}) };
+  return { id: data.id, url: ytUrl(post, data.id), privacy, requested, locked: privacy !== requested, at: new Date().toISOString(), ...(sinHuella ? { sinHuella } : {}) };
 }
 
 /** Tope de subidas por día. Causa raíz de "en YouTube no sale" (dueño, 07/12/2026 noche): el código creía que cada
@@ -1083,7 +1090,7 @@ export async function main() {
       anotar('youtube', { omitido: perdidaYt, at: new Date().toISOString() });
       failures.push(`YouTube (${stem}): ${perdidaYt}`);
     }
-    const dYt = decidirYoutube(post, published, now, { hayVideo: existsSync(videoFile), atrasadasEnCorrida: ytAtrasadas, quedanHoy: ytLeft(state, ytQuotaDay()), esperandoAuditoria: Boolean(state.ytLocked) });
+    const dYt = decidirYoutube(post, published, now, { hayVideo: existsSync(ytArchivo(post, videoFile)), atrasadasEnCorrida: ytAtrasadas, quedanHoy: ytLeft(state, ytQuotaDay()), esperandoAuditoria: Boolean(state.ytLocked) });
     if (dYt?.sube && ytCortado) report.push(`YouTube (${stem}): queda para la corrida siguiente (YouTube cortó las subidas en esta)`);
     else if (dYt && !DRY && !ytReady()) report.push(`YouTube (${stem}): faltan las credenciales (YT_CLIENT_ID, YT_CLIENT_SECRET, YT_REFRESH_TOKEN)`);
     else if (dYt && !dYt.sube) (dYt.falla ? failures : report).push(`YouTube (${stem}): ${dYt.motivo}`);
@@ -1098,7 +1105,7 @@ export async function main() {
             post,
             published,
             canal: async () => (ytVideos ??= await ytCanal(tok).catch((e) => (report.push(`Aviso: YouTube sin la lista del canal (${String(e.message).slice(0, 120)}): se compara por título con los datos de la corrida anterior`), ytCanalDeDatos()))),
-            subir: () => ytUpload(post, videoFile, tok, stem),
+            subir: () => ytUpload(post, ytArchivo(post, videoFile), tok, stem),
             ajenos: (ytAjenos ??= youtubeDeRegistros()),
           });
           anotar('youtube', yt.subio && salio(yt.registro) ? conTextoFinal(yt.registro, youtubeText(post)?.description) : yt.registro);
@@ -1114,7 +1121,7 @@ export async function main() {
             // video ya está publicado igual. Quedan en el archivo; a main las sube el paso "Guardar el registro".
             const extra = {};
             const portadaYt = `public/redes/p/${stem}/portada.jpg`;
-            if (existsSync(portadaYt)) extra.portada = await ytThumbnail(up.id, portadaYt, tok).then(() => true).catch((e) => (report.push(`YouTube: miniatura no aplicada (${e.message})`), false));
+            if (!ytNormal(post) && existsSync(portadaYt)) extra.portada = await ytThumbnail(up.id, portadaYt, tok).then(() => true).catch((e) => (report.push(`YouTube: miniatura no aplicada (${e.message})`), false));
             extra.lista = await ytSumarALista(post, up.id, tok).catch((e) => (report.push(`YouTube: no se sumó a la lista (${e.message})`), null));
             published.youtube = { ...published.youtube, ...extra };
             writeJson(pubPath, published);

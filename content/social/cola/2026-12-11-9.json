@@ -7,7 +7,7 @@
   "music": "ninguna",
   "piezaDelDueno": {
     "aprobada": "2026-12-11",
-    "que": "Video de presentación con Albus (public/redes/v/presentacion-9x16.mp4) y textos aprobados por el dueño el 11/12/2026; YouTube va aparte en 16:9, no como Short."
+    "que": "Video de presentación con Albus y textos aprobados por el dueño el 11/12/2026; en YouTube va el 16:9 como video normal (dueño, 11/12: «que suba todo a YouTube, no solamente Shorts»)."
   },
   "sources": [
     "public/redes/v/presentacion-9x16.mp4"
@@ -37,7 +37,10 @@
     "caption": "Qué hacer en Buenos Aires hoy. chehagamos.com"
   },
   "youtube": {
-    "skip": true
+    "formato": "normal",
+    "video": "public/redes/v/presentacion-16x9.mp4",
+    "title": "Che, hagamos: qué hacer en Buenos Aires hoy",
+    "description": "https://www.chehagamos.com\nMúsica: “Happy Alley”, Kevin MacLeod (incompetech.com), CC BY 4.0"
   },
   "threads": {
     "text": "Qué hacer en Buenos Aires hoy, gratis: chehagamos.com"

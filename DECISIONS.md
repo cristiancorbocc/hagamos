@@ -3,7 +3,10 @@
 ## Video de presentación con Albus y videos hechos afuera del robot (11/12/2026, dueño)
 - Dueño aprobó el 11/12 el video de presentación con Albus (46,8 s; `public/redes/v/presentacion-9x16.mp4` y `-16x9.mp4`, música "Happy Alley", Kevin MacLeod, CC BY 4.0) y pidió publicarlo el 11/12 a las 19:00 en Instagram y Facebook (reel 9:16), TikTok (bandeja) y Threads, con sus textos tal cual (pieza `content/social/cola/2026-12-11-9.json`). Fijarlo en los perfiles y ponerlo de tráiler de YouTube lo hace él desde cada app.
 - "Habilitar robot solo para casos similares a este": videos hechos afuera del robot se habilitan solo cuando el dueño los aprueba. La pieza lleva `piezaDelDueno` (`validate.mjs`: saltea las reglas editoriales, sigue con link, fuentes, "app", 4 h y Threads) y el sello del video, medido con ffprobe, lleva `hechoAfuera` (`calidad.mjs` lo rechaza si la pieza no tiene `piezaDelDueno`). Su texto sale tal cual en Threads y Facebook.
-- YouTube: el robot solo sube Shorts (9:16 con #Shorts). El 16:9 como video normal queda sin subir hasta que el dueño elija (subirlo a mano o cambiar el robot).
+- YouTube (dueño, 11/12: "Necesito que suba todo a YouTube no solamente Shorts" y "Las dos cosas"): una pieza del dueño puede pedir `"youtube": { "formato": "normal", "video": "public/redes/v/….mp4", "title", "description" }`: sube el 16:9 como video normal (sin #Shorts, link watch?v=, sin miniatura vertical), con título y descripción tal cual y su sello medido (1920×1080). La presentación sube así desde la pieza 2026-12-11-9. Los Shorts de cada pieza siguen igual.
+- Zona segura (dueño, 11/12: "vuelvan a subir el vídeo a Tik Tok considerando la safe zone para todo"): el video con Albus se reencuadró con Remotion dentro de la zona segura común de TikTok y Reels (arriba 220, abajo 480, izq 60, der 140) sobre el mismo video desenfocado. Sale a TikTok (bandeja) el 11/12 a las 20:30 (pieza 2026-12-11-5) y como reel de Instagram el 12/12 a las 19:00 (pieza 2026-12-12-5, solo Instagram, "para mayor difusión").
+- El reel del 11/12 ya estaba en el feed de Instagram: el dueño lo fija desde el perfil ("Eso desestima").
+- Threads del 11/12 no salió: rechazó la tarjeta del link a la portada ("Invalid Link Attachment"). Arreglo pendiente de OK del dueño.
 
 ## Monetización: las 3 decisiones (11/12/2026, dueño: "Sí, las 3")
 

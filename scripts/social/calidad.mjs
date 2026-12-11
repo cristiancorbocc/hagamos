@@ -92,5 +92,12 @@ export function qualityProblems(stem, post, root = 'public') {
     // Video hecho afuera del robot (11/12/2026): solo sale si la pieza dice que el dueño lo aprobó (validate.mjs).
     if (sello?.hechoAfuera && !/^\d{4}-\d{2}-\d{2}$/.test(post.piezaDelDueno?.aprobada ?? '')) out.push('el video se hizo afuera del robot y la pieza no tiene "piezaDelDueno" (aprobación del dueño)');
   }
+  // YouTube normal de una pieza del dueño (11/12/2026): el 16:9 también lleva su sello medido.
+  if (post.piezaDelDueno && post.youtube?.formato === 'normal' && !post.youtube.skip) {
+    const v = post.youtube.video ?? '';
+    const s = /^public\/redes\/v\/[a-z0-9-]+\.mp4$/.test(v) ? read(`${root}/${v.slice('public/'.length).replace(/\.mp4$/, '.calidad.json')}`) : null;
+    if (!s) out.push(`YouTube normal: falta el sello del video ${v || '(sin "video")'}`);
+    else if (s.width !== 1920 || s.height !== 1080 || !(s.bitrate >= MIN_BITRATE) || !(s.seconds >= 3)) out.push(`YouTube normal: el video ${v} no mide 1920×1080 con buena calidad`);
+  }
   return [...new Set(out)];
 }
