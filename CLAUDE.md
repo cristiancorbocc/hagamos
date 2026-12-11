@@ -181,6 +181,7 @@ Cada parte del trabajo va al modelo más barato que la hace bien, sin preguntar.
 | UX/UI y código | `docs/UX_UI.md` (agente `guardian-ux`), skills `hagamos-ux-ui`, `web-dev`, `hagamos-engineering`, `hagamos-qa`; `impeccable` solo para mejoras visuales |
 | Agentes, rutinas y horarios | `docs/AGENTES.md`, `ESTADO.md`; coordina todo el `orquestador` (COO, `/orquestar`, `content/orquestador/`) |
 | Propuestas que llegan por mail (difusión) | `docs/PROPUESTAS_DIFUSION.md` (manual de trabajo) |
+| Juegos (`/juegos`) | skill `hagamos-juegos`, `context/juegos-reglas.md` |
 | Motor de crecimiento | skill `daily-product-growth-engine` (`/mejora-diaria`), `context/product-roadmap-log.md` |
 | Decisiones con fecha | `DECISIONS.md` (lo último arriba de cada tema) |
 | Arquitectura y costos | `DIAGNOSTICO_ARQUITECTURA.md` |

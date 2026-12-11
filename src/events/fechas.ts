@@ -27,9 +27,35 @@ export interface FechaEspecial {
    * solo si su fuente lo confirma (`days`, un plan de ese solo día o `abre` en la agenda). Dueño, 09/12/2026.
    */
   estricta?: true;
+  /**
+   * Finde entero (#23, 11/12/2026): `dates` trae el sábado y la página cubre sábado y domingo. Se indexa solo con
+   * MINIMO_ACTIVIDADES planes o más para esos dos días; si no, queda en noindex y fuera del sitemap.
+   */
+  finde?: true;
 }
 
 export const FERIADOS_FUENTE = 'https://www.argentina.gob.ar/feriados';
+
+/** Sábados de enero de 2027: cada uno es la página de su finde (sábado y domingo). */
+const SABADOS_ENERO_2027 = ['2027-01-02', '2027-01-09', '2027-01-16', '2027-01-23', '2027-01-30'] as const;
+const MESES = ['enero', 'febrero', 'marzo', 'abril', 'mayo', 'junio', 'julio', 'agosto', 'septiembre', 'octubre', 'noviembre', 'diciembre'];
+
+/** "el finde del 2 y 3 de enero", "el finde del 30 y 31 de enero": el nombre del finde que arranca ese sábado. */
+const nombreFinde = (sabado: string) => {
+  const d = new Date(`${sabado}T12:00:00Z`);
+  const dom = new Date(d.getTime() + 86_400_000);
+  const mes = (x: Date) => MESES[x.getUTCMonth()]!;
+  return mes(d) === mes(dom)
+    ? `el finde del ${d.getUTCDate()} y ${dom.getUTCDate()} de ${mes(d)}`
+    : `el finde del ${d.getUTCDate()} de ${mes(d)} y ${dom.getUTCDate()} de ${mes(dom)}`;
+};
+
+const FINDES_ENERO: readonly FechaEspecial[] = SABADOS_ENERO_2027.map((sabado) => {
+  const name = nombreFinde(sabado);
+  const dia = (iso: string) => Number(iso.slice(8));
+  const slug = `finde-${dia(sabado)}-y-${dia(sabado) + 1}-de-enero`;
+  return { slug, name, motivo: 'un fin de semana de enero', feriado: false, dates: [sabado], finde: true };
+});
 
 export const FECHAS: readonly FechaEspecial[] = [
   { slug: 'feriado-8-de-diciembre', name: 'el 8 de diciembre', motivo: 'Día de la Inmaculada Concepción de María', feriado: true, dates: ['2026-12-08', '2027-12-08'] },
@@ -40,6 +66,7 @@ export const FECHAS: readonly FechaEspecial[] = [
   { slug: 'dia-de-reyes', name: 'el Día de Reyes', motivo: 'la Epifanía, cuando los chicos esperan a los Reyes Magos', feriado: false, dates: ['2027-01-06', '2028-01-06'] },
   { slug: 'feriado-24-de-marzo', name: 'el 24 de marzo', motivo: 'Día Nacional de la Memoria por la Verdad y la Justicia', feriado: true, dates: ['2027-03-24'] },
   { slug: 'feriado-2-de-abril', name: 'el 2 de abril', motivo: 'Día del Veterano y de los Caídos en la Guerra de Malvinas', feriado: true, dates: ['2027-04-02'] },
+  ...FINDES_ENERO,
 ];
 
 /**
@@ -62,6 +89,9 @@ const sumarDias = (iso: string, n: number) => {
   d.setUTCDate(d.getUTCDate() + n);
   return d.toISOString().slice(0, 10);
 };
+
+/** Lo que mira la página de la fecha: el día, o "sábado..domingo" si es un finde (ver `finde`). */
+export const cuandoDe = (f: FechaEspecial, date: string): string => (f.finde ? `${date}..${sumarDias(date, 1)}` : date);
 
 /** La próxima vez que toca (hoy incluido) o null si la tabla no tiene una fecha futura. */
 export const proximaFecha = (f: FechaEspecial, today: string): string | null => f.dates.find((d) => d >= today) ?? null;
@@ -116,7 +146,7 @@ export function fechaLanding(f: FechaEspecial, today: string): Landing | null {
     description: f.estricta
       ? `Qué hacer ${f.name.startsWith('el ') ? '' : 'en '}${para} en la Ciudad de Buenos Aires${f.feriado ? ' (feriado nacional)' : ''}: solo planes con función confirmada ese día por su fuente oficial, con horario y lugar.`
       : `Actividades para ${para} en la Ciudad de Buenos Aires${f.feriado ? ' (feriado nacional)' : ''}: teatro, música, muestras y paseos, con horario y fuente oficial.`,
-    when: date,
+    when: cuandoDe(f, date),
     fecha: f,
   };
 }
@@ -133,10 +163,10 @@ export const fechaConDia = (f: FechaEspecial, date: string) => `${fechaChip(f)} 
 /** Todas las rutas de fechas (fijas: el router las reconoce siempre). */
 export const FECHA_PATHS = FECHAS.map((f) => `/agenda/${f.slug}`);
 
-/** Fechas que tocan en los próximos DIAS_ANTES días (para el sitemap, la portada y la agenda). */
-export function fechasCercanas(today: string, dias = DIAS_ANTES): Array<{ fecha: FechaEspecial; date: string }> {
+/** Fechas que tocan en los próximos DIAS_ANTES días (para el sitemap, la portada y la agenda). Los findes de enero (`finde`) van aparte: solo se enlazan si tienen planes (`findesListados`). */
+export function fechasCercanas(today: string, dias = DIAS_ANTES, conFindes = false): Array<{ fecha: FechaEspecial; date: string }> {
   const until = sumarDias(today, dias);
-  return FECHAS.map((fecha) => ({ fecha, date: proximaFecha(fecha, today) }))
+  return FECHAS.filter((f) => conFindes || !f.finde).map((fecha) => ({ fecha, date: proximaFecha(fecha, today) }))
     .filter((x): x is { fecha: FechaEspecial; date: string } => x.date !== null && x.date <= until)
     .sort((a, b) => a.date.localeCompare(b.date));
 }
@@ -146,10 +176,43 @@ export function fechasCercanas(today: string, dias = DIAS_ANTES): Array<{ fecha:
  * hay ninguna, igual las `max` próximas, así una fecha que ya pasó siempre deriva a la siguiente.
  */
 export function fechasQueSiguen(today: string, excluir?: string, max = 5): Array<{ fecha: FechaEspecial; date: string }> {
-  const todas = FECHAS.filter((f) => f.slug !== excluir)
+  const todas = FECHAS.filter((f) => f.slug !== excluir && !f.finde)
     .map((fecha) => ({ fecha, date: proximaFecha(fecha, today) }))
     .filter((x): x is { fecha: FechaEspecial; date: string } => x.date !== null)
     .sort((a, b) => a.date.localeCompare(b.date));
   const cerca = todas.filter((x) => x.date <= sumarDias(today, DIAS_ANTES));
   return (cerca.length > 0 ? cerca : todas).slice(0, max);
+}
+
+/** Cuántas semanas antes aparece la cuenta regresiva de la portada (#22). */
+export const DIAS_CUENTA = 30;
+
+export interface Cuenta {
+  fecha: FechaEspecial;
+  /** Días que faltan (0 = es hoy). */
+  dias: number;
+  /** "Faltan 3 días para Navidad" o "Hoy es Navidad". */
+  texto: string;
+}
+
+/**
+ * Cuenta regresiva de la portada (#22, 11/12/2026): hasta el 1/1 cuenta las fechas de fin de año (las estrictas:
+ * Nochebuena, Navidad, el 31 y Año Nuevo). null si no toca ninguna en los próximos DIAS_CUENTA días.
+ */
+export function cuentaRegresiva(today: string): Cuenta | null {
+  const proximas = FECHAS.filter((f) => f.estricta)
+    .map((fecha) => ({ fecha, date: proximaFecha(fecha, today) }))
+    .filter((x): x is { fecha: FechaEspecial; date: string } => x.date !== null)
+    .sort((a, b) => a.date.localeCompare(b.date));
+  const sig = proximas[0];
+  if (!sig) return null;
+  const dias = Math.round((Date.parse(`${sig.date}T12:00:00Z`) - Date.parse(`${today}T12:00:00Z`)) / 86_400_000);
+  if (dias > DIAS_CUENTA) return null;
+  const texto = dias === 0 ? `Hoy es ${sig.fecha.name}` : dias === 1 ? `Falta 1 día para ${sig.fecha.name}` : `Faltan ${dias} días para ${sig.fecha.name}`;
+  return { fecha: sig.fecha, dias, texto };
+}
+
+/** Findes de enero que hoy se indexan (cercanos y con MINIMO_ACTIVIDADES planes o más): los únicos que se enlazan. */
+export function findesListados(today: string, cuenta: (cuando: string) => number): Array<{ fecha: FechaEspecial; date: string }> {
+  return fechasCercanas(today, DIAS_ANTES, true).filter((x) => x.fecha.finde && cuenta(cuandoDe(x.fecha, x.date)) >= MINIMO_ACTIVIDADES);
 }

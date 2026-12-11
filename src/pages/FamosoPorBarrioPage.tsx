@@ -225,9 +225,8 @@ function ConsejoEquipos() {
   return (
     <aside className="juego-consejo" aria-labelledby="juego-consejo-titulo">
       <p id="juego-consejo-titulo" className="juego-consejo-titulo">
-        Consejo: armen equipos mezclados
+        Consejo: equipos mezclados, que sepan de
       </p>
-      <p>Los famosos salen de todos lados. Ganan los equipos donde hay alguien que sabe de cada cosa:</p>
       <ul className="juego-saberes">
         {SABERES.map((x) => (
           <li key={x.id} className={`juego-saber juego-saber--${x.id}`}>
@@ -253,14 +252,27 @@ const nadaQueEscuchar = () => () => {};
  */
 function VideoIntro() {
   const visto = useRef(false);
+  const video = useRef<HTMLVideoElement>(null);
+  const [mirando, setMirando] = useState(false);
+  // Chico al lado del título (dueño, 11/12/2026: la pantalla de inicio era muy larga); al tocarlo se ve grande.
+  const mirar = () => {
+    const v = video.current;
+    if (!v) return;
+    setMirando(true);
+    void v.play().catch(() => {});
+    const grande = v as HTMLVideoElement & { webkitEnterFullscreen?: () => void };
+    if (v.requestFullscreen) void v.requestFullscreen().catch(() => {});
+    else grande.webkitEnterFullscreen?.();
+  };
   return (
     <section className="juego-video" aria-labelledby="juego-video-titulo">
       <h2 id="juego-video-titulo" className="section-title">
         Mirá cómo se juega <span className="juego-nota">(menos de 4 minutos)</span>
       </h2>
       <video
+        ref={video}
         className="juego-video-player"
-        controls
+        controls={mirando}
         playsInline
         preload="none"
         poster={FAMOSO_VIDEO.poster}
@@ -275,6 +287,11 @@ function VideoIntro() {
         <source src={FAMOSO_VIDEO.src} type="video/mp4" />
         <track kind="captions" src={FAMOSO_VIDEO.subtitulos} srcLang="es" label="Español" />
       </video>
+      {!mirando && (
+        <button type="button" className="juego-video-play" onClick={mirar} aria-label="Ver el video de cómo se juega">
+          <span aria-hidden="true">▶</span>
+        </button>
+      )}
       <p>
         <a href="#armar-partida">Ya sé jugar: armar la partida</a>
       </p>
@@ -308,9 +325,7 @@ function Armado({ inicial, guardada, onEmpezar, onRetomar, onDescartar }: { inic
       <header className="juego-tapa">
         <p className="eyebrow">Juegos · para jugar en grupo</p>
         <PageHeading title="Famoso por barrio" />
-        <p className="lead lead--small">
-          {FAMOSOS.length} famosos nacidos en la Ciudad de Buenos Aires. ¿De qué barrio son? ¿Cuándo nacieron? ¿Quién es por las pistas? De 2 a 4 equipos, en una sola pantalla que ve toda la mesa.
-        </p>
+        <p className="lead lead--small">¿De qué barrio son, cuándo nacieron y quién es por las pistas? En una sola pantalla que ve toda la mesa.</p>
         <ul className="juego-tapa-datos" aria-label="El juego en números">
           <li>
             <strong>2 a 4</strong> equipos
@@ -357,7 +372,7 @@ function Armado({ inicial, guardada, onEmpezar, onRetomar, onDescartar }: { inic
           {equipos.map((e, i) => (
             <div className={`juego-equipo juego-c-${e.color}`} key={i}>
               <label className="juego-campo">
-                <span>Nombre del equipo {i + 1}</span>
+                <span className="visually-hidden">Nombre del equipo {i + 1}</span>
                 <input value={e.nombre} maxLength={24} required onChange={(ev) => cambiar(i, { nombre: ev.target.value })} />
               </label>
               <div className="juego-colores" role="radiogroup" aria-label={`Color del equipo ${i + 1}`}>
@@ -394,8 +409,7 @@ function Armado({ inicial, guardada, onEmpezar, onRetomar, onDescartar }: { inic
         </fieldset>
 
         <fieldset disabled={!listo}>
-          <legend className="section-title">2. Preguntas por equipo en cada ronda</legend>
-          <p className="juego-nota">Todos los equipos juegan la misma cantidad.</p>
+          <legend className="section-title">2. Preguntas por equipo y ronda</legend>
           <div className="juego-opciones-fila">
             {([2, 3, 4] as const).map((n) => (
               <button type="button" key={n} className="btn btn--chip" aria-pressed={preguntas === n} onClick={() => setPreguntas(n)}>
@@ -407,15 +421,23 @@ function Armado({ inicial, guardada, onEmpezar, onRetomar, onDescartar }: { inic
         </fieldset>
 
         <fieldset disabled={!listo}>
-          <legend className="section-title">3. Tiempo para responder</legend>
-          <p className="juego-nota">El mismo para todos, toda la partida.</p>
+          <legend className="section-title">3. Segundos para responder</legend>
           <div className="juego-opciones-fila">
             {([30, 60, 90] as const).map((t) => (
-              <button type="button" key={t} className="btn btn--chip" aria-pressed={tiempo === t} onClick={() => setTiempo(t)}>
-                {t} segundos{t === 60 ? ' (recomendado)' : ''}
+              <button
+                type="button"
+                key={t}
+                className="btn btn--chip"
+                aria-pressed={tiempo === t}
+                aria-label={`${t} segundos${t === 60 ? ' (recomendado)' : ''}`}
+                onClick={() => setTiempo(t)}
+              >
+                {t}
+                {t === 60 ? ' (recomendado)' : ''}
               </button>
             ))}
           </div>
+          <p className="juego-nota">Los mismos para todos los equipos, toda la partida.</p>
         </fieldset>
 
         <p className="juego-duracion" aria-live="polite">

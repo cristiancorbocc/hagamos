@@ -107,9 +107,14 @@ export function filterRange(filter: AgendaFilter, today: string): [string, strin
   }
 }
 
-/** Rango de un “cuándo”: el del atajo o el día elegido. */
+/** Un finde entero de una página de fecha: "2027-01-02..2027-01-03" (sábado y domingo). */
+export const isRango = (when: When): boolean => /^\d{4}-\d{2}-\d{2}\.\.\d{4}-\d{2}-\d{2}$/.test(when);
+
+/** Rango de un “cuándo”: el del atajo, el día elegido o el finde de una página de fecha. */
 export function whenRange(when: When, today: string): [string, string] {
-  return isPreset(when) ? filterRange(when, today) : [when, when];
+  if (isPreset(when)) return filterRange(when, today);
+  if (isRango(when)) return [when.slice(0, 10), when.slice(12)];
+  return [when, when];
 }
 
 export function filterEvents(

@@ -1,5 +1,5 @@
-import { AGENDA_EVENTS, formatDay } from '../events/agenda';
-import { conDia, fechaChip, fechasCercanas, fechasQueSiguen } from '../events/fechas';
+import { AGENDA_EVENTS, filterEvents, formatDay } from '../events/agenda';
+import { conDia, fechaChip, fechasCercanas, fechasQueSiguen, findesListados } from '../events/fechas';
 import { Link } from '../router';
 
 /**
@@ -10,12 +10,17 @@ import { Link } from '../router';
  *   - bloque: con título (portada y páginas de fecha).
  */
 export function FechasQueVienen({ today, excluir, titulo = 'Fechas que vienen', donde, fila = false }: { today: string; excluir?: string; titulo?: string; donde: string; fila?: boolean }) {
-  const items = excluir ? fechasQueSiguen(today, excluir) : fechasCercanas(today);
+  // Los findes de enero solo se enlazan con planes de sobra (los mismos que entran al sitemap), los dos más cercanos.
+  const findes = findesListados(today, (cuando) => filterEvents(AGENDA_EVENTS, cuando, today).length)
+    .filter((x) => x.fecha.slug !== excluir)
+    .slice(0, 2);
+  const items = [...(excluir ? fechasQueSiguen(today, excluir) : fechasCercanas(today)), ...findes];
   // Sin agenda cargada (o sin fechas cerca) no se muestra nada: nunca una fila vacía.
   if (items.length === 0 || AGENDA_EVENTS.length === 0) return null;
   const chips = items.map(({ fecha, date }) => (
     <Link key={fecha.slug} to={`/agenda/${fecha.slug}`} className="btn btn--chip" data-ev="explore" data-ev-id={`fecha-${fecha.slug}`} data-ev-label={donde}>
-      {fechaChip(fecha)} · {conDia(fecha) ? formatDay(date).split(',')[0] : formatDay(date)}
+      {fechaChip(fecha)}
+      {fecha.finde ? '' : ` · ${conDia(fecha) ? formatDay(date).split(',')[0] : formatDay(date)}`}
     </Link>
   ));
   if (fila)

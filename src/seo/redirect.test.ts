@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { AGENDA_REDIRECCIONES_PATH, canonicalRedirect, copiaVisible, LINKS_BIO, linkDeBio, linkDePost, onRequest, UTM_POSTS, type ContextoPages } from '../../functions/_middleware';
+import { AGENDA_REDIRECCIONES_PATH, AGENDA_TERMINADAS, canonicalRedirect, copiaVisible, eventoTerminado, LINKS_BIO, linkDeBio, linkDePost, onRequest, UTM_POSTS, type ContextoPages } from '../../functions/_middleware';
 import { SITE_URL } from '../config/site';
 
 // Links cortos de las bios (dueño, 09/12/2026: «quedan horribles las utms en el link de las bios»).
@@ -266,5 +266,42 @@ describe('links de los posts: /fb/<ruta>, /th/<ruta> y /yt/<ruta> van con 302 a 
     expect(await ir('/yt/lugares/el-globo')).toBe(`${SITIO}/lugares/el-globo?${YT}`);
     expect(linkDeBio(`${SITIO}/fb/lugares/el-globo`)).toBeNull();
     expect(linkDeBio(`${SITIO}/yt/lugares/el-globo`)).toBeNull();
+  });
+});
+
+// Eventos terminados que Google seguía mostrando (propuesta del 11/12/2026).
+describe('evento terminado de la lista: 301 a la ficha del lugar o a la agenda', () => {
+  const SITIO = 'https://www.chehagamos.com';
+
+  it('cada evento de la lista va a su destino, con los mismos parámetros y en la misma vista previa', () => {
+    expect(eventoTerminado(`${SITIO}/agenda/cur-cine-bajo-las-estrellas-parque-memoria-2026`)).toBe(`${SITIO}/lugares/parque-memoria`);
+    expect(eventoTerminado(`${SITIO}/agenda/cur-don-olimpio-parque-centenario/?utm_source=google`)).toBe(`${SITIO}/lugares/parque-centenario?utm_source=google`);
+    expect(eventoTerminado(`${SITIO}/agenda/tba-xwtlhs`)).toBe(`${SITIO}/agenda/zona/centro`);
+    expect(eventoTerminado('https://abc123.hagamos.pages.dev/agenda/cur-corrientes-24hs-diciembre-2026')).toBe('https://abc123.hagamos.pages.dev/agenda/zona/centro');
+  });
+
+  it('todos los destinos de la lista son rutas internas válidas', () => {
+    for (const id of Object.keys(AGENDA_TERMINADAS)) expect(eventoTerminado(`${SITIO}/agenda/${id}`), id).not.toBeNull();
+  });
+
+  it('solo fichas de la lista: todo lo demás no se toca', () => {
+    for (const ruta of ['/agenda/cur-otra', '/agenda', '/lugares/tba-xwtlhs', '/agenda/zona/tba-xwtlhs', '/agenda/TBA-XWTLHS', '/agenda/constructor', '/agenda/__proto__', '/agenda/tba-xwtlhs.html']) {
+      expect(eventoTerminado(`${SITIO}${ruta}`), ruta).toBeNull();
+    }
+  });
+
+  it('sin redirección abierta: un destino que no es una ruta interna de /lugares o /agenda nunca se usa', () => {
+    for (const malo of ['//evil.example', 'https://evil.example/x', '/\\evil.example', '/lugares/../../x', '/lugares/x/', '/blog/x', '/lugares', 'lugares/x', '/lugares/X', '/lugares/x%2F', '', 42, null, { ruta: '/lugares/x' }]) {
+      expect(eventoTerminado(`${SITIO}/agenda/tba-x`, { 'tba-x': malo }), String(malo)).toBeNull();
+    }
+  });
+
+  it('onRequest: solo cuando la ficha da 404, con 301', async () => {
+    const pedir = (status: number) =>
+      onRequest({ request: new Request(`${SITIO}/agenda/cur-cine-bajo-las-estrellas-parque-memoria-2026`), next: async () => new Response('x', { status }) });
+    const res = await pedir(404);
+    expect(res.status).toBe(301);
+    expect(res.headers.get('Location')).toBe(`${SITIO}/lugares/parque-memoria`);
+    expect((await pedir(200)).status).toBe(200);
   });
 });

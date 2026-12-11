@@ -85,6 +85,7 @@ const post: Post = {
     },
     { type: 'plans', audience: 'friends', setting: 'home', limit: 3 },
     { type: 'cta', to: '/agenda', label: 'Ver toda la agenda del fin de semana' },
+    { type: 'cta', to: '/blog/piletas-en-buenos-aires-para-pasar-el-dia', label: 'Ver las piletas para pasar el día' },
     {
       type: 'faq',
       items: [

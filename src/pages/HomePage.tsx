@@ -1,4 +1,5 @@
 import { ExploreTiles } from '../components/ExploreTiles';
+import { CuentaRegresiva } from '../components/CuentaRegresiva';
 import { InstallApp } from '../components/InstallApp';
 import { HomeWeather } from './HomeWeather';
 import { VolverASalida } from '../components/VolverASalida';
@@ -76,6 +77,7 @@ export function HomePage() {
           <div>
             <PageHeading title="Che, ¿qué hacemos hoy?" className="display" />
             <p className="lead">Decime con quién salís y te tiro tres planes al toque. Sin registrarte, sin vueltas.</p>
+            <CuentaRegresiva />
             <ul className="hero-stats" aria-label="Planes en la guía">
               {stats.map((s) => (
                 <li key={s.ev}>

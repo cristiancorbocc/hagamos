@@ -18,6 +18,23 @@
 - **Pendiente del dueño:** después de publicar, en Search Console → Indexación de páginas → el motivo "Duplicada:
   Google ha elegido…" → "Validar corrección".
 
+## SEO: títulos para fichas con apariciones y cero clics, y 301 de eventos terminados (11/12/2026, dueño)
+
+- El dueño pidió preparar el cambio (rama `seo/titulos-sin-clics`, PR #10) y el mismo 11/12 aprobó publicarlo.
+- Datos: Search Console del 11/11 al 09/12 (`content/analytics/latest.json`, `nearTop`). Cinco fichas aparecían en
+  Google sin un solo clic: Lacadé (búsqueda "bodegón de Racing"), Al Fondo Bar, Bodegón del Club 17 de Agosto, Club
+  Chacabuco y Café Berlín.
+- **Títulos y descripciones:** cada ficha lleva un título que repite lo que la gente busca (lugar, barrio, qué la
+  distingue) y una descripción propia de unos 150 caracteres en `PLACE_SEO_DESCRIPTIONS` (`src/seo/quickWins.ts`).
+  Sin descripción propia, sigue la automática recortada a 160. Solo se dice lo que confirma la ficha.
+- **Eventos terminados:** Cine bajo las estrellas (Parque de la Memoria), Don Olimpio (Parque Centenario) y Corrientes
+  24 hs seguían apareciendo con la página dando 404. Ahora van con 301 a lo más cercano que sigue vivo: la ficha del
+  parque, y para Corrientes 24 hs (sin ficha de lugar) la agenda del centro. Lista cerrada `AGENDA_TERMINADAS` en
+  `functions/_middleware.ts`. Solo actúa cuando la página da 404, el destino se valida contra un patrón interno y
+  sale siempre al mismo sitio. Tiene tests con casos de ataque en `src/seo/redirect.test.ts`.
+- Ya se habían cambiado antes Hormiga Negra (08/12) y Café Plaza Caballito (09/12): no se tocan. Se vuelve a mirar si
+  suman clics hacia el 23/12. "Comic con" no tiene página que aparezca en los datos, así que no hay qué mejorar.
+
 ## Scorecard de producto de 12 aspectos (11/12/2026, dueño)
 
 - Pedido del dueño: "un producto de 10 puntos en todos los aspectos", con propuestas constantes en todos.
@@ -43,6 +60,15 @@
   juego, ritmo, rejugabilidad, prueba con personas, accesibilidad) con `skill-creator`. Gratis.
 - **Pendientes del dueño (en `ESTADO.md` 👤):** reconectar `analytics-mcp` (GA4 directo, hoy no conecta) y `playwright`;
   sí/no a Sentry (errores reales del sitio, cuenta gratis + script de terceros); sí/no a la skill de juegos.
+- **Respuestas del dueño (mismo día):** skill de juegos **sí** → creada `.claude/skills/hagamos-juegos/SKILL.md`
+  (reglas del dueño, vara de calidad, checklist antes de publicar). Analytics: el servidor anda pero tarda ~2 min en
+  arrancar y la app cortaba a los 30 s → `MCP_TIMEOUT=180000` en `~/.claude/settings.json` (toma efecto al reabrir la
+  app). Playwright: no hace falta, el navegador integrado y `qa:visual`/`qa:flujos` cubren lo mismo. Sentry: se le
+  explicó; sigue abierto. "Nunca IA en el sitio" = nada de fotos ni textos generados por IA presentados como reales.
+- **Motion graphics:** propuestos del directorio el plugin oficial de Remotion (12 skills; hoy solo usamos una),
+  Motion Reel (videos con animación por código, local, sin cuentas) y GameGene (consultoría de diseño de juegos con
+  precedentes reales). Instalarlos lo hace el dueño desde la tarjeta; un estilo nuevo de video es prueba A/B y no
+  reemplaza la plantilla aprobada el 06/12 sin su OK.
 
 ## Respuestas del dueño del 11/12/2026 (agenda, voz, Palacio Libertad)
 
@@ -1840,7 +1866,6 @@ Pedido del dueño: más profundidad en la investigación de planes y escapadas a
   editorial, así que pasó al miércoles 9/12 18:30 como mapa táctico con capa gráfica (mismos bares, mismos datos).
 - Reemplazo de esa noche: pieza fuera de grilla `2026-12-06-9` (finde XL; hoy Las Cuartetas, lunes Parque Chas y Barrio
   Rawson, paseos públicos que no dependen de que algo abra en el no laborable). Sale con el turno de las 22:00.
-
 
 ## Mejora diaria (07/12/2026)
 - **Revisión rotativa (lote 1, 10 lugares, `verified` = 07/12):** Feria de San Telmo, Floralis, Esquina Homero Manzi, Jardín Botánico, La Plata, Mercado del Progreso, Mercado de San Telmo, Casa Gardel, Museo de Ciencias Naturales y Museo Larreta, todos con `source` oficial (turismo.buenosaires.gob.ar o la nota citada). Cambios: Mercado del Progreso "inaugurado en 1889"; Floralis aclara que el mecanismo estuvo apagado 2010 a 2015; Homero Manzi con aviso de confirmar apertura (nota de mayo 2026 sobre riesgo de cierre, sin confirmación); Ciencias Naturales sin la afirmación de la "sala de dinosaurios" (no verificada). Quedan 22 ítems sin revisar; mañana sigue el lote.

@@ -1,8 +1,8 @@
 import { PageHeading } from '../components/PageHeading';
-import { AGENDA_EVENTS, agendaPath, displayTitle, formatDates } from '../events/agenda';
+import { AGENDA_EVENTS, agendaPath, displayTitle, filterEvents, formatDates } from '../events/agenda';
 import { CATEGORY_INFO, categoryPath, groupByCategory } from '../events/categories';
 import { todayInBuenosAires, type AgendaEvent } from '../events/importer';
-import { FECHAS, fechasCercanas } from '../events/fechas';
+import { FECHAS, fechasCercanas, findesListados } from '../events/fechas';
 import { monthEvents, monthName, monthPath, monthsFor, monthSummary } from '../events/month';
 import { eventPhoto } from '../photos/eventPhoto';
 import { PlanThumb } from '../components/PlanThumb';
@@ -43,7 +43,9 @@ export function MonthPage({ ym, events = AGENDA_EVENTS, now }: { ym: string; eve
   // Las que ya tocaron este mes (el 8 de diciembre) siguen enlazadas: su página indexada, la que más trae, no queda huérfana.
   const fechas = [
     ...fechasCercanas(today).filter((x) => x.date.slice(0, 7) === ym),
-    ...FECHAS.filter((f) => f.dates.some((d) => d.slice(0, 7) === ym && d < today) && !fechasCercanas(today).some((x) => x.fecha.slug === f.slug)).map((fecha) => ({ fecha })),
+    // Los findes de enero, solo los que tienen planes de sobra (los mismos que se indexan).
+    ...findesListados(today, (cuando) => filterEvents(events, cuando, today).length).filter((x) => x.date.slice(0, 7) === ym),
+    ...FECHAS.filter((f) => !f.finde && f.dates.some((d) => d.slice(0, 7) === ym && d < today) && !fechasCercanas(today).some((x) => x.fecha.slug === f.slug)).map((fecha) => ({ fecha })),
   ];
   const other = ym === current ? next : current;
 
@@ -169,6 +171,11 @@ export function MonthPage({ ym, events = AGENDA_EVENTS, now }: { ym: string; eve
           {/-(12|01|02)$/.test(ym) && (
             <li>
               <Link to="/blog/que-hacer-en-verano-en-buenos-aires">Qué hacer en verano si te quedás en la ciudad</Link>
+            </li>
+          )}
+          {/-(11|12|01|02|03)$/.test(ym) && (
+            <li>
+              <Link to="/blog/piletas-en-buenos-aires-para-pasar-el-dia">Piletas para pasar el día: Parque Norte y la Ciudad</Link>
             </li>
           )}
           <li>

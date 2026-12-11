@@ -26,6 +26,7 @@ const post: Post = {
     { type: 'cta', to: '/familia', label: 'Ver todos los planes en familia' },
     { type: 'h2', text: 'Lugares para ir con chicos' },
     { type: 'placesWhere', kids: true, limit: 8 },
+    { type: 'cta', to: '/blog/piletas-en-buenos-aires-para-pasar-el-dia', label: 'Ver las piletas para pasar el día' },
     {
       type: 'faq',
       items: [

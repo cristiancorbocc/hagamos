@@ -1,0 +1,126 @@
+// Poda de medios de redes ya publicados (dueño, 11/12/2026, ING-03): public/redes crecía unos 80 MB por día y pasó los
+// 700 MB. Una pieza se poda cuando salió en TODAS las redes que le correspondían y la última publicación tiene más de
+// 3 días. Se borran solo los binarios (placas, portadas, historias, animados, videos, audios): los JSON y subtítulos
+// chicos (calidad.json, portada.json, manifiestos, .vtt) se quedan, son datos de aprendizaje y de armonía de feed.
+// Nunca toca reservas, piezas pendientes, la cola de mañana ni nada sin registro en content/social/publicado/.
+// Lo que se poda queda anotado en content/social/podado.json: los lectores (calidad.mjs, publish.mjs) lo toleran.
+//
+//   node scripts/social/podar-medios.mjs [--dry-run] [--una-vez-por-dia]
+//     --dry-run         lista lo que borraría y cuántos MB, sin tocar nada
+//     --una-vez-por-dia  sale sin hacer nada si ya podó hoy (hora de Buenos Aires) o si todavía no son las 22:00
+import { existsSync, readFileSync, readdirSync, rmSync, statSync, writeFileSync } from 'node:fs';
+import { extname, join } from 'node:path';
+
+export const DIAS_DE_GRACIA = 3;
+export const PODADO = 'content/social/podado.json';
+const BINARIOS = new Set(['.jpg', '.jpeg', '.png', '.webp', '.gif', '.avif', '.mp4', '.mov', '.webm', '.m4a', '.mp3', '.wav', '.ogg']);
+const STEM = /^\d{4}-\d{2}-\d{2}(-\d+)?$/;
+const REDES = ['instagram', 'tiktok', 'facebook', 'youtube'];
+
+const leer = (f, def) => {
+  try {
+    return JSON.parse(readFileSync(f, 'utf8'));
+  } catch {
+    return def;
+  }
+};
+/** Fecha de Buenos Aires de un instante. */
+export const fechaBA = (ms) => new Date(ms - 3 * 3600e3).toISOString().slice(0, 10);
+export const horaBA = (ms) => Number(new Date(ms - 3 * 3600e3).toISOString().slice(11, 13));
+
+/** Último instante registrado en el archivo de publicado (cualquier red, historias incluidas). */
+export function ultimoRegistro(pub) {
+  let max = 0;
+  for (const v of Object.values(pub ?? {})) {
+    const t = Date.parse(v?.at ?? '');
+    if (Number.isFinite(t) && t > max) max = t;
+  }
+  return max;
+}
+
+/** ¿Cada red que le tocaba a la pieza tiene registro (publicada u omitida)? Sin pieza en la cola alcanza con tener alguno. */
+export function salioEnTodas(post, pub) {
+  const tiene = (red) => Boolean(pub?.[red] && (pub[red].id || pub[red].publish_id || pub[red].omitido || pub[red].url));
+  if (!post) return REDES.some(tiene);
+  const le = (red) => post[red] && !post[red].skip && !post[red].manual;
+  const pedidas = REDES.filter(le);
+  return pedidas.length ? pedidas.every(tiene) : REDES.some(tiene);
+}
+
+/** Archivos binarios de una carpeta (recursivo). */
+function binariosDe(dir) {
+  const out = [];
+  if (!existsSync(dir)) return out;
+  for (const e of readdirSync(dir, { withFileTypes: true })) {
+    const ruta = join(dir, e.name);
+    if (e.isDirectory()) out.push(...binariosDe(ruta));
+    else if (BINARIOS.has(extname(e.name).toLowerCase())) out.push(ruta);
+  }
+  return out;
+}
+
+/** Qué se borraría: { stems: [...], archivos: [{ ruta, bytes, stem }] }. No toca nada. */
+export function planDePoda({ nowMs = Date.now(), root = '.', dias = DIAS_DE_GRACIA } = {}) {
+  const pubDir = `${root}/content/social/publicado`;
+  const corte = nowMs - dias * 864e5;
+  const stems = [];
+  const archivos = [];
+  if (!existsSync(pubDir)) return { stems, archivos };
+  for (const f of readdirSync(pubDir).sort()) {
+    const stem = f.replace(/\.json$/, '');
+    if (!f.endsWith('.json') || !STEM.test(stem)) continue;
+    const pub = leer(`${pubDir}/${f}`, null);
+    const ultimo = ultimoRegistro(pub);
+    if (!ultimo || ultimo > corte) continue;
+    const post = leer(`${root}/content/social/cola/${stem}.json`, null);
+    // Una red sin registro solo se espera dentro del día de la pieza (publish.mjs no reintenta días anteriores): pasado
+    // ese día queda cerrada. Una pieza de hoy o de mañana nunca se poda.
+    const cerrada = Date.parse(`${stem.slice(0, 10)}T23:59:00-03:00`) <= corte;
+    if (!cerrada && !salioEnTodas(post, pub)) continue;
+    const propios = [...binariosDe(`${root}/public/redes/p/${stem}`)];
+    const vDir = `${root}/public/redes/v`;
+    if (existsSync(vDir)) {
+      for (const g of readdirSync(vDir)) {
+        if (g.startsWith(`${stem}.`) && BINARIOS.has(extname(g).toLowerCase())) propios.push(`${vDir}/${g}`);
+      }
+    }
+    if (!propios.length) continue;
+    stems.push(stem);
+    for (const ruta of propios) archivos.push({ ruta, bytes: statSync(ruta).size, stem });
+  }
+  return { stems, archivos };
+}
+
+/** Borra lo planeado y anota las piezas en podado.json. */
+export function podar({ nowMs = Date.now(), root = '.', dias = DIAS_DE_GRACIA, dryRun = false } = {}) {
+  const plan = planDePoda({ nowMs, root, dias });
+  const bytes = plan.archivos.reduce((s, a) => s + a.bytes, 0);
+  if (!dryRun) {
+    for (const a of plan.archivos) rmSync(a.ruta, { force: true });
+    const hecho = leer(`${root}/${PODADO}`, {});
+    for (const s of plan.stems) hecho[s] = fechaBA(nowMs);
+    hecho._ultimaCorrida = fechaBA(nowMs);
+    writeFileSync(`${root}/${PODADO}`, `${JSON.stringify(hecho, null, 2)}\n`);
+  }
+  return { ...plan, bytes };
+}
+
+/** ¿La pieza ya se podó? Los lectores de medios viejos lo usan para no tomar la ausencia como un error. */
+export function estaPodada(stem, root = '.') {
+  return Boolean(leer(`${root}/${PODADO}`, {})[stem]);
+}
+
+if (process.argv[1]?.endsWith('podar-medios.mjs')) {
+  const dryRun = process.argv.includes('--dry-run');
+  const ahora = Date.now();
+  if (process.argv.includes('--una-vez-por-dia')) {
+    const ya = leer(PODADO, {})._ultimaCorrida === fechaBA(ahora);
+    if (ya || horaBA(ahora) < 22) {
+      console.log(ya ? 'La poda de hoy ya corrió.' : 'Todavía no es hora de la poda (después de las 22:00).');
+      process.exit(0);
+    }
+  }
+  const r = podar({ nowMs: ahora, dryRun });
+  console.log(`${dryRun ? '[prueba] borraría' : 'Borré'} ${r.archivos.length} archivos (${(r.bytes / 1e6).toFixed(1)} MB) de ${r.stems.length} piezas.`);
+  if (dryRun) for (const s of r.stems.slice(0, 200)) console.log(`  ${s}: ${r.archivos.filter((a) => a.stem === s).length} archivos`);
+}

@@ -6,8 +6,98 @@
 }
 .juego fieldset {
   border: 0;
-  margin: var(--s5) 0 0;
+  margin: var(--s4) 0 0;
   padding: 0;
+}
+/* Armado corto (dueño, 11/12/2026: "la pantalla al inicio queda muy larga"): Seguir a poco más de una pantalla. */
+.juego-armado fieldset {
+  min-width: 0;
+}
+.juego .juego-tapa {
+  padding-block: var(--s4) var(--s3);
+}
+.juego .juego-tapa h1 {
+  font-size: clamp(2rem, 9vw, 3.75rem);
+}
+.juego .juego-tapa .lead {
+  margin-bottom: 0;
+}
+.juego .juego-tapa-datos {
+  margin-top: var(--s3);
+}
+.juego .juego-video {
+  margin: var(--s4) 0;
+}
+.juego .juego-video .section-title {
+  margin-bottom: var(--s2);
+}
+.juego .juego-consejo {
+  margin: var(--s2) 0 var(--s3);
+  padding: var(--s3);
+}
+.juego .juego-saber {
+  padding: 2px var(--s2);
+  font-size: 0.875rem;
+}
+/* Video al lado del título (sigue siendo lo primero del juego); se agranda con su botón de pantalla completa. */
+.juego .juego-video {
+  display: grid;
+  grid-template-columns: minmax(0, 11rem) minmax(0, 1fr);
+  grid-template-areas: "video titulo" "video link";
+  column-gap: var(--s3);
+  align-items: center;
+}
+.juego .juego-video > h2 {
+  grid-area: titulo;
+  align-self: end;
+  font-size: 1.125rem;
+  margin: 0;
+}
+.juego .juego-video > video {
+  grid-area: video;
+}
+.juego .juego-video-play {
+  grid-area: video;
+  place-self: center;
+  width: 52px;
+  height: 52px;
+  border: var(--mesa-borde, 2px solid #000);
+  border-radius: 50%;
+  background: var(--sun);
+  color: var(--on-sun);
+  font-size: 1.25rem;
+  box-shadow: var(--mesa-sombra-chica, 3px 3px 0 #000);
+  cursor: pointer;
+}
+.juego .juego-video-play:focus-visible {
+  box-shadow: var(--focus);
+}
+.juego .juego-video > p {
+  grid-area: link;
+  align-self: start;
+  margin: var(--s1) 0 0;
+}
+.juego-armado .juego-nota {
+  margin: var(--s1) 0 0;
+}
+.juego-armado .juego-campo {
+  margin: 0;
+}
+.juego-armado .juego-colores {
+  flex-wrap: nowrap;
+  overflow-x: auto;
+  scrollbar-width: none;
+  margin: var(--s2) 0 0;
+  padding: 2px;
+}
+.juego-armado .juego-color {
+  flex: none;
+}
+.juego-armado .juego-equipo {
+  margin-bottom: var(--s3);
+}
+.juego-armado .juego-duracion {
+  margin-top: var(--s4);
 }
 .juego-arriba:focus {
   outline: none;

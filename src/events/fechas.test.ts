@@ -1,6 +1,7 @@
 import { afterEach, describe, expect, it, vi } from 'vitest';
 import type { AgendaEvent } from './importer';
-import { FECHAS, MINIMO_ACTIVIDADES, estadoFecha, fechaChip, fechaConDia, fechaLanding, fechasCercanas, fechasQueSiguen, proximaFecha } from './fechas';
+import { FECHAS, MINIMO_ACTIVIDADES, cuandoDe, cuentaRegresiva, findesListados, estadoFecha, fechaChip, fechaConDia, fechaLanding, fechasCercanas, fechasQueSiguen, proximaFecha } from './fechas';
+import { filterEvents } from './agenda';
 import { landingFromPath } from './landings';
 import { fechaSummary } from './fechaSummary';
 import { matchRoute } from '../router';
@@ -42,7 +43,7 @@ const ev = (id: string, start: string, end = start, free = true): AgendaEvent =>
 describe('páginas por fecha especial', () => {
   it('la tabla no inventa fechas: cada una cae en su día y mes, en orden y con ruta única', () => {
     expect(new Set(FECHAS.map((f) => f.slug)).size).toBe(FECHAS.length);
-    for (const f of FECHAS) {
+    for (const f of FECHAS.filter((x) => !x.finde)) {
       expect(FIJAS[f.slug], f.slug).toBeDefined();
       for (const d of f.dates) expect(d.slice(5), `${f.slug} ${d}`).toBe(FIJAS[f.slug]);
       expect([...f.dates].sort()).toEqual(f.dates);
@@ -152,5 +153,90 @@ describe('fechas que pasan y fechas que vienen', () => {
     expect(txt).toContain('(https://www.chehagamos.com/agenda/navidad): 8 planes con función confirmada ese día (feriado nacional).');
     expect(txt).toContain('(https://www.chehagamos.com/agenda/dia-de-reyes): 8 actividades ese día.');
     expect(txt).not.toContain('/agenda/fin-de-ano)'); // sin planes confirmados el 31: no se indexa ni se lista
+  });
+});
+
+describe('cuentaRegresiva (portada, #22)', () => {
+  it('cuenta los días hasta la próxima fecha de fin de año', () => {
+    const c = cuentaRegresiva('2026-12-11');
+    expect(c?.fecha.slug).toBe('nochebuena');
+    expect(c?.dias).toBe(13);
+    expect(c?.texto).toBe('Faltan 13 días para Nochebuena');
+  });
+  it('el día mismo dice "Hoy es" y al día siguiente apunta a la que sigue', () => {
+    expect(cuentaRegresiva('2026-12-24')?.texto).toBe('Hoy es Nochebuena');
+    expect(cuentaRegresiva('2026-12-25')?.texto).toBe('Hoy es Navidad');
+    expect(cuentaRegresiva('2026-12-26')?.texto).toBe('Faltan 5 días para el 31 de diciembre');
+    expect(cuentaRegresiva('2026-12-30')?.texto).toBe('Falta 1 día para el 31 de diciembre');
+    expect(cuentaRegresiva('2027-01-01')?.texto).toBe('Hoy es Año Nuevo');
+  });
+  it('después del 1/1 y con la fecha lejos no muestra nada', () => {
+    expect(cuentaRegresiva('2027-01-02')).toBeNull();
+    expect(cuentaRegresiva('2026-11-01')).toBeNull();
+  });
+});
+
+// #23 (11/12/2026): una página por finde de enero de 2027, indexable solo con MINIMO_ACTIVIDADES planes confirmados.
+describe('findes de enero de 2027', () => {
+  const findes = FECHAS.filter((f) => f.finde);
+  const hoy = '2026-12-11';
+
+  it('son cinco, cada uno el sábado y domingo de su finde, con rutas únicas y sin año repetido', () => {
+    expect(findes.map((f) => f.slug)).toEqual(['finde-2-y-3-de-enero', 'finde-9-y-10-de-enero', 'finde-16-y-17-de-enero', 'finde-23-y-24-de-enero', 'finde-30-y-31-de-enero']);
+    for (const f of findes) {
+      expect(new Date(`${f.dates[0]}T12:00:00Z`).getUTCDay(), f.slug).toBe(6);
+      expect(f.dates[0]!.slice(0, 7)).toBe('2027-01');
+      expect(matchRoute(`/agenda/${f.slug}`)).toEqual({ name: 'landing', path: `/agenda/${f.slug}` });
+    }
+    expect(cuandoDe(findes[0]!, '2027-01-02')).toBe('2027-01-02..2027-01-03');
+    expect(fechaChip(findes[0]!)).toBe('Finde del 2 y 3 de enero');
+  });
+
+  it('título y meta con las fechas exactas', () => {
+    const l = landingFromPath('/agenda/finde-2-y-3-de-enero', hoy)!;
+    expect(l.title).toBe('Qué hacer el finde del 2 y 3 de enero en Buenos Aires');
+    expect(l.seoTitle).toBe('Qué hacer el finde del 2 y 3 de enero de 2027 en Buenos Aires');
+    expect(l.when).toBe('2027-01-02..2027-01-03');
+    const muchas = Array.from({ length: MINIMO_ACTIVIDADES }, (_, i) => ev(`j${i}`, '2027-01-02'));
+    const p = seoPages([], muchas, hoy).find((x) => x.path === '/agenda/finde-2-y-3-de-enero')!;
+    expect(p.title).toMatch(/^Qué hacer el finde del 2 y 3 de enero de 2027 en Buenos Aires/);
+    expect(p.description).toMatch(/el finde del 2 y 3 de enero de 2027/i);
+    expect(p.description).not.toMatch(/\$|\bapp\b/i);
+  });
+
+  it('con 8 planes de sábado y domingo se indexa y entra al sitemap; con 7, noindex y fuera', () => {
+    const planes = [...Array.from({ length: 4 }, (_, i) => ev(`s${i}`, '2027-01-02')), ...Array.from({ length: 4 }, (_, i) => ev(`d${i}`, '2027-01-03'))];
+    const ok = seoPages([], planes, hoy).find((x) => x.path === '/agenda/finde-2-y-3-de-enero')!;
+    expect(ok.listed).toBe(true);
+    expect(ok.noindex).toBeFalsy();
+    const flaco = seoPages([], planes.slice(1), hoy).find((x) => x.path === '/agenda/finde-2-y-3-de-enero')!;
+    expect(flaco.listed).toBe(false);
+    expect(flaco.noindex).toBe(true);
+    expect(headTags(flaco)).toContain('<meta name="robots" content="noindex, follow" />');
+  });
+
+  it('planes de otro día no cuentan, y un finde lejano no se indexa aunque tenga planes', () => {
+    const otroDia = Array.from({ length: 10 }, (_, i) => ev(`o${i}`, '2027-01-04'));
+    expect(seoPages([], otroDia, hoy).find((x) => x.path === '/agenda/finde-2-y-3-de-enero')!.noindex).toBe(true);
+    const lejos = Array.from({ length: 10 }, (_, i) => ev(`l${i}`, '2027-01-30'));
+    expect(seoPages([], lejos, hoy).find((x) => x.path === '/agenda/finde-30-y-31-de-enero')!.listed).toBe(false);
+  });
+
+  it('solo se enlazan (y salen en llms.txt) los que tienen planes de sobra', () => {
+    const muchas = Array.from({ length: MINIMO_ACTIVIDADES }, (_, i) => ev(`j${i}`, '2027-01-09'));
+    const cuenta = (cuando: string) => muchas.filter((e) => filterEvents([e], cuando, hoy).length > 0).length;
+    expect(findesListados(hoy, cuenta).map((x) => x.fecha.slug)).toEqual(['finde-9-y-10-de-enero']);
+    expect(findesListados(hoy, () => 0)).toEqual([]);
+    expect(fechasCercanas(hoy).some((x) => x.fecha.finde)).toBe(false);
+    expect(fechasQueSiguen(hoy).some((x) => x.fecha.finde)).toBe(false);
+  });
+
+  it('la respuesta directa cuenta solo lo confirmado para sábado y domingo', () => {
+    const l = landingFromPath('/agenda/finde-9-y-10-de-enero', hoy)!;
+    const planes = [ev('a', '2027-01-09'), ev('b', '2027-01-10', '2027-01-10', false), ev('c', '2027-01-11')];
+    const s = fechaSummary(l, planes, hoy)!;
+    expect(s.text).toMatch(/^El finde del 9 y 10 de enero de 2027 \(sábado 9 y domingo 10\) trae 2 planes con función confirmada por su fuente/);
+    expect(s.text).not.toMatch(/undefined|NaN|\$/);
+    expect(fechaSummary(l, [], hoy)).toBeNull();
   });
 });

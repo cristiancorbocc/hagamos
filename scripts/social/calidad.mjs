@@ -7,6 +7,7 @@
 // versión de codificación actual. Si algo falla, publish.mjs NO publica y lo deja anotado en el turno.
 import { createHash } from 'node:crypto';
 import { existsSync, readFileSync, readdirSync } from 'node:fs';
+import { estaPodada } from './podar-medios.mjs';
 
 /** Versión de la codificación del video: si cambia, los videos viejos se rehacen antes de publicarse. */
 export const VIDEO_QUALITY = 'v2-crf18';
@@ -42,6 +43,8 @@ export const guionPlacas = (slides = [], estilo = 'naranja') =>
 /** ¿Las placas dibujadas corresponden al guion actual de la pieza? Sin huella (sellos viejos): cuenta las placas. */
 export function placasAlDia(stem, post, root = 'public') {
   if (!post?.slides?.length) return true;
+  // Pieza publicada hace más de 3 días: sus placas se podaron a propósito (podar-medios.mjs, 11/12/2026).
+  if (estaPodada(stem)) return true;
   const dir = `${root}/redes/p/${stem}`;
   if (!existsSync(`${dir}/01.jpg`)) return false;
   const sello = read(`${dir}/calidad.json`);
@@ -65,6 +68,7 @@ export function videoProblems(v) {
 
 /** Todo lo que impide publicar esta publicación con calidad. Vacío = puede salir. */
 export function qualityProblems(stem, post, root = 'public') {
+  if (estaPodada(stem)) return []; // ya salió y sus medios se podaron: no hay nada que publicar ni que frenar
   const out = [];
   const stamps = [];
   const placas = read(`${root}/redes/p/${stem}/calidad.json`);

@@ -38,6 +38,13 @@ Horas de Buenos Aires (UTC−3).
 - **11/12 — Canónicas duplicadas (Search Console, aviso del 09/12):** el mismo plan con títulos parecidos de dos fuentes
   ya no tiene dos fichas (`mismoPlan`, 8 casos en la agenda de hoy; la otra hace 301). Rama `seo/canonicas-duplicadas`,
   sin publicar: espera el sí del dueño. Después: "Validar corrección" en Search Console.
+- **11/12 — Famoso por barrio, pantalla de armado más corta** (dueño: "la pantalla al inicio queda muy larga"): video chico al lado del título con botón de play a pantalla completa, consejo en una línea, color del equipo en una fila, sin notas de más; en el celular "Seguir" pasa de 2092 a ~1380 px.
+- **11/12 — Propuestas #8, #22, #23 y #24 publicadas** (aprobadas por el dueño): guía de piletas verificada con tabla,
+  FAQ y enlaces; cuenta regresiva en la portada hasta el 1/1 (solo en el navegador, sin HTML prerenderizado);
+  "Mandar al grupo" por WhatsApp en todas las páginas de fechas (`mensajeFecha`, evento `share` tipo `fecha`);
+  findes de enero `/agenda/finde-<d>-y-<d>-de-enero`, indexables con ≥8 planes y a ≤45 días. CSS en el tope (11 kB):
+  no sumar CSS sin sacar otro. Medir en Search Console el 25/12.
+
 - **11/12 — Scorecard de producto** (`context/scorecard.md`): 12 aspectos de 1 a 10 con qué es un 10, promedio 4,5.
   La Mejora diaria lo actualiza con datos y propone para la nota más baja + dos por rotación (los 12 en 6 días).
   De las 18 propuestas pendientes, 5 ya estaban resueltas por otra vía y la #12 se unió a la #21: quedan 12 para el dueño.
@@ -103,6 +110,9 @@ Horas de Buenos Aires (UTC−3).
 
 ## Pendiente
 
+- SEO (11/12/2026): publicado con el OK del dueño (PR #10). Títulos y descripciones nuevos para 5 fichas con apariciones
+  y cero clics (`quickWins.ts`) y 301 de 3 eventos terminados (`AGENDA_TERMINADAS` en el middleware). Decisión en
+  `DECISIONS.md`. Hacia el 23/12, ver si esas 5 fichas, Hormiga Negra y Café Plaza Caballito suman clics.
 - Redes: letra de la marca verificada en el CI y en el robot; el video de las 12:30 conserva 0,2 s de portada vieja.
   "Prueba de video" corre aparte (`redes-prueba-video.yml`, con Remotion; RED-16).
 - Meta (dueño, 09/12): 10.000 en diciembre; desde enero, visitas reales del mes anterior + 20 % (`goal.mjs`). Con ~31
@@ -116,14 +126,15 @@ Horas de Buenos Aires (UTC−3).
 - Feriados de redes: 25/12 y 1/1 tienen 2 reservas al aire libre; sumar más (con `abreFeriado`) antes del 20/12.
   Feriados 2027: falta el decreto de días no laborables turísticos y confirmar los 4 trasladables (`confirmado: false`).
 - Analytics: revisar el 28/12 el evento `filtro` y el embudo (entra → `select_content` → Cómo llegar/entradas/WhatsApp).
-- 👤 Voz propia: Chatterbox tarda ~25 veces el audio; falta que el dueño escuche `reports/chatterbox/`. Avatar de la
+- Voz propia: dueño 11/12, "el tono tiene que ser porteño, nada robótico": una voz que no lo logre sale de la rotación (Chatterbox tarda ~25 veces el audio). Avatar de la
   marca: comprobado en YouTube; confirmar el resto con el dueño la próxima vez que se le pida algo.
 - Pinterest (`docs/PINTEREST_ESTRATEGIA.md`): acceso estándar pedido el 09/12; al aprobarse, `PINTEREST_SANDBOX=false`
   y rotar el secreto de la App. Hasta entonces los pines quedan en el entorno de prueba.
 - Agenda: Palacio Libertad y Complejo Teatral dan 403 al robot de GitHub (figuran `bloquea`; las lee el curador; mails el
   09/12; formulario de prensa del Palacio enviado con OK del dueño el 11/12: su servidor dio "Ha fallado el envío"; si el 18/12 no llegó nada a chehagamos@gmail.com, reintentar una vez avisándole antes). UX: falta `visual.json` del robot de las 6:00 (revisar ese workflow).
-- 👤 Herramientas (11/12): reconectar `analytics-mcp` y `playwright` (no conectan); sí/no a Sentry (gratis, cuenta
-  nueva); sí/no a crear la skill propia `hagamos-juegos`; DMs de IG con robot propio y no con el plugin de terceros.
+- 👤 Pregunta del 11/12: qué del diseño de Famoso por barrio sigue sin cerrar (la pantalla de inicio ya se acortó un tercio).
+- 👤 Herramientas (11/12): reabrir la app para que conecte Analytics (arranque largo, `MCP_TIMEOUT` ya puesto); sí/no
+  a Sentry; instalar Remotion, Motion Reel y GameGene desde la tarjeta. Skill `hagamos-juegos` creada.
 - 👤 Lo que espera al dueño, con sus pasos: `content/orquestador/pendientes-dueno.md` (la prueba con dos mesas).
 - Vencimientos (dueño, 11/12): `GH_SECRETS_TOKEN` (renovar-tokens-redes) el 06/12/2027 y el token del Worker
   `reloj-redes` el 03/12/2027. Avisarle al dueño el 03/11/2027 para renovar los dos (RED-20).

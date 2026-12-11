@@ -13,6 +13,7 @@ import { execFileSync } from 'node:child_process';
 import { createHash } from 'node:crypto';
 import { existsSync, mkdirSync, readFileSync, readdirSync, renameSync, rmSync, statSync, writeFileSync } from 'node:fs';
 import { VIDEO_QUALITY, videoProblems } from './calidad.mjs';
+import { estaPodada } from './podar-medios.mjs';
 import { queueStems } from './validate.mjs';
 import { LOCAL, chooseMusic, musicHistory, temaFuera, trackById } from './musica.mjs';
 import { LOUDNORM, mixAudio, sfxCues } from './audio-mix.mjs';
@@ -521,7 +522,7 @@ export function needsVideo(post, root = 'public', stem = post.date, { mejoras = 
   // También si el video es de antes del control de calidad o de otra codificación: se rehace.
   // Un carrusel también lleva video si va a YouTube (dueño, 07/12/2026: "en todas las redes"): Shorts es solo video.
   const wants = post.instagram?.format === 'reel' || post.tiktok?.format === 'video' || Boolean(post.youtube && !post.youtube.skip);
-  if (!wants) return false;
+  if (!wants || estaPodada(stem)) return false; // podada: salió hace más de 3 días y no se rearma
   if (!existsSync(`${root}/redes/v/${stem}.mp4`)) return true;
   try {
     const sello = JSON.parse(readFileSync(`${root}/redes/v/${stem}.calidad.json`, 'utf8'));

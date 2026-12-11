@@ -24,6 +24,7 @@ const post: Post = {
     { type: 'h2', text: 'Cuando baja el sol' },
     { type: 'p', text: 'Las noches de verano son para estar afuera: una caminata por Puerto Madero, un recital al aire libre o un plan con amigos en una terraza. En la agenda aparecen las actividades con fecha de cada semana, muchas gratis.' },
     { type: 'cta', to: '/agenda/este-finde', label: 'Ver qué hay este finde' },
+    { type: 'cta', to: '/blog/piletas-en-buenos-aires-para-pasar-el-dia', label: 'Ver las piletas para pasar el día' },
     { type: 'h2', text: 'Planes para hacer al aire libre' },
     { type: 'p', text: 'Si preferís armar algo propio, estos planes se hacen afuera y no obligan a gastar. Cada uno dice cuánto dura y qué hace falta.' },
     { type: 'plans', setting: 'out', freeOnly: true, limit: 6 },
