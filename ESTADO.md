@@ -47,6 +47,7 @@ Horas de Buenos Aires (UTC−3).
   `/blog/playas-y-rios-cerca-de-buenos-aires`; cierre de redes con motivo para entrar; lista de menciones en
   `context/propuesta-menciones.md` (descartado por el dueño el 11/12: no se contacta a medios).
 
+- **Barrios sin planes (11/12):** de 22 quedaron 17: sumadas 5 Colonias Deportivas de Verano 2027 (Parque Patricios, Parque Chacabuco, Saavedra, Parque Avellaneda, Villa Soldati). Las muestras de centros culturales ya terminaron; falta fuente con fechas para el resto (Flores, Lugano, Villa Luro, etc.).
 ## Pendiente (responsable: Claude salvo 👤)
 
 - **Video de presentación (11/12):** se publica la versión con la mascota **Albus** (gato, hecha con Duet, OK del dueño 11/12) desde `Descargas/presentacion-albus-*.mp4`; la sesión de la voz la sube y encola (pieza 2026-12-11-9). La plantilla Remotion sin mascota queda de respaldo. 👤 Después: fijarlo en IG/TikTok/FB y ponerlo de tráiler en YouTube.
