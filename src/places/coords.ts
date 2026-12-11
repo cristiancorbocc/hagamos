@@ -329,4 +329,9 @@ export const PLACE_COORDS: Readonly<Record<string, readonly [number, number]>> =
   'sifon-soderia': [-34.58665, -58.45024],
   'la-capitana': [-34.60009, -58.42743],
   'reserva-lago-lugano': [-34.67985, -58.44043],
+  'club-comunicaciones': [-34.5957008, -58.4887189],
+  'la-quemita-huracan': [-34.6662889, -58.4415646],
+  'ferro-pileta': [-34.6147295, -58.4400847],
+  'hacoaj-tigre-maliar': [-34.4109595, -58.6116092],
+  'club-lanus-pileta': [-34.7165119, -58.3841208],
 };

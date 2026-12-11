@@ -15,7 +15,7 @@ Para aprobar alcanza con decir "Aprobado el #N".
 - **Impacto esperado:** más búsquedas cubiertas ("pileta pase diario", "club con pileta para no socios") y fichas nuevas en barrios del oeste y el sur; se mide en Search Console a los 14 días.
 - **Esfuerzo:** mediano. **Riesgo:** condiciones que cambian cada temporada; solo entra el club cuya web o redes oficiales confirman el acceso de no socios, sin precios en las tarjetas.
 - **Plan técnico:** 1. Investigar clubes con fuente oficial. 2. Fichas con foto real. 3. Sección y tabla en la guía. 4. Tests y check.
-- **Estado:** Aprobado (11/12/2026, idea del dueño)
+- **Estado:** Hecho en rama (11/12/2026, sin pushear): 5 clubes verificados (Comunicaciones, La Quemita, Ferro, Hacoaj, Lanús), 2 de ellos con "invitados" a confirmar. Medir a los 14 días (25/12).
 
 
 Foto del día: 271 sesiones en diciembre (34 por día; 142 de Google, 10 de redes), `/` con 88 entradas, `/agenda/fin-de-ano` con 9 y el feriado del 8 con 78; 2 búsquedas internas sin resultado; 110 actividades en los próximos 3 días.

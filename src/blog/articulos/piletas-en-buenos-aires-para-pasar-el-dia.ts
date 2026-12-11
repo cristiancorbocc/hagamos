@@ -5,17 +5,26 @@ import type { Post } from '../posts';
 // - Piletas de la Ciudad: buenosaires.gob.ar, noticia del 02/02/2026 "Desde este lunes las piletas de la Ciudad pueden
 //   disfrutarse todo el día" (sedes, direcciones, horarios, precios y turnos del verano 2026) y La Nación, 07/01/2026
 //   (apertura el 05/01/2026 y turnos con miBA). Al 11/12/2026 la Ciudad no anunció la temporada 2026-2027.
+// - Clubes para no socios (verificados el 11/12/2026 en la web oficial de cada club): Club Comunicaciones
+//   (clubcomunicaciones.com.ar/pileta), La Quemita de Huracán (cahuracan.com, nota del 01/12/2026), Ferro Carril Oeste
+//   (ferrocarriloeste.org.ar, nota del 01/12/2026), Hacoaj (hacoaj.org.ar, carnets 2026-2027) y Club Lanús (clublanus.com,
+//   nota del 28/11/2026). Club de Amigos: abonos solo para socios (clubdeamigos.org.ar/piletas).
 const post: Post = {
   slug: 'piletas-en-buenos-aires-para-pasar-el-dia',
-  title: 'Piletas en Buenos Aires 2026-2027: Parque Norte y la Ciudad',
+  title: 'Piletas en Buenos Aires 2026-2027: Parque Norte, clubes y Ciudad',
   description:
-    'Piletas para pasar el día en Buenos Aires: Parque Norte abre hasta el 28/02/2027 y los 12 natatorios públicos de la Ciudad, con direcciones, precios y turnos.',
+    'Piletas para pasar el día en Buenos Aires: Parque Norte, clubes con pileta para no socios y los 12 natatorios públicos de la Ciudad, con direcciones y turnos.',
   published: '2026-12-02',
   updated: '2026-12-11',
   verified: '2026-12-11',
   sources: [
     { name: 'Parque Norte: temporada de verano 2026-2027', url: 'https://www.parquenorte.com/' },
     { name: 'Parque Norte: tarifas', url: 'https://parquenorte.com/tarifas/' },
+    { name: 'Club Comunicaciones: parque acuático, temporada 2026/2027', url: 'https://www.clubcomunicaciones.com.ar/pileta/' },
+    { name: 'Club Atlético Huracán: temporada de verano 2026/27 en La Quemita', url: 'https://cahuracan.com/noticias/temporada-de-verano-2026-27-en-la-quemita' },
+    { name: 'Ferro Carril Oeste: temporada de pileta 2026/27 en Caballito y Pontevedra', url: 'https://www.ferrocarriloeste.org.ar/natacion/disfruta-la-pileta-en-ferro-ya-esta-en-marcha-la-temporada-2026-27/' },
+    { name: 'Club Náutico Hacoaj: carnets de pileta 2026-2027', url: 'https://hacoaj.org.ar/ponete-en-modo-verano-hacoaj/' },
+    { name: 'Club Atlético Lanús: temporada de pileta 2026/27', url: 'https://clublanus.com/temporada-de-pileta-2026-27-valores-y-cuando-comienza/' },
     { name: 'Buenos Aires Ciudad: piletas de parques y polideportivos (verano 2026)', url: 'https://buenosaires.gob.ar/gcaba_historico/noticias/desde-este-lunes-las-piletas-de-la-ciudad-pueden-disfrutarse-todo-el-dia' },
     { name: 'La Nación: parques con piletas públicas en CABA (enero de 2026)', url: 'https://www.lanacion.com.ar/sociedad/parques-con-piletas-publicas-en-caba-el-listado-completo-para-el-verano-2026-nid07012026/' },
   ],
@@ -60,6 +69,28 @@ const post: Post = {
         ['Oeste', 'Polideportivo Dorrego', 'Lisandro de la Torre y Monte', 'No'],
       ],
     },
+    { type: 'h2', text: '¿Qué clubes tienen pileta para no socios?' },
+    {
+      type: 'p',
+      text: 'Sí: algunos clubes de barrio venden pileta a no socios en el verano 2026-2027. Comunicaciones (Agronomía) y La Quemita, de Huracán (Villa Soldati), lo confirman en su sitio oficial; Hacoaj, en Tigre, tiene carnet diario para no socios. Ferro y Lanús hablan de invitados. Confirmá las condiciones en cada club.',
+    },
+    {
+      type: 'table',
+      caption: 'Clubes con pileta para no socios en el verano 2026-2027 (según la web oficial de cada club, verificado el 11 de diciembre de 2026; sin precios ni horarios)',
+      head: ['Club', 'Barrio', 'Cómo se entra', 'Lo que confirma el club'],
+      rows: [
+        ['Club Comunicaciones', 'Agronomía', 'Pase diario: el no socio paga la entrada al natatorio y la entrada al club', 'Parque acuático con temporada 2026/2027; al 11/12/2026 decía "próximamente nueva temporada"'],
+        ['La Quemita (Huracán)', 'Villa Soldati', 'Pase diario con DNI y reconocimiento facial, para socios y no socios', 'Del 8/12/2026 al 28/2/2027; dos piletas, parrillas y quinchos'],
+        ['Pileta de Ferro Carril Oeste', 'Caballito', 'Bono diario de invitado, solo fines de semana y feriados; también hay abonos', 'Tarifas 2026/27 publicadas el 1/12/2026; no aclara si el invitado puede ir sin un socio'],
+        ['Club Náutico Hacoaj', 'Tigre (Gran Buenos Aires)', 'Carnet diario para no socios o carnet de temporada', 'Temporada del 15/11/2026 al 28/3/2027; sede Tigre Maliar a confirmar'],
+        ['Club Atlético Lanús (polideportivo)', 'Lanús (Gran Buenos Aires)', 'Ingreso de invitado no socio todos los días, más la entrada general al complejo', 'Temporada abierta desde el 5/12/2026; alquiler de sombrillas y sillas'],
+      ],
+    },
+    {
+      type: 'p',
+      text: 'La condición cambia de un club a otro: en Comunicaciones y en Hacoaj el no socio tiene su propia tarifa, y en Ferro y en Lanús la fuente habla de invitados, así que conviene preguntar si hace falta ir con un socio. Ferro también tiene pileta en Pontevedra, con una categoría específica de no socios. Y hay clubes que no la abren: en Club de Amigos, por ejemplo, los abonos de pileta son solo para socios.',
+    },
+    { type: 'places', ids: ['club-comunicaciones', 'la-quemita-huracan', 'ferro-pileta', 'hacoaj-tigre-maliar', 'club-lanus-pileta'] },
     { type: 'h2', text: '¿Cuánto sale y cómo es Parque Norte?' },
     {
       type: 'p',
@@ -146,8 +177,8 @@ const post: Post = {
           a: 'No hay piletas públicas gratis para pasar el día. Las de la Ciudad son las más baratas: en el verano 2026 costaban $5.500 para mayores, más la entrada al parque. En Parque Norte la entrada es gratis solo para afiliados al Sindicato de Empleados de Comercio.',
         },
         {
-          q: '¿Qué piletas de la Ciudad piden turno?',
-          a: 'En el verano 2026, las de los polideportivos Santojanni, Martín Fierro y Pereyra. El turno se sacaba en el sitio de la Ciudad con la cuenta miBA.',
+          q: '¿Qué clubes tienen pileta para no socios en Buenos Aires?',
+          a: 'Según su web oficial, Club Comunicaciones (Agronomía) y La Quemita de Huracán (Villa Soldati) reciben no socios en la temporada 2026-2027, y Hacoaj (Tigre) vende carnet diario para no socios. Ferro (Caballito) y Lanús publican tarifa de invitados: confirmá cada condición con el club.',
         },
       ],
     },

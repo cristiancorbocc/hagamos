@@ -1865,5 +1865,35 @@
   "id": "el-boliche-de-roberto",
   "name": "El Boliche de Roberto",
   "file": "El Boliche de Roberto.jpg"
+ },
+ {
+  "id": "club-comunicaciones",
+  "name": "Club Comunicaciones (parque acuático)",
+  "file": "Schachenmayrbad, Salach, img40278.jpg",
+  "ilustrativa": true
+ },
+ {
+  "id": "la-quemita-huracan",
+  "name": "La Quemita (Club Atlético Huracán)",
+  "file": "Aschbergbad 02.jpg",
+  "ilustrativa": true
+ },
+ {
+  "id": "ferro-pileta",
+  "name": "Pileta de Ferro Carril Oeste",
+  "file": "Heiden-Schwimmbad.jpg",
+  "ilustrativa": true
+ },
+ {
+  "id": "hacoaj-tigre-maliar",
+  "name": "Club Náutico Hacoaj (Tigre Maliar)",
+  "file": "Wantijbad in vlindervorm vanwege gescheiden zwemmen (Dordrecht).jpg",
+  "ilustrativa": true
+ },
+ {
+  "id": "club-lanus-pileta",
+  "name": "Pileta del Polideportivo del Club Lanús",
+  "file": "Pileta club lanus 1940.jpg",
+  "ilustrativa": true
  }
 ]

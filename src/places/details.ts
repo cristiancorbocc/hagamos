@@ -1625,6 +1625,31 @@ export const PLACE_DETAILS: Readonly<Record<string, PlaceDetail>> = {
     tip: 'Es un paseo de naturaleza al aire libre: llevá agua, calzado cómodo y repelente. Confirmá días y horarios de apertura en la fuente.',
     source: 'https://turismo.buenosaires.gob.ar/es/otros-establecimientos/reserva-ecologica-lago-lugano',
   },
+  'club-comunicaciones': {
+    about: 'El Club Comunicaciones, en Agronomía, tiene un parque acuático que en la temporada 2026/2027 sigue abierto a no socios: según su sitio oficial, quien no es socio paga la entrada al natatorio y también la entrada al club.',
+    tip: 'Al 11/12/2026 su sitio decía "próximamente nueva temporada": confirmá la fecha de apertura y los valores diarios en la página del parque acuático antes de ir. Hay boletería digital.',
+    source: 'https://www.clubcomunicaciones.com.ar/pileta/',
+  },
+  'la-quemita-huracan': {
+    about: 'La Quemita es el campo de deportes del Club Atlético Huracán, en Villa Soldati: tiene dos piletas de natación, mesas, parrillas y quinchos. La temporada de verano 2026/27 va del 8 de diciembre al 28 de febrero y, según el club, el sistema de ingreso contempla a socios y a no socios con DNI.',
+    tip: 'Se entra con reconocimiento facial: bajá la aplicación del club con anticipación y llevá el DNI. La pileta cierra el 24 y el 25 de diciembre, el 31 de diciembre y el 1 de enero. Confirmá horarios y tarifa de no socios en la fuente.',
+    source: 'https://cahuracan.com/noticias/temporada-de-verano-2026-27-en-la-quemita',
+  },
+  'ferro-pileta': {
+    about: 'Ferro Carril Oeste abrió la temporada de pileta 2026/27 en su sede de Caballito (Av. Avellaneda 1240) y en Pontevedra. El club publicó valores de bono diario para socios y para invitados, y los bonos diarios solo se venden los fines de semana y feriados.',
+    tip: 'En Caballito el club habla de "invitados" y no aclara si hace falta ir con un socio: confirmalo con la oficina de socios antes de ir. En la sede de Pontevedra, la misma publicación tiene una categoría específica de "no socios". Confirmá fechas y valores en la fuente.',
+    source: 'https://www.ferrocarriloeste.org.ar/natacion/disfruta-la-pileta-en-ferro-ya-esta-en-marcha-la-temporada-2026-27/',
+  },
+  'hacoaj-tigre-maliar': {
+    about: 'El Club Náutico Hacoaj vende en su sitio el carnet diario de pileta con una categoría "no socios", además del carnet de temporada, para el verano que va del 15 de noviembre de 2026 al 28 de marzo de 2027. Su propuesta de verano con amigos no socios es en la sede de Tigre Maliar, en el partido de Tigre.',
+    tip: 'La página del carnet no aclara la sede: confirmá en Hacoaj que el carnet diario vale en Tigre Maliar antes de ir. Queda en Tigre, así que se combina con un día de Delta.',
+    source: 'https://hacoaj.org.ar/ponete-en-modo-verano-hacoaj/',
+  },
+  'club-lanus-pileta': {
+    about: 'El polideportivo del Club Atlético Lanús, en Ramón Cabrero 2007 y Héctor Guidi, abrió su temporada de pileta 2026/27 el 5 de diciembre. El club publicó tarifa para invitados no socios todos los días de la semana, más la entrada general al complejo, y alquila sombrillas y sillas dentro del predio.',
+    tip: 'El club cierra la pileta el 25 de diciembre y el 1 de enero. Cada socio puede traer un invitado con descuento: confirmá en la fuente si un no socio puede entrar solo.',
+    source: 'https://clublanus.com/temporada-de-pileta-2026-27-valores-y-cuando-comienza/',
+  },
 };
 
 /** Introducción de cada barrio con página propia (/barrios/<slug>): los que tienen dos o más lugares en la guía. */

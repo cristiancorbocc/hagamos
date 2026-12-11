@@ -201,6 +201,8 @@ export function senalesDePersona(texto: string): string[] {
  */
 export const FOTOS_REVISADAS: Readonly<Record<string, string>> = {
   // Con señal en el nombre del archivo (la detecta senalesDePersona).
+  'Schachenmayrbad, Salach, img40278.jpg':
+    'Pileta al aire libre: el nombre de la descripción es del fundador histórico del baño; sin personas reconocibles (11/12/2026).',
   'Jose de San Martin primary school in Florida, Buenos Aires Province.jpg':
     'Escuela con nombre de prócer: la foto es el edificio, sin personas (09/12/2026).',
   'Buenos Aires Design (34833656).jpeg': 'Buenos Aires Design es un centro comercial: la foto es el edificio de noche, sin personas (09/12/2026).',
