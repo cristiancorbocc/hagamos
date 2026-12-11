@@ -14,7 +14,7 @@
 | 71 | 0 | remotion-versus | 15 a 25 s | El Beso o Club Sunderland: 2 milongas de Buenos Aires #Shorts |
 | 61 | 0 | remotion-versus | 15 a 25 s | Sívori o Arte Popular: 2 museos de Palermo #Shorts |
 | 56 | 0 | remotion-ruta | 15 a 25 s | La Boca sin Caminito: 3 museos a pie #Shorts |
-| 53 | 0 | remotion-versus | 15 a 25 s | Bellas Artes o Prohibido No Tocar: 2 museos de Recoleta #Shorts |
+| 54 | 0 | remotion-versus | 15 a 25 s | Bellas Artes o Prohibido No Tocar: 2 museos de Recoleta #Shorts |
 
 ## Render del video
 | Valor | n | Vistas prom. | Likes prom. |
