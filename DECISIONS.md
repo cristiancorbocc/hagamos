@@ -9,6 +9,7 @@
   con festejo (cartel, +N y confeti en el color del equipo), error que sacude la placa, marcador que suma contando,
   cartas que se dan vuelta al entrar, reloj que late en los últimos 10 s, rachas, intro de ronda y podio animados.
   Todo se apaga con "reducir movimiento" y sin dependencias nuevas.
+- Pregunta (11/12, ya publicado en 58bfee77): "¿Cómo te queda el juego con las animaciones?". Respuesta del dueño: "Me gusta".
 
 ## Planes repetidos con títulos parecidos: una sola ficha (11/12/2026, Search Console)
 
