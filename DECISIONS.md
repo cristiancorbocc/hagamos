@@ -133,8 +133,8 @@ Las redes traían 10 personas por semana contra una meta de 565. Hallazgo: los c
   desde la web). Cada red con su `utm_source` (`src/domain/shareLinks.ts`), evento `share` con la red en label.
 - **Escapadas en avión:** "hasta 4 días en avión dentro de Argentina, top cosas para hacer, dentro de escapadas
   dividida en Con avión y Con auto". Pestañas en `/escapadas` y desplegable del menú: "En auto" y "En avión" (dueño 11/12: "en" en vez de "con"); `/escapadas/en-avion` y una ficha por destino.
-  Solo vuelo directo desde Buenos Aires, tiempo aproximado, nunca precios ni horarios. 21 destinos (el dueño pidió el doble el mismo 11/12); no es
-  acumulativa como las de auto (el curador diario no las toca).
+  Solo vuelo directo desde Buenos Aires, tiempo aproximado, nunca precios ni horarios. 21 destinos (el dueño pidió el doble el mismo 11/12). Acumulativa desde el
+  11/12 (dueño: "sí, sumalas"): el curador diario re-verifica 1 y suma 1 por día (paso 5b de `curador-escapadas`).
 - **Planes cerca tuyo:** "pedir acceso a la ubicación para planes a menos de 2 km, no en la primera visita, recién en
   la segunda". Una visita = una sesión del navegador (`src/cerca/visitas.ts`). Desde la 2.ª, invitación en la portada;
   el navegador pide permiso recién al tocar "Ver planes cerca". "Ahora no" la esconde 14 días. Si el permiso ya está

@@ -53,7 +53,7 @@ Horas de Buenos Aires (UTC−3).
 - **11/12 — Compartir en redes, Escapadas en avión y Planes cerca tuyo** (pedido del dueño): menú "Compartir" (WhatsApp,
   Facebook, Threads, Telegram, X, copiar link y, en el celular, "Instagram y más") en tarjetas, fichas, guías del blog,
   landings de agenda, recorridos, Hoy y salida armada (`ShareMenu`, UTM por red); `/escapadas` con pestañas "En auto" y
-  "En avión" (`/escapadas/en-avion`, 21 destinos (dueño pidió el doble el 11/12; +10 en auto, ya son 41), top cosas para hacer, foto real de Commons;
+  "En avión" (`/escapadas/en-avion`, 21 destinos (dueño pidió el doble el 11/12; +10 en auto, ya son 41; el curador de la 1:00 suma 1 en avión por día), top cosas para hacer, foto real de Commons;
   `src/escapadas/avion.ts`); "Planes a menos de 2 km" en la portada desde la 2.ª visita, solo si acepta (la ubicación no
   se guarda ni se manda; evento GA4 `cerca`). Push web: solo respondido, no se hizo nada. 👤 Mails de GitHub a
   chehagamos@: lo cambia el dueño (pasos en el chat). Pendiente: repaso editorial de datos generales de 4 fichas de avión.

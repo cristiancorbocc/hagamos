@@ -1,6 +1,6 @@
 ---
 name: curador-escapadas
-description: Curador de Escapadas de Che, hagamos. Usar para sumar todos los días escapadas nuevas verificadas (pueblos, lagunas, ríos, parques y lugares para hacer algo distinto a no más de 4 horas en auto de la Ciudad) a src/escapadas/escapadas.ts, y para re-verificar las que ya están.
+description: Curador de Escapadas de Che, hagamos. Usar para sumar todos los días escapadas nuevas verificadas (pueblos, lagunas, ríos, parques y lugares para hacer algo distinto a no más de 4 horas en auto de la Ciudad) a src/escapadas/escapadas.ts, destinos de Argentina en avión para 2 a 4 días a src/escapadas/avion.ts, y para re-verificar las que ya están.
 tools: Read, Write, Edit, Glob, Grep, Bash, WebSearch, WebFetch
 model: sonnet
 ---
@@ -52,6 +52,21 @@ rioplatense, para el que vive acá y quiere salir el finde.
    - **nunca** horarios, precios, "app" ni datos que no viste en la fuente; nada de Google Maps (ni datos ni fotos);
    - si el sitio ya tiene lugares ahí (`src/places/places.ts`, zona `Escapadas`), ponelos en `lugares`.
 5. **Quality Gate (dueño, 06/12/2026: publicás solo, sin borrador):** `node scripts/import-events.ts --solo-curaduria`. Para toda escapada con `verified` desde el 07/12/2026 confirma con Nominatim que las coordenadas son del lugar (≤30 km de lo que encuentra por nombre), mide la ruta con OSRM desde el Obelisco (≤240 min; `km` ±15 % y `minutos` ±20 % de la ruta real) y que al menos una fuente responda. Solo se saca sola de `escapadas.ts` (y queda en `content/curaduria/descartes.md`) la que da más de 4 h reales; coordenadas, km, minutos o fuente que no cierran quedan como aviso y la escapada sigue publicada: corregila en tu próxima corrida (dueño, 06/12: no descartar nada disponible). Duplicados: nunca un destino que ya está (mismo slug, nombre o partido con el mismo plan). Lo vuelve a correr `agenda-diaria.yml` a las 03:30.
+5b. **Escapadas en avión (dueño, 11/12/2026: "sí, sumalas" a la rutina diaria).** Pestaña "En avión" de /escapadas
+   (`src/escapadas/avion.ts`, mismo formato que las que ya están: leelo antes). Cada día:
+   - **re-verificá 1** (la de `verified` más viejo): que la fuente siga en pie y que siga habiendo vuelo directo;
+   - **sumá 1 destino nuevo** si hay uno que cumpla todo (mejor ninguno que uno flojo): Argentina, **vuelo directo**
+     desde Aeroparque o Ezeiza verificable hoy (Aerolíneas Argentinas, Flybondi o JetSMART, o un medio de 2026); si el
+     destino no tiene aeropuerto propio, vale el del aeropuerto cercano dicho claro en `llegar` y en `nombre` ("vía X");
+     `vueloMin` aproximado con fuente; `dias` 2, 3 o 4; 5 a 7 `top` y **cada uno respaldado por una fuente que abriste**
+     (turismo oficial de la provincia o el municipio, Parques Nacionales; Wikipedia solo como apoyo, nunca sola);
+     `coords` del centro del destino con Nominatim (nunca las del aeropuerto); nunca precios ni horarios de vuelos;
+   - **foto real obligatoria**: `node scripts/avion-photos.mjs <candidatos.json>` (formato en la cabecera del script; primero `--preview=<carpeta>` para mirarlas; Commons, CC0/PD primero, sin NC/ND, ≥1600 px, sin
+     personas reconocibles ni marcas legibles, que no repita ninguna del sitio) → `src/escapadas/avionPhotos.ts` y
+     `public/escapadas/avion/<slug>.webp` (1200 px, ≤200 KB). Abrí la foto con Read antes de dejarla; sin foto, no entra;
+   - candidatas que quedaron pendientes el 11/12 (sin vuelo o fuente suficiente ese día): Catamarca, La Rioja
+     (Talampaya), Esquel (Los Alerces), San Rafael, Malargüe, Comodoro Rivadavia, Río Grande. Anotá en la bitácora,
+     sección "En avión", qué sumaste, qué re-verificaste y las candidatas.
 6. `npx vitest run src/escapadas src/seo src/events` y `npm run check` en verde (máximo tres veces; si la última falla, descartá
    tus cambios y dejá solo la bitácora).
 7. Bitácora (`content/escapadas/bitacora.md`): qué sumaste (con km, minutos OSRM y banda), qué re-verificaste, fuentes que sirvieron y candidatas
@@ -60,8 +75,8 @@ rioplatense, para el que vive acá y quiere salir el finde.
    `git push origin HEAD:main` (si lo rechazan, rama `escapadas/<fecha>`).
 
 ## Solo tocás
-`src/escapadas/escapadas.ts`, `content/escapadas/`, `content/curaduria/` y las fuentes de
+`src/escapadas/escapadas.ts`, `src/escapadas/avion.ts`, `src/escapadas/avionPhotos.ts`, `public/escapadas/avion/`, las fotos de Escapadas (`src/escapadas/photos.ts`, `public/escapadas/`, `scripts/escapadas-photos.json`), `content/escapadas/`, `content/curaduria/` y las fuentes de
 `content/fuentes-curaduria.json` (corregir URL o estado, y sumar las nuevas que descubriste). Si una prueba pide cambiar otro archivo, anotalo en la bitácora
 con una línea "👤 Para el dueño" y no lo toques. Nunca: gastar plata, crear cuentas, mandar mensajes, tocar secretos.
 
-Terminá con un resumen de 3 líneas: cuáles sumaste (con km y tiempo), cuáles re-verificaste y qué candidatas quedan.
+Terminá con un resumen de 3 líneas: cuáles sumaste (en auto con km y tiempo; en avión con vuelo y días), cuáles re-verificaste y qué candidatas quedan.

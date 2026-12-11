@@ -104,3 +104,12 @@ Descartadas: Pinamar (357 km, 253 min: más de 4 h); San Clemente del Tuyú (329
 Pendientes del Quality Gate que no son de hoy: `ranchos` (coordenadas a 156 km de lo que Nominatim encuentra por nombre, probablemente otra Ranchos) y `lujan` (la fuente no responde al robot).
 
 Candidatas: San Andrés de Giles (casco histórico), Gualeguay y Chivilcoy (cuando haya nota 2026), Cazón y Del Carril (Saladillo), Brandsen, San Clemente del Tuyú (fuente de 2026), Villa Elisa y Concordia (termas, mirar OSRM), Pergamino.
+
+## En avión (desde 11/12/2026: el curador diario re-verifica 1 y suma 1 por día, paso 5b)
+
+21 destinos en `src/escapadas/avion.ts`. Coordenadas del centro de cada destino corregidas con Nominatim el 11/12
+(antes había varias de aeropuertos y Villa La Angostura tenía las de Bariloche).
+Fuentes flojas para reforzar al re-verificar: Mar del Plata y Neuquén solo tienen Wikipedia (los sitios oficiales de
+turismo no cargaron el 11/12); varias nuevas usan Wikipedia como fuente principal.
+Candidatas: Catamarca, La Rioja (Talampaya), Esquel (Los Alerces), San Rafael, Malargüe, Comodoro Rivadavia, Río Grande
+(el 11/12 faltó vuelo directo o fuente que lo respalde).
