@@ -7,6 +7,7 @@ import { audiencesOf } from '../domain/recommender';
 import { ideaPath } from '../domain/share';
 import type { Mission } from '../domain/types';
 import { AGENDA_EVENTS, agendaPath, displayTitle } from '../events/agenda';
+import { descripcionTerminada } from '../events/siguen';
 import { EN_WHATS_ON_PATH, EN_WHATS_ON_TITLE, whatsOnDescription, whatsOnWeek } from '../events/whatsOnEn';
 import { CATEGORY_INFO, categoryPath, presentCategories } from '../events/categories';
 import { todayInBuenosAires, type AgendaEvent, type Category } from '../events/importer';
@@ -457,6 +458,13 @@ export function eventLd(e: AgendaEvent): JsonLd {
   ld.description = e.description || eventSummary(e, todayInBuenosAires()).text;
   if (e.free === true) ld.isAccessibleForFree = true;
   return ld;
+}
+
+/** Event de una actividad que ya terminó: sin oferta (no hay entradas que vender) y con la descripción que dice que terminó. */
+export function eventTerminadoLd(e: AgendaEvent): JsonLd {
+  const ld: Record<string, unknown> = { ...(eventLd(e) as object), description: descripcionTerminada(e) };
+  delete ld.offers;
+  return ld as JsonLd;
 }
 
 /** Migas de pan: [nombre, ruta] desde el inicio hasta la página actual. */
@@ -920,6 +928,7 @@ export function seoPages(
   missions: readonly Mission[],
   events: readonly AgendaEvent[] = [],
   today: string = todayInBuenosAires(),
+  terminadas: readonly AgendaEvent[] = [],
 ): PageMeta[] {
   return conFechaDeActualizacion([
     {
@@ -1028,6 +1037,27 @@ export function seoPages(
       ],
       listed: true,
     })),
+    // Fichas de lo que terminó hace poco (propuesta #14, 11/12/2026): abiertas para quien llega desde un buscador, con el
+    // aviso "Ya terminó" y links a lo vigente. Fuera del sitemap y de llms.txt (`listed: false`): Google no recibe
+    // eventos terminados como novedad, pero la URL que ya conoce no da 404.
+    ...terminadas
+      .filter((e) => !events.some((x) => x.id === e.id))
+      .map<PageMeta>((e) => ({
+        path: `/agenda/${e.id}`,
+        file: `agenda/${e.id}.html`,
+        title: seoTitle([`${displayTitle(e.title)}: ya terminó, mirá qué sigue`, `${displayTitle(e.title)}: ya terminó`, displayTitle(e.title)], SITE_NAME),
+        description: descripcionTerminada(e),
+        type: 'article',
+        jsonLd: [
+          eventTerminadoLd(e),
+          crumbsLd([
+            ['Agenda', '/agenda'],
+            [(CATEGORY_INFO[e.category as Category] ?? CATEGORY_INFO.Otros).label, categoryPath((e.category as Category) in CATEGORY_INFO ? (e.category as Category) : 'Otros')],
+            [displayTitle(e.title), `/agenda/${e.id}`],
+          ]),
+        ],
+        listed: false,
+      })),
     ...missions.map<PageMeta>((m) => ({
       path: ideaPath(m.id),
       file: `idea/${m.id}.html`,

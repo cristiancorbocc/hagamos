@@ -55,7 +55,7 @@ const withPageCss = (html, path) => {
 </head>`) : html;
 };
 
-const pages = server.seoPages(server.AVAILABLE_MISSIONS, server.CURRENT_EVENTS);
+const pages = server.seoPages(server.AVAILABLE_MISSIONS, server.CURRENT_EVENTS, undefined, server.ENDED_EVENTS);
 // Huella de lo que se lee en cada página del sitemap, para su fecha real de cambio (SEO-02, 10/12/2026).
 const huellas = [];
 for (const page of pages) {

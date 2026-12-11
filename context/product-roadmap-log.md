@@ -141,7 +141,7 @@ Foto del día: 548 sesiones en diciembre (78 por día; 77 de Google, 132 de rede
 - **Impacto esperado:** 122 impresiones de esa ficha, más las de otras vencidas; se mide en Search Console a los 14 días.
 - **Esfuerzo:** mediano. **Riesgo:** enlazar a algo no vigente; solo se enlaza lo que está en la agenda curada.
 - **Plan técnico:** 1. Elegir similares por tipo y barrio. 2. Bloque y aviso. 3. JSON-LD con estado. 4. Tests y check.
-- **Estado:** Aprobado (11/12/2026, dueño: "seguí avanzando con mejoras")
+- **Estado:** Hecho (11/12/2026). Medir a los 14 días (25/12). Fichas terminadas abiertas 45 días y fuera del sitemap (`DECISIONS.md`).
 
 ### #15 · "¿A cuál vamos?": votar entre 3 planes por WhatsApp
 - **Frente:** marketing y viralidad

@@ -45,6 +45,32 @@
 - **Consecuencia:** cada pieza va a un lugar donde la red muestra contenido a desconocidos (Reels y reels de prueba,
   el "Para ti" y el buscador de TikTok, Shorts y búsqueda de YouTube, Reels de Facebook, recomendados de Threads,
   búsqueda de Pinterest). Métrica principal: alcance a no seguidores y visitas al sitio, no likes de seguidores.
+- **Decisión:** `link` = la página que corresponde a la pieza (`scripts/social/destino.mjs`, campo opcional `destino`); si falta o es genérico se deduce de `sources` y `barrio`. `validate.mjs` y `reemplazo.mjs` frenan links a páginas que no existen (lista: sitemap o datos del repo, `rutas-sitio.mjs`).
+- **No cambia:** cierre visual del video ("chehagamos.com"), Instagram y TikTok (sin link clicable), links cortos limpios de Facebook, Threads y YouTube (dueño 09/12: «quedan horribles las utms»), UTM y `utm_content` ya existentes. No se creó la página `/video` de la #12: las piezas ya apuntan a páginas con contenido propio.
+- **Pendiente de decidir:** `utm_content=<pieza>` también en Facebook y YouTube obligaría a mostrar la UTM o a sumar un parámetro al link corto del middleware (toca `functions/_middleware.ts`, pide `appsec-hardening-guardian`); por ahora se miden por página y día.
+
+## Fichas de agenda vencidas: abiertas 45 días, con aviso y "Lo que sigue de este tipo" (11/12/2026, propuesta #14)
+
+- **Diagnóstico:** una actividad vencida sale de los datos (`mergeEvents`, Quality Gate) y su ficha no se generaba: 404
+  (o 301 si estaba en `AGENDA_TERMINADAS`). `/agenda/tba-1t1ckhb` (Comic-Con terminada) tenía 124 impresiones en pos. 10,6
+  y 0 clics; la visita que llegaba no veía nada. Los datos de esa ficha ya no están en el repo: no se recupera.
+- **Decisión:** lo que terminó (fin real, no "en cartelera") queda abierto hasta 45 días después de su último día, con
+  tope de 40 fichas, en `content/curaduria/terminadas.json` (lo escribe `import-events.ts` a las 03:30 con lo que sale
+  de las fuentes abiertas y de la curaduría; `src/events/terminadas.ts`). Ahí sí: 200, indexable (`index, follow`,
+  canonical propio) para no perder la URL que Google ya conoce; **fuera del sitemap y de `llms.txt`** (`listed: false`,
+  la política de no darle a Google eventos terminados como novedad); sin links desde listas. Pasados los 45 días sale
+  solo y vuelve el aviso de siempre / el 301 de `AGENDA_TERMINADAS`. No hay miles de páginas: tope fijo.
+- **Ficha:** aviso "Ya terminó" arriba con cuándo fue, sin acciones de ir ni precios, y "Lo que sigue de este tipo": hasta 4
+  actividades vigentes de la agenda verificada (mismo barrio, después misma zona, después cualquiera; solo la misma
+  categoría; nunca vencidas). Sin similares: link a la categoría y a la agenda. JSON-LD Event sin `offers`.
+- **Se cuenta a los 14 días (25/12):** impresiones, clics y posición de fichas vencidas; si dan 0 clics y no sostienen
+  posición, bajar los 45 días o pasar a `noindex, follow`.
+
+## Redes más profesionales: una pieza nativa por red (11/12/2026, pedido del dueño, propuestas abiertas)
+
+- **Diagnóstico:** las skills ya están instaladas (Social Media Skills: guías de crecimiento por red, carruseles,
+  historias, interactivo, tendencias, competencia); el catálogo no trae nada mejor. Hoy Instagram, TikTok, YouTube y
+  Facebook reciben **el mismo video** con otro texto; Threads (texto) y Pinterest (estrategia propia) ya son nativas.
 - **Propuestas de Claude (esperan OK del dueño, ver `ESTADO.md` 👤):**
   1. Video de presentación de Che, hagamos (pedido del dueño): 16:9 como tráiler del canal de YouTube (lo ve quien
      todavía no está suscripto) y 9:16 fijado en el perfil de cada red. Grabaciones reales del sitio + fotos reales

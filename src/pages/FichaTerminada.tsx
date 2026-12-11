@@ -1,0 +1,95 @@
+import { BackLink, Link } from '../router';
+import { BrandPlaca } from '../components/BrandPlaca';
+import { CardPhoto } from '../components/CardPhoto';
+import { DatosRapidos, type Dato } from '../components/DatosRapidos';
+import { PageHeading } from '../components/PageHeading';
+import { AGENDA_EVENTS, agendaPath, displayTitle, formatDates, nextDate } from '../events/agenda';
+import { CATEGORY_INFO, categoryPath } from '../events/categories';
+import type { AgendaEvent, Category } from '../events/importer';
+import { cuandoFue, loQueSigue } from '../events/siguen';
+import { eventTimeLine } from '../events/times';
+import { barrioOf } from '../events/zones';
+import type { CardImage } from '../photos/referencia';
+
+/**
+ * Una actividad que ya terminó (propuesta #14, 11/12/2026): dice "Ya terminó" arriba y, abajo, "Lo que sigue de este tipo"
+ * con hasta 4 actividades vigentes de la agenda verificada (mismo barrio, después misma zona, después cualquiera).
+ */
+export function FichaTerminada({ event: e, agenda = AGENDA_EVENTS, today, photo = null }: { event: AgendaEvent; agenda?: readonly AgendaEvent[]; today: string; photo?: CardImage | null }) {
+  const siguen = loQueSigue(e, agenda, today);
+  const barrio = barrioOf(e);
+  const tipo = (CATEGORY_INFO[e.category as Category] ?? CATEGORY_INFO.Otros).label;
+  const datos: Dato[] = [{ icono: 'tipo', texto: e.category }, ...(barrio ? [{ icono: 'lugar' as const, texto: barrio }] : [])];
+  return (
+    <article className="detail ficha ficha--terminada">
+      <p className="detail-back">
+        <BackLink fallback="/agenda" accept={(p) => !p.startsWith(`/agenda/${e.id}`)}>
+          ← Volver
+        </BackLink>
+      </p>
+      <p className="notice notice--warn" role="note">
+        <strong>Ya terminó.</strong> {cuandoFue(e)}. Mirá abajo lo que sigue de este tipo.
+      </p>
+      <div className="card-top" data-cat={e.category}>
+        <span className="badge badge--category">{e.category}</span>
+      </div>
+      <PageHeading title={displayTitle(e.title)} className="detail-title" />
+      <div className="detail-photo">
+        {photo ? <CardPhoto src={photo.src} illustrative={photo.illustrative} alt={photo.illustrative ? '' : (e.venue ?? '')} credito={photo.credito} priority /> : <BrandPlaca kind={e.category} where={e.barrio ?? e.venue} seed={e.id} />}
+      </div>
+      <DatosRapidos datos={datos} />
+      <p className="lead">
+        {cuandoFue(e)}
+        {e.venue ? ` · ${e.venue}` : ''}
+      </p>
+      <section className="detail-section" aria-labelledby="sigue-titulo">
+        <h2 id="sigue-titulo">Lo que sigue de este tipo</h2>
+        {siguen.length > 0 ? (
+          <>
+            <p>Actividades de {tipo.toLowerCase()} que siguen en la agenda{siguen.some((x) => barrio && barrioOf(x) === barrio) ? `, primero las de ${barrio}` : ''}.</p>
+            <ul className="card-list">
+              {siguen.map((x) => {
+                const time = eventTimeLine(x, nextDate(x, today), today);
+                return (
+                  <li key={x.id}>
+                    <article className="card event-card" data-cat={x.category} aria-labelledby={`sigue-${x.id}`}>
+                      <div className="card-top">
+                        <span className="badge badge--category">{x.category}</span>
+                        {x.free === true && <span className="badge badge--free">Gratis</span>}
+                      </div>
+                      <h3 id={`sigue-${x.id}`} className="card-title">
+                        <Link to={agendaPath(x.id)} className="card-link" data-ev="select_content" data-ev-type="event" data-ev-id={x.id} data-ev-label="lo_que_sigue">
+                          {displayTitle(x.title)}
+                        </Link>
+                      </h3>
+                      <p className="event-when">
+                        <strong>{formatDates(x, today)}</strong>
+                        {time && <span className="event-time"> · {time}</span>}
+                      </p>
+                      {(x.venue || x.barrio) && <p className="event-where">{[x.venue, x.barrio].filter(Boolean).join(' · ')}</p>}
+                    </article>
+                  </li>
+                );
+              })}
+            </ul>
+          </>
+        ) : (
+          <p>
+            Por ahora no hay otra actividad de {tipo.toLowerCase()} en la agenda.{' '}
+            <Link to={categoryPath((e.category as Category) in CATEGORY_INFO ? (e.category as Category) : 'Otros')}>Mirá {tipo.toLowerCase()} en la agenda</Link> o la{' '}
+            <Link to="/agenda">agenda completa</Link>.
+          </p>
+        )}
+        <p className="map-cta">
+          <Link to="/agenda" className="btn btn--primary" data-ev="explore" data-ev-id="agenda" data-ev-label="ficha_terminada">
+            Ver la agenda
+          </Link>
+        </p>
+      </section>
+      <p className="agenda-source">
+        Fuente: <a href={e.sourceUrl}>{e.sourceName}</a> ({e.sourceLicense}). Esta actividad terminó: no hay fechas para confirmar.
+      </p>
+    </article>
+  );
+}
+

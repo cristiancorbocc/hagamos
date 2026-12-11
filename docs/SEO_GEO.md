@@ -65,3 +65,5 @@ ni generado en masa sin valor. Detalle completo en `.claude/agents/analista-seo-
 - **Qué se hace con eso:** donde gana otro, se copia lo que tiene (lista con nombre y fecha arriba) y se anota la tarea en `content/seo/prioridades.md`.
 
 - **Canibalización (11/12/2026):** una página por intención de búsqueda; los grupos y la decisión de cada uno viven en `content/seo/canibalizacion.md`. Una guía que repite a otra página se fusiona con 301 (`BLOG_REDIRECCIONES` en `functions/_middleware.ts`) o se diferencia en título, h1 e intro.
+
+- Fichas de agenda vencidas (11/12/2026, #14): se quedan abiertas 45 días (`content/curaduria/terminadas.json`, tope 40), con "Ya terminó" y "Lo que sigue de este tipo"; no van al sitemap. Detalle en `DECISIONS.md`.

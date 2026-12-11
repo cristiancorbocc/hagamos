@@ -12,6 +12,7 @@ import { AGENDA_EVENTS, displayTitle, eventWhatsappUrl, formatDates, formatDay, 
 import { eventTimeLine, sinHora, timeLabel, timeOn } from '../events/times';
 import { todayInBuenosAires, type AgendaEvent } from '../events/importer';
 import { zoneOf } from '../events/zones';
+import { ENDED_EVENTS, terminada } from '../events/terminadas';
 import { BackLink, Link } from '../router';
 import { DatosRapidos, type Dato } from '../components/DatosRapidos';
 import { MiniMapa, mapaZonaHref } from '../components/MiniMapa';
@@ -20,17 +21,31 @@ import { VENUE_COORDS, venueKey } from '../events/venueCoords';
 /** "2026-11-20" → "20/11". */
 const formatShort = (iso: string) => `${iso.slice(8, 10)}/${iso.slice(5, 7)}`;
 
+const LazyFichaTerminada = lazy(() => import('./FichaTerminada').then((m) => ({ default: m.FichaTerminada })));
 const LazyEventNearby = lazy(() => import('./EventNearby').then((m) => ({ default: m.EventNearby })));
 
 /** Página propia de una actividad: lo que se comparte por WhatsApp trae gente al sitio, no a la fuente. */
-export function EventDetailPage({ id, events = AGENDA_EVENTS, now }: { id: string; events?: readonly AgendaEvent[]; now?: Date }) {
+export function EventDetailPage({ id, events = AGENDA_EVENTS, terminadas = ENDED_EVENTS, now }: { id: string; events?: readonly AgendaEvent[]; terminadas?: readonly AgendaEvent[]; now?: Date }) {
   const today = todayInBuenosAires(now ?? new Date());
-  const e = events.find((x) => x.id === id);
+  const found = events.find((x) => x.id === id);
+  const e = found && found.end >= today ? found : undefined;
+  // Terminó hace poco y su ficha sigue abierta (content/curaduria/terminadas.json): aviso y "Lo que sigue de este tipo".
+  const fin = e ? undefined : terminadas.find((x) => x.id === id);
   const actionsRef = useRef<HTMLDivElement>(null);
   // Foto de la sala o una de referencia de su tipo (antes del `return` de abajo: es un hook).
-  const photo = useCardImage(id, e?.category ?? 'Otros', e ? eventPhoto(e, AGENDA_EVENTS) : null);
+  const base = e ?? fin;
+  const photo = useCardImage(id, base?.category ?? 'Otros', base ? eventPhoto(base, AGENDA_EVENTS) : null);
 
-  if (!e || e.end < today) {
+  if (fin && terminada(fin, today)) {
+    // En su propio trozo de JS: no suma peso a la primera visita (el HTML pre-renderizado ya trae todo).
+    const Terminada = ssrComponents.FichaTerminada ?? LazyFichaTerminada;
+    return (
+      <Suspense fallback={null}>
+        <Terminada event={fin} agenda={events} today={today} photo={photo} />
+      </Suspense>
+    );
+  }
+  if (!e) {
     return (
       <div className="detail">
         <PageHeading title="Esta actividad ya no está en la agenda" />
