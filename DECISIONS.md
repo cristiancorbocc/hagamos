@@ -7,6 +7,25 @@
 - `context/scorecard.md`: 12 aspectos de 1 a 10, cada uno con el número que define el 10. La nota sube solo con dato.
 - La Mejora diaria propone para la nota más baja + dos por rotación semanal; los agentes autónomos siguen moviendo
   lo suyo sin aprobación. Norte: visitas del mes.
+## Herramientas de Claude: skills y conectores (11/12/2026, pedido del dueño)
+
+- **Pedido:** que Claude tenga todas las herramientas para un producto que compita con grandes empresas (diseño web,
+  redes, respuestas de mensajes, juegos), no uno básico.
+- **Lo que ya está instalado y se usa desde hoy sin pedir nada (gratis):** diseño `impeccable`, `frontend-design`,
+  `design:*` (crítica, accesibilidad WCAG, sistema de diseño, investigación de usuarios), `web-design-guidelines`;
+  redes `social-media-skills` (106: hooks, reels, carruseles, Threads, Pinterest, respuestas y comentarios, A/B),
+  `marketing:*`, `seo-writers:*`, `ai-seo:*`; `deep-research`, `dataviz`, Remotion. El límite no son las skills:
+  son los datos reales (analytics, errores en producción) y la prueba con personas.
+- **Criterio:** solo skills del directorio de Anthropic o revisadas línea por línea antes de instalarlas. Las que circulan
+  en redes (repos sueltos de GitHub) pueden traer instrucciones escondidas o pedir claves: el repo es público.
+- **Descartados:** Posty, Ayrshare, Windsor, So-me Studio (duplican `publish.mjs`, son pagos y ven las cuentas);
+  Canva y generadores de imágenes (rompen "nunca IA en el sitio" y la plantilla aprobada); Ahrefs y Similarweb (pagos).
+- **Plugin "instagram" (RIA Systems) para DMs: no por ahora.** Un tercero leería todos los mensajes privados. Mejor un
+  robot propio con la API oficial de Meta (respuestas que aprueba el dueño o reglas fijas), igual que las publicaciones.
+- **Juegos:** no hay skill de juegos en el catálogo. Claude propone crear una propia (`hagamos-juegos`: sensación de
+  juego, ritmo, rejugabilidad, prueba con personas, accesibilidad) con `skill-creator`. Gratis.
+- **Pendientes del dueño (en `ESTADO.md` 👤):** reconectar `analytics-mcp` (GA4 directo, hoy no conecta) y `playwright`;
+  sí/no a Sentry (errores reales del sitio, cuenta gratis + script de terceros); sí/no a la skill de juegos.
 
 ## Respuestas del dueño del 11/12/2026 (agenda, voz, Palacio Libertad)
 
