@@ -1,12 +1,28 @@
 {
-  "fetchedAt": "2026-12-11T21:28:44.723Z",
+  "fetchedAt": "2026-12-11T21:43:23.570Z",
   "account": {
     "id": "17841440453287173",
     "followers_count": 18,
     "follows_count": 2,
-    "media_count": 61
+    "media_count": 62
   },
   "media": [
+    {
+      "id": "18003565154823254",
+      "caption": "Dos museos para el finde: uno sobre los diques de Puerto Madero y otro en una casa-taller de Caballito.\n\nA) Colección Fortabat (Puerto Madero): arte argentino, ",
+      "comments_count": 0,
+      "like_count": 0,
+      "media_type": "VIDEO",
+      "permalink": "https://www.instagram.com/reel/Dg0shvnitJM/",
+      "timestamp": "2026-12-11T21:29:21+0000",
+      "insights": {
+        "reach": 0,
+        "views": 0,
+        "saved": 0,
+        "shares": 0,
+        "total_interactions": 0
+      }
+    },
     {
       "id": "18125286038052948",
       "caption": "Un viernes en San Telmo, de la tarde a la noche: cuatro paradas en orden.\n\nMuseo Histórico Nacional: historia argentina en la casona de la familia Lezama\nPulper",
@@ -16,7 +32,7 @@
       "permalink": "https://www.instagram.com/p/Dg0X74OFMB6/",
       "timestamp": "2026-12-11T18:29:11+0000",
       "insights": {
-        "reach": 3,
+        "reach": 4,
         "views": 8,
         "saved": 0,
         "shares": 0,
@@ -32,7 +48,7 @@
       "permalink": "https://www.instagram.com/reel/Dg0DUMyvPvi/",
       "timestamp": "2026-12-11T15:29:29+0000",
       "insights": {
-        "reach": 29,
+        "reach": 30,
         "views": 41,
         "saved": 0,
         "shares": 0,
@@ -96,7 +112,7 @@
       "permalink": "https://www.instagram.com/p/DgyH1--D1gy/",
       "timestamp": "2026-12-10T21:30:06+0000",
       "insights": {
-        "reach": 5,
+        "reach": 6,
         "views": 9,
         "saved": 0,
         "shares": 0,
@@ -248,8 +264,8 @@
       "permalink": "https://www.instagram.com/reel/Dgu6_1kgG5_/",
       "timestamp": "2026-12-09T15:40:37+0000",
       "insights": {
-        "reach": 98,
-        "views": 114,
+        "reach": 99,
+        "views": 115,
         "saved": 0,
         "shares": 0,
         "total_interactions": 3
@@ -322,22 +338,6 @@
       "insights": {
         "reach": 7,
         "views": 16,
-        "saved": 0,
-        "shares": 0,
-        "total_interactions": 0
-      }
-    },
-    {
-      "id": "17979692706186777",
-      "caption": "El sur en tres pasos, en este orden.\n\n1. Parque Lezama: barranca, árboles enormes y esculturas. Según la tradición, en esa zona se fundó por primera vez la ciud",
-      "comments_count": 0,
-      "like_count": 0,
-      "media_type": "CAROUSEL_ALBUM",
-      "permalink": "https://www.instagram.com/p/Dgs-PH4lYls/",
-      "timestamp": "2026-12-08T21:29:58+0000",
-      "insights": {
-        "reach": 5,
-        "views": 17,
         "saved": 0,
         "shares": 0,
         "total_interactions": 0
