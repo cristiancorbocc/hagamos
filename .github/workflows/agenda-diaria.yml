@@ -86,10 +86,6 @@ jobs:
         env:
           SUBIDA_TOKEN: ${{ github.token }}
         run: node scripts/subida/cloudflare.mjs avisar "agenda diaria"
-      - name: Avisar a IndexNow
-        if: steps.publicar.outputs.publicado == 'si'
-        # Usa el sitemap del build de este job (dist/), sin esperar el deploy: los buscadores pasan después.
-        run: node scripts/indexnow.mjs --dist || echo "::warning::IndexNow no respondió; lo reintenta buscadores.yml a las 10:30."
       - name: Resumen de fuentes
         run: |
           node -e "

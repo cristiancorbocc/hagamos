@@ -11,7 +11,7 @@ acá corre solo: **no se le pregunta nada al dueño sobre SEO ni GEO** (solo pla
 | 03:30 diario | Importa la agenda, aplica el Quality Gate y **publica siempre** (commit vacío si no hubo cambios): las páginas con fecha se rehacen todos los días | `.github/workflows/agenda-diaria.yml` | `content/events.json`, deploy de Cloudflare |
 | 04:30 diario | Baja GA4 y Search Console | `.github/workflows/analytics-diario.yml` | `content/analytics/latest.json` |
 | 10:00 diario | **Analista SEO/GEO**: auditoría técnica, datos de Search Console, control GEO, mejoras y publicación | Rutina nube `trig_0198rWHC3DmnDLxdpXJL9WSo` (rol: `.claude/agents/analista-seo-geo.md`) | `content/seo/prioridades.md`, `content/seo/auditoria.md` |
-| 10:30 diario | Avisa todas las URLs del sitemap a IndexNow (Bing, Yandex…) | `.github/workflows/buscadores.yml` | — |
+| Cada subida a producción | Avisa a IndexNow (Bing, Yandex…) solo lo nuevo, cambiado o borrado (`scripts/indexnow.mjs --dist`). El sitemap lleva la fecha real de cambio de cada página: huella del contenido en `/seo/lastmod.json` comparada con lo publicado (SEO-02, 10/12/2026). Nunca mandar el sitemap entero todos los días | `.github/workflows/subida-cloudflare.yml` (reintento a mano: `buscadores.yml`) | — |
 | Cada push a `main` | `npm run check` (incluye `npm run seo`) + deploy | `ci.yml` + Cloudflare Pages | — |
 
 ## 2. Piezas del sitio

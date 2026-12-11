@@ -107,3 +107,8 @@ jobs:
         env:
           BASE: ${{ needs.decidir.outputs.base }}
         run: node scripts/subida/cloudflare.mjs comprobar "$BASE"
+      - name: Avisar a IndexNow lo que cambió
+        if: needs.decidir.outputs.rama == 'main'
+        # Solo lo nuevo, cambiado o que salió en esta subida (dist/seo/lastmod.json), con el sitio ya en el aire
+        # (SEO-02, 10/12/2026). Si IndexNow falla o pide frenar, queda el aviso y la subida sigue en verde.
+        run: node scripts/indexnow.mjs --dist || echo "::warning::IndexNow no tomó el aviso; se puede reintentar a mano con el flujo Avisar a buscadores."

@@ -1,12 +1,10 @@
-# Avisar a buscadores: una vez por día (10:30 de Buenos Aires, después de la rutina diaria) manda las URLs del sitemap
-# a IndexNow (Bing, Yandex y otros). Google lee el sitemap por su cuenta. Sin secretos.
-# Desde el 06/12/2026 ya no corre en cada push: cada commit de un robot esperaba 4 minutos sin hacer nada
-# (~60 min de Actions por día; DIAGNOSTICO_ARQUITECTURA.md §4).
+# Avisar a buscadores, a mano: reenvía a IndexNow (Bing, Yandex y otros) lo de la última subida a producción, por si
+# su aviso falló. Desde el 10/12/2026 el aviso sale solo después de cada subida (subida-cloudflare.yml) y solo con lo
+# nuevo, cambiado o borrado (SEO-02): mandar las 863 URLs todos los días es lo que IndexNow pide no hacer. Google lee
+# el sitemap por su cuenta, con la fecha real de cambio de cada página. Sin secretos.
 name: Avisar a buscadores
 
 on:
-  schedule:
-    - cron: '30 13 * * *'
   workflow_dispatch:
 
 # Solo lee el repo: el token de Actions no puede escribir nada (auditoría del 06/12/2026).

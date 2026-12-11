@@ -1430,10 +1430,12 @@ export function renderDocument(template: string, page: PageMeta, bodyHtml: strin
     .replace('<html lang="es-AR">', `<html lang="${page.lang ?? 'es-AR'}">`);
 }
 
-export function sitemapXml(pages: PageMeta[], lastmod: string): string {
+/** `lastmod`: una fecha para todas o la fecha real de cambio de cada página (SEO-02, 10/12/2026: src/seo/lastmod.ts). */
+export function sitemapXml(pages: PageMeta[], lastmod: string | ((path: string) => string)): string {
+  const fecha = typeof lastmod === 'string' ? () => lastmod : lastmod;
   const urls = pages
     .filter((p) => p.listed)
-    .map((p) => `  <url><loc>${absoluteUrl(p.path)}</loc><lastmod>${lastmod}</lastmod></url>`)
+    .map((p) => `  <url><loc>${absoluteUrl(p.path)}</loc><lastmod>${fecha(p.path)}</lastmod></url>`)
     .join('\n');
   return `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${urls}\n</urlset>\n`;
 }

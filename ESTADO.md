@@ -25,7 +25,7 @@ Horas de Buenos Aires (UTC−3).
 | 10:00 diario | Analista SEO/GEO: auditoría técnica (`check-seo.mjs --reporte`), quick wins, `/planes`, GEO; mejora y publica solo | Rutina nube `trig_0198rWHC3DmnDLxdpXJL9WSo` | `content/seo/prioridades.md`, `content/seo/auditoria.md` |
 | Cada build (mín. 03:30 diario) | Landings `/planes/<barrio>-<intención>` (4+ planes), fecha real en hoy/finde/gratis, `llms.txt`, sitemap | `agenda-diaria.yml` (publica aunque no haya cambios) | `dist/` |
 | 11:30 y 23:30 | **Orquestador / COO**: parte con semáforo (`scripts/orquestador.mjs`; desde el 10/12 también la puntualidad de la semana por red), despacha y verifica, control de calidad del día, una mejora medible, 👤 para el dueño | Rutinas nube `trig_01QtiEXT7aiEsLT9WwvieiR6` y `trig_01KdVxuxq7giM4YksDwSk6fT` | `content/orquestador/` |
-| 10:30 | Avisar a buscadores (IndexNow) | Actions `buscadores.yml` | — |
+| Cada subida | Avisar a IndexNow solo lo que cambió (desde el 10/12; antes, todo el sitemap a las 10:30) | Actions `subida-cloudflare.yml` | — |
 | 15:00 | Curador gastronómico: tanda de comer y beber (sellos abiertos, dos fuentes, cupo por barrio, sin Maps) | Rutina nube `trig_01RJgrsxNu6q9VZd7CPSvSKM` | `src/places/`, `content/gastronomia/bitacora.md` |
 | 08:00, 12:30, 15:30, 18:30, 20:30, 22:00 (6 por día desde el 10/12; 4 desde el 30/01) | Publicar en IG, FB, TikTok, YouTube y Threads (Threads: texto + link, solo la pieza de su turno) | Actions `redes.yml` (cron + Worker `infra/reloj-redes`) | `content/social/publicado/`, `datos/` |
 | Lunes 18:00 | Segunda pasada de la agenda (Turismo BA publica su semana tarde) | Actions `agenda-diaria.yml` | `content/events.json` |
@@ -51,15 +51,13 @@ Horas de Buenos Aires (UTC−3).
     La página vista espera el título de su página (`conTituloDe` en `ConsentBar.tsx`).
   - Inglés (PRO-04): menú Home · What’s on · Places · Walks · Guides; 404 en inglés en `/en/*`; `/de-visita` lleva a
     `/en`; nuevas `/en/whats-on` (la semana, sin precios ni horarios) y `/en/guides`. En producción: celular, claro y oscuro.
-  - Seguridad: checkouts con `persist-credentials: false` y el token de Actions solo en los pasos que suben a main
-    (`GIT_PUSH_TOKEN`, `scripts/lib/git-token.mjs`); `edge-tts` con hashes; Remotion 4.0.549 (cierra la alerta de `ws`);
-    sin claves de X; commits con el mail `noreply`. `gate.mjs` frena si algo vuelve atrás. Cada llave renovada de redes
-    deja un aviso en la corrida: guardada o no.
-  - Puntualidad por red, turno y día, y registros perdidos: `node scripts/social/puntualidad.mjs`. La semana sale en el
-    parte del orquestador. Con 6 turnos, los primeros 7 días completos se cierran el 17/12.
-  - Las páginas con filtros ya no borran `utm_*` al abrir (`escribirDireccion`, RED-30): `/fb/<ruta>` llega con campaña.
-  - Qué pieza trae personas: `utm_content` en la tarjeta de Threads, el sticker y los pines, donde la URL no se lee. El
-    resto se atribuye por página y día (`scripts/social/por-pieza.mjs`) y sale arriba en `LEARNINGS.md`.
+  - Seguridad: `persist-credentials: false` y el token de Actions solo en los pasos que suben a main (`GIT_PUSH_TOKEN`,
+    `git-token.mjs`); `edge-tts` con hashes; Remotion 4.0.549; sin claves de X; commits con `noreply`; `gate.mjs` frena
+    si algo vuelve atrás. Cada llave renovada de redes deja un aviso en la corrida.
+  - Puntualidad por red, turno y día: `node scripts/social/puntualidad.mjs` (sale en el parte; se cierra el 17/12).
+  - Medición y buscadores: sitemap con la fecha real de cambio e IndexNow solo con lo que cambió, después de cada subida
+    (SEO-02). Las páginas con filtros conservan `utm_*` (RED-30); `utm_content` en Threads, sticker y pines, y el resto
+    por página y día (`scripts/social/por-pieza.mjs`, arriba en `LEARNINGS.md`).
 - **10/12 — Mejora diaria:** guía `bib-gourmand-buenos-aires` (#17), filtro "Bajo techo" + aviso de lluvia en Lugares
   (#16) y +6 lugares del Oeste (315 de 750); los 8 planes del lote no se marcaron (tope de JS). Pendiente: #18, QA de
   #16 en celular y oscuro; #19, #20 y #21 esperan "Aprobado".

@@ -1,0 +1,71 @@
+import { describe, expect, it } from 'vitest';
+import { calcularLastmod, huellaDePagina } from './lastmod';
+import { sitemapXml } from './meta';
+import type { PageMeta } from './meta';
+
+const pagina = (titulo: string, main: string, extra = '') =>
+  `<!DOCTYPE html><html><head><title>${titulo}</title><meta name="description" content="Planes"><script src="/assets/index-${extra}.js"></script></head><body><header>menú ${extra}</header><main id="contenido">${main}</main></body></html>`;
+
+describe('huella de cada página (SEO-02, 10/12/2026)', () => {
+  it('no cambia con el código, el menú ni los espacios; sí con lo que se lee', () => {
+    const base = huellaDePagina(pagina('Agenda', '<h1>Agenda</h1><p>Recital</p>', 'abc'));
+    expect(huellaDePagina(pagina('Agenda', '<h1>Agenda</h1>\n  <p>Recital</p>', 'xyz'))).toBe(base);
+    expect(huellaDePagina(pagina('Agenda', '<h1>Agenda</h1><p>Recital</p><script>window.x=1</script>', 'abc'))).toBe(base);
+    // La hora del build en el .ics de "Agregar al calendario" no cuenta como cambio (si no, 345 fichas cambiaban siempre).
+    const ics = (stamp: string) => pagina('Ficha', `<h1>Recital</h1><a href="data:text/calendar,DTSTAMP%3A${stamp}%0D%0ADTSTART%3A20261210T170000Z">Agendar</a>`);
+    expect(huellaDePagina(ics('20261210T224958Z'))).toBe(huellaDePagina(ics('20261210T225143Z')));
+    expect(huellaDePagina(pagina('Agenda', '<h1>Agenda</h1><p>Teatro</p>', 'abc'))).not.toBe(base);
+    expect(huellaDePagina(pagina('Agenda de hoy', '<h1>Agenda</h1><p>Recital</p>', 'abc'))).not.toBe(base);
+    expect(base).toMatch(/^[0-9a-f]{16}$/);
+  });
+});
+
+describe('fecha real de cambio contra lo publicado', () => {
+  const anterior = {
+    generado: '2026-12-09',
+    paginas: { '/': { h: 'aaa', d: '2026-12-01' }, '/agenda': { h: 'bbb', d: '2026-12-05' }, '/viejo': { h: 'ccc', d: '2026-11-30' } },
+    cambios: [],
+    salieron: [],
+  };
+
+  it('lo igual conserva su fecha; lo cambiado y lo nuevo llevan la de hoy; lo que no está, salió', () => {
+    const m = calcularLastmod(
+      [
+        { ruta: '/', huella: 'aaa' },
+        { ruta: '/agenda', huella: 'BBB' },
+        { ruta: '/nuevo', huella: 'ddd' },
+      ],
+      anterior,
+      '2026-12-10',
+    );
+    expect(m.paginas['/']).toEqual({ h: 'aaa', d: '2026-12-01' });
+    expect(m.paginas['/agenda']).toEqual({ h: 'BBB', d: '2026-12-10' });
+    expect(m.paginas['/nuevo']).toEqual({ h: 'ddd', d: '2026-12-10' });
+    expect(m.cambios).toEqual(['/agenda', '/nuevo']);
+    expect(m.salieron).toEqual(['/viejo']);
+    expect(m.sinAnterior).toBeUndefined();
+  });
+
+  it('sin manifiesto publicado (o vacío o roto) no inventa cambios: fecha de hoy y nada para avisar', () => {
+    for (const roto of [null, undefined, {}, { paginas: {} }, 'texto']) {
+      const m = calcularLastmod([{ ruta: '/', huella: 'aaa' }], roto, '2026-12-10');
+      expect(m.sinAnterior).toBe(true);
+      expect(m.paginas['/']?.d).toBe('2026-12-10');
+      expect(m.cambios).toEqual([]);
+      expect(m.salieron).toEqual([]);
+    }
+  });
+
+  it('el sitemap lleva la fecha de cada página, y con una sola fecha sigue andando', () => {
+    const pages = [
+      { path: '/', listed: true },
+      { path: '/agenda', listed: true },
+      { path: '/guardadas', listed: false },
+    ] as PageMeta[];
+    const xml = sitemapXml(pages, (ruta) => (ruta === '/' ? '2026-12-01' : '2026-12-10'));
+    expect(xml).toContain('chehagamos.com/</loc><lastmod>2026-12-01</lastmod>');
+    expect(xml).toContain('/agenda</loc><lastmod>2026-12-10</lastmod>');
+    expect(xml).not.toContain('/guardadas');
+    expect(sitemapXml(pages, '2026-12-09')).toContain('<lastmod>2026-12-09</lastmod>');
+  });
+});

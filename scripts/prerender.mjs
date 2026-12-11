@@ -54,11 +54,14 @@ const withPageCss = (html, path) => {
 };
 
 const pages = server.seoPages(server.AVAILABLE_MISSIONS, server.CURRENT_EVENTS);
+// Huella de lo que se lee en cada página del sitemap, para su fecha real de cambio (SEO-02, 10/12/2026).
+const huellas = [];
 for (const page of pages) {
   const html = withPageCss(server.renderDocument(template, page, server.renderPage(page.path)), page.path);
   const target = join(dist, page.file);
   mkdirSync(dirname(target), { recursive: true });
   writeFileSync(target, html);
+  if (page.listed) huellas.push({ ruta: page.path, huella: server.huellaDePagina(html) });
 }
 
 // Atajos cortos (/hoy, /finde, /gratis): la misma página, con canonical a la ruta de la agenda (no compiten entre sí).
@@ -90,7 +93,16 @@ try {
     }
   }
 }
-writeFileSync(join(dist, 'sitemap.xml'), server.sitemapXml(pages, today));
+// Fecha real de cambio (SEO-02, 10/12/2026): se compara con el manifiesto del sitio publicado. Lo igual conserva su
+// fecha y lo nuevo o cambiado lleva la de hoy; la subida avisa a IndexNow solo eso (scripts/indexnow.mjs --dist).
+// LASTMOD_ANTERIOR=<archivo> compara contra un manifiesto local; LASTMOD_SIN_RED=1 no lo busca en el sitio.
+const anterior = await leerManifiestoAnterior();
+const lastmod = server.calcularLastmod(huellas, anterior, today);
+mkdirSync(join(dist, dirname(server.LASTMOD_PATH).slice(1)), { recursive: true });
+writeFileSync(join(dist, server.LASTMOD_PATH.slice(1)), `${JSON.stringify(lastmod)}
+`);
+writeFileSync(join(dist, 'sitemap.xml'), server.sitemapXml(pages, (ruta) => lastmod.paginas[ruta]?.d ?? today));
+console.log(lastmod.sinAnterior ? 'lastmod: sin manifiesto publicado para comparar; todas con la fecha de hoy' : `lastmod: ${lastmod.cambios.length} páginas nuevas o cambiadas y ${lastmod.salieron.length} que salieron del sitemap`);
 writeFileSync(join(dist, 'robots.txt'), server.robotsTxt());
 writeFileSync(join(dist, 'llms.txt'), server.llmsTxt(server.AVAILABLE_MISSIONS, server.CURRENT_EVENTS));
 writeFileSync(join(dist, '_headers'), server.headersFile());
@@ -124,4 +136,15 @@ writeFileSync(redireccionesFile, `${JSON.stringify(redirecciones, null, 1)}
 `);
 
 rmSync(ssrDir, { recursive: true, force: true });
+
+async function leerManifiestoAnterior() {
+  if (process.env.LASTMOD_ANTERIOR) return JSON.parse(readFileSync(process.env.LASTMOD_ANTERIOR, 'utf8'));
+  if (process.env.LASTMOD_SIN_RED) return null;
+  try {
+    const res = await fetch(`https://www.chehagamos.com${server.LASTMOD_PATH}`, { signal: AbortSignal.timeout(8000) });
+    return res.ok ? await res.json() : null;
+  } catch {
+    return null;
+  }
+}
 console.log(`prerender: ${pages.length} páginas + sitemap.xml, robots.txt, llms.txt, _headers, ${Object.keys(markdown).length} archivos Markdown, ${Object.keys(openData).length} archivos de datos y ${Object.keys(redirecciones).length} ids de la agenda que redirigen (copias repetidas e ids viejos)`);

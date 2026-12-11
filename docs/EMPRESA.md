@@ -22,7 +22,7 @@ con un rol, que deciden y escriben). Los robots traen datos y publican; los agen
 | **Calidad y seguridad** | Robot *Guardián* (06:00) + agente **guardian-sitio** (06:30) | Las 634 páginas en producción | Busca links rotos, fuentes caídas, títulos largos y cabeceras; arregla con test | `content/guardian/`, arreglos |
 | **Redes** | Agente **social-media-manager** (06:00) y su equipo: **redes-datos**, **redes-produccion**, **redes-diseno**, **redes-edicion**, **redes-empaquetado** | Brief del sitio, métricas por red, aprendizajes | Reunión diaria por el pizarrón: deciden, producen y revisan 8 piezas (`/social-8x4`) | Cola en `content/social/cola/` |
 | **Publicación de redes** | Robot *Redes* (8 turnos: 08:00 a 22:00) | La cola | Arma el video, controla la calidad y publica en IG, FB, YouTube y la bandeja de TikTok | Publicaciones |
-| **Distribución** | Robot *Avisar a buscadores* | Cada publicación del sitio | Avisa a Bing y Yandex (IndexNow) | Indexación más rápida |
+| **Distribución** | Subida a producción | Cada publicación del sitio | Avisa a Bing y Yandex (IndexNow) solo lo que cambió | Indexación más rápida |
 | **Crecimiento** (nuevo) | Motor **daily-product-growth-engine** (dentro de la mejora diaria) | La foto del día | Propone 3 mejoras con ticket listo | `context/product-roadmap-log.md` |
 
 **Cómo se pasan la posta:** por archivos, no por conversación. Cada uno deja su salida en un archivo que el siguiente
