@@ -35,6 +35,7 @@ Horas de Buenos Aires (UTC−3).
 
 ## Cambios recientes (lo último arriba; el detalle completo está en `DECISIONS.md`, "Registro de cambios del 10 y 11/12")
 
+- **11/12 — CI de `main` en rojo en `qa:flujos` desde las 11:16:** dos pruebas seguían con los botones de antes de PRO-03 ("+ Sumar a mi salida" y "Seguir con tu salida"). Arreglado en las pruebas, sin tocar el sitio (PR #13, sumado con el sí del dueño).
 - **11/12 — GA4 desde el 08/12 y fiestas:** Google trae la mayoría (/agenda/feriado-8-de-diciembre); redes casi nada
   (Facebook ~3 % de interacción) y aún se cuelan `prueba-claude`/`?equipo=1`. +9 planes oficiales para 24, 25, 31 y 1/1 (Año Nuevo 8→10, piso de índice 8). Falta: más planes para el 1/1, revisar Facebook y tráfico interno.
 - **11/12 — QA del celular de PRO-03 en producción (claro y oscuro):** /guardadas decía "Todavía no guardaste ningún
