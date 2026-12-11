@@ -119,6 +119,21 @@
   nunca la misma dos veces seguidas; prueba P3 en `context/ciclo-semanal.md`, cierre 26/12). Analytics: el dueño lo
   probó en otra conversación y anda. Sentry verificado en producción: se carga aparte después de `load` y un mensaje
   de prueba llegó (respuesta 200); el dueño puede marcarlo como resuelto.
+- **Quinta ronda (dueño, 11/12): evaluar 7 recomendaciones de revolutia.ia.** Sentry: el dueño vio la prueba (3
+  eventos, 0 usuarios: no guarda datos de personas). Veredicto de Claude, a confirmar por el dueño:
+  - **Playwright CLI (Microsoft): sí.** Oficial, ~4 veces menos tokens que el MCP de Playwright (que en esta PC no
+    conecta). Reemplaza al MCP en `.mcp.json`; los controles `qa:visual`/`qa:flujos` no cambian.
+  - **web-design-guidelines: ya está instalada**; se usa en cada revisión de UI.
+  - **Taste-Skill (Leonxlnx, MIT): a prueba, solo `design-taste-frontend`** y leída antes. Se pisa con `impeccable` y
+    `frontend-design`; su `image-to-code` genera imágenes con IA: fuera.
+  - **HyperFrames (HeyGen, abierto): no por ahora.** Hace lo mismo que Remotion (video con código) y los videos ya
+    están aprobados en Remotion. Plan B si el equipo pasa de 3 personas y Remotion empieza a cobrar.
+  - **MCP de After Effects: no.** Licencia paga de Adobe y la app abierta en la compu del dueño: los robots de GitHub no
+    pueden usarlo y rompe "redes 100 % automáticas".
+  - **awesome-design-md: no instalar.** Son copias del estilo de otras marcas; sí se toma la idea: escribir el
+    `DESIGN.md` propio de Che, hagamos desde la marca.
+  - **image-to-code: no.** Claude ya convierte una captura en código; las versiones que circulan son comunitarias y
+    algunas generan imágenes con IA.
 
 ## Respuestas del dueño del 11/12/2026 (agenda, voz, Palacio Libertad)
 
