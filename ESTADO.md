@@ -66,6 +66,10 @@ Horas de Buenos Aires (UTC−3).
   `SEND_TO_USER_INBOX` (llegó), pero el dueño no ve la notificación; el de las 12:30 sí se publicó (13:46). 👤 Elegir:
   seguir en bandeja (revisar la cuenta y las notificaciones del teléfono) o ir a publicación directa con empresa
   (`docs/TIKTOK_AUDITORIA.md`). Mientras tanto, cada video está en `www.chehagamos.com/redes/v/<pieza>.mp4`.
+- **11/12 — Plan de tráfico** (DECISIONS.md). Dos guías nuevas (enero para turistas; ríos y playas cerca) escritas en la
+  rama `claude/mejorar-trafico-sitio-522858`, sin publicar: les falta la foto de compartir (bajarla de Commons con
+  `photo-pool.mjs` + `og-posts.mjs`; el permiso automático la frenó). 👤 OK para bajar esas fotos y 👤 OK para escribir a
+  los medios de `context/propuesta-menciones.md`. Fiestas: la curaduría sumó solo 3 planes; sigue la rutina diaria.
 - **11/12 — Canónicas duplicadas** (PR #11; la otra ficha hace 301). 👤 Falta "Validar corrección" en Search Console.
 - **11/12 — Famoso por barrio:** feedback del dueño aplicado en tres vueltas (puntaje, rondas, "¿Quién soy?" con hitos
   reales de Wikipedia, inicio corto en el celular) y "jugo" estilo Duolingo (botones 3D, confeti, rachas; aprobado por el
