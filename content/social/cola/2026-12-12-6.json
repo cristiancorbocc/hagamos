@@ -1,0 +1,134 @@
+{
+  "date": "2026-12-12",
+  "publishAt": "15:30",
+  "pillar": "Plan para hoy",
+  "estilo": "foto",
+  "link": "https://www.chehagamos.com/lugares/mercado-san-telmo",
+  "barrio": "San Telmo",
+  "formatoEditorial": "como-hacer",
+  "motor": {
+    "modo": "exploracion"
+  },
+  "sources": [
+    "src/places/places.ts#mercado-san-telmo",
+    "src/places/details.ts#mercado-san-telmo",
+    "src/places/places.ts#bar-el-federal",
+    "src/places/details.ts#bar-el-federal",
+    "src/places/places.ts#parque-lezama",
+    "src/places/details.ts#parque-lezama"
+  ],
+  "contexto": {
+    "dia_semana": "sábado",
+    "es_feriado": false,
+    "vispera_feriado": false,
+    "finde_largo": false,
+    "finde_xl": false,
+    "dias_libres_restantes": 1,
+    "after_office_ok": false,
+    "clima_caba": null,
+    "mood_calendario": "sabado",
+    "angulo": "Sábado: planes de día y la salida de la noche.",
+    "serie": "finde-en-caba",
+    "franja": "tarde"
+  },
+  "portada": {
+    "familia": "C",
+    "variante": "contraste-noche"
+  },
+  "experimento": {
+    "hipotesis": "Una receta de tres pasos para una tarde en San Telmo, con el error típico, se guarda más que una lista de lugares.",
+    "cambio": "Cómo hacer una tarde en San Telmo sin perderte lo bueno, en tres pasos con error típico, a las 15:30"
+  },
+  "slides": [
+    {
+      "kind": "cover",
+      "title": "Cómo hacer San Telmo sin cansarte",
+      "subtitle": "3 pasos para tu tarde del sábado"
+    },
+    {
+      "kind": "item",
+      "title": "1. Mercado de San Telmo",
+      "lines": [
+        "Estructura de hierro de fines del siglo XIX.",
+        "Puestos de comida y antigüedades."
+      ],
+      "grafico": true,
+      "lugar": "mercado-san-telmo",
+      "barrio": "San Telmo"
+    },
+    {
+      "kind": "item",
+      "title": "2. Bar El Federal",
+      "lines": [
+        "Bar notable en una esquina del siglo XIX.",
+        "Mostrador de madera tallada."
+      ],
+      "grafico": true,
+      "lugar": "bar-el-federal",
+      "barrio": "San Telmo"
+    },
+    {
+      "kind": "item",
+      "title": "3. Parque Lezama",
+      "lines": [
+        "Parque en barranca con árboles enormes.",
+        "Al lado del Museo Histórico Nacional."
+      ],
+      "grafico": true,
+      "lugar": "parque-lezama",
+      "barrio": "San Telmo",
+      "evitar": "Querer verlo todo en una tarde"
+    },
+    {
+      "kind": "closing",
+      "title": "Guardalo para tu tarde",
+      "subtitle": "Más en chehagamos.com"
+    }
+  ],
+  "instagram": {
+    "format": "reel",
+    "caption": "Cómo hacer una tarde en San Telmo sin cansarte, en tres pasos.\n\n1. Mercado de San Telmo: estructura de hierro del siglo XIX con puestos de comida y antigüedades\n2. Bar El Federal: bar notable en una esquina del siglo XIX, con mostrador de madera tallada\n3. Parque Lezama: parque en barranca, al lado del Museo Histórico Nacional\n\nEl error típico: querer verlo todo en una tarde. Confirmá días y horarios en la fuente. Guardalo para tu tarde.\n\nMás en chehagamos.com (link en la bio).\n\n#buenosaires #santelmo #quehacerenbuenosaires",
+    "alt": [
+      "Portada: cómo hacer San Telmo sin cansarte, tres pasos.",
+      "Mercado de San Telmo, con estructura de hierro.",
+      "Bar El Federal, bar notable de San Telmo.",
+      "Parque Lezama, parque en barranca.",
+      "Cierre: guardalo para tu tarde. Más en chehagamos.com."
+    ]
+  },
+  "tiktok": {
+    "format": "photo",
+    "title": "Cómo hacer San Telmo sin cansarte: 3 pasos",
+    "caption": "Mercado de San Telmo, Bar El Federal y Parque Lezama. Guardalo. Más en chehagamos.com #buenosaires #santelmo #quehacerenbuenosaires"
+  },
+  "youtube": {
+    "title": "3 pasos para una tarde en San Telmo, Buenos Aires #Shorts",
+    "description": "Tres pasos para San Telmo: el Mercado, Bar El Federal y Parque Lezama. Más: https://www.chehagamos.com/lugares/mercado-san-telmo\n\n#buenosaires #santelmo"
+  },
+  "facebook": {
+    "text": "Cómo hacer una tarde en San Telmo sin cansarte: el Mercado de San Telmo, Bar El Federal y Parque Lezama. El error típico es querer verlo todo. Confirmá días y horarios en la fuente. Más: https://www.chehagamos.com/lugares/mercado-san-telmo"
+  },
+  "voz": {
+    "quien": "elena",
+    "cierre": "mandaselo",
+    "perfil": "aprobada",
+    "bloques": [
+      "¡San Telmo sin correr! Así se hace una tarde en tres pasos.",
+      "Paso uno: el *Mercado*, de hierro del siglo diecinueve.",
+      "Paso dos: un alto en *El Federal*, bar notable.",
+      "Paso tres: el *Parque Lezama*, en barranca, y listo. El error es querer verlo todo."
+    ]
+  },
+  "hilo": {
+    "serie": "finde-en-caba",
+    "nombre": "Finde en CABA",
+    "posicion": 3,
+    "total": 6,
+    "rol": "sigue",
+    "ancla": {
+      "stem": "2026-12-12",
+      "publishAt": "12:30",
+      "barrio": "Caballito"
+    }
+  }
+}
