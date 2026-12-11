@@ -232,22 +232,23 @@ const FLUJOS = [
   },
   {
     id: 'mi-salida',
-    nombre: 'Mi salida: sumar paradas, el acceso no tapa pestañas ni barra fija, panel y link para votar',
+    nombre: 'Guardadas (antes Mi salida): guardar lugares, el acceso no tapa pestañas ni barra fija, panel y link para votar',
     async run(page, origin) {
       await open(page, origin, '/lugares');
-      const sumar = page.locator('main .place-card .sumar-salida');
+      // Desde el 11/12 (PRO-03) las tarjetas de lugares guardan con el ícono "Guardar", que suma a la misma lista.
+      const sumar = page.locator('main .place-card .card-actions button[aria-pressed]');
       await sumar.nth(0).click();
       await sumar.nth(1).click();
       const fab = page.locator('.salida-fab');
       await fab.waitFor({ timeout: 5_000 });
-      check((await fab.textContent()).includes('2'), 'el acceso no muestra las 2 paradas');
+      check((await fab.textContent()).includes('2'), 'el acceso no muestra las 2 guardadas');
       const box = await fab.boundingBox();
       const nav = await page.locator('.site-header nav').boundingBox();
-      check(box && nav && box.y + box.height <= nav.y + 1, 'el acceso de "Mi salida" tapa las pestañas');
+      check(box && nav && box.y + box.height <= nav.y + 1, 'el acceso de las guardadas tapa las pestañas');
       await fab.click();
       const panel = page.locator('dialog.salida-panel');
       await panel.waitFor({ timeout: 5_000 });
-      check((await panel.locator('.salida-lista > li').count()) === 2, 'el panel no muestra las 2 paradas');
+      check((await panel.locator('.salida-lista > li').count()) === 2, 'el panel no muestra las 2 guardadas');
       const votar = await panel.getByRole('link', { name: /Mandar a votar/ }).getAttribute('href');
       check(decodeURIComponent(votar ?? '').includes('/votar?p=l-'), `el link para votar no trae las opciones (${votar})`);
       await panel.getByRole('link', { name: 'Ver cómo le llega al grupo' }).click();
@@ -262,7 +263,7 @@ const FLUJOS = [
       if (await bar.isVisible()) {
         const b = await bar.boundingBox();
         const f = await fab.boundingBox();
-        check(b && f && f.y + f.height <= b.y + 1, 'el acceso de "Mi salida" tapa la barra fija de la ficha');
+        check(b && f && f.y + f.height <= b.y + 1, 'el acceso de las guardadas tapa la barra fija de la ficha');
       }
     },
   },
@@ -314,7 +315,8 @@ const FLUJOS = [
       await open(page, origin, link[1]);
       check((await page.locator('.salida-armada .salida-lista > li').count()) === 2, 'la salida armada no muestra las 2 paradas');
       await open(page, origin, '/');
-      check((await page.getByRole('button', { name: 'Seguir con tu salida' }).count()) === 1, 'la portada no ofrece volver a la salida');
+      // Desde el 11/12 (PRO-03) la portada dice "Tenés N guardadas" con "Armar la salida" y "Ver guardadas".
+      check((await page.getByRole('button', { name: 'Armar la salida' }).count()) === 1, 'la portada no ofrece armar la salida con las guardadas');
     },
   },
   {

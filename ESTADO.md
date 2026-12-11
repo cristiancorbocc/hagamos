@@ -35,6 +35,10 @@ Horas de Buenos Aires (UTC−3).
 
 ## Cambios recientes (lo último arriba)
 
+- **11/12 — CI de `main` en rojo en `qa:flujos` desde las 11:16:** dos pruebas seguían con los botones de antes de
+  PRO-03 ("+ Sumar a mi salida" en las tarjetas de lugares y "Seguir con tu salida" en la portada). Arreglo en la rama
+  `fix/flujos-guardadas`, sin sumar: espera el sí del dueño (`DECISIONS.md`).
+
 - **11/12 — Canónicas duplicadas (Search Console, aviso del 09/12):** el mismo plan con títulos parecidos de dos fuentes
   ya no tiene dos fichas (`mismoPlan`, 8 casos en la agenda de hoy; la otra hace 301). Publicado el 11/12
   con el sí del dueño (PR #11). 👤 Falta: "Validar corrección" en Search Console.

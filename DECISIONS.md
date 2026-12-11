@@ -1,5 +1,17 @@
 # DECISIONS — MVP local HAGAMOS (2026-11-10)
 
+## Pruebas de flujos al día con las guardadas unificadas (11/12/2026, dueño)
+
+- **Qué pasaba:** desde las 11:16 del 11/12 el CI de `main` quedó en rojo en `npm run qa:flujos` (2 de 14). El cambio
+  PRO-03 (5a0b1e5: Mi salida pasa a ser Guardadas) cambió los botones, pero no las pruebas que recorren el sitio, y su
+  propia corrida de CI se canceló porque entraron otros cambios atrás. No es el PR #11.
+- **"Mi salida":** las tarjetas de `/lugares` ya no tienen "+ Sumar a mi salida"; guardan con el ícono "Guardar". La prueba
+  hacía clic en un botón que ya no existe y esperaba 30 s. Ahora guarda con ese ícono.
+- **"Qué hacer hoy en un barrio":** la portada ya no dice "Seguir con tu salida" sino "Tenés N guardadas · Armar la salida".
+  La prueba busca "Armar la salida".
+- Solo cambia `scripts/qa-flujos.mjs`: el sitio queda como lo dejó PRO-03. El dueño pidió buscar la causa y preparar el
+  arreglo; sumarlo espera su sí.
+
 ## Juegos con "cuota de gamification" (11/12/2026, dueño)
 
 - Pregunta (11/12): "¿Qué del diseño del juego te sigue sin convencer?". Respuesta del dueño: "El juego está bueno, pero
