@@ -58,7 +58,7 @@ Horas de Buenos Aires (UTC−3).
   cadena; "¿Quién soy?" solo con famosos con barrio (80 de 146, 21 sumados con Wikipedia o prensa). Pendiente: que el
   dueño juegue y marque hitos flojos; los 66 sin barrio pueden sumarse si aparece fuente.
 
-- **11/12 — Citas en IAs:** tablero semanal `content/seo/citas-ias.md` (25 búsquedas en `ias-busquedas.json`; lunes, analista SEO/GEO). Línea base: 0 sesiones de IAs, 0 de 5 en búsqueda web; las 4 IAs sin medir (sin cuenta).
+- **11/12 — Citas en IAs:** tablero semanal `content/seo/citas-ias.md` (25 búsquedas en `ias-busquedas.json`; lunes, analista SEO/GEO). Línea base: 0 sesiones de IAs, 0 de 5 en búsqueda web; las 4 IAs sin medir (sin cuenta). **Canibalización (11/12):** 8 grupos en `content/seo/canibalizacion.md`; la guía del finde largo del 8/12 va con 301 a `/agenda/feriado-8-de-diciembre`; títulos de zona, chicos y armá tu salida diferenciados.
 - **11/12 — `agenda-diaria.yml` en rojo el 09 y 10/12 (alarma #7):** publicó todo; solo falló "Resumen de fuentes" porque
   Palacio Libertad y Complejo Teatral dan 403 al robot de GitHub. Ahora figuran `bloquea` en el catálogo y salen como aviso;
   lo no anotado sigue en rojo (`scripts/resumen-fuentes.mjs`, `DECISIONS.md`). Los rojos del 07 y 08/12 eran las pruebas (ING-01).

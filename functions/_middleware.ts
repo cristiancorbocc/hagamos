@@ -74,6 +74,23 @@ export function eventoTerminado(href: string, terminadas: unknown = AGENDA_TERMI
   return nueva.toString();
 }
 
+/**
+ * Guías del blog que se fusionaron con otra página que ya competía por la misma búsqueda (SEO, 11/12/2026:
+ * content/seo/canibalizacion.md): /blog/<slug viejo> → destino, con 301. Lista cerrada: el destino sale de acá, nunca
+ * de la URL (sin redirección abierta). Se consulta solo cuando la guía ya no existe (404).
+ */
+export const BLOG_REDIRECCIONES: Readonly<Record<string, string>> = {
+  '/blog/que-hacer-el-fin-de-semana-largo-de-diciembre-en-buenos-aires': '/agenda/feriado-8-de-diciembre',
+};
+
+/** Adónde va una guía fusionada del blog (con o sin barra final y en cualquier mayúscula), en el mismo sitio; null si no es una. */
+export function guiaFusionada(href: string): string | null {
+  const url = new URL(href);
+  const ruta = url.pathname.toLowerCase().replace(/\/+$/, '');
+  const destino = Object.hasOwn(BLOG_REDIRECCIONES, ruta) ? BLOG_REDIRECCIONES[ruta] : undefined;
+  return destino ? new URL(destino, url.origin).toString() : null;
+}
+
 /** Adónde redirigir (o null si la dirección ya es la buena o es una vista previa). */
 export function canonicalRedirect(href: string): string | null {
   const url = new URL(href);
@@ -163,6 +180,13 @@ export const onRequest = async (context: ContextoPages): Promise<Response> => {
   const corto = method === 'GET' || method === 'HEAD' ? (linkDeBio(url) ?? linkDePost(url)) : null;
   if (corto) return new Response(null, { status: 302, headers: { Location: corto, 'Cache-Control': 'no-store' } });
   const res = await context.next();
+  if (res.status === 404 && (method === 'GET' || method === 'HEAD')) {
+    const fusionada = guiaFusionada(url);
+    if (fusionada) {
+      await res.body?.cancel().catch(() => undefined);
+      return new Response(null, { status: 301, headers: { Location: fusionada, 'Cache-Control': CACHE_REDIRECCION } });
+    }
+  }
   if (res.status !== 404 || (method !== 'GET' && method !== 'HEAD') || !RUTA_FICHA.test(new URL(url).pathname)) return res;
   const destino = eventoTerminado(url) ?? copiaVisible(url, await leerRedirecciones(context));
   if (!destino) return res;

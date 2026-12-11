@@ -77,7 +77,8 @@ export const LANDINGS: Landing[] = [
     path: zonePath(zone),
     file: `agenda/zona/${ZONE_SLUG[zone]}.html`,
     title: `Qué hacer en ${zone === 'Centro' ? 'el Centro' : zone === 'Norte' ? 'zona Norte' : zone === 'Sur' ? 'zona Sur' : zone === 'Oeste' ? 'zona Oeste' : zone}`,
-    seoTitle: `Qué hacer en ${ZONE_BARRIOS[zone].split(',')[0]} y alrededores`,
+    // Agenda de la zona (eventos con fecha): no compite con las guías «Qué hacer en <barrio>» del blog (SEO 11/12/2026).
+    seoTitle: zone === 'Palermo y Chacarita' ? 'Agenda de Palermo y Chacarita: teatro, música y salidas con fecha' : `Agenda de ${zone === 'Centro' ? 'el Centro' : `zona ${zone}`}: eventos en ${ZONE_BARRIOS[zone].split(',').slice(0, 2).map((b) => b.trim()).join(' y ')}`,
     description: `Actividades en ${ZONE_BARRIOS[zone]}: teatro, música, cine y más para los próximos 90 días.`,
     when: 'all',
     zone,

@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { AGENDA_REDIRECCIONES_PATH, AGENDA_TERMINADAS, canonicalRedirect, copiaVisible, eventoTerminado, LINKS_BIO, linkDeBio, linkDePost, onRequest, UTM_POSTS, type ContextoPages } from '../../functions/_middleware';
+import { AGENDA_REDIRECCIONES_PATH, AGENDA_TERMINADAS, BLOG_REDIRECCIONES, canonicalRedirect, copiaVisible, eventoTerminado, guiaFusionada, LINKS_BIO, linkDeBio, linkDePost, onRequest, UTM_POSTS, type ContextoPages } from '../../functions/_middleware';
 import { SITE_URL } from '../config/site';
 
 // Links cortos de las bios (dueño, 09/12/2026: «quedan horribles las utms en el link de las bios»).
@@ -303,5 +303,15 @@ describe('evento terminado de la lista: 301 a la ficha del lugar o a la agenda',
     expect(res.status).toBe(301);
     expect(res.headers.get('Location')).toBe(`${SITIO}/lugares/parque-memoria`);
     expect((await pedir(200)).status).toBe(200);
+
+describe('guías del blog fusionadas (SEO, 11/12/2026)', () => {
+  it('la guía vieja del 8 de diciembre va con 301 a la página de la fecha, y el destino es siempre del mismo sitio', () => {
+    for (const [vieja, nueva] of Object.entries(BLOG_REDIRECCIONES)) {
+      expect(guiaFusionada(`${SITE_URL}${vieja}`)).toBe(`${SITE_URL}${nueva}`);
+      expect(guiaFusionada(`${SITE_URL}${vieja}/`)).toBe(`${SITE_URL}${nueva}`);
+      expect(nueva.startsWith('/') && !nueva.startsWith('//')).toBe(true);
+    }
+    expect(guiaFusionada(`${SITE_URL}/blog/que-hacer-gratis-en-buenos-aires`)).toBeNull();
+    expect(guiaFusionada(`${SITE_URL}/blog`)).toBeNull();
   });
 });

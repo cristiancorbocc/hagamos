@@ -2,16 +2,17 @@ import type { Post } from '../posts';
 
 const post: Post = {
   slug: 'que-hacer-con-chicos-en-buenos-aires',
-  title: 'Qué hacer con chicos en Buenos Aires, según la edad',
+  title: 'Salir con chicos en Buenos Aires: lugares, parques y museos por edad',
   description:
-    'Planes y lugares para salir con chicos en Buenos Aires: de bebés a más de 6 años, en casa y afuera, sin gasto obligatorio.',
+    'Lugares, parques y museos para salir con chicos en Buenos Aires, de bebés a más de 6 años. Los planes completos por edad están en la sección En familia.',
   published: '2026-11-30',
   status: 'published',
   query: 'qué hacer con chicos en buenos aires',
   cover: 'planetario',
   tags: ['familia'],
   blocks: [
-    { type: 'p', text: 'Lo que funciona con un bebé no sirve para uno de 7, y al revés. Por eso esta guía separa los planes por edad y suma lugares de la ciudad pensados para ir con chicos.' },
+    { type: 'p', text: 'Lo que funciona con un bebé no sirve para uno de 7, y al revés. Por eso esta guía separa los planes por edad y suma lugares de la ciudad pensados para ir con chicos. Si buscás todos los planes en familia, con filtros y una página por edad, mirá la sección En familia.' },
+    { type: 'cta', to: '/familia', label: 'Ver todos los planes en familia' },
     { type: 'h2', text: 'Con bebés (0 a 1 año)' },
     { type: 'p', text: 'Planes cortos y tranquilos: explorar con las manos, mirar y escuchar, siempre a su ritmo.' },
     { type: 'plans', audience: 'family', ages: 'baby', limit: 4 },

@@ -63,3 +63,5 @@ ni generado en masa sin valor. Detalle completo en `.claude/agents/analista-seo-
 - **Qué:** las 25 búsquedas de `content/seo/ias-busquedas.json`; el resultado va a `content/seo/citas-ias.md` (por búsqueda y por IA: sí, no o sin medir, y quién sale en su lugar).
 - **Cómo:** (1) sesiones desde IAs: `traffic.last7.ias` de `content/analytics/latest.json` (ya lo arma `scripts/ga-report.mjs`; chatgpt.com, perplexity.ai, copilot, gemini); (2) con WebFetch, solo lo que se lee sin cuenta (Perplexity da 403 y Copilot no responde sin sesión al 11/12: quedan "sin medir"); (3) como indicio, WebSearch de las búsquedas clave. Nunca se inventa una cita; sin cuenta no se abre ninguna.
 - **Qué se hace con eso:** donde gana otro, se copia lo que tiene (lista con nombre y fecha arriba) y se anota la tarea en `content/seo/prioridades.md`.
+
+- **Canibalización (11/12/2026):** una página por intención de búsqueda; los grupos y la decisión de cada uno viven en `content/seo/canibalizacion.md`. Una guía que repite a otra página se fusiona con 301 (`BLOG_REDIRECCIONES` en `functions/_middleware.ts`) o se diferencia en título, h1 e intro.

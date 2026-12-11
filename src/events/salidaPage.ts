@@ -1,6 +1,6 @@
 // Datos de la página “Armá tu salida” que también usa el pre-render (título, descripción y preguntas frecuentes).
 export const SALIDA_PATH = '/arma-tu-salida';
-export const SALIDA_TITLE = 'Qué hacemos hoy: armá tu salida en Buenos Aires';
+export const SALIDA_TITLE = 'Armá tu salida en Buenos Aires: plan para hoy, con dónde comer cerca';
 export const SALIDA_DESCRIPTION =
   '¿Qué hacemos hoy? Elegí cuándo, con quién y por qué zona, y armamos un plan en Buenos Aires: una actividad de la agenda de hoy o del finde y dónde comer o tomar algo cerca.';
 
