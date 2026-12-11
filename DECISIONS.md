@@ -45,9 +45,6 @@
 - **Consecuencia:** cada pieza va a un lugar donde la red muestra contenido a desconocidos (Reels y reels de prueba,
   el "Para ti" y el buscador de TikTok, Shorts y búsqueda de YouTube, Reels de Facebook, recomendados de Threads,
   búsqueda de Pinterest). Métrica principal: alcance a no seguidores y visitas al sitio, no likes de seguidores.
-- **Decisión:** `link` = la página que corresponde a la pieza (`scripts/social/destino.mjs`, campo opcional `destino`); si falta o es genérico se deduce de `sources` y `barrio`. `validate.mjs` y `reemplazo.mjs` frenan links a páginas que no existen (lista: sitemap o datos del repo, `rutas-sitio.mjs`).
-- **No cambia:** cierre visual del video ("chehagamos.com"), Instagram y TikTok (sin link clicable), links cortos limpios de Facebook, Threads y YouTube (dueño 09/12: «quedan horribles las utms»), UTM y `utm_content` ya existentes. No se creó la página `/video` de la #12: las piezas ya apuntan a páginas con contenido propio.
-- **Pendiente de decidir:** `utm_content=<pieza>` también en Facebook y YouTube obligaría a mostrar la UTM o a sumar un parámetro al link corto del middleware (toca `functions/_middleware.ts`, pide `appsec-hardening-guardian`); por ahora se miden por página y día.
 
 ## Fichas de agenda vencidas: abiertas 45 días, con aviso y "Lo que sigue de este tipo" (11/12/2026, propuesta #14)
 

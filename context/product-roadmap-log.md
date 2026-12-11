@@ -82,8 +82,7 @@ Foto del día: 252 sesiones en diciembre (33 por día; 135 de Google, 6 de redes
 - **Impacto esperado:** 6 sesiones de redes por día hoy; se mide en `latest.json` con la pieza por sesión.
 - **Esfuerzo:** mediano. **Riesgo:** enlaces rotos; el validador de la cola los chequea.
 - **Plan técnico:** 1. Campo `destino` por pieza. 2. UTM con la pieza. 3. Validación. 4. Prueba en seco.
-- **Estado:** Aprobado (11/12/2026, dueño: "seguí avanzando con mejoras") → Hecho y publicado 11/12/2026
-  - **Hecho (11/12/2026):** `scripts/social/destino.mjs` (destino por pieza, campo `destino`), `rutas-sitio.mjs` y el control en `validate.mjs` y `reemplazo.mjs`; ver `docs/REDES_PLAYBOOK.md` §29. Primer link roto que frenó: `/lugares/tipo/parques` en la pieza del 13/12 (no tiene página).
+- **Estado:** Hecho por otra vía (11/12/2026): otra sesión publicó la prueba P4 (`scripts/social/motivo-link.mjs`, cierre con motivo y página exacta); la versión de este equipo (`destino.mjs` y freno de link roto) se descartó para no tener dos lógicas en el robot de redes.
 
 ## 2026-12-09 (miércoles, lluvia 100 %; el jueves 94 %)
 

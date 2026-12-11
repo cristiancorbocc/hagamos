@@ -35,6 +35,8 @@ Horas de Buenos Aires (UTC−3).
 
 ## Cambios recientes (lo último arriba; el detalle completo está en `DECISIONS.md`, "Registro de cambios del 10 y 11/12")
 
+- **11/12 — #21 hecha por otra vía:** la prueba P4 de otra sesión (`motivo-link.mjs`) ya lleva cada pieza a su página; la
+  versión del equipo de propuestas (`destino.mjs`) se descartó para no tener dos lógicas en el robot de redes.
 - **11/12 — Videos ordenados como un todo** (dueño: "los subtítulos se pisan con el texto y con los mapas"): una sola maqueta
   por escena (`remotion/src/maqueta.ts`: franja de subtítulos de 2 renglones, mapa y texto separados, el "antes" que repite
   la voz no se dibuja) y chequeo automático de choques con Chrome (`node remotion/scripts/choques.mjs --todos`; corre solo
@@ -42,7 +44,6 @@ Horas de Buenos Aires (UTC−3).
   se rearman solos en el paso Adelantar. Falta mirar a ojo el primer video armado en Actions (voz y música reales).
 
 - **11/12 — Redes → sitio (prueba P4, N3):** el cierre de Facebook, YouTube, Threads e Instagram dice qué hay del otro lado ("Los 5 lugares de Palermo, con mapa y cómo llegar:") y el link va a la página exacta (barrio o lista por tipo, no la ficha del primero): `scripts/social/motivo-link.mjs`. Línea base 10 personas por semana; umbral ≥ 25; cierre 18/12.
-- **11/12 — Redes: cada pieza cierra en su página (#21 + #12), publicado:** el link sale del lugar, barrio, escapada o guía de la pieza (`destino.mjs`) y un link a una página que no existe frena la pieza y la cambia por una reserva. Facebook, Threads y YouTube con link corto limpio; Threads, historia y Pinterest con `utm_content=<pieza>`. Frenó `/lugares/tipo/parques` (pieza del 13/12). Falta: revisión del dueño y subida.
 - **11/12 — Ficha en inglés del Teatro Colón reforzada** (#11): respuesta directa, FAQ y enlaces. Se mide en Analytics a los 14 días (25/12).
 - **11/12 — Guía en inglés de los Bib Gourmand** (#20): `/blog/michelin-bib-gourmand-restaurants-in-buenos-aires`, con su par en español (`alternate`). Se mide en Search Console a los 14 días (25/12).
 - **11/12 — CI de `main` en rojo en `qa:flujos` desde las 11:16:** dos pruebas seguían con los botones de antes de PRO-03 ("+ Sumar a mi salida" y "Seguir con tu salida"). Arreglado en las pruebas, sin tocar el sitio (PR #13, sumado con el sí del dueño).
