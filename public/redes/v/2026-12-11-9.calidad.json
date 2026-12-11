@@ -1,0 +1,24 @@
+{
+  "guion": "bdd1cb54559315f8",
+  "version": "v2-crf18",
+  "zonas": "2026-12-11-maqueta",
+  "width": 1080,
+  "height": 1920,
+  "bitrate": 2929818,
+  "seconds": 46.8,
+  "music": null,
+  "voz": "es-AR-ElenaNeural",
+  "motorVoz": "edge",
+  "vozLocutor": "elena",
+  "sfx": false,
+  "portada": 0,
+  "hechoAfuera": {
+    "aprobadoPor": "dueño",
+    "fecha": "2026-12-11",
+    "video": "presentación con Albus (Descargas/presentacion-albus-9x16.mp4)",
+    "musica": "Happy Alley, Kevin MacLeod, CC BY 4.0"
+  },
+  "at": "2026-12-11T22:06:09.719Z",
+  "ok": true,
+  "problems": []
+}

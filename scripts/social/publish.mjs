@@ -400,7 +400,8 @@ export function fbText(post) {
   // Prueba P4 (motivo-link.mjs): el link va a la página exacta y el cierre dice qué hay del otro lado, no "Más:" a secas.
   const destino = conDestino(post);
   const baseExacta = aplicar(base, post);
-  const plan = destino.link && !tieneLinkA(baseExacta, destino.link) ? `${motivoDe(post) ?? 'Todo el plan:'} ${facebookLink(destino.link)}` : '';
+  // Pieza del dueño (11/12/2026): su texto tal cual, sin sumar otro link.
+  const plan = !post.piezaDelDueno && destino.link && !tieneLinkA(baseExacta, destino.link) ? `${motivoDe(post) ?? 'Todo el plan:'} ${facebookLink(destino.link)}` : '';
   return [medirLinks(baseExacta, 'facebook'), plan, music ?? ''].filter(Boolean).join('\n\n');
 }
 

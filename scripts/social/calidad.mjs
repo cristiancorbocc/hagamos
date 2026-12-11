@@ -86,6 +86,11 @@ export function qualityProblems(stem, post, root = 'public') {
   for (const s of stamps)
     for (const f of s.fotos ?? [])
       if (f.upscale > (s.maxUpscale ?? 1.15)) out.push(`la foto ${f.photo} (${f.source}) se estira ×${f.upscale}: se ve pixelada`);
-  if (wantsVideo(post)) out.push(...videoProblems(read(`${root}/redes/v/${stem}.calidad.json`)));
+  if (wantsVideo(post)) {
+    const sello = read(`${root}/redes/v/${stem}.calidad.json`);
+    out.push(...videoProblems(sello));
+    // Video hecho afuera del robot (11/12/2026): solo sale si la pieza dice que el dueño lo aprobó (validate.mjs).
+    if (sello?.hechoAfuera && !/^\d{4}-\d{2}-\d{2}$/.test(post.piezaDelDueno?.aprobada ?? '')) out.push('el video se hizo afuera del robot y la pieza no tiene "piezaDelDueno" (aprobación del dueño)');
+  }
   return [...new Set(out)];
 }

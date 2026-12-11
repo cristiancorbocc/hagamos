@@ -92,7 +92,7 @@ export function threadsText(post, { tarjeta = conTarjeta() } = {}) {
   const link = tarjeta ? null : linkMedido(post.link, 'threads');
   // Bitácora del día (feed-armonia.mjs, dueño 06/12/2026): "Finde en CABA · 3/5" y, si retoma, la frase con el barrio
   // real de la pieza de más temprano. Sale del hilo que la guardia calcula desde la cola: nunca inventa una conexión.
-  const cabecera = cabeceraBitacora(post.hilo);
+  const cabecera = original.piezaDelDueno ? null : cabeceraBitacora(post.hilo); // pieza del dueño: su texto tal cual (11/12/2026)
   const propio = post.threads?.text && medirLinks(aplicar(sanitize(post.threads.text), original), 'threads');
   if (propio) {
     const conLink = !link || propio.includes('chehagamos.com') ? propio : `${propio}\n\n${link}`;

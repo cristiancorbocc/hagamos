@@ -1,5 +1,10 @@
 # DECISIONS — MVP local HAGAMOS (2026-11-10)
 
+## Video de presentación con Albus y videos hechos afuera del robot (11/12/2026, dueño)
+- Dueño aprobó el 11/12 el video de presentación con Albus (46,8 s; `public/redes/v/presentacion-9x16.mp4` y `-16x9.mp4`, música "Happy Alley", Kevin MacLeod, CC BY 4.0) y pidió publicarlo el 11/12 a las 19:00 en Instagram y Facebook (reel 9:16), TikTok (bandeja) y Threads, con sus textos tal cual (pieza `content/social/cola/2026-12-11-9.json`). Fijarlo en los perfiles y ponerlo de tráiler de YouTube lo hace él desde cada app.
+- "Habilitar robot solo para casos similares a este": videos hechos afuera del robot se habilitan solo cuando el dueño los aprueba. La pieza lleva `piezaDelDueno` (`validate.mjs`: saltea las reglas editoriales, sigue con link, fuentes, "app", 4 h y Threads) y el sello del video, medido con ffprobe, lleva `hechoAfuera` (`calidad.mjs` lo rechaza si la pieza no tiene `piezaDelDueno`). Su texto sale tal cual en Threads y Facebook.
+- YouTube: el robot solo sube Shorts (9:16 con #Shorts). El 16:9 como video normal queda sin subir hasta que el dueño elija (subirlo a mano o cambiar el robot).
+
 ## Monetización: las 3 decisiones (11/12/2026, dueño: "Sí, las 3")
 
 - **Orden confirmado:** afiliados ahora → Destacados para salas y lugares (con 5.000 personas por mes) → licencia para hoteles y anfitriones (con Destacados andando y la marca registrada). Sin publicidad de terceros ni cobros a la gente; todo lo pago marcado y sin cambiar el orden de las recomendaciones.

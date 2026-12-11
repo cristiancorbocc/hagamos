@@ -1,0 +1,55 @@
+{
+  "date": "2026-12-11",
+  "publishAt": "19:00",
+  "pillar": "Presentación",
+  "estilo": "naranja",
+  "link": "https://www.chehagamos.com/",
+  "music": "ninguna",
+  "piezaDelDueno": {
+    "aprobada": "2026-12-11",
+    "que": "Video de presentación con Albus (public/redes/v/presentacion-9x16.mp4) y textos aprobados por el dueño el 11/12/2026; YouTube va aparte en 16:9, no como Short."
+  },
+  "sources": [
+    "public/redes/v/presentacion-9x16.mp4"
+  ],
+  "slides": [
+    {
+      "kind": "cover",
+      "title": "Qué hacer en Buenos Aires hoy",
+      "subtitle": "Che, hagamos"
+    },
+    {
+      "kind": "closing",
+      "title": "Gratis, en chehagamos.com",
+      "subtitle": "Sin cuenta y sin descargas"
+    }
+  ],
+  "instagram": {
+    "format": "reel",
+    "caption": "Che, hagamos: qué hacer en Buenos Aires hoy. Gratis, en chehagamos.com\nMúsica: “Happy Alley”, Kevin MacLeod, CC BY 4.0"
+  },
+  "facebook": {
+    "text": "Che, hagamos: qué hacer en Buenos Aires hoy. Gratis, en https://www.chehagamos.com\nMúsica: “Happy Alley”, Kevin MacLeod, CC BY 4.0"
+  },
+  "tiktok": {
+    "format": "video",
+    "title": "Qué hacer en Buenos Aires hoy. chehagamos.com",
+    "caption": "Qué hacer en Buenos Aires hoy. chehagamos.com"
+  },
+  "youtube": {
+    "skip": true
+  },
+  "threads": {
+    "text": "Qué hacer en Buenos Aires hoy, gratis: chehagamos.com"
+  },
+  "pinterest": {
+    "skip": true
+  },
+  "x": {
+    "skip": true
+  },
+  "portada": {
+    "familia": "B",
+    "variante": "tipo-naranja"
+  }
+}

@@ -139,11 +139,39 @@ export function agendaFaltanteProblems(post, agenda = []) {
  * - hoy: AAAA-MM-DD de Buenos Aires (por defecto, hoy): desde qué fecha una pieza todavía no salió.
  * - stem, cola, colaCompleta, usos, registro, calendario: ver cada control.
  */
+/**
+ * Pieza hecha afuera del robot y aprobada por el dueño (11/12/2026, video de presentación con Albus: «Habilitar robot
+ * solo para casos similares a este»). Se marca con "piezaDelDueno": { "aprobada": "AAAA-MM-DD", "que": "…" }. El video
+ * y los textos son los que aprobó el dueño, así que no pasa por las reglas editoriales del robot (turno fijo,
+ * experimento, contexto, formato, motor, voz, gancho, sello humano, Short obligatorio). Sigue controlando fecha, link,
+ * fuentes, "app", la regla de 4 h y Threads; y calidad.mjs le sigue exigiendo el sello del video medido con ffprobe.
+ */
+export const esPiezaDelDueno = (p) => /^\d{4}-\d{2}-\d{2}$/.test(p?.piezaDelDueno?.aprobada ?? '') && Boolean(p.piezaDelDueno.que);
+
+function validarPiezaDelDueno(p, { sinAgenda, agendaDelDia, hoy }) {
+  const e = [];
+  if (!/^\d{4}-\d{2}-\d{2}$/.test(p.date ?? '')) e.push('date con formato AAAA-MM-DD');
+  if (!/^([01]\d|2[0-3]):[0-5]\d$/.test(p.publishAt ?? '')) e.push('publishAt con formato HH:MM');
+  if (!/^https:\/\/www\.chehagamos\.com\//.test(p.link ?? '')) e.push('link debe ir a https://www.chehagamos.com/…');
+  if (!Array.isArray(p.sources) || p.sources.length === 0) e.push('faltan sources (de dónde sale cada dato)');
+  if (p.music !== undefined && p.music !== 'ninguna' && !trackById(p.music)) e.push(`music "${p.music}" no está en content/social/musica/catalogo.json`);
+  const textos = [p.instagram?.caption, p.facebook?.text, p.tiktok?.caption, p.tiktok?.title, p.youtube?.title, p.youtube?.description, p.threads?.text];
+  for (const t of textos) if (t && APP.test(t)) e.push(`dice “app”: “${t.slice(0, 50)}”`);
+  if (!sinAgenda && (p.date ?? '') >= hoy) e.push(...agendaFaltanteProblems(p, agendaDelDia()));
+  if (!sinAgenda && (p.date ?? '') >= hoy && /^\d{2}:\d{2}$/.test(p.publishAt ?? '') && /^https:\/\//.test(p.link ?? '')) {
+    const vig = vigencia(p, agendaDelDia(), baEpoch(p.date, p.publishAt), p.date);
+    for (const c of vig.chequeos.filter((x) => !x.ok && !x.faltante)) e.push(`regla de 4 h: ${c.motivo}`);
+  }
+  if (p.threads && !p.threads.skip && /^https:\/\/www\.chehagamos\.com\//.test(p.link ?? '')) e.push(...threadsProblems(threadsText(p)).map((x) => `threads: ${x}`));
+  return e;
+}
+
 export function validatePost(p, ctx = {}) {
   const e = [];
   const sinAgenda = ctx.sinAgenda === true;
   const agendaDelDia = () => (sinAgenda ? [] : (ctx.agenda ?? (agendaCache ??= leerAgenda())));
   const hoy = ctx.hoy ?? hoyBA();
+  if (esPiezaDelDueno(p)) return validarPiezaDelDueno(p, { sinAgenda, agendaDelDia, hoy });
   if (!/^\d{4}-\d{2}-\d{2}$/.test(p.date ?? '')) e.push('date con formato AAAA-MM-DD');
   // Excepción puntual pedida por el dueño: horario fuera de turno, marcado en la publicación con horarioDelDueno.
   const ownerSlot = p.horarioDelDueno === true && /^([01]\d|2[0-3]):[0-5]\d$/.test(p.publishAt ?? '');

@@ -24,7 +24,8 @@ const piezas = existsSync(COLA)
   ? readdirSync(COLA)
       .filter((f) => f.endsWith('.json'))
       .map((f) => ({ f, post: JSON.parse(readFileSync(`${COLA}/${f}`, 'utf8')) }))
-      .filter(({ post }) => typeof post.link === 'string')
+      // Las piezas del dueño (piezaDelDueno, 11/12/2026) salen con su texto tal cual: no pasan por el link medido.
+      .filter(({ post }) => typeof post.link === 'string' && !post.piezaDelDueno)
   : [];
 const LINK_SITIO = /https:\/\/www\.chehagamos\.com\S*/g;
 
