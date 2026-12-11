@@ -1,5 +1,5 @@
 // Fichas en inglés para visitantes (/en/places/:id), traducidas de las fichas en español (details.ts), que son las
-// verificadas: no agregan datos. Solo los lugares que más busca quien visita Buenos Aires (dueño, 04/12/2026).
+// verificadas: no agregan datos (salvo EN_PLACE_EXTRA, #11: solo lo leído hoy en el sitio oficial, con fecha). Solo los lugares que más busca quien visita Buenos Aires (dueño, 04/12/2026).
 // Si cambia la ficha en español, se actualiza esta. Sin horarios ni precios, como en el resto del sitio.
 import type { PlaceKind } from './places';
 
@@ -8,6 +8,14 @@ export interface EnPlace {
   why: string;
   about: string;
   tip: string;
+}
+
+/** Extra for the pages that answer a search directly (roadmap #11): answer of 40-60 words, FAQ, internal links, source and check date. */
+export interface EnPlaceExtra {
+  answer: string;
+  faq: Array<{ q: string; a: string }>;
+  links: Array<{ to: string; label: string }>;
+  source: { name: string; url: string; checked: string };
 }
 
 export const EN_PLACES_PATH = '/en/places';
@@ -355,6 +363,45 @@ export const EN_PLACES: Record<string, EnPlace & { section: EnSection }> = {
     about:
       'Colonia del Sacramento, in Uruguay, is a day trip from Buenos Aires across the Río de la Plata by ferry. Its historic quarter, a UNESCO World Heritage Site, has cobbled streets, a lighthouse and colonial houses.',
     tip: 'Bring your passport or ID: it’s an international trip. Check the entry requirements before you travel.',
+  },
+};
+
+/** Only facts read on the official site on the check date; no prices or hours (they change). */
+export const EN_PLACE_EXTRA: Record<string, EnPlaceExtra> = {
+  'teatro-colon': {
+    answer:
+      'Yes. The Teatro Colón sells guided tours as their own ticket, so you do not need a show ticket. The official site describes a 50-minute route through the main hall, the foyer, the Bust Gallery and the Golden Hall, in Spanish, English or Portuguese. Buy at the box office (Tucumán 1171) or on the website.',
+    faq: [
+      {
+        q: 'Can I visit the Teatro Colón without seeing a show?',
+        a: 'Yes. The theater offers guided tours as their own ticket, so you do not need a performance ticket. Buy the tour at the box office (Tucumán 1171) or on the official website.',
+      },
+      {
+        q: 'What does the guided tour include, and how long does it take?',
+        a: 'The official site describes a tour of about 50 minutes through the main hall, the foyer, the Bust Gallery and the Golden Hall, with details on the architecture, stairways, sculptures and stained glass. It says the route may change because of events, performances or rehearsals, and that the route is suitable for people with reduced mobility.',
+      },
+      {
+        q: 'Are there guided tours in English?',
+        a: 'Yes. The official site lists tours in Spanish, English and Portuguese, with a different set of departure times for each language. Check the current times on the official guided tours page before you go.',
+      },
+      {
+        q: 'How do I get tickets for the Teatro Colón?',
+        a: 'For a guided tour, buy at the theater’s box office (Tucumán 1171) or on the official website. For an opera, ballet or concert, see the programming on the official site, which links to each performance. We do not list prices or hours here: they change, so check the official site.',
+      },
+      {
+        q: 'Is the Teatro Colón open on holidays?',
+        a: 'The official guided tours and ticket office pages say they do not operate on May 1, December 24, 25 and 31, and January 1. Confirm on the official site before planning a visit around any holiday.',
+      },
+    ],
+    links: [
+      { to: '/en/places/plaza-de-mayo', label: 'Plaza de Mayo, the historic square of the country' },
+      { to: '/en/places/palacio-barolo', label: 'Palacio Barolo, with guided tours and a view from the top' },
+      { to: '/en/places/cafe-tortoni', label: 'Café Tortoni, the classic historic café' },
+      { to: '/blog/what-to-do-in-buenos-aires-when-it-rains', label: 'Guide: what to do in Buenos Aires when it rains' },
+      { to: '/blog/tango-in-buenos-aires', label: 'Guide: tango in Buenos Aires' },
+      { to: '/blog/3-days-in-buenos-aires', label: 'Guide: 3 days in Buenos Aires' },
+    ],
+    source: { name: 'Teatro Colón: guided tours (official site)', url: 'https://teatrocolon.org.ar/guided-tours/', checked: 'December 11, 2026' },
   },
 };
 

@@ -175,7 +175,7 @@ Foto del día: 453 sesiones en diciembre (76 por día; 34 de Google, 102 de rede
 - **Impacto esperado:** 33 sesiones de entrada este mes; se mide en Analytics a los 14 días.
 - **Esfuerzo:** chico. **Riesgo:** datos de visitas viejos; solo se agrega lo verificado en la fuente oficial.
 - **Plan técnico:** 1. Verificar la fuente. 2. FAQ y respuesta directa. 3. Enlaces internos. 4. Tests y check.
-- **Estado:** Aprobado (11/12/2026, dueño: "seguí avanzando con mejoras")
+- **Estado:** Aprobado (11/12/2026, dueño: "seguí avanzando con mejoras") → Hecho 11/12/2026 (respuesta directa, FAQ y enlaces en `/en/places/teatro-colon`)
 
 ### #12 · Aterrizaje para quien llega desde un video: "Lo que viste en el video"
 - **Frente:** marketing y viralidad

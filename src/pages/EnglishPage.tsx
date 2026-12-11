@@ -3,7 +3,7 @@ import { PlacePhoto } from '../components/PlaceCard';
 import { PageHeading } from '../components/PageHeading';
 import { CONTACT_EMAIL } from '../config/site';
 import { Breadcrumbs } from '../components/Breadcrumbs';
-import { EN_KIND, EN_PLACES, EN_PLACE_IDS, EN_PLACES_PATH, EN_SECTIONS, enPlacePath } from '../places/en';
+import { EN_KIND, EN_PLACES, EN_PLACE_EXTRA, EN_PLACE_IDS, EN_PLACES_PATH, EN_SECTIONS, enPlacePath } from '../places/en';
 import { PLACES, placeMapUrl, placePath, type Place } from '../places/places';
 import { Link } from '../router';
 import { useEnglish } from '../i18n/useEnglish';
@@ -83,6 +83,7 @@ export function enPlaceFaq(p: Place): Array<{ q: string; a: string }> {
   const en = EN_PLACES[p.id]!;
   const where = p.zone === 'Escapadas' ? p.barrio : `${p.barrio}, Buenos Aires`;
   return [
+    ...(EN_PLACE_EXTRA[p.id]?.faq ?? []),
     { q: `What is ${p.name}?`, a: `${en.why} ${en.about}` },
     { q: `Where is ${p.name}?`, a: `In ${where}. Use “Directions” on this page to open it on the map.` },
     { q: `What are the opening hours and prices?`, a: 'We don’t list opening hours or prices because they change often. Check the official website before you go.' },
@@ -160,6 +161,7 @@ function EnPlaceDetail({ id }: { id: string }) {
   useEnglish();
   const p = PLACES.find((x) => x.id === id);
   const en = EN_PLACES[id];
+  const extra = EN_PLACE_EXTRA[id];
   if (!p || !en) {
     return (
       <article className="en-page" lang="en">
@@ -190,8 +192,9 @@ function EnPlaceDetail({ id }: { id: string }) {
         {p.zone === 'Escapadas' ? '' : ', Buenos Aires'}
       </p>
       <div className="detail-photo"><PlacePhoto en place={p} priority /></div>
-      <p className="lead">{en.why}</p>
-      <p>{en.about}</p>
+      <p className="lead">{extra?.answer ?? en.why}</p>
+      {extra && <p>{en.why} {en.about}</p>}
+      {!extra && <p>{en.about}</p>}
       <p className="tip">
         <strong>Local tip:</strong> {en.tip}
       </p>
@@ -204,6 +207,23 @@ function EnPlaceDetail({ id }: { id: string }) {
         </Link>
       </p>
       <p className="agenda-source">Opening hours and prices change often: check the official website before you go.</p>
+      {extra && (
+        <p className="agenda-source">
+          Source: <a href={extra.source.url} target="_blank" rel="noopener noreferrer">{extra.source.name}</a>, checked on {extra.source.checked}.
+        </p>
+      )}
+      {extra && (
+        <section className="detail-section" aria-labelledby="en-plan">
+          <h2 id="en-plan">Plan around it</h2>
+          <ul>
+            {extra.links.map((l) => (
+              <li key={l.to}>
+                <Link to={l.to}>{l.label}</Link>
+              </li>
+            ))}
+          </ul>
+        </section>
+      )}
       {more.length > 0 && (
         <section className="detail-section" aria-labelledby="en-more">
           <h2 id="en-more">More: {en.section.toLowerCase()}</h2>

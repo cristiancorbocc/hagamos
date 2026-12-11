@@ -5,7 +5,8 @@ import { ALL_MISSIONS } from '../content/catalog';
 import { matchRoute } from '../router';
 import { llmsTxt, headTags, seoPages } from '../seo/meta';
 import { memoryStore } from '../test/fixtures';
-import { EN_PLACES, EN_PLACE_IDS, EN_SECTIONS, enPlacePath } from './en';
+import { EN_PLACES, EN_PLACE_EXTRA, EN_PLACE_IDS, EN_SECTIONS, enPlacePath } from './en';
+import { POSTS } from '../blog/posts';
 import { PLACES } from './places';
 
 const renderAt = (path: string) => {
@@ -24,6 +25,34 @@ describe('lugares en inglés (/en/places)', () => {
       expect(en.about.split(/\s+/).length, id).toBeGreaterThanOrEqual(25);
       expect(`${en.why} ${en.about} ${en.tip}`, id).not.toMatch(/\$\s?\d|\b\d{1,2}(:\d{2})?\s*(am|pm)\b|pesos|\bUSD\b|\bapp\b/i);
     }
+  });
+
+  it('las fichas reforzadas (#11) tienen respuesta directa de 40 a 60 palabras, preguntas, fuente con fecha y enlaces internos que existen', () => {
+    for (const [id, x] of Object.entries(EN_PLACE_EXTRA)) {
+      expect(EN_PLACE_IDS, id).toContain(id);
+      const n = x.answer.split(/\s+/).length;
+      expect(n, id).toBeGreaterThanOrEqual(40);
+      expect(n, id).toBeLessThanOrEqual(60);
+      expect(x.faq.length, id).toBeGreaterThanOrEqual(4);
+      expect(x.source.url, id).toMatch(/^https:\/\//);
+      expect(x.source.checked, id).toMatch(/2026/);
+      expect(`${x.answer} ${x.faq.map((f) => f.a).join(' ')}`, id).not.toMatch(/\$\s?\d|\b\d{1,2}(:\d{2})?\s*(am|pm)\b|pesos|\bUSD\b|\bapp\b/i);
+      for (const l of x.links) {
+        const place = /^\/en\/places\/(.+)$/.exec(l.to)?.[1];
+        const guide = /^\/blog\/(.+)$/.exec(l.to)?.[1];
+        if (place) expect(EN_PLACE_IDS, l.to).toContain(place);
+        else expect(POSTS.some((p) => p.slug === guide && p.lang === 'en' && p.status === 'published'), l.to).toBe(true);
+      }
+    }
+  });
+
+  it('la ficha en inglés del Teatro Colón muestra la respuesta, la FAQ y los enlaces', async () => {
+    renderAt('/en/places/teatro-colon');
+    expect(await screen.findByText(/^Yes, you can visit|^Yes\. The Teatro Colón sells/)).toBeInTheDocument();
+    expect(screen.getByText('Can I visit the Teatro Colón without seeing a show?')).toBeInTheDocument();
+    const plan = screen.getByRole('heading', { name: 'Plan around it' }).closest('section')!;
+    expect(within(plan).getByRole('link', { name: /Plaza de Mayo/ })).toHaveAttribute('href', '/en/places/plaza-de-mayo');
+    expect(within(plan).getByRole('link', { name: /when it rains/ })).toHaveAttribute('href', '/blog/what-to-do-in-buenos-aires-when-it-rains');
   });
 
   it('rutas', () => {
