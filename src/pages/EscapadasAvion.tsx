@@ -10,15 +10,15 @@ import { PHOTO_CREDITS_HREF } from '../photos/eventPhoto';
 import { BackLink, Link } from '../router';
 import { NotFoundPage } from './NotFoundPage';
 
-/** Pestañas de Escapadas (dueño, 11/12/2026): "Con auto" (a menos de 4 horas) y "Con avión" (hasta 4 días en Argentina). */
+/** Pestañas de Escapadas (dueño, 11/12/2026): "En auto" (a menos de 4 horas) y "En avión" (hasta 4 días en Argentina). */
 export function EscapadasTabs({ actual }: { actual: 'auto' | 'avion' }) {
   return (
     <nav className="chip-row escapadas-tabs" aria-label="Tipos de escapada">
       <Link to={ESCAPADAS_PATH} className="btn btn--chip" aria-current={actual === 'auto' ? 'page' : undefined}>
-        Con auto <span className="escapada-filtros__n">{ESCAPADAS.length}</span>
+        En auto <span className="escapada-filtros__n">{ESCAPADAS.length}</span>
       </Link>
       <Link to={AVION_PATH} className="btn btn--chip" aria-current={actual === 'avion' ? 'page' : undefined}>
-        Con avión <span className="escapada-filtros__n">{ESCAPADAS_AVION.length}</span>
+        En avión <span className="escapada-filtros__n">{ESCAPADAS_AVION.length}</span>
       </Link>
     </nav>
   );

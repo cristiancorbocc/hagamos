@@ -89,3 +89,18 @@ Re-verificadas y corregidas: Capilla del Señor (Ámbito: sin "parroquia de 1866
 Descartada por falta de fuente: Brandsen (85 km, 66 min): sin sitio oficial que abra ni nota de 2026 propia.
 
 Candidatas: Brandsen (cuando haya fuente), Azcuénaga, Villa Ruiz, Punta Indio, Giles, Saladillo.
+
+## 2026-12-11 (tanda grande) — 10 nuevas, ya son 41
+
+Pedido del dueño: "Escapadas en auto, ¿se pueden sumar más opciones?". Sumadas (km y minutos OSRM desde el Obelisco; banda):
+Cañuelas con el laberinto de Puesto Viejo (69 km, 55 min; `dia`), Berisso (63, 51; `dia`), Azcuénaga (110, 79; `dia`), Villa Ruiz (113, 93; `dia`), Lezama (161, 113; `dia`+`finde`), Villa Paranacito, Entre Ríos (174, 133; `finde`), Saladillo (186, 138; `finde`), San Nicolás de los Arroyos (239, 157; `finde`), Laguna de Gómez en Junín (290, 208; `finde`) y Concepción del Uruguay con el Palacio San José (294, 206; `finde`+`finde-largo`). Quality Gate (`--solo-curaduria --dry-run`): 0 descartadas y ningún aviso para las 10.
+
+Fuentes abiertas hoy (WebFetch, sin Firecrawl): Canal 26 (Azcuénaga 02/06, Villa Ruiz 13/10, Lezama 02/08, Villa Paranacito 13/07, Palacio San José 02/04, Puesto Viejo 18/05, ruta del asado 17/08, Buñuelo de Del Carril 27/07), Ámbito (Saladillo, n6251936, sin fecha visible: por el número es de marzo de 2026; Laguna de Gómez 15/01/2026), C5N (San Nicolás 08/01/2026), Infozona (Fiesta del Inmigrante 14/09/2026) y argentina.gob.ar/calle-nueva-york. Concepción del Uruguay también usa una nota de Canal 26 de enero de 2025 (la ciudad). Lo que va sin fuente abierta: "tren Roca a La Plata y micro" y la autopista en Berisso, y "Ruta 7 a Junín" (la nota solo dice "señalización desde Junín"); re-verificar con el sitio del municipio.
+
+Fotos de Commons (las 10 abiertas una por una, sin personas reconocibles ni marcas legibles): Azcuénaga, estación; Villa Ruiz, ex estación; Lezama, estación; Villa Paranacito, arroyo (hay una persona nadando, lejos y de espaldas: dudosa pero no reconocible); Concepción, fachada del Palacio San José (dominio público); Saladillo, Municipalidad; Cañuelas, arroyo (un pescador a lo lejos); San Nicolás, vista del parque costero desde El Campito; Laguna de Gómez, espigón al atardecer (siluetas lejanas); Berisso, Calle Nueva York. Dos son aproximadas al plan, no al atractivo: Lezama (estación, no la laguna) y Cañuelas (arroyo, no el laberinto). Rechazadas: basílica de Concepción (marca de agua de un sitio), Calle Nueva York 1 (pintadas legibles) y Saladillo nocturna.
+
+Descartadas: Pinamar (357 km, 253 min: más de 4 h); San Clemente del Tuyú (329 km, 234 min, entra por poco) quedó afuera por falta de fuente: el Parque Nacional Campos del Tuyú figura cerrado al público y las notas de Mundo Marino son de 2024; Gualeguay (232 km, 180 min): solo welcomeargentina con dos atractivos y sin nota de 2026; Chivilcoy (171 km, 136 min): sin nota de 2026. Giles (124 km, 91 min) tiene iProfesional del 29/04/2026, pero comparte partido con Azcuénaga y Villa Ruiz: queda para después como plan distinto (casco histórico y Estancia Chica).
+
+Pendientes del Quality Gate que no son de hoy: `ranchos` (coordenadas a 156 km de lo que Nominatim encuentra por nombre, probablemente otra Ranchos) y `lujan` (la fuente no responde al robot).
+
+Candidatas: San Andrés de Giles (casco histórico), Gualeguay y Chivilcoy (cuando haya nota 2026), Cazón y Del Carril (Saladillo), Brandsen, San Clemente del Tuyú (fuente de 2026), Villa Elisa y Concordia (termas, mirar OSRM), Pergamino.

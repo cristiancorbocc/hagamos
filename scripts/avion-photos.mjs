@@ -41,12 +41,18 @@ async function bajar(c) {
   return { file: c.file, author: artist.slice(0, 80), license, licenseUrl: md.LicenseUrl?.value ?? '', page: info.descriptionurl };
 }
 
-const res = [];
+// Conserva las fotos ya registradas: solo se reemplazan las ids que vienen en el JSON.
+const prev = new Map();
+if (!PREVIEW && fs.existsSync('src/escapadas/avionPhotos.ts')) {
+  for (const m of fs.readFileSync('src/escapadas/avionPhotos.ts', 'utf8').matchAll(/^ {2}("[^"]+"): (\{.*\}),$/gm)) prev.set(JSON.parse(m[1]), JSON.parse(m[2]));
+}
+const nuevos = new Map();
 for (const c of list) {
   const credit = await bajar(c);
-  if (credit) res.push([c.id, credit]);
+  if (credit) nuevos.set(c.id, credit);
   await new Promise((r) => setTimeout(r, 1500));
 }
+const res = [...new Map([...prev, ...nuevos]).entries()];
 if (!PREVIEW) {
   fs.writeFileSync(
     'src/escapadas/avionPhotos.ts',

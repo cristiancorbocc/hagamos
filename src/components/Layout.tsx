@@ -2,8 +2,8 @@ import { IDEAS_SECCIONES, seccionIdeasDe } from '../ideas/secciones';
 
 /** Subsecciones de Escapadas en el desplegable del menú (las pestañas de la página usan las mismas rutas). */
 const ESCAPADAS_SUB = [
-  ['/escapadas', 'Con auto'],
-  ['/escapadas/en-avion', 'Con avión'],
+  ['/escapadas', 'En auto'],
+  ['/escapadas/en-avion', 'En avión'],
 ] as const;
 import { Suspense, lazy, useEffect, type ReactNode } from 'react';
 import { SOCIAL_PROFILES } from '../config/site';
