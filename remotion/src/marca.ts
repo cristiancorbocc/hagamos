@@ -59,6 +59,8 @@ export type Plantilla = 'lista' | 'versus' | 'foco' | 'ruta';
 export type MapaReal = { bbox: [number, number, number, number]; vias: { k: string; p: [number, number][] }[]; verdes: [number, number][][]; agua: [number, number][][]; costa: [number, number][][]; tren: [number, number][][] };
 
 export type Guion = {
+  /** Lo escribe el chequeo de choques (remotion/scripts/choques.mjs): por escena, desde qué receta de recorte de la maqueta se arma (0 = completa). */
+  maqueta?: { niveles?: Record<string, number> };
   /** Mapa real de las paradas (lo completa remotion/scripts/render.mjs); sin él, el video va sin mapa. */
   mapa?: MapaReal | null;
   plantilla?: Plantilla;

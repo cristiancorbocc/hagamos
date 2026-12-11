@@ -20,6 +20,9 @@ export const ZONA = {
 export const SUBS = {
   abajo: datos.subtitulos.abajo,
   arriba: datos.subtitulos.arriba,
+  /** Alto reservado de la franja (dos renglones de subtítulo) y aire entre la franja y el texto de la escena. */
+  alto: datos.subtitulos.alto,
+  aire: datos.subtitulos.aire,
   /** Fondo del texto de la escena (padding-bottom) cuando hay subtítulos abajo. */
   escenaConSubs: datos.subtitulos.abajo + datos.subtitulos.alto + datos.subtitulos.aire,
   /** Fondo del texto de la escena sin subtítulos abajo. */

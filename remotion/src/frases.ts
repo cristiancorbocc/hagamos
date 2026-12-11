@@ -1,5 +1,6 @@
 // Cortes de los subtítulos (sin Remotion): así los tests y el CI lo prueban sin instalar remotion/node_modules.
 import type { Palabra } from './marca';
+import { partirFrase } from './maqueta';
 
 const DEBIL = /^[¿¡]?(el|la|los|las|un|una|unos|unas|de|del|al|a|en|y|e|o|u|que|se|para|con|por|sin|su|sus|mi|tu|lo|le|les|me|te|nos|muy|más|tan)$/i;
 
@@ -41,3 +42,6 @@ export function frasesDe(palabras: Palabra[], max = 4) {
   if (cur.length) out.push(cur);
   return out;
 }
+
+/** Las frases de los subtítulos tal como se dibujan: ninguna pasa de dos renglones (maqueta.ts; dueño, 11/12/2026). */
+export const frasesSubs = (palabras: Palabra[], max = 4) => frasesDe(palabras, max).flatMap(partirFrase);

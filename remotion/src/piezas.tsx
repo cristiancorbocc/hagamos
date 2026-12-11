@@ -73,13 +73,21 @@ export const Barrido: React.FC<{ color: string }> = ({ color }) => {
 export const Corte: React.FC<{ look: Look }> = ({ look }) =>
   look.transicion === 'barrido' ? <Barrido color={PALETAS[look.paleta].barrido} /> : look.transicion === 'flash' ? <Flash /> : null;
 
-/** Texto que entra de golpe: grande y torcido a cero, con rebote. `desde` = cuadro en que aparece. */
-export const Golpe: React.FC<{ desde: number; children: React.ReactNode; style?: React.CSSProperties }> = ({ desde, children, style }) => {
+/**
+ * Atributos que lee el chequeo de choques (remotion/scripts/choques.mjs): data-capa = qué es la capa y data-listo = 1
+ * cuando ya terminó de entrar (mientras rebota no se compara: el choque que importa es el de la pantalla asentada).
+ */
+export const capaAttrs = (capa: string | undefined, listo = true) => (capa ? { 'data-capa': capa, 'data-listo': listo ? '1' : '0' } : {});
+
+/** Texto que entra de golpe: grande y torcido a cero, con rebote. `desde` = cuadro en que aparece. `capa`: nombre para el chequeo de choques. */
+export const Golpe: React.FC<{ desde: number; children: React.ReactNode; style?: React.CSSProperties; capa?: string }> = ({ desde, children, style, capa }) => {
   const frame = useCurrentFrame();
   const s = spring({ frame: frame - desde, fps: FPS, config: { damping: 11, stiffness: 220 } });
   if (frame < desde) return null;
   return (
-    <div style={{ transform: `scale(${1.7 - 0.7 * s}) rotate(${(1 - s) * -6}deg)`, opacity: Math.min(1, s * 2), ...style }}>{children}</div>
+    <div {...capaAttrs(capa, Math.abs(1 - s) < 0.03)} style={{ transform: `scale(${1.7 - 0.7 * s}) rotate(${(1 - s) * -6}deg)`, opacity: Math.min(1, s * 2), ...(capa ? { alignSelf: 'flex-start' } : {}), ...style }}>
+      {children}
+    </div>
   );
 };
 
@@ -168,6 +176,7 @@ export const Barrio: React.FC<{ desde: number; nombre: string; paleta?: Paleta }
   if (frame < desde) return null;
   return (
     <div
+      {...capaAttrs('chip', Math.abs(1 - s) < 0.03)}
       style={{
         display: 'inline-flex',
         alignItems: 'center',
@@ -201,7 +210,7 @@ export const Recorrido: React.FC<{ total: number; actual: number; progreso: numb
   const lleno = Math.min(ancho, paso * (actual + progreso));
   const pulso = 1 + 0.25 * Math.abs(Math.sin(frame / 5));
   return (
-    <div style={{ position: 'absolute', top: ZONA.arriba, left: ZONA.izq + 30, width: ancho, height: 60, fontFamily: 'Archivo, sans-serif' }}>
+    <div {...capaAttrs('recorrido')} style={{ position: 'absolute', top: ZONA.arriba, left: ZONA.izq + 30, width: ancho, height: 60, fontFamily: 'Archivo, sans-serif' }}>
       <div style={{ position: 'absolute', top: 27, left: 0, width: ancho, height: 6, backgroundColor: 'rgba(255,247,242,0.35)', borderRadius: 3 }} />
       <div style={{ position: 'absolute', top: 27, left: 0, width: lleno, height: 6, backgroundColor: SUN, borderRadius: 3 }} />
       {Array.from({ length: total }, (_, i) => {

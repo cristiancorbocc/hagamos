@@ -29,12 +29,36 @@ La universal es la más estricta de todas: un texto adentro no lo tapa ninguna r
 (`universalProblemas`).
 
 - **9:16:** todo texto entre x=80 y x=880, y entre y=290 y y=1360.
-- **Subtítulos de la voz:** apoyados en y=1360 (`bottom: 580`). El texto de cada escena sube por encima de ellos
-  (`escenaConSubs`).
+- **Subtítulos de la voz:** apoyados en y=1360 (`bottom: 580`), **máximo dos renglones** (`maqueta.ts` parte las frases
+  largas). El texto de cada escena sube por encima de su franja (`escenaConSubs`) y nunca entra en ella.
 - **Portada oficial** (`portada.mjs`, grilla de Remotion): el gancho va entre y=420 y y=1360. El pie con el logo
   (y=1440) es solo para la miniatura de la grilla.
 - **Reel pago:** si un día se promociona uno, se usa la zona de anuncios de Meta (abajo 672 px). No está automatizado
   porque hoy no hay pauta.
+
+### Maqueta del video: una sola distribución por escena (dueño, 11/12/2026)
+
+"Los subtítulos se pisan con el texto del video y a veces el texto con el mapa. Hay que ordenar los videos como un
+todo, no trabajar el video en silos." Antes cada capa (subtítulos, "antes", título, porqué, mapa, chips) se ubicaba con
+sus propias constantes. Ahora todo pasa por `remotion/src/maqueta.ts`, que reparte cada escena en cajas que no se tocan:
+
+- **Franja de subtítulos reservada** (2 renglones). El texto de la escena y el mapa nunca entran.
+- **Mapa y texto en regiones separadas.** Si no entra todo, se recorta en este orden: mapa más chico (hasta 160 px) →
+  "porqué" más corto o afuera → título más chico → sin mapa → sin chips. Los renglones se cuentan de verdad (el
+  "antes" que se parte en dos ya no se monta sobre el título).
+- **Nada dos veces en pantalla:** con voz, el "antes" que repite lo que dice la voz no se dibuja; si se dibuja, va en
+  una chapa oscura (no blanco pelado sobre la foto).
+- Versus y duelo: un solo plano vertical (el corte sube cuando hay subtítulos para que el nombre de B quepa).
+- El gancho sin foto ya no lleva el mapa de fondo detrás del texto.
+
+**Chequeo automático de choques** (`remotion/scripts/choques.mjs`, reglas en `choques-reglas.mjs`): cada capa lleva
+`data-capa`; con Chrome de Remotion se miden cuadros cada 0,4 s y se leen los rectángulos reales. Falla si dos capas
+de texto/mapa/subtítulos se tocan o si alguna sale de la zona segura. Si una escena choca, baja un escalón de la maqueta
+y vuelve a medir. `render.mjs` lo corre antes de renderizar cada video: nunca frena ni demora la publicación (tope de
+4 min; si falla, se arma igual y queda un `::warning::` y `choques` en el sello). A mano:
+`node remotion/scripts/choques.mjs --todos` (guiones de `remotion/guiones/` + cola de hoy en adelante, con voz de prueba)
+o `<archivo> --cuadros 120,360` para además guardar los PNG. La matemática pura la prueba `src/social/maqueta.test.ts`.
+Los videos armados con maquetas anteriores se rehacen solos (subió la `version` de zonas) si todavía no salieron.
 
 ### Cómo se controla
 
@@ -53,7 +77,7 @@ La universal es la más estricta de todas: un texto adentro no lo tapa ninguna r
 ### Mini-mapa real (08/12/2026, dueño)
 
 El mapa de las placas (abajo a la derecha, dentro de la zona) y de los videos de Remotion (arriba a la derecha en la
-ruta, en las tarjetas editoriales y en el gancho sin fotos) es el **mapa real** de OpenStreetMap
+ruta y en las tarjetas editoriales; el gancho sin fotos ya no lo lleva de fondo) es el **mapa real** de OpenStreetMap
 (`scripts/social/mapa-real.mjs`, datos en `content/social/mapas/`, siempre con "© OpenStreetMap"). Sin datos no hay
 mapa; nunca un esquema de referencia.
 

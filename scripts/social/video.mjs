@@ -400,9 +400,11 @@ export function makeVideo(date, root = 'public', music = undefined) {
     ...(vo && vozElegida ? { vozCierre: vozElegida.cierre.id, vozPerfil: vozElegida.perfil.id } : {}),
     sfx: Boolean(mix.sfx) || Boolean(remotion),
     portada: conPortada ? PORTADA_SEG : 0,
-    ...(remotion ? { remotion: { plantilla: remotion.plantilla, mapa: remotion.mapa ?? null, look: remotion.look, fotos: remotion.fotos, bpm: remotion.musica.bpm } } : {}),
+    ...(remotion ? { remotion: { plantilla: remotion.plantilla, mapa: remotion.mapa ?? null, look: remotion.look, fotos: remotion.fotos, bpm: remotion.musica.bpm, choques: remotion.choques ?? null } } : {}),
     at: new Date().toISOString(),
   };
+  // Chequeo de choques (dueño, 11/12/2026): si quedó algo que se pisa y ningún recorte lo arregla, se avisa y sale igual.
+  if (remotion?.choques && !remotion.choques.ok) console.warn(`::warning::${date}: el video salió con choques sin arreglar o chequeo incompleto: ${(remotion.choques.sinArreglo ?? []).slice(0, 3).join('; ')}`);
   // La voz tiene que entrar entera en el video (unos 13 caracteres por segundo a +10 %): si no, el final se corta.
   if (vo && !remotion?.voz && vo.seconds + 0.3 > stamp.seconds) {
     stamp.vozCortada = true;

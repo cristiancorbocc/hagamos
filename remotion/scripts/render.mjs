@@ -105,6 +105,20 @@ export async function renderizar(json, salida, { musicaId = null, musicaArchivo 
   const { bundle } = await import(/* @vite-ignore */ bundler);
   const { renderMedia, selectComposition } = await import(/* @vite-ignore */ renderer);
   const serveUrl = await bundle({ entryPoint: path.join(REMOTION, 'src/index.ts'), rootDir: REMOTION, publicDir: path.join(REMOTION, 'public') });
+  // Chequeo de choques (dueño, 11/12/2026): antes de renderizar se miden los cuadros con Chrome y, si alguna escena
+  // pisa texto con mapa o subtítulos, se rearma con un recorte de la maqueta (mapa más chico, sin porqué, título menor).
+  // Nunca frena ni demora la publicación: si el chequeo falla o se pasa de tiempo, se arma igual y queda el aviso.
+  let choques = null;
+  if (!process.env.SIN_CHOQUES) {
+    try {
+      const { chequearChoques } = await import('./choques.mjs');
+      choques = await chequearChoques(g, { serveUrl, log });
+      log(choques.ok ? `choques: ${choques.revisados} cuadros sin choques${Object.keys(choques.niveles).length ? `, con recortes ${JSON.stringify(choques.niveles)}` : ''}` : `choques SIN ARREGLO (${choques.residuales.length}): ${choques.residuales.map((p) => p.detalle).join('; ')}`);
+    } catch (e) {
+      log(`choques: el chequeo no pudo correr (${String(e.message).slice(0, 120)}); se arma sin recortes`);
+      g.maqueta = undefined;
+    }
+  }
   const inputProps = { g };
   const composition = await selectComposition({ serveUrl, id: 'Cola', inputProps });
   const tmp = path.join(REMOTION, 'out', `.${path.basename(salida)}`);
@@ -135,7 +149,7 @@ export async function renderizar(json, salida, { musicaId = null, musicaArchivo 
     renameSync(menos, salida);
     mb = statSync(salida).size / 1e6;
   }
-  return { ok: true, segundos: Math.round((composition.durationInFrames / composition.fps) * 10) / 10, mb: Math.round(mb * 10) / 10, lufsAntes: lufs, musica: g.musica, plantilla: g.plantilla ?? 'lista', mapa: g.paradas.some((p) => p.coords) ? Boolean(g.mapa) : null, look: g.look ?? null, formato: g.formato ?? null, voz: Boolean(g.voz), bloques: g.voz?.bloques ?? null, mezcla: g.mezcla ?? null, fotos: [...new Set([...(g.gancho?.fotos ?? []), ...g.paradas.flatMap((p) => p.fotos)].map((f) => f.id))] };
+  return { ok: true, segundos: Math.round((composition.durationInFrames / composition.fps) * 10) / 10, mb: Math.round(mb * 10) / 10, lufsAntes: lufs, musica: g.musica, plantilla: g.plantilla ?? 'lista', mapa: g.paradas.some((p) => p.coords) ? Boolean(g.mapa) : null, look: g.look ?? null, formato: g.formato ?? null, voz: Boolean(g.voz), bloques: g.voz?.bloques ?? null, choques: choques ? { ok: choques.ok, cuadros: choques.revisados, recortes: choques.niveles, sinArreglo: choques.residuales?.map((p) => p.detalle) ?? [] } : null, mezcla: g.mezcla ?? null, fotos: [...new Set([...(g.gancho?.fotos ?? []), ...g.paradas.flatMap((p) => p.fotos)].map((f) => f.id))] };
 }
 
 if (process.argv[1]?.endsWith('render.mjs')) {

@@ -5,11 +5,13 @@
 // Además <Subtitulos/>: frase activa con la palabra que suena resaltada, dentro de la zona segura 9:16.
 import React from 'react';
 import { AbsoluteFill, interpolate, random, spring, useCurrentFrame } from 'remotion';
-import { frasesDe } from './frases';
+import { frasesDe, frasesSubs } from './frases';
+import { bandaSubs, SUBS_FUENTE, SUBS_GAP, SUBS_PADDING_X, SUBS_PADDING_Y, type Caja } from './maqueta';
+import { capaAttrs } from './piezas';
 import { BRAND, FPS, INK, PAPER, SUN, type Gasto, type MapaReal, type Palabra, type Paleta, type Parada } from './marca';
-import { SUBS, ZONA } from './zonas';
+import { ZONA } from './zonas';
 
-export { frasesDe };
+export { frasesDe, frasesSubs };
 
 const FUENTE = 'Archivo, sans-serif';
 const clamp = { extrapolateLeft: 'clamp', extrapolateRight: 'clamp' } as const;
@@ -44,7 +46,7 @@ export const Kicker: React.FC<{ texto: string; color?: string; desde?: number }>
   const frame = useCurrentFrame();
   const o = interpolate(frame - desde, [0, 8], [0, 1], clamp);
   return (
-    <div style={{ display: 'flex', alignItems: 'center', gap: 18, opacity: o, fontFamily: FUENTE, color, fontWeight: 700, fontSize: 34, letterSpacing: 6, textTransform: 'uppercase' }}>
+    <div {...capaAttrs('kicker')} style={{ display: 'flex', alignItems: 'center', gap: 18, opacity: o, fontFamily: FUENTE, color, fontWeight: 700, fontSize: 34, letterSpacing: 6, textTransform: 'uppercase' }}>
       <div style={{ width: 64 * o, height: 4, backgroundColor: color }} />
       {texto}
     </div>
@@ -61,6 +63,7 @@ export const Badge: React.FC<{ texto: string; desde?: number; fondo?: string; ti
   if (frame < desde) return null;
   return (
     <div
+      {...capaAttrs('chip', Math.abs(1 - s) < 0.03)}
       style={{
         display: 'inline-flex',
         alignItems: 'center',
@@ -118,7 +121,7 @@ export const MiniMapa: React.FC<{ mapa?: MapaReal | null; paradas: Parada[]; act
   const largo = pts.slice(1).reduce((acc, q, i) => acc + Math.hypot(q.xy[0] - pts[i]!.xy[0], q.xy[1] - pts[i]!.xy[1]), 0);
   const pulso = 1 + 0.18 * Math.abs(Math.sin(frame / 6));
   return (
-    <svg width={tamaño} height={tamaño} viewBox={`0 0 ${tamaño} ${tamaño}`} style={{ borderRadius: 18, boxShadow: '0 14px 40px rgba(0,0,0,0.35)', overflow: 'hidden' }} aria-hidden>
+    <svg {...capaAttrs('mapa')} width={tamaño} height={tamaño} viewBox={`0 0 ${tamaño} ${tamaño}`} style={{ display: 'block', borderRadius: 18, boxShadow: '0 14px 40px rgba(0,0,0,0.35)', overflow: 'hidden' }} aria-hidden>
       <rect width={tamaño} height={tamaño} fill={fondo} />
       {mapa.agua.map((p, i) => <path key={`a${i}`} d={d(p, true)} fill={tinta} fillOpacity={0.14} />)}
       {mapa.verdes.map((p, i) => <path key={`v${i}`} d={d(p, true)} fill={acento} fillOpacity={0.13} />)}
@@ -157,33 +160,49 @@ export const MiniMapa: React.FC<{ mapa?: MapaReal | null; paradas: Parada[]; act
   );
 };
 
+/** Alto del número grande de la tarjeta editorial (la pila de texto de la escena no puede subir hasta él). */
+export const TARJETA_NUMERO_ALTO = 210;
+
 /**
  * Tarjeta editorial a pantalla completa: la capa gráfica para una parada sin foto libre. Tipografía de revista
- * (número grande, filete, barrio y el "por qué"), papel con grano y, si hay coordenadas, el mini-mapa.
+ * (número grande, filete, barrio y el "por qué"), papel con grano y, si hay coordenadas, el mini-mapa. El mapa
+ * y el filete se ubican donde dice la maqueta (maqueta.ts), no donde caiga: así nunca quedan debajo del texto.
  */
-export const TarjetaEditorial: React.FC<{ p: Parada; n: number; pal: Paleta; paradas?: Parada[]; oscuro?: boolean; mapa?: MapaReal | null }> = ({ p, n, pal, paradas, oscuro = false, mapa }) => {
+export const TarjetaEditorial: React.FC<{ p: Parada; n: number; pal: Paleta; paradas?: Parada[]; oscuro?: boolean; mapa?: MapaReal | null; caja?: Caja | null; arriba?: number; regla?: number }> = ({ p, n, pal, paradas, oscuro = false, mapa, caja, arriba = 500, regla }) => {
   const frame = useCurrentFrame();
   const fondo = oscuro ? INK : PAPER;
   const tinta = oscuro ? PAPER : INK;
   const entra = spring({ frame, fps: FPS, config: { damping: 18, stiffness: 120 } });
   return (
     <AbsoluteFill style={{ backgroundColor: fondo, fontFamily: FUENTE }}>
-      <div style={{ position: 'absolute', top: 500, left: 90, right: ZONA.der, display: 'flex', justifyContent: 'space-between', alignItems: 'flex-start' }}>
-        <div style={{ fontSize: 260, fontWeight: 800, letterSpacing: -12, lineHeight: 0.8, color: pal.acento === INK && !oscuro ? BRAND : pal.acento, transform: `translateY(${(1 - entra) * 60}px)` }}>
-          {String(n).padStart(2, '0')}
-        </div>
-        {p.coords ? <MiniMapa mapa={mapa} paradas={paradas ?? [p]} actual={(paradas ?? [p]).indexOf(p)} tamaño={340} tinta={tinta} fondo={oscuro ? '#18181b' : '#ffffff'} acento={BRAND} /> : null}
+      <div {...capaAttrs('numero')} style={{ position: 'absolute', top: arriba, left: 90, fontSize: 260, fontWeight: 800, letterSpacing: -12, lineHeight: 0.8, color: pal.acento === INK && !oscuro ? BRAND : pal.acento, transform: `translateY(${(1 - entra) * 60}px)` }}>
+        {String(n).padStart(2, '0')}
       </div>
-      <div style={{ position: 'absolute', top: 900, left: 90, right: ZONA.der, height: 6, backgroundColor: tinta, transform: `scaleX(${entra})`, transformOrigin: 'left' }} />
-      {p.porque ? (
-        <div style={{ position: 'absolute', top: 930, left: 90, right: ZONA.der, color: tinta, fontSize: 50, fontWeight: 700, lineHeight: 1.15, opacity: interpolate(frame, [8, 18], [0, 1], clamp) }}>
-          {p.porque}
+      {p.coords && caja ? (
+        <div style={{ position: 'absolute', top: caja.top, left: caja.left }}>
+          <MiniMapa mapa={mapa} paradas={paradas ?? [p]} actual={(paradas ?? [p]).indexOf(p)} tamaño={caja.width} tinta={tinta} fondo={oscuro ? '#18181b' : '#ffffff'} acento={BRAND} />
         </div>
       ) : null}
+      {regla !== undefined ? <div style={{ position: 'absolute', top: regla, left: 90, right: ZONA.der, height: 6, backgroundColor: tinta, transform: `scaleX(${entra})`, transformOrigin: 'left' }} /> : null}
       <Grano fuerza={0.12} />
     </AbsoluteFill>
   );
 };
+
+/**
+ * "Antes" de la parada (el kicker): una línea de contexto sobre el nombre ("A una cuadra de Corrientes:"). Sobre una
+ * foto clara el blanco pelado no se lee (dueño, 11/12/2026): va en una chapa oscura como los subtítulos, con los
+ * renglones ya cortados por la maqueta (nunca se parte solo ni se monta sobre el título).
+ */
+export const Antes: React.FC<{ lineas: string[]; tamaño: number }> = ({ lineas, tamaño }) => (
+  <div style={{ width: 'fit-content', backgroundColor: 'rgba(18,18,18,0.78)', borderRadius: 12, padding: '8px 18px', marginBottom: 10, color: PAPER, fontWeight: 700, fontSize: tamaño, lineHeight: 1.15 }}>
+    {lineas.map((l) => (
+      <div key={l} style={{ whiteSpace: 'nowrap' }}>
+        {l}
+      </div>
+    ))}
+  </div>
+);
 
 /** Línea "Evitá: …" con tachado que se pinta: el criterio del formato Anti-Plan. */
 export const Evitar: React.FC<{ texto: string; desde: number }> = ({ texto, desde }) => {
@@ -191,7 +210,7 @@ export const Evitar: React.FC<{ texto: string; desde: number }> = ({ texto, desd
   const p = interpolate(frame - desde, [0, 10], [0, 1], clamp);
   if (frame < desde) return null;
   return (
-    <div style={{ display: 'inline-flex', alignItems: 'center', gap: 16, backgroundColor: 'rgba(18,18,18,0.78)', color: PAPER, fontFamily: FUENTE, fontWeight: 700, fontSize: 42, padding: '10px 24px', borderRadius: 10, opacity: p }}>
+    <div {...capaAttrs('evitar')} style={{ display: 'inline-flex', alignItems: 'center', gap: 16, backgroundColor: 'rgba(18,18,18,0.78)', color: PAPER, fontFamily: FUENTE, fontWeight: 700, fontSize: 42, padding: '10px 24px', borderRadius: 10, opacity: p }}>
       <span style={{ color: SUN, fontWeight: 800 }}>Evitá</span>
       <span style={{ position: 'relative' }}>
         {texto}
@@ -207,18 +226,20 @@ export const Evitar: React.FC<{ texto: string; desde: number }> = ({ texto, desd
  * (zonas.ts, 08/12/2026): abajo (estándar desde el 07/12/2026) apoyados en el borde de la zona universal (y=1360, por
  * encima del canal y el título de Shorts y del texto de TikTok y Reels) o arriba (a 330 px); nunca bajo los botones.
  */
-export const Subtitulos: React.FC<{ palabras: Palabra[]; acento?: string; abajo?: boolean }> = ({ palabras, acento = BRAND, abajo = false }) => {
+export const Subtitulos: React.FC<{ palabras: Palabra[]; acento?: string; abajo?: boolean; conRecorrido?: boolean }> = ({ palabras, acento = BRAND, abajo = false, conRecorrido = false }) => {
   const frame = useCurrentFrame();
   const t = frame / FPS;
-  const frases = frasesDe(palabras);
+  // Frases de hasta dos renglones (maqueta.ts): la franja reservada alcanza justo para eso, así nunca suben a pisar el texto de la escena.
+  const frases = frasesSubs(palabras);
   const f = frases.find((ws) => t >= ws[0]!.t0 - 0.05 && t <= ws[ws.length - 1]!.t1 + 0.25);
   if (!f) return null;
+  const banda = bandaSubs(abajo ? 'abajo' : 'arriba', conRecorrido);
   return (
     // Abajo (prueba del 07/12): justo encima de la franja de botones de TikTok/Reels (420 px), donde se buscan los subtítulos.
-    <div style={{ position: 'absolute', ...(abajo ? { bottom: SUBS.abajo } : { top: SUBS.arriba }), left: ZONA.izq, right: ZONA.der, display: 'flex', justifyContent: 'center' }}>
+    <div {...capaAttrs('subs')} style={{ position: 'absolute', ...(abajo ? { bottom: 1920 - banda.bottom } : { top: banda.top }), left: banda.left, right: 1080 - banda.right, display: 'flex', justifyContent: 'center' }}>
       {/* Palabras separadas por un espacio real y un hueco fijo: nunca se pegan ("casi nadie", no "casinadie"). La palabra
           activa cambia de color y se subraya, sin agrandarse (agrandar la montaba sobre la de al lado). */}
-      <div style={{ backgroundColor: 'rgba(18,18,18,0.82)', borderRadius: 16, padding: '14px 30px', fontFamily: FUENTE, fontWeight: 800, fontSize: 56, lineHeight: 1.2, color: PAPER, display: 'flex', flexWrap: 'wrap', justifyContent: 'center', columnGap: 18, rowGap: 4, maxWidth: ZONA.ancho }}>
+      <div style={{ backgroundColor: 'rgba(18,18,18,0.82)', borderRadius: 16, padding: `${SUBS_PADDING_Y}px ${SUBS_PADDING_X}px`, fontFamily: FUENTE, fontWeight: 800, fontSize: SUBS_FUENTE, lineHeight: 1.2, color: PAPER, display: 'flex', flexWrap: 'wrap', justifyContent: 'center', columnGap: SUBS_GAP, rowGap: 0, maxWidth: ZONA.ancho }}>
         {f.map((p, k) => {
           const activa = t >= p.t0 && t < p.t1 + 0.05;
           return (

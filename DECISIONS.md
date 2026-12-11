@@ -1,5 +1,18 @@
 # DECISIONS — MVP local HAGAMOS (2026-11-10)
 
+## El video se ordena como un todo: maqueta y chequeo de choques (11/12/2026, dueño)
+
+- **Pedido:** "Los subtítulos se pisan con el texto del video y a veces el texto con elementos como mapas. Hay que ordenar los
+  videos mejor como un todo, no trabajar el video en silos. Todos los videos tienen que estar prolijos."
+- **Qué pasaba:** cada capa del video (subtítulos, "antes", título, porqué, mapa, chips) se ubicaba con sus propias constantes.
+  El "antes" se partía en dos renglones y se metía debajo del título, los subtítulos podían crecer sin tope hacia arriba y en
+  el versus el nombre de B caía sobre la franja de subtítulos.
+- **Qué se hizo:** `remotion/src/maqueta.ts` reparte cada escena en cajas que no se tocan (franja de subtítulos de 2
+  renglones reservada; mapa y texto separados; recorte en orden mapa → porqué → título; el "antes" que repite la voz no se
+  dibuja y, si va, lleva chapa oscura). `remotion/scripts/choques.mjs` mide el DOM real de cada capa (`data-capa`) con Chrome
+  de Remotion y recorta la escena que choque; corre antes de cada render y nunca frena la publicación. Subió la versión de
+  zonas: los videos de hoy y mañana que todavía no salieron se rearman solos. Detalle: `docs/REDES_BUENAS_PRACTICAS.md`.
+
 
 ## Diversión activa, noche, café de especialidad y barrios flacos (11/12/2026, dueño)
 

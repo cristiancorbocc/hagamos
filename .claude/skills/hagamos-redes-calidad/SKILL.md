@@ -55,6 +55,9 @@ Leé `docs/REDES_PLAYBOOK.md`, `docs/EQUIPO_REDES.md` y `.claude/agents/social-m
   (9:16: x 80–880, y 290–1360) en placas, formatos y Remotion; `calidad.json → zonaSegura` vacío y
   `sheet.mjs <pieza> --animado --zonas` sin texto sobre el rojo. Los avisos "⚠" de `validate.mjs` (gancho de IG ≤ 125,
   3 a 5 hashtags, título de Shorts ≤ 70) se corrigen al producir. Detalle: `docs/REDES_BUENAS_PRACTICAS.md`.
+- **El video se ordena como un todo** (dueño, 11/12/2026): una sola maqueta por escena (`remotion/src/maqueta.ts`), franja de
+  subtítulos de 2 renglones reservada, mapa y texto separados, nada dos veces en pantalla, y chequeo automático de choques
+  (`node remotion/scripts/choques.mjs --todos`; corre solo antes de cada render). Un video con texto pisado no sale prolijo.
 - **Sin precios**, sin política, sin sorteos, sin mensajes privados.
 - Entretenimiento primero; historia como mucho una cada 14 días.
 - Música propia de `banco-musical/` (desde 08/12/2026; nunca chiptune ni de videojuego), respaldo con licencia y crédito; video filmado de Pixabay con crédito.

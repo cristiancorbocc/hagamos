@@ -1,6 +1,6 @@
 {
   "_": "Zonas seguras de Che, hagamos: única fuente para render.mjs, formats.mjs, video.mjs, portada y Remotion (remotion/src/zonas.ts). Márgenes en px del lienzo completo: arriba, abajo, izq, der. Fuentes y detalle: docs/investigacion-visual-redes.md §2 y docs/REDES_BUENAS_PRACTICAS.md. Dueño, 08/12/2026: todo el contenido respeta las zonas seguras de cada red.",
-  "version": "2026-12-08-mapa-real",
+  "version": "2026-12-11-maqueta",
   "vertical": {
     "lienzo": { "w": 1080, "h": 1920 },
     "redes": {
