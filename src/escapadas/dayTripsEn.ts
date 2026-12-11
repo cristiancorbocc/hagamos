@@ -88,28 +88,60 @@ export function dayTripsDescription(d: DayTrips): string {
   return `${d.total} day trips from Buenos Aires within 4 hours by car, closest first: drive times, lakes and rivers, and ${d.noCar} you can reach by train, bus or boat.`;
 }
 
-/** Hasta seis nombres, tal como están en su ficha, y “and N more”. */
-function names(list: readonly Escapada[], max = 6): string {
-  const shown = list.slice(0, max).map((e) => e.nombre);
-  return list.length > max ? `${shown.join(', ')} and ${list.length - max} more` : joinWith(shown, 'and');
+/** Un pedazo de respuesta: texto en inglés o un nombre en castellano, que la página marca con `lang="es"`. */
+export type FaqPart = string | { es: string };
+/** `a` es el texto entero (JSON-LD); `parts`, el mismo texto con los nombres en castellano aparte (la página). */
+export interface DayTripFaq {
+  q: string;
+  a: string;
+  parts: FaqPart[];
 }
 
-/** Preguntas frecuentes, armadas con los datos: la página y su JSON-LD dicen lo mismo. */
-export function dayTripsFaq(d: DayTrips): Array<{ q: string; a: string }> {
+const es = (text: string): FaqPart => ({ es: text });
+const faqItem = (q: string, parts: FaqPart[]): DayTripFaq => ({
+  q,
+  a: parts.map((p) => (typeof p === 'string' ? p : p.es)).join(''),
+  parts,
+});
+
+/** Hasta seis nombres, tal como están en su ficha, y “and N more”. */
+function names(list: readonly Escapada[], max = 6): FaqPart[] {
+  const shown = list.slice(0, max);
+  const parts: FaqPart[] = [];
+  shown.forEach((e, i) => {
+    if (i > 0) parts.push(i === shown.length - 1 && list.length <= max ? ' and ' : ', ');
+    parts.push(es(e.nombre));
+  });
+  if (list.length > max) parts.push(` and ${list.length - max} more`);
+  return parts;
+}
+
+/**
+ * Preguntas frecuentes, armadas con los datos: la página y su JSON-LD dicen lo mismo. Los nombres van aparte para que
+ * la página los marque en castellano (el lector de pantalla los lee bien y el control de ortografía en inglés no los
+ * toma por erratas: cambian todos los días con el curador).
+ */
+export function dayTripsFaq(d: DayTrips): DayTripFaq[] {
   const [closest] = d.trips;
   if (!closest) return [];
   const underHour = d.trips.filter((e) => e !== closest && rounded(e.minutos) < 60);
   const noCar = d.trips.filter((e) => sinAuto(e).length > 0);
   const faq = [
-    {
-      q: 'What is the closest day trip from Buenos Aires?',
-      a: `${closest.nombre} (${lugarDe(closest)}), about ${driveTimeEn(closest.minutos)} by car from the Obelisco without traffic.${underHour.length > 0 ? ` Also under an hour away: ${names(underHour)}.` : ''}`,
-    },
+    faqItem('What is the closest day trip from Buenos Aires?', [
+      es(closest.nombre),
+      ' (',
+      es(lugarDe(closest)),
+      `), about ${driveTimeEn(closest.minutos)} by car from the Obelisco without traffic.`,
+      ...(underHour.length > 0 ? [' Also under an hour away: ', ...names(underHour), '.'] : []),
+    ]),
   ];
   if (noCar.length > 0)
-    faq.push({
-      q: 'Which day trips from Buenos Aires can you do without a car?',
-      a: `${noCar.length} of them can also be reached by ${orList([...new Set(noCar.flatMap((e) => transportEn(e)))])}: ${names(noCar)}. Each page says how to get there; check the route before you go.`,
-    });
+    faq.push(
+      faqItem('Which day trips from Buenos Aires can you do without a car?', [
+        `${noCar.length} of them can also be reached by ${orList([...new Set(noCar.flatMap((e) => transportEn(e)))])}: `,
+        ...names(noCar),
+        '. Each page says how to get there; check the route before you go.',
+      ]),
+    );
   return faq;
 }

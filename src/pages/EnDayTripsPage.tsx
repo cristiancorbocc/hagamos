@@ -99,7 +99,11 @@ export function EnDayTripsPage({ trips = ESCAPADAS }: { trips?: readonly Escapad
                 {faq.map((i) => (
                   <div key={i.q} className="faq-item">
                     <dt>{i.q}</dt>
-                    <dd>{i.a}</dd>
+                    <dd>
+                      {i.parts.map((p, k) => (
+                        <Fragment key={k}>{typeof p === 'string' ? p : <span lang="es">{p.es}</span>}</Fragment>
+                      ))}
+                    </dd>
                   </div>
                 ))}
               </dl>

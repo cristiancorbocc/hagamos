@@ -97,6 +97,9 @@ describe('/en/day-trips: datos', () => {
     expect(faq.map((f) => f.q)).toEqual(['What is the closest day trip from Buenos Aires?', 'Which day trips from Buenos Aires can you do without a car?']);
     expect(faq[0]!.a).toBe('Tigre y el Delta (Tigre), about 25 min by car from the Obelisco without traffic. Also under an hour away: Aldea del bosque.');
     expect(faq[1]!.a).toBe('3 of them can also be reached by train, boat or bus: Tigre y el Delta, Aldea del bosque and Ciudad del río. Each page says how to get there; check the route before you go.');
+    // Los nombres van aparte, para marcarlos en castellano en la página.
+    expect(faq[0]!.parts).toEqual([{ es: 'Tigre y el Delta' }, ' (', { es: 'Tigre' }, '), about 25 min by car from the Obelisco without traffic.', ' Also under an hour away: ', { es: 'Aldea del bosque' }, '.']);
+    expect(faq[1]!.parts.filter((p) => typeof p !== 'string')).toEqual([{ es: 'Tigre y el Delta' }, { es: 'Aldea del bosque' }, { es: 'Ciudad del río' }]);
     for (const f of dayTripsFaq(dayTrips())) {
       let text = f.a;
       for (const e of ESCAPADAS) text = text.split(e.nombre).join('').split(lugarDe(e)).join('');
@@ -134,7 +137,8 @@ describe('/en/day-trips: la página', () => {
   it('sin castellano en lo que escribe el sitio, sin precios, horarios ni “app”', () => {
     const { container } = renderPage(ESCAPADAS);
     const clone = container.cloneNode(true) as HTMLElement;
-    clone.querySelectorAll('[lang="es"], .faq dd').forEach((n) => n.remove());
+    // Fuera lo marcado en castellano (nombres, también dentro de las preguntas frecuentes): lo demás es inglés.
+    clone.querySelectorAll('[lang="es"]').forEach((n) => n.remove());
     const text = clone.textContent ?? '';
     expect(text).not.toMatch(CASTELLANO);
     expect(text).not.toMatch(/\$|\bpesos\b|\bARS\b|\bUSD\b/i);
