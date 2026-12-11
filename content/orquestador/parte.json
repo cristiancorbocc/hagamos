@@ -1,7 +1,7 @@
 {
-  "generadoEn": "2026-12-10T14:56:32.600Z",
+  "generadoEn": "2026-12-11T02:37:46.936Z",
   "fecha": "2026-12-10",
-  "hora": "11:56",
+  "hora": "23:37",
   "general": "🔴",
   "senales": [
     {
@@ -65,8 +65,8 @@
       "area": "UX/UI",
       "nombre": "Revisión visual y flujos del robot (06:00)",
       "arregla": "guardian-ux (qa:visual y qa:flujos en guardian.yml)",
-      "estado": "🟢",
-      "nota": "al día"
+      "estado": "🔴",
+      "nota": "sin correr hace 40 h"
     },
     {
       "id": "guardian-ux",
@@ -97,16 +97,16 @@
       "area": "Redes",
       "nombre": "Informe de datos de redes (06:00)",
       "arregla": "social-media-manager → redes-datos",
-      "estado": "🟢",
-      "nota": "al día"
+      "estado": "🔴",
+      "nota": "sin correr hace 41 h"
     },
     {
       "id": "pinterest",
       "area": "Redes",
       "nombre": "Robot de Pinterest (5 pines por día, 10:27 a 20:27)",
       "arregla": "social-media-manager (scripts/social/pinterest.mjs; credenciales: docs/REDES_CONEXION.md § Pinterest)",
-      "estado": "🔴",
-      "nota": "nunca dejó rastro"
+      "estado": "🟢",
+      "nota": "al día"
     },
     {
       "id": "redes-cola",
@@ -119,9 +119,10 @@
   ],
   "turnos": {
     "estado": "🟢",
-    "vencidos": 1,
+    "vencidos": 6,
     "problemas": []
   },
+  "puntualidad": null,
   "cobertura": {
     "estado": "🟢",
     "nota": "todos los turnos tienen pieza y validan."
@@ -133,7 +134,7 @@
   },
   "produccion": {
     "estado": "🟢",
-    "nota": "www.chehagamos.com responde (6 páginas clave, la más lenta 314 ms)"
+    "nota": "www.chehagamos.com responde (6 páginas clave, la más lenta 367 ms)"
   },
   "kpi": {
     "estado": "🟡",
@@ -200,7 +201,8 @@
     }
   },
   "pedidos": [
-    "Sumadas: Ranchos y su laguna (129 km, 103 min por OSRM; Nominatim -35.51601, -58.3188; banda `dia`+`finde`) y Magdalena y la costa (104 km, 85 min por OSRM; Nominatim -35.08064, -57.51775; banda `dia`+`finde`). Fuentes abiertas hoy: dos notas de Canal 26 (2026/03 y 2026/08) para Ranchos; Infobae (02/10/2026, Parque Costero del Sur) para Magdalena; turismomagdalena.gob.ar abre, pero su dominio no pasa la ortografía (.cspell/palabras.txt está fuera de mi carpeta) y no lo usé: 👤 Para el dueño: sumar 'turismomagdalena' a .cspell/palabras.txt para citar al municipio y ampliar la ficha (casco histórico, estancias, Circuito del Lago). magdalena.gob.ar/turismo dio 503 y brandsen.gob.ar/turismo 404. _(content/escapadas/bitacora.md)_"
+    "Sumadas: Ranchos y su laguna (129 km, 103 min por OSRM; Nominatim -35.51601, -58.3188; banda `dia`+`finde`) y Magdalena y la costa (104 km, 85 min por OSRM; Nominatim -35.08064, -57.51775; banda `dia`+`finde`). Fuentes abiertas hoy: dos notas de Canal 26 (2026/03 y 2026/08) para Ranchos; Infobae (02/10/2026, Parque Costero del Sur) para Magdalena; turismomagdalena.gob.ar abre, pero su dominio no pasa la ortografía (.cspell/palabras.txt está fuera de mi carpeta) y no lo usé: 👤 Para el dueño: sumar 'turismomagdalena' a .cspell/palabras.txt para citar al municipio y ampliar la ficha (casco histórico, estancias, Circuito del Lago). magdalena.gob.ar/turismo dio 503 y brandsen.gob.ar/turismo 404. _(content/escapadas/bitacora.md)_",
+    "👤 Para el dueño: los sellos Michelin sin dirección frenan la tanda; si podés, habilitá el navegador de Playwright para abrir guide.michelin.com (docs/AGENTES.md). _(content/gastronomia/bitacora.md)_"
   ],
   "avisos": []
 }
