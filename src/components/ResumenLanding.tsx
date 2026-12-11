@@ -3,7 +3,8 @@ import type { AgendaEvent } from '../events/importer';
 import type { Landing } from '../events/landings';
 import { fechaSummary } from '../events/fechaSummary';
 import { landingSummary } from '../events/landingSummary';
-import { mensajeFinde } from '../events/mensajeFinde';
+import type { FechaEspecial } from '../events/fechas';
+import { mensajeFecha, mensajeFinde } from '../events/mensajeFinde';
 
 /**
  * Respuesta directa (arriba) y preguntas frecuentes (abajo) de las páginas de hoy, el finde y las fechas especiales:
@@ -13,8 +14,10 @@ import { mensajeFinde } from '../events/mensajeFinde';
  */
 export function ResumenLanding({ landing, events, today, parte }: { landing: Landing; events: readonly AgendaEvent[]; today: string; parte: 'resumen' | 'preguntas' | 'compartir' }) {
   if (parte === 'compartir') {
-    if (landing.path !== '/agenda/este-finde') return null;
-    const msg = mensajeFinde(events, today);
+    // Mandar al grupo: el finde y el día de cada fecha especial (no si ya pasó: no hay a qué invitar).
+    const esFinde = landing.path === '/agenda/este-finde';
+    if (!esFinde && (!landing.fecha || landing.pasada || !/^\d{4}-\d{2}-\d{2}$/.test(landing.when))) return null;
+    const msg = esFinde ? mensajeFinde(events, today) : mensajeFecha(events, today, landing.fecha as FechaEspecial, landing.when);
     if (!msg) return null;
     return (
       <p className="share-guide">
@@ -24,7 +27,7 @@ export function ResumenLanding({ landing, events, today, parte }: { landing: Lan
           target="_blank"
           rel="noopener noreferrer"
           data-ev="share"
-          data-ev-type="finde"
+          data-ev-type={esFinde ? 'finde' : 'fecha'}
           data-ev-id={landing.path}
           data-ev-label="whatsapp"
         >
