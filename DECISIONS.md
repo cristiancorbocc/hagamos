@@ -1,5 +1,21 @@
 # DECISIONS — MVP local HAGAMOS (2026-11-10)
 
+## Redes más profesionales: una pieza nativa por red (11/12/2026, pedido del dueño, propuestas abiertas)
+
+- **Diagnóstico:** las skills ya están instaladas (Social Media Skills: guías de crecimiento por red, carruseles,
+  historias, interactivo, tendencias, competencia); el catálogo no trae nada mejor. Hoy Instagram, TikTok, YouTube y
+  Facebook reciben **el mismo video** con otro texto; Threads (texto) y Pinterest (estrategia propia) ya son nativas.
+- **Propuestas de Claude (esperan OK del dueño, ver `ESTADO.md` 👤):**
+  1. Skill propia `hagamos-redes-por-red`: cómo se consume cada red, destilado de las skills instaladas y con
+     nuestras reglas; la usan el empaquetado y la producción.
+  2. Cortes nativos del mismo plan: TikTok más largo y con texto de búsqueda; Reels corto y en loop; Shorts con loop
+     y título buscable; Facebook con subtítulos y más datos.
+  3. Carruseles de Instagram para guardar y mandar ("5 planes gratis este finde").
+  4. Video largo semanal en YouTube ("Qué hacer este finde en Buenos Aires"), armado con lo de la semana.
+  5. Facebook para 35–65: textos más completos y útiles; grupos de barrio solo si el dueño publica él.
+  6. Estudio mensual de cuentas referentes (solo mirar datos públicos) para sacar formatos nuevos.
+  Cada una se mide en `context/ciclo-semanal.md` contra lo de hoy.
+
 ## Pruebas de flujos al día con las guardadas unificadas (11/12/2026, dueño)
 
 - **Qué pasaba:** desde las 11:16 del 11/12 el CI de `main` quedó en rojo en `npm run qa:flujos` (2 de 14). El cambio

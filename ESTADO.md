@@ -99,6 +99,8 @@ Horas de Buenos Aires (UTC−3).
   Videos: collage y giro 3D rotan con la clásica (P3 del ciclo semanal, cierre 26/12); persianas descartadas por el dueño.
 - Skills (11/12, OK del dueño): Playwright CLI instalado (reemplaza al MCP), `DESIGN.md` propio en la raíz;
   Taste-Skill leída y descartada (choca con marca y verdad). Detalle en DECISIONS.
+- 👤 Redes por red (11/12): 6 propuestas para que cada red reciba una pieza nativa (skill propia, cortes por red,
+  carruseles, video largo semanal en YouTube, Facebook 35–65, estudio de referentes). Falta que el dueño elija.
 - 👤 Lo que espera al dueño, con sus pasos: `content/orquestador/pendientes-dueno.md` (la prueba con dos mesas).
 - Vencimientos (dueño, 11/12): `GH_SECRETS_TOKEN` (renovar-tokens-redes) el 06/12/2027 y el token del Worker
   `reloj-redes` el 03/12/2027. Avisarle al dueño el 03/11/2027 para renovar los dos (RED-20).
