@@ -1,5 +1,14 @@
 # DECISIONS — MVP local HAGAMOS (2026-11-10)
 
+## Respuestas del dueño del 11/12/2026 (agenda, voz, Palacio Libertad)
+
+- **Agenda anual de la Ciudad como fuente: sí.** Vale como fuente de fecha y lugar de grandes eventos (CON-05, auditoría
+  §10 #36). La hora se pone cuando la confirma la boletería o la sala; mientras tanto, "Hora de inicio a confirmar en la fuente".
+- **Voces de prueba (Chatterbox): ninguna aprobada todavía.** El dueño: el tono tiene que ser porteño y no puede sonar
+  robótico. Se sigue iterando; una voz nueva no reemplaza a la de Elena hasta que el dueño la apruebe escuchándola.
+- **Formulario de prensa del Palacio Libertad: sí, lo completa Claude** con los datos que pase el dueño (es la
+  suscripción al material de prensa y newsletter semanal, que llega a chehagamos@gmail.com y lee la revisión de las 9:00).
+
 ## Modelo justo para cada tarea (10/12/2026, dueño)
 
 - El dueño pidió no usar siempre el modelo más potente sino el que convenga, sin que tenga que elegirlo él.
