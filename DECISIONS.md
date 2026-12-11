@@ -69,6 +69,15 @@
   Motion Reel (videos con animación por código, local, sin cuentas) y GameGene (consultoría de diseño de juegos con
   precedentes reales). Instalarlos lo hace el dueño desde la tarjeta; un estilo nuevo de video es prueba A/B y no
   reemplaza la plantilla aprobada el 06/12 sin su OK.
+- **Segunda ronda (dueño, 11/12):** instaló Remotion, Motion Reel y GameGene (confirmado con ListPlugins).
+  **Sentry: sí.** El dueño crea la cuenta gratis (Claude no crea cuentas) y pasa el DSN, que es público por diseño
+  (va dentro del JS del sitio, no es secreto). Claude lo conecta: carga diferida fuera del JS inicial, sin datos
+  personales ni grabación de sesiones, CSP con `appsec-hardening-guardian`. Analytics: en caliente arranca en 5 s;
+  esta sesión no puede reconectarlo sola (el dueño usa `/mcp` → Reconnect, o abre una conversación nueva).
+- **Videos menos repetitivos por la edición, no por la información (dueño, 11/12):** no hacen falta más skills; con
+  Remotion completo y Motion Reel alcanza. Lo que falta es un catálogo de **lenguajes de edición** que roten como los
+  formatos (tipografía cinética, mapa que vuela, collage, pantalla partida, contador, cortes al ritmo, etc.), siempre
+  dentro de la plantilla aprobada (voz de Elena, subtítulos, cierre a la web) y medidos contra ella.
 
 ## Respuestas del dueño del 11/12/2026 (agenda, voz, Palacio Libertad)
 

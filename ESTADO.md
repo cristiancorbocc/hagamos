@@ -140,8 +140,8 @@ Horas de Buenos Aires (UTC−3).
 - Agenda: Palacio Libertad y Complejo Teatral dan 403 al robot de GitHub (figuran `bloquea`; las lee el curador; mails el
   09/12; formulario de prensa del Palacio enviado con OK del dueño el 11/12: su servidor dio "Ha fallado el envío"; si el 18/12 no llegó nada a chehagamos@gmail.com, reintentar una vez avisándole antes). UX: falta `visual.json` del robot de las 6:00 (revisar ese workflow).
 - 👤 Pregunta del 11/12: qué del diseño de Famoso por barrio sigue sin cerrar (la pantalla de inicio ya se acortó un tercio).
-- 👤 Herramientas (11/12): reabrir la app para que conecte Analytics (arranque largo, `MCP_TIMEOUT` ya puesto); sí/no
-  a Sentry; instalar Remotion, Motion Reel y GameGene desde la tarjeta. Skill `hagamos-juegos` creada.
+- 👤 Herramientas (11/12): Analytics → `/mcp` y Reconnect (o conversación nueva). Sentry aprobado: el dueño crea la
+  cuenta y pasa el DSN; Claude lo conecta. Plugins instalados. Próximo: catálogo de lenguajes de edición para videos.
 - 👤 Lo que espera al dueño, con sus pasos: `content/orquestador/pendientes-dueno.md` (la prueba con dos mesas).
 - Vencimientos (dueño, 11/12): `GH_SECRETS_TOKEN` (renovar-tokens-redes) el 06/12/2027 y el token del Worker
   `reloj-redes` el 03/12/2027. Avisarle al dueño el 03/11/2027 para renovar los dos (RED-20).
