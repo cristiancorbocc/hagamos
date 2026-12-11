@@ -45,7 +45,7 @@ Leé `docs/REDES_PLAYBOOK.md`, `docs/EQUIPO_REDES.md` y `.claude/agents/social-m
   re-estiliza sola (`validate.mjs <fecha> --armonizar`). Toda pieza sale con su portada oficial
   (`public/redes/p/<stem>/portada.jpg`): es el primer cuadro del video y la miniatura. Ver
   `docs/IDENTIDAD_PERFILES_REDES.md`.
-- **A tiempo**: los turnos 08:00, 12:30, 17:30 y 21:30 (Buenos Aires); el robot arranca antes.
+- **A tiempo**: los turnos de `slotsFor` (6 por día desde el 10/12/2026: 08:00, 12:30, 15:30, 18:30, 20:30, 22:00; 4 desde el 30/01/2027; sin 10:30 ni 17:30); el robot arranca antes.
 - **Calidad visual**: fotos HD de Commons (nunca pixeladas ni de otro lugar), texto dentro de las zonas seguras,
   revisar los frames en tamaño completo antes de dar el OK (`scripts/social/sheet.mjs`).
 - **Mini-mapa real** (dueño, 08/12/2026: "que sea real, no una referencia"): el mapa de placas y videos sale de

@@ -112,6 +112,11 @@ reserva a la misma hora (`scripts/social/reemplazo.mjs`); un texto del sitio flo
 un control automático dejó pasar algo que no debía, **el arreglo incluye el control**: test o validador nuevo para que
 no vuelva a pasar.
 
+### 6 bis. Auditoría de coherencia (el día 1 de cada mes, corrida de las 11:30)
+Compará `.claude/agents/`, `.claude/skills/` y `.claude/commands/` contra `docs/PRINCIPIOS.md` (sobre todo su sección
+"Derogado"), `DECISIONS.md` y `ESTADO.md`: grep de cada regla derogada (cadencia, turnos, vigencia, X, Top 20, meta).
+Corregí solo la regla, apuntando al doc dueño, y anotá lo cambiado en el parte.
+
 ### 7. Cierre de la corrida
 1. **Bitácora** `content/orquestador/bitacora.md`, arriba de todo: `## Orquestador (dd/mm/aaaa hh:mm)` con estado
    general, qué despachaste a quién, qué verificaste (con el número), la mejora del día y lo que queda a verificar.

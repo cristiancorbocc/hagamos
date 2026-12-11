@@ -17,7 +17,7 @@ abajo su sección propia, con sus reglas y su número a mirar. Cada red es disti
    publicación desde las 24 h contra el promedio de su red.
 2. Por cada red, escribí en `content/social/aprendizajes.md` **una línea**: qué funcionó mejor y peor, con el
    número, y **un solo cambio** para hoy en esa red ("TikTok: la de las 12:30 rindió +22 % con la pregunta en la placa
-   1; hoy repito pregunta en la placa 1 de la de las 17:30").
+   1; hoy repito pregunta en la placa 1 de la de las 18:30").
 3. Ese cambio se aplica en el empaquetado de hoy y se anota en el `experimento` de la publicación si es la variable
    del día. Lo que gana dos veces se vuelve regla de la red (anotalo en su sección de este archivo); lo que pierde dos
    veces, se deja (`docs/REDES_PLAYBOOK.md` §8).
@@ -47,7 +47,7 @@ inventado); `validate.mjs` revisa los cinco copys, Threads incluido aunque lo ar
 - El video llega a la bandeja **sin texto** y se mira sin sonido: tiene que entenderse solo.
 - `tiktok.title` (hasta 90 caracteres) con la búsqueda adelante; `tiktok.caption`: una línea, la pregunta y 3 o 4
   hashtags (#BuenosAires, #QueHacerEnBuenosAires y uno del tema). El dueño lo copia de `public/redes/p/textos.html`.
-- Turnos: 08:00, 12:30, 17:30 y 21:30; lo de noche a las 21:30.
+- Turnos: los de `slotsFor(<fecha>)` (6 por día desde el 10/12/2026: 08:00, 12:30, 15:30, 18:30, 20:30, 22:00; 4 desde el 30/01/2027). Lista de lo derogado: `docs/PRINCIPIOS.md`.
 - Número a mirar: **vistas** (`datos/tiktok.json`). Si hay publicaciones de días anteriores que no salieron (el dueño
   no tocó Publicar), avisá al SMM para `para-el-dueno.md`. Sin audios en tendencia ni respuestas por API.
 

@@ -8,6 +8,8 @@ el 04/12/2026.
 
 ## 1. Turnos y archivos (hora de Buenos Aires)
 
+> Desde el 10/12/2026 rigen 6 turnos (sin 10:30 ni 17:30; ver `docs/PRINCIPIOS.md` > Derogado). Las filas 10:30 y 17:30 son solo historia.
+
 | Turno | Archivo en `content/social/cola/` | Carpeta de placas |
 |---|---|---|
 | 08:00 | `<fecha>-3.json` | `public/redes/p/<fecha>-3/` |
@@ -105,8 +107,8 @@ Siempre en las 4 redes (y en Threads como texto con link, automático desde la m
   15 a 25 s) promedian 460 vistas contra 122 de las listas de Remotion; los títulos que arrancan con **número +
   categoría** ("3 mercados de Buenos Aires para un sábado a la mañana") 443 contra 178; con **momento** en el título 387
   contra 180. Mientras los números no cambien: `youtube.title` = número + categoría + "Buenos Aires" + momento (si la
-  pieza tiene fecha), hasta 70 caracteres más " #Shorts"; duración 15 a 25 s; de las 8 piezas del día, al menos la
-  mitad en placas. Cada pieza va a YouTube en su turno (las 8). Revisar las reglas cada día con `YOUTUBE.md`.
+  pieza tiene fecha), hasta 70 caracteres más " #Shorts"; duración 15 a 25 s; de las piezas del día (6 desde el 10/12), al menos la
+  mitad en placas. Cada pieza va a YouTube en su turno (todas las del día). Revisar las reglas cada día con `YOUTUBE.md`.
 - **Reel de prueba de Instagram, 1 por día** (dueño, 07/12/2026: "probemos"): marcá `"instagram": { "prueba": true }`
   en UN reel del día (todas son atemporales desde el 10/12). Si no marcás ninguno,
   el robot usa el de exploración sin eventos. Comparación los lunes en `content/social/reels-prueba.md` (hacen falta 5
@@ -169,9 +171,9 @@ Siempre en las 4 redes (y en Threads como texto con link, automático desde la m
   - **Rankings con datos**: Google Trends de la Ciudad (los temas de Google, que suman todas las formas de escribir el nombre, comparados de a 5 con un ancla y con el promedio del período) o Google Maps (puntaje y cantidad de reseñas: solo los números, nunca sus fotos ni textos de reseñas). Cada ranking se guarda primero en `content/research/rankings/<fecha>-<tema>.json` con método, links y fecha, y se vuelve a medir el día que sale. Todos los lugares del ranking tienen que estar en el sitio: si falta alguno, primero se suma (`hagamos-lugares`).
 - **Algo nuevo cada tanto** (dueño, 04/12/2026: el karting "tuvo mucho engagement… es algo nuevo, novedoso"): por semana, al menos 2 piezas de algo que nadie espera de una guía (karting, escape rooms, simuladores, tiro con arco, kayak, parapente, clases raras, lugares nuevos que sumó el curador). Se toman de lo último que entró al sitio.
 - **Temas, lugares y fotos**: ninguno se repite en el día ni en los últimos 14 días (`content/social/publicado/`).
-- **Por horario** (el momento del que habla la pieza, genérico): mañana (08:00, 10:30) planes de mañana o de día;
-  mediodía (12:30) juego o dato (mito-verdad, ranking); tarde (15:30, 17:30) planes de tarde y de noche; noche (18:30,
-  20:30, 22:00) para guardar, mandar al grupo y el finde. Jueves 17:30: "Para el finde" (planes que sirven cualquier finde).
+- **Por horario** (el momento del que habla la pieza, genérico): mañana (08:00) planes de mañana o de día;
+  mediodía (12:30) juego o dato (mito-verdad, ranking); tarde (15:30) planes de tarde y de noche; noche (18:30,
+  20:30, 22:00) para guardar, mandar al grupo y el finde. Jueves 18:30: "Para el finde" (planes que sirven cualquier finde).
 - Datos **solo del sitio**, cada uno en `sources`. Sin precios. Horarios y duraciones solo en el sitio.
 - **Música**: no la elijas. El robot pone un tema del catálogo que no sonó en los últimos 7 días
   (`scripts/social/musica.mjs`; desde el 08/12 todo video usa la música propia de `banco-musical/` y el catálogo CC BY es respaldo sin temas de videojuego). Sin campo `"music"` en la cola, salvo `"ninguna"` o un tema puntual del catálogo.
