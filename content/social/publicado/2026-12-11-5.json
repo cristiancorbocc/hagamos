@@ -3,6 +3,7 @@
     "publish_id": "v_inbox_url~v2.7718191903065458709",
     "mode": "bandeja",
     "format": "video",
-    "at": "2026-12-11T23:29:41.094Z"
+    "at": "2026-12-11T23:29:41.094Z",
+    "estado": "SEND_TO_USER_INBOX"
   }
 }
