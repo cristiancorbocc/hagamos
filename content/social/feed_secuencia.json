@@ -1,6 +1,6 @@
 {
  "_nota": "Secuencia visual del perfil (familias A/B/C de portada). La escribe scripts/social/feed-armonia.mjs (guardia al dibujar) y publish.mjs (al publicar). Docs: docs/IDENTIDAD_PERFILES_REDES.md.",
- "actualizado": "2026-12-10",
+ "actualizado": "2026-12-11",
  "entradas": [
   {
    "stem": "2026-12-06-3",
@@ -462,7 +462,7 @@
    "barrio": "Palermo",
    "serie": "sin-auto",
    "estado": "publicada",
-   "at": "2026-12-10T23:44:21.363Z"
+   "at": "2026-12-11T00:55:38.367Z"
   },
   {
    "stem": "2026-12-10",
@@ -476,7 +476,7 @@
    "barrio": "Núñez",
    "serie": "radar-de-barrio",
    "estado": "publicada",
-   "at": "2026-12-10T23:44:21.358Z"
+   "at": "2026-12-11T00:55:38.362Z"
   },
   {
    "stem": "2026-12-10-6",
@@ -490,7 +490,7 @@
    "barrio": "La Boca",
    "serie": "radar-de-barrio",
    "estado": "publicada",
-   "at": "2026-12-10T23:44:21.487Z"
+   "at": "2026-12-11T00:57:03.067Z"
   },
   {
    "stem": "2026-12-10-7",
@@ -504,7 +504,7 @@
    "barrio": "Monserrat",
    "serie": "radar-de-barrio",
    "estado": "publicada",
-   "at": "2026-12-10T23:44:21.490Z"
+   "at": "2026-12-11T00:57:03.071Z"
   },
   {
    "stem": "2026-12-10-8",
@@ -518,7 +518,7 @@
    "barrio": "San Telmo",
    "serie": "radar-de-barrio",
    "estado": "publicada",
-   "at": "2026-12-10T23:44:21.506Z"
+   "at": "2026-12-11T00:57:03.075Z"
   },
   {
    "stem": "2026-12-10-4",
@@ -531,8 +531,8 @@
    "encuadre": "dividido",
    "barrio": "Villa Crespo",
    "serie": "radar-de-barrio",
-   "estado": "planificada",
-   "at": "2026-12-09T09:27:56.723Z"
+   "estado": "publicada",
+   "at": "2026-12-11T00:57:03.061Z"
   },
   {
    "stem": "2026-12-11-3",
