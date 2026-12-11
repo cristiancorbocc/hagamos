@@ -118,6 +118,7 @@ describe('renglones para LEARNINGS.md', () => {
     expect(renglones(a)).toEqual([
       '## Personas al sitio por pieza (GA4, últimos 28 días; personas = sesiones desde Argentina)',
       '- 2026-12-10-1 · 4 personas (Threads 3, Facebook 1; 3 por utm_content) · /lugares/teatro-colon',
+      '- Por destino: ficha de un lugar 4 personas.',
       '- Sin pieza: 2 personas (bio o perfil de Instagram 2). Total desde redes: 6 personas.',
     ]);
     expect(renglones(atribuir([], []))).toEqual(['## Personas al sitio por pieza (GA4, últimos 28 días; personas = sesiones desde Argentina)', '- Todavía no hay visitas desde redes para repartir.']);
@@ -142,10 +143,38 @@ describe('lo publicado y el reporte, desde los archivos', () => {
     escribir('content/social/cola/2026-12-10-3.json', { date: '2026-12-10', link: 'https://www.chehagamos.com/agenda/este-finde?x=1' });
     escribir('content/social/publicado/2026-12-10-4.json', { instagram: { omitido: 'reemplazada' } });
     escribir('content/social/publicado/ejemplo-paseo.json', { facebook: { id: '9', at: '2026-12-10T18:00:00Z' } });
-    expect(piezasPublicadas({ root })).toEqual([{ stem: '2026-12-10-3', ruta: '/agenda/este-finde', redes: { facebook: '2026-12-10', threads: '2026-12-10' } }]);
+    expect(piezasPublicadas({ root })).toEqual([{ stem: '2026-12-10-3', ruta: '/agenda/este-finde', rutas: { facebook: '/agenda/este-finde', threads: '/agenda/este-finde' }, redes: { facebook: '2026-12-10', threads: '2026-12-10' } }]);
     escribir('content/analytics/latest.json', { social: { range: 'últimos 28 días, hasta ayer', rows: [fila({ network: 'threads', content: '2026-12-10-3' })] } });
     const r = medirPorPieza({ root });
     expect(r.rango).toBe('últimos 28 días, hasta ayer');
     expect(r.piezas[0]).toMatchObject({ piezas: ['2026-12-10-3'], personas: 1, exactas: 1 });
+  });
+});
+
+describe('texto final y link final por red (11/12/2026)', () => {
+  it('conTextoFinal guarda el texto y el link, y nunca rompe', async () => {
+    // @ts-expect-error módulo JS de scripts sin tipos
+    const { conTextoFinal, primerLink } = await import('../../scripts/social/texto-final.mjs');
+    const r = conTextoFinal({ id: '1', at: 'x' }, 'Los parques de Palermo: https://www.chehagamos.com/barrios/palermo.', null);
+    expect(r.texto_final).toContain('Palermo');
+    expect(r.link_final).toBe('https://www.chehagamos.com/barrios/palermo');
+    expect(primerLink('sin link')).toBeNull();
+    expect(conTextoFinal({ id: '1' }, '')).toEqual({ id: '1' });
+    expect(conTextoFinal(null, 'x')).toBeNull();
+    expect(conTextoFinal({ id: '1' }, 'texto sin link').link_final).toBeNull();
+  });
+
+  it('la visita se ata al link_final y el informe cuenta por destino', async () => {
+    // @ts-expect-error módulo JS de scripts sin tipos
+    const { tipoDestino } = await import('../../scripts/social/por-pieza.mjs');
+    const piezas = [{ stem: '2026-12-10-3', ruta: '/lugares/quinquela', rutas: { facebook: '/barrios/la-boca' }, redes: { facebook: '2026-12-10' } }];
+    const a = atribuir([fila({ landingPage: '/barrios/la-boca', sessionsAR: 3 }), fila({ landingPage: '/lugares/quinquela', sessionsAR: 2 })], piezas);
+    expect(a.piezas[0].piezas).toEqual(['2026-12-10-3']);
+    expect(a.piezas[0].ruta).toBe('/barrios/la-boca');
+    expect(a.total.atribuidas).toBe(3);
+    expect(a.porDestino['/barrios/…'].personas).toBe(3);
+    expect(renglones(a).join('\n')).toContain('Por destino: /barrios/… 3 personas');
+    expect(tipoDestino('/lugares/tipo/parques')).toBe('/lugares/tipo/…');
+    expect(tipoDestino('/lugares/quinquela')).toBe('ficha de un lugar');
   });
 });

@@ -15,6 +15,7 @@ import { agendaConPagina, todayInBuenosAires } from '../../src/events/importer.t
 import { cabeceraHilo, retomaTexto } from './feed-armonia.mjs';
 import { conUtm, linkMedido, medirLinks } from './link-medido.mjs';
 import { aplicar, conDestino, motivoDe } from './motivo-link.mjs';
+import { conTextoFinal } from './texto-final.mjs';
 import { motivoMeta } from './meta-errores.mjs';
 import { fechaBA, horaBA } from '../../src/lib/fechaBA.ts';
 
@@ -341,7 +342,7 @@ export async function publicarThreads(prep, { env = process.env, sleep = (ms) =>
   }
   const { id } = await th(`/${uid}/threads_publish`, { method: 'POST', form: { creation_id: creation }, token });
   const { permalink } = await th(`/${id}`, { form: { fields: 'permalink' }, token }).catch(() => ({}));
-  return { id, permalink: permalink ?? null, mode: prep.payload.media_type === 'VIDEO' ? 'video' : 'text', clave: prep.clave, at: new Date().toISOString() };
+  return conTextoFinal({ id, permalink: permalink ?? null, mode: prep.payload.media_type === 'VIDEO' ? 'video' : 'text', clave: prep.clave, at: new Date().toISOString() }, prep.payload.text, prep.payload.link_attachment);
 }
 
 /**

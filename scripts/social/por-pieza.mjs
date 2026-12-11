@@ -5,6 +5,8 @@
 //   - por página y día: en el texto de los posts los links van limpios (dueño, 09/12/2026: «quedan horribles las
 //     utms»). La visita es de la pieza de esa red que llevaba a esa página y salió ese día o hasta 2 días antes (la más
 //     nueva). Si dos piezas de la misma red salieron el mismo día hacia la misma página, la visita queda compartida;
+//   - desde el 11/12/2026 el registro guarda `link_final` por red (el destino exacto que salió, con el motivo de
+//     motivo-link.mjs): la visita se ata a esa página y no a la ruta de la cola. Sin `link_final` (registros viejos), la cola;
 //   - sin pieza: las bios (/ig, /tt…), los pines (se miden por pin, con su propio utm_content), WhatsApp y lo que no
 //     coincide.
 // Personas = sesiones desde Argentina: los lectores de links de Meta entran desde centros de datos de afuera.
@@ -60,9 +62,23 @@ export function piezasPublicadas({ root = '.' } = {}) {
     for (const red of REDES) if (salio(reg[red]) && reg[red].at) redes[red] = diaBA(reg[red].at);
     if (!Object.keys(redes).length) continue;
     const post = leer(path.join(dirCola, f));
-    out.push({ stem, ruta: post?.link ? (paginaDe(post.link)?.ruta ?? null) : null, redes });
+    const ruta = post?.link ? (paginaDe(post.link)?.ruta ?? null) : null;
+    // Destino que de verdad salió en cada red (link_final); si el registro no lo trae, el de la cola.
+    const rutas = {};
+    for (const red of Object.keys(redes)) rutas[red] = (reg[red]?.link_final ? paginaDe(reg[red].link_final)?.ruta : null) ?? ruta;
+    out.push({ stem, ruta, rutas, redes });
   }
   return out;
+}
+
+/** Tipo de destino de una ruta: barrio, lista por tipo de lugar, ficha de un lugar u otra página. */
+export function tipoDestino(ruta) {
+  const r = String(ruta ?? '');
+  if (/^\/barrios\/[^/]+/.test(r)) return '/barrios/…';
+  if (/^\/lugares\/tipo\/[^/]+/.test(r)) return '/lugares/tipo/…';
+  if (/^\/lugares\/[^/]+$/.test(r)) return 'ficha de un lugar';
+  if (/^\/(escapadas|agenda|blog|ideas|salida)(\/|$)/.test(r)) return `${r.split('/')[1]}`.replace(/^/, '/') + (r.split('/').length > 2 ? '/…' : '');
+  return r ? 'otra página' : 'sin destino';
 }
 
 /** ¿Por qué una visita desde redes no tiene pieza? */
@@ -84,6 +100,7 @@ export function atribuir(filas = [], piezas = [], { dias = DIAS } = {}) {
   const grupos = new Map();
   const sinPieza = { sesiones: 0, personas: 0, motivos: {} };
   const total = { sesiones: 0, personas: 0, atribuidas: 0 };
+  const porDestino = {};
   const conPais = filas.some((f) => f.sessionsAR != null);
   for (const f of filas) {
     const sesiones = Number(f.sessions) || 0;
@@ -98,7 +115,7 @@ export function atribuir(filas = [], piezas = [], { dias = DIAS } = {}) {
     } else if (REDES_CON_LINK.includes(f.network)) {
       const ruta = rutaDe(f.landingPage);
       const cand = ruta
-        ? piezas.filter((p) => p.ruta === ruta && p.redes[f.network] && p.redes[f.network] <= f.date && f.date <= sumarDias(p.redes[f.network], dias))
+        ? piezas.filter((p) => (p.rutas?.[f.network] ?? p.ruta) === ruta && p.redes[f.network] && p.redes[f.network] <= f.date && f.date <= sumarDias(p.redes[f.network], dias))
         : [];
       if (cand.length) {
         const ultima = cand.map((p) => p.redes[f.network]).sort().at(-1);
@@ -113,8 +130,14 @@ export function atribuir(filas = [], piezas = [], { dias = DIAS } = {}) {
       continue;
     }
     total.atribuidas += personas;
+    {
+      const rutaDestino = porStem.get(stems[0])?.rutas?.[f.network] ?? porStem.get(stems[0])?.ruta ?? rutaDe(f.landingPage);
+      const d = (porDestino[tipoDestino(rutaDestino)] ??= { sesiones: 0, personas: 0 });
+      d.sesiones += sesiones;
+      d.personas += personas;
+    }
     const clave = stems.join(' + ');
-    const g = grupos.get(clave) ?? { piezas: stems, ruta: porStem.get(stems[0])?.ruta ?? null, sesiones: 0, personas: 0, conInteraccion: 0, exactas: 0, redes: {} };
+    const g = grupos.get(clave) ?? { piezas: stems, ruta: porStem.get(stems[0])?.rutas?.[f.network] ?? porStem.get(stems[0])?.ruta ?? null, sesiones: 0, personas: 0, conInteraccion: 0, exactas: 0, redes: {} };
     g.sesiones += sesiones;
     g.personas += personas;
     g.conInteraccion += Number(f.engagedAR) || 0;
@@ -127,6 +150,7 @@ export function atribuir(filas = [], piezas = [], { dias = DIAS } = {}) {
     piezas: [...grupos.values()].sort(orden).map((g) => (conPais ? g : { ...g, personas: null, conInteraccion: null })),
     sinPieza: conPais ? sinPieza : { ...sinPieza, personas: null },
     total: conPais ? total : { ...total, personas: null, atribuidas: null },
+    porDestino: Object.fromEntries(Object.entries(porDestino).sort((a, b) => b[1].personas - a[1].personas || b[1].sesiones - a[1].sesiones)),
     conPais,
   };
 }
@@ -145,6 +169,8 @@ export function renglones(a, { max = 5, rango = 'últimos 28 días' } = {}) {
     L.push(`- ${g.piezas.join(' + ')} · ${unidad(n)} (${redes}; ${como})${g.ruta ? ` · ${g.ruta}` : ''}`);
   }
   if (!lista.length) L.push(`- Ninguna pieza trajo ${a.conPais ? 'personas' : 'visitas'} en el período.`);
+  const dest = Object.entries(a.porDestino ?? {}).filter(([, x]) => (a.conPais ? x.personas : x.sesiones) > 0);
+  if (dest.length) L.push(`- Por destino: ${dest.map(([d, x]) => `${d} ${unidad(a.conPais ? x.personas : x.sesiones)}`).join(', ')}.`);
   const sin = a.conPais ? a.sinPieza.personas : a.sinPieza.sesiones;
   const motivos = Object.entries(a.sinPieza.motivos).filter(([, x]) => x > 0).sort((x, y) => y[1] - x[1]).map(([m, x]) => `${m} ${x}`).join(', ');
   L.push(`- Sin pieza: ${unidad(sin)}${motivos ? ` (${motivos})` : ''}. Total desde redes: ${unidad(a.conPais ? a.total.personas : a.total.sesiones)}.`);

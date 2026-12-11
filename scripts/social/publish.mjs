@@ -25,6 +25,7 @@ import { existsSync, mkdirSync, readdirSync, readFileSync, statSync, writeFileSy
 import { queueStems, validatePost, validateReply } from './validate.mjs';
 import { postCredits, withPlayedMusic } from './musica.mjs';
 import { youtubeText } from './captions.mjs';
+import { conTextoFinal } from './texto-final.mjs';
 import { SPECS, ganchoAparte, recortarHashtags } from './buenas-practicas.mjs';
 import { FEED_DESDE, SERIES, anotarSecuencia, hiloDe, serieDe } from './feed-armonia.mjs';
 import { qualityProblems } from './calidad.mjs';
@@ -166,7 +167,7 @@ async function igPublish(post, images, videoUrl, coverUrl = null, { prueba = fal
   const id = await igFinish(container.id);
   // Ya está publicado: si el permalink no llega, igual vuelve el id (sin él no queda anotado y se repetiría).
   const permalink = await ig(`/${id}?fields=permalink`).then((r) => r.permalink ?? null, () => null);
-  return { id, permalink, at: new Date().toISOString(), ...(prueba ? { prueba: true } : {}) };
+  return conTextoFinal({ id, permalink, at: new Date().toISOString(), ...(prueba ? { prueba: true } : {}) }, caption, conDestino(post).link);
 }
 
 /** Espera a que Instagram procese el contenedor (los videos tardan hasta ~6 minutos) y lo publica. */
@@ -427,7 +428,7 @@ async function fbPublish(post, images, videoUrl, token) {
     const upData = await up.json().catch(() => ({}));
     if (!up.ok || upData.success === false) throw new Error(`Facebook no bajó el video: ${upData.debug_info?.message ?? motivoMeta(upData.error, up.status)}`);
     await api(`${FB}/${env.FB_PAGE_ID}/video_reels`, { method: 'POST', token, json: { upload_phase: 'finish', video_id: start.video_id, video_state: 'PUBLISHED', description: text } });
-    return { id: start.video_id, url: `https://www.facebook.com/reel/${start.video_id}`, format: 'reel', at: new Date().toISOString() };
+    return conTextoFinal({ id: start.video_id, url: `https://www.facebook.com/reel/${start.video_id}`, format: 'reel', at: new Date().toISOString() }, text);
   }
   // Fotos: se suben sin publicar y se publican juntas en un solo post.
   const media = [];
@@ -436,7 +437,7 @@ async function fbPublish(post, images, videoUrl, token) {
     media.push({ media_fbid: id });
   }
   const { id } = await api(`${FB}/${env.FB_PAGE_ID}/feed`, { method: 'POST', token, json: { message: text, attached_media: media } });
-  return { id, url: `https://www.facebook.com/${id}`, format: 'fotos', at: new Date().toISOString() };
+  return conTextoFinal({ id, url: `https://www.facebook.com/${id}`, format: 'fotos', at: new Date().toISOString() }, text);
 }
 
 /** Datos para el equipo: seguidores y últimos posts con reacciones, comentarios y compartidos (sin datos de personas). */
@@ -1099,7 +1100,7 @@ export async function main() {
             subir: () => ytUpload(post, videoFile, tok, stem),
             ajenos: (ytAjenos ??= youtubeDeRegistros()),
           });
-          anotar('youtube', yt.registro);
+          anotar('youtube', yt.subio && salio(yt.registro) ? conTextoFinal(yt.registro, youtubeText(post)?.description) : yt.registro);
           if (!yt.subio) report.push(`YouTube (${stem}): ${yt.motivo}`);
           else {
             const up = yt.registro;
