@@ -6,6 +6,8 @@ semana → se repite, se escala o se deja.** No hay robot nuevo: los datos viene
 `content/social/aprendizajes.md`, `content/learnings-log.md`). El resumen del lunes (`scripts/semanal.mjs`) lee este
 archivo y marca las pruebas vencidas sin resultado.
 
+**Cierre automático (11/12/2026):** las pruebas también viven como datos en `context/ciclo-semanal.json` (misma P<n>). El lunes `scripts/semanal.mjs` cierra solo cada prueba vencida con el dato (se queda, se repite una semana, se descarta; sin dato queda abierta) y propone pruebas nuevas; no arranca nada solo. Una prueba nueva se suma a las dos partes (json y esta lista).
+
 Reglas: máximo 2 pruebas abiertas por semana; una sola variable; si el dato no está, se escribe "sin dato" (nunca se
 inventa); el lunes se cierra cada prueba vencida con `resultado:` y una decisión (repetir, escalar o dejar). La
 entrada nueva va **arriba**. El robot reconoce las líneas `- P<n> · … · cierre: AAAA-MM-DD · resultado: …`.

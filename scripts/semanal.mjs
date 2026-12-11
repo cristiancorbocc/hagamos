@@ -5,6 +5,7 @@
 // Uso: node scripts/semanal.mjs [AAAA-MM-DD]   (por defecto, hoy en Buenos Aires)
 import { existsSync, mkdirSync, readFileSync, writeFileSync } from 'node:fs';
 import { armarTablero, tableroMarkdown } from './lib/tablero.mjs';
+import { anotarPendiente, aplicarEnMd, cerrarVencidas, cierresMarkdown, lineaLearnings, proponer } from './lib/ciclo.mjs';
 import { fechaBA } from '../src/lib/fechaBA.ts';
 
 const readJson = (f, fallback) => (existsSync(f) ? JSON.parse(readFileSync(f, 'utf8')) : fallback);
@@ -121,7 +122,7 @@ export function cicloMarkdown(md, today) {
   };
 }
 
-export function weeklyMarkdown({ today, analytics, board, learnings, team = [], guardian = null, gastronomia = null, ciclo = null, tablero = null }) {
+export function weeklyMarkdown({ today, analytics, board, learnings, team = [], guardian = null, gastronomia = null, ciclo = null, tablero = null, cierres = '' }) {
   const t = teamMarkdown(team);
   if (ciclo?.vencidas.length) t.owner.push(...ciclo.vencidas.map((p) => `Ciclo de aprendizaje: la prueba ${p.id} venció el ${p.cierre} sin resultado (context/ciclo-semanal.md)`));
   if (gastronomia) t.owner.push(...gastronomia.owner);
@@ -154,6 +155,7 @@ export function weeklyMarkdown({ today, analytics, board, learnings, team = [], 
     '## Qué ganó, qué perdió y qué cambiamos',
     learnings.replace(/^## /gm, '### ') || 'Sin aprendizajes anotados esta semana.',
     '',
+    ...(cierres ? ['## Ciclo de aprendizaje: cierres y propuestas (automático)', cierres, ''] : []),
     ...(ciclo ? ['## Ciclo de aprendizaje (pruebas de la semana)', ciclo.body, ''] : []),
     ...(gastronomia ? ['## Comer y beber', gastronomia.body, ''] : []),
     '## El equipo de agentes',
@@ -224,21 +226,31 @@ export function eml({ from, to, subject, html }) {
 }
 
 if (process.argv[1]?.endsWith('semanal.mjs')) {
-  const today = process.argv[2] ?? fechaBA();
+  const args = process.argv.slice(2);
+  const simular = args.includes('--simular');
+  const iHoy = args.indexOf('--hoy');
+  const today = (iHoy >= 0 ? args[iHoy + 1] : args.find((a) => /^\d{4}-\d{2}-\d{2}$/.test(a))) ?? fechaBA();
   // Loop de aprendizaje de redes (06/12/2026): LEARNINGS.md nuevo cada lunes; sus reglas van al resumen.
   const { escribirLearnings, SALIDA } = await import('./social/analyze-learnings.mjs');
-  escribirLearnings({ hoy: new Date(`${today}T12:00:00-03:00`) });
+  if (!simular) escribirLearnings({ hoy: new Date(`${today}T12:00:00-03:00`) });
   const reglasRedes = readText(SALIDA).split('## Reglas para el próximo guion')[1]?.split('\n## ')[0]?.trim() ?? '';
   const analytics = readJson('content/analytics/latest.json', {});
   const tablero = armarTablero({ analytics, anterior: readJson('content/analytics/tablero.json', null), today });
+  // Ciclo de aprendizaje: cierra solo las pruebas vencidas (context/ciclo-semanal.json) y propone las que faltan.
+  const cicloJson = readJson('context/ciclo-semanal.json', { pruebas: [] });
+  const { config: cicloNuevo, cierres } = cerrarVencidas({ config: cicloJson, analytics, tablero, hoy: today });
+  const propuestas = proponer(tablero, cicloNuevo);
+  let cicloMd = readText('context/ciclo-semanal.md');
+  for (const c of cierres) cicloMd = aplicarEnMd(cicloMd, c);
   const md = weeklyMarkdown({
+    cierres: cierresMarkdown(cierres, propuestas),
     today,
     analytics,
     tablero,
     board: readText('content/social/tablero.md'),
     learnings: recentLearnings(readText('content/social/aprendizajes.md'), today),
     guardian: readJson('content/guardian/latest.json', null),
-    ciclo: cicloMarkdown(readText('context/ciclo-semanal.md'), today),
+    ciclo: cicloMarkdown(cicloMd, today),
     gastronomia: gastronomiaMarkdown({
       cobertura: readText('content/gastronomia/cobertura.md'),
       bitacora: readText('content/gastronomia/bitacora.md'),
@@ -252,6 +264,19 @@ if (process.argv[1]?.endsWith('semanal.mjs')) {
       { title: 'Redes: qué funciona (LEARNINGS.md)', text: reglasRedes },
     ],
   });
+  if (simular) {
+    console.log(md.split('## Ciclo de aprendizaje: cierres')[1]?.split('\n## ')[0] ?? 'sin cierres');
+    process.exit(0);
+  }
+  if (cierres.length) {
+    writeFileSync('context/ciclo-semanal.json', `${JSON.stringify(cicloNuevo, null, 2)}\n`);
+    writeFileSync('context/ciclo-semanal.md', cicloMd);
+    const log = readText('content/learnings-log.md').replace(/\s*$/, '\n');
+    writeFileSync('content/learnings-log.md', `${log}${cierres.map((c) => lineaLearnings(c, today)).join('\n')}\n`);
+    for (const c of cierres.filter((x) => x.regla && existsSync(x.regla.archivo))) {
+      writeFileSync(c.regla.archivo, anotarPendiente(readText(c.regla.archivo), c, today));
+    }
+  }
   mkdirSync('content/semanal', { recursive: true });
   writeFileSync('content/analytics/tablero.json', `${JSON.stringify(tablero, null, 2)}\n`);
   writeFileSync('context/tablero.md', tableroMarkdown(tablero));

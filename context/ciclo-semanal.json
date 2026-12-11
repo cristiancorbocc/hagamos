@@ -1,0 +1,65 @@
+{
+  "nota": "Pruebas del ciclo semanal como datos. Las lee y cierra scripts/semanal.mjs cada lunes (scripts/lib/ciclo.mjs). El texto largo de cada prueba sigue en context/ciclo-semanal.md (misma P<n>). Estados: abierta, sin_arrancar, se_queda, descartada. Una prueba que se repite sigue abierta con el cierre corrido 7 días.",
+  "maxRepeticiones": 1,
+  "pruebas": [
+    {
+      "id": "P1",
+      "aplicada": "2026-12-11",
+      "numero": "N2",
+      "hipotesis": "Respuesta directa arriba y preguntas frecuentes con el título de la búsqueda suben la posición en Google del artículo de piletas.",
+      "metrica": { "tipo": "gsc_pagina", "ruta": "/blog/piletas-en-buenos-aires-para-pasar-el-dia", "unidad": "posición media" },
+      "base": 8.2,
+      "umbral": { "dir": "baja", "valor": 7, "impresionesMin": 391 },
+      "cierre": "2026-12-14",
+      "estado": "abierta",
+      "reglaSiSeQueda": { "archivo": "docs/PLAN_BLOG.md", "texto": "Todo artículo del blog abre con una respuesta directa (40 a 60 palabras) y cierra con 5 preguntas frecuentes con el título de la búsqueda (prueba P1: el de piletas pasó de posición 8,2 a la meta)." }
+    },
+    {
+      "id": "P2",
+      "aplicada": "2026-12-11",
+      "numero": "N5",
+      "hipotesis": "El botón \"Mandar al grupo\" genera compartidos por WhatsApp.",
+      "metrica": { "tipo": "evento_ga4", "evento": "compartir_whatsapp", "unidad": "eventos (GA4 baja 28 días: sirve mientras el botón sea de la última semana)" },
+      "base": null,
+      "umbral": { "dir": "sube", "valor": 10, "descarteBajo": 3 },
+      "cierre": "2026-12-18",
+      "estado": "abierta",
+      "reglaSiSeQueda": { "archivo": ".claude/skills/whatsapp-share-optimizer/SKILL.md", "texto": "El botón \"Mandar al grupo\" queda como estándar en cada ficha y guía que se comparte (prueba P2: llegó a 10 compartidos por WhatsApp en 7 días)." }
+    },
+    {
+      "id": "P3",
+      "numero": "N3",
+      "hipotesis": "Los lenguajes de edición collage y giro 3D enganchan más que la clásica.",
+      "metrica": { "tipo": "manual", "fuente": "retención media y vistas por edición en content/social/aprendizajes.md y personas por pieza en por-pieza.mjs (todavía no hay cálculo automático)" },
+      "base": null,
+      "umbral": { "dir": "sube", "valor": 15, "unidad": "% sobre la clásica, con 8 o más videos por edición" },
+      "cierre": "2026-12-26",
+      "estado": "abierta",
+      "reglaSiSeQueda": { "archivo": ".claude/skills/hagamos-redes-calidad/SKILL.md", "texto": "La edición que ganó por 15 % o más sale más seguido en la rotación de elegirEdicion (prueba P3); la que perdió sale de la rotación con aviso al dueño." }
+    },
+    {
+      "id": "P4",
+      "aplicada": "2026-12-11",
+      "numero": "N3",
+      "hipotesis": "Un cierre con motivo concreto y link a la página exacta trae más gente desde las redes.",
+      "metrica": { "tipo": "tablero", "numero": "N3", "unidad": "personas desde redes por semana" },
+      "base": 10,
+      "umbral": { "dir": "sube", "valor": 25, "nota": "además, 3 piezas con personas: se mira a mano con por-pieza.mjs" },
+      "cierre": "2026-12-18",
+      "estado": "abierta",
+      "reglaSiSeQueda": { "archivo": "docs/REDES_PLAYBOOK.md", "texto": "Cada pieza cierra con un motivo concreto para entrar y su link lleva a la página exacta de lo que promete (scripts/social/motivo-link.mjs); prueba P4: personas desde redes llegó a 25 por semana." }
+    },
+    {
+      "id": "P5",
+      "numero": "N3",
+      "hipotesis": "Un corte de 12 a 16 s en loop retiene más y llega a más no seguidores que el video de 21 a 25 s.",
+      "metrica": { "tipo": "manual", "fuente": "retención media y alcance a no seguidores por pieza (métricas de Instagram y YouTube)" },
+      "base": null,
+      "umbral": { "dir": "sube", "valor": 15, "unidad": "% con 8 o más piezas de cada lado" },
+      "cierre": null,
+      "estado": "sin_arrancar",
+      "arranca": "cuando video.mjs arme el corte corto; el cierre es 2 semanas después",
+      "reglaSiSeQueda": { "archivo": ".claude/skills/hagamos-redes-calidad/SKILL.md", "texto": "El corte corto de 12 a 16 s en loop pasa a ser el formato base de Reels y Shorts (prueba P5)." }
+    }
+  ]
+}
