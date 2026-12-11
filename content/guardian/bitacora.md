@@ -2,6 +2,12 @@
 
 Lo más nuevo arriba. Cada entrada: qué se arregló, qué quedó pendiente y por qué. Lo que necesita al dueño empieza con "👤 Para el dueño:".
 
+## Guardián (2026-12-11) — viernes (nube)
+- Reporte del robot (10/12): 1003 páginas, 0 problemas. 6 fuentes sin responder (canal26 ECONNRESET; centroculturalrecoleta.org ERR_SSL_WRONG_VERSION_NUMBER por cuarto día seguido; movistararena.com.ar TypeError): errores de red del lado del robot o del sitio, no 404; no se saca nada.
+- `npm run check` fallaba por ortografía ("inflables", agenda importada /agenda/tba-b9yr6m): sumada a `.cspell/palabras.txt`; check en verde.
+- Viernes (fotos y mapa): 69/317 lugares sin foto propia (van con referencia; ayer 28/267 con otro conteo), agenda 310/346 con foto de referencia. Volátiles: lo más viejo es del 02/12 (9 días); nada que re-verificar.
+- `qa:visual` y `seguridad --prod` no corridos (sin Chromium/red en la sesión).
+
 ## Guardián (2026-12-10) — jueves (nube)
 - Reporte del robot (09/12): 893 páginas, 0 problemas; 4 fuentes sin responder (centroculturalrecoleta.org con ERR_SSL_WRONG_VERSION_NUMBER por tercer día seguido, movistararena.com.ar con TypeError): del lado del robot/sitio, no son 404; se re-verifican a mano si siguen mañana.
 - `npm run check` fallaba: (1) ortografía, 10 palabras válidas de la agenda importada (pogo, youtuber, ochentosa, folk escocés…) sumadas a `.cspell/palabras.txt`; (2) SEO, título repetido entre `cur-fiesta-back-to-the-80s-vorterix` y `tba-krze3v` (mismo plan, el título curado suma "en <sala>"). `mismoPlan` ahora los junta (mismo lugar y día, un título es el otro + "en …"), con test; queda visible la copia que dura más y la otra oculta sin borrarse.
