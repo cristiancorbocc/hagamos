@@ -43,6 +43,37 @@ const RUTA_FICHA = /^\/agenda\/([a-z0-9][a-z0-9-]{0,159})\/?$/;
 /** El navegador recuerda la redirección una hora: si la copia que se ve sale de la agenda, la oculta vuelve sola. */
 const CACHE_REDIRECCION = 'public, max-age=3600';
 
+// Eventos que ya terminaron y que Google seguía mostrando (Search Console del 11/11 al 09/12/2026): cuando la ficha da
+// 404, la dirección va con 301 a la ficha del lugar o a la zona de la agenda, así quien llega desde un buscador encuentra
+// un plan y no un error. Propuesta del 11/12/2026, a la espera del OK del dueño.
+// Seguridad (skill appsec-hardening-guardian): lista cerrada; el destino sale de acá, nunca de la URL, y tiene que ser
+// una ruta interna de /lugares o /agenda (sin redirección abierta). Se usa solo si la ficha da 404.
+export const AGENDA_TERMINADAS: Readonly<Record<string, string>> = {
+  'cur-cine-bajo-las-estrellas-parque-memoria-2026': '/lugares/parque-memoria',
+  'cur-don-olimpio-parque-centenario': '/lugares/parque-centenario',
+  // Corrientes 24 hs tenía dos copias (las dos con apariciones en Google): las dos van al mismo lugar.
+  'cur-corrientes-24hs-diciembre-2026': '/agenda/zona/centro',
+  'tba-xwtlhs': '/agenda/zona/centro',
+};
+/** Ruta interna permitida como destino de un evento terminado: /lugares/… o /agenda/…, de 1 a 3 tramos. */
+const RUTA_DESTINO_TERMINADA = /^\/(?:lugares|agenda)(?:\/[a-z0-9][a-z0-9-]{0,119}){1,3}$/;
+
+/**
+ * Adónde va la ficha de un evento terminado de la lista: la ruta de AGENDA_TERMINADAS en el mismo sitio (o vista
+ * previa), con los mismos parámetros. null si la ruta no es una ficha de la lista o si el destino no es una ruta válida.
+ */
+export function eventoTerminado(href: string, terminadas: unknown = AGENDA_TERMINADAS): string | null {
+  const url = new URL(href);
+  const id = RUTA_FICHA.exec(url.pathname)?.[1];
+  if (!id || typeof terminadas !== 'object' || terminadas === null || !Object.hasOwn(terminadas, id)) return null;
+  const destino: unknown = (terminadas as Record<string, unknown>)[id];
+  if (typeof destino !== 'string' || !RUTA_DESTINO_TERMINADA.test(destino)) return null;
+  const nueva = new URL(destino, url.origin);
+  if (nueva.origin !== url.origin) return null;
+  nueva.search = url.search;
+  return nueva.toString();
+}
+
 /** Adónde redirigir (o null si la dirección ya es la buena o es una vista previa). */
 export function canonicalRedirect(href: string): string | null {
   const url = new URL(href);
@@ -133,7 +164,7 @@ export const onRequest = async (context: ContextoPages): Promise<Response> => {
   if (corto) return new Response(null, { status: 302, headers: { Location: corto, 'Cache-Control': 'no-store' } });
   const res = await context.next();
   if (res.status !== 404 || (method !== 'GET' && method !== 'HEAD') || !RUTA_FICHA.test(new URL(url).pathname)) return res;
-  const destino = copiaVisible(url, await leerRedirecciones(context));
+  const destino = eventoTerminado(url) ?? copiaVisible(url, await leerRedirecciones(context));
   if (!destino) return res;
   await res.body?.cancel().catch(() => undefined);
   return new Response(null, { status: 301, headers: { Location: destino, 'Cache-Control': CACHE_REDIRECCION } });

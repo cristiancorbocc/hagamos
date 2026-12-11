@@ -29,4 +29,28 @@ export const PLACE_SEO_TITLES: Readonly<Record<string, readonly string[]>> = {
   'acuario-bar': ['Acuario Bar Retiro: coctelería en el Edificio Bonet y cómo llegar', 'Acuario Bar, coctelería en Retiro'],
   // "la biela buenos aires" (59)
   'la-biela': ['La Biela, el café de Recoleta: historia y cómo llegar', 'La Biela, café de Recoleta'],
+  // Fichas con apariciones y cero clics en Search Console (11/11 al 09/12/2026), propuesta del 11/12/2026:
+  // "bodegon de racing" (8,4), "bodegon racing" (8,2), "bodegón racing villa del parque" (6,9)
+  lacade: ['Bodegón de Racing en Villa del Parque: Lacadé, en Nogoyá 3065', 'Lacadé, el bodegón de Racing en Villa del Parque'],
+  // "al fondo bar" (10,2)
+  'al-fondo-bar': ['Al Fondo Bar, Núñez: el bar oculto de Piedra Pasillo y cómo entrar', 'Al Fondo Bar, bar oculto en Núñez'],
+  // "bodegon 17 de agosto" (10,4), "bodegon club 17 de agosto" (11)
+  'bodegon-17-de-agosto': ['Bodegón del Club 17 de Agosto, Villa Pueyrredón: cómo llegar', 'Bodegón del Club 17 de Agosto'],
+  // "bodegon chacabuco" (9,8)
+  'club-chacabuco': ['Bodegón del Club Chacabuco: la tortilla de papas de Miró 750', 'Bodegón del Club Chacabuco'],
+  // "cafe berlin donde queda" (10)
+  'cafe-berlin': ['Café Berlín, Villa Devoto: dónde queda y cómo llegar a la sala', 'Café Berlín, sala de Villa Devoto'],
+};
+
+/**
+ * Descripción para buscadores por lugar, cuando la que arma el sitio (frase de la ficha + "En <barrio>…") se corta
+ * antes de decir dónde queda. Máximo 160 caracteres (test en meta.test.ts); solo datos de la ficha, sin horarios ni
+ * precios. Propuesta del 11/12/2026 para las fichas con apariciones y cero clics.
+ */
+export const PLACE_SEO_DESCRIPTIONS: Readonly<Record<string, string>> = {
+  lacade: 'Lacadé es el bodegón de la sede de Racing en Villa del Parque: platos que homenajean al club y lugar para 150. Suele llenarse: reservá. Cómo llegar.',
+  'al-fondo-bar': 'Bar escondido en Núñez: entrás por el restaurante Piedra Pasillo, preguntás por el bar y subís una escalera. Dónde queda, cómo llegar y qué hay cerca.',
+  'bodegon-17-de-agosto': 'El bodegón del club 17 de Agosto, en Villa Pueyrredón: milanesas gigantes, parrilla y pastas para compartir. No hace falta ser socio. Cómo llegar.',
+  'club-chacabuco': 'El restaurante del Club Gimnasio Chacabuco, en Miró 750: bodegón de club de barrio famoso por su tortilla de papas. Qué pedir y cómo llegar.',
+  'cafe-berlin': 'Queda en Av. San Martín 6656, Villa Devoto: una sala para unas 180 personas con cantautores, rock y folk de cerca. Cómo llegar y qué hay cerca.',
 };

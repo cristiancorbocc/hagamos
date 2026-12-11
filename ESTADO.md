@@ -93,6 +93,8 @@ Horas de Buenos Aires (UTC−3).
 
 ## Pendiente
 
+- SEO (11/12/2026): rama `seo/titulos-sin-clics` espera el OK del dueño. Títulos y descripciones nuevos para 5 fichas con
+  apariciones y cero clics (`quickWins.ts`) y 301 de 3 eventos terminados (`AGENDA_TERMINADAS` en el middleware).
 - Redes: letra de la marca verificada en el CI y en el robot; el video de las 12:30 conserva 0,2 s de portada vieja.
   "Prueba de video" corre aparte (`redes-prueba-video.yml`, con Remotion; RED-16).
 - Meta (dueño, 09/12): 10.000 en diciembre; desde enero, visitas reales del mes anterior + 20 % (`goal.mjs`). Con ~31
