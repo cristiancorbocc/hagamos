@@ -1,6 +1,22 @@
 # DECISIONS — MVP local HAGAMOS (2026-11-10)
 
 
+## Diversión activa, noche, café de especialidad y barrios flacos (11/12/2026, dueño)
+
+- Pregunta: "¿Arranco el plan de diversión activa + noche?" (con números: 153 de comer y beber, 6 cafés de
+  especialidad, 8 fichas de diversión activa, 0 paintball, 1 pieza de 79 en redes, La Mágica fuera de la agenda).
+- Respuestas del dueño:
+  1. Café de especialidad: "Por lo menos llegar a 20 recomendaciones" (además de la tanda diaria).
+  2. Recitales y fiestas: "Es hora de considerar las redes sociales para estos eventos ... pero sólo las importantes.
+     Podemos investigar en redes sociales y chequear en las web si la información es correcta para sumar."
+  3. Diversión activa: "8 fichas es muy poco. Acá está la papa ... deberíamos engordarlo de opciones. Padel y futbol
+     no entrarían por lo menos por ahora."
+  4. "Intenta que no haya barrios con pocos planes ... En la zona sur, sur oeste y oeste el mapa quedó escueto."
+  5. "Luego sumar más filtros en el mapa para que sea más sencillo buscar."
+- Criterio: las redes oficiales del organizador o del lugar valen como pista para fiestas y recitales grandes, y solo se
+  publica si una web (boletería oficial, web del lugar o medio) confirma fecha y lugar. Diversión activa sin pádel ni
+  fútbol. Sur, sudoeste y oeste van primero en cada tanda.
+
 ## Clubes con pileta como plan (11/12/2026, dueño)
 
 - Idea del dueño: "un día en Ferro o en Comunicaciones", clubes con pileta, parrilla y verde abiertos a no socios.

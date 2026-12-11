@@ -94,9 +94,8 @@ Horas de Buenos Aires (UTC−3).
   y rotar el secreto de la App. Hasta entonces los pines quedan en el entorno de prueba.
 - Agenda: Palacio Libertad y Complejo Teatral dan 403 al robot de GitHub (figuran `bloquea`; las lee el curador; mails el
   09/12; formulario de prensa del Palacio enviado con OK del dueño el 11/12: su servidor dio "Ha fallado el envío"; si el 18/12 no llegó nada a chehagamos@gmail.com, reintentar una vez avisándole antes). UX: falta `visual.json` del robot de las 6:00 (revisar ese workflow).
-- 👤 Pregunta del 11/12 (planes de acción): ¿arrancar el plan "diversión activa + noche"? Curador de actividades (karting,
-  paintball, láser, bowling, escape, tirolesa, pádel; hoy 8 fichas y 0 paintball), fiestas y DJs en la agenda (La Mágica
-  no está) y una pieza de redes por día de ese pilar (hoy 3 de 79). Gastronomía: el curador suma ~2 por día, no 10.
+- **11/12 — Plan diversión activa + noche aprobado** (DECISIONS): café de especialidad a 20, diversión activa sin pádel ni
+  fútbol, fiestas grandes desde redes con web que confirme, sur/sudoeste/oeste primero; después, filtros del mapa.
 - Herramientas (11/12): Analytics anda (probado por el dueño). Sentry en producción, verificado (llegó la prueba).
   Videos: collage y giro 3D rotan con la clásica (P3 del ciclo semanal, cierre 26/12); persianas descartadas por el dueño.
 - Skills (11/12, OK del dueño): Playwright CLI instalado (reemplaza al MCP), `DESIGN.md` propio en la raíz;
