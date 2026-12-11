@@ -35,6 +35,12 @@ Horas de Buenos Aires (UTC−3).
 
 ## Cambios recientes (lo último arriba)
 
+- **11/12 — Propuestas #8, #22, #23 y #24 publicadas** (aprobadas por el dueño): guía de piletas verificada con tabla,
+  FAQ y enlaces; cuenta regresiva en la portada hasta el 1/1 (solo en el navegador, sin HTML prerenderizado);
+  "Mandar al grupo" por WhatsApp en todas las páginas de fechas (`mensajeFecha`, evento `share` tipo `fecha`);
+  findes de enero `/agenda/finde-<d>-y-<d>-de-enero`, indexables con ≥8 planes y a ≤45 días. CSS en el tope (11 kB):
+  no sumar CSS sin sacar otro. Medir en Search Console el 25/12.
+
 - **11/12 — Scorecard de producto** (`context/scorecard.md`): 12 aspectos de 1 a 10 con qué es un 10, promedio 4,5.
   La Mejora diaria lo actualiza con datos y propone para la nota más baja + dos por rotación (los 12 en 6 días).
   De las 18 propuestas pendientes, 5 ya estaban resueltas por otra vía y la #12 se unió a la #21: quedan 12 para el dueño.
