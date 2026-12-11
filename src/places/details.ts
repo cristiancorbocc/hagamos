@@ -589,6 +589,132 @@ export const PLACE_DETAILS: Readonly<Record<string, PlaceDetail>> = {
     tip: 'Mirá el pronóstico antes de ir: con viento fuerte o nubes bajas el salto se reprograma. Después, almorzá a orillas de la laguna.',
     source: 'https://www.iprofesional.com/turismo/451313-a-2-horas-de-caba-y-con-laguna-el-pueblo-ideal-para-hacer-paracaidismo-y-turismo-aventura',
   },
+  // ---------- Diversión activa (verificadas el 11/12/2026) ----------
+  'aeropark': {
+    about: 'Un complejo de atracciones en altura en plena avenida Rivadavia, en Flores. Tiene 43 desafíos repartidos en seis niveles de dificultad, con puentes colgantes, cruces de equilibrio, toboganes, túneles y una pared para escalar y hacer rappel, siempre con guías en el lugar. La visita completa lleva alrededor de dos horas y sirve para chicos, grupos de amigos y cumpleaños.',
+    tip: 'Es un plan bajo techo, ideal para días de lluvia o de calor. Consultá edades y turnos en su sitio oficial antes de ir.',
+    source: 'https://aeropark.com.ar/',
+  },
+  'trepark': {
+    about: 'Se presenta como el primer parque aéreo indoor del país: seis circuitos de distinta dificultad con puentes colgantes, redes, tirolesas y desafíos de equilibrio, además de elementos de escalada y rappel. En el mismo predio funciona MetaPark, con realidad virtual. Sirve para amigos, familias, cumpleaños y salidas de empresa.',
+    tip: 'Hay altura mínima para subir y es obligatorio el calzado cerrado (nada de ojotas ni sandalias). Confirmalo en su sitio oficial.',
+    source: 'https://www.trepark.com.ar/',
+  },
+  'hoop-extreme-park': {
+    about: 'Un parque de inflables de gran tamaño en Villa Devoto, con toboganes enormes, pileta de espuma, paredes para trepar y circuitos de obstáculos pensados para todas las edades. Es una de las propuestas más movidas del oeste de la Ciudad para descargar energía en grupo, con chicos o entre adultos.',
+    tip: 'No abre todos los días: mirá en su Instagram qué días y en qué horarios funciona antes de salir.',
+    source: 'https://www.instagram.com/hoopargentina/',
+  },
+  'bounce-park': {
+    about: 'Un parque de camas elásticas de más de 500 metros cuadrados sobre la avenida Juan B. Justo, en Villa Luro, con restobar para quedarse a comer o tomar algo. Cuenta con rampa y ascensor para personas en silla de ruedas, y funciona para cumpleaños y salidas con amigos.',
+    tip: 'Es un buen plan bajo techo para un día de lluvia. Reservá turno en su Instagram oficial, sobre todo en vacaciones.',
+    source: 'https://www.instagram.com/bouncepark_ar/',
+  },
+  'rush-monte-grande': {
+    about: 'Se presenta como el parque de camas elásticas más grande de Sudamérica. En Monte Grande, partido de Esteban Echeverría, junta camas elásticas, pozo de espuma, cancha de quemado, sector de parkour, aro de básquet, batalla de vigas, tirolesa y una zona kids para los más chiquitos. Es una salida de zona sur que funciona para cumpleaños, familias y grupos.',
+    tip: 'Se juega con medias: llevalas puestas. Reservá turno online en su sitio oficial, sobre todo los fines de semana y en vacaciones.',
+    source: 'https://rushba.com.ar/',
+  },
+  'playland-jump': {
+    about: 'Un parque de saltos dentro del shopping Unicenter, en el tercer nivel, en Martínez. Está pensado como una experiencia distinta para ir con chicos, amigos o en un cumpleaños, y combina bien con una tarde de shopping o de cine. Las atracciones y los turnos están en su sitio oficial.',
+    tip: 'Al estar dentro de un shopping, es un plan cómodo para días de lluvia o de calor. Confirmá turnos y edades en su sitio oficial.',
+    source: 'https://jump.playland.com.ar/',
+  },
+  'sobek-bowling': {
+    about: 'Un bar con pistas de bowling y mesas de pool en Caballito, que funciona de martes a domingo según su Instagram oficial. Es un plan simple y efectivo para una salida de amigos, una cita informal o un cumpleaños, con carta de comidas y tragos para quedarse después de jugar.',
+    tip: 'Fijate en su Instagram las promociones de entre semana y reservá pista si van en grupo grande.',
+    source: 'https://www.instagram.com/sobekcaballito/',
+  },
+  'estar-bowling': {
+    about: 'Un bowling en San Justo, partido de La Matanza, con pistas, mesas de pool, comidas, snacks y tragos. Organiza cumpleaños y eventos, y es una de las pocas opciones de bowling del oeste del conurbano para salir con amigos, en pareja o en familia.',
+    tip: 'Los horarios son largos y cambian por día: confirmalos en su Instagram oficial antes de ir.',
+    source: 'https://www.instagram.com/estarbowling/',
+  },
+  'memphis-social-bowling': {
+    about: 'Una propuesta de bowling social dentro del shopping de la autopista Buenos Aires-La Plata, en Sarandí, partido de Avellaneda. Reúne pistas, coctelería de autor, comida y otros juegos en un solo lugar, para salir en grupo sin tener que cruzar a la Capital.',
+    tip: 'Es de los lugares con más ambiente de noche: confirmá en su Instagram los días y la edad de ingreso.',
+    source: 'https://www.instagram.com/memphis.bowling/',
+  },
+  'snack-bowling': {
+    about: 'Un clásico de la zona norte desde 1967, sobre la avenida del Libertador en Martínez. Tiene seis pistas automáticas con puntaje digital, cinco mesas de pool, restaurante con parrilla, pizzas y pastas, y un pelotero para los más chicos. También organiza cumpleaños y eventos de empresa.',
+    tip: 'El bowling y el pool funcionan por orden de llegada, sin reserva: conviene ir temprano los fines de semana.',
+    source: 'https://snackbowling.com.ar/',
+  },
+  'go-karts-san-cristobal': {
+    about: 'Un kartódromo cubierto en San Cristóbal, pensado como una experiencia recreativa y no como una competencia: las vueltas no se cronometran, así que sirve incluso para quienes nunca se subieron a un kart. Tiene también mesas de pool, metegol, juegos de arcade y un bar. Funciona con lluvia y se usa para cumpleaños y salidas de grupo.',
+    tip: 'Se reserva con anticipación, hay que ir con calzado cerrado y existe una altura mínima para manejar: confirmalo en su Instagram.',
+    source: 'https://www.instagram.com/_gokarts/',
+  },
+  'a-racing-quilmes': {
+    about: 'Sede de Quilmes de una red de simuladores de automovilismo, en pleno centro de la ciudad. Se juega por hora, solo o en equipo, y la empresa organiza torneos, cumpleaños y eventos privados. Para correr hay que tener al menos 12 años por la distancia entre el asiento y los pedales.',
+    tip: 'Reservá por WhatsApp o Instagram: los turnos y las sedes se coordinan ahí. Con grupo, pedí el local completo para un evento.',
+    source: 'https://aracingsimuladores.com.ar/',
+  },
+  'a-racing-palermo': {
+    about: 'La sede de la Ciudad de una red de simuladores de automovilismo, sobre la avenida Córdoba. Se alquila por hora, solo o con amigos, y hay torneos y eventos privados. Para correr hay que tener al menos 12 años por la distancia entre el asiento y los pedales.',
+    tip: 'Reservá por WhatsApp o Instagram. Si van varios, armen una carrera entre amigos para sacarle el jugo a los simuladores.',
+    source: 'https://aracingsimuladores.com.ar/',
+  },
+  'irondriver-devoto': {
+    about: 'Sede de Devoto de un centro de experiencias con simuladores premium. La propuesta personalizada ofrece más de 200 autos y 200 circuitos, con director de carrera e ingeniero de pista, y se puede correr desde una hora, solo o en grupo, o alquilar el local completo. Algunos simuladores tienen movimiento y fuerza G.',
+    tip: 'Para un grupo, reservá el local entero: queda más lindo armar una carrera con ranking entre amigos.',
+    source: 'https://experience.irondriver.com.ar/',
+  },
+  'irondriver-dot-baires': {
+    about: 'La sede de IronDriver en el shopping DOT, sobre Vedia en Saavedra, propone una experiencia de carrera en grupo: más de doce simuladores conectados al mismo tiempo, con circuitos preestablecidos de F1, GT o TC y sesiones de media hora. Es una forma fácil de probar el automovilismo virtual sin saber nada.',
+    tip: 'Es ideal para ir en grupo y competir en la misma carrera. Confirmá las sesiones disponibles en su sitio oficial.',
+    source: 'https://experience.irondriver.com.ar/',
+  },
+  'irondriver-palermo': {
+    about: 'Sede de Palermo de un centro de simuladores premium, sobre la avenida Santa Fe. Ofrece una experiencia personalizada con más de 200 autos y 200 circuitos, director de carrera e ingeniero de pista; se corre desde una hora, solo o en grupo, y algunos simuladores tienen movimiento y fuerza G o experiencias de aviación.',
+    tip: 'Si es tu primera vez, pedí que te armen un circuito corto y un auto fácil: se aprende más rápido de lo que parece.',
+    source: 'https://experience.irondriver.com.ar/',
+  },
+  'irondriver-maldini-park': {
+    about: 'La sede de IronDriver en Avellaneda, sobre la calle General Güemes, forma parte de un centro de experiencias con simuladores de automovilismo premium, con categorías como F1, rally o GT3 y tecnología de movimiento y realidad virtual. Es una alternativa en zona sur para armar una carrera entre amigos.',
+    tip: 'La oferta de simuladores cambia según la sede: confirmá en su sitio oficial qué categorías hay en Avellaneda antes de ir.',
+    source: 'https://experience.irondriver.com.ar/',
+  },
+  'autodromo-virtual-lomas': {
+    about: 'Sede de Lomas de Zamora de Autódromo Virtual, una empresa especializada en simracing con centros en varias ciudades del país. Funciona con reserva previa, por turnos, y sirve para correr solo, entre amigos o en una competencia. Es una de las pocas propuestas de simuladores del sur del conurbano.',
+    tip: 'Se trabaja con reserva: escribí por WhatsApp desde su Instagram oficial para coordinar el turno.',
+    source: 'https://www.instagram.com/autodromovirtual_lomas/',
+  },
+  'open-park-land': {
+    about: 'Un parque acuático en San Justo, partido de La Matanza, con cuatro piletas de distintas profundidades, toboganes para chicos y grandes y amplios espacios verdes con parrillas. Se puede ir con comida propia, y es una de las alternativas de verano más cercanas para el oeste del conurbano.',
+    tip: 'Es un plan de temporada de calor: los días y horarios cambian, así que mirá su Instagram oficial antes de ir.',
+    source: 'https://www.instagram.com/openparkland/',
+  },
+  'piletas-namuncura': {
+    about: 'Un complejo de piletas de agua salada en Aldo Bonzi, partido de La Matanza, sobre la colectora de la autopista Ricchieri. Es parte de un predio de recreación y funciona como refugio de verano para el oeste del conurbano. Las entradas se sacan por su sistema oficial.',
+    tip: 'Es un plan de temporada de calor: confirmá los días de apertura y cómo sacar la entrada en su Instagram oficial.',
+    source: 'https://www.instagram.com/piletas_namuncura/',
+  },
+  'mundo-gea-vuelo-del-condor': {
+    about: 'Mundo Gea reúne simuladores y experiencias inmersivas en el predio del Ecoparque, en Palermo. Su estrella es El Vuelo del Cóndor, un gran simulador que recorre el paisaje argentino desde el aire con efectos de viento, lluvia y aromas. También tiene simuladores de movimiento, realidad virtual y una experiencia submarina.',
+    tip: 'Para entrar al predio hay que registrarse antes en la web del Ecoparque. Confirmá las condiciones de ingreso en el sitio oficial de Mundo Gea.',
+    source: 'https://www.mundogea.com.ar/',
+  },
+  'jobs-boedo': {
+    about: 'La sede clásica de Jobs en Boedo, un bar de juegos donde se puede jugar al pool, al ping pong, a juegos de mesa y también al tiro con arco en su sector de arquería. Es un plan de barrio para salir con amigos, con una onda más relajada que las sedes de Palermo y Núñez.',
+    tip: 'La arquería es de las pocas que se consiguen en un bar: preguntá por la modalidad al llegar y reservá mesa si van en grupo.',
+    source: 'https://www.timeout.com/es/buenos-aires/bares-juegos-arcade-maquinitas-pinball-bowling-juegos-mesa',
+  },
+  'metapark-almagro': {
+    about: 'MetaPark es una red de espacios de realidad virtual con equipos inalámbricos y sonido envolvente. La sesión incluye una hora con equipo, tutorial de los Meta Masters y juegos de distintas categorías, como lucha, arte, deportes y disparos, con turnos para cuatro personas. Sirve para amigos, cumpleaños y eventos de empresa.',
+    tip: 'Reservá por su sitio oficial y llegá unos minutos antes para el tutorial. Si van más de diez, preguntá por la modalidad de arena.',
+    source: 'https://www.metapark.com.ar/',
+  },
+  'metapark-villa-urquiza': {
+    about: 'La sede de Villa Urquiza de MetaPark, una red de espacios de realidad virtual con equipos inalámbricos y sonido envolvente. La experiencia incluye tutorial con guías y juegos de distintas categorías, solo o en equipo, con turnos de media hora o de una hora, y sirve para salidas de amigos, cumpleaños y eventos.',
+    tip: 'Reservá por su sitio oficial y llegá unos minutos antes para el tutorial de uso de los equipos.',
+    source: 'https://www.metapark.com.ar/',
+  },
+  'la-board-game-house': {
+    about: 'Un café de juegos de mesa en Villa Crespo, sobre la calle Aguirre, donde se pide algo para tomar y se juega con amigos con una colección grande de juegos modernos. Es un plan relajado para una tarde de lluvia o para una cita distinta, y sirve tanto para quienes saben como para quienes nunca jugaron.',
+    tip: 'Pedí ayuda para elegir el juego: te explican las reglas y te recomiendan según cuántos sean.',
+    source: 'https://www.instagram.com/laboardgamehouse/',
+  },
   'the-argentine-experience': {
     about: 'Una propuesta gastronómica en Palermo Hollywood: cenas de varios pasos con vinos argentinos en las que los invitados preparan parte de la comida, y clases de cocina de unas tres horas en las que se come lo que se cocina. Pensada sobre todo para turistas.',
     tip: 'Ideal para el primer o segundo día de un viaje: te llevás datos y costumbres que sirven para el resto de la estadía.',
@@ -1659,6 +1785,76 @@ export const PLACE_DETAILS: Readonly<Record<string, PlaceDetail>> = {
     about: 'El polideportivo del Club Atlético Lanús, en Ramón Cabrero 2007 y Héctor Guidi, abrió su temporada de pileta 2026/27 el 5 de diciembre. El club publicó tarifa para invitados no socios todos los días de la semana, más la entrada general al complejo, y alquila sombrillas y sillas dentro del predio.',
     tip: 'El club cierra la pileta el 25 de diciembre y el 1 de enero. Cada socio puede traer un invitado con descuento: confirmá en la fuente si un no socio puede entrar solo.',
     source: 'https://clublanus.com/temporada-de-pileta-2026-27-valores-y-cuando-comienza/',
+  },
+  'bien-etre-cafe': {
+    about: 'Está en una calle tranquila de Villa del Parque, en Simbrón 3323, lejos del ruido de las avenidas. Sirve café de especialidad con distintos métodos de extracción, pastelería artesanal con opciones sin TACC y platos de brunch, en un patio con plantas donde también reciben mascotas.',
+    tip: 'Si el día acompaña, pedí mesa en el patio. Confirmá días y horarios en su Instagram antes de ir.',
+    source: 'https://www.canal26.com/turismo/2026/02/17/un-rincon-escondido-en-villa-del-parque-cafe-de-especialidad-mesas-al-aire-libre-y-espacio-pet-friendly/',
+  },
+  'oss-kaffe-devoto': {
+    about: 'Ӧss Kaffe nació en un garaje de 18 metros cuadrados en Belgrano y hoy tiene cafeterías en varios barrios, entre ellas esta de Villa Devoto, en la avenida Lincoln. Sirve los mismos cafés trazables que vende en grano o molidos, y Time Out la ubicó primera en su lista de cafeterías de especialidad.',
+    tip: 'Si te gusta lo que tomás, llevate un paquete en grano o molido según cómo lo prepares en casa. Confirmá horarios en la fuente.',
+    source: 'https://osskaffe.com/visitanos/',
+  },
+  'boreal-cafe-devoto': {
+    about: 'Boreal Café funciona en Asunción 4011, en Villa Devoto, y se presenta como café de especialidad y pastelería, con café de la tostaduría Boreal Roasters. Time Out lo incluyó entre las cafeterías para tomar café frío en verano; tiene otra sede en Villa Urquiza.',
+    tip: 'En verano probá alguna preparación fría. Los horarios cambian entre semana y fin de semana: confirmalos en su Instagram.',
+    source: 'https://www.timeout.com/es/buenos-aires/cafeterias-cafe-frio-verano-meme-jisu-jauria-boreal-jaramillo',
+  },
+  'korto-cafe': {
+    about: 'Korto Café está en Pareja 4089, en Villa Devoto, en el local que era el kiosco Martina de la Plaza Arenales y reabrió como cafetería de especialidad en 2021. Ofrece espresso, latte y cappuccino, además de budines, brownies y tostados, y acepta mascotas.',
+    tip: 'Combinalo con una vuelta por la Plaza Arenales. Confirmá días y horarios en su Instagram antes de ir.',
+    source: 'https://www.cronista.com/clase/gourmet/dia-del-espresso-el-historico-kiosco-de-almagro-que-se-convirtio-en-el-mejor-cafe-de-especialidad-de-la-zona',
+  },
+  'uga-coffee-house': {
+    about: 'Ugá Coffee House está en la avenida Ángel Gallardo 816, en Caballito, a pocas cuadras del Parque Centenario y de la estación Ángel Gallardo de la línea B. Combina café de especialidad con tortas y pastelería casera, y es un punto de encuentro para meriendas y cumpleaños.',
+    tip: 'Pedí una torta casera con un café frío o un flat white. Confirmá días y horarios en su Instagram.',
+    source: 'https://www.canal26.com/turismo/2026/02/28/el-rincon-dulce-de-caballito-con-cafe-de-especialidad-y-tortas-elaboradas-por-sus-propios-duenos-porciones-generosas-y-sabores-que-conquistan/',
+  },
+  'tueste-cafe': {
+    about: 'Tueste está en Doblas 690, en Caballito, y se define como el café de especialidad del barrio. Es un local compacto con mesas cómodas, bueno para estudiar o trabajar, con una panadería que vale la visita y tortas que se pueden encargar para llevar. Aceptan mascotas.',
+    tip: 'Si te gusta su panadería, encargá una torta para llevar. Confirmá horarios en su Instagram.',
+    source: 'https://www.timeout.com/es/buenos-aires/cafe-de-especialidad-cafeterias-trabajar-estudiar-mucho-surry-hills-hobby',
+  },
+  'artifice-cafe': {
+    about: 'Artífice Café está en Godoy Cruz 1369, en Villa Crespo, y Time Out lo sumó en febrero de 2026 a su lista de cafés de especialidad nuevos. Tiene un espacio minimalista de diseño cuidado y una barra con café de filtro, espresso y matcha.',
+    tip: 'Pedí un filtrado para probar el café de origen. Confirmá días y horarios en su Instagram.',
+    source: 'https://www.timeout.com/es/buenos-aires/nuevos-cafes-de-especialidad-solileb-tegui-zulu-haus',
+  },
+  'cobre-cafe-villa-crespo': {
+    about: 'Cobre Café tiene dos locales, uno en Acevedo 727, en Villa Crespo, y otro en Gorriti 5070, en Palermo. Time Out lo incluyó en su selección de cafeterías de especialidad y de café frío para el verano, y mantiene su perfil activo con novedades.',
+    tip: 'Probá alguna bebida fría si hace calor. Confirmá días y horarios en su Instagram o en cobrecafe.com.',
+    source: 'https://www.timeout.com/es/buenos-aires/cafeterias-cafe-frio-verano-meme-jisu-jauria-boreal-jaramillo',
+  },
+  'la-filial-cafe': {
+    about: 'La Filial Café está en Olaya 1023, en Caballito, y se presenta como café de especialidad con comida y vinos. Time Out lo incluyó entre los mejores cafés de especialidad para llevarse el café, y mantiene su Instagram activo con novedades.',
+    tip: 'Si vas con apuro, pedí el café para llevar. Los martes figura cerrado en su Instagram, pero confirmá días y horarios ahí.',
+    source: 'https://www.timeout.com/es/buenos-aires/mejores-cafes-de-especialidad-hacer-take-away-la-filial-juani-cafe-zarpado',
+  },
+  'raiz-cafe': {
+    about: 'Raíz está en Aguirre 1015, en Villa Crespo, y se presenta como café de especialidad abierto todos los días. Time Out lo incluyó entre los cafés de especialidad para trabajar o estudiar, y su Instagram sigue activo con publicaciones recientes.',
+    tip: 'Es buena opción para llevar la compu un rato. Confirmá días y horarios en su Instagram.',
+    source: 'https://www.timeout.com/es/buenos-aires/cafe-de-especialidad-cafeterias-trabajar-estudiar-mucho-surry-hills-hobby',
+  },
+  'altar-cafe-caballito': {
+    about: 'Altar Café, el café del colegio Presencia, tiene un local en Beauchef 834, en Caballito, según su Instagram, y otro en Villa Devoto. Time Out lo incluyó en agosto de 2026 en su lista de cafés que son un plan en la ciudad.',
+    tip: 'Confirmá en su Instagram qué local te queda mejor y los días de apertura antes de ir.',
+    source: 'https://www.timeout.com/es/buenos-aires/cafes-que-son-un-plan-en-buenos-aires',
+  },
+  'jaramillo-cafe': {
+    about: 'Jaramillo Café se presenta como cafetería de especialidad con almuerzos y tiene dos sedes: una en Manuel Ugarte 2799 y otra en 11 de Septiembre 3700, en Núñez. Time Out la incluyó en su selección de cafés fríos para el verano.',
+    tip: 'Probá alguna preparación fría si hace calor. Confirmá días y horarios en su Instagram.',
+    source: 'https://www.timeout.com/es/buenos-aires/cafeterias-cafe-frio-verano-meme-jisu-jauria-boreal-jaramillo',
+  },
+  'kissaten-tostador': {
+    about: 'Kissaten Tostador funciona en Arroyo 826, en Retiro, con una propuesta de café de especialidad de inspiración japonesa: seleccionan y tuestan cada origen y sirven filtrados para tomar ahí o llevar. Su Instagram sigue activo con posteos de diciembre.',
+    tip: 'Pedí un filtrado y preguntá por el origen del día. Confirmá días y horarios en su Instagram.',
+    source: 'https://www.iprofesional.com/guia/368821-10-mejores-lugares-de-cafe-de-especialidad-en-buenos-aires',
+  },
+  'tres-cafe-colegiales': {
+    about: 'Tres es un café de especialidad de Colegiales, en Teodoro García 2806, que aparece en las selecciones de Time Out e iProfesional. Su Instagram, con posteos del 10 de diciembre, ofrece pedidos para retirar y avisa que abre todos los días.',
+    tip: 'Podés pedir para retirar desde su Instagram. Confirmá días y horarios ahí antes de ir.',
+    source: 'https://www.timeout.com/es/buenos-aires/mejores-cafeterias-de-especialidad',
   },
 };
 

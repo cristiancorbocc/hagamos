@@ -196,7 +196,10 @@ Horas de Buenos Aires (UTC−3).
 - Agenda: Palacio Libertad y Complejo Teatral dan 403 al robot de GitHub (figuran `bloquea`; las lee el curador; mails el
   09/12; formulario de prensa del Palacio enviado con OK del dueño el 11/12: su servidor dio "Ha fallado el envío"; si el 18/12 no llegó nada a chehagamos@gmail.com, reintentar una vez avisándole antes). UX: falta `visual.json` del robot de las 6:00 (revisar ese workflow).
 - **11/12 — Plan diversión activa + noche aprobado** (DECISIONS): café de especialidad a 20, diversión activa sin pádel ni
-  fútbol, fiestas grandes desde redes con web que confirme, sur/sudoeste/oeste primero; después, filtros del mapa.
+  fútbol, fiestas grandes desde redes con web que confirme, sur/sudoeste/oeste primero. Hecho: 20 cafés de especialidad
+  (+14), 25 fichas de diversión activa (parques aéreos, camas elásticas, bowling, simuladores, karting techado, RV,
+  parques acuáticos), +10 recitales/fiestas. Sin paintball verificable ni cafés de especialidad con fuente en el sur.
+  Próximo: filtros del mapa.
 - Herramientas (11/12): Analytics anda (probado por el dueño). Sentry en producción, verificado (llegó la prueba).
   Videos: collage y giro 3D rotan con la clásica (P3 del ciclo semanal, cierre 26/12); persianas descartadas por el dueño.
 - Skills (11/12, OK del dueño): Playwright CLI instalado (reemplaza al MCP), `DESIGN.md` propio en la raíz;

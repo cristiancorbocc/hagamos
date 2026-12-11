@@ -1190,6 +1190,62 @@
       "alta": "2026-12-10",
       "origen": "descubrimiento",
       "nota": "Carrera del 31/12: fecha, hora de largada y lugar en la página del año."
+    },
+    {
+      "id": "movistar-arena-shows",
+      "nombre": "Movistar Arena: próximos shows",
+      "categoria": "salas",
+      "url": "https://www.movistararena.com.ar/shows",
+      "barrio": "Villa Crespo",
+      "tipo": "sala",
+      "estado": "ok",
+      "nota": "Lista completa con fechas; se arma con JavaScript, usar Firecrawl. Cada ficha /show/<id> confirma el día; la hora a veces no figura.",
+      "vertical": "salas",
+      "acceso": "libre",
+      "alta": "2026-12-11",
+      "origen": "descubrimiento"
+    },
+    {
+      "id": "tuentrada-gran-rex",
+      "nombre": "Teatro Gran Rex en Tuentrada",
+      "categoria": "salas",
+      "url": "https://www.tuentrada.com/teatro-gran-rex",
+      "barrio": "San Nicolás",
+      "tipo": "sala",
+      "estado": "ok",
+      "nota": "Lista con fecha y hora de cada función; fichas /<slug>-tgr. Se lee con Firecrawl.",
+      "vertical": "salas",
+      "acceso": "libre",
+      "alta": "2026-12-11",
+      "origen": "descubrimiento"
+    },
+    {
+      "id": "allaccess-vorterix",
+      "nombre": "Teatro Vorterix en AllAccess (recitales y fiestas)",
+      "categoria": "salas",
+      "url": "https://www.allaccess.com.ar/venue/teatro-vorterix",
+      "barrio": "Colegiales",
+      "tipo": "sala",
+      "estado": "ok",
+      "nota": "Todas las fechas de Vorterix, incluidas las fiestas Sweat, Plop, Puerca, Forever 90s y Climax. Se lee con Firecrawl.",
+      "vertical": "salas",
+      "acceso": "libre",
+      "alta": "2026-12-11",
+      "origen": "descubrimiento"
+    },
+    {
+      "id": "venti-niceto",
+      "nombre": "Niceto en Venti",
+      "categoria": "salas",
+      "url": "https://venti.live/organizadores/niceto",
+      "barrio": "Palermo",
+      "tipo": "sala",
+      "estado": "ok",
+      "nota": "Próximos eventos de Niceto Club y Niceto Bar con fecha y hora. Se lee con Firecrawl.",
+      "vertical": "salas",
+      "acceso": "libre",
+      "alta": "2026-12-11",
+      "origen": "descubrimiento"
     }
   ]
 }

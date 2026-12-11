@@ -60,6 +60,23 @@ sala no se dejan leer, el plan se carga igual con `sourceUrl` en esa página. La
 o de la cuenta oficial (ver "Hora de inicio"); si no aparece, el plan sale con el día. Cada mes, revisar la página
 del mes contra la agenda curada y cargar lo que falte.
 
+## Fiestas y recitales importantes: redes como pista, web como prueba (dueño, 11/12/2026)
+
+Los recitales y las fiestas **importantes** (artista o fiesta conocida, o sala grande: estadios, Movistar Arena, Gran Rex,
+Vorterix, Niceto, C Art Media, Crobar, Hipódromo, Costanera) se buscan también en las redes oficiales del organizador o del
+artista (Instagram, X, Facebook, TikTok), pero **solo como pista**: avisan que algo existe. Un plan entra únicamente si una
+**web confirma fecha y lugar**: la boletería oficial, la web de la sala o un medio que nombre el lugar. Esa URL va en
+`sourceUrl`. Nada de fiestas chicas ni de eventos sin sala. Sin precios; `free` solo si la fuente dice gratis.
+- Orden de trabajo: pista en la red, web que la confirma, duplicado contra `content/events.json` y `content/curated-events.json`
+  (mismo artista o fiesta, misma fecha y sala), recién entonces la ficha.
+- Si la red anuncia pero ninguna web lo confirma (pasa mucho con Año Nuevo, que se anuncia sobre la fecha), queda anotado en la
+  bitácora como pista y se vuelve a mirar en la próxima corrida; no se publica.
+- Dónde mirar cada día: la página de próximos shows del Movistar Arena, la ficha del Gran Rex en Tuentrada, la sala del Teatro
+  Vorterix y de Niceto en AllAccess y Venti, y Ticketek. La mayoría de estas páginas se arma con JavaScript: usar
+  `node scripts/firecrawl-scrape.mjs <url> --esperar 3000`.
+- La hora que muestra la boletería de una fiesta (p. ej. 23:59) se carga como "desde las 23.59 h" tal como figura; si no hay
+  hora, rige "Hora a confirmar en la fuente".
+
 ## Verificación por triangulación (dueño, 08/12/2026)
 Se mantienen las dos reglas de oro: **nunca descartar un plan real y disponible** y **nunca publicar un dato
 inventado**. Para todo plan que aparece en una **red social** (Instagram, Facebook, TikTok, X) de un local o espacio,
