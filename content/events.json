@@ -603,25 +603,6 @@
     "fetchedAt": "2026-12-08"
   },
   {
-    "id": "ct-fz0sn7",
-    "title": "GRADUACIÓN 2026",
-    "description": "",
-    "category": "Infantil",
-    "venue": "Teatro Regio",
-    "address": "",
-    "barrio": "Chacarita",
-    "lat": null,
-    "lng": null,
-    "free": null,
-    "start": "2026-11-26",
-    "end": "2026-12-10",
-    "schedule": "Del 26 de noviembre al 10 de diciembre",
-    "sourceUrl": "https://complejoteatral.gob.ar/produccion/graduacion-2026-teatro-de-titeres-y-objetos/",
-    "sourceName": "Complejo Teatral de Buenos Aires",
-    "sourceLicense": "CC BY 2.5 AR (contenido del GCBA)",
-    "fetchedAt": "2026-12-08"
-  },
-  {
     "id": "ct-g4o9wa",
     "title": "Cinco tardes con Ernst Lubitsch",
     "description": "",
@@ -836,7 +817,7 @@
     "sourceUrl": "https://teatrociego.org/a-ciegas-gourmet/",
     "sourceName": "Turismo BA (Ente de Turismo de la Ciudad de Buenos Aires)",
     "sourceLicense": "CC BY 2.5 AR",
-    "fetchedAt": "2026-12-10",
+    "fetchedAt": "2026-12-11",
     "recurring": true,
     "weekdays": [
       0,
@@ -862,13 +843,38 @@
     "sourceUrl": "https://www.laruralticket.com.ar/event/blowup-reloaded",
     "sourceName": "Turismo BA (Ente de Turismo de la Ciudad de Buenos Aires)",
     "sourceLicense": "CC BY 2.5 AR",
-    "fetchedAt": "2026-12-10",
+    "fetchedAt": "2026-12-11",
     "recurring": true,
     "weekdays": [
       0,
       2,
       3,
       4,
+      5,
+      6
+    ]
+  },
+  {
+    "id": "tba-b9yr6m",
+    "title": "Boom Play",
+    "description": "Una propuesta llena de juegos, aventuras y adrenalina para disfrutar en familia. Un espacio cubierto y climatizado, para que chicos y grandes puedan jugar, explorar y divertirse sin parar. Rampas inflables, circuitos de obstáculos y desafíos interactivos. ¡Una experiencia de una hora y media de duración a pura diversión y en un mismo lugar!",
+    "category": "Infantil",
+    "venue": "La Rural",
+    "address": "Av Santa Fe y Thames",
+    "barrio": "Palermo",
+    "lat": -34.5797805,
+    "lng": -58.4209327,
+    "free": null,
+    "start": "2026-12-09",
+    "end": "2026-12-13",
+    "schedule": "Viernes a domingos, de 11 a 19 h.",
+    "sourceUrl": "https://www.laruralticket.com.ar/event/boomplay",
+    "sourceName": "Turismo BA (Ente de Turismo de la Ciudad de Buenos Aires)",
+    "sourceLicense": "CC BY 2.5 AR",
+    "fetchedAt": "2026-12-11",
+    "recurring": true,
+    "weekdays": [
+      0,
       5,
       6
     ]
@@ -890,7 +896,7 @@
     "sourceUrl": "https://turismo.buenosaires.gob.ar/es/article/descubr%C3%AD-buenos-aires-desde-el-bus-tur%C3%ADstico?dsd=QHS?QHS2026",
     "sourceName": "Turismo BA (Ente de Turismo de la Ciudad de Buenos Aires)",
     "sourceLicense": "CC BY 2.5 AR",
-    "fetchedAt": "2026-12-10",
+    "fetchedAt": "2026-12-11",
     "recurring": true,
     "weekdays": [
       0,
@@ -919,7 +925,7 @@
     "sourceUrl": "https://www.instagram.com/club_aleman_equitacion/",
     "sourceName": "Turismo BA (Ente de Turismo de la Ciudad de Buenos Aires)",
     "sourceLicense": "CC BY 2.5 AR",
-    "fetchedAt": "2026-12-10"
+    "fetchedAt": "2026-12-11"
   },
   {
     "id": "tba-71c15u",
@@ -938,7 +944,7 @@
     "sourceUrl": "https://turismo.buenosaires.gob.ar/es/article/candlelight?QHS2026",
     "sourceName": "Turismo BA (Ente de Turismo de la Ciudad de Buenos Aires)",
     "sourceLicense": "CC BY 2.5 AR",
-    "fetchedAt": "2026-12-10",
+    "fetchedAt": "2026-12-11",
     "recurring": true,
     "weekdays": [
       4,
@@ -963,7 +969,7 @@
     "sourceUrl": "https://centroanafrank.com.ar/",
     "sourceName": "Turismo BA (Ente de Turismo de la Ciudad de Buenos Aires)",
     "sourceLicense": "CC BY 2.5 AR",
-    "fetchedAt": "2026-12-10",
+    "fetchedAt": "2026-12-11",
     "recurring": true,
     "weekdays": [
       0,
@@ -989,7 +995,7 @@
     "sourceUrl": "https://turismo.buenosaires.gob.ar/es/article/colon-fabrica?QHS2026",
     "sourceName": "Turismo BA (Ente de Turismo de la Ciudad de Buenos Aires)",
     "sourceLicense": "CC BY 2.5 AR",
-    "fetchedAt": "2026-12-10",
+    "fetchedAt": "2026-12-11",
     "recurring": true,
     "weekdays": [
       0,
@@ -1018,7 +1024,7 @@
     "sourceUrl": "https://www.instagram.com/p/C1KuzZnv0ux/",
     "sourceName": "Turismo BA (Ente de Turismo de la Ciudad de Buenos Aires)",
     "sourceLicense": "CC BY 2.5 AR",
-    "fetchedAt": "2026-12-10",
+    "fetchedAt": "2026-12-11",
     "recurring": true,
     "weekdays": [
       0,
@@ -1046,7 +1052,7 @@
     "sourceUrl": "https://www.plateanet.com/obra/24349?obra=EL-BESO-DE-LA-MUJER-ARANA&paso=inicio&gad_source=1&gad_campaignid=24019421434&gbraid=0AAAABCg3C98Kv5R2q7m97NSBcUV8oJzgQ&gclid=CjwKCAjwy5rUBhB5EiwAIoAtCtlBMY3vdHzE7va2vJyu07bokjfCuFg4RHcgUKazg-o5-YUHOL0zxRoCdU8QAvD_BwE",
     "sourceName": "Turismo BA (Ente de Turismo de la Ciudad de Buenos Aires)",
     "sourceLicense": "CC BY 2.5 AR",
-    "fetchedAt": "2026-12-10",
+    "fetchedAt": "2026-12-11",
     "recurring": true,
     "weekdays": [
       6
@@ -1069,7 +1075,7 @@
     "sourceUrl": "https://www.plateanet.com/obra/33544?obra=EL%20BROTE&paso=inicio",
     "sourceName": "Turismo BA (Ente de Turismo de la Ciudad de Buenos Aires)",
     "sourceLicense": "CC BY 2.5 AR",
-    "fetchedAt": "2026-12-10",
+    "fetchedAt": "2026-12-11",
     "recurring": true,
     "weekdays": [
       3
@@ -1092,7 +1098,7 @@
     "sourceUrl": "https://museomoderno.org/exposiciones/bosques-umbral/",
     "sourceName": "Turismo BA (Ente de Turismo de la Ciudad de Buenos Aires)",
     "sourceLicense": "CC BY 2.5 AR",
-    "fetchedAt": "2026-12-10",
+    "fetchedAt": "2026-12-11",
     "recurring": true,
     "weekdays": [
       1,
@@ -1118,7 +1124,7 @@
     "sourceUrl": "https://museomoderno.org/exposiciones/luis-camnitzer-todo-por-aprender/",
     "sourceName": "Turismo BA (Ente de Turismo de la Ciudad de Buenos Aires)",
     "sourceLicense": "CC BY 2.5 AR",
-    "fetchedAt": "2026-12-10",
+    "fetchedAt": "2026-12-11",
     "recurring": true,
     "weekdays": [
       1,
@@ -1144,7 +1150,7 @@
     "sourceUrl": "https://turismo.buenosaires.gob.ar/es/otros-establecimientos/feria-de-mataderos?QHS2026",
     "sourceName": "Turismo BA (Ente de Turismo de la Ciudad de Buenos Aires)",
     "sourceLicense": "CC BY 2.5 AR",
-    "fetchedAt": "2026-12-10",
+    "fetchedAt": "2026-12-11",
     "recurring": true,
     "weekdays": [
       0
@@ -1167,7 +1173,7 @@
     "sourceUrl": "https://turismo.buenosaires.gob.ar/es/article/fuerza-bruta?QHS2026",
     "sourceName": "Turismo BA (Ente de Turismo de la Ciudad de Buenos Aires)",
     "sourceLicense": "CC BY 2.5 AR",
-    "fetchedAt": "2026-12-10",
+    "fetchedAt": "2026-12-11",
     "recurring": true,
     "weekdays": [
       0,
@@ -1213,7 +1219,7 @@
     "sourceUrl": "https://www.derecho.uba.ar/extension/conciertos.php",
     "sourceName": "Turismo BA (Ente de Turismo de la Ciudad de Buenos Aires)",
     "sourceLicense": "CC BY 2.5 AR",
-    "fetchedAt": "2026-12-10",
+    "fetchedAt": "2026-12-11",
     "recurring": true,
     "weekdays": [
       6
@@ -1236,7 +1242,7 @@
     "sourceUrl": "https://www.laruralticket.com.ar/event/hotwheels",
     "sourceName": "Turismo BA (Ente de Turismo de la Ciudad de Buenos Aires)",
     "sourceLicense": "CC BY 2.5 AR",
-    "fetchedAt": "2026-12-10",
+    "fetchedAt": "2026-12-11",
     "recurring": true,
     "weekdays": [
       0,
@@ -1265,7 +1271,7 @@
     "sourceUrl": "https://casadelaculturaba.org/actividad/iconos-del-rock-nacional/",
     "sourceName": "Turismo BA (Ente de Turismo de la Ciudad de Buenos Aires)",
     "sourceLicense": "CC BY 2.5 AR",
-    "fetchedAt": "2026-12-10",
+    "fetchedAt": "2026-12-11",
     "recurring": true,
     "weekdays": [
       5
@@ -1288,7 +1294,7 @@
     "sourceUrl": "https://www.instagram.com/visitcaminito",
     "sourceName": "Turismo BA (Ente de Turismo de la Ciudad de Buenos Aires)",
     "sourceLicense": "CC BY 2.5 AR",
-    "fetchedAt": "2026-12-10",
+    "fetchedAt": "2026-12-11",
     "recurring": true,
     "weekdays": [
       0,
@@ -1317,7 +1323,7 @@
     "sourceUrl": "https://www.cckonex.org/espectaculo/la-bomba-de-tiempo/",
     "sourceName": "Turismo BA (Ente de Turismo de la Ciudad de Buenos Aires)",
     "sourceLicense": "CC BY 2.5 AR",
-    "fetchedAt": "2026-12-10",
+    "fetchedAt": "2026-12-11",
     "recurring": true,
     "weekdays": [
       1
@@ -1340,7 +1346,7 @@
     "sourceUrl": "https://www.plateanet.com/obra/33759?obra=LA-CASA-DE-BERNARDA-ALBA___&paso=inicio",
     "sourceName": "Turismo BA (Ente de Turismo de la Ciudad de Buenos Aires)",
     "sourceLicense": "CC BY 2.5 AR",
-    "fetchedAt": "2026-12-10",
+    "fetchedAt": "2026-12-11",
     "recurring": true,
     "weekdays": [
       5
@@ -1363,7 +1369,7 @@
     "sourceUrl": "https://www.laruralticket.com.ar/event/lacasadebluey",
     "sourceName": "Turismo BA (Ente de Turismo de la Ciudad de Buenos Aires)",
     "sourceLicense": "CC BY 2.5 AR",
-    "fetchedAt": "2026-12-10",
+    "fetchedAt": "2026-12-11",
     "recurring": true,
     "weekdays": [
       0,
@@ -1388,7 +1394,7 @@
     "sourceUrl": "https://www.elcamarindelasmusas.com/event/330?eventDateId=213925",
     "sourceName": "Turismo BA (Ente de Turismo de la Ciudad de Buenos Aires)",
     "sourceLicense": "CC BY 2.5 AR",
-    "fetchedAt": "2026-12-10",
+    "fetchedAt": "2026-12-11",
     "recurring": true,
     "weekdays": [
       5
@@ -1411,7 +1417,7 @@
     "sourceUrl": "https://www.plateanet.com/obra/35122?obra=LA-RATONERA",
     "sourceName": "Turismo BA (Ente de Turismo de la Ciudad de Buenos Aires)",
     "sourceLicense": "CC BY 2.5 AR",
-    "fetchedAt": "2026-12-10",
+    "fetchedAt": "2026-12-11",
     "recurring": true,
     "weekdays": [
       4,
@@ -1435,7 +1441,7 @@
     "sourceUrl": "https://www.plateanet.com/obra/35131?obra=LAS%20GRATITUDES&paso=inicio",
     "sourceName": "Turismo BA (Ente de Turismo de la Ciudad de Buenos Aires)",
     "sourceLicense": "CC BY 2.5 AR",
-    "fetchedAt": "2026-12-10",
+    "fetchedAt": "2026-12-11",
     "recurring": true,
     "weekdays": [
       4,
@@ -1460,7 +1466,7 @@
     "sourceUrl": "https://www.plateanet.com/obra/33560?obra=LOS-39-ESCALONES_&paso=inicio",
     "sourceName": "Turismo BA (Ente de Turismo de la Ciudad de Buenos Aires)",
     "sourceLicense": "CC BY 2.5 AR",
-    "fetchedAt": "2026-12-10",
+    "fetchedAt": "2026-12-11",
     "recurring": true,
     "weekdays": [
       0,
@@ -1485,7 +1491,7 @@
     "sourceUrl": "https://turismo.buenosaires.gob.ar/es/article/mafalda-inmersiva?QHS2026",
     "sourceName": "Turismo BA (Ente de Turismo de la Ciudad de Buenos Aires)",
     "sourceLicense": "CC BY 2.5 AR",
-    "fetchedAt": "2026-12-10",
+    "fetchedAt": "2026-12-11",
     "recurring": true,
     "weekdays": [
       0,
@@ -1511,7 +1517,7 @@
     "sourceUrl": "https://www.microteatro.com.ar/",
     "sourceName": "Turismo BA (Ente de Turismo de la Ciudad de Buenos Aires)",
     "sourceLicense": "CC BY 2.5 AR",
-    "fetchedAt": "2026-12-10",
+    "fetchedAt": "2026-12-11",
     "recurring": true,
     "weekdays": [
       0,
@@ -1539,7 +1545,7 @@
     "sourceUrl": "https://turismo.buenosaires.gob.ar/es/otros-establecimientos/miju-museo-de-la-imaginaci%C3%B3n-y-el-juego?QHS2026",
     "sourceName": "Turismo BA (Ente de Turismo de la Ciudad de Buenos Aires)",
     "sourceLicense": "CC BY 2.5 AR",
-    "fetchedAt": "2026-12-10",
+    "fetchedAt": "2026-12-11",
     "recurring": true,
     "weekdays": [
       0,
@@ -1566,7 +1572,7 @@
     "sourceUrl": "https://turismo.buenosaires.gob.ar/es/article/mirador-obelisco?QHS2026",
     "sourceName": "Turismo BA (Ente de Turismo de la Ciudad de Buenos Aires)",
     "sourceLicense": "CC BY 2.5 AR",
-    "fetchedAt": "2026-12-10",
+    "fetchedAt": "2026-12-11",
     "recurring": true,
     "weekdays": [
       0,
@@ -1595,7 +1601,7 @@
     "sourceUrl": "https://www.mundogea.com.ar/sitio2023/",
     "sourceName": "Turismo BA (Ente de Turismo de la Ciudad de Buenos Aires)",
     "sourceLicense": "CC BY 2.5 AR",
-    "fetchedAt": "2026-12-10",
+    "fetchedAt": "2026-12-11",
     "recurring": true,
     "weekdays": [
       0,
@@ -1623,7 +1629,7 @@
     "sourceUrl": "https://turismo.buenosaires.gob.ar/es/otros-establecimientos/museo-participativo-de-ciencias?QHS2026",
     "sourceName": "Turismo BA (Ente de Turismo de la Ciudad de Buenos Aires)",
     "sourceLicense": "CC BY 2.5 AR",
-    "fetchedAt": "2026-12-10",
+    "fetchedAt": "2026-12-11",
     "recurring": true,
     "weekdays": [
       0,
@@ -1651,7 +1657,7 @@
     "sourceUrl": "https://www.sturlaviajes.tur.ar/paquete.php?p=320#",
     "sourceName": "Turismo BA (Ente de Turismo de la Ciudad de Buenos Aires)",
     "sourceLicense": "CC BY 2.5 AR",
-    "fetchedAt": "2026-12-10",
+    "fetchedAt": "2026-12-11",
     "recurring": true,
     "weekdays": [
       0,
@@ -1680,7 +1686,7 @@
     "sourceUrl": "https://planetario.buenosaires.gob.ar/telescopios",
     "sourceName": "Turismo BA (Ente de Turismo de la Ciudad de Buenos Aires)",
     "sourceLicense": "CC BY 2.5 AR",
-    "fetchedAt": "2026-12-10",
+    "fetchedAt": "2026-12-11",
     "recurring": true,
     "weekdays": [
       0,
@@ -1695,8 +1701,8 @@
     "venue": "Distintos puntos",
     "address": "Ciudad de Buenos Aires",
     "barrio": "CABA",
-    "lat": -34.6220479,
-    "lng": -58.3705415,
+    "lat": -34.6036739,
+    "lng": -58.3821215,
     "free": true,
     "start": "2026-12-09",
     "end": "2026-12-13",
@@ -1704,7 +1710,7 @@
     "sourceUrl": "https://linda.buenosaires.gob.ar/eventos/semana-del-tango-en-el-museo-casa-carlos-gardel",
     "sourceName": "Turismo BA (Ente de Turismo de la Ciudad de Buenos Aires)",
     "sourceLicense": "CC BY 2.5 AR",
-    "fetchedAt": "2026-12-10"
+    "fetchedAt": "2026-12-11"
   },
   {
     "id": "tba-gce70f",
@@ -1723,7 +1729,7 @@
     "sourceUrl": "https://www.entradauno.com/landing/la-caverna---?idEspectaculoCartel=15898&cHashValidacion=c83cead0f91a8818b3ca55901313a8da21f0e71c",
     "sourceName": "Turismo BA (Ente de Turismo de la Ciudad de Buenos Aires)",
     "sourceLicense": "CC BY 2.5 AR",
-    "fetchedAt": "2026-12-10",
+    "fetchedAt": "2026-12-11",
     "recurring": true,
     "weekdays": [
       0,
@@ -1747,7 +1753,7 @@
     "sourceUrl": "https://palaciolibertad.gob.ar/events/tita-merello-una-diva-plebeya/",
     "sourceName": "Turismo BA (Ente de Turismo de la Ciudad de Buenos Aires)",
     "sourceLicense": "CC BY 2.5 AR",
-    "fetchedAt": "2026-12-10",
+    "fetchedAt": "2026-12-11",
     "recurring": true,
     "weekdays": [
       0,
@@ -1774,7 +1780,7 @@
     "sourceUrl": "https://www.plateanet.com/obra/3370?obra=TOC-TOC_&paso=inicio",
     "sourceName": "Turismo BA (Ente de Turismo de la Ciudad de Buenos Aires)",
     "sourceLicense": "CC BY 2.5 AR",
-    "fetchedAt": "2026-12-10",
+    "fetchedAt": "2026-12-11",
     "recurring": true,
     "weekdays": [
       0,
@@ -1801,7 +1807,7 @@
     "sourceUrl": "https://planetario.buenosaires.gob.ar/top-5-lo-mejor-del-universo",
     "sourceName": "Turismo BA (Ente de Turismo de la Ciudad de Buenos Aires)",
     "sourceLicense": "CC BY 2.5 AR",
-    "fetchedAt": "2026-12-10",
+    "fetchedAt": "2026-12-11",
     "recurring": true,
     "weekdays": [
       0,
@@ -1825,7 +1831,7 @@
     "sourceUrl": "https://turismo.buenosaires.gob.ar/es/otros-establecimientos/tranvia-historico-de-caballito?QHS2026",
     "sourceName": "Turismo BA (Ente de Turismo de la Ciudad de Buenos Aires)",
     "sourceLicense": "CC BY 2.5 AR",
-    "fetchedAt": "2026-12-10",
+    "fetchedAt": "2026-12-11",
     "recurring": true,
     "weekdays": [
       0,
@@ -1840,8 +1846,8 @@
     "venue": "Teatro Colón",
     "address": "Cerrito 618",
     "barrio": "San Nicolás",
-    "lat": -34.601152,
-    "lng": -58.3833278,
+    "lat": -34.6010633,
+    "lng": -58.3830937,
     "free": null,
     "start": "2026-12-09",
     "end": "2026-12-13",
@@ -1849,7 +1855,7 @@
     "sourceUrl": "https://www.plateanet.com/obra/35898?obra=VAN-GOGH-INMERSIVO&paso=inicio",
     "sourceName": "Turismo BA (Ente de Turismo de la Ciudad de Buenos Aires)",
     "sourceLicense": "CC BY 2.5 AR",
-    "fetchedAt": "2026-12-10",
+    "fetchedAt": "2026-12-11",
     "recurring": true,
     "weekdays": [
       0,
@@ -1878,7 +1884,7 @@
     "sourceUrl": "https://turismo.buenosaires.gob.ar/es/article/visita-guiada-la-boca-barrio-de-inmigrantes?QHS2026",
     "sourceName": "Turismo BA (Ente de Turismo de la Ciudad de Buenos Aires)",
     "sourceLicense": "CC BY 2.5 AR",
-    "fetchedAt": "2026-12-10",
+    "fetchedAt": "2026-12-11",
     "recurring": true,
     "weekdays": [
       3
@@ -1901,7 +1907,7 @@
     "sourceUrl": "https://turismo.buenosaires.gob.ar/es/article/visita-guiada-san-telmo-bohemio-hist%C3%B3rico-y-cultural?QHS2026",
     "sourceName": "Turismo BA (Ente de Turismo de la Ciudad de Buenos Aires)",
     "sourceLicense": "CC BY 2.5 AR",
-    "fetchedAt": "2026-12-10",
+    "fetchedAt": "2026-12-11",
     "recurring": true,
     "weekdays": [
       4
@@ -1924,7 +1930,7 @@
     "sourceUrl": "https://entradasba.buenosaires.gob.ar/evento/b07a12e5-4e35-4a2d-b358-5b5e67690d53",
     "sourceName": "Turismo BA (Ente de Turismo de la Ciudad de Buenos Aires)",
     "sourceLicense": "CC BY 2.5 AR",
-    "fetchedAt": "2026-12-10",
+    "fetchedAt": "2026-12-11",
     "recurring": true,
     "weekdays": [
       3
@@ -1938,8 +1944,8 @@
     "venue": "Teatro Colón",
     "address": "Cerrito 618",
     "barrio": "San Nicolás",
-    "lat": -34.601152,
-    "lng": -58.3833278,
+    "lat": -34.6010633,
+    "lng": -58.3830937,
     "free": null,
     "start": "2026-12-09",
     "end": "2026-12-13",
@@ -1947,7 +1953,7 @@
     "sourceUrl": "https://turismo.buenosaires.gob.ar/es/otros-establecimientos/teatro-colon?QHS2026",
     "sourceName": "Turismo BA (Ente de Turismo de la Ciudad de Buenos Aires)",
     "sourceLicense": "CC BY 2.5 AR",
-    "fetchedAt": "2026-12-10",
+    "fetchedAt": "2026-12-11",
     "recurring": true,
     "weekdays": [
       0,
@@ -1976,7 +1982,7 @@
     "sourceUrl": "https://malba.org.ar/evento/viva-frida/",
     "sourceName": "Turismo BA (Ente de Turismo de la Ciudad de Buenos Aires)",
     "sourceLicense": "CC BY 2.5 AR",
-    "fetchedAt": "2026-12-10",
+    "fetchedAt": "2026-12-11",
     "recurring": true,
     "weekdays": [
       0,
@@ -2004,7 +2010,7 @@
     "sourceUrl": "https://palaciolibertad.gob.ar/events/walt-disney-la-magia-de-crear/",
     "sourceName": "Turismo BA (Ente de Turismo de la Ciudad de Buenos Aires)",
     "sourceLicense": "CC BY 2.5 AR",
-    "fetchedAt": "2026-12-10",
+    "fetchedAt": "2026-12-11",
     "recurring": true,
     "weekdays": [
       0,
@@ -2013,82 +2019,6 @@
       5,
       6
     ]
-  },
-  {
-    "id": "pl-wopbtc",
-    "title": "Atardecer. Gala de fin de año con solistas del Coro Polifónico Nacional",
-    "description": "",
-    "category": "Música",
-    "venue": "Palacio Libertad · Salón de Honor",
-    "address": "Sarmiento 151",
-    "barrio": "San Nicolás",
-    "lat": null,
-    "lng": null,
-    "free": null,
-    "start": "2026-12-10",
-    "end": "2026-12-10",
-    "schedule": "Jueves 10 de diciembre, 17 h",
-    "sourceUrl": "https://palaciolibertad.gob.ar/events/atardecer-gala-de-fin-de-ano-con-solistas-del-coro-polifonico-nacional/",
-    "sourceName": "Palacio Libertad",
-    "sourceLicense": "información pública, Ley 27.275",
-    "fetchedAt": "2026-12-08"
-  },
-  {
-    "id": "tba-i5zgeq",
-    "title": "Athenas y Patricia Sosa, con el Coro Polifónico Nacional y músicos de la ONMA",
-    "description": "Disfrutá del Coro Polifónico Nacional, junto con Athenas y Patricia Sosa y una formación instrumental de músicos de la Orquesta Nacional de Música Argentina con cuarteto de cuerdas, piano, charango, guitarra criolla, bombo legüero y percusión, bajo eléctrico, flauta, pícolo y aerófono. Bajo la dirección de Fernando Tomé. Con reserva virtual de entrada.",
-    "category": "Música",
-    "venue": "Palacio Libertad Domingo F. Sarmiento",
-    "address": "Sarmiento 151",
-    "barrio": "San Nicolás",
-    "lat": -34.6036119,
-    "lng": -58.3697291,
-    "free": true,
-    "start": "2026-12-10",
-    "end": "2026-12-10",
-    "schedule": "Jueves 10, 20 h.",
-    "sourceUrl": "https://palaciolibertad.gob.ar/events/athenas-y-patricia-sosa-con-el-coro-polifonico-nacional-y-musicos-de-la-onma/",
-    "sourceName": "Turismo BA (Ente de Turismo de la Ciudad de Buenos Aires)",
-    "sourceLicense": "CC BY 2.5 AR",
-    "fetchedAt": "2026-12-10"
-  },
-  {
-    "id": "pl-1fgszlm",
-    "title": "Entre la tierra y el cielo",
-    "description": "",
-    "category": "Música",
-    "venue": "Palacio Libertad · Auditorio Nacional",
-    "address": "Sarmiento 151",
-    "barrio": "San Nicolás",
-    "lat": null,
-    "lng": null,
-    "free": null,
-    "start": "2026-12-10",
-    "end": "2026-12-10",
-    "schedule": "Jueves 10 de diciembre, 20 h",
-    "sourceUrl": "https://palaciolibertad.gob.ar/events/entre-la-tierra-y-el-cielo/",
-    "sourceName": "Palacio Libertad",
-    "sourceLicense": "información pública, Ley 27.275",
-    "fetchedAt": "2026-12-08"
-  },
-  {
-    "id": "tba-b09s0n",
-    "title": "Maná",
-    "description": "Maná llega por primera vez al Monumental. Este jueves 10 la banda mexicana se reencontrará con su público argentino para vivir una noche muy especial, llena de nostalgia, ritmo, letras sentidas y buena música. Todo será en la única fecha en Argentina que harán en su gira \"Vivir sin aire tour\". ¡No te pierdas la oportunidad de volver a emocionarte!",
-    "category": "Música",
-    "venue": "Estadio Monumental",
-    "address": "Av. Pres. Figueroa Alcorta 7597",
-    "barrio": "Belgrano",
-    "lat": -34.5455302,
-    "lng": -58.4496732,
-    "free": null,
-    "start": "2026-12-10",
-    "end": "2026-12-10",
-    "schedule": "Jueves 10, 21 h.",
-    "sourceUrl": "https://www.allaccess.com.ar/event/mana",
-    "sourceName": "Turismo BA (Ente de Turismo de la Ciudad de Buenos Aires)",
-    "sourceLicense": "CC BY 2.5 AR",
-    "fetchedAt": "2026-12-10"
   },
   {
     "id": "pl-1lac9ke",
@@ -2126,7 +2056,7 @@
     "sourceUrl": "https://www.ticketek.com.ar/elena-roger/teatro-coliseo",
     "sourceName": "Turismo BA (Ente de Turismo de la Ciudad de Buenos Aires)",
     "sourceLicense": "CC BY 2.5 AR",
-    "fetchedAt": "2026-12-10",
+    "fetchedAt": "2026-12-11",
     "days": [
       "2026-12-11",
       "2026-12-12"
@@ -2149,7 +2079,7 @@
     "sourceUrl": "https://usinadelarte.ar/actividad/entre-el-sonido-y-el-tiempo-eng/",
     "sourceName": "Turismo BA (Ente de Turismo de la Ciudad de Buenos Aires)",
     "sourceLicense": "CC BY 2.5 AR",
-    "fetchedAt": "2026-12-10",
+    "fetchedAt": "2026-12-11",
     "days": [
       "2026-12-11",
       "2026-12-12",
@@ -2173,7 +2103,7 @@
     "sourceUrl": "https://www.movistararena.com.ar/show/a2156fbf-be3e-4134-9547-1602faf1b9e9",
     "sourceName": "Turismo BA (Ente de Turismo de la Ciudad de Buenos Aires)",
     "sourceLicense": "CC BY 2.5 AR",
-    "fetchedAt": "2026-12-10"
+    "fetchedAt": "2026-12-11"
   },
   {
     "id": "tba-spe6t9",
@@ -2192,7 +2122,7 @@
     "sourceUrl": "https://generacion.com/#line-up",
     "sourceName": "Turismo BA (Ente de Turismo de la Ciudad de Buenos Aires)",
     "sourceLicense": "CC BY 2.5 AR",
-    "fetchedAt": "2026-12-10",
+    "fetchedAt": "2026-12-11",
     "days": [
       "2026-12-11",
       "2026-12-12"
@@ -2215,7 +2145,7 @@
     "sourceUrl": "https://www.plateanet.com/obra/29754?paso=inicio",
     "sourceName": "Turismo BA (Ente de Turismo de la Ciudad de Buenos Aires)",
     "sourceLicense": "CC BY 2.5 AR",
-    "fetchedAt": "2026-12-10"
+    "fetchedAt": "2026-12-11"
   },
   {
     "id": "tba-a57dl2",
@@ -2234,7 +2164,7 @@
     "sourceUrl": "https://www.movistararena.com.ar/show/5ced2568-3ac8-45a8-b3e0-0579ee8630d7",
     "sourceName": "Turismo BA (Ente de Turismo de la Ciudad de Buenos Aires)",
     "sourceLicense": "CC BY 2.5 AR",
-    "fetchedAt": "2026-12-10",
+    "fetchedAt": "2026-12-11",
     "days": [
       "2026-12-12",
       "2026-12-13"
@@ -2257,7 +2187,7 @@
     "sourceUrl": "https://entradas.cckonex.org/event/arbol",
     "sourceName": "Turismo BA (Ente de Turismo de la Ciudad de Buenos Aires)",
     "sourceLicense": "CC BY 2.5 AR",
-    "fetchedAt": "2026-12-10"
+    "fetchedAt": "2026-12-11"
   },
   {
     "id": "pl-pj3rfq",
@@ -2286,8 +2216,8 @@
     "venue": "Parque Rivadavia",
     "address": "Av. Rivadavia 4800",
     "barrio": "Caballito",
-    "lat": -34.5675397,
-    "lng": -58.46457,
+    "lat": -34.6177049,
+    "lng": -58.4328809,
     "free": true,
     "start": "2026-12-12",
     "end": "2026-12-13",
@@ -2295,7 +2225,7 @@
     "sourceUrl": "https://www.instagram.com/p/DdCVRD_R9Dx/?hl=es",
     "sourceName": "Turismo BA (Ente de Turismo de la Ciudad de Buenos Aires)",
     "sourceLicense": "CC BY 2.5 AR",
-    "fetchedAt": "2026-12-10",
+    "fetchedAt": "2026-12-11",
     "days": [
       "2026-12-12",
       "2026-12-13"
@@ -2364,7 +2294,7 @@
     "sourceUrl": "https://www.allaccess.com.ar/event/de-la-rose",
     "sourceName": "Turismo BA (Ente de Turismo de la Ciudad de Buenos Aires)",
     "sourceLicense": "CC BY 2.5 AR",
-    "fetchedAt": "2026-12-10"
+    "fetchedAt": "2026-12-11"
   },
   {
     "id": "tba-18rer2e",
@@ -2383,7 +2313,7 @@
     "sourceUrl": "https://palaciolibertad.gob.ar/events/beethoven-wagner-y-r-strauss-por-la-orquesta-sinfonica-nacional/",
     "sourceName": "Turismo BA (Ente de Turismo de la Ciudad de Buenos Aires)",
     "sourceLicense": "CC BY 2.5 AR",
-    "fetchedAt": "2026-12-10",
+    "fetchedAt": "2026-12-11",
     "days": [
       "2026-12-12",
       "2026-12-13"
@@ -2406,7 +2336,7 @@
     "sourceUrl": "https://palaciolibertad.gob.ar/events/joyeros-argentinos-feria-de-joyeria-contemporanea-y-dj-set-de-villa-diamante/",
     "sourceName": "Turismo BA (Ente de Turismo de la Ciudad de Buenos Aires)",
     "sourceLicense": "CC BY 2.5 AR",
-    "fetchedAt": "2026-12-10",
+    "fetchedAt": "2026-12-11",
     "days": [
       "2026-12-12",
       "2026-12-13"
@@ -2429,7 +2359,7 @@
     "sourceUrl": "https://www.laportenafestival.com/",
     "sourceName": "Turismo BA (Ente de Turismo de la Ciudad de Buenos Aires)",
     "sourceLicense": "CC BY 2.5 AR",
-    "fetchedAt": "2026-12-10"
+    "fetchedAt": "2026-12-11"
   },
   {
     "id": "tba-krze3v",
@@ -2448,7 +2378,7 @@
     "sourceUrl": "https://www.instagram.com/p/Df5oN49o5qe/?hl=es",
     "sourceName": "Turismo BA (Ente de Turismo de la Ciudad de Buenos Aires)",
     "sourceLicense": "CC BY 2.5 AR",
-    "fetchedAt": "2026-12-10"
+    "fetchedAt": "2026-12-11"
   },
   {
     "id": "tba-1amf7xu",
@@ -2467,7 +2397,7 @@
     "sourceUrl": "https://fiestalamagica.com.ar/",
     "sourceName": "Turismo BA (Ente de Turismo de la Ciudad de Buenos Aires)",
     "sourceLicense": "CC BY 2.5 AR",
-    "fetchedAt": "2026-12-10"
+    "fetchedAt": "2026-12-11"
   },
   {
     "id": "tba-qw6co2",
@@ -2486,7 +2416,7 @@
     "sourceUrl": "https://www.ticketek.com.ar/triple-corona/campo-argentino-de-polo?gad_source=1&gad_campaignid=24316360945&gbraid=0AAAABBXGOIh5V4MxVTYSqqDqs-ykjqznk&gclid=CjwKCAiAoL_YBhAnEiwADSU8EhBmNgkizPHikODdx0HtzJ9aasU1gEjxDfOhSwmizj4CNwL_lal04BoCP5cQAvD_BwE",
     "sourceName": "Turismo BA (Ente de Turismo de la Ciudad de Buenos Aires)",
     "sourceLicense": "CC BY 2.5 AR",
-    "fetchedAt": "2026-12-10"
+    "fetchedAt": "2026-12-11"
   },
   {
     "id": "tba-1yc86uu",
@@ -2505,7 +2435,7 @@
     "sourceUrl": "https://centroculturalmacedonia.fanz.com.ar/event/frith-folk-irlandes?eventDateId=412898",
     "sourceName": "Turismo BA (Ente de Turismo de la Ciudad de Buenos Aires)",
     "sourceLicense": "CC BY 2.5 AR",
-    "fetchedAt": "2026-12-10"
+    "fetchedAt": "2026-12-11"
   },
   {
     "id": "tba-dx1wkl",
@@ -2515,8 +2445,8 @@
     "venue": "Teatro Colón",
     "address": "Cerrito 618",
     "barrio": "San Nicolás",
-    "lat": -34.601152,
-    "lng": -58.3833278,
+    "lat": -34.6010633,
+    "lng": -58.3830937,
     "free": null,
     "start": "2026-12-12",
     "end": "2026-12-12",
@@ -2524,7 +2454,7 @@
     "sourceUrl": "https://teatrocolon.org.ar/produccion/historias-secretas-del-teatro-colon/",
     "sourceName": "Turismo BA (Ente de Turismo de la Ciudad de Buenos Aires)",
     "sourceLicense": "CC BY 2.5 AR",
-    "fetchedAt": "2026-12-10"
+    "fetchedAt": "2026-12-11"
   },
   {
     "id": "pl-16l5qxx",
@@ -2562,7 +2492,7 @@
     "sourceUrl": "https://www.plateanet.com/obra/34413?obra=LA-CASA-ACHE---DIEZ-ANOS-EN-CARTEL&paso=inicio",
     "sourceName": "Turismo BA (Ente de Turismo de la Ciudad de Buenos Aires)",
     "sourceLicense": "CC BY 2.5 AR",
-    "fetchedAt": "2026-12-10"
+    "fetchedAt": "2026-12-11"
   },
   {
     "id": "pl-cdkg7s",
@@ -2600,7 +2530,7 @@
     "sourceUrl": "https://www.instagram.com/p/DgYdayGmrgE/?img_index=1",
     "sourceName": "Turismo BA (Ente de Turismo de la Ciudad de Buenos Aires)",
     "sourceLicense": "CC BY 2.5 AR",
-    "fetchedAt": "2026-12-10",
+    "fetchedAt": "2026-12-11",
     "days": [
       "2026-12-12",
       "2026-12-13"
@@ -2633,8 +2563,8 @@
     "venue": "Teatro Colón",
     "address": "Cerrito 618",
     "barrio": "San Nicolás",
-    "lat": -34.601152,
-    "lng": -58.3833278,
+    "lat": -34.6010633,
+    "lng": -58.3830937,
     "free": null,
     "start": "2026-12-13",
     "end": "2026-12-13",
@@ -2642,7 +2572,7 @@
     "sourceUrl": "https://teatrocolon.org.ar/produccion/atardecer-en-el-teatro-colon/#compra",
     "sourceName": "Turismo BA (Ente de Turismo de la Ciudad de Buenos Aires)",
     "sourceLicense": "CC BY 2.5 AR",
-    "fetchedAt": "2026-12-10"
+    "fetchedAt": "2026-12-11"
   },
   {
     "id": "tba-uhifjp",
@@ -2652,8 +2582,8 @@
     "venue": "Teatro Colón",
     "address": "Cerrito 618",
     "barrio": "San Nicolás",
-    "lat": -34.601152,
-    "lng": -58.3833278,
+    "lat": -34.6010633,
+    "lng": -58.3830937,
     "free": null,
     "start": "2026-12-13",
     "end": "2026-12-13",
@@ -2661,7 +2591,7 @@
     "sourceUrl": "https://teatrocolon.org.ar/produccion/concierto-entre-almohadones-cartas-que-cantan-aventuras-liricas-en-el-altillo/#compra",
     "sourceName": "Turismo BA (Ente de Turismo de la Ciudad de Buenos Aires)",
     "sourceLicense": "CC BY 2.5 AR",
-    "fetchedAt": "2026-12-10"
+    "fetchedAt": "2026-12-11"
   },
   {
     "id": "tba-8isncp",
@@ -2680,7 +2610,7 @@
     "sourceUrl": "https://www.revamos.com/eventos/hedwig-y-la-pulgada-furiosa-1",
     "sourceName": "Turismo BA (Ente de Turismo de la Ciudad de Buenos Aires)",
     "sourceLicense": "CC BY 2.5 AR",
-    "fetchedAt": "2026-12-10"
+    "fetchedAt": "2026-12-11"
   },
   {
     "id": "tba-l2t66f",
@@ -2699,6 +2629,6 @@
     "sourceUrl": "https://www.plateanet.com/obra/25275?obra=LA-ULTIMA-SESION-DE-FREUD&paso=inicio",
     "sourceName": "Turismo BA (Ente de Turismo de la Ciudad de Buenos Aires)",
     "sourceLicense": "CC BY 2.5 AR",
-    "fetchedAt": "2026-12-10"
+    "fetchedAt": "2026-12-11"
   }
 ]

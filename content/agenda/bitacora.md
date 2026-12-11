@@ -5,15 +5,19 @@
 
 Si un plan está dos veces, el sitio muestra una sola copia: la que dura más. La otra no se borra: sigue en los datos y vuelve sola si la que se ve termina o sale (dueño, 09/12/2026). El robot de las 03:30 reescribe este bloque cuando cambia la lista; no hace falta tocarlo.
 
-Desde el 10/12/2026:
+Desde el 11/12/2026:
 
 - Historias secretas del Teatro Colón: se ve `cur-historias-secretas-colon` (hasta el 19/12/2026); queda oculta `tba-dx1wkl` (hasta el 12/12/2026).
 - Elena Roger en concierto: se ve `tba-krdsp2` (hasta el 12/12/2026); queda oculta `cur-elena-roger-en-concierto-coliseo` (hasta el 12/12/2026).
 - Festival La Porteña: se ve `tba-qwdhdj` (hasta el 12/12/2026); queda oculta `cur-festival-la-portena-hipodromo-2026` (hasta el 12/12/2026).
 - Alejo Igoa: Rescatando la navidad: se ve `tba-a57dl2` (hasta el 13/12/2026); queda oculta `cur-alejo-igoa-rescatando-la-navidad-movistar-arena` (hasta el 13/12/2026).
 - Generación: festival de streamers: se ve `cur-generacion-festival-de-streamers-ba-ferial` (hasta el 13/12/2026); queda oculta `tba-spe6t9` (hasta el 12/12/2026).
+- Fiesta Back to the 80s en Teatro Vorterix: se ve `cur-fiesta-back-to-the-80s-vorterix` (hasta el 12/12/2026); queda oculta `tba-krze3v` (hasta el 12/12/2026).
+- De la Rose: se ve `tba-66pq0l` (hasta el 12/12/2026); queda oculta `cur-de-la-rose-c-art-media` (hasta el 12/12/2026).
 - La Casa de Bluey: se ve `cur-la-casa-de-bluey-la-rural-2026` (hasta el 04/01/2027); queda oculta `tba-vmj92f` (hasta el 13/12/2026).
+- Viva Frida: se ve `cur-viva-frida-malba-2026` (hasta el 15/03/2027); queda oculta `tba-19cteet` (hasta el 13/12/2026).
 - Mafalda Inmersiva: se ve `cur-mafalda-inmersiva-centro-cultural-recoleta-2026` (hasta el 28/02/2027); queda oculta `tba-10yghgv` (hasta el 13/12/2026).
+- Blow Up Reloaded: se ve `cur-blow-up-reloaded-la-rural` (hasta el 03/01/2027); queda oculta `tba-4arbo2` (hasta el 13/12/2026).
 <!-- /repetidos -->
 
 
