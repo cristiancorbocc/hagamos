@@ -16,7 +16,7 @@ Foto del día: 271 sesiones en diciembre (34 por día; 142 de Google, 10 de rede
 - **Impacto esperado:** 88 entradas a la portada; se mide con el evento de clic de la franja hacia `/agenda/<fecha>`.
 - **Esfuerzo:** chico. **Riesgo:** que sume peso a la primera carga (JS ~147/150 kB); va en un componente aparte.
 - **Plan técnico:** 1. Elegir la próxima fecha de `FECHAS`. 2. Franja con enlace. 3. Evento sin datos personales. 4. Celular y modo oscuro.
-- **Estado:** Propuesta
+- **Estado:** Aprobado (11/12/2026)
 
 ### #23 · Páginas de los findes de enero con planes confirmados por su fuente
 - **Frente:** SEO/GEO
@@ -26,7 +26,7 @@ Foto del día: 271 sesiones en diciembre (34 por día; 142 de Google, 10 de rede
 - **Impacto esperado:** 1239 impresiones de la página del feriado como techo; se mide en Search Console a los 14 días.
 - **Esfuerzo:** medio. **Riesgo:** páginas flacas; el umbral de 8 planes las deja en noindex hasta que llenen.
 - **Plan técnico:** 1. Fechas de enero. 2. Landing con umbral. 3. Sitemap y enlaces. 4. Check.
-- **Estado:** Propuesta
+- **Estado:** Aprobado (11/12/2026)
 
 ### #24 · "Nos vemos el 31": invitación por WhatsApp desde la página de fin de año
 - **Frente:** marketing y viralidad
@@ -36,7 +36,7 @@ Foto del día: 271 sesiones en diciembre (34 por día; 142 de Google, 10 de rede
 - **Impacto esperado:** exploración; se mide con el evento `share` (`type=finde`) y `utm_campaign`.
 - **Esfuerzo:** chico. **Riesgo:** texto largo o con horarios; máximo 3 ideas, sin horarios ni precios.
 - **Plan técnico:** 1. Generalizar `mensajeFinde` a una fecha. 2. Botón. 3. UTM. 4. Celular.
-- **Estado:** Propuesta
+- **Estado:** Aprobado (11/12/2026)
 
 ## 2026-12-10 (jueves, lluvia 100 %; el viernes 24 %)
 
@@ -196,7 +196,7 @@ Foto del día: 100 actividades en 3 días, 343 sesiones en diciembre (86 por dí
 - **Impacto esperado:** 33 impresiones en posición 8; pasar al 5 suele duplicar los clics. Se mide en Search Console a los 14 días.
 - **Esfuerzo:** chico. **Riesgo:** datos viejos de piletas; solo se agrega lo verificado en fuente oficial.
 - **Plan técnico:** 1. Revisar fuentes. 2. Reestructurar con H2 en pregunta. 3. Enlaces internos. 4. Tests y check.
-- **Estado:** Propuesta
+- **Estado:** Aprobado (11/12/2026)
 
 ### #9 · "Plan de hoy" en una imagen para compartir: tarjeta del día con 3 ideas
 - **Frente:** Marketing y viralidad
