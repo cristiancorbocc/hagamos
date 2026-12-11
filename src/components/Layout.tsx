@@ -1,4 +1,10 @@
 import { IDEAS_SECCIONES, seccionIdeasDe } from '../ideas/secciones';
+
+/** Subsecciones de Escapadas en el desplegable del menú (las pestañas de la página usan las mismas rutas). */
+const ESCAPADAS_SUB = [
+  ['/escapadas', 'Con auto'],
+  ['/escapadas/en-avion', 'Con avión'],
+] as const;
 import { Suspense, lazy, useEffect, type ReactNode } from 'react';
 import { SOCIAL_PROFILES } from '../config/site';
 import { ConsentBar } from './ConsentBar';
@@ -197,7 +203,7 @@ export function Layout({ children }: { children: ReactNode }) {
                       (item.to === '/ideas' && seccionIdeasDe(path) !== null) ||
                       (item.to !== '/ideas' && path.startsWith(`${item.to}/`));
                 return (
-                  <li key={item.to} className={item.to === '/ideas' ? 'nav-has-sub' : undefined}>
+                  <li key={item.to} className={item.to === '/ideas' || item.to === '/escapadas' ? 'nav-has-sub' : undefined}>
                     <Link
                       to={item.to}
                       className="nav-link"
@@ -219,6 +225,18 @@ export function Layout({ children }: { children: ReactNode }) {
                           <li key={s.to}>
                             <Link to={s.to} aria-current={seccionIdeasDe(path)?.to === s.to ? 'page' : undefined} data-ev="nav" data-ev-id={navId(s.to)} data-ev-label="menu">
                               {s.label}
+                            </Link>
+                          </li>
+                        ))}
+                      </ul>
+                    )}
+                    {/* Desplegable de Escapadas (dueño, 11/12/2026): igual que el de Ideas. */}
+                    {item.to === '/escapadas' && (
+                      <ul className="nav-sub" aria-label="Tipos de escapada">
+                        {ESCAPADAS_SUB.map(([to, label]) => (
+                          <li key={to}>
+                            <Link to={to} aria-current={current && path.startsWith('/escapadas/en-avion') === (to !== '/escapadas') ? 'page' : undefined} data-ev="nav" data-ev-id={navId(to)} data-ev-label="menu">
+                              {label}
                             </Link>
                           </li>
                         ))}

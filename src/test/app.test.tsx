@@ -343,8 +343,10 @@ describe('compartir', () => {
   it('el menú trae las redes con el link de la idea y nada personal', async () => {
     const { user } = setup({ path: '/idea/casa-juego' });
     await user.click(screen.getAllByText(/^Compartir/)[0]!);
+    await screen.findAllByRole('button', { name: 'Copiar link' });
+    const menu = within(document.querySelector<HTMLElement>('.share-menu-list')!);
     for (const red of ['Facebook', 'Threads', 'Telegram', 'X']) {
-      const link = screen.getAllByRole('link', { name: new RegExp(`^${red}`) })[0]!;
+      const link = menu.getByRole('link', { name: new RegExp(`^${red}`) });
       expect(decodeURIComponent(link.getAttribute('href')!)).toContain('/idea/casa-juego');
       expect(link.getAttribute('href')).not.toMatch(/budget|duration|seed/);
     }
@@ -356,7 +358,7 @@ describe('compartir', () => {
     // user-event instala un stub de portapapeles: lo quitamos para simular un navegador sin API.
     Object.defineProperty(window.navigator, 'clipboard', { value: undefined, configurable: true });
     await user.click(screen.getAllByText(/^Compartir/)[0]!);
-    await user.click(screen.getAllByRole('button', { name: 'Copiar link' })[0]!);
+    await user.click((await screen.findAllByRole('button', { name: 'Copiar link' }))[0]!);
     expect(prompt).toHaveBeenCalledWith(expect.any(String), expect.stringContaining('/idea/casa-juego'));
     prompt.mockRestore();
   });
@@ -366,7 +368,7 @@ describe('compartir', () => {
     const { user } = setup({ path: '/idea/casa-juego' });
     Object.defineProperty(window.navigator, 'clipboard', { value: { writeText }, configurable: true });
     await user.click(screen.getAllByText(/^Compartir/)[0]!);
-    await user.click(screen.getAllByRole('button', { name: 'Copiar link' })[0]!);
+    await user.click((await screen.findAllByRole('button', { name: 'Copiar link' }))[0]!);
     expect(await screen.findByText(/Link copiado/)).toBeInTheDocument();
     expect(writeText).toHaveBeenCalledWith(expect.stringContaining('/idea/casa-juego'));
   });

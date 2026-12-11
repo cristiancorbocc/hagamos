@@ -153,7 +153,8 @@ describe('/en/whats-on: marco, SEO e idioma', () => {
   it('en el menú en inglés, con el botón ES a la agenda en castellano', async () => {
     window.history.replaceState({}, '', EN_WHATS_ON_PATH);
     render(<App catalog={[...ALL_MISSIONS]} includesDrafts={false} localStore={memoryStore()} sessionStore={memoryStore()} />);
-    expect(await screen.findByRole('heading', { level: 1 })).toHaveTextContent('What’s on in Buenos Aires this week');
+    // Margen de 5 s: con la PC cargada la página perezosa tardaba 1,3 s y el test fallaba sin error real (11/12/2026).
+    expect(await screen.findByRole('heading', { level: 1 }, { timeout: 5000 })).toHaveTextContent('What’s on in Buenos Aires this week');
     const nav = screen.getByRole('navigation', { name: 'Main' });
     expect(within(nav).getByRole('link', { name: 'What’s on' })).toHaveAttribute('aria-current', 'page');
     expect(screen.getByRole('link', { name: 'Ver en español' })).toHaveAttribute('href', '/agenda');
